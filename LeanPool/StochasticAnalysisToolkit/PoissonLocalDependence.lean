@@ -54,7 +54,8 @@ The last term vanishes by independence, and the increment bound
 
 open MeasureTheory ProbabilityTheory
 open scoped NNReal
-open PoissonDeclumping.ChenStein (steinSolution steinSolution_equation)
+open PoissonDeclumping.ChenStein
+  (steinSolution steinSolution_equation abs_pointwise_le_of_succ_sub_le)
 
 namespace ProbabilityTheory
 
@@ -87,95 +88,65 @@ private lemma abs_integral_term_le {X : ι → Ω → ℕ} (hXm : ∀ i, Measura
   set g := steinSolution r A
   set ε := min 1 (1 / (r : ℝ))
   set p := ∫ ω, (X i ω : ℝ) ∂P
-  have hε : 0 ≤ ε := le_min zero_le_one (by positivity)
   have hp : 0 ≤ p := integral_nonneg fun ω ↦ Nat.cast_nonneg _
   have hint := integrable_comp_of_le_one (P := P) hXm hX1
-  -- the decomposition `W = V + X i + ∑ j ∈ N i \ {i}, X j`
-  have hW : ∀ ω, ∑ j, X j ω =
-      ∑ j ∈ (N i)ᶜ, X j ω + (X i ω + ∑ j ∈ (N i).erase i, X j ω) := by
-    intro ω
+  have hW (ω : Ω) : ∑ j, X j ω =
+      X i ω + ∑ j ∈ (N i).erase i, X j ω + ∑ j ∈ (N i)ᶜ, X j ω := by
     rw [← Finset.sum_compl_add_sum (N i), Finset.add_sum_erase (N i) (fun j ↦ X j ω) (hN i)]
-  have hV : ∀ ω, (∑ j ∈ (N i)ᶜ, X j) ω = ∑ j ∈ (N i)ᶜ, X j ω := fun ω ↦ Finset.sum_apply _ _ _
-  -- the three terms
-  set t₁ : Ω → ℝ := fun ω ↦ p * (g (∑ j, X j ω + 1) - g (∑ j ∈ (N i)ᶜ, X j ω + 1))
-  set t₂ : Ω → ℝ := fun ω ↦ X i ω * (g (∑ j ∈ (N i)ᶜ, X j ω + 1) - g (∑ j, X j ω))
-  set t₃ : Ω → ℝ := fun ω ↦ p * g (∑ j ∈ (N i)ᶜ, X j ω + 1) -
-    X i ω * g (∑ j ∈ (N i)ᶜ, X j ω + 1)
-  have ht₁ : Integrable t₁ P := hint fun v ↦ p * (g (∑ j, v j + 1) - g (∑ j ∈ (N i)ᶜ, v j + 1))
-  have ht₂ : Integrable t₂ P :=
-    hint fun v ↦ v i * (g (∑ j ∈ (N i)ᶜ, v j + 1) - g (∑ j, v j))
-  have ht₃ : Integrable t₃ P :=
-    hint fun v ↦ p * g (∑ j ∈ (N i)ᶜ, v j + 1) - v i * g (∑ j ∈ (N i)ᶜ, v j + 1)
-  have hsplit : (fun ω ↦ p * g (∑ j, X j ω + 1) - X i ω * g (∑ j, X j ω)) =
-      fun ω ↦ t₁ ω + t₂ ω + t₃ ω := by
-    ext ω
-    simp only [t₁, t₂, t₃]
     ring
-  -- the third term vanishes by independence
-  have h₃ : ∫ ω, t₃ ω ∂P = 0 := by
+  have hV (ω : Ω) : (∑ j ∈ (N i)ᶜ, X j) ω = ∑ j ∈ (N i)ᶜ, X j ω :=
+    Finset.sum_apply _ _ _
+  set neighborhood : Ω → ℝ := fun ω ↦
+    p * (g (∑ j, X j ω + 1) - g (1 + ∑ j ∈ (N i)ᶜ, X j ω)) -
+      X i ω * (g (∑ j, X j ω) - g (1 + ∑ j ∈ (N i)ᶜ, X j ω))
+  set correction : Ω → ℝ := fun ω ↦
+    p * g (1 + ∑ j ∈ (N i)ᶜ, X j ω) - X i ω * g (1 + ∑ j ∈ (N i)ᶜ, X j ω)
+  have hNeighborhood : Integrable neighborhood P := hint fun v ↦
+    p * (g (∑ j, v j + 1) - g (1 + ∑ j ∈ (N i)ᶜ, v j)) -
+      v i * (g (∑ j, v j) - g (1 + ∑ j ∈ (N i)ᶜ, v j))
+  have hCorrection : Integrable correction P := hint fun v ↦
+    p * g (1 + ∑ j ∈ (N i)ᶜ, v j) - v i * g (1 + ∑ j ∈ (N i)ᶜ, v j)
+  have hsplit : (fun ω ↦ p * g (∑ j, X j ω + 1) - X i ω * g (∑ j, X j ω)) =
+      fun ω ↦ neighborhood ω + correction ω := by
+    ext ω
+    simp only [neighborhood, correction]
+    ring
+  have hCorrection_zero : ∫ ω, correction ω ∂P = 0 := by
     have hindep := (hind i).comp (φ := fun k : ℕ ↦ (k : ℝ))
-      (ψ := fun k : ℕ ↦ g (k + 1)) (measurable_of_countable _) (measurable_of_countable _)
+      (ψ := fun k : ℕ ↦ g (1 + k)) (measurable_of_countable _) (measurable_of_countable _)
     have hmul := hindep.integral_mul_eq_mul_integral
       ((measurable_of_countable _).comp (hXm i)).aestronglyMeasurable
       ((measurable_of_countable _).comp (by
         have := Finset.measurable_sum (N i)ᶜ fun j _ ↦ hXm j
         rwa [← Finset.sum_fn] at this)).aestronglyMeasurable
     simp only [Function.comp_def, Pi.mul_def, hV] at hmul
-    simp only [t₃]
-    rw [integral_sub (hint fun v ↦ p * g (∑ j ∈ (N i)ᶜ, v j + 1))
-      (hint fun v ↦ v i * g (∑ j ∈ (N i)ᶜ, v j + 1)), integral_const_mul, hmul, sub_self]
-  -- the first term
-  have h₁ : |∫ ω, t₁ ω ∂P| ≤ ε * (p * ∑ j ∈ N i, ∫ ω, (X j ω : ℝ) ∂P) := by
-    have hb : Integrable (fun ω ↦ ε * (p * ∑ j ∈ N i, (X j ω : ℝ))) P :=
-      hint fun v ↦ ε * (p * ∑ j ∈ N i, (v j : ℝ))
-    have := norm_integral_le_of_norm_le (f := t₁) hb (ae_of_all _ fun ω ↦ ?_)
-    · rw [Real.norm_eq_abs] at this
-      refine this.trans_eq ?_
-      rw [integral_const_mul, integral_const_mul, integral_finsetSum _ fun j _ ↦
-        hint fun v ↦ (v j : ℝ)]
-    · simp only [t₁, Real.norm_eq_abs, abs_mul, abs_of_nonneg hp]
-      have h := abs_steinSolution_sub_le A hr (a := ∑ j, X j ω + 1)
-        (b := ∑ j ∈ (N i)ᶜ, X j ω + 1) (by omega) (by omega)
-      have hU : ((∑ j, X j ω + 1 : ℕ) : ℝ) - ((∑ j ∈ (N i)ᶜ, X j ω + 1 : ℕ) : ℝ) =
-          ∑ j ∈ N i, (X j ω : ℝ) := by
-        rw [← Finset.sum_compl_add_sum (N i)]
-        push_cast
-        ring
-      rw [hU, abs_of_nonneg (a := ∑ j ∈ N i, (X j ω : ℝ))
-        (Finset.sum_nonneg fun j _ ↦ Nat.cast_nonneg _)] at h
-      calc p * |g (∑ j, X j ω + 1) - g (∑ j ∈ (N i)ᶜ, X j ω + 1)|
-          ≤ p * (ε * ∑ j ∈ N i, (X j ω : ℝ)) := by gcongr
-        _ = ε * (p * ∑ j ∈ N i, (X j ω : ℝ)) := by ring
-  -- the second term
-  have h₂ : |∫ ω, t₂ ω ∂P| ≤ ε * ∑ j ∈ (N i).erase i, ∫ ω, (X i ω * X j ω : ℝ) ∂P := by
-    have hb : Integrable (fun ω ↦ ε * ∑ j ∈ (N i).erase i, (X i ω * X j ω : ℝ)) P :=
-      hint fun v ↦ ε * ∑ j ∈ (N i).erase i, (v i * v j : ℝ)
-    have := norm_integral_le_of_norm_le (f := t₂) hb (ae_of_all _ fun ω ↦ ?_)
-    · rw [Real.norm_eq_abs] at this
-      refine this.trans_eq ?_
-      rw [integral_const_mul, integral_finsetSum _ fun j _ ↦
-        hint fun v ↦ (v i * v j : ℝ)]
-    · simp only [t₂, Real.norm_eq_abs, abs_mul]
-      rcases Nat.le_one_iff_eq_zero_or_eq_one.1 (hX1 i ω) with h0 | h1
-      · simp only [h0, Nat.cast_zero, abs_zero, zero_mul]
-        exact mul_nonneg hε (Finset.sum_nonneg fun j _ ↦ by positivity)
-      · have h := abs_steinSolution_sub_le A hr (a := ∑ j ∈ (N i)ᶜ, X j ω + 1)
-          (b := ∑ j, X j ω) (by omega) (by rw [hW ω, h1]; omega)
-        have hU : ((∑ j ∈ (N i)ᶜ, X j ω + 1 : ℕ) : ℝ) - ((∑ j, X j ω : ℕ) : ℝ) =
-            -∑ j ∈ (N i).erase i, (X j ω : ℝ) := by
-          rw [hW ω, h1]
-          push_cast
-          ring
-        rw [hU, abs_neg, abs_of_nonneg (a := ∑ j ∈ (N i).erase i, (X j ω : ℝ))
-          (Finset.sum_nonneg fun j _ ↦ Nat.cast_nonneg _)] at h
-        simp only [h1, Nat.cast_one, abs_one, one_mul]
-        exact h
-  -- conclusion
-  rw [show (fun ω ↦ p * g (∑ j, X j ω + 1) - X i ω * g (∑ j, X j ω)) =
-      fun ω ↦ t₁ ω + t₂ ω + t₃ ω from hsplit,
-    integral_add (f := fun ω ↦ t₁ ω + t₂ ω) (ht₁.add ht₂) ht₃,
-    integral_add ht₁ ht₂, h₃, add_zero, mul_add]
-  exact (abs_add_le _ _).trans (add_le_add h₁ h₂)
+    simp only [correction]
+    rw [integral_sub (hint fun v ↦ p * g (1 + ∑ j ∈ (N i)ᶜ, v j))
+      (hint fun v ↦ v i * g (1 + ∑ j ∈ (N i)ᶜ, v j)), integral_const_mul, hmul, sub_self]
+  have hb : Integrable (fun ω ↦ ε * (p * ∑ j ∈ N i, (X j ω : ℝ) +
+      ∑ j ∈ (N i).erase i, (X i ω * X j ω : ℝ))) P :=
+    hint fun v ↦ ε * (p * ∑ j ∈ N i, (v j : ℝ) + ∑ j ∈ (N i).erase i, (v i * v j : ℝ))
+  have hBound := norm_integral_le_of_norm_le (f := neighborhood) hb (ae_of_all _ fun ω ↦ ?_)
+  · rw [Real.norm_eq_abs, integral_const_mul, integral_add
+      (hint fun v ↦ p * ∑ j ∈ N i, (v j : ℝ))
+      (hint fun v ↦ ∑ j ∈ (N i).erase i, (v i * v j : ℝ)), integral_const_mul,
+      integral_finsetSum _ (fun j _ ↦ hint fun v ↦ (v j : ℝ)),
+      integral_finsetSum _ (fun j _ ↦ hint fun v ↦ (v i * v j : ℝ))] at hBound
+    rw [show (fun ω ↦ p * g (∑ j, X j ω + 1) - X i ω * g (∑ j, X j ω)) =
+        fun ω ↦ neighborhood ω + correction ω from hsplit,
+      integral_add hNeighborhood hCorrection, hCorrection_zero, add_zero]
+    exact hBound
+  · rw [Real.norm_eq_abs]
+    have hs : (X i ω : ℝ) + ((∑ j ∈ (N i).erase i, X j ω : ℕ) : ℝ) =
+        ∑ j ∈ N i, (X j ω : ℝ) := by
+      rw [Nat.cast_sum, Finset.add_sum_erase (N i) (fun j ↦ (X j ω : ℝ)) (hN i)]
+    have hp' : (X i ω : ℝ) * ((∑ j ∈ (N i).erase i, X j ω : ℕ) : ℝ) =
+        ∑ j ∈ (N i).erase i, (X i ω * X j ω : ℝ) := by
+      rw [Nat.cast_sum, Finset.mul_sum]
+    have h := abs_pointwise_le_of_succ_sub_le (abs_steinSolution_succ_sub_le_min A hr)
+      hp (hX1 i ω) (u := ∑ j ∈ (N i).erase i, X j ω) (v := ∑ j ∈ (N i)ᶜ, X j ω)
+    rw [← hW ω, hs, hp'] at h
+    exact h
 
 /-- **Poisson approximation under local dependence** (Chen 1975; Arratia–Goldstein–Gordon 1989,
 Theorem 1 with `b₃′ = 0`, with the Barbour–Eagleson constant `min 1 (1 / r)`). Let `X i` be

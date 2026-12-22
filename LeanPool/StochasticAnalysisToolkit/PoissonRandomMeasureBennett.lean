@@ -5,17 +5,18 @@ Authors: Michel Hua
 -/
 module
 
-public import TauCeti.Probability.PointProcess.Poisson.Construction
-public import TauCeti.Probability.PointProcess.Poisson.Finite
-public import TauCeti.Probability.RandomMeasure.LaplaceFunctional
-public import TauCeti.Probability.PointProcess.Poisson.LaplaceCharacterization
 public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
+public import LeanPool.StochasticAnalysisToolkit.PoissonLaw
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
-public import LeanPool.StochasticAnalysisToolkit.PoissonGirsanovMapping
 
 /-!
-# Wu's inequality for a general functional of a Poisson random measure
+# Bennett concentration for functionals of a Poisson random measure
+
+The result extends the unit-increment concentration setting to finite intensities on arbitrary
+measurable spaces. Wu assumes a countably generated σ-algebra in §1.1. His Proposition 3.1,
+equation (3.5), treats bounded functionals, and Proposition 3.2, equation (3.7), gives a
+centered exponential bound for unbounded functionals with a different signed increment envelope.
 
 Let `N` be a Poisson random measure with finite intensity `Λ` (Tau Ceti's
 `IsPoissonRandomMeasure`), and `F` a measurable functional of a measure such that adding one point
@@ -27,8 +28,9 @@ changes it by at most one: `|F (ξ + δₓ) - F ξ| ≤ 1` for every measure `ξ
 (`IsPoissonRandomMeasure.cgf_sub_integral_le`). No boundedness or integrability of `F` is assumed,
 and the state space is an arbitrary measurable space. With `R = Λ(X) > 0` and `x ≥ 0`,
 Bennett's tail bound gives `P(F(N) - E F(N) ≥ x) ≤ exp (-((R + x) log (1 + x / R) - x))`
-(`IsPoissonRandomMeasure.measureReal_le_sub_integral_le`). For a probability measure `ν` with
-finite `KL(ν ‖ π_Λ)` and `R > 0`, the transport bound is
+(`IsPoissonRandomMeasure.measureReal_le_sub_integral_le`). The single-observable analogue of
+Ma, Shen, Wang, and Wu's Proposition 2.8, equation (2.4), uses a probability measure `ν` with
+finite `KL(ν ‖ π_Λ)` and `R > 0` to give
 `R m(|∫ F dν - ∫ F dπ_Λ| / R) ≤ KL(ν ‖ π_Λ)`, where `m(u) = (1 + u) log (1 + u) - u`
 (`mul_klFun_le_toReal_klDiv_poissonLaw_of_abs_sub_le_one`). For possibly infinite intensity,
 the MGF bound for `F(N|_S)` has constant `Λ(S)` when `S` is measurable and has finite intensity
@@ -61,13 +63,15 @@ Poisson random measure with intensity `μ` (Tau Ceti's `Measure.poissonLaw`).
 * `IsPoissonRandomMeasure.integrable_comp`, `IsPoissonRandomMeasure.integrable_exp_mul_comp`:
   `F(N)` and all `exp (s F(N))` are integrable.
 * `IsPoissonRandomMeasure.measureReal_le_sub_integral_le`: Bennett's concentration inequality.
-* `mul_klFun_le_toReal_klDiv_poissonLaw_of_abs_sub_le_one`: Wu's transport inequality.
+* `mul_klFun_le_toReal_klDiv_poissonLaw_of_abs_sub_le_one`: the single-observable transport bound.
 * `IsPoissonRandomMeasure.mgf_sub_integral_restrict_le`: the bound with `Λ(S)` for `F(N|_S)`.
 
 ## References
 
 * L. Wu, *A new modified logarithmic Sobolev inequality for Poisson point processes and several
   applications*, Probab. Theory Related Fields 118 (2000), 427–438, doi:10.1007/PL00008749.
+* Y. Ma, S. Shen, X. Wang, and L. Wu, *Transportation inequalities: From Poisson to Gibbs
+  measures*, Bernoulli 17 (2011), 155–169, doi:10.3150/00-BEJ268, Proposition 2.8, equation (2.4).
 * S. G. Bobkov and M. Ledoux, *On modified logarithmic Sobolev inequalities for Bernoulli and
   Poisson measures*, J. Funct. Anal. 156 (1998), 347–365, doi:10.1006/jfan.1997.3187.
 -/
@@ -336,7 +340,7 @@ private theorem exp_sub_one_le_add_sq {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) 
   have := le_abs_self (exp x - 1 - x)
   linarith
 
-/-- **Wu's inequality under the Poisson law**: for a finite intensity `Λ`, a measurable
+/-- **Bennett's inequality under the Poisson law**: for a finite intensity `Λ`, a measurable
 `F` with `|F (ξ + δₓ) - F ξ| ≤ 1` and `t ≥ 0`,
 `E e^{tF} ≤ exp (t E F + Λ(X) (eᵗ - t - 1))` under `π_Λ`. -/
 theorem integral_exp_mul_poissonLaw_le (Λ : Measure X) [IsFiniteMeasure Λ] {F : Measure X → ℝ}
@@ -392,6 +396,16 @@ theorem IsPoissonRandomMeasure.integrable_exp_mul_comp [IsFiniteMeasure Λ]
   h.hasLaw_poissonLaw.integrable_comp (f := fun ξ ↦ exp (s * F ξ))
     (integrable_exp_mul_poissonLaw Λ hFm hF s)
 
+private theorem integrable_exp_mul_centered [IsFiniteMeasure Λ]
+    (h : IsPoissonRandomMeasure P N Λ) (hFm : Measurable F)
+    (hF : ∀ ξ x, |F (ξ + Measure.dirac x) - F ξ| ≤ 1) (t : ℝ) :
+    Integrable (fun ω ↦ exp (t * (F (N ω) - ∫ ω', F (N ω') ∂P))) P := by
+  have hI := (IsPoissonRandomMeasure.integrable_exp_mul_comp h hFm hF t).mul_const
+    (exp (-(t * ∫ ω', F (N ω') ∂P)))
+  refine hI.congr (.of_forall fun ω ↦ ?_)
+  simp only [← exp_add]
+  ring_nf
+
 /-- For a Poisson random measure `N` of finite intensity, `F(N)` is integrable. -/
 theorem IsPoissonRandomMeasure.integrable_comp [IsFiniteMeasure Λ]
     (h : IsPoissonRandomMeasure P N Λ) (hFm : Measurable F)
@@ -399,7 +413,7 @@ theorem IsPoissonRandomMeasure.integrable_comp [IsFiniteMeasure Λ]
     Integrable (fun ω ↦ F (N ω)) P :=
   h.hasLaw_poissonLaw.integrable_comp (integrable_poissonLaw Λ hFm hF)
 
-/-- **Wu's inequality**, moment-generating-function form: for a Poisson random measure `N`
+/-- **Bennett's inequality**, moment-generating-function form: for a Poisson random measure `N`
 with finite intensity `Λ`, a measurable `F` with `|F (ξ + δₓ) - F ξ| ≤ 1` and `t ≥ 0`,
 `E exp (t (F(N) - E F(N))) ≤ exp (Λ(X) (eᵗ - t - 1))`. -/
 theorem IsPoissonRandomMeasure.mgf_sub_integral_le [IsFiniteMeasure Λ]
@@ -409,32 +423,21 @@ theorem IsPoissonRandomMeasure.mgf_sub_integral_le [IsFiniteMeasure Λ]
   have hlaw := h.hasLaw_poissonLaw
   have hm : ∫ ω, F (N ω) ∂P = ∫ ξ, F ξ ∂Λ.poissonLaw :=
     hlaw.integral_comp (f := F) hFm.aestronglyMeasurable
-  have he : mgf (fun ω ↦ F (N ω) - ∫ ω', F (N ω') ∂P) P t =
-      (∫ ξ, exp (t * F ξ) ∂Λ.poissonLaw) * exp (-(t * ∫ ξ, F ξ ∂Λ.poissonLaw)) := by
-    rw [mgf, hm, ← integral_mul_const,
-      ← hlaw.integral_comp (f := fun ξ ↦ exp (t * F ξ) * exp (-(t * ∫ ξ, F ξ ∂Λ.poissonLaw)))
-        (by fun_prop)]
-    refine integral_congr_ae (.of_forall fun ω ↦ ?_)
-    simp only [Function.comp_apply, ← exp_add]
-    ring_nf
-  rw [he]
+  have he : mgf (fun ω ↦ F (N ω)) P t = ∫ ξ, exp (t * F ξ) ∂Λ.poissonLaw :=
+    hlaw.integral_comp (f := fun ξ ↦ exp (t * F ξ)) (by fun_prop)
+  conv_lhs => simp only [sub_eq_add_neg, mgf_add_const, he, hm, mul_neg]
   calc _ ≤ exp (t * ∫ ξ, F ξ ∂Λ.poissonLaw + (Λ univ).toReal * (exp t - t - 1)) *
         exp (-(t * ∫ ξ, F ξ ∂Λ.poissonLaw)) :=
       mul_le_mul_of_nonneg_right (integral_exp_mul_poissonLaw_le Λ hFm hF ht) (exp_pos _).le
     _ = _ := by rw [← exp_add]; ring_nf
 
-/-- **Wu's inequality**: `log E exp (t (F(N) - E F(N))) ≤ Λ(X) (eᵗ - t - 1)` for `t ≥ 0`. -/
+/-- **Bennett's inequality**: `log E exp (t (F(N) - E F(N))) ≤ Λ(X) (eᵗ - t - 1)` for `t ≥ 0`. -/
 theorem IsPoissonRandomMeasure.cgf_sub_integral_le [IsFiniteMeasure Λ]
     (h : IsPoissonRandomMeasure P N Λ) (hFm : Measurable F)
     (hF : ∀ ξ x, |F (ξ + Measure.dirac x) - F ξ| ≤ 1) {t : ℝ} (ht : 0 ≤ t) :
     cgf (fun ω ↦ F (N ω) - ∫ ω', F (N ω') ∂P) P t ≤ (Λ univ).toReal * (exp t - t - 1) := by
   have := h.isProbabilityMeasure
-  have hI : Integrable (fun ω ↦ exp (t * (F (N ω) - ∫ ω', F (N ω') ∂P))) P := by
-    have := (IsPoissonRandomMeasure.integrable_exp_mul_comp h hFm hF t).mul_const
-      (exp (-(t * ∫ ω', F (N ω') ∂P)))
-    refine this.congr (.of_forall fun ω ↦ ?_)
-    simp only [← exp_add]; ring_nf
-  rw [cgf, Real.log_le_iff_le_exp (mgf_pos hI)]
+  rw [cgf, Real.log_le_iff_le_exp (mgf_pos (integrable_exp_mul_centered h hFm hF t))]
   exact IsPoissonRandomMeasure.mgf_sub_integral_le h hFm hF ht
 
 /-- **Bennett's concentration inequality** for `F(N)`: with `R = Λ(X) > 0` and `x ≥ 0`,
@@ -451,11 +454,7 @@ theorem IsPoissonRandomMeasure.measureReal_le_sub_integral_le [IsFiniteMeasure �
   have h1 : 0 < 1 + x / R := by positivity
   have ht : 0 ≤ t := log_nonneg (by linarith [div_nonneg hx hΛ.le])
   have hexpt : exp t = 1 + x / R := exp_log h1
-  have hI : Integrable (fun ω ↦ exp (t * (F (N ω) - ∫ ω', F (N ω') ∂P))) P := by
-    have := (IsPoissonRandomMeasure.integrable_exp_mul_comp h hFm hF t).mul_const
-      (exp (-(t * ∫ ω', F (N ω') ∂P)))
-    refine this.congr (.of_forall fun ω ↦ ?_)
-    simp only [← exp_add]; ring_nf
+  have hI := integrable_exp_mul_centered h hFm hF t
   refine (measure_ge_le_exp_mul_mgf x ht hI).trans ?_
   calc exp (-t * x) * mgf (fun ω ↦ F (N ω) - ∫ ω', F (N ω') ∂P) P t
       ≤ exp (-t * x) * exp (R * (exp t - t - 1)) :=
@@ -467,7 +466,7 @@ theorem IsPoissonRandomMeasure.measureReal_le_sub_integral_le [IsFiniteMeasure �
         field_simp
         ring
 
-/-- For any intensity `Λ` and a measurable `S` with `Λ(S) < ∞`, Wu's inequality holds for the
+/-- For any intensity `Λ` and a measurable `S` with `Λ(S) < ∞`, Bennett's inequality holds for the
 functional `F(N|_S)` of the restriction, with the constant `Λ(S)`. -/
 theorem IsPoissonRandomMeasure.mgf_sub_integral_restrict_le (h : IsPoissonRandomMeasure P N Λ)
     {S : Set X} (hS : MeasurableSet S) (hΛS : Λ S ≠ ∞) (hFm : Measurable F)
@@ -480,7 +479,8 @@ theorem IsPoissonRandomMeasure.mgf_sub_integral_restrict_le (h : IsPoissonRandom
 
 end RandomMeasure
 
-/-- **Wu's transport inequality**: for a finite intensity `Λ` with `R = Λ(X) > 0`, a measurable
+/-- Single-observable analogue of Ma, Shen, Wang, and Wu's Proposition 2.8, equation (2.4),
+on an arbitrary measurable space. For a finite intensity `Λ` with `R = Λ(X) > 0`, a measurable
 `F` with `|F (ξ + δₓ) - F ξ| ≤ 1` and a probability measure `ν` on configurations with
 `KL(ν ‖ π_Λ) < ∞`, `R m(|∫ F dν - ∫ F dπ_Λ| / R) ≤ KL(ν ‖ π_Λ)`, `m(u) = klFun (1 + u)`. -/
 theorem mul_klFun_le_toReal_klDiv_poissonLaw_of_abs_sub_le_one (Λ : Measure X)

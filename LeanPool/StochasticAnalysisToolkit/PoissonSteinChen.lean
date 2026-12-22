@@ -43,7 +43,8 @@ since `p_{k+1} / p_k = r / (k + 1)` decreases. Hence the increment lies between
 
 open MeasureTheory ProbabilityTheory Set Real
 open scoped NNReal Nat
-open PoissonDeclumping.ChenStein (steinSolution poissonMeasure_real_Iic_succ)
+open PoissonDeclumping.ChenStein (steinSolution poissonMeasure_real_Iic_succ poissonWeight
+  succ_mul_poissonMeasure_real_singleton summable_poissonWeight abs_sub_le_mul_of_succ_sub_le)
 
 namespace ProbabilityTheory
 
@@ -53,28 +54,19 @@ variable (r : ℝ≥0)
 
 private lemma poissonMeasure_real_singleton_succ (k : ℕ) :
     Po(r).real {k + 1} = Po(r).real {k} * r / (k + 1) := by
-  rw [poissonMeasure_real_singleton, poissonMeasure_real_singleton, Nat.factorial_succ]
-  push_cast
-  field_simp
-  ring
+  apply (eq_div_iff (by positivity : (k : ℝ) + 1 ≠ 0)).2
+  simpa only [mul_comm] using succ_mul_poissonMeasure_real_singleton r k
 
 private lemma poissonMeasure_real_Iic (j : ℕ) :
     Po(r).real (Iic j) = ∑ k ∈ Finset.range (j + 1), Po(r).real {k} := by
-  rw [sum_measureReal_singleton]
-  congr 1
-  ext k
-  simp
-
-private lemma hasSum_poissonMeasure_real_singleton : HasSum (fun k ↦ Po(r).real {k}) 1 := by
-  simpa [poissonMeasure_real_singleton] using hasSum_one_poissonMeasure r
+  simpa only [poissonMeasure_real_singleton, poissonWeight] using
+    PoissonDeclumping.ChenStein.poissonMeasure_real_Iic r j
 
 private lemma poissonMeasure_real_compl_Iic (j : ℕ) :
     Po(r).real (Iic j)ᶜ = ∑' i, Po(r).real {i + (j + 1)} := by
-  have hs := (hasSum_poissonMeasure_real_singleton r).summable
-  have h := hs.sum_add_tsum_nat_add (j + 1)
-  rw [(hasSum_poissonMeasure_real_singleton r).tsum_eq, ← poissonMeasure_real_Iic] at h
-  rw [measureReal_compl measurableSet_Iic, probReal_univ]
-  linarith
+  rw [compl_Iic]
+  simpa only [poissonMeasure_real_singleton, poissonWeight] using
+    PoissonDeclumping.ChenStein.poissonMeasure_real_Ioi r j
 
 /-- `F_j / p_j` increases: `p_{m+1} F_m ≤ p_m F_{m+1}`. -/
 private lemma poissonMeasure_real_singleton_succ_mul_Iic_le (m : ℕ) :
@@ -101,7 +93,8 @@ private lemma poissonMeasure_real_singleton_succ_mul_Iic_le (m : ℕ) :
 private lemma poissonMeasure_real_singleton_mul_compl_Iic_succ_le (m : ℕ) :
     Po(r).real {m} * Po(r).real (Iic (m + 1))ᶜ ≤ Po(r).real {m + 1} * Po(r).real (Iic m)ᶜ := by
   rw [poissonMeasure_real_compl_Iic, poissonMeasure_real_compl_Iic]
-  have hs := (hasSum_poissonMeasure_real_singleton r).summable
+  have hs : Summable (fun k ↦ Po(r).real {k}) := by
+    simpa only [poissonMeasure_real_singleton, poissonWeight] using summable_poissonWeight r
   rw [← tsum_mul_left, ← tsum_mul_left]
   refine Summable.tsum_le_tsum (fun i ↦ ?_)
     (((summable_nat_add_iff (m + 1 + 1)).2 hs).mul_left _)
@@ -247,35 +240,19 @@ theorem abs_steinSolution_succ_sub_le_min (hr : 0 < r) (m : ℕ) :
 theorem abs_steinSolution_sub_le (hr : 0 < r) {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) :
     |steinSolution r A a - steinSolution r A b| ≤
       min 1 (1 / (r : ℝ)) * |(a : ℝ) - b| := by
-  set g := steinSolution r A
-  set ε := min 1 (1 / (r : ℝ))
-  -- the case `b ≤ a`, by induction on `a - b`
-  have key : ∀ d b : ℕ, 1 ≤ b → |g (b + d) - g b| ≤ ε * d := by
-    intro d
-    induction d with
-    | zero => intro b _; simp
-    | succ d ih =>
-      intro b hb
-      obtain ⟨c, hc⟩ : ∃ c, b + d = c + 1 := ⟨b + d - 1, by omega⟩
-      have h1 : |g (b + (d + 1)) - g (b + d)| ≤ ε := by
-        rw [show b + (d + 1) = c + 2 by omega, hc]
-        exact abs_steinSolution_succ_sub_le_min A hr c
-      calc |g (b + (d + 1)) - g b|
-          ≤ |g (b + (d + 1)) - g (b + d)| + |g (b + d) - g b| := abs_sub_le _ _ _
-        _ ≤ ε + ε * d := add_le_add h1 (ih b hb)
-        _ = ε * ((d + 1 : ℕ) : ℝ) := by push_cast; ring
+  have key := abs_sub_le_mul_of_succ_sub_le (abs_steinSolution_succ_sub_le_min A hr)
   rcases le_total b a with hab | hab
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
     have hd : |((b + d : ℕ) : ℝ) - b| = d := by
       rw [show ((b + d : ℕ) : ℝ) - b = d by push_cast; ring]
       exact abs_of_nonneg d.cast_nonneg
     rw [hd]
-    exact key d b hb
+    exact key b d hb
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
     have hd : |(a : ℝ) - ((a + d : ℕ) : ℝ)| = d := by
       rw [show (a : ℝ) - ((a + d : ℕ) : ℝ) = -d by push_cast; ring, abs_neg]
       exact abs_of_nonneg d.cast_nonneg
     rw [hd, abs_sub_comm]
-    exact key d a ha
+    exact key a d ha
 
 end ProbabilityTheory

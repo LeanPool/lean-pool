@@ -198,6 +198,43 @@ lemma abs_sub_le_two_mul_of_abs_le_one {f : ℕ → ℝ} (hf : ∀ k, |f k| ≤ 
       _ ≤ 1 + 1 := add_le_add (hf _) (hf _)
       _ ≤ 2 * d := by linarith
 
+/-- An adjacent-increment bound controls the change over any step starting at a positive index. -/
+lemma abs_sub_le_mul_of_succ_sub_le {f : ℕ → ℝ} {C : ℝ}
+    (hf : ∀ k, |f (k + 2) - f (k + 1)| ≤ C) (a d : ℕ) (ha : 1 ≤ a) :
+    |f (a + d) - f a| ≤ C * d := by
+  rw [abs_sub_comm, ← Real.dist_eq]
+  have h := dist_le_range_sum_of_dist_le (f := fun k ↦ f (a + k)) (d := fun _ ↦ C) d ?_
+  · simpa only [Nat.add_zero, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_comm] using h
+  · intro k _
+    obtain ⟨j, hj⟩ : ∃ j, a + k = j + 1 := ⟨a + k - 1, by omega⟩
+    rw [show a + (k + 1) = j + 2 by omega, hj, Real.dist_eq, abs_sub_comm]
+    exact hf j
+
+/-- The pointwise neighbourhood estimate with a bound for adjacent increments at positive indices.
+Here `n` is the indicator at the selected index, `u` counts the other nearby indicators and `v`
+counts those outside its neighbourhood. -/
+lemma abs_pointwise_le_of_succ_sub_le {f : ℕ → ℝ} {C : ℝ}
+    (hf : ∀ k, |f (k + 2) - f (k + 1)| ≤ C) {q : ℝ} (hq : 0 ≤ q) {n u v : ℕ}
+    (hn : n ≤ 1) :
+    |q * (f (n + u + v + 1) - f (1 + v)) - (n : ℝ) * (f (n + u + v) - f (1 + v))| ≤
+      C * (q * ((n : ℝ) + u) + (n : ℝ) * u) := by
+  have h1 : |f (n + u + v + 1) - f (1 + v)| ≤ C * ((n : ℝ) + u) := by
+    have h := abs_sub_le_mul_of_succ_sub_le hf (1 + v) (n + u) (by omega)
+    rw [show 1 + v + (n + u) = n + u + v + 1 by ring] at h
+    simpa only [Nat.cast_add] using h
+  have h2 : |(n : ℝ) * (f (n + u + v) - f (1 + v))| ≤ C * ((n : ℝ) * u) := by
+    interval_cases n
+    · simp
+    · have h := abs_sub_le_mul_of_succ_sub_le hf (1 + v) u (by omega)
+      rw [show 1 + v + u = 1 + u + v by ring] at h
+      simpa using h
+  calc _ ≤ |q * (f (n + u + v + 1) - f (1 + v))| + |(n : ℝ) * (f (n + u + v) - f (1 + v))| :=
+        abs_sub _ _
+    _ ≤ q * (C * ((n : ℝ) + u)) + C * ((n : ℝ) * u) := by
+        rw [abs_mul, abs_of_nonneg hq]
+        exact add_le_add (mul_le_mul_of_nonneg_left h1 hq) h2
+    _ = _ := by ring
+
 /-- The Stein equation: `r f(w+1) - w f(w) = 1_A(w) - Po(r)(A)` for every `w : ℕ`. -/
 theorem steinSolution_equation {r : ℝ≥0} (hr : 0 < r) (A : Set ℕ) (w : ℕ) :
     (r : ℝ) * steinSolution r A (w + 1) - w * steinSolution r A w =

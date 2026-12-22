@@ -88,10 +88,12 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   with random predictable factors, the Donsker–Varadhan formula for functions unbounded below,
   and the convergence of relative entropies along increasing observations.
   On the Poisson side there are also the Barbour–Eagleson bound (1 - e^{-r}) / r on the increments of
-  the Stein–Chen solution, the resulting Poisson approximation of sums of locally dependent
-  indicators, and Wu's exponential inequality for functionals of a Poisson random measure of finite
-  intensity. Pólya's theorem gives uniform convergence of distribution functions under weak
-  convergence to a law without atoms.
+  the Stein–Chen solution and the resulting Poisson approximation of sums of locally dependent
+  indicators. A finite-intensity extension of Wu's centered exponential bound applies on arbitrary
+  measurable spaces with a pointwise absolute add-one bound of one, and yields a single-observable
+  analogue of the transport inequality of Ma, Shen, Wang and Wu. A generalization of Pólya's theorem
+  to monotone functions along arbitrary filters gives uniform convergence of distribution functions
+  under weak convergence to a law without atoms.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -751,13 +753,17 @@ main_results:
     of F is assumed.'
   source_ref: 'L. Wu, A new modified logarithmic Sobolev inequality for Poisson point processes and
     several applications, Probab. Theory Related Fields 118 (2000), 427–438,
-    doi:10.1007/PL00008749. The Lean proof uses superposition and splitting of the intensity
-    instead of the logarithmic Sobolev inequality.'
+    doi:10.1007/PL00008749, Proposition 3.2, equation (3.7), gives the centered exponential
+    comparison for possibly unbounded functionals on a countably generated measurable space.
+    The Lean extension uses finite intensity, a pointwise absolute unit add-one bound, and
+    an arbitrary measurable space. The proof uses superposition and splitting of the intensity.'
 - declaration: MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
   informal: If probability measures on ℝ converge weakly to a probability measure without atoms, then
     their distribution functions converge uniformly on ℝ.
   source_ref: 'G. Pólya, Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung und das
-    Momentenproblem, Math. Z. 8 (1920), 171–181, doi:10.1007/BF01206525.'
+    Momentenproblem, Math. Z. 8 (1920), Satz I, p. 173, doi:10.1007/BF01206525.
+    The Lean result is a weak-convergence corollary of the generalization to bounded monotone
+    functions along arbitrary filters.'
 tags:
 - malliavin-calculus
 - steins-method

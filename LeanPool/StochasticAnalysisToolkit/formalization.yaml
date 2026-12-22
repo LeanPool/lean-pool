@@ -101,10 +101,12 @@ project:
     with random predictable factors, the Donsker–Varadhan formula for functions unbounded below,
     and the convergence of relative entropies along increasing observations.
     On the Poisson side there are also the Barbour–Eagleson bound (1 - e^{-r}) / r on the increments of
-    the Stein–Chen solution, the resulting Poisson approximation of sums of locally dependent
-    indicators, and Wu's exponential inequality for functionals of a Poisson random measure of finite
-    intensity. Pólya's theorem gives uniform convergence of distribution functions under weak
-    convergence to a law without atoms.
+    the Stein–Chen solution and the resulting Poisson approximation of sums of locally dependent
+    indicators. A finite-intensity extension of Wu's centered exponential bound applies on arbitrary
+    measurable spaces with a pointwise absolute add-one bound of one, and yields a single-observable
+    analogue of the transport inequality of Ma, Shen, Wang and Wu. A generalization of Pólya's theorem
+    to monotone functions along arbitrary filters gives uniform convergence of distribution functions
+    under weak convergence to a law without atoms.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -291,9 +293,10 @@ sources:
   relationship: formalizes
   authors:
   - Liming Wu
-  note: Proposition 3.1, equation (3.5), for finite intensity and absolute add-one increments
-    bounded by one. The proof for a general Poisson random measure uses superposition
-    and splitting.
+  note: Proposition 3.2, equation (3.7), gives a centered exponential comparison for possibly
+    unbounded functionals. Wu assumes a countably generated σ-algebra in §1.1. The Lean extension
+    to an arbitrary measurable space uses finite intensity and a pointwise absolute add-one bound
+    of one, with a proof by superposition and splitting.
 - title: "Transportation inequalities: From Poisson to Gibbs measures"
   id: https://doi.org/10.3150/00-BEJ268
   relationship: formalizes
@@ -303,7 +306,8 @@ sources:
   - Xinyu Wang
   - Liming Wu
   note: Single-observable forms of Proposition 2.8. Equation (2.5) gives the scalar result.
-    Equation (2.4) gives the finite-product and finite cell-count results.
+    Equation (2.4) gives the finite-product and finite cell-count results and is the benchmark
+    for the single-observable analogue at finite intensity on an arbitrary measurable space.
 - title: On the method of bounded differences
   id: https://doi.org/10.1017/CBO9781107359949.008
   relationship: background
@@ -437,7 +441,10 @@ sources:
   relationship: formalizes
   authors:
   - Georg Pólya
-  note: Uniform convergence of distribution functions under weak convergence to a continuous limit.
+  note: Satz I, p. 173, gives uniform convergence for sequences of distribution functions with a
+    continuous pointwise limit. Lean generalizes the approximating functions to bounded monotone
+    functions along arbitrary filters and derives distribution-function corollaries under weak
+    convergence to an atomless law.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean

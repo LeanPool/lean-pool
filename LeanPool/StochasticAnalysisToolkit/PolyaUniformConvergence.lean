@@ -15,26 +15,29 @@ public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cdf
 
 Two classical facts about weak convergence of probability measures on `ℝ`.
 
-* **Pólya's theorem** (G. Pólya, *Über den zentralen Grenzwertsatz der
-  Wahrscheinlichkeitsrechnung und das Momentenproblem*, Math. Z. 8 (1920), 171–181,
-  doi:10.1007/BF01206525): if monotone functions with values in `[0, 1]` converge pointwise to a
-  continuous function `G` with `G(-∞) = 0` and `G(+∞) = 1`, the convergence is uniform. Hence weak
-  convergence to a law without atoms gives uniform convergence of the distribution functions,
-  both `x ↦ P(X ≤ x)` and `x ↦ P(X < x)`.
+* **A generalization of Pólya's theorem.** Satz I of G. Pólya, *Über den zentralen
+  Grenzwertsatz der Wahrscheinlichkeitsrechnung und das Momentenproblem*, Math. Z. 8
+  (1920), p. 173, doi:10.1007/BF01206525, treats sequences of right-continuous
+  distribution functions with endpoint limits zero and one. Here the approximating
+  functions need only be monotone with values in `[0, 1]`. Pointwise convergence along
+  any filter to a continuous monotone function `G` with `G(-∞) = 0` and `G(+∞) = 1` is
+  uniform. Under weak convergence to an atomless law, both `x ↦ P(X ≤ x)` and
+  `x ↦ P(X < x)` therefore converge uniformly.
 * **First absolute moments.** If `μₙ → μ` weakly, `x²` is integrable under every `μₙ` and
   under `μ`, and `∫ x² dμₙ ≤ M` for all `n`, then `∫ |x| dμₙ → ∫ |x| dμ`. The second-moment bound
   makes `|x|` uniformly integrable.
 
 ## Main results
 
-* `tendstoUniformly_of_monotone_of_continuous`: Pólya's theorem for monotone functions;
+* `tendstoUniformly_of_monotone_of_continuous`: uniform convergence of monotone functions
+  along an arbitrary filter.
 * `ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto`,
-  `ProbabilityMeasure.tendstoUniformly_measureReal_Iio_of_tendsto`: the distribution functions
-  converge uniformly when the limit has no atoms;
+  `ProbabilityMeasure.tendstoUniformly_measureReal_Iio_of_tendsto`: weak-convergence corollaries
+  for right- and left-continuous distribution functions with an atomless limit.
 * `ProbabilityMeasure.tendsto_integral_abs_of_tendsto_of_integral_sq_le`: convergence of the first
   absolute moments under bounded second moments.
 
-## Proof of Pólya's theorem
+## Proof of uniform convergence
 
 Fix `k` with `3 / k < ε`. By the intermediate value theorem there are points `y_j` with
 `G(y_j) = j / k` for `0 < j < k`; eventually `|F(y_j) - j / k| < 1 / k` for all these `j`. For
@@ -49,8 +52,9 @@ open scoped Topology BoundedContinuousFunction
 
 namespace MeasureTheory
 
-/-- **Pólya's theorem** (Pólya 1920): monotone functions `F i : ℝ → [0, 1]` converging pointwise
-to a continuous monotone `G` with `G(-∞) = 0` and `G(+∞) = 1` converge uniformly. -/
+/-- Generalization of Pólya's Satz I (1920, p. 173). Monotone functions `F i : ℝ → [0, 1]`
+converging pointwise along an arbitrary filter to a continuous monotone `G` with
+`G(-∞) = 0` and `G(+∞) = 1` converge uniformly. -/
 theorem tendstoUniformly_of_monotone_of_continuous {ι : Type*} {l : Filter ι}
     {F : ι → ℝ → ℝ} {G : ℝ → ℝ} (hF : ∀ i, Monotone (F i)) (hF0 : ∀ i x, 0 ≤ F i x)
     (hF1 : ∀ i x, F i x ≤ 1) (hG : Continuous G) (hGm : Monotone G)
@@ -145,8 +149,8 @@ namespace ProbabilityMeasure
 
 variable {ι : Type*} {l : Filter ι} {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
 
-/-- **Pólya's theorem for distribution functions**: if `μᵢ → μ` weakly and `μ` has no atoms,
-then `cdf μᵢ → cdf μ` uniformly on `ℝ`. -/
+/-- Weak-convergence corollary of Pólya's theorem for right-continuous distribution functions.
+If `μᵢ → μ` weakly and `μ` has no atoms, then `cdf μᵢ → cdf μ` uniformly on `ℝ`. -/
 theorem tendstoUniformly_cdf_of_tendsto [NullSingletonClass (μ : Measure ℝ)]
     (h : Tendsto μs l (𝓝 μ)) :
     TendstoUniformly (fun i => cdf (μs i : Measure ℝ)) (cdf (μ : Measure ℝ)) l :=
@@ -156,8 +160,9 @@ theorem tendstoUniformly_cdf_of_tendsto [NullSingletonClass (μ : Measure ℝ)]
     MeasureTheory.ProbabilityMeasure.tendsto_cdf_of_tendsto_of_continuousAt h
       (Measure.continuous_cdf_of_noAtoms (μ : Measure ℝ)).continuousAt
 
-/-- **Pólya's theorem for left-continuous distribution functions**: if `μᵢ → μ` weakly and `μ`
-has no atoms, then `x ↦ μᵢ((-∞, x))` converges to `cdf μ` uniformly on `ℝ`. -/
+/-- Weak-convergence corollary of Pólya's theorem for left-continuous distribution functions.
+If `μᵢ → μ` weakly and `μ` has no atoms, then `x ↦ μᵢ((-∞, x))` converges to `cdf μ`
+uniformly on `ℝ`. -/
 theorem tendstoUniformly_measureReal_Iio_of_tendsto [NullSingletonClass (μ : Measure ℝ)]
     (h : Tendsto μs l (𝓝 μ)) :
     TendstoUniformly (fun i x => (μs i : Measure ℝ).real (Iio x)) (cdf (μ : Measure ℝ)) l := by
