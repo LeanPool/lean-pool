@@ -6,6 +6,7 @@ Authors: Michel Hua
 module
 
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessCompensator
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTrace
 public import Mathlib.Probability.Process.Predictable
 public import Mathlib.MeasureTheory.Function.FactorsThrough
 public import TauCeti.MeasureTheory.Measure.Measurability
@@ -62,24 +63,6 @@ namespace ProbabilityTheory.MarkedPointProcess
 section ComapOn
 
 variable {Ω β γ : Type*} [MeasurableSpace β] [MeasurableSpace γ]
-
-/-- The σ-algebra of the sets `F` that agree on `D` with `Y⁻¹(C)` for a measurable `C`. -/
-@[instance_reducible]
-def comapOn (Y : Ω → β) (D : Set Ω) : MeasurableSpace Ω where
-  MeasurableSet' F := ∃ C, MeasurableSet C ∧ F ∩ D = Y ⁻¹' C ∩ D
-  measurableSet_empty := ⟨∅, MeasurableSet.empty, by simp⟩
-  measurableSet_compl F := by
-    rintro ⟨C, hC, hFC⟩
-    refine ⟨Cᶜ, hC.compl, ?_⟩
-    ext ω
-    have h := Set.ext_iff.1 hFC ω
-    simp only [mem_inter_iff, mem_compl_iff, mem_preimage] at h ⊢
-    tauto
-  measurableSet_iUnion f hf := by
-    choose C hC hfC using hf
-    refine ⟨⋃ i, C i, MeasurableSet.iUnion hC, ?_⟩
-    rw [iUnion_inter, preimage_iUnion, iUnion_inter]
-    exact iUnion_congr hfC
 
 /-- A map that agrees on `D` with a measurable function of `Y` is `comapOn Y D`-measurable. -/
 theorem measurable_comapOn_of_eq {Y : Ω → β} {D : Set Ω} {X : Ω → γ} {g : β → γ}

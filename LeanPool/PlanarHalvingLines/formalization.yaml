@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Almost-linear bounds for halving lines and planar k-sets
+  description: The extremal number of halving lines of an even set in general position has exponent
+    one. The rank-dependent bound for planar k-sets follows from a packing estimate for rotating sweeps
+    at a fixed rank.
+  authors:
+  - Qiyuan (Alex) Gu
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 52C10
+  - 52C35
+  - 94A17
+sources:
+- title: Almost-linear upper bounds for halving lines and planar k-sets
+  id: https://hexagonmath.org/2612.02442v2
+  relationship: formalizes
+  location: Theorems 1.2, 1.3 and 1.4
+related_formalizations:
+- name: Pinned upstream Lean development
+  id: https://github.com/FireflySentinel/halving-lines/tree/bbc78775fbae5b7fd84a0d43a3240e62ec404d15/lean
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Halving.h_exponent
+    file: Main.lean
+  - declaration: Halving.kSets_upper
+    file: KSets.lean
+  - declaration: Halving.packing_theorem
+    file: PaperPacking.lean
+automation:
+  methods:
+  - method: agent
+  notes: The author discloses LLM generation in Hexagon 2612.02442 and the accompanying Palomar package
+    identifies the Lean development as LLM-assisted.
+review:
+  status: Under Lean Pool validation
