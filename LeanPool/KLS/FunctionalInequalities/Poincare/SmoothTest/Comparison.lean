@@ -62,7 +62,7 @@ theorem holds_iff_preEnergy (C : NNReal) :
     rw [hvariance, NNReal.coe_mul]
     exact h.variance_le ⟨f.contDiff, f.memLp_two, f.gradient_sq_integrable⟩
   · intro h
-    refine ⟨inferInstance, C.2, ?_⟩
+    refine ⟨inferInstance, C.val_nonneg, ?_⟩
     intro f hf
     let t : Energy.SmoothGradient.Test μ :=
       ⟨f, hf.smooth', hf.memLp_two, hf.energy_integrable⟩

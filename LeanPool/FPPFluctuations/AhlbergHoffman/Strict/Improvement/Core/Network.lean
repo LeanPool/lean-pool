@@ -64,8 +64,8 @@ noncomputable def crossingVertex (π : RoadPair P g n) (cA cB : RoadCopy Λ) (o 
   let tA := copyParameterAt g n cA o
   let tB := copyParameterAt g n cB o
   let r : ℝ := (g.s : ℝ) / 1000
-  let okB : ℤ → ℤ → Prop := fun kA kB => pB.1.1 kB = pA.1.1 kA ∧ |pB.1.2 kB - tB| ≤ 6 * r
-  let okA : ℤ → Prop := fun kA => |pA.1.2 kA - tA| ≤ 6 * r ∧ ∃ kB, okB kA kB
+  let okB : ℤ → ℤ → Prop := fun kA kB => pB.val.1 kB = pA.val.1 kA ∧ |pB.val.2 kB - tB| ≤ 6 * r
+  let okA : ℤ → Prop := fun kA => |pA.val.2 kA - tA| ≤ 6 * r ∧ ∃ kB, okB kA kB
   if ∃ kA, okA kA then
     let kA := sInf {k | okA k}
     some (kA, sInf {k | okB kA k})

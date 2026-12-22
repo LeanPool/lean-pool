@@ -26,7 +26,7 @@ def var (p : PMF X) (h : X → ℝ≥0∞) :=
 theorem moments_le (p : PMF X) (h : X → ℝ≥0∞) (hb : ∀ x, h x ≤ 1) :
     eavg p h ≤ 1 ∧ eavg p (fun x => h x ^ 2) ≤ 1 :=
   ⟨eavg_le_one _ _ p.tsum_coe hb,
-    eavg_le_one _ _ p.tsum_coe (fun x => by simpa using pow_le_pow_left' (hb x) 2)⟩
+    eavg_le_one _ _ p.tsum_coe (fun x => by simpa using pow_le_pow_left (hb x) 2)⟩
 
 /-- The variational two-copy spread is exactly twice the ordinary variance. -/
 theorem spread_real (p : PMF X) (h : X → ℝ≥0∞) (hb : ∀ x, h x ≤ 1) :

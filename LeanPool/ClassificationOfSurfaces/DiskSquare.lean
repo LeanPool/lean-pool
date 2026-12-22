@@ -2277,9 +2277,9 @@ theorem boundary_left_cases (z : boundary) (hz : z.val.re ≤ 0) :
     · exact Or.inr (Or.inr himNeg)
 
 theorem boundary_right_cases (z : boundary) (hz : 0 ≤ z.val.re) :
-    z.1.re = 1 ∨ z.1.im = 1 ∨ z.1.im = -1 := by
+    z.val.re = 1 ∨ z.val.im = 1 ∨ z.val.im = -1 := by
   have hzBoundary := z.property
-  change max |z.1.re| |z.1.im| = 1 at hzBoundary
+  change max |z.val.re| |z.val.im| = 1 at hzBoundary
   rcases (max_eq_iff.mp hzBoundary) with hre | him
   · rcases eq_or_eq_neg_of_abs_eq hre.1 with hrePos | hreNeg
     · exact Or.inl hrePos
@@ -2290,10 +2290,10 @@ theorem boundary_right_cases (z : boundary) (hz : 0 ≤ z.val.re) :
     · exact Or.inr (Or.inr himNeg)
 
 theorem leftPerimeter_mem_Icc
-    (z : boundary) (hz : z.1.re ≤ 0) :
+    (z : boundary) (hz : z.val.re ≤ 0) :
     leftPerimeter z ∈ Set.Icc (0 : ℝ) 3 := by
-  have hre := abs_re_le_maxAbs z.1
-  have him := abs_im_le_maxAbs z.1
+  have hre := abs_re_le_maxAbs z.val
+  have him := abs_im_le_maxAbs z.val
   rw [z.property] at hre him
   rw [abs_le] at hre him
   rcases boundary_left_cases z hz with hzLeft | hzTop | hzBottom
@@ -2305,13 +2305,13 @@ theorem leftPerimeter_mem_Icc
     constructor <;> linarith
 
 theorem leftPerimeter_injective
-    {z w : boundary} (hz : z.1.re ≤ 0) (hw : w.1.re ≤ 0)
+    {z w : boundary} (hz : z.val.re ≤ 0) (hw : w.val.re ≤ 0)
     (hzw : leftPerimeter z = leftPerimeter w) :
     z = w := by
-  have hzRe := abs_re_le_maxAbs z.1
-  have hzIm := abs_im_le_maxAbs z.1
-  have hwRe := abs_re_le_maxAbs w.1
-  have hwIm := abs_im_le_maxAbs w.1
+  have hzRe := abs_re_le_maxAbs z.val
+  have hzIm := abs_im_le_maxAbs z.val
+  have hwRe := abs_re_le_maxAbs w.val
+  have hwIm := abs_im_le_maxAbs w.val
   rw [z.property] at hzRe hzIm
   rw [w.property] at hwRe hwIm
   rw [abs_le] at hzRe hzIm hwRe hwIm
@@ -2364,50 +2364,50 @@ theorem leftPerimeter_injective
 /-- The analogous coordinate on the right half, oriented from bottom to top. -/
 noncomputable def rightPerimeter (z : boundary) : ℝ :=
   leftPerimeter
-    ⟨-z.1, by
-      change maxAbs (-z.1) = 1
+    ⟨-z.val, by
+      change maxAbs (-z.val) = 1
       have hzBoundary := z.property
-      change maxAbs z.1 = 1 at hzBoundary
+      change maxAbs z.val = 1 at hzBoundary
       simpa only [maxAbs, Complex.neg_re, Complex.neg_im, abs_neg] using
         hzBoundary⟩
 
 theorem continuous_rightPerimeter : Continuous rightPerimeter := by
   unfold rightPerimeter
   exact continuous_leftPerimeter.comp
-    (continuous_induced_rng.2 continuous_subtype_val.neg)
+    (continuous_induced_rng.2 continuous_subtypeVal.neg)
 
 theorem rightPerimeter_mem_Icc
-    (z : boundary) (hz : 0 ≤ z.1.re) :
+    (z : boundary) (hz : 0 ≤ z.val.re) :
     rightPerimeter z ∈ Set.Icc (0 : ℝ) 3 := by
   apply leftPerimeter_mem_Icc
-  change -z.1.re ≤ 0
+  change -z.val.re ≤ 0
   linarith
 
 theorem rightPerimeter_injective
-    {z w : boundary} (hz : 0 ≤ z.1.re) (hw : 0 ≤ w.1.re)
+    {z w : boundary} (hz : 0 ≤ z.val.re) (hw : 0 ≤ w.val.re)
     (hzw : rightPerimeter z = rightPerimeter w) :
     z = w := by
   have hneg :
-      (⟨-z.1, by
-          change maxAbs (-z.1) = 1
+      (⟨-z.val, by
+          change maxAbs (-z.val) = 1
           have hzBoundary := z.property
-          change maxAbs z.1 = 1 at hzBoundary
+          change maxAbs z.val = 1 at hzBoundary
           simpa only [maxAbs, Complex.neg_re, Complex.neg_im, abs_neg] using
             hzBoundary⟩ : boundary) =
-        ⟨-w.1, by
-          change maxAbs (-w.1) = 1
+        ⟨-w.val, by
+          change maxAbs (-w.val) = 1
           have hwBoundary := w.property
-          change maxAbs w.1 = 1 at hwBoundary
+          change maxAbs w.val = 1 at hwBoundary
           simpa only [maxAbs, Complex.neg_re, Complex.neg_im, abs_neg] using
             hwBoundary⟩ := by
     apply leftPerimeter_injective
-    · change -z.1.re ≤ 0
+    · change -z.val.re ≤ 0
       linarith
-    · change -w.1.re ≤ 0
+    · change -w.val.re ≤ 0
       linarith
     · exact hzw
   apply Subtype.ext
-  have := congrArg (fun q : boundary ↦ q.1) hneg
+  have := congrArg (fun q : boundary ↦ q.val) hneg
   dsimp at this
   exact neg_injective this
 
@@ -2446,7 +2446,7 @@ theorem rightPerimeter_firstOldArc_last (r : ℕ) (hr : 0 < r) :
   norm_num
 
 theorem exists_finalOldArc_of_re_nonpos
-    (l : ℕ) (hl : 0 < l) (z : boundary) (hz : z.1.re ≤ 0) :
+    (l : ℕ) (hl : 0 < l) (z : boundary) (hz : z.val.re ≤ 0) :
     ∃ s : Set.Icc (0 : ℝ) l, finalOldArc l hl s = z := by
   let : PreconnectedSpace (Set.Icc (0 : ℝ) l) :=
     isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
@@ -2466,7 +2466,7 @@ theorem exists_finalOldArc_of_re_nonpos
   exact hs
 
 theorem exists_firstOldArc_of_re_nonneg
-    (r : ℕ) (hr : 0 < r) (z : boundary) (hz : 0 ≤ z.1.re) :
+    (r : ℕ) (hr : 0 < r) (z : boundary) (hz : 0 ≤ z.val.re) :
     ∃ s : Set.Icc (0 : ℝ) r, firstOldArc r hr s = z := by
   let : PreconnectedSpace (Set.Icc (0 : ℝ) r) :=
     isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
@@ -2489,23 +2489,23 @@ theorem exists_firstOldArc_of_re_nonneg
 def finalArcParameter (l r : ℕ) :
     Set.Icc (0 : ℝ) (l + r) → Set.Icc (0 : ℝ) l :=
   fun x ↦
-    ⟨min x.1 l,
-      ⟨le_min x.2.1 (Nat.cast_nonneg l), min_le_right _ _⟩⟩
+    ⟨min x.val l,
+      ⟨le_min x.property.1 (Nat.cast_nonneg l), min_le_right _ _⟩⟩
 
 theorem continuous_finalArcParameter (l r : ℕ) :
     Continuous (finalArcParameter l r) := by
   apply continuous_induced_rng.2
-  exact continuous_subtype_val.min continuous_const
+  exact continuous_subtypeVal.min continuous_const
 
 /-- Clip and translate a combined parameter to the right child's old arc. -/
 def firstArcParameter (l r : ℕ) :
     Set.Icc (0 : ℝ) (l + r) → Set.Icc (0 : ℝ) r :=
   fun x ↦
-    ⟨max (x.1 - l) 0,
+    ⟨max (x.val - l) 0,
       ⟨le_max_right _ _,
         max_le
           (by
-            have hx := x.2.2
+            have hx := x.property.2
             linarith)
           (Nat.cast_nonneg r)⟩⟩
 
@@ -2513,7 +2513,7 @@ theorem continuous_firstArcParameter (l r : ℕ) :
     Continuous (firstArcParameter l r) := by
   apply continuous_induced_rng.2
   exact
-    (continuous_subtype_val.sub continuous_const).max continuous_const
+    (continuous_subtypeVal.sub continuous_const).max continuous_const
 
 theorem finalOldArc_last_eq_firstOldArc_zero
     (l r : ℕ) (hl : 0 < l) (hr : 0 < r) :
@@ -2532,7 +2532,7 @@ noncomputable def outerArc
     (l r : ℕ) (hl : 0 < l) (hr : 0 < r) :
     C(Set.Icc (0 : ℝ) (l + r), boundary) where
   toFun x :=
-    if x.1 ≤ l then
+    if x.val ≤ l then
       finalOldArc l hl (finalArcParameter l r x)
     else
       firstOldArc r hr (firstArcParameter l r x)
@@ -2542,9 +2542,9 @@ noncomputable def outerArc
         (continuous_finalArcParameter l r))
       ((firstOldArc r hr).continuous.comp
         (continuous_firstArcParameter l r))
-      continuous_subtype_val continuous_const
+      continuous_subtypeVal continuous_const
     intro x hx
-    have hxValue : x.1 = l := hx
+    have hxValue : x.val = l := hx
     have hfinal :
         finalArcParameter l r x =
           (⟨l, by simp⟩ : Set.Icc (0 : ℝ) l) := by
@@ -2561,12 +2561,12 @@ noncomputable def outerArc
 
 theorem outerArc_apply_of_le
     (l r : ℕ) (hl : 0 < l) (hr : 0 < r)
-    (x : Set.Icc (0 : ℝ) (l + r)) (hx : x.1 ≤ l) :
+    (x : Set.Icc (0 : ℝ) (l + r)) (hx : x.val ≤ l) :
     outerArc l r hl hr x =
       finalOldArc l hl
-        ⟨x.1, ⟨x.2.1, hx⟩⟩ := by
+        ⟨x.val, ⟨x.property.1, hx⟩⟩ := by
   change
-    (if x.1 ≤ l then
+    (if x.val ≤ l then
       finalOldArc l hl (finalArcParameter l r x)
     else
       firstOldArc r hr (firstArcParameter l r x)) = _
@@ -2577,23 +2577,23 @@ theorem outerArc_apply_of_le
 
 theorem outerArc_apply_of_not_le
     (l r : ℕ) (hl : 0 < l) (hr : 0 < r)
-    (x : Set.Icc (0 : ℝ) (l + r)) (hx : ¬x.1 ≤ l) :
+    (x : Set.Icc (0 : ℝ) (l + r)) (hx : ¬x.val ≤ l) :
     outerArc l r hl hr x =
       firstOldArc r hr
-        ⟨x.1 - l,
+        ⟨x.val - l,
           ⟨by linarith,
             by
-              have hxUpper := x.2.2
+              have hxUpper := x.property.2
               linarith⟩⟩ := by
   change
-    (if x.1 ≤ l then
+    (if x.val ≤ l then
       finalOldArc l hl (finalArcParameter l r x)
     else
       firstOldArc r hr (firstArcParameter l r x)) = _
   rw [ite_eq_right hx]
   apply congrArg (firstOldArc r hr)
   apply Subtype.ext
-  simp only [firstArcParameter, max_eq_left (by linarith : 0 ≤ x.1 - l)]
+  simp only [firstArcParameter, max_eq_left (by linarith : 0 ≤ x.val - l)]
 
 @[simp]
 theorem outerArc_zero
@@ -2657,24 +2657,24 @@ theorem outerArc_surjective
     (l r : ℕ) (hl : 0 < l) (hr : 0 < r) :
     Function.Surjective (outerArc l r hl hr) := by
   intro z
-  rcases le_total z.1.re 0 with hzLeft | hzRight
+  rcases le_total z.val.re 0 with hzLeft | hzRight
   · obtain ⟨s, hs⟩ := exists_finalOldArc_of_re_nonpos l hl z hzLeft
     let x : Set.Icc (0 : ℝ) (l + r) :=
-      ⟨s.1, ⟨s.2.1, s.2.2.trans (by
+      ⟨s.val, ⟨s.property.1, s.property.2.trans (by
         have _hrNonneg : (0 : ℝ) ≤ r := Nat.cast_nonneg r
         linarith)⟩⟩
     refine ⟨x, ?_⟩
-    rw [outerArc_apply_of_le l r hl hr x s.2.2]
+    rw [outerArc_apply_of_le l r hl hr x s.property.2]
     simpa only [x] using hs
   · obtain ⟨s, hs⟩ := exists_firstOldArc_of_re_nonneg r hr z hzRight
     let x : Set.Icc (0 : ℝ) (l + r) :=
-      ⟨l + s.1, by
+      ⟨l + s.val, by
         constructor
-        · exact add_nonneg (Nat.cast_nonneg l) s.2.1
-        · linarith [s.2.2]⟩
+        · exact add_nonneg (Nat.cast_nonneg l) s.property.1
+        · linarith [s.property.2]⟩
     refine ⟨x, ?_⟩
-    by_cases hsZero : s.1 = 0
-    · have hxValue : x.1 = l := by
+    by_cases hsZero : s.val = 0
+    · have hxValue : x.val = l := by
         dsimp [x]
         linarith
       have hx :
@@ -2693,9 +2693,9 @@ theorem outerArc_surjective
         finalOldArc_last_eq_firstOldArc_zero l r hl hr]
       rw [← hsSubtype]
       exact hs
-    · have hxNot : ¬x.1 ≤ l := by
+    · have hxNot : ¬x.val ≤ l := by
         dsimp [x]
-        have hsPos : 0 < s.1 := lt_of_le_of_ne s.2.1 (Ne.symm hsZero)
+        have hsPos : 0 < s.val := lt_of_le_of_ne s.property.1 (Ne.symm hsZero)
         linarith
       rw [outerArc_apply_of_not_le l r hl hr x hxNot]
       simpa only [x, add_sub_cancel_left] using hs
@@ -2703,16 +2703,16 @@ theorem outerArc_surjective
 theorem outerArc_cross_endpoints
     (l r : ℕ) (hl : 0 < l) (hr : 0 < r)
     (x y : Set.Icc (0 : ℝ) (l + r))
-    (hx : x.1 ≤ l) (hy : ¬y.1 ≤ l)
+    (hx : x.val ≤ l) (hy : ¬y.val ≤ l)
     (hxy : outerArc l r hl hr x = outerArc l r hl hr y) :
-    x.1 = 0 ∧ y.1 = l + r := by
+    x.val = 0 ∧ y.val = l + r := by
   let sx : Set.Icc (0 : ℝ) l :=
-    ⟨x.1, ⟨x.2.1, hx⟩⟩
+    ⟨x.val, ⟨x.property.1, hx⟩⟩
   let ty : Set.Icc (0 : ℝ) r :=
-    ⟨y.1 - l,
+    ⟨y.val - l,
       ⟨by linarith,
         by
-          have hyUpper := y.2.2
+          have hyUpper := y.property.2
           linarith⟩⟩
   have harc :
       finalOldArc l hl sx = firstOldArc r hr ty := by
@@ -2720,13 +2720,13 @@ theorem outerArc_cross_endpoints
       outerArc_apply_of_not_le l r hl hr y hy] at hxy
     simpa only [sx, ty] using hxy
   have hre :=
-    congrArg (fun q : boundary ↦ q.1.re) harc
+    congrArg (fun q : boundary ↦ q.val.re) harc
   have hsNonpos := finalOldArc_re_nonpos l hl sx
   have htNonneg := firstOldArc_re_nonneg r hr ty
-  have hsZero : (finalOldArc l hl sx).1.re = 0 := by
+  have hsZero : (finalOldArc l hl sx).val.re = 0 := by
     apply le_antisymm hsNonpos
     linarith
-  have htZero : (firstOldArc r hr ty).1.re = 0 := by
+  have htZero : (firstOldArc r hr ty).val.re = 0 := by
     apply le_antisymm
     · linarith
     · exact htNonneg
@@ -2734,14 +2734,14 @@ theorem outerArc_cross_endpoints
     (finalOldArc_re_eq_zero_iff_endpoint l hl sx).mp hsZero
   have htEndpoint :=
     (firstOldArc_re_eq_zero_iff_endpoint r hr ty).mp htZero
-  have htNotZero : ty.1 ≠ 0 := by
+  have htNotZero : ty.val ≠ 0 := by
     intro ht
     apply hy
     dsimp [ty] at ht
     linarith
-  have htLast : ty.1 = r :=
+  have htLast : ty.val = r :=
     htEndpoint.resolve_left htNotZero
-  have hsNotLast : sx.1 ≠ l := by
+  have hsNotLast : sx.val ≠ l := by
     intro hsLast
     have hsEq :
         sx = (⟨l, by simp only [mem_Icc, Nat.cast_nonneg, Std.le_refl,
@@ -2751,10 +2751,10 @@ theorem outerArc_cross_endpoints
         ty = (⟨r, by simp only [mem_Icc, Nat.cast_nonneg, Std.le_refl,
           and_self]⟩ : Set.Icc (0 : ℝ) r) :=
       Subtype.ext htLast
-    have him := congrArg (fun q : boundary ↦ q.1.im) harc
+    have him := congrArg (fun q : boundary ↦ q.val.im) harc
     rw [hsEq, htEq, finalOldArc_last_im, firstOldArc_last_im] at him
     norm_num at him
-  have hsFirst : sx.1 = 0 :=
+  have hsFirst : sx.val = 0 :=
     hsEndpoint.resolve_right hsNotLast
   constructor
   · exact hsFirst
@@ -2766,20 +2766,20 @@ theorem outerArc_eq_imp_endpointIdent
     (x y : Set.Icc (0 : ℝ) (l + r))
     (hxy : outerArc l r hl hr x = outerArc l r hl hr y) :
     x = y ∨
-      (x.1 = 0 ∧ y.1 = l + r) ∨
-      (x.1 = l + r ∧ y.1 = 0) := by
-  by_cases hx : x.1 ≤ l
-  · by_cases hy : y.1 ≤ l
+      (x.val = 0 ∧ y.val = l + r) ∨
+      (x.val = l + r ∧ y.val = 0) := by
+  by_cases hx : x.val ≤ l
+  · by_cases hy : y.val ≤ l
     · left
       have hxy' := hxy
       rw [outerArc_apply_of_le l r hl hr x hx,
         outerArc_apply_of_le l r hl hr y hy] at hxy'
       have hparameters := finalOldArc_injective l hl hxy'
       apply Subtype.ext
-      exact congrArg (fun q : Set.Icc (0 : ℝ) l ↦ q.1) hparameters
+      exact congrArg (fun q : Set.Icc (0 : ℝ) l ↦ q.val) hparameters
     · exact Or.inr (Or.inl
         (outerArc_cross_endpoints l r hl hr x y hx hy hxy))
-  · by_cases hy : y.1 ≤ l
+  · by_cases hy : y.val ≤ l
     · have hcross :=
         outerArc_cross_endpoints l r hl hr y x hy hx hxy.symm
       exact Or.inr (Or.inr ⟨hcross.2, hcross.1⟩)
@@ -2789,7 +2789,7 @@ theorem outerArc_eq_imp_endpointIdent
         outerArc_apply_of_not_le l r hl hr y hy] at hxy'
       have hparameters := firstOldArc_injective r hr hxy'
       have hvalues :=
-        congrArg (fun q : Set.Icc (0 : ℝ) r ↦ q.1) hparameters
+        congrArg (fun q : Set.Icc (0 : ℝ) r ↦ q.val) hparameters
       apply Subtype.ext
       push_cast at hvalues ⊢
       linarith
@@ -2805,9 +2805,9 @@ def outerEndpointParameter :
     C(Set.Icc (0 : ℝ) (0 + (l + r)),
       Set.Icc (0 : ℝ) (l + r)) where
   toFun x :=
-    ⟨x.1, by simpa only [zero_add] using x.2⟩
+    ⟨x.val, by simpa only [zero_add] using x.property⟩
   continuous_toFun :=
-    continuous_induced_rng.2 continuous_subtype_val
+    continuous_induced_rng.2 continuous_subtypeVal
 
 /-- The outer path with the syntactic endpoint interval used by `AddCircle.EndpointIdent`. -/
 noncomputable def outerEndpointArc :
@@ -2820,7 +2820,7 @@ theorem outerEndpointArc_apply
     (x : Set.Icc (0 : ℝ) (0 + (l + r))) :
     outerEndpointArc l r hl hr x =
       outerArc l r hl hr
-        ⟨x.1, by simpa only [zero_add] using x.2⟩ :=
+        ⟨x.val, by simpa only [zero_add] using x.property⟩ :=
   rfl
 
 theorem outerArc_endpointIdent
@@ -2852,7 +2852,7 @@ theorem outerBoundaryQuotMap_surjective :
   intro z
   obtain ⟨x, hx⟩ := outerArc_surjective l r hl hr z
   let x' : Set.Icc (0 : ℝ) (0 + (l + r)) :=
-    ⟨x.1, by simpa only [zero_add] using x.2⟩
+    ⟨x.val, by simpa only [zero_add] using x.property⟩
   refine ⟨Quot.mk _ x', ?_⟩
   exact hx
 
@@ -2867,9 +2867,9 @@ theorem outerBoundaryQuotMap_injective :
             outerEndpointArc l r hl hr x =
               outerEndpointArc l r hl hr y at hq
           let x' : Set.Icc (0 : ℝ) (l + r) :=
-            ⟨x.1, by simpa only [zero_add] using x.2⟩
+            ⟨x.val, by simpa only [zero_add] using x.property⟩
           let y' : Set.Icc (0 : ℝ) (l + r) :=
-            ⟨y.1, by simpa only [zero_add] using y.2⟩
+            ⟨y.val, by simpa only [zero_add] using y.property⟩
           have hq' :
               outerArc l r hl hr x' =
                 outerArc l r hl hr y' :=

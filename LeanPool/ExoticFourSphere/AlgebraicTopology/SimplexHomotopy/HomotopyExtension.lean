@@ -44,7 +44,7 @@ lemma extend_at_endpoint (f : C(I × X, Y)) (g : C(X, Y)) (u : C(I × X, Y))
       rw [q x.1 _ o]
       exact congrArg f (Prod.ext b rfl)
   have i : IsClosed V := (isClosed_eq (by fun_prop) continuous_const).union
-    (p.closed.preimage (continuous_snd.comp (continuous_subtype_val.comp continuous_snd)))
+    (p.closed.preimage (continuous_snd.comp (continuous_subtypeVal.comp continuous_snd)))
   have l : IsClosed L := isClosed_eq (by fun_prop) continuous_const
   have j : V ∪ L = univ := by
     apply eq_univ_of_forall

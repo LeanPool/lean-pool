@@ -252,7 +252,7 @@ theorem verticesConnected_iff (C : Contraction nf nA κ) :
   · intro hC h w
     exact (key _ _).mp (hC _ _)
   · intro h u w
-    have hN : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le _) u.2
+    have hN : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le _) u.isLt
     exact (LoopBound.reflTransGen_joined_symm ((key _ _).mpr (h hN u))).trans
       ((key _ _).mpr (h hN w))
 
@@ -281,8 +281,8 @@ theorem isOnePI_iff_onePIE (C : Contraction nf nA κ) :
 /-- Externals attached (X₁₆) is decidable. -/
 scoped instance instDecidableExternalsAttached (C : Contraction nf nA κ) :
     Decidable (ExternalsAttached C) :=
-  inferInstanceAs (Decidable ((∀ i j : Fin nf, C.1.1 (.inl i) ≠ .inl j) ∧
-    ∀ i j : Fin nA, C.1.2 (.inl i) ≠ .inl j))
+  inferInstanceAs (Decidable ((∀ i j : Fin nf, C.val.1 (.inl i) ≠ .inl j) ∧
+    ∀ i j : Fin nA, C.val.2 (.inl i) ≠ .inl j))
 
 /-- One-particle irreducibility (X₁₈) is decidable, through `isOnePI_iff_onePIE`. -/
 scoped instance instDecidableIsOnePI (C : Contraction nf nA κ) : Decidable (IsOnePI C) :=

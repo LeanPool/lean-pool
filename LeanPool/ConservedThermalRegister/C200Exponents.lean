@@ -50,7 +50,7 @@ theorem packing_exp (K L d m : ℕ) {r B τ : ℝ} (hB : 0 ≤ B) (hm : (m : ℝ
   have vol : V ^ (2 * K) ≤ Real.exp (τ * L) := by
     rw [← Real.exp_log (pow_pos vp _), Real.log_pow]; exact Real.exp_le_exp.mpr ll
   have denom : (Fintype.card (G L) : ℝ) = Real.exp ((L : ℝ) * Real.log 2) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2), ZMod.card]; push_cast; rfl
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2), ZMod.card]; push_cast; rfl
   rw [denom, div_le_iff₀ (Real.exp_pos _)]
   change 2 * (2 * (m : ℝ) - 1) * (⌈A⌉₊ * (4 * (d ^ 2) + 1) ^ (2 * K) : ℕ) ≤ _
   push_cast
@@ -92,7 +92,7 @@ theorem common_slope {R k : ℕ} {u T : Fin R → ℝ} {blank : Fin R} {read : F
   refine ⟨a, div_pos (neg_pos.mpr (Real.log_neg hp hs)) nn, ?_⟩
   intro t
   have eq : Real.exp (-a * ((t : ℝ) * P.n)) = H ^ t := by
-    rw [show -a * ((t : ℝ) * P.n) = t * Real.log H by dsimp [a]; field_simp, Real.exp_nat_mul,
+    rw [show -a * ((t : ℝ) * P.n) = t * Real.log H by dsimp [a]; field_simp, Real.exp_natCast_mul,
       Real.exp_log hp]
   rw [eq]
   exact
@@ -107,7 +107,7 @@ theorem outer_exponent {a γ : ℝ} (ha : 0 < a) (hγ : 0 < γ) (L n s d : ℕ)
     (span : (d : ℝ) ≤ 2 * (L : ℝ) * n) :
     (2 : ℝ) ^ n * (Real.exp (-a * L)) ^ s ≤ Real.exp (-(a * γ / 4) * d) :=
   by
-  rw [← Real.exp_nat_mul, ← Real.exp_log (by norm_num : (0 : ℝ) < 2), ← Real.exp_nat_mul, ←
+  rw [← Real.exp_natCast_mul, ← Real.exp_log (by norm_num : (0 : ℝ) < 2), ← Real.exp_natCast_mul, ←
     Real.exp_add]
   apply Real.exp_le_exp.mpr
   nlinarith [mul_le_mul_of_nonneg_right hL (Nat.cast_nonneg n : 0 ≤ (n : ℝ)),

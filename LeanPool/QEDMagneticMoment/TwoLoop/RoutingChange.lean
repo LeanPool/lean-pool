@@ -153,7 +153,7 @@ theorem chordRank_lt_of_label_lt {f g : Line C} (hf : IsChord f) (h : f.label < 
   exact ⟨hx.1, hx.2.trans h⟩
 
 theorem chordRank_injective :
-    Function.Injective fun g : {g : Line C // IsChord g} => chordRank g.1 := by
+    Function.Injective fun g : {g : Line C // IsChord g} => chordRank g.val := by
   rintro ⟨f, hf⟩ ⟨g, hg⟩ h
   simp only at h
   rcases lt_trichotomy f.label g.label with hlt | heq | hgt
@@ -164,7 +164,7 @@ theorem chordRank_injective :
 open scoped Classical in
 /-- The chords, numbered by increasing label. -/
 noncomputable def chordEquiv : {g : Line C // IsChord g} ≃ Fin (loopCount C) :=
-  Equiv.ofBijective (fun g => ⟨chordRank g.1, card_chordsBelow_lt g.2⟩) <| by
+  Equiv.ofBijective (fun g => ⟨chordRank g.val, card_chordsBelow_lt g.property⟩) <| by
     rw [Fintype.bijective_iff_injective_and_card]
     refine ⟨fun x y h => chordRank_injective (congrArg Fin.val h), ?_⟩
     rw [Fintype.card_fin, Fintype.card_subtype]
@@ -173,7 +173,7 @@ noncomputable def chordEquiv : {g : Line C // IsChord g} ≃ Fin (loopCount C) :
 /-- Loop momenta realizing given momenta on the chords. -/
 noncomputable def chordValues {L : ℕ} (hL : loopCount C = L) (k : Line C → Fin 4 → ℝ) :
     Fin L → Fin 4 → ℝ :=
-  fun r => k ((chordEquiv (C := C)).symm (Fin.cast hL.symm r)).1
+  fun r => k ((chordEquiv (C := C)).symm (Fin.cast hL.symm r)).val
 
 theorem chordMomentum_chordValues {L : ℕ} (hL : loopCount C = L) (k : Line C → Fin 4 → ℝ)
     {g : Line C} (hg : IsChord g) : chordMomentum (chordValues hL k) g = k g := by
@@ -185,7 +185,7 @@ theorem chordMomentum_chordValues {L : ℕ} (hL : loopCount C = L) (k : Line C �
   have : (chordEquiv (C := C)).symm ⟨_, h⟩ = ⟨g, hg⟩ :=
     (Equiv.symm_apply_eq _).mpr (Fin.ext (by simp [chordEquiv, chordRank]))
   simp only [chordValues, Fin.cast_eq_self]
-  convert congrArg (fun x : {g : Line C // IsChord g} => k x.1) this
+  convert congrArg (fun x : {g : Line C // IsChord g} => k x.val) this
 
 theorem chordValues_chordMomentum {L : ℕ} (hL : loopCount C = L) (ℓ : Fin L → Fin 4 → ℝ) :
     chordValues hL (fun g => chordMomentum ℓ g) = ℓ := by
@@ -194,7 +194,7 @@ theorem chordValues_chordMomentum {L : ℕ} (hL : loopCount C = L) (ℓ : Fin L 
   set g := (chordEquiv (C := C)).symm r with hg
   have hr : chordEquiv g = r := by rw [hg, Equiv.apply_symm_apply]
   classical
-  have h := card_chordsBelow_lt g.2
+  have h := card_chordsBelow_lt g.property
   simp only [chordValues, Fin.cast_eq_self, ← hg]
   unfold chordMomentum
   simp only [h, ↓reduceDIte]
@@ -202,7 +202,7 @@ theorem chordValues_chordMomentum {L : ℕ} (hL : loopCount C = L) (ℓ : Fin L 
 
 theorem chordValues_congr {L : ℕ} (hL : loopCount C = L) {k k' : Line C → Fin 4 → ℝ}
     (h : ∀ g, IsChord g → k g = k' g) : chordValues hL k = chordValues hL k' :=
-  funext fun _ => h _ ((chordEquiv (C := C)).symm _).2
+  funext fun _ => h _ ((chordEquiv (C := C)).symm _).property
 
 /-- The routing gives the chords their loop momenta. -/
 theorem chordValues_lineMomentum₂ {L : ℕ} (hL : loopCount C = L) (pOut pIn : Fin nf → Fin 4 → ℝ)

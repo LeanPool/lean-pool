@@ -949,42 +949,42 @@ lemma exists_binTree_of_isCompleteCode :
 theorem closure_SV_eq_top : Subgroup.closure thompsonGeneratorSet = ⊤ := by
   rw [eq_top_iff]
   intro g _
-  obtain ⟨N, hN⟩ := g.2
+  obtain ⟨N, hN⟩ := g.property
   classical
   let tA := fullTree N
-  have htA_len : ∀ i : Fin tA.leaves.length, (tA.leaves[i.1]'i.2).length = N :=
-    fun i => fullTree_leaf_length N (List.getElem_mem i.2)
+  have htA_len : ∀ i : Fin tA.leaves.length, (tA.leaves[i.val]'i.isLt).length = N :=
+    fun i => fullTree_leaf_length N (List.getElem_mem i.isLt)
   let B : List (List Bool) :=
     List.ofFn fun i : Fin tA.leaves.length =>
-      Classical.choose (hN (tA.leaves[i.1]'i.2) (htA_len i))
+      Classical.choose (hN (tA.leaves[i.val]'i.isLt) (htA_len i))
   have hB_spec : ∀ (k : ℕ) (hk : k < tA.leaves.length) (η : Cantor),
-      g.1 (prepend (tA.leaves[k]'hk) η) =
+      g.val (prepend (tA.leaves[k]'hk) η) =
         prepend (B[k]'(by simpa only [B, List.length_ofFn] using hk)) η := by
     intro k hk η
     simpa [B] using Classical.choose_spec (hN (tA.leaves[k]'hk) (htA_len ⟨k, hk⟩)) η
   have hB_code : IsCompleteCode B := by
     intro ξ
-    obtain ⟨i₀, hi₀, huniq⟩ := isCompleteCode_leaves tA (g⁻¹.1 ξ)
-    let j₀ : Fin B.length := ⟨i₀.1, by simp [B]⟩
-    have hj₀_match : matchPrefix (B[j₀.1]'j₀.2) ξ ≠ none := by
+    obtain ⟨i₀, hi₀, huniq⟩ := isCompleteCode_leaves tA (g⁻¹.val ξ)
+    let j₀ : Fin B.length := ⟨i₀.val, by simp [B]⟩
+    have hj₀_match : matchPrefix (B[j₀.val]'j₀.isLt) ξ ≠ none := by
       rw [matchPrefix_ne_none_iff]
       obtain ⟨η, hη⟩ := matchPrefix_ne_none_iff.mp hi₀
       refine ⟨η, ?_⟩
-      have h1 := hB_spec i₀.1 i₀.2 η
-      change g.1 (prepend (tA.leaves[i₀.1]'i₀.2) η) = prepend (B[j₀.1]'j₀.2) η at h1
+      have h1 := hB_spec i₀.val i₀.isLt η
+      change g.val (prepend (tA.leaves[i₀.val]'i₀.isLt) η) = prepend (B[j₀.val]'j₀.isLt) η at h1
       rw [← h1, hη, V_apply_inv_self]
     refine ⟨j₀, hj₀_match, ?_⟩
     intro j hj
-    change matchPrefix (B[j.1]'j.2) ξ ≠ none at hj
+    change matchPrefix (B[j.val]'j.isLt) ξ ≠ none at hj
     obtain ⟨η, hη⟩ := matchPrefix_ne_none_iff.mp hj
-    have hj_tA : j.1 < tA.leaves.length := by simpa [B] using j.2
-    have h1 := hB_spec j.1 hj_tA η
-    have hpre : prepend (tA.leaves[j.1]'hj_tA) η = g⁻¹.1 ξ := by
-      apply g.1.injective
+    have hj_tA : j.val < tA.leaves.length := by simpa [B] using j.isLt
+    have h1 := hB_spec j.val hj_tA η
+    have hpre : prepend (tA.leaves[j.val]'hj_tA) η = g⁻¹.val ξ := by
+      apply g.val.injective
       rw [h1, hη, V_apply_inv_self]
-    have hj'_match : matchPrefix (tA.leaves[j.1]'hj_tA) (g⁻¹.1 ξ) ≠ none :=
+    have hj'_match : matchPrefix (tA.leaves[j.val]'hj_tA) (g⁻¹.val ξ) ≠ none :=
       matchPrefix_ne_none_iff.mpr ⟨η, hpre⟩
-    have heq := huniq ⟨j.1, hj_tA⟩ hj'_match
+    have heq := huniq ⟨j.val, hj_tA⟩ hj'_match
     exact Fin.ext (by dsimp only [j₀]; rw [← heq])
   let M : ℕ := (B.map List.length).foldr max 0
   have hB_le : ∀ u ∈ B, u.length ≤ M :=
@@ -1002,26 +1002,26 @@ theorem closure_SV_eq_top : Subgroup.closure thompsonGeneratorSet = ⊤ := by
     apply v_eq_of_prepend_complete (isCompleteCode_leaves tA)
     intro k hk η
     rw [hB_spec k hk η]
-    have hinv : (fTree tA)⁻¹.1 (prepend (tA.leaves[k]'hk) η) =
+    have hinv : (fTree tA)⁻¹.val (prepend (tA.leaves[k]'hk) η) =
         prepend ((rightCombTree tA.numLeaves).leaves[k]'(by
           rw [rightCombTree_leaves_length hn_pos]; exact hk)) η := by
-      apply (fTree tA).1.injective
+      apply (fTree tA).val.injective
       rw [V_apply_inv_self, fTree_prepend tA k hk η]
     rw [V_mul_apply, V_mul_apply, hinv, permComb_prepend tA.numLeaves hn_pos σ k hk η]
-    have hσ_lt : (σ ⟨k, hk⟩).1 < tB.leaves.length := by
-      have hlt_A : (σ ⟨k, hk⟩).1 < tA.numLeaves := (σ ⟨k, hk⟩).2
+    have hσ_lt : (σ ⟨k, hk⟩).val < tB.leaves.length := by
+      have hlt_A : (σ ⟨k, hk⟩).val < tA.numLeaves := (σ ⟨k, hk⟩).isLt
       have hn' : tA.numLeaves = tB.leaves.length := hn
       omega
     have hrc_eq :
-        (rightCombTree tA.numLeaves).leaves[(σ ⟨k, hk⟩).1]'(by
-          rw [rightCombTree_leaves_length hn_pos]; exact (σ ⟨k, hk⟩).2) =
-        (rightCombTree tB.numLeaves).leaves[(σ ⟨k, hk⟩).1]'(by
+        (rightCombTree tA.numLeaves).leaves[(σ ⟨k, hk⟩).val]'(by
+          rw [rightCombTree_leaves_length hn_pos]; exact (σ ⟨k, hk⟩).isLt) =
+        (rightCombTree tB.numLeaves).leaves[(σ ⟨k, hk⟩).val]'(by
           rw [rightCombTree_leaves_length tB.numLeaves_pos]; exact hσ_lt) :=
       getElem_congr_coll (by rw [hn]) _ _
-    rw [hrc_eq, fTree_prepend tB (σ ⟨k, hk⟩).1 hσ_lt η]
+    rw [hrc_eq, fTree_prepend tB (σ ⟨k, hk⟩).val hσ_lt η]
     have hkB : k < B.length := by simpa only [B, List.length_ofFn] using hk
-    have hσ_val : (σ ⟨k, hk⟩).1 = (eB ⟨k, hkB⟩).1 := rfl
-    rw [getElem_congr_idx tB.leaves hσ_val hσ_lt (eB ⟨k, hkB⟩).2, ← heB ⟨k, hkB⟩]
+    have hσ_val : (σ ⟨k, hk⟩).val = (eB ⟨k, hkB⟩).val := rfl
+    rw [getElem_congr_idx tB.leaves hσ_val hσ_lt (eB ⟨k, hkB⟩).isLt, ← heB ⟨k, hkB⟩]
   rw [hg_eq]
   exact mul_mem (mul_mem (fTree_mem_closure_SV tB) (permComb_mem_closure_SV _ hn_pos σ))
     (inv_mem (fTree_mem_closure_SV tA))
@@ -1034,7 +1034,7 @@ instance countable_V : Countable ↥V := by
   obtain ⟨S, hcl, hfin⟩ := Group.fg_iff.mp fg_V
   classical
   let F : Finset ↥V := hfin.toFinset
-  let f : Fin F.card → ↥V := fun i => (F.equivFin.symm i).1
+  let f : Fin F.card → ↥V := fun i => (F.equivFin.symm i).val
   let φ : FreeGroup (Fin F.card) →* ↥V := FreeGroup.lift f
   have hsurj : Function.Surjective φ := by
     intro g
@@ -1059,15 +1059,15 @@ instance countable_V : Countable ↥V := by
 
 /-- The subgroup preserving the two first-level cylinders. -/
 def H₀ : Subgroup ↥V where
-  carrier := {h | ∀ η : Cantor, (h.1 η) 0 = η 0}
+  carrier := {h | ∀ η : Cantor, (h.val η) 0 = η 0}
   one_mem' _ := rfl
-  mul_mem' {h₁ h₂} hh₁ hh₂ η := (hh₁ (h₂.1 η)).trans (hh₂ η)
+  mul_mem' {h₁ h₂} hh₁ hh₂ η := (hh₁ (h₂.val η)).trans (hh₂ η)
   inv_mem' {h} hh η := by
-    have h1 : (h.1 (h⁻¹.1 η)) 0 = (h⁻¹.1 η) 0 := hh (h⁻¹.1 η)
+    have h1 : (h.val (h⁻¹.val η)) 0 = (h⁻¹.val η) 0 := hh (h⁻¹.val η)
     rw [V_apply_inv_self] at h1
     exact h1.symm
 
-@[simp] lemma mem_H0_iff {h : ↥V} : h ∈ H₀ ↔ ∀ η : Cantor, (h.1 η) 0 = η 0 := Iff.rfl
+@[simp] lemma mem_H0_iff {h : ↥V} : h ∈ H₀ ↔ ∀ η : Cantor, (h.val η) 0 = η 0 := Iff.rfl
 
 /-- The two embedded lists of Thompson generators for the first-level stabilizer. -/
 def stabilizerGenerators : List ↥V := thompsonGenerators.map ι₀ ++ thompsonGenerators.map ι₁
@@ -1090,76 +1090,76 @@ theorem mem_H0_iff_mem_closure_S_H0 (h : ↥V) :
     h ∈ H₀ ↔ h ∈ Subgroup.closure stabilizerGeneratorSet := by
   constructor
   · intro hh
-    have hh_fn : ∀ η : Cantor, (h.1 η) 0 = η 0 := mem_H0_iff.mp hh
-    have hh_inv : ∀ η : Cantor, (h⁻¹.1 η) 0 = η 0 := mem_H0_iff.mp (H₀.inv_mem hh)
+    have hh_fn : ∀ η : Cantor, (h.val η) 0 = η 0 := mem_H0_iff.mp hh
+    have hh_inv : ∀ η : Cantor, (h⁻¹.val η) 0 = η 0 := mem_H0_iff.mp (H₀.inv_mem hh)
     let g₀_perm : Equiv.Perm Cantor := {
-      toFun := fun η => btail (h.1 (bcons false η))
-      invFun := fun η => btail (h⁻¹.1 (bcons false η))
+      toFun := fun η => btail (h.val (bcons false η))
+      invFun := fun η => btail (h⁻¹.val (bcons false η))
       left_inv := fun η => by
-        have h0 : (h.1 (bcons false η)) 0 = false := hh_fn (bcons false η)
-        have hcons : bcons false (btail (h.1 (bcons false η))) = h.1 (bcons false η) := by
-          have := bcons_head_tail (h.1 (bcons false η))
+        have h0 : (h.val (bcons false η)) 0 = false := hh_fn (bcons false η)
+        have hcons : bcons false (btail (h.val (bcons false η))) = h.val (bcons false η) := by
+          have := bcons_head_tail (h.val (bcons false η))
           rwa [h0] at this
         dsimp only
         rw [hcons, V_inv_apply_self, btail_bcons]
       right_inv := fun η => by
-        have h0 : (h⁻¹.1 (bcons false η)) 0 = false := hh_inv (bcons false η)
-        have hcons : bcons false (btail (h⁻¹.1 (bcons false η))) = h⁻¹.1 (bcons false η) := by
-          have := bcons_head_tail (h⁻¹.1 (bcons false η))
+        have h0 : (h⁻¹.val (bcons false η)) 0 = false := hh_inv (bcons false η)
+        have hcons : bcons false (btail (h⁻¹.val (bcons false η))) = h⁻¹.val (bcons false η) := by
+          have := bcons_head_tail (h⁻¹.val (bcons false η))
           rwa [h0] at this
         dsimp only
         rw [hcons, V_apply_inv_self, btail_bcons]
     }
     have hg₀_V : IsV g₀_perm := by
-      obtain ⟨N, hN⟩ := h.2
+      obtain ⟨N, hN⟩ := h.property
       refine ⟨N, fun w hw => ?_⟩
       obtain ⟨v, hv⟩ := isV_at_mono (Nat.le_succ N) hN (false :: w) (by simp [hw])
       cases v with
       | nil =>
         exfalso
         have h1 := congrFun (hv (fun _ => true)) 0
-        have hlhs : (h.1 (prepend (false :: w) (fun _ => true))) 0 = false :=
+        have hlhs : (h.val (prepend (false :: w) (fun _ => true))) 0 = false :=
           hh_fn (prepend (false :: w) (fun _ => true))
         rw [hlhs] at h1
         exact Bool.false_ne_true h1
       | cons b v' =>
         refine ⟨v', fun η => ?_⟩
-        change btail (h.1 (prepend (false :: w) η)) = prepend v' η
+        change btail (h.val (prepend (false :: w) η)) = prepend v' η
         rw [hv η]
         rfl
     let g₁_perm : Equiv.Perm Cantor := {
-      toFun := fun η => btail (h.1 (bcons true η))
-      invFun := fun η => btail (h⁻¹.1 (bcons true η))
+      toFun := fun η => btail (h.val (bcons true η))
+      invFun := fun η => btail (h⁻¹.val (bcons true η))
       left_inv := fun η => by
-        have h0 : (h.1 (bcons true η)) 0 = true := hh_fn (bcons true η)
-        have hcons : bcons true (btail (h.1 (bcons true η))) = h.1 (bcons true η) := by
-          have := bcons_head_tail (h.1 (bcons true η))
+        have h0 : (h.val (bcons true η)) 0 = true := hh_fn (bcons true η)
+        have hcons : bcons true (btail (h.val (bcons true η))) = h.val (bcons true η) := by
+          have := bcons_head_tail (h.val (bcons true η))
           rwa [h0] at this
         dsimp only
         rw [hcons, V_inv_apply_self, btail_bcons]
       right_inv := fun η => by
-        have h0 : (h⁻¹.1 (bcons true η)) 0 = true := hh_inv (bcons true η)
-        have hcons : bcons true (btail (h⁻¹.1 (bcons true η))) = h⁻¹.1 (bcons true η) := by
-          have := bcons_head_tail (h⁻¹.1 (bcons true η))
+        have h0 : (h⁻¹.val (bcons true η)) 0 = true := hh_inv (bcons true η)
+        have hcons : bcons true (btail (h⁻¹.val (bcons true η))) = h⁻¹.val (bcons true η) := by
+          have := bcons_head_tail (h⁻¹.val (bcons true η))
           rwa [h0] at this
         dsimp only
         rw [hcons, V_apply_inv_self, btail_bcons]
     }
     have hg₁_V : IsV g₁_perm := by
-      obtain ⟨N, hN⟩ := h.2
+      obtain ⟨N, hN⟩ := h.property
       refine ⟨N, fun w hw => ?_⟩
       obtain ⟨v, hv⟩ := isV_at_mono (Nat.le_succ N) hN (true :: w) (by simp [hw])
       cases v with
       | nil =>
         exfalso
         have h1 := congrFun (hv (fun _ => false)) 0
-        have hlhs : (h.1 (prepend (true :: w) (fun _ => false))) 0 = true :=
+        have hlhs : (h.val (prepend (true :: w) (fun _ => false))) 0 = true :=
           hh_fn (prepend (true :: w) (fun _ => false))
         rw [hlhs] at h1
         exact Bool.false_ne_true h1.symm
       | cons b v' =>
         refine ⟨v', fun η => ?_⟩
-        change btail (h.1 (prepend (true :: w) η)) = prepend v' η
+        change btail (h.val (prepend (true :: w) η)) = prepend v' η
         rw [hv η]
         rfl
     let g₀ : ↥V := ⟨g₀_perm, hg₀_V⟩
@@ -1170,28 +1170,28 @@ theorem mem_H0_iff_mem_closure_S_H0 (h : ↥V) :
       cases h0 : ξ 0
       · have hξ : bcons false (btail ξ) = ξ := by
           have := bcons_head_tail ξ; rwa [h0] at this
-        have hbit : (h.1 ξ) 0 = false := (hh_fn ξ).trans h0
-        have heval : (if (if false == true then bcons true (g₁.1 (btail ξ)) else ξ) 0 == false
-            then bcons false (g₀.1 (btail
-              (if false == true then bcons true (g₁.1 (btail ξ)) else ξ)))
-            else if false == true then bcons true (g₁.1 (btail ξ)) else ξ) =
-            bcons false (btail (h.1 (bcons false (btail ξ)))) := by
+        have hbit : (h.val ξ) 0 = false := (hh_fn ξ).trans h0
+        have heval : (if (if false == true then bcons true (g₁.val (btail ξ)) else ξ) 0 == false
+            then bcons false (g₀.val (btail
+              (if false == true then bcons true (g₁.val (btail ξ)) else ξ)))
+            else if false == true then bcons true (g₁.val (btail ξ)) else ξ) =
+            bcons false (btail (h.val (bcons false (btail ξ)))) := by
           simp [h0, g₀, g₀_perm]
         rw [heval, hξ]
-        have := bcons_head_tail (h.1 ξ)
+        have := bcons_head_tail (h.val ξ)
         rw [hbit] at this
         exact this.symm
       · have hξ : bcons true (btail ξ) = ξ := by
           have := bcons_head_tail ξ; rwa [h0] at this
-        have hbit : (h.1 ξ) 0 = true := (hh_fn ξ).trans h0
-        have heval : (if (if true == true then bcons true (g₁.1 (btail ξ)) else ξ) 0 == false
-            then bcons false (g₀.1 (btail
-              (if true == true then bcons true (g₁.1 (btail ξ)) else ξ)))
-            else if true == true then bcons true (g₁.1 (btail ξ)) else ξ) =
-            bcons true (btail (h.1 (bcons true (btail ξ)))) := by
+        have hbit : (h.val ξ) 0 = true := (hh_fn ξ).trans h0
+        have heval : (if (if true == true then bcons true (g₁.val (btail ξ)) else ξ) 0 == false
+            then bcons false (g₀.val (btail
+              (if true == true then bcons true (g₁.val (btail ξ)) else ξ)))
+            else if true == true then bcons true (g₁.val (btail ξ)) else ξ) =
+            bcons true (btail (h.val (bcons true (btail ξ)))) := by
           simp [g₁, g₁_perm]
         rw [heval, hξ]
-        have := bcons_head_tail (h.1 ξ)
+        have := bcons_head_tail (h.val ξ)
         rw [hbit] at this
         exact this.symm
     have hiota0_mem : ∀ g : ↥V, ι₀ g ∈ Subgroup.closure stabilizerGeneratorSet := by

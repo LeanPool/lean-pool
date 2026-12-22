@@ -48,7 +48,7 @@ def horizonSet (t : ℝ) : Set (Icc (0 : ℝ) 1) := {x | Real.exp (-t) ≤ (x : 
 
 /-- The compactified time horizon set is measurable. -/
 theorem measurableSet_horizonSet (t : ℝ) : MeasurableSet (horizonSet t) :=
-  measurableSet_le measurable_const measurable_subtype_coe
+  measurableSet_le measurable_const measurable_subtypeVal
 
 /-- Membership of a compactified time in the horizon set is characterized by the time bound. -/
 theorem compactifyTime_mem_horizonSet {t u : ℝ} (hu : 0 ≤ u) :
@@ -78,14 +78,14 @@ theorem compactScalarRenewalLaw_null_level (θ : ℝ) (a : {a : ℝ // 0 < a})
       (x : ℝ) = Real.exp (-t)} = 0 := by
   rw [compactScalarRenewalLaw, ProbabilityMeasure.toMeasure_map,
     Measure.map_apply continuous_compactifyTime.measurable
-      (measurableSet_eq_fun measurable_subtype_coe measurable_const),
+      (measurableSet_eq_fun measurable_subtypeVal measurable_const),
     compactifyTime_preimage_level ht, measure_singleton]
 
 /-- The boundary of the horizon set is contained in its terminal level set. -/
 theorem frontier_horizonSet_subset (t : ℝ) :
     frontier (horizonSet t) ⊆ {x : Icc (0 : ℝ) 1 | (x : ℝ) = Real.exp (-t)} := by
   simpa only [frontier_Ici] using!
-    (continuous_subtype_val : Continuous (Subtype.val : Icc (0 : ℝ) 1 → ℝ)).frontier_preimage_subset
+    (continuous_subtypeVal : Continuous (Subtype.val : Icc (0 : ℝ) 1 → ℝ)).frontier_preimage_subset
       (Ici (Real.exp (-t)))
 
 /-- The tilted compact scalar renewal law gives zero mass to the horizon boundary. -/

@@ -192,7 +192,7 @@ theorem ringBand_X {n lo hi : ℕ} (hn : 102 ≤ n) (hhi : hi < ringK n)
     ((j - i : ℕ) : ℝ) * Real.pi by field_simp]
   have hexp : Complex.exp ((((j - i : ℕ) : ℝ) * Real.pi : ℝ) * Complex.I) = (-1) ^ (j - i) := by
     rw [show (((((j - i : ℕ) : ℝ) * Real.pi : ℝ)) : ℂ) * Complex.I =
-      ((j - i : ℕ) : ℂ) * (Real.pi * Complex.I) by push_cast; ring, Complex.exp_nat_mul,
+      ((j - i : ℕ) : ℂ) * (Real.pi * Complex.I) by push_cast; ring, Complex.exp_natCast_mul,
       Complex.exp_pi_mul_I]
   rw [hexp, ← Complex.ofReal_exp]
   have e : (1 : ℂ) - (Real.exp (-((ringN n lo : ℝ) * (ringHeight n j - ringHeight n i))) : ℂ) *

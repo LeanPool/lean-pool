@@ -7865,8 +7865,8 @@ private lemma symplecticLine_eq_invertible_symmetricGraphLine
   exact hhorizontal
 
 private lemma symplecticCanonicalLines_disjoint :
-    Disjoint (symmetricGraphLine K 0 0 0).1
-      (symplecticVerticalLine K).1 := by
+    Disjoint (symmetricGraphLine K 0 0 0).val
+      (symplecticVerticalLine K).val := by
   apply Submodule.disjoint_def.mpr
   intro w hwH hwV
   change w ∈ LinearMap.range
@@ -7893,10 +7893,10 @@ private lemma symplecticCanonicalLines_disjoint :
 private lemma symplecticVertical_mem_coordinateCenter_of_orthogonal
     {x y : K} (hxy : x ≠ 0 ∨ y ≠ 0)
     {v : SymplecticVector K}
-    (hv : v ∈ (symplecticVerticalLine K).1)
+    (hv : v ∈ (symplecticVerticalLine K).val)
     (horth : standardSymplecticForm K
       (symplecticHorizontalVector K x y) v = 0) :
-    v ∈ (coordinateCenterLine K x y hxy).1 := by
+    v ∈ (coordinateCenterLine K x y hxy).val := by
   change v ∈ LinearMap.range (symplecticVerticalLinearMap K) at hv
   obtain ⟨z, hz⟩ := hv
   have hv0 : v 0 = 0 := by
@@ -7938,18 +7938,18 @@ private lemma symplecticVertical_mem_coordinateCenter_of_orthogonal
 private lemma symplecticLine_eq_coordinateCenterLine_of_common_points
     (C : SymplecticLine K)
     (p q : SymplecticPoint K)
-    (hpH : p.1 ≤ (symmetricGraphLine K 0 0 0).1)
-    (hpC : p.1 ≤ C.1)
-    (hqV : q.1 ≤ (symplecticVerticalLine K).1)
-    (hqC : q.1 ≤ C.1) :
+    (hpH : p.val ≤ (symmetricGraphLine K 0 0 0).val)
+    (hpC : p.val ≤ C.val)
+    (hqV : q.val ≤ (symplecticVerticalLine K).val)
+    (hqC : q.val ≤ C.val) :
     ∃ (x y : K) (hxy : x ≠ 0 ∨ y ≠ 0),
       C = coordinateCenterLine K x y hxy := by
-  have hpos : 0 < Module.finrank K p.1 := by
-    rw [p.2]
+  have hpos : 0 < Module.finrank K p.val := by
+    rw [p.property]
     norm_num
   obtain ⟨u, hu⟩ :=
     Module.finrank_pos_iff_exists_ne_zero.mp hpos
-  have huhorizontal := hpH u.2
+  have huhorizontal := hpH u.property
   change
     (u : SymplecticVector K) ∈
       LinearMap.range (symmetricGraphLinearMap K 0 0 0)
@@ -7990,13 +7990,13 @@ private lemma symplecticLine_eq_coordinateCenterLine_of_common_points
         (u : SymplecticVector K) ∈
           (⊥ : Submodule K (SymplecticVector K)) :=
       (symplecticCanonicalLines_disjoint K).le_bot
-        ⟨hpH u.2, hqV u.2⟩
+        ⟨hpH u.property, hqV u.property⟩
     apply hu
     apply Subtype.ext
     simpa only [ZeroMemClass.coe_zero, ZeroMemClass.coe_eq_zero, Submodule.mem_bot] using hbot
   have hucenter :
       (u : SymplecticVector K) ∈
-        (coordinateCenterLine K x y hxy).1 := by
+        (coordinateCenterLine K x y hxy).val := by
     change
       (u : SymplecticVector K) ∈
         LinearMap.range (coordinateCenterLinearMap K x y)
@@ -8010,34 +8010,34 @@ private lemma symplecticLine_eq_coordinateCenterLine_of_common_points
           Matrix.cons_val_zero, one_mul,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, zero_mul, neg_zero]
   have hpcenter :
-      p.1 ≤ (coordinateCenterLine K x y hxy).1 := by
+      p.val ≤ (coordinateCenterLine K x y hxy).val := by
     intro v hv
     obtain ⟨a, ha⟩ := exists_smul_eq_of_finrank_eq_one
-      p.2 hu (⟨v, hv⟩ : p.1)
+      p.property hu (⟨v, hv⟩ : p.val)
     have hav : a • (u : SymplecticVector K) = v :=
       congrArg Subtype.val ha
     rw [← hav]
-    exact (coordinateCenterLine K x y hxy).1.smul_mem a hucenter
+    exact (coordinateCenterLine K x y hxy).val.smul_mem a hucenter
   have hqcenter :
-      q.1 ≤ (coordinateCenterLine K x y hxy).1 := by
+      q.val ≤ (coordinateCenterLine K x y hxy).val := by
     intro v hv
     apply symplecticVertical_mem_coordinateCenter_of_orthogonal
       K hxy (hqV hv)
     rw [← huvector]
-    exact C.2.2 (u : SymplecticVector K)
-      (hpC u.2) v (hqC hv)
+    exact C.property.2 (u : SymplecticVector K)
+      (hpC u.property) v (hqC hv)
   refine ⟨x, y, hxy, ?_⟩
   apply Subtype.ext
-  have hspanC : p.1 ⊔ q.1 = C.1 :=
+  have hspanC : p.val ⊔ q.val = C.val :=
     Submodule.eq_of_le_of_finrank_eq
       (sup_le hpC hqC)
-      ((symplecticPoint_sup_finrank K hpq).trans C.2.1.symm)
+      ((symplecticPoint_sup_finrank K hpq).trans C.property.1.symm)
   have hspanCenter :
-      p.1 ⊔ q.1 = (coordinateCenterLine K x y hxy).1 :=
+      p.val ⊔ q.val = (coordinateCenterLine K x y hxy).val :=
     Submodule.eq_of_le_of_finrank_eq
       (sup_le hpcenter hqcenter)
       ((symplecticPoint_sup_finrank K hpq).trans
-        (coordinateCenterLine K x y hxy).2.1.symm)
+        (coordinateCenterLine K x y hxy).property.1.symm)
   exact hspanC.symm.trans hspanCenter
 
 private lemma coordinateCenterLine_direction_det_ne_zero_of_ne
@@ -8113,13 +8113,13 @@ private lemma coordinateCenterLine_direction_det_ne_zero_of_ne
 private lemma symplecticAutomorphism_disjoint_iff
     (e : SymplecticAutomorphism K)
     (L M : SymplecticLine K) :
-    Disjoint (symplecticAutomorphismLine K e L).1
-        (symplecticAutomorphismLine K e M).1 ↔
-      Disjoint L.1 M.1 := by
+    Disjoint (symplecticAutomorphismLine K e L).val
+        (symplecticAutomorphismLine K e M).val ↔
+      Disjoint L.val M.val := by
   change
-    Disjoint (L.1.map e.toLinearEquiv.toLinearMap)
-        (M.1.map e.toLinearEquiv.toLinearMap) ↔
-      Disjoint L.1 M.1
+    Disjoint (L.val.map e.toLinearEquiv.toLinearMap)
+        (M.val.map e.toLinearEquiv.toLinearMap) ↔
+      Disjoint L.val M.val
   rw [disjoint_iff,
     ← Submodule.map_inf e.toLinearEquiv.toLinearMap
       e.toLinearEquiv.injective,
@@ -8130,22 +8130,22 @@ private lemma symplecticCanonical_line_no_three_common_centers
     (htwo : (2 : K) ≠ 0)
     (X : SymplecticLine K)
     (hXH :
-      Disjoint X.1 (symmetricGraphLine K 0 0 0).1)
+      Disjoint X.val (symmetricGraphLine K 0 0 0).val)
     (hXV :
-      Disjoint X.1 (symplecticVerticalLine K).1)
+      Disjoint X.val (symplecticVerticalLine K).val)
     (centers : Fin 3 → SymplecticLine K)
     (hcenters : Function.Injective centers)
     (hH : ∀ i : Fin 3,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symmetricGraphLine K 0 0 0).1 ∧
-          p.1 ≤ (centers i).1)
+        p.val ≤ (symmetricGraphLine K 0 0 0).val ∧
+          p.val ≤ (centers i).val)
     (hV : ∀ i : Fin 3,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symplecticVerticalLine K).1 ∧
-          p.1 ≤ (centers i).1)
+        p.val ≤ (symplecticVerticalLine K).val ∧
+          p.val ≤ (centers i).val)
     (hX : ∀ i : Fin 3,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ X.1 ∧ p.1 ≤ (centers i).1) :
+        p.val ≤ X.val ∧ p.val ≤ (centers i).val) :
     False := by
   classical
   obtain ⟨a, b, c, hXgraph, hdet⟩ :=
@@ -8198,20 +8198,20 @@ private lemma symplecticCanonical_line_no_three_common_centers
 private theorem symplecticLine_no_three_common_centers
     (htwo : (2 : K) ≠ 0)
     (Y Z X : SymplecticLine K)
-    (hYZ : Disjoint Y.1 Z.1)
-    (hXY : Disjoint X.1 Y.1)
-    (hXZ : Disjoint X.1 Z.1)
+    (hYZ : Disjoint Y.val Z.val)
+    (hXY : Disjoint X.val Y.val)
+    (hXZ : Disjoint X.val Z.val)
     (centers : Fin 3 → SymplecticLine K)
     (hcenters : Function.Injective centers)
     (hY : ∀ i : Fin 3,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ Y.1 ∧ p.1 ≤ (centers i).1)
+        p.val ≤ Y.val ∧ p.val ≤ (centers i).val)
     (hZ : ∀ i : Fin 3,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ Z.1 ∧ p.1 ≤ (centers i).1)
+        p.val ≤ Z.val ∧ p.val ≤ (centers i).val)
     (hX : ∀ i : Fin 3,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ X.1 ∧ p.1 ≤ (centers i).1) :
+        p.val ≤ X.val ∧ p.val ≤ (centers i).val) :
     False := by
   let e : SymplecticAutomorphism K :=
     symplecticLineNormalizer K Y Z hYZ
@@ -8408,21 +8408,21 @@ variable (K : Type*) [Field K]
 
 private def CharTwoLinePairAvoidance : Prop :=
   ∀ (Y Z X X' : SymplecticLine K),
-    Disjoint Y.1 Z.1 →
-    Disjoint X.1 Y.1 →
-    Disjoint X.1 Z.1 →
-    Disjoint X'.1 Y.1 →
-    Disjoint X'.1 Z.1 →
+    Disjoint Y.val Z.val →
+    Disjoint X.val Y.val →
+    Disjoint X.val Z.val →
+    Disjoint X'.val Y.val →
+    Disjoint X'.val Z.val →
     X ≠ X' →
     ∀ (C C' : Fin 2 → SymplecticLine K),
       Function.Injective C →
       Function.Injective C' →
       (∀ i : Fin 2,
         ∃ p : SymplecticPoint K,
-          p.1 ≤ Y.1 ∧ p.1 ≤ (C i).1) →
+          p.val ≤ Y.val ∧ p.val ≤ (C i).val) →
       (∀ i : Fin 2,
         ∃ p : SymplecticPoint K,
-          p.1 ≤ Z.1 ∧ p.1 ≤ (C i).1) →
+          p.val ≤ Z.val ∧ p.val ≤ (C i).val) →
       (∀ i : Fin 2,
         ∃ p : SymplecticPoint K,
           p.1 ≤ X.1 ∧ p.1 ≤ (C i).1) →

@@ -88,9 +88,9 @@ theorem cyc_locality (hν : Good ν) (hν' : Good ν') (x : Fin d → ℤ) {a b 
 
 theorem norm_le_one_of_mem_edge {e : Edge d} {z z' : Fin d → ℤ} (hz : e.Mem z) (hz' : e.Mem z') :
     ‖z - z'‖ ≤ 1 := by
-  obtain ⟨u, v, huv, hadj⟩ := e.2
-  have hz2 : z ∈ e.1 := hz
-  have hz2' : z' ∈ e.1 := hz'
+  obtain ⟨u, v, huv, hadj⟩ := e.property
+  have hz2 : z ∈ e.val := hz
+  have hz2' : z' ∈ e.val := hz'
   rw [huv, Sym2.mem_iff] at hz2 hz2'
   have hb : ‖u - v‖ ≤ 1 := by
     rw [pi_norm_le_iff_of_nonneg zero_le_one]

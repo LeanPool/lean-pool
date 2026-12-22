@@ -441,43 +441,43 @@ theorem Internal.coverEdge_pair_eq_of_map_data_eq {ι : Type v}
     rw [hsa] at hcoe
     exact Subtype.ext (mul_right_cancel hcoe)
   have hcoset : rightCosetMk
-        (MonoidHom.range (treeKuroshVertexInclusion G H d.1.2.1)) d.1.1 =
+        (MonoidHom.range (treeKuroshVertexInclusion G H d.val.2.1)) d.val.1 =
       rightCosetMk (MonoidHom.range
-        (treeKuroshVertexInclusion G H d.1.2.1)) e.1.1 := by
+        (treeKuroshVertexInclusion G H d.val.2.1)) e.val.1 := by
     exact Internal.coverSource_coset_eq_of_edge_eq G H hce
-      (he := d.2.1) (hf := e.2.1)
+      (he := d.property.1) (hf := e.property.1)
   rcases (rightCosetMk_eq_iff
-    (MonoidHom.range (treeKuroshVertexInclusion G H d.1.2.1)) _ _).1
+    (MonoidHom.range (treeKuroshVertexInclusion G H d.val.2.1)) _ _).1
       hcoset with ⟨k, hpk⟩
   rcases k.property with ⟨kk, hkk⟩
-  have hprod : treeKuroshProductToH G H d.1.1 *
+  have hprod : treeKuroshProductToH G H d.val.1 *
         treeKuroshProductToH G H (k : CoverSource G H) =
-      treeKuroshProductToH G H e.1.1 := by
+      treeKuroshProductToH G H e.val.1 := by
     simpa only [map_mul] using congrArg (treeKuroshProductToH G H) hpk
   have hkphi : treeKuroshProductToH G H (k : CoverSource G H) = 1 := by
-    have hprod' : treeKuroshProductToH G H d.1.1 *
+    have hprod' : treeKuroshProductToH G H d.val.1 *
           treeKuroshProductToH G H (k : CoverSource G H) =
-        treeKuroshProductToH G H d.1.1 := by
+        treeKuroshProductToH G H d.val.1 := by
       simpa [hphi] using hprod
     exact mul_left_cancel (hprod'.trans (by simp))
   have hkk1 : kk = 1 := by
     apply Subtype.ext
     calc
       (kk : H) = treeKuroshProductToH G H
-          (treeKuroshVertexInclusion G H d.1.2.1 kk) :=
-        (treeKuroshProductToH_vertex G H d.1.2.1 kk).symm
+          (treeKuroshVertexInclusion G H d.val.2.1 kk) :=
+        (treeKuroshProductToH_vertex G H d.val.2.1 kk).symm
       _ = treeKuroshProductToH G H (k : CoverSource G H) := by rw [hkk]
       _ = 1 := hkphi
   have hk1 : (k : CoverSource G H) = 1 := by
     calc
-      (k : CoverSource G H) = treeKuroshVertexInclusion G H d.1.2.1 kk := hkk.symm
-      _ = treeKuroshVertexInclusion G H d.1.2.1 1 := by rw [hkk1]
+      (k : CoverSource G H) = treeKuroshVertexInclusion G H d.val.2.1 kk := hkk.symm
+      _ = treeKuroshVertexInclusion G H d.val.2.1 1 := by rw [hkk1]
       _ = 1 := by simp
-  have hp : d.1.1 = e.1.1 := by
+  have hp : d.val.1 = e.val.1 := by
     calc
-      d.1.1 = d.1.1 * 1 := by simp
-      _ = d.1.1 * (k : CoverSource G H) := by rw [hk1]
-      _ = e.1.1 := hpk
+      d.val.1 = d.val.1 * 1 := by simp
+      _ = d.val.1 * (k : CoverSource G H) := by rw [hk1]
+      _ = e.val.1 := hpk
   exact Prod.ext hp hce
 
 theorem Internal.coverStar_eq_of_pair_eq {ι : Type v}
@@ -485,11 +485,11 @@ theorem Internal.coverStar_eq_of_pair_eq {ι : Type v}
     {x y z : CoverVertex G H}
     (d : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) x y)
     (e : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) x z)
-    (hp : d.1 = e.1) :
+    (hp : d.val = e.val) :
     (⟨y, d⟩ : Quiver.Star x) = ⟨z, e⟩ := by
-  have hyz : y = z := d.2.2.symm.trans
+  have hyz : y = z := d.property.2.symm.trans
       ((congrArg (fun pe : CoverSource G H × CoverEdge G H =>
-        coverEdgeTarget G H pe) hp).trans e.2.2)
+        coverEdgeTarget G H pe) hp).trans e.property.2)
   apply Sigma.ext hyz
   cases hyz
   exact heq_of_eq (Subtype.ext hp)

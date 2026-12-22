@@ -79,22 +79,22 @@ noncomputable abbrev cleaned (hp : Odd p) : FlagDecomposition p d f :=
 variable (hp : Odd p)
 
 theorem rebuilt_polytope_subset (x : (D.rebuilt hp).flag.Node) :
-    ((D.rebuilt hp).flag.polytope x).carrier ⊆ (Φ.flag.polytope x.1).carrier := by
+    ((D.rebuilt hp).flag.polytope x).carrier ⊆ (Φ.flag.polytope x.val).carrier := by
   rw [(D.rebuildData hp).polytope_carrier]
-  apply convexHull_min _ (Φ.flag.polytope x.1).convex
+  apply convexHull_min _ (Φ.flag.polytope x.val).convex
   rintro _ ⟨z, hz, rfl⟩
-  exact D.mem_old_polytope ((D.mem_support x.1 z).mp hz)
+  exact D.mem_old_polytope ((D.mem_support x.val z).mp hz)
 
 @[simp]
 theorem cleaned_localWeight (x : (D.cleaned hp).flag.Node) :
-    (D.cleaned hp).localWeight x = D.weight x.1.1 := rfl
+    (D.cleaned hp).localWeight x = D.weight x.val.val := rfl
 
 theorem cleaned_cumulativeWeight (x : (D.cleaned hp).flag.Node) :
-    (D.cleaned hp).cumulativeWeight x = D.cumulative x.1.1 := by
+    (D.cleaned hp).cumulativeWeight x = D.cumulative x.val.val := by
   rw [reduced_cumulativeWeight, (D.rebuildData hp).decomposition_cumulativeWeight]
 
 theorem cleaned_hat (x : (D.cleaned hp).flag.Node) :
-    (D.cleaned hp).hat x = D.hat x.1.1 := by
+    (D.cleaned hp).hat x = D.hat x.val.val := by
   rw [reduced_hat, (D.rebuildData hp).decomposition_hat]
 
 theorem cleaned_retainedMass : (D.cleaned hp).retainedMass =
@@ -112,12 +112,12 @@ theorem cleaned_card_le : @Fintype.card (D.cleaned hp).flag.Node
     (D.rebuildData hp).card_decomposition_le
 
 theorem cleaned_polytope_subset (x : (D.cleaned hp).flag.Node) :
-    ((D.cleaned hp).flag.polytope x).carrier ⊆ (Φ.flag.polytope x.1.1).carrier :=
-  D.rebuilt_polytope_subset hp x.1
+    ((D.cleaned hp).flag.polytope x).carrier ⊆ (Φ.flag.polytope x.val.val).carrier :=
+  D.rebuilt_polytope_subset hp x.val
 
 theorem cleaned_isKBounded {K : Φ.flag.Node → ℕ} (hK : Φ.IsKBounded K) :
-    (D.cleaned hp).IsKBounded (fun x ↦ K x.1.1) :=
-  fun x z hz ↦ hK x.1.1 z (D.cleaned_polytope_subset hp x hz)
+    (D.cleaned hp).IsKBounded (fun x ↦ K x.val.val) :=
+  fun x z hz ↦ hK x.val.val z (D.cleaned_polytope_subset hp x hz)
 
 /-- Subdivision map from the rebuilt decomposition to the original one. -/
 noncomputable def rebuiltSubdivisionMap : SubdivisionMap Φ (D.rebuilt hp) :=
@@ -129,7 +129,7 @@ noncomputable def rebuiltSubdivisionMap : SubdivisionMap Φ (D.rebuilt hp) :=
     (by
       rintro q ⟨z, hz, hmass⟩
       refine ⟨z, hz, ?_⟩
-      change D.localLift q.base.1 z ≠ 0 at hmass
+      change D.localLift q.base.val z ≠ 0 at hmass
       exact ne_of_gt ((Nat.pos_of_ne_zero hmass).trans_le (D.localLift_le_old _ _)))
 
 /-- Subdivision map from the cleaned decomposition to the original one. -/
@@ -139,9 +139,9 @@ noncomputable def cleanedSubdivisionMap : SubdivisionMap Φ (D.cleaned hp) :=
 /-- A realized old face remains realized on its nonempty intersection with
 the cleaned polytope. Its new index is allowed to move downwards. -/
 theorem cleaned_isRealizedFace (x : (D.cleaned hp).flag.Node)
-    (Γ : (Φ.flag.polytope x.1.1).Face)
+    (Γ : (Φ.flag.polytope x.val.val).Face)
     (hne : (((D.cleaned hp).flag.polytope x).carrier ∩ Γ.carrier).Nonempty)
-    (hΓ : Φ.IsRealizedFace x.1.1 Γ) :
+    (hΓ : Φ.IsRealizedFace x.val.val Γ) :
     (D.cleaned hp).IsRealizedFace x
       ((D.cleanedSubdivisionMap hp).face x Γ hne) :=
   (D.cleanedSubdivisionMap hp).isRealizedFace x Γ hne hΓ
@@ -150,7 +150,7 @@ theorem cleaned_isRealizedFace (x : (D.cleaned hp).flag.Node)
 including negative ones, since every retained cumulative weight is nonzero. -/
 theorem cleaned_isCompleteElement {x : (D.cleaned hp).flag.Node} {t : ℕ}
     {ε δ α : ℝ} (hε : 0 < ε) (hα : 0 ≤ α)
-    (hlarge : Φ.IsLargeElement ε x.1.1) (hcomplete : Φ.IsCompleteElement x.1.1 t δ)
+    (hlarge : Φ.IsLargeElement ε x.val.val) (hcomplete : Φ.IsCompleteElement x.val.val t δ)
     (hloss : (Φ.retainedMass : ℝ) - (D.cleaned hp).retainedMass ≤ α * Φ.retainedMass) :
     (D.cleaned hp).IsCompleteElement x t (δ - α / ε) := by
   intro ξ hξ
@@ -166,7 +166,7 @@ theorem cleaned_isCompleteElement {x : (D.cleaned hp).flag.Node} {t : ℕ}
 theorem cleaned_gap_gt (threshold : Φ.flag.Node → ℝ)
     (hgap : ∀ x q, D.hat x q ≠ 0 → threshold x < (D.hat x q : ℝ))
     (x : (D.cleaned hp).flag.Node) :
-    threshold x.1.1 < ((D.cleaned hp).gap x : ℝ) := by
+    threshold x.val.val < ((D.cleaned hp).gap x : ℝ) := by
   classical
   let Ψ := D.cleaned hp
   have hmem := Finset.min'_mem ((Ψ.liftedSupport x).image (Ψ.hat x))
@@ -178,7 +178,7 @@ theorem cleaned_gap_gt (threshold : Φ.flag.Node → ℝ)
   change (D.cleaned hp).hat x q = (D.cleaned hp).gap x at heq'
   rw [D.cleaned_hat] at hq' heq'
   rw [← heq']
-  exact hgap x.1.1 q hq'
+  exact hgap x.val.val q hq'
 
 end PrunedWeights
 
@@ -192,10 +192,10 @@ theorem gap_cleanup_lemma [Fact p.Prime] (Φ : FlagDecomposition p d f)
     ∃ D : PrunedWeights Φ,
       (∀ x v, D.weight x v = 0 ∨ D.weight x v = Φ.localWeight x v) ∧
       (D.cleaned hp).IsReduced ∧
-      (D.cleaned hp).IsKBounded (fun x ↦ K x.1.1) ∧
+      (D.cleaned hp).IsKBounded (fun x ↦ K x.val.val) ∧
       (∀ x : (D.cleaned hp).flag.Node,
         α * (Φ.retainedMass : ℝ) /
-          ((Fintype.card Φ.flag.Node : ℝ) * (2 * (K x.1.1 : ℝ) + 1) ^ d) ≤
+          ((Fintype.card Φ.flag.Node : ℝ) * (2 * (K x.val.val : ℝ) + 1) ^ d) ≤
             ((D.cleaned hp).gap x : ℝ)) ∧
       (1 - α) * (Φ.retainedMass : ℝ) ≤ ((D.cleaned hp).retainedMass : ℝ) := by
   classical

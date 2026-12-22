@@ -31,7 +31,7 @@ theorem intCell_scale_lower (μ : PtNorm 1) (K : ℝ) (hK : 1 ≤ K) :
       k * n ^ (1 / 10 : ℝ) ≤ q ∧ k * q ≤ w := by
   obtain ⟨c, _, hc, _, henv⟩ := envelopeB_bounds μ
     (show 0 < (1 / 10 : ℝ) by norm_num) (by norm_num)
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   have hK₀ := zero_lt_one.trans_le hK
   let k := min (c / K) (1 / (1 + V))
@@ -60,7 +60,7 @@ theorem intCell_scale_lower (μ : PtNorm 1) (K : ℝ) (hK : 1 ≤ K) :
     _ = (k * V) * w := by ring
     _ ≤ w := by simpa only [one_mul] using mul_le_mul_of_nonneg_right hkV hw.le
 
-theorem intCell_scale_upper (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | μ.1 z ≤ 1})
+theorem intCell_scale_upper (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | μ.val z ≤ 1})
     (K ε : ℝ) (hK : 1 ≤ K) (hε : 0 < ε) :
     ∃ N : ℝ, 1 ≤ N ∧ ∀ {n t q w : ℝ}, N ≤ n → |t| ≤ 1 → 0 < q → 0 < w →
       scaleR μ n t ≤ q → q ≤ K * envelopeB μ (1 / 10) 1 n t →

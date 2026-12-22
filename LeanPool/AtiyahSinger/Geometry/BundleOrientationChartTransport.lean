@@ -128,7 +128,7 @@ theorem localHomologyChartEquiv_bundle_eq_sign_smul
   let v₀ : F := (t z).2
   let H := t.preimageHomeomorph hUt
   let j : C(U × F, TE) :=
-    ⟨fun w ↦ (H.symm w).val, continuous_subtype_val.comp H.symm.continuous⟩
+    ⟨fun w ↦ (H.symm w).val, continuous_subtypeVal.comp H.symm.continuous⟩
   have hjval (w : U × F) : j w = t.toOpenPartialHomeomorph.symm (w.1.val, w.2) := rfl
   have hjcenter : j (a, v₀) = z := by
     change (H.symm (a, v₀)).val = z
@@ -155,7 +155,7 @@ theorem localHomologyChartEquiv_bundle_eq_sign_smul
     exact ⟨hUd w.1.property, Set.mem_univ _⟩
   let A : C(U, F →L[ℝ] F) :=
     ⟨fun w ↦ (t.coordChangeL ℝ t' w.val).toContinuousLinearMap,
-      (continuousOn_coordChange ℝ t t').comp_continuous continuous_subtype_val
+      (continuousOn_coordChange ℝ t t').comp_continuous continuous_subtypeVal
         (fun w ↦ w.property.2)⟩
   let L := t.coordChangeL ℝ t' z.proj
   have hA : Function.Injective (A a) := L.injective
@@ -172,9 +172,9 @@ theorem localHomologyChartEquiv_bundle_eq_sign_smul
     exact (hDcoord (a, v₀)).symm.trans (congrArg D hjcenter)
   -- In common base coordinates the two factors are exactly the already proved scalar comparisons.
   let p : C(U, V) := ⟨fun w ↦ d w.val, d.continuousOn.comp_continuous
-    continuous_subtype_val (fun w ↦ hUd w.property)⟩
+    continuous_subtypeVal (fun w ↦ hUd w.property)⟩
   let q : C(U, V) := ⟨fun w ↦ d z.proj + (c w.val - c z.proj),
-    continuous_const.add ((c.continuousOn.comp_continuous continuous_subtype_val
+    continuous_const.add ((c.continuousOn.comp_continuous continuous_subtypeVal
       (fun w ↦ hUc w.property)).sub continuous_const)⟩
   have hp : Set.MapsTo p ({a}ᶜ : Set U) ({d z.proj}ᶜ : Set V) :=
     fun w hw heq ↦ hw (Subtype.ext (d.injOn (hUd w.property) hd heq))

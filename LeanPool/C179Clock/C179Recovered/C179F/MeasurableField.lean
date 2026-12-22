@@ -82,7 +82,7 @@ theorem honest_trans {A : Type} (v : A → ℂ) {t : ℝ} (H : Honest v t) :
     Transcendental (Subfield.closure (range v)) (t:ℂ) := by
   rintro ⟨p,pz,he⟩
   let n := p.natDegree+1
-  choose c hc using (fun i : Fin n => formula_surj v (p.coeff i).2)
+  choose c hc using (fun i : Fin n => formula_surj v (p.coeff i).property)
   have eq : (∑ i, (c i).value v * (t:ℂ)^(i:ℕ))=0 := by
     simp only [hc]
     rw [Polynomial.aeval_eq_sum_range,←Fin.sum_univ_eq_sum_range] at he

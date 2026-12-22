@@ -389,7 +389,7 @@ lemma mem_stabilizer_ntwist₂_iff_mem_span {ϖ : R} (hϖ : Irreducible ϖ) (n :
     ext
     simp only [Subring.coe_mul, Subring.coe_pow]
     field_simp [zpow_ne_zero, hϖ.ne_zero]
-  · exact R.mul_mem (R.pow_mem ϖ.2 _) (g 0 1).2
+  · exact R.mul_mem (R.pow_mem ϖ.property _) (g 0 1).property
   · rw [Ideal.mem_span_singleton] at h
     obtain ⟨a, ha⟩ := h
     rw [ha]

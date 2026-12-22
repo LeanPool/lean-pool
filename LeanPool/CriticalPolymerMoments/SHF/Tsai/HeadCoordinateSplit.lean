@@ -511,7 +511,7 @@ theorem omittedFullPart_apply (i : Fin 4) (x : Configuration 4) (k : Fin 3) :
 /-- Removing a free spectator coordinate from an `α`-collision embedding
 gives the reduced collision embedding. -/
 theorem omittedFullPart_collisionEmbedding_alpha (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.val.1 ≠ i) (hi₂ : α.1.2 ≠ i) (z : FusedConfiguration α) :
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) (z : FusedConfiguration α) :
     omittedFullPart i (collisionEmbedding α z) =
       collisionEmbedding (omittedCollisionPair i α hi₁ hi₂)
         ((omittedAlphaFusedEquiv i α hi₁ hi₂ z).1) := by
@@ -521,28 +521,28 @@ theorem omittedFullPart_collisionEmbedding_alpha (i : Fin 4) (α : CollisionPair
   funext j
   rw [omittedFullPart_apply]
   have he := omittedCollisionPair_endpoint_mem_iff i α hi₁ hi₂ j
-  by_cases hj : j = γ.1.1 ∨ j = γ.1.2
-  · have hα : (omittedLabelsEquiv i j).1 = α.1.1 ∨
-        (omittedLabelsEquiv i j).1 = α.1.2 := he.mp hj
-    have hleft : collisionEmbedding α z (omittedLabelsEquiv i j).1 = z.1 := by
+  by_cases hj : j = γ.val.1 ∨ j = γ.val.2
+  · have hα : (omittedLabelsEquiv i j).val = α.val.1 ∨
+        (omittedLabelsEquiv i j).val = α.val.2 := he.mp hj
+    have hleft : collisionEmbedding α z (omittedLabelsEquiv i j).val = z.1 := by
       simp [collisionEmbedding, hα]
     have hright : collisionEmbedding γ zr j = zr.1 := by
       simp [collisionEmbedding, hj]
     rw [hleft, hright, omittedAlphaFusedEquiv_apply_center]
-  · have hj' : ¬ (j = γ.1.1 ∨ j = γ.1.2) := hj
-    have hα : ¬ ((omittedLabelsEquiv i j).1 = α.1.1 ∨
-        (omittedLabelsEquiv i j).1 = α.1.2) := by
+  · have hj' : ¬ (j = γ.val.1 ∨ j = γ.val.2) := hj
+    have hα : ¬ ((omittedLabelsEquiv i j).val = α.val.1 ∨
+        (omittedLabelsEquiv i j).val = α.val.2) := by
       intro h
       exact hj (he.mpr h)
     let ks : Spectator γ := ⟨j, not_or.mp hj'⟩
-    let ksα : Spectator α := ⟨(omittedLabelsEquiv i j).1, not_or.mp hα⟩
+    let ksα : Spectator α := ⟨(omittedLabelsEquiv i j).val, not_or.mp hα⟩
     have hidx : omittedAlphaSpectatorOptionEquiv i α hi₁ hi₂ (some ks) = ksα := by
       apply Subtype.ext
       rfl
     have hspec := omittedAlphaFusedEquiv_apply_spectator i α hi₁ hi₂ ks z
     rw [hidx] at hspec
     calc
-      collisionEmbedding α z (omittedLabelsEquiv i j).1 = z.2 ksα := by
+      collisionEmbedding α z (omittedLabelsEquiv i j).val = z.2 ksα := by
         simp [collisionEmbedding, hα, ksα]
       _ = zr.2 ks := hspec.symm
       _ = collisionEmbedding γ zr j := by
@@ -560,21 +560,21 @@ theorem freeKernel_omittedPart_factor {t : ℝ} (i : Fin 4) (x y : Configuration
   have hprod :
       (∏ k : Fin 3, heatKernel t
         (omittedFullPart i y k - omittedFullPart i x k)) =
-      (∏ j : OmittedLabels i, heatKernel t (y j.1 - x j.1)) := by
+      (∏ j : OmittedLabels i, heatKernel t (y j.val - x j.val)) := by
     calc
       _ = ∏ k : Fin 3,
-          heatKernel t (y ((omittedLabelsEquiv i k).1) - x ((omittedLabelsEquiv i k).1)) := by
+          heatKernel t (y ((omittedLabelsEquiv i k).val) - x ((omittedLabelsEquiv i k).val)) := by
             apply Finset.prod_congr rfl
             intro k hk
             simp only [omittedFullPart_apply]
       _ = _ := Equiv.prod_comp (omittedLabelsEquiv i)
-        (fun j : OmittedLabels i => heatKernel t (y j.1 - x j.1))
+        (fun j : OmittedLabels i => heatKernel t (y j.val - x j.val))
   rw [hprod]
 
 /-- The incoming kernel factors into the selected free heat coordinate and
 the reduced incoming kernel. -/
 theorem incomingKernel_omitted_factor (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) (t : ℝ)
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) (t : ℝ)
     (z : FusedConfiguration α) (x : Configuration 4) :
     incomingKernel α t z x =
       heatKernel t (z.2 ⟨i, hi₁.symm, hi₂.symm⟩ - x i) *
@@ -590,7 +590,7 @@ theorem incomingKernel_omitted_factor (i : Fin 4) (α : CollisionPair 4)
 /-- The collision block separates its heat strand on the deleted spectator
 coordinate from the reduced collision block. -/
 theorem collisionKernel_omitted_factor (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) (θ t : ℝ)
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) (θ t : ℝ)
     (z z' : FusedConfiguration α) :
     collisionKernel α θ t z z' =
       collisionKernel (omittedCollisionPair i α hi₁ hi₂) θ t
@@ -631,8 +631,8 @@ theorem collisionKernel_omitted_factor (i : Fin 4) (α : CollisionPair 4)
 /-- A swap with the deleted label in `β` factors into its selected heat
 coordinate and a reduced free strand. -/
 theorem swappingKernel_omitted_factor (i : Fin 4) (α β : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
-    (hβ : i = β.1.1 ∨ i = β.1.2) (t : ℝ)
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
+    (hβ : i = β.val.1 ∨ i = β.val.2) (t : ℝ)
     (z : FusedConfiguration α) (w : FusedConfiguration β) :
     swappingKernel α β t z w =
       heatKernel t (w.1 - z.2 ⟨i, hi₁.symm, hi₂.symm⟩) *
@@ -667,28 +667,28 @@ theorem measurePreserving_omittedFullConfigurationEquiv (i : Fin 4) :
 
 /-- Distinct four-particle collision pairs have a β-endpoint outside α. -/
 theorem exists_beta_endpoint_outside_alpha (α β : CollisionPair 4) (hαβ : α ≠ β) :
-    ∃ i : Fin 4, (i = β.1.1 ∨ i = β.1.2) ∧
-      i ≠ α.1.1 ∧ i ≠ α.1.2 := by
+    ∃ i : Fin 4, (i = β.val.1 ∨ i = β.val.2) ∧
+      i ≠ α.val.1 ∧ i ≠ α.val.2 := by
   classical
   by_contra hnot
-  have hβ₁ : β.1.1 = α.1.1 ∨ β.1.1 = α.1.2 := by
+  have hβ₁ : β.val.1 = α.val.1 ∨ β.val.1 = α.val.2 := by
     by_contra h
     have hne := not_or.mp h
-    exact hnot ⟨β.1.1, Or.inl rfl, hne.1, hne.2⟩
-  have hβ₂ : β.1.2 = α.1.1 ∨ β.1.2 = α.1.2 := by
+    exact hnot ⟨β.val.1, Or.inl rfl, hne.1, hne.2⟩
+  have hβ₂ : β.val.2 = α.val.1 ∨ β.val.2 = α.val.2 := by
     by_contra h
     have hne := not_or.mp h
-    exact hnot ⟨β.1.2, Or.inr rfl, hne.1, hne.2⟩
+    exact hnot ⟨β.val.2, Or.inr rfl, hne.1, hne.2⟩
   rcases hβ₁ with h₁ | h₁
   · rcases hβ₂ with h₂ | h₂
-    · exact (ne_of_lt β.2) (h₁.trans h₂.symm)
+    · exact (ne_of_lt β.property) (h₁.trans h₂.symm)
     · apply hαβ
       apply Subtype.ext
       exact Prod.ext h₁.symm h₂.symm
   · rcases hβ₂ with h₂ | h₂
-    · have hlt : α.1.2 < α.1.1 := by simpa [h₁, h₂] using β.2
-      exact (not_lt_of_ge α.2.le) hlt
-    · exact (ne_of_lt β.2) (h₁.trans h₂.symm)
+    · have hlt : α.val.2 < α.val.1 := by simpa [h₁, h₂] using β.property
+      exact (not_lt_of_ge α.property.le) hlt
+    · exact (ne_of_lt β.property) (h₁.trans h₂.symm)
 
 end Critical2DKPZ.SHF.Tsai
 
