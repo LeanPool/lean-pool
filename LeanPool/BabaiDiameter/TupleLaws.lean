@@ -28,6 +28,7 @@ open Finset LowDegree MatrixTransfer _root_.BabaiDiameter.Complement
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {m i s : ℕ}
 
+/-- The lift given by `⟨fun k => (z k).val, fun _ _ h => z.injective (Subtype.ext h)⟩`. -/
 def lift (x : Tuple V i) (z : Fin s ↪ ↥(outside x)) : Tuple V s :=
   ⟨fun k => (z k).val, fun _ _ h => z.injective (Subtype.ext h)⟩
 
@@ -131,10 +132,20 @@ namespace QuotientExpansion
 noncomputable section
 variable {V Ω : Type*} [Fintype V] [DecidableEq V] [Fintype Ω] {i m s : ℕ}
 
+/--
+The data data used by `QuotientExpansion`, carrying `diag`, `diagonal`, `perm`, `mass`,
+`nonneg`.
+-/
 structure Data (Ω : Type*) [Fintype Ω] (Z : Rows (Entry V i s)) (a : ℝ) where
+  /-- The diagonal component of `Data`, of type `Tuple V i → ℝ`. -/
   diag : Tuple V i → ℝ
   diagonal : ∀ x, diag x ≤ a
+  /--
+  The permutation component of `Data`, of type `∀ x : Tuple V i, Ω → Equiv.Perm ↥(outside
+  x)`.
+  -/
   perm : ∀ x : Tuple V i, Ω → Equiv.Perm ↥(outside x)
+  /-- The mass component of `Data`, of type `Tuple V i → Ω → ℝ`. -/
   mass : Tuple V i → Ω → ℝ
   nonneg : ∀ x j, 0 ≤ mass x j
   total : ∀ x, ∑ j, mass x j ≤ 1
@@ -176,9 +187,14 @@ open Finset BoundaryDecay
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {W : ℕ}
 
+/--
+The existence condition `∃ l : List (Equiv.Perm V), (∀ a ∈ l, a ∈ S) ∧ l.length ≤ W ∧ l.prod
+= g`.
+-/
 def spells (S : Finset (Equiv.Perm V)) (W : ℕ) (g : Equiv.Perm V) : Prop :=
   ∃ l : List (Equiv.Perm V), (∀ a ∈ l, a ∈ S) ∧ l.length ≤ W ∧ l.prod = g
 
+/-- Permutations representable by signed words of length at most the given radius. -/
 def ball (S : Finset (Equiv.Perm V)) (W : ℕ) : Finset (Equiv.Perm V) := by
   classical
   exact univ.filter (spells S W)
@@ -264,11 +280,13 @@ open Finset LowDegree _root_.BabaiDiameter.Complement BoundaryDecay
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {i s : ℕ}
 
+/-- The filtered set `univ.filter (fun v => a v = b v)` used by `RestrictedQuotient`. -/
 def agreements (a b : Equiv.Perm V) := univ.filter (fun v => a v = b v)
 
 theorem mem_agreements {a b : Equiv.Perm V} {v : V} :
     v ∈ agreements a b ↔ a v = b v := by simp [agreements]
 
+/-- The ambient given by `h.trans (a.trans (b.symm.trans h.symm))`. -/
 def ambient (h a b : Equiv.Perm V) : Equiv.Perm V :=
   h.trans (a.trans (b.symm.trans h.symm))
 
@@ -374,17 +392,21 @@ open Finset LowDegree
 variable {V A L : Type*} [Fintype V] [DecidableEq V] [Fintype A] [DecidableEq A]
     [Nonempty A] [Fintype L] [DecidableEq L] {i m : ℕ}
 
+/-- The index given by `Equiv.Perm V × Layer V m × L × A × A`. -/
 abbrev Idx (V A L : Type*) (m : ℕ) := Equiv.Perm V × Layer V m × L × A × A
 
+/-- The numerical raw used in the pair weights estimate. -/
 noncomputable def raw (label : Layer V m → A → L) (x : Tuple V i)
     (j : Idx V A L m) : ℝ :=
   let u := BallMixing.weights label (uniformWeight A)
   let (h, Q, l, b, c) := j
   ClassWalk.coeff i m (uniformWeight _) x h Q * (u Q l b * u Q l c / (∑ k, u Q l k))
 
+/-- The sum over `j : Idx V A L m` of `if j.2.2.2.1 = j.2.2.2.2 then raw label x j else 0`. -/
 noncomputable def diag (label : Layer V m → A → L) (x : Tuple V i) : ℝ :=
   ∑ j : Idx V A L m, if j.2.2.2.1 = j.2.2.2.2 then raw label x j else 0
 
+/-- The mass given by `if j.2.2.2.1 = j.2.2.2.2 then 0 else raw label x j`. -/
 noncomputable def mass (label : Layer V m → A → L) (x : Tuple V i)
     (j : Idx V A L m) : ℝ :=
   if j.2.2.2.1 = j.2.2.2.2 then 0 else raw label x j
@@ -478,6 +500,10 @@ noncomputable section
 variable {V A L : Type*} [Fintype V] [DecidableEq V] [Fintype A]
     [DecidableEq L] {i m s : ℕ}
 
+/--
+The hit given by `onTuple s (a j.2.2.2.1) (onTuple s j.1 z) = onTuple s (a j.2.2.2.2)
+(onTuple s j.1 t)`.
+-/
 def hit (a : A → Equiv.Perm V) (z t : Tuple V s) (j : Idx V A L m) : Prop :=
   onTuple s (a j.2.2.2.1) (onTuple s j.1 z) =
     onTuple s (a j.2.2.2.2) (onTuple s j.1 t)
@@ -508,6 +534,7 @@ theorem support (a : A → Equiv.Perm V) (label : Layer V m → A → L)
 
 variable [Fintype L]
 
+/-- The field data in the pair kernel construction. -/
 def field (s i : ℕ) (a : A → Equiv.Perm V) (label : Layer V m → A → L) :=
   relabel i (uniformWeight _) (ClassField.field s a (BallMixing.weights label (uniformWeight A)))
 
@@ -549,6 +576,7 @@ noncomputable section
 variable {V A L : Type*} [Fintype V] [DecidableEq V] [Fintype A] [DecidableEq A]
   [DecidableEq L] {i m s : ℕ}
 
+/-- The quotient given by `RestrictedQuotient.perm x j.1 (a j.2.2.2.1) (a j.2.2.2.2)`. -/
 def quotient (a : A → Equiv.Perm V) (x : Tuple V i) (j : Idx V A L m) :
     Equiv.Perm ↥(outside x) :=
   RestrictedQuotient.perm x j.1 (a j.2.2.2.1) (a j.2.2.2.2)
@@ -619,6 +647,10 @@ namespace WordBall
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)} {W m : ℕ}
 
+/--
+The enumerate given by `Fintype.equivOfCardEq (by rw [Fintype.card_fin, Fintype.card_coe,
+Q.property])`.
+-/
 def enumerate (Q : Layer V m) : Fin m ≃ ↥Q.val :=
   Fintype.equivOfCardEq (by rw [Fintype.card_fin, Fintype.card_coe, Q.property])
 
@@ -930,12 +962,15 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
   {S : Finset (Equiv.Perm V)} {W m i s : ℕ}
 
+/-- The choices given by `PairWeights.Idx V ↥(ball S W) (Tuple V m) m`. -/
 abbrev Choices (S : Finset (Equiv.Perm V)) (W m : ℕ) :=
   PairWeights.Idx V ↥(ball S W) (Tuple V m) m
 
+/-- The images given by `label`. -/
 def images (S : Finset (Equiv.Perm V)) (W m : ℕ) :
     Layer V m → ↥(ball S W) → Tuple V m := label
 
+/-- The element given by `Subtype.val`. -/
 def element (S : Finset (Equiv.Perm V)) (W : ℕ) : ↥(ball S W) → Equiv.Perm V :=
   Subtype.val
 
@@ -943,9 +978,11 @@ theorem agree (S : Finset (Equiv.Perm V)) (W m : ℕ) (Q : Layer V m)
     (b c : ↥(ball S W)) (he : images S W m Q b = images S W m Q c) :
     ∀ v ∈ Q.val, element S W b v = element S W c v := (label_iff Q b c).mp he
 
+/-- The identity cap given by `((Fintype.card V).descFactorial m : ℝ) / (ball S W).card`. -/
 def identityCap (S : Finset (Equiv.Perm V)) (W m : ℕ) : ℝ :=
   ((Fintype.card V).descFactorial m : ℝ) / (ball S W).card
 
+/-- The exponent given by `Real.log (ball S W).card / Real.log (Fintype.card V)`. -/
 def exponent (S : Finset (Equiv.Perm V)) (W : ℕ) : ℝ :=
   Real.log (ball S W).card / Real.log (Fintype.card V)
 
@@ -1046,11 +1083,14 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {m s : ℕ}
     (S : Finset (Equiv.Perm V)) (W : ℕ) (Q : Layer V m)
 
+/-- The labels given by `univ.image (images S W m Q)`. -/
 def labels : Finset (Tuple V m) := univ.image (images S W m Q)
 
+/-- The filtered set `univ.filter (fun b => images S W m Q b = l)` used by `RestrictionCount`. -/
 def fiber (l : Tuple V m) : Finset ↥(ball S W) :=
   univ.filter (fun b => images S W m Q b = l)
 
+/-- The weight given by `BallMixing.weights (images S W m) (uniformWeight ↥(ball S W)) Q`. -/
 abbrev weight (Q : Layer V m) :=
   BallMixing.weights (images S W m) (uniformWeight ↥(ball S W)) Q
 
@@ -1186,6 +1226,7 @@ def Accurate (D : ℕ) (σ : Equiv.Perm V → ℝ) : Prop :=
     |(∑ g : Equiv.Perm V, if onTuple D g z = t then σ g else 0) -
       (Fintype.card (Tuple V D) : ℝ)⁻¹|) / 2 ≤ Real.exp (-10 * D)
 
+/-- The numerical entry used in the accuracy estimate. -/
 noncomputable def entry (σ : Equiv.Perm V → ℝ) (z t : Tuple V D) : ℝ :=
   (∑ g : Equiv.Perm V, if onTuple D g z = t then σ g else 0) -
     (Fintype.card (Tuple V D) : ℝ)⁻¹
@@ -1281,11 +1322,13 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
     {W i m s D : ℕ}
 
+/-- The experiment data in the word ball construction. -/
 def experiment (S : Finset (Equiv.Perm V)) (W i s : ℕ)
     (σ : Equiv.Perm V → ℝ) (hσ : ∀ g, 0 ≤ σ g) (hone : ∑ g, σ g = 1) :=
   ClassWalk.walk i s (element S W) σ (uniformWeight _) hσ hone
     (fun _ => inv_nonneg.mpr (Nat.cast_nonneg _)) uniformWeight_sum
 
+/-- The tv given by `(∑ x, |(∑ z, μ x z) - (Fintype.card (Tuple V i) : ℝ)⁻¹|) / 2`. -/
 def tv (μ : Tuple V i → (Fin s → V) → ℝ) : ℝ :=
   (∑ x, |(∑ z, μ x z) - (Fintype.card (Tuple V i) : ℝ)⁻¹|) / 2
 
@@ -1514,6 +1557,7 @@ open Finset LowDegree RestrictedQuotient
 variable {V : Type*} [Fintype V] [DecidableEq V] {m F : ℕ}
     {S : Finset (Equiv.Perm V)} {W : ℕ}
 
+/-- The single given by `⟨fun _ => z, fun _ _ _ => Subsingleton.elim _ _⟩`. -/
 def single (z : V) : Tuple V 1 :=
   ⟨fun _ => z, fun _ _ _ => Subsingleton.elim _ _⟩
 
@@ -1611,9 +1655,14 @@ noncomputable section
 
 variable {V Ω : Type*} [Fintype V] [DecidableEq V] [Fintype Ω]
 
+/--
+The mean given by `(∑ h : Equiv.Perm V, f (h.symm (w (h x)))) / (Fintype.card (Equiv.Perm V)
+: ℝ)`.
+-/
 def mean (w : Equiv.Perm V) (f : V → ℝ) (x : V) : ℝ :=
   (∑ h : Equiv.Perm V, f (h.symm (w (h x)))) / (Fintype.card (Equiv.Perm V) : ℝ)
 
+/-- The scalar given by `((fixed w).card - 1 : ℝ) / ((Fintype.card V : ℝ) - 1)`. -/
 def scalar (w : Equiv.Perm V) : ℝ :=
   ((fixed w).card - 1 : ℝ) / ((Fintype.card V : ℝ) - 1)
 
@@ -1817,6 +1866,7 @@ noncomputable section
 
 variable {V Ω : Type*} [Fintype V] [DecidableEq V] [Fintype Ω]
 
+/-- The point given by `⟨fun _ => v, fun _ _ _ => Subsingleton.elim _ _⟩`. -/
 def point (v : V) : Tuple V 1 :=
   ⟨fun _ => v, fun _ _ _ => Subsingleton.elim _ _⟩
 
@@ -1845,6 +1895,10 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
     {W m s : ℕ}
 
+/--
+The m given by `ClassField.field s (element S W) (BallMixing.weights (images S W m)
+(uniformWeight _))`.
+-/
 def M (S : Finset (Equiv.Perm V)) (W m s : ℕ) :=
   ClassField.field s (element S W) (BallMixing.weights (images S W m) (uniformWeight _))
 
@@ -1875,6 +1929,7 @@ theorem mean_trace (S : Finset (Equiv.Perm V)) (W m s : ℕ) (hm : m ≤ Fintype
         ClassField.frob_trace s (element S W) _ (nonneg S W m) (unit S W m) Q
     _ = _ := by rw [sum_const, card_univ, nsmul_eq_mul, card_layer, mul_comm]
 
+/-- The singleton equiv data in the word ball construction. -/
 def singletonEquiv (V : Type*) : V ≃ Tuple V 1 where
   toFun := single
   invFun z := z 0
@@ -1905,7 +1960,9 @@ open Finset LowDegree MatrixTransfer PrefixMixing
 namespace WordBall
 noncomputable section
 
+/-- The eta given by `1 / 10 ^ 12`. -/
 def eta : ℝ := 1 / 10 ^ 12
+/-- The alpha given by `eta / 10 ^ 5`. -/
 def alpha : ℝ := eta / 10 ^ 5
 
 theorem large (n D : ℕ) (hn : 9 ≤ n)
@@ -2005,6 +2062,7 @@ theorem le_fixed_cap (hs : ∀ g ∈ S, g⁻¹ ∈ S)
   exact he.trans (hF _ (quotient_mem hs a.property b.property)
     (fun h => hne (Subtype.ext (inv_mul_eq_one.mp h).symm)))
 
+/-- The numerical single rate used in the word ball estimate. -/
 def singleRate (S : Finset (Equiv.Perm V)) (W m i F : ℕ) :=
   (((F-i : ℕ) : ℝ) + 1) / (((Fintype.card V - i : ℕ) : ℝ) - 1)
     + (Fintype.card V : ℝ) ^ ((m : ℝ) - exponent S W)
@@ -2064,9 +2122,12 @@ namespace Law
 open Finset LowDegree
 noncomputable section
 
+/-- The g given by `Equiv.Perm V`. -/
 abbrev G (V : Type*) := Equiv.Perm V
 
+/-- The probability data used by `Law`, carrying `w`, `nonneg`, `total`. -/
 structure Prob (V : Type*) [Fintype V] [DecidableEq V] where
+  /-- The `w` component of `Prob`, of type `Equiv.Perm V → ℝ`. -/
   w : Equiv.Perm V → ℝ
   nonneg : ∀ g, 0 ≤ w g
   total : ∑ g, w g = 1
@@ -2075,16 +2136,20 @@ namespace Prob
 variable {V : Type*} [Fintype V] [DecidableEq V]
     {p q : Prob V} {S : Finset (Equiv.Perm V)} {R T i k : ℕ} {e : ℝ}
 
+/-- The sum over `g` of `p.w g * f g`. -/
 def E (p : Prob V) (f : Equiv.Perm V → ℝ) : ℝ := ∑ g, p.w g * f g
 
+/-- The unif data in the probability construction. -/
 def unif (V : Type*) [Fintype V] [DecidableEq V] : Prob V where
   w := uniformWeight _
   nonneg _ := inv_nonneg.mpr (Nat.cast_nonneg _)
   total := uniformWeight_sum
 
+/-- The uniform condition `∀ g, p.w g ≠ 0 → g ∈ WordBall.ball S R`. -/
 def Supported (p : Prob V) (S : Finset (Equiv.Perm V)) (R : ℕ) : Prop :=
   ∀ g, p.w g ≠ 0 → g ∈ WordBall.ball S R
 
+/-- The uniform condition on err used in the probability argument. -/
 def Err (p : Prob V) (k : ℕ) (e : ℝ) : Prop :=
   ∀ x : Tuple V k, ∀ f : Tuple V k → ℝ, (∀ y, |f y| ≤ 1) →
     |p.E (fun g => f (onTuple k g x)) - (unif V).E (fun g => f (onTuple k g x))| ≤ e
@@ -2117,6 +2182,7 @@ theorem abs_E_le (p : Prob V) (f : Equiv.Perm V → ℝ) {a : ℝ}
   rw [abs_mul, abs_of_nonneg (p.nonneg g)]
   exact mul_le_mul_of_nonneg_left (hf g) (p.nonneg g)
 
+/-- The sum defining the then p in the probability calculation. -/
 def thenP (p q : Prob V) : Prob V where
   w k := ∑ h, q.w h * p.w (h⁻¹ * k)
   nonneg _ := sum_nonneg fun h _ => mul_nonneg (q.nonneg h) (p.nonneg _)
@@ -2290,6 +2356,10 @@ theorem Err.mul (hp : p.Err k e) (hq : q.Err k d) (hd : 0 ≤ d) :
   simp only [onTuple_mul]
   exact h
 
+/--
+The reverse given by `p.w g⁻¹ nonneg _ := p.nonneg _ total := (Equiv.sum_comp (Equiv.inv _)
+p.w).trans p.total`.
+-/
 def reverse (p : Prob V) : Prob V where
   w g := p.w g⁻¹
   nonneg _ := p.nonneg _
@@ -2351,6 +2421,7 @@ namespace Iteration
 open WordBall
 noncomputable section
 
+/-- The err data in the iteration construction. -/
 def err (t : ℕ) (A : ℝ) (D : ℕ) : ℕ → ℝ
   | 0 => 2 * Real.exp (-10 * D)
   | b + 1 => 4 * (3 : ℝ) ^ (2 * t) * (err t A D b + Real.exp (-50 * A))
@@ -2637,8 +2708,10 @@ namespace MaskedInverse
 noncomputable section
 variable {α : Type*} [Fintype α] [DecidableEq α] {r : ℕ}
 
+/-- The filtered set `univ.filter (fun i => ∀ j, z i ≠ y j)` used by `MaskedInverse`. -/
 def safe (z y : Fin r → α) := univ.filter (fun i => ∀ j, z i ≠ y j)
 
+/-- The sum over `i` of `∑ j, if y j = z i then (1 : ℝ) else 0`. -/
 def hits (z : Fin r → α) (y : Fin r ↪ α) : ℝ :=
   ∑ i, ∑ j, if y j = z i then (1 : ℝ) else 0
 
@@ -2674,6 +2747,7 @@ theorem hit_small (hs : 4 * r ^ 2 ≤ Fintype.card α) (z : Fin r → α) :
     _ = 4 * (r : ℝ) ^ 2 / Fintype.card α * Fintype.card (Fin r ↪ α) := by ring
     _ ≤ _ := mul_le_of_le_one_left (Nat.cast_nonneg _) ((div_le_one (by positivity)).mpr hh)
 
+/-- The numerical d used in the masked inverse estimate. -/
 def D (α : Type*) [Fintype α] [DecidableEq α] (r : ℕ) :
     ((Fin r → α) → ℝ) →ₗ[ℝ] ((Fin r → α) → ℝ) where
   toFun f z := (∑ y : Fin r ↪ α, f (mix z y (safe z y))) / (Fintype.card (Fin r ↪ α) : ℝ)
@@ -2770,6 +2844,7 @@ open Finset LowDegree PrefixMixing MatrixTransfer HarmonicSwap
 
 variable {r : ℕ}
 
+/-- The order given by `Fintype.equivOfCardEq (by rw [Fintype.card_fin, Fintype.card_coe])`. -/
 noncomputable def order (S : Finset (Fin r)) : Fin S.card ≃ ↥S :=
   Fintype.equivOfCardEq (by rw [Fintype.card_fin, Fintype.card_coe])
 
@@ -2789,12 +2864,15 @@ theorem pick_onto {S : Finset (Fin r)} {j : Fin r} (hj : j ∈ S) :
 section Difference
 variable {α : Type*}
 
+/-- The uniform condition `∀ j ∈ S, ∀ k ∈ S, z j = z k → j = k`. -/
 def distinctOn (S : Finset (Fin r)) (z : Fin r → α) : Prop :=
   ∀ j ∈ S, ∀ k ∈ S, z j = z k → j = k
 
+/-- The admissible given by `Function.Injective y ∧ distinctOn S z ∧ ∀ j ∈ S, ∀ k, z j ≠ y k`. -/
 def admissible (S : Finset (Fin r)) (z y : Fin r → α) : Prop :=
   Function.Injective y ∧ distinctOn S z ∧ ∀ j ∈ S, ∀ k, z j ≠ y k
 
+/-- The term data in the decompose construction. -/
 noncomputable def term (S : Finset (Fin r)) (F : (Fin r → α) → ℝ)
     (z y : Fin r → α) : ℝ := by
   classical
@@ -2855,6 +2933,7 @@ lemma term_congr (S : Finset (Fin r)) (F : (Fin r → α) → ℝ)
 
 variable [Fintype α] [DecidableEq α]
 
+/-- The part given by `(∑ y : Fin r ↪ α, term S F z y) / (Fintype.card (Fin r ↪ α) : ℝ)`. -/
 noncomputable def part (S : Finset (Fin r)) (F : (Fin r → α) → ℝ)
     (z : Fin r → α) : ℝ :=
   (∑ y : Fin r ↪ α, term S F z y) / (Fintype.card (Fin r ↪ α) : ℝ)
@@ -2933,6 +3012,7 @@ lemma part_bound (S : Finset (Fin r)) (F : (Fin r → α) → ℝ)
       sum_le_sum fun y _ => term_bound S F hf z y
     _ = _ := by rw [sum_const, card_univ, nsmul_eq_mul, mul_comm]
 
+/-- The fill given by `Function.extend (pick S) u base`. -/
 noncomputable def fill (S : Finset (Fin r)) (base : Fin r → α)
     (u : Fin S.card → α) : Fin r → α :=
   Function.extend (pick S) u base
@@ -2942,6 +3022,7 @@ lemma fill_pick (S : Finset (Fin r)) (base : Fin r → α)
     (u : Fin S.card → α) (k : Fin S.card) : fill S base u (pick S k) = u k :=
   (pick S).injective.extend_apply _ _ _
 
+/-- The subpart given by `part S F (fill S base u)`. -/
 noncomputable def subpart (S : Finset (Fin r)) (F : (Fin r → α) → ℝ)
     (base : Fin r → α) (u : Fin S.card → α) : ℝ :=
   part S F (fill S base u)
@@ -3145,6 +3226,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
   {W i s : ℕ} {σ p : Prob V}
 
+/-- The numerical on ball used in the step bridge estimate. -/
 def onBall (S : Finset (Equiv.Perm V)) (W : ℕ) : Prob V where
   w g := if g ∈ ball S W then ((ball S W).card : ℝ)⁻¹ else 0
   nonneg g := by split <;> positivity
@@ -3165,11 +3247,16 @@ theorem onBall_support (S : Finset (Equiv.Perm V)) (W : ℕ) :
   by_contra h
   simp [onBall, h] at hg
 
+/--
+The ident given by `if g = 1 then 1 else 0 nonneg _ := by split <;> norm_num total := by
+simp`.
+-/
 def ident (V : Type*) [Fintype V] [DecidableEq V] : Prob V where
   w g := if g = 1 then 1 else 0
   nonneg _ := by split <;> norm_num
   total := by simp
 
+/-- The chunk data in the step bridge construction. -/
 def chunk (S : Finset (Equiv.Perm V)) (W : ℕ) (σ : Prob V) : ℕ → Prob V
   | 0 => ident V
   | q + 1 => (σ.thenP (onBall S W)).thenP (chunk S W σ q)
@@ -3186,6 +3273,7 @@ theorem support (hσ : σ.Supported S W) (q : ℕ) :
     rw [chunk, show 2 * (q + 1) * W = W + W + 2 * q * W by ring]
     exact (hσ.thenP (onBall_support S W)).thenP ih
 
+/-- The activity given by `f (onTuple i g x) (postperm (Fin s) g z)`. -/
 def act (f : Tuple V i → (Fin s → V) → ℝ)
     (x : Tuple V i) (z : Fin s → V) (g : Equiv.Perm V) :=
   f (onTuple i g x) (postperm (Fin s) g z)
@@ -3280,10 +3368,12 @@ namespace TupleSplit
 noncomputable section
 variable {V : Type*} {i r k : ℕ}
 
+/-- The left data in the tuple split construction. -/
 def left (x : Tuple V (i + r)) : Tuple V i where
   toFun j := x (finSumFinEquiv (.inl j))
   inj' _ _ h := Sum.inl.inj (finSumFinEquiv.injective (x.injective h))
 
+/-- The right given by `fun j => x (finSumFinEquiv (.inr j))`. -/
 def right (x : Tuple V (i + r)) : Fin r → V :=
   fun j => x (finSumFinEquiv (.inr j))
 
@@ -3294,6 +3384,7 @@ theorem ok (x : Tuple V (i + r)) : valid (prefixRow (left x)) (right x) := by
   · intro j l h
     exact Sum.inr_ne_inl (finSumFinEquiv.injective (x.injective h))
 
+/-- The join data in the tuple split construction. -/
 def join (x : Tuple V i) (z : Fin r → V) (h : valid (prefixRow x) z) : Tuple V (i + r) :=
   let a : Fin i ⊕ Fin r ↪ V := ⟨Sum.elim x z, by
     rintro (b|b) (c|c) he
@@ -3336,6 +3427,7 @@ theorem small [Fintype V] [DecidableEq V] {p : Prob V} {e : ℝ} (hp : p.Err k e
   simp only [left_act, right_act, left_join, right_join] at h
   exact h
 
+/-- The row test data in the tuple split construction. -/
 def rowTest (F : Tuple V (i + r) → ℝ) (x : Tuple V i) (z : Fin r → V) : ℝ := by
   classical
   exact if h : valid (prefixRow x) z then F (join x z h) else 0
@@ -3368,6 +3460,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
   {W i s t k D J : ℕ} {σ p : Prob V} {e δ : ℝ}
 
+/-- The uniform condition on contracts used in the blocks argument. -/
 def Contracts (q : Prob V) (J t : ℕ) (δ : ℝ) : Prop :=
   ∀ {i s : ℕ}, i ≤ J → t ≤ s → s ≤ 2 * t →
   ∀ {p : Prob V} {e : ℝ}, p.Err i e →
@@ -3645,6 +3738,7 @@ open Law Law.Prob WordBall BoundaryDecay StepBridge
 namespace Ten
 noncomputable section
 
+/-- The av given by `(Fintype.card A : ℝ)⁻¹ * ∑ x, f x`. -/
 def av {A : Type*} [Fintype A] (f : A → ℝ) : ℝ :=
   (Fintype.card A : ℝ)⁻¹ * ∑ x, f x
 
@@ -3727,6 +3821,7 @@ theorem field_pointwise (hi : i ≤ m) (hm : m ≤ Fintype.card V) (hs : 2 * s �
 
 variable {S : Finset (Equiv.Perm V)} {W F : ℕ}
 
+/-- The uniform condition on envelope used in the ten argument. -/
 def Envelope (w : Prob V) (i : ℕ) (a : Tuple V i → ℝ) : Prop :=
   ∀ f : Tuple V i → (Fin 1 → V) → ℝ, Walk.GoodTest (harmonic prefixRow) f →
     (∀ x z, |f x z| ≤ 1) → ∀ x z, |w.E (act f x z)| ≤ a x
@@ -3800,13 +3895,16 @@ open Law Law.Prob LowDegree Finset
 namespace Ten
 noncomputable section
 
+/-- The uniform condition `∀ x, 0 ≤ f x ∧ f x ≤ 1`. -/
 def unitTest {A : Type*} (f : A → ℝ) : Prop := ∀ x, 0 ≤ f x ∧ f x ≤ 1
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {i : ℕ}
 
+/-- The eval row given by `w.E (fun g => f (onTuple i g x))`. -/
 def evalRow (w : Prob V) (x : Tuple V i) (f : Tuple V i → ℝ) : ℝ :=
   w.E (fun g => f (onTuple i g x))
 
+/-- The distance given by `(∑ y, |w.imageMass x y - (Fintype.card (Tuple V i) : ℝ)⁻¹|) / 2`. -/
 def dist (w : Prob V) (x : Tuple V i) : ℝ :=
   (∑ y, |w.imageMass x y - (Fintype.card (Tuple V i) : ℝ)⁻¹|) / 2
 
@@ -3997,6 +4095,7 @@ lemma unit_bar (hi : i < Fintype.card V) {f : Tuple V (i + 1) → ℝ}
     _ ≤ ∑ _v ∈ outside x, (1 : ℝ) := sum_le_sum fun v hv => (hu v hv).2
     _ = _ := by rw [sum_const, nsmul_eq_mul, outside_size, one_mul, mul_one]
 
+/-- The centered given by `if z 0 ∈ outside x then rowTest f x z - bar f x else 0`. -/
 def centered (f : Tuple V (i + 1) → ℝ) (x : Tuple V i) (z : Fin 1 → V) : ℝ :=
   if z 0 ∈ outside x then rowTest f x z - bar f x else 0
 

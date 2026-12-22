@@ -24,6 +24,10 @@ namespace BabaiDiameter
 namespace Sixteen
 open WordBall LowDegree Law Law.Prob Finset
 
+/--
+The existence condition `∃ p : Prob V, p.Supported S W ∧ ∀ x y : Tuple V k, 1 / (2 *
+(Fintype.card (Tuple V k) : ℝ)) ≤ p.imageMass x y`.
+-/
 def Mix {V : Type*} [Fintype V] [DecidableEq V]
     (S : Finset (Equiv.Perm V)) (W k : ℕ) : Prop :=
   ∃ p : Prob V, p.Supported S W ∧ ∀ x y : Tuple V k,
@@ -124,6 +128,7 @@ namespace Sixteen
 open WordBall Finset
 universe u
 
+/-- The uniform condition on small support bound used in the sixteen argument. -/
 def SmallSupportBound (n₀ M : ℕ) : Prop :=
   ∀ {V : Type u} [Fintype V] [DecidableEq V] (S : Finset (Equiv.Perm V)),
     (∀ g ∈ S, g⁻¹ ∈ S) → Nine S → 9 ≤ Fintype.card V → n₀ ≤ Fintype.card V →
@@ -375,14 +380,21 @@ namespace Three
 open Finset Equiv
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The comm given by `a * b * a⁻¹ * b⁻¹`. -/
 def comm (a b : Perm V) := a * b * a⁻¹ * b⁻¹
 
+/-- The near given by `{a x, a⁻¹ x}`. -/
 def near (a : Perm V) (x : V) : Finset V := {a x, a⁻¹ x}
 
+/--
+The filtered set `(a.support ∩ b.support).filter fun x => Disjoint (near a x) b.support ∧
+Disjoint (near b x) a.support` used by `Three`.
+-/
 def iso (a b : Perm V) : Finset V :=
   (a.support ∩ b.support).filter fun x =>
     Disjoint (near a x) b.support ∧ Disjoint (near b x) a.support
 
+/-- The filtered set `a.support.filter fun x => x ∈ N ∧ a x ∈ N` used by `Three`. -/
 def hits (a : Perm V) (N : Finset V) := a.support.filter fun x => x ∈ N ∧ a x ∈ N
 
 end Three
@@ -489,6 +501,7 @@ theorem isolated_cycle (h : x ∈ iso a b) :
   · rw [inv_fix ha, inva, Perm.notMem_support.mp hb]
   · rw [inva, Perm.notMem_support.mp ha', ainv]
 
+/-- The triples given by `iso a b ∪ (iso a b).image a ∪ (iso a b).image b`. -/
 def triples (a b : Perm V) :=
   iso a b ∪ (iso a b).image a ∪ (iso a b).image b
 
@@ -812,14 +825,17 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 open scoped Classical in
+/-- The uniform condition on good used in the three argument. -/
 def Good (p : Prob V) : Prop :=
   ∀ k ≤ 9, ∀ x y : Tuple V k, (99999 / 100000 : ℝ) ≤ p.imageMass x y * Fintype.card (Tuple V k) ∧
     p.imageMass x y * Fintype.card (Tuple V k) ≤ (100001 / 100000 : ℝ)
 
 open scoped Classical in
+/-- The turn given by `if d then h⁻¹ else h`. -/
 def turn (d : Bool) (h : Perm V) : Perm V := if d then h⁻¹ else h
 
 open scoped Classical in
+/-- The filtered set `univ.filter fun h : Perm V => ∀ x ∈ A, turn d h x = g x` used by `Three`. -/
 def cell (d : Bool) (A : Finset V) (g : Perm V) :=
   univ.filter fun h : Perm V => ∀ x ∈ A, turn d h x = g x
 
@@ -828,9 +844,11 @@ open scoped Classical in
     h ∈ cell d A g ↔ ∀ x ∈ A, turn d h x = g x := by simp [cell]
 
 open scoped Classical in
+/-- The sum over `h ∈ U` of `p.w h`. -/
 def mass (p : Prob V) (U : Finset (Perm V)) := ∑ h ∈ U, p.w h
 
 open scoped Classical in
+/-- The sum over `h ∈ U` of `if Q h then p.w h else 0`. -/
 def prob (p : Prob V) (U : Finset (Perm V)) (Q : Perm V → Prop) :=
   ∑ h ∈ U, if Q h then p.w h else 0
 
@@ -937,6 +955,7 @@ noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The sum over `h ∈ U` of `p.w h * (f h : ℝ)`. -/
 def avg (p : Prob V) (U : Finset (Perm V)) (f : Perm V → ℕ) : ℝ :=
   ∑ h ∈ U, p.w h * (f h : ℝ)
 
@@ -1439,6 +1458,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {p : Prob V}
   {A B : Finset V} {a t : Perm V} {x z : V} {q f : ℝ}
 
+/-- The fringe given by `A ∪ A.image a ∪ A.image ⇑(a⁻¹)`. -/
 def fringe (a : Perm V) (A : Finset V) := A ∪ A.image a ∪ A.image ⇑(a⁻¹)
 
 omit [Fintype V] in
@@ -2033,24 +2053,34 @@ noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {k j : ℕ}
 
+/-- The bit given by `if x ∈ E then 1 else 0`. -/
 def bit {X : Type*} [DecidableEq X] (E : Finset X) (x : X) : ℝ :=
   if x ∈ E then 1 else 0
 
+/-- The sum over `x` of `|bit E x - bit E (onTuple k g x)|`. -/
 def changeSum (E : Finset (Tuple V k)) (g : Equiv.Perm V) : ℝ :=
   ∑ x, |bit E x - bit E (onTuple k g x)|
 
+/-- The boundary given by `p.E (changeSum E)`. -/
 def boundary (p : Prob V) (E : Finset (Tuple V k)) : ℝ := p.E (changeSum E)
 
+/--
+The uniform condition `∀ x y : Tuple V k, |(Fintype.card (Tuple V k) : ℝ) * p.imageMass x y -
+1| ≤ ε`.
+-/
 def Close (p : Prob V) (k : ℕ) (ε : ℝ) : Prop :=
   ∀ x y : Tuple V k, |(Fintype.card (Tuple V k) : ℝ) * p.imageMass x y - 1| ≤ ε
 
+/-- The uniform condition `∀ j ≤ k, Close p j ((Fintype.card V : ℝ) ^ (-100 : ℝ))`. -/
 def Strong (p : Prob V) (k : ℕ) : Prop :=
   ∀ j ≤ k, Close p j ((Fintype.card V : ℝ) ^ (-100 : ℝ))
 
+/-- The uniform condition on separated used in the five argument. -/
 def Separated (p : Prob V) : Prop :=
   ∀ a b : Equiv.Perm V, p.w a ≠ 0 → p.w b ≠ 0 → a ≠ b →
     5 * (univ.filter (fun x => a x = b x)).card < 3 * Fintype.card V
 
+/-- The numerical ball law used in the five estimate. -/
 def ballLaw (S : Finset (Equiv.Perm V)) (W : ℕ) : Prob V where
   w g := if g ∈ ball S W then ((ball S W).card : ℝ)⁻¹ else 0
   nonneg _ := by split <;> positivity
@@ -2074,6 +2104,7 @@ open Finset LowDegree Law
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {j : ℕ}
 
+/-- The sum over `g` of `if onTuple j g x = y then p.w g * f g else 0`. -/
 def part (p : Prob V) (x y : Tuple V j) (f : Equiv.Perm V → ℝ) :=
   ∑ g, if onTuple j g x = y then p.w g * f g else 0
 
@@ -2093,9 +2124,17 @@ noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {j s : ℕ}
 
+/--
+The filtered set `univ.filter fun z : Tuple ↥(outside x) s => complete x z ∈ E` used by
+`Five`.
+-/
 def sectionAt (E : Finset (Tuple V (j + s))) (x : Tuple V j) :=
   univ.filter fun z : Tuple ↥(outside x) s => complete x z ∈ E
 
+/--
+The sum over `z : Tuple ↥(outside x) s` of `|bit E (complete x z) - bit E (onTuple (j + s) g
+(complete x z))|`.
+-/
 def loss (E : Finset (Tuple V (j + s))) (x : Tuple V j) (g : Equiv.Perm V) :=
   ∑ z : Tuple ↥(outside x) s,
     |bit E (complete x z) - bit E (onTuple (j + s) g (complete x z))|
@@ -2116,6 +2155,7 @@ open Finset WordBall Law LowDegree _root_.BabaiDiameter.Complement InvariantEntr
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {j : ℕ}
 
+/-- The uniform condition on anchored used in the five argument. -/
 def Anchored (p : Prob V) (x : Tuple V j) (h : Equiv.Perm V)
     (w : Prob ↥(outside x)) : Prop :=
   ∀ F : Equiv.Perm ↥(outside x) → ℝ,
@@ -2142,6 +2182,7 @@ noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {j s : ℕ}
 
+/-- The numerical blend used in the five estimate. -/
 def blend (p q : Prob V) : Prob V where
   w g := (p.w g + q.w g) / 2
   nonneg g := div_nonneg (add_nonneg (p.nonneg _) (q.nonneg _)) (by norm_num)
@@ -2326,9 +2367,11 @@ lemma median_exists {X : Type*} [Fintype X] (f : X → ℝ) :
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {k : ℕ}
 
+/-- The variation given by `p.E fun g => ∑ x, |f x - f (onTuple k g x)|`. -/
 def variation (p : Prob V) (f : Tuple V k → ℝ) : ℝ :=
   p.E fun g => ∑ x, |f x - f (onTuple k g x)|
 
+/-- The energy given by `p.E fun g => ∑ x, (f x - f (onTuple k g x)) ^ 2`. -/
 def energy (p : Prob V) (f : Tuple V k → ℝ) : ℝ :=
   p.E fun g => ∑ x, (f x - f (onTuple k g x)) ^ 2
 
@@ -2549,6 +2592,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
     {W R k : ℕ} {p : Prob V}
 
+/-- The numerical pause used in the five estimate. -/
 def pause (p : Prob V) : Prob V where
   w g := (p.w g + (StepBridge.ident V).w g) / 2
   nonneg g := div_nonneg (add_nonneg (p.nonneg g) ((StepBridge.ident V).nonneg g))
@@ -2569,6 +2613,7 @@ lemma pause_mean (p : Prob V) (f : Equiv.Perm V → ℝ) :
   simp only [Prob.E, pause, div_mul_eq_mul_div,← sum_div, add_mul, sum_add_distrib]
   simp [StepBridge.ident, ite_mul, add_comm]
 
+/-- The move given by `p.E (fun g => f (onTuple k g x))`. -/
 def move (p : Prob V) (f : Tuple V k → ℝ) (x : Tuple V k) :=
   p.E (fun g => f (onTuple k g x))
 
@@ -2792,6 +2837,7 @@ universe u
 namespace Sixteen
 open WordBall LowDegree
 
+/-- The uniform condition on short extension used in the sixteen argument. -/
 def ShortExtension (n₀ M : ℕ) : Prop :=
   ∀ {V : Type u} [Fintype V] [DecidableEq V] (S : Finset (Equiv.Perm V)),
     (∀ g ∈ S, g⁻¹ ∈ S) → Nine S → 9 ≤ Fintype.card V → n₀ ≤ Fintype.card V →
@@ -2818,6 +2864,7 @@ open Finset WordBall LowDegree Law
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The filtered set `(univ.filter (fun y => d y ≠ g⁻¹ y)).card` used by `Five`. -/
 def mistakes (g : Equiv.Perm V) (d : V → V) : ℕ :=
   (univ.filter (fun y => d y ≠ g⁻¹ y)).card
 
@@ -2939,6 +2986,10 @@ open Finset WordBall LowDegree Law
 universe u
 variable {V : Type u} [Fintype V] [DecidableEq V] {ν : Prob V} {m s C : ℕ}
 
+/--
+The filtered set `ν.E fun g => ((univ.filter (fun x => F x ≠ A (g ∘ P) (g x))).card : ℝ)`
+used by `Five`.
+-/
 def errors (ν : Prob V) (P : Fin m → V) (F : V → Fin s → ℕ)
     (A : (Fin m → V) → V → Fin s → ℕ) : ℝ :=
   ν.E fun g => ((univ.filter (fun x => F x ≠ A (g ∘ P) (g x))).card : ℝ)
@@ -2982,6 +3033,7 @@ noncomputable section
 variable {V J : Type*} [Fintype V] [DecidableEq V] [Fintype J] {s m C : ℕ}
 
 open scoped Classical in
+/-- The product over `i` of `w (a i)`. -/
 def trials (w : J → ℝ) (a : Fin s → J) := ∏ i, w (a i)
 
 omit [Fintype J] in
@@ -2997,6 +3049,7 @@ lemma trials_total (w : J → ℝ) (ht : ∑ j, w j = 1) :
   simp only [ht, prod_const_one]
 
 open scoped Classical in
+/-- The separates given by `Set.InjOn (fun x i => f (a i) x) {x | x ∉ U}`. -/
 def separates (U : Finset V) (f : J → V → ℕ) (a : Fin s → J) : Prop :=
   Set.InjOn (fun x i => f (a i) x) {x | x ∉ U}
 
@@ -3031,6 +3084,7 @@ open Finset Law LowDegree
 universe u
 variable {V : Type u} [Fintype V] [DecidableEq V] {m s C : ℕ}
 
+/-- The count error given by `ν.E fun g => ∑ x, ∑ i, |(F x i : ℝ) - A (g ∘ P) (g x) i|`. -/
 def countError (ν : Prob V) (P : Fin m → V) (F : V → Fin s → ℕ)
     (A : (Fin m → V) → V → Fin s → ℕ) : ℝ :=
   ν.E fun g => ∑ x, ∑ i, |(F x i : ℝ) - A (g ∘ P) (g x) i|
@@ -3049,6 +3103,7 @@ def HasTests (ν : Prob V) (C : ℕ) : Prop :=
     (∑ a, trials w a * countError ν (P a) (fun x i => f (a i) x) (A a)) ≤
       (Fintype.card V : ℝ) / 50
 
+/-- The uniform condition on test construction used in the five argument. -/
 def TestConstruction (N₀ C : ℕ) : Prop :=
   ∀ {X : Type u} [Fintype X] [DecidableEq X],
     N₀ ≤ Fintype.card X → ∀ (E : Finset (Tuple X 7)) (σ ν : Prob X),
@@ -3076,6 +3131,7 @@ allows generators in the full symmetric group and specifies their closure.
 
 namespace DiameterSpecification
 
+/-- The existence condition on graph used in the diameter specification argument. -/
 def graph : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n →
     ∀ S : Set (alternatingGroup (Fin n)), Subgroup.closure S = ⊤ →
@@ -3083,6 +3139,7 @@ def graph : Prop :=
       ((SimpleGraph.mulCayley S).diam : ℝ) ≤
         Real.exp (C * Real.log n * Real.log (Real.log n))
 
+/-- The existence condition on words used in the diameter specification argument. -/
 def words : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n →
     ∀ S : Finset (Equiv.Perm (Fin n)),
@@ -3105,9 +3162,14 @@ open Finset Five
 variable {A E : Type*} [Fintype A] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {j : ℕ}
 
+/-- The extend given by `Fin.snoc (α := fun _ => A) q a`. -/
 def extend (q : Fin j → A) (a : A) : Fin (j + 1) → A :=
   Fin.snoc (α := fun _ => A) q a
 
+/--
+The uniform condition `∀ j, j < m → ∀ q : Fin j → A, ∃ O : E ≃ₗᵢ[ℝ] E, ∀ a, X (j + 1) (extend
+q a) = X j q + O (Y a)`.
+-/
 def Predictable (Y : A → E) (X : ∀ j : ℕ, (Fin j → A) → E) (m : ℕ) : Prop :=
   ∀ j, j < m → ∀ q : Fin j → A,
     ∃ O : E ≃ₗᵢ[ℝ] E, ∀ a, X (j + 1) (extend q a) = X j q + O (Y a)

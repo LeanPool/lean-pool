@@ -26,17 +26,25 @@ open Finset Equiv Law Five
 universe u
 noncomputable section
 
+/-- The scheme data used by `Four`, carrying `I`, `K`, `w`, `nn`, `total`. -/
 structure Scheme (V : Type u) where
+  /-- The `I` component of `Scheme`, of type `Type u`. -/
   I : Type u
+  /-- The `K` component of `Scheme`, of type `Type`. -/
   K : Type
   [indices : Fintype I]
   [labels : Fintype K]
+  /-- The `w` component of `Scheme`, of type `I → ℝ`. -/
   w : I → ℝ
   nn : ∀ i, 0 ≤ w i
   total : ∑ i, w i = 1
+  /-- The `P` component of `Scheme`, of type `I → K → V`. -/
   P : I → K → V
+  /-- The `R` component of `Scheme`, of type `(K → V) → Finset V`. -/
   R : (K → V) → Finset V
+  /-- The `U` component of `Scheme`, of type `I → Finset V`. -/
   U : I → Finset V
+  /-- The `W` component of `Scheme`, of type `I → Perm V → Finset V`. -/
   W : I → Perm V → Finset V
   decode : ∀ i g, W i g = R (g ∘ P i)
   action : ∀ g, ∃ e : I ≃ I, ∀ i, w (e i) = w i ∧ W i g = U (e i)
@@ -53,6 +61,7 @@ lemma distribution (S : Scheme V) (g : Perm V) (f : Finset V → ℝ) :
   refine Fintype.sum_equiv e _ _ fun i => ?_
   rw [(he i).1, (he i).2]
 
+/-- The numerical first used in the scheme estimate. -/
 def first (hn : 0 < Fintype.card V) : Scheme V where
   I := V
   K := Unit
@@ -68,12 +77,15 @@ def first (hn : 0 < Fintype.card V) : Scheme V where
   decode _ _ := rfl
   action g := ⟨g, fun _ => ⟨rfl, rfl⟩⟩
 
+/-- The sum over `i` of `S.w i * p.E (fun g => setChange (S.U i) (S.W i g) g)`. -/
 def transport (S : Scheme V) (p : Prob V) :=
   ∑ i, S.w i * p.E (fun g => setChange (S.U i) (S.W i g) g)
 
+/-- The sum over `i` of `S.w i * max (t - ((S.U i).card : ℝ)) 0`. -/
 def deficit (S : Scheme V) (t : ℝ) :=
   ∑ i, S.w i * max (t - ((S.U i).card : ℝ)) 0
 
+/-- The sum over `i` of `S.w i * bit (S.U i) x`. -/
 def marginal (S : Scheme V) (x : V) := ∑ i, S.w i * bit (S.U i) x
 
 theorem first_transport (hn : 0 < Fintype.card V) (p : Prob V) :
@@ -108,6 +120,10 @@ open Finset Five Equiv
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/--
+The filtered set `univ.filter fun x => 0 < incoming A U 1 x + incoming B U 1 x` used by
+`Four`.
+-/
 def expandSet (U : Finset V) (A B : Finset (V × V)) : Finset V :=
   univ.filter fun x => 0 < incoming A U 1 x + incoming B U 1 x
 
@@ -168,8 +184,10 @@ open Finset Five Law
 noncomputable section
 variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V] [DecidableEq V]
 
+/-- The draw one given by `w p.1 * (Fintype.card J : ℝ)⁻¹`. -/
 def drawOne (w : I → ℝ) (p : I × J) := w p.1 * (Fintype.card J : ℝ)⁻¹
 
+/-- The draw two given by `w p.1 * ((Fintype.card J : ℝ)⁻¹) ^ 2`. -/
 def drawTwo (w : I → ℝ) (p : I × J × J) := w p.1 * ((Fintype.card J : ℝ)⁻¹) ^ 2
 
 lemma drawOne_eq (w : I → ℝ) (F : I → J → ℝ) :
@@ -250,10 +268,12 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V] [Fintype I]
   {D r η a : ℝ}
 
+/-- The expand u given by `expandSet (U p.1) (A p.2.1) (A p.2.2)`. -/
 def expandU (U : I → Finset V) (A : Tuple V 5 → Finset (V × V))
     (p : I × Tuple V 5 × Tuple V 5) : Finset V :=
   expandSet (U p.1) (A p.2.1) (A p.2.2)
 
+/-- The expand w given by `expandSet (W p.1 g) (A (onTuple 5 g p.2.1)) (A (onTuple 5 g p.2.2))`. -/
 def expandW (W : I → Perm V → Finset V) (A : Tuple V 5 → Finset (V × V))
     (p : I × Tuple V 5 × Tuple V 5) (g : Perm V) : Finset V :=
   expandSet (W p.1 g) (A (onTuple 5 g p.2.1)) (A (onTuple 5 g p.2.2))
@@ -277,9 +297,11 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V] [Fintype I]
     {q r η a : ℝ}
 
+/-- The inter u given by `U p.1 ∩ D p.2`. -/
 def interU (U : I → Finset V) (D : Tuple V 6 → Finset V)
     (p : I × Tuple V 6) : Finset V := U p.1 ∩ D p.2
 
+/-- The inter w given by `W p.1 g ∩ D (onTuple 6 g p.2)`. -/
 def interW (W : I → Perm V → Finset V) (D : Tuple V 6 → Finset V)
     (p : I × Tuple V 6) (g : Perm V) : Finset V :=
   W p.1 g ∩ D (onTuple 6 g p.2)
@@ -301,6 +323,7 @@ open Finset Equiv LowDegree Law Scale Five
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The expand data in the scheme construction. -/
 def expand (S : Scheme V) (A : Family V) (hn : 0 < Fintype.card (Tuple V 5)) : Scheme V where
   I := S.I × Tuple V 5 × Tuple V 5
   K := S.K ⊕ Fin 5 ⊕ Fin 5
@@ -326,6 +349,7 @@ def expand (S : Scheme V) (A : Family V) (hn : 0 < Fintype.card (Tuple V 5)) : S
       rw [(he p.1).2]
       rfl
 
+/-- The lookup set given by `if h : Function.Injective Z then D ⟨Z, h⟩ else ∅`. -/
 def lookupSet (D : Tuple V 6 → Finset V) (Z : Fin 6 → V) : Finset V :=
   if h : Function.Injective Z then D ⟨Z, h⟩ else ∅
 
@@ -336,6 +360,7 @@ lemma lookupSet_image (D : Tuple V 6 → Finset V) (Z : Tuple V 6) (g : Perm V) 
   rw [dite_eq_left (g.injective.comp Z.injective)]
   rfl
 
+/-- The inter data in the scheme construction. -/
 def inter (S : Scheme V) (D : Tuple V 6 → Finset V)
     (hn : 0 < Fintype.card (Tuple V 6)) : Scheme V where
   I := S.I × Tuple V 6
@@ -430,9 +455,14 @@ open Finset Equiv Law Five LowDegree
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/--
+The inter risk given by `(Fintype.card (Tuple V 6) : ℝ)⁻¹ * ∑ Z, max (t - ((U ∩ D Z).card :
+ℝ)) 0`.
+-/
 def interRisk (D : Tuple V 6 → Finset V) (t : ℝ) (U : Finset V) :=
   (Fintype.card (Tuple V 6) : ℝ)⁻¹ * ∑ Z, max (t - ((U ∩ D Z).card : ℝ)) 0
 
+/-- The numerical expand risk used in the four estimate. -/
 def expandRisk (A : Family V) (t : ℝ) (U : Finset V) :=
   ((Fintype.card (Tuple V 5) : ℝ)⁻¹) ^ 2 *
     ∑ Z, ∑ Y, max (t - ((expandSet U (A Z) (A Y)).card : ℝ)) 0
@@ -453,6 +483,7 @@ error by s, the available power of log n absorbs all constants.
 namespace Four
 open Real
 
+/-- The repetitions given by `⌈4 * 10 ^ 95 * L⌉₊`. -/
 noncomputable def repetitions (L : ℝ) : ℕ := ⌈4 * 10 ^ 95 * L⌉₊
 
 end Four
@@ -473,13 +504,17 @@ namespace Four.Scale
 open Finset Real
 noncomputable section
 
+/-- The b given by `1000000000000`. -/
 def B : ℝ := 1000000000000
 
+/-- The apart given by `16 * x ≤ 9 * y ∨ 16 * y ≤ 9 * x`. -/
 def Apart (x y : ℝ) : Prop := 16 * x ≤ 9 * y ∨ 16 * y ≤ 9 * x
 
+/-- The uniform condition `∀ x ∈ A, ∀ y ∈ A, x ≠ y → Apart x y`. -/
 def Packed (A : Finset ℝ) : Prop :=
   ∀ x ∈ A, ∀ y ∈ A, x ≠ y → Apart x y
 
+/-- The charge given by `20 * x / n + if B ≤ x then 3/√x else 0`. -/
 def charge (n x : ℝ) : ℝ := 20 * x / n + if B ≤ x then 3/√x else 0
 
 variable {n : ℝ} {A : Finset ℝ}
@@ -503,6 +538,7 @@ namespace Four.Scale
 open Finset Real
 noncomputable section
 
+/-- The reach data used by `Scale`, carrying `start`, `expand`, `intersect`. -/
 inductive Reach (n d δ : ℝ) : ℕ → ℝ → ℝ → Prop
   | start : Reach n d δ 0 1 0
   | expand {i : ℕ} {t b : ℝ} :
@@ -514,8 +550,10 @@ inductive Reach (n d δ : ℝ) : ℕ → ℝ → ℝ → Prop
 
 variable {n d δ t b x y r : ℝ} {i : ℕ} {A : Finset ℝ}
 
+/-- The link given by `y = 2 * d * x ∨ y = x * d / n`. -/
 def Link (n d x y : ℝ) : Prop := y = 2 * d * x ∨ y = x * d / n
 
+/-- The path data used by `Scale`, carrying `here`, `count`, `box`, `packed`, `prev`. -/
 structure Path (n d δ : ℝ) (i : ℕ) (t b : ℝ) (A : Finset ℝ) : Prop where
   here : t ∈ A
   count : A.card = i + 1
@@ -542,12 +580,17 @@ namespace Four
 open Finset LowDegree Law Five
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The family change data used by `Four`, carrying `edges`, `points`. -/
 structure FamilyChange (A : Family V) (D : Tuple V 6 → Finset V) (ρ : Prob V)
     (d ε : ℝ) : Prop where
   edges : ∑ z, rowMean A ρ z ≤ ε * (Fintype.card V : ℝ) * d
   points : (Fintype.card (Tuple V 6) : ℝ)⁻¹ *
     ∑ W, ρ.E (fun g => setChange (D W) (D (onTuple 6 g W)) g) ≤ ε * d
 
+/--
+The regular family data used by `Four`, carrying `lower`, `upper`, `cap_pos`, `cap_upper`,
+`loopless`.
+-/
 structure RegularFamily (A : Family V) (D : Tuple V 6 → Finset V) (σ ν : Prob V)
     (d a ε : ℝ) : Prop where
   lower : 16 / 9 ≤ 2 * d
@@ -586,7 +629,9 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
   {A : Family V} {D : Tuple V 6 → Finset V} {σ ν : Prob V} {d t : ℝ}
 
+/-- The eta given by `Real.log n ^ (-35 : ℝ)`. -/
 def eta (n : ℕ) : ℝ := Real.log n ^ (-35 : ℝ)
+/-- The slack given by `Real.log n ^ (-10 : ℝ)`. -/
 def slack (n : ℕ) : ℝ := Real.log n ^ (-10 : ℝ)
 
 end
@@ -603,9 +648,12 @@ open Finset Equiv Law LowDegree Five
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The point rate given by `(1 + slack n) ^ i * t / (n : ℝ)`. -/
 def pointRate (n i : ℕ) (t : ℝ) := (1 + slack n) ^ i * t / (n : ℝ)
+/-- The loss rate given by `(i : ℝ) * eta n * (1 + slack n) ^ i * t`. -/
 def lossRate (n i : ℕ) (t : ℝ) := (i : ℝ) * eta n * (1 + slack n) ^ i * t
 
+/-- The built data used by `Four`, carrying `labels`, `point`, `source`, `target`, `deficit`. -/
 structure Built (S : Scheme V) (σ ν : Prob V) (i : ℕ) (t b : ℝ) : Prop where
   labels : Fintype.card S.K ≤ 1 + 10 * i
   point : ∀ x, S.marginal x ≤ pointRate (Fintype.card V) i t
@@ -634,11 +682,13 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Scheme V}
     {A : Family V} {D : Tuple V 6 → Finset V} {σ ν : Prob V} {d t b : ℝ}
 
+/-- The uniform condition on expansion estimate used in the four argument. -/
 def ExpansionEstimate (A : Family V) (σ : Prob V) (d t : ℝ) : Prop :=
   ∀ U : Finset V, σ.E (fun g => expandRisk A (2 * d * t) (U.map g.toEmbedding)) ≤
     2 * d * max (t-U.card) 0 +
       (8 * slack (Fintype.card V) + 20 * (2 * d * t) / (Fintype.card V : ℝ)) * (2 * d * t)
 
+/-- The numerical intersection estimate used in the four estimate. -/
 def IntersectionEstimate (D : Tuple V 6 → Finset V) (σ : Prob V) (d t : ℝ) : Prop :=
   let n : ℝ := Fintype.card V
   ∀ U : Finset V, σ.E (fun g => interRisk D (t * d / n) (U.map g.toEmbedding)) ≤
@@ -669,6 +719,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {σ : Prob V} {e : ℝ}
   {k : ℕ}
 
+/-- The uniform condition `∀ g h : Perm V, (∀ z ∈ S, g z = h z) → F g = F h`. -/
 def LocalOn (S : Finset V) (F : Perm V → ℝ) : Prop :=
   ∀ g h : Perm V, (∀ z ∈ S, g z = h z) → F g = F h
 
@@ -795,6 +846,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {U S T : Finset V}
   {D B : ℝ} {F : Perm V → ℝ} {X : V → Perm V → ℝ}
 
+/-- The uniform condition `∀ (p : Perm V), (∀ v ∈ T, p v = v) → ∀ z g, X z (g * p) = X (p z) g`. -/
 def Covariant (T : Finset V) (X : V → Perm V → ℝ) : Prop :=
   ∀ (p : Perm V), (∀ v ∈ T, p v = v) → ∀ z g, X z (g * p) = X (p z) g
 
@@ -816,6 +868,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {U T : Finset V}
   {X : V → Perm V → ℝ} {a b z w : V}
 
+/-- The cross given by `(unif V).E (fun g => X z g * X w g)`. -/
 def cross (X : V → Perm V → ℝ) (z w : V) :=
   (unif V).E (fun g => X z g * X w g)
 
@@ -839,13 +892,17 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
   {A : Finset (V × V)} {x y z : V} {D : ℝ}
 
+/-- The edge given by `if (v, w) ∈ A then 1 else 0`. -/
 def edge (A : Finset (V × V)) (v w : V) : ℝ := if (v, w) ∈ A then 1 else 0
 
+/-- The sum over `w` of `edge A v w`. -/
 def degree (A : Finset (V × V)) (v : V) : ℝ := ∑ w, edge A v w
 
+/-- The score given by `edge A (g z) (g x) - edge A (g z) (g y)`. -/
 def score (A : Finset (V × V)) (x y z : V) (g : Perm V) :=
   edge A (g z) (g x) - edge A (g z) (g y)
 
+/-- The sum over `z ∈ U` of `if (h z, h x) ∈ A then 1 else 0`. -/
 def count (A : Finset (V × V)) (U : Finset V) (h : Perm V) (x : V) : ℕ :=
   ∑ z ∈ U, if (h z, h x) ∈ A then 1 else 0
 
@@ -895,6 +952,7 @@ noncomputable section
 variable {X I Y : Type*} [Fintype X] [DecidableEq X] [Fintype I] [DecidableEq I]
   [Fintype Y] [DecidableEq Y]
 
+/-- The filtered set `univ.filter (fun y => (i, y) ∈ E.map F)` used by `Four`. -/
 def slices (F : X ↪ I × Y) (E : Finset X) (i : I) : Finset Y :=
   univ.filter (fun y => (i, y) ∈ E.map F)
 
@@ -912,8 +970,11 @@ open Finset LowDegree Law Five
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The pre5 given by `Fin.castLEEmb (by decide)`. -/
 def pre5 : Fin 5 ↪ Fin 7 := Fin.castLEEmb (by decide)
+/-- The pre6 given by `Fin.castLEEmb (by decide)`. -/
 def pre6 : Fin 6 ↪ Fin 7 := Fin.castLEEmb (by decide)
+/-- The pre6 prime data in the four construction. -/
 def pre6' : Fin 6 ↪ Fin 7 where
   toFun i := ⟨if i.val < 5 then i.val else 6, by split <;> omega⟩
   inj' := by
@@ -923,6 +984,7 @@ def pre6' : Fin 6 ↪ Fin 7 where
     apply Fin.ext
     split_ifs at h <;> omega
 
+/-- The graph map data in the four construction. -/
 def graphMap : Tuple V 7 ↪ Tuple V 5 × (V × V) where
   toFun x := (pre5.trans x, x 5, x 6)
   inj' := by
@@ -941,8 +1003,10 @@ def graphMap : Tuple V 7 ↪ Tuple V 5 × (V × V) where
     · exact h₁
     · exact h₂
 
+/-- The graphs given by `slices graphMap E`. -/
 def graphs (E : Finset (Tuple V 7)) : Tuple V 5 → Finset (V × V) := slices graphMap E
 
+/-- The completion map data in the four construction. -/
 def completionMap : Tuple V 7 ↪ Tuple V 6 × V where
   toFun x := (pre6.trans x, x 6)
   inj' := by
@@ -960,6 +1024,7 @@ def completionMap : Tuple V 7 ↪ Tuple V 6 × V where
     · exact DFunLike.congr_fun h₀ (5 : Fin 6)
     · exact hxy
 
+/-- The completions given by `slices completionMap E`. -/
 def completions (E : Finset (Tuple V 7)) : Tuple V 6 → Finset V := slices completionMap E
 
 end
@@ -976,6 +1041,10 @@ open Finset LowDegree Law Five
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {E : Finset (Tuple V 7)} {D : ℝ}
 
+/--
+The uniform condition `∀ (i : Fin 6 ↪ Fin 7) (x : Tuple V 6), ((E.filter (fun z => i.trans z
+= x)).card : ℝ) ≤ D`.
+-/
 def SixCap (E : Finset (Tuple V 7)) (D : ℝ) : Prop :=
   ∀ (i : Fin 6 ↪ Fin 7) (x : Tuple V 6),
     ((E.filter (fun z => i.trans z = x)).card : ℝ) ≤ D
@@ -994,6 +1063,7 @@ open Finset LowDegree Law Five
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The numerical last two used in the four estimate. -/
 def lastTwo : Fin 2 ↪ Fin 7 where
   toFun i := ⟨5 + i.val, by omega⟩
   inj' := by
@@ -1002,6 +1072,10 @@ def lastTwo : Fin 2 ↪ Fin 7 where
     change 5 + i.val = 5 + j.val at h
     omega
 
+/--
+The ordered pair given by `if j = 0 then x else y inj' := by intro i j hij fin_cases i <;>
+fin_cases j <;> simp_all`.
+-/
 def orderedPair (x y : V) (h : x ≠ y) : Tuple V 2 where
   toFun j := if j = 0 then x else y
   inj' := by
@@ -1073,14 +1147,18 @@ def heavy (E : Finset (Tuple V k)) (a : ℝ) (i : Fin r ↪ Fin k) : Finset (Tup
   univ.filter fun x => (1 + a) * E.card / Fintype.card (Tuple V r) <
     ((E.filter fun z => i.trans z = x).card : ℝ)
 
+/-- The filtered set `E.filter fun z => i.trans z ∈ heavy E a i` used by `Four`. -/
 def discard (E : Finset (Tuple V k)) (a : ℝ) (i : Fin r ↪ Fin k) :=
   E.filter fun z => i.trans z ∈ heavy E a i
 
+/-- The proj seven given by `Σ r : Fin 7, Fin r.val ↪ Fin 7`. -/
 abbrev ProjSeven := Σ r : Fin 7, Fin r.val ↪ Fin 7
 
+/-- The trim out given by `univ.biUnion (fun p : ProjSeven => discard E a p.2)`. -/
 def trimOut (E : Finset (Tuple V 7)) (a : ℝ) : Finset (Tuple V 7) :=
   univ.biUnion (fun p : ProjSeven => discard E a p.2)
 
+/-- The trim given by `E \ trimOut E a`. -/
 def trim (E : Finset (Tuple V 7)) (a : ℝ) : Finset (Tuple V 7) := E \ trimOut E a
 
 end
@@ -1097,6 +1175,7 @@ open Finset LowDegree Law Five
 noncomputable section
 variable {V : Type*} [Fintype V]
 
+/-- The completion scale given by `E.card / (Fintype.card (Tuple V 6) : ℝ)`. -/
 def completionScale (E : Finset (Tuple V 7)) : ℝ := E.card / (Fintype.card (Tuple V 6) : ℝ)
 
 end
@@ -1305,11 +1384,14 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {σ : Prob V}
   {A B : Finset (V × V)} {D : ℝ}
 
+/-- The column given by `(bit A (z, x) + bit B (z, x)) / 2`. -/
 def column (A B : Finset (V × V)) (x z : V) : ℝ :=
   (bit A (z, x) + bit B (z, x)) / 2
 
+/-- The sum over `z` of `bit A (z, x)`. -/
 def col (A : Finset (V × V)) (x : V) : ℝ := ∑ z, bit A (z, x)
 
+/-- The sum over `z` of `bit A (z, x) * bit B (z, x)`. -/
 def common (A B : Finset (V × V)) (x : V) : ℝ := ∑ z, bit A (z, x) * bit B (z, x)
 
 omit [Fintype V] in
@@ -1413,6 +1495,7 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V] [Fintype I]
   {A : Family V} {D : Tuple V 6 → Finset V} {σ ν : Prob V} {d a ε : ℝ}
 
+/-- The mean given by `(Fintype.card I : ℝ)⁻¹ * ∑ i, f i`. -/
 def mean (f : I → ℝ) := (Fintype.card I : ℝ)⁻¹ * ∑ i, f i
 
 lemma all_edges (G : Finset (V × V)) : (∑ x, ∑ z, bit G (z, x)) = (G.card : ℝ) := by
@@ -1423,6 +1506,7 @@ lemma all_edges (G : Finset (V × V)) : (∑ x, ∑ z, bit G (z, x)) = (G.card :
   rw [Fintype.sum_prod_type_right] at h
   exact h
 
+/-- The sum over `x` of `∑ z, bit G (z, x) * bit H (z, x)`. -/
 def overlap (G H : Finset (V × V)) := ∑ x, ∑ z, bit G (z, x) * bit H (z, x)
 
 end
@@ -1484,9 +1568,14 @@ open Finset Equiv WordBall
 noncomputable section
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
+/--
+The filtered set `((ball A R).filter fun g => ∀ z ∈ F, g z = z).image fun g u => g u` used by
+`Seventeen`.
+-/
 def configs (A : Finset (Perm X)) (U F : Finset X) (R : ℕ) : Finset (↥U → X) :=
   ((ball A R).filter fun g => ∀ z ∈ F, g z = z).image fun g u => g u
 
+/-- The filtered set `(M.filter fun f => x ∈ univ.image f).card` used by `Seventeen`. -/
 def degree (U : Finset X) (M : Finset (↥U → X)) (x : X) :=
   (M.filter fun f => x ∈ univ.image f).card
 
@@ -1598,6 +1687,7 @@ section
 namespace Seventeen
 open Real
 
+/-- The steps given by `1 + ⌈(u : ℝ) * log n / log 2⌉₊`. -/
 noncomputable def steps (u n : ℕ) := 1 + ⌈(u : ℝ) * log n / log 2⌉₊
 
 end Seventeen
@@ -1618,6 +1708,7 @@ open Finset Equiv WordBall LowDegree
 variable {X : Type*} [Fintype X] [DecidableEq X]
     {A : Finset (Perm X)} {U F V : Finset X} {k W R : ℕ}
 
+/-- The uniform condition `∀ x y : Tuple X k, ∃ g ∈ ball A W, onTuple k g x = y`. -/
 def Routes (A : Finset (Perm X)) (k W : ℕ) : Prop :=
   ∀ x y : Tuple X k, ∃ g ∈ ball A W, onTuple k g x = y
 
@@ -1722,6 +1813,7 @@ open Finset Equiv WordBall
 variable {X : Type*} [Fintype X] [DecidableEq X]
     {A : Finset (Perm X)} {U F V : Finset X} {k W R : ℕ} {x y x₀ y₀ : X}
 
+/-- The position length given by `(1 + ⌊8 * Real.log n⌋₊) * W`. -/
 noncomputable def positionLength (n W : ℕ) : ℕ := (1 + ⌊8 * Real.log n⌋₊) * W
 
 end Seventeen
@@ -1735,6 +1827,7 @@ section
 namespace Seventeen
 open Finset WordBall LowDegree Sixteen Equiv Real
 
+/-- The factor given by `4 + 2 * ⌊8 * log n⌋₊`. -/
 noncomputable def factor (n : ℕ) : ℕ := 4 + 2 * ⌊8 * log n⌋₊
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
@@ -2088,13 +2181,16 @@ section
 namespace Diameter
 open Real WordBall Equiv Seventeen
 
+/-- The size given by `exp (A * log n * log (log n))`. -/
 noncomputable def size (n : ℕ) (A : ℝ) : ℝ := exp (A * log n * log (log n))
+/-- The radius given by `⌊(W : ℝ) * size n A⌋₊`. -/
 noncomputable def radius (n W : ℕ) (A : ℝ) : ℕ := ⌊(W : ℝ) * size n A⌋₊
 
 variable {n M R W : ℕ} {A B : ℝ}
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
 
+/-- The uniform condition `∀ g ∈ alternatingGroup V, g ∈ ball S W`. -/
 def Covers (S : Finset (Perm V)) (W : ℕ) : Prop :=
   ∀ g ∈ alternatingGroup V, g ∈ ball S W
 
@@ -2176,6 +2272,10 @@ universe u
 variable {V : Type u} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
     {W : ℕ} {A H : ℝ}
 
+/--
+The uniform condition `∀ W : ℕ, 1 ≤ W → H * log (Fintype.card V) ≤ exponent S W → Covers S
+(radius (Fintype.card V) W A)`.
+-/
 def Criterion (S : Finset (Perm V)) (H A : ℝ) : Prop :=
   ∀ W : ℕ, 1 ≤ W → H * log (Fintype.card V) ≤ exponent S W →
     Covers S (radius (Fintype.card V) W A)
@@ -2199,6 +2299,7 @@ universe u
 variable {V : Type u} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
     {A H B : ℝ}
 
+/-- The uniform condition on two scales used in the diameter argument. -/
 def TwoScales (n₀ : ℕ) : Prop :=
   ∀ {X : Type u} [Fintype X] [DecidableEq X] (T : Finset (Perm X)),
     let n := Fintype.card X
@@ -2208,6 +2309,10 @@ def TwoScales (n₀ : ℕ) : Prop :=
       ¬ Covers T (M ^ 40) → (∀ g ∈ ball T M, orderOf g ≤ n ^ 2) →
       (R * log n) / 2000 ≤ log (ball T (M ^ 11)).card
 
+/--
+The total cost given by `max (40 * B) (max (11 * B + A) (B + ((23 + 2 * (2 * H + 2)) + (400 +
+A))))`.
+-/
 noncomputable def totalCost (B H A : ℝ) : ℝ :=
   max (40 * B) (max (11 * B + A) (B + ((23 + 2 * (2 * H + 2)) + (400 + A))))
 
@@ -2231,6 +2336,7 @@ lemma positive_logs {n : ℕ} (hn : 3 ≤ n) :
     (log_le_log (by norm_num : (0 : ℝ) < 3) (by exact_mod_cast hn : (3 : ℝ) ≤ n))
   exact ⟨hl, log_pos hl⟩
 
+/-- The small cost given by `(N.factorial : ℝ) / (log 3 * log (log 3))`. -/
 noncomputable def smallCost (N : ℕ) : ℝ :=
   (N.factorial : ℝ) / (log 3 * log (log 3))
 
@@ -2253,6 +2359,7 @@ open scoped Pointwise
 variable {V : Type*} [Fintype V] [DecidableEq V]
     {S : Finset (Perm V)} {W : ℕ}
 
+/-- The cayley graph given by `SimpleGraph.mulCayley {a : alternatingGroup V | a.val ∈ S}`. -/
 def cayleyGraph (S : Finset (Perm V)) : SimpleGraph (alternatingGroup V) :=
   SimpleGraph.mulCayley {a : alternatingGroup V | a.val ∈ S}
 
@@ -2383,6 +2490,7 @@ open Finset Equiv
 noncomputable section
 variable {G : Type*} [Group G]
 
+/-- The left data in the group growth construction. -/
 def left : G →* Perm G where
   toFun := Equiv.mulLeft
   map_one' := by ext x; exact one_mul x
@@ -2394,11 +2502,13 @@ theorem left_injective : Function.Injective (left : G →* Perm G) := by
   intro g h he
   simpa using congrArg (fun p : Perm G => p 1) he
 
+/-- The existence condition `∃ l : List G, (∀ a ∈ l, a ∈ S) ∧ l.length ≤ W ∧ l.prod = g`. -/
 def spells (S : Finset G) (W : ℕ) (g : G) : Prop :=
   ∃ l : List G, (∀ a ∈ l, a ∈ S) ∧ l.length ≤ W ∧ l.prod = g
 
 variable [Fintype G]
 
+/-- The filtered set `by classical exact univ.filter (spells S W)` used by `GroupGrowth`. -/
 def words (S : Finset G) (W : ℕ) : Finset G := by
   classical
   exact univ.filter (spells S W)
@@ -2416,6 +2526,7 @@ theorem words_mono {R : ℕ} (h : W ≤ R) : words S W ⊆ words S R := by
 
 variable [DecidableEq G]
 
+/-- The t given by `S.image left`. -/
 def T (S : Finset G) : Finset (Perm G) := S.image left
 
 theorem symmetric (hs : ∀ g ∈ S, g⁻¹ ∈ S) : ∀ p ∈ T S, p⁻¹ ∈ T S := by
@@ -2453,7 +2564,7 @@ theorem image_words (S : Finset G) (W : ℕ) :
     exact mem_image.mpr ⟨u.prod, mem_words.mpr ⟨u, hu, by simpa using hk, rfl⟩,
       map_list_prod left u⟩
 
-@[simp] theorem left_mem_ball : left g ∈ WordBall.ball (T S) W ↔ g ∈ words S W := by
+theorem left_mem_ball : left g ∈ WordBall.ball (T S) W ↔ g ∈ words S W := by
   rw [← image_words]
   constructor
   · intro h
@@ -2478,12 +2589,14 @@ open Finset Equiv LowDegree
 noncomputable section
 variable {G : Type*} [Group G]
 
+/-- The h functions of type `(left : G →* Perm G).range`. -/
 abbrev H (G : Type*) [Group G] := (left : G →* Perm G).range
 
 lemma mem_H {p : Perm G} : p ∈ H G ↔ ∃ g, left g = p := MonoidHom.mem_range
 
 lemma left_mem_H (g : G) : left g ∈ H G := mem_H.mpr ⟨g, rfl⟩
 
+/-- The regular equiv data in the group growth construction. -/
 def regularEquiv (G : Type*) [Group G] : G ≃ ↥(H G) where
   toFun g := ⟨left g, left_mem_H g⟩
   invFun p := p.val 1
@@ -2695,9 +2808,11 @@ namespace Decompose
 open Finset LowDegree PrefixMixing MatrixTransfer Conjugation HarmonicFill
 variable {V : Type*} [Fintype V] [DecidableEq V] {r s : ℕ}
 
+/-- The subtuple given by `(S.orderEmbOfFin rfl).toEmbedding.trans x`. -/
 def subtuple (x : Tuple V r) (S : Finset (Fin r)) : Tuple V S.card :=
   (S.orderEmbOfFin rfl).toEmbedding.trans x
 
+/-- The indices given by `(order S).trans (S.orderIsoOfFin rfl).toEquiv.symm`. -/
 noncomputable def indices (S : Finset (Fin r)) : Equiv.Perm (Fin S.card) :=
   (order S).trans (S.orderIsoOfFin rfl).toEquiv.symm
 
@@ -2718,8 +2833,10 @@ open Finset Five Four Four.Grow
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {I : Type} [Fintype I] [DecidableEq I]
 
+/-- The edges type represented by `Finset (V × V)`. -/
 abbrev Edges (V : Type) := Finset (V × V)
 
+/-- The join given by `univ.biUnion A`. -/
 def join (A : I → Edges V) : Edges V := univ.biUnion A
 
 omit [Fintype V] [DecidableEq I] in
@@ -2733,6 +2850,7 @@ lemma join_upper (A : I → Edges V) (e : V × V) :
   · rw [show bit (join A) e = 0 by simp [bit, h]]
     exact sum_nonneg fun _ _ => by unfold bit; split <;> norm_num
 
+/-- The sum over `e` of `bit A e * bit B e`. -/
 def hit (A B : Edges V) : ℝ := ∑ e, bit A e * bit B e
 
 omit [Fintype V] in
@@ -2823,6 +2941,7 @@ namespace Hexagon.Block
 open Finset Law Equiv LowDegree Five Four Four.Grow
 noncomputable section
 
+/-- The average given by `(Fintype.card I : ℝ)⁻¹*∑ i, f i`. -/
 def avg {I : Type} [Fintype I] (f : I → ℝ) : ℝ := (Fintype.card I : ℝ)⁻¹*∑ i, f i
 
 section
@@ -2857,9 +2976,11 @@ end
 variable {V J : Type} [Fintype V] [DecidableEq V] [Fintype J] [DecidableEq J]
   {A : (J → V) → Finset (V × V)} {d a t : ℝ} {p : Prob V}
 
+/-- The disturbance given by `avg fun P => p.E fun g => ∑ z, rowChange (A P) (A (g ∘ P)) g z`. -/
 def disturbance (A : (J → V) → Finset (V × V)) (p : Prob V) :=
   avg fun P => p.E fun g => ∑ z, rowChange (A P) (A (g ∘ P)) g z
 
+/-- The quality data used by `Block`, carrying `row`, `col`, `mass`, `low`, `high`. -/
 structure Quality (A : (J → V) → Finset (V × V)) (a d : ℝ) (ξ ν : Prob V) : Prop where
   row : ∀ P, rowBound (A P) d
   col : ∀ P x, Grow.col (A P) x ≤ d
@@ -2867,8 +2988,10 @@ structure Quality (A : (J → V) → Finset (V × V)) (a d : ℝ) (ξ ν : Prob 
   low : disturbance A ξ ≤ 1000 * a ^ 9 * Fintype.card V * d
   high : disturbance A ν ≤ 1000 * a ^ 9 * Fintype.card V * d
 
+/-- The nb given by `expandSet U G ∅`. -/
 def nb (U : Finset V) (G : Finset (V × V)) := expandSet U G ∅
 
+/-- The numerical advance used in the block estimate. -/
 def advance [Nonempty V] (S : Scheme V) (A : (J → V) → Finset (V × V)) : Scheme V where
   I := S.I × (J → V)
   K := S.K ⊕ J
@@ -2905,8 +3028,11 @@ namespace Hexagon
 open Diameter Real WordBall Sixteen Seventeen Equiv
 noncomputable section
 
+/-- The gain given by `log (2 + log (log n))`. -/
 def gain (n : ℕ) := log (2 + log (log n))
+/-- The budget given by `exp (C * log n * gain n)`. -/
 def budget (n : ℕ) (C : ℝ) := exp (C * log n * gain n)
+/-- The reach given by `⌊(R : ℝ) * budget n C⌋₊`. -/
 def reach (n R : ℕ) (C : ℝ) := ⌊(R : ℝ) * budget n C⌋₊
 
 variable {n N b : ℕ} {A C : ℝ}
@@ -3049,6 +3175,7 @@ namespace Hexagon
 open Real Diameter WordBall Equiv Sixteen Seventeen
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The ready data used by `Hexagon`, carrying `symm`, `gen`, `few`, `nine`, `degree`. -/
 structure Ready (S : Finset (Perm V)) : Prop where
   symm : ∀ g ∈ S, g⁻¹ ∈ S
   gen : Subgroup.closure (S : Set (Perm V)) = alternatingGroup V
@@ -3057,6 +3184,7 @@ structure Ready (S : Finset (Perm V)) : Prop where
   degree : 10 ^ 16 ≤ Fintype.card V
   large : 100000000 ≤ log (Fintype.card V)
 
+/-- The existence condition `∃ g ∈ ball S W, g ≠ 1 ∧ 100 * g.support.card ≤ 51 * Fintype.card V`. -/
 def Small (S : Finset (Perm V)) (W : ℕ) : Prop :=
   ∃ g ∈ ball S W, g ≠ 1 ∧ 100 * g.support.card ≤ 51 * Fintype.card V
 
@@ -3275,6 +3403,7 @@ open Equiv Finset LowDegree WordBall Eleven
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)} {k R : ℕ}
 
+/-- The filtered set `(ball S (16 * R)).filter (fun g => onTuple k g P = P)` used by `Last`. -/
 def stab (S : Finset (Perm V)) (R : ℕ) (P : Tuple V k) :=
   (ball S (16 * R)).filter (fun g => onTuple k g P = P)
 
@@ -3431,6 +3560,7 @@ namespace Hexagon.Last
 open Finset Twelve
 variable {V : Type} [Fintype V] {A : ℝ} {E : Setoid V} {P : V → V → ℝ}
 
+/-- The row cost given by `A * (1 - ∑ y, p y) ^ 2 + (Fintype.card V : ℝ) * (∑ y, (p y) ^ 2)`. -/
 noncomputable def rowCost (A : ℝ) (p : V → ℝ) : ℝ :=
   A * (1 - ∑ y, p y) ^ 2 + (Fintype.card V : ℝ) * (∑ y, (p y) ^ 2)
 

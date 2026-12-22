@@ -137,7 +137,9 @@ open scoped RealInnerProductSpace
 noncomputable section
 variable {I J : Type} [Fintype I] [Fintype J]
 
+/-- The unit vector given by `EuclideanSpace.basisFun I ℝ`. -/
 abbrev unitVec (I : Type) [Fintype I] := EuclideanSpace.basisFun I ℝ
+/-- The numerical as map used in the factor estimate. -/
 def asMap (A : I → J → ℝ) : Rows I →ₗ[ℝ] Rows J where
   toFun u := WithLp.toLp 2 (fun j => ∑ i, u i * A i j)
   map_add' u v := by
@@ -153,6 +155,7 @@ omit [Fintype J] in
 lemma as_apply (A : I → J → ℝ) (u : Rows I) (j : J) :
     asMap A u j = ∑ i, u i * A i j := rfl
 
+/-- The entries given by `T (unitVec I i) j`. -/
 def entries (T : Rows I →ₗ[ℝ] Rows J) (i : I) (j : J) : ℝ := T (unitVec I i) j
 
 omit [Fintype J] in
@@ -264,6 +267,7 @@ variable {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable {T S : E →ₗ[ℝ] F}
 
+/-- The shift data in the data construction. -/
 def Data.shift (A : Data T) (e : E ≃ₗᵢ[ℝ] E) (f : F ≃ₗᵢ[ℝ] F)
     (he : ∀ x, T (e x) = f (S x)) : Data S where
   e := A.e.map e.symm
@@ -286,6 +290,7 @@ lemma Data.shift_H (A : Data T) (e : E ≃ₗᵢ[ℝ] E) (f : F ≃ₗᵢ[ℝ] F
 
 variable {I J : Type} [Fintype I] [Fintype J]
 
+/-- The rename given by `(unitVec I).equiv (unitVec I) e`. -/
 def rename (e : Equiv.Perm I) := (unitVec I).equiv (unitVec I) e
 
 lemma rename_one (e : Equiv.Perm I) (i : I) : rename e (unitVec I i) = unitVec I (e i) :=
@@ -387,6 +392,7 @@ def Counts (S : Finset (Perm V)) (W : ℕ) (δ c₀ : ℝ) : Prop :=
       ∃ (M : ℕ) (b : ℝ), b ≤ (log n) ^ 2 ∧ (n : ℝ) ^ ((1-η) * k) ≤ M ∧
         (M : ℝ) * (M / (n.choose k : ℝ) / (n : ℝ) ^ b) ^ ((1 : ℝ) / 100000) ≤ (ball S (19 * R)).card
 
+/-- The coefficient given by `min (c₀ / 100000000) (1 / 400000)`. -/
 noncomputable def coefficient (c₀ : ℝ) : ℝ := min (c₀ / 100000000) (1 / 400000)
 
 theorem coefficient_pos (hc : 0 < c₀) : 0 < coefficient c₀ := by
@@ -457,6 +463,7 @@ open Finset Equiv
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The uniform condition on operator used in the observe argument. -/
 def Operator (K : Kernel V) (θ : ℝ) : Prop :=
   ∀ u : V → V → ℝ,
     (∑ b, (∑ x, ∑ z, u x z * K x b z) ^ 2) ≤
@@ -497,8 +504,10 @@ theorem Operator.control {K : Kernel V} {θ : ℝ} (hk : Operator K θ)
   change (n ^ 3)⁻¹ * (n * (16 * n ^ 3 * θ*∑ z, d z ^ 2)) = 16 * n * θ*∑ z, d z ^ 2
   field_simp
 
+/-- The mean given by `(Fintype.card V : ℝ)⁻¹ * ∑ z, f z`. -/
 def mean (f : V → ℝ) := (Fintype.card V : ℝ)⁻¹ * ∑ z, f z
 
+/-- The center given by `fun x b z => G x b z - mean (G x b)`. -/
 def center (G : Kernel V) : Kernel V :=
   fun x b z => G x b z - mean (G x b)
 
@@ -560,12 +569,18 @@ noncomputable section
 variable {V R : Type} [Fintype V] [DecidableEq V] [Fintype R] {θ : ℝ}
     {ξ ν : Prob V}
 
+/-- The sum over `b` of `uniform V b * ∑ x, ∑ z, (c x b z - K (g x) (g ∘ b) (g z)) ^ 2`. -/
 def discrepancy (c K : Kernel V) (g : Perm V) :=
   ∑ b, uniform V b * ∑ x, ∑ z, (c x b z - K (g x) (g ∘ b) (g z)) ^ 2
 
+/--
+The sum over `b` of `uniform V b * ∑ x, (∑ z ∈ U, (c x b (h z) - K (g x) (g ∘ b) (g (h z))))
+^ 2`.
+-/
 def sampled (c K : Kernel V) (g : Perm V) (U : Finset V) (h : Perm V) :=
   ∑ b, uniform V b * ∑ x, (∑ z ∈ U, (c x b (h z) - K (g x) (g ∘ b) (g (h z)))) ^ 2
 
+/-- The uniform condition `∀ x b, ∑ z, c x b z = 0`. -/
 def Centered (c : Kernel V) : Prop := ∀ x b, ∑ z, c x b z = 0
 
 theorem sampled_bound (hn : 100 ≤ Fintype.card V) (hξ : Five.Strong ξ 6)
@@ -915,6 +930,10 @@ open Finset Equiv WordBall
 noncomputable section
 variable {X : Type} [Fintype X] [DecidableEq X]
 
+/--
+The frame data used by `HexOrder`, carrying `degree`, `positive`, `threshold`, `enough`,
+`upper`.
+-/
 structure Frame (a : Perm X) (K k : ℕ) (T : ℝ) : Prop where
   degree : 100000000 ≤ Fintype.card X
   positive : 1 ≤ K
@@ -930,6 +949,7 @@ structure Frame (a : Perm X) (K k : ℕ) (T : ℝ) : Prop where
 
 variable {a : Perm X} {K k : ℕ} {T : ℝ} {x y u v : X} {C : Finset X}
 
+/-- The pool given by `((a.supportᶜ).erase u).erase v`. -/
 def pool (a : Perm X) (u v : X) := ((a.supportᶜ).erase u).erase v
 
 lemma pool_sub (a : Perm X) (u v : X) : pool a u v ⊆ rest u v := by
@@ -1127,6 +1147,7 @@ its conjugates. All displacement and tuple costs are explicit. -/
 namespace HexOrder
 open Hexagon Finset WordBall Seventeen Equiv Real
 
+/-- The uniform condition on escape input used in the hex order argument. -/
 def EscapeInput (C : ℝ) (E d n₀ : ℕ) : Prop :=
   ∀ {X : Type} [Fintype X] [DecidableEq X] (S : Finset (Perm X)),
     let n := Fintype.card X
@@ -1134,6 +1155,7 @@ def EscapeInput (C : ℝ) (E d n₀ : ℕ) : Prop :=
       ∀ h ∈ ball S R, n ^ (E + 100) < orderOf h → ¬ Small S (R * n ^ E) →
         ∃ Q : ℕ, 0 < Q ∧ Q ≤ n ^ E ∧ Prepared S (h ^ Q) ⌈C * log n⌉₊ d (R * n ^ E)
 
+/-- The exponent given by `E + 100 + (4 + 2 * d) * ⌈C + 1⌉₊`. -/
 noncomputable def exponent (C : ℝ) (E d : ℕ) : ℕ :=
   E + 100 + (4 + 2 * d) * ⌈C + 1⌉₊
 
@@ -1170,6 +1192,10 @@ theorem top_exists {d : ℕ} (hd : 1 ≤ d) (hx : (d : ℝ) ≤ x) (he : d ∉ f
   exact hl.not_ge (by exact_mod_cast hqp)
 
 open scoped Classical in
+/--
+The uniform condition `∀ U ⊆ T, ∀ (a : ℕ) (p : ℕ → ℕ), 1 ≤ a → (∀ d ∈ U, d = a * p d ∧ (p d :
+ℝ) ≤ y) → U.card ≤ r`.
+-/
 def Cap (T : Finset ℕ) (r : ℕ) (y : ℝ) : Prop :=
   ∀ U ⊆ T, ∀ (a : ℕ) (p : ℕ → ℕ), 1 ≤ a →
     (∀ d ∈ U, d = a * p d ∧ (p d : ℝ) ≤ y) → U.card ≤ r
@@ -1226,6 +1252,7 @@ noncomputable section
 variable {X : Type} [Fintype X] [DecidableEq X] {U Y : Finset X}
   {w : Perm X → ℝ} {a : Perm X} {k m n : ℕ}
 
+/-- The smear given by `(∑ r : Fin (k + 1), f (g ((a ^ r.val) (g⁻¹ z)))) / ((k : ℝ) + 1)`. -/
 def smear (k : ℕ) (a : Perm X) (f : X → ℝ) (g : Perm X) (z : X) : ℝ :=
   (∑ r : Fin (k + 1), f (g ((a ^ r.val) (g⁻¹ z)))) / ((k : ℝ) + 1)
 
@@ -1308,6 +1335,7 @@ open Finset Equiv WordBall
 variable {X : Type} [Fintype X] [DecidableEq X] {S : Finset (Perm X)}
     {W K k : ℕ} {x y : X} {T : ℝ} {C : Finset X} {a : Perm X}
 
+/-- The uniform condition `∀ g ∈ ball S ((Fintype.card X) ^ 40), g * a * g⁻¹ ∈ ball S W`. -/
 def ShortTurns (S : Finset (Perm X)) (W : ℕ) (a : Perm X) : Prop :=
   ∀ g ∈ ball S ((Fintype.card X) ^ 40), g * a * g⁻¹ ∈ ball S W
 
@@ -1424,6 +1452,7 @@ variable {X I : Type*} [Fintype X] [DecidableEq X] [Fintype I]
     {A D : Finset (Perm X)} {C Z V : Finset X} {W m b d K : ℕ}
     {a : Perm X} {x : X} {w : I → ℝ} {g : I → Perm X} {p : ℝ}
 
+/-- The sum over `i` of `if g i z ∈ V then w i else 0`. -/
 def load (w : I → ℝ) (g : I → Perm X) (V : Finset X) (z : X) : ℝ :=
   ∑ i, if g i z ∈ V then w i else 0
 
@@ -1446,6 +1475,7 @@ theorem three_avoid (hw : ∀ i, 0 ≤ w i) (ht : ∑ i, w i = 1)
       _ = _ := by rw [sum_const, nsmul_eq_mul]
   linarith only [hu, show (Z.card : ℝ) ≤ 3 by exact_mod_cast hz]
 
+/-- The filtered set `Y.filter fun z => 1 / 5 < load w g V z` used by `HexOrder`. -/
 def excess (w : I → ℝ) (g : I → Perm X) (V Y : Finset X) : Finset X :=
   Y.filter fun z => 1 / 5 < load w g V z
 
@@ -1531,6 +1561,7 @@ namespace Hexagon
 open WordBall Walk Real Equiv Five Module RotationWord Diameter
 open scoped RealInnerProductSpace
 
+/-- The uniform condition on quadratic exit used in the hexagon argument. -/
 def QuadraticExit : Prop :=
   ∀ {V E : Type} [Fintype V] [DecidableEq V] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1723,6 +1754,7 @@ noncomputable section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {m : ℕ} {ε : ℝ}
 
+/-- The average given by `(m : ℝ)⁻¹ • ∑ i ∈ range m, f i`. -/
 def avg (m : ℕ) (f : ℕ → E) : E := (m : ℝ)⁻¹ • ∑ i ∈ range m, f i
 
 lemma avg_constant (hm : 1 ≤ m) (x : E) : avg m (fun _ => x) = x := by
@@ -1761,6 +1793,7 @@ lemma norm_orbit_le (U : Rot E) (m : ℕ) (x : E) : ‖orbitSum U m x‖ ≤ m*�
   refine (norm_sum_le _ _).trans ?_
   simp only [LinearIsometryEquiv.norm_map, sum_const, card_range, nsmul_eq_mul, le_refl]
 
+/-- The numerical cycle used in the hex rotation estimate. -/
 def cycle (U : Rot E) (m : ℕ) : End ℝ E where
   toFun x := avg m (fun i => (U ^ i) x)
   map_add' x y := by simp only [map_add, avg_add]
@@ -1813,11 +1846,14 @@ open scoped RealInnerProductSpace
 variable {I E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {A B T : End ℝ E} {ε δ η : ℝ}
 
+/-- The uniform condition `∀ x, ‖A x‖ ≤ ‖x‖`. -/
 def Shrinks (A : End ℝ E) : Prop := ∀ x, ‖A x‖ ≤ ‖x‖
 
+/-- The uniform condition `∀ x y, |⟪A x, A y⟫ - ⟪x, A y⟫| ≤ ε*‖x‖*‖y‖`. -/
 def Stable (A : End ℝ E) (ε : ℝ) : Prop :=
   ∀ x y, |⟪A x, A y⟫ - ⟪x, A y⟫| ≤ ε*‖x‖*‖y‖
 
+/-- The uniform condition `∀ x, ‖A (B x) - B (A x)‖ ≤ δ*‖x‖`. -/
 def Swaps (A B : End ℝ E) (δ : ℝ) : Prop :=
   ∀ x, ‖A (B x) - B (A x)‖ ≤ δ*‖x‖
 
@@ -1862,6 +1898,7 @@ lemma Stable.mul (ha : Shrinks A) (hb : Shrinks B)
   exact abs_le.mpr ⟨by linarith only [(abs_le.mp h₁).1, (abs_le.mp h₂).1, (abs_le.mp h₃).1],
     by linarith only [(abs_le.mp h₁).2, (abs_le.mp h₂).2, (abs_le.mp h₃).2]⟩
 
+/-- The chain given by `(L.map F).prod`. -/
 noncomputable def chain (F : I → End ℝ E) (L : List I) := (L.map F).prod
 
 variable {F : I → End ℝ E}
@@ -1988,6 +2025,7 @@ open Finset Module RotationWord
 variable {J E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (A : Action J E) {m k n D : ℕ} {ε M : ℝ}
 
+/-- The center given by `avg m (fun i => A.shift (repeatWord w i))`. -/
 noncomputable def center (w : List J) (m : ℕ) : E :=
   avg m (fun i => A.shift (repeatWord w i))
 
@@ -2064,6 +2102,7 @@ open RotationWord
 variable {J E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (A : Action J E) {m n H : ℕ} {δ : ℝ}
 
+/-- The conjugated given by `s ++ w ++ A.invert s`. -/
 def conjugated (w s : List J) := s ++ w ++ A.invert s
 
 lemma conjugated_length (w s : List J) :
@@ -2207,28 +2246,46 @@ open Finset Equiv Law LowDegree
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {r : ℕ}
 
+/-- The sum over `b` of `∑ x, ∑ z, (G x b z - H x b z) ^ 2`. -/
 def frob (G H : Kernel V) := ∑ b, ∑ x, ∑ z, (G x b z - H x b z) ^ 2
 
+/-- The pull given by `fun x b z => H (g x) (g ∘ b) (g z)`. -/
 def pull (H : Kernel V) (g : Perm V) : Kernel V :=
   fun x b z => H (g x) (g ∘ b) (g z)
 
+/-- The pair op functions of type `V → V → V → V → ℝ`. -/
 abbrev PairOp (V : Type) := V → V → V → V → ℝ
 
+/-- The sum over `x` of `∑ z, H i j x z * u x z`. -/
 def act (H : PairOp V) (u : V → V → ℝ) (i j : V) :=
   ∑ x, ∑ z, H i j x z * u x z
 
+/--
+The model given by `fun i j x z => (if i = x ∧ j = z then a else 0) + (if i = z ∧ j = x then
+b else 0)`.
+-/
 def model (a b : ℝ) : PairOp V := fun i j x z =>
   (if i = x ∧ j = z then a else 0) + (if i = z ∧ j = x then b else 0)
 
+/-- The sum over `i` of `∑ j, ∑ x, ∑ z, (H i j x z - model a b i j x z) ^ 2`. -/
 def defect (H : PairOp V) (a b : ℝ) :=
   ∑ i, ∑ j, ∑ x, ∑ z, (H i j x z - model a b i j x z) ^ 2
 
+/-- The prefix weight given by `(Fintype.card (Tuple V r) : ℝ)⁻¹`. -/
 def prefixWeight (_ : Tuple V r) := (Fintype.card (Tuple V r) : ℝ)⁻¹
 
+/--
+The uniform condition `∀ u : V → V → ℝ, (∑ i, ∑ j, act H u i j ^ 2) = ∑ b, (∑ x, ∑ z, u x z *
+G x b z) ^ 2`.
+-/
 def Represents (G : Kernel V) (H : PairOp V) : Prop :=
   ∀ u : V → V → ℝ, (∑ i, ∑ j, act H u i j ^ 2) =
     ∑ b, (∑ x, ∑ z, u x z * G x b z) ^ 2
 
+/--
+The matrix input data used by `Observe`, carrying `entries`, `squares`, `centered`,
+`bounded`, `clip`.
+-/
 structure MatrixInput (ν : Prob V) (θ a b : ℝ) (G K : (Fin r → V) → Kernel V)
     (H : Tuple V r → PairOp V) : Prop where
   entries : ∀ Y x p z, |G Y x p z| ≤ 1
@@ -2262,8 +2319,10 @@ open Finset Equiv Five
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {x y : V}
 
+/-- The delta given by `(if z = x then 1 else 0) - (if z = y then 1 else 0)`. -/
 def delta (x y z : V) : ℝ := (if z = x then 1 else 0) - (if z = y then 1 else 0)
 
+/-- The pair given by `delta x y i * u j`. -/
 def pair (x y : V) (u : V → ℝ) (i j : V) := delta x y i * u j
 
 lemma sum_delta (x y : V) (f : V → ℝ) : ∑ i, delta x y i * f i = f x - f y := by
@@ -2317,6 +2376,7 @@ lemma model_size (a b : ℝ) (hxy : x ≠ y) (u : V → ℝ) (he : u x = u y) :
   rw [pair_cross _ _ _ he, pair_sq hxy]
   ring
 
+/-- The vector given by `bit (U.map g.toEmbedding) z - (U.card : ℝ) * (Fintype.card V : ℝ)⁻¹`. -/
 def vec (U : Finset V) (g : Perm V) (z : V) :=
   bit (U.map g.toEmbedding) z - (U.card : ℝ) * (Fintype.card V : ℝ)⁻¹
 
@@ -2405,6 +2465,7 @@ theorem price_prefix (S : Scheme V) (K : (R → V) → Kernel V)
   change _ ≤ 8 * t / n * B
   exact (mul_le_mul_of_nonneg_left hsize (by positivity : 0 ≤ 4 / n * B)).trans_eq (by ring)
 
+/-- The pair weight given by `w p.1 * S.w p.2`. -/
 def pairWeight (S : Scheme V) (w : J → ℝ) (p : J × S.I) := w p.1 * S.w p.2
 
 omit [Fintype V] [DecidableEq V] in
@@ -2461,6 +2522,7 @@ variable {V : Type} [Fintype V] [DecidableEq V] {θ a b : ℝ} {K : Kernel V}
 /-- The squared Frobenius norm of the positive part. -/
 def pairMass (H : PairOp V) := ∑ i, ∑ j, ∑ x, ∑ z, H i j x z ^ 2
 
+/-- The sum over `p` of `∑ x, ∑ z, G x p z ^ 2`. -/
 def kernelMass (G : Kernel V) := ∑ p, ∑ x, ∑ z, G x p z ^ 2
 
 omit [DecidableEq V] in
@@ -2539,6 +2601,7 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {x y : V}
     {ξ : Prob V} {t θ a b : ℝ} {H : PairOp V}
 
+/-- The sum over `i` of `∑ j, (∑ z, u z * (H i j x z - model a b i j x z)) ^ 2`. -/
 def row (H : PairOp V) (a b : ℝ) (u : V → ℝ) (x : V) :=
   ∑ i, ∑ j, (∑ z, u z * (H i j x z - model a b i j x z)) ^ 2
 
@@ -2785,6 +2848,10 @@ variable {X : Type} [Fintype X] [DecidableEq X] {S : Finset (Perm X)}
     {W k : ℕ} {x y : X} {V C D : Finset X} {p : ℝ} {f : X → ℝ}
     {a g : Perm X}
 
+/--
+The filtered set `(ball S W).filter fun b => ∀ z ∈ insert x (insert y C), b z = z` used by
+`HexOrder`.
+-/
 def letters (S : Finset (Perm X)) (W : ℕ) (x y : X) (C : Finset X) :=
   (ball S W).filter fun b => ∀ z ∈ insert x (insert y C), b z = z
 
@@ -2799,6 +2866,7 @@ lemma letters_mono (hd : D ⊆ C) : letters S W x y C ⊆ letters S W x y D := b
   obtain ⟨hm, h⟩ := mem_filter.mp hb
   exact mem_filter.mpr ⟨hm, fun z hz => h z (insert_subset_insert x (insert_subset_insert y hd) hz)⟩
 
+/-- The existence condition on realized used in the hex order argument. -/
 def Realized (S : Finset (Perm X)) (W : ℕ) (x y : X) (C V : Finset X) (p : ℝ)
     (f : X → ℝ) : Prop :=
   ∃ (I : Type) (_i : Fintype I) (w : I → ℝ) (q : I → Perm X),
@@ -2982,6 +3050,7 @@ open Finset Equiv WordBall
 variable {X : Type} [Fintype X] [DecidableEq X] {S : Finset (Perm X)}
     {W K k : ℕ} {x y : X} {T : ℝ} {a : Perm X}
 
+/-- The numerical stage used in the hex order estimate. -/
 def stage (a : Perm X) (x y : X) (K : ℕ) (C : Finset X) (f : X → ℝ) : Prop :=
   let n := Fintype.card X
   let E := energy (rest x y) f
@@ -3096,6 +3165,10 @@ open Module RotationWord
 variable {J E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (A : Action J E) {D d k : ℕ} {δ : ℝ}
 
+/--
+The uniform condition `∀ w : List J, w.length ≤ 2 * D → gap (A.rot w) 1 ≤ 1 / 10 → gap (A.rot
+w) 1 + ‖A.shift w‖ ≤ δ`.
+-/
 def Relations (D : ℕ) (δ : ℝ) : Prop :=
   ∀ w : List J, w.length ≤ 2 * D → gap (A.rot w) 1 ≤ 1 / 10 →
     gap (A.rot w) 1 + ‖A.shift w‖ ≤ δ
@@ -3219,6 +3292,7 @@ namespace HexRotation
 open RotationWord
 noncomputable section
 
+/-- The tau given by `1 / (P : ℝ) ^ k`. -/
 def tau (P k : ℕ) : ℝ := 1 / (P : ℝ) ^ k
 
 namespace Scale
@@ -3577,8 +3651,10 @@ open RotationWord Module Real Finset
 open scoped RealInnerProductSpace
 noncomputable section
 
+/-- The room given by `1 / ((P : ℝ) ^ k * 2 ^ r)`. -/
 def room (P k r : ℕ) := 1 / ((P : ℝ) ^ k * 2 ^ r)
 
+/-- The stage data used by `Hexagon`, carrying `rank`, `nn`, `total`, `jump`, `mean`. -/
 structure Stage {J E : Type} [Fintype J] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (A : Action J E) (w : J → ℝ) (n P d : ℕ) (u h : ℝ) : Prop where
@@ -3594,6 +3670,10 @@ structure Stage {J E : Type} [Fintype J] [NormedAddCommGroup E]
       gap (A.rot v ^ m) 1 ≤ room P 1850 (finrank ℝ E) ∧
       ‖A.shift (repeatWord v m)‖ ≤ room P 800 (finrank ℝ E)
 
+/--
+The existence condition `∃ v : List J, v.length ≤ 2 * P ∧ cutoff n ≤ gap (A.rot v) 1 ∧ gap
+(A.rot v) 1 ≤ 1 / 10`.
+-/
 def Middle {J E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (A : Action J E) (n P : ℕ) : Prop :=
   ∃ v : List J, v.length ≤ 2 * P ∧ cutoff n ≤ gap (A.rot v) 1 ∧ gap (A.rot v) 1 ≤ 1 / 10
@@ -3650,21 +3730,36 @@ open Law Finset Equiv LowDegree Observe
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {r : ℕ}
 
+/--
+The uniform condition `∀ (g : Perm V) X i j x z, f (onTuple r g X) (g i) (g j) (g x) (g z) =
+f X i j x z`.
+-/
 def invariant (f : Tuple V r → PairOp V) : Prop :=
   ∀ (g : Perm V) X i j x z, f (onTuple r g X) (g i) (g j) (g x) (g z) = f X i j x z
 
+/-- The fringe given by `insert x (insert i (insert j (univ.map X)))`. -/
 def fringe (X : Tuple V r) (i j x : V) : Finset V :=
   insert x (insert i (insert j (univ.map X)))
 
+/--
+The symm given by `fun i j x z => (Prob.unif V).E (fun g => H (onTuple r g X) (g i) (g j) (g
+x) (g z))`.
+-/
 def symm (H : Tuple V r → PairOp V) (X : Tuple V r) : PairOp V :=
   fun i j x z => (Prob.unif V).E (fun g => H (onTuple r g X) (g i) (g j) (g x) (g z))
 
+/-- The sum over `i` of `∑ j, ∑ x, ∑ z, (H i j x z - F i j x z) ^ 2`. -/
 def dist (H F : PairOp V) :=
   ∑ i, ∑ j, ∑ x, ∑ z, (H i j x z - F i j x z) ^ 2
 
+/--
+The sum over `x` of `∑ z, if x ≠ z ∧ x ∉ Set.range X ∧ z ∉ Set.range X then (0 : ℝ) else ∑ p,
+G x p z ^ 2`.
+-/
 def bad (X : Tuple V r) (G : Kernel V) :=
   ∑ x, ∑ z, if x ≠ z ∧ x ∉ Set.range X ∧ z ∉ Set.range X then (0 : ℝ) else ∑ p, G x p z ^ 2
 
+/-- The sum over `p` of `∑ z, (∑ x, G x p z) ^ 2`. -/
 def lines (G : Kernel V) :=
   ∑ p, ∑ z, (∑ x, G x p z) ^ 2
 
@@ -3724,6 +3819,10 @@ lemma left_sums (h : Represents G H) :
     exact sum_comm
   simpa only [Fintype.sum_prod_type] using hh
 
+/--
+The sum over `i` of `∑ j, ∑ x, ∑ z, if x ≠ z ∧ x ∉ Set.range X ∧ z ∉ Set.range X then (0 : ℝ)
+else H i j x z ^ 2`.
+-/
 def invalid (X : Tuple V r) (H : PairOp V) :=
   ∑ i, ∑ j, ∑ x, ∑ z, if x ≠ z ∧ x ∉ Set.range X ∧ z ∉ Set.range X then (0 : ℝ) else H i j x z ^ 2
 

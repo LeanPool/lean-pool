@@ -86,9 +86,11 @@ variable {V : Type} [Fintype V] [DecidableEq V] {k b m t : ℕ}
 
 variable {Y : Type} [Fintype Y] [DecidableEq Y]
 
+/-- The discrepancy given by `bias p fun g => if obs g = y then a g else 0`. -/
 def discrepancy (p : Prob V) (obs : Perm V → Y) (a : Perm V → ℝ) (y : Y) :=
   bias p fun g => if obs g = y then a g else 0
 
+/-- The correlation given by `(Mean.law p).E (fun h => a h g * a h g')`. -/
 def correlation (p : Prob V) (a : Perm V → Perm V → ℝ) (g g' : Perm V) :=
   (Mean.law p).E (fun h => a h g * a h g')
 
@@ -166,8 +168,11 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {k b m t : ℕ}
   {p : Prob V} {B E U T : Finset V} {R : Tuple V b} {δ ε : ℝ}
 
+/-- The labels given by `univ.image (onTuple b g R)`. -/
 def labels (R : Tuple V b) (g : Perm V) : Finset V := univ.image (onTuple b g R)
+/-- The left gate given by `if U ⊆ E.image h then 1 else 0`. -/
 def leftGate (E U : Finset V) (h : Perm V) : ℝ := if U ⊆ E.image h then 1 else 0
+/-- The sampled given by `ManyStep.gate (E.image h) (onTuple b g R)`. -/
 def sampled (E : Finset V) (R : Tuple V b) (h g : Perm V) : ℝ :=
   ManyStep.gate (E.image h) (onTuple b g R)
 
@@ -272,9 +277,11 @@ lemma reroute {D : Tuple V b} (hd : ∀ j, D j ∉ U) (Y : Tuple V b) :
   rw [Perm.ofSubtype_apply_of_mem a (hd j)]
   exact congrArg Subtype.val (ha ⟨j, hj⟩)
 
+/-- The filtered set `(univ.filter (fun j => D j ∉ E.image h)).image R` used by `Switch`. -/
 def missing (E : Finset V) (R D : Tuple V b) (h : Perm V) :=
   (univ.filter (fun j => D j ∉ E.image h)).image R
 
+/-- The forced given by `if ∀ x ∈ T, g x ∈ U then 1 else 0`. -/
 def forced (U T : Finset V) (g : Perm V) : ℝ :=
   if ∀ x ∈ T, g x ∈ U then 1 else 0
 
@@ -325,8 +332,10 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {k b m t : ℕ}
   {p : Prob V} {B E U T : Finset V} {R : Tuple V b} {δ ε : ℝ}
 
+/-- The view given by `fun x => g x`. -/
 def view (B : Finset V) (g : Perm V) : ↥B → V := fun x => g x
 
+/-- The required given by `if view B g' = view B g then forced U T g' else 0`. -/
 def required (B U T : Finset V) (g g' : Perm V) : ℝ :=
   if view B g' = view B g then forced U T g' else 0
 
@@ -609,6 +618,7 @@ lemma cover_lower (hn : 1 ≤ (Fintype.card V : ℝ))
   apply rpow_le_rpow_of_exponent_le hn
   linarith only [show 4 * (b : ℝ) ≤ k by exact_mod_cast hb]
 
+/-- The drop given by `(n : ℝ) ^ (-(m : ℝ)-(k : ℝ) / 5)`. -/
 def drop (n m k : ℕ) := (n : ℝ) ^ (-(m : ℝ)-(k : ℝ) / 5)
 
 lemma count_price (hn : 1 ≤ (n : ℝ)) (hl : 100000000 ≤ log n)
@@ -796,6 +806,7 @@ variable {n R W U k : ℕ} {p : Prob V} {δ : ℝ}
 
 open scoped Pointwise
 
+/-- The existence condition on conjecture used in the poly diam argument. -/
 def Conjecture : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n →
     (∀ S : Set (alternatingGroup (Fin n)), Subgroup.closure S = ⊤ →

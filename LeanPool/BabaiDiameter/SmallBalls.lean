@@ -46,6 +46,7 @@ noncomputable section
 
 variable {G : Type*} [Group G] [DecidableEq G] [Fintype G]
 
+/-- The filtered set `by classical exact univ.filter (· ∈ H)` used by `Diameter`. -/
 def members (H : Subgroup G) : Finset G := by
   classical
   exact univ.filter (· ∈ H)
@@ -279,13 +280,17 @@ noncomputable section
 variable {V E : Type*} [Fintype V] [DecidableEq V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {S : Finset (Perm V)} {T : ℕ}
 
+/-- The model data used by `Walk`, carrying `w`, `nn`, `total`, `ρ`, `mul`. -/
 structure Model (S : Finset (Perm V)) (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (T : ℕ) where
+  /-- The `w` component of `Model`, of type `S → ℝ`. -/
   w : S → ℝ
   nn : ∀ a, 0 ≤ w a
   total : ∑ a, w a = 1
+  /-- The `ρ` component of `Model`, of type `Perm V → E ≃ₗᵢ[ℝ] E`. -/
   ρ : Perm V → E ≃ₗᵢ[ℝ] E
   mul : ∀ g h v, ρ (g * h) v = ρ g (ρ h v)
+  /-- The `b` component of `Model`, of type `Perm V → E`. -/
   b : Perm V → E
   zero : b 1 = 0
   add : ∀ g h, b (g * h) = b g + ρ g (b h)
@@ -293,12 +298,15 @@ structure Model (S : Finset (Perm V)) (E : Type*) [NormedAddCommGroup E]
   second : ∑ a : S, w a * ‖b a.val‖^2 = 2
   drift : ‖∑ a : S, w a • b a.val‖^2 * (T : ℝ) ^ 39 ≤ 1
 
+/-- The value given by `endpoint (fun g : S => g.val) j q`. -/
 def value (j : ℕ) (q : Fin j → S) := endpoint (fun g : S => g.val) j q
 
 namespace Model
 variable (M : Model S E T)
 
+/-- The eps given by `‖∑ a : S, M.w a • M.b a.val‖`. -/
 def eps := ‖∑ a : S, M.w a • M.b a.val‖
+/-- The block given by `(√(t : ℝ))⁻¹ • M.b (value t q)`. -/
 def block (t : ℕ) (q : Fin t → S) := (√(t : ℝ))⁻¹ • M.b (value t q)
 
 end Model
@@ -315,6 +323,7 @@ namespace Walk
 open Finset
 noncomputable section
 
+/-- The weight given by `(1 - j / (2 * (t : ℝ))) / (2 * (t : ℝ))`. -/
 def weight (t j : ℕ) : ℝ := (1 - j / (2 * (t : ℝ))) / (2 * (t : ℝ))
 
 end
@@ -333,6 +342,7 @@ noncomputable section
 variable {V E : Type*} [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {S : Finset (Perm V)} {T : ℕ} (M : Model S E T)
 
+/-- The sum over `q : Fin j → S` of `trials M.w q * f (value j q)`. -/
 def avg (j : ℕ) (f : Perm V → ℝ) := ∑ q : Fin j → S, trials M.w q * f (value j q)
 
 end
@@ -351,6 +361,7 @@ noncomputable section
 variable {V E : Type*} [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {S : Finset (Perm V)} {T : ℕ} (M : Model S E T)
 
+/-- The sum over `q : Fin j → S` of `trials M.w q • M.b (value j q)`. -/
 def mean (j : ℕ) : E := ∑ q : Fin j → S, trials M.w q • M.b (value j q)
 
 lemma mean_bound_aux {A : Type*} [Fintype A] (w : A → ℝ) (f : A → E)
@@ -398,11 +409,14 @@ variable {V E : Type*} [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
+/-- The k given by `M.avg j (fun g => ∑ a : S, M.w a * φ (M.ρ g (M.b a.val)))`. -/
 def K (j : ℕ) (φ : E → ℝ) :=
   M.avg j (fun g => ∑ a : S, M.w a * φ (M.ρ g (M.b a.val)))
 
+/-- The variance given by `M.avg j (fun g => φ (M.b g))`. -/
 def variance (j : ℕ) (φ : E → ℝ) := M.avg j (fun g => φ (M.b g))
 
+/-- The sq test given by `‖Q x‖^2`. -/
 def sqTest (Q : E →ₗ[ℝ] F) (x : E) := ‖Q x‖^2
 
 end
@@ -424,6 +438,7 @@ noncomputable section
 variable {V E : Type*} [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {S : Finset (Perm V)} {T : ℕ} (M : Model S E T)
 
+/-- The sum over `j ∈ range t` of `weight t j * M.K j φ`. -/
 def H (t : ℕ) (φ : E → ℝ) := ∑ j ∈ range t, weight t j * M.K j φ
 
 end
@@ -442,12 +457,15 @@ noncomputable section
 variable {V E : Type*} [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {S : Finset (Perm V)} {T : ℕ} (M : Model S E T)
 
+/-- The index functions of type `Σ i : Fin t, (Fin i.val → S) × ↥S`. -/
 abbrev Index (S : Finset (Perm V)) (t : ℕ) :=
   Σ i : Fin t, (Fin i.val → S) × ↥S
 
+/-- The weights given by `weight t u.1.val * trials M.w u.2.1 * M.w u.2.2`. -/
 def weights (t : ℕ) (u : Index S t) : ℝ :=
   weight t u.1.val * trials M.w u.2.1 * M.w u.2.2
 
+/-- The sample given by `M.ρ (value u.1.val u.2.1) (M.b u.2.2.val)`. -/
 def sample (t : ℕ) (u : Index S t) : E :=
   M.ρ (value u.1.val u.2.1) (M.b u.2.2.val)
 
@@ -496,6 +514,7 @@ noncomputable section
 variable {J E : Type*} [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (e : OrthonormalBasis J ℝ E) (S : Finset J)
 
+/-- The slice given by `span ℝ (Set.range fun j : ↥S => e j.val)`. -/
 def slice : Submodule ℝ E := span ℝ (Set.range fun j : ↥S => e j.val)
 
 lemma slice_rank : finrank ℝ (slice e S) = S.card := by
@@ -627,6 +646,7 @@ variable {J E : Type*} [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℝ
   [FiniteDimensional ℝ E] (e : OrthonormalBasis J ℝ E) (S : Finset J)
   (V : E ≃ₗᵢ[ℝ] E) {θ : J → ℝ} {a h : ℝ}
 
+/-- The numerical defect used in the gap estimate. -/
 def defect (U : Submodule ℝ E) (V : E ≃ₗᵢ[ℝ] E) : E →L[ℝ] E :=
   U.starProjection.comp V.toLinearIsometry.toContinuousLinearMap -
     V.toLinearIsometry.toContinuousLinearMap.comp U.starProjection
@@ -695,6 +715,7 @@ noncomputable section
 variable {I E J : Type*} [Fintype I] [Fintype J] [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
 
+/-- The sum defining the moment in the gap calculation. -/
 def moment (f : I → E) (w : I → ℝ) : E →ₗ[ℝ] E where
   toFun x := ∑ i, (w i * ⟪x, f i⟫) • f i
   map_add' x y := by simp only [inner_add_left, mul_add, add_smul, sum_add_distrib]
@@ -713,6 +734,7 @@ lemma quadratic (f : I → E) (w : I → ℝ) (x : E) :
   simp only [moment, LinearMap.coe_mk, AddHom.coe_mk, inner_sum, real_inner_smul_right, sq,
     mul_assoc]
 
+/-- The diagonal data used by `Gap`, carrying `nonneg`, `trace`, `eval`, `coord`. -/
 structure Diagonal (f : I → E) (w : I → ℝ) (e : OrthonormalBasis J ℝ E) (θ : J → ℝ) : Prop where
   nonneg : ∀ j, 0 ≤ θ j
   trace : ∑ j, θ j ≤ 1
@@ -801,6 +823,7 @@ lemma Diagonal.projected {f : I → E} {w : I → ℝ} {e : OrthonormalBasis J �
       ∑ j, θ j * ‖(slice e S).starProjection (e j)‖^2 :=
   H.rotated S (LinearIsometryEquiv.refl ℝ E)
 
+/-- The numerical good used in the gap estimate. -/
 def Good (f : I → E) (w : I → ℝ) (h : ℝ) (U : Submodule ℝ E) : Prop :=
   1 ≤ finrank ℝ U ∧ (finrank ℝ U : ℝ) ≤ 2 / h ∧
   (finrank ℝ U : ℝ) * h / 2 ≤ ∑ i, w i * ‖U.starProjection (f i)‖^2 ∧
@@ -875,6 +898,7 @@ namespace Walk
 open Real
 noncomputable section
 
+/-- The rounds given by `⌈6 * log L⌉₊`. -/
 def rounds (L : ℝ) := ⌈6 * log L⌉₊
 
 end
@@ -890,6 +914,7 @@ namespace Walk
 open Real
 noncomputable section
 
+/-- The schedule data used by `Walk`, carrying `large`, `size`, `lower`, `spacing`, `upper`. -/
 structure Schedule (n D T s t : ℕ) (h : ℝ) : Prop where
   large : 100000000 ≤ log n
   size : D = n ^ 1000000000000
@@ -922,6 +947,10 @@ noncomputable section
 variable {V E : Type*} [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {S : Finset (Perm V)} {T : ℕ} (M : Model S E T)
 
+/--
+The direction given by `⟪x, y⟫ map_add' := inner_add_right x map_smul' r y := by simp
+[real_inner_smul_right]`.
+-/
 def direction (x : E) : E →ₗ[ℝ] ℝ where
   toFun y := ⟪x, y⟫
   map_add' := inner_add_right x
@@ -1117,6 +1146,7 @@ noncomputable section
 variable {A E : Type*} [Fintype A] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {p m : ℕ} {B : ℝ}
 
+/-- The jump given by `2*⟪x, y⟫ + ‖y‖^2 - 1 / 2`. -/
 def jump (x y : E) : ℝ := 2*⟪x, y⟫ + ‖y‖^2 - 1 / 2
 
 theorem jump_energy (x y : E) (O : E ≃ₗᵢ[ℝ] E) :
@@ -1197,6 +1227,7 @@ noncomputable section
 variable {A E : Type*} [Fintype A] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {w : A → ℝ} {Y : A → E} {p m : ℕ} {B : ℝ}
 
+/-- The hyp data used by `Twenty`, carrying `nn`, `total`, `p_pos`, `B_pos`, `bounded`. -/
 structure Hyp (w : A → ℝ) (Y : A → E) (m p : ℕ) (B : ℝ) : Prop where
   nn : ∀ a, 0 ≤ w a
   total : ∑ a, w a = 1
@@ -1209,6 +1240,7 @@ structure Hyp (w : A → ℝ) (Y : A → E) (m p : ℕ) (B : ℝ) : Prop where
 
 /-- k is the number of letters yet to be read. -/
 def energy (B : ℝ) (p k : ℕ) (x : E) := ‖x‖^2 + offset B p + (k : ℝ) / 2
+/-- The potential given by `((energy B p k x) ^ p)⁻¹`. -/
 def potential (B : ℝ) (p k : ℕ) (x : E) := ((energy B p k x) ^ p)⁻¹
 
 omit [InnerProductSpace ℝ E] in
@@ -1519,11 +1551,15 @@ noncomputable section
 
 variable {A E : Type*} [Fintype A] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The kernel data used by `Walk`, carrying `w`, `nn`, `total`, `rot`, `rev`. -/
 structure Kernel (A E : Type*) [Fintype A] [NormedAddCommGroup E] [InnerProductSpace ℝ E] where
+  /-- The `w` component of `Kernel`, of type `A → ℝ`. -/
   w : A → ℝ
   nn : ∀ a, 0 ≤ w a
   total : ∑ a, w a = 1
+  /-- The rot component of `Kernel`, of type `A → E ≃ₗᵢ[ℝ] E`. -/
   rot : A → E ≃ₗᵢ[ℝ] E
+  /-- The rev component of `Kernel`, of type `A ≃ A`. -/
   rev : A ≃ A
   back : ∀ a, rot (rev a) = (rot a).symm
   even : ∀ a, w (rev a) = w a
@@ -1531,8 +1567,11 @@ structure Kernel (A E : Type*) [Fintype A] [NormedAddCommGroup E] [InnerProductS
 namespace Kernel
 variable (K : Kernel A E)
 
+/-- The sum over `a` of `K.w a • (K.rot a x - x)`. -/
 def drift (x : E) := ∑ a, K.w a • (K.rot a x - x)
+/-- The energy given by `-⟪x, K.drift x⟫`. -/
 def energy (x : E) : ℝ := -⟪x, K.drift x⟫
+/-- The step given by `x + (1 / 2 : ℝ) • K.drift x`. -/
 def step (x : E) := x + (1 / 2 : ℝ) • K.drift x
 
 theorem symmetric (x y : E) : ⟪x, K.drift y⟫ = ⟪y, K.drift x⟫ := by
@@ -1648,8 +1687,10 @@ open Finset Equiv WordBall
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-abbrev Space (V : Type*) [Fintype V] [DecidableEq V] := EuclideanSpace ℝ (Perm V)
+/-- The real Euclidean space indexed by permutations of the vertex type. -/
+abbrev Space (V : Type*) := EuclideanSpace ℝ (Perm V)
 
+/-- The regular given by `LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.mulLeft g)`. -/
 def regular (g : Perm V) : Space V ≃ₗᵢ[ℝ] Space V :=
   LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.mulLeft g)
 
@@ -1671,12 +1712,14 @@ lemma regular_inv (g : Perm V) : regular g⁻¹ = (regular g).symm := by
 
 variable {S : Finset (Perm V)}
 
+/-- The numerical reverse used in the walk estimate. -/
 def reverse (hs : ∀ g ∈ S, g⁻¹ ∈ S) : S ≃ S where
   toFun g := ⟨g.val⁻¹, hs g.val g.property⟩
   invFun g := ⟨g.val⁻¹, hs g.val g.property⟩
   left_inv _ := Subtype.ext (inv_inv _)
   right_inv _ := Subtype.ext (inv_inv _)
 
+/-- The numerical simple used in the walk estimate. -/
 def simple (hs : ∀ g ∈ S, g⁻¹ ∈ S) (hp : 0 < S.card) :
     Kernel S (Space V) where
   w _ := (S.card : ℝ)⁻¹
@@ -1708,6 +1751,7 @@ lemma step_mass (v : Space V) :
     rw [← mul_sum, sum_sub_distrib, he, sub_self, mul_zero]
   simp [h]
 
+/-- The density given by `((simple hs hp).step) ^[j] (PiLp.single 2 1 1)`. -/
 def density (j : ℕ) : Space V :=
   ((simple hs hp).step) ^[j] (PiLp.single 2 1 1)
 
@@ -1838,6 +1882,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
     {T : ℕ} (hs : ∀ g ∈ S, g⁻¹ ∈ S) (hp : 0 < S.card)
     (v : Space V)
 
+/-- The displacement given by `(√((simple hs hp).energy v))⁻¹ • (regular g v - v)`. -/
 def displacement (g : Perm V) : Space V :=
   (√((simple hs hp).energy v))⁻¹ • (regular g v - v)
 
@@ -1855,6 +1900,7 @@ theorem displacement_sq (g : Perm V) :
 
 variable {v}
 
+/-- The normalized data in the walk construction. -/
 def normalized (hc : S.card ≤ (Fintype.card V) ^ 3) (hn : 2 ≤ Fintype.card V)
     (hv : 0 < (simple hs hp).energy v)
     (hd : ‖(simple hs hp).drift v‖ ^ 2 * (T : ℝ) ^ 39 ≤ (simple hs hp).energy v) :
@@ -1933,7 +1979,9 @@ noncomputable section
 variable {A E : Type*} [Fintype A] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {w : A → ℝ} {f : A → E} {B s : ℝ} {k : ℕ}
 
+/-- The z given by `‖x‖^2 + s * B ^ 2`. -/
 def Z (s B : ℝ) (x : E) := ‖x‖^2 + s * B ^ 2
+/-- The δ given by `2*⟪x, y⟫ + ‖y‖^2`. -/
 def Δ (x y : E) := 2*⟪x, y⟫ + ‖y‖^2
 
 end
@@ -2017,12 +2065,15 @@ so no compactness or eigenvalue decomposition is needed here.
 -/
 namespace RotationWord
 noncomputable section
+/-- The rot given by `E ≃ₗᵢ[ℝ] E`. -/
 abbrev Rot (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] := E ≃ₗᵢ[ℝ] E
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The op given by `X.toLinearIsometry.toContinuousLinearMap`. -/
 def op (X : Rot E) : E →L[ℝ] E := X.toLinearIsometry.toContinuousLinearMap
 
+/-- The gap given by `‖op X - op Y‖`. -/
 def gap (X Y : Rot E) : ℝ := ‖op X - op Y‖
 
 lemma gap_nonneg (X Y : Rot E) : 0 ≤ gap X Y := norm_nonneg _
@@ -2077,6 +2128,7 @@ lemma power_gap (X : Rot E) (j : ℕ) : gap (X ^ j) 1 ≤ (j : ℝ) * gap X 1 :=
     rw [Nat.cast_succ]
     linarith only [h, ih]
 
+/-- The comm given by `X * Y * X⁻¹ * Y⁻¹`. -/
 def comm (X Y : Rot E) : Rot E := X * Y * X⁻¹ * Y⁻¹
 
 lemma comm_gap (X Y : Rot E) : gap (comm X Y) 1 = gap (X * Y) (Y * X) := by
@@ -2152,6 +2204,7 @@ lemma size_bound (hD : 2 ≤ D) : 2 * D ^ 3 ≤ D ^ 10 := by
   have h : 2 ≤ D ^ 7 := (by decide : 2 ≤ 2 ^ 7).trans (Nat.pow_le_pow_left hD 7)
   exact (Nat.mul_le_mul_right (D ^ 3) h).trans_eq (by ring)
 
+/-- The error given by `1 / (D : ℝ) ^ 200`. -/
 def error (D : ℕ) : ℝ := 1 / (D : ℝ) ^ 200
 
 lemma error_nonneg (D : ℕ) : 0 ≤ error D := by unfold error; positivity
@@ -2194,6 +2247,7 @@ namespace RotationWord
 open Real Twenty
 noncomputable section
 
+/-- The budget data used by `RotationWord`, carrying `degree`, `lower`, `time`, `log`. -/
 structure Budget (n D : ℕ) (u : ℝ) : Prop where
   degree : 100 ≤ n
   lower : (n : ℝ) ≤ u
@@ -2347,13 +2401,17 @@ open scoped Matrix.Norms.Frobenius
 noncomputable section
 variable {d k : ℕ}
 
+/-- The mat given by `Matrix (Fin d) (Fin d) ℝ`. -/
 abbrev Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℝ
 
+/-- The sum over `a` of `∑ b, X a b * Y a b`. -/
 def frob (X Y : Mat d) : ℝ := ∑ a, ∑ b, X a b * Y a b
 
+/-- The uniform condition `∀ i j, frob (A i) (A j) = if i = j then 1 else 0`. -/
 def frame (A : Fin k → Mat d) : Prop :=
   ∀ i j, frob (A i) (A j) = if i = j then 1 else 0
 
+/-- The bracket given by `X * Yᵀ - Yᵀ * X`. -/
 def bracket (X Y : Mat d) : Mat d := X * Yᵀ - Yᵀ * X
 
 end
@@ -2375,8 +2433,10 @@ open scoped Matrix.Norms.Frobenius
 noncomputable section
 variable {d : ℕ}
 
+/-- The op given by `‖Matrix.toEuclideanCLM (𝕜 := ℝ) X‖`. -/
 def op (X : Mat d) : ℝ := ‖Matrix.toEuclideanCLM (𝕜 := ℝ) X‖
 
+/-- The orthogonal given by `Xᵀ * X = 1 ∧ X * Xᵀ = 1`. -/
 def orthogonal (X : Mat d) : Prop := Xᵀ * X = 1 ∧ X * Xᵀ = 1
 
 end
@@ -2393,11 +2453,17 @@ open RotationWord Matrix Module
 noncomputable section
 variable {d : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The space given by `EuclideanSpace ℝ (Fin d)`. -/
 abbrev Space (d : ℕ) := EuclideanSpace ℝ (Fin d)
 
+/-- Conjugate an isometry into the chosen Euclidean coordinates. -/
 def inBasis (e : E ≃ₗᵢ[ℝ] Space d) (X : Rot E) : Rot (Space d) :=
   (e.symm.trans X).trans e
 
+/--
+The matrix of given by `(Matrix.toEuclideanCLM (𝕜 := ℝ)).symm (RotationWord.op (inBasis e
+X))`.
+-/
 def matrixOf (e : E ≃ₗᵢ[ℝ] Space d) (X : Rot E) : Mat d :=
   (Matrix.toEuclideanCLM (𝕜 := ℝ)).symm (RotationWord.op (inBasis e X))
 
@@ -2442,6 +2508,7 @@ noncomputable section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {X : Rot E} {m : ℕ} {δ : ℝ}
 
+/-- The sum over `j ∈ range m` of `(X ^ j) v`. -/
 def orbitSum (X : Rot E) (m : ℕ) (v : E) : E := ∑ j ∈ range m, (X ^ j) v
 
 theorem telescope (X : Rot E) (m : ℕ) (x : E) :
@@ -2513,12 +2580,17 @@ namespace RotationWord
 noncomputable section
 variable {J E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The action data used by `RotationWord`, carrying `letter`, `step`, `rev`, `undo`. -/
 structure Action (J E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
+  /-- The letter component of `Action`, of type `J → Rot E`. -/
   letter : J → Rot E
+  /-- The step component of `Action`, of type `J → E`. -/
   step : J → E
+  /-- The rev component of `Action`, of type `J → J`. -/
   rev : J → J
   undo : ∀ a, letter (rev a) = (letter a)⁻¹
 
+/-- The repeat word data in the rotation word construction. -/
 def repeatWord (w : List J) : ℕ → List J
   | 0 => []
   | m + 1 => repeatWord w m ++ w
@@ -2535,6 +2607,7 @@ lemma repeat_eval {G : Type*} [Group G] (p : J → G) (w : List J) (m : ℕ) :
   | zero => simp [repeatWord]
   | succ m ih => rw [repeatWord, List.map_append, List.prod_append, ih, pow_succ]
 
+/-- The cutoff given by `1 / (n : ℝ) ^ 2`. -/
 def cutoff (n : ℕ) : ℝ := 1 / (n : ℝ) ^ 2
 
 lemma cutoff_pos {n : ℕ} (hn : 0 < n) : 0 < cutoff n := by unfold cutoff; positivity
@@ -2542,12 +2615,15 @@ lemma cutoff_pos {n : ℕ} (hn : 0 < n) : 0 < cutoff n := by unfold cutoff; posi
 namespace Action
 variable (A : Action J E) {u v w : List J} {m H n : ℕ} {δ : ℝ}
 
+/-- The rot given by `(w.map A.letter).prod`. -/
 def rot (w : List J) : Rot E := (w.map A.letter).prod
 
+/-- The shift data in the action construction. -/
 def shift : List J → E
   | [] => 0
   | a :: w => A.step a + A.letter a (shift w)
 
+/-- The invert given by `w.reverse.map A.rev`. -/
 def invert (w : List J) : List J := w.reverse.map A.rev
 
 lemma rot_append (u v : List J) : A.rot (u ++ v) = A.rot u * A.rot v := by
@@ -2583,6 +2659,7 @@ theorem shift_repeat (w : List J) (m : ℕ) :
     unfold orbitSum
     rw [Finset.sum_range_succ]
 
+/-- The uniform condition on power bound used in the action argument. -/
 def PowerBound (H n : ℕ) (δ : ℝ) : Prop :=
   ∀ w : List J, w.length ≤ H → ∃ m : ℕ, 1 ≤ m ∧ m ≤ n ^ 2 ∧
     gap (A.rot w ^ m) 1 ≤ δ ∧ ‖A.shift (repeatWord w m)‖ ≤ δ
@@ -2602,6 +2679,7 @@ theorem powerBound_of_relations {G : Type*} [Group G] [Finite G] (p : J → G)
   exact ⟨m, orderOf_pos _, hm, (le_add_of_nonneg_right (norm_nonneg _)).trans h,
     (le_add_of_nonneg_left (gap_nonneg _ _)).trans h⟩
 
+/-- The close given by `gap (A.rot u) (A.rot v) < cutoff n`. -/
 def close (n : ℕ) (u v : List J) : Prop := gap (A.rot u) (A.rot v) < cutoff n
 
 theorem equation_twenty_eight (h : A.PowerBound H n δ) (hw : w.length ≤ H)
@@ -2679,8 +2757,10 @@ variable {J E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [Group G]
     (p : J → G) (ρ : G →* Rot F) (B : G → F) (P : F →L[ℝ] E) (R : J → Rot E)
 
+/-- The signed given by `Sum.elim p (fun a => (p a)⁻¹)`. -/
 def signed (p : J → G) : J ⊕ J → G := Sum.elim p (fun a => (p a)⁻¹)
 
+/-- The paired data in the rotation word construction. -/
 def paired : Action (J ⊕ J) E where
   letter := signed R
   step a := P (B (signed p a))
@@ -2797,8 +2877,10 @@ noncomputable section
 variable {J E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (A : Action J E) {u v : List J} {r H n : ℕ} {δ : ℝ}
 
+/-- The bracket given by `u ++ v ++ A.invert u ++ A.invert v`. -/
 def bracket (u v : List J) : List J := u ++ v ++ A.invert u ++ A.invert v
 
+/-- The nest data in the action construction. -/
 def nest (u v : List J) : ℕ → List J
   | 0 => v
   | j + 1 => A.bracket u (nest u v j)
@@ -2974,8 +3056,11 @@ open scoped Matrix.Norms.Frobenius
 noncomputable section
 variable {d k : ℕ} {A : Fin k → Mat d} {X : Mat d}
 
+/-- The sum over `i` of `frob X (A i) • A i`. -/
 def project (A : Fin k → Mat d) (X : Mat d) := ∑ i, frob X (A i) • A i
+/-- The remnant given by `X - project A X`. -/
 def remnant (A : Fin k → Mat d) (X : Mat d) := X - project A X
+/-- The unit given by `(‖remnant A X‖:ℝ)⁻¹ • remnant A X`. -/
 def unit (A : Fin k → Mat d) (X : Mat d) := (‖remnant A X‖:ℝ)⁻¹ • remnant A X
 
 end
@@ -2997,6 +3082,7 @@ open scoped Matrix.Norms.Frobenius
 noncomputable section
 variable {d k : ℕ} {S : Finset (Mat d)} {A : Fin k → Mat d} {e : ℝ}
 
+/-- The controlled data used by `Rotation`, carrying `ortho`, `rest`, `vectors`. -/
 structure Controlled (S : Finset (Mat d)) (e : ℝ) (A : Fin k → Mat d) : Prop where
   ortho : frame A
   rest : ∀ (F : Mat d →ₗ[ℝ] Mat d) (b : ℝ), 0 ≤ b → (∀ X ∈ S, ‖F X‖ ≤ b) →
@@ -3019,12 +3105,14 @@ open scoped Matrix.Norms.Frobenius
 noncomputable section
 variable {d k : ℕ} {S : Finset (Mat d)} {A : Fin k → Mat d} {e b : ℝ}
 
+/-- The first slot data in the rotation construction. -/
 def firstSlot (Y : Mat d) : Mat d →ₗ[ℝ] Mat d where
   toFun X := bracket X Y
   map_add' X Z := by simp only [bracket, add_mul, mul_add]; abel
   map_smul' c X := by
     simp only [bracket, Matrix.smul_mul, Matrix.mul_smul, smul_sub, RingHom.id_apply]
 
+/-- The second slot data in the rotation construction. -/
 def secondSlot (X : Mat d) : Mat d →ₗ[ℝ] Mat d where
   toFun Y := bracket X Y
   map_add' Y Z := by simp only [bracket, transpose_add, add_mul, mul_add]; abel
@@ -3056,9 +3144,11 @@ noncomputable section
 variable {J E : Type*} [Finite J] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (A : Action J E) {n D d : ℕ}
 
+/-- The short given by `{w : List J // w.length ≤ D ^ 3}`. -/
 abbrev Short (J : Type*) (D : ℕ) := {w : List J // w.length ≤ D ^ 3}
 
 omit [Finite J] in
+/-- The classes given by `fun u v => A.close n u v iseqv := A.short_equivalence hn hD hP`. -/
 def classes (hn : 2 ≤ n) (hD : n ≤ D) (hP : A.PowerBound (D ^ 10) n (error D)) :
     Setoid (Short J D) where
   r := fun u v => A.close n u v
@@ -3255,6 +3345,7 @@ open Finset Twenty
 noncomputable section
 variable {J E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The read word data in the rotation word construction. -/
 def readWord : ∀ j : ℕ, (Fin j → J) → List J
   | 0, _ => []
   | j + 1, q => readWord j (fun i => q i.castSucc) ++ [q (Fin.last j)]
@@ -3299,6 +3390,7 @@ variable {J E F V : Type*} [Fintype J] [Fintype V] [DecidableEq V]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {S : Finset (Equiv.Perm V)} {n D s T d : ℕ} {h u : ℝ}
 
+/-- The signed weight given by `Sum.elim w (fun _ => 0)`. -/
 def signedWeight (w : J → ℝ) : J ⊕ J → ℝ := Sum.elim w (fun _ => 0)
 
 end
@@ -3323,6 +3415,7 @@ variable {J F V : Type*} [Fintype J] [Fintype V] [DecidableEq V]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {S : Finset (Equiv.Perm V)} {n D s T d : ℕ} {h u : ℝ}
 
+/-- The walk hom given by `MonoidHom.mk' M.ρ (by intro g k ext x exact M.mul g k x)`. -/
 def walkHom (M : Walk.Model S F T) : Equiv.Perm V →* Rot F :=
   MonoidHom.mk' M.ρ (by
     intro g k
@@ -3346,6 +3439,7 @@ variable {F V : Type*} [Fintype V] [DecidableEq V] [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {S : Finset (Equiv.Perm V)} {n D s T : ℕ} {u h : ℝ}
 
+/-- The numerical defect norm used in the rotation word estimate. -/
 def defectNorm (U : Submodule ℝ F) (V : Rot F) : ℝ :=
   ‖U.starProjection.comp V.toLinearIsometry.toContinuousLinearMap -
     V.toLinearIsometry.toContinuousLinearMap.comp U.starProjection‖
@@ -3489,6 +3583,7 @@ theorem trials_cost (w H : J → ℝ) (ht : ∑ j, w j = 1) :
   simp_rw [he]
   rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, mul_sum]
 
+/-- The test error given by `ν.E fun g => ∑ x, |(f x : ℝ) - a g (g x)|`. -/
 def testError (ν : Prob V) (f : V → ℕ) (a : Equiv.Perm V → V → ℕ) : ℝ :=
   ν.E fun g => ∑ x, |(f x : ℝ) - a g (g x)|
 
@@ -3512,13 +3607,16 @@ noncomputable section
 
 variable {I J V : Type*} [Fintype I] [Fintype J] [Fintype V] [DecidableEq V] {s C : ℕ}
 
+/-- The label set given by `I ⊕ (Fin s × Fin 5)`. -/
 abbrev LabelSet (I : Type*) (s : ℕ) := I ⊕ (Fin s × Fin 5)
 
+/-- The labels data in the four construction. -/
 def labels (P : I → V) (Z : J → Fin 5 → V) (q : Fin s → J) :
     Fin (Fintype.card (LabelSet I s)) → V :=
   (Sum.elim P (fun a : Fin s × Fin 5 => Z (q a.1) a.2)) ∘
     (Fintype.equivFin (LabelSet I s)).symm
 
+/-- The predict data in the four construction. -/
 def predict (A : (I → V) → (Fin 5 → V) → V → ℕ)
     (Q : Fin (Fintype.card (LabelSet I s)) → V) (x : V) (i : Fin s) : ℕ :=
   let L := Q ∘ Fintype.equivFin (LabelSet I s)
@@ -3542,15 +3640,19 @@ open Finset Five Equiv
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The sum over `z ∈ U` of `if (h z, h x) ∈ A then 1 else 0`. -/
 def incoming (A : Finset (V × V)) (U : Finset V) (h : Perm V) (x : V) : ℕ :=
   ∑ z ∈ U, if (h z, h x) ∈ A then 1 else 0
 
+/-- The sum over `x` of `|bit A (z, x) - bit B (h z, h x)|`. -/
 def rowChange (A B : Finset (V × V)) (h : Perm V) (z : V) : ℝ :=
   ∑ x, |bit A (z, x) - bit B (h z, h x)|
 
+/-- The sum over `z` of `|bit U z - bit W (g z)|`. -/
 def setChange (U W : Finset V) (g : Perm V) : ℝ :=
   ∑ z, |bit U z - bit W (g z)|
 
+/-- The uniform condition `∀ z, ((univ.filter (fun x => (z, x) ∈ A)).card : ℝ) ≤ D`. -/
 def rowBound (A : Finset (V × V)) (D : ℝ) : Prop :=
   ∀ z, ((univ.filter (fun x => (z, x) ∈ A)).card : ℝ) ≤ D
 
@@ -3624,16 +3726,21 @@ namespace Four
 open Finset Equiv LowDegree Law Five
 noncomputable section
 
+/-- The family functions of type `Tuple V 5 → Finset (V × V)`. -/
 abbrev Family (V : Type*) := Tuple V 5 → Finset (V × V)
+/-- The draw given by `Tuple V 5 × Perm V`. -/
 abbrev Draw (V : Type*) := Tuple V 5 × Perm V
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The graph weight given by `(Fintype.card (Tuple V 5) : ℝ)⁻¹ * p.w a.2`. -/
 def graphWeight (p : Prob V) (a : Draw V) : ℝ :=
   (Fintype.card (Tuple V 5) : ℝ)⁻¹ * p.w a.2
 
+/-- The edge cost given by `rowChange (A a.1) (A (onTuple 5 a.2 a.1)) a.2 z`. -/
 def edgeCost (A : Family V) (a : Draw V) (z : V) : ℝ :=
   rowChange (A a.1) (A (onTuple 5 a.2 a.1)) a.2 z
 
+/-- The sum over `a` of `graphWeight p a * edgeCost A a z`. -/
 def rowMean (A : Family V) (p : Prob V) (z : V) : ℝ :=
   ∑ a, graphWeight p a * edgeCost A a z
 
@@ -3655,12 +3762,15 @@ open Finset Equiv LowDegree Law Five
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The graph test given by `incoming (A (onTuple 5 a.2 a.1)) U a.2 x`. -/
 def graphTest (A : Family V) (U : Finset V) (a : Draw V) (x : V) : ℕ :=
   incoming (A (onTuple 5 a.2 a.1)) U a.2 x
 
+/-- The prediction given by `incoming (A (onTuple 5 g a.1)) (W g) 1 y`. -/
 def prediction (A : Family V) (W : Perm V → Finset V) (a : Draw V) (g : Perm V) (y : V) : ℕ :=
   incoming (A (onTuple 5 g a.1)) (W g) 1 y
 
+/-- The sum over `a` of `graphWeight σ a * testError ν (graphTest A U a) (prediction A W a)`. -/
 def predictionCost (A : Family V) (σ ν : Prob V) (U : Finset V)
     (W : Perm V → Finset V) : ℝ :=
   ∑ a, graphWeight σ a * testError ν (graphTest A U a) (prediction A W a)
@@ -3680,9 +3790,11 @@ noncomputable section
 variable {V I : Type*} [Fintype V] [DecidableEq V] [Fintype I] {C s : ℕ}
 
 open scoped Classical in
+/-- The test labels given by `a.1`. -/
 def testLabels (a : Draw V) : Fin 5 → V := a.1
 
 open scoped Classical in
+/-- The lookup graph given by `if h : Function.Injective Z then A ⟨Z, h⟩ else ∅`. -/
 def lookupGraph (A : Family V) (Z : Fin 5 → V) : Finset (V × V) :=
   if h : Function.Injective Z then A ⟨Z, h⟩ else ∅
 
@@ -3695,11 +3807,13 @@ lemma lookup_image (A : Family V) (Z : Tuple V 5) (g : Perm V) :
   rfl
 
 open scoped Classical in
+/-- The graph decoder given by `incoming (lookupGraph A Z) (R Y) 1`. -/
 def graphDecoder (A : Family V) (R : (I → V) → Finset V)
     (Y : I → V) (Z : Fin 5 → V) : V → ℕ :=
   incoming (lookupGraph A Z) (R Y) 1
 
 open scoped Classical in
+/-- The numerical pair failure used in the four estimate. -/
 def pairFailure (A : Family V) (σ : Prob V) (U : Finset V) (x y : V) : ℝ :=
   (Fintype.card (Tuple V 5) : ℝ)⁻¹ * ∑ Z, σ.E (fun h =>
     if incoming (A Z) U h x = incoming (A Z) U h y then (1 : ℝ) else 0)

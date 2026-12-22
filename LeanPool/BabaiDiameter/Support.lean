@@ -27,6 +27,7 @@ open LayerNorm
 namespace Ten
 noncomputable section
 
+/-- The threshold given by `Real.exp (-1000 * L ^ 2)`. -/
 def threshold (L : ℝ) := Real.exp (-1000 * L ^ 2)
 
 end
@@ -146,6 +147,10 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
   {W U F k q D m : ℕ} {σ : Prob V} {b : ℝ}
 
+/--
+The uniform condition `∀ i < k, ∃ a : Tuple V i → ℝ, (∀ x, 0 ≤ a x) ∧ av a ≤ b / k ∧ Envelope
+w i a`.
+-/
 def Good (w : Prob V) (k : ℕ) (b : ℝ) : Prop :=
   ∀ i < k, ∃ a : Tuple V i → ℝ, (∀ x, 0 ≤ a x) ∧ av a ≤ b / k ∧ Envelope w i a
 
@@ -216,6 +221,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
   {w : Prob V} {i k R : ℕ} {e b : ℝ} {a : Tuple V i → ℝ}
 
+/-- The mean tv given by `av (fun y : Tuple V i => Ten.dist w y)`. -/
 def meanTV (w : Prob V) (i : ℕ) := av (fun y : Tuple V i => Ten.dist w y)
 
 lemma av_mono {A : Type*} [Fintype A] {f g : A → ℝ} (h : ∀ x, f x ≤ g x) :
@@ -544,9 +550,12 @@ noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {j s : ℕ} {ε : ℝ}
 
+/-- The rest given by `Tuple ↥(outside x) s`. -/
 abbrev Rest (x : Tuple V j) (s : ℕ) := Tuple ↥(outside x) s
 
+/-- The count given by `Fintype.card (Tuple V j)`. -/
 def count (V : Type*) [Fintype V] (j : ℕ) : ℝ := Fintype.card (Tuple V j)
+/-- The width given by `(Fintype.card V-j).descFactorial s`. -/
 def width (V : Type*) [Fintype V] (j s : ℕ) : ℝ := (Fintype.card V-j).descFactorial s
 
 omit [DecidableEq V] in
@@ -571,6 +580,10 @@ lemma rest_exists (x : Tuple V j) (hs : j + s ≤ Fintype.card V) :
   rw [suffix_card, Nat.descFactorial_pos]
   omega
 
+/--
+The sum over `z : Rest x s` of `∑ v : Rest y s, |p.imageMass (complete x z) (complete y v) -
+(count V j * width V j s)⁻¹|`.
+-/
 def cost (p : Prob V) (s : ℕ) (x y : Tuple V j) : ℝ :=
   ∑ z : Rest x s, ∑ v : Rest y s,
     |p.imageMass (complete x z) (complete y v) - (count V j * width V j s)⁻¹|
@@ -678,6 +691,7 @@ noncomputable section
 
 variable {X : Type*} [Fintype X]
 
+/-- The filtered set `by classical exact univ.filter (fun y => E.r x y)` used by `Twelve`. -/
 def cls (E : Setoid X) (x : X) : Finset X := by
   classical
   exact univ.filter (fun y => E.r x y)
@@ -685,12 +699,15 @@ def cls (E : Setoid X) (x : X) : Finset X := by
 lemma mem_cls (E : Setoid X) (x y : X) : y ∈ cls E x ↔ E.r x y := by
   simp [cls]
 
+/-- The weight given by `((cls E x).card : ℝ)⁻¹`. -/
 def weight (E : Setoid X) (x : X) : ℝ := ((cls E x).card : ℝ)⁻¹
 
+/-- The kernel data in the twelve construction. -/
 def kernel (E : Setoid X) (x y : X) : ℝ := by
   classical
   exact if E.r x y then weight E x else 0
 
+/-- The sum over `x` of `weight E x`. -/
 def blocks (E : Setoid X) : ℝ := ∑ x, weight E x
 
 /-- The orbit equivalence of the listed permutations. -/
@@ -723,6 +740,7 @@ namespace Twelve
 noncomputable section
 variable {X : Type*} [Fintype X]
 
+/-- The sum over `z` of `kernel E x z * kernel E (g z) (g y)`. -/
 def mix (E : Setoid X) (g : Equiv.Perm X) (x y : X) : ℝ :=
   ∑ z, kernel E x z * kernel E (g z) (g y)
 
@@ -748,9 +766,11 @@ noncomputable section
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
+/-- The sum over `x` of `∑ y, K x y * K (g x) (g y)`. -/
 def score (K : X → X → ℝ) (g : Equiv.Perm X) : ℝ :=
   ∑ x, ∑ y, K x y * K (g x) (g y)
 
+/-- The ordered pair data in the twelve construction. -/
 def orderedPair (x y : X) (h : x ≠ y) : Tuple X 2 where
   toFun i := if i = 0 then x else y
   inj' := by
@@ -779,6 +799,7 @@ transpositions. The logarithmic gain in the final count is explicit.
 namespace Twelve
 noncomputable section
 
+/-- The power at given by `min ((3 / 2 : ℝ) ^ i / 10000) 1`. -/
 def powerAt (i : ℕ) := min ((3 / 2 : ℝ) ^ i / 10000) 1
 
 lemma log_two_bounds : 1 / 2 ≤ Real.log 2 ∧ Real.log 2 ≤ 5 / 6 := by
@@ -990,10 +1011,15 @@ noncomputable section
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
+/--
+The uniform condition `∀ x y : Tuple X 2, |(Fintype.card (Tuple X 2) : ℝ) * p.imageMass x y -
+1| ≤ (Fintype.card X : ℝ) ^ (-2 : ℝ)`.
+-/
 def PairMix (p : Prob X) : Prop :=
   ∀ x y : Tuple X 2, |(Fintype.card (Tuple X 2) : ℝ) * p.imageMass x y - 1| ≤
         (Fintype.card X : ℝ) ^ (-2 : ℝ)
 
+/-- The ratio given by `(blocks (orbits L) - 1) / ((Fintype.card X : ℝ) - 1)`. -/
 def ratio (L : List (Equiv.Perm X)) : ℝ :=
   (blocks (orbits L) - 1) / ((Fintype.card X : ℝ) - 1)
 
@@ -1019,6 +1045,7 @@ namespace Twelve
 section
 variable (t d : ℕ) [NeZero t]
 
+/-- The numerical generator used in the twelve estimate. -/
 def generator (b : Bool) : Equiv.Perm ((Fin t × Bool) ⊕ Fin d) :=
   let cycle : Equiv.Perm (Fin t × Bool) := {
     toFun := fun p => (p.1 + 1, if p.1 = 0 ∧ b = true then !p.2 else p.2)
@@ -1037,6 +1064,7 @@ lemma generator_inl (b c : Bool) (i : Fin t) :
     generator t d b (.inl (i, c)) =
       .inl (i + 1, if i = 0 ∧ b = true then !c else c) := rfl
 
+/-- The read bit data in the twelve construction. -/
 def readBit : ((Fin t × Bool) ⊕ Fin d) → Bool
   | .inl p => p.2
   | .inr _ => false
@@ -1171,6 +1199,7 @@ open LowDegree Finset WordBall _root_.BabaiDiameter.Complement
 section
 variable {α β : Type*}
 
+/-- The on right given by `Equiv.sumCongr (Equiv.refl _) a`. -/
 def onRight (α : Type*) (a : Equiv.Perm β) : Equiv.Perm (α ⊕ β) :=
   Equiv.sumCongr (Equiv.refl _) a
 
@@ -1294,14 +1323,20 @@ noncomputable section
 variable {V ι : Type*} [Fintype V] [DecidableEq V] [Fintype ι]
     {S : Finset (Equiv.Perm V)} {U j : ℕ}
 
+/--
+The uniform condition `∀ P : ↥(outside x) → Prop, (∀ h ∈ H, ∀ a b : ↥(outside x), h a.val =
+b.val → (P a ↔ P b)) → ∀ a b, P a ↔ P b`.
+-/
 def Connected (x : Tuple V j) (H : List (Equiv.Perm V)) : Prop :=
   ∀ P : ↥(outside x) → Prop,
     (∀ h ∈ H, ∀ a b : ↥(outside x), h a.val = b.val → (P a ↔ P b)) →
     ∀ a b, P a ↔ P b
 
+/-- The filtered set `(ball S (8 * U)).filter (fun g => onTuple j g x = x)` used by `Twelve`. -/
 def stab (S : Finset (Equiv.Perm V)) (U : ℕ) (x : Tuple V j) :=
   (ball S (8 * U)).filter (fun g => onTuple j g x = x)
 
+/-- The comm given by `(v * h)⁻¹ * (h * v)`. -/
 def comm (v h : Equiv.Perm V) := (v * h)⁻¹ * (h * v)
 
 end
@@ -1375,27 +1410,37 @@ open Finset
 namespace Thirteen
 noncomputable section
 
+/-- The letter type represented by `Fin 3`. -/
 abbrev Letter := Fin 3
+/-- The path given by `List Letter`. -/
 abbrev Path := List Letter
+/-- The edge given by `Letter × Path`. -/
 abbrev Edge := Letter × Path
+/-- The tree type represented by `Finset Edge`. -/
 abbrev Tree := Finset Edge
 
+/-- The visit data in the thirteen construction. -/
 def visit : Path → Tree
   | [] => ∅
   | i::w => insert (i, w) (visit w)
 
+/-- The valid data in the thirteen construction. -/
 def valid (T : Tree) : Path → Prop
   | [] => True
   | i::w => (i, w) ∈ T
 
+/-- The uniform condition `∀ e ∈ T, valid T e.2`. -/
 def Closed (T : Tree) : Prop := ∀ e ∈ T, valid T e.2
 
+/-- The filtered set `T.filter (fun e => e.1 = i)` used by `Thirteen`. -/
 def fiber (T : Tree) (i : Letter) := T.filter (fun e => e.1 = i)
 
 variable {X : Type*} [Fintype X] [DecidableEq X] {T : Tree} {x : X}
 
+/-- The assignment given by `↥T ↪ ↥(univ.erase x)`. -/
 abbrev Assignment (T : Tree) (x : X) := ↥T ↪ ↥(univ.erase x)
 
+/-- The at path data in the thirteen construction. -/
 def atPath (a : Assignment T x) : Path → X
   | [] => x
   | i::w => if h : (i, w) ∈ T then (a ⟨(i, w), h⟩).val else x
@@ -1423,6 +1468,7 @@ lemma path_injective (a : Assignment T x) {u v : Path} (hu : valid T u) (hv : va
       have h : (i, u) = (j, v) := congrArg Subtype.val (a.injective (Subtype.ext he))
       exact congrArg (fun e : Edge => e.1 :: e.2) h
 
+/-- The run given by `(w.map g).prod x`. -/
 def run (g : Letter → Equiv.Perm X) (w : Path) (x : X) := (w.map g).prod x
 
 end
@@ -1462,16 +1508,19 @@ lemma same_edge {i : Letter} {e f : ↥(fiber T i)} (h : e.val.2 = f.val.2) : e 
   Subtype.ext (Prod.ext ((mem_filter.mp e.property).2.trans
     (mem_filter.mp f.property).2.symm) h)
 
+/-- The sources data in the thirteen construction. -/
 def sources (ht : Closed T) (a : Assignment T x) (i : Letter) : ↥(fiber T i) ↪ X where
   toFun e := atPath a e.val.2
   inj' e f he := same_edge (path_injective a (parent ht e) (parent ht f) he)
 
+/-- The targets data in the thirteen construction. -/
 def targets (a : Assignment T x) (i : Letter) : ↥(fiber T i) ↪ X where
   toFun e := atPath a (i::e.val.2)
   inj' e f he := same_edge (List.cons.inj (path_injective a
     (show valid T (i::e.val.2) from member e)
     (show valid T (i::f.val.2) from member f) he)).2
 
+/-- The uniform condition `∀ e : ↥(fiber T i), s (atPath a e.val.2) = atPath a (i::e.val.2)`. -/
 def fits (a : Assignment T x) (i : Letter) (s : Equiv.Perm X) : Prop :=
   ∀ e : ↥(fiber T i), s (atPath a e.val.2) = atPath a (i::e.val.2)
 
@@ -1497,11 +1546,16 @@ noncomputable section
 variable {X : Type*} [Fintype X] [DecidableEq X] {k : ℕ}
 
 open scoped Classical in
+/--
+The uniform condition `∀ u v : Tuple X k, |(Fintype.card (Tuple X k) : ℝ) * p.imageMass u v -
+1| ≤ (Fintype.card X : ℝ) ^ (-5 : ℝ)`.
+-/
 def Relative (p : Prob X) (k : ℕ) : Prop :=
   ∀ u v : Tuple X k, |(Fintype.card (Tuple X k) : ℝ) * p.imageMass u v - 1| ≤
     (Fintype.card X : ℝ) ^ (-5 : ℝ)
 
 open scoped Classical in
+/-- The product over `i` of `p.w (g i)`. -/
 def draw (p : Prob X) (g : Letter → Equiv.Perm X) : ℝ := ∏ i, p.w (g i)
 
 end
@@ -1526,6 +1580,7 @@ noncomputable section
 variable {X : Type*} [Fintype X] [DecidableEq X] {x : X} {T : Tree} {k r : ℕ}
 
 open scoped Classical in
+/-- The contribution given by `if ∀ i, fits a i (g i) then draw p g else 0`. -/
 def contribution (p : Prob X) (a : Assignment T x) (g : Letter → Equiv.Perm X) : ℝ :=
   if ∀ i, fits a i (g i) then draw p g else 0
 
@@ -1550,6 +1605,7 @@ namespace WordBall
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
     {j r U k : ℕ}
 
+/-- The existence condition on four on complement used in the word ball argument. -/
 def FourOnComplement (S : Finset (Equiv.Perm V)) (U j : ℕ) : Prop :=
   ∃ x : Tuple V j, Fintype.card (Tuple V j) < 2 * (Eleven.imagesOf S U x).card ∧
     ∃ L : List (Equiv.Perm V), L.length = 4 ∧
@@ -1571,6 +1627,10 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
     {W : ℕ} {g h : Equiv.Perm V} {X Y : Finset V}
 
+/--
+The filtered set `(ball S (2 * W)).filter fun g => g * h = h * g ∧ ∀ z ∈ X, g z = z` used by
+`Fourteen`.
+-/
 def central (S : Finset (Equiv.Perm V)) (W : ℕ) (h : Equiv.Perm V)
     (X : Finset V) : Finset (Equiv.Perm V) :=
   (ball S (2 * W)).filter fun g => g * h = h * g ∧ ∀ z ∈ X, g z = z
@@ -1578,6 +1638,7 @@ def central (S : Finset (Equiv.Perm V)) (W : ℕ) (h : Equiv.Perm V)
 theorem mem_central : g ∈ central S W h X ↔
     g ∈ ball S (2 * W) ∧ g * h = h * g ∧ ∀ z ∈ X, g z = z := mem_filter
 
+/-- The restrictions given by `C.image (fun g z => g z.val)`. -/
 def restrictions (C : Finset (Equiv.Perm V)) (U : Finset V) : Finset (↥U → V) :=
   C.image (fun g z => g z.val)
 
@@ -1615,6 +1676,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
     {S : Finset (Equiv.Perm V)} {W k ℓ : ℕ}
 
+/-- The filtered set `(ball S (3 * W)).filter (fun g => ∀ i, g (p i) = p i)` used by `Fourteen`. -/
 def fixers (S : Finset (Equiv.Perm V)) (W : ℕ) (p : Tuple V k) :=
   (ball S (3 * W)).filter (fun g => ∀ i, g (p i) = p i)
 
@@ -1727,6 +1789,7 @@ theorem upper_count {B : Type*} [DecidableEq B]
   rw [Fintype.card_prod, Fintype.card_coe, Fintype.card_coe, Fintype.card_coe] at hcount
   exact hcount
 
+/-- The assemble data in the fourteen construction. -/
 def assemble {X Y : Finset V} (e : ↥X ⊕ Fin ℓ ≃ Fin k)
     (hY : ∀ y ∈ Y, y ∉ X) (z : Tuple ↥Y ℓ) : Tuple V k :=
   e.symm.toEmbedding.trans
@@ -1756,6 +1819,7 @@ theorem assemble_right {X Y : Finset V} (e : ↥X ⊕ Fin ℓ ≃ Fin k)
   rw [Equiv.symm_apply_apply]
   rfl
 
+/-- The record given by `fun i => g (u i).val`. -/
 def record {U : Finset V} (u : Tuple ↥U ℓ) (g : Equiv.Perm V) : Fin ℓ → V :=
   fun i => g (u i).val
 
@@ -2059,6 +2123,7 @@ noncomputable section
 variable {V : Type*} [DecidableEq V] {X Y Z : Finset V}
     {G : Subgroup (Equiv.Perm V)}
 
+/-- The pin data in the fourteen construction. -/
 def pin (G : Subgroup (Equiv.Perm V)) (Z : Finset V) : Subgroup (Equiv.Perm V) where
   carrier := {g | g ∈ G ∧ ∀ a ∈ Z, g a = a}
   one_mem' := ⟨G.one_mem, fun _ _ => rfl⟩
@@ -2074,9 +2139,11 @@ def pin (G : Subgroup (Equiv.Perm V)) (Z : Finset V) : Subgroup (Equiv.Perm V) w
 omit [DecidableEq V] in
 lemma mem_pin {g : Equiv.Perm V} : g ∈ pin G Z ↔ g ∈ G ∧ ∀ a ∈ Z, g a = a := Iff.rfl
 
+/-- The uniform condition `∀ g ∈ G, ∀ a ∈ Y, g a ∈ Y`. -/
 def invariant (G : Subgroup (Equiv.Perm V)) (Y : Finset V) : Prop :=
   ∀ g ∈ G, ∀ a ∈ Y, g a ∈ Y
 
+/-- The uniform condition `∀ a ∈ Y, ∀ b ∈ Y, ∃ g ∈ G, g a = b`. -/
 def moves (G : Subgroup (Equiv.Perm V)) (Y : Finset V) : Prop :=
   ∀ a ∈ Y, ∀ b ∈ Y, ∃ g ∈ G, g a = b
 
@@ -2332,6 +2399,7 @@ namespace Fourteen
 open Finset
 noncomputable section
 
+/-- The cost given by `2 ^ a * n ^ 9`. -/
 def cost (a n : ℕ) := 2 ^ a * n ^ 9
 
 lemma cost_smaller {a n m : ℕ} (h : m < n) : cost a m < cost a n :=
@@ -2428,6 +2496,10 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 def descends (J : Finset V → Subgroup (Equiv.Perm V)) : Prop :=
   ∀ X T, J (X ∪ T) ≤ pin (J X) T
 
+/--
+The uniform condition `∀ X ⊆ F, 4 * X.card ≤ 3 * k → ∀ U ⊆ F \ X, k-X.card ≤ U.card →
+invariant (J X) U → k ^ 2 < U.card`.
+-/
 def gap (J : Finset V → Subgroup (Equiv.Perm V)) (F : Finset V) (k : ℕ) : Prop :=
   ∀ X ⊆ F, 4 * X.card ≤ 3 * k → ∀ U ⊆ F \ X, k-X.card ≤ U.card →
     invariant (J X) U → k ^ 2 < U.card
@@ -2515,10 +2587,15 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
     {J : Finset V → Subgroup (Equiv.Perm V)} {X Y F : Finset V} {k : ℕ}
 
+/--
+The eligible given by `X ⊆ F ∧ 4 * X.card ≤ 3 * k ∧ Y ⊆ F \ X ∧ k ≤ Y.card ∧ invariant (J X)
+Y`.
+-/
 def eligible (J : Finset V → Subgroup (Equiv.Perm V)) (F : Finset V) (k : ℕ)
     (X Y : Finset V) : Prop :=
   X ⊆ F ∧ 4 * X.card ≤ 3 * k ∧ Y ⊆ F \ X ∧ k ≤ Y.card ∧ invariant (J X) Y
 
+/-- The uniform condition `∀ A B, eligible J F k A B → cost X.card Y.card ≤ cost A.card B.card`. -/
 def optimal (J : Finset V → Subgroup (Equiv.Perm V)) (F : Finset V) (k : ℕ)
     (X Y : Finset V) : Prop :=
   ∀ A B, eligible J F k A B → cost X.card Y.card ≤ cost A.card B.card
@@ -2608,6 +2685,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
     {W k : ℕ} {X : Finset V}
 
+/-- The generated given by `Subgroup.closure (central S W h X : Set (Equiv.Perm V))`. -/
 def generated (S : Finset (Equiv.Perm V)) (W : ℕ) (h : Equiv.Perm V)
     (X : Finset V) : Subgroup (Equiv.Perm V) :=
   Subgroup.closure (central S W h X : Set (Equiv.Perm V))
@@ -2757,22 +2835,31 @@ open Finset Law Law.Prob LowDegree BoundaryDecay
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The turn given by `g * h * g⁻¹`. -/
 def turn (h g : Equiv.Perm V) := g * h * g⁻¹
 
+/--
+The uniform condition `∀ a b : Tuple V 2, |(Fintype.card (Tuple V 2) : ℝ) * p.imageMass a b -
+1| ≤ (Fintype.card V : ℝ) ^ (-3 : ℝ)`.
+-/
 def Mix (p : Prob V) : Prop :=
   ∀ a b : Tuple V 2, |(Fintype.card (Tuple V 2) : ℝ) * p.imageMass a b - 1| ≤
     (Fintype.card V : ℝ) ^ (-3 : ℝ)
 
+/-- The mass data in the fifteen construction. -/
 def mass (p : Prob V) (P : Equiv.Perm V → Prop) : ℝ := by
   classical
   exact ∑ g, if P g then p.w g else 0
 
+/-- The product over `i` of `p.w (g i)`. -/
 def draw (p : Prob V) {q : ℕ} (g : Fin q → Equiv.Perm V) : ℝ :=
   ∏ i, p.w (g i)
 
+/-- The word given by `(List.ofFn fun i => turn h (g i)).prod`. -/
 def word (h : Equiv.Perm V) {q : ℕ} (g : Fin q → Equiv.Perm V) :=
   (List.ofFn fun i => turn h (g i)).prod
 
+/-- The filtered set `univ.filter fun x => ∀ i, turn h (g i) x = x` used by `Fifteen`. -/
 def common (h : Equiv.Perm V) {q : ℕ} (g : Fin q → Equiv.Perm V) : Finset V :=
   univ.filter fun x => ∀ i, turn h (g i) x = x
 
@@ -2891,6 +2978,7 @@ theorem event_bounds {A : Type*} [Fintype A] (p : Prob V) {δ : ℝ}
   · refine sum_le_sum fun i _ => (le_div_iff₀ hc).mpr ?_
     linarith only [(abs_le.mp (hp (a i) b)).2]
 
+/-- The forget given by `(z i).val inj' _ _ he := z.injective (Subtype.ext he)`. -/
 def forget (h : Equiv.Perm V) (z : Tuple ↥(fixed h) k) : Tuple V k where
   toFun i := (z i).val
   inj' _ _ he := z.injective (Subtype.ext he)
@@ -2922,6 +3010,7 @@ theorem fixed_event (p : Prob V) {δ : ℝ}
     change g (h (g.symm (b i))) = b i
     rw [← hi, g.symm_apply_apply, (mem_filter.mp (z i).property).2]
 
+/-- The pair data in the fifteen construction. -/
 def pair (x y : V) (hxy : x ≠ y) : Tuple V 2 where
   toFun i := if i = 0 then x else y
   inj' := by
@@ -3245,6 +3334,7 @@ noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The prepend given by `Fin.cons a g`. -/
 def prepend {q : ℕ} (a : Equiv.Perm V) (g : Fin q → Equiv.Perm V) :
     Fin (q + 1) → Equiv.Perm V := Fin.cons a g
 
@@ -3271,6 +3361,7 @@ theorem common_sub (h : Equiv.Perm V) {q : ℕ} (g : Fin q → Equiv.Perm V) :
     have he := (mem_filter.mp (ih t ht)).2
     exact mem_filter.mpr ⟨mem_univ _, by rw [word_prepend, Equiv.Perm.mul_apply, he, ha]⟩
 
+/-- The extra given by `if word h g x = x ∧ x ∉ common h g then 1 else 0`. -/
 def extra (h : Equiv.Perm V) {q : ℕ} (g : Fin q → Equiv.Perm V) (x : V) : ℝ :=
   if word h g x = x ∧ x ∉ common h g then 1 else 0
 
@@ -3710,6 +3801,7 @@ namespace Sixteen
 open Finset WordBall LowDegree BoundaryDecay
 noncomputable section
 
+/-- The radius given by `W * ⌈L⌉₊ ^ a`. -/
 def rad (W : ℕ) (L : ℝ) (a : ℕ) := W * ⌈L⌉₊ ^ a
 
 variable {L : ℝ} {a b W R c : ℕ}
@@ -4037,6 +4129,10 @@ In that case the original law still suffices up to half the target length.
 open Finset WordBall Law Law.Prob
 namespace Sixteen
 
+/--
+The existence condition `∃ σ : Prob V, σ.Supported S W ∧ (∀ g, σ.w g⁻¹ = σ.w g) ∧
+Accuracy.Accurate D σ.w`.
+-/
 def Ready {V : Type*} [Fintype V] [DecidableEq V]
     (S : Finset (Equiv.Perm V)) (W D : ℕ) : Prop :=
   ∃ σ : Prob V, σ.Supported S W ∧ (∀ g, σ.w g⁻¹ = σ.w g) ∧ Accuracy.Accurate D σ.w
@@ -4273,6 +4369,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V]
     {S : Finset (Equiv.Perm V)} {U j : ℕ}
 
+/-- The filtered set `(ball S (6 * U)).filter (fun g => onTuple j g x = x)` used by `Sixteen`. -/
 def stab (S : Finset (Equiv.Perm V)) (U : ℕ) (x : Tuple V j) :=
   (ball S (6 * U)).filter (fun g => onTuple j g x = x)
 
@@ -4384,10 +4481,15 @@ noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/--
+The uniform condition `∀ p q : Tuple V 9, ∃ g ∈ Subgroup.closure (S : Set (Equiv.Perm V)), ∀
+i, g (p i) = q i`.
+-/
 def Nine (S : Finset (Equiv.Perm V)) : Prop :=
   ∀ p q : Tuple V 9, ∃ g ∈ Subgroup.closure (S : Set (Equiv.Perm V)),
     ∀ i, g (p i) = q i
 
+/-- The existence condition on child used in the sixteen argument. -/
 def Child (S : Finset (Equiv.Perm V)) (U : ℕ) (H lo : ℝ) : Prop :=
   ∃ (Y : Finset V) (P : Finset (Equiv.Perm ↥Y)),
     9 ≤ Y.card ∧ Y.card < Fintype.card V ∧ lo ≤ Real.log Y.card ∧
@@ -4520,6 +4622,10 @@ lemma floor_cap (n : ℕ) (hL : 100000000 ≤ Real.log n) :
 variable {V : Type*} [Fintype V] [DecidableEq V] {S : Finset (Equiv.Perm V)}
   {W : ℕ} {H : ℝ}
 
+/--
+The uniform condition `∀ g ∈ ball S R, g ≠ 1 → ((fixed g).card : ℝ) ≤ (Fintype.card V : ℝ) ^
+((999 : ℝ) / 1000)`.
+-/
 def Capped (S : Finset (Equiv.Perm V)) (R : ℕ) : Prop :=
   ∀ g ∈ ball S R, g ≠ 1 → ((fixed g).card : ℝ) ≤ (Fintype.card V : ℝ) ^ ((999 : ℝ) / 1000)
 
@@ -4595,6 +4701,7 @@ middle range we apply the logarithmic estimate twice.
 namespace Sixteen
 open Real
 
+/-- The numerical fuel used in the sixteen estimate. -/
 noncomputable def fuel (L T d : ℝ) : ℝ :=
   10 ^ 30 * (Real.log L * Real.log d + L * min (Real.log T) (5 * Real.log L) +
     L * Real.log (Real.log T) + Real.log L * Real.log T)
@@ -4706,6 +4813,7 @@ past the second threshold, even if it began in the middle range.
 namespace Sixteen
 open Real
 
+/-- The numerical bonus used in the sixteen estimate. -/
 noncomputable def bonus (n : ℕ) (A T : ℝ) : ℝ :=
   let L := Real.log n
   (if T < 4 * (⌈L ^ 4⌉₊:ℝ) then 0 else
@@ -4722,6 +4830,7 @@ section
 
 namespace Sixteen
 
+/-- The allowance given by `let L := Real.log n C * L * Real.log L + fuel L T d + bonus n A T`. -/
 noncomputable def allowance (n : ℕ) (A C T d : ℝ) : ℝ :=
   let L := Real.log n
   C * L * Real.log L + fuel L T d + bonus n A T
@@ -4740,6 +4849,7 @@ open WordBall Finset
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
+/-- The existence condition on target used in the sixteen argument. -/
 def Target (S : Finset (Equiv.Perm V)) (R : ℕ) (A : ℝ) : Prop :=
   ∃ X : ℕ, 1 ≤ X ∧
     Real.log X ≤ Real.log R + A * Real.log (Fintype.card V) * Real.log (Real.log (Fintype.card V)) ∧
@@ -4770,6 +4880,7 @@ def Start (S : Finset (Equiv.Perm V)) (R : ℕ) (C : ℝ) : Prop :=
   ∃ W D : ℕ, R ≤ W ∧ Real.log W ≤ Real.log R + C * L * Real.log L ∧
     1 ≤ D ∧ (100 / alpha) * L ≤ D ∧ D ≤ Fintype.card V ∧ Ready S W D
 
+/-- The numerical admissible used in the sixteen estimate. -/
 def Admissible (S : Finset (Equiv.Perm V)) (R : ℕ) (A C : ℝ) (W : ℕ) : Prop :=
   let n := Fintype.card V
   R ≤ W ∧ ∃ D : ℕ, 1 ≤ D ∧ (100 / alpha) * Real.log n ≤ D ∧ D ≤ n ∧ Ready S W D ∧
@@ -4791,6 +4902,7 @@ namespace Sixteen
 open Finset WordBall
 universe u
 
+/-- The numerical entry used in the sixteen estimate. -/
 def Entry {V : Type u} [Fintype V] [DecidableEq V] (S : Finset (Equiv.Perm V))
     (R : ℕ) (C : ℝ) : Prop :=
   Start S R C ∨ ∃ W : ℕ, 1 ≤ W ∧

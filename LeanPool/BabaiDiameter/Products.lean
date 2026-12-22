@@ -22,12 +22,14 @@ open Real Equiv WordBall
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The existence condition on lists used in the poly diam argument. -/
 def Lists (S : Finset (Perm V)) (W : ℕ) : Prop :=
   ∃ (A : Finset (Perm V)) (E : Finset V), A ⊆ ball S W ∧
     ((ball S W).card : ℝ) ^ ((99 : ℝ) / 100) ≤ A.card ∧
     (Fintype.card V : ℝ) ^ ((49 : ℝ) / 100) ≤ E.card ∧
     ∀ y ∈ E, ((A.image fun a => a y).card : ℝ) ≤ (Fintype.card V : ℝ) ^ (1 / (10 : ℝ) ^ 180)
 
+/-- The uniform condition on list step used in the poly diam argument. -/
 def ListStep (b n₀ : ℕ) (ρ : ℝ) : Prop :=
   ∀ {X : Type} [Fintype X] [DecidableEq X] (S : Finset (Perm X)) (U W k : ℕ),
     n₀ ≤ Fintype.card X → Sparse S U W k b ρ → Lists S W
@@ -49,6 +51,7 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
     {S : Finset (Perm V)} {W : ℕ}
 
+/-- The filtered set `(ball S (8 * W)).filter fun g => g * h = h * g` used by `Short`. -/
 def central (S : Finset (Perm V)) (W : ℕ) (h : Perm V) :=
   (ball S (8 * W)).filter fun g => g * h = h * g
 
@@ -170,8 +173,10 @@ open Finset Real
 noncomputable section
 variable {V : Type}
 
+/-- The path functions of type `(ℕ → V) × (ℕ → V)`. -/
 abbrev Path (V : Type) := (ℕ → V) × (ℕ → V)
 
+/-- The uniform condition `∀ j < i, p.2 j = q.2 j`. -/
 def Before (p q : Path V) (i : ℕ) : Prop := ∀ j < i, p.2 j = q.2 j
 
 theorem Before.symm {p q : Path V} {i : ℕ} (e : Before p q i) : Before q p i :=
@@ -188,6 +193,7 @@ theorem before_step {p q : Path V} {i : ℕ} :
   · exact e j hj
   · rwa [hj]
 
+/-- The filtered set `by classical exact Ω.filter fun q => Before q p i` used by `Short`. -/
 def cohort (Ω : Finset (Path V)) (p : Path V) (i : ℕ) : Finset (Path V) := by
   classical
   exact Ω.filter fun q => Before q p i
@@ -215,6 +221,7 @@ theorem cohort_split (Ω : Finset (Path V)) (p : Path V) (i : ℕ) :
   ext q
   simp only [mem_cohort, before_step, mem_filter, and_assoc]
 
+/-- The frac given by `((cohort Ω p (i + 1)).card : ℝ) / (cohort Ω p i).card`. -/
 def frac (Ω : Finset (Path V)) (p : Path V) (i : ℕ) : ℝ :=
   ((cohort Ω p (i + 1)).card : ℝ) / (cohort Ω p i).card
 
@@ -351,18 +358,23 @@ theorem prod_le_real_short {ι : Type} {s : Finset ι} {f g : ι → ℝ}
 
 variable {V : Type}
 
+/-- The tree data used by `Short`, carrying `det`, `query`. -/
 structure Tree (P : Finset (Path V)) (r : ℕ) : Prop where
   det : ∀ p ∈ P, ∀ q ∈ P, Before p q r → p = q
   query : ∀ p ∈ P, ∀ q ∈ P, ∀ i < r, Before p q i → p.1 i = q.1 i
 
+/-- The questions given by `fun i => p.1 i.val`. -/
 def questions (I : Finset ℕ) (p : Path V) : ↥I → V := fun i => p.1 i.val
+/-- The responses given by `fun i => p.2 i.val`. -/
 def responses (I : Finset ℕ) (p : Path V) : ↥I → V := fun i => p.2 i.val
 
 variable [DecidableEq V]
 
+/-- The filtered set `P.filter fun p => questions I p = x` used by `Short`. -/
 def fibre (P : Finset (Path V)) (I : Finset ℕ) (x : ↥I → V) :=
   P.filter fun p => questions I p = x
 
+/-- The keep given by `frac (fibre P I (questions I p)) p i ≤ 1 / Q`. -/
 def keep (P : Finset (Path V)) (I : Finset ℕ) (Q : ℝ) (p : Path V) (i : ℕ) : Prop :=
   frac (fibre P I (questions I p)) p i ≤ 1 / Q
 
@@ -387,6 +399,7 @@ theorem keep_insert {P : Finset (Path V)} {r i : ℕ} (ht : Tree P r) {p : Path 
   unfold keep frac
   rw [he j hj, he (j + 1) (by omega)]
 
+/-- The uniform condition `∀ j < r, j ∈ I ↔ keep P I Q p j`. -/
 def Chosen (P : Finset (Path V)) (r : ℕ) (Q : ℝ) (I : Finset ℕ) (p : Path V) : Prop :=
   ∀ j < r, j ∈ I ↔ keep P I Q p j
 
@@ -471,10 +484,15 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {B : Finset (Perm V)} {F : Finset V}
     {P : Finset (Path V)} {r : ℕ} {Q R : ℝ}
 
+/--
+The uniform condition `∀ (ι : Type) [Fintype ι] [DecidableEq ι] (x : ι → V), ((inverseOptions
+B F x).card : ℝ) ≤ R`.
+-/
 def Options (B : Finset (Perm V)) (F : Finset V) (R : ℝ) : Prop :=
   ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (x : ι → V),
     ((inverseOptions B F x).card : ℝ) ≤ R
 
+/-- The uniform condition `∀ p ∈ P, (∀ i < r, p.2 i ∈ F) ∧ ∃ v ∈ B, ∀ i < r, v (p.2 i) = p.1 i`. -/
 def Witnesses (P : Finset (Path V)) (r : ℕ) (B : Finset (Perm V)) (F : Finset V) : Prop :=
   ∀ p ∈ P, (∀ i < r, p.2 i ∈ F) ∧ ∃ v ∈ B, ∀ i < r, v (p.2 i) = p.1 i
 
@@ -499,6 +517,7 @@ theorem charge_total (ht : Tree P r) (hw : Witnesses P r B F)
       exact congrFun ((mem_filter.mp hp).2.trans (mem_filter.mp hq).2.symm) ⟨i, hi'⟩
   · simpa only [nsmul_eq_mul, mul_one] using ho ↥I x
 
+/-- The filtered set `by classical exact P.filter fun p => Chosen P r Q I p` used by `Short`. -/
 def marked (P : Finset (Path V)) (r : ℕ) (Q : ℝ) (I : Finset ℕ) : Finset (Path V) := by
   classical
   exact P.filter fun p => Chosen P r Q I p
@@ -615,6 +634,7 @@ open Finset Real Equiv
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The filtered set `by classical exact F.filter fun y => ∃ v ∈ A, v y = x` used by `Short`. -/
 def preimages (A : Finset (Perm V)) (F : Finset V) (x : V) : Finset V := by
   classical
   exact F.filter fun y => ∃ v ∈ A, v y = x
@@ -623,9 +643,14 @@ omit [Fintype V] in
 theorem mem_preimages {A : Finset (Perm V)} {F : Finset V} {x y : V} :
     y ∈ preimages A F x ↔ y ∈ F ∧ ∃ v ∈ A, v y = x := by classical simp [preimages]
 
+/-- The filtered set `D.filter fun v => v y = x` used by `Short`. -/
 def slot (D : Finset (Perm V)) (x y : V) : Finset (Perm V) :=
   D.filter fun v => v y = x
 
+/--
+The filtered set `F.filter fun y => D.card ≤ (Fintype.card V) ^ 3 * (slot D x y).card` used
+by `Short`.
+-/
 def freq (D : Finset (Perm V)) (F : Finset V) (x : V) : Finset V :=
   F.filter fun y => D.card ≤ (Fintype.card V) ^ 3 * (slot D x y).card
 
@@ -668,6 +693,10 @@ theorem trim_freq (hn : 2 ≤ Fintype.card V) (D : Finset (Perm V)) (F : Finset 
   simp only [show ¬D.card ≤ n ^ 3 * (slot D x y).card from hne, ite_false]
   exact mem_filter.mpr ⟨(mem_sdiff.mp hv).1, e⟩
 
+/--
+The filtered set `by classical exact B.filter fun v => ∀ j < i, v (p.2 j) = p.1 j` used by
+`Short`.
+-/
 def pool (B : Finset (Perm V)) (p : Path V) (i : ℕ) : Finset (Perm V) := by
   classical
   exact B.filter fun v => ∀ j < i, v (p.2 j) = p.1 j
@@ -676,6 +705,7 @@ omit [Fintype V] in
 theorem mem_pool {B : Finset (Perm V)} {v : Perm V} {p : Path V} {i : ℕ} :
     v ∈ pool B p i ↔ v ∈ B ∧ ∀ j < i, v (p.2 j) = p.1 j := by classical simp [pool]
 
+/-- The append qa given by `(Function.update p.1 i x, Function.update p.2 i y)`. -/
 def appendQA (p : Path V) (i : ℕ) (x y : V) : Path V :=
   (Function.update p.1 i x, Function.update p.2 i y)
 
@@ -697,6 +727,7 @@ theorem append_pool (B : Finset (Perm V)) (p : Path V) (i : ℕ) (x y : V) :
     · simpa only [Function.update_of_ne h'.ne] using h.1.2 j h'
     · simpa only [Function.update_self] using h.2
 
+/-- The search data used by `Short`, carrying `count`, `bound`, `label`. -/
 structure Search (B : Finset (Perm V)) (F : Finset V) (M : ℝ)
     (P : Finset (Path V)) (i : ℕ) : Prop extends Tree P i where
   count : M ^ i ≤ P.card
@@ -842,12 +873,19 @@ private theorem pow_split_at_hundred (base : ℝ) (exponent : ℕ) :
   congr 1
   omega
 
+/-- The kappa given by `1 / 10 ^ 182`. -/
 def kappa : ℝ := 1 / 10 ^ 182
+/-- The theta given by `1 / 10 ^ 370`. -/
 def theta : ℝ := 1 / 10 ^ 370
+/-- The opt exp given by `1 / 10 ^ 738`. -/
 def optExp : ℝ := 1 / 10 ^ 738
+/-- The zeta given by `1 / 10 ^ 740`. -/
 def zeta : ℝ := 1 / 10 ^ 740
+/-- The rho given by `1 / 10 ^ 746`. -/
 def rho : ℝ := 1 / 10 ^ 746
+/-- The power budget given by `3 * 10 ^ 21 + 8`. -/
 def powerBudget : ℕ := 3 * 10 ^ 21 + 8
+/-- The samples given by `10 ^ 183`. -/
 def samples : ℕ := 10 ^ 183
 
 theorem kappa_pos : 0 < kappa := by norm_num [kappa]
@@ -935,6 +973,7 @@ namespace PolyDiam.Short
 open Real Equiv Finset Seventeen
 noncomputable section
 
+/-- The gap given by `l / l.gcd r`. -/
 def gap (l r : ℕ) := l / l.gcd r
 
 theorem gap_pos {l : ℕ} (hl : 0 < l) (r : ℕ) : 0 < gap l r :=
@@ -956,12 +995,16 @@ theorem gap_injective {l : ℕ} (hl : 0 < l) :
 
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The period given by `orderOf (h.cycleOf x)`. -/
 def period (h : Perm V) (x : V) := orderOf (h.cycleOf x)
 
+/-- The bands given by `univ.image (period h)`. -/
 def bands (h : Perm V) := univ.image (period h)
 
+/-- The filtered set `univ.filter fun x => period h x = r` used by `Short`. -/
 def cyc (h : Perm V) (r : ℕ) := univ.filter fun x => period h x = r
 
+/-- The filtered set `univ.filter fun x => (gap l (period h x) : ℝ) ≤ Q ^ 2` used by `Short`. -/
 def near (h : Perm V) (l : ℕ) (Q : ℝ) :=
   univ.filter fun x => (gap l (period h x) : ℝ) ≤ Q ^ 2
 
@@ -1141,9 +1184,14 @@ theorem pair_code {h : Perm V} {x y : V} {a b : ℕ}
       change a / L = b / L at hq
       rw [hm, hq, Nat.mod_add_div]
 
+/-- The passes given by `(h ^ j) y ∈ preimages A F (c ((h ^ j) x))`. -/
 def passes (A : Finset (Perm V)) (F : Finset V) (h c : Perm V) (x y : V) (j : ℕ) : Prop :=
   (h ^ j) y ∈ preimages A F (c ((h ^ j) x))
 
+/--
+The filtered set `by classical exact univ.filter fun j => passes A F h c x y j.val` used by
+`Short`.
+-/
 def allowed (A : Finset (Perm V)) (F : Finset V) (h c : Perm V) (x y : V) (N : ℕ) :
     Finset (Fin N) := by
   classical
@@ -1287,14 +1335,21 @@ theorem joint_count {b N : ℕ} (C : Fin b → Finset (Fin N)) {L : ℝ}
 
 variable {V : Type} [Fintype V] [DecidableEq V] {b : ℕ}
 
+/-- The trial functions of type `↥A × (Fin b → ↥A)`. -/
 abbrev Trial (A : Finset (Perm V)) (b : ℕ) := ↥A × (Fin b → ↥A)
+/-- The rolls type represented by `Fin b → Fin ((Fintype.card V) ^ 2)`. -/
 abbrev Rolls (V : Type) [Fintype V] (b : ℕ) := Fin b → Fin ((Fintype.card V) ^ 2)
 
+/--
+The uniform condition `∀ x, x ∉ near h l Q → ∀ y ∈ cyc h l, ¬∀ i, passes A (cyc h l) h (c.2
+i).val x y (j i).val`.
+-/
 def clean {A : Finset (Perm V)} (h : Perm V) (l : ℕ) (Q : ℝ)
     (c : Trial A b) (j : Rolls V b) : Prop :=
   ∀ x, x ∉ near h l Q → ∀ y ∈ cyc h l, ¬∀ i,
     passes A (cyc h l) h (c.2 i).val x y (j i).val
 
+/-- The filtered set `by classical exact univ.filter fun c => clean h l Q c j` used by `Short`. -/
 def good (A : Finset (Perm V)) (h : Perm V) (l : ℕ) (Q : ℝ)
     (j : Rolls V b) : Finset (Trial A b) := by
   classical
@@ -1369,6 +1424,7 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)} {W : ℕ}
     {A : Finset (Perm V)} {h : Perm V} {l b : ℕ} {Q : ℝ}
 
+/-- The record given by `c.1.val * (h ^ (j i).val)⁻¹ * (c.2 i).val⁻¹`. -/
 def record (h : Perm V) (j : Rolls V b) (c : Trial A b) (i : Fin b) :=
   c.1.val * (h ^ (j i).val)⁻¹ * (c.2 i).val⁻¹
 
@@ -1621,11 +1677,13 @@ open Finset Real Equiv WordBall
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)} {U W k b : ℕ}
 
+/-- The powers data used by `Short`, carrying `words`, `short`. -/
 structure Powers (S : Finset (Perm V)) (W : ℕ) (h : Perm V) : Prop where
   words : ∀ j < (Fintype.card V) ^ 2, h ^ j ∈ ball S W
   short : ∀ j, 1 ≤ j → j ≤ Fintype.card V →
     ((central S W (h ^ j)).card : ℝ) ≤ ((ball S W).card : ℝ) ^ zeta
 
+/-- The uniform condition on power step used in the short argument. -/
 def PowerStep (b n₀ : ℕ) : Prop :=
   ∀ {X : Type} [Fintype X] [DecidableEq X] (S : Finset (Perm X)) (U W k : ℕ),
     n₀ ≤ Fintype.card X → Sparse S U W k b rho → ∃ h, Powers S W h
@@ -1687,8 +1745,11 @@ namespace PolyDiam.Short
 open Finset Real Equiv WordBall
 noncomputable section
 
+/-- The k given by `10 ^ 18`. -/
 def K : ℕ := 10 ^ 18
+/-- The iterations given by `3000`. -/
 def iterations : ℕ := 3000
+/-- The limit given by `K * iterations + 5`. -/
 def limit : ℕ := K * iterations + 5
 
 theorem K_pos : 1 ≤ K := by norm_num [K]
@@ -1707,14 +1768,17 @@ theorem many_tiny {n : ℕ} (hn : 0 < n) (hl : 10 ^ 1000 ≤ log n) :
 variable {V : Type} [Fintype V] [DecidableEq V]
     {g : Perm V} {S : Finset (Perm V)} {W : ℕ}
 
+/-- The filtered set `univ.filter fun x => t < (cyc g (period g x)).card` used by `Short`. -/
 def heavy (g : Perm V) (t : ℕ) := univ.filter fun x => t < (cyc g (period g x)).card
 
+/-- The threshold data used by `Short`, carrying `pos`, `cap`, `exceptional`, `large`. -/
 structure Threshold (g : Perm V) (t : ℕ) : Prop where
   pos : 0 < t
   cap : K * t ≤ Fintype.card V
   exceptional : 1000 * (heavy g t).card ≤ Fintype.card V
   large : Fintype.card V ≤ 2 * t ^ 2
 
+/-- The filtered set `(bands g).filter fun r => t ≤ (cyc g r).card` used by `Short`. -/
 def upper (g : Perm V) (t : ℕ) := (bands g).filter fun r => t ≤ (cyc g r).card
 
 theorem heavy_count (g : Perm V) (t : ℕ) :
@@ -1888,6 +1952,7 @@ theorem forcing (H : Start S U) :
   rw [hx] at he
   exact he
 
+/-- The long data used by `Short`, carrying `words`, `fresh`. -/
 structure Long (S : Finset (Perm V)) (W : ℕ) (g : Perm V) : Prop where
   words : ∀ j ≤ (Fintype.card V) ^ limit, g ^ j ∈ ball S W
   fresh : ∀ j, 0 < j → j ≤ (Fintype.card V) ^ limit → g ^ j ≠ 1
@@ -1922,6 +1987,7 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
     {U W k b : ℕ} {ρ : ℝ} {g : Perm V}
 
+/-- The orbit given by `(ball S W).image fun a => a * h * a⁻¹`. -/
 def orbit (S : Finset (Perm V)) (W : ℕ) (h : Perm V) :=
   (ball S W).image fun a => a * h * a⁻¹
 
@@ -1933,6 +1999,7 @@ theorem orbit_size (hs : ∀ g ∈ S, g⁻¹ ∈ S) (h : Perm V) :
     (fun d => mem_image_of_mem _ d.property) (fun _ _ h => h) (fun _ _ _ h => Subtype.ext h)
   rwa [Fintype.card_coe] at he
 
+/-- The uniform condition on product used in the short argument. -/
 def Product (S : Finset (Perm V)) (W : ℕ) : Prop :=
   ∀ (g : Perm V) (t : ℕ), Threshold g t →
     ∀ h ∈ ball S W, K * t ≤ PolyDiam.fixed h →
@@ -2079,6 +2146,7 @@ theorem lists_of_product (H : Sparse S U W k powerBudget rho)
   obtain ⟨g, hg⟩ := powers_of_product H prod
   exact lists_of_powers H hg
 
+/-- The uniform condition on product step used in the short argument. -/
 def ProductStep (n₀ : ℕ) : Prop :=
   ∀ {X : Type} [Fintype X] [DecidableEq X] (S : Finset (Perm X)) (U W k : ℕ),
     n₀ ≤ Fintype.card X → Sparse S U W k powerBudget rho → Product S W

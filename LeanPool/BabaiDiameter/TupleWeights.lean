@@ -48,6 +48,7 @@ lemma norm1_density {X : Type} [Fintype X] (x : X → ℝ)
   rw [mul_pow, sq_sqrt (by positivity)]
   exact (norm1_aux x h a hz).trans ha
 
+/-- The lens given by `√(∑ z, v P z ^ 2)`. -/
 def lens (v : Tuple V i → (Fin s → V) → ℝ) (P : Tuple V i) : ℝ :=
   √(∑ z, v P z ^ 2)
 
@@ -66,12 +67,14 @@ lemma lens_shift (v u : Tuple V i → (Fin s → V) → ℝ) (g : Perm V)
   rw [← Equiv.sum_comp (postperm (Fin s) g) (fun z => u Q z ^ 2)]
   exact h
 
+/-- The uniform condition `∀ P ∈ A, ∀ z, v P z = 0`. -/
 def vanish (A : Finset (Tuple V i)) (v : Tuple V i → (Fin s → V) → ℝ) : Prop :=
   ∀ P ∈ A, ∀ z, v P z = 0
 
 section
 variable [DecidableEq V]
 
+/-- The keep given by `fun P z => if P ∈ A then 0 else v P z`. -/
 def keep (A : Finset (Tuple V i)) (v : Tuple V i → (Fin s → V) → ℝ) :=
   fun P z => if P ∈ A then 0 else v P z
 
@@ -192,7 +195,9 @@ namespace PolyDiam.ManyStep
 open Equiv Finset Real LowDegree PrefixMixing Law MatrixTransfer
 noncomputable section
 
+/-- The mean data used by `ManyStep`, carrying `w`, `nn`, `total`. -/
 structure Mean (X : Type) [Fintype X] where
+  /-- The `w` component of `Mean`, of type `X → ℝ`. -/
   w : X → ℝ
   nn : ∀ x, 0 ≤ w x
   total : ∑ x, w x = 1
@@ -201,6 +206,7 @@ namespace Mean
 variable {X Y : Type} [Fintype X] [Fintype Y]
 variable (p : Mean X) (q : Mean Y)
 
+/-- The sum over `x` of `p.w x * f x`. -/
 def E (f : X → ℝ) : ℝ := ∑ x, p.w x * f x
 
 theorem mono {f g : X → ℝ} (h : ∀ x, f x ≤ g x) : p.E f ≤ p.E g :=
@@ -263,12 +269,14 @@ theorem prod (f g : X → ℝ) :
     p.E f * p.E g = p.E (fun x => p.E fun y => f x * g y) := by
   simp only [left, right]
 
+/-- The law given by `⟨σ.w, σ.nonneg, σ.total⟩`. -/
 def law {V : Type} [Fintype V] [DecidableEq V] (σ : Prob V) : Mean (Perm V) :=
   ⟨σ.w, σ.nonneg, σ.total⟩
 
 theorem expectation {V : Type} [Fintype V] [DecidableEq V] (σ : Prob V)
     (f : Perm V → ℝ) : (law σ).E f = σ.E f := rfl
 
+/-- The numerical uniform used in the mean estimate. -/
 def uniform [Nonempty X] : Mean X where
   w _ := (Fintype.card X : ℝ)⁻¹
   nn _ := by positivity
@@ -281,6 +289,7 @@ theorem all [Nonempty X] (f : X → ℝ) :
   rw [E, div_eq_inv_mul, mul_sum]
   rfl
 
+/-- The numerical pair used in the mean estimate. -/
 def pair (t : X → Mean Y) : Mean (X × Y) where
   w xy := p.w xy.1 * (t xy.1).w xy.2
   nn xy := mul_nonneg (p.nn _) ((t _).nn _)
@@ -290,6 +299,7 @@ theorem pair_E (t : X → Mean Y) (f : X × Y → ℝ) :
     (p.pair t).E f = p.E fun x => (t x).E fun y => f (x, y) := by
   simp only [E, pair, Fintype.sum_prod_type, mul_sum, mul_assoc]
 
+/-- The sum defining the map in the mean calculation. -/
 def map (f : X → Y) [DecidableEq Y] : Mean Y where
   w y := ∑ x, if f x = y then p.w x else 0
   nn _ := sum_nonneg fun x _ => by
@@ -320,22 +330,34 @@ noncomputable section
 
 variable {V R X : Type} [Fintype V] [Fintype R] [Fintype X] {i s : ℕ}
 
+/-- The record data used by `ManyStep`, carrying `outer`, `inner`, `word`, `rep`, `weight`. -/
 structure Record (V R X : Type) [Fintype R] [Fintype X] (i : ℕ) where
+  /-- The outer component of `Record`, of type `Mean R`. -/
   outer : Mean R
+  /-- The inner component of `Record`, of type `R → Mean X`. -/
   inner : R → Mean X
+  /-- The word component of `Record`, of type `R → X → Perm V`. -/
   word : R → X → Perm V
+  /-- The representative component of `Record`, of type `R → Perm V`. -/
   rep : R → Perm V
+  /-- The weight component of `Record`, of type `R → X → Tuple V i → ℝ`. -/
   weight : R → X → Tuple V i → ℝ
+  /-- The pool component of `Record`, of type `R → Tuple V i → Prop`. -/
   pool : R → Tuple V i → Prop
+  /-- The scale component of `Record`, of type `R → ℝ`. -/
   scale : R → ℝ
   pos : ∀ r, 0 < scale r
   same : ∀ r x P, weight r x P ≠ 0 → pool r P ∧ onTuple i (word r x) P = onTuple i (rep r) P
 
+/-- The row functions of type `(Fin s → V) → ℝ`. -/
 abbrev Row (V : Type) (s : ℕ) := (Fin s → V) → ℝ
+/-- The rows functions of type `Tuple V i → Row V s`. -/
 abbrev Rows (V : Type) (i s : ℕ) := Tuple V i → Row V s
 
+/-- The sum over `z` of `v z ^ 2`. -/
 def energy (v : Row V s) : ℝ := ∑ z, v z ^ 2
 
+/-- The sum over `z` of `v z * u (postperm (Fin s) d z)`. -/
 def corr (v u : Row V s) (d : Perm V) : ℝ :=
   ∑ z, v z * u (postperm (Fin s) d z)
 
@@ -360,15 +382,18 @@ namespace Record
 variable (A : Record V R X i)
 
 open scoped Classical in
+/-- The bill given by `if A.pool r S then (A.scale r)⁻¹ else 0`. -/
 def bill (r : R) (S : Tuple V i) : ℝ :=
   if A.pool r S then (A.scale r)⁻¹ else 0
 
 open scoped Classical in
+/-- The numerical row used in the record estimate. -/
 def row (r : R) (g : Perm V) (P : Tuple V i) (v : Row V s) : Row V s :=
   fun z => (A.inner r).E fun x => A.weight r x (onTuple i g P) *
     v (postperm (Fin s) (A.word r x * g)⁻¹ z)
 
 open scoped Classical in
+/-- The numerical term used in the record estimate. -/
 def term (r : R) (g γ : Perm V) (P : Tuple V i) (v : Row V s) (u : Rows V i s) : ℝ :=
   (A.inner r).E fun x => A.weight r x (onTuple i g P) *
     corr v (u (onTuple i (γ * (A.word r x * g)) P)) (γ * (A.word r x * g))
@@ -434,11 +459,16 @@ def Represents (d : Prob V) (l : Tuple V i → ℝ) : Prop :=
       l S * (Mean.law d).E f
 
 open scoped Classical in
+/--
+The right cost given by `(Mean.law σ).E fun g => A.outer.E fun r => A.scale r * energy (A.row
+r g P v)`.
+-/
 def rightCost (P : Tuple V i) (v : Row V s) (σ : Prob V) : ℝ :=
   (Mean.law σ).E fun g => A.outer.E fun r =>
     A.scale r * energy (A.row r g P v)
 
 open scoped Classical in
+/-- The numerical left cost used in the record estimate. -/
 def leftCost (Q : Tuple V i) (σ : Prob V) : ℝ :=
   (Mean.law σ).E fun γ => A.outer.E fun r =>
     A.bill r (onTuple i (A.rep r)⁻¹ (onTuple i γ⁻¹ Q))
@@ -459,8 +489,10 @@ noncomputable section
 
 variable {V : Type} [Fintype V] [DecidableEq V] {i s : ℕ}
 
+/-- The triple given by `(σ.thenP d).thenP σ`. -/
 def triple (σ d : Prob V) := (σ.thenP d).thenP σ
 
+/-- The numerical tilted used in the many step estimate. -/
 def tilted (σ d : Prob V) (v u : Rows V i s) (l : Tuple V i → ℝ) : ℝ :=
   (Mean.law σ).E fun g => (Mean.law σ).E fun γ => (Mean.law d).E fun a =>
     ∑ P, l (onTuple i g P) *
@@ -475,6 +507,7 @@ lemma initial_tilt (σ d : Prob V) (v u : Rows V i s) :
   funext g
   exact Mean.swap (Mean.law d) (Mean.law σ) _
 
+/-- The sum over `P` of `(l (onTuple i g P)-1) ^ 2 * energy (v P)`. -/
 def residual (l : Tuple V i → ℝ) (v : Rows V i s) (g : Perm V) :=
   ∑ P, (l (onTuple i g P)-1) ^ 2 * energy (v P)
 
@@ -604,6 +637,7 @@ namespace Record
 variable {V X R : Type} [Fintype V] [Fintype X] [Fintype R] [DecidableEq V] {i s : ℕ}
   {l : Tuple V i → ℝ} {σ d : Prob V} {A : Record V R X i}
 
+/-- The weighted data in the record construction. -/
 def weighted (A : Record V R X i) (σ : Prob V) (v u : Rows V i s) :=
   (Mean.law σ).E fun g => (Mean.law σ).E fun γ =>
     A.outer.E fun r => ∑ P, A.term r g γ P (v P) u
@@ -733,6 +767,7 @@ noncomputable section
 
 variable {V X R : Type} [Fintype V] [Fintype X] [Fintype R] [DecidableEq V] {i s : ℕ}
 
+/-- The rho given by `(H.card.descFactorial i : ℝ) / (Fintype.card V).descFactorial i`. -/
 def rho (i : ℕ) (H : Finset V) : ℝ :=
   (H.card.descFactorial i : ℝ) / (Fintype.card V).descFactorial i
 
@@ -758,6 +793,7 @@ lemma rho_pos (H : Finset V) (h : i ≤ H.card) : 0 < rho i H :=
   div_pos (Nat.cast_pos.mpr (Nat.descFactorial_pos.mpr h))
     (Nat.cast_pos.mpr (Nat.descFactorial_pos.mpr (h.trans (card_le_univ H))))
 
+/-- The gate given by `if ∀ j, P j ∈ H then 1 else 0`. -/
 def gate (H : Finset V) (P : Tuple V i) : ℝ := if ∀ j, P j ∈ H then 1 else 0
 
 omit [Fintype V] in
@@ -766,26 +802,36 @@ lemma gate_inter (B C : Finset V) (P : Tuple V i) :
   simp only [gate, mem_inter, forall_and]
   split_ifs <;> simp_all
 
+/-- The tile given by `gate H P / rho i H`. -/
 def tile (H : Finset V) (P : Tuple V i) := gate H P / rho i H
 
+/-- The packet data used by `ManyStep`, carrying `outer`, `inner`, `word`, `rep`, `U`. -/
 structure Packet (V R X : Type) [Fintype R] [Fintype X] (i : ℕ) where
+  /-- The outer component of `Packet`, of type `Mean R`. -/
   outer : Mean R
+  /-- The inner component of `Packet`, of type `R → Mean X`. -/
   inner : R → Mean X
+  /-- The word component of `Packet`, of type `R → X → Perm V`. -/
   word : R → X → Perm V
+  /-- The representative component of `Packet`, of type `R → Perm V`. -/
   rep : R → Perm V
+  /-- The `U` component of `Packet`, of type `R → Finset V`. -/
   U : R → Finset V
+  /-- The `F` component of `Packet`, of type `R → X → Finset V`. -/
   F : R → X → Finset V
   rich : ∀ r x, i ≤ (F r x).card
   full : ∀ r, i ≤ (U r).card
   sub : ∀ r x, F r x ⊆ U r
   action : ∀ r x y, y ∈ F r x → word r x y = rep r y
 
+/-- The test given by `(Mean.law σ).E fun g => gate H (onTuple i g P) * corr v v (g⁻¹ * w * g)`. -/
 def test (σ : Prob V) (H : Finset V) (w : Perm V) (P : Tuple V i) (v : Row V s) :=
   (Mean.law σ).E fun g => gate H (onTuple i g P) * corr v v (g⁻¹ * w * g)
 
 namespace Packet
 variable (A : Packet V R X i)
 
+/-- The data data in the packet construction. -/
 def data : Record V R X i where
   outer := A.outer
   inner := A.inner
@@ -801,6 +847,7 @@ def data : Record V R X i where
       exact hh (by simp [tile, gate, h])
     exact ⟨fun j => A.sub r x (h j), Function.Embedding.ext fun j => A.action r x _ (h j)⟩
 
+/-- The overlap given by `A.F r x ∩ A.F r y`. -/
 def overlap (r : R) (x y : X) : Finset V := A.F r x ∩ A.F r y
 
 def quot (r : R) (x y : X) := (A.word r y)⁻¹ * A.word r x
@@ -812,6 +859,7 @@ lemma fixes (r : R) (x y : X) (z : V) (hz : z ∈ A.overlap r x y) :
   change (A.word r y).symm (A.word r x z) = z
   rw [A.action _ _ _ hx,← A.action _ _ _ hy, Equiv.symm_apply_apply]
 
+/-- The factor given by `rho i (A.U r) / (rho i (A.F r x) * rho i (A.F r y))`. -/
 def factor (r : R) (x y : X) :=
   rho i (A.U r) / (rho i (A.F r x) * rho i (A.F r y))
 
@@ -887,6 +935,7 @@ noncomputable section
 
 variable {V X R : Type} [Fintype V] [Fintype X] [Fintype R] [DecidableEq V] {i s : ℕ}
 
+/-- The cell data in the many step construction. -/
 def cell (σ : Prob V) (H : Finset V) (w : Perm V) (P : Tuple V i)
     (z u : Fin s → V) : ℝ :=
   (Mean.law σ).E fun g =>
@@ -894,6 +943,10 @@ def cell (σ : Prob V) (H : Finset V) (w : Perm V) (P : Tuple V i)
       then gate H (onTuple i g P) else 0
 
 open scoped Classical in
+/--
+The valid cell given by `if valid (prefixRow P) z ∧ valid (prefixRow P) u then cell σ H w P z
+u else 0`.
+-/
 def validCell (σ : Prob V) (H : Finset V) (w : Perm V) (P : Tuple V i)
     (z u : Fin s → V) : ℝ :=
   if valid (prefixRow P) z ∧ valid (prefixRow P) u then cell σ H w P z u else 0
@@ -922,10 +975,12 @@ lemma test_by_cells (σ : Prob V) (H : Finset V) (w : Perm V) (P : Tuple V i)
   simp only [he, mul_ite, mul_zero, sum_ite_eq, mem_univ,↓reduceIte]
   exact mul_comm _ _
 
+/-- The cell error given by `validCell σ H w P z u - validCell (Prob.unif V) H w P z u`. -/
 def cellError (σ : Prob V) (H : Finset V) (w : Perm V) (P : Tuple V i)
     (z u : Fin s → V) : ℝ :=
   validCell σ H w P z u - validCell (Prob.unif V) H w P z u
 
+/-- The uniform condition on smooth used in the many step argument. -/
 def Smooth (σ : Prob V) (i s : ℕ) (ε : ℝ) : Prop :=
   ∀ H : Finset V, ∀ w : Perm V, ∀ z u : Fin s → V,
     (∑ P : Tuple V i, cellError σ H w P z u ^ 2) ≤ Fintype.card (Tuple V i) * ε ^ 2
@@ -944,9 +999,14 @@ lemma entry_square (v : Row V s) (B : (Fin s → V) → (Fin s → V) → ℝ) :
 namespace Packet
 variable (A : Packet V R X i) (σ : Prob V)
 
+/--
+The err cell given by `A.both fun r x y => A.factor r x y * cellError σ (A.overlap r x y)
+(A.quot r x y) P z u`.
+-/
 def errCell (P : Tuple V i) (z u : Fin s → V) :=
   A.both fun r x y => A.factor r x y * cellError σ (A.overlap r x y) (A.quot r x y) P z u
 
+/-- The sum over `z : Fin s → V` of `∑ u : Fin s → V, A.errCell σ P z u ^ 2`. -/
 def cost (s : ℕ) (P : Tuple V i) :=
   ∑ z : Fin s → V, ∑ u : Fin s → V, A.errCell σ P z u ^ 2
 
@@ -1041,6 +1101,7 @@ def BlocksAt (q : Prob V) (k J s : ℕ) (t : ℝ) : Prop :=
   ∀ j, k < j → j ≤ J → ∀ δ : ℝ, 0 ≤ δ →
     PrefixBound (j-s) q δ → RowBound (j-s) s q (2 * δ + 7 * t)
 
+/-- The numerical many gain used in the poly diam estimate. -/
 def ManyGain (S : Finset (Perm V)) (W k : ℕ) : Prop :=
   let n := Fintype.card V
   let L := log n
@@ -1052,6 +1113,7 @@ def ManyGain (S : Finset (Perm V)) (W k : ℕ) : Prop :=
         BlocksAt (triple σ d) k ⌊r * k⌋₊ (k / 100)
           ((n : ℝ) ^ (-(1 / 10 ^ 8 : ℝ) * (r ^ 12)⁻¹ * k))
 
+/-- The uniform condition on many slow used in the poly diam argument. -/
 def ManySlow (n₀ : ℕ) : Prop :=
   ∀ {X : Type} [Fintype X] [DecidableEq X] (S : Finset (Perm X)) (U W k : ℕ),
     n₀ ≤ Fintype.card X → Start S U → U ≤ W → Many S W →
@@ -1121,6 +1183,7 @@ variable {n R W U k : ℕ} {p : Prob V} {δ : ℝ}
 
 variable {r : ℝ}
 
+/-- The repeats given by `⌈10 ^ 12 * r ^ 13⌉₊`. -/
 def repeats (r : ℝ) := ⌈10 ^ 12 * r ^ 13⌉₊
 
 lemma range_size (hL : 100000000 ≤ log n) (hr : (10 : ℝ) ^ 20 ≤ r)
@@ -1202,6 +1265,7 @@ variable {n R W U k : ℕ} {p : Prob V} {δ : ℝ}
 
 variable {r : ℝ}
 
+/-- The block error given by `(n : ℝ) ^ (-(1 / 10 ^ 9 : ℝ) * (r ^ 12)⁻¹ * k)`. -/
 def blockError (n k : ℕ) (r : ℝ) : ℝ :=
   (n : ℝ) ^ (-(1 / 10 ^ 9 : ℝ) * (r ^ 12)⁻¹ * k)
 
@@ -1400,14 +1464,17 @@ noncomputable section
 variable {V X R : Type} [Fintype V] [Fintype X] [Fintype R] [DecidableEq V] {i s : ℕ}
   {σ d : Prob V} {t δ ε : ℝ}
 
+/-- The uniform condition on flat used in the many step argument. -/
 def Flat (σ : Prob V) (i : ℕ) (ε : ℝ) : Prop :=
   ∀ H : Finset V,
     (∑ P : Tuple V i, ((Mean.law σ).E (fun g => gate H (onTuple i g⁻¹ P)) - rho i H) ^ 2) ≤
       Fintype.card (Tuple V i) * ε ^ 2
 
+/-- The retest given by `(Mean.law σ).E (fun g => tile H (onTuple i g⁻¹ P))`. -/
 def retest (σ : Prob V) (H : Finset V) (P : Tuple V i) :=
   (Mean.law σ).E (fun g => tile H (onTuple i g⁻¹ P))
 
+/-- The near given by `(∑ P, (l P-1) ^ 2) ≤ Fintype.card (Tuple V i) * (t ^ 6 / 8)`. -/
 def Near (i : ℕ) (l : Tuple V i → ℝ) (t : ℝ) :=
   (∑ P, (l P-1) ^ 2) ≤ Fintype.card (Tuple V i) * (t ^ 6 / 8)
 
@@ -1552,26 +1619,34 @@ namespace PolyDiam.ManyStep
 open Equiv Finset Real LowDegree PrefixMixing Law MatrixTransfer
 noncomputable section
 
+/-- The fibre data used by `ManyStep`, carrying `prior`, `words`, `read`. -/
 structure Fibre (X Z : Type) [Fintype X] [Fintype Z] where
+  /-- The prior component of `Fibre`, of type `Mean X`. -/
   prior : Mean X
+  /-- The words component of `Fibre`, of type `Mean Z`. -/
   words : Mean Z
+  /-- The read component of `Fibre`, of type `X → Perm Z`. -/
   read : X → Perm Z
 
 namespace Fibre
 
 variable {X Z : Type} [Fintype X] [Fintype Z] (B : Fibre X Z)
 
+/-- The mass given by `B.words.w (B.read x z)`. -/
 def mass (z : Z) (x : X) := B.words.w (B.read x z)
+/-- The marginal given by `B.prior.E (B.mass z)`. -/
 def marginal (z : Z) := B.prior.E (B.mass z)
 
 lemma mass_total (x : X) : ∑ z, B.mass z x = 1 :=
   (Equiv.sum_comp (B.read x) _).trans B.words.total
 
+/-- The record data in the fibre construction. -/
 def record : Mean Z where
   w := B.marginal
   nn z := B.prior.nonneg (fun _ => B.words.nn _)
   total := by simp only [marginal,← Mean.through, B.mass_total, Mean.const]
 
+/-- The numerical cond used in the fibre estimate. -/
 def cond (z : Z) : Mean X where
   w x := if B.marginal z = 0 then B.prior.w x else B.prior.w x * B.mass z x / B.marginal z
   nn x := by
@@ -1606,6 +1681,7 @@ lemma restore (f : X → Z → ℝ) :
     simp only [mass, mul_assoc,← mul_sum]
     exact congrArg (B.prior.w x * ·) (Equiv.sum_comp (B.read x) (fun z => B.words.w z * f x z))
 
+/-- The chance given by `(B.cond z).E (fun x => (B.cond z).E (fun y => f x y))`. -/
 def chance (f : X → X → ℝ) (z : Z) :=
   (B.cond z).E (fun x => (B.cond z).E (fun y => f x y))
 
@@ -1669,10 +1745,15 @@ namespace PolyDiam.ManyStep
 open Equiv Finset Real LowDegree PrefixMixing Law MatrixTransfer
 noncomputable section
 
+/-- The family data used by `ManyStep`, carrying `p`, `c`, `U`, `F`, `sub`. -/
 structure Family (V X : Type) [Fintype X] where
+  /-- The `p` component of `Family`, of type `Mean X`. -/
   p : Mean X
+  /-- The `c` component of `Family`, of type `X → Perm V`. -/
   c : X → Perm V
+  /-- The `U` component of `Family`, of type `Finset V`. -/
   U : Finset V
+  /-- The `F` component of `Family`, of type `X → Finset V`. -/
   F : X → Finset V
   sub : ∀ x, F x ⊆ U
   fixes : ∀ x z, z ∈ F x → c x z = z
@@ -1682,11 +1763,13 @@ variable {V X : Type} [Fintype V] [Fintype X] [DecidableEq V]
   (A : Family V X) (σ d : Prob V) {i : ℕ}
   (hi : ∀ x, i ≤ (A.F x).card) (hu : i ≤ A.U.card)
 
+/-- The fibre given by `A.p words := Mean.law d read x := Equiv.mulRight (A.c x * h⁻¹)`. -/
 def fibre (h : Perm V) : Fibre X (Perm V) where
   prior := A.p
   words := Mean.law d
   read x := Equiv.mulRight (A.c x * h⁻¹)
 
+/-- The numerical packet used in the family estimate. -/
 def packet : Packet V (Perm V × Perm V) X i where
   outer := (Mean.law σ).pair fun h => (A.fibre d h).record
   inner r := (A.fibre d r.1).cond r.2
@@ -1713,6 +1796,7 @@ lemma gate_image (H : Finset V) (h : Perm V) (P : Tuple V i) :
 lemma rho_image (H : Finset V) (h : Perm V) : rho i (H.image h) = rho i H := by
   simp only [rho, card_image_of_injective _ h.injective]
 
+/-- The expectation given by `A.p.E fun x => retest σ (A.F x) S`. -/
 def expectation (S : Tuple V i) := A.p.E fun x => retest σ (A.F x) S
 
 theorem represents : (A.packet σ d hi hu).data.Represents d (A.expectation σ) := by
@@ -1756,6 +1840,7 @@ noncomputable section
 variable {V X : Type} [Fintype V] [Fintype X] [DecidableEq V]
   {i s : ℕ}
 
+/-- The uniform condition on sharp used in the many step argument. -/
 def Sharp (V : Type) [Fintype V] [DecidableEq V] (i s : ℕ) (q u : ℝ) :=
   ∀ (H : Finset V) (w : Perm V), (∀ z ∈ H, w z = z) →
     ∀ (P : Tuple V i) (v : Row V s), harmonic prefixRow P v →
@@ -1776,11 +1861,14 @@ variable (A : Family V X) (σ d : Prob V)
   (hi : ∀ x, i ≤ (A.F x).card) (hu : i ≤ A.U.card)
   {u q C G D t m : ℝ}
 
+/-- The coeff given by `rho i A.U / (rho i (A.F x) * rho i (A.F y)) * rho i (A.F x ∩ A.F y)`. -/
 def coeff (i : ℕ) (x y : X) :=
   rho i A.U / (rho i (A.F x) * rho i (A.F y)) * rho i (A.F x ∩ A.F y)
 
+/-- The agreement given by `fixed ((A.c y)⁻¹ * A.c x)`. -/
 def agreement (x y : X) : ℝ := fixed ((A.c y)⁻¹ * A.c x)
 
+/-- The fail given by `if A.agreement x y ≤ q ∧ A.coeff i x y ≤ G then (0 : ℝ) else 1`. -/
 def fail (i : ℕ) (q G : ℝ) (x y : X) :=
   if A.agreement x y ≤ q ∧ A.coeff i x y ≤ G then (0 : ℝ) else 1
 
@@ -1936,6 +2024,7 @@ lemma swap_bound {a b : ℝ} (h : |a - b| ≤ 1) (r : ℕ) (he : Even r) :
 variable {V : Type} [Fintype V] [DecidableEq V]
   (Z : Perm V → ℝ)
 
+/-- The delta given by `Z g - Z (g * Equiv.swap x y)`. -/
 def delta (x y : V) (g : Perm V) := Z g - Z (g * Equiv.swap x y)
 
 local notation "π₀" => Mean.law (Prob.unif V)
@@ -2002,10 +2091,15 @@ namespace Collision
 open Exchange
 variable {V : Type} [Fintype V] [DecidableEq V] (A H : Finset V)
 
+/-- The hit given by `if x ∈ A then 1 else 0`. -/
 def hit (A : Finset V) (x : V) : ℝ := if x ∈ A then 1 else 0
+/-- The sector given by `H.image (g⁻¹ : Perm V)`. -/
 def sector (g : Perm V) : Finset V := H.image (g⁻¹ : Perm V)
+/-- The count given by `(A ∩ sector H g).card`. -/
 def count (g : Perm V) : ℝ := (A ∩ sector H g).card
+/-- The center given by `((A.card : ℝ) * H.card) / Fintype.card V`. -/
 def center := ((A.card : ℝ) * H.card) / Fintype.card V
+/-- The z given by `count A H g - center A H`. -/
 def Z (g : Perm V) := count A H g - center A H
 
 omit [Fintype V] in
@@ -2082,7 +2176,9 @@ open Four.Dist
 variable {V : Type} [Fintype V] [DecidableEq V] (A H : Finset V)
   {σ : Prob V} {ε : ℝ} {k : ℕ}
 
+/-- The u given by `center A H / Fintype.card V`. -/
 def u := center A H / Fintype.card V
+/-- The z given by `Z A H g / Fintype.card V`. -/
 def z (g : Perm V) := Z A H g / Fintype.card V
 
 omit [DecidableEq V] in
@@ -2156,6 +2252,7 @@ namespace PolyDiam.ManyStep
 open Equiv Finset Real LowDegree PrefixMixing Law MatrixTransfer
 noncomputable section
 
+/-- The falling given by `(m.descFactorial i : ℝ) / (n : ℝ) ^ i`. -/
 def falling (n m i : ℕ) : ℝ := (m.descFactorial i : ℝ) / (n : ℝ) ^ i
 
 namespace falling
@@ -2232,9 +2329,11 @@ variable {V : Type} [Fintype V] [DecidableEq V] (σ : Prob V)
 local notation "n₀" => Fintype.card V
 local notation "π₀" => Mean.law (Prob.unif V)
 
+/-- The monomial given by `F g * z A H g ^ r * falling n₀ (A ∩ sector H g).card i`. -/
 def monomial (i r : ℕ) (g : Perm V) :=
   F g * z A H g ^ r * falling n₀ (A ∩ sector H g).card i
 
+/-- The loss given by `(Mean.law σ).E (monomial A H F i r) - (π₀).E (monomial A H F i r)`. -/
 def loss (i r : ℕ) := (Mean.law σ).E (monomial A H F i r) - (π₀).E (monomial A H F i r)
 
 lemma recurrence (i r : ℕ) :
@@ -2333,6 +2432,7 @@ noncomputable section
 open Collision
 variable {V : Type} [Fintype V] [DecidableEq V] {i : ℕ}
 
+/-- The filtered set `univ.filter (fun P : Tuple V i => ∀ j, P j ∈ H)` used by `ManyStep`. -/
 def inside (H : Finset V) (i : ℕ) := univ.filter (fun P : Tuple V i => ∀ j, P j ∈ H)
 
 theorem card_inside (H : Finset V) (i : ℕ) : (inside H i).card = H.card.descFactorial i := by
@@ -2418,9 +2518,11 @@ open Four.Dist
 variable {V : Type} [Fintype V] [DecidableEq V] (σ : Prob V)
   (H : Finset V) (F : Perm V → ℝ) {ε δ : ℝ} {i k t : ℕ}
 
+/-- The column given by `(Mean.law σ).E (fun g => F g * gate H (onTuple i g P))`. -/
 def column (P : Tuple V i) :=
   (Mean.law σ).E (fun g => F g * gate H (onTuple i g P))
 
+/-- The difference given by `column σ H F P - column (Prob.unif V) H F P`. -/
 def difference (P : Tuple V i) := column σ H F P - column (Prob.unif V) H F P
 
 lemma column_sum (Y : Tuple V i → ℝ) :
@@ -2498,6 +2600,10 @@ theorem flat (hp : Five.Close σ k ε) (hn : k ≤ Fintype.card V)
     (S := ∅) (fun _ _ _ => rfl) (by simp) (by simpa using ht) hi hi' hδ
   simpa only [difference, column, one_mul, reverse_E, unif_gate] using h
 
+/--
+The match turn given by `if postperm (Fin s) w (postperm (Fin s) g z) = postperm (Fin s) g u
+then 1 else 0`.
+-/
 def matchTurn (w : Perm V) (z u : Fin s → V) (g : Perm V) : ℝ :=
   if postperm (Fin s) w (postperm (Fin s) g z) = postperm (Fin s) g u then 1 else 0
 

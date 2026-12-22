@@ -28,6 +28,7 @@ noncomputable section
 variable {K V L : Type} [Fintype V] [DecidableEq V]
   [Fintype K] [DecidableEq K] [Fintype L] [DecidableEq L]
 
+/-- The filtered set `univ.filter (fun y => ∀ j, j ∉ A → y j = z j)` used by `Arrow`. -/
 def box (A : Finset K) (z : K → V) : Finset (K → V) :=
   univ.filter (fun y => ∀ j, j ∉ A → y j = z j)
 
@@ -70,9 +71,11 @@ lemma box_update (A : Finset K) (z : K → V) (j : K) (hj : j ∈ A) (f : (K →
   · intro y _
     simp only [q, update_idem, update_eq_self]
 
+/-- The uniform condition `∀ y z, (∀ i ∈ A, y i = z i) → f y = f z`. -/
 def reads (A : Finset K) (f : (K → V) → ℝ) : Prop :=
   ∀ y z, (∀ i ∈ A, y i = z i) → f y = f z
 
+/-- The reduce at given by `if j ∈ A then √(∑ a, f (update y j a) ^ 2) else f y`. -/
 def reduceAt (j : K) (A : Finset K) (f : (K → V) → ℝ) (y : K → V) : ℝ :=
   if j ∈ A then √(∑ a, f (update y j a) ^ 2) else f y
 
@@ -225,6 +228,7 @@ lemma row_norm (p : I → K) (u : (I → V) → ℝ) (z : K → V)
     exact congrFun he i
   exact (box_mem.mp hy k h).trans (box_mem.mp hy' k h).symm
 
+/-- The product over `i` of `u (fun j => z (i, j))`. -/
 def tensor (u : (I → V) → ℝ) (z : L × I → V) := ∏ i, u (fun j => z (i, j))
 
 omit [DecidableEq L] in
@@ -270,6 +274,7 @@ noncomputable section
 variable {K V W : Type}
 
 open scoped Classical in
+/-- The uniform condition `∀ a b, x a = x b ↔ y a = y b`. -/
 def Same (x : K → V) (y : K → W) := ∀ a b, x a = x b ↔ y a = y b
 
 open scoped Classical in
@@ -282,9 +287,11 @@ lemma Same.trans {T : Type} {x : K → V} {y : K → W} {z : K → T}
   fun a b => (h a b).trans (h' a b)
 
 open scoped Classical in
+/-- The uniform condition `∀ a, a ≠ j → e j ≠ e a`. -/
 def Apart (e : K → K) (j : K) := ∀ a, a ≠ j → e j ≠ e a
 
 open scoped Classical in
+/-- The uniform condition `∀ a b, a ≠ j → b ≠ j → (z a = z b ↔ e a = e b)`. -/
 def Free (z : K → V) (e : K → K) (j : K) :=
   ∀ a b, a ≠ j → b ≠ j → (z a = z b ↔ e a = e b)
 
@@ -339,6 +346,7 @@ lemma Free.merged (h : Free z e j) {i : K} (hi : i ≠ j) (hz : z j = z i) :
 variable [Fintype K]
 
 open scoped Classical in
+/-- The remaining given by `(univ.erase j).image e`. -/
 def remaining (e : K → K) (j : K) : Finset K := (univ.erase j).image e
 
 open scoped Classical in
@@ -408,6 +416,7 @@ lemma split_private (he : Apart e j) (z : K → V) (b : ℝ) :
 variable [Fintype V] [DecidableEq V]
 
 open scoped Classical in
+/-- The sum over `z` of `if Same z e then f z else 0`. -/
 def piece (e : K → K) (f : (K → V) → ℝ) := ∑ z, if Same z e then f z else 0
 
 omit [DecidableEq V] in
@@ -594,6 +603,7 @@ noncomputable section
 variable {K V L I : Type} [Nonempty K]
 
 open scoped Classical in
+/-- The key given by `Classical.epsilon fun j => z j = z i`. -/
 def key (z : K → V) (i : K) := Classical.epsilon fun j => z j = z i
 
 open scoped Classical in
@@ -633,6 +643,7 @@ theorem Same.perm [Finite V] {z t : K → V} (h : Same z t) :
 variable [Fintype K] [DecidableEq K]
 
 open scoped Classical in
+/-- The sum over `z` of `if key z = e then g z else 0`. -/
 def orbitSum (e : K → K) (g : (K → V) → ℝ) :=
   ∑ z, if key z = e then g z else 0
 
@@ -715,15 +726,18 @@ noncomputable section
 variable {V I : Type}
 
 open scoped Classical in
+/-- The partial data used by `Arrow`, carrying `next`, `prev`. -/
 structure Partial (w : V → V → Prop) : Prop where
   next : ∀ {x y z}, w x y → w x z → y = z
   prev : ∀ {x y z}, w x z → w y z → x = y
 
 open scoped Classical in
+/-- The uniform condition `∀ i, w (p (x i)) (p (y i))`. -/
 def Meets (w : V → V → Prop) (x y : I → V) (p : Perm V) :=
   ∀ i, w (p (x i)) (p (y i))
 
 open scoped Classical in
+/-- The event given by `if P then 1 else 0`. -/
 def event (P : Prop) : ℝ := if P then 1 else 0
 
 open scoped Classical in
@@ -749,6 +763,7 @@ lemma event_count {T : Type} (S : Finset T) (P : T → Prop) [DecidablePred P] :
     _ = _ := by rw [← sum_filter, sum_const, nsmul_eq_mul, mul_one]
 
 open scoped Classical in
+/-- The uniform condition `∀ a ∈ D, ∀ b ∈ D, a ≠ b → x a ≠ y b`. -/
 def Separated (x y : I → V) (D : Finset I) :=
   ∀ a ∈ D, ∀ b ∈ D, a ≠ b → x a ≠ y b
 
@@ -814,10 +829,13 @@ theorem extract_edges (hx : Injective x) (hy : Injective y) (D : Finset I) :
 variable [Fintype V]
 
 open scoped Classical in
+/-- The filtered set `univ.filter fun v => w v v` used by `Arrow`. -/
 def fixedSet (w : V → V → Prop) := univ.filter fun v => w v v
 open scoped Classical in
+/-- The remote given by `(D.image x ∪ D.image y)ᶜ`. -/
 def remote (x y : I → V) (D : Finset I) := (D.image x ∪ D.image y)ᶜ
 open scoped Classical in
+/-- The uniform condition `∀ i ∈ D, w (p (x i)) (p (y i))`. -/
 def Holds (w : V → V → Prop) (x y : I → V) (D : Finset I) (p : Perm V) :=
   ∀ i ∈ D, w (p (x i)) (p (y i))
 
@@ -859,6 +877,7 @@ noncomputable section
 variable {V I : Type} [Fintype V] [DecidableEq V]
 
 open scoped Classical in
+/-- The average given by `(Prob.unif V).E f`. -/
 def avg (f : Perm V → ℝ) := (Prob.unif V).E f
 
 open scoped Classical in
@@ -950,6 +969,7 @@ lemma switch_price (hw : Partial w) (hy : Injective y) (hs : Separated x y D)
   exact fun t ht => event_no (fun h' => h (holds_erase hy hs hi ht h'))
 
 open scoped Classical in
+/-- The incidence given by `avg fun p => event (Holds w x y D p)`. -/
 def incidence (w : V → V → Prop) (x y : I → V) (D : Finset I) :=
   avg fun p => event (Holds w x y D p)
 
@@ -1019,10 +1039,15 @@ lemma incidence_bound (hw : Partial w) (hy : Injective y) (hs : Separated x y D)
     exact h
 
 open scoped Classical in
+/--
+The filtered set `Fintype.card I ≤ 2 * (univ.filter (fun i => x i = y i)).card` used by
+`Arrow`.
+-/
 def Large (x y : I → V) :=
   Fintype.card I ≤ 2 * (univ.filter (fun i => x i = y i)).card
 
 open scoped Classical in
+/-- The existence condition `∃ D : Finset I, Fintype.card I ≤ 2 * D.card ∧ Holds w x x D p`. -/
 def ManyLoops (w : V → V → Prop) (x : I → V) (p : Perm V) :=
   ∃ D : Finset I, Fintype.card I ≤ 2 * D.card ∧ Holds w x x D p
 
@@ -1168,14 +1193,20 @@ theorem transport (hm : Partial m) (P : T → Prop) (hp : ∀ x y, m x y → P x
 variable [Fintype V] [DecidableEq V] [Fintype I] [DecidableEq I]
 
 open scoped Classical in
+/-- The sum over `x` of `∑ y, u x * u y * event (Meets w x y p)`. -/
 def coeff (w : V → V → Prop) (u : (I → V) → ℝ) (p : Perm V) :=
   ∑ x, ∑ y, u x * u y * event (Meets w x y p)
 
 open scoped Classical in
+/-- The sum over `x` of `∑ y, u x * u y * event (Meets w x y p ∧ Large x y)`. -/
 def heavy (w : V → V → Prop) (u : (I → V) → ℝ) (p : Perm V) :=
   ∑ x, ∑ y, u x * u y * event (Meets w x y p ∧ Large x y)
 
 open scoped Classical in
+/--
+The sum over `x` of `∑ y, u x * u y * event (Meets w x y p ∧ ¬ Large x y ∧ Injective x ∧
+Injective y)`.
+-/
 def light (w : V → V → Prop) (u : (I → V) → ℝ) (p : Perm V) :=
   ∑ x, ∑ y, u x * u y * event (Meets w x y p ∧ ¬ Large x y ∧ Injective x ∧ Injective y)
 
@@ -1248,12 +1279,15 @@ noncomputable section
 variable {V I : Type}
 
 open scoped Classical in
+/-- The quad functions of type `(Bool × Bool) × I → V`. -/
 abbrev Quad (I V : Type) := (Bool × Bool) × I → V
 
 open scoped Classical in
+/-- The line given by `z ((a, b), i)`. -/
 def line (z : Quad I V) (a b : Bool) (i : I) := z ((a, b), i)
 
 open scoped Classical in
+/-- The pack data in the arrow construction. -/
 def pack : (((I → V) × (I → V)) × ((I → V) × (I → V))) ≃ Quad I V where
   toFun x o := cond o.1.1 (cond o.1.2 (x.1.1 o.2) (x.1.2 o.2))
     (cond o.1.2 (x.2.1 o.2) (x.2.2 o.2))
@@ -1267,10 +1301,12 @@ variable [Fintype V] [DecidableEq V] [Fintype I] [DecidableEq I]
     {w : V → V → Prop} {u : (I → V) → ℝ}
 
 open scoped Classical in
+/-- The test given by `event (Meets w x y p ∧ ¬ Large x y ∧ Injective x ∧ Injective y)`. -/
 def test (w : V → V → Prop) (p : Perm V) (x y : I → V) :=
   event (Meets w x y p ∧ ¬ Large x y ∧ Injective x ∧ Injective y)
 
 open scoped Classical in
+/-- The numerical twice used in the arrow estimate. -/
 def twice (w : V → V → Prop) (z : Quad I V) (p : Perm V) :=
   test w p (line z true true) (line z true false) *
     event (Meets w (line z false true) (line z false false) p)
@@ -1607,6 +1643,7 @@ variable {V : Type} [Fintype V] [DecidableEq V] {i s : ℕ}
   {P : Tuple V i} {u : Row V s} {τ : ℝ}
 
 open scoped Classical in
+/-- The arrows given by `w (g x.val) = g y.val`. -/
 def arrows (P : Tuple V i) (g w : Perm V) (x y : ↥(Complement.outside P)) :=
   w (g x.val) = g y.val
 
@@ -1718,6 +1755,7 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
   {i s b k U W : ℕ} {p : Prob V} {E : Finset V}
 
+/-- The uniform condition on test bound used in the deferred argument. -/
 def TestBound (p : Prob V) (E : Finset V) (b m : ℕ) (δ : ℝ) : Prop :=
   ∀ (R : Tuple V b) (B : Finset V), B.card ≤ m → (∀ j, R j ∉ B) →
     ∀ F : Perm V → Perm V → ℝ, (∀ h g, |F h g| ≤ 1) →
@@ -1726,6 +1764,7 @@ def TestBound (p : Prob V) (E : Finset V) (b m : ℕ) (δ : ℝ) : Prop :=
       p.E (fun h => (Prob.unif V).E (fun g => ManyStep.gate (E.image h) (onTuple b g R) * F h g))| ≤
       rho b E * δ
 
+/-- The uniform condition on comparison used in the deferred argument. -/
 def Comparison (n₀ : ℕ) : Prop :=
   ∀ {X : Type} [Fintype X] [DecidableEq X] (σ : Prob X) (k : ℕ) (E : Finset X),
     let n := Fintype.card X
@@ -1813,6 +1852,7 @@ noncomputable section
 variable {X Y Z I : Type} [Fintype X]
 variable [DecidableEq I] [DecidableEq Y]
 
+/-- The filtered set `univ.filter fun y => r y = r x` used by `Deferred`. -/
 def pool (r : X → I) (x : X) := univ.filter fun y => r y = r x
 
 lemma own (r : X → I) (x : X) : x ∈ pool r x := mem_filter.mpr ⟨mem_univ _, rfl⟩
@@ -1823,6 +1863,7 @@ lemma pos_pool (r : X → I) (x : X) : 0 < ((pool r x).card : ℝ) :=
 lemma pool_eq {r : X → I} {x y : X} (h : r y = r x) : pool r y = pool r x := by
   simp only [pool, h]
 
+/-- The numerical draw used in the deferred estimate. -/
 def draw (r : X → I) (x : X) : Mean X where
   w y := if r y = r x then ((pool r x).card : ℝ)⁻¹ else 0
   nn _ := by split <;> positivity
@@ -1859,6 +1900,7 @@ lemma reroll [Nonempty X] (r : X → I) (f : X → ℝ) :
   simp_rw [fun y => draw_symm r y x]
   rw [← sum_mul, (draw r x).total, one_mul]
 
+/-- The refine by given by `(r x, c x)`. -/
 def refineBy (r : X → I) (c : X → Y) (x : X) := (r x, c x)
 
 lemma pool_finer (r : X → I) (c : X → Y) (x y : X) (hy : y ∈ pool r x) :
@@ -1898,9 +1940,11 @@ variable {X Y Z I : Type} [Fintype X]
 variable [DecidableEq I] [DecidableEq Y]
 variable (r : X → I) (c : X → Y)
 
+/-- The ratio given by `(pool r x).card * ((pool (refineBy r c) x).card : ℝ)⁻¹`. -/
 def ratio (x : X) : ℝ :=
   (pool r x).card * ((pool (refineBy r c) x).card : ℝ)⁻¹
 
+/-- The weight given by `if c y = c x then ratio r c x else 0`. -/
 def weight (x y : X) := if c y = c x then ratio r c x else 0
 
 lemma refine_draw (x : X) (f : X → ℝ) :
@@ -1965,6 +2009,7 @@ noncomputable section
 variable {X Y Z I : Type} [Fintype X]
 variable [DecidableEq I] [DecidableEq Y] [Fintype Z] [Nonempty X]
 
+/-- The conditional given by `(draw r x).E fun y => v y z`. -/
 def conditional (r : X → I) (v : X → Z → ℝ) (x : X) (z : Z) :=
   (draw r x).E fun y => v y z
 
@@ -2029,6 +2074,7 @@ variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
 variable {A : Finset (Perm V)} {P : Tuple V i} {R : Tuple V b}
   {B : Finset V} {g h : Perm V}
 
+/-- The split data used by `Deferred`, carrying `size`, `inside`, `apart`, `hide`, `cover`. -/
 structure Split (P : Tuple V i) (R : Tuple V b) (B : Finset V) : Prop where
   size : B.card = i-b
   inside : ∀ x ∈ B, ∃ j, P j = x
@@ -2059,16 +2105,21 @@ lemma split_prefix (P : Tuple V i) (hb : b ≤ i) :
     · right; simpa using hx
     exact Or.inl (mem_sdiff.mpr ⟨mem_image_of_mem _ (mem_univ _), hx⟩)
 
+/-- The sample given by `↥(ball S W) × ↥A`. -/
 abbrev Sample (S : Finset (Perm V)) (W : ℕ) (A : Finset (Perm V)) :=
   ↥(ball S W) × ↥A
 
+/-- The word given by `x.1.val`. -/
 def word (x : Sample S W A) := x.1.val
 
+/-- The code given by `word x * h * x.2.val⁻¹`. -/
 def code (h : Perm V) (x : Sample S W A) := word x * h * x.2.val⁻¹
 
+/-- The recursion key given by `(code h x, fun y => word x (g y))`. -/
 def recKey (B : Finset V) (g h : Perm V) (x : Sample S W A) : Perm V × (↥B → V) :=
   (code h x, fun y => word x (g y))
 
+/-- The output given by `onTuple i (word x * g) P`. -/
 def output (P : Tuple V i) (g : Perm V) (x : Sample S W A) :=
   onTuple i (word x * g) P
 
@@ -2198,19 +2249,29 @@ lemma average_word (f : Perm V → ℝ) :
   have hn : 0 < ((ball S W).card : ℝ) := Nat.cast_pos.mpr (card_pos.mpr ⟨_, one_mem S W⟩)
   field_simp
 
+/-- The quotient given by `(word y)⁻¹ * word x`. -/
 def quotient (x y : Sample S W A) := (word y)⁻¹ * word x
 
+/-- The numerical second used in the deferred estimate. -/
 def second (S : Finset (Perm V)) (W : ℕ) (A : Finset (Perm V)) [Nonempty ↥A]
     (B : Finset V) (v : Row V s) (h g : Perm V) :=
   Mean.uniform.E fun x : Sample S W A =>
     (draw (recKey B g h) x).E fun y =>
       (corr v v (g⁻¹ * quotient x y * g)) ^ 2
 
+/--
+The work row given by `(Mean.law (Five.ballLaw S W)).E fun d => corr v (u (onTuple i (d * g)
+P)) (d * g)`.
+-/
 def workRow (S : Finset (Perm V)) (W : ℕ) (g : Perm V) (P : Tuple V i)
     (v : Row V s) (u : Rows V i s) :=
   (Mean.law (Five.ballLaw S W)).E fun d =>
     corr v (u (onTuple i (d * g) P)) (d * g)
 
+/--
+The output cost given by `(Mean.law (Five.ballLaw S W)).E fun d => energy (u (onTuple i (d *
+g) P))`.
+-/
 def outputCost (S : Finset (Perm V)) (W : ℕ) (g : Perm V)
     (P : Tuple V i) (u : Rows V i s) :=
   (Mean.law (Five.ballLaw S W)).E fun d => energy (u (onTuple i (d * g) P))
@@ -2265,6 +2326,7 @@ variable {A : Finset (Perm V)} {P : Tuple V i} {R : Tuple V b}
   {B : Finset V} {g h : Perm V}
 variable [Nonempty ↥A]
 
+/-- The numerical gated used in the deferred estimate. -/
 def gated (p q : Prob V) (E : Finset V) (R : Tuple V b)
     (F : Perm V → Perm V → ℝ) :=
   (Mean.law p).E fun h => (Mean.law q).E fun g =>
@@ -2410,15 +2472,21 @@ variable {A : Finset (Perm V)} {P : Tuple V i} {R : Tuple V b}
   {B : Finset V} {g h : Perm V}
 variable [Nonempty ↥A]
 
+/-- The pair functions of type `(Fin s → V) × (Fin s → V)`. -/
 abbrev Pair (V : Type) (s : ℕ) := (Fin s → V) × (Fin s → V)
+/-- The four given by `Pair V s × Pair V s`. -/
 abbrev Four (V : Type) (s : ℕ) := Pair V s × Pair V s
 
+/-- The pair term given by `v x.1 * v x.2`. -/
 def pairTerm (v : Row V s) (x : Pair V s) := v x.1 * v x.2
+/-- The factor given by `pairTerm v x.1 * pairTerm v x.2`. -/
 def factor (v : Row V s) (x : Four V s) := pairTerm v x.1 * pairTerm v x.2
 
+/-- The fits given by `if postperm (Fin s) a x.1 = x.2 then 1 else 0`. -/
 def fits (a : Perm V) (x : Pair V s) : ℝ :=
   if postperm (Fin s) a x.1 = x.2 then 1 else 0
 
+/-- The both given by `fits a x.1 * fits a x.2`. -/
 def both (a : Perm V) (x : Four V s) := fits a x.1 * fits a x.2
 
 lemma corr_pairs (v : Row V s) (a : Perm V) :
@@ -2436,6 +2504,7 @@ lemma corr_four (v : Row V s) (a : Perm V) :
   rw [mul_sum]
   exact sum_congr rfl fun y _ => by unfold factor both; dsimp; ring
 
+/-- The numerical decision used in the deferred estimate. -/
 def decision (S : Finset (Perm V)) (W : ℕ) (A : Finset (Perm V)) [Nonempty ↥A]
     (B : Finset V) (z : Four V s) (h g : Perm V) :=
   Mean.uniform.E fun x : Sample S W A =>
@@ -2498,8 +2567,10 @@ variable {A : Finset (Perm V)} {P : Tuple V i} {R : Tuple V b}
   {B : Finset V} {g h : Perm V}
 variable [Nonempty ↥A]
 
+/-- The coords given by `univ.image x.1 ∪ univ.image x.2`. -/
 def coords (x : Pair V s) := univ.image x.1 ∪ univ.image x.2
 
+/-- The seen given by `B ∪ (coords x.1 ∪ coords x.2)`. -/
 def seen (B : Finset V) (x : Four V s) := B ∪ (coords x.1 ∪ coords x.2)
 
 omit [Fintype V] in
@@ -2634,6 +2705,7 @@ lemma draw_self (r : Sample S W A → Perm V × (↥B → V)) :
   rw [show (∑ x, ((pool r x).card : ℝ)⁻¹) = ((univ.image r).card : ℝ) from class_sum univ r]
   simp only [Sample, Fintype.card_prod, Fintype.card_coe, Nat.cast_mul]
 
+/-- The numerical diagonal used in the deferred estimate. -/
 def diagonal (S : Finset (Perm V)) (W : ℕ) (A : Finset (Perm V))
     (m : ℕ) : ℝ :=
   ((ball S (30 * W)).card : ℝ) * (Fintype.card V : ℝ) ^ m / ((ball S W).card * (A.card : ℝ))
@@ -2667,6 +2739,7 @@ variable {A : Finset (Perm V)} {P : Tuple V i} {R : Tuple V b}
   {B : Finset V} {g h : Perm V}
 variable [Nonempty ↥A]
 
+/-- The room data used by `Deferred`, carrying `slots`, `pos`, `logN`, `tauLog`, `lower`. -/
 structure Room (n i s : ℕ) : Prop where
   slots : n + 8 * s ≤ 4 * (n-i)
   pos : 0 < n
@@ -2675,6 +2748,7 @@ structure Room (n i s : ℕ) : Prop where
   lower : 1 ≤ s
   upper : (s : ℝ) ≤ (n : ℝ) ^ ((1 : ℝ) / 10000)
 
+/-- The saving given by `(n : ℝ) ^ (-tau * (s : ℝ) / 1000)`. -/
 def saving (n s : ℕ) := (n : ℝ) ^ (-tau * (s : ℝ) / 1000)
 
 lemma move_on (P : Tuple V i) (a : Perm ↥(Complement.outside P)) (j : Fin i) :
@@ -2853,7 +2927,9 @@ lemma diagonal_small (h : Frame S)
   exact div_le_div₀ (by positivity) (mul_le_mul_of_nonneg_right hg (by positivity))
     (by positivity) (mul_le_mul_of_nonneg_left ha hb.le)
 
+/-- The rate given by `(n : ℝ) ^ (-tau * (s : ℝ) / 8000)`. -/
 def rate (n s : ℕ) : ℝ := (n : ℝ) ^ (-tau * (s : ℝ) / 8000)
+/-- The list size given by `(n : ℝ) ^ ((1 : ℝ) / 10 ^ 180)`. -/
 def listSize (n : ℕ) : ℝ := (n : ℝ) ^ ((1 : ℝ) / 10 ^ 180)
 
 lemma other_costs (hn : 1 ≤ (n : ℝ)) (hs : 100000 * s ≤ k) :
@@ -2903,6 +2979,7 @@ lemma all_costs (hn : 1 ≤ (n : ℝ)) (hL : 100000 ≤ tau * log n)
   unfold tau
   linarith only [hb', hs']
 
+/-- The copies given by `10 ^ 175`. -/
 def copies : ℕ := 10 ^ 175
 
 lemma rate_ge (hn : 1 ≤ (n : ℝ)) (hs : s ≤ k) :

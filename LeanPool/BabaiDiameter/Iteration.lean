@@ -22,21 +22,31 @@ open Real Equiv Diameter WordBall Sixteen Hexagon Hexagon.Induct Law
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The tau given by `1 / 10 ^ 160`. -/
 def tau : ℝ := 1 / 10 ^ 160
 
+/-- The radius given by `⌊(W : ℝ) * exp (C * log n)⌋₊`. -/
 def radius (n W : ℕ) (C : ℝ) : ℕ := ⌊(W : ℝ) * exp (C * log n)⌋₊
 
+/-- The filtered set `(Finset.univ.filter fun x => g x = x).card` used by `PolyDiam`. -/
 def fixed (g : Perm V) : ℕ := (Finset.univ.filter fun x => g x = x).card
 
+/--
+The existence condition `∃ g ∈ ball S R, g ≠ 1 ∧ (Fintype.card V : ℝ) ^ (1 - tau) ≤ (fixed g
+: ℝ)`.
+-/
 def Many (S : Finset (Perm V)) (R : ℕ) : Prop :=
   ∃ g ∈ ball S R, g ≠ 1 ∧ (Fintype.card V : ℝ) ^ (1 - tau) ≤ (fixed g : ℝ)
 
+/-- The uniform condition `∀ j ≤ k, Five.Close p j ((Fintype.card V : ℝ) ^ (-100 * (k : ℝ)))`. -/
 def Precise (p : Prob V) (k : ℕ) : Prop :=
   ∀ j ≤ k, Five.Close p j ((Fintype.card V : ℝ) ^ (-100 * (k : ℝ)))
 
+/-- The existence condition `∃ p : Prob V, p.Supported S W ∧ Precise p k`. -/
 def ExactAt (S : Finset (Perm V)) (W k : ℕ) : Prop :=
   ∃ p : Prob V, p.Supported S W ∧ Precise p k
 
+/-- The start data used by `PolyDiam`, carrying `frame`, `pos`, `volume`, `law`. -/
 structure Start (S : Finset (Perm V)) (U : ℕ) : Prop where
   frame : Frame S
   pos : 1 ≤ U
@@ -160,7 +170,9 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
 variable {n R W U k : ℕ} {p : Prob V} {δ : ℝ}
 
+/-- The stop given by `(n : ℝ) ^ ((1 : ℝ) / 20000)`. -/
 def stop (n : ℕ) := (n : ℝ) ^ ((1 : ℝ) / 20000)
+/-- The gate given by `(n : ℝ) ^ ((1 : ℝ) / 10000)`. -/
 def gate (n : ℕ) := (n : ℝ) ^ ((1 : ℝ) / 10000)
 
 lemma gate_eq (hn : 0 < n) : gate n = stop n * stop n := by
@@ -246,6 +258,10 @@ theorem ExactAt.small (he : ExactAt S W k) (h : Frame S) (hk : 1 ≤ k)
   change (1-1 / 100000000) * (j : ℝ) < stop n at hh
   linarith only [hh, hh', hstop]
 
+/--
+The exit cost given by `Last.cost (Last.coefficient HexPrefix.growth) * log (1 / ((1 : ℝ) /
+20000))`.
+-/
 def exitCost : ℝ := Last.cost (Last.coefficient HexPrefix.growth) * log (1 / ((1 : ℝ) / 20000))
 
 theorem finish_mark (h : Start S U) (hw : U ≤ W) (ht : stop (Fintype.card V) ≤ exponent S W) :
@@ -285,6 +301,7 @@ lemma radius_cost {A B C : ℝ} (h : Frame S) (hw : 1 ≤ W) (hr : 1 ≤ R)
   rw [log_mul hp.ne' (exp_pos _).ne', log_mul hq.ne' (exp_pos _).ne', log_exp, log_exp]
   linarith only [hl, mul_le_mul_of_nonneg_right hc h.pos.le]
 
+/-- The score given by `log (exponent S W) + log k`. -/
 def score (S : Finset (Perm V)) (W k : ℕ) := log (exponent S W) + log k
 
 /-- The original accurate law stays at U. Later states only change W and k. -/
@@ -314,6 +331,7 @@ lemma Phase.bounds (hw : Phase S R W k) (h : Start S U) (hu : U ≤ R) :
     add_le_add (log_le_log (zero_lt_one.trans_le ht) (exp_upper S W h.frame.nine_le))
       (log_le_log (zero_lt_one.trans_le hk) (Nat.cast_le.mpr hw.upper))⟩
 
+/-- The existence condition on advance used in the poly diam argument. -/
 def Advance (S : Finset (Perm V)) (R W k : ℕ) (d C : ℝ) : Prop :=
   ∃ W' k', Phase S R W' k' ∧ score S W k + d ≤ score S W' k' ∧
     log W' ≤ log W + C * (score S W' k' - score S W k)
@@ -448,7 +466,9 @@ variable {n R W U k : ℕ} {p : Prob V} {δ : ℝ}
 
 variable {b M : ℕ} {ρ : ℝ} {D : ℝ}
 
+/-- The fee given by `min (log (1 + ρ)) (log (1 + 1 / 200000))`. -/
 def fee (ρ : ℝ) := min (log (1 + ρ)) (log (1 + 1 / 200000))
+/-- The price given by `(log 30 + log M) / fee ρ + 200`. -/
 def price (ρ : ℝ) (M : ℕ) := (log 30 + log M) / fee ρ + 200
 
 lemma fee_pos (hp : 0 < ρ) : 0 < fee ρ :=
@@ -593,6 +613,7 @@ variable {n R W U k : ℕ} {p : Prob V} {δ : ℝ}
 
 variable {A H B C D : ℝ} {n₀ : ℕ}
 
+/-- The uniform condition on recur used in the poly diam argument. -/
 def Recur (V : Type) [Fintype V] [DecidableEq V] (H C : ℝ) : Prop :=
   ∀ (Y : Finset V) (P : Finset (Perm ↥Y)), 9 ≤ Y.card → Y.card < Fintype.card V →
     (∀ g ∈ P, g⁻¹ ∈ P) → Nine P → H * log Y.card ≤ exponent P 1 →
@@ -679,6 +700,7 @@ variable {n R W U k : ℕ} {p : Prob V} {δ : ℝ}
 
 variable {H C D : ℝ} {n₀ : ℕ}
 
+/-- The uniform condition on volume used in the poly diam argument. -/
 def Volume (H C : ℝ) : Prop :=
   ∀ {X : Type} [Fintype X] [DecidableEq X] (S : Finset (Perm X)),
     let n := Fintype.card X
@@ -807,6 +829,7 @@ theorem one_scale {H A C : ℝ} {b j d : ℕ}
   · have hm := routes_give_volume rfl h hp hx routes
     exact (hv S h _ hR hm).mono (mixed_cost hn c₄)
 
+/-- The existence condition on alt bound used in the poly diam argument. -/
 def AltBound : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ {V : Type} [Fintype V] [DecidableEq V], 3 ≤ Fintype.card V →
     ∀ S : Finset (Perm V), Subgroup.closure (S : Set (Perm V)) = alternatingGroup V →
@@ -850,6 +873,7 @@ theorem diameter_of_inputs {H A : ℝ} {b j d₂ d₃ : ℕ}
   · intro g hg
     exact ball_mono (finite_cost hn (le_of_not_ge hn') hC) (factorial_bound hS hg)
 
+/-- The uniform condition `∀ H : ℝ, 0 < H → ∃ b d : ℕ, 1 ≤ b ∧ BoundedOrder H b d`. -/
 def InitialBalls : Prop :=
   ∀ H : ℝ, 0 < H → ∃ b d : ℕ, 1 ≤ b ∧ BoundedOrder H b d
 
@@ -964,6 +988,7 @@ namespace PolyWalk
 open RotationWord Hexagon Module Real Finset HexRotation
 noncomputable section
 
+/-- The phase data used by `PolyWalk`, carrying `rank`, `nn`, `total`, `jump`, `mean`. -/
 structure Phase {J E : Type} [Fintype J] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (A : Action J E) (w : J → ℝ) (n P d : ℕ) (u h : ℝ) : Prop where
@@ -1183,9 +1208,11 @@ noncomputable section
 variable {J E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (A : Action J E) (N : ℕ)
 
+/-- The advance given by `if ‖A.shift u‖ < N then u ++ [a] else u`. -/
 def advance (u : List J) (a : J) : List J :=
   if ‖A.shift u‖ < N then u ++ [a] else u
 
+/-- The stop data in the poly walk construction. -/
 def stop : ∀ j : ℕ, (Fin j → J) → List J
   | 0, _ => []
   | j + 1, q => advance A N (stop j (fun i => q i.castSucc)) (q (Fin.last j))
@@ -1322,14 +1349,22 @@ open RotationWord Real Finset Five Twenty
 open scoped RealInnerProductSpace
 noncomputable section
 
+/-- The size given by `2 ^ (100 * r)`. -/
 def size (r : ℕ) : ℕ := 2 ^ (100 * r)
+/-- The child given by `2 * r / 1000000000000`. -/
 def child (r : ℕ) := 2 * r / 1000000000000
+/-- The power given by `r / 1000000000000000`. -/
 def power (r : ℕ) := r / 1000000000000000
+/-- The horizon given by `n ^ 1000000000000000000`. -/
 def horizon (n : ℕ) := n ^ 1000000000000000000
+/-- The span time given by `n ^ 10000000000000000`. -/
 def spanTime (n : ℕ) := n ^ 10000000000000000
+/-- The observation given by `n ^ 100000000000`. -/
 def observation (n : ℕ) := n ^ 100000000000
+/-- The defect scale given by `n ^ 1000000000000`. -/
 def defectScale (n : ℕ) := n ^ 1000000000000
 
+/-- The scale data used by `PolyWalk`, carrying `high`, `eq`. -/
 structure Scale (r n : ℕ) : Prop where
   high : 2000000000000000 ≤ r
   eq : n = size r
@@ -1337,10 +1372,12 @@ structure Scale (r n : ℕ) : Prop where
 variable {I J E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {r n : ℕ}
 
+/-- The existence condition on labelled used in the poly walk argument. -/
 def Labelled (A : Action J E) (r n : ℕ) : Prop :=
   ∃ c : {v : List J // v.length ≤ horizon n} → Fin (128 ^ (r ^ 2)), ∀ u v,
     c u = c v → ‖A.shift u.val - A.shift v.val‖ ≤ 1
 
+/-- The packet data used by `PolyWalk`, carrying `nn`, `total`, `jumps`, `drift`, `second`. -/
 structure Packet [Fintype J] (A : Action J E) (w : J → ℝ) (r n : ℕ) : Prop where
   nn : ∀ a, 0 ≤ w a
   total : ∑ a, w a = 1
@@ -1350,9 +1387,12 @@ structure Packet [Fintype J] (A : Action J E) (w : J → ℝ) (r n : ℕ) : Prop
   periods : A.PowerBound (horizon n) n (1 / (horizon n : ℝ))
   labels : Labelled A r n
 
+/-- The block step given by `c • A.shift (f a)`. -/
 def blockStep (A : Action J E) (f : I → List J) (c : ℝ) (a : I) := c • A.shift (f a)
+/-- The block rot given by `A.rot (f a)`. -/
 def blockRot (A : Action J E) (f : I → List J) (a : I) := A.rot (f a)
 
+/-- The brief data used by `PolyWalk`, carrying `nn`, `total`, `pos`, `unit`, `short`. -/
 structure Brief [Fintype I] (A : Action J E) (n : ℕ) (w : I → ℝ) (f : I → List J)
     (c : ℝ) : Prop where
   nn : ∀ i, 0 ≤ w i
@@ -1461,6 +1501,7 @@ noncomputable section
 
 variable {I E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The numerical draw used in the poly walk estimate. -/
 def draw (U : I → Rot E) (Y : I → E) : ∀ j : ℕ, (Fin j → I) → E
   := Nat.rec (motive := fun j => (Fin j → I) → E) (fun _ => 0) fun j prev q =>
     Y (q (Fin.last j)) + U (q (Fin.last j)) (prev (fun i => q i.castSucc))
@@ -1487,6 +1528,7 @@ lemma draw_bound {B : ℝ} (hb : ∀ i, ‖Y i‖ ≤ B) (j : ℕ) (q : Fin j �
 
 variable [Fintype I] (w : I → ℝ)
 
+/-- The centered given by `f a - ∑ b, w b • f b`. -/
 def centered (w : I → ℝ) (f : I → E) (a : I) := f a - ∑ b, w b • f b
 
 lemma centered_zero (ht : ∑ i, w i = 1) (f : I → E) :
@@ -1522,9 +1564,12 @@ lemma draw_mean (_ht : ∑ i, w i = 1) (hm : ∑ i, w i • Y i = 0) (j : ℕ) :
     simp_rw [smul_comm _ (w a),← map_smul]
     rw [← map_sum,← smul_sum, ih, smul_zero, map_zero]
 
+/-- The sum over `q` of `trials w q * ‖Q (draw U Y j q)‖ ^ 2`. -/
 def V (j : ℕ) (Q : E →ₗ[ℝ] E) := ∑ q, trials w q * ‖Q (draw U Y j q)‖ ^ 2
 
+/-- The sum over `a` of `w a * ‖Q (Y a)‖ ^ 2`. -/
 def K (Q : E →ₗ[ℝ] E) := ∑ a, w a * ‖Q (Y a)‖ ^ 2
+/-- The after given by `Q.comp (U a).toLinearEquiv.toLinearMap`. -/
 def after (Q : E →ₗ[ℝ] E) (a : I) := Q.comp (U a).toLinearEquiv.toLinearMap
 
 lemma V_zero (Q : E →ₗ[ℝ] E) : V U Y w 0 Q = 0 := by simp [V, draw]
@@ -1599,9 +1644,11 @@ variable {I E : Type} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ 
   (U : I → Rot E) (Y : I → E) (w : I → ℝ)
   {t : ℕ} {h : ℝ}
 
+/-- The sum over `i ∈ range t` of `V U Y w (i + 1) Q`. -/
 def momentSum (t : ℕ) (Q : E →ₗ[ℝ] E) :=
   ∑ i ∈ range t, V U Y w (i + 1) Q
 
+/-- The moment given by `momentSum U Y w t Q / (2 * (t : ℝ) ^ 2)`. -/
 def moment (t : ℕ) (Q : E →ₗ[ℝ] E) :=
   momentSum U Y w t Q / (2 * (t : ℝ) ^ 2)
 
@@ -1697,12 +1744,15 @@ open RotationWord Real Finset Five Twenty
 open scoped RealInnerProductSpace
 noncomputable section
 
+/-- The mixed functions of type `Σ j : Fin t, Fin (j.val + 1) → I`. -/
 abbrev Mixed (I : Type) (t : ℕ) := Σ j : Fin t, Fin (j.val + 1) → I
 
 variable {I E : Type} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (U : I → Rot E) (Y : I → E) (w : I → ℝ) {t : ℕ}
 
+/-- The law given by `trials w i.2 / t`. -/
 def law (w : I → ℝ) (t : ℕ) (i : Mixed I t) := trials w i.2 / t
+/-- The sample given by `((2 : ℝ)/√t) • draw U Y (i.1.val + 1) i.2`. -/
 def sample (t : ℕ) (i : Mixed I t) := ((2 : ℝ)/√t) • draw U Y (i.1.val + 1) i.2
 
 omit [Fintype I] in
@@ -1846,6 +1896,7 @@ theorem Brief.center (b : Brief A n w f c) (hn : 2 ≤ n) :
   intro i
   exact (norm_sub_le (blockStep A f c i) m).trans (by linarith only [b.jumps i, hm])
 
+/-- The mixture given by `sample (blockRot A f) (centered w (blockStep A f c)) t`. -/
 def mixture (A : Action J E) (w : I → ℝ) (f : I → List J) (c : ℝ) (t : ℕ) :=
   sample (blockRot A f) (centered w (blockStep A f c)) t
 
@@ -2065,6 +2116,7 @@ lemma flat_size (f : I → List J) {k : ℕ} (hf : ∀ a, (f a).length ≤ k) (v
     rw [List.flatMap_cons, List.length_append, List.length_cons, Nat.mul_succ, add_comm (k * _)]
     exact Nat.add_le_add (hf _) ih
 
+/-- The path given by `List.rec (motive := fun _ => E) 0 (fun a _ z => Y a + A.rot (f a) z)`. -/
 def path (A : Action J E) (f : I → List J) (Y : I → E) : List I → E :=
   List.rec (motive := fun _ => E) 0 (fun a _ z => Y a + A.rot (f a) z)
 
@@ -2111,6 +2163,7 @@ lemma draw_path (j : ℕ) (q : Fin j → I) :
     rw [draw_extend, ih, read_extend, List.reverse_append]
     rfl
 
+/-- The mixed word given by `(readWord (a.1.val + 1) a.2).reverse.flatMap f`. -/
 def mixedWord (f : I → List J) (t : ℕ) (a : Mixed I t) :=
   (readWord (a.1.val + 1) a.2).reverse.flatMap f
 
@@ -2325,6 +2378,7 @@ lemma Scale.mean_price (s : Scale r n) :
 variable {I J E : Type} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {A : Action J E} {f : I → List J} {w : I → ℝ}
 
+/-- The retained data used by `PolyWalk`, carrying `nn`, `total`, `short`, `unit`, `jumps`. -/
 structure Retained (A : Action J E) (n : ℕ) (Q : Submodule ℝ E) [FiniteDimensional ℝ E]
     (f : I → List J) (c h : ℝ) (w : I → ℝ) : Prop where
   nn : ∀ a, 0 ≤ w a
@@ -2406,9 +2460,11 @@ noncomputable section
 variable {I J E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n r m : ℕ} {c h : ℝ}
 
+/-- The letters given by `Sum.elim f (fun i => A.invert (f i))`. -/
 def letters (A : Action J E) (f : I → List J) : I ⊕ I → List J :=
   Sum.elim f (fun i => A.invert (f i))
 
+/-- The with inverse data in the poly walk construction. -/
 def withInverse (A : Action J E) (f : I → List J) (c : ℝ) : Action (I ⊕ I) E where
   letter a := A.rot (letters A f a)
   step a := c • A.shift (letters A f a)
@@ -2701,6 +2757,7 @@ lemma normalize_price (hy : 100 ≤ (y : ℝ)) (hh : 0 < h) (hb : 10 / h ≤ y)
 
 variable {J E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- The scale by given by `A.letter step a := c • A.step a rev := A.rev undo := A.undo`. -/
 def scaleBy (A : Action J E) (c : ℝ) : Action J E where
   letter := A.letter
   step a := c • A.step a
@@ -2818,6 +2875,7 @@ the ambient space or bound on the size of the alphabet.
 namespace PolyWalk
 open RotationWord HexRotation Real Module
 
+/-- The uniform condition on obstruction used in the poly walk argument. -/
 def Obstruction (r : ℕ) : Prop :=
   ∀ {J E : Type} [Fintype J] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] {A : Action J E} {w : J → ℝ} {n : ℕ},
@@ -2859,6 +2917,7 @@ noncomputable section
 variable {X E : Type} [Fintype X] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {S : Finset (Perm X)} {r n T : ℕ}
 
+/-- The numerical root action used in the poly walk estimate. -/
 def rootAction (M : Model S E T) (hs : ∀ g ∈ S, g⁻¹ ∈ S) : Action S E where
   letter a := walkHom M a.val
   step a := M.b a.val
@@ -2962,7 +3021,9 @@ namespace PolyWalk
 open Real Hexagon WordBall
 noncomputable section
 
+/-- The cost given by `200 * K * 1000000000000000000`. -/
 def cost (K : ℕ) := 200 * K * 1000000000000000000
+/-- The start given by `⌈exp (2000000000000000 : ℝ)⌉₊`. -/
 def start := ⌈exp (2000000000000000 : ℝ)⌉₊
 
 variable {m n r K : ℕ} {H : ℝ}
@@ -3066,14 +3127,17 @@ noncomputable section
 
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The form given by `p.E fun g => ∑ P, ∑ z, v P z * u (onTuple i g P) (postperm (Fin s) g z)`. -/
 def form (i s : ℕ) (p : Prob V) (v u : Tuple V i → (Fin s → V) → ℝ) : ℝ :=
   p.E fun g => ∑ P, ∑ z, v P z * u (onTuple i g P) (postperm (Fin s) g z)
 
+/-- The uniform condition on prefix bound used in the many step argument. -/
 def PrefixBound (i : ℕ) (p : Prob V) (δ : ℝ) : Prop :=
   ∀ x y : Tuple V i → ℝ, (∑ P, x P ^ 2) ≤ 1 → (∑ P, y P ^ 2) ≤ 1 →
     |p.E (fun g => ∑ P, x P * y (onTuple i g P)) -
       (Prob.unif V).E (fun g => ∑ P, x P * y (onTuple i g P))| ≤ δ
 
+/-- The uniform condition on row bound used in the many step argument. -/
 def RowBound (i s : ℕ) (p : Prob V) (ε : ℝ) : Prop :=
   ∀ v u : Tuple V i → (Fin s → V) → ℝ,
     (∀ P, harmonic prefixRow P (v P)) →
@@ -3114,16 +3178,21 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
 variable {j : ℕ} {p : Prob V} {δ : ℝ}
 
-abbrev Vec (V : Type) (j : ℕ) [Fintype V] [DecidableEq V] := Rows (Tuple V j)
+/-- Real vectors indexed by ordered injective tuples of length `j`. -/
+abbrev Vec (V : Type) (j : ℕ) := Rows (Tuple V j)
 
+/-- The diff given by `p.w g - (Prob.unif V).w g`. -/
 def diff (p : Prob V) (g : Perm V) := p.w g - (Prob.unif V).w g
 
+/-- The op given by `walk (diff p) (onTuple j)`. -/
 def op (j : ℕ) (p : Prob V) : Vec V j →ₗ[ℝ] Vec V j :=
   walk (diff p) (onTuple j)
 
+/-- The tr given by `walk (diff p) (fun g => onTuple j g⁻¹)`. -/
 def tr (j : ℕ) (p : Prob V) : Vec V j →ₗ[ℝ] Vec V j :=
   walk (diff p) (fun g => onTuple j g⁻¹)
 
+/-- The sq op given by `(op j p).comp (tr j p)`. -/
 def sqOp (j : ℕ) (p : Prob V) := (op j p).comp (tr j p)
 
 theorem tr_pair (x y : Vec V j) :
@@ -3239,11 +3308,14 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
 variable {i s j k : ℕ} {p : Prob V} {δ : ℝ}
 
+/-- The full given by `if h : Function.Injective x then f ⟨x, h⟩ else 0`. -/
 def full (f : Vec V j) (x : Fin j → V) : ℝ :=
   if h : Function.Injective x then f ⟨x, h⟩ else 0
 
+omit [Fintype V] in
 lemma full_inj (f : Vec V j) (x : Tuple V j) : full f x = f x := dite_eq_left x.injective
 
+omit [Fintype V] in
 lemma full_nz (f : Vec V j) (x : Fin j → V) (hx : full f x ≠ 0) : Function.Injective x :=
   by_contra fun h => hx (dite_eq_right h)
 
@@ -3263,6 +3335,7 @@ lemma full_walk (w : Perm V → ℝ) (a : Perm V → Perm V)
       fun h => hx fun _ _ e => h (congrArg (a g) e)
     rw [full, dite_eq_right hb, mul_zero]
 
+/-- The ins given by `r.insertNth (α := fun _ => V) y z`. -/
 def ins (r : Fin (j + 1)) (z : Fin j → V) (y : V) : Fin (j + 1) → V :=
   r.insertNth (α := fun _ => V) y z
 
@@ -3276,6 +3349,7 @@ lemma ins_relabel (r : Fin (j + 1)) (z : Fin j → V) (g : Perm V) (y : V) :
   · funext a
     simp [ins, Fin.removeNth]
 
+/-- The numerical delete used in the many step estimate. -/
 def delete (r : Fin (j + 1)) : Vec V (j + 1) →ₗ[ℝ] Vec V j where
   toFun f := WithLp.toLp 2 fun x => ∑ y, full f (ins r x y)
   map_add' f g := by
@@ -3350,6 +3424,7 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
 variable {i s j k : ℕ} {p : Prob V} {δ : ℝ}
 
+/-- The slice given by `HarmonicFill.row finSumFinEquiv (full f) P`. -/
 def slice (i s : ℕ) (f : Vec V (i + s)) (P : Tuple V i) : (Fin s → V) → ℝ :=
   HarmonicFill.row finSumFinEquiv (full f) P
 

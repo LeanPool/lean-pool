@@ -24,12 +24,18 @@ open Finset Real Equiv
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {h : Perm V} {m t : ℕ}
 
+/--
+The filtered set `univ.filter fun x => m ≤ period h x ∧ (cyc h (period h x)).card ≤ t` used
+by `Short`.
+-/
 def retained (h : Perm V) (t m : ℕ) : Finset V :=
   univ.filter fun x => m ≤ period h x ∧ (cyc h (period h x)).card ≤ t
 
+/-- The segment given by `(range m).image fun j => (h ^ j) x`. -/
 def segment (h : Perm V) (m : ℕ) (x : V) :=
   (range m).image fun j => (h ^ j) x
 
+/-- The filtered set `univ.filter fun x => a x = b x` used by `Short`. -/
 def agree (a b : Perm V) :=
   univ.filter fun x => a x = b x
 
@@ -65,8 +71,11 @@ theorem segment_inter {x y : V} (hxy : ¬Disjoint (segment h m x) (segment h m y
     refine ⟨j-i, (Nat.sub_le ..).trans_lt (mem_range.mp hj), (h ^ i).injective ?_⟩
     rw [← Perm.mul_apply,← pow_add, Nat.add_sub_of_le hij, he]
 
+/-- The bins data used by `Short`, carrying `centres`, `pick`, `sub`, `packed`, `assigned`. -/
 structure Bins (h : Perm V) (t m : ℕ) where
+  /-- The centres component of `Bins`, of type `Finset V`. -/
   centres : Finset V
+  /-- The pick component of `Bins`, of type `V → V`. -/
   pick : V → V
   sub : centres ⊆ retained h t m
   packed : (centres : Set V).PairwiseDisjoint (segment h m)
@@ -108,6 +117,7 @@ theorem make_bins (h : Perm V) (t m : ℕ) (hm : 1 ≤ m) : Nonempty (Bins h t m
 namespace Bins
 variable (B : Bins h t m)
 
+/-- The filtered set `(retained h t m).filter fun x => B.pick x = y` used by `Bins`. -/
 def box (y : V) := (retained h t m).filter fun x => B.pick x = y
 
 theorem in_box {x : V} (hx : x ∈ retained h t m) : x ∈ B.box (B.pick x) :=
@@ -179,16 +189,19 @@ namespace PolyDiam.Short.Graph
 open Finset
 variable {X : Type} [DecidableEq X] {Y : Type} {s : ℕ}
 
+/-- The walk data used by `Graph`, carrying `mem`, `inj`, `linked`. -/
 structure Walk (Adj : X → X → Prop) (B : Finset X) (p : ℕ → X) (d : ℕ) : Prop where
   mem : ∀ i < d, p i ∈ B
   inj : ∀ i < d, ∀ j < d, p i = p j → i = j
   linked : ∀ i, i + 1 < d → Adj (p i) (p (i + 1))
 
+/-- The seen given by `U ∪ (range d).image p`. -/
 def seen (U : Finset X) (p : ℕ → X) (d : ℕ) := U ∪ (range d).image p
 
 theorem mem_seen {U : Finset X} {p : ℕ → X} {d : ℕ} {x : X} :
     x ∈ seen U p d ↔ x ∈ U ∨ ∃ j < d, p j = x := by simp [seen, mem_image]
 
+/-- The stack data used by `Graph`, carrying `sub`, `bound`, `fresh`, `closed`. -/
 structure Stack (Adj : X → X → Prop) (B : Finset X) (s : ℕ)
     (U : Finset X) (p : ℕ → X) (d : ℕ) : Prop extends Walk Adj B p d where
   sub : U ⊆ B
@@ -321,12 +334,15 @@ open Finset
 variable {X Y : Type} [DecidableEq X] {s : ℕ}
     {E : Finset Y} {B : Finset X} {u v : Y → X}
 
+/-- The filtered set `E.filter fun y => u y ∈ B ∧ v y ∈ B` used by `Graph`. -/
 def inside (E : Finset Y) (u v : Y → X) (B : Finset X) :=
   E.filter fun y => u y ∈ B ∧ v y ∈ B
 
+/-- The joins given by `(u y = a ∧ v y = b) ∨ (u y = b ∧ v y = a)`. -/
 def Joins (u v : Y → X) (y : Y) (a b : X) :=
   (u y = a ∧ v y = b) ∨ (u y = b ∧ v y = a)
 
+/-- The existence condition `∃ y ∈ E, Joins u v y a b`. -/
 def adjacent (E : Finset Y) (u v : Y → X) (a b : X) :=
   ∃ y ∈ E, Joins u v y a b
 
@@ -408,10 +424,13 @@ theorem walk_edges {p : ℕ → X} (h : Walk (adjacent E u v) B p (s + 1)) :
 
 variable {Z : Type} [DecidableEq Z]
 
+/-- The front given by `if d then x else y`. -/
 def front (x y : Z) (d : Bool) := if d then x else y
 
+/-- The back given by `if d then y else x`. -/
 def back (x y : Z) (d : Bool) := if d then y else x
 
+/-- The route data used by `Graph`, carrying `injective`, `edges`, `turn`, `matchBox`. -/
 structure Route (E : Finset Y) (x y : Y → Z) (e : Fin s → Y) (d : Fin s → Bool) : Prop where
   injective : Function.Injective e
   edges : ∀ i, e i ∈ E
@@ -455,7 +474,9 @@ namespace PolyDiam.Short
 open Finset Real Equiv
 noncomputable section
 
+/-- The distance data used by `Short`, carrying `w`, `nn`, `total`. -/
 structure Dist (Ω : Type) [Fintype Ω] where
+  /-- The `w` component of `Dist`, of type `Ω → ℝ`. -/
   w : Ω → ℝ
   nn : ∀ u, 0 ≤ w u
   total : ∑ u, w u = 1
@@ -463,8 +484,10 @@ structure Dist (Ω : Type) [Fintype Ω] where
 namespace Dist
 variable {Ω : Type} [Fintype Ω] (p : Dist Ω)
 
+/-- The sum over `u` of `p.w u * f u`. -/
 def avg (f : Ω → ℝ) := ∑ u, p.w u * f u
 
+/-- The mass data in the distance construction. -/
 def mass (P : Ω → Prop) : ℝ := by
   classical
   exact ∑ u, if P u then p.w u else 0
@@ -619,11 +642,13 @@ noncomputable section
 variable {Ω V : Type} [Fintype Ω] [Fintype V] [DecidableEq V]
     {p : Dist Ω} {G H : Ω → Perm V} {k : ℕ} {a : ℝ}
 
+/-- The uniform condition on spread used in the short argument. -/
 def Spread (p : Dist Ω) (G : Ω → Perm V) (k : ℕ) (a : ℝ) : Prop :=
   ∀ {I : Type} [Fintype I], Fintype.card I ≤ k →
     ∀ x y : I → V, Function.Injective x →
     p.mass (fun g => ∀ i, G g (x i) = y i) ≤ a ^ (Fintype.card I)
 
+/-- The pair spread data used by `Short`, carrying `fst`, `snd`, `both`. -/
 structure PairSpread (p : Dist Ω) (G H : Ω → Perm V) (k : ℕ) (a : ℝ) : Prop where
   fst : Spread p G k a
   snd : Spread p H k a
@@ -665,8 +690,10 @@ theorem pair_inv (hg : PairSpread p G H k a) (ha : 0 ≤ a) (b c : Perm V) :
   exact h ⟨fun i j hij => hx ((G g * b)⁻¹.injective (by rw [he.1, he.1, hij])),
     fun i j hij => hz ((H g * c)⁻¹.injective (by rw [he.2, he.2, hij]))⟩
 
+/-- The single given by `⟨q.w, q.nonneg, q.total⟩`. -/
 def single (q : Prob V) : Dist (Perm V) := ⟨q.w, q.nonneg, q.total⟩
 
+/-- The numerical pair used in the short estimate. -/
 def pair (q : Prob V) : Dist (Perm V × Perm V) where
   w g := q.w g.1 * q.w g.2
   nn g := mul_nonneg (q.nonneg _) (q.nonneg _)
@@ -766,6 +793,7 @@ namespace PolyDiam.Short
 open Equiv Real Finset WordBall
 noncomputable section
 
+/-- The scale data used by `Short`, carrying `degree`, `bin`, `path`, `bands`, `cap`. -/
 structure Scale (n t m s : ℕ) : Prop where
   degree : 1000 ≤ n
   bin : 0 < m
@@ -901,20 +929,24 @@ theorem Spread.two (hg : Spread p G (4 * s) a) (hs : 1 ≤ s)
   have hx : Function.Injective X := by intro i j; cases i <;> cases j <;> simp [X, h, h.symm]
   simpa [X, Y, Bool.forall_bool] using hg (by simp; omega : Fintype.card Bool ≤ 4 * s) X Y hx
 
+/-- The filtered set `F.filter fun z => g z ∉ retained h t m` used by `Short`. -/
 def missed (h : Perm V) (t m : ℕ) (F : Finset V) (g : Perm V) :=
   F.filter fun z => g z ∉ retained h t m
 
 namespace Bins
 variable (B : Bins h t m)
 
+/-- The alike given by `x ∈ retained h t m ∧ y ∈ retained h t m ∧ B.pick x = B.pick y`. -/
 def alike (x y : V) : Prop :=
   x ∈ retained h t m ∧ y ∈ retained h t m ∧ B.pick x = B.pick y
 
 instance (x y : V) : Decidable (B.alike x y) := by unfold alike; infer_instance
 
+/-- The filtered set `(F ×ˢ F).filter fun z => B.alike (g z.1) (g z.2)` used by `Bins`. -/
 def ties (F : Finset V) (g : Perm V) :=
   (F ×ˢ F).filter fun z => B.alike (g z.1) (g z.2)
 
+/-- The stable given by `10 * (K * (missed h t m F g).card + (B.ties F g).card) ≤ K * F.card`. -/
 def stable (F : Finset V) (g : Perm V) : Prop :=
   10 * (K * (missed h t m F g).card + (B.ties F g).card) ≤ K * F.card
 
@@ -1024,6 +1056,7 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
     {h : Perm V} {t m s : ℕ} {F : Finset V}
 
+/-- The usable functions of type `x ∈ retained h t m ∧ (a ≠ b → a x ≠ b x)`. -/
 def usable (h : Perm V) (t m : ℕ) (a b : Perm V) (x : V) : Prop :=
   x ∈ retained h t m ∧ (a ≠ b → a x ≠ b x)
 
@@ -1144,9 +1177,14 @@ open Finset Equiv WordBall
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The apart functions of type `a ≠ b → ∀ z ∈ D, ∀ w ∈ D, a (g z) ≠ b (g w)`. -/
 def Apart (g a b : Perm V) (D : Finset V) :=
   a ≠ b → ∀ z ∈ D, ∀ w ∈ D, a (g z) ≠ b (g w)
 
+/--
+The shadows given by `D.image (fun z => (b * g)⁻¹ ((a * g) z)) ∪ D.image (fun z => (a * g)⁻¹
+((b * g) z))`.
+-/
 def shadows (g a b : Perm V) (D : Finset V) :=
   D.image (fun z => (b * g)⁻¹ ((a * g) z)) ∪ D.image (fun z => (a * g)⁻¹ ((b * g) z))
 
@@ -1193,6 +1231,7 @@ theorem extract_apart (F : Finset V) (g u a b c d : Perm V)
       (shadow_count u c d D))
   omega
 
+/-- The eligible data used by `Short`, carrying `sub`, `size`, `left`, `right`, `first`. -/
 structure Eligible (h : Perm V) (t m : ℕ) (F : Finset V)
     (X Y a b c d : Perm V) (D : Finset V) : Prop where
   sub : D ⊆ F
@@ -1320,11 +1359,14 @@ theorem PairSpread.rect (hg : PairSpread p G H s a) (ha : 0 ≤ a)
 namespace Bins
 variable {h : Perm V} {t m : ℕ} (B : Bins h t m)
 
+/-- The vertices given by `B.centres.disjSum B.centres`. -/
 def vertices := B.centres.disjSum B.centres
 
+/-- The filtered set `(retained h t m).filter fun z => ι (B.pick z) ∈ D` used by `Bins`. -/
 def region (ι : V → V ⊕ V) (D : Finset (V ⊕ V)) :=
   (retained h t m).filter fun z => ι (B.pick z) ∈ D
 
+/-- The uniform condition on sparse used in the bins argument. -/
 def sparse (s : ℕ) (F : Finset V) (X Y : Perm V) : Prop :=
   ∀ D ⊆ B.vertices, D.card ≤ 2 * s →
     (F.filter fun z => X z ∈ B.region Sum.inl D ∧ Y z ∈ B.region Sum.inr D).card < 4 * s
@@ -1529,9 +1571,11 @@ theorem name_exists (D : Finset V) {k : ℕ} (hp : 0 < k) :
   simp only [f, hx', hy',↓reduceDIte] at h
   exact congrArg Subtype.val (e.injective h)
 
+/-- The label given by `Classical.choose (name_exists D hp)`. -/
 def label (D : Finset V) {k : ℕ} (hp : 0 < k) : V → Fin k :=
   Classical.choose (name_exists D hp)
 
+/-- The location given by `label (B.box (B.pick x)) (Nat.mul_pos (by decide) hm) x`. -/
 def location (B : Bins h t m) (hm : 0 < m) (x : V) : Fin (2 * m) :=
   label (B.box (B.pick x)) (Nat.mul_pos (by decide) hm) x
 
@@ -1544,6 +1588,7 @@ theorem location_inj (B : Bins h t m) (hm : 0 < m) {x y : V}
     (Nat.mul_pos (by decide : 0 < 2) hm))) (B.box_card _)
     (show x ∈ B.box (B.pick y) from e ▸ B.in_box hx) (B.in_box hy) he
 
+/-- The class name given by `label (cyc h (period h x)) ht y`. -/
 def className (h : Perm V) (ht : 0 < t) (x y : V) : Fin t :=
   label (cyc h (period h x)) ht y
 
@@ -1556,6 +1601,7 @@ theorem className_inj (ht : 0 < t) {x : V} {a b : Perm V}
     (mem_filter.mpr ⟨mem_univ _, period_under ha _⟩)
     (mem_filter.mpr ⟨mem_univ _, period_under hb _⟩) he
 
+/-- The arrow inputs given by `Sum.elim (fun i => a (x i)) (fun i => b (x i))`. -/
 def arrowInputs (a b : Perm V) (x : Fin s → V) : Fin s ⊕ Fin s → V :=
   Sum.elim (fun i => a (x i)) (fun i => b (x i))
 
@@ -1611,9 +1657,13 @@ variable {V Ω : Type} [Fintype V] [DecidableEq V]
     {h : Perm V} {m t s : ℕ} {B : Bins h t m}
     {G : Ω → Perm V} {a b : Perm V}
 
+/-- The star data used by `Short`, carrying `draw`, `alt`, `x`, `commute`, `live`. -/
 structure Star (B : Bins h t m) (G : Ω → Perm V) (a b : Perm V) where
+  /-- The draw component of `Star`, of type `Ω`. -/
   draw : Ω
+  /-- The alt component of `Star`, of type `Perm V`. -/
   alt : Perm V
+  /-- The `x` component of `Star`, of type `Fin 10 → V`. -/
   x : Fin 10 → V
   commute : alt * h = h * alt
   live : ∀ i, x i ∈ retained h t m
@@ -1622,11 +1672,16 @@ structure Star (B : Bins h t m) (G : Ω → Perm V) (a b : Perm V) where
   inj : Function.Injective x
   free : ∀ i j, a (x i) ≠ alt (x j)
 
+/-- The existence condition `∃ w : Star B G a b, w.draw = u`. -/
 def starEvent (B : Bins h t m) (G : Ω → Perm V) (a b : Perm V) (u : Ω) : Prop :=
   ∃ w : Star B G a b, w.draw = u
 
 namespace Star
 
+/--
+The name given by `((w.x 0, w.alt (w.x 0)), fun i => (location B hm (w.x i), G w.draw (a (w.x
+i))))`.
+-/
 def name (hm : 0 < m) (w : Star B G a b) : (V × V) × (Fin 10 → Fin (2 * m) × V) :=
   ((w.x 0, w.alt (w.x 0)), fun i => (location B hm (w.x i), G w.draw (a (w.x i))))
 
@@ -1668,12 +1723,19 @@ variable {V Ω : Type} [Fintype V] [DecidableEq V]
     {h : Perm V} {m t s : ℕ} {B : Bins h t m}
     {G H : Ω → Perm V} {a b c : Perm V}
 
+/-- The travel data used by `Short`, carrying `draw`, `left`, `right`, `x`, `y`. -/
 structure Travel (B : Bins h t m) (s : ℕ) (G H : Ω → Perm V) (a b c : Perm V) where
+  /-- The draw component of `Travel`, of type `Ω`. -/
   draw : Ω
+  /-- The left component of `Travel`, of type `Perm V`. -/
   left : Perm V
+  /-- The right component of `Travel`, of type `Perm V`. -/
   right : Perm V
+  /-- The `x` component of `Travel`, of type `Fin s → V`. -/
   x : Fin s → V
+  /-- The `y` component of `Travel`, of type `Fin s → V`. -/
   y : Fin s → V
+  /-- The dir component of `Travel`, of type `Fin s → Bool`. -/
   dir : Fin s → Bool
   cl : left * h = h * left
   cr : right * h = h * right
@@ -1690,15 +1752,20 @@ structure Travel (B : Bins h t m) (s : ℕ) (G H : Ω → Perm V) (a b c : Perm 
     Graph.back (B.pick (x i)) (B.pick (y i)) (dir i) =
     Graph.front (B.pick (x j)) (B.pick (y j)) (dir j)
 
+/-- The existence condition `∃ w : Travel B s G H a b c, w.draw = u`. -/
 def travelEvent (B : Bins h t m) (s : ℕ) (G H : Ω → Perm V) (a b c : Perm V) (u : Ω) : Prop :=
   ∃ w : Travel B s G H a b c, w.draw = u
 
 namespace Travel
 variable (w : Travel B s G H a b c)
 
+/-- The entry given by `Graph.front (w.x i) (w.y i) (w.dir i)`. -/
 def entry (i : Fin s) := Graph.front (w.x i) (w.y i) (w.dir i)
+/-- The exit point given by `Graph.back (w.x i) (w.y i) (w.dir i)`. -/
 def exitPt (i : Fin s) := Graph.back (w.x i) (w.y i) (w.dir i)
+/-- The enter map given by `if w.dir i then w.left else w.right`. -/
 def enterMap (i : Fin s) := if w.dir i then w.left else w.right
+/-- The exit map given by `if w.dir i then w.right else w.left`. -/
 def exitMap (i : Fin s) := if w.dir i then w.right else w.left
 
 theorem entry_live (i : Fin s) : w.entry i ∈ retained h t m := by
@@ -1730,9 +1797,11 @@ theorem nextMap (i j : Fin s) (hij : i.val + 1 = j.val) :
     w.enterMap j = w.exitMap i := by
         cases hi : w.dir i <;> simp [enterMap, exitMap, w.turn i j hij, hi]
 
+/-- The name functions of type `(V × V) × (Fin s → Bool × V × V × V × Fin t × Fin (2 * m))`. -/
 abbrev Name (V : Type) (s t m : ℕ) :=
   (V × V) × (Fin s → Bool × V × V × V × Fin t × Fin (2 * m))
 
+/-- The name data in the travel construction. -/
 def name (hs : 0 < s) (ht : 0 < t) (hm : 0 < m) (w : Travel B s G H a b c) : Name V s t m :=
   let i : Fin s := ⟨0, hs⟩
   ((w.entry i, w.enterMap i (w.entry i)), fun j => (w.dir j, G w.draw (a (w.x j)),
@@ -1845,6 +1914,7 @@ variable {V Ω : Type} [Fintype V] [DecidableEq V]
     {h : Perm V} {m t s : ℕ} {B : Bins h t m}
     {X Y a a' b c c' : Perm V} {D F : Finset V}
 
+/-- The sound data used by `Short`, carrying `first`, `second`, `sparse`. -/
 structure Sound (B : Bins h t m) (s : ℕ) (F : Finset V) (X Y : Perm V) : Prop where
   first : B.stable F X
   second : B.stable F Y
@@ -1873,6 +1943,10 @@ theorem marked_path (L : Scale (Fintype.card V) t m s) (hf : F.card = K * t)
   exact mem_filter.mpr ⟨hd.sub hz, mem_filter.mpr ⟨hd.left z hz, hx⟩,
     mem_filter.mpr ⟨hd.right z hz, hy⟩⟩
 
+/--
+The suspect given by `starEvent B G a b u ∨ starEvent B H c b⁻¹ u ∨ travelEvent B s G H a b c
+u`.
+-/
 def suspect (B : Bins h t m) (s : ℕ) (G H : Ω → Perm V)
     (a b c : Perm V) (u : Ω) : Prop :=
   starEvent B G a b u ∨ starEvent B H c b⁻¹ u ∨ travelEvent B s G H a b c u
@@ -2027,16 +2101,20 @@ namespace PolyDiam.Short
 open Equiv Finset Real WordBall Law
 noncomputable section
 
+/-- The connector given by `Perm V × Perm V`. -/
 abbrev Connector (V : Type) := Perm V × Perm V
 
 variable {V : Type} [Fintype V] [DecidableEq V]
     {h : Perm V} {t m s : ℕ} {B : Bins h t m} {A C : Finset (Perm V)}
 
+/-- The triple given by `↥A × ↥C × ↥A`. -/
 abbrev Triple (A C : Finset (Perm V)) := ↥A × ↥C × ↥A
 
+/-- The word given by `(u.2 * d.2.2.val)⁻¹ * (d.2.1.val * (u.1 * d.1.val))`. -/
 def word (u : Connector V) (d : Triple A C) : Perm V :=
   (u.2 * d.2.2.val)⁻¹ * (d.2.1.val * (u.1 * d.1.val))
 
+/-- The numerical unique good used in the short estimate. -/
 def uniqueGood (B : Bins h t m) (s : ℕ) (F : ↥C → Finset V)
     (u : Connector V) (d : Triple A C) : Prop :=
   Sound B s (F d.2.1) (u.1 * d.1.val)⁻¹ (u.2 * d.2.2.val)⁻¹ ∧

@@ -33,6 +33,7 @@ namespace PrefixMixing
 
 variable {A B G C : Type*} [Fintype A] [Fintype B] [Fintype G] [Fintype C]
 
+/-- The sum over `z` of `(f z) ^ 2`. -/
 def sq (f : B → ℝ) : ℝ := ∑ z, (f z) ^ 2
 
 /-- A row is a convex average of pairings with vectors u c. If those vectors
@@ -68,19 +69,24 @@ theorem row_bound (w : C → ℝ) (u v : C → B → ℝ) (out : B → ℝ) (r R
 /-- Prefix moves must be permutations. No invertibility assumption is needed
 on the suffix moves in the iteration itself. -/
 structure Walk (G A B : Type*) [Fintype G] where
+  /-- The `w` component of `Walk`, of type `G → ℝ`. -/
   w : G → ℝ
   nonneg : ∀ g, 0 ≤ w g
   total : ∑ g, w g = 1
+  /-- The `p` component of `Walk`, of type `G → Equiv.Perm A`. -/
   p : G → Equiv.Perm A
+  /-- The `s` component of `Walk`, of type `G → B → B`. -/
   s : G → B → B
 
 namespace Walk
 
 variable (W : Walk G A B)
 
+/-- The sum over `g` of `W.w g * f (W.p g x) (W.s g z)`. -/
 def step (f : A → B → ℝ) (x : A) (z : B) : ℝ :=
   ∑ g, W.w g * f (W.p g x) (W.s g z)
 
+/-- The sum over `g` of `W.w g * e (W.p g x)`. -/
 def avg (e : A → ℝ) (x : A) : ℝ := ∑ g, W.w g * e (W.p g x)
 
 omit [Fintype B] in
@@ -115,6 +121,7 @@ lemma diff_le {f h : A → B → ℝ} {e : A → ℝ}
 
 variable (bad : A → Prop) [DecidablePred bad]
 
+/-- The err data in the walk construction. -/
 def err : ℕ → A → ℝ
   | 0 => fun _ => 0
   | q + 1 => fun x => (if bad x then 1 else 0) + W.avg (err q) x
@@ -140,8 +147,10 @@ theorem sum_err (q : ℕ) :
 
 variable (H : A → (B → ℝ) → Prop)
 
+/-- The uniform condition `∀ x, H x (f x)`. -/
 def GoodTest (f : A → B → ℝ) : Prop := ∀ x, H x (f x)
 
+/-- The cut given by `if bad x then 0 else W.step f x`. -/
 def cut (f : A → B → ℝ) (x : A) : B → ℝ :=
   if bad x then 0 else W.step f x
 
@@ -369,6 +378,7 @@ theorem incidence (U : Finset α) (k : ℕ) (f : Finset α → α → ℝ) :
 
 /-- Unnormalized deletion and extension sums. -/
 def del (f : Finset α → ℝ) (S : Finset α) := ∑ x ∈ S, f (S.erase x)
+/-- The sum over `x ∈ U \ R` of `f (insert x R)`. -/
 def extSum (U : Finset α) (f : Finset α → ℝ) (R : Finset α) :=
   ∑ x ∈ U \ R, f (insert x R)
 
@@ -682,6 +692,7 @@ theorem sum_inside_eq {Y : Finset α} {f : (ι → α) → ℝ} (hs : Supported 
     exact ⟨σ, mem_univ _, by rw [heq]; exact hne, heq⟩
   · intros; rfl
 
+/-- The sum defining the outside in the harmonic fill calculation. -/
 noncomputable def outside (Y : Finset α) (f : (ι → α) → ℝ) (x : ι → α) : ℝ :=
   ∑ z ∈ Fintype.piFinset (fun _ : ι => (labels Y x)ᶜ), f z
 
@@ -758,6 +769,10 @@ is prescribed by the pattern. Only the second block, indexed by ι, is resampled
 
 variable {κ J : Type*} [DecidableEq κ] [Fintype κ] [DecidableEq J] [Fintype J]
 
+/--
+The split tuple given by `(e.symm.arrowCongr (Equiv.refl α)).trans
+(Equiv.sumArrowEquivProdArrow J ι α)`.
+-/
 def splitTuple (e : J ⊕ ι ≃ κ) (α : Type*) :
     (κ → α) ≃ (J → α) × (ι → α) :=
   (e.symm.arrowCongr (Equiv.refl α)).trans (Equiv.sumArrowEquivProdArrow J ι α)
@@ -774,6 +789,7 @@ private lemma free_entry (e : J ⊕ ι ≃ κ) (y : J → α) (z : ι → α) (i
     (splitTuple e α).symm (y, z) (e (.inr i)) = z i := by
   simp [splitTuple]
 
+/-- The row given by `f ((splitTuple e α).symm (y, z))`. -/
 def row (e : J ⊕ ι ≃ κ) (f : (κ → α) → ℝ) (y : J → α) (z : ι → α) : ℝ :=
   f ((splitTuple e α).symm (y, z))
 
@@ -1028,10 +1044,13 @@ namespace PrefixMixing
 
 variable {A B C G : Type*} [Fintype G] [Fintype C]
 
+/-- The cells data used by `PrefixMixing`, carrying `mass`, `nonneg`, `split_mass`, `Y`, `agree`. -/
 structure Cells (W : Walk G A B) (C : Type*) [Fintype C] where
+  /-- The mass component of `Cells`, of type `A → C → G → ℝ`. -/
   mass : A → C → G → ℝ
   nonneg : ∀ x t g, 0 ≤ mass x t g
   split_mass : ∀ x g, ∑ t, mass x t g = W.w g
+  /-- The `Y` component of `Cells`, of type `A → C → A`. -/
   Y : A → C → A
   agree : ∀ x t g, mass x t g ≠ 0 → W.p g x = Y x t
 
@@ -1039,6 +1058,7 @@ namespace Cells
 
 variable {W : Walk G A B} (D : Cells W C)
 
+/-- The sum over `g` of `D.mass x t g`. -/
 def wt (x : A) (t : C) := ∑ g, D.mass x t g
 
 lemma wt_nonneg (x : A) (t : C) : 0 ≤ D.wt x t :=
@@ -1051,6 +1071,7 @@ lemma wt_one (x : A) : ∑ t, D.wt x t = 1 := by
   exact W.total
 
 variable (s : G → Equiv.Perm B)
+/-- The action given by `(∑ g, D.mass x t g * v ((s g).symm z)) / D.wt x t`. -/
 noncomputable def action (x : A) (v : B → ℝ) (t : C) (z : B) : ℝ :=
   (∑ g, D.mass x t g * v ((s g).symm z)) / D.wt x t
 
@@ -1244,11 +1265,12 @@ theorem layer_bound [FiniteDimensional ℝ E]
 
 variable {G X Y : Type*}
 
+/-- The rows given by `EuclideanSpace ℝ X`. -/
 abbrev Rows (X : Type*) := EuclideanSpace ℝ X
 
 /-- An arbitrary weighted sum of pullbacks. In particular, the weights
 may be the difference between a symmetric law and the uniform law. -/
-def walk [Fintype G] [Fintype X] (w : G → ℝ) (a : G → Equiv.Perm X) :
+def walk [Fintype G] (w : G → ℝ) (a : G → Equiv.Perm X) :
     Rows X →ₗ[ℝ] Rows X where
   toFun f := WithLp.toLp 2 (fun x => ∑ g, w g * f (a g x))
   map_add' f h := by
@@ -1263,7 +1285,7 @@ def walk [Fintype G] [Fintype X] (w : G → ℝ) (a : G → Equiv.Perm X) :
     rw [mul_sum]
     exact sum_congr rfl fun _ _ => mul_left_comm _ _ _
 
-theorem walk_apply [Fintype G] [Fintype X] (w : G → ℝ) (a : G → Equiv.Perm X)
+theorem walk_apply [Fintype G] (w : G → ℝ) (a : G → Equiv.Perm X)
     (f : Rows X) (x : X) :
     walk w a f x = ∑ g, w g * f (a g x) := rfl
 
@@ -1282,7 +1304,11 @@ theorem walk_symmetric [Fintype G] [Fintype X]
   rw [hw, ha]
   ring
 
-def pull [Fintype X] [Fintype Y] (p : X → Y) : Rows Y →ₗ[ℝ] Rows X where
+/--
+The pull given by `WithLp.toLp 2 (fun i => f (p i)) map_add' _ _ := rfl map_smul' _ _ :=
+rfl`.
+-/
+def pull (p : X → Y) : Rows Y →ₗ[ℝ] Rows X where
   toFun f := WithLp.toLp 2 (fun i => f (p i))
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -1314,16 +1340,25 @@ theorem lift_contraction [Fintype G] [Fintype X] [Fintype Y]
 
 variable {V : Type*} {t s D : ℕ}
 
+/-- The tuple type represented by `Fin s ↪ V`. -/
 abbrev Tuple (V : Type*) (s : ℕ) := Fin s ↪ V
+/-- The layer given by `{P : Finset V // P.card = t}`. -/
 abbrev Layer (V : Type*) (t : ℕ) := {P : Finset V // P.card = t}
+/-- The entry given by `Layer V t × Tuple V s × Tuple V s`. -/
 abbrev Entry (V : Type*) (t s : ℕ) := Layer V t × Tuple V s × Tuple V s
 
+/-- The on tuple given by `(Equiv.refl (Fin s)).embeddingCongr g`. -/
 def onTuple (s : ℕ) (g : Equiv.Perm V) : Equiv.Perm (Tuple V s) :=
   (Equiv.refl (Fin s)).embeddingCongr g
 
+/--
+The on layer given by `g.finsetCongr.subtypeEquiv (by intro P; simp
+[Equiv.finsetCongr_apply])`.
+-/
 def onLayer (t : ℕ) (g : Equiv.Perm V) : Equiv.Perm (Layer V t) :=
   g.finsetCongr.subtypeEquiv (by intro P; simp [Equiv.finsetCongr_apply])
 
+/-- The on entry given by `(onLayer t g).prodCongr ((onTuple s g).prodCongr (onTuple s g))`. -/
 def onEntry (t s : ℕ) (g : Equiv.Perm V) : Equiv.Perm (Entry V t s) :=
   (onLayer t g).prodCongr ((onTuple s g).prodCongr (onTuple s g))
 
@@ -1515,9 +1550,12 @@ when at most half the labels are fixed. This is the counting step in Lemma 8.
 open Finset
 namespace BoundaryDecay
 variable {α : Type*} [DecidableEq α]
+/-- The boundary given by `S.image w \ S`. -/
 def boundary (w : Equiv.Perm α) (S : Finset α) : Finset α := S.image w \ S
+/-- The weight given by `(1 / 2 : ℝ) ^ (boundary w S).card`. -/
 noncomputable def weight (w : Equiv.Perm α) (S : Finset α) : ℝ :=
   (1 / 2 : ℝ) ^ (boundary w S).card
+/-- The touch given by `S.image w ∪ S.image w.symm`. -/
 def touch (w : Equiv.Perm α) (S : Finset α) : Finset α :=
   S.image w ∪ S.image w.symm
 
@@ -1586,6 +1624,7 @@ lemma per_point (w : Equiv.Perm α) (S : Finset α) (z : α) (hz : z ∉ S) :
     exact le_of_eq (by ring)
 
 variable [Fintype α]
+/-- The filtered set `univ.filter (fun z => w z = z)` used by `BoundaryDecay`. -/
 def fixed (w : Equiv.Perm α) := univ.filter (fun z => w z = z)
 
 lemma one_step (w : Equiv.Perm α) (S : Finset α)
@@ -1679,9 +1718,11 @@ open Finset DeletionStep
 
 variable {α : Type*} [DecidableEq α]
 
+/-- The pairing given by `(∑ S ∈ U.powersetCard m, f S * g S) / (U.powersetCard m).card`. -/
 noncomputable def pairing (U : Finset α) (m : ℕ) (f g : Finset α → ℝ) : ℝ :=
   (∑ S ∈ U.powersetCard m, f S * g S) / (U.powersetCard m).card
 
+/-- The contains given by `if A ⊆ S then 1 else 0`. -/
 def contains (A S : Finset α) : ℝ := if A ⊆ S then 1 else 0
 
 /-- Orthogonality to the spanning indicators of degree less than d. -/
@@ -2075,7 +2116,9 @@ open Finset
 namespace PrefixMixing
 variable {B : Type*} [Fintype B]
 
+/-- The sum over `i` of `∑ j, M i j * (v i * v j)`. -/
 def form (M : B → B → ℝ) (v : B → ℝ) := ∑ i, ∑ j, M i j * (v i * v j)
+/-- The sum over `i` of `∑ j, M i j ^ 2`. -/
 def frobSq (M : B → B → ℝ) := ∑ i, ∑ j, M i j ^ 2
 
 theorem form_sub (M N : B → B → ℝ) (v : B → ℝ) :
@@ -2118,6 +2161,10 @@ variable {A G C : Type*} [Fintype G] [Fintype C] {W : Walk G A B}
 namespace Cells
 variable [DecidableEq B] (D : Cells W C) (s : G → Equiv.Perm B)
 
+/--
+The sum over `t` of `∑ g, ∑ h, if s g i = s h j then D.mass x t g * D.mass x t h / D.wt x t
+else 0`.
+-/
 noncomputable def matrix (x : A) (i j : B) : ℝ :=
   ∑ t, ∑ g, ∑ h, if s g i = s h j then
     D.mass x t g * D.mass x t h / D.wt x t else 0
@@ -2149,17 +2196,23 @@ namespace PrefixMixing
 
 variable {α I J A G : Type*}
 
+/-- The postperm data in the prefix mixing construction. -/
 def postperm (I : Type*) (w : Equiv.Perm α) : Equiv.Perm (I → α) where
   toFun z i := w (z i)
   invFun z i := w.symm (z i)
   left_inv z := funext fun i => w.symm_apply_apply (z i)
   right_inv z := funext fun i => w.apply_symm_apply (z i)
 
+/-- The valid given by `Function.Injective z ∧ ∀ i j, z i ≠ x j`. -/
 def valid (x : J → α) (z : I → α) : Prop :=
   Function.Injective z ∧ ∀ i j, z i ≠ x j
 
 variable [DecidableEq I] [Fintype α]
 
+/--
+The harmonic functions of type `(∀ z, ¬ valid (X x) z → f z = 0) ∧ (∀ z i, ∑ y, f
+(Function.update z i y) = 0)`.
+-/
 def harmonic (X : A → J → α) (x : A) (f : (I → α) → ℝ) : Prop :=
   (∀ z, ¬ valid (X x) z → f z = 0) ∧
   (∀ z i, ∑ y, f (Function.update z i y) = 0)
@@ -2231,8 +2284,10 @@ open scoped RealInnerProductSpace
 noncomputable section
 variable {V X G : Type*}
 
+/-- The uniform weight given by `(Fintype.card G : ℝ)⁻¹`. -/
 def uniformWeight (G : Type*) [Fintype G] (_ : G) : ℝ := (Fintype.card G : ℝ)⁻¹
 
+/-- The centered weight given by `w g - uniformWeight G g`. -/
 def centeredWeight [Fintype G] (w : G → ℝ) (g : G) : ℝ :=
   w g - uniformWeight G g
 
@@ -2243,6 +2298,7 @@ theorem uniformWeight_sum [Fintype G] [Nonempty G] :
 
 variable [Fintype G] [Fintype X]
 
+omit [Fintype X] in
 theorem walk_sum (w : G → ℝ) (a : G → Equiv.Perm X) (f : Rows X) :
     walk w a f = ∑ g, w g • pull (a g) f := by
   ext x
@@ -2278,6 +2334,7 @@ theorem walk_preserves_sum (w : G → ℝ) (hone : ∑ g, w g = 1)
 
 variable [Group G]
 
+omit [Fintype X] in
 /-- Applying the uniform average and then relabelling fixes every value. -/
 theorem uniform_invariant (a : G → Equiv.Perm X)
     (ha : ∀ g h x, a (g * h) x = a g (a h x)) (f : Rows X) (k : G) (x : X) :
@@ -2289,6 +2346,7 @@ theorem uniform_invariant (a : G → Equiv.Perm X)
   rw [ha]
   rfl
 
+omit [Fintype X] in
 theorem uniform_absorb (w : G → ℝ) (hone : ∑ g, w g = 1)
     (a : G → Equiv.Perm X) (ha : ∀ g h x, a (g * h) x = a g (a h x))
     (f : Rows X) : walk w a (walk (uniformWeight G) a f) = walk (uniformWeight G) a f := by
@@ -2310,6 +2368,7 @@ theorem uniform_residual (a : G → Equiv.Perm X)
   rw [norm_sub_sq_real, ← he]
   linarith only [sq_nonneg ‖walk (uniformWeight G) a f‖]
 
+omit [Fintype X] in
 theorem centered_eq (w : G → ℝ) (hone : ∑ g, w g = 1)
     (a : G → Equiv.Perm X) (ha : ∀ g h x, a (g * h) x = a g (a h x))
     (f : Rows X) :
@@ -2615,6 +2674,7 @@ open Finset BoundaryDecay HarmonicFill
 
 namespace PatternDecay
 
+/-- The layer given by `↥((univ : Finset α).powersetCard s)`. -/
 abbrev Layer (α : Type*) [Fintype α] (s : ℕ) :=
   ↥((univ : Finset α).powersetCard s)
 
@@ -2652,6 +2712,7 @@ theorem ordered_weight_le (w : Equiv.Perm α) (s : ℕ)
     Fintype.card_prod, Nat.cast_mul, mul_comm (Fintype.card (Layer α s) : ℝ), mul_assoc]
   exact mul_le_mul_of_nonneg_left base (by positivity)
 
+/-- The slots type represented by `Fin (Fintype.card κ - k) ⊕ Fin k`. -/
 abbrev Slots (κ : Type*) [Fintype κ] (k : ℕ) :=
   Fin (Fintype.card κ - k) ⊕ Fin k
 
@@ -2690,14 +2751,17 @@ theorem reindexed_decay [Finite O] [Nonempty O] (w : Equiv.Perm α)
 /-! ### Ordered tuples as an underlying set with an ordering -/
 
 omit [DecidableEq α] [DecidableEq κ] in
+/-- The enumerate given by `Fintype.equivOfCardEq (by rw [Fintype.card_coe, layer_card])`. -/
 noncomputable def enumerate (A : Layer α (Fintype.card κ)) : κ ≃ ↥A.val :=
   Fintype.equivOfCardEq (by rw [Fintype.card_coe, layer_card])
 
+/-- The ordered tuple data in the pattern decay construction. -/
 noncomputable def orderedTuple (p : Layer α (Fintype.card κ) × Equiv.Perm κ) :
     κ ↪ α where
   toFun i := (enumerate p.1 (p.2 i)).val
   inj' _ _ h := p.2.injective ((enumerate p.1).injective (Subtype.ext h))
 
+/-- The entries given by `univ.image a`. -/
 def entries (a : κ ↪ α) : Finset α := univ.image a
 
 omit [DecidableEq κ] in
@@ -2745,6 +2809,7 @@ lemma ordered_bijective :
     change (enumerate A ((enumerate A).symm (r i))).val = a i
     rw [Equiv.apply_symm_apply]
 
+/-- The tuple equiv given by `(Equiv.ofBijective orderedTuple ordered_bijective).symm`. -/
 noncomputable def tupleEquiv :
     (κ ↪ α) ≃ Layer α (Fintype.card κ) × Equiv.Perm κ :=
   (Equiv.ofBijective orderedTuple ordered_bijective).symm
@@ -2889,6 +2954,7 @@ theorem sum_balanced {A B : Type*} [Fintype A] [Fintype B] {p : A → B}
 
 variable {α κ : Type*} [Fintype α] [DecidableEq α] [Fintype κ] [DecidableEq κ]
 
+/-- The image tuple given by `x.trans h.toEmbedding`. -/
 def imageTuple (x : κ ↪ α) (h : Equiv.Perm α) : κ ↪ α := x.trans h.toEmbedding
 
 omit [DecidableEq α] [DecidableEq κ] [Fintype α] [Fintype κ] in
@@ -2916,6 +2982,7 @@ theorem image_balanced [Finite α] [Finite κ] (x : κ ↪ α) : Balanced (image
     rw [hp]
     exact congrArg (fun z : κ ↪ α => z i) he
 
+/-- The fiber given by `{h : Equiv.Perm α // imageTuple x h = X}`. -/
 abbrev Fiber (x X : κ ↪ α) := {h : Equiv.Perm α // imageTuple x h = X}
 
 omit [Fintype α] [DecidableEq α] [Fintype κ] [DecidableEq κ] in
@@ -2979,6 +3046,7 @@ theorem free_balanced [Finite ι] (x X : κ ↪ α) (u : ι ↪ α)
 
 end Free
 
+/-- The conjugate given by `fun i => h.symm (w (h (x i)))`. -/
 def conjugate (w h : Equiv.Perm α) (x : κ ↪ α) : κ → α :=
   fun i => h.symm (w (h (x i)))
 
@@ -3017,6 +3085,10 @@ theorem fiber_sum (w : Equiv.Perm α) (x X : κ ↪ α) (inp out : J ⊕ ι ≃ 
 
 end Conditional
 
+/--
+The conjugate mean given by `(∑ h : Equiv.Perm α, f (conjugate w h x)) / (Fintype.card
+(Equiv.Perm α) : ℝ)`.
+-/
 noncomputable def conjugateMean (w : Equiv.Perm α) (f : (κ → α) → ℝ) (x : κ ↪ α) : ℝ :=
   (∑ h : Equiv.Perm α, f (conjugate w h x)) / (Fintype.card (Equiv.Perm α) : ℝ)
 
@@ -3078,6 +3150,7 @@ def replaceEntry (x : κ ↪ α) (i : κ) (a : ↥(available x i)) : κ ↪ α w
 def TupleHarmonic (f : (κ ↪ α) → ℝ) : Prop :=
   ∀ (x : κ ↪ α) (i : κ), ∑ a : ↥(available x i), f (replaceEntry x i a) = 0
 
+/-- The zero extend data in the conjugation construction. -/
 noncomputable def zeroExtend (f : (κ ↪ α) → ℝ) (z : κ → α) : ℝ := by
   classical
   exact if h : Function.Injective z then f ⟨z, h⟩ else 0
@@ -3090,6 +3163,10 @@ lemma extend_apply (f : (κ ↪ α) → ℝ) (x : κ ↪ α) : zeroExtend f x = 
 def conjugateInput (w h : Equiv.Perm α) (x : κ ↪ α) : κ ↪ α :=
   ((x.trans h.toEmbedding).trans w.symm.toEmbedding).trans h.symm.toEmbedding
 
+/--
+The average action given by `(∑ h : Equiv.Perm α, f (conjugateInput w h x)) / (Fintype.card
+(Equiv.Perm α) : ℝ)`.
+-/
 noncomputable def avgAction (w : Equiv.Perm α) (f : (κ ↪ α) → ℝ) (x : κ ↪ α) : ℝ :=
   (∑ h : Equiv.Perm α, f (conjugateInput w h x)) / (Fintype.card (Equiv.Perm α) : ℝ)
 
@@ -3273,8 +3350,10 @@ noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {i s : ℕ}
 
+/-- The outside given by `(univ.image x)ᶜ`. -/
 def outside (x : Fin i ↪ V) : Finset V := (univ.image x)ᶜ
 
+/-- The restrict given by `f (fun a => (z a).val)`. -/
 def restrict (x : Fin i ↪ V) (f : (Fin s → V) → ℝ)
     (z : Fin s → ↥(outside x)) : ℝ := f (fun a => (z a).val)
 
@@ -3369,6 +3448,7 @@ namespace SupersetMap
 noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] {m i s : ℕ}
 
+/-- The numerical average used in the superset map estimate. -/
 def avg (V : Type*) [Fintype V] [DecidableEq V] (m i s : ℕ) (b : ℝ) :
     Rows (Entry V m s) →ₗ[ℝ] Rows (Entry V i s) where
   toFun f := WithLp.toLp 2 (fun e =>
@@ -3488,6 +3568,7 @@ noncomputable section
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {i s m D : ℕ}
 
+/-- Identify the patterned layer by its cardinality with the corresponding layer of sets. -/
 def layerEquiv (V : Type*) [Fintype V] (i : ℕ) :
     PatternDecay.Layer V (Fintype.card (Fin i)) ≃ Layer V i where
   toFun S := ⟨S.val, (PatternDecay.layer_card S).trans (Fintype.card_fin i)⟩
@@ -3496,10 +3577,12 @@ def layerEquiv (V : Type*) [Fintype V] (i : ℕ) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-def ord (V : Type*) [Fintype V] [DecidableEq V] (i : ℕ) :
+/-- Decompose an injective tuple into its underlying set and the order of its entries. -/
+def ord (V : Type*) [Fintype V] (i : ℕ) :
     Tuple V i ≃ Layer V i × Equiv.Perm (Fin i) :=
   PatternDecay.tupleEquiv.trans ((layerEquiv V i).prodCongr (Equiv.refl _))
 
+/-- The layer element determined by the range of an injective tuple. -/
 def index (x : Tuple V i) : Layer V i := (ord V i x).1
 
 theorem index_val (x : Tuple V i) : (index x).val = univ.image x :=
@@ -3510,6 +3593,7 @@ lemma card_layer : (Fintype.card (Layer V i) : ℝ) = count V i := by
   rw [← Fintype.card_congr (layerEquiv V i)]
   simp [PatternDecay.Layer, count]
 
+omit [DecidableEq V] in
 lemma mean_index (c : ℝ) (hc1 : (∑ _x : Tuple V i, c) = 1)
     (f : Layer V i → ℝ) :
     c * ∑ x : Tuple V i, f (index x) = (∑ S, f S) / count V i := by
@@ -3526,6 +3610,7 @@ lemma mean_index (c : ℝ) (hc1 : (∑ _x : Tuple V i, c) = 1)
     _ = ((Fintype.card (Equiv.Perm (Fin i)) : ℝ) * c * count V i) * ∑ S, f S := by ring
     _ = _ := by rw [hc, one_mul]
 
+/-- Extend a matrix entry indexed by injective suffixes by zero on repeated entries. -/
 def block (E : Rows (Entry V i s)) (S : Layer V i) (z t : Fin s → V) : ℝ :=
   if hz : Function.Injective z then
     if ht : Function.Injective t then E (S, ⟨z, hz⟩, ⟨t, ht⟩) else 0
@@ -3571,6 +3656,7 @@ theorem mean_block (E : Rows (Entry V i s)) (c : ℝ)
   rw [mean_index c hc1 (fun S => frobSq (block E S)), block_norm]
   rfl
 
+/-- The relabel given by `walk σ (onEntry i s) (avg V m i s 1 M)`. -/
 def relabel (i : ℕ) (σ : Equiv.Perm V → ℝ) (M : Rows (Entry V m s)) :=
   walk σ (onEntry i s) (avg V m i s 1 M)
 
@@ -3579,6 +3665,7 @@ theorem centered_entry (σ : Equiv.Perm V → ℝ) (M : Rows (Entry V m s)) (e :
       relabel i σ M e - relabel i (uniformWeight _) M e := by
   simp only [relabel, walk_apply, centeredWeight, sub_mul, sum_sub_distrib]
 
+/-- The prefix row given by `x`. -/
 def prefixRow (x : Tuple V i) : Fin i → V := x
 
 omit [DecidableEq V] in
@@ -3669,9 +3756,15 @@ variable {G C Ω : Type*} [Fintype G] [Fintype C] [Fintype Ω]
 separate. The remaining elements need the fixed point bound only when
 their mass is nonzero. -/
 structure Quotients (Ω : Type*) [Fintype Ω] (Z : Rows (Entry V i s)) (a : ℝ) where
+  /-- The diagonal component of `Quotients`, of type `Tuple V i → ℝ`. -/
   diag : Tuple V i → ℝ
   diagonal : ∀ x, diag x ≤ a
+  /--
+  The permutation component of `Quotients`, of type `∀ x : Tuple V i, Ω → Equiv.Perm
+  ↥(Complement.outside x)`.
+  -/
   perm : ∀ x : Tuple V i, Ω → Equiv.Perm ↥(Complement.outside x)
+  /-- The mass component of `Quotients`, of type `Tuple V i → Ω → ℝ`. -/
   mass : Tuple V i → Ω → ℝ
   nonneg : ∀ x j, 0 ≤ mass x j
   total : ∀ x, ∑ j, mass x j ≤ 1
@@ -3792,7 +3885,9 @@ open Finset
 
 variable {V : Type*} [DecidableEq V] {b m : ℕ}
 
+/-- The filtered set `E.filter fun e => e.1 = v` used by `CentralizerGraph`. -/
 def leaving (E : Finset (V × V)) (v : V) := E.filter fun e => e.1 = v
+/-- The filtered set `E.filter fun e => e.2 = v` used by `CentralizerGraph`. -/
 def entering (E : Finset (V × V)) (v : V) := E.filter fun e => e.2 = v
 
 /-- All external out-neighbours, including the chosen heads. -/
@@ -3819,8 +3914,10 @@ open Finset
 namespace RotationBound
 
 variable {d k : ℕ}
+/-- The family type represented by `Fin k → Fin d → Fin d → ℝ`. -/
 abbrev Family (k d : ℕ) := Fin k → Fin d → Fin d → ℝ
 
+/-- The uniform condition `∀ i j, (∑ a, ∑ b, A i a b * A j a b) = if i = j then 1 else 0`. -/
 def Orthonormal (A : Family k d) : Prop :=
   ∀ i j, (∑ a, ∑ b, A i a b * A j a b) = if i = j then 1 else 0
 
@@ -3832,6 +3929,7 @@ def rows (A : Family k d) (i j : Fin k) (a c : Fin d) :=
 def cols (A : Family k d) (i j : Fin k) (a c : Fin d) :=
   ∑ e, A j e a * A i e c
 
+/-- The sum over `i` of `∑ j, ∑ a, ∑ c, (rows A i j a c - cols A i j a c) ^ 2`. -/
 def energy (A : Family k d) :=
   ∑ i, ∑ j, ∑ a, ∑ c, (rows A i j a c - cols A i j a c) ^ 2
 
@@ -3861,6 +3959,7 @@ namespace HarmonicSwap
 
 variable {ι α : Type*} [DecidableEq ι]
 
+/-- The sum over `R ∈ T.powerset` of `(-1 : ℝ) ^ (T.card - R.card) * F R`. -/
 noncomputable def diff (T : Finset ι) (F : Finset ι → ℝ) : ℝ :=
   ∑ R ∈ T.powerset, (-1 : ℝ) ^ (T.card - R.card) * F R
 
@@ -3896,6 +3995,7 @@ theorem sum_diff (A : Finset ι) (F : Finset ι → ℝ) :
       exact diff_insert (notMem_mono (mem_powerset.mp hT) hi) F
     rw [h, sum_sub_distrib, ih, ih, add_sub_cancel]
 
+/-- The mixing given by `fun i => if i ∈ R then x i else y i`. -/
 def mix (x y : ι → α) (R : Finset ι) : ι → α :=
   fun i => if i ∈ R then x i else y i
 
@@ -3951,6 +4051,7 @@ theorem diff_swap {T : Finset ι} {i : ι} (hi : i ∈ T)
   rw [← insert_erase hi, diff_insert (notMem_erase i T), diff_insert (notMem_erase i T),
     left, right, neg_sub]
 
+/-- The swap entry given by `(p.2 i, Function.update p.2 i p.1)`. -/
 def swapEntry (i : ι) (p : α × (ι → α)) : α × (ι → α) :=
   (p.2 i, Function.update p.2 i p.1)
 
@@ -3999,6 +4100,7 @@ lemma swapEntry_allowed {T : Finset ι} {i : ι} (hi : i ∈ T)
 
 variable [Fintype ι] [Fintype α]
 
+/-- The filtered set `by classical exact univ.filter (Allowed T i x)` used by `HarmonicSwap`. -/
 noncomputable def pairs (T : Finset ι) (i : ι) (x : ι → α) :
     Finset (α × (ι → α)) := by
   classical
@@ -4045,6 +4147,7 @@ namespace ClassField
 open LowDegree Finset
 variable {V A L : Type*} [Fintype V] [DecidableEq V] [Fintype A] [Fintype L] {m s : ℕ}
 
+/-- The numerical field used in the class field estimate. -/
 noncomputable def field (s : ℕ) (a : A → Equiv.Perm V)
     (u : Layer V m → L → A → ℝ) : Rows (Entry V m s) :=
   WithLp.toLp 2 (fun e => ∑ l, ∑ b, ∑ c,
@@ -4149,19 +4252,23 @@ open LowDegree Finset PrefixMixing
 variable {V A L : Type*} [Fintype V] [DecidableEq V] [Fintype A] [Fintype L]
   {i m s : ℕ}
 
+/-- The move given by `g.1.trans (a g.2)`. -/
 def move (a : A → Equiv.Perm V) (g : Equiv.Perm V × A) : Equiv.Perm V :=
   g.1.trans (a g.2)
 
+/-- The numerical coeff used in the class walk estimate. -/
 noncomputable def coeff (i m : ℕ) (σ : Equiv.Perm V → ℝ) (x : Tuple V i)
     (h : Equiv.Perm V) (Q : Layer V m) :=
   if (onLayer i h (MatrixTransfer.index x)).val ⊆ Q.val then
     σ h / (Fintype.card V - i).choose (m-i)
   else 0
 
+/-- The mass given by `if t.1 = g.1 then coeff i m σ x t.1 t.2.1 * u t.2.1 t.2.2 g.2 else 0`. -/
 noncomputable def mass (i : ℕ) (σ : Equiv.Perm V → ℝ) (u : Layer V m → L → A → ℝ)
     (x : Tuple V i) (t : Equiv.Perm V × Layer V m × L) (g : Equiv.Perm V × A) : ℝ :=
   if t.1 = g.1 then coeff i m σ x t.1 t.2.1 * u t.2.1 t.2.2 g.2 else 0
 
+/-- The numerical walk used in the class walk estimate. -/
 noncomputable def walk (i s : ℕ) (a : A → Equiv.Perm V)
     (σ : Equiv.Perm V → ℝ) (μ : A → ℝ)
     (hσ : ∀ h, 0 ≤ σ h) (hσ1 : ∑ h, σ h = 1)
@@ -4253,6 +4360,7 @@ theorem output_exists (a : A → Equiv.Perm V) (σ : Equiv.Perm V → ℝ)
     exact mem_map.mpr ⟨x j, mem_image_of_mem _ (mem_univ j), rfl⟩
   · exact ⟨x, fun g hg => (h ⟨g, hg⟩).elim⟩
 
+/-- The cells data in the class walk construction. -/
 noncomputable def cells (i m s : ℕ) (hi : i ≤ m) (hm : m ≤ Fintype.card V)
     (a : A → Equiv.Perm V) (σ : Equiv.Perm V → ℝ) (μ : A → ℝ)
     (hσ : ∀ h, 0 ≤ σ h) (hσ1 : ∑ h, σ h = 1)
@@ -4389,6 +4497,7 @@ noncomputable section
 variable {V A L Ω : Type*} [Fintype V] [DecidableEq V] [Fintype A] [Fintype L]
     [Fintype Ω] {i m s D : ℕ}
 
+/-- The weights given by `if label Q b = l then ν b else 0`. -/
 def weights (label : Layer V m → A → L) [DecidableEq L] (ν : A → ℝ)
     (Q : Layer V m) (l : L) (b : A) : ℝ := if label Q b = l then ν b else 0
 

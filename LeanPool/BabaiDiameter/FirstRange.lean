@@ -183,7 +183,9 @@ variable {V J : Type} [Fintype V] [DecidableEq V] [Fintype J] [DecidableEq J]
 
 variable {ξ ν : Prob V}
 
+/-- The err given by `1000 * i * a ^ 9 * t`. -/
 def err (i : ℕ) (a t : ℝ) := 1000 * i * a ^ 9 * t
+/-- The loss given by `20 * a * i * t + 22 * t ^ 2 / n`. -/
 def loss (n : ℝ) (i : ℕ) (a t : ℝ) := 20 * a * i * t + 22 * t ^ 2 / n
 
 lemma err_small {m : ℝ} {i : ℕ} (hm : 1 ≤ m) (hi : (i : ℝ) ≤ 5 * m)
@@ -228,6 +230,7 @@ lemma err_step {i : ℕ} {n y z e : ℝ} (hn : 0 < n) (hd : 0 ≤ d) (ht : 0 ≤
   push_cast
   linarith only [hz, h₁, mul_le_mul_of_nonneg_left hy hd]
 
+/-- The built data used by `Block`, carrying `labels`, `size`, `point`, `low`, `high`. -/
 structure Built (S : Scheme V) (ξ ν : Prob V) (ℓ i : ℕ) (a t : ℝ) : Prop where
   labels : Fintype.card S.K = 1 + i * (ℓ * 16)
   size : ∀ j, ((S.U j).card : ℝ) ≤ t
@@ -279,6 +282,7 @@ noncomputable section
 open Four
 variable {V : Type} [Fintype V] [DecidableEq V] {k j : ℕ} {σ : Prob V}
 
+/-- The lists functions of type `E.image (fun z : Tuple V k => (z : Fin k → V))`. -/
 def lists (E : Finset (Tuple V k)) : Finset (Fin k → V) :=
   E.image (fun z : Tuple V k => (z : Fin k → V))
 
@@ -326,6 +330,7 @@ theorem change_lists (E : Finset (Tuple V k)) (g : Equiv.Perm V) :
   change |bit (lists E) z - bit (lists E) (onTuple k g z)| = _
   rw [bit_lists, bit_lists]
 
+/-- The line given by `i.succAboveEmb`. -/
 def line (i : Fin (k + 1)) : Fin k ↪ Fin (k + 1) := i.succAboveEmb
 
 lemma replace_le (F : Finset (Tuple V (k + 1))) (i : Fin (k + 1)) (D : ℝ) (hd : 0 ≤ D)
@@ -352,6 +357,7 @@ lemma replace_le (F : Finset (Tuple V (k + 1))) (i : Fin (k + 1)) (D : ℝ) (hd 
     exact le_trans (Nat.cast_le.mpr ((card_le_card hh).trans card_image_le)) (h ((line i).trans x))
   · simpa [not_nonempty_iff_eq_empty.mp ht] using hd
 
+/-- The marked given by `F \ discard E a (line i)`. -/
 def marked (E F : Finset (Tuple V (k + 1))) (a : ℝ) (i : Fin (k + 1)) :=
   F \ discard E a (line i)
 
@@ -522,6 +528,7 @@ variable {V : Type} [Fintype V] [DecidableEq V]
     {S : Finset (Perm V)} {R i : ℕ} {P : Tuple V i}
     {A B : Path V} {c : Costs (Fintype.card V) (N P)} {j : ℕ}
 
+/-- The room given by `B.Ok (outside P) (2 * c.L-j)`. -/
 def Room (c : Costs (Fintype.card V) (N P)) (B : Path V) (j : ℕ) :=
   B.Ok (outside P) (2 * c.L-j)
 
@@ -536,10 +543,12 @@ theorem Room.step (h : Room c B (j + 1)) (k : Shade) {y : V}
   have hh := h.next k hy
   rwa [Nat.cast_succ, show 2 * c.L-((j : ℝ) + 1) + 1 = 2 * c.L-j by ring] at hh
 
+/-- The game given by `run w.κ (outside P) (factor w) A B j f`. -/
 def game (w : Witness S R P) (A B : Path V)
     (j : ℕ) (f : Board V → V → ℝ) :=
   run w.κ (outside P) (factor w) A B j f
 
+/-- The reward given by `1 + if z = x then c.bonus else 0`. -/
 def reward (c : Costs (Fintype.card V) (N P)) (x z : V) : ℝ :=
   1 + if z = x then c.bonus else 0
 
@@ -791,12 +800,16 @@ lemma sum_perm (f : Finset V → ℝ) :
     exact Equiv.sum_comp (onTuple k b) (fun X => f (pre X j))
   simp only [← mul_sum, he,← sum_mul, μ.total, one_mul]
 
+/-- The numerical input used in the hex prefix estimate. -/
 def Input (a : ℝ) :=
   (∑ X, μ.E (fun b => loss (Fintype.card V) (row μ (pre X j) b (X j)))) ≤
     size V k * (a * log (Fintype.card V))
 
+/-- The estimate data used by `HexPrefix`, carrying `D`, `e`, `nn`, `small`, `rows`. -/
 structure Estimate (a : ℝ) where
+  /-- The `D` component of `Estimate`, of type `Extend V`. -/
   D : Extend V
+  /-- The `e` component of `Estimate`, of type `Finset V → ℝ`. -/
   e : Finset V → ℝ
   nn : ∀ Y, 0 ≤ e Y
   small : ∑ X, e (pre X j) * (log (Fintype.card V) + 1) ≤ size V k
@@ -807,6 +820,7 @@ structure Estimate (a : ℝ) where
     ∑ t, draw μ σ D (pre X j) t * collision (Fintype.card V) (trans μ t x) (trans μ t z)
       ≤ 4 + e (pre X j)
 
+/-- The actual data in the hex prefix construction. -/
 def actual {a : ℝ} (hin : Input μ j a) (E : Estimate μ σ j a) :
     View ((μ.thenP σ).thenP μ) j a (Tuple V k × Perm V) (Trial V) where
   X := Prod.fst
@@ -871,6 +885,7 @@ open Real Equiv LowDegree Finset Law WordBall MatrixTransfer
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {m i : ℕ}
 
+/-- The numerical fill used in the hex prefix estimate. -/
 def fill (V : Type) [Fintype V] [DecidableEq V] {i m : ℕ}
     (hi : i ≤ m) (hm : m ≤ Fintype.card V) : Extend V where
   d Y q := if Y.card = i then
@@ -937,9 +952,11 @@ lemma fill_move (h : Perm V) (Y q : Finset V) :
     exact h.injective hu' ▸ hu
   simp only [fill, card_image_of_injective _ h.injective, he, hq]
 
+/-- The average rel given by `σ.E (fun h => ∑ q, D.d (Y.image h) q * F q (h x) (h z))`. -/
 def avgRel (Y : Finset V) (x z : V) :=
   σ.E (fun h => ∑ q, D.d (Y.image h) q * F q (h x) (h z))
 
+/-- The fields given by `WithLp.toLp 2 fun e => F e.1.val (e.2.1 0) (e.2.2 0)`. -/
 def fields (F : Finset V → V → V → ℝ) (m : ℕ) : Rows (Entry V m 1) :=
   WithLp.toLp 2 fun e => F e.1.val (e.2.1 0) (e.2.2 0)
 
@@ -992,6 +1009,7 @@ lemma col_one (q : Finset V) (g : Perm V) (y : V) : ∑ x, row μ q g x y = 1 :=
     simp
   simp only [he, Prob.total]
 
+/-- The sum over `y` of `row μ q g x y * row μ q g z y`. -/
 def overlap (q : Finset V) (g : Perm V) (x z : V) :=
   ∑ y, row μ q g x y * row μ q g z y
 
@@ -1003,7 +1021,9 @@ lemma overlap_one (q : Finset V) (g : Perm V) (x : V) : ∑ z, overlap μ q g x 
   rw [sum_comm]
   simp only [← mul_sum, col_one, mul_one, row_one]
 
+/-- The g given by `μ.E (fun g => overlap μ q g x z)`. -/
 def G (q : Finset V) (x z : V) := μ.E (fun g => overlap μ q g x z)
+/-- The j given by `μ.E (fun g => loss (Fintype.card V) (row μ q g x) / log (Fintype.card V))`. -/
 def J (q : Finset V) (x _z : V) :=
   μ.E (fun g => loss (Fintype.card V) (row μ q g x) / log (Fintype.card V))
 
@@ -1068,14 +1088,24 @@ lemma fresh_eq {q : Finset V} {g b : Perm V} (hg : p.w g ≠ 0)
   intro u
   simp only [fresh,← ht, hp, he,↓reduceIte]
 
+/-- The points given by `univ.image P`. -/
 def points (P : Tuple V i) := univ.image P
 
+/--
+The log weight given by `excess (Fintype.card V) (row p (points P) g x y) / log (Fintype.card
+V)`.
+-/
 def logWeight (p : Prob V) (P : Tuple V i) (g : Perm V) (x y : V) :=
   excess (Fintype.card V) (row p (points P) g x y) / log (Fintype.card V)
 
+/-- The sum over `x ∈ outside P` of `logWeight p P g x (g x)`. -/
 def grade (p : Prob V) (P : Tuple V i) (g : Perm V) :=
   ∑ x ∈ outside P, logWeight p P g x (g x)
 
+/--
+The sum over `x ∈ outside P` of `p.E (fun g => loss (Fintype.card V) (row p (points P) g
+x))`.
+-/
 def meanLoss (p : Prob V) (P : Tuple V i) :=
   ∑ x ∈ outside P, p.E (fun g => loss (Fintype.card V) (row p (points P) g x))
 
@@ -1217,6 +1247,7 @@ open Real Finset Equiv Law LowDegree _root_.BabaiDiameter.Complement
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {k i m : ℕ}
 
+/-- The first given by `(Fin.castLEEmb j.isLt.le).trans X`. -/
 def first (X : Tuple V k) (j : Fin k) : Tuple V j.val :=
   (Fin.castLEEmb j.isLt.le).trans X
 
@@ -1231,11 +1262,13 @@ lemma first_set (X : Tuple V k) (j : Fin k) :
   · rintro ⟨i, h, rfl⟩
     exact ⟨⟨i.val, h⟩, rfl⟩
 
+omit [DecidableEq V] in
 lemma size_pos (hk : k ≤ Fintype.card V) : 0 < size V k := by
   have h : Nonempty (Tuple V k) := Function.Embedding.nonempty_of_card_le
     (by rw [Fintype.card_fin]; exact hk)
   exact Nat.cast_pos.mpr (Fintype.card_pos_iff.mpr h)
 
+/-- The av given by `(size V k)⁻¹ * ∑ X, f X`. -/
 def av (f : Tuple V k → ℝ) := (size V k)⁻¹ * ∑ X, f X
 
 lemma av_unif (X : Tuple V k) (f : Tuple V k → ℝ) :
@@ -1243,8 +1276,10 @@ lemma av_unif (X : Tuple V k) (f : Tuple V k → ℝ) :
   rw [Prob.E_unif,← mul_sum]
   rfl
 
+omit [DecidableEq V] in
 lemma av_prefix (hk : k ≤ Fintype.card V) (j : Fin k) (f : Tuple V j.val → ℝ) :
     av (fun X => f (first X j)) = av f := by
+  classical
   obtain ⟨X⟩ : Nonempty (Tuple V k) := Function.Embedding.nonempty_of_card_le
     (by rw [Fintype.card_fin]; exact hk)
   rw [← av_unif X,← av_unif (first X j)]
@@ -1407,6 +1442,7 @@ open Start Real
 variable {V J : Type} [Fintype V] [DecidableEq V] [Fintype J] [DecidableEq J]
   {A : (J → V) → Finset (V × V)} {d a t : ℝ} {p : Prob V}
 
+/-- The target data used by `Block`, carrying `labels`, `size`, `mean`, `low`, `high`. -/
 structure Target (S : Scheme V) (ξ ν : Prob V) (t θ : ℝ) : Prop where
   labels : (Fintype.card S.K : ℝ) ≤ 10 ^ 25 * log (Fintype.card V)
   size : ∀ j, ((S.U j).card : ℝ) ≤ t
@@ -1518,16 +1554,21 @@ noncomputable section
 
 variable {V : Type} [Fintype V] [DecidableEq V] {ℓ : ℕ}
 
+/-- The pack given by `Fin.cons z (Fin.cons x u)`. -/
 def pack (u : Fin ℓ → V) (z x : V) : Fin (ℓ + 2) → V := Fin.cons z (Fin.cons x u)
 
+/-- The graph given by `bit (lists F) (pack u z x)`. -/
 def graph (F : Finset (Tuple V (ℓ + 2))) (u : Fin ℓ → V) (z x : V) :=
   bit (lists F) (pack u z x)
 
+/-- The sites given by `line i.succ.succ`. -/
 def sites (ℓ : ℕ) (i : Fin ℓ) : Fin (ℓ + 1) ↪ Fin (ℓ + 2) := line i.succ.succ
 
+/-- The edges given by `cleaned E a (line 0) (line (Fin.succ 0)) (sites ℓ)`. -/
 def edges (E : Finset (Tuple V (ℓ + 2))) (a : ℝ) : Finset (Tuple V (ℓ + 2)) :=
   cleaned E a (line 0) (line (Fin.succ 0)) (sites ℓ)
 
+/-- The good edge given by `graph (marked E (edges E a) a i.succ.succ)`. -/
 def goodEdge (E : Finset (Tuple V (ℓ + 2))) (a : ℝ) (i : Fin ℓ) :=
   graph (marked E (edges E a) a i.succ.succ)
 
@@ -1625,8 +1666,10 @@ variable {V : Type} [Fintype V] [DecidableEq V] {ℓ : ℕ}
 
 open Real
 
+/-- The cap given by `(1 + a) * meanDegree E (ℓ + 1)`. -/
 def cap (E : Finset (Tuple V (ℓ + 2))) (a : ℝ) := (1 + a) * meanDegree E (ℓ + 1)
 
+/-- The regular data used by `Start`, carrying `enough`, `frac`, `loss`, `full`, `bound`. -/
 structure Regular (E : Finset (Tuple V (ℓ + 2))) (a : ℝ) (σ ξ ν : Prob V) : Prop where
   enough : 1 ≤ cap E a
   frac : 2 * meanDegree E (ℓ + 1) ≤ Fintype.card V
@@ -1918,15 +1961,22 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {r : ℕ}
     {E : Finset (Tuple V (r + 3 + 2))} {a : ℝ} {σ ξ ν : Prob V}
 
+/-- The density given by `meanDegree E (r + 3 + 1) / (Fintype.card V : ℝ)`. -/
 def density (E : Finset (Tuple V (r + 3 + 2))) :=
   meanDegree E (r + 3 + 1) / (Fintype.card V : ℝ)
 
+/-- The array given by `fun x p z => graph F (Fin.append Y p) z x`. -/
 def array (F : Finset (Tuple V (r + 3 + 2))) (Y : Fin r → V) : Kernel V :=
   fun x p z => graph F (Fin.append Y p) z x
 
+/-- The raw given by `center (array (edges E a) Y)`. -/
 def raw (E : Finset (Tuple V (r + 3 + 2))) (a : ℝ) (Y : Fin r → V) : Kernel V :=
   center (array (edges E a) Y)
 
+/--
+The raw input data used by `Observe`, carrying `regular`, `positive`, `small`, `degree`,
+`room`.
+-/
 structure RawInput (E : Finset (Tuple V (r + 3 + 2))) (a : ℝ) (σ ξ ν : Prob V) : Prop where
   regular : Regular E a σ ξ ν
   positive : 0 < a
@@ -2024,9 +2074,11 @@ open Finset Equiv LowDegree Start Five
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {r : ℕ}
 
+/-- The packed given by `Start.pack (Fin.append Y p) z x`. -/
 def packed (Y : Fin r → V) (p : Test V) (x z : V) :=
   Start.pack (Fin.append Y p) z x
 
+/-- The cons last given by `(Equiv.prodComm _ _).trans (Fin.consEquiv (fun _ => V))`. -/
 def consLast (V : Type) (k : ℕ) : ((Fin k → V) × V) ≃ (Fin (k + 1) → V) :=
   (Equiv.prodComm _ _).trans (Fin.consEquiv (fun _ => V))
 
@@ -2215,12 +2267,15 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {r : ℕ}
     {E : Finset (Tuple V (r + 3 + 2))} {a : ℝ} {σ ξ ν : Prob V}
 
+/-- The sum over `z` of `array F Y x p z`. -/
 def rowCount (F : Finset (Tuple V (r + 3 + 2))) (Y : Fin r → V) (p : Test V) (x : V) :=
   ∑ z, array F Y x p z
 
+/-- The sum over `x` of `array F Y x p z`. -/
 def colCount (F : Finset (Tuple V (r + 3 + 2))) (Y : Fin r → V) (p : Test V) (z : V) :=
   ∑ x, array F Y x p z
 
+/-- The sum over `p` of `∑ x, rowCount F Y p x`. -/
 def edgeCount (F : Finset (Tuple V (r + 3 + 2))) (Y : Fin r → V) :=
   ∑ p, ∑ x, rowCount F Y p x
 
@@ -2342,6 +2397,10 @@ open Start Code
 variable {V : Type} [Fintype V] [DecidableEq V] {ℓ q : ℕ}
   {E : Finset (Tuple V (ℓ + 2))} {a d : ℝ} {ρ : Prob V}
 
+/--
+The filtered set `univ.filter fun e => pack (Code.select P w) e.1 e.2 ∈ lists F` used by
+`Batch`.
+-/
 def sampled (F : Finset (Tuple V (ℓ + 2))) (w : Word ℓ) (P : Pool V ℓ) : Edges V :=
   univ.filter fun e => pack (Code.select P w) e.1 e.2 ∈ lists F
 
@@ -2887,6 +2946,7 @@ open RotationWord Real
 noncomputable section
 variable {J E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
+/-- The cut data used by `Hexagon`, carrying `nonneg`, `step`, `down`, `up`, `sharp`. -/
 structure Cut (A : Action J E) (U : Submodule ℝ E) (B : Action J U) (δ : ℝ) : Prop where
   nonneg : 0 ≤ δ
   step : ∀ a, B.step a = U.orthogonalProjectionOnto (A.step a)
@@ -2994,6 +3054,10 @@ theorem norm_split (Q : Submodule ℝ E) (x : E) :
 
 namespace Polar
 
+/--
+The restricted given by `Q.orthogonalProjectionOnto.toLinearMap.comp
+(V.toLinearEquiv.toLinearMap.comp Q.subtype)`.
+-/
 def restricted (Q : Submodule ℝ E) (V : Rot E) : Q →ₗ[ℝ] Q :=
   Q.orthogonalProjectionOnto.toLinearMap.comp (V.toLinearEquiv.toLinearMap.comp Q.subtype)
 
@@ -3102,6 +3166,7 @@ noncomputable section
 variable {J E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E]
 
+/-- The remainder given by `c - Q.starProjection c`. -/
 def remainder (Q : Submodule ℝ E) (c : E) := c - Q.starProjection c
 
 lemma remainder_norm (Q : Submodule ℝ E) (c : E) : ‖remainder Q c‖ ≤ ‖c‖ := by
@@ -3202,12 +3267,14 @@ namespace Hexagon
 open Real Diameter WordBall Equiv
 open scoped Pointwise
 
+/-- The existence condition on graph bound used in the hexagon argument. -/
 def GraphBound : Prop :=
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n →
       ∀ S : Set (alternatingGroup (Fin n)), Subgroup.closure S = ⊤ →
         (SimpleGraph.mulCayley S).Connected ∧
         ((SimpleGraph.mulCayley S).diam : ℝ) ≤ exp (C * log n * log (2 + log (log n)))
 
+/-- The existence condition on word bound used in the hexagon argument. -/
 def WordBound : Prop :=
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n →
       ∀ S : Finset (Perm (Fin n)),
@@ -3226,6 +3293,7 @@ namespace BabaiDiameter
 namespace Hexagon
 open Equiv Real SimpleGraph
 
+/-- The existence condition on symmetric graph bound used in the hexagon argument. -/
 def SymmetricGraphBound : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n →
     ∀ S : Set (Perm (Fin n)), Subgroup.closure S = ⊤ →
@@ -3467,6 +3535,7 @@ variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
 
 open Induct
 
+/-- The scene data used by `HexPrefix`, carrying `H`, `hR`, `ht`, `he`, `hT`. -/
 structure Scene (S : Finset (Perm V)) (R : ℕ) (η T : ℝ) : Prop where
   H : Frame S
   hR : 1 ≤ R
@@ -3677,6 +3746,7 @@ lemma fill_average (hY : Y.card = i) (f : Finset V → ℝ) :
       exact congrArg (D.d Y q * ·) (average_set q (fill_card hi hm hY hq) f)
     _ = _ := by rw [← sum_mul, D.one, one_mul]
 
+/-- The sum over `x ∈ qᶜ` of `μ.E (fun g => loss (Fintype.card V) (row μ q g x))`. -/
 def traceLoss (μ : Prob V) (q : Finset V) :=
   ∑ x ∈ qᶜ, μ.E (fun g => loss (Fintype.card V) (row μ q g x))
 
@@ -3884,6 +3954,7 @@ lemma avg_le_one (D : Extend V) (σ : Prob V) {F : Finset V → V → V → ℝ}
     mul_le_mul_of_nonneg_left (h q (g x) (g z)) (D.nn (Y.image g) q)).trans_eq ?_
   rw [← sum_mul, D.one, one_mul]
 
+/-- The penalty given by `if Y ∈ A.image points then (0 : ℝ) else Fintype.card V`. -/
 def penalty (A : Finset (Tuple V i)) (Y : Finset V) :=
   if Y ∈ A.image points then (0 : ℝ) else Fintype.card V
 
@@ -3922,6 +3993,7 @@ lemma penalty_small (hk : k ≤ Fintype.card V) (j : Fin k)
   simp only [f, n, points, first_set] at hf
   exact hf
 
+/-- The regular data used by `HexPrefix`, carrying `row`, `pair`. -/
 structure Regular (D : Extend V) (μ σ : Prob V) (a : ℝ) (P : Tuple V i) : Prop where
   row : ∀ x, x ∉ points P → avgRel D σ (J μ) (points P) x x ≤ a
   pair : ∀ x z, x ≠ z → x ∉ points P → z ∉ points P →
@@ -3959,6 +4031,7 @@ theorem from_regular (hk : k ≤ Fintype.card V) (j : Fin k)
     exact (mul_le_of_le_one_right (Nat.cast_nonneg _)
       (avg_le_one D σ (G_le μ) _ _ _)).trans (le_add_of_nonneg_left (by norm_num))
 
+/-- The uniform condition on matches used in the hex prefix argument. -/
 def Matches (D : Extend V) (σ : Prob V) (F : Finset V → V → V → ℝ)
     (P : Tuple V i) :=
   ∀ x z : V, |avgRel D σ F (points P) x z -
@@ -4216,6 +4289,7 @@ section
 namespace Hexagon
 open Law LowDegree Start Observe Real
 
+/-- The uniform condition on matrices used in the hexagon argument. -/
 def Matrices : Prop :=
   ∀ {V : Type} [Fintype V] [DecidableEq V] {r : ℕ}
     (σ ξ ν : Prob V) (E : Finset (Tuple V (r + 3 + 2))) (δ : ℝ),
@@ -4255,6 +4329,7 @@ and over the two groups. The word bound is for the alternating group.
 -/
 namespace HexagonSpecification
 
+/-- The existence condition on claim used in the hexagon specification argument. -/
 def claim : Prop :=
     ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 3 ≤ n →
       (∀ S : Set (alternatingGroup (Fin n)), Subgroup.closure S = ⊤ →

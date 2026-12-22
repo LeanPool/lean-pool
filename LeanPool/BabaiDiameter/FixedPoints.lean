@@ -26,6 +26,7 @@ noncomputable section
 
 variable {α : Type} [DecidableEq α] {θ d : ℝ}
 
+/-- The fee given by `θ ^ (boundary w S).card`. -/
 def fee (θ : ℝ) (w : Perm α) (S : Finset α) := θ ^ (boundary w S).card
 
 lemma fee_nn (hθ : 0 < θ) (w : Perm α) (S : Finset α) : 0 ≤ fee θ w S := by
@@ -67,6 +68,7 @@ lemma unit (hθ : 0 < θ) (hθ' : θ ≤ 1) (w : Perm α) (S : Finset α) (z : �
 
 variable [Fintype α]
 
+/-- The window data used by `Variable`, carrying `pos`, `unit`, `nn`, `step`, `size`. -/
 structure Window (w : Perm α) (s : ℕ) (θ d : ℝ) : Prop where
   pos : 0 < θ
   unit : θ ≤ 1
@@ -379,6 +381,7 @@ lemma lifted_sum (x : Tuple V i) (v : (Fin s → V) → ℝ)
     ⟨fun k => ⟨z k, mem_outside.mpr (h.2 k)⟩, fun _ _ heq => h.1 (congrArg Subtype.val heq)⟩
   exact hz (mem_image.mpr ⟨w, mem_univ _, rfl⟩)
 
+/-- The ext given by `Perm.subtypeCongr (p := fun x => x ∈ outside P) h (Equiv.refl _)`. -/
 def ext (h : Perm ↥(outside P)) : Perm V :=
   Perm.subtypeCongr (p := fun x => x ∈ outside P) h (Equiv.refl _)
 
@@ -608,20 +611,27 @@ namespace Regular
 variable {V X : Type} [Fintype V] [DecidableEq V]
   {n a e T : ℝ} (F : X → Finset V) (D : Finset X)
 
+/--
+The bad given by `n ^ e * (U ∩ F x).card * (U ∩ F y).card < (((U ∩ F x) ∩ (U ∩ F y)).card :
+ℝ) * U.card`.
+-/
 def bad (n e : ℝ) (U : Finset V) (x y : X) : Prop :=
   n ^ e * (U ∩ F x).card * (U ∩ F y).card <
     (((U ∩ F x) ∩ (U ∩ F y)).card : ℝ) * U.card
 
+/-- The filtered set `by classical exact A.filter (bad F n e U x)` used by `Regular`. -/
 def partners (n e : ℝ) (U : Finset V) (A : Finset X) (x : X) : Finset X := by
   classical
   exact A.filter (bad F n e U x)
 
+/-- The stage data used by `Regular`, carrying `sub`, `full`, `mass`, `density`. -/
 structure Stage (n a e T : ℝ) (j : ℕ) (U : Finset V) (A : Finset X) : Prop where
   sub : A ⊆ D
   full : n ^ (1-a * j) ≤ (U.card : ℝ)
   mass : n ^ (-a * T * j) * D.card ≤ (A.card : ℝ)
   density : ∀ x ∈ A, n ^ (-a + e * j) * U.card ≤ ((U ∩ F x).card : ℝ)
 
+/-- The result data used by `Regular`, carrying `sub`, `full`, `mass`, `density`, `typical`. -/
 structure Result (n a e T : ℝ) (U : Finset V) (A : Finset X) : Prop where
   sub : A ⊆ D
   full : n ^ (1-a * (a / e)) ≤ (U.card : ℝ)
@@ -815,18 +825,23 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V]
 
 open scoped Classical in
+/-- The regions given by `BoundaryDecay.fixed c`. -/
 abbrev regions (c : Perm V) : Finset V := BoundaryDecay.fixed c
 
 open scoped Classical in
+/-- The clash given by `q < (fixed (y⁻¹ * x) : ℝ)`. -/
 def clash (q : ℝ) (x y : Perm V) : Prop := q < (fixed (y⁻¹ * x) : ℝ)
 open scoped Classical in
+/-- The filtered set `D.filter (clash q x)` used by `ManyStep`. -/
 def closePairs (D : Finset (Perm V)) (q : ℝ) (x : Perm V) := D.filter (clash q x)
 
 open scoped Classical in
+/-- The uniform condition `∀ x ∈ D, ((closePairs D q x).card : ℝ) ≤ τ * D.card`. -/
 def Thin (D : Finset (Perm V)) (q τ : ℝ) :=
   ∀ x ∈ D, ((closePairs D q x).card : ℝ) ≤ τ * D.card
 
 open scoped Classical in
+/-- The bundle data in the many step construction. -/
 def bundle (A : Finset (Perm V)) [Nonempty (↥A)] (U : Finset V) : Family V (↥A) where
   p := Mean.uniform
   c x := x.val
@@ -864,6 +879,7 @@ lemma Result.thin (h : Result regions D n a e T U A) (hn : 1 < n)
       exact mul_le_mul_of_nonneg_left h.mass (by positivity)
 
 open scoped Classical in
+/-- The wide data used by `Regular`, carrying `pos`, `rich`, `width`. -/
 structure Wide (U : Finset V) (A : Finset (Perm V)) (i : ℕ) : Prop where
   pos : ∀ x ∈ A, 0 < ((U ∩ regions x).card : ℝ)
   rich : ∀ x ∈ A, i ≤ (U ∩ regions x).card
@@ -952,13 +968,20 @@ namespace PolyDiam.ManyStep
 open Equiv Finset Real LowDegree PrefixMixing Law MatrixTransfer
 noncomputable section
 
+/-- The alpha given by `(r ^ 8)⁻¹`. -/
 def alpha (r : ℝ) := (r ^ 8)⁻¹
+/-- The beta given by `(r ^ 12)⁻¹`. -/
 def beta (r : ℝ) := (r ^ 12)⁻¹
+/-- The charge given by `(r ^ 2)⁻¹`. -/
 def charge (r : ℝ) := (r ^ 2)⁻¹
+/-- The extra given by `1 / (10 ^ 7 * r ^ 13)`. -/
 def extra (r : ℝ) := 1 / (10 ^ 7 * r ^ 13)
+/-- The depth given by `1 / (1000 * r)`. -/
 def depth (r : ℝ) := 1 / (1000 * r)
+/-- The toll given by `n ^ (-(1 / 10 ^ 8 : ℝ) * beta r * k)`. -/
 def toll (n r k : ℝ) := n ^ (-(1 / 10 ^ 8 : ℝ) * beta r * k)
 
+/-- The scale data used by `ManyStep`, carrying `base`, `root`, `level`, `low`, `top`. -/
 structure Scale (n k r T : ℝ) : Prop where
   base : 12 ≤ n
   root : 100 ≤ n ^ ((1 : ℝ) / 10)
@@ -1320,6 +1343,7 @@ open WordBall
 variable {V : Type} [Fintype V] [DecidableEq V] {S D : Finset (Perm V)}
   {W k : ℕ} {r : ℝ}
 
+/-- The candidate data used by `ManyStep`, carrying `sub`, `pos`, `fixed`, `thin`. -/
 structure Candidate (S : Finset (Perm V)) (W : ℕ) (D : Finset (Perm V)) (r : ℝ) : Prop where
   sub : D ⊆ ball S (10 * W)
   pos : D.Nonempty
@@ -1393,11 +1417,13 @@ open Diameter WordBall Sixteen Hexagon Hexagon.Induct
 
 variable {V : Type} [Fintype V] [DecidableEq V]
 
+/-- The existence condition on sources used in the many step argument. -/
 def Sources (S : Finset (Perm V)) (W : ℕ) :=
   ∃ B : Finset (Perm V), B ⊆ ball S (5 * W) ∧
     (Fintype.card V : ℝ) ^ (exponent S W / 200000) ≤ (B.card : ℝ) ∧
     ∀ x ∈ B, (Fintype.card V : ℝ) ^ (1-tau) ≤ (fixed x : ℝ)
 
+/-- The uniform condition on abundance used in the many step argument. -/
 def Abundance (n₀ : ℕ) :=
   ∀ {V : Type} [Fintype V] [DecidableEq V] (S : Finset (Perm V)) (U W k : ℕ),
     n₀ ≤ Fintype.card V → Start S U → U ≤ W → Many S W →
@@ -1406,6 +1432,7 @@ def Abundance (n₀ : ℕ) :=
     ((ball S (30 * W)).card : ℝ) ≤ ((ball S W).card : ℝ) ^ (1 + (1 : ℝ) / 10 ^ 26) →
     ¬Small S (30 * W) → Sources S W
 
+/-- The uniform condition on limit used in the many step argument. -/
 def Limit (S : Finset (Perm V)) (W k : ℕ) :=
   ∀ (D : Finset (Perm V)) (a : ℝ), 0 < a → a ≤ tau →
     D ⊆ ball S (10 * W) →
@@ -1430,7 +1457,9 @@ namespace PolyDiam.ManyStep
 open Equiv Finset Real LowDegree PrefixMixing Law MatrixTransfer
 noncomputable section
 
+/-- The next r given by `101 / 100 * r`. -/
 def nextR (r : ℝ) := 101 / 100 * r
+/-- The reserve given by `1 / 250000 + 100 * charge r`. -/
 def reserve (r : ℝ) := 1 / 250000 + 100 * charge r
 
 lemma reprice {r : ℝ} (hr : 10 ^ 20 ≤ r) :
@@ -1518,6 +1547,7 @@ variable {V : Type} [Fintype V] [DecidableEq V] {S B : Finset (Perm V)}
   {W : ℕ} {r : ℝ} {c : Perm V}
 
 open scoped Classical in
+/-- The translate given by `B.image fun x => c⁻¹ * x`. -/
 def translate (B : Finset (Perm V)) (c : Perm V) := B.image fun x => c⁻¹ * x
 
 open scoped Classical in
@@ -1544,6 +1574,7 @@ lemma thin_translate {q p : ℝ} (h : Thin B q p) (c : Perm V) :
   exact h x hx
 
 open scoped Classical in
+/-- The pool data used by `ManyStep`, carrying `sub`, `center`, `size`, `fixed`, `rate`. -/
 structure Pool (S B : Finset (Perm V)) (W : ℕ) (r : ℝ) (c : Perm V) : Prop where
   sub : B ⊆ ball S (5 * W)
   center : c ∈ ball S (5 * W)
@@ -1769,6 +1800,7 @@ open Diameter WordBall Sixteen Hexagon Hexagon.Induct Hexagon.Anchor HexPrefix
 variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
   {R i k : ℕ} {T : ℝ}
 
+/-- The plateau data used by `Entropy`, carrying `H`, `hT`, `low`, `high`, `small`. -/
 structure Plateau (S : Finset (Perm V)) (R : ℕ) (T : ℝ) : Prop where
   H : Frame S
   hT : T = exponent S R
@@ -2092,7 +2124,12 @@ variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
 
 open Eleven
 
+/-- The threshold given by `n ^ ((1-1 / 10 ^ 7) * T)`. -/
 def threshold (n T : ℝ) := n ^ ((1-1 / 10 ^ 7) * T)
+/--
+The filtered set `univ.filter fun X : Tuple V j => threshold (Fintype.card V) T ≤ ((imagesOf
+S R X).card : ℝ)` used by `Entropy`.
+-/
 def popular (S : Finset (Perm V)) (R j : ℕ) (T : ℝ) :=
   univ.filter fun X : Tuple V j => threshold (Fintype.card V) T ≤ ((imagesOf S R X).card : ℝ)
 
@@ -2160,6 +2197,7 @@ variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
 
 variable {σ : Prob V} {δ : ℝ}
 
+/-- The occupation given by `(Mean.law σ).E fun g => gate (regions w) (onTuple i g⁻¹ P)`. -/
 def occupation (σ : Prob V) (w : Perm V) (P : Tuple V i) :=
   (Mean.law σ).E fun g => gate (regions w) (onTuple i g⁻¹ P)
 
@@ -2265,6 +2303,7 @@ variable {V : Type} [Fintype V] [DecidableEq V] {S : Finset (Perm V)}
 open Eleven
 variable {D : Finset (Perm V)} {σ : Prob V}
 
+/-- The filtered set `D.filter fun w => ∀ j, (onTuple i g⁻¹ P) j ∈ regions w` used by `Entropy`. -/
 def hits (D : Finset (Perm V)) (g : Perm V) (P : Tuple V i) :=
   D.filter fun w => ∀ j, (onTuple i g⁻¹ P) j ∈ regions w
 
@@ -2442,6 +2481,7 @@ open Equiv Finset Law LowDegree Hexagon Hexagon.Anchor Four.Dist
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {k : ℕ}
 
+/-- The sum defining the conjugates in the orbit calculation. -/
 def conjugates (p : Prob V) (a : Perm V) : Prob V where
   w h := ∑ g, if g * a * g⁻¹ = h then p.w g else 0
   nonneg h := sum_nonneg fun g _ => by
@@ -2476,8 +2516,10 @@ lemma conj_invariant (a t h : Perm V) :
     mul_left_inj, mul_right_inj]
   rfl
 
+/-- The preimages given by `g⁻¹ x.val`. -/
 def preimages (U : Finset V) (g : Perm V) (x : ↥U) := g⁻¹ x.val
 
+/-- The part given by `if preimages U g = z then f (g * a * g⁻¹) else 0`. -/
 def part (U : Finset V) (a : Perm V) (f : Perm V → ℝ) (z : ↥U → V) (g : Perm V) :=
   if preimages U g = z then f (g * a * g⁻¹) else 0
 
@@ -2629,6 +2671,7 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {n k W R i : ℕ}
   {S : Finset (Perm V)} {p : Prob V} {a : Perm V} {P : Tuple V i}
 
+/-- The existence condition on good used in the orbit argument. -/
 def Good (w : Witness S R P) :=
   ∃ k : ℕ, (k : ℝ) ≤ (log (Fintype.card V)) ^ 2 ∧
     ∃ H : List (Perm V), H.length = 100000 ∧
@@ -2716,6 +2759,10 @@ lemma fixed_formula (a : Perm V) : fixed a = Fintype.card V - a.support.card := 
 lemma fixed_conjugate (g a : Perm V) : fixed (g * a * g⁻¹) = fixed a := by
   rw [fixed_formula, fixed_formula, conjugate_size]
 
+/--
+The filtered set `(ball S (5 * W)).filter (fun g => (Fintype.card V : ℝ) ^ (1-tau) ≤ (fixed g
+: ℝ))` used by `Orbit`.
+-/
 def family (S : Finset (Perm V)) (W : ℕ) :=
   (ball S (5 * W)).filter (fun g => (Fintype.card V : ℝ) ^ (1-tau) ≤ (fixed g : ℝ))
 
