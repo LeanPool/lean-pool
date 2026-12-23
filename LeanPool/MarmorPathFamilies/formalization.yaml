@@ -1,0 +1,58 @@
+version: v0.4
+project:
+  name: Extremal path-intersecting uniform families
+  description: Answers Marmor's Question 5.1 in the negative for an extremal family
+    of n distinct k-subsets of an n-element set when n ≥ 3 and n ≠ 5. Consecutive
+    sets have intersection size l₁ and all other pairs have intersection size l₂.
+    The proof shows l₁ = l₂ using first and second incidence moments, hypermetric
+    inequalities on integer test vectors, and strict positivity of a tridiagonal quadratic
+    form.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05D05
+  - 05B05
+sources:
+- title: Extremal Uniform (ℓ₁, ℓ₂)-Intersecting Families Have ℓ₁ = ℓ₂ Unless n = 5
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/marmor-path-intersecting-families/blob/4359dde11d6293d123a703babba02784111caa77/RESEARCH_NOTE.pdf
+  note: The manuscript is hosted in the upstream repository.
+  authors:
+  - Linh V. H. Le
+- title: Tight Lower Bound for Pattern Avoidance and Symmetric Functions
+  authors:
+  - Avichai Marmor
+  id: arxiv:2210.11858
+  type: paper
+  location: https://arxiv.org/abs/2210.11858v2
+  relationship: background
+  note: Section 5.1, Question 5.1.
+related_formalizations:
+- name: linh-math-proofs/marmor-path-intersecting-families
+  id: https://github.com/linh-math-proofs/marmor-path-intersecting-families
+  relationship: adapts
+  note: 'Source revision recorded on import: 4359dde11d6293d123a703babba02784111caa77.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: MarmorQ51.no_exceptional_family
+  - declaration: MarmorQ51.sum_incidenceSum_sq
+  - declaration: MarmorQ51.pathQuad_pos_of_ne_zero
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 4 Neon
+    - Claude Opus 5.5
+  notes: Lean Pool records the proofs as predominantly AI-generated. Upstream metadata
+    credits Gemini 4 Neon and Claude Opus 5.5.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
