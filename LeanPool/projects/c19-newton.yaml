@@ -1,9 +1,12 @@
 slug: c19-newton
-title: Native C19 phase charge and finite center acceleration
+title: Native C19 clock response, center acceleration and material-current obstructions
 summary: Finite antisymmetric bond currents yield exact first-moment and center-of-charge acceleration
-  identities. The native C19 action gives the phase-charge continuity identity and the centered acceleration
-  as the variation of the outward current moment. This is not a derivation of the inverse-square force
-  law or of universal gravitational trajectories.
+  identities. On the exact populated point family, the calibrated clock gradient has an inverse-square
+  limit and the observed material phase has a proportional linear response. Matched and mismatched temporal
+  roots have distinct release admixtures. Explicit two-site native configurations show equal regulator
+  density need not determine the signed current moment, and the fixed-amplitude phase family is not closed
+  under one native update. The material acceleration limit is conditional on a separately supplied positive
+  response coefficient. No universal inverse-square matter force or gravitational trajectory is asserted.
 branch: mathematical physics
 entry_module: LeanPool.C19Newton
 authors:
@@ -22,6 +25,14 @@ provenance_evidence: G. D. Partin directed the research; AI assistants wrote the
 main_declarations:
 - LeanNewton.action_phase_charge_first_moment_increment
 - LeanNewton.action_centered_center_acceleration_eq_outward_moment_variation
+- LeanNewton.radial_limit
+- LeanNewton.measured_slope
+- LeanNewton.far_release
+- LeanNewton.two_site_clock_sector_does_not_determine_action_moment
+- LeanNewton.two_site_phase_family_not_closed_one_step
+- LeanNewton.two_site_action_update_inward_current_witness
+- LeanNewton.two_site_action_update_current_moment_variation_zero
+- LeanNewton.center_acceleration_inverse_square_of_clock_response
 main_results:
 - declaration: LeanNewton.action_phase_charge_first_moment_increment
   informal: Two consecutive phase-charge layers along a native action update have an exact first-moment
@@ -30,6 +41,34 @@ main_results:
   informal: For nonzero time step and a nonzero common charge denominator, two action updates give the
     centered charge acceleration as minus the change of the outward flux moment divided by charge and
     time step.
+- declaration: LeanNewton.radial_limit
+  informal: For every positive continuum radius the signed short-baseline limit of the calibrated clock
+    contrast is negative and proportional to the inverse square of the radius.
+- declaration: LeanNewton.measured_slope
+  informal: Away from the source the measured two-layer material phase cosine on the same populated point
+    history has a strength derivative proportional to the measured clock derivative.
+- declaration: LeanNewton.far_release
+  informal: For any preparation scale different from one, sufficiently distant sites and sufficiently
+    small nonzero strength have admissible temporal roots, zero opposite-root admixture when matched,
+    and nonzero admixture when mismatched.
+- declaration: LeanNewton.two_site_clock_sector_does_not_determine_action_moment
+  informal: Two explicitly constructed configurations on a two-site C19 neighbor geometry have the same
+    regulator density everywhere, but one has zero directed native current moment and the other has a
+    negative moment.
+- declaration: LeanNewton.two_site_phase_family_not_closed_one_step
+  informal: The explicit phase family is not closed under the native centered update with the phase-twisted
+    candidate as both initial layers.
+- declaration: LeanNewton.two_site_action_update_inward_current_witness
+  informal: For the inverse-prepared previous layer, the native update returns the two-site phase-twisted
+    candidate with negative directed current moment and nonzero native matter acceleration. This is a
+    finite witness, not a gravitational trajectory.
+- declaration: LeanNewton.two_site_action_update_current_moment_variation_zero
+  informal: The same inverse-prepared update has zero change of its directed area-current moment; a current
+    sign by itself does not determine its variation.
+- declaration: LeanNewton.center_acceleration_inverse_square_of_clock_response
+  informal: For a positive preparation-independent response coefficient and a positive radius, an acceleration
+    assumed to equal the clock response at every baseline has the negative inverse-square short-baseline
+    limit. The response hypothesis is explicit.
 tags:
 - mathematical-physics
 - lattice-dynamics
