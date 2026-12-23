@@ -78,13 +78,13 @@ theorem Hom.boundaryMap_bijective_of_low {X Y : GlobularSet.{u}} (f : Hom X Y)
     constructor
     · intro a b h
       exact Subtype.ext (Prod.ext
-        ((hf n (Nat.lt_succ_self n)).1 (congrArg (fun b => b.1.1) h))
-        ((hf n (Nat.lt_succ_self n)).1 (congrArg (fun b => b.1.2) h)))
+        ((hf n (Nat.lt_succ_self n)).1 (congrArg (fun b => b.val.1) h))
+        ((hf n (Nat.lt_succ_self n)).1 (congrArg (fun b => b.val.2) h)))
     · intro b
-      obtain ⟨x, hx⟩ := (hf n (Nat.lt_succ_self n)).2 b.1.1
-      obtain ⟨y, hy⟩ := (hf n (Nat.lt_succ_self n)).2 b.1.2
+      obtain ⟨x, hx⟩ := (hf n (Nat.lt_succ_self n)).2 b.val.1
+      obtain ⟨y, hy⟩ := (hf n (Nat.lt_succ_self n)).2 b.val.2
       have hp : X.Parallel n x y := f.reflects_parallel_of_low
-        (fun k hk => (hf k (by omega)).1) (by rw [hx, hy]; exact b.2)
+        (fun k hk => (hf k (by omega)).1) (by rw [hx, hy]; exact b.property)
       exact ⟨⟨(x, y), hp⟩, Subtype.ext (Prod.ext hx hy)⟩
 
 theorem HasFillers.of_low_bijective {X Y : GlobularSet.{u}}
@@ -139,7 +139,7 @@ theorem freeShape_hasFillers (C : GlobularTheory.{v}) (hC : C.IsCoherator) (S : 
     exact Subsingleton.elim _ _
   | succ n =>
     intro b
-    obtain ⟨z, hs, ht⟩ := freeShape_joined C hC S n b.1.1 b.1.2 b.2
+    obtain ⟨z, hs, ht⟩ := freeShape_joined C hC S n b.val.1 b.val.2 b.property
     exact ⟨z, Subtype.ext (Prod.ext hs ht)⟩
 
 theorem cutoff_freeShape_hasFillers (C : GlobularTheory.{v}) (hC : C.IsCoherator)

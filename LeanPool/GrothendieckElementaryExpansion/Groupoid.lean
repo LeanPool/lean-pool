@@ -111,16 +111,16 @@ abbrev Edge (x y : CellGroupoid X hC n) :=
 
 /-- The relation on edges of being joined by a higher cell, as a setoid. -/
 def edgeSetoid (x y : CellGroupoid X hC n) : Setoid (Edge x y) where
-  r a b := X.underlying.Joined (n + 1) a.1 b.1
-  iseqv := ⟨fun a => X.joined_refl hC _ a.1,
+  r a b := X.underlying.Joined (n + 1) a.val b.val
+  iseqv := ⟨fun a => X.joined_refl hC _ a.val,
     fun h => X.joined_symm hC h, fun h k => X.joined_trans hC h k⟩
 
 /-- Compose higher cells with a common endpoint before passing to homotopy classes. -/
 noncomputable def edgeComp {x y z : CellGroupoid X hC n}
     (a : Edge x y) (b : Edge y z) : Edge x z :=
-  ⟨X.compCell hC n a.1 b.1 (a.2.2.trans b.2.1.symm),
-    (X.compCell_source hC n _ _ _).trans a.2.1,
-    (X.compCell_target hC n _ _ _).trans b.2.2⟩
+  ⟨X.compCell hC n a.val b.val (a.property.2.trans b.property.1.symm),
+    (X.compCell_source hC n _ _ _).trans a.property.1,
+    (X.compCell_target hC n _ _ _).trans b.property.2⟩
 
 noncomputable instance : Category (CellGroupoid X hC n) where
   Hom x y := Quotient (edgeSetoid x y)
@@ -128,55 +128,55 @@ noncomputable instance : Category (CellGroupoid X hC n) where
     X.unitCell_source hC n _, X.unitCell_target hC n _⟩
   comp a b := Quotient.map₂ edgeComp (fun {a a'} ha {b b'} hb =>
     X.joined_trans hC
-      (X.compCell_congr_left hC n a.1 a'.1 b.1
-        (a.2.2.trans b.2.1.symm) (a'.2.2.trans b.2.1.symm) ha)
-      (X.compCell_congr_right hC n a'.1 b.1 b'.1
-        (a'.2.2.trans b.2.1.symm) (a'.2.2.trans b'.2.1.symm) hb)) a b
+      (X.compCell_congr_left hC n a.val a'.val b.val
+        (a.property.2.trans b.property.1.symm) (a'.property.2.trans b.property.1.symm) ha)
+      (X.compCell_congr_right hC n a'.val b.val b'.val
+        (a'.property.2.trans b.property.1.symm) (a'.property.2.trans b'.property.1.symm) hb)) a b
   id_comp a := by
     induction a using Quotient.inductionOn with | h a =>
     apply Quotient.sound
-    change X.underlying.Joined (n + 1) (X.compCell hC n _ a.1 _) a.1
-    simpa only [a.2.1] using X.compCell_left_unit hC n a.1
+    change X.underlying.Joined (n + 1) (X.compCell hC n _ a.val _) a.val
+    simpa only [a.property.1] using X.compCell_left_unit hC n a.val
   comp_id a := by
     induction a using Quotient.inductionOn with | h a =>
     apply Quotient.sound
-    change X.underlying.Joined (n + 1) (X.compCell hC n a.1 _ _) a.1
-    simpa only [a.2.2] using X.compCell_right_unit hC n a.1
+    change X.underlying.Joined (n + 1) (X.compCell hC n a.val _ _) a.val
+    simpa only [a.property.2] using X.compCell_right_unit hC n a.val
   assoc a b c := by
     induction a using Quotient.inductionOn with | h a =>
     induction b using Quotient.inductionOn with | h b =>
     induction c using Quotient.inductionOn with | h c =>
-    exact Quotient.sound (X.compCell_assoc hC n a.1 b.1 c.1 _ _)
+    exact Quotient.sound (X.compCell_assoc hC n a.val b.val c.val _ _)
 
 /-- The groupoid morphism represented by an edge. -/
 noncomputable def ofEdge {x y : CellGroupoid X hC n} (a : Edge x y) : x ⟶ y :=
   Quotient.mk _ a
 
 theorem ofEdge_eq_iff {x y : CellGroupoid X hC n} (a b : Edge x y) :
-    ofEdge a = ofEdge b ↔ X.underlying.Joined (n + 1) a.1 b.1 :=
+    ofEdge a = ofEdge b ↔ X.underlying.Joined (n + 1) a.val b.val :=
   Quotient.eq
 
 noncomputable instance : Groupoid (CellGroupoid X hC n) := Groupoid.ofIsIso (by
   intro x y a
   induction a using Quotient.inductionOn with | h a =>
-  refine ⟨ofEdge ⟨X.inverseCell hC n a.1,
-    (X.inverseCell_source hC n _).trans a.2.2,
-    (X.inverseCell_target hC n _).trans a.2.1⟩, ?_, ?_⟩
+  refine ⟨ofEdge ⟨X.inverseCell hC n a.val,
+    (X.inverseCell_source hC n _).trans a.property.2,
+    (X.inverseCell_target hC n _).trans a.property.1⟩, ?_, ?_⟩
   · apply Quotient.sound
-    change X.underlying.Joined (n + 1) (X.compCell hC n a.1 (X.inverseCell hC n a.1) _) _
-    simpa only [a.2.1] using X.compCell_inverse_right hC n a.1
+    change X.underlying.Joined (n + 1) (X.compCell hC n a.val (X.inverseCell hC n a.val) _) _
+    simpa only [a.property.1] using X.compCell_inverse_right hC n a.val
   · apply Quotient.sound
-    change X.underlying.Joined (n + 1) (X.compCell hC n (X.inverseCell hC n a.1) a.1 _) _
-    simpa only [a.2.2] using X.compCell_inverse_left hC n a.1)
+    change X.underlying.Joined (n + 1) (X.compCell hC n (X.inverseCell hC n a.val) a.val _) _
+    simpa only [a.property.2] using X.compCell_inverse_left hC n a.val)
 
 /-- The functor induced on cell groupoids by a morphism of models. -/
 noncomputable def map {Y : C.Model} (f : X ⟶ Y) :
     CellGroupoid X hC n ⥤ CellGroupoid Y hC n where
   obj x := ⟨(underlyingMap f).app n x.cell⟩
   map a := Quotient.map (fun a =>
-    ⟨(underlyingMap f).app (n + 1) a.1,
-      ((underlyingMap f).source_app n a.1).symm.trans (congrArg _ a.2.1),
-      ((underlyingMap f).target_app n a.1).symm.trans (congrArg _ a.2.2)⟩)
+    ⟨(underlyingMap f).app (n + 1) a.val,
+      ((underlyingMap f).source_app n a.val).symm.trans (congrArg _ a.property.1),
+      ((underlyingMap f).target_app n a.val).symm.trans (congrArg _ a.property.2)⟩)
     (fun _ _ h => (underlyingMap f).map_joined h) a
   map_id x := by
     apply congrArg (Quotient.mk _)
@@ -187,7 +187,7 @@ noncomputable def map {Y : C.Model} (f : X ⟶ Y) :
     induction b using Quotient.inductionOn with | h b =>
     apply congrArg (Quotient.mk _)
     apply Subtype.ext
-    exact map_compCell f hC n a.1 b.1 _
+    exact map_compCell f hC n a.val b.val _
 
 end CellGroupoid
 end Grothendieck.GlobularTheory.Model

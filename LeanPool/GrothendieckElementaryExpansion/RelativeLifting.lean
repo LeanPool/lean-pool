@@ -105,8 +105,8 @@ noncomputable def succ (r : ℕ)
     · exact (b.target_app n y).symm.trans (s.fac n le_rfl _).symm
   choose z hb hf ho using exists_cell r (n + 1) (hi _) (hlo _) (hp _) sq bd hbd hbp
   let t := s.toLiftStage.extendTop z
-    (fun y => congrArg (fun c => c.1.1) (hb y))
-    (fun y => congrArg (fun c => c.1.2) (hb y)) hf
+    (fun y => congrArg (fun c => c.val.1) (hb y))
+    (fun y => congrArg (fun c => c.val.2) (hb y)) hf
   refine { toLiftStage := t, on_domain := ?_ }
   intro k hk x
   dsimp only [t, LiftStage.extendTop]

@@ -30,8 +30,8 @@ theorem components_eq_iff {C : GlobularTheory.{v}} (X : C.Model) (hC : C.IsCoher
 
 theorem loops_joined_equivalence {C : GlobularTheory.{v}} (X : C.Model)
     (hC : C.IsCoherator) (x : X.underlying.Cell 0) (n : ℕ) :
-    Equivalence (fun a b : X.Loops hC x n => X.underlying.Joined (n + 1) a.1 b.1) :=
-  ⟨fun a => X.joined_refl hC (n + 1) a.1, fun h => X.joined_symm hC h,
+    Equivalence (fun a b : X.Loops hC x n => X.underlying.Joined (n + 1) a.val b.val) :=
+  ⟨fun a => X.joined_refl hC (n + 1) a.val, fun h => X.joined_symm hC h,
     fun h k => X.joined_trans hC h k⟩
 
 theorem weakEquivalence_of_exactBoundaryTest {C : GlobularTheory.{v}} (hC : C.IsCoherator)
@@ -56,7 +56,7 @@ theorem weakEquivalence_of_exactBoundaryTest {C : GlobularTheory.{v}} (hC : C.Is
         induction b using Quot.inductionOn with | h b =>
           apply Quot.sound
           apply hf.reflects_joined
-          · exact ⟨a.2.1.trans b.2.1.symm, a.2.2.trans b.2.2.symm⟩
+          · exact ⟨a.property.1.trans b.property.1.symm, a.property.2.trans b.property.2.symm⟩
           · exact (Y.loops_joined_equivalence hC _ n).eqvGen_iff.mp
               (Quot.eqvGen_exact hab)
     · intro b
@@ -64,12 +64,12 @@ theorem weakEquivalence_of_exactBoundaryTest {C : GlobularTheory.{v}} (hC : C.Is
         let c := X.baseCell hC x n
         let bd : X.underlying.Boundary (n + 1) :=
           ⟨(c, c), by cases n <;> simp [GlobularSet.Parallel]⟩
-        have hb : Y.underlying.boundary (n + 1) b.1 =
+        have hb : Y.underlying.boundary (n + 1) b.val =
             (underlyingMap f).boundaryMap (n + 1) bd := by
           apply Subtype.ext
-          exact Prod.ext (b.2.1.trans (map_baseCell f hC x n).symm)
-            (b.2.2.trans (map_baseCell f hC x n).symm)
-        obtain ⟨a, ha, hab⟩ := hf (n + 1) bd b.1 hb
+          exact Prod.ext (b.property.1.trans (map_baseCell f hC x n).symm)
+            (b.property.2.trans (map_baseCell f hC x n).symm)
+        obtain ⟨a, ha, hab⟩ := hf (n + 1) bd b.val hb
         have ha' := congrArg Subtype.val ha
         let a' : X.Loops hC x n :=
           ⟨a, congrArg Prod.fst ha', congrArg Prod.snd ha'⟩
@@ -93,7 +93,7 @@ def cutoffFace (X : GlobularSet.{u}) (q n : ℕ) (side : Bool) :
   · by_cases hn : n = q
     · subst n
       simpa only [cutoffCell, ite_eq_right h, ite_eq_left (Nat.le_refl q)] using
-        (fun b : X.Boundary (q + 1) => if side then b.1.2 else b.1.1)
+        (fun b : X.Boundary (q + 1) => if side then b.val.2 else b.val.1)
     · have hnq : ¬ n ≤ q := by omega
       simpa only [cutoffCell, ite_eq_right h, ite_eq_right hnq] using
         (_root_.id : X.Boundary (q + 1) → X.Boundary (q + 1))
@@ -111,7 +111,7 @@ theorem cutoffFace_low (X : GlobularSet.{u}) {q n : ℕ} (h : n + 1 ≤ q) (side
 
 theorem cutoffFace_seam (X : GlobularSet.{u}) (q : ℕ) (side) :
     HEq (X.cutoffFace q q side)
-      (fun b : X.Boundary (q + 1) => if side then b.1.2 else b.1.1) := by
+      (fun b : X.Boundary (q + 1) => if side then b.val.2 else b.val.1) := by
   simp only [cutoffFace, dite_eq_right (Nat.not_succ_le_self q)]
   exact cast_heq _ _
 
@@ -141,7 +141,7 @@ def cutoff (X : GlobularSet.{u}) (q : ℕ) : GlobularSet.{u} where
         exact comp_eq_of_heq (X.cutoffCell_high (Nat.not_succ_le_self (n + 1)))
           (X.cutoffCell_low le_rfl) (X.cutoffCell_low (Nat.le_succ n))
           (X.cutoffFace_seam (n + 1) false) (X.cutoffFace_seam (n + 1) true)
-          (X.cutoffFace_low le_rfl false) (fun x => x.2.1) x
+          (X.cutoffFace_low le_rfl false) (fun x => x.property.1) x
       · by_cases h₀ : n = q
         · subst q
           simp [cutoffFace]
@@ -159,7 +159,7 @@ def cutoff (X : GlobularSet.{u}) (q : ℕ) : GlobularSet.{u} where
         exact comp_eq_of_heq (X.cutoffCell_high (Nat.not_succ_le_self (n + 1)))
           (X.cutoffCell_low le_rfl) (X.cutoffCell_low (Nat.le_succ n))
           (X.cutoffFace_seam (n + 1) false) (X.cutoffFace_seam (n + 1) true)
-          (X.cutoffFace_low le_rfl true) (fun x => x.2.2) x
+          (X.cutoffFace_low le_rfl true) (fun x => x.property.2) x
       · by_cases h₀ : n = q
         · subst q
           simp [cutoffFace]

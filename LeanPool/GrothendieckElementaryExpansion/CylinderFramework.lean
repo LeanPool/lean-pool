@@ -104,14 +104,14 @@ theorem nextValue_bijective (Y : K) : Function.Bijective (R.nextValue Y) := by
   constructor
   · intro f g h
     apply (B.square n).hom_ext
-    · exact congrArg (fun b => b.1.1) h
-    · exact congrArg (fun b => b.1.2) h
+    · exact congrArg (fun b => b.val.1) h
+    · exact congrArg (fun b => b.val.2) h
   · intro b
-    have hb : B.inc n ≫ b.1.1 = B.inc n ≫ b.1.2 := by
+    have hb : B.inc n ≫ b.val.1 = B.inc n ≫ b.val.2 := by
       apply (R.equiv Y).injective
       erw [R.inc_boundary, R.inc_boundary]
-      exact (GlobularSet.parallel_iff_boundary_eq _ _ _ _).1 b.2
-    refine ⟨(B.square n).desc b.1.1 b.1.2 hb, ?_⟩
+      exact (GlobularSet.parallel_iff_boundary_eq _ _ _ _).1 b.property
+    refine ⟨(B.square n).desc b.val.1 b.val.2 hb, ?_⟩
     apply Subtype.ext
     exact Prod.ext ((B.square n).inl_desc _ _ _) ((B.square n).inr_desc _ _ _)
 
@@ -189,10 +189,10 @@ namespace GlobularSet
 /-- The degreewise fiber product of globular sets over a common target. -/
 def fiberProd {X Y Z : GlobularSet.{v}} (f : Hom X Z) (g : Hom Y Z) : GlobularSet.{v} where
   Cell k := {xy : X.Cell k × Y.Cell k // f.app k xy.1 = g.app k xy.2}
-  source k xy := ⟨(X.source k xy.1.1, Y.source k xy.1.2), by
-    rw [f.source_app, g.source_app, xy.2]⟩
-  target k xy := ⟨(X.target k xy.1.1, Y.target k xy.1.2), by
-    rw [f.target_app, g.target_app, xy.2]⟩
+  source k xy := ⟨(X.source k xy.val.1, Y.source k xy.val.2), by
+    rw [f.source_app, g.source_app, xy.property]⟩
+  target k xy := ⟨(X.target k xy.val.1, Y.target k xy.val.2), by
+    rw [f.target_app, g.target_app, xy.property]⟩
   source_source k xy := Subtype.ext (Prod.ext (X.source_source k _) (Y.source_source k _))
   target_source k xy := Subtype.ext (Prod.ext (X.target_source k _) (Y.target_source k _))
 
@@ -200,12 +200,12 @@ namespace fiberProd
 variable {X Y Z : GlobularSet.{v}} (f : Hom X Z) (g : Hom Y Z)
 /-- Project from the fiber product to its first globular set. -/
 def fst : Hom (fiberProd f g) X where
-  app _ xy := xy.1.1
+  app _ xy := xy.val.1
   source_app _ _ := rfl
   target_app _ _ := rfl
 /-- Project from the fiber product to its second globular set. -/
 def snd : Hom (fiberProd f g) Y where
-  app _ xy := xy.1.2
+  app _ xy := xy.val.2
   source_app _ _ := rfl
   target_app _ _ := rfl
 
@@ -253,20 +253,20 @@ theorem relativeMap_liftsBoundary (j : ℕ) (hp : HasLiftingProperty (oneSidedMa
   have ha : (B.boundaryEquiv j).equiv X a = bd := Equiv.apply_symm_apply _ _
   have hz₁ := congrArg ((GlobularSet.fiberProd.fst (e.pre Y) (post p)).boundaryMap j) hz
   have hz₂ := congrArg ((GlobularSet.fiberProd.snd (e.pre Y) (post p)).boundaryMap j) hz
-  have hab : e.bd j ≫ a = D.inc j ≫ z.1.2 := by
+  have hab : e.bd j ≫ a = D.inc j ≫ z.val.2 := by
     apply ((D.boundaryEquiv j).equiv X).injective
     erw [e.boundary_naturality, ha, (D.boundaryEquiv j).inc_boundary]
     cases j with
     | zero => rfl
     | succ j => exact hz₂.symm
-  have hap : a ≫ p = B.inc j ≫ z.1.1 := by
+  have hap : a ≫ p = B.inc j ≫ z.val.1 := by
     apply ((B.boundaryEquiv j).equiv Y).injective
     erw [(B.boundaryEquiv j).naturality, ha, (B.boundaryEquiv j).inc_boundary]
     cases j with
     | zero => rfl
     | succ j => exact hz₁.symm
-  let top : oneSided e j ⟶ X := pushout.desc a z.1.2 hab
-  have sq : CommSq top (oneSidedMap e j) p z.1.1 := by
+  let top : oneSided e j ⟶ X := pushout.desc a z.val.2 hab
+  have sq : CommSq top (oneSidedMap e j) p z.val.1 := by
     constructor
     apply pushout.hom_ext
     · dsimp only [top, oneSidedMap]
@@ -274,7 +274,7 @@ theorem relativeMap_liftsBoundary (j : ℕ) (hp : HasLiftingProperty (oneSidedMa
       exact hap
     · dsimp only [top, oneSidedMap]
       erw [pushout.inr_desc_assoc, pushout.inr_desc_assoc]
-      exact z.2.symm
+      exact z.property.symm
   let : sq.HasLift := hp.sq_hasLift sq
   let l := sq.lift
   refine ⟨l, ?_, ?_⟩

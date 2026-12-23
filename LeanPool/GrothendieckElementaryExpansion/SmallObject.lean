@@ -69,7 +69,7 @@ attribute [local instance] Cardinal.fact_isRegular_aleph0
 /-- The boundary inclusions at and above the given dimension. -/
 noncomputable def highBoundaries (C : GlobularTheory.{v}) (q : ℕ) :
     MorphismProperty C.Model :=
-  MorphismProperty.ofHoms (fun n : {n : ℕ // q < n} => I C n.1)
+  MorphismProperty.ofHoms (fun n : {n : ℕ // q < n} => I C n.val)
 
 theorem isCoskeletal_iff_local {C : GlobularTheory.{v}} (M : C.Model) (q : ℕ) :
     M.IsCoskeletal q ↔ (highBoundaries C q).isLocal M := by
@@ -209,12 +209,12 @@ noncomputable abbrev cutoffJ {C : GlobularTheory.{v}} (hC : C.IsCoherator)
 /-- The class of cutoff boundary inclusions from the specified dimension onward. -/
 noncomputable def boundaryClass {C : GlobularTheory.{v}} (hC : C.IsCoherator)
     (q r : ℕ) : MorphismProperty (CutoffModels C q) :=
-  MorphismProperty.ofHoms (fun n : {n : ℕ // r ≤ n} => cutoffI hC q n.1)
+  MorphismProperty.ofHoms (fun n : {n : ℕ // r ≤ n} => cutoffI hC q n.val)
 
 /-- The class of cutoff source-face inclusions from the specified dimension onward. -/
 noncomputable def sourceClass {C : GlobularTheory.{v}} (hC : C.IsCoherator)
     (q r : ℕ) : MorphismProperty (CutoffModels C q) :=
-  MorphismProperty.ofHoms (fun n : {n : ℕ // r ≤ n} => cutoffJ hC q n.1)
+  MorphismProperty.ofHoms (fun n : {n : ℕ // r ≤ n} => cutoffJ hC q n.val)
 
 theorem boundaryClass_rlp_iff {C : GlobularTheory.{v}} (hC : C.IsCoherator)
     (q r : ℕ) {X Y : CutoffModels C q} (p : X ⟶ Y) :
@@ -244,16 +244,16 @@ theorem boundaryClass_smallObject {C : GlobularTheory.{v}} (hC : C.IsCoherator)
     (q r : ℕ) : (boundaryClass hC q r).HasSmallObjectArgument.{v} := by
   let := cutoff_hasColimits hC q
   let (n : {n : ℕ // r ≤ n}) : IsCardinalPresentable
-      (cutoffBoundary hC q n.1) Cardinal.aleph0.{v} :=
-    cutoff_finitelyPresentable hC q (boundaryDisk C n.1)
+      (cutoffBoundary hC q n.val) Cardinal.aleph0.{v} :=
+    cutoff_finitelyPresentable hC q (boundaryDisk C n.val)
   exact smallObjectArgument_of_finiteDomains _
 
 theorem sourceClass_smallObject {C : GlobularTheory.{v}} (hC : C.IsCoherator)
     (q r : ℕ) : (sourceClass hC q r).HasSmallObjectArgument.{v} := by
   let := cutoff_hasColimits hC q
   let (n : {n : ℕ // r ≤ n}) : IsCardinalPresentable
-      (cutoffDisk hC q n.1) Cardinal.aleph0.{v} :=
-    cutoff_finitelyPresentable hC q (disk C n.1)
+      (cutoffDisk hC q n.val) Cardinal.aleph0.{v} :=
+    cutoff_finitelyPresentable hC q (disk C n.val)
   exact smallObjectArgument_of_finiteDomains _
 
 /-- The initial map into a cutoff model has the relevant left lifting property. -/
@@ -299,7 +299,7 @@ theorem hasLiftingProperty_J_of_I {C : GlobularTheory.{v}} {X Y : C.Model}
     apply Subtype.ext
     exact Prod.ext hy hpz.symm
   obtain ⟨a, ha, hpa⟩ := (hasLiftingProperty_I_iff (n + 1) p).1 hn₁ b y hby
-  exact ⟨a, congrArg (fun v => v.1.1) ha, hpa⟩
+  exact ⟨a, congrArg (fun v => v.val.1) ha, hpa⟩
 
 theorem sourceClass_cofibration_le {C : GlobularTheory.{v}} (hC : C.IsCoherator)
     (q r : ℕ) : (sourceClass hC q r).rlp.llp ≤ (boundaryClass hC q r).rlp.llp := by

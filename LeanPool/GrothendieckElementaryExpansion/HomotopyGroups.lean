@@ -39,7 +39,7 @@ noncomputable def homotopyMapHom.{v} {C : GlobularTheory.{v}} {X Y : C.Model}
     induction b using Quot.inductionOn with | h b =>
     apply congrArg (Quot.mk _)
     apply Subtype.ext
-    exact map_compCell f hC n b.1 a.1 _
+    exact map_compCell f hC n b.val a.val _
 
 /-- A weak equivalence induces an isomorphism on each based homotopy group. -/
 noncomputable def homotopyGroupIsoOfWeakEquivalence.{v} {C : GlobularTheory.{v}}

@@ -44,10 +44,10 @@ theorem Hom.boundaryMap_bijective {X Y : GlobularSet.{u}} (f : Hom X Y)
       exact Subtype.ext (Prod.ext ((hf n).1 (congrArg Prod.fst hv))
         ((hf n).1 (congrArg Prod.snd hv)))
     · intro b
-      obtain ⟨x, hx⟩ := (hf n).2 b.1.1
-      obtain ⟨y, hy⟩ := (hf n).2 b.1.2
+      obtain ⟨x, hx⟩ := (hf n).2 b.val.1
+      obtain ⟨y, hy⟩ := (hf n).2 b.val.2
       have hp : X.Parallel n x y := f.reflects_parallel (fun k => (hf k).1)
-        (by rw [hx, hy]; exact b.2)
+        (by rw [hx, hy]; exact b.property)
       exact ⟨⟨(x, y), hp⟩, Subtype.ext (Prod.ext hx hy)⟩
 
 theorem Hom.boundary_bijective_iff {X Y : GlobularSet.{u}} (f : Hom X Y)

@@ -202,20 +202,20 @@ theorem nextValue_bijective (X : C.Model) : Function.Bijective (R.nextValue X) :
   · intro f g h
     apply pushout.hom_ext
     · apply (cellEquiv X n).injective
-      exact congrArg (fun b => b.1.1) h
+      exact congrArg (fun b => b.val.1) h
     · apply (cellEquiv X n).injective
-      exact congrArg (fun b => b.1.2) h
+      exact congrArg (fun b => b.val.2) h
   · intro b
-    let f := (cellEquiv X n).symm b.1.1
-    let g := (cellEquiv X n).symm b.1.2
+    let f := (cellEquiv X n).symm b.val.1
+    let g := (cellEquiv X n).symm b.val.2
     have hfg : R.inclusion ≫ f = R.inclusion ≫ g := by
       apply (R.equiv X).injective
       simp only [R.inclusion_boundary, f, g, Equiv.apply_symm_apply]
-      exact (GlobularSet.parallel_iff_boundary_eq _ _ _ _).1 b.2
+      exact (GlobularSet.parallel_iff_boundary_eq _ _ _ _).1 b.property
     refine ⟨pushout.desc f g hfg, ?_⟩
     apply Subtype.ext
     change (cellEquiv X n (pushout.inl _ _ ≫ pushout.desc f g hfg),
-      cellEquiv X n (pushout.inr _ _ ≫ pushout.desc f g hfg)) = b.1
+      cellEquiv X n (pushout.inr _ _ ≫ pushout.desc f g hfg)) = b.val
     simp only [pushout.inl_desc, pushout.inr_desc, f, g, Equiv.apply_symm_apply]
 
 theorem face_condition : R.inclusion ≫ J C n = R.inclusion ≫ targetDisk C n := by

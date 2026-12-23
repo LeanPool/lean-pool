@@ -32,14 +32,14 @@ noncomputable def compatibleData {C : GlobularTheory.{v}} {R Y : C.Model}
   Hom S T := {u : C.Hom S T // OperationCompatible g u}
   id S := ⟨C.id S, fun x => (congrArg (g.app (op S)) (R.eval_id x)).trans
       (Y.eval_id _).symm⟩
-  comp {S _T U} a b := ⟨C.comp a.1 b.1, fun x =>
-    (congrArg (g.app (op S)) (R.eval_comp a.1 b.1 x)).trans
-      ((a.2 (R.eval b.1 x)).trans
-        ((congrArg (Y.eval a.1) (b.2 x)).trans
-          (Y.eval_comp a.1 b.1 (g.app (op U) x)).symm))⟩
-  id_comp a := Subtype.ext (C.id_comp a.1)
-  comp_id a := Subtype.ext (C.comp_id a.1)
-  assoc a b c := Subtype.ext (C.assoc a.1 b.1 c.1)
+  comp {S _T U} a b := ⟨C.comp a.val b.val, fun x =>
+    (congrArg (g.app (op S)) (R.eval_comp a.val b.val x)).trans
+      ((a.property (R.eval b.val x)).trans
+        ((congrArg (Y.eval a.val) (b.property x)).trans
+          (Y.eval_comp a.val b.val (g.app (op U) x)).symm))⟩
+  id_comp a := Subtype.ext (C.id_comp a.val)
+  comp_id a := Subtype.ext (C.comp_id a.val)
+  assoc a b c := Subtype.ext (C.assoc a.val b.val c.val)
   base u := ⟨C.base u, fun x => ConcreteCategory.congr_hom (g.naturality u.op) x⟩
   base_id S := Subtype.ext (C.base_id S)
   base_comp a b := Subtype.ext (C.base_comp a b)
@@ -59,11 +59,11 @@ noncomputable def compatibleTheory {C : GlobularTheory.{v}} {R Y : C.Model}
       · exact congrArg Subtype.val hb
     · intro T a b' hab
       let d : C.Hom (S.attach b h hl hr) T.shape :=
-        (C.sums S b h hl hr).desc (W := (⟨T.shape⟩ : C.Obj)) a.1 b'.1
+        (C.sums S b h hl hr).desc (W := (⟨T.shape⟩ : C.Obj)) a.val b'.val
           (congrArg Subtype.val hab)
-      have hd₀ : C.comp (C.base (S.inl b h hl hr)) d = a.1 :=
+      have hd₀ : C.comp (C.base (S.inl b h hl hr)) d = a.val :=
         (C.sums S b h hl hr).inl_desc _ _ _
-      have hd₁ : C.comp (C.base (S.inr b h hl hr)) d = b'.1 :=
+      have hd₁ : C.comp (C.base (S.inr b h hl hr)) d = b'.val :=
         (C.sums S b h hl hr).inr_desc _ _ _
       have hd : OperationCompatible g d := by
         intro x
@@ -76,7 +76,7 @@ noncomputable def compatibleTheory {C : GlobularTheory.{v}} {R Y : C.Model}
           have wy := (Y.eval_comp (C.base (S.inl b h hl hr)) d
             (g.app (op T.shape) x)).symm.trans
             (congrArg (fun z => Y.eval z (g.app (op T.shape) x)) hd₀)
-          exact w.symm.trans ((congrArg (g.app (op S)) wr).trans ((a.2 x).trans wy.symm))
+          exact w.symm.trans ((congrArg (g.app (op S)) wr).trans ((a.property x).trans wy.symm))
         · have w := ConcreteCategory.congr_hom
             (g.naturality (S.inr b h hl hr).op) (R.eval d x)
           have wr := (R.eval_comp (C.base (S.inr b h hl hr)) d x).symm.trans
@@ -85,13 +85,13 @@ noncomputable def compatibleTheory {C : GlobularTheory.{v}} {R Y : C.Model}
             (g.app (op T.shape) x)).symm.trans
             (congrArg (fun z => Y.eval z (g.app (op T.shape) x)) hd₁)
           exact w.symm.trans ((congrArg (g.app (op (Shape.globe h))) wr).trans
-            ((b'.2 x).trans wy.symm))
+            ((b'.property x).trans wy.symm))
       exact ⟨⟨d, hd⟩, Subtype.ext hd₀, Subtype.ext hd₁⟩
 
 /-- Forget the compatibility witness from the operations in the compatible theory. -/
 noncomputable def compatibleProjection {C : GlobularTheory.{v}} {R Y : C.Model}
     (g : R.tuples.presheaf ⟶ Y.tuples.presheaf) : Morphism (compatibleTheory g) C where
-  map u := u.1
+  map u := u.val
   map_id _ := rfl
   map_comp _ _ := rfl
   map_base _ := rfl
@@ -129,22 +129,22 @@ theorem compatibleProjection_liftsFillers {C : GlobularTheory.{v}}
       apply Prod.ext
       · have gs := ConcreteCategory.congr_hom
           (g.naturality (Shape.source p.n).op) (R.eval z x)
-        have hs : C.comp (C.base (Shape.source p.n)) z = p.source.1 := hz.1
+        have hs : C.comp (C.base (Shape.source p.n)) z = p.source.val := hz.1
         have wr := (R.eval_comp (C.base (Shape.source p.n)) z x).symm.trans
           (congrArg (fun u => R.eval u x) hs)
         have wy := (Y.eval_comp (C.base (Shape.source p.n)) z (g.app (op p.arity) x)).symm.trans
           (congrArg (fun u => Y.eval u (g.app (op p.arity) x)) hs)
         exact gs.symm.trans ((congrArg (g.app (op (Shape.globe p.n))) wr).trans
-          ((p.source.2 x).trans wy.symm))
+          ((p.source.property x).trans wy.symm))
       · have gt := ConcreteCategory.congr_hom
           (g.naturality (Shape.target p.n).op) (R.eval z x)
-        have ht : C.comp (C.base (Shape.target p.n)) z = p.target.1 := hz.2
+        have ht : C.comp (C.base (Shape.target p.n)) z = p.target.val := hz.2
         have wr := (R.eval_comp (C.base (Shape.target p.n)) z x).symm.trans
           (congrArg (fun u => R.eval u x) ht)
         have wy := (Y.eval_comp (C.base (Shape.target p.n)) z (g.app (op p.arity) x)).symm.trans
           (congrArg (fun u => Y.eval u (g.app (op p.arity) x)) ht)
         exact gt.symm.trans ((congrArg (g.app (op (Shape.globe p.n))) wr).trans
-          ((p.target.2 x).trans wy.symm))
+          ((p.target.property x).trans wy.symm))
   refine ⟨⟨z, hnat⟩, ?_, rfl⟩
   exact ⟨Subtype.ext hz.1, Subtype.ext hz.2⟩
 
@@ -171,14 +171,14 @@ theorem existsUnique_factor_coskeletal {C : GlobularTheory.{v}} (hC : C.IsCohera
       (congrArg (fun h : GlobularSet.Hom X.underlying Y.underlying => h.app n x) hg₀)
   obtain ⟨a, ha⟩ := hC.1.some.lift (compatibleProjection g)
     (compatibleProjection_liftsFillers η f g q hη hY hg) (Morphism.id C)
-  have hav {S T : Shape} (u : C.Hom S T) : (a.map u).1 = u :=
+  have hav {S T : Shape} (u : C.Hom S T) : (a.map u).val = u :=
     congrArg (fun k : Morphism C C => k.map u) ha
   let l : R ⟶ Y :=
     { app S := g.app (op S.unop.shape)
       naturality S T u := by
         apply ConcreteCategory.hom_ext
         intro x
-        have w := (a.map u.unop).2 x
+        have w := (a.map u.unop).property x
         exact (congrArg (g.app (op T.unop.shape))
           (congrArg (fun z => R.eval z x) (hav u.unop)).symm).trans
           (w.trans (congrArg (fun z => Y.eval z (g.app (op S.unop.shape) x)) (hav u.unop))) }
