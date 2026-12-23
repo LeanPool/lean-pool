@@ -9,7 +9,7 @@ public import LeanPool.ShrinkingPyjamas.FejerTrapezoid
 public import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Topology.Algebra.Order.Field
 
-/-! # Planar averages of trigonometric polynomials and their constant-frequency means. -/
+/-! # Planar averages of real-coefficient exponential expansions -/
 
 @[expose] public section
 
@@ -138,8 +138,8 @@ lemma tendsto_sincAvg_mul (ω : ℂ) :
             (tendsto_inv_atTop_zero (𝕜 := ℝ))
         simpa using ht
 
-/-- Finite complex-exponential representation of a real-valued planar trigonometric polynomial
-`P : ℂ → ℝ` (`PROOF.md`, Lemma 5). -/
+/-- Finite complex exponential representation with real coefficients of a real-valued
+function `P : ℂ → ℝ` (`PROOF.md`, Lemma 5). The represented functions are finite cosine sums. -/
 structure TrigRep (P : ℂ → ℝ) where
   /-- Index type of the frequency terms, allowing repeated frequencies. -/
   idx : Type

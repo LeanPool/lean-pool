@@ -6,7 +6,8 @@ summary: >-
   finite collection of unit complex directions the associated rotated periodic
   stripes fail to cover the complex plane. The proof develops uniform Fourier
   coefficient bounds for periodic trapezoids and their Fejér convolutions,
-  computes the planar mean of finite trigonometric polynomials, and controls
+  computes the planar mean of finite cosine sums represented by real-coefficient
+  complex exponential expansions, and controls
   the mean across blocks by eliminating repeated directions up to sign.
 branch: harmonic analysis
 entry_module: LeanPool.ShrinkingPyjamas
@@ -40,7 +41,7 @@ main_results:
   informal: For every finite tuple of unit-norm complex numbers, the union of stripes with the corresponding initial widths of the sequence is a proper subset of the plane.
   source_ref: Theorem 1 in the pinned research note, answering Problem 5.1 of arXiv:2611.26622v1, page 41. The port exposes the upstream proof for arbitrary tuples.
 - declaration: Li2611.TrigRep.tendsto_planarAvg
-  informal: The averages over growing squares of a finite trigonometric polynomial converge to the sum of its zero-frequency coefficients.
+  informal: For a real-valued function with a finite complex exponential expansion having real coefficients, its averages over growing squares converge to the sum of its zero-frequency coefficients.
   source_ref: Section 3 of the pinned PROOF.md and PlanarMean.lean.
 - declaration: Li2611.sum_abs_uTildeCoeff_le
   informal: For a positive width δ ≤ 1/48, the Fourier coefficient l1 norm of one minus the Fejér-smoothed trapezoid is at most 9 at every truncation length.

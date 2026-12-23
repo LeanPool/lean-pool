@@ -6,8 +6,9 @@ project:
     collection of unit complex directions the associated rotated periodic stripes
     fail to cover the complex plane. The proof develops uniform Fourier coefficient
     bounds for periodic trapezoids and their Fejér convolutions, computes the planar
-    mean of finite trigonometric polynomials, and controls the mean across blocks
-    by eliminating repeated directions up to sign.
+    mean of finite cosine sums represented by real-coefficient complex exponential
+    expansions, and controls the mean across blocks by eliminating repeated directions
+    up to sign.
   authors:
   - Linh V. H. Le
   license: Apache-2.0
