@@ -27,7 +27,7 @@ theorem root_cos {z : ℂ} (h : Root z) : ∃ t ∈ C, tr z = 2 * (t : ℂ) := b
   let q := (k : ℚ) / n
   refine ⟨Real.cos (2 * π * q), ⟨q, rfl⟩, ?_⟩
   have H : z = Complex.exp (((2 * π * (q : ℝ) : ℝ) : ℂ) * Complex.I) := by
-    rw [← hk, ← Complex.exp_nat_mul]
+    rw [← hk, ← Complex.exp_natCast_mul]
     unfold q; push_cast
     congr 1; ring
   rw [H, Complex.ofReal_cos]
