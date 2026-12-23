@@ -7,6 +7,7 @@ module
 
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.Probability.Independence.Integration
+import TauCeti.Probability.Distributions.Gaussian.Moments
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import LeanPool.JohnsonLindenstraussLean.SquaredGaussian
@@ -61,67 +62,10 @@ theorem sign_mul_self (r : ℝ) : Real.sign r * r = |r| := by
   · simp
   · rw [Real.sign_of_pos hp, abs_of_pos hp]; ring
 
-/-- The half-line first moment: `∫_{x>0} x·exp(-x²/2) dx = 1`. -/
-theorem integral_Ioi_mul_exp : ∫ x in Set.Ioi (0 : ℝ), x * rexp (-(1 / 2) * x ^ 2) = 1 := by
-  have hcont : ContinuousWithinAt (fun x : ℝ => -rexp (-(1 / 2) * x ^ 2)) (Set.Ici 0) 0 :=
-    (by fun_prop : Continuous (fun x : ℝ => -rexp (-(1 / 2) * x ^ 2))).continuousWithinAt
-  have hderiv : ∀ x ∈ Set.Ioi (0 : ℝ),
-      HasDerivAt (fun x : ℝ => -rexp (-(1 / 2) * x ^ 2)) (x * rexp (-(1 / 2) * x ^ 2)) x := by
-    intro x _
-    have hsq : HasDerivAt (fun x : ℝ => x ^ 2) (2 * x) x := by
-      simpa using hasDerivAt_pow 2 x
-    have hg : HasDerivAt (fun x : ℝ => -(1 / 2) * x ^ 2) (-(1 / 2) * (2 * x)) x :=
-      hsq.const_mul (-(1 / 2))
-    have h2 := hg.exp.neg
-    rw [show x * rexp (-(1 / 2) * x ^ 2)
-        = -(rexp (-(1 / 2) * x ^ 2) * (-(1 / 2) * (2 * x))) from by ring]
-    exact h2
-  have hf'int : IntegrableOn (fun x : ℝ => x * rexp (-(1 / 2) * x ^ 2)) (Set.Ioi 0) :=
-    (integrable_mul_exp_neg_mul_sq (by norm_num : (0 : ℝ) < 1 / 2)).integrableOn
-  have hinner : Filter.Tendsto (fun x : ℝ => -(1 / 2) * x ^ 2) Filter.atTop Filter.atBot :=
-    (Filter.tendsto_pow_atTop (two_ne_zero)).const_mul_atTop_of_neg (by norm_num)
-  have htend : Filter.Tendsto (fun x : ℝ => -rexp (-(1 / 2) * x ^ 2)) Filter.atTop (nhds 0) := by
-    have h1 : Filter.Tendsto (fun x : ℝ => rexp (-(1 / 2) * x ^ 2)) Filter.atTop (nhds 0) :=
-      Real.tendsto_exp_atBot.comp hinner
-    simpa using h1.neg
-  have hmain := integral_Ioi_of_hasDerivAt_of_tendsto hcont hderiv hf'int htend
-  rw [hmain]
-  simp [Real.exp_zero]
-
 /-- **Gaussian absolute moment.** `E|Z| = √(2/π)` for `Z ~ N(0,1)`. -/
 theorem integral_abs_gaussianReal :
     ∫ x, |x| ∂(gaussianReal 0 1) = Real.sqrt (2 / π) := by
-  -- `∫ |x| · exp(-x²/2) dx = 2`, via the even-function reduction `∫ f|x| = 2∫_{Ioi 0} f`.
-  have hcore : ∫ x : ℝ, |x| * rexp (-(1 / 2) * x ^ 2) = 2 := by
-    have e1 : (fun x : ℝ => |x| * rexp (-(1 / 2) * x ^ 2))
-        = (fun x : ℝ => (fun t : ℝ => t * rexp (-(1 / 2) * t ^ 2)) |x|) := by
-      funext x
-      change |x| * rexp (-(1 / 2) * x ^ 2) = |x| * rexp (-(1 / 2) * |x| ^ 2)
-      rw [sq_abs]
-    calc ∫ x : ℝ, |x| * rexp (-(1 / 2) * x ^ 2)
-        = ∫ x : ℝ, (fun t : ℝ => t * rexp (-(1 / 2) * t ^ 2)) |x| := by rw [e1]
-      _ = 2 * ∫ x in Set.Ioi (0 : ℝ), (fun t : ℝ => t * rexp (-(1 / 2) * t ^ 2)) x :=
-          integral_comp_abs (f := fun t : ℝ => t * rexp (-(1 / 2) * t ^ 2))
-      _ = 2 * ∫ x in Set.Ioi (0 : ℝ), x * rexp (-(1 / 2) * x ^ 2) := rfl
-      _ = 2 := by rw [integral_Ioi_mul_exp]; norm_num
-  rw [integral_gaussianReal_eq_integral_smul (by norm_num)]
-  have hint : ∀ x : ℝ, gaussianPDFReal 0 1 x • |x|
-      = (√(2 * π))⁻¹ * (|x| * rexp (-(1 / 2) * x ^ 2)) := by
-    intro x
-    rw [stdGaussian_pdf, smul_eq_mul, show (-x ^ 2 / 2 : ℝ) = -(1 / 2) * x ^ 2 from by ring]
-    ring
-  simp_rw [hint]
-  rw [integral_const_mul, hcore]
-  -- `(√(2π))⁻¹ · 2 = √(2/π)`.
-  have hL : (0 : ℝ) ≤ (√(2 * π))⁻¹ * 2 := by positivity
-  have hR : (0 : ℝ) ≤ Real.sqrt (2 / π) := Real.sqrt_nonneg _
-  have key : ((√(2 * π))⁻¹ * 2) ^ 2 = (Real.sqrt (2 / π)) ^ 2 := by
-    rw [Real.sq_sqrt (by positivity), mul_pow, inv_pow, Real.sq_sqrt (by positivity)]
-    field_simp
-  calc (√(2 * π))⁻¹ * 2
-      = Real.sqrt (((√(2 * π))⁻¹ * 2) ^ 2) := (Real.sqrt_sq hL).symm
-    _ = Real.sqrt ((Real.sqrt (2 / π)) ^ 2) := by rw [key]
-    _ = Real.sqrt (2 / π) := Real.sqrt_sq hR
+  simpa using TauCeti.Probability.integral_abs_gaussianReal 1
 
 /-! ## Part 2: the asymmetric sign-product identity -/
 
