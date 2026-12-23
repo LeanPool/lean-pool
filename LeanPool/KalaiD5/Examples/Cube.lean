@@ -83,14 +83,14 @@ theorem isFaceOf_Icc_iff (hab : a < b) {F : Set ℝ} (hne : F.Nonempty) :
 
 /-- A segment has three nonempty faces: its two endpoints and itself. -/
 theorem faceCount_Icc (hab : a < b) : faceCount (Icc a b) = 3 := by
-  let f : {F : Face (Icc a b) // (F : Set ℝ).Nonempty} → Set ℝ := fun F ↦ F.1
+  let f : {F : Face (Icc a b) // (F : Set ℝ).Nonempty} → Set ℝ := fun F ↦ F.val
   have hf : Function.Injective f := fun F G h ↦ Subtype.ext (SetLike.coe_injective h)
   have hrange : range f = {{a}, {b}, Icc a b} := by
     ext S
     simp only [mem_range, mem_insert_iff, mem_singleton_iff]
     refine ⟨?_, ?_⟩
     · rintro ⟨F, rfl⟩
-      exact F.1.isFaceOf.Icc_cases hab F.2
+      exact F.val.isFaceOf.Icc_cases hab F.property
     · intro hS
       have hne : S.Nonempty := by rcases hS with rfl | rfl | rfl <;> simp [hab.le]
       exact ⟨⟨⟨S, (isFaceOf_Icc_iff hab hne).2 hS⟩, hne⟩, rfl⟩
