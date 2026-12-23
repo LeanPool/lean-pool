@@ -66,7 +66,7 @@ theorem tensorLawEquiv_family (μ : C ⊗[k] C →ₗc[k] C) (M N : FGComoduleCa
 
 /-- The comodule `M ⊗ N` for the tensor product defined by `μ : C ⊗ C → C`. -/
 @[implicit_reducible]
-def lawTensor (μ : C ⊗[k] C →ₗc[k] C) (M N : Type*) [AddCommMonoid M] [Module k M]
+noncomputable def lawTensor (μ : C ⊗[k] C →ₗc[k] C) (M N : Type*) [AddCommMonoid M] [Module k M]
     [Comodule k C M] [AddCommMonoid N] [Module k N] [Comodule k C N] : Comodule k C (M ⊗[k] N) :=
   Corestrict μ
 
@@ -92,8 +92,8 @@ theorem assoc_colinear_iff (μ : C ⊗[k] C →ₗc[k] C) :
       fun h a b c => (LinearMap.congr_fun h (a ⊗ₜ (b ⊗ₜ c))).symm⟩
   rw [h, ← externalCoactAlong_eq_iff₃]
   refine forall_congr' fun M => forall_congr' fun N => forall_congr' fun P => ?_
-  letI := lawTensor μ M N
-  letI := lawTensor μ N P
+  let := lawTensor μ M N
+  let := lawTensor μ N P
   rw [← externalCoactAlong_nested_right M N P μ.toLinearMap rfl]
   refine ⟨fun h => LinearMap.ext fun t => ?_, fun h t => ?_⟩
   · obtain ⟨t, rfl⟩ := (TensorProduct.assoc k M N P).surjective t
@@ -130,7 +130,7 @@ theorem lid_colinear_iff (μ : C ⊗[k] C →ₗc[k] C) (e : GroupLike k C) :
         (TensorProduct.lid k M).toLinearMap.rTensor C
           (externalCoactAlong k M μ.toLinearMap t)) ↔
       ∀ a : C, μ ((e : C) ⊗ₜ a) = a := by
-  letI : Comodule k C k := Comodule.groupLike e
+  let : Comodule k C k := Comodule.groupLike e
   have h : (∀ a : C, μ ((e : C) ⊗ₜ a) = a) ↔
       (LinearMap.id : C →ₗ[k] C) = μ.toLinearMap ∘ₗ TensorProduct.mk k C C (e : C) :=
     ⟨fun h => LinearMap.ext fun a => (h a).symm, fun h a => (LinearMap.congr_fun h a).symm⟩
@@ -160,7 +160,7 @@ theorem rid_colinear_iff (μ : C ⊗[k] C →ₗc[k] C) (e : GroupLike k C) :
         (TensorProduct.rid k M).toLinearMap.rTensor C
           (externalCoactAlong M k μ.toLinearMap t)) ↔
       ∀ a : C, μ (a ⊗ₜ (e : C)) = a := by
-  letI : Comodule k C k := Comodule.groupLike e
+  let : Comodule k C k := Comodule.groupLike e
   have h : (∀ a : C, μ (a ⊗ₜ (e : C)) = a) ↔
       (LinearMap.id : C →ₗ[k] C) = μ.toLinearMap ∘ₗ (TensorProduct.mk k C C).flip (e : C) :=
     ⟨fun h => LinearMap.ext fun a => (h a).symm, fun h a => (LinearMap.congr_fun h a).symm⟩
@@ -275,7 +275,7 @@ theorem coactAlong_tensor_iff (s : H →ₗ[k] A) :
     ⟨fun h => TensorProduct.ext' h, fun h a b => LinearMap.congr_fun h (a ⊗ₜ b)⟩
   rw [h, ← externalCoactAlong_eq_iff]
   refine forall_congr' fun M => forall_congr' fun N => ?_
-  letI := Comodule.tensor k H M N
+  let := Comodule.tensor k H M N
   have hs : ∀ (m : M) (n : N), coactAlong (M ⊗[k] N) s (m ⊗ₜ[k] n) =
       externalCoactAlong M N (s ∘ₗ LinearMap.mul' k H) (m ⊗ₜ n) := fun m n => by
     rw [coactAlong_apply, tensor_coact, tensorCoact_eq_externalCoactAlong]

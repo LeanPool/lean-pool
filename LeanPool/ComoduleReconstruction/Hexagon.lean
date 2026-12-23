@@ -11,8 +11,8 @@ public import LeanPool.ComoduleReconstruction.TwistedFlip
 # The hexagons for flips twisted by a bilinear form
 
 Let `H` be a bialgebra over a field and `r` a form on `H ⊗ H`. On the triple tensor products
-`M ⊗ (N ⊗ P)` of comodules we compute the operators of the flips twisted by `r` in terms of the forms
-`r₁₂`, `r₁₃` and `r₂₃` on `H ⊗ (H ⊗ H)`. The hexagon for `ψ_{M, N ⊗ P}` is then the identity
+`M ⊗ (N ⊗ P)` of comodules we compute the operators of the flips twisted by `r` in terms of the
+forms `r₁₂`, `r₁₃` and `r₂₃` on `H ⊗ (H ⊗ H)`. The hexagon for `ψ_{M, N ⊗ P}` is then the identity
 `r(a ⊗ bc) = ∑ r(a₁ ⊗ c) r(a₂ ⊗ b)` and the hexagon for `ψ_{M ⊗ N, P}` is
 `r(ab ⊗ c) = ∑ r(a ⊗ c₁) r(b ⊗ c₂)`, written `r (id ⊗ μ) = r₁₃ * r₁₂` and
 `r (μ ⊗ id) = r₁₃ * r₂₃` in the convolution algebra.
@@ -75,11 +75,6 @@ noncomputable abbrev tripleAction :
     WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) →ₐ[R] Module.End R (M ⊗[R] (N ⊗[R] P)) :=
   pairAction (C := C) (D := C ⊗[R] C) M (N ⊗[R] P)
 
-omit [Comodule R C P] in
-private theorem comodule_expand [Comodule R C P] (p : P) :
-    TensorProduct.rid R P ((Coalgebra.counit (R := R) (A := C)).lTensor P (coact p)) = p :=
-  rid_lTensor_counit_coact p
-
 theorem tripleAction_tmul (T : WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R)) (m : M) (n : N) (p : P) :
     tripleAction M N P T (m ⊗ₜ (n ⊗ₜ p)) = TensorProduct.rid R (M ⊗[R] (N ⊗[R] P))
       (T.ofConv.lTensor _ (TensorProduct.tensorTensorTensorComm R M C (N ⊗[R] P) (C ⊗[R] C)
@@ -122,7 +117,7 @@ theorem assoc_rTensor_pairAction (r : WithConv (C ⊗[R] C →ₗ[R] R)) (t : (M
     | add w w' hw hw' => simp only [TensorProduct.add_tmul, map_add, hw, hw']
     | tmul m n =>
       rw [LinearMap.rTensor_tmul, TensorProduct.assoc_tmul, tripleAction_tmul, pairAction_tmul,
-        ← key, comodule_expand]
+        ← key, rid_lTensor_counit_coact]
 
 /-- The operator of `r` on `N ⊗ P`, extended to the triple product, is the operator of `r₂₃`. -/
 theorem lTensor_pairAction (r : WithConv (C ⊗[R] C →ₗ[R] R)) (t : M ⊗[R] (N ⊗[R] P)) :
@@ -145,14 +140,14 @@ theorem lTensor_pairAction (r : WithConv (C ⊗[R] C →ₗ[R] R)) (t : M ⊗[R]
         induction z with
         | add z z' hz hz' => simp only [TensorProduct.tmul_add, map_add, hz, hz']
         | tmul p c =>
-          simp [← TensorProduct.smul_tmul', TensorProduct.tmul_smul, smul_smul]
+          simp [← TensorProduct.smul_tmul', TensorProduct.tmul_smul, smul_smul, mul_comm]
   induction t with
   | add t t' ht ht' => simp only [map_add, ht, ht']
   | tmul m w =>
     induction w with
     | add w w' hw hw' => simp only [TensorProduct.tmul_add, map_add, hw, hw']
     | tmul n p =>
-      rw [LinearMap.lTensor_tmul, tripleAction_tmul, pairAction_tmul, ← key, comodule_expand]
+      rw [LinearMap.lTensor_tmul, tripleAction_tmul, pairAction_tmul, ← key, rid_lTensor_counit_coact]
 
 /-- The operator of `r` on `M ⊗ P`, extended to the triple product, is the operator of `r₁₃`. -/
 theorem lTensor_pairAction_leftComm (r : WithConv (C ⊗[R] C →ₗ[R] R)) (t : M ⊗[R] (N ⊗[R] P)) :
@@ -178,7 +173,7 @@ theorem lTensor_pairAction_leftComm (r : WithConv (C ⊗[R] C →ₗ[R] R)) (t :
         induction z with
         | add z z' hz hz' => simp only [TensorProduct.tmul_add, map_add, hz, hz']
         | tmul p c =>
-          simp [← TensorProduct.smul_tmul', TensorProduct.tmul_smul, smul_smul]
+          simp [← TensorProduct.smul_tmul', TensorProduct.tmul_smul, smul_smul, mul_comm]
   induction t with
   | add t t' ht ht' => simp only [map_add, ht, ht']
   | tmul m w =>
@@ -186,7 +181,7 @@ theorem lTensor_pairAction_leftComm (r : WithConv (C ⊗[R] C →ₗ[R] R)) (t :
     | add w w' hw hw' => simp only [TensorProduct.tmul_add, map_add, hw, hw']
     | tmul n p =>
       rw [TensorProduct.leftComm_tmul, LinearMap.lTensor_tmul, tripleAction_tmul,
-        pairAction_tmul, ← key, comodule_expand]
+        pairAction_tmul, ← key, rid_lTensor_counit_coact]
 
 end Legs
 
@@ -340,7 +335,7 @@ theorem twistedFlip_hexagon_forward_iff (r : WithConv (H ⊗[k] H →ₗ[k] k)) 
       mulRight r = leg₁₃ r * leg₁₂ r := by
   rw [← tripleAction_eq_iff]
   refine forall_congr' fun M => forall_congr' fun N => forall_congr' fun P => ?_
-  rw [← (TensorProduct.assoc k M N P).surjective.forall]
+  refine Iff.trans ?_ (TensorProduct.assoc k M N P).surjective.forall.symm
   refine forall_congr' fun t => ?_
   rw [lTensor_twistedFlip_rTensor, assoc_twistedFlip_tensor_right]
   exact (TensorProduct.assoc k N P M).injective.eq_iff.trans

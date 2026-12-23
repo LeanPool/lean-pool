@@ -55,7 +55,7 @@ theorem convolutionAction_eq_rid (M : Type*) [AddCommMonoid M] [Module R M] [Com
 variable (A) in
 /-- A form on `C` as a linear map with values in an algebra `A`; it is multiplicative for the
 convolution products. -/
-def scalarForm : WithConv (C →ₗ[R] R) →ₐ[R] WithConv (C →ₗ[R] A) :=
+noncomputable def scalarForm : WithConv (C →ₗ[R] R) →ₐ[R] WithConv (C →ₗ[R] A) :=
   (Algebra.ofId R A).convPostcomp
 
 @[simp]
@@ -123,9 +123,10 @@ variable [AddCommMonoid D] [Module R D] [Coalgebra R D]
 variable (M N : Type*) [AddCommMonoid M] [Module R M] [Comodule R C M]
 variable [AddCommMonoid N] [Module R N] [Comodule R D N]
 
-/-- The operator `m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) m₀ ⊗ n₀` of a form `r` on `C ⊗ D`. The product of forms is the
-composition of operators. -/
-noncomputable def pairAction : WithConv (C ⊗[R] D →ₗ[R] R) →ₐ[R] Module.End R (M ⊗[R] N) :=
+/-- The operator `m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) m₀ ⊗ n₀` of a form `r` on `C ⊗ D`. The product of forms is
+the composition of operators. -/
+noncomputable def pairAction :
+    WithConv (C ⊗[R] D →ₗ[R] R) →ₐ[R] Module.End R (M ⊗[R] N) :=
   convolutionAction (C := C ⊗[R] D) (M := M ⊗[R] N)
 
 theorem pairAction_eq_rid (r : WithConv (C ⊗[R] D →ₗ[R] R)) (t : M ⊗[R] N) :
@@ -153,6 +154,7 @@ theorem twistedFlip_tmul_of_coact (r : WithConv (C ⊗[R] D →ₗ[R] R)) {m : M
 def swapForm (r : WithConv (C ⊗[R] D →ₗ[R] R)) : WithConv (D ⊗[R] C →ₗ[R] R) :=
   toConv (r.ofConv ∘ₗ (TensorProduct.comm R D C).toLinearMap)
 
+omit [Coalgebra R C] [Coalgebra R D] in
 @[simp]
 theorem swapForm_tmul (r : WithConv (C ⊗[R] D →ₗ[R] R)) (c : C) (d : D) :
     swapForm r (d ⊗ₜ c) = r (c ⊗ₜ d) := rfl
@@ -269,8 +271,8 @@ variable (k H) in
 noncomputable def mulOpForm : WithConv (H ⊗[k] H →ₗ[k] H) :=
   toConv (LinearMap.mul' k H ∘ₗ (TensorProduct.comm k H H).toLinearMap)
 
-/-- The flips twisted by `r` are colinear for the diagonal coactions, for all `M` and `N`, if and only
-if `r * μ = μᵒᵖ * r`. -/
+/-- The flips twisted by `r` are colinear for the diagonal coactions, for all `M` and `N`, if and
+only if `r * μ = μᵒᵖ * r`. -/
 theorem twistedFlip_colinear_iff (r : WithConv (H ⊗[k] H →ₗ[k] k)) :
     (∀ (M N : FGComoduleCat.{u, v, v} k H) (t : M ⊗[k] N),
       tensorCoact (R := k) (C := H) (twistedFlip M N r t) =
