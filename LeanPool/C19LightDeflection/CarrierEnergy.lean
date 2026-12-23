@@ -92,8 +92,6 @@ theorem reverse (q : History) (n : ℕ) (i : CubicSite) (d : C19Neighbor) :
   unfold flux
   ring
 
-set_option maxHeartbeats 1000000 in
--- Expanding the finite sums and native update requires additional elaboration steps.
 theorem balance {q : History} (hq : Stage1.FreelyEvolves Wave.tick q)
     (n : ℕ) (i : CubicSite) :
     energy q (n + 1) i - energy q n i = exchange q n i + ∑ d, flow q n i d := by

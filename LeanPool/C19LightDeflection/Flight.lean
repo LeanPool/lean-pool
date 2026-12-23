@@ -105,8 +105,6 @@ theorem complete (t : ℤ) (w : Bond) (s : ℝ) (N : ℕ) {D : Patch}
   intro i _ hi
   simp [outside r s N i hi]
 
-set_option maxHeartbeats 500000 in
--- Expanding the finite sums and native update requires additional elaboration steps.
 theorem smoothScan (t : ℤ) (w : Bond) (N : ℕ) :
     DifferentiableAt ℝ (fun s => scan r t w s N) 0 := by
   have x := feedSmooth (q:=lit r) (packetSmooth r.a r.e r.A r.c)
