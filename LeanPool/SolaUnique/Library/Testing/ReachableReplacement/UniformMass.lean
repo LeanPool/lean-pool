@@ -158,7 +158,7 @@ theorem uniformMass_of_densityWeakStar {n : ℕ} (Ω : TopologicalSpace.Opens (F
   obtain ⟨-, -⟩ := hμ
   have hmeas : MeasurableSet (Problem.dirichlet.carrier Ω) := Ω.isOpen.measurableSet
   have hcont : ∀ j, Continuous fun y : ↥(Problem.dirichlet.carrier Ω) => g j y := fun j =>
-    (hgt j).1.continuous.comp continuous_subtype_val
+    (hgt j).1.continuous.comp continuous_subtypeVal
   have hsupp : ∀ j, HasCompactSupport fun y : ↥(Problem.dirichlet.carrier Ω) => g j y := by
     intro j
     obtain ⟨-, hcs, hsub⟩ := hgt j

@@ -114,10 +114,10 @@ theorem M1_dense_dirichlet {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
   obtain ⟨K, hK, hKf⟩ :=
     Filter.mem_cocompact.1 (f.zero_at_infty' (Metric.ball_mem_nhds (0 : ℝ) hη))
   set K' : Set (Fin n → ℝ) := Subtype.val '' K with hK'_def
-  have hK' : IsCompact K' := hK.image continuous_subtype_val
+  have hK' : IsCompact K' := hK.image continuous_subtypeVal
   have hK'Ω : K' ⊆ (Ω : Set (Fin n → ℝ)) := by
     rintro _ ⟨x, -, rfl⟩
-    exact x.2
+    exact x.property
   -- the truncation of `f`, extended by zero
   let g : (Fin n → ℝ) → ℝ := fun y =>
     if h : y ∈ (Ω : Set (Fin n → ℝ)) then c (f ⟨y, h⟩) else 0
@@ -138,7 +138,7 @@ theorem M1_dense_dirichlet {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
         rw [continuousOn_iff_continuous_domRestrict]
         have : (Ω : Set (Fin n → ℝ)).domRestrict g = fun x => c (f x) := by
           funext x
-          exact dite_eq_left x.2
+          exact dite_eq_left x.property
         rw [this]
         exact hc.comp f.continuous
       exact hon.continuousAt (Ω.isOpen.mem_nhds hy)
@@ -156,15 +156,15 @@ theorem M1_dense_dirichlet {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
       convert hφcs.isCompact using 1
       exact Set.inter_eq_right.2 hφΩ
     exact hT.of_isClosed_subset (isClosed_tsupport _)
-      (tsupport_comp_subset_preimage φ continuous_subtype_val)
+      (tsupport_comp_subset_preimage φ continuous_subtypeVal)
   let ψ : C₀(Problem.carrier .dirichlet Ω, ℝ) :=
     { toFun := fun x => φ x
-      continuous_toFun := hφc.comp continuous_subtype_val
+      continuous_toFun := hφc.comp continuous_subtypeVal
       zero_at_infty' := hψcs.is_zero_at_infty }
   refine ⟨ψ, Submodule.subset_span ⟨φ, ⟨hφ, hφcs, hφΩ⟩, fun x => rfl⟩, ?_⟩
   refine lt_of_le_of_lt (M1_dist_le_of_forall (C := 2 * η) (by positivity) fun x => ?_)
     (by rw [hη_def]; linarith)
-  have hgx : g x = c (f x) := dite_eq_left x.2
+  have hgx : g x = c (f x) := dite_eq_left x.property
   calc dist (f x) (ψ x) ≤ dist (f x) (g x) + dist (g x) (ψ x) := dist_triangle _ _ _
     _ ≤ η + η := by
         gcongr
@@ -191,7 +191,7 @@ theorem M1_dense_neumann {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     intro x y hxy
     have hne : (x : Fin n → ℝ) ≠ y := fun h => hxy (Subtype.ext h)
     obtain ⟨i, hi⟩ := Function.ne_iff.1 hne
-    exact ⟨_, ⟨⟨fun z => (z : Fin n → ℝ) i, (continuous_apply i).comp continuous_subtype_val⟩,
+    exact ⟨_, ⟨⟨fun z => (z : Fin n → ℝ) i, (continuous_apply i).comp continuous_subtypeVal⟩,
       ⟨fun z => z i, contDiff_apply ℝ (fun _ : Fin n => ℝ) i, fun _ => rfl⟩, rfl⟩, hi⟩
   have htop := ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints A hsep
   intro f

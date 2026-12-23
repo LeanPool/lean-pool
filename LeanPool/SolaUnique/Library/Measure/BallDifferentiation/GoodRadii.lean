@@ -46,7 +46,7 @@ theorem ae_small_closedBall {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ
         ν (closedBallIn Q x r) < ⊤ := by
   have : LocallyCompactSpace Q := Q.isOpen.locallyCompactSpace
   filter_upwards [m.support_mem_ae_of_regular] with x hx
-  obtain ⟨ε, hε, hεQ⟩ := Metric.isOpen_iff.1 Q.isOpen (x : Fin n → ℝ) x.2
+  obtain ⟨ε, hε, hεQ⟩ := Metric.isOpen_iff.1 Q.isOpen (x : Fin n → ℝ) x.property
   refine ⟨ε, hε, fun r hr => ?_⟩
   have hf : Continuous fun y : Fin n → ℝ => len (y - (x : Fin n → ℝ)) :=
     PLaplace.continuous_len.comp (continuous_id.sub continuous_const)
@@ -68,7 +68,7 @@ theorem ae_small_closedBall {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ
     exact Iic_mem_nhds hr.1
   refine ⟨hQ, ?_, hcptQ.measure_lt_top, hcptQ.measure_lt_top⟩
   exact (Measure.mem_support_iff_forall x).1 hx _
-    (continuous_subtype_val.continuousAt.preimage_mem_nhds hn)
+    (continuous_subtypeVal.continuousAt.preimage_mem_nhds hn)
 
 end PLaplace.Radon
 

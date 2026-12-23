@@ -32,11 +32,11 @@ theorem sobolev_norm_le_add {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : �
   set u0 : Lp ℝ (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := 0
   set G0 : Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p)
     (volume.restrict (Ω : Set (Fin n → ℝ))) := 0
-  have h : w.1 = WithLp.toLp (ENNReal.ofReal p) (w.value, G0) +
+  have h : w.val = WithLp.toLp (ENNReal.ofReal p) (w.value, G0) +
       WithLp.toLp (ENNReal.ofReal p) (u0, w.grad) := by
     rw [← WithLp.toLp_add, Prod.mk_add_mk, add_zero, zero_add]
     rfl
-  calc ‖w‖ = ‖w.1‖ := rfl
+  calc ‖w‖ = ‖w.val‖ := rfl
     _ ≤ ‖WithLp.toLp (ENNReal.ofReal p) (w.value, G0)‖ +
         ‖WithLp.toLp (ENNReal.ofReal p) (u0, w.grad)‖ := by
       rw [h]
@@ -46,7 +46,7 @@ theorem sobolev_norm_le_add {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : �
 /-- The value norm of a Sobolev element is at most its graph norm. -/
 theorem sobolev_norm_value_le {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : ‖w.value‖ ≤ ‖w‖ :=
-  WithLp.norm_fst_le (x := w.1)
+  WithLp.norm_fst_le (x := w.val)
 
 end
 

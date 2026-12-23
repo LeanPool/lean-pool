@@ -66,7 +66,7 @@ theorem ae_of_qe_of_diffuse {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     ∀ᵐ x ∂m, P₀ x := by
   have _ : MeasurableSet S := hS
   obtain ⟨N, hFN, hNm, hNp⟩ := exists_polar_borel_superset hp hq
-  have hE : MeasurableSet (Subtype.val ⁻¹' N : Set S) := measurable_subtype_coe hNm
+  have hE : MeasurableSet (Subtype.val ⁻¹' N : Set S) := measurable_subtypeVal hNm
   refine ae_iff.2 (measure_mono_null ?_ (hm _ hE (EP1_isPolar_image_preimage hp S hNp)))
   intro x hx
   exact hFN ⟨x, hx, rfl⟩

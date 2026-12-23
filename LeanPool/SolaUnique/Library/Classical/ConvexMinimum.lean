@@ -144,7 +144,7 @@ theorem exists_finite_min_of_reflexive {E : Type*} [NormedAddCommGroup E] [Norme
     ⟨toWeakSpace ℝ E v₀, by
       change (toWeakSpace ℝ E).symm (toWeakSpace ℝ E v₀) ∈ S
       rw [LinearEquiv.symm_apply_apply]
-      exact ⟨v₀.2, hJv₀.le⟩⟩
+      exact ⟨v₀.property, hJv₀.le⟩⟩
   obtain ⟨a, ha, hmin⟩ := (hf.lowerSemicontinuousOn _).exists_isMinOn hTne hT
   obtain ⟨haK, hJa⟩ := ha
   refine ⟨⟨_, haK⟩, lt_of_le_of_lt hJa (WithTop.coe_lt_top A), fun w => ?_⟩
@@ -152,10 +152,10 @@ theorem exists_finite_min_of_reflexive {E : Type*} [NormedAddCommGroup E] [Norme
   · have hwT : toWeakSpace ℝ E w ∈ (toWeakSpace ℝ E).symm ⁻¹' S := by
       change (toWeakSpace ℝ E).symm (toWeakSpace ℝ E w) ∈ S
       rw [LinearEquiv.symm_apply_apply]
-      exact ⟨w.2, hw⟩
+      exact ⟨w.property, hw⟩
     calc J ⟨_, haK⟩ = f a := by rw [← hfJ _ haK, LinearEquiv.apply_symm_apply]
       _ ≤ f (toWeakSpace ℝ E w) := (isMinOn_iff.mp hmin) _ hwT
-      _ = J w := hfJ w w.2
+      _ = J w := hfJ w w.property
   · exact hJa.trans (not_le.mp hw).le
 
 end PLaplace

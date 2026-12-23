@@ -44,8 +44,8 @@ section J1Helpers
 
 /-- Lebesgue measure on an open height set is σ-finite. -/
 theorem J1_sigmaFinite_heightVol (I : TopologicalSpace.Opens ℝ) : SigmaFinite (heightVol I) := by
-  refine SigmaFinite.of_map _ measurable_subtype_coe.aemeasurable ?_
-  have h := map_comap_subtype_coe I.isOpen.measurableSet (volume : Measure ℝ)
+  refine SigmaFinite.of_map _ measurable_subtypeVal.aemeasurable ?_
+  have h := map_comap_subtypeVal I.isOpen.measurableSet (volume : Measure ℝ)
   have hres : SigmaFinite ((volume : Measure ℝ).restrict (I : Set ℝ)) := inferInstance
   rw [← h] at hres
   exact hres

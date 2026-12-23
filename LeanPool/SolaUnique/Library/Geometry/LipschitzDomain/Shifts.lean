@@ -264,7 +264,7 @@ theorem exists_inward_shifts {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
     hcl.of_isClosed_subset isClosed_frontier frontier_subset_closure
   -- boundary patches and a finite subcover of the frontier
   choose U hUo hxU v hv r hr hmain using
-    fun x : frontier (Ω : Set (Fin n → ℝ)) => X6_local_patch hΩ x.2
+    fun x : frontier (Ω : Set (Fin n → ℝ)) => X6_local_patch hΩ x.property
   obtain ⟨t, ht⟩ := hfr.elim_finite_subcover U hUo
     (fun x hx => Set.mem_iUnion.2 ⟨⟨x, hx⟩, hxU _⟩)
   -- the compact rest of the closure and the interior patch
@@ -278,7 +278,7 @@ theorem exists_inward_shifts {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
   obtain ⟨δ, hδ, hδK⟩ := hKc.exists_cthickening_subset_open hΩo hKΩ
   -- reindexing
   set m := t.card
-  let idx : Fin m → frontier (Ω : Set (Fin n → ℝ)) := fun j => (t.equivFin.symm j).1
+  let idx : Fin m → frontier (Ω : Set (Fin n → ℝ)) := fun j => (t.equivFin.symm j).val
   obtain ⟨c, hc, hcr⟩ := X6_exists_pos_le (fun j : Fin m => r (idx j)) (fun j => hr _)
   let V0 : TopologicalSpace.Opens (Fin n → ℝ) :=
     ⟨Metric.thickening (δ / 2) K, Metric.isOpen_thickening⟩

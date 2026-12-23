@@ -82,11 +82,11 @@ theorem E2_grad_zero {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s :
 
 theorem E2_continuous_value {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     [Fact (1 ≤ s)] : Continuous fun w : SobolevSpace D s => w.value :=
-  continuous_fst.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtype_val)
+  continuous_fst.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtypeVal)
 
 theorem E2_continuous_grad {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     [Fact (1 ≤ s)] : Continuous fun w : SobolevSpace D s => w.grad :=
-  continuous_snd.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtype_val)
+  continuous_snd.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtypeVal)
 
 /-- The classes of `C^∞_c(D)` tests form a linear subspace: every element of their span is
 itself such a class. -/
@@ -208,7 +208,7 @@ theorem E2_bound {n : ℕ} (hn : 2 ≤ n) {s : ℝ} [Fact (1 ≤ s)] (hsn : s < 
       ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (D : Set (Fin n → ℝ)) ∧
       w.value =ᵐ[volume.restrict (D : Set (Fin n → ℝ))] φ ∧
       (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (D : Set (Fin n → ℝ))]
-        fun x i => fderiv ℝ φ x (Pi.single i 1)} : Set (SobolevSpace D s)) := w.2
+        fun x i => fderiv ℝ φ x (Pi.single i 1)} : Set (SobolevSpace D s)) := w.property
   obtain ⟨u, hu, hlim⟩ := mem_closure_iff_seq_limit.mp hw
   have hk : ∀ k, eLpNorm (⇑(u k).value) (ENNReal.ofReal ((n : ℝ) * s / ((n : ℝ) - s)))
         (volume.restrict (D : Set (Fin n → ℝ))) ≤

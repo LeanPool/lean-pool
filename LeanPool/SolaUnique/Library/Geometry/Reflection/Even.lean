@@ -447,7 +447,7 @@ theorem X4_identity_cutoff (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) {r
   obtain ⟨M, hM⟩ := X4_deriv_eta_bound
   have hM0 : 0 ≤ M := (abs_nonneg _).trans (hM 0)
   obtain ⟨L, hL⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hc hψ (by simp)
-  have hL0 : (0 : ℝ) ≤ L := L.2
+  have hL0 : (0 : ℝ) ≤ L := L.val_nonneg
   have hdc : Continuous fun x => fderiv ℝ ψ x (Pi.single i 1) :=
     (hψ.continuous_fderiv (by simp)).clm_apply continuous_const
   obtain ⟨C₁, hC₁⟩ := (hc.fderiv_apply (𝕜 := ℝ) (Pi.single i 1)).exists_bound_of_continuous hdc
@@ -750,7 +750,7 @@ theorem X4_mem (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (Lp.memLp w.value)
   have hGe := X4_memLp_ext H hH X4_continuous_reflE X4_norm_reflE
     (Lp.stronglyMeasurable w.grad) hr (Lp.memLp w.grad)
-  have h := X4_hasWeakGradient_ext H hH hr (Lp.memLp w.value) (Lp.memLp w.grad) w.2 hue hGe
+  have h := X4_hasWeakGradient_ext H hH hr (Lp.memLp w.value) (Lp.memLp w.grad) w.property hue hGe
   change HasWeakGradient H ⇑a (fun x i => b x i)
   refine hasWeakGradient_congr_components ha.symm (fun i => ?_) h
   filter_upwards [hb] with x hx
