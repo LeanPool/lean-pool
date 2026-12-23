@@ -297,8 +297,8 @@ private theorem comparison_limsup (P : Problem)
     rw [Lp.norm_def]
     refine ENNReal.toReal_mono (ENNReal.mul_ne_top
       (ENNReal.rpow_ne_top_of_nonneg (by positivity) (measure_ne_top μ _)) ENNReal.ofReal_ne_top) ?_
-    exact eLpNorm_le_of_ae_bound (Lp.aestronglyMeasurable _) (by simpa [Real.norm_eq_abs] using
-        hψb j)
+    exact eLpNorm_le_of_ae_bound (Lp.aestronglyMeasurable _) (by
+      simpa [Real.norm_eq_abs] using hψb j)
   have hRfull : ∃ K : ℝ, ∀ j, ‖v j‖ ≤ K :=
     ⟨_, fun j => (norm_le_value_add_grad (v j)).trans (add_le_add (hRv j) (hRg j))⟩
   obtain ⟨uHt, huHt⟩ := hT (H + t) (by linarith)

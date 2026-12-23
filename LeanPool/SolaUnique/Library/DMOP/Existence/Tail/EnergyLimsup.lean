@@ -502,14 +502,12 @@ theorem DE1_energy_limsup {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens 
     DE1_int_carrier_le μp hK₁c.isClosed (φ := fun x => 1 - Ψ x)
       (fun x => ⟨by linarith [(hΨ01 x).2], by linarith [(hΨ01 x).1]⟩)
       (fun x hx => by
-        change 1 - Ψ x = 0
         rw [hΨx, hψa1 x hx]
         ring) hη.le hK₁μ
   have hμm1 : ∫ x, (1 - Ψ (x : Fin n → ℝ)) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) ≤ η :=
     DE1_int_carrier_le μm hK₂c.isClosed (φ := fun x => 1 - Ψ x)
       (fun x => ⟨by linarith [(hΨ01 x).2], by linarith [(hΨ01 x).1]⟩)
       (fun x hx => by
-        change 1 - Ψ x = 0
         rw [hΨx, hψb1 x hx]
         ring) hη.le hK₂μ
   -- `|∫ Ψ g·DV| < η`

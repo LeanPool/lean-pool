@@ -244,10 +244,10 @@ private theorem dirichlet_both (d : TData .dirichlet Ω p hp hpn ν Λ hν hνΛ
     fun x r hr _ => (H' x r hr).1, fun x r hr _ => (H' x r hr).2⟩
   · refine (measure_congr (μ := d.sink ℓ ς) ?_).trans hs''
     filter_upwards [ae _ hs'] with x hx
-    exact propext (by simp only [Set.mem_preimage, Set.mem_ofPred, hx])
+    exact (show wt (x : Fin n → ℝ) < ℓ ↔ d.ut (x : Fin n → ℝ) < ℓ from by rw [hx])
   · refine (measure_congr (μ := d.neg.sink ℓ τ) ?_).trans ht''
     filter_upwards [ae _ ht'] with x hx
-    exact propext (by simp only [Set.mem_preimage, Set.mem_ofPred, hx])
+    exact (show -(ℓ : ℝ) < wt (x : Fin n → ℝ) ↔ -(ℓ : ℝ) < d.ut (x : Fin n → ℝ) from by rw [hx])
 
 private theorem boundary_density (Ω Q : TopologicalSpace.Opens (Fin n → ℝ))
     {Γ r : ℝ} (hr : 0 < r)
@@ -392,7 +392,6 @@ theorem step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       ⟨SignedMeasure.totalVariation ((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)}), inferInstance⟩
     let c : ℝ → FiniteMeasure ↥(P.carrier Ω) := fun k =>
       ⟨SignedMeasure.totalVariation (-(m k).restrict {x | ut (x : Fin n → ℝ) ≤ -k}), inferInstance⟩
-
     ∀ ks : ℕ → ℝ, Tendsto ks atTop atTop →
       ∀ B C : FiniteMeasure ↥(closure (Ω : Set (Fin n → ℝ))),
       Tendsto (fun j => (b (ks j)).map (Set.inclusion i)) atTop (𝓝 B) →

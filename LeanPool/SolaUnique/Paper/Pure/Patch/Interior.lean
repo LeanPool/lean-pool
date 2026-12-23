@@ -374,7 +374,8 @@ private theorem ball_energy_density {n : ℕ} (x : Fin n → ℝ) (r : ℝ) (hr 
     exact mul_le_mul_right h1 _
   have hfin : μ univ ^ (1 / (1 : ℝ≥0∞).toReal - 1 / (ENNReal.ofReal p).toReal) ≠ ⊤ := by
     apply ENNReal.rpow_ne_top_of_nonneg
-    · simp
+    · simp only [ENNReal.toReal_one, ne_eq, one_ne_zero, not_false_eq_true, div_self, one_div,
+        sub_nonneg]
       have hp1 : 1 ≤ p := Fact.out
       have hp0 : 0 < p := zero_lt_one.trans_le hp1
       rw [ENNReal.toReal_ofReal hp0.le]
@@ -382,14 +383,14 @@ private theorem ball_energy_density {n : ℕ} (x : Fin n → ℝ) (r : ℝ) (hr 
     · exact measure_ne_top _ _
   have hreal := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
     (ENNReal.mul_ne_top hφm.eLpNorm_ne_top hfin)) hbound
-  rw [toReal_eNorm, ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal hC, hnorm] at
-      hreal
+  rw [toReal_eNorm, ENNReal.toReal_mul, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal hC, hnorm] at hreal
   rw [← Real.norm_eq_abs]
   calc
     _ ≤ C * (‖w.value‖ * c) := hreal
     _ = C * c * ‖w.value‖ := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (sobolev_norm_value_le w)
-      (mul_nonneg hC ENNReal.toReal_nonneg)
+        (mul_nonneg hC ENNReal.toReal_nonneg)
 private theorem restrict_jordan {X : Type*} [MeasurableSpace X] (ζ : SignedMeasure X)
     {O : Set X} (hO : MeasurableSet O) :
     (SignedMeasure.toJordanDecomposition (ζ.restrict O)).posPart =
@@ -517,7 +518,8 @@ private theorem separated_away {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Op
     ((lam l : Measure ↥(P.carrier Ω)).map Subtype.val).restrict O = 0 := by
   rw [Measure.restrict_eq_zero]
   rw [Measure.map_apply measurable_subtype_coe hO]
-  exact measure_mono_null (fun x hx hk => Set.disjoint_left.mp hl hx ⟨x, hk, rfl⟩)
+  exact measure_mono_null (show Subtype.val ⁻¹' O ⊆ (K l)ᶜ from
+    fun x hx hk => Set.disjoint_left.mp hl hx ⟨x, hk, rfl⟩)
     (hsep.carried l)
 
 private theorem local_separated {n : ℕ} (P : Problem)
@@ -619,6 +621,201 @@ private theorem local_energy_identity {k : ℕ} (P : Problem)
       rw [← integral_congr_ae hl, hI, hvEq, zero_apply, add_zero,
         ← (MeasurableEmbedding.subtype_coe (carrier_measurable P Ω)).integral_map_vectorMeasure,
         density_map_carrier P Ω hΩb hΩL hf]
+
+private theorem interior_measure_type {k : ℕ} (P : Problem)
+    (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin (k + 1) → ℝ)))
+    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < ((k + 1 : ℕ) : ℝ))
+    (b : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ))
+    (hb : IsCenteredFieldWithRecessionRate Ω p hp hpn b)
+    (K : Fin 4 → Set ↥(P.carrier Ω)) (lam : Fin 4 → FiniteMeasure ↥(P.carrier Ω))
+    (hsep : IsSeparatedMeasure p hp P Ω hΩb K lam)
+    (I : ℕ)
+    (f : Fin I → ℕ → (Fin (k + 1) → ℝ) → ℝ)
+    (hf : ∀ ι, IsAdaptedSequence p hp hpn P Ω hΩb b hb K lam hsep (f ι))
+    (Q : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) (hQ : Q ≤ Ω)
+    (mSeq : Fin I → ℕ → Radon.LocalSigned Q) (m : Radon.LocalSigned Q)
+    (hSeq : ∀ ι j, let ζ : SignedMeasure (Fin (k + 1) → ℝ) :=
+      (volume.restrict (Ω : Set (Fin (k + 1) → ℝ))).withDensityᵥ (f ι j)
+      (mSeq ι j).pos = ζ.toJordanDecomposition.posPart.comap Subtype.val ∧
+        (mSeq ι j).neg = ζ.toJordanDecomposition.negPart.comap Subtype.val)
+    (hm : let ζ₀ : SignedMeasure (Fin (k + 1) → ℝ) :=
+      (separatedCombination P Ω lam).map Subtype.val
+      m.pos = ζ₀.toJordanDecomposition.posPart.comap Subtype.val ∧
+        m.neg = ζ₀.toJordanDecomposition.negPart.comap Subtype.val) :
+    -- `δ₁` and `dist(·, ⋃ᵢ Kⁱ)`, as in `lem_cover`
+    let distK : (Fin (k + 1) → ℝ) → ENNReal := fun x =>
+      ⨅ (i : Fin 4) (y ∈ K i), ENNReal.ofReal (len (x - (y : Fin (k + 1) → ℝ)))
+    let δ₁ : ℝ :=
+      (min (separationGap P Ω K hsep.compact hsep.disjoint)
+        (min 1 (match P with
+          | .dirichlet => ⨅ (i : Fin 4) (y ∈ K i) (z ∈ frontier (Ω : Set (Fin (k + 1) → ℝ))),
+              ENNReal.ofReal (len ((y : Fin (k + 1) → ℝ) - z))
+          | .neumann => ⊤))).toReal
+    (∀ i : Fin 4, (Q : Set (Fin (k + 1) → ℝ)) ⊆
+        Subtype.val '' separationNbhd P Ω K hsep.compact hsep.disjoint i →
+        (∀ ι j, (if i = 0 ∨ i = 2 then (mSeq ι j).neg else (mSeq ι j).pos) = 0) ∧
+        (if i = 0 ∨ i = 2 then m.neg else m.pos) = 0 ∧
+        ((i = 0 ∨ i = 1) → ∀ E : Set Q, MeasurableSet E →
+          IsPolar p (Subtype.val '' E) → (if i = 0 ∨ i = 2 then m.pos else m.neg) E = 0) ∧
+        ((i = 2 ∨ i = 3) → ∃ E : Set Q, MeasurableSet E ∧
+          IsPolar p (Subtype.val '' E) ∧ (if i = 0 ∨ i = 2 then m.pos else m.neg) Eᶜ = 0)) ∧
+      (Disjoint (Q : Set (Fin (k + 1) → ℝ)) {x | distK x ≤ ENNReal.ofReal (δ₁ / 6)} →
+        m.pos = 0 ∧ m.neg = 0 ∧
+        ∀ᶠ j in atTop, ∀ ι, (mSeq ι j).pos = 0 ∧ (mSeq ι j).neg = 0) := by
+  classical
+  dsimp only
+  let X := Fin (k + 1) → ℝ
+  let μ : Measure X := volume.restrict (Ω : Set X)
+  let ζ : Fin I → ℕ → SignedMeasure X := fun ι j => μ.withDensityᵥ (f ι j)
+  let ζ₀ : SignedMeasure X := (separatedCombination P Ω lam).map Subtype.val
+  have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
+  have hfI : ∀ ι j, Integrable (f ι j) μ :=
+    fun ι j => MemLp.integrable le_top ((hf ι).memLp j)
+  have hQm := Q.isOpen.measurableSet
+  let R : SignedMeasure X → SignedMeasure X := fun α => α.restrict (Q : Set X)
+  let ν : Fin 4 → Measure X := fun i => (lam i : Measure ↥(P.carrier Ω)).map Subtype.val
+  let νQ : Fin 4 → Measure Q := fun i => ((ν i).restrict (Q : Set X)).comap Subtype.val
+  have hR (α : SignedMeasure X) (z : Radon.LocalSigned Q)
+      (hz : z.pos = α.toJordanDecomposition.posPart.comap (Subtype.val : Q → X) ∧
+        z.neg = α.toJordanDecomposition.negPart.comap (Subtype.val : Q → X)) :
+      z.pos = (R α).toJordanDecomposition.posPart.comap (Subtype.val : Q → X) ∧
+        z.neg = (R α).toJordanDecomposition.negPart.comap (Subtype.val : Q → X) := by
+    obtain ⟨hpos, hneg⟩ := restrict_jordan α hQm
+    dsimp only [R]
+    rw [hpos, hneg]
+    exact ⟨hz.1.trans (comap_restrict_subtype hQm α.toJordanDecomposition.posPart).symm,
+      hz.2.trans (comap_restrict_subtype hQm α.toJordanDecomposition.negPart).symm⟩
+  have hzero (α : SignedMeasure X) (z : Radon.LocalSigned Q)
+      (h : z.pos = α.toJordanDecomposition.posPart.comap (Subtype.val : Q → X) ∧
+        z.neg = α.toJordanDecomposition.negPart.comap (Subtype.val : Q → X))
+      (hz : R α = 0) : z.pos = 0 ∧ z.neg = 0 := by
+    obtain ⟨hpos, hneg⟩ := hR α z h
+    rw [hz, SignedMeasure.toJordanDecomposition_zero] at hpos hneg
+    simpa using And.intro hpos hneg
+  have hμQ : μ.restrict (Q : Set X) = volume.restrict (Q : Set X) := by
+    rw [Measure.restrict_restrict hQm, inter_eq_left.mpr hQ]
+  have hRseq (ι : Fin I) (j : ℕ) :
+      R (ζ ι j) = (volume.restrict (Q : Set X)).withDensityᵥ (f ι j) := by
+    change (μ.withDensityᵥ (f ι j)).restrict _ = _
+    rw [density_restrict (hfI ι j) hQm, hμQ]
+  refine ⟨fun i hi => ?_, fun hfree => ?_⟩
+  · have hdis : ∀ l, l ≠ i → Disjoint (Q : Set X) (Subtype.val '' K l) := by
+      intro l hli
+      have hN := (separationNbhd_spec P Ω K hsep.compact hsep.disjoint).2.2
+      refine Set.disjoint_left.mpr fun x hx hx' => ?_
+      obtain ⟨y, hy, rfl⟩ := hx'
+      obtain ⟨z, hz, hz'⟩ := hi hx
+      have heq : z = y := Subtype.ext hz'
+      exact Set.disjoint_left.mp (hN hli)
+        (intersect_source_neighborhood P Ω K hsep.compact hsep.disjoint l hy) (heq ▸ hz)
+    have hRo : R ζ₀ = separationSign i • ((ν i).restrict (Q : Set X)).toSignedMeasure := by
+      change ((separatedCombination P Ω lam).map Subtype.val).restrict _ = _
+      rw [local_separated P Ω lam hQm]
+      apply Finset.sum_eq_single i
+      · intro l _ hl
+        change separationSign l • ((ν l).restrict (Q : Set X)).toSignedMeasure = 0
+        rw [Measure.toSignedMeasure_congr (separated_away hsep hQm (hdis l hl))]
+        simp
+      · simp
+    have hσ := fun ι j => ae_mono (Measure.restrict_mono hQ le_rfl) ((hf ι).sign i j)
+    have hsign (ι : Fin I) (j : ℕ) :
+        0 ≤ᵐ[volume.restrict (Q : Set X)] fun x => separationSign i * f ι j x := by
+      filter_upwards [hσ ι j, ae_restrict_mem hQm] with x hx hxQ
+      exact hx (hi hxQ)
+    obtain ⟨hp0, hn0⟩ := hR ζ₀ m hm
+    obtain ⟨hpos, hneg⟩ := toJordan_nonnegative ((ν i).restrict (Q : Set X))
+    have hjs (ι : Fin I) (j : ℕ) := hR (ζ ι j) (mSeq ι j) (hSeq ι j)
+    have htyped :
+        (∀ ι j, (if i = 0 ∨ i = 2 then (mSeq ι j).neg else (mSeq ι j).pos) = 0) ∧
+        (if i = 0 ∨ i = 2 then m.neg else m.pos) = 0 ∧
+        (if i = 0 ∨ i = 2 then m.pos else m.neg) = νQ i := by
+      by_cases hs : i = 0 ∨ i = 2
+      · simp only [hs, ite_true]
+        rw [hRo, separationSign, ite_eq_left hs, one_smul] at hp0 hn0
+        rw [hpos] at hp0
+        rw [hneg] at hn0
+        refine ⟨fun ι j => ?_, by simpa using hn0, hp0⟩
+        rw [(hjs ι j).2, hRseq, density_nonnegative
+          ((hfI ι j).mono_measure (Measure.restrict_mono hQ le_rfl))]
+        · simp
+        · simpa [separationSign, hs] using hsign ι j
+      · simp only [hs, ite_false]
+        have hsignR : separationSign i = (-1 : ℝ) := ite_eq_right hs
+        have hRo' : R ζ₀ = -((ν i).restrict (Q : Set X)).toSignedMeasure :=
+          hRo.trans ((congrArg (fun c : ℝ => c • ((ν i).restrict (Q : Set X)).toSignedMeasure)
+            hsignR).trans (negative_unit_smul _))
+        rw [hRo', SignedMeasure.toJordanDecomposition_neg] at hp0 hn0
+        change m.pos = ((ν i).restrict (Q : Set
+            X)).toSignedMeasure.toJordanDecomposition.negPart.comap _ at hp0
+        change m.neg = ((ν i).restrict (Q : Set
+            X)).toSignedMeasure.toJordanDecomposition.posPart.comap _ at hn0
+        refine ⟨fun ι j => ?_, by simpa [hneg] using hp0, by simpa [hpos] using hn0⟩
+        have hnn : (0 : X → ℝ) ≤ᵐ[volume.restrict (Q : Set X)] -f ι j := by
+          filter_upwards [hsign ι j] with x hx
+          simpa only [separationSign, ite_eq_right hs, neg_one_mul, Pi.neg_apply] using hx
+        have he : R (ζ ι j) = -((volume.restrict (Q : Set X)).withDensityᵥ (-f ι j)) := by
+          rw [hRseq, withDensityᵥ_neg, neg_neg]
+        rw [(hjs ι j).1, he, SignedMeasure.toJordanDecomposition_neg]
+        change (SignedMeasure.toJordanDecomposition ((volume.restrict (Q : Set X)).withDensityᵥ
+          (-f ι j))).negPart.comap (Subtype.val : Q → X) = 0
+        rw [density_nonnegative ((hfI ι j).mono_measure (Measure.restrict_mono hQ le_rfl)).neg
+            hnn]
+        simp
+    refine ⟨htyped.1, htyped.2.1, ?_, ?_⟩
+    · intro hiD E hE hpol
+      rw [htyped.2.2, local_piece_apply _ hE]
+      refine hsep.diffuse i hiD _ (measurable_subtype_coe (MeasurableSet.subtype_image hQm hE)) ?_
+      exact isPolar_mono (image_preimage_subset _ _) hpol
+    · intro hiC
+      obtain ⟨E, hE, hpol, hmE⟩ := hsep.concentrated i hiC
+      let F : Set Q := Subtype.val ⁻¹' (Subtype.val '' E)
+      have hFm : MeasurableSet F := measurable_subtype_coe
+        (MeasurableSet.subtype_image (carrier_measurable P Ω) hE)
+      refine ⟨F, hFm, isPolar_mono (image_preimage_subset _ _) hpol, ?_⟩
+      rw [htyped.2.2, local_piece_apply _ hFm.compl]
+      apply measure_mono_null _ hmE
+      intro x hx hxE
+      obtain ⟨y, hy, hyx⟩ := hx
+      exact hy ⟨x, hxE, hyx.symm⟩
+  · have hdis : ∀ l, Disjoint (Q : Set X) (Subtype.val '' K l) := by
+      intro l
+      refine Set.disjoint_left.mpr fun x hx hx' => ?_
+      obtain ⟨y, hy, rfl⟩ := hx'
+      apply Set.disjoint_left.mp hfree hx
+      change (⨅ (i : Fin 4) (z ∈ K i), ENNReal.ofReal (len ((y : X) - (z : X)))) ≤ _
+      refine (iInf_le _ l).trans ((iInf₂_le y hy).trans ?_)
+      have hy0 : len ((y : X) - (y : X)) = 0 := by
+        rw [sub_self, ← norm_toLp_eq_len, WithLp.toLp_zero, norm_zero]
+      exact (congrArg ENNReal.ofReal hy0).trans ENNReal.ofReal_zero |>.le.trans bot_le
+    have hZr : R ζ₀ = 0 := by
+      change ((separatedCombination P Ω lam).map Subtype.val).restrict _ = _
+      rw [local_separated P Ω lam hQm]
+      apply Finset.sum_eq_zero
+      intro l _
+      rw [Measure.toSignedMeasure_congr (separated_away hsep hQm (hdis l))]
+      simp
+    obtain ⟨hpos, hneg⟩ := hzero ζ₀ m hm hZr
+    refine ⟨hpos, hneg, ?_⟩
+    apply Filter.eventually_all.mpr
+    intro ι
+    have hd := cover_delta_pos P Ω hΩb K hsep.compact hsep.disjoint
+    obtain ⟨J, hJ⟩ := (hf ι).support _ (div_pos hd (by norm_num : (0 : ℝ) < 6))
+    filter_upwards [eventually_ge_atTop J] with j hj
+    apply hzero (ζ ι j) (mSeq ι j) (hSeq ι j)
+    rw [hRseq]
+    have hfj : f ι j =ᵐ[volume.restrict (Q : Set X)] 0 := by
+      filter_upwards [ae_mono (Measure.restrict_mono hQ le_rfl) (hJ j hj), ae_restrict_mem hQm]
+        with x hx hq
+      have hn := Set.disjoint_left.mp hfree hq
+      exact hx fun l => by
+        have hdlt : ENNReal.ofReal (_ / 6) <
+            (⨅ (i : Fin 4) (z ∈ K i), ENNReal.ofReal (len (x - (z : X)))) :=
+          lt_of_not_ge hn
+        have hh := (hdlt.trans_le (iInf_le _ l)).le
+        convert hh using 1
+        cases P <;> rfl
+    rw [WithDensityᵥEq.congr_ae hfj, withDensityᵥ_zero]
 
 /-- `lem:patch#interior`: the interior tuple satisfies the local
 flux assumptions, with the specified vague and Sobolev limits and the specified source type. -/
@@ -863,151 +1060,10 @@ theorem lem_patch.interior {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
         hSeq ι j
       rw [hh.1, hh.2]
       rfl
-  · have hQm := Q.isOpen.measurableSet
-    let R : SignedMeasure X → SignedMeasure X := fun α => α.restrict (Q : Set X)
-    let N := separationNbhd P Ω K hsep.compact hsep.disjoint
-    let ν : Fin 4 → Measure X := fun i => (lam i : Measure ↥(P.carrier Ω)).map Subtype.val
-    let νQ : Fin 4 → Measure Q := fun i => ((ν i).restrict (Q : Set X)).comap Subtype.val
-    have hR (α : SignedMeasure X) (z : Radon.LocalSigned Q)
-        (hz : z.pos = α.toJordanDecomposition.posPart.comap (Subtype.val : Q → X) ∧
-          z.neg = α.toJordanDecomposition.negPart.comap (Subtype.val : Q → X)) :
-        z.pos = (R α).toJordanDecomposition.posPart.comap (Subtype.val : Q → X) ∧
-          z.neg = (R α).toJordanDecomposition.negPart.comap (Subtype.val : Q → X) := by
-      obtain ⟨hpos, hneg⟩ := restrict_jordan α hQm
-      dsimp only [R]
-      rw [hpos, hneg]
-      exact ⟨hz.1.trans (comap_restrict_subtype hQm α.toJordanDecomposition.posPart).symm,
-        hz.2.trans (comap_restrict_subtype hQm α.toJordanDecomposition.negPart).symm⟩
-    have hzero (α : SignedMeasure X) (z : Radon.LocalSigned Q)
-        (h : z.pos = α.toJordanDecomposition.posPart.comap (Subtype.val : Q → X) ∧
-          z.neg = α.toJordanDecomposition.negPart.comap (Subtype.val : Q → X))
-        (hz : R α = 0) : z.pos = 0 ∧ z.neg = 0 := by
-      obtain ⟨hpos, hneg⟩ := hR α z h
-      rw [hz, SignedMeasure.toJordanDecomposition_zero] at hpos hneg
-      simpa using And.intro hpos hneg
-    have hμQ : μ.restrict (Q : Set X) = volume.restrict (Q : Set X) := by
-      rw [Measure.restrict_restrict hQm, inter_eq_left.mpr hQ]
-    have hRseq (ι : Fin I) (j : ℕ) :
-        R (ζ ι j) = (volume.restrict (Q : Set X)).withDensityᵥ (f ι j) := by
-      change (μ.withDensityᵥ (f ι j)).restrict _ = _
-      rw [density_restrict (hfI ι j) hQm, hμQ]
-    refine ⟨fun i hi => ?_, fun hfree => ?_⟩
-    · have hdis : ∀ l, l ≠ i → Disjoint (Q : Set X) (Subtype.val '' K l) := by
-        intro l hli
-        have hN := (separationNbhd_spec P Ω K hsep.compact hsep.disjoint).2.2
-        refine Set.disjoint_left.mpr fun x hx hx' => ?_
-        obtain ⟨y, hy, rfl⟩ := hx'
-        obtain ⟨z, hz, hz'⟩ := hi hx
-        have heq : z = y := Subtype.ext hz'
-        exact Set.disjoint_left.mp (hN hli)
-          (intersect_source_neighborhood P Ω K hsep.compact hsep.disjoint l hy) (heq ▸ hz)
-      have hRo : R ζ₀ = separationSign i • ((ν i).restrict (Q : Set X)).toSignedMeasure := by
-        change ((separatedCombination P Ω lam).map Subtype.val).restrict _ = _
-        rw [local_separated P Ω lam hQm]
-        apply Finset.sum_eq_single i
-        · intro l _ hl
-          change separationSign l • ((ν l).restrict (Q : Set X)).toSignedMeasure = 0
-          rw [Measure.toSignedMeasure_congr (separated_away hsep hQm (hdis l hl))]
-          simp
-        · simp
-      have hσ := fun ι j => ae_mono (Measure.restrict_mono hQ le_rfl) ((hf ι).sign i j)
-      have hsign (ι : Fin I) (j : ℕ) :
-          0 ≤ᵐ[volume.restrict (Q : Set X)] fun x => separationSign i * f ι j x := by
-        filter_upwards [hσ ι j, ae_restrict_mem hQm] with x hx hxQ
-        exact hx (hi hxQ)
-      obtain ⟨hp0, hn0⟩ := hR ζ₀ m hm
-      obtain ⟨hpos, hneg⟩ := toJordan_nonnegative ((ν i).restrict (Q : Set X))
-      have hjs (ι : Fin I) (j : ℕ) := hR (ζ ι j) (mSeq ι j) (hSeq ι j)
-      have htyped :
-          (∀ ι j, (if i = 0 ∨ i = 2 then (mSeq ι j).neg else (mSeq ι j).pos) = 0) ∧
-          (if i = 0 ∨ i = 2 then m.neg else m.pos) = 0 ∧
-          (if i = 0 ∨ i = 2 then m.pos else m.neg) = νQ i := by
-        by_cases hs : i = 0 ∨ i = 2
-        · simp only [hs, ite_true]
-          rw [hRo, separationSign, ite_eq_left hs, one_smul] at hp0 hn0
-          rw [hpos] at hp0
-          rw [hneg] at hn0
-          refine ⟨fun ι j => ?_, by simpa using hn0, hp0⟩
-          rw [(hjs ι j).2, hRseq, density_nonnegative
-            ((hfI ι j).mono_measure (Measure.restrict_mono hQ le_rfl))]
-          · simp
-          · simpa [separationSign, hs] using hsign ι j
-        · simp only [hs, ite_false]
-          have hsignR : separationSign i = (-1 : ℝ) := ite_eq_right hs
-          have hRo' : R ζ₀ = -((ν i).restrict (Q : Set X)).toSignedMeasure :=
-            hRo.trans ((congrArg (fun c : ℝ => c • ((ν i).restrict (Q : Set X)).toSignedMeasure)
-              hsignR).trans (negative_unit_smul _))
-          rw [hRo', SignedMeasure.toJordanDecomposition_neg] at hp0 hn0
-          change m.pos = ((ν i).restrict (Q : Set
-              X)).toSignedMeasure.toJordanDecomposition.negPart.comap _ at hp0
-          change m.neg = ((ν i).restrict (Q : Set
-              X)).toSignedMeasure.toJordanDecomposition.posPart.comap _ at hn0
-          refine ⟨fun ι j => ?_, by simpa [hneg] using hp0, by simpa [hpos] using hn0⟩
-          have hnn : (0 : X → ℝ) ≤ᵐ[volume.restrict (Q : Set X)] -f ι j := by
-            filter_upwards [hsign ι j] with x hx
-            simpa only [separationSign, ite_eq_right hs, neg_one_mul, Pi.neg_apply] using hx
-          have he : R (ζ ι j) = -((volume.restrict (Q : Set X)).withDensityᵥ (-f ι j)) := by
-            rw [hRseq, withDensityᵥ_neg, neg_neg]
-          rw [(hjs ι j).1, he, SignedMeasure.toJordanDecomposition_neg]
-          change (SignedMeasure.toJordanDecomposition ((volume.restrict (Q : Set X)).withDensityᵥ
-            (-f ι j))).negPart.comap (Subtype.val : Q → X) = 0
-          rw [density_nonnegative ((hfI ι j).mono_measure (Measure.restrict_mono hQ le_rfl)).neg
-              hnn]
-          simp
-      refine ⟨htyped.1, htyped.2.1, ?_, ?_⟩
-      · intro hiD E hE hpol
-        rw [htyped.2.2, local_piece_apply _ hE]
-        refine hsep.diffuse i hiD _ (measurable_subtype_coe (MeasurableSet.subtype_image hQm hE)) ?_
-        exact isPolar_mono (image_preimage_subset _ _) hpol
-      · intro hiC
-        obtain ⟨E, hE, hpol, hmE⟩ := hsep.concentrated i hiC
-        let F : Set Q := Subtype.val ⁻¹' (Subtype.val '' E)
-        have hFm : MeasurableSet F := measurable_subtype_coe
-          (MeasurableSet.subtype_image (carrier_measurable P Ω) hE)
-        refine ⟨F, hFm, isPolar_mono (image_preimage_subset _ _) hpol, ?_⟩
-        rw [htyped.2.2, local_piece_apply _ hFm.compl]
-        apply measure_mono_null _ hmE
-        intro x hx hxE
-        obtain ⟨y, hy, hyx⟩ := hx
-        exact hy ⟨x, hxE, hyx.symm⟩
-    · have hdis : ∀ l, Disjoint (Q : Set X) (Subtype.val '' K l) := by
-        intro l
-        refine Set.disjoint_left.mpr fun x hx hx' => ?_
-        obtain ⟨y, hy, rfl⟩ := hx'
-        apply Set.disjoint_left.mp hfree hx
-        change (⨅ (i : Fin 4) (z ∈ K i), ENNReal.ofReal (len ((y : X) - (z : X)))) ≤ _
-        refine (iInf_le _ l).trans ((iInf₂_le y hy).trans ?_)
-        have hy0 : len ((y : X) - (y : X)) = 0 := by
-          rw [sub_self, ← norm_toLp_eq_len, WithLp.toLp_zero, norm_zero]
-        exact (congrArg ENNReal.ofReal hy0).trans ENNReal.ofReal_zero |>.le.trans bot_le
-      have hZr : R ζ₀ = 0 := by
-        change ((separatedCombination P Ω lam).map Subtype.val).restrict _ = _
-        rw [local_separated P Ω lam hQm]
-        apply Finset.sum_eq_zero
-        intro l _
-        rw [Measure.toSignedMeasure_congr (separated_away hsep hQm (hdis l))]
-        simp
-      obtain ⟨hpos, hneg⟩ := hzero ζ₀ m hm hZr
-      refine ⟨hpos, hneg, ?_⟩
-      apply Filter.eventually_all.mpr
-      intro ι
-      have hd := cover_delta_pos P Ω hΩb K hsep.compact hsep.disjoint
-      obtain ⟨J, hJ⟩ := (hf ι).support _ (div_pos hd (by norm_num : (0 : ℝ) < 6))
-      filter_upwards [eventually_ge_atTop J] with j hj
-      apply hzero (ζ ι j) (mSeq ι j) (hSeq ι j)
-      rw [hRseq]
-      have hfj : f ι j =ᵐ[volume.restrict (Q : Set X)] 0 := by
-        filter_upwards [ae_mono (Measure.restrict_mono hQ le_rfl) (hJ j hj), ae_restrict_mem hQm]
-          with x hx hq
-        have hn := Set.disjoint_left.mp hfree hq
-        exact hx fun l => by
-          have hdlt : ENNReal.ofReal (_ / 6) <
-              (⨅ (i : Fin 4) (z ∈ K i), ENNReal.ofReal (len (x - (z : X)))) :=
-            lt_of_not_ge hn
-          have hh := (hdlt.trans_le (iInf_le _ l)).le
-          convert hh using 1
-          cases P <;> rfl
-      rw [WithDensityᵥEq.congr_ae hfj, withDensityᵥ_zero]
+  · cases P
+    · exact interior_measure_type .dirichlet Ω hΩb p hp hpn b hb K lam hsep I f hf
+        Q hQ mSeq m hSeq hm
+    · exact interior_measure_type .neumann Ω hΩb p hp hpn b hb K lam hsep I f hf Q hQ mSeq m hSeq hm
 
 end PLaplace.Paper
 

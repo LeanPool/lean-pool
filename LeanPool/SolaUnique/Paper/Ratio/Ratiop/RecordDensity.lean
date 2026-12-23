@@ -289,7 +289,7 @@ theorem record_density (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν Λ : �
         exact ⟨⟨y, hs26 (le_trans hy hr)⟩, hy, rfl⟩
     unfold ballMass μ localMass
     simp only [hn, measureReal_def, hi.measurableEmbedding.comap_apply, him,
-      Measure.coe_zero, Pi.zero_apply, ENNReal.toReal_zero, sub_zero]
+      FunLike.coe_zero, Pi.zero_apply, ENNReal.toReal_zero, sub_zero]
   apply eventually_inf_principal.mpr
   filter_upwards [hh.2 q hq₁ hq₂] with k hk hrec
   obtain ⟨hflux, hdouble⟩ := hk hrec

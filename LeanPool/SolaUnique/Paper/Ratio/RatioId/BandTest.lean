@@ -73,11 +73,14 @@ private theorem interval_test_coeff (a : unitInterval) {q : ℝ → ℝ}
   have hd : ∀ t, HasDerivAt ℓ (q t) t := fun _ =>
     intervalIntegral.integral_hasDerivAt_right (hq.intervalIntegrable _ _)
       hq.aestronglyMeasurable.stronglyMeasurableAtFilter hq.continuousAt
-  have hlip : LipschitzOnWith 1 ℓ (Icc 0 1) :=
-    Convex.lipschitzOnWith_of_nnNorm_deriv_le (fun t _ => (hd t).differentiableAt)
-      (fun t ht => by exact_mod_cast (show ‖deriv ℓ t‖ ≤ 1 by rw [(hd t).deriv,
-          Real.norm_eq_abs]; exact hbound t ht))
-      (convex_Icc 0 1)
+  have hlip : LipschitzOnWith 1 ℓ (Icc 0 1) := by
+    refine Convex.lipschitzOnWith_of_nnNorm_deriv_le
+      (fun t _ => (hd t).differentiableAt) ?_ (convex_Icc 0 1)
+    intro t ht
+    have hnorm : ‖deriv ℓ t‖ ≤ 1 := by
+      rw [(hd t).deriv, Real.norm_eq_abs]
+      exact hbound t ht
+    exact_mod_cast hnorm
   refine ⟨hd, hlip, fun t ht => ?_⟩
   have h := hlip.norm_sub_le ht a.property
   have ha : ℓ ↑a = 0 := intervalIntegral.integral_same
@@ -202,6 +205,112 @@ private theorem dot_left_smul_add {n : ℕ} (a b z : Fin n → ℝ) (s t : ℝ) 
   simp only [dot, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, ←
       Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun _ _ => by ring
+
+private theorem ratio_gradient_length_bound {n : ℕ} {t S : ℝ} (ht : t ∈ Icc 0 1)
+    (hS : 1 ≤ S) (a b : Fin n → ℝ) :
+    len (S⁻¹ • ((1 - t) • a - t • b)) ≤ len a + len b := by
+  have hZ : len ((1 - t) • a - t • b) ≤ len a + len b := by
+    rw [sub_eq_add_neg, ← smul_neg]
+    calc
+      _ ≤ len ((1 - t) • a) + len (t • (-b)) := len_add_le _ _
+      _ ≤ _ := by
+        rw [len_smul_of_nonneg (sub_nonneg.mpr ht.2), len_smul_of_nonneg ht.1, len_neg]
+        exact add_le_add (by simpa using
+          mul_le_mul_of_nonneg_right (sub_le_self 1 ht.1) (len_nonneg a))
+          (by simpa using mul_le_mul_of_nonneg_right ht.2 (len_nonneg b))
+  have hSpos : 0 < S := zero_lt_one.trans_le hS
+  rw [len_smul_of_nonneg (inv_nonneg.mpr hSpos.le)]
+  calc
+    _ ≤ S⁻¹ * (len a + len b) := mul_le_mul_of_nonneg_left hZ (inv_nonneg.mpr hSpos.le)
+    _ ≤ _ := by
+      simpa using mul_le_mul_of_nonneg_right (inv_le_one_of_one_le₀ hS)
+        (add_nonneg (len_nonneg a) (len_nonneg b))
+
+private theorem combine_ratio_band_tests {n : ℕ} {Q' : TopologicalSpace.Opens (Fin n → ℝ)}
+    {p : ℝ} (hp : 2 < p) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (v₁ v₂ : (Fin n → ℝ) → ℝ) (H₁ H₂ : (Fin n → ℝ) → (Fin n → ℝ)) (cStar : ℝ)
+    (N : ℝ) (hN : 1 ≤ N) (t₀ : unitInterval) (η : (Fin n → ℝ) → ℝ) :
+    let χ : ℝ → ℝ := evenCutoffN N (zero_lt_one.trans_le hN)
+    let S := ratioS v₁ v₂ cStar
+    let t := ratioT v₁ v₂ cStar
+    let τ := fun x => Set.projIcc 0 1 zero_le_one (t x)
+    let B := ratioBand Q' v₁ v₂ cStar N hN
+    let Dη := fun x => WithLp.ofLp (smoothGradient η x)
+    let DS := fun x => ratioXi H₁ x + ratioZeta H₂ x
+    let Dt := fun x => (S x)⁻¹ • ratioZ v₁ v₂ cStar H₁ H₂ x
+    let Test := fun (F : (Fin n → ℝ) → (Fin n → ℝ)) (ℓ q : (Fin n → ℝ) → ℝ) =>
+      let a := fun x => χ (S x) * ℓ x * dot (F x) (Dη x)
+      let d := fun x => η x * ℓ x * dot (F x) (DS x)
+      let e := fun x => η x * χ (S x) * q x * dot (F x) (Dt x)
+      IntegrableOn a (Q' : Set (Fin n → ℝ)) ∧ IntegrableOn d B ∧
+        IntegrableOn e (Q' : Set (Fin n → ℝ)) ∧
+        (∫ x in (Q' : Set (Fin n → ℝ)), a x) - (1 / N) * (∫ x in B, d x) +
+          (∫ x in (Q' : Set (Fin n → ℝ)), e x) = 0
+    Test (fun x => b x (ratioXi H₁ x)) (fun x => ratioG p hp t₀ (τ x))
+        (fun x => (1 - t x) ^ (p - 1)) →
+    Test (fun x => b x (ratioZeta H₂ x)) (fun x => ratioH p hp t₀ (τ x))
+        (fun x => -(t x ^ (p - 1))) →
+    (IntegrableOn
+        (fun x => η x * χ (S x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x)
+        (Q' : Set (Fin n → ℝ)) ∧
+      IntegrableOn
+        (fun x => χ (S x) * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (Dη x))
+        (Q' : Set (Fin n → ℝ)) ∧
+      IntegrableOn
+        (fun x => η x * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (DS x)) B ∧
+      (∫ x in (Q' : Set (Fin n → ℝ)),
+          η x * χ (S x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x) +
+        (∫ x in (Q' : Set (Fin n → ℝ)),
+          χ (S x) * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (Dη x)) =
+        (1 / N) * ∫ x in B, η x * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (DS x)) := by
+  classical
+  intro χ S t τ B Dη DS Dt Test hg hh
+  let μ : Measure (Fin n → ℝ) := volume.restrict (Q' : Set (Fin n → ℝ))
+  let Z := ratioZ v₁ v₂ cStar H₁ H₂
+  let F₁ := fun x => b x (ratioXi H₁ x)
+  let F₂ := fun x => b x (ratioZeta H₂ x)
+  let qg : ℝ → ℝ := fun s => (1 - s) ^ (p - 1)
+  let qh : ℝ → ℝ := fun s => s ^ (p - 1)
+  let a₁ := fun x => χ (S x) * ratioG p hp t₀ (τ x) * dot (F₁ x) (Dη x)
+  let a₂ := fun x => χ (S x) * ratioH p hp t₀ (τ x) * dot (F₂ x) (Dη x)
+  let d₁ := fun x => η x * ratioG p hp t₀ (τ x) * dot (F₁ x) (DS x)
+  let d₂ := fun x => η x * ratioH p hp t₀ (τ x) * dot (F₂ x) (DS x)
+  let e₁ := fun x => η x * χ (S x) * qg (t x) * dot (F₁ x) (Dt x)
+  let e₂ := fun x => η x * χ (S x) * (-qh (t x)) * dot (F₂ x) (Dt x)
+  have ha : (fun x => χ (S x) * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (Dη x))
+      = (fun x => a₁ x + a₂ x) := by
+    funext x
+    dsimp only [ratioFluxJ, a₁, a₂, F₁, F₂, τ, t]
+    rw [dot_left_smul_add]
+    ring
+  have hd : (fun x => η x * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (DS x))
+      = (fun x => d₁ x + d₂ x) := by
+    funext x
+    dsimp only [ratioFluxJ, d₁, d₂, F₁, F₂, τ, t]
+    rw [dot_left_smul_add]
+    ring
+  have he : (fun x => η x * χ (S x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x)
+      = (fun x => e₁ x + e₂ x) := by
+    funext x
+    dsimp only [ratioEnergy, e₁, e₂, qg, qh, F₁, F₂, Dt, S, t, Z]
+    rw [sub_eq_add_neg, ← neg_smul, dot_left_smul_add, dot_smul, dot_smul]
+    ring
+  change Integrable (fun x => η x * χ (S x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x) μ ∧
+    Integrable (fun x => χ (S x) * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (Dη x)) μ ∧
+    IntegrableOn (fun x => η x * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (DS x)) B ∧
+    (∫ x, η x * χ (S x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x ∂μ) +
+      (∫ x, χ (S x) * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (Dη x) ∂μ) =
+      (1 / N) * ∫ x in B, η x * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (DS x)
+  rw [ha, hd, he]
+  obtain ⟨ha₁, hd₁, he₁, h₁⟩ :
+      Integrable a₁ μ ∧ IntegrableOn d₁ B volume ∧ Integrable e₁ μ ∧
+        (∫ x, a₁ x ∂μ) - (1 / N) * (∫ x in B, d₁ x) + (∫ x, e₁ x ∂μ) = 0 := hg
+  obtain ⟨ha₂, hd₂, he₂, h₂⟩ :
+      Integrable a₂ μ ∧ IntegrableOn d₂ B volume ∧ Integrable e₂ μ ∧
+        (∫ x, a₂ x ∂μ) - (1 / N) * (∫ x in B, d₂ x) + (∫ x, e₂ x ∂μ) = 0 := hh
+  refine ⟨he₁.add he₂, ha₁.add ha₂, hd₁.add hd₂, ?_⟩
+  rw [integral_add he₁ he₂, integral_add ha₁ ha₂, integral_add hd₁ hd₂, mul_add]
+  linarith only [h₁, h₂]
 
 /-- `lem:ratio-id#band-test`: the differentiated tests against
 the two fluxes have integrable terms. Adding their identities gives `(eq:ratio-id)`. -/
@@ -363,23 +472,7 @@ theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
     have hGx : 0 ≤ G x := add_nonneg (len_nonneg _) (len_nonneg _)
     refine ⟨hGx, hηbound x, cutoff_bound N hNpos (by linarith), hℓb _ ht, hqb _ ht,
       hDηbound x, len_add_le _ _, ?_, hFx⟩
-    have hZx : len (Z x) ≤ G x := by
-      change len ((1 - t x) • ratioXi H₁ x - t x • ratioZeta H₂ x) ≤ _
-      rw [sub_eq_add_neg, ← smul_neg]
-      calc
-        _ ≤ len ((1 - t x) • ratioXi H₁ x) + len (t x • (-ratioZeta H₂ x)) := len_add_le _ _
-        _ ≤ G x := by
-          rw [len_smul_of_nonneg (sub_nonneg.mpr ht.2), len_smul_of_nonneg ht.1, len_neg]
-          exact add_le_add (by simpa using
-            mul_le_mul_of_nonneg_right (sub_le_self 1 ht.1) (len_nonneg (ratioXi H₁ x)))
-            (by simpa using mul_le_mul_of_nonneg_right ht.2 (len_nonneg (ratioZeta H₂ x)))
-    have hSpos : 0 < S x := by linarith
-    change len ((S x)⁻¹ • Z x) ≤ _
-    rw [len_smul_of_nonneg (inv_nonneg.mpr hSpos.le)]
-    calc
-      _ ≤ (S x)⁻¹ * G x := mul_le_mul_of_nonneg_left hZx (inv_nonneg.mpr hSpos.le)
-      _ ≤ _ := by
-        simpa using mul_le_mul_of_nonneg_right (inv_le_one_of_one_le₀ (by linarith : 1 ≤ S x)) hGx
+    exact ratio_gradient_length_bound ht (by linarith : 1 ≤ S x) (ratioXi H₁ x) (ratioZeta H₂ x)
   -- Apply the polar test with Θ = 1, then split its integral into the three integrable terms.
   have test (ℓ q : ℝ → ℝ) (hq : Continuous q) (hd : ∀ t, HasDerivAt ℓ (q t) t)
       (hℓL : LipschitzOnWith 1 ℓ (Icc 0 1)) (hℓb : ∀ a ∈ Icc (0 : ℝ) 1, |ℓ a| ≤ 1)
@@ -467,46 +560,7 @@ theorem lem_ratio_id.band_test (p : ℝ) (hp : 2 < p) (ν : ℝ) :
     (by simpa only [Pi.neg_apply, abs_neg] using hbh)
     (by simpa only [Pi.neg_apply, abs_neg] using hb₂)).2
   refine ⟨hg, hh, ?_⟩
-  let a₁ := fun x => χ (S x) * ratioG p hp t₀ (τ x) * dot (F₁ x) (Dη x)
-  let a₂ := fun x => χ (S x) * ratioH p hp t₀ (τ x) * dot (F₂ x) (Dη x)
-  let d₁ := fun x => η x * ratioG p hp t₀ (τ x) * dot (F₁ x) (DS x)
-  let d₂ := fun x => η x * ratioH p hp t₀ (τ x) * dot (F₂ x) (DS x)
-  let e₁ := fun x => η x * χ (S x) * qg (t x) * dot (F₁ x) (Dt x)
-  let e₂ := fun x => η x * χ (S x) * (-qh (t x)) * dot (F₂ x) (Dt x)
-  have ha : (fun x => χ (S x) * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (Dη x))
-      = (fun x => a₁ x + a₂ x) := by
-    funext x
-    dsimp only [ratioFluxJ, a₁, a₂, F₁, F₂, τ, t]
-    rw [dot_left_smul_add]
-    ring
-  have hd : (fun x => η x * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (DS x))
-      = (fun x => d₁ x + d₂ x) := by
-    funext x
-    dsimp only [ratioFluxJ, d₁, d₂, F₁, F₂, τ, t]
-    rw [dot_left_smul_add]
-    ring
-  have he : (fun x => η x * χ (S x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x)
-      = (fun x => e₁ x + e₂ x) := by
-    funext x
-    dsimp only [ratioEnergy, e₁, e₂, qg, qh, F₁, F₂, Dt, S, t, Z]
-    rw [sub_eq_add_neg, ← neg_smul, dot_left_smul_add, dot_smul, dot_smul]
-    ring
-  change Integrable (fun x => η x * χ (S x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x) μ ∧
-    Integrable (fun x => χ (S x) * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (Dη x)) μ ∧
-    IntegrableOn (fun x => η x * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (DS x)) B ∧
-    (∫ x, η x * χ (S x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x ∂μ) +
-      (∫ x, χ (S x) * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (Dη x) ∂μ) =
-      (1 / N) * ∫ x in B, η x * dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (DS x)
-  rw [ha, hd, he]
-  obtain ⟨ha₁, hd₁, he₁, h₁⟩ :
-      Integrable a₁ μ ∧ IntegrableOn d₁ B volume ∧ Integrable e₁ μ ∧
-        (∫ x, a₁ x ∂μ) - (1 / N) * (∫ x in B, d₁ x) + (∫ x, e₁ x ∂μ) = 0 := hg
-  obtain ⟨ha₂, hd₂, he₂, h₂⟩ :
-      Integrable a₂ μ ∧ IntegrableOn d₂ B volume ∧ Integrable e₂ μ ∧
-        (∫ x, a₂ x ∂μ) - (1 / N) * (∫ x in B, d₂ x) + (∫ x, e₂ x ∂μ) = 0 := hh
-  refine ⟨he₁.add he₂, ha₁.add ha₂, hd₁.add hd₂, ?_⟩
-  rw [integral_add he₁ he₂, integral_add ha₁ ha₂, integral_add hd₁ hd₂, mul_add]
-  linarith only [h₁, h₂]
+  exact combine_ratio_band_tests hp b v₁ v₂ H₁ H₂ cStar N hN t₀ η hg hh
 
 end PLaplace.Paper
 

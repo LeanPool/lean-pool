@@ -312,6 +312,7 @@ theorem lem_integr.step1 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) 
         (C * (H i ^ (-1 / 2 : ℝ) + H i ^ (-1 : ℝ) + ω (H i ^ (1 / (2 * p))) ^ q)) := by
       apply tsum_le_tsum
       intro i
+      dsimp only
       rw [Measure.restrict_restrict₀ (hband _), inter_comm]
       exact hbound _ (hH i)
     _ < ⊤ := hsum

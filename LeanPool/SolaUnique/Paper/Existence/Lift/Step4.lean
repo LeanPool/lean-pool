@@ -324,7 +324,6 @@ theorem step4
         (WithLp.ofLp ((φ : SobolevSpace Ω p).grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
       ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (u₀.grad x)))
         (WithLp.ofLp ((φ : SobolevSpace Ω p).grad x)) = ℒ φ)
-
     (hshift : IsEnergyLiftShift a u₀ a₀)
     (hd : IsCapacitaryDecomposition p Problem.dirichlet Ω hΩb μ μd μp μm)
     (hLL : DMOP.LevelLaws hn Ω hΩb p hp1 a₀ μd μp μm v G V βp βm)

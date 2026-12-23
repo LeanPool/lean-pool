@@ -176,81 +176,45 @@ theorem DE1_bm_point {n : ℕ} {M Ψx Hx hcx hcd Vx fjx rP rM Egx ζd mtx : ℝ}
     dot_sub_left]
   linarith [key]
 
-/-- The Boccardo–Murat test of one approximant away from the carriers: testing with
-`(1 - Ψ) h_L(w) (T_M w - V)`, `V = T_M u`, written as `H(w) (1 - Ψ) - h_L(w) (1 - Ψ) V`,
-`H = T_M - M (T_{L+1} - T_L) = h_L T_M`, gives
-`∫ (1 - Ψ) a(x, Dw)·DT_M w ≤ ∫ (1 - Ψ) g·DT_M w + ∫ h_L(w) (1 - Ψ) (a(x, Dw) - g)·DV +
-∫ (H(w) - h_L(w) V) (a(x, Dw) - g)·DΨ + ∫ fj (1 - Ψ) (H(w) - h_L(w) V) + 2M ∫ (ρP + ρM) (1 - Ψ) +
-2M ∫ (1 - Ψ) ζ'(w) Y + 2M ∫ m̃(w) E_g` (`DE1_bm_scalar` pointwise). -/
-theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+private theorem DE1_bm_test_witness {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
-    {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
-    {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
-    (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
-      ∀ z : Fin n → ℝ, len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1)))
-    {g : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hg : MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    {Eg : (Fin n → ℝ) → ℝ} (hEg : Integrable Eg (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hEg0 : ∀ x, 0 ≤ Eg x)
-    (hY : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ,
-      0 ≤ dot (a x z) z - dot (g x) z + Eg x)
-    {fj : (Fin n → ℝ) → ℝ} (hfj : Integrable fj (volume.restrict (Ω : Set (Fin n → ℝ))))
-    {ρP ρM : (Fin n → ℝ) → NNReal}
-    (hρP : Integrable (fun x => (ρP x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hρM : Integrable (fun x => (ρM x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (w : SobolevSpace Ω p) (hw0 : w ∈ zeroTraceSubspace Ω p)
-    (hw : ∀ z : SobolevSpace Ω p, z ∈ zeroTraceSubspace Ω p →
-      Integrable (fun x => dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (z.grad x)))
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (z.grad x)) =
-        (∫ x in (Ω : Set (Fin n → ℝ)), (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * z.value x) +
-          ∫ x in (Ω : Set (Fin n → ℝ)), dot (g x) (WithLp.ofLp (z.grad x)))
     (hT : ∀ (k : ℝ) (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
       v.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (w.value x)) ∧
       ⇑v.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
         (fun x => if |w.value x| < k then w.grad x else 0))
-    {M L : ℝ} (hM : 0 < M) (hML : M ≤ L) (hL1 : 1 ≤ L)
+    {M L : ℝ} (hM : 0 < M) (hML : M ≤ L) (_hL1 : 1 ≤ L)
     (vM : SobolevSpace Ω p)
     (hvMv : vM.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc M hM (w.value x)))
     (V : SobolevSpace Ω p) (hV0 : V ∈ zeroTraceSubspace Ω p)
     (hVb : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), |V.value x| ≤ M)
     {Ψ : (Fin n → ℝ) → ℝ} (hΨ : ContDiff ℝ ∞ Ψ) (hΨc : HasCompactSupport Ψ)
-    (hΨs : tsupport Ψ ⊆ (Ω : Set (Fin n → ℝ))) (hΨ01 : ∀ x, 0 ≤ Ψ x ∧ Ψ x ≤ 1) :
-    ∫ x in (Ω : Set (Fin n → ℝ)), (1 - Ψ x) *
-        dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (vM.grad x)) ≤
-      (∫ x in (Ω : Set (Fin n → ℝ)), (1 - Ψ x) * dot (g x) (WithLp.ofLp (vM.grad x))) +
-      (∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (L + 1 - |w.value x|)) *
-        ((1 - Ψ x) * dot (a x (WithLp.ofLp (w.grad x)) - g x) (WithLp.ofLp (V.grad x)))) +
-      (∫ x in (Ω : Set (Fin n → ℝ)),
-        ((max (-M) (min (w.value x) M) - M * (max (-(L + 1)) (min (w.value x) (L + 1)) -
-          max (-L) (min (w.value x) L))) - max 0 (min 1 (L + 1 - |w.value x|)) * V.value x) *
-          dot (a x (WithLp.ofLp (w.grad x)) - g x) (fun i => fderiv ℝ Ψ x (Pi.single i 1))) +
-      (∫ x in (Ω : Set (Fin n → ℝ)), fj x * ((1 - Ψ x) *
-        ((max (-M) (min (w.value x) M) - M * (max (-(L + 1)) (min (w.value x) (L + 1)) -
-          max (-L) (min (w.value x) L))) - max 0 (min 1 (L + 1 - |w.value x|)) * V.value x))) +
-      2 * M * (∫ x in (Ω : Set (Fin n → ℝ)), ((ρP x : ℝ) + (ρM x : ℝ)) * (1 - Ψ x)) +
-      2 * M * (∫ x in (Ω : Set (Fin n → ℝ)), (1 - Ψ x) *
-        deriv (fun t : ℝ => max (min (t + (1 - L)) 3) 0 + min (max (t + (L - 1)) (-3)) 0)
-          (w.value x) *
-        (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (w.grad x)) -
-          dot (g x) (WithLp.ofLp (w.grad x)) + Eg x)) +
-      2 * M * ∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (|w.value x| - L + 2)) * Eg x := by
-  have : IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    isFiniteMeasure_restrict.2 hΩ.measure_lt_top.ne
+    (hΨs : tsupport Ψ ⊆ (Ω : Set (Fin n → ℝ))) :
+    let Hf : ℝ → ℝ := fun t => max (-M) (min t M) - M * (max (-(L + 1)) (min t (L + 1)) -
+      max (-L) (min t L))
+    let hc : ℝ → ℝ := fun t => max 0 (min 1 (L + 1 - |t|))
+    ∃ z vL vL1 : SobolevSpace Ω p, z ∈ zeroTraceSubspace Ω p ∧
+      (⇑vL.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => if |w.value x| < L then w.grad x else 0)) ∧
+      (⇑vL1.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => if |w.value x| < L + 1 then w.grad x else 0)) ∧
+      (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)),
+        deriv Hf (w.value x) • WithLp.ofLp (w.grad x) =
+          WithLp.ofLp (vM.grad x) - M • (WithLp.ofLp (vL1.grad x) - WithLp.ofLp (vL.grad x))) ∧
+      (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), z.value x =
+        (1 - Ψ x) * (Hf (w.value x) - hc (w.value x) * V.value x)) ∧
+      (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), WithLp.ofLp (z.grad x) =
+        (Hf (w.value x) • (fun i => -fderiv ℝ Ψ x (Pi.single i 1)) +
+          (1 - Ψ x) • (deriv Hf (w.value x) • WithLp.ofLp (w.grad x))) -
+        (hc (w.value x) • ((1 - Ψ x) • WithLp.ofLp (V.grad x) +
+          V.value x • (fun i => -fderiv ℝ Ψ x (Pi.single i 1))) +
+          ((1 - Ψ x) * V.value x) • (deriv hc (w.value x) • WithLp.ofLp (w.grad x)))) := by
+  intro Hf hc
   have hp1 : (1 : ℝ) ≤ p := Fact.out
   have hL0 : 0 < L := by linarith
   have hL1' : 0 < L + 1 := by linarith
   obtain ⟨⟨Lc, hHl⟩, hH0, hHeq⟩ := DE1_Hcut hM hML
-  obtain ⟨hcl, hcb, -, hc0, hcd, hcd0⟩ := DE1_hcut L
-  obtain ⟨-, -, -, -, -, hζd, hζd1, -⟩ := DE1_wcut hL1
-  obtain ⟨hmc, hmb, hm1, -⟩ := DE1_mtcut
-  set Hf : ℝ → ℝ := fun t => max (-M) (min t M) - M * (max (-(L + 1)) (min t (L + 1)) -
-    max (-L) (min t L)) with hHfdef
-  set hc : ℝ → ℝ := fun t => max 0 (min 1 (L + 1 - |t|)) with hcdef
-  set ζ : ℝ → ℝ := fun t => max (min (t + (1 - L)) 3) 0 + min (max (t + (L - 1)) (-3)) 0
-    with hζdef
-  set mt : ℝ → ℝ := fun t => max 0 (min 1 (|t| - L + 2)) with hmtdef
+  obtain ⟨hcl, hcb, -, hc0, _, _⟩ := DE1_hcut L
   have hcb' : ∀ t, |hc t| ≤ 1 := fun t => abs_le.2 ⟨by linarith [(hcb t).1], (hcb t).2⟩
   have hHb : ∀ t, |Hf t| ≤ M := fun t => by
     have e : Hf t = hc t * max (-M) (min t M) := hHeq t
@@ -316,7 +280,6 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     rw [h1, Pi.sub_apply, h2, Pi.smul_apply, h3, Pi.sub_apply]
     rfl
   -- the test `Z = zA - zB` in the equation
-  obtain ⟨hIZ, hEZ⟩ := hw (zA - zB) (sub_mem hzA0 hzB0)
   have hZv : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), (zA - zB).value x =
       (1 - Ψ x) * (Hf (w.value x) - hc (w.value x) * V.value x) := by
     have e : (zA - zB).value = zA.value - zB.value := rfl
@@ -332,6 +295,145 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     have e : (zA - zB).grad = zA.grad - zB.grad := rfl
     filter_upwards [e ▸ Lp.coeFn_sub zA.grad zB.grad, hzAg, hzBg] with x h1 h2 h3
     rw [h1, Pi.sub_apply, WithLp.ofLp_sub, h2, h3]
+  refine ⟨zA - zB, vL, vL1, sub_mem hzA0 hzB0, hvLg, hvL1g, ?_, hZv, hZg⟩
+  filter_upwards [hHd, hZHg] with x h1 h2
+  rw [← h1, h2]
+
+private theorem DE1_bm_strip_alternative {n : ℕ} {L t : ℝ} (hL1 : 1 ≤ L)
+    (A g G Gl Gl1 : Fin n → ℝ)
+    (hS : Gl1 - Gl = (if |t| < L + 1 then G else 0) - (if |t| < L then G else 0)) :
+    let hc : ℝ → ℝ := fun t => max 0 (min 1 (L + 1 - |t|))
+    let ζ : ℝ → ℝ := fun t => max (min (t + (1 - L)) 3) 0 + min (max (t + (L - 1)) (-3)) 0
+    let mt : ℝ → ℝ := fun t => max 0 (min 1 (|t| - L + 2))
+    (dot A Gl1 -
+          dot A Gl -
+          (dot g Gl1 - dot g Gl) = 0 ∧
+          deriv hc t = 0) ∨
+        ((dot A Gl1 -
+            dot A Gl -
+            (dot g Gl1 - dot g Gl) = 0 ∨
+          dot A Gl1 -
+            dot A Gl -
+            (dot g Gl1 - dot g Gl) =
+          dot A G -
+            dot g G) ∧
+          deriv ζ t = 1 ∧ mt t = 1) := by
+  intro hc ζ mt
+  obtain ⟨_, _, _, _, _, hcd0⟩ := DE1_hcut L
+  obtain ⟨_, _, _, _, _, _, hζd1, _⟩ := DE1_wcut hL1
+  obtain ⟨_, _, hm1, _⟩ := DE1_mtcut
+  have hdot0 : ∀ c : Fin n → ℝ, dot c 0 = 0 := fun c => by simp [dot]
+  have e : ∀ c : Fin n → ℝ, dot c Gl1 - dot c Gl =
+      dot c ((if |t| < L + 1 then G else 0) -
+        (if |t| < L then G else 0)) := fun c => by
+    rw [← hS, DE1_dot_sub_right]
+  by_cases h1 : |t| < L
+  · have h1' : |t| < L + 1 := by linarith
+    have hS0 : (if |t| < L + 1 then G else 0) -
+        (if |t| < L then G else 0) = 0 := by
+      simp only [h1, h1', ↓reduceIte, sub_self]
+    left
+    refine ⟨?_, hcd0 _ (Or.inl h1)⟩
+    rw [e, e, hS0, hdot0, hdot0, sub_self]
+  · by_cases h2 : |t| < L + 1
+    · have hS1 : (if |t| < L + 1 then G else 0) -
+          (if |t| < L then G else 0) = G := by
+        simp only [h1, h2, ↓reduceIte, sub_zero]
+      right
+      refine ⟨Or.inr ?_, hζd1 _ (not_lt.1 h1) h2.le, hm1 L _ (by linarith [not_lt.1 h1])⟩
+      rw [e, e, hS1]
+    · have hS0 : (if |t| < L + 1 then G else 0) -
+          (if |t| < L then G else 0) = 0 := by
+        simp only [h1, h2, ↓reduceIte, sub_self]
+      by_cases h3 : |t| ≤ L + 1
+      · right
+        refine ⟨Or.inl ?_, hζd1 _ (not_lt.1 h1) h3, hm1 L _ (by linarith [not_lt.1 h1])⟩
+        rw [e, e, hS0, hdot0, hdot0, sub_self]
+      · left
+        refine ⟨?_, hcd0 _ (Or.inr (not_le.1 h3))⟩
+        rw [e, e, hS0, hdot0, hdot0, sub_self]
+
+/-- The Boccardo–Murat test of one approximant away from the carriers: testing with
+`(1 - Ψ) h_L(w) (T_M w - V)`, `V = T_M u`, written as `H(w) (1 - Ψ) - h_L(w) (1 - Ψ) V`,
+`H = T_M - M (T_{L+1} - T_L) = h_L T_M`, gives
+`∫ (1 - Ψ) a(x, Dw)·DT_M w ≤ ∫ (1 - Ψ) g·DT_M w + ∫ h_L(w) (1 - Ψ) (a(x, Dw) - g)·DV +
+∫ (H(w) - h_L(w) V) (a(x, Dw) - g)·DΨ + ∫ fj (1 - Ψ) (H(w) - h_L(w) V) + 2M ∫ (ρP + ρM) (1 - Ψ) +
+2M ∫ (1 - Ψ) ζ'(w) Y + 2M ∫ m̃(w) E_g` (`DE1_bm_scalar` pointwise). -/
+theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
+    {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
+    {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
+    (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
+      ∀ z : Fin n → ℝ, len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1)))
+    {g : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hg : MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {Eg : (Fin n → ℝ) → ℝ} (hEg : Integrable Eg (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hEg0 : ∀ x, 0 ≤ Eg x)
+    (hY : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ,
+      0 ≤ dot (a x z) z - dot (g x) z + Eg x)
+    {fj : (Fin n → ℝ) → ℝ} (hfj : Integrable fj (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {ρP ρM : (Fin n → ℝ) → NNReal}
+    (hρP : Integrable (fun x => (ρP x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hρM : Integrable (fun x => (ρM x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (w : SobolevSpace Ω p) (hw0 : w ∈ zeroTraceSubspace Ω p)
+    (hw : ∀ z : SobolevSpace Ω p, z ∈ zeroTraceSubspace Ω p →
+      Integrable (fun x => dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (z.grad x)))
+        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+      ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (z.grad x)) =
+        (∫ x in (Ω : Set (Fin n → ℝ)), (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * z.value x) +
+          ∫ x in (Ω : Set (Fin n → ℝ)), dot (g x) (WithLp.ofLp (z.grad x)))
+    (hT : ∀ (k : ℝ) (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
+      v.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (w.value x)) ∧
+      ⇑v.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => if |w.value x| < k then w.grad x else 0))
+    {M L : ℝ} (hM : 0 < M) (hML : M ≤ L) (hL1 : 1 ≤ L)
+    (vM : SobolevSpace Ω p)
+    (hvMv : vM.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc M hM (w.value x)))
+    (V : SobolevSpace Ω p) (hV0 : V ∈ zeroTraceSubspace Ω p)
+    (hVb : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), |V.value x| ≤ M)
+    {Ψ : (Fin n → ℝ) → ℝ} (hΨ : ContDiff ℝ ∞ Ψ) (hΨc : HasCompactSupport Ψ)
+    (hΨs : tsupport Ψ ⊆ (Ω : Set (Fin n → ℝ))) (hΨ01 : ∀ x, 0 ≤ Ψ x ∧ Ψ x ≤ 1) :
+    ∫ x in (Ω : Set (Fin n → ℝ)), (1 - Ψ x) *
+        dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (vM.grad x)) ≤
+      (∫ x in (Ω : Set (Fin n → ℝ)), (1 - Ψ x) * dot (g x) (WithLp.ofLp (vM.grad x))) +
+      (∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (L + 1 - |w.value x|)) *
+        ((1 - Ψ x) * dot (a x (WithLp.ofLp (w.grad x)) - g x) (WithLp.ofLp (V.grad x)))) +
+      (∫ x in (Ω : Set (Fin n → ℝ)),
+        ((max (-M) (min (w.value x) M) - M * (max (-(L + 1)) (min (w.value x) (L + 1)) -
+          max (-L) (min (w.value x) L))) - max 0 (min 1 (L + 1 - |w.value x|)) * V.value x) *
+          dot (a x (WithLp.ofLp (w.grad x)) - g x) (fun i => fderiv ℝ Ψ x (Pi.single i 1))) +
+      (∫ x in (Ω : Set (Fin n → ℝ)), fj x * ((1 - Ψ x) *
+        ((max (-M) (min (w.value x) M) - M * (max (-(L + 1)) (min (w.value x) (L + 1)) -
+          max (-L) (min (w.value x) L))) - max 0 (min 1 (L + 1 - |w.value x|)) * V.value x))) +
+      2 * M * (∫ x in (Ω : Set (Fin n → ℝ)), ((ρP x : ℝ) + (ρM x : ℝ)) * (1 - Ψ x)) +
+      2 * M * (∫ x in (Ω : Set (Fin n → ℝ)), (1 - Ψ x) *
+        deriv (fun t : ℝ => max (min (t + (1 - L)) 3) 0 + min (max (t + (L - 1)) (-3)) 0)
+          (w.value x) *
+        (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (w.grad x)) -
+          dot (g x) (WithLp.ofLp (w.grad x)) + Eg x)) +
+      2 * M * ∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (|w.value x| - L + 2)) * Eg x := by
+  have : IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    isFiniteMeasure_restrict.2 hΩ.measure_lt_top.ne
+  have hp1 : (1 : ℝ) ≤ p := Fact.out
+  obtain ⟨⟨Lc, hHl⟩, hH0, hHeq⟩ := DE1_Hcut hM hML
+  obtain ⟨hcl, hcb, -, hc0, hcd, hcd0⟩ := DE1_hcut L
+  obtain ⟨-, -, -, -, -, hζd, hζd1, -⟩ := DE1_wcut hL1
+  obtain ⟨hmc, hmb, hm1, -⟩ := DE1_mtcut
+  set Hf : ℝ → ℝ := fun t => max (-M) (min t M) - M * (max (-(L + 1)) (min t (L + 1)) -
+    max (-L) (min t L)) with hHfdef
+  set hc : ℝ → ℝ := fun t => max 0 (min 1 (L + 1 - |t|)) with hcdef
+  set ζ : ℝ → ℝ := fun t => max (min (t + (1 - L)) 3) 0 + min (max (t + (L - 1)) (-3)) 0
+    with hζdef
+  set mt : ℝ → ℝ := fun t => max 0 (min 1 (|t| - L + 2)) with hmtdef
+  have hcb' : ∀ t, |hc t| ≤ 1 := fun t => abs_le.2 ⟨by linarith [(hcb t).1], (hcb t).2⟩
+  have hHb (t : ℝ) : |Hf t| ≤ M := by
+    rw [show Hf t = hc t * max (-M) (min t M) from hHeq t, abs_mul]
+    exact (mul_le_of_le_one_left (abs_nonneg _) (hcb' t)).trans (abs_trunc_le_both M hM t).2
+  obtain ⟨z, vL, vL1, hz0, hvLg, hvL1g, hHd, hZv, hZg⟩ :=
+    DE1_bm_test_witness hΩ hp w hw0 hT hM hML hL1 vM hvMv V hV0 hVb hΨ hΨc hΨs
+  obtain ⟨hIZ, hEZ⟩ := hw z hz0
+  obtain ⟨hmΨ, hbΨ, -⟩ := DE1_smooth_mem (p := p) hΨ hΨc hΨs
   -- integrability
   have hwm : AEStronglyMeasurable (fun x => w.value x) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     Lp.aestronglyMeasurable _
@@ -354,29 +456,29 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       ((hcl.continuous.comp_aestronglyMeasurable hwm).mul (Lp.aestronglyMeasurable _))
   have hF : Integrable (fun x => fj x + (ρP x : ℝ) - (ρM x : ℝ))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := (hfj.add hρP).sub hρM
-  have hFZ : Integrable (fun x => (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * (zA - zB).value x)
+  have hFZ : Integrable (fun x => (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * z.value x)
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    refine (DE1_integrable_bdd_mul hF (Lp.aestronglyMeasurable (zA - zB).value) (C := 2 * M)
+    refine (DE1_integrable_bdd_mul hF (Lp.aestronglyMeasurable z.value) (C := 2 * M)
       ?_).congr (Eventually.of_forall fun x => by ring)
     filter_upwards [hZv, hdb] with x h1 h2
     rw [h1, abs_mul]
     nlinarith [hΨb x, abs_nonneg (1 - Ψ x),
       abs_nonneg (Hf (w.value x) - hc (w.value x) * V.value x)]
-  have hgZ : Integrable (fun x => dot (g x) (WithLp.ofLp ((zA - zB).grad x)))
+  have hgZ : Integrable (fun x => dot (g x) (WithLp.ofLp (z.grad x)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    DE1_integrable_dot hp hg (memSobolev_of_sobolevSpace (zA - zB)).2.1
+    DE1_integrable_dot hp hg (memSobolev_of_sobolevSpace z).2.1
   have hC' : Integrable (fun x =>
-      dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp ((zA - zB).grad x)) -
-        (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * (zA - zB).value x -
-        dot (g x) (WithLp.ofLp ((zA - zB).grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+      dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (z.grad x)) -
+        (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * z.value x -
+        dot (g x) (WithLp.ofLp (z.grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (hIZ.sub hFZ).sub hgZ
   have hC'0 : ∫ x in (Ω : Set (Fin n → ℝ)),
-      (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp ((zA - zB).grad x)) -
-        (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * (zA - zB).value x -
-        dot (g x) (WithLp.ofLp ((zA - zB).grad x))) = 0 := by
+      (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (z.grad x)) -
+        (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * z.value x -
+        dot (g x) (WithLp.ofLp (z.grad x))) = 0 := by
     have h1 : Integrable (fun x =>
-        dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp ((zA - zB).grad x)) -
-          (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * (zA - zB).value x)
+        dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (z.grad x)) -
+          (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * z.value x)
         (volume.restrict (Ω : Set (Fin n → ℝ))) := hIZ.sub hFZ
     rw [integral_sub h1 hgZ, integral_sub hIZ hFZ, hEZ]
     ring
@@ -388,20 +490,11 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (PiLp.continuous_ofLp 2 _).comp_aestronglyMeasurable (Lp.aestronglyMeasurable _)
   have hAm : AEStronglyMeasurable (fun x => a x (WithLp.ofLp (w.grad x)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := aestronglyMeasurable_caratheodory_comp ha hDw
-  have hlen : ∀ {U : (Fin n → ℝ) → (Fin n → ℝ)},
-      MemLp U (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) →
-      MemLp (fun x => len (U x)) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    fun hU => ((EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap.comp_memLp'
-        hU).norm.ae_eq
-      (Eventually.of_forall fun x => by
-        simp only
-        rw [norm_ofLp_eq_len]
-        rfl)
   have hdotA : ∀ {U : (Fin n → ℝ) → (Fin n → ℝ)},
       MemLp U (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) →
       Integrable (fun x => dot (a x (WithLp.ofLp (w.grad x))) (U x))
         (volume.restrict (Ω : Set (Fin n → ℝ))) := fun hU =>
-    ((DE1_memLp_flux hp ha hk₀ hgrow w).integrable_mul (hlen hU)).mono'
+    ((DE1_memLp_flux hp ha hk₀ hgrow w).integrable_mul (PLaplace.memLp_len hU)).mono'
       (continuous_dot.comp_aestronglyMeasurable (hAm.prodMk hU.aestronglyMeasurable))
       (Eventually.of_forall fun x => by
         rw [Real.norm_eq_abs]
@@ -469,7 +562,6 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       (Eventually.of_forall fun x => abs_le.2 ⟨by linarith [(hmb L (w.value x)).1],
         (hmb L (w.value x)).2⟩)
   -- the pointwise bound (`DE1_bm_scalar`)
-  have hdot0 : ∀ c : Fin n → ℝ, dot c 0 = 0 := fun c => by simp [dot]
   have hpt : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
       (1 - Ψ x) * dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (vM.grad x)) ≤
       (1 - Ψ x) * dot (g x) (WithLp.ofLp (vM.grad x)) +
@@ -483,65 +575,22 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
         (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (w.grad x)) -
           dot (g x) (WithLp.ofLp (w.grad x)) + Eg x)) +
       2 * M * (mt (w.value x) * Eg x) +
-      (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp ((zA - zB).grad x)) -
-        (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * (zA - zB).value x -
-        dot (g x) (WithLp.ofLp ((zA - zB).grad x))) := by
-    filter_upwards [hZv, hZg, hHd, hZHg, hvL1g, hvLg, hVb, hY, hdb] with x hZvx hZgx hHdx hZHgx
+      (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (z.grad x)) -
+        (fj x + (ρP x : ℝ) - (ρM x : ℝ)) * z.value x -
+        dot (g x) (WithLp.ofLp (z.grad x))) := by
+    filter_upwards [hZv, hZg, hHd, hvL1g, hvLg, hVb, hY, hdb] with x hZvx hZgx hHdx
       hvL1gx hvLgx hVbx hYx hdbx
     have hneg : (fun i => -fderiv ℝ Ψ x (Pi.single i 1)) =
         -(fun i => fderiv ℝ Ψ x (Pi.single i 1)) := rfl
-    have hHd' : deriv Hf (w.value x) • WithLp.ofLp (w.grad x) = WithLp.ofLp (vM.grad x) -
-        M • (WithLp.ofLp (vL1.grad x) - WithLp.ofLp (vL.grad x)) := by
-      rw [← hHdx, hZHgx]
-    rw [hZgx, hZvx, hHd', hneg]
+    rw [hZgx, hZvx, hHdx, hneg]
     -- the strip alternative
     have hS : WithLp.ofLp (vL1.grad x) - WithLp.ofLp (vL.grad x) =
         (if |w.value x| < L + 1 then WithLp.ofLp (w.grad x) else 0) -
           (if |w.value x| < L then WithLp.ofLp (w.grad x) else 0) := by
       rw [hvL1gx, hvLgx]
       split_ifs <;> rfl
-    have hstrip : (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (vL1.grad x)) -
-          dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (vL.grad x)) -
-          (dot (g x) (WithLp.ofLp (vL1.grad x)) - dot (g x) (WithLp.ofLp (vL.grad x))) = 0 ∧
-          deriv hc (w.value x) = 0) ∨
-        ((dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (vL1.grad x)) -
-            dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (vL.grad x)) -
-            (dot (g x) (WithLp.ofLp (vL1.grad x)) - dot (g x) (WithLp.ofLp (vL.grad x))) = 0 ∨
-          dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (vL1.grad x)) -
-            dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (vL.grad x)) -
-            (dot (g x) (WithLp.ofLp (vL1.grad x)) - dot (g x) (WithLp.ofLp (vL.grad x))) =
-          dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (w.grad x)) -
-            dot (g x) (WithLp.ofLp (w.grad x))) ∧
-          deriv ζ (w.value x) = 1 ∧ mt (w.value x) = 1) := by
-      have e : ∀ c : Fin n → ℝ, dot c (WithLp.ofLp (vL1.grad x)) - dot c (WithLp.ofLp (vL.grad x)) =
-          dot c ((if |w.value x| < L + 1 then WithLp.ofLp (w.grad x) else 0) -
-            (if |w.value x| < L then WithLp.ofLp (w.grad x) else 0)) := fun c => by
-        rw [← hS, DE1_dot_sub_right]
-      by_cases h1 : |w.value x| < L
-      · have h1' : |w.value x| < L + 1 := by linarith
-        have hS0 : (if |w.value x| < L + 1 then WithLp.ofLp (w.grad x) else 0) -
-            (if |w.value x| < L then WithLp.ofLp (w.grad x) else 0) = 0 := by
-          simp only [h1, h1', ↓reduceIte, sub_self]
-        left
-        refine ⟨?_, hcd0 _ (Or.inl h1)⟩
-        rw [e, e, hS0, hdot0, hdot0, sub_self]
-      · by_cases h2 : |w.value x| < L + 1
-        · have hS1 : (if |w.value x| < L + 1 then WithLp.ofLp (w.grad x) else 0) -
-              (if |w.value x| < L then WithLp.ofLp (w.grad x) else 0) = WithLp.ofLp (w.grad x) := by
-            simp only [h1, h2, ↓reduceIte, sub_zero]
-          right
-          refine ⟨Or.inr ?_, hζd1 _ (not_lt.1 h1) h2.le, hm1 L _ (by linarith [not_lt.1 h1])⟩
-          rw [e, e, hS1]
-        · have hS0 : (if |w.value x| < L + 1 then WithLp.ofLp (w.grad x) else 0) -
-              (if |w.value x| < L then WithLp.ofLp (w.grad x) else 0) = 0 := by
-            simp only [h1, h2, ↓reduceIte, sub_self]
-          by_cases h3 : |w.value x| ≤ L + 1
-          · right
-            refine ⟨Or.inl ?_, hζd1 _ (not_lt.1 h1) h3, hm1 L _ (by linarith [not_lt.1 h1])⟩
-            rw [e, e, hS0, hdot0, hdot0, sub_self]
-          · left
-            refine ⟨?_, hcd0 _ (Or.inr (not_le.1 h3))⟩
-            rw [e, e, hS0, hdot0, hdot0, sub_self]
+    have hstrip := DE1_bm_strip_alternative hL1 (a x (WithLp.ofLp (w.grad x))) (g x)
+      (WithLp.ofLp (w.grad x)) (WithLp.ofLp (vL.grad x)) (WithLp.ofLp (vL1.grad x)) hS
     have hφ : |(1 - Ψ x) * V.value x| ≤ M * (1 - Ψ x) := by
       rw [abs_mul, abs_of_nonneg (by linarith [hΨ01 x] : (0 : ℝ) ≤ 1 - Ψ x)]
       nlinarith [hΨ01 x]
@@ -549,60 +598,23 @@ theorem DE1_bm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       (by linarith [hΨ01 x] : 1 - Ψ x ≤ 1) hdbx hφ (hcd (w.value x)) (ρP x).2 (ρM x).2 (hEg0 x)
       (hYx (WithLp.ofLp (w.grad x))) (hζd (w.value x)).1 (hmb L (w.value x)).1 hstrip
   -- integrate
-  have s1 : Integrable (fun x => (1 - Ψ x) * dot (g x) (WithLp.ofLp (vM.grad x)) +
-      hc (w.value x) *
-        ((1 - Ψ x) * dot (a x (WithLp.ofLp (w.grad x)) - g x) (WithLp.ofLp (V.grad x))))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) := j1.add j2
-  have s2 : Integrable (fun x => (1 - Ψ x) * dot (g x) (WithLp.ofLp (vM.grad x)) +
-      hc (w.value x) *
-        ((1 - Ψ x) * dot (a x (WithLp.ofLp (w.grad x)) - g x) (WithLp.ofLp (V.grad x))) +
-      (Hf (w.value x) - hc (w.value x) * V.value x) *
-        dot (a x (WithLp.ofLp (w.grad x)) - g x) (fun i => fderiv ℝ Ψ x (Pi.single i 1)))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) := s1.add j3
-  have s3 : Integrable (fun x => (1 - Ψ x) * dot (g x) (WithLp.ofLp (vM.grad x)) +
-      hc (w.value x) *
-        ((1 - Ψ x) * dot (a x (WithLp.ofLp (w.grad x)) - g x) (WithLp.ofLp (V.grad x))) +
-      (Hf (w.value x) - hc (w.value x) * V.value x) *
-        dot (a x (WithLp.ofLp (w.grad x)) - g x) (fun i => fderiv ℝ Ψ x (Pi.single i 1)) +
-      fj x * ((1 - Ψ x) * (Hf (w.value x) - hc (w.value x) * V.value x)))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) := s2.add j4
-  have s4 : Integrable (fun x => (1 - Ψ x) * dot (g x) (WithLp.ofLp (vM.grad x)) +
-      hc (w.value x) *
-        ((1 - Ψ x) * dot (a x (WithLp.ofLp (w.grad x)) - g x) (WithLp.ofLp (V.grad x))) +
-      (Hf (w.value x) - hc (w.value x) * V.value x) *
-        dot (a x (WithLp.ofLp (w.grad x)) - g x) (fun i => fderiv ℝ Ψ x (Pi.single i 1)) +
-      fj x * ((1 - Ψ x) * (Hf (w.value x) - hc (w.value x) * V.value x)) +
-      2 * M * (((ρP x : ℝ) + (ρM x : ℝ)) * (1 - Ψ x)))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) := s3.add (j5.const_mul _)
-  have s5 : Integrable (fun x => (1 - Ψ x) * dot (g x) (WithLp.ofLp (vM.grad x)) +
-      hc (w.value x) *
-        ((1 - Ψ x) * dot (a x (WithLp.ofLp (w.grad x)) - g x) (WithLp.ofLp (V.grad x))) +
-      (Hf (w.value x) - hc (w.value x) * V.value x) *
-        dot (a x (WithLp.ofLp (w.grad x)) - g x) (fun i => fderiv ℝ Ψ x (Pi.single i 1)) +
-      fj x * ((1 - Ψ x) * (Hf (w.value x) - hc (w.value x) * V.value x)) +
-      2 * M * (((ρP x : ℝ) + (ρM x : ℝ)) * (1 - Ψ x)) +
-      2 * M * ((1 - Ψ x) * deriv ζ (w.value x) *
-        (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (w.grad x)) -
-          dot (g x) (WithLp.ofLp (w.grad x)) + Eg x)))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) := s4.add (j6.const_mul _)
-  have s6 : Integrable (fun x => (1 - Ψ x) * dot (g x) (WithLp.ofLp (vM.grad x)) +
-      hc (w.value x) *
-        ((1 - Ψ x) * dot (a x (WithLp.ofLp (w.grad x)) - g x) (WithLp.ofLp (V.grad x))) +
-      (Hf (w.value x) - hc (w.value x) * V.value x) *
-        dot (a x (WithLp.ofLp (w.grad x)) - g x) (fun i => fderiv ℝ Ψ x (Pi.single i 1)) +
-      fj x * ((1 - Ψ x) * (Hf (w.value x) - hc (w.value x) * V.value x)) +
-      2 * M * (((ρP x : ℝ) + (ρM x : ℝ)) * (1 - Ψ x)) +
-      2 * M * ((1 - Ψ x) * deriv ζ (w.value x) *
-        (dot (a x (WithLp.ofLp (w.grad x))) (WithLp.ofLp (w.grad x)) -
-          dot (g x) (WithLp.ofLp (w.grad x)) + Eg x)) +
-      2 * M * (mt (w.value x) * Eg x))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) := s5.add (j7.const_mul _)
+  have s1 := j1.add j2
+  have s2 := s1.add j3
+  have s3 := s2.add j4
+  have s4 := s3.add (j5.const_mul (2 * M))
+  have s5 := s4.add (j6.const_mul (2 * M))
+  have s6 := s5.add (j7.const_mul (2 * M))
   refine (integral_mono_ae jL (s6.add hC') hpt).trans (le_of_eq ?_)
-  simp only [Pi.add_apply]
-  rw [integral_add s6 hC', hC'0, add_zero, integral_add s5 (j7.const_mul _),
-    integral_add s4 (j6.const_mul _), integral_add s3 (j5.const_mul _), integral_add s2 j4,
-    integral_add s1 j3, integral_add j1 j2, integral_const_mul, integral_const_mul,
-    integral_const_mul]
+  have e0 := integral_add s6 hC'
+  have e1 := integral_add s5 (j7.const_mul (2 * M))
+  have e2 := integral_add s4 (j6.const_mul (2 * M))
+  have e3 := integral_add s3 (j5.const_mul (2 * M))
+  have e4 := integral_add s2 j4
+  have e5 := integral_add s1 j3
+  have e6 := integral_add j1 j2
+  simp only [Pi.add_apply] at e0 e1 e2 e3 e4 e5 e6 ⊢
+  rw [e0, hC'0, add_zero, e1, e2, e3, e4, e5, e6,
+    integral_const_mul, integral_const_mul, integral_const_mul]
 
 end PLaplace.DMOP
 

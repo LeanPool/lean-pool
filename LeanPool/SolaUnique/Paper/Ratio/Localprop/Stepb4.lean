@@ -119,8 +119,8 @@ theorem localprop.stepb4 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
   have ha01 (N : Ici (1 : ℝ)) (x) : 0 ≤ a N x ∧ a N x ≤ 1 := by
     have h₀ := cutoff_between N (zero_lt_one.trans_le N.2) (v 0 x)
     have h₁ := cutoff_between N (zero_lt_one.trans_le N.2) (v 1 x)
-    exact ⟨mul_nonneg h₀.1 h₁.1, by simpa only [mul_one] using mul_le_mul h₀.2 h₁.2 h₁.1
-        zero_le_one⟩
+    refine ⟨mul_nonneg h₀.1 h₁.1, ?_⟩
+    simpa only [mul_one] using mul_le_mul h₀.2 h₁.2 h₁.1 zero_le_one
   have haev (x) : ∀ᶠ N in atTop, a N x = 1 := by
     have htop : Tendsto (fun N : Ici (1 : ℝ) => (N : ℝ)) atTop atTop :=
       tendsto_comp_val_Ici_atTop.mpr tendsto_id
@@ -147,8 +147,9 @@ theorem localprop.stepb4 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     refine tendsto_integral_filter_of_dominated_convergence (fun x => ‖B x‖)
       (Eventually.of_forall fun N => (hbN N).aestronglyMeasurable)
       (Eventually.of_forall fun N => ae_of_all _ fun x => ?_) hB.norm
-      (ae_of_all _ fun x => tendsto_const_nhds.congr' ((haev x).mono fun N hx => by change _ = _
-          * _; rw [hx, one_mul]))
+      (ae_of_all _ fun x => tendsto_const_nhds.congr' ((haev x).mono fun N hx => by
+        change B x = a N x * B x
+        rw [hx, one_mul]))
     rw [norm_mul, Real.norm_of_nonneg (ha01 N x).1]
     exact mul_le_of_le_one_left (norm_nonneg _) (ha01 N x).2
   have hband (i : Fin 2) := (localprop.stepb1 Q p hp hpn b mSeq vSeq hL hpos hrec m hm

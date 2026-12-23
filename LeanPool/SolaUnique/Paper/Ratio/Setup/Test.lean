@@ -194,6 +194,48 @@ private theorem capped_reciprocal :
   exact ((hasDerivAt_inv (show s ≠ 0 by linarith)).congr_of_eventuallyEq
     (eventuallyEq_of_mem (Ioi_mem_nhds hs) fun _ hx => (heq (le_of_lt (mem_Ioi.1 hx))).symm)).deriv
 
+private theorem bounded_pair_quotient {n : ℕ} {Q' : Opens (Fin n → ℝ)}
+    [IsFiniteMeasure (volume.restrict (Q' : Set (Fin n → ℝ)))] {p : ℝ} {hp1 : 1 ≤ p}
+    {a d : (Fin n → ℝ) → ℝ} {A B : (Fin n → ℝ) → Fin n → ℝ}
+    (ha : MemSobolev Q' p hp1 a A) (haTop : MemLp a ⊤ (volume.restrict (Q' : Set (Fin n → ℝ))))
+    (hsum : MemSobolev Q' p hp1 (fun x => a x + d x) (fun x => A x + B x)) {N : ℝ}
+    (hsum_bound : ∀ᵐ x ∂volume.restrict (Q' : Set (Fin n → ℝ)), |a x + d x| ≤ 4 * N)
+    (hcaps : ∀ᵐ x ∂volume.restrict (Q' : Set (Fin n → ℝ)),
+      a x ∈ Icc 1 (2 * N) ∧ d x ∈ Icc 1 (2 * N)) :
+    let tₙ := fun x => a x / (a x + d x)
+    MemSobolev Q' p hp1 tₙ (fun x => (a x + d x)⁻¹ • ((1 - tₙ x) • A x - tₙ x • B x)) ∧
+      ∀ᵐ x ∂volume.restrict (Q' : Set (Fin n → ℝ)), tₙ x ∈ Ioo (0 : ℝ) 1 := by
+  let μ := volume.restrict (Q' : Set (Fin n → ℝ))
+  let Sₙ := fun x => a x + d x
+  let DSₙ := fun x => A x + B x
+  let tₙ := fun x => a x / Sₙ x
+  let Dtₙ := fun x => (Sₙ x)⁻¹ • ((1 - tₙ x) • A x - tₙ x • B x)
+  obtain ⟨R, LR, hR, hR_eq⟩ := capped_reciprocal
+  obtain ⟨hInv, hInvTop⟩ := bounded_jet_comp hsum hR hsum_bound
+  obtain ⟨hprod, _⟩ := bounded_jet_mul ha hInv haTop hInvTop
+  have heqt : ∀ᵐ x ∂μ, a x * R (Sₙ x) = tₙ x ∧
+      a x • (deriv R (Sₙ x) • DSₙ x) + R (Sₙ x) • A x = Dtₙ x := by
+    filter_upwards [hcaps] with x hx
+    have hS : 1 < Sₙ x := by dsimp [Sₙ]; linarith [hx.1.1, hx.2.1]
+    have hne : Sₙ x ≠ 0 := by linarith
+    obtain ⟨hRv, hRd⟩ := hR_eq (Sₙ x) hS
+    refine ⟨by dsimp only [tₙ]; rw [hRv, div_eq_mul_inv], ?_⟩
+    rw [hRv, hRd]
+    ext j
+    simp only [Dtₙ, DSₙ, tₙ, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    field_simp
+    ring
+  have ht : MemSobolev Q' p hp1 tₙ Dtₙ :=
+    ⟨hprod.1.ae_eq (heqt.mono fun _ hx => hx.1), hprod.2.1.ae_eq (heqt.mono fun _ hx => hx.2),
+      hasWeakGradient_congr_ae hprod.2.2 (heqt.mono fun _ hx => hx.1)
+        (heqt.mono fun _ hx => hx.2)⟩
+  have ht_range : ∀ᵐ x ∂μ, tₙ x ∈ Ioo (0 : ℝ) 1 := by
+    filter_upwards [hcaps] with x hx
+    have hS : 0 < Sₙ x := by dsimp [Sₙ]; linarith [hx.1.1, hx.2.1]
+    exact ⟨div_pos (by linarith [hx.1.1]) hS,
+      (div_lt_one hS).2 (by dsimp [Sₙ]; linarith [hx.2.1])⟩
+  exact ⟨ht, ht_range⟩
+
 /-- `lem:setup#test`: in the setting `eq:UVS`, the test
 `ψ = η χ_N(S) ℓ(t) Θ(U - V)` lies in `W^{1,p}(Q') ∩ L^∞(Q')`, has compact support in `Q'`, and its
 gradient is `(eq:Dpsi)`. -/
@@ -282,31 +324,8 @@ theorem lem_setup.test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p
     filter_upwards [hcaps] with x hx
     change |a x + d x| ≤ 4 * N
     exact abs_le.2 ⟨by linarith [hx.1.1, hx.2.1], by linarith [hx.1.2, hx.2.2]⟩
-  obtain ⟨R, LR, hR, hR_eq⟩ := capped_reciprocal
-  obtain ⟨hInv, hInvTop⟩ := bounded_jet_comp hsum hR hsum_bound
-  obtain ⟨hprod, _⟩ := bounded_jet_mul ha hInv haTop hInvTop
   let Dtₙ := fun x => (Sₙ x)⁻¹ • ((1 - tₙ x) • A x - tₙ x • B x)
-  have heqt : ∀ᵐ x ∂μ, a x * R (Sₙ x) = tₙ x ∧
-      a x • (deriv R (Sₙ x) • DSₙ x) + R (Sₙ x) • A x = Dtₙ x := by
-    filter_upwards [hcaps] with x hx
-    have hS : 1 < Sₙ x := by dsimp [Sₙ]; linarith [hx.1.1, hx.2.1]
-    have hne : Sₙ x ≠ 0 := by linarith
-    obtain ⟨hRv, hRd⟩ := hR_eq (Sₙ x) hS
-    refine ⟨by dsimp only [tₙ]; rw [hRv, div_eq_mul_inv], ?_⟩
-    rw [hRv, hRd]
-    ext j
-    simp only [Dtₙ, DSₙ, tₙ, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-    field_simp
-    ring
-  have ht : MemSobolev Q' p hp1 tₙ Dtₙ :=
-    ⟨hprod.1.ae_eq (heqt.mono fun _ hx => hx.1), hprod.2.1.ae_eq (heqt.mono fun _ hx => hx.2),
-      hasWeakGradient_congr_ae hprod.2.2 (heqt.mono fun _ hx => hx.1)
-        (heqt.mono fun _ hx => hx.2)⟩
-  have ht_range : ∀ᵐ x ∂μ, tₙ x ∈ Ioo (0 : ℝ) 1 := by
-    filter_upwards [hcaps] with x hx
-    have hS : 0 < Sₙ x := by dsimp [Sₙ]; linarith [hx.1.1, hx.2.1]
-    exact ⟨div_pos (by linarith [hx.1.1]) hS,
-      (div_lt_one hS).2 (by dsimp [Sₙ]; linarith [hx.2.1])⟩
+  obtain ⟨ht, ht_range⟩ := bounded_pair_quotient ha haTop hsum hsum_bound hcaps
   obtain ⟨ℓe, hℓe, hℓeq⟩ := exists_lipschitz_extension_real hℓ
   have ht_bound : ∀ᵐ x ∂μ, |tₙ x| ≤ 1 := ht_range.mono fun _ hx =>
     abs_le.2 ⟨by linarith [hx.1], hx.2.le⟩
@@ -436,7 +455,7 @@ theorem lem_setup.test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p
         mul_zero, zero_mul, zero_smul, smul_zero, add_zero, sub_zero]
   have hsupport : Function.support ψ ⊆ Function.support η := by
     intro x hx
-    contrapose! hx
+    contrapose hx
     simp [ψ, Function.notMem_support.mp hx]
   have hvalue := hext.trans heqψ
   exact ⟨⟨hψₙ.1.ae_eq hvalue, hψₙ.2.1.ae_eq hgrad_eq,

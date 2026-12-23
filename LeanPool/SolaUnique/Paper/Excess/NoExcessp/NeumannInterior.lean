@@ -108,7 +108,6 @@ theorem neumann_interior {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       ⟨SignedMeasure.totalVariation ((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)}), inferInstance⟩
     let c : ℝ → FiniteMeasure ↥(P.carrier Ω) := fun k =>
       ⟨SignedMeasure.totalVariation (-(m k).restrict {x | ut (x : Fin n → ℝ) ≤ -k}), inferInstance⟩
-
     ∀ ks : ℕ → ℝ, Tendsto ks atTop atTop →
       ∀ B C : FiniteMeasure ↥(closure (Ω : Set (Fin n → ℝ))),
       Tendsto (fun j => (b (ks j)).map (Set.inclusion i)) atTop (𝓝 B) →

@@ -154,7 +154,8 @@ theorem eq_PiN.radon {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p :
         gcongr
         rw [Measure.restrict_restrict hK.measurableSet]
         exact (lintegral_mono' (Measure.restrict_mono
-          (inter_subset_inter_right K (fun x hx => hx.2.2)) le_rfl) le_rfl).trans (hC N hN)
+          (inter_subset_inter_right K (show D ⊆ {x | ratioS v₁ v₂ cStar x < 2 * N}
+            from fun _ hx => hx.2.2)) le_rfl) le_rfl).trans (hC N hN)
       _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
   have hgraphMeasure : IsLocallyFiniteMeasure graphMeasure := inferInstance
   let a := ENNReal.ofReal (1 / N)

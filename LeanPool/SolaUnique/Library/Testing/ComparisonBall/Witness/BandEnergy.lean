@@ -415,7 +415,6 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
       =ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))]
       {x | lam < u x ∧ u x < 2 * lam} := by
     filter_upwards [hwae] with x hx
-    change ((lam : EReal) < w x ∧ w x < ((2 * lam : ℝ) : EReal)) = (lam < u x ∧ u x < 2 * lam)
     rw [hx, EReal.coe_lt_coe_iff, EReal.coe_lt_coe_iff]
   have hnms : NullMeasurableSet {x | lam < u x ∧ u x < 2 * lam}
       (volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) :=

@@ -115,7 +115,7 @@ private theorem construct
     rw [Measure.map_apply_of_aemeasurable hG' hs]
     have he : G ⁻¹' {z | (z.1 : Fin n → ℝ) ∈ K} =ᵐ[μ.withDensity w] K := by
       filter_upwards [(withDensity_absolutelyContinuous μ w).ae_le hmem] with x hx
-      change ((F x : Fin n → ℝ) ∈ K) = (x ∈ K)
+      change ((F x : Fin n → ℝ) ∈ K) ↔ (x ∈ K)
       simp only [F, dite_eq_left hx]
     rw [measure_congr he, withDensity_apply _ hK.measurableSet,
       ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
@@ -137,7 +137,8 @@ private theorem construct
     have hB : IsCompact B := hK.image (continuous_subtype_val.comp continuous_fst)
     obtain ⟨C, hC⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂
       Q' u₁ u₂ cStar hset B hB (by rintro _ ⟨z, _, rfl⟩; exact z.1.2)
-    exact (measure_mono (fun z hz => show (z.1 : Fin n → ℝ) ∈ B from ⟨z, hz, rfl⟩)).trans_lt
+    exact (measure_mono (show K ⊆ {z : ↥Q' × unitInterval | (z.1 : Fin n → ℝ) ∈ B} from
+          fun z hz => ⟨z, hz, rfl⟩)).trans_lt
       ((bound B hB).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
         ((hC N N.2).trans_lt ENNReal.ofReal_lt_top)))
   have ht : ∀ᵐ x ∂μ, w x < ∞ := Eventually.of_forall fun _ => ENNReal.ofReal_lt_top
@@ -221,7 +222,8 @@ theorem step1
         Q' u₁ u₂ cStar hset B hB hq
       refine ⟨(Λ * C).toNNReal, fun j => ?_⟩
       have hN : 0 < (s j : ℝ) := zero_lt_one.trans_le (s j).2
-      apply (measure_mono (fun z hz => show (z.1 : Fin n → ℝ) ∈ B from ⟨z, hz, rfl⟩)).trans
+      apply (measure_mono (show K ⊆ {z : ↥Q' × unitInterval | (z.1 : Fin n → ℝ) ∈ B} from
+          fun z hz => ⟨z, hz, rfl⟩)).trans
       apply (hb (s j) B hB hq).trans
       apply (mul_le_mul_right (hC (s j) (s j).2) _).trans
       rw [← ENNReal.ofReal_mul (by positivity), show Λ / (s j : ℝ) * (C * s j) = Λ * C by

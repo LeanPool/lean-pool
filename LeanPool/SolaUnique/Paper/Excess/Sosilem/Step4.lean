@@ -408,8 +408,8 @@ theorem sosilem.step4 {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p
     (EReal.coe_nonneg.mpr (inv_nonneg.mpr (zero_le_one.trans hcW)))
   have hbound := hlow'.trans hW
   rw [EReal.coe_ennreal_ofReal, max_eq_left hreal, ← EReal.coe_mul,
-    annulus_scale (n := n) (p := p) (S := κ.real A) (cW := cW) hr ENNReal.toReal_nonneg, hey] at
-        hbound
+    annulus_scale (n := n) (p := p) (S := κ.real A) (cW := cW) hr ENNReal.toReal_nonneg,
+    hey] at hbound
   exact EReal.coe_le_coe_iff.mp hbound
 
 end PLaplace.Paper

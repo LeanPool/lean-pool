@@ -112,7 +112,7 @@ private theorem levelLaws_congr_representatives {n : ℕ} (hn : 2 ≤ n)
         ((measurableSet_lt measurable_const hU₀m).inter (measurableSet_lt hU₀m measurable_const))
         ((measurableSet_lt measurable_const hU₁m).inter (measurableSet_lt hU₁m measurable_const))
         ((hae hdiff).mono fun x hx => by
-          change (((-k : ℝ) : EReal) < U₀ x ∧ U₀ x < (k : EReal)) =
+          change (((-k : ℝ) : EReal) < U₀ x ∧ U₀ x < (k : EReal)) ↔
             (((-k : ℝ) : EReal) < U x ∧ U x < (k : EReal))
           rw [hx])
     have hflux : {x | |v x| < k}.indicator (fun x => dot (a x (G₀ x)) (WithLp.ofLp (w.grad x)))

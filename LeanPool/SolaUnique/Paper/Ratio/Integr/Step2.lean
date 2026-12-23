@@ -155,6 +155,206 @@ private theorem weighted_len_identity {n : ℕ} {p S : ℝ} (hS : 0 < S) (Z : Fi
     ← Real.rpow_neg_eq_inv_rpow, ← mul_assoc, ← Real.rpow_add hS, show p - 1 + -p = -1 by ring,
     Real.rpow_neg_one, div_eq_mul_inv, mul_comm]
 
+private theorem ratio_cutoff_energy {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n)
+    (Q : TopologicalSpace.Opens (Fin n → ℝ)) {Λ : ℝ} (hΛ : 0 < Λ)
+    (b E : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (I : ℕ) (hI : 2 ≤ I)
+    (mSeq : Fin I → ℕ → Radon.LocalSigned Q) (vSeq : Fin I → ℕ → (Fin n → ℝ) → ℝ)
+    (v₁ v₂ : (Fin n → ℝ) → ℝ) (H₁ H₂ : (Fin n → ℝ) → (Fin n → ℝ))
+    (Q' : TopologicalSpace.Opens (Fin n → ℝ)) (u₁ u₂ : (Fin n → ℝ) → EReal) (cStar c : ℝ)
+    (hset : IsRatioSetting Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar)
+    (hId : (∀ (N : ℝ) (hN : 1 ≤ N) (t₀ : unitInterval) (η : (Fin n → ℝ) → ℝ),
+        (∃ K : NNReal, LipschitzWith K η) → HasCompactSupport η →
+        tsupport η ⊆ (Q' : Set (Fin n → ℝ)) →
+          let χ : ℝ → ℝ := evenCutoffN N (zero_lt_one.trans_le hN)
+          IntegrableOn
+              (fun x => η x * χ (ratioS v₁ v₂ cStar x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x)
+              (Q' : Set (Fin n → ℝ)) ∧
+          IntegrableOn
+              (fun x => χ (ratioS v₁ v₂ cStar x) *
+                dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (WithLp.ofLp (smoothGradient η x)))
+              (Q' : Set (Fin n → ℝ)) ∧
+          IntegrableOn
+              (fun x => η x *
+                dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (ratioXi H₁ x + ratioZeta H₂ x))
+              (ratioBand Q' v₁ v₂ cStar N hN) ∧
+          (∫ x in (Q' : Set (Fin n → ℝ)),
+              η x * χ (ratioS v₁ v₂ cStar x) * ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x) +
+            (∫ x in (Q' : Set (Fin n → ℝ)), χ (ratioS v₁ v₂ cStar x) *
+              dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (WithLp.ofLp (smoothGradient η x))) =
+            (1 / N) * ∫ x in ratioBand Q' v₁ v₂ cStar N hN, η x *
+              dot (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀ x) (ratioXi H₁ x + ratioZeta H₂ x)))
+    (hR : ∀ K : Set (Fin n → ℝ), IsCompact K → K ⊆ (Q' : Set (Fin n → ℝ)) →
+      IntegrableOn (fun x => (len (E x (ratioXi H₁ x)) ^ conjExponent n p hp hpn +
+        len (E x (ratioZeta H₂ x)) ^ conjExponent n p hp hpn) / ratioS v₁ v₂ cStar x) K)
+    (hebar : ∀ᵐ x ∂volume.restrict (Q' : Set (Fin n → ℝ)),
+      0 ≤ ratioEnergy p hp b v₁ v₂ cStar H₁ H₂ x + c *
+        ((len (E x (ratioXi H₁ x)) ^ conjExponent n p hp hpn +
+          len (E x (ratioZeta H₂ x)) ^ conjExponent n p hp hpn) / ratioS v₁ v₂ cStar x))
+    (hJ : ∀ᵐ x ∂volume.restrict (Q' : Set (Fin n → ℝ)),
+      len (ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂
+        (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval) x) ≤
+        Λ * ratioGradSum H₁ H₂ x ^ (p - 1))
+    (hS : AEMeasurable (ratioS v₁ v₂ cStar) (volume.restrict (Q' : Set (Fin n → ℝ))))
+    (hGp : MemLp (ratioGradSum H₁ H₂) (ENNReal.ofReal (p - 1))
+      (volume.restrict (Q' : Set (Fin n → ℝ))))
+    (hGint : Integrable (fun x => ratioGradSum H₁ H₂ x ^ (p - 1))
+      (volume.restrict (Q' : Set (Fin n → ℝ)))) :
+    let S := ratioS v₁ v₂ cStar
+    let R := fun x => (len (E x (ratioXi H₁ x)) ^ conjExponent n p hp hpn +
+      len (E x (ratioZeta H₂ x)) ^ conjExponent n p hp hpn) / S x
+    let e := ratioEnergy p hp b v₁ v₂ cStar H₁ H₂
+    let ebar := fun x => e x + c * R x
+    ∀ (K : Set (Fin n → ℝ)) (hK : IsCompact K) (hKQ : K ⊆ (Q' : Set (Fin n → ℝ)))
+      (η : (Fin n → ℝ) → ℝ) (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η)
+      (hηQ : tsupport η ⊆ (Q' : Set (Fin n → ℝ))) (hη01 : ∀ x, 0 ≤ η x ∧ η x ≤ 1)
+      (hηK : ∀ x ∈ K, η x = 1),
+      ∃ C : ℝ, (∀ (N : ℝ) (hN : 1 ≤ N),
+        IntegrableOn (fun x => η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) * ebar x)
+          (Q' : Set (Fin n → ℝ)) ∧
+        (∫ x in (Q' : Set (Fin n → ℝ)), η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) *
+          ebar x) ≤ C) ∧ IntegrableOn ebar K ∧ (∫ x in K, ebar x) ≤ C := by
+  intro S R e ebar K hK hKQ η hη hηc hηQ hη01 hηK
+  let μ := volume.restrict (Q' : Set (Fin n → ℝ))
+  let G := ratioGradSum H₁ H₂
+  let DS := fun x => ratioXi H₁ x + ratioZeta H₂ x
+  let t₀ : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
+  let J := ratioFluxJ p hp b v₁ v₂ cStar H₁ H₂ t₀
+  have hs : ∀ᵐ x ∂μ, 2 ≤ S x := hset.ae_bounds.mono fun _ hx => hx.2.2.1
+  have hG₀ (x) : 0 ≤ G x := add_nonneg (len_nonneg _) (len_nonneg _)
+  let L := tsupport η
+  let Dη := fun x => WithLp.ofLp (smoothGradient η x)
+  have hL : IsCompact L := hηc
+  have hLm := hL.measurableSet
+  have hμL : volume.restrict L ≤ μ := Measure.restrict_mono hηQ le_rfl
+  have hLip := ContDiff.lipschitzWith_of_hasCompactSupport hηc hη (by simp)
+  obtain ⟨B, hB⟩ := (hasCompactSupport_smoothGradient hηc).exists_bound_of_continuous
+    (continuous_smoothGradient hη)
+  let B₀ := max B 0
+  have hB₀ : 0 ≤ B₀ := le_max_right _ _
+  have hD (x) : len (Dη x) ≤ B₀ :=
+    (norm_ofLp_eq_len (smoothGradient η x)).symm.le.trans ((hB x).trans (le_max_left _ _))
+  have hDzero (x) (hx : x ∉ L) : Dη x = 0 := by
+    ext i
+    simp [Dη, smoothGradient, fderiv_of_notMem_tsupport ℝ hx]
+  obtain ⟨C₀, hC₀⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar
+    hset L hL hηQ
+  let C₁ := max C₀ 0
+  have hC₁ : 0 ≤ C₁ := le_max_right _ _
+  let Cgrad := Λ * B₀ * ∫ x in L, G x ^ (p - 1)
+  let Ccorr := ∫ x in L, |c| * |R x|
+  have hCgrad : 0 ≤ Cgrad := mul_nonneg (by positivity)
+    (integral_nonneg fun x => Real.rpow_nonneg (hG₀ x) _)
+  have hCcorr : 0 ≤ Ccorr := integral_nonneg fun _ => by positivity
+  have hRint : IntegrableOn R L := hR L hL hηQ
+  have hRdom : IntegrableOn (fun x => |c| * |R x|) L := hRint.abs.const_mul _
+  have hunif (N : ℝ) (hN : 1 ≤ N) :
+      IntegrableOn (fun x => η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) * ebar x)
+        (Q' : Set (Fin n → ℝ)) ∧
+      (∫ x in (Q' : Set (Fin n → ℝ)), η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) *
+        ebar x) ≤ Λ * C₁ + Cgrad + Ccorr := by
+    have hN0 : 0 < N := zero_lt_one.trans_le hN
+    let χ := evenCutoffN N hN0
+    let band := ratioBand Q' v₁ v₂ cStar N hN
+    let i₁ := fun x => η x * χ (S x) * e x
+    let i₂ := fun x => χ (S x) * dot (J x) (Dη x)
+    let i₃ := fun x => η x * dot (J x) (DS x)
+    let corr := fun x => η x * χ (S x) * (c * R x)
+    obtain ⟨hi₁, hi₂, hi₃, hi⟩ := hId N hN t₀ η hLip hηc hηQ
+    change Integrable i₁ μ at hi₁
+    change Integrable i₂ μ at hi₂
+    change IntegrableOn i₃ band at hi₃
+    change (∫ x, i₁ x ∂μ) + (∫ x, i₂ x ∂μ) = (1 / N) * ∫ x in band, i₃ x at hi
+    have hχ : ∀ᵐ x ∂μ, 0 ≤ χ (S x) ∧ χ (S x) ≤ 1 :=
+      hs.mono fun _ hx => cutoff_between hN0 (by linarith)
+    have hχm := (cutoff_continuous N hN0).measurable.comp_aemeasurable hS
+    have hi₂bound : |∫ x, i₂ x ∂μ| ≤ Cgrad := by
+      refine abs_setIntegral_le_of_supported_bound (k := L) (B := L)
+        (d := fun x => Λ * B₀ * G x ^ (p - 1)) hLm inter_subset_right hi₂ ?_ hCgrad ?_
+      · filter_upwards [hJ, hχ] with x hj hx
+        refine ⟨fun _ => ?_, fun h => ?_⟩
+        · calc
+            |i₂ x| = χ (S x) * |dot (J x) (Dη x)| := by
+              change |χ (S x) * dot (J x) (Dη x)| = _
+              rw [abs_mul, abs_of_nonneg hx.1]
+            _ ≤ |dot (J x) (Dη x)| := mul_le_of_le_one_left (abs_nonneg _) hx.2
+            _ ≤ len (J x) * len (Dη x) := abs_dot_le _ _
+            _ ≤ (Λ * G x ^ (p - 1)) * B₀ :=
+              mul_le_mul hj (hD x) (len_nonneg _) (mul_nonneg hΛ.le (Real.rpow_nonneg (hG₀ x) _))
+            _ = _ := by ring
+        · simp [i₂, hDzero x h, dot]
+      · have hd := (hGint.mono_measure hμL).const_mul (Λ * B₀)
+        rw [← ofReal_integral_eq_lintegral_ofReal hd
+          (ae_of_all _ fun x => mul_nonneg (by positivity) (Real.rpow_nonneg (hG₀ x) _)),
+          integral_const_mul]
+    have hbandQ : band ⊆ (Q' : Set (Fin n → ℝ)) := fun _ hx => hx.1
+    have hμband : volume.restrict band ≤ μ := Measure.restrict_mono hbandQ le_rfl
+    have hi₃bound : |∫ x in band, i₃ x| ≤ Λ * (C₁ * N) := by
+      refine abs_setIntegral_le_of_supported_bound (k := L) (B := L ∩ {x | S x < 2 * N})
+        (d := fun x => Λ * G x ^ p) hLm (fun _ hx => ⟨hx.2, hx.1.2.2⟩) hi₃ ?_ (by positivity) ?_
+      · filter_upwards [ae_mono hμband hJ] with x hj
+        refine ⟨fun _ => ?_, fun hx => by simp [i₃, image_eq_zero_of_notMem_tsupport hx]⟩
+        calc
+          |i₃ x| = η x * |dot (J x) (DS x)| := by
+            change |η x * dot (J x) (DS x)| = _
+            rw [abs_mul, abs_of_nonneg (hη01 x).1]
+          _ ≤ |dot (J x) (DS x)| := mul_le_of_le_one_left (abs_nonneg _) (hη01 x).2
+          _ ≤ len (J x) * len (DS x) := abs_dot_le _ _
+          _ ≤ (Λ * G x ^ (p - 1)) * G x :=
+            mul_le_mul hj (len_add_le _ _) (len_nonneg _) (mul_nonneg hΛ.le (Real.rpow_nonneg
+                (hG₀ x) _))
+          _ = _ := by
+            have hgpow : G x ^ (p - 1) * G x = G x ^ p := by
+              calc
+                _ = G x ^ (p - 1) * G x ^ (1 : ℝ) := by rw [Real.rpow_one]
+                _ = _ := by
+                  rw [← Real.rpow_add_of_nonneg (hG₀ x) (by linarith : 0 ≤ p - 1) zero_le_one]
+                  ring_nf
+            rw [mul_assoc, hgpow]
+      · have hBμ : volume.restrict (L ∩ {x | S x < 2 * N}) ≤ μ :=
+          (Measure.restrict_mono inter_subset_left le_rfl).trans hμL
+        have hg := ((hGp.aemeasurable.mono_measure hBμ).pow_const p).ennreal_ofReal
+        simp_rw [ENNReal.ofReal_mul hΛ.le]
+        rw [lintegral_const_mul'' _ hg]
+        exact mul_le_mul_right ((hC₀ N hN).trans (ENNReal.ofReal_le_ofReal
+          (mul_le_mul_of_nonneg_right (le_max_left _ _) hN0.le))) _
+    have hcorr_point : ∀ᵐ x ∂volume.restrict L, |corr x| ≤ |c| * |R x| := by
+      filter_upwards [ae_mono hμL hχ] with x hx
+      have hηχ : η x * χ (S x) ≤ 1 :=
+        (mul_le_of_le_one_left hx.1 (hη01 x).2).trans hx.2
+      change |η x * χ (S x) * (c * R x)| ≤ _
+      rw [abs_mul, abs_mul (a := c), abs_of_nonneg (mul_nonneg (hη01 x).1 hx.1)]
+      exact mul_le_of_le_one_left (mul_nonneg (abs_nonneg _) (abs_nonneg _)) hηχ
+    have hcorr_L : IntegrableOn corr L := by
+      refine hRdom.mono' ?_ (by simpa only [Real.norm_eq_abs] using hcorr_point)
+      exact ((hη.continuous.aemeasurable.mul (hχm.mono_measure hμL)).mul
+        (aemeasurable_const.mul hRint.aemeasurable)).aestronglyMeasurable
+    have hcorr_zero (x) (hx : x ∉ L) : corr x = 0 := by
+      simp [corr, image_eq_zero_of_notMem_tsupport hx]
+    have hcorr : Integrable corr μ :=
+      hcorr_L.of_forall_sdiff_eq_zero Q'.isOpen.measurableSet (fun x hx => hcorr_zero x hx.2)
+    have hcorr_bound : (∫ x, corr x ∂μ) ≤ Ccorr := by
+      change (∫ x in (Q' : Set (Fin n → ℝ)), corr x) ≤ _
+      rw [setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Q'.isOpen.measurableSet hηQ
+        (fun x hx => hcorr_zero x hx.2)]
+      exact integral_mono_ae hcorr_L hRdom (hcorr_point.mono fun x hx => (le_abs_self _).trans hx)
+    have hcut_eq : (fun x => η x * χ (S x) * ebar x) = fun x => i₁ x + corr x := by
+      funext x
+      simp only [ebar, i₁, corr, mul_add]
+    rw [show (fun x => η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) * ebar x) =
+      (fun x => i₁ x + corr x) from hcut_eq]
+    refine ⟨hi₁.add hcorr, ?_⟩
+    change (∫ x, i₁ x + corr x ∂μ) ≤ _
+    rw [integral_add hi₁ hcorr]
+    have hb₃ : (1 / N) * ∫ x in band, i₃ x ≤ Λ * C₁ := by
+      calc
+        _ ≤ (1 / N) * (Λ * (C₁ * N)) := mul_le_mul_of_nonneg_left
+          ((le_abs_self _).trans hi₃bound) (by positivity)
+        _ = _ := by field_simp
+    linarith [neg_le_abs (∫ x, i₂ x ∂μ)]
+  have hpass := cutoff_limit_integral hK hKQ hηK (fun x => (hη01 x).1)
+    (hs.mono fun _ hx => by linarith) hebar hunif
+  exact ⟨_, hunif, hpass⟩
+
 /-- `lem:integr#step2`: the corrected energy is nonnegative, the cutoff
 integrals are uniformly bounded, and the energy and weak gradient have the stated local
 integrability. -/
@@ -247,148 +447,9 @@ theorem lem_integr.step2 (p : ℝ) (hp : 2 < p) (ν : ℝ) (hν : 0 < ν) :
         ENNReal.ofReal_ne_top
     simpa only [ENNReal.toReal_ofReal (by linarith : 0 ≤ p - 1), Real.norm_of_nonneg (hG₀ _)]
         using ht
-  have hCut (K : Set (Fin n → ℝ)) (hK : IsCompact K) (hKQ : K ⊆ (Q' : Set (Fin n → ℝ)))
-      (η : (Fin n → ℝ) → ℝ) (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η)
-      (hηQ : tsupport η ⊆ (Q' : Set (Fin n → ℝ))) (hη01 : ∀ x, 0 ≤ η x ∧ η x ≤ 1)
-      (hηK : ∀ x ∈ K, η x = 1) :
-      ∃ C : ℝ, (∀ (N : ℝ) (hN : 1 ≤ N),
-        IntegrableOn (fun x => η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) * ebar x)
-          (Q' : Set (Fin n → ℝ)) ∧
-        (∫ x in (Q' : Set (Fin n → ℝ)), η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) *
-          ebar x) ≤ C) ∧ IntegrableOn ebar K ∧ (∫ x in K, ebar x) ≤ C := by
-    let L := tsupport η
-    let Dη := fun x => WithLp.ofLp (smoothGradient η x)
-    have hL : IsCompact L := hηc
-    have hLm := hL.measurableSet
-    have hμL : volume.restrict L ≤ μ := Measure.restrict_mono hηQ le_rfl
-    have hLip := ContDiff.lipschitzWith_of_hasCompactSupport hηc hη (by simp)
-    obtain ⟨B, hB⟩ := (hasCompactSupport_smoothGradient hηc).exists_bound_of_continuous
-      (continuous_smoothGradient hη)
-    let B₀ := max B 0
-    have hB₀ : 0 ≤ B₀ := le_max_right _ _
-    have hD (x) : len (Dη x) ≤ B₀ :=
-      (norm_ofLp_eq_len (smoothGradient η x)).symm.le.trans ((hB x).trans (le_max_left _ _))
-    have hDzero (x) (hx : x ∉ L) : Dη x = 0 := by
-      ext i
-      simp [Dη, smoothGradient, fderiv_of_notMem_tsupport ℝ hx]
-    obtain ⟨C₀, hC₀⟩ := lem_setup.band_energy Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar
-      hset L hL hηQ
-    let C₁ := max C₀ 0
-    have hC₁ : 0 ≤ C₁ := le_max_right _ _
-    let Cgrad := Λ * B₀ * ∫ x in L, G x ^ (p - 1)
-    let Ccorr := ∫ x in L, |c| * |R x|
-    have hCgrad : 0 ≤ Cgrad := mul_nonneg (by positivity)
-      (integral_nonneg fun x => Real.rpow_nonneg (hG₀ x) _)
-    have hCcorr : 0 ≤ Ccorr := integral_nonneg fun _ => by positivity
-    have hRint : IntegrableOn R L := hR L hL hηQ
-    have hRdom : IntegrableOn (fun x => |c| * |R x|) L := hRint.abs.const_mul _
-    have hunif (N : ℝ) (hN : 1 ≤ N) :
-        IntegrableOn (fun x => η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) * ebar x)
-          (Q' : Set (Fin n → ℝ)) ∧
-        (∫ x in (Q' : Set (Fin n → ℝ)), η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) *
-          ebar x) ≤ Λ * C₁ + Cgrad + Ccorr := by
-      have hN0 : 0 < N := zero_lt_one.trans_le hN
-      let χ := evenCutoffN N hN0
-      let band := ratioBand Q' v₁ v₂ cStar N hN
-      let i₁ := fun x => η x * χ (S x) * e x
-      let i₂ := fun x => χ (S x) * dot (J x) (Dη x)
-      let i₃ := fun x => η x * dot (J x) (DS x)
-      let corr := fun x => η x * χ (S x) * (c * R x)
-      obtain ⟨hi₁, hi₂, hi₃, hi⟩ := hId N hN t₀ η hLip hηc hηQ
-      change Integrable i₁ μ at hi₁
-      change Integrable i₂ μ at hi₂
-      change IntegrableOn i₃ band at hi₃
-      change (∫ x, i₁ x ∂μ) + (∫ x, i₂ x ∂μ) = (1 / N) * ∫ x in band, i₃ x at hi
-      have hχ : ∀ᵐ x ∂μ, 0 ≤ χ (S x) ∧ χ (S x) ≤ 1 :=
-        hs.mono fun _ hx => cutoff_between hN0 (by linarith)
-      have hχm := (cutoff_continuous N hN0).measurable.comp_aemeasurable hS
-      have hi₂bound : |∫ x, i₂ x ∂μ| ≤ Cgrad := by
-        refine abs_setIntegral_le_of_supported_bound (k := L) (B := L)
-          (d := fun x => Λ * B₀ * G x ^ (p - 1)) hLm inter_subset_right hi₂ ?_ hCgrad ?_
-        · filter_upwards [hJ, hχ] with x hj hx
-          refine ⟨fun _ => ?_, fun h => ?_⟩
-          · calc
-              |i₂ x| = χ (S x) * |dot (J x) (Dη x)| := by
-                change |χ (S x) * dot (J x) (Dη x)| = _
-                rw [abs_mul, abs_of_nonneg hx.1]
-              _ ≤ |dot (J x) (Dη x)| := mul_le_of_le_one_left (abs_nonneg _) hx.2
-              _ ≤ len (J x) * len (Dη x) := abs_dot_le _ _
-              _ ≤ (Λ * G x ^ (p - 1)) * B₀ :=
-                mul_le_mul hj (hD x) (len_nonneg _) (mul_nonneg hΛ.le (Real.rpow_nonneg (hG₀ x) _))
-              _ = _ := by ring
-          · simp [i₂, hDzero x h, dot]
-        · have hd := (hGint.mono_measure hμL).const_mul (Λ * B₀)
-          rw [← ofReal_integral_eq_lintegral_ofReal hd
-            (ae_of_all _ fun x => mul_nonneg (by positivity) (Real.rpow_nonneg (hG₀ x) _)),
-            integral_const_mul]
-      have hbandQ : band ⊆ (Q' : Set (Fin n → ℝ)) := fun _ hx => hx.1
-      have hμband : volume.restrict band ≤ μ := Measure.restrict_mono hbandQ le_rfl
-      have hi₃bound : |∫ x in band, i₃ x| ≤ Λ * (C₁ * N) := by
-        refine abs_setIntegral_le_of_supported_bound (k := L) (B := L ∩ {x | S x < 2 * N})
-          (d := fun x => Λ * G x ^ p) hLm (fun _ hx => ⟨hx.2, hx.1.2.2⟩) hi₃ ?_ (by positivity) ?_
-        · filter_upwards [ae_mono hμband hJ] with x hj
-          refine ⟨fun _ => ?_, fun hx => by simp [i₃, image_eq_zero_of_notMem_tsupport hx]⟩
-          calc
-            |i₃ x| = η x * |dot (J x) (DS x)| := by
-              change |η x * dot (J x) (DS x)| = _
-              rw [abs_mul, abs_of_nonneg (hη01 x).1]
-            _ ≤ |dot (J x) (DS x)| := mul_le_of_le_one_left (abs_nonneg _) (hη01 x).2
-            _ ≤ len (J x) * len (DS x) := abs_dot_le _ _
-            _ ≤ (Λ * G x ^ (p - 1)) * G x :=
-              mul_le_mul hj (len_add_le _ _) (len_nonneg _) (mul_nonneg hΛ.le (Real.rpow_nonneg
-                  (hG₀ x) _))
-            _ = _ := by
-              have hgpow : G x ^ (p - 1) * G x = G x ^ p := by
-                calc
-                  _ = G x ^ (p - 1) * G x ^ (1 : ℝ) := by rw [Real.rpow_one]
-                  _ = _ := by
-                    rw [← Real.rpow_add_of_nonneg (hG₀ x) (by linarith : 0 ≤ p - 1) zero_le_one]
-                    ring_nf
-              rw [mul_assoc, hgpow]
-        · have hBμ : volume.restrict (L ∩ {x | S x < 2 * N}) ≤ μ :=
-            (Measure.restrict_mono inter_subset_left le_rfl).trans hμL
-          have hg := ((hGp.aemeasurable.mono_measure hBμ).pow_const p).ennreal_ofReal
-          simp_rw [ENNReal.ofReal_mul hΛ.le]
-          rw [lintegral_const_mul'' _ hg]
-          exact mul_le_mul_right ((hC₀ N hN).trans (ENNReal.ofReal_le_ofReal
-            (mul_le_mul_of_nonneg_right (le_max_left _ _) hN0.le))) _
-      have hcorr_point : ∀ᵐ x ∂volume.restrict L, |corr x| ≤ |c| * |R x| := by
-        filter_upwards [ae_mono hμL hχ] with x hx
-        have hηχ : η x * χ (S x) ≤ 1 :=
-          (mul_le_of_le_one_left hx.1 (hη01 x).2).trans hx.2
-        change |η x * χ (S x) * (c * R x)| ≤ _
-        rw [abs_mul, abs_mul (a := c), abs_of_nonneg (mul_nonneg (hη01 x).1 hx.1)]
-        exact mul_le_of_le_one_left (mul_nonneg (abs_nonneg _) (abs_nonneg _)) hηχ
-      have hcorr_L : IntegrableOn corr L := by
-        refine hRdom.mono' ?_ (by simpa only [Real.norm_eq_abs] using hcorr_point)
-        exact ((hη.continuous.aemeasurable.mul (hχm.mono_measure hμL)).mul
-          (aemeasurable_const.mul hRint.aemeasurable)).aestronglyMeasurable
-      have hcorr_zero (x) (hx : x ∉ L) : corr x = 0 := by
-        simp [corr, image_eq_zero_of_notMem_tsupport hx]
-      have hcorr : Integrable corr μ :=
-        hcorr_L.of_forall_sdiff_eq_zero Q'.isOpen.measurableSet (fun x hx => hcorr_zero x hx.2)
-      have hcorr_bound : (∫ x, corr x ∂μ) ≤ Ccorr := by
-        change (∫ x in (Q' : Set (Fin n → ℝ)), corr x) ≤ _
-        rw [setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Q'.isOpen.measurableSet hηQ
-          (fun x hx => hcorr_zero x hx.2)]
-        exact integral_mono_ae hcorr_L hRdom (hcorr_point.mono fun x hx => (le_abs_self _).trans hx)
-      have hcut_eq : (fun x => η x * χ (S x) * ebar x) = fun x => i₁ x + corr x := by
-        funext x
-        simp only [ebar, i₁, corr, mul_add]
-      rw [show (fun x => η x * evenCutoffN N (zero_lt_one.trans_le hN) (S x) * ebar x) =
-        (fun x => i₁ x + corr x) from hcut_eq]
-      refine ⟨hi₁.add hcorr, ?_⟩
-      change (∫ x, i₁ x + corr x ∂μ) ≤ _
-      rw [integral_add hi₁ hcorr]
-      have hb₃ : (1 / N) * ∫ x in band, i₃ x ≤ Λ * C₁ := by
-        calc
-          _ ≤ (1 / N) * (Λ * (C₁ * N)) := mul_le_mul_of_nonneg_left
-            ((le_abs_self _).trans hi₃bound) (by positivity)
-          _ = _ := by field_simp
-      linarith [neg_le_abs (∫ x, i₂ x ∂μ)]
-    have hpass := cutoff_limit_integral hK hKQ hηK (fun x => (hη01 x).1)
-      (hs.mono fun _ hx => by linarith) (hebar.mono fun _ hx => hx.1.trans hx.2) hunif
-    exact ⟨_, hunif, hpass⟩
+  have hCut := ratio_cutoff_energy p hp hpn Q hΛ b E I hI mSeq vSeq v₁ v₂ H₁ H₂
+    Q' u₁ u₂ cStar c hset hId hR (hebar.mono fun _ hx => hx.1.trans hx.2)
+    hJ hS hGp hGint
   have hratio := lem_setup.ratio_derivative Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂ cStar
     hset (p - 1) (by linarith) (sStar_spec n p hp hpn).1
   have hweighted : ∀ᵐ x ∂μ, P x = S x ^ (p - 1) * len (Dt x) ^ p :=

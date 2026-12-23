@@ -250,6 +250,18 @@ private theorem dot_limit {n : ℕ} {μ : Measure (Fin n → ℝ)} {P R : ENNRea
     exact (tendsto_finsetSum Finset.univ fun i _ => hlim i).congr fun j =>
       (integral_finsetSum _ (fun i _ => hint i (hgs i j))).symm
 
+private theorem memLp_of_integrable_length_power {n : ℕ} {μ : Measure (Fin n → ℝ)}
+    {p : ℝ} (hp : 0 < p) {H : (Fin n → ℝ) → Fin n → ℝ}
+    (hmeas : AEStronglyMeasurable H μ) (hInt : Integrable (fun x => len (H x) ^ p) μ) :
+    MemLp H (ENNReal.ofReal p) μ := by
+  refine (integrable_norm_rpow_iff hmeas (ENNReal.ofReal_pos.2 hp).ne'
+    ENNReal.ofReal_ne_top).1 ?_
+  rw [ENNReal.toReal_ofReal hp.le]
+  exact hInt.mono' (hmeas.norm.aemeasurable.pow_const _).aestronglyMeasurable
+    (ae_of_all _ fun x => by
+      rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
+      exact Real.rpow_le_rpow (norm_nonneg _) (norm_le_len _) hp.le)
+
 /-- `lem:cv-local#sobolev-test`: the local renormalized identity for
 compact Lipschitz tests extends to bounded compact Sobolev tests. The gradient of the product
 is expressed by the compact-value chain and product formula. -/
@@ -373,16 +385,8 @@ theorem lem_cv_local.sobolev_test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n �
       MemLp Hk (ENNReal.ofReal p) (volume.restrict T) := by
     obtain ⟨_, _, hen⟩ := henergy T hT hTQ
     have hInt := (hen k hk Hk htr).1
-    let V := fun x => WithLp.toLp 2 (Hk x)
-    have hmeas := (PiLp.continuous_toLp 2 _).comp_aestronglyMeasurable
-      (memLp_of_isCompact htr.2.1 hT hTQ).aestronglyMeasurable
-    have hV : MemLp V (ENNReal.ofReal p) (volume.restrict T) := by
-      refine (integrable_norm_rpow_iff hmeas (ENNReal.ofReal_pos.2 (by linarith)).ne'
-        ENNReal.ofReal_ne_top).1 ?_
-      have hnorm (x : Fin n → ℝ) : ‖WithLp.toLp 2 (Hk x)‖ = len (Hk x) :=
-        norm_ofLp_eq_len (WithLp.toLp 2 (Hk x))
-      simpa only [IntegrableOn, ENNReal.toReal_ofReal (show 0 ≤ p by linarith), hnorm] using hInt
-    exact (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp' hV
+    have hmeas := (memLp_of_isCompact htr.2.1 hT hTQ).aestronglyMeasurable
+    exact memLp_of_integrable_length_power (by linarith : 0 < p) hmeas hInt
   -- The weak chain rule identifies the derivative, and the truncation estimate upgrades it
   -- to local Lᵖ on the support of the derivative of the multiplier.
   obtain ⟨M, hM⟩ := hf.continuous.bounded_above_of_compact_support hfc

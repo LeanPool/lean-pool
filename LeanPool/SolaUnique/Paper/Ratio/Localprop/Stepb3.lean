@@ -94,6 +94,128 @@ private theorem flux_power_bound {n : ℕ} {p q Λ : ℝ} (hp : 1 < p) (hq : q =
       · rw [max_eq_left hs]
         exact le_add_of_nonneg_right (Real.rpow_nonneg (len_nonneg _) _)
 
+private theorem band_term_holder {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {p q N Aη CK : ℝ} (hpq : p.HolderConjugate q) (hN : 0 < N) (hAη : 0 ≤ Aη)
+    {f g term : X → ℝ} (hfn : ∀ x, 0 ≤ f x) (hgn : ∀ x, 0 ≤ g x)
+    (hfm : AEStronglyMeasurable f μ) (hgm : AEStronglyMeasurable g μ)
+    (htm : AEStronglyMeasurable term μ)
+    (hfE : Integrable (fun x => f x ^ q) μ ∧ (∫ x, f x ^ q ∂μ) ≤ CK * N)
+    (hgE : Integrable (fun x => g x ^ p) μ)
+    (hbterm : ∀ᵐ x ∂μ, |term x| ≤ (Aη * (1 / N)) * (f x * g x)) :
+    Integrable term μ ∧
+      |∫ x, term x ∂μ| ≤ Aη * CK ^ (1 / q) * (((1 / N) * ∫ x, g x ^ p ∂μ) ^ (1 / p)) := by
+  have := hpq.symm.ennrealOfReal
+  have hN' : 0 ≤ 1 / N := one_div_nonneg.mpr hN.le
+  have hf : MemLp f (ENNReal.ofReal q) μ := by
+    apply (integrable_norm_rpow_iff hfm (ENNReal.ofReal_pos.2 hpq.symm.pos).ne'
+      ENNReal.ofReal_ne_top).1
+    simpa only [ENNReal.toReal_ofReal hpq.symm.nonneg, Real.norm_of_nonneg (hfn _)]
+      using hfE.1
+  have hg : MemLp g (ENNReal.ofReal p) μ := by
+    apply (integrable_norm_rpow_iff hgm (ENNReal.ofReal_pos.2 hpq.pos).ne'
+      ENNReal.ofReal_ne_top).1
+    simpa only [ENNReal.toReal_ofReal hpq.nonneg, Real.norm_of_nonneg (hgn _)] using hgE
+  have hprod : Integrable (fun x => (Aη * (1 / N)) * (f x * g x)) μ :=
+    (hf.integrable_mul hg).const_mul _
+  have ht : Integrable term μ := hprod.mono' htm (by simpa only [Real.norm_eq_abs] using hbterm)
+  refine ⟨ht, ?_⟩
+  have hh := integral_mul_le_Lp_mul_Lq_of_nonneg hpq.symm (ae_of_all _ hfn) (ae_of_all _ hgn)
+    (hf.smul_measure (c := ENNReal.ofReal (1 / N)) ENNReal.ofReal_ne_top)
+    (hg.smul_measure (c := ENNReal.ofReal (1 / N)) ENNReal.ofReal_ne_top)
+  simp only [integral_smul_measure, ENNReal.toReal_ofReal hN', smul_eq_mul] at hh
+  have hCKb : (1 / N) * (∫ x, f x ^ q ∂μ) ≤ CK := by
+    have hbound := mul_le_mul_of_nonneg_left hfE.2 hN'
+    rw [show (1 / N) * (CK * N) = CK by field_simp] at hbound
+    exact hbound
+  have hf0 : 0 ≤ ∫ x, f x ^ q ∂μ := integral_nonneg fun x => Real.rpow_nonneg (hfn x) _
+  have hg0 : 0 ≤ ∫ x, g x ^ p ∂μ := integral_nonneg fun x => Real.rpow_nonneg (hgn x) _
+  calc
+    _ ≤ ∫ x, |term x| ∂μ := abs_integral_le_integral_abs
+    _ ≤ ∫ x, (Aη * (1 / N)) * (f x * g x) ∂μ := integral_mono_ae ht.abs hprod hbterm
+    _ = Aη * ((1 / N) * ∫ x, f x * g x ∂μ) := by rw [integral_const_mul]; ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (hh.trans (mul_le_mul_of_nonneg_right
+        (Real.rpow_le_rpow (mul_nonneg hN' hf0) hCKb (one_div_nonneg.mpr hpq.symm.nonneg))
+        (Real.rpow_nonneg (mul_nonneg hN' hg0) _))) hAη |>.trans_eq (by ring)
+
+private theorem band_boundary_term_bound {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
+    {p : ℝ} (hp : 2 < p) (hpn : p < n)
+    {v : Fin 2 → (Fin n → ℝ) → ℝ} {H : Fin 2 → (Fin n → ℝ) → (Fin n → ℝ)}
+    (i : Fin 2) (hv1 : MemSobolevLoc Q 1 le_rfl (v i) (H i))
+    {K : Set (Fin n → ℝ)} (hKQ : K ⊆ Q)
+    {k : ℝ} (hk : 0 < k) {η : (Fin n → ℝ) → ℝ} {Cη : ℝ}
+    (hCη : ∀ x, |η x| ≤ |Cη|) (F : (Fin n → ℝ) → (Fin n → ℝ))
+    (N : Ici (1 : ℝ)) :
+    let w := fun x => v 0 x - v 1 x
+    let χ := fun (N : Ici (1 : ℝ)) => evenCutoffN N (zero_lt_one.trans_le N.2)
+    let fN := fun (N : Ici (1 : ℝ)) x =>
+      if |v 0 x| < 2 * N ∧ |v 1 x| < 2 * N then len (F x) else 0
+    let gN := fun (i : Fin 2) (N : Ici (1 : ℝ)) x =>
+      if (N : ℝ) < |v i x| ∧ |v i x| < 2 * N then len (H i x) else 0
+    let term := fun (N : Ici (1 : ℝ)) x =>
+      η x * trunc k hk (w x) * deriv (χ N) (v i x) * χ N (v (1 - i) x) * dot (F x) (H i x)
+    ∀ᵐ x ∂volume.restrict K, |term N x| ≤ (|Cη| * k * (1 / (N : ℝ))) * (fN N x * gN i N x) := by
+  intro w χ fN gN term
+  let μ := volume.restrict K
+  let Aη := |Cη| * k
+  have hAη : 0 ≤ Aη := mul_nonneg (abs_nonneg _) hk.le
+  have hμ : μ ≤ volume.restrict (Q : Set (Fin n → ℝ)) := Measure.restrict_mono hKQ le_rfl
+  have hfn (N : Ici (1 : ℝ)) (x) : 0 ≤ fN N x := by
+    dsimp [fN]
+    split_ifs <;> simp [len_nonneg]
+  have hgn (i : Fin 2) (N : Ici (1 : ℝ)) (x) : 0 ≤ gN i N x := by
+    dsimp [gN]
+    split_ifs <;> simp [len_nonneg]
+  have hχ0 (N : Ici (1 : ℝ)) (s : ℝ) (hs : 2 * N ≤ |s|) : χ N s = 0 :=
+    (evenCutoff_spec N N (zero_lt_one.trans_le N.2) (zero_lt_one.trans_le N.2)).2.2.1 s
+      (by linarith)
+  have hz := (lem_chain Q p hp hpn).1 (v i) (H i) hv1
+    {(N : ℝ), -(N : ℝ), 2 * (N : ℝ), -(2 * (N : ℝ))}
+    ((Set.finite_singleton _).insert _ |>.insert _ |>.insert _ |>.measure_zero volume)
+  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+  filter_upwards [ae_mono hμ hz] with x hx
+  by_cases he : |v i x| = (N : ℝ) ∨ |v i x| = 2 * N
+  · have hG : H i x = 0 := hx (by
+      rcases le_total 0 (v i x) with hh | hh
+      · rw [abs_of_nonneg hh] at he
+        rcases he with he | he <;> simp [he]
+      · rw [abs_of_nonpos hh] at he
+        rcases he with he | he
+        · simp [show v i x = -(N : ℝ) by linarith]
+        · simp [show v i x = -(2 * (N : ℝ)) by linarith])
+    simp only [term, hG, show dot (F x) 0 = 0 by simp [dot], mul_zero, abs_zero]
+    exact mul_nonneg (mul_nonneg hAη (one_div_nonneg.mpr hN.le)) (mul_nonneg (hfn N x) (hgn i
+        N x))
+  have hder := slope_bound N hN (v i x) (fun hh => he (Or.inl hh)) (fun hh => he (Or.inr hh))
+  by_cases hg : (N : ℝ) < |v i x| ∧ |v i x| < 2 * N
+  · rw [ite_eq_left hg] at hder
+    by_cases ho : |v (1 - i) x| < 2 * N
+    · have hb : |v 0 x| < 2 * N ∧ |v 1 x| < 2 * N := by
+        fin_cases i
+        · exact ⟨hg.2, ho⟩
+        · exact ⟨ho, hg.2⟩
+      simp only [term, fN, gN, ite_eq_left hb, ite_eq_left hg, abs_mul]
+      have hηx : |η x| ≤ |Cη| := hCη x
+      have hχx := abs_cutoff_bound N hN (v (1 - i) x)
+      have ht := abs_trunc_le_height k hk (w x)
+      have hle :
+          |η x| * |trunc k hk (w x)| * |deriv (χ N) (v i x)| * |χ N (v (1 - i) x)| *
+            |dot (F x) (H i x)| ≤
+          |Cη| * k * (1 / (N : ℝ)) * 1 * (len (F x) * len (H i x)) := by
+        refine mul_le_mul ?_ (abs_dot_le _ _) (abs_nonneg _) (by positivity)
+        refine mul_le_mul ?_ hχx (abs_nonneg _) (by positivity)
+        refine mul_le_mul ?_ hder (abs_nonneg _) (by positivity)
+        exact mul_le_mul hηx ht (abs_nonneg _) (abs_nonneg _)
+      simpa only [mul_one, Aη] using hle
+    · have hzero := hχ0 N _ (le_of_not_gt ho)
+      simp only [term, hzero, mul_zero, zero_mul, abs_zero]
+      exact mul_nonneg (mul_nonneg hAη (one_div_nonneg.mpr hN.le)) (mul_nonneg (hfn N x) (hgn
+          i N x))
+  · rw [ite_eq_right hg] at hder
+    have hh := abs_eq_zero.mp (le_antisymm hder (abs_nonneg _))
+    have hh' : deriv (χ N) (v i x) = 0 := hh
+    simp [term, hh', gN, hg]
+
 /-- `localprop#stepb3`: the joint truncated flux energy is `O(N)`;
 each differentiated cutoff produces an integrable term whose integral tends to zero by
 Hölder's inequality and the corresponding single-band estimate. -/
@@ -263,110 +385,25 @@ theorem localprop.stepb3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
   obtain ⟨Cη, hCη⟩ := hη.choose_spec.continuous.norm.bddAbove_range_of_hasCompactSupport hηc.norm
   let Aη := |Cη| * k
   have hAη : 0 ≤ Aη := mul_nonneg (abs_nonneg _) hk.le
-  have hχ0 (N : Ici (1 : ℝ)) (s : ℝ) (hs : 2 * N ≤ |s|) : χ N s = 0 :=
-    (evenCutoff_spec N N (zero_lt_one.trans_le N.2) (zero_lt_one.trans_le N.2)).2.2.1 s
-      (by linarith)
   have hbterm (N : Ici (1 : ℝ)) : ∀ᵐ x ∂μ,
-      |term N x| ≤ (Aη * (1 / (N : ℝ))) * (fN N x * gN i N x) := by
-    have hz := (lem_chain Q p hp hpn).1 (v i) (H i) (hv1 i)
-      {(N : ℝ), -(N : ℝ), 2 * (N : ℝ), -(2 * (N : ℝ))}
-      ((Set.finite_singleton _).insert _ |>.insert _ |>.insert _ |>.measure_zero volume)
-    have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
-    filter_upwards [ae_mono hμ hz] with x hx
-    by_cases he : |v i x| = (N : ℝ) ∨ |v i x| = 2 * N
-    · have hG : H i x = 0 := hx (by
-        rcases le_total 0 (v i x) with hh | hh
-        · rw [abs_of_nonneg hh] at he
-          rcases he with he | he <;> simp [he]
-        · rw [abs_of_nonpos hh] at he
-          rcases he with he | he
-          · simp [show v i x = -(N : ℝ) by linarith]
-          · simp [show v i x = -(2 * (N : ℝ)) by linarith])
-      simp only [term, hG, show dot (F x) 0 = 0 by simp [dot], mul_zero, abs_zero]
-      exact mul_nonneg (mul_nonneg hAη (one_div_nonneg.mpr hN.le)) (mul_nonneg (hfn N x) (hgn i
-          N x))
-    have hder := slope_bound N hN (v i x) (fun hh => he (Or.inl hh)) (fun hh => he (Or.inr hh))
-    by_cases hg : (N : ℝ) < |v i x| ∧ |v i x| < 2 * N
-    · rw [ite_eq_left hg] at hder
-      by_cases ho : |v (1 - i) x| < 2 * N
-      · have hb : |v 0 x| < 2 * N ∧ |v 1 x| < 2 * N := by
-          fin_cases i
-          · exact ⟨hg.2, ho⟩
-          · exact ⟨ho, hg.2⟩
-        simp only [term, fN, gN, ite_eq_left hb, ite_eq_left hg, abs_mul]
-        have hηx : |η x| ≤ |Cη| := (hCη (mem_range_self x)).trans (le_abs_self _)
-        have hχx := abs_cutoff_bound N hN (v (1 - i) x)
-        have ht := abs_trunc_le_height k hk (w x)
-        have hle :
-            |η x| * |trunc k hk (w x)| * |deriv (χ N) (v i x)| * |χ N (v (1 - i) x)| *
-              |dot (F x) (H i x)| ≤
-            |Cη| * k * (1 / (N : ℝ)) * 1 * (len (F x) * len (H i x)) := by
-          refine mul_le_mul ?_ (abs_dot_le _ _) (abs_nonneg _) (by positivity)
-          refine mul_le_mul ?_ hχx (abs_nonneg _) (by positivity)
-          refine mul_le_mul ?_ hder (abs_nonneg _) (by positivity)
-          exact mul_le_mul hηx ht (abs_nonneg _) (abs_nonneg _)
-        simpa only [mul_one, Aη] using hle
-      · have hzero := hχ0 N _ (le_of_not_gt ho)
-        simp only [term, hzero, mul_zero, zero_mul, abs_zero]
-        exact mul_nonneg (mul_nonneg hAη (one_div_nonneg.mpr hN.le)) (mul_nonneg (hfn N x) (hgn
-            i N x))
-    · rw [ite_eq_right hg] at hder
-      have hh := abs_eq_zero.mp (le_antisymm hder (abs_nonneg _))
-      have hh' : deriv (χ N) (v i x) = 0 := hh
-      simp [term, hh', gN, hg]
+      |term N x| ≤ (Aη * (1 / (N : ℝ))) * (fN N x * gN i N x) :=
+    band_boundary_term_bound hp hpn i (hv1 i) hηQ hk
+      (fun x => (hCη (mem_range_self x)).trans (le_abs_self _)) F N
   have hterm (N : Ici (1 : ℝ)) : Integrable (term N) μ ∧
       |∫ x, term N x ∂μ| ≤ Aη * CK ^ (1 / q) *
         (((1 / (N : ℝ)) * ∫ x in B i N, len (H i x) ^ p) ^ (1 / p)) := by
-    have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
-    have hN' : 0 ≤ 1 / (N : ℝ) := one_div_nonneg.mpr hN.le
-    have hf : MemLp (fN N) (ENNReal.ofReal q) μ := by
-      apply (integrable_norm_rpow_iff (hfm N) (ENNReal.ofReal_pos.2 hpq.symm.pos).ne'
-        ENNReal.ofReal_ne_top).1
-      simpa only [ENNReal.toReal_ofReal hpq.symm.nonneg, Real.norm_of_nonneg (hfn N _)]
-        using (hfE N).1
-    have hg : MemLp (gN i N) (ENNReal.ofReal p) μ := by
-      apply (integrable_norm_rpow_iff (hgm i N) (ENNReal.ofReal_pos.2 hpq.pos).ne'
-        ENNReal.ofReal_ne_top).1
-      simpa only [ENNReal.toReal_ofReal hpq.nonneg, Real.norm_of_nonneg (hgn i N _)]
-        using (hgE N).1
-    have hprod : Integrable (fun x => (Aη * (1 / (N : ℝ))) * (fN N x * gN i N x)) μ :=
-      (hf.integrable_mul hg).const_mul _
-    have ht : Integrable (term N) μ := hprod.mono' (by
+    have htm : AEStronglyMeasurable (term N) μ := by
       have hηm := hη.choose_spec.continuous.aestronglyMeasurable (μ := μ)
       have hwm := (hvm 0).sub (hvm 1)
       have htm := (continuous_trunc k hk).comp_aestronglyMeasurable hwm
       have hχm := (show Continuous (χ N) by unfold χ evenCutoffN evenCutoff ramp; fun_prop)
-      have hdm := ((measurable_deriv (f := χ N)).comp_aemeasurable (hvm
-          i).aemeasurable).aestronglyMeasurable
+      have hdm := ((measurable_deriv (f := χ N)).comp_aemeasurable (hvm i).aemeasurable
+        ).aestronglyMeasurable
       have hdot := continuous_dot.comp_aestronglyMeasurable (hFm.prodMk (hHm i))
-      exact (((hηm.mul htm).mul hdm).mul (hχm.comp_aestronglyMeasurable (hvm (1 - i)))).mul hdot)
-      (by simpa only [Real.norm_eq_abs] using hbterm N)
-    refine ⟨ht, ?_⟩
-    have hh := integral_mul_le_Lp_mul_Lq_of_nonneg hpq.symm
-      (ae_of_all _ (hfn N)) (ae_of_all _ (hgn i N))
-      (hf.smul_measure (c := ENNReal.ofReal (1 / (N : ℝ))) ENNReal.ofReal_ne_top)
-      (hg.smul_measure (c := ENNReal.ofReal (1 / (N : ℝ))) ENNReal.ofReal_ne_top)
-    simp only [integral_smul_measure, ENNReal.toReal_ofReal hN', smul_eq_mul] at hh
-    rw [(hgE N).2] at hh
-    have hCKb : (1 / (N : ℝ)) * (∫ x, fN N x ^ q ∂μ) ≤ CK := by
-      have hbound := mul_le_mul_of_nonneg_left (hfE N).2 hN'
-      rw [show (1 / (N : ℝ)) * (CK * N) = CK by field_simp] at hbound
-      exact hbound
-    have hf0 : 0 ≤ ∫ x, fN N x ^ q ∂μ :=
-      integral_nonneg fun x => Real.rpow_nonneg (hfn N x) _
-    have hg0 : 0 ≤ ∫ x in B i N, len (H i x) ^ p :=
-      integral_nonneg fun x => Real.rpow_nonneg (len_nonneg _) _
-    calc
-      _ ≤ ∫ x, |term N x| ∂μ := abs_integral_le_integral_abs
-      _ ≤ ∫ x, (Aη * (1 / (N : ℝ))) * (fN N x * gN i N x) ∂μ :=
-        integral_mono_ae ht.abs hprod (hbterm N)
-      _ = Aη * ((1 / (N : ℝ)) * ∫ x, fN N x * gN i N x ∂μ) := by rw [integral_const_mul]; ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left
-        (hh.trans (mul_le_mul_of_nonneg_right
-          (Real.rpow_le_rpow (mul_nonneg hN' hf0)
-            hCKb (one_div_nonneg.mpr hpq.symm.nonneg))
-          (Real.rpow_nonneg (mul_nonneg hN' hg0) _))) hAη
-          |>.trans_eq (by ring)
+      exact (((hηm.mul htm).mul hdm).mul (hχm.comp_aestronglyMeasurable (hvm (1 - i)))).mul hdot
+    have h := band_term_holder hpq (zero_lt_one.trans_le N.2) hAη (hfn N) (hgn i N)
+      (hfm N) (hgm i N) htm (hfE N) (hgE N).1 (hbterm N)
+    rwa [(hgE N).2] at h
   have hvan (N : Ici (1 : ℝ)) (x) (hx : x ∉ K) : term N x = 0 := by
     simp [term, image_eq_zero_of_notMem_tsupport hx]
   have hcongr (N : Ici (1 : ℝ)) : ∫ x in (Q : Set (Fin n → ℝ)), term N x = ∫ x, term N x ∂μ :=

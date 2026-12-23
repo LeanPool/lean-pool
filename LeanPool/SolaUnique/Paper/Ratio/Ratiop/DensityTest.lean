@@ -160,9 +160,10 @@ private theorem one_flux {q C M r : ℝ} (hp : 2 < p) (hpn : p < n) (hq : 1 < q)
     (volume_euclidBall_ne_top _ _)
   have hfm := mem_of_power hf hp0 hi
   have hgm := mem_of_power hg hq0 hj
-  have hf' : MemLp f (ENNReal.ofReal q.conjExponent) (volume.restrict D) :=
-    MemLp.of_bound hfm.aestronglyMeasurable 1 (by simpa only [Real.norm_eq_abs, abs_of_nonneg
-        (hf _)] using hf1)
+  have hf' : MemLp f (ENNReal.ofReal q.conjExponent) (volume.restrict D) := by
+    refine MemLp.of_bound hfm.aestronglyMeasurable 1 ?_
+    filter_upwards [hf1] with y hy
+    simpa only [Real.norm_eq_abs, abs_of_nonneg (hf y)] using hy
   have : (ENNReal.ofReal q.conjExponent).HolderConjugate (ENNReal.ofReal q) :=
     hcon.ennrealOfReal
   refine ⟨(hf'.integrable_mul hgm).const_mul _, ?_⟩

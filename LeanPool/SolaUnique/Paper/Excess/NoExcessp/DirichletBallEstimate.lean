@@ -270,7 +270,9 @@ private theorem TData.sources (d : TData P Ω p hp hpn ν Λ hν hνΛ) {ℓ : �
   · intro E hE hpol
     rw [add_apply, hς.2.1 E hE hpol, add_zero]
     exact nonpos_iff_eq_zero.mp ((hc E).trans_eq (ht E hE hpol))
-  · exact add_le_add (Measure.restrict_mono (fun x hx => hx.1) le_rfl) le_rfl
+  · exact add_le_add (Measure.restrict_mono
+      (show A ⊆ {x : ↥(P.carrier Ω) | (ℓ : ℝ) < d.ut (x : Fin n → ℝ)} from fun _ hx => hx.1)
+        le_rfl) le_rfl
   · intro φ hφ hφc
     obtain ⟨hi, hI⟩ := hς.2.2.2 k hk _ hy φ hφ hφc
     refine ⟨hi, hI.trans ?_⟩

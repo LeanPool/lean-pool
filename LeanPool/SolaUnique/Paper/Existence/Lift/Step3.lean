@@ -74,9 +74,9 @@ private theorem cancel_limits
     rw [← Measure.MutuallySingular.self_iff]
     exact hsing.mono hple (heq.le.trans hmle)
   have hp0 : P.mass = 0 := by
-    rw [← ENNReal.coe_eq_zero, FiniteMeasure.ennreal_mass, hz, Measure.coe_zero, Pi.zero_apply]
+    rw [← ENNReal.coe_eq_zero, FiniteMeasure.ennreal_mass, hz, FunLike.coe_zero, Pi.zero_apply]
   have hm0 : M.mass = 0 := by
-    rw [← ENNReal.coe_eq_zero, FiniteMeasure.ennreal_mass, ← heq, hz, Measure.coe_zero,
+    rw [← ENNReal.coe_eq_zero, FiniteMeasure.ennreal_mass, ← heq, hz, FunLike.coe_zero,
       Pi.zero_apply]
   rw [hp0] at hPm
   rw [hm0] at hMm
