@@ -15,8 +15,9 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Trivial
 
 Let `C` be a coalgebra over a field `k`. A tensor product on the finite-dimensional comodules with
 underlying space the tensor product of vector spaces is a natural coaction of `C` on the spaces
-`M ⊗ N`. These tensor products are the coalgebra maps `μ : C ⊗ C → C` (`tensorLawEquiv`), with no
-associativity, unit or commutativity asked for. Each constraint is then a law of `μ`:
+`M ⊗ N`. These tensor products are the coalgebra maps `μ : C ⊗ C → C` (`tensorLawEquiv`,
+`existsUnique_tensorLaw`), with no associativity, unit or commutativity asked for. Each constraint
+is then a law of `μ`:
 
 * the associators of vector spaces are morphisms of comodules if and only if `μ` is associative
   (`assoc_colinear_iff`);

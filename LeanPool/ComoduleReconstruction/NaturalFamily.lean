@@ -18,8 +18,9 @@ public import TauCeti.Algebra.Coalgebra.Subcomodule.DirectedUnion
 Let `C` be a coalgebra over a field `k` and `V` a vector space. A linear map `s : C → V` gives on
 every finite-dimensional comodule `M` the map `m ↦ ∑ m₀ ⊗ s(m₁)`, natural in `M`. We prove that
 every natural family of linear maps `M → M ⊗ V` is of this form for a unique `s`
-(`naturalFamilyEquiv`). For `V = k` this says that the natural endomorphisms of the forgetful
-functor to vector spaces are the convolution algebra dual to `C` (`endForgetMulEquiv`).
+(`naturalFamilyEquiv`, `existsUnique_coactAlong`). For `V = k` this says that the natural
+endomorphisms of the forgetful functor to vector spaces are the convolution algebra dual to `C`
+(`endForgetMulEquiv`).
 
 The linear map is glued from its restrictions to the finite-dimensional subcomodules of `C`, which
 cover `C` by the fundamental theorem on comodules (in Tau Ceti).

@@ -14,7 +14,8 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 Let `H` be a bialgebra over a field `k`. Its finite-dimensional comodules form a monoidal category,
 constructed in Tau Ceti. We prove that the braidings of this monoidal category are the
-coquasitriangular structures of `H` (`braidedCategoryEquiv`): the convolution-invertible forms
+coquasitriangular structures of `H` (`braidedCategoryEquiv`, `existsUnique_form_of_braidedCategory`,
+`existsUnique_braidedCategory_of_form`): the convolution-invertible forms
 `r : H ⊗ H → k` with
 
 * `∑ r(a₁ ⊗ b₁) a₂ b₂ = ∑ b₁ a₁ r(a₂ ⊗ b₂)`,
