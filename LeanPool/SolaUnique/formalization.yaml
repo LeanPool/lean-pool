@@ -5,10 +5,10 @@ project:
   description: Formalizes the existence, uniqueness and stability of absolute renormalized solutions
     of nonlinear elliptic equations with p-growth and arbitrary finite signed measure data on bounded
     connected Lipschitz domains, for 2 < p < n and strongly monotone operators asymptotically homogeneous
-    at infinity. The Dirichlet problem has a unique solution with prescribed Sobolev trace; the Neumann
-    problem is solvable for balanced data and unique up to constants. Solutions obtained as limits
-    of approximations are unique. Includes the supporting Sobolev, capacity, trace, nonlinear potential
-    and measure theory.
+    at infinity. The Dirichlet problem has an almost-everywhere unique solution with prescribed
+    Sobolev trace; the Neumann problem is solvable for balanced data and all solutions agree
+    almost everywhere up to a constant. Solutions obtained as limits of approximations are unique.
+    Includes the supporting Sobolev, capacity, trace, nonlinear potential and measure theory.
   authors:
   - Cristiana De Filippis
   - Tuomo Kuusi
