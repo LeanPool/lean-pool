@@ -193,7 +193,11 @@ theorem DT9_core (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       refine tendsto_const_nhds.congr' ?_
       filter_upwards [hslim.eventually (Iio_mem_nhds (by have := hδ x hx; linarith :
         (0 : ℝ) < 2 * infDist x B))] with k hk
-      rw [indicator_of_notMem fun h => absurd h.2 (not_le.2 hk)]
+      have hxL : x ∉ L k := by
+        rw [hLdef, Set.mem_inter_iff]
+        rintro ⟨_, hxL⟩
+        exact (not_le_of_gt hk) hxL
+      rw [indicator_of_notMem hxL]
     have h3 := h1.add h2
     rw [add_zero] at h3
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h3

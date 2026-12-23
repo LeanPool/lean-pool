@@ -57,7 +57,7 @@ theorem cap_dec.local {n : ℕ} (p : ℝ) (hp : 2 < p) (_hpn : p < (n : ℝ))
     N, hN, hNpolar, ?_⟩
   · intro E hE hEpolar
     rw [Measure.restrict_apply hE]
-    exact ae_le_set.mp (hcover E ⟨hE, hEpolar⟩)
+    exact ae_subset.mp (hcover E ⟨hE, hEpolar⟩)
   · rw [Measure.restrict_apply hN.compl, compl_inter_self, measure_empty]
 
 end PLaplace.Paper

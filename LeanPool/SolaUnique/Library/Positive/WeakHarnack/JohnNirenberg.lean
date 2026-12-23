@@ -554,7 +554,7 @@ theorem Z2_exp_bound {n : ℕ} {C : Set (Fin n → ℝ)} (hC : MeasurableSet C)
       have := Nat.floor_le (div_nonneg (hg0 x) hA.le)
       rwa [le_div_iff₀ hA] at this
     have hK2 : g x / A < ⌊g x / A⌋₊ + 1 := Nat.lt_floor_add_one _
-    refine le_trans ?_ (le_tsum ⌊g x / A⌋₊)
+    refine le_trans ?_ (le_tsum _ ⌊g x / A⌋₊)
     rw [indicator_of_mem (show x ∈ {y | (⌊g x / A⌋₊ : ℝ) * A ≤ g y} from hK1), Pi.one_apply,
       mul_one]
     apply ENNReal.ofReal_le_ofReal

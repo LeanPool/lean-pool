@@ -46,8 +46,7 @@ theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ
   obtain ⟨hwL, hHL, hwH⟩ := PLaplace.posPart_locJet hpv hvjet k
   have hK : IsCompact (tsupport η) := hηc.isCompact
   have hKm : MeasurableSet (tsupport η) := hK.measurableSet
-  have hp1' : (1 : ENNReal) ≤ ENNReal.ofReal p := by
-    simpa using ENNReal.ofReal_le_ofReal hp1.le
+  have hp1' : (1 : ENNReal) ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp1.le
   set w : (Fin n → ℝ) → ℝ := fun x => max (v x - k) 0 with hw
   set H : (Fin n → ℝ) → (Fin n → ℝ) := fun x => if k < v x then G x else 0 with hH
   set Dη : (Fin n → ℝ) → (Fin n → ℝ) := fun x i => fderiv ℝ η x (Pi.single i 1) with hDη
@@ -147,32 +146,10 @@ theorem upperLevel_energy_le (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ
     rw [← e]
     exact ((memLp_indicator_iff_restrict hKm.nullMeasurableSet).2 hψKm).locallyIntegrable hp1'
   -- the flux is in `L^{p'}` on compact subsets of `Q`
-  have hq : ENNReal.ofReal p / ENNReal.ofReal (p - 1) = ENNReal.ofReal (p / (p - 1)) :=
-    (ENNReal.ofReal_div_of_pos (by linarith)).symm
   have hBq : ∀ L : Set (Fin n → ℝ), IsCompact L → L ⊆ (Q : Set (Fin n → ℝ)) →
-      MemLp (fun x => b x (G x)) (ENNReal.ofReal (p / (p - 1))) (volume.restrict L) := by
-    intro L hL hLQ
-    have hμ : volume.restrict L ≤ volume.restrict (Q : Set (Fin n → ℝ)) :=
-      Measure.restrict_mono hLQ le_rfl
-    have hGL : MemLp G (ENNReal.ofReal p) (volume.restrict L) :=
-      PLaplace.memLp_of_isCompact hvjet.2.1 hL hLQ
-    have hBm : AEStronglyMeasurable (fun x => b x (G x)) (volume.restrict L) :=
-      PLaplace.aestronglyMeasurable_flux_of_aeContinuous (fun z => (hbm z).mono_measure hμ)
-          (ae_mono hμ hbc)
-        hGL.aestronglyMeasurable
-    have hg := hGL.norm_rpow_div (ENNReal.ofReal (p - 1))
-    rw [hq, ENNReal.toReal_ofReal (by linarith)] at hg
-    refine (hg.const_mul (κ * ν * Real.sqrt n ^ (p - 1))).mono' hBm ?_
-    filter_upwards [ae_mono hμ hbs] with x hx
-    calc ‖b x (G x)‖ ≤ len (b x (G x)) := PLaplace.norm_le_len _
-      _ ≤ κ * ν * len (G x) ^ (p - 1) := (hx (G x)).2
-      _ ≤ κ * ν * (Real.sqrt n * ‖G x‖) ^ (p - 1) :=
-          mul_le_mul_of_nonneg_left
-            (Real.rpow_le_rpow (PLaplace.len_nonneg _) (PLaplace.len_le_sqrt_mul_norm _) (by
-                linarith)) (by positivity)
-      _ = κ * ν * Real.sqrt n ^ (p - 1) * ‖G x‖ ^ (p - 1) := by
-          rw [Real.mul_rpow (Real.sqrt_nonneg _) (norm_nonneg _)]
-          ring
+      MemLp (fun x => b x (G x)) (ENNReal.ofReal (p / (p - 1))) (volume.restrict L) :=
+    fun L hL hLQ => memLp_flux_on_compact ⟨hp1, ⟨hbm, hbc⟩, hbs⟩
+      (mul_nonneg hκ0.le hν.le) hvjet.2.1 hL hLQ
   -- the weak sign against the test
   obtain ⟨hIdot, hdot⟩ := PLaplace.integral_dot_nonpos_of_jet (Q := Q) (B := fun x => b x (G x))
     (ψ := fun x => θ x * w x) (Ψ := Ψ) hp1 htest hBq hK hηQ
@@ -566,6 +543,182 @@ theorem rpow_le_weighted_rpow_add {p s a U L : ℝ} (hs0 : 0 < s) (hsp : s < p) 
     _ ≤ U ^ (-a - 1) * L ^ p + U ^ ((1 + a) * s / (p - s)) := by
         nlinarith [mul_le_mul_of_nonneg_right h1 hA, mul_le_mul_of_nonneg_right h2 hB]
 
+/-- Integrate the pointwise negative-power inequalities once the two terms of the weak test are
+integrable and the flux comparison holds. -/
+private theorem negativePower_energy_from_flux_bounds {n : ℕ} {p κ a s : ℝ} {N : ℕ}
+    (hp1 : 1 < p) (hpN : p ≤ N) (hκ0 : 0 < κ) (ha0 : 0 < a) (hap : a < p - 1)
+    (hs0 : 0 < s) (hNs : N * κ * s = a / 2)
+    {Q W : TopologicalSpace.Opens (Fin n → ℝ)}
+    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} {ν : ℝ} (hν : 0 < ν)
+    {v : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
+    {hp : 1 ≤ p} (hvG : MemSobolevLoc Q p hp v G) {δ : ℝ} (hδ : 0 < δ)
+    {η : (Fin n → ℝ) → ℝ} (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η)
+    (hη0 : ∀ x, 0 ≤ η x) (hη1 : ∀ x, η x ≤ 1)
+    (hVc : IsCompact (closure (W : Set (Fin n → ℝ))))
+    (hVQ : closure (W : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)))
+    (hdQ : (W : Set (Fin n → ℝ)) ⊆ Q) (hKT : tsupport η ⊆ W)
+    (hv0T : ∀ᵐ x ∂(volume.restrict (W : Set (Fin n → ℝ))), 0 ≤ v x)
+    (hstT : ∀ᵐ x ∂(volume.restrict (W : Set (Fin n → ℝ))), ∀ ξ : Fin n → ℝ,
+      ν * len ξ ^ p ≤ dot (b x ξ) ξ ∧ len (b x ξ) ≤ κ * ν * len ξ ^ (p - 1))
+    (hlenV : MemLp (fun x => len (G x)) (ENNReal.ofReal p) (volume.restrict (W : Set (Fin n → ℝ))))
+    {F : ℝ → ℝ} (hFv : ∀ t, 0 ≤ t → F t = (t + δ) ^ (-a))
+    (hFd : ∀ t, 0 ≤ t → deriv F t = -a * (t + δ) ^ (-a - 1))
+    {J1 J2 : (Fin n → ℝ) → ℝ}
+    (hJ1x : ∀ x, J1 x = η x ^ N * (-deriv F (v x)) * dot (b x (G x)) (G x))
+    (hJ2x : ∀ x, J2 x = η x ^ (N - 1) * F (v x) *
+      dot (b x (G x)) (fun i => fderiv ℝ η x (Pi.single i 1)))
+    (hJ1int : Integrable J1 (volume.restrict (W : Set (Fin n → ℝ))))
+    (hJ2int : Integrable J2 (volume.restrict (W : Set (Fin n → ℝ))))
+    (hJineq : (∫ x in (W : Set (Fin n → ℝ)), J1 x) ≤ N * ∫ x in (W : Set (Fin n → ℝ)), J2 x) :
+    Integrable (fun x => η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p))
+        (volume.restrict (Q : Set (Fin n → ℝ))) ∧
+      (∫ x in (Q : Set (Fin n → ℝ)), η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) ≤
+        2 * N * κ * s ^ (1 - p) / a *
+          ∫ x in (Q : Set (Fin n → ℝ)),
+            (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
+  have hp0 : p ≠ 0 := (by linarith : (0 : ℝ) < p).ne'
+  have hd0 : 0 < p - 1 - a := by linarith
+  have hN0 : N ≠ 0 := by
+    rintro rfl
+    simp only [Nat.cast_zero] at hpN
+    linarith
+  have hN1 : 1 ≤ N := Nat.one_le_iff_ne_zero.2 hN0
+  have hlow : ∀ᵐ x ∂(volume.restrict ((W : Set (Fin n → ℝ)))),
+      0 ≤ η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p) ∧
+        a * ν * (η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) ≤ J1 x := by
+    filter_upwards [hv0T, hstT] with x hvx hx
+    have hU : 0 < v x + δ := by linarith
+    have hl0 := PLaplace.len_nonneg (G x)
+    refine ⟨mul_nonneg (pow_nonneg (hη0 x) N)
+      (mul_nonneg (Real.rpow_nonneg hU.le _) (Real.rpow_nonneg hl0 p)), ?_⟩
+    rw [hJ1x x, hFd _ hvx]
+    have hA : 0 ≤ a * η x ^ N * (v x + δ) ^ (-a - 1) :=
+      mul_nonneg (mul_nonneg ha0.le (pow_nonneg (hη0 x) N)) (Real.rpow_nonneg hU.le _)
+    calc a * ν * (η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p))
+        = (a * η x ^ N * (v x + δ) ^ (-a - 1)) * (ν * len (G x) ^ p) := by ring
+      _ ≤ (a * η x ^ N * (v x + δ) ^ (-a - 1)) * dot (b x (G x)) (G x) :=
+          mul_le_mul_of_nonneg_left (hx (G x)).1 hA
+      _ = η x ^ N * -(-a * (v x + δ) ^ (-a - 1)) * dot (b x (G x)) (G x) := by ring
+  have hup : ∀ᵐ x ∂(volume.restrict ((W : Set (Fin n → ℝ)))),
+      J2 x ≤ κ * ν * s * (η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
+        κ * ν * s ^ (1 - p) * ((v x + δ) ^ (p - 1 - a) *
+          len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) := by
+    filter_upwards [hv0T, hstT] with x hvx hx
+    have hU : 0 < v x + δ := by linarith
+    have hl0 := PLaplace.len_nonneg (G x)
+    have hD0 := PLaplace.len_nonneg (fun i => fderiv ℝ η x (Pi.single i 1))
+    have hm0 : 0 ≤ η x ^ (N - 1) * (v x + δ) ^ (-a) :=
+      mul_nonneg (pow_nonneg (hη0 x) _) (Real.rpow_nonneg hU.le _)
+    have hκν : 0 ≤ κ * ν := mul_nonneg hκ0.le hν.le
+    have hpt := negativePower_pointwise_energy_le (a := a) (N := (N : ℝ)) hp1 hpN (hη0 x) (hη1
+        x) hU hl0 hD0 hs0
+    have e1 : η x ^ ((N : ℝ) - 1) = η x ^ (N - 1) := by
+      rw [← Real.rpow_natCast, Nat.cast_sub hN1, Nat.cast_one]
+    rw [e1, Real.rpow_natCast] at hpt
+    rw [hJ2x x, hFv _ hvx]
+    calc η x ^ (N - 1) * (v x + δ) ^ (-a) *
+          dot (b x (G x)) (fun i => fderiv ℝ η x (Pi.single i 1))
+        ≤ η x ^ (N - 1) * (v x + δ) ^ (-a) *
+          (len (b x (G x)) * len (fun i => fderiv ℝ η x (Pi.single i 1))) :=
+          mul_le_mul_of_nonneg_left (PLaplace.dot_le _ _) hm0
+      _ ≤ η x ^ (N - 1) * (v x + δ) ^ (-a) *
+          (κ * ν * len (G x) ^ (p - 1) * len (fun i => fderiv ℝ η x (Pi.single i 1))) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (hx (G x)).2 hD0) hm0
+      _ = κ * ν * (η x ^ (N - 1) * (v x + δ) ^ (-a) *
+          (len (G x) ^ (p - 1) * len (fun i => fderiv ℝ η x (Pi.single i 1)))) := by ring
+      _ ≤ κ * ν * (s * (η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
+          s ^ (1 - p) * ((v x + δ) ^ (p - 1 - a) *
+            len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p)) :=
+          mul_le_mul_of_nonneg_left hpt hκν
+      _ = _ := by ring
+  have hvm : AEMeasurable v (volume.restrict ((W : Set (Fin n → ℝ)))) :=
+    (hvG.1 W hVc hVQ).aestronglyMeasurable.aemeasurable
+  have he_meas : AEStronglyMeasurable
+      (fun x => η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p))
+      (volume.restrict ((W : Set (Fin n → ℝ)))) :=
+    ((hη.continuous.pow N).measurable.aemeasurable.mul
+      (((hvm.add_const δ).pow_const (-a - 1)).mul
+        (hlenV.aestronglyMeasurable.aemeasurable.pow_const p))).aestronglyMeasurable
+  have he_int : Integrable (fun x => η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p))
+      (volume.restrict ((W : Set (Fin n → ℝ)))) := by
+    refine (hJ1int.div_const (a * ν)).mono' he_meas ?_
+    filter_upwards [hlow] with x hx
+    rw [Real.norm_of_nonneg hx.1, le_div_iff₀ (mul_pos ha0 hν)]
+    linarith [hx.2]
+  have hTfin : volume ((W : Set (Fin n → ℝ))) ≠ ⊤ :=
+    ((measure_mono (μ := volume) (subset_closure (s := (W : Set (Fin n → ℝ))))).trans_lt
+      hVc.measure_lt_top).ne
+  have hUd : IntegrableOn (fun x => (v x + δ) ^ (p - 1 - a)) ((W : Set (Fin n → ℝ))) :=
+    PLaplace.integrableOn_rpow hTfin (by linarith) hd0.le (by linarith) hδ (hvG.1 W hVc hVQ) hv0T
+  have hB_cont : Continuous fun x => len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p :=
+    (PLaplace.continuous_len.comp (continuous_pi fun i =>
+      (hη.continuous_fderiv (by simp)).clm_apply continuous_const)).rpow_const
+      fun _ => Or.inr (by linarith)
+  have hB_supp : HasCompactSupport fun x => len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
+    refine (hηc.fderiv ℝ).mono fun x hx h0 => hx ?_
+    simp [h0, len, dot, Real.zero_rpow hp0]
+  obtain ⟨CB, hCB⟩ := hB_cont.bounded_above_of_compact_support hB_supp
+  have hB_int : Integrable (fun x => (v x + δ) ^ (p - 1 - a) *
+      len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p)
+      (volume.restrict ((W : Set (Fin n → ℝ)))) :=
+    Integrable.mul_bdd (c := CB) hUd hB_cont.aestronglyMeasurable (ae_of_all _ fun x => hCB x)
+  have h1 : a * ν * ∫ x in (W : Set (Fin n → ℝ)),
+      η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p) ≤
+      ∫ x in (W : Set (Fin n → ℝ)), J1 x := by
+    rw [← integral_const_mul]
+    exact integral_mono_ae (he_int.const_mul _) hJ1int (hlow.mono fun x hx => hx.2)
+  have h3 : (∫ x in (W : Set (Fin n → ℝ)), J2 x) ≤
+      κ * ν * s * (∫ x in (W : Set (Fin n → ℝ)),
+        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
+      κ * ν * s ^ (1 - p) * ∫ x in (W : Set (Fin n → ℝ)),
+        (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
+    rw [← integral_const_mul, ← integral_const_mul,
+      ← integral_add (he_int.const_mul _) (hB_int.const_mul _)]
+    exact integral_mono_ae hJ2int ((he_int.const_mul _).add (hB_int.const_mul _)) hup
+  have hXQ : (∫ x in (Q : Set (Fin n → ℝ)), η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) =
+      ∫ x in (W : Set (Fin n → ℝ)),
+        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p) := by
+    refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Q.isOpen.measurableSet hdQ
+      fun x hx => ?_
+    change η x ^ N * _ = 0
+    rw [image_eq_zero_of_notMem_tsupport fun h => hx.2 (hKT h), zero_pow hN0, zero_mul]
+  have hYQ : (∫ x in (Q : Set (Fin n → ℝ)), (v x + δ) ^ (p - 1 - a) *
+        len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) =
+      ∫ x in (W : Set (Fin n → ℝ)), (v x + δ) ^ (p - 1 - a) *
+        len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
+    refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Q.isOpen.measurableSet hdQ
+      fun x hx => ?_
+    have h0 : fderiv ℝ η x = 0 :=
+      image_eq_zero_of_notMem_tsupport fun h => hx.2 (hKT (tsupport_fderiv_subset ℝ h))
+    change (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p = 0
+    simp [h0, len, dot, Real.zero_rpow hp0]
+  have hXint : Integrable (fun x => η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p))
+      (volume.restrict (Q : Set (Fin n → ℝ))) :=
+    IntegrableOn.of_forall_sdiff_eq_zero he_int Q.isOpen.measurableSet fun x hx => by
+      change η x ^ N * _ = 0
+      rw [image_eq_zero_of_notMem_tsupport fun h => hx.2 (hKT h), zero_pow hN0, zero_mul]
+  refine ⟨hXint, ?_⟩
+  rw [hXQ, hYQ]
+  have h4 := h1.trans (hJineq.trans (mul_le_mul_of_nonneg_left h3 (Nat.cast_nonneg N)))
+  have h5 : (N : ℝ) * (κ * ν * s * (∫ x in (W : Set (Fin n → ℝ)),
+        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
+      κ * ν * s ^ (1 - p) * ∫ x in (W : Set (Fin n → ℝ)),
+        (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) =
+      (N * κ * s) * ν * (∫ x in (W : Set (Fin n → ℝ)),
+        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
+      N * κ * ν * s ^ (1 - p) * ∫ x in (W : Set (Fin n → ℝ)),
+        (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by ring
+  rw [h5, hNs] at h4
+  have h6 : ν * (a * ∫ x in (W : Set (Fin n → ℝ)),
+        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) ≤
+      ν * (2 * N * κ * s ^ (1 - p) * ∫ x in (W : Set (Fin n → ℝ)),
+        (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) := by
+    linarith
+  have h7 := le_of_mul_le_mul_left h6 hν
+  rw [div_mul_eq_mul_div, le_div_iff₀ ha0]
+  linarith
+
+
 /-- The negative-power Caccioppoli estimate controls weighted gradient energy by the cutoff error.
 -/
 theorem negativePower_energy_le {n : ℕ} {p κ a s : ℝ} {N : ℕ} (hp1 : 1 < p) (hpN : p ≤ N) (hκ0 :
@@ -756,142 +909,11 @@ theorem negativePower_energy_le {n : ℕ} {p κ a s : ℝ} {N : ℕ} (hp1 : 1 < 
   have hv0T : ∀ᵐ x ∂(volume.restrict (thickening (d₀ / 2) (tsupport η))), 0 ≤ v x :=
     ae_restrict_of_ae_restrict_of_subset hdQ hv0
   have hstT := ae_restrict_of_ae_restrict_of_subset hdQ hstruct
-  have hlow : ∀ᵐ x ∂(volume.restrict (thickening (d₀ / 2) (tsupport η))),
-      0 ≤ η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p) ∧
-        a * ν * (η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) ≤ J1 x := by
-    filter_upwards [hv0T, hstT] with x hvx hx
-    have hU : 0 < v x + δ := by linarith
-    have hl0 := PLaplace.len_nonneg (G x)
-    refine ⟨mul_nonneg (pow_nonneg (hη0 x) N)
-      (mul_nonneg (Real.rpow_nonneg hU.le _) (Real.rpow_nonneg hl0 p)), ?_⟩
-    rw [hJ1x x, hFd _ hvx]
-    have hA : 0 ≤ a * η x ^ N * (v x + δ) ^ (-a - 1) :=
-      mul_nonneg (mul_nonneg ha0.le (pow_nonneg (hη0 x) N)) (Real.rpow_nonneg hU.le _)
-    calc a * ν * (η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p))
-        = (a * η x ^ N * (v x + δ) ^ (-a - 1)) * (ν * len (G x) ^ p) := by ring
-      _ ≤ (a * η x ^ N * (v x + δ) ^ (-a - 1)) * dot (b x (G x)) (G x) :=
-          mul_le_mul_of_nonneg_left (hx (G x)).1 hA
-      _ = η x ^ N * -(-a * (v x + δ) ^ (-a - 1)) * dot (b x (G x)) (G x) := by ring
-  have hup : ∀ᵐ x ∂(volume.restrict (thickening (d₀ / 2) (tsupport η))),
-      J2 x ≤ κ * ν * s * (η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
-        κ * ν * s ^ (1 - p) * ((v x + δ) ^ (p - 1 - a) *
-          len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) := by
-    filter_upwards [hv0T, hstT] with x hvx hx
-    have hU : 0 < v x + δ := by linarith
-    have hl0 := PLaplace.len_nonneg (G x)
-    have hD0 := PLaplace.len_nonneg (fun i => fderiv ℝ η x (Pi.single i 1))
-    have hm0 : 0 ≤ η x ^ (N - 1) * (v x + δ) ^ (-a) :=
-      mul_nonneg (pow_nonneg (hη0 x) _) (Real.rpow_nonneg hU.le _)
-    have hκν : 0 ≤ κ * ν := mul_nonneg hκ0.le hν.le
-    have hpt := negativePower_pointwise_energy_le (a := a) (N := (N : ℝ)) hp1 hpN (hη0 x) (hη1
-        x) hU hl0 hD0 hs0
-    have e1 : η x ^ ((N : ℝ) - 1) = η x ^ (N - 1) := by
-      rw [← Real.rpow_natCast, Nat.cast_sub hN1, Nat.cast_one]
-    rw [e1, Real.rpow_natCast] at hpt
-    rw [hJ2x x, hFv _ hvx]
-    calc η x ^ (N - 1) * (v x + δ) ^ (-a) *
-          dot (b x (G x)) (fun i => fderiv ℝ η x (Pi.single i 1))
-        ≤ η x ^ (N - 1) * (v x + δ) ^ (-a) *
-          (len (b x (G x)) * len (fun i => fderiv ℝ η x (Pi.single i 1))) :=
-          mul_le_mul_of_nonneg_left (PLaplace.dot_le _ _) hm0
-      _ ≤ η x ^ (N - 1) * (v x + δ) ^ (-a) *
-          (κ * ν * len (G x) ^ (p - 1) * len (fun i => fderiv ℝ η x (Pi.single i 1))) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (hx (G x)).2 hD0) hm0
-      _ = κ * ν * (η x ^ (N - 1) * (v x + δ) ^ (-a) *
-          (len (G x) ^ (p - 1) * len (fun i => fderiv ℝ η x (Pi.single i 1)))) := by ring
-      _ ≤ κ * ν * (s * (η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
-          s ^ (1 - p) * ((v x + δ) ^ (p - 1 - a) *
-            len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p)) :=
-          mul_le_mul_of_nonneg_left hpt hκν
-      _ = _ := by ring
-  have hvm : AEMeasurable v (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    (hvG.1 W hVc hVQ).aestronglyMeasurable.aemeasurable
-  have he_meas : AEStronglyMeasurable
-      (fun x => η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p))
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    ((hη.continuous.pow N).measurable.aemeasurable.mul
-      (((hvm.add_const δ).pow_const (-a - 1)).mul
-        (hlenV.aestronglyMeasurable.aemeasurable.pow_const p))).aestronglyMeasurable
-  have he_int : Integrable (fun x => η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p))
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) := by
-    refine (hJ1int.div_const (a * ν)).mono' he_meas ?_
-    filter_upwards [hlow] with x hx
-    rw [Real.norm_of_nonneg hx.1, le_div_iff₀ (mul_pos ha0 hν)]
-    linarith [hx.2]
-  have hTfin : volume (thickening (d₀ / 2) (tsupport η)) ≠ ⊤ :=
-    ((measure_mono (μ := volume) (subset_closure (s := thickening (d₀ / 2) (tsupport η)))).trans_lt
-      hVc.measure_lt_top).ne
-  have hUd : IntegrableOn (fun x => (v x + δ) ^ (p - 1 - a)) (thickening (d₀ / 2) (tsupport η)) :=
-    PLaplace.integrableOn_rpow hTfin (by linarith) hd0.le (by linarith) hδ (hvG.1 W hVc hVQ) hv0T
-  have hB_cont : Continuous fun x => len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p :=
-    (PLaplace.continuous_len.comp (continuous_pi fun i =>
-      (hη.continuous_fderiv (by simp)).clm_apply continuous_const)).rpow_const
-      fun _ => Or.inr (by linarith)
-  have hB_supp : HasCompactSupport fun x => len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
-    refine (hηc.fderiv ℝ).mono fun x hx h0 => hx ?_
-    simp [h0, len, dot, Real.zero_rpow hp0]
-  obtain ⟨CB, hCB⟩ := hB_cont.bounded_above_of_compact_support hB_supp
-  have hB_int : Integrable (fun x => (v x + δ) ^ (p - 1 - a) *
-      len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p)
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    Integrable.mul_bdd (c := CB) hUd hB_cont.aestronglyMeasurable (ae_of_all _ fun x => hCB x)
-  have h1 : a * ν * ∫ x in thickening (d₀ / 2) (tsupport η),
-      η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p) ≤
-      ∫ x in thickening (d₀ / 2) (tsupport η), J1 x := by
-    rw [← integral_const_mul]
-    exact integral_mono_ae (he_int.const_mul _) hJ1int (hlow.mono fun x hx => hx.2)
-  have h2 : (∫ x in thickening (d₀ / 2) (tsupport η), J1 x) ≤
+  have hJineq : (∫ x in thickening (d₀ / 2) (tsupport η), J1 x) ≤
       N * ∫ x in thickening (d₀ / 2) (tsupport η), J2 x := by
     linarith [hSμ, hSeq]
-  have h3 : (∫ x in thickening (d₀ / 2) (tsupport η), J2 x) ≤
-      κ * ν * s * (∫ x in thickening (d₀ / 2) (tsupport η),
-        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
-      κ * ν * s ^ (1 - p) * ∫ x in thickening (d₀ / 2) (tsupport η),
-        (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
-    rw [← integral_const_mul, ← integral_const_mul,
-      ← integral_add (he_int.const_mul _) (hB_int.const_mul _)]
-    exact integral_mono_ae hJ2int ((he_int.const_mul _).add (hB_int.const_mul _)) hup
-  have hXQ : (∫ x in (Q : Set (Fin n → ℝ)), η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) =
-      ∫ x in thickening (d₀ / 2) (tsupport η),
-        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p) := by
-    refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Q.isOpen.measurableSet hdQ
-      fun x hx => ?_
-    change η x ^ N * _ = 0
-    rw [image_eq_zero_of_notMem_tsupport fun h => hx.2 (hKT h), zero_pow hN0, zero_mul]
-  have hYQ : (∫ x in (Q : Set (Fin n → ℝ)), (v x + δ) ^ (p - 1 - a) *
-        len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) =
-      ∫ x in thickening (d₀ / 2) (tsupport η), (v x + δ) ^ (p - 1 - a) *
-        len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
-    refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Q.isOpen.measurableSet hdQ
-      fun x hx => ?_
-    have h0 : fderiv ℝ η x = 0 :=
-      image_eq_zero_of_notMem_tsupport fun h => hx.2 (hKT (tsupport_fderiv_subset ℝ h))
-    change (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p = 0
-    simp [h0, len, dot, Real.zero_rpow hp0]
-  have hXint : Integrable (fun x => η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p))
-      (volume.restrict (Q : Set (Fin n → ℝ))) :=
-    IntegrableOn.of_forall_sdiff_eq_zero he_int Q.isOpen.measurableSet fun x hx => by
-      change η x ^ N * _ = 0
-      rw [image_eq_zero_of_notMem_tsupport fun h => hx.2 (hKT h), zero_pow hN0, zero_mul]
-  refine ⟨hXint, ?_⟩
-  rw [hXQ, hYQ]
-  have h4 := h1.trans (h2.trans (mul_le_mul_of_nonneg_left h3 (Nat.cast_nonneg N)))
-  have h5 : (N : ℝ) * (κ * ν * s * (∫ x in thickening (d₀ / 2) (tsupport η),
-        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
-      κ * ν * s ^ (1 - p) * ∫ x in thickening (d₀ / 2) (tsupport η),
-        (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) =
-      (N * κ * s) * ν * (∫ x in thickening (d₀ / 2) (tsupport η),
-        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) +
-      N * κ * ν * s ^ (1 - p) * ∫ x in thickening (d₀ / 2) (tsupport η),
-        (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by ring
-  rw [h5, hNs] at h4
-  have h6 : ν * (a * ∫ x in thickening (d₀ / 2) (tsupport η),
-        η x ^ N * ((v x + δ) ^ (-a - 1) * len (G x) ^ p)) ≤
-      ν * (2 * N * κ * s ^ (1 - p) * ∫ x in thickening (d₀ / 2) (tsupport η),
-        (v x + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) := by
-    linarith
-  have h7 := le_of_mul_le_mul_left h6 hν
-  rw [div_mul_eq_mul_div, le_div_iff₀ ha0]
-  linarith
+  exact negativePower_energy_from_flux_bounds (W := W) hp1 hpN hκ0 ha0 hap hs0 hNs hν hvG hδ
+    hη hηc hη0 hη1 hVc hVQ hdQ hKT hv0T hstT hlenV hFv hFd hJ1x hJ2x hJ1int hJ2int hJineq
+
 
 end PLaplace

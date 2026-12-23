@@ -130,7 +130,7 @@ theorem DF4_positive_split {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
     exact VectorMeasure.of_union hdisj (hT.inter hAm) (hT.diff hAm)
   have h1 := hev (T \ A) (hT.diff hAm)
   have hp0 : (μp : Measure ↥(Problem.dirichlet.carrier Ω)).real (T \ A) = 0 := by
-    rw [measureReal_def, measure_mono_null (fun x hx => hx.2) hAc, ENNReal.toReal_zero]
+    rw [measureReal_def, measure_mono_null (s := T \ A) (fun x hx => hx.2) hAc, ENNReal.toReal_zero]
   rw [hm0, hp0] at h1
   rw [Measure.toSignedMeasure_apply_measurable hT, measureReal_restrict_apply hT, hsplit, hdA,
     zero_add, ← Set.sdiff_eq]
@@ -244,7 +244,6 @@ theorem DF4_span_subset {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} 
       rfl
 
 open Metric in
-
 /-- Convergence in the graph follows from convergence of values and of gradients. -/
 theorem DF4_tendsto_of_components {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     [Fact (1 ≤ r)] {z : ℕ → SobolevSpace Ω r} {z₀ : SobolevSpace Ω r}

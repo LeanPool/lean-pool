@@ -339,7 +339,6 @@ theorem DE1_comp_mul_mem_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
     have hlim0 : Tendsto (fun m => Cφ * L * c1 * ‖s (σ m) - v‖) atTop (𝓝 0) := by
       simpa using hsv.const_mul (Cφ * L * c1)
     refine squeeze_zero (fun m => norm_nonneg _) (fun m => ?_) hlim0
-    change _ ≤ Cφ * L * c1 * ‖s (σ m) - v‖
     have hZi : Integrable (Z (s (σ m))).value (volume.restrict (Ω : Set (Fin n → ℝ))) :=
       (Lp.memLp _).integrable (ENNReal.one_le_ofReal.2 hp1)
     rw [← integral_sub hZi.integrableOn hhv.integrableOn]

@@ -180,7 +180,7 @@ private theorem transported_test {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k 
       exact image_eq_zero_of_notMem_tsupport (fun hm => hx ⟨Ψ.symm x, hm, Ψ.right_inv ht⟩)
     · exact Set.indicator_of_notMem ht _
   have hψc : tsupport ψ ⊆ K := closure_minimal (fun x hx => by
-    by_contra! h
+    by_contra h
     exact hx (hψ0 x h)) hK.isClosed
   have hψ : Continuous ψ := continuous_of_tsupport fun x hx => by
     have ht : ∀ᶠ z in 𝓝 x, z ∈ Ψ.target := Ψ.open_target.mem_nhds (hKt (hψc hx))
@@ -219,7 +219,7 @@ private theorem transported_test {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k 
       ((subset_tsupport _).trans (hψc.trans hKt))
   have hgp : MemLp g (ENNReal.ofReal p) volume :=
     restrict_memLp_of_support Ψ.open_target.measurableSet (hq.2.1.ae_eq hqg)
-      (fun x hx => hKt (by by_contra! hn; exact hx (hg0 x hn)))
+      (fun x hx => hKt (by by_contra hn; exact hx (hg0 x hn)))
   have hwt : HasWeakGradient T ψ g := hasWeakGradient_congr_ae hq.2.2 hqt hqg
   have hw := compact_weakGradient hK hKt hψ0 hg0 hwt
   have hjet : MemSobolev Ω p Fact.out ψ g :=
@@ -232,7 +232,7 @@ private theorem transported_test {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k 
   · have hs' (x : Fin (k + 1) → ℝ) :
         (WithLp.toLp 2 (g x) : EuclideanSpace ℝ _) ≠ 0 → x ∈ Ψ.target := by
       intro hx
-      by_contra! hn
+      by_contra hn
       exact hx (by simp [hg0 x (fun hk => hn (hKt hk))])
     have hGΩ : (⇑u.grad : (Fin (k + 1) → ℝ) → EuclideanSpace ℝ _) =ᵐ[volume.restrict
         (Ω : Set (Fin (k + 1) → ℝ))] (fun x => WithLp.toLp 2 (g x)) :=
@@ -313,7 +313,7 @@ private theorem test_graph_norm {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
     hg.mono fun x hx => WithLp.ofLp_injective 2 (hx.trans (ofLp_smoothGradient φ x).symm)
   have hsG : Function.support (smoothGradient φ) ⊆ tsupport φ := by
     intro x hx
-    by_contra! h
+    by_contra h
     apply hx
     apply WithLp.ofLp_injective 2
     funext i

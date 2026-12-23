@@ -149,8 +149,11 @@ theorem DD1_unique_split (Pol : Set X → Prop)
   have hoff : ∀ (ν : FiniteMeasure X) (E : Set X), (ν : Measure X) Eᶜ = 0 → E ⊆ Q →
       ∀ S, MeasurableSet S → (ν : Measure X).toSignedMeasure (S \ Q) = 0 := by
     intro ν E hν hEQ S hS
+    have hsE : S \ Q ⊆ Eᶜ := by
+      intro x hx hxE
+      exact hx.2 (hEQ hxE)
     rw [Measure.toSignedMeasure_apply_measurable (hS.diff hQm), measureReal_def,
-      measure_mono_null (fun x hx => fun hxE => hx.2 (hEQ hxE)) hν, ENNReal.toReal_zero]
+      measure_mono_null hsE hν, ENNReal.toReal_zero]
   -- diffuse parts vanish on `Q`
   have hon : ∀ ν : SignedMeasure X, (∀ E : Set X, MeasurableSet E → Pol E →
       ν.totalVariation E = 0) → ∀ S, MeasurableSet S → ν (S ∩ Q) = 0 := fun ν hν S hS =>

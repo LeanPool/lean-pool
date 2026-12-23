@@ -237,6 +237,262 @@ theorem DL1_masses {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n 
   rw [hk1, hk1'] at E2
   constructor <;> linarith
 
+private theorem DL1_level_of_signed_measure {n : ℕ} {hn : 2 ≤ n}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+    {hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))} {p : ℝ} [Fact (1 ≤ p)] {hp : 1 < p}
+    {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} {ν : ℝ} (hν : 0 < ν)
+    {μd : SignedMeasure ↥(Problem.dirichlet.carrier Ω)}
+    {μp μm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)}
+    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)} {U : (Fin n → ℝ) → EReal}
+    (hP : IsProduct hn Ω hΩ p hp a μd μp μm u G U) {k : ℝ} (hk : 0 < k)
+    (hcoer : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
+      ∀ z : Fin n → ℝ, ν * len z ^ p ≤ dot (a x z) z)
+    {α : SignedMeasure ↥(Problem.dirichlet.carrier Ω)}
+    (hαψ : ∀ ψ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+        tsupport ψ ⊆ (Ω : Set (Fin n → ℝ)) →
+        Integrable (fun x => dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1)))
+          (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        Integrable ({x | |u x| < k}.indicator (fun x => dot (a x (G x))
+            (fun i => fderiv ℝ ψ x (Pi.single i 1)))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        ∫ᵛ x, ψ (x : Fin n → ℝ) ∂<•α = ∫ x in (Ω : Set (Fin n → ℝ)),
+          {x | |u x| < k}.indicator (fun x => dot (a x (G x))
+            (fun i => fderiv ℝ ψ x (Pi.single i 1))) x)
+    (hαd : ∀ E : Set ↥(Problem.dirichlet.carrier Ω), MeasurableSet E →
+        IsPolar p (Subtype.val '' E) → α.totalVariation E = 0)
+    (hαw : ∀ w : SobolevSpace Ω p, w ∈ zeroTraceSubspace Ω p →
+        MemLp w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) →
+        ∀ wt : (Fin n → ℝ) → ℝ, IsQuasiContinuousOn p (Ω : Set (Fin n → ℝ)) wt →
+          wt =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value →
+          α.Integrable (fun x => wt (x : Fin n → ℝ)) ∧
+          Integrable (fun x => dot ({x | |u x| < k}.indicator (fun x => a x (G x)) x)
+            (WithLp.ofLp (w.grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+          ∫ᵛ x, wt (x : Fin n → ℝ) ∂<•α = ∫ x in (Ω : Set (Fin n → ℝ)),
+            dot ({x | |u x| < k}.indicator (fun x => a x (G x)) x) (WithLp.ofLp (w.grad x)))
+    (mS0 : MeasurableSet {x : ↥(Problem.dirichlet.carrier Ω) |
+      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)})
+    (mSup : MeasurableSet {x : ↥(Problem.dirichlet.carrier Ω) |
+      (k : EReal) ≤ U (x : Fin n → ℝ)})
+    (mSdn : MeasurableSet {x : ↥(Problem.dirichlet.carrier Ω) |
+      U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)})
+    (mEup : MeasurableSet {x : ↥(Problem.dirichlet.carrier Ω) |
+      U (x : Fin n → ℝ) = (k : EReal)})
+    (mEdn : MeasurableSet {x : ↥(Problem.dirichlet.carrier Ω) |
+      U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)})
+    (hin : α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)} =
+      μd.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)})
+    (hupE : α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)} =
+      α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)})
+    (hdnE : α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+      U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} =
+      α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}) :
+    ∃ βp βm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω),
+      (∀ E : Set ↥(Problem.dirichlet.carrier Ω), MeasurableSet E →
+        IsPolar p (Subtype.val '' E) →
+          (βp : Measure ↥(Problem.dirichlet.carrier Ω)) E = 0 ∧
+          (βm : Measure ↥(Problem.dirichlet.carrier Ω)) E = 0) ∧
+      (βp : Measure ↥(Problem.dirichlet.carrier Ω))
+        {x | U (x : Fin n → ℝ) ≠ (k : EReal)} = 0 ∧
+      (βm : Measure ↥(Problem.dirichlet.carrier Ω))
+        {x | U (x : Fin n → ℝ) ≠ ((-k : ℝ) : EReal)} = 0 ∧
+      (∀ w : SobolevSpace Ω p, w ∈ zeroTraceSubspace Ω p →
+        MemLp w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) →
+        ∀ wt : (Fin n → ℝ) → ℝ, IsQuasiContinuousOn p (Ω : Set (Fin n → ℝ)) wt →
+          wt =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value →
+          Integrable ({x | |u x| < k}.indicator
+              (fun x => dot (a x (G x)) (WithLp.ofLp (w.grad x))))
+              (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+            (μd.restrict {x | ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧
+              U (x : Fin n → ℝ) < (k : EReal)}).Integrable (fun x => wt (x : Fin n → ℝ)) ∧
+            Integrable (fun x : ↥(Problem.dirichlet.carrier Ω) => wt x)
+              (βp : Measure ↥(Problem.dirichlet.carrier Ω)) ∧
+            Integrable (fun x : ↥(Problem.dirichlet.carrier Ω) => wt x)
+              (βm : Measure ↥(Problem.dirichlet.carrier Ω)) ∧
+            ∫ x in (Ω : Set (Fin n → ℝ)), {x | |u x| < k}.indicator
+                (fun x => dot (a x (G x)) (WithLp.ofLp (w.grad x))) x =
+              (∫ᵛ x, wt (x : Fin n → ℝ) ∂<•(μd.restrict {x | ((-k : ℝ) : EReal) <
+                  U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)})) +
+                (∫ x, wt (x : Fin n → ℝ) ∂(βp : Measure ↥(Problem.dirichlet.carrier Ω))) -
+                ∫ x, wt (x : Fin n → ℝ) ∂(βm : Measure ↥(Problem.dirichlet.carrier Ω))) ∧
+      (∀ ψ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+        tsupport ψ ⊆ (Ω : Set (Fin n → ℝ)) →
+        ∫ x, ψ (x : Fin n → ℝ) ∂(βp : Measure ↥(Problem.dirichlet.carrier Ω)) =
+          (∫ᵛ x, {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)}.indicator
+            (fun x => ψ (x : Fin n → ℝ)) x ∂<•μd) +
+            (∫ x, ψ (x : Fin n → ℝ) ∂(μp : Measure ↥(Problem.dirichlet.carrier Ω))) -
+            ∫ x in (Ω : Set (Fin n → ℝ)), {x | k ≤ u x}.indicator
+              (fun x => dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))) x) ∧
+      (∀ ψ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+        tsupport ψ ⊆ (Ω : Set (Fin n → ℝ)) →
+        ∫ x, ψ (x : Fin n → ℝ) ∂(βm : Measure ↥(Problem.dirichlet.carrier Ω)) =
+          -(∫ᵛ x, {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤
+            ((-k : ℝ) : EReal)}.indicator (fun x => ψ (x : Fin n → ℝ)) x ∂<•μd) +
+            (∫ x, ψ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω))) +
+            ∫ x in (Ω : Set (Fin n → ℝ)), {x | u x ≤ -k}.indicator
+              (fun x => dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))) x) ∧
+      (βp : Measure ↥(Problem.dirichlet.carrier Ω)).real Set.univ =
+        μd {x | (k : EReal) ≤ U (x : Fin n → ℝ)} +
+          (μp : Measure ↥(Problem.dirichlet.carrier Ω)).real Set.univ ∧
+      (βm : Measure ↥(Problem.dirichlet.carrier Ω)).real Set.univ =
+        -μd {x | U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} +
+          (μm : Measure ↥(Problem.dirichlet.carrier Ω)).real Set.univ := by
+  have hpos : ∀ E, MeasurableSet E → 0 ≤ (α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+      U (x : Fin n → ℝ) = (k : EReal)}) E :=
+    DL1_nonneg_of_tests hΩ _ fun φ h1 h2 h3 hφ0 => by
+      rw [← hupE, ← VectorMeasure.integral_indicator mSup]
+      exact (DL1_up_identity hν hcoer hP hk α hαd hαw h1 h2 h3 (hαψ φ h1 h2 h3).2.1).2 hφ0
+  have hneg : ∀ E, MeasurableSet E → 0 ≤ (-(α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+      U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)})) E :=
+    DL1_nonneg_of_tests hΩ _ fun φ h1 h2 h3 hφ0 => by
+      rw [VectorMeasure.integral_neg_vectorMeasure, ← hdnE,
+        ← VectorMeasure.integral_indicator mSdn]
+      exact neg_nonneg.2 ((DL1_down_identity hν hcoer hP hk α hαd hαw h1 h2 h3
+        (hαψ φ h1 h2 h3).2.1).2 hφ0)
+  have hp0 : (0 : SignedMeasure ↥(Problem.dirichlet.carrier Ω)) ≤[Set.univ]
+      α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)} :=
+    (VectorMeasure.restrict_le_restrict_iff _ _ MeasurableSet.univ).2 fun j hj _ => by
+      rw [zero_apply]
+      exact hpos j hj
+  have hm0 : (0 : SignedMeasure ↥(Problem.dirichlet.carrier Ω)) ≤[Set.univ]
+      -(α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+        U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}) :=
+    (VectorMeasure.restrict_le_restrict_iff _ _ MeasurableSet.univ).2 fun j hj _ => by
+      rw [zero_apply]
+      exact hneg j hj
+  let βp : FiniteMeasure ↥(Problem.dirichlet.carrier Ω) :=
+    ⟨SignedMeasure.toMeasureOfZeroLE (α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+      U (x : Fin n → ℝ) = (k : EReal)}) Set.univ MeasurableSet.univ hp0, inferInstance⟩
+  let βm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω) :=
+    ⟨SignedMeasure.toMeasureOfZeroLE (-(α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+      U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)})) Set.univ MeasurableSet.univ hm0, inferInstance⟩
+  have hβp : (βp : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure =
+      α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)} :=
+    SignedMeasure.toMeasureOfZeroLE_toSignedMeasure _ hp0
+  have hβm : (βm : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure =
+      -(α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+        U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}) :=
+    SignedMeasure.toMeasureOfZeroLE_toSignedMeasure _ hm0
+  -- the decomposition `α = μd ⌊ {-k < U < k} + βp - βm`
+  have hS0c : {x : ↥(Problem.dirichlet.carrier Ω) |
+      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)}ᶜ =
+      {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)} ∪
+      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} := by
+    ext x
+    simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_ofPred_eq, not_and_or, not_lt]
+    tauto
+  have hdisj : Disjoint {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)}
+      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} :=
+    Set.disjoint_left.2 fun x h1 h2 => by
+      simp only [Set.mem_ofPred_eq] at h1 h2
+      have := EReal.coe_le_coe_iff.1 (h1.trans h2)
+      linarith
+  have hdec : α = μd.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
+      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)} +
+      (βp : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
+      (βm : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure := by
+    conv_lhs => rw [← VectorMeasure.restrict_add_restrict_compl (v := α) mS0]
+    rw [hS0c, VectorMeasure.restrict_union hdisj mSup mSdn, hupE, hdnE, hin, hβp, hβm]
+    abel
+  -- the values of `βp`, `βm` on measurable sets
+  have hβpE : ∀ E, MeasurableSet E → (βp : Measure ↥(Problem.dirichlet.carrier Ω)).real E =
+      α (E ∩ {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)}) :=
+    fun E hE => by
+      rw [← Measure.toSignedMeasure_apply_measurable hE, hβp, VectorMeasure.restrict_apply _
+          mEup hE]
+  have hβmE : ∀ E, MeasurableSet E → (βm : Measure ↥(Problem.dirichlet.carrier Ω)).real E =
+      -α (E ∩ {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}) :=
+    fun E hE => by
+      rw [← Measure.toSignedMeasure_apply_measurable hE, hβm, neg_apply,
+        VectorMeasure.restrict_apply _ mEdn hE]
+  have hzero : ∀ {μ : Measure ↥(Problem.dirichlet.carrier Ω)} [IsFiniteMeasure μ] {E},
+      μ.real E = 0 → μ E = 0 := fun h => (measureReal_eq_zero_iff (measure_ne_top _ _)).1 h
+  obtain ⟨M1, M2⟩ := DL1_masses hP hk α hαd hαw hin
+  have hSupE : α {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)} =
+      α {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)} := by
+    have := congrArg (fun s : SignedMeasure ↥(Problem.dirichlet.carrier Ω) => s Set.univ) hupE
+    simpa only [VectorMeasure.restrict_apply_univ] using this
+  have hSdnE : α {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} =
+      α {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)} := by
+    have := congrArg (fun s : SignedMeasure ↥(Problem.dirichlet.carrier Ω) => s Set.univ) hdnE
+    simpa only [VectorMeasure.restrict_apply_univ] using this
+  refine ⟨βp, βm, fun E hE hpol => ⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · refine hzero ?_
+    rw [hβpE E hE]
+    exact DL1_apply_eq_zero α (hE.inter mEup) (hαd _ (hE.inter mEup)
+      (isPolar_of_subset hpol (Set.image_mono Set.inter_subset_left)))
+  · refine hzero ?_
+    rw [hβmE E hE, neg_eq_zero]
+    exact DL1_apply_eq_zero α (hE.inter mEdn) (hαd _ (hE.inter mEdn)
+      (isPolar_of_subset hpol (Set.image_mono Set.inter_subset_left)))
+  · refine hzero ?_
+    rw [show {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≠ (k : EReal)} =
+      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)}ᶜ from rfl,
+      hβpE _ mEup.compl]
+    have : {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)}ᶜ ∩
+        {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)} = ∅ :=
+      Set.compl_inter_self _
+    rw [this, VectorMeasure.empty]
+  · refine hzero ?_
+    rw [show {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≠ ((-k : ℝ) : EReal)} =
+      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}ᶜ from rfl,
+      hβmE _ mEdn.compl]
+    have : {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}ᶜ ∩
+        {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)} = ∅ :=
+      Set.compl_inter_self _
+    rw [this, VectorMeasure.empty, neg_zero]
+  · -- the level identity
+    intro w hw0 hwb wt hwt hwtw
+    obtain ⟨hI, hD, hE⟩ := hαw w hw0 hwb wt hwt hwtw
+    have hpt : (fun x => dot ({x | |u x| < k}.indicator (fun x => a x (G x)) x)
+        (WithLp.ofLp (w.grad x))) = {x | |u x| < k}.indicator
+          (fun x => dot (a x (G x)) (WithLp.ofLp (w.grad x))) :=
+      funext fun x => DL1_dot_indicator_left _ (fun x => a x (G x))
+        (fun x => WithLp.ofLp (w.grad x)) x
+    have hI0 : (μd.restrict {x : ↥(Problem.dirichlet.carrier Ω) | ((-k : ℝ) : EReal) <
+        U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)}).Integrable
+          (fun x => wt (x : Fin n → ℝ)) := by
+      rw [← hin]
+      exact hI.restrict
+    have hIp : (βp : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure.Integrable
+        (fun x => wt (x : Fin n → ℝ)) := by
+      rw [hβp]
+      exact hI.restrict
+    have hIm : (βm : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure.Integrable
+        (fun x => wt (x : Fin n → ℝ)) := by
+      rw [hβm]
+      exact hI.restrict.neg_vectorMeasure
+    have hIp' : Integrable (fun x : ↥(Problem.dirichlet.carrier Ω) => wt x)
+        (βp : Measure ↥(Problem.dirichlet.carrier Ω)) := by
+      have := hIp
+      rw [VectorMeasure.Integrable, Measure.variation_toSignedMeasure] at this
+      exact this
+    have hIm' : Integrable (fun x : ↥(Problem.dirichlet.carrier Ω) => wt x)
+        (βm : Measure ↥(Problem.dirichlet.carrier Ω)) := by
+      have := hIm
+      rw [VectorMeasure.Integrable, Measure.variation_toSignedMeasure] at this
+      exact this
+    refine ⟨hpt ▸ hD, hI0, hIp', hIm', ?_⟩
+    rw [← hpt, ← hE, hdec, VectorMeasure.integral_sub_vectorMeasure (hI0.add_vectorMeasure hIp) hIm,
+      VectorMeasure.integral_add_vectorMeasure hI0 hIp, VectorMeasure.integral_toSignedMeasure,
+      VectorMeasure.integral_toSignedMeasure]
+  · -- `βp` on smooth tests
+    intro ψ h1 h2 h3
+    have hid := (DL1_up_identity hν hcoer hP hk α hαd hαw h1 h2 h3 (hαψ ψ h1 h2 h3).2.1).1
+    rw [VectorMeasure.integral_indicator mSup, hupE] at hid
+    rw [← VectorMeasure.integral_toSignedMeasure, hβp, hid]
+  · -- `βm` on smooth tests
+    intro ψ h1 h2 h3
+    have hid := (DL1_down_identity hν hcoer hP hk α hαd hαw h1 h2 h3 (hαψ ψ h1 h2 h3).2.1).1
+    rw [VectorMeasure.integral_indicator mSdn, hdnE] at hid
+    rw [← VectorMeasure.integral_toSignedMeasure, hβm, VectorMeasure.integral_neg_vectorMeasure,
+      hid]
+    ring
+  · rw [hβpE _ MeasurableSet.univ, Set.univ_inter, ← hSupE, M1]
+  · rw [hβmE _ MeasurableSet.univ, Set.univ_inter, ← hSdnE, M2]
+    ring
+
+
 /-- The level measures at one height `k > 0` (route step 4): `βp = α ⌊ {U = k}` and
 `βm = -α ⌊ {U = -k}` are finite positive measures charging no polar set, carried by `{U = ±k}`,
 with `α = μd ⌊ {-k < U < k} + βp - βm`; hence the level identity, and the formulas of `βp`, `βm`
@@ -394,159 +650,7 @@ theorem DL1_level {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n �
         exact lt_irrefl _ h2
     rw [e, VectorMeasure.restrict_union hdj mEdn mLt, hzLt, add_zero]
   -- signs
-  have hpos : ∀ E, MeasurableSet E → 0 ≤ (α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
-      U (x : Fin n → ℝ) = (k : EReal)}) E :=
-    DL1_nonneg_of_tests hΩ _ fun φ h1 h2 h3 hφ0 => by
-      rw [← hupE, ← VectorMeasure.integral_indicator mSup]
-      exact (DL1_up_identity hν hcoer hP hk α hαd hαw h1 h2 h3 (hαψ φ h1 h2 h3).2.1).2 hφ0
-  have hneg : ∀ E, MeasurableSet E → 0 ≤ (-(α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
-      U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)})) E :=
-    DL1_nonneg_of_tests hΩ _ fun φ h1 h2 h3 hφ0 => by
-      rw [VectorMeasure.integral_neg_vectorMeasure, ← hdnE,
-        ← VectorMeasure.integral_indicator mSdn]
-      exact neg_nonneg.2 ((DL1_down_identity hν hcoer hP hk α hαd hαw h1 h2 h3
-        (hαψ φ h1 h2 h3).2.1).2 hφ0)
-  have hp0 : (0 : SignedMeasure ↥(Problem.dirichlet.carrier Ω)) ≤[Set.univ]
-      α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)} :=
-    (VectorMeasure.restrict_le_restrict_iff _ _ MeasurableSet.univ).2 fun j hj _ => by
-      rw [zero_apply]
-      exact hpos j hj
-  have hm0 : (0 : SignedMeasure ↥(Problem.dirichlet.carrier Ω)) ≤[Set.univ]
-      -(α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
-        U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}) :=
-    (VectorMeasure.restrict_le_restrict_iff _ _ MeasurableSet.univ).2 fun j hj _ => by
-      rw [zero_apply]
-      exact hneg j hj
-  let βp : FiniteMeasure ↥(Problem.dirichlet.carrier Ω) :=
-    ⟨SignedMeasure.toMeasureOfZeroLE (α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
-      U (x : Fin n → ℝ) = (k : EReal)}) Set.univ MeasurableSet.univ hp0, inferInstance⟩
-  let βm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω) :=
-    ⟨SignedMeasure.toMeasureOfZeroLE (-(α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
-      U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)})) Set.univ MeasurableSet.univ hm0, inferInstance⟩
-  have hβp : (βp : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure =
-      α.restrict {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)} :=
-    SignedMeasure.toMeasureOfZeroLE_toSignedMeasure _ hp0
-  have hβm : (βm : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure =
-      -(α.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
-        U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}) :=
-    SignedMeasure.toMeasureOfZeroLE_toSignedMeasure _ hm0
-  -- the decomposition `α = μd ⌊ {-k < U < k} + βp - βm`
-  have hS0c : {x : ↥(Problem.dirichlet.carrier Ω) |
-      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)}ᶜ =
-      {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)} ∪
-      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} := by
-    ext x
-    simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_ofPred_eq, not_and_or, not_lt]
-    tauto
-  have hdisj : Disjoint {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)}
-      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} :=
-    Set.disjoint_left.2 fun x h1 h2 => by
-      simp only [Set.mem_ofPred_eq] at h1 h2
-      have := EReal.coe_le_coe_iff.1 (h1.trans h2)
-      linarith
-  have hdec : α = μd.restrict {x : ↥(Problem.dirichlet.carrier Ω) |
-      ((-k : ℝ) : EReal) < U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)} +
-      (βp : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
-      (βm : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure := by
-    conv_lhs => rw [← VectorMeasure.restrict_add_restrict_compl (v := α) mS0]
-    rw [hS0c, VectorMeasure.restrict_union hdisj mSup mSdn, hupE, hdnE, hin, hβp, hβm]
-    abel
-  -- the values of `βp`, `βm` on measurable sets
-  have hβpE : ∀ E, MeasurableSet E → (βp : Measure ↥(Problem.dirichlet.carrier Ω)).real E =
-      α (E ∩ {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)}) :=
-    fun E hE => by
-      rw [← Measure.toSignedMeasure_apply_measurable hE, hβp, VectorMeasure.restrict_apply _
-          mEup hE]
-  have hβmE : ∀ E, MeasurableSet E → (βm : Measure ↥(Problem.dirichlet.carrier Ω)).real E =
-      -α (E ∩ {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}) :=
-    fun E hE => by
-      rw [← Measure.toSignedMeasure_apply_measurable hE, hβm, neg_apply,
-        VectorMeasure.restrict_apply _ mEdn hE]
-  have hzero : ∀ {μ : Measure ↥(Problem.dirichlet.carrier Ω)} [IsFiniteMeasure μ] {E},
-      μ.real E = 0 → μ E = 0 := fun h => (measureReal_eq_zero_iff (measure_ne_top _ _)).1 h
-  obtain ⟨M1, M2⟩ := DL1_masses hP hk α hαd hαw hin
-  have hSupE : α {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤ U (x : Fin n → ℝ)} =
-      α {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)} := by
-    have := congrArg (fun s : SignedMeasure ↥(Problem.dirichlet.carrier Ω) => s Set.univ) hupE
-    simpa only [VectorMeasure.restrict_apply_univ] using this
-  have hSdnE : α {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤ ((-k : ℝ) : EReal)} =
-      α {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)} := by
-    have := congrArg (fun s : SignedMeasure ↥(Problem.dirichlet.carrier Ω) => s Set.univ) hdnE
-    simpa only [VectorMeasure.restrict_apply_univ] using this
-  refine ⟨βp, βm, fun E hE hpol => ⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · refine hzero ?_
-    rw [hβpE E hE]
-    exact DL1_apply_eq_zero α (hE.inter mEup) (hαd _ (hE.inter mEup)
-      (isPolar_of_subset hpol (Set.image_mono Set.inter_subset_left)))
-  · refine hzero ?_
-    rw [hβmE E hE, neg_eq_zero]
-    exact DL1_apply_eq_zero α (hE.inter mEdn) (hαd _ (hE.inter mEdn)
-      (isPolar_of_subset hpol (Set.image_mono Set.inter_subset_left)))
-  · refine hzero ?_
-    rw [show {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≠ (k : EReal)} =
-      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)}ᶜ from rfl,
-      hβpE _ mEup.compl]
-    have : {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)}ᶜ ∩
-        {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = (k : EReal)} = ∅ :=
-      Set.compl_inter_self _
-    rw [this, VectorMeasure.empty]
-  · refine hzero ?_
-    rw [show {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≠ ((-k : ℝ) : EReal)} =
-      {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}ᶜ from rfl,
-      hβmE _ mEdn.compl]
-    have : {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)}ᶜ ∩
-        {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) = ((-k : ℝ) : EReal)} = ∅ :=
-      Set.compl_inter_self _
-    rw [this, VectorMeasure.empty, neg_zero]
-  · -- the level identity
-    intro w hw0 hwb wt hwt hwtw
-    obtain ⟨hI, hD, hE⟩ := hαw w hw0 hwb wt hwt hwtw
-    have hpt : (fun x => dot ({x | |u x| < k}.indicator (fun x => a x (G x)) x)
-        (WithLp.ofLp (w.grad x))) = {x | |u x| < k}.indicator
-          (fun x => dot (a x (G x)) (WithLp.ofLp (w.grad x))) :=
-      funext fun x => DL1_dot_indicator_left _ (fun x => a x (G x))
-        (fun x => WithLp.ofLp (w.grad x)) x
-    have hI0 : (μd.restrict {x : ↥(Problem.dirichlet.carrier Ω) | ((-k : ℝ) : EReal) <
-        U (x : Fin n → ℝ) ∧ U (x : Fin n → ℝ) < (k : EReal)}).Integrable
-          (fun x => wt (x : Fin n → ℝ)) := by
-      rw [← hin]
-      exact hI.restrict
-    have hIp : (βp : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure.Integrable
-        (fun x => wt (x : Fin n → ℝ)) := by
-      rw [hβp]
-      exact hI.restrict
-    have hIm : (βm : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure.Integrable
-        (fun x => wt (x : Fin n → ℝ)) := by
-      rw [hβm]
-      exact hI.restrict.neg_vectorMeasure
-    have hIp' : Integrable (fun x : ↥(Problem.dirichlet.carrier Ω) => wt x)
-        (βp : Measure ↥(Problem.dirichlet.carrier Ω)) := by
-      have := hIp
-      rw [VectorMeasure.Integrable, Measure.variation_toSignedMeasure] at this
-      exact this
-    have hIm' : Integrable (fun x : ↥(Problem.dirichlet.carrier Ω) => wt x)
-        (βm : Measure ↥(Problem.dirichlet.carrier Ω)) := by
-      have := hIm
-      rw [VectorMeasure.Integrable, Measure.variation_toSignedMeasure] at this
-      exact this
-    refine ⟨hpt ▸ hD, hI0, hIp', hIm', ?_⟩
-    rw [← hpt, ← hE, hdec, VectorMeasure.integral_sub_vectorMeasure (hI0.add_vectorMeasure hIp) hIm,
-      VectorMeasure.integral_add_vectorMeasure hI0 hIp, VectorMeasure.integral_toSignedMeasure,
-      VectorMeasure.integral_toSignedMeasure]
-  · -- `βp` on smooth tests
-    intro ψ h1 h2 h3
-    have hid := (DL1_up_identity hν hcoer hP hk α hαd hαw h1 h2 h3 (hαψ ψ h1 h2 h3).2.1).1
-    rw [VectorMeasure.integral_indicator mSup, hupE] at hid
-    rw [← VectorMeasure.integral_toSignedMeasure, hβp, hid]
-  · -- `βm` on smooth tests
-    intro ψ h1 h2 h3
-    have hid := (DL1_down_identity hν hcoer hP hk α hαd hαw h1 h2 h3 (hαψ ψ h1 h2 h3).2.1).1
-    rw [VectorMeasure.integral_indicator mSdn, hdnE] at hid
-    rw [← VectorMeasure.integral_toSignedMeasure, hβm, VectorMeasure.integral_neg_vectorMeasure,
-      hid]
-    ring
-  · rw [hβpE _ MeasurableSet.univ, Set.univ_inter, ← hSupE, M1]
-  · rw [hβmE _ MeasurableSet.univ, Set.univ_inter, ← hSdnE, M2]
-    ring
+  exact DL1_level_of_signed_measure hν hP hk hcoer hαψ hαd hαw mS0 mSup mSdn mEup mEdn
+    hin hupE hdnE
 
 end PLaplace.DMOP

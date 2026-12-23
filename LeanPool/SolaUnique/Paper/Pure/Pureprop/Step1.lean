@@ -55,7 +55,6 @@ private theorem restrict_carrier (hΩb : Bornology.IsBounded (Ω : Set (Fin n �
     have hae : ∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), x ∉ frontier (Ω : Set (Fin n → ℝ)) :=
       ae_iff.2 (by simpa only [not_not, Set.ofPred_mem_eq] using hfr)
     filter_upwards [hae] with x hx
-    apply propext
     exact ⟨fun h => by
       by_contra hn
       exact hx ⟨h, by rwa [Ω.isOpen.interior_eq]⟩, fun h => subset_closure h⟩

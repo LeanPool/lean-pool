@@ -163,7 +163,7 @@ theorem UT2_ball_energy (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
   have hηK : IsCompact (tsupport (η : (Fin n → ℝ) → ℝ)) := η.hasCompactSupport
   have hηts : tsupport (η : (Fin n → ℝ) → ℝ) ⊆ D := by
     rw [η.tsupport_eq]
-    exact (Metric.closedBall_subset_closedBall (by show 3 * r ≤ 4 * r; linarith)).trans hball
+    exact (Metric.closedBall_subset_closedBall (by change 3 * r ≤ 4 * r; linarith)).trans hball
   have hη1 : ∀ x ∈ (W : Set (Fin n → ℝ)), η x = 1 := fun x hx =>
     η.one_of_mem_closedBall (Metric.ball_subset_closedBall hx)
   have hDηc : Continuous fun x => len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p :=
@@ -208,7 +208,7 @@ theorem UT2_ball_energy (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
         _ ≤ ∫ x in (D : Set (Fin n → ℝ)), η x ^ p * len (H j x) ^ p :=
             setIntegral_mono_set hint1 (ae_of_all _ fun x =>
               mul_nonneg (Real.rpow_nonneg η.nonneg _) (Real.rpow_nonneg (PLaplace.len_nonneg _) _))
-              hWD.eventuallyLE
+              (ae_of_all _ hWD)
     have hup : ∫ x in (D : Set (Fin n → ℝ)),
           (M + 1 - h j x) ^ p * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p ≤
         (M + 1 - m) ^ p *

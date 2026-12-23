@@ -107,25 +107,26 @@ theorem DT9_surface_ge {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
           (WithLp.ofLp ⁻¹' T) := hausdorffMeasure_image_le_mul hflip k
     _ ≤ (A : ℝ≥0∞) ^ k * surfaceMeasure Ω T := by gcongr
 
-/-- The surface measure of a bounded Lipschitz domain with nonempty frontier is Ahlfors regular. -/
-theorem DT9_ahlfors (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩ : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
-    (hne : (frontier (Ω : Set (Fin n → ℝ))).Nonempty) :
-    ∃ C c r₀ : ℝ, DT9_Ahlfors (surfaceMeasure Ω) (frontier (Ω : Set (Fin n → ℝ))) C c r₀ := by
-  obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
-  obtain ⟨m, Ψ, A, hcov, hΨ⟩ := exists_boundary_charts Ω hb hΩ
+/-- A finite Lipschitz boundary-chart cover gives the upper surface-measure growth bound. -/
+private theorem surfaceMeasure_upper_of_charts {k m : ℕ}
+    (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
+    (Ψ : Fin m → OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ))
+    (A : ℝ≥0) (hcov : frontier (Ω : Set (Fin (k + 1) → ℝ)) ⊆ ⋃ j, (Ψ j).target)
+    (hΨ : ∀ j, (Ψ j).source =
+        (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ)) ∧
+      LipPair (Ψ j) A A ∧
+      ⇑(Ψ j) '' ((openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ)) ∩
+        {y | y (Fin.last k) = 0}) = (Ψ j).target ∩ frontier (Ω : Set (Fin (k + 1) → ℝ))) :
+    ∀ x r, 0 < r → surfaceMeasure Ω (closedBall x r) ≤
+      ENNReal.ofReal (m * (A : ℝ) ^ k * (4 * ((A : ℝ) + 1) * Real.sqrt ((k : ℝ) + 1)) ^ k *
+        r ^ (k + 1 - 1)) := by
   set F := frontier (Ω : Set (Fin (k + 1) → ℝ)) with hF
   set σ := surfaceMeasure Ω with hσ
-  set Q : Set (Fin (k + 1) → ℝ) := (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) :
-    Set (Fin (k + 1) → ℝ)) with hQ
   set ι : (Fin k → ℝ) → (Fin (k + 1) → ℝ) := fun y => Fin.insertNth (Fin.last k) 0 y with hι
   set A' : ℝ := (A : ℝ) + 1 with hA'
   have hA'0 : 0 < A' := by positivity
   have hAA' : (A : ℝ) ≤ A' := by linarith
   have hsq : 0 < Real.sqrt ((k : ℝ) + 1) := Real.sqrt_pos.2 (by positivity)
-  have hFc : IsCompact F := Metric.isCompact_of_isClosed_isBounded isClosed_frontier
-    (hb.closure.subset frontier_subset_closure)
   have hcompl : σ Fᶜ = 0 := by
     rw [hσ, surfaceMeasure, Measure.restrict_apply isClosed_frontier.measurableSet.compl,
       compl_inter_self, measure_empty]
@@ -133,7 +134,6 @@ theorem DT9_ahlfors (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     have := DT9_len_le z
     push_cast at this
     exact this
-  -- the upper bound
   set C : ℝ := m * (A : ℝ) ^ k * (4 * A' * Real.sqrt ((k : ℝ) + 1)) ^ k with hC
   have hC0 : 0 ≤ C := by positivity
   have hupper : ∀ x r, 0 < r → σ (closedBall x r) ≤ ENNReal.ofReal (C * r ^ (k + 1 - 1)) := by
@@ -142,7 +142,7 @@ theorem DT9_ahlfors (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     have hj : ∀ j, σ (closedBall x r ∩ (Ψ j).target) ≤
         (A : ℝ≥0∞) ^ k * ENNReal.ofReal ((4 * A' * Real.sqrt ((k : ℝ) + 1) * r) ^ k) := by
       intro j
-      obtain ⟨hsrc, hlip, -, hface, -⟩ := hΨ j
+      obtain ⟨hsrc, hlip, hface⟩ := hΨ j
       have h1 := surfaceMeasure_lintegral_le Ω (Ψ j) A hsrc hlip hface
         ((closedBall x r).indicator (1 : (Fin (k + 1) → ℝ) → ℝ≥0∞))
       rw [lintegral_indicator_one measurableSet_closedBall,
@@ -219,6 +219,40 @@ theorem DT9_ahlfors (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
           congr 1
           rw [hC, mul_pow (4 * A' * Real.sqrt ((k : ℝ) + 1)) r]
           ring
+  exact hupper
+
+/-- The surface measure of a bounded Lipschitz domain with nonempty frontier is Ahlfors regular. -/
+theorem DT9_ahlfors (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (hΩ : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
+    (hne : (frontier (Ω : Set (Fin n → ℝ))).Nonempty) :
+    ∃ C c r₀ : ℝ, DT9_Ahlfors (surfaceMeasure Ω) (frontier (Ω : Set (Fin n → ℝ))) C c r₀ := by
+  obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+  obtain ⟨m, Ψ, A, hcov, hΨ⟩ := exists_boundary_charts Ω hb hΩ
+  set F := frontier (Ω : Set (Fin (k + 1) → ℝ)) with hF
+  set σ := surfaceMeasure Ω with hσ
+  set Q : Set (Fin (k + 1) → ℝ) := (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) :
+    Set (Fin (k + 1) → ℝ)) with hQ
+  set ι : (Fin k → ℝ) → (Fin (k + 1) → ℝ) := fun y => Fin.insertNth (Fin.last k) 0 y with hι
+  set A' : ℝ := (A : ℝ) + 1 with hA'
+  have hA'0 : 0 < A' := by positivity
+  have hAA' : (A : ℝ) ≤ A' := by linarith
+  have hsq : 0 < Real.sqrt ((k : ℝ) + 1) := Real.sqrt_pos.2 (by positivity)
+  have hFc : IsCompact F := Metric.isCompact_of_isClosed_isBounded isClosed_frontier
+    (hb.closure.subset frontier_subset_closure)
+  have hcompl : σ Fᶜ = 0 := by
+    rw [hσ, surfaceMeasure, Measure.restrict_apply isClosed_frontier.measurableSet.compl,
+      compl_inter_self, measure_empty]
+  have hlen : ∀ z : Fin (k + 1) → ℝ, len z ≤ Real.sqrt ((k : ℝ) + 1) * ‖z‖ := fun z => by
+    have := DT9_len_le z
+    push_cast at this
+    exact this
+  -- the upper bound
+  set C : ℝ := m * (A : ℝ) ^ k * (4 * A' * Real.sqrt ((k : ℝ) + 1)) ^ k with hC
+  have hC0 : 0 ≤ C := by positivity
+  have hupper : ∀ x r, 0 < r → σ (closedBall x r) ≤ ENNReal.ofReal (C * r ^ (k + 1 - 1)) :=
+    surfaceMeasure_upper_of_charts Ω Ψ A hcov (fun j => ⟨(hΨ j).1, (hΨ j).2.1,
+      (hΨ j).2.2.2.1⟩)
   -- finiteness
   have hfin : IsFiniteMeasure σ := by
     obtain ⟨R, hR⟩ := hFc.isBounded.subset_closedBall (0 : Fin (k + 1) → ℝ)

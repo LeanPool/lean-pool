@@ -102,6 +102,232 @@ theorem U3_posPart_min_locJet {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → �
 
 /-! ### One step of the iteration -/
 
+private theorem U3_capped_iteration_bound
+    (n : ℕ)
+    (p : ℝ)
+    (hp1 : 1 < p)
+    (CS : ℝ)
+    (M : ℝ)
+    (A : ℝ)
+    (hCS : 0 < CS)
+    (hA : 0 ≤ A)
+    (Q : TopologicalSpace.Opens (Fin n → ℝ))
+    (hS : ∀ (w : (Fin n → ℝ) → ℝ) (H : (Fin n → ℝ) → Fin n → ℝ), MemSobolevLoc Q p hp1.le w H → ∀
+      (η : (Fin n → ℝ) → ℝ), ContDiff ℝ ∞ η → HasCompactSupport η → tsupport η ⊆ ↑Q → eLpNorm (fun
+      x => η x * w x) (ENNReal.ofReal (↑n * p / (↑n - p))) (volume.restrict ↑Q) ≤ ENNReal.ofReal
+      CS * eLpNorm (fun x => len (η x • H x + w x • fun i => (fderiv ℝ η x) (Pi.single i 1)))
+      (ENNReal.ofReal p) (volume.restrict ↑Q))
+    (v : (Fin n → ℝ) → ℝ)
+    (G : (Fin n → ℝ) → Fin n → ℝ)
+    (hv : MemSobolevLoc Q p hp1.le v G)
+    (x : Fin n → ℝ)
+    (r1 : ℝ)
+    (r0 : ℝ)
+    (l0 : ℝ)
+    (l1 : ℝ)
+    (hl : l0 < l1)
+    (hP1 : 1 ≤ ENNReal.ofReal p)
+    (hP0 : ENNReal.ofReal p ≠ 0)
+    (hPt : (ENNReal.ofReal p).toReal = p)
+    (hps : p ≤ ↑n * p / (↑n - p))
+    (hPs : (ENNReal.ofReal (↑n * p / (↑n - p))).toReal = ↑n * p / (↑n - p))
+    (hexp : 1 / p - 1 / (↑n * p / (↑n - p)) = 1 / (n : ℝ))
+    (B1 : Set (Fin n → ℝ))
+    (B1Definition : B1 = ↑(euclidBall x r1))
+    (B0 : Set (Fin n → ℝ))
+    (B0Definition : B0 = ↑(euclidBall x r0))
+    (hB1m : MeasurableSet B1)
+    (hB1B0 : B1 ⊆ B0)
+    (hB1Q : B1 ⊆ ↑Q)
+    (hvB1 : MemLp v (ENNReal.ofReal p) (volume.restrict B1))
+    (η : (Fin n → ℝ) → ℝ)
+    (hη : ContDiff ℝ ∞ η)
+    (hηc : HasCompactSupport η)
+    (hη0 : ∀ (y : Fin n → ℝ), 0 ≤ η y)
+    (L : ℝ)
+    (LDefinition : L = 2 * M / (r0 - r1))
+    (hηQ : tsupport η ⊆ ↑Q)
+    (hK : IsCompact (tsupport η))
+    (hKm : MeasurableSet (tsupport η))
+    (hηB1 : ∀ y ∈ B1, η y = 1)
+    (Dη : (Fin n → ℝ) → Fin n → ℝ)
+    (DηDefinition : Dη = fun y i => (fderiv ℝ η y) (Pi.single i 1))
+    (hDηK : ∀ y ∉ tsupport η, Dη y = 0)
+    (hDηc : Continuous Dη)
+    (g' : (Fin n → ℝ) → ℝ)
+    (g'Definition : g' = fun y => max (v y - l1) 0)
+    (g0 : (Fin n → ℝ) → ℝ)
+    (g0Definition : g0 = fun y => max (v y - l0) 0)
+    (H' : (Fin n → ℝ) → Fin n → ℝ)
+    (H'Definition : H' = fun y => if l1 < v y then G y else 0)
+    (X : (Fin n → ℝ) → ℝ)
+    (XDefinition : X = fun y => η y * len (H' y))
+    (Y : (Fin n → ℝ) → ℝ)
+    (YDefinition : Y = fun y => g' y * len (Dη y))
+    (N0 : ℝ≥0∞)
+    (N0Definition : N0 = eLpNorm g0 (ENNReal.ofReal p) (volume.restrict B0))
+    (hg'0 : ∀ (y : Fin n → ℝ), 0 ≤ g' y)
+    (hg00 : ∀ (y : Fin n → ℝ), 0 ≤ g0 y)
+    (hX0 : ∀ (y : Fin n → ℝ), 0 ≤ X y)
+    (hY0 : ∀ (y : Fin n → ℝ), 0 ≤ Y y)
+    (hpc : ∀ (c : ℝ), Continuous fun t => max (t - c) 0)
+    (hXY : eLpNorm X (ENNReal.ofReal p) (volume.restrict ↑Q) ≤ ENNReal.ofReal (A ^ (1 / p)) *
+      eLpNorm Y (ENNReal.ofReal p) (volume.restrict ↑Q))
+    (hYB : eLpNorm Y (ENNReal.ofReal p) (volume.restrict ↑Q) ≤ ENNReal.ofReal L * N0) :
+    eLpNorm g' (ENNReal.ofReal p) (volume.restrict B1) ≤ ENNReal.ofReal (CS * (A ^ (1 / p) + 1) *
+      L) * N0 * ((ENNReal.ofReal (l1 - l0))⁻¹ ^ p * N0 ^ p) ^ (1 / (n : ℝ)) := by
+  subst B1Definition
+  let B1 : Set (Fin n → ℝ) := ↑(euclidBall x r1)
+  subst B0Definition
+  let B0 : Set (Fin n → ℝ) := ↑(euclidBall x r0)
+  subst LDefinition
+  let L : ℝ := 2 * M / (r0 - r1)
+  subst DηDefinition
+  let Dη : (Fin n → ℝ) → Fin n → ℝ := fun y i => (fderiv ℝ η y) (Pi.single i 1)
+  subst g'Definition
+  let g' : (Fin n → ℝ) → ℝ := fun y => max (v y - l1) 0
+  subst g0Definition
+  let g0 : (Fin n → ℝ) → ℝ := fun y => max (v y - l0) 0
+  subst H'Definition
+  let H' : (Fin n → ℝ) → Fin n → ℝ := fun y => if l1 < v y then G y else 0
+  subst XDefinition
+  let X : (Fin n → ℝ) → ℝ := fun y => η y * len (H' y)
+  subst YDefinition
+  let Y : (Fin n → ℝ) → ℝ := fun y => g' y * len (Dη y)
+  subst N0Definition
+  let N0 : ℝ≥0∞ := eLpNorm g0 (ENNReal.ofReal p) (volume.restrict B0)
+  have hbound : ∀ N : ℕ, eLpNorm (fun y => min (g' y) (2 * ((N : ℝ) + 1))) (ENNReal.ofReal p)
+      (volume.restrict B1) ≤
+      ENNReal.ofReal CS * ((ENNReal.ofReal (A ^ (1 / p)) + 1) * (ENNReal.ofReal L * N0)) *
+        ((ENNReal.ofReal (l1 - l0))⁻¹ ^ p * N0 ^ p) ^ (1 / (n : ℝ)) := by
+    intro N
+    have hKN0 : (0 : ℝ) < (N : ℝ) + 1 := by positivity
+    have hjet := U3_posPart_min_locJet hp1.le hv l1 ((N : ℝ) + 1) hKN0
+    set KN : ℝ := (N : ℝ) + 1 with hKN
+    set wN : (Fin n → ℝ) → ℝ := fun y => min (g' y) (2 * KN) with hwN
+    set HN : (Fin n → ℝ) → (Fin n → ℝ) :=
+      fun y => if |v y - (l1 + KN)| < KN then G y else 0 with hHN
+    have hSN := hS wN HN hjet η hη hηc hηQ
+    have hwNK : MemLp wN (ENNReal.ofReal p) (volume.restrict (tsupport η)) :=
+      PLaplace.memLp_of_isCompact hjet.1 hK hηQ
+    have hHNK : MemLp HN (ENNReal.ofReal p) (volume.restrict (tsupport η)) :=
+      PLaplace.memLp_of_isCompact hjet.2.1 hK hηQ
+    -- the gradient of `η wN`
+    have hgm : AEStronglyMeasurable (fun y => len (η y • HN y + wN y • Dη y))
+        (volume.restrict (Q : Set (Fin n → ℝ))) := by
+      refine (PLaplace.aestronglyMeasurable_of_vanish hKm
+          (PLaplace.continuous_len.comp_aestronglyMeasurable
+        ((hη.continuous.aestronglyMeasurable.smul hHNK.aestronglyMeasurable).add
+          (hwNK.aestronglyMeasurable.smul hDηc.aestronglyMeasurable))) fun y hy => ?_).restrict
+      change len (η y • HN y + wN y • Dη y) = 0
+      have hzero : Dη y = 0 := hDηK y hy
+      rw [image_eq_zero_of_notMem_tsupport hy, hzero]
+      simp [PLaplace.len_zero]
+    have hgrad : eLpNorm (fun y => len (η y • HN y + wN y • Dη y)) (ENNReal.ofReal p)
+        (volume.restrict (Q : Set (Fin n → ℝ))) ≤
+        (ENNReal.ofReal (A ^ (1 / p)) + 1) * (ENNReal.ofReal L * N0) := by
+      have hpt : ∀ y, ‖len (η y • HN y + wN y • Dη y)‖ ≤ ‖(X + Y) y‖ := by
+        intro y
+        rw [Real.norm_of_nonneg (PLaplace.len_nonneg _), Pi.add_apply,
+          Real.norm_of_nonneg (add_nonneg (hX0 y) (hY0 y))]
+        refine (PLaplace.len_add_le _ _).trans ?_
+        rw [PLaplace.len_smul, PLaplace.len_smul, abs_of_nonneg (hη0 y),
+          abs_of_nonneg (le_min (hg'0 y) (by linarith))]
+        refine add_le_add (mul_le_mul_of_nonneg_left ?_ (hη0 y))
+          (mul_le_mul_of_nonneg_right (min_le_left _ _) (PLaplace.len_nonneg _))
+        simp only [hHN]
+        split_ifs with h1 h2 h2
+        · exact le_rfl
+        · exact absurd (by linarith [(abs_lt.1 h1).1]) h2
+        · rw [PLaplace.len_zero]
+          exact PLaplace.len_nonneg _
+        · exact le_rfl
+      calc eLpNorm (fun y => len (η y • HN y + wN y • Dη y)) (ENNReal.ofReal p)
+            (volume.restrict (Q : Set (Fin n → ℝ)))
+          ≤ eLpNorm (X + Y) (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) :=
+            eLpNorm_mono hgm hpt
+        _ ≤ eLpNorm X (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) +
+            eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) :=
+            eLpNorm_add_le hP1
+        _ ≤ ENNReal.ofReal (A ^ (1 / p)) *
+              eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) +
+            eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) :=
+            add_le_add hXY le_rfl
+        _ = (ENNReal.ofReal (A ^ (1 / p)) + 1) *
+              eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) := by ring
+        _ ≤ (ENNReal.ofReal (A ^ (1 / p)) + 1) * (ENNReal.ofReal L * N0) := by gcongr
+    -- Hölder on `{v > l₁}` and Chebyshev
+    set S : Set (Fin n → ℝ) := {y | l1 < v y} with hSdef
+    have hwNm : AEStronglyMeasurable (fun y => η y * wN y) (volume.restrict B1) :=
+      hη.continuous.aestronglyMeasurable.mul
+        (((hpc l1).min continuous_const).comp_aestronglyMeasurable hvB1.aestronglyMeasurable)
+    have e1 : eLpNorm wN (ENNReal.ofReal p) (volume.restrict B1) =
+        eLpNorm (fun y => η y * wN y) (ENNReal.ofReal p) (volume.restrict B1) :=
+      eLpNorm_congr_ae (ae_restrict_of_forall_mem hB1m fun y hy => by
+        change wN y = η y * wN y
+        rw [hηB1 y hy, one_mul])
+    have hsupp : Function.support (fun y => η y * wN y) ⊆ S := by
+      intro y hy
+      by_contra h
+      apply hy
+      have h' : ¬ l1 < v y := h
+      have h0 : g' y = 0 := max_eq_right (by linarith [not_lt.1 h'])
+      change η y * min (g' y) (2 * KN) = 0
+      rw [h0, min_eq_left (by linarith), mul_zero]
+    have e2 : eLpNorm (fun y => η y * wN y) (ENNReal.ofReal p) (volume.restrict B1) =
+        eLpNorm (fun y => η y * wN y) (ENNReal.ofReal p) ((volume.restrict B1).restrict S) :=
+      (eLpNorm_restrict_eq_of_support_subset hwNm hsupp).symm
+    have hHol := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := (volume.restrict B1).restrict S)
+      (ENNReal.ofReal_le_ofReal hps) hwNm.restrict
+    rw [hPt, hPs, hexp, Measure.restrict_apply_univ] at hHol
+    have hmono : eLpNorm (fun y => η y * wN y) (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+        ((volume.restrict B1).restrict S) ≤
+        eLpNorm (fun y => η y * wN y) (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+          (volume.restrict (Q : Set (Fin n → ℝ))) :=
+      eLpNorm_mono_measure _ (Measure.restrict_le_self.trans (Measure.restrict_mono hB1Q le_rfl))
+    have hcheb : volume.restrict B1 S ≤ (ENNReal.ofReal (l1 - l0))⁻¹ ^ p * N0 ^ p := by
+      have hε : ENNReal.ofReal (l1 - l0) ≠ 0 := (ENNReal.ofReal_pos.2 (by linarith)).ne'
+      have h := meas_ge_le_mul_pow_eLpNorm_eNorm (volume.restrict B0) hP0 ENNReal.ofReal_ne_top
+        (f := g0) hε (fun h => absurd h ENNReal.ofReal_ne_top)
+      rw [hPt] at h
+      refine le_trans ?_ h
+      refine (Measure.le_iff'.1 (Measure.restrict_mono hB1B0 le_rfl) S).trans
+        (measure_mono fun y hy => ?_)
+      have hy' : l1 < v y := hy
+      change ENNReal.ofReal (l1 - l0) ≤ ‖g0 y‖ₑ
+      rw [Real.eNorm_eq_ofReal (hg00 y)]
+      exact ENNReal.ofReal_le_ofReal (le_max_of_le_left (by linarith))
+    calc eLpNorm (fun y => min (g' y) (2 * KN)) (ENNReal.ofReal p) (volume.restrict B1)
+        = eLpNorm (fun y => η y * wN y) (ENNReal.ofReal p) ((volume.restrict B1).restrict S) :=
+          e1.trans e2
+      _ ≤ eLpNorm (fun y => η y * wN y) (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+            ((volume.restrict B1).restrict S) * volume.restrict B1 S ^ (1 / (n : ℝ)) := hHol
+      _ ≤ ENNReal.ofReal CS * ((ENNReal.ofReal (A ^ (1 / p)) + 1) * (ENNReal.ofReal L * N0)) *
+            ((ENNReal.ofReal (l1 - l0))⁻¹ ^ p * N0 ^ p) ^ (1 / (n : ℝ)) := by
+          gcongr
+          exact hmono.trans (hSN.trans (mul_le_mul' le_rfl hgrad))
+  -- Fatou as the truncation height tends to infinity
+  have hlim : ∀ y, Tendsto (fun N : ℕ => min (g' y) (2 * ((N : ℝ) + 1))) atTop (𝓝 (g' y)) := by
+    intro y
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_ge_atTop ⌈g' y⌉₊] with N hN
+    have h1 : g' y ≤ N := (Nat.le_ceil _).trans (by exact_mod_cast hN)
+    have h2 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+    exact (min_eq_left (by linarith)).symm
+  have hmeasN : ∀ N : ℕ, AEStronglyMeasurable (fun y => min (g' y) (2 * ((N : ℝ) + 1)))
+      (volume.restrict B1) := fun N =>
+    ((hpc l1).min continuous_const).comp_aestronglyMeasurable hvB1.aestronglyMeasurable
+  have hg'm : AEStronglyMeasurable g' (volume.restrict B1) :=
+    (hpc l1).comp_aestronglyMeasurable hvB1.aestronglyMeasurable
+  have hF := Lp.eLpNorm_lim_le_liminf_eLpNorm (p := ENNReal.ofReal p) hmeasN g' hg'm
+    (ae_of_all _ hlim)
+  refine hF.trans ((liminf_le_of_frequently_le' (Frequently.of_forall hbound)).trans
+    (le_of_eq ?_))
+  rw [ENNReal.ofReal_mul (mul_nonneg hCS.le (add_nonneg (Real.rpow_nonneg hA _) zero_le_one)),
+    ENNReal.ofReal_mul hCS.le, ENNReal.ofReal_add (Real.rpow_nonneg hA _) zero_le_one,
+    ENNReal.ofReal_one]
+  ring
+
 /-- One De Giorgi step between the radii `r₁ < r₀` and the levels `l₀ < l₁`: with a cutoff `η`
 between `B_{r₁}` and `B_{(r₀ + r₁)/2}`, the Sobolev inequality for `η min((v - l₁)₊, 2K)`, the
 energy bound, Hölder on `{v > l₁}`, Chebyshev, and Fatou as `K → ∞` give
@@ -296,136 +522,9 @@ theorem U3_step {n : ℕ} {p : ℝ} (hp1 : 1 < p) (hpn : p < (n : ℝ)) {CS M A 
           rw [eLpNorm_const_smul, eLpNorm_indicator_eq_eLpNorm_restrict hB0m.nullMeasurableSet,
             Real.eNorm_eq_ofReal hL0]
   -- the truncated levels
-  have hbound : ∀ N : ℕ, eLpNorm (fun y => min (g' y) (2 * ((N : ℝ) + 1))) (ENNReal.ofReal p)
-      (volume.restrict B1) ≤
-      ENNReal.ofReal CS * ((ENNReal.ofReal (A ^ (1 / p)) + 1) * (ENNReal.ofReal L * N0)) *
-        ((ENNReal.ofReal (l1 - l0))⁻¹ ^ p * N0 ^ p) ^ (1 / (n : ℝ)) := by
-    intro N
-    have hKN0 : (0 : ℝ) < (N : ℝ) + 1 := by positivity
-    have hjet := U3_posPart_min_locJet hp1.le hv l1 ((N : ℝ) + 1) hKN0
-    set KN : ℝ := (N : ℝ) + 1 with hKN
-    set wN : (Fin n → ℝ) → ℝ := fun y => min (g' y) (2 * KN) with hwN
-    set HN : (Fin n → ℝ) → (Fin n → ℝ) :=
-      fun y => if |v y - (l1 + KN)| < KN then G y else 0 with hHN
-    have hSN := hS wN HN hjet η hη hηc hηQ
-    have hwNK : MemLp wN (ENNReal.ofReal p) (volume.restrict (tsupport η)) :=
-      PLaplace.memLp_of_isCompact hjet.1 hK hηQ
-    have hHNK : MemLp HN (ENNReal.ofReal p) (volume.restrict (tsupport η)) :=
-      PLaplace.memLp_of_isCompact hjet.2.1 hK hηQ
-    -- the gradient of `η wN`
-    have hgm : AEStronglyMeasurable (fun y => len (η y • HN y + wN y • Dη y))
-        (volume.restrict (Q : Set (Fin n → ℝ))) := by
-      refine (PLaplace.aestronglyMeasurable_of_vanish hKm
-          (PLaplace.continuous_len.comp_aestronglyMeasurable
-        ((hη.continuous.aestronglyMeasurable.smul hHNK.aestronglyMeasurable).add
-          (hwNK.aestronglyMeasurable.smul hDηc.aestronglyMeasurable))) fun y hy => ?_).restrict
-      change len (η y • HN y + wN y • Dη y) = 0
-      rw [image_eq_zero_of_notMem_tsupport hy, hDηK y hy]
-      simp [PLaplace.len_zero]
-    have hgrad : eLpNorm (fun y => len (η y • HN y + wN y • Dη y)) (ENNReal.ofReal p)
-        (volume.restrict (Q : Set (Fin n → ℝ))) ≤
-        (ENNReal.ofReal (A ^ (1 / p)) + 1) * (ENNReal.ofReal L * N0) := by
-      have hpt : ∀ y, ‖len (η y • HN y + wN y • Dη y)‖ ≤ ‖(X + Y) y‖ := by
-        intro y
-        rw [Real.norm_of_nonneg (PLaplace.len_nonneg _), Pi.add_apply,
-          Real.norm_of_nonneg (add_nonneg (hX0 y) (hY0 y))]
-        refine (PLaplace.len_add_le _ _).trans ?_
-        rw [PLaplace.len_smul, PLaplace.len_smul, abs_of_nonneg (hη0 y),
-          abs_of_nonneg (le_min (hg'0 y) (by linarith))]
-        refine add_le_add (mul_le_mul_of_nonneg_left ?_ (hη0 y))
-          (mul_le_mul_of_nonneg_right (min_le_left _ _) (PLaplace.len_nonneg _))
-        simp only [hHN, hH']
-        split_ifs with h1 h2 h2
-        · exact le_rfl
-        · exact absurd (by linarith [(abs_lt.1 h1).1]) h2
-        · rw [PLaplace.len_zero]
-          exact PLaplace.len_nonneg _
-        · exact le_rfl
-      calc eLpNorm (fun y => len (η y • HN y + wN y • Dη y)) (ENNReal.ofReal p)
-            (volume.restrict (Q : Set (Fin n → ℝ)))
-          ≤ eLpNorm (X + Y) (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) :=
-            eLpNorm_mono hgm hpt
-        _ ≤ eLpNorm X (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) +
-            eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) :=
-            eLpNorm_add_le hP1
-        _ ≤ ENNReal.ofReal (A ^ (1 / p)) *
-              eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) +
-            eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) :=
-            add_le_add hXY le_rfl
-        _ = (ENNReal.ofReal (A ^ (1 / p)) + 1) *
-              eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) := by ring
-        _ ≤ (ENNReal.ofReal (A ^ (1 / p)) + 1) * (ENNReal.ofReal L * N0) := by gcongr
-    -- Hölder on `{v > l₁}` and Chebyshev
-    set S : Set (Fin n → ℝ) := {y | l1 < v y} with hSdef
-    have hwNm : AEStronglyMeasurable (fun y => η y * wN y) (volume.restrict B1) :=
-      hη.continuous.aestronglyMeasurable.mul
-        (((hpc l1).min continuous_const).comp_aestronglyMeasurable hvB1.aestronglyMeasurable)
-    have e1 : eLpNorm wN (ENNReal.ofReal p) (volume.restrict B1) =
-        eLpNorm (fun y => η y * wN y) (ENNReal.ofReal p) (volume.restrict B1) :=
-      eLpNorm_congr_ae (ae_restrict_of_forall_mem hB1m fun y hy => by
-        change wN y = η y * wN y
-        rw [hηB1 y hy, one_mul])
-    have hsupp : Function.support (fun y => η y * wN y) ⊆ S := by
-      intro y hy
-      by_contra h
-      apply hy
-      have h' : ¬ l1 < v y := h
-      have h0 : g' y = 0 := max_eq_right (by linarith [not_lt.1 h'])
-      change η y * min (g' y) (2 * KN) = 0
-      rw [h0, min_eq_left (by linarith), mul_zero]
-    have e2 : eLpNorm (fun y => η y * wN y) (ENNReal.ofReal p) (volume.restrict B1) =
-        eLpNorm (fun y => η y * wN y) (ENNReal.ofReal p) ((volume.restrict B1).restrict S) :=
-      (eLpNorm_restrict_eq_of_support_subset hwNm hsupp).symm
-    have hHol := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := (volume.restrict B1).restrict S)
-      (ENNReal.ofReal_le_ofReal hps) hwNm.restrict
-    rw [hPt, hPs, hexp, Measure.restrict_apply_univ] at hHol
-    have hmono : eLpNorm (fun y => η y * wN y) (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
-        ((volume.restrict B1).restrict S) ≤
-        eLpNorm (fun y => η y * wN y) (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
-          (volume.restrict (Q : Set (Fin n → ℝ))) :=
-      eLpNorm_mono_measure _ (Measure.restrict_le_self.trans (Measure.restrict_mono hB1Q le_rfl))
-    have hcheb : volume.restrict B1 S ≤ (ENNReal.ofReal (l1 - l0))⁻¹ ^ p * N0 ^ p := by
-      have hε : ENNReal.ofReal (l1 - l0) ≠ 0 := (ENNReal.ofReal_pos.2 (by linarith)).ne'
-      have h := meas_ge_le_mul_pow_eLpNorm_eNorm (volume.restrict B0) hP0 ENNReal.ofReal_ne_top
-        (f := g0) hε (fun h => absurd h ENNReal.ofReal_ne_top)
-      rw [hPt] at h
-      refine le_trans ?_ h
-      refine (Measure.le_iff'.1 (Measure.restrict_mono hB1B0 le_rfl) S).trans
-        (measure_mono fun y hy => ?_)
-      have hy' : l1 < v y := hy
-      change ENNReal.ofReal (l1 - l0) ≤ ‖g0 y‖ₑ
-      rw [Real.eNorm_eq_ofReal (hg00 y)]
-      exact ENNReal.ofReal_le_ofReal (le_max_of_le_left (by linarith))
-    calc eLpNorm (fun y => min (g' y) (2 * KN)) (ENNReal.ofReal p) (volume.restrict B1)
-        = eLpNorm (fun y => η y * wN y) (ENNReal.ofReal p) ((volume.restrict B1).restrict S) :=
-          e1.trans e2
-      _ ≤ eLpNorm (fun y => η y * wN y) (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
-            ((volume.restrict B1).restrict S) * volume.restrict B1 S ^ (1 / (n : ℝ)) := hHol
-      _ ≤ ENNReal.ofReal CS * ((ENNReal.ofReal (A ^ (1 / p)) + 1) * (ENNReal.ofReal L * N0)) *
-            ((ENNReal.ofReal (l1 - l0))⁻¹ ^ p * N0 ^ p) ^ (1 / (n : ℝ)) := by
-          gcongr
-          exact hmono.trans (hSN.trans (mul_le_mul' le_rfl hgrad))
-  -- Fatou as the truncation height tends to infinity
-  have hlim : ∀ y, Tendsto (fun N : ℕ => min (g' y) (2 * ((N : ℝ) + 1))) atTop (𝓝 (g' y)) := by
-    intro y
-    refine tendsto_const_nhds.congr' ?_
-    filter_upwards [eventually_ge_atTop ⌈g' y⌉₊] with N hN
-    have h1 : g' y ≤ N := (Nat.le_ceil _).trans (by exact_mod_cast hN)
-    have h2 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-    exact (min_eq_left (by linarith)).symm
-  have hmeasN : ∀ N : ℕ, AEStronglyMeasurable (fun y => min (g' y) (2 * ((N : ℝ) + 1)))
-      (volume.restrict B1) := fun N =>
-    ((hpc l1).min continuous_const).comp_aestronglyMeasurable hvB1.aestronglyMeasurable
-  have hg'm : AEStronglyMeasurable g' (volume.restrict B1) :=
-    (hpc l1).comp_aestronglyMeasurable hvB1.aestronglyMeasurable
-  have hF := Lp.eLpNorm_lim_le_liminf_eLpNorm (p := ENNReal.ofReal p) hmeasN g' hg'm
-    (ae_of_all _ hlim)
-  refine hF.trans ((liminf_le_of_frequently_le' (Frequently.of_forall hbound)).trans
-    (le_of_eq ?_))
-  rw [ENNReal.ofReal_mul (mul_nonneg hCS.le (add_nonneg (Real.rpow_nonneg hA _) zero_le_one)),
-    ENNReal.ofReal_mul hCS.le, ENNReal.ofReal_add (Real.rpow_nonneg hA _) zero_le_one,
-    ENNReal.ofReal_one]
-  ring
+  exact U3_capped_iteration_bound n p hp1 CS M A hCS hA Q hS v G hv x r1 r0 l0 l1 hl hP1 hP0 hPt
+    hps hPs hexp B1 rfl B0 rfl hB1m hB1B0 hB1Q hvB1 η hη hηc hη0 L rfl hηQ hK hKm hηB1 Dη rfl hDηK
+    hDηc g' rfl g0 rfl H' hH' X rfl Y rfl N0 rfl hg'0 hg00 hX0 hY0 hpc hXY hYB
 
 /-! ### Real-valued bookkeeping -/
 
@@ -589,21 +688,10 @@ theorem essSup_posPart_le_rpow_mean (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (
   refine ⟨hint, ?_⟩
   -- the mean and the volume of the ball
   set m : ℝ := ⨍ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ p with hm
-  have hxB : x ∈ (euclidBall x σ : Set (Fin n → ℝ)) := by
-    rw [PLaplace.mem_euclidBall_iff, sub_self, PLaplace.len_zero]
-    exact hσ
-  have hBball : (euclidBall x σ : Set (Fin n → ℝ)) ⊆ Metric.ball x σ := fun y hy =>
-    Metric.mem_ball.2 (lt_of_le_of_lt ((dist_eq_norm y x).symm ▸ PLaplace.norm_le_len (y - x))
-      (PLaplace.mem_euclidBall_iff.1 hy))
-  have hVle' : volume (euclidBall x σ : Set (Fin n → ℝ)) ≤ ENNReal.ofReal ((2 * σ) ^ n) := by
-    refine (measure_mono hBball).trans (le_of_eq ?_)
-    rw [Real.volume_pi_ball x hσ, Fintype.card_fin]
-  have hVpos' : 0 < volume (euclidBall x σ : Set (Fin n → ℝ)) :=
-    (euclidBall x σ).isOpen.measure_pos volume ⟨x, hxB⟩
   have hVpos : 0 < volume.real (euclidBall x σ : Set (Fin n → ℝ)) :=
-    ENNReal.toReal_pos hVpos'.ne' (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hVle')
-  have hVle : volume.real (euclidBall x σ : Set (Fin n → ℝ)) ≤ (2 * σ) ^ n :=
-    ENNReal.toReal_le_of_le_ofReal (by positivity) hVle'
+    ENNReal.toReal_pos (PLaplace.volume_euclidBall_ne_zero x hσ)
+      (PLaplace.volume_euclidBall_lt_top x hσ).ne
+  have hVle := PLaplace.real_volume_euclidBall_le x hσ
   have hInt0 : 0 ≤ ∫ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ p :=
     integral_nonneg fun y => Real.rpow_nonneg (le_max_right _ _) _
   have hIm : ∫ y in (euclidBall x σ : Set (Fin n → ℝ)), max (v y) 0 ^ p =

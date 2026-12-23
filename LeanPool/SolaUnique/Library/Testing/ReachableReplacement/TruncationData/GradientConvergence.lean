@@ -196,12 +196,10 @@ theorem RR4_trunc_sub {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [F
   refine ⟨⟨zt, RR4_truncW_mem_zero h hh (y - w).2 hzt⟩, ?_, ?_⟩
   · filter_upwards [hzt.1, Lp.coeFn_sub (y : SobolevSpace Ω p).value
       (w : SobolevSpace Ω p).value] with x h1 h2
-    change zt.value x = _
     rw [h1, e, h2, Pi.sub_apply]
   · filter_upwards [hzt.2, Lp.coeFn_sub (y : SobolevSpace Ω p).value
       (w : SobolevSpace Ω p).value, Lp.coeFn_sub (y : SobolevSpace Ω p).grad
       (w : SobolevSpace Ω p).grad] with x h1 h2 h3
-    change zt.grad x = _
     rw [h1, e, e', h2, h3, Pi.sub_apply, Pi.sub_apply]
 
 /-- The remainder of the defect estimate: `∫ a(x, D T_k u)·D T_h(v j - T_k u) → 0`. The tests

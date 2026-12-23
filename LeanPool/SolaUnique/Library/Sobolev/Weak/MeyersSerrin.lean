@@ -406,10 +406,10 @@ theorem W2_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} (hr : 
     exact ⟨(hfF m N (by omega) y hm).symm, hUsum m N (by omega) y hm⟩
   · have hfdc : ContinuousOn (fun x => fderiv ℝ f x (Pi.single i 1)) Ω :=
       (hfC.continuousOn_fderiv_of_isOpen Ω.isOpen (by simp)).clm_apply continuousOn_const
+    have hsm (j : ℕ) := contDiff_mollifyAtLevel (kk j) ((hHp j i).locallyIntegrable hp1)
     refine W2_error_of_sum hp1 η (a := fun j => mollifyAtLevel (kk j) (H j i))
       (b := fun j => H j i) (u := fun x => fderiv ℝ f x (Pi.single i 1)) (v := G i)
-      (fun j =>
-        (contDiff_mollifyAtLevel _ ((hHp j i).locallyIntegrable hp1)).continuous.aestronglyMeasurable)
+      (fun j => (hsm j).continuous.aestronglyMeasurable)
       (fun j => (hHm j i).aestronglyMeasurable)
       (hfdc.aestronglyMeasurable hΩm) (hGm i).aestronglyMeasurable
       (fun j => hkH j i) hsumη ?_

@@ -270,7 +270,6 @@ theorem DP3_energy {n : ℕ} (hn : 2 ≤ n)
       (isPolar_mono ?_ hqe)
     rintro _ ⟨x, hx, rfl⟩
     refine ⟨x.2, fun h => hx ?_⟩
-    change |wt (x : Fin n → ℝ)| ≤ k
     rw [h]
     exact DP3_abs_toReal_clamp_le hk _
   have hright := DP3_integral_le_variation μ μd (μp : Measure ↥(Problem.dirichlet.carrier Ω))

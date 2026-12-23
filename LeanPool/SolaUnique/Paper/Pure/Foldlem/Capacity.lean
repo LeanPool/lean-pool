@@ -411,7 +411,7 @@ private theorem representative_eq {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k
       exact hxE ⟨hxO, Or.inl ⟨(hO.2.1 hxO).2, hn⟩⟩
     have hxlim : Tendsto (fun j => v j x) atTop (𝓝 (f x)) := by
       rw [hxF]
-      by_contra! hn
+      by_contra hn
       exact hxE ⟨hxO, Or.inr ⟨Set.mem_univ _, hn⟩⟩
     have heval (g : (Fin (k + 1) → ℝ) → ℝ) : fold g y = g x := by
       change foldFunction Ω Ψ O hO g y = g x

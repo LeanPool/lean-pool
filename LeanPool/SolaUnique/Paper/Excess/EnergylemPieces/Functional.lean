@@ -37,22 +37,22 @@ local notation "W[" n "," p "]" => SobolevSpace (⊤ : Opens (Fin n → ℝ)) p
     Set (SobolevSpace (⊤ : Opens (Fin n → ℝ)) p) :=
   {v | ∀ᵐ x ∂volume, 0 ≤ v.value x}
 
-private theorem repExists (hp : 2 < p) (hpn : p < n) (v : W[n, p]) :
+private theorem repExists (hp : 2 < p) (hpn : p < n) (v : W[n,p]) :
     ∃ f : (Fin n → ℝ) → ℝ, IsQuasiContinuousRep p v f := by
   obtain ⟨f, hf, _⟩ := (lem_qc.whole_precise hp hpn v).1
   exact ⟨f, hf⟩
 
-private noncomputable def rep (hp : 2 < p) (hpn : p < n) (v : W[n, p]) : (Fin n → ℝ) → ℝ :=
+private noncomputable def rep (hp : 2 < p) (hpn : p < n) (v : W[n,p]) : (Fin n → ℝ) → ℝ :=
   (repExists hp hpn v).choose
 
-private theorem rep_spec (hp : 2 < p) (hpn : p < n) (v : W[n, p]) :
+private theorem rep_spec (hp : 2 < p) (hpn : p < n) (v : W[n,p]) :
     IsQuasiContinuousRep p v (rep hp hpn v) :=
   (repExists hp hpn v).choose_spec
 
 /-- The penalized energy from the proof of Lemma `energylem-pieces`. Its value on the cone is
 independent of the choice of quasi continuous representative. -/
 noncomputable def penalizedEnergy (hp : 2 < p) (hpn : p < n)
-    (ϖ : Measure (Fin n → ℝ)) (s : ℝ) (v : W[n, p]) : ℝ :=
+    (ϖ : Measure (Fin n → ℝ)) (s : ℝ) (v : W[n,p]) : ℝ :=
   ‖v‖ ^ p / p + s * ∫ x, max (1 - rep hp hpn v x) 0 ∂ϖ
 
 private theorem ae_of_qe (hp : 1 < p) {ϖ : Measure (Fin n → ℝ)}
@@ -63,7 +63,7 @@ private theorem ae_of_qe (hp : 1 < p) {ϖ : Measure (Fin n → ℝ)}
 
 private theorem ae_eq_reps (hp : 2 < p) (hpn : p < n) {ϖ : Measure (Fin n → ℝ)}
     (hϖ : ∀ E : Set (Fin n → ℝ), MeasurableSet E → IsPolar p E → ϖ E = 0)
-    {v : W[n, p]} {f g : (Fin n → ℝ) → ℝ}
+    {v : W[n,p]} {f g : (Fin n → ℝ) → ℝ}
     (hf : IsQuasiContinuousRep p v f) (hg : IsQuasiContinuousRep p v g) : f =ᵐ[ϖ] g := by
   have h := (A1.{0} hp hpn).2.2.1 ⊤ f g hf.1 hg.1
     (by simpa using hf.2.trans hg.2.symm)
@@ -71,7 +71,7 @@ private theorem ae_eq_reps (hp : 2 < p) (hpn : p < n) {ϖ : Measure (Fin n → �
 
 private theorem ae_nonneg_rep (hp : 2 < p) (hpn : p < n) {ϖ : Measure (Fin n → ℝ)}
     (hϖ : ∀ E : Set (Fin n → ℝ), MeasurableSet E → IsPolar p E → ϖ E = 0)
-    {v : W[n, p]} (hv : v ∈ positiveCone n p) {f : (Fin n → ℝ) → ℝ}
+    {v : W[n,p]} (hv : v ∈ positiveCone n p) {f : (Fin n → ℝ) → ℝ}
     (hf : IsQuasiContinuousRep p v f) : ∀ᵐ x ∂ϖ, 0 ≤ f x := by
   have hmax : IsQuasiContinuousRep p v (fun x => max (f x) 0) := by
     constructor
@@ -86,7 +86,7 @@ private theorem ae_nonneg_rep (hp : 2 < p) (hpn : p < n) {ϖ : Measure (Fin n �
 private theorem penalty_integrable (hp : 2 < p) (hpn : p < n)
     {ϖ : Measure (Fin n → ℝ)} [IsFiniteMeasure ϖ]
     (hϖ : ∀ E : Set (Fin n → ℝ), MeasurableSet E → IsPolar p E → ϖ E = 0)
-    {v : W[n, p]} (hv : v ∈ positiveCone n p) {f : (Fin n → ℝ) → ℝ}
+    {v : W[n,p]} (hv : v ∈ positiveCone n p) {f : (Fin n → ℝ) → ℝ}
     (hf : IsQuasiContinuousRep p v f) :
     Integrable (fun x => max (1 - f x) 0) ϖ ∧
       ∀ᵐ x ∂ϖ, ‖max (1 - f x) 0‖ ≤ (1 : ℝ) := by
@@ -103,7 +103,7 @@ private theorem penalty_integrable (hp : 2 < p) (hpn : p < n)
 private theorem energy_eq_rep (hp : 2 < p) (hpn : p < n)
     {ϖ : Measure (Fin n → ℝ)}
     (hϖ : ∀ E : Set (Fin n → ℝ), MeasurableSet E → IsPolar p E → ϖ E = 0)
-    (s : ℝ) {v : W[n, p]} {f : (Fin n → ℝ) → ℝ} (hf : IsQuasiContinuousRep p v f) :
+    (s : ℝ) {v : W[n,p]} {f : (Fin n → ℝ) → ℝ} (hf : IsQuasiContinuousRep p v f) :
     penalizedEnergy hp hpn ϖ s v = ‖v‖ ^ p / p + s * ∫ x, max (1 - f x) 0 ∂ϖ := by
   unfold penalizedEnergy
   congr 2
@@ -111,11 +111,11 @@ private theorem energy_eq_rep (hp : 2 < p) (hpn : p < n)
   filter_upwards [ae_eq_reps hp hpn hϖ (rep_spec hp hpn v) hf] with x hx
   rw [hx]
 
-private theorem cone_closed : IsClosed (positiveCone n p : Set W[n, p]) := by
-  have hc : Continuous (fun v : W[n, p] => v.value) :=
-    show Continuous (WithLp.fst ∘ (Subtype.val : W[n, p] → _)) from
+private theorem cone_closed : IsClosed (positiveCone n p : Set W[n,p]) := by
+  have hc : Continuous (fun v : W[n,p] => v.value) :=
+    show Continuous (WithLp.fst ∘ (Subtype.val : W[n,p] → _)) from
       Continuous.comp (WithLp.continuous_fst ..) continuous_subtype_val
-  have hK : positiveCone n p = (fun v : W[n, p] => v.value) ⁻¹' Ici 0 := by
+  have hK : positiveCone n p = (fun v : W[n,p] => v.value) ⁻¹' Ici 0 := by
     ext v
     change (∀ᵐ x ∂volume, 0 ≤ v.value x) ↔ 0 ≤ v.value
     have h : (∀ᵐ x ∂volume.restrict (⊤ : Opens (Fin n → ℝ)), 0 ≤ v.value x) ↔
@@ -124,7 +124,7 @@ private theorem cone_closed : IsClosed (positiveCone n p : Set W[n, p]) := by
   rw [hK]
   exact isClosed_Ici.preimage hc
 
-private theorem rep_combination (hp : 1 < p) {u v : W[n, p]}
+private theorem rep_combination (hp : 1 < p) {u v : W[n,p]}
     {f g : (Fin n → ℝ) → ℝ} (hf : IsQuasiContinuousRep p u f)
     (hg : IsQuasiContinuousRep p v g) (a b : ℝ) :
     IsQuasiContinuousRep p (a • u + b • v) (fun x => a * f x + b * g x) := by
@@ -156,15 +156,15 @@ private theorem rep_combination (hp : 1 < p) {u v : W[n, p]}
     filter_upwards [h, hf.2, hg.2] with x hx hfx hgx
     rw [hx, hfx, hgx]
 
-private theorem zero_value : ⇑(0 : W[n, p]).value =ᵐ[volume] fun _ => (0 : ℝ) := by
-  have h : ⇑(0 : W[n, p]).value =ᵐ[volume.restrict (⊤ : Opens (Fin n → ℝ))]
+private theorem zero_value : ⇑(0 : W[n,p]).value =ᵐ[volume] fun _ => (0 : ℝ) := by
+  have h : ⇑(0 : W[n,p]).value =ᵐ[volume.restrict (⊤ : Opens (Fin n → ℝ))]
       fun _ => (0 : ℝ) := by
     rw [sobolev_value_zero]
     exact Lp.coeFn_zero ℝ (ENNReal.ofReal p) _
   simpa only [Opens.coe_top, Measure.restrict_univ] using h
 
-private theorem zero_mem_cone : (0 : W[n, p]) ∈ positiveCone n p := by
-  change ∀ᵐ x ∂volume, 0 ≤ (0 : W[n, p]).value x
+private theorem zero_mem_cone : (0 : W[n,p]) ∈ positiveCone n p := by
+  change ∀ᵐ x ∂volume, 0 ≤ (0 : W[n,p]).value x
   filter_upwards [zero_value (n := n) (p := p)] with x hx
   rw [hx]
 
@@ -194,8 +194,8 @@ theorem functional (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
         J v = ‖v‖ ^ p / p + s * (∫ x, max (1 - f x) 0 ∂ϖ) ∧
         s * (∫ x, max (1 - f x) 0 ∂ϖ) ≤ s * ϖ.real univ) ∧
       ConvexOn ℝ K J ∧ LowerSemicontinuousOn J K ∧
-      LowerSemicontinuousOn (J ∘ (toWeakSpace ℝ W[n, p]).symm)
-        ((toWeakSpace ℝ W[n, p]).symm ⁻¹' K) ∧
+      LowerSemicontinuousOn (J ∘ (toWeakSpace ℝ W[n,p]).symm)
+        ((toWeakSpace ℝ W[n,p]).symm ⁻¹' K) ∧
       (∀ v ∈ K, ‖v‖ ^ p / p ≤ J v) ∧
       0 ∈ K ∧ J 0 = s * ϖ.real univ := by
   dsimp only
@@ -206,15 +206,15 @@ theorem functional (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
   have hn : 0 < n := Nat.cast_pos.mp (hp₀.trans hpn)
   have hcK : Convex ℝ K := cone_convex hp hpn
   have hK : IsClosed K := cone_closed
-  have hzero : (0 : W[n, p]) ∈ K := zero_mem_cone
+  have hzero : (0 : W[n,p]) ∈ K := zero_mem_cone
   have hJ0 : J 0 = s * ϖ.real univ := by
-    have hrep : IsQuasiContinuousRep p (0 : W[n, p]) (fun _ => 0) := by
+    have hrep : IsQuasiContinuousRep p (0 : W[n,p]) (fun _ => 0) := by
       apply Capacity.PR5_rep_of_continuous continuous_const
       exact (zero_value (n := n) (p := p)).symm
     change penalizedEnergy hp hpn ϖ s 0 = _
     rw [energy_eq_rep hp hpn hϖ s hrep, norm_zero, Real.zero_rpow hp₀.ne']
     simp [measureReal_def]
-  have hdata (v : W[n, p]) (hv : v ∈ K) (f : (Fin n → ℝ) → ℝ)
+  have hdata (v : W[n,p]) (hv : v ∈ K) (f : (Fin n → ℝ) → ℝ)
       (hf : IsQuasiContinuousRep p v f) :
       Integrable (fun x => max (1 - f x) 0) ϖ ∧
       J v = ‖v‖ ^ p / p + s * (∫ x, max (1 - f x) 0 ∂ϖ) ∧
@@ -288,11 +288,11 @@ theorem functional (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
     have hj : Tendsto (fun i => J (u (k i))) atTop (𝓝 (J v)) :=
       hnorm.add (hpen.const_mul s)
     exact ⟨hv, le_of_tendsto' hj fun i => (hu (k i)).2⟩
-  have hweak : LowerSemicontinuousOn (J ∘ (toWeakSpace ℝ W[n, p]).symm)
-      ((toWeakSpace ℝ W[n, p]).symm ⁻¹' K) := by
+  have hweak : LowerSemicontinuousOn (J ∘ (toWeakSpace ℝ W[n,p]).symm)
+      ((toWeakSpace ℝ W[n,p]).symm ⁻¹' K) := by
     rw [lowerSemicontinuousOn_iff_preimage_Iic]
     intro c
-    let T := (toWeakSpace ℝ W[n, p]).symm ⁻¹' (K ∩ J ⁻¹' Iic c)
+    let T := (toWeakSpace ℝ W[n,p]).symm ⁻¹' (K ∩ J ⁻¹' Iic c)
     exact ⟨T, C1_isClosed_weak_preimage (hJconv.convex_le c) (hclosed c), by
       ext w
       simp [T]⟩

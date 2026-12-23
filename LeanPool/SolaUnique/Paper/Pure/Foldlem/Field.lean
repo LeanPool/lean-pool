@@ -537,8 +537,8 @@ theorem foldlem.field {k : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < ((k + 1 : ℕ)
           change y ∈ reflectLast ⁻¹' (↑(openBox (n := k + 1) (fun _ => -1) (fun _ => 1))
             : Set (Fin (k + 1) → ℝ))
           rwa [X8_reflect_box]
-        have hr : 0 < reflectLast y (Fin.last k) := by simpa [X4_reflectLast_last] using
-            neg_pos.mpr hn
+        have hr : 0 < reflectLast y (Fin.last k) := by
+          simpa [X4_reflectLast_last] using neg_pos.mpr hn
         have hR (B : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) :
             foldField Ω Ψ hΨ B y z = reflectLast (foldField Ω Ψ hΨ B (reflectLast y)
                 (reflectLast z)) := by

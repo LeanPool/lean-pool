@@ -116,6 +116,7 @@ public import LeanPool.SolaUnique.Library.Common.Potential.ObstacleDecay
 public import LeanPool.SolaUnique.Library.Common.Potential.ObstacleExistence
 public import LeanPool.SolaUnique.Library.Common.Potential.ObstacleRepresentative
 public import LeanPool.SolaUnique.Library.Common.Potential.PenaltyOperator
+public import LeanPool.SolaUnique.Library.Common.Potential.RealPowerEnergy
 public import LeanPool.SolaUnique.Library.Common.Potential.SmoothCutoff
 public import LeanPool.SolaUnique.Library.Common.Potential.SobolevPairing
 public import LeanPool.SolaUnique.Library.Common.Potential.Supersolution

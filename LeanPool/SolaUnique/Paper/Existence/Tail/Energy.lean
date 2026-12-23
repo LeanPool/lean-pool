@@ -242,8 +242,8 @@ theorem lem_tail.energy (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       by_cases hMN : M ≤ N
       · exact (hlarge N hMN).trans (ENNReal.ofReal_le_ofReal
           (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hD₂) (zero_le_one.trans hN)))
-      · have hS : A N ⊆ S (2 * M) := fun _ hx => lt_of_lt_of_le hx.2 (by linarith [lt_of_not_ge
-          hMN])
+      · have hS : A N ⊆ S (2 * M) := fun _ hx => lt_of_lt_of_le hx.2 (by
+          linarith [lt_of_not_ge hMN])
         refine (lintegral_mono' (Measure.restrict_mono hS le_rfl) le_rfl).trans ?_
         rw [← ofReal_integral_eq_lintegral_ofReal (hsub _ (by positivity)) (Eventually.of_forall
             hf)]

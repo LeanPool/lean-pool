@@ -254,7 +254,6 @@ theorem RR4_level_decay {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have hsub : {x | m ≤ |(v j : SobolevSpace Ω p).value x|} ≤ᵐ[volume.restrict
       (Ω : Set (Fin n → ℝ))] {x | ENNReal.ofReal m ≤ ‖z.value x‖ₑ} := by
     filter_upwards [hz.1] with x hx hxm
-    change ENNReal.ofReal m ≤ ‖z.value x‖ₑ
     rw [hx, Real.eNorm_eq_ofReal_abs, RR4_abs_trunc_of_le hm0 hxm]
   have hS' : eLpNorm (⇑z.value) (s : ENNReal) (volume.restrict (Ω : Set (Fin n → ℝ))) ≤
       C * ENNReal.ofReal ‖z.grad‖ := by
@@ -465,8 +464,9 @@ theorem RR4_tail {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have b1 : c ^ (1 - β) ≤ c ^ (-γ) :=
     Real.rpow_le_rpow_of_exponent_le hc (by have := min_le_left (β - 1) (α - β * (p - 1)); linarith)
   have b2 : c ^ (β * (p - 1) - α) ≤ c ^ (-γ) :=
-    Real.rpow_le_rpow_of_exponent_le hc (by have := min_le_right (β - 1) (α - β * (p - 1));
-        linarith)
+    Real.rpow_le_rpow_of_exponent_le hc (by
+      have := min_le_right (β - 1) (α - β * (p - 1))
+      linarith)
   have hcγ : c ^ (-γ) = m ^ (-γ) * ((2 : ℝ) ^ (-γ)) ^ i := by
     rw [hcdef, Real.mul_rpow hm0.le (by positivity), ← Real.rpow_natCast, ← Real.rpow_natCast,
       ← Real.rpow_mul (by norm_num), ← Real.rpow_mul (by norm_num), mul_comm (i : ℝ)]

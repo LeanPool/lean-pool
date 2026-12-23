@@ -63,7 +63,7 @@ private theorem eq_zero_of_density_of_tendsto_average {n : ℕ} {p : ℝ} (hp : 
       _ = ∫ y in B ∩ Ω, |w y - a| := hConst.symm
       _ ≤ ∫ y in B, |w y - a| :=
         setIntegral_mono_set hInt (ae_of_all _ fun _ => abs_nonneg _)
-          Set.inter_subset_left.eventuallyLE
+          (ae_of_all _ Set.inter_subset_left)
       _ = (ω * (⨍ y in B, |w y - a|)) * r ^ n := by
         rw [← hIntegral, show volume.real B = r ^ n * ω from volume_real_euclidBall x hr]
         ring

@@ -56,7 +56,7 @@ theorem DE1_lintegral_rpow_le {α : Type*} [MeasurableSpace α] {μ : Measure α
       rw [← ENNReal.ofReal_one]
       exact ENNReal.ofReal_le_ofReal (Real.rpow_le_one (hf0 x) h1.le ht.le)
     · obtain ⟨m, hm1, hm2⟩ := exists_nat_pow_near (not_lt.1 h1) (by norm_num : (1 : ℝ) < 2)
-      refine le_trans ?_ (le_trans (le_tsum m) le_add_self)
+      refine le_trans ?_ (le_trans (le_tsum _ m) le_add_self)
       rw [Set.indicator_of_mem (show x ∈ {x | (2 : ℝ) ^ m ≤ f x} from hm1)]
       exact ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow (hf0 x) hm2.le ht.le)
   have hr0 : 0 ≤ (2 : ℝ) ^ (t - γ) := by positivity
@@ -306,7 +306,6 @@ theorem DE1_level_decay {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have hsub : {x | k ≤ |wv x|} ≤ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       {x | ENNReal.ofReal k ≤ ‖v'.value x‖ₑ} := by
     filter_upwards [hv'v, hvv] with x h1 h2 hx
-    change ENNReal.ofReal k ≤ ‖v'.value x‖ₑ
     rw [h1, h2, ← ofReal_norm, Real.norm_eq_abs, DE1_abs_trunc_eq hk0 hx]
   have hcheb := meas_ge_le_mul_pow_eLpNorm_eNorm (volume.restrict (Ω : Set (Fin n → ℝ)))
     (p := ENNReal.ofReal q) (ENNReal.ofReal_pos.2 hq0).ne' ENNReal.ofReal_ne_top
@@ -398,7 +397,6 @@ theorem DE1_moments_bound_of_exponent {n : ℕ} (hn : 2 ≤ n)
             refine measure_mono_ae ?_
             filter_upwards [hvgr] with x hx hxs
             obtain ⟨h1, h2⟩ := hxs
-            change lam ^ p ≤ ‖v.grad x‖ ^ p
             rw [hx]
             simp only [h2, ↓reduceIte]
             rw [norm_ofLp_eq_len]

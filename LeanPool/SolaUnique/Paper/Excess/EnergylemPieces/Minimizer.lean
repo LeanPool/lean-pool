@@ -97,8 +97,8 @@ theorem minimizer {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n
         J v = ‖v‖ ^ p / p + s * (∫ x, max (1 - f x) 0 ∂ϖ) ∧
         s * (∫ x, max (1 - f x) 0 ∂ϖ) ≤ s * ϖ.real univ) ∧
     ConvexOn ℝ K J ∧
-    LowerSemicontinuousOn (J ∘ (toWeakSpace ℝ W[n, p]).symm)
-      ((toWeakSpace ℝ W[n, p]).symm ⁻¹' K) ∧
+    LowerSemicontinuousOn (J ∘ (toWeakSpace ℝ W[n,p]).symm)
+      ((toWeakSpace ℝ W[n,p]).symm ⁻¹' K) ∧
     (∀ A : ℝ, ∃ R : ℝ, 0 ≤ R ∧ ∀ v ∈ K, R ≤ ‖v‖ → A < J v) ∧
     ∃ v ∈ K, IsMinOn J K v ∧ ‖v‖ ^ p ≤ p * s * ϖ.real univ := by
   dsimp only

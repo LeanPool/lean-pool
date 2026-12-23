@@ -690,7 +690,6 @@ theorem X8_clause_cont {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
       ae_all_iff.2 fun i =>
         X8_transfer (p := fun z => u z = f z) Ω.isOpen (hmaps i) (hnull i) hfr huf
     filter_upwards [hE, ht] with y hy hty
-    change ∑ i, ζ i y * f (ψ i y) = v y
     rw [hy]
     refine Finset.sum_congr rfl fun i _ => ?_
     by_cases hyi : y ∈ (T i : Set (Fin n → ℝ))
@@ -712,7 +711,7 @@ theorem X8_clause_cont {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
 `closure Ω`, glue with smooth weights to the extension operator of the target. -/
 theorem X8_assembly {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (r : ℝ) [Fact (1 ≤ r)] {ι : Type}
-    [Fintype ι] (T : ι → TopologicalSpace.Opens (Fin n → ℝ))
+    [Finite ι] (T : ι → TopologicalSpace.Opens (Fin n → ℝ))
     (ψ : ι → (Fin n → ℝ) → (Fin n → ℝ))
     (P : ∀ i, SobolevSpace Ω r →L[ℝ] SobolevSpace (T i) r)
     (hP : ∀ i w, (P i w).value =ᵐ[volume.restrict (T i : Set (Fin n → ℝ))]
@@ -743,6 +742,7 @@ theorem X8_assembly {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
           closure (Ω : Set (Fin n → ℝ)) ⊆ N ∧ ContinuousOn F N ∧
           F =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] (Eop w).value ∧
           Set.EqOn F f (closure (Ω : Set (Fin n → ℝ))) := by
+  let : Fintype ι := Fintype.ofFinite ι
   obtain ⟨ζ, δ, hδ, hζ, hζc, hζT, hnn, hle, hsum1⟩ :=
     X8_weights (Metric.isCompact_of_isClosed_isBounded isClosed_closure hb.closure)
       (fun i => (T i : Set (Fin n → ℝ))) (fun i => (T i).isOpen) hcover
@@ -806,7 +806,7 @@ theorem X8_assembly {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
 itself is added with the identity operator and the identity fold. -/
 theorem X8_assembly_charts {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (r : ℝ) [Fact (1 ≤ r)] {ι : Type}
-    [Fintype ι] (T : ι → TopologicalSpace.Opens (Fin n → ℝ))
+    [Finite ι] (T : ι → TopologicalSpace.Opens (Fin n → ℝ))
     (ψ : ι → (Fin n → ℝ) → (Fin n → ℝ))
     (P : ∀ i, SobolevSpace Ω r →L[ℝ] SobolevSpace (T i) r)
     (hP : ∀ i w, (P i w).value =ᵐ[volume.restrict (T i : Set (Fin n → ℝ))]
@@ -837,6 +837,7 @@ theorem X8_assembly_charts {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
           closure (Ω : Set (Fin n → ℝ)) ⊆ N ∧ ContinuousOn F N ∧
           F =ᵐ[volume.restrict (N : Set (Fin n → ℝ))] (Eop w).value ∧
           Set.EqOn F f (closure (Ω : Set (Fin n → ℝ))) := by
+  let : Fintype ι := Fintype.ofFinite ι
   refine X8_assembly Ω hb r (ι := Option ι) (fun o => o.elim Ω T) (fun o => o.elim id ψ)
     (fun o => match o with
       | none => ContinuousLinearMap.id ℝ (SobolevSpace Ω r)

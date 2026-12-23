@@ -765,7 +765,7 @@ theorem X3_pull_pull_symm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n →
       X3_ae_comp h (X3_pv_ae (X3_lipPair_symm h) r u.value),
       ae_restrict_mem Ψ.open_source.measurableSet] with y h1 h2 h3
     exact h1.trans (h2.trans (congrArg (⇑u.value) (Ψ.left_inv h3)))
-  · show (fun y => WithLp.ofLp (X3_pg h r (X3_pg (X3_lipPair_symm h) r u.grad) y))
+  · change (fun y => WithLp.ofLp (X3_pg h r (X3_pg (X3_lipPair_symm h) r u.grad) y))
       =ᵐ[volume.restrict Ψ.source] fun y => WithLp.ofLp (u.grad y)
     filter_upwards [X3_pg_ae h r (X3_pg (X3_lipPair_symm h) r u.grad),
       X3_ae_comp h (X3_pg_ae (X3_lipPair_symm h) r u.grad), hJ,

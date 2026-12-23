@@ -26,7 +26,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import LeanPool.SolaUnique.Library.Common.Mollification
-public import LeanPool.SolaUnique.Library.Common.Potential.LevelEnergy
+public import LeanPool.SolaUnique.Library.Common.Potential.RealPowerEnergy
 public import LeanPool.SolaUnique.Library.Common.EuclideanBalls
 
 /-!
@@ -95,318 +95,100 @@ theorem Z4_cacc {n : ℕ} {p κ q s : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) (hq : 0
       2 * p * κ * s ^ (1 - p) / (p - 1 + q) *
         ∫ x in (Q : Set (Fin n → ℝ)), (max (v x) (-(δ / 2)) + δ) ^ (-q) *
           len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
-  have hp0 : p ≠ 0 := (by linarith : (0 : ℝ) < p).ne'
-  have hpm : 0 < p - 1 := sub_pos.2 hp1
-  have ha : 0 < p - 1 + q := by linarith
-  obtain ⟨hp1', hvG, hsignG⟩ := hsup
-  -- the patch `T = thickening d (tsupport η)`, relatively compact in `Q`
-  have hK : IsCompact (tsupport η) := hηc
-  obtain ⟨d₀, hd₀, hd₀Q⟩ := hK.exists_thickening_subset_open Q.isOpen hηQ
-  have hd : 0 < d₀ / 2 := half_pos hd₀
-  have hVQ : closure (thickening (d₀ / 2) (tsupport η)) ⊆ (Q : Set (Fin n → ℝ)) :=
-    (closure_thickening_subset_cthickening _ _).trans
-      ((cthickening_subset_thickening' hd₀ (half_lt_self hd₀) _).trans hd₀Q)
-  have hdQ : thickening (d₀ / 2) (tsupport η) ⊆ (Q : Set (Fin n → ℝ)) :=
-    subset_closure.trans hVQ
-  have hVc : IsCompact (closure (thickening (d₀ / 2) (tsupport η))) :=
-    hK.cthickening.of_isClosed_subset isClosed_closure (closure_thickening_subset_cthickening _ _)
-  have hVm : MeasurableSet (thickening (d₀ / 2) (tsupport η)) := isOpen_thickening.measurableSet
-  have hKT : tsupport η ⊆ thickening (d₀ / 2) (tsupport η) := self_subset_thickening hd _
-  let W : TopologicalSpace.Opens (Fin n → ℝ) :=
-    ⟨thickening (d₀ / 2) (tsupport η), isOpen_thickening⟩
-  -- the outer function
-  obtain ⟨F, hF⟩ : ∃ F : ℝ → ℝ, F = fun t => (max t (-(δ / 2)) + δ) ^ (-(p - 1 + q)) :=
-    ⟨_, rfl⟩
-  have hFpos : ∀ t, 0 < F t := fun t => by rw [hF]; exact PLaplace.clipped_add_rpow_pos hδ t
-  have hFle : ∀ t, F t ≤ (δ / 2) ^ (-(p - 1 + q)) := fun t => by
-    rw [hF]
-    exact PLaplace.clipped_add_rpow_le (by linarith) hδ t
-  have hFv : ∀ t, 0 ≤ t → F t = (t + δ) ^ (-(p - 1 + q)) := fun t ht => by
-    subst hF
-    simp only [max_eq_left (show -(δ / 2) ≤ t by linarith)]
-  have hFd : ∀ t, 0 ≤ t → deriv F t = -(p - 1 + q) * (t + δ) ^ (-(p + q)) := fun t ht => by
-    rw [hF, PLaplace.deriv_clipped_add_rpow hδ ht]
-    congr 2
-    ring
-  obtain ⟨KF, hKF⟩ : ∃ K : NNReal, LipschitzWith K F := by
-    rw [hF]
-    exact PLaplace.exists_lipschitzWith_clipped_add_rpow_of_nonpos (by linarith) hδ
-  -- the test `φ = η^p F(v)` and its gradient
-  have hw := lipschitz_comp_locJet hp1' hvG hKF
-  have hηp := PLaplace.rpow_locJet (Q := Q) hp1' hη hηc
-  have hηpc : Continuous fun x => η x ^ p :=
-    hη.continuous.rpow_const fun _ => Or.inr (by linarith)
-  have hηps : HasCompactSupport fun x => η x ^ p :=
-    hηc.comp_left (g := fun t : ℝ => t ^ p) (Real.zero_rpow hp0)
-  have bu : ∀ V' : TopologicalSpace.Opens (Fin n → ℝ),
-      IsCompact (closure (V' : Set (Fin n → ℝ))) →
-      closure (V' : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
-      MemLp (fun x => η x ^ p) ⊤ (volume.restrict (V' : Set (Fin n → ℝ))) :=
-    fun V' _ _ => (hηpc.memLp_of_hasCompactSupport hηps).restrict _
-  have bv : ∀ V' : TopologicalSpace.Opens (Fin n → ℝ),
-      IsCompact (closure (V' : Set (Fin n → ℝ))) →
-      closure (V' : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)) →
-      MemLp (F ∘ v) ⊤ (volume.restrict (V' : Set (Fin n → ℝ))) := fun V' hV' hV'Q =>
-    memLp_top_of_bound (hw.1 V' hV' hV'Q).aestronglyMeasurable ((δ / 2) ^ (-(p - 1 + q)))
-      (ae_of_all _ fun x => by
-        change ‖F (v x)‖ ≤ _
-        rw [Real.norm_eq_abs, abs_of_pos (hFpos _)]
-        exact hFle _)
-  obtain ⟨hφjet, -⟩ := bounded_mul_locJet hp1' hηp hw bu bv
-  have hP1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
-    rw [← ENNReal.ofReal_one]
-    exact ENNReal.ofReal_le_ofReal hp1.le
-  have hφ0 : ∀ x, 0 ≤ η x ^ p * (F ∘ v) x := fun x =>
-    mul_nonneg (Real.rpow_nonneg (hη0 x) p) (hFpos (v x)).le
-  have hφK : ∀ x, x ∉ tsupport η → η x ^ p * (F ∘ v) x = 0 := fun x hx => by
-    rw [image_eq_zero_of_notMem_tsupport hx, Real.zero_rpow hp0, zero_mul]
-  have hΦK : ∀ x, x ∉ tsupport η → η x ^ p • (deriv F (v x) • G x) +
-      (F ∘ v) x • ((p * η x ^ (p - 1)) • fun i => fderiv ℝ η x (Pi.single i 1)) = 0 :=
-    fun x hx => by
-      rw [image_eq_zero_of_notMem_tsupport hx, Real.zero_rpow hp0, Real.zero_rpow hpm.ne']
-      simp
-  have hφm := PLaplace.memLp_of_restrict hVm (hφjet.1 W hVc hVQ)
-    fun x hx => hφK x fun h => hx (hKT h)
-  have hΦm := PLaplace.memLp_of_restrict hVm (hφjet.2.1 W hVc hVQ)
-    fun x hx => hΦK x fun h => hx (hKT h)
-  -- the majorant of the flux
-  have hGV : MemLp G (ENNReal.ofReal p) (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    hvG.2.1 W hVc hVQ
-  have hlenV : MemLp (fun x => len (G x)) (ENNReal.ofReal p)
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    PLaplace.memLp_len hGV
-  have hgV : MemLp (fun x => κ * ν * len (G x) ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) := by
-    have h := hlenV.norm_rpow_div (ENNReal.ofReal (p - 1))
-    have e1 : (fun x => ‖len (G x)‖ ^ (ENNReal.ofReal (p - 1)).toReal) =
-        fun x => len (G x) ^ (p - 1) := by
-      funext x
-      rw [ENNReal.toReal_ofReal hpm.le, Real.norm_of_nonneg (PLaplace.len_nonneg _)]
-    rw [e1, ← ENNReal.ofReal_div_of_pos hpm] at h
-    exact h.const_mul (κ * ν)
-  have hg : MemLp ((thickening (d₀ / 2) (tsupport η)).indicator
-      fun x => κ * ν * len (G x) ^ (p - 1)) (ENNReal.ofReal (p / (p - 1))) volume :=
-    (memLp_indicator_iff_restrict hVm.nullMeasurableSet).2 hgV
-  have hβ : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))),
-      x ∈ thickening (d₀ / 2) (tsupport η) → len (b x (G x)) ≤
-        (thickening (d₀ / 2) (tsupport η)).indicator
-          (fun x => κ * ν * len (G x) ^ (p - 1)) x := by
-    filter_upwards [hstruct] with x hx hxV
-    rw [Set.indicator_of_mem hxV]
-    exact (hx (G x)).2
-  -- the sign of the pairing against the gradient of the test
-  have hsg := PLaplace.integral_dot_signedPower_nonneg hp1 hK hd hdQ hφ0 hφK hΦK hφjet.2.2
-      (hφm.locallyIntegrable hP1) hΦm hg
-    hβ hsignG
-  -- the two pieces of the pairing
-  obtain ⟨J1, hJ1⟩ : ∃ J1 : (Fin n → ℝ) → ℝ,
-      J1 = fun x => η x ^ p * (-deriv F (v x)) * dot (b x (G x)) (G x) := ⟨_, rfl⟩
-  obtain ⟨J2, hJ2⟩ : ∃ J2 : (Fin n → ℝ) → ℝ, J2 = fun x => η x ^ (p - 1) * F (v x) *
-      dot (b x (G x)) (fun i => fderiv ℝ η x (Pi.single i 1)) := ⟨_, rfl⟩
-  have hJ1x : ∀ x, J1 x = η x ^ p * (-deriv F (v x)) * dot (b x (G x)) (G x) := fun x => by
-    rw [hJ1]
-  have hJ2x : ∀ x, J2 x = η x ^ (p - 1) * F (v x) *
-      dot (b x (G x)) (fun i => fderiv ℝ η x (Pi.single i 1)) := fun x => by
-    rw [hJ2]
-  have hexp : ∀ x, dot (b x (G x)) (η x ^ p • (deriv F (v x) • G x) +
-      (F ∘ v) x • ((p * η x ^ (p - 1)) • fun i => fderiv ℝ η x (Pi.single i 1))) =
-      -J1 x + p * J2 x := fun x => by
-    rw [PLaplace.dot_expand, hJ1x, hJ2x, Function.comp_apply]
-    ring
-  have hSK : ∀ x, x ∉ tsupport η → dot (b x (G x)) (η x ^ p • (deriv F (v x) • G x) +
-      (F ∘ v) x • ((p * η x ^ (p - 1)) • fun i => fderiv ℝ η x (Pi.single i 1))) = 0 :=
-    fun x hx => by
-      rw [hΦK x hx]
-      simp [dot]
-  -- move to the patch
-  have hS_int : Integrable (fun x => dot (b x (G x)) (η x ^ p • (deriv F (v x) • G x) +
-      (F ∘ v) x • ((p * η x ^ (p - 1)) • fun i => fderiv ℝ η x (Pi.single i 1))))
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    IntegrableOn.mono_set hsg.1 hdQ
-  have hSμ : 0 ≤ ∫ x in thickening (d₀ / 2) (tsupport η), dot (b x (G x))
-      (η x ^ p • (deriv F (v x) • G x) +
-        (F ∘ v) x • ((p * η x ^ (p - 1)) • fun i => fderiv ℝ η x (Pi.single i 1))) := by
-    rw [← setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Q.isOpen.measurableSet hdQ
-      (fun x hx => hSK x fun h => hx.2 (hKT h))]
-    exact hsg.2
-  have hDη_int : Integrable (fun x => dot (b x (G x)) (fun i => fderiv ℝ η x (Pi.single i 1)))
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    IntegrableOn.mono_set (hsignG η hη hηc hηQ hη0).1 hdQ
-  have hηp1c : Continuous fun x => η x ^ (p - 1) :=
-    hη.continuous.rpow_const fun _ => Or.inr hpm.le
-  have hηp1s : HasCompactSupport fun x => η x ^ (p - 1) :=
-    hηc.comp_left (g := fun t : ℝ => t ^ (p - 1)) (Real.zero_rpow hpm.ne')
-  obtain ⟨C1, hC1⟩ := hηp1c.bounded_above_of_compact_support hηp1s
-  have hJ2int : Integrable J2 (volume.restrict (thickening (d₀ / 2) (tsupport η))) := by
-    rw [hJ2]
-    refine hDη_int.bdd_mul (c := C1 * (δ / 2) ^ (-(p - 1 + q)))
-      (hηp1c.aestronglyMeasurable.mul (hw.1 W hVc hVQ).aestronglyMeasurable)
-      (ae_of_all _ fun x => ?_)
-    rw [norm_mul]
-    refine mul_le_mul (hC1 x) ?_ (norm_nonneg _) ((norm_nonneg _).trans (hC1 x))
-    rw [Real.norm_eq_abs, abs_of_pos (hFpos _)]
-    exact hFle _
-  have hJ1int : Integrable J1 (volume.restrict (thickening (d₀ / 2) (tsupport η))) := by
-    have e : J1 = fun x => p * J2 x - dot (b x (G x)) (η x ^ p • (deriv F (v x) • G x) +
-        (F ∘ v) x • ((p * η x ^ (p - 1)) • fun i => fderiv ℝ η x (Pi.single i 1))) := by
-      funext x
-      rw [hexp x]
-      ring
-    rw [e]
-    exact (hJ2int.const_mul p).sub hS_int
-  have hSeq : ∫ x in thickening (d₀ / 2) (tsupport η), dot (b x (G x))
-      (η x ^ p • (deriv F (v x) • G x) +
-        (F ∘ v) x • ((p * η x ^ (p - 1)) • fun i => fderiv ℝ η x (Pi.single i 1))) =
-      -(∫ x in thickening (d₀ / 2) (tsupport η), J1 x) +
-        p * ∫ x in thickening (d₀ / 2) (tsupport η), J2 x := by
-    calc _ = ∫ x in thickening (d₀ / 2) (tsupport η), (-J1 x + p * J2 x) :=
-          integral_congr_ae (ae_of_all _ hexp)
-      _ = (∫ x in thickening (d₀ / 2) (tsupport η), -J1 x) +
-            ∫ x in thickening (d₀ / 2) (tsupport η), p * J2 x :=
-          integral_add hJ1int.neg (hJ2int.const_mul p)
-      _ = _ := by rw [integral_neg, integral_const_mul]
-  -- pointwise bounds on the patch
-  have hv0T : ∀ᵐ x ∂(volume.restrict (thickening (d₀ / 2) (tsupport η))), 0 ≤ v x :=
-    ae_restrict_of_ae_restrict_of_subset hdQ hv0
-  have hstT := ae_restrict_of_ae_restrict_of_subset hdQ hstruct
-  have hlow : ∀ᵐ x ∂(volume.restrict (thickening (d₀ / 2) (tsupport η))),
-      0 ≤ η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q))) ∧
-        (p - 1 + q) * ν *
-          (η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q)))) ≤ J1 x := by
-    filter_upwards [hv0T, hstT] with x hvx hx
-    have hU : 0 < v x + δ := by linarith
-    have hl0 := PLaplace.len_nonneg (G x)
-    have hVx : max (v x) (-(δ / 2)) + δ = v x + δ := by
-      rw [max_eq_left (by linarith)]
-    rw [hVx]
-    refine ⟨mul_nonneg (Real.rpow_nonneg (hη0 x) p)
-      (mul_nonneg (Real.rpow_nonneg hl0 p) (Real.rpow_nonneg hU.le _)), ?_⟩
-    rw [hJ1x x, hFd _ hvx]
-    have hA : 0 ≤ (p - 1 + q) * η x ^ p * (v x + δ) ^ (-(p + q)) :=
-      mul_nonneg (mul_nonneg ha.le (Real.rpow_nonneg (hη0 x) p)) (Real.rpow_nonneg hU.le _)
-    calc (p - 1 + q) * ν * (η x ^ p * (len (G x) ^ p * (v x + δ) ^ (-(p + q))))
-        = ((p - 1 + q) * η x ^ p * (v x + δ) ^ (-(p + q))) * (ν * len (G x) ^ p) := by ring
-      _ ≤ ((p - 1 + q) * η x ^ p * (v x + δ) ^ (-(p + q))) * dot (b x (G x)) (G x) :=
-          mul_le_mul_of_nonneg_left (hx (G x)).1 hA
-      _ = η x ^ p * -(-(p - 1 + q) * (v x + δ) ^ (-(p + q))) * dot (b x (G x)) (G x) := by ring
-  have hup : ∀ᵐ x ∂(volume.restrict (thickening (d₀ / 2) (tsupport η))),
-      J2 x ≤ κ * ν * s *
-          (η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q)))) +
-        κ * ν * s ^ (1 - p) * ((max (v x) (-(δ / 2)) + δ) ^ (-q) *
-          len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) := by
-    filter_upwards [hv0T, hstT] with x hvx hx
-    have hU : 0 < v x + δ := by linarith
-    have hl0 := PLaplace.len_nonneg (G x)
-    have hD0 := PLaplace.len_nonneg (fun i => fderiv ℝ η x (Pi.single i 1))
-    have hVx : max (v x) (-(δ / 2)) + δ = v x + δ := by
-      rw [max_eq_left (by linarith)]
-    have hm0 : 0 ≤ η x ^ (p - 1) * (v x + δ) ^ (-(p - 1 + q)) :=
-      mul_nonneg (Real.rpow_nonneg (hη0 x) _) (Real.rpow_nonneg hU.le _)
-    have hκν : 0 ≤ κ * ν := mul_nonneg hκ0.le hν.le
-    rw [hJ2x x, hFv _ hvx, hVx]
-    calc η x ^ (p - 1) * (v x + δ) ^ (-(p - 1 + q)) *
-          dot (b x (G x)) (fun i => fderiv ℝ η x (Pi.single i 1))
-        ≤ η x ^ (p - 1) * (v x + δ) ^ (-(p - 1 + q)) *
-          (len (b x (G x)) * len (fun i => fderiv ℝ η x (Pi.single i 1))) :=
-          mul_le_mul_of_nonneg_left (PLaplace.dot_le _ _) hm0
-      _ ≤ η x ^ (p - 1) * (v x + δ) ^ (-(p - 1 + q)) *
-          (κ * ν * len (G x) ^ (p - 1) * len (fun i => fderiv ℝ η x (Pi.single i 1))) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (hx (G x)).2 hD0) hm0
-      _ = κ * ν * (η x ^ (p - 1) * (v x + δ) ^ (-(p - 1 + q)) *
-          (len (G x) ^ (p - 1) * len (fun i => fderiv ℝ η x (Pi.single i 1)))) := by ring
-      _ ≤ κ * ν * (s * (η x ^ p * (len (G x) ^ p * (v x + δ) ^ (-(p + q)))) +
-          s ^ (1 - p) * ((v x + δ) ^ (-q) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p)) :=
-          mul_le_mul_of_nonneg_left (PLaplace.young_negative_power hp1 hs0 (hη0 x) hl0 hD0 hU) hκν
-      _ = _ := by ring
-  -- integrability of the two sides
-  have hvm : AEMeasurable v (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    (hvG.1 W hVc hVQ).aestronglyMeasurable.aemeasurable
-  have hVfm : AEMeasurable (fun x => max (v x) (-(δ / 2)) + δ)
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    (hvm.max aemeasurable_const).add_const δ
-  have he_meas : AEStronglyMeasurable
-      (fun x => η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q))))
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    ((hη.continuous.measurable.pow_const p).aemeasurable.mul
-      ((hlenV.aestronglyMeasurable.aemeasurable.pow_const p).mul
-        (hVfm.pow_const _))).aestronglyMeasurable
-  have he_int : Integrable
-      (fun x => η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q))))
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) := by
-    refine (hJ1int.div_const ((p - 1 + q) * ν)).mono' he_meas ?_
-    filter_upwards [hlow] with x hx
-    rw [Real.norm_of_nonneg hx.1, le_div_iff₀ (mul_pos ha hν)]
-    linarith [hx.2]
-  have hB_cont : Continuous fun x => len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p :=
-    (PLaplace.continuous_len.comp (continuous_pi fun i =>
-      (hη.continuous_fderiv (by simp)).clm_apply continuous_const)).rpow_const
-      fun _ => Or.inr (by linarith)
-  have hB_supp : HasCompactSupport fun x => len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
-    refine (hηc.fderiv ℝ).mono fun x hx h0 => hx ?_
-    simp [h0, len, dot, Real.zero_rpow hp0]
-  have hB_int0 : Integrable (fun x => len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p)
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    (hB_cont.integrable_of_hasCompactSupport hB_supp).integrableOn
-  have hB_int : Integrable (fun x => (max (v x) (-(δ / 2)) + δ) ^ (-q) *
-      len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p)
-      (volume.restrict (thickening (d₀ / 2) (tsupport η))) :=
-    hB_int0.bdd_mul (c := (δ / 2) ^ (-q)) (hVfm.pow_const _).aestronglyMeasurable
-      (ae_of_all _ fun x => by
-        rw [Real.norm_of_nonneg (Real.rpow_nonneg (PLaplace.clipped_add_pos hδ (v x)).le _)]
-        exact PLaplace.clipped_add_rpow_le (by linarith) hδ (v x))
-  -- the integral inequalities
-  have h1 : (p - 1 + q) * ν * ∫ x in thickening (d₀ / 2) (tsupport η),
-      η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q))) ≤
-      ∫ x in thickening (d₀ / 2) (tsupport η), J1 x := by
-    rw [← integral_const_mul]
-    exact integral_mono_ae (he_int.const_mul _) hJ1int (hlow.mono fun x hx => hx.2)
-  have h2 : (∫ x in thickening (d₀ / 2) (tsupport η), J1 x) ≤
-      p * ∫ x in thickening (d₀ / 2) (tsupport η), J2 x := by
-    linarith [hSμ, hSeq]
-  have h3 : (∫ x in thickening (d₀ / 2) (tsupport η), J2 x) ≤
-      κ * ν * s * (∫ x in thickening (d₀ / 2) (tsupport η),
-        η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q)))) +
-      κ * ν * s ^ (1 - p) * ∫ x in thickening (d₀ / 2) (tsupport η),
-        (max (v x) (-(δ / 2)) + δ) ^ (-q) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
-    rw [← integral_const_mul, ← integral_const_mul,
-      ← integral_add (he_int.const_mul _) (hB_int.const_mul _)]
-    exact integral_mono_ae hJ2int ((he_int.const_mul _).add (hB_int.const_mul _)) hup
-  -- back to `Q`
-  have hXQ : (∫ x in (Q : Set (Fin n → ℝ)),
-        η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q)))) =
-      ∫ x in thickening (d₀ / 2) (tsupport η),
-        η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q))) := by
-    refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Q.isOpen.measurableSet hdQ
-      fun x hx => ?_
-    change η x ^ p * _ = 0
-    rw [image_eq_zero_of_notMem_tsupport fun h => hx.2 (hKT h), Real.zero_rpow hp0, zero_mul]
-  have hYQ : (∫ x in (Q : Set (Fin n → ℝ)), (max (v x) (-(δ / 2)) + δ) ^ (-q) *
-        len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p) =
-      ∫ x in thickening (d₀ / 2) (tsupport η), (max (v x) (-(δ / 2)) + δ) ^ (-q) *
-        len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := by
-    refine setIntegral_eq_of_subset_of_forall_sdiff_eq_zero Q.isOpen.measurableSet hdQ
-      fun x hx => ?_
-    have h0 : fderiv ℝ η x = 0 :=
-      image_eq_zero_of_notMem_tsupport fun h => hx.2 (hKT (tsupport_fderiv_subset ℝ h))
-    change (max (v x) (-(δ / 2)) + δ) ^ (-q) * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p = 0
-    simp [h0, len, dot, Real.zero_rpow hp0]
-  rw [hXQ, hYQ]
-  -- absorb
-  have h4 := h1.trans (h2.trans (mul_le_mul_of_nonneg_left h3 (by linarith)))
-  set X := ∫ x in thickening (d₀ / 2) (tsupport η),
-    η x ^ p * (len (G x) ^ p * (max (v x) (-(δ / 2)) + δ) ^ (-(p + q))) with hXdef
-  set Y := ∫ x in thickening (d₀ / 2) (tsupport η), (max (v x) (-(δ / 2)) + δ) ^ (-q) *
-    len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p with hYdef
-  have h5 : p * (κ * ν * s * X + κ * ν * s ^ (1 - p) * Y) =
-      (p * κ * s) * ν * X + p * κ * ν * s ^ (1 - p) * Y := by ring
-  rw [h5, hps] at h4
-  have h6 : ν * ((p - 1 + q) * X) ≤ ν * (2 * p * κ * s ^ (1 - p) * Y) := by
-    linarith
-  have h7 := le_of_mul_le_mul_left h6 hν
-  rw [div_mul_eq_mul_div, le_div_iff₀ ha]
-  linarith
+  exact (PLaplace.realPower_energy_le hp1 hκ0 (by linarith) hs0 hps hν hstruct
+    hsup hv0 hδ hη hηc hηQ hη0).2
 
 /-! ### One step of the iteration -/
+
+private theorem Z4_gradient_norm_bound {n : ℕ} {p κ q δ : ℝ}
+    (hp1 : 1 < p) (hκ0 : 0 < κ) (hq : 0 < q) (hδ : 0 < δ)
+    {Q : TopologicalSpace.Opens (Fin n → ℝ)} {v η X Y : (Fin n → ℝ) → ℝ}
+    {G : (Fin n → ℝ) → (Fin n → ℝ)} {H : ℝ → ℝ}
+    (hv0 : ∀ᵐ y ∂(volume.restrict (Q : Set (Fin n → ℝ))), 0 ≤ v y)
+    (hη0 : ∀ y, 0 ≤ η y)
+    (hH : H = fun t => (max t (-(δ / 2)) + δ) ^ (-(q / p)))
+    (hHd : ∀ t, 0 ≤ t → deriv H t = -(q / p) * (t + δ) ^ (-(q / p) - 1))
+    (hX : X = fun y => η y * len (deriv H (v y) • G y))
+    (hY : Y = fun y => H (v y) * len (fun i => fderiv ℝ η y (Pi.single i 1)))
+    (hX0 : ∀ y, 0 ≤ X y) (hY0 : ∀ y, 0 ≤ Y y)
+    (hXQ : MemLp X (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))))
+    (hYQ : MemLp Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))))
+    (hC : (∫ y in (Q : Set (Fin n → ℝ)),
+      η y ^ p * (len (G y) ^ p * (max (v y) (-(δ / 2)) + δ) ^ (-(p + q)))) ≤
+      (2 * p * κ / (p - 1 + q)) ^ p * ∫ y in (Q : Set (Fin n → ℝ)),
+        (max (v y) (-(δ / 2)) + δ) ^ (-q) * len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p) :
+    eLpNorm X (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) ≤
+      ENNReal.ofReal (2 * κ) * eLpNorm Y (ENNReal.ofReal p)
+        (volume.restrict (Q : Set (Fin n → ℝ))) := by
+  have hp0 : 0 < p := by linarith
+  have hpm : 0 < p - 1 := sub_pos.2 hp1
+  have ha : 0 < p - 1 + q := by linarith
+  have hqp : 0 < q / p := div_pos hq hp0
+  have hcpos : 0 < 2 * p * κ / (p - 1 + q) := by positivity
+  have hXpt : ∀ᵐ y ∂(volume.restrict (Q : Set (Fin n → ℝ))), X y ^ p =
+      (q / p) ^ p * (η y ^ p * (len (G y) ^ p * (max (v y) (-(δ / 2)) + δ) ^ (-(p + q)))) := by
+    filter_upwards [hv0] with y hvy
+    have hU : 0 < v y + δ := by linarith
+    have hVx : max (v y) (-(δ / 2)) + δ = v y + δ := by rw [max_eq_left (by linarith)]
+    simp only [hX]
+    rw [PLaplace.len_smul, hHd _ hvy, hVx, abs_mul, abs_neg, abs_of_pos hqp,
+      abs_of_pos (Real.rpow_pos_of_pos hU _),
+      Real.mul_rpow (hη0 y) (mul_nonneg (mul_nonneg hqp.le (Real.rpow_nonneg hU.le _))
+        (PLaplace.len_nonneg _)),
+      Real.mul_rpow (mul_nonneg hqp.le (Real.rpow_nonneg hU.le _)) (PLaplace.len_nonneg _),
+      Real.mul_rpow hqp.le (Real.rpow_nonneg hU.le _), ← Real.rpow_mul hU.le]
+    have e : (-(q / p) - 1) * p = -(p + q) := by
+      rw [sub_mul, neg_mul, div_mul_cancel₀ _ hp0.ne']
+      ring
+    rw [e]
+    ring
+  have hYpt : ∀ y, Y y ^ p = (max (v y) (-(δ / 2)) + δ) ^ (-q) *
+      len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p := by
+    intro y
+    simp only [hY, hH]
+    rw [Real.mul_rpow (Real.rpow_nonneg (PLaplace.clipped_add_pos hδ (v y)).le _)
+        (PLaplace.len_nonneg _),
+      ← Real.rpow_mul (PLaplace.clipped_add_pos hδ (v y)).le, neg_mul, div_mul_cancel₀ _ hp0.ne']
+  have hle : q / p * (2 * p * κ / (p - 1 + q)) ≤ 2 * κ := by
+    rw [div_mul_div_comm, div_le_iff₀ (mul_pos hp0 ha)]
+    nlinarith [mul_pos (mul_pos hp0 hκ0) hpm]
+  have hXint : (∫ y in (Q : Set (Fin n → ℝ)), X y ^ p) ≤
+      (2 * κ) ^ p * ∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p := by
+    have hYe : (∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p) =
+        ∫ y in (Q : Set (Fin n → ℝ)), (max (v y) (-(δ / 2)) + δ) ^ (-q) *
+          len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p :=
+      integral_congr_ae (ae_of_all _ hYpt)
+    have hI : 0 ≤ ∫ y in (Q : Set (Fin n → ℝ)), (max (v y) (-(δ / 2)) + δ) ^ (-q) *
+          len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p :=
+      integral_nonneg fun y => mul_nonneg (Real.rpow_nonneg (PLaplace.clipped_add_pos hδ (v
+          y)).le _)
+        (Real.rpow_nonneg (PLaplace.len_nonneg _) _)
+    rw [integral_congr_ae hXpt, integral_const_mul, hYe]
+    calc (q / p) ^ p * ∫ y in (Q : Set (Fin n → ℝ)),
+          η y ^ p * (len (G y) ^ p * (max (v y) (-(δ / 2)) + δ) ^ (-(p + q)))
+        ≤ (q / p) ^ p * ((2 * p * κ / (p - 1 + q)) ^ p * ∫ y in (Q : Set (Fin n → ℝ)),
+          (max (v y) (-(δ / 2)) + δ) ^ (-q) * len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p) :=
+          mul_le_mul_of_nonneg_left hC (Real.rpow_nonneg hqp.le _)
+      _ = (q / p * (2 * p * κ / (p - 1 + q))) ^ p * ∫ y in (Q : Set (Fin n → ℝ)),
+          (max (v y) (-(δ / 2)) + δ) ^ (-q) * len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p := by
+          rw [Real.mul_rpow hqp.le hcpos.le]
+          ring
+      _ ≤ (2 * κ) ^ p * ∫ y in (Q : Set (Fin n → ℝ)),
+          (max (v y) (-(δ / 2)) + δ) ^ (-q) * len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p :=
+          mul_le_mul_of_nonneg_right
+            (Real.rpow_le_rpow (mul_nonneg hqp.le hcpos.le) hle hp0.le) hI
+  have hI : 0 ≤ ∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p :=
+    integral_nonneg fun y => Real.rpow_nonneg (hY0 y) _
+  rw [PLaplace.eLpNorm_eq_integral hp0 hXQ hX0, PLaplace.eLpNorm_eq_integral hp0 hYQ hY0,
+    ← ENNReal.ofReal_mul (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  calc (∫ y in (Q : Set (Fin n → ℝ)), X y ^ p) ^ (1 / p)
+      ≤ ((2 * κ) ^ p * ∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p) ^ (1 / p) :=
+        Real.rpow_le_rpow (integral_nonneg fun y => Real.rpow_nonneg (hX0 y) _) hXint
+          (by positivity)
+    _ = 2 * κ * (∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p) ^ (1 / p) := by
+        rw [Real.mul_rpow (by positivity) hI, ← Real.rpow_mul (by positivity),
+          mul_one_div_cancel hp0.ne', Real.rpow_one]
 
 /-- One reverse Hölder step for negative powers between the radii `r₁ < r₀`: with a cutoff `η`
 between `B_{r₁}` and `B_{(r₀ + r₁)/2}` and `w = V^{-q/p}`, `V = max v (-δ/2) + δ`, the Sobolev
@@ -443,9 +225,7 @@ theorem Z4_step {n : ℕ} {p κ : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) {CS M : ℝ
         eLpNorm (fun y => (max (v y) (-(δ / 2)) + δ) ^ (-(q / p))) (ENNReal.ofReal p)
           (volume.restrict (euclidBall x r0 : Set (Fin n → ℝ))) := by
   have hp0 : 0 < p := by linarith
-  have hpm : 0 < p - 1 := sub_pos.2 hp1
   have ha : 0 < p - 1 + q := by linarith
-  have hqp : 0 < q / p := div_pos hq hp0
   have hP1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp1.le
   obtain ⟨hp1', hvG, -⟩ := id hsup
   set B1 : Set (Fin n → ℝ) := (euclidBall x r1 : Set (Fin n → ℝ)) with hB1
@@ -487,7 +267,8 @@ theorem Z4_step {n : ℕ} {p κ : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) {CS M : ℝ
     exact PLaplace.deriv_clipped_add_rpow hδ ht
   obtain ⟨KH, hKH⟩ : ∃ K : NNReal, LipschitzWith K H := by
     rw [hH]
-    exact PLaplace.exists_lipschitzWith_clipped_add_rpow_of_nonpos (by linarith) hδ
+    exact PLaplace.exists_lipschitzWith_clipped_add_rpow_of_nonpos
+      (neg_nonpos.mpr (div_nonneg hq.le hp0.le)) hδ
   have hHv : (H ∘ v) = fun y => (max (v y) (-(δ / 2)) + δ) ^ (-(q / p)) := by
     subst hH
     rfl
@@ -549,73 +330,8 @@ theorem Z4_step {n : ℕ} {p κ : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) {CS M : ℝ
           congr 1
           ring
   rw [hcst] at hC
-  have hXpt : ∀ᵐ y ∂(volume.restrict (Q : Set (Fin n → ℝ))), X y ^ p =
-      (q / p) ^ p * (η y ^ p * (len (G y) ^ p * (max (v y) (-(δ / 2)) + δ) ^ (-(p + q)))) := by
-    filter_upwards [hv0] with y hvy
-    have hU : 0 < v y + δ := by linarith
-    have hVx : max (v y) (-(δ / 2)) + δ = v y + δ := by rw [max_eq_left (by linarith)]
-    simp only [hX]
-    rw [PLaplace.len_smul, hHd _ hvy, hVx, abs_mul, abs_neg, abs_of_pos hqp,
-      abs_of_pos (Real.rpow_pos_of_pos hU _),
-      Real.mul_rpow (hη0 y) (mul_nonneg (mul_nonneg hqp.le (Real.rpow_nonneg hU.le _))
-        (PLaplace.len_nonneg _)),
-      Real.mul_rpow (mul_nonneg hqp.le (Real.rpow_nonneg hU.le _)) (PLaplace.len_nonneg _),
-      Real.mul_rpow hqp.le (Real.rpow_nonneg hU.le _), ← Real.rpow_mul hU.le]
-    have e : (-(q / p) - 1) * p = -(p + q) := by
-      rw [sub_mul, neg_mul, div_mul_cancel₀ _ hp0.ne']
-      ring
-    rw [e]
-    ring
-  have hYpt : ∀ y, Y y ^ p = (max (v y) (-(δ / 2)) + δ) ^ (-q) *
-      len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p := by
-    intro y
-    simp only [hY, hH]
-    rw [Real.mul_rpow (Real.rpow_nonneg (PLaplace.clipped_add_pos hδ (v y)).le _)
-        (PLaplace.len_nonneg _),
-      ← Real.rpow_mul (PLaplace.clipped_add_pos hδ (v y)).le, neg_mul, div_mul_cancel₀ _ hp0.ne']
-  have hle : q / p * (2 * p * κ / (p - 1 + q)) ≤ 2 * κ := by
-    rw [div_mul_div_comm, div_le_iff₀ (mul_pos hp0 ha)]
-    nlinarith [mul_pos (mul_pos hp0 hκ0) hpm]
-  have hXint : (∫ y in (Q : Set (Fin n → ℝ)), X y ^ p) ≤
-      (2 * κ) ^ p * ∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p := by
-    have hYe : (∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p) =
-        ∫ y in (Q : Set (Fin n → ℝ)), (max (v y) (-(δ / 2)) + δ) ^ (-q) *
-          len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p :=
-      integral_congr_ae (ae_of_all _ hYpt)
-    have hI : 0 ≤ ∫ y in (Q : Set (Fin n → ℝ)), (max (v y) (-(δ / 2)) + δ) ^ (-q) *
-          len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p :=
-      integral_nonneg fun y => mul_nonneg (Real.rpow_nonneg (PLaplace.clipped_add_pos hδ (v
-          y)).le _)
-        (Real.rpow_nonneg (PLaplace.len_nonneg _) _)
-    rw [integral_congr_ae hXpt, integral_const_mul, hYe]
-    calc (q / p) ^ p * ∫ y in (Q : Set (Fin n → ℝ)),
-          η y ^ p * (len (G y) ^ p * (max (v y) (-(δ / 2)) + δ) ^ (-(p + q)))
-        ≤ (q / p) ^ p * ((2 * p * κ / (p - 1 + q)) ^ p * ∫ y in (Q : Set (Fin n → ℝ)),
-          (max (v y) (-(δ / 2)) + δ) ^ (-q) * len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p) :=
-          mul_le_mul_of_nonneg_left hC (Real.rpow_nonneg hqp.le _)
-      _ = (q / p * (2 * p * κ / (p - 1 + q))) ^ p * ∫ y in (Q : Set (Fin n → ℝ)),
-          (max (v y) (-(δ / 2)) + δ) ^ (-q) * len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p := by
-          rw [Real.mul_rpow hqp.le hcpos.le]
-          ring
-      _ ≤ (2 * κ) ^ p * ∫ y in (Q : Set (Fin n → ℝ)),
-          (max (v y) (-(δ / 2)) + δ) ^ (-q) * len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p :=
-          mul_le_mul_of_nonneg_right
-            (Real.rpow_le_rpow (mul_nonneg hqp.le hcpos.le) hle hp0.le) hI
-  have hXY : eLpNorm X (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) ≤
-      ENNReal.ofReal (2 * κ) * eLpNorm Y (ENNReal.ofReal p)
-        (volume.restrict (Q : Set (Fin n → ℝ))) := by
-    have hI : 0 ≤ ∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p :=
-      integral_nonneg fun y => Real.rpow_nonneg (hY0 y) _
-    rw [PLaplace.eLpNorm_eq_integral hp0 hXQ hX0, PLaplace.eLpNorm_eq_integral hp0 hYQ hY0,
-      ← ENNReal.ofReal_mul (by positivity)]
-    refine ENNReal.ofReal_le_ofReal ?_
-    calc (∫ y in (Q : Set (Fin n → ℝ)), X y ^ p) ^ (1 / p)
-        ≤ ((2 * κ) ^ p * ∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p) ^ (1 / p) :=
-          Real.rpow_le_rpow (integral_nonneg fun y => Real.rpow_nonneg (hX0 y) _) hXint
-            (by positivity)
-      _ = 2 * κ * (∫ y in (Q : Set (Fin n → ℝ)), Y y ^ p) ^ (1 / p) := by
-          rw [Real.mul_rpow (by positivity) hI, ← Real.rpow_mul (by positivity),
-            mul_one_div_cancel hp0.ne', Real.rpow_one]
+  have hXY := Z4_gradient_norm_bound hp1 hκ0 hq hδ hv0 hη0 hH hHd hX hY
+    hX0 hY0 hXQ hYQ hC
   have hYB : eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ))) ≤
       ENNReal.ofReal L * eLpNorm (H ∘ v) (ENNReal.ofReal p) (volume.restrict B0) := by
     calc eLpNorm Y (ENNReal.ofReal p) (volume.restrict (Q : Set (Fin n → ℝ)))
@@ -881,6 +597,265 @@ theorem Z4_iterate {Φ : ℕ → ℝ} {M0 c θ : ℝ} (hM0 : 1 ≤ M0) (hc : 0 �
 
 end Z4Helpers
 
+private theorem Z4_ae_lower_bound {n : ℕ} {p r δ p₀ χ Kinf : ℝ} {x : Fin n → ℝ}
+    (hr : 0 < r) (hδ : 0 < δ) (hp₀ : 0 < p₀) (hχ1 : 1 < χ) (hKinf0 : 0 < Kinf)
+    {v : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)} {hp1' : 1 ≤ p}
+    (hvG : MemSobolevLoc (euclidBall x (2 * r)) p hp1' v G)
+    (hv0r : ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))), 0 ≤ v y)
+    {ρ s Φ : ℕ → ℝ} {I : ℝ → ℝ → ℝ}
+    (hs : s = fun j => p₀ * χ ^ j)
+    (hI : I = fun σ ρ' =>
+      ∫ y in (euclidBall x ρ' : Set (Fin n → ℝ)), (max (v y) (-(δ / 2)) + δ) ^ (-σ))
+    (hΦ : Φ = fun j => (I (s j) (ρ j) / r ^ (n : ℝ)) ^ (1 / s j))
+    (hIpos : ∀ σ ρ', 0 ≤ I σ ρ') (hρgt : ∀ j, r < ρ j) (hs_pos : ∀ j, 0 < s j)
+    (hQj : ∀ j, {y : Fin n → ℝ | len (y - x) ≤ ρ j} ⊆ (euclidBall x (2 * r) : Set (Fin n → ℝ)))
+    (hΦnn : ∀ j, 0 ≤ Φ j) (hiter : ∀ j, Φ j ≤ Kinf * Φ 0) :
+    ∀ t : ℝ, 0 < t → t * (Kinf * Φ 0) < 1 →
+      ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))), t < v y + δ := by
+  have hrn : 0 < r ^ (n : ℝ) := Real.rpow_pos_of_pos hr _
+  intro t ht htc
+  have hc00 : 0 ≤ t * (Kinf * Φ 0) := mul_nonneg ht.le (mul_nonneg hKinf0.le (hΦnn 0))
+  have hmeas : ∀ j, volume.restrict (euclidBall x r : Set (Fin n → ℝ))
+      {y | max (v y) (-(δ / 2)) + δ ≤ t} ≤
+      ENNReal.ofReal (r ^ (n : ℝ) * (t * (Kinf * Φ 0)) ^ s j) := by
+    intro j
+    have hρr : (euclidBall x r : Set (Fin n → ℝ)) ⊆ euclidBall x (ρ j) := fun y hy =>
+      PLaplace.mem_euclidBall_iff.2 (lt_trans (PLaplace.mem_euclidBall_iff.1 hy) (hρgt j))
+    have hCB : IsCompact {y : Fin n → ℝ | len (y - x) ≤ ρ j} :=
+        PLaplace.isCompact_euclidClosedBall x (ρ j)
+    have hBCB : (euclidBall x (ρ j) : Set (Fin n → ℝ)) ⊆ {y | len (y - x) ≤ ρ j} :=
+      fun y hy => le_of_lt (PLaplace.mem_euclidBall_iff.1 hy)
+    have hfin : IsFiniteMeasure (volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) :=
+      isFiniteMeasure_restrict.2 (measure_ne_top_of_subset hBCB hCB.measure_lt_top.ne)
+    have hvm : AEMeasurable v (volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) :=
+      ((PLaplace.memLp_of_isCompact hvG.1 hCB (hQj j)).mono_measure
+        (Measure.restrict_mono hBCB le_rfl)).aestronglyMeasurable.aemeasurable
+    have hgm : AEMeasurable (fun y => (max (v y) (-(δ / 2)) + δ) ^ (-s j))
+        (volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) :=
+      ((hvm.max aemeasurable_const).add_const δ).pow_const _
+    have hint : Integrable (fun y => (max (v y) (-(δ / 2)) + δ) ^ (-s j))
+        (volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) :=
+      memLp_one_iff_integrable.1 (MemLp.of_bound hgm.aestronglyMeasurable
+        ((δ / 2) ^ (-s j)) (ae_of_all _ fun y => by
+          rw [Real.norm_of_nonneg (PLaplace.clipped_add_rpow_pos hδ (v y)).le]
+          exact PLaplace.clipped_add_rpow_le (by linarith [hs_pos j]) hδ (v y)))
+    have hIeq : ENNReal.ofReal (I (s j) (ρ j)) =
+        ∫⁻ y, ENNReal.ofReal ((max (v y) (-(δ / 2)) + δ) ^ (-s j))
+          ∂(volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) := by
+      simp only [hI]
+      exact ofReal_integral_eq_lintegral_ofReal hint
+        (ae_of_all _ fun y => (PLaplace.clipped_add_rpow_pos hδ (v y)).le)
+    have hmk := mul_meas_ge_le_lintegral₀
+      (μ := volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) hgm.ennreal_ofReal
+      (ENNReal.ofReal (t ^ (-s j)))
+    have hsub : {y | max (v y) (-(δ / 2)) + δ ≤ t} ⊆
+        {y | ENNReal.ofReal (t ^ (-s j)) ≤
+          ENNReal.ofReal ((max (v y) (-(δ / 2)) + δ) ^ (-s j))} := fun y hy =>
+      ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow_of_nonpos (PLaplace.clipped_add_pos hδ (v y)) hy
+        (by linarith [hs_pos j]))
+    have hA : ENNReal.ofReal (t ^ (-s j)) * volume.restrict (euclidBall x r : Set (Fin n → ℝ))
+        {y | max (v y) (-(δ / 2)) + δ ≤ t} ≤ ENNReal.ofReal (I (s j) (ρ j)) := by
+      rw [hIeq]
+      refine le_trans (mul_le_mul_of_nonneg_left ?_ zero_le) hmk
+      exact (Measure.le_iff'.1 (Measure.restrict_mono hρr le_rfl) _).trans (measure_mono hsub)
+    have hIΦ : I (s j) (ρ j) = r ^ (n : ℝ) * Φ j ^ s j := by
+      simp only [hΦ]
+      rw [← Real.rpow_mul (div_nonneg (hIpos _ _) hrn.le), one_div_mul_cancel (hs_pos j).ne',
+        Real.rpow_one]
+      field_simp
+    have hIle : I (s j) (ρ j) ≤ r ^ (n : ℝ) * (Kinf * Φ 0) ^ s j := by
+      rw [hIΦ]
+      exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (hΦnn j) (hiter j) (hs_pos j).le)
+        hrn.le
+    have htpos : 0 < t ^ s j := Real.rpow_pos_of_pos ht _
+    calc volume.restrict (euclidBall x r : Set (Fin n → ℝ)) {y | max (v y) (-(δ / 2)) + δ ≤ t}
+        = ENNReal.ofReal (t ^ s j) * (ENNReal.ofReal (t ^ (-s j)) *
+            volume.restrict (euclidBall x r : Set (Fin n → ℝ))
+              {y | max (v y) (-(δ / 2)) + δ ≤ t}) := by
+          rw [← mul_assoc, ← ENNReal.ofReal_mul htpos.le, ← Real.rpow_add ht, add_neg_cancel,
+            Real.rpow_zero, ENNReal.ofReal_one, one_mul]
+      _ ≤ ENNReal.ofReal (t ^ s j) * ENNReal.ofReal (I (s j) (ρ j)) :=
+          mul_le_mul_of_nonneg_left hA zero_le
+      _ ≤ ENNReal.ofReal (t ^ s j) * ENNReal.ofReal (r ^ (n : ℝ) * (Kinf * Φ 0) ^ s j) :=
+          mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal hIle) zero_le
+      _ = ENNReal.ofReal (r ^ (n : ℝ) * (t * (Kinf * Φ 0)) ^ s j) := by
+          rw [← ENNReal.ofReal_mul htpos.le,
+            Real.mul_rpow ht.le (mul_nonneg hKinf0.le (hΦnn 0))]
+          congr 1
+          ring
+  have hlim : Filter.Tendsto (fun j => ENNReal.ofReal (r ^ (n : ℝ) * (t * (Kinf * Φ 0)) ^ s j))
+      Filter.atTop (nhds 0) := by
+    have h1 : Filter.Tendsto s Filter.atTop Filter.atTop := by
+      rw [hs]
+      exact (tendsto_pow_atTop_atTop_of_one_lt hχ1).const_mul_atTop hp₀
+    have h2 := (tendsto_rpow_atTop_of_base_lt_one (t * (Kinf * Φ 0)) (by linarith) htc).comp h1
+    have h3 := h2.const_mul (r ^ (n : ℝ))
+    rw [mul_zero] at h3
+    simpa using ENNReal.tendsto_ofReal h3
+  have hS0 : volume.restrict (euclidBall x r : Set (Fin n → ℝ))
+      {y | max (v y) (-(δ / 2)) + δ ≤ t} = 0 :=
+    le_antisymm (ge_of_tendsto' hlim hmeas) zero_le
+  have hae : ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))),
+      t < max (v y) (-(δ / 2)) + δ := by
+    rw [ae_iff]
+    simpa only [not_lt] using hS0
+  filter_upwards [hae, hv0r] with y hy hvy
+  rwa [max_eq_left (by linarith : -(δ / 2) ≤ v y)] at hy
+
+private theorem Z4_essInf_of_moments {n : ℕ} {r δ p₀ Kinf : ℝ} {x : Fin n → ℝ}
+    (hr : 0 < r) (hδ : 0 < δ) (hp₀ : 0 < p₀) (hKinf0 : 0 < Kinf)
+    {v : (Fin n → ℝ) → ℝ}
+    (hv0 : ∀ᵐ y ∂(volume.restrict (euclidBall x (2 * r) : Set (Fin n → ℝ))), 0 ≤ v y)
+    (hv0r : ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))), 0 ≤ v y)
+    {ρ s Φ : ℕ → ℝ} {I : ℝ → ℝ → ℝ}
+    (hI : I = fun σ ρ' =>
+      ∫ y in (euclidBall x ρ' : Set (Fin n → ℝ)), (max (v y) (-(δ / 2)) + δ) ^ (-σ))
+    (hΦ : Φ = fun j => (I (s j) (ρ j) / r ^ (n : ℝ)) ^ (1 / s j))
+    (hIpos : ∀ σ ρ', 0 ≤ I σ ρ') (hρ0 : ρ 0 = 3 / 2 * r) (hs0 : s 0 = p₀)
+    (hlow : ∀ t : ℝ, 0 < t → t * (Kinf * Φ 0) < 1 →
+      ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))), t < v y + δ) :
+    ∃ m : ℝ, δ ≤ m ∧
+      essInf (fun y => ((v y + δ : ℝ) : EReal))
+        (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) = (m : EReal) ∧
+      (⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (-p₀)) ^ (-1 / p₀) ≤
+        max 1 (Kinf * 3 ^ ((n : ℝ) / p₀)) * m := by
+  have hrn : 0 < r ^ (n : ℝ) := Real.rpow_pos_of_pos hr _
+  have hrn' := hrn.ne'
+  have hp₀' := hp₀.ne'
+  -- the essential infimum
+  have hxr : x ∈ (euclidBall x r : Set (Fin n → ℝ)) := by
+    rw [PLaplace.mem_euclidBall_iff, sub_self, PLaplace.len_zero]
+    exact hr
+  have hBrpos : 0 < volume (euclidBall x r : Set (Fin n → ℝ)) :=
+    (euclidBall x r).isOpen.measure_pos volume ⟨x, hxr⟩
+  set E := essInf (fun y => ((v y + δ : ℝ) : EReal))
+    (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) with hE
+  have hEδ : ((δ : ℝ) : EReal) ≤ E := by
+    refine le_essInf_of_ae_le _ ?_
+    filter_upwards [hv0r] with y hy
+    exact EReal.coe_le_coe_iff.2 (by linarith)
+  have hEtop : E ≠ ⊤ := by
+    intro hEt
+    have h1 := ae_essInf_le (μ := volume.restrict (euclidBall x r : Set (Fin n → ℝ)))
+      (f := fun y => ((v y + δ : ℝ) : EReal))
+    rw [← hE, hEt] at h1
+    have h2 : ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))), False :=
+      h1.mono fun y hy => by simp at hy
+    rw [Filter.eventually_false_iff_eq_bot, ae_eq_bot, Measure.restrict_eq_zero] at h2
+    exact hBrpos.ne' h2
+  have hEbot : E ≠ ⊥ := ne_bot_of_le_ne_bot (EReal.coe_ne_bot δ) hEδ
+  have hEm : E = ((E.toReal : ℝ) : EReal) := (EReal.coe_toReal hEtop hEbot).symm
+  have hmδ : δ ≤ E.toReal := by
+    have h := hEδ
+    rw [hEm] at h
+    exact EReal.coe_le_coe_iff.1 h
+  refine ⟨E.toReal, hmδ, hEm, ?_⟩
+  have hlowm : ∀ t : ℝ, 0 < t → t * (Kinf * Φ 0) < 1 → t ≤ E.toReal := by
+    intro t ht htc
+    have h1 : ((t : ℝ) : EReal) ≤ E := by
+      refine le_essInf_of_ae_le _ ?_
+      filter_upwards [hlow t ht htc] with y hy
+      exact EReal.coe_le_coe_iff.2 hy.le
+    rw [hEm] at h1
+    exact EReal.coe_le_coe_iff.1 h1
+  -- the mean on `B(x, 3r/2)`
+  have hB32 : (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) ⊆ euclidBall x (2 * r) :=
+    fun y hy => PLaplace.mem_euclidBall_iff.2 (lt_trans (PLaplace.mem_euclidBall_iff.1 hy) (by
+        linarith))
+  have hv032 : ∀ᵐ y ∂(volume.restrict (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ))),
+      0 ≤ v y :=
+    ae_restrict_of_ae_restrict_of_subset hB32 hv0
+  have hI0 : I p₀ (3 / 2 * r) =
+      ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (-p₀) := by
+    simp only [hI]
+    refine integral_congr_ae ?_
+    filter_upwards [hv032] with y hy
+    rw [max_eq_left (by linarith)]
+  have hxB32 : x ∈ (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) := by
+    rw [PLaplace.mem_euclidBall_iff, sub_self, PLaplace.len_zero]
+    linarith
+  have hB32ball : (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) ⊆ Metric.ball x (3 / 2 * r) :=
+    fun y hy => Metric.mem_ball.2 (lt_of_le_of_lt
+      ((dist_eq_norm y x).symm ▸ PLaplace.norm_le_len (y - x)) (PLaplace.mem_euclidBall_iff.1 hy))
+  have hVle' : volume (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) ≤
+      ENNReal.ofReal ((3 * r) ^ n) := by
+    refine (measure_mono hB32ball).trans (le_of_eq ?_)
+    rw [Real.volume_pi_ball x (by positivity), Fintype.card_fin]
+    congr 2
+    ring
+  have hVpos' : 0 < volume (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) :=
+    (euclidBall x (3 / 2 * r)).isOpen.measure_pos volume ⟨x, hxB32⟩
+  have hVpos : 0 < volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) :=
+    ENNReal.toReal_pos hVpos'.ne' (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hVle')
+  have hVle : volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) ≤ (3 * r) ^ n :=
+    ENNReal.toReal_le_of_le_ofReal (by positivity) hVle'
+  have hint0 : 0 ≤ ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (-p₀) := by
+    rw [← hI0]
+    exact hIpos _ _
+  set Av := ⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (-p₀) with hAv
+  have hAvI : ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (-p₀) =
+      volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) * Av := by
+    rw [hAv, setAverage_eq, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ hVpos.ne', one_mul]
+  have hAv0 : 0 ≤ Av := by
+    rw [hAv, setAverage_eq, smul_eq_mul]
+    exact mul_nonneg (inv_nonneg.2 hVpos.le) hint0
+  have hm0 : 0 < E.toReal := lt_of_lt_of_le hδ hmδ
+  rcases hAv0.eq_or_lt with hA0 | hApos
+  · rw [← hA0, Real.zero_rpow (div_ne_zero (by norm_num) hp₀')]
+    exact mul_nonneg (le_trans zero_le_one (le_max_left _ _)) hm0.le
+  have hΦ0 : Φ 0 ≤ 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) := by
+    simp only [hΦ]
+    rw [hs0, hρ0, hI0, hAvI]
+    calc (volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) * Av / r ^ (n : ℝ)) ^
+          (1 / p₀)
+        ≤ ((3 * r) ^ n * Av / r ^ (n : ℝ)) ^ (1 / p₀) :=
+          Real.rpow_le_rpow (div_nonneg (mul_nonneg hVpos.le hApos.le) hrn.le)
+            (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hVle hApos.le) hrn.le)
+            (by positivity)
+      _ = (3 ^ (n : ℝ) * Av) ^ (1 / p₀) := by
+          congr 1
+          rw [mul_pow, ← Real.rpow_natCast r n, ← Real.rpow_natCast 3 n]
+          field_simp
+      _ = 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) := by
+          rw [Real.mul_rpow (by positivity) hApos.le, ← Real.rpow_mul (by norm_num), mul_one_div]
+  have hD : 0 < Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) := by positivity
+  have hm1 : 1 ≤ Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) * E.toReal := by
+    by_contra hcon
+    rw [not_le] at hcon
+    have hmD : E.toReal < 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) := by
+      rw [lt_div_iff₀ hD]
+      linarith
+    have ht1 : E.toReal < (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 := by
+      linarith
+    have ht2 : (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 <
+        1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) := by
+      linarith
+    have ht0 : 0 < (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 := by
+      linarith
+    have htc : (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 *
+        (Kinf * Φ 0) < 1 := by
+      calc (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 * (Kinf * Φ 0)
+          ≤ (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 *
+              (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) := by
+            refine mul_le_mul_of_nonneg_left ?_ ht0.le
+            calc Kinf * Φ 0 ≤ Kinf * (3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) :=
+                  mul_le_mul_of_nonneg_left hΦ0 hKinf0.le
+              _ = Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) := by ring
+        _ < 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) *
+              (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) :=
+            mul_lt_mul_of_pos_right ht2 hD
+        _ = 1 := by field_simp
+    exact absurd (hlowm _ ht0 htc) (not_le.2 ht1)
+  have hAp : 0 < Av ^ (1 / p₀) := Real.rpow_pos_of_pos hApos _
+  rw [show (-1 / p₀) = -(1 / p₀) by ring, Real.rpow_neg hApos.le]
+  calc (Av ^ (1 / p₀))⁻¹ = (Av ^ (1 / p₀))⁻¹ * 1 := (mul_one _).symm
+    _ ≤ (Av ^ (1 / p₀))⁻¹ * (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) * E.toReal) :=
+        mul_le_mul_of_nonneg_left hm1 (inv_nonneg.2 hAp.le)
+    _ = Kinf * 3 ^ ((n : ℝ) / p₀) * E.toReal := by
+        field_simp
+    _ ≤ max 1 (Kinf * 3 ^ ((n : ℝ) / p₀)) * E.toReal :=
+        mul_le_mul_of_nonneg_right (le_max_right _ _) hm0.le
+
 /-- Moser iteration for negative powers: for every `p₀ > 0` there is `C ≥ 1` such that for every
 structural field on `Q`, ball `B(x, 2r) ≤ Q`, nonnegative weak supersolution `v` in `B(x, 2r)` and
 `δ > 0`, the essential infimum of `v + δ` on `B(x, r)` is a real `m ≥ δ` and
@@ -1047,229 +1022,9 @@ theorem rpow_neg_mean_le_essInf (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : 
     PLaplace.mem_euclidBall_iff.2 (lt_trans (PLaplace.mem_euclidBall_iff.1 hy) (by linarith))
   have hv0r : ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))), 0 ≤ v y :=
     ae_restrict_of_ae_restrict_of_subset hBr hv0
-  have hlow : ∀ t : ℝ, 0 < t → t * (Kinf * Φ 0) < 1 →
-      ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))), t < v y + δ := by
-    intro t ht htc
-    have hc00 : 0 ≤ t * (Kinf * Φ 0) := mul_nonneg ht.le (mul_nonneg hKinf0.le (hΦnn 0))
-    have hmeas : ∀ j, volume.restrict (euclidBall x r : Set (Fin n → ℝ))
-        {y | max (v y) (-(δ / 2)) + δ ≤ t} ≤
-        ENNReal.ofReal (r ^ (n : ℝ) * (t * (Kinf * Φ 0)) ^ s j) := by
-      intro j
-      have hρr : (euclidBall x r : Set (Fin n → ℝ)) ⊆ euclidBall x (ρ j) := fun y hy =>
-        PLaplace.mem_euclidBall_iff.2 (lt_trans (PLaplace.mem_euclidBall_iff.1 hy) (hρgt j))
-      have hCB : IsCompact {y : Fin n → ℝ | len (y - x) ≤ ρ j} :=
-          PLaplace.isCompact_euclidClosedBall x (ρ j)
-      have hBCB : (euclidBall x (ρ j) : Set (Fin n → ℝ)) ⊆ {y | len (y - x) ≤ ρ j} :=
-        fun y hy => le_of_lt (PLaplace.mem_euclidBall_iff.1 hy)
-      have hfin : IsFiniteMeasure (volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) :=
-        isFiniteMeasure_restrict.2 (measure_ne_top_of_subset hBCB hCB.measure_lt_top.ne)
-      have hvm : AEMeasurable v (volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) :=
-        ((PLaplace.memLp_of_isCompact hvG.1 hCB (hQj j)).mono_measure
-          (Measure.restrict_mono hBCB le_rfl)).aestronglyMeasurable.aemeasurable
-      have hgm : AEMeasurable (fun y => (max (v y) (-(δ / 2)) + δ) ^ (-s j))
-          (volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) :=
-        ((hvm.max aemeasurable_const).add_const δ).pow_const _
-      have hint : Integrable (fun y => (max (v y) (-(δ / 2)) + δ) ^ (-s j))
-          (volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) :=
-        memLp_one_iff_integrable.1 (MemLp.of_bound hgm.aestronglyMeasurable
-          ((δ / 2) ^ (-s j)) (ae_of_all _ fun y => by
-            rw [Real.norm_of_nonneg (PLaplace.clipped_add_rpow_pos hδ (v y)).le]
-            exact PLaplace.clipped_add_rpow_le (by linarith [hs_pos j]) hδ (v y)))
-      have hIeq : ENNReal.ofReal (I (s j) (ρ j)) =
-          ∫⁻ y, ENNReal.ofReal ((max (v y) (-(δ / 2)) + δ) ^ (-s j))
-            ∂(volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) := by
-        simp only [hI]
-        exact ofReal_integral_eq_lintegral_ofReal hint
-          (ae_of_all _ fun y => (PLaplace.clipped_add_rpow_pos hδ (v y)).le)
-      have hmk := mul_meas_ge_le_lintegral₀
-        (μ := volume.restrict (euclidBall x (ρ j) : Set (Fin n → ℝ))) hgm.ennreal_ofReal
-        (ENNReal.ofReal (t ^ (-s j)))
-      have hsub : {y | max (v y) (-(δ / 2)) + δ ≤ t} ⊆
-          {y | ENNReal.ofReal (t ^ (-s j)) ≤
-            ENNReal.ofReal ((max (v y) (-(δ / 2)) + δ) ^ (-s j))} := fun y hy =>
-        ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow_of_nonpos (PLaplace.clipped_add_pos hδ (v y)) hy
-          (by linarith [hs_pos j]))
-      have hA : ENNReal.ofReal (t ^ (-s j)) * volume.restrict (euclidBall x r : Set (Fin n → ℝ))
-          {y | max (v y) (-(δ / 2)) + δ ≤ t} ≤ ENNReal.ofReal (I (s j) (ρ j)) := by
-        rw [hIeq]
-        refine le_trans (mul_le_mul_of_nonneg_left ?_ zero_le) hmk
-        exact (Measure.le_iff'.1 (Measure.restrict_mono hρr le_rfl) _).trans (measure_mono hsub)
-      have hIΦ : I (s j) (ρ j) = r ^ (n : ℝ) * Φ j ^ s j := by
-        simp only [hΦ]
-        rw [← Real.rpow_mul (div_nonneg (hIpos _ _) hrn.le), one_div_mul_cancel (hs_pos j).ne',
-          Real.rpow_one]
-        field_simp
-      have hIle : I (s j) (ρ j) ≤ r ^ (n : ℝ) * (Kinf * Φ 0) ^ s j := by
-        rw [hIΦ]
-        exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (hΦnn j) (hiter j) (hs_pos j).le)
-          hrn.le
-      have htpos : 0 < t ^ s j := Real.rpow_pos_of_pos ht _
-      calc volume.restrict (euclidBall x r : Set (Fin n → ℝ)) {y | max (v y) (-(δ / 2)) + δ ≤ t}
-          = ENNReal.ofReal (t ^ s j) * (ENNReal.ofReal (t ^ (-s j)) *
-              volume.restrict (euclidBall x r : Set (Fin n → ℝ))
-                {y | max (v y) (-(δ / 2)) + δ ≤ t}) := by
-            rw [← mul_assoc, ← ENNReal.ofReal_mul htpos.le, ← Real.rpow_add ht, add_neg_cancel,
-              Real.rpow_zero, ENNReal.ofReal_one, one_mul]
-        _ ≤ ENNReal.ofReal (t ^ s j) * ENNReal.ofReal (I (s j) (ρ j)) :=
-            mul_le_mul_of_nonneg_left hA zero_le
-        _ ≤ ENNReal.ofReal (t ^ s j) * ENNReal.ofReal (r ^ (n : ℝ) * (Kinf * Φ 0) ^ s j) :=
-            mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal hIle) zero_le
-        _ = ENNReal.ofReal (r ^ (n : ℝ) * (t * (Kinf * Φ 0)) ^ s j) := by
-            rw [← ENNReal.ofReal_mul htpos.le,
-              Real.mul_rpow ht.le (mul_nonneg hKinf0.le (hΦnn 0))]
-            congr 1
-            ring
-    have hlim : Filter.Tendsto (fun j => ENNReal.ofReal (r ^ (n : ℝ) * (t * (Kinf * Φ 0)) ^ s j))
-        Filter.atTop (nhds 0) := by
-      have h1 : Filter.Tendsto s Filter.atTop Filter.atTop := by
-        rw [hs]
-        exact (tendsto_pow_atTop_atTop_of_one_lt hχ1).const_mul_atTop hp₀
-      have h2 := (tendsto_rpow_atTop_of_base_lt_one (t * (Kinf * Φ 0)) (by linarith) htc).comp h1
-      have h3 := h2.const_mul (r ^ (n : ℝ))
-      rw [mul_zero] at h3
-      simpa using ENNReal.tendsto_ofReal h3
-    have hS0 : volume.restrict (euclidBall x r : Set (Fin n → ℝ))
-        {y | max (v y) (-(δ / 2)) + δ ≤ t} = 0 :=
-      le_antisymm (ge_of_tendsto' hlim hmeas) zero_le
-    have hae : ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))),
-        t < max (v y) (-(δ / 2)) + δ := by
-      rw [ae_iff]
-      simpa only [not_lt] using hS0
-    filter_upwards [hae, hv0r] with y hy hvy
-    rwa [max_eq_left (by linarith : -(δ / 2) ≤ v y)] at hy
-  -- the essential infimum
-  have hxr : x ∈ (euclidBall x r : Set (Fin n → ℝ)) := by
-    rw [PLaplace.mem_euclidBall_iff, sub_self, PLaplace.len_zero]
-    exact hr
-  have hBrpos : 0 < volume (euclidBall x r : Set (Fin n → ℝ)) :=
-    (euclidBall x r).isOpen.measure_pos volume ⟨x, hxr⟩
-  set E := essInf (fun y => ((v y + δ : ℝ) : EReal))
-    (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) with hE
-  have hEδ : ((δ : ℝ) : EReal) ≤ E := by
-    refine le_essInf_of_ae_le _ ?_
-    filter_upwards [hv0r] with y hy
-    exact EReal.coe_le_coe_iff.2 (by linarith)
-  have hEtop : E ≠ ⊤ := by
-    intro hEt
-    have h1 := ae_essInf_le (μ := volume.restrict (euclidBall x r : Set (Fin n → ℝ)))
-      (f := fun y => ((v y + δ : ℝ) : EReal))
-    rw [← hE, hEt] at h1
-    have h2 : ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))), False :=
-      h1.mono fun y hy => by simp at hy
-    rw [Filter.eventually_false_iff_eq_bot, ae_eq_bot, Measure.restrict_eq_zero] at h2
-    exact hBrpos.ne' h2
-  have hEbot : E ≠ ⊥ := ne_bot_of_le_ne_bot (EReal.coe_ne_bot δ) hEδ
-  have hEm : E = ((E.toReal : ℝ) : EReal) := (EReal.coe_toReal hEtop hEbot).symm
-  have hmδ : δ ≤ E.toReal := by
-    have h := hEδ
-    rw [hEm] at h
-    exact EReal.coe_le_coe_iff.1 h
-  refine ⟨E.toReal, hmδ, hEm, ?_⟩
-  have hlowm : ∀ t : ℝ, 0 < t → t * (Kinf * Φ 0) < 1 → t ≤ E.toReal := by
-    intro t ht htc
-    have h1 : ((t : ℝ) : EReal) ≤ E := by
-      refine le_essInf_of_ae_le _ ?_
-      filter_upwards [hlow t ht htc] with y hy
-      exact EReal.coe_le_coe_iff.2 hy.le
-    rw [hEm] at h1
-    exact EReal.coe_le_coe_iff.1 h1
-  -- the mean on `B(x, 3r/2)`
-  have hB32 : (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) ⊆ euclidBall x (2 * r) :=
-    fun y hy => PLaplace.mem_euclidBall_iff.2 (lt_trans (PLaplace.mem_euclidBall_iff.1 hy) (by
-        linarith))
-  have hv032 : ∀ᵐ y ∂(volume.restrict (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ))),
-      0 ≤ v y :=
-    ae_restrict_of_ae_restrict_of_subset hB32 hv0
-  have hI0 : I p₀ (3 / 2 * r) =
-      ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (-p₀) := by
-    simp only [hI]
-    refine integral_congr_ae ?_
-    filter_upwards [hv032] with y hy
-    rw [max_eq_left (by linarith)]
-  have hxB32 : x ∈ (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) := by
-    rw [PLaplace.mem_euclidBall_iff, sub_self, PLaplace.len_zero]
-    linarith
-  have hB32ball : (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) ⊆ Metric.ball x (3 / 2 * r) :=
-    fun y hy => Metric.mem_ball.2 (lt_of_le_of_lt
-      ((dist_eq_norm y x).symm ▸ PLaplace.norm_le_len (y - x)) (PLaplace.mem_euclidBall_iff.1 hy))
-  have hVle' : volume (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) ≤
-      ENNReal.ofReal ((3 * r) ^ n) := by
-    refine (measure_mono hB32ball).trans (le_of_eq ?_)
-    rw [Real.volume_pi_ball x (by positivity), Fintype.card_fin]
-    congr 2
-    ring
-  have hVpos' : 0 < volume (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) :=
-    (euclidBall x (3 / 2 * r)).isOpen.measure_pos volume ⟨x, hxB32⟩
-  have hVpos : 0 < volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) :=
-    ENNReal.toReal_pos hVpos'.ne' (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hVle')
-  have hVle : volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) ≤ (3 * r) ^ n :=
-    ENNReal.toReal_le_of_le_ofReal (by positivity) hVle'
-  have hint0 : 0 ≤ ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (-p₀) := by
-    rw [← hI0]
-    exact hIpos _ _
-  set Av := ⨍ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (-p₀) with hAv
-  have hAvI : ∫ y in (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)), (v y + δ) ^ (-p₀) =
-      volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) * Av := by
-    rw [hAv, setAverage_eq, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ hVpos.ne', one_mul]
-  have hAv0 : 0 ≤ Av := by
-    rw [hAv, setAverage_eq, smul_eq_mul]
-    exact mul_nonneg (inv_nonneg.2 hVpos.le) hint0
-  have hm0 : 0 < E.toReal := lt_of_lt_of_le hδ hmδ
-  rcases hAv0.eq_or_lt with hA0 | hApos
-  · rw [← hA0, Real.zero_rpow (div_ne_zero (by norm_num) hp₀')]
-    exact mul_nonneg (le_trans zero_le_one (le_max_left _ _)) hm0.le
-  have hΦ0 : Φ 0 ≤ 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) := by
-    simp only [hΦ]
-    rw [hs0, hρ0, hI0, hAvI]
-    calc (volume.real (euclidBall x (3 / 2 * r) : Set (Fin n → ℝ)) * Av / r ^ (n : ℝ)) ^
-          (1 / p₀)
-        ≤ ((3 * r) ^ n * Av / r ^ (n : ℝ)) ^ (1 / p₀) :=
-          Real.rpow_le_rpow (div_nonneg (mul_nonneg hVpos.le hApos.le) hrn.le)
-            (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hVle hApos.le) hrn.le)
-            (by positivity)
-      _ = (3 ^ (n : ℝ) * Av) ^ (1 / p₀) := by
-          congr 1
-          rw [mul_pow, ← Real.rpow_natCast r n, ← Real.rpow_natCast 3 n]
-          field_simp
-      _ = 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) := by
-          rw [Real.mul_rpow (by positivity) hApos.le, ← Real.rpow_mul (by norm_num), mul_one_div]
-  have hD : 0 < Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) := by positivity
-  have hm1 : 1 ≤ Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) * E.toReal := by
-    by_contra hcon
-    rw [not_le] at hcon
-    have hmD : E.toReal < 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) := by
-      rw [lt_div_iff₀ hD]
-      linarith
-    have ht1 : E.toReal < (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 := by
-      linarith
-    have ht2 : (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 <
-        1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) := by
-      linarith
-    have ht0 : 0 < (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 := by
-      linarith
-    have htc : (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 *
-        (Kinf * Φ 0) < 1 := by
-      calc (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 * (Kinf * Φ 0)
-          ≤ (E.toReal + 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀))) / 2 *
-              (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) := by
-            refine mul_le_mul_of_nonneg_left ?_ ht0.le
-            calc Kinf * Φ 0 ≤ Kinf * (3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) :=
-                  mul_le_mul_of_nonneg_left hΦ0 hKinf0.le
-              _ = Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) := by ring
-        _ < 1 / (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) *
-              (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀)) :=
-            mul_lt_mul_of_pos_right ht2 hD
-        _ = 1 := by field_simp
-    exact absurd (hlowm _ ht0 htc) (not_le.2 ht1)
-  have hAp : 0 < Av ^ (1 / p₀) := Real.rpow_pos_of_pos hApos _
-  rw [show (-1 / p₀) = -(1 / p₀) by ring, Real.rpow_neg hApos.le]
-  calc (Av ^ (1 / p₀))⁻¹ = (Av ^ (1 / p₀))⁻¹ * 1 := (mul_one _).symm
-    _ ≤ (Av ^ (1 / p₀))⁻¹ * (Kinf * 3 ^ ((n : ℝ) / p₀) * Av ^ (1 / p₀) * E.toReal) :=
-        mul_le_mul_of_nonneg_left hm1 (inv_nonneg.2 hAp.le)
-    _ = Kinf * 3 ^ ((n : ℝ) / p₀) * E.toReal := by
-        field_simp
-    _ ≤ max 1 (Kinf * 3 ^ ((n : ℝ) / p₀)) * E.toReal :=
-        mul_le_mul_of_nonneg_right (le_max_right _ _) hm0.le
+  have hlow := Z4_ae_lower_bound hr hδ hp₀ hχ1 hKinf0 hvG hv0r hs hI hΦ hIpos
+    hρgt hs_pos hQj hΦnn hiter
+  exact Z4_essInf_of_moments hr hδ hp₀ hKinf0 hv0 hv0r hI hΦ hIpos hρ0 hs0 hlow
 
 end PLaplace.Positive
 

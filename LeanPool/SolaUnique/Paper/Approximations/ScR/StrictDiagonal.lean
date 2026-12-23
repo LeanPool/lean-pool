@@ -303,9 +303,14 @@ private theorem sub_smooth_pairing {n : ℕ} (P : Problem)
     cases P
     · exact Ω.isOpen.measurableSet
     · exact isClosed_closure.measurableSet
-  have hsub : P.carrier Ω ⊆ closure (Ω : Set (Fin n → ℝ)) := by cases P; exact subset_closure;
-      exact le_rfl
-  have hsub' : (Ω : Set (Fin n → ℝ)) ⊆ P.carrier Ω := by cases P; exact le_rfl; exact subset_closure
+  have hsub : P.carrier Ω ⊆ closure (Ω : Set (Fin n → ℝ)) := by
+    cases P with
+    | dirichlet => exact subset_closure
+    | neumann => exact le_rfl
+  have hsub' : (Ω : Set (Fin n → ℝ)) ⊆ P.carrier Ω := by
+    cases P with
+    | dirichlet => exact le_rfl
+    | neumann => exact subset_closure
   have hi : Integrable d μ := (integrableOn_iff_comap_subtypeVal hC).1
     (hf.1.continuous.integrable_of_hasCompactSupport hf.2.1).integrableOn
   have hφc : Continuous φ := by

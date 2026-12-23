@@ -43,8 +43,9 @@ theorem DE1_lintegral_le_of_ae_supp {n : ℕ} {E : Type*} [NormedAddCommGroup E]
   rw [← eLpNorm_one_eq_lintegral_eNorm hf, eLpNorm_congr_ae hae,
     eLpNorm_indicator_eq_eLpNorm_restrict hK.measurableSet.nullMeasurableSet]
   have h := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := volume.restrict K)
-    (p := 1) (q := ENNReal.ofReal p) (by rw [← ENNReal.ofReal_one]; exact
-        ENNReal.ofReal_le_ofReal hp)
+    (p := 1) (q := ENNReal.ofReal p) (by
+      rw [← ENNReal.ofReal_one]
+      exact ENNReal.ofReal_le_ofReal hp)
     hf.restrict
   rw [ENNReal.toReal_one, ENNReal.toReal_ofReal (by linarith), Measure.restrict_apply_univ,
     div_one] at h

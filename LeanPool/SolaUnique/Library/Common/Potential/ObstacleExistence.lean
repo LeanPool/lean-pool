@@ -100,6 +100,49 @@ theorem minty_limit {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : 
   have hm : (0 : ℝ) < (m : ℝ) + 1 := by positivity
   exact hpos _ (by positivity) (by rw [div_le_one hm]; linarith [(m.cast_nonneg : (0 : ℝ) ≤ m)])
 
+/-- Vanishing quadratic penalties and convergence of integrals over measurable sets imply
+nonnegativity of the limit on a finite measure space. -/
+private theorem nonneg_of_setIntegral_limit {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    [IsFiniteMeasure μ] {u : ℕ → X → ℝ} {v : X → ℝ} {k : ℕ → ℕ} (hk : StrictMono k)
+    (hI : ∀ j, Integrable (u j) μ) (hv : Integrable v μ)
+    (hconv : ∀ s, MeasurableSet s →
+      Tendsto (fun i => ∫ x in s, u (k i) x ∂μ) atTop (𝓝 (∫ x in s, v x ∂μ)))
+    {C0 : ℝ} (hint : ∀ j, Integrable (fun x => max (-u j x) 0 ^ 2) μ)
+    (hpen : ∀ j : ℕ, (j : ℝ) * (∫ x, max (-u j x) 0 ^ 2 ∂μ) ≤ C0) : 0 ≤ᵐ[μ] v := by
+  refine ae_nonneg_of_forall_setIntegral_nonneg hv fun s hs _ => ?_
+  let M := μ.real Set.univ
+  have hM0 : 0 ≤ M := measureReal_nonneg
+  have key : ∀ δ : ℝ, 0 < δ → -(δ * M + δ) ≤ ∫ x in s, v x ∂μ := by
+    intro δ hδ
+    refine ge_of_tendsto (hconv s hs) ?_
+    obtain ⟨N, hN⟩ := exists_nat_gt (C0 / δ ^ 2)
+    filter_upwards [eventually_ge_atTop N] with i hi
+    have hki : (N : ℝ) ≤ k i := by exact_mod_cast hi.trans (hk.id_le i)
+    have h1 := PLaplace.setIntegral_ge_negPart_sq_bound (hI (k i)) (hint (k i)) hs hδ
+    let J := ∫ x, max (-u (k i) x) 0 ^ 2 ∂μ
+    have hJ : J ≤ δ * δ := by
+      by_contra hJ
+      push Not at hJ
+      have hδ2 : 0 < δ ^ 2 := by positivity
+      have h2 : C0 < (k i : ℝ) * δ ^ 2 := (div_lt_iff₀ hδ2).1 (hN.trans_le hki)
+      have h3 : (k i : ℝ) * δ ^ 2 ≤ (k i : ℝ) * J :=
+        mul_le_mul_of_nonneg_left (by rw [pow_two]; exact hJ.le) (Nat.cast_nonneg _)
+      have hpen' : (k i : ℝ) * J ≤ C0 := hpen (k i)
+      exact (not_lt_of_ge (h3.trans hpen')) h2
+    have h4 : J / δ ≤ δ := by rw [div_le_iff₀ hδ]; exact hJ
+    change -(δ * M + J / δ) ≤ _ at h1
+    linarith only [h1, h4]
+  by_contra hneg
+  push Not at hneg
+  let a := ∫ x in s, v x ∂μ
+  have hδ : 0 < -a / (2 * (M + 1)) := div_pos (neg_pos.mpr hneg) (by positivity)
+  have h := key _ hδ
+  have e : -(-a / (2 * (M + 1)) * M + -a / (2 * (M + 1))) = a / 2 := by
+    field_simp
+    ring
+  rw [e] at h
+  exact (not_lt_of_ge (show 0 ≤ a by linarith only [h])) hneg
+
 /-- A weak limit of penalized solutions with vanishing negative part is nonnegative. -/
 theorem nonneg_of_weakLimit {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (hp1 : 1 < p) [IsFiniteMeasure (volume.restrict (B : Set (Fin n → ℝ)))]
@@ -115,7 +158,8 @@ theorem nonneg_of_weakLimit {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ
   have hI : ∀ z : zeroTraceSubspace B p,
       Integrable (⇑(z : SobolevSpace B p).value) (volume.restrict (B : Set (Fin n → ℝ))) :=
     fun z => (Lp.memLp _).integrable Fact.out
-  refine ae_nonneg_of_forall_setIntegral_nonneg (hI wl) fun s hs _ => ?_
+  refine nonneg_of_setIntegral_limit hk (fun j => hI (w j)) (hI wl) ?_ hint hpen
+  intro s hs
   obtain ⟨ℓ, hℓ⟩ := PLaplace.exists_value_functional (W := B) hp1
     (memLp_indicator_const (ENNReal.ofReal (p / (p - 1))) hs.nullMeasurableSet (1 : ℝ)
       (Or.inr (measure_ne_top _ _)))
@@ -131,39 +175,7 @@ theorem nonneg_of_weakLimit {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ
     by_cases hx : x ∈ s
     · rw [Set.indicator_of_mem hx, Set.indicator_of_mem hx, mul_one]
     · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx, mul_zero]
-  set M : ℝ := (volume.restrict (B : Set (Fin n → ℝ))).real Set.univ with hM
-  have hM0 : 0 ≤ M := measureReal_nonneg
-  have key : ∀ δ : ℝ, 0 < δ → -(δ * M + δ) ≤
-      ∫ x in s, (wl : SobolevSpace B p).value x ∂(volume.restrict (B : Set (Fin n → ℝ))) := by
-    intro δ hδ
-    rw [← hL]
-    refine ge_of_tendsto (hconv L) ?_
-    obtain ⟨N, hN⟩ := exists_nat_gt (C0 / δ ^ 2)
-    filter_upwards [eventually_ge_atTop N] with i hi
-    have hki : (N : ℝ) ≤ k i := by exact_mod_cast hi.trans (hk.id_le i)
-    rw [hL]
-    have h1 := PLaplace.setIntegral_ge_negPart_sq_bound (hI (w (k i))) (hint (k i)) hs hδ
-    set J := ∫ x in (B : Set (Fin n → ℝ)), max (-((w (k i) : SobolevSpace B p).value x)) 0 ^ 2
-    have hJ : J ≤ δ * δ := by
-      by_contra hJ
-      push Not at hJ
-      have hδ2 : 0 < δ ^ 2 := by positivity
-      have h2 : C0 < (k i : ℝ) * δ ^ 2 :=
-        (div_lt_iff₀ hδ2).1 (hN.trans_le hki)
-      have h3 : (k i : ℝ) * δ ^ 2 ≤ (k i : ℝ) * J :=
-        mul_le_mul_of_nonneg_left (by nlinarith) (Nat.cast_nonneg _)
-      linarith [hpen (k i)]
-    have h4 : J / δ ≤ δ := by rw [div_le_iff₀ hδ]; exact hJ
-    linarith
-  by_contra hneg
-  push Not at hneg
-  set a := ∫ x in s, (wl : SobolevSpace B p).value x ∂(volume.restrict (B : Set (Fin n → ℝ)))
-  have hδ : 0 < -a / (2 * (M + 1)) := div_pos (by linarith) (by positivity)
-  have h := key _ hδ
-  have e : -(-a / (2 * (M + 1)) * M + -a / (2 * (M + 1))) = a / 2 := by
-    field_simp
-    ring
-  linarith
+  simpa only [hL] using hconv L
 
 /-- A Lipschitz obstacle admits a nonnegative zero-trace correction satisfying the variational
 inequality. -/

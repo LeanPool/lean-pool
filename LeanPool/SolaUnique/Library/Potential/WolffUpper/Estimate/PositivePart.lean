@@ -419,8 +419,6 @@ theorem WU2_flux_nonpos {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {
     rw [hℓ']
     refine le_of_eq_of_le (integral_congr_ae ?_) hjl.2
     filter_upwards [key] with x hx
-    change dot (T x) ((EuclideanSpace.equiv (Fin n) ℝ)
-      (((zs j : zeroTraceSubspace B p) : SobolevSpace B p).grad x)) = _
     rw [← hx]
     rfl
   have hlim : ℓ zl ≤ 0 := le_of_tendsto' (hconv ℓ) fun j => hstep (k j)

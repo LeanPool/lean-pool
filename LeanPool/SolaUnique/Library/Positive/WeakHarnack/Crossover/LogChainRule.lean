@@ -137,7 +137,7 @@ theorem Z3_average_le_of_subset {n : ℕ} {S B : Set (Fin n → ℝ)} {g : (Fin 
     field_simp
   rw [e]
   exact mul_le_mul_of_nonneg_left
-    (setIntegral_mono_set hg (ae_of_all _ fun y => hg0 y) hSB.eventuallyLE) (inv_nonneg.2 hVS.le)
+    (setIntegral_mono_set hg (ae_of_all _ fun y => hg0 y) (ae_of_all _ hSB)) (inv_nonneg.2 hVS.le)
 
 /-- The overlap estimate in single-ball form: the mean over a subset `S` of `B` lies within
 `(|B| / |S|) M` of the mean over `B` when the mean oscillation over `B` is at most `M`. Applied
@@ -265,6 +265,107 @@ theorem Z3_exists_sobolev {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)
     exact congrArg (fun z : EuclideanSpace ℝ (Fin n) => z i) hx
 
 /-! ### The logarithmic chain rule -/
+
+private theorem Z3_inverse_flux_integral_tendsto {n : ℕ}
+    {f φ : (Fin n → ℝ) → ℝ} {g : (Fin n → ℝ) → (Fin n → ℝ)}
+    {u : ℕ → (Fin n → ℝ) → ℝ} {U : ℕ → (Fin n → ℝ) → (Fin n → ℝ)}
+    {δ C0 : ℝ} {i : Fin n} (hδ : 0 < δ) (hC0' : 0 ≤ C0)
+    (hf0 : ∀ y, 0 ≤ f y) (hf : Integrable f) (hg : Integrable g)
+    (hφ : Continuous φ) (hφc : HasCompactSupport φ) (hφb : ∀ y, |φ y| ≤ C0)
+    (hu_smooth : ∀ k, Continuous (u k)) (hu0 : ∀ k y, 0 ≤ u k y)
+    (hUc : ∀ k, Continuous (U k))
+    (hns : ∀ᵐ y ∂volume, Tendsto (fun k => u k y) atTop (𝓝 (f y)))
+    (hUL1 : Tendsto (fun k => eLpNorm (U k - g) 1 volume) atTop (𝓝 0))
+    (hHint : Integrable fun y => (f y + δ)⁻¹ * g y i * φ y) :
+    Tendsto (fun k => ∫ y, (u k y + δ)⁻¹ * U k y i * φ y) atTop
+      (𝓝 (∫ y, (f y + δ)⁻¹ * g y i * φ y)) := by
+  have hpos : ∀ y, 0 < f y + δ := fun y => add_pos_of_nonneg_of_pos (hf0 y) hδ
+  have hupos : ∀ k y, 0 < u k y + δ := fun k y => add_pos_of_nonneg_of_pos (hu0 k y) hδ
+  have hgi : AEMeasurable (fun y => g y i) volume :=
+    (continuous_apply i).measurable.comp_aemeasurable hg.aemeasurable
+  refine tendsto_integral_of_L1 _ hHint.aestronglyMeasurable
+    (Eventually.of_forall fun k =>
+      (((((hu_smooth k).add continuous_const).inv₀
+        fun y => (hupos k y).ne').mul ((continuous_apply i).comp (hUc k))).mul
+          hφ).integrable_of_hasCompactSupport hφc.mul_left) ?_
+  have hgC : Integrable fun y => δ⁻¹ * C0 * ‖g y‖ := hg.norm.const_mul _
+  have hT : Tendsto (fun k => ∫⁻ y, ‖((u k y + δ)⁻¹ - (f y + δ)⁻¹) * g y i * φ y‖ₑ)
+      atTop (𝓝 0) := by
+    have h := tendsto_lintegral_of_dominated_convergence' (fun y => ‖δ⁻¹ * C0 * ‖g y‖‖ₑ)
+      (F := fun k y => ‖((u k y + δ)⁻¹ - (f y + δ)⁻¹) * g y i * φ y‖ₑ) (f := fun _ => 0)
+      (fun k => ((((((hu_smooth k).measurable.add_const δ).inv.aemeasurable.sub
+        (hf.aemeasurable.add_const δ).inv).mul hgi).mul
+          hφ.measurable.aemeasurable)).eNorm)
+      (fun k => ae_of_all _ fun y => by
+        rw [eNorm_le_iff_norm_le, Real.norm_eq_abs, Real.norm_of_nonneg (by positivity),
+          abs_mul, abs_mul]
+        have h2 : |g y i| ≤ ‖g y‖ := by
+          rw [← Real.norm_eq_abs]
+          exact norm_le_pi_norm (g y) i
+        calc |(u k y +
+              δ)⁻¹ - (f y + δ)⁻¹| * |g y i| * |φ y| ≤ δ⁻¹ * ‖g y‖ * C0 :=
+              mul_le_mul (mul_le_mul (Z3_inv_sub_le (hu0 _ y) (hf0 y) hδ) h2 (abs_nonneg _)
+                (by positivity)) (hφb y) (abs_nonneg _) (by positivity)
+          _ = δ⁻¹ * C0 * ‖g y‖ := by ring)
+      (ne_of_lt hgC.2)
+      (by
+        filter_upwards [hns] with y hy
+        have h1 : Tendsto (fun k => (u k y + δ)⁻¹) atTop (𝓝 (f y + δ)⁻¹) :=
+          (hy.add_const δ).inv₀ (hpos y).ne'
+        have h2 := ((h1.sub_const ((f y + δ)⁻¹)).mul_const (g y i)).mul_const (φ y)
+        rw [sub_self, zero_mul, zero_mul] at h2
+        have h3 := (continuous_eNorm.tendsto (0 : ℝ)).comp h2
+        rw [eNorm_zero] at h3
+        exact h3)
+    simpa only [lintegral_zero] using h
+  have hb : ∀ k, ∫⁻ y, ‖(u k y + δ)⁻¹ * U k y i *
+        φ y - (f y + δ)⁻¹ * g y i * φ y‖ₑ ≤
+      ENNReal.ofReal (δ⁻¹ * C0) * eLpNorm (U k - g) 1 volume +
+      ∫⁻ y, ‖((u k y +
+        δ)⁻¹ - (f y + δ)⁻¹) * g y i * φ y‖ₑ := by
+    intro k
+    rw [eLpNorm_one_eq_lintegral_eNorm
+        ((hUc k).aestronglyMeasurable.sub hg.aestronglyMeasurable),
+      ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+      ← lintegral_add_left' ((((hUc k).aestronglyMeasurable.sub
+        hg.aestronglyMeasurable).eNorm).const_mul _)]
+    refine lintegral_mono fun y => ?_
+    have hsplit : (u k y +
+          δ)⁻¹ * U k y i *
+          φ y - (f y + δ)⁻¹ * g y i * φ y =
+        (u k y + δ)⁻¹ *
+          (U k - g) y i *
+          φ y +
+        ((u k y + δ)⁻¹ -
+          (f y + δ)⁻¹) * g y i * φ y := by
+      simp only [Pi.sub_apply]
+      ring
+    rw [hsplit]
+    refine (eNorm_add_le _ _).trans (add_le_add ?_ le_rfl)
+    rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul (by positivity)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (inv_pos.2 (hupos _ y))]
+    have h1 : (u k y +
+        δ)⁻¹ ≤ δ⁻¹ := inv_anti₀ hδ (by linarith [hu0 k y])
+    have h2 : |(U k - g) y i|
+        ≤ ‖(U k - g) y‖ := by
+      rw [← Real.norm_eq_abs]
+      exact norm_le_pi_norm _ i
+    calc (u k y + δ)⁻¹ *
+          |(U k - g) y i| *
+          |φ y|
+        ≤ δ⁻¹ * ‖(U k -
+            g) y‖ * C0 :=
+          mul_le_mul (mul_le_mul h1 h2 (abs_nonneg _) (by positivity)) (hφb y) (abs_nonneg _)
+            (by positivity)
+      _ = δ⁻¹ * C0 * ‖(U k -
+            g) y‖ := by ring
+  have hup1 := ENNReal.Tendsto.const_mul (hUL1)
+    (Or.inr (ENNReal.ofReal_ne_top (r := δ⁻¹ * C0)))
+  rw [mul_zero] at hup1
+  have hup := hup1.add hT
+  rw [add_zero] at hup
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hup (fun _ => zero_le) hb
 
 /-- Chain rule for `log (· + δ)` on a nonnegative function: if `f ≥ 0` and `g` are integrable,
 vanish off `V`, and `g` is the weak gradient of `f` on `V`, then `(f + δ)⁻¹ g` is the weak
@@ -453,97 +554,9 @@ theorem Z3_chain {n : ℕ} {V W : TopologicalSpace.Opens (Fin n → ℝ)} {f : (
     rw [mul_zero] at hup
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hup (fun _ => zero_le) hb
   -- the right side, along the subsequence
-  have hRlim : Tendsto (fun k => ∫ y, (((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ,
-        volume] f) y + δ)⁻¹ * ((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ,
-          volume] g) y i * φ y) atTop
-      (𝓝 (∫ y, (f y + δ)⁻¹ * g y i * φ y)) := by
-    refine tendsto_integral_of_L1 _ hHint.aestronglyMeasurable
-      (Eventually.of_forall fun k =>
-        (((((hu_smooth (ns k)).continuous.add continuous_const).inv₀
-          fun y => (hupos (ns k) y).ne').mul ((continuous_apply i).comp (hUc (ns k)))).mul
-            hφ.continuous).integrable_of_hasCompactSupport hφc.mul_left) ?_
-    have hgC : Integrable fun y => δ⁻¹ * C0 * ‖g y‖ := hg.norm.const_mul _
-    have hT : Tendsto (fun k => ∫⁻ y, ‖((((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul
-        ℝ ℝ, volume] f) y + δ)⁻¹ - (f y + δ)⁻¹) * g y i * φ y‖ₑ) atTop (𝓝 0) := by
-      have h := tendsto_lintegral_of_dominated_convergence' (fun y => ‖δ⁻¹ * C0 * ‖g y‖‖ₑ)
-        (F := fun k y => ‖((((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ,
-          volume] f) y + δ)⁻¹ - (f y + δ)⁻¹) * g y i * φ y‖ₑ) (f := fun _ => 0)
-        (fun k => ((((((hu_smooth (ns k)).continuous.measurable.add_const δ).inv.aemeasurable.sub
-          (hf.aemeasurable.add_const δ).inv).mul hgi).mul
-            hφ.continuous.measurable.aemeasurable)).eNorm)
-        (fun k => ae_of_all _ fun y => by
-          rw [eNorm_le_iff_norm_le, Real.norm_eq_abs, Real.norm_of_nonneg (by positivity),
-            abs_mul, abs_mul]
-          have h2 : |g y i| ≤ ‖g y‖ := by
-            rw [← Real.norm_eq_abs]
-            exact norm_le_pi_norm (g y) i
-          calc |(((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f) y +
-                δ)⁻¹ - (f y + δ)⁻¹| * |g y i| * |φ y| ≤ δ⁻¹ * ‖g y‖ * C0 :=
-                mul_le_mul (mul_le_mul (Z3_inv_sub_le (hu0 _ y) (hf0 y) hδ) h2 (abs_nonneg _)
-                  (by positivity)) (hφb y) (abs_nonneg _) (by positivity)
-            _ = δ⁻¹ * C0 * ‖g y‖ := by ring)
-        (ne_of_lt hgC.2)
-        (by
-          filter_upwards [hns] with y hy
-          have h1 : Tendsto (fun k => (((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ,
-              volume] f) y + δ)⁻¹) atTop (𝓝 (f y + δ)⁻¹) :=
-            (hy.add_const δ).inv₀ (hpos y).ne'
-          have h2 := ((h1.sub_const ((f y + δ)⁻¹)).mul_const (g y i)).mul_const (φ y)
-          rw [sub_self, zero_mul, zero_mul] at h2
-          have h3 := (continuous_eNorm.tendsto (0 : ℝ)).comp h2
-          rw [eNorm_zero] at h3
-          exact h3)
-      simpa only [lintegral_zero] using h
-    have hb : ∀ k, ∫⁻ y, ‖(((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume]
-          f) y + δ)⁻¹ * ((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) y i *
-          φ y - (f y + δ)⁻¹ * g y i * φ y‖ₑ ≤
-        ENNReal.ofReal (δ⁻¹ * C0) * eLpNorm ((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul
-          ℝ ℝ, volume] g - g) 1 volume +
-        ∫⁻ y, ‖((((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f) y +
-          δ)⁻¹ - (f y + δ)⁻¹) * g y i * φ y‖ₑ := by
-      intro k
-      rw [eLpNorm_one_eq_lintegral_eNorm
-          ((hUc (ns k)).aestronglyMeasurable.sub hg.aestronglyMeasurable),
-        ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
-        ← lintegral_add_left' ((((hUc (ns k)).aestronglyMeasurable.sub
-          hg.aestronglyMeasurable).eNorm).const_mul _)]
-      refine lintegral_mono fun y => ?_
-      have hsplit : (((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f) y +
-            δ)⁻¹ * ((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) y i *
-            φ y - (f y + δ)⁻¹ * g y i * φ y =
-          (((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f) y + δ)⁻¹ *
-            (((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) - g) y i *
-            φ y +
-          ((((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f) y + δ)⁻¹ -
-            (f y + δ)⁻¹) * g y i * φ y := by
-        simp only [Pi.sub_apply]
-        ring
-      rw [hsplit]
-      refine (eNorm_add_le _ _).trans (add_le_add ?_ le_rfl)
-      rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul (by positivity)]
-      refine ENNReal.ofReal_le_ofReal ?_
-      rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (inv_pos.2 (hupos _ y))]
-      have h1 : (((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f) y +
-          δ)⁻¹ ≤ δ⁻¹ := inv_anti₀ hδ (by linarith [hu0 (ns k) y])
-      have h2 : |(((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) - g) y i|
-          ≤ ‖(((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) - g) y‖ := by
-        rw [← Real.norm_eq_abs]
-        exact norm_le_pi_norm _ i
-      calc (((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f) y + δ)⁻¹ *
-            |(((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) - g) y i| *
-            |φ y|
-          ≤ δ⁻¹ * ‖(((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) -
-              g) y‖ * C0 :=
-            mul_le_mul (mul_le_mul h1 h2 (abs_nonneg _) (by positivity)) (hφb y) (abs_nonneg _)
-              (by positivity)
-        _ = δ⁻¹ * C0 * ‖(((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] g) -
-              g) y‖ := by ring
-    have hup1 := ENNReal.Tendsto.const_mul (hUL1.comp hns_mono.tendsto_atTop)
-      (Or.inr (ENNReal.ofReal_ne_top (r := δ⁻¹ * C0)))
-    rw [mul_zero] at hup1
-    have hup := hup1.add hT
-    rw [add_zero] at hup
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hup (fun _ => zero_le) hb
+  have hRlim := Z3_inverse_flux_integral_tendsto hδ hC0' hf0 hf hg hφ.continuous hφc hφb
+    (fun k => (hu_smooth (ns k)).continuous) (fun k => hu0 (ns k)) (fun k => hUc (ns k))
+    hns (hUL1.comp hns_mono.tendsto_atTop) hHint
   -- identify the limits
   have hLns := hLlim.comp hns_mono.tendsto_atTop
   have hRns : Tendsto (fun k => ∫ y, Real.log (((ρ (ns k)).normed volume ⋆[ContinuousLinearMap.lsmul

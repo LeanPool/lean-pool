@@ -78,7 +78,7 @@ theorem U2_exists_bumps {n : ℕ} {δ : ℝ} (hδ : 0 < δ) :
     half_lt_self (hε j)⟩, ?_, fun j => ?_⟩
   · exact tendsto_const_nhds.div_atTop
       (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
-  · show δ / ((j : ℝ) + 2) < δ
+  · change δ / ((j : ℝ) + 2) < δ
     rw [div_lt_iff₀ (by positivity)]
     have : (0 : ℝ) ≤ j := Nat.cast_nonneg j
     nlinarith

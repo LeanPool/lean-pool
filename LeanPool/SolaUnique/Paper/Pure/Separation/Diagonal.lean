@@ -335,6 +335,23 @@ private theorem integral_mul_cutoff_limit {X : Type*} [MeasurableSpace X]
   · have h := (tendsto_const_nhds (x := ψ x)).mul (htend x)
     by_cases hx : x ∈ K <;> simpa [hx] using h
 
+/-- Integration against the signed pushforward of a finite positive measure is ordinary
+integration of the pullback. -/
+private theorem integral_push_finiteMeasure {X Y : Type*} [MeasurableSpace X]
+    [TopologicalSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
+    (incl : X → Y) (hincl : Measurable incl) (ρ : FiniteMeasure X) (φ : C(Y, ℝ)) :
+    (∫ᵛ x, φ x ∂<•(((ρ : Measure X).map incl).toSignedMeasure)) =
+      ∫ x, φ (incl x) ∂(ρ : Measure X) := by
+  rw [VectorMeasure.integral_toSignedMeasure,
+    integral_map hincl.aemeasurable φ.continuous.measurable.aestronglyMeasurable]
+
+/-- The total variation of a pushed forward finite positive measure is its full mass. -/
+private theorem totalVariation_push_finiteMeasure {X Y : Type*} [MeasurableSpace X]
+    [MeasurableSpace Y] (incl : X → Y) (hincl : Measurable incl) (ρ : FiniteMeasure X) :
+    ((ρ : Measure X).map incl).toSignedMeasure.totalVariation univ = (ρ : Measure X) univ := by
+  rw [SignedMeasure.totalVariation_eq_variation, Measure.variation_toSignedMeasure,
+    Measure.map_apply hincl MeasurableSet.univ, preimage_univ]
+
 open Classical in
 /-- `lem:separation#diagonal`: from weak convergence of both Jordan parts
 choose smooth cutoffs and one increasing schedule for all four pieces. On its tail the retained
@@ -419,9 +436,6 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
       (one_div_le_one_div_of_le (Nat.cast_pos.mpr h₀.1) (Nat.cast_le.mpr hl))).trans_lt h₀.2⟩
   choose θ hsmooth hcompact hθ hθone hθzero using
     fun i l => exists_smooth_cutoff (hK i) l
-  have hθempty (i : Fin 4) (l : ℕ) (he : K i = ∅) : θ i l = 0 := by
-    funext x
-    exact hθzero i l x (by simp [pieceDistance, he])
   let incl : X → Y := fun x => ⟨x, carrier_subset_closure P Ω x.2⟩
   have hincl : Continuous incl := continuous_subtype_val.subtype_mk _
   let : CompactSpace Y := isCompact_iff_compactSpace.mp
@@ -468,8 +482,7 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
     simp_rw [hAint]
     rw [hBint]
     simpa only [ψ, closureTest, ContinuousMap.comp_apply, ContinuousMap.mul_apply,
-        ContinuousMap.coe_mk,
-      mul_assoc] using hweak i ψ
+      ContinuousMap.coe_mk, mul_assoc] using hweak i ψ
   have hLimit (i : Fin 4) (φ : C(Y, ℝ)) :
       Tendsto (fun l => ∫ x, closureTest P Ω φ x ∂(B i l : Measure X)) atTop
         (𝓝 (∫ x, closureTest P Ω φ x ∂(C i : Measure X))) := by
@@ -482,22 +495,18 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
       ψ.continuous.measurable.aestronglyMeasurable
       (Eventually.of_forall fun x => φ.norm_coe_le_norm _)
     exact integral_mul_cutoff_limit (jp i) ψ hψI (fun l x => θ i l x)
-      (fun l => ((hsmooth i l).continuous.measurable.comp measurable_subtype_coe).aestronglyMeasurable)
+      (fun l => ((hsmooth i l).continuous.measurable.comp
+        measurable_subtype_coe).aestronglyMeasurable)
       (fun l x => hθ i l x) (hK i).isClosed.measurableSet
       (cutoff_tendsto (hK i) (θ i) (hθone i) (hθzero i))
   let push (ρ : FiniteMeasure X) : SignedMeasure Y :=
     ((ρ : Measure X).map incl).toSignedMeasure
   have hPush (ρ : FiniteMeasure X) (φ : C(Y, ℝ)) :
-      (∫ᵛ x, φ x ∂<•(push ρ)) = ∫ x, closureTest P Ω φ x ∂(ρ : Measure X) := by
-    dsimp only [push]
-    rw [VectorMeasure.integral_toSignedMeasure,
-      integral_map hincl.measurable.aemeasurable φ.continuous.measurable.aestronglyMeasurable]
-    rfl
+      (∫ᵛ x, φ x ∂<•(push ρ)) = ∫ x, closureTest P Ω φ x ∂(ρ : Measure X) :=
+    integral_push_finiteMeasure incl hincl.measurable ρ φ
   have hPushMass (ρ : FiniteMeasure X) :
-      (push ρ).totalVariation univ = (ρ : Measure X) univ := by
-    dsimp only [push]
-    rw [SignedMeasure.totalVariation_eq_variation, Measure.variation_toSignedMeasure,
-      Measure.map_apply hincl.measurable MeasurableSet.univ, preimage_univ]
+      (push ρ).totalVariation univ = (ρ : Measure X) univ :=
+    totalVariation_push_finiteMeasure incl hincl.measurable ρ
   have hBasis (i : Fin 4) :
       ∃ U : ℝ, 0 ≤ U ∧ (jp i).real univ ≤ U ∧ ∀ j, (∫ x : X, pos i j x ∂m) ≤ U := by
     apply bounded_positive_mass
@@ -554,7 +563,8 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
   let r (j : ℕ) (i : Fin 4) (x : Fin n → ℝ) := θ i (L j) x * pos i j x
   refine ⟨l₀, θ, J, L, r, hadm, ?_, hJ, hLt, ?_, ?_, ?_, ?_, ?_⟩
   · intro i l hl
-    exact ⟨hsmooth i l, hcompact i l, hθ i l, fun x => hθone i l x hl.1, hθzero i l, hθempty i l⟩
+    exact ⟨hsmooth i l, hcompact i l, hθ i l, fun x => hθone i l x hl.1, hθzero i l,
+      fun he => funext fun x => hθzero i l x (by simp [pieceDistance, he])⟩
   · intro j hj
     refine ⟨hLg j hj, fun _ _ => rfl, fun i x => ⟨mul_nonneg (hθ i _ x).1 (le_max_right _ _),
       mul_le_of_le_one_left (le_max_right _ _) (hθ i _ x).2⟩,

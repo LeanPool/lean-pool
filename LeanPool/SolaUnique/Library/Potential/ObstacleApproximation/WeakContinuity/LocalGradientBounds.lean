@@ -30,6 +30,56 @@ namespace PLaplace
 open Metric _root_.PLaplace.Positive
 open scoped Convolution ENNReal NNReal Manifold
 
+private theorem OA3_truncated_gradient_bound {n : ℕ} {p s a m C0 R : ℝ} {K0 : ℕ}
+    {B W : TopologicalSpace.Opens (Fin n → ℝ)} (hBW : (B : Set (Fin n → ℝ)) ⊆ W)
+    {U : (Fin n → ℝ) → ℝ} {g : (Fin n → ℝ) → EReal} {G : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hs0 : 0 < s) (hsp : s < p) (hq : 0 < (1 + a) * s / (p - s))
+    (hv0 : ∀ K : ℕ, ∀ᵐ y ∂(volume.restrict (W : Set (Fin n → ℝ))),
+      0 ≤ (min (g y) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m)
+    (hvw : ∀ K : ℕ, ∀ᵐ y ∂(volume.restrict (W : Set (Fin n → ℝ))),
+      (min (g y) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m ≤ ‖U y - m‖)
+    (hwB : MemLp (fun x => ‖U x - m‖) (ENNReal.ofReal ((1 + a) * s / (p - s)))
+      (volume.restrict (B : Set (Fin n → ℝ))))
+    (hA : ∀ K : ℕ, ∫⁻ x in (B : Set (Fin n → ℝ)),
+      ENNReal.ofReal (((min (g x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
+        len (if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p) ≤
+      ENNReal.ofReal (C0 * R)) :
+    ∀ K : ℕ, ∫⁻ x in (B : Set (Fin n → ℝ)),
+      ‖(if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s ≤
+      ENNReal.ofReal (C0 * R) + ∫⁻ x in (B : Set (Fin n → ℝ)),
+        ENNReal.ofReal ((‖U x - m‖ + 1) ^ ((1 + a) * s / (p - s))) := by
+  intro K
+  have hvB := ae_restrict_of_ae_restrict_of_subset hBW (hv0 K)
+  have hvwB := ae_restrict_of_ae_restrict_of_subset hBW (hvw K)
+  calc ∫⁻ x in (B : Set (Fin n → ℝ)),
+        ‖(if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s
+      ≤ ∫⁻ x in (B : Set (Fin n → ℝ)),
+        (ENNReal.ofReal (((min (g x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
+          len (if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p) +
+        ENNReal.ofReal ((‖U x - m‖ + 1) ^ ((1 + a) * s / (p - s)))) := by
+        refine lintegral_mono_ae ?_
+        filter_upwards [hvB, hvwB] with x hx hxw
+        have hU : 0 < (min (g x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1 := by linarith
+        have hsplit := PLaplace.rpow_le_weighted_rpow_add (a := a) hs0 hsp hU
+          (PLaplace.len_nonneg (if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0))
+        have hmono : ((min (g x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^
+            ((1 + a) * s / (p - s)) ≤ (‖U x - m‖ + 1) ^ ((1 + a) * s / (p - s)) :=
+          Real.rpow_le_rpow hU.le (by linarith) hq.le
+        rw [← ENNReal.ofReal_add (mul_nonneg (Real.rpow_nonneg hU.le _)
+          (Real.rpow_nonneg (PLaplace.len_nonneg _) _)) (Real.rpow_nonneg (by positivity) _),
+          ← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hs0.le]
+        refine ENNReal.ofReal_le_ofReal ?_
+        refine (Real.rpow_le_rpow (norm_nonneg _) (PLaplace.norm_le_len _) hs0.le).trans ?_
+        linarith
+    _ = (∫⁻ x in (B : Set (Fin n → ℝ)),
+        ENNReal.ofReal (((min (g x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
+          len (if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p)) +
+        ∫⁻ x in (B : Set (Fin n → ℝ)),
+          ENNReal.ofReal ((‖U x - m‖ + 1) ^ ((1 + a) * s / (p - s))) :=
+        lintegral_add_right' _ (((hwB.aestronglyMeasurable.aemeasurable.add_const 1).pow_const
+          _).ennreal_ofReal)
+    _ ≤ _ := add_le_add (hA K) le_rfl
+
 /-- A bound on `∫_B |G|^s`, `1 ≤ s < n(p-1)/(n-1)`, uniform over all `g ≥ m` on `W` below a fixed
 `U` whose integer caps are supersolutions with gradients `1_{g < k} G`. -/
 theorem OA3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ}
@@ -210,41 +260,7 @@ theorem OA3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
           refine ENNReal.ofReal_le_ofReal ((hcore K).2.trans ?_)
           rw [hC0_def]
           exact mul_le_mul_of_nonneg_left hRK (by positivity)
-  have hbound : ∀ K : ℕ, ∫⁻ x in (B : Set (Fin n → ℝ)),
-      ‖(if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s ≤
-      ENNReal.ofReal (C0 * R) + ∫⁻ x in (B : Set (Fin n → ℝ)),
-        ENNReal.ofReal ((‖U x - m‖ + 1) ^ ((1 + a) * s / (p - s))) := by
-    intro K
-    have hvB := ae_restrict_of_ae_restrict_of_subset hBW (hv0 K)
-    have hvwB := ae_restrict_of_ae_restrict_of_subset hBW (hvw K)
-    calc ∫⁻ x in (B : Set (Fin n → ℝ)),
-          ‖(if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s
-        ≤ ∫⁻ x in (B : Set (Fin n → ℝ)),
-          (ENNReal.ofReal (((min (g x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
-            len (if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p) +
-          ENNReal.ofReal ((‖U x - m‖ + 1) ^ ((1 + a) * s / (p - s)))) := by
-          refine lintegral_mono_ae ?_
-          filter_upwards [hvB, hvwB] with x hx hxw
-          have hU : 0 < (min (g x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1 := by linarith
-          have hsplit := PLaplace.rpow_le_weighted_rpow_add (a := a) hs0 hsp hU
-            (PLaplace.len_nonneg (if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0))
-          have hmono : ((min (g x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^
-              ((1 + a) * s / (p - s)) ≤ (‖U x - m‖ + 1) ^ ((1 + a) * s / (p - s)) :=
-            Real.rpow_le_rpow hU.le (by linarith) hq.le
-          rw [← ENNReal.ofReal_add (mul_nonneg (Real.rpow_nonneg hU.le _)
-            (Real.rpow_nonneg (PLaplace.len_nonneg _) _)) (Real.rpow_nonneg (by positivity) _),
-            ← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hs0.le]
-          refine ENNReal.ofReal_le_ofReal ?_
-          refine (Real.rpow_le_rpow (norm_nonneg _) (PLaplace.norm_le_len _) hs0.le).trans ?_
-          linarith
-      _ = (∫⁻ x in (B : Set (Fin n → ℝ)),
-          ENNReal.ofReal (((min (g x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
-            len (if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p)) +
-          ∫⁻ x in (B : Set (Fin n → ℝ)),
-            ENNReal.ofReal ((‖U x - m‖ + 1) ^ ((1 + a) * s / (p - s))) :=
-          lintegral_add_right' _ (((hwB.aestronglyMeasurable.aemeasurable.add_const 1).pow_const
-            _).ennreal_ofReal)
-      _ ≤ _ := add_le_add (hA K) le_rfl
+  have hbound := OA3_truncated_gradient_bound hBW hs0 hsp hq hv0 hvw hwB hA
   -- passage to the limit `K → ∞`
   have hgB : ∀ K : ℕ, MemLp (fun x => if g x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)
       (ENNReal.ofReal p) (volume.restrict (B : Set (Fin n → ℝ))) := fun K =>

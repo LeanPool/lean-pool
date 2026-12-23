@@ -178,7 +178,7 @@ theorem PR1_integrable_prod [Nonempty (Fin n)] {p : ℝ} (hp : 1 < p) {k : (Fin 
     have hm : AEStronglyMeasurable (fun x => k (y + x) * ψ x) volume :=
       (hsm.comp_measurable (measurable_id.prodMk measurable_const)).aestronglyMeasurable
     rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun _ => norm_nonneg _),
-      integral_norm_eq_lintegral_eNorm hm, ← eLpNorm_one_eq_lintegral_eNorm]
+      integral_norm_eq_lintegral_eNorm hm, ← eLpNorm_one_eq_lintegral_eNorm hm]
     refine ENNReal.toReal_mono (ENNReal.mul_ne_top hk.eLpNorm_ne_top hψq.eLpNorm_ne_top) ?_
     calc eLpNorm (fun x => k (y + x) * ψ x) 1 volume
         ≤ 1 * eLpNorm (fun x => k (y + x)) (ENNReal.ofReal p) volume *
@@ -192,7 +192,6 @@ theorem PR1_integrable_prod [Nonempty (Fin n)] {p : ℝ} (hp : 1 < p) {k : (Fin 
           congr 1
           exact eLpNorm_comp_measurePreserving hkm.aestronglyMeasurable
             (measurePreserving_add_left volume y)
-    exact hm
 
 /-- Fubini for the ball average paired with a test function. -/
 theorem PR1_integral_swap [Nonempty (Fin n)] {p : ℝ} (hp : 1 < p) {k : (Fin n → ℝ) → ℝ}

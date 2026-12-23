@@ -36,11 +36,11 @@ variable {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
 private theorem positive_variation (hp : 2 < p) (hpn : p < n)
     (ϖ : Measure (Fin n → ℝ)) [IsFiniteMeasure ϖ]
     (hϖ : ∀ E : Set (Fin n → ℝ), MeasurableSet E → IsPolar p E → ϖ E = 0)
-    {s : ℝ} (hs : 0 < s) {v : W[n, p]} (hv : v ∈ positiveCone n p)
+    {s : ℝ} (hs : 0 < s) {v : W[n,p]} (hv : v ∈ positiveCone n p)
     (hvmin : IsMinOn (penalizedEnergy hp hpn ϖ s) (positiveCone n p) v)
     {f : (Fin n → ℝ) → ℝ} (hf : IsQuasiContinuousRep p v f)
     {ψ : (Fin n → ℝ) → ℝ} (hψ : Continuous ψ) (hψi : Integrable ψ ϖ)
-    (hψ₀ : ∀ x, 0 ≤ ψ x) (z : W[n, p]) (hz : z.value =ᵐ[volume] ψ) :
+    (hψ₀ : ∀ x, 0 ≤ ψ x) (z : W[n,p]) (hz : z.value =ᵐ[volume] ψ) :
     ∫ x in {x | f x < 1}, ψ x ∂ϖ ≤ s⁻¹ * ‖v‖ ^ (p - 1) * ‖z‖ := by
   classical
   have hp₁ : 1 ≤ p := by linarith
@@ -164,8 +164,8 @@ private theorem positive_variation (hp : 2 < p) (hpn : p < n)
     (le_div_iff₀ hs).2 (by rw [mul_comm]; exact hbound)
   simpa only [div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm] using h
 
-private theorem abs_sobolev (hp : 0 < p) (w : W[n, p]) :
-    ∃ z : W[n, p], (z.value =ᵐ[volume] fun x => |w.value x|) ∧ ‖z‖ ≤ ‖w‖ := by
+private theorem abs_sobolev (hp : 0 < p) (w : W[n,p]) :
+    ∃ z : W[n,p], (z.value =ᵐ[volume] fun x => |w.value x|) ∧ ‖z‖ ≤ ‖w‖ := by
   have hL : LipschitzWith 1 (fun t : ℝ => |t|) := by
     rw [lipschitzWith_iff_dist_le_mul]
     intro a b
@@ -197,15 +197,15 @@ applies to the absolute value of a compactly supported smooth test. -/
 theorem variation (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
     (ϖ : Measure (Fin n → ℝ)) [IsFiniteMeasure ϖ]
     (hϖ : ∀ E : Set (Fin n → ℝ), MeasurableSet E → IsPolar p E → ϖ E = 0)
-    (s : ℝ) (hs : 0 < s) (v : W[n, p]) (hv : v ∈ positiveCone n p)
+    (s : ℝ) (hs : 0 < s) (v : W[n,p]) (hv : v ∈ positiveCone n p)
     (hmin : IsMinOn (penalizedEnergy hp hpn ϖ s) (positiveCone n p) v)
     (f : (Fin n → ℝ) → ℝ) (hf : IsQuasiContinuousRep p v f) :
     let F := {x | f x < 1}
     (∀ ψ : (Fin n → ℝ) → ℝ, Continuous ψ → HasCompactSupport ψ → (∀ x, 0 ≤ ψ x) →
-      ∀ z : W[n, p], z.value =ᵐ[volume] ψ →
+      ∀ z : W[n,p], z.value =ᵐ[volume] ψ →
         IntegrableOn ψ F ϖ ∧ ∫ x in F, ψ x ∂ϖ ≤ s⁻¹ * ‖v‖ ^ (p - 1) * ‖z‖) ∧
     (∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
-      ∀ w : W[n, p], w.value =ᵐ[volume] φ →
+      ∀ w : W[n,p], w.value =ᵐ[volume] φ →
         IntegrableOn (fun x => |φ x|) F ϖ ∧
           ∫ x in F, |φ x| ∂ϖ ≤ s⁻¹ * ‖v‖ ^ (p - 1) * ‖w‖) := by
   dsimp only

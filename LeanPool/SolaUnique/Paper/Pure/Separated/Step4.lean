@@ -141,8 +141,8 @@ private theorem collar_constant_zero {n : ℕ} (Ω : TopologicalSpace.Opens (Fin
   obtain ⟨C, _, hC⟩ := poincare_zero_boundary_domain hn Ω hΩb hΩL p hpn
   have hb := hC t t.2
   rw [eLpNorm_congr_ae hG, eLpNorm_zero, mul_zero] at hb
-  have hq : (ENNReal.ofReal p : ENNReal) ≠ 0 := ENNReal.ofReal_ne_zero_iff.2 (by linarith
-      [Fact.out (p := 1 ≤ p)])
+  have hp1 : 1 ≤ p := Fact.out
+  have hq : (ENNReal.ofReal p : ENNReal) ≠ 0 := ENNReal.ofReal_ne_zero_iff.2 (by linarith)
   have hval0 := (eLpNorm_eq_zero_iff hq).1
     (le_antisymm hb bot_le)
   have he := ht.symm.trans hval0

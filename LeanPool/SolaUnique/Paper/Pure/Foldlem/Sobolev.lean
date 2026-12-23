@@ -275,8 +275,9 @@ theorem foldlem.sobolev {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
         exact mul_le_mul_of_nonneg_left hun (by positivity)
       calc
         _ ≤ ENNReal.ofReal (2 * ‖a‖) := unweighted_sobolev_norm a
-        _ ≤ ENNReal.ofReal (2 * (D₀ * C) * ‖v‖) := ENNReal.ofReal_le_ofReal (by rw [mul_assoc];
-            gcongr)
+        _ ≤ ENNReal.ofReal (2 * (D₀ * C) * ‖v‖) := ENNReal.ofReal_le_ofReal (by
+          rw [mul_assoc]
+          gcongr)
         _ ≤ _ := by
           rw [ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * (D₀ * C)),
             ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * (D₀ * C)), mul_assoc]

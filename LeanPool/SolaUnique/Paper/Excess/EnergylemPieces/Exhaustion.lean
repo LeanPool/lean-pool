@@ -46,7 +46,7 @@ private theorem summable_of_dyadic {p M : ℝ} (hp : 0 < p) (hM : 0 ≤ M)
 
 variable {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
 
-private theorem abs_rep {v : W[n, p]} (hv : v ∈ positiveCone n p)
+private theorem abs_rep {v : W[n,p]} (hv : v ∈ positiveCone n p)
     {f : (Fin n → ℝ) → ℝ} (hf : IsQuasiContinuousRep p v f) :
     IsQuasiContinuousRep p v (fun x => |f x|) := by
   constructor
@@ -56,7 +56,7 @@ private theorem abs_rep {v : W[n, p]} (hv : v ∈ positiveCone n p)
   · filter_upwards [hf.2, hv] with x hx hx₀
     rw [hx, abs_of_nonneg hx₀]
 
-private theorem add_rep (hp : 1 < p) {v w : W[n, p]}
+private theorem add_rep (hp : 1 < p) {v w : W[n,p]}
     {f g : (Fin n → ℝ) → ℝ} (hf : IsQuasiContinuousRep p v f)
     (hg : IsQuasiContinuousRep p w g) :
     IsQuasiContinuousRep p (v + w) (fun x => f x + g x) := by
@@ -82,7 +82,7 @@ private theorem add_rep (hp : 1 < p) {v w : W[n, p]}
     rw [hx, hfx, hgx]
 
 private theorem qe_tendsto_zero_of_summable (hp : 2 < p) (hpn : p < n)
-    (v : ℕ → W[n, p]) (hv : ∀ i, v i ∈ positiveCone n p) (hvs : Summable fun i => ‖v i‖)
+    (v : ℕ → W[n,p]) (hv : ∀ i, v i ∈ positiveCone n p) (hvs : Summable fun i => ‖v i‖)
     (f : ℕ → (Fin n → ℝ) → ℝ) (hf : ∀ i, IsQuasiContinuousRep p (v i) (f i)) :
     QuasiEverywhereOn p univ (fun x => Tendsto (fun i => f i x) atTop (𝓝 0)) := by
   have hp₁ : 1 < p := by linarith
@@ -92,8 +92,8 @@ private theorem qe_tendsto_zero_of_summable (hp : 2 < p) (hpn : p < n)
   have hS (k : ℕ) : IsQuasiContinuousRep p (u k) (S k) := by
     induction k with
     | zero =>
-      have hz : ⇑(0 : W[n, p]).value =ᵐ[volume] fun _ => (0 : ℝ) := by
-        have h : ⇑(0 : W[n, p]).value =ᵐ[volume.restrict (⊤ : Opens (Fin n → ℝ))]
+      have hz : ⇑(0 : W[n,p]).value =ᵐ[volume] fun _ => (0 : ℝ) := by
+        have h : ⇑(0 : W[n,p]).value =ᵐ[volume.restrict (⊤ : Opens (Fin n → ℝ))]
             fun _ => (0 : ℝ) := by
           rw [sobolev_value_zero]
           exact Lp.coeFn_zero ℝ (ENNReal.ofReal p) _
@@ -131,7 +131,7 @@ the energy constants from `(eq:en-pieces-b)`. -/
 theorem exhaustion (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
     (ϖ : Measure (Fin n → ℝ)) [IsFiniteMeasure ϖ]
     (hϖ : ∀ E : Set (Fin n → ℝ), MeasurableSet E → IsPolar p E → ϖ E = 0)
-    (v : ℕ → W[n, p]) :
+    (v : ℕ → W[n,p]) :
     let s (i : ℕ) := (1 / 2 : ℝ) ^ i
     (∀ i, v i ∈ positiveCone n p ∧
       IsMinOn (penalizedEnergy hp hpn ϖ (s i)) (positiveCone n p) (v i) ∧
@@ -146,7 +146,7 @@ theorem exhaustion (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
         (∀ m, MeasurableSet (E m)) ∧ Monotone E ∧
         IsPolar p (⋃ m, E m)ᶜ ∧ ϖ (⋃ m, E m)ᶜ = 0 ∧
         ∀ (m : ℕ) (φ : (Fin n → ℝ) → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
-          ∀ w : W[n, p], w.value =ᵐ[volume] φ →
+          ∀ w : W[n,p], w.value =ᵐ[volume] φ →
             IntegrableOn (fun x => |φ x|) (E m) ϖ ∧
               ∫ x in E m, |φ x| ∂ϖ ≤ (s m)⁻¹ * ‖v m‖ ^ (p - 1) * ‖w‖ := by
   classical
@@ -199,7 +199,7 @@ theorem exhaustion (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
   rw [Measure.restrict_congr_set heq] at hest
   have hsubset : E m ⊆ F m := fun _ hx => mem_iInter₂.1 hx m (mem_Ici.mpr le_rfl)
   exact ⟨IntegrableOn.mono_set hint hsubset, (setIntegral_mono_set hint
-    (Eventually.of_forall fun x => abs_nonneg (φ x)) hsubset.eventuallyLE).trans hest⟩
+    (Eventually.of_forall fun x => abs_nonneg (φ x)) (ae_of_all _ hsubset)).trans hest⟩
 
 end PLaplace.Paper.energylem_pieces
 

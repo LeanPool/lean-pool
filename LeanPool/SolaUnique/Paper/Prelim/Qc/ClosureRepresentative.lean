@@ -165,7 +165,7 @@ theorem lem_qc.closure_representative {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p 
     -- (q2) on `closure Ω`
     (∀ (Ω : Opens (Fin n → ℝ))
         (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-        (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+        (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
         (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))),
       (∀ w : SobolevSpace Ω p,
         ∃ f : (Fin n → ℝ) → ℝ, IsQuasiRepOn p Problem.neumann Ω hΩb hΩL w f ∧

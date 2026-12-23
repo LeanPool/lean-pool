@@ -61,7 +61,7 @@ private theorem restrict_compact_pieces {X : Type*} [MeasurableSpace X]
     μ.restrict K = ρ.restrict K ∧ ν K = 0 := by
   have hv := congrArg (fun m : Measure X => m K) hν
   rw [Measure.restrict_apply hK, inter_eq_left.mpr hKC] at hv
-  simp only [Measure.coe_zero, Pi.zero_apply] at hv
+  simp only [FunLike.coe_zero, Pi.zero_apply] at hv
   rw [← hμ, Measure.restrict_restrict_of_subset hKC]
   exact ⟨rfl, hv⟩
 

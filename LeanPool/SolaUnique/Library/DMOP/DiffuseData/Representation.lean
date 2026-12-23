@@ -779,7 +779,7 @@ theorem DD3_integrable_tsum {α : Type*} [MeasurableSpace α] {μ : Measure α} 
     exact lt_top_iff_ne_top.2 hsum
   have hs : ∀ᵐ x ∂μ, Summable fun k => F k x := by
     refine (ae_lt_top' (AEMeasurable.tsum hm) hlt.ne).mono fun x hx => ?_
-    exact Summable.of_nnnorm (tsum_enorm_ne_top_iff_summable_nnnorm.1 hx.ne)
+    exact Summable.of_nnNorm (tsum_eNorm_ne_top_iff_summable_nnNorm.1 hx.ne)
   refine ⟨aestronglyMeasurable_of_tendsto_ae atTop (fun N =>
     (Finset.range N).aestronglyMeasurable_fun_sum fun k _ => hF k)
     (hs.mono fun x hx => hx.hasSum.tendsto_sum_nat), ?_⟩

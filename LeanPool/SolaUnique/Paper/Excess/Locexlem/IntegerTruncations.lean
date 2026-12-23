@@ -179,7 +179,7 @@ theorem locexlem.integer_truncations {n : ℕ} (Q : TopologicalSpace.Opens (Fin 
           · rw [A21_len_zero, Real.zero_rpow (by linarith)]
             exact hnn x
       _ ≤ ∫ x in (Q : Set (Fin n → ℝ)), len (Gj x) ^ p :=
-          setIntegral_mono_set hint (Filter.Eventually.of_forall hnn) hKQ.eventuallyLE
+          setIntegral_mono_set hint (Filter.Eventually.of_forall hnn) (ae_of_all _ hKQ)
       _ ≤ C * ((⌈k⌉₊ : ℕ) : ℝ) := hbd
       _ ≤ max C 0 * ((⌈k⌉₊ : ℕ) : ℝ) :=
           mul_le_mul_of_nonneg_right (le_max_left _ _) (Nat.cast_nonneg _)

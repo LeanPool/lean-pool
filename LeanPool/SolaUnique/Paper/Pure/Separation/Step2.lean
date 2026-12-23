@@ -167,6 +167,118 @@ private theorem real_union_retained {X : Type*} [MeasurableSpace X]
   rw [h₁, h₂]
 
 open Classical in
+private theorem separated_mass_loss {X : Type*} [MeasurableSpace X] {P : Problem}
+    {lam lamD : SignedMeasure X} {jp jm jpD jmD : Measure X}
+    [IsFiniteMeasure jp] [IsFiniteMeasure jm] [IsFiniteMeasure jpD] [IsFiniteMeasure jmD]
+    {pieces : Fin 4 → FiniteMeasure X} {C K : Fin 4 → Set X} {mPos mNeg ε : ℝ}
+    (hε : 0 < ε)
+    (hTVreal : (SignedMeasure.totalVariation (lam - lamD)).real univ =
+      jp.real univ + jm.real univ - (jpD.real univ + jmD.real univ))
+    (hpos' : jp = (pieces 0 : Measure X) + (pieces 2 : Measure X))
+    (hneg' : jm = (pieces 1 : Measure X) + (pieces 3 : Measure X))
+    (hmPos : mPos = (pieces 0 : Measure X).real (K 0) + (pieces 2 : Measure X).real (K 2))
+    (hmNeg : mNeg = (pieces 1 : Measure X).real (K 1) + (pieces 3 : Measure X).real (K 3))
+    (hPieceLoss : ∀ i, (pieces i : Measure X).real univ - (pieces i : Measure X).real (K i) =
+      (pieces i : Measure X).real (C i \ K i))
+    (hpLoss : jp.real univ - mPos ≤ ε / 2) (hmLoss : jm.real univ - mNeg ≤ ε / 2)
+    (hjEq : P = .neumann → jp.real univ = jm.real univ)
+    (hJpos : jpD.real univ = pieceFactor P mPos mNeg 0 * mPos)
+    (hJneg : jmD.real univ = pieceFactor P mPos mNeg 1 * mNeg)
+    (hmass : P = .neumann → jpD.real univ = min mPos mNeg ∧ jmD.real univ = min mPos mNeg)
+    (hjDp : lamD.toJordanDecomposition.posPart = jpD)
+    (hjDn : lamD.toJordanDecomposition.negPart = jmD) :
+    (SignedMeasure.totalVariation (lam - lamD)) univ ≤ ENNReal.ofReal ε ∧
+    (P = .dirichlet → (SignedMeasure.totalVariation (lam - lamD)).real univ =
+      ∑ i, (pieces i : Measure X).real (C i \ K i)) ∧
+    (P = .neumann → lamD.toJordanDecomposition.posPart.real univ = min mPos mNeg ∧
+      lamD.toJordanDecomposition.negPart.real univ = min mPos mNeg ∧
+      (SignedMeasure.totalVariation (lam - lamD)).real univ =
+        2 * (jp.real univ - min mPos mNeg)) := by
+  classical
+  have hbound : (SignedMeasure.totalVariation (lam - lamD)) univ ≤ ENNReal.ofReal ε := by
+    rw [← ENNReal.ofReal_toReal (measure_ne_top _ _), ENNReal.ofReal_le_ofReal_iff hε.le]
+    change (SignedMeasure.totalVariation (lam - lamD)).real univ ≤ ε
+    rw [hTVreal]
+    by_cases hP : P = .neumann
+    · obtain ⟨hpmin, hmmin⟩ := hmass hP
+      rw [hpmin, hmmin]
+      rcases le_total mPos mNeg with h | h
+      · rw [min_eq_left h]
+        linarith only [hjEq hP, hpLoss]
+      · rw [min_eq_right h]
+        linarith only [hjEq hP, hmLoss]
+    · rw [hJpos, hJneg]
+      simp only [pieceFactor, hP, ite_false, one_mul]
+      linarith only [hpLoss, hmLoss]
+  have hDirLoss (hP : P = .dirichlet) :
+      (SignedMeasure.totalVariation (lam - lamD)).real univ =
+        ∑ i, (pieces i : Measure X).real (C i \ K i) := by
+    have hn : P ≠ .neumann := hP.symm ▸ Problem.noConfusion
+    rw [hTVreal, hJpos, hJneg]
+    simp only [pieceFactor, ite_eq_right hn, one_mul]
+    rw [Fin.sum_univ_four, ← hPieceLoss 0, ← hPieceLoss 1, ← hPieceLoss 2, ← hPieceLoss 3,
+        hmPos, hmNeg,
+      hpos', hneg', measureReal_add_apply, measureReal_add_apply]
+    ring
+  have hNeuLoss (hP : P = .neumann) :
+      lamD.toJordanDecomposition.posPart.real univ = min mPos mNeg ∧
+      lamD.toJordanDecomposition.negPart.real univ = min mPos mNeg ∧
+      (SignedMeasure.totalVariation (lam - lamD)).real univ =
+        2 * (jp.real univ - min mPos mNeg) := by
+    obtain ⟨hpmin, hmmin⟩ := hmass hP
+    rw [hjDp, hjDn]
+    refine ⟨hpmin, hmmin, ?_⟩
+    rw [hTVreal, hpmin, hmmin, ← hjEq hP]
+    ring
+  exact ⟨hbound, hDirLoss, hNeuLoss⟩
+
+private theorem separated_density_formulas {X : Type*} {P : Problem} {K : Fin 4 → Set X}
+    {d : X → ℝ} {mPos mNeg : ℝ}
+    (hKd : Pairwise (Function.onFun Disjoint K))
+    (hdK : ∀ (i : Fin 4) (x : X), x ∈ K i → d x = pieceFactor P mPos mNeg i)
+    (hd0 : ∀ x, (∀ i, x ∉ K i) → d x = 0) :
+    (P = .dirichlet → d = (⋃ i, K i).indicator (fun _ => 1)) ∧
+    (P = .neumann → d = (K 0 ∪ K 2).indicator (fun _ => (balanceFactors mPos mNeg).1) +
+      (K 1 ∪ K 3).indicator (fun _ => (balanceFactors mPos mNeg).2)) := by
+  classical
+  constructor
+  · intro hP
+    funext x
+    by_cases h : ∃ i, x ∈ K i
+    · obtain ⟨i, hi⟩ := h
+      rw [hdK i x hi, indicator_of_mem (mem_iUnion.mpr ⟨i, hi⟩)]
+      simp [pieceFactor, hP]
+    · rw [hd0 x (not_exists.mp h), indicator_of_notMem (mt mem_iUnion.mp h)]
+  · intro hP
+    funext x
+    change d x = ((K 0 ∪ K 2).indicator (fun _ => (balanceFactors mPos mNeg).1) +
+      (K 1 ∪ K 3).indicator (fun _ => (balanceFactors mPos mNeg).2)) x
+    rw [Pi.add_apply]
+    have disj : Disjoint (K 0 ∪ K 2) (K 1 ∪ K 3) := by
+      rw [Set.disjoint_union_left, Set.disjoint_union_right, Set.disjoint_union_right]
+      exact ⟨⟨hKd (by decide : (0 : Fin 4) ≠ 1), hKd (by decide : (0 : Fin 4) ≠ 3)⟩,
+        ⟨hKd (by decide : (2 : Fin 4) ≠ 1), hKd (by decide : (2 : Fin 4) ≠ 3)⟩⟩
+    by_cases h : ∃ i, x ∈ K i
+    · obtain ⟨i, hi⟩ := h
+      rw [hdK i x hi]
+      fin_cases i
+      · have hx : x ∈ K 0 ∪ K 2 := Or.inl hi
+        rw [indicator_of_mem hx, indicator_of_notMem (disjoint_left.mp disj hx), add_zero]
+        simp [pieceFactor, hP]
+      · have hx : x ∈ K 1 ∪ K 3 := Or.inl hi
+        rw [indicator_of_mem hx, indicator_of_notMem (disjoint_left.mp disj.symm hx), zero_add]
+        simp [pieceFactor, hP]
+      · have hx : x ∈ K 0 ∪ K 2 := Or.inr hi
+        rw [indicator_of_mem hx, indicator_of_notMem (disjoint_left.mp disj hx), add_zero]
+        simp [pieceFactor, hP]
+      · have hx : x ∈ K 1 ∪ K 3 := Or.inr hi
+        rw [indicator_of_mem hx, indicator_of_notMem (disjoint_left.mp disj.symm hx), zero_add]
+        simp [pieceFactor, hP]
+    · have hx := not_exists.mp h
+      have hxp : x ∉ K 0 ∪ K 2 := not_or.mpr ⟨hx 0, hx 2⟩
+      have hxn : x ∉ K 1 ∪ K 3 := not_or.mpr ⟨hx 1, hx 3⟩
+      rw [hd0 x hx, indicator_of_notMem hxp, indicator_of_notMem hxn, add_zero]
+
 /-- `lem:separation#step2`: weight the already selected compact pieces,
 preserve their capacitary decomposition, and bound the variation removed by `ε`. -/
 theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
@@ -404,79 +516,13 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       _root_.sub_apply, Measure.toSignedMeasure_apply_measurable MeasurableSet.univ,
       Measure.toSignedMeasure_apply_measurable MeasurableSet.univ] at h
     exact sub_eq_zero.mp h
-  have hbound : (SignedMeasure.totalVariation (lam - lamD)) univ ≤ ENNReal.ofReal ε := by
-    rw [← ENNReal.ofReal_toReal (measure_ne_top _ _), ENNReal.ofReal_le_ofReal_iff hε.le]
-    change (SignedMeasure.totalVariation (lam - lamD)).real univ ≤ ε
-    rw [hTVreal]
-    by_cases hP : P = .neumann
-    · obtain ⟨hpmin, hmmin⟩ := hmass hP
-      rw [hpmin, hmmin]
-      rcases le_total mPos mNeg with h | h
-      · rw [min_eq_left h]
-        linarith only [hjEq hP, hpLoss]
-      · rw [min_eq_right h]
-        linarith only [hjEq hP, hmLoss]
-    · rw [hJpos, hJneg]
-      simp only [w, pieceFactor, hP, ite_false, one_mul]
-      linarith only [hpLoss, hmLoss]
-  have hDirLoss (hP : P = .dirichlet) :
-      (SignedMeasure.totalVariation (lam - lamD)).real univ =
-        ∑ i, (pieces i : Measure X).real (C i \ K i) := by
-    have hn : P ≠ .neumann := hP.symm ▸ Problem.noConfusion
-    rw [hTVreal, hJpos, hJneg]
-    simp only [w, pieceFactor, ite_eq_right hn, one_mul]
-    rw [Fin.sum_univ_four, ← hPieceLoss 0, ← hPieceLoss 1, ← hPieceLoss 2, ← hPieceLoss 3,
-        hmPos, hmNeg,
-      hpos', hneg', measureReal_add_apply, measureReal_add_apply]
-    ring
-  have hNeuLoss (hP : P = .neumann) :
-      lamD.toJordanDecomposition.posPart.real univ = min mPos mNeg ∧
-      lamD.toJordanDecomposition.negPart.real univ = min mPos mNeg ∧
-      (SignedMeasure.totalVariation (lam - lamD)).real univ =
-        2 * (jp.real univ - min mPos mNeg) := by
-    obtain ⟨hpmin, hmmin⟩ := hmass hP
-    rw [hjD]
-    refine ⟨hpmin, hmmin, ?_⟩
-    rw [hTVreal, hpmin, hmmin, ← hjEq hP]
-    ring
+  obtain ⟨hbound, hDirLoss, hNeuLoss⟩ := separated_mass_loss hε hTVreal hpos' hneg'
+    hmPos hmNeg hPieceLoss hpLoss hmLoss hjEq hJpos hJneg hmass
+    (congrArg JordanDecomposition.posPart hjD) (congrArg JordanDecomposition.negPart hjD)
   refine ⟨d, A, ?_, ?_, hd, hdm, hCom, hAw, hA, hsep, ?_, ?_, hDec, hbound, hTV,
     hDirLoss, hNeuLoss⟩
-  · intro hP
-    funext x
-    by_cases h : ∃ i, x ∈ K i
-    · obtain ⟨i, hi⟩ := h
-      rw [hdK i x hi, indicator_of_mem (mem_iUnion.mpr ⟨i, hi⟩)]
-      simp [w, pieceFactor, hP]
-    · rw [hd0 x (not_exists.mp h), indicator_of_notMem (mt mem_iUnion.mp h)]
-  · intro hP
-    funext x
-    change d x = ((K 0 ∪ K 2).indicator (fun _ => (balanceFactors mPos mNeg).1) +
-      (K 1 ∪ K 3).indicator (fun _ => (balanceFactors mPos mNeg).2)) x
-    rw [Pi.add_apply]
-    have disj : Disjoint (K 0 ∪ K 2) (K 1 ∪ K 3) := by
-      rw [Set.disjoint_union_left, Set.disjoint_union_right, Set.disjoint_union_right]
-      exact ⟨⟨hKd (by decide : (0 : Fin 4) ≠ 1), hKd (by decide : (0 : Fin 4) ≠ 3)⟩,
-        ⟨hKd (by decide : (2 : Fin 4) ≠ 1), hKd (by decide : (2 : Fin 4) ≠ 3)⟩⟩
-    by_cases h : ∃ i, x ∈ K i
-    · obtain ⟨i, hi⟩ := h
-      rw [hdK i x hi]
-      fin_cases i
-      · have hx : x ∈ K 0 ∪ K 2 := Or.inl hi
-        rw [indicator_of_mem hx, indicator_of_notMem (disjoint_left.mp disj hx), add_zero]
-        simp [w, pieceFactor, hP]
-      · have hx : x ∈ K 1 ∪ K 3 := Or.inl hi
-        rw [indicator_of_mem hx, indicator_of_notMem (disjoint_left.mp disj.symm hx), zero_add]
-        simp [w, pieceFactor, hP]
-      · have hx : x ∈ K 0 ∪ K 2 := Or.inr hi
-        rw [indicator_of_mem hx, indicator_of_notMem (disjoint_left.mp disj hx), add_zero]
-        simp [w, pieceFactor, hP]
-      · have hx : x ∈ K 1 ∪ K 3 := Or.inr hi
-        rw [indicator_of_mem hx, indicator_of_notMem (disjoint_left.mp disj.symm hx), zero_add]
-        simp [w, pieceFactor, hP]
-    · have hx := not_exists.mp h
-      have hxp : x ∉ K 0 ∪ K 2 := not_or.mpr ⟨hx 0, hx 2⟩
-      have hxn : x ∉ K 1 ∪ K 3 := not_or.mpr ⟨hx 1, hx 3⟩
-      rw [hd0 x hx, indicator_of_notMem hxp, indicator_of_notMem hxn, add_zero]
+  · exact (separated_density_formulas hKd hdK hd0).1
+  · exact (separated_density_formulas hKd hdK hd0).2
   · exact measure_mono_null (compl_subset_compl.mpr (hKC 2)) (hAsupp 2)
   · exact measure_mono_null (compl_subset_compl.mpr (hKC 3)) (hAsupp 3)
 

@@ -118,8 +118,8 @@ private theorem weak_limit_with_norm_bound {E F : Type*} [NormedAddCommGroup E] 
   change g w = ‖w‖ at hgn
   rw [← hgn]
   exact le_of_tendsto' (hw g) fun j =>
-    (Real.le_norm_self _).trans ((g.le_of_opNorm_le hg _).trans (by simpa only [one_mul] using
-        hR (k j)))
+    (Real.le_norm_self _).trans ((g.le_of_opNorm_le hg _).trans (by
+      simpa only [one_mul] using hR (k j)))
 
 private theorem limit_load_difference {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -204,7 +204,6 @@ private theorem fixed_datum_load_stability {n : ℕ}
       ContinuousLinearMap.ext fun φ => by
         change (K₁ φ + L₁ φ) - (K₁ φ + L₂ φ) = L₁ φ - L₂ φ
         exact add_sub_add_left_eq_sub _ _ _
-
     cases P with
     | dirichlet =>
       have h := hD (K₁ + L₁) (K₁ + L₂) U₁ U₂ (fun φ => (he₁ φ).2) (fun φ => (he₂ φ).2)

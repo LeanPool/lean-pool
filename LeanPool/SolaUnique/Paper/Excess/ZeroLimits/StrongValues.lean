@@ -76,11 +76,7 @@ theorem lem_zero_limits.strong_values {n : ℕ} (Ω : TopologicalSpace.Opens (Fi
       ENNReal.toReal_ofReal (by linarith : 0 ≤ r)]
     exact sub_nonneg.2 (inv_anti₀ (by linarith) hsr.le)
   have hW : MemLp W (ENNReal.ofReal s) μ :=
-    UniformIntegrable.memLp_of_tendstoInMeasure
-      ⟨hUI, ((C : ENNReal) * μ Set.univ ^ ((ENNReal.ofReal s).toReal⁻¹ -
-        (ENNReal.ofReal r).toReal⁻¹)).toNNReal, fun j => by
-          rw [ENNReal.coe_toNNReal hDfin]
-          exact hD j⟩ hc
+    UniformIntegrable.memLp_of_tendstoInMeasure ⟨hUI, (iSup_le hD).trans_lt hDfin.lt_top⟩ hc
   refine ⟨hW, (tendsto_Lp_finite_of_tendstoInMeasure
     (by simpa using ENNReal.ofReal_le_ofReal hs) ENNReal.ofReal_ne_top
     (fun j => (hVs j).aestronglyMeasurable) hW hUI hc).congr fun j => ?_⟩

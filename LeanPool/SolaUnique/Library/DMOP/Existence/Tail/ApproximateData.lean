@@ -47,8 +47,8 @@ theorem DE1_capDecomp_of_diffuse {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < 
   · simp only [FiniteMeasure.toMeasure_zero, Measure.toSignedMeasure_zero, add_zero, sub_zero]
   · rw [FiniteMeasure.toMeasure_zero]
     exact MeasureTheory.Measure.MutuallySingular.zero_left
-  · rw [FiniteMeasure.toMeasure_zero, Measure.coe_zero, Pi.zero_apply]
-  · rw [FiniteMeasure.toMeasure_zero, Measure.coe_zero, Pi.zero_apply]
+  · rw [FiniteMeasure.toMeasure_zero, FunLike.coe_zero, Pi.zero_apply]
+  · rw [FiniteMeasure.toMeasure_zero, FunLike.coe_zero, Pi.zero_apply]
 
 /-- `T_k t = t` for `|t| ≤ k`. -/
 theorem DE1_trunc_of_abs_le {k : ℝ} (hk : 0 < k) {t : ℝ} (ht : |t| ≤ k) : trunc k hk t = t := by

@@ -352,7 +352,6 @@ theorem DE1_exists_subseq_grad_ae {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpac
         ≤ volume.restrict (Ω : Set (Fin n → ℝ)) {x | k ^ p ≤ ‖v.value x‖ ^ p} := by
           refine measure_mono_ae ?_
           filter_upwards [hvv] with x hx hxk
-          change k ^ p ≤ ‖v.value x‖ ^ p
           rw [hx, Real.norm_eq_abs, DE1_abs_trunc_eq hk hxk]
       _ = ENNReal.ofReal ((volume.restrict (Ω : Set (Fin n → ℝ))).real
           {x | k ^ p ≤ ‖v.value x‖ ^ p}) := (ofReal_measureReal (measure_ne_top _ _)).symm

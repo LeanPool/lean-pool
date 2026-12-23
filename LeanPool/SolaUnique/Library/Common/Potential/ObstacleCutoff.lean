@@ -86,16 +86,16 @@ theorem obstacle_cut_setup {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)
       ⇑(θ : SobolevSpace B p).value =ᵐ[volume.restrict (B : Set (Fin n → ℝ))]
         (fun x => max ((w : SobolevSpace B p).value x - max (k - ψ x) 0 - 0) 0 -
           max ((w : SobolevSpace B p).value x - max (k - ψ x) 0 - δ) 0) ∧
-      (fun x => (EuclideanSpace.equiv (Fin n) ℝ) ((θ : SobolevSpace B p).grad x)) =ᵐ[
-        volume.restrict (B : Set (Fin n → ℝ))]
+      (fun x => (EuclideanSpace.equiv (Fin n) ℝ) ((θ : SobolevSpace B p).grad x))
+        =ᵐ[volume.restrict (B : Set (Fin n → ℝ))]
         (fun x => (if 0 < (w : SobolevSpace B p).value x - max (k - ψ x) 0 then
             (EuclideanSpace.equiv (Fin n) ℝ) ((w : SobolevSpace B p).grad x) -
               (fun i => lineDeriv ℝ (fun y => max (k - ψ y) 0) x (Pi.single i 1)) else 0) -
           (if δ < (w : SobolevSpace B p).value x - max (k - ψ x) 0 then
             (EuclideanSpace.equiv (Fin n) ℝ) ((w : SobolevSpace B p).grad x) -
               (fun i => lineDeriv ℝ (fun y => max (k - ψ y) 0) x (Pi.single i 1)) else 0)) ∧
-      (fun x => (EuclideanSpace.equiv (Fin n) ℝ) ((P : SobolevSpace B p).grad x)) =ᵐ[
-        volume.restrict (B : Set (Fin n → ℝ))]
+      (fun x => (EuclideanSpace.equiv (Fin n) ℝ) ((P : SobolevSpace B p).grad x))
+        =ᵐ[volume.restrict (B : Set (Fin n → ℝ))]
         (fun x => φ x • (EuclideanSpace.equiv (Fin n) ℝ) ((θ : SobolevSpace B p).grad x) +
           (θ : SobolevSpace B p).value x • fun i => fderiv ℝ φ x (Pi.single i 1)) ∧
       ∫ x in (B : Set (Fin n → ℝ)), dot (b x ((fun i => lineDeriv ℝ ψ x (Pi.single i 1)) +
@@ -219,16 +219,16 @@ theorem obstacle_cut_ineq {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)}
     {D : Set (Fin n → ℝ)} (hD : IsOpen D) {k : ℝ} (hψk : ∀ x ∈ D, ψ x < k)
     {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
     (hφD : tsupport φ ⊆ D) (hφ0 : ∀ x, 0 ≤ φ x) {δ : ℝ} (hδ : 0 < δ)
-    (hθg : (fun x => (EuclideanSpace.equiv (Fin n) ℝ) ((θ : SobolevSpace B p).grad x)) =ᵐ[
-        volume.restrict (B : Set (Fin n → ℝ))]
+    (hθg : (fun x => (EuclideanSpace.equiv (Fin n) ℝ) ((θ : SobolevSpace B p).grad x))
+        =ᵐ[volume.restrict (B : Set (Fin n → ℝ))]
         (fun x => (if 0 < (w : SobolevSpace B p).value x - max (k - ψ x) 0 then
             (EuclideanSpace.equiv (Fin n) ℝ) ((w : SobolevSpace B p).grad x) -
               (fun i => lineDeriv ℝ (fun y => max (k - ψ y) 0) x (Pi.single i 1)) else 0) -
           (if δ < (w : SobolevSpace B p).value x - max (k - ψ x) 0 then
             (EuclideanSpace.equiv (Fin n) ℝ) ((w : SobolevSpace B p).grad x) -
               (fun i => lineDeriv ℝ (fun y => max (k - ψ y) 0) x (Pi.single i 1)) else 0)))
-    (hPg : (fun x => (EuclideanSpace.equiv (Fin n) ℝ) ((P : SobolevSpace B p).grad x)) =ᵐ[
-        volume.restrict (B : Set (Fin n → ℝ))]
+    (hPg : (fun x => (EuclideanSpace.equiv (Fin n) ℝ) ((P : SobolevSpace B p).grad x))
+        =ᵐ[volume.restrict (B : Set (Fin n → ℝ))]
         (fun x => φ x • (EuclideanSpace.equiv (Fin n) ℝ) ((θ : SobolevSpace B p).grad x) +
           (θ : SobolevSpace B p).value x • fun i => fderiv ℝ φ x (Pi.single i 1)))
     (hT : ∫ x in (B : Set (Fin n → ℝ)), dot (b x ((fun i => lineDeriv ℝ ψ x (Pi.single i 1)) +

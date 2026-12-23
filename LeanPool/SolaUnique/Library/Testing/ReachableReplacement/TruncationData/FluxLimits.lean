@@ -144,8 +144,9 @@ theorem RR4_level_pointwise {A : (Fin n → ℝ) → (Fin n → ℝ)} (hA0 : A 0
         t * dot (A (if |wv| < k then dw else 0)) dφ| ≤
       {s : ℝ | k - t * Lφ ≤ |s| ∧ |s| < k + t * Lφ}.indicator
         (fun _ => |dot (A dw) dw| + t * |dot (A dw) dφ|) wv := by
-  have htφ : |t * φv| ≤ t * Lφ := by rw [abs_mul, abs_of_pos ht]; exact
-      mul_le_mul_of_nonneg_left hφv ht.le
+  have htφ : |t * φv| ≤ t * Lφ := by
+    rw [abs_mul, abs_of_pos ht]
+    exact mul_le_mul_of_nonneg_left hφv ht.le
   have h1 := abs_add_le wv (t * φv)
   have h2 := abs_sub_abs_le_abs_sub wv (-(t * φv))
   rw [sub_neg_eq_add, abs_neg] at h2
@@ -217,10 +218,8 @@ theorem RR4_trunc_shift {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} 
     rw [h1, Pi.add_apply, h2, Pi.smul_apply]
   refine ⟨⟨Pt, RR4_truncW_mem_zero k hk (w + t • z).2 hPt⟩, ?_, ?_⟩
   · filter_upwards [hPt.1, hval] with x h1 h2
-    change Pt.value x = _
     rw [h1, h2]
   · filter_upwards [hPt.2, hval, hgr] with x h1 h2 h3
-    change Pt.grad x = _
     rw [h1, h2, h3]
 
 /-- The truncation is `1`-Lipschitz. -/

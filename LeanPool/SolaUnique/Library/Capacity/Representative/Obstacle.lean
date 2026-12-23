@@ -341,6 +341,28 @@ theorem PR5_norm_grad_le_add {n : ℕ} {D : TopologicalSpace.Opens (Fin n → �
   rw [← e] at h2
   linarith
 
+private theorem PR5_softened_energy_bound {n : ℕ} {p : ℝ}
+    {D : TopologicalSpace.Opens (Fin n → ℝ)} {g φ : ℕ → (Fin n → ℝ) → ℝ}
+    (hgs : ∀ m, PR5_energy D p (g m) ≤
+      ENNReal.ofReal ((1 / 2 : ℝ) ^ (m + 1))⁻¹ *
+        PR5_energy D p (fun x => φ (m + 1) x - φ m x))
+    (he1 : ∀ m, PR5_energy D p (fun x => φ (m + 1) x - φ m x) ≤
+      ENNReal.ofReal (2 * (1 / 4 : ℝ) ^ m)) :
+    ∀ m, PR5_energy D p (g m) ≤ ENNReal.ofReal (4 * (1 / 2 : ℝ) ^ m) := fun m => by
+  calc PR5_energy D p (g m)
+      ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ (m + 1))⁻¹ *
+          PR5_energy D p (fun x => φ (m + 1) x - φ m x) := hgs m
+    _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ (m + 1))⁻¹ * ENNReal.ofReal (2 * (1 / 4 : ℝ) ^ m) := by
+        gcongr
+        exact he1 m
+    _ = ENNReal.ofReal (4 * (1 / 2 : ℝ) ^ m) := by
+        rw [← ENNReal.ofReal_mul (inv_nonneg.2 (by positivity))]
+        congr 1
+        rw [show (1 / 4 : ℝ) ^ m = (1 / 2 : ℝ) ^ m * (1 / 2 : ℝ) ^ m by
+          rw [← mul_pow]; norm_num, pow_succ]
+        field_simp
+        ring
+
 /-- The estimate at a fixed scale `j ≥ 3`. The approximants `φ m` have gradient energies close to
 `a` and fast decaying differences; off two sets of vanishing condenser capacity they converge to
 `f ≥ 1` on `E`. Off the open set where some late softened difference exceeds one they converge
@@ -382,20 +404,7 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   have hgs := fun m => PR5_soft_spec (D := D) (p := p) (hψ m).1 (hψ m).2.1 (hψ m).2.2
     (inv_nonneg.2 (pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) (m + 1)))
     (pow_pos (by norm_num : (0 : ℝ) < 1 / 2) (m + 1))
-  have hge : ∀ m, PR5_energy D p (g m) ≤ ENNReal.ofReal (4 * (1 / 2 : ℝ) ^ m) := fun m => by
-    calc PR5_energy D p (g m)
-        ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ (m + 1))⁻¹ *
-            PR5_energy D p (fun x => φ (m + 1) x - φ m x) := (hgs m).2.2
-      _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ (m + 1))⁻¹ * ENNReal.ofReal (2 * (1 / 4 : ℝ) ^ m) := by
-          gcongr
-          exact he1 m
-      _ = ENNReal.ofReal (4 * (1 / 2 : ℝ) ^ m) := by
-          rw [← ENNReal.ofReal_mul (inv_nonneg.2 (by positivity))]
-          congr 1
-          rw [show (1 / 4 : ℝ) ^ m = (1 / 2 : ℝ) ^ m * (1 / 2 : ℝ) ^ m by
-            rw [← mul_pow]; norm_num, pow_succ]
-          field_simp
-          ring
+  have hge := PR5_softened_energy_bound (fun m => (hgs m).2.2) he1
   have hgle : ∀ m x, g m x ≤ 1 → |φ (m + 1) x - φ m x| ≤ (1 / 2 : ℝ) ^ m := fun m x hx => by
     have hδ : (0 : ℝ) < (1 / 2 : ℝ) ^ (m + 1) := by positivity
     have h3 := ((hgs m).2.1 x).trans hx
@@ -628,10 +637,12 @@ theorem condenser_le_of_qe_one {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)]
     linarith [hσj (m + 1), hσj m]
   -- the two exceptional sets have vanishing condenser capacity
   have hS₁ : condenser D p {x | x ∈ E ∧ ¬ 1 ≤ f x} = 0 :=
-    (condenser_eq_zero_iff hn hp D hD fun x hx => hED hx.1).2 h1
+    (condenser_eq_zero_iff hn hp D hD (E := {x | x ∈ E ∧ ¬ 1 ≤ f x}) fun x hx =>
+      hED hx.1).2 h1
   have hS₂ : condenser D p {x | x ∈ (D : Set (Fin n → ℝ)) ∧
       ¬ Tendsto (fun j => φ₀ (k j) x) atTop (𝓝 (f x))} = 0 :=
-    (condenser_eq_zero_iff hn hp D hD fun x hx => hx.1).2
+    (condenser_eq_zero_iff hn hp D hD (E := {x | x ∈ (D : Set (Fin n → ℝ)) ∧
+      ¬ Tendsto (fun j => φ₀ (k j) x) atTop (𝓝 (f x))}) fun x hx => hx.1).2
       (PR5_isPolar_mono hqe fun x hx => ⟨Set.mem_univ x, hx.2⟩)
   have hE : ∀ x ∈ E, x ∈ {x | x ∈ E ∧ ¬ 1 ≤ f x} ∨
       x ∈ {x | x ∈ (D : Set (Fin n → ℝ)) ∧ ¬ Tendsto (fun j => φ₀ (k j) x) atTop (𝓝 (f x))} ∨
