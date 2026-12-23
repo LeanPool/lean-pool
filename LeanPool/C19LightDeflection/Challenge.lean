@@ -6,7 +6,7 @@ Authors: Greg Partin
 
 module
 
-public import LeanPool.C19LightDeflection.Persistence
+public import LeanPool.C19LightDeflection.CarrierEnergy
 meta import LeanPoolLinters.Challenge
 
 /-! # Finite transfer and criteria for persistence -/
@@ -58,4 +58,18 @@ public theorem problem_weakPassage :
     (_cost : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ N, penalty a e j s N ≤ C*s^2)
     (_small : 2 * Real.sqrt (C*R) < margin a j),
     ∀ᶠ s : ℝ in 𝓝[>] 0, persistentSide (along a e j s) j :=
+  sorry
+
+open LightDeflection.Dynamic.Flyby LightDeflection.Dynamic.Flyby.Carrier
+
+public theorem problem_complete :
+    ∀ (r : Run) (t : ℤ) (w : Bond) (s : ℝ) (N : ℕ) {D : Patch}
+    (_cover : reach r.A (N+1) ⊆ D),
+    scan r t w s N = plane D t w (transfer r s N) :=
+  sorry
+
+public theorem problem_balance :
+    ∀ {q : History} (_hq : Stage1.FreelyEvolves Wave.tick q)
+    (n : ℕ) (i : CubicSite),
+    energy q (n+1) i - energy q n i = exchange q n i + ∑ d, flow q n i d :=
   sorry

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Native C19 phase charge and finite center acceleration
+  description: Finite antisymmetric bond currents yield exact first-moment and center-of-charge acceleration
+    identities. The native C19 action gives the phase-charge continuity identity and the centered acceleration
+    as the variation of the outward current moment. This is not a derivation of the inverse-square force
+    law or of universal gravitational trajectories.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 39A14
+  - 81T25
+sources:
+- title: LeanNewtonDerivation
+  id: https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+  relationship: other
+related_formalizations:
+- name: gpartin/LeanNewtonDerivation
+  id: https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanNewton.action_phase_charge_first_moment_increment
+  - declaration: LeanNewton.action_centered_center_acceleration_eq_outward_moment_variation
+automation:
+  methods:
+  - method: other
+  notes: Research directed by G. D. Partin; AI assisted the formalization and port.
+review:
+  status: Local verification
+  notes: Exact finite action-derived identities; no claim of a universal gravitational force.

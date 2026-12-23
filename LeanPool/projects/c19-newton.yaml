@@ -1,0 +1,39 @@
+slug: c19-newton
+title: Native C19 phase charge and finite center acceleration
+summary: Finite antisymmetric bond currents yield exact first-moment and center-of-charge acceleration
+  identities. The native C19 action gives the phase-charge continuity identity and the centered acceleration
+  as the variation of the outward current moment. This is not a derivation of the inverse-square force
+  law or of universal gravitational trajectories.
+branch: mathematical physics
+entry_module: LeanPool.C19Newton
+authors:
+- G. D. Partin
+source:
+  title: LeanNewtonDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+  github_repo: gpartin/LeanNewtonDerivation
+  commit: 6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the research; AI assistants wrote the proofs and the port.
+main_declarations:
+- LeanNewton.action_phase_charge_first_moment_increment
+- LeanNewton.action_centered_center_acceleration_eq_outward_moment_variation
+main_results:
+- declaration: LeanNewton.action_phase_charge_first_moment_increment
+  informal: Two consecutive phase-charge layers along a native action update have an exact first-moment
+    difference given by the outward flux.
+- declaration: LeanNewton.action_centered_center_acceleration_eq_outward_moment_variation
+  informal: For nonzero time step and a nonzero common charge denominator, two action updates give the
+    centered charge acceleration as minus the change of the outward flux moment divided by charge and
+    time step.
+tags:
+- mathematical-physics
+- lattice-dynamics
+- discrete-continuity
+msc:
+- 39A14
+- 81T25

@@ -11,7 +11,8 @@ project:
     penalty is bounded at each fixed cutoff. Persistence on a six-site detector assumes uniform
     reference and response bounds and a strict inequality involving the limit of the early inward
     magnitude divided by source strength as the strength tends to zero from above. The outgoing angle
-    remains open.
+    remains open. A finite reachable aperture captures all crossings at the cutoff; the carrier energy
+    balance separates local exchange from directed transfer.
   authors:
   - G. D. Partin
   license: MIT
@@ -24,6 +25,10 @@ sources:
   id: https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
+- title: Finite-flight and carrier-energy extension
+  id: https://github.com/gpartin/LeanLensingDerivation/tree/e4d6feb1cb68f54ecab7dcf7facc51c7c1fc4ae3
+  relationship: other
+  note: Seven selected source modules provide exact crossing completeness and energy balance.
 related_formalizations:
 - name: gpartin/LeanLensingDerivation
   id: https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
@@ -38,11 +43,14 @@ status:
   - declaration: LightDeflection.Dynamic.noUniversalLimit
   - declaration: LightDeflection.Dynamic.cannotReverseAlone
   - declaration: LightDeflection.Dynamic.weakPassage
+  - declaration: LightDeflection.Dynamic.Flyby.complete
+  - declaration: LightDeflection.Dynamic.Flyby.Carrier.balance
 automation:
   methods:
   - method: other
   notes: G. D. Partin directed the research. AI assistants wrote the Lean proofs and this port. The
-    eight implementation files group 81 source modules. The separate optical model is excluded.
+    original eight implementation files group 81 source modules, and seven additional modules give
+    the finite-flight and carrier-energy extension. The separate optical model is excluded.
 review:
   status: Local verification
   notes: The transfer and fixed-cutoff bounds are unconditional under the stated preparation. Uniform
