@@ -1,0 +1,63 @@
+version: v0.4
+project:
+  name: A divergent-series counterexample to the shrinking pyjama problem
+  description: Gives a negative answer to Sida Li's Problem 5.1. A positive nonincreasing
+    sequence of widths with divergent sum is constructed in blocks, and for any finite
+    collection of unit complex directions the associated rotated periodic stripes
+    fail to cover the complex plane. The proof develops uniform Fourier coefficient
+    bounds for periodic trapezoids and their Fejér convolutions, computes the planar
+    mean of finite cosine sums represented by real-coefficient complex exponential
+    expansions, and controls the mean across blocks by eliminating repeated directions
+    up to sign.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 42A05
+  - 52C15
+  - 11J71
+sources:
+- title: A Divergent-Series Counterexample to the Shrinking Pyjama Problem
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/li-2611-26622-p51/blob/24d5d00bb12d210d6bd704a41f4228cb694cb0e3/NOTE.pdf
+  note: The manuscript is hosted in the upstream repository.
+  authors:
+  - Linh V. H. Le
+- title: Quasipolynomial pyjamas
+  authors:
+  - Sida Li
+  id: arxiv:2611.26622
+  type: paper
+  location: https://arxiv.org/abs/2611.26622v1
+  relationship: background
+  note: Section 5, Problem 5.1.
+related_formalizations:
+- name: linh-math-proofs/li-2611-26622-p51
+  id: https://github.com/linh-math-proofs/li-2611-26622-p51
+  relationship: adapts
+  note: 'Source revision recorded on import: 24d5d00bb12d210d6bd704a41f4228cb694cb0e3.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Li2611.counterSeq_isPositiveDivergent
+  - declaration: Li2611.counterSeq_antitone
+  - declaration: Li2611.counterSeq_no_tuple_cover
+  - declaration: Li2611.TrigRep.tendsto_planarAvg
+  - declaration: Li2611.sum_abs_uTildeCoeff_le
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini
+    - Claude
+  notes: Lean Pool records the proofs as predominantly AI-generated. Upstream formalization
+    credits Gemini and Claude.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
