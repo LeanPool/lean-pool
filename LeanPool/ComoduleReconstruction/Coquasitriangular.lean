@@ -393,7 +393,7 @@ theorem braiding_symmetric_iff
 
 /-- The unit `ε ⊗ ε` of the convolution algebra, whose twisted flip is the flip of vector spaces, is
 coquasitriangular if and only if `H` is commutative. -/
-theorem isCoquasitriangular_one_iff :
+theorem isCoquasitriangular_one_iff {k : Type u} {H : Type v} [Field k] [Ring H] [Bialgebra k H] :
     IsCoquasitriangular (1 : WithConv (H ⊗[k] H →ₗ[k] k)) ↔ ∀ a b : H, a * b = b * a := by
   have hcomm : scalarForm H (1 : WithConv (H ⊗[k] H →ₗ[k] k)) * mulForm k H =
       mulOpForm k H * scalarForm H 1 ↔ ∀ a b : H, a * b = b * a := by
