@@ -472,7 +472,6 @@ theorem eq_T_eq {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → 
         w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
         IsQuasiRepOn p P Ω hΩb hΩL w
           (fun x => (max ((-k : ℝ) : EReal) (min (k : EReal) (ut x))).toReal) := by
-
   classical
   choose U hU hUT using _hT
   have hclass (k : ℝ) (hk : 0 < k) (W : SobolevSpace Ω p)

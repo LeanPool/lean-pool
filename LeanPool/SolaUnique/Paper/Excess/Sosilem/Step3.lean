@@ -376,23 +376,19 @@ theorem sosilem.step3 {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p
           mB {x | t ≤ |(v m : W).value x - (w m : W).value x|} ≤
             ENNReal.ofReal (C ^ P * (ϖm.real Set.univ / (ν * t ^ (p - 1))) ^ ((n : ℝ) / (n -
                 p))) := by
-  dsimp only
+  intro P
   have hn : 2 ≤ n := by exact_mod_cast (show (2 : ℝ) ≤ n by linarith)
   have hp₀ : 0 < p := zero_lt_two.trans hp
-  let P := (n : ℝ) * p / (n - p)
   have hP : 0 < P := div_pos (mul_pos (hp₀.trans hpn) hp₀) (sub_pos.mpr hpn)
   have hE : P / p = (n : ℝ) / (n - p) := by dsimp [P]; field_simp
   obtain ⟨C, hC, hS⟩ := sobolev_zero hn p hpn
   refine ⟨C, hC, ?_⟩
-  intro ν Λ x₀ r hr b hb hBL F hF ϖm _ E res L LF Lp Lm w' w'' w v hLF h₁ h₂ hw hRes hSink
-  let B := euclidBall x₀ r
-  let W := SobolevSpace B p
-  let V := ↥(zeroTraceSubspace B p)
-  let mB := volume.restrict (B : Set (Fin n → ℝ))
+  intro ν Λ x₀ r hr b hb B hB W V mB solves hBL F hF ϖm _ E res L LF Lp Lm
+    w' w'' w v hLF h₁ h₂ hw hRes hSink
   have hmono : ∀ᵐ x ∂mB, ∀ ξ η : Fin n → ℝ,
       ν * len (ξ - η) ^ p ≤ dot (b x ξ - b x η) (ξ - η) :=
     hb.2.2.2.2.mono fun _ hx ξ η => (hx 0 ξ η).2
-  have hmain := load_stability hb.2.1 hp hmono F hF LF L hLF w' w'' h₁ h₂
+  have hmain := load_stability (B := B) (p := p) hb.2.1 hp hmono F hF LF L hLF w' w'' h₁ h₂
   have hd : ⇑((w' - w'' : V) : W).value =ᵐ[mB]
       fun x => (w' : W).value x - (w'' : W).value x := MeasureTheory.Lp.coeFn_sub _ _
   obtain ⟨hMp, hNorm⟩ := hS B (w' - w'')

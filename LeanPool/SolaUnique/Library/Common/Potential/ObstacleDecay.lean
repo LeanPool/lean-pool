@@ -225,7 +225,7 @@ theorem boundary_decay {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p
             (euclidBall x0 (r0 / 2 ^ (j + 1)) : Set (Fin n → ℝ))) := by
         refine (PLaplace.half_outside hR hx0 _).trans (mul_le_mul_of_nonneg_left
           (measureReal_mono (fun y hy => ⟨?_, hy.1⟩) ?_) (by norm_num))
-        · show v y ≤ 0
+        · change v y ≤ 0
           have hyB : y ∉ (B : Set (Fin n → ℝ)) := by
             rw [hBc]
             exact hy.2

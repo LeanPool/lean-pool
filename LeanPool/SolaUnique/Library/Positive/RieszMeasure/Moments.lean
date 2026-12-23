@@ -89,7 +89,6 @@ theorem SR2_measurable_toReal {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → �
   have hmeas : Measurable fun y => (w y).toReal := hlsc.measurable.ereal_toReal
   refine hmeas.aestronglyMeasurable.congr ?_
   filter_upwards [ae_restrict_mem hS] with y hy
-  change (w y).toReal = (u y).toReal
   rw [show w y = u y from ite_eq_left (hSQ hy)]
 
 /-- The moment bound on one ball: below a real `m` on `B(x, 2r) ⊆ Q` and with essential

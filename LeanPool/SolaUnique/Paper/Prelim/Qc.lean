@@ -61,7 +61,7 @@ theorem lem_qc {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
     -- (q2) on `closure Ω`
     (∀ (Ω : Opens (Fin n → ℝ))
         (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-        (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+        (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
         (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))),
       (∀ w : SobolevSpace Ω p,
         ∃ f : (Fin n → ℝ) → ℝ, IsQuasiRepOn p Problem.neumann Ω hΩb hΩL w f ∧
@@ -83,7 +83,7 @@ theorem lem_qc {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
     -- (q3) on `closure Ω`
     (∀ (Ω : Opens (Fin n → ℝ))
         (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-        (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+        (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
         (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))),
       ∀ (w : SobolevSpace Ω p) (u : ℕ → SobolevSpace Ω p), Tendsto u atTop (𝓝 w) →
         ∃ k : ℕ → ℕ, StrictMono k ∧
@@ -114,7 +114,7 @@ theorem lem_qc {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
     -- (q4) on `closure Ω`
     (∀ (Ω : Opens (Fin n → ℝ))
         (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-        (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+        (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
         (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))),
       ∀ (w v : SobolevSpace Ω p) (fw fv : (Fin n → ℝ) → ℝ),
         IsQuasiRepOn p Problem.neumann Ω hΩb hΩL w fw →

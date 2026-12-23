@@ -339,6 +339,35 @@ theorem DF3_isQuasiContinuousOn_of_continuousOn {n : ℕ} {p : ℝ} [Fact (1 ≤
   ⟨∅, isOpen_empty, by rw [DF3_capacity_empty]; exact ENNReal.ofReal_pos.2 hε,
     by rw [Set.sdiff_empty]; exact hf⟩
 
+private theorem DF3_scaled_smooth {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {r c' C : ℝ} (hr1 : 1 ≤ r)
+    {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ ∞ φ) (hc' : |c'| ≤ 1)
+    (hbound : ∀ x, |c' * φ x| ≤ C) (hDφC : ∀ x, ‖fderiv ℝ φ x‖ ≤ C) :
+    MemSobolev Ω r hr1 (fun x => c' * φ x)
+      (fun x i => fderiv ℝ (fun x => c' * φ x) x (Pi.single i 1)) ∧
+    MemLp (fun x => c' * φ x) ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) := by
+  refine ⟨memSobolev_of_bounded_smooth hΩ hr1 (contDiff_const.mul hφ) hbound ?_, ?_⟩
+  · intro x
+    rw [fderiv_const_mul (hφ.differentiable (by simp) x) c', norm_smul, Real.norm_eq_abs]
+    calc |c'| * ‖fderiv ℝ φ x‖ ≤ 1 * C := mul_le_mul hc' (hDφC x) (norm_nonneg _) zero_le_one
+      _ = C := one_mul C
+  · exact memLp_top_of_bound ((continuous_const.mul hφ.continuous).aestronglyMeasurable) C
+      (Eventually.of_forall fun x => by
+        rw [Real.norm_eq_abs]
+        exact hbound x)
+
+private theorem DF3_integrable_summand {X : Type*} [MeasurableSpace X]
+    {μ : Measure X} {σ : ℝ} (hσσ : σ * σ = 1) {f g : X → ℝ}
+    (hf : Integrable f μ) (hfg : Integrable (fun x => f x + σ * g x) μ) :
+    Integrable g μ := by
+  have hB2 : Integrable (fun x => σ * g x) μ :=
+    (hfg.sub hf).congr (Eventually.of_forall fun x => by
+      simp only [Pi.sub_apply]
+      ring)
+  exact (hB2.const_mul σ).congr (Eventually.of_forall fun x => by
+    change σ * (σ * g x) = g x
+    rw [← mul_assoc, hσσ, one_mul])
+
 /-- The band identity at one height `t > 0`, for a smooth `φ` with bounded values and derivative:
 the tail formulation tested with `w = h_t(u) φ` (partners `φ` on the side of `σ`, `0` on the
 other) gives `∫ φ b_t = σ ∫ h_t(T_{2t} U) φ dμd - σ ∫ h_t(u) a(x,G)·Dφ + ∫ φ dm`, where `b_t` is
@@ -507,18 +536,8 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   have hr1 : (1 : ℝ) ≤ n + 1 := by
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
-  have hpart : ∀ c' : ℝ, |c'| ≤ 1 → MemSobolev Ω ((n : ℝ) + 1) hr1 (fun x => c' * φ x)
-      (fun x i => fderiv ℝ (fun x => c' * φ x) x (Pi.single i 1)) := fun c' hc' =>
-    memSobolev_of_bounded_smooth hΩ hr1 (contDiff_const.mul hφ) (hbound c' hc') (fun x => by
-      rw [fderiv_const_mul (hφ.differentiable (by simp) x) c', norm_smul, Real.norm_eq_abs]
-      calc |c'| * ‖fderiv ℝ φ x‖ ≤ 1 * C := mul_le_mul hc' (hDφC x) (norm_nonneg _) zero_le_one
-        _ = C := one_mul C)
-  have htopc : ∀ c' : ℝ, |c'| ≤ 1 →
-      MemLp (fun x => c' * φ x) ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) := fun c' hc' =>
-    memLp_top_of_bound ((continuous_const.mul hφ.continuous).aestronglyMeasurable) C
-      (Eventually.of_forall fun x => by
-        rw [Real.norm_eq_abs]
-        exact hbound c' hc' x)
+  have hpart := fun c' hc' => (DF3_scaled_smooth hΩ hr1 hφ hc' (hbound c' hc') hDφC).1
+  have htopc := fun c' hc' => (DF3_scaled_smooth hΩ hr1 hφ hc' (hbound c' hc') hDφC).2
   have hσp : |(1 + σ) / 2| ≤ 1 := by rcases hσ with rfl | rfl <;> norm_num
   have hσn : |(1 - σ) / 2| ≤ 1 := by rcases hσ with rfl | rfl <;> norm_num
   obtain ⟨hI, -, -, -, heq⟩ := htest (w : SobolevSpace Ω p) w.2 hw_top (2 * t) ((n : ℝ) + 1)
@@ -542,14 +561,7 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
         rw [Real.norm_eq_abs]
         exact DF3_abs_ramp_le σ t (u x))
   have hsum := hI.congr hdot
-  have hB2 : Integrable (fun x => σ * (φ x * B x)) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    (hsum.sub hI1).congr (Eventually.of_forall fun x => by
-      simp only [Pi.sub_apply]
-      ring)
-  have hBi : Integrable (fun x => φ x * B x) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    (hB2.const_mul σ).congr (Eventually.of_forall fun x => by
-      change σ * (σ * (φ x * B x)) = φ x * B x
-      rw [← mul_assoc, hσσ, one_mul])
+  have hBi := DF3_integrable_summand hσσ hI1 hsum
   refine ⟨hBi, ?_⟩
   have hL : (∫ x in (Ω : Set (Fin n → ℝ)),
       dot (a x (G x)) (WithLp.ofLp ((w : SobolevSpace Ω p).grad x))) =

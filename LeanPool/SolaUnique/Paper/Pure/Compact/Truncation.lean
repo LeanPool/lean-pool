@@ -327,9 +327,10 @@ private theorem truncation_prepend_zero {n : ℕ} (Ω : TopologicalSpace.Opens (
       filter_upwards [hzgrad] with x hx
       change len (B x (WithLp.ofLp ((0 : SobolevSpace Ω p).grad x))) = len (B x 0)
       rw [hx, WithLp.ofLp_zero]
-    | succ j => exact (le_iSup (fun i => eLpNorm
-        (fun x => len (B x (WithLp.ofLp ((U i).grad x)))) (ENNReal.ofReal q) μ) j).trans
-            le_sup_right
+    | succ j =>
+      exact (le_iSup (fun i => eLpNorm
+        (fun x => len (B x (WithLp.ofLp ((U i).grad x))))
+        (ENNReal.ofReal q) μ) j).trans le_sup_right
 
 private theorem truncation_remove_zero (P : Problem) (B : X → X → X)
     (U : W) (lam : SignedMeasure ↥(P.carrier Ω)) (L L₀ : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)

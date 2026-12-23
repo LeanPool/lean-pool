@@ -87,8 +87,8 @@ private theorem exists_sobolev_comp_on_finite {n : ℕ} {p : ℝ} [Fact (1 ≤ p
     (Lp.memLp v.value).of_le_mul (c := K)
       ((hF.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable v.value)).sub
         aestronglyMeasurable_const)
-      (Eventually.of_forall fun x => by simpa only [dist_eq_norm, sub_zero] using hF.dist_le_mul
-          (v.value x) 0)
+      (Eventually.of_forall fun x => by
+        simpa only [dist_eq_norm, sub_zero] using hF.dist_le_mul (v.value x) 0)
   have hLp : MemLp (F ∘ ⇑v.value) (ENNReal.ofReal p) (volume.restrict (V : Set (Fin n → ℝ))) := by
     convert hs.add (memLp_const (F 0)) using 1
     funext x
@@ -152,6 +152,94 @@ private theorem zero_on_pos_of_trunc_product_zero {a b : ℝ}
   by_contra hne
   exact (lt_min (abs_pos.mpr hne) zero_lt_one).ne' ha
 
+private theorem identities_open {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
+    letI : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩
+    ∀ (Q : Opens (Fin n → ℝ)) (w v : (Fin n → ℝ) → ℝ) (Gw Gv : (Fin n → ℝ) → (Fin n → ℝ)),
+      MemSobolevLoc Q p (le_of_lt (one_lt_two.trans hp)) w Gw →
+      MemSobolevLoc Q p (le_of_lt (one_lt_two.trans hp)) v Gv →
+      ∀ fw fv : (Fin n → ℝ) → ℝ,
+        IsQuasiContinuousOn p (Q : Set (Fin n → ℝ)) fw →
+        fw =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] w →
+        IsQuasiContinuousOn p (Q : Set (Fin n → ℝ)) fv →
+        fv =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] v →
+      (∀ fs : (Fin n → ℝ) → ℝ, IsQuasiContinuousOn p (Q : Set (Fin n → ℝ)) fs →
+        fs =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] (fun x => w x + v x) →
+        QuasiEverywhereOn p (Q : Set (Fin n → ℝ)) (fun x => fs x = fw x + fv x)) ∧
+      (∀ (K : NNReal) (F : ℝ → ℝ), LipschitzWith K F →
+        (∃ G : (Fin n → ℝ) → (Fin n → ℝ),
+          MemSobolevLoc Q p (le_of_lt (one_lt_two.trans hp)) (fun x => F (w x)) G) ∧
+        ∀ fF : (Fin n → ℝ) → ℝ, IsQuasiContinuousOn p (Q : Set (Fin n → ℝ)) fF →
+          fF =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] (fun x => F (w x)) →
+          QuasiEverywhereOn p (Q : Set (Fin n → ℝ)) (fun x => fF x = F (fw x))) ∧
+      ((∀ V : Opens (Fin n → ℝ), IsCompact (closure (V : Set (Fin n → ℝ))) →
+          closure (V : Set (Fin n → ℝ)) ⊆ Q → MemLp w ⊤ (volume.restrict (V : Set (Fin n → ℝ)))) →
+        (∀ V : Opens (Fin n → ℝ), IsCompact (closure (V : Set (Fin n → ℝ))) →
+          closure (V : Set (Fin n → ℝ)) ⊆ Q → MemLp v ⊤ (volume.restrict (V : Set (Fin n → ℝ)))) →
+        (∃ G : (Fin n → ℝ) → (Fin n → ℝ),
+          MemSobolevLoc Q p (le_of_lt (one_lt_two.trans hp)) (fun x => w x * v x) G) ∧
+        ∀ fwv : (Fin n → ℝ) → ℝ, IsQuasiContinuousOn p (Q : Set (Fin n → ℝ)) fwv →
+          fwv =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] (fun x => w x * v x) →
+          QuasiEverywhereOn p (Q : Set (Fin n → ℝ)) (fun x => fwv x = fw x * fv x)) ∧
+      (MemLp w ⊤ (volume.restrict (Q : Set (Fin n → ℝ))) →
+        QuasiEverywhereOn p (Q : Set (Fin n → ℝ))
+          (fun x => |fw x| ≤ (eLpNorm w ⊤ (volume.restrict (Q : Set (Fin n → ℝ)))).toReal)) ∧
+      ((∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), 0 < v x → w x = 0) →
+        QuasiEverywhereOn p (Q : Set (Fin n → ℝ)) (fun x => 0 < fv x → fw x = 0)) := by
+  let : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩
+  have hp' : 1 < p := one_lt_two.trans hp
+  have hA := A1.{0} (n := n) hp hpn
+  intro Q w v Gw Gv hw hv fw fv hfw hfwa hfv hfva
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro fs hfs hfsa
+    have hq := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 + x.2)
+      (continuous_fst.add continuous_snd) hfw hfv
+    apply hA.2.2.1 Q fs _ hfs hq
+    filter_upwards [hfsa, hfwa, hfva] with x hx h₁ h₂
+    rw [hx, h₁, h₂]
+  · intro K F hF
+    refine ⟨⟨_, lipschitz_comp_locJet Fact.out hw hF⟩, ?_⟩
+    intro fF hfF hfFa
+    exact hA.2.2.1 Q fF _ hfF (quasiContinuous_comp hF.continuous hfw)
+      (hfFa.trans (hfwa.fun_comp F).symm)
+  · intro bw bv
+    refine ⟨⟨_, (bounded_mul_locJet Fact.out hw hv bw bv).1⟩, ?_⟩
+    intro fz hfz hfza
+    have hq := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 * x.2)
+      (continuous_fst.mul continuous_snd) hfw hfv
+    apply hA.2.2.1 Q fz _ hfz hq
+    filter_upwards [hfza, hfwa, hfva] with x hx h₁ h₂
+    rw [hx, h₁, h₂]
+  · intro bw
+    let k := (eLpNorm w ⊤ (volume.restrict (Q : Set (Fin n → ℝ)))).toReal
+    let T (t : ℝ) := max (-k) (min t k)
+    have hT : Continuous T := continuous_const.max (continuous_id.min continuous_const)
+    have hEq : fw =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] (T ∘ fw) := by
+      filter_upwards [hfwa, ae_abs_le_essSup bw] with x hx hle
+      change fw x = max (-k) (min (fw x) k)
+      rw [hx, min_eq_left (abs_le.mp hle).2, max_eq_right (abs_le.mp hle).1]
+    have hq := hA.2.2.1 Q fw (T ∘ fw) hfw (quasiContinuous_comp hT hfw) hEq
+    exact quasiEverywhere_abs_le_of_clamp_eq ENNReal.toReal_nonneg hq
+  · intro hzero
+    let F (t : ℝ) := min |t| 1
+    let H (t : ℝ) := max (min t 1) 0
+    have hF : Continuous F := continuous_abs.min continuous_const
+    have hH : Continuous H := (continuous_id.min continuous_const).max continuous_const
+    have hq := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 * x.2)
+      (continuous_fst.mul continuous_snd) (quasiContinuous_comp hF hfw) (quasiContinuous_comp
+          hH hfv)
+    have hEq : (fun x => F (fw x) * H (fv x)) =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))]
+        (fun _ => 0) := by
+      filter_upwards [hfwa, hfva, hzero] with x h₁ h₂ hx
+      rw [h₁, h₂]
+      by_cases hxv : 0 < v x
+      · simp [F, hx hxv]
+      · have hs : min (v x) 1 ≤ 0 := (min_le_left _ _).trans (le_of_not_gt hxv)
+        simp [H, max_eq_right hs]
+    have hqe := hA.2.2.1 Q _ _ hq
+      (isQuasiContinuousOn_of_continuous hp' _ continuous_const) hEq
+    refine isPolar_mono ?_ hqe
+    exact fun x hx => ⟨hx.1, fun he => hx.2 (zero_on_pos_of_trunc_product_zero he)⟩
+
 /-- `lem:qc#identities`: clause (q4) of `lem:qc`, on `closure Ω` and on an
 open set `Q`. -/
 theorem lem_qc.identities {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
@@ -159,7 +247,7 @@ theorem lem_qc.identities {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
     -- (q4) on `closure Ω`
     (∀ (Ω : Opens (Fin n → ℝ))
         (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-        (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+        (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
         (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))),
       ∀ (w v : SobolevSpace Ω p) (fw fv : (Fin n → ℝ) → ℝ),
         IsQuasiRepOn p Problem.neumann Ω hΩb hΩL w fw →
@@ -415,57 +503,7 @@ theorem lem_qc.identities {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
           rw [hgw hx.1, hav hx.1] at hprod
           exact zero_on_pos_of_trunc_product_zero hprod hpos)⟩
       · exact Or.inl ⟨hx.1, he⟩
-  · intro Q w v Gw Gv hw hv fw fv hfw hfwa hfv hfva
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩
-    · intro fs hfs hfsa
-      have hq := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 + x.2)
-        (continuous_fst.add continuous_snd) hfw hfv
-      apply hA.2.2.1 Q fs _ hfs hq
-      filter_upwards [hfsa, hfwa, hfva] with x hx h₁ h₂
-      rw [hx, h₁, h₂]
-    · intro K F hF
-      refine ⟨⟨_, lipschitz_comp_locJet Fact.out hw hF⟩, ?_⟩
-      intro fF hfF hfFa
-      exact hA.2.2.1 Q fF _ hfF (quasiContinuous_comp hF.continuous hfw)
-        (hfFa.trans (hfwa.fun_comp F).symm)
-    · intro bw bv
-      refine ⟨⟨_, (bounded_mul_locJet Fact.out hw hv bw bv).1⟩, ?_⟩
-      intro fz hfz hfza
-      have hq := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 * x.2)
-        (continuous_fst.mul continuous_snd) hfw hfv
-      apply hA.2.2.1 Q fz _ hfz hq
-      filter_upwards [hfza, hfwa, hfva] with x hx h₁ h₂
-      rw [hx, h₁, h₂]
-    · intro bw
-      let k := (eLpNorm w ⊤ (volume.restrict (Q : Set (Fin n → ℝ)))).toReal
-      let T (t : ℝ) := max (-k) (min t k)
-      have hT : Continuous T := continuous_const.max (continuous_id.min continuous_const)
-      have hEq : fw =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] (T ∘ fw) := by
-        filter_upwards [hfwa, ae_abs_le_essSup bw] with x hx hle
-        change fw x = max (-k) (min (fw x) k)
-        rw [hx, min_eq_left (abs_le.mp hle).2, max_eq_right (abs_le.mp hle).1]
-      have hq := hA.2.2.1 Q fw (T ∘ fw) hfw (quasiContinuous_comp hT hfw) hEq
-      exact quasiEverywhere_abs_le_of_clamp_eq ENNReal.toReal_nonneg hq
-    · intro hzero
-      let F (t : ℝ) := min |t| 1
-      let H (t : ℝ) := max (min t 1) 0
-      have hF : Continuous F := continuous_abs.min continuous_const
-      have hH : Continuous H := (continuous_id.min continuous_const).max continuous_const
-      have hq := quasiContinuous_comp₂ hp' (F := fun x : ℝ × ℝ => x.1 * x.2)
-        (continuous_fst.mul continuous_snd) (quasiContinuous_comp hF hfw) (quasiContinuous_comp
-            hH hfv)
-      have hEq : (fun x => F (fw x) * H (fv x)) =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))]
-          (fun _ => 0) := by
-        filter_upwards [hfwa, hfva, hzero] with x h₁ h₂ hx
-        rw [h₁, h₂]
-        by_cases hxv : 0 < v x
-        · simp [F, hx hxv]
-        · have hs : min (v x) 1 ≤ 0 := (min_le_left _ _).trans (le_of_not_gt hxv)
-          simp [H, max_eq_right hs]
-      have hqe := hA.2.2.1 Q _ _ hq
-        (isQuasiContinuousOn_of_continuous hp' _ continuous_const) hEq
-      refine isPolar_mono ?_ hqe
-      exact fun x hx => ⟨hx.1, fun he => hx.2 (zero_on_pos_of_trunc_product_zero he)⟩
+  · exact identities_open p hp hpn
 
 end PLaplace.Paper
 

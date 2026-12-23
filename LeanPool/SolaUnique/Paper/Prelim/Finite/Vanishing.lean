@@ -120,7 +120,7 @@ theorem lem_finite.vanishing {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
     letI : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩
     ∀ (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-        (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+        (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
         (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))),
       ∀ u : (Fin n → ℝ) → ℝ, Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))) →
       (∀ (k : ℝ) (hk : 0 < k), ∃ w : SobolevSpace Ω p,

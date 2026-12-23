@@ -50,7 +50,7 @@ theorem lem_qc.borel_version {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
     letI : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩
     ∀ (P : Problem) (Ω : Opens (Fin n → ℝ))
         (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-        (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+        (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
         (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
         (w : SobolevSpace Ω p),
       MemLp w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) →

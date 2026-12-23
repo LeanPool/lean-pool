@@ -128,6 +128,30 @@ private theorem gradient_zero_on_level {n : ℕ} {B : TopologicalSpace.Opens (Fi
   filter_upwards [weakGradient_ae_eq_of_memLpLoc hv hj] with y hy hzero
   simpa [hzero] using hy
 
+private theorem cutoff_energy_bound {n : ℕ} {B S : Set (Fin n → ℝ)}
+    {p H J : ℝ} (hp : 0 < p) (hH : 0 ≤ H) (hJ : 0 ≤ J) (hS : MeasurableSet S)
+    {w : (Fin n → ℝ) → ℝ} {D : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hw : ∀ᵐ y ∂volume.restrict S, w y ≤ H)
+    (hD : ∀ y, len (D y) ≤ J) (hZero : ∀ y ∉ S, D y = 0)
+    (hB : volume B ≠ ⊤) :
+    (∫ y in B, max (w y) 0 ^ p * len (D y) ^ p) ≤ H ^ p * J ^ p * volume.real B := by
+  have : IsFiniteMeasure (volume.restrict B) := isFiniteMeasure_restrict.2 hB
+  have hb := (ae_restrict_iff' hS).1 hw
+  have hle : ∀ᵐ y ∂volume.restrict B, max (w y) 0 ^ p * len (D y) ^ p ≤ H ^ p * J ^ p := by
+    filter_upwards [ae_restrict_of_ae hb] with y hy
+    by_cases hyS : y ∈ S
+    · exact mul_le_mul (Real.rpow_le_rpow (le_max_right _ _) (max_le (hy hyS) hH) hp.le)
+        (Real.rpow_le_rpow (len_nonneg _) (hD y) hp.le)
+        (Real.rpow_nonneg (len_nonneg _) _) (Real.rpow_nonneg hH _)
+    · rw [hZero y hyS, len_zero, Real.zero_rpow hp.ne', mul_zero]
+      exact mul_nonneg (Real.rpow_nonneg hH _) (Real.rpow_nonneg hJ _)
+  have hi := integral_mono_of_nonneg
+    (ae_of_all _ fun y => mul_nonneg (Real.rpow_nonneg (le_max_right _ _) _)
+      (Real.rpow_nonneg (len_nonneg _) _))
+    (integrable_const (H ^ p * J ^ p)) hle
+  rw [integral_const, measureReal_restrict_apply_univ, smul_eq_mul, mul_comm] at hi
+  exact hi
+
 /-- `lem:local-reg#gradient-from-mean`:
 `r (⨍_{B_{r/2}} |Dh|^p)^{1/p} ≤ c ⨍_{B_r} |h - h₀|` for a weak solution `h` on `B_r ⊂ Q`. -/
 theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < n)
@@ -135,7 +159,7 @@ theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn :
     ∃ c : ℝ, 1 ≤ c ∧
       ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ)) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
         (hb : SatisfiesCenteredStructure Q p hp hpn ν Λ b),
-        ∀ (x₀ : Fin n → ℝ) (r : ℝ) (hr : 0 < r)
+        ∀ (x₀ : Fin n → ℝ) (r : ℝ) (_hr : 0 < r)
           (hBQ : (euclidBall x₀ r : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)))
           (h : (Fin n → ℝ) → ℝ) (Dh : (Fin n → ℝ) → (Fin n → ℝ)),
           MemSobolev (euclidBall x₀ r) p (by linarith) h Dh →
@@ -236,10 +260,6 @@ theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn :
         fun hmem => hy (hηS (tsupport_fderiv_subset ℝ hmem))
       funext i
       simp [Dη, image_eq_zero_of_notMem_tsupport hy']
-    have hDcont : Continuous fun y => len (Dη y) ^ p :=
-      (continuous_len.comp (continuous_pi fun i =>
-        (hη.continuous_fderiv (by simp)).clm_apply continuous_const)).rpow_const
-        fun _ => Or.inr hp0.le
     have hpenn : ENNReal.ofReal p ≠ 0 := (ENNReal.ofReal_pos.2 hp0).ne'
     have hpower {g : (Fin n → ℝ) → ℝ} (hg : MemLp g (ENNReal.ofReal p) μ)
         (hg0 : ∀ y, 0 ≤ g y) : Integrable (fun y => g y ^ p) μ := by
@@ -248,39 +268,17 @@ theorem lem_local_reg.gradient_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn :
       simpa only [Real.norm_of_nonneg (hg0 _)] using hi
     have hbound0 : 0 ≤ L * M := mul_nonneg hL hM
     let E : ℝ := (L * M) ^ p * J ^ p * volume.real (B : Set (Fin n → ℝ))
-    -- On the cutoff support each upper truncation is bounded by the same L¹ mean.
-    have rhs (w : (Fin n → ℝ) → ℝ) (hwLp : MemLp w (ENNReal.ofReal p) μ)
+    have rhs (w : (Fin n → ℝ) → ℝ)
         (hwbd : ∀ᵐ y ∂volume.restrict (S : Set (Fin n → ℝ)), w y ≤ L * M) :
         (∫ y in (B : Set (Fin n → ℝ)), max (w y - 0) 0 ^ p * len (Dη y) ^ p) ≤ E := by
-      have hpos : MemLp (fun y => max (w y) 0) (ENNReal.ofReal p) μ := by
-        refine hwLp.norm.mono'
-          ((hwLp.aestronglyMeasurable.aemeasurable.max aemeasurable_const).aestronglyMeasurable) ?_
-        exact Filter.Eventually.of_forall fun y => by
-          rw [Real.norm_of_nonneg (le_max_right _ _), Real.norm_eq_abs]
-          exact max_le (le_abs_self _) (abs_nonneg _)
-      have hi : Integrable (fun y => max (w y) 0 ^ p * len (Dη y) ^ p) μ :=
-        Integrable.mul_bdd (c := J ^ p) (hpower hpos (fun _ => le_max_right _ _))
-          hDcont.aestronglyMeasurable
-          (Filter.Eventually.of_forall fun y => by
-            rw [Real.norm_of_nonneg (Real.rpow_nonneg (len_nonneg _) _)]
-            exact Real.rpow_le_rpow (len_nonneg _) (hDle y) hp0.le)
-      have hae : ∀ᵐ y ∂μ, max (w y) 0 ^ p * len (Dη y) ^ p ≤ (L * M) ^ p * J ^ p := by
-        have hb' := (ae_restrict_iff' S.isOpen.measurableSet).1 hwbd
-        filter_upwards [ae_restrict_of_ae hb'] with y hy
-        by_cases hyS : y ∈ (S : Set (Fin n → ℝ))
-        · exact mul_le_mul (Real.rpow_le_rpow (le_max_right _ _) (max_le (hy hyS) hbound0) hp0.le)
-            (Real.rpow_le_rpow (len_nonneg _) (hDle y) hp0.le)
-            (Real.rpow_nonneg (len_nonneg _) _) (Real.rpow_nonneg hbound0 _)
-        · rw [hDzero y hyS, len_zero, Real.zero_rpow hp0.ne', mul_zero]
-          exact mul_nonneg (Real.rpow_nonneg hbound0 _) (Real.rpow_nonneg hJ _)
-      have hle := integral_mono_ae hi (integrable_const ((L * M) ^ p * J ^ p)) hae
-      rw [integral_const, measureReal_restrict_apply_univ, smul_eq_mul, mul_comm] at hle
-      simpa only [sub_zero, E] using hle
+      simpa only [sub_zero, E] using
+        cutoff_energy_bound hp0 hbound0 hJ S.isOpen.measurableSet hwbd hDle hDzero
+          (volume_euclidBall_ne_top x r)
     have hEpos := (henergy B b ν hdata.1 hS v G hsubpos 0 η hη hηc hηB hη0).trans
-      (mul_le_mul_of_nonneg_left (rhs v hv hvpos) hA.le)
+      (mul_le_mul_of_nonneg_left (rhs v hvpos) hA.le)
     have hEneg := (henergy B (conjugateField b) ν hdata.1 hSneg _ _ hsubneg 0 η hη hηc hηB
         hη0).trans
-      (mul_le_mul_of_nonneg_left (rhs _ hv.neg hvneg) hA.le)
+      (mul_le_mul_of_nonneg_left (rhs _ hvneg) hA.le)
     let Gpos : (Fin n → ℝ) → (Fin n → ℝ) := fun y => if 0 < v y then G y else 0
     let Gneg : (Fin n → ℝ) → (Fin n → ℝ) := fun y => if 0 < -v y then -G y else 0
     have iweighted (G' : (Fin n → ℝ) → (Fin n → ℝ))

@@ -230,7 +230,7 @@ private theorem realPower_energy_of_test {n : ℕ} {p κ q s ν δ : ℝ}
   rw [div_mul_eq_mul_div, le_div_iff₀ ha]
   linarith
 
-/-- Caccioppoli inequality for the powers `V^{-(p+q)}`, `1 - p < q` 
+/-- Caccioppoli inequality for the powers `V^{-(p+q)}`, `1 - p < q`
 (any test exponent `a = p - 1 + q > 0`): with `V = max v (-δ/2) + δ`,
 `∫_Q η^p |G|^p V^{-(p+q)} ≤ (2 p κ s^(1-p) / a) ∫_Q V^{-q} |∇η|^p`. -/
 theorem realPower_energy_le {n : ℕ} {p κ q s : ℝ} (hp1 : 1 < p) (hκ0 : 0 < κ) (hq : 1 - p < q)

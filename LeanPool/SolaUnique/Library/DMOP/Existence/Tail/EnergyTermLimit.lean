@@ -270,7 +270,7 @@ theorem DE1_energy_of_strong {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
       _ = ε := by rw [← ENNReal.rpow_mul, inv_mul_cancel₀ hp0.ne', ENNReal.rpow_one]
   have hUI : UnifIntegrable (fun j x => Λ * |k₀ x| ^ (p / (p - 1)) +
       ‖(c • (v j).grad) x‖ ^ p) 1 (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    (unifIntegrable_const le_rfl ENNReal.one_ne_top hK).add hUI1 le_rfl
+    (unifIntegrable_const le_rfl ENNReal.one_ne_top hK).add hUI1
   -- domination of the energy densities
   have hdom : ∀ j, ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
       ‖dot (a x (WithLp.ofLp ((v j).grad x))) (WithLp.ofLp ((v j).grad x))‖ ≤

@@ -250,6 +250,87 @@ private theorem sourceSmoothBound {n : ℕ} (P : Problem)
   · exact subset_closure x.2
   · exact x.2
 
+private theorem positive_source_level_support {n : ℕ} (P : Problem)
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (m : SignedMeasure ↥(P.carrier Ω)) {ut : (Fin n → ℝ) → ℝ} (hut : Measurable ut) (k : ℝ) :
+    let X := ↥(P.carrier Ω)
+    let B := {x : X | k ≤ ut (x : Fin n → ℝ)}
+    let β : SignedMeasure X := m.restrict B
+    (∀ E : Set X, MeasurableSet E → 0 ≤ β E) →
+    (∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →
+      ∫ᵛ x : X, φ x * ramp k 1 zero_lt_one (ut x) ∂<•β = 0) →
+    β.totalVariation {x | ut (x : Fin n → ℝ) ≠ k} = 0 := by
+  intro X B β hPos hzero
+  have := locallyCompactSpace_problemCarrier P Ω
+  have hBm : MeasurableSet B := (hut.comp measurable_subtype_coe) measurableSet_Ici
+  let J := fun t => ramp k 1 zero_lt_one t
+  have hJpos (t : ℝ) (ht : k < t) : 0 < J t := by
+    unfold J ramp
+    exact lt_min zero_lt_one (div_pos ((sub_pos.2 ht).trans_le (le_max_left _ _)) zero_lt_one)
+  have hJnon (t : ℝ) : 0 ≤ J t := (positiveRamp_bound k 1 zero_lt_one t).1
+  have hJb (t : ℝ) : |J t| ≤ 1 := by
+    rw [abs_of_nonneg (hJnon t)]
+    exact (positiveRamp_bound k 1 zero_lt_one t).2
+  have hβ := positiveRestrictTotalVariation β hPos
+  have hcap (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ) (hφpos : ∀ x : X, 0 ≤ φ x) :
+      ∀ᵐ x : X ∂β.totalVariation, φ x * J (ut x) = 0 := by
+    obtain ⟨hc, C, hC'⟩ := sourceSmoothBound P Ω hΩb hφ
+    have hI : Integrable (fun x : X => φ x * J (ut x)) β.totalVariation := by
+      obtain ⟨_, hJL⟩ : ∃ K : NNReal, LipschitzWith K J := positiveRamp_lip k 1 zero_lt_one
+      refine Integrable.of_bound ((hc.measurable.comp measurable_subtype_coe).mul
+        (hJL.continuous.measurable.comp (hut.comp measurable_subtype_coe))).aestronglyMeasurable C
+        (Eventually.of_forall fun x => ?_)
+      rw [norm_mul, Real.norm_eq_abs (J (ut x))]
+      exact (mul_le_of_le_one_right (norm_nonneg _) (hJb _)).trans (hC' x)
+    refine (integral_eq_zero_iff_of_nonneg (fun x => mul_nonneg (hφpos x) (hJnon _)) hI).1 ?_
+    have h := hzero φ hφ
+    rwa [← hβ, VectorMeasure.integral_toSignedMeasure] at h
+  let E := {x : X | k < ut (x : Fin n → ℝ)}
+  have hE : β.totalVariation E = 0 := by
+    let K := CompactExhaustion.choice X
+    have hK (j : ℕ) : β.totalVariation (E ∩ K j) = 0 := by
+      have ht (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ)
+          (hφpos : ∀ x : X, 0 ≤ φ x) (hφone : ∀ x ∈ K j, φ (x : Fin n → ℝ) = 1) :
+          β.totalVariation (E ∩ K j) = 0 := by
+        apply measure_mono_null _ (ae_iff.1 (hcap φ hφ hφpos))
+        rintro x ⟨hx, hxK⟩
+        change φ x * J (ut x) ≠ 0
+        rw [hφone x hxK, one_mul]
+        exact (hJpos _ hx).ne'
+      cases P with
+      | dirichlet =>
+        let C := (Subtype.val : X → (Fin n → ℝ)) '' K j
+        obtain ⟨φ, hφ, hφc, hφs, hφb, U, _, hCU, _, hφ1⟩ :=
+          exists_smooth_cutoff_eq_one Ω.isOpen ((K.isCompact j).image continuous_subtype_val)
+            (show C ⊆ (Ω : Set (Fin n → ℝ)) from by rintro x ⟨y, _, rfl⟩; exact y.2)
+        exact ht φ ⟨hφ, hφc, hφs⟩ (fun x => (hφb x).1)
+          (fun x hx => hφ1 _ (hCU ⟨x, hx, rfl⟩))
+      | neumann =>
+        exact ht (fun _ => 1)
+          (show ContDiff ℝ ∞ (fun _ : Fin n → ℝ => (1 : ℝ)) from contDiff_const)
+          (fun _ => zero_le_one) (fun _ _ => rfl)
+    rw [show E = ⋃ j, E ∩ K j from by rw [← Set.inter_iUnion, K.iUnion_eq, Set.inter_univ]]
+    exact measure_iUnion_null hK
+  rw [show β.totalVariation {x | ut (x : Fin n → ℝ) ≠ k} =
+      m.totalVariation ({x | ut (x : Fin n → ℝ) ≠ k} ∩ B) from by
+    rw [show β = m.restrict B from rfl, SignedMeasure.totalVariation_eq_variation,
+      VectorMeasure.variation_restrict hBm, Measure.restrict_apply, ←
+          SignedMeasure.totalVariation_eq_variation]
+    exact ((hut.comp measurable_subtype_coe) (measurableSet_singleton k)).compl]
+  have hBE : {x : X | ut (x : Fin n → ℝ) ≠ k} ∩ B = E := by
+    ext x
+    change (ut (x : Fin n → ℝ) ≠ k ∧ k ≤ ut (x : Fin n → ℝ)) ↔ k < ut (x : Fin n → ℝ)
+    exact ⟨fun ⟨hne, hle⟩ => lt_of_le_of_ne hle hne.symm, fun h => ⟨h.ne', h.le⟩⟩
+  rw [hBE]
+  have hEm : MeasurableSet E := (hut.comp measurable_subtype_coe) measurableSet_Ioi
+  have hEB : E ⊆ B := by
+    intro x hx
+    exact (show k < ut (x : Fin n → ℝ) from hx).le
+  rwa [show β = m.restrict B from rfl, SignedMeasure.totalVariation_eq_variation,
+    VectorMeasure.variation_restrict hBm, Measure.restrict_apply hEm,
+    Set.inter_eq_left.2 hEB, ← SignedMeasure.totalVariation_eq_variation] at hE
+
+
 private theorem positiveSource {n : ℕ} (P : Problem)
  (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -441,9 +522,6 @@ private theorem positiveSource {n : ℕ} (P : Problem)
   refine ⟨hPos, ?_⟩
   let J := fun t => ramp k 1 zero_lt_one t
   have hJ0 (t : ℝ) (ht : t ≤ k) : J t = 0 := (ramp_spec k 1 zero_lt_one).1 t ht
-  have hJpos (t : ℝ) (ht : k < t) : 0 < J t := by
-    unfold J ramp
-    exact lt_min zero_lt_one (div_pos ((sub_pos.2 ht).trans_le (le_max_left _ _)) zero_lt_one)
   have hJnon (t : ℝ) : 0 ≤ J t := (positiveRamp_bound k 1 zero_lt_one t).1
   have hJb (t : ℝ) : |J t| ≤ 1 := by
     rw [abs_of_nonneg (hJnon t)]
@@ -481,64 +559,7 @@ private theorem positiveSource {n : ℕ} (P : Problem)
       simp only [hz', dot, Pi.zero_apply, mul_zero, Finset.sum_const_zero]
     · change dot (A x) _ = 0
       simp only [ha (le_of_not_gt h), dot, Pi.zero_apply, zero_mul, Finset.sum_const_zero]
-  have hβ := positiveRestrictTotalVariation β hPos
-  have hcap (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ) (hφpos : ∀ x : X, 0 ≤ φ x) :
-      ∀ᵐ x : X ∂β.totalVariation, φ x * J (ut x) = 0 := by
-    obtain ⟨hc, C, hC'⟩ := sourceSmoothBound P Ω hΩb hφ
-    have hI : Integrable (fun x : X => φ x * J (ut x)) β.totalVariation := by
-      obtain ⟨_, hJL⟩ : ∃ K : NNReal, LipschitzWith K J := positiveRamp_lip k 1 zero_lt_one
-      refine Integrable.of_bound ((hc.measurable.comp measurable_subtype_coe).mul
-        (hJL.continuous.measurable.comp (hut.comp measurable_subtype_coe))).aestronglyMeasurable C
-        (Eventually.of_forall fun x => ?_)
-      rw [norm_mul, Real.norm_eq_abs (J (ut x))]
-      exact (mul_le_of_le_one_right (norm_nonneg _) (hJb _)).trans (hC' x)
-    refine (integral_eq_zero_iff_of_nonneg (fun x => mul_nonneg (hφpos x) (hJnon _)) hI).1 ?_
-    have h := hzero φ hφ
-    rwa [← hβ, VectorMeasure.integral_toSignedMeasure] at h
-  let E := {x : X | k < ut (x : Fin n → ℝ)}
-  have hE : β.totalVariation E = 0 := by
-    let K := CompactExhaustion.choice X
-    have hK (j : ℕ) : β.totalVariation (E ∩ K j) = 0 := by
-      have ht (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ)
-          (hφpos : ∀ x : X, 0 ≤ φ x) (hφone : ∀ x ∈ K j, φ (x : Fin n → ℝ) = 1) :
-          β.totalVariation (E ∩ K j) = 0 := by
-        apply measure_mono_null _ (ae_iff.1 (hcap φ hφ hφpos))
-        rintro x ⟨hx, hxK⟩
-        change φ x * J (ut x) ≠ 0
-        rw [hφone x hxK, one_mul]
-        exact (hJpos _ hx).ne'
-      cases P with
-      | dirichlet =>
-        let C := (Subtype.val : X → (Fin n → ℝ)) '' K j
-        obtain ⟨φ, hφ, hφc, hφs, hφb, U, _, hCU, _, hφ1⟩ :=
-          exists_smooth_cutoff_eq_one Ω.isOpen ((K.isCompact j).image continuous_subtype_val)
-            (show C ⊆ (Ω : Set (Fin n → ℝ)) from by rintro x ⟨y, _, rfl⟩; exact y.2)
-        exact ht φ ⟨hφ, hφc, hφs⟩ (fun x => (hφb x).1)
-          (fun x hx => hφ1 _ (hCU ⟨x, hx, rfl⟩))
-      | neumann =>
-        exact ht (fun _ => 1)
-          (show ContDiff ℝ ∞ (fun _ : Fin n → ℝ => (1 : ℝ)) from contDiff_const)
-          (fun _ => zero_le_one) (fun _ _ => rfl)
-    rw [show E = ⋃ j, E ∩ K j from by rw [← Set.inter_iUnion, K.iUnion_eq, Set.inter_univ]]
-    exact measure_iUnion_null hK
-  rw [show β.totalVariation {x | ut (x : Fin n → ℝ) ≠ k} =
-      (m k).totalVariation ({x | ut (x : Fin n → ℝ) ≠ k} ∩ B) from by
-    rw [show β = (m k).restrict B from rfl, SignedMeasure.totalVariation_eq_variation,
-      VectorMeasure.variation_restrict hBm, Measure.restrict_apply, ←
-          SignedMeasure.totalVariation_eq_variation]
-    exact ((hut.comp measurable_subtype_coe) (measurableSet_singleton k)).compl]
-  have hBE : {x : X | ut (x : Fin n → ℝ) ≠ k} ∩ B = E := by
-    ext x
-    change (ut (x : Fin n → ℝ) ≠ k ∧ k ≤ ut (x : Fin n → ℝ)) ↔ k < ut (x : Fin n → ℝ)
-    exact ⟨fun ⟨hne, hle⟩ => lt_of_le_of_ne hle hne.symm, fun h => ⟨h.ne', h.le⟩⟩
-  rw [hBE]
-  have hEm : MeasurableSet E := (hut.comp measurable_subtype_coe) measurableSet_Ioi
-  have hEB : E ⊆ B := by
-    intro x hx
-    exact (show k < ut (x : Fin n → ℝ) from hx).le
-  rwa [show β = (m k).restrict B from rfl, SignedMeasure.totalVariation_eq_variation,
-    VectorMeasure.variation_restrict hBm, Measure.restrict_apply hEm,
-    Set.inter_eq_left.2 hEB, ← SignedMeasure.totalVariation_eq_variation] at hE
+  exact positive_source_level_support P Ω hΩb (m k) hut k hPos hzero
 
 /-- `lem:trunc#source-support`: positivity, diffuseness, exact-level support, and both
 decompositions. -/

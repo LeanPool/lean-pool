@@ -142,7 +142,7 @@ Wolff estimate holds with `C = 2^{(n-p)/(p-1)} C₁`: sum the dyadic shells `r =
 telescope, and bound the essential infima by `u(x)` (the essential lower envelope theorem). -/
 theorem WI2_exists_wolff_le_of_annular {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
     (ν Λ : ℝ) (hν : 0 < ν)
-    (hann :∃ C₁ : ℝ, 1 ≤ C₁ ∧ ∀ (U : TopologicalSpace.Opens (Fin n → ℝ))
+    (hann : ∃ C₁ : ℝ, 1 ≤ C₁ ∧ ∀ (U : TopologicalSpace.Opens (Fin n → ℝ))
       (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)), Positive.StructureOn U p ν Λ b →
       (∀ᵐ x ∂(volume.restrict (U : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
         0 < dot (b x ξ - b x η) (ξ - η)) →

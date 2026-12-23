@@ -55,7 +55,6 @@ private theorem map_carrier_volume {n : ℕ} (P : Problem) (Ω : TopologicalSpac
         rw [compl_compl]
         exact frontier_null Ω hΩb hΩL)
     filter_upwards [hz] with x hx
-    apply propext
     rw [mem_compl_iff, frontier, Ω.isOpen.interior_eq] at hx
     exact ⟨fun h => not_not.mp fun h' => hx ⟨h, h'⟩, fun h => subset_closure h⟩
 
@@ -141,8 +140,8 @@ private theorem domination_of_single {t a w r : ℝ} (h : t = 1 ∨ t = -1)
   rcases h with rfl | rfl
   · simp only [one_mul, max_eq_left hnn, max_eq_right (neg_nonpos.mpr hnn)] at hrr ⊢
     exact ⟨⟨hnn, hrr⟩, le_rfl, le_max_right _ _⟩
-  · simp only [neg_mul, one_mul, neg_neg, max_eq_right (neg_nonpos.mpr hnn), max_eq_left hnn] at
-      hrr ⊢
+  · simp only [neg_mul, one_mul, neg_neg, max_eq_right (neg_nonpos.mpr hnn),
+      max_eq_left hnn] at hrr ⊢
     exact ⟨⟨le_rfl, le_max_right _ _⟩, hnn, hrr⟩
 
 private theorem loss_eq {a b : ℝ} (hp : max b 0 ≤ max a 0)
@@ -163,6 +162,30 @@ private theorem loss_eq {a b : ℝ} (hp : max b 0 ≤ max a 0)
     ring
 
 open Classical in
+private theorem domination_of_disjoint_sum (f : ℝ) (r w : Fin 4 → ℝ)
+    (hw : ∀ i, w i ∈ Icc (0 : ℝ) 1)
+    (hpos : ∀ i, 0 ≤ r i ∧ r i ≤ max (separationSign i * f) 0)
+    (hdisj : ∀ i k, i ≠ k → r i ≠ 0 → r k ≠ 0 → False) :
+    (0 ≤ max (∑ i, separationSign i * (w i * r i)) 0 ∧
+      max (∑ i, separationSign i * (w i * r i)) 0 ≤ max f 0) ∧
+    (0 ≤ max (-(∑ i, separationSign i * (w i * r i))) 0 ∧
+      max (-(∑ i, separationSign i * (w i * r i))) 0 ≤ max (-f) 0) := by
+  classical
+  by_cases hx : ∃ i, r i ≠ 0
+  · obtain ⟨i, hi⟩ := hx
+    have heq : (∑ k, separationSign k * (w k * r k)) = separationSign i * (w i * r i) := by
+      rw [Finset.sum_eq_single i]
+      · intro k _ hki
+        have hz : r k = 0 := by
+          by_contra hn
+          exact hdisj k i hki hn hi
+        rw [hz, mul_zero, mul_zero]
+      · simp
+    rw [heq]
+    exact domination_of_single (sign_cases i) (hw i) (hpos i).1 (hpos i).2
+  · have hz : ∀ i, r i = 0 := fun i => not_not.mp (not_exists.mp hx i)
+    simp [hz]
+
 /-- `lem:separation#step3`: cut off the four Jordan densities on a common
 diagonal and combine them with the indicated factors. The retained approximation is defined at
 every original index, including the finite prefix. -/
@@ -356,22 +379,9 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   have hdom (j : ℕ) (x : Fin n → ℝ) :
       (0 ≤ max (fHat j x) 0 ∧ max (fHat j x) 0 ≤ max (f j x) 0) ∧
       (0 ≤ max (-fHat j x) 0 ∧ max (-fHat j x) 0 ≤ max (-f j x) 0) := by
-    by_cases hx : ∃ i, r j i x ≠ 0
-    · obtain ⟨i, hi⟩ := hx
-      have heq : fHat j x = separationSign i * (w j i * r j i x) := by
-        rw [hsum j, show g j x = ∑ k, separationSign k * (w j k * r j k x) from rfl,
-          Finset.sum_eq_single i]
-        · intro k _ hki
-          have hz : r j k x = 0 := by
-            by_contra hn
-            exact disjoint_left.mp (hdisj j hki) hn hi
-          rw [hz, mul_zero, mul_zero]
-        · simp
-      rw [heq]
-      exact domination_of_single (sign_cases i) (hw j i) (hpos j i x).1 (hpos j i x).2
-    · rw [hzero_all j x fun i => not_not.mp (not_exists.mp hx i)]
-      exact ⟨⟨le_max_right _ _, by simp⟩,
-        le_max_right _ _, by simp⟩
+    rw [hsum j]
+    exact domination_of_disjoint_sum (f j x) (fun i => r j i x) (w j) (hw j)
+      (fun i => hpos j i x) (fun i k hik hi hk => disjoint_left.mp (hdisj j hik) hi hk)
   have hHatLp (j : ℕ) : MemLp (fHat j) ⊤ μΩ := by
     rw [hsum j]
     exact memLp_finsetSum _ (fun i _ => ((hrBound j i).const_mul _).const_mul _)

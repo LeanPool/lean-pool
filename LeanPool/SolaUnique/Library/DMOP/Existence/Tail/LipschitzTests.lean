@@ -143,6 +143,106 @@ theorem DE1_mul_mem_zero_of_const {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
   rw [comp_trunc_eq_of_constOutside hM hkM hkm, hk0]
   ring
 
+private theorem DE1_shifted_lipschitz_approximation {h : ℝ → ℝ} {L : NNReal}
+    (hL : LipschitzWith L h) {M : ℝ} (hM : 0 < M)
+    (hhM : ∀ t, M ≤ t → h t = h M) (hhm : ∀ t, t ≤ -M → h t = h (-M)) :
+    ∃ k : ℕ → ℝ → ℝ,
+      (∀ m, LipschitzWith L (k m)) ∧
+      (∀ m, k m 0 = h 0) ∧
+      (∀ m, Continuous (deriv (k m))) ∧
+      (∀ m t, M + 1 ≤ t → k m t = k m (M + 1)) ∧
+      (∀ m t, t ≤ -(M + 1) → k m t = k m (-(M + 1))) ∧
+      (∀ t, Tendsto (fun m => k m t) atTop (𝓝 (h t))) ∧
+      (∀ m t, |k m t| ≤ (|h 0| + L * M) + 2 * L) ∧
+      (∀ m t, |deriv (k m) t| ≤ L) ∧
+      (∀ m t, M + 1 ≤ |t| → deriv (k m) t = 0) ∧
+      (∀ t, DifferentiableAt ℝ h t →
+        Tendsto (fun m => deriv (k m) t) atTop (𝓝 (deriv h t))) := by
+  have hCh := abs_le_of_lipschitz_constOutside hL hM hhM hhm
+  have hεpos : ∀ m : ℕ, (0 : ℝ) < 1 / ((m : ℝ) + 2) := fun m => by positivity
+  have hε1 : ∀ m : ℕ, 1 / ((m : ℝ) + 2) ≤ 1 := fun m => by
+    rw [div_le_one (by positivity)]
+    have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    linarith
+  choose hq hqL hqc hqd hqcont hqtop hqbot using fun m : ℕ =>
+    DE1_diffQuot hL hhM hhm (hεpos m) (hε1 m)
+  obtain ⟨k, hkd⟩ : ∃ k : ℕ → ℝ → ℝ, k = fun m t => hq m t - hq m 0 + h 0 := ⟨_, rfl⟩
+  have hkL : ∀ m, LipschitzWith L (k m) := fun m => LipschitzWith.of_dist_le_mul fun s t => by
+    rw [hkd]
+    simp only
+    rw [dist_add_right, dist_sub_right]
+    exact (hqL m).dist_le_mul s t
+  have hkderiv : ∀ m t, deriv (k m) t = (h (t + 1 / ((m : ℝ) + 2)) - h t) / (1 / ((m : ℝ) + 2)) :=
+    fun m t => by
+      rw [hkd]
+      simp only
+      rw [deriv_add_const, deriv_sub_const, hqd m t]
+  have hkcont : ∀ m, Continuous (deriv (k m)) := fun m => by
+    rw [show deriv (k m) = deriv (hq m) from funext fun t => by rw [hkderiv, hqd]]
+    exact hqcont m
+  have hktop : ∀ m t, M + 1 ≤ t → k m t = k m (M + 1) := fun m t ht => by
+    rw [hkd]
+    simp only
+    rw [hqtop m t (by linarith), hqtop m (M + 1) (by linarith)]
+  have hkbot : ∀ m t, t ≤ -(M + 1) → k m t = k m (-(M + 1)) := fun m t ht => by
+    rw [hkd]
+    simp only
+    rw [hqbot m t ht, hqbot m (-(M + 1)) le_rfl]
+  have hkclose : ∀ m t, |k m t - h t| ≤ 2 * L * (1 / ((m : ℝ) + 2)) := fun m t => by
+    rw [hkd]
+    simp only
+    have h1 := hqc m t
+    have h2 := hqc m 0
+    rw [show hq m t - hq m 0 + h 0 - h t = (hq m t - h t) - (hq m 0 - h 0) by ring]
+    refine (abs_sub _ _).trans ?_
+    linarith
+  have hεlim : Tendsto (fun m : ℕ => 2 * (L : ℝ) * (1 / ((m : ℝ) + 2))) atTop (𝓝 0) := by
+    have : Tendsto (fun m : ℕ => 1 / ((m : ℝ) + 2)) atTop (𝓝 0) :=
+      tendsto_one_div_add_atTop_nhds_zero_nat.comp (tendsto_add_atTop_nat 1) |>.congr
+        fun m => by simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one]; ring_nf
+    simpa using this.const_mul (2 * (L : ℝ))
+  have hkpt : ∀ t, Tendsto (fun m => k m t) atTop (𝓝 (h t)) := fun t => by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    exact squeeze_zero (fun m => norm_nonneg _) (fun m => by
+      rw [Real.norm_eq_abs]
+      exact hkclose m t) hεlim
+  have hkb : ∀ m t, |k m t| ≤ (|h 0| + L * M) + 2 * L := fun m t => by
+    have h1 := hkclose m t
+    have h2 := hCh t
+    have h3 : 2 * (L : ℝ) * (1 / ((m : ℝ) + 2)) ≤ 2 * L :=
+      mul_le_of_le_one_right (by positivity) (hε1 m)
+    have h4 := abs_sub_abs_le_abs_sub (k m t) (h t)
+    linarith
+  -- the derivatives: bounded, zero off `(-(M+1), M+1)`, convergent where `h` is differentiable
+  have hkdb : ∀ m t, |deriv (k m) t| ≤ L := fun m t => by
+    rw [← Real.norm_eq_abs]
+    exact norm_deriv_le_of_lipschitz (hkL m)
+  have hkd0 : ∀ m t, M + 1 ≤ |t| → deriv (k m) t = 0 := fun m t ht => by
+    rw [hkderiv]
+    have hε := hεpos m
+    have hε' := hε1 m
+    rcases le_abs'.1 ht with ht' | ht'
+    · rw [hhm t (by linarith), hhm _ (by linarith), sub_self, zero_div]
+    · rw [hhM t (by linarith), hhM _ (by linarith), sub_self, zero_div]
+  have hkdlim : ∀ t, DifferentiableAt ℝ h t →
+      Tendsto (fun m => deriv (k m) t) atTop (𝓝 (deriv h t)) := fun t hdt => by
+    have hs := hasDerivAt_iff_tendsto_slope.1 hdt.hasDerivAt
+    have hεlim' : Tendsto (fun m : ℕ => 1 / ((m : ℝ) + 2)) atTop (𝓝 0) := by
+      have := hεlim.const_mul (1 / (2 * (L : ℝ) + 1))
+      have hc : ∀ m : ℕ, 1 / ((m : ℝ) + 2) ≤ 1 / ((m : ℝ) + 1) := fun m =>
+        one_div_le_one_div_of_le (by positivity) (by linarith)
+      exact squeeze_zero (fun m => (hεpos m).le) hc
+        (tendsto_one_div_add_atTop_nhds_zero_nat)
+    have ht : Tendsto (fun m : ℕ => t + 1 / ((m : ℝ) + 2)) atTop (𝓝[≠] t) := by
+      refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun m => ?_⟩
+      · simpa using (tendsto_const_nhds (x := t)).add hεlim'
+      · simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+        linarith [hεpos m]
+    refine (hs.comp ht).congr fun m => ?_
+    rw [Function.comp_apply, slope_def_field, hkderiv, add_sub_cancel_left]
+  have hk0 : ∀ m, k m 0 = h 0 := fun m => by rw [hkd]; simp
+  exact ⟨k, hkL, hk0, hkcont, hktop, hkbot, hkpt, hkb, hkdb, hkd0, hkdlim⟩
+
 /-- From `h` with continuous derivative to Lipschitz `h`: if the product identity of the limit
 holds for every Lipschitz `k` with continuous `k'` (hypothesis `HS`), it holds for every Lipschitz
 `h` constant off `[-M, M]` with `h(u) φ ∈ W^{1,p}_0(Ω)`. Apply `HS` to the shifted difference
@@ -230,93 +330,14 @@ theorem DE1_product_of_smooth {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Op
   -- `T_{M+1} u`
   obtain ⟨V', hV'0, hV'v, hV'g⟩ := hTk (M + 1) hM1
   -- the shifted difference quotients `k_m`
-  have hεpos : ∀ m : ℕ, (0 : ℝ) < 1 / ((m : ℝ) + 2) := fun m => by positivity
-  have hε1 : ∀ m : ℕ, 1 / ((m : ℝ) + 2) ≤ 1 := fun m => by
-    rw [div_le_one (by positivity)]
-    have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
-    linarith
-  choose hq hqL hqc hqd hqcont hqtop hqbot using fun m : ℕ =>
-    DE1_diffQuot hL hhM hhm (hεpos m) (hε1 m)
-  obtain ⟨k, hkd⟩ : ∃ k : ℕ → ℝ → ℝ, k = fun m t => hq m t - hq m 0 + h 0 := ⟨_, rfl⟩
-  have hkL : ∀ m, LipschitzWith L (k m) := fun m => LipschitzWith.of_dist_le_mul fun s t => by
-    rw [hkd]
-    simp only
-    rw [dist_add_right, dist_sub_right]
-    exact (hqL m).dist_le_mul s t
-  have hkderiv : ∀ m t, deriv (k m) t = (h (t + 1 / ((m : ℝ) + 2)) - h t) / (1 / ((m : ℝ) + 2)) :=
-    fun m t => by
-      rw [hkd]
-      simp only
-      rw [deriv_add_const, deriv_sub_const, hqd m t]
-  have hkcont : ∀ m, Continuous (deriv (k m)) := fun m => by
-    rw [show deriv (k m) = deriv (hq m) from funext fun t => by rw [hkderiv, hqd]]
-    exact hqcont m
-  have hktop : ∀ m t, M + 1 ≤ t → k m t = k m (M + 1) := fun m t ht => by
-    rw [hkd]
-    simp only
-    rw [hqtop m t (by linarith), hqtop m (M + 1) (by linarith)]
-  have hkbot : ∀ m t, t ≤ -(M + 1) → k m t = k m (-(M + 1)) := fun m t ht => by
-    rw [hkd]
-    simp only
-    rw [hqbot m t ht, hqbot m (-(M + 1)) le_rfl]
+  obtain ⟨k, hkL, hk0, hkcont, hktop, hkbot, hkpt, hkb, hkdb, hkd0, hkdlim⟩ :=
+    DE1_shifted_lipschitz_approximation hL hM hhM hhm
   have hkz : ∀ m, ∃ z ∈ zeroTraceSubspace Ω p,
       z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => k m (u x) * φ x) := fun m =>
     DE1_mul_mem_zero_of_const hΩ hp hφ hφb hc0 hM1 V' hV'0 hV'v (hkL m)
-      (by rw [hkd]; simp) (hktop m) (hkbot m)
+      (hk0 m) (hktop m) (hkbot m)
   have hid := fun m => HS (k m) L (M + 1) hM1 (hkL m) (hkcont m) (hktop m) (hkbot m) (hkz m)
   -- uniform convergence `k_m → h`
-  have hkclose : ∀ m t, |k m t - h t| ≤ 2 * L * (1 / ((m : ℝ) + 2)) := fun m t => by
-    rw [hkd]
-    simp only
-    have h1 := hqc m t
-    have h2 := hqc m 0
-    rw [show hq m t - hq m 0 + h 0 - h t = (hq m t - h t) - (hq m 0 - h 0) by ring]
-    refine (abs_sub _ _).trans ?_
-    linarith
-  have hεlim : Tendsto (fun m : ℕ => 2 * (L : ℝ) * (1 / ((m : ℝ) + 2))) atTop (𝓝 0) := by
-    have : Tendsto (fun m : ℕ => 1 / ((m : ℝ) + 2)) atTop (𝓝 0) :=
-      tendsto_one_div_add_atTop_nhds_zero_nat.comp (tendsto_add_atTop_nat 1) |>.congr
-        fun m => by simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one]; ring_nf
-    simpa using this.const_mul (2 * (L : ℝ))
-  have hkpt : ∀ t, Tendsto (fun m => k m t) atTop (𝓝 (h t)) := fun t => by
-    rw [tendsto_iff_norm_sub_tendsto_zero]
-    exact squeeze_zero (fun m => norm_nonneg _) (fun m => by
-      rw [Real.norm_eq_abs]
-      exact hkclose m t) hεlim
-  have hkb : ∀ m t, |k m t| ≤ (|h 0| + L * M) + 2 * L := fun m t => by
-    have h1 := hkclose m t
-    have h2 := hCh t
-    have h3 : 2 * (L : ℝ) * (1 / ((m : ℝ) + 2)) ≤ 2 * L :=
-      mul_le_of_le_one_right (by positivity) (hε1 m)
-    have h4 := abs_sub_abs_le_abs_sub (k m t) (h t)
-    linarith
-  -- the derivatives: bounded, zero off `(-(M+1), M+1)`, convergent where `h` is differentiable
-  have hkdb : ∀ m t, |deriv (k m) t| ≤ L := fun m t => by
-    rw [← Real.norm_eq_abs]
-    exact norm_deriv_le_of_lipschitz (hkL m)
-  have hkd0 : ∀ m t, M + 1 ≤ |t| → deriv (k m) t = 0 := fun m t ht => by
-    rw [hkderiv]
-    have hε := hεpos m
-    have hε' := hε1 m
-    rcases le_abs'.1 ht with ht' | ht'
-    · rw [hhm t (by linarith), hhm _ (by linarith), sub_self, zero_div]
-    · rw [hhM t (by linarith), hhM _ (by linarith), sub_self, zero_div]
-  have hkdlim : ∀ t, DifferentiableAt ℝ h t →
-      Tendsto (fun m => deriv (k m) t) atTop (𝓝 (deriv h t)) := fun t hdt => by
-    have hs := hasDerivAt_iff_tendsto_slope.1 hdt.hasDerivAt
-    have hεlim' : Tendsto (fun m : ℕ => 1 / ((m : ℝ) + 2)) atTop (𝓝 0) := by
-      have := hεlim.const_mul (1 / (2 * (L : ℝ) + 1))
-      have hc : ∀ m : ℕ, 1 / ((m : ℝ) + 2) ≤ 1 / ((m : ℝ) + 1) := fun m =>
-        one_div_le_one_div_of_le (by positivity) (by linarith)
-      exact squeeze_zero (fun m => (hεpos m).le) hc
-        (tendsto_one_div_add_atTop_nhds_zero_nat)
-    have ht : Tendsto (fun m : ℕ => t + 1 / ((m : ℝ) + 2)) atTop (𝓝[≠] t) := by
-      refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun m => ?_⟩
-      · simpa using (tendsto_const_nhds (x := t)).add hεlim'
-      · simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-        linarith [hεpos m]
-    refine (hs.comp ht).congr fun m => ?_
-    rw [Function.comp_apply, slope_def_field, hkderiv, add_sub_cancel_left]
   -- the weak gradient vanishes a.e. on the preimage of the null exceptional set of `h`
   have hN : volume {t : ℝ | ¬ DifferentiableAt ℝ h t} = 0 := ae_iff.1 hL.ae_differentiableAt
   have hst := grad_zero_on_null_preimage hp1 (DE1_memSobolevLoc hp1 V') hN

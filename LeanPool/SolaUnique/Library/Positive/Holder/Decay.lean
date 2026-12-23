@@ -185,7 +185,6 @@ theorem HD1_structureOn_neg {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ
     obtain ⟨h1, h2⟩ := hy (-ξ)
     rw [PLaplace.len_neg] at h1 h2
     rw [HD1_dot_neg_right] at h1
-    change ν * len ξ ^ p ≤ dot (-b y (-ξ)) ξ ∧ len (-b y (-ξ)) ≤ Λ * len ξ ^ (p - 1)
     rw [PLaplace.dot_neg_left, PLaplace.len_neg]
     exact ⟨by linarith, h2⟩
 

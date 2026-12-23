@@ -56,6 +56,13 @@ theorem DE1_single_dot {n : ℕ} (i : Fin n) (t : ℝ) (v : Fin n → ℝ) :
     unfold dot
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _, dot_single_right, mul_comm]
 
+private theorem DE1_integral_indicator_test {X : Type*} [MeasurableSpace X]
+    {μ : Measure X} {s : Set X} (hs : MeasurableSet s) (f : X → ℝ) :
+    ∫ x, s.indicator (fun _ => (1 : ℝ)) x * f x ∂μ = ∫ x in s, f x ∂μ := by
+  rw [← integral_indicator hs]
+  refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+  by_cases hx : x ∈ s <;> simp [hx]
+
 /-- Step 4, truncations of the limit at a level `k` with `|{|u| = k}| = 0`: if `w_j → u` and
 `Dw_j → G` a.e. and the truncations `T_k w_j ∈ W^{1,p}_0(Ω)` satisfy `‖D T_k w_j‖ₚ^p ≤ C k`, then
 `T_k u ∈ W^{1,p}_0(Ω)` with gradient `1_{|u|<k} G`. The truncations are bounded in
@@ -107,15 +114,9 @@ theorem DE1_limit_trunc_of_null {n : ℕ} (hn : 1 ≤ n) {Ω : TopologicalSpace.
   -- the indicator test functions
   have hind : ∀ s : Set (Fin n → ℝ), MeasurableSet s → MemLp (s.indicator fun _ => (1 : ℝ))
       (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) := fun s hs =>
-    (memLp_top_of_bound (measurable_const.indicator hs).aestronglyMeasurable 1
-      (Eventually.of_forall fun x => by
-        by_cases hx : x ∈ s <;> simp [hx])).mono_exponent le_top
-  have hsint : ∀ (s : Set (Fin n → ℝ)), MeasurableSet s → ∀ f : (Fin n → ℝ) → ℝ,
-      ∫ x in (Ω : Set (Fin n → ℝ)), s.indicator (fun _ => (1 : ℝ)) x * f x =
-        ∫ x in s, f x ∂(volume.restrict (Ω : Set (Fin n → ℝ))) := fun s hs f => by
-    rw [← integral_indicator hs]
-    refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-    by_cases hx : x ∈ s <;> simp [hx]
+    (memLp_const (1 : ℝ)).indicator hs.nullMeasurableSet
+  have hsint (s : Set (Fin n → ℝ)) (hs : MeasurableSet s) (f : (Fin n → ℝ) → ℝ) :=
+    DE1_integral_indicator_test (μ := volume.restrict (Ω : Set (Fin n → ℝ))) hs f
   refine ⟨V0, V0.2, ?_, ?_⟩
   · -- the values: dominated convergence
     have hlim : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),

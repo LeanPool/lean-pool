@@ -99,7 +99,7 @@ theorem lem_local_reg.osc_from_mean (n : ℕ) (p : ℝ) (hp : 2 < p) (hpn : p < 
     ∃ c β : ℝ, 1 ≤ c ∧ 0 < β ∧ β < 1 ∧
       ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ)) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
         (hb : SatisfiesCenteredStructure Q p hp hpn ν Λ b),
-        ∀ (x₀ : Fin n → ℝ) (r : ℝ) (hr : 0 < r)
+        ∀ (x₀ : Fin n → ℝ) (r : ℝ) (_hr : 0 < r)
           (hBQ : (euclidBall x₀ r : Set (Fin n → ℝ)) ⊆ (Q : Set (Fin n → ℝ)))
           (h : (Fin n → ℝ) → ℝ) (Dh : (Fin n → ℝ) → (Fin n → ℝ)),
           MemSobolev (euclidBall x₀ r) p (by linarith) h Dh →

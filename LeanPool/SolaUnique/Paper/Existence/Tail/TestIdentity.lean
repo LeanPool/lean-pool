@@ -516,8 +516,9 @@ private theorem ramp_tail_properties (κ ℓ : ℝ) (hℓ : 0 < ℓ) {σ : ℝ} 
       apply ht
       apply abs_le.mp
       rw [← one_mul |s|, ← hσabs, ← abs_mul]
-      exact abs_le.mpr ⟨by linarith only [h.1, neg_le_abs κ, hℓ], by linarith only [h.2,
-          le_abs_self κ]⟩
+      refine abs_le.mpr ⟨?_, ?_⟩
+      · linarith only [h.1, neg_le_abs κ, hℓ]
+      · linarith only [h.2, le_abs_self κ]
     rw [ite_eq_right hn, smul_zero]
   · obtain ⟨hz, ho, -⟩ := ramp_spec κ ℓ hℓ
     rcases hσ with rfl | rfl

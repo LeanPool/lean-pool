@@ -118,8 +118,7 @@ theorem WU2_level_flux {n : ℕ} {p ν Λ : ℝ} (hp1 : 1 < p) (hν : 0 < ν) (h
   have hp0 : 0 < p := by linarith
   have hmm0 : mm ≠ 0 := by
     intro h
-    rw [h] at hpm
-    simp at hpm
+    simp [h] at hpm
     linarith
   have hKm : MeasurableSet K := hK.measurableSet
   have hφK : ∀ y, y ∉ K → φ y = 0 := fun y hy =>
@@ -468,7 +467,7 @@ theorem WU2_level_sup {n : ℕ} {p κ q Cq CZ ν : ℝ} (hq0 : 0 < q) (hq1 : q <
       have h1 : ∫ z in (euclidBall y (2 * (ρ / 30)) : Set (Fin n → ℝ)), w z ^ q ≤
           ∫ z in (B2 : Set (Fin n → ℝ)), w z ^ q :=
         setIntegral_mono_set hwq (Eventually.of_forall fun z => Real.rpow_nonneg (hw0 z) _)
-          hsmallB.eventuallyLE
+          (ae_of_all _ hsmallB)
       have hpos : 0 < volume.real (euclidBall y (2 * (ρ / 30)) : Set (Fin n → ℝ)) := by
         rw [hVy]
         positivity
@@ -589,6 +588,169 @@ theorem WU2_grad_mul {n : ℕ} {f g : (Fin n → ℝ) → ℝ} (hf : ContDiff �
   have h' : fderiv ℝ (fun z => f z * g z) y = fderiv ℝ (f * g) y := rfl
   rw [h', h]
   simp
+
+private theorem WU2_shell_holder {n : ℕ} {p Ac Mc ρ L a' S : ℝ}
+    (hp1 : 1 < p) {x : Fin n → ℝ} (hρ : 0 < ρ)
+    {A B4 : TopologicalSpace.Opens (Fin n → ℝ)} (hAB : (A : Set (Fin n → ℝ)) ⊆ B4)
+    (hB2B4 : ∀ y, len (y - x) < 2 * ρ → y ∈ (B4 : Set (Fin n → ℝ)))
+    (hB4fin : volume (B4 : Set (Fin n → ℝ)) < ⊤)
+    {v : (Fin n → ℝ) → ℝ} {Gv : (Fin n → ℝ) → (Fin n → ℝ)} (hvm : Measurable v)
+    (hjet : MemSobolevLoc B4 p hp1.le v Gv)
+    {φ η : (Fin n → ℝ) → ℝ} (hφs : ContDiff ℝ ∞ φ)
+    (hφL : ∀ y, len (fun i => fderiv ℝ φ y (Pi.single i 1)) ≤ L)
+    (hφsh : ∀ y, (fun i => fderiv ℝ φ y (Pi.single i 1)) ≠ 0 →
+      7 * ρ / 6 ≤ len (y - x) ∧ len (y - x) ≤ 4 * ρ / 3)
+    {K3 : Set (Fin n → ℝ)} (hK3c : IsCompact K3) (hK3m : MeasurableSet K3)
+    (hK3A : K3 ⊆ (A : Set (Fin n → ℝ))) (hηs : ContDiff ℝ ∞ η)
+    (hη0 : ∀ y, 0 ≤ η y) (hη1 : ∀ y, η y ≤ 1)
+    (hηone : ∀ y, 7 * ρ / 6 ≤ len (y - x) → len (y - x) ≤ 4 * ρ / 3 → η y = 1)
+    (hηK : ∀ y, y ∉ K3 → η y = 0) (hAc : 0 < Ac)
+    (hC : ∫ y in (A : Set (Fin n → ℝ)), η y ^ p * len (if a' < v y then Gv y else 0) ^ p ≤
+      Ac * ∫ z in (A : Set (Fin n → ℝ)), max (v z - a') 0 ^ p *
+        len (fun i => fderiv ℝ η z (Pi.single i 1)) ^ p)
+    (hRHS : ∫ z in (A : Set (Fin n → ℝ)), max (v z - a') 0 ^ p *
+      len (fun i => fderiv ℝ η z (Pi.single i 1)) ^ p ≤
+      (36 * Mc / ρ * S) ^ p * volume.real (euclidBall x (3 * ρ / 2) : Set (Fin n → ℝ))) :
+    ∫ y in (B4 : Set (Fin n → ℝ)), len (if a' < v y then Gv y else 0) ^ (p - 1) *
+        len (fun i => fderiv ℝ φ y (Pi.single i 1)) ≤
+      (Ac * (36 * Mc / ρ * S) ^ p *
+          volume.real (euclidBall x (3 * ρ / 2) : Set (Fin n → ℝ))) ^ ((p - 1) / p) *
+        (L ^ p * volume.real ({y | a' < v y} ∩ (euclidBall x (2 * ρ) : Set (Fin n → ℝ)))) ^
+          (1 / p) := by
+  have hp0 : 0 < p := by linarith
+  -- Hölder
+  set D : (Fin n → ℝ) → (Fin n → ℝ) := fun y i => fderiv ℝ φ y (Pi.single i 1) with hDdef
+  have hDc : Continuous D :=
+    continuous_pi fun i => (hφs.continuous_fderiv (by simp)).clm_apply continuous_const
+  have hlenDc : Continuous fun y => len (D y) :=
+    (PLaplace.continuous_len_sub 0).comp hDc |>.congr fun y => by simp
+  set G1 : (Fin n → ℝ) → ℝ := fun y => η y * len (if a' < v y then Gv y else 0) with hG1def
+  set g : (Fin n → ℝ) → ℝ := fun y => len (D y) * (if a' < v y then (1 : ℝ) else 0)
+    with hgdef
+  have hG10 : ∀ y, 0 ≤ G1 y := fun y => mul_nonneg (hη0 y) (PLaplace.len_nonneg _)
+  have hg0 : ∀ y, 0 ≤ g y := fun y =>
+    mul_nonneg (PLaplace.len_nonneg _) (by split_ifs <;> norm_num)
+  have hsplit : ∀ y, len (if a' < v y then Gv y else 0) ^ (p - 1) * len (D y) =
+      G1 y ^ (p - 1) * g y := by
+    intro y
+    by_cases hD : D y = 0
+    · simp only [hG1def, hgdef, hD, PLaplace.len_zero, mul_zero, zero_mul]
+    · obtain ⟨h1, h2⟩ := hφsh y hD
+      simp only [hG1def, hgdef, hηone y h1 h2, one_mul]
+      by_cases hv : a' < v y
+      · simp only [hv, ↓reduceIte, mul_one]
+      · simp only [hv, ↓reduceIte, PLaplace.len_zero, mul_zero, Real.zero_rpow (by linarith : p
+          - 1 ≠ 0),
+          zero_mul]
+  have hB4m : MeasurableSet (B4 : Set (Fin n → ℝ)) := B4.isOpen.measurableSet
+  have : IsFiniteMeasure (volume.restrict (B4 : Set (Fin n → ℝ))) :=
+    isFiniteMeasure_restrict.2 hB4fin.ne
+  have hK3B4 : K3 ⊆ (B4 : Set (Fin n → ℝ)) := hK3A.trans hAB
+  have hGvK : MemLp Gv (ENNReal.ofReal p) (volume.restrict K3) :=
+    PLaplace.memLp_of_isCompact hjet.2.1 hK3c hK3B4
+  have hite : AEStronglyMeasurable (fun y => if a' < v y then Gv y else 0)
+      (volume.restrict K3) :=
+    PLaplace.aestronglyMeasurable_ite hvm.aestronglyMeasurable hGvK.aestronglyMeasurable a'
+  have hG1K : MemLp G1 (ENNReal.ofReal p) (volume.restrict K3) := by
+    refine (PLaplace.memLp_len hGvK).mono' (hηs.continuous.aestronglyMeasurable.mul
+      (((PLaplace.continuous_len_sub 0).comp_aestronglyMeasurable hite).congr
+        (Eventually.of_forall fun y => by simp))) (Eventually.of_forall fun y => ?_)
+    rw [Real.norm_of_nonneg (hG10 y)]
+    have hle : len (if a' < v y then Gv y else 0) ≤ len (Gv y) := by
+      split_ifs
+      · exact le_rfl
+      · rw [PLaplace.len_zero]; exact PLaplace.len_nonneg _
+    exact (mul_le_of_le_one_left (PLaplace.len_nonneg _) (hη1 y)).trans hle
+  have hG1 : MemLp G1 (ENNReal.ofReal p) (volume.restrict (B4 : Set (Fin n → ℝ))) :=
+    PLaplace.memLp_of_vanish _ hK3m hG1K fun y hy => by simp only [hG1def, hηK y hy, zero_mul]
+  have hf : MemLp (fun y => G1 y ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
+      (volume.restrict (B4 : Set (Fin n → ℝ))) := by
+    have h := hG1.norm_rpow_div (ENNReal.ofReal (p - 1))
+    rw [(ENNReal.ofReal_div_of_pos (by linarith)).symm, ENNReal.toReal_ofReal (by linarith)] at h
+    exact h.ae_eq (Eventually.of_forall fun y => by simp only [Real.norm_of_nonneg (hG10 y)])
+  have hgm : Measurable fun y => (if a' < v y then (1 : ℝ) else 0) :=
+    Measurable.ite (measurableSet_lt measurable_const hvm) measurable_const measurable_const
+  have hgL : MemLp g (ENNReal.ofReal p) (volume.restrict (B4 : Set (Fin n → ℝ))) :=
+    MemLp.of_bound (hlenDc.aestronglyMeasurable.mul hgm.aestronglyMeasurable) L
+      (Eventually.of_forall fun y => by
+        rw [Real.norm_of_nonneg (hg0 y)]
+        have h1 : (if a' < v y then (1 : ℝ) else 0) ≤ 1 := by split_ifs <;> norm_num
+        have h0 : (0 : ℝ) ≤ (if a' < v y then (1 : ℝ) else 0) := by split_ifs <;> norm_num
+        exact (mul_le_of_le_one_right (PLaplace.len_nonneg _) h1).trans (hφL y))
+  have hpq : (p / (p - 1)).HolderConjugate p := (Real.HolderConjugate.conjExponent hp1).symm
+  have hH := integral_mul_le_Lp_mul_Lq_of_nonneg hpq
+    (Eventually.of_forall fun y => Real.rpow_nonneg (hG10 y) _)
+    (Eventually.of_forall hg0) hf hgL
+  -- the first factor
+  have hfp : ∀ y, (G1 y ^ (p - 1)) ^ (p / (p - 1)) = G1 y ^ p := fun y => by
+    rw [← Real.rpow_mul (hG10 y), mul_div_cancel₀ _ (by linarith : p - 1 ≠ 0)]
+  have hI1 : ∫ y in (B4 : Set (Fin n → ℝ)), (G1 y ^ (p - 1)) ^ (p / (p - 1)) ≤
+      Ac * (36 * Mc / ρ * S) ^ p * volume.real (euclidBall x (3 * ρ / 2) : Set (Fin n → ℝ)) := by
+    simp only [hfp]
+    have e : ∫ y in (B4 : Set (Fin n → ℝ)), G1 y ^ p =
+        ∫ y in (A : Set (Fin n → ℝ)), η y ^ p * len (if a' < v y then Gv y else 0) ^ p := by
+      rw [← setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hB4m hAB fun y hy => ?_]
+      · refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+        simp only [hG1def]
+        rw [Real.mul_rpow (hη0 y) (PLaplace.len_nonneg _)]
+      · have hyK : y ∉ K3 := fun h => hy.2 (hK3A h)
+        simp only [hηK y hyK, Real.zero_rpow hp0.ne', zero_mul]
+    rw [e]
+    exact hC.trans (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hRHS hAc.le)
+  -- the second factor
+  set F' : Set (Fin n → ℝ) := {y | a' < v y} ∩ (euclidBall x (2 * ρ) : Set (Fin n → ℝ))
+    with hF'def
+  have hF'm : MeasurableSet F' :=
+    (measurableSet_lt measurable_const hvm).inter (euclidBall x (2 * ρ)).isOpen.measurableSet
+  have hF'B4 : F' ⊆ (B4 : Set (Fin n → ℝ)) := fun y hy => hB2B4 y hy.2
+  have hI2 : ∫ y in (B4 : Set (Fin n → ℝ)), g y ^ p ≤ L ^ p * volume.real F' := by
+    have hint : Integrable (F'.indicator fun _ => L ^ p) (volume.restrict (B4 : Set (Fin n → ℝ))) :=
+      (integrable_indicator_iff hF'm).2 (integrableOn_const
+        ((Measure.restrict_apply hF'm).trans_le (measure_mono Set.inter_subset_right)
+          |>.trans_lt hB4fin).ne)
+    calc ∫ y in (B4 : Set (Fin n → ℝ)), g y ^ p
+        ≤ ∫ y in (B4 : Set (Fin n → ℝ)), F'.indicator (fun _ => L ^ p) y := by
+          refine integral_mono_of_nonneg (Eventually.of_forall fun y =>
+            Real.rpow_nonneg (hg0 y) _) hint (Eventually.of_forall fun y => ?_)
+          by_cases hy : y ∈ F'
+          · rw [Set.indicator_of_mem hy]
+            refine Real.rpow_le_rpow (hg0 y) ?_ hp0.le
+            have h1 : (if a' < v y then (1 : ℝ) else 0) ≤ 1 := by split_ifs <;> norm_num
+            exact (mul_le_of_le_one_right (PLaplace.len_nonneg _) h1).trans (hφL y)
+          · rw [Set.indicator_of_notMem hy]
+            have hgy : g y = 0 := by
+              by_cases hv : a' < v y
+              · have hD : D y = 0 := by
+                  by_contra hD
+                  obtain ⟨-, h2⟩ := hφsh y hD
+                  exact hy ⟨hv, show len (y - x) < 2 * ρ by linarith⟩
+                simp only [hgdef, hD, PLaplace.len_zero, zero_mul]
+              · simp only [hgdef, hv, ↓reduceIte, mul_zero]
+            change g y ^ p ≤ 0
+            rw [hgy, Real.zero_rpow hp0.ne']
+      _ = L ^ p * volume.real F' := by
+          rw [integral_indicator hF'm, setIntegral_const, smul_eq_mul, measureReal_def,
+            Measure.restrict_apply hF'm, Set.inter_eq_left.2 hF'B4, ← measureReal_def, mul_comm]
+  -- combine
+  have hX0 : 0 ≤ ∫ y in (B4 : Set (Fin n → ℝ)), (G1 y ^ (p - 1)) ^ (p / (p - 1)) :=
+    integral_nonneg fun y => Real.rpow_nonneg (Real.rpow_nonneg (hG10 y) _) _
+  have hY0 : 0 ≤ ∫ y in (B4 : Set (Fin n → ℝ)), g y ^ p :=
+    integral_nonneg fun y => Real.rpow_nonneg (hg0 y) _
+  have hexp : 1 / (p / (p - 1)) = (p - 1) / p := by
+    field_simp
+  rw [hexp] at hH
+  calc ∫ y in (B4 : Set (Fin n → ℝ)), len (if a' < v y then Gv y else 0) ^ (p - 1) *
+        len (fun i => fderiv ℝ φ y (Pi.single i 1))
+      = ∫ y in (B4 : Set (Fin n → ℝ)), G1 y ^ (p - 1) * g y := by
+        refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+        exact hsplit y
+    _ ≤ (∫ y in (B4 : Set (Fin n → ℝ)), (G1 y ^ (p - 1)) ^ (p / (p - 1))) ^ ((p - 1) / p) *
+          (∫ y in (B4 : Set (Fin n → ℝ)), g y ^ p) ^ (1 / p) := hH
+    _ ≤ (Ac * (36 * Mc / ρ * S) ^ p *
+          volume.real (euclidBall x (3 * ρ / 2) : Set (Fin n → ℝ))) ^ ((p - 1) / p) *
+        (L ^ p * volume.real F') ^ (1 / p) := by
+        gcongr
+        exact Real.rpow_nonneg (hX0.trans hI1) _
 
 /-- The shell term of the level step: Caccioppoli on the annulus for `(v - a')₊`, the bound
 `(v - a')₊ ≤ S` on the closed annulus `13ρ/12 ≤ |y - x| ≤ 17ρ/12`, and Hölder,
@@ -753,144 +915,8 @@ theorem WU2_level_shell {n : ℕ} {p κ ν Ac Mc : ℝ} (hp1 : 1 < p) (hν : 0 <
       _ ≤ (36 * Mc / ρ * S) ^ p * volume.real (euclidBall x (3 * ρ / 2) : Set (Fin n → ℝ)) :=
           mul_le_mul_of_nonneg_left (measureReal_mono hball hballfin.ne)
             (Real.rpow_nonneg (by positivity) _)
-  -- Hölder
-  set D : (Fin n → ℝ) → (Fin n → ℝ) := fun y i => fderiv ℝ φ y (Pi.single i 1) with hDdef
-  have hDc : Continuous D :=
-    continuous_pi fun i => (hφs.continuous_fderiv (by simp)).clm_apply continuous_const
-  have hlenDc : Continuous fun y => len (D y) :=
-    (PLaplace.continuous_len_sub 0).comp hDc |>.congr fun y => by simp
-  set G1 : (Fin n → ℝ) → ℝ := fun y => η y * len (if a' < v y then Gv y else 0) with hG1def
-  set g : (Fin n → ℝ) → ℝ := fun y => len (D y) * (if a' < v y then (1 : ℝ) else 0)
-    with hgdef
-  have hG10 : ∀ y, 0 ≤ G1 y := fun y => mul_nonneg (hη0 y) (PLaplace.len_nonneg _)
-  have hg0 : ∀ y, 0 ≤ g y := fun y =>
-    mul_nonneg (PLaplace.len_nonneg _) (by split_ifs <;> norm_num)
-  have hsplit : ∀ y, len (if a' < v y then Gv y else 0) ^ (p - 1) * len (D y) =
-      G1 y ^ (p - 1) * g y := by
-    intro y
-    by_cases hD : D y = 0
-    · simp only [hG1def, hgdef, hD, PLaplace.len_zero, mul_zero, zero_mul]
-    · obtain ⟨h1, h2⟩ := hφsh y hD
-      simp only [hG1def, hgdef, hηone y h1 h2, one_mul]
-      by_cases hv : a' < v y
-      · simp only [hv, ↓reduceIte, mul_one]
-      · simp only [hv, ↓reduceIte, PLaplace.len_zero, mul_zero, Real.zero_rpow (by linarith : p
-          - 1 ≠ 0),
-          zero_mul]
-  have hB4m : MeasurableSet (B4 : Set (Fin n → ℝ)) := B4.isOpen.measurableSet
-  have : IsFiniteMeasure (volume.restrict (B4 : Set (Fin n → ℝ))) :=
-    isFiniteMeasure_restrict.2 hB4fin.ne
-  have hK3B4 : K3 ⊆ (B4 : Set (Fin n → ℝ)) := hK3A.trans hAB
-  have hGvK : MemLp Gv (ENNReal.ofReal p) (volume.restrict K3) :=
-    PLaplace.memLp_of_isCompact hjet.2.1 hK3c hK3B4
-  have hite : AEStronglyMeasurable (fun y => if a' < v y then Gv y else 0)
-      (volume.restrict K3) :=
-    PLaplace.aestronglyMeasurable_ite hvm.aestronglyMeasurable hGvK.aestronglyMeasurable a'
-  have hG1K : MemLp G1 (ENNReal.ofReal p) (volume.restrict K3) := by
-    refine (PLaplace.memLp_len hGvK).mono' (hηs.continuous.aestronglyMeasurable.mul
-      (((PLaplace.continuous_len_sub 0).comp_aestronglyMeasurable hite).congr
-        (Eventually.of_forall fun y => by simp))) (Eventually.of_forall fun y => ?_)
-    rw [Real.norm_of_nonneg (hG10 y)]
-    have hle : len (if a' < v y then Gv y else 0) ≤ len (Gv y) := by
-      split_ifs
-      · exact le_rfl
-      · rw [PLaplace.len_zero]; exact PLaplace.len_nonneg _
-    exact (mul_le_of_le_one_left (PLaplace.len_nonneg _) (hη1 y)).trans hle
-  have hG1 : MemLp G1 (ENNReal.ofReal p) (volume.restrict (B4 : Set (Fin n → ℝ))) :=
-    PLaplace.memLp_of_vanish _ hK3m hG1K fun y hy => by simp only [hG1def, hηK y hy, zero_mul]
-  have hf : MemLp (fun y => G1 y ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
-      (volume.restrict (B4 : Set (Fin n → ℝ))) := by
-    have h := hG1.norm_rpow_div (ENNReal.ofReal (p - 1))
-    rw [(ENNReal.ofReal_div_of_pos (by linarith)).symm, ENNReal.toReal_ofReal (by linarith)] at h
-    exact h.ae_eq (Eventually.of_forall fun y => by simp only [Real.norm_of_nonneg (hG10 y)])
-  have hgm : Measurable fun y => (if a' < v y then (1 : ℝ) else 0) :=
-    Measurable.ite (measurableSet_lt measurable_const hvm) measurable_const measurable_const
-  have hgL : MemLp g (ENNReal.ofReal p) (volume.restrict (B4 : Set (Fin n → ℝ))) :=
-    MemLp.of_bound (hlenDc.aestronglyMeasurable.mul hgm.aestronglyMeasurable) L
-      (Eventually.of_forall fun y => by
-        rw [Real.norm_of_nonneg (hg0 y)]
-        have h1 : (if a' < v y then (1 : ℝ) else 0) ≤ 1 := by split_ifs <;> norm_num
-        have h0 : (0 : ℝ) ≤ (if a' < v y then (1 : ℝ) else 0) := by split_ifs <;> norm_num
-        exact (mul_le_of_le_one_right (PLaplace.len_nonneg _) h1).trans (hφL y))
-  have hpq : (p / (p - 1)).HolderConjugate p := (Real.HolderConjugate.conjExponent hp1).symm
-  have hH := integral_mul_le_Lp_mul_Lq_of_nonneg hpq
-    (Eventually.of_forall fun y => Real.rpow_nonneg (hG10 y) _)
-    (Eventually.of_forall hg0) hf hgL
-  -- the first factor
-  have hfp : ∀ y, (G1 y ^ (p - 1)) ^ (p / (p - 1)) = G1 y ^ p := fun y => by
-    rw [← Real.rpow_mul (hG10 y), mul_div_cancel₀ _ (by linarith : p - 1 ≠ 0)]
-  have hI1 : ∫ y in (B4 : Set (Fin n → ℝ)), (G1 y ^ (p - 1)) ^ (p / (p - 1)) ≤
-      Ac * (36 * Mc / ρ * S) ^ p * volume.real (euclidBall x (3 * ρ / 2) : Set (Fin n → ℝ)) := by
-    simp only [hfp]
-    have e : ∫ y in (B4 : Set (Fin n → ℝ)), G1 y ^ p =
-        ∫ y in (A : Set (Fin n → ℝ)), η y ^ p * len (if a' < v y then Gv y else 0) ^ p := by
-      rw [← setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hB4m hAB fun y hy => ?_]
-      · refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-        simp only [hG1def]
-        rw [Real.mul_rpow (hη0 y) (PLaplace.len_nonneg _)]
-      · have hyK : y ∉ K3 := fun h => hy.2 (hK3A h)
-        simp only [hηK y hyK, Real.zero_rpow hp0.ne', zero_mul]
-    rw [e]
-    calc ∫ y in (A : Set (Fin n → ℝ)), η y ^ p * len (if a' < v y then Gv y else 0) ^ p
-        ≤ Ac * ∫ x in (A : Set (Fin n → ℝ)),
-            max (v x - a') 0 ^ p * len (fun i => fderiv ℝ η x (Pi.single i 1)) ^ p := hC
-      _ ≤ Ac * ((36 * Mc / ρ * S) ^ p *
-            volume.real (euclidBall x (3 * ρ / 2) : Set (Fin n → ℝ))) :=
-          mul_le_mul_of_nonneg_left hRHS hAc.le
-      _ = _ := by ring
-  -- the second factor
-  set F' : Set (Fin n → ℝ) := {y | a' < v y} ∩ (euclidBall x (2 * ρ) : Set (Fin n → ℝ))
-    with hF'def
-  have hF'm : MeasurableSet F' :=
-    (measurableSet_lt measurable_const hvm).inter (euclidBall x (2 * ρ)).isOpen.measurableSet
-  have hF'B4 : F' ⊆ (B4 : Set (Fin n → ℝ)) := fun y hy => hB2B4 y hy.2
-  have hI2 : ∫ y in (B4 : Set (Fin n → ℝ)), g y ^ p ≤ L ^ p * volume.real F' := by
-    have hint : Integrable (F'.indicator fun _ => L ^ p) (volume.restrict (B4 : Set (Fin n → ℝ))) :=
-      (integrable_indicator_iff hF'm).2 (integrableOn_const
-        ((Measure.restrict_apply hF'm).trans_le (measure_mono Set.inter_subset_right)
-          |>.trans_lt hB4fin).ne)
-    calc ∫ y in (B4 : Set (Fin n → ℝ)), g y ^ p
-        ≤ ∫ y in (B4 : Set (Fin n → ℝ)), F'.indicator (fun _ => L ^ p) y := by
-          refine integral_mono_of_nonneg (Eventually.of_forall fun y =>
-            Real.rpow_nonneg (hg0 y) _) hint (Eventually.of_forall fun y => ?_)
-          by_cases hy : y ∈ F'
-          · rw [Set.indicator_of_mem hy]
-            refine Real.rpow_le_rpow (hg0 y) ?_ hp0.le
-            have h1 : (if a' < v y then (1 : ℝ) else 0) ≤ 1 := by split_ifs <;> norm_num
-            exact (mul_le_of_le_one_right (PLaplace.len_nonneg _) h1).trans (hφL y)
-          · rw [Set.indicator_of_notMem hy]
-            have hgy : g y = 0 := by
-              by_cases hv : a' < v y
-              · have hD : D y = 0 := by
-                  by_contra hD
-                  obtain ⟨-, h2⟩ := hφsh y hD
-                  exact hy ⟨hv, show len (y - x) < 2 * ρ by linarith⟩
-                simp only [hgdef, hD, PLaplace.len_zero, zero_mul]
-              · simp only [hgdef, hv, ↓reduceIte, mul_zero]
-            change g y ^ p ≤ 0
-            rw [hgy, Real.zero_rpow hp0.ne']
-      _ = L ^ p * volume.real F' := by
-          rw [integral_indicator hF'm, setIntegral_const, smul_eq_mul, measureReal_def,
-            Measure.restrict_apply hF'm, Set.inter_eq_left.2 hF'B4, ← measureReal_def, mul_comm]
-  -- combine
-  have hX0 : 0 ≤ ∫ y in (B4 : Set (Fin n → ℝ)), (G1 y ^ (p - 1)) ^ (p / (p - 1)) :=
-    integral_nonneg fun y => Real.rpow_nonneg (Real.rpow_nonneg (hG10 y) _) _
-  have hY0 : 0 ≤ ∫ y in (B4 : Set (Fin n → ℝ)), g y ^ p :=
-    integral_nonneg fun y => Real.rpow_nonneg (hg0 y) _
-  have hexp : 1 / (p / (p - 1)) = (p - 1) / p := by
-    field_simp
-  rw [hexp] at hH
-  calc ∫ y in (B4 : Set (Fin n → ℝ)), len (if a' < v y then Gv y else 0) ^ (p - 1) *
-        len (fun i => fderiv ℝ φ y (Pi.single i 1))
-      = ∫ y in (B4 : Set (Fin n → ℝ)), G1 y ^ (p - 1) * g y := by
-        refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-        exact hsplit y
-    _ ≤ (∫ y in (B4 : Set (Fin n → ℝ)), (G1 y ^ (p - 1)) ^ (p / (p - 1))) ^ ((p - 1) / p) *
-          (∫ y in (B4 : Set (Fin n → ℝ)), g y ^ p) ^ (1 / p) := hH
-    _ ≤ (Ac * (36 * Mc / ρ * S) ^ p *
-          volume.real (euclidBall x (3 * ρ / 2) : Set (Fin n → ℝ))) ^ ((p - 1) / p) *
-        (L ^ p * volume.real F') ^ (1 / p) := by
-        gcongr
+  exact WU2_shell_holder hp1 hρ hAB hB2B4 hB4fin hvm hjet hφs hφL hφsh
+    hK3c hK3m hK3A hηs hη0 hη1 hηone hηK hAc hC hRHS
 
 end PLaplace
 

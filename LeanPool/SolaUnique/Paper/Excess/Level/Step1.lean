@@ -479,9 +479,7 @@ private theorem split_upper_restriction {X : Type*} [MeasurableSpace X] {f : X �
   change m.restrict A = mstar.restrict B + m.restrict C
   rw [hAB, VectorMeasure.restrict_union hDisj hB hC, hBrest]
 
-/-- `lem:level#step1`: the ramp identity, its limit and the common upper
-level measure on the Dirichlet or Neumann carrier. -/
-theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+private theorem level_ramp_identity {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -512,7 +510,7 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
     -- `ū̃`
-    (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
+    (ut : (Fin n → ℝ) → ℝ)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
       IsQuasiRepOn p P Ω hΩb hΩL w (fun x => trunc k hk (ut x)))
@@ -522,23 +520,8 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
       (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
         fun x => if |u x| < k then G x else 0)
-    -- `m_*` (lem:trunc, (ts2))
-    (mstar : SignedMeasure ↥(P.carrier Ω))
-    (_hmstar : ∀ k : ℝ, 0 < k →
-      (m k).restrict {x | |ut (x : Fin n → ℝ)| < k} =
-        mstar.restrict {x | |ut (x : Fin n → ℝ)| < k})
-    (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
-    -- The class and gradient of `Y_{ℓ,k}` from the setup of the proof.
-    (hY : ∀ k : ℝ, (ℓ : ℝ) < k →
-      (∃ Y : ↥(P.testSubmodule Ω p),
-        (Y : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-          fun x => max (min (u x) k - ℓ) 0) ∧
-      ∀ Y : SobolevSpace Ω p,
-        Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-          (fun x => max (min (u x) k - ℓ) 0) →
-        (fun x => WithLp.ofLp (Y.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-          fun x => if (ℓ : ℝ) < u x ∧ u x < k then G x else 0) :
-
+    (ℓ : ℕ) :
+    0 ≤ M₀ ∧
     (∀ ε : ℝ, 0 < ε →
       (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 ≤ levelEnergyDensity a u G ℓ ε x) ∧
       Integrable (levelEnergyDensity a u G ℓ ε) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
@@ -560,40 +543,7 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
           (∫ᵛ x, φ (x : Fin n → ℝ) * ramp ℓ ε hε (ut x) ∂<•(m k)) -
           ∫ x in (Ω : Set (Fin n → ℝ)),
             ramp ℓ ε hε (trunc k (lt_of_le_of_lt (by positivity) hk) (u x)) *
-              dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1))) ∧
-    -- (eq:level-lim)
-    (∀ (k : ℝ), (ℓ : ℝ) < k → ∀ Y : SobolevSpace Ω p,
-      Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        (fun x => max (min (u x) k - ℓ) 0) →
-      ∀ (φ : (Fin n → ℝ) → ℝ) (K : NNReal), LipschitzWith K φ →
-        (∃ C : ℝ, ∀ x, |φ x| ≤ C) →
-        Integrable (fun x => dot (a x (WithLp.ofLp (Y.grad x)))
-          (fun i => lineDeriv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-        ((m k).restrict {x | (ℓ : ℝ) < ut (x : Fin n → ℝ)}).Integrable
-          (fun x => φ (x : Fin n → ℝ)) ∧
-        Tendsto (fun ε : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x)
-          (𝓝[>] 0) (𝓝 ((∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict
-            {x | (ℓ : ℝ) < ut (x : Fin n → ℝ)})) -
-            ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
-              (fun i => lineDeriv ℝ φ x (Pi.single i 1))))) ∧
-    -- Vague convergence on Ω, weak convergence on the compact Neumann carrier.
-    ∃ ς : Measure ↥(P.carrier Ω), ς Set.univ ≤ ENNReal.ofReal M₀ ∧
-      (∀ φ : C_c(↥(P.carrier Ω), ℝ),
-        Tendsto (fun ε : ℝ => ∫ x, φ x ∂(levelRampMeasure P Ω a u G ℓ ε)) (𝓝[>] 0)
-          (𝓝 (∫ x, φ x ∂ς))) ∧
-      -- (eq:Y-eq) for admissible tests with one measure for all k and φ.
-      ∀ (k : ℝ), (ℓ : ℝ) < k → ∀ Y : SobolevSpace Ω p,
-        Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-          (fun x => max (min (u x) k - ℓ) 0) →
-        ∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →
-          Integrable (fun x => dot (a x (WithLp.ofLp (Y.grad x)))
-            (fun i => fderiv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-          ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
-              (fun i => fderiv ℝ φ x (Pi.single i 1)) =
-            (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(mstar.restrict
-                {x | (ℓ : ℝ) < ut (x : Fin n → ℝ) ∧ ut (x : Fin n → ℝ) < k})) +
-              (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})) -
-              ∫ x, φ (x : Fin n → ℝ) ∂ς := by
+              dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1))) := by
   classical
   let μ := volume.restrict (Ω : Set (Fin n → ℝ))
   let X := ↥(P.carrier Ω)
@@ -732,6 +682,134 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       _ ≤ M₀ := by
         rw [one_mul, measureReal_def]
         exact ENNReal.toReal_le_of_le_ofReal hM (hkm k hk₀).1
+  exact ⟨hM, fun ε hε => ⟨hnonneg ε hε, (hmass ε hε).1, (hmass ε hε).2⟩, hId⟩
+
+/-- `lem:level#step1`: the ramp identity, its limit and the common upper
+level measure on the Dirichlet or Neumann carrier. -/
+theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
+    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
+    (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (_ha : IsCaratheodory Ω a) (_hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
+    (_ha0 : ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), a x 0 = 0)
+    -- Assumption (T), with its constant `M₀`
+    (u : (Fin n → ℝ) → ℝ) (_hu : Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (M₀ : ℝ)
+    (_hT : ∀ (k : ℝ) (hk : 0 < k), ∃ w : ↥(P.testSubmodule Ω p),
+      (w : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => trunc k hk (u x)) ∧
+      ∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →
+        Integrable (fun x => dot (a x (WithLp.ofLp ((w : SobolevSpace Ω p).grad x)))
+          (fun i => fderiv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        |∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp ((w : SobolevSpace Ω p).grad x)))
+          (fun i => fderiv ℝ φ x (Pi.single i 1))| ≤
+          M₀ * (⨆ x : ↥(Ω : Set (Fin n → ℝ)), |φ x|))
+    -- the measures `m_k`
+    (m : ℝ → SignedMeasure ↥(P.carrier Ω))
+    (_hm : ∀ (k : ℝ) (hk : 0 < k) (φ : (Fin n → ℝ) → ℝ), P.IsSmoothTest Ω φ →
+      (m k).Integrable (fun x => φ (x : Fin n → ℝ)) ∧
+      ∀ w : SobolevSpace Ω p,
+        w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
+        ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
+            (fun i => fderiv ℝ φ x (Pi.single i 1)) =
+          ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
+    -- `ū̃`
+    (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
+    (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
+      w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
+      IsQuasiRepOn p P Ω hΩb hΩL w (fun x => trunc k hk (ut x)))
+    -- `Dū` (lem:trunc, (ts1))
+    (G : (Fin n → ℝ) → (Fin n → ℝ))
+    (_hG : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
+      w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
+      (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        fun x => if |u x| < k then G x else 0)
+    -- `m_*` (lem:trunc, (ts2))
+    (mstar : SignedMeasure ↥(P.carrier Ω))
+    (_hmstar : ∀ k : ℝ, 0 < k →
+      (m k).restrict {x | |ut (x : Fin n → ℝ)| < k} =
+        mstar.restrict {x | |ut (x : Fin n → ℝ)| < k})
+    (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
+    -- The class and gradient of `Y_{ℓ,k}` from the setup of the proof.
+    (hY : ∀ k : ℝ, (ℓ : ℝ) < k →
+      (∃ Y : ↥(P.testSubmodule Ω p),
+        (Y : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+          fun x => max (min (u x) k - ℓ) 0) ∧
+      ∀ Y : SobolevSpace Ω p,
+        Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+          (fun x => max (min (u x) k - ℓ) 0) →
+        (fun x => WithLp.ofLp (Y.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+          fun x => if (ℓ : ℝ) < u x ∧ u x < k then G x else 0) :
+    (∀ ε : ℝ, 0 < ε →
+      (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 ≤ levelEnergyDensity a u G ℓ ε x) ∧
+      Integrable (levelEnergyDensity a u G ℓ ε) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+      (∫ x in (Ω : Set (Fin n → ℝ)), levelEnergyDensity a u G ℓ ε x) ≤ M₀) ∧
+    -- (eq:level-id), with the weak gradient of each bounded Lipschitz test.
+    (∀ (k : ℝ) (hk : (ℓ : ℝ) < k) (W : SobolevSpace Ω p),
+      W.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => trunc k (lt_of_le_of_lt (by positivity) hk) (u x)) →
+      ∀ (ε : ℝ) (hε : 0 < ε), ε < k - ℓ →
+      ∀ (φ : (Fin n → ℝ) → ℝ) (K : NNReal), LipschitzWith K φ →
+        (∃ C : ℝ, ∀ x, |φ x| ≤ C) →
+        Integrable (fun x => φ x * levelEnergyDensity a u G ℓ ε x)
+          (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        (m k).Integrable (fun x => φ (x : Fin n → ℝ) * ramp ℓ ε hε (ut x)) ∧
+        Integrable (fun x => ramp ℓ ε hε (trunc k (lt_of_le_of_lt (by positivity) hk) (u x)) *
+          dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
+          (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        (∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x) =
+          (∫ᵛ x, φ (x : Fin n → ℝ) * ramp ℓ ε hε (ut x) ∂<•(m k)) -
+          ∫ x in (Ω : Set (Fin n → ℝ)),
+            ramp ℓ ε hε (trunc k (lt_of_le_of_lt (by positivity) hk) (u x)) *
+              dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1))) ∧
+    -- (eq:level-lim)
+    (∀ (k : ℝ), (ℓ : ℝ) < k → ∀ Y : SobolevSpace Ω p,
+      Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => max (min (u x) k - ℓ) 0) →
+      ∀ (φ : (Fin n → ℝ) → ℝ) (K : NNReal), LipschitzWith K φ →
+        (∃ C : ℝ, ∀ x, |φ x| ≤ C) →
+        Integrable (fun x => dot (a x (WithLp.ofLp (Y.grad x)))
+          (fun i => lineDeriv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        ((m k).restrict {x | (ℓ : ℝ) < ut (x : Fin n → ℝ)}).Integrable
+          (fun x => φ (x : Fin n → ℝ)) ∧
+        Tendsto (fun ε : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x)
+          (𝓝[>] 0) (𝓝 ((∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict
+            {x | (ℓ : ℝ) < ut (x : Fin n → ℝ)})) -
+            ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
+              (fun i => lineDeriv ℝ φ x (Pi.single i 1))))) ∧
+    -- Vague convergence on Ω, weak convergence on the compact Neumann carrier.
+    ∃ ς : Measure ↥(P.carrier Ω), ς Set.univ ≤ ENNReal.ofReal M₀ ∧
+      (∀ φ : C_c(↥(P.carrier Ω), ℝ),
+        Tendsto (fun ε : ℝ => ∫ x, φ x ∂(levelRampMeasure P Ω a u G ℓ ε)) (𝓝[>] 0)
+          (𝓝 (∫ x, φ x ∂ς))) ∧
+      -- (eq:Y-eq) for admissible tests with one measure for all k and φ.
+      ∀ (k : ℝ), (ℓ : ℝ) < k → ∀ Y : SobolevSpace Ω p,
+        Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+          (fun x => max (min (u x) k - ℓ) 0) →
+        ∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →
+          Integrable (fun x => dot (a x (WithLp.ofLp (Y.grad x)))
+            (fun i => fderiv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+          ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
+              (fun i => fderiv ℝ φ x (Pi.single i 1)) =
+            (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(mstar.restrict
+                {x | (ℓ : ℝ) < ut (x : Fin n → ℝ) ∧ ut (x : Fin n → ℝ) < k})) +
+              (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})) -
+              ∫ x, φ (x : Fin n → ℝ) ∂ς := by
+  classical
+  let μ := volume.restrict (Ω : Set (Fin n → ℝ))
+  let X := ↥(P.carrier Ω)
+  let e := levelEnergyDensity a u G (ℓ : ℝ)
+  let D (φ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) (i : Fin n) :=
+    lineDeriv ℝ φ x (Pi.single i 1)
+  have := locallyCompactSpace_problemCarrier P Ω
+  have hℓ₀ : (0 : ℝ) ≤ ℓ := by positivity
+  obtain ⟨hM, hMass, hId⟩ := level_ramp_identity P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a
+    _ha _hgrowth _ha0 u _hu M₀ _hT m _hm ut _hut G _hG ℓ
+  have hnonneg (ε : ℝ) (hε : 0 < ε) := (hMass ε hε).1
+  have hmass (ε : ℝ) (hε : 0 < ε) := (hMass ε hε).2
   have hLim : ∀ (k : ℝ), (ℓ : ℝ) < k → ∀ Y : SobolevSpace Ω p,
       Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
         (fun x => max (min (u x) k - ℓ) 0) →

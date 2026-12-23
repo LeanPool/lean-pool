@@ -237,14 +237,14 @@ private theorem reduction_solutions (P : Problem)
       exact reduction_density_solution P hΩb hΩc hΩL hp hpn ν Λ hν hνΛ hcar hg
         (mus j) F hF (f j) hrep (fun hP => hbal hP j) (U j)
     exact ⟨fun j => (hex j).choose, fun j => (hex j).choose_spec⟩
-  intro Ubar hbar
-  obtain ⟨c, hc, hstab⟩ := reduction_stability hΩb hΩc hΩL hp hpn ν Λ hν hνΛ hcar hg
-  apply reduction_norm_limit hp (fun j => norm_nonneg (U j - Ubar j))
-  intro j
-  obtain ⟨L, F, hL, hF, _, hdist⟩ := hdual j
-  exact (hstab P (U j) (Ubar j) (lams j) (mus j) L F
-    (hU j) (hbar j).1 hL hF (fun hP => hmean hP j) (hbar j).2).trans
-      (mul_le_mul_of_nonneg_left hdist hc.le)
+  · intro Ubar hbar
+    obtain ⟨c, hc, hstab⟩ := reduction_stability hΩb hΩc hΩL hp hpn ν Λ hν hνΛ hcar hg
+    apply reduction_norm_limit hp (fun j => norm_nonneg (U j - Ubar j)) (c := c)
+    intro j
+    obtain ⟨L, F, hL, hF, _, hdist⟩ := hdual j
+    exact (hstab P (U j) (Ubar j) (lams j) (mus j) L F
+      (hU j) (hbar j).1 hL hF (fun hP => hmean hP j) (hbar j).2).trans
+        (mul_le_mul_of_nonneg_left hdist hc.le)
 
 /-- `lem:reduction`: reduction to smooth densities. Let
 `b` be a centered field in `Ω` and `(λ_j, U_j)` a strict energy approximation of `λ` for `b` with

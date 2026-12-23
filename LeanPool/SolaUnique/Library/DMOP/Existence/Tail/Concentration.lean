@@ -29,44 +29,18 @@ namespace PLaplace.DMOP
 
 open scoped ContDiff
 
-/-- Concentration of the positive approximate densities, for an abstract approximating scheme:
-`∫_{w_j < M} ρP_j → 0` for every `M > 0`. For `η > 0` take a compact polar `K` carrying `μp` up to
-`η`, with a neighbourhood of `μm`-measure `≤ η`, the smooth cutoff `χ` around `K` there, a far-tail
-level `L` (`DE1_tail_le` at `L` and `L + 1`, whose limits tend to `∫ χ dμm` as `L → ∞`) and a
-capacity cutoff `ψ ≤ χ` of `K` (`DE1_mid_le`, whose limit terms tend to `0` with the energy of
-`ψ`); `DE1_bad_le` bounds the bad mass by a sequence whose limit is at most `7 η`. -/
-theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+private theorem DE1_choose_tail_cutoffs {n : ℕ} (hn : 2 ≤ n)
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (hpn : p ≤ (n : ℝ)) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
-    {ν Λ : ℝ} (hν : 0 < ν) (hΛ : 0 < Λ) {k₀ : (Fin n → ℝ) → ℝ}
+    {Λ : ℝ} (hΛ : 0 < Λ) {k₀ : (Fin n → ℝ) → ℝ}
     (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hcoer : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ,
-      ν * len z ^ p ≤ dot (a x z) z)
     (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
       ∀ z : Fin n → ℝ, len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1)))
     {f : (Fin n → ℝ) → ℝ} (hf : Integrable f (volume.restrict (Ω : Set (Fin n → ℝ))))
-    {fj : ℕ → (Fin n → ℝ) → ℝ}
-    (hfjm : ∀ j, AEStronglyMeasurable (fj j) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hfjle : ∀ j x, |fj j x| ≤ |f x|)
-    (hfjlim : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      Tendsto (fun j => fj j x) atTop (𝓝 (f x)))
     {g : (Fin n → ℝ) → (Fin n → ℝ)}
     (hg : MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    {μp μm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)}
-    {ρP ρM : ℕ → (Fin n → ℝ) → NNReal}
-    (hρPm : ∀ j, Measurable (ρP j)) (hρMm : ∀ j, Measurable (ρM j))
-    (hiP : ∀ j, Integrable (fun x => (ρP j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hiM : ∀ j, Integrable (fun x => (ρM j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hP : Tendsto (fun j => DE1_densityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
-    (hM : Tendsto (fun j => DE1_densityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
     {w : ℕ → SobolevSpace Ω p}
-    (hw : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
-      Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      ∫ x in (Ω : Set (Fin n → ℝ)),
-          dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)) =
-        (∫ x in (Ω : Set (Fin n → ℝ)), (fj j x + (ρP j x : ℝ) - (ρM j x : ℝ)) * z.value x) +
-          ∫ x in (Ω : Set (Fin n → ℝ)), dot (g x) (WithLp.ofLp (z.grad x)))
     {C : ℝ}
     (hC : ∀ j (k : ℝ) (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
       v.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk ((w j).value x)) ∧
@@ -81,79 +55,45 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     (hUg : ∀ k : ℝ, 0 < k → ∃ V : SobolevSpace Ω p,
       (fun x => WithLp.ofLp (V.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
         {x | |u x| < k}.indicator G)
-    (hcar : ∀ η : ℝ, 0 < η → ∃ K : Set (Fin n → ℝ), IsCompact K ∧
-      K ⊆ (Ω : Set (Fin n → ℝ)) ∧ IsPolar p K ∧
-      (μp : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' K)ᶜ ≤ ENNReal.ofReal η ∧
-      ∃ V : Set (Fin n → ℝ), IsOpen V ∧ K ⊆ V ∧
-        (μm : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' V) ≤ ENNReal.ofReal η)
-    {M : ℝ} (hM0 : 0 < M) :
-    Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
-      {x | (w j).value x < M}.indicator (fun x => (ρP j x : ℝ)) x) atTop (𝓝 0) := by
-  have : IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    isFiniteMeasure_restrict.2 hΩ.measure_lt_top.ne
-  have hn0 : 0 < n := by omega
-  have hp0 : 0 < p := by linarith
-  -- the Young correction `E_g = c |g|^{p'}`
-  obtain ⟨cY, hcY0, hcY⟩ := DE1_young_eps hp hν
-  set Eg : (Fin n → ℝ) → ℝ := fun x => cY * len (g x) ^ (p / (p - 1)) with hEgdef
-  have hEg0 : ∀ x, 0 ≤ Eg x := fun x => mul_nonneg hcY0 (Real.rpow_nonneg (len_nonneg _) _)
-  have hgl : MemLp (fun x => len (g x)) (ENNReal.ofReal (p / (p - 1)))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have hE := (EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap.comp_memLp' hg
-    exact hE.norm.ae_eq (Eventually.of_forall fun x => by
-      simp only
-      rw [norm_ofLp_eq_len]
-      rfl)
-  have hEg : Integrable Eg (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have h1 := hgl.integrable_norm_rpow (ENNReal.ofReal_pos.2 (by
-      have : 0 < p - 1 := by linarith
-      positivity)).ne' ENNReal.ofReal_ne_top
-    rw [ENNReal.toReal_ofReal (by
-      have : 0 < p - 1 := by linarith
-      positivity)] at h1
-    exact (h1.const_mul cY).congr (Eventually.of_forall fun x => by
-      simp only [hEgdef, norm_len])
-  have hY : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ,
-      0 ≤ dot (a x z) z - dot (g x) z + Eg x := by
-    filter_upwards [hcoer] with x hx z
-    have h1 := hx z
-    have h2 := (abs_le.1 (abs_dot_le (g x) z)).2
-    have h3 := hcY (len z) (len (g x)) (len_nonneg _) (len_nonneg _)
-    simp only [hEgdef]
-    nlinarith
-  have hfj : ∀ j, Integrable (fj j) (volume.restrict (Ω : Set (Fin n → ℝ))) := fun j =>
-    hf.abs.mono' (hfjm j) (Eventually.of_forall fun x => by
-      rw [Real.norm_eq_abs]
-      exact hfjle j x)
-  have hT : ∀ j (k : ℝ) (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
-      v.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk ((w j).value x)) :=
-    fun j k hk => by
-    obtain ⟨v, hv0, hvv, -⟩ := hC j k hk
-    exact ⟨v, hv0, hvv⟩
-  have hwm : ∀ j, AEStronglyMeasurable (fun x => (w j).value x)
-      (volume.restrict (Ω : Set (Fin n → ℝ))) := fun j => Lp.aestronglyMeasurable _
-  have hum : AEStronglyMeasurable u (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    aestronglyMeasurable_of_tendsto_ae atTop hwm hu
-  -- reduction to `∀ ε > 0, eventually < ε`
-  have hnn : ∀ j, 0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)),
-      {x | (w j).value x < M}.indicator (fun x => (ρP j x : ℝ)) x := fun j =>
-    integral_nonneg fun x => Set.indicator_nonneg (fun x _ => (ρP j x).2) x
-  refine tendsto_order.2 ⟨fun b hb => Eventually.of_forall fun j => lt_of_lt_of_le hb (hnn j),
-    fun ε hε => ?_⟩
-  set η : ℝ := ε / 8 with hηdef
-  have hη : 0 < η := by positivity
-  obtain ⟨K, hKc, hKΩ, hKp, hKμp, V, hVo, hKV, hVμm⟩ := hcar η hη
-  obtain ⟨χ, hχ, hχc, hχs, hχ01, r, hr, hχ1⟩ :=
-    DE1_exists_chi hKc (hVo.inter Ω.isOpen) (Set.subset_inter hKV hKΩ)
-  have hrΩ : Metric.thickening r K ⊆ (Ω : Set (Fin n → ℝ)) := fun x hx =>
-    (hχs (subset_tsupport _ (by
-      rw [Function.mem_support, hχ1 x hx]
-      norm_num))).2
-  obtain ⟨ψs, hψs⟩ := DE1_exists_psi hn0 hp hΩ hKc hKp hr hrΩ
-  have hK0 : (volume.restrict (Ω : Set (Fin n → ℝ))) K = 0 :=
-    measure_mono_null_ae (Eventually.of_forall fun _ h => h)
-      (Measure.restrict_le_self.absolutelyContinuous (DE1_volume_eq_zero_of_isPolar hKp))
-  have hχb : ∀ x, |χ x| ≤ 1 := fun x => abs_le.2 ⟨by linarith [hχ01 x], (hχ01 x).2⟩
+    {Eg : (Fin n → ℝ) → ℝ} (hEg : Integrable Eg (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hgl : MemLp (fun x => len (g x)) (ENNReal.ofReal (p / (p - 1)))
+      (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hum : AEStronglyMeasurable u (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {K : Set (Fin n → ℝ)} (hKc : IsCompact K)
+    (hK0 : (volume.restrict (Ω : Set (Fin n → ℝ))) K = 0)
+    {χ : (Fin n → ℝ) → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ)
+    (hχb : ∀ x, |χ x| ≤ 1) {r : ℝ} (hr : 0 < r)
+    (hrΩ : Metric.thickening r K ⊆ (Ω : Set (Fin n → ℝ)))
+    {ψs : ℕ → (Fin n → ℝ) → ℝ}
+    (hψs : ∀ m, ContDiff ℝ ∞ (ψs m) ∧ HasCompactSupport (ψs m) ∧
+      tsupport (ψs m) ⊆ Metric.thickening (r / ((m : ℝ) + 1)) K ∧
+      (∀ x, 0 ≤ ψs m x ∧ ψs m x ≤ 1) ∧
+      (∀ x ∈ K, ψs m x = 1) ∧
+      ∫⁻ x, ENNReal.ofReal (len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1)) ^ p) ≤
+        ENNReal.ofReal (1 / ((m : ℝ) + 1)))
+    {M η : ℝ} (hM0 : 0 < M) (hη : 0 < η) :
+    ∃ N₀ : ℕ, ∃ ψ : (Fin n → ℝ) → ℝ,
+      ContDiff ℝ ∞ ψ ∧ HasCompactSupport ψ ∧ tsupport ψ ⊆ Metric.thickening r K ∧
+      tsupport ψ ⊆ (Ω : Set (Fin n → ℝ)) ∧ (∀ x, 0 ≤ ψ x ∧ ψ x ≤ 1) ∧
+      (∀ x ∈ K, ψ x = 1) ∧
+      (∀ N : ℕ, Continuous (fun t : ℝ => max (-1) (min 0 (t + (N : ℝ))))) ∧
+      (∀ (N : ℕ) (t : ℝ), |max (-1) (min 0 (t + (N : ℝ)))| ≤ 1) ∧
+      Continuous (fun t : ℝ => max 0 (min (min 1 (t + (N₀ : ℝ) + 2)) (M + 1 - t))) ∧
+      (∀ t, |max 0 (min (min 1 (t + (N₀ : ℝ) + 2)) (M + 1 - t))| ≤ 1) ∧
+      |((∫ x in (Ω : Set (Fin n → ℝ)), f x * (max (-1) (min 0 (u x + (N₀ : ℝ))) * χ x)) +
+        (∫ x in (Ω : Set (Fin n → ℝ)), max (-1) (min 0 (u x + (N₀ : ℝ))) *
+          dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1))) +
+        ∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (1 - (N₀ : ℝ) - u x)) * Eg x)| < η ∧
+      |((∫ x in (Ω : Set (Fin n → ℝ)), f x * (max (-1) (min 0 (u x + ((N₀ : ℝ) + 1))) * χ x)) +
+        (∫ x in (Ω : Set (Fin n → ℝ)), max (-1) (min 0 (u x + ((N₀ : ℝ) + 1))) *
+          dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1))) +
+        ∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (1 - ((N₀ : ℝ) + 1) - u x)) * Eg x)| < η ∧
+      |((∫ x in (Ω : Set (Fin n → ℝ)), ψ x * Eg x) +
+        (∫ x in (Ω : Set (Fin n → ℝ)),
+          max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) *
+            dot (a x (G x) - g x) (fun i => fderiv ℝ ψ x (Pi.single i 1)))) -
+        ∫ x in (Ω : Set (Fin n → ℝ)),
+          f x * (max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) * ψ x)| < η := by
   -- the far-tail level `L = N₀`
   obtain ⟨hIχ, -, -⟩ := DE1_tendsto_flux_sub hn hΩ hp hpn ha hΛ hk₀ hgrow hC hu hG hg
     (h := fun _ => (1 : ℝ)) continuous_const (Ch := 1) (fun _ => by norm_num) hχ hχc
@@ -317,6 +257,159 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
   have hψth : tsupport ψ ⊆ Metric.thickening r K := hψsupp.trans (Metric.thickening_mono
     (div_le_self hr.le (by linarith [(Nat.cast_nonneg m₀ : (0 : ℝ) ≤ m₀)])) K)
   have hψΩ : tsupport ψ ⊆ (Ω : Set (Fin n → ℝ)) := hψth.trans hrΩ
+  exact ⟨N₀, ψ, hψ, hψc, hψth, hψΩ, hψ01, hψK, hθc, hθb, hSc, hSabs, hR0, hR1, hZ0⟩
+
+private theorem DE1_cutoff_integral_bound {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+    {μ : Measure ↥(Problem.dirichlet.carrier Ω)} [IsFiniteMeasure μ] {S : Set (Fin n → ℝ)}
+    {η : ℝ} (hη : 0 ≤ η) (hSm : MeasurableSet S)
+    {φ : (Fin n → ℝ) → ℝ} (hφ : Continuous φ)
+    (hφ0 : ∀ x, 0 ≤ φ x) (hφ1 : ∀ x, φ x ≤ 1) (hφS : ∀ x ∉ S, φ x = 0)
+    (hμ : μ (Subtype.val ⁻¹' S) ≤ ENNReal.ofReal η) :
+    (∫ x, φ (x : Fin n → ℝ) ∂μ) ≤ η := by
+  have hS : MeasurableSet (Subtype.val ⁻¹' S : Set ↥(Problem.dirichlet.carrier Ω)) :=
+    hSm.preimage measurable_subtype_coe
+  calc
+    _ ≤ ∫ x, (Subtype.val ⁻¹' S : Set ↥(Problem.dirichlet.carrier Ω)).indicator 1 x ∂μ := by
+      refine integral_mono (Integrable.of_bound
+        (hφ.comp continuous_subtype_val).aestronglyMeasurable 1
+        (ae_of_all _ fun x => by rw [Real.norm_of_nonneg (hφ0 _)]; exact hφ1 _))
+        ((integrable_const 1).indicator hS) (fun x => ?_)
+      by_cases hx : (x : Fin n → ℝ) ∈ S
+      · rw [Set.indicator_of_mem (show x ∈ Subtype.val ⁻¹' S from hx)]
+        exact hφ1 _
+      · rw [Set.indicator_of_notMem (show x ∉ Subtype.val ⁻¹' S from hx), hφS _ hx]
+    _ = μ.real (Subtype.val ⁻¹' S) := integral_indicator_one hS
+    _ ≤ η := ENNReal.toReal_le_of_le_ofReal hη hμ
+
+/-- Concentration of the positive approximate densities, for an abstract approximating scheme:
+`∫_{w_j < M} ρP_j → 0` for every `M > 0`. For `η > 0` take a compact polar `K` carrying `μp` up to
+`η`, with a neighbourhood of `μm`-measure `≤ η`, the smooth cutoff `χ` around `K` there, a far-tail
+level `L` (`DE1_tail_le` at `L` and `L + 1`, whose limits tend to `∫ χ dμm` as `L → ∞`) and a
+capacity cutoff `ψ ≤ χ` of `K` (`DE1_mid_le`, whose limit terms tend to `0` with the energy of
+`ψ`); `DE1_bad_le` bounds the bad mass by a sequence whose limit is at most `7 η`. -/
+theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
+    (hpn : p ≤ (n : ℝ)) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
+    {ν Λ : ℝ} (hν : 0 < ν) (hΛ : 0 < Λ) {k₀ : (Fin n → ℝ) → ℝ}
+    (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hcoer : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ,
+      ν * len z ^ p ≤ dot (a x z) z)
+    (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
+      ∀ z : Fin n → ℝ, len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1)))
+    {f : (Fin n → ℝ) → ℝ} (hf : Integrable f (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {fj : ℕ → (Fin n → ℝ) → ℝ}
+    (hfjm : ∀ j, AEStronglyMeasurable (fj j) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hfjle : ∀ j x, |fj j x| ≤ |f x|)
+    (hfjlim : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
+      Tendsto (fun j => fj j x) atTop (𝓝 (f x)))
+    {g : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hg : MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {μp μm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)}
+    {ρP ρM : ℕ → (Fin n → ℝ) → NNReal}
+    (hρPm : ∀ j, Measurable (ρP j)) (hρMm : ∀ j, Measurable (ρM j))
+    (hiP : ∀ j, Integrable (fun x => (ρP j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hiM : ∀ j, Integrable (fun x => (ρM j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hP : Tendsto (fun j => DE1_densityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
+    (hM : Tendsto (fun j => DE1_densityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
+    {w : ℕ → SobolevSpace Ω p}
+    (hw : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
+      Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))
+        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+      ∫ x in (Ω : Set (Fin n → ℝ)),
+          dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)) =
+        (∫ x in (Ω : Set (Fin n → ℝ)), (fj j x + (ρP j x : ℝ) - (ρM j x : ℝ)) * z.value x) +
+          ∫ x in (Ω : Set (Fin n → ℝ)), dot (g x) (WithLp.ofLp (z.grad x)))
+    {C : ℝ}
+    (hC : ∀ j (k : ℝ) (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
+      v.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk ((w j).value x)) ∧
+      ⇑v.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => if |(w j).value x| < k then (w j).grad x else 0) ∧
+      ‖v.grad‖ ^ p ≤ C * k)
+    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hu : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
+      Tendsto (fun j => (w j).value x) atTop (𝓝 (u x)))
+    (hG : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
+      Tendsto (fun j => WithLp.ofLp ((w j).grad x)) atTop (𝓝 (G x)))
+    (hUg : ∀ k : ℝ, 0 < k → ∃ V : SobolevSpace Ω p,
+      (fun x => WithLp.ofLp (V.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        {x | |u x| < k}.indicator G)
+    (hcar : ∀ η : ℝ, 0 < η → ∃ K : Set (Fin n → ℝ), IsCompact K ∧
+      K ⊆ (Ω : Set (Fin n → ℝ)) ∧ IsPolar p K ∧
+      (μp : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' K)ᶜ ≤ ENNReal.ofReal η ∧
+      ∃ V : Set (Fin n → ℝ), IsOpen V ∧ K ⊆ V ∧
+        (μm : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' V) ≤ ENNReal.ofReal η)
+    {M : ℝ} (hM0 : 0 < M) :
+    Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
+      {x | (w j).value x < M}.indicator (fun x => (ρP j x : ℝ)) x) atTop (𝓝 0) := by
+  have : IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    isFiniteMeasure_restrict.2 hΩ.measure_lt_top.ne
+  have hn0 : 0 < n := by omega
+  have hp0 : 0 < p := by linarith
+  -- the Young correction `E_g = c |g|^{p'}`
+  obtain ⟨cY, hcY0, hcY⟩ := DE1_young_eps hp hν
+  set Eg : (Fin n → ℝ) → ℝ := fun x => cY * len (g x) ^ (p / (p - 1)) with hEgdef
+  have hEg0 : ∀ x, 0 ≤ Eg x := fun x => mul_nonneg hcY0 (Real.rpow_nonneg (len_nonneg _) _)
+  have hgl : MemLp (fun x => len (g x)) (ENNReal.ofReal (p / (p - 1)))
+      (volume.restrict (Ω : Set (Fin n → ℝ))) := by
+    have hE := (EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap.comp_memLp' hg
+    exact hE.norm.ae_eq (Eventually.of_forall fun x => by
+      simp only
+      rw [norm_ofLp_eq_len]
+      rfl)
+  have hEg : Integrable Eg (volume.restrict (Ω : Set (Fin n → ℝ))) := by
+    have h1 := hgl.integrable_norm_rpow (ENNReal.ofReal_pos.2 (by
+      have : 0 < p - 1 := by linarith
+      positivity)).ne' ENNReal.ofReal_ne_top
+    rw [ENNReal.toReal_ofReal (by
+      have : 0 < p - 1 := by linarith
+      positivity)] at h1
+    exact (h1.const_mul cY).congr (Eventually.of_forall fun x => by
+      simp only [hEgdef, norm_len])
+  have hY : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ,
+      0 ≤ dot (a x z) z - dot (g x) z + Eg x := by
+    filter_upwards [hcoer] with x hx z
+    have h1 := hx z
+    have h2 := (abs_le.1 (abs_dot_le (g x) z)).2
+    have h3 := hcY (len z) (len (g x)) (len_nonneg _) (len_nonneg _)
+    simp only [hEgdef]
+    nlinarith
+  have hfj : ∀ j, Integrable (fj j) (volume.restrict (Ω : Set (Fin n → ℝ))) := fun j =>
+    hf.abs.mono' (hfjm j) (Eventually.of_forall fun x => by
+      rw [Real.norm_eq_abs]
+      exact hfjle j x)
+  have hT : ∀ j (k : ℝ) (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
+      v.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk ((w j).value x)) :=
+    fun j k hk => by
+    obtain ⟨v, hv0, hvv, -⟩ := hC j k hk
+    exact ⟨v, hv0, hvv⟩
+  have hwm : ∀ j, AEStronglyMeasurable (fun x => (w j).value x)
+      (volume.restrict (Ω : Set (Fin n → ℝ))) := fun j => Lp.aestronglyMeasurable _
+  have hum : AEStronglyMeasurable u (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    aestronglyMeasurable_of_tendsto_ae atTop hwm hu
+  -- reduction to `∀ ε > 0, eventually < ε`
+  have hnn : ∀ j, 0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)),
+      {x | (w j).value x < M}.indicator (fun x => (ρP j x : ℝ)) x := fun j =>
+    integral_nonneg fun x => Set.indicator_nonneg (fun x _ => (ρP j x).2) x
+  refine tendsto_order.2 ⟨fun b hb => Eventually.of_forall fun j => lt_of_lt_of_le hb (hnn j),
+    fun ε hε => ?_⟩
+  set η : ℝ := ε / 8 with hηdef
+  have hη : 0 < η := by positivity
+  obtain ⟨K, hKc, hKΩ, hKp, hKμp, V, hVo, hKV, hVμm⟩ := hcar η hη
+  obtain ⟨χ, hχ, hχc, hχs, hχ01, r, hr, hχ1⟩ :=
+    DE1_exists_chi hKc (hVo.inter Ω.isOpen) (Set.subset_inter hKV hKΩ)
+  have hrΩ : Metric.thickening r K ⊆ (Ω : Set (Fin n → ℝ)) := fun x hx =>
+    (hχs (subset_tsupport _ (by
+      rw [Function.mem_support, hχ1 x hx]
+      norm_num))).2
+  obtain ⟨ψs, hψs⟩ := DE1_exists_psi hn0 hp hΩ hKc hKp hr hrΩ
+  have hK0 : (volume.restrict (Ω : Set (Fin n → ℝ))) K = 0 :=
+    measure_mono_null_ae (Eventually.of_forall fun _ h => h)
+      (Measure.restrict_le_self.absolutelyContinuous (DE1_volume_eq_zero_of_isPolar hKp))
+  have hχb : ∀ x, |χ x| ≤ 1 := fun x => abs_le.2 ⟨by linarith [hχ01 x], (hχ01 x).2⟩
+  obtain ⟨N₀, ψ, hψ, hψc, hψth, hψΩ, hψ01, hψK, hθc, hθb, hSc, hSabs, hR0, hR1, hZ0⟩ :=
+    DE1_choose_tail_cutoffs hn hΩ hp hpn ha hΛ hk₀ hgrow hf hg hC hu hG hUg
+      hEg hgl hum hKc hK0 hχ hχc hχb hr hrΩ hψs hM0 hη
+  have hL0 : (0 : ℝ) ≤ (N₀ : ℝ) := Nat.cast_nonneg _
   have hψχ : ∀ x, ψ x ≤ χ x := fun x => by
     by_cases hx : x ∈ tsupport ψ
     · rw [hχ1 x (hψth hx)]
@@ -325,49 +418,15 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
       exact (hχ01 x).1
   have hψb : ∀ x, |ψ x| ≤ 1 := fun x => abs_le.2 ⟨by linarith [hψ01 x], (hψ01 x).2⟩
   -- the measure side
-  have hT1 : ∫ x, (1 - ψ (x : Fin n → ℝ)) ∂(μp : Measure ↥(Problem.dirichlet.carrier Ω)) ≤ η := by
-    have hKm : MeasurableSet (Subtype.val ⁻¹' K : Set ↥(Problem.dirichlet.carrier Ω))ᶜ :=
-      (hKc.isClosed.measurableSet.preimage measurable_subtype_coe).compl
-    calc ∫ x, (1 - ψ (x : Fin n → ℝ)) ∂(μp : Measure ↥(Problem.dirichlet.carrier Ω))
-        ≤ ∫ x, (Subtype.val ⁻¹' K : Set ↥(Problem.dirichlet.carrier Ω))ᶜ.indicator 1 x
-            ∂(μp : Measure ↥(Problem.dirichlet.carrier Ω)) := by
-          refine integral_mono (Integrable.of_bound ((continuous_const.sub
-            (hψ.continuous.comp continuous_subtype_val)).aestronglyMeasurable) 1
-            (Eventually.of_forall fun x => ?_)) ((integrable_const 1).indicator hKm) fun x => ?_
-          · rw [Real.norm_eq_abs, abs_le]
-            constructor <;> linarith [hψ01 (x : Fin n → ℝ)]
-          · by_cases hx : x ∈ (Subtype.val ⁻¹' K : Set ↥(Problem.dirichlet.carrier Ω))ᶜ
-            · rw [Set.indicator_of_mem hx]
-              simp only [Pi.one_apply]
-              linarith [(hψ01 (x : Fin n → ℝ)).1]
-            · rw [Set.indicator_of_notMem hx]
-              rw [Set.mem_compl_iff, not_not] at hx
-              rw [hψK _ hx]
-              simp
-      _ = (μp : Measure ↥(Problem.dirichlet.carrier Ω)).real
-            (Subtype.val ⁻¹' K : Set ↥(Problem.dirichlet.carrier Ω))ᶜ := integral_indicator_one hKm
-      _ ≤ η := ENNReal.toReal_le_of_le_ofReal hη.le hKμp
-  have hχμ : ∫ x, χ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) ≤ η := by
-    have hVm : MeasurableSet (Subtype.val ⁻¹' V : Set ↥(Problem.dirichlet.carrier Ω)) :=
-      hVo.measurableSet.preimage measurable_subtype_coe
-    calc ∫ x, χ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω))
-        ≤ ∫ x, (Subtype.val ⁻¹' V : Set ↥(Problem.dirichlet.carrier Ω)).indicator 1 x
-            ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) := by
-          refine integral_mono (Integrable.of_bound
-            ((hχ.continuous.comp continuous_subtype_val).aestronglyMeasurable) 1
-            (Eventually.of_forall fun x => ?_)) ((integrable_const 1).indicator hVm) fun x => ?_
-          · rw [Real.norm_eq_abs]
-            exact hχb _
-          · by_cases hx : x ∈ (Subtype.val ⁻¹' V : Set ↥(Problem.dirichlet.carrier Ω))
-            · rw [Set.indicator_of_mem hx]
-              exact (hχ01 _).2
-            · rw [Set.indicator_of_notMem hx]
-              have hnot : (x : Fin n → ℝ) ∉ tsupport χ := fun h => hx (hχs h).1
-              simp only
-              rw [image_eq_zero_of_notMem_tsupport hnot]
-      _ = (μm : Measure ↥(Problem.dirichlet.carrier Ω)).real
-            (Subtype.val ⁻¹' V : Set ↥(Problem.dirichlet.carrier Ω)) := integral_indicator_one hVm
-      _ ≤ η := ENNReal.toReal_le_of_le_ofReal hη.le hVμm
+  have hT1 := DE1_cutoff_integral_bound (φ := fun x => 1 - ψ x) hη.le
+    hKc.isClosed.measurableSet.compl
+    (continuous_const.sub hψ.continuous) (fun x => by linarith [(hψ01 x).2])
+    (fun x => by linarith [(hψ01 x).1])
+    (fun x hx => sub_eq_zero.mpr (hψK x (by simpa using hx)).symm)
+    hKμp
+  have hχμ := DE1_cutoff_integral_bound hη.le hVo.measurableSet hχ.continuous
+    (fun x => (hχ01 x).1) (fun x => (hχ01 x).2)
+    (fun x hx => image_eq_zero_of_notMem_tsupport (fun h => hx (hχs h).1)) hVμm
   have hψμ : ∫ x, ψ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) ≤
       ∫ x, χ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) :=
     integral_mono (Integrable.of_bound ((hψ.continuous.comp
@@ -452,7 +511,7 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     (DE1_bad_le hΩ hp ha hk₀ hgrow hg hEg hEg0 hY (hfj j) (hiP j) (hiM j) (w j) (hw j) (hT j)
       hχ hχc (hχs.trans Set.inter_subset_right) hχ01 hψ hψc hψΩ hψ01 hψχ hL0 hM0) hj
   rw [abs_lt] at hR0 hR1 hZ0
-  linarith [hR0.2, hR1.2, hZ0.2]
+  linarith [hR0.2, hR1.2, hZ0.2, hηdef]
 
 /-- `dot (-ξ) η = -dot ξ η`. -/
 theorem DE1_dot_neg_left {n : ℕ} (ξ η : Fin n → ℝ) : dot (-ξ) η = -dot ξ η := by

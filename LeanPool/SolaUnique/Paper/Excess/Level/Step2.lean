@@ -290,6 +290,78 @@ private theorem product_rep {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Opens
       exact hn (Or.inr (Or.inr ⟨hx.1, hh⟩))
     exact hx.2 (show f x = g (F x) * φ x by rw [e₁, e₂, e₃])
 
+private theorem lower_level_cutoff {ℓ δ k : ℝ} (hℓ : 0 ≤ ℓ) (hδ : 0 < δ) (hδk : δ ≤ k)
+    (hk₀ : 0 < k) :
+    let g (t : ℝ) := DL1_cut (-ℓ) (-ℓ + δ) (-t)
+    LipschitzWith (Real.toNNReal (-ℓ + δ - (-ℓ))⁻¹) g ∧
+      (∀ t, 0 ≤ g t) ∧ (∀ t, |g t| ≤ 1) ∧
+      (∀ {t}, ℓ ≤ t → g t = 0) ∧ (∀ {t}, ℓ < t → deriv g t = 0) ∧
+      (∀ {t}, t ≤ ℓ - δ → g (trunc k hk₀ t) = 1) := by
+  intro g
+  have hδ' : -ℓ < -ℓ + δ := by linarith
+  have hNeg : LipschitzWith 1 (fun t : ℝ => -t) := LipschitzWith.id.neg
+  have hLip : LipschitzWith (Real.toNNReal (-ℓ + δ - (-ℓ))⁻¹) g := by
+    simpa only [mul_one, Function.comp_def, g] using (DL1_lipschitz_cut hδ').comp hNeg
+  have hgNonneg (t : ℝ) : 0 ≤ g t := DL1_cut_nonneg _ _ _
+  have hgB (t : ℝ) : |g t| ≤ 1 := by
+    rw [abs_of_nonneg (hgNonneg t)]
+    exact DL1_cut_le_one _ _ _
+  have hgZero {t : ℝ} (ht : ℓ ≤ t) : g t = 0 :=
+    DL1_cut_of_le hδ' (by linarith)
+  have hgDeriv {t : ℝ} (ht : ℓ < t) : deriv g t = 0 := by
+    have heft : g =ᶠ[𝓝 t] fun _ => 0 := by
+      filter_upwards [Ioi_mem_nhds ht] with r hr
+      exact hgZero hr.le
+    exact ((hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq heft).deriv
+  have hOne {t : ℝ} (ht : t ≤ ℓ - δ) : g (trunc k hk₀ t) = 1 := by
+    apply DL1_cut_of_ge hδ'
+    change -ℓ + δ ≤ -(max (-k) (min t k))
+    have hmax : max (-k) (min t k) ≤ ℓ - δ :=
+      max_le (by linarith) ((min_le_left _ _).trans ht)
+    linarith
+  exact ⟨hLip, hgNonneg, hgB, @hgZero, @hgDeriv, @hOne⟩
+
+private theorem variation_bound_difference {X : Type*} [MeasurableSpace X]
+    (m : SignedMeasure X) (ς : Measure X) [IsFiniteMeasure ς] :
+    ς ≤ m.variation + (m - ς.toSignedMeasure).variation := by
+  have h : m - (m - ς.toSignedMeasure) = ς.toSignedMeasure := sub_sub_cancel _ _
+  simpa only [h, Measure.variation_toSignedMeasure] using
+    (VectorMeasure.variation_sub_le (μ := m) (ν := m - ς.toSignedMeasure))
+
+private theorem measure_eq_zero_of_variation_bound {X : Type*} [MeasurableSpace X]
+    {μ m σ M : Measure X} {E : Set X} (h : μ ≤ m + σ) (hm : m ≤ M)
+    (hM : M E = 0) (hσ : σ E = 0) : μ E = 0 := by
+  exact le_antisymm ((h E).trans (by
+    rw [add_apply, hσ, add_zero]
+    exact (hm E).trans_eq hM)) bot_le
+
+private theorem smooth_test_signed_integrable {n : ℕ} {P : Problem}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ) (σ : SignedMeasure ↥(P.carrier Ω)) :
+    σ.Integrable (fun x => φ (x : Fin n → ℝ)) := by
+  let X := ↥(P.carrier Ω)
+  have hbounded (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ) :
+      ∃ D : ℝ, ∀ x : X, ‖φ (x : Fin n → ℝ)‖ ≤ D := by
+    have hφc : Continuous φ := by
+      cases P
+      · exact hφ.1.continuous
+      · exact (show ContDiff ℝ ∞ φ from hφ).continuous
+    obtain ⟨D, hD⟩ := hΩb.isCompact_closure.exists_bound_of_continuousOn hφc.continuousOn
+    refine ⟨D, fun x => hD _ ?_⟩
+    have hx := x.property
+    cases P
+    · exact subset_closure hx
+    · exact hx
+  obtain ⟨D, hD⟩ := hbounded φ hφ
+  have hm : Measurable φ := by
+    cases P
+    · exact hφ.1.continuous.measurable
+    · exact (show ContDiff ℝ ∞ φ from hφ).continuous.measurable
+  let : IsFiniteMeasure σ.variation := σ.totalVariation_eq_variation ▸
+    inferInstanceAs (IsFiniteMeasure σ.totalVariation)
+  exact Integrable.mono' (integrable_const D)
+    (hm.comp measurable_subtype_coe).aestronglyMeasurable (ae_of_all _ hD)
+
 /-- `lem:level#step2`: `𝒯 = m_k ⌞ {ū̃ > ℓ} - ς_ℓ` is an energy measure,
 `ς_ℓ` does not charge polar sets, the identity for `w ∈ V ∩ L^∞(Ω)`, and `ς_ℓ({ū̃ < ℓ}) = 0`. -/
 theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
@@ -396,29 +468,8 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
   have hA : MeasurableSet A := measurableSet_lt measurable_const hf₀
   have hsplit : mA = mstar.restrict B + (m k).restrict C :=
     split_upper_restriction hf₀ (by positivity) hk (m k) mstar (_hmstar k hk₀)
-  have hbounded (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ) :
-      ∃ D : ℝ, ∀ x : X, ‖φ (x : Fin n → ℝ)‖ ≤ D := by
-    have hφc : Continuous φ := by
-      cases P
-      · exact hφ.1.continuous
-      · exact (show ContDiff ℝ ∞ φ from hφ).continuous
-    obtain ⟨D, hD⟩ := hΩb.isCompact_closure.exists_bound_of_continuousOn hφc.continuousOn
-    refine ⟨D, fun x => hD _ ?_⟩
-    have hx := x.property
-    cases P
-    · exact subset_closure hx
-    · exact hx
   have hIntegrable (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ)
-      (σ : SignedMeasure X) : σ.Integrable (fun x => φ (x : Fin n → ℝ)) := by
-    obtain ⟨D, hD⟩ := hbounded φ hφ
-    have hm : Measurable φ := by
-      cases P
-      · exact hφ.1.continuous.measurable
-      · exact (show ContDiff ℝ ∞ φ from hφ).continuous.measurable
-    let : IsFiniteMeasure σ.variation := σ.totalVariation_eq_variation ▸
-      inferInstanceAs (IsFiniteMeasure σ.totalVariation)
-    exact Integrable.mono' (integrable_const D)
-      (hm.comp measurable_subtype_coe).aestronglyMeasurable (ae_of_all _ hD)
+      (σ : SignedMeasure X) := smooth_test_signed_integrable hΩb φ hφ σ
   have hEq : ∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →
       (∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
         (fun i => fderiv ℝ φ x (Pi.single i 1))) = ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•σ := by
@@ -437,23 +488,16 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
   have hEnergyProps := (energylem_measure Ω hΩb _hΩc hΩL p hp hpn).1
   obtain ⟨hSigmapolar, _, hSigmaact⟩ := hEnergyProps P σ hEnergy
   obtain ⟨hmpolar, _, hmact⟩ := hEnergyProps P (m k) hEnergyM
-  have hVars : ς ≤ mA.variation + σ.variation := by
-    have h : mA - σ = ς.toSignedMeasure := sub_sub_cancel _ _
-    simpa only [h, Measure.variation_toSignedMeasure] using
-      (VectorMeasure.variation_sub_le (μ := mA) (ν := σ))
+  have hVars : ς ≤ mA.variation + σ.variation := variation_bound_difference mA ς
   have hRest : mA.variation ≤ (m k).variation :=
     VectorMeasure.variation_restrict_le.trans Measure.restrict_le_self
   have hςpolar (E : Set X) (hE : MeasurableSet E) (hpol : IsPolar p (Subtype.val '' E)) :
       ς E = 0 := by
-    have hmZ : (m k).variation E = 0 := by
-      rw [← SignedMeasure.totalVariation_eq_variation]
-      exact hmpolar E hE hpol
-    have hSigmaZ : σ.variation E = 0 := by
-      rw [← SignedMeasure.totalVariation_eq_variation]
-      exact hSigmapolar E hE hpol
-    exact le_antisymm ((hVars E).trans (by
-      rw [add_apply, hSigmaZ, add_zero]
-      exact (hRest E).trans_eq hmZ)) bot_le
+    have hmZ : (m k).variation E = 0 :=
+      (SignedMeasure.totalVariation_eq_variation (m k)) ▸ hmpolar E hE hpol
+    have hSigmaZ : σ.variation E = 0 :=
+      (SignedMeasure.totalVariation_eq_variation σ) ▸ hSigmapolar E hE hpol
+    exact measure_eq_zero_of_variation_bound hVars hRest hmZ hSigmaZ
   have hWT (w : ↥(P.testSubmodule Ω p)) (hw : MemLp (w : SobolevSpace Ω p).value ⊤ μ)
       (f : (Fin n → ℝ) → ℝ) (hf : IsQuasiRepOn p P Ω hΩb hΩL w f) :
       Integrable (fun x : X => f x) ς ∧ mA.Integrable (fun x : X => f x) ∧
@@ -504,21 +548,11 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
     obtain ⟨φ, hφ, hφc, hφs, hφr, U, _, hKU, _, hφone⟩ :=
       exists_smooth_cutoff_eq_one hG (hK.image continuous_subtype_val) hKG
     let g (t : ℝ) := DL1_cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-t)
-    have hδ' : -(ℓ : ℝ) < -(ℓ : ℝ) + δ := by linarith
-    have hNeg : LipschitzWith 1 (fun t : ℝ => -t) := LipschitzWith.id.neg
-    have hLip : LipschitzWith (Real.toNNReal (-(ℓ : ℝ) + δ - (-(ℓ : ℝ)))⁻¹) g := by
-      simpa only [mul_one, Function.comp_def, g] using (DL1_lipschitz_cut hδ').comp hNeg
-    have hgNonneg (t : ℝ) : 0 ≤ g t := DL1_cut_nonneg _ _ _
-    have hgB (t : ℝ) : |g t| ≤ 1 := by
-      rw [abs_of_nonneg (hgNonneg t)]
-      exact DL1_cut_le_one _ _ _
-    have hgZero {t : ℝ} (ht : (ℓ : ℝ) ≤ t) : g t = 0 :=
-      DL1_cut_of_le hδ' (by linarith)
-    have hgDeriv {t : ℝ} (ht : (ℓ : ℝ) < t) : deriv g t = 0 := by
-      have heft : g =ᶠ[𝓝 t] fun _ => 0 := by
-        filter_upwards [Ioi_mem_nhds ht] with r hr
-        exact hgZero hr.le
-      exact ((hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq heft).deriv
+    obtain ⟨hLip, hgNonneg, hgB, hgZero, hgDeriv, hOne⟩ :=
+      lower_level_cutoff (ℓ := (ℓ : ℝ)) (by positivity) hδ hδk hk₀
+    change ∀ {t}, (ℓ : ℝ) ≤ t → g t = 0 at hgZero
+    change ∀ {t}, (ℓ : ℝ) < t → deriv g t = 0 at hgDeriv
+    change ∀ {t}, t ≤ (ℓ : ℝ) - δ → g (trunc k hk₀ t) = 1 at hOne
     have hφB : MemLp φ ⊤ μ :=
       MemLp.of_bound hφ.continuous.aestronglyMeasurable 1 (ae_of_all _ fun x => by
         rw [Real.norm_eq_abs, abs_of_nonneg (hφr x).1]
@@ -565,8 +599,9 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
         exact ae_restrict_mem hA
       filter_upwards [hfA, hae] with x hx hxA
       have huℓ : (ℓ : ℝ) < ut x := hxA
-      rw [hx, hgZero (htruncGe _ huℓ.le), zero_mul]
-      rfl
+      rw [hx]
+      change g (trunc k hk₀ (ut x)) * φ x = 0
+      rw [hgZero (htruncGe _ huℓ.le), zero_mul]
     have he' : (∫ x, dot (a x (WithLp.ofLp (Y.grad x)))
         (WithLp.ofLp (Z.grad x)) ∂μ) = 0 := by
       apply integral_eq_zero_of_ae
@@ -575,7 +610,11 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       · have ht' : (ℓ : ℝ) < trunc k hk₀ (u x) := by
           change (ℓ : ℝ) < max (-k) (min (u x) k)
           exact (lt_min h hk).trans_le (le_max_right _ _)
-        simp [hz, ht, hgZero ht'.le, hgDeriv ht', dot]
+        have h0 : DL1_cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-trunc k hk₀ (u x)) = 0 :=
+          hgZero ht'.le
+        have hd : deriv (fun t => DL1_cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-t))
+            (trunc k hk₀ (u x)) = 0 := hgDeriv ht'
+        simp [hz, ht, h0, hd, dot]
       · have hz' : Y.value x = 0 := by
           rw [hx, max_eq_right (sub_nonpos.2 ((min_le_left _ _).trans (le_of_not_gt h)))]
         simp [hy hz', ha0, dot]
@@ -586,16 +625,10 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
     have hAE : ∀ᵐ x : X ∂ς, g (Ft x) * φ x = 0 := by
       apply (integral_eq_zero_iff_of_nonneg (fun x : X => mul_nonneg (hgNonneg _) (hφr x).1) hInt).1
       rwa [← integral_congr_ae hfς]
-    have hOne {t : ℝ} (ht : t ≤ ℓ - δ) : g (trunc k hk₀ t) = 1 := by
-      apply DL1_cut_of_ge hδ'
-      change -(ℓ : ℝ) + δ ≤ -(max (-k) (min t k))
-      have hmax : max (-k) (min t k) ≤ (ℓ : ℝ) - δ :=
-        max_le (by linarith) ((min_le_left _ _).trans ht)
-      linarith
     have hKzero : ς K = 0 := by
       refine measure_mono_null (fun x hxK => ?_) (ae_iff.1 hAE)
       have hxS : ut x ≤ (ℓ : ℝ) - δ := hKS hxK
-      change g (Ft x) * φ x ≠ 0
+      change g (trunc k hk₀ (ut x)) * φ x ≠ 0
       rw [hOne hxS, hφone _ (hKU ⟨x, hxK, rfl⟩), mul_one]
       exact one_ne_zero
     exact hKpos.ne' hKzero

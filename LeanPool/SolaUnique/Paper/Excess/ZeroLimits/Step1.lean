@@ -471,7 +471,6 @@ theorem lem_zero_limits.step1 (P : Problem) (Ω : TopologicalSpace.Opens (Fin n 
         exact (hi.aestronglyMeasurable.indicator₀ hm).congr (ae_of_all _ fun x => by
           by_cases hx : |U.value x| < k <;> simp [Set.indicator, hx])
       · by_cases hx : |U.value x| < k <;> simp [hx, Real.norm_eq_abs]
-
     refine ⟨hBi, ?_⟩
     have hI := tendsto_integral_of_dominated_convergence
       (fun x => |dot (A x) (Dφ x)|) hFm hi.abs hFd hFa
