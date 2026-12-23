@@ -7,6 +7,7 @@ Authors: Greg Partin
 module
 
 public import LeanPool.C19LightDeflection.CarrierEnergy
+public import LeanPool.C19LightDeflection.FlightReturn
 
 /-
 Upstream license for the imported material

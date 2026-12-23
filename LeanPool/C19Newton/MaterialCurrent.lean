@@ -7,6 +7,7 @@ module
 
 public import LeanPool.LatticeDiracDerivation.Core.ExteriorArea
 public import LeanPool.LatticeDiracDerivation.Core.C19Geometry
+public import LeanPool.LatticeDiracDerivation.Gauge.MatterPhase
 
 /-! # MaterialCurrent -/
 
@@ -34,12 +35,20 @@ variable {Site : Type}
 def areaField (state : LeanDirac.State Site) (i : Site) : LeanDirac.C3 :=
   LeanDirac.wedge (state.chi i) (state.psi i)
 
-/-- The signed material current on a directed weighted native bond. -/
+/-- The signed native material current, twice the directed action flux. -/
 def nativeBondCurrent (edge : LeanDirac.Bond Site)
     (state : LeanDirac.State Site) : ℝ :=
-  -(2 * edge.weight / LeanDirac.chi0 ^ 2) *
-    (LeanDirac.inner (areaField state edge.source)
-      (areaField state edge.target)).im
+  2 * LeanGauge.Matter.flux state edge
+
+theorem nativeBondCurrent_eq_inner (edge : LeanDirac.Bond Site)
+    (state : LeanDirac.State Site) :
+    nativeBondCurrent edge state =
+      -(2 * edge.weight / LeanDirac.chi0 ^ 2) *
+        (LeanDirac.inner (areaField state edge.source)
+          (areaField state edge.target)).im := by
+  simp only [nativeBondCurrent, LeanGauge.Matter.flux, LeanGauge.Matter.cross, LeanGauge.area,
+    LeanDirac.inner, areaField, LeanDirac.chi0, Complex.im_sum]
+  ring
 
 theorem inner_swap_conj (u v : LeanDirac.C3) :
     LeanDirac.inner v u = star (LeanDirac.inner u v) := by
@@ -55,7 +64,7 @@ theorem nativeBondCurrent_reverse
     (htarget : reverse.target = edge.source)
     (hweight : reverse.weight = edge.weight) :
     nativeBondCurrent reverse state = -nativeBondCurrent edge state := by
-  unfold nativeBondCurrent
+  simp only [nativeBondCurrent_eq_inner]
   rw [hsource, htarget, hweight]
   rw [inner_swap_conj]
   simp only [Complex.star_def, Complex.conj_im]
@@ -68,7 +77,7 @@ theorem nativeBondCurrent_zero_of_real_multiple
     (hmultiple : areaField state edge.target =
       fun component => (r : ℂ) * areaField state edge.source component) :
     nativeBondCurrent edge state = 0 := by
-  unfold nativeBondCurrent
+  simp only [nativeBondCurrent_eq_inner]
   have hinner : LeanDirac.inner (areaField state edge.source)
       (areaField state edge.target) =
       (r : ℂ) * LeanDirac.density (areaField state edge.source) := by

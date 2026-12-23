@@ -7,6 +7,7 @@ Authors: Greg Partin
 module
 
 public import LeanPool.C19LightDeflection.CarrierEnergy
+public import LeanPool.C19LightDeflection.FlightReturn
 meta import LeanPoolLinters.Challenge
 
 /-! # Finite transfer and criteria for persistence -/

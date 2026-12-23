@@ -5,7 +5,11 @@ Authors: G. D. Partin
 -/
 module
 
-public import LeanPool.C19Newton.MaterialCurrent
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! # Continuity -/
 

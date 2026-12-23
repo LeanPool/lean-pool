@@ -19,28 +19,17 @@ namespace LeanNewton
 open LeanDirac
 
 /-- Same chi clock sector, but with no relative Psi phase between the sites. -/
-def twoSiteAlignedState : State Bool where
-  chi := fun _ => basis 0
-  psi := fun _ => basis 1
+def twoSiteAlignedState : State Bool :=
+  twoSitePhaseState 1
 
 theorem two_site_aligned_clock_sector_eq_twisted :
     (fun site => density (twoSiteAlignedState.chi site)) =
       (fun site => density (twoSiteState.chi site)) := by
-  funext site
   rfl
 
 theorem two_site_aligned_native_moment_zero :
     directedCurrentMoment twoSiteGeometry twoSiteAlignedState twoSiteCoordinate = 0 := by
-  unfold directedCurrentMoment
-  apply Finset.sum_eq_zero
-  intro site hsite
-  apply Finset.sum_eq_zero
-  intro direction hdirection
-  apply mul_eq_zero_of_right
-  apply nativeBondCurrent_zero_of_equal_area
-  unfold areaField twoSiteAlignedState twoSiteGeometry c19Bond
-  funext component
-  simp [wedge, basis]
+  simpa [twoSiteAlignedState] using two_site_phase_moment_formula 1
 
 theorem two_site_clock_sector_does_not_determine_action_moment :
     (fun site => density (twoSiteAlignedState.chi site)) =

@@ -92,15 +92,6 @@ public theorem problem_two_site_action_update_inward_current_witness :
         (c19Bond twoSiteGeometry)).psi false 1 ≠ 0 :=
   sorry
 
-public theorem problem_two_site_action_update_current_moment_variation_zero :
-    ∀ (h : ℝ),
-    directedCurrentMoment twoSiteGeometry
-        (LeanGauge.advance h (c19Bond twoSiteGeometry)
-          (twoSiteTurningPrevious h) twoSiteState)
-        twoSiteCoordinate -
-      directedCurrentMoment twoSiteGeometry twoSiteState twoSiteCoordinate = 0 :=
-  sorry
-
 public theorem problem_center_acceleration_inverse_square_of_clock_response :
     ∀ (K r : ℝ) (_hK : 0 < K) (_hr : 0 < r)
     (measuredAcceleration : ℝ → ℝ)

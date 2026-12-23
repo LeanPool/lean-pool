@@ -5,7 +5,7 @@ Authors: G. D. Partin
 -/
 module
 
-public import LeanPool.C19LightDeflection.FlightReturn
+public import LeanPool.C19LightDeflection.Energy
 
 /-! # CarrierEnergy -/
 

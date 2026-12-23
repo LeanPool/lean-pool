@@ -51,39 +51,17 @@ theorem directionCover (f : ℝ → ℝ) (t : ℤ) (w : Bond) (s : ℝ) (N : ℕ
 
 theorem directionZero {b : ℤ} (f : ℝ → ℝ) (sym : reflected b r.A = r.A) (t : ℤ) (N : ℕ) :
     direction r f t (offset b) 0 N = 0 := by
-  have x (n) : lit r 0 n = viewed b (lit r 0 n) := by
-    simpa only [lit,sym] using packetMirror r.a r.e r.A r.c (b:=b) (s:=0) (Or.inr rfl) n
-  have y (n) : blank r 0 n = viewed b (blank r 0 n) := by
-    simpa [blank,reflected] using packetMirror r.a r.e ∅ r.c (b:=b) (s:=0) (Or.inr rfl) n
   have refl (i d) : selected r f 0 N i d = selected r f 0 N (mirror b i) (flipDir d) := by
     unfold selected
     apply Finset.sum_congr rfl
     intro n _
     have a : stream (lit r 0) n i d = stream (lit r 0) n (mirror b i) (flipDir d) :=
-      Finset.sum_congr rfl fun k _ => currentMirror x n k i d
+      Finset.sum_congr rfl fun k _ => currentMirror (litReflection r sym) n k i d
     have c : stream (blank r 0) n i d = stream (blank r 0) n (mirror b i) (flipDir d) :=
-      Finset.sum_congr rfl fun k _ => currentMirror y n k i d
+      Finset.sum_congr rfl fun k _ => currentMirror (blankReflection r b) n k i d
     rw [a,c]
-  let R := reach r.A (N + 1)
-  let D := R ∪ reflected b R
-  have symD : reflected b D = D := by
-    simp [D,reflected,Finset.image_union,Finset.image_image,Function.comp_def,twice,
-      Finset.union_comm]
-  have cover : R ⊆ D := Finset.subset_union_left
-  rw [directionCover r f t _ _ _ cover]
-  apply eq_zero_of_neg_eq
-  conv_lhs => arg 1; arg 1; rw [← symD]
-  rw [plane,plane,reflected,Finset.sum_image (Function.Involutive.injective (twice b)).injOn,
-    ← Finset.sum_neg_distrib]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [← Finset.sum_neg_distrib]
-  symm
-  apply Fintype.sum_equiv flipDir
-  intro d
-  rw [← mirroredNeighbor,sameDepth,sameDepth,offset,offset,
-    ← mirroredNeighbor,armFlip,armFlip,← refl i d]
-  split <;> ring
+  exact (directionCover r f t _ _ _ Finset.subset_union_left).trans
+    (reflectedApertureZero (reach r.A (N + 1)) t _ refl)
 
 /-- The positive part of a scalar current. -/
 def plus (x : ℝ) := max x 0

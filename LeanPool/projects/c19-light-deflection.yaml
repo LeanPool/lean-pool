@@ -9,8 +9,9 @@ summary: A finite patch of a Maxwell carrier traveling along (0, 1, 1) meets a w
   penalty is bounded at each fixed cutoff. Persistence on a six-site detector assumes uniform
   reference and response bounds and a strict inequality involving the limit of the early inward
   magnitude divided by source strength as the strength tends to zero from above. The outgoing angle
-  remains open. A growing-aperture scan captures every crossing at finite time, and a balance for nonnegative
-  carrier energy separates native exchange from directed bond transport.
+  remains open. A growing-aperture scan captures the weighted, time-integrated crossing current summed
+  over all components after subtraction of the matching empty-launch control, and a balance for
+  nonnegative carrier energy separates native exchange from directed bond transport.
 branch: mathematical physics
 entry_module: LeanPool.C19LightDeflection
 authors:
@@ -63,7 +64,9 @@ main_results:
     the six-site cumulative reading stays negative from update two and converges to a negative limit
     for sufficiently small positive s.
 - declaration: LightDeflection.Dynamic.Flyby.complete
-  informal: At every finite cutoff the weighted detector-plane sum over any aperture containing the reachable patch equals the complete scan.
+  informal: At cutoff N, every aperture containing the reachable patch at N + 1 gives the same
+    weighted detector-plane sum of the time-integrated current over all components after subtraction
+    of the matching empty-launch control.
 - declaration: LightDeflection.Dynamic.Flyby.Carrier.balance
   informal: Under the native freely evolving update, the change in the nonnegative two-layer carrier energy equals local exchange plus the signed sum of bond flows.
 tags:

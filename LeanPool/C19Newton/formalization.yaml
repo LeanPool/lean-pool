@@ -37,7 +37,6 @@ status:
   - declaration: LeanNewton.two_site_clock_sector_does_not_determine_action_moment
   - declaration: LeanNewton.two_site_phase_family_not_closed_one_step
   - declaration: LeanNewton.two_site_action_update_inward_current_witness
-  - declaration: LeanNewton.two_site_action_update_current_moment_variation_zero
   - declaration: LeanNewton.center_acceleration_inverse_square_of_clock_response
 automation:
   methods:

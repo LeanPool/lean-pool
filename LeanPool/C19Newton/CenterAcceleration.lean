@@ -6,6 +6,9 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Newton.Continuity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! # CenterAcceleration -/
 

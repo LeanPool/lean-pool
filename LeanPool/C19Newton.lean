@@ -22,7 +22,6 @@ Main declarations: `LeanNewton.action_phase_charge_first_moment_increment`,
   `LeanNewton.two_site_clock_sector_does_not_determine_action_moment`,
   `LeanNewton.two_site_phase_family_not_closed_one_step`,
   `LeanNewton.two_site_action_update_inward_current_witness`,
-  `LeanNewton.two_site_action_update_current_moment_variation_zero`,
   `LeanNewton.center_acceleration_inverse_square_of_clock_response`
 Tags: mathematical-physics, lattice-dynamics, discrete-continuity
 MSC: 39A14, 81T25

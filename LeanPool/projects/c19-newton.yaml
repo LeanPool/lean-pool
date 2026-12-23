@@ -31,7 +31,6 @@ main_declarations:
 - LeanNewton.two_site_clock_sector_does_not_determine_action_moment
 - LeanNewton.two_site_phase_family_not_closed_one_step
 - LeanNewton.two_site_action_update_inward_current_witness
-- LeanNewton.two_site_action_update_current_moment_variation_zero
 - LeanNewton.center_acceleration_inverse_square_of_clock_response
 main_results:
 - declaration: LeanNewton.action_phase_charge_first_moment_increment
@@ -62,9 +61,6 @@ main_results:
   informal: For the inverse-prepared previous layer, the native update returns the two-site phase-twisted
     candidate with negative directed current moment and nonzero native matter acceleration. This is a
     finite witness, not a gravitational trajectory.
-- declaration: LeanNewton.two_site_action_update_current_moment_variation_zero
-  informal: The same inverse-prepared update has zero change of its directed area-current moment; a current
-    sign by itself does not determine its variation.
 - declaration: LeanNewton.center_acceleration_inverse_square_of_clock_response
   informal: For a positive preparation-independent response coefficient and a positive radius, an acceleration
     assumed to equal the clock response at every baseline has the negative inverse-square short-baseline
