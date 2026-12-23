@@ -187,6 +187,134 @@ theorem SR3_tendsto_eLpNorm {α E : Type*} [MeasurableSpace α] [NormedAddCommGr
 
 /-! ### The local `Lˢ` bound -/
 
+private theorem SR3_choose_exponent {n p s : ℝ} (hp : 2 < p) (hpn : 0 < n - p)
+    (hps : 0 < p - s) (hs0 : 0 < s)
+    (hq0 : s / (p - s) < n * (p - 1) / (n - p)) :
+    ∃ a : ℝ, 0 < a ∧ a < p - 1 ∧
+      (1 + a) * s / (p - s) < n * (p - 1) / (n - p) ∧
+      0 < (1 + a) * s / (p - s) ∧ 0 < p - 1 - a ∧
+      p - 1 - a < n * (p - 1) / (n - p) := by
+  have hq0pos := div_pos hs0 hps
+  obtain ⟨a, ha⟩ : ∃ a : ℝ, a = min ((p - 1) / 2)
+      ((n * (p - 1) / (n - p) - s / (p - s)) / (2 * (s / (p - s)))) := ⟨_, rfl⟩
+  have ha0 : 0 < a := by
+    rw [ha]
+    exact lt_min (by linarith) (div_pos (by linarith) (by linarith))
+  have hap : a < p - 1 := by
+    rw [ha]
+    exact (min_le_left _ _).trans_lt (by linarith)
+  have hqc : (1 + a) * s / (p - s) < n * (p - 1) / (n - p) := by
+    have e : (1 + a) * s / (p - s) = (1 + a) * (s / (p - s)) := by rw [mul_div_assoc]
+    rw [e]
+    have h2 : a * (s / (p - s)) ≤ (n * (p - 1) / (n - p) - s / (p - s)) / 2 := by
+      have h3 := mul_le_mul_of_nonneg_right (ha.trans_le (min_le_right _ _)) hq0pos.le
+      calc a * (s / (p - s)) ≤ (n * (p - 1) / (n - p) - s / (p - s)) /
+            (2 * (s / (p - s))) * (s / (p - s)) := h3
+        _ = (n * (p - 1) / (n - p) - s / (p - s)) / 2 := by
+            field_simp
+    nlinarith
+  have hq : 0 < (1 + a) * s / (p - s) := div_pos (mul_pos (by linarith) hs0) hps
+  have he : 0 < p - 1 - a := by linarith
+  have hec : p - 1 - a < n * (p - 1) / (n - p) := by
+    rw [lt_div_iff₀ hpn]
+    nlinarith
+  exact ⟨a, ha0, hap, hqc, hq, he, hec⟩
+
+private theorem SR3_memLp_of_weighted_caps {n : ℕ} {B : Set (Fin n → ℝ)}
+    {p s a m C0 R : ℝ} (hs0 : 0 < s) (hsp : s < p) (hq : 0 < (1 + a) * s / (p - s))
+    {u : (Fin n → ℝ) → EReal} {G : (Fin n → ℝ) → (Fin n → ℝ)} {K0 : ℕ}
+    (hv0 : ∀ K : ℕ, ∀ᵐ y ∂volume.restrict B,
+      0 ≤ (min (u y) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m)
+    (hvw : ∀ K : ℕ, ∀ᵐ y ∂volume.restrict B,
+      (min (u y) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m ≤ ‖(u y).toReal - m‖)
+    (hA : ∀ K : ℕ, ∫⁻ x in B,
+      ENNReal.ofReal (((min (u x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
+        len (if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p) ≤
+      ENNReal.ofReal (C0 * R))
+    (hwB : MemLp (fun x => ‖(u x).toReal - m‖) (ENNReal.ofReal ((1 + a) * s / (p - s)))
+      (volume.restrict B))
+    (hMfin : ENNReal.ofReal (C0 * R) + ∫⁻ x in B,
+      ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s))) < ⊤)
+    (hgB : ∀ K : ℕ, MemLp (fun x => if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)
+      (ENNReal.ofReal p) (volume.restrict B))
+    (hev : ∀ᵐ x ∂volume.restrict B, ∀ᶠ K in atTop, u x < (((K + K0 : ℕ) : ℝ) : EReal)) :
+    MemLp G (ENNReal.ofReal s) (volume.restrict B) := by
+  have hbound : ∀ K : ℕ, ∫⁻ x in B,
+      ‖(if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s ≤
+      ENNReal.ofReal (C0 * R) + ∫⁻ x in B,
+        ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s))) := by
+    intro K
+    have hvB := hv0 K
+    have hvwB := hvw K
+    calc ∫⁻ x in B,
+          ‖(if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s
+        ≤ ∫⁻ x in B,
+          (ENNReal.ofReal (((min (u x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
+            len (if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p) +
+          ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s)))) := by
+          refine lintegral_mono_ae ?_
+          filter_upwards [hvB, hvwB] with x hx hxw
+          have hU : 0 < (min (u x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1 := by linarith
+          have hsplit := PLaplace.rpow_le_weighted_rpow_add (a := a) hs0 hsp hU
+            (PLaplace.len_nonneg (if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0))
+          have hmono : ((min (u x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^
+              ((1 + a) * s / (p - s)) ≤ (‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s)) :=
+            Real.rpow_le_rpow hU.le (by linarith) hq.le
+          rw [← ENNReal.ofReal_add (mul_nonneg (Real.rpow_nonneg hU.le _)
+            (Real.rpow_nonneg (PLaplace.len_nonneg _) _)) (Real.rpow_nonneg (by positivity) _),
+            ← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hs0.le]
+          refine ENNReal.ofReal_le_ofReal ?_
+          refine (Real.rpow_le_rpow (norm_nonneg _) (PLaplace.norm_le_len _) hs0.le).trans ?_
+          linarith
+      _ = (∫⁻ x in B,
+          ENNReal.ofReal (((min (u x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
+            len (if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p)) +
+          ∫⁻ x in B,
+            ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s))) :=
+          lintegral_add_right' _ (((hwB.aestronglyMeasurable.aemeasurable.add_const 1).pow_const
+            _).ennreal_ofReal)
+      _ ≤ _ := add_le_add (hA K) le_rfl
+  have hGmeas : AEStronglyMeasurable G (volume.restrict B) := by
+    refine aestronglyMeasurable_of_tendsto_ae atTop (fun K => (hgB K).aestronglyMeasurable) ?_
+    filter_upwards [hev] with x hx
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [hx] with K hK
+    rw [ite_eq_left hK]
+  have hmonoK : ∀ x, Monotone fun K : ℕ =>
+      ‖(if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s := by
+    intro x K K' hKK'
+    simp only
+    split_ifs with h1 h2
+    · exact le_rfl
+    · exact absurd (h1.trans_le (EReal.coe_le_coe_iff.2 (Nat.cast_le.2 (by omega)))) h2
+    · rw [eNorm_zero, ENNReal.zero_rpow_of_pos hs0]
+      exact zero_le
+    · exact le_rfl
+  have hsupeq : ∀ᵐ x ∂(volume.restrict B), ‖G x‖ₑ ^ s =
+      ⨆ K : ℕ, ‖(if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s := by
+    filter_upwards [hev] with x hx
+    obtain ⟨K, hK⟩ := hx.exists
+    refine le_antisymm (le_iSup_of_le K (by rw [ite_eq_left hK])) (iSup_le fun K' => ?_)
+    split_ifs
+    · exact le_rfl
+    · rw [eNorm_zero, ENNReal.zero_rpow_of_pos hs0]
+      exact zero_le
+  have hint : ∫⁻ x in B, ‖G x‖ₑ ^ s ≤
+      ENNReal.ofReal (C0 * R) + ∫⁻ x in B,
+        ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s))) := by
+    rw [lintegral_congr_ae hsupeq, lintegral_iSup'
+      (fun K => (hgB K).aestronglyMeasurable.eNorm.pow_const s)
+      (ae_of_all _ fun x => hmonoK x)]
+    exact iSup_le hbound
+  have hs' : ENNReal.ofReal s ≠ 0 := by
+    rw [Ne, ENNReal.ofReal_eq_zero, not_le]
+    exact hs0
+  have hfinal : eLpNorm G (ENNReal.ofReal s) (volume.restrict B) < ⊤ := by
+    rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hs' ENNReal.ofReal_ne_top hGmeas,
+      ENNReal.toReal_ofReal hs0.le]
+    exact hint.trans_lt hMfin
+  exact hfinal
+
 /-- Around each point of `Q` there is a ball on which `G ∈ Lˢ`, `1 ≤ s < n(p-1)/(n-1)`, when
 every integer cap is a supersolution with gradient `1_{u < k} G`. -/
 theorem SR3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ}
@@ -217,30 +345,8 @@ theorem SR3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
     rw [div_lt_div_iff₀ hps hpn]
     have h1 : s * ((n : ℝ) - 1) < (n : ℝ) * (p - 1) := (lt_div_iff₀ hn1).1 hs
     nlinarith [mul_lt_mul_of_pos_left h1 (by linarith : (0 : ℝ) < p)]
-  have hq0pos : 0 < s / (p - s) := div_pos hs0 hps
-  obtain ⟨a, ha⟩ : ∃ a : ℝ, a = min ((p - 1) / 2)
-      (((n : ℝ) * (p - 1) / ((n : ℝ) - p) - s / (p - s)) / (2 * (s / (p - s)))) := ⟨_, rfl⟩
-  have ha0 : 0 < a := by
-    rw [ha]
-    exact lt_min (by linarith) (div_pos (by linarith) (by linarith))
-  have hap : a < p - 1 := by
-    rw [ha]
-    exact (min_le_left _ _).trans_lt (by linarith)
-  have hqc : (1 + a) * s / (p - s) < (n : ℝ) * (p - 1) / ((n : ℝ) - p) := by
-    have e : (1 + a) * s / (p - s) = (1 + a) * (s / (p - s)) := by rw [mul_div_assoc]
-    rw [e]
-    have h2 : a * (s / (p - s)) ≤ ((n : ℝ) * (p - 1) / ((n : ℝ) - p) - s / (p - s)) / 2 := by
-      have h3 := mul_le_mul_of_nonneg_right (ha.trans_le (min_le_right _ _)) hq0pos.le
-      calc a * (s / (p - s)) ≤ ((n : ℝ) * (p - 1) / ((n : ℝ) - p) - s / (p - s)) /
-            (2 * (s / (p - s))) * (s / (p - s)) := h3
-        _ = ((n : ℝ) * (p - 1) / ((n : ℝ) - p) - s / (p - s)) / 2 := by
-            field_simp
-    nlinarith
-  have hq : 0 < (1 + a) * s / (p - s) := div_pos (mul_pos (by linarith) hs0) hps
-  have he : 0 < p - 1 - a := by linarith
-  have hec : p - 1 - a < (n : ℝ) * (p - 1) / ((n : ℝ) - p) := by
-    rw [lt_div_iff₀ hpn]
-    nlinarith
+  obtain ⟨a, ha0, hap, hqc, hq, he, hec⟩ :=
+    SR3_choose_exponent hp.1 hpn hps hs0 hq0
   -- the balls
   obtain ⟨ε, hε, hεQ⟩ := Metric.isOpen_iff.1 Q.isOpen x0 hx0
   obtain ⟨r, hr_def⟩ : ∃ r : ℝ, r = ε / 4 := ⟨_, rfl⟩
@@ -404,41 +510,6 @@ theorem SR3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
   have hMfin : ENNReal.ofReal (C0 * R) + ∫⁻ x in (B : Set (Fin n → ℝ)),
       ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s))) < ⊤ :=
     ENNReal.add_lt_top.2 ⟨ENNReal.ofReal_lt_top, hqint.lintegral_lt_top⟩
-  have hbound : ∀ K : ℕ, ∫⁻ x in (B : Set (Fin n → ℝ)),
-      ‖(if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s ≤
-      ENNReal.ofReal (C0 * R) + ∫⁻ x in (B : Set (Fin n → ℝ)),
-        ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s))) := by
-    intro K
-    have hvB := ae_restrict_of_ae_restrict_of_subset hBW (hv0 K)
-    have hvwB := ae_restrict_of_ae_restrict_of_subset hBW (hvw K)
-    calc ∫⁻ x in (B : Set (Fin n → ℝ)),
-          ‖(if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s
-        ≤ ∫⁻ x in (B : Set (Fin n → ℝ)),
-          (ENNReal.ofReal (((min (u x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
-            len (if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p) +
-          ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s)))) := by
-          refine lintegral_mono_ae ?_
-          filter_upwards [hvB, hvwB] with x hx hxw
-          have hU : 0 < (min (u x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1 := by linarith
-          have hsplit := PLaplace.rpow_le_weighted_rpow_add (a := a) hs0 hsp hU
-            (PLaplace.len_nonneg (if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0))
-          have hmono : ((min (u x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^
-              ((1 + a) * s / (p - s)) ≤ (‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s)) :=
-            Real.rpow_le_rpow hU.le (by linarith) hq.le
-          rw [← ENNReal.ofReal_add (mul_nonneg (Real.rpow_nonneg hU.le _)
-            (Real.rpow_nonneg (PLaplace.len_nonneg _) _)) (Real.rpow_nonneg (by positivity) _),
-            ← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hs0.le]
-          refine ENNReal.ofReal_le_ofReal ?_
-          refine (Real.rpow_le_rpow (norm_nonneg _) (PLaplace.norm_le_len _) hs0.le).trans ?_
-          linarith
-      _ = (∫⁻ x in (B : Set (Fin n → ℝ)),
-          ENNReal.ofReal (((min (u x) (((K + K0 : ℕ) : ℝ) : EReal)).toReal + -m + 1) ^ (-a - 1) *
-            len (if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0) ^ p)) +
-          ∫⁻ x in (B : Set (Fin n → ℝ)),
-            ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s))) :=
-          lintegral_add_right' _ (((hwB.aestronglyMeasurable.aemeasurable.add_const 1).pow_const
-            _).ennreal_ofReal)
-      _ ≤ _ := add_le_add (hA K) le_rfl
   -- passage to the limit `K → ∞`
   have hgB : ∀ K : ℕ, MemLp (fun x => if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)
       (ENNReal.ofReal p) (volume.restrict (B : Set (Fin n → ℝ))) := fun K =>
@@ -452,46 +523,9 @@ theorem SR3_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ
       (tendsto_add_atTop_nat K0)).eventually_gt_atTop (u x).toReal] with K hK
     rw [← EReal.coe_toReal hxt hxb]
     exact EReal.coe_lt_coe_iff.2 hK
-  have hGmeas : AEStronglyMeasurable G (volume.restrict (B : Set (Fin n → ℝ))) := by
-    refine aestronglyMeasurable_of_tendsto_ae atTop (fun K => (hgB K).aestronglyMeasurable) ?_
-    filter_upwards [hev] with x hx
-    refine tendsto_const_nhds.congr' ?_
-    filter_upwards [hx] with K hK
-    rw [ite_eq_left hK]
-  have hmonoK : ∀ x, Monotone fun K : ℕ =>
-      ‖(if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s := by
-    intro x K K' hKK'
-    simp only
-    split_ifs with h1 h2
-    · exact le_rfl
-    · exact absurd (h1.trans_le (EReal.coe_le_coe_iff.2 (Nat.cast_le.2 (by omega)))) h2
-    · rw [eNorm_zero, ENNReal.zero_rpow_of_pos hs0]
-      exact zero_le
-    · exact le_rfl
-  have hsupeq : ∀ᵐ x ∂(volume.restrict (B : Set (Fin n → ℝ))), ‖G x‖ₑ ^ s =
-      ⨆ K : ℕ, ‖(if u x < (((K + K0 : ℕ) : ℝ) : EReal) then G x else 0)‖ₑ ^ s := by
-    filter_upwards [hev] with x hx
-    obtain ⟨K, hK⟩ := hx.exists
-    refine le_antisymm (le_iSup_of_le K (by rw [ite_eq_left hK])) (iSup_le fun K' => ?_)
-    split_ifs
-    · exact le_rfl
-    · rw [eNorm_zero, ENNReal.zero_rpow_of_pos hs0]
-      exact zero_le
-  have hint : ∫⁻ x in (B : Set (Fin n → ℝ)), ‖G x‖ₑ ^ s ≤
-      ENNReal.ofReal (C0 * R) + ∫⁻ x in (B : Set (Fin n → ℝ)),
-        ENNReal.ofReal ((‖(u x).toReal - m‖ + 1) ^ ((1 + a) * s / (p - s))) := by
-    rw [lintegral_congr_ae hsupeq, lintegral_iSup'
-      (fun K => (hgB K).aestronglyMeasurable.eNorm.pow_const s)
-      (ae_of_all _ fun x => hmonoK x)]
-    exact iSup_le hbound
-  have hs' : ENNReal.ofReal s ≠ 0 := by
-    rw [Ne, ENNReal.ofReal_eq_zero, not_le]
-    exact hs0
-  have hfinal : eLpNorm G (ENNReal.ofReal s) (volume.restrict (B : Set (Fin n → ℝ))) < ⊤ := by
-    rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hs' ENNReal.ofReal_ne_top hGmeas,
-      ENNReal.toReal_ofReal hs0.le]
-    exact hint.trans_lt hMfin
-  exact ⟨r, hr, hfinal⟩
+  exact ⟨r, hr, SR3_memLp_of_weighted_caps hs0 hsp hq
+    (fun K => ae_restrict_of_ae_restrict_of_subset hBW (hv0 K))
+    (fun K => ae_restrict_of_ae_restrict_of_subset hBW (hvw K)) hA hwB hMfin hgB hev⟩
 
 end SR3_helpers
 

@@ -268,7 +268,7 @@ private theorem truncRestrictEqAE {X : Type*} [MeasurableSpace X] (s : SignedMea
   rw [VectorMeasure.restrict_apply _ hA hE, VectorMeasure.restrict_apply _ hB hE]
   have hEAB : E ∩ A =ᵐ[s.totalVariation] E ∩ B := by
     filter_upwards [heq] with x hx
-    exact congrArg (fun z : Prop => x ∈ E ∧ z) hx
+    exact and_congr_right (fun _ => hx)
   have hI {T : Set X} (hT : MeasurableSet T) :
       (∫ᵛ x, T.indicator (fun _ : X => (1 : ℝ)) x ∂<•s) = s T := by
     rw [VectorMeasure.integral_indicator hT, M5_integral_one,
@@ -278,8 +278,154 @@ private theorem truncRestrictEqAE {X : Type*} [MeasurableSpace X] (s : SignedMea
   rw [← SignedMeasure.totalVariation_eq_variation]
   filter_upwards [hEAB] with x hx
   by_cases h : x ∈ E ∩ A
-  · rw [Set.indicator_of_mem h, Set.indicator_of_mem (hx ▸ h)]
-  · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem (hx ▸ h)]
+  · rw [Set.indicator_of_mem h, Set.indicator_of_mem (hx.mp h)]
+  · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem (fun hB => h (hx.mpr hB))]
+
+private theorem glue_compatible_restrictions {n : ℕ} {P : Problem}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {M₀ : ℝ}
+    (m : ℝ → SignedMeasure ↥(P.carrier Ω))
+    (A : ℝ → Set ↥(P.carrier Ω)) (hAm : ∀ k, MeasurableSet (A k)) (hAmn : Monotone A)
+    (hpair : ∀ k l : ℝ, 0 < k → k < l → (m k).restrict (A k) = (m l).restrict (A k))
+    (hBound : ∀ k : ℝ, 0 < k → (m k).totalVariation Set.univ ≤ ENNReal.ofReal M₀)
+    (polar : Set ↥(P.carrier Ω) → Prop)
+    (hdiff : ∀ k : ℝ, 0 < k → ∀ E : Set ↥(P.carrier Ω),
+      MeasurableSet E → polar E → (m k).totalVariation E = 0) :
+    ∃ mstar : SignedMeasure ↥(P.carrier Ω), mstar.totalVariation Set.univ ≤ ENNReal.ofReal M₀ ∧
+      (∀ E, MeasurableSet E → polar E → mstar.totalVariation E = 0) ∧
+      (∀ k : ℝ, 0 < k → (m k).restrict (A k) = mstar.restrict (A k)) := by
+  classical
+  let X := ↥(P.carrier Ω)
+  have := locallyCompactSpace_problemCarrier P Ω
+  let level := fun j : ℕ => (j : ℝ) + 1
+  have hpos (j : ℕ) : 0 < level j := by dsimp [level]; positivity
+  have hmono : Monotone level := fun i j h => by
+    change (i : ℝ) + 1 ≤ (j : ℝ) + 1
+    exact add_le_add_left (Nat.cast_le.2 h) 1
+  let M := max M₀ 0
+  let r : ℕ → SignedMeasure X := fun j => (m (level j)).restrict (A (level j))
+  have hr (i j : ℕ) (hij : i ≤ j) :
+      (r j).restrict (A (level i)) = r i := by
+    rcases lt_or_eq_of_le hij with h | rfl
+    · rw [show r j = (m (level j)).restrict (A (level j)) from rfl,
+        VectorMeasure.restrict_restrict _ (hAm _) (hAm _),
+        Set.inter_eq_left.2 (hAmn (hmono hij))]
+      exact (hpair (level i) (level j) (hpos i)
+        (by change (i : ℝ) + 1 < (j : ℝ) + 1; exact add_lt_add_left (Nat.cast_lt.2 h) 1)).symm
+    · rw [show r i = (m (level i)).restrict (A (level i)) from rfl,
+        VectorMeasure.restrict_restrict _ (hAm _) (hAm _), Set.inter_self]
+  have hvar (s : SignedMeasure X) (k : ℝ) :
+      SignedMeasure.totalVariation (s.restrict (A k)) = s.totalVariation.restrict (A k) := by
+    simp only [SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_restrict (hAm k)]
+  let b := fun j => (r j).totalVariation.real Set.univ
+  have hb (j : ℕ) : b j ≤ M := by
+    have h := hBound (level j) (hpos j)
+    dsimp [b, r, M]
+    rw [hvar, measureReal_def, Measure.restrict_apply_univ]
+    exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top ((measure_mono (Set.subset_univ _)).trans
+        h)).trans_eq
+      ENNReal.toReal_ofReal'
+  have hbm : Monotone b := by
+    intro i j hij
+    change (r i).totalVariation.real Set.univ ≤ _
+    rw [← hr i j hij, hvar, measureReal_def, Measure.restrict_apply_univ]
+    exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (Set.subset_univ _))
+  have hbBound : BddAbove (Set.range b) := ⟨M, by
+    rintro _ ⟨j, rfl⟩
+    exact hb j⟩
+  have hbLim := tendsto_atTop_ciSup hbm hbBound
+  choose L hL using (Radon.c0Action_bijective (X := X)).1
+  have hLin (s s' : SignedMeasure X) : L (s - s') = L s - L s' := by
+    ext f
+    simp only [hL, _root_.sub_apply]
+    apply VectorMeasure.integral_sub_vectorMeasure
+    · exact Radon.R2_integrable_of_bound s f.continuous.measurable ‖f‖ (fun x => by
+        rw [← Real.norm_eq_abs, ← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm (f := f)]
+        exact BoundedContinuousFunction.norm_coe_le_norm f.toBCF x)
+    · exact Radon.R2_integrable_of_bound s' f.continuous.measurable ‖f‖ (fun x => by
+        rw [← Real.norm_eq_abs, ← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm (f := f)]
+        exact BoundedContinuousFunction.norm_coe_le_norm f.toBCF x)
+  have hnormDiff (i j : ℕ) (hij : i ≤ j) :
+      ‖L (r j) - L (r i)‖ = b j - b i := by
+    have hcompl : r j - r i = (r j).restrict (A (level i))ᶜ := by
+      rw [← hr i j hij, sub_eq_iff_eq_add, add_comm, VectorMeasure.restrict_add_restrict_compl
+          (hAm _)]
+    have hrvar : (r i).totalVariation.real Set.univ = (r j).totalVariation.real (A (level i)) := by
+      calc
+        _ = (SignedMeasure.totalVariation ((r j).restrict (A (level i)))).real Set.univ :=
+          congrArg (fun z : SignedMeasure X => z.totalVariation.real Set.univ) (hr i j hij).symm
+        _ = _ := by rw [hvar, measureReal_def, Measure.restrict_apply_univ, measureReal_def]
+    rw [← hLin, Radon.norm_c0Action _ _ (hL _)]
+    rw [hcompl, SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_restrict (hAm
+        _).compl,
+      measureReal_def, Measure.restrict_apply_univ, ← SignedMeasure.totalVariation_eq_variation]
+    rw [measure_compl (hAm _) (measure_ne_top _ _), ENNReal.toReal_sub_of_le
+      (measure_mono (Set.subset_univ _)) (measure_ne_top _ _)]
+    change (r j).totalVariation.real Set.univ - (r j).totalVariation.real (A (level i)) = b j - b i
+    rw [← hrvar]
+  have hcauchy : CauchySeq (fun j => L (r j)) := by
+    rw [Metric.cauchySeq_iff]
+    intro ε hε
+    obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 hbLim.cauchySeq ε hε
+    refine ⟨N, fun i hi j hj => ?_⟩
+    rcases le_total i j with hij | hji
+    · rw [dist_comm, dist_eq_norm, hnormDiff i j hij]
+      simpa only [Real.dist_eq, abs_of_nonneg (sub_nonneg.2 (hbm hij))] using hN j hj i hi
+    · rw [dist_eq_norm, hnormDiff j i hji]
+      simpa only [Real.dist_eq, abs_of_nonneg (sub_nonneg.2 (hbm hji))] using hN i hi j hj
+  obtain ⟨Lstar, hLstar⟩ := cauchySeq_tendsto_of_complete hcauchy
+  have hNormBound : ‖Lstar‖ ≤ M := by
+    apply le_of_tendsto' hLstar.norm
+    intro j
+    rw [Radon.norm_c0Action _ _ (hL _)]
+    exact hb j
+  obtain ⟨mstar, hmstar, _⟩ := Radon.c0Action_bijective.2 Lstar
+  have hLL : L mstar = Lstar := by ext f; rw [hL, hmstar]
+  have hnormLim : Tendsto (fun j => ‖L (r j) - L mstar‖) atTop (𝓝 0) := by
+    rw [hLL]
+    simpa only [sub_self, norm_zero] using (hLstar.sub (tendsto_const_nhds (x := Lstar))).norm
+  have happly (E : Set X) (hE : MeasurableSet E) : Tendsto (fun j => r j E) atTop (𝓝 (mstar E))
+      := by
+    rw [tendsto_iff_dist_tendsto_zero]
+    apply squeeze_zero (fun _ => dist_nonneg) (fun j => ?_) hnormLim
+    rw [dist_eq_norm, ← hLin, Radon.norm_c0Action _ _ (hL _)]
+    have hh := VectorMeasure.eNorm_measure_le_variation (r j - mstar) E
+    rw [← SignedMeasure.totalVariation_eq_variation] at hh
+    have h := ENNReal.toReal_mono (measure_ne_top _ _) (hh.trans (measure_mono (Set.subset_univ _)))
+    rw [toReal_eNorm] at h
+    exact h
+  have hmsB : mstar.totalVariation Set.univ ≤ ENNReal.ofReal M₀ := by
+    rw [← hLL, Radon.norm_c0Action _ _ (hL _), measureReal_def] at hNormBound
+    rw [← ENNReal.ofReal_toReal (measure_ne_top mstar.totalVariation Set.univ)]
+    refine (ENNReal.ofReal_le_ofReal hNormBound).trans_eq ?_
+    simp [M]
+  have hmsD (E : Set X) (hE : MeasurableSet E) (hpol : polar E) :
+      mstar.totalVariation E = 0 := by
+    rw [SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_apply_eq_zero hE]
+    intro U hU hUm
+    refine tendsto_nhds_unique (happly U hUm) ?_
+    apply tendsto_const_nhds.congr
+    intro j
+    have hsubset : U ∩ A (level j) ⊆ E := Set.inter_subset_left.trans hU
+    have hPi := hdiff (level j) (hpos j) E hE hpol
+    rw [SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_apply_eq_zero hE] at hPi
+    exact ((VectorMeasure.restrict_apply _ (hAm _) hUm).trans (hPi _ hsubset (hUm.inter (hAm
+        _)))).symm
+  have hRestrict (k : ℝ) (hk : 0 < k) : (m k).restrict (A k) = mstar.restrict (A k) := by
+    ext E hE
+    rw [VectorMeasure.restrict_apply _ (hAm _) hE, VectorMeasure.restrict_apply _ (hAm _) hE]
+    refine tendsto_nhds_unique ?_ (happly _ (hE.inter (hAm _)))
+    apply tendsto_const_nhds.congr'
+    have htop : Tendsto level atTop atTop :=
+      tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
+    filter_upwards [htop.eventually (eventually_gt_atTop k)] with j hj
+    have h := hpair k (level j) hk hj
+    have he := congrFun (congrArg (fun σ : SignedMeasure X => ⇑σ) h) E
+    rw [VectorMeasure.restrict_apply _ (hAm _) hE, VectorMeasure.restrict_apply _ (hAm _) hE] at he
+    change _ = (m (level j)).restrict (A (level j)) (E ∩ A k)
+    rw [VectorMeasure.restrict_eq_self _ (hAm _) (hE.inter (hAm _))
+      (Set.inter_subset_right.trans (hAmn hj.le))]
+    exact he
+  exact ⟨mstar, hmsB, hmsD, hRestrict⟩
 
 /-- `lem:trunc#sublevel-gluing`: a single diffuse signed measure with all the open-sublevel
 restrictions. -/
@@ -410,172 +556,8 @@ theorem lem_trunc.sublevel_gluing {n : ℕ} (P : Problem) (Ω : TopologicalSpace
       (hut₀.comp measurable_subtype_coe) (hφs.continuous.measurable.comp measurable_subtype_coe)
           hC' k
     exact tendsto_nhds_unique (hT (m k)) ((hT (m l)).congr (fun j => (he j).symm))
-  let level := fun j : ℕ => (j : ℝ) + 1
-  have hpos (j : ℕ) : 0 < level j := by dsimp [level]; positivity
-  have hmono : Monotone level := fun _ _ h => by dsimp [level]; exact add_le_add_left
-      (Nat.cast_le.2 h) _
-  let M := max M₀ 0
-  let r : ℕ → SignedMeasure X := fun j => (m (level j)).restrict (A (level j))
-  have hr (i j : ℕ) (hij : i ≤ j) :
-      (r j).restrict (A (level i)) = r i := by
-    rcases lt_or_eq_of_le hij with h | rfl
-    · rw [show r j = (m (level j)).restrict (A (level j)) from rfl,
-        VectorMeasure.restrict_restrict _ (hAm _) (hAm _),
-        Set.inter_eq_left.2 (hAmn (hmono hij))]
-      exact (hpair (level i) (level j) (hpos i) (by dsimp [level]; exact_mod_cast
-          Nat.add_lt_add_right h 1)).symm
-    · rw [show r i = (m (level i)).restrict (A (level i)) from rfl,
-        VectorMeasure.restrict_restrict _ (hAm _) (hAm _), Set.inter_self]
-  have hvar (s : SignedMeasure X) (k : ℝ) :
-      SignedMeasure.totalVariation (s.restrict (A k)) = s.totalVariation.restrict (A k) := by
-    simp only [SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_restrict (hAm k)]
-  let b := fun j => (r j).totalVariation.real Set.univ
-  have hb (j : ℕ) : b j ≤ M := by
-    have h := (hEq (level j) (hpos j)).1
-    dsimp [b, r, M]
-    rw [hvar, measureReal_def, Measure.restrict_apply_univ]
-    exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top ((measure_mono (Set.subset_univ _)).trans
-        h)).trans_eq
-      ENNReal.toReal_ofReal'
-  have hbm : Monotone b := by
-    intro i j hij
-    change (r i).totalVariation.real Set.univ ≤ _
-    rw [← hr i j hij, hvar, measureReal_def, Measure.restrict_apply_univ]
-    exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (Set.subset_univ _))
-  have hbLim := tendsto_atTop_ciSup hbm (show BddAbove (Set.range b) from ⟨M, by rintro _ ⟨j,
-      rfl⟩; exact hb j⟩)
-  choose L hL using (Radon.c0Action_bijective (X := X)).1
-  have hLin (s s' : SignedMeasure X) : L (s - s') = L s - L s' := by
-    ext f
-    simp only [hL, _root_.sub_apply]
-    apply VectorMeasure.integral_sub_vectorMeasure
-    · exact Radon.R2_integrable_of_bound s f.continuous.measurable ‖f‖ (fun x => by
-        rw [← Real.norm_eq_abs, ← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm (f := f)]
-        exact BoundedContinuousFunction.norm_coe_le_norm f.toBCF x)
-    · exact Radon.R2_integrable_of_bound s' f.continuous.measurable ‖f‖ (fun x => by
-        rw [← Real.norm_eq_abs, ← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm (f := f)]
-        exact BoundedContinuousFunction.norm_coe_le_norm f.toBCF x)
-  have hnormDiff (i j : ℕ) (hij : i ≤ j) :
-      ‖L (r j) - L (r i)‖ = b j - b i := by
-    have hcompl : r j - r i = (r j).restrict (A (level i))ᶜ := by
-      rw [← hr i j hij, sub_eq_iff_eq_add, add_comm, VectorMeasure.restrict_add_restrict_compl
-          (hAm _)]
-    have hrvar : (r i).totalVariation.real Set.univ = (r j).totalVariation.real (A (level i)) := by
-      calc
-        _ = (SignedMeasure.totalVariation ((r j).restrict (A (level i)))).real Set.univ :=
-          congrArg (fun z : SignedMeasure X => z.totalVariation.real Set.univ) (hr i j hij).symm
-        _ = _ := by rw [hvar, measureReal_def, Measure.restrict_apply_univ, measureReal_def]
-    rw [← hLin, Radon.norm_c0Action _ _ (hL _)]
-    rw [hcompl, SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_restrict (hAm
-        _).compl,
-      measureReal_def, Measure.restrict_apply_univ, ← SignedMeasure.totalVariation_eq_variation]
-    rw [measure_compl (hAm _) (measure_ne_top _ _), ENNReal.toReal_sub_of_le
-      (measure_mono (Set.subset_univ _)) (measure_ne_top _ _)]
-    change (r j).totalVariation.real Set.univ - (r j).totalVariation.real (A (level i)) = b j - b i
-    rw [← hrvar]
-  have hscalar (f : C₀(X, ℝ)) : CauchySeq (fun j => L (r j) f) := by
-    rw [Metric.cauchySeq_iff]
-    intro ε hε
-    let δ := ε / (‖f‖ + 1)
-    have hδ : 0 < δ := div_pos hε (by positivity)
-    obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 hbLim.cauchySeq δ hδ
-    have bound (i j : ℕ) (hi : N ≤ i) (hj : N ≤ j) (hij : i ≤ j) :
-        dist (L (r j) f) (L (r i) f) < ε := by
-      have hb₁ := hN j hj i hi
-      rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.2 (hbm hij))] at hb₁
-      rw [dist_eq_norm]
-      change ‖(L (r j) - L (r i)) f‖ < ε
-      refine ((L (r j) - L (r i)).le_opNorm f).trans_lt ?_
-      rw [hnormDiff i j hij]
-      apply (mul_le_mul_of_nonneg_right hb₁.le (norm_nonneg _)).trans_lt
-      dsimp [δ]
-      rw [div_mul_eq_mul_div]
-      exact (div_lt_iff₀ (by positivity)).2 (by nlinarith)
-    refine ⟨N, fun i hi j hj => ?_⟩
-    rcases le_total i j with hij | hij
-    · rw [dist_comm]
-      exact bound i j hi hj hij
-    · exact bound j i hj hi hij
-  choose t ht using fun f => cauchySeq_tendsto_of_complete (hscalar f)
-  let T : C₀(X, ℝ) →ₗ[ℝ] ℝ :=
-    { toFun := t
-      map_add' := fun f g => tendsto_nhds_unique (ht (f + g))
-        (by simpa only [map_add] using (ht f).add (ht g))
-      map_smul' := fun c f => tendsto_nhds_unique (ht (c • f))
-        (by simpa only [map_smul, smul_eq_mul, RingHom.id_apply] using
-          tendsto_const_nhds.mul (ht f)) }
-  have hT (f : C₀(X, ℝ)) : ‖T f‖ ≤ M * ‖f‖ := by
-    apply le_of_tendsto' (ht f).norm
-    intro j
-    refine ((L (r j)).le_opNorm f).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
-    rw [Radon.norm_c0Action _ _ (hL _)]
-    exact hb j
-  let Lstar := T.mkContinuous M hT
-  have hNormBound : ‖Lstar‖ ≤ M := ContinuousLinearMap.opNorm_le_bound _ (le_max_right _ _) hT
-  obtain ⟨mstar, hmstar, _⟩ := Radon.c0Action_bijective.2 Lstar
-  have hLL : L mstar = Lstar := by ext f; rw [hL, hmstar]
-  have hSup (j : ℕ) : b j ≤ ⨆ i, b i := le_ciSup (show BddAbove (Set.range b) from
-    ⟨M, by rintro _ ⟨i, rfl⟩; exact hb i⟩) j
-  have hD (j : ℕ) : ‖L (r j) - L mstar‖ ≤ (⨆ i, b i) - b j := by
-    rw [hLL]
-    apply ContinuousLinearMap.opNorm_le_bound _ (sub_nonneg.2 (hSup j))
-    intro f
-    change ‖L (r j) f - t f‖ ≤ _
-    have hl := (tendsto_const_nhds (x := L (r j) f) (f := atTop)).sub (ht f)
-    apply le_of_tendsto hl.norm
-    filter_upwards [eventually_ge_atTop j] with i hi
-    change ‖L (r j) f - L (r i) f‖ ≤ _
-    rw [← norm_neg (L (r j) f - L (r i) f), neg_sub]
-    change ‖(L (r i) - L (r j)) f‖ ≤ _
-    apply ((L (r i) - L (r j)).le_opNorm f).trans
-    rw [hnormDiff j i hi]
-    exact mul_le_mul_of_nonneg_right (sub_le_sub_right (hSup i) _) (norm_nonneg _)
-  have hnormLim : Tendsto (fun j => ‖L (r j) - L mstar‖) atTop (𝓝 0) := by
-    have hl := (tendsto_const_nhds (x := ⨆ i, b i) (f := atTop)).sub hbLim
-    rw [sub_self] at hl
-    exact squeeze_zero (fun _ => ContinuousLinearMap.opNorm_nonneg _) hD hl
-  have happly (E : Set X) (hE : MeasurableSet E) : Tendsto (fun j => r j E) atTop (𝓝 (mstar E))
-      := by
-    rw [tendsto_iff_dist_tendsto_zero]
-    apply squeeze_zero (fun _ => dist_nonneg) (fun j => ?_) hnormLim
-    rw [dist_eq_norm, ← hLin, Radon.norm_c0Action _ _ (hL _)]
-    have hh := VectorMeasure.eNorm_measure_le_variation (r j - mstar) E
-    rw [← SignedMeasure.totalVariation_eq_variation] at hh
-    have h := ENNReal.toReal_mono (measure_ne_top _ _) (hh.trans (measure_mono (Set.subset_univ _)))
-    rw [toReal_eNorm] at h
-    exact h
-  have hmsB : mstar.totalVariation Set.univ ≤ ENNReal.ofReal M₀ := by
-    rw [← hLL, Radon.norm_c0Action _ _ (hL _), measureReal_def] at hNormBound
-    rw [← ENNReal.ofReal_toReal (measure_ne_top mstar.totalVariation Set.univ)]
-    refine (ENNReal.ofReal_le_ofReal hNormBound).trans_eq ?_
-    simp [M]
-  have hmsD (E : Set X) (hE : MeasurableSet E) (hpol : IsPolar p (Subtype.val '' E)) :
-      mstar.totalVariation E = 0 := by
-    rw [SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_apply_eq_zero hE]
-    intro U hU hUm
-    refine tendsto_nhds_unique (happly U hUm) ?_
-    apply tendsto_const_nhds.congr
-    intro j
-    have hsubset : U ∩ A (level j) ⊆ E := Set.inter_subset_left.trans hU
-    have hPi := hdiff (level j) (hpos j) E hE hpol
-    rw [SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_apply_eq_zero hE] at hPi
-    exact ((VectorMeasure.restrict_apply _ (hAm _) hUm).trans (hPi _ hsubset (hUm.inter (hAm
-        _)))).symm
-  have hRestrict (k : ℝ) (hk : 0 < k) : (m k).restrict (A k) = mstar.restrict (A k) := by
-    ext E hE
-    rw [VectorMeasure.restrict_apply _ (hAm _) hE, VectorMeasure.restrict_apply _ (hAm _) hE]
-    refine tendsto_nhds_unique ?_ (happly _ (hE.inter (hAm _)))
-    apply tendsto_const_nhds.congr'
-    have htop : Tendsto level atTop atTop :=
-      tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
-    filter_upwards [htop.eventually (eventually_gt_atTop k)] with j hj
-    have h := hpair k (level j) hk hj
-    have he := congrFun (congrArg (fun σ : SignedMeasure X => ⇑σ) h) E
-    rw [VectorMeasure.restrict_apply _ (hAm _) hE, VectorMeasure.restrict_apply _ (hAm _) hE] at he
-    change _ = (m (level j)).restrict (A (level j)) (E ∩ A k)
-    rw [VectorMeasure.restrict_eq_self _ (hAm _) (hE.inter (hAm _))
-      (Set.inter_subset_right.trans (hAmn hj.le))]
-    exact he
+  obtain ⟨mstar, hmsB, hmsD, hRestrict⟩ := glue_compatible_restrictions m A hAm hAmn hpair
+    (fun k hk => (hEq k hk).1) (fun E => IsPolar p (Subtype.val '' E)) hdiff
   refine ⟨mstar, hmsB, hmsD, ?_⟩
   intro ut hut hrep k hk
   let B := {x : X | |ut x| < k}
@@ -599,7 +581,7 @@ theorem lem_trunc.sublevel_gluing {n : ℕ} (P : Problem) (Ω : TopologicalSpace
       refine isPolar_mono ?_ hqe
       rintro x ⟨y, hy, rfl⟩
       refine ⟨y.2, fun he => hy ?_⟩
-      change (|ut₀ (y : Fin n → ℝ)| < k) = (|ut (y : Fin n → ℝ)| < k)
+      change (|ut₀ (y : Fin n → ℝ)| < k) ↔ (|ut (y : Fin n → ℝ)| < k)
       rw [← DMOP.DP1_abs_trunc_lt_iff hk hk le_rfl (ut₀ y),
         ← DMOP.DP1_abs_trunc_lt_iff hk hk le_rfl (ut y), he]
     rw [← truncRestrictEqAE _ (hAm _) hBm (hae _ (hdiff k hk)),

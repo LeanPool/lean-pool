@@ -56,8 +56,6 @@ private theorem DE1_choose_tail_cutoffs {n : ℕ} (hn : 2 ≤ n)
       (fun x => WithLp.ofLp (V.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
         {x | |u x| < k}.indicator G)
     {Eg : (Fin n → ℝ) → ℝ} (hEg : Integrable Eg (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hgl : MemLp (fun x => len (g x)) (ENNReal.ofReal (p / (p - 1)))
-      (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hum : AEStronglyMeasurable u (volume.restrict (Ω : Set (Fin n → ℝ))))
     {K : Set (Fin n → ℝ)} (hKc : IsCompact K)
     (hK0 : (volume.restrict (Ω : Set (Fin n → ℝ))) K = 0)
@@ -94,49 +92,11 @@ private theorem DE1_choose_tail_cutoffs {n : ℕ} (hn : 2 ≤ n)
             dot (a x (G x) - g x) (fun i => fderiv ℝ ψ x (Pi.single i 1)))) -
         ∫ x in (Ω : Set (Fin n → ℝ)),
           f x * (max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) * ψ x)| < η := by
-  -- the far-tail level `L = N₀`
-  obtain ⟨hIχ, -, -⟩ := DE1_tendsto_flux_sub hn hΩ hp hpn ha hΛ hk₀ hgrow hC hu hG hg
-    (h := fun _ => (1 : ℝ)) continuous_const (Ch := 1) (fun _ => by norm_num) hχ hχc
-  have hIχ' : Integrable (fun x => dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1)))
-      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    hIχ.neg.congr (Eventually.of_forall fun x => by
-      simp only [Pi.neg_apply]
-      rw [dot_sub_left, dot_sub_left]
-      ring)
-  have hfχ : Integrable (fun x => f x * χ x) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    (DE1_integrable_bdd_mul hf hχ.continuous.aestronglyMeasurable
-      (Eventually.of_forall hχb)).congr (Eventually.of_forall fun x => by ring)
   have hθc : ∀ N : ℕ, Continuous (fun t : ℝ => max (-1) (min 0 (t + (N : ℝ)))) := fun N =>
     continuous_const.max (continuous_const.min (continuous_id.add continuous_const))
   have hθb : ∀ (N : ℕ) (t : ℝ), |max (-1) (min 0 (t + (N : ℝ)))| ≤ 1 := fun N t =>
     abs_le.2 ⟨((DE1_theta N).2.2.1 t).1, by linarith [((DE1_theta N).2.2.1 t).2]⟩
-  have hR : Tendsto (fun N : ℕ =>
-      (∫ x in (Ω : Set (Fin n → ℝ)), f x * (max (-1) (min 0 (u x + (N : ℝ))) * χ x)) +
-      (∫ x in (Ω : Set (Fin n → ℝ)), max (-1) (min 0 (u x + (N : ℝ))) *
-        dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1))) +
-      ∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (1 - (N : ℝ) - u x)) * Eg x) atTop (𝓝 0) := by
-    have h1 : Tendsto (fun N : ℕ => ∫ x in (Ω : Set (Fin n → ℝ)),
-        max (-1) (min 0 (u x + (N : ℝ))) * (f x * χ x)) atTop (𝓝 0) :=
-      DE1_tendsto_vanish (hN := fun N t => max (-1) (min 0 (t + (N : ℝ)))) hum hθc hθb
-        DE1_theta_tendsto hfχ
-    have h2 : Tendsto (fun N : ℕ => ∫ x in (Ω : Set (Fin n → ℝ)),
-        max (-1) (min 0 (u x + (N : ℝ))) *
-          dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1))) atTop (𝓝 0) :=
-      DE1_tendsto_vanish (hN := fun N t => max (-1) (min 0 (t + (N : ℝ)))) hum hθc hθb
-        DE1_theta_tendsto hIχ'
-    have h3 : Tendsto (fun N : ℕ => ∫ x in (Ω : Set (Fin n → ℝ)),
-        max 0 (min 1 (1 - (N : ℝ) - u x)) * Eg x) atTop (𝓝 0) :=
-      DE1_tendsto_vanish (hN := fun N t => max 0 (min 1 (1 - (N : ℝ) - t))) hum
-        (fun N => (DE1_mcut N).1)
-        (fun N t => abs_le.2 ⟨by linarith [((DE1_mcut N).2.1 t).1], ((DE1_mcut N).2.1 t).2⟩)
-        DE1_mcut_tendsto hEg
-    have h4 := (h1.add h2).add h3
-    rw [add_zero, add_zero] at h4
-    refine h4.congr fun N => ?_
-    have e : ∫ x in (Ω : Set (Fin n → ℝ)), max (-1) (min 0 (u x + (N : ℝ))) * (f x * χ x) =
-        ∫ x in (Ω : Set (Fin n → ℝ)), f x * (max (-1) (min 0 (u x + (N : ℝ))) * χ x) :=
-      integral_congr_ae (Eventually.of_forall fun x => by ring)
-    rw [e]
+  have hR := DE1_far_tail_limit hn hΩ hp hpn ha hΛ hk₀ hgrow hf hg hEg hC hu hG hum hχ hχc hχb
   obtain ⟨N₀, hN₀⟩ := (Metric.tendsto_atTop.1 hR) η hη
   have hR0 := hN₀ N₀ le_rfl
   have hR1 := hN₀ (N₀ + 1) (by omega)
@@ -151,86 +111,15 @@ private theorem DE1_choose_tail_cutoffs {n : ℕ} (hn : 2 ≤ n)
     abs_le.2 ⟨by linarith [(hSb t).1], (hSb t).2⟩
   have hk : (0 : ℝ) < (N₀ : ℝ) + M + 2 := by linarith
   obtain ⟨Vk, hVk⟩ := hUg _ hk
-  have hA : MemLp (fun x => len (a x (WithLp.ofLp (Vk.grad x))) + len (g x))
-      (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    (DE1_memLp_flux hp ha hk₀ hgrow Vk).add hgl
-  have hA0 : ∀ x, 0 ≤ len (a x (WithLp.ofLp (Vk.grad x))) + len (g x) := fun x =>
-    add_nonneg (len_nonneg _) (len_nonneg _)
-  have hDψc : ∀ m, Continuous fun x =>
-      (fun i => fderiv ℝ (ψs m) x (Pi.single i 1) : Fin n → ℝ) := fun m =>
-    continuous_pi fun i => ((hψs m).1.continuous_fderiv (by simp)).clm_apply continuous_const
-  have hDψs : ∀ m, HasCompactSupport fun x =>
-      (fun i => fderiv ℝ (ψs m) x (Pi.single i 1) : Fin n → ℝ) := fun m =>
-    ((hψs m).2.1.fderiv (𝕜 := ℝ)).comp_left
-      (g := fun L : (Fin n → ℝ) →L[ℝ] ℝ => fun i => L (Pi.single i 1)) (by
-        funext i
-        simp)
-  have hlen0 : len (fun _ : Fin n => (0 : ℝ)) = 0 := by
-    have h := DE1_len_smul 0 (fun _ : Fin n => (0 : ℝ))
-    rw [abs_zero, zero_mul] at h
-    convert h using 2
-    funext i
-    simp
-  have hΦ : ∀ m, MemLp (fun x => len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1)))
-      (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := fun m =>
-    ((DE1_continuous_len.comp (hDψc m)).memLp_of_hasCompactSupport
-      ((hDψs m).comp_left (g := fun v : Fin n → ℝ => len v) hlen0)).restrict _
-  have : (ENNReal.ofReal (p / (p - 1))).HolderConjugate (ENNReal.ofReal p) :=
-    ((Real.HolderConjugate.conjExponent hp).symm).ennrealOfReal
   have hGm : AEStronglyMeasurable G (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     aestronglyMeasurable_of_tendsto_ae atTop (fun j => (PiLp.continuous_ofLp 2
-        _).comp_aestronglyMeasurable
-      (Lp.aestronglyMeasurable _)) hG
-  have haGm : AEStronglyMeasurable (fun x => a x (G x) - g x)
-      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-    (aestronglyMeasurable_caratheodory_comp ha hGm).sub hg.aestronglyMeasurable
-  have hZ2 : Tendsto (fun m => ∫ x in (Ω : Set (Fin n → ℝ)),
-      max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) *
-        dot (a x (G x) - g x) (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))) atTop (𝓝 0) := by
-    have hH : Tendsto (fun m => ∫ x in (Ω : Set (Fin n → ℝ)),
-        (len (a x (WithLp.ofLp (Vk.grad x))) + len (g x)) *
-          len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))) atTop (𝓝 0) :=
-      DE1_tendsto_holder hp hA hA0 hΦ (fun m x => len_nonneg _)
-        (fun m => (hψs m).2.2.2.2.2)
-    refine squeeze_zero_norm (fun m => ?_) hH
-    have hmeas : AEStronglyMeasurable (fun x =>
-        max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) *
-          dot (a x (G x) - g x) (fun i => fderiv ℝ (ψs m) x (Pi.single i 1)))
-        (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-      (hSc.comp_aestronglyMeasurable hum).mul (continuous_dot.comp_aestronglyMeasurable
-        (haGm.prodMk (hDψc m).aestronglyMeasurable))
-    have hpt : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-        ‖max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) *
-          dot (a x (G x) - g x) (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))‖ ≤
-        (len (a x (WithLp.ofLp (Vk.grad x))) + len (g x)) *
-          len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1)) := by
-      filter_upwards [hVk] with x hx
-      rw [Real.norm_eq_abs, abs_mul]
-      by_cases hux : |u x| < (N₀ : ℝ) + M + 2
-      · have hGx : G x = WithLp.ofLp (Vk.grad x) := by
-          rw [hx, Set.indicator_of_mem (show x ∈ {x | |u x| < (N₀ : ℝ) + M + 2} from hux)]
-        rw [hGx]
-        have h1 := hSabs (u x)
-        have h2 := abs_dot_le (a x (WithLp.ofLp (Vk.grad x)) - g x)
-          (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))
-        have h3 := DE1_len_sub_le (a x (WithLp.ofLp (Vk.grad x))) (g x)
-        calc |max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x))| *
-              |dot (a x (WithLp.ofLp (Vk.grad x)) - g x)
-                (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))|
-            ≤ 1 * ((len (a x (WithLp.ofLp (Vk.grad x))) + len (g x)) *
-              len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))) :=
-              mul_le_mul h1 (h2.trans (mul_le_mul_of_nonneg_right h3 (len_nonneg _)))
-                (abs_nonneg _) zero_le_one
-          _ = _ := one_mul _
-      · have hS0 : max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) = 0 := by
-          rcases le_abs'.1 (not_lt.1 hux) with h | h
-          · exact hSk0 _ (by linarith)
-          · exact hSK0 _ h
-        rw [hS0, abs_zero, zero_mul]
-        exact mul_nonneg (hA0 x) (len_nonneg _)
-    have hAΦ := hA.integrable_mul (hΦ m)
-    refine (norm_integral_le_integral_norm _).trans (integral_mono_ae
-      (hAΦ.mono' hmeas.norm (hpt.mono fun x hx => by rwa [norm_norm])) hAΦ hpt)
+        _).comp_aestronglyMeasurable (Lp.aestronglyMeasurable _)) hG
+  have hZ2 := DE1_profile_capacity_flux_limit hp ha hk₀ hgrow hg hum hGm hVk hSc zero_le_one hSabs
+    (fun t ht => by
+      rcases le_abs'.1 ht with h | h
+      · exact hSk0 _ (by linarith)
+      · exact hSK0 _ h) (fun m => (hψs m).1) (fun m => (hψs m).2.1)
+      (fun m => (hψs m).2.2.2.2.2)
   have hZ1 : Tendsto (fun m => ∫ x in (Ω : Set (Fin n → ℝ)), ψs m x * Eg x) atTop (𝓝 0) :=
     DE1_tendsto_psi_int hKc.isClosed hK0 hr (fun m => (hψs m).1.continuous)
       (fun m => (hψs m).2.2.1) (fun m => (hψs m).2.2.2.1) hEg
@@ -259,7 +148,7 @@ private theorem DE1_choose_tail_cutoffs {n : ℕ} (hn : 2 ≤ n)
   have hψΩ : tsupport ψ ⊆ (Ω : Set (Fin n → ℝ)) := hψth.trans hrΩ
   exact ⟨N₀, ψ, hψ, hψc, hψth, hψΩ, hψ01, hψK, hθc, hθb, hSc, hSabs, hR0, hR1, hZ0⟩
 
-private theorem DE1_cutoff_integral_bound {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+theorem DE1_cutoff_integral_bound {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     {μ : Measure ↥(Problem.dirichlet.carrier Ω)} [IsFiniteMeasure μ] {S : Set (Fin n → ℝ)}
     {η : ℝ} (hη : 0 ≤ η) (hSm : MeasurableSet S)
     {φ : (Fin n → ℝ) → ℝ} (hφ : Continuous φ)
@@ -408,7 +297,7 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
   have hχb : ∀ x, |χ x| ≤ 1 := fun x => abs_le.2 ⟨by linarith [hχ01 x], (hχ01 x).2⟩
   obtain ⟨N₀, ψ, hψ, hψc, hψth, hψΩ, hψ01, hψK, hθc, hθb, hSc, hSabs, hR0, hR1, hZ0⟩ :=
     DE1_choose_tail_cutoffs hn hΩ hp hpn ha hΛ hk₀ hgrow hf hg hC hu hG hUg
-      hEg hgl hum hKc hK0 hχ hχc hχb hr hrΩ hψs hM0 hη
+      hEg hum hKc hK0 hχ hχc hχb hr hrΩ hψs hM0 hη
   have hL0 : (0 : ℝ) ≤ (N₀ : ℝ) := Nat.cast_nonneg _
   have hψχ : ∀ x, ψ x ≤ χ x := fun x => by
     by_cases hx : x ∈ tsupport ψ

@@ -149,7 +149,7 @@ private theorem ramp_eq_cut (l ε : ℝ) (hε : 0 < ε) :
   rw [DL1_cut_mid he h.le H.le, ramp, max_eq_left (sub_nonneg.2 h.le), add_sub_cancel_left,
     min_eq_right ((div_le_one hε).2 (by linarith))]
 
-private theorem ramp_abs_le_one (l ε : ℝ) (hε : 0 < ε) (t : ℝ) :
+theorem ramp_abs_le_one (l ε : ℝ) (hε : 0 < ε) (t : ℝ) :
     |ramp l ε hε t| ≤ 1 := by
   rw [ramp_eq_cut l ε hε, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
   exact DL1_cut_le_one _ _ _

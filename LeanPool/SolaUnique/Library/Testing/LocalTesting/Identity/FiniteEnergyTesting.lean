@@ -340,7 +340,6 @@ theorem KT3_flux_test {n : ℕ} (hn : 0 < n) {Q : TopologicalSpace.Opens (Fin n 
     refine mem_zeroTraceSubspace_of_isCompact w₀ hφc hLD ?_
     filter_upwards [hw₀v] with x hx hxK
     rw [hx]
-    change F x * φ x = 0
     rw [image_eq_zero_of_notMem_tsupport hxK, mul_zero]
   let W : zeroTraceSubspace D p := ⟨w₀, hw₀mem⟩
   -- The flux functional on `W^{1,p}_0(D)`.

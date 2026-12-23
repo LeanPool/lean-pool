@@ -77,13 +77,15 @@ private theorem exists_median {X : Type*} [MeasurableSpace X] (μ : Measure X) [
     rw [hInf, measure_empty] at h
     obtain ⟨j, hj⟩ := (h.eventually (gt_mem_nhds hm)).exists
     refine ⟨-(j : ℝ), fun t ht => le_of_not_gt fun htj => ?_⟩
-    exact (hj.not_ge (ht.trans (measure_mono fun x hx => hx.trans htj.le)))
+    exact hj.not_ge (ht.trans (measure_mono
+      (show {x | u x ≤ t} ⊆ s j from fun _ hx => hx.trans htj.le)))
   let c := sInf S
   have hleft (t : ℝ) (ht : t < c) : μ {x | u x ≤ t} ≤ m :=
     (not_le.1 fun h => ht.not_ge (csInf_le hBdd (show t ∈ S from h))).le
   have hright (t : ℝ) (ht : c < t) : μ {x | t < u x} ≤ m := by
     obtain ⟨r, hr, hrt⟩ := exists_lt_of_csInf_lt hnonempty ht
-    have htS : m ≤ μ {x | u x ≤ t} := hr.trans (measure_mono fun x hx => hx.trans hrt.le)
+    have htS : m ≤ μ {x | u x ≤ t} := hr.trans (measure_mono
+      (show {x | u x ≤ r} ⊆ {x | u x ≤ t} from fun _ hx => hx.trans hrt.le))
     have hcomp : {x | t < u x} = {x | u x ≤ t}ᶜ := by ext x; simp
     rw [hcomp, measure_compl (measurableSet_le hu measurable_const) (measure_ne_top μ _)]
     refine (tsub_le_tsub_left htS _).trans ?_
@@ -251,6 +253,118 @@ private theorem weak_fixed_truncations (P : Problem) {p : ℝ} [Fact (1 ≤ p)]
     exact T4_ext (Lp.ext e) (Lp.ext (sobolev_grad_ae_eq e))
   exact ⟨ks, heq ▸ hlim ℓ⟩
 
+private theorem centered_truncation_bounds (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
+    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
+    (as : ℕ → (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (has : ∀ j, IsCaratheodory Ω (as j))
+    (hsg : ∀ j, SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ (as j))
+    (hs0 : ∀ j, ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), as j x 0 = 0)
+    (σs : ℕ → SignedMeasure ↥(P.carrier Ω))
+    (hσs : ∀ j, IsEnergyMeasure P Ω hΩb p (σs j))
+    (M₀ : NNReal) (hM₀ : ⨆ j, (σs j).totalVariation Set.univ = (M₀ : ENNReal))
+    (Ws : ℕ → SobolevSpace Ω p)
+    (hWs : ∀ j, Ws j ∈ P.testSubmodule Ω p ∧
+      SatisfiesEnergyEquation P Ω hΩb hΩL p (as j) (σs j) 0 (Ws j))
+    (hTrunc : ∀ j (k : ℝ) (hk : 0 < k),
+      ∃ w : ↥(P.testSubmodule Ω p), IsTruncationOf k hk (Ws j) w ∧
+        ν * (∫ x in (Ω : Set (Fin n → ℝ)), ‖(w : SobolevSpace Ω p).grad x‖ ^ p) ≤ k * M₀) :
+    let μ := volume.restrict (Ω : Set (Fin n → ℝ))
+    let q := ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p))
+    ∃ C : ℝ, ∃ c : ℕ → ℝ, ∀ j (t : ℝ) (ht : 0 < t),
+      ∃ H : (Fin n → ℝ) → Fin n → ℝ,
+        MemSobolev Ω p Fact.out (fun x => trunc t ht ((Ws j).value x - c j)) H ∧
+        (∫ x, len (H x) ^ p ∂μ) ≤ t * ((M₀ : ℝ) / ν) ∧
+        eLpNorm (fun x => trunc t ht ((Ws j).value x - c j)) q μ ≤
+          ENNReal.ofReal (max C 1) * eLpNorm (fun x => len (H x)) (ENNReal.ofReal p) μ := by
+  dsimp only
+  let μ := volume.restrict (Ω : Set (Fin n → ℝ))
+  have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
+  obtain ⟨C, _, hSD, hSN⟩ := eq_sobolev Ω hΩb hΩc hΩL p hp hpn
+  let D := fun j x => WithLp.ofLp ((Ws j).grad x)
+  let q := ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p))
+  refine ⟨C, ?_⟩
+  have hnorm (w : SobolevSpace Ω p) : eLpNorm (fun x => len (WithLp.ofLp (w.grad x)))
+      (ENNReal.ofReal p) μ = eLpNorm w.grad (ENNReal.ofReal p) μ := by
+    simp only [← norm_ofLp_eq_len]
+    exact eLpNorm_norm (⇑w.grad) (Lp.aestronglyMeasurable w.grad)
+  have hgrad (w : SobolevSpace Ω p) (t : ℝ)
+      (hw : ν * (∫ x, ‖w.grad x‖ ^ p ∂μ) ≤ t * M₀) :
+      (∫ x, len (WithLp.ofLp (w.grad x)) ^ p ∂μ) ≤ t * ((M₀ : ℝ) / ν) := by
+    rw [← mul_div_assoc, le_div_iff₀ hν]
+    simpa only [← norm_ofLp_eq_len, mul_comm] using hw
+  have hjet (w : SobolevSpace Ω p) {f : (Fin n → ℝ) → ℝ} (hf : w.value =ᵐ[μ] f) :
+      MemSobolev Ω p Fact.out f (fun x => WithLp.ofLp (w.grad x)) := by
+    have hw := memSobolev_of_sobolevSpace w
+    exact ⟨hw.1.ae_eq hf, hw.2.1, hasWeakGradient_congr_ae hw.2.2 hf (EventuallyEq.refl _ _)⟩
+  cases P with
+  | dirichlet =>
+    refine ⟨fun _ => 0, fun j t ht => ?_⟩
+    obtain ⟨w, hw, hwE⟩ := hTrunc j t ht
+    let z : SobolevSpace Ω p := w
+    have hv : z.value =ᵐ[μ] (fun x => trunc t ht ((Ws j).value x - 0)) := by
+      simpa only [sub_zero] using hw.1
+    refine ⟨_, hjet z hv, hgrad z t hwE, ?_⟩
+    rw [hnorm]
+    exact (hSD z w.property _ hv.symm).trans
+      (mul_le_mul' (ENNReal.ofReal_le_ofReal (le_max_left _ _)) le_rfl)
+  | neumann =>
+    choose c hc using fun j => exists_median μ (Lp.stronglyMeasurable (Ws j).value).measurable
+    choose Z hZv hZg using fun j => exists_sobolev_of_memSobolev_fact
+      (memSobolev_const Ω hΩb (r := p) Fact.out (c j))
+    let U := fun j => Ws j - Z j
+    have hUv (j : ℕ) : (U j).value =ᵐ[μ] (fun x => (Ws j).value x - c j) := by
+      change ⇑((Ws j).value - (Z j).value) =ᵐ[μ] _
+      filter_upwards [Lp.coeFn_sub (Ws j).value (Z j).value, hZv j] with x hx hzx
+      rw [hx, Pi.sub_apply, hzx]
+    have hUg (j : ℕ) : (fun x => WithLp.ofLp ((U j).grad x)) =ᵐ[μ] D j := by
+      change (fun x => WithLp.ofLp (((Ws j).grad - (Z j).grad) x)) =ᵐ[μ] _
+      filter_upwards [Lp.coeFn_sub (Ws j).grad (Z j).grad, hZg j] with x hx hzx
+      change WithLp.ofLp (((Ws j).grad - (Z j).grad) x) = _
+      rw [hx, Pi.sub_apply, WithLp.ofLp_sub, hzx, sub_zero]
+    have hUs (j : ℕ) : U j ∈ Problem.neumann.testSubmodule Ω p ∧
+        SatisfiesEnergyEquation Problem.neumann Ω hΩb hΩL p (as j) (σs j) 0 (U j) := by
+      obtain ⟨L, hL, hLs⟩ := (hWs j).2
+      refine ⟨Submodule.mem_top, L, hL, fun v => ?_⟩
+      have hAE : (fun x => dot (as j x (WithLp.ofLp ((U j).grad x)))
+          (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) =ᵐ[μ]
+          (fun x => dot (as j x (D j x)) (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) :=
+        (hUg j).mono (fun x hx => congrArg
+          (fun z => dot (as j x z) (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) hx)
+      exact ⟨(hLs v).1.congr hAE.symm, (integral_congr_ae hAE).trans (hLs v).2⟩
+    have hStep := lem_zero_limits.step1 Problem.neumann Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ
+      as has hsg hs0 σs hσs M₀ hM₀ U hUs
+    refine ⟨c, fun j t ht => ?_⟩
+    obtain ⟨z, hzt, -, hE, -⟩ := hStep j t ht
+    let w : SobolevSpace Ω p := z
+    let f := fun x => trunc t ht ((Ws j).value x - c j)
+    have hf : w.value =ᵐ[μ] f :=
+      hzt.1.trans ((hUv j).fun_comp (trunc t ht))
+    have hfp : μ {x | 0 < f x} ≤ volume (Ω : Set (Fin n → ℝ)) / 2 := by
+      refine (measure_mono (t := {x | c j < (Ws j).value x}) fun x hx => ?_).trans (by
+        simpa [μ] using (hc j).1)
+      simp only [Set.mem_ofPred_eq, f, trunc] at hx
+      have ht' : 0 < (Ws j).value x - c j := by
+        have := lt_max_iff.1 hx
+        rcases this with h | h
+        · linarith
+        · exact h.trans_le (min_le_left _ _)
+      exact sub_pos.1 ht'
+    have hfm : μ {x | f x < 0} ≤ volume (Ω : Set (Fin n → ℝ)) / 2 := by
+      refine (measure_mono (t := {x | (Ws j).value x < c j}) fun x hx => ?_).trans (by
+        simpa [μ] using (hc j).2)
+      simp only [Set.mem_ofPred_eq, f, trunc] at hx
+      rcases min_lt_iff.1 (lt_of_le_of_lt (le_max_right _ _) hx) with h | h
+      · exact sub_neg.1 h
+      · linarith
+    refine ⟨_, hjet w hf, hgrad w t hE, ?_⟩
+    rw [hnorm]
+    exact (hSN w _ hf.symm hfp hfm).trans
+      (mul_le_mul' (ENNReal.ofReal_le_ofReal (le_max_left _ _)) le_rfl)
+
 /-- `lem:zero-limits#step2`.
 The solutions are bounded at every subcritical exponent. One subsequence converges in
 `L¹` and almost everywhere, and all its fixed-height truncations converge weakly. -/
@@ -305,93 +419,9 @@ theorem lem_zero_limits.step2 (P : Problem) (Ω : TopologicalSpace.Opens (Fin n 
   have hSp : S < p := (sStar_spec n p hp hpn).2
   have h1p : 1 < p := by linarith
   have hn : 2 ≤ n := by exact_mod_cast (hp.trans hpn).le
-  obtain ⟨C, hC, hSD, hSN⟩ := eq_sobolev Ω hΩb hΩc hΩL p hp hpn
   let D := fun j x => WithLp.ofLp ((Ws j).grad x)
-  let q := ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p))
-  have htbound : ∃ c : ℕ → ℝ, ∀ j (t : ℝ) (ht : 0 < t),
-      ∃ H : (Fin n → ℝ) → Fin n → ℝ,
-        MemSobolev Ω p Fact.out (fun x => trunc t ht ((Ws j).value x - c j)) H ∧
-        (∫ x, len (H x) ^ p ∂μ) ≤ t * ((M₀ : ℝ) / ν) ∧
-        eLpNorm (fun x => trunc t ht ((Ws j).value x - c j)) q μ ≤
-          ENNReal.ofReal (max C 1) * eLpNorm (fun x => len (H x)) (ENNReal.ofReal p) μ := by
-    have hnorm (w : SobolevSpace Ω p) : eLpNorm (fun x => len (WithLp.ofLp (w.grad x)))
-        (ENNReal.ofReal p) μ = eLpNorm w.grad (ENNReal.ofReal p) μ := by
-      simp only [← norm_ofLp_eq_len]
-      exact eLpNorm_norm (⇑w.grad) (Lp.aestronglyMeasurable w.grad)
-    have hgrad (w : SobolevSpace Ω p) (t : ℝ)
-        (hw : ν * (∫ x, ‖w.grad x‖ ^ p ∂μ) ≤ t * M₀) :
-        (∫ x, len (WithLp.ofLp (w.grad x)) ^ p ∂μ) ≤ t * ((M₀ : ℝ) / ν) := by
-      rw [← mul_div_assoc, le_div_iff₀ hν]
-      simpa only [← norm_ofLp_eq_len, mul_comm] using hw
-    have hjet (w : SobolevSpace Ω p) {f : (Fin n → ℝ) → ℝ} (hf : w.value =ᵐ[μ] f) :
-        MemSobolev Ω p Fact.out f (fun x => WithLp.ofLp (w.grad x)) := by
-      have hw := memSobolev_of_sobolevSpace w
-      exact ⟨hw.1.ae_eq hf, hw.2.1, hasWeakGradient_congr_ae hw.2.2 hf (EventuallyEq.refl _ _)⟩
-    cases P with
-    | dirichlet =>
-      refine ⟨fun _ => 0, fun j t ht => ?_⟩
-      obtain ⟨w, hw, hwE⟩ := hTrunc j t ht
-      let z : SobolevSpace Ω p := w
-      have hv : z.value =ᵐ[μ] (fun x => trunc t ht ((Ws j).value x - 0)) := by
-        simpa only [sub_zero] using hw.1
-      refine ⟨_, hjet z hv, hgrad z t hwE, ?_⟩
-      rw [hnorm]
-      exact (hSD z w.property _ hv.symm).trans
-        (mul_le_mul' (ENNReal.ofReal_le_ofReal (le_max_left _ _)) le_rfl)
-    | neumann =>
-      choose c hc using fun j => exists_median μ (Lp.stronglyMeasurable (Ws j).value).measurable
-      choose Z hZv hZg using fun j => exists_sobolev_of_memSobolev_fact
-        (memSobolev_const Ω hΩb (r := p) Fact.out (c j))
-      let U := fun j => Ws j - Z j
-      have hUv (j : ℕ) : (U j).value =ᵐ[μ] (fun x => (Ws j).value x - c j) := by
-        change ⇑((Ws j).value - (Z j).value) =ᵐ[μ] _
-        filter_upwards [Lp.coeFn_sub (Ws j).value (Z j).value, hZv j] with x hx hzx
-        rw [hx, Pi.sub_apply, hzx]
-      have hUg (j : ℕ) : (fun x => WithLp.ofLp ((U j).grad x)) =ᵐ[μ] D j := by
-        change (fun x => WithLp.ofLp (((Ws j).grad - (Z j).grad) x)) =ᵐ[μ] _
-        filter_upwards [Lp.coeFn_sub (Ws j).grad (Z j).grad, hZg j] with x hx hzx
-        change WithLp.ofLp (((Ws j).grad - (Z j).grad) x) = _
-        rw [hx, Pi.sub_apply, WithLp.ofLp_sub, hzx, sub_zero]
-      have hUs (j : ℕ) : U j ∈ Problem.neumann.testSubmodule Ω p ∧
-          SatisfiesEnergyEquation Problem.neumann Ω hΩb hΩL p (as j) (σs j) 0 (U j) := by
-        obtain ⟨L, hL, hLs⟩ := (hWs j).2
-        refine ⟨Submodule.mem_top, L, hL, fun v => ?_⟩
-        have hAE : (fun x => dot (as j x (WithLp.ofLp ((U j).grad x)))
-            (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) =ᵐ[μ]
-            (fun x => dot (as j x (D j x)) (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) :=
-          (hUg j).mono (fun x hx => congrArg
-            (fun z => dot (as j x z) (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) hx)
-        exact ⟨(hLs v).1.congr hAE.symm, (integral_congr_ae hAE).trans (hLs v).2⟩
-      have hStep := lem_zero_limits.step1 Problem.neumann Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ
-        as has hsg hs0 σs hσs M₀ hM₀ U hUs
-      refine ⟨c, fun j t ht => ?_⟩
-      obtain ⟨z, hzt, -, hE, -⟩ := hStep j t ht
-      let w : SobolevSpace Ω p := z
-      let f := fun x => trunc t ht ((Ws j).value x - c j)
-      have hf : w.value =ᵐ[μ] f :=
-        hzt.1.trans ((hUv j).fun_comp (trunc t ht))
-      have hfp : μ {x | 0 < f x} ≤ volume (Ω : Set (Fin n → ℝ)) / 2 := by
-        refine (measure_mono (t := {x | c j < (Ws j).value x}) fun x hx => ?_).trans (by
-          simpa [μ] using (hc j).1)
-        simp only [Set.mem_ofPred_eq, f, trunc] at hx
-        have ht' : 0 < (Ws j).value x - c j := by
-          have := lt_max_iff.1 hx
-          rcases this with h | h
-          · linarith
-          · exact h.trans_le (min_le_left _ _)
-        exact sub_pos.1 ht'
-      have hfm : μ {x | f x < 0} ≤ volume (Ω : Set (Fin n → ℝ)) / 2 := by
-        refine (measure_mono (t := {x | (Ws j).value x < c j}) fun x hx => ?_).trans (by
-          simpa [μ] using (hc j).2)
-        simp only [Set.mem_ofPred_eq, f, trunc] at hx
-        rcases min_lt_iff.1 (lt_of_le_of_lt (le_max_right _ _) hx) with h | h
-        · exact sub_neg.1 h
-        · linarith
-      refine ⟨_, hjet w hf, hgrad w t hE, ?_⟩
-      rw [hnorm]
-      exact (hSN w _ hf.symm hfp hfm).trans
-        (mul_le_mul' (ENNReal.ofReal_le_ofReal (le_max_left _ _)) le_rfl)
-  obtain ⟨c, hct⟩ := htbound
+  obtain ⟨C, c, hct⟩ := centered_truncation_bounds P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ
+    as has hsg hs0 σs hσs M₀ hM₀ Ws hWs hTrunc
   obtain ⟨_, _, K, _, hweak⟩ := lem_weak n p hp hpn (max C 1) (le_max_right _ _)
   have hmom (j : ℕ) := (hweak Ω hΩb (Ws j).value (D j)
     (by

@@ -391,7 +391,6 @@ theorem step2
   refine ⟨H, hH, hip, him, huH, hvH, ?_⟩
   obtain ⟨ψp, hp₁, hp₂, hp₃, hp₄, hp₅, hnear⟩ := select_inner hΩc hb hd hs hv hK hL hstrip
     hk hkH hε hpK hpolp hep (fun x => (hbp x).1) hip huH
-
   have hs' (i : ℕ) := reflection Ω hΩb hΩc hΩL p hp hpn b ⟨ν, Λ, hb⟩ μ (L i) (v i) (hs i)
   have hc' := (fieldlem Ω p hp hpn ν Λ b hb).2.1.1
   have hstrip' (i : ℕ) (r : ℝ) (hr : 0 < r) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :

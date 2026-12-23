@@ -185,7 +185,7 @@ private theorem diagonal (hΩb : Bornology.IsBounded (Ω : Set X))
   exact hne ⟨H, of_truncated_limits H⟩
 
 
-private theorem weak_evaluation (hΩb : Bornology.IsBounded (Ω : Set X))
+theorem weak_evaluation (hΩb : Bornology.IsBounded (Ω : Set X))
     (hΩc : IsConnected (Ω : Set X)) (hΩL : IsLipschitzDomain (Ω : Set X))
     (hp : 2 < p) (hpn : p < n) {A : ℕ → StrongDual ℝ (SobolevSpace Ω p)}
     {A₀ : StrongDual ℝ (SobolevSpace Ω p)} (ht : Tendsto A atTop (𝓝 A₀))

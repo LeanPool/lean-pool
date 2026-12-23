@@ -52,7 +52,6 @@ private theorem map_carrier_volume {n : ℕ} (P : Problem) (Ω : TopologicalSpac
         rw [compl_compl]
         exact frontier_null Ω hΩb hΩL)
     filter_upwards [hz] with x hx
-    apply propext
     rw [mem_compl_iff, frontier, Ω.isOpen.interior_eq] at hx
     exact ⟨fun h => not_not.mp fun h' => hx ⟨h, h'⟩, fun h => subset_closure h⟩
 
@@ -297,6 +296,66 @@ private theorem abs_signed_sum {X : Type*} (r : Fin 4 → X → ℝ) (w : Fin 4 
     simp [hh]
 
 open Classical in
+private theorem neighborhood_integral {n : ℕ} (P : Problem)
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    {m : Measure ↥(P.carrier Ω)} {N : Set ↥(P.carrier Ω)}
+    (hIntMap : ∀ g : (Fin n → ℝ) → ℝ,
+      (∫ x, g x ∂volume.restrict (Ω : Set (Fin n → ℝ))) = ∫ x : ↥(P.carrier Ω), g x ∂m)
+    (hNm : MeasurableSet (Subtype.val '' N))
+    (φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ))
+    {f r : (Fin n → ℝ) → ℝ} {sign w : ℝ}
+    (hOn : ∀ x ∈ Subtype.val '' N, sign * f x = w * r x)
+    (hSupp : ∀ x : ↥(P.carrier Ω), x ∉ N → r x = 0) :
+    (∫ x in (Ω : Set (Fin n → ℝ)) ∩ Subtype.val '' N,
+      (if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0) * (sign * f x)) =
+      w * ∫ x : ↥(P.carrier Ω), closureTest P Ω φ x * r x ∂m := by
+  classical
+  let ψ (x : Fin n → ℝ) := (if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0) *
+    (sign * f x)
+  change (∫ x in (Ω : Set (Fin n → ℝ)) ∩ Subtype.val '' N, ψ x) = _
+  rw [inter_comm, ← Measure.restrict_restrict hNm, ← integral_indicator hNm, hIntMap,
+    ← integral_const_mul]
+  apply integral_congr_ae
+  exact Eventually.of_forall fun x : ↥(P.carrier Ω) => by
+    change (Subtype.val '' N).indicator ψ (x : Fin n → ℝ) =
+      w * (closureTest P Ω φ x * r x)
+    have hx : (x : Fin n → ℝ) ∈ closure (Ω : Set (Fin n → ℝ)) := carrier_subset_closure P Ω x.2
+    by_cases hi : x ∈ N
+    · have hy := mem_image_of_mem Subtype.val hi
+      rw [indicator_of_mem hy]
+      dsimp only [ψ, closureTest, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
+      rw [dite_eq_left hx, hOn x hy, mul_left_comm]
+    · have hy : (x : Fin n → ℝ) ∉ Subtype.val '' N := fun ⟨y, hy, he⟩ =>
+        hi ((Subtype.ext he : y = x) ▸ hy)
+      rw [indicator_of_notMem hy, hSupp x hi, mul_zero, mul_zero]
+
+private theorem integral_abs_signed_sum {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {f : α → ℝ} {r : Fin 4 → α → ℝ} {w : Fin 4 → ℝ}
+    (hsum : ∀ x, f x = ∑ i, separationSign i * (w i * r i x))
+    (hr : ∀ i x, 0 ≤ r i x) (hw : ∀ i, 0 ≤ w i)
+    (hdisj : Pairwise (Function.onFun Disjoint fun i => Function.support (r i)))
+    (hrInt : ∀ i, Integrable (r i) μ) :
+    (∫ x, |f x| ∂μ) = ∑ i, w i * ∫ x, r i x ∂μ := by
+  have hEq : (fun x => |f x|) = fun x => ∑ i, w i * r i x := by
+    funext x
+    rw [hsum x]
+    exact abs_signed_sum r w hr hw hdisj x
+  rw [hEq, integral_finsetSum _ (fun i _ => (hrInt i).const_mul _)]
+  simp only [integral_const_mul]
+
+private theorem norm_mul_integral_bound {n : ℕ} {P : Problem}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {m : Measure ↥(P.carrier Ω)}
+    [CompactSpace (closure (Ω : Set (Fin n → ℝ)))]
+    (φ : C(closure (Ω : Set (Fin n → ℝ)), ℝ)) {r : ↥(P.carrier Ω) → ℝ}
+    (hr : Integrable r m) (hr0 : ∀ x, 0 ≤ r x) :
+    |∫ x, closureTest P Ω φ x * r x ∂m| ≤ ‖φ‖ * ∫ x, r x ∂m := by
+  rw [← integral_const_mul]
+  change ‖∫ x, closureTest P Ω φ x * r x ∂m‖ ≤ _
+  refine norm_integral_le_of_norm_le (hr.const_mul ‖φ‖) (ae_of_all _ fun x => ?_)
+  rw [norm_mul, Real.norm_of_nonneg (hr0 x)]
+  exact mul_le_mul_of_nonneg_right (φ.norm_coe_le_norm _) (hr0 x)
+
+open Classical in
 /-- `lem:separation#step4`: the four neighborhood limits, strict
 convergence of the balanced data, and convergence of the loss to the variation removed. -/
 theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
@@ -417,12 +476,8 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     by_cases hP : P = .neumann
     · have hAbs (j : ℕ) : |test j i φ| ≤ ‖φ‖ * (if i = 0 ∨ i = 2 then a j else b j) := by
         have hle : |test j i φ| ≤ ‖φ‖ * (∫ x, r j i x ∂μΩ) := by
-          rw [hIntMap, ← integral_const_mul]
-          exact norm_integral_le_of_norm_le ((hrIntX j i).const_mul _) (Eventually.of_forall fun
-              x => by
-            change ‖closureTest P Ω φ x * r j i x‖ ≤ ‖φ‖ * r j i x
-            rw [norm_mul, Real.norm_of_nonneg (hr j i x)]
-            exact mul_le_mul_of_nonneg_right (φ.norm_coe_le_norm _) (hr j i x))
+          rw [hIntMap]
+          exact norm_mul_integral_bound φ (hrIntX j i) (fun x => hr j i x)
         apply hle.trans
         apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
         unfold a b
@@ -442,34 +497,14 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       (∫ x in (Ω : Set (Fin n → ℝ)) ∩ Subtype.val '' N i,
         (if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0) *
           (separationSign i * fHat j x)) = w j i * test j i φ := by
-    let ψ (x : Fin n → ℝ) := (if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0) *
-      (separationSign i * fHat j x)
-    have hNm : MeasurableSet (Subtype.val '' N i) := hem.measurableSet_image.mpr
-      ((separationNbhd_spec P Ω K hsep.compact hsep.disjoint).2.1 i).measurableSet
-    change (∫ x in (Ω : Set (Fin n → ℝ)) ∩ Subtype.val '' N i, ψ x) = _
-    rw [inter_comm, ← Measure.restrict_restrict hNm, ← integral_indicator hNm, hIntMap,
-      ← integral_const_mul]
-    apply integral_congr_ae
-    exact Eventually.of_forall fun x : X => by
-      change (Subtype.val '' N i).indicator ψ (x : Fin n → ℝ) =
-        w j i * (closureTest P Ω φ x * r j i x)
-      have hx : (x : Fin n → ℝ) ∈ closure (Ω : Set (Fin n → ℝ)) := carrier_subset_closure P Ω x.2
-      by_cases hi : x ∈ N i
-      · have hy := mem_image_of_mem Subtype.val hi
-        rw [indicator_of_mem hy]
-        dsimp only [ψ, closureTest, ContinuousMap.comp_apply, ContinuousMap.coe_mk]
-        rw [dite_eq_left hx, hOn j i x hy, mul_left_comm]
-      · have hy : (x : Fin n → ℝ) ∉ Subtype.val '' N i := fun ⟨y, hy, he⟩ =>
-          hi ((Subtype.ext he : y = x) ▸ hy)
-        rw [indicator_of_notMem hy, hSupp j i x hi, mul_zero, mul_zero]
+    exact neighborhood_integral P Ω hIntMap
+      (hem.measurableSet_image.mpr
+        ((separationNbhd_spec P Ω K hsep.compact hsep.disjoint).2.1 i).measurableSet)
+      φ (hOn j i) (hSupp j i)
   have hNeighborhood (φ : C(Y, ℝ)) (i : Fin 4) := (hTest i φ).congr fun j => (hNbhd i φ j).symm
   have hVol (j : ℕ) : (∫ x, |fHat j x| ∂μΩ) = ∑ i, w j i * test j i 1 := by
-    have hEq : (fun x => |fHat j x|) = fun x => ∑ i, w j i * r j i x := by
-      funext x
-      rw [hsum j x]
-      exact abs_signed_sum (r j) (w j) (hr j) (factor_nonneg P _ _) (hdisj j) x
-    rw [hEq, integral_finsetSum _ (fun i _ => (hrInt j i).const_mul _)]
-    simp only [integral_const_mul, hTestOne]
+    simpa only [hTestOne, w, a, b] using
+      integral_abs_signed_sum (hsum j) (hr j) (factor_nonneg P _ _) (hdisj j) (hrInt j)
   have hVolLim : Tendsto (fun j => ∫ x, |fHat j x| ∂μΩ) atTop (𝓝 (lamD.totalVariation.real
       univ)) := by
     have heq : lamD.totalVariation.real univ = ∑ i, (A i : Measure X).real univ := by

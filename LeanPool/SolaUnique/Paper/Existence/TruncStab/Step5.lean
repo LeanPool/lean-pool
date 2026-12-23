@@ -38,7 +38,6 @@ local notation "MΩ" => (Subtype (· ∈ Problem.neumann.carrier Ω))
 local notation "VΩ" => (Subtype (· ∈ Problem.neumann.testSubmodule Ω p))
 
 open scoped BoundedContinuousFunction ContDiff
-open Classical
 
 private theorem approximate (hΩb : Bornology.IsBounded (Ω : Set X))
     (φ : MΩ →ᵇ ℝ) {δ : ℝ} (hδ : 0 < δ) :
@@ -79,6 +78,7 @@ private theorem squeeze_positive {f : ℝ → ℝ} {a M : ℝ} (hM : 0 ≤ M)
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith only [hN.1, hN.2, h₁, h₂]
 
+open Classical in
 private theorem continuous_band (hΩb : Bornology.IsBounded (Ω : Set X))
     {m : Measure MΩ} [IsFiniteMeasure m] {Y : ℝ → X → ℝ}
     (hi : ∀ N : ℝ, 0 < N → Integrable (Y N) mΩ)
@@ -145,6 +145,7 @@ private theorem continuous_band (hΩb : Bornology.IsBounded (Ω : Set X))
     linarith only [(abs_le.mp (happrox x)).2]
 
 
+open Classical in
 private theorem pass_bands
     (hΩb : Bornology.IsBounded (Ω : Set X))
     (hp : 2 < p) (hpn : p < n) {b : X → X → X}
@@ -205,6 +206,7 @@ private theorem pass_bands
     split <;> [exact mul_comm _ _; exact (zero_mul _).symm]
 
 
+open Classical in
 /-- `lem:trunc-stab#step5`. The limit has (R1) and (R2).
 One diagonal subsequence works at all positive integer heights and for all quasi-continuous
 representatives. The compact-value identity, the fixed-strip identity and the two real band

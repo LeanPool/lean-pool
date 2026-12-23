@@ -389,6 +389,175 @@ theorem DE1_tendsto_holder {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
     simpa using h1.const_mul c
   exact squeeze_zero (fun m => integral_nonneg fun x => mul_nonneg (hA0 x) (hΦ0 m x)) hbound hlim
 
+/-- A bounded scalar profile supported in a truncation range has vanishing flux pairing
+with capacity cutoffs whose gradient energy tends to zero. -/
+theorem DE1_profile_capacity_flux_limit {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+    {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
+    {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
+    {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
+    (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
+      ∀ z : Fin n → ℝ, len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1)))
+    {g : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hg : MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hum : AEStronglyMeasurable u (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hGm : AEStronglyMeasurable G (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {k : ℝ} {Vk : SobolevSpace Ω p}
+    (hVk : (fun x => WithLp.ofLp (Vk.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+      {x | |u x| < k}.indicator G)
+    {E : ℝ → ℝ} (hEc : Continuous E) {D : ℝ} (hD : 0 ≤ D) (hEabs : ∀ t, |E t| ≤ D)
+    (hEzero : ∀ t, k ≤ |t| → E t = 0)
+    {ψs : ℕ → (Fin n → ℝ) → ℝ}
+    (hψc : ∀ m, ContDiff ℝ ∞ (ψs m)) (hψs : ∀ m, HasCompactSupport (ψs m))
+    (hψgrad : ∀ m : ℕ, ∫⁻ x, ENNReal.ofReal (len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1)) ^ p) ≤
+      ENNReal.ofReal (1 / ((m : ℝ) + 1))) :
+    Tendsto (fun m => ∫ x in (Ω : Set (Fin n → ℝ)),
+      E (u x) * dot (a x (G x) - g x) (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))) atTop
+      (𝓝 0) := by
+  have : (ENNReal.ofReal (p / (p - 1))).HolderConjugate (ENNReal.ofReal p) :=
+    ((Real.HolderConjugate.conjExponent hp).symm).ennrealOfReal
+  have hgl := PLaplace.memLp_len hg
+  have hA : MemLp (fun x => D * (len (a x (WithLp.ofLp (Vk.grad x))) + len (g x)))
+      (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    ((DE1_memLp_flux hp ha hk₀ hgrow Vk).add hgl).const_mul _
+  have hA0 : ∀ x, 0 ≤ D * (len (a x (WithLp.ofLp (Vk.grad x))) + len (g x)) := fun x =>
+    mul_nonneg (hD) (add_nonneg (len_nonneg _) (len_nonneg _))
+  have hDψc : ∀ m, Continuous fun x =>
+      (fun i => fderiv ℝ (ψs m) x (Pi.single i 1) : Fin n → ℝ) := fun m =>
+    continuous_pi fun i => ((hψc m).continuous_fderiv (by simp)).clm_apply continuous_const
+  have hDψs : ∀ m, HasCompactSupport fun x =>
+      (fun i => fderiv ℝ (ψs m) x (Pi.single i 1) : Fin n → ℝ) := fun m =>
+    ((hψs m).fderiv (𝕜 := ℝ)).comp_left
+      (g := fun L : (Fin n → ℝ) →L[ℝ] ℝ => fun i => L (Pi.single i 1)) (by
+        funext i
+        simp)
+  have hlen0 : len (fun _ : Fin n => (0 : ℝ)) = 0 := by
+    have h := DE1_len_smul 0 (fun _ : Fin n => (0 : ℝ))
+    rw [abs_zero, zero_mul] at h
+    convert h using 2
+    funext i
+    simp
+  have hΦ : ∀ m, MemLp (fun x => len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1)))
+      (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := fun m =>
+    ((DE1_continuous_len.comp (hDψc m)).memLp_of_hasCompactSupport
+      ((hDψs m).comp_left (g := fun v : Fin n → ℝ => len v) hlen0)).restrict _
+  have haGm : AEStronglyMeasurable (fun x => a x (G x) - g x)
+      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    (aestronglyMeasurable_caratheodory_comp ha hGm).sub hg.aestronglyMeasurable
+  have hH : Tendsto (fun m => ∫ x in (Ω : Set (Fin n → ℝ)),
+      D * (len (a x (WithLp.ofLp (Vk.grad x))) + len (g x)) *
+        len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))) atTop (𝓝 0) :=
+    DE1_tendsto_holder hp hA hA0 hΦ (fun m x => len_nonneg _)
+      hψgrad
+  refine squeeze_zero_norm (fun m => ?_) hH
+  have hmeas : AEStronglyMeasurable (fun x =>
+      E (u x) * dot (a x (G x) - g x) (fun i => fderiv ℝ (ψs m) x (Pi.single i 1)))
+      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    (hEc.comp_aestronglyMeasurable hum).mul (continuous_dot.comp_aestronglyMeasurable
+      (haGm.prodMk (hDψc m).aestronglyMeasurable))
+  have hpt : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
+      ‖E (u x) * dot (a x (G x) - g x) (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))‖ ≤
+      D * (len (a x (WithLp.ofLp (Vk.grad x))) + len (g x)) *
+        len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1)) := by
+    filter_upwards [hVk] with x hx
+    rw [Real.norm_eq_abs, abs_mul]
+    by_cases hux : |u x| < k
+    · have hGx : G x = WithLp.ofLp (Vk.grad x) := by
+        rw [hx, Set.indicator_of_mem (show x ∈ {x | |u x| < k} from hux)]
+      rw [hGx]
+      have h1 := hEabs (u x)
+      have h2 := abs_dot_le (a x (WithLp.ofLp (Vk.grad x)) - g x)
+        (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))
+      have h3 := DE1_len_sub_le (a x (WithLp.ofLp (Vk.grad x))) (g x)
+      calc |E (u x)| * |dot (a x (WithLp.ofLp (Vk.grad x)) - g x)
+            (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))|
+          ≤ D * ((len (a x (WithLp.ofLp (Vk.grad x))) + len (g x)) *
+            len (fun i => fderiv ℝ (ψs m) x (Pi.single i 1))) :=
+            mul_le_mul h1 (h2.trans (mul_le_mul_of_nonneg_right h3 (len_nonneg _)))
+              (abs_nonneg _) hD
+        _ = _ := by ring
+    · have hS0 : E (u x) = 0 := hEzero _ (le_of_not_gt hux)
+      rw [hS0, abs_zero, zero_mul]
+      exact mul_nonneg (hA0 x) (len_nonneg _)
+  have hAΦ := hA.integrable_mul (hΦ m)
+  exact (norm_integral_le_integral_norm _).trans (integral_mono_ae
+    (hAΦ.mono' hmeas.norm (hpt.mono fun x hx => by rwa [norm_norm])) hAΦ hpt)
+
+
+/-- The far-tail profile produces a vanishing sum of the diffuse, flux, and Young correction
+terms as its truncation level tends to infinity. -/
+theorem DE1_far_tail_limit {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
+    (hpn : p ≤ (n : ℝ)) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
+    {Λ : ℝ} (hΛ : 0 < Λ) {k₀ : (Fin n → ℝ) → ℝ}
+    (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
+      ∀ z : Fin n → ℝ, len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1)))
+    {f : (Fin n → ℝ) → ℝ} (hf : Integrable f (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {g : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hg : MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {Eg : (Fin n → ℝ) → ℝ} (hEg : Integrable Eg (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {w : ℕ → SobolevSpace Ω p}
+    {C : ℝ}
+    (hC : ∀ j (k : ℝ) (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
+      v.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk ((w j).value x)) ∧
+      ⇑v.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => if |(w j).value x| < k then (w j).grad x else 0) ∧
+      ‖v.grad‖ ^ p ≤ C * k)
+    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hu : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
+      Tendsto (fun j => (w j).value x) atTop (𝓝 (u x)))
+    (hG : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
+      Tendsto (fun j => WithLp.ofLp ((w j).grad x)) atTop (𝓝 (G x)))
+    (hum : AEStronglyMeasurable u (volume.restrict (Ω : Set (Fin n → ℝ))))
+    {χ : (Fin n → ℝ) → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ)
+    (hχb : ∀ x, |χ x| ≤ 1) :
+Tendsto (fun N : ℕ =>
+      (∫ x in (Ω : Set (Fin n → ℝ)), f x * (max (-1) (min 0 (u x + (N : ℝ))) * χ x)) +
+      (∫ x in (Ω : Set (Fin n → ℝ)), max (-1) (min 0 (u x + (N : ℝ))) *
+        dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1))) +
+      ∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (1 - (N : ℝ) - u x)) * Eg x) atTop (𝓝 0) := by
+  -- the far-tail level
+  obtain ⟨hIχ, -, -⟩ := DE1_tendsto_flux_sub hn hΩ hp hpn ha hΛ hk₀ hgrow hC hu hG hg
+    (h := fun _ => (1 : ℝ)) continuous_const (Ch := 1) (fun _ => by norm_num) hχ hχc
+  have hIχ' : Integrable (fun x => dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1)))
+      (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    hIχ.neg.congr (Eventually.of_forall fun x => by
+      simp only [Pi.neg_apply]
+      rw [dot_sub_left, dot_sub_left]
+      ring)
+  have hfχ : Integrable (fun x => f x * χ x) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+    (DE1_integrable_bdd_mul hf hχ.continuous.aestronglyMeasurable
+      (Eventually.of_forall hχb)).congr (Eventually.of_forall fun x => by ring)
+  have hθc : ∀ N : ℕ, Continuous (fun t : ℝ => max (-1) (min 0 (t + (N : ℝ)))) := fun N =>
+    continuous_const.max (continuous_const.min (continuous_id.add continuous_const))
+  have hθb : ∀ (N : ℕ) (t : ℝ), |max (-1) (min 0 (t + (N : ℝ)))| ≤ 1 := fun N t =>
+    abs_le.2 ⟨((DE1_theta N).2.2.1 t).1, by linarith [((DE1_theta N).2.2.1 t).2]⟩
+  have h1 : Tendsto (fun N : ℕ => ∫ x in (Ω : Set (Fin n → ℝ)),
+      max (-1) (min 0 (u x + (N : ℝ))) * (f x * χ x)) atTop (𝓝 0) :=
+    DE1_tendsto_vanish (hN := fun N t => max (-1) (min 0 (t + (N : ℝ)))) hum hθc hθb
+      DE1_theta_tendsto hfχ
+  have h2 : Tendsto (fun N : ℕ => ∫ x in (Ω : Set (Fin n → ℝ)),
+      max (-1) (min 0 (u x + (N : ℝ))) *
+        dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1))) atTop (𝓝 0) :=
+    DE1_tendsto_vanish (hN := fun N t => max (-1) (min 0 (t + (N : ℝ)))) hum hθc hθb
+      DE1_theta_tendsto hIχ'
+  have h3 : Tendsto (fun N : ℕ => ∫ x in (Ω : Set (Fin n → ℝ)),
+      max 0 (min 1 (1 - (N : ℝ) - u x)) * Eg x) atTop (𝓝 0) :=
+    DE1_tendsto_vanish (hN := fun N t => max 0 (min 1 (1 - (N : ℝ) - t))) hum
+      (fun N => (DE1_mcut N).1)
+      (fun N t => abs_le.2 ⟨by linarith [((DE1_mcut N).2.1 t).1], ((DE1_mcut N).2.1 t).2⟩)
+      DE1_mcut_tendsto hEg
+  have h4 := (h1.add h2).add h3
+  rw [add_zero, add_zero] at h4
+  refine h4.congr fun N => ?_
+  have e : ∫ x in (Ω : Set (Fin n → ℝ)), max (-1) (min 0 (u x + (N : ℝ))) * (f x * χ x) =
+      ∫ x in (Ω : Set (Fin n → ℝ)), f x * (max (-1) (min 0 (u x + (N : ℝ))) * χ x) :=
+    integral_congr_ae (Eventually.of_forall fun x => by ring)
+  rw [e]
+
+
 end PLaplace.DMOP
 
 end

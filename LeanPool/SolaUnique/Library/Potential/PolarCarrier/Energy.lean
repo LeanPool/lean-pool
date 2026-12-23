@@ -290,7 +290,6 @@ theorem PC1_isRieszMeasure_restrict {n : ℕ} {Q T : TopologicalSpace.Opens (Fin
       (PC1_memSobolevLoc_add_const (PC1_memSobolevLoc_mono hTQ hG) (-c))
     filter_upwards [ae_restrict_of_ae_restrict_of_subset hs hfin] with x hx
     obtain ⟨a, ha⟩ : ∃ a : ℝ, u x = a := ⟨(u x).toReal, (EReal.coe_toReal hx.2 hx.1).symm⟩
-    change (u x).toReal + -c = (u x - (c : EReal)).toReal
     rw [ha, ← EReal.coe_sub, EReal.toReal_coe, EReal.toReal_coe]
     ring
   · intro φ hφ hφc hφT

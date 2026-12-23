@@ -249,7 +249,7 @@ private theorem cutoff_integral_limit {X : Type*} [MeasurableSpace X] {m : Measu
   rw [norm_mul, Real.norm_eq_abs (cutoffKernel k hk h (u x))]
   exact mul_le_of_le_one_left (norm_nonneg _) (cutoff_kernel_abs_le k hk h (u x))
 
-private theorem ambient_c1 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+public theorem ambient_c1 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {φ : (Fin n → ℝ) → ℝ}
     (hφ : IsC1OnClosure Ω φ) :
     ∃ ψ : (Fin n → ℝ) → ℝ, ContDiff ℝ 1 ψ ∧
@@ -472,8 +472,8 @@ private theorem signed_cutoff_limit {X : Type*} [MeasurableSpace X] {m : SignedM
       (continuous_abs.measurable.comp_aemeasurable hu).nullMeasurable measurableSet_Iio
     filter_upwards [hs.toMeasurable_ae_eq] with x hx
     by_cases h : |u x| < k
-    · rw [indicator_of_mem (Eq.mpr hx h), indicator_of_mem (show x ∈ {y | |u y| < k} from h)]
-    · rw [indicator_of_notMem (fun hh => h (Eq.mp hx hh)),
+    · rw [indicator_of_mem (hx.mpr h), indicator_of_mem (show x ∈ {y | |u y| < k} from h)]
+    · rw [indicator_of_notMem (fun hh => h (hx.mp hh)),
         indicator_of_notMem (show x ∉ {y | |u y| < k} from h)]
   rw [he]
   have hg' : Integrable g m.variation := hg

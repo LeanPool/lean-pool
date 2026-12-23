@@ -288,6 +288,91 @@ theorem WI2_cap_annular_estimate {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n 
                 (k : EReal)).toReal) ^ (p - 1) :=
   WI2_cap_of_super_grad p hp hpn ν Λ hν hΛ (WI2_super_grad_le p hp hpn ν Λ hν)
 
+private theorem WI2_truncated_flux_limit {n : ℕ}
+    {U : TopologicalSpace.Opens (Fin n → ℝ)} {W : Set (Fin n → ℝ)} (hWU : W ⊆ U)
+    {φ : (Fin n → ℝ) → ℝ} (hφs : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
+    (htsW : tsupport φ ⊆ W)
+    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} {G₀ : (Fin n → ℝ) → (Fin n → ℝ)}
+    {u : (Fin n → ℝ) → EReal} (hflint : Integrable (fun y => b y (G₀ y)) (volume.restrict W))
+    (hum : AEStronglyMeasurable (fun y => (u y).toReal) (volume.restrict W))
+    (hWae : ∀ᵐ y ∂volume.restrict W, u y ≠ ⊥ ∧ u y ≠ ⊤ ∧ b y 0 = 0) :
+    Tendsto (fun N : ℕ => ∫ y in (U : Set (Fin n → ℝ)),
+      dot (b y (if u y < ((N : ℝ) : EReal) then G₀ y else 0))
+        (fun i => fderiv ℝ φ y (Pi.single i 1))) atTop
+      (𝓝 (∫ y in (U : Set (Fin n → ℝ)), dot (b y (G₀ y))
+        (fun i => fderiv ℝ φ y (Pi.single i 1)))) := by
+  -- dominated convergence on `W`, outside of which every integrand vanishes
+  have hDz : ∀ y, y ∉ W → (fun i => fderiv ℝ φ y (Pi.single i 1)) = 0 := by
+    intro y hy
+    funext i
+    have : y ∉ tsupport (fun z => fderiv ℝ φ z (Pi.single i 1)) := fun h =>
+      hy (htsW (tsupport_fderiv_apply_subset ℝ (Pi.single i 1) h))
+    exact image_eq_zero_of_notMem_tsupport (f := fun z => fderiv ℝ φ z (Pi.single i 1)) this
+  have hdot0 : ∀ v : Fin n → ℝ, dot v 0 = 0 := fun v => by simp [dot]
+  have hUW : ∀ f : (Fin n → ℝ) → (Fin n → ℝ),
+      ∫ y in (U : Set (Fin n → ℝ)), dot (f y) (fun i => fderiv ℝ φ y (Pi.single i 1)) =
+        ∫ y in W, dot (f y) (fun i => fderiv ℝ φ y (Pi.single i 1)) := by
+    intro f
+    rw [setIntegral_eq_integral_of_forall_compl_eq_zero
+        (fun y hy => by rw [hDz y (fun h => hy (hWU h)), hdot0]),
+      setIntegral_eq_integral_of_forall_compl_eq_zero (fun y hy => by rw [hDz y hy, hdot0])]
+  have hUWN : ∀ N : ℕ, ∫ y in (U : Set (Fin n → ℝ)),
+      dot (b y (if u y < ((N : ℝ) : EReal) then G₀ y else 0))
+        (fun i => fderiv ℝ φ y (Pi.single i 1)) =
+      ∫ y in W, dot (b y (if u y < ((N : ℝ) : EReal) then G₀ y else 0))
+        (fun i => fderiv ℝ φ y (Pi.single i 1)) := fun N => hUW _
+  simp only [hUWN]
+  rw [hUW (fun y => b y (G₀ y))]
+  have hDcont : ∀ i : Fin n, Continuous (fun y => fderiv ℝ φ y (Pi.single i 1)) := fun i =>
+    (hφs.continuous_fderiv (by simp)).clm_apply continuous_const
+  have hFint : Integrable (fun y => dot (b y (G₀ y)) (fun i => fderiv ℝ φ y (Pi.single i 1)))
+      (volume.restrict W) := by
+    unfold dot
+    refine integrable_finsetSum _ fun i _ => ?_
+    obtain ⟨C, hC⟩ := (hDcont i).bounded_above_of_compact_support
+      (hφc.fderiv_apply (𝕜 := ℝ) (Pi.single i 1))
+    exact (WI2_integrable_coord hflint i).mul_bdd (hDcont i).aestronglyMeasurable
+      (ae_of_all _ hC)
+  have hpt : ∀ᵐ y ∂(volume.restrict W), ∀ N : ℕ,
+      dot (b y (if u y < ((N : ℝ) : EReal) then G₀ y else 0))
+          (fun i => fderiv ℝ φ y (Pi.single i 1)) =
+        (if (u y).toReal < (N : ℝ) then (1 : ℝ) else 0) *
+          dot (b y (G₀ y)) (fun i => fderiv ℝ φ y (Pi.single i 1)) := by
+    filter_upwards [hWae] with y hy N
+    have hyc : u y = ((u y).toReal : EReal) := (EReal.coe_toReal hy.2.1 hy.1).symm
+    by_cases h : (u y).toReal < (N : ℝ)
+    · have h' : u y < ((N : ℝ) : EReal) := by
+        rw [hyc]
+        exact_mod_cast h
+      rw [ite_eq_left_of_eq_true _ _ (eq_true h'), ite_eq_left_of_eq_true _ _ (eq_true h),
+        one_mul]
+    · have h' : ¬ u y < ((N : ℝ) : EReal) := by
+        rw [hyc]
+        exact_mod_cast h
+      rw [ite_eq_right_of_eq_false _ _ (eq_false h'), ite_eq_right_of_eq_false _ _ (eq_false h),
+        zero_mul,
+        hy.2.2]
+      simp [dot]
+  refine tendsto_integral_of_dominated_convergence
+    (fun y => ‖dot (b y (G₀ y)) (fun i => fderiv ℝ φ y (Pi.single i 1))‖) ?_ hFint.norm ?_ ?_
+  · intro N
+    have hg : AEStronglyMeasurable (fun y => if (u y).toReal < (N : ℝ) then (1 : ℝ) else 0)
+        (volume.restrict W) :=
+      ((Measurable.ite measurableSet_Iio measurable_const measurable_const).comp_aemeasurable
+        hum.aemeasurable).aestronglyMeasurable
+    exact (hg.mul hFint.1).congr (hpt.mono fun y hy => (hy N).symm)
+  · intro N
+    filter_upwards [hpt] with y hy
+    rw [hy N]
+    split_ifs <;> simp
+  · filter_upwards [hpt, hWae] with y hy hy'
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_ge_atTop (⌊(u y).toReal⌋₊ + 1)] with N hN
+    have hlt : (u y).toReal < (N : ℝ) :=
+      (Nat.lt_floor_add_one _).trans_le (by exact_mod_cast hN)
+    rw [hy N]
+    simp [hlt]
+
 /-- **Reduction of the annular estimate to a fixed cap height.** The ball mass `μ(B(x, r))` is
 the supremum of `μ(K)` over compact `K ⊆ B(x, r)` (regularity of `μ`); for a smooth cutoff
 `0 ≤ φ ≤ 1` equal to `1` on `K` with compact support in `B(x, r)`,
@@ -456,43 +541,11 @@ theorem WI2_annular_of_cap {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)
       have h := hbound N
       rwa [e1, e2, hm1M, hm2M, EReal.toReal_coe, EReal.toReal_coe] at h
     refine le_of_tendsto ?_ hev
-    -- dominated convergence on `W`, outside of which every integrand vanishes
-    have hDz : ∀ y, y ∉ W → (fun i => fderiv ℝ φ y (Pi.single i 1)) = 0 := by
-      intro y hy
-      funext i
-      have : y ∉ tsupport (fun z => fderiv ℝ φ z (Pi.single i 1)) := fun h =>
-        hy (htsW (tsupport_fderiv_apply_subset ℝ (Pi.single i 1) h))
-      exact image_eq_zero_of_notMem_tsupport (f := fun z => fderiv ℝ φ z (Pi.single i 1)) this
-    have hdot0 : ∀ v : Fin n → ℝ, dot v 0 = 0 := fun v => by simp [dot]
-    have hUW : ∀ f : (Fin n → ℝ) → (Fin n → ℝ),
-        ∫ y in (U : Set (Fin n → ℝ)), dot (f y) (fun i => fderiv ℝ φ y (Pi.single i 1)) =
-          ∫ y in W, dot (f y) (fun i => fderiv ℝ φ y (Pi.single i 1)) := by
-      intro f
-      rw [setIntegral_eq_integral_of_forall_compl_eq_zero
-          (fun y hy => by rw [hDz y (fun h => hy (hWU h)), hdot0]),
-        setIntegral_eq_integral_of_forall_compl_eq_zero (fun y hy => by rw [hDz y hy, hdot0])]
-    have hUWN : ∀ N : ℕ, ∫ y in (U : Set (Fin n → ℝ)),
-        dot (b y (if u y < ((N : ℝ) : EReal) then G₀ y else 0))
-          (fun i => fderiv ℝ φ y (Pi.single i 1)) =
-        ∫ y in W, dot (b y (if u y < ((N : ℝ) : EReal) then G₀ y else 0))
-          (fun i => fderiv ℝ φ y (Pi.single i 1)) := fun N => hUW _
-    simp only [hUWN]
-    rw [hUW (fun y => b y (G₀ y))]
     let W' : TopologicalSpace.Opens (Fin n → ℝ) := ⟨W, hWo⟩
     have hflW := hG₀flux W' hWc hWclU
     rw [ENNReal.ofReal_one] at hflW
     have hflint : Integrable (fun y => b y (G₀ y)) (volume.restrict W) :=
       memLp_one_iff_integrable.1 hflW
-    have hDcont : ∀ i : Fin n, Continuous (fun y => fderiv ℝ φ y (Pi.single i 1)) := fun i =>
-      (hφs.continuous_fderiv (by simp)).clm_apply continuous_const
-    have hFint : Integrable (fun y => dot (b y (G₀ y)) (fun i => fderiv ℝ φ y (Pi.single i 1)))
-        (volume.restrict W) := by
-      unfold dot
-      refine integrable_finsetSum _ fun i _ => ?_
-      obtain ⟨C, hC⟩ := (hDcont i).bounded_above_of_compact_support
-        (hφc.fderiv_apply (𝕜 := ℝ) (Pi.single i 1))
-      exact (WI2_integrable_coord hflint i).mul_bdd (hDcont i).aestronglyMeasurable
-        (ae_of_all _ hC)
     have hum : AEStronglyMeasurable (fun y => (u y).toReal) (volume.restrict W) :=
       (hG₀s.1 W' hWc hWclU).aestronglyMeasurable
     have hWae : ∀ᵐ y ∂(volume.restrict W), u y ≠ ⊥ ∧ u y ≠ ⊤ ∧ b y 0 = 0 := by
@@ -500,45 +553,7 @@ theorem WI2_annular_of_cap {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)
       have h2 := ae_restrict_of_ae_restrict_of_subset hWU (PLaplace.flux_at_zero hb)
       filter_upwards [h1, h2] with y hy1 hy2
       exact ⟨hy1.1, hy1.2, hy2⟩
-    have hpt : ∀ᵐ y ∂(volume.restrict W), ∀ N : ℕ,
-        dot (b y (if u y < ((N : ℝ) : EReal) then G₀ y else 0))
-            (fun i => fderiv ℝ φ y (Pi.single i 1)) =
-          (if (u y).toReal < (N : ℝ) then (1 : ℝ) else 0) *
-            dot (b y (G₀ y)) (fun i => fderiv ℝ φ y (Pi.single i 1)) := by
-      filter_upwards [hWae] with y hy N
-      have hyc : u y = ((u y).toReal : EReal) := (EReal.coe_toReal hy.2.1 hy.1).symm
-      by_cases h : (u y).toReal < (N : ℝ)
-      · have h' : u y < ((N : ℝ) : EReal) := by
-          rw [hyc]
-          exact_mod_cast h
-        rw [ite_eq_left_of_eq_true _ _ (eq_true h'), ite_eq_left_of_eq_true _ _ (eq_true h),
-          one_mul]
-      · have h' : ¬ u y < ((N : ℝ) : EReal) := by
-          rw [hyc]
-          exact_mod_cast h
-        rw [ite_eq_right_of_eq_false _ _ (eq_false h'), ite_eq_right_of_eq_false _ _ (eq_false h),
-          zero_mul,
-          hy.2.2]
-        simp [dot]
-    refine tendsto_integral_of_dominated_convergence
-      (fun y => ‖dot (b y (G₀ y)) (fun i => fderiv ℝ φ y (Pi.single i 1))‖) ?_ hFint.norm ?_ ?_
-    · intro N
-      have hg : AEStronglyMeasurable (fun y => if (u y).toReal < (N : ℝ) then (1 : ℝ) else 0)
-          (volume.restrict W) :=
-        ((Measurable.ite measurableSet_Iio measurable_const measurable_const).comp_aemeasurable
-          hum.aemeasurable).aestronglyMeasurable
-      exact (hg.mul hFint.1).congr (hpt.mono fun y hy => (hy N).symm)
-    · intro N
-      filter_upwards [hpt] with y hy
-      rw [hy N]
-      split_ifs <;> simp
-    · filter_upwards [hpt, hWae] with y hy hy'
-      refine tendsto_const_nhds.congr' ?_
-      filter_upwards [eventually_ge_atTop (⌊(u y).toReal⌋₊ + 1)] with N hN
-      have hlt : (u y).toReal < (N : ℝ) :=
-        (Nat.lt_floor_add_one _).trans_le (by exact_mod_cast hN)
-      rw [hy N]
-      simp [hlt]
+    exact WI2_truncated_flux_limit hWU hφs hφc htsW hflint hum hWae
   -- conclusion
   have hc0 : 0 ≤ C₁ ^ (p - 1) * (M1 - M2) ^ (p - 1) :=
     mul_nonneg (Real.rpow_nonneg (by linarith) _) (Real.rpow_nonneg (by linarith) _)

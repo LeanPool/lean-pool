@@ -72,7 +72,7 @@ private theorem zero_set (d : Data p Q) (x : Q) {r : ℝ} (hs : ball x.val r ⊆
     apply congrArg ENNReal.toReal
     apply measure_congr
     filter_upwards [he, ae_restrict_mem hB] with y hy hyB
-    exact propext ⟨fun h => ⟨hs hyB, hy.trans h⟩, fun h => hy.symm.trans h.2⟩
+    exact ⟨fun h => ⟨hs hyB, hy.trans h⟩, fun h => hy.symm.trans h.2⟩
   · filter_upwards [ae_restrict_of_ae_restrict_of_subset
       (show Z ⊆ B from Set.inter_subset_right) he, ae_restrict_mem hm] with y hy hyZ
     exact hy.trans hyZ.1

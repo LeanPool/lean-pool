@@ -76,7 +76,8 @@ private theorem truncRepOn_congr {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < 
       have hsum : ENNReal.ofReal (ε / 2) + ENNReal.ofReal (ε / 2) = ENNReal.ofReal ε := by
         rw [← ENNReal.ofReal_add (half_pos hε).le (half_pos hε).le, add_halves]
       exact (ENNReal.add_lt_add hOc hUc).trans_eq hsum
-    · apply (hcont.mono (fun _ hx => ⟨hx.1, fun hO' => hx.2 (Or.inl hO')⟩)).congr
+    · apply (hcont.mono (show P.carrier Ω \ (O ∪ U) ⊆ P.carrier Ω \ O from
+      fun _ hx => ⟨hx.1, fun hO' => hx.2 (Or.inl hO')⟩)).congr
       intro x hx
       by_contra hne
       exact hx.2 (Or.inr (hEU ⟨hx.1, Ne.symm hne⟩))
@@ -109,7 +110,6 @@ private theorem truncValueRealLimit {n : ℕ} {P : Problem} {Ω : TopologicalSpa
     Tendsto (fun k : ℝ => eLpNorm (fun x => (W k : SobolevSpace Ω p).value x - u x)
       1 (volume.restrict (Ω : Set (Fin n → ℝ)))) atTop (𝓝 0) := by
   let dx := volume.restrict (Ω : Set (Fin n → ℝ))
-
   let F := fun (k : ℝ) x => if hk : 0 < k then trunc k hk (u x) - u x else 0
   have hFm (k : ℝ) : AEStronglyMeasurable (F k) dx := by
     by_cases hk : 0 < k

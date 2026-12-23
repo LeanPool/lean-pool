@@ -93,6 +93,7 @@ private theorem series_finite {X : Type} [MeasurableSpace X] (μ : ℕ → Measu
   rw [series, Measure.sum_apply _ MeasurableSet.univ]
   refine lt_of_le_of_lt (b := ∑' i : ℕ, (2⁻¹ : ℝ≥0∞) ^ i * A) (tsum_le_tsum ?_) ?_
   · intro i
+    dsimp only
     rw [Measure.coe_nnreal_smul_apply, ← inv_pow, ENNReal.coe_pow, ENNReal.coe_inv (by norm_num),
       ENNReal.coe_ofNat]
     exact mul_le_mul' (pow_le_pow_of_le_one zero_le (ENNReal.inv_le_one.2 one_le_two)
@@ -267,11 +268,10 @@ private theorem density_top {μ : Measure Q} {x : Q} {γ : ℝ} (hγ : (n : ℝ)
   obtain ⟨B, hB, hBt⟩ := exists_between (lt_top_iff_ne_top.mpr ht)
   have he := eventually_lt_of_limsup_lt hB
   have ha : Tendsto (fun r : ℝ => r ^ (γ - ↑n)) (𝓝[>] 0) (𝓝 0) := by
-    have hh := (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
-      (fun r : ℝ => r) (tendsto_id.mono_left nhdsWithin_le_nhds)
-        (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0))
+    have hh : Tendsto (fun r : ℝ => r) (𝓝[>] 0) (𝓝 0) :=
+      tendsto_id.mono_left nhdsWithin_le_nhds
     simpa only [Real.zero_rpow (sub_pos.mpr hγ).ne'] using
-      (hh.mono_right nhdsWithin_le_nhds).rpow_const (p := γ - ↑n) (.inr (sub_pos.mpr hγ).le)
+      hh.rpow_const (p := γ - ↑n) (.inr (sub_pos.mpr hγ).le)
   have hb : Tendsto (fun r : ℝ => ENNReal.ofReal (r ^ (γ - ↑n)) * B) (𝓝[>] 0) (𝓝 0) := by
     have hc := ENNReal.Tendsto.mul_const (ENNReal.continuous_ofReal.continuousAt.tendsto.comp ha)
       (.inr hBt.ne)

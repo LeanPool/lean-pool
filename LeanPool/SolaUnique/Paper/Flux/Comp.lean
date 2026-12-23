@@ -49,12 +49,14 @@ private theorem real_ball_power {n : ℕ} (a : Fin n → ℝ) {R : ℝ} (hR : 0 
   rw [volume_real_euclidBall a hR, Real.mul_rpow (by positivity) measureReal_nonneg,
     ← Real.rpow_natCast, ← Real.rpow_mul hR.le, mul_comm]
 
-private theorem mean_abs_poincare {n : ℕ} (hn : 2 ≤ n) [Fact (1 ≤ (1 : ℝ))] :
+private theorem mean_abs_poincare {n : ℕ} (hn : 2 ≤ n) :
+    let _ : Fact (1 ≤ (1 : ℝ)) := ⟨le_rfl⟩
     ∃ C : ℝ, 0 < C ∧ ∀ (a : Fin n → ℝ) (R : ℝ), 0 < R →
       ∀ z : zeroTraceSubspace (euclidBall a R) 1,
         let B := (euclidBall a R : Set (Fin n → ℝ))
         (⨍ x in B, |(z : SobolevSpace (euclidBall a R) 1).value x|) ≤
           C * (R * (⨍ x in B, ‖(z : SobolevSpace (euclidBall a R) 1).grad x‖)) := by
+  let _ : Fact (1 ≤ (1 : ℝ)) := ⟨le_rfl⟩
   let K := volume.real (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1)
   have hn0 : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
   have hn1 : 1 < (n : ℝ) := by exact_mod_cast (show 1 < n by omega)

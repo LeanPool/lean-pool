@@ -78,7 +78,7 @@ private theorem select_height {N : ℝ} (hN : 0 < N) {Θ : ℝ → ℝ}
   have hv : v ≠ 0 := by
     intro he
     have he' : v univ = ENNReal.ofReal N := (Measure.restrict_apply_univ _).trans (volume_band N)
-    rw [he, Measure.coe_zero, Pi.zero_apply] at he'
+    rw [he, FunLike.coe_zero, Pi.zero_apply] at he'
     exact (ENNReal.ofReal_pos.2 hN).ne' he'.symm
   have hbad : v (Z ∪ (Ioo N (2 * N))ᶜ) = 0 := by
     apply measure_union_null

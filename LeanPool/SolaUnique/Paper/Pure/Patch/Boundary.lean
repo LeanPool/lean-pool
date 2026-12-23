@@ -476,11 +476,13 @@ private theorem folded_source_types {k : ℕ} (Ω : TopologicalSpace.Opens (Fin 
       obtain ⟨hpos, hneg⟩ := hm'
       change m.pos = ζ₀.toJordanDecomposition.posPart.comap (Subtype.val : Q → X) at hpos
       change m.neg = ζ₀.toJordanDecomposition.negPart.comap (Subtype.val : Q → X) at hneg
-      by_cases hs : i = 0 ∨ i = 2 <;>
-        simp [hmSign, hs, SignedMeasure.toJordanDecomposition_neg, hposneg.1, hposneg.2] at hpos
-            hneg ⊢
-      · exact ⟨hneg, hpos⟩
-      · exact ⟨hpos, hneg⟩
+      by_cases hs : i = 0 ∨ i = 2
+      · simp [hmSign, hs, hposneg.2] at hneg
+        simp [hmSign, hs, hposneg.1] at hpos
+        simpa [hs] using And.intro hneg hpos
+      · simp [hmSign, hs, SignedMeasure.toJordanDecomposition_neg, hposneg.2] at hpos
+        simp [hmSign, hs, SignedMeasure.toJordanDecomposition_neg, hposneg.1] at hneg
+        simpa [hs] using And.intro hpos hneg
     refine ⟨fun ι j => ?_, hM.1, ?_, ?_⟩
     · obtain ⟨d, hd, hdeq⟩ := hdata ι j
       let _ : IsFiniteMeasure d := hd

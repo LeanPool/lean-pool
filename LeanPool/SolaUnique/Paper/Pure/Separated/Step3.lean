@@ -390,7 +390,7 @@ theorem step3 {d : ℕ} (Ω : TopologicalSpace.Opens (Fin (d + 1) → ℝ))
   let η := fun x => 1 - ∑ β, cover.cutoff β x
   obtain ⟨hδ, hK₀, hKV, hVo, hV₂⟩ := collar_geometry Ω hΩb K hsep.compact hsep.disjoint
   have hVΩ : closure V ⊆ (Ω : Set (Fin (d + 1) → ℝ)) := hV₂.trans (interior_subset.trans
-      Set.inter_subset_left)
+      (fun x hx => hx.1))
   have hKΩ : K₀ ⊆ (Ω : Set (Fin (d + 1) → ℝ)) := hKV.trans (subset_closure.trans hVΩ)
   refine ⟨hK₀, hKΩ, hVo, hV₂, ?_⟩
   obtain ⟨ψ, hψ, hψc, hψs, hψ01, W, hWo, hKW, _, hWon⟩ := exists_smooth_cutoff_eq_one hVo hK₀ hKV

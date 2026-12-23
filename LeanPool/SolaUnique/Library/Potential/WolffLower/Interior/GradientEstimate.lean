@@ -28,6 +28,91 @@ namespace PLaplace
 
 open scoped ContDiff Pointwise
 
+private theorem WI2_scaled_annulus_cutoff {n : ℕ} {η₀ : (Fin n → ℝ) → ℝ}
+    (hη₀s : ContDiff ℝ ∞ η₀) (hη₀r : ∀ z, 0 ≤ η₀ z ∧ η₀ z ≤ 1)
+    (hη₀1 : ∀ z, len z ≤ 1 → η₀ z = 1) (hη₀ne : ∀ z, η₀ z ≠ 0 → len z < 33 / 32)
+    {M : ℝ} (hM : ∀ z, len (fun i => fderiv ℝ η₀ z (Pi.single i 1)) ≤ M)
+    (x : Fin n → ℝ) {r : ℝ} (hr : 0 < r) :
+    ∃ η : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ η ∧ HasCompactSupport η ∧
+      (∀ y ∈ (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), η y = 1) ∧
+      tsupport η ⊆ (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)) ∧
+      (∀ y, len (fun i => fderiv ℝ η y (Pi.single i 1)) ≤ (3 / 4 * M) / r) ∧
+      (∀ y, y ∉ (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)) →
+        (fun i => fderiv ℝ η y (Pi.single i 1)) = 0) ∧ (∀ y, 0 ≤ η y) := by
+  set M' := 3 / 4 * M with hM'
+  -- the cutoff: `1` on `B(x, 4r/3)`, support in `B(x, 11r/8)`, gradient at most `M'/r`
+  have hs0 : 0 < 4 / 3 * r := by positivity
+  set η : (Fin n → ℝ) → ℝ := fun y => η₀ ((4 / 3 * r)⁻¹ • (y - x)) with hηdef
+  have hηs : ContDiff ℝ ∞ η :=
+    hη₀s.comp ((contDiff_id.sub contDiff_const).const_smul (4 / 3 * r)⁻¹)
+  have hlenA : ∀ y, len ((4 / 3 * r)⁻¹ • (y - x)) = (4 / 3 * r)⁻¹ * len (y - x) := fun y => by
+    rw [PLaplace.len_smul, abs_inv, abs_of_pos hs0]
+  have hη1 : ∀ y ∈ (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), η y = 1 := by
+    intro y hy
+    refine hη₀1 _ ?_
+    rw [hlenA, inv_mul_le_iff₀ hs0, mul_one]
+    exact (show len (y - x) < 4 / 3 * r from hy).le
+  have hηne : ∀ y, η y ≠ 0 → len (y - x) < 11 / 8 * r := by
+    intro y hy
+    have h := hη₀ne _ hy
+    rw [hlenA, inv_mul_lt_iff₀ hs0] at h
+    linarith
+  have htsη : tsupport η ⊆ {y | len (y - x) ≤ 11 / 8 * r} :=
+    closure_minimal (fun y hy => (hηne y hy).le)
+      (isClosed_le (PLaplace.continuous_len.comp (continuous_id.sub continuous_const))
+          continuous_const)
+  have hηc : HasCompactSupport η :=
+    (PLaplace.isCompact_euclidClosedBall x _).of_isClosed_subset (isClosed_tsupport _) htsη
+  have htsB17 : tsupport η ⊆ (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)) := fun y hy => by
+    change len (y - x) < 17 / 12 * r
+    have h : len (y - x) ≤ 11 / 8 * r := htsη hy
+    linarith
+  have hDη : ∀ y, len (fun i => fderiv ℝ η y (Pi.single i 1)) ≤ M' / r := by
+    intro y
+    rw [hηdef, WI2_fderiv_scaled hη₀s x (4 / 3 * r) y, PLaplace.len_smul, abs_inv, abs_of_pos hs0]
+    calc (4 / 3 * r)⁻¹ * len (fun i => fderiv ℝ η₀ ((4 / 3 * r)⁻¹ • (y - x)) (Pi.single i 1))
+        ≤ (4 / 3 * r)⁻¹ * M := mul_le_mul_of_nonneg_left (hM _) (inv_nonneg.2 hs0.le)
+      _ = M' / r := by
+          rw [hM']
+          field_simp
+  have hDη0 : ∀ y, y ∉ (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)) →
+      (fun i => fderiv ℝ η y (Pi.single i 1)) = 0 := by
+    intro y hy
+    funext i
+    exact image_eq_zero_of_notMem_tsupport (f := fun z => fderiv ℝ η z (Pi.single i 1))
+      (fun h => hy (htsB17 (tsupport_fderiv_apply_subset ℝ _ h)))
+  have hη0 : ∀ y, 0 ≤ η y := fun y => (hη₀r _).1
+  exact ⟨η, hηs, hηc, hη1, htsB17, hDη, hDη0, hη0⟩
+
+private theorem WI2_gradient_scale_algebra {n : ℕ} {r p a d Cc M' K₁ K₂ L : ℝ}
+    (hr : 0 < r) (hD0 : 0 < d) (hM'0 : 0 ≤ M')
+    (hLP : L ^ (p / (p - 1)) = r * d ^ a)
+    (hLp : L ^ p = (r * d ^ a) ^ (p - 1)) :
+    L ^ (p / (p - 1)) * (Cc * ((M' / r) ^ p * (K₁ * r ^ n * d ^ (p - 1 - a)))) +
+      (L ^ p)⁻¹ * (K₂ * r ^ n * d ^ ((1 + a) * (p - 1))) =
+      (Cc * M' ^ p * K₁ + K₂) * r ^ ((n : ℝ) - p + 1) * d ^ (p - 1) := by
+  -- the algebra of the exponents
+  have hrr : r ^ p = r ^ (p - 1) * r := by
+    rw [← Real.rpow_add_one hr.ne', sub_add_cancel]
+  have hr2 : r ^ ((n : ℝ) - p + 1) * r ^ (p - 1) = r ^ n := by
+    rw [← Real.rpow_add hr, show (n : ℝ) - p + 1 + (p - 1) = (n : ℝ) by ring, Real.rpow_natCast]
+  have hD1 : d ^ a * d ^ (p - 1 - a) = d ^ (p - 1) := by
+    rw [← Real.rpow_add hD0]
+    ring_nf
+  have hD2 : d ^ (p - 1) * d ^ (a * (p - 1)) = d ^ ((1 + a) * (p - 1)) := by
+    rw [← Real.rpow_add hD0]
+    ring_nf
+  have hrp : 0 < r ^ p := Real.rpow_pos_of_pos hr _
+  have hrp1 : 0 < r ^ (p - 1) := Real.rpow_pos_of_pos hr _
+  have hDa : 0 < d ^ (a * (p - 1)) := Real.rpow_pos_of_pos hD0 _
+  have hLp' : (L ^ p)⁻¹ = (r ^ (p - 1) * d ^ (a * (p - 1)))⁻¹ := by
+    rw [hLp, Real.mul_rpow hr.le (Real.rpow_nonneg hD0.le _), ← Real.rpow_mul hD0.le]
+  rw [hLP, hLp', Real.div_rpow hM'0 hr.le, ← hD2, ← hD1]
+  rw [← hr2]
+  field_simp
+  rw [hrr]
+  ring
+
 /-- **Gradient estimate for nonnegative supersolutions on a ball.** For `2 < p < n` and `κ ≥ 1`
 there is `C ≥ 1` such that for every field with
 coercivity `ν > 0` and growth `κν` on `Q`, every ball with `B(x, 2r) ⊆ Q`, every weak
@@ -84,13 +169,9 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
   have hM'0 : 0 ≤ M' := by positivity
   refine ⟨max 1 (Cc * M' ^ p * K₁ + K₂), le_max_left _ _, ?_⟩
   intro Q b ν hν hb x r hr hBQ v H hv hv0 m hm
-  have hlen0 : len (x - x) = 0 := by simp [len, dot]
-  have hball_le : ∀ s s' : ℝ, s ≤ s' →
-      (euclidBall x s : Set (Fin n → ℝ)) ⊆ (euclidBall x s' : Set (Fin n → ℝ)) :=
-    fun s s' h y hy => lt_of_lt_of_le hy h
-  have hB43_2 := hball_le (4 / 3 * r) (2 * r) (by linarith)
-  have hB17_2 := hball_le (17 / 12 * r) (2 * r) (by linarith)
-  have hB43_17 := hball_le (4 / 3 * r) (17 / 12 * r) (by linarith)
+  have hB43_2 := PLaplace.euclidBall_mono x (r := 4 / 3 * r) (s := 2 * r) (by linarith)
+  have hB17_2 := PLaplace.euclidBall_mono x (r := 17 / 12 * r) (s := 2 * r) (by linarith)
+  have hB43_17 := PLaplace.euclidBall_mono x (r := 4 / 3 * r) (s := 17 / 12 * r) (by linarith)
   have hBm43 : MeasurableSet (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)) :=
     (euclidBall x (4 / 3 * r)).isOpen.measurableSet
   have hBm17 : MeasurableSet (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)) :=
@@ -99,67 +180,19 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
     have h : (0 : EReal) ≤
         essInf (fun y => (v y : EReal)) (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) := by
       refine le_essInf_of_ae_le 0 ?_
-      filter_upwards [ae_restrict_of_ae_restrict_of_subset (hball_le r (2 * r) (by linarith)) hv0]
+      filter_upwards [ae_restrict_of_ae_restrict_of_subset
+        (PLaplace.euclidBall_mono x (r := r) (s := 2 * r) (by linarith)) hv0]
         with y hy
       exact_mod_cast hy
     rw [hm] at h
     exact_mod_cast h
   have hrnz : volume.restrict (euclidBall x r : Set (Fin n → ℝ)) ≠ 0 := by
     rw [Ne, Measure.restrict_eq_zero]
-    have hx : x ∈ (euclidBall x r : Set (Fin n → ℝ)) := by
-      change len (x - x) < r
-      rw [hlen0]
-      exact hr
-    exact (euclidBall x r).isOpen.measure_ne_zero volume ⟨x, hx⟩
-  -- the cutoff: `1` on `B(x, 4r/3)`, support in `B(x, 11r/8)`, gradient at most `M'/r`
-  have hs0 : 0 < 4 / 3 * r := by positivity
-  set η : (Fin n → ℝ) → ℝ := fun y => η₀ ((4 / 3 * r)⁻¹ • (y - x)) with hηdef
-  have hηs : ContDiff ℝ ∞ η :=
-    hη₀s.comp ((contDiff_id.sub contDiff_const).const_smul (4 / 3 * r)⁻¹)
-  have hlenA : ∀ y, len ((4 / 3 * r)⁻¹ • (y - x)) = (4 / 3 * r)⁻¹ * len (y - x) := fun y => by
-    rw [PLaplace.len_smul, abs_inv, abs_of_pos hs0]
-  have hη1 : ∀ y ∈ (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), η y = 1 := by
-    intro y hy
-    refine hη₀1 _ ?_
-    rw [hlenA, inv_mul_le_iff₀ hs0, mul_one]
-    exact (show len (y - x) < 4 / 3 * r from hy).le
-  have hηne : ∀ y, η y ≠ 0 → len (y - x) < 11 / 8 * r := by
-    intro y hy
-    have h := hη₀ne _ hy
-    rw [hlenA, inv_mul_lt_iff₀ hs0] at h
-    linarith
-  have htsη : tsupport η ⊆ {y | len (y - x) ≤ 11 / 8 * r} :=
-    closure_minimal (fun y hy => (hηne y hy).le)
-      (isClosed_le (PLaplace.continuous_len.comp (continuous_id.sub continuous_const))
-          continuous_const)
-  have hηc : HasCompactSupport η :=
-    (PLaplace.isCompact_euclidClosedBall x _).of_isClosed_subset (isClosed_tsupport _) htsη
-  have htsB17 : tsupport η ⊆ (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)) := fun y hy => by
-    change len (y - x) < 17 / 12 * r
-    have h : len (y - x) ≤ 11 / 8 * r := htsη hy
-    linarith
-  have hDη : ∀ y, len (fun i => fderiv ℝ η y (Pi.single i 1)) ≤ M' / r := by
-    intro y
-    rw [hηdef, WI2_fderiv_scaled hη₀s x (4 / 3 * r) y, PLaplace.len_smul, abs_inv, abs_of_pos hs0]
-    calc (4 / 3 * r)⁻¹ * len (fun i => fderiv ℝ η₀ ((4 / 3 * r)⁻¹ • (y - x)) (Pi.single i 1))
-        ≤ (4 / 3 * r)⁻¹ * M := mul_le_mul_of_nonneg_left (hM _) (inv_nonneg.2 hs0.le)
-      _ = M' / r := by
-          rw [hM']
-          field_simp
-  have hDη0 : ∀ y, y ∉ (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)) →
-      (fun i => fderiv ℝ η y (Pi.single i 1)) = 0 := by
-    intro y hy
-    funext i
-    exact image_eq_zero_of_notMem_tsupport (f := fun z => fderiv ℝ η z (Pi.single i 1))
-      (fun h => hy (htsB17 (tsupport_fderiv_apply_subset ℝ _ h)))
-  have hη0 : ∀ y, 0 ≤ η y := fun y => (hη₀r _).1
+    exact PLaplace.volume_euclidBall_ne_zero x hr
+  obtain ⟨η, hηs, hηc, hη1, htsB17, hDη, hDη0, hη0⟩ :=
+    WI2_scaled_annulus_cutoff hη₀s hη₀r hη₀1 hη₀ne hM x hr
   -- integrability of the gradient on `B(x, 4r/3)`
-  have hcl : closure (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)) ⊆
-      {y | len (y - x) ≤ 4 / 3 * r} :=
-    closure_minimal (fun y (hy : len (y - x) < 4 / 3 * r) => (show len (y - x) ≤ 4 / 3 * r from
-        hy.le))
-      (isClosed_le (PLaplace.continuous_len.comp (continuous_id.sub continuous_const))
-          continuous_const)
+  have hcl := Positive.Z3_closure_euclidBall_subset x (4 / 3 * r)
   have hHm : MemLp H (ENNReal.ofReal p)
       (volume.restrict (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ))) :=
     hv.2.1.2.1 (euclidBall x (4 / 3 * r))
@@ -271,7 +304,7 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
             setIntegral_congr_fun hBm43 fun y hy => by simp only [hη1 y hy, Real.one_rpow, one_mul]
         _ ≤ ∫ y in (euclidBall x (2 * r) : Set (Fin n → ℝ)),
               η y ^ p * (len (H y) ^ p * (v y + δ) ^ (-(1 + a))) :=
-            setIntegral_mono_set hIc hnn hB43_2.eventuallyLE
+            setIntegral_mono_set hIc hnn (ae_of_all _ hB43_2)
         _ ≤ Cc * ∫ y in (euclidBall x (2 * r) : Set (Fin n → ℝ)),
               (v y + δ) ^ (p - 1 - a) * len (fun i => fderiv ℝ η y (Pi.single i 1)) ^ p := hJc
         _ ≤ Cc * ((M' / r) ^ p * ∫ y in (euclidBall x (17 / 12 * r) : Set (Fin n → ℝ)),
@@ -280,36 +313,15 @@ theorem WI2_super_grad_le_ball (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : �
             mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hJ1 (by positivity)) hCc0.le
     have hJ2' : ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)),
         (v y + δ) ^ ((1 + a) * (p - 1)) ≤ K₂ * r ^ n * (m + δ) ^ ((1 + a) * (p - 1)) := by
-      refine (setIntegral_mono_set hI2 ?_ hB43_17.eventuallyLE).trans hJ2
+      refine (setIntegral_mono_set hI2 ?_ (ae_of_all _ hB43_17)).trans hJ2
       filter_upwards [ae_restrict_of_ae_restrict_of_subset hB17_2 hVpos] with y hy
       exact (Real.rpow_pos_of_pos hy _).le
-    -- the algebra of the exponents
-    have hrr : r ^ p = r ^ (p - 1) * r := by
-      rw [← Real.rpow_add_one hr.ne', sub_add_cancel]
-    have hr2 : r ^ ((n : ℝ) - p + 1) * r ^ (p - 1) = r ^ n := by
-      rw [← Real.rpow_add hr, show (n : ℝ) - p + 1 + (p - 1) = (n : ℝ) by ring, Real.rpow_natCast]
-    have hD1 : (m + δ) ^ a * (m + δ) ^ (p - 1 - a) = (m + δ) ^ (p - 1) := by
-      rw [← Real.rpow_add hD0]
-      ring_nf
-    have hD2 : (m + δ) ^ (p - 1) * (m + δ) ^ (a * (p - 1)) = (m + δ) ^ ((1 + a) * (p - 1)) := by
-      rw [← Real.rpow_add hD0]
-      ring_nf
-    have hrp : 0 < r ^ p := Real.rpow_pos_of_pos hr _
-    have hrp1 : 0 < r ^ (p - 1) := Real.rpow_pos_of_pos hr _
-    have hDa : 0 < (m + δ) ^ (a * (p - 1)) := Real.rpow_pos_of_pos hD0 _
-    have hLp' : (L ^ p)⁻¹ = (r ^ (p - 1) * (m + δ) ^ (a * (p - 1)))⁻¹ := by
-      rw [hLp, Real.mul_rpow hr.le (Real.rpow_nonneg hD0.le _), ← Real.rpow_mul hD0.le]
     calc ∫ y in (euclidBall x (4 / 3 * r) : Set (Fin n → ℝ)), len (H y) ^ (p - 1)
         ≤ L ^ (p / (p - 1)) * (Cc * ((M' / r) ^ p * (K₁ * r ^ n * (m + δ) ^ (p - 1 - a)))) +
           (L ^ p)⁻¹ * (K₂ * r ^ n * (m + δ) ^ ((1 + a) * (p - 1))) :=
           hJ.trans (add_le_add (mul_le_mul_of_nonneg_left hJ1' (Real.rpow_nonneg hL0.le _))
             (mul_le_mul_of_nonneg_left hJ2' (inv_nonneg.2 (Real.rpow_nonneg hL0.le _))))
-      _ = (Cc * M' ^ p * K₁ + K₂) * r ^ ((n : ℝ) - p + 1) * (m + δ) ^ (p - 1) := by
-          rw [hLP, hLp', Real.div_rpow hM'0 hr.le, ← hD2, ← hD1]
-          rw [← hr2]
-          field_simp
-          rw [hrr]
-          ring
+      _ = _ := WI2_gradient_scale_algebra hr hD0 hM'0 hLP hLp
   refine ⟨(hmain 1 one_pos).1, ?_⟩
   have hlim : Tendsto (fun δ : ℝ => (Cc * M' ^ p * K₁ + K₂) * r ^ ((n : ℝ) - p + 1) *
       (m + δ) ^ (p - 1)) (𝓝[>] 0)

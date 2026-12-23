@@ -172,9 +172,25 @@ private theorem split_upper_restriction {X : Type*} [MeasurableSpace X] {f : X �
   change m.restrict A = mstar.restrict B + m.restrict C
   rw [hAB, VectorMeasure.restrict_union hDisj hB hC, hBrest]
 
-/-- `lem:level#step3`: the boundary strip bound for all ramp widths
-in `(0, 1)` and the extension of (eq:Y-eq) to ambient tests in the Dirichlet problem. -/
-theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+private theorem supported_signed_integral_le {X : Type*} [MeasurableSpace X]
+    (m : SignedMeasure X) {S : Set X} (hS : MeasurableSet S) {f : X → ℝ}
+    (hf : ∀ x, |f x| ≤ 1) (hzero : ∀ x ∉ S, f x = 0) :
+    (∫ᵛ x, f x ∂<•m) ≤ m.totalVariation.real S := by
+  have heq : (∫ᵛ x, f x ∂<•m) = ∫ᵛ x, f x ∂<•m.restrict S := by
+    rw [← VectorMeasure.integral_indicator hS]
+    apply VectorMeasure.integral_congr_ae
+    exact ae_of_all _ fun x => by
+      by_cases hx : x ∈ S
+      · rw [indicator_of_mem hx]
+      · rw [indicator_of_notMem hx, hzero x hx]
+  refine (le_abs_self _).trans ?_
+  rw [heq]
+  have h := Radon.R2_abs_integral_le (m.restrict S) (C := 1) zero_le_one hf
+  rwa [one_mul, SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_restrict hS,
+    measureReal_restrict_apply MeasurableSet.univ, univ_inter,
+    ← SignedMeasure.totalVariation_eq_variation] at h
+
+private theorem level_boundary_mass_limit {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -182,13 +198,9 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (ha : IsCaratheodory Ω a) (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
-    (u : (Fin n → ℝ) → ℝ) (ut : (Fin n → ℝ) → ℝ) (hutm : Measurable ut)
+    (u : (Fin n → ℝ) → ℝ) (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (G : (Fin n → ℝ) → (Fin n → ℝ))
     (m : ℝ → SignedMeasure ↥(Problem.dirichlet.carrier Ω))
-    (mstar : SignedMeasure ↥(Problem.dirichlet.carrier Ω))
-    (hmstar : ∀ k : ℝ, 0 < k →
-      (m k).restrict {x | |ut (x : Fin n → ℝ)| < k} =
-        mstar.restrict {x | |ut (x : Fin n → ℝ)| < k})
     (ℓ : ℕ) (hℓ : 1 ≤ ℓ) (M₀ : ℝ)
     (V : zeroTraceSubspace Ω p)
     (hV : (V : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
@@ -212,44 +224,16 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
           ∫ x in (Ω : Set (Fin n → ℝ)),
             ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity) (u x)) *
               dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
-    (hUpper : ∃ Y : SobolevSpace Ω p,
-      Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        fun x => max (min (u x) ((ℓ : ℝ) + 1) - ℓ) 0)
-    (ς : Measure ↥(Problem.dirichlet.carrier Ω)) [IsFiniteMeasure ς]
-    -- Step 1 restricted to admissible tests.
-    (hInterior : ∀ φ : (Fin n → ℝ) → ℝ, Problem.dirichlet.IsSmoothTest Ω φ →
-      Tendsto (fun ε : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x)
-        (𝓝[>] 0) (𝓝 (∫ x, φ (x : Fin n → ℝ) ∂ς)))
-    -- (eq:level-lim) at every height.
-    (hLim : ∀ k : ℝ, (ℓ : ℝ) < k → ∀ Y : SobolevSpace Ω p,
-      Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        (fun x => max (min (u x) k - ℓ) 0) →
-      ∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
-        Integrable (fun x => dot (a x (WithLp.ofLp (Y.grad x)))
-          (fun i => fderiv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-        Tendsto (fun ε : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x)
-          (𝓝[>] 0) (𝓝 ((∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict
-            {x | (ℓ : ℝ) < ut (x : Fin n → ℝ)})) -
-            ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
-              (fun i => fderiv ℝ φ x (Pi.single i 1))))) :
+    :
     let τ (s : ℝ) := sSup {t : ℝ | ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧
       t = ∫ x in (Ω : Set (Fin n → ℝ)), levelBoundaryCutoff Ω s x * levelEnergyDensity a u G ℓ ε x}
     Tendsto τ (𝓝[>] 0) (𝓝 0) ∧
-    (∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
-      Tendsto (fun ε : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x)
-        (𝓝[>] 0) (𝓝 (∫ x, φ (x : Fin n → ℝ) ∂ς))) ∧
-    ∀ k : ℝ, (ℓ : ℝ) < k → ∀ Y : SobolevSpace Ω p,
-      Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        (fun x => max (min (u x) k - ℓ) 0) →
-      ∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
-        Integrable (fun x => dot (a x (WithLp.ofLp (Y.grad x)))
-          (fun i => fderiv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-        ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
-            (fun i => fderiv ℝ φ x (Pi.single i 1)) =
-          (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(mstar.restrict
-              {x | (ℓ : ℝ) < ut (x : Fin n → ℝ) ∧ ut (x : Fin n → ℝ) < k})) +
-            (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})) -
-            ∫ x, φ (x : Fin n → ℝ) ∂ς := by
+      (∀ (s ε : ℝ), 0 < s → 0 < ε → Integrable
+        (fun x => levelBoundaryCutoff Ω s x * levelEnergyDensity a u G ℓ ε x)
+        (volume.restrict (Ω : Set (Fin n → ℝ)))) ∧
+      (∀ (s ε : ℝ), 0 < s → 0 < ε → ε < 1 →
+        (∫ x in (Ω : Set (Fin n → ℝ)), levelBoundaryCutoff Ω s x * levelEnergyDensity a u G ℓ ε x)
+          ≤ τ s) := by
   intro τ
   classical
   let μ := volume.restrict (Ω : Set (Fin n → ℝ))
@@ -340,34 +324,13 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     let L (x : Fin n → ℝ) := r (trunc k₀ hk₀ (u x)) * dot (A x) (Dη x)
     have hEq := hId ε hε he (η s) _ (hη s hs).2.1
       ⟨1, fun x => by rw [abs_of_nonneg ((hη s hs).1 x).1]; exact ((hη s hs).1 x).2⟩
-    have hm_le : (∫ᵛ x : X, η s x * r (ut x) ∂<•m₀) ≤ m₀.totalVariation.real (S s) := by
-      have hmEq : (∫ᵛ x : X, η s x * r (ut x) ∂<•m₀) =
-          ∫ᵛ x : X, η s x * r (ut x) ∂<•(m₀.restrict (S s)) := by
-        rw [← VectorMeasure.integral_indicator (hS s)]
-        apply VectorMeasure.integral_congr_ae
-        exact ae_of_all _ fun x => by
-          by_cases hx : x ∈ S s
-          · rw [indicator_of_mem hx]
-          · rw [indicator_of_notMem hx]
-            change η s x * r (ut x) = 0
-            rw [hηzero s hs x (le_of_not_gt hx), zero_mul]
-      refine (le_abs_self _).trans ?_
-      rw [hmEq]
-      have h := Radon.R2_abs_integral_le (m₀.restrict (S s)) (C := 1) zero_le_one
-        (f := fun x : X => η s x * r (ut x)) (by
-          intro x
+    have hm_le : (∫ᵛ x : X, η s x * r (ut x) ∂<•m₀) ≤ m₀.totalVariation.real (S s) :=
+      supported_signed_integral_le m₀ (hS s)
+        (fun x => by
           rw [abs_mul, abs_of_nonneg ((hη s hs).1 x).1]
-          have hr : |r (ut x)| ≤ 1 := by
-            unfold r ramp
-            have hh : 0 ≤ max (ut x - ℓ) 0 / ε := by positivity
-            rw [abs_of_nonneg (le_min zero_le_one hh)]
-            exact min_le_left _ _
           exact (mul_le_mul_of_nonneg_right ((hη s hs).1 x).2 (abs_nonneg _)).trans
-            (by simpa only [one_mul] using hr))
-      rwa [one_mul, SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_restrict
-          (hS s),
-        measureReal_restrict_apply MeasurableSet.univ, univ_inter,
-        ← SignedMeasure.totalVariation_eq_variation] at h
+            (by simpa only [one_mul] using ramp_abs_le_one _ _ hε (ut x)))
+        (fun x hx => by rw [hηzero s hs x (le_of_not_gt hx), zero_mul])
     have hDηb (x : Fin n → ℝ) : ‖Dη x‖ ≤ (K : ℝ) / s := by
       apply (pi_norm_le_iff_of_nonneg (by positivity)).2
       intro i
@@ -463,6 +426,110 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       refine csSup_le ⟨_, 1 / 2, by norm_num, by norm_num, rfl⟩ ?_
       rintro _ ⟨ε, hε, he, rfl⟩
       exact hηStrip s hs ε hε he (by linarith [show s < sΓ / 2 from hs'])
+  exact ⟨hτlim, hηInt, hτle⟩
+
+/-- `lem:level#step3`: the boundary strip bound for all ramp widths
+in `(0, 1)` and the extension of (eq:Y-eq) to ambient tests in the Dirichlet problem. -/
+theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
+    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
+    (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (ha : IsCaratheodory Ω a) (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
+    (u : (Fin n → ℝ) → ℝ) (ut : (Fin n → ℝ) → ℝ) (hutm : Measurable ut)
+    (G : (Fin n → ℝ) → (Fin n → ℝ))
+    (m : ℝ → SignedMeasure ↥(Problem.dirichlet.carrier Ω))
+    (mstar : SignedMeasure ↥(Problem.dirichlet.carrier Ω))
+    (hmstar : ∀ k : ℝ, 0 < k →
+      (m k).restrict {x | |ut (x : Fin n → ℝ)| < k} =
+        mstar.restrict {x | |ut (x : Fin n → ℝ)| < k})
+    (ℓ : ℕ) (hℓ : 1 ≤ ℓ) (M₀ : ℝ)
+    (V : zeroTraceSubspace Ω p)
+    (hV : (V : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+      fun x => trunc ℓ (by exact_mod_cast (zero_lt_one.trans_le hℓ)) (u x))
+    (W : SobolevSpace Ω p)
+    (_hW : W.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+      fun x => trunc ((ℓ : ℝ) + 1) (by positivity) (u x))
+    (hRamp : ∀ ε : ℝ, 0 < ε →
+      (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), 0 ≤ levelEnergyDensity a u G ℓ ε x) ∧
+      Integrable (levelEnergyDensity a u G ℓ ε) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+      (∫ x in (Ω : Set (Fin n → ℝ)), levelEnergyDensity a u G ℓ ε x) ≤ M₀)
+    -- (eq:level-id) at the height k = ℓ + 1, with W representing T_k ū.
+    (hId : ∀ (ε : ℝ) (hε : 0 < ε), ε < 1 →
+      ∀ (φ : (Fin n → ℝ) → ℝ) (K : NNReal), LipschitzWith K φ →
+        (∃ C : ℝ, ∀ x, |φ x| ≤ C) →
+        Integrable (fun x => ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity) (u x)) *
+          dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
+          (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        (∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x) =
+          (∫ᵛ x, φ (x : Fin n → ℝ) * ramp ℓ ε hε (ut x) ∂<•(m ((ℓ : ℝ) + 1))) -
+          ∫ x in (Ω : Set (Fin n → ℝ)),
+            ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity) (u x)) *
+              dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
+    (hUpper : ∃ Y : SobolevSpace Ω p,
+      Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        fun x => max (min (u x) ((ℓ : ℝ) + 1) - ℓ) 0)
+    (ς : Measure ↥(Problem.dirichlet.carrier Ω)) [IsFiniteMeasure ς]
+    -- Step 1 restricted to admissible tests.
+    (hInterior : ∀ φ : (Fin n → ℝ) → ℝ, Problem.dirichlet.IsSmoothTest Ω φ →
+      Tendsto (fun ε : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x)
+        (𝓝[>] 0) (𝓝 (∫ x, φ (x : Fin n → ℝ) ∂ς)))
+    -- (eq:level-lim) at every height.
+    (hLim : ∀ k : ℝ, (ℓ : ℝ) < k → ∀ Y : SobolevSpace Ω p,
+      Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => max (min (u x) k - ℓ) 0) →
+      ∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+        Integrable (fun x => dot (a x (WithLp.ofLp (Y.grad x)))
+          (fun i => fderiv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        Tendsto (fun ε : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x)
+          (𝓝[>] 0) (𝓝 ((∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict
+            {x | (ℓ : ℝ) < ut (x : Fin n → ℝ)})) -
+            ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
+              (fun i => fderiv ℝ φ x (Pi.single i 1))))) :
+    let τ (s : ℝ) := sSup {t : ℝ | ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧
+      t = ∫ x in (Ω : Set (Fin n → ℝ)), levelBoundaryCutoff Ω s x * levelEnergyDensity a u G ℓ ε x}
+    Tendsto τ (𝓝[>] 0) (𝓝 0) ∧
+    (∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Tendsto (fun ε : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), φ x * levelEnergyDensity a u G ℓ ε x)
+        (𝓝[>] 0) (𝓝 (∫ x, φ (x : Fin n → ℝ) ∂ς))) ∧
+    ∀ k : ℝ, (ℓ : ℝ) < k → ∀ Y : SobolevSpace Ω p,
+      Y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => max (min (u x) k - ℓ) 0) →
+      ∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+        Integrable (fun x => dot (a x (WithLp.ofLp (Y.grad x)))
+          (fun i => fderiv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (Y.grad x)))
+            (fun i => fderiv ℝ φ x (Pi.single i 1)) =
+          (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(mstar.restrict
+              {x | (ℓ : ℝ) < ut (x : Fin n → ℝ) ∧ ut (x : Fin n → ℝ) < k})) +
+            (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})) -
+            ∫ x, φ (x : Fin n → ℝ) ∂ς := by
+  intro τ
+  classical
+  let μ := volume.restrict (Ω : Set (Fin n → ℝ))
+  let X := ↥(Problem.dirichlet.carrier Ω)
+  let d (x : Fin n → ℝ) := (boundaryDist Ω x).toReal
+  let S (s : ℝ) := {x : X | d x < s}
+  let η := levelBoundaryCutoff Ω
+  let e := levelEnergyDensity a u G (ℓ : ℝ)
+  let k₀ := (ℓ : ℝ) + 1
+  have hn : 0 < n := Nat.cast_pos.mp (lt_trans (by linarith) hpn)
+  have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
+  obtain ⟨⟨K, hK⟩, hdfin, hdpos, hdfront⟩ := boundary_geometry Ω hΩb hΩc hn
+  have hη (s : ℝ) (hs : 0 < s) := cutoff_bound (Ω := Ω) hs hK
+  have hS (s : ℝ) : MeasurableSet (S s) :=
+    measurableSet_lt (hK.continuous.measurable.comp measurable_subtype_coe) measurable_const
+  have hSlim (σ : Measure X) [IsFiniteMeasure σ] {c : ℝ} (hc : 0 < c) :
+      Tendsto (fun s : ℝ => σ.real (S (c * s))) (𝓝[>] 0) (𝓝 0) := by
+    simpa only [integral_const, smul_eq_mul, mul_one, Set.mem_univ, true_and,
+      measureReal_restrict_apply MeasurableSet.univ, univ_inter, S, d, Function.comp_apply] using
+      (strip_integral_vanishes (hK.continuous.measurable.comp measurable_subtype_coe)
+        (integrable_const (μ := σ) (1 : ℝ)) univ MeasurableSet.univ
+        (fun x _ => hdpos x x.property) hc)
+  obtain ⟨hτlim, hηInt, hτle⟩ := level_boundary_mass_limit Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a
+    ha hgrowth u ut hutm G m ℓ hℓ M₀ V hV W _hW hRamp hId
   have extend_limit (φ : (Fin n → ℝ) → ℝ) (hφ : ContDiff ℝ ∞ φ)
       (hφc : HasCompactSupport φ) {Lφ : ℝ}
       (hL : Tendsto (fun ε : ℝ => ∫ x, φ x * e ε x ∂μ) (𝓝[>] 0) (𝓝 Lφ)) :
@@ -523,8 +590,8 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
                by_cases hdx : s / 2 ≤ d x
                · rw [hχ1 hx hdx, sub_self, norm_zero, mul_zero, zero_mul]
                  exact mul_nonneg (by positivity) (mul_nonneg ((hη s hs).1 x).1 he')
-               · have hsmall : d x / s ≤ 1 / 2 := (div_le_iff₀ hs).2 (by linarith [le_of_not_ge
-                   hdx])
+               · have hsmall : d x / s ≤ 1 / 2 :=
+                   (div_le_iff₀ hs).2 (by linarith [le_of_not_ge hdx])
                  have hB : 1 ≤ 2 * η s x := by
                    have hq : 1 - d x / s ≤ η s x := le_max_left _ _
                    linarith

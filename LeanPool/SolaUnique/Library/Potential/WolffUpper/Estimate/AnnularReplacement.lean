@@ -523,7 +523,6 @@ theorem WU2_paste_limit {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {
           · exact le_rfl
           · simp)
     exact WU2_integrable_dot_vanish hDm hA (hVm.restrict _) fun x hx => by
-      change (if 0 < φ x + ((j : ℝ) + 1) * W x then Dφ x else 0) = 0
       split_ifs
       · exact hφK x hx
       · rfl
@@ -654,13 +653,11 @@ theorem WU2_extend {n : ℕ} {U : TopologicalSpace.Opens (Fin n → ℝ)} {p : �
       ae_restrict_mem hUm] with x h1 h2 h3 hx
     refine ⟨?_, ?_⟩
     · rw [h1, h2, Set.indicator_of_mem hx]
-    · change (EuclideanSpace.equiv (Fin n) ℝ) (s.grad x) = _
-      rw [h3, Set.indicator_of_mem hx]
+    · rw [h3, Set.indicator_of_mem hx]
   · filter_upwards [hWe, hZv, hZg] with x h1 h2 h3 hx
     refine ⟨?_, ?_⟩
     · rw [h1, h2, Set.indicator_of_notMem hx]
-    · change (EuclideanSpace.equiv (Fin n) ℝ) (s.grad x) = 0
-      rw [h3, Set.indicator_of_notMem hx, map_zero]
+    · rw [h3, Set.indicator_of_notMem hx, map_zero]
 
 /-- A function solving the equation in `U` (tested through `W^{1,p}_0(U)`) is a subsolution
 in `U`. -/

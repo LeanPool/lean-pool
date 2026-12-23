@@ -656,7 +656,7 @@ private theorem energy_nonneg {hp : 2 < p} {hpn : p < n} {ν Λ : ℝ} {b : X �
   filter_upwards [(fieldlem Ω p hp hpn ν Λ b hb).1] with x hx
   exact (mul_nonneg hb.2.1.le (Real.rpow_nonneg (len_nonneg _) _)).trans (hx.2 _)
 
-private theorem local_energy {hp : 2 < p} {hpn : p < n} {ν Λ : ℝ} {b : X → X → X}
+theorem local_energy {hp : 2 < p} {hpn : p < n} {ν Λ : ℝ} {b : X → X → X}
     (hb : SatisfiesCenteredStructure Ω p hp hpn ν Λ b)
     {v : X → ℝ} {D : X → X} (hv : MemSobolev Ω 1 le_rfl v D)
     {k : ℝ} (hk : 0 < k) {T : SobolevSpace Ω p}

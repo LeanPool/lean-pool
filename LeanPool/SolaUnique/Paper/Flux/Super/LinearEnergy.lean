@@ -464,8 +464,9 @@ theorem lem_super.linear_energy {n : ℕ} (Q : TopologicalSpace.Opens (Fin n →
     · let : IsFiniteMeasure (volume.restrict (V : Set (Fin n → ℝ))) :=
         isFiniteMeasure_restrict.2 ((measure_mono subset_closure).trans_lt hVc.measure_lt_top).ne
       exact MemLp.of_bound (hj.1 V hVc hVQ).aestronglyMeasurable H
-        (Eventually.of_forall fun x => by simpa only [Real.norm_eq_abs] using
-            abs_trunc_le_height H hH (v x))
+        (Eventually.of_forall fun x => by
+          rw [Real.norm_eq_abs]
+          exact abs_trunc_le_height H hH (v x))
     · obtain ⟨C, hC0, hC⟩ := happrox _ hVc hVQ
       have hi := (hlimit _ hVc hVQ C hC0 hC H hH).1.mono_set subset_closure
       have h := integrable_norm_rpow_iff (hj.2.1 V hVc hVQ).aestronglyMeasurable

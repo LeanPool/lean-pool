@@ -67,8 +67,8 @@ private theorem upper_level_class {n : ℕ} (P : Problem)
     (W : ↥(P.testSubmodule Ω p))
     (hW : (W : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x => trunc k (hl.trans_lt hk) (u x))
-    (hG : (fun x => WithLp.ofLp ((W : SobolevSpace Ω p).grad x)) =ᵐ[
-      volume.restrict (Ω : Set (Fin n → ℝ))]
+    (hG : (fun x => WithLp.ofLp ((W : SobolevSpace Ω p).grad x)) =ᵐ[volume.restrict
+      (Ω : Set (Fin n → ℝ))]
       fun x => if |u x| < k then G x else 0) :
     (∃ Y : ↥(P.testSubmodule Ω p),
       (Y : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]

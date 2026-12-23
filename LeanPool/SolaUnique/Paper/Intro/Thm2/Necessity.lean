@@ -33,7 +33,7 @@ theorem thm2.necessity {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (_hA : IsCaratheodory Ω A) (_hhom : SatisfiesHomogeneity Ω p hp hpn ν Λ hν hνΛ A)
     (_hrate : SatisfiesRate Ω p hp hpn ν Λ hν hνΛ a A)
     (μ : SignedMeasure ↥(Problem.neumann.carrier Ω))
-    (ℒ : ↥(Problem.neumann.testSubmodule Ω p) →L[ℝ] ℝ):
+    (ℒ : ↥(Problem.neumann.testSubmodule Ω p) →L[ℝ] ℝ) :
     ∀ u : (Fin n → ℝ) → ℝ,
       IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn a μ ℒ u →
       IsNeumannBalanced Ω hΩb p μ ℒ := by
