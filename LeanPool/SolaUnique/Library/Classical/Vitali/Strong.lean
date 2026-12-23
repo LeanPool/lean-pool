@@ -92,7 +92,7 @@ theorem vec_vitali_of_power_tails {n m : ℕ} {D : Set (Fin n → ℝ)}
   · exact (PiLp.lipschitzWith_ofLp 2 fun _ : Fin m => ℝ).continuous.comp_aestronglyMeasurable
       hHm.aestronglyMeasurable
   · simpa only [hHn] using hHm.norm
-  · refine (tendsto_eLpNorm_of_vitali hp1 ENNReal.ofReal_ne_top hGm hHm hUI.1 hGc).congr
+  · refine (tendsto_eLpNorm_of_vitali hp1 ENNReal.ofReal_ne_top hGm hHm hUI.unifIntegrable hGc).congr
       fun j => ?_
     rw [← eLpNorm_norm _ ((hGm j).sub hHm.aestronglyMeasurable)]
     simp only [hdiff]

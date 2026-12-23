@@ -189,32 +189,32 @@ variable {g}
 lemma A18_tendsto_of_tendsto_dist (hg : DenseRange g) (M : NNReal)
     (a : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)})
     (l : Filter {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)})
-    (h : Tendsto (fun b => a18Dist g b.1 a.1) l (𝓝 0)) (φ : C(X, ℝ)) :
-    Tendsto (fun b => ∫ᵛ x, φ x ∂<•b.1) l (𝓝 (∫ᵛ x, φ x ∂<•a.1)) := by
+    (h : Tendsto (fun b => a18Dist g b.val a.val) l (𝓝 0)) (φ : C(X, ℝ)) :
+    Tendsto (fun b => ∫ᵛ x, φ x ∂<•b.val) l (𝓝 (∫ᵛ x, φ x ∂<•a.val)) := by
   have hlip : ∀ b : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)},
-      LipschitzWith M (fun φ : C(X, ℝ) => ∫ᵛ x, φ x ∂<•b.1) := by
+      LipschitzWith M (fun φ : C(X, ℝ) => ∫ᵛ x, φ x ∂<•b.val) := by
     intro b
-    refine (A18_lipschitz_integral b.1).weaken ?_
-    simpa using ENNReal.toNNReal_mono ENNReal.coe_ne_top b.2
+    refine (A18_lipschitz_integral b.val).weaken ?_
+    simpa using ENNReal.toNNReal_mono ENNReal.coe_ne_top b.property
   have hequi : Equicontinuous fun (b : {s : SignedMeasure X // s.totalVariation Set.univ ≤
-      (M : ENNReal)}) (φ : C(X, ℝ)) => ∫ᵛ x, φ x ∂<•b.1 :=
+      (M : ENNReal)}) (φ : C(X, ℝ)) => ∫ᵛ x, φ x ∂<•b.val :=
     (LipschitzWith.uniformEquicontinuous _ M hlip).equicontinuous
-  have hclosed := hequi.isClosed_setOfPred_tendsto (l := l) (A18_lipschitz_integral a.1).continuous
+  have hclosed := hequi.isClosed_setOfPred_tendsto (l := l) (A18_lipschitz_integral a.val).continuous
   have hsub : Set.range g ⊆
       {φ : C(X, ℝ) | Tendsto (fun b : {s : SignedMeasure X // s.totalVariation Set.univ ≤
-        (M : ENNReal)} => ∫ᵛ x, φ x ∂<•b.1) l (𝓝 (∫ᵛ x, φ x ∂<•a.1))} := by
+        (M : ENNReal)} => ∫ᵛ x, φ x ∂<•b.val) l (𝓝 (∫ᵛ x, φ x ∂<•a.val))} := by
     rintro _ ⟨k, rfl⟩
     change Tendsto (fun b : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)} =>
-      ∫ᵛ x, g k x ∂<•b.1) l (𝓝 (∫ᵛ x, g k x ∂<•a.1))
+      ∫ᵛ x, g k x ∂<•b.val) l (𝓝 (∫ᵛ x, g k x ∂<•a.val))
     rw [tendsto_iff_dist_tendsto_zero]
     have hw := A18_weight_pos g k
     have hlim : Tendsto (fun b : {s : SignedMeasure X // s.totalVariation Set.univ ≤
-        (M : ENNReal)} => a18Dist g b.1 a.1 / ((1 / 2) ^ k / (1 + ‖g k‖))) l (𝓝 0) := by
+        (M : ENNReal)} => a18Dist g b.val a.val / ((1 / 2) ^ k / (1 + ‖g k‖))) l (𝓝 0) := by
       have := h.div_const ((1 / 2 : ℝ) ^ k / (1 + ‖g k‖))
       rwa [zero_div] at this
     refine squeeze_zero (fun _ => dist_nonneg) (fun b => ?_) hlim
     rw [Real.dist_eq, le_div_iff₀ hw, mul_comm]
-    exact A18_term_le_dist g b.1 a.1 k
+    exact A18_term_le_dist g b.val a.val k
   exact hclosed.closure_subset_iff.2 hsub (hg φ)
 
 omit [BorelSpace X] in
@@ -222,28 +222,28 @@ omit [BorelSpace X] in
 lemma A18_tendsto_dist_of_tendsto (M : NNReal)
     (a : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)})
     (l : Filter {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)})
-    (h : ∀ φ : C(X, ℝ), Tendsto (fun b => ∫ᵛ x, φ x ∂<•b.1) l (𝓝 (∫ᵛ x, φ x ∂<•a.1))) :
-    Tendsto (fun b => a18Dist g b.1 a.1) l (𝓝 0) := by
+    (h : ∀ φ : C(X, ℝ), Tendsto (fun b => ∫ᵛ x, φ x ∂<•b.val) l (𝓝 (∫ᵛ x, φ x ∂<•a.val))) :
+    Tendsto (fun b => a18Dist g b.val a.val) l (𝓝 0) := by
   have hmass : Tendsto (fun b : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)}
-      => |b.1 Set.univ - a.1 Set.univ|) l (𝓝 0) := by
+      => |b.val Set.univ - a.val Set.univ|) l (𝓝 0) := by
     have h1 := h 1
     simp only [A18_integral_one] at h1
-    have := (h1.sub_const (a.1 Set.univ)).abs
+    have := (h1.sub_const (a.val Set.univ)).abs
     simpa using this
   have hsum : Tendsto (fun b : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)}
-      => ∑' k, a18Term g b.1 a.1 k) l (𝓝 0) := by
+      => ∑' k, a18Term g b.val a.val k) l (𝓝 0) := by
     have hb : ∀ b : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)},
-        (b.1.totalVariation Set.univ).toReal ≤ M := fun b => ENNReal.toReal_le_coe_of_le_coe b.2
+        (b.val.totalVariation Set.univ).toReal ≤ M := fun b => ENNReal.toReal_le_coe_of_le_coe b.property
     have := tendsto_tsum_of_dominated_convergence (𝓕 := l)
-      (f := fun b k => a18Term g b.1 a.1 k) (g := fun _ => (0 : ℝ))
+      (f := fun b k => a18Term g b.val a.val k) (g := fun _ => (0 : ℝ))
       (bound := fun k => (1 / 2 : ℝ) ^ k * (M + M))
       (summable_geometric_two.mul_right _) (fun k => ?_) (Eventually.of_forall fun b k => ?_)
     · simpa using this
-    · have hk := ((h (g k)).sub_const (∫ᵛ x, g k x ∂<•a.1)).abs.const_mul
+    · have hk := ((h (g k)).sub_const (∫ᵛ x, g k x ∂<•a.val)).abs.const_mul
         ((1 / 2 : ℝ) ^ k / (1 + ‖g k‖))
       simpa [a18Term] using hk
     · rw [Real.norm_of_nonneg (A18_term_nonneg g _ _ k)]
-      refine (A18_term_le g b.1 a.1 k).trans ?_
+      refine (A18_term_le g b.val a.val k).trans ?_
       gcongr
       · exact hb b
       · exact hb a
@@ -259,10 +259,10 @@ theorem A18_weak_metric :
       (∀ M : NNReal,
         ∀ (a : {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)})
           (l : Filter {s : SignedMeasure X // s.totalVariation Set.univ ≤ (M : ENNReal)}),
-          (Tendsto (fun b => d b.1 a.1) l (𝓝 0) ↔
+          (Tendsto (fun b => d b.val a.val) l (𝓝 0) ↔
             ∀ φ : C(X, ℝ),
-              Tendsto (fun b => ∫ᵛ x, φ x ∂<•b.1) l
-                (𝓝 (∫ᵛ x, φ x ∂<•a.1)))) ∧
+              Tendsto (fun b => ∫ᵛ x, φ x ∂<•b.val) l
+                (𝓝 (∫ᵛ x, φ x ∂<•a.val)))) ∧
       ∀ α β, |α Set.univ - β Set.univ| ≤ d α β := by
   obtain ⟨g, hg⟩ := TopologicalSpace.exists_dense_seq C(X, ℝ)
   refine ⟨a18Dist g, fun α => ?_, fun α β => ?_, fun α β γ => ?_, fun α β hαβ => ?_,
@@ -322,10 +322,10 @@ theorem lemSeparation.weak_metric {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
               s.totalVariation Set.univ ≤ (M : ENNReal)})
           (l : Filter {s : SignedMeasure ↥(Problem.neumann.carrier Ω) //
               s.totalVariation Set.univ ≤ (M : ENNReal)}),
-          (Tendsto (fun b => d b.1 a.1) l (𝓝 0) ↔
+          (Tendsto (fun b => d b.val a.val) l (𝓝 0) ↔
             ∀ φ : C(↥(Problem.neumann.carrier Ω), ℝ),
-              Tendsto (fun b => ∫ᵛ x, φ x ∂<•b.1) l
-                (𝓝 (∫ᵛ x, φ x ∂<•a.1)))) ∧
+              Tendsto (fun b => ∫ᵛ x, φ x ∂<•b.val) l
+                (𝓝 (∫ᵛ x, φ x ∂<•a.val)))) ∧
       ∀ α β, |α Set.univ - β Set.univ| ≤ d α β := by
   have : CompactSpace ↥(Problem.neumann.carrier Ω) :=
     isCompact_iff_compactSpace.mp
