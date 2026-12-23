@@ -81,8 +81,8 @@ noncomputable def extendOne {n : ℕ} (a : LiftStage p f n) (hp : LiftsBoundary 
     exact Prod.ext ((f.source_app n x).symm.trans (a.fac n le_rfl _).symm)
       ((f.target_app n x).symm.trans (a.fac n le_rfl _).symm)
   choose z hz hf using h
-  exact a.extendTop z (fun x => congrArg (fun b => b.1.1) (hz x))
-    (fun x => congrArg (fun b => b.1.2) (hz x)) hf
+  exact a.extendTop z (fun x => congrArg (fun b => b.val.1) (hz x))
+    (fun x => congrArg (fun b => b.val.2) (hz x)) hf
 
 @[simp] theorem extendOne_old {n : ℕ} (a : LiftStage p f n) (hp : LiftsBoundary p (n + 1))
     (k : ℕ) (hk : k ≤ n) (x : A.Cell k) :
