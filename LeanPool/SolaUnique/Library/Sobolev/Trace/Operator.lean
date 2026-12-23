@@ -763,11 +763,11 @@ noncomputable def dt1D {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (
 
 /-- A chosen representative continuous on `closure Ω`. -/
 noncomputable def dt1Rep {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
-    [Fact (1 ≤ s)] (u : dt1D Ω s) : (Fin n → ℝ) → ℝ :=
+    (u : dt1D Ω s) : (Fin n → ℝ) → ℝ :=
   Classical.choose u.2
 
 theorem DT1_rep_spec {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
-    [Fact (1 ≤ s)] (u : dt1D Ω s) :
+    (u : dt1D Ω s) :
     ContinuousOn (dt1Rep u) (closure (Ω : Set (Fin n → ℝ))) ∧
       (u : SobolevSpace Ω s).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] dt1Rep u :=
   Classical.choose_spec u.2
@@ -779,7 +779,7 @@ theorem DT1_memLp {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n �
   ((Classical.choose_spec (DT1_trace_ineq hn Ω hb hΩ s)) u
     (dt1Rep u) (DT1_rep_spec u).1 (DT1_rep_spec u).2).1
 
-theorem DT1_rep_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DT1_rep_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (u v : dt1D Ω s) : dt1Rep (u + v) =ᵐ[surfaceMeasure Ω] dt1Rep u + dt1Rep v := by
   have h1 := DT1_rep_spec u
   have h2 := DT1_rep_spec v
@@ -790,7 +790,7 @@ theorem DT1_rep_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s :
     h1.2, h2.2] with x hx e1 e2
   rw [hx, Pi.add_apply, e1, e2, Pi.add_apply]
 
-theorem DT1_rep_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DT1_rep_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (c : ℝ) (u : dt1D Ω s) : dt1Rep (c • u) =ᵐ[surfaceMeasure Ω] c • dt1Rep u := by
   have h1 := DT1_rep_spec u
   have h3 := DT1_rep_spec (c • u)
