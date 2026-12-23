@@ -358,6 +358,28 @@ theorem braidedCategoryEquiv_braiding
     (M N : FGComoduleCat.{u, u, u} k H) :
     ((braidedCategoryEquiv r).braiding M N).hom.hom.toLinearMap = twistedFlip M N r.1 := rfl
 
+/-- **Braidings come from coquasitriangular forms.** Every braiding of the monoidal category of
+finite-dimensional `H`-comodules is `m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) n₀ ⊗ m₀` for a unique form `r` on `H ⊗ H`,
+and `r` is coquasitriangular. -/
+theorem existsUnique_form_of_braidedCategory
+    (B : BraidedCategory (FGComoduleCat.{u, u, u} k H)) :
+    ∃! r : WithConv (H ⊗[k] H →ₗ[k] k), IsCoquasitriangular r ∧
+      ∀ M N : FGComoduleCat.{u, u, u} k H,
+        (B.braiding M N).hom.hom.toLinearMap = twistedFlip M N r :=
+  ⟨braidingForm B, ⟨isCoquasitriangular_braidingForm B, braidingMap_eq B⟩, fun _ hr =>
+    (twistedFlip_eq_iff _ _).mp fun M N => (hr.2 M N).symm.trans (braidingMap_eq B M N)⟩
+
+/-- **Coquasitriangular forms define braidings.** For a coquasitriangular form `r` on `H ⊗ H` there
+is a unique braiding of the monoidal category of finite-dimensional `H`-comodules given by
+`m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) n₀ ⊗ m₀`. -/
+theorem existsUnique_braidedCategory_of_form {r : WithConv (H ⊗[k] H →ₗ[k] k)}
+    (hr : IsCoquasitriangular r) :
+    ∃! B : BraidedCategory (FGComoduleCat.{u, u, u} k H),
+      ∀ M N : FGComoduleCat.{u, u, u} k H,
+        (B.braiding M N).hom.hom.toLinearMap = twistedFlip M N r :=
+  ⟨toBraidedCategory hr, fun _ _ => rfl, fun _ hB =>
+    braidedCategory_ext fun M N => hom_ext_toLinearMap (hB M N)⟩
+
 /-- The braiding of a coquasitriangular form `r` is a symmetry if and only if `r₂₁ * r = 1`. -/
 theorem braiding_symmetric_iff
     (r : {r : WithConv (H ⊗[k] H →ₗ[k] k) // IsCoquasitriangular r}) :

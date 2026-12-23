@@ -215,6 +215,18 @@ theorem coactAlong_eq_iff (s t : C →ₗ[k] V) :
     (∀ M : FGComoduleCat.{u, v, v} k C, coactAlong M s = coactAlong M t) ↔ s = t :=
   ⟨fun h => naturalFamilyEquiv.injective (Subtype.ext (funext h)), fun h _ => h ▸ rfl⟩
 
+/-- **Reconstruction, elementary form.** Every family of linear maps `η_M : M → M ⊗ V`, natural in
+the finite-dimensional comodule `M`, is `m ↦ ∑ m₀ ⊗ s(m₁)` for a unique linear map `s : C → V`. -/
+theorem existsUnique_coactAlong
+    (η : ∀ M : FGComoduleCat.{u, v, v} k C, M →ₗ[k] M ⊗[k] V)
+    (hη : ∀ ⦃M N : FGComoduleCat.{u, v, v} k C⦄ (f : M ⟶ N) (m : M),
+      η N (f.hom.toLinearMap m) = f.hom.toLinearMap.rTensor V (η M m)) :
+    ∃! s : C →ₗ[k] V, ∀ M, η M = coactAlong M s := by
+  refine ⟨naturalFamilyEquiv.symm ⟨η, hη⟩,
+    fun M => (coactAlong_naturalFamilyEquiv_symm ⟨η, hη⟩ M).symm, fun s hs => ?_⟩
+  exact (coactAlong_eq_iff _ _).mp fun M =>
+    (hs M).symm.trans (coactAlong_naturalFamilyEquiv_symm ⟨η, hη⟩ M).symm
+
 /-! ### Endomorphisms of the forgetful functor -/
 
 variable (k C) in

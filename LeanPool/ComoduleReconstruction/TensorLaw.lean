@@ -64,6 +64,26 @@ noncomputable def tensorLawEquiv : (C ⊗[k] C →ₗc[k] C) ≃ TensorLaw k C :
 theorem tensorLawEquiv_family (μ : C ⊗[k] C →ₗc[k] C) (M N : FGComoduleCat.{u, v, v} k C) :
     (tensorLawEquiv μ).family.1 M N = externalCoactAlong M N μ.toLinearMap := rfl
 
+/-- **Tensor products of comodules, elementary form.** Let `ρ_{M,N}` be a comodule structure on the
+space `M ⊗ N` for all finite-dimensional comodules `M` and `N`, such that the tensor product of two
+morphisms of comodules is a morphism of comodules. There is a unique coalgebra map `μ : C ⊗ C → C`
+such that the coaction of `ρ_{M,N}` is `m ⊗ n ↦ ∑ (m₀ ⊗ n₀) ⊗ μ(m₁ ⊗ n₁)` for all `M` and `N`. -/
+theorem existsUnique_tensorLaw
+    (ρ : ∀ M N : FGComoduleCat.{u, v, v} k C, Comodule k C (M ⊗[k] N))
+    (hρ : ∀ ⦃M M' N N' : FGComoduleCat.{u, v, v} k C⦄ (f : M ⟶ M') (g : N ⟶ N') (t : M ⊗[k] N),
+      (ρ M' N').coact (TensorProduct.map f.hom.toLinearMap g.hom.toLinearMap t) =
+        (TensorProduct.map f.hom.toLinearMap g.hom.toLinearMap).rTensor C ((ρ M N).coact t)) :
+    ∃! μ : C ⊗[k] C →ₗc[k] C, ∀ M N, (ρ M N).coact = externalCoactAlong M N μ.toLinearMap := by
+  let L : TensorLaw k C :=
+    { family := ⟨fun M N => (ρ M N).coact, fun _ _ _ _ f g m n => hρ f g (m ⊗ₜ n)⟩
+      coassoc := fun M N => @coassoc_apply k C (M ⊗[k] N) _ _ _ _ _ _ (ρ M N)
+      counit := fun M N => @lTensor_counit_coact k C (M ⊗[k] N) _ _ _ _ _ _ (ρ M N) }
+  have hL : ∀ M N : FGComoduleCat.{u, v, v} k C,
+      (ρ M N).coact = externalCoactAlong M N (tensorLawEquiv.symm L).toLinearMap := fun M N =>
+    (congrArg (fun L' : TensorLaw k C => L'.family.1 M N) (tensorLawEquiv.apply_symm_apply L)).symm
+  refine ⟨tensorLawEquiv.symm L, hL, fun μ hμ => CoalgHom.linearMapOfClass_injective ?_⟩
+  exact (externalCoactAlong_eq_iff _ _).mp fun M N => (hμ M N).symm.trans (hL M N)
+
 /-- The comodule `M ⊗ N` for the tensor product defined by `μ : C ⊗ C → C`. -/
 @[implicit_reducible]
 noncomputable def lawTensor (μ : C ⊗[k] C →ₗc[k] C) (M N : Type*) [AddCommMonoid M] [Module k M]

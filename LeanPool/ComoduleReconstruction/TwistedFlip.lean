@@ -135,6 +135,12 @@ noncomputable def twistedFlip (r : WithConv (C ⊗[R] D →ₗ[R] R)) :
 theorem twistedFlip_apply (r : WithConv (C ⊗[R] D →ₗ[R] R)) (t : M ⊗[R] N) :
     twistedFlip M N r t = TensorProduct.comm R M N (pairAction M N r t) := rfl
 
+/-- The flip twisted by the unit form `ε ⊗ ε` is the flip of vector spaces. -/
+theorem twistedFlip_one : twistedFlip M N (1 : WithConv (C ⊗[R] D →ₗ[R] R)) =
+    (TensorProduct.comm R M N).toLinearMap := by
+  rw [twistedFlip, map_one]
+  rfl
+
 /-- On vectors with coactions `m ↦ m ⊗ c` and `n ↦ n ⊗ d` the twisted flip is the flip multiplied by
 `r(c ⊗ d)`. -/
 theorem twistedFlip_tmul_of_coact (r : WithConv (C ⊗[R] D →ₗ[R] R)) {m : M} {n : N} {c : C} {d : D}
