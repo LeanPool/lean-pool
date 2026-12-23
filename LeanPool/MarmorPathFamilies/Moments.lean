@@ -47,7 +47,7 @@ def incidenceSum {R : Type*} [AddCommMonoid R] {n : ℕ}
 
 /-- Adjacent-pair product sum `∑_{t=0}^{n-2} w_t w_{t+1}` along the path `P_n`. -/
 def adjSum {R : Type*} [CommRing R] {n : ℕ} (w : Fin n → R) : R :=
-  ∑ t : Fin (n - 1), w ⟨t.1, by omega⟩ * w ⟨t.1 + 1, by omega⟩
+  ∑ t : Fin (n - 1), w ⟨t.val, by omega⟩ * w ⟨t.val + 1, by omega⟩
 
 /-- Tridiagonal path quadratic form `q(w) = a ∑ w_i^2 + 2 d ∑_{t=0}^{n-2} w_t w_{t+1}`. -/
 def pathQuad {R : Type*} [CommRing R] {n : ℕ} (a d : R) (w : Fin n → R) : R :=
@@ -119,11 +119,11 @@ private lemma sum_ite_succ_eq_adjSum {R : Type*} [CommRing R] {n : ℕ}
       (if (i : ℕ) + 1 = (j : ℕ) then d else 0) * (w i * w j)) = d * adjSum w := by
   have hinner : ∀ i : Fin n,
       (∑ j : Fin n, (if (i : ℕ) + 1 = (j : ℕ) then d else 0) * (w i * w j)) =
-        if h : i.1 + 1 < n then d * (w i * w ⟨i.1 + 1, h⟩) else 0 := by
+        if h : i.val + 1 < n then d * (w i * w ⟨i.val + 1, h⟩) else 0 := by
     intro i
-    by_cases h : i.1 + 1 < n
+    by_cases h : i.val + 1 < n
     · simp only [h, ↓reduceDIte]
-      rw [Finset.sum_eq_single (⟨i.1 + 1, h⟩ : Fin n)]
+      rw [Finset.sum_eq_single (⟨i.val + 1, h⟩ : Fin n)]
       · simp
       · intro j _ hj
         have hne : (i : ℕ) + 1 ≠ (j : ℕ) := fun heq => hj (Fin.ext heq.symm)
@@ -137,19 +137,19 @@ private lemma sum_ite_succ_eq_adjSum {R : Type*} [CommRing R] {n : ℕ}
   simp_rw [hinner]
   unfold adjSum
   rw [Finset.mul_sum]
-  rw [← Finset.sum_subset (Finset.filter_subset (fun i : Fin n => i.1 + 1 < n) Finset.univ)]
-  · refine Finset.sum_bij (fun i hi => ⟨i.1, by simp at hi; omega⟩) ?_ ?_ ?_ ?_
+  rw [← Finset.sum_subset (Finset.filter_subset (fun i : Fin n => i.val + 1 < n) Finset.univ)]
+  · refine Finset.sum_bij (fun i hi => ⟨i.val, by simp at hi; omega⟩) ?_ ?_ ?_ ?_
     · intro _ _; exact Finset.mem_univ _
     · intro i₁ _ i₂ _ heq
       exact Fin.ext (by simpa [Fin.ext_iff] using heq)
     · intro t _
-      refine ⟨⟨t.1, by omega⟩, by simp; omega, ?_⟩
+      refine ⟨⟨t.val, by omega⟩, by simp; omega, ?_⟩
       exact Fin.ext rfl
     · intro i hi
-      have hlt : i.1 + 1 < n := by simpa using hi
+      have hlt : i.val + 1 < n := by simpa using hi
       simp [hlt]
   · intro i _ hnot
-    have hlt : ¬ i.1 + 1 < n := by simpa using hnot
+    have hlt : ¬ i.val + 1 < n := by simpa using hnot
     simp [hlt]
 
 /-- Second moment identity: `∑_x f_w(x)^2 = q(w) + l₂ · S(w)^2` for any weight vector `w`

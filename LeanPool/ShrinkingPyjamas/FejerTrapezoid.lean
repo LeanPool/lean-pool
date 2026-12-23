@@ -740,7 +740,7 @@ lemma fejerKernel_le_jordan (L : ℕ) {s : ℝ} (hs0 : s ≠ 0) (hs : |s| ≤ 1 
       Complex.exp (((2 * Real.pi * (j : ℝ) * s : ℝ) : ℂ) * Complex.I) = z ^ j := by
     intro j
     dsimp [z]
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast; ring
   have hsum_pow : ∑ j ∈ Finset.range (L + 1),
