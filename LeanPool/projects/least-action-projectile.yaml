@@ -1,0 +1,79 @@
+slug: least-action-projectile
+title: Least action between two points under uniform gravity
+summary: Solves the problem of least action for a projectile, that is, of the least value of ∫√x ds
+  over curves joining two points at the depths f, h > 0 and at the horizontal distance 2g > 0 in the
+  half-plane x ≥ 0, where x is the depth below the level at which the projectile would be at rest.
+  Curves are parametrized by [0, 1], continuous, with a derivative on the right at every interior
+  time (so that corners are allowed) and with an integrable weight. The least value is attained. If
+  g² ≥ fh it is the action 2/3 (f^(3/2) + h^(3/2)) of the discontinuous solution, the broken line that
+  goes straight up to the level x = 0, along it and straight down. If g² < fh it is the lesser of that and
+  the action of the lower of the two parabolic trajectories. The broken line and the lower parabola
+  are local minima for the uniform distance of parametrized curves. The upper parabola, and the
+  single parabola of the limiting case g² = fh, are not, and the upper one always has a greater
+  action than the broken line. The proof calibrates the lower parabola by its characteristic
+  function, whose gradient has the length √x inside the envelope y² = 4fx of the trajectories.
+branch: calculus of variations
+entry_module: LeanPool.LeastActionProjectile
+authors:
+- Michel Hua
+source:
+  url: https://scholarlycommons.pacific.edu/euler-works/735/
+  github_repo: Commutator-IO/EulerArchivesProofs
+  commit: 07ceee8360edfe66776baa85736e811f234c157e
+  upstream_notice: |-
+    EulerArchivesProofs
+    Copyright 2026 Michel Hua. Licensed under the Apache License, Version 2.0.
+    Euler's works are in the public domain; the statements are those of the
+    transcriptions of the companion repository euler-project.
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeastActionProjectile.exists_least_action
+- LeastActionProjectile.Curve.min_le_action
+- LeastActionProjectile.brokenLine_isLocalMin
+- LeastActionProjectile.lowerParabola_isLocalMin
+- LeastActionProjectile.upperParabola_not_isLocalMin
+- LeastActionProjectile.tangentParabola_not_isLocalMin
+- LeastActionProjectile.brokenAction_lt_upperAction
+main_results:
+- declaration: LeastActionProjectile.exists_least_action
+  informal: For f, h, g > 0 some curve from (0, f) to (2g, h) in the half-plane x ≥ 0 has the least
+    action ∫√x ds among all such curves. Its action is that of the broken line if g² ≥ fh, and
+    the lesser of that and the action of the lower parabola if g² < fh.
+  source_ref: I. Todhunter, Researches in the Calculus of Variations, Macmillan, 1871, Arts. 164–176,
+    treats the same problem of least action; the proof here is another one. The problem and the two
+    values are in L. Euler, E735, Mém. Acad. Sci. St.-Pétersbourg 3 (1811), 16–25, §§ 9–15.
+- declaration: LeastActionProjectile.Curve.min_le_action
+  informal: For f > 0, every curve from (0, f) to (2g, h) has at least the action of the broken line
+    or at least the value lowerAction f (2g) h, which for g² ≤ fh is the action of the lower parabola.
+- declaration: LeastActionProjectile.brokenLine_isLocalMin
+  informal: For f, h, g > 0 the broken line has at most the action of every curve with the same
+    ends that is uniformly close to it as a parametrized curve.
+  source_ref: Stated by Euler, E735, § 15.
+- declaration: LeastActionProjectile.lowerParabola_isLocalMin
+  informal: If f, h, g > 0 and g² < fh, the lower parabola has at most the action of every curve with
+    the same ends that is uniformly close to it as a parametrized curve.
+- declaration: LeastActionProjectile.upperParabola_not_isLocalMin
+  informal: If f, h, g > 0 and g² < fh, curves with the same ends, uniformly as close as one likes to
+    the upper parabola, have a smaller action.
+  source_ref: Contrary to Euler, E735, § 13, who calls both parabolas minima; known since Todhunter
+    1871, Arts. 164–176.
+- declaration: LeastActionProjectile.tangentParabola_not_isLocalMin
+  informal: If f, h, g > 0 and g² = fh, the single parabola through the two points is not a local
+    minimum either.
+  source_ref: Contrary to Euler, E735, § 14; known since Todhunter 1871, Arts. 164–176.
+- declaration: LeastActionProjectile.brokenAction_lt_upperAction
+  informal: If f, h > 0, g ≠ 0 and g² ≤ fh, the action of the broken line is less than that of the
+    upper parabola.
+tags:
+- calculus-of-variations
+- least-action
+- discontinuous-solutions
+- projectile
+- calibration
+msc:
+- 49K05
+- 49Q20
+- 70H25
+- 01A50
