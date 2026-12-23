@@ -25,7 +25,7 @@ Marmor's Question 5.1 (`arXiv:2210.11858`, Section 5.1):
 - **Fundamental moments (`sum_incidenceSum`, `sum_incidenceSum_sq`):** double counting
   yields `∑_x f_w(x) = k · S(w)` and `∑_x f_w(x)^2 = q(w) + l₂ · S(w)^2` over any
   commutative ring.
-- **Discrete hypermetric bound (`hypermetric_bound`, Lemma 1):** for any integer `c`
+- **Discrete hypermetric bound (`hypermetric_bound`, Lemma 2):** for any integer `c`
   and integer weight vector `w` with `S(w) = 2c + 1`, we have
   `q(w) + c(c + 1)n ≥ (2c + 1)^2 a`.
 -/
@@ -238,9 +238,9 @@ theorem sum_incidenceSum_sq {R : Type*} [CommRing R] {n k l₁ l₂ : ℕ}
   dsimp only [a, d]
   ring
 
-/-! ## Lemma 1: Discrete Hypermetric Bound -/
+/-! ## Lemma 2: Discrete Hypermetric Bound -/
 
-/-- **Lemma 1 (Discrete hypermetric bound):** for every integer `c` and integer weight
+/-- **Lemma 2 (Discrete hypermetric bound):** for every integer `c` and integer weight
 vector `w : Fin n → ℤ` with odd coordinate sum `S(w) = 2c + 1`, integrality of `f_w(x)`
 implies `(f_w(x) - c)(f_w(x) - c - 1) ≥ 0` at every point `x`, yielding
 `q(w) + c(c + 1)n ≥ (2c + 1)^2 a`. -/

@@ -12,14 +12,14 @@ public import Mathlib.Tactic.NormNum
 /-!
 # Hypermetric: Elimination of the Indefinite Regime (`2|d| > a`)
 
-Using Lemma 1 (`hypermetric_bound`), this module rules out every extremal family
+Using Lemma 2 (`hypermetric_bound`), this module rules out every extremal family
 with `n ≥ 3`, `n ≠ 5`, and `2|d| > a` (where `a = k - l₂` and `d = l₁ - l₂`):
 
-1. `two_d_le_a`: evaluating Lemma 1 at `c = 0` and `(1, -1, 1, 0, …)` gives `2d ≤ a`,
+1. `two_d_le_a`: evaluating Lemma 2 at `c = 0` and `(1, -1, 1, 0, …)` gives `2d ≤ a`,
    forcing `d = -e` with `e ≥ 1` and `2e ≥ a + 1`.
-2. `three_a_sub_two_d_le_n`: evaluating Lemma 1 at `c = 1` and `(1, 1, 1, 0, …)`
+2. `three_a_sub_two_d_le_n`: evaluating Lemma 2 at `c = 1` and `(1, 1, 1, 0, …)`
    yields `3a - 2d ≤ n` (i.e. `n ≥ 3a + 2e` when `d = -e`).
-3. `block_inequality`: evaluating Lemma 1 at `c = 0` and the separated block vector
+3. `block_inequality`: evaluating Lemma 2 at `c = 0` and the separated block vector
    `w^(r) = (1, …, 1, 0, -1, …, -1, 0, …)` (`r + 1` ones, one zero, `r` minus-ones)
    yields `r a ≥ (2r - 1) e` whenever `1 ≤ r` and `2r + 2 ≤ n`.
 4. `no_exceptional_large_ratio`: setting `r = a` forces `a = e = 1`, hence `n ≥ 5`;
@@ -90,7 +90,7 @@ private lemma sum_indicator_Ico (n lo hi : ℕ) (hlo : lo ≤ hi) (hhi : hi ≤ 
 
 /-! ## Test-Vector Inequalities -/
 
-/-- Applying Lemma 1 with `c = 0` and `w = (1, -1, 1, 0, …)` yields `2d ≤ a`. -/
+/-- Applying Lemma 2 with `c = 0` and `w = (1, -1, 1, 0, …)` yields `2d ≤ a`. -/
 theorem two_d_le_a {n k l₁ l₂ : ℕ} {A : Fin n → Finset (Fin n)}
     (hn : 3 ≤ n) (hA : IsExtremalFamily n k l₁ l₂ A) :
     2 * ((l₁ : ℤ) - (l₂ : ℤ)) ≤ (k : ℤ) - (l₂ : ℤ) := by
@@ -118,7 +118,7 @@ theorem two_d_le_a {n k l₁ l₂ : ℕ} {A : Fin n → Finset (Fin n)}
   rw [pathQuad, hsq, hadj] at hbound
   linarith
 
-/-- Applying Lemma 1 with `c = 1` and `w = (1, 1, 1, 0, …)` yields `3a - 2d ≤ n`
+/-- Applying Lemma 2 with `c = 1` and `w = (1, 1, 1, 0, …)` yields `3a - 2d ≤ n`
 (i.e. `n ≥ 3a + 2e` when `d = -e`). -/
 theorem three_a_sub_two_d_le_n {n k l₁ l₂ : ℕ} {A : Fin n → Finset (Fin n)}
     (hn : 3 ≤ n) (hA : IsExtremalFamily n k l₁ l₂ A) :
@@ -149,7 +149,7 @@ def blockVec (n r : ℕ) (i : Fin n) : ℤ :=
   else if i.1 < 2 * r + 2 then -1
   else 0
 
-/-- Applying Lemma 1 with `c = 0` and `blockVec n r` yields `r a + (2r - 1) d ≥ 0`
+/-- Applying Lemma 2 with `c = 0` and `blockVec n r` yields `r a + (2r - 1) d ≥ 0`
 (i.e. `r a ≥ (2r - 1) e` for `d = -e`) whenever `1 ≤ r` and `2r + 2 ≤ n`. -/
 theorem block_inequality {n k l₁ l₂ r : ℕ} {A : Fin n → Finset (Fin n)}
     (hr : 1 ≤ r) (hrn : 2 * r + 2 ≤ n) (hA : IsExtremalFamily n k l₁ l₂ A) :

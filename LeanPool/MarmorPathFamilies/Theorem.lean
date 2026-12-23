@@ -27,9 +27,9 @@ The formalization is organized into three modules mirroring the paper:
    `2a ≤ n`, `d = ℓ₁ - ℓ₂ ≠ 0` (`param_bounds`), the fundamental moment identities
    `∑ f_w = k S(w)` and `∑ f_w^2 = q(w) + ℓ₂ S(w)^2` (`sum_incidenceSum`,
    `sum_incidenceSum_sq`), and the discrete hypermetric bound (`hypermetric_bound`,
-   Lemma 1).
+   Lemma 2).
 2. `Hypermetric`: rules out the indefinite regime `2|d| > a` (`no_exceptional_large_ratio`)
-   via three integer test vectors in Lemma 1, forcing `a = -d = 1`, `n ≥ 5`, and
+   via three integer test vectors in Lemma 2, forcing `a = -d = 1`, `n ≥ 5`, and
    contradiction once `n ≥ 6`.
 3. `PositiveDefinite`: rules out the positive-definite regime `2|d| ≤ a`
    (`no_exceptional_small_ratio`) via the sum-of-squares decomposition of `q`,
