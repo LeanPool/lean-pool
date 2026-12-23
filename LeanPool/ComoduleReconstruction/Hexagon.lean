@@ -147,7 +147,8 @@ theorem lTensor_pairAction (r : WithConv (C ⊗[R] C →ₗ[R] R)) (t : M ⊗[R]
     induction w with
     | add w w' hw hw' => simp only [TensorProduct.tmul_add, map_add, hw, hw']
     | tmul n p =>
-      rw [LinearMap.lTensor_tmul, tripleAction_tmul, pairAction_tmul, ← key, rid_lTensor_counit_coact]
+      rw [LinearMap.lTensor_tmul, tripleAction_tmul, pairAction_tmul,
+        ← key, rid_lTensor_counit_coact]
 
 /-- The operator of `r` on `M ⊗ P`, extended to the triple product, is the operator of `r₁₃`. -/
 theorem lTensor_pairAction_leftComm (r : WithConv (C ⊗[R] C →ₗ[R] R)) (t : M ⊗[R] (N ⊗[R] P)) :

@@ -34,6 +34,14 @@ namespace LeanPool.ComoduleReconstruction
 
 universe u v w x
 
+/-- The action of a form is the contraction of the coaction with it. -/
+theorem convolutionAction_eq_rid {R C : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C]
+    [Coalgebra R C] (M : Type*) [AddCommMonoid M] [Module R M] [Comodule R C M]
+    (r : WithConv (C →ₗ[R] R)) (m : M) :
+    convolutionAction r m = TensorProduct.rid R M (coactAlong M r.ofConv m) := by
+  rw [convolutionAction_apply, LinearMap.tensorComponent_def]
+  rfl
+
 variable {k : Type u} [Field k] {C : Type v} [AddCommGroup C] [Module k C] [Coalgebra k C]
 variable {V : Type x} [AddCommGroup V] [Module k V]
 
@@ -206,5 +214,53 @@ comodules. -/
 theorem coactAlong_eq_iff (s t : C →ₗ[k] V) :
     (∀ M : FGComoduleCat.{u, v, v} k C, coactAlong M s = coactAlong M t) ↔ s = t :=
   ⟨fun h => naturalFamilyEquiv.injective (Subtype.ext (funext h)), fun h _ => h ▸ rfl⟩
+
+/-! ### Endomorphisms of the forgetful functor -/
+
+variable (k C) in
+/-- The forgetful functor from the finite-dimensional comodules to vector spaces. -/
+noncomputable abbrev fibreFunctor : FGComoduleCat.{u, v, v} k C ⥤ SemimoduleCat.{v} k :=
+  forget₂ (FGComoduleCat.{u, v, v} k C) (SemimoduleCat.{v} k)
+
+/-- The endomorphism `m ↦ ∑ r(m₁) m₀` of the forgetful functor defined by a linear form `r` on
+`C`. -/
+noncomputable def fibreEndomorphism (r : WithConv (C →ₗ[k] k)) : End (fibreFunctor k C) :=
+  .of
+    { app M := SemimoduleCat.ofHom (convolutionAction (M := M) r)
+      naturality _ _ f := SemimoduleCat.hom_ext <| LinearMap.ext fun m =>
+        (Hom.map_convolutionAction f.hom r m).symm }
+
+/-- An endomorphism of the forgetful functor as a natural family with values in `k`. -/
+noncomputable def familyOfEndomorphism (η : End (fibreFunctor k C)) : NaturalFamily k C k :=
+  ⟨fun M => (TensorProduct.rid k M).symm.toLinearMap ∘ₗ (η.asHom.app M).hom, fun M N f m => by
+    have h := LinearMap.congr_fun (congrArg SemimoduleCat.Hom.hom (η.asHom.naturality f)) m
+    change (TensorProduct.rid k N).symm ((η.asHom.app N).hom (f.hom.toLinearMap m)) = _
+    refine (congrArg (TensorProduct.rid k N).symm h).trans ?_
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.rid_symm_apply,
+      LinearMap.rTensor_tmul]
+    rfl⟩
+
+/-- **Endomorphisms of the forgetful functor.** The monoid of natural endomorphisms of the
+forgetful functor from the finite-dimensional comodules over `C` to vector spaces is the convolution
+algebra of linear forms on `C`, by `m ↦ ∑ r(m₁) m₀`. -/
+noncomputable def endForgetMulEquiv : WithConv (C →ₗ[k] k) ≃* End (fibreFunctor k C) where
+  toFun := fibreEndomorphism
+  invFun η := WithConv.toConv (naturalFamilyEquiv.symm (familyOfEndomorphism η))
+  left_inv r := by
+    refine WithConv.ext (naturalFamilyEquiv.symm_apply_eq.mpr (Subtype.ext <| funext fun M =>
+      LinearMap.ext fun m => ?_))
+    exact (congrArg (TensorProduct.rid k M).symm (convolutionAction_eq_rid M r m)).trans
+      (LinearEquiv.symm_apply_apply _ _)
+  right_inv η := by
+    refine congrArg End.of (NatTrans.ext <| funext fun M => SemimoduleCat.hom_ext <|
+      LinearMap.ext fun m => ?_)
+    refine (convolutionAction_eq_rid M _ m).trans ?_
+    rw [WithConv.ofConv_toConv, coactAlong_naturalFamilyEquiv_symm]
+    exact LinearEquiv.apply_symm_apply _ _
+  map_mul' r s := congrArg End.of (NatTrans.ext <| funext fun M => SemimoduleCat.hom_ext <|
+    map_mul (convolutionAction (M := M)) r s)
+
+theorem endForgetMulEquiv_app (r : WithConv (C →ₗ[k] k)) (M : FGComoduleCat.{u, v, v} k C) :
+    ((endForgetMulEquiv r).asHom.app M).hom = convolutionAction (M := M) r := rfl
 
 end LeanPool.ComoduleReconstruction

@@ -45,13 +45,6 @@ section Action
 variable {R C : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
 variable {A : Type*} [Semiring A] [Algebra R A]
 
-/-- The action of a form is the contraction of the coaction with it. -/
-theorem convolutionAction_eq_rid (M : Type*) [AddCommMonoid M] [Module R M] [Comodule R C M]
-    (r : WithConv (C →ₗ[R] R)) (m : M) :
-    convolutionAction r m = TensorProduct.rid R M (coactAlong M r.ofConv m) := by
-  rw [convolutionAction_apply, LinearMap.tensorComponent_def]
-  rfl
-
 variable (A) in
 /-- A form on `C` as a linear map with values in an algebra `A`; it is multiplicative for the
 convolution products. -/
@@ -159,6 +152,14 @@ omit [Coalgebra R C] [Coalgebra R D] in
 theorem swapForm_tmul (r : WithConv (C ⊗[R] D →ₗ[R] R)) (c : C) (d : D) :
     swapForm r (d ⊗ₜ c) = r (c ⊗ₜ d) := rfl
 
+omit [Coalgebra R C] [Coalgebra R D] in
+@[simp]
+theorem swapForm_swapForm (r : WithConv (C ⊗[R] D →ₗ[R] R)) : swapForm (swapForm r) = r :=
+  WithConv.ext (TensorProduct.ext' fun _ _ => rfl)
+
+theorem swapForm_one : swapForm (1 : WithConv (C ⊗[R] D →ₗ[R] R)) = 1 :=
+  WithConv.ext (TensorProduct.ext' fun d c => by simp [swapForm, mul_comm])
+
 theorem pairAction_comm (r : WithConv (D ⊗[R] C →ₗ[R] R)) (t : M ⊗[R] N) :
     pairAction N M r (TensorProduct.comm R M N t) =
       TensorProduct.comm R M N (pairAction M N (swapForm r) t) := by
@@ -189,6 +190,14 @@ theorem pairAction_eq_iff (r s : WithConv (C ⊗[k] C →ₗ[k] k)) :
     fun h _ _ => h ▸ rfl⟩
   refine LinearMap.ext fun t => (TensorProduct.rid k (M ⊗[k] N)).injective ?_
   rw [← pairAction_eq_rid, ← pairAction_eq_rid, h]
+
+/-- Exchanging the arguments is multiplicative for the convolution product. -/
+theorem swapForm_mul (r s : WithConv (C ⊗[k] C →ₗ[k] k)) :
+    swapForm (r * s) = swapForm r * swapForm s := by
+  rw [← pairAction_eq_iff]
+  refine fun M N => LinearMap.ext fun t => (TensorProduct.comm k M N).injective ?_
+  rw [← pairAction_comm, map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp,
+    pairAction_comm, pairAction_comm]
 
 /-- A form on `C ⊗ C` is determined by its twisted flips. -/
 theorem twistedFlip_eq_iff (r s : WithConv (C ⊗[k] C →ₗ[k] k)) :

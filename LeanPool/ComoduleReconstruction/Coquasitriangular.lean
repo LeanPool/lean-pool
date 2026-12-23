@@ -36,9 +36,11 @@ open CategoryTheory MonoidalCategory TauCeti TauCeti.Comodule WithConv
 
 namespace LeanPool.ComoduleReconstruction
 
-universe u
+universe u v
 
-variable {k H : Type u} [Field k] [Ring H] [Bialgebra k H]
+section Definition
+
+variable {k : Type u} {H : Type v} [Field k] [Ring H] [Bialgebra k H]
 
 /-- A form `r` on `H ⊗ H` is *coquasitriangular*, or a universal `R`-form, if it is invertible for
 the convolution product, `r * μ = μᵒᵖ * r`, `r (id ⊗ μ) = r₁₃ * r₁₂` and
@@ -77,90 +79,71 @@ theorem IsCoquasitriangular.sum_mul_comm {r : WithConv (H ⊗[k] H →ₗ[k] k)}
 theorem IsCoquasitriangular.apply_mul_right {r : WithConv (H ⊗[k] H →ₗ[k] k)}
     (hr : IsCoquasitriangular r) {a : H} (𝓐 : Coalgebra.Repr k a ι) (b c : H) :
     r (a ⊗ₜ (b * c)) = ∑ i ∈ 𝓐.index, r (𝓐.left i ⊗ₜ c) * r (𝓐.right i ⊗ₜ b) := by
-  have key : ∀ x y z : H ⊗[k] H,
+  have key : ∀ (a₁ a₂ : H) (y z : H ⊗[k] H),
       LinearMap.mul' k k (TensorProduct.map (leg₁₃ r).ofConv (leg₁₂ r).ofConv
         (TensorProduct.tensorTensorTensorComm k H H (H ⊗[k] H) (H ⊗[k] H)
-          (x ⊗ₜ TensorProduct.tensorTensorTensorComm k H H H H (y ⊗ₜ z)))) =
-      LinearMap.mul' k k (TensorProduct.map
-        (r.ofConv ∘ₗ (TensorProduct.mk k H H).flip
-          (TensorProduct.rid k H (Coalgebra.counit.lTensor H z)))
-        (r.ofConv ∘ₗ (TensorProduct.mk k H H).flip
-          (TensorProduct.lid k H (Coalgebra.counit.rTensor H y))) x) := by
-    intro x y z
-    induction x with
-    | add x x' hx hx' => simp only [TensorProduct.add_tmul, map_add, hx, hx']
-    | tmul a₁ a₂ =>
-      induction y with
-      | add y y' hy hy' =>
-        simp only [TensorProduct.add_tmul, TensorProduct.tmul_add, map_add, hy, hy',
-          TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
-          LinearMap.flip_apply, TensorProduct.mk_apply, mul_add]
-      | tmul b₁ b₂ =>
-        induction z with
-        | add z z' hz hz' =>
-          simp only [TensorProduct.tmul_add, map_add, hz, hz', TensorProduct.map_tmul,
-            LinearMap.mul'_apply, LinearMap.comp_apply, LinearMap.flip_apply,
-            TensorProduct.mk_apply, add_mul]
-        | tmul c₁ c₂ =>
-          simp only [TensorProduct.tensorTensorTensorComm_tmul, TensorProduct.map_tmul,
-            LinearMap.mul'_apply, leg₁₃_tmul, leg₁₂_tmul, LinearMap.lTensor_tmul,
-            LinearMap.rTensor_tmul, TensorProduct.rid_tmul, TensorProduct.lid_tmul,
-            LinearMap.comp_apply, LinearMap.flip_apply, TensorProduct.mk_apply,
-            TensorProduct.tmul_smul, map_smul, smul_eq_mul]
-          ring
+          ((a₁ ⊗ₜ a₂) ⊗ₜ TensorProduct.tensorTensorTensorComm k H H H H (y ⊗ₜ z)))) =
+      r.ofConv (a₁ ⊗ₜ TensorProduct.rid k H (Coalgebra.counit.lTensor H z)) *
+        r.ofConv (a₂ ⊗ₜ TensorProduct.lid k H (Coalgebra.counit.rTensor H y)) := by
+    intro a₁ a₂ y z
+    induction y with
+    | add y y' hy hy' =>
+      simp only [TensorProduct.add_tmul, TensorProduct.tmul_add, map_add, hy, hy', mul_add]
+    | tmul b₁ b₂ =>
+      induction z with
+      | add z z' hz hz' => simp only [TensorProduct.tmul_add, map_add, hz, hz', add_mul]
+      | tmul c₁ c₂ =>
+        simp only [TensorProduct.tensorTensorTensorComm_tmul, TensorProduct.map_tmul,
+          LinearMap.mul'_apply, leg₁₃_tmul, leg₁₂_tmul, LinearMap.lTensor_tmul,
+          LinearMap.rTensor_tmul, TensorProduct.rid_tmul, TensorProduct.lid_tmul,
+          TensorProduct.tmul_smul, map_smul, smul_eq_mul]
+        ring
   have h := congrArg (fun f : WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k) => f (a ⊗ₜ (b ⊗ₜ c)))
     hr.mul_right
   refine h.trans ?_
-  rw [LinearMap.convMul_apply, TensorProduct.comul_tmul, TensorProduct.comul_tmul]
-  refine (key _ _ _).trans ?_
+  rw [LinearMap.convMul_apply, TensorProduct.comul_tmul, TensorProduct.comul_tmul, ← 𝓐.eq,
+    TensorProduct.sum_tmul, map_sum, map_sum, map_sum]
+  refine Finset.sum_congr rfl fun i _ => (key _ _ _ _).trans ?_
   rw [Coalgebra.lTensor_counit_comul, Coalgebra.rTensor_counit_comul, TensorProduct.rid_tmul,
-    TensorProduct.lid_tmul, one_smul, one_smul, ← 𝓐.eq]
-  simp
+    TensorProduct.lid_tmul, one_smul, one_smul]
 
 /-- The third identity on elements: `r(ab ⊗ c) = ∑ r(a ⊗ c₁) r(b ⊗ c₂)`. -/
 theorem IsCoquasitriangular.apply_mul_left {r : WithConv (H ⊗[k] H →ₗ[k] k)}
     (hr : IsCoquasitriangular r) (a b : H) {c : H} (𝓒 : Coalgebra.Repr k c ι) :
     r ((a * b) ⊗ₜ c) = ∑ i ∈ 𝓒.index, r (a ⊗ₜ 𝓒.left i) * r (b ⊗ₜ 𝓒.right i) := by
-  have key : ∀ x y z : H ⊗[k] H,
+  have key : ∀ (x y : H ⊗[k] H) (c₁ c₂ : H),
       LinearMap.mul' k k (TensorProduct.map (leg₁₃ r).ofConv (leg₂₃ r).ofConv
         (TensorProduct.tensorTensorTensorComm k H H (H ⊗[k] H) (H ⊗[k] H)
-          (x ⊗ₜ TensorProduct.tensorTensorTensorComm k H H H H (y ⊗ₜ z)))) =
-      LinearMap.mul' k k (TensorProduct.map
-        (r.ofConv ∘ₗ TensorProduct.mk k H H
-          (TensorProduct.rid k H (Coalgebra.counit.lTensor H x)))
-        (r.ofConv ∘ₗ TensorProduct.mk k H H
-          (TensorProduct.lid k H (Coalgebra.counit.rTensor H y))) z) := by
-    intro x y z
-    induction z with
-    | add z z' hz hz' => simp only [TensorProduct.tmul_add, map_add, hz, hz']
-    | tmul c₁ c₂ =>
-      induction x with
-      | add x x' hx hx' =>
-        simp only [TensorProduct.add_tmul, map_add, hx, hx', TensorProduct.map_tmul,
-          LinearMap.mul'_apply, LinearMap.comp_apply, LinearMap.add_apply, add_mul]
-      | tmul a₁ a₂ =>
-        induction y with
-        | add y y' hy hy' =>
-          simp only [TensorProduct.add_tmul, TensorProduct.tmul_add, map_add, hy, hy',
-            TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
-            LinearMap.add_apply, mul_add]
-        | tmul b₁ b₂ =>
-          simp only [TensorProduct.tensorTensorTensorComm_tmul, TensorProduct.map_tmul,
-            LinearMap.mul'_apply, leg₁₃_tmul, leg₂₃_tmul, LinearMap.lTensor_tmul,
-            LinearMap.rTensor_tmul, TensorProduct.rid_tmul, TensorProduct.lid_tmul,
-            LinearMap.comp_apply, TensorProduct.mk_apply, ← TensorProduct.smul_tmul', map_smul,
-            smul_eq_mul]
-          ring
+          (x ⊗ₜ TensorProduct.tensorTensorTensorComm k H H H H (y ⊗ₜ (c₁ ⊗ₜ c₂))))) =
+      r.ofConv (TensorProduct.rid k H (Coalgebra.counit.lTensor H x) ⊗ₜ c₁) *
+        r.ofConv (TensorProduct.lid k H (Coalgebra.counit.rTensor H y) ⊗ₜ c₂) := by
+    intro x y c₁ c₂
+    induction x with
+    | add x x' hx hx' => simp only [TensorProduct.add_tmul, map_add, hx, hx', add_mul]
+    | tmul a₁ a₂ =>
+      induction y with
+      | add y y' hy hy' =>
+        simp only [TensorProduct.add_tmul, TensorProduct.tmul_add, map_add, hy, hy', mul_add]
+      | tmul b₁ b₂ =>
+        simp only [TensorProduct.tensorTensorTensorComm_tmul, TensorProduct.map_tmul,
+          LinearMap.mul'_apply, leg₁₃_tmul, leg₂₃_tmul, LinearMap.lTensor_tmul,
+          LinearMap.rTensor_tmul, TensorProduct.rid_tmul, TensorProduct.lid_tmul,
+          ← TensorProduct.smul_tmul', map_smul, smul_eq_mul]
+        ring
   have h := congrArg (fun f : WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k) => f (a ⊗ₜ (b ⊗ₜ c)))
     hr.mul_left
   refine h.trans ?_
-  rw [LinearMap.convMul_apply, TensorProduct.comul_tmul, TensorProduct.comul_tmul]
-  refine (key _ _ _).trans ?_
+  rw [LinearMap.convMul_apply, TensorProduct.comul_tmul, TensorProduct.comul_tmul, ← 𝓒.eq,
+    TensorProduct.tmul_sum, map_sum, TensorProduct.tmul_sum, map_sum, map_sum, map_sum]
+  refine Finset.sum_congr rfl fun i _ => (key _ _ _ _).trans ?_
   rw [Coalgebra.lTensor_counit_comul, Coalgebra.rTensor_counit_comul, TensorProduct.rid_tmul,
-    TensorProduct.lid_tmul, one_smul, one_smul, ← 𝓒.eq]
-  simp
+    TensorProduct.lid_tmul, one_smul, one_smul]
 
 end Elements
+
+end Definition
+
+variable {k H : Type u} [Field k] [Ring H] [Bialgebra k H]
 
 /-! ### From a form to a braiding -/
 
@@ -176,13 +159,13 @@ noncomputable def twistedFlipEquiv (r : (WithConv (H ⊗[k] H →ₗ[k] k))ˣ)
       have h := LinearMap.congr_fun (map_mul (pairAction M N) (r : WithConv (H ⊗[k] H →ₗ[k] k))
         (↑r⁻¹ : WithConv (H ⊗[k] H →ₗ[k] k))) (TensorProduct.comm k N M t)
       rw [Units.mul_inv, map_one] at h
-      exact (congrArg (TensorProduct.comm k M N) h.symm).trans (TensorProduct.comm_comm k N M t))
+      exact (congrArg (TensorProduct.comm k M N) h.symm).trans (TensorProduct.comm_comm k M N t))
     (LinearMap.ext fun t => by
       have h := LinearMap.congr_fun (map_mul (pairAction M N)
         (↑r⁻¹ : WithConv (H ⊗[k] H →ₗ[k] k)) (r : WithConv (H ⊗[k] H →ₗ[k] k))) t
       rw [Units.inv_mul, map_one] at h
       refine Eq.trans ?_ h.symm
-      exact congrArg (pairAction M N _) (TensorProduct.comm_comm k M N _))
+      exact congrArg (pairAction M N _) (TensorProduct.comm_comm k N M _))
 
 /-- The braiding isomorphism `m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) n₀ ⊗ m₀` of a coquasitriangular form. -/
 noncomputable def braidingIso {r : WithConv (H ⊗[k] H →ₗ[k] k)} (hr : IsCoquasitriangular r)
@@ -199,20 +182,69 @@ theorem hom_ext_toLinearMap {M N : FGComoduleCat.{u, u, u} k H} {f g : M ⟶ N}
     (h : f.hom.toLinearMap = g.hom.toLinearMap) : f = g :=
   ObjectProperty.hom_ext _ (Comodule.Hom.toLinearMap_injective h)
 
+section Associators
+
+variable {M N P M' N' P' X : FGComoduleCat.{u, u, u} k H}
+
+/-- The associators around a morphism of comodules, on vectors. -/
+theorem assoc_comp_assoc (f : M ⊗ N ⊗ P ⟶ (M' ⊗ N') ⊗ P') (t : (M ⊗[k] N) ⊗[k] P) :
+    ((α_ M N P).hom ≫ f ≫ (α_ M' N' P').hom).hom.toLinearMap t =
+      TensorProduct.assoc k M' N' P'
+        (f.hom.toLinearMap (TensorProduct.assoc k M N P t)) := by
+  change (α_ M' N' P').hom.hom.toLinearMap
+    (f.hom.toLinearMap ((α_ M N P).hom.hom.toLinearMap t)) = _
+  rw [FGComoduleCat.associator_hom_toLinearMap, FGComoduleCat.associator_hom_toLinearMap]
+  rfl
+
+/-- An associator between two morphisms of comodules, on vectors. -/
+theorem comp_assoc_comp (f : X ⟶ (M ⊗ N) ⊗ P) (g : M ⊗ N ⊗ P ⟶ M') (t : X) :
+    (f ≫ (α_ M N P).hom ≫ g).hom.toLinearMap t =
+      g.hom.toLinearMap (TensorProduct.assoc k M N P (f.hom.toLinearMap t)) := by
+  change g.hom.toLinearMap ((α_ M N P).hom.hom.toLinearMap (f.hom.toLinearMap t)) = _
+  rw [FGComoduleCat.associator_hom_toLinearMap]
+  rfl
+
+/-- The inverse associators around a morphism of comodules, on vectors. -/
+theorem assoc_symm_comp_assoc_symm (f : (M ⊗ N) ⊗ P ⟶ M' ⊗ N' ⊗ P')
+    (t : M ⊗[k] (N ⊗[k] P)) :
+    ((α_ M N P).inv ≫ f ≫ (α_ M' N' P').inv).hom.toLinearMap t =
+      (TensorProduct.assoc k M' N' P').symm
+        (f.hom.toLinearMap ((TensorProduct.assoc k M N P).symm t)) := by
+  change (α_ M' N' P').inv.hom.toLinearMap
+    (f.hom.toLinearMap ((α_ M N P).inv.hom.toLinearMap t)) = _
+  rw [FGComoduleCat.associator_inv_toLinearMap, FGComoduleCat.associator_inv_toLinearMap]
+  rfl
+
+/-- An inverse associator between two morphisms of comodules, on vectors. -/
+theorem comp_assoc_symm_comp (f : X ⟶ M ⊗ N ⊗ P) (g : (M ⊗ N) ⊗ P ⟶ M') (t : X) :
+    (f ≫ (α_ M N P).inv ≫ g).hom.toLinearMap t =
+      g.hom.toLinearMap ((TensorProduct.assoc k M N P).symm (f.hom.toLinearMap t)) := by
+  change g.hom.toLinearMap ((α_ M N P).inv.hom.toLinearMap (f.hom.toLinearMap t)) = _
+  rw [FGComoduleCat.associator_inv_toLinearMap]
+  rfl
+
+end Associators
+
 /-- The braiding of the category of finite-dimensional comodules defined by a coquasitriangular
 form. -/
 @[implicit_reducible]
 noncomputable def toBraidedCategory {r : WithConv (H ⊗[k] H →ₗ[k] k)}
     (hr : IsCoquasitriangular r) : BraidedCategory (FGComoduleCat.{u, u, u} k H) where
   braiding := braidingIso hr
-  braiding_naturality_right M N P f := hom_ext_toLinearMap <| LinearMap.ext fun t =>
+  braiding_naturality_right M _ _ f := hom_ext_toLinearMap <| LinearMap.ext fun t =>
     twistedFlip_naturality r (𝟙 M) f t
   braiding_naturality_left f P := hom_ext_toLinearMap <| LinearMap.ext fun t =>
     twistedFlip_naturality r f (𝟙 P) t
   hexagon_forward M N P := hom_ext_toLinearMap <| LinearMap.ext fun t =>
-    (twistedFlip_hexagon_forward_iff r).mpr hr.mul_right M N P t
+    (assoc_comp_assoc _ t).trans
+      (((twistedFlip_hexagon_forward_iff r).mpr hr.mul_right M N P t).trans
+        (comp_assoc_comp ((braidingIso hr M N).hom ▷ P)
+          (N ◁ (braidingIso hr M P).hom) t).symm)
   hexagon_reverse M N P := hom_ext_toLinearMap <| LinearMap.ext fun t =>
-    (twistedFlip_hexagon_reverse_iff r).mpr hr.mul_left M N P t
+    (assoc_symm_comp_assoc_symm _ t).trans
+      (((twistedFlip_hexagon_reverse_iff r).mpr hr.mul_left M N P t).trans
+        (comp_assoc_symm_comp (M ◁ (braidingIso hr N P).hom)
+          ((braidingIso hr M P).hom ▷ N) t).symm)
 
 end ToBraiding
 
@@ -269,14 +301,7 @@ theorem isUnit_braidingForm : IsUnit (braidingForm B) := by
     exact LinearMap.congr_fun (congrArg (fun h : M ⊗ N ⟶ M ⊗ N => h.hom.toLinearMap)
       (B.braiding N M).inv_hom_id) t
   have h3 : braidingForm B * swapForm s = 1 := by
-    rw [← pairAction_eq_iff]
-    refine fun M N => LinearMap.ext fun t => (TensorProduct.comm k M N).injective ?_
-    have h4 := LinearMap.congr_fun ((pairAction_eq_iff _ _).mpr h2 N M)
-      (TensorProduct.comm k M N t)
-    rw [map_mul] at h4 ⊢
-    refine Eq.trans ?_ (h4.trans (by rw [map_one, map_one]; rfl))
-    refine ((pairAction_comm M N (swapForm (braidingForm B)) _).symm.trans ?_)
-    exact congrArg (pairAction N M (swapForm (braidingForm B))) (pairAction_comm M N s t).symm
+    rw [← swapForm_swapForm (braidingForm B), ← swapForm_mul, h2, swapForm_one]
   exact ⟨⟨braidingForm B, swapForm s, h3, h1⟩, rfl⟩
 
 /-- The form of a braiding is coquasitriangular. -/
@@ -289,14 +314,17 @@ theorem isCoquasitriangular_braidingForm : IsCoquasitriangular (braidingForm B) 
     have h := LinearMap.congr_fun (congrArg (fun h : (M ⊗ N) ⊗ P ⟶ N ⊗ P ⊗ M =>
       h.hom.toLinearMap) (B.hexagon_forward M N P)) t
     rw [← braidingMap_eq B M P, ← braidingMap_eq B M N]
-    refine Eq.trans ?_ h
+    refine Eq.trans ?_ ((assoc_comp_assoc _ t).symm.trans (h.trans
+      (comp_assoc_comp ((B.braiding M N).hom ▷ P) (N ◁ (B.braiding M P).hom) t)))
     exact congrArg (TensorProduct.assoc k N P M)
       (LinearMap.congr_fun (braidingMap_eq B M (N ⊗ P)).symm _)
   mul_left := (twistedFlip_hexagon_reverse_iff _).mp fun M N P t => by
     have h := LinearMap.congr_fun (congrArg (fun h : M ⊗ N ⊗ P ⟶ (P ⊗ M) ⊗ N =>
       h.hom.toLinearMap) (B.hexagon_reverse M N P)) t
     rw [← braidingMap_eq B M P, ← braidingMap_eq B N P]
-    refine Eq.trans ?_ h
+    refine Eq.trans ?_
+      ((assoc_symm_comp_assoc_symm _ t).symm.trans (h.trans
+        (comp_assoc_symm_comp (M ◁ (B.braiding N P).hom) ((B.braiding M P).hom ▷ N) t)))
     exact congrArg (TensorProduct.assoc k P M N).symm
       (LinearMap.congr_fun (braidingMap_eq B (M ⊗ N) P).symm _)
 
@@ -352,18 +380,23 @@ theorem isCoquasitriangular_one_iff :
       fun h => WithConv.ext (TensorProduct.ext' h)⟩
   refine ⟨fun h => hcomm.mp h.mul_comm, fun h => ⟨isUnit_one, hcomm.mpr h, ?_, ?_⟩⟩
   · have h1 : mulRight (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by simp [mulRight]; ring)
+      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by simp [mulRight, mul_comm])
     have h2 : leg₁₃ (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by simp [leg₁₃]; ring)
+      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
+        simp [leg₁₃, mul_left_comm, mul_comm])
     have h3 : leg₁₂ (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by simp [leg₁₂]; ring)
+      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
+        simp [leg₁₂, mul_left_comm, mul_comm])
     rw [h1, h2, h3, one_mul]
   · have h1 : mulLeft (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by simp [mulLeft]; ring)
+      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
+        simp [mulLeft, mul_left_comm, mul_comm])
     have h2 : leg₁₃ (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by simp [leg₁₃]; ring)
+      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
+        simp [leg₁₃, mul_left_comm, mul_comm])
     have h3 : leg₂₃ (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by simp [leg₂₃]; ring)
+      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
+        simp [leg₂₃, mul_comm])
     rw [h1, h2, h3, one_mul]
 
 end LeanPool.ComoduleReconstruction
