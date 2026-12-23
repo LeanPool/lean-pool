@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Pure.Separation.Neighborhoods
-public import LeanPool.SolaUnique.Frozen.Basic.Len
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2

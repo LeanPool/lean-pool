@@ -8,9 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
-public import LeanPool.SolaUnique.Frozen.Sobolev.ProblemTestSubmodule
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.Potential.WolffEnergyDual.TestDensity
 import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.AmbientDensity
 

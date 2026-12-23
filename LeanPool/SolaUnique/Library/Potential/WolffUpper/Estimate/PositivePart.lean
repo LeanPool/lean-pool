@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.Len
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import LeanPool.SolaUnique.Library.Common.Flux
 public import LeanPool.SolaUnique.Library.Common.ZeroTraceTruncation

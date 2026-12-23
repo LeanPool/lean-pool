@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.EnergySolutions
 public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
 public import LeanPool.SolaUnique.Library.Common.Sobolev.Truncation

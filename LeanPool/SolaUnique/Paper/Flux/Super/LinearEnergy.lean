@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Flux.L1
 public import LeanPool.SolaUnique.Paper.Ratio.UVS
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Paper.Flux.LEq2
 import LeanPool.SolaUnique.Paper.Prelim.Fieldlem
 import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec

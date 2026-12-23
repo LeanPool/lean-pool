@@ -9,14 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
-public import LeanPool.SolaUnique.Frozen.Basic.Len
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 

@@ -8,12 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.IsAbsoluteRenormalizedDirichletSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsAbsoluteRenormalizedNeumannSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Prelim.Ramps
 import LeanPool.SolaUnique.Paper.Existence.Tail.Translation
 public import Mathlib.Analysis.Calculus.ContDiff.Defs

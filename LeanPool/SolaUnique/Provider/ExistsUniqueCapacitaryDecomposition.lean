@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
 import LeanPool.SolaUnique.Paper.Prelim.CapDec.Construction

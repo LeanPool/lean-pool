@@ -11,7 +11,7 @@ module
 public import LeanPool.SolaUnique.Paper.Flux.Record
 public import LeanPool.SolaUnique.Paper.Flux.Radilem.Step4
 public import LeanPool.SolaUnique.Paper.Ratio.UVS
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Integral.Average
 
 /-!

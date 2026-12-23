@@ -8,12 +8,10 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.IsLiftedSolution
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Existence.Lift
 import LeanPool.SolaUnique.Paper.Existence.Shifted
 import LeanPool.SolaUnique.Paper.Prelim.Energylem.Dirichlet
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesRate
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesHomogeneity
 
 /-! # Thm1: Existence -/
 

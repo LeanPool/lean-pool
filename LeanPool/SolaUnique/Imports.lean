@@ -465,6 +465,7 @@ public import LeanPool.SolaUnique.Paper.Excess.Tcor.BandLimit
 public import LeanPool.SolaUnique.Paper.Excess.Tcor.CompactValue
 public import LeanPool.SolaUnique.Paper.Excess.Tcor.Regularity
 public import LeanPool.SolaUnique.Paper.Excess.Trunc
+public import LeanPool.SolaUnique.Paper.Excess.Trunc.CutoffProducts
 public import LeanPool.SolaUnique.Paper.Excess.Trunc.LimitingData
 public import LeanPool.SolaUnique.Paper.Excess.Trunc.Reflection
 public import LeanPool.SolaUnique.Paper.Excess.Trunc.Sobolev
@@ -641,11 +642,13 @@ public import LeanPool.SolaUnique.Paper.Prelim.Finite.Local
 public import LeanPool.SolaUnique.Paper.Prelim.Finite.Vanishing
 public import LeanPool.SolaUnique.Paper.Prelim.LocalReg
 public import LeanPool.SolaUnique.Paper.Prelim.LocalReg.GradientFromMean
+public import LeanPool.SolaUnique.Paper.Prelim.LocalReg.MeanEstimates
 public import LeanPool.SolaUnique.Paper.Prelim.LocalReg.OscFromMean
 public import LeanPool.SolaUnique.Paper.Prelim.Poincare
 public import LeanPool.SolaUnique.Paper.Prelim.Potential
 public import LeanPool.SolaUnique.Paper.Prelim.Potential.CapEnergy
 public import LeanPool.SolaUnique.Paper.Prelim.Potential.CapPrecise
+public import LeanPool.SolaUnique.Paper.Prelim.Potential.Conversions
 public import LeanPool.SolaUnique.Paper.Prelim.Potential.FiniteRep
 public import LeanPool.SolaUnique.Paper.Prelim.Potential.FullRepresentative
 public import LeanPool.SolaUnique.Paper.Prelim.Potential.PolarCarrier

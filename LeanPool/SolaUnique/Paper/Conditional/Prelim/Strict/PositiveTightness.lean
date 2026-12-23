@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Library.Measure.LocalSigned.Opens
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 

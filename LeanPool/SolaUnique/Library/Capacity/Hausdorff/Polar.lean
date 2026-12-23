@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.MeanPoincare
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Basic.Len
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Measure.Hausdorff

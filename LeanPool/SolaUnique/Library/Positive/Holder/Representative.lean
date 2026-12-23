@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Basic.Len
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.MeasureTheory.Function.EssSup

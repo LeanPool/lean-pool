@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure

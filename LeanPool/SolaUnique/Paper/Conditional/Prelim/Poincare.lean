@@ -8,10 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 /-!
 # The global Poincaré inequality, from the zero-trace and mean-zero estimates (`eq:poincare`)

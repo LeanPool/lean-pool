@@ -8,9 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Sobolev.OneSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.ProblemTestSubmodule
-public import LeanPool.SolaUnique.Frozen.Sobolev.TraceSpace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Prelim.Coercive.LowerBound
 import LeanPool.SolaUnique.Library.Common.Flux
 import LeanPool.SolaUnique.Library.Common.Sobolev.NormIntegrals

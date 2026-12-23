@@ -8,9 +8,9 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import LeanPool.SolaUnique.Library.Sobolev.ACL.Defs
 
 /-!
 # Restriction to open subsets
@@ -97,6 +97,15 @@ theorem exists_sobolev_restrict {n : ℕ} {U V : TopologicalSpace.Opens (Fin n �
 
 end
 
+
+open MeasureTheory Filter in
+/-- A global Sobolev jet restricts to a local Sobolev jet on every open subdomain. -/
+theorem memSobolevLoc_of_restrict {n : ℕ} {Ω Q : TopologicalSpace.Opens (Fin n → ℝ)}
+    {s : ℝ} {hs : 1 ≤ s} {v : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hv : MemSobolev Ω s hs v G) (hQ : Q ≤ Ω) : MemSobolevLoc Q s hs v G := by
+  refine ⟨fun V _ hV => hv.1.mono_measure ?_, fun V _ hV => hv.2.1.mono_measure ?_,
+    hasWeakGradient_restrict hQ hv.2.2 EventuallyEq.rfl (Eventually.of_forall fun _ _ => rfl)⟩
+  all_goals exact Measure.restrict_mono (subset_closure.trans (hV.trans hQ)) le_rfl
 end PLaplace
 
 end

@@ -13,8 +13,7 @@ public import LeanPool.SolaUnique.Library.Testing.ReachableReplacement.Truncatio
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Classical.Vitali.Strong
 
 /-!

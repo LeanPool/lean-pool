@@ -16,7 +16,7 @@ public import LeanPool.SolaUnique.Library.DMOP.ForwardLevels.Levels.MeasureTests
 public import LeanPool.SolaUnique.Library.DMOP.ForwardLevels.Levels.RampLimits
 public import LeanPool.SolaUnique.Library.Sobolev.Product.CompactSupport
 public import LeanPool.SolaUnique.Library.Sobolev.Product.Multiplier
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevTests
 
 /-! # prop:lift#step3

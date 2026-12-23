@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiRepOn
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Defs
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 

@@ -8,10 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Conditional.Prelim.Poincare
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
 public import LeanPool.SolaUnique.Library.Sobolev.DomainEmbedding.MeanPoincare

@@ -10,9 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Pure.PureEq.WithLoad
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.TraceSpace
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 
 import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec

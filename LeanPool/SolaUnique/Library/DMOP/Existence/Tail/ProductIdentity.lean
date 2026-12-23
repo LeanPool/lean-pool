@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.ProductTests
 public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
 public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityRepresentatives

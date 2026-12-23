@@ -21,8 +21,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Lipschitz
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
 public import LeanPool.SolaUnique.Library.Measure.SignedRadon.Vague
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts

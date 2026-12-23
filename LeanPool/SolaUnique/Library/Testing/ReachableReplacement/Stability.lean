@@ -15,12 +15,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.WeakCompactness.Liminf
 public import LeanPool.SolaUnique.Library.Classical.Vitali.Strong
 public import LeanPool.SolaUnique.Library.Classical.DominatedSubsequence
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
-public import LeanPool.SolaUnique.Frozen.Basic.Len
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan

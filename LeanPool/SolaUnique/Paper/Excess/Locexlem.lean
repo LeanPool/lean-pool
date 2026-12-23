@@ -9,11 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Excess.Locexlem.Step5
-public import LeanPool.SolaUnique.Frozen.Basic.Len
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite

@@ -11,8 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Classical.SobolevDual.LpDuality
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
-public import LeanPool.SolaUnique.Frozen.Sobolev.OneSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Order.Bounds.Basic

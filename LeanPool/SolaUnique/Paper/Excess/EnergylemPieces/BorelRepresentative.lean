@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Measure.AEMeasurable
 
 import LeanPool.SolaUnique.Paper.Appendix.A1

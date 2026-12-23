@@ -10,13 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Pure.BPsi
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Solution.SatisfiesEnergyEquation
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiRepOn
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan

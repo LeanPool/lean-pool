@@ -13,12 +13,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Truncation
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.ZeroTrace
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
-public import LeanPool.SolaUnique.Frozen.Basic.Len
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Data.EReal.Basic

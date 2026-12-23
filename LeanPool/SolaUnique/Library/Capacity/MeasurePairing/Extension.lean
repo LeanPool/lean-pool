@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Capacity.MeasurePairing.Density
 public import LeanPool.SolaUnique.Library.Potential.WolffEnergyDual.Defs
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import LeanPool.SolaUnique.Library.Common.TestPairs

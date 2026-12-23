@@ -8,9 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 public import LeanPool.SolaUnique.Paper.Conditional.Prelim.DefDMOP.TailContinuity
 public import LeanPool.SolaUnique.Library.Sobolev.HolderRepresentative.Morrey

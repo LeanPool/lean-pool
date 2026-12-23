@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Library.Sobolev.Product.Global
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.GradientMoments
 public import LeanPool.SolaUnique.Library.Common.Sobolev.EnergyNorms
 public import LeanPool.SolaUnique.Library.Common.CoordinateGeometry

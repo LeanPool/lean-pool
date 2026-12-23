@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Approximations.Lsa.ApproxData
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Sobolev.ProblemTestSubmodule
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import LeanPool.SolaUnique.Paper.Intro.Ssol.ExtendPairing

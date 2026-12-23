@@ -137,41 +137,6 @@ private theorem strip_integral_vanishes {X : Type*} [MeasurableSpace X] {μ : Me
       · exact Eventually.of_forall fun s => (indicator_of_notMem (fun H : x ∈ J s => hx H.1) _).symm
   simpa only [integral_indicator (hJ _), integral_zero] using hLim
 
-private theorem split_upper_restriction {X : Type*} [MeasurableSpace X] {f : X → ℝ}
-    (hf : Measurable f) {l k : ℝ} (hl : 0 ≤ l) (hk : l < k)
-    (m mstar : SignedMeasure X)
-    (hm : m.restrict {x | |f x| < k} = mstar.restrict {x | |f x| < k}) :
-    m.restrict {x | l < f x} =
-      mstar.restrict {x | l < f x ∧ f x < k} + m.restrict {x | k ≤ f x} := by
-  let A := {x | l < f x}
-  let B := {x | l < f x ∧ f x < k}
-  let C := {x | k ≤ f x}
-  let D := {x | |f x| < k}
-  have hA : MeasurableSet A := measurableSet_lt measurable_const hf
-  have hB : MeasurableSet B := hA.inter (measurableSet_lt hf measurable_const)
-  have hC : MeasurableSet C := measurableSet_le measurable_const hf
-  have hD : MeasurableSet D := measurableSet_lt (continuous_abs.measurable.comp hf) measurable_const
-  have hBD : B ⊆ D := fun x hx => abs_lt.2 ⟨by linarith [hx.1], hx.2⟩
-  have hAB : A = B ∪ C := by
-    ext x
-    change l < f x ↔ (l < f x ∧ f x < k) ∨ k ≤ f x
-    constructor
-    · intro hx
-      rcases lt_or_ge (f x) k with h | h
-      · exact Or.inl ⟨hx, h⟩
-      · exact Or.inr h
-    · rintro (h | h)
-      · exact h.1
-      · exact hk.trans_le h
-  have hDisj : Disjoint B C := Set.disjoint_left.2 fun _ hx hxc => hx.2.not_ge hxc
-  have hBrest : m.restrict B = mstar.restrict B := by
-    have h := congrArg (fun s : SignedMeasure X => s.restrict B) hm
-    change (m.restrict D).restrict B = (mstar.restrict D).restrict B at h
-    simpa [VectorMeasure.restrict_restrict, hD, hB, Set.inter_eq_left.2 hBD,
-      Set.inter_eq_right.2 hBD] using h
-  change m.restrict A = mstar.restrict B + m.restrict C
-  rw [hAB, VectorMeasure.restrict_union hDisj hB hC, hBrest]
-
 private theorem supported_signed_integral_le {X : Type*} [MeasurableSpace X]
     (m : SignedMeasure X) {S : Set X} (hS : MeasurableSet S) {f : X → ℝ}
     (hf : ∀ x, |f x| ≤ 1) (hzero : ∀ x ∉ S, f x = 0) :
@@ -649,7 +614,7 @@ theorem lem_level.step3 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   obtain ⟨C, hC⟩ := hφ.continuous.bounded_above_of_compact_support hφc
   have hsplit : (m k).restrict {x : X | (ℓ : ℝ) < ut x} =
       mstar.restrict {x : X | (ℓ : ℝ) < ut x ∧ ut x < k} + (m k).restrict {x : X | k ≤ ut x} :=
-    split_upper_restriction (hutm.comp measurable_subtype_coe) (by positivity) hk (m k) mstar
+    Radon.split_upper_restriction (hutm.comp measurable_subtype_coe) (by positivity) hk (m k) mstar
       (hmstar k (lt_of_le_of_lt (by positivity) hk))
   have hi (σ : SignedMeasure X) : σ.Integrable (fun x : X => φ x) := by
     rw [VectorMeasure.Integrable, ← SignedMeasure.totalVariation_eq_variation]

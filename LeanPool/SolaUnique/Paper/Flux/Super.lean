@@ -12,9 +12,7 @@ public import LeanPool.SolaUnique.Paper.Flux.L1
 public import LeanPool.SolaUnique.Paper.Ratio.UVS
 public import LeanPool.SolaUnique.Paper.Prelim.Fieldlem
 public import LeanPool.SolaUnique.Library.Positive.RieszMeasure.Defs
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Paper.Flux.Super.Lower
 import LeanPool.SolaUnique.Paper.Flux.Super.LinearEnergy
 import LeanPool.SolaUnique.Paper.Flux.Super.Step2

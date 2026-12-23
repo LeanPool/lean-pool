@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Library.Geometry.Reflection.Defs
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition

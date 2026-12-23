@@ -5,8 +5,9 @@ summary: >-
   solutions of nonlinear elliptic equations with p-growth and arbitrary finite
   signed measure data on bounded connected Lipschitz domains, for 2 < p < n
   and strongly monotone operators asymptotically homogeneous at infinity.
-  The Dirichlet problem has a unique solution with prescribed Sobolev trace;
-  the Neumann problem is solvable for balanced data and unique up to constants.
+  The Dirichlet problem has an almost-everywhere unique solution with prescribed
+  Sobolev trace; the Neumann problem is solvable for balanced data and all
+  solutions agree almost everywhere up to a constant.
   Solutions obtained as limits of approximations are unique. Includes the
   supporting Sobolev, capacity, trace, nonlinear potential and measure theory.
 branch: analysis
@@ -43,22 +44,23 @@ main_results:
   - declaration: PLaplace.absoluteRenormalized_dirichlet_wellPosed
     informal: >-
       The signed Dirichlet problem under the paper's growth, homogeneity and rate
-      assumptions has a unique absolute renormalized solution given a Sobolev
-      quotient trace and continuous load. It is also the unique lifted solution,
+      assumptions has an almost-everywhere unique absolute renormalized solution given a
+      Sobolev quotient trace and continuous load. It is also the unique lifted solution,
       is selected by every strict energy approximation, and such approximations
       exist with smooth compactly supported densities.
     source_ref: arXiv:2612.27173, Theorem 1
   - declaration: PLaplace.absoluteRenormalized_neumann_wellPosed
     informal: >-
       The signed Neumann problem has a solution precisely for balanced data.
-      There is a unique zero-mean solution, every solution is its translate by a
-      constant, and strict balanced energy approximations select it.
+      There is an almost-everywhere unique zero-mean solution, every solution is
+      almost everywhere its translate by a constant, and strict balanced
+      normalized energy approximations select it.
     source_ref: arXiv:2612.27173, Theorem 2
   - declaration: PLaplace.selects_of_sola_dirichlet
     informal: >-
       For homogeneous Dirichlet data and a field vanishing at zero gradient,
-      bounded densities with uniformly bounded L1 norms converging in distributions
-      select the absolute renormalized solution.
+      energy solutions for bounded densities with uniformly bounded L1 norms
+      converging in distributions select the absolute renormalized solution.
     source_ref: arXiv:2612.27173, Theorem 3
   - declaration: PLaplace.selects_of_vague_dirichlet
     informal: >-
@@ -73,7 +75,10 @@ main_results:
       Zero-mean energy solutions select the unique normalized limit solution.
     source_ref: arXiv:2612.27173, Theorem 5
   - declaration: PLaplace.existsUnique_capacitaryDecomposition
-    informal: Every signed measure has a unique diffuse and positive and negative concentrated decomposition relative to Sobolev capacity.
+    informal: >-
+      Under the standing domain and exponent hypotheses, every signed measure on
+      the problem carrier has a unique diffuse and mutually singular positive and
+      negative concentrated decomposition relative to Sobolev capacity.
     source_ref: arXiv:2612.27173, Definition 1 and Lemma 2.8
   - declaration: PLaplace.existsUnique_energyPairing
     informal: Every energy measure has a unique continuous pairing with the test space extending its smooth-test integrals.

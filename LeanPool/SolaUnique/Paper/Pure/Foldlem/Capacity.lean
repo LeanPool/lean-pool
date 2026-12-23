@@ -9,11 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Pure.BPsi
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiRepOn
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 
 public import LeanPool.SolaUnique.Paper.Pure.Foldlem.Sobolev

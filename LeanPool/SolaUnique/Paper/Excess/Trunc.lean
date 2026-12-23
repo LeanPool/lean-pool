@@ -11,11 +11,7 @@ module
 public import LeanPool.SolaUnique.Paper.Excess.THyp
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiRepOn
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import Mathlib.Topology.ContinuousMap.CompactlySupported

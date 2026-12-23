@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Prelim.DMOPStructure
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.Common.CoordinateGeometry
 
 /-!

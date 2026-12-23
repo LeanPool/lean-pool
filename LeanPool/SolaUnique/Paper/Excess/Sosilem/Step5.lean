@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.EuclideanBalls
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 

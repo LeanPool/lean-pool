@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.MeanPoincare
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 /-!
 # Poincaré on a ball from a zero set (`lem:poincare#zero-set`)

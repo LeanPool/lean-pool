@@ -19,8 +19,7 @@ public import LeanPool.SolaUnique.Library.Capacity.Outer.ZeroTrace
 public import LeanPool.SolaUnique.Library.Capacity.Representative.Obstacle
 public import LeanPool.SolaUnique.Library.Sobolev.Product.BoundedZero
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Lipschitz
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Capacity.Representative.Existence
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.ZeroExtension
 public import Mathlib.MeasureTheory.VectorMeasure.SetIntegral

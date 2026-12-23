@@ -11,9 +11,7 @@ module
 public import LeanPool.SolaUnique.Paper.Pure.PureEq.WithLoad
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.TraceSpace
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 
 public import LeanPool.SolaUnique.Paper.Pure.Compact.Reference

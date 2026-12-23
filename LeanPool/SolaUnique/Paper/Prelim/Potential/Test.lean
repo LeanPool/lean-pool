@@ -16,6 +16,7 @@ import LeanPool.SolaUnique.Paper.Prelim.Fieldlem
 import LeanPool.SolaUnique.Library.Testing.LocalTesting.Identity
 import LeanPool.SolaUnique.Library.Capacity.MeasurePairing.QE
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import LeanPool.SolaUnique.Paper.Prelim.Potential.Conversions
 
 /-! # Potential: Test -/
 
@@ -25,90 +26,6 @@ open MeasureTheory Filter Topology
 open scoped ContDiff
 
 namespace PLaplace.Paper
-
-private theorem memLpLoc_gradient_sub_one {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} (hp : 2 < p) {G : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hG : MemLpLoc D p (by linarith) G) : MemLpLoc D (p - 1) (by linarith) G := by
-  intro V hVc hVD
-  let : IsFiniteMeasure (volume.restrict (V : Set (Fin n → ℝ))) :=
-    isFiniteMeasure_restrict.2 ((measure_mono subset_closure).trans_lt hVc.measure_lt_top).ne
-  exact (hG V hVc hVD).mono_exponent (ENNReal.ofReal_le_ofReal (sub_le_self _ zero_le_one))
-
-private theorem centered_structure {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p ν Λ : ℝ} {hp : 2 < p} {hpn : p < n}
-    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
-    (hb : SatisfiesCenteredStructure Q p hp hpn ν Λ b) :
-    (0 < ν ∧ ν ≤ Λ) ∧ Positive.StructureOn Q p ν Λ b ∧
-      (∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), ∀ z w : Fin n → ℝ, z ≠ w →
-        0 < dot (b x z - b x w) (z - w)) := by
-  have hνΛ : 0 < ν ∧ ν ≤ Λ := ⟨hb.2.1, hb.2.2.1.trans hb.2.2.2.1⟩
-  have hstr : Positive.StructureOn Q p ν Λ b := by
-    refine ⟨by linarith, hb.1, ?_⟩
-    filter_upwards [(fieldlem Q p hp hpn ν Λ b hb).1, hb.2.2.2.2] with x hx hg
-    exact fun z => ⟨hx.2 z, (hg z z z).1⟩
-  have hmono : ∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), ∀ z w : Fin n → ℝ, z ≠ w →
-      0 < dot (b x z - b x w) (z - w) := by
-    filter_upwards [hb.2.2.2.2] with x hx z w hzw
-    have hlen : 0 < len (z - w) :=
-      (norm_pos_iff.mpr (sub_ne_zero.mpr hzw)).trans_le (norm_le_len _)
-    exact (mul_pos hνΛ.1 (Real.rpow_pos_of_pos hlen _)).trans_le (hx z z w).2
-  exact ⟨hνΛ, hstr, hmono⟩
-
-private theorem positive_superharmonic {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p ν Λ : ℝ} {hp : 2 < p} {hpn : p < n}
-    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
-    (hνΛ : 0 < ν ∧ ν ≤ Λ) (hstr : Positive.StructureOn Q p ν Λ b)
-    (hmono : ∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), ∀ z w : Fin n → ℝ, z ≠ w →
-      0 < dot (b x z - b x w) (z - w))
-    {hbc : IsCenteredField Q p hp hpn b} {u : (Fin n → ℝ) → EReal}
-    (hu : IsSuperharmonic Q p hp hpn b hbc u) : Positive.IsSuperharmonic Q p b u := by
-  have hsuper : Positive.IsSuperharmonic Q p b u := by
-    refine ⟨⟨ν, Λ, hνΛ.1, hνΛ.1.trans_le hνΛ.2, hstr, hmono⟩, hstr.1,
-      hu.1, hu.2.1, ?_, ?_⟩
-    · intro x hx
-      obtain ⟨y, hy, hyt⟩ := hu.2.2.1 x hx
-      exact ⟨y, hy, hu.1 y (connectedComponentIn_subset _ _ hy), hyt⟩
-    · intro D hDc hDQ f hf hsol hbd
-      obtain ⟨G, ⟨_, hG, hsub⟩, ⟨_, _, hsup⟩⟩ := hsol
-      refine hu.2.2.2 D hDc hDQ f hf ⟨G, hG, ?_⟩ hbd
-      intro φ hφ hc hφD
-      obtain ⟨χ, hχ, hχc, hχD, hχrange, U, _, hU, _, hχone⟩ :=
-        exists_smooth_cutoff_eq_one D.isOpen hc hφD
-      obtain ⟨M, hM⟩ := hc.exists_bound_of_continuous hφ.continuous
-      let ψ : (Fin n → ℝ) → ℝ := fun x => max M 0 * χ x
-      have hψ : ContDiff ℝ ∞ ψ := contDiff_const.mul hχ
-      have hψc : HasCompactSupport ψ := hχc.mul_left
-      have hψD : tsupport ψ ⊆ (D : Set (Fin n → ℝ)) :=
-        tsupport_mul_subset_right.trans hχD
-      have hψ0 : ∀ x, 0 ≤ ψ x := fun x => mul_nonneg (le_max_right _ _) (hχrange x).1
-      have hadd0 : ∀ x, 0 ≤ (φ + ψ) x := by
-        intro x
-        by_cases hx : x ∈ tsupport φ
-        · have hbnd : -max M 0 ≤ φ x :=
-            (neg_le_neg ((hM x).trans (le_max_left _ _))).trans (neg_abs_le _)
-          change 0 ≤ φ x + max M 0 * χ x
-          rw [hχone x (hU hx), mul_one]
-          linarith only [hbnd]
-        · change 0 ≤ φ x + ψ x
-          rw [image_eq_zero_of_notMem_tsupport hx, zero_add]
-          exact hψ0 x
-      have haddD := (tsupport_add φ ψ).trans (Set.union_subset hφD hψD)
-      have eψ := le_antisymm (hsub ψ hψ hψc hψD hψ0).2 (hsup ψ hψ hψc hψD hψ0).2
-      have eadd := le_antisymm (hsub (φ + ψ) (hφ.add hψ) (hc.add hψc) haddD hadd0).2
-        (hsup (φ + ψ) (hφ.add hψ) (hc.add hψc) haddD hadd0).2
-      have hfint := integrable_flux
-        (Positive.SR4_memLpLoc_flux (hνΛ.1.trans_le hνΛ.2).le
-          (structureOn_mono hstr (subset_closure.trans hDQ))
-          (memLpLoc_gradient_sub_one hp hG.2.1)) hφ hc hφD
-      have he : (fun x => dot (b x (G x)) (fun i => fderiv ℝ (φ + ψ) x (Pi.single i 1))) =
-          fun x => dot (b x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1)) +
-            dot (b x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1)) := by
-        funext x
-        rw [fderiv_add (hφ.differentiable (by simp) x) (hψ.differentiable (by simp) x)]
-        exact dot_add_right _ _ _
-      rw [he, integral_add hfint (hsup ψ hψ hψc hψD hψ0).1, eψ, add_zero] at eadd
-      exact eadd
-  exact hsuper
 
 private theorem exists_constant_tails {h : ℝ → ℝ} {K : NNReal} (hh : LipschitzWith K h)
     (hc : HasCompactSupport (deriv h)) :

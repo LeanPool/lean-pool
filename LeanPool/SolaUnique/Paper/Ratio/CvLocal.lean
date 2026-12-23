@@ -11,10 +11,7 @@ module
 public import LeanPool.SolaUnique.Paper.Ratio.UVS
 public import LeanPool.SolaUnique.Paper.Ratio.CvLocal.SobolevTest
 public import LeanPool.SolaUnique.Paper.Prelim.Ramps
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 /-!
 # Local renormalized identities (`lem:cv-local`)

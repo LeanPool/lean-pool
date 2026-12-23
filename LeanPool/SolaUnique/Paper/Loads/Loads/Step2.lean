@@ -10,9 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Loads.SliceMeasure
 public import LeanPool.SolaUnique.Paper.Pure.PureEq
-public import LeanPool.SolaUnique.Frozen.Solution.Selects
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationDirichlet
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationNeumann
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Topology.Order.Basic
 
 import LeanPool.SolaUnique.Paper.Loads.Slices.Energy
@@ -31,47 +29,6 @@ open MeasureTheory Filter Topology
 open scoped ContDiff CompactlySupported ENNReal
 
 namespace PLaplace.Paper
-
-private theorem slice_span_mass {n : ℕ} [NeZero n] (P : Problem)
-    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (T : Set ℝ)
-    {γ : SignedMeasure ↥(P.carrier Ω)}
-    (hγ : γ ∈ Submodule.span ℝ {σ : SignedMeasure ↥(P.carrier Ω) | ∃ t ∈ T,
-      ∃ (φ : (Fin n → ℝ) → ℝ) (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ)
-        (hΩφ : tsupport φ ⊆ (Ω : Set (Fin n → ℝ))), σ = sliceMeasure P Ω t φ hφ hc hΩφ}) :
-    γ Set.univ = γ {x | (x : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ))} := by
-  let A : Set ↥(P.carrier Ω) := {x | (x : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ))}
-  have hA : MeasurableSet A := measurable_subtype_coe Ω.isOpen.measurableSet
-  have hz : γ Aᶜ = 0 := by
-    induction hγ using Submodule.span_induction with
-    | mem σ hσ =>
-      obtain ⟨t, _, φ, hφ, hc, hΩφ, rfl⟩ := hσ
-      let μ := ((Measure.hausdorffMeasure ((n : ℝ) - 1)).restrict
-        ((Ω : Set (Fin n → ℝ)) ∩ {x : Fin n → ℝ | x 0 = t})).comap
-          (Subtype.val : ↥(P.carrier Ω) → (Fin n → ℝ))
-      apply (μ.withDensityᵥ_absolutelyContinuous (fun x : ↥(P.carrier Ω) => φ x))
-        (s := Aᶜ)
-      rw [Measure.toENNRealVectorMeasure_apply_measurable hA.compl]
-      have hC : MeasurableSet (P.carrier Ω) := by
-        cases P
-        · exact Ω.isOpen.measurableSet
-        · exact isClosed_closure.measurableSet
-      let e := MeasurableEmbedding.subtype_coe hC
-      change ((Measure.hausdorffMeasure ((n : ℝ) - 1)).restrict
-        ((Ω : Set (Fin n → ℝ)) ∩ {x : Fin n → ℝ | x 0 = t})).comap Subtype.val Aᶜ = 0
-      rw [e.comap_apply, Measure.restrict_apply
-        (e.measurableSet_image.mpr hA.compl)]
-      have hempty : Subtype.val '' Aᶜ ∩ ((Ω : Set (Fin n → ℝ)) ∩ {x | x 0 = t}) = ∅ := by
-        apply Set.eq_empty_iff_forall_notMem.2
-        rintro _ ⟨⟨x, hx, rfl⟩, hxΩ, _⟩
-        exact hx hxΩ
-      rw [hempty, measure_empty]
-    | zero => exact zero_apply _
-    | add a b _ _ ha hb => rw [add_apply, ha, hb, add_zero]
-    | smul a σ _ hσ => rw [smul_apply, hσ, smul_zero]
-  change γ Set.univ = γ A
-  have h := congrArg (fun σ : SignedMeasure ↥(P.carrier Ω) => σ Set.univ)
-    (VectorMeasure.restrict_add_restrict_compl (v := γ) hA)
-  simpa only [add_apply, VectorMeasure.restrict_apply_univ, hz, add_zero] using h.symm
 
 private theorem energy_add_smul {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     {hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))} {p : ℝ} [Fact (1 ≤ p)]

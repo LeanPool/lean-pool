@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.Lattice

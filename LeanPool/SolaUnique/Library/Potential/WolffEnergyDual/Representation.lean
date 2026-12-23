@@ -13,8 +13,7 @@ public import LeanPool.SolaUnique.Library.Potential.WolffEnergyDual.Defs
 public import LeanPool.SolaUnique.Library.Potential.WolffEnergyDual.UnitCutoff
 public import LeanPool.SolaUnique.Library.Potential.WolffEnergyDual.TestDensity
 public import LeanPool.SolaUnique.Library.Potential.WolffEnergyDual.TestBound
-public import LeanPool.SolaUnique.Frozen.Basic.Len
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite

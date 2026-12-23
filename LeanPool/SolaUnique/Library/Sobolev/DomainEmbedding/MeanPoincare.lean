@@ -11,8 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Sobolev.DomainEmbedding.Rellich
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Boxes
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Analysis.Calculus.MeanValue

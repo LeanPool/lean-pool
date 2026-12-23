@@ -8,11 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.IsEnergyDirichletSolution
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesHomogeneity
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesRate
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 

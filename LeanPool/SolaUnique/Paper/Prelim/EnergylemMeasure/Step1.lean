@@ -8,9 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure
 
 import LeanPool.SolaUnique.Paper.Prelim.CapEquiv.SmallSmoothCutoff

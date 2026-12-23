@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Prelim.Potential.Riesz
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 import LeanPool.SolaUnique.Paper.Prelim.Chain
@@ -19,6 +19,7 @@ import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Truncation
 import LeanPool.SolaUnique.Library.Testing.LocalTesting.Identity.LocalizedTests
 import LeanPool.SolaUnique.Library.Common.Potential.WeakGradientProduct
 import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevTests
+import LeanPool.SolaUnique.Paper.Prelim.Potential.Conversions
 
 /-! # Potential: Cap Energy -/
 
@@ -28,14 +29,6 @@ open MeasureTheory Filter Topology
 open scoped ContDiff
 
 namespace PLaplace.Paper
-
-private theorem memLpLoc_gradient_sub_one {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} (hp : 2 < p) {G : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hG : MemLpLoc D p (by linarith) G) : MemLpLoc D (p - 1) (by linarith) G := by
-  intro V hVc hVD
-  let : IsFiniteMeasure (volume.restrict (V : Set (Fin n → ℝ))) :=
-    isFiniteMeasure_restrict.2 ((measure_mono subset_closure).trans_lt hVc.measure_lt_top).ne
-  exact (hG V hVc hVD).mono_exponent (ENNReal.ofReal_le_ofReal (sub_le_self _ zero_le_one))
 
 private theorem integrableOn_len_rpow {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
     {r : ℝ} {hr : 1 ≤ r} {F : (Fin n → ℝ) → (Fin n → ℝ)}

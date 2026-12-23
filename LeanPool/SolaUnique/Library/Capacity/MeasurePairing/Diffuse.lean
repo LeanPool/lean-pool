@@ -13,8 +13,7 @@ public import LeanPool.SolaUnique.Library.Capacity.Outer.Compact
 public import LeanPool.SolaUnique.Library.Capacity.Outer.Null
 public import LeanPool.SolaUnique.Library.Capacity.Outer.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.MeasureTheory.Measure.RegularityCompacts
 public import Mathlib.Topology.MetricSpace.Polish

@@ -12,9 +12,7 @@ public import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.Density
 public import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.Extension
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Morrey
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Basic.Len
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import LeanPool.SolaUnique.Library.Common.Sobolev.DomainRestriction
 

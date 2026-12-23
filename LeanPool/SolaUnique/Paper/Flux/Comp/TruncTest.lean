@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Flux.Comp.Homogeneous
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Paper.Flux.LEq2
 import LeanPool.SolaUnique.Library.Capacity.Representative.Obstacle
 import LeanPool.SolaUnique.Library.Common.Potential.LocalIntegrability

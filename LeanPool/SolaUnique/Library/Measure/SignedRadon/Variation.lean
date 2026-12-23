@@ -16,6 +16,7 @@ public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
 public import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure
+public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 
 /-!
 # Total variation by compact tests
@@ -36,6 +37,93 @@ open MeasureTheory Filter Topology
 open scoped CompactlySupported ZeroAtInfty
 
 namespace PLaplace.Radon
+
+/-- A bounded measurable integrand gives the difference of the two Jordan integrals. -/
+theorem signed_integral_parts {X : Type*} [MeasurableSpace X] (ζ : SignedMeasure X)
+    {φ : X → ℝ} (hφ : Measurable φ) (C : ℝ) (hC : ∀ x, ‖φ x‖ ≤ C) :
+    (∫ᵛ x, φ x ∂<•ζ) =
+      (∫ x, φ x ∂ζ.toJordanDecomposition.posPart) -
+        ∫ x, φ x ∂ζ.toJordanDecomposition.negPart := by
+  let j := ζ.toJordanDecomposition
+  have hp : j.posPart.toSignedMeasure.Integrable φ := by
+    rw [VectorMeasure.Integrable, Measure.variation_toSignedMeasure]
+    exact Integrable.of_bound hφ.aestronglyMeasurable C (Eventually.of_forall hC)
+  have hn : j.negPart.toSignedMeasure.Integrable φ := by
+    rw [VectorMeasure.Integrable, Measure.variation_toSignedMeasure]
+    exact Integrable.of_bound hφ.aestronglyMeasurable C (Eventually.of_forall hC)
+  calc
+    _ = ∫ᵛ x, φ x ∂<•(j.posPart.toSignedMeasure - j.negPart.toSignedMeasure) := by
+      exact congrArg (fun z : SignedMeasure X => ∫ᵛ x, φ x ∂<•z)
+        (SignedMeasure.toSignedMeasure_toJordanDecomposition ζ).symm
+    _ = _ := by
+      rw [VectorMeasure.integral_sub_vectorMeasure hp hn, VectorMeasure.integral_toSignedMeasure,
+        VectorMeasure.integral_toSignedMeasure]
+
+/-- For a supported function, the Jordan integrals may be taken on the supporting subset. -/
+theorem local_integral_parts {X : Type*} [MeasurableSpace X]
+    {O : Set X} (hO : MeasurableSet O) (ζ : SignedMeasure X)
+    {φ : X → ℝ} (hφ : Measurable φ) (C : ℝ) (hC : ∀ x, ‖φ x‖ ≤ C)
+    (hφ0 : ∀ x ∉ O, φ x = 0) :
+    (∫ᵛ x, φ x ∂<•ζ) =
+      (∫ x : O, φ x ∂ζ.toJordanDecomposition.posPart.comap Subtype.val) -
+        ∫ x : O, φ x ∂ζ.toJordanDecomposition.negPart.comap Subtype.val := by
+  rw [Radon.signed_integral_parts ζ hφ C hC, integral_subtype_comap hO φ,
+    integral_subtype_comap hO φ, setIntegral_eq_integral_of_forall_compl_eq_zero hφ0,
+    setIntegral_eq_integral_of_forall_compl_eq_zero hφ0]
+
+/-- The Jordan decomposition of a finite positive measure has zero negative part. -/
+theorem toJordan_nonnegative {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    [IsFiniteMeasure μ] :
+    μ.toSignedMeasure.toJordanDecomposition.posPart = μ ∧
+      μ.toSignedMeasure.toJordanDecomposition.negPart = 0 := by
+  let J : JordanDecomposition X := ⟨μ, 0, Measure.MutuallySingular.zero_right⟩
+  have hJ : μ.toSignedMeasure.toJordanDecomposition = J :=
+    SignedMeasure.toJordanDecomposition_eq (by simp [J, JordanDecomposition.toSignedMeasure])
+  exact ⟨congrArg JordanDecomposition.posPart hJ, congrArg JordanDecomposition.negPart hJ⟩
+
+/-- Restriction commutes with the signed measure induced by an integrable density. -/
+theorem density_restrict {X : Type*} [MeasurableSpace X] {μ : Measure X} {f : X → ℝ}
+    (hf : Integrable f μ) {O : Set X} (hO : MeasurableSet O) :
+    (μ.withDensityᵥ f).restrict O = (μ.restrict O).withDensityᵥ f := by
+  ext1 A hA
+  rw [VectorMeasure.restrict_apply _ hO hA, withDensityᵥ_apply hf (hA.inter hO),
+    withDensityᵥ_apply hf.restrict hA, Measure.restrict_restrict hA]
+
+/-- Split a signed measure above a level, using the agreeing measure on the bounded band. -/
+theorem split_upper_restriction {X : Type*} [MeasurableSpace X] {f : X → ℝ}
+    (hf : Measurable f) {l k : ℝ} (hl : 0 ≤ l) (hk : l < k)
+    (m mstar : SignedMeasure X)
+    (hm : m.restrict {x | |f x| < k} = mstar.restrict {x | |f x| < k}) :
+    m.restrict {x | l < f x} =
+      mstar.restrict {x | l < f x ∧ f x < k} + m.restrict {x | k ≤ f x} := by
+  let A := {x | l < f x}
+  let B := {x | l < f x ∧ f x < k}
+  let C := {x | k ≤ f x}
+  let D := {x | |f x| < k}
+  have hA : MeasurableSet A := measurableSet_lt measurable_const hf
+  have hB : MeasurableSet B := hA.inter (measurableSet_lt hf measurable_const)
+  have hC : MeasurableSet C := measurableSet_le measurable_const hf
+  have hD : MeasurableSet D := measurableSet_lt (continuous_abs.measurable.comp hf) measurable_const
+  have hBD : B ⊆ D := fun x hx => abs_lt.2 ⟨by linarith [hx.1], hx.2⟩
+  have hAB : A = B ∪ C := by
+    ext x
+    change l < f x ↔ (l < f x ∧ f x < k) ∨ k ≤ f x
+    constructor
+    · intro hx
+      rcases lt_or_ge (f x) k with h | h
+      · exact Or.inl ⟨hx, h⟩
+      · exact Or.inr h
+    · rintro (h | h)
+      · exact h.1
+      · exact hk.trans_le h
+  have hDisj : Disjoint B C := Set.disjoint_left.2 fun _ hx hxc => hx.2.not_ge hxc
+  have hBrest : m.restrict B = mstar.restrict B := by
+    have h := congrArg (fun s : SignedMeasure X => s.restrict B) hm
+    change (m.restrict D).restrict B = (mstar.restrict D).restrict B at h
+    simpa [VectorMeasure.restrict_restrict, hD, hB, Set.inter_eq_left.2 hBD,
+      Set.inter_eq_right.2 hBD] using h
+  change m.restrict A = mstar.restrict B + m.restrict C
+  rw [hAB, VectorMeasure.restrict_union hDisj hB hC, hBrest]
 
 variable {X : Type*} [MetricSpace X] [LocallyCompactSpace X] [SecondCountableTopology X]
   [MeasurableSpace X] [BorelSpace X]

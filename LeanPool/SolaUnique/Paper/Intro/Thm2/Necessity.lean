@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Existence.Tail
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesHomogeneity
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesRate
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 /-! # Thm2: Necessity -/
 

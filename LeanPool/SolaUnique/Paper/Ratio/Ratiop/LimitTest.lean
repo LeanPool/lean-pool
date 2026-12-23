@@ -29,53 +29,6 @@ variable {n : ℕ} {Q Q' : TopologicalSpace.Opens (Fin n → ℝ)}
   {v₁ v₂ : (Fin n → ℝ) → ℝ} {H₁ H₂ : (Fin n → ℝ) → (Fin n → ℝ)}
   {u₁ u₂ : (Fin n → ℝ) → EReal} {cStar : ℝ} {m : Radon.LocalSigned Q}
 
-private theorem product_test {η : (Fin n → ℝ) → ℝ} (hc : Continuous η)
-    (hk : HasCompactSupport η) (hs : tsupport η ⊆ (Q' : Set (Fin n → ℝ)))
-    {w : unitInterval → ℝ} (hw : Continuous w) :
-    ∃ φ : C_c(↥Q' × unitInterval, ℝ), ∀ z, φ z = η z.1 * w z.2 := by
-  have hK : IsCompact ((Subtype.val : Q' → Fin n → ℝ) ⁻¹' tsupport η) := by
-    rw [Subtype.isCompact_iff, Set.image_preimage_eq_of_subset
-      (fun x hx => ⟨⟨x, hs hx⟩, rfl⟩)]
-    exact hk
-  refine ⟨⟨⟨fun z => η z.1 * w z.2,
-    (hc.comp (continuous_subtype_val.comp continuous_fst)).mul (hw.comp continuous_snd)⟩,
-    HasCompactSupport.of_support_subset_isCompact (hK.prod (isCompact_univ (X := unitInterval)))
-      ?_⟩, fun _ => rfl⟩
-  intro z hz
-  refine ⟨subset_tsupport _ ?_, Set.mem_univ _⟩
-  exact fun h => hz (show η z.1 * w z.2 = 0 by rw [h, zero_mul])
-
-private theorem cutoff_bound (N : Set.Ici (1 : ℝ)) (s : ℝ) :
-    ‖evenCutoffN N (zero_lt_one.trans_le N.2) s‖ ≤ 1 := by
-  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
-  have h (x : ℝ) : 0 ≤ ramp N N hN x ∧ ramp N N hN x ≤ 1 :=
-    ⟨le_min zero_le_one (div_nonneg (le_max_right _ _) hN.le), min_le_left _ _⟩
-  rw [Real.norm_eq_abs, abs_le]
-  unfold evenCutoffN evenCutoff
-  constructor <;> linarith [(h s).1, (h s).2, (h (-s)).1, (h (-s)).2]
-
-private theorem cutoff_limit {α : Type*} [MeasurableSpace α] {μ : Measure α}
-    {s : ℕ → Set.Ici (1 : ℝ)} (hs : Tendsto s atTop atTop)
-    {f S : α → ℝ} (hi : Integrable f μ)
-    (hχ : ∀ j, AEStronglyMeasurable
-      (fun x => evenCutoffN (s j) (zero_lt_one.trans_le (s j).2) (S x) * f x) μ) :
-    Tendsto (fun j => ∫ x, evenCutoffN (s j) (zero_lt_one.trans_le (s j).2) (S x) * f x ∂μ)
-      atTop (𝓝 (∫ x, f x ∂μ)) := by
-  apply tendsto_integral_filter_of_dominated_convergence (fun x => ‖f x‖)
-    (Eventually.of_forall hχ) _ hi.norm
-  · filter_upwards with x
-    apply tendsto_const_nhds.congr'
-    filter_upwards [hs.eventually (eventually_ge_atTop
-      (⟨max 1 |S x|, le_max_left _ _⟩ : Set.Ici (1 : ℝ)))] with j hj
-    have hu : |S x| ≤ (s j : ℝ) := (le_max_right _ _).trans hj
-    rw [evenCutoffN, (evenCutoff_spec _ _ _ _).2.1 _ hu, one_mul]
-  · exact Eventually.of_forall fun j => Eventually.of_forall fun x => by
-      rw [norm_mul]
-      exact mul_le_of_le_one_left (norm_nonneg _) (cutoff_bound _ _)
-
-private theorem smul_dot (a : ℝ) (u v : Fin n → ℝ) : dot (a • u) v = a * dot u v := by
-  simp only [dot, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc]
-
 private theorem add_dot (u v w : Fin n → ℝ) : dot (u + v) w = dot u w + dot v w := by
   simp only [dot, Pi.add_apply, add_mul, Finset.sum_add_distrib]
 

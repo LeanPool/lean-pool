@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Existence.Tail.Energy
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Prelim.Ramps
 import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec
 import LeanPool.SolaUnique.Paper.Prelim.Qc.BorelVersion

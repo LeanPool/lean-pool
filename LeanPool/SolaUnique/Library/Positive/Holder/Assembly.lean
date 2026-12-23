@@ -12,7 +12,7 @@ public import LeanPool.SolaUnique.Library.Positive.Holder.Decay
 public import LeanPool.SolaUnique.Library.Positive.Holder.Representative
 public import LeanPool.SolaUnique.Library.Positive.Weak.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Basic.Len
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.MeasureTheory.Function.EssSup

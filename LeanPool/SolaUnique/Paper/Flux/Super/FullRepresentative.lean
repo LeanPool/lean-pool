@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Prelim.Potential.CapPrecise
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Paper.Prelim.Finite.Local
 import LeanPool.SolaUnique.Library.Common.WeakGradient
 import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Truncation

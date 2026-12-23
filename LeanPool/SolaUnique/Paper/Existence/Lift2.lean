@@ -8,11 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Sobolev.ProblemTestSubmodule
-public import LeanPool.SolaUnique.Frozen.Sobolev.TraceSpace
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.DMOP.DiffuseData.Split
 import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.EnergySolutions
 

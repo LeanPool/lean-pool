@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
 public import LeanPool.SolaUnique.Library.Classical.Vitali.Strong
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.GradientConvergence
 public import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.TruncationCompactness
 public import LeanPool.SolaUnique.Library.Common.Sobolev.EnergySolutions

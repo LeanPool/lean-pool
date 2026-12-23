@@ -18,9 +18,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.Weak.ZeroExtension
 public import LeanPool.SolaUnique.Library.Sobolev.Product.CompactSupport
 public import LeanPool.SolaUnique.Library.Sobolev.Product.Multiplier
 public import LeanPool.SolaUnique.Library.Sobolev.Product.ZeroMultiplier
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
@@ -929,6 +927,21 @@ theorem exists_reflection_extension {n : ℕ} (Ω : TopologicalSpace.Opens (Fin 
       (fun j => X8_geom_fix (hup j) (hface j)) (fun j => X8_geom_cont (habs j))
       (fun j => X8_geom_null (hch j).2.1 (habs j)) hcov hfr
 
+
+open Set in
+/-- The frontier of a bounded Lipschitz domain has zero Lebesgue volume. -/
+theorem lipschitz_frontier_null {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) :
+    volume (frontier (Ω : Set (Fin n → ℝ))) = 0 := by
+  cases n with
+  | zero => rw [X8_frontier_zero, measure_empty]
+  | succ k =>
+    obtain ⟨m, Ψ, A, hcov, hch⟩ := exists_boundary_charts Ω hΩb hΩL
+    refine measure_mono_null (fun x hx => ?_) (measure_iUnion_null fun j =>
+      X8_geom_frontier (hch j).2.1 (by rw [(hch j).1]; exact (hch j).2.2.2.1))
+    obtain ⟨j, hj⟩ := mem_iUnion.mp (hcov hx)
+    exact mem_iUnion.mpr ⟨j, hj, hx⟩
 end PLaplace
 
 end

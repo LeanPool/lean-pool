@@ -8,9 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.Common.Flux
 import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.ProductTermLimits
 

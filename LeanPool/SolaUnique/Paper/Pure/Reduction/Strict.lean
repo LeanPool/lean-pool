@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Pure.DualApprox
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationDirichlet
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationNeumann
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 import LeanPool.SolaUnique.Paper.Prelim.Strict
 import LeanPool.SolaUnique.Library.Common.Sobolev.MeasureBasics
@@ -39,10 +38,8 @@ local notation "E" => (Fin n → ℝ)
 local notation "mΩ" => volume.restrict (Ω : Set E)
 
 private theorem carrier_measurable (P : Problem) (Ω : TopologicalSpace.Opens E) :
-    MeasurableSet (P.carrier Ω) := by
-  cases P
-  · exact Ω.isOpen.measurableSet
-  · exact isClosed_closure.measurableSet
+    MeasurableSet (P.carrier Ω) :=
+  P.measurableSet_carrier Ω
 
 private theorem subset_carrier (P : Problem) (Ω : TopologicalSpace.Opens E) :
     (Ω : Set E) ⊆ P.carrier Ω := by

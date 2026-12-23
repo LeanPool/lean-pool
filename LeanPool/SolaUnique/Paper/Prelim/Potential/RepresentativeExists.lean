@@ -12,6 +12,7 @@ public import LeanPool.SolaUnique.Paper.Prelim.SsecSuperharmonic
 import LeanPool.SolaUnique.Paper.Prelim.Fieldlem
 import LeanPool.SolaUnique.Library.Positive.UpperTruncation.FromCaps
 import LeanPool.SolaUnique.Library.Positive.RieszMeasure.Measure
+import LeanPool.SolaUnique.Paper.Prelim.Potential.Conversions
 
 /-!
 # Superharmonic representative of the upper caps (`thm:potential#representative-exists`)
@@ -32,35 +33,6 @@ supersolution property `IsLocalWeakSolution … .gt` contains the membership in 
 open MeasureTheory
 
 namespace PLaplace.Paper
-
-private theorem memLpLoc_gradient_sub_one {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} (hp : 2 < p) {G : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hG : MemLpLoc D p (by linarith) G) : MemLpLoc D (p - 1) (by linarith) G := by
-  intro V hVc hVD
-  let : IsFiniteMeasure (volume.restrict (V : Set (Fin n → ℝ))) :=
-    isFiniteMeasure_restrict.2 ((measure_mono subset_closure).trans_lt hVc.measure_lt_top).ne
-  exact (hG V hVc hVD).mono_exponent (ENNReal.ofReal_le_ofReal (sub_le_self _ zero_le_one))
-
-private theorem centered_structure {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p ν Λ : ℝ} {hp : 2 < p} {hpn : p < n}
-    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
-    (hb : SatisfiesCenteredStructure Q p hp hpn ν Λ b) :
-    (0 < ν ∧ ν ≤ Λ) ∧ Positive.StructureOn Q p ν Λ b ∧
-      (∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), ∀ z w : Fin n → ℝ, z ≠ w →
-        0 < dot (b x z - b x w) (z - w)) := by
-  have hνΛ : 0 < ν ∧ ν ≤ Λ := ⟨hb.2.1, hb.2.2.1.trans hb.2.2.2.1⟩
-  have hstr : Positive.StructureOn Q p ν Λ b := by
-    refine ⟨by linarith, hb.1, ?_⟩
-    filter_upwards [(fieldlem Q p hp hpn ν Λ b hb).1, hb.2.2.2.2] with x hx hg
-    exact fun z => ⟨hx.2 z, (hg z z z).1⟩
-  have hmono : ∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), ∀ z w : Fin n → ℝ, z ≠ w →
-      0 < dot (b x z - b x w) (z - w) := by
-    filter_upwards [hb.2.2.2.2] with x hx z w hzw
-    have hlen : 0 < len (z - w) :=
-      (norm_pos_iff.mpr (sub_ne_zero.mpr hzw)).trans_le (norm_le_len _)
-    exact (mul_pos hνΛ.1 (Real.rpow_pos_of_pos hlen _)).trans_le (hx z z w).2
-  exact ⟨hνΛ, hstr, hmono⟩
-
 
 /-- `thm:potential#representative-exists`: a measurable `v` all of whose
 upper caps `min{v, k}`, `k > 0`, are weak supersolutions in `Q` has a `b`-superharmonic

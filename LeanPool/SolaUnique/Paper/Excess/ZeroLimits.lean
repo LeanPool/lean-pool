@@ -10,12 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Excess.THyp
 public import LeanPool.SolaUnique.Paper.Excess.ZeroLimits.Step4
-public import LeanPool.SolaUnique.Frozen.Solution.SatisfiesEnergyEquation
-public import LeanPool.SolaUnique.Frozen.Solution.IsAbsoluteRenormalizedDirichletSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsAbsoluteRenormalizedNeumannSolution
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Measure.IsStrictlyConvergent
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 
 /-!

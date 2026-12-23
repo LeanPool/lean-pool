@@ -13,8 +13,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.Trace.Operator
 public import LeanPool.SolaUnique.Library.Sobolev.Trace.Exponents
 public import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.AmbientDensity
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Lipschitz
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.Analysis.Calculus.Deriv.Shift

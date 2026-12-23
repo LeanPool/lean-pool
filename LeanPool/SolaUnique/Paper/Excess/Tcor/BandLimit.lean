@@ -105,10 +105,8 @@ private theorem tendsto_signedRamp_zero (σ s : ℝ) :
   exact (signedRamp_eq_zero hpos ((le_max_right _ _).trans hN.le)).symm
 
 private theorem carrier_measurable {n : ℕ} (P : Problem)
-    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : MeasurableSet (P.carrier Ω) := by
-  cases P
-  · exact Ω.isOpen.measurableSet
-  · exact isClosed_closure.measurableSet
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : MeasurableSet (P.carrier Ω) :=
+  P.measurableSet_carrier Ω
 
 private theorem subset_problem_carrier {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : (Ω : Set (Fin n → ℝ)) ⊆ P.carrier Ω := by

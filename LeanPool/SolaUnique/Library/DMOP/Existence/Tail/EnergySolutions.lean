@@ -12,7 +12,7 @@ public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
 public import LeanPool.SolaUnique.Library.FunctionalAnalysis.BrowderMinty.Surjective
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Representatives
 public import LeanPool.SolaUnique.Library.DMOP.DiffuseData.Action
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.Foundations
 public import LeanPool.SolaUnique.Library.Common.Sobolev.EnergyNorms
 public import LeanPool.SolaUnique.Library.Common.Sobolev.EnergySolutions

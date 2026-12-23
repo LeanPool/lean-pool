@@ -8,11 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.SatisfiesEnergyEquation
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiRepOn
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents
 
 import LeanPool.SolaUnique.Library.Common.Flux

@@ -14,6 +14,7 @@ public import LeanPool.SolaUnique.Library.Common.EuclideanBalls
 public import LeanPool.SolaUnique.Library.Common.Sobolev.DomainRestriction
 public import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevGraph
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Truncation
+import LeanPool.SolaUnique.Library.Common.Sobolev.Convergence
 
 /-! # Patch: Boundary Sobolev -/
 
@@ -24,28 +25,6 @@ open scoped ENNReal
 
 namespace PLaplace.Paper
 
-private theorem sobolev_on {n : ℕ} {Ω Q : TopologicalSpace.Opens (Fin n → ℝ)}
-    {s : ℝ} {hs : 1 ≤ s} {v : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hv : MemSobolev Ω s hs v G) (hQ : Q ≤ Ω) : MemSobolevLoc Q s hs v G := by
-  refine ⟨fun V _ hV => hv.1.mono_measure ?_, fun V _ hV => hv.2.1.mono_measure ?_,
-    hasWeakGradient_restrict hQ hv.2.2 EventuallyEq.rfl (Eventually.of_forall fun _ _ => rfl)⟩
-  all_goals exact Measure.restrict_mono (subset_closure.trans (hV.trans hQ)) le_rfl
-private theorem len_tendsto {n : ℕ} {μ : Measure (Fin n → ℝ)}
-    {s : ℝ≥0∞} {F : ℕ → (Fin n → ℝ) → (Fin n → ℝ)}
-    (hFm : ∀ j, AEStronglyMeasurable (F j) μ)
-    (hF : Tendsto (fun j => eLpNorm (F j) s μ) atTop (𝓝 0)) :
-    Tendsto (fun j => eLpNorm (fun x => len (F j x)) s μ) atTop (𝓝 0) := by
-  let e := (EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap
-  have hbound (j : ℕ) :
-      eLpNorm (fun x => len (F j x)) s μ ≤ ENNReal.ofReal ‖e‖ * eLpNorm (F j) s μ := by
-    refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul (continuous_len.comp_aestronglyMeasurable (hFm j))
-      (Eventually.of_forall fun x => ?_) s
-    rw [Real.norm_eq_abs, abs_of_nonneg (len_nonneg _), ← norm_symm_eq_len]
-    exact e.le_opNorm (F j x)
-  have hc : Tendsto (fun j => ENNReal.ofReal ‖e‖ * eLpNorm (F j) s μ) atTop (𝓝 0) := by
-    simpa only [mul_zero] using
-      ENNReal.Tendsto.const_mul (a := ENNReal.ofReal ‖e‖) hF (Or.inr ENNReal.ofReal_ne_top)
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hc (fun _ => bot_le) hbound
 private theorem sobolev_restrict_patch {n : ℕ} {Ω Q : TopologicalSpace.Opens (Fin n → ℝ)}
     {s : ℝ} {hs : 1 ≤ s} {v : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
     (hv : MemSobolev Ω s hs v G) (hQ : Q ≤ Ω) : MemSobolev Q s hs v G := by
@@ -75,7 +54,8 @@ private theorem sobolev_gradient_ae_eq {n : ℕ} {Q : TopologicalSpace.Opens (Fi
     G =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] H := by
   have hv' : MemSobolev Q s hs w G :=
     ⟨MemLp.ae_eq h hv.1, hv.2.1, hasWeakGradient_congr_ae hv.2.2 h EventuallyEq.rfl⟩
-  exact weakGradient_ae_eq_of_memLpLoc (sobolev_on hv' le_rfl) (sobolev_on hw le_rfl)
+  exact weakGradient_ae_eq_of_memLpLoc (memSobolevLoc_of_restrict hv' le_rfl)
+    (memSobolevLoc_of_restrict hw le_rfl)
 private theorem sobolev_congr_gradient {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
     {s : ℝ} {hs : 1 ≤ s} {v : (Fin n → ℝ) → ℝ} {G H : (Fin n → ℝ) → (Fin n → ℝ)}
     (hv : MemSobolev Q s hs v G) (h : G =ᵐ[volume.restrict (Q : Set (Fin n → ℝ))] H) :
@@ -237,7 +217,7 @@ theorem lem_patch.boundary_sobolev {k : ℕ} {Ω OΩ Q : TopologicalSpace.Opens 
         eLpNorm (D j - G) (ENNReal.ofReal s) μO)) atTop (𝓝 0) := by
       simpa only [add_zero, mul_zero] using ENNReal.Tendsto.const_mul
         (hlim1.add hlim2) (a := ENNReal.ofReal c) (Or.inr ENNReal.ofReal_ne_top)
-    refine ⟨sobolev_on huΨ le_rfl, fun V _ hV => ?_⟩
+    refine ⟨memSobolevLoc_of_restrict huΨ le_rfl, fun V _ hV => ?_⟩
     have hle : volume.restrict (V : Set X) ≤ μQ :=
       Measure.restrict_mono (subset_closure.trans hV) le_rfl
     refine ⟨tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun _ => bot_le)
@@ -273,12 +253,12 @@ theorem lem_patch.boundary_sobolev {k : ℕ} {Ω OΩ Q : TopologicalSpace.Opens 
     have hbound (j : ℕ) :
         eLpNorm (DTΨ j) (ENNReal.ofReal p) μQ ≤ S ∧ AEStronglyMeasurable (DTΨ j) μQ := by
       obtain ⟨J, hJ, hnorm⟩ := hcp _ _ (hDT j)
-      have hloc := trunc_locJet hp1 t ht (sobolev_on (hDΨ j) le_rfl)
+      have hloc := trunc_locJet hp1 t ht (memSobolevLoc_of_restrict (hDΨ j) le_rfl)
       have heq : foldFunction Ω Ψ O hO (T ∘ v j) =ᵐ[μQ] (T ∘ vΨ j) :=
         (ae_restrict_mem Q.isOpen.measurableSet).mono fun x hx => hFoldT t ht (v j) x hx
       have hJ' : MemSobolev Q p hp1 (T ∘ vΨ j) J :=
         ⟨MemLp.ae_eq heq hJ.1, hJ.2.1, hasWeakGradient_congr_ae hJ.2.2 heq EventuallyEq.rfl⟩
-      have hj := weakGradient_ae_eq_of_memLpLoc (sobolev_on hJ' le_rfl) hloc
+      have hj := weakGradient_ae_eq_of_memLpLoc (memSobolevLoc_of_restrict hJ' le_rfl) hloc
       exact ⟨(eLpNorm_congr_ae hj.symm).trans_le
         (le_add_self.trans (hnorm.trans (mul_le_mul_right (add_le_add (hnormT j) (hnormD j)) _))),
         (hJ.2.1.aestronglyMeasurable.congr hj)⟩

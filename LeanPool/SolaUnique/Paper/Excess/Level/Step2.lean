@@ -9,10 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Excess.THyp
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiRepOn
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
@@ -30,6 +27,7 @@ import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.ProductTests
 import LeanPool.SolaUnique.Library.Capacity.Representative.Unique
 import LeanPool.SolaUnique.Library.Common.Sobolev.MeasureBasics
 import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
+import LeanPool.SolaUnique.Library.Measure.SignedRadon.Variation
 
 /-!
 # Upper level measures, Step 2: properties of `ς_ℓ` (`lem:level#step2`)
@@ -168,41 +166,6 @@ private theorem energy_of_flux {n : ℕ} {P : Problem}
   rw [← hwe, ← Real.norm_eq_abs]
   exact @ContinuousLinearMap.le_opNorm ℝ ℝ ↥(P.testSubmodule Ω p) ℝ _ _ _ _
     (Submodule.normedSpace _) _ (RingHom.id ℝ) _ L w
-
-private theorem split_upper_restriction {X : Type*} [MeasurableSpace X] {f : X → ℝ}
-    (hf : Measurable f) {l k : ℝ} (hl : 0 ≤ l) (hk : l < k)
-    (m mstar : SignedMeasure X)
-    (hm : m.restrict {x | |f x| < k} = mstar.restrict {x | |f x| < k}) :
-    m.restrict {x | l < f x} =
-      mstar.restrict {x | l < f x ∧ f x < k} + m.restrict {x | k ≤ f x} := by
-  let A := {x | l < f x}
-  let B := {x | l < f x ∧ f x < k}
-  let C := {x | k ≤ f x}
-  let D := {x | |f x| < k}
-  have hA : MeasurableSet A := measurableSet_lt measurable_const hf
-  have hB : MeasurableSet B := hA.inter (measurableSet_lt hf measurable_const)
-  have hC : MeasurableSet C := measurableSet_le measurable_const hf
-  have hD : MeasurableSet D := measurableSet_lt (continuous_abs.measurable.comp hf) measurable_const
-  have hBD : B ⊆ D := fun x hx => abs_lt.2 ⟨by linarith [hx.1], hx.2⟩
-  have hAB : A = B ∪ C := by
-    ext x
-    change l < f x ↔ (l < f x ∧ f x < k) ∨ k ≤ f x
-    constructor
-    · intro hx
-      rcases lt_or_ge (f x) k with h | h
-      · exact Or.inl ⟨hx, h⟩
-      · exact Or.inr h
-    · rintro (h | h)
-      · exact h.1
-      · exact hk.trans_le h
-  have hDisj : Disjoint B C := Set.disjoint_left.2 fun _ hx hxc => hx.2.not_ge hxc
-  have hBrest : m.restrict B = mstar.restrict B := by
-    have h := congrArg (fun s : SignedMeasure X => s.restrict B) hm
-    change (m.restrict D).restrict B = (mstar.restrict D).restrict B at h
-    simpa [VectorMeasure.restrict_restrict, hD, hB, Set.inter_eq_left.2 hBD,
-      Set.inter_eq_right.2 hBD] using h
-  change m.restrict A = mstar.restrict B + m.restrict C
-  rw [hAB, VectorMeasure.restrict_union hDisj hB hC, hBrest]
 
 private theorem qe_on_carrier {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     {p : ℝ} [Fact (1 ≤ p)] {R : (Fin n → ℝ) → Prop}
@@ -467,7 +430,7 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
   have hf₀ : Measurable f₀ := _hutm.comp measurable_subtype_coe
   have hA : MeasurableSet A := measurableSet_lt measurable_const hf₀
   have hsplit : mA = mstar.restrict B + (m k).restrict C :=
-    split_upper_restriction hf₀ (by positivity) hk (m k) mstar (_hmstar k hk₀)
+    Radon.split_upper_restriction hf₀ (by positivity) hk (m k) mstar (_hmstar k hk₀)
   have hIntegrable (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ)
       (σ : SignedMeasure X) := smooth_test_signed_integrable hΩb φ hφ σ
   have hEq : ∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →

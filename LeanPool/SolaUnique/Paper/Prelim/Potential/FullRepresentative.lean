@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Prelim.Potential.CapEnergy
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 import LeanPool.SolaUnique.Paper.Prelim.Finite.Local
 import LeanPool.SolaUnique.Paper.Prelim.Potential.CapPrecise

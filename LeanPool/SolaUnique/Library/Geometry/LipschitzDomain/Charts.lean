@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Geometry.ChartPullback.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Defs
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2

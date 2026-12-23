@@ -11,7 +11,7 @@ module
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspaceIsClosed
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.Potential.SobolevPairing
 public import LeanPool.SolaUnique.Library.Common.Potential.WeakGradientProduct
 public import LeanPool.SolaUnique.Library.Common.Sobolev.Convergence

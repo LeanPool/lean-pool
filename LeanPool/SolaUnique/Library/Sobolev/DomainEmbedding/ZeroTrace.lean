@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.ZeroCritical
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 

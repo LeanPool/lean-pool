@@ -93,6 +93,19 @@ theorem evenCutoff_spec (k h : ℝ) (hk : 0 < k) (hh : 0 < h) :
     rw [hR₀ t (le_of_lt (Set.mem_Iio.1 ht))]
     ring
 
+
+/-- The even height cutoff takes values in the unit interval. -/
+theorem evenCutoffN_bounds (N : ℝ) (hN : 0 < N) (s : ℝ) :
+    0 ≤ evenCutoffN N hN s ∧ evenCutoffN N hN s ≤ 1 := by
+  have hb (t : ℝ) : 0 ≤ ramp N N hN t ∧ ramp N N hN t ≤ 1 :=
+    ⟨by unfold ramp; positivity, min_le_left _ _⟩
+  have hl := (ramp_spec N N hN).1
+  unfold evenCutoffN evenCutoff
+  rcases le_total s 0 with hs | hs
+  · rw [hl _ (hs.trans hN.le), sub_zero]
+    exact ⟨sub_nonneg.mpr (hb _).2, sub_le_self _ (hb _).1⟩
+  · rw [hl _ (by linarith : -s ≤ N), sub_zero]
+    exact ⟨sub_nonneg.mpr (hb _).2, sub_le_self _ (hb _).1⟩
 end PLaplace.Paper
 
 end

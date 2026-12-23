@@ -14,13 +14,7 @@ public import LeanPool.SolaUnique.Paper.Excess.NoExcessp.Step2
 public import LeanPool.SolaUnique.Paper.Excess.NoExcessp.NeumannInterior
 public import LeanPool.SolaUnique.Paper.Excess.NoExcessp.NeumannFoldedChart
 public import LeanPool.SolaUnique.Paper.Excess.NoExcessp.Step3
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiRepOn
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Measure.IsStrictlyConvergent
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationDirichlet
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationNeumann
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic

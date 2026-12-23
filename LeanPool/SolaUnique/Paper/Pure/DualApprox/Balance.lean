@@ -8,12 +8,10 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyPairing
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Pure.PureEq.UnitBump
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 
-import LeanPool.SolaUnique.Frozen.Sobolev.OneSobolev
 import LeanPool.SolaUnique.Library.Classical.DualSeparation.SmoothLoads
 import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevGraph
 import LeanPool.SolaUnique.Library.Common.Sobolev.EnergyNorms

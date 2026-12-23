@@ -12,8 +12,7 @@ public import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.Extension
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.ZeroCritical
 public import LeanPool.SolaUnique.Library.Sobolev.Product.CompactSupport
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 

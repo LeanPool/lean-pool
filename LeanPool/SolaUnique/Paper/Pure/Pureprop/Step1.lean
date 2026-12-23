@@ -12,8 +12,7 @@ public import LeanPool.SolaUnique.Paper.Intro.Datasol.SignedData
 public import LeanPool.SolaUnique.Paper.Intro.EnergySol.WellPosedness
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
 public import LeanPool.SolaUnique.Paper.Pure.LemJh
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationDirichlet
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationNeumann
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.Common.Sobolev.DualLoads
 import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevTests
 import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.Extension
@@ -59,10 +58,8 @@ private theorem restrict_carrier (hΩb : Bornology.IsBounded (Ω : Set (Fin n �
       by_contra hn
       exact hx ⟨h, by rwa [Ω.isOpen.interior_eq]⟩, fun h => subset_closure h⟩
 
-private theorem carrier_measurable (P : Problem) : MeasurableSet (P.carrier Ω) := by
-  cases P
-  · exact Ω.isOpen.measurableSet
-  · exact isClosed_closure.measurableSet
+private theorem carrier_measurable (P : Problem) : MeasurableSet (P.carrier Ω) :=
+  P.measurableSet_carrier Ω
 
 omit [Fact (1 ≤ p)] in
 private theorem exists_sobolev_smooth_value

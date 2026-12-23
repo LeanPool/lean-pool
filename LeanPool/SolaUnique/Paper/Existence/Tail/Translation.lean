@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Existence.Tail.TestIdentity
-public import LeanPool.SolaUnique.Frozen.Solution.IsAbsoluteRenormalizedNeumannSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec
 import LeanPool.SolaUnique.Paper.Prelim.Qc.ClosureRepresentative
 import LeanPool.SolaUnique.Paper.Prelim.Qc.Identities

@@ -8,10 +8,10 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import LeanPool.SolaUnique.Library.Common.CoordinateGeometry
 
 /-!
 # Convergence of Sobolev graph elements
@@ -101,6 +101,26 @@ theorem continuous_sobolev_value {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
 
 end
 
+
+open MeasureTheory Filter Topology in
+open scoped ENNReal in
+/-- Coordinate fields converging to zero in Lᵖ have Euclidean lengths converging to zero. -/
+theorem len_tendsto {n : ℕ} {μ : Measure (Fin n → ℝ)}
+    {s : ℝ≥0∞} {F : ℕ → (Fin n → ℝ) → (Fin n → ℝ)}
+    (hFm : ∀ j, AEStronglyMeasurable (F j) μ)
+    (hF : Tendsto (fun j => eLpNorm (F j) s μ) atTop (𝓝 0)) :
+    Tendsto (fun j => eLpNorm (fun x => len (F j x)) s μ) atTop (𝓝 0) := by
+  let e := (EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap
+  have hbound (j : ℕ) :
+      eLpNorm (fun x => len (F j x)) s μ ≤ ENNReal.ofReal ‖e‖ * eLpNorm (F j) s μ := by
+    refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul (continuous_len.comp_aestronglyMeasurable (hFm j))
+      (Eventually.of_forall fun x => ?_) s
+    rw [Real.norm_eq_abs, abs_of_nonneg (len_nonneg _), ← norm_symm_eq_len]
+    exact e.le_opNorm (F j x)
+  have hc : Tendsto (fun j => ENNReal.ofReal ‖e‖ * eLpNorm (F j) s μ) atTop (𝓝 0) := by
+    simpa only [mul_zero] using
+      ENNReal.Tendsto.const_mul (a := ENNReal.ofReal ‖e‖) hF (Or.inr ENNReal.ofReal_ne_top)
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hc (fun _ => bot_le) hbound
 end PLaplace
 
 end

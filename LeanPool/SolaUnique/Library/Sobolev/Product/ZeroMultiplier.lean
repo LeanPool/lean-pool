@@ -13,9 +13,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.Product.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.Product.CompactSupport
 public import LeanPool.SolaUnique.Library.Sobolev.Product.Multiplier
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspaceIsClosed
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevProducts

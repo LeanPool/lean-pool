@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiRepOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevLattice
 public import LeanPool.SolaUnique.Library.DMOP.Products.Full
 public import LeanPool.SolaUnique.Library.DMOP.ReverseLevels.Tail

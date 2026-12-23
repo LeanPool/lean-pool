@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Flux.L1
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyPairing
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevTests
 public import LeanPool.SolaUnique.Paper.Ratio.UVS
 import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevGraph

@@ -11,8 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Classical.DualSeparation.Annihilator
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import LeanPool.SolaUnique.Library.Sobolev.WeakCompactness.Reflexive
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
-public import LeanPool.SolaUnique.Frozen.Sobolev.ProblemTestSubmodule
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Data.EReal.Basic
 public import LeanPool.SolaUnique.Library.Common.Sobolev.ConjugateExponent

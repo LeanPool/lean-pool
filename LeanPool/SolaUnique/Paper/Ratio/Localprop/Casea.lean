@@ -27,46 +27,6 @@ open scoped ENNReal NNReal
 
 namespace PLaplace.Paper
 
-private theorem cutoff_between (N : ℝ) (hN : 0 < N) (s : ℝ) :
-    0 ≤ evenCutoffN N hN s ∧ evenCutoffN N hN s ≤ 1 := by
-  have hb (t : ℝ) : 0 ≤ ramp N N hN t ∧ ramp N N hN t ≤ 1 :=
-    ⟨by unfold ramp; positivity, min_le_left _ _⟩
-  have hl := (ramp_spec N N hN).1
-  unfold evenCutoffN evenCutoff
-  rcases le_total s 0 with hs | hs
-  · rw [hl _ (hs.trans hN.le), sub_zero]
-    exact ⟨sub_nonneg.mpr (hb _).2, sub_le_self _ (hb _).1⟩
-  · rw [hl _ (by linarith : -s ≤ N), sub_zero]
-    exact ⟨sub_nonneg.mpr (hb _).2, sub_le_self _ (hb _).1⟩
-
-private theorem fatou_comparison {α : Type*} [MeasurableSpace α] {μ : Measure α}
-    {A : α → ℝ} {a : Ici (1 : ℝ) → α → ℝ} {d : ℝ}
-    (ha : ∀ N, Integrable (a N) μ) (ha0 : ∀ N, 0 ≤ᵐ[μ] a N)
-    (hA0 : 0 ≤ᵐ[μ] A) (he : ∀ᵐ x ∂μ, ∀ᶠ N in atTop, a N x = A x)
-    (hl : Tendsto (fun N => ∫ x, a N x ∂μ) atTop (𝓝 d)) :
-    Integrable A μ ∧ ∫ x, A x ∂μ ≤ d := by
-  have hAm : AEStronglyMeasurable A μ :=
-    aestronglyMeasurable_of_tendsto_ae atTop (fun N => (ha N).aestronglyMeasurable)
-      (he.mono fun _ hx => tendsto_const_nhds.congr' (hx.mono fun _ h => h.symm))
-  have hd0 : 0 ≤ d := ge_of_tendsto' hl fun N => integral_nonneg_of_ae (ha0 N)
-  have he' : (fun x => liminf (fun N => ENNReal.ofReal (a N x)) atTop)
-      =ᵐ[μ] (fun x => ENNReal.ofReal (A x)) :=
-    he.mono fun x hx => (tendsto_const_nhds.congr' (hx.mono fun _ h => congrArg ENNReal.ofReal
-        h.symm)).liminf_eq
-  have hfat := lintegral_liminf_le' (μ := μ) (u := (atTop : Filter (Ici (1 : ℝ))))
-    (f := fun N x => ENNReal.ofReal (a N x)) (fun N => (ha N).aemeasurable.ennreal_ofReal)
-  have hu : ∫⁻ x, ENNReal.ofReal (A x) ∂μ ≤ ENNReal.ofReal d := by
-    refine (lintegral_congr_ae he'.symm).trans_le (hfat.trans_eq ?_)
-    have heq (N : Ici (1 : ℝ)) : (∫⁻ x, ENNReal.ofReal (a N x) ∂μ) =
-        ENNReal.ofReal (∫ x, a N x ∂μ) := (ofReal_integral_eq_lintegral_ofReal (ha N) (ha0 N)).symm
-    simp_rw [heq]
-    exact (ENNReal.continuous_ofReal.continuousAt.tendsto.comp hl).liminf_eq
-  have hAi : Integrable A μ :=
-    ⟨hAm, (hasFiniteIntegral_iff_ofReal hA0).2 (hu.trans_lt ENNReal.ofReal_lt_top)⟩
-  refine ⟨hAi, ?_⟩
-  rw [← ofReal_integral_eq_lintegral_ofReal hAi hA0] at hu
-  exact (ENNReal.ofReal_le_ofReal_iff hd0).1 hu
-
 private theorem band_holder {X : Type*} [MeasurableSpace X] {r s : ℝ}
     (hrs : r.HolderConjugate s) (μ : Ici (1 : ℝ) → Measure X) (f g : X → ℝ)
     (hf0 : ∀ x, 0 ≤ f x) (hg0 : ∀ x, 0 ≤ g x)
@@ -438,7 +398,7 @@ theorem localprop.casea {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     exact mul_le_mul_of_nonneg_right (abs_trunc_le_height k hk (w x)) (norm_nonneg _)
   have hSec : Integrable second μ := hSecond.mono_set hsub
   have hcut01 (N : Ici (1 : ℝ)) (x) : 0 ≤ cutoff N x ∧ cutoff N x ≤ 1 :=
-    cutoff_between N (zero_lt_one.trans_le N.2) _
+    evenCutoffN_bounds N (zero_lt_one.trans_le N.2) _
   have hcutMeas (N : Ici (1 : ℝ)) : AEStronglyMeasurable (cutoff N) μ := by
     have hc : Continuous (evenCutoffN N (zero_lt_one.trans_le N.2)) := by
       unfold evenCutoffN evenCutoff ramp

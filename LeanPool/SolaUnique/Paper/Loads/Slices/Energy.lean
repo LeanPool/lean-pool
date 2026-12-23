@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Loads.SliceMeasure
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 import LeanPool.SolaUnique.Paper.Loads.Slices.UnitMass
 import LeanPool.SolaUnique.Library.Common.Sobolev.DualLoads
@@ -34,10 +33,8 @@ open scoped ContDiff ENNReal Interval
 namespace PLaplace.Paper
 
 private theorem carrier_measurable {n : ℕ} (P : Problem)
-    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : MeasurableSet (P.carrier Ω) := by
-  cases P
-  · exact Ω.isOpen.measurableSet
-  · exact isClosed_closure.measurableSet
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : MeasurableSet (P.carrier Ω) :=
+  P.measurableSet_carrier Ω
 
 private theorem subset_carrier {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : (Ω : Set (Fin n → ℝ)) ⊆ P.carrier Ω := by

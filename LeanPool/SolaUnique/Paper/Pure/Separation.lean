@@ -11,9 +11,7 @@ module
 public import LeanPool.SolaUnique.Paper.Pure.S1
 public import LeanPool.SolaUnique.Paper.Pure.Separation.Neighborhoods
 import LeanPool.SolaUnique.Paper.Pure.Separation.Step4
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Measure.IsStrictlyConvergent
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 
 /-! # Pure: Separation -/

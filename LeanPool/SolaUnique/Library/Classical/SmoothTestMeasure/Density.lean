@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Library.Classical.SmoothTestMeasure.Defs
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

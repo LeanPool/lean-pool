@@ -11,7 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Boxes
 public import LeanPool.SolaUnique.Library.Sobolev.VectorChain.Extension
-public import LeanPool.SolaUnique.Frozen.Basic.Len
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Convex.Basic

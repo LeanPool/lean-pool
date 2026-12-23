@@ -10,9 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Capacity.Representative.Unique
 public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiRepOn
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 /-! # No Excessp: Zero Extension Representative -/
 

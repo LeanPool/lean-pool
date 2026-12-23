@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Excess.A0.BoundaryStrip
 public import LeanPool.SolaUnique.Paper.Excess.Poincare.ZeroSet
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.EuclideanBalls
 public import LeanPool.SolaUnique.Library.Common.Sobolev.DomainRestriction
 public import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevGraph

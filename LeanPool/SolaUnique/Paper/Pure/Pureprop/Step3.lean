@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Pure.Pureprop.Step2
-public import LeanPool.SolaUnique.Frozen.Solution.Selects
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Paper.Prelim.Fieldlem
 import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec
 import LeanPool.SolaUnique.Library.Common.Potential.LocalIntegrability

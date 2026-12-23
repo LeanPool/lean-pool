@@ -8,10 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.IsAbsoluteRenormalizedNeumannSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationNeumann
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
-public import LeanPool.SolaUnique.Frozen.Solution.Selects
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
 import LeanPool.SolaUnique.Paper.Existence.Neumann.Step2
 

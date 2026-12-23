@@ -11,8 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.Product.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.Product.Local
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 

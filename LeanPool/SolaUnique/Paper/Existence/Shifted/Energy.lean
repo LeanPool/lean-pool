@@ -9,9 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Existence.Lift2
-public import LeanPool.SolaUnique.Frozen.Solution.IsDMOPRenormalizedSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsEnergyDirichletSolution
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
 import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
 import LeanPool.SolaUnique.Library.Common.ZeroTraceTruncation

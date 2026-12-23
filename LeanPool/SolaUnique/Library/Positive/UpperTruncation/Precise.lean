@@ -24,8 +24,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.Product.ZeroMultiplier
 public import LeanPool.SolaUnique.Library.Positive.Weak.Defs
 public import LeanPool.SolaUnique.Library.Positive.UpperTruncation.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.MeasureTheory.Function.EssSup
 public import Mathlib.MeasureTheory.Integral.Average

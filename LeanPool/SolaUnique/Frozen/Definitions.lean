@@ -81,6 +81,14 @@ section ProblemCarrier
 def Problem.carrier {n : ℕ} : Problem → TopologicalSpace.Opens (Fin n → ℝ) → Set (Fin n → ℝ)
   | .dirichlet, Ω => Ω
   | .neumann, Ω => closure Ω
+
+/-- Each problem's carrier is measurable. -/
+theorem Problem.measurableSet_carrier {n : ℕ} (P : Problem)
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : MeasurableSet (P.carrier Ω) := by
+  cases P
+  · exact Ω.isOpen.measurableSet
+  · exact isClosed_closure.measurableSet
+
 end ProblemCarrier
 section Trunc
 /-- The truncation operator `T_k(t) = max{-k, min{t, k}}` at a positive height `k`. -/

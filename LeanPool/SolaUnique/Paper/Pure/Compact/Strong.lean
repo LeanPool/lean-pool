@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Pure.Compact.ValueExtraction
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Pure.Compact.DifferenceTest
 import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec
 import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevTests

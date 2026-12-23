@@ -8,16 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.IsAbsoluteRenormalizedDirichletSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsAbsoluteRenormalizedNeumannSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationDirichlet
-public import LeanPool.SolaUnique.Frozen.Solution.IsStrictEnergyApproximationNeumann
-public import LeanPool.SolaUnique.Frozen.Solution.Selects
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesHomogeneity
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesRate
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
 public import LeanPool.SolaUnique.Paper.Pure.EqJh
 public import LeanPool.SolaUnique.Paper.Uniqueness.Mainprop.Step3

@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.SatisfiesEnergyEquation
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Ratio.UVS
 public import LeanPool.SolaUnique.Paper.Intro.Datasol.SignedData
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents
@@ -27,6 +26,8 @@ public import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevGraph
 public import LeanPool.SolaUnique.Library.Common.Sobolev.DomainRestriction
 public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
+import LeanPool.SolaUnique.Library.Measure.SignedRadon.Variation
+import LeanPool.SolaUnique.Library.Common.Sobolev.Convergence
 
 /-! # Patch: Interior -/
 
@@ -37,25 +38,9 @@ open scoped CompactlySupported ENNReal Function
 
 namespace PLaplace.Paper
 private theorem carrier_measurable {n : ℕ} (P : Problem)
-    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : MeasurableSet (P.carrier Ω) := by
-  cases P
-  · exact Ω.isOpen.measurableSet
-  · exact isClosed_closure.measurableSet
-private theorem frontier_null {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin (k + 1) → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin (k + 1) → ℝ))) :
-    volume (frontier (Ω : Set (Fin (k + 1) → ℝ))) = 0 := by
-  obtain ⟨m, Ψ, A, hcov, hΨ⟩ := exists_boundary_charts Ω hΩb hΩL
-  refine measure_mono_null (t := ⋃ j : Fin m, (Ψ j).target ∩ frontier (Ω : Set _)) ?_
-    (measure_iUnion_null fun j => ?_)
-  · intro x hx
-    obtain ⟨j, hj⟩ := mem_iUnion.mp (hcov hx)
-    exact mem_iUnion.mpr ⟨j, hj, hx⟩
-  · have hface : ⇑(Ψ j) '' ((Ψ j).source ∩ {y | y (Fin.last k) = 0}) =
-        (Ψ j).target ∩ frontier (Ω : Set _) := by
-      rw [(hΨ j).1]
-      exact (hΨ j).2.2.2.1
-    exact X8_geom_frontier (hΨ j).2.1 hface
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : MeasurableSet (P.carrier Ω) :=
+  P.measurableSet_carrier Ω
+
 private theorem carrier_volume {k : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin (k + 1) → ℝ)))
@@ -68,54 +53,7 @@ private theorem carrier_volume {k : ℕ} (P : Problem)
       rw [frontier, Ω.isOpen.interior_eq]
       exact disjoint_sdiff_right
     rw [closure_eq_self_union_frontier, Measure.restrict_union hd isClosed_frontier.measurableSet,
-      Measure.restrict_zero_set (frontier_null Ω hΩb hΩL), add_zero]
-private theorem centered_on {n : ℕ} {Ω Q : TopologicalSpace.Opens (Fin n → ℝ)}
-    (hQ : Q ≤ Ω) {p : ℝ} {hp : 2 < p} {hpn : p < n}
-    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
-    (hb : IsCenteredField Ω p hp hpn b) : IsCenteredField Q p hp hpn b := by
-  obtain ⟨ν, Λ, ⟨hbM, hbC⟩, hν, hν1, hΛ, hstr⟩ := hb
-  have hμ : volume.restrict (Q : Set (Fin n → ℝ)) ≤ volume.restrict (Ω : Set (Fin n → ℝ)) :=
-    Measure.restrict_mono hQ le_rfl
-  exact ⟨ν, Λ, ⟨fun z => (hbM z).mono_measure hμ, ae_mono hμ hbC⟩, hν, hν1, hΛ,
-    ae_mono hμ hstr⟩
-private theorem sobolev_on {n : ℕ} {Ω Q : TopologicalSpace.Opens (Fin n → ℝ)}
-    {s : ℝ} {hs : 1 ≤ s} {v : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hv : MemSobolev Ω s hs v G) (hQ : Q ≤ Ω) : MemSobolevLoc Q s hs v G := by
-  refine ⟨fun V _ hV => hv.1.mono_measure ?_, fun V _ hV => hv.2.1.mono_measure ?_,
-    hasWeakGradient_restrict hQ hv.2.2 EventuallyEq.rfl (Eventually.of_forall fun _ _ => rfl)⟩
-  all_goals exact Measure.restrict_mono (subset_closure.trans (hV.trans hQ)) le_rfl
-private theorem len_tendsto {n : ℕ} {μ : Measure (Fin n → ℝ)}
-    {s : ℝ≥0∞} {F : ℕ → (Fin n → ℝ) → (Fin n → ℝ)}
-    (hFm : ∀ j, AEStronglyMeasurable (F j) μ)
-    (hF : Tendsto (fun j => eLpNorm (F j) s μ) atTop (𝓝 0)) :
-    Tendsto (fun j => eLpNorm (fun x => len (F j x)) s μ) atTop (𝓝 0) := by
-  let e := (EuclideanSpace.equiv (Fin n) ℝ).symm.toContinuousLinearMap
-  have hbound (j : ℕ) :
-      eLpNorm (fun x => len (F j x)) s μ ≤ ENNReal.ofReal ‖e‖ * eLpNorm (F j) s μ := by
-    refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul (continuous_len.comp_aestronglyMeasurable (hFm j))
-      (Eventually.of_forall fun x => ?_) s
-    rw [Real.norm_eq_abs, abs_of_nonneg (len_nonneg _), ← norm_symm_eq_len]
-    exact e.le_opNorm (F j x)
-  have hc : Tendsto (fun j => ENNReal.ofReal ‖e‖ * eLpNorm (F j) s μ) atTop (𝓝 0) := by
-    simpa only [mul_zero] using
-      ENNReal.Tendsto.const_mul (a := ENNReal.ofReal ‖e‖) hF (Or.inr ENNReal.ofReal_ne_top)
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hc (fun _ => bot_le) hbound
-private theorem carrier_density_energy {n : ℕ} (P : Problem)
-    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
-    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
-    (ζ : SignedMeasure ↥(P.carrier Ω)) (U : SobolevSpace Ω p)
-    (hU : SatisfiesEnergyEquation P Ω hΩb hΩL p b ζ 0 U) :
-    IsEnergyMeasure P Ω hΩb p ζ := by
-  obtain ⟨L, hL, _⟩ := hU
-  let ns : NormedSpace ℝ ↥(P.testSubmodule Ω p) := SubmoduleClass.toNormedSpace (P.testSubmodule
-      Ω p)
-  obtain ⟨C, _, hC⟩ := @ContinuousLinearMap.bound _ _ _ _ _ _ _ _ ns _ _ _ L
-  refine ⟨C, fun φ hφ => ?_⟩
-  obtain ⟨w, hw, hi, hEq⟩ := hL φ hφ
-  refine ⟨w, hw, hi, ?_⟩
-  rw [← hEq, ← Real.norm_eq_abs]
-  exact hC w
+      Measure.restrict_zero_set (lipschitz_frontier_null Ω hΩb hΩL), add_zero]
 private theorem compact_energy {k : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin (k + 1) → ℝ)))
@@ -199,35 +137,6 @@ private theorem compact_energy {k : ℕ} (P : Problem)
       _ = (∫ x : M, f j (x : X) ∂μ) + (0 : ℝ) :=
         congrArg₂ (· + ·) hdensity (zero_apply _)
       _ = _ := by rw [heq, hf.zeroMean rfl j, add_zero]
-private theorem signed_integral_parts {X : Type*} [MeasurableSpace X] (ζ : SignedMeasure X)
-    {φ : X → ℝ} (hφ : Measurable φ) (C : ℝ) (hC : ∀ x, ‖φ x‖ ≤ C) :
-    (∫ᵛ x, φ x ∂<•ζ) =
-      (∫ x, φ x ∂ζ.toJordanDecomposition.posPart) -
-        ∫ x, φ x ∂ζ.toJordanDecomposition.negPart := by
-  let j := ζ.toJordanDecomposition
-  have hp : j.posPart.toSignedMeasure.Integrable φ := by
-    rw [VectorMeasure.Integrable, Measure.variation_toSignedMeasure]
-    exact Integrable.of_bound hφ.aestronglyMeasurable C (Eventually.of_forall hC)
-  have hn : j.negPart.toSignedMeasure.Integrable φ := by
-    rw [VectorMeasure.Integrable, Measure.variation_toSignedMeasure]
-    exact Integrable.of_bound hφ.aestronglyMeasurable C (Eventually.of_forall hC)
-  calc
-    _ = ∫ᵛ x, φ x ∂<•(j.posPart.toSignedMeasure - j.negPart.toSignedMeasure) := by
-      exact congrArg (fun z : SignedMeasure X => ∫ᵛ x, φ x ∂<•z)
-        (SignedMeasure.toSignedMeasure_toJordanDecomposition ζ).symm
-    _ = _ := by
-      rw [VectorMeasure.integral_sub_vectorMeasure hp hn, VectorMeasure.integral_toSignedMeasure,
-        VectorMeasure.integral_toSignedMeasure]
-private theorem local_integral_parts {X : Type*} [MeasurableSpace X]
-    {O : Set X} (hO : MeasurableSet O) (ζ : SignedMeasure X)
-    {φ : X → ℝ} (hφ : Measurable φ) (C : ℝ) (hC : ∀ x, ‖φ x‖ ≤ C)
-    (hφ0 : ∀ x ∉ O, φ x = 0) :
-    (∫ᵛ x, φ x ∂<•ζ) =
-      (∫ x : O, φ x ∂ζ.toJordanDecomposition.posPart.comap Subtype.val) -
-        ∫ x : O, φ x ∂ζ.toJordanDecomposition.negPart.comap Subtype.val := by
-  rw [signed_integral_parts ζ hφ C hC, integral_subtype_comap hO φ,
-    integral_subtype_comap hO φ, setIntegral_eq_integral_of_forall_compl_eq_zero hφ0,
-    setIntegral_eq_integral_of_forall_compl_eq_zero hφ0]
 private theorem density_map_carrier {k : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin (k + 1) → ℝ)))
@@ -422,24 +331,9 @@ private theorem comap_restrict_subtype {X : Type*} [MeasurableSpace X]
   rw [he.comap_apply, he.comap_apply]
   exact Measure.restrict_eq_self μ (by rintro x ⟨y, _, rfl⟩; exact y.2)
 private theorem negative_unit_smul {X : Type*} [MeasurableSpace X] (a : SignedMeasure X) :
-    (-1 : ℝ) • a = -a := by
-  ext1 E _
-  rw [_root_.smul_apply, _root_.neg_apply]
-  exact neg_one_mul _
-private theorem toJordan_nonnegative {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    [IsFiniteMeasure μ] :
-    μ.toSignedMeasure.toJordanDecomposition.posPart = μ ∧
-      μ.toSignedMeasure.toJordanDecomposition.negPart = 0 := by
-  let J : JordanDecomposition X := ⟨μ, 0, Measure.MutuallySingular.zero_right⟩
-  have hJ : μ.toSignedMeasure.toJordanDecomposition = J :=
-    SignedMeasure.toJordanDecomposition_eq (by simp [J, JordanDecomposition.toSignedMeasure])
-  exact ⟨congrArg JordanDecomposition.posPart hJ, congrArg JordanDecomposition.negPart hJ⟩
-private theorem density_restrict {X : Type*} [MeasurableSpace X] {μ : Measure X} {f : X → ℝ}
-    (hf : Integrable f μ) {O : Set X} (hO : MeasurableSet O) :
-    (μ.withDensityᵥ f).restrict O = (μ.restrict O).withDensityᵥ f := by
-  ext1 A hA
-  rw [VectorMeasure.restrict_apply _ hO hA, withDensityᵥ_apply hf (hA.inter hO),
-    withDensityᵥ_apply hf.restrict hA, Measure.restrict_restrict hA]
+    (-1 : ℝ) • a = -a :=
+  neg_one_smul ℝ a
+
 private theorem density_nonnegative {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {f : X → ℝ} (hf : Integrable f μ) (h : 0 ≤ᵐ[μ] f) :
     (SignedMeasure.toJordanDecomposition (μ.withDensityᵥ f)).negPart = 0 := by
@@ -454,7 +348,7 @@ private theorem density_nonnegative {X : Type*} [MeasurableSpace X]
         WithDensityᵥEq.congr_ae (h.mono fun _ hx => (ENNReal.toReal_ofReal hx).symm)
       _ = _ := withDensityᵥ_toReal hf.1.aemeasurable.ennreal_ofReal hfin
   rw [hid]
-  exact (toJordan_nonnegative ν).2
+  exact (Radon.toJordan_nonnegative ν).2
 private theorem gap_to_boundary_pos {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (K : Set Ω) (hK : IsCompact K) :
     0 < (⨅ (y ∈ K) (z ∈ frontier (Ω : Set (Fin n → ℝ))),
@@ -556,20 +450,6 @@ private theorem local_piece_apply {n : ℕ} {P : Problem} {Ω Q : TopologicalSpa
     exact y.2
   rw [Measure.restrict_eq_self _ hsub,
     Measure.map_apply measurable_subtype_coe (he.measurableSet_image' hE)]
-
-private theorem intersect_source_neighborhood {n : ℕ} (P : Problem)
-    (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (K : Fin 4 → Set ↥(P.carrier Ω)) (hK : ∀ i, IsCompact (K i))
-    (hdisj : Pairwise (Disjoint on K)) (l : Fin 4) :
-    K l ⊆ separationNbhd P Ω K hK hdisj l := by
-  intro x hx
-  have hp := (separationNbhd_spec P Ω K hK hdisj).1
-  change (⨅ y ∈ K l, ENNReal.ofReal (len ((x : Fin n → ℝ) - (y : Fin n → ℝ)))) <
-    separationGap P Ω K hK hdisj / 3
-  calc
-    _ ≤ ENNReal.ofReal (len ((x : Fin n → ℝ) - (x : Fin n → ℝ))) := iInf₂_le x hx
-    _ = 0 := by rw [sub_self, ← norm_toLp_eq_len, WithLp.toLp_zero, norm_zero, ENNReal.ofReal_zero]
-    _ < _ := ENNReal.div_pos hp.ne' (by norm_num)
 
 private theorem local_energy_identity {k : ℕ} (P : Problem)
     (Ω Q : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) (hQ : Q ≤ Ω)
@@ -698,7 +578,7 @@ private theorem interior_measure_type {k : ℕ} (P : Problem)
   have hRseq (ι : Fin I) (j : ℕ) :
       R (ζ ι j) = (volume.restrict (Q : Set X)).withDensityᵥ (f ι j) := by
     change (μ.withDensityᵥ (f ι j)).restrict _ = _
-    rw [density_restrict (hfI ι j) hQm, hμQ]
+    rw [Radon.density_restrict (hfI ι j) hQm, hμQ]
   refine ⟨fun i hi => ?_, fun hfree => ?_⟩
   · have hdis : ∀ l, l ≠ i → Disjoint (Q : Set X) (Subtype.val '' K l) := by
       intro l hli
@@ -724,7 +604,7 @@ private theorem interior_measure_type {k : ℕ} (P : Problem)
       filter_upwards [hσ ι j, ae_restrict_mem hQm] with x hx hxQ
       exact hx (hi hxQ)
     obtain ⟨hp0, hn0⟩ := hR ζ₀ m hm
-    obtain ⟨hpos, hneg⟩ := toJordan_nonnegative ((ν i).restrict (Q : Set X))
+    obtain ⟨hpos, hneg⟩ := Radon.toJordan_nonnegative ((ν i).restrict (Q : Set X))
     have hjs (ι : Fin I) (j : ℕ) := hR (ζ ι j) (mSeq ι j) (hSeq ι j)
     have htyped :
         (∀ ι j, (if i = 0 ∨ i = 2 then (mSeq ι j).neg else (mSeq ι j).pos) = 0) ∧
@@ -920,7 +800,7 @@ theorem lem_patch.interior {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
     exact ⟨ν, Λ, hS⟩
   have hp1 : 1 ≤ p := le_of_lt (one_lt_two.trans hp)
   have hSob : ∀ ι j, MemSobolevLoc Q p hp1 (v ι j) (D ι j) :=
-    fun ι j => sobolev_on (memSobolev_of_sobolevSpace (U ι j)) hQ
+    fun ι j => memSobolevLoc_of_restrict (memSobolev_of_sobolevSpace (U ι j)) hQ
   have hConv (ι : Fin I) (s : ℝ) (hs : 1 ≤ s) (hsp : s < sStar (k + 1) p hp hpn) :
       MemSobolevLoc Q s hs (u ι) (G ι) ∧
         ∀ V : TopologicalSpace.Opens X, IsCompact (closure (V : Set X)) →
@@ -935,7 +815,7 @@ theorem lem_patch.interior {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
       len_tendsto
         (fun j => (memSobolev_of_sobolevSpace (U ι j)).2.1.aestronglyMeasurable.sub
           hu.2.1.aestronglyMeasurable) hug
-    refine ⟨sobolev_on hu hQ, fun V _ hV => ?_⟩
+    refine ⟨memSobolevLoc_of_restrict hu hQ, fun V _ hV => ?_⟩
     have hle : volume.restrict (V : Set X) ≤ μ :=
       Measure.restrict_mono (subset_closure.trans (hV.trans hQ)) le_rfl
     exact ⟨tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds huv (fun _ => bot_le)
@@ -996,7 +876,7 @@ theorem lem_patch.interior {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
         (h : z.pos = α.toJordanDecomposition.posPart.comap (Subtype.val : Q → X) ∧
           z.neg = α.toJordanDecomposition.negPart.comap (Subtype.val : Q → X)) :
         (∫ᵛ x, ψ x ∂<•α) = (∫ x, φ x ∂z.pos) - ∫ x, φ x ∂z.neg := by
-      rw [local_integral_parts Q.isOpen.measurableSet α hψc.measurable C hC hψ0, h.1, h.2]
+      rw [Radon.local_integral_parts Q.isOpen.measurableSet α hψc.measurable C hC hψ0, h.1, h.2]
       simp_rw [hψq]
       rfl
     have hweak := lem_patch.whole_weak p hp hpn P Ω hΩb b hb K lam hsep I f hf ι φZ
@@ -1018,7 +898,7 @@ theorem lem_patch.interior {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
     rw [hintegral, hlim] at hweak
     exact hweak
   refine ⟨?_, hVague, fun ι => ⟨D ι, hSob ι, hConv ι, fun t ht y ρ _ => hTrunc ι t ht y ρ⟩, ?_⟩
-  · refine ⟨centered_on hQ hc, D, hSob, ?_, ⟨m, hVague⟩, u, G,
+  · refine ⟨IsCenteredField.mono hQ hc, D, hSob, ?_, ⟨m, hVague⟩, u, G,
       fun ι => ⟨hConv ι, fun t ht y ρ _ => hTrunc ι t ht y ρ⟩⟩
     intro ι j
     refine ⟨?_, ?_⟩
@@ -1053,7 +933,7 @@ theorem lem_patch.interior {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
       refine ⟨hint, hEq.trans ?_⟩
       obtain ⟨C, hC⟩ := hφ.1.continuous.bounded_above_of_compact_support hφ.2.1
       change (∫ᵛ x, φ x ∂<•ζ ι j) = _
-      rw [local_integral_parts Q.isOpen.measurableSet (ζ ι j) hφ.1.continuous.measurable C hC
+      rw [Radon.local_integral_parts Q.isOpen.measurableSet (ζ ι j) hφ.1.continuous.measurable C hC
         (fun x hx => image_eq_zero_of_notMem_tsupport (fun h => hx (hφ.2.2 h)))]
       have hh : (mSeq ι j).pos = (ζ ι j).toJordanDecomposition.posPart.comap (Subtype.val : Q → X) ∧
           (mSeq ι j).neg = (ζ ι j).toJordanDecomposition.negPart.comap (Subtype.val : Q → X) :=

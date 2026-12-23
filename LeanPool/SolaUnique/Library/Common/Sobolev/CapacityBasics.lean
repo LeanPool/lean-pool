@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Capacity.Outer.Basic
 public import LeanPool.SolaUnique.Library.Capacity.Outer.Union
 public import Mathlib.Analysis.SpecificLimits.Basic

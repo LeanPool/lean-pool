@@ -11,7 +11,7 @@ module
 public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.CoordinateGeometry
 public import LeanPool.SolaUnique.Library.Common.Potential.SobolevPairing
 public import LeanPool.SolaUnique.Library.Common.Sobolev.EnergyNorms
@@ -210,29 +210,8 @@ theorem aestronglyMeasurable_flux_of_aeContinuous {n : ℕ} {μ : Measure (Fin n
     {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (hb1 : ∀ z, AEMeasurable (fun x => b x z) μ) (hb2 : ∀ᵐ x ∂μ, Continuous (b x))
     {G : (Fin n → ℝ) → (Fin n → ℝ)} (hG : AEStronglyMeasurable G μ) :
-    AEStronglyMeasurable (fun x => b x (G x)) μ := by
-  have hfi : ∀ m, AEStronglyMeasurable
-      (fun x => b x (hG.stronglyMeasurable_mk.approx m x)) μ := by
-    intro m
-    set s := hG.stronglyMeasurable_mk.approx m
-    have heq : (fun x => b x (s x)) =
-        fun x => ∑ z ∈ s.range, (s ⁻¹' {z}).indicator (fun y => b y z) x := by
-      funext x
-      rw [Finset.sum_eq_single (s x)]
-      · rw [Set.indicator_of_mem (by simp)]
-      · intro z _ hz
-        rw [Set.indicator_of_notMem]
-        simp only [Set.mem_preimage, Set.mem_singleton_iff]
-        exact fun h => hz h.symm
-      · intro h
-        exact absurd (s.mem_range_self x) h
-    rw [heq]
-    exact Finset.aestronglyMeasurable_fun_sum _ fun z _ =>
-      (hb1 z).aestronglyMeasurable.indicator (s.measurableSet_fiber z)
-  refine aestronglyMeasurable_of_tendsto_ae atTop hfi ?_
-  filter_upwards [hb2, hG.ae_eq_mk] with x hx hGx
-  rw [hGx]
-  exact (hx.tendsto _).comp (hG.stronglyMeasurable_mk.tendsto_approx x)
+    AEStronglyMeasurable (fun x => b x (G x)) μ :=
+  aestronglyMeasurable_comp_of_caratheodory hb1 hb2 hG
 
 /-- A Carathéodory field evaluated on a measurable gradient is almost everywhere strongly
 measurable. -/
@@ -240,28 +219,8 @@ theorem aestronglyMeasurable_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {G : (Fin n → ℝ) → (Fin n → ℝ)}
     (hG : AEStronglyMeasurable G (volume.restrict (Ω : Set (Fin n → ℝ)))) :
-    AEStronglyMeasurable (fun x => a x (G x)) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-  set G' := hG.mk G
-  have hG' : StronglyMeasurable G' := hG.stronglyMeasurable_mk
-  have hsimple : ∀ s : SimpleFunc (Fin n → ℝ) (Fin n → ℝ),
-      AEStronglyMeasurable (fun x => a x (s x)) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    intro s
-    have e : (fun x => a x (s x)) = fun x =>
-        ∑ c ∈ s.range, (s ⁻¹' {c}).indicator (fun y => a y c) x := by
-      funext x
-      rw [Finset.sum_eq_single (s x)]
-      · rw [Set.indicator_of_mem (by simp)]
-      · intro c _ hc
-        rw [Set.indicator_of_notMem (by simpa [eq_comm] using hc)]
-      · intro h
-        exact absurd (s.mem_range_self x) h
-    rw [e]
-    refine Finset.aestronglyMeasurable_fun_sum _ fun c _ => ?_
-    exact (ha.1 c).aestronglyMeasurable.indicator (s.measurableSet_fiber c)
-  refine aestronglyMeasurable_of_tendsto_ae atTop (fun m => hsimple (hG'.approx m)) ?_
-  filter_upwards [ha.2, hG.ae_eq_mk] with x hx hxe
-  rw [hxe]
-  exact (hx.tendsto _).comp (hG'.tendsto_approx x)
+    AEStronglyMeasurable (fun x => a x (G x)) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+  aestronglyMeasurable_caratheodory_comp ha hG
 
 /-- A locally integrable flux paired with the gradient of an interior smooth test is integrable. -/
 theorem integrable_flux {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}

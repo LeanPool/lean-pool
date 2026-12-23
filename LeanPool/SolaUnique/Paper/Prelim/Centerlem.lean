@@ -8,10 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesHomogeneity
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
 import LeanPool.SolaUnique.Paper.Prelim.Centerlem.Step4
 public import Mathlib.Order.Filter.AtTopBot.Basic

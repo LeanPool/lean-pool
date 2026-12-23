@@ -8,14 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Sobolev.OneSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.ProblemTestSubmodule
-public import LeanPool.SolaUnique.Frozen.Sobolev.TraceSpace
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Normed.Module.Dual
 import LeanPool.SolaUnique.Paper.Prelim.Energylem.Dirichlet
 import LeanPool.SolaUnique.Paper.Prelim.Energylem.Neumann

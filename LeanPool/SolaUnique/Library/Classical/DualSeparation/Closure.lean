@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
-public import LeanPool.SolaUnique.Frozen.Sobolev.ProblemTestSubmodule
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Analysis.LocallyConvex.Separation

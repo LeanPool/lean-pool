@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.IsDMOPRenormalizedSolution
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Defs
 import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec

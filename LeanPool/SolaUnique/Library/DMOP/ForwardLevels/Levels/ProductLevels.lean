@@ -11,6 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.DMOP.ForwardLevels.Levels.ExactLevel
 public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityEnergy
 public import LeanPool.SolaUnique.Library.Measure.SignedRadon.Vague
+import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityRepresentatives
 
 /-!
 # Narrow limits and the product-to-level implication
@@ -219,16 +220,8 @@ theorem DL1_exists_qcExt {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp :
       (f : (Fin n → ℝ) → ℝ),
       wExt.value =ᵐ[volume] (Ω : Set (Fin n → ℝ)).indicator ⇑(w : SobolevSpace Ω p).value ∧
       IsQuasiContinuousRep p wExt f ∧ IsQuasiContinuousOn p (Ω : Set (Fin n → ℝ)) f ∧
-      f =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (w : SobolevSpace Ω p).value := by
-  obtain ⟨Z, hZ⟩ := exists_zeroExtension Ω p
-  obtain ⟨f, -, hf, -⟩ := Capacity.exists_preciseRep hn hp (Z w)
-  refine ⟨Z w, f, (hZ w).1, hf, fun ε hε => ?_, ?_⟩
-  · obtain ⟨G, hG, hGc, hc⟩ := hf.1 ε hε
-    exact ⟨G, hG, hGc, hc.mono (Set.sdiff_subset_sdiff_left (Set.subset_univ _))⟩
-  · have h1 : f =ᵐ[volume] (Ω : Set (Fin n → ℝ)).indicator ⇑(w : SobolevSpace Ω p).value :=
-      hf.2.trans (hZ w).1
-    filter_upwards [ae_restrict_of_ae h1, ae_restrict_mem Ω.isOpen.measurableSet] with x hx hxΩ
-    rw [hx, Set.indicator_of_mem hxΩ]
+      f =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (w : SobolevSpace Ω p).value :=
+  PLaplace.exists_quasiContinuous_zeroTrace_extension hn hp Ω w
 
 /-- The truncation energy bound of a product solution: the product identity with `h = T_k` and
 the factor `1` gives `ν ∫_Ω |D T_k u|^p ≤ k (|μd|(Ω) + μp(Ω) + μm(Ω))`. -/

@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Classical.SobolevDual.LpDuality
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
-public import LeanPool.SolaUnique.Frozen.Sobolev.OneSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic

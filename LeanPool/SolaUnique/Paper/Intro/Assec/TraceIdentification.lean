@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Sobolev.TraceSpace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Sobolev.Trace.Defs
 import LeanPool.SolaUnique.Library.Sobolev.Trace.Kernel
 import LeanPool.SolaUnique.Library.Sobolev.TraceRange.Quotient

@@ -32,9 +32,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
 public import LeanPool.SolaUnique.Library.Positive.Weak.Defs
 public import LeanPool.SolaUnique.Library.Positive.UpperTruncation.Defs
 public import LeanPool.SolaUnique.Library.Positive.RieszMeasure.Defs
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
-public import LeanPool.SolaUnique.Frozen.Basic.Len
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.Topology.ContinuousMap.CompactlySupported

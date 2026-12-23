@@ -11,8 +11,7 @@ module
 public import LeanPool.SolaUnique.Paper.Excess.GoodRadii.PositiveDensity
 public import LeanPool.SolaUnique.Paper.Excess.GoodRadii.PolarDensity
 public import LeanPool.SolaUnique.Paper.Excess.GoodRadii.ScaleSelection
-public import LeanPool.SolaUnique.Frozen.Basic.Len
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.Order.LiminfLimsup

@@ -20,11 +20,7 @@ public import LeanPool.SolaUnique.Library.Capacity.Representative.Subsequence
 public import LeanPool.SolaUnique.Library.Classical.SmoothMeasureApprox.Load
 public import LeanPool.SolaUnique.Library.Classical.SobolevDual.Gradient
 public import LeanPool.SolaUnique.Library.Measure.SignedRadon.Dual
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure

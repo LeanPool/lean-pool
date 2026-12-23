@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Ratio.UVS
 public import LeanPool.SolaUnique.Paper.Prelim.Ramps
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Paper.Flux.Super
 import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec
 import LeanPool.SolaUnique.Paper.Prelim.Chain

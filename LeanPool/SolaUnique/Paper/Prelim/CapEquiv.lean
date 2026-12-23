@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Geometry.ChartPullback.Defs
 public import LeanPool.SolaUnique.Paper.Prelim.Capacity.Relative
 public import Mathlib.Analysis.Calculus.ContDiff.Defs

@@ -11,8 +11,7 @@ module
 public import LeanPool.SolaUnique.Paper.Pure.Foldlem.Pairing
 public import LeanPool.SolaUnique.Paper.Prelim.EnergylemMeasure
 public import LeanPool.SolaUnique.Paper.Prelim.Qc.ClosureRepresentative
-public import LeanPool.SolaUnique.Frozen.Solution.SatisfiesEnergyEquation
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
 public import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.Extension
 

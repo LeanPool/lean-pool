@@ -11,7 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Sobolev.Trace.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.TraceRange.Gagliardo
 public import LeanPool.SolaUnique.Library.Sobolev.TraceRange.Extension
-public import LeanPool.SolaUnique.Frozen.Basic.Len
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 

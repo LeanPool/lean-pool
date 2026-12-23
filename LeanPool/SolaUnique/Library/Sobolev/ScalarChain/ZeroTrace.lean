@@ -13,10 +13,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Truncation
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Continuity
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspaceIsClosed
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.Topology.EMetricSpace.Lipschitz

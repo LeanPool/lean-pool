@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Existence.Tail
 public import LeanPool.SolaUnique.Paper.Prelim.Strict
-public import LeanPool.SolaUnique.Frozen.Solution.Selects
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Integral.Average
 
 import all LeanPool.SolaUnique.Paper.Uniqueness.Sharp.Step3Aux

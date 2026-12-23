@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Loads.Slices.Energy
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyPairing
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Frozen.WellDefined.ExistsUniqueEnergyPairing
 import LeanPool.SolaUnique.Paper.Intro.Ssol.SmoothTestDensity
 import LeanPool.SolaUnique.Paper.Loads.Slices.UnitMass

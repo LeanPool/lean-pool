@@ -21,40 +21,6 @@ open scoped CompactlySupported
 
 namespace PLaplace.Paper.lemSeparation
 
-private theorem frontier_null {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) :
-    volume (frontier (Ω : Set (Fin n → ℝ))) = 0 := by
-  cases n with
-  | zero => rw [X8_frontier_zero, measure_empty]
-  | succ k =>
-    obtain ⟨m, Ψ, A, hcov, hch⟩ := exists_boundary_charts Ω hΩb hΩL
-    refine measure_mono_null (fun x hx => ?_) (measure_iUnion_null fun j =>
-      X8_geom_frontier (hch j).2.1 (by rw [(hch j).1]; exact (hch j).2.2.2.1))
-    obtain ⟨j, hj⟩ := mem_iUnion.mp (hcov hx)
-    exact mem_iUnion.mpr ⟨j, hj, hx⟩
-
-private theorem map_carrier_volume {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) :
-    (volume.comap (Subtype.val : ↥(P.carrier Ω) → Fin n → ℝ)).map Subtype.val =
-      volume.restrict (Ω : Set (Fin n → ℝ)) := by
-  cases P with
-  | dirichlet => exact map_comap_subtype_coe Ω.isOpen.measurableSet _
-  | neumann =>
-    change (volume.comap (Subtype.val : ↥(closure (Ω : Set (Fin n → ℝ))) → Fin n → ℝ)).map
-      Subtype.val = volume.restrict (Ω : Set (Fin n → ℝ))
-    rw [map_comap_subtype_coe isClosed_closure.measurableSet]
-    apply Measure.restrict_congr_set
-    have hz : ∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), x ∈ (frontier (Ω : Set (Fin n → ℝ)))ᶜ :=
-      ae_iff.mpr (by
-        change volume ((frontier (Ω : Set (Fin n → ℝ)))ᶜ)ᶜ = 0
-        rw [compl_compl]
-        exact frontier_null Ω hΩb hΩL)
-    filter_upwards [hz] with x hx
-    rw [mem_compl_iff, frontier, Ω.isOpen.interior_eq] at hx
-    exact ⟨fun h => not_not.mp fun h' => hx ⟨h, h'⟩, fun h => subset_closure h⟩
-
 private theorem factors_nonneg (a b : ℝ) :
     0 ≤ (balanceFactors a b).1 ∧ 0 ≤ (balanceFactors a b).2 := by
   unfold balanceFactors
@@ -154,19 +120,6 @@ private theorem balanced_test_limit {a b test : ℕ → ℝ} {a₀ b₀ test₀ 
     rw [h₀, mul_zero] at hmin
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hmin
       (fun _ => abs_nonneg _) hdom
-
-private theorem integral_via_part {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    {g : X → ℝ} (hg : Integrable g μ) (ψ : X → ℝ) :
-    (∫ x, ψ x ∂μ.withDensity (fun x => ENNReal.ofReal (g x))) =
-      ∫ x, ψ x * max (g x) 0 ∂μ := by
-  have hm : AEMeasurable (fun x => ENNReal.ofReal (g x)) μ :=
-    ENNReal.continuous_ofReal.measurable.comp_aemeasurable hg.aemeasurable
-  rw [integral_withDensity_eq_integral_toReal_smul₀ hm
-    (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
-  apply integral_congr_ae
-  exact Eventually.of_forall fun x => by
-    change (ENNReal.ofReal (g x)).toReal * ψ x = ψ x * max (g x) 0
-    rw [ENNReal.toReal_ofReal', mul_comm]
 
 open scoped BoundedContinuousFunction in
 private theorem integrate_density {X : Type*} [TopologicalSpace X] [MeasurableSpace X]

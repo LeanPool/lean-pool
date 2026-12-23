@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.ZeroExtension
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspaceIsClosed
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension

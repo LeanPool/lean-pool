@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.IsDMOPRenormalizedSolution
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 import LeanPool.SolaUnique.Library.DMOP.DiffuseData.Split

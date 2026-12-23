@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Measure.IsStrictlyConvergent
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 import LeanPool.SolaUnique.Library.Measure.SignedRadon.Variation
 import LeanPool.SolaUnique.Library.Measure.VagueCompactness.Subsequence

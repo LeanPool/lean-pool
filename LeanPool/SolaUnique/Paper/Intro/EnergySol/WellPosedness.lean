@@ -8,12 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.IsEnergyDirichletSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsEnergyNeumannSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Structure.SatisfiesGrowth
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.DMOP.ForwardLevels.Levels.RampTests
 import LeanPool.SolaUnique.Paper.Intro.Ssol.ExtendPairing
 import LeanPool.SolaUnique.Paper.Prelim.Energylem

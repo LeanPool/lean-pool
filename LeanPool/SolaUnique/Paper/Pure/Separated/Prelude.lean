@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.Sobolev.SmoothTests
 public import LeanPool.SolaUnique.Library.Measure.LocalSigned.Defs
 public import LeanPool.SolaUnique.Library.Measure.LocalSigned.Opens
@@ -16,8 +16,6 @@ public import LeanPool.SolaUnique.Paper.Intro.Datasol.SignedData
 public import LeanPool.SolaUnique.Paper.Pure.Cover
 public import LeanPool.SolaUnique.Paper.Pure.S1
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
-public import LeanPool.SolaUnique.Frozen.Solution.SatisfiesEnergyEquation
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 
@@ -29,6 +27,76 @@ open Filter MeasureTheory Topology
 open scoped ContDiff
 
 namespace PLaplace.Paper.propSeparated
+
+/-- A centered recession field restricts to an open subdomain. -/
+theorem restrict_recession {n : ℕ} {Ω Q : TopologicalSpace.Opens (Fin n → ℝ)}
+    (hQ : Q ≤ Ω) {p : ℝ} {hp : 2 < p} {hpn : p < n}
+    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
+    (hb : IsCenteredFieldWithRecessionRate Ω p hp hpn b) :
+    IsCenteredFieldWithRecessionRate Q p hp hpn b := by
+  have hμ := Measure.restrict_mono (μ := (volume : Measure (Fin n → ℝ))) hQ le_rfl
+  have carat : ∀ a, IsCaratheodory Ω a → IsCaratheodory Q a :=
+    fun _ ha => ⟨fun z => (ha.1 z).mono_measure hμ, ae_mono hμ ha.2⟩
+  obtain ⟨ν, Λ, hν, hνΛ, ⟨hbM, hbν, hbν1, hbΛ1, hbstr⟩,
+    A, E, rate, heq, hA, hE, hAhom, hbdd, hant, hnon, herr, hint⟩ := hb
+  exact ⟨ν, Λ, hν, hνΛ, ⟨carat _ hbM, hbν, hbν1, hbΛ1, ae_mono hμ hbstr⟩,
+    A, E, rate, fun x hx => heq x (hQ hx), carat _ hA, carat _ hE, ae_mono hμ hAhom,
+    hbdd, hant, hnon, ae_mono hμ herr, hint⟩
+
+/-- A separated patch admits a fixed sign with diffuse or polar limiting data. -/
+theorem restrict_patch_sign {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
+    (p : ℝ) [Fact (1 ≤ p)] (ms : Fin 2 → ℕ → Radon.LocalSigned Q) (m : Radon.LocalSigned Q)
+    (htype : (∃ i : Fin 4,
+      (∀ ι j, (if i = 0 ∨ i = 2 then (ms ι j).neg else (ms ι j).pos) = 0) ∧
+      (if i = 0 ∨ i = 2 then m.neg else m.pos) = 0 ∧
+      ((i = 0 ∨ i = 1) → ∀ E : Set Q, MeasurableSet E →
+        IsPolar p (Subtype.val '' E) → (if i = 0 ∨ i = 2 then m.pos else m.neg) E = 0) ∧
+      ((i = 2 ∨ i = 3) → ∃ E : Set Q, MeasurableSet E ∧
+        IsPolar p (Subtype.val '' E) ∧ (if i = 0 ∨ i = 2 then m.pos else m.neg) Eᶜ = 0)) ∨
+      (m.pos = 0 ∧ m.neg = 0 ∧ ∀ᶠ j in atTop, ∀ ι, (ms ι j).pos = 0 ∧ (ms ι j).neg = 0)) :
+    ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
+      (∀ D : TopologicalSpace.Opens (Fin n → ℝ), IsCompact (closure D.1) → closure D.1 ⊆ Q →
+        ∃ jD : ℕ, ∀ i : Fin 2, i.val < 2 → ∀ j : ℕ, jD ≤ j →
+          (σ = 1 → (ms i j).neg (Subtype.val ⁻¹' D.1) = 0) ∧
+          (σ = -1 → (ms i j).pos (Subtype.val ⁻¹' D.1) = 0)) ∧
+      ((∃ N : Set Q, MeasurableSet N ∧ IsPolar p (Subtype.val '' N) ∧
+          m.pos Nᶜ = 0 ∧ m.neg Nᶜ = 0) ∨
+        (∀ E : Set Q, MeasurableSet E → IsPolar p (Subtype.val '' E) →
+          m.pos E = 0 ∧ m.neg E = 0)) := by
+  rcases htype with ⟨i, hs, hzero, hd, hc⟩ | ⟨hpos, hneg, hev⟩
+  · refine ⟨separationSign i, ?_, ?_, ?_⟩
+    · unfold separationSign
+      split <;> simp
+    · intro D _ _
+      refine ⟨0, fun ι _ j _ => ?_⟩
+      have hz := hs ι j
+      by_cases hi : i = 0 ∨ i = 2
+      · rw [ite_eq_left hi] at hz
+        norm_num [separationSign, hi, hz]
+      · rw [ite_eq_right hi] at hz
+        norm_num [separationSign, hi, hz]
+    · fin_cases i
+      · have hd₀ := hd (by decide)
+        right
+        norm_num at hzero hd₀
+        exact fun E hE hpE => ⟨hd₀ E hE hpE, by simp [hzero]⟩
+      · have hd₁ := hd (by decide)
+        right
+        norm_num at hzero hd₁
+        exact fun E hE hpE => ⟨by simp [hzero], hd₁ E hE hpE⟩
+      · obtain ⟨E, hE, hpE, hz⟩ := hc (by decide)
+        left
+        norm_num at hzero hz
+        exact ⟨E, hE, hpE, hz, by simp [hzero]⟩
+      · obtain ⟨E, hE, hpE, hz⟩ := hc (by decide)
+        left
+        norm_num at hzero hz
+        exact ⟨E, hE, hpE, by simp [hzero], hz⟩
+  · obtain ⟨N, hN⟩ := eventually_atTop.1 hev
+    refine ⟨1, Or.inl rfl, fun D _ _ => ⟨N, fun ι _ j hj => ?_⟩, Or.inr ?_⟩
+    · norm_num [(hN j hj ι).2]
+    · intro E _ _
+      simp [hpos, hneg]
 
 /-- Euclidean distance to a set, with infinite distance to the empty set. -/
 noncomputable abbrev distanceTo {n : ℕ} (x : Fin n → ℝ) (A : Set (Fin n → ℝ)) : ENNReal :=

@@ -8,10 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
-public import LeanPool.SolaUnique.Frozen.Sobolev.ProblemTestSubmodule
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents
 import LeanPool.SolaUnique.Library.Classical.SobolevDual.LpDuality
 import LeanPool.SolaUnique.Library.DMOP.ForwardLevels.Dual

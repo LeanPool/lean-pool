@@ -10,7 +10,7 @@ module
 
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import Mathlib.Analysis.Calculus.Rademacher
-public import LeanPool.SolaUnique.Frozen.Sobolev.HasWeakGradient
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.Potential.SmoothCutoff
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph

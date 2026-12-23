@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Flux.L1
 public import LeanPool.SolaUnique.Paper.Prelim.SsecSuperharmonic
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Integral.Average
 import LeanPool.SolaUnique.Paper.Flux.Comp.TruncTest
 import LeanPool.SolaUnique.Paper.Prelim.Weak.Moments

@@ -24,9 +24,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.VectorChain.Chain
 public import LeanPool.SolaUnique.Library.Testing.LocalTesting.Defs
 public import LeanPool.SolaUnique.Library.Positive.Weak.Defs
 public import LeanPool.SolaUnique.Library.Positive.UpperTruncation.Defs
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import LeanPool.SolaUnique.Library.Common.Mollification

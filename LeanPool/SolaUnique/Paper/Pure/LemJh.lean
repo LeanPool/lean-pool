@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Pure.EqJh
 public import LeanPool.SolaUnique.Paper.Pure.S1
-public import LeanPool.SolaUnique.Frozen.Measure.IsStrictlyConvergent
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import LeanPool.SolaUnique.Library.Common.CoordinateGeometry

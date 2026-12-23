@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Excess.TEq
 public import LeanPool.SolaUnique.Paper.Excess.Trunc
-public import LeanPool.SolaUnique.Frozen.Solution.HasTruncatedTraces
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.ZeroTrace
 

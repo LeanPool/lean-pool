@@ -28,23 +28,6 @@ variable {n : ℕ} {Q Q' : TopologicalSpace.Opens (Fin n → ℝ)}
   {v₁ v₂ : (Fin n → ℝ) → ℝ} {H₁ H₂ : (Fin n → ℝ) → (Fin n → ℝ)}
   {u₁ u₂ : (Fin n → ℝ) → EReal} {cStar : ℝ} {m : Radon.LocalSigned Q}
 
-private theorem product_test {η : (Fin n → ℝ) → ℝ} (hc : Continuous η)
-    (hk : HasCompactSupport η) (hs : tsupport η ⊆ (Q' : Set (Fin n → ℝ)))
-    {w : unitInterval → ℝ} (hw : Continuous w) :
-    ∃ φ : C_c(↥Q' × unitInterval, ℝ), ∀ z, φ z = η z.1 * w z.2 := by
-  have hK : IsCompact ((Subtype.val : Q' → Fin n → ℝ) ⁻¹' tsupport η) := by
-    rw [Subtype.isCompact_iff, Set.image_preimage_eq_of_subset
-      (fun x hx => ⟨⟨x, hs hx⟩, rfl⟩)]
-    exact hk
-  refine ⟨⟨⟨fun z => η z.1 * w z.2,
-    (hc.comp (continuous_subtype_val.comp continuous_fst)).mul (hw.comp continuous_snd)⟩,
-    HasCompactSupport.of_support_subset_isCompact (hK.prod (isCompact_univ (X := unitInterval)))
-      ?_⟩, fun _ => rfl⟩
-  intro z hz
-  refine ⟨subset_tsupport _ ?_, Set.mem_univ _⟩
-  exact fun h => hz (show η z.1 * w z.2 = 0 by rw [h, zero_mul])
-
-
 private theorem difference_bound (hp : 2 < p) (u v : Fin n → ℝ) (t : ℝ) :
     len (u - v) ^ p ≤ 2 ^ (p - 1) *
       (2 ^ p * len ((1 - t) • u - t • v) ^ p + |2 * t - 1| ^ p * len (u + v) ^ p) := by

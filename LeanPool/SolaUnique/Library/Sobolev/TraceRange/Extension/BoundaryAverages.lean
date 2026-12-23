@@ -11,7 +11,7 @@ module
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Data.Nat.Factorial.DoubleFactorial
-public import LeanPool.SolaUnique.Frozen.Sobolev.HasWeakGradient
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 /-!
 # Averages with a boundary cutoff

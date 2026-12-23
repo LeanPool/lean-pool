@@ -21,9 +21,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Lipschitz
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
 public import LeanPool.SolaUnique.Library.Measure.SignedRadon.Vague
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Structure.IsCaratheodory
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspaceIsClosed
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
@@ -187,61 +185,14 @@ theorem DF4_exists_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} 
   rfl
 
 /-- The classes of `C^∞_c(Ω)` tests: the generating set of `zeroTraceSubspace Ω r`. -/
-@[expose] def df4Tests {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) :
+abbrev df4Tests {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) :
     Set (SobolevSpace Ω r) :=
-  {w | ∃ φ : (Fin n → ℝ) → ℝ,
-    ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) ∧
-    w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] φ ∧
-    (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-      fun x i => fderiv ℝ φ x (Pi.single i 1)}
+  PLaplace.smoothSobolevTests Ω r
 
 /-- The generating set of `zeroTraceSubspace` contains its span. -/
 theorem DF4_span_subset {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} :
-    (Submodule.span ℝ (df4Tests Ω r) : Set (SobolevSpace Ω r)) ⊆ df4Tests Ω r := by
-  intro v hv
-  induction hv using Submodule.span_induction with
-  | mem x hx => exact hx
-  | zero =>
-    refine ⟨0, contDiff_const, HasCompactSupport.zero, by simp, ?_, ?_⟩
-    · change ⇑(0 : SobolevSpace Ω r).value =ᵐ[_] _
-      exact Lp.coeFn_zero _ _ _
-    · filter_upwards [Lp.coeFn_zero (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
-        (volume.restrict (Ω : Set (Fin n → ℝ)))] with x hx
-      change WithLp.ofLp ((0 : Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
-        (volume.restrict (Ω : Set (Fin n → ℝ)))) x) = _
-      rw [hx]
-      funext i
-      simp
-  | add x y _ _ hx hy =>
-    obtain ⟨φ, hφ, hc, hs, hv, hg⟩ := hx
-    obtain ⟨ψ, hψ, hc', hs', hv', hg'⟩ := hy
-    refine ⟨fun z => φ z + ψ z, hφ.add hψ, hc.add hc',
-      (tsupport_add φ ψ).trans (Set.union_subset hs hs'), ?_, ?_⟩
-    · have e : (x + y).value = x.value + y.value := rfl
-      rw [e]
-      filter_upwards [Lp.coeFn_add x.value y.value, hv, hv'] with z h1 h2 h3
-      rw [h1, Pi.add_apply, h2, h3]
-    · have e : (x + y).grad = x.grad + y.grad := rfl
-      rw [e]
-      filter_upwards [Lp.coeFn_add x.grad y.grad, hg, hg'] with z h1 h2 h3
-      rw [h1, Pi.add_apply, WithLp.ofLp_add, h2, h3,
-        show (fun z => φ z + ψ z) = φ + ψ from rfl,
-        fderiv_add (hφ.differentiable (by simp) z) (hψ.differentiable (by simp) z)]
-      rfl
-  | smul c x _ hx =>
-    obtain ⟨φ, hφ, hc, hs, hv, hg⟩ := hx
-    refine ⟨fun z => c * φ z, contDiff_const.mul hφ, hc.mul_left,
-      tsupport_mul_subset_right.trans hs, ?_, ?_⟩
-    · have e : (c • x).value = c • x.value := rfl
-      rw [e]
-      filter_upwards [Lp.coeFn_smul c x.value, hv] with z h1 h2
-      rw [h1, Pi.smul_apply, h2, smul_eq_mul]
-    · have e : (c • x).grad = c • x.grad := rfl
-      rw [e]
-      filter_upwards [Lp.coeFn_smul c x.grad, hg] with z h1 h2
-      rw [h1, Pi.smul_apply, WithLp.ofLp_smul, h2,
-        fderiv_const_mul (hφ.differentiable (by simp) z)]
-      rfl
+    (Submodule.span ℝ (df4Tests Ω r) : Set (SobolevSpace Ω r)) ⊆ df4Tests Ω r :=
+  PLaplace.span_smoothSobolevTests_subset
 
 open Metric in
 /-- Convergence in the graph follows from convergence of values and of gradients. -/

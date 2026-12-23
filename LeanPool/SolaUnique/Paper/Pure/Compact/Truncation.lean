@@ -9,11 +9,9 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Pure.PureEq.WithLoad
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents
 public import LeanPool.SolaUnique.Paper.Prelim.Centered
-public import LeanPool.SolaUnique.Frozen.Sobolev.TraceSpace
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 import LeanPool.SolaUnique.Paper.Pure.Compact.DifferenceTest
 import LeanPool.SolaUnique.Library.Common.Sobolev.EnergyNorms

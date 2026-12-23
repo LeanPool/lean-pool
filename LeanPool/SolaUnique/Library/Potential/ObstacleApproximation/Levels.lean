@@ -11,7 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Measure.SignedRadon.Vague
 public import LeanPool.SolaUnique.Library.Measure.VagueCompactness.Subsequence
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 

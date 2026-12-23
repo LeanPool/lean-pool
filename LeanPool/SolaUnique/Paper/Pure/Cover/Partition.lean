@@ -11,7 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Common.EuclideanBalls
 public import LeanPool.SolaUnique.Paper.Pure.BPsi
 public import LeanPool.SolaUnique.Paper.Pure.Cover.SmoothPartition
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 /-! # Cover: Partition -/
 

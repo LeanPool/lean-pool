@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Flux.L1
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Paper.Prelim.EnergylemMeasure
 import LeanPool.SolaUnique.Library.Common.Flux
 import LeanPool.SolaUnique.Library.Common.Potential.SmoothCutoff

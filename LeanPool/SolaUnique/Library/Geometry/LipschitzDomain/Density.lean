@@ -11,7 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Geometry.ChartPullback.Defs
 public import LeanPool.SolaUnique.Library.Geometry.LipschitzDomain.Charts
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Basic.IsLipschitzDomain
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Real

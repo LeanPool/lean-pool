@@ -10,13 +10,11 @@ module
 
 public import LeanPool.SolaUnique.Paper.Existence.Bdry
 public import LeanPool.SolaUnique.Library.Capacity.Outer.Basic
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspaceIsClosed
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import LeanPool.SolaUnique.Paper.Prelim.Coercive.LowerBound
 public import LeanPool.SolaUnique.Paper.Prelim.Finite
 public import LeanPool.SolaUnique.Paper.Intro.R3.TraceTruncation
-public import LeanPool.SolaUnique.Frozen.Solution.IsEnergyDirichletSolution
-public import LeanPool.SolaUnique.Frozen.Solution.HasTruncatedTraces
 public import LeanPool.SolaUnique.Library.Common.Flux
 public import LeanPool.SolaUnique.Library.Common.Sobolev.Convergence
 public import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevGraph

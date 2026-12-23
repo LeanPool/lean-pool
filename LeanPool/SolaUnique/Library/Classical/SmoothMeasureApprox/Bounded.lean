@@ -12,8 +12,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.ZeroExtension
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Truncation
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Continuity
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv

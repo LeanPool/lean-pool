@@ -14,9 +14,7 @@ public import LeanPool.SolaUnique.Library.Classical.DualSeparation.Closure
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import LeanPool.SolaUnique.Library.Sobolev.WeakCompactness.Reflexive
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
-public import LeanPool.SolaUnique.Frozen.Measure.ProblemIsSmoothTest
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.Order.Filter.AtTopBot.Basic

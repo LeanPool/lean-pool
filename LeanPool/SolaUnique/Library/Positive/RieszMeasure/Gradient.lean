@@ -23,7 +23,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Lipschitz
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Defs
 public import LeanPool.SolaUnique.Library.Positive.Weak.Defs
 public import LeanPool.SolaUnique.Library.Positive.RieszMeasure.Defs
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Measure.Regular

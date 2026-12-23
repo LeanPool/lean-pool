@@ -8,9 +8,10 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.Potential.SmoothCutoff
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Defs
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # Compact support and local integrability estimates
@@ -257,4 +258,34 @@ theorem integrableOn_of_isCompact {n : ℕ} {F : Type*} [NormedAddCommGroup F]
     isFiniteMeasure_restrict.2 hL.measure_lt_top.ne
   exact h.integrable (by simpa using ENNReal.ofReal_le_ofReal hr)
 
+
+open Set in
+/-- A nonnegative eventual pointwise limit inherits an upper bound on its integrals. -/
+theorem fatou_comparison {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {A : α → ℝ} {a : Ici (1 : ℝ) → α → ℝ} {d : ℝ}
+    (ha : ∀ N, Integrable (a N) μ) (ha0 : ∀ N, 0 ≤ᵐ[μ] a N)
+    (hA0 : 0 ≤ᵐ[μ] A) (he : ∀ᵐ x ∂μ, ∀ᶠ N in atTop, a N x = A x)
+    (hl : Tendsto (fun N => ∫ x, a N x ∂μ) atTop (𝓝 d)) :
+    Integrable A μ ∧ ∫ x, A x ∂μ ≤ d := by
+  have hAm : AEStronglyMeasurable A μ :=
+    aestronglyMeasurable_of_tendsto_ae atTop (fun N => (ha N).aestronglyMeasurable)
+      (he.mono fun _ hx => tendsto_const_nhds.congr' (hx.mono fun _ h => h.symm))
+  have hd0 : 0 ≤ d := ge_of_tendsto' hl fun N => integral_nonneg_of_ae (ha0 N)
+  have he' : (fun x => liminf (fun N => ENNReal.ofReal (a N x)) atTop)
+      =ᵐ[μ] (fun x => ENNReal.ofReal (A x)) :=
+    he.mono fun x hx => (tendsto_const_nhds.congr' (hx.mono fun _ h => congrArg ENNReal.ofReal
+        h.symm)).liminf_eq
+  have hfat := lintegral_liminf_le' (μ := μ) (u := (atTop : Filter (Ici (1 : ℝ))))
+    (f := fun N x => ENNReal.ofReal (a N x)) (fun N => (ha N).aemeasurable.ennreal_ofReal)
+  have hu : ∫⁻ x, ENNReal.ofReal (A x) ∂μ ≤ ENNReal.ofReal d := by
+    refine (lintegral_congr_ae he'.symm).trans_le (hfat.trans_eq ?_)
+    have heq (N : Ici (1 : ℝ)) : (∫⁻ x, ENNReal.ofReal (a N x) ∂μ) =
+        ENNReal.ofReal (∫ x, a N x ∂μ) := (ofReal_integral_eq_lintegral_ofReal (ha N) (ha0 N)).symm
+    simp_rw [heq]
+    exact (ENNReal.continuous_ofReal.continuousAt.tendsto.comp hl).liminf_eq
+  have hAi : Integrable A μ :=
+    ⟨hAm, (hasFiniteIntegral_iff_ofReal hA0).2 (hu.trans_lt ENNReal.ofReal_lt_top)⟩
+  refine ⟨hAi, ?_⟩
+  rw [← ofReal_integral_eq_lintegral_ofReal hAi hA0] at hu
+  exact (ENNReal.ofReal_le_ofReal_iff hd0).1 hu
 end PLaplace

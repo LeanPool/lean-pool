@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Pure.PureEq.UnitBump
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Classical.DualSeparation.SmoothLoads
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.LiminfLimsup

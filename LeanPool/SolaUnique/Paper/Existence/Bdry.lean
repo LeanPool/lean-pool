@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Existence.DU
-public import LeanPool.SolaUnique.Frozen.Sobolev.TraceSpace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import LeanPool.SolaUnique.Paper.Existence.Bdry.Trace
 public import LeanPool.SolaUnique.Paper.Existence.Bdry.Comparison

@@ -11,8 +11,7 @@ module
 public import LeanPool.SolaUnique.Paper.Prelim.SsecSuperharmonic
 public import LeanPool.SolaUnique.Library.Positive.RieszMeasure.Defs
 public import LeanPool.SolaUnique.Library.Common.EuclideanBalls
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousOn
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Function.EssSup
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 

@@ -17,9 +17,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.MeyersSerrin
 public import LeanPool.SolaUnique.Library.Capacity.Outer.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousRep
-public import LeanPool.SolaUnique.Frozen.Capacity.QuasiEverywhereOn
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure

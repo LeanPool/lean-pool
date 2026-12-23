@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Capacity.Outer.Basic
 public import LeanPool.SolaUnique.Library.Capacity.Outer.Union
-public import LeanPool.SolaUnique.Frozen.Measure.IsCapacitaryDecomposition
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
 

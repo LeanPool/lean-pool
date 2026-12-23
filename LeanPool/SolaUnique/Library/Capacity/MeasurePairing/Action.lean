@@ -21,8 +21,7 @@ public import LeanPool.SolaUnique.Library.Capacity.Outer.Basic
 public import LeanPool.SolaUnique.Library.Potential.WolffEnergyDual.Defs
 public import LeanPool.SolaUnique.Library.Potential.WolffEnergyDual.TestDensity
 public import LeanPool.SolaUnique.Library.Measure.SignedRadon.Positive
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousRep
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics

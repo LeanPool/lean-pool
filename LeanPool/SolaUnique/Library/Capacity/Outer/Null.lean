@@ -16,7 +16,7 @@ public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.BoundedPoincare
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Lipschitz
 public import LeanPool.SolaUnique.Library.Sobolev.Product.CompactSupport
 public import LeanPool.SolaUnique.Library.Sobolev.Product.Multiplier
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Geometry.Manifold.PartitionOfUnity

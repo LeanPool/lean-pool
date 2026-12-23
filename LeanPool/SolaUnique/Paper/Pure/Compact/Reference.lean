@@ -11,7 +11,7 @@ module
 public import LeanPool.SolaUnique.Paper.Pure.Compact.ReferenceNorm
 public import LeanPool.SolaUnique.Paper.Pure.Stablem
 public import LeanPool.SolaUnique.Paper.Pure.PureEq.UnitBump
-public import LeanPool.SolaUnique.Frozen.Solution.IsNeumannBalanced
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Paper.Prelim.Energylem.Neumann
 import LeanPool.SolaUnique.Paper.Prelim.Energylem.Dirichlet
 import LeanPool.SolaUnique.Paper.Intro.Assec.Exponents.Spec

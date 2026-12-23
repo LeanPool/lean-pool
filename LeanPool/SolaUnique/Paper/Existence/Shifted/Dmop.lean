@@ -10,7 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Existence.Lift2
 public import LeanPool.SolaUnique.Paper.Prelim.DMOPStructure
-public import LeanPool.SolaUnique.Frozen.Solution.IsDMOPRenormalizedSolution
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.Common.Flux
 import LeanPool.SolaUnique.Library.DMOP.DiffuseData.Split
 import LeanPool.SolaUnique.Library.DMOP.Existence.Tail

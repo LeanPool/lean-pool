@@ -9,8 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Existence.Lift2
-public import LeanPool.SolaUnique.Frozen.Solution.IsDMOPRenormalizedSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsAbsoluteRenormalizedDirichletSolution
+public import LeanPool.SolaUnique.Frozen.Definitions
 
 public import LeanPool.SolaUnique.Paper.Existence.Lift.Step1
 public import LeanPool.SolaUnique.Paper.Existence.Lift.Step2

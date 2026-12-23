@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.Common.Sobolev.Truncation
 import LeanPool.SolaUnique.Library.Sobolev.DomainEmbedding.MeanPoincare
 import Mathlib.Analysis.SpecificLimits.Basic

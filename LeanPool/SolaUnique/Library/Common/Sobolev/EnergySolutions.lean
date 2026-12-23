@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.Flux
 public import LeanPool.SolaUnique.Library.Common.Sobolev.NormIntegrals
 public import Mathlib.Analysis.Normed.Module.Dual

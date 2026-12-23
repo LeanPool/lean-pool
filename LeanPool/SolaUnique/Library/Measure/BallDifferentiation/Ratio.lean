@@ -11,7 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Measure.BallDifferentiation.Defs
 public import LeanPool.SolaUnique.Library.Measure.BallDifferentiation.Metric
 public import LeanPool.SolaUnique.Library.Measure.BallDifferentiation.GoodRadii
-public import LeanPool.SolaUnique.Frozen.Basic.Len
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.Covering.Besicovitch
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.Topology.Sets.Opens

@@ -24,20 +24,8 @@ open scoped ContDiff
 
 namespace PLaplace.Paper.lemSeparation
 
-private theorem frontier_null {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) :
-    volume (frontier (Ω : Set (Fin n → ℝ))) = 0 := by
-  cases n with
-  | zero => rw [X8_frontier_zero, measure_empty]
-  | succ k =>
-    obtain ⟨m, Ψ, A, hcov, hch⟩ := exists_boundary_charts Ω hΩb hΩL
-    refine measure_mono_null (fun x hx => ?_) (measure_iUnion_null fun j =>
-      X8_geom_frontier (hch j).2.1 (by rw [(hch j).1]; exact (hch j).2.2.2.1))
-    obtain ⟨j, hj⟩ := mem_iUnion.mp (hcov hx)
-    exact mem_iUnion.mpr ⟨j, hj, hx⟩
-
-private theorem map_carrier_volume {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+/-- The carrier measure pushes forward to the domain volume. -/
+theorem map_carrier_volume {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) :
     (volume.comap (Subtype.val : ↥(P.carrier Ω) → Fin n → ℝ)).map Subtype.val =
@@ -53,7 +41,7 @@ private theorem map_carrier_volume {n : ℕ} (P : Problem) (Ω : TopologicalSpac
       ae_iff.mpr (by
         change volume ((frontier (Ω : Set (Fin n → ℝ)))ᶜ)ᶜ = 0
         rw [compl_compl]
-        exact frontier_null Ω hΩb hΩL)
+        exact lipschitz_frontier_null Ω hΩb hΩL)
     filter_upwards [hz] with x hx
     rw [mem_compl_iff, frontier, Ω.isOpen.interior_eq] at hx
     exact ⟨fun h => not_not.mp fun h' => hx ⟨h, h'⟩, fun h => subset_closure h⟩
@@ -82,7 +70,8 @@ private theorem density_jordan {X : Type*} [MeasurableSpace X] (μ : Measure X)
   · exact withDensity_congr_ae (hgg.symm.fun_comp ENNReal.ofReal)
   · exact withDensity_congr_ae (hgg.symm.fun_comp fun a => ENNReal.ofReal (-a))
 
-private theorem integral_via_part {X : Type*} [MeasurableSpace X] (μ : Measure X)
+/-- An integral of a restricted signed measure is an integral on its part. -/
+theorem integral_via_part {X : Type*} [MeasurableSpace X] (μ : Measure X)
     {g : X → ℝ} (hg : Integrable g μ) (ψ : X → ℝ) :
     (∫ x, ψ x ∂μ.withDensity (fun x => ENNReal.ofReal (g x))) =
       ∫ x, ψ x * max (g x) 0 ∂μ := by

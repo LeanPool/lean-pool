@@ -13,6 +13,8 @@ public import LeanPool.SolaUnique.Paper.Pure.Separation.Neighborhoods.Spec
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import LeanPool.SolaUnique.Frozen.Definitions
+import LeanPool.SolaUnique.Library.Common.CoordinateGeometry
 
 /-! # Patch: Whole Weak -/
 
@@ -220,6 +222,39 @@ theorem lem_patch.whole_weak {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n) (P :
     tendsto_const_nhds.mul ((hf ι).convergence i φ))).congr' ?_
   filter_upwards [hsum] with j hj using hj.symm
 
+
+/-- An energy equation with zero load gives a continuous energy pairing for its datum. -/
+theorem carrier_density_energy {n : ℕ} (P : Problem)
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (ζ : SignedMeasure ↥(P.carrier Ω)) (U : SobolevSpace Ω p)
+    (hU : SatisfiesEnergyEquation P Ω hΩb hΩL p b ζ 0 U) :
+    IsEnergyMeasure P Ω hΩb p ζ := by
+  obtain ⟨L, hL, _⟩ := hU
+  let ns : NormedSpace ℝ ↥(P.testSubmodule Ω p) := SubmoduleClass.toNormedSpace (P.testSubmodule
+      Ω p)
+  obtain ⟨C, _, hC⟩ := @ContinuousLinearMap.bound _ _ _ _ _ _ _ _ ns _ _ _ L
+  refine ⟨C, fun φ hφ => ?_⟩
+  obtain ⟨w, hw, hi, hEq⟩ := hL φ hφ
+  refine ⟨w, hw, hi, ?_⟩
+  rw [← hEq, ← Real.norm_eq_abs]
+  exact hC w
+
+/-- Each compact carrier is contained in its separation neighborhood. -/
+theorem intersect_source_neighborhood {n : ℕ} (P : Problem)
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    (K : Fin 4 → Set ↥(P.carrier Ω)) (hK : ∀ i, IsCompact (K i))
+    (hdisj : Pairwise (Disjoint on K)) (l : Fin 4) :
+    K l ⊆ separationNbhd P Ω K hK hdisj l := by
+  intro x hx
+  have hp := (separationNbhd_spec P Ω K hK hdisj).1
+  change (⨅ y ∈ K l, ENNReal.ofReal (len ((x : Fin n → ℝ) - (y : Fin n → ℝ)))) <
+    separationGap P Ω K hK hdisj / 3
+  calc
+    _ ≤ ENNReal.ofReal (len ((x : Fin n → ℝ) - (x : Fin n → ℝ))) := iInf₂_le x hx
+    _ = 0 := by rw [sub_self, ← norm_toLp_eq_len, WithLp.toLp_zero, norm_zero, ENNReal.ofReal_zero]
+    _ < _ := ENNReal.div_pos hp.ne' (by norm_num)
 end PLaplace.Paper
 
 end

@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Basic.ProblemCarrier
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
 public import LeanPool.SolaUnique.Paper.Pure.PureEq.UnitBump
 public import Mathlib.MeasureTheory.VectorMeasure.Operations

@@ -43,7 +43,8 @@ noncomputable def localMass
   m.pos.comap (Set.inclusion (show (Q' : Set (Fin n → ℝ)) ⊆ Q from
     subset_closure.trans hset.closure_subset))
 
-private theorem product_test {η : (Fin n → ℝ) → ℝ} (hc : Continuous η)
+/-- A product of compactly supported tests on the two factors gives a compactly supported test. -/
+theorem product_test {η : (Fin n → ℝ) → ℝ} (hc : Continuous η)
     (hk : HasCompactSupport η) (hs : tsupport η ⊆ (Q' : Set (Fin n → ℝ)))
     {w : unitInterval → ℝ} (hw : Continuous w) :
     ∃ φ : C_c(↥Q' × unitInterval, ℝ), ∀ z, φ z = η z.1 * w z.2 := by
@@ -59,7 +60,8 @@ private theorem product_test {η : (Fin n → ℝ) → ℝ} (hc : Continuous η)
   refine ⟨subset_tsupport _ ?_, Set.mem_univ _⟩
   exact fun h => hz (show η z.1 * w z.2 = 0 by rw [h, zero_mul])
 
-private theorem cutoff_bound (N : Set.Ici (1 : ℝ)) (s : ℝ) :
+/-- The scalar cutoffs at admissible heights take values between zero and one. -/
+theorem cutoff_bound (N : Set.Ici (1 : ℝ)) (s : ℝ) :
     ‖evenCutoffN N (zero_lt_one.trans_le N.2) s‖ ≤ 1 := by
   have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
   have h (x : ℝ) : 0 ≤ ramp N N hN x ∧ ramp N N hN x ≤ 1 :=
@@ -68,7 +70,8 @@ private theorem cutoff_bound (N : Set.Ici (1 : ℝ)) (s : ℝ) :
   unfold evenCutoffN evenCutoff
   constructor <;> linarith [(h s).1, (h s).2, (h (-s)).1, (h (-s)).2]
 
-private theorem cutoff_limit {α : Type*} [MeasurableSpace α] {μ : Measure α}
+/-- The cutoff integrals converge to the corresponding uncut integral. -/
+theorem cutoff_limit {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {s : ℕ → Set.Ici (1 : ℝ)} (hs : Tendsto s atTop atTop)
     {f S : α → ℝ} (hi : Integrable f μ)
     (hχ : ∀ j, AEStronglyMeasurable
@@ -87,7 +90,8 @@ private theorem cutoff_limit {α : Type*} [MeasurableSpace α] {μ : Measure α}
       rw [norm_mul]
       exact mul_le_of_le_one_left (norm_nonneg _) (cutoff_bound _ _)
 
-private theorem smul_dot (a : ℝ) (u v : Fin n → ℝ) : dot (a • u) v = a * dot u v := by
+/-- The dot product is homogeneous in its first argument. -/
+theorem smul_dot (a : ℝ) (u v : Fin n → ℝ) : dot (a • u) v = a * dot u v := by
   simp only [dot, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc]
 
 private theorem cutoff_eq {α : Type*} [MeasurableSpace α] {μ : Measure α}

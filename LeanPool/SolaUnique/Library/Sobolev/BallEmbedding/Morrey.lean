@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.Sobolev.BallEmbedding.Defs
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.MeyersSerrin
-public import LeanPool.SolaUnique.Frozen.Basic.Len
-public import LeanPool.SolaUnique.Frozen.Sobolev.ZeroTraceSubspace
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic

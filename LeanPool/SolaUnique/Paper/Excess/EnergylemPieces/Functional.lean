@@ -9,7 +9,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 module
 
 public import LeanPool.SolaUnique.Paper.Excess.EnergylemPieces.BorelRepresentative
-public import LeanPool.SolaUnique.Frozen.Capacity.IsQuasiContinuousRep
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Classical.ConvexMinimum
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 

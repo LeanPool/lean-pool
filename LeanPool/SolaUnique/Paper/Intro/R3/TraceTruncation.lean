@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Sobolev.TraceSpace
-public import LeanPool.SolaUnique.Frozen.Basic.Trunc
+public import LeanPool.SolaUnique.Frozen.Definitions
 import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Truncation
 import LeanPool.SolaUnique.Library.Sobolev.Trace.Calculus
 import LeanPool.SolaUnique.Paper.Intro.Assec.TraceIdentification

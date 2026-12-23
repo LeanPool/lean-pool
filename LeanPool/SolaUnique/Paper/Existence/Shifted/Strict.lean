@@ -8,8 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Measure.IsStrictlyConvergent
-public import LeanPool.SolaUnique.Frozen.Solution.IsDMOPRenormalizedSolution
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
 import LeanPool.SolaUnique.Paper.Prelim.CapDec.Carriers
 import LeanPool.SolaUnique.Paper.Prelim.Strict.LowerSemicontinuity

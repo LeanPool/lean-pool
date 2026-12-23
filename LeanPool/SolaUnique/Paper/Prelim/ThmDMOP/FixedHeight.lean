@@ -8,7 +8,7 @@ Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
 
 module
 
-public import LeanPool.SolaUnique.Frozen.Solution.IsDMOPRenormalizedSolution
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
 import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.LimitOfTruncations
 import LeanPool.SolaUnique.Library.DMOP.ForwardLevels.Levels

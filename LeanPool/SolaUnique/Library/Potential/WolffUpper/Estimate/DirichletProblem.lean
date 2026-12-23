@@ -11,6 +11,7 @@ module
 public import LeanPool.SolaUnique.Library.Positive.Weak.Defs
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import LeanPool.SolaUnique.Library.Common.Potential.PenaltyOperator
+import LeanPool.SolaUnique.Library.Common.ScalarComposition
 
 /-!
 # The homogeneous Dirichlet problem
@@ -30,29 +31,8 @@ open _root_.PLaplace.Positive
 open scoped ENNReal NNReal
 
 theorem WU2_young_split {p a y M : ℝ} (hp : 1 < p) (ha : 0 ≤ a) (hy : 0 ≤ y) (hM : 0 < M) :
-    a ^ (p - 1) * y ≤ a ^ p / M + M ^ (p - 1) * y ^ p := by
-  have hp0 : 0 ≤ p - 1 := by linarith
-  have hsplit : ∀ z : ℝ, 0 ≤ z → z ^ p = z ^ (p - 1) * z := fun z hz => by
-    rw [← Real.rpow_add_one' hz (by linarith), sub_add_cancel]
-  rcases le_or_gt y (a / M) with h | h
-  · have h1 : a ^ (p - 1) * y ≤ a ^ (p - 1) * (a / M) :=
-      mul_le_mul_of_nonneg_left h (Real.rpow_nonneg ha _)
-    have h2 : a ^ (p - 1) * (a / M) = a ^ p / M := by
-      rw [hsplit a ha]
-      ring
-    have h3 : 0 ≤ M ^ (p - 1) * y ^ p :=
-      mul_nonneg (Real.rpow_nonneg hM.le _) (Real.rpow_nonneg hy _)
-    linarith
-  · have hay : a ≤ M * y := by
-      have := (div_lt_iff₀ hM).1 h
-      linarith
-    have h1 : a ^ (p - 1) ≤ (M * y) ^ (p - 1) := Real.rpow_le_rpow ha hay hp0
-    have h2 : (M * y) ^ (p - 1) * y = M ^ (p - 1) * y ^ p := by
-      rw [Real.mul_rpow hM.le hy, hsplit y hy]
-      ring
-    have h3 : a ^ (p - 1) * y ≤ (M * y) ^ (p - 1) * y := mul_le_mul_of_nonneg_right h1 hy
-    have h4 : 0 ≤ a ^ p / M := div_nonneg (Real.rpow_nonneg ha _) hM.le
-    linarith
+    a ^ (p - 1) * y ≤ a ^ p / M + M ^ (p - 1) * y ^ p :=
+  young_div hp ha hy hM
 
 theorem WU2_exists_dirichlet_operator {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (hp1 : 1 < p) {ν Λ : ℝ} (hΛ : 0 ≤ Λ)

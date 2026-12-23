@@ -12,7 +12,7 @@ public import LeanPool.SolaUnique.Paper.Prelim.EnergylemMeasure
 public import LeanPool.SolaUnique.Paper.Prelim.Qc.BorelVersion
 public import LeanPool.SolaUnique.Paper.Prelim.Ramps.Spec
 public import LeanPool.SolaUnique.Paper.Excess.A0.Calculus
-public import LeanPool.SolaUnique.Frozen.Solution.SatisfiesEnergyEquation
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.Common.ZeroTraceTruncation
 public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.ZeroTrace
 public import LeanPool.SolaUnique.Library.Sobolev.Product.BoundedZero

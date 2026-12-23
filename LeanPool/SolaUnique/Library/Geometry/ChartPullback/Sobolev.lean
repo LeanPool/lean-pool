@@ -14,8 +14,7 @@ public import LeanPool.SolaUnique.Library.Geometry.ChartPullback.Integral
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.Graph
 public import LeanPool.SolaUnique.Library.Sobolev.Weak.MeyersSerrin
 public import LeanPool.SolaUnique.Library.Sobolev.ACL.Boxes
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceValue
-public import LeanPool.SolaUnique.Frozen.Sobolev.SobolevSpaceGrad
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue

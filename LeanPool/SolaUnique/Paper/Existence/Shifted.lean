@@ -10,11 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Paper.Existence.Lift2
 public import LeanPool.SolaUnique.Paper.Prelim.DMOPStructure
-public import LeanPool.SolaUnique.Frozen.Solution.IsDMOPRenormalizedSolution
-public import LeanPool.SolaUnique.Frozen.Solution.IsEnergyDirichletSolution
-public import LeanPool.SolaUnique.Frozen.Measure.IsEnergyMeasure
-public import LeanPool.SolaUnique.Frozen.Measure.IsStrictlyConvergent
-public import LeanPool.SolaUnique.Frozen.Sobolev.MemSobolev
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import LeanPool.SolaUnique.Library.DMOP.Predicates.Defs
 public import LeanPool.SolaUnique.Paper.Existence.Shifted.Dmop
 public import LeanPool.SolaUnique.Paper.Existence.Shifted.Energy

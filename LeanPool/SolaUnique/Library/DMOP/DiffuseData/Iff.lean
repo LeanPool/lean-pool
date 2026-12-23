@@ -10,8 +10,7 @@ module
 
 public import LeanPool.SolaUnique.Library.DMOP.DiffuseData.Diffuse
 public import LeanPool.SolaUnique.Library.DMOP.DiffuseData.Representation
-public import LeanPool.SolaUnique.Frozen.Capacity.IsPolar
-public import LeanPool.SolaUnique.Frozen.Basic.Dot
+public import LeanPool.SolaUnique.Frozen.Definitions
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 

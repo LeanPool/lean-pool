@@ -26,6 +26,7 @@ import LeanPool.SolaUnique.Library.DMOP.ForwardLevels.Levels.RampTests
 import LeanPool.SolaUnique.Library.DMOP.Existence.Tail.ProductTests
 import LeanPool.SolaUnique.Library.Measure.SignedRadon.Dual
 import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
+import LeanPool.SolaUnique.Library.Measure.SignedRadon.Variation
 
 /-! # Level: Step1 -/
 
@@ -443,41 +444,6 @@ private theorem positive_limit_from_dense {X I : Type*} [MetricSpace X] [Locally
         unfold δ
         field_simp
       nlinarith
-
-private theorem split_upper_restriction {X : Type*} [MeasurableSpace X] {f : X → ℝ}
-    (hf : Measurable f) {l k : ℝ} (hl : 0 ≤ l) (hk : l < k)
-    (m mstar : SignedMeasure X)
-    (hm : m.restrict {x | |f x| < k} = mstar.restrict {x | |f x| < k}) :
-    m.restrict {x | l < f x} =
-      mstar.restrict {x | l < f x ∧ f x < k} + m.restrict {x | k ≤ f x} := by
-  let A := {x | l < f x}
-  let B := {x | l < f x ∧ f x < k}
-  let C := {x | k ≤ f x}
-  let D := {x | |f x| < k}
-  have hA : MeasurableSet A := measurableSet_lt measurable_const hf
-  have hB : MeasurableSet B := hA.inter (measurableSet_lt hf measurable_const)
-  have hC : MeasurableSet C := measurableSet_le measurable_const hf
-  have hD : MeasurableSet D := measurableSet_lt (continuous_abs.measurable.comp hf) measurable_const
-  have hBD : B ⊆ D := fun x hx => abs_lt.2 ⟨by linarith [hx.1], hx.2⟩
-  have hAB : A = B ∪ C := by
-    ext x
-    change l < f x ↔ (l < f x ∧ f x < k) ∨ k ≤ f x
-    constructor
-    · intro hx
-      rcases lt_or_ge (f x) k with h | h
-      · exact Or.inl ⟨hx, h⟩
-      · exact Or.inr h
-    · rintro (h | h)
-      · exact h.1
-      · exact hk.trans_le h
-  have hDisj : Disjoint B C := Set.disjoint_left.2 fun _ hx hxc => hx.2.not_ge hxc
-  have hBrest : m.restrict B = mstar.restrict B := by
-    have h := congrArg (fun s : SignedMeasure X => s.restrict B) hm
-    change (m.restrict D).restrict B = (mstar.restrict D).restrict B at h
-    simpa [VectorMeasure.restrict_restrict, hD, hB, Set.inter_eq_left.2 hBD,
-      Set.inter_eq_right.2 hBD] using h
-  change m.restrict A = mstar.restrict B + m.restrict C
-  rw [hAB, VectorMeasure.restrict_union hDisj hB hC, hBrest]
 
 private theorem level_ramp_identity {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -978,7 +944,7 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
   refine ⟨hav.1.congr hFderiv, ?_⟩
   have hsplit : (m k).restrict {x : X | (ℓ : ℝ) < ut x} =
       mstar.restrict {x : X | (ℓ : ℝ) < ut x ∧ ut x < k} + (m k).restrict {x : X | k ≤ ut x} :=
-    split_upper_restriction (_hutm.comp measurable_subtype_coe) hℓ₀ hk (m k) mstar
+    Radon.split_upper_restriction (_hutm.comp measurable_subtype_coe) hℓ₀ hk (m k) mstar
       (_hmstar k (hℓ₀.trans_lt hk))
   have hfi (s : SignedMeasure X) : s.Integrable (fun x : X => φ x) := by
     rw [VectorMeasure.Integrable, ← SignedMeasure.totalVariation_eq_variation]
