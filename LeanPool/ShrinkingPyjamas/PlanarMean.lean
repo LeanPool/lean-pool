@@ -141,10 +141,15 @@ lemma tendsto_sincAvg_mul (ω : ℂ) :
 /-- Finite complex-exponential representation of a real-valued planar trigonometric polynomial
 `P : ℂ → ℝ` (`PROOF.md`, Lemma 5). -/
 structure TrigRep (P : ℂ → ℝ) where
+  /-- Index type of the frequency terms, allowing repeated frequencies. -/
   idx : Type
+  /-- Finiteness of the index type. -/
   fintypeIdx : Fintype idx
+  /-- Real coefficient attached to each term. -/
   a : idx → ℝ
+  /-- Complex frequency for each term. -/
   ω : idx → ℂ
+  /-- The finite exponential expansion represents the function pointwise. -/
   eval_eq : ∀ z : ℂ, (P z : ℂ) =
     @Finset.sum idx ℂ _ (@Finset.univ idx fintypeIdx) (fun α ↦
       (a α : ℂ) * Complex.exp (((2 * Real.pi * (ω α * z).re : ℝ) : ℂ) * Complex.I))
