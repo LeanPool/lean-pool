@@ -82,7 +82,7 @@ lemma eval_one (R : List ℚ) (d h : ℕ) : Eval R d h 1 := by
   have ht : |(1 : ℤ)| ≤ 2 ^ h := by
     rw [abs_one]
     exact one_le_pow₀ (by norm_num)
-  simpa using constant R d h ht
+  simpa using eval_integer R d h ht
 
 open Classical in
 lemma eval_adjoin (t : ℚ) (hD : 0 < D) (hx : Eval R D D s) :
@@ -97,7 +97,7 @@ lemma eval_adjoin (t : ℚ) (hD : 0 < D) (hx : Eval R D D s) :
     rw [ite_eq_right h0]
     split
     · exact eval_one ..
-    · simpa using constant R (D - i) D (a := 0) (by simp)
+    · simpa using eval_integer R (D - i) D (a := 0) (by simp)
   · rw [sum_range_succ, sum_eq_single_of_mem 0 (mem_range.mpr hD)]
     · simp [c, hD.ne']
     · intro i hi h0

@@ -28,7 +28,7 @@ variable {R : List ℚ} {s t r x y : ℚ} {b n d D h H c : ℕ}
 
 open Classical in
 lemma zero_eval (R : List ℚ) (d h : ℕ) : Eval R d h 0 := by
-  simpa using constant R d h (a := 0) (by simp)
+  simpa using eval_integer R d h (a := 0) (by simp)
 
 open Classical in
 lemma grow_eval (he : Eval R d h x) (hd : d ≤ D) (hh : h ≤ H) :

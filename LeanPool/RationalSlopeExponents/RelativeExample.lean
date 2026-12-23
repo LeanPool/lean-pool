@@ -40,7 +40,7 @@ private lemma two_height {d : ℕ} {x : ℚ} (h : Represents [2] d d x) :
 
 private lemma over_one {r x : ℚ} {d : ℕ} (hx : Eval [r] d d x) :
     QuotientAt [r] x d := by
-  have b := Total.constant [r] d d (a := 1) (by
+  have b := Total.eval_integer [r] d d (a := 1) (by
     rw [abs_one]; exact one_le_pow₀ (by decide : (1 : ℤ) ≤ 2))
   refine ⟨x, 1, eval_iff.mp hx, eval_iff.mp ?_, one_ne_zero, by simp⟩
   simpa using b

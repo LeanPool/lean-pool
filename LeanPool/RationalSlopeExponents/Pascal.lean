@@ -57,7 +57,7 @@ lemma degree_zero (hx : Eval R 0 h s) : Eval [] 0 h s := by
     obtain ⟨t, a, ht, ha, rfl⟩ := hx
     have hh : t = 0 ∨ t = 1 := by omega
     rcases hh with rfl | rfl
-    · simpa using constant [] 0 h (a := 0) (by simp)
+    · simpa using eval_integer [] 0 h (a := 0) (by simp)
     · simpa using ih (ha 0 (by decide))
 
 open Classical in
@@ -68,8 +68,8 @@ lemma split_eval (hx : Eval (r :: R) (d + 1) h s) :
   cases t with
   | zero =>
     refine ⟨0, 0, ?_, ?_, by simp⟩
-    · simpa using constant R (d + 1) h (a := 0) (by simp)
-    · simpa using constant (r :: R) d h (a := 0) (by simp)
+    · simpa using eval_integer R (d + 1) h (a := 0) (by simp)
+    · simpa using eval_integer (r :: R) d h (a := 0) (by simp)
   | succ t =>
     refine ⟨a 0, ∑ i ∈ range t, r ^ i * a (i + 1), by simpa using ha 0 (by omega), ?_, ?_⟩
     · rw [Eval]

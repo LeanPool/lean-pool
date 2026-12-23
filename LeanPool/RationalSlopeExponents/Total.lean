@@ -410,7 +410,7 @@ theorem lower (hc : PositiveComplexity R s D) (ha : Admissible R s σ) :
   have h3 : (D : ℝ) ≤ 3 * ((D / 2 : ℕ) : ℝ) := by exact_mod_cast (show D ≤ 3 * (D / 2) by omega)
   linarith [mul_le_mul_of_nonneg_left h3 (show 0 ≤ 2 - σ by linarith)]
 
-lemma constant (R : List ℚ) (d h : ℕ) {a : ℤ} (ha : |a| ≤ (2 : ℤ) ^ h) :
+lemma eval_integer (R : List ℚ) (d h : ℕ) {a : ℤ} (ha : |a| ≤ (2 : ℤ) ^ h) :
     Eval R d h (a : ℚ) := by
   induction R generalizing d with
   | nil => rw [Eval]; exact ⟨a, ha, rfl⟩
@@ -433,8 +433,9 @@ lemma ratio_exists (R : List ℚ) (s : ℚ) : ∃ D, 0 < D ∧ Ratio R s D := by
     apply le_trans _ h
     rw [abs_of_nonneg (by positivity)]
     exact_mod_cast Nat.le_add_left _ _
-  refine ⟨u, by unfold u; omega, s.num, s.den, constant R _ _ hn, ?_, hq, (Rat.num_div_den s).symm⟩
-  simpa using constant R u u hd
+  refine ⟨u, by unfold u; omega, s.num, s.den,
+    eval_integer R _ _ hn, ?_, hq, (Rat.num_div_den s).symm⟩
+  simpa using eval_integer R u u hd
 
 theorem complexity_exists (R : List ℚ) (s : ℚ) : ∃ D, PositiveComplexity R s D := by
   classical
@@ -471,8 +472,8 @@ theorem from_nonnegative (hc : Complexity R s D) (h₀ : s ≠ 0) (h₁ : s ≠ 
     refine ⟨by decide, ?_, fun d hp hl ↦ by omega⟩
     change Ratio R (-1) 1
     refine ⟨-1, 1, ?_, ?_, by decide, by norm_num⟩
-    · simpa using constant R 1 1 (a := -1) (by norm_num)
-    · simpa using constant R 1 1 (a := 1) (by norm_num)
+    · simpa using eval_integer R 1 1 (a := -1) (by norm_num)
+    · simpa using eval_integer R 1 1 (a := 1) (by norm_num)
   rw [max_eq_right (show 1 ≤ D by omega)]
   exact ⟨by omega, hc.1, fun d _ ↦ hc.2 d⟩
 

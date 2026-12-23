@@ -52,12 +52,12 @@ theorem rational_dilates (hD : 0 < D) (he : Ratio R s D) :
   ring
 
 /-- A quantitative constant depending only on the number of additional slopes. -/
-def constant (k : ℕ) : ℝ := 230000 * 4 ^ k * ((k : ℝ) + 1)
+def fixedKConstant (k : ℕ) : ℝ := 230000 * 4 ^ k * ((k : ℝ) + 1)
 
-lemma constant_pos (k : ℕ) : 0 < constant k := by unfold constant; positivity
+lemma fixedKConstant_pos (k : ℕ) : 0 < fixedKConstant k := by unfold fixedKConstant; positivity
 
 theorem upper (hc : PositiveComplexity R s D) :
-    SD R s ≤ 2 - 1 / (constant R.length * D) := by
+    SD R s ≤ 2 - 1 / (fixedKConstant R.length * D) := by
   have ht := scalar_upper (rational_dilates hc.1 hc.2.1)
   push_cast at ht
   have hd : (1 : ℝ) ≤ D := by exact_mod_cast hc.1
@@ -68,7 +68,7 @@ theorem upper (hc : PositiveComplexity R s D) :
   have hh : (1 : ℝ) ≤ (4 : ℝ) ^ R.length * ((R.length : ℝ) + 1) * D := by
     exact one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hp
       (by linarith [Nat.cast_nonneg (α := ℝ) R.length])) hd
-  unfold constant
+  unfold fixedKConstant
   linarith
 
 theorem sharp (hc : PositiveComplexity R s D) :
@@ -82,9 +82,9 @@ theorem fixed_k (k : ℕ) :
     ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧ ∀ (R : List ℚ) (s : ℚ) (D : ℕ),
       Instance k D R s →
       2 - C / D ≤ SD R s ∧ SD R s ≤ 2 - c / D := by
-  let c := 1 / constant k
+  let c := 1 / fixedKConstant k
   let C := 6 * (3 * (k : ℝ) + 1) * Real.log 2
-  have hp : 0 < c := one_div_pos.mpr (constant_pos k)
+  have hp : 0 < c := one_div_pos.mpr (fixedKConstant_pos k)
   refine ⟨c, max c C, hp, le_max_left .., ?_⟩
   intro R s D h
   have hl : 2 - C / D ≤ SD R s := by
@@ -98,7 +98,7 @@ theorem fixed_k (k : ℕ) :
   · have hu := upper h.complexity
     rw [h.length] at hu
     unfold c
-    rwa [show 1 / constant k / D = 1 / (constant k * D) by
+    rwa [show 1 / fixedKConstant k / D = 1 / (fixedKConstant k * D) by
       rw [div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, mul_inv]; ring]
 
 end Slopes.Interpolation
