@@ -10,6 +10,7 @@ module
 public import LeanPool.KLS.BrownianMotion.StochasticIntegral.SimpleProcess
 public import LeanPool.MathFin.Probability.Brownian.Ito.ItoIsometryAdapted
 public import LeanPool.KLS.BrownianMotion.StochasticIntegral.Predictable
+public import TauCeti.Probability.Process.Predictable.Basic
 public import Mathlib.RingTheory.PiTensorProduct
 public import Mathlib.RingTheory.WittVector.IsPoly
 public import Mathlib.Tactic.ReduceModChar
