@@ -395,8 +395,8 @@ private theorem tendsto_integral_bandCut {X : Type*} [MeasurableSpace X] {m : Me
             mul_le_mul_of_nonneg_right (abs_bandCut_le hσ N (u x)) (norm_nonneg (f x))
         _ = _ := one_mul _)
     hf.norm
-    (Eventually.of_forall fun x => by simpa only [zero_mul] using
-      (tendsto_bandCut_zero σ (u x)).mul_const (f x))
+    (Eventually.of_forall fun x => by
+      simpa only [zero_mul] using (tendsto_bandCut_zero σ (u x)).mul_const (f x))
   rwa [integral_zero] at h
 
 private theorem tendsto_vintegral_bandCut {X : Type*} [MeasurableSpace X] (s : SignedMeasure X)
@@ -417,8 +417,8 @@ private theorem tendsto_vintegral_bandCut {X : Type*} [MeasurableSpace X] (s : S
             mul_le_mul_of_nonneg_right (abs_bandCut_le hσ N (u x)) (norm_nonneg (f x))
         _ = _ := one_mul _)
     (Integrable.of_bound hf.aestronglyMeasurable C (Eventually.of_forall hC)).norm
-    (Eventually.of_forall fun x => by simpa only [zero_mul] using
-      (tendsto_bandCut_zero σ (u x)).mul_const (f x))
+    (Eventually.of_forall fun x => by
+      simpa only [zero_mul] using (tendsto_bandCut_zero σ (u x)).mul_const (f x))
   rwa [VectorMeasure.integral_zero] at h
 
 private theorem band_pairing {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
@@ -690,8 +690,8 @@ private theorem smooth_band_limit {n : ℕ} (P : Problem) (Ω : TopologicalSpace
   have hInt : Integrable L ρ := by
     unfold L dot
     refine integrable_finsetSum _ fun i _ => ?_
-    apply ((ContinuousLinearMap.proj (R := ℝ) i).integrable_comp hFlux).mul_bdd
-      ((hφ.continuous_fderiv (by simp)).clm_apply continuous_const).aestronglyMeasurable
+    refine ((ContinuousLinearMap.proj (R := ℝ) i).integrable_comp hFlux).mul_bdd (c := C)
+      ((hφ.continuous_fderiv (by simp)).clm_apply continuous_const).aestronglyMeasurable ?_
     filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
     exact (norm_le_pi_norm (Dφ x) i).trans (hDC x (subset_closure hx))
   have hA := tendsto_vintegral_bandCut μd (hutm.comp measurable_subtype_coe)
@@ -799,8 +799,8 @@ theorem Tcor.band_limit {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
   have hq : (1 : ℝ) < (n : ℝ) / ((n : ℝ) - 1) :=
     (lt_div_iff₀ (sub_pos.2 hn)).2 (by linarith)
   have hFlux : Integrable (fun x => a x (G x)) ρ := by
-    have hI : MemLp (fun x => a x (H x)) 1 ρ := by simpa only [ENNReal.ofReal_one] using hHflux
-        1 le_rfl hq
+    have hI : MemLp (fun x => a x (H x)) 1 ρ := by
+      simpa only [ENNReal.ofReal_one] using hHflux 1 le_rfl hq
     exact (memLp_one_iff_integrable.1 hI).congr (hGH.symm.mono fun x hx => congrArg (a x) hx)
   have hcoerc := (eq_a0.calculus Ω p hp hpn ν Λ hν hνΛ a ha hgrowth ha0).1
   have hData (k : ℝ) (hk : 0 < k) : Nonempty (BandTruncation P Ω hΩb hΩL p a u ut G k hk (m k))

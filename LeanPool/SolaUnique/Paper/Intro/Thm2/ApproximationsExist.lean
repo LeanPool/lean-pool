@@ -95,7 +95,6 @@ theorem thm2.approximations_exist {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
   obtain ⟨_, _, happrox, _, _⟩ := (mainprop Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a A ha hgrowth hA
       hhom hrate
     (centeredFields ξ) (perturbations ξ) ν₂ Λ₂ C_P hsc1 hb hPf hC_P hPfbd hbrate).2 μ ℒ hbal
-
   let h (j : ℕ) : ℝ := 1 / (1 + (j : ℝ))
   have hh (j : ℕ) : 0 < h j := by dsimp [h]; positivity
   have hh0 : Tendsto h atTop (𝓝 0) :=

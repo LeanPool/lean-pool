@@ -319,8 +319,7 @@ private theorem uniform_auxiliary_comparison {n : ℕ} (Ω : TopologicalSpace.Op
   have hνΛ : ν < Λ + 1 := by linarith [hb.2.2.1, hb.2.2.2.1]
   have hgrowth : SatisfiesGrowth Ω p hp hpn ν (Λ + 1) hν hνΛ b := by
     filter_upwards [hb.2.2.2.2] with x hx z z₁ z₂
-    have hz : 0 ≤ len z ^ (p - 1) := by rw [← norm_toLp_eq_len]; exact Real.rpow_nonneg
-        (norm_nonneg _) _
+    have hz : 0 ≤ len z ^ (p - 1) := Real.rpow_nonneg (len_nonneg z) _
     exact ⟨(hx z z₁ z₂).1.trans (mul_le_mul (le_add_of_nonneg_right zero_le_one)
       (le_add_of_nonneg_left zero_le_one) hz (by linarith [hb.2.2.2.1])), (hx z z₁ z₂).2⟩
   obtain ⟨hd, hn⟩ := hstability (Λ + 1) hνΛ b hb.1 hgrowth
@@ -412,10 +411,12 @@ private theorem comparison_at_exponent {n : ℕ} {Ω : TopologicalSpace.Opens (F
   exact extended_limsup_of_near (fun ε hε => by
     simpa only [dist_eq_norm] using near i l ε hε)
 
+local instance fact_one_le_one : Fact (1 ≤ (1 : ℝ)) := ⟨le_rfl⟩
+
 private theorem normalize_auxiliary_limit {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
-    {p : ℝ} [Fact (1 ≤ p)] [Fact (1 ≤ (1 : ℝ))]
+    {p : ℝ} [Fact (1 ≤ p)]
     (P : Problem) (g : PrescribedTrace P Ω hΩb hΩL p)
     (ws : ℕ → SobolevSpace Ω 1) (v : SobolevSpace Ω 1)
     (hlim : Tendsto ws atTop (𝓝 v))
@@ -519,7 +520,7 @@ private noncomputable abbrev sliceCorrection {n : ℕ} (P : Problem) (Ω : Topol
 
 private abbrev IsLoadNormalized {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] [Fact (1 ≤ (1 : ℝ))]
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
     (g : PrescribedTrace P Ω hΩb hΩL p) (u : (Fin n → ℝ) → ℝ) : Prop :=
   match P, g with
   | .dirichlet, g => ∀ G : SobolevSpace Ω p, Submodule.Quotient.mk G = g →
@@ -562,7 +563,7 @@ private theorem approximation_equations {n : ℕ} {P : Problem}
 
 private structure PureAuxiliaries {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] [Fact (1 ≤ (1 : ℝ))]
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
     (hp : 2 < p) (hpn : p < n) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (lam : SignedMeasure ↥(P.carrier Ω)) (g : PrescribedTrace P Ω hΩb hΩL p)
     (L : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ) where
@@ -629,7 +630,7 @@ private theorem choose_pure_auxiliaries {n : ℕ} [NeZero n] (Ω : TopologicalSp
 private theorem compare_auxiliary_runs {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] [Fact (1 ≤ (1 : ℝ))] (hp : 2 < p) (hpn : p < n)
+    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (lam : SignedMeasure ↥(P.carrier Ω)) (g : PrescribedTrace P Ω hΩb hΩL p)
     (L : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
@@ -660,7 +661,7 @@ private theorem compare_auxiliary_runs {n : ℕ} (P : Problem)
 
 private theorem limits_at_two_exponents {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    {s p : ℝ} [Fact (1 ≤ s)] [Fact (1 ≤ p)] [Fact (1 ≤ (1 : ℝ))]
+    {s p : ℝ} [Fact (1 ≤ s)] [Fact (1 ≤ p)]
     (X : ℕ → SobolevSpace Ω p) {Vs : ℕ → SobolevSpace Ω s} {V₁ : ℕ → SobolevSpace Ω 1}
     (hs : ∀ j, (Vs j).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (X j).value)
     (h₁ : ∀ j, (V₁ j).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (X j).value)
@@ -716,7 +717,7 @@ private theorem common_auxiliary_limit {n : ℕ} {Ω : TopologicalSpace.Opens (F
   let v₁ := v 1 le_rfl h1
   let G (x : Fin n → ℝ) := WithLp.ofLp (v₁.grad x)
   have hjet (s : ℝ) (hs : 1 ≤ s) (hs' : s < sStar n p hp hpn) :=
-    @limits_at_two_exponents n Ω hΩb s p ⟨hs⟩ ‹Fact (1 ≤ p)› ⟨le_rfl⟩ (U i₀) _ _
+    @limits_at_two_exponents n Ω hΩb s p ⟨hs⟩ ‹Fact (1 ≤ p)› (U i₀) _ _
       (fun j => (hA s hs hs' (U i₀ j)).1) (fun j => (hA 1 le_rfl h1 (U i₀ j)).1)
       _ v₁ (hU s hs hs' i₀).1 (hU 1 le_rfl h1 i₀).1
   have hsel (i : I) : Selects Ω hΩb p hp hpn b (U i) v₁.value :=
@@ -736,7 +737,7 @@ private theorem common_auxiliary_limit {n : ℕ} {Ω : TopologicalSpace.Opens (F
 private theorem assemble_common_limits {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] [Fact (1 ≤ (1 : ℝ))] (hp : 2 < p) (hpn : p < n)
+    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (hb : IsCenteredField Ω p hp hpn b)
     (lam : SignedMeasure ↥(P.carrier Ω)) (g : PrescribedTrace P Ω hΩb hΩL p)
     (L : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)

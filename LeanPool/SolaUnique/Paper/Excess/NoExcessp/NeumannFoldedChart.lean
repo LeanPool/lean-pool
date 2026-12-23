@@ -566,7 +566,7 @@ private theorem folded_energy (d : TData .neumann Ω p hp hpn ν Λ hν hνΛ)
     have hpos : 0 ≤ M := zero_le_one.trans hb.2.2.2.1
     refine (integral_mono_ae HI (hj'.mono_measure (Measure.restrict_mono hu le_rfl)) ?_).trans
       (setIntegral_mono_set hj' (ae_of_all _ fun x => mul_nonneg hpos
-        (Real.rpow_nonneg (norm_nonneg _) _)) hu.eventuallyLE)
+        (Real.rpow_nonneg (norm_nonneg _) _)) (ae_of_all _ fun _ hx => hu hx))
     filter_upwards [ae_restrict_of_ae_restrict_of_subset hu (centered_pair hb)] with x hx
     rw [norm_ofLp_eq_len]
     exact (le_abs_self _).trans (hx _).2
@@ -940,7 +940,6 @@ theorem neumann_folded_chart {l : ℕ} (Ω : TopologicalSpace.Opens (Fin (l + 1)
     let c : ℝ → FiniteMeasure ↥(P.carrier Ω) := fun k =>
       ⟨SignedMeasure.totalVariation (-(m k).restrict {x | ut (x : Fin (l + 1) → ℝ) ≤ -k}),
           inferInstance⟩
-
     ∀ ks : ℕ → ℝ, Tendsto ks atTop atTop →
       ∀ B C : FiniteMeasure ↥(closure (Ω : Set (Fin (l + 1) → ℝ))),
       Tendsto (fun j => (b (ks j)).map (Set.inclusion i)) atTop (𝓝 B) →

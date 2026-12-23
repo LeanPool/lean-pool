@@ -207,7 +207,6 @@ private theorem neumann_pure_rows {n : ℕ}
   choose w Dw m d hw hd hdB htrunc hm using hrows
   have htruncNat (l k : ℕ) := htrunc l ((k : ℝ) + 1) (by positivity)
   choose T hT hTm using htruncNat
-
   exact ⟨f, F, w, Dw, m, d, T, c, (fun l => (hf l).1), (fun l φ => ((hf l).2 φ).2),
     hFt, hw, hd, hdB, hT, hTm, hm⟩
 
@@ -257,7 +256,6 @@ private theorem strict_approximation_from_centered {n : ℕ}
   let P := Problem.neumann
   have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
   have hv₀ : Integrable v₀ μ := hSob.1.integrable (by simp)
-
   have hrowsAll := neumann_pure_rows Ω hΩb hΩc hΩL p hp hpn b hν₁ hbStruct
     lam lams henergy hTV hweak L Ls hLt hLsbal v hEq hmean v₀ hv₀ hvL1
   refine hrowsAll.elim fun f hf' => hf'.elim fun F hF' => hF'.elim fun w hw' =>
@@ -277,7 +275,6 @@ private theorem strict_approximation_from_centered {n : ℕ}
       (c := c) (by linarith) hFt hdB
   have hF : Tendsto F atTop (𝓝 L) :=
     (tendsto_iff_norm_sub_tendsto_zero (f := F) (b := L)).mpr hFt
-
   -- Choose the strict diagonal with the original field and identify its value limit.
   obtain ⟨tests, hdense⟩ := dense_neumann_tests Ω hΩb
   have hbound : ∀ᵐ x ∂μ, ∀ z, len (Q x z) ≤ C_P * (1 : ℝ) ^ (p - 1) :=
@@ -349,7 +346,6 @@ private theorem identify_neumann_cluster {n : ℕ}
   let P := Problem.neumann
   have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
   have h₁ : 1 < sStar n p hp hpn := (by linarith : 1 < p - 1).trans (sStar_spec n p hp hpn).1
-
   -- Both lifts vanish in the Neumann problem.
   obtain ⟨τ, hτ, hremoved, hmean, hmean₀⟩ :=
     eq_sc_R.trace_removal P Ω hΩb hΩL p hp hpn U u₀ Du₀ hval hgrad hconv hUmean
@@ -365,7 +361,6 @@ private theorem identify_neumann_cluster {n : ℕ}
         =ᵐ[μ] _
     filter_upwards [Lp.coeFn_zero (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p) μ] with x hx
     rw [hx, Pi.zero_apply, WithLp.ofLp_zero]
-
   obtain ⟨ν₁, Λ₁, C_P, hν₁, hν₁le, hΛ₁, _, _, _, _, _, hcenter⟩ :=
     centerlem p hp ν Λ hν hνΛ
   obtain ⟨bField, QField, hsplit, _, _⟩ :=
@@ -387,7 +382,6 @@ private theorem identify_neumann_cluster {n : ℕ}
   have hQcont : ∀ᵐ x ∂μ, ∀ (zs : ℕ → Fin n → ℝ) (z : Fin n → ℝ), Tendsto zs atTop (𝓝 z) →
       Tendsto (fun j => Q x (zs j)) atTop (𝓝 (Q x z)) :=
     hQ.2.mono fun _ hx _ _ ht => hx.continuousAt.tendsto.comp ht
-
   -- Correct the loads using the bounded remainder.
   obtain ⟨hM, _, _, _, R, Rs, hR, _, hLt, hEq, hBal⟩ :=
     eq_sc_R.corrected_equations P Ω hΩb hΩL p hp hpn ν₁ Λ₁ C_P a b Q
@@ -401,7 +395,6 @@ private theorem identify_neumann_cluster {n : ℕ}
   have hLsbal (j : ℕ) : IsNeumannBalanced Ω hΩb p (lams (τ j)) (Ls j) := by
     change lams (τ j) Set.univ + Ls j ⟨oneSobolev Ω hΩb p, Submodule.mem_top⟩ = 0
     rw [(hBal.2 j).1, (hBal.2 j).2, add_neg_cancel]
-
   have hTVτ : (⨆ j, (lams (τ j)).totalVariation Set.univ) < ⊤ :=
     (iSup_le fun j => le_iSup (fun i => (lams i).totalVariation Set.univ) (τ j)).trans_lt hTV
   have hweakτ : CarrierMeasureConverges P Ω (fun j => lams (τ j)) lam :=

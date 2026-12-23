@@ -374,7 +374,10 @@ private theorem density_energy (P : Problem) (f : X → ℝ) (hf : ContDiff ℝ 
   obtain ⟨C, hC, hnorm⟩ := exists_integral_abs_le_Lp_norm hΩb.measure_lt_top.ne p
   refine ⟨⟨B * C, ?_⟩, ?_⟩
   · intro φ hφ
-    have hφd : ContDiff ℝ ∞ φ := by cases P; exact hφ.1; exact hφ
+    have hφd : ContDiff ℝ ∞ φ := by
+      cases P
+      · exact hφ.1
+      · exact hφ
     obtain ⟨w, hw⟩ := bounded_smooth_class Ω hΩb p φ hφd
     obtain ⟨Bφ, hBφ⟩ := hΩb.isCompact_closure.exists_bound_of_continuousOn
         hφd.continuous.continuousOn
@@ -986,7 +989,6 @@ theorem step2 (hΩc : IsConnected (Ω : Set X))
       have hh (j : ℕ) : 0 < h j := by dsimp [h]; positivity
       have ht : Tendsto h atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
       exact (hlimit h hh ht).2.2.2
-
   have hνb : 0 < ν₁ / 2 := half_pos hb.2.1
   have hνΛb : ν₁ / 2 < Λ₁ := by linarith [hb.2.2.1, hb.2.2.2.1]
   have hbg : SatisfiesGrowth Ω p hp hpn (ν₁ / 2) Λ₁ hνb hνΛb b := by

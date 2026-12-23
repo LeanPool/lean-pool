@@ -139,9 +139,10 @@ private theorem mean_of_limit {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
           eLpNorm_one_eq_lintegral_eNorm (hUI.sub huI).aestronglyMeasurable]
   exact norm_eq_zero.mp (le_antisymm (ge_of_tendsto' hlim hle) (norm_nonneg _))
 
+local instance fact_one_le_one : Fact (1 ≤ (1 : ℝ)) := ⟨le_rfl⟩
+
 private theorem trace_of_limit {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)]
-    [Fact (1 ≤ (1 : ℝ))]
     {U : ℕ → SobolevSpace Ω p} {u : (Fin n → ℝ) → ℝ} {Du : (Fin n → ℝ) → (Fin n → ℝ)}
     (hu : MemSobolev Ω 1 le_rfl u Du)
     (hconv : Tendsto (fun j => Sv[m[Ω], (1 : ℝ)](U j, u) + Sg[m[Ω], (1 : ℝ)](U j, Du))
@@ -491,7 +492,6 @@ private theorem selects_of_common_cluster {n : ℕ} (P : Problem)
 private theorem boundary_of_limit {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     {hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))}
     {hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))} {p : ℝ} [Fact (1 ≤ p)]
-    [Fact (1 ≤ (1 : ℝ))]
     {g : PrescribedTrace P Ω hΩb hΩL p} {U : ℕ → SobolevSpace Ω p} {u : (Fin n → ℝ) → ℝ}
     {G : (Fin n → ℝ) → (Fin n → ℝ)} (hu : MemSobolev Ω 1 le_rfl u G)
     (hlim : Tendsto (fun j => Sv[m[Ω], (1 : ℝ)](U j, u) + Sg[m[Ω], (1 : ℝ)](U j, G)) atTop (𝓝 0))

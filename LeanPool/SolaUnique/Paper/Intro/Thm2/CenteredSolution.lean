@@ -60,7 +60,6 @@ theorem thm2.centered_solution {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n →
   obtain ⟨uStar, hselect, happrox, hcenter, _⟩ :=
     (mainprop Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a A ha hgrowth hA hhom hrate
       b Pf ν₁ Λ₁ C_P hsc1 hb hPf hC_P hPfbd hbrate).2 μ ℒ hbal
-
   let h (j : ℕ) : ℝ := 1 / (1 + (j : ℝ))
   have hh (j : ℕ) : 0 < h j := by dsimp [h]; positivity
   have hh0 : Tendsto h atTop (𝓝 0) :=

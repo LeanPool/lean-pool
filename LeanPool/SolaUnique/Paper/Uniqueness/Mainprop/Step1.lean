@@ -167,8 +167,8 @@ private theorem load_difference [IsFiniteMeasure mΩ] (P : Problem) (hp : 1 < p)
       (hD.mono fun x hx => (norm_len _).trans_le hx)
   have hdiff : ∀ᵐ x ∂mΩ, len (B x - C x) ≤ 2 * M := by
     filter_upwards [hB, hC] with x hx hy
-    exact (len_sub_le (B x) 0 (C x)).trans (by simpa [len_neg] using
-      (show len (B x) + len (C x) ≤ 2 * M by linarith))
+    exact (len_sub_le (B x) 0 (C x)).trans (by
+      simpa [len_neg] using (show len (B x) + len (C x) ≤ 2 * M by linarith))
   have hnon : 0 ≤ (∫ x, len (B x - C x) ^ r ∂mΩ) ^ (1 / r) :=
     Real.rpow_nonneg (integral_nonneg fun x => Real.rpow_nonneg (len_nonneg _) _) _
   let : NormedAddCommGroup (V(P)) := inferInstance
@@ -187,8 +187,9 @@ private theorem load_difference [IsFiniteMeasure mΩ] (P : Problem) (hp : 1 < p)
       Integrable (fun x => dot (E x) (D x)) mΩ :=
     (hE.integrable_mul hD).mono'
       (continuous_dot.comp_aestronglyMeasurable (hEm.prodMk hDm))
-      (ae_of_all _ fun x => by rw [Real.norm_eq_abs, Pi.mul_apply, norm_ofLp_eq_len]; exact
-          abs_dot_le _ _)
+      (ae_of_all _ fun x => by
+        rw [Real.norm_eq_abs, Pi.mul_apply, norm_ofLp_eq_len]
+        exact abs_dot_le _ _)
   have hHölder := integral_mul_le_Lp_mul_Lq_of_nonneg hc
     (ae_of_all mΩ fun x => len_nonneg (B x - C x))
     (ae_of_all mΩ fun x => norm_nonneg ((φ : W).grad x))
@@ -392,7 +393,10 @@ private theorem centered_selection (hp : 2 < p) (hpn : p < n) (hΩc : IsConnecte
   obtain ⟨v, hselect, _⟩ := (hloads P b hbrate Λ₁ hb μ g).1 ℒ (by cases P <;> exact hbal)
   have hv : IsSelection Ω hΩb hΩL p hp hpn P b μ ℒ g v := by
     intro ms ls ts Ws hWs
-    exact hselect.1 ms ls Ws (by cases P; exact ⟨ts, hWs⟩; exact hWs)
+    exact hselect.1 ms ls Ws (by
+      cases P
+      · exact ⟨ts, hWs⟩
+      · exact hWs)
   obtain ⟨_, hsV, _⟩ := hv _ _ _ _ hshift
   have hs : 1 < sStar n p hp hpn := by
     have := (sStar_spec n p hp hpn).1

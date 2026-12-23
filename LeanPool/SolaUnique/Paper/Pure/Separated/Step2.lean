@@ -75,19 +75,19 @@ private theorem restrict_patch_sign {n : ℕ} (Q : TopologicalSpace.Opens (Fin n
     · fin_cases i
       · have hd₀ := hd (by decide)
         right
-        simp at hzero hd₀
+        norm_num at hzero hd₀
         exact fun E hE hpE => ⟨hd₀ E hE hpE, by simp [hzero]⟩
       · have hd₁ := hd (by decide)
         right
-        simp at hzero hd₁
+        norm_num at hzero hd₁
         exact fun E hE hpE => ⟨by simp [hzero], hd₁ E hE hpE⟩
       · obtain ⟨E, hE, hpE, hz⟩ := hc (by decide)
         left
-        simp at hzero hz
+        norm_num at hzero hz
         exact ⟨E, hE, hpE, hz, by simp [hzero]⟩
       · obtain ⟨E, hE, hpE, hz⟩ := hc (by decide)
         left
-        simp at hzero hz
+        norm_num at hzero hz
         exact ⟨E, hE, hpE, by simp [hzero], hz⟩
   · obtain ⟨N, hN⟩ := eventually_atTop.1 hev
     refine ⟨1, Or.inl rfl, fun D _ _ => ⟨N, fun ι _ j hj => ?_⟩, Or.inr ?_⟩
@@ -232,8 +232,8 @@ private theorem fold_cutoff {d : ℕ} {Ω : TopologicalSpace.Opens (Fin (d + 1) 
         (Metric.mem_thickening_iff.2 ⟨x, hxC, dist_comm x y ▸ h⟩)))
       have hbound : ‖ζ x‖ ≤ M := by rw [hζval x hx]; exact hM _
       have hA : M / ε ≤ (A : ℝ) :=
-        (Real.le_coe_toNNReal _).trans (show ((M / ε).toNNReal : ℝ) ≤ A by exact_mod_cast
-            le_max_right _ _)
+        (Real.le_coe_toNNReal _).trans (by
+          exact_mod_cast (show (M / ε).toNNReal ≤ A from le_max_right _ _))
       exact hbound.trans (((div_le_iff₀ hε).1 hA).trans (mul_le_mul_of_nonneg_left hεd A.2))
     · rw [hzero x hxC, norm_zero]
       positivity
@@ -305,7 +305,7 @@ private theorem folded_chart_integral {d : ℕ}
   let S' := (H : Set (Fin (d + 1) → ℝ)) ∩ S
   have hS'a : (H : Set (Fin (d + 1) → ℝ)) =ᵐ[volume] S' := by
     filter_upwards [hSa] with x hx
-    exact propext ⟨fun h => ⟨h, (Eq.mp hx) (hHsrc h)⟩, fun h => h.1⟩
+    exact ⟨fun h => ⟨h, hx.mp (hHsrc h)⟩, fun h => h.1⟩
   have hS'd : ∀ y ∈ S', HasFDerivWithinAt Ψ (fderiv ℝ Ψ y) S' y :=
     fun y hy => (hSd y hy.2).hasFDerivAt.hasFDerivWithinAt
   have hS'm := H.isOpen.measurableSet.inter hSm

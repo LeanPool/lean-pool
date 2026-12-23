@@ -87,19 +87,19 @@ private theorem restrict_patch_sign {n : ℕ} (Q : TopologicalSpace.Opens (Fin n
     · fin_cases i
       · have hd₀ := hd (by decide)
         right
-        simp at hzero hd₀
+        norm_num at hzero hd₀
         exact fun E hE hpE => ⟨hd₀ E hE hpE, by simp [hzero]⟩
       · have hd₁ := hd (by decide)
         right
-        simp at hzero hd₁
+        norm_num at hzero hd₁
         exact fun E hE hpE => ⟨by simp [hzero], hd₁ E hE hpE⟩
       · obtain ⟨E, hE, hpE, hz⟩ := hc (by decide)
         left
-        simp at hzero hz
+        norm_num at hzero hz
         exact ⟨E, hE, hpE, hz, by simp [hzero]⟩
       · obtain ⟨E, hE, hpE, hz⟩ := hc (by decide)
         left
-        simp at hzero hz
+        norm_num at hzero hz
         exact ⟨E, hE, hpE, by simp [hzero], hz⟩
   · obtain ⟨N, hN⟩ := eventually_atTop.1 hev
     refine ⟨1, Or.inl rfl, fun D _ _ => ⟨N, fun ι _ j hj => ?_⟩, Or.inr ?_⟩
