@@ -5,6 +5,7 @@ Authors: Michel Hua
 -/
 module
 
+public import LeanPool.StochasticAnalysisToolkit.Accessible
 public import LeanPool.StochasticAnalysisToolkit.CentredBernoulliMoments
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavin
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinChaos
@@ -13,6 +14,7 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DoblerPeccatiConstant
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.FiniteVariation
 public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
@@ -24,8 +26,10 @@ public import LeanPool.StochasticAnalysisToolkit.HoeffdingHasSum
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProducts
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingProjectionL2
 public import LeanPool.StochasticAnalysisToolkit.InfinitePiKernel
+public import LeanPool.StochasticAnalysisToolkit.IntegrableVariation
 public import LeanPool.StochasticAnalysisToolkit.IntegralProbabilityMetric
 public import LeanPool.StochasticAnalysisToolkit.JumpPathCalculus
+public import LeanPool.StochasticAnalysisToolkit.JumpTimes
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceIncreasingLimit
 public import LeanPool.StochasticAnalysisToolkit.KLDivergenceInvertible
 public import LeanPool.StochasticAnalysisToolkit.KLDivergencePi
@@ -37,6 +41,7 @@ public import LeanPool.StochasticAnalysisToolkit.KolmogorovMultivariate
 public import LeanPool.StochasticAnalysisToolkit.KolmogorovSmoothWasserstein
 public import LeanPool.StochasticAnalysisToolkit.LindebergFellerConverse
 public import LeanPool.StochasticAnalysisToolkit.LocalDensityMartingale
+public import LeanPool.StochasticAnalysisToolkit.LocalMartingale
 public import LeanPool.StochasticAnalysisToolkit.MalliavinClarkInfinite
 public import LeanPool.StochasticAnalysisToolkit.MalliavinInfinitePi
 public import LeanPool.StochasticAnalysisToolkit.MalliavinL2
@@ -82,6 +87,8 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentatio
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentationSquare
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTrace
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessUniqueness
+public import LeanPool.StochasticAnalysisToolkit.OneJump
+public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
 public import LeanPool.StochasticAnalysisToolkit.PoissonCampbellFiniteness
 public import LeanPool.StochasticAnalysisToolkit.PoissonChangeOfIntensity
@@ -99,12 +106,18 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonSteinChen
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
 public import LeanPool.StochasticAnalysisToolkit.PolyaUniformConvergence
+public import LeanPool.StochasticAnalysisToolkit.PredictableJump
+public import LeanPool.StochasticAnalysisToolkit.PredictableTime
 public import LeanPool.StochasticAnalysisToolkit.ProductFourthMoment
 public import LeanPool.StochasticAnalysisToolkit.QuantileMarkTransport
 public import LeanPool.StochasticAnalysisToolkit.RioMartingaleMoments
 public import LeanPool.StochasticAnalysisToolkit.SlutskyL2
+public import LeanPool.StochasticAnalysisToolkit.StoppingCharacterization
+public import LeanPool.StochasticAnalysisToolkit.StrictPast
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
+public import LeanPool.StochasticAnalysisToolkit.SupermartingaleConvergence
 public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance
+public import LeanPool.StochasticAnalysisToolkit.UniformlyIntegrable
 
 /-!
 # Discrete Malliavin–Stein calculus for independent random variables
@@ -185,7 +198,15 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto`,
   `ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity`,
   `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite`,
-  `MeasureTheory.apply_eq_add_sum_jump_add_integral`, `ProbabilityTheory.eLpNorm_martingale_sq_le`
+  `MeasureTheory.apply_eq_add_sum_jump_add_integral`, `ProbabilityTheory.eLpNorm_martingale_sq_le`,
+  `TauCeti.IsAnnouncingSequence.strictPast_eq_iSup`, `MeasurableSet.isPredictableTime_debut`,
+  `MeasureTheory.Supermartingale.exists_ae_tendsto_of_isRightContinuous`,
+  `MeasureTheory.Supermartingale.condExp_stoppedValueTerminal_ae_le_restrict_le`,
+  `MeasureTheory.isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue`,
+  `MeasureTheory.isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal`,
+  `MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub`,
+  `MeasureTheory.IsStronglyPredictable.variationProcess`,
+  `MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
-MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57
+MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57, 60G07, 60G40
 -/

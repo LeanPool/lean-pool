@@ -52,6 +52,14 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessIntensityExis
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessDynkin
 public import LeanPool.StochasticAnalysisToolkit.JumpPathCalculus
 public import LeanPool.StochasticAnalysisToolkit.RioMartingaleMoments
+public import LeanPool.StochasticAnalysisToolkit.StrictPast
+public import LeanPool.StochasticAnalysisToolkit.PredictableTime
+public import LeanPool.StochasticAnalysisToolkit.FiniteVariation
+public import LeanPool.StochasticAnalysisToolkit.SupermartingaleConvergence
+public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
+public import LeanPool.StochasticAnalysisToolkit.LocalMartingale
+public import LeanPool.StochasticAnalysisToolkit.StoppingCharacterization
+public import LeanPool.StochasticAnalysisToolkit.OneJump
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -928,3 +936,79 @@ public theorem problem_eLpNorm_martingale_sq_le :
         ENNReal.ofReal (p - 1) *
           ∑ i ∈ Finset.range n, eLpNorm (M (i + 1) - M i) (ENNReal.ofReal p) μ ^ 2 :=
   _root_.ProbabilityTheory.eLpNorm_martingale_sq_le
+
+public theorem problem_strictPast_eq_iSup :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m} {σ : ℕ → Ω → WithTop ℝ≥0}
+      {τ : Ω → WithTop ℝ≥0} (h : TauCeti.IsAnnouncingSequence ℱ σ τ),
+      ℱ.strictPast τ = ⨆ n, (h.isStoppingTime n).measurableSpace :=
+  _root_.TauCeti.IsAnnouncingSequence.strictPast_eq_iSup
+
+public theorem problem_isPredictableTime_debut :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {P : Measure Ω} [SFinite P]
+      [𝓕.IsRightContinuous] [𝓕.IsComplete P] {A : Set (ℝ≥0 × Ω)}
+      (_hA : MeasurableSet[𝓕.predictable] A)
+      (_hgraph : ∀ᵐ ω ∂P, ∀ t : ℝ≥0, TauCeti.debut A ω = t → (t, ω) ∈ A),
+      MeasureTheory.IsPredictableTime 𝓕 (TauCeti.debut A) :=
+  _root_.MeasurableSet.isPredictableTime_debut
+
+public theorem problem_exists_ae_tendsto_of_isRightContinuous :
+    ∀ {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
+      {𝓕 : Filtration ℝ≥0 mΩ} {X : ℝ≥0 → Ω → ℝ} (_hX : Supermartingale X 𝓕 μ)
+      (_hbdd : BddAbove (Set.range fun t ↦ ∫ ω, (X t ω)⁻ ∂μ))
+      (_hrc : ∀ᵐ ω ∂μ, IsRightContinuous (X · ω)),
+      ∃ Y : Ω → ℝ, StronglyMeasurable[⨆ t, 𝓕 t] Y ∧ Integrable Y μ ∧
+        ∀ᵐ ω ∂μ, Filter.Tendsto (X · ω) Filter.atTop (nhds (Y ω)) :=
+  _root_.MeasureTheory.Supermartingale.exists_ae_tendsto_of_isRightContinuous
+
+public theorem problem_condExp_stoppedValueTerminal_ae_le_restrict_le :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ]
+      {𝓕 : Filtration ℝ≥0 m} {X : ℝ≥0 → Ω → ℝ} {Y : Ω → ℝ} {σ τ : Ω → WithTop ℝ≥0}
+      (_hX : Supermartingale X 𝓕 μ) (_hprog : IsStronglyProgressive 𝓕 X)
+      (_hrc : ∀ᵐ ω ∂μ, IsRightContinuous (X · ω)) (_hXY : ∀ t, μ[Y | 𝓕 t] ≤ᵐ[μ] X t)
+      (hσ : IsStoppingTime 𝓕 σ) (_hτ : IsStoppingTime 𝓕 τ),
+      μ[stoppedValueTerminal X (𝓕.limitProcess X μ) τ | hσ.measurableSpace]
+        ≤ᵐ[μ.restrict {ω | σ ω ≤ τ ω}] stoppedValueTerminal X (𝓕.limitProcess X μ) σ :=
+  _root_.MeasureTheory.Supermartingale.condExp_stoppedValueTerminal_ae_le_restrict_le
+
+public theorem problem_isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {μ : Measure Ω}
+      {X : ℝ≥0 → Ω → ℝ} [IsFiniteMeasure μ]
+      (_hloc : LocallyStopped (IsUniformlyIntegrableMartingale · 𝓕 μ) 𝓕 X μ)
+      (_hadp : StronglyAdapted 𝓕 X) (_hcadlag : ∀ ω, IsCadlag (X · ω)),
+      IsUniformlyIntegrableMartingale X 𝓕 μ ↔ UniformIntegrable
+        (fun τ : {τ : Ω → WithTop ℝ≥0 // IsStoppingTime 𝓕 τ ∧ ∀ ω, τ ω ≠ ⊤} ↦
+          stoppedValue X τ.1) 1 μ :=
+  _root_.MeasureTheory.isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue
+
+public theorem problem_isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {𝓕 : Filtration ℝ≥0 m}
+      {X : ℝ≥0 → Ω → ℝ} {ξ : Ω → ℝ} [IsFiniteMeasure μ] (_hadp : StronglyAdapted 𝓕 X)
+      (_hcadlag : ∀ ω, IsCadlag (X · ω))
+      (_hξ : ∀ᵐ ω ∂μ, Filter.Tendsto (X · ω) Filter.atTop (nhds (ξ ω))),
+      IsUniformlyIntegrableMartingale X 𝓕 μ ↔ ∀ τ, IsStoppingTime 𝓕 τ →
+        Integrable (stoppedValueTerminal X ξ τ) μ ∧
+          ∫ ω, stoppedValueTerminal X ξ τ ω ∂μ = ∫ ω, X 0 ω ∂μ :=
+  _root_.MeasureTheory.isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal
+
+public theorem problem_existsUnique_isIncreasingProcess_sub :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m} {A : ℝ≥0 → Ω → ℝ}
+      (_hA : IsFiniteVariationProcess ℱ A),
+      ∃! BC : (ℝ≥0 → Ω → ℝ) × (ℝ≥0 → Ω → ℝ),
+        IsIncreasingProcess ℱ BC.1 ∧ IsIncreasingProcess ℱ BC.2 ∧ A = BC.1 - BC.2 ∧
+          BC.1 + BC.2 = variationProcess A :=
+  _root_.MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub
+
+public theorem problem_isStronglyPredictable_variationProcess :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m} {A : ℝ≥0 → Ω → ℝ}
+      (_hA : IsStronglyPredictable ℱ A) (_hc : ∀ ω, IsRightContinuous (A · ω)),
+      IsStronglyPredictable ℱ (variationProcess A) :=
+  _root_.MeasureTheory.IsStronglyPredictable.variationProcess
+
+public theorem problem_isUniformlyIntegrableMartingale_indicator_le_iff :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {μ : Measure Ω}
+      {T : Ω → WithTop ℝ≥0} {Z : Ω → ℝ} [IsFiniteMeasure μ] (hT : IsStoppingTime 𝓕 T)
+      (_hZm : StronglyMeasurable[hT.measurableSpace] Z) (_hZ : Integrable Z μ),
+      IsUniformlyIntegrableMartingale
+          (fun t : ℝ≥0 ↦ {ω | T ω ≤ (t : WithTop ℝ≥0)}.indicator Z) 𝓕 μ ↔
+        ∀ᵐ ω ∂μ, 0 < T ω → T ω < ⊤ → μ[Z | 𝓕.strictPast T] ω = 0 :=
+  _root_.MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff
