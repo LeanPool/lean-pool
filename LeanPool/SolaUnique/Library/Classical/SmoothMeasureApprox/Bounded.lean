@@ -92,10 +92,10 @@ theorem Y1_eq_of_value_eq {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ
       have h1 : ∫ x in (Ω : Set (Fin n → ℝ)), z'.value x * fderiv ℝ φ x (Pi.single i 1) =
           -∫ x in (Ω : Set (Fin n → ℝ)), z.grad x i * φ x := by
         rw [← h]
-        exact (z.2 i φ hφ hc hs).2.2
+        exact (z.property i φ hφ hc hs).2.2
       have h2 : ∫ x in (Ω : Set (Fin n → ℝ)), z'.value x * fderiv ℝ φ x (Pi.single i 1) =
           -∫ x in (Ω : Set (Fin n → ℝ)), z'.grad x i * φ x :=
-        (z'.2 i φ hφ hc hs).2.2
+        (z'.property i φ hφ hc hs).2.2
       exact neg_inj.1 (h1.symm.trans h2))
   have hg : z.grad = z'.grad := by
     refine Lp.ext ?_
@@ -499,7 +499,7 @@ theorem exists_bounded_smooth_approx {n : ℕ}
       refine Y1_eq_of_value_eq (Lp.ext ?_)
       filter_upwards [(hT v).1, hA] with x h1 h2
       rw [h1, Y1_trunc_eq_self (A : ℝ) hApos h2]
-    have hcl := v.2
+    have hcl := v.property
     change (v : SobolevSpace Ω p) ∈ Submodule.topologicalClosure (Submodule.span ℝ _) at hcl
     rw [← SetLike.mem_coe, Submodule.topologicalClosure_coe] at hcl
     obtain ⟨u, hu, hulim⟩ := mem_closure_iff_seq_limit.1 hcl
