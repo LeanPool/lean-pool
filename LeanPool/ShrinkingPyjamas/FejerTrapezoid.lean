@@ -45,7 +45,7 @@ noncomputable def uSmooth (δ : ℝ) (L : ℕ) (t : ℝ) : ℝ :=
 noncomputable def uCoeff (δ : ℝ) (L : ℕ) (k : ℤ) : ℝ :=
   (1 - |(k : ℝ)| / ((L : ℝ) + 1)) * vHat δ k
 
-/-- Coefficient `c̃_{δ, L}(k)` of `1 - u_{δ, L}` (`PROOF.md`, Section 2.2). -/
+/-- Coefficient of `1 - u_{δ, L}` at frequency `k` (`PROOF.md`, Section 2.2). -/
 noncomputable def uTildeCoeff (δ : ℝ) (L : ℕ) (k : ℤ) : ℝ :=
   if k = 0 then 1 - uCoeff δ L 0 else -uCoeff δ L k
 
