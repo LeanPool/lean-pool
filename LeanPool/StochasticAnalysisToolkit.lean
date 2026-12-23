@@ -13,6 +13,7 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DoblerPeccatiConstant
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.FourierCarlson
 public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
@@ -103,6 +104,8 @@ public import LeanPool.StochasticAnalysisToolkit.ProductFourthMoment
 public import LeanPool.StochasticAnalysisToolkit.QuantileMarkTransport
 public import LeanPool.StochasticAnalysisToolkit.RioMartingaleMoments
 public import LeanPool.StochasticAnalysisToolkit.SlutskyL2
+public import LeanPool.StochasticAnalysisToolkit.StepKernel
+public import LeanPool.StochasticAnalysisToolkit.StepKernelAverage
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
 public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance
 
@@ -185,7 +188,8 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto`,
   `ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity`,
   `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite`,
-  `MeasureTheory.apply_eq_add_sum_jump_add_integral`, `ProbabilityTheory.eLpNorm_martingale_sq_le`
+  `MeasureTheory.apply_eq_add_sum_jump_add_integral`, `ProbabilityTheory.eLpNorm_martingale_sq_le`,
+  `MeasureTheory.sq_integral_norm_fourier_le`, `MeasureTheory.exists_symm_step_kernel_of_bounds`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57
 -/

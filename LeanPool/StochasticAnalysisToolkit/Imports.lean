@@ -15,6 +15,7 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DoblerPeccatiConstant
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
+public import LeanPool.StochasticAnalysisToolkit.FourierCarlson
 public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
@@ -107,6 +108,8 @@ public import LeanPool.StochasticAnalysisToolkit.QuantileMarkTransport
 public import LeanPool.StochasticAnalysisToolkit.RandomMeasureIntegral
 public import LeanPool.StochasticAnalysisToolkit.RioMartingaleMoments
 public import LeanPool.StochasticAnalysisToolkit.SlutskyL2
+public import LeanPool.StochasticAnalysisToolkit.StepKernel
+public import LeanPool.StochasticAnalysisToolkit.StepKernelAverage
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
 public import LeanPool.StochasticAnalysisToolkit.Submission
 public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance

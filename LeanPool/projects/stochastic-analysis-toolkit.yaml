@@ -106,6 +106,13 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   increasing and there are almost surely finitely many events by the horizon. Rio's inequality
   bounds the square of the L^p norm of a real martingale, p ≥ 2, by that of its initial value plus
   p - 1 times the sum of the squares of the L^p norms of its increments.
+  Two analytic tools complete the toolkit. Carlson's inequality ‖𝓕K‖₁² ≤ ‖K‖₂ ‖K'‖₂ is proved for
+  the Fourier transform of a differentiable function K on the line with K and K' in L¹ ∩ L²,
+  together with Plancherel's theorem for the integral formula on L¹ ∩ L². On a finite measure space
+  with partitions into cells of small mass, a bounded symmetric kernel is approximated in L¹ by
+  symmetric step kernels that vanish on the diagonal cells, have the same L² norm, and keep the
+  bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
+  factor as close to one as desired.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -200,6 +207,8 @@ main_declarations:
 - ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
 - MeasureTheory.apply_eq_add_sum_jump_add_integral
 - ProbabilityTheory.eLpNorm_martingale_sq_le
+- MeasureTheory.sq_integral_norm_fourier_le
+- MeasureTheory.exists_symm_step_kernel_of_bounds
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -821,6 +830,22 @@ main_results:
     For the underlying curvature bound, see I. Pinelis, Optimum bounds for the distributions of
     martingales in Banach spaces, Proposition 2.1 and inequality (2.3), Ann. Probab. 22 (1994),
     1679–1706, doi:10.1214/aop/1176988477.'
+- declaration: MeasureTheory.sq_integral_norm_fourier_le
+  informal: 'Let K : ℝ → ℂ be differentiable with derivative K'', both in L¹ ∩ L². Then the Fourier
+    transform 𝓕K(ξ) = ∫ K(x) exp(-2πi x ξ) dx is integrable and
+    (∫ |𝓕K|)² ≤ (∫ |K|²)^{1/2} (∫ |K''|²)^{1/2}.'
+  source_ref: 'F. Carlson, Une inégalité, Ark. Mat. Astr. Fysik 25B (1934), no. 1, 1–5;
+    G. H. Hardy, A note on two inequalities, J. London Math. Soc. 11 (1936), 167–170,
+    doi:10.1112/jlms/s1-11.3.167. The Lean statement is the Fourier form on the whole line.'
+- declaration: MeasureTheory.exists_symm_step_kernel_of_bounds
+  informal: 'Let ρ be a finite measure with partitions into finitely many cells of arbitrarily small
+    mass, and f a symmetric measurable kernel with |f| ≤ M, ∬ f² = v > 0, ∫ f(x, y)² ρ(dy) ≤ r for
+    almost every x, and operator bound η > 0 on bounded functions of L²(ρ). For all δ > 0 and q > 1
+    there is a symmetric step kernel A(π(x), π(y)), zero on the diagonal cells, with the same ∬ A² = v,
+    ∬ |f - A| ≤ δ, |A| ≤ q M, influences at most q² r and operator bound q η.'
+  source_ref: 'For the approximation of symmetric bounded kernels by step functions, see L. Lovász,
+    Large Networks and Graph Limits, AMS Colloquium Publications 60, 2012, doi:10.1090/coll/060. The
+    simultaneous control of the influences and of the operator norm is stated here for its own sake.'
 tags:
 - malliavin-calculus
 - steins-method
