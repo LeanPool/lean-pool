@@ -198,7 +198,7 @@ private theorem shifted_energy_equation {n : ℕ} (P : Problem)
   ring
 
 private theorem gradient_action_at_one {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ)
     (F : (Fin n → ℝ) → (Fin n → ℝ)) :
     ∫ x in (Ω : Set (Fin n → ℝ)), dot (F x) (WithLp.ofLp ((oneSobolev Ω hΩb p).grad x)) = 0 := by
   let μ := volume.restrict (Ω : Set (Fin n → ℝ))

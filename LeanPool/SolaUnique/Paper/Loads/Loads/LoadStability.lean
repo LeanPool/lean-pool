@@ -101,7 +101,7 @@ private theorem selects_value_in_l1 {n : ℕ} {Ω : TopologicalSpace.Opens (Fin 
   exact hlim'.congr (fun j => (eLpNorm_congr_ae (he j)).symm)
 
 private theorem weak_limit_with_norm_bound {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
     (A : E →L[ℝ] F) (z : ℕ → E) (y : F) (hlim : Tendsto (fun j => A (z j)) atTop (𝓝 y))
     {R : ℝ} (hR : ∀ j, ‖z j‖ ≤ R) :
@@ -153,7 +153,7 @@ private theorem limit_load_difference {n : ℕ} {Ω : TopologicalSpace.Opens (Fi
   have hp₁ : 0 < p - 1 := sub_pos.2 (one_lt_two.trans hp)
   have hR (j : ℕ) : ‖z j‖ ≤ B ^ (p - 1)⁻¹ :=
     (Real.le_rpow_inv_iff_of_pos (norm_nonneg _) hB hp₁).2 (hbound j)
-  obtain ⟨w, he, hw⟩ := @weak_limit_with_norm_bound V _ _ vN _ _ _ href Av z _ hlim _ hR
+  obtain ⟨w, he, hw⟩ := @weak_limit_with_norm_bound V _ _ vN _ _ href Av z _ hlim _ hR
   refine ⟨w, (hA w.val).symm.trans ?_, ?_⟩
   · change Av w =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => u₁ x - u₂ x)
     rw [he]

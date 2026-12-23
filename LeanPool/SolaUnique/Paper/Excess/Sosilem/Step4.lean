@@ -213,7 +213,7 @@ private theorem riesz_on_subdomain {Q D : Opens (Fin n → ℝ)} (hD : D ≤ Q)
   exact image_eq_zero_of_notMem_tsupport (fun hs' => hx ⟨⟨x, hs hs'⟩, Subtype.ext rfl⟩)
 
 private theorem wolff_annulus {D : Opens (Fin n → ℝ)}
-    (κ : Measure D) [IsLocallyFiniteMeasure κ] (y : D) (r : ℝ) (hr : 0 < r)
+    (κ : Measure D) (y : D) (r : ℝ) (hr : 0 < r)
     (hD : (euclidBall (y : Fin n → ℝ) (r / 4) : Set (Fin n → ℝ)) ⊆ D)
     {S : ℝ} (hS : 0 ≤ S)
     (hSball : ∀ ρ ∈ Set.Ioo (r / 8) (r / 4), ENNReal.ofReal S ≤

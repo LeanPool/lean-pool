@@ -272,11 +272,11 @@ namespace PLaplace.Capacity
 
 variable {n : ℕ}
 
-theorem PR3_value_sub {p : ℝ} [Fact (1 ≤ p)]
+theorem PR3_value_sub {p : ℝ}
     (a b : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
     (a - b).value = a.value - b.value := rfl
 
-theorem PR3_value_sub_ae {p : ℝ} [Fact (1 ≤ p)]
+theorem PR3_value_sub_ae {p : ℝ}
     (a b : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
     (a - b).value =ᵐ[volume] fun y => a.value y - b.value y := by
   have h2 := Lp.coeFn_sub a.value b.value
@@ -284,7 +284,7 @@ theorem PR3_value_sub_ae {p : ℝ} [Fact (1 ≤ p)]
   simp only [TopologicalSpace.Opens.coe_top, Measure.restrict_univ] at h2
   exact h2
 
-theorem PR3_memLp {p : ℝ} [Fact (1 ≤ p)]
+theorem PR3_memLp {p : ℝ}
     (a : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
     MemLp (⇑a.value) (ENNReal.ofReal p) volume := by
   have h := Lp.memLp a.value

@@ -154,7 +154,7 @@ theorem DF2_exists_qcRep (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     rw [hx, Set.indicator_of_mem hxΩ]
 
 /-- An element of `W^{1,p}(Ω)` as a function-level jet. -/
-theorem DF2_memSobolev {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem DF2_memSobolev {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     (hp : 1 ≤ p) (w : SobolevSpace Ω p) :
     MemSobolev Ω p hp (⇑w.value) (fun x => WithLp.ofLp (w.grad x)) :=
   ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp w.grad, w.2⟩

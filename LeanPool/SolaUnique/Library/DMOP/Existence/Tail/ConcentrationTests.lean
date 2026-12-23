@@ -300,7 +300,7 @@ theorem DE1_tail_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
 
 /-- The energy density `a(x, Dw)·Dw` of a `W^{1,p}(Ω)` element is integrable. -/
 theorem DE1_integrable_dot_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
+    (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (ha : IsCaratheodory Ω a) {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
     (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧

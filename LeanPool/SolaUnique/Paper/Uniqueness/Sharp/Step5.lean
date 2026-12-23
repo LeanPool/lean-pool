@@ -327,7 +327,7 @@ private theorem measure_test_limit {n : ℕ} (P : Problem) (Ω : TopologicalSpac
   exact H.congr fun j => by rw [hEq' j, add_sub_cancel_right]
 
 private theorem mean_truncations_tendsto {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] {u : (Fin n → ℝ) → ℝ}
+    {p : ℝ} {u : (Fin n → ℝ) → ℝ}
     (hu : Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hu₀ : ∫ x in (Ω : Set (Fin n → ℝ)), u x = 0)
     (k : ℕ → ℝ) (hk : ∀ j, 0 < k j) (hkT : Tendsto k atTop atTop)

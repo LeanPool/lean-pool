@@ -54,7 +54,7 @@ private theorem norm_edist_eq {n : ℕ} {m : Measure (Fin n → ℝ)}
   rw [he, eLpNorm_norm _ (hG.sub hH)]
 
 private theorem grad_edist_eq {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] (s : ℝ) (U : SobolevSpace Ω p)
+    {p : ℝ} (s : ℝ) (U : SobolevSpace Ω p)
     {G : (Fin n → ℝ) → (Fin n → ℝ)} (hG : AEStronglyMeasurable G m[Ω]) :
     Sg[m[Ω], s](U, G) = eLpNorm (⇑U.grad - E[G]) (ENNReal.ofReal s) m[Ω] := by
   have hGe := (EuclideanSpace.equiv (Fin n) ℝ).symm.continuous.comp_aestronglyMeasurable hG
@@ -62,7 +62,7 @@ private theorem grad_edist_eq {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
     (Lp.aestronglyMeasurable U.grad) hGe
 
 private theorem tendsto_components {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] (s : ℝ) {U : ℕ → SobolevSpace Ω p}
+    {p : ℝ} (s : ℝ) {U : ℕ → SobolevSpace Ω p}
     {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
     (hG : AEStronglyMeasurable G m[Ω])
     (h : Tendsto (fun j => Sv[m[Ω], s](U j, u) + Sg[m[Ω], s](U j, G)) atTop (𝓝 0)) :
@@ -229,7 +229,7 @@ private theorem truncation_of_finite_energy {n : ℕ} {Ω : TopologicalSpace.Ope
 
 private theorem selects_of_strong {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n) (ν Λ : ℝ)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν Λ : ℝ)
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (hb : SatisfiesCenteredStructure Ω p hp hpn ν Λ b)
     (U : ℕ → SobolevSpace Ω p) (u : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ))
@@ -304,13 +304,13 @@ private abbrev FixedBoundary {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Open
   | .neumann, _ => ∫ x, U.value x ∂m[Ω] = 0
 
 private abbrev StrongSobolev {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    {p : ℝ} (hp : 2 < p) (hpn : p < n)
     (U : ℕ → SobolevSpace Ω p) (u : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)) : Prop :=
   ∀ (s : ℝ) (hs : 1 ≤ s), s < sStar n p hp hpn → MemSobolev Ω s hs u G ∧
     Tendsto (fun j => Sv[m[Ω], s](U j, u) + Sg[m[Ω], s](U j, G)) atTop (𝓝 0)
 
 private abbrev CompactLimit {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    {p : ℝ} (hp : 2 < p) (hpn : p < n)
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (U : ℕ → SobolevSpace Ω p)
     (u : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)) : Prop :=
   (∀ᵐ x ∂m[Ω], Tendsto (fun j => (U j).value x) atTop (𝓝 (u x))) ∧

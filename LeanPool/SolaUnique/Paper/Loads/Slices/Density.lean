@@ -117,7 +117,7 @@ private theorem pairing_apply_smooth {n : ℕ} {Ω : TopologicalSpace.Opens (Fin
   exact this ▸ hLv
 
 private theorem weak_first_on_box {m : ℕ} {Ω : TopologicalSpace.Opens (Ambient m)}
-    {p : ℝ} [Fact (1 ≤ p)] (v : SobolevSpace Ω p)
+    {p : ℝ} (v : SobolevSpace Ω p)
     (a b : ℝ) (l h : Cross m)
     (hbox : split m ⁻¹' (Ioo a b ×ˢ univ.pi (fun i => Ioo (l i) (h i))) ⊆ Ω)
     (u g : Lp ℝ 1 ((volume.restrict (Ioo a b)).prod
@@ -614,7 +614,7 @@ theorem lem_slices.density {m : ℕ} (P : Problem)
     (hΩc : IsConnected (Ω : Set (Fin (m + 1) → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin (m + 1) → ℝ)))
     (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (m + 1 : ℕ))
-    (ϑ₀ : Measure ↥(P.carrier Ω)) [IsFiniteMeasure ϑ₀] (T : Set ℝ) (hTd : Dense T)
+    (ϑ₀ : Measure ↥(P.carrier Ω)) (T : Set ℝ) (hTd : Dense T)
     (hT : ∀ t ∈ T, ϑ₀ {x | (x : Fin (m + 1) → ℝ) 0 = t} = 0) :
     ∀ Q : Problem,
       let S := Submodule.span ℝ {γ : SignedMeasure ↥(Q.carrier Ω) | ∃ t ∈ T,

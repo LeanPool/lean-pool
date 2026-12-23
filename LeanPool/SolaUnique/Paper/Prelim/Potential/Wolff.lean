@@ -111,7 +111,7 @@ private theorem positive_superharmonic {n : ℕ} {Q : TopologicalSpace.Opens (Fi
   exact hsuper
 
 private theorem wolffPotential_eq_wolff {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
-    (p : ℝ) (hp : 2 < p) (hpn : p < n) (μ : Measure Q) [IsLocallyFiniteMeasure μ]
+    (p : ℝ) (hp : 2 < p) (hpn : p < n) (μ : Measure Q)
     (x : Q) (r : ℝ) (hr : 0 < r)
     (hB : (euclidBall (x : Fin n → ℝ) r : Set (Fin n → ℝ)) ⊆ Q) :
     wolffPotential Q p hp hpn μ x r hr hB =

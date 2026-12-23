@@ -555,7 +555,7 @@ theorem UT5_qc_of_rep {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 
 /-- An `Lᵖ(Ω)` function with an `Lᵖ(Ω)` weak gradient is the value of an element of
 `W^{1,p}(Ω)`. -/
 theorem UT5_exists_sobolev_of {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] {f : (Fin n → ℝ) → ℝ} {H : (Fin n → ℝ) → (Fin n → ℝ)}
+    {f : (Fin n → ℝ) → ℝ} {H : (Fin n → ℝ) → (Fin n → ℝ)}
     (hf : MemLp f (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hH : MemLp H (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hW : HasWeakGradient Ω f H) :

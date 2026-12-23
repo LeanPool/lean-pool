@@ -448,7 +448,7 @@ private theorem truncation_energy_le_integral {μ : Measure X}
     rw [hOne x hx, one_mul]
   · exact zero_le
 
-private theorem truncation_limit_energy {p : ℝ} [Fact (1 ≤ p)] (hp : 0 < p)
+private theorem truncation_limit_energy {p : ℝ} (hp : 0 < p)
     (K : Set X) (hK : MeasurableSet K) (U : ℕ → SobolevSpace Ω p)
     (u : X → ℝ) (G : X → X)
     (hu : ∀ᵐ x ∂mΩ, Tendsto (fun j => (U j).value x) atTop (𝓝 (u x)))

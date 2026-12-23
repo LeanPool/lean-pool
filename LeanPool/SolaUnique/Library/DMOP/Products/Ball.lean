@@ -163,7 +163,7 @@ theorem DF4_hasCompactSupport_D {n : ℕ} {ψ : (Fin n → ℝ) → ℝ} (hc : H
 
 /-- A smooth compactly supported function defines a graph element with value `ψ` and gradient
 `∇ψ`. -/
-theorem DF4_exists_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem DF4_exists_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {ψ : (Fin n → ℝ) → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) :
     ∃ u : SobolevSpace Ω r, u.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] ψ ∧
       (fun x => WithLp.ofLp (u.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
@@ -187,7 +187,7 @@ theorem DF4_exists_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} 
   rfl
 
 /-- The classes of `C^∞_c(Ω)` tests: the generating set of `zeroTraceSubspace Ω r`. -/
-@[expose] def df4Tests {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1 ≤ r)] :
+@[expose] def df4Tests {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) :
     Set (SobolevSpace Ω r) :=
   {w | ∃ φ : (Fin n → ℝ) → ℝ,
     ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) ∧
@@ -196,7 +196,7 @@ theorem DF4_exists_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} 
       fun x i => fderiv ℝ φ x (Pi.single i 1)}
 
 /-- The generating set of `zeroTraceSubspace` contains its span. -/
-theorem DF4_span_subset {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)] :
+theorem DF4_span_subset {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} :
     (Submodule.span ℝ (df4Tests Ω r) : Set (SobolevSpace Ω r)) ⊆ df4Tests Ω r := by
   intro v hv
   induction hv using Submodule.span_induction with

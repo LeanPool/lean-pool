@@ -388,7 +388,7 @@ theorem surjective_of_monotone_hemicontinuous {X : Type*} [NormedAddCommGroup X]
 /-- A strictly monotone, hemicontinuous, coercive operator on a real reflexive Banach space is a
 bijection onto its dual. -/
 theorem existsUnique_of_strict_monotone_hemicontinuous {X : Type*} [NormedAddCommGroup X]
-    [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedSpace ℝ X]
     (hX : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ X))
     (A : X → StrongDual ℝ X)
     (hm : ∀ u v : X, u ≠ v → 0 < (A u - A v) (u - v))

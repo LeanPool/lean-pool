@@ -358,7 +358,7 @@ theorem RR4_energy_lin {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [
   nlinarith
 
 /-- The `L^{p'}` norm of the flux `a(x, G)` is at most `c₁ ‖G‖ₚ^{p-1} + ‖a₁‖_{p'}`. -/
-theorem RR4_flux_eLpNorm_le {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem RR4_flux_eLpNorm_le {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {c₁ : ℝ} (hc₁ : 0 < c₁) {a₁ : (Fin n → ℝ) → ℝ}
     (ha₁ : MemLp a₁ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))

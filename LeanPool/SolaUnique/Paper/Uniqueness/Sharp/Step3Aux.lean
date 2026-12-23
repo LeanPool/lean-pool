@@ -400,7 +400,7 @@ private theorem cutoff_test_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
     (hAD : Integrable (fun x => dot (A x) (Dφ x)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hAG : ∀ t > 0, IntegrableOn (fun x => dot (A x) (Du x)) {x | |u x| < t}
       (volume.restrict (Ω : Set (Fin n → ℝ))))
-    {p : ℝ} [Fact (1 ≤ p)] {k h : ℝ} (hk : 0 < k) (hh : 0 < h) (w : SobolevSpace Ω p)
+    {p : ℝ} {k h : ℝ} (hk : 0 < k) (hh : 0 < h) (w : SobolevSpace Ω p)
     (hw : (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x => evenCutoff k h hk hh (u x) • Dφ x +
         φ x • (deriv (evenCutoff k h hk hh) (u x) • Du x)) :

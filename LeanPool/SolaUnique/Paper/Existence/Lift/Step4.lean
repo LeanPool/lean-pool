@@ -229,6 +229,7 @@ private theorem diffuse_part {X : Type} [MeasurableSpace X] (d : SignedMeasure X
       (by rwa [Real.norm_eq_abs])⟩ ht
   exact h.congr fun j => VectorMeasure.integral_indicator (hS j)
 
+omit [Fact (1 ≤ p)] in
 private theorem shifted_limit
     (hshift : IsEnergyLiftShift a u₀ a₀)
     (hD : D = fun x => WithLp.ofLp (u₀.grad x) + G x)

@@ -140,14 +140,14 @@ theorem DF1_grad_ae_eq {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
 /-! ### Classes of smooth tests -/
 
 theorem DF1_value_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (w w' : SobolevSpace Ω p) : (w - w').value = w.value - w'.value := rfl
+    (w w' : SobolevSpace Ω p) : (w - w').value = w.value - w'.value := rfl
 
 theorem DF1_grad_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (w w' : SobolevSpace Ω p) : (w - w').grad = w.grad - w'.grad := rfl
+    (w w' : SobolevSpace Ω p) : (w - w').grad = w.grad - w'.grad := rfl
 
 /-- The difference of two classes of smooth tests is the class of the difference. -/
 theorem DF1_smooth_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] {w w' : SobolevSpace Ω p} {φ φ' : (Fin n → ℝ) → ℝ}
+    {w w' : SobolevSpace Ω p} {φ φ' : (Fin n → ℝ) → ℝ}
     (hw : ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) ∧
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] φ ∧
       (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]

@@ -33,7 +33,7 @@ namespace PLaplace.Paper
 /-- The shift of Section 8.3, simultaneously in every gradient argument and for every representative
 of the lift gradient. -/
 @[expose] def IsEnergyLiftShift {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)]
+    {p : ℝ}
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (u₀ : SobolevSpace Ω p)
     (a₀ : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) : Prop :=
   ∀ D₀ : (Fin n → ℝ) → (Fin n → ℝ),

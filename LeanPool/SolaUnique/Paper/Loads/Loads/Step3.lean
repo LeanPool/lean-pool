@@ -87,7 +87,7 @@ private theorem lower_sobolev_map {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
 
 private theorem tendsto_low_of_selects {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    {p s : ℝ} [Fact (1 ≤ p)] [Fact (1 ≤ s)] (hp : 2 < p) (hpn : p < n)
+    {p s : ℝ} [Fact (1 ≤ s)] (hp : 2 < p) (hpn : p < n)
     (hs : s < sStar n p hp hpn) {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     {U : ℕ → SobolevSpace Ω p} {u : (Fin n → ℝ) → ℝ}
     (hU : Selects Ω hΩb p hp hpn b U u)
@@ -124,7 +124,7 @@ private theorem tendsto_low_of_selects {n : ℕ} {Ω : TopologicalSpace.Opens (F
       ENNReal.Tendsto.const_mul hgrad (Or.inr ENNReal.ofReal_ne_top)
 
 private theorem strong_value_and_gradient {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {s p : ℝ} [Fact (1 ≤ s)] [Fact (1 ≤ p)]
+    {s p : ℝ} [Fact (1 ≤ s)]
     {U : ℕ → SobolevSpace Ω p} {V : ℕ → SobolevSpace Ω s} {v : SobolevSpace Ω s}
     {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
     (hv : ∀ j, (V j).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (U j).value)
@@ -193,7 +193,7 @@ private theorem extended_limsup_of_near {x : ℕ → ℝ} {d : ℝ}
       ((h (ε j) (hε j)).mono fun _ hj => ENNReal.ofReal_le_ofReal hj.le)
 
 private theorem selects_of_strong_jets {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)]
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ}
     (hp : 2 < p) (hpn : p < n) {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (hb : IsCenteredField Ω p hp hpn b)
     {U : ℕ → SobolevSpace Ω p} {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -661,7 +661,7 @@ private theorem compare_auxiliary_runs {n : ℕ} (P : Problem)
 
 private theorem limits_at_two_exponents {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    {s p : ℝ} [Fact (1 ≤ s)] [Fact (1 ≤ p)]
+    {s p : ℝ} [Fact (1 ≤ s)]
     (X : ℕ → SobolevSpace Ω p) {Vs : ℕ → SobolevSpace Ω s} {V₁ : ℕ → SobolevSpace Ω 1}
     (hs : ∀ j, (Vs j).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (X j).value)
     (h₁ : ∀ j, (V₁ j).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (X j).value)
@@ -717,12 +717,12 @@ private theorem common_auxiliary_limit {n : ℕ} {Ω : TopologicalSpace.Opens (F
   let v₁ := v 1 le_rfl h1
   let G (x : Fin n → ℝ) := WithLp.ofLp (v₁.grad x)
   have hjet (s : ℝ) (hs : 1 ≤ s) (hs' : s < sStar n p hp hpn) :=
-    @limits_at_two_exponents n Ω hΩb s p ⟨hs⟩ ‹Fact (1 ≤ p)› (U i₀) _ _
+    @limits_at_two_exponents n Ω hΩb s p ⟨hs⟩ (U i₀) _ _
       (fun j => (hA s hs hs' (U i₀ j)).1) (fun j => (hA 1 le_rfl h1 (U i₀ j)).1)
       _ v₁ (hU s hs hs' i₀).1 (hU 1 le_rfl h1 i₀).1
   have hsel (i : I) : Selects Ω hΩb p hp hpn b (U i) v₁.value :=
     selects_of_strong_jets hΩb hp hpn hb (G := G) fun s hs hss =>
-      @strong_value_and_gradient n Ω s p ⟨hs⟩ ‹Fact (1 ≤ p)› _ _ _ _ G
+      @strong_value_and_gradient n Ω s p ⟨hs⟩ _ _ _ _ G
         (fun j => (hA s hs hss (U i j)).1) (fun j => (hA s hs hss (U i j)).2)
         (hjet s hs hss).1 ((hjet s hs hss).2.fun_comp WithLp.ofLp) (hU s hs hss i).1
   have hnorm : IsLoadNormalized P Ω hΩb hΩL p g (⇑v₁.value) := by

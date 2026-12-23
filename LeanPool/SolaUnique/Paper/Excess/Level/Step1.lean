@@ -201,7 +201,7 @@ private theorem ramp_strip_grad {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
     simp [hxG, h, hs]
 
 private theorem dot_lipschitz_integrable {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)]
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ}
     {hp : 2 < p} {hpn : p < n} {ν Λ : ℝ} {hν : 0 < ν} {hνΛ : ν < Λ}
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (ha : IsCaratheodory Ω a) (hg : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)

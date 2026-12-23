@@ -79,7 +79,7 @@ private theorem center_trace_shifts {n : ℕ} (Ω : TopologicalSpace.Opens (Fin 
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n)
     (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (ha : IsCaratheodory Ω a) (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
@@ -493,7 +493,7 @@ private theorem eLpNorm_le_eLpNorm_len {n : ℕ} {α : Type*} [MeasurableSpace �
 /-- The subcritical limits of all further subsequences give convergence of the whole sequence. -/
 private theorem selects_of_identified_subsequences {n : ℕ}
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ha : IsCaratheodory Ω a)
     (U : ℕ → SobolevSpace Ω p) (u : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ)) :
     let μΩ := volume.restrict (Ω : Set (Fin n → ℝ))

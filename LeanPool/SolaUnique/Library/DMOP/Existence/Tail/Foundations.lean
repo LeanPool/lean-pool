@@ -65,7 +65,7 @@ theorem DE1_field_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
   exact mul_nonneg hν.le (Real.rpow_nonneg (Real.sqrt_nonneg _) _)
 
 /-- An element of `W^{1,r}(Ω)` is a local Sobolev jet with its value and gradient. -/
-theorem DE1_memSobolevLoc {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem DE1_memSobolevLoc {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (hr : 1 ≤ r) (w : SobolevSpace Ω r) :
     MemSobolevLoc Ω r hr (⇑w.value) (fun x i => w.grad x i) := by
   let e := EuclideanSpace.equiv (Fin n) ℝ

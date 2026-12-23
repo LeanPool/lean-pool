@@ -122,7 +122,7 @@ theorem PR5_exists_test {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {
 /-- A set of vanishing condenser capacity has open neighbourhoods in `D` on whose compact subsets
 the smooth cost is uniformly small. -/
 theorem PR5_exists_open {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] {S : Set (Fin n → ℝ)} (h0 : condenser D p S = 0) {c : ℝ≥0∞} (hc : 0 < c) :
+    {S : Set (Fin n → ℝ)} (h0 : condenser D p S = 0) {c : ℝ≥0∞} (hc : 0 < c) :
     ∃ G : Set (Fin n → ℝ), IsOpen G ∧ S ⊆ G ∧ G ⊆ (D : Set (Fin n → ℝ)) ∧
       ∀ K : Set (Fin n → ℝ), IsCompact K → K ⊆ G → smoothCost D p K < c := by
   have h : condenser D p S < c := h0 ▸ hc

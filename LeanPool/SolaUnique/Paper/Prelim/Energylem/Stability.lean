@@ -29,7 +29,7 @@ namespace PLaplace.Paper
 /-- Growth and Hölder's inequality give integrability for the flux paired with any energy test. -/
 private theorem integrable_energy_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    {p : ℝ} [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : ℝ))
+    {p : ℝ} (hp : 2 < p) (hpn : p < (n : ℝ))
     {ν Λ : ℝ} (hν : 0 < ν) (hνΛ : ν < Λ)
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (ha : IsCaratheodory Ω a) (hg : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)

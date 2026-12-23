@@ -36,7 +36,7 @@ open scoped ContDiff
 
 /-- Under the growth bound `|a(x, ξ)| ≤ Λ (k₀(x) + |ξ|^{p-1})`, `k₀ ∈ Lᵖ'`, the flux
 `|a(x, DT)|` of every `T ∈ W^{1,p}(Ω)` lies in `Lᵖ'`. -/
-theorem DE1_memLp_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem DE1_memLp_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
     (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
@@ -299,7 +299,7 @@ theorem DE1_tendsto_flux {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (
 is the gradient of `T_M u ∈ W^{1,p}(Ω)`, so `|h'(u) φ a(x, G)·G| ≤ L ‖φ‖_∞ |a(x, DT_M u)| |DT_M u|`
 with `|a(x, DT_M u)| ∈ Lᵖ'` (`DE1_memLp_flux`). -/
 theorem DE1_integrable_energy {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
+    (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (ha : IsCaratheodory Ω a) {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
     (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧

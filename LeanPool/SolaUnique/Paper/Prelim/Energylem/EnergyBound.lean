@@ -134,7 +134,7 @@ private theorem norm_le_of_poincare {n : ℕ} {Ω : TopologicalSpace.Opens (Fin 
   linarith only [sobolev_norm_le_add w, h]
 
 private theorem integrable_energy_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p ν Λ : ℝ} [Fact (1 ≤ p)]
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p ν Λ : ℝ}
     {hp : 2 < p} {hpn : p < n} {hν : 0 < ν} {hνΛ : ν < Λ}
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     (hg : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a) (U w : SobolevSpace Ω p) :

@@ -35,7 +35,7 @@ energy densities `a(x, ξ_j)·ξ_j` of the truncated gradients `ξ_j = 1_{|w_j|<
 for every Lipschitz `h` with continuous `h'`, constant off `[-M, M]`, and bounded `φ`. The
 truncations `v_j` of `w_j` and `V` of `u` supply the integrability (`DE1_memLp_flux`). -/
 theorem DE1_tendsto_energy {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
+    (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (ha : IsCaratheodory Ω a) {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
     (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧

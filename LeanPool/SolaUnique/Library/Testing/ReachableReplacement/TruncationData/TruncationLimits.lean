@@ -148,7 +148,7 @@ theorem RR4_abs_trunc_sub_le {k k' : ℝ} (hk : 0 < k) (hk' : 0 < k') (hkk : k �
   constructor <;> simp only [max_def, min_def] <;> split_ifs <;> linarith
 
 /-- The gradient of `T_{k'} w - T_k w` is `1_{k ≤ |w| < k'} D w`. -/
-theorem RR4_strip_grad {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem RR4_strip_grad {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     {k k' : ℝ} (hk : 0 < k) (hk' : 0 < k') (hkk : k ≤ k') {w z z' : SobolevSpace Ω p}
     (hz : IsTruncationOf k hk w z) (hz' : IsTruncationOf k' hk' w z') :
     ⇑(z' - z).grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
@@ -165,7 +165,7 @@ theorem RR4_strip_grad {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [
     · simp [h, h']
 
 /-- The value of `T_{k'} w - T_k w` is `T_{k'} ∘ w - T_k ∘ w`. -/
-theorem RR4_strip_value {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem RR4_strip_value {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     {k k' : ℝ} (hk : 0 < k) (hk' : 0 < k') {w z z' : SobolevSpace Ω p}
     (hz : IsTruncationOf k hk w z) (hz' : IsTruncationOf k' hk' w z') :
     ⇑(z' - z).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
@@ -178,7 +178,7 @@ theorem RR4_strip_value {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} 
 /-- Strip-energy estimate (route step 3; DMM, proof of Theorem 3.1): testing the equation
 `-div a(x, D w) = g - div F` with `T_{k'} w - T_k w` gives
 `∫_{k ≤ |w| < k'} a(x, D w)·D w ≤ (k' - k) ∫ |g| + ∫ F·D(T_{k'} w - T_k w)`. -/
-theorem RR4_strip_energy {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem RR4_strip_energy {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     {k k' : ℝ} (hk : 0 < k) (hk' : 0 < k') (hkk : k ≤ k') {w z z' : SobolevSpace Ω p}
     (hz : IsTruncationOf k hk w z) (hz' : IsTruncationOf k' hk' w z')

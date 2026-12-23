@@ -107,7 +107,7 @@ theorem DE1_tendsto_dot_of_bdd {n : ℕ} {α : Type*} [MeasurableSpace α] {μ :
 
 /-- A uniform `Lᵖ'` bound for the flux: `‖|a(x, Dy)|‖_{p'} ≤ Λ (‖k₀‖_{p'} + ‖Dy‖ₚ^{p-1})`. -/
 theorem DE1_flux_eLpNorm_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
+    (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (ha : IsCaratheodory Ω a) {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
     (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
       ∀ z : Fin n → ℝ, len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1)))
@@ -591,7 +591,7 @@ theorem DE1_bound_grad {n : ℕ} {Ψ : (Fin n → ℝ) → ℝ} (hΨ : ContDiff 
 
 /-- Integrability of `h(w) (a(x, Dw) - g)·B` for `h`, `B` bounded. -/
 theorem DE1_integrable_flux_bdd {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
+    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} (hp : 1 < p)
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
     (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
@@ -724,7 +724,7 @@ theorem DE1_lim_T3 {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin n 
 
 /-- The fourth term of the Boccardo–Murat bound tends to `0` (dominated convergence; the limit
 integrand `f (1 - Ψ) (H(u) - h_L(u) V)` vanishes since `H = h_L T_M` and `V = T_M u`). -/
-theorem DE1_lim_T4 {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem DE1_lim_T4 {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     {f : (Fin n → ℝ) → ℝ} (hf : Integrable f (volume.restrict (Ω : Set (Fin n → ℝ))))
     {fj : ℕ → (Fin n → ℝ) → ℝ}
     (hfjm : ∀ j, AEStronglyMeasurable (fj j) (volume.restrict (Ω : Set (Fin n → ℝ))))

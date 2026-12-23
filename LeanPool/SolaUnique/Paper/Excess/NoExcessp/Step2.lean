@@ -151,7 +151,7 @@ private theorem apply_local {w wt : (Fin n → ℝ) → ℝ}
     Set.inter_eq_self_of_subset_left hEQ] using H
 
 private theorem TData.sinks (d : TData P Ω p hp hpn ν Λ hν hνΛ)
-    {ℓ : ℕ} (hℓ : 1 ≤ ℓ) {ς τ : Measure ↥(P.carrier Ω)} [IsFiniteMeasure ς] [IsFiniteMeasure τ]
+    {ℓ : ℕ} (hℓ : 1 ≤ ℓ) {ς τ : Measure ↥(P.carrier Ω)} [IsFiniteMeasure ς]
     (hs : d.Level ℓ ς) (ht : d.neg.Level ℓ τ) :
     (d.sink ℓ ς Set.univ ≤ ENNReal.ofReal (2 * d.M₀) ∧
       d.neg.sink ℓ τ Set.univ ≤ ENNReal.ofReal (2 * d.M₀)) ∧

@@ -187,7 +187,7 @@ private noncomputable def bandEnergy {n : ℕ} (a : (Fin n → ℝ) → (Fin n �
   {x | N < σ * u x ∧ σ * u x < 2 * N}.indicator (fun x => dot (a x (G x)) (G x))
 
 private theorem band_absolutely_integrable {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
+    {p : ℝ} {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
     (hum : AEMeasurable u (volume.restrict (Ω : Set (Fin n → ℝ))))
     {σ N : ℝ} (hσ : σ = 1 ∨ σ = -1) (_hN : 0 < N) (W : SobolevSpace Ω p)

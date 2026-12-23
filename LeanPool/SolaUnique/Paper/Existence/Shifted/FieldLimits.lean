@@ -31,7 +31,7 @@ namespace PLaplace.Paper
 local notation "vol[" Ω "]" => volume.restrict (Ω : Set (Fin _ → ℝ))
 
 private theorem shifted_components_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {s : ℝ} [Fact (1 ≤ s)] (u w : SobolevSpace Ω s) :
+    {s : ℝ} (u w : SobolevSpace Ω s) :
     (u + w).value =ᵐ[vol[Ω]] (fun x => u.value x + w.value x) ∧
     (fun x => WithLp.ofLp ((u + w).grad x)) =ᵐ[vol[Ω]]
       (fun x => WithLp.ofLp (u.grad x) + WithLp.ofLp (w.grad x)) := by

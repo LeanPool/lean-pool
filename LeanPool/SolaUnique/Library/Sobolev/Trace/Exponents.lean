@@ -61,7 +61,7 @@ theorem DT3_finite {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
 /-- On a bounded `Ω`, a class of `W^{1,t}(Ω)` defines a class of `W^{1,s}(Ω)`, `s ≤ t`, with the
 same value and gradient. -/
 theorem DT3_lower {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {s t : ℝ} [Fact (1 ≤ s)] [Fact (1 ≤ t)]
+    (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {s t : ℝ}
     (hst : s ≤ t) (w : SobolevSpace Ω t) :
     ∃ w' : SobolevSpace Ω s, w'.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value ∧
       w'.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.grad := by

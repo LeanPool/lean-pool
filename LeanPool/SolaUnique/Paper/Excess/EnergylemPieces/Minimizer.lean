@@ -23,7 +23,7 @@ namespace PLaplace.Paper.energylemPieces
 local notation "W[" n "," p "]" => SobolevSpace (⊤ : Opens (Fin n → ℝ)) p
 
 private theorem exists_real_min {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [CompleteSpace E] (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
+    (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
     {K : Set E} {J : E → ℝ} (hne : K.Nonempty) (hK : IsClosed K) (hcK : Convex ℝ K)
     (hconv : ConvexOn ℝ K J) (hlsc : LowerSemicontinuousOn J K)
     (hco : ∀ A : ℝ, ∃ R : ℝ, 0 ≤ R ∧ ∀ v ∈ K, R ≤ ‖v‖ → A < J v) :
@@ -71,7 +71,7 @@ private theorem coercive_of_rpow_le {E : Type*} [NormedAddCommGroup E]
     (h₂.trans (Real.self_le_rpow_of_one_le h₁ hp))
 
 private theorem exists_min_with_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [CompleteSpace E] (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
+    (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
     {K : Set E} {J : E → ℝ} {p B : ℝ} (hp : 0 < p)
     (hzero : 0 ∈ K) (hK : IsClosed K) (hcK : Convex ℝ K)
     (hconv : ConvexOn ℝ K J) (hlsc : LowerSemicontinuousOn J K)

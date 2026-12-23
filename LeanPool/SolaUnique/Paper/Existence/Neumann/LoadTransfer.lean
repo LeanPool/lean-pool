@@ -279,7 +279,7 @@ private theorem strict_add_slice {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
     _ = μ.totalVariation univ + γ.totalVariation univ := ((h.2).add_const _).limsup_eq
 
 private theorem eventuallyEq_of_selects {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ)
     (hp : 2 < p) (hpn : p < n) {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     {U : ℕ → SobolevSpace Ω p} {v u : (Fin n → ℝ) → ℝ}
     (hv : Selects Ω hΩb p hp hpn b U v) (hu : Selects Ω hΩb p hp hpn b U u) :
@@ -298,7 +298,7 @@ private theorem eventuallyEq_of_selects {n : ℕ} (Ω : TopologicalSpace.Opens (
     (tendstoInMeasure_of_tendsto_eLpNorm hne (huSobolev 1 le_rfl hs).2.1)
 
 private theorem selects_congr {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ)
     (hp : 2 < p) (hpn : p < n) {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     {U : ℕ → SobolevSpace Ω p} {v u : (Fin n → ℝ) → ℝ}
     (hv : Selects Ω hΩb p hp hpn b U v)

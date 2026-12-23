@@ -52,7 +52,7 @@ private theorem centered_growth {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
     exact congrArg WithLp.ofLp (norm_eq_zero.mp he)
 
 private theorem energy_flux_integrable {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ)
     (hp : 2 < p) (hpn : p < n) (ν L : ℝ) (hν : 0 < ν) (hνL : ν < L)
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (hb : IsCaratheodory Ω b)
     (hg : SatisfiesGrowth Ω p hp hpn ν L hν hνL b) (W Φ : SobolevSpace Ω p) :

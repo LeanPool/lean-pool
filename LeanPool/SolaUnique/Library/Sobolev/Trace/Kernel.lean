@@ -860,10 +860,10 @@ theorem DT2_norm_rpow {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s
     ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hs0.le,
     ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hs0.le]
 
-theorem DT2_value_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DT2_value_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (v w : SobolevSpace Ω s) : (v - w).value = v.value - w.value := rfl
 
-theorem DT2_grad_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DT2_grad_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (v w : SobolevSpace Ω s) : (v - w).grad = v.grad - w.grad := rfl
 
 /-- An integral over `Ω` of a function dominated a.e. by the indicator of a layer. -/

@@ -66,7 +66,7 @@ private theorem wdist_congr {X : Type*} {F : Type} [MeasurableSpace X] [NormedAd
   congrArg₂ (· + ·) (eLpNorm_congr_ae (h₁.sub h₃)) (eLpNorm_congr_ae (h₂.sub h₄))
 
 private theorem wdist_sobolev {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] (t : ℝ≥0∞) (U V : SobolevSpace Ω p) :
+    {p : ℝ} (t : ℝ≥0∞) (U V : SobolevSpace Ω p) :
     distW[m[Ω], t](jet[U], jet[V]) =
       eLpNorm (⇑(U - V).value) t m[Ω] + eLpNorm (⇑(U - V).grad) t m[Ω] := by
   exact congrArg₂ (· + ·)
@@ -387,7 +387,7 @@ private theorem gradient_eq_of_value_eq {n : ℕ} {Ω : TopologicalSpace.Opens (
   exact hDG.symm.trans ((sobolev_ofLp_grad_ae_eq (hU.trans (huv.trans hV.symm))).trans hDH)
 
 private theorem component_convergence {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] {s : ℝ} {U : ℕ → SobolevSpace Ω p}
+    {p : ℝ} {s : ℝ} {U : ℕ → SobolevSpace Ω p}
     {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
     (hGs : AEStronglyMeasurable G m[Ω])
     (h : Tendsto (fun j => distW[m[Ω], ENNReal.ofReal s](jet[U j], (u, E[G])))

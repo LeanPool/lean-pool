@@ -132,17 +132,17 @@ theorem DT4_tendsto_iff {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} 
   rfl
 
 /-- The values of `w ± v` and `c • w`. -/
-theorem DT4_value_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DT4_value_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (u v : SobolevSpace Ω s) :
     ⇑(u + v).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] ⇑u.value + ⇑v.value :=
   Lp.coeFn_add u.value v.value
 
-theorem DT4_value_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DT4_value_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (u v : SobolevSpace Ω s) :
     ⇑(u - v).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] ⇑u.value - ⇑v.value :=
   Lp.coeFn_sub u.value v.value
 
-theorem DT4_value_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DT4_value_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (c : ℝ) (u : SobolevSpace Ω s) :
     ⇑(c • u).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] c • ⇑u.value :=
   Lp.coeFn_smul c u.value

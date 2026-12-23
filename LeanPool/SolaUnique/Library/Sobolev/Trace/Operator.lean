@@ -87,7 +87,7 @@ theorem DT1_eqOn_closure {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
 
 /-- Two representatives continuous on `closure Ω` of the same class agree `σ`-a.e. -/
 theorem DT1_ae_eq_of_rep {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
-    [Fact (1 ≤ s)] {u : SobolevSpace Ω s} {f g : (Fin n → ℝ) → ℝ}
+    {u : SobolevSpace Ω s} {f g : (Fin n → ℝ) → ℝ}
     (hf : ContinuousOn f (closure (Ω : Set (Fin n → ℝ))))
     (huf : u.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] f)
     (hg : ContinuousOn g (closure (Ω : Set (Fin n → ℝ))))
@@ -742,7 +742,7 @@ theorem DT1_trace_ineq {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fi
 
 /-- The classes with a representative continuous on `closure Ω`. -/
 noncomputable def dt1D {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (s : ℝ)
-    [Fact (1 ≤ s)] : Submodule ℝ (SobolevSpace Ω s) where
+    : Submodule ℝ (SobolevSpace Ω s) where
   carrier := {u | ∃ f : (Fin n → ℝ) → ℝ, ContinuousOn f (closure (Ω : Set (Fin n → ℝ))) ∧
     u.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] f}
   zero_mem' := ⟨0, continuousOn_const, by

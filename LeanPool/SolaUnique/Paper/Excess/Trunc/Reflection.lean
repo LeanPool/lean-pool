@@ -37,13 +37,13 @@ private theorem reflective_trunc_neg (k : ℝ) (hk : 0 < k) (t : ℝ) :
         min_eq_left (by linarith : -t ≤ k), max_eq_left (by linarith : -t ≤ -k)]
 
 private theorem reflective_value_neg {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] (w : SobolevSpace Ω p) :
+    {p : ℝ} (w : SobolevSpace Ω p) :
     (⇑(-w).value : (Fin n → ℝ) → ℝ) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x => -w.value x :=
   Lp.coeFn_neg w.value
 
 private theorem reflective_grad_neg {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] (w : SobolevSpace Ω p) :
+    {p : ℝ} (w : SobolevSpace Ω p) :
     (fun x => WithLp.ofLp ((-w).grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x => -WithLp.ofLp (w.grad x) := by
   filter_upwards [Lp.coeFn_neg w.grad] with x hx

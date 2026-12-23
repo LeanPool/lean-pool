@@ -392,7 +392,7 @@ theorem DE1_tendsto_holder {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
 /-- A bounded scalar profile supported in a truncation range has vanishing flux pairing
 with capacity cutoffs whose gradient energy tends to zero. -/
 theorem DE1_profile_capacity_flux_limit {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
+    {p : ℝ} (hp : 1 < p)
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {Λ : ℝ} {k₀ : (Fin n → ℝ) → ℝ}
     (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))

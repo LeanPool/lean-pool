@@ -21,7 +21,7 @@ namespace PLaplace.Paper
 
 private theorem selects_congr_value {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     {hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))}
-    {p : ℝ} [Fact (1 ≤ p)] {hp : 2 < p} {hpn : p < n}
+    {p : ℝ} {hp : 2 < p} {hpn : p < n}
     {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     {U : ℕ → SobolevSpace Ω p} {u v : (Fin n → ℝ) → ℝ}
     (h : Selects Ω hΩb p hp hpn a U u)

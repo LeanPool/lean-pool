@@ -76,7 +76,7 @@ theorem PR4_qc_sub {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p) {a f : (Fin n → ℝ
   · exact (hac.mono (sdiff_subset_sdiff_right subset_union_left)).sub
       (hfc.mono (sdiff_subset_sdiff_right subset_union_right))
 
-theorem PR4_value_sub_ae {p : ℝ} [Fact (1 ≤ p)]
+theorem PR4_value_sub_ae {p : ℝ}
     (u w : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
     (u - w).value =ᵐ[volume] fun y => u.value y - w.value y := by
   have h := Lp.coeFn_sub u.value w.value

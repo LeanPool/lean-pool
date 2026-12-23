@@ -33,7 +33,7 @@ variable {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
 local notation "W[" n "," p "]" => SobolevSpace (⊤ : Opens (Fin n → ℝ)) p
 
 /-- The nonnegative cone in the whole-space Sobolev space. -/
-@[expose] def positiveCone (n : ℕ) (p : ℝ) [Fact (1 ≤ p)] :
+@[expose] def positiveCone (n : ℕ) (p : ℝ) :
     Set (SobolevSpace (⊤ : Opens (Fin n → ℝ)) p) :=
   {v | ∀ᵐ x ∂volume, 0 ≤ v.value x}
 
@@ -164,6 +164,7 @@ private theorem zero_value : ⇑(0 : W[n,p]).value =ᵐ[volume] fun _ => (0 : �
     exact Lp.coeFn_zero ℝ (ENNReal.ofReal p) _
   simpa only [Opens.coe_top, Measure.restrict_univ] using h
 
+omit [Fact (1 ≤ p)] in
 private theorem zero_mem_cone : (0 : W[n,p]) ∈ positiveCone n p := by
   change ∀ᵐ x ∂volume, 0 ≤ (0 : W[n,p]).value x
   filter_upwards [zero_value (n := n) (p := p)] with x hx

@@ -94,7 +94,7 @@ theorem DT5_hasWeakGradient {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
     (fun x _ => hηd x) (fun x _ => hφd x)
 
 /-- The value of a difference is the difference of the values. -/
-theorem DT5_value_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DT5_value_sub {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (w z : SobolevSpace Ω s) : (w - z).value = w.value - z.value :=
   rfl
 

@@ -197,7 +197,7 @@ theorem DE1_truncationRep_of_mem {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fi
 /-- Gradient moments of an `Lᵖ` gradient: for `p ≤ n` and `q < n/(n-1)`,
 `|Dw|^{p-1} ∈ L^q(Ω)` on a bounded `Ω`, since `q < n/(n-1) ≤ p/(p-1)`. -/
 theorem DE1_memLp_grad_pow {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
+    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} (hp : 1 < p)
     (hpn : p ≤ (n : ℝ)) (w : SobolevSpace Ω p) (q : ℝ) (hq : q < (n : ℝ) / ((n : ℝ) - 1)) :
     MemLp (fun x => len (WithLp.ofLp (w.grad x)) ^ (p - 1)) (ENNReal.ofReal q)
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by

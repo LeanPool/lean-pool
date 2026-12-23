@@ -78,7 +78,7 @@ private theorem shifted {hb : IsCenteredField Q p hp hpn b}
       (fun x hx => (hle _ _).mp (hfr x hx)) z hz
 
 private theorem annulus {T : TopologicalSpace.Opens (Fin n → ℝ)}
-    (μ : Measure T) [IsLocallyFiniteMeasure μ] (hp : 2 < p) (hpn : p < n) (y : T)
+    (μ : Measure T) (hp : 2 < p) (hpn : p < n) (y : T)
     {r : ℝ} (hr : 0 < r)
     (hB : (euclidBall (y : Fin n → ℝ) (8 * r) : Set (Fin n → ℝ)) ⊆ T)
     {M : ℝ} (hM : 0 ≤ M)
