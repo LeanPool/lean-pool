@@ -149,7 +149,7 @@ theorem PolytopeSet.finite_face (hP : PolytopeSet P) : Finite (Face P) := by
 
 /-- A full-dimensional set is nonempty, since `affineSpan ℝ ∅ = ⊥ ≠ ⊤`. -/
 theorem FullDim.nonempty (h : FullDim P) : P.Nonempty := by
-  rw [nonempty_iff_ne_empty]
+  rw [not_nonempty_iff_eq_empty.not_right]
   rintro rfl
   rw [FullDim, AffineSubspace.span_empty] at h
   exact AffineSubspace.bot_ne_top ℝ E E h
@@ -179,7 +179,7 @@ theorem coe_rank_eq_finDim_add_one (F : Face P) (hF : (F : Set E).Nonempty) :
 theorem rank_eq_zero_iff (F : Face P) : F.rank = 0 ↔ (F : Set E) = ∅ := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · by_contra hne
-    rw [rank_eq_finrank_vectorSpan_add_one F (nonempty_iff_ne_empty.2 hne)] at h
+    rw [rank_eq_finrank_vectorSpan_add_one F (not_nonempty_iff_eq_empty.not_right.2 hne)] at h
     exact Nat.succ_ne_zero _ h
   · rw [rank, h, AffineSubspace.span_empty, AffineSubspace.finDim_bot]
     rfl
@@ -187,7 +187,7 @@ theorem rank_eq_zero_iff (F : Face P) : F.rank = 0 ↔ (F : Set E) = ∅ := by
 /-- A face of positive rank `k + 1` is nonempty. -/
 theorem nonempty_of_rank_eq_add_one (G : Face P) {k : ℕ} (hG : G.rank = k + 1) :
     (G : Set E).Nonempty :=
-  nonempty_iff_ne_empty.2 fun h ↦ by
+  not_nonempty_iff_eq_empty.not_right.2 fun h ↦ by
     rw [(rank_eq_zero_iff G).2 h] at hG
     omega
 

@@ -95,13 +95,14 @@ a pair `(F, G)` goes to `F ×ˢ G`, and a face `H` to its two projections. -/
 def nonemptyFaceProdEquiv (P : Set E) (Q : Set E') :
     {H : Face (P ×ˢ Q) // (H : Set (E × E')).Nonempty} ≃
       {F : Face P // (F : Set E).Nonempty} × {G : Face Q // (G : Set E').Nonempty} where
-  toFun H := (⟨⟨_, H.1.isFaceOf.fst_image⟩, H.2.image _⟩, ⟨⟨_, H.1.isFaceOf.snd_image⟩,
-    H.2.image _⟩)
-  invFun FG := ⟨⟨_, FG.1.1.isFaceOf.prod FG.2.1.isFaceOf⟩, FG.1.2.prod FG.2.2⟩
-  left_inv H := Subtype.ext <| SetLike.coe_injective <| H.1.isFaceOf.eq_prod.symm
+  toFun H := (⟨⟨_, H.val.isFaceOf.fst_image⟩, H.property.image _⟩,
+    ⟨⟨_, H.val.isFaceOf.snd_image⟩, H.property.image _⟩)
+  invFun FG := ⟨⟨_, FG.fst.val.isFaceOf.prod FG.snd.val.isFaceOf⟩,
+    FG.fst.property.prod FG.snd.property⟩
+  left_inv H := Subtype.ext <| SetLike.coe_injective <| H.val.isFaceOf.eq_prod.symm
   right_inv FG := Prod.ext
-    (Subtype.ext <| SetLike.coe_injective <| fst_image_prod _ FG.2.2)
-    (Subtype.ext <| SetLike.coe_injective <| snd_image_prod FG.1.2 _)
+    (Subtype.ext <| SetLike.coe_injective <| fst_image_prod _ FG.snd.property)
+    (Subtype.ext <| SetLike.coe_injective <| snd_image_prod FG.fst.property _)
 
 /-- The face count is multiplicative on products:
 `s(P × Q) = s(P) s(Q)`. No finiteness hypothesis is needed. -/
