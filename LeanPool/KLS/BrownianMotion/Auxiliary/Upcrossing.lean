@@ -6,6 +6,8 @@ Authors: Rohit Manokaran
 -- Lean Pool port: project-qualified imports and Lean Pool style.
 -- Modified 2026-10-31 by the KLS formalization project: Lean/Mathlib v4.35.0 replacements
 -- of deprecated names (identifier-only); see vendor/port.patch.
+-- Modified 2026-12-23 in Lean Pool: the `_congr` lemmas are renamed `_congr_of_mem_iff` and
+-- `_congr_of_le_iff`, so that they no longer clash with Tau Ceti's `upcrossingsBefore_congr`.
 module
 
 public import Mathlib.Probability.Martingale.Upcrossing
@@ -30,7 +32,7 @@ lemma hittingBtwn_self [ConditionallyCompletePartialOrderInf ι]
   simp [h]
 
 /-- `hittingBtwn` only depends on the hitting predicate. -/
-lemma hittingBtwn_congr {s : Set ℝ}
+lemma hittingBtwn_congr_of_mem_iff {s : Set ℝ}
     (h : ∀ i ω, f i ω ∈ s ↔ g i ω ∈ s) (n m : ℕ) :
     hittingBtwn f s n m = hittingBtwn g s n m := by
   ext
@@ -38,7 +40,7 @@ lemma hittingBtwn_congr {s : Set ℝ}
   congr <;> ext <;> simp [h]
 
 /-- Upper crossing times only depend on the position of the process relative to `a` and `b`. -/
-lemma upperCrossingTime_congr
+lemma upperCrossingTime_congr_of_le_iff
     (hIic : ∀ i ω, f i ω ≤ a ↔ g i ω ≤ a) (hIci : ∀ i ω, b ≤ f i ω ↔ b ≤ g i ω) (n : ℕ) :
     upperCrossingTime a b f N n = upperCrossingTime a b g N n := by
   have hIic' : ∀ i ω, f i ω ∈ Set.Iic a ↔ g i ω ∈ Set.Iic a := hIic
@@ -48,26 +50,28 @@ lemma upperCrossingTime_congr
   | succ n ih =>
     ext ω
     rw [upperCrossingTime_succ_eq, upperCrossingTime_succ_eq, lowerCrossingTime,
-      lowerCrossingTime, ih, hittingBtwn_congr hIic', hittingBtwn_congr hIci']
+      lowerCrossingTime, ih, hittingBtwn_congr_of_mem_iff hIic',
+      hittingBtwn_congr_of_mem_iff hIci']
 
 /-- Lower crossing times only depend on the position of the process relative to `a` and `b`. -/
-lemma lowerCrossingTime_congr
+lemma lowerCrossingTime_congr_of_le_iff
     (hIic : ∀ i ω, f i ω ≤ a ↔ g i ω ≤ a) (hIci : ∀ i ω, b ≤ f i ω ↔ b ≤ g i ω) (n : ℕ) :
     lowerCrossingTime a b f N n = lowerCrossingTime a b g N n := by
   ext ω
-  rw [lowerCrossingTime, lowerCrossingTime, upperCrossingTime_congr hIic hIci,
-    hittingBtwn_congr hIic]
+  rw [lowerCrossingTime, lowerCrossingTime, upperCrossingTime_congr_of_le_iff hIic hIci,
+    hittingBtwn_congr_of_mem_iff hIic]
 
-lemma upcrossingStrat_congr
+lemma upcrossingStrat_congr_of_le_iff
     (hIic : ∀ i ω, f i ω ≤ a ↔ g i ω ≤ a) (hIci : ∀ i ω, b ≤ f i ω ↔ b ≤ g i ω) (n : ℕ) :
     upcrossingStrat a b f N n = upcrossingStrat a b g N n := by
   ext ω
-  simp_rw [upcrossingStrat, upperCrossingTime_congr hIic hIci, lowerCrossingTime_congr hIic hIci]
+  simp_rw [upcrossingStrat, upperCrossingTime_congr_of_le_iff hIic hIci,
+    lowerCrossingTime_congr_of_le_iff hIic hIci]
 
-lemma upcrossingsBefore_congr
+lemma upcrossingsBefore_congr_of_le_iff
     (hIic : ∀ i ω, f i ω ≤ a ↔ g i ω ≤ a) (hIci : ∀ i ω, b ≤ f i ω ↔ b ≤ g i ω) :
     upcrossingsBefore a b f N ω = upcrossingsBefore a b g N ω := by
-  simp_rw [upcrossingsBefore, upperCrossingTime_congr hIic hIci]
+  simp_rw [upcrossingsBefore, upperCrossingTime_congr_of_le_iff hIic hIci]
 
 /-- `upcrossingStrat` takes only the values `0` and `1`. -/
 lemma upcrossingStrat_eq_zero_or_one (a b : ℝ) (f : ℕ → Ω → ℝ) (N n : ℕ) (ω : Ω) :
@@ -107,7 +111,8 @@ lemma mul_upcrossingsBefore_le_sum_add_posPart (hab : a < b) :
   have key : (b - a) * upcrossingsBefore a b g (M + 1) ω ≤
       ∑ k ∈ Finset.range (M + 1), upcrossingStrat a b g (M + 1) k ω * (g (k + 1) - g k) ω :=
     mul_upcrossingsBefore_le (f := g) (N := M + 1) (ω := ω) hga hab
-  simp_rw [upcrossingsBefore_congr hIic hIci, upcrossingStrat_congr hIic hIci] at key
+  simp_rw [upcrossingsBefore_congr_of_le_iff hIic hIci,
+    upcrossingStrat_congr_of_le_iff hIic hIci] at key
   refine key.trans ?_
   rw [Finset.sum_range_succ, Finset.sum_range_succ
     (f := fun k ↦ upcrossingStrat a b f (M + 1) k ω * (f (k + 1) - f k) ω)]
