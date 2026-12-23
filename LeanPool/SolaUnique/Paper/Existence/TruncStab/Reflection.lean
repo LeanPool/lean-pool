@@ -59,6 +59,7 @@ private theorem neg_qc {S : Set (Fin n → ℝ)} {f : (Fin n → ℝ) → ℝ}
   obtain ⟨G, ho, hc, hcont⟩ := h ε hε
   exact ⟨G, ho, hc, hcont.neg⟩
 
+omit [Fact (1 ≤ p)] in
 private theorem neg_value (w : SobolevSpace Ω p) :
     (-w).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x => -w.value x :=
   Lp.coeFn_neg w.value

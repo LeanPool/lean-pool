@@ -409,9 +409,9 @@ private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (F
       PLaplace.wolff p (by linarith) (mε.map Subtype.val) x r =
         PLaplace.wolff p (by linarith) (μ.map Subtype.val) x r)
     {w : (Fin n → ℝ) → EReal} {Gw : (Fin n → ℝ) → Fin n → ℝ}
-    (hw : Positive.IsSuperharmonic B₄ p (KT3_extField Q b ν p) w)
+    (hw : Positive.IsSuperharmonic B₄ p (kt3ExtField Q b ν p) w)
     (hw0 : ∀ x ∈ (B₄ : Set (Fin n → ℝ)), 0 ≤ w x)
-    (hwR : Positive.IsRieszMeasure B₄ (KT3_extField Q b ν p) w mε)
+    (hwR : Positive.IsRieszMeasure B₄ (kt3ExtField Q b ν p) w mε)
     (hGw : MemSobolevLoc B₄ 1 le_rfl (fun x => (w x).toReal) Gw)
     {Lw : ℝ} (hLw : 0 < Lw)
     (hwbd : ∀ x ∈ (B₄ : Set (Fin n → ℝ)),
@@ -488,7 +488,7 @@ private theorem KT3_comparison_estimate {n : ℕ} (Q : TopologicalSpace.Opens (F
       dot (b x (G x)) (G x)) + ∫ x in (Q : Set (Fin n → ℝ)), g ((u x).toReal) *
         dot (b x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1)) with hLft
   have hwm : Measurable fun y : (B₄ : Set (Fin n → ℝ)) => w y :=
-    (truncationRep_of_superharmonic B₄ p ν (max Λ ν) (KT3_extField Q b ν p) w hp hpn hν
+    (truncationRep_of_superharmonic B₄ p ν (max Λ ν) (kt3ExtField Q b ν p) w hp hpn hν
       (lt_max_of_lt_left hΛ) hstr hmon hw).1.2.2.1
   have hwBm : Measurable wB := KT3_measurable_zero_extension B₄.isOpen.measurableSet hwm
   have hf₂I : Integrable f₂ (volume.restrict (D : Set (Fin n → ℝ))) :=
@@ -867,7 +867,7 @@ theorem KT3_eps_core {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     exact absurd (thickening_subset_cthickening _ _ hy.2.1) hy.1.1
   -- the comparison witness for `μ ⌊ (D' \ K)`
   obtain ⟨hstr, hmon⟩ := KT3_structureOn_extField hp hν hb hm B₄
-  obtain ⟨w, Gw, hw, hw0, hwR, hGw, -, hwr⟩ := hKB 0 R₀ hR₀ (KT3_extField Q b ν p) mε hstr hmon
+  obtain ⟨w, Gw, hw, hw0, hwR, hGw, -, hwr⟩ := hKB 0 R₀ hR₀ (kt3ExtField Q b ν p) mε hstr hmon
     inferInstance inferInstance hsupp
   obtain ⟨Lw, hLw, hwbd, hband⟩ := hwr r hr hrR₀
   -- the Wolff potentials of `μ ⌊ (D' \ K)` and of `μ`

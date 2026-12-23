@@ -75,24 +75,24 @@ theorem R2_integrable_of_bound (s : SignedMeasure X) {f : X → ℝ} (hf : Measu
     (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hfC x)
 
 /-- Clipping to `[-1, 1]`. -/
-noncomputable def R2_clamp (a : ℝ) : ℝ := max (min a 1) (-1)
+noncomputable def r2Clamp (a : ℝ) : ℝ := max (min a 1) (-1)
 
-theorem R2_abs_clamp_sub_le {a b : ℝ} (hb : |b| ≤ 1) : |R2_clamp a - b| ≤ |a - b| := by
-  have hb' : R2_clamp b = b := by
+theorem R2_abs_clamp_sub_le {a b : ℝ} (hb : |b| ≤ 1) : |r2Clamp a - b| ≤ |a - b| := by
+  have hb' : r2Clamp b = b := by
     rw [abs_le] at hb
-    simp [R2_clamp, min_eq_left hb.2, max_eq_left hb.1]
-  calc |R2_clamp a - b| = |R2_clamp a - R2_clamp b| := by rw [hb']
+    simp [r2Clamp, min_eq_left hb.2, max_eq_left hb.1]
+  calc |r2Clamp a - b| = |r2Clamp a - r2Clamp b| := by rw [hb']
     _ ≤ |min a 1 - min b 1| := abs_max_sub_max_le_abs _ _ _
     _ ≤ max |a - b| |1 - 1| := abs_min_sub_min_le_max _ _ _ _
     _ = |a - b| := by simp
 
-theorem R2_abs_clamp_le (a : ℝ) : |R2_clamp a| ≤ 1 := by
+theorem R2_abs_clamp_le (a : ℝ) : |r2Clamp a| ≤ 1 := by
   rw [abs_le]
   constructor
   · exact le_max_right _ _
   · exact max_le (min_le_right _ _) (by norm_num)
 
-theorem R2_continuous_clamp : Continuous R2_clamp :=
+theorem R2_continuous_clamp : Continuous r2Clamp :=
   (continuous_id.min continuous_const).max continuous_const
 
 omit [MetricSpace X] [LocallyCompactSpace X] [SecondCountableTopology X] [BorelSpace X] in
@@ -144,9 +144,9 @@ theorem R2_le_iSup (s : SignedMeasure X) :
   obtain ⟨φ₀, hφ₀s, hφ₀ε, hφ₀c, -⟩ :=
     hgi.exists_hasCompactSupport_lintegral_sub_le (ε := (ε : ENNReal)) (by simpa using hε.ne')
   let ψ : C_c(X, ℝ) :=
-    ⟨⟨R2_clamp ∘ φ₀, R2_continuous_clamp.comp hφ₀c⟩,
-      HasCompactSupport.comp_left (g := R2_clamp) hφ₀s (by norm_num [R2_clamp])⟩
-  have hψ : ∀ x, ψ x = R2_clamp (φ₀ x) := fun _ => rfl
+    ⟨⟨r2Clamp ∘ φ₀, R2_continuous_clamp.comp hφ₀c⟩,
+      HasCompactSupport.comp_left (g := r2Clamp) hφ₀s (by norm_num [r2Clamp])⟩
+  have hψ : ∀ x, ψ x = r2Clamp (φ₀ x) := fun _ => rfl
   have hψ1 : ∀ x, |ψ x| ≤ 1 := fun x => by rw [hψ]; exact R2_abs_clamp_le _
   have hψm : Measurable (fun x => ψ x) := ψ.continuous.measurable
   have hgint : s.Integrable g := R2_integrable_of_bound s hg 1 hg1

@@ -50,7 +50,7 @@ variable {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
 omit [NormedSpace ℝ A] [NormedSpace ℝ B] in
 /-- The `p`-product norm of a pair. -/
-theorem N3_norm_toLp {p : ℝ} (hp : 0 < p) [Fact (1 ≤ ENNReal.ofReal p)] (u : A) (v : B) :
+theorem N3_norm_toLp {p : ℝ} (hp : 0 < p) (u : A) (v : B) :
     ‖WithLp.toLp (ENNReal.ofReal p) (u, v)‖ = (‖u‖ ^ p + ‖v‖ ^ p) ^ (1 / p) := by
   rw [WithLp.prod_norm_eq_add (by rw [ENNReal.toReal_ofReal hp.le]; exact hp),
     ENNReal.toReal_ofReal hp.le, WithLp.toLp_fst, WithLp.toLp_snd]
@@ -180,7 +180,7 @@ end N3Helpers
 `1 < p < ∞`, is `v ↦ ∫_Ω (f v + G · Dv)` for some `f ∈ L^{p'}(Ω)` and `G ∈ L^{p'}(Ω; ℝⁿ)` with
 `∫_Ω f = L(1)` and `(‖f‖^{p'} + ‖G‖^{p'})^{1/p'} = ‖L‖`, the operator norm for the `p`-product
 norm of `W^{1,p}(Ω)`. -/
-theorem exists_value_gradient_density_norm_eq {n : ℕ} [NeZero n]
+theorem exists_value_gradient_density_norm_eq {n : ℕ}
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     {p : ℝ} (hp : 1 < p) [Fact (1 ≤ p)] (L : StrongDual ℝ (SobolevSpace Ω p)) :
     ∃ (f : Lp ℝ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))

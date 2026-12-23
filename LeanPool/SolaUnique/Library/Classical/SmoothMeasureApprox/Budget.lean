@@ -271,7 +271,7 @@ end Y2Helpers
 
 /-- For `M > 0` and `v ∈ W^{1,p}_0(Ω)`, the supremum of `∫_Ω f v` over smooth tests `f` with
 `∫_Ω |f| ≤ M` is `M ‖v‖_{L^∞(Ω)}`, possibly `+∞`. -/
-theorem iSup_smooth_budget_eq {n : ℕ} [NeZero n]
+theorem iSup_smooth_budget_eq {n : ℕ}
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     {p : ℝ} (hp : 1 < p) [Fact (1 ≤ p)] (v : zeroTraceSubspace Ω p) (M : NNReal) (hM : 0 < M) :
     (⨆ f : {f : (Fin n → ℝ) → ℝ // Problem.dirichlet.IsSmoothTest Ω f ∧

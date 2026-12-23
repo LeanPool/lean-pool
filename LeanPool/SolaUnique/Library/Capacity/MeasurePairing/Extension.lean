@@ -24,8 +24,8 @@ continuous linear functional `L` on `W^{1,p}_0(D)` with `‖L‖ ≤ A`, unique 
 linear functionals representing `μ` on smooth tests (`RepresentsOnTests`).
 
 The pairs `(φ, w)` of a smooth test and its
-graph class form a submodule `EP3_pairs D p` of `((Fin n → ℝ) → ℝ) × W^{1,p}_0(D)`, on which
-`(φ, w) ↦ ∫ φ dμ` is linear (`EP3_integralMap`). Working on pairs rather than on graph classes
+graph class form a submodule `ep3Pairs D p` of `((Fin n → ℝ) → ℝ) × W^{1,p}_0(D)`, on which
+`(φ, w) ↦ ∫ φ dμ` is linear (`ep3IntegralMap`). Working on pairs rather than on graph classes
 makes well-definedness automatic; the bound `hA` then says `|∫ φ dμ| ≤ A ‖w‖` on every pair. The
 projection `(φ, w) ↦ w` has dense range by `EP3_denseRange_proj`, and
 `LinearMap.extendOfNorm` along it gives `L`. Its values on tests come from
@@ -33,7 +33,7 @@ projection `(φ, w) ↦ w` has dense range by `EP3_denseRange_proj`, and
 the operator-norm bound (`EP3_opNorm_le`); uniqueness from density and continuity
 (`DenseRange.equalizer`, with `EP3_apply_proj_eq`).
 
-The additive group of the test pairs (`EP3_addCommGroup`) and the normed-space structure of
+The additive group of the test pairs (`ep3AddCommGroup`) and the normed-space structure of
 `W^{1,p}_0(D)` in `EP3_opNorm_le` are passed explicitly, to keep instance synthesis
 away from the transported structure of the frozen Sobolev space.
 -/
@@ -50,20 +50,20 @@ section EP3Helpers
 variable {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)]
 
 /-- The submodule of pairs `(φ, w)` of a smooth test and its graph class. -/
-@[expose] def EP3_pairs : Submodule ℝ (((Fin n → ℝ) → ℝ) × zeroTraceSubspace D p) :=
+@[expose] def ep3Pairs : Submodule ℝ (((Fin n → ℝ) → ℝ) × zeroTraceSubspace D p) :=
   PLaplace.smoothTestPairs D p
 
 
 /-- Integration `(φ, w) ↦ ∫ φ dμ` on the test pairs. -/
-@[expose] noncomputable def EP3_integralMap (μ : Measure D) [IsFiniteMeasure μ] :
-    EP3_pairs D p →ₗ[ℝ] ℝ :=
+@[expose] noncomputable def ep3IntegralMap (μ : Measure D) [IsFiniteMeasure μ] :
+    ep3Pairs D p →ₗ[ℝ] ℝ :=
   PLaplace.smoothTestPairIntegral D p μ
 
 /-- The projection `(φ, w) ↦ w` on the test pairs. -/
-@[expose] noncomputable def EP3_proj : EP3_pairs D p →ₗ[ℝ] zeroTraceSubspace D p :=
+@[expose] noncomputable def ep3Proj : ep3Pairs D p →ₗ[ℝ] zeroTraceSubspace D p :=
   PLaplace.smoothTestPairProj D p
 
-theorem EP3_denseRange_proj (hp : 1 < p) : DenseRange (EP3_proj D p) := by
+theorem EP3_denseRange_proj (hp : 1 < p) : DenseRange (ep3Proj D p) := by
   intro w
   obtain ⟨φ, z, hz, hzw⟩ := exists_smooth_approx_zero hp D w
   refine mem_closure_of_tendsto hzw (Eventually.of_forall fun j => ?_)
@@ -77,13 +77,13 @@ theorem EP3_opNorm_le (L : zeroTraceSubspace D p →L[ℝ] ℝ) {A : ℝ} (hA : 
 /-- The additive group structure of the test pairs, supplied explicitly so that
 `LinearMap.extendOfNorm` does not synthesize it through the transported structure of the frozen
 Sobolev space. -/
-noncomputable abbrev EP3_addCommGroup : AddCommGroup (EP3_pairs D p) :=
-  (EP3_pairs D p).addCommGroup
+noncomputable abbrev ep3AddCommGroup : AddCommGroup (ep3Pairs D p) :=
+  (ep3Pairs D p).addCommGroup
 
 /-- A functional representing `μ` on smooth tests agrees with integration on the test pairs. -/
 theorem EP3_apply_proj_eq (μ : Measure D) [IsFiniteMeasure μ]
     (L' : zeroTraceSubspace D p →L[ℝ] ℝ) (hL' : RepresentsOnTests D p μ L')
-    (x : EP3_pairs D p) : L' (EP3_proj D p x) = EP3_integralMap D p μ x :=
+    (x : ep3Pairs D p) : L' (ep3Proj D p x) = ep3IntegralMap D p μ x :=
   PLaplace.representsOnTests_apply_smoothTestPairProj D p μ L' hL' x
 
 end EP3Helpers
@@ -102,36 +102,36 @@ theorem existsUnique_energyExtension {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 
       |∫ y, φ y ∂μ| ≤ (A : ℝ) * ‖w‖) :
     ∃ L : zeroTraceSubspace D p →L[ℝ] ℝ, RepresentsOnTests D p μ L ∧ ‖L‖ ≤ (A : ℝ) ∧
       ∀ L' : zeroTraceSubspace D p →L[ℝ] ℝ, RepresentsOnTests D p μ L' → L' = L := by
-  let _ : AddCommGroup (EP3_pairs D p) := EP3_addCommGroup D p
-  have hdense : DenseRange (EP3_proj D p) := EP3_denseRange_proj D p hp
-  have hnorm : ∀ x, ‖EP3_integralMap D p μ x‖ ≤ (A : ℝ) * ‖EP3_proj D p x‖ := by
+  let _ : AddCommGroup (ep3Pairs D p) := ep3AddCommGroup D p
+  have hdense : DenseRange (ep3Proj D p) := EP3_denseRange_proj D p hp
+  have hnorm : ∀ x, ‖ep3IntegralMap D p μ x‖ ≤ (A : ℝ) * ‖ep3Proj D p x‖ := by
     intro x
     obtain ⟨hφ, hφc, hφs, hφv, hφg⟩ := (PLaplace.mem_smoothTestPairs D p).1 x.2
-    have h : ‖EP3_integralMap D p μ x‖ ≤
+    have h : ‖ep3IntegralMap D p μ x‖ ≤
         (A : ℝ) * ‖(x : ((Fin n → ℝ) → ℝ) × zeroTraceSubspace D p).2‖ :=
       (Real.norm_eq_abs _).trans_le (hA _ _ hφ hφc hφs hφv hφg)
     exact h.trans_eq (congrArg (fun t => (A : ℝ) * ‖t‖) (PLaplace.smoothTestPairProj_apply D p
         x)).symm
-  refine ⟨LinearMap.extendOfNorm (E := EP3_pairs D p) (EP3_integralMap D p μ) (EP3_proj D p),
+  refine ⟨LinearMap.extendOfNorm (E := ep3Pairs D p) (ep3IntegralMap D p μ) (ep3Proj D p),
     ?_, ?_, ?_⟩
   · intro φ w hφ hφc hφs hφv hφg
-    let y : EP3_pairs D p := ⟨(φ, w), (PLaplace.mem_smoothTestPairs D p).2 ⟨hφ, hφc, hφs, hφv, hφg⟩⟩
-    have h := LinearMap.extendOfNorm_eq (E := EP3_pairs D p) (f := EP3_integralMap D p μ)
-      (e := EP3_proj D p) hdense ⟨_, hnorm⟩ y
-    exact (congrArg (LinearMap.extendOfNorm (E := EP3_pairs D p) (EP3_integralMap D p μ)
-      (EP3_proj D p)) (PLaplace.smoothTestPairProj_apply D p y)).symm.trans (h.trans
+    let y : ep3Pairs D p := ⟨(φ, w), (PLaplace.mem_smoothTestPairs D p).2 ⟨hφ, hφc, hφs, hφv, hφg⟩⟩
+    have h := LinearMap.extendOfNorm_eq (E := ep3Pairs D p) (f := ep3IntegralMap D p μ)
+      (e := ep3Proj D p) hdense ⟨_, hnorm⟩ y
+    exact (congrArg (LinearMap.extendOfNorm (E := ep3Pairs D p) (ep3IntegralMap D p μ)
+      (ep3Proj D p)) (PLaplace.smoothTestPairProj_apply D p y)).symm.trans (h.trans
           (PLaplace.smoothTestPairIntegral_apply D p μ y))
   · exact EP3_opNorm_le D p _ A.2 fun y =>
-      LinearMap.norm_extendOfNorm_apply_le (E := EP3_pairs D p) (f := EP3_integralMap D p μ)
-        (e := EP3_proj D p) hdense _ hnorm y
+      LinearMap.norm_extendOfNorm_apply_le (E := ep3Pairs D p) (f := ep3IntegralMap D p μ)
+        (e := ep3Proj D p) hdense _ hnorm y
   · intro L' hL'
-    have hL : ∀ x, LinearMap.extendOfNorm (E := EP3_pairs D p) (EP3_integralMap D p μ)
-        (EP3_proj D p) (EP3_proj D p x) = EP3_integralMap D p μ x := fun x =>
-      LinearMap.extendOfNorm_eq (E := EP3_pairs D p) (f := EP3_integralMap D p μ)
-        (e := EP3_proj D p) hdense ⟨_, hnorm⟩ x
+    have hL : ∀ x, LinearMap.extendOfNorm (E := ep3Pairs D p) (ep3IntegralMap D p μ)
+        (ep3Proj D p) (ep3Proj D p x) = ep3IntegralMap D p μ x := fun x =>
+      LinearMap.extendOfNorm_eq (E := ep3Pairs D p) (f := ep3IntegralMap D p μ)
+        (e := ep3Proj D p) hdense ⟨_, hnorm⟩ x
     refine DFunLike.coe_injective (hdense.equalizer L'.continuous
-      (LinearMap.extendOfNorm (E := EP3_pairs D p) (EP3_integralMap D p μ)
-        (EP3_proj D p)).continuous (funext fun x => ?_))
+      (LinearMap.extendOfNorm (E := ep3Pairs D p) (ep3IntegralMap D p μ)
+        (ep3Proj D p)).continuous (funext fun x => ?_))
     exact (EP3_apply_proj_eq D p μ L' hL' x).trans (hL x).symm
 
 end PLaplace.Capacity

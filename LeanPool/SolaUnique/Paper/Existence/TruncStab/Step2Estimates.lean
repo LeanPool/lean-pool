@@ -775,6 +775,7 @@ private noncomputable def band (b : X → X → X) (v : X → ℝ) (D : X → X)
     (κ R σ : ℝ) : X → ℝ :=
   {x | κ < σ * v x ∧ σ * v x < κ + R}.indicator (fun x => ψ x * dot (b x (D x)) (D x))
 
+omit [Fact (1 ≤ p)] in
 private theorem comparison_point {v : X → ℝ} {D : X → X} (hv : MemSobolev Ω 1 le_rfl v D)
     {k κ R : ℝ} (hk : 0 < k) (hκ : k ≤ κ) (hR : 0 < R) (a : ℝ) (b : X → X → X)
     {w : SobolevSpace Ω p} {ψ : X → ℝ} (hw : w.value =ᵐ[mΩ] ψ) :

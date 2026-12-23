@@ -25,7 +25,7 @@ public section
 open Filter MeasureTheory Topology
 open scoped ContDiff NNReal
 
-namespace PLaplace.Paper.prop_separated
+namespace PLaplace.Paper.propSeparated
 
 private theorem restrict_recession {n : ℕ} {Ω Q : TopologicalSpace.Opens (Fin n → ℝ)}
     (hQ : Q ≤ Ω) {p : ℝ} {hp : 2 < p} {hpn : p < n}
@@ -96,20 +96,20 @@ private theorem restrict_patch_sign {n : ℕ} (Q : TopologicalSpace.Opens (Fin n
       simp [hpos, hneg]
 
 private theorem absLast_of_ne {d : ℕ} (y : Fin (d + 1) → ℝ) {i : Fin (d + 1)}
-    (hi : i ≠ Fin.last d) : X8_absLast y i = y i := by
+    (hi : i ≠ Fin.last d) : x8AbsLast y i = y i := by
   by_cases h : 0 ≤ y (Fin.last d)
   · rw [X8_absLast_of_nonneg h]
   · rw [X8_absLast_of_neg (not_le.mp h), X4_reflectLast_apply, ite_eq_right hi]
 
 private theorem absLast_reflect {d : ℕ} (y : Fin (d + 1) → ℝ) :
-    X8_absLast (reflectLast y) = X8_absLast y := by
+    x8AbsLast (reflectLast y) = x8AbsLast y := by
   funext i
   by_cases hi : i = Fin.last d
   · subst i
     rw [X8_absLast_last, X8_absLast_last, X4_reflectLast_last, abs_neg]
   · rw [absLast_of_ne _ hi, absLast_of_ne _ hi, X4_reflectLast_apply, ite_eq_right hi]
 
-private theorem absLast_lipschitz {d : ℕ} : LipschitzWith 1 (X8_absLast (k := d)) := by
+private theorem absLast_lipschitz {d : ℕ} : LipschitzWith 1 (x8AbsLast (k := d)) := by
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
   simp only [NNReal.coe_one, one_mul]
   apply (dist_pi_le_iff (dist_nonneg : 0 ≤ dist x y)).2
@@ -142,7 +142,7 @@ private theorem inv_last_nonneg {d : ℕ} {Ω : TopologicalSpace.Opens (Fin (d +
 private theorem absLast_mem_patch {d : ℕ} {Ω : TopologicalSpace.Opens (Fin (d + 1) → ℝ)}
     {Ψ : OpenPartialHomeomorph (Fin (d + 1) → ℝ) (Fin (d + 1) → ℝ)}
     {O : Set (Fin (d + 1) → ℝ)} (hO : IsFoldPatch Ω Ψ O) {y : Fin (d + 1) → ℝ}
-    (hy : y ∈ foldedPatch Ω Ψ O hO) : X8_absLast y ∈ Ψ.symm '' O := by
+    (hy : y ∈ foldedPatch Ω Ψ O hO) : x8AbsLast y ∈ Ψ.symm '' O := by
   rcases hy with hy | ⟨z, hz, rfl⟩
   · simpa only [X8_absLast_of_nonneg (inv_last_nonneg hO hy)] using hy
   · simpa only [absLast_reflect, X8_absLast_of_nonneg (inv_last_nonneg hO hz)] using hz
@@ -151,7 +151,7 @@ private theorem fold_value {d : ℕ} {Ω : TopologicalSpace.Opens (Fin (d + 1) �
     {Ψ : OpenPartialHomeomorph (Fin (d + 1) → ℝ) (Fin (d + 1) → ℝ)}
     {O : Set (Fin (d + 1) → ℝ)} (hO : IsFoldPatch Ω Ψ O)
     (v : (Fin (d + 1) → ℝ) → ℝ) {y : Fin (d + 1) → ℝ}
-    (hy : y ∈ foldedPatch Ω Ψ O hO) : foldFunction Ω Ψ O hO v y = v (Ψ (X8_absLast y)) := by
+    (hy : y ∈ foldedPatch Ω Ψ O hO) : foldFunction Ω Ψ O hO v y = v (Ψ (x8AbsLast y)) := by
   rw [foldFunction, ite_eq_left hy]
   by_cases h : 0 ≤ y (Fin.last d)
   · rw [ite_eq_left h, X8_absLast_of_nonneg h]
@@ -171,7 +171,7 @@ private theorem fold_cutoff {d : ℕ} {Ω : TopologicalSpace.Opens (Fin (d + 1) 
   let O := (B : Set (Fin (d + 1) → ℝ)) ∩ closure (Ω : Set (Fin (d + 1) → ℝ))
   let Q := foldedPatch Ω Ψ O hO
   let ζ := foldFunction Ω Ψ O hO η
-  have hζval (y : Fin (d + 1) → ℝ) (hy : y ∈ Q) : ζ y = η (Ψ (X8_absLast y)) :=
+  have hζval (y : Fin (d + 1) → ℝ) (hy : y ∈ Q) : ζ y = η (Ψ (x8AbsLast y)) :=
     fold_value hO η hy
   have hQo : IsOpen Q := foldedPatch_isOpen Ω Ψ O hO
   let C₀ := tsupport η ∩ closure (Ω : Set (Fin (d + 1) → ℝ))
@@ -188,12 +188,12 @@ private theorem fold_cutoff {d : ℕ} {Ω : TopologicalSpace.Opens (Fin (d + 1) 
     by_cases hq : y ∈ Q
     · rw [hζval y hq]
       obtain ⟨x, hx, hx'⟩ := absLast_mem_patch hO hq
-      have hxval : Ψ (X8_absLast y) = x := by rw [← hx', Ψ.right_inv (hB hx.1)]
+      have hxval : Ψ (x8AbsLast y) = x := by rw [← hx', Ψ.right_inv (hB hx.1)]
       rw [hxval]
       apply image_eq_zero_of_notMem_tsupport
       intro hxs
       apply hy
-      have hmem : X8_absLast y ∈ C₁ := ⟨x, ⟨hxs, hx.2⟩, hx'⟩
+      have hmem : x8AbsLast y ∈ C₁ := ⟨x, ⟨hxs, hx.2⟩, hx'⟩
       by_cases hnn : 0 ≤ y (Fin.last d)
       · rw [X8_absLast_of_nonneg hnn] at hmem
         exact Or.inl hmem
@@ -210,7 +210,7 @@ private theorem fold_cutoff {d : ℕ} {Ω : TopologicalSpace.Opens (Fin (d + 1) 
     · rw [hzero y (fun h => hy (hCQ h))]
   refine ⟨hnon, ?_, hC.of_isClosed_subset (isClosed_tsupport _) hsup, hsup.trans hCQ⟩
   obtain ⟨L, hLη⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hηc hη (by simp)
-  have hpoints : Set.MapsTo X8_absLast Q Ψ.source := by
+  have hpoints : Set.MapsTo x8AbsLast Q Ψ.source := by
     intro y hy
     obtain ⟨x, hx, hx'⟩ := absLast_mem_patch hO hy
     rw [← hx']
@@ -636,6 +636,6 @@ theorem step2 {d : ℕ} (Ω : TopologicalSpace.Opens (Fin (d + 1) → ℝ))
     rw [hei, hej, hiEq, hjEq, mul_add]
   exact ⟨hiF, hjF, hleF, hiΩ, hjΩ, hdouble, by linarith⟩
 
-end PLaplace.Paper.prop_separated
+end PLaplace.Paper.propSeparated
 
 end

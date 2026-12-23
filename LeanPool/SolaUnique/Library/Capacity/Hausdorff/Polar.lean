@@ -90,23 +90,23 @@ theorem PH2_euclidBall_subset (x : Fin n → ℝ) {r : ℝ} (hr : 0 < r) :
   exact this.trans_lt hy
 
 /-- The volume of the Euclidean unit ball. -/
-noncomputable def PH2_omega (n : ℕ) : ℝ :=
+noncomputable def ph2Omega (n : ℕ) : ℝ :=
   (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1)).toReal
 
-theorem PH2_omega_pos : 0 < PH2_omega n :=
+theorem PH2_omega_pos : 0 < ph2Omega n :=
   ENNReal.toReal_pos (Metric.isOpen_ball.measure_pos volume
     ⟨0, Metric.mem_ball_self one_pos⟩).ne' measure_ball_lt_top.ne
 
 theorem PH2_volume_euclidBall (x : Fin n → ℝ) {r : ℝ} (hr : 0 < r) :
-    volume (euclidBall x r : Set (Fin n → ℝ)) = ENNReal.ofReal (r ^ n * PH2_omega n) := by
+    volume (euclidBall x r : Set (Fin n → ℝ)) = ENNReal.ofReal (r ^ n * ph2Omega n) := by
   rw [PH2_euclidBall_eq, (PiLp.volume_preserving_toLp (Fin n)).measure_preimage
     measurableSet_ball.nullMeasurableSet, Measure.addHaar_ball_of_pos _ _ hr,
-    finrank_euclideanSpace_fin, ENNReal.ofReal_mul (pow_nonneg hr.le n), PH2_omega,
+    finrank_euclideanSpace_fin, ENNReal.ofReal_mul (pow_nonneg hr.le n), ph2Omega,
     ENNReal.ofReal_toReal measure_ball_lt_top.ne]
 
 /-! ### Restriction of a whole-space Sobolev element to an open set -/
 
-theorem PH2_restrict {p : ℝ} [Fact (1 ≤ p)]
+theorem PH2_restrict {p : ℝ}
     (w : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p)
     (U : TopologicalSpace.Opens (Fin n → ℝ)) :
     ∃ v : SobolevSpace U p,
@@ -170,7 +170,7 @@ theorem PH2_poincare (hn : 1 ≤ n) (p : ℝ) [Fact (1 ≤ p)] :
 /-! ### Means on balls -/
 
 /-- The mean of `u` on the ball `B(x, r)`. -/
-noncomputable def PH2_avg (u : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) (r : ℝ) : ℝ :=
+noncomputable def ph2Avg (u : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) (r : ℝ) : ℝ :=
   (volume.real (euclidBall x r : Set (Fin n → ℝ)))⁻¹ *
     ∫ y in (euclidBall x r : Set (Fin n → ℝ)), u y
 
@@ -235,36 +235,36 @@ theorem PH2_avg_half_sub {p : ℝ} (hp : 1 ≤ p) {u : (Fin n → ℝ) → ℝ}
     {r M : ℝ} (hr : 0 < r) (hM : 0 < M)
     (hu : IntegrableOn u (euclidBall x r : Set (Fin n → ℝ)))
     (hDu : AEStronglyMeasurable Du (volume.restrict (euclidBall x r : Set (Fin n → ℝ))))
-    (hP : eLpNorm (fun y => u y - PH2_avg u x r) (ENNReal.ofReal p)
+    (hP : eLpNorm (fun y => u y - ph2Avg u x r) (ENNReal.ofReal p)
         (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) ≤
       ENNReal.ofReal (C * r) * eLpNorm Du (ENNReal.ofReal p)
         (volume.restrict (euclidBall x r : Set (Fin n → ℝ))))
     (hbad : ∫⁻ y in (euclidBall x r : Set (Fin n → ℝ)), ‖Du y‖ₑ ^ p ≤
       ENNReal.ofReal (M * r ^ ((n : ℝ) - 1))) :
-    |PH2_avg u x (r / 2) - PH2_avg u x r| ≤
-      2 ^ n * C * PH2_omega n ^ (-(1 / p)) * M ^ (1 / p) * r ^ (1 - 1 / p) := by
+    |ph2Avg u x (r / 2) - ph2Avg u x r| ≤
+      2 ^ n * C * ph2Omega n ^ (-(1 / p)) * M ^ (1 / p) * r ^ (1 - 1 / p) := by
   have hp0 : 0 < p := by linarith
-  have hω : 0 < PH2_omega n := PH2_omega_pos
+  have hω : 0 < ph2Omega n := PH2_omega_pos
   have hr2 : 0 < r / 2 := by linarith
   have hB'B : (euclidBall x (r / 2) : Set (Fin n → ℝ)) ⊆ euclidBall x r :=
     PH2_euclidBall_mono x (by linarith)
   have hvB := PH2_volume_euclidBall x hr
   have hvB' := PH2_volume_euclidBall x hr2
-  have hpos : 0 < r ^ n * PH2_omega n := by positivity
-  have hpos' : 0 < (r / 2) ^ n * PH2_omega n := by positivity
+  have hpos : 0 < r ^ n * ph2Omega n := by positivity
+  have hpos' : 0 < (r / 2) ^ n * ph2Omega n := by positivity
   have hB'0 : volume (euclidBall x (r / 2) : Set (Fin n → ℝ)) ≠ 0 := by
     rw [hvB']; exact (ENNReal.ofReal_pos.2 hpos').ne'
   have hB't : volume (euclidBall x (r / 2) : Set (Fin n → ℝ)) ≠ ⊤ := by
     rw [hvB']; exact ENNReal.ofReal_ne_top
-  have h1 := PH2_mean_sub_le hB'B hB'0 hB't (hu.mono_set hB'B) (PH2_avg u x r)
-  rw [← PH2_avg.eq_1 u x (r / 2)] at h1
+  have h1 := PH2_mean_sub_le hB'B hB'0 hB't (hu.mono_set hB'B) (ph2Avg u x r)
+  rw [← ph2Avg.eq_1 u x (r / 2)] at h1
   have h2 := PH2_lintegral_le_eLpNorm hp (T := (euclidBall x r : Set (Fin n → ℝ)))
-    (f := fun y => u y - PH2_avg u x r) (hu.aestronglyMeasurable.sub aestronglyMeasurable_const)
+    (f := fun y => u y - ph2Avg u x r) (hu.aestronglyMeasurable.sub aestronglyMeasurable_const)
   have h3 := PH2_eLpNorm_le_of_lintegral hp0 hDu hbad
-  have key : ‖PH2_avg u x (r / 2) - PH2_avg u x r‖ₑ ≤
-      (ENNReal.ofReal ((r / 2) ^ n * PH2_omega n))⁻¹ *
+  have key : ‖ph2Avg u x (r / 2) - ph2Avg u x r‖ₑ ≤
+      (ENNReal.ofReal ((r / 2) ^ n * ph2Omega n))⁻¹ *
         (ENNReal.ofReal (C * r) * ENNReal.ofReal (M * r ^ ((n : ℝ) - 1)) ^ (1 / p) *
-          ENNReal.ofReal (r ^ n * PH2_omega n) ^ (1 - 1 / p)) := by
+          ENNReal.ofReal (r ^ n * ph2Omega n) ^ (1 - 1 / p)) := by
     rw [← hvB', ← hvB]
     refine h1.trans ?_
     gcongr
@@ -273,14 +273,14 @@ theorem PH2_avg_half_sub {p : ℝ} (hp : 1 ≤ p) {u : (Fin n → ℝ) → ℝ}
     exact hP.trans (by gcongr)
   have hq : 0 ≤ 1 - 1 / p := by rw [sub_nonneg, div_le_one hp0]; exact hp
   have hMr : 0 ≤ M * r ^ ((n : ℝ) - 1) := mul_nonneg hM.le (Real.rpow_nonneg hr.le _)
-  have ha : 0 ≤ ((r / 2) ^ n * PH2_omega n)⁻¹ := inv_nonneg.2 hpos'.le
+  have ha : 0 ≤ ((r / 2) ^ n * ph2Omega n)⁻¹ := inv_nonneg.2 hpos'.le
   have hb : 0 ≤ C * r := mul_nonneg hC.le hr.le
   have hc : 0 ≤ (M * r ^ ((n : ℝ) - 1)) ^ (1 / p) := Real.rpow_nonneg hMr _
-  have hE : ENNReal.ofReal (((r / 2) ^ n * PH2_omega n)⁻¹ *
-        (C * r * (M * r ^ ((n : ℝ) - 1)) ^ (1 / p) * (r ^ n * PH2_omega n) ^ (1 - 1 / p))) =
-      (ENNReal.ofReal ((r / 2) ^ n * PH2_omega n))⁻¹ *
+  have hE : ENNReal.ofReal (((r / 2) ^ n * ph2Omega n)⁻¹ *
+        (C * r * (M * r ^ ((n : ℝ) - 1)) ^ (1 / p) * (r ^ n * ph2Omega n) ^ (1 - 1 / p))) =
+      (ENNReal.ofReal ((r / 2) ^ n * ph2Omega n))⁻¹ *
         (ENNReal.ofReal (C * r) * ENNReal.ofReal (M * r ^ ((n : ℝ) - 1)) ^ (1 / p) *
-          ENNReal.ofReal (r ^ n * PH2_omega n) ^ (1 - 1 / p)) := by
+          ENNReal.ofReal (r ^ n * ph2Omega n) ^ (1 - 1 / p)) := by
     rw [ENNReal.ofReal_mul ha, ENNReal.ofReal_mul (mul_nonneg hb hc), ENNReal.ofReal_mul hb,
       ENNReal.ofReal_inv_of_pos hpos',
       ← ENNReal.ofReal_rpow_of_nonneg hMr (one_div_nonneg.2 hp0.le),
@@ -291,9 +291,9 @@ theorem PH2_avg_half_sub {p : ℝ} (hp : 1 ≤ p) {u : (Fin n → ℝ) → ℝ}
 theorem PH2_one_le_avg {u : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ} {r : ℝ} (hr : 0 < r)
     (hu : IntegrableOn u (euclidBall x r : Set (Fin n → ℝ)))
     (h1 : ∀ᵐ y ∂(volume.restrict (euclidBall x r : Set (Fin n → ℝ))), 1 ≤ u y) :
-    1 ≤ PH2_avg u x r := by
+    1 ≤ ph2Avg u x r := by
   have hv := PH2_volume_euclidBall x hr
-  have hω : 0 < PH2_omega n := PH2_omega_pos
+  have hω : 0 < ph2Omega n := PH2_omega_pos
   have hpos : 0 < volume.real (euclidBall x r : Set (Fin n → ℝ)) := by
     rw [measureReal_def, hv, ENNReal.toReal_ofReal (by positivity)]; positivity
   have : IsFiniteMeasure (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) :=
@@ -302,7 +302,7 @@ theorem PH2_one_le_avg {u : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ} {r : �
       ∫ y in (euclidBall x r : Set (Fin n → ℝ)), u y := by
     have := integral_mono_ae (integrable_const (1 : ℝ)) hu h1
     rwa [setIntegral_const, smul_eq_mul, mul_one] at this
-  unfold PH2_avg
+  unfold ph2Avg
   rw [le_inv_mul_iff₀ hpos, mul_one]
   exact hI
 
@@ -310,22 +310,22 @@ theorem PH2_abs_avg_le {p : ℝ} (hp : 1 ≤ p) {u : (Fin n → ℝ) → ℝ} {x
     (hR : 0 < R) (hu : IntegrableOn u (euclidBall x R : Set (Fin n → ℝ))) {s : ℝ} (hs : 0 ≤ s)
     (hus : eLpNorm u (ENNReal.ofReal p) (volume.restrict (euclidBall x R : Set (Fin n → ℝ))) ≤
       ENNReal.ofReal s) :
-    |PH2_avg u x R| ≤ (R ^ n * PH2_omega n)⁻¹ * s * (R ^ n * PH2_omega n) ^ (1 - 1 / p) := by
+    |ph2Avg u x R| ≤ (R ^ n * ph2Omega n)⁻¹ * s * (R ^ n * ph2Omega n) ^ (1 - 1 / p) := by
   have hp0 : 0 < p := by linarith
   have hv := PH2_volume_euclidBall x hR
-  have hω : 0 < PH2_omega n := PH2_omega_pos
-  have hpos : 0 < R ^ n * PH2_omega n := by positivity
+  have hω : 0 < ph2Omega n := PH2_omega_pos
+  have hpos : 0 < R ^ n * ph2Omega n := by positivity
   have h0 : volume (euclidBall x R : Set (Fin n → ℝ)) ≠ 0 := by
     rw [hv]; exact (ENNReal.ofReal_pos.2 hpos).ne'
   have ht : volume (euclidBall x R : Set (Fin n → ℝ)) ≠ ⊤ := by
     rw [hv]; exact ENNReal.ofReal_ne_top
   have h1 := PH2_mean_sub_le subset_rfl h0 ht hu 0
-  rw [← PH2_avg.eq_1 u x R] at h1
+  rw [← ph2Avg.eq_1 u x R] at h1
   have h2 := PH2_lintegral_le_eLpNorm hp (T := (euclidBall x R : Set (Fin n → ℝ))) (f := u)
     hu.aestronglyMeasurable
   simp only [sub_zero] at h1
-  have key : ‖PH2_avg u x R‖ₑ ≤ (ENNReal.ofReal (R ^ n * PH2_omega n))⁻¹ *
-      (ENNReal.ofReal s * ENNReal.ofReal (R ^ n * PH2_omega n) ^ (1 - 1 / p)) := by
+  have key : ‖ph2Avg u x R‖ₑ ≤ (ENNReal.ofReal (R ^ n * ph2Omega n))⁻¹ *
+      (ENNReal.ofReal s * ENNReal.ofReal (R ^ n * ph2Omega n) ^ (1 - 1 / p)) := by
     rw [← hv]
     refine h1.trans ?_
     gcongr
@@ -345,16 +345,16 @@ theorem PH2_exists_bad {p : ℝ} (hp : 1 < p) {u : (Fin n → ℝ) → ℝ}
     {Du : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} {C : ℝ} (hC : 0 < C) {x : Fin n → ℝ}
     (hu : ∀ r, 0 < r → IntegrableOn u (euclidBall x r : Set (Fin n → ℝ)))
     (hDu : AEStronglyMeasurable Du volume)
-    (hP : ∀ r, 0 < r → eLpNorm (fun y => u y - PH2_avg u x r) (ENNReal.ofReal p)
+    (hP : ∀ r, 0 < r → eLpNorm (fun y => u y - ph2Avg u x r) (ENNReal.ofReal p)
         (volume.restrict (euclidBall x r : Set (Fin n → ℝ))) ≤
       ENNReal.ofReal (C * r) * eLpNorm Du (ENNReal.ofReal p)
         (volume.restrict (euclidBall x r : Set (Fin n → ℝ))))
     {G : Set (Fin n → ℝ)} (hG : IsOpen G) (hxG : x ∈ G)
     (hG1 : ∀ᵐ y ∂(volume.restrict G), 1 ≤ u y)
     {R M : ℝ} (hR : 0 < R) (hM : 0 < M)
-    (hsmall : 2 ^ n * C * PH2_omega n ^ (-(1 / p)) * M ^ (1 / p) * R ^ (1 - 1 / p) <
+    (hsmall : 2 ^ n * C * ph2Omega n ^ (-(1 / p)) * M ^ (1 / p) * R ^ (1 - 1 / p) <
       (1 - (2 : ℝ) ^ (-(1 - 1 / p))) / 2)
-    (hmean : PH2_avg u x R ≤ 1 / 2) :
+    (hmean : ph2Avg u x R ≤ 1 / 2) :
     ∃ ρ, 0 < ρ ∧ ρ ≤ R ∧ ENNReal.ofReal (M * ρ ^ ((n : ℝ) - 1)) <
       ∫⁻ y in (euclidBall x ρ : Set (Fin n → ℝ)), ‖Du y‖ₑ ^ p := by
   by_contra! H
@@ -364,8 +364,8 @@ theorem PH2_exists_bad {p : ℝ} (hp : 1 < p) {u : (Fin n → ℝ) → ℝ}
   have hq0 : 0 ≤ (2 : ℝ) ^ (-(1 - 1 / p)) := Real.rpow_nonneg (by norm_num) _
   have hq1 : (2 : ℝ) ^ (-(1 - 1 / p)) < 1 :=
     Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
-  set K := 2 ^ n * C * PH2_omega n ^ (-(1 / p)) * M ^ (1 / p) with hK
-  have hstep : ∀ j : ℕ, |PH2_avg u x (R / 2 ^ (j + 1)) - PH2_avg u x (R / 2 ^ j)| ≤
+  set K := 2 ^ n * C * ph2Omega n ^ (-(1 / p)) * M ^ (1 / p) with hK
+  have hstep : ∀ j : ℕ, |ph2Avg u x (R / 2 ^ (j + 1)) - ph2Avg u x (R / 2 ^ j)| ≤
       K * R ^ (1 - 1 / p) * ((2 : ℝ) ^ (-(1 - 1 / p))) ^ j := by
     intro j
     have hrj : 0 < R / 2 ^ j := by positivity
@@ -391,9 +391,9 @@ theorem PH2_exists_bad {p : ℝ} (hp : 1 < p) {u : (Fin n → ℝ) → ℝ}
   have hrk : 0 < R / 2 ^ k := by positivity
   have hBG : (euclidBall x (R / 2 ^ k) : Set (Fin n → ℝ)) ⊆ G :=
     (PH2_euclidBall_subset x hrk).trans ((Metric.ball_subset_ball hk.le).trans hεG)
-  have hone : 1 ≤ PH2_avg u x (R / 2 ^ k) :=
+  have hone : 1 ≤ ph2Avg u x (R / 2 ^ k) :=
     PH2_one_le_avg hrk (hu _ hrk) (ae_restrict_of_ae_restrict_of_subset hBG hG1)
-  have htel := Finset.sum_range_sub (fun j => PH2_avg u x (R / 2 ^ j)) k
+  have htel := Finset.sum_range_sub (fun j => ph2Avg u x (R / 2 ^ j)) k
   simp only [pow_zero, div_one] at htel
   have hgeom : ∑ j ∈ Finset.range k, ((2 : ℝ) ^ (-(1 - 1 / p))) ^ j ≤
       1 / (1 - (2 : ℝ) ^ (-(1 - 1 / p))) := by
@@ -403,7 +403,7 @@ theorem PH2_exists_bad {p : ℝ} (hp : 1 < p) {u : (Fin n → ℝ) → ℝ}
     have := PH2_omega_pos (n := n)
     positivity
   have hsum : ∑ j ∈ Finset.range k,
-      (PH2_avg u x (R / 2 ^ (j + 1)) - PH2_avg u x (R / 2 ^ j)) ≤
+      (ph2Avg u x (R / 2 ^ (j + 1)) - ph2Avg u x (R / 2 ^ j)) ≤
       K * R ^ (1 - 1 / p) * (1 / (1 - (2 : ℝ) ^ (-(1 - 1 / p)))) := by
     calc _ ≤ ∑ j ∈ Finset.range k, K * R ^ (1 - 1 / p) * ((2 : ℝ) ^ (-(1 - 1 / p))) ^ j :=
           Finset.sum_le_sum fun j _ => (le_abs_self _).trans (hstep j)
@@ -425,7 +425,7 @@ theorem PH2_integrableOn_value {p : ℝ} [Fact (1 ≤ p)]
   exact ((Lp.memLp w.value).mono_measure (Measure.restrict_mono (by simp) le_rfl)).integrable
     (ENNReal.one_le_ofReal.2 Fact.out)
 
-theorem PH2_aestronglyMeasurable_grad {p : ℝ} [Fact (1 ≤ p)]
+theorem PH2_aestronglyMeasurable_grad {p : ℝ}
     (w : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
     AEStronglyMeasurable (⇑w.grad) volume := by
   have hvol : (volume : Measure (Fin n → ℝ)) ≤
@@ -530,7 +530,7 @@ theorem PH2_hausdorff_zero {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     have h : (1 : ℝ) < n := hp.trans hpn
     exact_mod_cast h.le
   have hd : 0 < (n : ℝ) - 1 := by linarith
-  have hω : 0 < PH2_omega n := PH2_omega_pos
+  have hω : 0 < ph2Omega n := PH2_omega_pos
   obtain ⟨C, hC, hPw⟩ := PH2_poincare hn1 p
   have hθ : 0 < 1 - 1 / p := by rw [sub_pos, div_lt_one hp0]; exact hp
   have hq1 : (2 : ℝ) ^ (-(1 - 1 / p)) < 1 :=
@@ -539,31 +539,31 @@ theorem PH2_hausdorff_zero {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   have hR : 0 < δ / 5 := by positivity
   -- the energy threshold `M`
   obtain ⟨M, hM, hsmall⟩ : ∃ M : ℝ, 0 < M ∧
-      2 ^ n * C * PH2_omega n ^ (-(1 / p)) * M ^ (1 / p) * (δ / 5) ^ (1 - 1 / p) <
+      2 ^ n * C * ph2Omega n ^ (-(1 / p)) * M ^ (1 / p) * (δ / 5) ^ (1 - 1 / p) <
         (1 - (2 : ℝ) ^ (-(1 - 1 / p))) / 2 := by
     obtain ⟨a, ha, ha0⟩ : ∃ a : ℝ,
-        a = 2 ^ n * C * PH2_omega n ^ (-(1 / p)) * (δ / 5) ^ (1 - 1 / p) ∧ 0 < a :=
+        a = 2 ^ n * C * ph2Omega n ^ (-(1 / p)) * (δ / 5) ^ (1 - 1 / p) ∧ 0 < a :=
       ⟨_, rfl, by positivity⟩
     obtain ⟨t, ht, ht0⟩ : ∃ t : ℝ, t = (1 - (2 : ℝ) ^ (-(1 - 1 / p))) / 4 ∧ 0 < t :=
       ⟨_, rfl, by linarith⟩
     refine ⟨(t / a) ^ p, Real.rpow_pos_of_pos (div_pos ht0 ha0) p, ?_⟩
     rw [← Real.rpow_mul (div_pos ht0 ha0).le, mul_one_div_cancel hp0.ne', Real.rpow_one]
     have hC0 : C ≠ 0 := hC.ne'
-    have h1 : PH2_omega n ^ (-(1 / p)) ≠ 0 := (Real.rpow_pos_of_pos hω _).ne'
+    have h1 : ph2Omega n ^ (-(1 / p)) ≠ 0 := (Real.rpow_pos_of_pos hω _).ne'
     have h2 : (δ / 5) ^ (1 - 1 / p) ≠ 0 := (Real.rpow_pos_of_pos hR _).ne'
-    have e : 2 ^ n * C * PH2_omega n ^ (-(1 / p)) * (t / a) * (δ / 5) ^ (1 - 1 / p) = t := by
+    have e : 2 ^ n * C * ph2Omega n ^ (-(1 / p)) * (t / a) * (δ / 5) ^ (1 - 1 / p) = t := by
       rw [ha]; field_simp
     rw [e, ht]; linarith
   -- the size `ε` of the test function
   obtain ⟨ε, hε, hεP⟩ : ∃ ε > 0, ∀ s : ℝ, 0 ≤ s → s < ε →
-      ((δ / 5) ^ n * PH2_omega n)⁻¹ * s * ((δ / 5) ^ n * PH2_omega n) ^ (1 - 1 / p) < 1 / 2 ∧
+      ((δ / 5) ^ n * ph2Omega n)⁻¹ * s * ((δ / 5) ^ n * ph2Omega n) ^ (1 - 1 / p) < 1 / 2 ∧
       5 ^ ((n : ℝ) - 1) * (s ^ p / M) < η := by
-    have hc1 : ContinuousAt (fun s : ℝ => ((δ / 5) ^ n * PH2_omega n)⁻¹ * s *
-        ((δ / 5) ^ n * PH2_omega n) ^ (1 - 1 / p)) 0 := by fun_prop
+    have hc1 : ContinuousAt (fun s : ℝ => ((δ / 5) ^ n * ph2Omega n)⁻¹ * s *
+        ((δ / 5) ^ n * ph2Omega n) ^ (1 - 1 / p)) 0 := by fun_prop
     have hc2 : ContinuousAt (fun s : ℝ => 5 ^ ((n : ℝ) - 1) * (s ^ p / M)) 0 :=
       continuousAt_const.mul ((Real.continuousAt_rpow_const 0 p (Or.inr hp0.le)).div_const M)
-    have h1 : ∀ᶠ s in 𝓝 (0 : ℝ), ((δ / 5) ^ n * PH2_omega n)⁻¹ * s *
-        ((δ / 5) ^ n * PH2_omega n) ^ (1 - 1 / p) < 1 / 2 :=
+    have h1 : ∀ᶠ s in 𝓝 (0 : ℝ), ((δ / 5) ^ n * ph2Omega n)⁻¹ * s *
+        ((δ / 5) ^ n * ph2Omega n) ^ (1 - 1 / p) < 1 / 2 :=
       hc1.eventually_lt (continuousAt_const : ContinuousAt (fun _ : ℝ => (1 / 2 : ℝ)) 0)
         (by norm_num)
     have h2 : ∀ᶠ s in 𝓝 (0 : ℝ), 5 ^ ((n : ℝ) - 1) * (s ^ p / M) < η :=
@@ -588,10 +588,10 @@ theorem PH2_hausdorff_zero {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
       ENNReal.ofReal (M * ρ ^ ((n : ℝ) - 1)) <
         ∫⁻ z in WithLp.toLp 2 ⁻¹' Metric.ball y ρ, ‖w.grad z‖ₑ ^ p := by
     rintro _ ⟨x, hx, rfl⟩
-    have hmean : PH2_avg (⇑w.value) x (δ / 5) ≤ 1 / 2 := by
+    have hmean : ph2Avg (⇑w.value) x (δ / 5) ≤ 1 / 2 := by
       have := PH2_abs_avg_le hp.le hR (PH2_integrableOn_value w x hR) (norm_nonneg w)
         (PH2_eLpNorm_value_le w _)
-      linarith [le_abs_self (PH2_avg (⇑w.value) x (δ / 5))]
+      linarith [le_abs_self (ph2Avg (⇑w.value) x (δ / 5))]
     obtain ⟨ρ, hρ0, hρR, hρ⟩ := PH2_exists_bad hp hC (fun r hr => PH2_integrableOn_value w x hr)
       (PH2_aestronglyMeasurable_grad w) (fun r hr => hPw w x r hr) hGo (hEG hx) hG1 hR hM
       hsmall hmean

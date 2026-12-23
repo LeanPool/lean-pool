@@ -39,7 +39,7 @@ weak gradient `Dv` (`IsLocalFluxLimit`, the clause (L3) for one index), as in `I
   `U : ℝⁿ → [-∞, ∞]` with `ṽ_k = T_k U` quasi everywhere in `Q` for every `k > 0` and every
   quasi continuous representative `ṽ_k` of `T_k v` on `Q` (its defining property): such `U` equals
   `u` and is finite quasi everywhere in `Q`.
-* (su4): for the capacitary decomposition `m = m_d + m_c` (in the form of `cap_dec.local`),
+* (su4): for the capacitary decomposition `m = m_d + m_c` (in the form of `capDec.local`),
   `u = +∞` holds `m_c`-a.e.
 -/
 

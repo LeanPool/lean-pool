@@ -383,7 +383,7 @@ theorem DE1_near_lim {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     {ρP ρM : ℕ → (Fin n → ℝ) → NNReal} (hρMm : ∀ j, Measurable (ρM j))
     (hiP : ∀ j, Integrable (fun x => (ρP j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hiM : ∀ j, Integrable (fun x => (ρM j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hM : Tendsto (fun j => DE1_densityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
+    (hM : Tendsto (fun j => de1DensityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
     {w : ℕ → SobolevSpace Ω p}
     (hw : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
       Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))
@@ -630,7 +630,7 @@ theorem DE1_near_neg {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     {ρP ρM : ℕ → (Fin n → ℝ) → NNReal} (hρPm : ∀ j, Measurable (ρP j))
     (hiP : ∀ j, Integrable (fun x => (ρP j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hiM : ∀ j, Integrable (fun x => (ρM j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hP : Tendsto (fun j => DE1_densityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
+    (hP : Tendsto (fun j => de1DensityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
     {w : ℕ → SobolevSpace Ω p}
     (hw : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
       Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))

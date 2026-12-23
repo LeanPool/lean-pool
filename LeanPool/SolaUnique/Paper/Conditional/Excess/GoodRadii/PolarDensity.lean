@@ -128,7 +128,7 @@ theorem lem_good_radii.polar_density_of_inputs
         (∀ j, (⨆ x ∈ A j, ⨆ y ∈ A j, ENNReal.ofReal (len (x - y))) < (δ : ℝ≥0∞)) ∧
         (∑' j, (⨆ x ∈ A j, ⨆ y ∈ A j, ENNReal.ofReal (len (x - y))) ^ s) < (ε : ℝ≥0∞))
     {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
-    (Ξ : Measure (Fin n → ℝ)) [IsFiniteMeasure Ξ]
+    (Ξ : Measure (Fin n → ℝ))
     (hΞ : ∃ K : Set (Fin n → ℝ), IsCompact K ∧ Ξ Kᶜ = 0)
     (N : Set (Fin n → ℝ)) (hNm : MeasurableSet N) (hNp : IsPolar p N) :
     ∀ᵐ x ∂Ξ, x ∈ N → limsup (fun r : ℝ =>

@@ -61,7 +61,7 @@ open scoped ENNReal Convolution
 variable {n : ℕ}
 
 /-- The mollification `ρ_k ⋆ v`. -/
-noncomputable def X9_conv (k : ℕ) (v : (Fin n → ℝ) → ℝ) : (Fin n → ℝ) → ℝ := mollifyAtLevel k v
+noncomputable def x9Conv (k : ℕ) (v : (Fin n → ℝ) → ℝ) : (Fin n → ℝ) → ℝ := mollifyAtLevel k v
 
 /-- On `⊤ : Opens`, the restricted measure is Lebesgue measure: a.e. equalities transfer. -/
 theorem X9_ae_eq_top {E : Type*} {f g : (Fin n → ℝ) → E}
@@ -98,7 +98,7 @@ theorem X9_integral_top (f : (Fin n → ℝ) → ℝ) :
 /-- A mollification with the probability kernel `ρ_k` keeps an a.e. amplitude bound,
 everywhere. -/
 theorem X9_abs_conv_le (k : ℕ) {v : (Fin n → ℝ) → ℝ} {b : ℝ}
-    (hv : ∀ᵐ t ∂volume, |v t| ≤ b) (x : Fin n → ℝ) : |X9_conv k v x| ≤ b := by
+    (hv : ∀ᵐ t ∂volume, |v t| ≤ b) (x : Fin n → ℝ) : |x9Conv k v x| ≤ b := by
   have hint : Integrable (fun t => mollifierAtLevel n k (x - t) * b) volume :=
     ((integrable_mollifierAtLevel k).comp_sub_left x).mul_const b
   have h := norm_integral_le_of_norm_le hint (μ := volume)
@@ -127,7 +127,7 @@ theorem X9_tendsto_Lp {E : Type*} [NormedAddCommGroup E] {μ : Measure (Fin n �
   exact (ENNReal.toReal_le_of_le_ofReal (half_pos hε).le hj).trans_lt (half_lt_self hε)
 
 /-- The graph element of a smooth compactly supported function on an open set. -/
-theorem X9_graph (Ω' : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1 ≤ r)]
+theorem X9_graph (Ω' : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ)
     {f : (Fin n → ℝ) → ℝ} (hf : ContDiff ℝ ∞ f) (hfc : HasCompactSupport f) :
     ∃ s : SobolevSpace Ω' r, s.value =ᵐ[volume.restrict (Ω' : Set (Fin n → ℝ))] f ∧
       ∀ᵐ x ∂(volume.restrict (Ω' : Set (Fin n → ℝ))),
@@ -159,7 +159,7 @@ theorem X9_graph (Ω' : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact 
   exact hx.trans (congrFun hF x)
 
 /-- The whole-space weak derivatives of a modification of the value of `wExt ∈ W^{1,r}(ℝⁿ)`. -/
-theorem X9_weak_whole {r : ℝ} [Fact (1 ≤ r)]
+theorem X9_weak_whole {r : ℝ}
     (wExt : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) r) {V : (Fin n → ℝ) → ℝ}
     (hUV : (⇑wExt.value : (Fin n → ℝ) → ℝ) =ᵐ[volume] V) (i : Fin n)
     (ψ : (Fin n → ℝ) → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) :
@@ -173,7 +173,7 @@ theorem X9_weak_whole {r : ℝ} [Fact (1 ≤ r)]
   rw [hx]
 
 /-- The test identity giving that the gradient of the extension restricts to that of `w`. -/
-theorem X9_restrict_test {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem X9_restrict_test {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (w : SobolevSpace Ω r) (wExt : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) r)
     {V : (Fin n → ℝ) → ℝ}
     (hEv : wExt.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value)
@@ -235,7 +235,7 @@ theorem X9_grad_err {r : ℝ} [Fact (1 ≤ r)]
     (hVl : LocallyIntegrable V volume) (hUV : (⇑wExt.value : (Fin n → ℝ) → ℝ) =ᵐ[volume] V)
     {η : ℝ} (hη : 0 < η) :
     ∀ᶠ j in atTop, eLpNorm (fun x => WithLp.toLp 2
-        (fun i => fderiv ℝ (X9_conv j V) x (Pi.single i 1)) - wExt.grad x)
+        (fun i => fderiv ℝ (x9Conv j V) x (Pi.single i 1)) - wExt.grad x)
       (ENNReal.ofReal r) volume ≤ ENNReal.ofReal η := by
   have hr : 1 ≤ r := Fact.out
   have hp1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal r := by simpa using ENNReal.ofReal_le_ofReal hr
@@ -248,20 +248,20 @@ theorem X9_grad_err {r : ℝ} [Fact (1 ≤ r)]
   filter_upwards [eventually_all.mpr fun i =>
     eventually_eLpNorm_mollifyAtLevel_sub_le hr (hGm i) (hGp i) hη'] with j hj
   have hmeas : AEStronglyMeasurable (fun x => WithLp.toLp 2
-      (fun i => fderiv ℝ (X9_conv j V) x (Pi.single i 1)) - wExt.grad x) volume := by
+      (fun i => fderiv ℝ (x9Conv j V) x (Pi.single i 1)) - wExt.grad x) volume := by
     refine AEStronglyMeasurable.sub ?_
       (X9_aestronglyMeasurable_top (Lp.aestronglyMeasurable wExt.grad))
     exact ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i =>
       ((contDiff_mollifyAtLevel j hVl).continuous_fderiv (by simp)).clm_apply
         continuous_const)).aestronglyMeasurable
   refine (eLpNorm_euclidean_le_sum hp1 hmeas).trans ?_
-  calc _ = ∑ i, eLpNorm (X9_conv j (fun x => wExt.grad x i) - fun x => wExt.grad x i)
+  calc _ = ∑ i, eLpNorm (x9Conv j (fun x => wExt.grad x i) - fun x => wExt.grad x i)
         (ENNReal.ofReal r) volume := by
         refine Finset.sum_congr rfl fun i _ => ?_
         congr 1
         ext x
         rw [PiLp.sub_apply, PiLp.toLp_apply, Pi.sub_apply]
-        simp only [X9_conv]
+        simp only [x9Conv]
         rw [fderiv_mollifyAtLevel (H := fun x => wExt.grad x i) j hVl i (X9_weak_whole wExt hUV
             i) x]
     _ ≤ ∑ _i : Fin n, ENNReal.ofReal (η / (n + 1)) := Finset.sum_le_sum fun i _ => hj i
@@ -316,19 +316,19 @@ theorem X9_main (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     rw [hVdef]
     exact Set.indicator_of_notMem hx _
   -- the mollifications and their graph elements
-  have hφC : ∀ j, ContDiff ℝ ∞ (X9_conv j V) := fun j => contDiff_mollifyAtLevel j hVl
-  have hφc : ∀ j, HasCompactSupport (X9_conv j V) := fun j => by
-    unfold X9_conv
+  have hφC : ∀ j, ContDiff ℝ ∞ (x9Conv j V) := fun j => contDiff_mollifyAtLevel j hVl
+  have hφc : ∀ j, HasCompactSupport (x9Conv j V) := fun j => by
+    unfold x9Conv
     exact (hasCompactSupport_mollifierAtLevel j).convolution (lsmul ℝ ℝ) hVc
   choose s hsv hsg using fun j => X9_graph ⊤ r (hφC j) (hφc j)
   choose t htv htg using fun j => X9_graph Ω r (hφC j) (hφc j)
   have hgradΩ := X9_restrict_grad hb w wExt hEv hUV
   have hVerr : ∀ η : ℝ, 0 < η → ∀ᶠ j in atTop,
-      eLpNorm (X9_conv j V - V) (ENNReal.ofReal r) volume ≤ ENNReal.ofReal η :=
+      eLpNorm (x9Conv j V - V) (ENNReal.ofReal r) volume ≤ ENNReal.ofReal η :=
     fun η hη => eventually_eLpNorm_mollifyAtLevel_sub_le hr hVm hVp hη
   -- the four convergences
   have hsV : Tendsto (fun j => (s j).value) atTop (𝓝 wExt.value) := by
-    refine X9_tendsto_Lp (F := fun j => X9_conv j V - V) (fun j => ?_) (fun η hη => ?_)
+    refine X9_tendsto_Lp (F := fun j => x9Conv j V - V) (fun j => ?_) (fun η hη => ?_)
     · filter_upwards [Lp.coeFn_sub (s j).value wExt.value, hsv j, X9_ae_eq_top' hUV]
         with x hx hx' hx''
       simp only [hx, Pi.sub_apply, hx', hx'']
@@ -336,14 +336,14 @@ theorem X9_main (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       rwa [X9_eLpNorm_top]
   have hsG : Tendsto (fun j => (s j).grad) atTop (𝓝 wExt.grad) := by
     refine X9_tendsto_Lp (F := fun j x => WithLp.toLp 2
-      (fun i => fderiv ℝ (X9_conv j V) x (Pi.single i 1)) - wExt.grad x)
+      (fun i => fderiv ℝ (x9Conv j V) x (Pi.single i 1)) - wExt.grad x)
       (fun j => ?_) (fun η hη => ?_)
     · filter_upwards [Lp.coeFn_sub (s j).grad wExt.grad, hsg j] with x hx hx'
       simp only [hx, Pi.sub_apply, hx']
     · filter_upwards [X9_grad_err wExt hVl hUV hη] with j hj
       rwa [X9_eLpNorm_top]
   have htV : Tendsto (fun j => (t j).value) atTop (𝓝 w.value) := by
-    refine X9_tendsto_Lp (F := fun j => X9_conv j V - V) (fun j => ?_) (fun η hη => ?_)
+    refine X9_tendsto_Lp (F := fun j => x9Conv j V - V) (fun j => ?_) (fun η hη => ?_)
     · filter_upwards [Lp.coeFn_sub (t j).value w.value, htv j, hEv, ae_restrict_of_ae hUV]
         with x hx hx' hx'' hx'''
       simp only [hx, Pi.sub_apply, hx', ← hx'', hx''']
@@ -351,13 +351,13 @@ theorem X9_main (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       exact (eLpNorm_mono_measure _ Measure.restrict_le_self).trans hj
   have htG : Tendsto (fun j => (t j).grad) atTop (𝓝 w.grad) := by
     refine X9_tendsto_Lp (F := fun j x => WithLp.toLp 2
-      (fun i => fderiv ℝ (X9_conv j V) x (Pi.single i 1)) - wExt.grad x)
+      (fun i => fderiv ℝ (x9Conv j V) x (Pi.single i 1)) - wExt.grad x)
       (fun j => ?_) (fun η hη => ?_)
     · filter_upwards [Lp.coeFn_sub (t j).grad w.grad, htg j, hgradΩ] with x hx hx' hx''
       simp only [hx, Pi.sub_apply, hx', hx'']
     · filter_upwards [X9_grad_err wExt hVl hUV hη] with j hj
       exact (eLpNorm_mono_measure _ Measure.restrict_le_self).trans hj
-  refine ⟨fun j => X9_conv j V, wExt, s, t, fun j => ⟨hφC j, hφc j, X9_ae_eq_top (hsv j), ?_,
+  refine ⟨fun j => x9Conv j V, wExt, s, t, fun j => ⟨hφC j, hφc j, X9_ae_eq_top (hsv j), ?_,
     htv j, ?_⟩, hEv, ?_, ?_, ?_⟩
   · refine X9_ae_eq_top ?_
     filter_upwards [hsg j] with x hx

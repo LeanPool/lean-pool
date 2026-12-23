@@ -270,31 +270,31 @@ theorem DL1_ext_of_tests {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
 /-! ### The inner and odd ramps at a height `k` -/
 
 /-- The inner ramp: `1` on `[-(k - ε), k - ε]`, `0` off `(-k, k)`, linear in between. -/
-@[expose] noncomputable def DL1_inner (k ε t : ℝ) : ℝ :=
-  1 - DL1_cut (k - ε) k t - DL1_cut (k - ε) k (-t)
+@[expose] noncomputable def dl1Inner (k ε t : ℝ) : ℝ :=
+  1 - dl1Cut (k - ε) k t - dl1Cut (k - ε) k (-t)
 
 /-- The odd ramp `(T_k - T_{k - ε}) / ε`. -/
-@[expose] noncomputable def DL1_odd (k ε t : ℝ) : ℝ :=
-  DL1_cut (k - ε) k t - DL1_cut (k - ε) k (-t)
+@[expose] noncomputable def dl1Odd (k ε t : ℝ) : ℝ :=
+  dl1Cut (k - ε) k t - dl1Cut (k - ε) k (-t)
 
 theorem DL1_cut_neg_of_nonneg {k ε t : ℝ} (hε : 0 < ε) (hεk : ε < k) (ht : 0 ≤ t) :
-    DL1_cut (k - ε) k (-t) = 0 :=
+    dl1Cut (k - ε) k (-t) = 0 :=
   DL1_cut_of_le (by linarith) (by linarith)
 
-theorem DL1_inner_nonneg {k ε : ℝ} (hε : 0 < ε) (hεk : ε < k) (t : ℝ) : 0 ≤ DL1_inner k ε t := by
-  unfold DL1_inner
+theorem DL1_inner_nonneg {k ε : ℝ} (hε : 0 < ε) (hεk : ε < k) (t : ℝ) : 0 ≤ dl1Inner k ε t := by
+  unfold dl1Inner
   rcases le_total 0 t with ht | ht
   · rw [DL1_cut_neg_of_nonneg hε hεk ht]
     linarith [DL1_cut_le_one (k - ε) k t]
   · rw [DL1_cut_of_le (a := k - ε) (by linarith) (by linarith : t ≤ k - ε)]
     linarith [DL1_cut_le_one (k - ε) k (-t)]
 
-theorem DL1_inner_le_one {k ε : ℝ} (t : ℝ) : DL1_inner k ε t ≤ 1 := by
-  unfold DL1_inner
+theorem DL1_inner_le_one {k ε : ℝ} (t : ℝ) : dl1Inner k ε t ≤ 1 := by
+  unfold dl1Inner
   linarith [DL1_cut_nonneg (k - ε) k t, DL1_cut_nonneg (k - ε) k (-t)]
 
-theorem DL1_abs_odd_le {k ε : ℝ} (hε : 0 < ε) (hεk : ε < k) (t : ℝ) : |DL1_odd k ε t| ≤ 1 := by
-  unfold DL1_odd
+theorem DL1_abs_odd_le {k ε : ℝ} (hε : 0 < ε) (hεk : ε < k) (t : ℝ) : |dl1Odd k ε t| ≤ 1 := by
+  unfold dl1Odd
   rcases le_total 0 t with ht | ht
   · rw [DL1_cut_neg_of_nonneg hε hεk ht, sub_zero, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
     exact DL1_cut_le_one _ _ _
@@ -303,8 +303,8 @@ theorem DL1_abs_odd_le {k ε : ℝ} (hε : 0 < ε) (hεk : ε < k) (t : ℝ) : |
     exact DL1_cut_le_one _ _ _
 
 theorem DL1_inner_of_ge {k ε : ℝ} (hε : 0 < ε) (hεk : ε < k) {t : ℝ} (ht : k ≤ |t|) :
-    DL1_inner k ε t = 0 := by
-  unfold DL1_inner
+    dl1Inner k ε t = 0 := by
+  unfold dl1Inner
   rcases le_abs'.1 ht with h | h
   · rw [DL1_cut_of_le (a := k - ε) (by linarith) (by linarith : t ≤ k - ε),
       DL1_cut_of_ge (a := k - ε) (by linarith) (by linarith : k ≤ -t)]
@@ -314,21 +314,21 @@ theorem DL1_inner_of_ge {k ε : ℝ} (hε : 0 < ε) (hεk : ε < k) {t : ℝ} (h
     ring
 
 theorem DL1_inner_of_le {k ε : ℝ} (hε : 0 < ε) {t : ℝ} (ht : |t| ≤ k - ε) :
-    DL1_inner k ε t = 1 := by
-  unfold DL1_inner
+    dl1Inner k ε t = 1 := by
+  unfold dl1Inner
   obtain ⟨h1, h2⟩ := abs_le.1 ht
   rw [DL1_cut_of_le (a := k - ε) (by linarith) h2,
     DL1_cut_of_le (a := k - ε) (by linarith) (by linarith : -t ≤ k - ε)]
   ring
 
 theorem DL1_lipschitz_inner {k ε : ℝ} (hε : 0 < ε) :
-    ∃ K : NNReal, LipschitzWith K (DL1_inner k ε) := by
+    ∃ K : NNReal, LipschitzWith K (dl1Inner k ε) := by
   have hc := DL1_lipschitz_cut (a := k - ε) (b := k) (by linarith)
   have hn : LipschitzWith 1 (fun t : ℝ => -t) := LipschitzWith.id.neg
   exact ⟨_, ((LipschitzWith.const (1 : ℝ)).sub hc).sub (hc.comp hn)⟩
 
 theorem DL1_lipschitz_odd {k ε : ℝ} (hε : 0 < ε) :
-    ∃ K : NNReal, LipschitzWith K (DL1_odd k ε) := by
+    ∃ K : NNReal, LipschitzWith K (dl1Odd k ε) := by
   have hc := DL1_lipschitz_cut (a := k - ε) (b := k) (by linarith)
   have hn : LipschitzWith 1 (fun t : ℝ => -t) := LipschitzWith.id.neg
   exact ⟨_, hc.sub (hc.comp hn)⟩
@@ -336,9 +336,9 @@ theorem DL1_lipschitz_odd {k ε : ℝ} (hε : 0 < ε) :
 /-- The derivatives of the inner and odd ramps off their kinks. -/
 theorem DL1_hasDerivAt_inner_odd {k ε t : ℝ} (hε : 0 < ε) (h1 : t ≠ k - ε) (h2 : t ≠ k)
     (h3 : -t ≠ k - ε) (h4 : -t ≠ k) :
-    HasDerivAt (DL1_inner k ε) (-(if k - ε < t ∧ t < k then (k - (k - ε))⁻¹ else 0) +
+    HasDerivAt (dl1Inner k ε) (-(if k - ε < t ∧ t < k then (k - (k - ε))⁻¹ else 0) +
       (if k - ε < -t ∧ -t < k then (k - (k - ε))⁻¹ else 0)) t ∧
-    HasDerivAt (DL1_odd k ε) ((if k - ε < t ∧ t < k then (k - (k - ε))⁻¹ else 0) +
+    HasDerivAt (dl1Odd k ε) ((if k - ε < t ∧ t < k then (k - (k - ε))⁻¹ else 0) +
       (if k - ε < -t ∧ -t < k then (k - (k - ε))⁻¹ else 0)) t := by
   have hab : k - ε < k := by linarith
   have hA := DL1_hasDerivAt_cut hab h1 h2
@@ -357,7 +357,7 @@ theorem DL1_hasDerivAt_inner_odd {k ε t : ℝ} (hε : 0 < ε) (h1 : t ≠ k - �
 odd ramp. -/
 theorem DL1_deriv_inner_le {k ε t : ℝ} (hε : 0 < ε) (h1 : t ≠ k - ε) (h2 : t ≠ k)
     (h3 : -t ≠ k - ε) (h4 : -t ≠ k) :
-    |deriv (DL1_inner k ε) t| ≤ deriv (DL1_odd k ε) t := by
+    |deriv (dl1Inner k ε) t| ≤ deriv (dl1Odd k ε) t := by
   obtain ⟨hA, hB⟩ := DL1_hasDerivAt_inner_odd hε h1 h2 h3 h4
   rw [hA.deriv, hB.deriv]
   have hc0 : (0 : ℝ) ≤ (k - (k - ε))⁻¹ := inv_nonneg.2 (by linarith)
@@ -372,9 +372,9 @@ theorem DL1_deriv_inner_le {k ε t : ℝ} (hε : 0 < ε) (h1 : t ≠ k - ε) (h2
 
 /-- The odd ramp of the truncation is the scaled difference of truncations. -/
 theorem DL1_odd_trunc {k ε : ℝ} (hε : 0 < ε) (hεk : ε < k) (hk : 0 < k) (hkε : 0 < k - ε)
-    (t : ℝ) : DL1_odd k ε (trunc k hk t) = (trunc k hk t - trunc (k - ε) hkε t) / ε := by
+    (t : ℝ) : dl1Odd k ε (trunc k hk t) = (trunc k hk t - trunc (k - ε) hkε t) / ε := by
   have hab : k - ε < k := by linarith
-  unfold DL1_odd trunc
+  unfold dl1Odd trunc
   rcases le_total k t with h | h
   · rw [min_eq_right h, max_eq_right (by linarith), min_eq_right (by linarith : k - ε ≤ t),
       max_eq_right (by linarith), DL1_cut_of_ge hab le_rfl,

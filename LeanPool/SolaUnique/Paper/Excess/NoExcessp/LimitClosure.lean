@@ -89,8 +89,8 @@ private theorem shifted_mass (m t : ℝ → SignedMeasure X) (μ d f : SignedMea
   have hφ (φ : C_c(X, ℝ)) : Tendsto (fun j => ∫ᵛ x, φ x ∂<•(m (ks j) - f)) atTop
       (𝓝 (∫ᵛ x, φ x ∂<•(μ - f))) := by
     have H := ((hv φ).comp hk).sub_const (∫ᵛ x, φ x ∂<•f)
-    change Tendsto (fun j => ∫ᵛ x, Radon.R3_incl φ x ∂<•(m (ks j) - f)) atTop
-      (𝓝 (∫ᵛ x, Radon.R3_incl φ x ∂<•(μ - f)))
+    change Tendsto (fun j => ∫ᵛ x, Radon.r3Incl φ x ∂<•(m (ks j) - f)) atTop
+      (𝓝 (∫ᵛ x, Radon.r3Incl φ x ∂<•(μ - f)))
     simp only [Radon.R4_vint_sub]
     exact H
   refine ⟨hφ, tendsto_of_le_liminf_of_limsup_le
@@ -144,7 +144,7 @@ private theorem shifted_strict {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Op
       rw [add_apply, ← SignedMeasure.totalVariation_eq_variation,
         ← SignedMeasure.totalVariation_eq_variation, hd.2.1 E hE hpol, hf E hE hpol, zero_add]
   obtain ⟨hpos, hneg, -⟩ :=
-    cap_dec.carriers P Ω hΩb hΩc hΩL p hp hpn (μ - f) (d - f) B C hdf
+    capDec.carriers P Ω hΩb hΩc hΩL p hp hpn (μ - f) (d - f) B C hdf
   have he : (μ - f).totalVariation Set.univ = (d - f).totalVariation Set.univ +
       (B : Measure ↥(P.carrier Ω)) Set.univ + (C : Measure ↥(P.carrier Ω)) Set.univ := by
     simp only [SignedMeasure.totalVariation, hpos, hneg, add_apply]

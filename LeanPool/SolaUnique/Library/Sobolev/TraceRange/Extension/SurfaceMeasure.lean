@@ -31,7 +31,7 @@ open scoped ENNReal NNReal
 variable {n : ℕ}
 
 /-- The face `(-1, 1)^k`. -/
-abbrev DT9_face (k : ℕ) : TopologicalSpace.Opens (Fin k → ℝ) := cubeFace k
+abbrev dt9Face (k : ℕ) : TopologicalSpace.Opens (Fin k → ℝ) := cubeFace k
 
 /-- The lower bound: the surface measure of the chart image of a part `V` of the face is at least
 `A^(-k)` times its Lebesgue measure. -/
@@ -43,7 +43,7 @@ theorem DT9_surface_ge {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
     (hface : ⇑Ψ '' ((openBox (n := k + 1) (fun _ => -1) (fun _ => 1) :
         Set (Fin (k + 1) → ℝ)) ∩ {y | y (Fin.last k) = 0}) =
       Ψ.target ∩ frontier (Ω : Set (Fin (k + 1) → ℝ)))
-    {V : Set (Fin k → ℝ)} (hV : V ⊆ (DT9_face k : Set (Fin k → ℝ))) :
+    {V : Set (Fin k → ℝ)} (hV : V ⊆ (dt9Face k : Set (Fin k → ℝ))) :
     volume V ≤ (A : ℝ≥0∞) ^ k *
       surfaceMeasure Ω (Ψ '' ((fun y => (Fin.insertNth (Fin.last k) (0 : ℝ) y :
         Fin (k + 1) → ℝ)) '' V)) := by
@@ -148,20 +148,20 @@ private theorem surfaceMeasure_upper_of_charts {k m : ℕ}
       rw [lintegral_indicator_one measurableSet_closedBall,
         Measure.restrict_apply measurableSet_closedBall] at h1
       refine h1.trans (mul_le_mul_of_nonneg_left ?_ bot_le)
-      by_cases hT : ∃ y₀ ∈ (DT9_face k : Set (Fin k → ℝ)), (Ψ j) (ι y₀) ∈ closedBall x r
+      by_cases hT : ∃ y₀ ∈ (dt9Face k : Set (Fin k → ℝ)), (Ψ j) (ι y₀) ∈ closedBall x r
       · obtain ⟨y₀, hy₀, hy₀x⟩ := hT
         set ρ := 2 * A' * Real.sqrt ((k : ℝ) + 1) * r with hρ
-        calc ∫⁻ y in (DT9_face k : Set (Fin k → ℝ)),
+        calc ∫⁻ y in (dt9Face k : Set (Fin k → ℝ)),
               (closedBall x r).indicator 1 ((Ψ j) (Fin.insertNth (Fin.last k) 0 y))
-            ≤ ∫⁻ y in (DT9_face k : Set (Fin k → ℝ)),
+            ≤ ∫⁻ y in (dt9Face k : Set (Fin k → ℝ)),
                 (closedBall y₀ ρ).indicator (1 : (Fin k → ℝ) → ℝ≥0∞) y := by
-              refine setLIntegral_mono' (DT9_face k).isOpen.measurableSet fun y hy => ?_
+              refine setLIntegral_mono' (dt9Face k).isOpen.measurableSet fun y hy => ?_
               by_cases hyx : (Ψ j) (Fin.insertNth (Fin.last k) 0 y) ∈ closedBall x r
               · rw [indicator_of_mem hyx]
                 suffices hyb : y ∈ closedBall y₀ ρ by
                   rw [indicator_of_mem hyb]
                   exact le_rfl
-                have hs : ∀ v ∈ (DT9_face k : Set (Fin k → ℝ)), ι v ∈ (Ψ j).source := by
+                have hs : ∀ v ∈ (dt9Face k : Set (Fin k → ℝ)), ι v ∈ (Ψ j).source := by
                   intro v hv
                   rw [hsrc]
                   exact (insertLast_mem_openCube 0 v).2 ⟨⟨by norm_num, by norm_num⟩, hv⟩
@@ -192,10 +192,10 @@ private theorem surfaceMeasure_upper_of_charts {k m : ℕ}
               congr 2
               ring
       · push Not at hT
-        calc ∫⁻ y in (DT9_face k : Set (Fin k → ℝ)),
+        calc ∫⁻ y in (dt9Face k : Set (Fin k → ℝ)),
               (closedBall x r).indicator 1 ((Ψ j) (Fin.insertNth (Fin.last k) 0 y))
-            ≤ ∫⁻ _y in (DT9_face k : Set (Fin k → ℝ)), (0 : ℝ≥0∞) :=
-              setLIntegral_mono' (DT9_face k).isOpen.measurableSet fun y hy =>
+            ≤ ∫⁻ _y in (dt9Face k : Set (Fin k → ℝ)), (0 : ℝ≥0∞) :=
+              setLIntegral_mono' (dt9Face k).isOpen.measurableSet fun y hy =>
                 le_of_eq (indicator_of_notMem (hT y hy) _)
           _ = 0 := lintegral_zero
           _ ≤ _ := bot_le
@@ -338,9 +338,9 @@ theorem DT9_ahlfors (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       calc r ≤ r₀ := hrr₀
         _ = ε * (A' * Real.sqrt ((k : ℝ) + 1)) := by rw [hr₀]; ring
     set V := closedBall u ρ with hV
-    have hVf : V ⊆ (DT9_face k : Set (Fin k → ℝ)) := by
+    have hVf : V ⊆ (dt9Face k : Set (Fin k → ℝ)) := by
       intro v hv
-      simp only [DT9_face, cubeFace, openBox, TopologicalSpace.Opens.coe_mk, Set.mem_pi,
+      simp only [dt9Face, cubeFace, openBox, TopologicalSpace.Opens.coe_mk, Set.mem_pi,
           Set.mem_univ,
         true_imp_iff, Set.mem_Ioo]
       intro i

@@ -29,7 +29,7 @@ namespace PLaplace
 
 /-- `z` is the truncation `T_k w` of `w ∈ W^{1,r}(Ω)` at height `k > 0`: its value is
 `T_k ∘ val w` and its gradient is `1_{|val w| < k} grad w`, both a.e. on `Ω`. -/
-def IsTruncationOf {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+def IsTruncationOf {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (k : ℝ) (hk : 0 < k) (w z : SobolevSpace Ω r) : Prop :=
   ⇑z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (w.value x)) ∧
     ⇑z.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]

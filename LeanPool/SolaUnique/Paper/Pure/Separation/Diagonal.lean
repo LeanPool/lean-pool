@@ -24,7 +24,7 @@ public section
 open Filter MeasureTheory Set Topology
 open scoped ContDiff
 
-namespace PLaplace.Paper.lem_separation
+namespace PLaplace.Paper.lemSeparation
 
 /-- Euclidean distance to a piece, including the value `∞` for the empty piece. -/
 @[expose] noncomputable def pieceDistance {n : ℕ} {S : Set (Fin n → ℝ)}
@@ -608,6 +608,6 @@ theorem diagonal {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
     exact (congrArg₂ dist hLeft.symm hRight.symm).trans_le
       (hthreshold l j hj i hl)
 
-end PLaplace.Paper.lem_separation
+end PLaplace.Paper.lemSeparation
 
 end

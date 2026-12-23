@@ -76,7 +76,6 @@ theorem exists_coercive_radius {E : Type*} [SeminormedAddCommGroup E] {p K c₀ 
 /-- Hemicontinuity of the flux: for `Lᵖ` gradient fields `G`, `H`, `W`, the map
 `t ↦ ∫ a(x, G + t H)·W` is continuous (dominated convergence on bounded `t`-intervals). -/
 theorem continuous_flux_pairing_along_line {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)]
     (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {c₁ : ℝ} (hc₁ : 0 < c₁) {a₁ : (Fin n → ℝ) → ℝ}
     (ha₁ : MemLp a₁ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))

@@ -148,7 +148,7 @@ private theorem limit_load_difference {n : ℕ} {Ω : TopologicalSpace.Opens (Fi
     · exact isClosed_univ
   let : CompleteSpace V := hcl.completeSpace_coe
   let vN : NormedSpace ℝ V := Submodule.normedSpace (𝕜 := ℝ) V
-  have href := @reflexive_of_isClosed_submodule (SobolevSpace Ω p) _ _ _
+  have href := @reflexive_of_isClosed_submodule (SobolevSpace Ω p) _ _
     (reflexive_w1p Ω p (one_lt_two.trans hp)) V hcl
   have hp₁ : 0 < p - 1 := sub_pos.2 (one_lt_two.trans hp)
   have hR (j : ℕ) : ‖z j‖ ≤ B ^ (p - 1)⁻¹ :=

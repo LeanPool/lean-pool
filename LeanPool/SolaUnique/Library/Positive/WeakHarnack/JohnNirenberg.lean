@@ -25,9 +25,9 @@ on every open subcube, then `exp (c₁ |f - f_{Q₀}|)` is integrable on `Q₀` 
 `c₂`, where `c₁ = log (3/2) / 2^(n+2)` and `c₂ = 6`
 `PLaplace.Positive.exists_johnNirenberg_cube`.
 
-The proof works on half-open cubes `∏ᵢ [aᵢ, aᵢ + h)` (`Z2_cube`), which differ from the open
+The proof works on half-open cubes `∏ᵢ [aᵢ, aᵢ + h)` (`z2Cube`), which differ from the open
 cubes by null sets. For such a cube `C` with `c = f_C`, the Calderón–Zygmund stopping cubes are
-the maximal dyadic subcubes on which the average of `|f - c|` exceeds `2` (`Z2_S`). They are
+the maximal dyadic subcubes on which the average of `|f - c|` exceeds `2` (`z2S`). They are
 pairwise disjoint (`Z2_disjoint`), their total measure is at most `|C| / 2` (`Z2_sum_le`), the
 average of `f` on each differs from `c` by at most `2^(n+1)` (`Z2_parent`), and `|f - c| ≤ 2`
 a.e. off their union, by Lebesgue differentiation along the dyadic cubes containing a point
@@ -50,81 +50,81 @@ open Set Filter Topology Metric
 open scoped ENNReal
 
 /-- The half-open coordinate cube `∏ᵢ [aᵢ, aᵢ + h)`. -/
-def Z2_cube {n : ℕ} (a : Fin n → ℝ) (h : ℝ) : Set (Fin n → ℝ) :=
+def z2Cube {n : ℕ} (a : Fin n → ℝ) (h : ℝ) : Set (Fin n → ℝ) :=
   univ.pi fun i => Ico (a i) (a i + h)
 
 /-- The open coordinate cube `∏ᵢ (aᵢ, aᵢ + h)`. -/
-def Z2_ocube {n : ℕ} (a : Fin n → ℝ) (h : ℝ) : Set (Fin n → ℝ) :=
+def z2Ocube {n : ℕ} (a : Fin n → ℝ) (h : ℝ) : Set (Fin n → ℝ) :=
   univ.pi fun i => Ioo (a i) (a i + h)
 
-/-- Lower corner of the dyadic subcube of `Z2_cube a h` of generation `m` and index `κ`. -/
-noncomputable def Z2_dcorner {n : ℕ} (a : Fin n → ℝ) (h : ℝ) (m : ℕ) (κ : Fin n → ℕ) : Fin n → ℝ :=
+/-- Lower corner of the dyadic subcube of `z2Cube a h` of generation `m` and index `κ`. -/
+noncomputable def z2Dcorner {n : ℕ} (a : Fin n → ℝ) (h : ℝ) (m : ℕ) (κ : Fin n → ℕ) : Fin n → ℝ :=
   fun i => a i + κ i * (h / 2 ^ m)
 
-/-- Index of the dyadic subcube of `Z2_cube a h` of generation `m` containing `x`. -/
-noncomputable def Z2_idx {n : ℕ} (a : Fin n → ℝ) (h : ℝ) (m : ℕ) (x : Fin n → ℝ) : Fin n → ℕ :=
+/-- Index of the dyadic subcube of `z2Cube a h` of generation `m` containing `x`. -/
+noncomputable def z2Idx {n : ℕ} (a : Fin n → ℝ) (h : ℝ) (m : ℕ) (x : Fin n → ℝ) : Fin n → ℕ :=
   fun i => ⌊(x i - a i) / (h / 2 ^ m)⌋₊
 
 theorem Z2_mem_cube {n : ℕ} {a : Fin n → ℝ} {h : ℝ} {x : Fin n → ℝ} :
-    x ∈ Z2_cube a h ↔ ∀ i, a i ≤ x i ∧ x i < a i + h := by
-  simp [Z2_cube]
+    x ∈ z2Cube a h ↔ ∀ i, a i ≤ x i ∧ x i < a i + h := by
+  simp [z2Cube]
 
 theorem Z2_measurableSet_cube {n : ℕ} (a : Fin n → ℝ) (h : ℝ) :
-    MeasurableSet (Z2_cube a h) :=
+    MeasurableSet (z2Cube a h) :=
   MeasurableSet.univ_pi fun _ => measurableSet_Ico
 
 theorem Z2_volume_cube {n : ℕ} (a : Fin n → ℝ) (h : ℝ) :
-    volume (Z2_cube a h) = ENNReal.ofReal h ^ n := by
-  rw [Z2_cube, Real.volume_pi_Ico (a := a) (b := fun i => a i + h)]
+    volume (z2Cube a h) = ENNReal.ofReal h ^ n := by
+  rw [z2Cube, Real.volume_pi_Ico (a := a) (b := fun i => a i + h)]
   simp
 
 theorem Z2_volume_cube_ne_top {n : ℕ} (a : Fin n → ℝ) (h : ℝ) :
-    volume (Z2_cube a h) ≠ ⊤ := by
+    volume (z2Cube a h) ≠ ⊤ := by
   rw [Z2_volume_cube]
   exact ENNReal.pow_ne_top ENNReal.ofReal_ne_top
 
 theorem Z2_volume_cube_ne_zero {n : ℕ} (a : Fin n → ℝ) {h : ℝ} (hh : 0 < h) :
-    volume (Z2_cube a h) ≠ 0 := by
+    volume (z2Cube a h) ≠ 0 := by
   rw [Z2_volume_cube]
   exact pow_ne_zero _ (ENNReal.ofReal_pos.2 hh).ne'
 
 theorem Z2_real_volume_cube {n : ℕ} (a : Fin n → ℝ) {h : ℝ} (hh : 0 ≤ h) :
-    volume.real (Z2_cube a h) = h ^ n := by
+    volume.real (z2Cube a h) = h ^ n := by
   rw [measureReal_def, Z2_volume_cube, ENNReal.toReal_pow, ENNReal.toReal_ofReal hh]
 
 theorem Z2_ocube_ae {n : ℕ} (a : Fin n → ℝ) (h : ℝ) :
-    Z2_ocube a h =ᵐ[volume] Z2_cube a h :=
+    z2Ocube a h =ᵐ[volume] z2Cube a h :=
   (Measure.univ_pi_Ioo_ae_eq_Icc (f := a) (g := fun i => a i + h)).trans
     (Measure.univ_pi_Ico_ae_eq_Icc (f := a) (g := fun i => a i + h)).symm
 
 theorem Z2_cube_ae_Icc {n : ℕ} (a : Fin n → ℝ) (h : ℝ) :
-    Z2_cube a h =ᵐ[volume] univ.pi fun i => Icc (a i) (a i + h) :=
+    z2Cube a h =ᵐ[volume] univ.pi fun i => Icc (a i) (a i + h) :=
   Measure.pi_Ico_ae_eq_pi_Icc (f := a) (g := fun i => a i + h)
 
 theorem Z2_cube_subset {n : ℕ} {a a' : Fin n → ℝ} {h h' : ℝ}
-    (H : ∀ i, a i ≤ a' i ∧ a' i + h' ≤ a i + h) : Z2_cube a' h' ⊆ Z2_cube a h :=
+    (H : ∀ i, a i ≤ a' i ∧ a' i + h' ≤ a i + h) : z2Cube a' h' ⊆ z2Cube a h :=
   Set.pi_mono fun i _ => Ico_subset_Ico (H i).1 (H i).2
 
 theorem Z2_ocube_subset {n : ℕ} {a a' : Fin n → ℝ} {h h' : ℝ}
-    (H : ∀ i, a i ≤ a' i ∧ a' i + h' ≤ a i + h) : Z2_ocube a' h' ⊆ Z2_ocube a h :=
+    (H : ∀ i, a i ≤ a' i ∧ a' i + h' ≤ a i + h) : z2Ocube a' h' ⊆ z2Ocube a h :=
   Set.pi_mono fun i _ => Ioo_subset_Ioo (H i).1 (H i).2
 
 theorem Z2_dcorner_le {n : ℕ} (a : Fin n → ℝ) {h : ℝ} (hh : 0 ≤ h) {m : ℕ}
     {κ : Fin n → ℕ} (hκ : ∀ i, κ i < 2 ^ m) (i : Fin n) :
-    a i ≤ Z2_dcorner a h m κ i ∧ Z2_dcorner a h m κ i + h / 2 ^ m ≤ a i + h := by
+    a i ≤ z2Dcorner a h m κ i ∧ z2Dcorner a h m κ i + h / 2 ^ m ≤ a i + h := by
   have hm : (0 : ℝ) ≤ h / 2 ^ m := by positivity
   have hk : (κ i : ℝ) + 1 ≤ 2 ^ m := by exact_mod_cast Nat.succ_le_of_lt (hκ i)
   have h2 : (2 : ℝ) ^ m * (h / 2 ^ m) = h := by field_simp
   have h3 := mul_le_mul_of_nonneg_right hk hm
   have h4 := mul_nonneg (Nat.cast_nonneg (α := ℝ) (κ i)) hm
-  simp only [Z2_dcorner]
+  simp only [z2Dcorner]
   constructor <;> nlinarith
 
 theorem Z2_dcorner_anc {n : ℕ} (a : Fin n → ℝ) {h : ℝ} (hh : 0 ≤ h) {j m : ℕ}
     (hjm : j ≤ m) (κ : Fin n → ℕ) (i : Fin n) :
-    Z2_dcorner a h j (fun i => κ i / 2 ^ (m - j)) i ≤ Z2_dcorner a h m κ i ∧
-      Z2_dcorner a h m κ i + h / 2 ^ m ≤
-        Z2_dcorner a h j (fun i => κ i / 2 ^ (m - j)) i + h / 2 ^ j := by
+    z2Dcorner a h j (fun i => κ i / 2 ^ (m - j)) i ≤ z2Dcorner a h m κ i ∧
+      z2Dcorner a h m κ i + h / 2 ^ m ≤
+        z2Dcorner a h j (fun i => κ i / 2 ^ (m - j)) i + h / 2 ^ j := by
   obtain ⟨d, rfl⟩ : ∃ d, m = j + d := ⟨m - j, by omega⟩
   rw [Nat.add_sub_cancel_left]
   have hm : (0 : ℝ) ≤ h / 2 ^ (j + d) := by positivity
@@ -135,7 +135,7 @@ theorem Z2_dcorner_anc {n : ℕ} (a : Fin n → ℝ) {h : ℝ} (hh : 0 ≤ h) {j
     exact_mod_cast Nat.succ_le_of_lt (Nat.lt_div_mul_add (a := κ i) (by positivity))
   have h3 := mul_le_mul_of_nonneg_right h1 hm
   have h4 := mul_le_mul_of_nonneg_right h2 hm
-  simp only [Z2_dcorner, hj]
+  simp only [z2Dcorner, hj]
   constructor <;> nlinarith
 
 theorem Z2_anc_lt {n : ℕ} {κ : Fin n → ℕ} {j m : ℕ} (hκ : ∀ i, κ i < 2 ^ m) (hjm : j ≤ m)
@@ -144,9 +144,9 @@ theorem Z2_anc_lt {n : ℕ} {κ : Fin n → ℕ} {j m : ℕ} (hκ : ∀ i, κ i 
   exact hκ i
 
 theorem Z2_mem_dcube_idx {n : ℕ} {a : Fin n → ℝ} {h : ℝ} (hh : 0 < h) (m : ℕ)
-    {x : Fin n → ℝ} (hx : x ∈ Z2_cube a h) :
-    x ∈ Z2_cube (Z2_dcorner a h m (Z2_idx a h m x)) (h / 2 ^ m) ∧
-      ∀ i, Z2_idx a h m x i < 2 ^ m := by
+    {x : Fin n → ℝ} (hx : x ∈ z2Cube a h) :
+    x ∈ z2Cube (z2Dcorner a h m (z2Idx a h m x)) (h / 2 ^ m) ∧
+      ∀ i, z2Idx a h m x i < 2 ^ m := by
   have hm : 0 < h / 2 ^ m := by positivity
   have h2 : (2 : ℝ) ^ m * (h / 2 ^ m) = h := by field_simp
   have key : ∀ i, 0 ≤ (x i - a i) / (h / 2 ^ m) ∧ (x i - a i) / (h / 2 ^ m) < 2 ^ m := by
@@ -160,19 +160,19 @@ theorem Z2_mem_dcube_idx {n : ℕ} {a : Fin n → ℝ} {h : ℝ} (hh : 0 < h) (m
     have hlt := Nat.lt_floor_add_one ((x i - a i) / (h / 2 ^ m))
     rw [le_div_iff₀ hm] at hfl
     rw [div_lt_iff₀ hm] at hlt
-    simp only [Z2_dcorner, Z2_idx]
+    simp only [z2Dcorner, z2Idx]
     constructor <;> linarith
   · exact (Nat.floor_lt (key i).1).2 (by exact_mod_cast (key i).2)
 
 theorem Z2_idx_eq {n : ℕ} {a : Fin n → ℝ} {h : ℝ} (hh : 0 < h) {m : ℕ} {κ : Fin n → ℕ}
-    {x : Fin n → ℝ} (hx : x ∈ Z2_cube (Z2_dcorner a h m κ) (h / 2 ^ m)) :
-    Z2_idx a h m x = κ := by
+    {x : Fin n → ℝ} (hx : x ∈ z2Cube (z2Dcorner a h m κ) (h / 2 ^ m)) :
+    z2Idx a h m x = κ := by
   have hm : 0 < h / 2 ^ m := by positivity
   funext i
   have hxi := Z2_mem_cube.1 hx i
   have h0 := mul_nonneg (Nat.cast_nonneg (α := ℝ) (κ i)) hm.le
-  simp only [Z2_dcorner] at hxi
-  simp only [Z2_idx]
+  simp only [z2Dcorner] at hxi
+  simp only [z2Idx]
   rw [Nat.floor_eq_iff (div_nonneg (by linarith) hm.le)]
   constructor
   · rw [le_div_iff₀ hm]; linarith
@@ -180,26 +180,26 @@ theorem Z2_idx_eq {n : ℕ} {a : Fin n → ℝ} {h : ℝ} (hh : 0 < h) {m : ℕ}
 
 theorem Z2_mem_anc {n : ℕ} {a : Fin n → ℝ} {h : ℝ} (hh : 0 ≤ h) {j m : ℕ} (hjm : j ≤ m)
     {κ : Fin n → ℕ} :
-    Z2_cube (Z2_dcorner a h m κ) (h / 2 ^ m) ⊆
-      Z2_cube (Z2_dcorner a h j (fun i => κ i / 2 ^ (m - j))) (h / 2 ^ j) :=
+    z2Cube (z2Dcorner a h m κ) (h / 2 ^ m) ⊆
+      z2Cube (z2Dcorner a h j (fun i => κ i / 2 ^ (m - j))) (h / 2 ^ j) :=
   Z2_cube_subset (Z2_dcorner_anc a hh hjm κ)
 
 theorem Z2_dcube_subset {n : ℕ} (a : Fin n → ℝ) {h : ℝ} (hh : 0 ≤ h) {m : ℕ}
     {κ : Fin n → ℕ} (hκ : ∀ i, κ i < 2 ^ m) :
-    Z2_cube (Z2_dcorner a h m κ) (h / 2 ^ m) ⊆ Z2_cube a h :=
+    z2Cube (z2Dcorner a h m κ) (h / 2 ^ m) ⊆ z2Cube a h :=
   Z2_cube_subset (Z2_dcorner_le a hh hκ)
 
 theorem Z2_dcube_osubset {n : ℕ} (a : Fin n → ℝ) {h : ℝ} (hh : 0 ≤ h) {m : ℕ}
     {κ : Fin n → ℕ} (hκ : ∀ i, κ i < 2 ^ m) :
-    Z2_ocube (Z2_dcorner a h m κ) (h / 2 ^ m) ⊆ Z2_ocube a h :=
+    z2Ocube (z2Dcorner a h m κ) (h / 2 ^ m) ⊆ z2Ocube a h :=
   Z2_ocube_subset (Z2_dcorner_le a hh hκ)
 
 theorem Z2_dcube_zero {n : ℕ} (a : Fin n → ℝ) (h : ℝ) {κ : Fin n → ℕ}
     (hκ : ∀ i, κ i < 2 ^ 0) :
-    Z2_cube (Z2_dcorner a h 0 κ) (h / 2 ^ 0) = Z2_cube a h := by
+    z2Cube (z2Dcorner a h 0 κ) (h / 2 ^ 0) = z2Cube a h := by
   have hk : κ = 0 := funext fun i => by have := hκ i; simpa using this
   subst hk
-  have e : Z2_dcorner a h 0 0 = a := funext fun i => by simp [Z2_dcorner]
+  have e : z2Dcorner a h 0 0 = a := funext fun i => by simp [z2Dcorner]
   rw [e, pow_zero, div_one]
 
 theorem Z2_closedBall_eq {n : ℕ} (b : Fin n → ℝ) {r : ℝ} (hr : 0 ≤ r) :
@@ -211,10 +211,10 @@ theorem Z2_closedBall_eq {n : ℕ} (b : Fin n → ℝ) {r : ℝ} (hr : 0 ≤ r) 
 
 theorem Z2_openBox_eq {n : ℕ} (z : Fin n → ℝ) (s : ℝ) :
     (openBox (fun i => z i - s) (fun i => z i + s) : Set (Fin n → ℝ)) =
-      Z2_ocube (fun i => z i - s) (2 * s) := by
+      z2Ocube (fun i => z i - s) (2 * s) := by
   have e : ∀ i, z i - s + 2 * s = z i + s := fun i => by ring
   ext x
-  simp only [openBox, TopologicalSpace.Opens.coe_mk, Z2_ocube, e]
+  simp only [openBox, TopologicalSpace.Opens.coe_mk, z2Ocube, e]
 
 /-! ### Averages -/
 
@@ -258,36 +258,36 @@ theorem Z2_lintegral_le_of_average_le {n : ℕ} {s : Set (Fin n → ℝ)} {g : (
 
 /-! ### The Calderón–Zygmund stopping cubes -/
 
-/-- Average of `|f - c|` over the dyadic subcube `(m, κ)` of `Z2_cube a h`. -/
-noncomputable def Z2_G {n : ℕ} (f : (Fin n → ℝ) → ℝ) (c : ℝ) (a : Fin n → ℝ) (h : ℝ) (m : ℕ)
+/-- Average of `|f - c|` over the dyadic subcube `(m, κ)` of `z2Cube a h`. -/
+noncomputable def z2G {n : ℕ} (f : (Fin n → ℝ) → ℝ) (c : ℝ) (a : Fin n → ℝ) (h : ℝ) (m : ℕ)
     (κ : Fin n → ℕ) : ℝ :=
-  ⨍ y in Z2_cube (Z2_dcorner a h m κ) (h / 2 ^ m), |f y - c|
+  ⨍ y in z2Cube (z2Dcorner a h m κ) (h / 2 ^ m), |f y - c|
 
 /-- The dyadic subcube `(m, κ)` is a maximal one with average of `|f - c|` above `2`. -/
-def Z2_sel {n : ℕ} (f : (Fin n → ℝ) → ℝ) (c : ℝ) (a : Fin n → ℝ) (h : ℝ) (m : ℕ)
+def z2Sel {n : ℕ} (f : (Fin n → ℝ) → ℝ) (c : ℝ) (a : Fin n → ℝ) (h : ℝ) (m : ℕ)
     (κ : Fin n → ℕ) : Prop :=
-  (∀ i, κ i < 2 ^ m) ∧ 2 < Z2_G f c a h m κ ∧
-    ∀ j < m, Z2_G f c a h j (fun i => κ i / 2 ^ (m - j)) ≤ 2
+  (∀ i, κ i < 2 ^ m) ∧ 2 < z2G f c a h m κ ∧
+    ∀ j < m, z2G f c a h j (fun i => κ i / 2 ^ (m - j)) ≤ 2
 
 /-- The stopping cube indexed by `p`, or the empty set if `p` is not selected. -/
-def Z2_S {n : ℕ} (f : (Fin n → ℝ) → ℝ) (c : ℝ) (a : Fin n → ℝ) (h : ℝ)
+def z2S {n : ℕ} (f : (Fin n → ℝ) → ℝ) (c : ℝ) (a : Fin n → ℝ) (h : ℝ)
     (p : ℕ × (Fin n → ℕ)) : Set (Fin n → ℝ) :=
-  {x | Z2_sel f c a h p.1 p.2 ∧ x ∈ Z2_cube (Z2_dcorner a h p.1 p.2) (h / 2 ^ p.1)}
+  {x | z2Sel f c a h p.1 p.2 ∧ x ∈ z2Cube (z2Dcorner a h p.1 p.2) (h / 2 ^ p.1)}
 
 theorem Z2_sel_pos {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n → ℝ} {h : ℝ}
-    (hC1 : ⨍ y in Z2_cube a h, |f y - c| ≤ 1) {m : ℕ} {κ : Fin n → ℕ}
-    (hs : Z2_sel f c a h m κ) : 1 ≤ m := by
+    (hC1 : ⨍ y in z2Cube a h, |f y - c| ≤ 1) {m : ℕ} {κ : Fin n → ℕ}
+    (hs : z2Sel f c a h m κ) : 1 ≤ m := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · have h0 := hs.2.1
-    rw [Z2_G, Z2_dcube_zero a h hs.1] at h0
+    rw [z2G, Z2_dcube_zero a h hs.1] at h0
     linarith
   · exact hm
 
 theorem Z2_sel_nested {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n → ℝ} {h : ℝ}
     (hh : 0 < h) {m m' : ℕ} {κ κ' : Fin n → ℕ}
-    (hs : Z2_sel f c a h m κ) (hs' : Z2_sel f c a h m' κ') (hlt : m < m') {x : Fin n → ℝ}
-    (hx : x ∈ Z2_cube (Z2_dcorner a h m κ) (h / 2 ^ m))
-    (hx' : x ∈ Z2_cube (Z2_dcorner a h m' κ') (h / 2 ^ m')) : False := by
+    (hs : z2Sel f c a h m κ) (hs' : z2Sel f c a h m' κ') (hlt : m < m') {x : Fin n → ℝ}
+    (hx : x ∈ z2Cube (z2Dcorner a h m κ) (h / 2 ^ m))
+    (hx' : x ∈ z2Cube (z2Dcorner a h m' κ') (h / 2 ^ m')) : False := by
   have h1 := Z2_idx_eq hh hx
   have h2 := Z2_idx_eq hh (Z2_mem_anc hh.le hlt.le hx')
   have := hs'.2.2 m hlt
@@ -295,7 +295,7 @@ theorem Z2_sel_nested {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin
   exact absurd hs.2.1 (not_lt.2 this)
 
 theorem Z2_disjoint {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n → ℝ} {h : ℝ}
-    (hh : 0 < h) : Pairwise (Function.onFun Disjoint (Z2_S f c a h)) := by
+    (hh : 0 < h) : Pairwise (Function.onFun Disjoint (z2S f c a h)) := by
   rintro ⟨m, κ⟩ ⟨m', κ'⟩ hne
   rw [Function.onFun, Set.disjoint_left]
   rintro x ⟨hs, hx⟩ ⟨hs', hx'⟩
@@ -306,66 +306,66 @@ theorem Z2_disjoint {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n
   · exact Z2_sel_nested hh hs' hs hgt hx' hx
 
 theorem Z2_measurableSet_S {n : ℕ} (f : (Fin n → ℝ) → ℝ) (c : ℝ) (a : Fin n → ℝ) (h : ℝ)
-    (p : ℕ × (Fin n → ℕ)) : MeasurableSet (Z2_S f c a h p) := by
-  by_cases hp : Z2_sel f c a h p.1 p.2
-  · have : Z2_S f c a h p = Z2_cube (Z2_dcorner a h p.1 p.2) (h / 2 ^ p.1) :=
+    (p : ℕ × (Fin n → ℕ)) : MeasurableSet (z2S f c a h p) := by
+  by_cases hp : z2Sel f c a h p.1 p.2
+  · have : z2S f c a h p = z2Cube (z2Dcorner a h p.1 p.2) (h / 2 ^ p.1) :=
       Set.ext fun x => ⟨fun hx => hx.2, fun hx => ⟨hp, hx⟩⟩
     rw [this]
     exact Z2_measurableSet_cube _ _
-  · have : Z2_S f c a h p = ∅ := Set.eq_empty_of_forall_notMem fun x hx => hp hx.1
+  · have : z2S f c a h p = ∅ := Set.eq_empty_of_forall_notMem fun x hx => hp hx.1
     rw [this]
     exact MeasurableSet.empty
 
 theorem Z2_S_subset {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n → ℝ} {h : ℝ}
-    (hh : 0 ≤ h) (p : ℕ × (Fin n → ℕ)) : Z2_S f c a h p ⊆ Z2_cube a h :=
+    (hh : 0 ≤ h) (p : ℕ × (Fin n → ℕ)) : z2S f c a h p ⊆ z2Cube a h :=
   fun _ hx => Z2_dcube_subset a hh hx.1.1 hx.2
 
 theorem Z2_sum_le {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n → ℝ} {h : ℝ}
-    (hh : 0 < h) (hf : IntegrableOn f (Z2_cube a h))
-    (hC1 : ⨍ y in Z2_cube a h, |f y - c| ≤ 1) :
-    ∑' p, volume (Z2_S f c a h p) ≤ 2⁻¹ * volume (Z2_cube a h) := by
-  have hg : IntegrableOn (fun y => |f y - c|) (Z2_cube a h) :=
+    (hh : 0 < h) (hf : IntegrableOn f (z2Cube a h))
+    (hC1 : ⨍ y in z2Cube a h, |f y - c| ≤ 1) :
+    ∑' p, volume (z2S f c a h p) ≤ 2⁻¹ * volume (z2Cube a h) := by
+  have hg : IntegrableOn (fun y => |f y - c|) (z2Cube a h) :=
     Z2_integrableOn_abs_sub hf (Z2_volume_cube_ne_top _ _) c
-  have key : ∀ p, 2 * volume (Z2_S f c a h p) ≤
-      ∫⁻ y in Z2_S f c a h p, ENNReal.ofReal |f y - c| := by
+  have key : ∀ p, 2 * volume (z2S f c a h p) ≤
+      ∫⁻ y in z2S f c a h p, ENNReal.ofReal |f y - c| := by
     intro p
-    by_cases hp : Z2_sel f c a h p.1 p.2
-    · have hS : Z2_S f c a h p = Z2_cube (Z2_dcorner a h p.1 p.2) (h / 2 ^ p.1) :=
+    by_cases hp : z2Sel f c a h p.1 p.2
+    · have hS : z2S f c a h p = z2Cube (z2Dcorner a h p.1 p.2) (h / 2 ^ p.1) :=
         Set.ext fun x => ⟨fun hx => hx.2, fun hx => ⟨hp, hx⟩⟩
       rw [hS]
       exact Z2_two_mul_le_lintegral (hg.mono_set (Z2_dcube_subset a hh.le hp.1))
         (fun y => abs_nonneg _) (Z2_volume_cube_ne_top _ _) hp.2.1
-    · have hS : Z2_S f c a h p = ∅ := Set.eq_empty_of_forall_notMem fun x hx => hp hx.1
+    · have hS : z2S f c a h p = ∅ := Set.eq_empty_of_forall_notMem fun x hx => hp hx.1
       simp [hS]
-  calc ∑' p, volume (Z2_S f c a h p) = 2⁻¹ * ∑' p, 2 * volume (Z2_S f c a h p) := by
+  calc ∑' p, volume (z2S f c a h p) = 2⁻¹ * ∑' p, 2 * volume (z2S f c a h p) := by
         rw [ENNReal.tsum_mul_left, ← mul_assoc,
           ENNReal.inv_mul_cancel two_ne_zero ENNReal.ofNat_ne_top, one_mul]
-    _ ≤ 2⁻¹ * ∑' p, ∫⁻ y in Z2_S f c a h p, ENNReal.ofReal |f y - c| :=
+    _ ≤ 2⁻¹ * ∑' p, ∫⁻ y in z2S f c a h p, ENNReal.ofReal |f y - c| :=
         mul_le_mul_right (tsum_le_tsum key) _
-    _ = 2⁻¹ * ∫⁻ y in ⋃ p, Z2_S f c a h p, ENNReal.ofReal |f y - c| := by
+    _ = 2⁻¹ * ∫⁻ y in ⋃ p, z2S f c a h p, ENNReal.ofReal |f y - c| := by
         rw [lintegral_iUnion (Z2_measurableSet_S f c a h) (Z2_disjoint hh)]
-    _ ≤ 2⁻¹ * ∫⁻ y in Z2_cube a h, ENNReal.ofReal |f y - c| :=
+    _ ≤ 2⁻¹ * ∫⁻ y in z2Cube a h, ENNReal.ofReal |f y - c| :=
         mul_le_mul_right (lintegral_mono_set (iUnion_subset fun p => Z2_S_subset hh.le p)) _
-    _ ≤ 2⁻¹ * volume (Z2_cube a h) :=
+    _ ≤ 2⁻¹ * volume (z2Cube a h) :=
         mul_le_mul_right (Z2_lintegral_le_of_average_le hg (fun y => abs_nonneg _)
           (Z2_volume_cube_ne_top _ _) hC1) _
 
 theorem Z2_parent {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n → ℝ} {h : ℝ}
-    (hh : 0 < h) (hf : IntegrableOn f (Z2_cube a h))
-    (hC1 : ⨍ y in Z2_cube a h, |f y - c| ≤ 1) {m : ℕ} {κ : Fin n → ℕ}
-    (hs : Z2_sel f c a h m κ) :
-    |(⨍ y in Z2_cube (Z2_dcorner a h m κ) (h / 2 ^ m), f y) - c| ≤ 2 ^ (n + 1) := by
+    (hh : 0 < h) (hf : IntegrableOn f (z2Cube a h))
+    (hC1 : ⨍ y in z2Cube a h, |f y - c| ≤ 1) {m : ℕ} {κ : Fin n → ℕ}
+    (hs : z2Sel f c a h m κ) :
+    |(⨍ y in z2Cube (z2Dcorner a h m κ) (h / 2 ^ m), f y) - c| ≤ 2 ^ (n + 1) := by
   obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by have := Z2_sel_pos hC1 hs; omega⟩
   have hDC := Z2_dcube_subset a hh.le hs.1
-  have hDP : Z2_cube (Z2_dcorner a h (m' + 1) κ) (h / 2 ^ (m' + 1)) ⊆
-      Z2_cube (Z2_dcorner a h m' (fun i => κ i / 2 ^ (m' + 1 - m'))) (h / 2 ^ m') :=
+  have hDP : z2Cube (z2Dcorner a h (m' + 1) κ) (h / 2 ^ (m' + 1)) ⊆
+      z2Cube (z2Dcorner a h m' (fun i => κ i / 2 ^ (m' + 1 - m'))) (h / 2 ^ m') :=
     Z2_mem_anc hh.le (Nat.le_succ m')
   have hPC := Z2_dcube_subset a hh.le (Z2_anc_lt hs.1 (Nat.le_succ m'))
   have hG := hs.2.2 m' (Nat.lt_succ_self m')
-  rw [Z2_G] at hG
+  rw [z2G] at hG
   have hg := Z2_integrableOn_abs_sub hf (Z2_volume_cube_ne_top a h) c
-  have h1 : ∫ y in Z2_cube (Z2_dcorner a h (m' + 1) κ) (h / 2 ^ (m' + 1)), |f y - c| ≤
-      ∫ y in Z2_cube (Z2_dcorner a h m' (fun i => κ i / 2 ^ (m' + 1 - m'))) (h / 2 ^ m'),
+  have h1 : ∫ y in z2Cube (z2Dcorner a h (m' + 1) κ) (h / 2 ^ (m' + 1)), |f y - c| ≤
+      ∫ y in z2Cube (z2Dcorner a h m' (fun i => κ i / 2 ^ (m' + 1 - m'))) (h / 2 ^ m'),
         |f y - c| :=
     setIntegral_mono_set (hg.mono_set hPC) (ae_of_all _ fun y => abs_nonneg _)
       (ae_of_all _ fun x hx => hDP hx)
@@ -387,27 +387,27 @@ theorem Z2_parent {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n �
     _ = _ := by ring
 
 theorem Z2_lebesgue {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n → ℝ} {h : ℝ}
-    (hh : 0 < h) (hf : IntegrableOn f (Z2_cube a h)) :
-    ∀ᵐ x, x ∈ Z2_cube a h → (∃ p, x ∈ Z2_S f c a h p) ∨ |f x - c| ≤ 2 := by
-  have hg : IntegrableOn (fun y => |f y - c|) (Z2_cube a h) :=
+    (hh : 0 < h) (hf : IntegrableOn f (z2Cube a h)) :
+    ∀ᵐ x, x ∈ z2Cube a h → (∃ p, x ∈ z2S f c a h p) ∨ |f x - c| ≤ 2 := by
+  have hg : IntegrableOn (fun y => |f y - c|) (z2Cube a h) :=
     Z2_integrableOn_abs_sub hf (Z2_volume_cube_ne_top _ _) c
-  have hF : Integrable ((Z2_cube a h).indicator fun y => |f y - c|) :=
+  have hF : Integrable ((z2Cube a h).indicator fun y => |f y - c|) :=
     hg.integrable_indicator (Z2_measurableSet_cube a h)
   filter_upwards [IsUnifLocDoublingMeasure.ae_tendsto_average volume hF.locallyIntegrable 1]
     with x hx hxC
-  by_cases hS : ∃ p, x ∈ Z2_S f c a h p
+  by_cases hS : ∃ p, x ∈ z2S f c a h p
   · exact Or.inl hS
   right
   simp only [not_exists] at hS
-  have hle : ∀ m, Z2_G f c a h m (Z2_idx a h m x) ≤ 2 := by
+  have hle : ∀ m, z2G f c a h m (z2Idx a h m x) ≤ 2 := by
     intro m
     induction m using Nat.strong_induction_on with
     | _ m ihm =>
       by_contra hgt
       replace hgt := lt_of_not_ge hgt
       obtain ⟨hxm, hidx⟩ := Z2_mem_dcube_idx hh m hxC
-      refine hS (m, Z2_idx a h m x) ⟨⟨hidx, hgt, fun j hj => ?_⟩, hxm⟩
-      have e : (fun i => Z2_idx a h m x i / 2 ^ (m - j)) = Z2_idx a h j x :=
+      refine hS (m, z2Idx a h m x) ⟨⟨hidx, hgt, fun j hj => ?_⟩, hxm⟩
+      have e : (fun i => z2Idx a h m x i / 2 ^ (m - j)) = z2Idx a h j x :=
         (Z2_idx_eq hh (Z2_mem_anc hh.le hj.le hxm)).symm
       rw [e]
       exact ihm j hj
@@ -422,76 +422,76 @@ theorem Z2_lebesgue {n : ℕ} {f : (Fin n → ℝ) → ℝ} {c : ℝ} {a : Fin n
         (by norm_num)).const_mul (h / 2)
     · exact Set.mem_Ioi.2 (by positivity)
   have hmem : ∀ m : ℕ, x ∈ closedBall
-      (fun i => Z2_dcorner a h m (Z2_idx a h m x) i + h / 2 ^ m / 2) (1 * (h / 2 ^ m / 2)) := by
+      (fun i => z2Dcorner a h m (z2Idx a h m x) i + h / 2 ^ m / 2) (1 * (h / 2 ^ m / 2)) := by
     intro m
     rw [one_mul, Z2_closedBall_eq _ (by positivity)]
     have := (Z2_mem_dcube_idx hh m hxC).1
-    rw [Z2_cube] at this
+    rw [z2Cube] at this
     exact Set.pi_mono (fun i _ => Ico_subset_Icc_self) this
-  have hlim := hx (fun m => fun i => Z2_dcorner a h m (Z2_idx a h m x) i + h / 2 ^ m / 2)
+  have hlim := hx (fun m => fun i => z2Dcorner a h m (z2Idx a h m x) i + h / 2 ^ m / 2)
     (fun m => h / 2 ^ m / 2) hδ (Eventually.of_forall hmem)
   have heq : ∀ m : ℕ, ⨍ y in closedBall
-      (fun i => Z2_dcorner a h m (Z2_idx a h m x) i + h / 2 ^ m / 2) (h / 2 ^ m / 2),
-        (Z2_cube a h).indicator (fun y => |f y - c|) y = Z2_G f c a h m (Z2_idx a h m x) := by
+      (fun i => z2Dcorner a h m (z2Idx a h m x) i + h / 2 ^ m / 2) (h / 2 ^ m / 2),
+        (z2Cube a h).indicator (fun y => |f y - c|) y = z2G f c a h m (z2Idx a h m x) := by
     intro m
     rw [Z2_closedBall_eq _ (by positivity),
-      ← Measure.restrict_congr_set (Z2_cube_ae_Icc (Z2_dcorner a h m (Z2_idx a h m x))
-        (h / 2 ^ m)), Z2_G]
+      ← Measure.restrict_congr_set (Z2_cube_ae_Icc (z2Dcorner a h m (z2Idx a h m x))
+        (h / 2 ^ m)), z2G]
     refine setAverage_congr_fun (Z2_measurableSet_cube _ _) (ae_of_all _ fun y hy => ?_)
     exact indicator_of_mem (Z2_dcube_subset a hh.le (Z2_mem_dcube_idx hh m hxC).2 hy) _
   simp only [heq, indicator_of_mem hxC] at hlim
   exact le_of_tendsto' hlim hle
 
 theorem Z2_step {n : ℕ} {Ω : Set (Fin n → ℝ)} {f : (Fin n → ℝ) → ℝ}
-    (hfi : ∀ a h, 0 < h → Z2_ocube a h ⊆ Ω → IntegrableOn f (Z2_cube a h))
-    (hosc : ∀ a h, 0 < h → Z2_ocube a h ⊆ Ω →
-      ⨍ y in Z2_cube a h, |f y - ⨍ w in Z2_cube a h, f w| ≤ 1) {k : ℕ}
-    (ih : ∀ a h, 0 < h → Z2_ocube a h ⊆ Ω →
-      volume {x | x ∈ Z2_cube a h ∧ (k : ℝ) * 2 ^ (n + 2) ≤ |f x - ⨍ w in Z2_cube a h, f w|}
-        ≤ (2⁻¹ : ℝ≥0∞) ^ k * volume (Z2_cube a h))
-    (a : Fin n → ℝ) (h : ℝ) (hh : 0 < h) (hΩ : Z2_ocube a h ⊆ Ω) :
-    volume {x | x ∈ Z2_cube a h ∧
-        ((k + 1 : ℕ) : ℝ) * 2 ^ (n + 2) ≤ |f x - ⨍ w in Z2_cube a h, f w|}
-      ≤ (2⁻¹ : ℝ≥0∞) ^ (k + 1) * volume (Z2_cube a h) := by
+    (hfi : ∀ a h, 0 < h → z2Ocube a h ⊆ Ω → IntegrableOn f (z2Cube a h))
+    (hosc : ∀ a h, 0 < h → z2Ocube a h ⊆ Ω →
+      ⨍ y in z2Cube a h, |f y - ⨍ w in z2Cube a h, f w| ≤ 1) {k : ℕ}
+    (ih : ∀ a h, 0 < h → z2Ocube a h ⊆ Ω →
+      volume {x | x ∈ z2Cube a h ∧ (k : ℝ) * 2 ^ (n + 2) ≤ |f x - ⨍ w in z2Cube a h, f w|}
+        ≤ (2⁻¹ : ℝ≥0∞) ^ k * volume (z2Cube a h))
+    (a : Fin n → ℝ) (h : ℝ) (hh : 0 < h) (hΩ : z2Ocube a h ⊆ Ω) :
+    volume {x | x ∈ z2Cube a h ∧
+        ((k + 1 : ℕ) : ℝ) * 2 ^ (n + 2) ≤ |f x - ⨍ w in z2Cube a h, f w|}
+      ≤ (2⁻¹ : ℝ≥0∞) ^ (k + 1) * volume (z2Cube a h) := by
   have hf := hfi a h hh hΩ
   have hC1 := hosc a h hh hΩ
-  generalize (⨍ w in Z2_cube a h, f w) = c at hC1 ⊢
+  generalize (⨍ w in z2Cube a h, f w) = c at hC1 ⊢
   have hA4 : (4 : ℝ) ≤ 2 ^ (n + 2) := by
     calc (4 : ℝ) = 2 ^ 2 := by norm_num
       _ ≤ 2 ^ (n + 2) := pow_le_pow_right₀ (by norm_num) (by omega)
   have hA : (2 : ℝ) ^ (n + 1) ≤ 2 ^ (n + 2) := pow_le_pow_right₀ (by norm_num) (by omega)
   have hk0 : (0 : ℝ) ≤ (k : ℝ) * 2 ^ (n + 2) := by positivity
-  have hsub : {x | x ∈ Z2_cube a h ∧ ((k + 1 : ℕ) : ℝ) * 2 ^ (n + 2) ≤ |f x - c|} ⊆
-      {x | ¬ (x ∈ Z2_cube a h → (∃ p, x ∈ Z2_S f c a h p) ∨ |f x - c| ≤ 2)} ∪
-        ⋃ p : ℕ × (Fin n → ℕ), {x | x ∈ Z2_S f c a h p ∧ (k : ℝ) * 2 ^ (n + 2) ≤
-          |f x - ⨍ w in Z2_cube (Z2_dcorner a h p.1 p.2) (h / 2 ^ p.1), f w|} := by
+  have hsub : {x | x ∈ z2Cube a h ∧ ((k + 1 : ℕ) : ℝ) * 2 ^ (n + 2) ≤ |f x - c|} ⊆
+      {x | ¬ (x ∈ z2Cube a h → (∃ p, x ∈ z2S f c a h p) ∨ |f x - c| ≤ 2)} ∪
+        ⋃ p : ℕ × (Fin n → ℕ), {x | x ∈ z2S f c a h p ∧ (k : ℝ) * 2 ^ (n + 2) ≤
+          |f x - ⨍ w in z2Cube (z2Dcorner a h p.1 p.2) (h / 2 ^ p.1), f w|} := by
     rintro x ⟨hxC, hxk⟩
     push_cast at hxk
-    by_cases hgood : x ∈ Z2_cube a h → (∃ p, x ∈ Z2_S f c a h p) ∨ |f x - c| ≤ 2
+    by_cases hgood : x ∈ z2Cube a h → (∃ p, x ∈ z2S f c a h p) ∨ |f x - c| ≤ 2
     · right
       rcases hgood hxC with ⟨p, hp⟩ | h2
       · refine mem_iUnion.2 ⟨p, hp, ?_⟩
         have hpar := Z2_parent hh hf hC1 hp.1
         have tri := abs_sub_le (f x)
-          (⨍ w in Z2_cube (Z2_dcorner a h p.1 p.2) (h / 2 ^ p.1), f w) c
+          (⨍ w in z2Cube (z2Dcorner a h p.1 p.2) (h / 2 ^ p.1), f w) c
         linarith
       · exfalso
         linarith
     · exact Or.inl hgood
-  have hnull : volume {x | ¬ (x ∈ Z2_cube a h → (∃ p, x ∈ Z2_S f c a h p) ∨ |f x - c| ≤ 2)}
+  have hnull : volume {x | ¬ (x ∈ z2Cube a h → (∃ p, x ∈ z2S f c a h p) ∨ |f x - c| ≤ 2)}
       = 0 := ae_iff.1 (Z2_lebesgue hh hf)
-  have hterm : ∀ p : ℕ × (Fin n → ℕ), volume {x | x ∈ Z2_S f c a h p ∧
+  have hterm : ∀ p : ℕ × (Fin n → ℕ), volume {x | x ∈ z2S f c a h p ∧
       (k : ℝ) * 2 ^ (n + 2) ≤
-        |f x - ⨍ w in Z2_cube (Z2_dcorner a h p.1 p.2) (h / 2 ^ p.1), f w|} ≤
-      (2⁻¹ : ℝ≥0∞) ^ k * volume (Z2_S f c a h p) := by
+        |f x - ⨍ w in z2Cube (z2Dcorner a h p.1 p.2) (h / 2 ^ p.1), f w|} ≤
+      (2⁻¹ : ℝ≥0∞) ^ k * volume (z2S f c a h p) := by
     intro p
-    by_cases hp : Z2_sel f c a h p.1 p.2
-    · have hS : Z2_S f c a h p = Z2_cube (Z2_dcorner a h p.1 p.2) (h / 2 ^ p.1) :=
+    by_cases hp : z2Sel f c a h p.1 p.2
+    · have hS : z2S f c a h p = z2Cube (z2Dcorner a h p.1 p.2) (h / 2 ^ p.1) :=
         Set.ext fun x => ⟨fun hx => hx.2, fun hx => ⟨hp, hx⟩⟩
       rw [hS]
       exact ih _ _ (by positivity) ((Z2_dcube_osubset a hh.le hp.1).trans hΩ)
-    · have hS : {x | x ∈ Z2_S f c a h p ∧ (k : ℝ) * 2 ^ (n + 2) ≤
-          |f x - ⨍ w in Z2_cube (Z2_dcorner a h p.1 p.2) (h / 2 ^ p.1), f w|} = ∅ :=
+    · have hS : {x | x ∈ z2S f c a h p ∧ (k : ℝ) * 2 ^ (n + 2) ≤
+          |f x - ⨍ w in z2Cube (z2Dcorner a h p.1 p.2) (h / 2 ^ p.1), f w|} = ∅ :=
         Set.eq_empty_of_forall_notMem fun x hx => hp hx.1.1
       simp [hS]
   refine (measure_mono hsub).trans ?_
@@ -503,12 +503,12 @@ theorem Z2_step {n : ℕ} {Ω : Set (Fin n → ℝ)} {f : (Fin n → ℝ) → �
   exact mul_le_mul_right (Z2_sum_le hh hf hC1) _
 
 theorem Z2_core {n : ℕ} {Ω : Set (Fin n → ℝ)} {f : (Fin n → ℝ) → ℝ}
-    (hfi : ∀ a h, 0 < h → Z2_ocube a h ⊆ Ω → IntegrableOn f (Z2_cube a h))
-    (hosc : ∀ a h, 0 < h → Z2_ocube a h ⊆ Ω →
-      ⨍ y in Z2_cube a h, |f y - ⨍ w in Z2_cube a h, f w| ≤ 1) (k : ℕ) :
-    ∀ a h, 0 < h → Z2_ocube a h ⊆ Ω →
-      volume {x | x ∈ Z2_cube a h ∧ (k : ℝ) * 2 ^ (n + 2) ≤ |f x - ⨍ w in Z2_cube a h, f w|}
-        ≤ (2⁻¹ : ℝ≥0∞) ^ k * volume (Z2_cube a h) := by
+    (hfi : ∀ a h, 0 < h → z2Ocube a h ⊆ Ω → IntegrableOn f (z2Cube a h))
+    (hosc : ∀ a h, 0 < h → z2Ocube a h ⊆ Ω →
+      ⨍ y in z2Cube a h, |f y - ⨍ w in z2Cube a h, f w| ≤ 1) (k : ℕ) :
+    ∀ a h, 0 < h → z2Ocube a h ⊆ Ω →
+      volume {x | x ∈ z2Cube a h ∧ (k : ℝ) * 2 ^ (n + 2) ≤ |f x - ⨍ w in z2Cube a h, f w|}
+        ≤ (2⁻¹ : ℝ≥0∞) ^ k * volume (z2Cube a h) := by
   induction k with
   | zero =>
     intro a h _ _
@@ -618,10 +618,10 @@ theorem Z2_osc_cube {n : ℕ} {Ω : Set (Fin n → ℝ)} {f : (Fin n → ℝ) �
       ⨍ y in (openBox (fun i => z' i - s') (fun i => z' i + s') : Set (Fin n → ℝ)),
         |f y - ⨍ w in (openBox (fun i => z' i - s') (fun i => z' i + s') :
           Set (Fin n → ℝ)), f w| ≤ 1)
-    (a : Fin n → ℝ) (h : ℝ) (hh : 0 < h) (hΩ : Z2_ocube a h ⊆ Ω) :
-    ⨍ y in Z2_cube a h, |f y - ⨍ w in Z2_cube a h, f w| ≤ 1 := by
+    (a : Fin n → ℝ) (h : ℝ) (hh : 0 < h) (hΩ : z2Ocube a h ⊆ Ω) :
+    ⨍ y in z2Cube a h, |f y - ⨍ w in z2Cube a h, f w| ≤ 1 := by
   have e : (openBox (fun i => a i + h / 2 - h / 2) (fun i => a i + h / 2 + h / 2) :
-      Set (Fin n → ℝ)) = Z2_ocube a h := by
+      Set (Fin n → ℝ)) = z2Ocube a h := by
     have e1 : ∀ i, a i + h / 2 - h / 2 = a i := fun i => by ring
     have e2 : ∀ i, a i + h / 2 + h / 2 = a i + h := fun i => by ring
     simp only [e1, e2]
@@ -658,8 +658,8 @@ theorem exists_johnNirenberg_cube (n : ℕ) :
     div_pos (Real.log_pos (by norm_num)) (by positivity), by norm_num, ?_⟩
   intro z s hs f hf hosc
   rw [Z2_openBox_eq z s] at hf hosc ⊢
-  have hΩ0 : ∀ a' h', 0 < h' → Z2_ocube a' h' ⊆ Z2_ocube (fun i => z i - s) (2 * s) →
-      IntegrableOn f (Z2_cube a' h') :=
+  have hΩ0 : ∀ a' h', 0 < h' → z2Ocube a' h' ⊆ z2Ocube (fun i => z i - s) (2 * s) →
+      IntegrableOn f (z2Cube a' h') :=
     fun a' h' _ hsub => (hf.mono_set hsub).congr_set_ae (Z2_ocube_ae a' h').symm
   have hosc' := Z2_osc_cube hosc
   have hdec := fun k => Z2_core hΩ0 hosc' k (fun i => z i - s) (2 * s) (by positivity)
@@ -670,7 +670,7 @@ theorem exists_johnNirenberg_cube (n : ℕ) :
     (Z2_volume_cube_ne_top _ _)
     (Integrable.aestronglyMeasurable
       (Z2_integrableOn_abs_sub hfC (Z2_volume_cube_ne_top _ _)
-        (⨍ w in Z2_cube (fun i => z i - s) (2 * s), f w)))
+        (⨍ w in z2Cube (fun i => z i - s) (2 * s), f w)))
     (fun y => abs_nonneg _) (by positivity : (0 : ℝ) < 2 ^ (n + 2)) hdec
   exact ⟨this.1.congr_set_ae (Z2_ocube_ae _ _), this.2⟩
 

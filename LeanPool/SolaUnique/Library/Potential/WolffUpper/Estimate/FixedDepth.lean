@@ -32,7 +32,7 @@ namespace PLaplace
 
 /-- The dyadic term `(m(Bc(x, r)) / r^{n-p})^{1/(p-1)}` of a measure `m` on `ℝⁿ`, with the closed
 Euclidean ball `Bc(x, r) = {y | len (y - x) ≤ r}`. -/
-@[expose] noncomputable def WU2_term {n : ℕ} (p : ℝ) (m : Measure (Fin n → ℝ)) (x : Fin n → ℝ)
+@[expose] noncomputable def wu2Term {n : ℕ} (p : ℝ) (m : Measure (Fin n → ℝ)) (x : Fin n → ℝ)
     (r : ℝ) : ENNReal :=
   (m {y | len (y - x) ≤ r} / ENNReal.ofReal r ^ ((n : ℝ) - p)) ^ (1 / (p - 1))
 
@@ -260,7 +260,7 @@ theorem WU2_chain_j {n : ℕ} {p ν Λ C₁ δ : ℝ} (hp1 : 1 < p) (hΛ : 0 < �
       (volume.restrict (euclidBall x (R / 2 ^ j) : Set (Fin n → ℝ))) = (e j : EReal))
     {k : ℕ} (hkN : k + 2 ≤ N) :
     a (k + 2) - a (k + 1) ≤ C₁ * (2 ^ (((n : ℝ) - p) * (1 / (p - 1))) *
-      (WU2_term p (m.map Subtype.val) x (R / 2 ^ (k + 1))).toReal) + (e (k + 1) - e k) / 2 := by
+      (wu2Term p (m.map Subtype.val) x (R / 2 ^ (k + 1))).toReal) + (e (k + 1) - e k) / 2 := by
   set ρ := R / 2 ^ (k + 2) with hρdef
   have hρ : 0 < ρ := by positivity
   have e2 : 2 * ρ = R / 2 ^ (k + 1) := by
@@ -333,7 +333,7 @@ theorem WU2_fixedDepth_real {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ
           ∀ N : ℕ, 1 ≤ N → ∃ y, len (y - x) ≤ R / 2 ^ N ∧ ∃ mh : ℝ,
             (∀ z ∈ (euclidBall x R : Set (Fin n → ℝ)), mh ≤ h z) ∧
             h y ≤ C * (mh + ∑ k ∈ Finset.range (N + 1),
-              (WU2_term p (m.map Subtype.val) x (R / 2 ^ k)).toReal) := by
+              (wu2Term p (m.map Subtype.val) x (R / 2 ^ k)).toReal) := by
   have hp1 : 1 < p := by linarith
   have hn : 1 ≤ n := by exact_mod_cast (by linarith : (1 : ℝ) ≤ n)
   obtain ⟨C₁, δ, hC₁, hδ0, hδ1, hLS⟩ := WU2_level_step (n := n) p ν Λ hp hpn hν hΛ
@@ -442,21 +442,21 @@ theorem WU2_fixedDepth_real {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ
       have := hemono (N - 1)
       rwa [Nat.sub_add_cancel hN] at this
     exact h1.trans (he N).2.2
-  have hsum := WU2_chain_sum (T := fun j => (WU2_term p (m.map Subtype.val) x (R / 2 ^ j)).toReal)
+  have hsum := WU2_chain_sum (T := fun j => (wu2Term p (m.map Subtype.val) x (R / 2 ^ j)).toReal)
     hN hstep (he 0).2.1 heN
-  have hT0 : ∀ j, 0 ≤ (WU2_term p (m.map Subtype.val) x (R / 2 ^ j)).toReal := fun j =>
+  have hT0 : ∀ j, 0 ≤ (wu2Term p (m.map Subtype.val) x (R / 2 ^ j)).toReal := fun j =>
     ENNReal.toReal_nonneg
-  have hS1 : ∑ j ∈ Finset.Ico 1 N, (WU2_term p (m.map Subtype.val) x (R / 2 ^ j)).toReal ≤
-      ∑ k ∈ Finset.range (N + 1), (WU2_term p (m.map Subtype.val) x (R / 2 ^ k)).toReal :=
+  have hS1 : ∑ j ∈ Finset.Ico 1 N, (wu2Term p (m.map Subtype.val) x (R / 2 ^ j)).toReal ≤
+      ∑ k ∈ Finset.range (N + 1), (wu2Term p (m.map Subtype.val) x (R / 2 ^ k)).toReal :=
     Finset.sum_le_sum_of_subset_of_nonneg (fun j hj => by
       simp only [Finset.mem_Ico] at hj
       simp only [Finset.mem_range]
       omega) fun j _ _ => hT0 j
   have hS0 : 0 ≤ ∑ k ∈ Finset.range (N + 1),
-      (WU2_term p (m.map Subtype.val) x (R / 2 ^ k)).toReal := Finset.sum_nonneg fun j _ => hT0 j
+      (wu2Term p (m.map Subtype.val) x (R / 2 ^ k)).toReal := Finset.sum_nonneg fun j _ => hT0 j
   refine ⟨y, le_of_lt hyB, mh, hmhle, ?_⟩
-  set S := ∑ k ∈ Finset.range (N + 1), (WU2_term p (m.map Subtype.val) x (R / 2 ^ k)).toReal
-  set S' := ∑ j ∈ Finset.Ico 1 N, (WU2_term p (m.map Subtype.val) x (R / 2 ^ j)).toReal
+  set S := ∑ k ∈ Finset.range (N + 1), (wu2Term p (m.map Subtype.val) x (R / 2 ^ k)).toReal
+  set S' := ∑ j ∈ Finset.Ico 1 N, (wu2Term p (m.map Subtype.val) x (R / 2 ^ j)).toReal
   set C := max 1 (max (2 * K) (2 * C₁ * κ2)) with hC
   have hC1 : 2 * K ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hC2 : 2 * C₁ * κ2 ≤ C := (le_max_right _ _).trans (le_max_right _ _)
@@ -477,7 +477,7 @@ end DyadicIteration
 measure `m` on `D`, at every depth `N`,
 `inf_{Bc(x, R/2^N)} h ≤ C (inf_{B(x,R)} h + ∑_{k ≤ N} (m(Bc(x, R/2^k)) / (R/2^k)^{n-p})^{1/(p-1)})`
 in `EReal`. -/
-@[expose] def WU2_FixedDepth (n : ℕ) (p ν Λ C : ℝ) : Prop :=
+@[expose] def wu2FixedDepth (n : ℕ) (p ν Λ C : ℝ) : Prop :=
   ∀ (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (x : Fin n → ℝ) (R : ℝ), 0 < R →
     Positive.StructureOn (euclidBall x (5 * R / 2)) p ν Λ b →
     (∀ᵐ y ∂(volume.restrict (euclidBall x (5 * R / 2) : Set (Fin n → ℝ))),
@@ -492,7 +492,7 @@ in `EReal`. -/
       ∀ N : ℕ,
         (⨅ y : ({y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ N} : Set (Fin n → ℝ)), (h y : EReal)) ≤
           (C : EReal) * ((⨅ y : (euclidBall x R : Set (Fin n → ℝ)), (h y : EReal)) +
-            ((∑ k ∈ Finset.range (N + 1), WU2_term p (m.map Subtype.val) x (R / 2 ^ k) :
+            ((∑ k ∈ Finset.range (N + 1), wu2Term p (m.map Subtype.val) x (R / 2 ^ k) :
               ENNReal) : EReal))
 
 /-- The fixed-depth estimate holds with a constant
@@ -514,7 +514,7 @@ theorem WU2_exists_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
           ∀ N : ℕ,
             (⨅ y : {y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ N}, (h y : EReal)) ≤
               (C : EReal) * ((⨅ y : (euclidBall x R : Set (Fin n → ℝ)), (h y : EReal)) +
-                ((∑ k ∈ Finset.range (N + 1), WU2_term p (m.map Subtype.val) x (R / 2 ^ k) :
+                ((∑ k ∈ Finset.range (N + 1), wu2Term p (m.map Subtype.val) x (R / 2 ^ k) :
                   ENNReal) : EReal)) := by
   obtain ⟨C, hC, hreal⟩ := WU2_fixedDepth_real p hp hpn ν Λ hν hΛ
   refine ⟨C, hC, ?_⟩
@@ -542,8 +542,8 @@ theorem WU2_exists_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
   have hιeq : ι = ((ι.toReal : ℝ) : EReal) := (EReal.coe_toReal hιtop hιbot).symm
   have hιr0 : 0 ≤ ι.toReal := EReal.toReal_nonneg hι0
   -- the dyadic sum is finite
-  set S := ∑ k ∈ Finset.range (N + 1), WU2_term p (m.map Subtype.val) x (R / 2 ^ k) with hS
-  have hfin : ∀ k ∈ Finset.range (N + 1), WU2_term p (m.map Subtype.val) x (R / 2 ^ k) ≠ ⊤ := by
+  set S := ∑ k ∈ Finset.range (N + 1), wu2Term p (m.map Subtype.val) x (R / 2 ^ k) with hS
+  have hfin : ∀ k ∈ Finset.range (N + 1), wu2Term p (m.map Subtype.val) x (R / 2 ^ k) ≠ ⊤ := by
     intro k _
     have hr : 0 < R / 2 ^ k := by positivity
     have hRk : R / 2 ^ k ≤ R := div_le_self hR.le (one_le_pow₀ (by norm_num))
@@ -557,7 +557,7 @@ theorem WU2_exists_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
   have hSne : S ≠ ⊤ := ENNReal.sum_ne_top.2 hfin
   have hSeq : (S : EReal) = ((S.toReal : ℝ) : EReal) := (EReal.coe_ennreal_toReal hSne).symm
   have hSr : S.toReal = ∑ k ∈ Finset.range (N + 1),
-      (WU2_term p (m.map Subtype.val) x (R / 2 ^ k)).toReal := ENNReal.toReal_sum hfin
+      (wu2Term p (m.map Subtype.val) x (R / 2 ^ k)).toReal := ENNReal.toReal_sum hfin
   have hSr0 : 0 ≤ S.toReal := ENNReal.toReal_nonneg
   -- the bound by a real number
   have key : ∃ K : ℝ, (⨅ y : {y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ N}, (h y : EReal)) ≤
@@ -578,9 +578,9 @@ theorem WU2_exists_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : �
         exact EReal.coe_le_coe_iff.1 h1
       rw [hSr]
       calc h y ≤ C * (mh + ∑ k ∈ Finset.range (N + 1),
-            (WU2_term p (m.map Subtype.val) x (R / 2 ^ k)).toReal) := hle
+            (wu2Term p (m.map Subtype.val) x (R / 2 ^ k)).toReal) := hle
         _ ≤ C * (ι.toReal + ∑ k ∈ Finset.range (N + 1),
-            (WU2_term p (m.map Subtype.val) x (R / 2 ^ k)).toReal) :=
+            (wu2Term p (m.map Subtype.val) x (R / 2 ^ k)).toReal) :=
           mul_le_mul_of_nonneg_left (by linarith) hC0
   obtain ⟨K, hK1, hK2⟩ := key
   calc (⨅ y : {y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ N}, (h y : EReal))
@@ -666,7 +666,7 @@ section ShellComparison
 integrand: the closed core `Bc(x, r)` lies in every `B(x, t)`, `t > r`. -/
 theorem WU2_term_le_shell {n : ℕ} (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ))
     (μ : Measure (Fin n → ℝ)) (x : Fin n → ℝ) (r : ℝ) (hr : 0 < r) :
-    WU2_term p μ x r ≤ ENNReal.ofReal (2 * ((2 : ℝ) ^ ((n : ℝ) - p)) ^ (1 / (p - 1))) *
+    wu2Term p μ x r ≤ ENNReal.ofReal (2 * ((2 : ℝ) ^ ((n : ℝ) - p)) ^ (1 / (p - 1))) *
       ∫⁻ t in Set.Ioo r (2 * r), ((μ {y | len (y - x) < t} /
         ENNReal.ofReal t ^ ((n : ℝ) - p)) ^ (1 / (p - 1))) / ENNReal.ofReal t := by
   set d : ℝ := (n : ℝ) - p with hd
@@ -703,7 +703,7 @@ theorem WU2_term_le_shell {n : ℕ} (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ))
   set c : ENNReal := ENNReal.ofReal 2 ^ d with hc
   have hc0 : c ≠ 0 := (ENNReal.rpow_pos (by norm_num) ENNReal.ofReal_ne_top).ne'
   have hctop : c ≠ ⊤ := ENNReal.rpow_ne_top_of_nonneg hd0 ENNReal.ofReal_ne_top
-  have hterm : WU2_term p μ x r = c ^ e * X := by
+  have hterm : wu2Term p μ x r = c ^ e * X := by
     have h3 : A / ENNReal.ofReal r ^ d = c * (A / ENNReal.ofReal (2 * r) ^ d) := by
       rw [h2r, ENNReal.mul_rpow_of_nonneg _ _ hd0, ← mul_div_assoc,
         ENNReal.mul_div_mul_left _ _ hc0 hctop]
@@ -721,7 +721,7 @@ theorem WU2_term_le_shell {n : ℕ} (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ))
 `(0, 2ρ)`. -/
 theorem WU2_sum_le_wolff {n : ℕ} (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ))
     (μ : Measure (Fin n → ℝ)) (x : Fin n → ℝ) (N : ℕ) :
-    ∀ ρ : ℝ, 0 < ρ → ∑ k ∈ Finset.range (N + 1), WU2_term p μ x (ρ / 2 ^ k) ≤
+    ∀ ρ : ℝ, 0 < ρ → ∑ k ∈ Finset.range (N + 1), wu2Term p μ x (ρ / 2 ^ k) ≤
       ENNReal.ofReal (2 * ((2 : ℝ) ^ ((n : ℝ) - p)) ^ (1 / (p - 1))) * wolff p hp μ x (2 * ρ) := by
   set F : ℝ → ENNReal := fun t => ((μ {y | len (y - x) < t} /
     ENNReal.ofReal t ^ ((n : ℝ) - p)) ^ (1 / (p - 1))) / ENNReal.ofReal t with hF

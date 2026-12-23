@@ -73,19 +73,19 @@ theorem DL1_up_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
     filter_upwards [hcoer] with x hx
     exact (mul_nonneg hν.le (Real.rpow_nonneg (Real.sqrt_nonneg _) p)).trans (hx (G x))
   have hab : ∀ j : ℕ, k - k / ((j : ℝ) + 2) < k := fun j => by linarith [hε0 j]
-  have hM : ∀ j : ℕ, ∀ t : ℝ, k ≤ t → DL1_up k (k / ((j : ℝ) + 2)) t =
-      DL1_up k (k / ((j : ℝ) + 2)) k := fun j t ht => by
-    rw [DL1_up, DL1_up, DL1_cut_of_ge (hab j) ht, DL1_cut_of_ge (hab j) le_rfl]
-  have hm : ∀ j : ℕ, ∀ t : ℝ, t ≤ -k → DL1_up k (k / ((j : ℝ) + 2)) t =
-      DL1_up k (k / ((j : ℝ) + 2)) (-k) := fun j t ht => by
-    rw [DL1_up, DL1_up, DL1_cut_of_le (hab j) (by linarith [hεk j]),
+  have hM : ∀ j : ℕ, ∀ t : ℝ, k ≤ t → dl1Up k (k / ((j : ℝ) + 2)) t =
+      dl1Up k (k / ((j : ℝ) + 2)) k := fun j t ht => by
+    rw [dl1Up, dl1Up, DL1_cut_of_ge (hab j) ht, DL1_cut_of_ge (hab j) le_rfl]
+  have hm : ∀ j : ℕ, ∀ t : ℝ, t ≤ -k → dl1Up k (k / ((j : ℝ) + 2)) t =
+      dl1Up k (k / ((j : ℝ) + 2)) (-k) := fun j t ht => by
+    rw [dl1Up, dl1Up, DL1_cut_of_le (hab j) (by linarith [hεk j]),
       DL1_cut_of_le (hab j) (by linarith [hεk j])]
-  have hk1 : ∀ j : ℕ, DL1_up k (k / ((j : ℝ) + 2)) k = 1 := fun j => by
-    rw [DL1_up, DL1_cut_of_ge (hab j) le_rfl]
-  have hk0 : ∀ j : ℕ, DL1_up k (k / ((j : ℝ) + 2)) (-k) = 0 := fun j => by
-    rw [DL1_up, DL1_cut_of_le (hab j) (by linarith [hεk j])]
+  have hk1 : ∀ j : ℕ, dl1Up k (k / ((j : ℝ) + 2)) k = 1 := fun j => by
+    rw [dl1Up, DL1_cut_of_ge (hab j) le_rfl]
+  have hk0 : ∀ j : ℕ, dl1Up k (k / ((j : ℝ) + 2)) (-k) = 0 := fun j => by
+    rw [dl1Up, DL1_cut_of_le (hab j) (by linarith [hεk j])]
   have hF : ∀ ν' : SignedMeasure ↥(Problem.dirichlet.carrier Ω),
-      Tendsto (fun j : ℕ => ∫ᵛ x, DL1_up k (k / ((j : ℝ) + 2))
+      Tendsto (fun j : ℕ => ∫ᵛ x, dl1Up k (k / ((j : ℝ) + 2))
         ((max ((-k : ℝ) : EReal) (min (k : EReal) (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•ν')
         atTop (𝓝 (∫ᵛ x, {x : ↥(Problem.dirichlet.carrier Ω) | (k : EReal) ≤
           U (x : Fin n → ℝ)}.indicator (fun x => ψ (x : Fin n → ℝ)) x ∂<•ν')) := by
@@ -93,7 +93,7 @@ theorem DL1_up_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
     refine DL1_tendsto_vint ν' (fun j => ?_) (C := Cψ) (fun j x => ?_) (fun x => ?_)
     · exact ((DL1_lipschitz_cut (hab j)).continuous.measurable.comp
         (DL1_measurable_clamp hU k)).mul (hψ.continuous.measurable.comp measurable_subtype_coe)
-    · rw [abs_mul, DL1_up, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
+    · rw [abs_mul, dl1Up, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
       exact (mul_le_of_le_one_left (abs_nonneg _) (DL1_cut_le_one _ _ _)).trans (hψC x)
     · have := DL1_lim_up hk (U (x : Fin n → ℝ)) (ψ x)
       simp only [Set.indicator_apply, Set.mem_ofPred_eq]
@@ -101,9 +101,9 @@ theorem DL1_up_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
   constructor
   · -- the identity
     have hstep : ∀ j : ℕ,
-        ∫ᵛ x, DL1_up k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
+        ∫ᵛ x, dl1Up k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
           (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•α =
-        (∫ᵛ x, DL1_up k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
+        (∫ᵛ x, dl1Up k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
           (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•μd) +
           ((∫ x, ψ (x : Fin n → ℝ) ∂(μp : Measure ↥(Problem.dirichlet.carrier Ω))) -
           ∫ x in (Ω : Set (Fin n → ℝ)), {x | k ≤ u x}.indicator
@@ -112,24 +112,24 @@ theorem DL1_up_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
       have h := DL1_ramp_identity hP hk α hαd hαw (DL1_lipschitz_cut (hab j)) (hM j) (hm j)
         hψ hψc hψs
       have hT : (∫ x in (Ω : Set (Fin n → ℝ)), {x | k ≤ |u x|}.indicator
-          (fun x => DL1_up k (k / ((j : ℝ) + 2)) (u x) *
+          (fun x => dl1Up k (k / ((j : ℝ) + 2)) (u x) *
             dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))) x) =
           ∫ x in (Ω : Set (Fin n → ℝ)), {x | k ≤ u x}.indicator
             (fun x => dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))) x := by
         refine integral_congr_ae (Eventually.of_forall fun x => ?_)
         by_cases h1 : k ≤ u x
         · rw [Set.indicator_of_mem (show x ∈ {x | k ≤ |u x|} from h1.trans (le_abs_self _)),
-            Set.indicator_of_mem (show x ∈ {x | k ≤ u x} from h1), DL1_up,
+            Set.indicator_of_mem (show x ∈ {x | k ≤ u x} from h1), dl1Up,
             DL1_cut_of_ge (hab j) h1, one_mul]
         · rw [Set.indicator_of_notMem (show x ∉ {x | k ≤ u x} from h1)]
           by_cases h2 : k ≤ |u x|
-          · rw [Set.indicator_of_mem (show x ∈ {x | k ≤ |u x|} from h2), DL1_up,
+          · rw [Set.indicator_of_mem (show x ∈ {x | k ≤ |u x|} from h2), dl1Up,
               DL1_cut_of_le (hab j) (by
                 rcases le_abs'.1 h2 with h3 | h3
                 · linarith [hεk j]
                 · exact absurd h3 h1), zero_mul]
           · rw [Set.indicator_of_notMem (show x ∉ {x | k ≤ |u x|} from h2)]
-      have h' : DL1_up k (k / ((j : ℝ) + 2)) = DL1_cut (k - k / ((j : ℝ) + 2)) k := rfl
+      have h' : dl1Up k (k / ((j : ℝ) + 2)) = dl1Cut (k - k / ((j : ℝ) + 2)) k := rfl
       rw [← h', hk1, hk0, hT] at h
       rw [h]
       ring
@@ -141,21 +141,21 @@ theorem DL1_up_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
     ring
   · -- the sign
     intro hψ0
-    set B : ℕ → (Fin n → ℝ) → ℝ := fun j x => DL1_up k (k / ((j : ℝ) + 2)) (u x) *
+    set B : ℕ → (Fin n → ℝ) → ℝ := fun j x => dl1Up k (k / ((j : ℝ) + 2)) (u x) *
       {x | |u x| < k}.indicator (fun x => dot (a x (G x))
         (fun i => fderiv ℝ ψ x (Pi.single i 1))) x with hB
     have hBi : ∀ j, Integrable (B j) (volume.restrict (Ω : Set (Fin n → ℝ))) := fun j =>
       hSI.bdd_mul (((DL1_lipschitz_cut (hab j)).continuous.measurable.comp_aemeasurable
         hum).aestronglyMeasurable) (c := 1) (Eventually.of_forall fun x => by
-          rw [Real.norm_eq_abs, DL1_up, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
+          rw [Real.norm_eq_abs, dl1Up, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
           exact DL1_cut_le_one _ _ _)
     have hle : ∀ j : ℕ, ∫ x in (Ω : Set (Fin n → ℝ)), B j x ≤
-        ∫ᵛ x, DL1_up k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
+        ∫ᵛ x, dl1Up k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
           (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•α := by
       intro j
       obtain ⟨-, hIS, hE⟩ := DL1_ramp_action hP.1 α hαd hαw hk le_rfl
         (DL1_lipschitz_cut (hab j)) hψ hψc hψs
-      have h' : DL1_up k (k / ((j : ℝ) + 2)) = DL1_cut (k - k / ((j : ℝ) + 2)) k := rfl
+      have h' : dl1Up k (k / ((j : ℝ) + 2)) = dl1Cut (k - k / ((j : ℝ) + 2)) k := rfl
       rw [h', hE]
       refine integral_mono_ae (hBi j) hIS ?_
       filter_upwards [hpos, DL1_grad_zero_level hP.1 (k - k / ((j : ℝ) + 2)),
@@ -164,14 +164,14 @@ theorem DL1_up_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
       · simp only [hB]
         rw [Set.indicator_of_mem (show x ∈ {x | |u x| < k} from hx),
           Set.indicator_of_mem (show x ∈ {x | |u x| < k} from hx), h']
-        have hA : 0 ≤ deriv (DL1_cut (k - k / ((j : ℝ) + 2)) k) (u x) * ψ x *
+        have hA : 0 ≤ deriv (dl1Cut (k - k / ((j : ℝ) + 2)) k) (u x) * ψ x *
             dot (a x (G x)) (G x) := by
           by_cases hG : G x = 0
           · simp [hG, dot]
           · have e1 : u x ≠ k - k / ((j : ℝ) + 2) := fun h => hG (h1 h)
             have e2 : u x ≠ k := fun h => hG (h2 h)
             have hd := (DL1_hasDerivAt_cut (hab j) e1 e2).deriv
-            have hd0 : 0 ≤ deriv (DL1_cut (k - k / ((j : ℝ) + 2)) k) (u x) := by
+            have hd0 : 0 ≤ deriv (dl1Cut (k - k / ((j : ℝ) + 2)) k) (u x) := by
               rw [hd]
               split_ifs
               · exact inv_nonneg.2 (by linarith [hε0 j])
@@ -188,7 +188,7 @@ theorem DL1_up_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
           (fun i => fderiv ℝ ψ x (Pi.single i 1))) x‖) (fun j => (hBi j).aestronglyMeasurable)
         hSI.norm (fun j => Eventually.of_forall fun x => by
           simp only [hB]
-          rw [norm_mul, Real.norm_eq_abs, DL1_up, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
+          rw [norm_mul, Real.norm_eq_abs, dl1Up, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
           exact mul_le_of_le_one_left (norm_nonneg _) (DL1_cut_le_one _ _ _))
         (Eventually.of_forall fun x => by
           by_cases hx : |u x| < k
@@ -196,7 +196,7 @@ theorem DL1_up_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (F
               hεlim.eventually (gt_mem_nhds (by linarith [(abs_lt.1 hx).2]))
             refine DL1_tendsto_of_ev (hev.mono fun j hj => ?_)
             simp only [hB]
-            rw [DL1_up, DL1_cut_of_le (hab j) (by linarith), zero_mul]
+            rw [dl1Up, DL1_cut_of_le (hab j) (by linarith), zero_mul]
           · refine DL1_tendsto_of_eq fun j => ?_
             simp only [hB]
             rw [Set.indicator_of_notMem (show x ∉ {x | |u x| < k} from hx), mul_zero])
@@ -249,22 +249,22 @@ theorem DL1_down_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens 
     filter_upwards [hcoer] with x hx
     exact (mul_nonneg hν.le (Real.rpow_nonneg (Real.sqrt_nonneg _) p)).trans (hx (G x))
   have hab : ∀ j : ℕ, k - k / ((j : ℝ) + 2) < k := fun j => by linarith [hε0 j]
-  have hL : ∀ j : ℕ, ∃ K : NNReal, LipschitzWith K (DL1_down k (k / ((j : ℝ) + 2))) :=
+  have hL : ∀ j : ℕ, ∃ K : NNReal, LipschitzWith K (dl1Down k (k / ((j : ℝ) + 2))) :=
     fun j => ⟨_, (DL1_lipschitz_cut (hab j)).comp LipschitzWith.id.neg⟩
-  have hM : ∀ j : ℕ, ∀ t : ℝ, k ≤ t → DL1_down k (k / ((j : ℝ) + 2)) t =
-      DL1_down k (k / ((j : ℝ) + 2)) k := fun j t ht => by
-    rw [DL1_down, DL1_down, DL1_cut_of_le (hab j) (by linarith [hεk j]),
+  have hM : ∀ j : ℕ, ∀ t : ℝ, k ≤ t → dl1Down k (k / ((j : ℝ) + 2)) t =
+      dl1Down k (k / ((j : ℝ) + 2)) k := fun j t ht => by
+    rw [dl1Down, dl1Down, DL1_cut_of_le (hab j) (by linarith [hεk j]),
       DL1_cut_of_le (hab j) (by linarith [hεk j])]
-  have hm : ∀ j : ℕ, ∀ t : ℝ, t ≤ -k → DL1_down k (k / ((j : ℝ) + 2)) t =
-      DL1_down k (k / ((j : ℝ) + 2)) (-k) := fun j t ht => by
-    rw [DL1_down, DL1_down, DL1_cut_of_ge (hab j) (by linarith),
+  have hm : ∀ j : ℕ, ∀ t : ℝ, t ≤ -k → dl1Down k (k / ((j : ℝ) + 2)) t =
+      dl1Down k (k / ((j : ℝ) + 2)) (-k) := fun j t ht => by
+    rw [dl1Down, dl1Down, DL1_cut_of_ge (hab j) (by linarith),
       DL1_cut_of_ge (hab j) (by linarith)]
-  have hk1 : ∀ j : ℕ, DL1_down k (k / ((j : ℝ) + 2)) (-k) = 1 := fun j => by
-    rw [DL1_down, neg_neg, DL1_cut_of_ge (hab j) le_rfl]
-  have hk0 : ∀ j : ℕ, DL1_down k (k / ((j : ℝ) + 2)) k = 0 := fun j => by
-    rw [DL1_down, DL1_cut_of_le (hab j) (by linarith [hεk j])]
+  have hk1 : ∀ j : ℕ, dl1Down k (k / ((j : ℝ) + 2)) (-k) = 1 := fun j => by
+    rw [dl1Down, neg_neg, DL1_cut_of_ge (hab j) le_rfl]
+  have hk0 : ∀ j : ℕ, dl1Down k (k / ((j : ℝ) + 2)) k = 0 := fun j => by
+    rw [dl1Down, DL1_cut_of_le (hab j) (by linarith [hεk j])]
   have hF : ∀ ν' : SignedMeasure ↥(Problem.dirichlet.carrier Ω),
-      Tendsto (fun j : ℕ => ∫ᵛ x, DL1_down k (k / ((j : ℝ) + 2))
+      Tendsto (fun j : ℕ => ∫ᵛ x, dl1Down k (k / ((j : ℝ) + 2))
         ((max ((-k : ℝ) : EReal) (min (k : EReal) (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•ν')
         atTop (𝓝 (∫ᵛ x, {x : ↥(Problem.dirichlet.carrier Ω) | U (x : Fin n → ℝ) ≤
           ((-k : ℝ) : EReal)}.indicator (fun x => ψ (x : Fin n → ℝ)) x ∂<•ν')) := by
@@ -273,7 +273,7 @@ theorem DL1_down_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens 
     · obtain ⟨K, hK⟩ := hL j
       exact (hK.continuous.measurable.comp (DL1_measurable_clamp hU k)).mul
         (hψ.continuous.measurable.comp measurable_subtype_coe)
-    · rw [abs_mul, DL1_down, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
+    · rw [abs_mul, dl1Down, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
       exact (mul_le_of_le_one_left (abs_nonneg _) (DL1_cut_le_one _ _ _)).trans (hψC x)
     · have := DL1_lim_down hk (U (x : Fin n → ℝ)) (ψ x)
       simp only [Set.indicator_apply, Set.mem_ofPred_eq]
@@ -281,9 +281,9 @@ theorem DL1_down_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens 
   constructor
   · -- the identity
     have hstep : ∀ j : ℕ,
-        ∫ᵛ x, DL1_down k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
+        ∫ᵛ x, dl1Down k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
           (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•α =
-        (∫ᵛ x, DL1_down k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
+        (∫ᵛ x, dl1Down k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal) (min (k : EReal)
           (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•μd) +
           (-(∫ x, ψ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω))) -
           ∫ x in (Ω : Set (Fin n → ℝ)), {x | u x ≤ -k}.indicator
@@ -292,7 +292,7 @@ theorem DL1_down_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens 
       obtain ⟨K, hK⟩ := hL j
       have h := DL1_ramp_identity hP hk α hαd hαw hK (hM j) (hm j) hψ hψc hψs
       have hT : (∫ x in (Ω : Set (Fin n → ℝ)), {x | k ≤ |u x|}.indicator
-          (fun x => DL1_down k (k / ((j : ℝ) + 2)) (u x) *
+          (fun x => dl1Down k (k / ((j : ℝ) + 2)) (u x) *
             dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))) x) =
           ∫ x in (Ω : Set (Fin n → ℝ)), {x | u x ≤ -k}.indicator
             (fun x => dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))) x := by
@@ -302,11 +302,11 @@ theorem DL1_down_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens 
               change k ≤ |u x|
               rw [abs_of_neg (by linarith)]
               linarith),
-            Set.indicator_of_mem (show x ∈ {x | u x ≤ -k} from h1), DL1_down,
+            Set.indicator_of_mem (show x ∈ {x | u x ≤ -k} from h1), dl1Down,
             DL1_cut_of_ge (hab j) (by linarith), one_mul]
         · rw [Set.indicator_of_notMem (show x ∉ {x | u x ≤ -k} from h1)]
           by_cases h2 : k ≤ |u x|
-          · rw [Set.indicator_of_mem (show x ∈ {x | k ≤ |u x|} from h2), DL1_down,
+          · rw [Set.indicator_of_mem (show x ∈ {x | k ≤ |u x|} from h2), dl1Down,
               DL1_cut_of_le (hab j) (by
                 rcases le_abs'.1 h2 with h3 | h3
                 · exact absurd h3 h1
@@ -323,16 +323,16 @@ theorem DL1_down_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens 
     ring
   · -- the sign
     intro hψ0
-    set B : ℕ → (Fin n → ℝ) → ℝ := fun j x => DL1_down k (k / ((j : ℝ) + 2)) (u x) *
+    set B : ℕ → (Fin n → ℝ) → ℝ := fun j x => dl1Down k (k / ((j : ℝ) + 2)) (u x) *
       {x | |u x| < k}.indicator (fun x => dot (a x (G x))
         (fun i => fderiv ℝ ψ x (Pi.single i 1))) x with hB
     have hBi : ∀ j, Integrable (B j) (volume.restrict (Ω : Set (Fin n → ℝ))) := fun j => by
       obtain ⟨K, hK⟩ := hL j
       exact hSI.bdd_mul ((hK.continuous.measurable.comp_aemeasurable
         hum).aestronglyMeasurable) (c := 1) (Eventually.of_forall fun x => by
-          rw [Real.norm_eq_abs, DL1_down, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
+          rw [Real.norm_eq_abs, dl1Down, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
           exact DL1_cut_le_one _ _ _)
-    have hle : ∀ j : ℕ, ∫ᵛ x, DL1_down k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal)
+    have hle : ∀ j : ℕ, ∫ᵛ x, dl1Down k (k / ((j : ℝ) + 2)) ((max ((-k : ℝ) : EReal)
           (min (k : EReal) (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•α ≤
         ∫ x in (Ω : Set (Fin n → ℝ)), B j x := by
       intro j
@@ -346,17 +346,17 @@ theorem DL1_down_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens 
       · simp only [hB]
         rw [Set.indicator_of_mem (show x ∈ {x | |u x| < k} from hx),
           Set.indicator_of_mem (show x ∈ {x | |u x| < k} from hx)]
-        have hA : deriv (DL1_down k (k / ((j : ℝ) + 2))) (u x) * ψ x *
+        have hA : deriv (dl1Down k (k / ((j : ℝ) + 2))) (u x) * ψ x *
             dot (a x (G x)) (G x) ≤ 0 := by
           by_cases hG : G x = 0
           · simp [hG, dot]
           · have e1 : -u x ≠ k - k / ((j : ℝ) + 2) := fun h => hG (h1 (by linarith))
             have e2 : -u x ≠ k := fun h => hG (h2 (by linarith))
-            have hd : HasDerivAt (DL1_down k (k / ((j : ℝ) + 2)))
+            have hd : HasDerivAt (dl1Down k (k / ((j : ℝ) + 2)))
                 ((if k - k / ((j : ℝ) + 2) < -u x ∧ -u x < k then
                   (k - (k - k / ((j : ℝ) + 2)))⁻¹ else 0) * -1) (u x) :=
               (DL1_hasDerivAt_cut (hab j) e1 e2).comp (u x) (hasDerivAt_neg (u x))
-            have hd0 : deriv (DL1_down k (k / ((j : ℝ) + 2))) (u x) ≤ 0 := by
+            have hd0 : deriv (dl1Down k (k / ((j : ℝ) + 2))) (u x) ≤ 0 := by
               rw [hd.deriv]
               split_ifs
               · have : 0 ≤ (k - (k - k / ((j : ℝ) + 2)))⁻¹ :=
@@ -375,7 +375,7 @@ theorem DL1_down_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens 
           (fun i => fderiv ℝ ψ x (Pi.single i 1))) x‖) (fun j => (hBi j).aestronglyMeasurable)
         hSI.norm (fun j => Eventually.of_forall fun x => by
           simp only [hB]
-          rw [norm_mul, Real.norm_eq_abs, DL1_down, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
+          rw [norm_mul, Real.norm_eq_abs, dl1Down, abs_of_nonneg (DL1_cut_nonneg _ _ _)]
           exact mul_le_of_le_one_left (norm_nonneg _) (DL1_cut_le_one _ _ _))
         (Eventually.of_forall fun x => by
           by_cases hx : |u x| < k
@@ -383,7 +383,7 @@ theorem DL1_down_identity {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens 
               hεlim.eventually (gt_mem_nhds (by linarith [(abs_lt.1 hx).1]))
             refine DL1_tendsto_of_ev (hev.mono fun j hj => ?_)
             simp only [hB]
-            rw [DL1_down, DL1_cut_of_le (hab j) (by linarith), zero_mul]
+            rw [dl1Down, DL1_cut_of_le (hab j) (by linarith), zero_mul]
           · refine DL1_tendsto_of_eq fun j => ?_
             simp only [hB]
             rw [Set.indicator_of_notMem (show x ∉ {x | |u x| < k} from hx), mul_zero])

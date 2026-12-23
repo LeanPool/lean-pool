@@ -61,7 +61,7 @@ theorem W6_continuous_eval {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X
 
 /-- A norm-bounded sequence in a reflexive real Banach space has a weakly convergent subsequence. -/
 theorem exists_weakly_convergent_subseq {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [CompleteSpace X] (hX : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ X))
+    (hX : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ X))
     (z : ℕ → X) (hz : ∃ M : ℝ, ∀ j, ‖z j‖ ≤ M) :
     ∃ x : X, ∃ k : ℕ → ℕ, StrictMono k ∧
       ∀ ℓ : StrongDual ℝ X, Tendsto (fun j => ℓ (z (k j))) atTop (𝓝 (ℓ x)) := by

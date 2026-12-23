@@ -35,7 +35,7 @@ namespace PLaplace.Capacity
 `∫_D |Dφ|^p` over smooth `φ` with compact support in `D` and `φ ≥ 1` on an open neighbourhood
 `G` of `K` with `G ⊆ D`; `⊤` if there is no such `φ` (spec `smoothCost`). -/
 noncomputable def smoothCost {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
-    [Fact (1 ≤ p)] (K : Set (Fin n → ℝ)) : ℝ≥0∞ :=
+    (K : Set (Fin n → ℝ)) : ℝ≥0∞ :=
   ⨅ (φ : (Fin n → ℝ) → ℝ) (_ : ContDiff ℝ ∞ φ) (_ : HasCompactSupport φ)
     (_ : tsupport φ ⊆ (D : Set (Fin n → ℝ)))
     (_ : ∃ G : Set (Fin n → ℝ), IsOpen G ∧ K ⊆ G ∧ G ⊆ (D : Set (Fin n → ℝ)) ∧
@@ -46,7 +46,7 @@ noncomputable def smoothCost {n : ℕ} (D : TopologicalSpace.Opens (Fin n → �
 /-- The condenser capacity of `E` relative to the open set `D`: the infimum over open `G` with
 `E ⊆ G ⊆ D` of the supremum of `smoothCost D p K` over compact `K ⊆ G` (spec `condenser`). -/
 noncomputable def condenser {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
-    [Fact (1 ≤ p)] (E : Set (Fin n → ℝ)) : ℝ≥0∞ :=
+    (E : Set (Fin n → ℝ)) : ℝ≥0∞ :=
   ⨅ (G : Set (Fin n → ℝ)) (_ : IsOpen G) (_ : E ⊆ G) (_ : G ⊆ (D : Set (Fin n → ℝ))),
     ⨆ (K : Set (Fin n → ℝ)) (_ : IsCompact K) (_ : K ⊆ G), smoothCost D p K
 

@@ -238,6 +238,7 @@ private theorem bounded_energy_pairing {hp : 2 < p} {hpn : p < n}
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hNorm ht) ENNReal.toReal_nonneg
     _ = _ := by rw [mul_one]
 
+omit [Fact (1 ≤ p)] in
 private theorem diff_flux_memLp (hb : Bornology.IsBounded (Ω : Set X))
     {hp : 2 < p} {hpn : p < n} {ν Λ : ℝ} {hν : 0 < ν} {hνΛ : ν < Λ}
     {B : X → X → X} (hB : IsCaratheodory Ω B)

@@ -194,7 +194,7 @@ theorem open_le_liminf_of_vague {m : ℕ → Measure X} {μ : Measure X}
 /-- A vaguely convergent sequence of locally finite positive measures has, on each compact set,
 a mass bound uniform over all indices. -/
 theorem compact_bound_of_vague {m : ℕ → Measure X} {μ : Measure X}
-    [∀ j, IsLocallyFiniteMeasure (m j)] [IsLocallyFiniteMeasure μ]
+    [∀ j, IsLocallyFiniteMeasure (m j)]
     (h : ∀ φ : C_c(X, ℝ), Tendsto (fun j => ∫ x, φ x ∂(m j)) atTop (𝓝 (∫ x, φ x ∂μ)))
     {K : Set X} (hK : IsCompact K) :
     ∃ M : NNReal, ∀ j, m j K ≤ (M : ENNReal) := by
@@ -237,7 +237,7 @@ theorem tight_of_vague_mass {m : ℕ → FiniteMeasure X} {μ : FiniteMeasure X}
 
 /-- Along a nontrivial filter, vague convergence and convergence of the masses of finite positive
 measures give narrow convergence. -/
-theorem narrow_of_vague_mass {ι : Type*} {l : Filter ι} [l.NeBot]
+theorem narrow_of_vague_mass {ι : Type*} {l : Filter ι}
     {m : ι → FiniteMeasure X} {μ : FiniteMeasure X}
     (h : ∀ φ : C_c(X, ℝ),
       Tendsto (fun i => ∫ x, φ x ∂(m i : Measure X)) l (𝓝 (∫ x, φ x ∂(μ : Measure X))))

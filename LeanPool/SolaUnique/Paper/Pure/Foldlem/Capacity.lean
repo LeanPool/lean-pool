@@ -200,7 +200,7 @@ private theorem upright_image {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k + 1
     {Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ)}
     {O : Set (Fin (k + 1) → ℝ)} (hO : IsFoldPatch Ω Ψ O)
     {y : Fin (k + 1) → ℝ} (hy : y ∈ foldedPatch Ω Ψ O hO) :
-    X8_absLast y ∈ Ψ.symm '' O := by
+    x8AbsLast y ∈ Ψ.symm '' O := by
   have hn {x : Fin (k + 1) → ℝ} (hx : x ∈ O) : 0 ≤ Ψ.symm x (Fin.last k) := by
     by_contra! h
     have hm := Ψ.map_target (hO.2.1 hx).1
@@ -224,7 +224,7 @@ private theorem fold_evaluate {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k + 1
     {O : Set (Fin (k + 1) → ℝ)} (hO : IsFoldPatch Ω Ψ O)
     (f : (Fin (k + 1) → ℝ) → ℝ) {y : Fin (k + 1) → ℝ}
     (hy : y ∈ foldedPatch Ω Ψ O hO) :
-    foldFunction Ω Ψ O hO f y = f (Ψ (X8_absLast y)) := by
+    foldFunction Ω Ψ O hO f y = f (Ψ (x8AbsLast y)) := by
   classical
   rw [foldFunction, ite_eq_left hy]
   split_ifs with h
@@ -373,7 +373,7 @@ private theorem representative_eq {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k
   obtain ⟨b, hbmono, hbq⟩ := (lem_qc.qe_subsequence p hp hpn).2 Q (fold W) G (fold ∘ v) Vs
     (loc_of_mem hG) (fun j => loc_of_mem (hVs j)) hconv
   have hcont j : ContinuousOn (fold (v j)) (Q : Set (Fin (k + 1) → ℝ)) := by
-    have hsx : Set.MapsTo X8_absLast (Q : Set (Fin (k + 1) → ℝ)) Ψ.source := by
+    have hsx : Set.MapsTo x8AbsLast (Q : Set (Fin (k + 1) → ℝ)) Ψ.source := by
       intro y hy
       rw [hQ] at hy
       obtain ⟨x, hx, hx'⟩ := upright_image hO hy
@@ -397,11 +397,11 @@ private theorem representative_eq {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k
   change IsPolar p _
   refine isPolar_mono ?_ (isPolar_union hp₁ hq hEp')
   rintro y ⟨hyQ, hyne⟩
-  by_cases hx : X8_absLast y ∈ Ψ.symm '' E
+  by_cases hx : x8AbsLast y ∈ Ψ.symm '' E
   · right
     by_cases h : 0 ≤ y (Fin.last k)
     · exact Or.inl (X8_absLast_of_nonneg h ▸ hx)
-    · exact Or.inr ⟨X8_absLast y, hx, by rw [X8_absLast_of_neg (lt_of_not_ge h),
+    · exact Or.inr ⟨x8AbsLast y, hx, by rw [X8_absLast_of_neg (lt_of_not_ge h),
         X4_reflectLast_reflectLast]⟩
   · have hy : y ∈ foldedPatch Ω Ψ O hO := hQ ▸ hyQ
     obtain ⟨x, hxO, hx'⟩ := upright_image hO hy

@@ -143,7 +143,7 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
   -- Step 2: the sign of the product identity with the decreasing height cutoffs.
   have hsign : ∀ k : ℝ, ∀ hk : 0 < k, ∀ (j : ℕ) (φ : (Fin n → ℝ) → ℝ), ContDiff ℝ ∞ φ →
       HasCompactSupport φ → tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) → (∀ x, 0 ≤ φ x) →
-      0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)), KB2_cut k (k / ((j : ℝ) + 2)) (u x) *
+      0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)), kb2Cut k (k / ((j : ℝ) + 2)) (u x) *
         dot (b x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1)) := by
     intro k hk j φ hφ hc hs h0
     have hδ : 0 < k / ((j : ℝ) + 2) := by positivity
@@ -154,18 +154,18 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
     obtain ⟨z, hz0, hzv⟩ := KB2_mem_zero_comp_mul hΩv v (KB2_cut_lipschitz hδ)
       (KB2_abs_cut_le k _) hφ hc hs
     have hzv' : z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        fun x => KB2_cut k (k / ((j : ℝ) + 2)) (u x) * φ x := by
+        fun x => kb2Cut k (k / ((j : ℝ) + 2)) (u x) * φ x := by
       filter_upwards [hzv, hvv] with x h1 h2
       rw [h1, h2, KB2_cut_trunc hk hδ hδk]
     obtain ⟨-, -, -, -, hId⟩ := hprod r hr φ (fun x i => fderiv ℝ φ x (Pi.single i 1))
-      (KB2_cut k (k / ((j : ℝ) + 2))) k hk (KB2_memSobolev_smooth _ hφ hc)
+      (kb2Cut k (k / ((j : ℝ) + 2))) k hk (KB2_memSobolev_smooth _ hφ hc)
       (hφ.continuous.memLp_of_hasCompactSupport hc) hφ.continuous.continuousOn
       ⟨_, KB2_cut_lipschitz hδ⟩
       (fun t ht => by rw [KB2_cut_of_ge hδ ht, KB2_cut_of_ge hδ le_rfl])
       (fun t ht => by rw [KB2_cut_of_le hδ (by linarith), KB2_cut_of_le hδ (by linarith)])
       ⟨z, hz0, hzv'⟩
     rw [KB2_cut_of_ge hδ le_rfl, zero_mul, add_zero, hvi] at hId
-    have h1 : ∫ x in (Ω : Set (Fin n → ℝ)), deriv (KB2_cut k (k / ((j : ℝ) + 2))) (u x) * φ x *
+    have h1 : ∫ x in (Ω : Set (Fin n → ℝ)), deriv (kb2Cut k (k / ((j : ℝ) + 2))) (u x) * φ x *
         dot (b x (G x)) (G x) ≤ 0 := by
       apply integral_nonpos_of_ae
       filter_upwards [hb.2.2] with x hx
@@ -343,7 +343,7 @@ theorem KB2_wolff_far {p : ℝ} (hp : 1 < p) {x₀ : Fin n → ℝ} {R ρ : ℝ}
 /-- The lower bound `W^μ(x, r)/C ≤ w(x)` on `B(x₀, 4R)`: from the interior Wolff lower bound in
 `B(x₀, 2R)`, and trivially
 outside, where the truncated potential vanishes. -/
-theorem KB2_lower (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (C₁ C : ℝ) (hC₁ : 0 ≤ C₁)
+theorem KB2_lower (p ν Λ : ℝ) (hp : 2 < p) (C₁ C : ℝ) (hC₁ : 0 ≤ C₁)
     (hC : C₁ ≤ C)
     (hWI : ∀ (U : TopologicalSpace.Opens (Fin n → ℝ))
       (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)), Positive.StructureOn U p ν Λ b →

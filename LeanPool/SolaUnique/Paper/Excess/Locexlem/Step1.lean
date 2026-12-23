@@ -47,21 +47,29 @@ structure Data (p : ℝ) [Fact (1 ≤ p)] (Q : Opens (Fin n → ℝ)) where
   hp : 2 < p
   hpn : p < n
   bounded : Bornology.IsBounded (Q : Set (Fin n → ℝ))
+  /-- The function whose level sets are being estimated. -/
   w : (Fin n → ℝ) → ℝ
   int : Integrable w (volume.restrict (Q : Set (Fin n → ℝ)))
+  /-- The chosen pointwise representative of the truncations. -/
   wt : (Fin n → ℝ) → ℝ
+  /-- Weak gradients of the truncations at integer heights. -/
   G : ℕ → (Fin n → ℝ) → (Fin n → ℝ)
+  /-- The common truncation energy bound. -/
   Cw : ℝ
   tr : Truncations p Q w wt G Cw
+  /-- The positive and negative limiting measures. -/
   β : Bool → Measure Q
   fin : ∀ b, IsFiniteMeasure (β b)
+  /-- The diffuse sink measures indexed by sign and height. -/
   s : Bool → ℕ → Measure Q
   bound : ∃ S : ℝ, ∀ b l, 1 ≤ l → s b l Set.univ ≤ ENNReal.ofReal S
   diffuse : ∀ b l, 1 ≤ l → ∀ E : Set Q, MeasurableSet E →
     IsPolar p (Subtype.val '' E) → s b l E = 0
   carried : ∀ l : ℕ, 1 ≤ l →
     s true l {x | wt x.val < l} = 0 ∧ s false l {x | -(l : ℝ) < wt x.val} = 0
+  /-- The lower volume threshold for a thin tail. -/
   c : ℝ
+  /-- The constant in the local excess estimate. -/
   C : ℝ
   hc : 0 < c
   hc' : c ≤ unitVol n / (2 * 16 ^ n)

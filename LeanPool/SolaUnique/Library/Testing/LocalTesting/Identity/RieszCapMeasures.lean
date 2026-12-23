@@ -44,7 +44,7 @@ supersolution (the upper truncation theorem) with gradient `1_{u<k} G` a.e. (the
 of the caps), so the flux functional is positive, and
 `PLaplace.exists_measure_of_nonneg_flux` represents it by a measure. -/
 theorem KT3_exists_capMeasure {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ}
-    [Fact (1 ≤ p)] {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (hp : 2 < p)
+    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (hp : 2 < p)
     (hpn : p < (n : ℝ)) (hν : 0 < ν) (hΛ : 0 < Λ) (hb : Positive.StructureOn Q p ν Λ b)
     (hm : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
       0 < dot (b x ξ - b x η) (ξ - η))
@@ -321,31 +321,31 @@ theorem KT3_rpow_sub_two_mul_sq {x p : ℝ} (hx : 0 ≤ x) (hp : 2 < p) :
     KT3_rpow_sub_one_mul hx (show p ≠ 0 by linarith)]
 
 /-- The `p`-Laplacian field `ν |ξ|^{p-2} ξ`. -/
-noncomputable def KT3_plap {n : ℕ} (ν p : ℝ) (ξ : Fin n → ℝ) : Fin n → ℝ :=
+noncomputable def kt3Plap {n : ℕ} (ν p : ℝ) (ξ : Fin n → ℝ) : Fin n → ℝ :=
   (ν * len ξ ^ (p - 2)) • ξ
 
 theorem KT3_dot_plap {n : ℕ} {ν p : ℝ} (hp : 2 < p) (ξ : Fin n → ℝ) :
-    dot (KT3_plap ν p ξ) ξ = ν * len ξ ^ p := by
-  unfold KT3_plap
+    dot (kt3Plap ν p ξ) ξ = ν * len ξ ^ p := by
+  unfold kt3Plap
   rw [KT3_dot_smul_left, ← KT3_len_sq, mul_assoc, KT3_rpow_sub_two_mul_sq (PLaplace.len_nonneg
       ξ) hp]
 
 theorem KT3_len_plap {n : ℕ} {ν p : ℝ} (hν : 0 ≤ ν) (hp : 2 < p) (ξ : Fin n → ℝ) :
-    len (KT3_plap ν p ξ) = ν * len ξ ^ (p - 1) := by
-  unfold KT3_plap
+    len (kt3Plap ν p ξ) = ν * len ξ ^ (p - 1) := by
+  unfold kt3Plap
   rw [PLaplace.len_smul, abs_of_nonneg (mul_nonneg hν (Real.rpow_nonneg (PLaplace.len_nonneg ξ) _)),
     mul_assoc, KT3_rpow_sub_two_mul (PLaplace.len_nonneg ξ) hp]
 
 theorem KT3_continuous_plap {n : ℕ} {ν p : ℝ} (hp : 2 < p) :
-    Continuous (KT3_plap (n := n) ν p) := by
-  unfold KT3_plap
+    Continuous (kt3Plap (n := n) ν p) := by
+  unfold kt3Plap
   exact (continuous_const.mul (PLaplace.continuous_len.rpow_const fun _ => Or.inr (by
       linarith))).smul
     continuous_id
 
 /-- The `p`-Laplacian field is strictly monotone. -/
 theorem KT3_plap_strictMono {n : ℕ} {ν p : ℝ} (hν : 0 < ν) (hp : 2 < p) {ξ η : Fin n → ℝ}
-    (h : ξ ≠ η) : 0 < dot (KT3_plap ν p ξ - KT3_plap ν p η) (ξ - η) := by
+    (h : ξ ≠ η) : 0 < dot (kt3Plap ν p ξ - kt3Plap ν p η) (ξ - η) := by
   have ha0 := PLaplace.len_nonneg ξ
   have hc0 := PLaplace.len_nonneg η
   have hd : dot ξ η ≤ len ξ * len η := (le_abs_self _).trans (KT3_abs_dot_le_len ξ η)
@@ -363,7 +363,7 @@ theorem KT3_plap_strictMono {n : ℕ} {ν p : ℝ} (hν : 0 < ν) (hp : 2 < p) {
     · exact h0
   have hα := Real.rpow_nonneg ha0 (p - 2)
   have hγ := Real.rpow_nonneg hc0 (p - 2)
-  unfold KT3_plap
+  unfold kt3Plap
   rw [KT3_dot_smul_sub, ← KT3_len_sq ξ, ← KT3_len_sq η]
   have e : ν * len ξ ^ (p - 2) * len ξ ^ 2 - (ν * len ξ ^ (p - 2) + ν * len η ^ (p - 2)) *
       dot ξ η + ν * len η ^ (p - 2) * len η ^ 2 =
@@ -397,15 +397,15 @@ theorem KT3_plap_strictMono {n : ℕ} {ν p : ℝ} (hν : 0 < ν) (hp : 2 < p) {
 
 open Classical in
 /-- The field `b` on `Q`, extended off `Q` by the `p`-Laplacian field `ν |ξ|^{p-2} ξ`. -/
-noncomputable def KT3_extField {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
+noncomputable def kt3ExtField {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν p : ℝ) :
     (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ) :=
-  fun x ξ => if x ∈ (Q : Set (Fin n → ℝ)) then b x ξ else KT3_plap ν p ξ
+  fun x ξ => if x ∈ (Q : Set (Fin n → ℝ)) then b x ξ else kt3Plap ν p ξ
 
 theorem KT3_extField_of_mem {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
     {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} {ν p : ℝ} {x : Fin n → ℝ}
-    (hx : x ∈ (Q : Set (Fin n → ℝ))) (ξ : Fin n → ℝ) : KT3_extField Q b ν p x ξ = b x ξ := by
-  simp [KT3_extField, hx]
+    (hx : x ∈ (Q : Set (Fin n → ℝ))) (ξ : Fin n → ℝ) : kt3ExtField Q b ν p x ξ = b x ξ := by
+  simp [kt3ExtField, hx]
 
 /-- A property holding a.e. on `Q` and everywhere off `Q` holds a.e. on any `B`. -/
 theorem KT3_ae_ext {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} (B : Set (Fin n → ℝ))
@@ -427,34 +427,34 @@ theorem KT3_structureOn_extField {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
     (hm : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
       0 < dot (b x ξ - b x η) (ξ - η))
     (B : TopologicalSpace.Opens (Fin n → ℝ)) :
-    Positive.StructureOn B p ν (max Λ ν) (KT3_extField Q b ν p) ∧
+    Positive.StructureOn B p ν (max Λ ν) (kt3ExtField Q b ν p) ∧
       ∀ᵐ x ∂(volume.restrict (B : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
-        0 < dot (KT3_extField Q b ν p x ξ - KT3_extField Q b ν p x η) (ξ - η) := by
-  have hout : ∀ x, x ∉ (Q : Set (Fin n → ℝ)) → KT3_extField Q b ν p x = KT3_plap ν p := by
+        0 < dot (kt3ExtField Q b ν p x ξ - kt3ExtField Q b ν p x η) (ξ - η) := by
+  have hout : ∀ x, x ∉ (Q : Set (Fin n → ℝ)) → kt3ExtField Q b ν p x = kt3Plap ν p := by
     intro x hx
     funext ξ
-    simp [KT3_extField, hx]
+    simp [kt3ExtField, hx]
   refine ⟨⟨hb.1, ⟨fun z => ?_, ?_⟩, ?_⟩, ?_⟩
   · -- measurability in `x`
-    have hU : AEMeasurable (fun x => KT3_extField Q b ν p x z)
+    have hU : AEMeasurable (fun x => kt3ExtField Q b ν p x z)
         (volume.restrict ((Q : Set (Fin n → ℝ)) ∪ (Q : Set (Fin n → ℝ))ᶜ)) := by
       refine aemeasurable_union_iff.2 ⟨(hb.2.1.1 z).congr ?_,
-        (aemeasurable_const (b := KT3_plap ν p z)).congr ?_⟩
+        (aemeasurable_const (b := kt3Plap ν p z)).congr ?_⟩
       · filter_upwards [ae_restrict_mem Q.isOpen.measurableSet] with x hx
         exact (KT3_extField_of_mem hx z).symm
       · filter_upwards [ae_restrict_mem Q.isOpen.measurableSet.compl] with x hx
         rw [hout x hx]
     rw [Set.union_compl_self] at hU
     exact hU.mono_measure (Measure.restrict_mono (Set.subset_univ _) le_rfl)
-  · refine KT3_ae_ext (Q := Q) (P := fun x => Continuous (KT3_extField Q b ν p x)) B ?_
+  · refine KT3_ae_ext (Q := Q) (P := fun x => Continuous (kt3ExtField Q b ν p x)) B ?_
       fun x hx => by rw [hout x hx]; exact KT3_continuous_plap hp
     filter_upwards [hb.2.1.2, ae_restrict_mem Q.isOpen.measurableSet] with x hx hxQ
-    have e : KT3_extField Q b ν p x = b x := funext fun ξ => KT3_extField_of_mem hxQ ξ
+    have e : kt3ExtField Q b ν p x = b x := funext fun ξ => KT3_extField_of_mem hxQ ξ
     rw [e]
     exact hx
   · refine KT3_ae_ext (Q := Q) (P := fun x => ∀ ξ : Fin n → ℝ,
-      ν * len ξ ^ p ≤ dot (KT3_extField Q b ν p x ξ) ξ ∧
-        len (KT3_extField Q b ν p x ξ) ≤ max Λ ν * len ξ ^ (p - 1)) B ?_ fun x hx ξ => ?_
+      ν * len ξ ^ p ≤ dot (kt3ExtField Q b ν p x ξ) ξ ∧
+        len (kt3ExtField Q b ν p x ξ) ≤ max Λ ν * len ξ ^ (p - 1)) B ?_ fun x hx ξ => ?_
     · filter_upwards [hb.2.2, ae_restrict_mem Q.isOpen.measurableSet] with x hx hxQ ξ
       rw [KT3_extField_of_mem hxQ]
       exact ⟨(hx ξ).1, (hx ξ).2.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
@@ -463,7 +463,7 @@ theorem KT3_structureOn_extField {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
       exact ⟨le_rfl, mul_le_mul_of_nonneg_right (le_max_right _ _)
         (Real.rpow_nonneg (PLaplace.len_nonneg _) _)⟩
   · refine KT3_ae_ext (Q := Q) (P := fun x => ∀ ξ η : Fin n → ℝ, ξ ≠ η →
-      0 < dot (KT3_extField Q b ν p x ξ - KT3_extField Q b ν p x η) (ξ - η)) B ?_
+      0 < dot (kt3ExtField Q b ν p x ξ - kt3ExtField Q b ν p x η) (ξ - η)) B ?_
       fun x hx ξ η hξη => ?_
     · filter_upwards [hm, ae_restrict_mem Q.isOpen.measurableSet] with x hx hxQ ξ η hξη
       rw [KT3_extField_of_mem hxQ, KT3_extField_of_mem hxQ]

@@ -115,7 +115,7 @@ theorem P3_grad_ae_eq_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
 `rOut`-ball lies in `Ω` is the mollification of `K.indicator ∇w`: the derivative falls on the
 kernel, and the reflected kernel is a test function in `Ω`. -/
 theorem P3_fderiv_mollify {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
-    [Fact (1 ≤ r)] (w : SobolevSpace Ω r) {K : Set (Fin n → ℝ)}
+    (w : SobolevSpace Ω r) {K : Set (Fin n → ℝ)}
     (hKΩ : K ⊆ (Ω : Set (Fin n → ℝ)))
     (hUae : K.indicator ⇑w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] ⇑w.value)
     (hVae : K.indicator ⇑w.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] ⇑w.grad)

@@ -18,7 +18,7 @@ public section
 
 open MeasureTheory Set
 
-namespace PLaplace.Paper.lem_separation
+namespace PLaplace.Paper.lemSeparation
 
 /-- `lem:separation#step2`: the two Neumann balancing factors.
 The same rule applies to the limiting masses and to the masses at each index. -/
@@ -60,7 +60,7 @@ private theorem withDensity_signed_of_unitInterval {X : Type*} [MeasurableSpace 
     (hd : ∀ x, d x ∈ Icc (0 : ℝ) 1) :
     let D : X → Icc (0 : ℝ) 1 := fun x => ⟨d x, hd x⟩
     μ.withDensityᵥ d =
-      (cap_dec.weightMeasure D (⟨μ, inferInstance⟩ : FiniteMeasure X) : Measure
+      (capDec.weightMeasure D (⟨μ, inferInstance⟩ : FiniteMeasure X) : Measure
           X).toSignedMeasure := by
   dsimp only
   have hh : (∫⁻ x, ENNReal.ofReal (d x) ∂μ) ≠ ⊤ := by
@@ -76,7 +76,7 @@ private theorem weightMeasure_eq_smul_restrict {X : Type*} [MeasurableSpace X]
     (μ : FiniteMeasure X) {C K : Set X} (hC : (μ : Measure X) Cᶜ = 0)
     (hK : MeasurableSet K) {d : X → Icc (0 : ℝ) 1} {a : ℝ}
     (hd : ∀ x ∈ C, (d x : ℝ) = K.indicator (fun _ => a) x) :
-    (cap_dec.weightMeasure d μ : Measure X) = ENNReal.ofReal a • (μ : Measure X).restrict K := by
+    (capDec.weightMeasure d μ : Measure X) = ENNReal.ofReal a • (μ : Measure X).restrict K := by
   change (μ : Measure X).withDensity _ = _
   have h : (fun x => ENNReal.ofReal (d x : ℝ)) =ᵐ[(μ : Measure X)]
       K.indicator (fun _ => ENNReal.ofReal a) := by
@@ -88,8 +88,8 @@ private theorem weightMeasure_eq_smul_restrict {X : Type*} [MeasurableSpace X]
 private theorem weighted_variation_add {X : Type*} [MeasurableSpace X]
     (s : SignedMeasure X) {d : X → ℝ} (hdm : Measurable d) (hd : ∀ x, d x ∈ Icc (0 : ℝ) 1) :
     let D : X → Icc (0 : ℝ) 1 := fun x => ⟨d x, hd x⟩
-    s.totalVariation = (cap_dec.weightSigned D s).totalVariation +
-      (s - cap_dec.weightSigned D s).totalVariation := by
+    s.totalVariation = (capDec.weightSigned D s).totalVariation +
+      (s - capDec.weightSigned D s).totalVariation := by
   dsimp only
   let D : X → Icc (0 : ℝ) 1 := fun x => ⟨d x, hd x⟩
   let E : X → Icc (0 : ℝ) 1 := fun x => ⟨1 - d x, sub_nonneg.mpr (hd x).2,
@@ -108,18 +108,18 @@ private theorem weighted_variation_add {X : Type*} [MeasurableSpace X]
           ENNReal.ofReal_one]
     exact (congrArg (Measure.withDensity μ) heq).trans withDensity_one
   let J (a : X → Icc (0 : ℝ) 1) : JordanDecomposition X :=
-    ⟨cap_dec.weightMeasure a ⟨j.posPart, inferInstance⟩,
-      cap_dec.weightMeasure a ⟨j.negPart, inferInstance⟩,
-      j.mutuallySingular.mono (cap_dec.withDensity_unitInterval_le _ _)
-        (cap_dec.withDensity_unitInterval_le _ _)⟩
+    ⟨capDec.weightMeasure a ⟨j.posPart, inferInstance⟩,
+      capDec.weightMeasure a ⟨j.negPart, inferInstance⟩,
+      j.mutuallySingular.mono (capDec.withDensity_unitInterval_le _ _)
+        (capDec.withDensity_unitInterval_le _ _)⟩
   have : IsFiniteMeasure (w D j.posPart) :=
-    isFiniteMeasure_of_le j.posPart (cap_dec.withDensity_unitInterval_le _ _)
+    isFiniteMeasure_of_le j.posPart (capDec.withDensity_unitInterval_le _ _)
   have : IsFiniteMeasure (w E j.posPart) :=
-    isFiniteMeasure_of_le j.posPart (cap_dec.withDensity_unitInterval_le _ _)
+    isFiniteMeasure_of_le j.posPart (capDec.withDensity_unitInterval_le _ _)
   have : IsFiniteMeasure (w D j.negPart) :=
-    isFiniteMeasure_of_le j.negPart (cap_dec.withDensity_unitInterval_le _ _)
+    isFiniteMeasure_of_le j.negPart (capDec.withDensity_unitInterval_le _ _)
   have : IsFiniteMeasure (w E j.negPart) :=
-    isFiniteMeasure_of_le j.negPart (cap_dec.withDensity_unitInterval_le _ _)
+    isFiniteMeasure_of_le j.negPart (capDec.withDensity_unitInterval_le _ _)
   have hres : s - (J D).toSignedMeasure = (J E).toSignedMeasure := by
     apply sub_eq_iff_eq_add.mpr
     change s = ((w E j.posPart).toSignedMeasure - (w E j.negPart).toSignedMeasure) +
@@ -156,7 +156,7 @@ private theorem real_mass_compl {X : Type*} [MeasurableSpace X]
   rw [measureReal_sdiff hKC hK, hmass]
 
 private theorem real_union_retained {X : Type*} [MeasurableSpace X]
-    (μ α β : Measure X) [IsFiniteMeasure μ] [IsFiniteMeasure α] [IsFiniteMeasure β]
+    (μ α β : Measure X) [IsFiniteMeasure μ]
     {A B : Set X} (hB : MeasurableSet B) (hAB : Disjoint A B)
     (ha : μ.restrict A = α.restrict A) (hb : μ.restrict B = β.restrict B) :
     μ.real (A ∪ B) = α.real A + β.real B := by
@@ -169,7 +169,6 @@ private theorem real_union_retained {X : Type*} [MeasurableSpace X]
 open Classical in
 private theorem separated_mass_loss {X : Type*} [MeasurableSpace X] {P : Problem}
     {lam lamD : SignedMeasure X} {jp jm jpD jmD : Measure X}
-    [IsFiniteMeasure jp] [IsFiniteMeasure jm] [IsFiniteMeasure jpD] [IsFiniteMeasure jmD]
     {pieces : Fin 4 → FiniteMeasure X} {C K : Fin 4 → Set X} {mPos mNeg ε : ℝ}
     (hε : 0 < ε)
     (hTVreal : (SignedMeasure.totalVariation (lam - lamD)).real univ =
@@ -372,7 +371,7 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   have hdm : Measurable d :=
     Finset.measurable_sum _ fun i _ => measurable_const.indicator (hKm i)
   let D : X → Icc (0 : ℝ) 1 := fun x => ⟨d x, hd x⟩
-  let A (i : Fin 4) : FiniteMeasure X := cap_dec.weightMeasure D (pieces i)
+  let A (i : Fin 4) : FiniteMeasure X := capDec.weightMeasure D (pieces i)
   have hA (i : Fin 4) : (A i : Measure X) = ENNReal.ofReal (w i) •
       (pieces i : Measure X).restrict (K i) := by
     apply weightMeasure_eq_smul_restrict (pieces i) (hcar i) (hKm i)
@@ -393,11 +392,11 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     filter_upwards [ae_restrict_mem (hKm i)] with x hx
     rw [show (D x : ℝ) = w i from hdK i x hx]
   obtain ⟨hpos, hneg, _, hweighted⟩ :=
-    cap_dec.carriers P Ω hΩb hΩc hΩL p hp hpn lam lamd lamp lamm hdec
+    capDec.carriers P Ω hΩb hΩc hΩL p hp hpn lam lamd lamp lamm hdec
   have hpos' : jp = (pieces 0 : Measure X) + (pieces 2 : Measure X) := hpos
   have hneg' : jm = (pieces 1 : Measure X) + (pieces 3 : Measure X) := hneg
   let lamD : SignedMeasure ↥(P.carrier Ω) := jp.withDensityᵥ d - jm.withDensityᵥ d
-  have hD : lamD = cap_dec.weightSigned D lam := by
+  have hD : lamD = capDec.weightSigned D lam := by
     change jp.withDensityᵥ d - jm.withDensityᵥ d = _
     rw [withDensity_signed_of_unitInterval jp hdm hd, withDensity_signed_of_unitInterval jm hdm hd]
     rfl
@@ -417,11 +416,11 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     ring
   let jpD := jp.withDensity (fun x => ENNReal.ofReal (d x))
   let jmD := jm.withDensity (fun x => ENNReal.ofReal (d x))
-  let : IsFiniteMeasure jpD := isFiniteMeasure_of_le jp (cap_dec.withDensity_unitInterval_le jp D)
-  let : IsFiniteMeasure jmD := isFiniteMeasure_of_le jm (cap_dec.withDensity_unitInterval_le jm D)
+  let : IsFiniteMeasure jpD := isFiniteMeasure_of_le jp (capDec.withDensity_unitInterval_le jp D)
+  let : IsFiniteMeasure jmD := isFiniteMeasure_of_le jm (capDec.withDensity_unitInterval_le jm D)
   have hjD : lamD.toJordanDecomposition =
       ⟨jpD, jmD, lam.toJordanDecomposition.mutuallySingular.mono
-        (cap_dec.withDensity_unitInterval_le jp D) (cap_dec.withDensity_unitInterval_le jm D)⟩ :=
+        (capDec.withDensity_unitInterval_le jp D) (capDec.withDensity_unitInterval_le jm D)⟩ :=
     SignedMeasure.toJordanDecomposition_eq hD
   have hposD : jpD = (A 0 : Measure X) + (A 2 : Measure X) := by
     change jp.withDensity _ = _
@@ -470,13 +469,13 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     · intro i hi E hE hEpol
       have hh := hdec.2.1 E hE hEpol
       rw [SignedMeasure.totalVariation, add_apply, add_eq_zero] at hh
-      have hle := cap_dec.withDensity_unitInterval_le (pieces i : Measure X) D
+      have hle := capDec.withDensity_unitInterval_le (pieces i : Measure X) D
       apply hle.absolutelyContinuous
       rcases hi with rfl | rfl
       · exact hh.1
       · exact hh.2
     · intro i hi
-      have hcompl := (cap_dec.withDensity_unitInterval_le (pieces i : Measure X)
+      have hcompl := (capDec.withDensity_unitInterval_le (pieces i : Measure X)
           D).absolutelyContinuous
         (hcar i)
       rcases hi with rfl | rfl
@@ -526,6 +525,6 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   · exact measure_mono_null (compl_subset_compl.mpr (hKC 2)) (hAsupp 2)
   · exact measure_mono_null (compl_subset_compl.mpr (hKC 3)) (hAsupp 3)
 
-end PLaplace.Paper.lem_separation
+end PLaplace.Paper.lemSeparation
 
 end

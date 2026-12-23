@@ -22,7 +22,7 @@ public section
 open Filter MeasureTheory Set Topology
 open scoped ContDiff
 
-namespace PLaplace.Paper.lem_separation
+namespace PLaplace.Paper.lemSeparation
 
 private theorem frontier_null {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -437,6 +437,6 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   · intro j hj
     exact ⟨fun _ => ite_eq_right (not_le.mpr hj), (hInit j hj).1⟩
 
-end PLaplace.Paper.lem_separation
+end PLaplace.Paper.lemSeparation
 
 end

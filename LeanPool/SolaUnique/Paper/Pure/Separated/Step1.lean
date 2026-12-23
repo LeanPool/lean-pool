@@ -20,7 +20,7 @@ public section
 open Filter MeasureTheory Topology
 open scoped ContDiff
 
-namespace PLaplace.Paper.prop_separated
+namespace PLaplace.Paper.propSeparated
 
 private theorem restrict_recession {n : ℕ} {Ω Q : TopologicalSpace.Opens (Fin n → ℝ)}
     (hQ : Q ≤ Ω) {p : ℝ} {hp : 2 < p} {hpn : p < n}
@@ -164,6 +164,6 @@ theorem step1 {d : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin (d + 1) 
     simp [hz, dot])
   exact ⟨hIΩ, hJΩ, by rw [heI, heJ]; exact hle⟩
 
-end PLaplace.Paper.prop_separated
+end PLaplace.Paper.propSeparated
 
 end

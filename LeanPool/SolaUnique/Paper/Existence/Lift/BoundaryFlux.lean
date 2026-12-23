@@ -236,7 +236,6 @@ private theorem centered_growth (hp : 2 < p) (hpn : p < n) (hb : IsCenteredField
   gcongr <;> linarith
 
 private theorem comparison (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
     (hp : 2 < p) (hpn : p < n) {ν Λ : ℝ} {hν : 0 < ν} {hνΛ : ν < Λ}
     (hg : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
     {C : ℝ} (hC : 0 < C)
@@ -256,7 +255,8 @@ private theorem comparison (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)
           (WithLp.ofLp ((φ : SobolevSpace Ω p).grad x)) = F φ
     ∃ B : ℝ, 0 < B ∧ ∀ (L : ↥(Problem.dirichlet.testSubmodule Ω p) →L[ℝ] ℝ)
       (Y W : SobolevSpace Ω p),
-      (Submodule.Quotient.mk Y : TraceSpace Ω hΩb hΩL p) = Submodule.Quotient.mk W →
+      (Submodule.Quotient.mk Y : SobolevSpace Ω p ⧸ zeroTraceSubspace Ω p) =
+        Submodule.Quotient.mk W →
       solves a (L + ℒ) Y → solves b L W → ‖(Y - W).grad‖ ≤ B := by
   intro solves
   let m := volume.restrict (Ω : Set (Fin n → ℝ))
@@ -319,6 +319,7 @@ private theorem comparison (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)
   have hh := Real.rpow_le_rpow (by positivity) hb (by positivity : 0 ≤ p⁻¹)
   rwa [Real.rpow_rpow_inv (norm_nonneg _) hp0.ne'] at hh
 
+omit [Fact (1 ≤ p)] in
 private theorem local_gradient (hp : 1 < p)
     (U : Set (Fin n → ℝ)) (hU : MeasurableSet U)
     (χ : (Fin n → ℝ) → ℝ) (hχ : ∀ x ∈ U, χ x = 1)
@@ -350,6 +351,7 @@ private theorem local_gradient (hp : 1 < p)
   exact (ENNReal.ofReal_toReal (Lp.memLp (Y - W).grad).eLpNorm_ne_top).symm.le.trans
     (ENNReal.ofReal_le_ofReal hB)
 
+omit [Fact (1 ≤ p)] in
 private theorem local_flux
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hp : 2 < p) (hpn : p < n) {ν Λ : ℝ} {hν : 0 < ν} {hνΛ : ν < Λ}
@@ -422,7 +424,7 @@ private theorem on_tube
           ((volume.restrict (Ω : Set (Fin n → ℝ))).restrict U) ≤ B := by
   obtain ⟨b, C, hbc, hC, hP⟩ := center hΩb hΩc hΩL hp hpn ha hg
   obtain ⟨ν', Λ', hν', hνΛ', hb', hg'⟩ := centered_growth hp hpn hbc
-  obtain ⟨D, -, hD⟩ := comparison hΩb hΩL hp hpn hg hC hP Gℒ hGℒ hGℒeq
+  obtain ⟨D, -, hD⟩ := comparison hΩb hp hpn hg hC hP Gℒ hGℒ hGℒeq
   choose L hL using hL
   have he := energylem.dirichlet Ω p hΩb hΩc hΩL hp hpn ν Λ hν hνΛ a ha hg
   have he' := energylem.dirichlet Ω p hΩb hΩc hΩL hp hpn ν' Λ' hν' hνΛ' b hb' hg'

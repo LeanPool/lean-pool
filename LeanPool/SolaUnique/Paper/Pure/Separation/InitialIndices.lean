@@ -16,7 +16,7 @@ public section
 
 open MeasureTheory Set
 
-namespace PLaplace.Paper.lem_separation
+namespace PLaplace.Paper.lemSeparation
 
 /-- `lem:separation#initial-indices`: extend the retained densities by
 zero at the original indices before the diagonal starts. -/
@@ -48,6 +48,6 @@ theorem initial_indices {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
   · simp
   · simp
 
-end PLaplace.Paper.lem_separation
+end PLaplace.Paper.lemSeparation
 
 end

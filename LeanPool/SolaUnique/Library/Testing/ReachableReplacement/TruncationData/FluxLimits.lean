@@ -293,7 +293,7 @@ theorem RR4_integrable_dot_bdd {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     _ = L * len (A x) := mul_comm _ _
 
 /-- A smooth test, restricted to the Dirichlet carrier `Ω`, as an element of `C₀(Ω)`. -/
-@[expose] noncomputable def RR4_testC0 {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (φ : (Fin n → ℝ)
+@[expose] noncomputable def rr4TestC0 {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (φ : (Fin n → ℝ)
     → ℝ)
     (hφ : Problem.dirichlet.IsSmoothTest Ω φ) : C₀(↥(Problem.dirichlet.carrier Ω), ℝ) where
   toFun := fun x => φ x
@@ -310,7 +310,7 @@ theorem RR4_integrable_dot_bdd {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
 
 theorem RR4_testC0_apply {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (φ : (Fin n → ℝ) → ℝ)
     (hφ : Problem.dirichlet.IsSmoothTest Ω φ) (x : Problem.dirichlet.carrier Ω) :
-    RR4_testC0 φ hφ x = φ x := rfl
+    rr4TestC0 φ hφ x = φ x := rfl
 
 /-- The truncation energy bound `∫ |D T_m v j|^p ≤ E m` for `m ≥ 1`, from `RR4_energy`. -/
 theorem RR4_energy_lin {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
@@ -633,7 +633,7 @@ theorem RR4_limit_mu {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     rw [show (zφ : SobolevSpace Ω p) = zt from rfl, hx]
   have hgφ : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), g j x * φ x) atTop
       (𝓝 (∫ᵛ y, φ y ∂<•μ)) := by
-    refine (hg (RR4_testC0 φ hφ)).congr fun j => ?_
+    refine (hg (rr4TestC0 φ hφ)).congr fun j => ?_
     exact integral_subtype_comap (μ := volume) Ω.isOpen.measurableSet fun x => g j x * φ x
   have hFφ : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
       dot (F j x) (fun i => fderiv ℝ φ x (Pi.single i 1))) atTop (𝓝 0) := by

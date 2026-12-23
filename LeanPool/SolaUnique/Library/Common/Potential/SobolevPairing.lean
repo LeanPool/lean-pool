@@ -64,7 +64,7 @@ theorem exists_pairing {α : Type*} [MeasurableSpace α] {μ : Measure α} {p q 
 
 /-- Each coordinate of a Sobolev gradient belongs to Lᵖ. -/
 theorem memLp_gradCoord {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (w : SobolevSpace B p) (i : Fin n) :
+    (w : SobolevSpace B p) (i : Fin n) :
     MemLp (fun x => (EuclideanSpace.equiv (Fin n) ℝ) (w.grad x) i) (ENNReal.ofReal p)
       (volume.restrict (B : Set (Fin n → ℝ))) :=
   (Lp.memLp w.grad).norm.mono' ((continuous_apply i).comp_aestronglyMeasurable
@@ -132,7 +132,7 @@ theorem value_sub {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : �
 
 /-- The coordinate Sobolev gradient field belongs to Lᵖ. -/
 theorem memLp_gradField {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (w : SobolevSpace B p) :
+    (w : SobolevSpace B p) :
     MemLp (fun x => (EuclideanSpace.equiv (Fin n) ℝ) (w.grad x)) (ENNReal.ofReal p)
       (volume.restrict (B : Set (Fin n → ℝ))) :=
   (Lp.memLp w.grad).norm.mono'

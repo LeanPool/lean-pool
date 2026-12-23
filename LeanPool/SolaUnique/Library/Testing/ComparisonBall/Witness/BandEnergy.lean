@@ -31,41 +31,41 @@ variable {n : ℕ}
 /-! ### The band estimate -/
 
 /-- The ramp `t ↦ (min(t, 2a) - a)₊ = min a (max 0 (t - a))`. -/
-noncomputable def KB2_ramp (a t : ℝ) : ℝ := min a (max 0 (t - a))
+noncomputable def kb2Ramp (a t : ℝ) : ℝ := min a (max 0 (t - a))
 
-theorem KB2_ramp_lipschitz (a : ℝ) : LipschitzWith 1 (KB2_ramp a) := by
+theorem KB2_ramp_lipschitz (a : ℝ) : LipschitzWith 1 (kb2Ramp a) := by
   have h1 : LipschitzWith 1 (fun t : ℝ => t - a) := LipschitzWith.of_dist_le_mul fun s t => by
     simp [Real.dist_eq]
   exact (h1.const_max 0).const_min a
 
-theorem KB2_ramp_mono (a : ℝ) : Monotone (KB2_ramp a) := fun s t hst =>
+theorem KB2_ramp_mono (a : ℝ) : Monotone (kb2Ramp a) := fun s t hst =>
   min_le_min_left _ (max_le_max_left _ (by linarith))
 
-theorem KB2_ramp_of_le {a t : ℝ} (ha : 0 ≤ a) (ht : t ≤ a) : KB2_ramp a t = 0 := by
-  unfold KB2_ramp
+theorem KB2_ramp_of_le {a t : ℝ} (ha : 0 ≤ a) (ht : t ≤ a) : kb2Ramp a t = 0 := by
+  unfold kb2Ramp
   rw [max_eq_left (by linarith), min_eq_right ha]
 
-theorem KB2_ramp_of_ge {a t : ℝ} (ha : 0 ≤ a) (ht : 2 * a ≤ t) : KB2_ramp a t = a := by
-  unfold KB2_ramp
+theorem KB2_ramp_of_ge {a t : ℝ} (ha : 0 ≤ a) (ht : 2 * a ≤ t) : kb2Ramp a t = a := by
+  unfold kb2Ramp
   rw [max_eq_right (by linarith), min_eq_left (by linarith)]
 
-theorem KB2_ramp_nonneg {a : ℝ} (ha : 0 ≤ a) (t : ℝ) : 0 ≤ KB2_ramp a t :=
+theorem KB2_ramp_nonneg {a : ℝ} (ha : 0 ≤ a) (t : ℝ) : 0 ≤ kb2Ramp a t :=
   le_min ha (le_max_left _ _)
 
-theorem KB2_ramp_le (a t : ℝ) : KB2_ramp a t ≤ a := min_le_left _ _
+theorem KB2_ramp_le (a t : ℝ) : kb2Ramp a t ≤ a := min_le_left _ _
 
-theorem KB2_deriv_ramp {a t : ℝ} (h1 : a < t) (h2 : t < 2 * a) : deriv (KB2_ramp a) t = 1 := by
-  have heq : KB2_ramp a =ᶠ[𝓝 t] fun s => s - a := by
+theorem KB2_deriv_ramp {a t : ℝ} (h1 : a < t) (h2 : t < 2 * a) : deriv (kb2Ramp a) t = 1 := by
+  have heq : kb2Ramp a =ᶠ[𝓝 t] fun s => s - a := by
     filter_upwards [Ioo_mem_nhds h1 h2] with s hs
-    unfold KB2_ramp
+    unfold kb2Ramp
     rw [max_eq_right (by linarith [hs.1]), min_eq_right (by linarith [hs.2])]
   rw [heq.deriv_eq]
   simp
 
 /-- For `t ≥ 0`, the ramp is the difference of the truncations at heights `2a` and `a`. -/
 theorem KB2_ramp_trunc {a t : ℝ} (ha : 0 < a) (h2a : 0 < 2 * a) (ht : 0 ≤ t) :
-    trunc (2 * a) h2a t - trunc a ha t = KB2_ramp a t := by
-  unfold trunc KB2_ramp
+    trunc (2 * a) h2a t - trunc a ha t = kb2Ramp a t := by
+  unfold trunc kb2Ramp
   rcases le_total t a with h | h
   · rw [min_eq_left (by linarith : t ≤ 2 * a), min_eq_left h, max_eq_right (by linarith),
       max_eq_right (by linarith), max_eq_left (by linarith), min_eq_right ha.le]
@@ -77,26 +77,26 @@ theorem KB2_ramp_trunc {a t : ℝ} (ha : 0 < a) (h2a : 0 < 2 * a) (ht : 0 ≤ t)
       max_eq_right (by linarith), min_eq_left (by linarith)]
     ring
 
-theorem KB2_deriv_ramp_of_lt {a t : ℝ} (ha : 0 ≤ a) (ht : t < a) : deriv (KB2_ramp a) t = 0 := by
-  have heq : KB2_ramp a =ᶠ[𝓝 t] fun _ => 0 := by
+theorem KB2_deriv_ramp_of_lt {a t : ℝ} (ha : 0 ≤ a) (ht : t < a) : deriv (kb2Ramp a) t = 0 := by
+  have heq : kb2Ramp a =ᶠ[𝓝 t] fun _ => 0 := by
     filter_upwards [Iio_mem_nhds ht] with s hs
     exact KB2_ramp_of_le ha (le_of_lt hs)
   rw [heq.deriv_eq]
   simp
 
 /-- At the kink `t = a` the ramp is not differentiable, so its derivative is `0`. -/
-theorem KB2_deriv_ramp_self {a : ℝ} (ha : 0 < a) : deriv (KB2_ramp a) a = 0 := by
+theorem KB2_deriv_ramp_self {a : ℝ} (ha : 0 < a) : deriv (kb2Ramp a) a = 0 := by
   by_contra hne
-  have hd : DifferentiableAt ℝ (KB2_ramp a) a := by
+  have hd : DifferentiableAt ℝ (kb2Ramp a) a := by
     by_contra h
     exact hne (deriv_zero_of_not_differentiableAt h)
-  have h1 : HasDerivWithinAt (KB2_ramp a) 0 (Set.Icc (a - 1) a) a :=
+  have h1 : HasDerivWithinAt (kb2Ramp a) 0 (Set.Icc (a - 1) a) a :=
     (hasDerivWithinAt_const a (Set.Icc (a - 1) a) (0 : ℝ)).congr
       (fun t ht => KB2_ramp_of_le ha.le ht.2) (KB2_ramp_of_le ha.le le_rfl)
-  have h2 : HasDerivWithinAt (KB2_ramp a) 1 (Set.Icc a (2 * a)) a :=
+  have h2 : HasDerivWithinAt (kb2Ramp a) 1 (Set.Icc a (2 * a)) a :=
     ((hasDerivAt_id a).sub_const a).hasDerivWithinAt.congr
       (fun t ht => by
-        unfold KB2_ramp
+        unfold kb2Ramp
         rw [max_eq_right (by linarith [ht.1]), min_eq_right (by linarith [ht.2])]
         rfl)
       (by rw [KB2_ramp_of_le ha.le le_rfl]; simp)
@@ -107,11 +107,11 @@ theorem KB2_deriv_ramp_self {a : ℝ} (ha : 0 < a) : deriv (KB2_ramp a) a = 0 :=
   rw [e1] at e2
   exact zero_ne_one e2
 
-theorem KB2_ramp_pos {a t : ℝ} (ha : 0 < a) (ht : a < t) : 0 < KB2_ramp a t :=
+theorem KB2_ramp_pos {a t : ℝ} (ha : 0 < a) (ht : a < t) : 0 < kb2Ramp a t :=
   lt_min ha (lt_max_of_lt_right (by linarith))
 
 theorem KB2_ramp_trunc_eq {a : ℝ} (ha : 0 < a) (h2a : 0 < 2 * a) (t : ℝ) :
-    KB2_ramp a (trunc (2 * a) h2a t) = KB2_ramp a t := by
+    kb2Ramp a (trunc (2 * a) h2a t) = kb2Ramp a t := by
   unfold trunc
   rcases le_or_gt (2 * a) t with h1 | h1
   · rw [min_eq_right h1, max_eq_right (by linarith), KB2_ramp_of_ge ha.le le_rfl,
@@ -285,12 +285,12 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
   obtain ⟨v2, hv20, hv2v, -, hv2q⟩ := hT.1.2.2.2.2 (2 * lam) hk2
   obtain ⟨v1, hv10, hv1v, -, -⟩ := hT.1.2.2.2.2 lam hlam0
   have hzv : (v2 - v1).value =ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))]
-      fun x => KB2_ramp lam (u x) * (fun _ => (1 : ℝ)) x := by
+      fun x => kb2Ramp lam (u x) * (fun _ => (1 : ℝ)) x := by
     have hsub : (v2 - v1).value = v2.value - v1.value := rfl
     filter_upwards [hv2v, hv1v, hnnu, Lp.coeFn_sub v2.value v1.value] with x h1 h2 h3 h4
     rw [hsub, h4, Pi.sub_apply, h1, h2, KB2_ramp_trunc hlam0 hk2 h3, mul_one]
   obtain ⟨hI1, -, -, -, hId⟩ := hprod ((n : ℝ) + 1) (by linarith) (fun _ => 1) (fun _ => 0)
-    (KB2_ramp lam) (2 * lam) hk2
+    (kb2Ramp lam) (2 * lam) hk2
     ⟨memLp_const 1, MemLp.zero', KB2_hasWeakGradient_const 1⟩ (memLp_top_const 1)
     continuousOn_const ⟨1, KB2_ramp_lipschitz lam⟩
     (fun t ht => by rw [KB2_ramp_of_ge hlam0.le ht, KB2_ramp_of_ge hlam0.le le_rfl])
@@ -333,7 +333,7 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
     with hSdef
   set T := toMeasurable (μ.restrict Eᶜ) S with hTdef
   have hgb : ∀ᵐ y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))) ∂(μ.restrict Eᶜ),
-      KB2_ramp lam (max ((-(2 * lam) : ℝ) : EReal) (min ((2 * lam : ℝ) : EReal)
+      kb2Ramp lam (max ((-(2 * lam) : ℝ) : EReal) (min ((2 * lam : ℝ) : EReal)
         (U (y : Fin n → ℝ)))).toReal ≤ T.indicator (fun _ => lam) y := by
     filter_upwards [hae] with y hy
     rw [hy]
@@ -369,12 +369,8 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
       Measure.restrict_apply (measurable_subtype_coe (hΩm.diff hEm))]
     refine measure_mono_null (fun y hy => ?_) measure_empty
     exact hy.1.2 ⟨y, hy.2, rfl⟩
-  have hlf1 : @IsLocallyFiniteMeasure ↥(euclidBall x₀ (4 * R)) _ _ (μ.restrict Eᶜ) :=
-    (inferInstance : IsLocallyFiniteMeasure (μ.restrict Eᶜ))
-  have hlf2 : @IsLocallyFiniteMeasure ↥(euclidBall x₀ (4 * R)) _ _ (μ.restrict E) :=
-    (inferInstance : IsLocallyFiniteMeasure (μ.restrict E))
   have hpc := @concentrated_measure_finite_value_eq_zero n p _ hp hpn ν Λ hν hΛ
-    (euclidBall x₀ (4 * R)) b hb hm w μ (μ.restrict Eᶜ) (μ.restrict E) hlf1 hlf2 hsh hri
+    (euclidBall x₀ (4 * R)) b hb hm w μ (μ.restrict Eᶜ) (μ.restrict E) hsh hri
     ⟨hsplit, hdiffA, Subtype.val '' E, Subtype.coe_image_subset _ _, hEm, hEpol, hcar⟩
   have hES : μ (E \ S) = 0 := by
     refine measure_mono_null (t := {y | w y < ⊤} ∩ E) ?_ ?_
@@ -396,7 +392,7 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
       exact hpc
   -- The real inequality from the product identity.
   have hkey : ∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)),
-      deriv (KB2_ramp lam) (u x) * dot (b x (G x)) (G x) ≤
+      deriv (kb2Ramp lam) (u x) * dot (b x (G x)) (G x) ≤
         lam * (μ.restrict Eᶜ).real T + lam * μ.real E := by
     rw [hId]
     refine add_le_add ?_ le_rfl
@@ -407,7 +403,7 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
           rw [integral_indicator_const _ (measurableSet_toMeasurable _ _), smul_eq_mul, mul_comm]
   -- The left side.
   have hFnn : 0 ≤ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))]
-      fun x => deriv (KB2_ramp lam) (u x) * dot (b x (G x)) (G x) := by
+      fun x => deriv (kb2Ramp lam) (u x) * dot (b x (G x)) (G x) := by
     filter_upwards [hb.2.2] with x hx
     exact mul_nonneg (KB2_ramp_mono lam).deriv_nonneg
       (le_trans (mul_nonneg hν.le (Real.rpow_nonneg (Real.sqrt_nonneg _) _)) (hx (G x)).1)
@@ -424,7 +420,7 @@ theorem KB2_band (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n : �
         ENNReal.ofReal (len (G'' x)) ^ p
         ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) ≤
       ENNReal.ofReal (∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)),
-        deriv (KB2_ramp lam) (u x) * dot (b x (G x)) (G x)) := by
+        deriv (kb2Ramp lam) (u x) * dot (b x (G x)) (G x)) := by
     rw [Measure.restrict_congr_set hset, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
       ofReal_integral_eq_lintegral_ofReal hI1 hFnn]
     refine (lintegral_mono_ae ?_).trans (lintegral_mono' Measure.restrict_le_self le_rfl)

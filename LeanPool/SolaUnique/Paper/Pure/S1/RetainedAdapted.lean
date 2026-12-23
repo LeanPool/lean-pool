@@ -19,9 +19,9 @@ In the paper: "The retained densities of Lemma `lem:separation` (sp2) are adapte
 the measure `λ̂` constructed there."
 
 The separated measure `λ̂` is given by its pieces `λ̂ⁱ` on the compact sets `Kⁱ`
-(`IsSeparatedMeasure`, the target of `lem_separation`), and `b = A + E` is the centered field with
+(`IsSeparatedMeasure`, the target of `lemSeparation`), and `b = A + E` is the centered field with
 recession rate of the subsection, which `IsAdaptedSequence` carries. The retained
-densities `f̂_j` are given by the properties that (sp2) of `lem_separation` asserts of them alone,
+densities `f̂_j` are given by the properties that (sp2) of `lemSeparation` asserts of them alone,
 written as there: `f̂_j ∈ L^∞(Ω)` with compact support in `Ω`, `∫_Ω f̂_j dx = 0` in the Neumann
 problem (from (a)), the sign and support conditions (b), and the convergence (c) on the
 `𝒩ⁱ = separationNbhd`. The comparison with the original densities `f_j` in (a) and the strict
@@ -37,7 +37,7 @@ namespace PLaplace.Paper
 
 open Classical in
 /-- `S1#retained-adapted`: densities `f̂_j` with the properties of the
-retained densities of `lem_separation` (sp2) are adapted to the separated measure `λ̂`. -/
+retained densities of `lemSeparation` (sp2) are adapted to the separated measure `λ̂`. -/
 theorem S1.retained_adapted {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (p : ℝ) (hp : 2 < p) (hpn : p < n) (P : Problem)

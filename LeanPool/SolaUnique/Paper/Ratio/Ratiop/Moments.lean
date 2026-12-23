@@ -227,7 +227,7 @@ private theorem moment_test
         cStar hset A E hAE
       N N.2 (Pi N))
     {s : ℕ → Set.Ici (1 : ℝ)} (hs : Tendsto s atTop atTop)
-    {P : Measure (↥Q' × unitInterval)} [IsLocallyFiniteMeasure P]
+    {P : Measure (↥Q' × unitInterval)}
     (hv : ∀ φ : C_c(↥Q' × unitInterval, ℝ),
       Tendsto (fun j => ∫ z, φ z ∂Pi (s j)) atTop (𝓝 (∫ z, φ z ∂P)))
     (H : (Fin n → ℝ) → (Fin n → ℝ)) (a : (Fin n → ℝ) → ℝ)

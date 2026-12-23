@@ -45,7 +45,7 @@ take the charts `Ψⱼ` of `exists_boundary_charts`. On the target `Tⱼ` of `Ψ
 `X8_chart_piece` restricts `w` to `Tⱼ ∩ Ω` (`exists_sobolev_restrict`), pulls it back to the upper
 half cube by `exists_pullbackEquiv`, reflects it evenly by `exists_evenReflection`, and pushes it
 forward by `exists_pullbackEquiv` again; its value is `w ∘ ψⱼ` a.e. on `Tⱼ`, where the fold
-`ψⱼ = Ψⱼ ∘ absLast ∘ Ψⱼ⁻¹` (`X8_absLast` replaces the last coordinate by its absolute value)
+`ψⱼ = Ψⱼ ∘ absLast ∘ Ψⱼ⁻¹` (`x8AbsLast` replaces the last coordinate by its absolute value)
 maps `Tⱼ` into `closure Ω`, is the identity on `Tⱼ ∩ closure Ω`, is continuous, and pulls null
 sets back to null sets (the charts are bi-Lipschitz, so they preserve null sets through the
 Hausdorff measure, `X8_volume_image_null`). `Ω` itself is added as a piece with the identity
@@ -223,22 +223,22 @@ theorem X8_null_symm {n : ℕ} {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin 
 
 /-- The last coordinate replaced by its absolute value (the fold `Ψ⁻¹`-side of the even
 reflection). -/
-noncomputable def X8_absLast {k : ℕ} (y : Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=
+noncomputable def x8AbsLast {k : ℕ} (y : Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=
   Function.update y (Fin.last k) |y (Fin.last k)|
 
 theorem X8_absLast_last {k : ℕ} (y : Fin (k + 1) → ℝ) :
-    X8_absLast y (Fin.last k) = |y (Fin.last k)| := by
-  simp [X8_absLast]
+    x8AbsLast y (Fin.last k) = |y (Fin.last k)| := by
+  simp [x8AbsLast]
 
 theorem X8_absLast_of_nonneg {k : ℕ} {y : Fin (k + 1) → ℝ} (h : 0 ≤ y (Fin.last k)) :
-    X8_absLast y = y := by
-  rw [X8_absLast, abs_of_nonneg h, Function.update_eq_self]
+    x8AbsLast y = y := by
+  rw [x8AbsLast, abs_of_nonneg h, Function.update_eq_self]
 
 theorem X8_absLast_of_neg {k : ℕ} {y : Fin (k + 1) → ℝ} (h : y (Fin.last k) < 0) :
-    X8_absLast y = reflectLast y := by
-  rw [X8_absLast, abs_of_neg h, reflectLast]
+    x8AbsLast y = reflectLast y := by
+  rw [x8AbsLast, abs_of_neg h, reflectLast]
 
-theorem X8_continuous_absLast {k : ℕ} : Continuous (X8_absLast (k := k)) :=
+theorem X8_continuous_absLast {k : ℕ} : Continuous (x8AbsLast (k := k)) :=
   continuous_id.update (Fin.last k) (continuous_apply (Fin.last k)).abs
 
 theorem X8_reflectLast_last {k : ℕ} (y : Fin (k + 1) → ℝ) :
@@ -268,7 +268,7 @@ theorem X8_reflect_ae {k : ℕ} {Q : Set (Fin (k + 1) → ℝ)} (hR : reflectLas
     (h4 : ∀ᵐ y ∂volume, y ∈ Q → 0 < y (Fin.last k) → u y = f y)
     (h6 : ∀ᵐ y ∂volume, y ∈ Q → s y = (if 0 < y (Fin.last k) then u y
         else if y (Fin.last k) < 0 then u (reflectLast y) else 0)) :
-    ∀ᵐ y ∂volume, y ∈ Q → s y = f (X8_absLast y) := by
+    ∀ᵐ y ∂volume, y ∈ Q → s y = f (x8AbsLast y) := by
   have h5 := X8_ae_comp (s := Set.univ) (g := reflectLast)
     (fun N h0 => measure_mono_null Set.inter_subset_right (X8_reflect_null h0)) h4
   have h7 : ∀ᵐ y ∂(volume : Measure (Fin (k + 1) → ℝ)), y (Fin.last k) ≠ 0 := by
@@ -294,9 +294,9 @@ theorem X8_reflect_ae {k : ℕ} {Q : Set (Fin (k + 1) → ℝ)} (hR : reflectLas
 /-- The push-forward step of the value chain, for plain functions. -/
 theorem X8_push_ae {k : ℕ} {Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ)}
     {L₁ L₂ : ℝ≥0} (hlip : LipPair Ψ L₁ L₂) {s v f : (Fin (k + 1) → ℝ) → ℝ}
-    (c8 : ∀ᵐ y ∂volume, y ∈ Ψ.source → s y = f (X8_absLast y))
+    (c8 : ∀ᵐ y ∂volume, y ∈ Ψ.source → s y = f (x8AbsLast y))
     (c9 : ∀ᵐ x ∂volume, x ∈ Ψ.target → v x = s (Ψ.symm x)) :
-    v =ᵐ[volume.restrict Ψ.target] fun x => f (X8_absLast (Ψ.symm x)) := by
+    v =ᵐ[volume.restrict Ψ.target] fun x => f (x8AbsLast (Ψ.symm x)) := by
   have c10 := X8_ae_comp (s := Ψ.target) (g := Ψ.symm) (fun N h0 => X8_null_symm hlip h0) c8
   rw [EventuallyEq, ae_restrict_iff' Ψ.open_target.measurableSet]
   filter_upwards [c9, c10] with x h9 h10 hx
@@ -311,7 +311,7 @@ theorem X8_chart_piece {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
     (hup : ⇑Ψ '' (Ψ.source ∩ {y | 0 < y (Fin.last k)}) = Ψ.target ∩ Ω) :
     ∃ P : SobolevSpace Ω r →L[ℝ] SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r,
       ∀ w, (P w).value =ᵐ[volume.restrict Ψ.target]
-        fun x => w.value (Ψ (X8_absLast (Ψ.symm x))) := by
+        fun x => w.value (Ψ (x8AbsLast (Ψ.symm x))) := by
   have hU : IsOpen {y : Fin (k + 1) → ℝ | 0 < y (Fin.last k)} := (upperHalfSpace k).isOpen
   let Ψ' := Ψ.restrOpen _ hU
   have hsrc' : Ψ'.source = Ψ.source ∩ {y | 0 < y (Fin.last k)} := rfl
@@ -384,11 +384,11 @@ theorem X8_abs_reflectLast {k : ℕ} (y : Fin (k + 1) → ℝ) (i : Fin (k + 1))
   · rw [reflectLast, Function.update_of_ne hi]
 
 theorem X8_abs_absLast {k : ℕ} (y : Fin (k + 1) → ℝ) (i : Fin (k + 1)) :
-    |X8_absLast y i| = |y i| := by
+    |x8AbsLast y i| = |y i| := by
   by_cases hi : i = Fin.last k
   · subst hi
     rw [X8_absLast_last, abs_abs]
-  · rw [X8_absLast, Function.update_of_ne hi]
+  · rw [x8AbsLast, Function.update_of_ne hi]
 
 /-- The cube is invariant under the reflection. -/
 theorem X8_reflect_box {k : ℕ} :
@@ -400,7 +400,7 @@ theorem X8_reflect_box {k : ℕ} :
 /-- The cube is invariant under `absLast`. -/
 theorem X8_absLast_box {k : ℕ} {y : Fin (k + 1) → ℝ}
     (hy : y ∈ (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ))) :
-    X8_absLast y ∈ (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ)) := by
+    x8AbsLast y ∈ (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ)) := by
   rw [X8_mem_box] at hy ⊢
   intro i
   rw [X8_abs_absLast]
@@ -409,22 +409,22 @@ theorem X8_absLast_box {k : ℕ} {y : Fin (k + 1) → ℝ}
 /-- The fold `Ψ ∘ absLast ∘ Ψ⁻¹` maps the chart target into `closure Ω`. -/
 theorem X8_geom_maps {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)}
     {Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ)}
-    (habs : ∀ y ∈ Ψ.source, X8_absLast y ∈ Ψ.source)
+    (habs : ∀ y ∈ Ψ.source, x8AbsLast y ∈ Ψ.source)
     (hup : ⇑Ψ '' (Ψ.source ∩ {y | 0 < y (Fin.last k)}) = Ψ.target ∩ Ω)
     (hface : ⇑Ψ '' (Ψ.source ∩ {y | y (Fin.last k) = 0}) =
       Ψ.target ∩ frontier (Ω : Set (Fin (k + 1) → ℝ))) :
-    ∀ x ∈ Ψ.target, Ψ (X8_absLast (Ψ.symm x)) ∈ closure (Ω : Set (Fin (k + 1) → ℝ)) := by
+    ∀ x ∈ Ψ.target, Ψ (x8AbsLast (Ψ.symm x)) ∈ closure (Ω : Set (Fin (k + 1) → ℝ)) := by
   intro x hx
   have hq := habs _ (Ψ.map_target hx)
-  have hnn : 0 ≤ X8_absLast (Ψ.symm x) (Fin.last k) := by
+  have hnn : 0 ≤ x8AbsLast (Ψ.symm x) (Fin.last k) := by
     rw [X8_absLast_last]
     exact abs_nonneg _
   rcases hnn.lt_or_eq with hpos | hzero
-  · have h : Ψ (X8_absLast (Ψ.symm x)) ∈ ⇑Ψ '' (Ψ.source ∩ {y | 0 < y (Fin.last k)}) :=
+  · have h : Ψ (x8AbsLast (Ψ.symm x)) ∈ ⇑Ψ '' (Ψ.source ∩ {y | 0 < y (Fin.last k)}) :=
       ⟨_, ⟨hq, hpos⟩, rfl⟩
     rw [hup] at h
     exact subset_closure h.2
-  · have h : Ψ (X8_absLast (Ψ.symm x)) ∈ ⇑Ψ '' (Ψ.source ∩ {y | y (Fin.last k) = 0}) :=
+  · have h : Ψ (x8AbsLast (Ψ.symm x)) ∈ ⇑Ψ '' (Ψ.source ∩ {y | y (Fin.last k) = 0}) :=
       ⟨_, ⟨hq, hzero.symm⟩, rfl⟩
     rw [hface] at h
     exact frontier_subset_closure h.2
@@ -436,7 +436,7 @@ theorem X8_geom_fix {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)
     (hface : ⇑Ψ '' (Ψ.source ∩ {y | y (Fin.last k) = 0}) =
       Ψ.target ∩ frontier (Ω : Set (Fin (k + 1) → ℝ))) :
     ∀ x ∈ Ψ.target, x ∈ closure (Ω : Set (Fin (k + 1) → ℝ)) →
-      Ψ (X8_absLast (Ψ.symm x)) = x := by
+      Ψ (x8AbsLast (Ψ.symm x)) = x := by
   intro x hx hcl
   have key : ∃ q ∈ Ψ.source, 0 ≤ q (Fin.last k) ∧ Ψ q = x := by
     by_cases hΩ : x ∈ (Ω : Set (Fin (k + 1) → ℝ))
@@ -455,16 +455,16 @@ theorem X8_geom_fix {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)
 
 /-- The fold is continuous on the chart target. -/
 theorem X8_geom_cont {k : ℕ} {Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ)}
-    (habs : ∀ y ∈ Ψ.source, X8_absLast y ∈ Ψ.source) :
-    ContinuousOn (fun x => Ψ (X8_absLast (Ψ.symm x))) Ψ.target :=
+    (habs : ∀ y ∈ Ψ.source, x8AbsLast y ∈ Ψ.source) :
+    ContinuousOn (fun x => Ψ (x8AbsLast (Ψ.symm x))) Ψ.target :=
   Ψ.continuousOn.comp (X8_continuous_absLast.comp_continuousOn Ψ.continuousOn_symm)
     (fun _ hx => habs _ (Ψ.map_target hx))
 
 /-- Preimages of null sets under the fold are null inside the chart target. -/
 theorem X8_geom_null {k : ℕ} {Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ)}
-    {A : ℝ≥0} (hlip : LipPair Ψ A A) (habs : ∀ y ∈ Ψ.source, X8_absLast y ∈ Ψ.source)
+    {A : ℝ≥0} (hlip : LipPair Ψ A A) (habs : ∀ y ∈ Ψ.source, x8AbsLast y ∈ Ψ.source)
     (N : Set (Fin (k + 1) → ℝ)) (h0 : volume N = 0) :
-    volume (Ψ.target ∩ (fun x => Ψ (X8_absLast (Ψ.symm x))) ⁻¹' N) = 0 := by
+    volume (Ψ.target ∩ (fun x => Ψ (x8AbsLast (Ψ.symm x))) ⁻¹' N) = 0 := by
   have hM : volume (Ψ.symm '' (N ∩ Ψ.target)) = 0 :=
     X8_volume_image_null hlip.2 Set.inter_subset_right
       (measure_mono_null Set.inter_subset_left h0)
@@ -475,8 +475,8 @@ theorem X8_geom_null {k : ℕ} {Ψ : OpenPartialHomeomorph (Fin (k + 1) → ℝ)
   rintro x ⟨hx, hN⟩
   have hq := Ψ.map_target hx
   have ha := habs _ hq
-  have haM : X8_absLast (Ψ.symm x) ∈ Ψ.symm '' (N ∩ Ψ.target) :=
-    ⟨Ψ (X8_absLast (Ψ.symm x)), ⟨hN, Ψ.map_source ha⟩, Ψ.left_inv ha⟩
+  have haM : x8AbsLast (Ψ.symm x) ∈ Ψ.symm '' (N ∩ Ψ.target) :=
+    ⟨Ψ (x8AbsLast (Ψ.symm x)), ⟨hN, Ψ.map_source ha⟩, Ψ.left_inv ha⟩
   refine ⟨Ψ.symm x, ⟨?_, hq⟩, Ψ.right_inv hx⟩
   by_cases hnn : 0 ≤ Ψ.symm x (Fin.last k)
   · left
@@ -505,14 +505,14 @@ theorem X8_frontier_zero (s : Set (Fin 0 → ℝ)) : frontier s = ∅ := by
       exact hy
     rw [this, frontier_univ]
 
-theorem X8_value_zero {n : ℕ} {U : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)] :
+theorem X8_value_zero {n : ℕ} {U : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} :
     (0 : SobolevSpace U r).value = 0 := rfl
 
-theorem X8_value_add {n : ℕ} {U : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem X8_value_add {n : ℕ} {U : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (v v' : SobolevSpace U r) : (v + v').value = v.value + v'.value := rfl
 
 /-- The value of a finite sum of Sobolev elements is the sum of the values, a.e. -/
-theorem X8_value_sum {n : ℕ} {U : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem X8_value_sum {n : ℕ} {U : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {ι : Type*} (s : Finset ι) (g : ι → SobolevSpace U r) :
     ∀ᵐ x ∂volume.restrict (U : Set (Fin n → ℝ)),
       (∑ i ∈ s, g i).value x = ∑ i ∈ s, (g i).value x := by
@@ -905,7 +905,7 @@ theorem exists_reflection_extension {n : ℕ} (Ω : TopologicalSpace.Opens (Fin 
     have hR : ∀ j, reflectLast ⁻¹' (Ψ j).source = (Ψ j).source := fun j => by
       rw [(hch j).1]
       exact X8_reflect_box
-    have habs : ∀ j, ∀ y ∈ (Ψ j).source, X8_absLast y ∈ (Ψ j).source := fun j y hy => by
+    have habs : ∀ j, ∀ y ∈ (Ψ j).source, x8AbsLast y ∈ (Ψ j).source := fun j y hy => by
       rw [(hch j).1] at hy ⊢
       exact X8_absLast_box hy
     have hup : ∀ j, ⇑(Ψ j) '' ((Ψ j).source ∩ {y | 0 < y (Fin.last k)}) =
@@ -924,7 +924,7 @@ theorem exists_reflection_extension {n : ℕ} (Ω : TopologicalSpace.Opens (Fin 
       exact Set.mem_iUnion.2 ⟨j, hj, hx⟩
     exact X8_assembly_charts Ω hb r (ι := Fin m)
       (fun j => ⟨(Ψ j).target, (Ψ j).open_target⟩)
-      (fun j x => Ψ j (X8_absLast ((Ψ j).symm x))) P hP
+      (fun j x => Ψ j (x8AbsLast ((Ψ j).symm x))) P hP
       (fun j => X8_geom_maps (habs j) (hup j) (hface j))
       (fun j => X8_geom_fix (hup j) (hface j)) (fun j => X8_geom_cont (habs j))
       (fun j => X8_geom_null (hch j).2.1 (habs j)) hcov hfr

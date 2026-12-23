@@ -172,7 +172,7 @@ private theorem final_scale_bound {N p ν C c₁ cstar : ℝ}
 /-- `sosilem#step5`: the zero-set comparison and the uniform stability
 and lower estimates imply the source bound. The constant depends on the Sobolev and Wolff
 constants, the structural data and the zero-set fraction. -/
-theorem sosilem.step5 {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n) (ν : ℝ)
+theorem sosilem.step5 {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n) (ν : ℝ)
     (hν : 0 < ν) (cstar : ℝ) (hcstar : 0 < cstar) (C c₁ : ℝ) (hC : 0 < C) (hc₁ : 0 < c₁) :
     let a := p - 1
     let d := (n : ℝ) - p

@@ -30,7 +30,7 @@ every continuous linear functional `L` on `Lᵖ(μ; E)` is `f ↦ ∫ ⟪g, f⟫
 `PLaplace.exists_lp_inner_density_norm_eq`.
 
 Proof. For each vector `e_j` of `stdOrthonormalBasis ℝ E`, the set function
-`A ↦ L (1_A e_j)` is a real signed measure (`N1_signedMeasure`; countable additivity from
+`A ↦ L (1_A e_j)` is a real signed measure (`n1SignedMeasure`; countable additivity from
 the convergence in `Lᵖ`, `p < ∞`, of disjoint indicator sums), absolutely continuous with
 respect to `μ`. Radon–Nikodym gives densities `g_j`, and `g = ∑ g_j e_j` represents `L` on
 indicators (`N1_apply_indicator`). On the truncation sets `{‖g‖ ≤ n}` the truncated density is
@@ -132,7 +132,7 @@ theorem N1_hasSum_indicatorConstLp {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠
   exact key
 
 /-- The real signed measure `A ↦ L (1_A c)` attached to a functional on `Lᵖ`, `p < ∞`. -/
-noncomputable def N1_signedMeasure {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) [IsFiniteMeasure μ]
+noncomputable def n1SignedMeasure {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) [IsFiniteMeasure μ]
     (L : StrongDual ℝ (Lp E p μ)) (c : E) : SignedMeasure α where
   measureOf' s := by
     classical
@@ -148,13 +148,13 @@ noncomputable def N1_signedMeasure {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠
 
 theorem N1_signedMeasure_apply {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) [IsFiniteMeasure μ]
     (L : StrongDual ℝ (Lp E p μ)) (c : E) {s : Set α} (hs : MeasurableSet s) :
-    N1_signedMeasure hp L c s = L (indicatorConstLp p hs (measure_ne_top μ s) c) := by
-  change (N1_signedMeasure hp L c).measureOf' s = _
-  simp only [N1_signedMeasure, hs, ↓reduceDIte]
+    n1SignedMeasure hp L c s = L (indicatorConstLp p hs (measure_ne_top μ s) c) := by
+  change (n1SignedMeasure hp L c).measureOf' s = _
+  simp only [n1SignedMeasure, hs, ↓reduceDIte]
 
 theorem N1_signedMeasure_absolutelyContinuous {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     [IsFiniteMeasure μ] (L : StrongDual ℝ (Lp E p μ)) (c : E) :
-    N1_signedMeasure hp L c ≪ᵥ μ.toENNRealVectorMeasure := by
+    n1SignedMeasure hp L c ≪ᵥ μ.toENNRealVectorMeasure := by
   intro s hs0
   by_cases hs : MeasurableSet s
   · rw [Measure.toENNRealVectorMeasure_apply_measurable hs] at hs0
@@ -170,21 +170,21 @@ theorem N1_signedMeasure_absolutelyContinuous {p : ℝ≥0∞} [Fact (1 ≤ p)] 
 /-- The Radon–Nikodym density of `A ↦ L (1_A c)` represents it on measurable sets. -/
 theorem N1_setIntegral_rnDeriv {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) [IsFiniteMeasure μ]
     (L : StrongDual ℝ (Lp E p μ)) (c : E) {s : Set α} (hs : MeasurableSet s) :
-    ∫ x in s, (N1_signedMeasure hp L c).rnDeriv μ x ∂μ =
+    ∫ x in s, (n1SignedMeasure hp L c).rnDeriv μ x ∂μ =
       L (indicatorConstLp p hs (measure_ne_top μ s) c) := by
   rw [← withDensityᵥ_apply (SignedMeasure.integrable_rnDeriv _ _) hs,
     SignedMeasure.withDensityᵥ_rnDeriv_eq _ _ (N1_signedMeasure_absolutelyContinuous hp L c),
     N1_signedMeasure_apply hp L c hs]
 
 /-- The candidate density `∑ⱼ gⱼ eⱼ` of a functional on `Lᵖ(μ; E)`. -/
-noncomputable def N1_density [FiniteDimensional ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
+noncomputable def n1Density [FiniteDimensional ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     [IsFiniteMeasure μ] (L : StrongDual ℝ (Lp E p μ)) : α → E := fun x =>
-  ∑ j, (N1_signedMeasure hp L (stdOrthonormalBasis ℝ E j)).rnDeriv μ x •
+  ∑ j, (n1SignedMeasure hp L (stdOrthonormalBasis ℝ E j)).rnDeriv μ x •
     stdOrthonormalBasis ℝ E j
 
 theorem N1_density_stronglyMeasurable [FiniteDimensional ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ∞) [IsFiniteMeasure μ] (L : StrongDual ℝ (Lp E p μ)) :
-    StronglyMeasurable (N1_density hp L) :=
+    StronglyMeasurable (n1Density hp L) :=
   Finset.stronglyMeasurable_fun_sum _ fun _ _ =>
     (SignedMeasure.measurable_rnDeriv _ _).stronglyMeasurable.smul_const _
 
@@ -193,7 +193,7 @@ theorem N1_apply_indicator [FiniteDimensional ℝ E] {p : ℝ≥0∞} [Fact (1 �
     [IsFiniteMeasure μ] (L : StrongDual ℝ (Lp E p μ)) {s : Set α} (hs : MeasurableSet s)
     (c : E) :
     L (indicatorConstLp p hs (measure_ne_top μ s) c) =
-      ∫ x in s, inner ℝ (N1_density hp L x) c ∂μ := by
+      ∫ x in s, inner ℝ (n1Density hp L x) c ∂μ := by
   let Ψ : E →ₗ[ℝ] ℝ :=
     { toFun := fun c => L (indicatorConstLp p hs (measure_ne_top μ s) c)
       map_add' := fun a b => by simp only [← indicatorConstLp_add, map_add]
@@ -208,10 +208,10 @@ theorem N1_apply_indicator [FiniteDimensional ℝ E] {p : ℝ≥0∞} [Fact (1 �
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_smul, smul_eq_mul]
     rfl
-  have h2 : ∀ x, inner ℝ (N1_density hp L x) c = ∑ j, inner ℝ (stdOrthonormalBasis ℝ E j) c *
-      (N1_signedMeasure hp L (stdOrthonormalBasis ℝ E j)).rnDeriv μ x := by
+  have h2 : ∀ x, inner ℝ (n1Density hp L x) c = ∑ j, inner ℝ (stdOrthonormalBasis ℝ E j) c *
+      (n1SignedMeasure hp L (stdOrthonormalBasis ℝ E j)).rnDeriv μ x := by
     intro x
-    simp only [N1_density, sum_inner, real_inner_smul_left]
+    simp only [n1Density, sum_inner, real_inner_smul_left]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [mul_comm]
   rw [h1]
@@ -375,37 +375,37 @@ theorem N1_exists_lp_inner_density_norm_eq {α : Type*} [MeasurableSpace α] {μ
     hpq.symm.ennrealOfReal
   have hP : ENNReal.ofReal p ≠ ⊤ := ENNReal.ofReal_ne_top
   have hQ0 : ENNReal.ofReal (p / (p - 1)) ≠ 0 := (ENNReal.ofReal_pos.2 hq_pos).ne'
-  have hg_meas : StronglyMeasurable (N1_density hP L) := N1_density_stronglyMeasurable hP L
-  have hA : ∀ n : ℕ, MeasurableSet {x | ‖N1_density hP L x‖ ≤ n} := fun n =>
+  have hg_meas : StronglyMeasurable (n1Density hP L) := N1_density_stronglyMeasurable hP L
+  have hA : ∀ n : ℕ, MeasurableSet {x | ‖n1Density hP L x‖ ≤ n} := fun n =>
     measurableSet_le hg_meas.norm.measurable measurable_const
   have hgn_meas : ∀ n : ℕ,
-      StronglyMeasurable ({x | ‖N1_density hP L x‖ ≤ n}.indicator (N1_density hP L)) :=
+      StronglyMeasurable ({x | ‖n1Density hP L x‖ ≤ n}.indicator (n1Density hP L)) :=
     fun n => hg_meas.indicator (hA n)
   have hgn_bdd : ∀ (n : ℕ) x,
-      ‖{x | ‖N1_density hP L x‖ ≤ n}.indicator (N1_density hP L) x‖ ≤ n := by
+      ‖{x | ‖n1Density hP L x‖ ≤ n}.indicator (n1Density hP L) x‖ ≤ n := by
     intro n x
-    by_cases hx : x ∈ {x | ‖N1_density hP L x‖ ≤ n}
+    by_cases hx : x ∈ {x | ‖n1Density hP L x‖ ≤ n}
     · rw [Set.indicator_of_mem hx]
       exact hx
     · rw [Set.indicator_of_notMem hx, norm_zero]
       exact Nat.cast_nonneg n
-  have hgn_mem : ∀ n : ℕ, MemLp ({x | ‖N1_density hP L x‖ ≤ n}.indicator (N1_density hP L))
+  have hgn_mem : ∀ n : ℕ, MemLp ({x | ‖n1Density hP L x‖ ≤ n}.indicator (n1Density hP L))
       (ENNReal.ofReal (p / (p - 1))) μ := fun n =>
     MemLp.of_bound (hgn_meas n).aestronglyMeasurable n (ae_of_all _ (hgn_bdd n))
   choose M hM_norm hM_ind using fun n : ℕ =>
     N1_exists_indicator_mul (μ := μ) (E := E) (p := ENNReal.ofReal p) (hA n)
   have hbound : ∀ n : ℕ,
-      (∫ x, ‖{x | ‖N1_density hP L x‖ ≤ n}.indicator (N1_density hP L) x‖ ^ (p / (p - 1)) ∂μ)
+      (∫ x, ‖{x | ‖n1Density hP L x‖ ≤ n}.indicator (n1Density hP L) x‖ ^ (p / (p - 1)) ∂μ)
         ^ (p / (p - 1))⁻¹ ≤ ‖L‖ := by
     intro n
     refine N1_norm_le_of_pairing_le hpq _ (hgn_meas n) n (hgn_bdd n) ‖L‖ (norm_nonneg L)
       fun f => ?_
-    have hrep := N1_eq_pairing hP (L.comp (M n)) ((hgn_mem n).toLp _) (N1_density hP L) (hA n)
+    have hrep := N1_eq_pairing hP (L.comp (M n)) ((hgn_mem n).toLp _) (n1Density hP L) (hA n)
       (hgn_mem n).coeFn_toLp
       (fun s hs c => by
         rw [ContinuousLinearMap.comp_apply, hM_ind n s hs c]
         exact N1_apply_indicator hP L ((hA n).inter hs) c) f
-    have hint : ∫ x, inner ℝ ({x | ‖N1_density hP L x‖ ≤ n}.indicator (N1_density hP L) x)
+    have hint : ∫ x, inner ℝ ({x | ‖n1Density hP L x‖ ≤ n}.indicator (n1Density hP L) x)
         (f x) ∂μ = ∫ x, inner ℝ (((hgn_mem n).toLp _) x) (f x) ∂μ := by
       refine integral_congr_ae ?_
       filter_upwards [(hgn_mem n).coeFn_toLp] with x hx
@@ -415,30 +415,30 @@ theorem N1_exists_lp_inner_density_norm_eq {α : Type*} [MeasurableSpace α] {μ
       _ ≤ ‖L‖ * ‖M n f‖ := L.le_opNorm _
       _ ≤ ‖L‖ * ‖f‖ := by gcongr; exact hM_norm n f
   have hbound_e : ∀ n : ℕ,
-      eLpNorm ({x | ‖N1_density hP L x‖ ≤ n}.indicator (N1_density hP L))
+      eLpNorm ({x | ‖n1Density hP L x‖ ≤ n}.indicator (n1Density hP L))
         (ENNReal.ofReal (p / (p - 1))) μ ≤ ENNReal.ofReal ‖L‖ := by
     intro n
     rw [(hgn_mem n).eLpNorm_eq_integral_rpow_norm hQ0 ENNReal.ofReal_ne_top,
       ENNReal.toReal_ofReal hq_pos.le]
     exact ENNReal.ofReal_le_ofReal (hbound n)
   have hconv : ∀ x, Tendsto (fun n : ℕ =>
-      {x | ‖N1_density hP L x‖ ≤ n}.indicator (N1_density hP L) x) atTop
-      (𝓝 (N1_density hP L x)) := by
+      {x | ‖n1Density hP L x‖ ≤ n}.indicator (n1Density hP L) x) atTop
+      (𝓝 (n1Density hP L x)) := by
     intro x
     refine tendsto_const_nhds.congr' ?_
-    filter_upwards [eventually_ge_atTop ⌈‖N1_density hP L x‖⌉₊] with n hn
+    filter_upwards [eventually_ge_atTop ⌈‖n1Density hP L x‖⌉₊] with n hn
     exact (Set.indicator_of_mem
-      (show x ∈ {x | ‖N1_density hP L x‖ ≤ n} from Nat.ceil_le.1 hn) _).symm
-  have hgLp : eLpNorm (N1_density hP L) (ENNReal.ofReal (p / (p - 1))) μ ≤
+      (show x ∈ {x | ‖n1Density hP L x‖ ≤ n} from Nat.ceil_le.1 hn) _).symm
+  have hgLp : eLpNorm (n1Density hP L) (ENNReal.ofReal (p / (p - 1))) μ ≤
       ENNReal.ofReal ‖L‖ :=
     (Lp.eLpNorm_lim_le_liminf_eLpNorm (fun n => (hgn_meas n).aestronglyMeasurable) _
       hg_meas.aestronglyMeasurable (ae_of_all _ hconv)).trans
       (liminf_le_of_frequently_le' (Frequently.of_forall hbound_e))
-  have hgmem : MemLp (N1_density hP L) (ENNReal.ofReal (p / (p - 1))) μ :=
+  have hgmem : MemLp (n1Density hP L) (ENNReal.ofReal (p / (p - 1))) μ :=
     hgLp.trans_lt ENNReal.ofReal_lt_top
   have hrep : ∀ f : Lp E (ENNReal.ofReal p) μ,
       L f = ∫ x, inner ℝ (hgmem.toLp _ x) (f x) ∂μ :=
-    N1_eq_pairing hP L (hgmem.toLp _) (N1_density hP L) MeasurableSet.univ
+    N1_eq_pairing hP L (hgmem.toLp _) (n1Density hP L) MeasurableSet.univ
       (by rw [Set.indicator_univ]; exact hgmem.coeFn_toLp)
       (fun s hs c => by rw [Set.univ_inter]; exact N1_apply_indicator hP L hs c)
   refine ⟨hgmem.toLp _, hrep, le_antisymm ?_ ?_⟩

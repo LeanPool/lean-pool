@@ -171,7 +171,7 @@ theorem eq_sinks {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
               (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})) -
               ∫ x, φ (x : Fin n → ℝ) ∂ςp)
     -- `ς_ℓ^-`: the measure of `lem_level` for `(a⁻, -ū)`, with `-m_k`, `-ū̃`, `-m_*`
-    (ςm : Measure ↥(P.carrier Ω)) [IsFiniteMeasure ςm]
+    (ςm : Measure ↥(P.carrier Ω))
     (_hςm : ςm Set.univ ≤ ENNReal.ofReal M₀ ∧
       (∀ E : Set ↥(P.carrier Ω), MeasurableSet E → IsPolar p (Subtype.val '' E) → ςm E = 0) ∧
       ςm {x | -ut (x : Fin n → ℝ) < ℓ} = 0 ∧

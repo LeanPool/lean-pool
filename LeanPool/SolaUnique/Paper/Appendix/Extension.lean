@@ -178,7 +178,7 @@ private theorem extension_chart_pieces {k m : ℕ} {p : ℝ} [Fact (1 ≤ p)]
       Set (Fin (k + 1) → ℝ)) ∩ {y | y (Fin.last k) = 0}) =
         (Ψ j).target ∩ frontier (Ω : Set (Fin (k + 1) → ℝ))) :
     let T (j : Fin m) : Opens (Fin (k + 1) → ℝ) := ⟨(Ψ j).target, (Ψ j).open_target⟩
-    let ψ (j : Fin m) (x : Fin (k + 1) → ℝ) := Ψ j (X8_absLast ((Ψ j).symm x))
+    let ψ (j : Fin m) (x : Fin (k + 1) → ℝ) := Ψ j (x8AbsLast ((Ψ j).symm x))
     ∃ P : ∀ j, SobolevSpace Ω p →L[ℝ] SobolevSpace (T j) p,
       (∀ j w, (P j w).value =ᵐ[volume.restrict (T j : Set (Fin (k + 1) → ℝ))]
         fun x => w.value (ψ j x)) ∧
@@ -202,8 +202,8 @@ private theorem extension_chart_pieces {k m : ℕ} {p : ℝ} [Fact (1 ≤ p)]
     (congrArg (fun S : Set (Fin (k + 1) → ℝ) => ⇑(Ψ j) '' (S ∩ {y | y (Fin.last k) = 0}))
       (hsource j)).trans (hzero j)
   have habs (j : Fin m) (y : Fin (k + 1) → ℝ) (hy : y ∈ (Ψ j).source) :
-      X8_absLast y ∈ (Ψ j).source :=
-    (congrArg (fun S => X8_absLast y ∈ S) (hsource j)).mpr
+      x8AbsLast y ∈ (Ψ j).source :=
+    (congrArg (fun S => x8AbsLast y ∈ S) (hsource j)).mpr
       (X8_absLast_box ((congrArg (fun S => y ∈ S) (hsource j)).mp hy))
   have hR (j : Fin m) : reflectLast ⁻¹' (Ψ j).source = (Ψ j).source :=
     (congrArg (fun S => reflectLast ⁻¹' S) (hsource j)).trans
@@ -301,7 +301,7 @@ private theorem extension_with_interior {k m : ℕ} {p : ℝ} [Fact (1 ≤ p)]
     let U : Option (Fin m) → Opens (Fin (k + 1) → ℝ) :=
       fun i => i.elim U₀ (fun j => ⟨(Ψ j).target, (Ψ j).open_target⟩)
     let fold : Option (Fin m) → (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) :=
-      fun i => i.elim id (fun j x => Ψ j (X8_absLast ((Ψ j).symm x)))
+      fun i => i.elim id (fun j x => Ψ j (x8AbsLast ((Ψ j).symm x)))
     ∃ (ζ : Option (Fin m) → (Fin (k + 1) → ℝ) → ℝ) (N : Opens (Fin (k + 1) → ℝ))
       (E : SobolevSpace Ω p →L[ℝ] SobolevSpace (⊤ : Opens (Fin (k + 1) → ℝ)) p),
       (∀ i, ContDiff ℝ ∞ (ζ i) ∧ HasCompactSupport (ζ i) ∧ tsupport (ζ i) ⊆ U i ∧
@@ -323,7 +323,7 @@ private theorem extension_with_interior {k m : ℕ} {p : ℝ} [Fact (1 ≤ p)]
               ≤ b) ∧
           (∀ᵐ x ∂volume, min a 0 ≤ (E w).value x ∧ (E w).value x ≤ max b 0) := by
   let U (j : Fin m) : Opens (Fin (k + 1) → ℝ) := ⟨(Ψ j).target, (Ψ j).open_target⟩
-  let ψ (j : Fin m) (x : Fin (k + 1) → ℝ) := Ψ j (X8_absLast ((Ψ j).symm x))
+  let ψ (j : Fin m) (x : Fin (k + 1) → ℝ) := Ψ j (x8AbsLast ((Ψ j).symm x))
   have hpieces := @extension_chart_pieces k m p ‹Fact (1 ≤ p)› Ω Ψ hcov hsource hlips hplus hzero
   rcases hpieces with ⟨Pchart, hPchart, hmapsChart, hfixChart, hcontChart, hnullChart, hfr⟩
   exact @extension_add_interior (k + 1) m p ‹Fact (1 ≤ p)› Ω U₀ hC hU₀ U ψ hcover
@@ -331,7 +331,7 @@ private theorem extension_with_interior {k m : ℕ} {p : ℝ} [Fact (1 ≤ p)]
 
 /-- `eq:extension`. The same reflected, weighted extension serves all
 Sobolev inputs. The boundary charts are given, as in the manuscript; `eq_charts` provides them.
-The index `none` is the interior patch. In each boundary chart, `X8_absLast` leaves
+The index `none` is the interior patch. In each boundary chart, `x8AbsLast` leaves
 the upper half and the face fixed and uses `reflectLast` on the lower half. The a.e. formula is
 independent of the representative used on the domain. -/
 theorem eq_extension {k : ℕ} {p : ℝ} (Ω : Opens (Fin (k + 1) → ℝ))
@@ -355,7 +355,7 @@ theorem eq_extension {k : ℕ} {p : ℝ} (Ω : Opens (Fin (k + 1) → ℝ))
       let U : Option (Fin m) → Opens (Fin (k + 1) → ℝ) :=
         fun i => i.elim U₀ (fun j => ⟨(Ψ j).target, (Ψ j).open_target⟩)
       let fold : Option (Fin m) → (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) :=
-        fun i => i.elim id (fun j x => Ψ j (X8_absLast ((Ψ j).symm x)))
+        fun i => i.elim id (fun j x => Ψ j (x8AbsLast ((Ψ j).symm x)))
       closure (Ω : Set (Fin (k + 1) → ℝ)) ⊆ ⋃ i, (U i : Set (Fin (k + 1) → ℝ)) ∧
       ∃ (ζ : Option (Fin m) → (Fin (k + 1) → ℝ) → ℝ) (N : Opens (Fin (k + 1) → ℝ))
         (E : SobolevSpace Ω p →L[ℝ] SobolevSpace (⊤ : Opens (Fin (k + 1) → ℝ)) p),

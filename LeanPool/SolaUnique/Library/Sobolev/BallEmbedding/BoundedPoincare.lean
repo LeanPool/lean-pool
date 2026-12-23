@@ -160,7 +160,7 @@ theorem E5_eLpNorm_le_of_coord {n : ℕ} {φ : (Fin n → ℝ) → ℝ} {k : Wit
 
 /-- The classes of tests form a linear subspace: every element of their span is a test class. -/
 theorem E5_mem_of_mem_span {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
-    [Fact (1 ≤ r)] {w : SobolevSpace D r}
+    {w : SobolevSpace D r}
     (hw : w ∈ Submodule.span ℝ {w : SobolevSpace D r | ∃ φ : (Fin n → ℝ) → ℝ,
       ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (D : Set (Fin n → ℝ)) ∧
       w.value =ᵐ[volume.restrict (D : Set (Fin n → ℝ))] φ ∧

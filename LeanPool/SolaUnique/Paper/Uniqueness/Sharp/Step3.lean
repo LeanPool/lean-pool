@@ -36,7 +36,7 @@ import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
 open MeasureTheory Set Filter Topology
 open scoped BoundedContinuousFunction ContDiff
 
-namespace PLaplace.Paper.lem_sharp
+namespace PLaplace.Paper.lemSharp
 
 /-- Inclusion of the spatial domain in the measure carrier of either boundary problem. -/
 def carrierInclusion {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ)) :
@@ -54,7 +54,7 @@ noncomputable def measureAtHeight {n : ℕ} {P : Problem} {Ω : TopologicalSpace
   μd.restrict (toMeasurable μd.totalVariation {x | |ut (x : Fin n → ℝ)| < k}) +
     (((S true true k - S false true k) - (S true false k - S false false k)).map
       (carrierInclusion P Ω)) -
-    ((lem_slicing.domainVolume Ω).withDensityᵥ (fun x : Ω => if k ≤ |u x| then f x else 0)).map
+    ((lemSlicing.domainVolume Ω).withDensityᵥ (fun x : Ω => if k ≤ |u x| then f x else 0)).map
       (carrierInclusion P Ω)
 
 /-- Test functions used in the cutoff calculation at a sharp height. -/
@@ -64,7 +64,7 @@ def IsSharpSmoothTest {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin 
   | .dirichlet => Problem.dirichlet.IsSmoothTest Ω φ
   | .neumann => IsC1OnClosure Ω φ
 
-end PLaplace.Paper.lem_sharp
+end PLaplace.Paper.lemSharp
 
 end
 
@@ -73,7 +73,7 @@ public section
 open MeasureTheory Set Filter Topology
 open scoped BoundedContinuousFunction ContDiff
 
-namespace PLaplace.Paper.lem_sharp
+namespace PLaplace.Paper.lemSharp
 
 private theorem measurableEmbedding_carrierInclusion {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) :
@@ -101,7 +101,7 @@ private theorem integrable_signed_test {X : Type*} [TopologicalSpace X] [Measura
   exact φ.integrable (μ := s.totalVariation)
 
 private theorem density_action {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
-    [OpensMeasurableSpace X] {m : Measure X} [IsFiniteMeasure m] {f : X → ℝ}
+    [OpensMeasurableSpace X] {m : Measure X} {f : X → ℝ}
     (hf : Integrable f m) (φ : X →ᵇ ℝ) :
     ∫ᵛ x, φ x ∂<•m.withDensityᵥ f = ∫ x, f x * φ x ∂m := by
   have hp := hf.aestronglyMeasurable.aemeasurable.ennreal_ofReal
@@ -162,7 +162,7 @@ private theorem measure_at_height_action {n : ℕ} {P : Problem}
   classical
   intro m δ
   have hm : IsFiniteMeasure m := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
-  let d := lem_slicing.domainVolume Ω
+  let d := lemSlicing.domainVolume Ω
   have hemb := MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
   have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) d m :=
     ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
@@ -330,7 +330,7 @@ private theorem smooth_at_height {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
       IntegrableOn (fun x => dot (if i then B x (Du x) else WithLp.ofLp (Gℒ x)) (Du x))
         {x | |u x| < t} (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hSlice : ∀ (i s : Bool) k, k ∈ Ioi (0 : ℝ) \ Z → ∀ φ : Ω →ᵇ ℝ,
-      Tendsto (lem_slicing.stripAverage (lem_slicing.domainVolume Ω)
+      Tendsto (lemSlicing.stripAverage (lemSlicing.domainVolume Ω)
         (fun x : Ω => (if s then 1 else -1) * u x)
         (fun x => φ x * dot (if i then B x (Du x) else WithLp.ofLp (Gℒ x)) (Du x)) k)
         (𝓝[>] 0) (𝓝 (∫ᵛ x, φ x ∂<•(S i s k))))
@@ -399,7 +399,7 @@ private theorem smooth_at_height {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
     (memLp_one_iff_integrable.1 (hφBdd.mul (memLp_one_iff_integrable.2 hf))).congr
       (ae_of_all _ fun _ => mul_comm _ _)
   have hJi : Integrable J m := hBi.sub (hdi.add hGi)
-  let strip (i s : Bool) := lem_slicing.stripAverage (lem_slicing.domainVolume Ω)
+  let strip (i s : Bool) := lemSlicing.stripAverage (lemSlicing.domainVolume Ω)
     (fun x : Ω => (if s then 1 else -1) * u x)
     (fun x => φΩ x * dot (if i then B x (Du x) else WithLp.ofLp (Gℒ x)) (Du x)) k
   let a (i s : Bool) := ∫ᵛ x, φΩ x ∂<•(S i s k)
@@ -758,7 +758,7 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       IntegrableOn (fun x => dot (if i then B x (Du x) else WithLp.ofLp (Gℒ x)) (Du x))
         {x | |u x| < t} (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hSlice : ∀ (i s : Bool) k, k ∈ Ioi (0 : ℝ) \ Z → ∀ φ : Ω →ᵇ ℝ,
-      Tendsto (lem_slicing.stripAverage (lem_slicing.domainVolume Ω)
+      Tendsto (lemSlicing.stripAverage (lemSlicing.domainVolume Ω)
         (fun x : Ω => (if s then 1 else -1) * u x)
         (fun x => φ x * dot (if i then B x (Du x) else WithLp.ofLp (Gℒ x)) (Du x)) k)
         (𝓝[>] 0) (𝓝 (∫ᵛ x, φ x ∂<•(S i s k)))) :
@@ -811,6 +811,6 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     k hk hkZ hkD hkU w hw Fw hFw' Lk hcor
   exact energy_from_smooth P Ω hΩb hΩL p B (α k) Fw (Lk k) w hFw' hmain
 
-end PLaplace.Paper.lem_sharp
+end PLaplace.Paper.lemSharp
 
 end

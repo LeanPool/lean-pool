@@ -25,7 +25,7 @@ open Filter Topology Set
 variable {n : ℕ}
 
 /-- Uniqueness: two graph elements that are both the product `η w` are equal. -/
-theorem eq_of_isMulOf {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem eq_of_isMulOf {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {η : (Fin n → ℝ) → ℝ} {H : (Fin n → ℝ) → (Fin n → ℝ)} {w z z' : SobolevSpace Ω r}
     (hz : IsMulOf η H w z) (hz' : IsMulOf η H w z') : z = z' := by
   apply Subtype.ext

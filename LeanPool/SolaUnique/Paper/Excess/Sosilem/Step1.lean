@@ -361,7 +361,7 @@ private theorem energy_pieces_exhaustion {n : ℕ} {B : Opens (Fin n → ℝ)} {
     rw [hdp _ (hT.preimage measurable_subtype_coe) hpol',
       hdm _ (hT.preimage measurable_subtype_coe) hpol', add_zero]
   let : IsFiniteMeasure (σ.map Subtype.val) := Measure.isFiniteMeasure_map σ Subtype.val
-  obtain ⟨E, C, hEm, hE, hfull, hC⟩ := energylem_pieces p hp hpn (σ.map Subtype.val) hσ
+  obtain ⟨E, C, hEm, hE, hfull, hC⟩ := energylemPieces p hp hpn (σ.map Subtype.val) hσ
   let E' (m : ℕ) := (Subtype.val : B → Fin n → ℝ) ⁻¹' E m
   obtain ⟨Z, hZ⟩ := exists_zeroExtension B p
   have hEp (m : ℕ) : IsEnergyMeasure .dirichlet B hB p (ϖp.restrict (E' m)).toSignedMeasure :=

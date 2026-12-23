@@ -60,7 +60,7 @@ theorem RR4_sobolev_test {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     ∃ (s : NNReal) (C : ENNReal), p < s ∧ C ≠ ⊤ ∧ ∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ →
       HasCompactSupport φ → tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) →
       eLpNorm φ (s : ENNReal) (volume.restrict (Ω : Set (Fin n → ℝ))) ≤
-        C * eLpNorm (RR4_D φ) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
+        C * eLpNorm (rr4D φ) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have hp0 : 0 < p := by linarith
@@ -116,7 +116,7 @@ theorem RR4_sobolev_test {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     exact one_div_le_one_div_of_le (by rw [hr]; positivity) hrp
   intro φ hφ hc hsupp
   have hφ1 : ContDiff ℝ 1 φ := hφ.of_le (by simp)
-  have hDm : AEStronglyMeasurable (RR4_D φ) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+  have hDm : AEStronglyMeasurable (rr4D φ) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (continuous_smoothGradient hφ).aestronglyMeasurable
   have hGNS := eLpNorm_le_eLpNorm_fderiv_of_le (volume : Measure (Fin n → ℝ)) (F := ℝ) hφ1
     ((subset_tsupport φ).trans hsupp) hr1 hrn hrs hΩ
@@ -130,7 +130,7 @@ theorem RR4_sobolev_test {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       ((support_fderiv_subset ℝ).trans hsupp)).symm
   -- the operator norm of the derivative and the gradient
   have h3 : eLpNorm (fderiv ℝ φ) (r : ENNReal) (volume.restrict (Ω : Set (Fin n → ℝ))) ≤
-      (n : NNReal) • eLpNorm (RR4_D φ) (r : ENNReal) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
+      (n : NNReal) • eLpNorm (rr4D φ) (r : ENNReal) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     refine eLpNorm_le_nnreal_smul_eLpNorm_of_ae_le_mul
       (hφ.continuous_fderiv (by simp)).aestronglyMeasurable (Eventually.of_forall fun x => ?_) _
     rw [← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnNorm, coe_nnNorm, NNReal.coe_natCast]
@@ -143,15 +143,15 @@ theorem RR4_sobolev_test {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   rw [ENNReal.coe_toReal, ENNReal.toReal_ofReal hp0.le] at h4
   calc eLpNorm φ (s : ENNReal) (volume.restrict (Ω : Set (Fin n → ℝ)))
       ≤ Cg * eLpNorm (fderiv ℝ φ) (r : ENNReal) volume := h1.trans hGNS
-    _ ≤ Cg * ((n : NNReal) • eLpNorm (RR4_D φ) (r : ENNReal)
+    _ ≤ Cg * ((n : NNReal) • eLpNorm (rr4D φ) (r : ENNReal)
           (volume.restrict (Ω : Set (Fin n → ℝ)))) := by
         rw [h2]
         gcongr
-    _ ≤ Cg * ((n : NNReal) • (eLpNorm (RR4_D φ) (ENNReal.ofReal p)
+    _ ≤ Cg * ((n : NNReal) • (eLpNorm (rr4D φ) (ENNReal.ofReal p)
           (volume.restrict (Ω : Set (Fin n → ℝ))) * V ^ (1 / (r : ℝ) - 1 / p))) := by
         gcongr
     _ = (Cg : ENNReal) * (n : ENNReal) * V ^ (1 / (r : ℝ) - 1 / p) *
-          eLpNorm (RR4_D φ) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
+          eLpNorm (rr4D φ) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
         rw [ENNReal.smul_def, smul_eq_mul, ENNReal.coe_natCast]
         ring
 
@@ -178,7 +178,7 @@ theorem RR4_sobolev_zero {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       C * eLpNorm (⇑(y m).grad) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     intro m
     obtain ⟨φ, hφ, hc, hs, hval, hgrad⟩ := hyS m
-    have hvg : ⇑(y m).grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] RR4_D φ := by
+    have hvg : ⇑(y m).grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] rr4D φ := by
       filter_upwards [hgrad] with x hx
       exact WithLp.ofLp_injective _ (hx.trans (ofLp_smoothGradient φ x).symm)
     rw [eLpNorm_congr_ae hval, eLpNorm_congr_ae hvg]

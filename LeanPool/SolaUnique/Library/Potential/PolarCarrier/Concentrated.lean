@@ -149,8 +149,8 @@ theorem concentrated_measure_finite_value_eq_zero {n : ℕ} (p : ℝ) [Fact (1 �
     (hb : Positive.StructureOn Q p ν Λ b)
     (hm : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
       0 < dot (b x ξ - b x η) (ξ - η))
-    (u : (Fin n → ℝ) → EReal) (μ μd μc : Measure Q) [IsLocallyFiniteMeasure μd]
-    [IsLocallyFiniteMeasure μc] (hu : Positive.IsSuperharmonic Q p b u)
+    (u : (Fin n → ℝ) → EReal) (μ μd μc : Measure Q)
+    (hu : Positive.IsSuperharmonic Q p b u)
     (hμ : Positive.IsRieszMeasure Q b u μ)
     (hs : μ = μd + μc ∧
       (∀ A : Set (Fin n → ℝ), A ⊆ (Q : Set (Fin n → ℝ)) → MeasurableSet A → IsPolar p A →

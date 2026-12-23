@@ -22,7 +22,7 @@ public section
 
 open MeasureTheory
 
-namespace PLaplace.Paper.lem_sharp
+namespace PLaplace.Paper.lemSharp
 
 /-- `lem:sharp#step1`. On either test space each load is the sum of an
 `Lᵖ'` value pairing and an `Lᵖ'` gradient pairing. The Dirichlet value density is zero. -/
@@ -101,6 +101,6 @@ theorem step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       (N3_integrable_inner G w.grad)]
     simp only [Real.inner_apply]
 
-end PLaplace.Paper.lem_sharp
+end PLaplace.Paper.lemSharp
 
 end

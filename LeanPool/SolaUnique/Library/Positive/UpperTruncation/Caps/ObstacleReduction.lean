@@ -34,7 +34,7 @@ in a fixed interval `[m, M]` on `D`, converging pointwise on `D` to `v`. For a c
 `v = min(u, k)` of a superharmonic `u`, the proof constructs `h_j` as obstacle solutions on a ball
 with the Lipschitz obstacles of `PLaplace.exists_lipschitz_approx_cap`
 `UT2_hasApproxFromBelow_of_obstacle`. -/
-@[expose] def UT2_HasApproxFromBelow {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
+@[expose] def ut2HasApproxFromBelow {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (v : (Fin n → ℝ) → ℝ) : Prop :=
   ∀ x ∈ (Q : Set (Fin n → ℝ)), ∃ D : TopologicalSpace.Opens (Fin n → ℝ),
     x ∈ D ∧ (D : Set (Fin n → ℝ)) ⊆ Q ∧
@@ -53,7 +53,7 @@ theorem UT2_isSupersolution_of_hasApproxFromBelow {n : ℕ}
     (hp : 2 < p ∧ p < (n : ℝ)) (hνΛ : 0 < ν ∧ ν ≤ Λ) (hb : StructureOn Q p ν Λ b)
     (hm : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
       0 < dot (b x ξ - b x η) (ξ - η))
-    {v : (Fin n → ℝ) → ℝ} (happrox : UT2_HasApproxFromBelow Q p b v) :
+    {v : (Fin n → ℝ) → ℝ} (happrox : ut2HasApproxFromBelow Q p b v) :
     ∃ G : (Fin n → ℝ) → (Fin n → ℝ), IsSupersolution Q p b v G := by
   refine UT2_isSupersolution_of_local (by linarith [hp.1]) fun x hx => ?_
   obtain ⟨D, hxD, hDQ, h, H, m, M, hsup, hle, hbd, hlim⟩ := happrox x hx
@@ -70,7 +70,7 @@ every point of `Q` there is a closed ball in `Q` on which, for every Lipschitz o
 obstacle problem with boundary values `ψ` has a solution `h`: a weak supersolution in the open
 ball, continuous on the closed ball, above `ψ` there, equal to `ψ` (at most `ψ`) on the sphere,
 and a weak solution on every open subset of the ball where `h > ψ`. -/
-@[expose] def UT2_ObstacleSolvable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
+@[expose] def ut2ObstacleSolvable {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) : Prop :=
   ∀ x ∈ (Q : Set (Fin n → ℝ)), ∃ r : ℝ, 0 < r ∧ Metric.closedBall x r ⊆ (Q : Set (Fin n → ℝ)) ∧
     ∀ ψ : (Fin n → ℝ) → ℝ, (∃ K : NNReal, LipschitzWith K ψ) →
@@ -88,7 +88,7 @@ Around every point of `Q` there is a closed ball in `Q` on which, for every Lips
 `ψ`, there is `h ∈ W^{1,p}_loc` of the open ball, continuous on the closed ball, above `ψ` there,
 at most `ψ` on the sphere, satisfying the variational inequality `∫ b(x, Dh) · Dφ ≥ 0` for every
 smooth `φ` with compact support in the open ball such that `h + φ ≥ ψ`. -/
-@[expose] def UT2_ObstacleSolvableVI {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
+@[expose] def ut2ObstacleSolvableVI {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) : Prop :=
   ∃ hp : 1 ≤ p, ∀ x ∈ (Q : Set (Fin n → ℝ)), ∃ r : ℝ, 0 < r ∧
     Metric.closedBall x r ⊆ (Q : Set (Fin n → ℝ)) ∧
@@ -104,12 +104,12 @@ smooth `φ` with compact support in the open ball such that `h + φ ≥ ψ`. -/
               (volume.restrict (Metric.ball x r)) ∧
             0 ≤ ∫ y in Metric.ball x r, dot (b y (H y)) (fun i => fderiv ℝ φ y (Pi.single i 1))
 
-/-- **From the variational inequality to `UT2_ObstacleSolvable`.** Each continuous solution of the
+/-- **From the variational inequality to `ut2ObstacleSolvable`.** Each continuous solution of the
 variational inequality is a supersolution and a solution where it lies strictly above the
 obstacle (`PLaplace.obstacleSolvable_of_VI_sol`). -/
 theorem UT2_obstacleSolvable_of_VI {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (hVI : UT2_ObstacleSolvableVI Q p b) :
-    UT2_ObstacleSolvable Q p b := by
+    {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (hVI : ut2ObstacleSolvableVI Q p b) :
+    ut2ObstacleSolvable Q p b := by
   obtain ⟨hp, hVI⟩ := hVI
   intro x hx
   obtain ⟨r, hr, hrQ, hsolve⟩ := hVI x hx
@@ -120,7 +120,7 @@ theorem UT2_obstacleSolvable_of_VI {n : ℕ} {Q : TopologicalSpace.Opens (Fin n 
   exact ⟨h, H, hsupB, hcont, hge, hbdry, hsol⟩
 
 /-- **Steps 3–4 from the solvability of the obstacle problem.** If the obstacle problem is
-solvable on small balls (`UT2_ObstacleSolvable`), every real cap of a superharmonic `u` has the
+solvable on small balls (`ut2ObstacleSolvable`), every real cap of a superharmonic `u` has the
 approximation property: the obstacle solutions `h_j` for the Lipschitz obstacles `ψ_j ↑ min(u, k)`
 of `PLaplace.exists_lipschitz_approx_cap` lie between `ψ_j` and the cap (`PLaplace.le_of_contact`,
 with the
@@ -128,8 +128,8 @@ cap superharmonic by `PLaplace.isSuperharmonic_min`), so they converge to the ca
 theorem UT2_hasApproxFromBelow_of_obstacle {n : ℕ} (hn : 0 < n)
     {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} {u : (Fin n → ℝ) → EReal}
-    (hu : IsSuperharmonic Q p b u) (k : ℝ) (hobs : UT2_ObstacleSolvable Q p b) :
-    UT2_HasApproxFromBelow Q p b (fun x => (min (u x) (k : EReal)).toReal) := by
+    (hu : IsSuperharmonic Q p b u) (k : ℝ) (hobs : ut2ObstacleSolvable Q p b) :
+    ut2HasApproxFromBelow Q p b (fun x => (min (u x) (k : EReal)).toReal) := by
   have hv := PLaplace.isSuperharmonic_min hn hu k
   have hbot : ∀ x ∈ (Q : Set (Fin n → ℝ)), u x ≠ ⊥ := hu.2.2.1
   have hne : ∀ x ∈ (Q : Set (Fin n → ℝ)), min (u x) (k : EReal) ≠ ⊥ := fun x hx =>
@@ -168,7 +168,7 @@ theorem UT2_hasApproxFromBelow_of_obstacle {n : ℕ} (hn : 0 < n)
     tendsto_const_nhds (fun j => hge j y (Metric.ball_subset_closedBall hy)) (fun j => hle j y hy)
 
 /-- **The target from the solvability of the obstacle problem.** Under the hypotheses of
-`super_upperCap_of_bSuper` and `UT2_ObstacleSolvable Q p b`, every real cap of a superharmonic
+`super_upperCap_of_bSuper` and `ut2ObstacleSolvable Q p b`, every real cap of a superharmonic
 `u` is a weak supersolution in `Q`. -/
 theorem UT2_super_upperCap_of_obstacle {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
     {p ν Λ : ℝ} {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
@@ -176,7 +176,7 @@ theorem UT2_super_upperCap_of_obstacle {n : ℕ} {Q : TopologicalSpace.Opens (Fi
     (hm : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
       0 < dot (b x ξ - b x η) (ξ - η))
     {u : (Fin n → ℝ) → EReal} (hu : IsSuperharmonic Q p b u) (k : ℝ)
-    (hobs : UT2_ObstacleSolvable Q p b) :
+    (hobs : ut2ObstacleSolvable Q p b) :
     ∃ G : (Fin n → ℝ) → (Fin n → ℝ),
       IsSupersolution Q p b (fun x => (min (u x) (k : EReal)).toReal) G := by
   have hn : 0 < n := by
@@ -186,7 +186,7 @@ theorem UT2_super_upperCap_of_obstacle {n : ℕ} {Q : TopologicalSpace.Opens (Fi
     (UT2_hasApproxFromBelow_of_obstacle hn hu k hobs)
 
 /-- **The target from the variational obstacle problem.** Under the hypotheses of
-`super_upperCap_of_bSuper` and `UT2_ObstacleSolvableVI Q p b` (continuous solutions of the
+`super_upperCap_of_bSuper` and `ut2ObstacleSolvableVI Q p b` (continuous solutions of the
 obstacle variational inequality on small balls), every real cap of a superharmonic `u` is a weak
 supersolution in `Q`. -/
 theorem UT2_super_upperCap_of_obstacleVI {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)}
@@ -195,7 +195,7 @@ theorem UT2_super_upperCap_of_obstacleVI {n : ℕ} {Q : TopologicalSpace.Opens (
     (hm : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
       0 < dot (b x ξ - b x η) (ξ - η))
     {u : (Fin n → ℝ) → EReal} (hu : IsSuperharmonic Q p b u) (k : ℝ)
-    (hobs : UT2_ObstacleSolvableVI Q p b) :
+    (hobs : ut2ObstacleSolvableVI Q p b) :
     ∃ G : (Fin n → ℝ) → (Fin n → ℝ),
       IsSupersolution Q p b (fun x => (min (u x) (k : EReal)).toReal) G :=
   UT2_super_upperCap_of_obstacle hp hνΛ hb hm hu k (UT2_obstacleSolvable_of_VI hobs)
@@ -209,11 +209,11 @@ ball, `w ≥ 0` a.e., `∫ b(x, Dψ + Dw) · (Dz - Dw) ≥ 0` for all `z ∈ W^{
 has a representative continuous on the closed ball, above `ψ` there and at most `ψ` on the
 sphere. Solutions exist (`PLaplace.exists_obstacle_VI`); this asks for their interior and boundary
 continuity. -/
-@[expose] def UT2_ObstacleRegular {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
+@[expose] def ut2ObstacleRegular {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     [Fact (1 ≤ p)] (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) : Prop :=
   PLaplace.ObstacleRegular Q p b
 
-/-- **From regularity to the variational obstacle problem.** With `UT2_ObstacleRegular`, the
+/-- **From regularity to the variational obstacle problem.** With `ut2ObstacleRegular`, the
 solution `ψ + w` of `PLaplace.exists_obstacle_VI` (with `F0 = Dψ` on the ball) has a continuous
 representative `h`, which solves the variational inequality against smooth admissible tests
 `PLaplace.obstacleVI_of_sol`. -/
@@ -223,7 +223,7 @@ theorem UT2_obstacleSolvableVI_of_regular {n : ℕ} (hn : 1 ≤ n)
     (hb : StructureOn Q p ν Λ b)
     (hmono : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ,
       0 ≤ dot (b x ξ - b x η) (ξ - η))
-    (hreg : UT2_ObstacleRegular Q p b) : UT2_ObstacleSolvableVI Q p b := by
+    (hreg : ut2ObstacleRegular Q p b) : ut2ObstacleSolvableVI Q p b := by
   have hp1 : 1 < p := by linarith
   refine ⟨Fact.out, fun x hx => ?_⟩
   obtain ⟨r, hr, hrQ, hsolve⟩ := hreg x hx
@@ -242,7 +242,7 @@ theorem UT2_obstacleSolvableVI_of_regular {n : ℕ} (hn : 1 ≤ n)
   exact ⟨h, H, hjet, hcont, hge, hbdry, hvi'⟩
 
 /-- **The target from the regularity of obstacle solutions.** Under the hypotheses of
-`super_upperCap_of_bSuper` and `UT2_ObstacleRegular Q p b` (continuity, up to the sphere, of the
+`super_upperCap_of_bSuper` and `ut2ObstacleRegular Q p b` (continuity, up to the sphere, of the
 obstacle solutions that `PLaplace.exists_obstacle_VI` provides), every real cap of a superharmonic
 `u`
 is a weak supersolution in `Q`. -/
@@ -252,7 +252,7 @@ theorem UT2_super_upperCap_of_regular {n : ℕ} {Q : TopologicalSpace.Opens (Fin
     (hm : ∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
       0 < dot (b x ξ - b x η) (ξ - η))
     {u : (Fin n → ℝ) → EReal} (hu : IsSuperharmonic Q p b u) (k : ℝ)
-    (hreg : UT2_ObstacleRegular Q p b) :
+    (hreg : ut2ObstacleRegular Q p b) :
     ∃ G : (Fin n → ℝ) → (Fin n → ℝ),
       IsSupersolution Q p b (fun x => (min (u x) (k : EReal)).toReal) G := by
   have hn : 1 ≤ n := by

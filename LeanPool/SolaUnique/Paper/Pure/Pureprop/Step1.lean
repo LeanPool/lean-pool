@@ -64,6 +64,7 @@ private theorem carrier_measurable (P : Problem) : MeasurableSet (P.carrier Ω) 
   · exact Ω.isOpen.measurableSet
   · exact isClosed_closure.measurableSet
 
+omit [Fact (1 ≤ p)] in
 private theorem exists_sobolev_smooth_value
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ ∞ φ) :

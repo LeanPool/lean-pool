@@ -193,6 +193,7 @@ private theorem reference_subcritical_bound (hb : Bornology.IsBounded (Ω : Set 
       ⟨(ENNReal.mul_ne_top ENNReal.ofReal_ne_top hd).lt_top,
         (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hd).lt_top⟩⟩
 
+omit [Fact (1 ≤ p)] in
 private theorem reference_flux_bound (hb : Bornology.IsBounded (Ω : Set X))
     {hp : 2 < p} {hpn : p < n} {ν Λ : ℝ} {hν : 0 < ν} {hνΛ : ν < Λ}
     {B : X → X → X} (hB : IsCaratheodory Ω B)

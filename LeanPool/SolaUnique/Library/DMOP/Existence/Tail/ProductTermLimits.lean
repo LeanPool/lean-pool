@@ -598,7 +598,7 @@ theorem DE1_tendsto_singular {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
     {ρ : ℕ → (Fin n → ℝ) → NNReal} (hρm : ∀ j, Measurable (ρ j))
     (hi : ∀ j, Integrable (fun x => (ρ j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     {μ₀ : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)}
-    (hlim : Tendsto (fun j => DE1_densityMeasure (ρ j) (hi j)) atTop (𝓝 μ₀))
+    (hlim : Tendsto (fun j => de1DensityMeasure (ρ j) (hi j)) atTop (𝓝 μ₀))
     {w : ℕ → (Fin n → ℝ) → ℝ} (hwm : ∀ j, Measurable (w j)) {M : ℝ}
     (hconc : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
       {x | w j x < M}.indicator (fun x => (ρ j x : ℝ)) x) atTop (𝓝 0))

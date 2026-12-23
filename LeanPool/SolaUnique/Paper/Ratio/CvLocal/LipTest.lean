@@ -71,7 +71,7 @@ private theorem lip_mollification {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
     simpa using (hW i χ hχ hχc (by simp)).2.2
   refine ⟨K, L, φs, hc.cthickening, hδQ, fun _ hx => Metric.self_subset_cthickening _ hx,
     ?_, fun j x => by
-      simpa only [Real.norm_eq_abs, X9_conv, φs] using
+      simpa only [Real.norm_eq_abs, x9Conv, φs] using
         X9_abs_conv_le (j + N) (Eventually.of_forall fun x => by
           simpa only [Real.norm_eq_abs] using hL x) x, hL, ?_, ?_, hG, ?_⟩
   · intro j
@@ -83,7 +83,7 @@ private theorem lip_mollification {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
     exact (ContDiffBump.convolution_tendsto_right_of_continuous hr hφ.continuous x).comp hshift
   · intro j x i
     rw [hgrad]
-    simpa only [Real.norm_eq_abs, X9_conv] using
+    simpa only [Real.norm_eq_abs, x9Conv] using
       X9_abs_conv_le (j + N) (Eventually.of_forall fun x => by
         simpa only [Real.norm_eq_abs] using hG x i) x
   · refine ae_all_iff.2 fun i => ?_

@@ -28,7 +28,7 @@ public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 open Filter MeasureTheory Topology
 open scoped ContDiff
 
-namespace PLaplace.Paper.prop_separated
+namespace PLaplace.Paper.propSeparated
 
 /-- Euclidean distance to a set, with infinite distance to the empty set. -/
 noncomputable abbrev distanceTo {n : ℕ} (x : Fin n → ℝ) (A : Set (Fin n → ℝ)) : ENNReal :=
@@ -94,7 +94,7 @@ structure AdaptedCover {d : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin
 
 /-- The prescribed strong limits in the separated-data setup. -/
 abbrev StrongLimits {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n) (U : Fin 2 → ℕ → SobolevSpace Ω p)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n) (U : Fin 2 → ℕ → SobolevSpace Ω p)
     (u : Fin 2 → (Fin n → ℝ) → ℝ) (G : Fin 2 → (Fin n → ℝ) → (Fin n → ℝ)) : Prop :=
   ∀ ι, ∀ (s : ℝ) (hs : 1 ≤ s), s < sStar n p hp hpn →
     MemSobolev Ω s hs (u ι) (G ι) ∧
@@ -104,7 +104,7 @@ abbrev StrongLimits {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       (volume.restrict (Ω : Set (Fin n → ℝ)))) atTop (𝓝 0)
 
 /-- The a.e. convergence of the two sequences of values and gradients. -/
-abbrev AELimits {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)]
+abbrev AELimits {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     (U : Fin 2 → ℕ → SobolevSpace Ω p) (u : Fin 2 → (Fin n → ℝ) → ℝ)
     (G : Fin 2 → (Fin n → ℝ) → (Fin n → ℝ)) : Prop :=
   ∀ ι, (∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)),
@@ -170,7 +170,7 @@ noncomputable def localDatum {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → �
         exact hy⟩
 
 private theorem limits_in_measure {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n) (U : Fin 2 → ℕ → SobolevSpace Ω p)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n) (U : Fin 2 → ℕ → SobolevSpace Ω p)
     (u : Fin 2 → (Fin n → ℝ) → ℝ) (G : Fin 2 → (Fin n → ℝ) → (Fin n → ℝ))
     (hconv : StrongLimits Ω p hp hpn U u G) (ι : Fin 2) :
     TendstoInMeasure (volume.restrict (Ω : Set (Fin n → ℝ)))
@@ -186,7 +186,7 @@ private theorem limits_in_measure {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
   · simpa only [ENNReal.ofReal_one, Pi.sub_def] using (hconv ι 1 le_rfl hs).2.2
 
 private theorem extract_common {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n) (U : Fin 2 → ℕ → SobolevSpace Ω p)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n) (U : Fin 2 → ℕ → SobolevSpace Ω p)
     (u : Fin 2 → (Fin n → ℝ) → ℝ) (G : Fin 2 → (Fin n → ℝ) → (Fin n → ℝ))
     (hconv : StrongLimits Ω p hp hpn U u G) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ AELimits Ω p (fun ι j => U ι (σ j)) u G := by
@@ -252,6 +252,6 @@ theorem prelude {d : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin (d + 1
     obtain ⟨hm, hv, hG⟩ := hconv ι s hs hs'
     exact ⟨hm, hv.comp hσ.tendsto_atTop, hG.comp hσ.tendsto_atTop⟩
 
-end PLaplace.Paper.prop_separated
+end PLaplace.Paper.propSeparated
 
 end

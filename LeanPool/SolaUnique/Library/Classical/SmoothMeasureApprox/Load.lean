@@ -41,7 +41,7 @@ Proof. Write `M = |μ|(Ω)`.
 2. If `M > 0`, the loads `w ↦ ∫_Ω f w` of the smooth tests `f` with `∫_Ω |f| ≤ M` are continuous
    (`exists_dual_of_smooth_load`, by `L¹ ≤ C Lᵖ` on the finite-measure set `Ω`) and form a
    nonempty convex set
-   `Y3_loads Ω p M`. By the dual closure criterion (with completeness of the Sobolev graph and
+   `y3Loads Ω p M`. By the dual closure criterion (with completeness of the Sobolev graph and
    reflexivity), `ℓ` is in its closure once `ℓ v ≤ M ‖v‖_∞` for every `v` (in `EReal`), the right
    side being the supremum of the loads evaluated at `v`. For `‖v‖_∞ = A < ∞`, bounded smooth
    approximation gives smooth tests
@@ -169,7 +169,7 @@ theorem Y3_eq_zero_of_generators {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
 
 /-- The loads `w ↦ ∫_Ω f w` on `W^{1,p}_0(Ω)` of the Dirichlet smooth tests `f` with
 `∫_Ω |f| ≤ M`. -/
-def Y3_loads {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)]
+def y3Loads {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)]
     (M : ℝ) : Set (StrongDual ℝ (zeroTraceSubspace Ω p)) :=
   {F | ∃ f : (Fin n → ℝ) → ℝ, Problem.dirichlet.IsSmoothTest Ω f ∧
     ∫ x in (Ω : Set (Fin n → ℝ)), |f x| ≤ M ∧
@@ -178,13 +178,13 @@ def Y3_loads {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [
 
 /-- For `M ≥ 0` the zero load is a load of mass at most `M`. -/
 theorem Y3_loads_nonempty {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
-    [Fact (1 ≤ p)] {M : ℝ} (hM : 0 ≤ M) : (Y3_loads Ω p M).Nonempty :=
+    [Fact (1 ≤ p)] {M : ℝ} (hM : 0 ≤ M) : (y3Loads Ω p M).Nonempty :=
   ⟨0, 0, isSmoothTest_zero Problem.dirichlet Ω, by simpa using hM, fun w => by simp⟩
 
 /-- The loads of mass at most `M` form a convex set. -/
 theorem Y3_convex_loads {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (hΩ : volume (Ω : Set (Fin n → ℝ)) ≠ ⊤) (p : ℝ) [Fact (1 ≤ p)] (M : ℝ) :
-    Convex ℝ (Y3_loads Ω p M) := by
+    Convex ℝ (y3Loads Ω p M) := by
   rintro F ⟨f, hf, hfM, hF⟩ G ⟨g, hg, hgM, hG⟩ a b ha hb hab
   refine ⟨fun x => a * f x + b * g x, Y3_isSmoothTest_lincomb hf hg a b, ?_, fun w => ?_⟩
   · have hfi := (Y3_integrable hf).abs.const_mul a
@@ -212,7 +212,7 @@ theorem Y3_convex_loads {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
 
 /-- If `ℓ` agrees with `μ` on the smooth tests and `|v| ≤ A` almost everywhere, then
 `ℓ v ≤ A |μ|(Ω)`. -/
-theorem Y3_le_of_ae_le {n : ℕ} [NeZero n]
+theorem Y3_le_of_ae_le {n : ℕ}
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     {p : ℝ} (hp : 1 < p) [Fact (1 ≤ p)] (μ : SignedMeasure (Problem.dirichlet.carrier Ω))
     (ℓ : StrongDual ℝ (zeroTraceSubspace Ω p))
@@ -234,7 +234,7 @@ theorem Y3_le_of_ae_le {n : ℕ} [NeZero n]
 
 /-- If `ℓ` agrees with `μ` on the smooth tests and `|μ|(Ω) > 0`, then `ℓ v` is at most the
 supremum of the loads of mass at most `|μ|(Ω)` at `v`. -/
-theorem Y3_eval_le_iSup {n : ℕ} [NeZero n]
+theorem Y3_eval_le_iSup {n : ℕ}
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     {p : ℝ} (hp : 1 < p) [Fact (1 ≤ p)] (μ : SignedMeasure (Problem.dirichlet.carrier Ω))
     (ℓ : StrongDual ℝ (zeroTraceSubspace Ω p))
@@ -245,7 +245,7 @@ theorem Y3_eval_le_iSup {n : ℕ} [NeZero n]
         =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x i => fderiv ℝ φ x (Pi.single i 1)) →
       ℓ w = ∫ᵛ x, φ x ∂<•μ)
     (hM : 0 < μ.totalVariation.real Set.univ) (v : zeroTraceSubspace Ω p) :
-    ((ℓ v : ℝ) : EReal) ≤ ⨆ F : Y3_loads Ω p (μ.totalVariation.real Set.univ),
+    ((ℓ v : ℝ) : EReal) ≤ ⨆ F : y3Loads Ω p (μ.totalVariation.real Set.univ),
       ((F : StrongDual ℝ (zeroTraceSubspace Ω p)) v : EReal) := by
   have hΩfin : volume (Ω : Set (Fin n → ℝ)) ≠ ⊤ := hΩb.measure_lt_top.ne
   set M' : NNReal := ⟨μ.totalVariation.real Set.univ, hM.le⟩ with hM'_def
@@ -271,12 +271,12 @@ theorem Y3_eval_le_iSup {n : ℕ} [NeZero n]
   refine hle.trans ((iSup_smooth_budget_eq Ω hΩb hp v M' hM'pos).symm.le.trans ?_)
   refine iSup_le fun g => ?_
   obtain ⟨F, hF⟩ := exists_dual_of_smooth_load hΩfin p g.2.1
-  exact le_iSup_of_le (⟨F, g.1, g.2.1, g.2.2, hF⟩ : Y3_loads Ω p (μ.totalVariation.real Set.univ))
+  exact le_iSup_of_le (⟨F, g.1, g.2.1, g.2.2, hF⟩ : y3Loads Ω p (μ.totalVariation.real Set.univ))
     (le_of_eq (congrArg (fun r : ℝ => (r : EReal)) (hF v).symm))
 
 /-- If `ℓ` agrees with `μ` on the smooth tests and `|μ|(Ω) > 0`, then `ℓ` lies in the norm
 closure of the loads of mass at most `|μ|(Ω)`. -/
-theorem Y3_mem_closure {n : ℕ} [NeZero n]
+theorem Y3_mem_closure {n : ℕ}
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     {p : ℝ} (hp : 1 < p) [Fact (1 ≤ p)] (μ : SignedMeasure (Problem.dirichlet.carrier Ω))
     (ℓ : StrongDual ℝ (zeroTraceSubspace Ω p))
@@ -287,7 +287,7 @@ theorem Y3_mem_closure {n : ℕ} [NeZero n]
         =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x i => fderiv ℝ φ x (Pi.single i 1)) →
       ℓ w = ∫ᵛ x, φ x ∂<•μ)
     (hM : 0 < μ.totalVariation.real Set.univ) :
-    ℓ ∈ closure (Y3_loads Ω p (μ.totalVariation.real Set.univ)) := by
+    ℓ ∈ closure (y3Loads Ω p (μ.totalVariation.real Set.univ)) := by
   have hΩfin : volume (Ω : Set (Fin n → ℝ)) ≠ ⊤ := hΩb.measure_lt_top.ne
   -- binding the normed structure of `W^{1,p}_0(Ω)` locally keeps instance search short
   let iN : NormedAddCommGroup (zeroTraceSubspace Ω p) := inferInstance

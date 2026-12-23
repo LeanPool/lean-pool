@@ -71,7 +71,7 @@ theorem A14_hasWeakGradient_congr {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
 /-- The function-level Sobolev data `(w, G)` bundle into an element of the frozen
 `SobolevSpace Ω r` whose value agrees with `w` a.e. on `Ω`. -/
 theorem A14_exists_sobolevSpace {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
-    [Fact (1 ≤ r)] {w : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
+    {w : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
     (hw : MemLp w (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hG : MemLp G (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hwg : HasWeakGradient Ω w G) :

@@ -286,7 +286,7 @@ private theorem limit_of_bounded_differences {n : ℕ} (P : Problem)
     have he := Real.rpow_le_rpow (by positivity : 0 ≤ ‖z (j + N)‖ ^ (p - 1))
       hbound (inv_nonneg.mpr hp₁.le)
     rwa [← Real.rpow_mul (norm_nonneg (z (j + N))), mul_inv_cancel₀ hp₁.ne', Real.rpow_one] at he
-  obtain ⟨d, τ, hτ, hweak⟩ := @exists_weakly_convergent_subseq V iV iS inferInstance hR (fun j
+  obtain ⟨d, τ, hτ, hweak⟩ := @exists_weakly_convergent_subseq V iV iS hR (fun j
       => z (j + N))
     ⟨(B₀ + 1) ^ (p - 1)⁻¹, bnorm⟩
   have hindices : Tendsto (fun j => τ j + N) atTop atTop :=

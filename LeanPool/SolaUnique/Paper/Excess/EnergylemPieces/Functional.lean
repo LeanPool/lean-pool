@@ -26,7 +26,7 @@ public section
 
 open Filter MeasureTheory Set TopologicalSpace Topology
 
-namespace PLaplace.Paper.energylem_pieces
+namespace PLaplace.Paper.energylemPieces
 
 variable {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
 
@@ -156,6 +156,7 @@ private theorem rep_combination (hp : 1 < p) {u v : W[n,p]}
     filter_upwards [h, hf.2, hg.2] with x hx hfx hgx
     rw [hx, hfx, hgx]
 
+omit [Fact (1 ≤ p)] in
 private theorem zero_value : ⇑(0 : W[n,p]).value =ᵐ[volume] fun _ => (0 : ℝ) := by
   have h : ⇑(0 : W[n,p]).value =ᵐ[volume.restrict (⊤ : Opens (Fin n → ℝ))]
       fun _ => (0 : ℝ) := by
@@ -306,6 +307,6 @@ theorem functional (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
     unfold penalizedEnergy
     exact le_add_of_nonneg_right (mul_nonneg hs.le (integral_nonneg fun _ => le_max_right _ _))
 
-end PLaplace.Paper.energylem_pieces
+end PLaplace.Paper.energylemPieces
 
 end

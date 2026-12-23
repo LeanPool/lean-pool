@@ -197,10 +197,10 @@ theorem KB2_split {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeas
 /-! ### The decreasing height cutoff -/
 
 /-- The cutoff `t ↦ min 1 (max 0 ((k - t)/δ))`: `1` below `k - δ`, `0` above `k`. -/
-noncomputable def KB2_cut (k δ t : ℝ) : ℝ := min 1 (max 0 ((k - t) / δ))
+noncomputable def kb2Cut (k δ t : ℝ) : ℝ := min 1 (max 0 ((k - t) / δ))
 
 theorem KB2_cut_lipschitz {k δ : ℝ} (hδ : 0 < δ) :
-    LipschitzWith (Real.toNNReal (1 / δ)) (KB2_cut k δ) := by
+    LipschitzWith (Real.toNNReal (1 / δ)) (kb2Cut k δ) := by
   have haff : LipschitzWith (Real.toNNReal (1 / δ)) (fun t : ℝ => (k - t) / δ) := by
     refine LipschitzWith.of_dist_le_mul fun s t => ?_
     rw [Real.dist_eq, Real.dist_eq, Real.coe_toNNReal _ (by positivity),
@@ -209,31 +209,31 @@ theorem KB2_cut_lipschitz {k δ : ℝ} (hδ : 0 < δ) :
     exact le_of_eq (by ring)
   exact (haff.const_max 0).const_min 1
 
-theorem KB2_cut_antitone {k δ : ℝ} (hδ : 0 < δ) : Antitone (KB2_cut k δ) := by
+theorem KB2_cut_antitone {k δ : ℝ} (hδ : 0 < δ) : Antitone (kb2Cut k δ) := by
   intro s t hst
-  unfold KB2_cut
+  unfold kb2Cut
   exact min_le_min_left _ (max_le_max_left _ (div_le_div_of_nonneg_right (by linarith) hδ.le))
 
-theorem KB2_cut_of_le {k δ t : ℝ} (hδ : 0 < δ) (ht : t ≤ k - δ) : KB2_cut k δ t = 1 := by
-  unfold KB2_cut
+theorem KB2_cut_of_le {k δ t : ℝ} (hδ : 0 < δ) (ht : t ≤ k - δ) : kb2Cut k δ t = 1 := by
+  unfold kb2Cut
   have : 1 ≤ (k - t) / δ := by rw [le_div_iff₀ hδ]; linarith
   rw [min_eq_left (le_max_of_le_right this)]
 
-theorem KB2_cut_of_ge {k δ t : ℝ} (hδ : 0 < δ) (ht : k ≤ t) : KB2_cut k δ t = 0 := by
-  unfold KB2_cut
+theorem KB2_cut_of_ge {k δ t : ℝ} (hδ : 0 < δ) (ht : k ≤ t) : kb2Cut k δ t = 0 := by
+  unfold kb2Cut
   have : (k - t) / δ ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) hδ.le
   rw [max_eq_left this, min_eq_right zero_le_one]
 
-theorem KB2_cut_nonneg (k δ t : ℝ) : 0 ≤ KB2_cut k δ t :=
+theorem KB2_cut_nonneg (k δ t : ℝ) : 0 ≤ kb2Cut k δ t :=
   le_min zero_le_one (le_max_left _ _)
 
-theorem KB2_abs_cut_le (k δ t : ℝ) : |KB2_cut k δ t| ≤ 1 := by
+theorem KB2_abs_cut_le (k δ t : ℝ) : |kb2Cut k δ t| ≤ 1 := by
   rw [abs_of_nonneg (KB2_cut_nonneg k δ t)]
   exact min_le_left _ _
 
 /-- The cutoff does not see the truncation at height `k` when `δ ≤ 2k`. -/
 theorem KB2_cut_trunc {k δ : ℝ} (hk : 0 < k) (hδ : 0 < δ) (hδk : δ ≤ 2 * k) (t : ℝ) :
-    KB2_cut k δ (trunc k hk t) = KB2_cut k δ t := by
+    kb2Cut k δ (trunc k hk t) = kb2Cut k δ t := by
   unfold trunc
   rcases le_or_gt k t with h1 | h1
   · rw [min_eq_right h1, max_eq_right (by linarith), KB2_cut_of_ge hδ le_rfl,
@@ -245,7 +245,7 @@ theorem KB2_cut_trunc {k δ : ℝ} (hk : 0 < k) (hδ : 0 < δ) (hδk : δ ≤ 2 
 
 /-- As `δ = k/(j+2) → 0`, the cutoff tends to the indicator of `{t < k}`. -/
 theorem KB2_tendsto_cut {k : ℝ} (hk : 0 < k) (t : ℝ) :
-    Tendsto (fun j : ℕ => KB2_cut k (k / ((j : ℝ) + 2)) t) atTop
+    Tendsto (fun j : ℕ => kb2Cut k (k / ((j : ℝ) + 2)) t) atTop
       (𝓝 (if t < k then 1 else 0)) := by
   have hδ : ∀ j : ℕ, 0 < k / ((j : ℝ) + 2) := fun j => by positivity
   split_ifs with ht
@@ -294,7 +294,7 @@ theorem KB2_field_zero {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : �
 
 /-- If `T_k u` is a zero-trace graph element with gradient `1_{|u|<k} G`, `u ≥ 0`, the flux
 `b(·, G) · Dφ` is integrable and `∫ h_δ(u) b(·, G) · Dφ ≥ 0` for the decreasing cutoffs
-`h_δ = KB2_cut k δ`, `δ = k/(j+2)`, then the cap `min(u, k)` is a weak supersolution: let
+`h_δ = kb2Cut k δ`, `δ = k/(j+2)`, then the cap `min(u, k)` is a weak supersolution: let
 `δ → 0` by dominated convergence. -/
 theorem KB2_super_cap {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ} [Fact (1 ≤ p)]
     {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (hb : Positive.StructureOn Ω p ν Λ b)
@@ -311,7 +311,7 @@ theorem KB2_super_cap {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : �
         (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hsign : ∀ (j : ℕ) (φ : (Fin n → ℝ) → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
       tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) → (∀ x, 0 ≤ φ x) →
-      0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)), KB2_cut k (k / ((j : ℝ) + 2)) (u x) *
+      0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)), kb2Cut k (k / ((j : ℝ) + 2)) (u x) *
         dot (b x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1))) :
     Positive.IsSupersolution Ω p b (fun x => min (u x) k) ({x | |u x| < k}.indicator G) := by
   have hp1 : 1 ≤ p := Fact.out
@@ -343,16 +343,16 @@ theorem KB2_super_cap {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : �
     · have : ¬ u x < k := fun h => hx (by rwa [abs_of_nonneg h2])
       rw [Set.indicator_of_notMem (show x ∉ {x | |u x| < k} from hx), h1]
       simp [g, this, dot]
-  have hF : ∀ j : ℕ, AEStronglyMeasurable (fun x => KB2_cut k (k / ((j : ℝ) + 2)) (u x) * f x)
+  have hF : ∀ j : ℕ, AEStronglyMeasurable (fun x => kb2Cut k (k / ((j : ℝ) + 2)) (u x) * f x)
       (volume.restrict (Ω : Set (Fin n → ℝ))) := fun j =>
     ((KB2_cut_lipschitz (k := k) (by positivity : (0 : ℝ) < k / ((j : ℝ) +
         2))).continuous.measurable.comp_aemeasurable
       hu).aestronglyMeasurable.mul hfi.aestronglyMeasurable
   have hlim : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      Tendsto (fun j : ℕ => KB2_cut k (k / ((j : ℝ) + 2)) (u x) * f x) atTop (𝓝 (g x)) :=
+      Tendsto (fun j : ℕ => kb2Cut k (k / ((j : ℝ) + 2)) (u x) * f x) atTop (𝓝 (g x)) :=
     Eventually.of_forall fun x => (KB2_tendsto_cut hk (u x)).mul_const (f x)
   have hbound : ∀ j : ℕ, ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      ‖KB2_cut k (k / ((j : ℝ) + 2)) (u x) * f x‖ ≤ ‖f x‖ := fun j =>
+      ‖kb2Cut k (k / ((j : ℝ) + 2)) (u x) * f x‖ ≤ ‖f x‖ := fun j =>
     Eventually.of_forall fun x => by
       rw [norm_mul]
       exact mul_le_of_le_one_left (norm_nonneg _)

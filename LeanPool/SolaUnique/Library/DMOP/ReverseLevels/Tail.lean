@@ -730,10 +730,12 @@ theorem DR1_rep_restrict {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (w : zero
   filter_upwards [ae_restrict_of_ae h1, ae_restrict_mem Ω.isOpen.measurableSet] with x hx hxΩ
   rw [hx, Set.indicator_of_mem hxΩ]
 
+omit [Fact (1 ≤ p)] in
 /-- The value of a scalar multiple. -/
 theorem DR1_value_smul {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (c : ℝ) (v : SobolevSpace Ω p) :
     (c • v).value = c • v.value := rfl
 
+omit [Fact (1 ≤ p)] in
 /-- The gradient of a scalar multiple. -/
 theorem DR1_grad_smul {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (c : ℝ) (v : SobolevSpace Ω p) :
     (c • v).grad = c • v.grad := rfl
@@ -994,6 +996,7 @@ theorem DR1_grad_eq_on {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   filter_upwards [DR1_grad_eq_zero hS, hA] with x h0 hx hAx
   exact sub_eq_zero.1 (h0 (sub_eq_zero.2 (hx hAx)))
 
+omit [Fact (1 ≤ p)] in
 /-- Integrability of the flux `a(x, G) · Dw` on `Ω`: on `{|u| < k + 1}` the field `G` is the
 gradient of a truncation, and on the tails `Dw` is the gradient of a `W^{1,r}` partner. -/
 theorem DR1_integrable_flux {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (hp : 1 < p)

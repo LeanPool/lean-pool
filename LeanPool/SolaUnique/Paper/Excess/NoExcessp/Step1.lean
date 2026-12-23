@@ -114,11 +114,11 @@ private theorem signed_ext [LocallyCompactSpace X] (s t : SignedMeasure X)
   exact Radon.R3_ext fun f => by rw [← hL, he, hK]
 
 omit [SecondCountableTopology X] in
-private theorem int_of_tv [LocallyCompactSpace X] (s : ℝ → SignedMeasure X) (t : SignedMeasure X)
+private theorem int_of_tv (s : ℝ → SignedMeasure X) (t : SignedMeasure X)
     (h : Tendsto (fun k => (s k - t).totalVariation Set.univ) atTop (𝓝 0))
     (φ : C_c(X, ℝ)) :
     Tendsto (fun k => ∫ᵛ x, φ x ∂<•(s k)) atTop (𝓝 (∫ᵛ x, φ x ∂<•t)) := by
-  let f := Radon.R3_incl φ
+  let f := Radon.r3Incl φ
   have ht := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h
   rw [ENNReal.toReal_zero] at ht
   have hl := ht.const_mul ‖f‖
@@ -189,7 +189,7 @@ private theorem on_carrier {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
         refine ⟨fun y => f y, hf.comp continuous_subtype_val,
           fun x => Subtype.val_injective.extend_apply _ _ x, fun y hy => ?_⟩
         exact Function.extend_apply' _ _ _ (fun ⟨x, hx⟩ => hy ⟨x, Subtype.ext hx⟩)
-    let g : ↥V →ᵇ ℝ := (Radon.R3_incl (⟨⟨ψ, hc⟩, HasCompactSupport.of_compactSpace _⟩ : C_c(↥V,
+    let g : ↥V →ᵇ ℝ := (Radon.r3Incl (⟨⟨ψ, hc⟩, HasCompactSupport.of_compactSpace _⟩ : C_c(↥V,
         ℝ))).toBCF
     have H := FiniteMeasure.tendsto_iff_forall_integral_tendsto.mp h g
     have He : ∀ x, g (Set.inclusion i x) = φ x := he
@@ -213,7 +213,7 @@ private theorem integral_split {X : Type*} [MeasurableSpace X] [MetricSpace X]
       (∫ᵛ x, f x ∂<•s) + (∫ x, f x ∂(b : Measure X)) - ∫ x, f x ∂(c : Measure X) := by
   have hi (t : SignedMeasure X) : t.Integrable f := by
     rw [VectorMeasure.Integrable, ← SignedMeasure.totalVariation_eq_variation]
-    exact (Radon.R3_incl f).toBCF.integrable _
+    exact (Radon.r3Incl f).toBCF.integrable _
   rw [VectorMeasure.integral_sub_vectorMeasure (hi _) (hi _),
     VectorMeasure.integral_add_vectorMeasure (hi _) (hi _),
     VectorMeasure.integral_toSignedMeasure, VectorMeasure.integral_toSignedMeasure]

@@ -20,7 +20,7 @@ import LeanPool.SolaUnique.Paper.Uniqueness.Slicing.SpatialRecovery
 # Slicing (`lem:slicing`)
 
 The objects are those of the proved step
-`PLaplace.Paper.lem_slicing.height_density`: the weight `ρ` lives on the subtype `↥Ω` with
+`PLaplace.Paper.lemSlicing.height_density`: the weight `ρ` lives on the subtype `↥Ω` with
 Lebesgue measure `domainVolume Ω`, `u ∈ W^{1,1}(Ω)` has weak gradient `G`, and the normalized
 strip integral `h⁻¹ ∫_{k < σu < k+h} φ ρ dx` is `stripAverage`.
 -/
@@ -32,7 +32,7 @@ open scoped BoundedContinuousFunction
 
 namespace PLaplace.Paper
 
-open lem_slicing
+open lemSlicing
 
 private theorem extend_height_locallyIntegrable {X : Type*} [MeasurableSpace X]
     {μ : Measure X} {v r : X → ℝ} {θ : positiveHeights → ℝ}
@@ -58,19 +58,19 @@ There are a Lebesgue null set `Z ⊆ (0, ∞)`, a function `Θ ∈ L¹_loc((0, �
 `|q_k|(Ω) ≤ Θ(k)`; and `∫_{k₁}^{k₂} Θ = ∫_{k₁ < σu < k₂} |ρ| dx` whenever `0 < k₁ < k₂`
 (eq:slice-mass). Every strip integral is the integral of an integrable function, since `φ` is
 bounded and the strip lies in `{|u| < k + h}`. -/
-theorem lem_slicing {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+theorem lemSlicing {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (u : (Fin n → ℝ) → ℝ) (G : (Fin n → ℝ) → (Fin n → ℝ))
     (hu : MemSobolev Ω 1 le_rfl u G) (σ : ℝ) (hσ : σ = -1 ∨ σ = 1)
-    (ρ : Ω → ℝ) (hρ : AEMeasurable ρ (lem_slicing.domainVolume Ω))
-    (hρi : ∀ k > 0, IntegrableOn ρ {x : Ω | |u x| < k} (lem_slicing.domainVolume Ω))
-    (hρzero : ∀ᵐ (x : Ω) ∂lem_slicing.domainVolume Ω, G x = 0 → ρ x = 0) :
+    (ρ : Ω → ℝ) (hρ : AEMeasurable ρ (lemSlicing.domainVolume Ω))
+    (hρi : ∀ k > 0, IntegrableOn ρ {x : Ω | |u x| < k} (lemSlicing.domainVolume Ω))
+    (hρzero : ∀ᵐ (x : Ω) ∂lemSlicing.domainVolume Ω, G x = 0 → ρ x = 0) :
     ∃ (Z : Set ℝ) (Θ : ℝ → ℝ),
       Z ⊆ Ioi 0 ∧ volume Z = 0 ∧
       LocallyIntegrableOn Θ (Ioi 0) volume ∧ (∀ k ∈ Ioi (0 : ℝ), 0 ≤ Θ k) ∧
       (∀ k ∈ Ioi (0 : ℝ) \ Z, ∃ q : SignedMeasure Ω,
         -- (eq:slice-lim)
         (∀ φ : Ω →ᵇ ℝ,
-          Tendsto (lem_slicing.stripAverage (lem_slicing.domainVolume Ω)
+          Tendsto (lemSlicing.stripAverage (lemSlicing.domainVolume Ω)
               (fun x : Ω => σ * u x) (fun x => φ x * ρ x) k)
             (𝓝[>] 0) (𝓝 (∫ᵛ x, φ x ∂<•q))) ∧
         -- (eq:slice-mass), first part
@@ -78,7 +78,7 @@ theorem lem_slicing {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       -- (eq:slice-mass), second part
       ∀ k₁ k₂ : ℝ, 0 < k₁ → k₁ < k₂ →
         (∫ k in k₁..k₂, Θ k) =
-          ∫ x in (fun x : Ω => σ * u x) ⁻¹' Ioo k₁ k₂, |ρ x| ∂lem_slicing.domainVolume Ω := by
+          ∫ x in (fun x : Ω => σ * u x) ⁻¹' Ioo k₁ k₂, |ρ x| ∂lemSlicing.domainVolume Ω := by
   classical
   let μ := domainVolume Ω
   let v : Ω → ℝ := fun x => σ * u x

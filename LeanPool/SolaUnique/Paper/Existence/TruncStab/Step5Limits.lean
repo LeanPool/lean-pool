@@ -249,7 +249,7 @@ private theorem flux_evaluation (hΩb : Bornology.IsBounded (Ω : Set X))
   let G : Lp E₂ q mΩ := hG.toLp (B U)
   have hFG : Tendsto F atTop (𝓝 G) := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' _ hF _ hG).mpr hL
   let J := (innerSL ℝ (E := E₂)).lpPairing mΩ q (ENNReal.ofReal p)
-  let ι := DMOP.DL2_gradCLM Ω p
+  let ι := DMOP.dl2GradCLM Ω p
   let A : Lp E₂ q mΩ → StrongDual ℝ (SobolevSpace Ω p) := fun f => (J f).comp ι
   have hc : Continuous A := (continuous_precomp ι).comp J.continuous
   have he (t w : SobolevSpace Ω p) (f : Lp E₂ q mΩ) (hf : ⇑f =ᵐ[mΩ] B t) :

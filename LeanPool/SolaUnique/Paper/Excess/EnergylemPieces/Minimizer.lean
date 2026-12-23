@@ -18,7 +18,7 @@ public section
 
 open MeasureTheory Set TopologicalSpace
 
-namespace PLaplace.Paper.energylem_pieces
+namespace PLaplace.Paper.energylemPieces
 
 local notation "W[" n "," p "]" => SobolevSpace (⊤ : Opens (Fin n → ℝ)) p
 
@@ -111,6 +111,6 @@ theorem minimizer {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n
   obtain ⟨v, hv, hmin, hb⟩ := exists_min_with_bound hE hp₀ hzero hK hcK hconv hlsc hco hlow hJ0
   exact ⟨hdata, hconv, hweak, hco, v, hv, hmin, by rwa [mul_assoc]⟩
 
-end PLaplace.Paper.energylem_pieces
+end PLaplace.Paper.energylemPieces
 
 end

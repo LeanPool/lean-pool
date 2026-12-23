@@ -60,7 +60,7 @@ Readings.
 * The sign `σᵢ m ≥ 0` is the vanishing of the Jordan part of the opposite sign; "does not charge
   polar sets" and "carried by a polar set" are read for the other part, as in `IsSeparatedMeasure`.
   "For all large `j`" is uniform in the finitely many `ι`.
-* The data `f̂ dx` on `𝓜` and the energy solutions are as in `prop_separated`; "traces bounded in
+* The data `f̂ dx` on `𝓜` and the energy solutions are as in `propSeparated`; "traces bounded in
   `T_g`" is boundedness of the set of the traces.
 -/
 

@@ -140,7 +140,7 @@ private theorem bounded_mollification {n : ℕ} {Q : TopologicalSpace.Opens (Fin
       (Metric.cthickening_mono (hN _ (Nat.le_add_left N j)).le _)
   refine ⟨S, L, ψs, hK.cthickening, hδQ, fun _ hx => Metric.self_subset_cthickening _ hx,
     fun j => ⟨contDiff_mollifyAtLevel _ (ha.locallyIntegrable hp'), hsupp j⟩,
-    fun j x => by simpa only [Real.norm_eq_abs, X9_conv, ψs] using X9_abs_conv_le (j + N) haL x,
+    fun j x => by simpa only [Real.norm_eq_abs, x9Conv, ψs] using X9_abs_conv_le (j + N) haL x,
         ?_, ?_, ?_⟩
   · have hlim := ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable (μ := volume)
       (K := 2) hr (Eventually.of_forall fun j => by

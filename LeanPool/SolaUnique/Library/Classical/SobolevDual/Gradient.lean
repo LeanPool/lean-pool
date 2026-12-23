@@ -25,7 +25,7 @@ on `W^{1,p}_0(Ω)` is `v ↦ ∫_Ω ⟪G, Dv⟫` for one `G ∈ L^{p′}(Ω; ℝ
 `‖G‖` is the least upper bound of `|L v|` over `‖Dv‖ₚ ≤ 1`
 `PLaplace.exists_gradient_density_norm_eq`.
 
-Proof. The gradient map `D v = Dv` (`N2_gradMap`) is linear, and the bounded-domain Poincaré
+Proof. The gradient map `D v = Dv` (`n2GradMap`) is linear, and the bounded-domain Poincaré
 inequality gives `‖v‖ ≤ (C + 1) ‖Dv‖ₚ` (`N2_norm_le_grad`), so `D` is injective. In an abstract
 normed setting (`N2_exists_extension_isLUB`), the functional `Dv ↦ L v` on the range of `D` is
 bounded by `(C + 1) ‖L‖`; Hahn–Banach extends it to `Lᵖ(Ω; ℝⁿ)` with the same norm, and that norm
@@ -85,7 +85,7 @@ theorem N2_norm_le_grad (hn : 1 ≤ n) (hΩb : Bornology.IsBounded (Ω : Set (Fi
     _ = ((C : ℝ) + 1) * ‖(v : SobolevSpace Ω p).grad‖ := by ring
 
 /-- The gradient map `v ↦ Dv` from `W^{1,p}_0(Ω)` to `Lᵖ(Ω; ℝⁿ)`, as a linear map. -/
-noncomputable def N2_gradMap :
+noncomputable def n2GradMap :
     zeroTraceSubspace Ω p →ₗ[ℝ]
       Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) where
   toFun v := (v : SobolevSpace Ω p).grad
@@ -177,7 +177,7 @@ theorem exists_gradient_density_norm_eq {n : ℕ} [NeZero n]
     (Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ)))) _
     (@Submodule.normedSpace ℝ ℝ _ _ _ (SobolevSpace Ω p) _
       (Submodule.normedSpace (sobolevSubmodule Ω p)) _ _ (zeroTraceSubspace Ω p)) _ _
-    (N2_gradMap (Ω := Ω) (p := p)) C hC L
+    (n2GradMap (Ω := Ω) (p := p)) C hC L
   obtain ⟨G, hG, hGn⟩ := exists_lp_inner_density_norm_eq hp g
   refine ⟨G, fun v => ?_, ?_⟩
   · rw [← hg v, hG]

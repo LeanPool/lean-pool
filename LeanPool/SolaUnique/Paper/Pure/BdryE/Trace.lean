@@ -34,6 +34,7 @@ namespace PLaplace.Paper.lem_bdry_E
 
 variable {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
 
+omit [Fact (1 ≤ p)] in
 private theorem weighted_gradient_bound (hp : 0 < p) {χ : (Fin n → ℝ) → ℝ}
     (hχ : Continuous χ) (hχ0 : ∀ x, 0 ≤ χ x)
     (U : ℕ → SobolevSpace Ω p)
@@ -74,7 +75,7 @@ private theorem weak_trace_limit (hΩb : Bornology.IsBounded (Ω : Set (Fin n �
     (zeroTraceSubspace_isClosed Ω p).completeSpace_coe
   obtain ⟨w, k, hk, hw⟩ :=
     @exists_weakly_convergent_subseq (zeroTraceSubspace Ω p) _
-      (zeroTraceSubspace Ω p).normedSpace _ (reflexive_w1pZero Ω p hp) wJ ⟨C, hb⟩
+      (zeroTraceSubspace Ω p).normedSpace (reflexive_w1pZero Ω p hp) wJ ⟨C, hb⟩
   have hAb : ∃ C' : ℝ, ∀ j, ‖A (k j)‖ ≤ C' := by
     have hbd : Bornology.IsBounded (Set.range fun j => A j - (wJ j : SobolevSpace Ω p)) :=
       Metric.isBounded_range_of_tendsto _ hAw
@@ -101,7 +102,7 @@ private theorem weak_trace_limit (hΩb : Bornology.IsBounded (Ω : Set (Fin n �
     apply eLpNorm_congr_ae
     filter_upwards [hf'Lp.coeFn_toLp] with x hx
     simp [v, hx, Function.comp_apply]
-  let valMap := H3_valueCLM Ω p
+  let valMap := h3ValueCLM Ω p
   have hweakVal (L : StrongDual ℝ (Lp ℝ (ENNReal.ofReal p)
       (volume.restrict (Ω : Set (Fin n → ℝ))))) :
       Tendsto (fun j => L ((wJ (k (l j)) : SobolevSpace Ω p).value)) atTop
@@ -285,7 +286,7 @@ theorem trace (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         rw [Submodule.Quotient.mk_sub, (hU j).2, (hGs j).1, sub_self])⟩
     have hval (V W : SobolevSpace Ω p) :
         (M (V - W)).value =ᵐ[μ] fun x => χ x * (V.value x - W.value x) := by
-      have he : (V - W).value = V.value - W.value := map_sub (H3_valueCLM Ω p) _ _
+      have he : (V - W).value = V.value - W.value := map_sub (h3ValueCLM Ω p) _ _
       filter_upwards [(hM (V - W)).1, Lp.coeFn_sub V.value W.value] with x hx hx'
       rw [hx, he, Pi.sub_apply] at *
       rw [hx']

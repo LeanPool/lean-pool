@@ -228,7 +228,7 @@ theorem KT3_isSuperharmonic_ball {n : ℕ} {Q : TopologicalSpace.Opens (Fin n �
 3r) ⋐ Q` and
 `m₀ ≤ u` on `B(x, 3r)`. -/
 theorem KT3_wolff_lower {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
-    (p ν Λ : ℝ) [Fact (1 ≤ p)] (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (p ν Λ : ℝ) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (u : (Fin n → ℝ) → EReal) (μ : Measure Q)
     (hp : 2 < p) (hpn : p < (n : ℝ)) (hν : 0 < ν) (hΛ : 0 < Λ)
     (hb : Positive.StructureOn Q p ν Λ b)
@@ -255,7 +255,7 @@ theorem KT3_wolff_lower {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
 W^μ(x, 2R))` whenever
 `B(x, 3R) ⋐ Q` and `m₀ ≤ u` on `B(x, 3R)`. -/
 theorem KT3_wolff_upper {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
-    (p ν Λ : ℝ) [Fact (1 ≤ p)] (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (p ν Λ : ℝ) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (u : (Fin n → ℝ) → EReal) (μ : Measure Q)
     (hp : 2 < p) (hpn : p < (n : ℝ)) (hν : 0 < ν) (hΛ : 0 < Λ)
     (hb : Positive.StructureOn Q p ν Λ b)
@@ -318,8 +318,8 @@ theorem KT3_witness_cutoff {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)
   obtain ⟨-, -, hwm, hrep⟩ := (truncationRep_of_superharmonic B p ν Λ b w hp hpn hν hΛ hb hm hw).1
   obtain ⟨z, -, hzae, -, hzqc, hzqe⟩ := hrep k hk0
   set Ψ : (Fin n → ℝ) → ℝ := fun x =>
-    if x ∈ (B : Set (Fin n → ℝ)) then KT3_cut lam (c x) else 0 with hΨ
-  have hΨB : ∀ x ∈ (B : Set (Fin n → ℝ)), Ψ x = KT3_cut lam (c x) := fun x hx => by
+    if x ∈ (B : Set (Fin n → ℝ)) then kt3Cut lam (c x) else 0 with hΨ
+  have hΨB : ∀ x ∈ (B : Set (Fin n → ℝ)), Ψ x = kt3Cut lam (c x) := fun x hx => by
     simp only [hΨ, hx, ↓reduceIte]
   -- values of the cap
   have hcx : ∀ x ∈ (B : Set (Fin n → ℝ)), w x < (k : EReal) → c x = (w x).toReal := by
@@ -331,18 +331,18 @@ theorem KT3_witness_cutoff {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)
   have hwreal : ∀ x ∈ (B : Set (Fin n → ℝ)), w x < (k : EReal) →
       w x = (((w x).toReal : ℝ) : EReal) := fun x hx hlt =>
     (EReal.coe_toReal (ne_top_of_lt hlt) (ne_bot_of_le_ne_bot (by simp) (hw0 x hx))).symm
-  refine ⟨Ψ, fun x => KT3_cut lam (z x), fun x => deriv (KT3_cut lam) (c x) • Gk x,
+  refine ⟨Ψ, fun x => kt3Cut lam (z x), fun x => deriv (kt3Cut lam) (c x) • Gk x,
     ?_, ?_, fun x => ?_, fun x => ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · refine KT3_memSobolevLoc_congr_fun hjet ?_
     filter_upwards [ae_restrict_mem B.isOpen.measurableSet] with x hx
     rw [hΨB x hx]
     rfl
   · refine measurable_of_restrict_of_restrict_compl B.isOpen.measurableSet ?_ ?_
-    · have hm' : Measurable fun y : (B : Set (Fin n → ℝ)) => KT3_cut lam (c y) :=
+    · have hm' : Measurable fun y : (B : Set (Fin n → ℝ)) => kt3Cut lam (c y) :=
         hcut.continuous.measurable.comp (measurable_ereal_toReal.comp
           (hwm.min measurable_const))
       have e : Set.domRestrict (B : Set (Fin n → ℝ)) Ψ =
-          fun y : (B : Set (Fin n → ℝ)) => KT3_cut lam (c y) :=
+          fun y : (B : Set (Fin n → ℝ)) => kt3Cut lam (c y) :=
         funext fun y => hΨB y y.2
       rw [e]
       exact hm'
@@ -367,7 +367,7 @@ theorem KT3_witness_cutoff {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)
   · refine KT3_isPolar_mono hp1 ?_ hzqe
     rintro x ⟨hxB, hx⟩
     refine ⟨hxB, fun h => hx ?_⟩
-    change KT3_cut lam (z x) = Ψ x
+    change kt3Cut lam (z x) = Ψ x
     rw [hΨB x hxB]
     simp only [hc, h, EReal.toReal_coe]
   · intro x hxB hle
@@ -396,7 +396,7 @@ theorem KT3_witness_cutoff {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)
         rw [PLaplace.len_smul]
         exact mul_le_mul_of_nonneg_right (KT3_abs_deriv_cut_le hlam _) (PLaplace.len_nonneg _)
       · simp only [hband, ↓reduceIte, mul_zero]
-        have hd : deriv (KT3_cut lam) (c x) = 0 := by
+        have hd : deriv (kt3Cut lam) (c x) = 0 := by
           refine KT3_deriv_cut_eq_zero hlam ?_
           rw [hcw]
           by_contra hc'

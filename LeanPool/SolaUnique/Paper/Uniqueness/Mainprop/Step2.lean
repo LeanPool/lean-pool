@@ -87,6 +87,7 @@ private theorem difference_normalized (P : Problem) (g : PrescribedTrace P Ω h�
     simp only [show ∫ x, U₁.value x ∂mΩ = 0 from h₁,
       show ∫ x, U₂.value x ∂mΩ = 0 from h₂, sub_zero]
 
+omit [Fact (1 ≤ p)] in
 private theorem grad_difference (w₁ w₂ : W) :
     (fun x => WithLp.ofLp ((w₁ - w₂ : W).grad x)) =ᵐ[mΩ]
       fun x => WithLp.ofLp (w₁.grad x) - WithLp.ofLp (w₂.grad x) := by
@@ -637,7 +638,7 @@ private theorem weak_difference_limit (hp : 2 < p) (P : Problem)
   have href : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ S) :=
     reflexive_of_isClosed_submodule (reflexive_w1p Ω p (one_lt_two.trans hp)) S hS
   obtain ⟨w, k, hk, hweak⟩ := @exists_weakly_convergent_subseq ↥S
-    inferInstance inferInstance inferInstance href v hbound
+    inferInstance inferInstance href v hbound
   let Z : S →L[ℝ] V(P) :=
     { toLinearMap := Submodule.inclusion hSV, cont := continuous_subtype_val.subtype_mk _ }
   have ha₁ := strong_L1_of_representatives
@@ -803,6 +804,7 @@ def SmoothingDifferenceLimit (P : Problem) (ν : ℝ) (a b Pf : X → X → X) (
       ν * ‖(w : W).grad‖ ^ p ≤ (∫ x, original x ∂mΩ) ∧ (∫ x, original x ∂mΩ) ≤ 0 ∧
       (w : W).grad = 0
 
+omit [Fact (1 ≤ p)] in
 private theorem selection_L1 (hp : 2 < p) (hpn : p < n) (b : X → X → X)
     {U : ℕ → W} {u : X → ℝ} {G : X → X}
     (hs : Selects Ω hΩb p hp hpn b U u) (hG : MemSobolev Ω 1 le_rfl u G) :

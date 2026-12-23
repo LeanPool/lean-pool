@@ -25,7 +25,7 @@ Part (p-c) of Proposition `thm:potential`: "If
 The clause (p-c) of `thm_potential`, word for word, for a centered field `b` in `Q`
 (`IsCenteredField`): `u` is `b`-superharmonic in `Q` (the standing object of (p-b)), `μ` is its
 Riesz measure (`Positive.IsRieszMeasure`), and the capacitary decomposition `μ = μ_d + μ_c` is
-written out as in `cap_dec.local`: `μ_d` does not charge polar sets and `μ_c` is carried by a polar
+written out as in `capDec.local`: `μ_d` does not charge polar sets and `μ_c` is carried by a polar
 set.
 -/
 

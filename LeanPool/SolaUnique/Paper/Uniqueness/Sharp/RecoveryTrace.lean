@@ -17,7 +17,7 @@ public section
 
 open MeasureTheory
 
-namespace PLaplace.Paper.lem_sharp
+namespace PLaplace.Paper.lemSharp
 
 private theorem eq_of_ae_value {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     {p : ℝ} [Fact (1 ≤ p)] {v w : SobolevSpace Ω p}
@@ -51,6 +51,6 @@ theorem recovery_trace {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   rw [heq]
   exact z.property
 
-end PLaplace.Paper.lem_sharp
+end PLaplace.Paper.lemSharp
 
 end

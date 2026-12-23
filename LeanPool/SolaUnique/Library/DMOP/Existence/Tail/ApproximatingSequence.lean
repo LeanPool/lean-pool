@@ -34,7 +34,7 @@ open Metric
 variable {n : ℕ}
 
 /-- The ball average of a measure `m` on `ℝⁿ` at radius `δ`: `ρ(x) = m(B(x, δ)) / |B(0, δ)|`. -/
-@[expose] noncomputable def DE1_ballDensity (m : Measure (Fin n → ℝ)) (δ : ℝ) (x : Fin n → ℝ) :
+@[expose] noncomputable def de1BallDensity (m : Measure (Fin n → ℝ)) (δ : ℝ) (x : Fin n → ℝ) :
     NNReal :=
   (m (ball x δ) / volume (ball (0 : Fin n → ℝ) δ)).toNNReal
 
@@ -45,32 +45,32 @@ theorem DE1_measurableSet_dist_lt (δ : ℝ) :
 
 /-- The ball average is measurable. -/
 theorem DE1_measurable_ballDensity (m : Measure (Fin n → ℝ)) [IsFiniteMeasure m] (δ : ℝ) :
-    Measurable (DE1_ballDensity m δ) := by
+    Measurable (de1BallDensity m δ) := by
   have h := measurable_measure_prodMk_left (ν := m) (DE1_measurableSet_dist_lt (n := n) δ)
   exact (h.div_const _).ennreal_toNNReal
 
 /-- The real value of the ball average. -/
-theorem DE1_ballDensity_coe (m : Measure (Fin n → ℝ)) [IsFiniteMeasure m] (δ : ℝ)
+theorem DE1_ballDensity_coe (m : Measure (Fin n → ℝ)) (δ : ℝ)
     (x : Fin n → ℝ) :
-    (DE1_ballDensity m δ x : ℝ) = m.real (ball x δ) / volume.real (ball (0 : Fin n → ℝ) δ) := by
-  rw [DE1_ballDensity, ENNReal.coe_toNNReal_eq_toReal, ENNReal.toReal_div, measureReal_def,
+    (de1BallDensity m δ x : ℝ) = m.real (ball x δ) / volume.real (ball (0 : Fin n → ℝ) δ) := by
+  rw [de1BallDensity, ENNReal.coe_toNNReal_eq_toReal, ENNReal.toReal_div, measureReal_def,
     measureReal_def]
 
 /-- The ball average is bounded by `m(ℝⁿ) / |B(0, δ)|`. -/
 theorem DE1_ballDensity_le (m : Measure (Fin n → ℝ)) [IsFiniteMeasure m] (δ : ℝ)
     (x : Fin n → ℝ) :
-    (DE1_ballDensity m δ x : ℝ) ≤ m.real Set.univ / volume.real (ball (0 : Fin n → ℝ) δ) := by
+    (de1BallDensity m δ x : ℝ) ≤ m.real Set.univ / volume.real (ball (0 : Fin n → ℝ) δ) := by
   rw [DE1_ballDensity_coe]
   exact div_le_div_of_nonneg_right (measureReal_mono (Set.subset_univ _)) measureReal_nonneg
 
 /-- The ball average has total mass `m(ℝⁿ)` (Tonelli). -/
 theorem DE1_lintegral_ballDensity (m : Measure (Fin n → ℝ)) [IsFiniteMeasure m] {δ : ℝ}
-    (hδ : 0 < δ) : ∫⁻ x, (DE1_ballDensity m δ x : ENNReal) = m Set.univ := by
+    (hδ : 0 < δ) : ∫⁻ x, (de1BallDensity m δ x : ENNReal) = m Set.univ := by
   set C := volume (ball (0 : Fin n → ℝ) δ) with hC
   have hC0 : C ≠ 0 := (measure_ball_pos volume 0 hδ).ne'
   have hCt : C ≠ ⊤ := measure_ball_lt_top.ne
   have hS := DE1_measurableSet_dist_lt (n := n) δ
-  have e1 : ∀ x, (DE1_ballDensity m δ x : ENNReal) = m (ball x δ) / C := fun x =>
+  have e1 : ∀ x, (de1BallDensity m δ x : ENNReal) = m (ball x δ) / C := fun x =>
     ENNReal.coe_toNNReal (ENNReal.div_ne_top (measure_ne_top _ _) hC0)
   have e2 : ∫⁻ x, m (ball x δ) = ∫⁻ _y, C ∂m := by
     have h1 := Measure.prod_apply (μ := (volume : Measure (Fin n → ℝ))) (ν := m) hS
@@ -92,26 +92,26 @@ theorem DE1_lintegral_ballDensity (m : Measure (Fin n → ℝ)) [IsFiniteMeasure
 /-- The ball average is integrable with integral `m(ℝⁿ)`. -/
 theorem DE1_integral_ballDensity (m : Measure (Fin n → ℝ)) [IsFiniteMeasure m] {δ : ℝ}
     (hδ : 0 < δ) :
-    Integrable (fun x => (DE1_ballDensity m δ x : ℝ)) ∧
-      ∫ x, (DE1_ballDensity m δ x : ℝ) = m.real Set.univ := by
+    Integrable (fun x => (de1BallDensity m δ x : ℝ)) ∧
+      ∫ x, (de1BallDensity m δ x : ℝ) = m.real Set.univ := by
   have hl := DE1_lintegral_ballDensity m hδ
   have hm := DE1_measurable_ballDensity m δ
-  have hi : Integrable (fun x => (DE1_ballDensity m δ x : ℝ)) := by
+  have hi : Integrable (fun x => (de1BallDensity m δ x : ℝ)) := by
     have h := integrable_toReal_of_lintegral_ne_top hm.coe_nnreal_ennreal.aemeasurable
       (by rw [hl]; exact measure_ne_top _ _)
     simpa only [ENNReal.coe_toReal] using h
   refine ⟨hi, ?_⟩
-  have h := lintegral_coe_eq_integral (DE1_ballDensity m δ) hi
+  have h := lintegral_coe_eq_integral (de1BallDensity m δ) hi
   rw [hl] at h
   rw [measureReal_def, h]
-  exact (ENNReal.toReal_ofReal (integral_nonneg fun x => (DE1_ballDensity m δ x).2)).symm
+  exact (ENNReal.toReal_ofReal (integral_nonneg fun x => (de1BallDensity m δ x).2)).symm
 
 /-- Averaging over balls of radius `δ` moves the action on a continuous compactly supported `ψ` by
 at most `η m(ℝⁿ)` when `ψ` oscillates by at most `η` at distance `< δ` (Fubini). -/
 theorem DE1_ballDensity_integral_sub (m : Measure (Fin n → ℝ)) [IsFiniteMeasure m] {δ η : ℝ}
     (hδ : 0 < δ) {ψ : (Fin n → ℝ) → ℝ} (hψc : Continuous ψ) (hψs : HasCompactSupport ψ)
     (hη : ∀ x y, dist x y < δ → |ψ x - ψ y| ≤ η) :
-    |(∫ x, (DE1_ballDensity m δ x : ℝ) * ψ x) - ∫ x, ψ x ∂m| ≤ η * m.real Set.univ := by
+    |(∫ x, (de1BallDensity m δ x : ℝ) * ψ x) - ∫ x, ψ x ∂m| ≤ η * m.real Set.univ := by
   set c := volume.real (ball (0 : Fin n → ℝ) δ) with hc
   have hc0 : 0 < c := by
     rw [hc, measureReal_def]
@@ -174,14 +174,14 @@ theorem DE1_ballDensity_integral_sub (m : Measure (Fin n → ℝ)) [IsFiniteMeas
       have h := hK01 q.1 q.2
       rw [Real.norm_of_nonneg h.1]
       exact mul_le_of_le_one_right (norm_nonneg _) h.2
-  have hL : ∫ x, (DE1_ballDensity m δ x : ℝ) * ψ x = ∫ y, (∫ x, F x y) / c ∂m := by
+  have hL : ∫ x, (de1BallDensity m δ x : ℝ) * ψ x = ∫ y, (∫ x, F x y) / c ∂m := by
     rw [integral_div, ← integral_integral_swap hF, ← integral_div]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
     simp only [hF_def]
     rw [integral_const_mul, hKx, DE1_ballDensity_coe]
     ring
   have hG : Integrable (fun y => ∫ x, F x y) m := hF.integral_prod_right
-  have key : |(∫ x, (DE1_ballDensity m δ x : ℝ) * ψ x) - ∫ x, ψ x ∂m| =
+  have key : |(∫ x, (de1BallDensity m δ x : ℝ) * ψ x) - ∫ x, ψ x ∂m| =
       ‖∫ y, ((∫ x, F x y) / c - ψ y) ∂m‖ := by
     rw [integral_sub (hG.div_const c) hψm, ← hL, Real.norm_eq_abs]
   rw [key]
@@ -213,9 +213,9 @@ theorem DE1_ballDensity_integral_sub (m : Measure (Fin n → ℝ)) [IsFiniteMeas
 
 /-- The ball average at radius `δ` of a measure carried by `{y : δ < dist(y, ℝⁿ \ Ω)}` vanishes
 off `Ω`. -/
-theorem DE1_ballDensity_eq_zero (m : Measure (Fin n → ℝ)) [IsFiniteMeasure m]
+theorem DE1_ballDensity_eq_zero (m : Measure (Fin n → ℝ))
     {Ω : Set (Fin n → ℝ)} (δ : ℝ) {x : Fin n → ℝ} (hx : x ∉ Ω) :
-    DE1_ballDensity (m.restrict {y | ENNReal.ofReal δ < infEDist y Ωᶜ}) δ x = 0 := by
+    de1BallDensity (m.restrict {y | ENNReal.ofReal δ < infEDist y Ωᶜ}) δ x = 0 := by
   have h : (m.restrict {y | ENNReal.ofReal δ < infEDist y Ωᶜ}) (ball x δ) = 0 := by
     rw [Measure.restrict_apply measurableSet_ball]
     convert measure_empty (μ := m)
@@ -227,7 +227,7 @@ theorem DE1_ballDensity_eq_zero (m : Measure (Fin n → ℝ)) [IsFiniteMeasure m
     have h2 : ENNReal.ofReal (dist y x) < ENNReal.ofReal δ :=
       (ENNReal.ofReal_lt_ofReal_iff (dist_nonneg.trans_lt hyb)).2 hyb
     exact absurd (hyE.trans_le h1) (not_lt.2 h2.le)
-  rw [DE1_ballDensity, h, ENNReal.zero_div, ENNReal.toNNReal_zero]
+  rw [de1BallDensity, h, ENNReal.zero_div, ENNReal.toNNReal_zero]
 
 /-- Rest of step 2 of the route: every finite measure `μ₀` on the carrier `Ω` is the narrow limit
 of measures `ρ_j dx` with bounded measurable densities `ρ_j ≥ 0` and `∫_Ω ρ_j ≤ μ₀(Ω)`. Here `ρ_j`
@@ -239,7 +239,7 @@ theorem DE1_exists_density_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
       (hi : ∀ j, Integrable (fun x => (ρ j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ)))),
       (∀ j, Measurable (ρ j)) ∧ (∀ j, ∃ C : ℝ, ∀ x, (ρ j x : ℝ) ≤ C) ∧
       (∀ j, ∫ x in (Ω : Set (Fin n → ℝ)), (ρ j x : ℝ) ≤ (μ0.mass : ℝ)) ∧
-      Tendsto (fun j => DE1_densityMeasure (ρ j) (hi j)) atTop (𝓝 μ0) := by
+      Tendsto (fun j => de1DensityMeasure (ρ j) (hi j)) atTop (𝓝 μ0) := by
   classical
   have hΩo : IsOpen (Problem.dirichlet.carrier Ω) := Ω.isOpen
   have hΩm : MeasurableSet (Problem.dirichlet.carrier Ω) := hΩo.measurableSet
@@ -294,7 +294,7 @@ theorem DE1_exists_density_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have hmass : m.real Set.univ = (μ0.mass : ℝ) := by
     rw [measureReal_def, hm, Measure.map_apply measurable_subtype_coe MeasurableSet.univ,
       Set.preimage_univ, ← FiniteMeasure.ennreal_mass, ENNReal.coe_toReal]
-  set ρ : ℕ → (Fin n → ℝ) → NNReal := fun j => DE1_ballDensity (m.restrict (E j)) (δ j) with hρ
+  set ρ : ℕ → (Fin n → ℝ) → NNReal := fun j => de1BallDensity (m.restrict (E j)) (δ j) with hρ
   have hρ0 : ∀ j x, x ∉ (Ω : Set (Fin n → ℝ)) → ρ j x = 0 := fun j x hx =>
     DE1_ballDensity_eq_zero m (δ j) hx
   have hint : ∀ j, Integrable (fun x => (ρ j x : ℝ)) ∧ ∫ x, (ρ j x : ℝ) = m.real (E j) := by
@@ -328,7 +328,7 @@ theorem DE1_exists_density_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
     have hψm : Integrable ψ m :=
       Integrable.of_bound hψc.aestronglyMeasurable B (Eventually.of_forall hB)
-    have hL : ∀ j, ∫ x, φ x ∂(DE1_densityMeasure (ρ j) (hiΩ j) :
+    have hL : ∀ j, ∫ x, φ x ∂(de1DensityMeasure (ρ j) (hiΩ j) :
         Measure ↥(Problem.dirichlet.carrier Ω)) = ∫ x, (ρ j x : ℝ) * ψ x := fun j => by
       have h := DE1_integral_density (Ω := Ω) (ρ j) (DE1_measurable_ballDensity _ _) ψ
       simp_rw [hψv] at h
@@ -338,7 +338,7 @@ theorem DE1_exists_density_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     have hR : ∫ x, φ x ∂(μ0 : Measure ↥(Problem.dirichlet.carrier Ω)) = ∫ y, ψ y ∂m := by
       rw [hm, hemb.integral_map]
       simp_rw [hψv]
-    rw [show (fun j => ∫ x, φ x ∂(DE1_densityMeasure (ρ j) (hiΩ j) :
+    rw [show (fun j => ∫ x, φ x ∂(de1DensityMeasure (ρ j) (hiΩ j) :
         Measure ↥(Problem.dirichlet.carrier Ω))) = fun j => ∫ x, (ρ j x : ℝ) * ψ x from
       funext hL, hR, Metric.tendsto_atTop]
     intro ε hε
@@ -380,13 +380,13 @@ theorem DE1_exists_density_approx {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     rw [Real.norm_eq_abs] at h2
     linarith
   · -- convergence of the masses
-    have e1 : ∀ j, ((DE1_densityMeasure (ρ j) (hiΩ j)).mass : ENNReal) =
+    have e1 : ∀ j, ((de1DensityMeasure (ρ j) (hiΩ j)).mass : ENNReal) =
         ENNReal.ofReal (m.real (E j)) := fun j => by
       rw [FiniteMeasure.ennreal_mass, DE1_densityMeasure_univ, hIΩ]
     have e2 : (μ0.mass : ENNReal) = ENNReal.ofReal (m.real Set.univ) := by
       rw [hmass, ENNReal.ofReal_coe_nnreal]
     refine ENNReal.tendsto_coe.1 ?_
-    rw [show (fun j => ((DE1_densityMeasure (ρ j) (hiΩ j)).mass : ENNReal)) =
+    rw [show (fun j => ((de1DensityMeasure (ρ j) (hiΩ j)).mass : ENNReal)) =
       fun j => ENNReal.ofReal (m.real (E j)) from funext e1, e2]
     exact (ENNReal.continuous_ofReal.tendsto _).comp hmE
 
@@ -434,8 +434,8 @@ theorem DE1_exists_approxSeq {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Ope
       (∀ j, ∃ C : ℝ, ∀ x, (ρP j x : ℝ) ≤ C ∧ (ρM j x : ℝ) ≤ C) ∧
       (∀ j, ∫ x in (Ω : Set (Fin n → ℝ)), (ρP j x : ℝ) ≤ (μp.mass : ℝ) ∧
         ∫ x in (Ω : Set (Fin n → ℝ)), (ρM j x : ℝ) ≤ (μm.mass : ℝ)) ∧
-      Tendsto (fun j => DE1_densityMeasure (ρP j) (hiP j)) atTop (𝓝 μp) ∧
-      Tendsto (fun j => DE1_densityMeasure (ρM j) (hiM j)) atTop (𝓝 μm) ∧
+      Tendsto (fun j => de1DensityMeasure (ρP j) (hiP j)) atTop (𝓝 μp) ∧
+      Tendsto (fun j => de1DensityMeasure (ρM j) (hiM j)) atTop (𝓝 μm) ∧
       (∀ j, w j ∈ zeroTraceSubspace Ω p) ∧
       (∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
         Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))
@@ -479,11 +479,11 @@ theorem DE1_exists_approxSeq {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Ope
   have hE := (energy_and_qe_finite_of_isTail hn Ω hΩ p hp hpn a ν Λ k₀ ha hν hΛ hk₀ hfield _ _ 0 0
     (hdec j) (hT j)).1 k hk (T (w j)) hv (hTk (w j)).1
   have hmass := DE1_mass_approx_le μd hfm hf (ρP j) (ρM j) (hPm j) (hMm j) (hiP j) (hiM j) j
-  have hmass' : (μd + ((DE1_densityMeasure (DE1_dP (ρP j) f j)
+  have hmass' : (μd + ((de1DensityMeasure (de1DP (ρP j) f j)
         (DE1_integrable_dP_dM (hPm j) hfm (hiP j) hf j).1 :
         FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
         Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
-      ((DE1_densityMeasure (DE1_dM (ρM j) f j) (DE1_integrable_dP_dM (hMm j) hfm (hiM j) hf j).2 :
+      ((de1DensityMeasure (de1DM (ρM j) f j) (DE1_integrable_dP_dM (hMm j) hfm (hiM j) hf j).2 :
         FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
         Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure).totalVariation.real Set.univ ≤
       M0 := by

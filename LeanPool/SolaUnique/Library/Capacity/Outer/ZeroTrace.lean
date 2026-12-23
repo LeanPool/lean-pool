@@ -94,7 +94,7 @@ theorem Q4_ofReal_norm_grad_rpow {n : ℕ} {D : TopologicalSpace.Opens (Fin n �
 
 /-- Every element of the span of the generators of `W^{1,p}_0(D)` is the class of one smooth
 test. -/
-theorem Q4_span_test {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem Q4_span_test {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     {v : SobolevSpace D p}
     (hv : v ∈ Submodule.span ℝ {w : SobolevSpace D p | ∃ φ : (Fin n → ℝ) → ℝ,
       ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (D : Set (Fin n → ℝ)) ∧
@@ -413,7 +413,7 @@ theorem Q4_smoothCost_le {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} 
 
 /-- Below the smooth cost there is an admissible smooth test. -/
 theorem Q4_exists_of_smoothCost_lt {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] {K : Set (Fin n → ℝ)} {c : ℝ≥0∞} (h : smoothCost D p K < c) :
+    {K : Set (Fin n → ℝ)} {c : ℝ≥0∞} (h : smoothCost D p K < c) :
     ∃ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧
       tsupport φ ⊆ (D : Set (Fin n → ℝ)) ∧
       (∃ G : Set (Fin n → ℝ), IsOpen G ∧ K ⊆ G ∧ G ⊆ (D : Set (Fin n → ℝ)) ∧
@@ -588,7 +588,7 @@ theorem Q4_exists_obstacle {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp
     nlinarith [norm_nonneg (v i).grad]
   -- a weakly convergent subsequence
   obtain ⟨w, k, hk, hlim⟩ := @exists_weakly_convergent_subseq (zeroTraceSubspace D p)
-    inferInstance inferInstance inferInstance (reflexive_w1pZero D p hp) u hbound
+    inferInstance inferInstance (reflexive_w1pZero D p hp) u hbound
   refine ⟨w, ?_, ?_⟩
   · rw [← hFU, ae_restrict_iUnion_iff]
     intro i

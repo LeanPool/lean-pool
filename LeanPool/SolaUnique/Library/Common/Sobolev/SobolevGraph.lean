@@ -26,8 +26,7 @@ open MeasureTheory Filter Topology
 variable {n : ℕ}
 
 /-- A graph element is a local Sobolev jet. -/
-theorem memSobolevLoc_of_sobolevSpace {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1
-    ≤ r)]
+theorem memSobolevLoc_of_sobolevSpace {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (hr : 1 ≤ r) (w : SobolevSpace Ω r) :
     MemSobolevLoc Ω r hr (⇑w.value) (fun x i => w.grad x i) := by
   let e := EuclideanSpace.equiv (Fin n) ℝ
@@ -47,7 +46,7 @@ open scoped NNReal
 
 /-- A global Sobolev jet is, a.e., the value and the gradient of a graph element. -/
 theorem exists_sobolev_of_memSobolev {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
-    [Fact (1 ≤ r)] (hr : 1 ≤ r) {f : (Fin n → ℝ) → ℝ} {F : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hr : 1 ≤ r) {f : (Fin n → ℝ) → ℝ} {F : (Fin n → ℝ) → (Fin n → ℝ)}
     (h : MemSobolev Ω r hr f F) :
     ∃ z : SobolevSpace Ω r, ⇑z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] f ∧
       (fun x => WithLp.ofLp (z.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] F := by

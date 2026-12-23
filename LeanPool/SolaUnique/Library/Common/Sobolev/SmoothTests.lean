@@ -54,7 +54,6 @@ theorem hasWeakGradient_smooth_compactSupport {Ω : TopologicalSpace.Opens (Fin 
 /-- A smooth compactly supported function defines a graph element with value `ψ` and gradient
 `∇ψ`. -/
 theorem exists_sobolev_of_smooth_compactSupport {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
-    [Fact (1 ≤ r)]
     {ψ : (Fin n → ℝ) → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) :
     ∃ u : SobolevSpace Ω r, u.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] ψ ∧
       (fun x => WithLp.ofLp (u.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
@@ -98,7 +97,7 @@ open MeasureTheory Filter Topology
 open Set
 open scoped ContDiff Interval
 variable {n : ℕ}
-variable {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+variable {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
 
 /-- The gradient projection preserves addition. -/
 theorem sobolev_grad_add (v w : SobolevSpace Ω r) : (v + w).grad = v.grad + w.grad := rfl

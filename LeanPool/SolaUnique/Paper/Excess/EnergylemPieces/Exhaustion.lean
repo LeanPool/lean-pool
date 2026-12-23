@@ -23,7 +23,7 @@ public section
 open Filter MeasureTheory Set TopologicalSpace Topology
 open scoped ContDiff
 
-namespace PLaplace.Paper.energylem_pieces
+namespace PLaplace.Paper.energylemPieces
 
 local notation "W[" n "," p "]" => SobolevSpace (⊤ : Opens (Fin n → ℝ)) p
 
@@ -201,6 +201,6 @@ theorem exhaustion (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
   exact ⟨IntegrableOn.mono_set hint hsubset, (setIntegral_mono_set hint
     (Eventually.of_forall fun x => abs_nonneg (φ x)) (ae_of_all _ hsubset)).trans hest⟩
 
-end PLaplace.Paper.energylem_pieces
+end PLaplace.Paper.energylemPieces
 
 end

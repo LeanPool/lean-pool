@@ -224,7 +224,7 @@ theorem WU2_posPart_weakLimit {n : ℕ} {B : TopologicalSpace.Opens (Fin n → �
   have hBm : MeasurableSet (B : Set (Fin n → ℝ)) := B.isOpen.measurableSet
   obtain ⟨z, s, C, φ, hφ, hbd, hvt, hle⟩ := WU2_posPart_approx hgL hDgL hgw hg0 w
   obtain ⟨zl, k, hk, hconv⟩ := @exists_weakly_convergent_subseq (zeroTraceSubspace B p) _
-    (zeroTraceSubspace B p).normedSpace _ (reflexive_w1pZero B p hp1) z ⟨_, hbd⟩
+    (zeroTraceSubspace B p).normedSpace (reflexive_w1pZero B p hp1) z ⟨_, hbd⟩
   have hvm : MemLp (fun x => max ((w : SobolevSpace B p).value x - g x) 0) (ENNReal.ofReal p)
       (volume.restrict (B : Set (Fin n → ℝ))) := by
     refine (Lp.memLp (w : SobolevSpace B p).value).norm.mono'

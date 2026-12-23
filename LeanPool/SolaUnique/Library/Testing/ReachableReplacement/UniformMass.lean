@@ -32,7 +32,7 @@ whose integrals against every `ψ ∈ C₀(Ω)` converge have uniformly bounded 
 limit is used.
 
 The functional `ψ ↦ ∫ g ψ` on `C₀(X)` defined by an integrable density `g` is
-`PLaplace.Testing.RR1_densityFunctional`; for continuous compactly supported `g` its norm is
+`PLaplace.Testing.rr1DensityFunctional`; for continuous compactly supported `g` its norm is
 `∫ |g|` (`PLaplace.Testing.RR1_norm_densityFunctional`), tested with `g / (|g| + ε)` as `ε ↓ 0`.
 Banach–Steinhaus on the complete space `C₀(Ω)` then bounds these norms uniformly.
 -/
@@ -55,7 +55,7 @@ theorem RR1_integrable_mul {ν : Measure X} {g : X → ℝ} (hg : Integrable g �
     (ae_of_all _ fun y => ψ.toBCF.norm_coe_le_norm y)
 
 /-- The functional `ψ ↦ ∫ g ψ dν` on `C₀(X)` defined by an integrable density `g`. -/
-@[expose] noncomputable def RR1_densityFunctional (ν : Measure X) (g : X → ℝ) (hg : Integrable g
+@[expose] noncomputable def rr1DensityFunctional (ν : Measure X) (g : X → ℝ) (hg : Integrable g
     ν) :
     C₀(X, ℝ) →L[ℝ] ℝ :=
   LinearMap.mkContinuous
@@ -79,14 +79,14 @@ theorem RR1_integrable_mul {ν : Measure X} {g : X → ℝ} (hg : Integrable g �
 
 /-- The density functional evaluated at `ψ` is `∫ g ψ dν`. -/
 theorem RR1_densityFunctional_apply (ν : Measure X) (g : X → ℝ) (hg : Integrable g ν)
-    (ψ : C₀(X, ℝ)) : RR1_densityFunctional ν g hg ψ = ∫ y, g y * ψ y ∂ν :=
+    (ψ : C₀(X, ℝ)) : rr1DensityFunctional ν g hg ψ = ∫ y, g y * ψ y ∂ν :=
   rfl
 
 /-- The norm of the density functional is the `L¹` mass of a continuous compactly supported
 density: `‖ψ ↦ ∫ g ψ‖ = ∫ |g|`. -/
 theorem RR1_norm_densityFunctional (ν : Measure X) {g : X → ℝ} (hg : Integrable g ν)
     (hc : Continuous g) (hs : HasCompactSupport g) :
-    ‖RR1_densityFunctional ν g hg‖ = ∫ y, |g y| ∂ν := by
+    ‖rr1DensityFunctional ν g hg‖ = ∫ y, |g y| ∂ν := by
   refine le_antisymm
     (LinearMap.mkContinuous_norm_le _ (integral_nonneg fun y => abs_nonneg _) _) ?_
   -- the test functions `ψ_ε = g / (|g| + ε)`
@@ -130,13 +130,13 @@ theorem RR1_norm_densityFunctional (ν : Measure X) {g : X → ℝ} (hg : Integr
   refine le_of_tendsto hlim ?_
   filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
   obtain ⟨ψ, hψ1, hψe⟩ := hψ ε hε
-  calc ∫ y, g y * (g y / (|g y| + ε)) ∂ν = RR1_densityFunctional ν g hg ψ := by
+  calc ∫ y, g y * (g y / (|g y| + ε)) ∂ν = rr1DensityFunctional ν g hg ψ := by
         rw [RR1_densityFunctional_apply]
         simp only [hψe]
-    _ ≤ ‖RR1_densityFunctional ν g hg ψ‖ := Real.le_norm_self _
-    _ ≤ ‖RR1_densityFunctional ν g hg‖ * ‖ψ‖ := (RR1_densityFunctional ν g hg).le_opNorm ψ
-    _ ≤ ‖RR1_densityFunctional ν g hg‖ * 1 := by gcongr
-    _ = ‖RR1_densityFunctional ν g hg‖ := mul_one _
+    _ ≤ ‖rr1DensityFunctional ν g hg ψ‖ := Real.le_norm_self _
+    _ ≤ ‖rr1DensityFunctional ν g hg‖ * ‖ψ‖ := (rr1DensityFunctional ν g hg).le_opNorm ψ
+    _ ≤ ‖rr1DensityFunctional ν g hg‖ * 1 := by gcongr
+    _ = ‖rr1DensityFunctional ν g hg‖ := mul_one _
 
 end PLaplace.Testing
 
@@ -174,7 +174,7 @@ theorem uniformMass_of_densityWeakStar {n : ℕ} (Ω : TopologicalSpace.Opens (F
       exact hcs
     · exact image_eq_zero_of_notMem_tsupport hy
   obtain ⟨C, hC⟩ := banach_steinhaus (g := fun j =>
-      RR1_densityFunctional (Measure.comap Subtype.val volume)
+      rr1DensityFunctional (Measure.comap Subtype.val volume)
         (fun y : ↥(Problem.dirichlet.carrier Ω) => g j y) (hg.1 j)) fun ψ => by
     obtain ⟨C, hC⟩ := isBounded_iff_forall_norm_le.1
       (Metric.isBounded_range_of_tendsto _ (hg.2 ψ))

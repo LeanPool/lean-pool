@@ -67,13 +67,13 @@ theorem DT9_core (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   set Hm := max (2 * R) 1 + 1 with hHmdef
   have hHm : 0 < Hm := by have := le_max_right (2 * R) 1; linarith
   have hHm1 : 1 ≤ Hm := by have := le_max_right (2 * R) 1; linarith
-  have hHle : ∀ s : ℝ, s ≤ 1 → ∀ x ∈ (Ω : Set (Fin n → ℝ)), DT9_H B s x ≤ Hm := by
+  have hHle : ∀ s : ℝ, s ≤ 1 → ∀ x ∈ (Ω : Set (Fin n → ℝ)), dt9H B s x ≤ Hm := by
     intro s hs1 x hx
     have h1 : infDist x B ≤ R := (infDist_le_dist_of_mem hy₀).trans (mem_closedBall.1 (hR hx))
     have := le_max_left (2 * R) 1
     have := le_max_right (2 * R) 1
     exact max_le (by linarith) (by linarith)
-  have hHpos : ∀ s : ℝ, ∀ x ∈ (Ω : Set (Fin n → ℝ)), 0 < DT9_H B s x := fun s x hx =>
+  have hHpos : ∀ s : ℝ, ∀ x ∈ (Ω : Set (Fin n → ℝ)), 0 < dt9H B s x := fun s x hx =>
     lt_max_of_lt_left (by have := hδ x hx; linarith)
   -- the scales
   set s : ℕ → ℝ := fun k => 1 / ((k : ℝ) + 1) with hsdef
@@ -82,8 +82,8 @@ theorem DT9_core (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     rw [hsdef]
     exact div_le_one_of_le₀ (by linarith [(k.cast_nonneg : (0 : ℝ) ≤ k)]) (by positivity)
   have hslim : Tendsto s atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-  set G : ℕ → (Fin n → ℝ) → ℝ := fun k => DT9_G μ B β (s k) with hG
-  set G₀ := DT9_G μ B β 0 with hG₀
+  set G : ℕ → (Fin n → ℝ) → ℝ := fun k => dt9G μ B β (s k) with hG
+  set G₀ := dt9G μ B β 0 with hG₀
   set D : ℕ → (Fin n → ℝ) → (Fin n → ℝ) := fun k x i => lineDeriv ℝ (G k) x (Pi.single i 1)
     with hD
   set D₀ : (Fin n → ℝ) → (Fin n → ℝ) := fun x i => lineDeriv ℝ G₀ x (Pi.single i 1) with hD₀
@@ -120,19 +120,19 @@ theorem DT9_core (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       ENNReal.ofReal_ne_top hβp
     rwa [ENNReal.toReal_ofReal hp0.le] at this
   have hvalfin : ∀ s' : ℝ, s' ≤ 1 →
-      ∫⁻ x in (Ω : Set (Fin n → ℝ)), ‖DT9_G μ B β s' x‖ₑ ^ p < ⊤ := fun s' hs' =>
+      ∫⁻ x in (Ω : Set (Fin n → ℝ)), ‖dt9G μ B β s' x‖ₑ ^ p < ⊤ := fun s' hs' =>
     lt_of_le_of_lt (hKv s' _ hΩm (hHpos s') (hHle s' hs'))
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hβfin)
   have hgradfin : ∀ s' : ℝ, s' ≤ 1 → ∫⁻ x in (Ω : Set (Fin n → ℝ)),
-      ‖(fun i => lineDeriv ℝ (DT9_G μ B β s') x (Pi.single i 1))‖ₑ ^ p < ⊤ := fun s' hs' =>
+      ‖(fun i => lineDeriv ℝ (dt9G μ B β s') x (Pi.single i 1))‖ₑ ^ p < ⊤ := fun s' hs' =>
     lt_of_le_of_lt (hKg s' _ Hm hΩm (hHpos s') (hHle s' hs') (hHle s' hs'))
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hΦfin Hm))
   have hMS : ∀ s' : ℝ, s' ≤ 1 →
-      AEStronglyMeasurable (DT9_G μ B β s') (volume.restrict (Ω : Set (Fin n → ℝ))) →
-      AEStronglyMeasurable (fun x i => lineDeriv ℝ (DT9_G μ B β s') x (Pi.single i 1))
+      AEStronglyMeasurable (dt9G μ B β s') (volume.restrict (Ω : Set (Fin n → ℝ))) →
+      AEStronglyMeasurable (fun x i => lineDeriv ℝ (dt9G μ B β s') x (Pi.single i 1))
         (volume.restrict (Ω : Set (Fin n → ℝ))) →
-      MemSobolev Ω p hp.le (DT9_G μ B β s')
-        (fun x i => lineDeriv ℝ (DT9_G μ B β s') x (Pi.single i 1)) :=
+      MemSobolev Ω p hp.le (dt9G μ B β s')
+        (fun x i => lineDeriv ℝ (dt9G μ B β s') x (Pi.single i 1)) :=
     fun s' hs' hm1 hm2 => ⟨DT9_memLp_of_lintegral hp0 hm1 (hvalfin s' hs'),
       DT9_memLp_of_lintegral hp0 hm2 (hgradfin s' hs'),
       DT9_hasWeakGradient_of_locLip (DT9_locLip hA hβi hHm Ω.isOpen (hHpos s') (hHle s' hs'))⟩
@@ -148,8 +148,8 @@ theorem DT9_core (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     refine DT9_G_eq_nhds μ B β ?_
     by_contra h
     exact hxL ⟨hx, not_lt.1 h⟩
-  have hHL : ∀ k, ∀ x ∈ L k, DT9_H B (s k) x = s k := fun k x hx => max_eq_right hx.2
-  have hH0L : ∀ k, ∀ x ∈ L k, DT9_H B 0 x ≤ s k := fun k x hx =>
+  have hHL : ∀ k, ∀ x ∈ L k, dt9H B (s k) x = s k := fun k x hx => max_eq_right hx.2
+  have hH0L : ∀ k, ∀ x ∈ L k, dt9H B 0 x ≤ s k := fun k x hx =>
     max_le hx.2 (hs0 k).le
   have hβup : Tendsto (fun k => ENNReal.ofReal (Kl * s k) * ∫⁻ y, ‖β y‖ₑ ^ p ∂μ) atTop
       (𝓝 0) := by
@@ -158,7 +158,7 @@ theorem DT9_core (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       rwa [mul_zero, ENNReal.ofReal_zero] at this
     have := ENNReal.Tendsto.mul_const h1 (Or.inr hβfin.ne)
     rwa [zero_mul] at this
-  have hΦup : Tendsto (fun k => ENNReal.ofReal Kg * DT9_Φ μ β p (s k)) atTop (𝓝 0) := by
+  have hΦup : Tendsto (fun k => ENNReal.ofReal Kg * dt9Φ μ β p (s k)) atTop (𝓝 0) := by
     have := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal Kg) (hΦlim hslim)
       (Or.inr ENNReal.ofReal_ne_top)
     rwa [mul_zero] at this
@@ -236,8 +236,8 @@ theorem DT9_core (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     fun k => hMS (s k) (hs1 k) (hGm k) (hDm k), fun k => (hGc k).continuousOn, hGt, hDt, ?_⟩
   filter_upwards [hleb, hBae] with y hy hyB
   refine hy.congr fun k => ?_
-  change DT9_av μ β y (s k) = DT9_av μ β y (DT9_H B (s k) y)
-  rw [DT9_H, infDist_zero_of_mem hyB, mul_zero, max_eq_right (hs0 k).le]
+  change dt9Av μ β y (s k) = dt9Av μ β y (dt9H B (s k) y)
+  rw [dt9H, infDist_zero_of_mem hyB, mul_zero, max_eq_right (hs0 k).le]
 
 /-- A `MemSobolev` pair is the pair of representatives of an element of `W^{1,p}(Ω)`. -/
 theorem DT9_mk (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)]

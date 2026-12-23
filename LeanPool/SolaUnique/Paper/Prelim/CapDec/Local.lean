@@ -34,7 +34,7 @@ private theorem isPolar_image_sUnion {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 
 
 /-- `cap-dec#local`: the Riesz measure on an arbitrary open set
 splits into a diffuse part and a part carried by a polar Borel set. -/
-theorem cap_dec.local {n : ℕ} (p : ℝ) (hp : 2 < p) (_hpn : p < (n : ℝ))
+theorem capDec.local {n : ℕ} (p : ℝ) (hp : 2 < p) (_hpn : p < (n : ℝ))
     (Q : Opens (Fin n → ℝ)) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (u : (Fin n → ℝ) → EReal) (μ : Measure Q) (hμ : Positive.IsRieszMeasure Q b u μ) :
     letI : Fact (1 ≤ p) := ⟨by linarith⟩

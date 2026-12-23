@@ -75,7 +75,7 @@ theorem P6_trunc_of_abs_lt (k : ℝ) (hk : 0 < k) {t : ℝ} (ht : |t| < k) : tru
   rw [min_eq_left ht.2.le, max_eq_right ht.1.le]
 
 /-- A graph element is a global Sobolev jet. -/
-theorem P6_memSobolev {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem P6_memSobolev {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (hr : 1 ≤ r) (w : SobolevSpace Ω r) :
     MemSobolev Ω r hr (⇑w.value) (fun x => WithLp.ofLp (w.grad x)) :=
   ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp w.grad, w.2⟩
@@ -93,7 +93,7 @@ theorem P6_exists_mulOf {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} 
   exact ⟨z, hzv, hzg⟩
 
 /-- The gradient of a product graph element, as an identity in `EuclideanSpace`. -/
-theorem P6_grad_eq {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem P6_grad_eq {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {a b z : SobolevSpace Ω r}
     (h : IsMulOf (⇑a.value) (fun x => WithLp.ofLp (a.grad x)) b z) :
     ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)),
@@ -105,7 +105,7 @@ theorem P6_grad_eq {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact
 
 /-- Every element of the span of a set of graph elements whose values vanish a.e. off compact
 subsets of `Ω` has the same property. -/
-theorem P6_span_vanish {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem P6_span_vanish {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {S : Set (SobolevSpace Ω r)}
     (hS : ∀ w ∈ S, ∃ K : Set (Fin n → ℝ), IsCompact K ∧ K ⊆ (Ω : Set (Fin n → ℝ)) ∧
       ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), x ∉ K → w.value x = 0)

@@ -31,7 +31,7 @@ public section
 open MeasureTheory Set Filter Topology
 open scoped BoundedContinuousFunction CompactlySupported ContDiff ZeroAtInfty
 
-namespace PLaplace.Paper.lem_sharp
+namespace PLaplace.Paper.lemSharp
 
 private theorem one_lt_sstar {n : ℕ} {p : ℝ} (hp : 2 < p) (hpn : p < (n : ℝ)) :
     1 < (n : ℝ) * (p - 1) / ((n : ℝ) - 1) := by
@@ -432,6 +432,6 @@ theorem step5 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     rw [← hG]
     exact trace_of_truncations_tendsto k hk hkT G W hW
 
-end PLaplace.Paper.lem_sharp
+end PLaplace.Paper.lemSharp
 
 end

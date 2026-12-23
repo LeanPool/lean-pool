@@ -39,10 +39,10 @@ Route. The key estimate is the trace inequality for representatives continuous o
 `Ω`, then `f ∈ Lˢ(σ)` and `‖f‖_{Lˢ(σ)} ≤ C ‖u‖_{W^{1,s}(Ω)}`, with `C` independent of `u`, `f`.
 
 * Flat estimate (`DT1_flat`): on the half-cube
-  `(-1, 1)^k × (0, 1)` (`DT1_half`), for `w ∈ W^{1,s}` and `F` a.e. equal to `w` and continuous on
+  `(-1, 1)^k × (0, 1)` (`dt1Half`), for `w ∈ W^{1,s}` and `F` a.e. equal to `w` and continuous on
   `[0, 1)` along a.e. normal line,
   `∫_{(-1,1)^k} |F(y, 0)|ˢ ≤ 2^(s-1) (4ˢ ∫ |w|ˢ + ∫ |∇w|ˢ)`.
-  On a.e. normal line the absolutely continuous representatives on the inner boxes `DT1_inner`
+  On a.e. normal line the absolutely continuous representatives on the inner boxes `dt1Inner`
   agree with
   `F`, and the fundamental theorem of calculus for absolutely continuous functions gives the
   pointwise endpoint bound `|F(y, 0)| ≤ 4 ∫₀¹ |w(y, t)| dt + ∫₀¹ |∇w(y, t)| dt` (`DT1_line`);
@@ -56,9 +56,9 @@ with a common constant
   part of the frontier, `σ` is at most `A^k` times the chart image of Lebesgue measure on the face
   (`surfaceMeasure_lintegral_le`), by the Lipschitz image bound for the Hausdorff measure and
   `μHE[k] = volume` on `EuclideanSpace ℝ (Fin k)`. Summing over the charts gives the inequality.
-* Operator: the classes with a representative continuous on `closure Ω` form a subspace `DT1_D`,
+* Operator: the classes with a representative continuous on `closure Ω` form a subspace `dt1D`,
   dense by `DT1_dense`; continuous representatives of one class agree on `closure Ω`
-  (`DT1_eqOn_closure`), so `u ↦ [f]` is a well-defined linear map `DT1_T0`, bounded by the trace
+  (`DT1_eqOn_closure`), so `u ↦ [f]` is a well-defined linear map `dt1T0`, bounded by the trace
   inequality. Its extension `LinearMap.extendOfNorm` is the trace; two trace operators agree on
   the dense subspace, hence everywhere (`LinearMap.extendOfNorm_unique`).
 -/
@@ -98,17 +98,17 @@ theorem DT1_ae_eq_of_rep {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   exact Eventually.of_forall fun x hx => hE (frontier_subset_closure hx)
 
 /-- The margin `1 / (m + 5)` of the `m`-th inner box. -/
-@[expose] noncomputable def DT1_δ (m : ℕ) : ℝ := 1 / ((m : ℝ) + 5)
+@[expose] noncomputable def dt1Δ (m : ℕ) : ℝ := 1 / ((m : ℝ) + 5)
 
-theorem DT1_δ_pos (m : ℕ) : 0 < DT1_δ m :=
+theorem DT1_δ_pos (m : ℕ) : 0 < dt1Δ m :=
   one_div_pos.2 (by positivity)
 
-theorem DT1_δ_le (m : ℕ) : DT1_δ m ≤ 1 / 5 := by
-  unfold DT1_δ
+theorem DT1_δ_le (m : ℕ) : dt1Δ m ≤ 1 / 5 := by
+  unfold dt1Δ
   have : (0 : ℝ) ≤ m := m.cast_nonneg
   exact one_div_le_one_div_of_le (by norm_num) (by linarith)
 
-theorem DT1_tendsto_δ : Tendsto DT1_δ atTop (𝓝 0) := by
+theorem DT1_tendsto_δ : Tendsto dt1Δ atTop (𝓝 0) := by
   change Tendsto (fun m : ℕ => (1 : ℝ) / ((m : ℝ) + 5)) atTop (𝓝 0)
   exact tendsto_const_nhds.div_atTop
     (tendsto_atTop_add_const_right _ 5 tendsto_natCast_atTop_atTop)
@@ -130,9 +130,9 @@ inner intervals, satisfies `|φ 0| ≤ 4 ∫₀¹ |ψ| + ∫₀¹ |g|`. -/
 theorem DT1_line {φ ψ g : ℝ → ℝ} (hφ : ContinuousOn φ (Ico 0 1))
     (hψ : ψ =ᵐ[volume.restrict (Ioo (0 : ℝ) 1)] φ)
     (hacl : ∀ᶠ m : ℕ in atTop, ∃ v : ℝ → ℝ,
-      v =ᵐ[volume.restrict (Ioo (DT1_δ m) (1 - DT1_δ m))] ψ ∧
-      (∀ c d, DT1_δ m < c → c ≤ d → d < 1 - DT1_δ m → AbsolutelyContinuousOnInterval v c d) ∧
-      ∀ᵐ t ∂volume.restrict (Ioo (DT1_δ m) (1 - DT1_δ m)), HasDerivAt v (g t) t) :
+      v =ᵐ[volume.restrict (Ioo (dt1Δ m) (1 - dt1Δ m))] ψ ∧
+      (∀ c d, dt1Δ m < c → c ≤ d → d < 1 - dt1Δ m → AbsolutelyContinuousOnInterval v c d) ∧
+      ∀ᵐ t ∂volume.restrict (Ioo (dt1Δ m) (1 - dt1Δ m)), HasDerivAt v (g t) t) :
     ‖φ 0‖ₑ ≤ 4 * (∫⁻ t in Ioo (0 : ℝ) 1, ‖ψ t‖ₑ) + ∫⁻ t in Ioo (0 : ℝ) 1, ‖g t‖ₑ := by
   set P := ∫⁻ t in Ioo (0 : ℝ) 1, ‖ψ t‖ₑ
   set G := ∫⁻ t in Ioo (0 : ℝ) 1, ‖g t‖ₑ
@@ -144,7 +144,7 @@ theorem DT1_line {φ ψ g : ℝ → ℝ} (hφ : ContinuousOn φ (Ico 0 1))
     obtain ⟨v, hvψ, hac, hder⟩ := hm
     have hδ0 := DT1_δ_pos m
     have hδ1 := DT1_δ_le m
-    set δ := DT1_δ m
+    set δ := dt1Δ m
     have hsub : Ioo δ (1 - δ) ⊆ Ioo (0 : ℝ) 1 := Ioo_subset_Ioo hδ0.le (by linarith)
     have hvφ : EqOn v φ (Ioo δ (1 - δ)) := by
       refine Measure.eqOn_open_of_ae_eq (μ := volume) ?_ isOpen_Ioo (DT1_continuousOn_of_ac hac)
@@ -255,7 +255,7 @@ theorem DT1_closure_box_subset {m : ℕ} {a b a' b' : Fin m → ℝ} (hab : ∀ 
 /-- A point of the open cube lies in the `m`-th inner cube for all large `m`. -/
 theorem DT1_eventually_mem {k : ℕ} {y : Fin k → ℝ}
     (hy : y ∈ (openBox (fun _ : Fin k => (-1 : ℝ)) (fun _ => 1) : Set (Fin k → ℝ))) :
-    ∀ᶠ m in atTop, y ∈ (openBox (fun _ : Fin k => -1 + DT1_δ m) (fun _ => 1 - DT1_δ m) :
+    ∀ᶠ m in atTop, y ∈ (openBox (fun _ : Fin k => -1 + dt1Δ m) (fun _ => 1 - dt1Δ m) :
       Set (Fin k → ℝ)) := by
   simp only [openBox, TopologicalSpace.Opens.coe_mk, Set.mem_pi, Set.mem_univ, true_imp_iff,
     mem_Ioo] at hy ⊢
@@ -285,16 +285,16 @@ theorem DT1_jensen {s : ℝ} (hs : 1 ≤ s) {h : ℝ → ℝ≥0∞}
         rw [← ENNReal.rpow_mul, one_div_mul_cancel hs0.ne', ENNReal.rpow_one]
 
 /-- The face `(-1, 1)^k`. -/
-abbrev DT1_face (k : ℕ) : TopologicalSpace.Opens (Fin k → ℝ) := cubeFace k
+abbrev dt1Face (k : ℕ) : TopologicalSpace.Opens (Fin k → ℝ) := cubeFace k
 
 /-- The half-cube `(-1, 1)^k × (0, 1)`, last coordinate normal. -/
-abbrev DT1_half (k : ℕ) : TopologicalSpace.Opens (Fin (k + 1) → ℝ) :=
+abbrev dt1Half (k : ℕ) : TopologicalSpace.Opens (Fin (k + 1) → ℝ) :=
   openBox (Fin.insertNth (Fin.last k) 0 fun _ => -1) (Fin.insertNth (Fin.last k) 1 fun _ => 1)
 
 /-- The `m`-th inner box of the half-cube. -/
-noncomputable abbrev DT1_inner (k m : ℕ) : TopologicalSpace.Opens (Fin (k + 1) → ℝ) :=
-  openBox (Fin.insertNth (Fin.last k) (DT1_δ m) fun _ => -1 + DT1_δ m)
-    (Fin.insertNth (Fin.last k) (1 - DT1_δ m) fun _ => 1 - DT1_δ m)
+noncomputable abbrev dt1Inner (k m : ℕ) : TopologicalSpace.Opens (Fin (k + 1) → ℝ) :=
+  openBox (Fin.insertNth (Fin.last k) (dt1Δ m) fun _ => -1 + dt1Δ m)
+    (Fin.insertNth (Fin.last k) (1 - dt1Δ m) fun _ => 1 - dt1Δ m)
 
 /-- A coordinatewise relation between two split points. -/
 theorem DT1_forall_ins {k : ℕ} {P : ℝ → ℝ → Prop} {x x' : ℝ} {y y' : Fin k → ℝ}
@@ -313,18 +313,18 @@ theorem DT1_measurable_ins (k : ℕ) :
 
 /-- The flat trace estimate on the half-cube, for a representative continuous up to the face. -/
 theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
-    (hO : O = DT1_half k) (w : SobolevSpace O s) (F : (Fin (k + 1) → ℝ) → ℝ)
-    (hF : ∀ y ∈ (DT1_face k : Set (Fin k → ℝ)),
+    (hO : O = dt1Half k) (w : SobolevSpace O s) (F : (Fin (k + 1) → ℝ) → ℝ)
+    (hF : ∀ y ∈ (dt1Face k : Set (Fin k → ℝ)),
       ContinuousOn (fun t => F (Fin.insertNth (Fin.last k) t y)) (Ico 0 1))
     (hwF : w.value =ᵐ[volume.restrict (O : Set (Fin (k + 1) → ℝ))] F) :
-    ∫⁻ y in (DT1_face k : Set (Fin k → ℝ)), ‖F (Fin.insertNth (Fin.last k) 0 y)‖ₑ ^ s ≤
+    ∫⁻ y in (dt1Face k : Set (Fin k → ℝ)), ‖F (Fin.insertNth (Fin.last k) 0 y)‖ₑ ^ s ≤
       2 ^ (s - 1) * (4 ^ s * (∫⁻ x in (O : Set (Fin (k + 1) → ℝ)), ‖w.value x‖ₑ ^ s) +
         ∫⁻ x in (O : Set (Fin (k + 1) → ℝ)), ‖w.grad x‖ₑ ^ s) := by
   subst hO
   have hs : 1 ≤ s := Fact.out
   have hs0 : 0 < s := by linarith
   set G : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) := fun x i => w.grad x i with hG
-  have hmem : MemSobolev (DT1_half k) s hs (⇑w.value) G := by
+  have hmem : MemSobolev (dt1Half k) s hs (⇑w.value) G := by
     refine ⟨Lp.memLp _, ?_, w.2⟩
     exact (EuclideanSpace.equiv (Fin (k + 1)) ℝ).toContinuousLinearMap.comp_memLp'
       (Lp.memLp w.grad)
@@ -332,9 +332,9 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
   have hδ0 := DT1_δ_pos
   have hδ1 := DT1_δ_le
   have hbox : ∀ m, ∃ v : (Fin (k + 1) → ℝ) → ℝ,
-      v =ᵐ[volume.restrict (DT1_inner k m : Set (Fin (k + 1) → ℝ))] ⇑w.value ∧
-      IsACLRepOnBox (Fin.insertNth (Fin.last k) (DT1_δ m) fun _ => -1 + DT1_δ m)
-        (Fin.insertNth (Fin.last k) (1 - DT1_δ m) fun _ => 1 - DT1_δ m) v G := by
+      v =ᵐ[volume.restrict (dt1Inner k m : Set (Fin (k + 1) → ℝ))] ⇑w.value ∧
+      IsACLRepOnBox (Fin.insertNth (Fin.last k) (dt1Δ m) fun _ => -1 + dt1Δ m)
+        (Fin.insertNth (Fin.last k) (1 - dt1Δ m) fun _ => 1 - dt1Δ m) v G := by
     intro m
     have h1 := hδ0 m
     have h2 := hδ1 m
@@ -345,18 +345,18 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
   choose v hv using hbox
   -- the three slicings
   have S1 : ∀ m, ∀ᵐ y ∂volume.restrict
-      (openBox (fun _ : Fin k => -1 + DT1_δ m) (fun _ => 1 - DT1_δ m) : Set (Fin k → ℝ)),
-      (∀ c d, DT1_δ m < c → c ≤ d → d < 1 - DT1_δ m →
+      (openBox (fun _ : Fin k => -1 + dt1Δ m) (fun _ => 1 - dt1Δ m) : Set (Fin k → ℝ)),
+      (∀ c d, dt1Δ m < c → c ≤ d → d < 1 - dt1Δ m →
         AbsolutelyContinuousOnInterval (fun t => v m (Fin.insertNth (Fin.last k) t y)) c d) ∧
-      ∀ᵐ t ∂volume.restrict (Ioo (DT1_δ m) (1 - DT1_δ m)),
+      ∀ᵐ t ∂volume.restrict (Ioo (dt1Δ m) (1 - dt1Δ m)),
         HasDerivAt (fun r => v m (Fin.insertNth (Fin.last k) r y))
           (G (Fin.insertNth (Fin.last k) t y) (Fin.last k)) t := by
     intro m
     have h := (hv m).2 (Fin.last k)
     have h' := DT1_slice (R := fun (_ : ℝ) (y : Fin k → ℝ) =>
-      (∀ c d, DT1_δ m < c → c ≤ d → d < 1 - DT1_δ m →
+      (∀ c d, dt1Δ m < c → c ≤ d → d < 1 - dt1Δ m →
         AbsolutelyContinuousOnInterval (fun t => v m (Fin.insertNth (Fin.last k) t y)) c d) ∧
-      ∀ᵐ t ∂volume.restrict (Ioo (DT1_δ m) (1 - DT1_δ m)),
+      ∀ᵐ t ∂volume.restrict (Ioo (dt1Δ m) (1 - dt1Δ m)),
         HasDerivAt (fun r => v m (Fin.insertNth (Fin.last k) r y))
           (G (Fin.insertNth (Fin.last k) t y) (Fin.last k)) t) (by
       filter_upwards [h] with x hx
@@ -366,8 +366,8 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
     filter_upwards [h'] with y hy
     exact DT1_of_ae_Ioo (by linarith [hδ0 m, hδ1 m]) hy
   have S2 : ∀ m, ∀ᵐ y ∂volume.restrict
-      (openBox (fun _ : Fin k => -1 + DT1_δ m) (fun _ => 1 - DT1_δ m) : Set (Fin k → ℝ)),
-      ∀ᵐ t ∂volume.restrict (Ioo (DT1_δ m) (1 - DT1_δ m)),
+      (openBox (fun _ : Fin k => -1 + dt1Δ m) (fun _ => 1 - dt1Δ m) : Set (Fin k → ℝ)),
+      ∀ᵐ t ∂volume.restrict (Ioo (dt1Δ m) (1 - dt1Δ m)),
         v m (Fin.insertNth (Fin.last k) t y) = w.value (Fin.insertNth (Fin.last k) t y) := by
     intro m
     refine DT1_slice (R := fun t y => v m (Fin.insertNth (Fin.last k) t y) =
@@ -375,7 +375,7 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
     filter_upwards [(hv m).1] with x hx
     simp only [Fin.insertNth_self_removeNth]
     exact hx
-  have S3 : ∀ᵐ y ∂volume.restrict (DT1_face k : Set (Fin k → ℝ)),
+  have S3 : ∀ᵐ y ∂volume.restrict (dt1Face k : Set (Fin k → ℝ)),
       ∀ᵐ t ∂volume.restrict (Ioo (0 : ℝ) 1),
         w.value (Fin.insertNth (Fin.last k) t y) = F (Fin.insertNth (Fin.last k) t y) := by
     refine DT1_slice (R := fun t y => w.value (Fin.insertNth (Fin.last k) t y) =
@@ -383,15 +383,15 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
     filter_upwards [hwF] with x hx
     simp only [Fin.insertNth_self_removeNth]
     exact hx
-  have hgood : ∀ᵐ y ∂volume.restrict (DT1_face k : Set (Fin k → ℝ)),
-      ∀ m, y ∈ (openBox (fun _ : Fin k => -1 + DT1_δ m) (fun _ => 1 - DT1_δ m) :
+  have hgood : ∀ᵐ y ∂volume.restrict (dt1Face k : Set (Fin k → ℝ)),
+      ∀ m, y ∈ (openBox (fun _ : Fin k => -1 + dt1Δ m) (fun _ => 1 - dt1Δ m) :
         Set (Fin k → ℝ)) →
-        ((∀ c d, DT1_δ m < c → c ≤ d → d < 1 - DT1_δ m →
+        ((∀ c d, dt1Δ m < c → c ≤ d → d < 1 - dt1Δ m →
           AbsolutelyContinuousOnInterval (fun t => v m (Fin.insertNth (Fin.last k) t y)) c d) ∧
-        ∀ᵐ t ∂volume.restrict (Ioo (DT1_δ m) (1 - DT1_δ m)),
+        ∀ᵐ t ∂volume.restrict (Ioo (dt1Δ m) (1 - dt1Δ m)),
           HasDerivAt (fun r => v m (Fin.insertNth (Fin.last k) r y))
             (G (Fin.insertNth (Fin.last k) t y) (Fin.last k)) t) ∧
-        ∀ᵐ t ∂volume.restrict (Ioo (DT1_δ m) (1 - DT1_δ m)),
+        ∀ᵐ t ∂volume.restrict (Ioo (dt1Δ m) (1 - dt1Δ m)),
           v m (Fin.insertNth (Fin.last k) t y) = w.value (Fin.insertNth (Fin.last k) t y) := by
     rw [ae_all_iff]
     intro m
@@ -399,11 +399,11 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
       DT1_ae_of_subset (openBox _ _).isOpen.measurableSet (S2 m)] with y h1 h2 hy
     exact ⟨h1 hy, h2 hy⟩
   -- the pointwise bound on a.e. normal line
-  have hpt : ∀ᵐ y ∂volume.restrict (DT1_face k : Set (Fin k → ℝ)),
+  have hpt : ∀ᵐ y ∂volume.restrict (dt1Face k : Set (Fin k → ℝ)),
       ‖F (Fin.insertNth (Fin.last k) 0 y)‖ₑ ≤
         4 * (∫⁻ t in Ioo (0 : ℝ) 1, ‖w.value (Fin.insertNth (Fin.last k) t y)‖ₑ) +
           ∫⁻ t in Ioo (0 : ℝ) 1, ‖w.grad (Fin.insertNth (Fin.last k) t y)‖ₑ := by
-    filter_upwards [hgood, S3, ae_restrict_mem (DT1_face k).isOpen.measurableSet]
+    filter_upwards [hgood, S3, ae_restrict_mem (dt1Face k).isOpen.measurableSet]
       with y hm hF' hy
     refine (DT1_line (φ := fun t => F (Fin.insertNth (Fin.last k) t y))
       (ψ := fun t => w.value (Fin.insertNth (Fin.last k) t y))
@@ -424,7 +424,7 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
       Measurable fun y : Fin k → ℝ =>
         ∫⁻ t in Ioo (0 : ℝ) 1, H (Fin.insertNth (Fin.last k) t y) :=
     fun H hH => (hH.comp hins).lintegral_prod_right'
-  have hpt2 : ∀ᵐ y ∂volume.restrict (DT1_face k : Set (Fin k → ℝ)),
+  have hpt2 : ∀ᵐ y ∂volume.restrict (dt1Face k : Set (Fin k → ℝ)),
       ‖F (Fin.insertNth (Fin.last k) 0 y)‖ₑ ^ s ≤
         2 ^ (s - 1) * (4 ^ s *
           (∫⁻ t in Ioo (0 : ℝ) 1, ‖w.value (Fin.insertNth (Fin.last k) t y)‖ₑ ^ s) +
@@ -446,13 +446,13 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
               (hline _ hgm y).aemeasurable
   have hA := hint _ (hvm.pow_const s)
   have hB := hint _ (hgm.pow_const s)
-  have e1 : ∫⁻ y in (DT1_face k : Set (Fin k → ℝ)),
+  have e1 : ∫⁻ y in (dt1Face k : Set (Fin k → ℝ)),
       ∫⁻ t in Ioo (0 : ℝ) 1, ‖w.value (Fin.insertNth (Fin.last k) t y)‖ₑ ^ s =
-      ∫⁻ x in (DT1_half k : Set (Fin (k + 1) → ℝ)), ‖w.value x‖ₑ ^ s :=
+      ∫⁻ x in (dt1Half k : Set (Fin (k + 1) → ℝ)), ‖w.value x‖ₑ ^ s :=
     lintegral_openBox_insertLast (H := fun x => ‖w.value x‖ₑ ^ s) (hvm.pow_const s)
-  have e2 : ∫⁻ y in (DT1_face k : Set (Fin k → ℝ)),
+  have e2 : ∫⁻ y in (dt1Face k : Set (Fin k → ℝ)),
       ∫⁻ t in Ioo (0 : ℝ) 1, ‖w.grad (Fin.insertNth (Fin.last k) t y)‖ₑ ^ s =
-      ∫⁻ x in (DT1_half k : Set (Fin (k + 1) → ℝ)), ‖w.grad x‖ₑ ^ s :=
+      ∫⁻ x in (dt1Half k : Set (Fin (k + 1) → ℝ)), ‖w.grad x‖ₑ ^ s :=
     lintegral_openBox_insertLast (H := fun x => ‖w.grad x‖ₑ ^ s) (hgm.pow_const s)
   refine (lintegral_mono_ae hpt2).trans (le_of_eq ?_)
   have h2 : (2 : ℝ≥0∞) ^ (s - 1) ≠ ⊤ :=
@@ -463,7 +463,7 @@ theorem DT1_flat {k : ℕ} {s : ℝ} [Fact (1 ≤ s)] (O : TopologicalSpace.Open
 
 /-- The norm of the restriction of an `Lᵖ` class to a smaller set. -/
 theorem DT1_norm_restrict_le {n : ℕ} {E : Type*} [NormedAddCommGroup E] {p : ℝ≥0∞}
-    [Fact (1 ≤ p)] {S S' : Set (Fin n → ℝ)} (hS : S' ⊆ S) (f : Lp E p (volume.restrict S))
+    {S S' : Set (Fin n → ℝ)} (hS : S' ⊆ S) (f : Lp E p (volume.restrict S))
     (hf : MemLp f p (volume.restrict S')) : ‖hf.toLp f‖ ≤ ‖f‖ := by
   rw [Lp.norm_toLp, Lp.norm_def]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f)
@@ -529,7 +529,7 @@ theorem DT1_restrict {n : ℕ} {Ω V : TopologicalSpace.Opens (Fin n → ℝ)}
       (DT1_norm_restrict_le hV u.grad hg) hp.le
 
 /-- The half-cube lies in the cube, above the face. -/
-theorem DT1_half_sub {k : ℕ} {x : Fin (k + 1) → ℝ} (hx : x ∈ (DT1_half k : Set _)) :
+theorem DT1_half_sub {k : ℕ} {x : Fin (k + 1) → ℝ} (hx : x ∈ (dt1Half k : Set _)) :
     x ∈ (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ)) ∧
       0 < x (Fin.last k) := by
   rw [← Fin.insertNth_self_removeNth (Fin.last k) x] at hx ⊢
@@ -564,14 +564,14 @@ theorem DT1_restr_chart {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
     (hup : ⇑Ψ '' ((openBox (n := k + 1) (fun _ => -1) (fun _ => 1) :
         Set (Fin (k + 1) → ℝ)) ∩ {y | 0 < y (Fin.last k)}) = Ψ.target ∩ Ω) :
     ∃ Φ : OpenPartialHomeomorph (Fin (k + 1) → ℝ) (Fin (k + 1) → ℝ),
-      Φ.source = (DT1_half k : Set (Fin (k + 1) → ℝ)) ∧
+      Φ.source = (dt1Half k : Set (Fin (k + 1) → ℝ)) ∧
       Φ.target ⊆ (Ω : Set (Fin (k + 1) → ℝ)) ∧ ⇑Φ = ⇑Ψ ∧ LipPair Φ A A := by
-  refine ⟨Ψ.restrOpen (DT1_half k : Set (Fin (k + 1) → ℝ)) (DT1_half k).isOpen, ?_, ?_, rfl, ?_⟩
+  refine ⟨Ψ.restrOpen (dt1Half k : Set (Fin (k + 1) → ℝ)) (dt1Half k).isOpen, ?_, ?_, rfl, ?_⟩
   · rw [OpenPartialHomeomorph.restrOpen_source, hsrc]
     exact Set.inter_eq_right.2 fun x hx => (DT1_half_sub hx).1
   · intro x hx
     have hxt : x ∈ Ψ.target := hx.1
-    have hxs' : Ψ.symm x ∈ (DT1_half k : Set (Fin (k + 1) → ℝ)) := hx.2
+    have hxs' : Ψ.symm x ∈ (dt1Half k : Set (Fin (k + 1) → ℝ)) := hx.2
     have hmem : Ψ (Ψ.symm x) ∈ ⇑Ψ '' ((openBox (n := k + 1) (fun _ => -1)
         (fun _ => 1) : Set (Fin (k + 1) → ℝ)) ∩ {y | 0 < y (Fin.last k)}) :=
       ⟨_, ⟨(DT1_half_sub hxs').1, (DT1_half_sub hxs').2⟩, rfl⟩
@@ -610,7 +610,7 @@ theorem DT1_chart_bound {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
     rw [← hΦe]
     exact (hB w).1.trans (DT1_ae_comp hΦlip hwf)
   -- continuity up to the face along normal lines
-  have hFc : ∀ y ∈ (DT1_face k : Set (Fin k → ℝ)),
+  have hFc : ∀ y ∈ (dt1Face k : Set (Fin k → ℝ)),
       ContinuousOn (fun t => f (Ψ (Fin.insertNth (Fin.last k) t y))) (Ico 0 1) := by
     intro y hy
     have hin : ∀ t ∈ Ico (0 : ℝ) 1,
@@ -654,7 +654,7 @@ theorem DT1_chart_bound {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
     exact ENNReal.rpow_le_rpow
       ((ENNReal.ofReal_le_ofReal (WithLp.norm_snd_le _ _)).trans hnorm) hs0.le
   calc ∫⁻ x in Ψ.target, ‖f x‖ₑ ^ s ∂surfaceMeasure Ω
-      ≤ (A : ℝ≥0∞) ^ k * ∫⁻ y in (DT1_face k : Set (Fin k → ℝ)),
+      ≤ (A : ℝ≥0∞) ^ k * ∫⁻ y in (dt1Face k : Set (Fin k → ℝ)),
           ‖f (Ψ (Fin.insertNth (Fin.last k) 0 y))‖ₑ ^ s := hsurf
     _ ≤ (A : ℝ≥0∞) ^ k * (2 ^ (s - 1) *
           (4 ^ s * ENNReal.ofReal (C3 * ‖u‖) ^ s + ENNReal.ofReal (C3 * ‖u‖) ^ s)) := by
@@ -741,7 +741,7 @@ theorem DT1_trace_ineq {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fi
         rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity), mul_assoc]
 
 /-- The classes with a representative continuous on `closure Ω`. -/
-noncomputable def DT1_D {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (s : ℝ)
+noncomputable def dt1D {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (s : ℝ)
     [Fact (1 ≤ s)] : Submodule ℝ (SobolevSpace Ω s) where
   carrier := {u | ∃ f : (Fin n → ℝ) → ℝ, ContinuousOn f (closure (Ω : Set (Fin n → ℝ))) ∧
     u.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] f}
@@ -762,25 +762,25 @@ noncomputable def DT1_D {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) 
     rw [hx, Pi.smul_apply, h1, Pi.smul_apply]
 
 /-- A chosen representative continuous on `closure Ω`. -/
-noncomputable def DT1_rep {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
-    [Fact (1 ≤ s)] (u : DT1_D Ω s) : (Fin n → ℝ) → ℝ :=
+noncomputable def dt1Rep {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
+    [Fact (1 ≤ s)] (u : dt1D Ω s) : (Fin n → ℝ) → ℝ :=
   Classical.choose u.2
 
 theorem DT1_rep_spec {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
-    [Fact (1 ≤ s)] (u : DT1_D Ω s) :
-    ContinuousOn (DT1_rep u) (closure (Ω : Set (Fin n → ℝ))) ∧
-      (u : SobolevSpace Ω s).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] DT1_rep u :=
+    [Fact (1 ≤ s)] (u : dt1D Ω s) :
+    ContinuousOn (dt1Rep u) (closure (Ω : Set (Fin n → ℝ))) ∧
+      (u : SobolevSpace Ω s).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] dt1Rep u :=
   Classical.choose_spec u.2
 
 theorem DT1_memLp {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩ : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (s : ℝ) [Fact (1 ≤ s)] (u : DT1_D Ω s) :
-    MemLp (DT1_rep u) (ENNReal.ofReal s) (surfaceMeasure Ω) :=
+    (hΩ : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (s : ℝ) [Fact (1 ≤ s)] (u : dt1D Ω s) :
+    MemLp (dt1Rep u) (ENNReal.ofReal s) (surfaceMeasure Ω) :=
   ((Classical.choose_spec (DT1_trace_ineq hn Ω hb hΩ s)) u
-    (DT1_rep u) (DT1_rep_spec u).1 (DT1_rep_spec u).2).1
+    (dt1Rep u) (DT1_rep_spec u).1 (DT1_rep_spec u).2).1
 
 theorem DT1_rep_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
-    (u v : DT1_D Ω s) : DT1_rep (u + v) =ᵐ[surfaceMeasure Ω] DT1_rep u + DT1_rep v := by
+    (u v : dt1D Ω s) : dt1Rep (u + v) =ᵐ[surfaceMeasure Ω] dt1Rep u + dt1Rep v := by
   have h1 := DT1_rep_spec u
   have h2 := DT1_rep_spec v
   have h3 := DT1_rep_spec (u + v)
@@ -791,7 +791,7 @@ theorem DT1_rep_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s :
   rw [hx, Pi.add_apply, e1, e2, Pi.add_apply]
 
 theorem DT1_rep_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
-    (c : ℝ) (u : DT1_D Ω s) : DT1_rep (c • u) =ᵐ[surfaceMeasure Ω] c • DT1_rep u := by
+    (c : ℝ) (u : dt1D Ω s) : dt1Rep (c • u) =ᵐ[surfaceMeasure Ω] c • dt1Rep u := by
   have h1 := DT1_rep_spec u
   have h3 := DT1_rep_spec (c • u)
   refine DT1_ae_eq_of_rep h3.1 h3.2 (h1.1.const_smul c) ?_
@@ -800,10 +800,10 @@ theorem DT1_rep_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s 
   rw [hx, Pi.smul_apply, e1, Pi.smul_apply]
 
 /-- The trace on the classes with a continuous representative. -/
-noncomputable def DT1_T0 {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+noncomputable def dt1T0 {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩ : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (s : ℝ) [Fact (1 ≤ s)] :
-    DT1_D Ω s →ₗ[ℝ] Lp ℝ (ENNReal.ofReal s) (surfaceMeasure Ω) where
+    dt1D Ω s →ₗ[ℝ] Lp ℝ (ENNReal.ofReal s) (surfaceMeasure Ω) where
   toFun u := (DT1_memLp hn Ω hb hΩ s u).toLp _
   map_add' u v := by
     refine Lp.ext ?_
@@ -822,16 +822,16 @@ noncomputable def DT1_T0 {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (
 theorem DT1_T0_bound {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩ : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (s : ℝ) [Fact (1 ≤ s)] :
-    ∃ C, ∀ u : DT1_D Ω s, ‖DT1_T0 hn Ω hb hΩ s u‖ ≤ C * ‖(DT1_D Ω s).subtype u‖ :=
+    ∃ C, ∀ u : dt1D Ω s, ‖dt1T0 hn Ω hb hΩ s u‖ ≤ C * ‖(dt1D Ω s).subtype u‖ :=
   ⟨_, fun u => ((Classical.choose_spec (DT1_trace_ineq hn Ω hb hΩ s)) u
-    (DT1_rep u) (DT1_rep_spec u).1 (DT1_rep_spec u).2).2 (DT1_memLp hn Ω hb hΩ s u)⟩
+    (dt1Rep u) (DT1_rep_spec u).1 (DT1_rep_spec u).2).2 (DT1_memLp hn Ω hb hΩ s u)⟩
 
 theorem DT1_T0_ae {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩ : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (s : ℝ) [Fact (1 ≤ s)]
-    (u : DT1_D Ω s) (f : (Fin n → ℝ) → ℝ) (hf : ContinuousOn f (closure (Ω : Set (Fin n → ℝ))))
+    (u : dt1D Ω s) (f : (Fin n → ℝ) → ℝ) (hf : ContinuousOn f (closure (Ω : Set (Fin n → ℝ))))
     (huf : (u : SobolevSpace Ω s).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] f) :
-    DT1_T0 hn Ω hb hΩ s u =ᵐ[surfaceMeasure Ω] f :=
+    dt1T0 hn Ω hb hΩ s u =ᵐ[surfaceMeasure Ω] f :=
   (MemLp.coeFn_toLp (DT1_memLp hn Ω hb hΩ s u)).trans
     (DT1_ae_eq_of_rep (DT1_rep_spec u).1 (DT1_rep_spec u).2 hf huf)
 
@@ -839,7 +839,7 @@ theorem DT1_T0_ae {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n �
 theorem DT1_dense {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩ : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (s : ℝ) [Fact (1 ≤ s)] :
-    DenseRange (DT1_D Ω s).subtype := by
+    DenseRange (dt1D Ω s).subtype := by
   intro u
   obtain ⟨φ, _wExt, _sw, t, hφ, _, _, ht, _⟩ := exists_ambient_smooth_approx Ω hb hΩ s u
   refine mem_closure_of_tendsto ht (Eventually.of_forall fun j => ?_)
@@ -857,17 +857,17 @@ theorem existsUnique_trace {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens
       IsTraceOperator hn Ω hb hΩ s T := by
   obtain ⟨C, hC⟩ := DT1_T0_bound hn Ω hb hΩ s
   have hd := DT1_dense Ω hb hΩ s
-  refine ⟨(DT1_T0 hn Ω hb hΩ s).extendOfNorm (DT1_D Ω s).subtype, ?_, fun T' hT' => ?_⟩
+  refine ⟨(dt1T0 hn Ω hb hΩ s).extendOfNorm (dt1D Ω s).subtype, ?_, fun T' hT' => ?_⟩
   · intro u f hf huf
-    have hu : u ∈ DT1_D Ω s := ⟨f, hf, huf⟩
-    change (DT1_T0 hn Ω hb hΩ s).extendOfNorm (DT1_D Ω s).subtype
-      ((DT1_D Ω s).subtype ⟨u, hu⟩) =ᵐ[surfaceMeasure Ω] f
+    have hu : u ∈ dt1D Ω s := ⟨f, hf, huf⟩
+    change (dt1T0 hn Ω hb hΩ s).extendOfNorm (dt1D Ω s).subtype
+      ((dt1D Ω s).subtype ⟨u, hu⟩) =ᵐ[surfaceMeasure Ω] f
     rw [LinearMap.extendOfNorm_eq hd ⟨C, hC⟩ ⟨u, hu⟩]
     exact DT1_T0_ae hn Ω hb hΩ s ⟨u, hu⟩ f hf huf
   · refine (LinearMap.extendOfNorm_unique hd C hC T' ?_).symm
     refine LinearMap.ext fun u => Lp.ext ?_
     have h := DT1_rep_spec u
-    exact (hT' u (DT1_rep u) h.1 h.2).trans (DT1_T0_ae hn Ω hb hΩ s u _ h.1 h.2).symm
+    exact (hT' u (dt1Rep u) h.1 h.2).trans (DT1_T0_ae hn Ω hb hΩ s u _ h.1 h.2).symm
 
 end PLaplace
 

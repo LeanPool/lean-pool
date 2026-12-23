@@ -39,7 +39,7 @@ namespace PLaplace
 /-- A submodule of the dual of a real reflexive Banach space is norm dense iff the only vector
 annihilated by all its members is zero. -/
 theorem dense_dual_submodule_iff_annihilator {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedSpace ℝ E]
     (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
     (S : Submodule ℝ (StrongDual ℝ E)) :
     Dense (S : Set (StrongDual ℝ E)) ↔

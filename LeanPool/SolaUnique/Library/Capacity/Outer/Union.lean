@@ -121,7 +121,7 @@ theorem Q2_partialMax {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [F
       exact (hE _ _).trans (add_le_add_left ih _)
 
 /-- The elements of `W^{1,r}(Ω)` with value `≥ 1` a.e. on `G ⊆ Ω` form a convex set. -/
-theorem Q2_convex_ge_one {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem Q2_convex_ge_one {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {G : Set (Fin n → ℝ)} (hG : G ⊆ Ω) :
     Convex ℝ {w : SobolevSpace Ω r | ∀ᵐ y ∂volume.restrict G, 1 ≤ w.value y} := by
   intro u hu v hv a b ha hb hab

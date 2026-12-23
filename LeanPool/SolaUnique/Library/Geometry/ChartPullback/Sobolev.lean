@@ -37,7 +37,7 @@ a.e. bound
   `|det DΨ| ≥ (n! L₂ⁿ)⁻¹` (from the inverse identity and the operator bound of `DΨ⁻¹` for the
   bi-Lipschitz chart,
   with `|det A| ≤ n! (max |Aᵢⱼ|)ⁿ`) give `∫_src |a ∘ Ψ|ʳ ≤ n! L₂ⁿ ∫_tgt |a|ʳ`.
-* `X3_lpMap`, `X3_pv`, `X3_pg`: the bounded operators `u ↦ u ∘ Ψ` and `G ↦ (DΨ)ᵀ (G ∘ Ψ)` on
+* `x3LpMap`, `x3Pv`, `x3Pg`: the bounded operators `u ↦ u ∘ Ψ` and `G ↦ (DΨ)ᵀ (G ∘ Ψ)` on
   `Lʳ` classes (well defined since `Ψ` pulls back null sets to null sets, `X3_ae_comp`), with
   `‖(DΨ)ᵀ v‖ ≤ L₁ ‖v‖` a.e. `X3_len_transpose_le`.
 * `X3_hasWeakGradient_comp`: for `f` of class `C¹` on the target, `f ∘ Ψ` has weak gradient
@@ -112,12 +112,12 @@ theorem X3_exists_lipschitzOnWith {f : (Fin n → ℝ) → (Fin n → ℝ)}
   exact ⟨_, H⟩
 
 /-- The coordinate Jacobian matrix of `f` at `y`. -/
-@[expose] noncomputable def X3_jac (f : (Fin n → ℝ) → (Fin n → ℝ)) (y : Fin n → ℝ) :
+@[expose] noncomputable def x3Jac (f : (Fin n → ℝ) → (Fin n → ℝ)) (y : Fin n → ℝ) :
     Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i j => fderiv ℝ f y (Pi.single j 1) i
 
 /-- The classical gradient of `f` at `x`, as a coordinate vector. -/
-@[expose] noncomputable def X3_grad (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
+@[expose] noncomputable def x3Grad (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
   fun k => fderiv ℝ f x (Pi.single k 1)
 
 /-- A linear functional on coordinate space is the sum of its values on the unit vectors,
@@ -139,10 +139,10 @@ theorem X3_clm_apply_eq_sum (A : (Fin n → ℝ) →L[ℝ] ℝ) (v : Fin n → �
 theorem X3_fderiv_comp_apply {Ψ : (Fin n → ℝ) → (Fin n → ℝ)} {f : (Fin n → ℝ) → ℝ}
     (y : Fin n → ℝ) (i : Fin n) :
     ((fderiv ℝ f (Ψ y)).comp (fderiv ℝ Ψ y)) (Pi.single i 1) =
-      ((X3_jac Ψ y)ᵀ *ᵥ X3_grad f (Ψ y)) i := by
+      ((x3Jac Ψ y)ᵀ *ᵥ x3Grad f (Ψ y)) i := by
   rw [ContinuousLinearMap.comp_apply, X3_clm_apply_eq_sum]
-  simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, X3_jac, Matrix.of_apply,
-    X3_grad]
+  simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, x3Jac, Matrix.of_apply,
+    x3Grad]
 
 /-- Weak chain rule for a `C¹` function composed with a bi-Lipschitz chart: `f ∘ Ψ` has weak
 gradient `(DΨ)ᵀ (∇f ∘ Ψ)` on the source. -/
@@ -150,7 +150,7 @@ theorem X3_hasWeakGradient_comp {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin
     {L₁ L₂ : ℝ≥0} (h : LipPair Ψ L₁ L₂) {f : (Fin n → ℝ) → ℝ}
     (hf : ContDiffOn ℝ 1 f Ψ.target) :
     HasWeakGradient ⟨Ψ.source, Ψ.open_source⟩ (fun y => f (Ψ y))
-      (fun y => (X3_jac Ψ y)ᵀ *ᵥ X3_grad f (Ψ y)) := by
+      (fun y => (x3Jac Ψ y)ᵀ *ᵥ x3Grad f (Ψ y)) := by
   intro i φ hφ hφc hφs
   change tsupport φ ⊆ Ψ.source at hφs
   change Integrable _ (volume.restrict Ψ.source) ∧ Integrable _ (volume.restrict Ψ.source) ∧
@@ -183,7 +183,7 @@ theorem X3_hasWeakGradient_comp {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin
   have hIBP := hF.integral_lineDeriv_mul_eq (μ := volume) hφL hφc e
   -- the line derivative of `F` is the pulled-back gradient a.e. on `K`
   have hpt : ∀ x ∈ K, DifferentiableAt ℝ Ψ x →
-      lineDeriv ℝ F x e = ((X3_jac Ψ x)ᵀ *ᵥ X3_grad f (Ψ x)) i := by
+      lineDeriv ℝ F x e = ((x3Jac Ψ x)ᵀ *ᵥ x3Grad f (Ψ x)) i := by
     intro x hx hΨx
     have hxs : x ∈ Ψ.source := hφs hx
     have hFg' : F =ᶠ[𝓝 x] fun y => f (Ψ y) :=
@@ -194,7 +194,7 @@ theorem X3_hasWeakGradient_comp {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin
     rw [((hD.congr_of_eventuallyEq hFg').hasLineDerivAt e).lineDeriv]
     exact X3_fderiv_comp_apply x i
   obtain ⟨-, -, -, hae⟩ := jacobian_inverse_ae h
-  have hae' : (fun x => ((X3_jac Ψ x)ᵀ *ᵥ X3_grad f (Ψ x)) i * φ x)
+  have hae' : (fun x => ((x3Jac Ψ x)ᵀ *ᵥ x3Grad f (Ψ x)) i * φ x)
       =ᵐ[volume.restrict Ψ.source] fun x => lineDeriv ℝ F x e * φ x := by
     filter_upwards [hae] with x hx
     by_cases hxK : x ∈ K
@@ -227,7 +227,7 @@ theorem X3_hasWeakGradient_comp {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin
       rw [setIntegral_congr_fun Ψ.open_source.measurableSet (fun x _ => hval x)]
       exact setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => by
         rw [hdφ0 x (fun h => hx (hφs h)), mul_zero]
-    have h2 : ∫ x in Ψ.source, ((X3_jac Ψ x)ᵀ *ᵥ X3_grad f (Ψ x)) i * φ x =
+    have h2 : ∫ x in Ψ.source, ((x3Jac Ψ x)ᵀ *ᵥ x3Grad f (Ψ x)) i * φ x =
         ∫ x, lineDeriv ℝ F x e * φ x := by
       rw [integral_congr_ae hae']
       exact setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => by
@@ -244,15 +244,15 @@ theorem X3_lipPair_symm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → �
     (h : LipPair Ψ L₁ L₂) : LipPair Ψ.symm L₂ L₁ :=
   ⟨h.2, h.1⟩
 
-/-- The clauses of `jacobian_inverse_ae` used here, with the Jacobian written `X3_jac`. -/
+/-- The clauses of `jacobian_inverse_ae` used here, with the Jacobian written `x3Jac`. -/
 theorem X3_jacobian_ae {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) :
     (∀ N : Set (Fin n → ℝ), N ⊆ Ψ.target → volume N = 0 → volume (Ψ.symm '' N) = 0) ∧
-    (∀ i j : Fin n, Measurable fun y => X3_jac Ψ y i j) ∧
+    (∀ i j : Fin n, Measurable fun y => x3Jac Ψ y i j) ∧
     ∀ᵐ y ∂(volume.restrict Ψ.source), DifferentiableAt ℝ Ψ y ∧
-      X3_jac Ψ.symm (Ψ y) * X3_jac Ψ y = 1 ∧
-      (∀ v : Fin n → ℝ, len (X3_jac Ψ y *ᵥ v) ≤ (L₁ : ℝ) * len v) ∧
-      ∀ v : Fin n → ℝ, len (X3_jac Ψ.symm (Ψ y) *ᵥ v) ≤ (L₂ : ℝ) * len v := by
+      x3Jac Ψ.symm (Ψ y) * x3Jac Ψ y = 1 ∧
+      (∀ v : Fin n → ℝ, len (x3Jac Ψ y *ᵥ v) ≤ (L₁ : ℝ) * len v) ∧
+      ∀ v : Fin n → ℝ, len (x3Jac Ψ.symm (Ψ y) *ᵥ v) ≤ (L₂ : ℝ) * len v := by
   obtain ⟨-, h2, h3, h4⟩ := jacobian_inverse_ae h
   refine ⟨h2, fun i j => (h3 i j).1, ?_⟩
   filter_upwards [h4] with y hy
@@ -336,12 +336,12 @@ theorem X3_abs_det_le {A : Matrix (Fin n) (Fin n) ℝ} {L : ℝ}
 theorem X3_one_le_mul_abs_det {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
     {L₁ L₂ : ℝ≥0} (h : LipPair Ψ L₁ L₂) :
     ∀ᵐ y ∂(volume.restrict Ψ.source),
-      1 ≤ (n.factorial * (L₂ : ℝ) ^ n) * |(X3_jac Ψ y).det| := by
+      1 ≤ (n.factorial * (L₂ : ℝ) ^ n) * |(x3Jac Ψ y).det| := by
   filter_upwards [(X3_jacobian_ae h).2.2] with y hy
   obtain ⟨-, h1, -, h2⟩ := hy
-  have hd : (X3_jac Ψ.symm (Ψ y)).det * (X3_jac Ψ y).det = 1 := by
+  have hd : (x3Jac Ψ.symm (Ψ y)).det * (x3Jac Ψ y).det = 1 := by
     rw [← Matrix.det_mul, h1, Matrix.det_one]
-  calc (1 : ℝ) = |(X3_jac Ψ.symm (Ψ y)).det| * |(X3_jac Ψ y).det| := by
+  calc (1 : ℝ) = |(x3Jac Ψ.symm (Ψ y)).det| * |(x3Jac Ψ y).det| := by
         rw [← abs_mul, hd, abs_one]
     _ ≤ _ := mul_le_mul_of_nonneg_right (X3_abs_det_le h2) (abs_nonneg _)
 
@@ -358,30 +358,30 @@ theorem X3_lintegral_comp_le {E : Type*} [NormedAddCommGroup E]
     have := ha.integrable_norm_rpow (by simpa using hr) ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hr.le] at this
     exact this
-  obtain ⟨hint, heq⟩ : IntegrableOn (fun y => |(X3_jac Ψ y).det| * ‖a (Ψ y)‖ ^ r)
+  obtain ⟨hint, heq⟩ : IntegrableOn (fun y => |(x3Jac Ψ y).det| * ‖a (Ψ y)‖ ^ r)
       Ψ.source volume ∧
-      (∫ x in Ψ.target, ‖a x‖ ^ r) = ∫ y in Ψ.source, |(X3_jac Ψ y).det| * ‖a (Ψ y)‖ ^ r :=
+      (∫ x in Ψ.target, ‖a x‖ ^ r) = ∫ y in Ψ.source, |(x3Jac Ψ y).det| * ‖a (Ψ y)‖ ^ r :=
     integral_chart h _ hq
   have e1 : ∫⁻ x in Ψ.target, ‖a x‖ₑ ^ r = ENNReal.ofReal (∫ x in Ψ.target, ‖a x‖ ^ r) := by
     rw [ofReal_integral_eq_lintegral_ofReal hq (Eventually.of_forall fun x => by positivity)]
     refine lintegral_congr fun x => ?_
     rw [← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hr.le]
-  have e2 : ∫⁻ y in Ψ.source, ENNReal.ofReal (|(X3_jac Ψ y).det| * ‖a (Ψ y)‖ ^ r) =
-      ENNReal.ofReal (∫ y in Ψ.source, |(X3_jac Ψ y).det| * ‖a (Ψ y)‖ ^ r) :=
+  have e2 : ∫⁻ y in Ψ.source, ENNReal.ofReal (|(x3Jac Ψ y).det| * ‖a (Ψ y)‖ ^ r) =
+      ENNReal.ofReal (∫ y in Ψ.source, |(x3Jac Ψ y).det| * ‖a (Ψ y)‖ ^ r) :=
     (ofReal_integral_eq_lintegral_ofReal hint
       (Eventually.of_forall fun y => by positivity)).symm
   calc ∫⁻ y in Ψ.source, ‖a (Ψ y)‖ₑ ^ r
       ≤ ∫⁻ y in Ψ.source,
-          ENNReal.ofReal M * ENNReal.ofReal (|(X3_jac Ψ y).det| * ‖a (Ψ y)‖ ^ r) := by
+          ENNReal.ofReal M * ENNReal.ofReal (|(x3Jac Ψ y).det| * ‖a (Ψ y)‖ ^ r) := by
         refine lintegral_mono_ae ?_
         filter_upwards [X3_one_le_mul_abs_det h] with y hy
         rw [← ENNReal.ofReal_mul hM0, ← ofReal_norm,
           ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hr.le]
         refine ENNReal.ofReal_le_ofReal ?_
         calc ‖a (Ψ y)‖ ^ r = 1 * ‖a (Ψ y)‖ ^ r := (one_mul _).symm
-          _ ≤ (M * |(X3_jac Ψ y).det|) * ‖a (Ψ y)‖ ^ r :=
+          _ ≤ (M * |(x3Jac Ψ y).det|) * ‖a (Ψ y)‖ ^ r :=
               mul_le_mul_of_nonneg_right hy (by positivity)
-          _ = M * (|(X3_jac Ψ y).det| * ‖a (Ψ y)‖ ^ r) := mul_assoc _ _ _
+          _ = M * (|(x3Jac Ψ y).det| * ‖a (Ψ y)‖ ^ r) := mul_assoc _ _ _
     _ = ENNReal.ofReal M * ∫⁻ x in Ψ.target, ‖a x‖ₑ ^ r := by
         rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, e2, e1, heq]
 
@@ -438,7 +438,7 @@ theorem X3_memLp_lpMap {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem X3_norm_toLp_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0} (h : LipPair Ψ L₁ L₂)
-    {r : ℝ} [Fact (1 ≤ r)] (hr : 0 < r) (Φ : (Fin n → ℝ) → E →L[ℝ] F)
+    {r : ℝ} (hr : 0 < r) (Φ : (Fin n → ℝ) → E →L[ℝ] F)
     (hmeas : ∀ a : Lp E (ENNReal.ofReal r) (volume.restrict Ψ.target),
       AEStronglyMeasurable (fun y => Φ y (a (Ψ y))) (volume.restrict Ψ.source))
     {c : ℝ} (hc : 0 ≤ c) (hb : ∀ᵐ y ∂(volume.restrict Ψ.source), ‖Φ y‖ ≤ c)
@@ -457,7 +457,7 @@ theorem X3_norm_toLp_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     ← ENNReal.toReal_rpow, ENNReal.toReal_ofReal hM, Lp.norm_def, mul_assoc]
 
 /-- The pullback operator `a ↦ Φ (a ∘ Ψ)` from `Lʳ` of the target to `Lʳ` of the source. -/
-@[expose] noncomputable def X3_lpMap {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+@[expose] noncomputable def x3LpMap {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0} (h : LipPair Ψ L₁ L₂)
     (r : ℝ) [Fact (1 ≤ r)] (Φ : (Fin n → ℝ) → E →L[ℝ] F)
@@ -495,7 +495,7 @@ theorem X3_lpMap_ae {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       AEStronglyMeasurable (fun y => Φ y (a (Ψ y))) (volume.restrict Ψ.source))
     {c : ℝ} (hc : 0 ≤ c) (hb : ∀ᵐ y ∂(volume.restrict Ψ.source), ‖Φ y‖ ≤ c)
     (a : Lp E (ENNReal.ofReal r) (volume.restrict Ψ.target)) :
-    ⇑(X3_lpMap h r Φ hmeas hc hb a) =ᵐ[volume.restrict Ψ.source] fun y => Φ y (a (Ψ y)) :=
+    ⇑(x3LpMap h r Φ hmeas hc hb a) =ᵐ[volume.restrict Ψ.source] fun y => Φ y (a (Ψ y)) :=
   (X3_memLp_lpMap h (lt_of_lt_of_le one_pos Fact.out) Φ hmeas hb a).1.coeFn_toLp
 
 theorem X3_lpMap_norm {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -506,7 +506,7 @@ theorem X3_lpMap_norm {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       AEStronglyMeasurable (fun y => Φ y (a (Ψ y))) (volume.restrict Ψ.source))
     {c : ℝ} (hc : 0 ≤ c) (hb : ∀ᵐ y ∂(volume.restrict Ψ.source), ‖Φ y‖ ≤ c)
     (a : Lp E (ENNReal.ofReal r) (volume.restrict Ψ.target)) :
-    ‖X3_lpMap h r Φ hmeas hc hb a‖ ≤ c * (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) * ‖a‖ :=
+    ‖x3LpMap h r Φ hmeas hc hb a‖ ≤ c * (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) * ‖a‖ :=
   X3_norm_toLp_le h (lt_of_lt_of_le one_pos Fact.out) Φ hmeas hc hb a
 
 /-- `Lᵖ` classes composed with the chart are a.e. strongly measurable on the source. -/
@@ -518,7 +518,7 @@ theorem X3_aesm_comp {E : Type*} [NormedAddCommGroup E]
     (Ψ.continuousOn.aemeasurable Ψ.open_source.measurableSet)
 
 /-- The transpose of `A`, acting on `EuclideanSpace`. -/
-@[expose] noncomputable def X3_tCLM (A : Matrix (Fin n) (Fin n) ℝ) :
+@[expose] noncomputable def x3TCLM (A : Matrix (Fin n) (Fin n) ℝ) :
     EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
   LinearMap.toContinuousLinearMap
     { toFun := fun v => WithLp.toLp 2 (Aᵀ *ᵥ WithLp.ofLp v)
@@ -526,34 +526,34 @@ theorem X3_aesm_comp {E : Type*} [NormedAddCommGroup E]
       map_smul' := fun t v => by simp [Matrix.mulVec_smul] }
 
 theorem X3_tCLM_apply (A : Matrix (Fin n) (Fin n) ℝ) (v : EuclideanSpace ℝ (Fin n)) :
-    X3_tCLM A v = WithLp.toLp 2 (Aᵀ *ᵥ WithLp.ofLp v) :=
+    x3TCLM A v = WithLp.toLp 2 (Aᵀ *ᵥ WithLp.ofLp v) :=
   rfl
 
-/-- The operator norm of `X3_tCLM A` is at most the Euclidean operator bound of `A`. -/
+/-- The operator norm of `x3TCLM A` is at most the Euclidean operator bound of `A`. -/
 theorem X3_norm_tCLM_le {A : Matrix (Fin n) (Fin n) ℝ} {L : ℝ} (hL : 0 ≤ L)
-    (hA : ∀ v, len (A *ᵥ v) ≤ L * len v) : ‖X3_tCLM A‖ ≤ L := by
+    (hA : ∀ v, len (A *ᵥ v) ≤ L * len v) : ‖x3TCLM A‖ ≤ L := by
   refine ContinuousLinearMap.opNorm_le_bound _ hL fun v => ?_
   rw [X3_tCLM_apply, ← PLaplace.len_eq_euclideanNorm]
   have := X3_len_transpose_le hL hA (WithLp.ofLp v)
   rwa [PLaplace.len_eq_euclideanNorm (WithLp.ofLp v), WithLp.toLp_ofLp] at this
 
 /-- The value part of the pullback, `u ↦ u ∘ Ψ`. -/
-@[expose] noncomputable def X3_pv {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
+@[expose] noncomputable def x3Pv {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
     {L₁ L₂ : ℝ≥0} (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)] :
     Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.target) →L[ℝ]
       Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.source) :=
-  X3_lpMap h r (fun _ => ContinuousLinearMap.id ℝ ℝ) (fun a => X3_aesm_comp a) zero_le_one
+  x3LpMap h r (fun _ => ContinuousLinearMap.id ℝ ℝ) (fun a => X3_aesm_comp a) zero_le_one
     (Eventually.of_forall fun _ => ContinuousLinearMap.norm_id_le)
 
 /-- Measurability of the pulled-back gradient field. -/
 theorem X3_aesm_grad {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) {p : ℝ≥0∞}
     (G : Lp (EuclideanSpace ℝ (Fin n)) p (volume.restrict Ψ.target)) :
-    AEStronglyMeasurable (fun y => X3_tCLM (X3_jac Ψ y) (G (Ψ y))) (volume.restrict Ψ.source) := by
+    AEStronglyMeasurable (fun y => x3TCLM (x3Jac Ψ y) (G (Ψ y))) (volume.restrict Ψ.source) := by
   have hG : AEMeasurable (fun y => G (Ψ y)) (volume.restrict Ψ.source) :=
     (X3_aesm_comp G).aemeasurable
   have hJ := (X3_jacobian_ae h).2.1
-  have hv : AEMeasurable (fun y => (X3_jac Ψ y)ᵀ *ᵥ WithLp.ofLp (G (Ψ y)))
+  have hv : AEMeasurable (fun y => (x3Jac Ψ y)ᵀ *ᵥ WithLp.ofLp (G (Ψ y)))
       (volume.restrict Ψ.source) := by
     refine AEMeasurable.of_eval fun i => ?_
     simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply]
@@ -564,52 +564,52 @@ theorem X3_aesm_grad {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)
 /-- The transposed Jacobian is bounded by `L₁` a.e. on the source. -/
 theorem X3_pg_bound {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) :
-    ∀ᵐ y ∂(volume.restrict Ψ.source), ‖X3_tCLM (X3_jac Ψ y)‖ ≤ (L₁ : ℝ) := by
+    ∀ᵐ y ∂(volume.restrict Ψ.source), ‖x3TCLM (x3Jac Ψ y)‖ ≤ (L₁ : ℝ) := by
   filter_upwards [(X3_jacobian_ae h).2.2] with y hy
   exact X3_norm_tCLM_le L₁.2 hy.2.2.1
 
 /-- The gradient part of the pullback, `G ↦ (DΨ)ᵀ (G ∘ Ψ)`. -/
-@[expose] noncomputable def X3_pg {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
+@[expose] noncomputable def x3Pg {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
     {L₁ L₂ : ℝ≥0} (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)] :
     Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target) →L[ℝ]
       Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.source) :=
-  X3_lpMap h r (fun y => X3_tCLM (X3_jac Ψ y)) (fun G => X3_aesm_grad h G) L₁.2
+  x3LpMap h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G) L₁.2
     (X3_pg_bound h)
 
 theorem X3_pv_ae {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (a : Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.target)) :
-    ⇑(X3_pv h r a) =ᵐ[volume.restrict Ψ.source] fun y => a (Ψ y) :=
+    ⇑(x3Pv h r a) =ᵐ[volume.restrict Ψ.source] fun y => a (Ψ y) :=
   X3_lpMap_ae h r (fun _ => ContinuousLinearMap.id ℝ ℝ) (fun a => X3_aesm_comp a) zero_le_one
     (Eventually.of_forall fun _ => ContinuousLinearMap.norm_id_le) a
 
 theorem X3_pg_ae {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (G : Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target)) :
-    (fun y => WithLp.ofLp (X3_pg h r G y)) =ᵐ[volume.restrict Ψ.source]
-      fun y => (X3_jac Ψ y)ᵀ *ᵥ WithLp.ofLp (G (Ψ y)) := by
-  filter_upwards [X3_lpMap_ae h r (fun y => X3_tCLM (X3_jac Ψ y)) (fun G => X3_aesm_grad h G)
+    (fun y => WithLp.ofLp (x3Pg h r G y)) =ᵐ[volume.restrict Ψ.source]
+      fun y => (x3Jac Ψ y)ᵀ *ᵥ WithLp.ofLp (G (Ψ y)) := by
+  filter_upwards [X3_lpMap_ae h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G)
     L₁.2 (X3_pg_bound h) G] with y hy
-  change WithLp.ofLp (X3_lpMap h r (fun y => X3_tCLM (X3_jac Ψ y)) (fun G => X3_aesm_grad h G)
+  change WithLp.ofLp (x3LpMap h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G)
     L₁.2 (X3_pg_bound h) G y) = _
   rw [hy, X3_tCLM_apply]
 
 theorem X3_pv_norm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (a : Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.target)) :
-    ‖X3_pv h r a‖ ≤ 1 * (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) * ‖a‖ :=
+    ‖x3Pv h r a‖ ≤ 1 * (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) * ‖a‖ :=
   X3_lpMap_norm h r (fun _ => ContinuousLinearMap.id ℝ ℝ) (fun a => X3_aesm_comp a) zero_le_one
     (Eventually.of_forall fun _ => ContinuousLinearMap.norm_id_le) a
 
 theorem X3_pg_norm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (G : Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target)) :
-    ‖X3_pg h r G‖ ≤ (L₁ : ℝ) * (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) * ‖G‖ :=
-  X3_lpMap_norm h r (fun y => X3_tCLM (X3_jac Ψ y)) (fun G => X3_aesm_grad h G) L₁.2
+    ‖x3Pg h r G‖ ≤ (L₁ : ℝ) * (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) * ‖G‖ :=
+  X3_lpMap_norm h r (fun y => x3TCLM (x3Jac Ψ y)) (fun G => X3_aesm_grad h G) L₁.2
     (X3_pg_bound h) G
 
 /-- The pulled-back pair of `(u, G)`. -/
-@[expose] noncomputable def X3_pairL {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
+@[expose] noncomputable def x3PairL {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
     {L₁ L₂ : ℝ≥0} (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)] :
     WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.target) ×
@@ -618,7 +618,7 @@ theorem X3_pg_norm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} 
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.source) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.source)) :=
   (WithLp.prodContinuousLinearEquiv _ ℝ _ _).symm.toContinuousLinearMap.comp
-    (((X3_pv h r).prodMap (X3_pg h r)).comp
+    (((x3Pv h r).prodMap (x3Pg h r)).comp
       (WithLp.prodContinuousLinearEquiv _ ℝ _ _).toContinuousLinearMap)
 
 /-- For `w` with a representative smooth on the target, the pulled-back pair lies in the graph
@@ -627,14 +627,14 @@ theorem X3_mem_of_smooth {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → 
     (h : LipPair Ψ L₁ L₂) {r : ℝ} [Fact (1 ≤ r)]
     (w : SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r) {f : (Fin n → ℝ) → ℝ}
     (hf : ContDiffOn ℝ ∞ f Ψ.target) (hwf : w.value =ᵐ[volume.restrict Ψ.target] f) :
-    X3_pairL h r (w : WithLp (ENNReal.ofReal r)
+    x3PairL h r (w : WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.target) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target))) ∈
       sobolevSubmodule ⟨Ψ.source, Ψ.open_source⟩ r := by
   have hr1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal r := Fact.out
-  have hcl : HasWeakGradient ⟨Ψ.target, Ψ.open_target⟩ f (X3_grad f) :=
+  have hcl : HasWeakGradient ⟨Ψ.target, Ψ.open_target⟩ f (x3Grad f) :=
     hasWeakGradient_of_contDiffOn hf
-  have hgrad : (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict Ψ.target] X3_grad f := by
+  have hgrad : (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict Ψ.target] x3Grad f := by
     refine weakGradient_ae_eq (Ω := ⟨Ψ.target, Ψ.open_target⟩) (fun i => ?_) (fun i => ?_) ?_
     · exact locallyIntegrableOn_of_locallyIntegrable_restrict
         (((EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp' (Lp.memLp w.grad)).locallyIntegrable hr1)
@@ -646,16 +646,16 @@ theorem X3_mem_of_smooth {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → 
       have h1' : ∫ x in Ψ.target, w.value x * fderiv ℝ φ x (Pi.single i 1) =
           -∫ x in Ψ.target, WithLp.ofLp (w.grad x) i * φ x := h1
       have h2' : ∫ x in Ψ.target, f x * fderiv ℝ φ x (Pi.single i 1) =
-          -∫ x in Ψ.target, X3_grad f x i * φ x := h2
+          -∫ x in Ψ.target, x3Grad f x i * φ x := h2
       have e : ∫ x in Ψ.target, w.value x * fderiv ℝ φ x (Pi.single i 1) =
           ∫ x in Ψ.target, f x * fderiv ℝ φ x (Pi.single i 1) :=
         integral_congr_ae (hwf.mono fun x hx => by simp only [hx])
       change ∫ x in Ψ.target, WithLp.ofLp (w.grad x) i * φ x =
-        ∫ x in Ψ.target, X3_grad f x i * φ x
+        ∫ x in Ψ.target, x3Grad f x i * φ x
       linarith
   have hcore := X3_hasWeakGradient_comp h (hf.of_le (by simp))
-  change HasWeakGradient ⟨Ψ.source, Ψ.open_source⟩ ⇑(X3_pv h r w.value)
-    (fun y i => WithLp.ofLp (X3_pg h r w.grad y) i)
+  change HasWeakGradient ⟨Ψ.source, Ψ.open_source⟩ ⇑(x3Pv h r w.value)
+    (fun y i => WithLp.ofLp (x3Pg h r w.grad y) i)
   refine hasWeakGradient_congr_components ?_ (fun i => ?_) hcore
   · filter_upwards [X3_pv_ae h r w.value, X3_ae_comp h hwf] with y h1 h2
     rw [h1]
@@ -668,7 +668,7 @@ source: the smooth case passes to the limit (Meyers–Serrin and closedness of t
 theorem X3_pairL_mem {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (w : SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r) :
-    X3_pairL h r (w : WithLp (ENNReal.ofReal r)
+    x3PairL h r (w : WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.target) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target))) ∈
       sobolevSubmodule ⟨Ψ.source, Ψ.open_source⟩ r := by
@@ -678,39 +678,39 @@ theorem X3_pairL_mem {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)
           Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.source)))) :=
     (completeSpace_coe_iff_isComplete.1 (completeSpace_w1p ⟨Ψ.source, Ψ.open_source⟩ r)).isClosed
   have hS : IsClosed {v : SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r |
-      X3_pairL h r (v : WithLp (ENNReal.ofReal r)
+      x3PairL h r (v : WithLp (ENNReal.ofReal r)
         (Lp ℝ (ENNReal.ofReal r) (volume.restrict Ψ.target) ×
           Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r) (volume.restrict Ψ.target))) ∈
         sobolevSubmodule ⟨Ψ.source, Ψ.open_source⟩ r} :=
-    hclosed.preimage ((X3_pairL h r).continuous.comp continuous_subtype_val)
+    hclosed.preimage ((x3PairL h r).continuous.comp continuous_subtype_val)
   obtain ⟨ws, fs, hfs, hlim⟩ := exists_smoothOn_approx ⟨Ψ.target, Ψ.open_target⟩ r w
   exact hS.mem_of_tendsto hlim
     (Eventually.of_forall fun j => X3_mem_of_smooth h (ws j) (hfs j).1 (hfs j).2)
 
 /-- The pullback `W^{1,r}(Ψ.target) → W^{1,r}(Ψ.source)`, `w ↦ (w ∘ Ψ, (DΨ)ᵀ (∇w ∘ Ψ))`. -/
-@[expose] noncomputable def X3_pull {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
+@[expose] noncomputable def x3Pull {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)}
     {L₁ L₂ : ℝ≥0} (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)] :
     SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r →L[ℝ] SobolevSpace ⟨Ψ.source, Ψ.open_source⟩ r :=
-  ((X3_pairL h r).comp (sobolevSubmodule ⟨Ψ.target, Ψ.open_target⟩ r).subtypeL).codRestrict
+  ((x3PairL h r).comp (sobolevSubmodule ⟨Ψ.target, Ψ.open_target⟩ r).subtypeL).codRestrict
     (sobolevSubmodule ⟨Ψ.source, Ψ.open_source⟩ r) (X3_pairL_mem h r)
 
 theorem X3_pull_value {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (w : SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r) :
-    (X3_pull h r w).value = X3_pv h r w.value :=
+    (x3Pull h r w).value = x3Pv h r w.value :=
   rfl
 
 theorem X3_pull_grad {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (w : SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r) :
-    (X3_pull h r w).grad = X3_pg h r w.grad :=
+    (x3Pull h r w).grad = x3Pg h r w.grad :=
   rfl
 
 /-- The norm bound of the pullback. -/
 theorem X3_pull_norm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (w : SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r) :
-    ‖X3_pull h r w‖ ≤ (1 + (L₁ : ℝ)) * (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) * ‖w‖ := by
+    ‖x3Pull h r w‖ ≤ (1 + (L₁ : ℝ)) * (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) * ‖w‖ := by
   set M := (n.factorial * (L₂ : ℝ) ^ n) ^ (1 / r) with hM
   have hM0 : 0 ≤ M := by positivity
   have hv : ‖w.value‖ ≤ ‖w‖ := by
@@ -725,21 +725,21 @@ theorem X3_pull_norm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)
     rwa [← WithLp.ofLp_snd] at this
   have h1 := X3_pv_norm h r w.value
   have h2 := X3_pg_norm h r w.grad
-  have hsplit : ‖X3_pull h r w‖ ≤ ‖X3_pv h r w.value‖ + ‖X3_pg h r w.grad‖ := by
-    change ‖WithLp.toLp (ENNReal.ofReal r) (X3_pv h r w.value, X3_pg h r w.grad)‖ ≤ _
-    calc ‖WithLp.toLp (ENNReal.ofReal r) (X3_pv h r w.value, X3_pg h r w.grad)‖
-        = ‖WithLp.toLp (ENNReal.ofReal r) (X3_pv h r w.value, 0) +
-            WithLp.toLp (ENNReal.ofReal r) (0, X3_pg h r w.grad)‖ := by
+  have hsplit : ‖x3Pull h r w‖ ≤ ‖x3Pv h r w.value‖ + ‖x3Pg h r w.grad‖ := by
+    change ‖WithLp.toLp (ENNReal.ofReal r) (x3Pv h r w.value, x3Pg h r w.grad)‖ ≤ _
+    calc ‖WithLp.toLp (ENNReal.ofReal r) (x3Pv h r w.value, x3Pg h r w.grad)‖
+        = ‖WithLp.toLp (ENNReal.ofReal r) (x3Pv h r w.value, 0) +
+            WithLp.toLp (ENNReal.ofReal r) (0, x3Pg h r w.grad)‖ := by
           rw [← WithLp.toLp_add, Prod.mk_add_mk, add_zero, zero_add]
       _ ≤ _ := norm_add_le _ _
       _ = _ := by rw [WithLp.norm_toLp_fst, WithLp.norm_toLp_snd]
-  calc ‖X3_pull h r w‖ ≤ 1 * M * ‖w.value‖ + L₁ * M * ‖w.grad‖ :=
+  calc ‖x3Pull h r w‖ ≤ 1 * M * ‖w.value‖ + L₁ * M * ‖w.grad‖ :=
         hsplit.trans (add_le_add h1 h2)
     _ ≤ 1 * M * ‖w‖ + L₁ * M * ‖w‖ := by gcongr
     _ = (1 + L₁) * M * ‖w‖ := by ring
 
 /-- Two elements of `W^{1,r}(Ω)` with a.e. equal values and gradients are equal. -/
-theorem X3_ext {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem X3_ext {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {u v : SobolevSpace Ω r}
     (h1 : u.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] v.value)
     (h2 : (fun x => WithLp.ofLp (u.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
@@ -756,25 +756,25 @@ source. -/
 theorem X3_pull_pull_symm {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {L₁ L₂ : ℝ≥0}
     (h : LipPair Ψ L₁ L₂) (r : ℝ) [Fact (1 ≤ r)]
     (u : SobolevSpace ⟨Ψ.source, Ψ.open_source⟩ r) :
-    X3_pull h r (X3_pull (X3_lipPair_symm h) r u) = u := by
+    x3Pull h r (x3Pull (X3_lipPair_symm h) r u) = u := by
   have hJ := (X3_jacobian_ae h).2.2
   apply X3_ext
-  · change ⇑(X3_pv h r (X3_pv (X3_lipPair_symm h) r u.value)) =ᵐ[volume.restrict Ψ.source]
+  · change ⇑(x3Pv h r (x3Pv (X3_lipPair_symm h) r u.value)) =ᵐ[volume.restrict Ψ.source]
       ⇑u.value
-    filter_upwards [X3_pv_ae h r (X3_pv (X3_lipPair_symm h) r u.value),
+    filter_upwards [X3_pv_ae h r (x3Pv (X3_lipPair_symm h) r u.value),
       X3_ae_comp h (X3_pv_ae (X3_lipPair_symm h) r u.value),
       ae_restrict_mem Ψ.open_source.measurableSet] with y h1 h2 h3
     exact h1.trans (h2.trans (congrArg (⇑u.value) (Ψ.left_inv h3)))
-  · change (fun y => WithLp.ofLp (X3_pg h r (X3_pg (X3_lipPair_symm h) r u.grad) y))
+  · change (fun y => WithLp.ofLp (x3Pg h r (x3Pg (X3_lipPair_symm h) r u.grad) y))
       =ᵐ[volume.restrict Ψ.source] fun y => WithLp.ofLp (u.grad y)
-    filter_upwards [X3_pg_ae h r (X3_pg (X3_lipPair_symm h) r u.grad),
+    filter_upwards [X3_pg_ae h r (x3Pg (X3_lipPair_symm h) r u.grad),
       X3_ae_comp h (X3_pg_ae (X3_lipPair_symm h) r u.grad), hJ,
       ae_restrict_mem Ψ.open_source.measurableSet] with y h1 h2 h3 h4
-    have key : (X3_jac Ψ y)ᵀ *ᵥ ((X3_jac Ψ.symm (Ψ y))ᵀ *ᵥ
+    have key : (x3Jac Ψ y)ᵀ *ᵥ ((x3Jac Ψ.symm (Ψ y))ᵀ *ᵥ
         WithLp.ofLp (u.grad (Ψ.symm (Ψ y)))) = WithLp.ofLp (u.grad y) := by
       rw [Ψ.left_inv h4, Matrix.mulVec_mulVec, ← Matrix.transpose_mul, h3.2.1,
         Matrix.transpose_one, Matrix.one_mulVec]
-    exact h1.trans ((congrArg ((X3_jac Ψ y)ᵀ *ᵥ ·) h2).trans key)
+    exact h1.trans ((congrArg ((x3Jac Ψ y)ᵀ *ᵥ ·) h2).trans key)
 
 end X3Helpers
 
@@ -802,9 +802,9 @@ theorem exists_pullbackEquiv {n : ℕ} (r : ℝ) [Fact (1 ≤ r)] (L₁ L₂ : �
   have h' := X3_lipPair_symm h
   let B : SobolevSpace ⟨Ψ.target, Ψ.open_target⟩ r ≃L[ℝ]
       SobolevSpace ⟨Ψ.source, Ψ.open_source⟩ r :=
-    ContinuousLinearEquiv.equivOfInverse (X3_pull h r) (X3_pull h' r)
+    ContinuousLinearEquiv.equivOfInverse (x3Pull h r) (x3Pull h' r)
       (fun w => X3_pull_pull_symm h' r w) (fun u => X3_pull_pull_symm h r u)
-  have hB : ∀ w, B w = X3_pull h r w := fun w => rfl
+  have hB : ∀ w, B w = x3Pull h r w := fun w => rfl
   refine ⟨B, fun w => ⟨?_, ?_⟩, fun u => ⟨?_, ?_⟩, fun w => ?_, fun u => ?_⟩
   · rw [hB, X3_pull_value]
     exact X3_pv_ae h r w.value

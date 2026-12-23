@@ -41,6 +41,7 @@ private theorem weak_gradient_congr {u v : X → ℝ} {D G : X → X}
   obtain ⟨v₁, hv₁, hG⟩ := exists_sobolev_of_memSobolev le_rfl hv
   exact hD.symm.trans ((sobolev_ofLp_grad_ae_eq (hu₁.trans (he.trans hv₁.symm))).trans hG)
 
+omit [Fact (1 ≤ p)] in
 private theorem selects_unique (hp : 2 < p) (hpn : p < n) (a : X → X → X)
     {U : ℕ → W} {u v : X → ℝ}
     (hu : Selects Ω hΩb p hp hpn a U u) (hv : Selects Ω hΩb p hp hpn a U v) :
@@ -54,6 +55,7 @@ private theorem selects_unique (hp : 2 < p) (hpn : p < n) (a : X → X → X)
     (tendstoInMeasure_of_tendsto_eLpNorm (by simp) (hu 1 le_rfl hs).2.1)
     (tendstoInMeasure_of_tendsto_eLpNorm (by simp) (hv 1 le_rfl hs).2.1)
 
+omit [Fact (1 ≤ p)] in
 private theorem whole_sequence (hp : 2 < p) (hpn : p < n)
     (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
     (a : X → X → X) (ha : IsCaratheodory Ω a) (hg : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
@@ -118,7 +120,7 @@ private theorem sharp_approximation (hΩc : IsConnected (Ω : Set X))
     (hu : AbsoluteNormalized Ω hΩb hΩL p hp hpn P a μ ℒ g u) :
     ∃ μs ℒs gs U, StrictApproximation Ω hΩb hΩL p P a μ ℒ g μs ℒs gs U ∧
       Selects Ω hΩb p hp hpn a U u := by
-  have hs := lem_sharp Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hg
+  have hs := lemSharp Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hg
   cases P
   · obtain ⟨_, _, α, ℒN, U, gs, _, _, _, _, _, _, _, hA, hsel⟩ := hs.1 μ ℒ g u hu
     exact ⟨α, ℒN, gs, U, hA, hsel⟩

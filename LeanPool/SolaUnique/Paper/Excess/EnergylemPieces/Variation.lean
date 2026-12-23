@@ -27,7 +27,7 @@ public section
 open Filter MeasureTheory Set TopologicalSpace Topology
 open scoped ContDiff
 
-namespace PLaplace.Paper.energylem_pieces
+namespace PLaplace.Paper.energylemPieces
 
 local notation "W[" n "," p "]" => SobolevSpace (⊤ : Opens (Fin n → ℝ)) p
 
@@ -224,6 +224,6 @@ theorem variation (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
     exact mul_le_mul_of_nonneg_left hzn
       (mul_nonneg (inv_nonneg.2 hs.le) (Real.rpow_nonneg (norm_nonneg _) _))
 
-end PLaplace.Paper.energylem_pieces
+end PLaplace.Paper.energylemPieces
 
 end

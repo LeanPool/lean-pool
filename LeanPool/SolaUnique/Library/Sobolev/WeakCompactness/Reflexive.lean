@@ -617,7 +617,7 @@ theorem reflexive_w1pZero {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)
 /-- A closed subspace of a reflexive real Banach space is reflexive. This applies to the
 closed subspace of zero-mean functions. -/
 theorem reflexive_of_isClosed_submodule {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [CompleteSpace X] (hX : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ X))
+    (hX : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ X))
     (S : Submodule ℝ X) (hS : IsClosed (S : Set X)) :
     Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ S) := by
   exact W5_reflexive_of_isClosed_submodule hX S hS

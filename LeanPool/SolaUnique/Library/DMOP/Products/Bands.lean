@@ -38,7 +38,7 @@ bounded continuous test as `t → ∞` (`bands_of_isTail`).
 
 Route.
 * Nonnegativity is coercivity. For `t ≤ 0` the band is empty.
-* The ramp `h_t(s) = min(1, max(0, (σs - t)/t))` (`DF3_ramp`) is written as the product of two
+* The ramp `h_t(s) = min(1, max(0, (σs - t)/t))` (`df3Ramp`) is written as the product of two
   truncation factors, `h_t(u) = z c` with `z = σ (T_{2t} u - T_t u)/t ∈ W^{1,p}_0(Ω)` and
   `c = 1/2 + σ T_t u/(2t) ∈ W^{1,p}(Ω)` (`DF3_ramp_prod`), where `T_k u` are the classes of
   `TruncationRep`. Bounded zero-trace products (`mul_memW10_of_bounded`) put `y = z c` and
@@ -81,47 +81,47 @@ open scoped ContDiff CompactlySupported BoundedContinuousFunction
 namespace PLaplace.DMOP
 
 /-- The signed ramp `h_t`: `0` for `σ s ≤ t`, `(σ s - t) / t` for `t ≤ σ s ≤ 2t`, `1` beyond. -/
-noncomputable def DF3_ramp (σ t s : ℝ) : ℝ := max 0 (min 1 ((σ * s - t) / t))
+noncomputable def df3Ramp (σ t s : ℝ) : ℝ := max 0 (min 1 ((σ * s - t) / t))
 
 /-- The ramp takes values in `[0, 1]`. -/
-theorem DF3_abs_ramp_le (σ t s : ℝ) : |DF3_ramp σ t s| ≤ 1 := by
-  unfold DF3_ramp
+theorem DF3_abs_ramp_le (σ t s : ℝ) : |df3Ramp σ t s| ≤ 1 := by
+  unfold df3Ramp
   rw [abs_of_nonneg (le_max_left _ _)]
   exact max_le zero_le_one (min_le_left _ _)
 
 /-- The ramp is continuous. -/
-theorem DF3_continuous_ramp (σ t : ℝ) : Continuous (DF3_ramp σ t) := by
-  unfold DF3_ramp
+theorem DF3_continuous_ramp (σ t : ℝ) : Continuous (df3Ramp σ t) := by
+  unfold df3Ramp
   fun_prop
 
 /-- The ramp vanishes where `σ s ≤ t`. -/
-theorem DF3_ramp_eq_zero {σ t s : ℝ} (ht : 0 < t) (h : σ * s ≤ t) : DF3_ramp σ t s = 0 := by
-  unfold DF3_ramp
+theorem DF3_ramp_eq_zero {σ t s : ℝ} (ht : 0 < t) (h : σ * s ≤ t) : df3Ramp σ t s = 0 := by
+  unfold df3Ramp
   refine max_eq_left ((min_le_right _ _).trans ?_)
   exact div_nonpos_of_nonpos_of_nonneg (by linarith) ht.le
 
 /-- The ramp is `1` where `2t ≤ σ s`. -/
-theorem DF3_ramp_eq_one {σ t s : ℝ} (ht : 0 < t) (h : 2 * t ≤ σ * s) : DF3_ramp σ t s = 1 := by
-  unfold DF3_ramp
+theorem DF3_ramp_eq_one {σ t s : ℝ} (ht : 0 < t) (h : 2 * t ≤ σ * s) : df3Ramp σ t s = 1 := by
+  unfold df3Ramp
   rw [min_eq_left ((le_div_iff₀ ht).2 (by linarith)), max_eq_right zero_le_one]
 
 /-- The ramp is `(σ s - t) / t` where `t ≤ σ s ≤ 2t`. -/
 theorem DF3_ramp_eq_mid {σ t s : ℝ} (ht : 0 < t) (h1 : t ≤ σ * s) (h2 : σ * s ≤ 2 * t) :
-    DF3_ramp σ t s = (σ * s - t) / t := by
-  unfold DF3_ramp
+    df3Ramp σ t s = (σ * s - t) / t := by
+  unfold df3Ramp
   rw [min_eq_right ((div_le_iff₀ ht).2 (by linarith)),
     max_eq_right (div_nonneg (by linarith) ht.le)]
 
 /-- The ramp vanishes on `[-t, t]`. -/
 theorem DF3_ramp_eq_zero_of_abs {σ t s : ℝ} (hσ : σ = 1 ∨ σ = -1) (ht : 0 < t) (hs : |s| ≤ t) :
-    DF3_ramp σ t s = 0 := by
+    df3Ramp σ t s = 0 := by
   obtain ⟨h1, h2⟩ := abs_le.1 hs
   apply DF3_ramp_eq_zero ht
   rcases hσ with rfl | rfl <;> linarith
 
 /-- Above `2t` the ramp is `(1 + σ) / 2`. -/
 theorem DF3_ramp_of_gt {σ t s : ℝ} (hσ : σ = 1 ∨ σ = -1) (ht : 0 < t) (hs : 2 * t < s) :
-    DF3_ramp σ t s = (1 + σ) / 2 := by
+    df3Ramp σ t s = (1 + σ) / 2 := by
   rcases hσ with rfl | rfl
   · rw [DF3_ramp_eq_one ht (by linarith)]
     norm_num
@@ -130,7 +130,7 @@ theorem DF3_ramp_of_gt {σ t s : ℝ} (hσ : σ = 1 ∨ σ = -1) (ht : 0 < t) (h
 
 /-- Below `-2t` the ramp is `(1 - σ) / 2`. -/
 theorem DF3_ramp_of_lt {σ t s : ℝ} (hσ : σ = 1 ∨ σ = -1) (ht : 0 < t) (hs : s < -(2 * t)) :
-    DF3_ramp σ t s = (1 - σ) / 2 := by
+    df3Ramp σ t s = (1 - σ) / 2 := by
   rcases hσ with rfl | rfl
   · rw [DF3_ramp_eq_zero ht (by linarith)]
     norm_num
@@ -139,7 +139,7 @@ theorem DF3_ramp_of_lt {σ t s : ℝ} (hσ : σ = 1 ∨ σ = -1) (ht : 0 < t) (h
 
 /-- The ramp does not see the truncation at height `2t`. -/
 theorem DF3_ramp_trunc {σ t : ℝ} (hσ : σ = 1 ∨ σ = -1) (ht : 0 < t) (s : ℝ) :
-    DF3_ramp σ t (max (-(2 * t)) (min s (2 * t))) = DF3_ramp σ t s := by
+    df3Ramp σ t (max (-(2 * t)) (min s (2 * t))) = df3Ramp σ t s := by
   rcases le_or_gt s (2 * t) with h1 | h1
   · rcases le_or_gt (-(2 * t)) s with h2 | h2
     · rw [min_eq_left h1, max_eq_right h2]
@@ -156,7 +156,7 @@ theorem DF3_ramp_trunc {σ t : ℝ} (hσ : σ = 1 ∨ σ = -1) (ht : 0 < t) (s :
 `σ (T_{2t} s - T_t s) / t · (1/2 + σ T_t s / (2t))`. -/
 theorem DF3_ramp_prod {σ t : ℝ} (hσ : σ = 1 ∨ σ = -1) (ht : 0 < t) (s : ℝ) :
     σ / t * (max (-(2 * t)) (min s (2 * t)) - max (-t) (min s t)) *
-        (1 / 2 * 1 + σ / (2 * t) * max (-t) (min s t)) = DF3_ramp σ t s := by
+        (1 / 2 * 1 + σ / (2 * t) * max (-t) (min s t)) = df3Ramp σ t s := by
   have ht' : t ≠ 0 := ht.ne'
   rcases le_or_gt s (-(2 * t)) with h1 | h1
   · rw [min_eq_left (by linarith), max_eq_left h1, min_eq_left (by linarith),
@@ -390,9 +390,9 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
         (fun y => dot (a y (G y)) (G y) / t) x) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
       ∫ x in (Ω : Set (Fin n → ℝ)), φ x * {y | t ≤ σ * u y ∧ σ * u y < 2 * t}.indicator
           (fun y => dot (a y (G y)) (G y) / t) x =
-        σ * (∫ᵛ x, DF3_ramp σ t ((max ((-(2 * t) : ℝ) : EReal)
+        σ * (∫ᵛ x, df3Ramp σ t ((max ((-(2 * t) : ℝ) : EReal)
             (min ((2 * t : ℝ) : EReal) (U (x : Fin n → ℝ)))).toReal) * φ x ∂<•μd) -
-          σ * (∫ x in (Ω : Set (Fin n → ℝ)), DF3_ramp σ t (u x) *
+          σ * (∫ x in (Ω : Set (Fin n → ℝ)), df3Ramp σ t (u x) *
             dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1))) +
           ∫ x, φ (x : Fin n → ℝ) ∂(m : Measure ↥(Problem.dirichlet.carrier Ω)) := by
   obtain ⟨⟨hum, -, -, -, htr⟩, -, htest⟩ := hT
@@ -466,7 +466,7 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   -- the ramp `y = h_t(u) = z c ∈ W^{1,p}_0(Ω)`
   obtain ⟨y, hy⟩ := mul_memW10_of_bounded z c hz_top hc_top
   have hyv : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      (y : SobolevSpace Ω p).value x = DF3_ramp σ t (u x) := by
+      (y : SobolevSpace Ω p).value x = df3Ramp σ t (u x) := by
     filter_upwards [hy.1, hzv, hcv] with x h1 h2 h3
     rw [h1, h2, h3]
     exact DF3_ramp_prod hσ ht (u x)
@@ -491,7 +491,7 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   -- the test `w = h_t(u) φ ∈ W^{1,p}_0(Ω)`
   obtain ⟨w, hw⟩ := mul_memW10_of_bounded y b hy_top hb_top
   have hwv : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      (w : SobolevSpace Ω p).value x = DF3_ramp σ t (u x) * φ x := by
+      (w : SobolevSpace Ω p).value x = df3Ramp σ t (u x) * φ x := by
     filter_upwards [hw.1, hyv, hb_v] with x h1 h2 h3
     rw [h1, h2, h3]
   have hbound : ∀ c' : ℝ, |c'| ≤ 1 → ∀ x, |c' * φ x| ≤ C := fun c' hc' x => by
@@ -505,7 +505,7 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   set B : (Fin n → ℝ) → ℝ := {y | t ≤ σ * u y ∧ σ * u y < 2 * t}.indicator
     (fun y => dot (a y (G y)) (G y) / t) with hB
   have hdot : (fun x => dot (a x (G x)) (WithLp.ofLp ((w : SobolevSpace Ω p).grad x)))
-      =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x => DF3_ramp σ t (u x) *
+      =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x => df3Ramp σ t (u x) *
         dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1)) + σ * (φ x * B x) := by
     filter_upwards [hw.2, hyv, hb_v, hb_g, hyg] with x h1 h2 h3 h4 h5
     rw [h1, h2, h3, h4, h5, DF3_dot_add_smul]
@@ -518,7 +518,7 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   -- a quasi continuous version of `w` on `Ω`
   obtain ⟨f, hfq, hff⟩ := exists_quasiContinuous_zeroTrace_rep hn0 hp Ω v₂ hv₂0
   have hfU := hv₂qe f hfq hff
-  set wt : (Fin n → ℝ) → ℝ := fun x => DF3_ramp σ t (f x) * φ x with hwt_def
+  set wt : (Fin n → ℝ) → ℝ := fun x => df3Ramp σ t (f x) * φ x with hwt_def
   have hwtq : IsQuasiContinuousOn p (Ω : Set (Fin n → ℝ)) wt := by
     intro ε hε
     obtain ⟨O, hO, hOc, hfc⟩ := hfq ε hε
@@ -527,9 +527,9 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   have hwtw : wt =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (w : SobolevSpace Ω p).value := by
     filter_upwards [hff, hv₂v, hwv] with x h1 h2 h3
     rw [h3, hwt_def]
-    change DF3_ramp σ t (f x) * φ x = _
+    change df3Ramp σ t (f x) * φ x = _
     rw [h1, h2]
-    change DF3_ramp σ t (max (-(2 * t)) (min (u x) (2 * t))) * φ x = _
+    change df3Ramp σ t (max (-(2 * t)) (min (u x) (2 * t))) * φ x = _
     rw [DF3_ramp_trunc hσ ht]
   -- the tail identity for `w`, with partners `(1 + σ) φ / 2` and `(1 - σ) φ / 2`
   have hr : (n : ℝ) < n + 1 := by linarith
@@ -553,7 +553,7 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
       rw [hx, DF3_ramp_of_lt hσ ht hux])
     wt hwtq hwtw
   -- splitting the left side
-  have hI1 : Integrable (fun x => DF3_ramp σ t (u x) *
+  have hI1 : Integrable (fun x => df3Ramp σ t (u x) *
       dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     hint.bdd_mul (((DF3_continuous_ramp σ t).measurable.comp_aemeasurable hum).aestronglyMeasurable)
@@ -565,13 +565,13 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
   refine ⟨hBi, ?_⟩
   have hL : (∫ x in (Ω : Set (Fin n → ℝ)),
       dot (a x (G x)) (WithLp.ofLp ((w : SobolevSpace Ω p).grad x))) =
-      (∫ x in (Ω : Set (Fin n → ℝ)), DF3_ramp σ t (u x) *
+      (∫ x in (Ω : Set (Fin n → ℝ)), df3Ramp σ t (u x) *
         dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1))) +
         σ * ∫ x in (Ω : Set (Fin n → ℝ)), φ x * B x := by
     rw [integral_congr_ae hdot, integral_add hI1 (hBi.const_mul σ), integral_const_mul]
   -- from quasi everywhere on `Ω` to `|μd|`-a.e.
   have hae : (fun x : ↥(Problem.dirichlet.carrier Ω) => wt x) =ᵐ[μd.variation]
-      fun x => DF3_ramp σ t ((max ((-(2 * t) : ℝ) : EReal)
+      fun x => df3Ramp σ t ((max ((-(2 * t) : ℝ) : EReal)
         (min ((2 * t : ℝ) : EReal) (U (x : Fin n → ℝ)))).toReal) * φ x := by
     have hvar : μd.variation = μd.totalVariation :=
       (SignedMeasure.totalVariation_eq_variation μd).symm
@@ -594,7 +594,7 @@ theorem DF3_identity {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin 
     have hae0 := ae_of_isPolar_exception (ρ := μd.totalVariation) hd.2.1 hq
     rw [hvar]
     filter_upwards [hae0] with x hx
-    change DF3_ramp σ t (f x) * φ x = _
+    change df3Ramp σ t (f x) * φ x = _
     rw [hx]
   rw [VectorMeasure.integral_congr_ae hae, hL] at heq
   simp only [integral_const_mul] at heq
@@ -642,7 +642,7 @@ theorem DF3_tendsto {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n
     calc |r| * |φ x| ≤ 1 * C := mul_le_mul hr (hφC x) (abs_nonneg _) zero_le_one
       _ = C := one_mul C
   -- the diffuse term
-  have hA : Tendsto (fun t : ℝ => ∫ᵛ x, DF3_ramp σ t ((max ((-(2 * t) : ℝ) : EReal)
+  have hA : Tendsto (fun t : ℝ => ∫ᵛ x, df3Ramp σ t ((max ((-(2 * t) : ℝ) : EReal)
       (min ((2 * t : ℝ) : EReal) (U (x : Fin n → ℝ)))).toReal) * φ x ∂<•μd) atTop (𝓝 0) := by
     have : IsFiniteMeasure μd.variation := by
       rw [← SignedMeasure.totalVariation_eq_variation]
@@ -664,7 +664,7 @@ theorem DF3_tendsto {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n
         U (x : Fin n → ℝ) ≠ ⊥ ∧ U (x : Fin n → ℝ) ≠ ⊤ := by
       rw [← SignedMeasure.totalVariation_eq_variation]
       exact ae_of_isPolar_exception hd.2.1 hq
-    have h : Tendsto (fun t : ℝ => ∫ᵛ x, DF3_ramp σ t ((max ((-(2 * t) : ℝ) : EReal)
+    have h : Tendsto (fun t : ℝ => ∫ᵛ x, df3Ramp σ t ((max ((-(2 * t) : ℝ) : EReal)
         (min ((2 * t : ℝ) : EReal) (U (x : Fin n → ℝ)))).toReal) * φ x ∂<•μd) atTop
         (𝓝 (∫ᵛ _x : ↥(Problem.dirichlet.carrier Ω), (0 : ℝ) ∂<•μd)) := by
       refine VectorMeasure.tendsto_integral_filter_of_norm_le_const
@@ -690,11 +690,11 @@ theorem DF3_tendsto {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n
           DF3_ramp_eq_zero_of_abs hσ ht0 (by linarith), zero_mul]
     rwa [VectorMeasure.integral_zero] at h
   -- the term `∫ h_t(u) a(x,G)·Dφ`
-  have hI : Tendsto (fun t : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), DF3_ramp σ t (u x) *
+  have hI : Tendsto (fun t : ℝ => ∫ x in (Ω : Set (Fin n → ℝ)), df3Ramp σ t (u x) *
       dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1))) atTop (𝓝 0) := by
     have h := tendsto_integral_filter_of_dominated_convergence (l := atTop)
       (μ := volume.restrict (Ω : Set (Fin n → ℝ)))
-      (F := fun (t : ℝ) x => DF3_ramp σ t (u x) *
+      (F := fun (t : ℝ) x => df3Ramp σ t (u x) *
         dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1))) (f := fun _ => (0 : ℝ))
       (fun x => ‖dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1))‖)
       (Eventually.of_forall fun t =>
@@ -702,7 +702,7 @@ theorem DF3_tendsto {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n
           hint.aestronglyMeasurable)
       (Eventually.of_forall fun t => Eventually.of_forall fun x => by
         rw [norm_mul]
-        calc ‖DF3_ramp σ t (u x)‖ * ‖dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1))‖
+        calc ‖df3Ramp σ t (u x)‖ * ‖dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1))‖
             ≤ 1 * ‖dot (a x (G x)) (fun i => fderiv ℝ φ x (Pi.single i 1))‖ := by
               gcongr
               rw [Real.norm_eq_abs]

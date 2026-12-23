@@ -38,7 +38,7 @@ namespace PLaplace
 continuous functionals iff `L v` is at most the extended supremum of `F v` over `F ∈ C`, for every
 `v`. -/
 theorem mem_dual_closure_iff_eval_le_iSup {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [CompleteSpace E] (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
+    (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
     (C : Set (StrongDual ℝ E)) (hne : C.Nonempty) (hC : Convex ℝ C) (L : StrongDual ℝ E) :
     L ∈ closure C ↔ ∀ v : E, (L v : EReal) ≤ ⨆ F : C, ((F : StrongDual ℝ E) v : EReal) := by
   -- Nonemptiness is not needed: for `C = ∅` both sides fail (take `v = 0`).

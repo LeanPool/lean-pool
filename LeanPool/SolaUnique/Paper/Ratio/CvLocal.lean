@@ -33,7 +33,7 @@ Reading in Lean.
 * `m` is the measure of (L2), the same for all `i` (`IsLocalFluxLimitMeasure`); `v` with weak
   gradient `H` is the limit of (L3) for the index `i` (`IsLocalFluxLimit`).
 * Since `m_{i,j} ≥ 0`, `m` is nonnegative (`m.neg = 0` follows from (L2)); its capacitary
-  decomposition (Lemma `cap-dec`; local form `cap_dec.local`) is
+  decomposition (Lemma `cap-dec`; local form `capDec.local`) is
   `IsLocalCapacitaryDecomposition p m.pos m_d m_c`. It is unique, so quantifying over it is the
   paper's "let `m = m_d + m_c` be the capacitary decomposition". It and `ṽ` enter only (i) and
   (ii); the clause "in particular" is about `m` alone.
@@ -85,7 +85,7 @@ def IsLocalTruncationRep {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) 
       QuasiEverywhereOn p (Q : Set (Fin n → ℝ)) (fun x => trunc k hk (vt x) = f x)
 
 /-- Lemma `cap-dec` for a nonnegative locally finite measure on an open set `Q`
-(local form, as in `cap_dec.local`): `μ = μ_d + μ_c` is the capacitary decomposition of `μ`:
+(local form, as in `capDec.local`): `μ = μ_d + μ_c` is the capacitary decomposition of `μ`:
 `μ_d` charges no polar Borel set and `μ_c` is carried by a polar Borel set. -/
 def IsLocalCapacitaryDecomposition {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} (p : ℝ)
     [Fact (1 ≤ p)] (μ μd μc : Measure Q) : Prop :=

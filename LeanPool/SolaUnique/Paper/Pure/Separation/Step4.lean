@@ -19,7 +19,7 @@ public section
 open Filter MeasureTheory Set Topology
 open scoped CompactlySupported
 
-namespace PLaplace.Paper.lem_separation
+namespace PLaplace.Paper.lemSeparation
 
 private theorem frontier_null {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -269,7 +269,7 @@ private theorem integral_sum_test {X : Type*} [TopologicalSpace X] [MeasurableSp
     exact ψ.integrable _
 
 private theorem retained_mass {X : Type*} [MeasurableSpace X] (μ α β : Measure X)
-    [IsFiniteMeasure μ] [IsFiniteMeasure α] [IsFiniteMeasure β]
+    [IsFiniteMeasure μ]
     {A B : Set X} (hB : MeasurableSet B) (hd : Disjoint A B)
     (ha : μ.restrict A = α.restrict A) (hb : μ.restrict B = β.restrict B) :
     μ.real (A ∪ B) = (α.restrict A).real univ + (β.restrict B).real univ := by
@@ -605,6 +605,6 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
         _ _)] using h
   exact ⟨hNeighborhood, hStrict, hLossEN, hTVle.trans (ENNReal.ofReal_le_ofReal (by linarith))⟩
 
-end PLaplace.Paper.lem_separation
+end PLaplace.Paper.lemSeparation
 
 end

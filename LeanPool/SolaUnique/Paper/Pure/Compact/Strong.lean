@@ -127,6 +127,7 @@ private theorem difference_test_grads_cauchy {Z : Type} [SeminormedAddCommGroup 
       congr 1
       ring
 
+omit [Fact (1 ≤ p)] in
 private theorem identify_strong_sobolev_limit (hb : Bornology.IsBounded (Ω : Set X))
     (s : ℝ) (hs : 1 ≤ s) (hsp : s ≤ p)
     (U : ℕ → W) (u : X → ℝ) (G : X → X)
@@ -165,6 +166,7 @@ private theorem identify_strong_sobolev_limit (hb : Bornology.IsBounded (Ω : Se
   refine hasWeakGradient_congr_of_aeEq hz₀ hu.coeFn_toLp ?_
   exact hG.coeFn_toLp.mono fun _ hx => congrArg WithLp.ofLp hx
 
+omit [Fact (1 ≤ p)] in
 private theorem strong_gradient_convergence (hb : Bornology.IsBounded (Ω : Set X))
     {hp : 2 < p} {hpn : p < n} (U : ℕ → W) (G : X → X)
     (hW : ∀ r : ℝ, 1 ≤ r → r < sStar n p hp hpn →
@@ -206,6 +208,7 @@ private theorem strong_gradient_convergence (hb : Bornology.IsBounded (Ω : Set 
   · simp only [hn]
     exact eLpNorm_norm _ ((Lp.aestronglyMeasurable (U j).grad).sub hG'm)
 
+omit [Fact (1 ≤ p)] in
 private theorem strong_flux_of_gradient (hb : Bornology.IsBounded (Ω : Set X))
     {hp : 2 < p} {hpn : p < n} {ν Λ : ℝ} {hν : 0 < ν} {hνΛ : ν < Λ}
     {B : X → X → X} (hB : IsCaratheodory Ω B) (hg : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ B)

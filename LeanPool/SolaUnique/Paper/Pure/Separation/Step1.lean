@@ -19,7 +19,7 @@ public section
 
 open MeasureTheory Set
 
-namespace PLaplace.Paper.lem_separation
+namespace PLaplace.Paper.lemSeparation
 
 private theorem restrict_jordan {X : Type*} [MeasurableSpace X]
     (s : SignedMeasure X) {C : Set X} (hC : MeasurableSet C) :
@@ -109,7 +109,7 @@ theorem step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     (fun _ _ hEF => isPolar_mono (Set.image_mono hEF))
     (by rw [Set.image_empty]; exact isPolar_empty hp₁) lam
   obtain ⟨hpos, hneg, ⟨C, hC, hCd, hC₂, hC₃, h₀, h₁, h₂, h₃⟩, _⟩ :=
-    cap_dec.carriers P Ω hΩb hΩc hΩL p hp hpn lam lamd lamp lamm hdec
+    capDec.carriers P Ω hΩb hΩc hΩL p hp hpn lam lamd lamp lamm hdec
   refine ⟨lamd, lamp, lamm, hdec, ?_⟩
   dsimp only
   let pieces : Fin 4 → FiniteMeasure ↥(P.carrier Ω) :=
@@ -164,6 +164,6 @@ theorem step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     · exact (Measure.restrict_le_self (s := K 1) (μ :=
         lamd.toJordanDecomposition.negPart)).absolutelyContinuous hz.2
 
-end PLaplace.Paper.lem_separation
+end PLaplace.Paper.lemSeparation
 
 end

@@ -63,22 +63,22 @@ theorem E2_opNorm_le {n : ℕ} (L : (Fin n → ℝ) →L[ℝ] ℝ) (g : Euclidea
     _ = (n : ℝ) * ‖g‖ * ‖v‖ := by
         simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_assoc]
 
-theorem E2_value_add {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem E2_value_add {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (w w' : SobolevSpace D s) : (w + w').value = w.value + w'.value := rfl
 
-theorem E2_grad_add {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem E2_grad_add {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (w w' : SobolevSpace D s) : (w + w').grad = w.grad + w'.grad := rfl
 
-theorem E2_value_smul {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem E2_value_smul {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (c : ℝ) (w : SobolevSpace D s) : (c • w).value = c • w.value := rfl
 
-theorem E2_grad_smul {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem E2_grad_smul {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (c : ℝ) (w : SobolevSpace D s) : (c • w).grad = c • w.grad := rfl
 
-theorem E2_value_zero {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)] :
+theorem E2_value_zero {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} :
     (0 : SobolevSpace D s).value = 0 := rfl
 
-theorem E2_grad_zero {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)] :
+theorem E2_grad_zero {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} :
     (0 : SobolevSpace D s).grad = 0 := rfl
 
 theorem E2_continuous_value {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
@@ -92,7 +92,7 @@ theorem E2_continuous_grad {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)
 /-- The classes of `C^∞_c(D)` tests form a linear subspace: every element of their span is
 itself such a class. -/
 theorem E2_isTest_of_mem_span {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
-    [Fact (1 ≤ s)] {w : SobolevSpace D s}
+    {w : SobolevSpace D s}
     (hw : w ∈ Submodule.span ℝ {w : SobolevSpace D s | ∃ φ : (Fin n → ℝ) → ℝ,
       ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (D : Set (Fin n → ℝ)) ∧
       w.value =ᵐ[volume.restrict (D : Set (Fin n → ℝ))] φ ∧

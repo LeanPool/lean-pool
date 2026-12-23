@@ -198,8 +198,8 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     (hρPm : ∀ j, Measurable (ρP j)) (hρMm : ∀ j, Measurable (ρM j))
     (hiP : ∀ j, Integrable (fun x => (ρP j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hiM : ∀ j, Integrable (fun x => (ρM j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hP : Tendsto (fun j => DE1_densityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
-    (hM : Tendsto (fun j => DE1_densityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
+    (hP : Tendsto (fun j => de1DensityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
+    (hM : Tendsto (fun j => de1DensityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
     {w : ℕ → SobolevSpace Ω p}
     (hw : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
       Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))
@@ -447,8 +447,8 @@ theorem DE1_conc_neg {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     (hρPm : ∀ j, Measurable (ρP j)) (hρMm : ∀ j, Measurable (ρM j))
     (hiP : ∀ j, Integrable (fun x => (ρP j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hiM : ∀ j, Integrable (fun x => (ρM j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hP : Tendsto (fun j => DE1_densityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
-    (hM : Tendsto (fun j => DE1_densityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
+    (hP : Tendsto (fun j => de1DensityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
+    (hM : Tendsto (fun j => de1DensityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
     {w : ℕ → SobolevSpace Ω p}
     (hw : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
       Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))
@@ -621,8 +621,8 @@ theorem DE1_concentration_of_approx {n : ℕ} (hn : 2 ≤ n)
     (h6 : ∀ j, ∃ C : ℝ, ∀ x, (ρP j x : ℝ) ≤ C ∧ (ρM j x : ℝ) ≤ C)
     (h7 : ∀ j, ∫ x in (Ω : Set (Fin n → ℝ)), (ρP j x : ℝ) ≤ (μp.mass : ℝ) ∧
       ∫ x in (Ω : Set (Fin n → ℝ)), (ρM j x : ℝ) ≤ (μm.mass : ℝ))
-    (h8 : Tendsto (fun j => DE1_densityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
-    (h9 : Tendsto (fun j => DE1_densityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
+    (h8 : Tendsto (fun j => de1DensityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
+    (h9 : Tendsto (fun j => de1DensityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
     (h10 : ∀ j, w j ∈ zeroTraceSubspace Ω p)
     (h11 : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
       Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))

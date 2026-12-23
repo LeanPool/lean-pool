@@ -25,7 +25,7 @@ public section
 open MeasureTheory Set Filter Topology
 open scoped BoundedContinuousFunction
 
-namespace PLaplace.Paper.lem_sharp
+namespace PLaplace.Paper.lemSharp
 
 private theorem diffuse_rep_measurable {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ))
@@ -128,14 +128,14 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       (∀ i s, LocallyIntegrableOn (Θ i s) (Ioi 0) volume ∧ (∀ k > 0, 0 ≤ Θ i s k) ∧
         (∀ k ∈ Ioi (0 : ℝ) \ Z,
           (∀ φ : Ω →ᵇ ℝ,
-            Tendsto (lem_slicing.stripAverage (lem_slicing.domainVolume Ω)
+            Tendsto (lemSlicing.stripAverage (lemSlicing.domainVolume Ω)
                 (fun x : Ω => (if s then 1 else -1) * u x) (fun x => φ x * ρ i x) k)
               (𝓝[>] 0) (𝓝 (∫ᵛ x, φ x ∂<•(S i s k)))) ∧
           (S i s k).totalVariation univ ≤ ENNReal.ofReal (Θ i s k)) ∧
         ∀ k₁ k₂ : ℝ, 0 < k₁ → k₁ < k₂ →
           (∫ k in k₁..k₂, Θ i s k) =
             ∫ x in (fun x : Ω => (if s then 1 else -1) * u x) ⁻¹' Ioo k₁ k₂, |ρ i x|
-              ∂lem_slicing.domainVolume Ω) ∧
+              ∂lemSlicing.domainVolume Ω) ∧
       AEMeasurable (fun x : ↥(P.carrier Ω) => ut x) μd.totalVariation := by
   classical
   intro m ρ Z'
@@ -181,9 +181,9 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     · exact integrable_dot (E.comp_memLp' hf) hg'
   refine ⟨fun i => ⟨hmeas i, hi i, hzero i⟩, ?_⟩
   have hemb := MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
-  have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) (lem_slicing.domainVolume Ω) m :=
+  have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) (lemSlicing.domainVolume Ω) m :=
     ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
-  have hslices (i s : Bool) := lem_slicing Ω u Du hDu (if s then 1 else -1)
+  have hslices (i s : Bool) := lemSlicing Ω u Du hDu (if s then 1 else -1)
     (by cases s <;> simp) (fun x => ρ i x)
     ((aemeasurable_restrict_iff_comap_subtype Ω.isOpen.measurableSet).1 (hmeas i))
     (fun k hk => (hpres.integrableOn_comp_preimage hemb).2 (hi i k hk))
@@ -210,6 +210,6 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       ⟨hk.1, fun h => hk.2 (mem_iUnion.2 ⟨i, mem_iUnion.2 ⟨s, h⟩⟩)⟩
     simpa only [S, dite_eq_left hgood] using (hExists i s k hgood).choose_spec
 
-end PLaplace.Paper.lem_sharp
+end PLaplace.Paper.lemSharp
 
 end

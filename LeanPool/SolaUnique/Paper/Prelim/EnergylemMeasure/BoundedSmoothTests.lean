@@ -87,7 +87,7 @@ private theorem whole_mollifications {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
     · filter_upwards [Lp.coeFn_sub (s j).grad w.grad, hsg j] with x hx hgx
       rw [hx, Pi.sub_apply, ← hgx, WithLp.toLp_ofLp]
     · filter_upwards [X9_grad_err w hfl hf hη] with j hj
-      simpa only [X9_eLpNorm_top, X9_conv] using hj
+      simpa only [X9_eLpNorm_top, x9Conv] using hj
 
 private theorem clip_zero (k : ℝ) (hk : 0 ≤ k) : max (-k) (min 0 k) = 0 := by
   rw [min_eq_left hk, max_eq_right (neg_nonpos.mpr hk)]

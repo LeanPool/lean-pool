@@ -35,7 +35,7 @@ The proof has three steps, with `μ = σ.map Subtype.val`.
    `s ↦ (1 - 4s) φ(x + s z)` on `[0, 1/4]` gives `|φ(x)| ≤ ∫₀^{1/4} G(x + s z) ds` with
    `G = 4|φ| + |∇φ|` (`F3a_abs_le_intervalIntegral`). Averaging over `z` in the unit ball,
    dilating and integrating against `μ` (Tonelli) gives `κ ∫ |φ| dμ ≤ ∫ G · pot μ`, where
-   `pot μ (y) = ∫₀^{1/4} μ(B(y, s)) s^{-n} ds` (`F3a_pot`) and `κ` is the volume of the unit ball.
+   `pot μ (y) = ∫₀^{1/4} μ(B(y, s)) s^{-n} ds` (`f3aPot`) and `κ` is the volume of the unit ball.
 2. *Hedberg–Wolff inequality* (`F3a_hedbergWolff`): `∫ (pot μ)^{p'} ≤ A(n, p) E(p, μ, 1)`.
    Dyadically, `pot μ ≤ ∑ₖ aₖ` with `aₖ(y) = μ(B(y, 2^{-k-2})) 2^{(k+3)(n-1)}`
    (`F3a_pot_le_tsum`); `(∑ aₖ)^{p'} ≤ p' ∑ₖ aₖ (∑_{j ≤ k} aⱼ)^{p'-1}` (`F3a_tsum_rpow_le`);
@@ -99,10 +99,10 @@ theorem F3a_abs_clm_le (L : (Fin n → ℝ) →L[ℝ] ℝ) (z : Fin n → ℝ) :
 /-! ### The pointwise representation of a test function -/
 
 /-- The integrand `4 |φ| + |∇φ|` of the representation. -/
-noncomputable def F3a_G (φ : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) : ℝ :=
+noncomputable def f3aG (φ : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) : ℝ :=
   4 * |φ y| + len (fun i => fderiv ℝ φ y (Pi.single i 1))
 
-theorem F3a_G_nonneg (φ : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) : 0 ≤ F3a_G φ y :=
+theorem F3a_G_nonneg (φ : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) : 0 ≤ f3aG φ y :=
   add_nonneg (by positivity) (PLaplace.len_nonneg _)
 
 theorem F3a_continuous_grad {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ 1 φ) :
@@ -111,13 +111,13 @@ theorem F3a_continuous_grad {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ 1
   exact continuous_pi fun i => hd.clm_apply continuous_const
 
 theorem F3a_continuous_G {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ 1 φ) :
-    Continuous (F3a_G φ) :=
+    Continuous (f3aG φ) :=
   (continuous_const.mul hφ.continuous.abs).add (PLaplace.continuous_len.comp
       (F3a_continuous_grad hφ))
 
 theorem F3a_abs_le_intervalIntegral {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ 1 φ)
     (x z : Fin n → ℝ) (hz : len z ≤ 1) :
-    |φ x| ≤ ∫ s in (0 : ℝ)..(1 / 4), F3a_G φ (x + s • z) := by
+    |φ x| ≤ ∫ s in (0 : ℝ)..(1 / 4), f3aG φ (x + s • z) := by
   have hd : Differentiable ℝ φ := hφ.differentiable one_ne_zero
   have hfd : Continuous (fderiv ℝ φ) := hφ.continuous_fderiv one_ne_zero
   set g' : ℝ → ℝ := fun s => -(4 * 1) * φ (x + s • z) +
@@ -145,7 +145,7 @@ theorem F3a_abs_le_intervalIntegral {φ : (Fin n → ℝ) → ℝ} (hφ : ContDi
   have hab : (0 : ℝ) ≤ 1 / 4 := by norm_num
   calc |φ x| = |∫ s in (0 : ℝ)..(1 / 4), g' s| := by rw [key, abs_neg]
     _ ≤ ∫ s in (0 : ℝ)..(1 / 4), |g' s| := intervalIntegral.abs_integral_le_integral_abs hab
-    _ ≤ ∫ s in (0 : ℝ)..(1 / 4), F3a_G φ (x + s • z) := by
+    _ ≤ ∫ s in (0 : ℝ)..(1 / 4), f3aG φ (x + s • z) := by
       apply intervalIntegral.integral_mono_on hab (hcont.abs.intervalIntegrable _ _)
         (((F3a_continuous_G hφ).comp hlin).intervalIntegrable _ _)
       intro s hs
@@ -163,15 +163,15 @@ theorem F3a_abs_le_intervalIntegral {φ : (Fin n → ℝ) → ℝ} (hφ : ContDi
         rw [abs_mul]
         exact (mul_le_mul h14 hD (abs_nonneg _) zero_le_one).trans_eq (one_mul _)
       have := abs_add_le (-(4 * 1) * φ (x + s • z)) ((1 - 4 * s) * fderiv ℝ φ (x + s • z) z)
-      simp only [g', one_smul, Function.comp_apply, F3a_G]
+      simp only [g', one_smul, Function.comp_apply, f3aG]
       linarith
 
 theorem F3a_ofReal_abs_le_lintegral {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ 1 φ)
     (x z : Fin n → ℝ) (hz : len z ≤ 1) :
-    ENNReal.ofReal |φ x| ≤ ∫⁻ s in Ioc (0 : ℝ) (1 / 4), ENNReal.ofReal (F3a_G φ (x + s • z)) := by
-  have hc : Continuous (fun s : ℝ => F3a_G φ (x + s • z)) :=
+    ENNReal.ofReal |φ x| ≤ ∫⁻ s in Ioc (0 : ℝ) (1 / 4), ENNReal.ofReal (f3aG φ (x + s • z)) := by
+  have hc : Continuous (fun s : ℝ => f3aG φ (x + s • z)) :=
     (F3a_continuous_G hφ).comp (by fun_prop)
-  calc ENNReal.ofReal |φ x| ≤ ENNReal.ofReal (∫ s in (0 : ℝ)..(1 / 4), F3a_G φ (x + s • z)) :=
+  calc ENNReal.ofReal |φ x| ≤ ENNReal.ofReal (∫ s in (0 : ℝ)..(1 / 4), f3aG φ (x + s • z)) :=
         ENNReal.ofReal_le_ofReal (F3a_abs_le_intervalIntegral hφ x z hz)
     _ = _ := by
         rw [intervalIntegral.integral_of_le (by norm_num)]
@@ -208,7 +208,7 @@ theorem F3a_setLIntegral_ball_comp (f : (Fin n → ℝ) → ℝ≥0∞) (hf : Me
     ENNReal.ofReal_inv_of_pos (by positivity), smul_eq_mul]
 
 /-- The volume of the open Euclidean unit ball. -/
-noncomputable def F3a_κ (n : ℕ) : ℝ≥0∞ := volume {z : Fin n → ℝ | len z < 1}
+noncomputable def f3aΚ (n : ℕ) : ℝ≥0∞ := volume {z : Fin n → ℝ | len z < 1}
 
 theorem F3a_ball_subset (x : Fin n → ℝ) {r : ℝ} (hr : 0 < r) :
     {y : Fin n → ℝ | len (y - x) < r} ⊆ Metric.ball x r := by
@@ -218,11 +218,11 @@ theorem F3a_ball_subset (x : Fin n → ℝ) {r : ℝ} (hr : 0 < r) :
   rw [Real.dist_eq]
   exact (PLaplace.abs_apply_le_len (y - x) i).trans_lt hy
 
-theorem F3a_κ_pos : 0 < F3a_κ n := by
+theorem F3a_κ_pos : 0 < f3aΚ n := by
   have : IsOpen {z : Fin n → ℝ | len z < 1} := isOpen_lt PLaplace.continuous_len continuous_const
   exact this.measure_pos volume ⟨0, by simp [len, dot]⟩
 
-theorem F3a_κ_lt_top : F3a_κ n < ⊤ := by
+theorem F3a_κ_lt_top : f3aΚ n < ⊤ := by
   have h := F3a_ball_subset (0 : Fin n → ℝ) one_pos
   simp only [sub_zero] at h
   exact (measure_mono h).trans_lt measure_ball_lt_top
@@ -233,7 +233,7 @@ theorem F3a_volume_ball_le (x : Fin n → ℝ) {r : ℝ} (hr : 0 < r) :
   rw [Real.volume_pi_ball x hr, Fintype.card_fin]
 
 /-- The truncated order-one Riesz potential `∫₀^{1/4} μ(B(y, s)) s^{-n} ds` of `μ`. -/
-noncomputable def F3a_pot (μ : Measure (Fin n → ℝ)) (y : Fin n → ℝ) : ℝ≥0∞ :=
+noncomputable def f3aPot (μ : Measure (Fin n → ℝ)) (y : Fin n → ℝ) : ℝ≥0∞ :=
   ∫⁻ s in Ioc (0 : ℝ) (1 / 4), (ENNReal.ofReal (s ^ n))⁻¹ * μ {z | len (z - y) < s}
 
 theorem F3a_measurableSet_ballProd :
@@ -271,7 +271,7 @@ theorem F3a_measurable_inv_pow : Measurable (fun s : ℝ => (ENNReal.ofReal (s ^
   (ENNReal.continuous_ofReal.comp (continuous_id.pow n)).measurable.inv
 
 theorem F3a_measurable_pot (μ : Measure (Fin n → ℝ)) [SFinite μ] :
-    Measurable (F3a_pot μ) := by
+    Measurable (f3aPot μ) := by
   have h : Measurable (fun q : (Fin n → ℝ) × ℝ =>
       (ENNReal.ofReal (q.2 ^ n))⁻¹ * μ {z | len (z - q.1) < q.2}) :=
     (F3a_measurable_inv_pow.comp measurable_snd).mul (F3a_measurable_measure_ball μ)
@@ -298,27 +298,27 @@ theorem F3a_ind_measurable' (g : (Fin n → ℝ) → ℝ≥0∞) (hg : Measurabl
       continuous_const).measurableSet
 
 theorem F3a_rep_pointwise {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ 1 φ) (x : Fin n → ℝ) :
-    F3a_κ n * ENNReal.ofReal |φ x| ≤ ∫⁻ s in Ioc (0 : ℝ) (1 / 4), (ENNReal.ofReal (s ^ n))⁻¹ *
-      ∫⁻ y, {y | len (y - x) < s}.indicator (fun y => ENNReal.ofReal (F3a_G φ y)) y := by
+    f3aΚ n * ENNReal.ofReal |φ x| ≤ ∫⁻ s in Ioc (0 : ℝ) (1 / 4), (ENNReal.ofReal (s ^ n))⁻¹ *
+      ∫⁻ y, {y | len (y - x) < s}.indicator (fun y => ENNReal.ofReal (f3aG φ y)) y := by
   have hB1 : MeasurableSet {z : Fin n → ℝ | len z < 1} := by
     simpa using F3a_measurableSet_ball (0 : Fin n → ℝ) 1
-  have hg : Measurable (fun y => ENNReal.ofReal (F3a_G φ y)) :=
+  have hg : Measurable (fun y => ENNReal.ofReal (f3aG φ y)) :=
     ENNReal.measurable_ofReal.comp (F3a_continuous_G hφ).measurable
   have hF : Measurable (Function.uncurry fun (z : Fin n → ℝ) (s : ℝ) =>
-      ENNReal.ofReal (F3a_G φ (x + s • z))) := by
+      ENNReal.ofReal (f3aG φ (x + s • z))) := by
     have : Continuous (Function.uncurry fun (z : Fin n → ℝ) (s : ℝ) =>
-        ENNReal.ofReal (F3a_G φ (x + s • z))) :=
+        ENNReal.ofReal (f3aG φ (x + s • z))) :=
       ENNReal.continuous_ofReal.comp ((F3a_continuous_G hφ).comp
         (show Continuous (fun p : (Fin n → ℝ) × ℝ => x + p.2 • p.1) by fun_prop))
     exact this.measurable
-  calc F3a_κ n * ENNReal.ofReal |φ x|
+  calc f3aΚ n * ENNReal.ofReal |φ x|
       = ∫⁻ z in {z : Fin n → ℝ | len z < 1}, ENNReal.ofReal |φ x| := by
         rw [setLIntegral_const, mul_comm]; rfl
     _ ≤ ∫⁻ z in {z : Fin n → ℝ | len z < 1}, ∫⁻ s in Ioc (0 : ℝ) (1 / 4),
-          ENNReal.ofReal (F3a_G φ (x + s • z)) :=
+          ENNReal.ofReal (f3aG φ (x + s • z)) :=
         setLIntegral_mono' hB1 fun z hz => F3a_ofReal_abs_le_lintegral hφ x z (le_of_lt hz)
     _ = ∫⁻ s in Ioc (0 : ℝ) (1 / 4), ∫⁻ z in {z : Fin n → ℝ | len z < 1},
-          ENNReal.ofReal (F3a_G φ (x + s • z)) :=
+          ENNReal.ofReal (f3aG φ (x + s • z)) :=
         lintegral_lintegral_swap hF.aemeasurable
     _ = _ := setLIntegral_congr_fun measurableSet_Ioc fun s hs =>
         F3a_setLIntegral_ball_comp _ hg x hs.1
@@ -326,9 +326,9 @@ theorem F3a_rep_pointwise {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ 1 �
 /-- The representation `κ ∫ |φ| dμ ≤ ∫ (4|φ| + |∇φ|) · pot μ`. -/
 theorem F3a_rep (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure μ] {φ : (Fin n → ℝ) → ℝ}
     (hφ : ContDiff ℝ 1 φ) :
-    F3a_κ n * ∫⁻ x, ENNReal.ofReal |φ x| ∂μ ≤
-      ∫⁻ y, ENNReal.ofReal (F3a_G φ y) * F3a_pot μ y := by
-  set g : (Fin n → ℝ) → ℝ≥0∞ := fun y => ENNReal.ofReal (F3a_G φ y) with hgdef
+    f3aΚ n * ∫⁻ x, ENNReal.ofReal |φ x| ∂μ ≤
+      ∫⁻ y, ENNReal.ofReal (f3aG φ y) * f3aPot μ y := by
+  set g : (Fin n → ℝ) → ℝ≥0∞ := fun y => ENNReal.ofReal (f3aG φ y) with hgdef
   have hg : Measurable g := ENNReal.measurable_ofReal.comp (F3a_continuous_G hφ).measurable
   have hI := F3a_ind_measurable g hg
   have hJ : Measurable (fun q : (Fin n → ℝ) × ℝ =>
@@ -337,7 +337,7 @@ theorem F3a_rep (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure μ] {φ : (Fin n
   have hc := (F3a_measurable_inv_pow (n := n))
   have hM := F3a_measurable_measure_ball μ
   rw [← lintegral_const_mul' _ _ F3a_κ_lt_top.ne]
-  calc ∫⁻ x, F3a_κ n * ENNReal.ofReal |φ x| ∂μ
+  calc ∫⁻ x, f3aΚ n * ENNReal.ofReal |φ x| ∂μ
       ≤ ∫⁻ x, (∫⁻ s in Ioc (0 : ℝ) (1 / 4), (ENNReal.ofReal (s ^ n))⁻¹ *
           ∫⁻ y, {y | len (y - x) < s}.indicator g y) ∂μ :=
         lintegral_mono fun x => F3a_rep_pointwise hφ x
@@ -377,7 +377,7 @@ theorem F3a_rep (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure μ] {φ : (Fin n
           (hg.comp measurable_snd).mul ((hc.comp measurable_fst).mul
             (F3a_measurable_measure_ball_swap μ))
         exact lintegral_lintegral_swap hK.aemeasurable
-    _ = ∫⁻ y, g y * F3a_pot μ y := by
+    _ = ∫⁻ y, g y * f3aPot μ y := by
         refine lintegral_congr fun y => ?_
         have hL : Measurable (fun s : ℝ =>
             (ENNReal.ofReal (s ^ n))⁻¹ * μ {z | len (z - y) < s}) :=
@@ -586,33 +586,33 @@ theorem F3a_ofReal_two_rpow (x : ℝ) : ENNReal.ofReal ((2 : ℝ) ^ x) = (2 : �
   rw [← ENNReal.ofReal_rpow_of_pos two_pos, ENNReal.ofReal_ofNat]
 
 /-- The dyadic radii `u j = 2^{-j}`. -/
-noncomputable def F3a_u (j : ℕ) : ℝ := (2 : ℝ) ^ (-(j : ℝ))
+noncomputable def f3aU (j : ℕ) : ℝ := (2 : ℝ) ^ (-(j : ℝ))
 
-theorem F3a_u_pos (j : ℕ) : 0 < F3a_u j := Real.rpow_pos_of_pos two_pos _
+theorem F3a_u_pos (j : ℕ) : 0 < f3aU j := Real.rpow_pos_of_pos two_pos _
 
-theorem F3a_u_succ (j : ℕ) : F3a_u j = 2 * F3a_u (j + 1) := by
-  unfold F3a_u
+theorem F3a_u_succ (j : ℕ) : f3aU j = 2 * f3aU (j + 1) := by
+  unfold f3aU
   rw [show -(((j + 1 : ℕ) : ℝ)) = -1 + -(j : ℝ) by push_cast; ring,
     Real.rpow_add two_pos, Real.rpow_neg_one]
   ring
 
-theorem F3a_u_eq_pow (j : ℕ) : F3a_u j = (1 / 2 : ℝ) ^ j := by
-  rw [F3a_u, Real.rpow_neg (by norm_num), Real.rpow_natCast, one_div, inv_pow]
+theorem F3a_u_eq_pow (j : ℕ) : f3aU j = (1 / 2 : ℝ) ^ j := by
+  rw [f3aU, Real.rpow_neg (by norm_num), Real.rpow_natCast, one_div, inv_pow]
 
-theorem F3a_u_anti {i j : ℕ} (h : i ≤ j) : F3a_u j ≤ F3a_u i := by
+theorem F3a_u_anti {i j : ℕ} (h : i ≤ j) : f3aU j ≤ f3aU i := by
   rw [F3a_u_eq_pow, F3a_u_eq_pow]
   exact pow_le_pow_of_le_one (by norm_num) (by norm_num) h
 
-theorem F3a_ofReal_u (j : ℕ) : ENNReal.ofReal (F3a_u j) = (2 : ℝ≥0∞) ^ (-(j : ℝ)) :=
+theorem F3a_ofReal_u (j : ℕ) : ENNReal.ofReal (f3aU j) = (2 : ℝ≥0∞) ^ (-(j : ℝ)) :=
   F3a_ofReal_two_rpow _
 
 theorem F3a_ofReal_u_pow (j : ℕ) :
-    ENNReal.ofReal (F3a_u j ^ n) = (2 : ℝ≥0∞) ^ (-(j : ℝ) * n) := by
+    ENNReal.ofReal (f3aU j ^ n) = (2 : ℝ≥0∞) ^ (-(j : ℝ) * n) := by
   rw [ENNReal.ofReal_pow (F3a_u_pos j).le, F3a_ofReal_u, ← ENNReal.rpow_natCast,
     ← ENNReal.rpow_mul]
 
 theorem F3a_exists_dyadic {s : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1 / 4) :
-    ∃ k : ℕ, F3a_u (k + 3) < s ∧ s ≤ F3a_u (k + 2) := by
+    ∃ k : ℕ, f3aU (k + 3) < s ∧ s ≤ f3aU (k + 2) := by
   classical
   simp only [F3a_u_eq_pow]
   have hex : ∃ m : ℕ, (1 / 2 : ℝ) ^ m < s := exists_pow_lt_of_lt_one hs0 (by norm_num)
@@ -632,57 +632,57 @@ theorem F3a_exists_dyadic {s : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1 / 4) :
 /-! ### The dyadic Hedberg–Wolff argument -/
 
 /-- The dyadic weights `c j = 2^{(j+3)(n-1)}`. -/
-noncomputable def F3a_c (n j : ℕ) : ℝ≥0∞ := (2 : ℝ≥0∞) ^ (((j : ℝ) + 3) * ((n : ℝ) - 1))
+noncomputable def f3aC (n j : ℕ) : ℝ≥0∞ := (2 : ℝ≥0∞) ^ (((j : ℝ) + 3) * ((n : ℝ) - 1))
 
 /-- The dyadic pieces `a_j(y) = μ(B(y, 2^{-(j+2)})) c_j` of the potential. -/
-noncomputable def F3a_a (μ : Measure (Fin n → ℝ)) (y : Fin n → ℝ) (j : ℕ) : ℝ≥0∞ :=
-  μ {z | len (z - y) < F3a_u (j + 2)} * F3a_c n j
+noncomputable def f3aA (μ : Measure (Fin n → ℝ)) (y : Fin n → ℝ) (j : ℕ) : ℝ≥0∞ :=
+  μ {z | len (z - y) < f3aU (j + 2)} * f3aC n j
 
 /-- The enlarged dyadic pieces `b_j(x) = μ(B(x, 2^{-(j+1)})) c_j`. -/
-noncomputable def F3a_b (μ : Measure (Fin n → ℝ)) (x : Fin n → ℝ) (j : ℕ) : ℝ≥0∞ :=
-  μ {z | len (z - x) < F3a_u (j + 1)} * F3a_c n j
+noncomputable def f3aB (μ : Measure (Fin n → ℝ)) (x : Fin n → ℝ) (j : ℕ) : ℝ≥0∞ :=
+  μ {z | len (z - x) < f3aU (j + 1)} * f3aC n j
 
 theorem F3a_Ioc_subset_iUnion :
-    Ioc (0 : ℝ) (1 / 4) ⊆ ⋃ k : ℕ, Ioc (F3a_u (k + 3)) (F3a_u (k + 2)) := by
+    Ioc (0 : ℝ) (1 / 4) ⊆ ⋃ k : ℕ, Ioc (f3aU (k + 3)) (f3aU (k + 2)) := by
   intro s hs
   obtain ⟨k, hk1, hk2⟩ := F3a_exists_dyadic hs.1 hs.2
   exact mem_iUnion.2 ⟨k, hk1, hk2⟩
 
 theorem F3a_piece_le (μ : Measure (Fin n → ℝ)) (y : Fin n → ℝ) (k : ℕ) :
-    ∫⁻ s in Ioc (F3a_u (k + 3)) (F3a_u (k + 2)),
-        (ENNReal.ofReal (s ^ n))⁻¹ * μ {z | len (z - y) < s} ≤ F3a_a μ y k := by
+    ∫⁻ s in Ioc (f3aU (k + 3)) (f3aU (k + 2)),
+        (ENNReal.ofReal (s ^ n))⁻¹ * μ {z | len (z - y) < s} ≤ f3aA μ y k := by
   have hr1 := F3a_u_pos (k + 3)
-  calc ∫⁻ s in Ioc (F3a_u (k + 3)) (F3a_u (k + 2)),
+  calc ∫⁻ s in Ioc (f3aU (k + 3)) (f3aU (k + 2)),
         (ENNReal.ofReal (s ^ n))⁻¹ * μ {z | len (z - y) < s}
-      ≤ ∫⁻ s in Ioc (F3a_u (k + 3)) (F3a_u (k + 2)),
-          (ENNReal.ofReal (F3a_u (k + 3) ^ n))⁻¹ * μ {z | len (z - y) < F3a_u (k + 2)} := by
+      ≤ ∫⁻ s in Ioc (f3aU (k + 3)) (f3aU (k + 2)),
+          (ENNReal.ofReal (f3aU (k + 3) ^ n))⁻¹ * μ {z | len (z - y) < f3aU (k + 2)} := by
         refine setLIntegral_mono' measurableSet_Ioc fun s hs => ?_
         gcongr
         · exact hs.1.le
         · exact hs.2
-    _ = ENNReal.ofReal (F3a_u (k + 2) - F3a_u (k + 3)) *
-          ((ENNReal.ofReal (F3a_u (k + 3) ^ n))⁻¹ * μ {z | len (z - y) < F3a_u (k + 2)}) := by
+    _ = ENNReal.ofReal (f3aU (k + 2) - f3aU (k + 3)) *
+          ((ENNReal.ofReal (f3aU (k + 3) ^ n))⁻¹ * μ {z | len (z - y) < f3aU (k + 2)}) := by
         rw [setLIntegral_const, Real.volume_Ioc, mul_comm]
-    _ = F3a_a μ y k := by
-        have hsub : F3a_u (k + 2) - F3a_u (k + 3) = F3a_u (k + 3) := by
+    _ = f3aA μ y k := by
+        have hsub : f3aU (k + 2) - f3aU (k + 3) = f3aU (k + 3) := by
           rw [F3a_u_succ (k + 2)]; ring
         rw [hsub, F3a_ofReal_u, F3a_ofReal_u_pow, ← ENNReal.rpow_neg, ← mul_assoc,
-          F3a_two_rpow_add, mul_comm, F3a_a, F3a_c]
+          F3a_two_rpow_add, mul_comm, f3aA, f3aC]
         congr 2
         push_cast
         ring
 
 theorem F3a_pot_le_tsum (μ : Measure (Fin n → ℝ)) (y : Fin n → ℝ) :
-    F3a_pot μ y ≤ ∑' k, F3a_a μ y k := by
-  unfold F3a_pot
+    f3aPot μ y ≤ ∑' k, f3aA μ y k := by
+  unfold f3aPot
   calc ∫⁻ s in Ioc (0 : ℝ) (1 / 4), (ENNReal.ofReal (s ^ n))⁻¹ * μ {z | len (z - y) < s}
-      ≤ ∫⁻ s in ⋃ k : ℕ, Ioc (F3a_u (k + 3)) (F3a_u (k + 2)),
+      ≤ ∫⁻ s in ⋃ k : ℕ, Ioc (f3aU (k + 3)) (f3aU (k + 2)),
           (ENNReal.ofReal (s ^ n))⁻¹ * μ {z | len (z - y) < s} :=
         lintegral_mono_set F3a_Ioc_subset_iUnion
-    _ ≤ ∑' k : ℕ, ∫⁻ s in Ioc (F3a_u (k + 3)) (F3a_u (k + 2)),
+    _ ≤ ∑' k : ℕ, ∫⁻ s in Ioc (f3aU (k + 3)) (f3aU (k + 2)),
           (ENNReal.ofReal (s ^ n))⁻¹ * μ {z | len (z - y) < s} :=
         lintegral_iUnion_le _ _
-    _ ≤ ∑' k, F3a_a μ y k := tsum_le_tsum fun k => F3a_piece_le μ y k
+    _ ≤ ∑' k, f3aA μ y k := tsum_le_tsum fun k => F3a_piece_le μ y k
 
 theorem F3a_lintegral_measure_ball_mul_le (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure μ]
     {r : ℝ} (hr : 0 < r) (h H : (Fin n → ℝ) → ℝ≥0∞) (hh : Measurable h)
@@ -732,57 +732,57 @@ theorem F3a_lintegral_measure_ball_mul_le (μ : Measure (Fin n → ℝ)) [IsFini
         lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
 theorem F3a_measurable_a (μ : Measure (Fin n → ℝ)) [SFinite μ] (j : ℕ) :
-    Measurable (fun y => F3a_a μ y j) :=
+    Measurable (fun y => f3aA μ y j) :=
   (F3a_measurable_measure_ball_center μ _).mul_const _
 
 theorem F3a_measurable_b (μ : Measure (Fin n → ℝ)) [SFinite μ] (j : ℕ) :
-    Measurable (fun x => F3a_b μ x j) :=
+    Measurable (fun x => f3aB μ x j) :=
   (F3a_measurable_measure_ball_center μ _).mul_const _
 
 theorem F3a_D3 (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure μ] {s : ℝ} (hs : 0 ≤ s) (k : ℕ) :
-    ∫⁻ y, F3a_a μ y k * (∑ j ∈ Finset.range (k + 1), F3a_a μ y j) ^ s ≤
+    ∫⁻ y, f3aA μ y k * (∑ j ∈ Finset.range (k + 1), f3aA μ y j) ^ s ≤
       (2 : ℝ≥0∞) ^ (2 * (n : ℝ) - 3) * ((2 : ℝ≥0∞)⁻¹ ^ k *
-        ∫⁻ x, (∑ j ∈ Finset.range (k + 1), F3a_b μ x j) ^ s ∂μ) := by
-  have hmono : ∀ x y, len (y - x) < F3a_u (k + 2) →
-      ∑ j ∈ Finset.range (k + 1), F3a_a μ y j ≤ ∑ j ∈ Finset.range (k + 1), F3a_b μ x j := by
+        ∫⁻ x, (∑ j ∈ Finset.range (k + 1), f3aB μ x j) ^ s ∂μ) := by
+  have hmono : ∀ x y, len (y - x) < f3aU (k + 2) →
+      ∑ j ∈ Finset.range (k + 1), f3aA μ y j ≤ ∑ j ∈ Finset.range (k + 1), f3aB μ x j := by
     intro x y hxy
     refine Finset.sum_le_sum fun j hj => ?_
     have hjk : j ≤ k := Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)
-    unfold F3a_a F3a_b
+    unfold f3aA f3aB
     refine mul_le_mul_left (measure_mono fun z hz => ?_) _
-    have h1 : F3a_u (k + 2) ≤ F3a_u (j + 2) := F3a_u_anti (by omega)
+    have h1 : f3aU (k + 2) ≤ f3aU (j + 2) := F3a_u_anti (by omega)
     have h2 := PLaplace.len_add_le (z - y) (y - x)
     rw [sub_add_sub_cancel] at h2
-    have h3 : len (z - y) < F3a_u (j + 2) := hz
-    change len (z - x) < F3a_u (j + 1)
+    have h3 : len (z - y) < f3aU (j + 2) := hz
+    change len (z - x) < f3aU (j + 1)
     rw [F3a_u_succ (j + 1)]
     linarith
-  have hmeas : Measurable (fun y => F3a_c n k *
-      (∑ j ∈ Finset.range (k + 1), F3a_a μ y j) ^ s) :=
+  have hmeas : Measurable (fun y => f3aC n k *
+      (∑ j ∈ Finset.range (k + 1), f3aA μ y j) ^ s) :=
     ((Finset.measurable_sum _ fun j _ => F3a_measurable_a μ j).pow_const s).const_mul _
   have key := F3a_lintegral_measure_ball_mul_le μ (F3a_u_pos (k + 2))
-    (fun y => F3a_c n k * (∑ j ∈ Finset.range (k + 1), F3a_a μ y j) ^ s)
-    (fun x => F3a_c n k * (∑ j ∈ Finset.range (k + 1), F3a_b μ x j) ^ s) hmeas
+    (fun y => f3aC n k * (∑ j ∈ Finset.range (k + 1), f3aA μ y j) ^ s)
+    (fun x => f3aC n k * (∑ j ∈ Finset.range (k + 1), f3aB μ x j) ^ s) hmeas
     (fun x y hxy => mul_le_mul_right (ENNReal.rpow_le_rpow (hmono x y hxy) hs) _)
-  have hc : F3a_c n k ≠ ⊤ := F3a_two_rpow_ne_top _
-  calc ∫⁻ y, F3a_a μ y k * (∑ j ∈ Finset.range (k + 1), F3a_a μ y j) ^ s
-      = ∫⁻ y, μ {z | len (z - y) < F3a_u (k + 2)} *
-          (F3a_c n k * (∑ j ∈ Finset.range (k + 1), F3a_a μ y j) ^ s) := by
+  have hc : f3aC n k ≠ ⊤ := F3a_two_rpow_ne_top _
+  calc ∫⁻ y, f3aA μ y k * (∑ j ∈ Finset.range (k + 1), f3aA μ y j) ^ s
+      = ∫⁻ y, μ {z | len (z - y) < f3aU (k + 2)} *
+          (f3aC n k * (∑ j ∈ Finset.range (k + 1), f3aA μ y j) ^ s) := by
         refine lintegral_congr fun y => ?_
-        rw [F3a_a, mul_assoc]
-    _ ≤ ENNReal.ofReal ((2 * F3a_u (k + 2)) ^ n) *
-          ∫⁻ x, F3a_c n k * (∑ j ∈ Finset.range (k + 1), F3a_b μ x j) ^ s ∂μ := key
+        rw [f3aA, mul_assoc]
+    _ ≤ ENNReal.ofReal ((2 * f3aU (k + 2)) ^ n) *
+          ∫⁻ x, f3aC n k * (∑ j ∈ Finset.range (k + 1), f3aB μ x j) ^ s ∂μ := key
     _ = (2 : ℝ≥0∞) ^ (2 * (n : ℝ) - 3) * ((2 : ℝ≥0∞)⁻¹ ^ k *
-          ∫⁻ x, (∑ j ∈ Finset.range (k + 1), F3a_b μ x j) ^ s ∂μ) := by
+          ∫⁻ x, (∑ j ∈ Finset.range (k + 1), f3aB μ x j) ^ s ∂μ) := by
         rw [lintegral_const_mul' _ _ hc, ← F3a_u_succ, F3a_ofReal_u_pow, ← mul_assoc,
-          ← mul_assoc, F3a_c, F3a_two_rpow_add, F3a_two_inv_pow, F3a_two_rpow_add]
+          ← mul_assoc, f3aC, F3a_two_rpow_add, F3a_two_inv_pow, F3a_two_rpow_add]
         congr 2
         push_cast
         ring
 
 theorem F3a_D5 (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ)) (μ : Measure (Fin n → ℝ))
     (x : Fin n → ℝ) :
-    ∑' j, (2 : ℝ≥0∞)⁻¹ ^ j * F3a_b μ x j ^ (1 / (p - 1)) ≤
+    ∑' j, (2 : ℝ≥0∞)⁻¹ ^ j * f3aB μ x j ^ (1 / (p - 1)) ≤
       (2 : ℝ≥0∞) ^ (3 * ((n : ℝ) - 1) * (1 / (p - 1)) + 1) * wolff p hp μ x 1 := by
   set s : ℝ := 1 / (p - 1) with hs
   have hp1 : 0 < p - 1 := by linarith
@@ -793,13 +793,13 @@ theorem F3a_D5 (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ)) (μ : Measure (Fin n
     ENNReal.ofReal t ^ ((n : ℝ) - p)) ^ s) / ENNReal.ofReal t with hf
   have hw : wolff p hp μ x 1 = ∫⁻ t in Ioo 0 1, f t := rfl
   -- each dyadic piece
-  have hA : ∀ j : ℕ, (2 : ℝ≥0∞)⁻¹ ^ j * F3a_b μ x j ^ s ≤
-      K * ∫⁻ t in Ioo (F3a_u (j + 1)) (F3a_u j), f t := by
+  have hA : ∀ j : ℕ, (2 : ℝ≥0∞)⁻¹ ^ j * f3aB μ x j ^ s ≤
+      K * ∫⁻ t in Ioo (f3aU (j + 1)) (f3aU j), f t := by
     intro j
-    set M := μ {z | len (z - x) < F3a_u (j + 1)} with hM
+    set M := μ {z | len (z - x) < f3aU (j + 1)} with hM
     set L : ℝ≥0∞ := (M / (2 : ℝ≥0∞) ^ (-(j : ℝ) * ((n : ℝ) - p))) ^ s / (2 : ℝ≥0∞) ^ (-(j : ℝ))
       with hL
-    have hLf : ∀ t ∈ Ioo (F3a_u (j + 1)) (F3a_u j), L ≤ f t := by
+    have hLf : ∀ t ∈ Ioo (f3aU (j + 1)) (f3aU j), L ≤ f t := by
       intro t ht
       have ht0 : 0 < t := (F3a_u_pos (j + 1)).trans ht.1
       have hC : ENNReal.ofReal t ≤ (2 : ℝ≥0∞) ^ (-(j : ℝ)) := by
@@ -808,20 +808,20 @@ theorem F3a_D5 (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ)) (μ : Measure (Fin n
         rw [ENNReal.rpow_mul]
         exact ENNReal.rpow_le_rpow hC (by linarith)
       have hMt : M ≤ μ {y | len (y - x) < t} :=
-        measure_mono fun z hz => lt_trans (show len (z - x) < F3a_u (j + 1) from hz) ht.1
+        measure_mono fun z hz => lt_trans (show len (z - x) < f3aU (j + 1) from hz) ht.1
       exact ENNReal.div_le_div (ENNReal.rpow_le_rpow (ENNReal.div_le_div hMt hB) hs0.le) hC
-    have hint : L * (2 : ℝ≥0∞) ^ (-((j : ℝ) + 1)) ≤ ∫⁻ t in Ioo (F3a_u (j + 1)) (F3a_u j), f t := by
+    have hint : L * (2 : ℝ≥0∞) ^ (-((j : ℝ) + 1)) ≤ ∫⁻ t in Ioo (f3aU (j + 1)) (f3aU j), f t := by
       calc L * (2 : ℝ≥0∞) ^ (-((j : ℝ) + 1))
-          = ∫⁻ _ in Ioo (F3a_u (j + 1)) (F3a_u j), L := by
+          = ∫⁻ _ in Ioo (f3aU (j + 1)) (f3aU j), L := by
             rw [setLIntegral_const, Real.volume_Ioo]
             congr 1
-            rw [F3a_u_succ j, show 2 * F3a_u (j + 1) - F3a_u (j + 1) = F3a_u (j + 1) by ring,
+            rw [F3a_u_succ j, show 2 * f3aU (j + 1) - f3aU (j + 1) = f3aU (j + 1) by ring,
               F3a_ofReal_u]
             push_cast
             ring_nf
         _ ≤ _ := setLIntegral_mono' measurableSet_Ioo hLf
     refine le_trans (le_of_eq ?_) (mul_le_mul_right hint K)
-    rw [F3a_b, F3a_c, ← hM, F3a_two_inv_pow, ENNReal.mul_rpow_of_nonneg _ _ hs0.le,
+    rw [f3aB, f3aC, ← hM, F3a_two_inv_pow, ENNReal.mul_rpow_of_nonneg _ _ hs0.le,
       ← ENNReal.rpow_mul, mul_left_comm, F3a_two_rpow_add, hL,
       ENNReal.div_rpow_of_nonneg _ _ hs0.le, ← ENNReal.rpow_mul, F3a_div_two_rpow,
       F3a_div_two_rpow]
@@ -832,32 +832,32 @@ theorem F3a_D5 (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ)) (μ : Measure (Fin n
     congr 2
     linear_combination (j : ℝ) * hsp
   -- the pieces are disjoint subintervals of `(0, 1)`
-  have hdisj : Pairwise (Function.onFun Disjoint fun j : ℕ => Ioo (F3a_u (j + 1)) (F3a_u j)) := by
+  have hdisj : Pairwise (Function.onFun Disjoint fun j : ℕ => Ioo (f3aU (j + 1)) (f3aU j)) := by
     intro i j hij
     rcases lt_or_gt_of_ne hij with h | h
     · refine Set.disjoint_left.2 fun t ht1 ht2 => ?_
-      have : F3a_u j ≤ F3a_u (i + 1) := F3a_u_anti h
+      have : f3aU j ≤ f3aU (i + 1) := F3a_u_anti h
       exact lt_irrefl _ ((ht1.1.trans ht2.2).trans_le this)
     · refine Set.disjoint_left.2 fun t ht1 ht2 => ?_
-      have : F3a_u i ≤ F3a_u (j + 1) := F3a_u_anti h
+      have : f3aU i ≤ f3aU (j + 1) := F3a_u_anti h
       exact lt_irrefl _ ((ht2.1.trans ht1.2).trans_le this)
-  have hsub : (⋃ j : ℕ, Ioo (F3a_u (j + 1)) (F3a_u j)) ⊆ Ioo 0 1 := by
+  have hsub : (⋃ j : ℕ, Ioo (f3aU (j + 1)) (f3aU j)) ⊆ Ioo 0 1 := by
     refine iUnion_subset fun j => Ioo_subset_Ioo (F3a_u_pos (j + 1)).le ?_
-    have h0 : F3a_u 0 = 1 := by simp [F3a_u]
+    have h0 : f3aU 0 = 1 := by simp [f3aU]
     exact (F3a_u_anti (Nat.zero_le j)).trans_eq h0
-  calc ∑' j, (2 : ℝ≥0∞)⁻¹ ^ j * F3a_b μ x j ^ s
-      ≤ ∑' j, K * ∫⁻ t in Ioo (F3a_u (j + 1)) (F3a_u j), f t := tsum_le_tsum hA
-    _ = K * ∫⁻ t in ⋃ j : ℕ, Ioo (F3a_u (j + 1)) (F3a_u j), f t := by
+  calc ∑' j, (2 : ℝ≥0∞)⁻¹ ^ j * f3aB μ x j ^ s
+      ≤ ∑' j, K * ∫⁻ t in Ioo (f3aU (j + 1)) (f3aU j), f t := tsum_le_tsum hA
+    _ = K * ∫⁻ t in ⋃ j : ℕ, Ioo (f3aU (j + 1)) (f3aU j), f t := by
         rw [ENNReal.tsum_mul_left, lintegral_iUnion (fun j => measurableSet_Ioo) hdisj]
     _ ≤ K * wolff p hp μ x 1 := by
         rw [hw]
         exact mul_le_mul_right (lintegral_mono_set hsub) K
 
 /-- **Hedberg–Wolff inequality** (order one, unit cutoff), for the truncated order-one potential
-`F3a_pot`: `∫ (pot μ)^{p'} ≤ A E(p, μ, 1)` with `A = A(n, p)`. -/
+`f3aPot`: `∫ (pot μ)^{p'} ≤ A E(p, μ, 1)` with `A = A(n, p)`. -/
 theorem F3a_hedbergWolff (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ)) :
     ∃ A : ℝ≥0∞, A ≠ ⊤ ∧ ∀ (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure μ],
-      ∫⁻ y, F3a_pot μ y ^ (p / (p - 1)) ≤ A * wolffEnergy p hp μ 1 := by
+      ∫⁻ y, f3aPot μ y ^ (p / (p - 1)) ≤ A * wolffEnergy p hp μ 1 := by
   set q : ℝ := p / (p - 1) with hq
   have hp1 : 0 < p - 1 := by linarith
   have hq1 : 1 ≤ q := by rw [hq, le_div_iff₀ hp1]; linarith
@@ -868,31 +868,31 @@ theorem F3a_hedbergWolff (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ)) :
   refine ⟨ENNReal.ofReal q * (2 : ℝ≥0∞) ^ (2 * (n : ℝ) - 3) * H * K,
     ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
       (F3a_two_rpow_ne_top _)) hH) (F3a_two_rpow_ne_top _), fun μ _ => ?_⟩
-  have hmA : ∀ k, Measurable (fun y => F3a_a μ y k *
-      (∑ j ∈ Finset.range (k + 1), F3a_a μ y j) ^ (1 / (p - 1))) := fun k =>
+  have hmA : ∀ k, Measurable (fun y => f3aA μ y k *
+      (∑ j ∈ Finset.range (k + 1), f3aA μ y j) ^ (1 / (p - 1))) := fun k =>
     (F3a_measurable_a μ k).mul
       ((Finset.measurable_sum _ fun j _ => F3a_measurable_a μ j).pow_const _)
   have hmB : ∀ k, Measurable (fun x => (2 : ℝ≥0∞)⁻¹ ^ k *
-      (∑ j ∈ Finset.range (k + 1), F3a_b μ x j) ^ (1 / (p - 1))) := fun k =>
+      (∑ j ∈ Finset.range (k + 1), f3aB μ x j) ^ (1 / (p - 1))) := fun k =>
     ((Finset.measurable_sum _ fun j _ => F3a_measurable_b μ j).pow_const _).const_mul _
-  calc ∫⁻ y, F3a_pot μ y ^ q
-      ≤ ∫⁻ y, (∑' k, F3a_a μ y k) ^ q :=
+  calc ∫⁻ y, f3aPot μ y ^ q
+      ≤ ∫⁻ y, (∑' k, f3aA μ y k) ^ q :=
         lintegral_mono fun y => ENNReal.rpow_le_rpow (F3a_pot_le_tsum μ y) (by linarith)
-    _ ≤ ∫⁻ y, ENNReal.ofReal q * ∑' k, F3a_a μ y k *
-          (∑ j ∈ Finset.range (k + 1), F3a_a μ y j) ^ (1 / (p - 1)) := by
+    _ ≤ ∫⁻ y, ENNReal.ofReal q * ∑' k, f3aA μ y k *
+          (∑ j ∈ Finset.range (k + 1), f3aA μ y j) ^ (1 / (p - 1)) := by
         refine lintegral_mono fun y => ?_
-        have := F3a_tsum_rpow_le (F3a_a μ y) hq1
+        have := F3a_tsum_rpow_le (f3aA μ y) hq1
         rwa [hqs] at this
-    _ = ENNReal.ofReal q * ∑' k, ∫⁻ y, F3a_a μ y k *
-          (∑ j ∈ Finset.range (k + 1), F3a_a μ y j) ^ (1 / (p - 1)) := by
+    _ = ENNReal.ofReal q * ∑' k, ∫⁻ y, f3aA μ y k *
+          (∑ j ∈ Finset.range (k + 1), f3aA μ y j) ^ (1 / (p - 1)) := by
         rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
           lintegral_tsum fun k => (hmA k).aemeasurable]
     _ ≤ ENNReal.ofReal q * ∑' k, (2 : ℝ≥0∞) ^ (2 * (n : ℝ) - 3) * ((2 : ℝ≥0∞)⁻¹ ^ k *
-          ∫⁻ x, (∑ j ∈ Finset.range (k + 1), F3a_b μ x j) ^ (1 / (p - 1)) ∂μ) := by
+          ∫⁻ x, (∑ j ∈ Finset.range (k + 1), f3aB μ x j) ^ (1 / (p - 1)) ∂μ) := by
         gcongr with k
         exact F3a_D3 μ hs0.le k
     _ = ENNReal.ofReal q * (2 : ℝ≥0∞) ^ (2 * (n : ℝ) - 3) * ∫⁻ x, ∑' k, (2 : ℝ≥0∞)⁻¹ ^ k *
-          (∑ j ∈ Finset.range (k + 1), F3a_b μ x j) ^ (1 / (p - 1)) ∂μ := by
+          (∑ j ∈ Finset.range (k + 1), f3aB μ x j) ^ (1 / (p - 1)) ∂μ := by
         rw [lintegral_tsum fun k => (hmB k).aemeasurable, ENNReal.tsum_mul_left, mul_assoc]
         congr 2
         refine tsum_congr fun k => ?_
@@ -900,7 +900,7 @@ theorem F3a_hedbergWolff (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ)) :
     _ ≤ ENNReal.ofReal q * (2 : ℝ≥0∞) ^ (2 * (n : ℝ) - 3) *
           ∫⁻ x, H * (K * wolff p hp μ x 1) ∂μ := by
         gcongr with x
-        exact (hHardy (F3a_b μ x)).trans (by gcongr; exact F3a_D5 p hp hpn μ x)
+        exact (hHardy (f3aB μ x)).trans (by gcongr; exact F3a_D5 p hp hpn μ x)
     _ = ENNReal.ofReal q * (2 : ℝ≥0∞) ^ (2 * (n : ℝ) - 3) * H * K * wolffEnergy p hp μ 1 := by
         rw [lintegral_const_mul' _ _ hH, lintegral_const_mul' _ _ (F3a_two_rpow_ne_top _)]
         unfold wolffEnergy
@@ -980,14 +980,14 @@ theorem F3a_lintegral_G_rpow_le (D : TopologicalSpace.Opens (Fin n → ℝ)) (p 
     (hval : (w : SobolevSpace D p).value =ᵐ[volume.restrict (D : Set (Fin n → ℝ))] φ)
     (hgrad : (fun x => WithLp.ofLp ((w : SobolevSpace D p).grad x))
       =ᵐ[volume.restrict (D : Set (Fin n → ℝ))] (fun x i => fderiv ℝ φ x (Pi.single i 1))) :
-    (∫⁻ y, ENNReal.ofReal (F3a_G φ y) ^ p) ^ (1 / p) ≤ 5 * ENNReal.ofReal ‖w‖ := by
+    (∫⁻ y, ENNReal.ofReal (f3aG φ y) ^ p) ^ (1 / p) ≤ 5 * ENNReal.ofReal ‖w‖ := by
   have hp0 : 0 < p := by linarith
   set f1 : (Fin n → ℝ) → ℝ≥0∞ := fun y => 4 * ENNReal.ofReal |φ y| with hf1def
   set f2 : (Fin n → ℝ) → ℝ≥0∞ := fun y =>
     ENNReal.ofReal (len (fun i => fderiv ℝ φ y (Pi.single i 1))) with hf2def
-  have hG : ∀ y, ENNReal.ofReal (F3a_G φ y) = (f1 + f2) y := by
+  have hG : ∀ y, ENNReal.ofReal (f3aG φ y) = (f1 + f2) y := by
     intro y
-    simp only [F3a_G, f1, f2, Pi.add_apply]
+    simp only [f3aG, f1, f2, Pi.add_apply]
     rw [ENNReal.ofReal_add (by positivity) (PLaplace.len_nonneg _), ENNReal.ofReal_mul (by
         norm_num),
       ENNReal.ofReal_ofNat]
@@ -1003,7 +1003,7 @@ theorem F3a_lintegral_G_rpow_le (D : TopologicalSpace.Opens (Fin n → ℝ)) (p 
     rw [lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg hp0.le ENNReal.ofNat_ne_top),
       ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ← ENNReal.rpow_mul,
       mul_one_div_cancel hp0.ne', ENNReal.rpow_one]
-  calc (∫⁻ y, ENNReal.ofReal (F3a_G φ y) ^ p) ^ (1 / p)
+  calc (∫⁻ y, ENNReal.ofReal (f3aG φ y) ^ p) ^ (1 / p)
       = (∫⁻ y, (f1 + f2) y ^ p) ^ (1 / p) := by simp_rw [hG]
     _ ≤ (∫⁻ y, f1 y ^ p) ^ (1 / p) + (∫⁻ y, f2 y ^ p) ^ (1 / p) :=
         ENNReal.lintegral_Lp_add_le hf1.aemeasurable hf2.aemeasurable hp.le
@@ -1037,9 +1037,9 @@ theorem abs_integral_le_wolffEnergy_rpow_mul_norm {n : ℕ} (p : ℝ) [Fact (1 �
   obtain ⟨A, hA, hHW⟩ := F3a_hedbergWolff (n := n) p hp hpn
   have hp1 : 0 < p - 1 := by linarith
   have hpq : p.HolderConjugate (p / (p - 1)) := Real.HolderConjugate.conjExponent hp
-  have hκ0 : F3a_κ n ≠ 0 := F3a_κ_pos.ne'
-  have hκt : F3a_κ n ≠ ⊤ := F3a_κ_lt_top.ne
-  set K : ENNReal := (F3a_κ n)⁻¹ * 5 * A ^ (1 / (p / (p - 1))) with hKdef
+  have hκ0 : f3aΚ n ≠ 0 := F3a_κ_pos.ne'
+  have hκt : f3aΚ n ≠ ⊤ := F3a_κ_lt_top.ne
+  set K : ENNReal := (f3aΚ n)⁻¹ * 5 * A ^ (1 / (p / (p - 1))) with hKdef
   have hK : K ≠ ⊤ :=
     ENNReal.mul_ne_top (ENNReal.mul_ne_top (ENNReal.inv_ne_top.2 hκ0) (by norm_num))
       (ENNReal.rpow_ne_top_of_nonneg (by positivity) hA)
@@ -1055,25 +1055,25 @@ theorem abs_integral_le_wolffEnergy_rpow_mul_norm {n : ℕ} (p : ℝ) [Fact (1 �
       _ = ∫⁻ y, ENNReal.ofReal |φ y| ∂σ := by simp_rw [Real.eNorm_eq_ofReal_abs]
       _ = ∫⁻ x, ENNReal.ofReal |φ x| ∂μ := (lintegral_map hφm measurable_subtype_coe).symm
   have h2 := F3a_rep μ hφ1
-  have h3 : ∫⁻ y, ENNReal.ofReal (F3a_G φ y) * F3a_pot μ y ≤
-      (∫⁻ y, ENNReal.ofReal (F3a_G φ y) ^ p) ^ (1 / p) *
-        (∫⁻ y, F3a_pot μ y ^ (p / (p - 1))) ^ (1 / (p / (p - 1))) :=
+  have h3 : ∫⁻ y, ENNReal.ofReal (f3aG φ y) * f3aPot μ y ≤
+      (∫⁻ y, ENNReal.ofReal (f3aG φ y) ^ p) ^ (1 / p) *
+        (∫⁻ y, f3aPot μ y ^ (p / (p - 1))) ^ (1 / (p / (p - 1))) :=
     ENNReal.lintegral_mul_le_Lp_mul_Lq volume hpq
       (ENNReal.measurable_ofReal.comp (F3a_continuous_G hφ1).measurable).aemeasurable
       (F3a_measurable_pot μ).aemeasurable
-  have h4 : (∫⁻ y, F3a_pot μ y ^ (p / (p - 1))) ^ (1 / (p / (p - 1))) ≤
+  have h4 : (∫⁻ y, f3aPot μ y ^ (p / (p - 1))) ^ (1 / (p / (p - 1))) ≤
       A ^ (1 / (p / (p - 1))) * wolffEnergy p hp μ 1 ^ (1 / (p / (p - 1))) := by
     rw [← ENNReal.mul_rpow_of_nonneg _ _ (by positivity)]
     exact ENNReal.rpow_le_rpow (hHW μ) (by positivity)
   have h5 := F3a_lintegral_G_rpow_le D p hp hφ1 hsupp w hval hgrad
   have hX : ∫⁻ x, ENNReal.ofReal |φ x| ∂μ ≤
-      (F3a_κ n)⁻¹ * ∫⁻ y, ENNReal.ofReal (F3a_G φ y) * F3a_pot μ y := by
+      (f3aΚ n)⁻¹ * ∫⁻ y, ENNReal.ofReal (f3aG φ y) * f3aPot μ y := by
     calc ∫⁻ x, ENNReal.ofReal |φ x| ∂μ
-        = (F3a_κ n)⁻¹ * (F3a_κ n * ∫⁻ x, ENNReal.ofReal |φ x| ∂μ) := by
+        = (f3aΚ n)⁻¹ * (f3aΚ n * ∫⁻ x, ENNReal.ofReal |φ x| ∂μ) := by
           rw [← mul_assoc, ENNReal.inv_mul_cancel hκ0 hκt, one_mul]
       _ ≤ _ := mul_le_mul_right h2 _
   calc ENNReal.ofReal |∫ y, φ y ∂σ|
-      ≤ (F3a_κ n)⁻¹ * ((5 * ENNReal.ofReal ‖w‖) *
+      ≤ (f3aΚ n)⁻¹ * ((5 * ENNReal.ofReal ‖w‖) *
           (A ^ (1 / (p / (p - 1))) * wolffEnergy p hp μ 1 ^ (1 / (p / (p - 1))))) :=
         h1.trans (hX.trans (mul_le_mul_right (h3.trans (mul_le_mul' h5 h4)) _))
     _ = K * wolffEnergy p hp μ 1 ^ (1 / (p / (p - 1))) * ENNReal.ofReal ‖w‖ := by

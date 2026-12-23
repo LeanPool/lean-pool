@@ -24,7 +24,7 @@ import LeanPool.SolaUnique.Library.Measure.HeightDifferentiation.Interval
 open MeasureTheory Set Filter Topology
 open scoped ZeroAtInfty CompactlySupported
 
-namespace PLaplace.Paper.lem_slicing
+namespace PLaplace.Paper.lemSlicing
 
 /-- The open interval of positive heights. -/
 def positiveHeights : TopologicalSpace.Opens ℝ := ⟨Ioi 0, isOpen_Ioi⟩
@@ -590,6 +590,6 @@ theorem height_density {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     fun i => ⟨ht.2.2.1 i, density_right (hd _) k (ht.2.2.1 i)⟩,
     hm, hc⟩
 
-end PLaplace.Paper.lem_slicing
+end PLaplace.Paper.lemSlicing
 
 end

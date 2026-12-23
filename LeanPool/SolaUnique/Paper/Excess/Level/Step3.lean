@@ -91,9 +91,9 @@ private theorem cutoff_bound {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
     LipschitzWith ((Real.toNNReal s⁻¹) * K) η ∧
     (∀ x, s ≤ (boundaryDist Ω x).toReal → η x = 0) := by
   have hEq : levelBoundaryCutoff Ω s =
-      (DL1_cut (-s) 0) ∘ (fun x => -(boundaryDist Ω x).toReal) := by
+      (dl1Cut (-s) 0) ∘ (fun x => -(boundaryDist Ω x).toReal) := by
     funext x
-    unfold levelBoundaryCutoff DL1_cut
+    unfold levelBoundaryCutoff dl1Cut
     dsimp only [Function.comp_apply]
     have hx : 0 ≤ (boundaryDist Ω x).toReal := ENNReal.toReal_nonneg
     rw [zero_sub, neg_neg]
@@ -223,8 +223,7 @@ private theorem level_boundary_mass_limit {n : ℕ} (Ω : TopologicalSpace.Opens
           (∫ᵛ x, φ (x : Fin n → ℝ) * ramp ℓ ε hε (ut x) ∂<•(m ((ℓ : ℝ) + 1))) -
           ∫ x in (Ω : Set (Fin n → ℝ)),
             ramp ℓ ε hε (trunc ((ℓ : ℝ) + 1) (by positivity) (u x)) *
-              dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1)))
-    :
+              dot (a x (WithLp.ofLp (W.grad x))) (fun i => lineDeriv ℝ φ x (Pi.single i 1))) :
     let τ (s : ℝ) := sSup {t : ℝ | ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧
       t = ∫ x in (Ω : Set (Fin n → ℝ)), levelBoundaryCutoff Ω s x * levelEnergyDensity a u G ℓ ε x}
     Tendsto τ (𝓝[>] 0) (𝓝 0) ∧

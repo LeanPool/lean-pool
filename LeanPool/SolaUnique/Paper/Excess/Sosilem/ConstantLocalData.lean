@@ -30,6 +30,7 @@ section Restriction
 variable {n : ℕ} {p : ℝ} [Fact (1 ≤ p)]
 variable {B Q : Opens (Fin n → ℝ)}
 
+omit [Fact (1 ≤ p)] in
 private theorem smooth_extension_value (φ : (Fin n → ℝ) → ℝ)
     (hφ : tsupport φ ⊆ (B : Set (Fin n → ℝ))) (w : SobolevSpace B p)
     (hw : w.value =ᵐ[volume.restrict (B : Set (Fin n → ℝ))] φ)
@@ -121,6 +122,7 @@ variable {B : Opens (Fin n → ℝ)}
 local notation "W" => SobolevSpace B p
 local notation "mB" => volume.restrict (B : Set (Fin n → ℝ))
 
+omit [Fact (1 ≤ p)] in
 private theorem constant_limit (hp : 2 < p) (hpn : p < n) (v : W) :
     let G : (Fin n → ℝ) → (Fin n → ℝ) := fun x i => v.grad x i
     (∀ (s : ℝ) (hs : 1 ≤ s), s < sStar n p hp hpn → MemSobolevLoc B s hs (⇑v.value) G) ∧

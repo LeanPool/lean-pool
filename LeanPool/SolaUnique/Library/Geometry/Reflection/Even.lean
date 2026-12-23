@@ -44,7 +44,7 @@ continuous linear map `W^{1,r}(H⁺) → W^{1,r}(H)` with `‖S w‖ = 2^(1/r) �
   `u ψ ∂ₜη((m + 1) t)` is bounded by `2 L M |u|` (`|ψ| ≤ L t` near the face) and tends to `0`
   pointwise. The cutoff argument works for every `1 ≤ r < ∞`.
 * Linearity and continuity: `S` respects a.e. equality, sums and scalar multiples
-  (`X4_linear`), and `LinearMap.mkContinuous` with constant `2^(1/r)` gives the continuous map.
+  (`x4Linear`), and `LinearMap.mkContinuous` with constant `2^(1/r)` gives the continuous map.
 -/
 
 public section
@@ -87,26 +87,26 @@ theorem X4_reflectLast_of_last_eq_zero {x : Fin (k + 1) → ℝ} (h : x (Fin.las
   · rfl
 
 /-- The reflection `R` as a continuous linear map. -/
-noncomputable def X4_reflL (k : ℕ) : (Fin (k + 1) → ℝ) →L[ℝ] (Fin (k + 1) → ℝ) :=
+noncomputable def x4ReflL (k : ℕ) : (Fin (k + 1) → ℝ) →L[ℝ] (Fin (k + 1) → ℝ) :=
   ContinuousLinearMap.pi fun j =>
     if j = Fin.last k then -ContinuousLinearMap.proj j else ContinuousLinearMap.proj j
 
-theorem X4_reflL_apply (x : Fin (k + 1) → ℝ) : X4_reflL k x = reflectLast x := by
+theorem X4_reflL_apply (x : Fin (k + 1) → ℝ) : x4ReflL k x = reflectLast x := by
   funext j
   rw [X4_reflectLast_apply]
-  simp only [X4_reflL, ContinuousLinearMap.pi_apply]
+  simp only [x4ReflL, ContinuousLinearMap.pi_apply]
   split_ifs <;> simp
 
-theorem X4_coe_reflL : (X4_reflL k : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) = reflectLast :=
+theorem X4_coe_reflL : (x4ReflL k : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) = reflectLast :=
   funext X4_reflL_apply
 
 theorem X4_continuous_reflectLast :
     Continuous (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) := by
   rw [← X4_coe_reflL]
-  exact (X4_reflL k).continuous
+  exact (x4ReflL k).continuous
 
 /-- The reflection `R` as a measurable equivalence. -/
-noncomputable def X4_reflEquiv (k : ℕ) : (Fin (k + 1) → ℝ) ≃ᵐ (Fin (k + 1) → ℝ) where
+noncomputable def x4ReflEquiv (k : ℕ) : (Fin (k + 1) → ℝ) ≃ᵐ (Fin (k + 1) → ℝ) where
   toFun := reflectLast
   invFun := reflectLast
   left_inv := X4_reflectLast_reflectLast
@@ -116,7 +116,7 @@ noncomputable def X4_reflEquiv (k : ℕ) : (Fin (k + 1) → ℝ) ≃ᵐ (Fin (k 
 
 theorem X4_measurableEmbedding :
     MeasurableEmbedding (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) :=
-  (X4_reflEquiv k).measurableEmbedding
+  (x4ReflEquiv k).measurableEmbedding
 
 theorem X4_measurePreserving :
     MeasurePreserving (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) volume volume := by
@@ -233,32 +233,32 @@ theorem X4_ae_split (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     X4_measurableEmbedding.ae_map_iff]
 
 /-- Even extension from `H⁺`, with a pointwise twist `g` of the reflected values. -/
-noncomputable def X4_ext {E : Type*} [Zero E] (g : E → E) (f : (Fin (k + 1) → ℝ) → E)
+noncomputable def x4Ext {E : Type*} [Zero E] (g : E → E) (f : (Fin (k + 1) → ℝ) → E)
     (y : Fin (k + 1) → ℝ) : E :=
   if 0 < y (Fin.last k) then f y else if y (Fin.last k) < 0 then g (f (reflectLast y)) else 0
 
 theorem X4_ext_of_pos {E : Type*} [Zero E] (g : E → E) (f : (Fin (k + 1) → ℝ) → E)
-    {y : Fin (k + 1) → ℝ} (hy : 0 < y (Fin.last k)) : X4_ext g f y = f y := by
-  simp [X4_ext, hy]
+    {y : Fin (k + 1) → ℝ} (hy : 0 < y (Fin.last k)) : x4Ext g f y = f y := by
+  simp [x4Ext, hy]
 
 theorem X4_ext_reflect_of_pos {E : Type*} [Zero E] (g : E → E) (f : (Fin (k + 1) → ℝ) → E)
-    {y : Fin (k + 1) → ℝ} (hy : 0 < y (Fin.last k)) : X4_ext g f (reflectLast y) = g (f y) := by
+    {y : Fin (k + 1) → ℝ} (hy : 0 < y (Fin.last k)) : x4Ext g f (reflectLast y) = g (f y) := by
   have h1 : ¬ 0 < reflectLast y (Fin.last k) := by rw [X4_reflectLast_last]; linarith
   have h2 : reflectLast y (Fin.last k) < 0 := by rw [X4_reflectLast_last]; linarith
-  simp [X4_ext, h1, h2, X4_reflectLast_reflectLast]
+  simp [x4Ext, h1, h2, X4_reflectLast_reflectLast]
 
 theorem X4_ext_add {E : Type*} [AddZeroClass E] {g : E → E} (hg : ∀ a b, g (a + b) = g a + g b)
     (f₁ f₂ : (Fin (k + 1) → ℝ) → E) :
-    X4_ext g (f₁ + f₂) = X4_ext g f₁ + X4_ext g f₂ := by
+    x4Ext g (f₁ + f₂) = x4Ext g f₁ + x4Ext g f₂ := by
   funext y
-  simp only [X4_ext, Pi.add_apply]
+  simp only [x4Ext, Pi.add_apply]
   split_ifs <;> simp [hg]
 
 theorem X4_ext_smul {E : Type*} [AddCommGroup E] [Module ℝ E] {g : E → E}
     (hg : ∀ (c : ℝ) a, g (c • a) = c • g a) (c : ℝ) (f : (Fin (k + 1) → ℝ) → E) :
-    X4_ext g (c • f) = c • X4_ext g f := by
+    x4Ext g (c • f) = c • x4Ext g f := by
   funext y
-  simp only [X4_ext, Pi.smul_apply]
+  simp only [x4Ext, Pi.smul_apply]
   split_ifs <;> simp [hg]
 
 /-- The extension respects a.e. equality on `H⁺`. -/
@@ -267,7 +267,7 @@ theorem X4_ext_congr (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     {f₁ f₂ : (Fin (k + 1) → ℝ) → E}
     (h : f₁ =ᵐ[volume.restrict ((H ⊓ upperHalfSpace k : TopologicalSpace.Opens _) :
       Set (Fin (k + 1) → ℝ))] f₂) :
-    X4_ext g f₁ =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))] X4_ext g f₂ := by
+    x4Ext g f₁ =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))] x4Ext g f₂ := by
   refine (X4_ae_split H hH).2 ⟨?_, ?_⟩
   · filter_upwards [h, ae_restrict_mem (X4_measurableSet_Hp H)] with y hy hm
     rw [X4_ext_of_pos g f₁ (X4_mem_Hp.1 hm).2, X4_ext_of_pos g f₂ (X4_mem_Hp.1 hm).2, hy]
@@ -277,7 +277,7 @@ theorem X4_ext_congr (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
 
 theorem X4_stronglyMeasurable_ext {E : Type*} [NormedAddCommGroup E] {g : E → E}
     (hg : Continuous g) {f : (Fin (k + 1) → ℝ) → E} (hf : StronglyMeasurable f) :
-    StronglyMeasurable (X4_ext g f) := by
+    StronglyMeasurable (x4Ext g f) := by
   have hR : Measurable (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) :=
     X4_continuous_reflectLast.measurable
   have hlast : Measurable fun y : Fin (k + 1) → ℝ => y (Fin.last k) := measurable_pi_apply _
@@ -289,7 +289,7 @@ theorem X4_stronglyMeasurable_ext {E : Type*} [NormedAddCommGroup E] {g : E → 
 theorem X4_lintegral_ext (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H) {E : Type*} [NormedAddCommGroup E]
     {g : E → E} (hg : ∀ a, ‖g a‖ = ‖a‖) (f : (Fin (k + 1) → ℝ) → E) (q : ℝ) :
-    ∫⁻ y in (H : Set (Fin (k + 1) → ℝ)), ‖X4_ext g f y‖ₑ ^ q =
+    ∫⁻ y in (H : Set (Fin (k + 1) → ℝ)), ‖x4Ext g f y‖ₑ ^ q =
       2 * ∫⁻ y in ((H ⊓ upperHalfSpace k : TopologicalSpace.Opens _) :
         Set (Fin (k + 1) → ℝ)), ‖f y‖ₑ ^ q := by
   rw [X4_lintegral_split H hH, two_mul]
@@ -304,7 +304,7 @@ theorem X4_eLpNorm_ext (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H) {E : Type*} [NormedAddCommGroup E]
     {g : E → E} (hgc : Continuous g) (hg : ∀ a, ‖g a‖ = ‖a‖) {f : (Fin (k + 1) → ℝ) → E}
     (hf : StronglyMeasurable f) {r : ℝ} (hr : 1 ≤ r) :
-    eLpNorm (X4_ext g f) (ENNReal.ofReal r) (volume.restrict (H : Set (Fin (k + 1) → ℝ))) =
+    eLpNorm (x4Ext g f) (ENNReal.ofReal r) (volume.restrict (H : Set (Fin (k + 1) → ℝ))) =
       2 ^ (1 / r) * eLpNorm f (ENNReal.ofReal r)
         (volume.restrict ((H ⊓ upperHalfSpace k : TopologicalSpace.Opens _) :
           Set (Fin (k + 1) → ℝ))) := by
@@ -323,37 +323,37 @@ theorem X4_memLp_ext (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hfs : StronglyMeasurable f) {r : ℝ} (hr : 1 ≤ r)
     (hf : MemLp f (ENNReal.ofReal r) (volume.restrict ((H ⊓ upperHalfSpace k :
       TopologicalSpace.Opens _) : Set (Fin (k + 1) → ℝ)))) :
-    MemLp (X4_ext g f) (ENNReal.ofReal r) (volume.restrict (H : Set (Fin (k + 1) → ℝ))) := by
+    MemLp (x4Ext g f) (ENNReal.ofReal r) (volume.restrict (H : Set (Fin (k + 1) → ℝ))) := by
   rw [memLp_iff, X4_eLpNorm_ext H hH hgc hg hfs hr]
   exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by positivity) (by simp)) hf
 
 /-- The reflection of a gradient vector: its normal component reversed. -/
-noncomputable def X4_reflE (k : ℕ) (v : EuclideanSpace ℝ (Fin (k + 1))) :
+noncomputable def x4ReflE (k : ℕ) (v : EuclideanSpace ℝ (Fin (k + 1))) :
     EuclideanSpace ℝ (Fin (k + 1)) :=
   WithLp.toLp 2 (reflectLast (WithLp.ofLp v))
 
 theorem X4_reflE_apply (v : EuclideanSpace ℝ (Fin (k + 1))) (j : Fin (k + 1)) :
-    X4_reflE k v j = if j = Fin.last k then -v j else v j := by
-  simp only [X4_reflE, PiLp.toLp_apply, X4_reflectLast_apply]
+    x4ReflE k v j = if j = Fin.last k then -v j else v j := by
+  simp only [x4ReflE, PiLp.toLp_apply, X4_reflectLast_apply]
 
-theorem X4_norm_reflE (v : EuclideanSpace ℝ (Fin (k + 1))) : ‖X4_reflE k v‖ = ‖v‖ := by
+theorem X4_norm_reflE (v : EuclideanSpace ℝ (Fin (k + 1))) : ‖x4ReflE k v‖ = ‖v‖ := by
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   congr 1
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [X4_reflE_apply]
   split_ifs <;> simp
 
-theorem X4_continuous_reflE : Continuous (X4_reflE k) := by
-  unfold X4_reflE
+theorem X4_continuous_reflE : Continuous (x4ReflE k) := by
+  unfold x4ReflE
   exact (PiLp.continuous_toLp ..).comp (X4_continuous_reflectLast.comp (PiLp.continuous_ofLp ..))
 
 theorem X4_reflE_add (a b : EuclideanSpace ℝ (Fin (k + 1))) :
-    X4_reflE k (a + b) = X4_reflE k a + X4_reflE k b := by
-  simp only [X4_reflE, WithLp.ofLp_add, ← X4_reflL_apply, map_add, WithLp.toLp_add]
+    x4ReflE k (a + b) = x4ReflE k a + x4ReflE k b := by
+  simp only [x4ReflE, WithLp.ofLp_add, ← X4_reflL_apply, map_add, WithLp.toLp_add]
 
 theorem X4_reflE_smul (c : ℝ) (a : EuclideanSpace ℝ (Fin (k + 1))) :
-    X4_reflE k (c • a) = c • X4_reflE k a := by
-  simp only [X4_reflE, WithLp.ofLp_smul, ← X4_reflL_apply, map_smul, WithLp.toLp_smul]
+    x4ReflE k (c • a) = c • x4ReflE k a := by
+  simp only [x4ReflE, WithLp.ofLp_smul, ← X4_reflL_apply, map_smul, WithLp.toLp_smul]
 
 /-- An `Lʳ` function times a continuous function with compact support is integrable. -/
 theorem X4_integrable_mul {A : Set (Fin (k + 1) → ℝ)} {r : ℝ} (hr : 1 ≤ r)
@@ -371,35 +371,35 @@ theorem X4_integrable_mul {A : Set (Fin (k + 1) → ℝ)} {r : ℝ} (hr : 1 ≤ 
   simp [image_eq_zero_of_notMem_tsupport hx]
 
 /-- The smooth step `η(s)`: `0` for `s ≤ 1` and `1` for `s ≥ 2`. -/
-noncomputable def X4_eta (s : ℝ) : ℝ := Real.smoothTransition (s - 1)
+noncomputable def x4Eta (s : ℝ) : ℝ := Real.smoothTransition (s - 1)
 
-theorem X4_eta_contDiff : ContDiff ℝ ∞ X4_eta :=
+theorem X4_eta_contDiff : ContDiff ℝ ∞ x4Eta :=
   Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const)
 
-theorem X4_eta_zero {s : ℝ} (hs : s ≤ 1) : X4_eta s = 0 :=
+theorem X4_eta_zero {s : ℝ} (hs : s ≤ 1) : x4Eta s = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
 
-theorem X4_eta_one {s : ℝ} (hs : 2 ≤ s) : X4_eta s = 1 :=
+theorem X4_eta_one {s : ℝ} (hs : 2 ≤ s) : x4Eta s = 1 :=
   Real.smoothTransition.one_of_one_le (by linarith)
 
-theorem X4_abs_eta_le (s : ℝ) : |X4_eta s| ≤ 1 := by
-  unfold X4_eta
+theorem X4_abs_eta_le (s : ℝ) : |x4Eta s| ≤ 1 := by
+  unfold x4Eta
   rw [abs_of_nonneg (Real.smoothTransition.nonneg _)]
   exact Real.smoothTransition.le_one _
 
-theorem X4_deriv_eta_of_two_lt {s : ℝ} (hs : 2 < s) : deriv X4_eta s = 0 := by
-  have h : X4_eta =ᶠ[𝓝 s] fun _ => 1 := by
+theorem X4_deriv_eta_of_two_lt {s : ℝ} (hs : 2 < s) : deriv x4Eta s = 0 := by
+  have h : x4Eta =ᶠ[𝓝 s] fun _ => 1 := by
     filter_upwards [Ioi_mem_nhds hs] with t ht using X4_eta_one (le_of_lt ht)
   rw [h.deriv_eq, deriv_const]
 
-theorem X4_deriv_eta_of_lt_one {s : ℝ} (hs : s < 1) : deriv X4_eta s = 0 := by
-  have h : X4_eta =ᶠ[𝓝 s] fun _ => 0 := by
+theorem X4_deriv_eta_of_lt_one {s : ℝ} (hs : s < 1) : deriv x4Eta s = 0 := by
+  have h : x4Eta =ᶠ[𝓝 s] fun _ => 0 := by
     filter_upwards [Iio_mem_nhds hs] with t ht using X4_eta_zero (le_of_lt ht)
   rw [h.deriv_eq, deriv_const]
 
-theorem X4_deriv_eta_bound : ∃ M, ∀ s, |deriv X4_eta s| ≤ M := by
-  have hc : Continuous (deriv X4_eta) := X4_eta_contDiff.continuous_deriv (by simp)
-  have hs : HasCompactSupport (deriv X4_eta) := by
+theorem X4_deriv_eta_bound : ∃ M, ∀ s, |deriv x4Eta s| ≤ M := by
+  have hc : Continuous (deriv x4Eta) := X4_eta_contDiff.continuous_deriv (by simp)
+  have hs : HasCompactSupport (deriv x4Eta) := by
     refine HasCompactSupport.intro (isCompact_Icc : IsCompact (Icc (1 : ℝ) 2)) fun s hs => ?_
     rcases lt_or_ge s 1 with h | h
     · exact X4_deriv_eta_of_lt_one h
@@ -408,8 +408,8 @@ theorem X4_deriv_eta_bound : ∃ M, ∀ s, |deriv X4_eta s| ≤ M := by
   exact ⟨M, fun s => by simpa [Real.norm_eq_abs] using hM s⟩
 
 theorem X4_hasFDerivAt_chi (c : ℝ) (y : Fin (k + 1) → ℝ) :
-    HasFDerivAt (fun y : Fin (k + 1) → ℝ => X4_eta (c * y (Fin.last k)))
-      (deriv X4_eta (c * y (Fin.last k)) •
+    HasFDerivAt (fun y : Fin (k + 1) → ℝ => x4Eta (c * y (Fin.last k)))
+      (deriv x4Eta (c * y (Fin.last k)) •
         (c • (ContinuousLinearMap.proj (Fin.last k) : (Fin (k + 1) → ℝ) →L[ℝ] ℝ))) y := by
   have h1 : HasFDerivAt (fun y : Fin (k + 1) → ℝ => c * y (Fin.last k))
       (c • (ContinuousLinearMap.proj (Fin.last k) : (Fin (k + 1) → ℝ) →L[ℝ] ℝ)) y :=
@@ -469,14 +469,14 @@ theorem X4_identity_cutoff (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) {r
       _ ≤ L * |x (Fin.last k)| := by gcongr
   -- the cut-offs
   have hcpos : ∀ m : ℕ, (0 : ℝ) < (m : ℝ) + 1 := fun m => by positivity
-  let ψm : ℕ → (Fin (k + 1) → ℝ) → ℝ := fun m y => X4_eta (((m : ℝ) + 1) * y (Fin.last k)) * ψ y
+  let ψm : ℕ → (Fin (k + 1) → ℝ) → ℝ := fun m y => x4Eta (((m : ℝ) + 1) * y (Fin.last k)) * ψ y
   have hψm_smooth : ∀ m, ContDiff ℝ ∞ (ψm m) := fun m =>
     (X4_eta_contDiff.comp (contDiff_const.mul (contDiff_apply ℝ (fun _ : Fin (k + 1) => ℝ)
         (Fin.last k)))).mul hψ
   have hψm_cs : ∀ m, HasCompactSupport (ψm m) := fun m => hc.mul_left
   have hψm_ts : ∀ m, tsupport (ψm m) ⊆ Hp := by
     intro m y hy
-    have hχs : tsupport (fun y : Fin (k + 1) → ℝ => X4_eta (((m : ℝ) + 1) * y (Fin.last k))) ⊆
+    have hχs : tsupport (fun y : Fin (k + 1) → ℝ => x4Eta (((m : ℝ) + 1) * y (Fin.last k))) ⊆
         {y | 1 ≤ ((m : ℝ) + 1) * y (Fin.last k)} := by
       refine closure_minimal (fun y hy => ?_)
         (isClosed_le continuous_const (continuous_const.mul (continuous_apply _)))
@@ -489,13 +489,13 @@ theorem X4_identity_cutoff (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) {r
     by_contra h
     nlinarith [hcpos m]
   have hψmd : ∀ m y, fderiv ℝ (ψm m) y (Pi.single i 1) =
-      X4_eta (((m : ℝ) + 1) * y (Fin.last k)) * fderiv ℝ ψ y (Pi.single i 1) +
-        ψ y * (deriv X4_eta (((m : ℝ) + 1) * y (Fin.last k)) *
+      x4Eta (((m : ℝ) + 1) * y (Fin.last k)) * fderiv ℝ ψ y (Pi.single i 1) +
+        ψ y * (deriv x4Eta (((m : ℝ) + 1) * y (Fin.last k)) *
           (((m : ℝ) + 1) * (Pi.single i (1 : ℝ) : Fin (k + 1) → ℝ) (Fin.last k))) := by
     intro m y
     have h := (X4_hasFDerivAt_chi ((m : ℝ) + 1) y).mul
       ((hψ.differentiable (by simp) y).hasFDerivAt)
-    rw [show ψm m = (fun y : Fin (k + 1) → ℝ => X4_eta (((m : ℝ) + 1) * y (Fin.last k))) * ψ
+    rw [show ψm m = (fun y : Fin (k + 1) → ℝ => x4Eta (((m : ℝ) + 1) * y (Fin.last k))) * ψ
       from rfl, h.fderiv]
     simp only [add_apply, smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul]
   -- the identity for each cut-off test
@@ -519,7 +519,7 @@ theorem X4_identity_cutoff (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) {r
         rw [Real.norm_eq_abs]
         refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
         · rw [abs_mul]
-          calc |X4_eta (((m : ℝ) + 1) * x (Fin.last k))| * |fderiv ℝ ψ x (Pi.single i 1)|
+          calc |x4Eta (((m : ℝ) + 1) * x (Fin.last k))| * |fderiv ℝ ψ x (Pi.single i 1)|
               ≤ 1 * C₁ := mul_le_mul (X4_abs_eta_le _)
                 (by simpa [Real.norm_eq_abs] using hC₁ x) (abs_nonneg _) zero_le_one
             _ = C₁ := one_mul _
@@ -534,7 +534,7 @@ theorem X4_identity_cutoff (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) {r
               have h1 := hψface rfl x
               rw [abs_of_pos ht] at h1
               rw [abs_mul, abs_mul, abs_of_pos (hcpos m)]
-              calc |ψ x| * (|deriv X4_eta (((m : ℝ) + 1) * x (Fin.last k))| * ((m : ℝ) + 1))
+              calc |ψ x| * (|deriv x4Eta (((m : ℝ) + 1) * x (Fin.last k))| * ((m : ℝ) + 1))
                   ≤ (L * x (Fin.last k)) * (M * ((m : ℝ) + 1)) := by
                     gcongr
                     exact hM _
@@ -571,7 +571,7 @@ theorem X4_identity_cutoff (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) {r
       · rw [Set.indicator_of_mem hxK, norm_mul, mul_comm C₂]
         refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
         rw [norm_mul]
-        calc ‖X4_eta (((m : ℝ) + 1) * x (Fin.last k))‖ * ‖ψ x‖ ≤ 1 * C₂ :=
+        calc ‖x4Eta (((m : ℝ) + 1) * x (Fin.last k))‖ * ‖ψ x‖ ≤ 1 * C₂ :=
               mul_le_mul (by simpa [Real.norm_eq_abs] using X4_abs_eta_le _) (hC₂ x)
                 (norm_nonneg _) zero_le_one
           _ = C₂ := one_mul _
@@ -603,7 +603,7 @@ theorem X4_reflectLast_single (i : Fin (k + 1)) :
   · simp [hj]
 
 /-- The reflection `R` as a homeomorphism. -/
-noncomputable def X4_reflHomeo (k : ℕ) : (Fin (k + 1) → ℝ) ≃ₜ (Fin (k + 1) → ℝ) where
+noncomputable def x4ReflHomeo (k : ℕ) : (Fin (k + 1) → ℝ) ≃ₜ (Fin (k + 1) → ℝ) where
   toFun := reflectLast
   invFun := reflectLast
   left_inv := X4_reflectLast_reflectLast
@@ -613,7 +613,7 @@ noncomputable def X4_reflHomeo (k : ℕ) : (Fin (k + 1) → ℝ) ≃ₜ (Fin (k 
 
 theorem X4_hasCompactSupport_comp {f : (Fin (k + 1) → ℝ) → ℝ} (hf : HasCompactSupport f) :
     HasCompactSupport fun x => f (reflectLast x) :=
-  hf.comp_homeomorph (X4_reflHomeo k)
+  hf.comp_homeomorph (x4ReflHomeo k)
 
 theorem X4_tsupport_comp_subset (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H) {f : (Fin (k + 1) → ℝ) → ℝ}
@@ -633,10 +633,10 @@ theorem X4_hasWeakGradient_ext (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)
     (hG : MemLp G (ENNReal.ofReal r) (volume.restrict ((H ⊓ upperHalfSpace k :
       TopologicalSpace.Opens _) : Set (Fin (k + 1) → ℝ))))
     (hw : HasWeakGradient (H ⊓ upperHalfSpace k) u (fun x i => G x i))
-    (hue : MemLp (X4_ext id u) (ENNReal.ofReal r) (volume.restrict (H : Set (Fin (k + 1) → ℝ))))
-    (hGe : MemLp (X4_ext (X4_reflE k) G) (ENNReal.ofReal r)
+    (hue : MemLp (x4Ext id u) (ENNReal.ofReal r) (volume.restrict (H : Set (Fin (k + 1) → ℝ))))
+    (hGe : MemLp (x4Ext (x4ReflE k) G) (ENNReal.ofReal r)
       (volume.restrict (H : Set (Fin (k + 1) → ℝ)))) :
-    HasWeakGradient H (X4_ext id u) (fun x i => X4_ext (X4_reflE k) G x i) := by
+    HasWeakGradient H (x4Ext id u) (fun x i => x4Ext (x4ReflE k) G x i) := by
   intro i φ hφ hc hs
   set Hp : Set (Fin (k + 1) → ℝ) :=
     ((H ⊓ upperHalfSpace k : TopologicalSpace.Opens _) : Set (Fin (k + 1) → ℝ)) with hHp
@@ -652,11 +652,11 @@ theorem X4_hasWeakGradient_ext (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)
     hG.of_le (hci.comp_aestronglyMeasurable hG.aestronglyMeasurable)
       (Eventually.of_forall fun x => by
         simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (G x) i)
-  have hGei : MemLp (fun x => X4_ext (X4_reflE k) G x i) (ENNReal.ofReal r)
+  have hGei : MemLp (fun x => x4Ext (x4ReflE k) G x i) (ENNReal.ofReal r)
       (volume.restrict (H : Set (Fin (k + 1) → ℝ))) :=
     hGe.of_le (hci.comp_aestronglyMeasurable hGe.aestronglyMeasurable)
       (Eventually.of_forall fun x => by
-        simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (X4_ext (X4_reflE k) G x) i)
+        simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (x4Ext (x4ReflE k) G x) i)
   -- the test, its reflection and their derivatives
   have hdφ : Continuous fun x => fderiv ℝ φ x (Pi.single i 1) :=
     (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
@@ -668,7 +668,7 @@ theorem X4_hasWeakGradient_ext (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)
     X4_hasCompactSupport_comp hdφc
   have hφR : ContDiff ℝ ∞ fun x => φ (reflectLast x) := by
     rw [← X4_coe_reflL]
-    exact hφ.comp (X4_reflL k).contDiff
+    exact hφ.comp (x4ReflL k).contDiff
   have hφRc : HasCompactSupport fun x => φ (reflectLast x) := X4_hasCompactSupport_comp hc
   set ψ : (Fin (k + 1) → ℝ) → ℝ := fun x => φ x + σ * φ (reflectLast x) with hψdef
   have hψ : ContDiff ℝ ∞ ψ := hφ.add (contDiff_const.mul hφR)
@@ -683,9 +683,9 @@ theorem X4_hasWeakGradient_ext (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)
   have hψd : ∀ y, fderiv ℝ ψ y (Pi.single i 1) =
       fderiv ℝ φ y (Pi.single i 1) + fderiv ℝ φ (reflectLast y) (Pi.single i 1) := by
     intro y
-    have h2 : HasFDerivAt (fun x => φ (X4_reflL k x))
-        ((fderiv ℝ φ (X4_reflL k y)).comp (X4_reflL k)) y :=
-      (hφd _).hasFDerivAt.comp y (X4_reflL k).hasFDerivAt
+    have h2 : HasFDerivAt (fun x => φ (x4ReflL k x))
+        ((fderiv ℝ φ (x4ReflL k y)).comp (x4ReflL k)) y :=
+      (hφd _).hasFDerivAt.comp y (x4ReflL k).hasFDerivAt
     simp only [X4_reflL_apply] at h2
     have h3 := (hφd y).hasFDerivAt.add (h2.const_mul σ)
     rw [show ψ = φ + fun y => σ * φ (reflectLast y) from rfl, h3.fderiv]
@@ -715,17 +715,17 @@ theorem X4_hasWeakGradient_ext (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ)
   have i2 := X4_integrable_mul hr hGei hφ.continuous hc
   refine ⟨i1, i2, ?_⟩
   rw [X4_integral_split H hH i1, X4_integral_split H hH i2]
-  have hL1 : ∫ y in Hp, X4_ext id u y * fderiv ℝ φ y (Pi.single i 1) =
+  have hL1 : ∫ y in Hp, x4Ext id u y * fderiv ℝ φ y (Pi.single i 1) =
       ∫ y in Hp, u y * fderiv ℝ φ y (Pi.single i 1) :=
     setIntegral_congr_fun hHpm fun y hy => by rw [X4_ext_of_pos _ _ (X4_mem_Hp.1 hy).2]
-  have hL2 : ∫ y in Hp, X4_ext id u (reflectLast y) * fderiv ℝ φ (reflectLast y) (Pi.single i 1) =
+  have hL2 : ∫ y in Hp, x4Ext id u (reflectLast y) * fderiv ℝ φ (reflectLast y) (Pi.single i 1) =
       ∫ y in Hp, u y * fderiv ℝ φ (reflectLast y) (Pi.single i 1) :=
     setIntegral_congr_fun hHpm fun y hy => by
       rw [X4_ext_reflect_of_pos _ _ (X4_mem_Hp.1 hy).2]
       rfl
-  have hR1 : ∫ y in Hp, X4_ext (X4_reflE k) G y i * φ y = ∫ y in Hp, G y i * φ y :=
+  have hR1 : ∫ y in Hp, x4Ext (x4ReflE k) G y i * φ y = ∫ y in Hp, G y i * φ y :=
     setIntegral_congr_fun hHpm fun y hy => by rw [X4_ext_of_pos _ _ (X4_mem_Hp.1 hy).2]
-  have hR2 : ∫ y in Hp, X4_ext (X4_reflE k) G (reflectLast y) i * φ (reflectLast y) =
+  have hR2 : ∫ y in Hp, x4Ext (x4ReflE k) G (reflectLast y) i * φ (reflectLast y) =
       ∫ y in Hp, σ * (G y i * φ (reflectLast y)) :=
     setIntegral_congr_fun hHpm fun y hy => by
       simp only
@@ -743,8 +743,8 @@ theorem X4_mem (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (a : Lp ℝ (ENNReal.ofReal r) (volume.restrict (H : Set (Fin (k + 1) → ℝ))))
     (b : Lp (EuclideanSpace ℝ (Fin (k + 1))) (ENNReal.ofReal r)
       (volume.restrict (H : Set (Fin (k + 1) → ℝ))))
-    (ha : ⇑a =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))] X4_ext id ⇑w.value)
-    (hb : ⇑b =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))] X4_ext (X4_reflE k) ⇑w.grad) :
+    (ha : ⇑a =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))] x4Ext id ⇑w.value)
+    (hb : ⇑b =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))] x4Ext (x4ReflE k) ⇑w.grad) :
     WithLp.toLp (ENNReal.ofReal r) (a, b) ∈ sobolevSubmodule H r := by
   have hr : 1 ≤ r := Fact.out
   have hue := X4_memLp_ext H hH continuous_id (fun _ => rfl) (Lp.stronglyMeasurable w.value) hr
@@ -760,7 +760,7 @@ theorem X4_mem (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
 theorem X4_memLp_value (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H)
     (w : SobolevSpace (H ⊓ upperHalfSpace k) r) :
-    MemLp (X4_ext id ⇑w.value) (ENNReal.ofReal r)
+    MemLp (x4Ext id ⇑w.value) (ENNReal.ofReal r)
       (volume.restrict (H : Set (Fin (k + 1) → ℝ))) :=
   X4_memLp_ext H hH continuous_id (fun _ => rfl) (Lp.stronglyMeasurable w.value) Fact.out
     (Lp.memLp w.value)
@@ -768,13 +768,13 @@ theorem X4_memLp_value (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
 theorem X4_memLp_grad (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H)
     (w : SobolevSpace (H ⊓ upperHalfSpace k) r) :
-    MemLp (X4_ext (X4_reflE k) ⇑w.grad) (ENNReal.ofReal r)
+    MemLp (x4Ext (x4ReflE k) ⇑w.grad) (ENNReal.ofReal r)
       (volume.restrict (H : Set (Fin (k + 1) → ℝ))) :=
   X4_memLp_ext H hH X4_continuous_reflE X4_norm_reflE (Lp.stronglyMeasurable w.grad) Fact.out
     (Lp.memLp w.grad)
 
 /-- Even reflection of one element. -/
-noncomputable def X4_S (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
+noncomputable def x4S (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H) (r : ℝ) [Fact (1 ≤ r)]
     (w : SobolevSpace (H ⊓ upperHalfSpace k) r) : SobolevSpace H r :=
   ⟨WithLp.toLp (ENNReal.ofReal r)
@@ -785,21 +785,21 @@ noncomputable def X4_S (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
 theorem X4_S_value (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H)
     (w : SobolevSpace (H ⊓ upperHalfSpace k) r) :
-    (X4_S H hH r w).value =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))]
-      X4_ext id ⇑w.value :=
+    (x4S H hH r w).value =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))]
+      x4Ext id ⇑w.value :=
   MemLp.coeFn_toLp (X4_memLp_value H hH w)
 
 theorem X4_S_grad (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H)
     (w : SobolevSpace (H ⊓ upperHalfSpace k) r) :
-    (X4_S H hH r w).grad =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))]
-      X4_ext (X4_reflE k) ⇑w.grad :=
+    (x4S H hH r w).grad =ᵐ[volume.restrict (H : Set (Fin (k + 1) → ℝ))]
+      x4Ext (x4ReflE k) ⇑w.grad :=
   MemLp.coeFn_toLp (X4_memLp_grad H hH w)
 
 theorem X4_norm_S_value (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H)
     (w : SobolevSpace (H ⊓ upperHalfSpace k) r) :
-    ‖(X4_S H hH r w).value‖ = 2 ^ (1 / r) * ‖w.value‖ := by
+    ‖(x4S H hH r w).value‖ = 2 ^ (1 / r) * ‖w.value‖ := by
   have hr : 1 ≤ r := Fact.out
   rw [Lp.norm_def, eLpNorm_congr_ae (X4_S_value H hH w),
     X4_eLpNorm_ext H hH continuous_id (fun _ => rfl) (Lp.stronglyMeasurable _) hr,
@@ -809,7 +809,7 @@ theorem X4_norm_S_value (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
 theorem X4_norm_S_grad (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H)
     (w : SobolevSpace (H ⊓ upperHalfSpace k) r) :
-    ‖(X4_S H hH r w).grad‖ = 2 ^ (1 / r) * ‖w.grad‖ := by
+    ‖(x4S H hH r w).grad‖ = 2 ^ (1 / r) * ‖w.grad‖ := by
   have hr : 1 ≤ r := Fact.out
   rw [Lp.norm_def, eLpNorm_congr_ae (X4_S_grad H hH w),
     X4_eLpNorm_ext H hH X4_continuous_reflE X4_norm_reflE (Lp.stronglyMeasurable _) hr,
@@ -834,7 +834,7 @@ theorem X4_norm_eq {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (v : 
 theorem X4_norm_S (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H)
     (w : SobolevSpace (H ⊓ upperHalfSpace k) r) :
-    ‖X4_S H hH r w‖ = 2 ^ (1 / r) * ‖w‖ := by
+    ‖x4S H hH r w‖ = 2 ^ (1 / r) * ‖w‖ := by
   have hr : 1 ≤ r := Fact.out
   have hc : ((2 : ℝ) ^ (1 / r)) ^ r = 2 := by
     rw [← Real.rpow_mul (by norm_num), one_div_mul_cancel (by linarith), Real.rpow_one]
@@ -842,6 +842,7 @@ theorem X4_norm_S (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     Real.mul_rpow (by positivity) (norm_nonneg _), Real.mul_rpow (by positivity) (norm_nonneg _),
     hc, ← mul_add, Real.mul_rpow (by norm_num) (by positivity)]
 
+omit [Fact (1 ≤ r)] in
 theorem X4_sobolev_ext {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {a b : SobolevSpace Ω r}
     (h1 : a.value = b.value) (h2 : a.grad = b.grad) : a = b := by
   apply Subtype.ext
@@ -856,41 +857,45 @@ theorem X4_sobolev_ext {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
     Prod.ext h1 h2
   simpa using congrArg (WithLp.toLp (ENNReal.ofReal r)) h
 
+omit [Fact (1 ≤ r)] in
 theorem X4_value_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (a b : SobolevSpace Ω r) :
     (a + b).value = a.value + b.value :=
   rfl
 
+omit [Fact (1 ≤ r)] in
 theorem X4_grad_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (a b : SobolevSpace Ω r) :
     (a + b).grad = a.grad + b.grad :=
   rfl
 
+omit [Fact (1 ≤ r)] in
 theorem X4_value_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (c : ℝ)
     (a : SobolevSpace Ω r) : (c • a).value = c • a.value :=
   rfl
 
+omit [Fact (1 ≤ r)] in
 theorem X4_grad_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (c : ℝ)
     (a : SobolevSpace Ω r) : (c • a).grad = c • a.grad :=
   rfl
 
 /-- Even reflection as a linear map. -/
-@[expose] noncomputable def X4_linear (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
+@[expose] noncomputable def x4Linear (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H) (r : ℝ) [Fact (1 ≤ r)] :
     SobolevSpace (H ⊓ upperHalfSpace k) r →ₗ[ℝ] SobolevSpace H r where
-  toFun := X4_S H hH r
+  toFun := x4S H hH r
   map_add' w₁ w₂ := by
     apply X4_sobolev_ext
     · apply Lp.ext
       rw [X4_value_add]
       filter_upwards [X4_S_value H hH (w₁ + w₂), X4_S_value H hH w₁, X4_S_value H hH w₂,
-        Lp.coeFn_add (X4_S H hH r w₁).value (X4_S H hH r w₂).value,
+        Lp.coeFn_add (x4S H hH r w₁).value (x4S H hH r w₂).value,
         X4_ext_congr H hH id (Lp.coeFn_add w₁.value w₂.value)] with x h h1 h2 h3 h4
       rw [h3, Pi.add_apply, h, h1, h2, X4_value_add, h4, X4_ext_add (fun _ _ => rfl)]
       rfl
     · apply Lp.ext
       rw [X4_grad_add]
       filter_upwards [X4_S_grad H hH (w₁ + w₂), X4_S_grad H hH w₁, X4_S_grad H hH w₂,
-        Lp.coeFn_add (X4_S H hH r w₁).grad (X4_S H hH r w₂).grad,
-        X4_ext_congr H hH (X4_reflE k) (Lp.coeFn_add w₁.grad w₂.grad)] with x h h1 h2 h3 h4
+        Lp.coeFn_add (x4S H hH r w₁).grad (x4S H hH r w₂).grad,
+        X4_ext_congr H hH (x4ReflE k) (Lp.coeFn_add w₁.grad w₂.grad)] with x h h1 h2 h3 h4
       rw [h3, Pi.add_apply, h, h1, h2, X4_grad_add, h4, X4_ext_add X4_reflE_add]
       rfl
   map_smul' c w := by
@@ -898,27 +903,27 @@ theorem X4_grad_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (c 
     · apply Lp.ext
       rw [RingHom.id_apply, X4_value_smul]
       filter_upwards [X4_S_value H hH (c • w), X4_S_value H hH w,
-        Lp.coeFn_smul c (X4_S H hH r w).value,
+        Lp.coeFn_smul c (x4S H hH r w).value,
         X4_ext_congr H hH id (Lp.coeFn_smul c w.value)] with x h h1 h3 h4
       rw [h3, h, Pi.smul_apply, h1, X4_value_smul, h4, X4_ext_smul (fun _ _ => rfl)]
       rfl
     · apply Lp.ext
       rw [RingHom.id_apply, X4_grad_smul]
       filter_upwards [X4_S_grad H hH (c • w), X4_S_grad H hH w,
-        Lp.coeFn_smul c (X4_S H hH r w).grad,
-        X4_ext_congr H hH (X4_reflE k) (Lp.coeFn_smul c w.grad)] with x h h1 h3 h4
+        Lp.coeFn_smul c (x4S H hH r w).grad,
+        X4_ext_congr H hH (x4ReflE k) (Lp.coeFn_smul c w.grad)] with x h h1 h3 h4
       rw [h3, h, Pi.smul_apply, h1, X4_grad_smul, h4, X4_ext_smul X4_reflE_smul]
       rfl
 
 theorem X4_linear_apply (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H)
-    (w : SobolevSpace (H ⊓ upperHalfSpace k) r) : X4_linear H hH r w = X4_S H hH r w :=
+    (w : SobolevSpace (H ⊓ upperHalfSpace k) r) : x4Linear H hH r w = x4S H hH r w :=
   rfl
 
 theorem X4_linear_bound (H : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hH : reflectLast ⁻¹' (H : Set (Fin (k + 1) → ℝ)) = H)
     (w : SobolevSpace (H ⊓ upperHalfSpace k) r) :
-    ‖X4_linear H hH r w‖ ≤ (2 : ℝ) ^ (1 / r) * ‖w‖ := by
+    ‖x4Linear H hH r w‖ ≤ (2 : ℝ) ^ (1 / r) * ‖w‖ := by
   rw [X4_linear_apply, X4_norm_S]
 
 end X4Helpers
@@ -941,15 +946,15 @@ theorem exists_evenReflection {k : ℕ} (r : ℝ) [Fact (1 ≤ r)]
             Set (Fin (k + 1) → ℝ))),
           WithLp.ofLp ((S w).grad (reflectLast y)) = reflectLast (WithLp.ofLp (w.grad y))) ∧
         ‖S w‖ = (2 : ℝ) ^ (1 / r) * ‖w‖ := by
-  refine ⟨(X4_linear H hH r).mkContinuous ((2 : ℝ) ^ (1 / r)) (X4_linear_bound H hH),
+  refine ⟨(x4Linear H hH r).mkContinuous ((2 : ℝ) ^ (1 / r)) (X4_linear_bound H hH),
     fun w => ?_⟩
   rw [LinearMap.mkContinuous_apply, X4_linear_apply]
   refine ⟨X4_S_value H hH w, ?_, ?_, X4_norm_S H hH w⟩
   · filter_upwards [ae_restrict_of_ae_restrict_of_subset (X4_Hp_subset H) (X4_S_grad H hH w),
       ae_restrict_mem (X4_measurableSet_Hp H)] with y h1 h2
     exact h1.trans (X4_ext_of_pos _ _ (X4_mem_Hp.1 h2).2)
-  · filter_upwards [((X4_ae_split H hH (P := fun y => (X4_S H hH r w).grad y =
-        X4_ext (X4_reflE k) (⇑w.grad) y)).1 (X4_S_grad H hH w)).2,
+  · filter_upwards [((X4_ae_split H hH (P := fun y => (x4S H hH r w).grad y =
+        x4Ext (x4ReflE k) (⇑w.grad) y)).1 (X4_S_grad H hH w)).2,
       ae_restrict_mem (X4_measurableSet_Hp H)] with y h1 h2
     exact congrArg WithLp.ofLp (h1.trans (X4_ext_reflect_of_pos _ _ (X4_mem_Hp.1 h2).2))
 

@@ -56,7 +56,7 @@ theorem DE1_tendsto_narrow {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
     {ρ : ℕ → (Fin n → ℝ) → NNReal} (hρm : ∀ j, Measurable (ρ j))
     (hi : ∀ j, Integrable (fun x => (ρ j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     {μ₀ : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)}
-    (hlim : Tendsto (fun j => DE1_densityMeasure (ρ j) (hi j)) atTop (𝓝 μ₀))
+    (hlim : Tendsto (fun j => de1DensityMeasure (ρ j) (hi j)) atTop (𝓝 μ₀))
     {φ : (Fin n → ℝ) → ℝ} (hφ : Continuous φ) {C : ℝ} (hC : ∀ x, |φ x| ≤ C) :
     Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), (ρ j x : ℝ) * φ x) atTop
       (𝓝 (∫ x, φ (x : Fin n → ℝ) ∂(μ₀ : Measure ↥(Problem.dirichlet.carrier Ω)))) := by

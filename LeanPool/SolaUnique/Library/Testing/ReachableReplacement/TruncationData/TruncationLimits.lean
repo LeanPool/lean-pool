@@ -36,7 +36,7 @@ open Set
 /-! ### Truncation preserves the zero-trace space -/
 
 /-- The gradient `∇ψ` as a field with values in `EuclideanSpace ℝ (Fin n)`. -/
-@[expose] noncomputable def RR4_D (ψ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
+@[expose] noncomputable def rr4D (ψ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
     EuclideanSpace ℝ (Fin n) := smoothGradient ψ x
 
 /-- For every `k > 0` the truncation of an element of `W^{1,r}_0(Ω)` lies in `W^{1,r}_0(Ω)`. -/
@@ -255,14 +255,14 @@ theorem RR4_norm_le_value_grad {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p 
       Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ)))))
 
 /-- The value map `W^{1,p}_0(Ω) → Lᵖ(Ω)` as a continuous linear map. -/
-@[expose] noncomputable def RR4_valueL (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1
+@[expose] noncomputable def rr4ValueL (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1
     ≤ p)] :
     zeroTraceSubspace Ω p →L[ℝ] Lp ℝ (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
   (WithLp.fstL _ ℝ _ _).comp
     ((sobolevSubmodule Ω p).subtypeL.comp (zeroTraceSubspace Ω p).subtypeL)
 
 theorem RR4_valueL_apply {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
-    (y : zeroTraceSubspace Ω p) : RR4_valueL Ω p y = (y : SobolevSpace Ω p).value :=
+    (y : zeroTraceSubspace Ω p) : rr4ValueL Ω p y = (y : SobolevSpace Ω p).value :=
   rfl
 
 /-- A continuous linear map sends a weak limit to the strong limit of the images, when the
@@ -450,10 +450,10 @@ theorem RR4_trunc_limit {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
         Tendsto (fun j => ℓ (Z (ns (ψ j)))) atTop (𝓝 (ℓ w)) := by
     intro ns hns
     obtain ⟨w, ψ, hψ, hconv⟩ := @exists_weakly_convergent_subseq (zeroTraceSubspace Ω p)
-      inferInstance inferInstance inferInstance (reflexive_w1pZero Ω p hp) (fun j => Z (ns j))
+      inferInstance inferInstance (reflexive_w1pZero Ω p hp) (fun j => Z (ns j))
       ⟨C, fun j => hbdd (ns j)⟩
     exact ⟨w, ψ, @RR4_eq_of_weak (zeroTraceSubspace Ω p) _ inferInstance inferInstance _ _
-      (RR4_valueL Ω p) (fun j => Z (ns (ψ j))) w _ hconv
+      (rr4ValueL Ω p) (fun j => Z (ns (ψ j))) w _ hconv
       ((hfL.comp hns).comp hψ.tendsto_atTop), hψ, hconv⟩
   obtain ⟨T, -, hTf, -, -⟩ := hlimit id tendsto_id
   refine ⟨T, ?_, C, fun Z' hZ' => ?_⟩
@@ -519,7 +519,7 @@ theorem RR4_holder {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact
 
 /-- The flux `a(x, G)` of an `Lᵖ` gradient field is a.e. strongly measurable, with
 `|a(x, G)| ≤ c₁ |G|^{p-1} + a₁ ∈ L^{p'}`. -/
-theorem RR4_flux_memLp {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem RR4_flux_memLp {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     (hp : 1 < p) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {c₁ : ℝ} (hc₁ : 0 < c₁) {a₁ : (Fin n → ℝ) → ℝ}
     (ha₁ : MemLp a₁ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
@@ -637,10 +637,10 @@ theorem RR4_weak_of_value {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ
         Tendsto (fun j => ℓ (Y (ns (ψ j)))) atTop (𝓝 (ℓ w)) := by
     intro ns hns
     obtain ⟨w, ψ, hψ, hconv⟩ := @exists_weakly_convergent_subseq (zeroTraceSubspace Ω p)
-      inferInstance inferInstance inferInstance (reflexive_w1pZero Ω p hp) (fun j => Y (ns j))
+      inferInstance inferInstance (reflexive_w1pZero Ω p hp) (fun j => Y (ns j))
       ⟨C, fun j => hC (ns j)⟩
     exact ⟨w, ψ, @RR4_eq_of_weak (zeroTraceSubspace Ω p) _ inferInstance inferInstance _ _
-      (RR4_valueL Ω p) (fun j => Y (ns (ψ j))) w _ hconv
+      (rr4ValueL Ω p) (fun j => Y (ns (ψ j))) w _ hconv
       ((hf.comp hns).comp hψ.tendsto_atTop), hconv⟩
   obtain ⟨T, -, hTf, -⟩ := hlimit id tendsto_id
   refine ⟨T, hTf, fun ℓ => Filter.tendsto_of_subseq_tendsto fun ns hns => ?_⟩

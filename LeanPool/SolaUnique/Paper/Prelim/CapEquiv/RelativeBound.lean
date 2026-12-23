@@ -98,9 +98,9 @@ theorem relative_bound {k : ℕ} {p : ℝ} (Ω : Opens (Fin (k + 1) → ℝ))
   let U : Option (Fin m) → Opens (Fin (k + 1) → ℝ) :=
     fun i => i.elim U₀ (fun j => ⟨(Ψ j).target, (Ψ j).open_target⟩)
   let fold : Option (Fin m) → (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) :=
-    fun i => i.elim id (fun j x => Ψ j (X8_absLast ((Ψ j).symm x)))
+    fun i => i.elim id (fun j x => Ψ j (x8AbsLast ((Ψ j).symm x)))
   have habs (j : Fin m) (y : Fin (k + 1) → ℝ) (hy : y ∈ (Ψ j).source) :
-      X8_absLast y ∈ (Ψ j).source := by
+      x8AbsLast y ∈ (Ψ j).source := by
     rw [(hchart j).1] at hy ⊢
     exact X8_absLast_box hy
   have hplus (j : Fin m) :

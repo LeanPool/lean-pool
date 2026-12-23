@@ -37,7 +37,7 @@ section F2Helpers
 
 /-- The graph classes of smooth tests compactly supported in `D`: the generating set of the
 frozen `zeroTraceSubspace D p`. -/
-def F2_testClasses {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)] :
+def f2TestClasses {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) :
     Set (SobolevSpace D p) :=
   {w : SobolevSpace D p | ∃ φ : (Fin n → ℝ) → ℝ,
     ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (D : Set (Fin n → ℝ)) ∧
@@ -45,8 +45,8 @@ def F2_testClasses {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : �
     (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (D : Set (Fin n → ℝ))]
       fun x i => fderiv ℝ φ x (Pi.single i 1)}
 
-theorem F2_zero_mem {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)] :
-    (0 : SobolevSpace D p) ∈ F2_testClasses D p := by
+theorem F2_zero_mem {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) :
+    (0 : SobolevSpace D p) ∈ f2TestClasses D p := by
   refine ⟨0, contDiff_const, HasCompactSupport.zero, by simp, ?_, ?_⟩
   · have h : (0 : SobolevSpace D p).value = 0 := rfl
     rw [h]
@@ -59,9 +59,9 @@ theorem F2_zero_mem {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : 
     funext i
     simp
 
-theorem F2_add_mem {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)]
-    {a b : SobolevSpace D p} (ha : a ∈ F2_testClasses D p) (hb : b ∈ F2_testClasses D p) :
-    a + b ∈ F2_testClasses D p := by
+theorem F2_add_mem {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
+    {a b : SobolevSpace D p} (ha : a ∈ f2TestClasses D p) (hb : b ∈ f2TestClasses D p) :
+    a + b ∈ f2TestClasses D p := by
   obtain ⟨φ, hφ, hφc, hφs, hφv, hφg⟩ := ha
   obtain ⟨ψ, hψ, hψc, hψs, hψv, hψg⟩ := hb
   have hφd : Differentiable ℝ φ := hφ.differentiable (by simp)
@@ -81,9 +81,9 @@ theorem F2_add_mem {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : �
     funext i
     simp
 
-theorem F2_smul_mem {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)]
-    (c : ℝ) {a : SobolevSpace D p} (ha : a ∈ F2_testClasses D p) :
-    c • a ∈ F2_testClasses D p := by
+theorem F2_smul_mem {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
+    (c : ℝ) {a : SobolevSpace D p} (ha : a ∈ f2TestClasses D p) :
+    c • a ∈ f2TestClasses D p := by
   obtain ⟨φ, hφ, hφc, hφs, hφv, hφg⟩ := ha
   have hφd : Differentiable ℝ φ := hφ.differentiable (by simp)
   refine ⟨c • φ, hφ.const_smul c, hφc.smul_left (f := fun _ => c),
@@ -102,9 +102,8 @@ theorem F2_smul_mem {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : 
     simp
 
 /-- The span of the test classes adds nothing: the set is already a linear subspace. -/
-theorem F2_span_testClasses_subset {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
-    [Fact (1 ≤ p)] :
-    (Submodule.span ℝ (F2_testClasses D p) : Set (SobolevSpace D p)) ⊆ F2_testClasses D p := by
+theorem F2_span_testClasses_subset {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) :
+    (Submodule.span ℝ (f2TestClasses D p) : Set (SobolevSpace D p)) ⊆ f2TestClasses D p := by
   intro x hx
   induction hx using Submodule.span_induction with
   | mem y hy => exact hy
@@ -114,16 +113,16 @@ theorem F2_span_testClasses_subset {n : ℕ} (D : TopologicalSpace.Opens (Fin n 
 
 theorem F2_mem_closure_testClasses {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     [Fact (1 ≤ p)] (w : zeroTraceSubspace D p) :
-    (w : SobolevSpace D p) ∈ closure (F2_testClasses D p) := by
+    (w : SobolevSpace D p) ∈ closure (f2TestClasses D p) := by
   have hw : (w : SobolevSpace D p) ∈
-      ((Submodule.span ℝ (F2_testClasses D p)).topologicalClosure : Set (SobolevSpace D p)) :=
+      ((Submodule.span ℝ (f2TestClasses D p)).topologicalClosure : Set (SobolevSpace D p)) :=
     w.2
   rw [Submodule.topologicalClosure_coe] at hw
   exact closure_mono (F2_span_testClasses_subset D p) hw
 
 theorem F2_testClasses_subset_zeroTraceSubspace {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ))
     (p : ℝ) [Fact (1 ≤ p)] :
-    F2_testClasses D p ⊆ (zeroTraceSubspace D p : Set (SobolevSpace D p)) := fun _ hx =>
+    f2TestClasses D p ⊆ (zeroTraceSubspace D p : Set (SobolevSpace D p)) := fun _ hx =>
   Submodule.le_topologicalClosure _ (Submodule.subset_span hx)
 
 end F2Helpers

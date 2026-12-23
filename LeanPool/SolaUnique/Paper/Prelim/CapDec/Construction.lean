@@ -21,7 +21,7 @@ public section
 
 open MeasureTheory Set
 
-namespace PLaplace.Paper.cap_dec
+namespace PLaplace.Paper.capDec
 
 private theorem totalVariation_restrict {X : Type*} [MeasurableSpace X] (μ : SignedMeasure X)
     {E : Set X} (hE : MeasurableSet E) :
@@ -131,6 +131,6 @@ theorem construction {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n
       νd + μc = μ := by rw [← hEq, ← hν]
       _ = μd + μc := hsplit
 
-end PLaplace.Paper.cap_dec
+end PLaplace.Paper.capDec
 
 end

@@ -28,7 +28,7 @@ private theorem compact_len_const_fin_one (a : ℝ) : len (fun _ : Fin 1 => a) =
 converge strongly at every subcritical exponent. -/
 theorem lem_compact.strong_values {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n)
     (U : ℕ → SobolevSpace Ω p) (u : (Fin n → ℝ) → ℝ)
     (hW : ∀ r : ℝ, 1 ≤ r → r < sStar n p hp hpn →
       (⨆ j, eLpNorm (⇑(U j).value) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) +

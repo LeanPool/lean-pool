@@ -57,7 +57,7 @@ theorem DE1_norm_grad_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   WithLp.norm_snd_le (x := w.1)
 
 /-- The `Lᵖ` seminorm of an `Lᵖ` element bounded in norm by `M`. -/
-theorem DE1_eLpNorm_le {n : ℕ} {E : Type*} [NormedAddCommGroup E] {p : ℝ} [Fact (1 ≤ p)]
+theorem DE1_eLpNorm_le {n : ℕ} {E : Type*} [NormedAddCommGroup E] {p : ℝ}
     (f : Lp E (ENNReal.ofReal p)
       (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))))
     {M : ℝ} (hM : ‖f‖ ≤ M) : eLpNorm (⇑f) (ENNReal.ofReal p) volume ≤ ENNReal.ofReal M := by

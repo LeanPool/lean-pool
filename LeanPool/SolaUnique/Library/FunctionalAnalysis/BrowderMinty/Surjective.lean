@@ -357,7 +357,7 @@ end Helpers
 /-- Browder–Minty: a monotone, hemicontinuous, coercive operator on a real reflexive Banach space
 is onto its dual. -/
 theorem surjective_of_monotone_hemicontinuous {X : Type*} [NormedAddCommGroup X]
-    [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedSpace ℝ X]
     (hX : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ X))
     (A : X → StrongDual ℝ X)
     (hm : ∀ u v : X, 0 ≤ (A u - A v) (u - v))

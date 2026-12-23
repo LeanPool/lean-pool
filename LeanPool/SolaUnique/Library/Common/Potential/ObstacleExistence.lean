@@ -221,7 +221,7 @@ theorem exists_obstacle_VI {n : ℕ} (hn : 1 ≤ n) {B : TopologicalSpace.Opens 
   have hnorm : ∀ j, ‖w j‖ ≤ K * max 1 (C0 / c1) := fun j =>
     (hKn (w j)).trans (mul_le_mul_of_nonneg_left (hgrad j) hK.le)
   obtain ⟨wl, k, hk, hconv⟩ := @exists_weakly_convergent_subseq (zeroTraceSubspace B p) _
-    (zeroTraceSubspace B p).normedSpace _ (reflexive_w1pZero B p hp1) w ⟨_, hnorm⟩
+    (zeroTraceSubspace B p).normedSpace (reflexive_w1pZero B p hp1) w ⟨_, hnorm⟩
   have hwl := nonneg_of_weakLimit hp1 hk hconv (fun j => (hbd j).2.1)
     (fun j => (hbd j).2.2)
   have hmin : ∀ v : zeroTraceSubspace B p,

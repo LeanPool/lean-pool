@@ -35,9 +35,9 @@ theorem DT8_lipPair_mono {n : ℕ} {Ψ : OpenPartialHomeomorph (Fin n → ℝ) (
   · exact mul_le_mul_of_nonneg_right (by exact_mod_cast hAB) (PLaplace.len_nonneg _)
 
 theorem DT8_K_meas {n : ℕ} {p : ℝ} {f : (Fin n → ℝ) → ℝ} (hf : Measurable f) :
-    Measurable (Function.uncurry (DT8_K n p f)) := by
-  change Measurable fun q : (Fin n → ℝ) × (Fin n → ℝ) => DT8_K n p f q.1 q.2
-  unfold DT8_K
+    Measurable (Function.uncurry (dt8K n p f)) := by
+  change Measurable fun q : (Fin n → ℝ) × (Fin n → ℝ) => dt8K n p f q.1 q.2
+  unfold dt8K
   refine Measurable.ite (measurableSet_eq_fun measurable_fst measurable_snd)
     measurable_const ?_
   refine ENNReal.measurable_ofReal.comp ?_
@@ -51,10 +51,10 @@ theorem DT8_finite {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ))
     (hΩ : IsLipschitzDomain (Ω : Set (Fin (k + 1) → ℝ))) :
     IsFiniteMeasure (surfaceMeasure Ω) := by
   obtain ⟨m, Ψ, A, hcov, hΨ⟩ := exists_boundary_charts Ω hb hΩ
-  have hDfin : volume (DT8_face k : Set (Fin k → ℝ)) < ⊤ := by
+  have hDfin : volume (dt8Face k : Set (Fin k → ℝ)) < ⊤ := by
     refine lt_of_le_of_lt (measure_mono ?_)
       (isCompact_univ_pi fun _ => isCompact_Icc (a := (-1 : ℝ)) (b := 1)).measure_lt_top
-    simp only [DT8_face, cubeFace, openBox, TopologicalSpace.Opens.coe_mk]
+    simp only [dt8Face, cubeFace, openBox, TopologicalSpace.Opens.coe_mk]
     exact Set.pi_mono fun _ _ => Ioo_subset_Icc_self
   have hT : ∀ j, surfaceMeasure Ω (Ψ j).target < ⊤ := by
     intro j
@@ -79,7 +79,7 @@ theorem DT8_smooth {k : ℕ} (hk : 1 ≤ k) (Ω : TopologicalSpace.Opens (Fin (k
     (hb : Bornology.IsBounded (Ω : Set (Fin (k + 1) → ℝ)))
     (hΩ : IsLipschitzDomain (Ω : Set (Fin (k + 1) → ℝ))) {p : ℝ} (hp : 1 < p) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ φ : (Fin (k + 1) → ℝ) → ℝ, ContDiff ℝ 1 φ → HasCompactSupport φ →
-      ∫⁻ x, ∫⁻ y, DT8_K (k + 1) p φ x y ∂surfaceMeasure Ω ∂surfaceMeasure Ω ≤
+      ∫⁻ x, ∫⁻ y, dt8K (k + 1) p φ x y ∂surfaceMeasure Ω ∂surfaceMeasure Ω ≤
         C * (∫⁻ x, ‖φ x‖ₑ ^ p ∂surfaceMeasure Ω +
           ∫⁻ x in (Ω : Set (Fin (k + 1) → ℝ)), ‖fderiv ℝ φ x‖ₑ ^ p) := by
   classical
@@ -104,7 +104,7 @@ theorem DT8_smooth {k : ℕ} (hk : 1 ≤ k) (Ω : TopologicalSpace.Opens (Fin (k
       _ = 1 / 4 := by field_simp
   have hcn : ∀ j, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ φ : (Fin (k + 1) → ℝ) → ℝ, ContDiff ℝ 1 φ →
       HasCompactSupport φ → ∫⁻ x in (Ψ j).target, ∫⁻ y in (Ψ j).target,
-          (if len (x - y) < δ then DT8_K (k + 1) p φ x y else 0) ∂σ ∂σ ≤
+          (if len (x - y) < δ then dt8K (k + 1) p φ x y else 0) ∂σ ∂σ ≤
         C * ∫⁻ x in (Ω : Set (Fin (k + 1) → ℝ)), ‖fderiv ℝ φ x‖ₑ ^ p := by
     intro j
     obtain ⟨hsrc, hlip, hup, hface, -⟩ := hΨ j
@@ -126,15 +126,15 @@ theorem DT8_smooth {k : ℕ} (hk : 1 ≤ k) (Ω : TopologicalSpace.Opens (Fin (k
   have hφm : Measurable φ := hφ.continuous.measurable
   have hKm := DT8_K_meas (n := k + 1) (p := p) hφm
   set N : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) → ℝ≥0∞ :=
-    fun x y => if len (x - y) < δ then DT8_K (k + 1) p φ x y else 0 with hN
+    fun x y => if len (x - y) < δ then dt8K (k + 1) p φ x y else 0 with hN
   set F : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) → ℝ≥0∞ :=
-    fun x y => if len (x - y) < δ then 0 else DT8_K (k + 1) p φ x y with hF
+    fun x y => if len (x - y) < δ then 0 else dt8K (k + 1) p φ x y with hF
   have hLm : MeasurableSet {q : (Fin (k + 1) → ℝ) × (Fin (k + 1) → ℝ) | len (q.1 - q.2) < δ} :=
     measurableSet_lt (PLaplace.continuous_len.measurable.comp (measurable_fst.sub measurable_snd))
       measurable_const
   have hNm : Measurable (Function.uncurry N) := Measurable.ite hLm hKm measurable_const
   have hFm : Measurable (Function.uncurry F) := Measurable.ite hLm measurable_const hKm
-  have hNF : ∀ x y, DT8_K (k + 1) p φ x y = N x y + F x y := by
+  have hNF : ∀ x y, dt8K (k + 1) p φ x y = N x y + F x y := by
     intro x y
     simp only [hN, hF]
     split_ifs <;> simp
@@ -170,7 +170,7 @@ theorem DT8_smooth {k : ℕ} (hk : 1 ≤ k) (Ω : TopologicalSpace.Opens (Fin (k
     simp only [hF]
     split_ifs with h1
     · positivity
-    unfold DT8_K
+    unfold dt8K
     split_ifs with h2
     · positivity
     have hL : δ ≤ len (x - y) := not_lt.1 h1
@@ -186,7 +186,7 @@ theorem DT8_smooth {k : ℕ} (hk : 1 ≤ k) (Ω : TopologicalSpace.Opens (Fin (k
             (Real.rpow_le_rpow_of_nonpos hδ0 hL (by linarith)))
       _ = cfar * (‖φ x‖ₑ ^ p + ‖φ y‖ₑ ^ p) := by rw [hcfar]; ring
   have hNm1 : ∀ x, Measurable (N x) := fun x => hNm.comp (measurable_const.prodMk measurable_id)
-  have hInner : ∀ x ∈ frontier (Ω : Set (Fin (k + 1) → ℝ)), ∫⁻ y, DT8_K (k + 1) p φ x y ∂σ ≤
+  have hInner : ∀ x ∈ frontier (Ω : Set (Fin (k + 1) → ℝ)), ∫⁻ y, dt8K (k + 1) p φ x y ∂σ ≤
       ∑ j, (Ψ j).target.indicator (fun x => ∫⁻ y in (Ψ j).target, N x y ∂σ) x +
         ∫⁻ y, F x y ∂σ := by
     intro x hx
@@ -210,7 +210,7 @@ theorem DT8_smooth {k : ℕ} (hk : 1 ≤ k) (Ω : TopologicalSpace.Opens (Fin (k
       lintegral_mul_const _ hφp, lintegral_const]
   set Iv := ∫⁻ x, ‖φ x‖ₑ ^ p ∂σ with hIv
   set Ig := ∫⁻ x in (Ω : Set (Fin (k + 1) → ℝ)), ‖fderiv ℝ φ x‖ₑ ^ p with hIg
-  calc ∫⁻ x, ∫⁻ y, DT8_K (k + 1) p φ x y ∂σ ∂σ
+  calc ∫⁻ x, ∫⁻ y, dt8K (k + 1) p φ x y ∂σ ∂σ
       ≤ ∫⁻ x, (∑ j, (Ψ j).target.indicator (fun x => ∫⁻ y in (Ψ j).target, N x y ∂σ) x +
           ∫⁻ y, F x y ∂σ) ∂σ := lintegral_mono_ae (hae.mono fun x hx => hInner x hx)
     _ = ∑ j, ∫⁻ x in (Ψ j).target, ∫⁻ y in (Ψ j).target, N x y ∂σ ∂σ +
@@ -250,12 +250,12 @@ theorem DT8_opNorm_le {n : ℕ} (L : (Fin n → ℝ) →L[ℝ] ℝ) :
 
 theorem DT8_K_congr {n : ℕ} {p : ℝ} {μ : Measure (Fin n → ℝ)} {f g : (Fin n → ℝ) → ℝ}
     (h : f =ᵐ[μ] g) :
-    ∫⁻ x, ∫⁻ y, DT8_K n p f x y ∂μ ∂μ = ∫⁻ x, ∫⁻ y, DT8_K n p g x y ∂μ ∂μ := by
+    ∫⁻ x, ∫⁻ y, dt8K n p f x y ∂μ ∂μ = ∫⁻ x, ∫⁻ y, dt8K n p g x y ∂μ ∂μ := by
   refine lintegral_congr_ae ?_
   filter_upwards [h] with x hx
   refine lintegral_congr_ae ?_
   filter_upwards [h] with y hy
-  unfold DT8_K
+  unfold dt8K
   rw [hx, hy]
 
 /-- The boundary part of the smooth bound. -/
@@ -306,21 +306,21 @@ theorem DT8_grad_bound {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k + 1) → �
 theorem DT8_fatou {n : ℕ} {p : ℝ} (hp0 : 0 < p) {μ : Measure (Fin n → ℝ)} [SFinite μ]
     {f : ℕ → (Fin n → ℝ) → ℝ} {g : (Fin n → ℝ) → ℝ} (hf : ∀ m, Measurable (f m))
     (h : ∀ᵐ x ∂μ, Tendsto (fun m => f m x) atTop (𝓝 (g x))) :
-    ∫⁻ x, ∫⁻ y, DT8_K n p g x y ∂μ ∂μ ≤
-      liminf (fun m => ∫⁻ x, ∫⁻ y, DT8_K n p (f m) x y ∂μ ∂μ) atTop := by
-  have hSm : ∀ m, Measurable (Function.uncurry (DT8_K n p (f m))) := fun m => DT8_K_meas (hf m)
-  have hpt : ∀ᵐ x ∂μ, ∀ᵐ y ∂μ, DT8_K n p g x y ≤
-      liminf (fun m => DT8_K n p (f m) x y) atTop := by
+    ∫⁻ x, ∫⁻ y, dt8K n p g x y ∂μ ∂μ ≤
+      liminf (fun m => ∫⁻ x, ∫⁻ y, dt8K n p (f m) x y ∂μ ∂μ) atTop := by
+  have hSm : ∀ m, Measurable (Function.uncurry (dt8K n p (f m))) := fun m => DT8_K_meas (hf m)
+  have hpt : ∀ᵐ x ∂μ, ∀ᵐ y ∂μ, dt8K n p g x y ≤
+      liminf (fun m => dt8K n p (f m) x y) atTop := by
     filter_upwards [h] with x hx
     filter_upwards [h] with y hy
-    unfold DT8_K
+    unfold dt8K
     by_cases hxy : x = y
     · simp only [hxy, ↓reduceIte]; positivity
     simp only [hxy, ↓reduceIte]
     refine le_of_eq (Tendsto.liminf_eq ?_).symm
     exact ENNReal.tendsto_ofReal (((hx.sub hy).abs.rpow_const (Or.inr hp0.le)).div_const _)
-  calc ∫⁻ x, ∫⁻ y, DT8_K n p g x y ∂μ ∂μ
-      ≤ ∫⁻ x, liminf (fun m => ∫⁻ y, DT8_K n p (f m) x y ∂μ) atTop ∂μ := by
+  calc ∫⁻ x, ∫⁻ y, dt8K n p g x y ∂μ ∂μ
+      ≤ ∫⁻ x, liminf (fun m => ∫⁻ y, dt8K n p (f m) x y ∂μ) atTop ∂μ := by
         refine lintegral_mono_ae ?_
         filter_upwards [hpt] with x hx
         exact (lintegral_mono_ae hx).trans (lintegral_liminf_le' fun m =>
@@ -335,7 +335,7 @@ theorem DT8_main {k : ℕ} (hk : 1 ≤ k) (hn : 2 ≤ k + 1)
     (hΩ : IsLipschitzDomain (Ω : Set (Fin (k + 1) → ℝ))) (p : ℝ) [Fact (1 ≤ p)] (hp : 1 < p)
     (T : SobolevSpace Ω p →L[ℝ] Lp ℝ (ENNReal.ofReal p) (surfaceMeasure Ω))
     (hT : IsTraceOperator hn Ω hb hΩ p T) (G : SobolevSpace Ω p) :
-    ∫⁻ x, ∫⁻ y, DT8_K (k + 1) p (T G) x y ∂surfaceMeasure Ω ∂surfaceMeasure Ω < ⊤ := by
+    ∫⁻ x, ∫⁻ y, dt8K (k + 1) p (T G) x y ∂surfaceMeasure Ω ∂surfaceMeasure Ω < ⊤ := by
   have hp0 : 0 < p := by linarith
   have hfinσ := DT8_finite Ω hb hΩ
   obtain ⟨C, hC, hbound⟩ := DT8_smooth hk Ω hb hΩ hp
@@ -350,7 +350,7 @@ theorem DT8_main {k : ℕ} (hk : 1 ≤ k) (hn : 2 ≤ k + 1)
   have hBt : B ≠ ⊤ := hB ▸ ENNReal.mul_ne_top hC (ENNReal.add_ne_top.2
     ⟨ENNReal.rpow_ne_top_of_nonneg hp0.le ENNReal.ofReal_ne_top,
       ENNReal.rpow_ne_top_of_nonneg hp0.le ENNReal.ofReal_ne_top⟩)
-  have hBj : ∀ j, ‖t j‖ ≤ M → ∫⁻ x, ∫⁻ y, DT8_K (k + 1) p (T (t j)) x y
+  have hBj : ∀ j, ‖t j‖ ≤ M → ∫⁻ x, ∫⁻ y, dt8K (k + 1) p (T (t j)) x y
       ∂surfaceMeasure Ω ∂surfaceMeasure Ω ≤ B := by
     intro j hj
     obtain ⟨hφs, hφcs, -, -, hval, hgrad⟩ := hφ j
@@ -364,8 +364,8 @@ theorem DT8_main {k : ℕ} (hk : 1 ≤ k) (hn : 2 ≤ k + 1)
     · refine (DT8_grad_bound hp0 (t j) hgrad).trans ?_
       gcongr
   have hns_top : Tendsto ns atTop atTop := hns_mono.tendsto_atTop
-  calc ∫⁻ x, ∫⁻ y, DT8_K (k + 1) p (T G) x y ∂surfaceMeasure Ω ∂surfaceMeasure Ω
-      ≤ liminf (fun m => ∫⁻ x, ∫⁻ y, DT8_K (k + 1) p (T (t (ns m))) x y
+  calc ∫⁻ x, ∫⁻ y, dt8K (k + 1) p (T G) x y ∂surfaceMeasure Ω ∂surfaceMeasure Ω
+      ≤ liminf (fun m => ∫⁻ x, ∫⁻ y, dt8K (k + 1) p (T (t (ns m))) x y
           ∂surfaceMeasure Ω ∂surfaceMeasure Ω) atTop :=
         DT8_fatou (f := fun m => ⇑(T (t (ns m)))) (g := ⇑(T G)) hp0
           (fun m => (Lp.stronglyMeasurable _).measurable) hns

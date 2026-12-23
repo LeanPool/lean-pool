@@ -596,7 +596,7 @@ private theorem norm_dense_of_annihilator {n : ℕ} (Q : Problem)
   have hDense : Dense (D : Set (StrongDual ℝ ↥(Q.testSubmodule Ω p))) := by
     refine (@dense_dual_submodule_iff_annihilator ↥(Q.testSubmodule Ω p)
       (Q.testSubmodule Ω p).normedAddCommGroup (Q.testSubmodule Ω p).normedSpace
-      inferInstance hV D).2 ?_
+      hV D).2 ?_
     intro v hv
     exact hann v fun γ hγ L hL => hv ⟨L, γ, hγ, hL⟩
   intro ℒ ε hε

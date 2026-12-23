@@ -29,7 +29,7 @@ public section
 open Filter MeasureTheory Topology
 open scoped ContDiff
 
-namespace PLaplace.Paper.prop_separated
+namespace PLaplace.Paper.propSeparated
 
 private theorem continuous_distanceToCarriers {n : ℕ} {P : Problem}
     {Ω : TopologicalSpace.Opens (Fin n → ℝ)} (K : Fin 4 → Set ↥(P.carrier Ω)) :
@@ -521,6 +521,6 @@ theorem step3 {d : ℕ} (Ω : TopologicalSpace.Opens (Fin (d + 1) → ℝ))
     exact add_sub_cancel_right _ _
   exact ⟨hI, hJ, (integral_add hI hJ).symm.trans ((integral_congr_ae he).symm.trans heφ)⟩
 
-end PLaplace.Paper.prop_separated
+end PLaplace.Paper.propSeparated
 
 end

@@ -400,6 +400,7 @@ private theorem gradient_pair_smul {P : Problem} (F : (Fin n → ℝ) → (Fin n
   change dot (F x) (WithLp.ofLp ((c • V.grad) x)) = _
   rw [hx, Pi.smul_apply, WithLp.ofLp_smul, dot_smul]
 
+omit [Fact (1 ≤ p)] in
 private theorem ramp_product_pair {F G H : (Fin n → ℝ) → (Fin n → ℝ)}
     {u φ : (Fin n → ℝ) → ℝ} {S : Set (Fin n → ℝ)} {κ ℓ σ : ℝ} {hℓ : 0 < ℓ}
     {v w : SobolevSpace Ω p} (hw : IsMulOf φ H v w)

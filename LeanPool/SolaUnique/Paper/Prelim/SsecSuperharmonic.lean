@@ -71,7 +71,7 @@ def IsSuperharmonic {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : 
 `W^μ(x, r) = ∫₀^r (μ(B_ϱ(x)) / ϱ^{n-p})^{1/(p-1)} dϱ/ϱ` of a nonnegative Radon measure `μ` on `Q`,
 with open Euclidean balls, as a value in `[0, ∞]`. -/
 noncomputable def wolffPotential {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
-    (_hp : 2 < p) (_hpn : p < n) (μ : Measure Q) [IsLocallyFiniteMeasure μ] (x : Q) (r : ℝ)
+    (_hp : 2 < p) (_hpn : p < n) (μ : Measure Q) (x : Q) (r : ℝ)
     (_hr : 0 < r) (_hB : (euclidBall (x : Fin n → ℝ) r : Set (Fin n → ℝ)) ⊆ Q) : ENNReal :=
   ∫⁻ ϱ in Set.Ioo 0 r,
     (μ (Subtype.val ⁻¹' (euclidBall (x : Fin n → ℝ) ϱ : Set (Fin n → ℝ))) /

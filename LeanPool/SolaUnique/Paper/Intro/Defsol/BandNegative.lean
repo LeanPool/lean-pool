@@ -52,7 +52,7 @@ theorem defsol.band_negative {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n)
     (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ha : IsCaratheodory Ω a)
     (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)

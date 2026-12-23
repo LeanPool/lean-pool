@@ -246,7 +246,7 @@ theorem KB2_wolff_bound_lt_top {p : ℝ} (hp : 1 < p) {m : Measure (Fin n → �
     ENNReal.ofReal_lt_top
 
 /-- The smooth radial cutoff `ψ = 1` on `B̄(c, a)`, `ψ = 0` off `B(c, b)`. -/
-noncomputable def KB2_bump (c : Fin n → ℝ) (a b : ℝ) (y : Fin n → ℝ) : ℝ :=
+noncomputable def kb2Bump (c : Fin n → ℝ) (a b : ℝ) (y : Fin n → ℝ) : ℝ :=
   1 - Real.smoothTransition ((dot (y - c) (y - c) - a ^ 2) / (b ^ 2 - a ^ 2))
 
 theorem KB2_dot_self (z : Fin n → ℝ) : dot z z = len z ^ 2 := by
@@ -259,7 +259,7 @@ theorem KB2_continuous_len_sub (c : Fin n → ℝ) : Continuous fun y : Fin n �
   unfold len dot
   fun_prop
 
-theorem KB2_bump_contDiff (c : Fin n → ℝ) (a b : ℝ) : ContDiff ℝ ∞ (KB2_bump c a b) := by
+theorem KB2_bump_contDiff (c : Fin n → ℝ) (a b : ℝ) : ContDiff ℝ ∞ (kb2Bump c a b) := by
   have hd : ContDiff ℝ ∞ (fun y : Fin n → ℝ => dot (y - c) (y - c)) := by
     unfold dot
     have hi : ∀ i : Fin n, ContDiff ℝ ∞ (fun y : Fin n → ℝ => (y - c) i) := fun i =>
@@ -271,8 +271,8 @@ theorem KB2_bump_contDiff (c : Fin n → ℝ) (a b : ℝ) : ContDiff ℝ ∞ (KB
     ((hd.sub contDiff_const).div_const _))
 
 theorem KB2_bump_of_le {c : Fin n → ℝ} {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) {y : Fin n → ℝ}
-    (hy : len (y - c) ≤ a) : KB2_bump c a b y = 1 := by
-  unfold KB2_bump
+    (hy : len (y - c) ≤ a) : kb2Bump c a b y = 1 := by
+  unfold kb2Bump
   rw [Real.smoothTransition.zero_of_nonpos, sub_zero]
   rw [KB2_dot_self]
   have h1 : len (y - c) ^ 2 ≤ a ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hy 2
@@ -280,8 +280,8 @@ theorem KB2_bump_of_le {c : Fin n → ℝ} {a b : ℝ} (ha : 0 ≤ a) (hab : a <
   exact div_nonpos_of_nonpos_of_nonneg (by linarith) h2.le
 
 theorem KB2_bump_of_ge {c : Fin n → ℝ} {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) {y : Fin n → ℝ}
-    (hy : b ≤ len (y - c)) : KB2_bump c a b y = 0 := by
-  unfold KB2_bump
+    (hy : b ≤ len (y - c)) : kb2Bump c a b y = 0 := by
+  unfold kb2Bump
   rw [Real.smoothTransition.one_of_one_le, sub_self]
   rw [KB2_dot_self]
   have h1 : b ^ 2 ≤ len (y - c) ^ 2 := pow_le_pow_left₀ (by linarith) hy 2
@@ -289,21 +289,21 @@ theorem KB2_bump_of_ge {c : Fin n → ℝ} {a b : ℝ} (ha : 0 ≤ a) (hab : a <
   rw [le_div_iff₀ h2]
   linarith
 
-theorem KB2_bump_nonneg (c : Fin n → ℝ) (a b : ℝ) (y : Fin n → ℝ) : 0 ≤ KB2_bump c a b y :=
+theorem KB2_bump_nonneg (c : Fin n → ℝ) (a b : ℝ) (y : Fin n → ℝ) : 0 ≤ kb2Bump c a b y :=
   sub_nonneg.2 (Real.smoothTransition.le_one _)
 
-theorem KB2_bump_le_one (c : Fin n → ℝ) (a b : ℝ) (y : Fin n → ℝ) : KB2_bump c a b y ≤ 1 :=
+theorem KB2_bump_le_one (c : Fin n → ℝ) (a b : ℝ) (y : Fin n → ℝ) : kb2Bump c a b y ≤ 1 :=
   sub_le_self _ (Real.smoothTransition.nonneg _)
 
 theorem KB2_bump_hasCompactSupport (c : Fin n → ℝ) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
-    HasCompactSupport (KB2_bump c a b) :=
+    HasCompactSupport (kb2Bump c a b) :=
   HasCompactSupport.intro (isCompact_closedBall c b) fun y hy => KB2_bump_of_ge ha hab
     (by
       rw [Metric.mem_closedBall, dist_eq_norm, not_le] at hy
       exact (hy.trans_le (PLaplace.norm_le_len _)).le)
 
 theorem KB2_tsupport_bump (c : Fin n → ℝ) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
-    tsupport (KB2_bump c a b) ⊆ {y | len (y - c) ≤ b} :=
+    tsupport (kb2Bump c a b) ⊆ {y | len (y - c) ≤ b} :=
   closure_minimal (fun y hy => by
       by_contra h
       exact hy (KB2_bump_of_ge ha hab (not_le.1 h).le))
@@ -311,15 +311,15 @@ theorem KB2_tsupport_bump (c : Fin n → ℝ) {a b : ℝ} (ha : 0 ≤ a) (hab : 
 
 theorem KB2_fderiv_bump {c : Fin n → ℝ} {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) {y : Fin n → ℝ}
     (hy : len (y - c) < a ∨ b < len (y - c)) (i : Fin n) :
-    fderiv ℝ (KB2_bump c a b) y (Pi.single i 1) = 0 := by
+    fderiv ℝ (kb2Bump c a b) y (Pi.single i 1) = 0 := by
   rcases hy with hy | hy
-  · have heq : KB2_bump c a b =ᶠ[𝓝 y] fun _ => 1 := by
+  · have heq : kb2Bump c a b =ᶠ[𝓝 y] fun _ => 1 := by
       filter_upwards [(isOpen_lt (KB2_continuous_len_sub c) continuous_const).mem_nhds hy]
         with z hz
       exact KB2_bump_of_le ha hab (le_of_lt hz)
     rw [heq.fderiv_eq]
     simp
-  · have heq : KB2_bump c a b =ᶠ[𝓝 y] fun _ => 0 := by
+  · have heq : kb2Bump c a b =ᶠ[𝓝 y] fun _ => 0 := by
       filter_upwards [(isOpen_lt continuous_const (KB2_continuous_len_sub c)).mem_nhds hy]
         with z hz
       exact KB2_bump_of_ge ha hab (le_of_lt hz)

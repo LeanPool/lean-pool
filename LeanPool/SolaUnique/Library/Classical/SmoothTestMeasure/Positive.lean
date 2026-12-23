@@ -162,18 +162,18 @@ theorem M4_nonneg_of_integral_nonneg {X : Type*} [MetricSpace X] [LocallyCompact
     (hA : MeasurableSet A) : 0 ≤ σ A := by
   obtain ⟨L, hL⟩ := (Radon.c0Action_bijective (X := X)).1 σ
   let T' : C_c(X, ℝ) →ₚ[ℝ] ℝ :=
-    PositiveLinearMap.mk₀ (L.toLinearMap ∘ₗ Radon.R3_incl) fun φ hφ => by
-      change 0 ≤ L (Radon.R3_incl φ)
+    PositiveLinearMap.mk₀ (L.toLinearMap ∘ₗ Radon.r3Incl) fun φ hφ => by
+      change 0 ≤ L (Radon.r3Incl φ)
       rw [hL]
       refine h _ fun x => ?_
       rw [Radon.R3_incl_apply]
       simpa using CompactlySupportedContinuousMap.le_def.1 hφ x
-  have hT' : ∀ φ, T' φ = L (Radon.R3_incl φ) := fun _ => rfl
+  have hT' : ∀ φ, T' φ = L (Radon.r3Incl φ) := fun _ => rfl
   have : IsFiniteMeasure (RealRMK.rieszMeasure T') :=
     Radon.R3_isFiniteMeasure_riesz T' ‖L‖ fun φ h01 => by
       rw [hT']
-      calc L (Radon.R3_incl φ) ≤ ‖L (Radon.R3_incl φ)‖ := Real.le_norm_self _
-        _ ≤ ‖L‖ * ‖Radon.R3_incl φ‖ := L.le_opNorm _
+      calc L (Radon.r3Incl φ) ≤ ‖L (Radon.r3Incl φ)‖ := Real.le_norm_self _
+        _ ≤ ‖L‖ * ‖Radon.r3Incl φ‖ := L.le_opNorm _
         _ ≤ ‖L‖ * 1 := by gcongr; exact Radon.R3_norm_incl_le_one h01
         _ = ‖L‖ := mul_one _
   set μ := RealRMK.rieszMeasure T'
@@ -182,8 +182,8 @@ theorem M4_nonneg_of_integral_nonneg {X : Type*} [MetricSpace X] [LocallyCompact
   have hmeas : Pp = μ + Nn := by
     refine Radon.pos_ext_cc fun φ => ?_
     have hint : ∀ ν : Measure X, IsFiniteMeasure ν → Integrable (fun x => φ x) ν :=
-      fun ν _ => (Radon.R3_incl φ).toBCF.integrable ν
-    have hφ := hL (Radon.R3_incl φ)
+      fun ν _ => (Radon.r3Incl φ).toBCF.integrable ν
+    have hφ := hL (Radon.r3Incl φ)
     rw [Radon.R3_vint_eq] at hφ
     simp only [Radon.R3_incl_apply] at hφ
     rw [integral_add_measure (hint _ inferInstance) (hint _ inferInstance), Radon.riesz_integral,

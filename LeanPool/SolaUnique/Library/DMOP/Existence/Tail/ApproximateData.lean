@@ -280,7 +280,7 @@ theorem DE1_volume_eq_zero_of_isPolar {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] {E : 
           (Lp ℝ (ENNReal.ofReal p) μT × Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p) μT))
 
 /-- The density measure `ρ dx` on the carrier, as a finite measure, for `ρ ∈ L¹(Ω)`. -/
-@[expose] noncomputable def DE1_densityMeasure {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+@[expose] noncomputable def de1DensityMeasure {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (ρ : (Fin n → ℝ) → NNReal)
     (hint : Integrable (fun x => (ρ x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ)))) :
     FiniteMeasure ↥(Problem.dirichlet.carrier Ω) :=
@@ -328,9 +328,9 @@ theorem DE1_exists_approxSolution_density {n : ℕ} {hn : 2 ≤ n}
             ∫ x in (Ω : Set (Fin n → ℝ)), dot (g x) (WithLp.ofLp (z.grad x))) ∧
       ∃ U : (Fin n → ℝ) → EReal,
       IsTail hn Ω hΩ p hp a
-        (μd + ((DE1_densityMeasure dP hiP : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+        (μd + ((de1DensityMeasure dP hiP : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
             Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
-          ((DE1_densityMeasure dM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+          ((de1DensityMeasure dM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
             Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure)
         0 0 (⇑w.value) (fun x => WithLp.ofLp (w.grad x)) U := by
   have hact : ∀ (ρ : (Fin n → ℝ) → NNReal) (hρ : Measurable ρ)
@@ -338,10 +338,10 @@ theorem DE1_exists_approxSolution_density {n : ℕ} {hn : 2 ≤ n}
       (φ : (Fin n → ℝ) → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
       tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) →
       Integrable (fun x : ↥(Problem.dirichlet.carrier Ω) => φ (x : Fin n → ℝ))
-        ((DE1_densityMeasure ρ hi : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+        ((de1DensityMeasure ρ hi : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)) ∧
       Integrable (fun x => (ρ x : ℝ) * φ x) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      ∫ x, φ (x : Fin n → ℝ) ∂((DE1_densityMeasure ρ hi :
+      ∫ x, φ (x : Fin n → ℝ) ∂((de1DensityMeasure ρ hi :
           FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) : Measure ↥(Problem.dirichlet.carrier Ω)) =
         ∫ x in (Ω : Set (Fin n → ℝ)), (ρ x : ℝ) * φ x := by
     intro ρ hρ hi φ hφ hc _
@@ -359,7 +359,7 @@ theorem DE1_densityMeasure_polar {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
     [Fact (1 ≤ p)] (ρ : (Fin n → ℝ) → NNReal)
     (hint : Integrable (fun x => (ρ x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     {E : Set ↥(Problem.dirichlet.carrier Ω)} (hpol : IsPolar p (Subtype.val '' E)) :
-    ((DE1_densityMeasure ρ hint : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+    ((de1DensityMeasure ρ hint : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
       Measure ↥(Problem.dirichlet.carrier Ω)) E = 0 := by
   have hm : MeasurableSet (Problem.dirichlet.carrier Ω) := Ω.isOpen.measurableSet
   have h0 : (volume.comap (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))) E = 0 := by
@@ -380,13 +380,13 @@ theorem DE1_capDecomp_approx {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (hiP : Integrable (fun x => (ρP x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hiM : Integrable (fun x => (ρM x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ)))) :
     IsCapacitaryDecomposition p Problem.dirichlet Ω hΩ
-      (μd + ((DE1_densityMeasure ρP hiP : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+      (μd + ((de1DensityMeasure ρP hiP : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
-        ((DE1_densityMeasure ρM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+        ((de1DensityMeasure ρM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure)
-      (μd + ((DE1_densityMeasure ρP hiP : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+      (μd + ((de1DensityMeasure ρP hiP : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
-        ((DE1_densityMeasure ρM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+        ((de1DensityMeasure ρM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure) 0 0 := by
   refine DE1_capDecomp_of_diffuse hp hΩ _ fun E hE hpol => ?_
   have hd0 : μd.variation E = 0 := by
@@ -394,15 +394,15 @@ theorem DE1_capDecomp_approx {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     exact hdiff E hE hpol
   rw [SignedMeasure.totalVariation_eq_variation]
   refine le_antisymm ?_ bot_le
-  calc _ ≤ ((μd + ((DE1_densityMeasure ρP hiP : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+  calc _ ≤ ((μd + ((de1DensityMeasure ρP hiP : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure).variation +
-        (((DE1_densityMeasure ρM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+        (((de1DensityMeasure ρM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure).variation) E :=
         VectorMeasure.variation_sub_le _
-    _ ≤ (μd.variation + (((DE1_densityMeasure ρP hiP :
+    _ ≤ (μd.variation + (((de1DensityMeasure ρP hiP :
           FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure).variation +
-        (((DE1_densityMeasure ρM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+        (((de1DensityMeasure ρM hiM : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure).variation) E := by
         rw [add_apply, add_apply, add_apply]
         gcongr
@@ -436,21 +436,21 @@ theorem DE1_totalVariation_approx_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin
           Measure.variation_toSignedMeasure]
 
 /-- The positive density of the `j`-th approximate datum: `ρ + (T_{j+1} f - f)⁺`. -/
-@[expose] noncomputable def DE1_dP {n : ℕ} (ρ : (Fin n → ℝ) → NNReal) (f : (Fin n → ℝ) → ℝ)
+@[expose] noncomputable def de1DP {n : ℕ} (ρ : (Fin n → ℝ) → NNReal) (f : (Fin n → ℝ) → ℝ)
     (j : ℕ) : (Fin n → ℝ) → NNReal :=
   fun x => ρ x + Real.toNNReal (trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) - f x)
 
 /-- The negative density of the `j`-th approximate datum: `ρ + (T_{j+1} f - f)⁻`. -/
-@[expose] noncomputable def DE1_dM {n : ℕ} (ρ : (Fin n → ℝ) → NNReal) (f : (Fin n → ℝ) → ℝ)
+@[expose] noncomputable def de1DM {n : ℕ} (ρ : (Fin n → ℝ) → NNReal) (f : (Fin n → ℝ) → ℝ)
     (j : ℕ) : (Fin n → ℝ) → NNReal :=
   fun x => ρ x + Real.toNNReal (f x - trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x))
 
 /-- `f + dP - dM = T_{j+1} f + ρP - ρM`. -/
 theorem DE1_dP_sub_dM {n : ℕ} (ρP ρM : (Fin n → ℝ) → NNReal) (f : (Fin n → ℝ) → ℝ) (j : ℕ)
     (x : Fin n → ℝ) :
-    f x + (DE1_dP ρP f j x : ℝ) - (DE1_dM ρM f j x : ℝ) =
+    f x + (de1DP ρP f j x : ℝ) - (de1DM ρM f j x : ℝ) =
       trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) + (ρP x : ℝ) - (ρM x : ℝ) := by
-  simp only [DE1_dP, DE1_dM, NNReal.coe_add, Real.coe_toNNReal']
+  simp only [de1DP, de1DM, NNReal.coe_add, Real.coe_toNNReal']
   have h := max_zero_sub_max_neg_zero_eq_self
     (trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) - f x)
   rw [neg_sub] at h
@@ -459,7 +459,7 @@ theorem DE1_dP_sub_dM {n : ℕ} (ρP ρM : (Fin n → ℝ) → NNReal) (f : (Fin
 /-- The approximate densities are measurable. -/
 theorem DE1_measurable_dP_dM {n : ℕ} {ρ : (Fin n → ℝ) → NNReal} {f : (Fin n → ℝ) → ℝ}
     (hρ : Measurable ρ) (hf : Measurable f) (j : ℕ) :
-    Measurable (DE1_dP ρ f j) ∧ Measurable (DE1_dM ρ f j) := by
+    Measurable (de1DP ρ f j) ∧ Measurable (de1DM ρ f j) := by
   have hT : Measurable fun x => trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) :=
     (continuous_trunc _ _).measurable.comp hf
   exact ⟨hρ.add (hT.sub hf).real_toNNReal, hρ.add (hf.sub hT).real_toNNReal⟩
@@ -469,8 +469,8 @@ theorem DE1_integrable_dP_dM {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
     {ρ : (Fin n → ℝ) → NNReal} {f : (Fin n → ℝ) → ℝ} (hρm : Measurable ρ) (hfm : Measurable f)
     (hρ : Integrable (fun x => (ρ x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hf : Integrable f (volume.restrict (Ω : Set (Fin n → ℝ)))) (j : ℕ) :
-    Integrable (fun x => (DE1_dP ρ f j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      Integrable (fun x => (DE1_dM ρ f j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
+    Integrable (fun x => (de1DP ρ f j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+      Integrable (fun x => (de1DM ρ f j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
   obtain ⟨hP, hM⟩ := DE1_measurable_dP_dM hρm hfm j
   have hB : Integrable (fun x => (ρ x : ℝ) + 2 * ‖f x‖) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     hρ.add (hf.norm.const_mul 2)
@@ -479,7 +479,7 @@ theorem DE1_integrable_dP_dM {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
       (Eventually.of_forall fun x => ?_),
     hB.mono' hM.coe_nnreal_real.aestronglyMeasurable
       (Eventually.of_forall fun x => ?_)⟩
-  · simp only [DE1_dP, NNReal.coe_add, Real.coe_toNNReal', Real.norm_eq_abs]
+  · simp only [de1DP, NNReal.coe_add, Real.coe_toNNReal', Real.norm_eq_abs]
     have h0 : (0 : ℝ) ≤ ρ x := (ρ x).2
     have h1 := htr x
     have h2 := abs_le.1 h1
@@ -489,7 +489,7 @@ theorem DE1_integrable_dP_dM {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
       max_le (by linarith [h2.1, h2.2]) (by linarith [abs_nonneg (f x)])
     have h6 := le_max_right (trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) - f x) 0
     exact abs_le.2 ⟨by linarith [abs_nonneg (f x)], by linarith⟩
-  · simp only [DE1_dM, NNReal.coe_add, Real.coe_toNNReal', Real.norm_eq_abs]
+  · simp only [de1DM, NNReal.coe_add, Real.coe_toNNReal', Real.norm_eq_abs]
     have h0 : (0 : ℝ) ≤ ρ x := (ρ x).2
     have h1 := htr x
     have h2 := abs_le.1 h1
@@ -546,34 +546,34 @@ theorem DE1_exists_approxSolution_trunc {n : ℕ} {hn : 2 ≤ n}
             ∫ x in (Ω : Set (Fin n → ℝ)), dot (g x) (WithLp.ofLp (z.grad x))) ∧
       ∃ U : (Fin n → ℝ) → EReal,
       IsTail hn Ω hΩ p hp a
-        (μd + ((DE1_densityMeasure (DE1_dP ρP f j) (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 :
+        (μd + ((de1DensityMeasure (de1DP ρP f j) (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 :
             FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
             Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
-          ((DE1_densityMeasure (DE1_dM ρM f j) (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 :
+          ((de1DensityMeasure (de1DM ρM f j) (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 :
             FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
             Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure)
         0 0 (⇑w.value) (fun x => WithLp.ofLp (w.grad x)) U ∧
       IsCapacitaryDecomposition p Problem.dirichlet Ω hΩ
-        (μd + ((DE1_densityMeasure (DE1_dP ρP f j) (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 :
+        (μd + ((de1DensityMeasure (de1DP ρP f j) (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 :
             FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
             Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
-          ((DE1_densityMeasure (DE1_dM ρM f j) (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 :
+          ((de1DensityMeasure (de1DM ρM f j) (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 :
             FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
             Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure)
-        (μd + ((DE1_densityMeasure (DE1_dP ρP f j) (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 :
+        (μd + ((de1DensityMeasure (de1DP ρP f j) (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 :
             FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
             Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
-          ((DE1_densityMeasure (DE1_dM ρM f j) (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 :
+          ((de1DensityMeasure (de1DM ρM f j) (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 :
             FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
             Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure) 0 0 := by
   have : IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     isFiniteMeasure_restrict.2 hΩ.measure_lt_top.ne
   have hT : Measurable fun x => trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) :=
     (continuous_trunc _ _).measurable.comp hfm
-  have e : (fun x => f x + (DE1_dP ρP f j x : ℝ) - (DE1_dM ρM f j x : ℝ)) = fun x =>
+  have e : (fun x => f x + (de1DP ρP f j x : ℝ) - (de1DM ρM f j x : ℝ)) = fun x =>
       trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) + (ρP x : ℝ) - (ρM x : ℝ) :=
     funext (DE1_dP_sub_dM ρP ρM f j)
-  have hfp : MemLp (fun x => f x + (DE1_dP ρP f j x : ℝ) - (DE1_dM ρM f j x : ℝ))
+  have hfp : MemLp (fun x => f x + (de1DP ρP f j x : ℝ) - (de1DM ρM f j x : ℝ))
       (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
     rw [e]
     refine (memLp_top_of_bound ((hT.add hρPm.coe_nnreal_real).sub
@@ -588,7 +588,7 @@ theorem DE1_exists_approxSolution_trunc {n : ℕ} {hn : 2 ≤ n}
     simp only [Pi.add_apply, Pi.sub_apply]
     exact abs_le.2 ⟨by linarith [h1.1], by linarith [h1.2]⟩
   obtain ⟨w, hw, heq, U, hU⟩ := DE1_exists_approxSolution_density (hn := hn) hΩ hp hpn ha hν hΛ
-    hk₀ hfield hf hg h (DE1_dP ρP f j) (DE1_dM ρM f j)
+    hk₀ hfield hf hg h (de1DP ρP f j) (de1DM ρM f j)
     (DE1_measurable_dP_dM hρPm hfm j).1 (DE1_measurable_dP_dM hρMm hfm j).2
     (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 hfp
   refine ⟨w, hw, fun z hz => ?_, U, hU, DE1_capDecomp_approx hp hΩ hdiff _ _ _ _⟩
@@ -635,7 +635,7 @@ theorem DE1_representsLoad_measurable {n : ℕ} (hn : 2 ≤ n)
 theorem DE1_densityMeasure_univ {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (ρ : (Fin n → ℝ) → NNReal)
     (hint : Integrable (fun x => (ρ x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ)))) :
-    ((DE1_densityMeasure ρ hint : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
+    ((de1DensityMeasure ρ hint : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
       Measure ↥(Problem.dirichlet.carrier Ω)) Set.univ =
       ENNReal.ofReal (∫ x in (Ω : Set (Fin n → ℝ)), (ρ x : ℝ)) := by
   have hm : MeasurableSet (Problem.dirichlet.carrier Ω) := Ω.isOpen.measurableSet
@@ -652,8 +652,8 @@ theorem DE1_densityMeasure_univ {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
 /-- Pointwise bound of the approximate densities: `dP_j, dM_j ≤ ρ + 2|f|`. -/
 theorem DE1_dP_dM_le {n : ℕ} (ρ : (Fin n → ℝ) → NNReal) (f : (Fin n → ℝ) → ℝ) (j : ℕ)
     (x : Fin n → ℝ) :
-    (DE1_dP ρ f j x : ℝ) ≤ ρ x + 2 * |f x| ∧ (DE1_dM ρ f j x : ℝ) ≤ ρ x + 2 * |f x| := by
-  simp only [DE1_dP, DE1_dM, NNReal.coe_add, Real.coe_toNNReal']
+    (de1DP ρ f j x : ℝ) ≤ ρ x + 2 * |f x| ∧ (de1DM ρ f j x : ℝ) ≤ ρ x + 2 * |f x| := by
+  simp only [de1DP, de1DM, NNReal.coe_add, Real.coe_toNNReal']
   have h2 := abs_le.1 (abs_trunc_le_both ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x)).1
   have h3 := le_abs_self (f x)
   have h4 := neg_abs_le (f x)
@@ -671,10 +671,10 @@ theorem DE1_mass_approx_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
     (ρP ρM : (Fin n → ℝ) → NNReal) (hρPm : Measurable ρP) (hρMm : Measurable ρM)
     (hiP : Integrable (fun x => (ρP x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hiM : Integrable (fun x => (ρM x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ)))) (j : ℕ) :
-    (μd + ((DE1_densityMeasure (DE1_dP ρP f j) (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 :
+    (μd + ((de1DensityMeasure (de1DP ρP f j) (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 :
           FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure -
-        ((DE1_densityMeasure (DE1_dM ρM f j) (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 :
+        ((de1DensityMeasure (de1DM ρM f j) (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 :
           FiniteMeasure ↥(Problem.dirichlet.carrier Ω)) :
           Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure).totalVariation Set.univ ≤
       μd.totalVariation Set.univ +
@@ -688,12 +688,12 @@ theorem DE1_mass_approx_le {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
       Integrable (fun x => (ρ x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))) →
       Integrable (fun x => (ρ x : ℝ) + 2 * |f x|) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     fun ρ hρ => hρ.add (hf.abs.const_mul 2)
-  have hP : (∫ x in (Ω : Set (Fin n → ℝ)), (DE1_dP ρP f j x : ℝ)) ≤
+  have hP : (∫ x in (Ω : Set (Fin n → ℝ)), (de1DP ρP f j x : ℝ)) ≤
       (∫ x in (Ω : Set (Fin n → ℝ)), (ρP x : ℝ)) + 2 * ∫ x in (Ω : Set (Fin n → ℝ)), |f x| := by
     rw [← integral_const_mul, ← integral_add hiP (hf.abs.const_mul 2)]
     exact integral_mono (DE1_integrable_dP_dM hρPm hfm hiP hf j).1 (hB ρP hiP)
       fun x => (DE1_dP_dM_le ρP f j x).1
-  have hM : (∫ x in (Ω : Set (Fin n → ℝ)), (DE1_dM ρM f j x : ℝ)) ≤
+  have hM : (∫ x in (Ω : Set (Fin n → ℝ)), (de1DM ρM f j x : ℝ)) ≤
       (∫ x in (Ω : Set (Fin n → ℝ)), (ρM x : ℝ)) + 2 * ∫ x in (Ω : Set (Fin n → ℝ)), |f x| := by
     rw [← integral_const_mul, ← integral_add hiM (hf.abs.const_mul 2)]
     exact integral_mono (DE1_integrable_dP_dM hρMm hfm hiM hf j).2 (hB ρM hiM)

@@ -32,8 +32,8 @@ smooth test `φ` compactly supported in `D`, and `‖L‖ ≤ C E(p, σ, 1)^{1/p
 The constant is that of `abs_integral_le_wolffEnergy_rpow_mul_norm`, and monotonicity of the Wolff
 energy in the cutoff radius
 `wolffEnergy_one_lt_top` passes from the cutoff `ρ` to the cutoff `1`. The pairs `(φ, w)` of a
-smooth test and its graph class form a submodule `F3b_pairs D p` of
-`((Fin n → ℝ) → ℝ) × W^{1,p}_0(D)`, on which `(φ, w) ↦ ∫ φ dσ` is linear (`F3b_integralMap`) and
+smooth test and its graph class form a submodule `f3bPairs D p` of
+`((Fin n → ℝ) → ℝ) × W^{1,p}_0(D)`, on which `(φ, w) ↦ ∫ φ dσ` is linear (`f3bIntegralMap`) and
 the projection `(φ, w) ↦ w` has dense range by `F3b_denseRange_proj`. The Wolff energy estimate
 controls the integral
 by `A ‖w‖` with `A = (C E(p, σ, 1)^{1/p'}).toReal` (`F3b_norm_le`), and `LinearMap.extendOfNorm`
@@ -44,7 +44,7 @@ bound `‖L‖ ≤ A` from `LinearMap.norm_extendOfNorm_apply_le` and the operat
 
 Two instances are passed explicitly, because synthesizing them through the transported structure of
 the frozen Sobolev space exceeds the heartbeat limit: the additive group of the test pairs
-`F3b_addCommGroup` and the normed-space structure of `W^{1,p}_0(D)` in `F3b_ofReal_opNorm_le`.
+`f3bAddCommGroup` and the normed-space structure of `W^{1,p}_0(D)` in `F3b_ofReal_opNorm_le`.
 -/
 
 public section
@@ -59,20 +59,20 @@ section F3bHelpers
 variable {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)]
 
 /-- The submodule of pairs `(φ, w)` of a smooth test and its graph class. -/
-@[expose] def F3b_pairs : Submodule ℝ (((Fin n → ℝ) → ℝ) × zeroTraceSubspace D p) :=
+@[expose] def f3bPairs : Submodule ℝ (((Fin n → ℝ) → ℝ) × zeroTraceSubspace D p) :=
   PLaplace.smoothTestPairs D p
 
 
 /-- Integration `(φ, w) ↦ ∫ φ dσ` on the test pairs. -/
-@[expose] noncomputable def F3b_integralMap (σ : Measure D) [IsFiniteMeasure σ] :
-    F3b_pairs D p →ₗ[ℝ] ℝ :=
+@[expose] noncomputable def f3bIntegralMap (σ : Measure D) [IsFiniteMeasure σ] :
+    f3bPairs D p →ₗ[ℝ] ℝ :=
   PLaplace.smoothTestPairIntegral D p σ
 
 /-- The projection `(φ, w) ↦ w` on the test pairs. -/
-@[expose] noncomputable def F3b_proj : F3b_pairs D p →ₗ[ℝ] zeroTraceSubspace D p :=
+@[expose] noncomputable def f3bProj : f3bPairs D p →ₗ[ℝ] zeroTraceSubspace D p :=
   PLaplace.smoothTestPairProj D p
 
-theorem F3b_denseRange_proj : DenseRange (F3b_proj D p) := by
+theorem F3b_denseRange_proj : DenseRange (f3bProj D p) := by
   intro w
   obtain ⟨φ, z, hz, hzw⟩ := exists_tendsto_smoothTest D p w
   refine mem_closure_of_tendsto hzw (Eventually.of_forall fun j => ?_)
@@ -98,13 +98,13 @@ theorem F3b_ofReal_opNorm_le (L : zeroTraceSubspace D p →L[ℝ] ℝ) {X : ENNR
 /-- The additive group structure of the test pairs, supplied explicitly: synthesizing it inside
 `LinearMap.extendOfNorm` goes through the transported structure of the frozen Sobolev space and
 exceeds the heartbeat limit. -/
-noncomputable abbrev F3b_addCommGroup : AddCommGroup (F3b_pairs D p) :=
-  (F3b_pairs D p).addCommGroup
+noncomputable abbrev f3bAddCommGroup : AddCommGroup (f3bPairs D p) :=
+  (f3bPairs D p).addCommGroup
 
 /-- A functional representing `σ` on smooth tests agrees with integration on the test pairs. -/
 theorem F3b_apply_proj_eq (σ : Measure D) [IsFiniteMeasure σ]
     (L' : zeroTraceSubspace D p →L[ℝ] ℝ) (hL' : RepresentsOnTests D p σ L')
-    (x : F3b_pairs D p) : L' (F3b_proj D p x) = F3b_integralMap D p σ x :=
+    (x : f3bPairs D p) : L' (f3bProj D p x) = f3bIntegralMap D p σ x :=
   PLaplace.representsOnTests_apply_smoothTestPairProj D p σ L' hL' x
 
 end F3bHelpers
@@ -133,37 +133,37 @@ theorem exists_unique_dual_of_wolffEnergy {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (
   have hBtop : ENNReal.ofReal C * wolffEnergy p hp (σ.map Subtype.val) 1 ^ (1 / (p / (p - 1)))
       ≠ ⊤ :=
     ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.rpow_lt_top_of_nonneg hexp hE1.ne).ne
-  let _ : AddCommGroup (F3b_pairs D p) := F3b_addCommGroup D p
-  have hdense : DenseRange (F3b_proj D p) := F3b_denseRange_proj D p
-  have hnorm : ∀ x, ‖F3b_integralMap D p σ x‖ ≤
+  let _ : AddCommGroup (f3bPairs D p) := f3bAddCommGroup D p
+  have hdense : DenseRange (f3bProj D p) := F3b_denseRange_proj D p
+  have hnorm : ∀ x, ‖f3bIntegralMap D p σ x‖ ≤
       (ENNReal.ofReal C * wolffEnergy p hp (σ.map Subtype.val) 1 ^ (1 / (p / (p - 1)))).toReal *
-        ‖F3b_proj D p x‖ := by
+        ‖f3bProj D p x‖ := by
     intro x
     obtain ⟨hφ, hφc, hφs, hφv, hφg⟩ := (PLaplace.mem_smoothTestPairs D p).1 x.2
     have h := F3b_norm_le D p hBtop (hbound D σ hE1 _ _ hφ hφc hφs hφv hφg)
     exact (congrArg norm (PLaplace.smoothTestPairIntegral_apply D p σ x)).trans_le
       (h.trans_eq (congrArg (fun t => _ * ‖t‖) (PLaplace.smoothTestPairProj_apply D p x)).symm)
-  refine ⟨LinearMap.extendOfNorm (E := F3b_pairs D p) (F3b_integralMap D p σ) (F3b_proj D p),
+  refine ⟨LinearMap.extendOfNorm (E := f3bPairs D p) (f3bIntegralMap D p σ) (f3bProj D p),
     ?_, ?_, ?_⟩
   · intro φ w hφ hφc hφs hφv hφg
-    let y : F3b_pairs D p := ⟨(φ, w), (PLaplace.mem_smoothTestPairs D p).2 ⟨hφ, hφc, hφs, hφv, hφg⟩⟩
-    have h := LinearMap.extendOfNorm_eq (E := F3b_pairs D p) (f := F3b_integralMap D p σ)
-      (e := F3b_proj D p) hdense ⟨_, hnorm⟩ y
-    exact (congrArg (LinearMap.extendOfNorm (E := F3b_pairs D p) (F3b_integralMap D p σ)
-      (F3b_proj D p)) (PLaplace.smoothTestPairProj_apply D p y)).symm.trans (h.trans
+    let y : f3bPairs D p := ⟨(φ, w), (PLaplace.mem_smoothTestPairs D p).2 ⟨hφ, hφc, hφs, hφv, hφg⟩⟩
+    have h := LinearMap.extendOfNorm_eq (E := f3bPairs D p) (f := f3bIntegralMap D p σ)
+      (e := f3bProj D p) hdense ⟨_, hnorm⟩ y
+    exact (congrArg (LinearMap.extendOfNorm (E := f3bPairs D p) (f3bIntegralMap D p σ)
+      (f3bProj D p)) (PLaplace.smoothTestPairProj_apply D p y)).symm.trans (h.trans
           (PLaplace.smoothTestPairIntegral_apply D p σ y))
   · intro L' hL'
-    have hL : ∀ x, LinearMap.extendOfNorm (E := F3b_pairs D p) (F3b_integralMap D p σ)
-        (F3b_proj D p) (F3b_proj D p x) = F3b_integralMap D p σ x := fun x =>
-      LinearMap.extendOfNorm_eq (E := F3b_pairs D p) (f := F3b_integralMap D p σ)
-        (e := F3b_proj D p) hdense ⟨_, hnorm⟩ x
+    have hL : ∀ x, LinearMap.extendOfNorm (E := f3bPairs D p) (f3bIntegralMap D p σ)
+        (f3bProj D p) (f3bProj D p x) = f3bIntegralMap D p σ x := fun x =>
+      LinearMap.extendOfNorm_eq (E := f3bPairs D p) (f := f3bIntegralMap D p σ)
+        (e := f3bProj D p) hdense ⟨_, hnorm⟩ x
     refine DFunLike.coe_injective (hdense.equalizer L'.continuous
-      (LinearMap.extendOfNorm (E := F3b_pairs D p) (F3b_integralMap D p σ)
-        (F3b_proj D p)).continuous (funext fun x => ?_))
+      (LinearMap.extendOfNorm (E := f3bPairs D p) (f3bIntegralMap D p σ)
+        (f3bProj D p)).continuous (funext fun x => ?_))
     exact (F3b_apply_proj_eq D p σ L' hL' x).trans (hL x).symm
   · exact F3b_ofReal_opNorm_le D p _ hBtop fun y =>
-      LinearMap.norm_extendOfNorm_apply_le (E := F3b_pairs D p) (f := F3b_integralMap D p σ)
-        (e := F3b_proj D p) hdense _ hnorm y
+      LinearMap.norm_extendOfNorm_apply_le (E := f3bPairs D p) (f := f3bIntegralMap D p σ)
+        (e := f3bProj D p) hdense _ hnorm y
 
 end PLaplace
 

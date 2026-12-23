@@ -97,10 +97,9 @@ private theorem reduction_norm_limit {p : ℝ} (hp : 2 < p)
   exact hc.congr fun j => Real.rpow_rpow_inv (hr j) hp'.ne'
 
 private def reductionSide (P : Problem)
-    (hΩb : Bornology.IsBounded (Ω : Set E)) (hΩL : IsLipschitzDomain (Ω : Set E))
     (u v : W) : Prop :=
   match P with
-  | .dirichlet => (Submodule.Quotient.mk v : TraceSpace Ω hΩb hΩL p) =
+  | .dirichlet => (Submodule.Quotient.mk v : SobolevSpace Ω p ⧸ zeroTraceSubspace Ω p) =
       Submodule.Quotient.mk u
   | .neumann => ∫ x, v.value x ∂mΩ = 0
 
@@ -117,7 +116,7 @@ private theorem reduction_density_solution (P : Problem)
     (hbal : P = .neumann → ∫ x, f x ∂mΩ = 0)
     (u : W) :
     ∃ v : W, SatisfiesEnergyEquation P Ω hΩb hΩL p b μ 0 v ∧
-      reductionSide P hΩb hΩL u v := by
+      reductionSide P u v := by
   cases P with
   | dirichlet =>
     obtain ⟨v, ⟨hv, heq⟩, _⟩ :=
@@ -201,7 +200,7 @@ private theorem reduction_stability
         IsEnergyPairing P Ω hΩb hΩL p μ L →
         IsEnergyPairing P Ω hΩb hΩL p ξ F →
         (P = .neumann → (∫ x, u.value x ∂mΩ) = 0) →
-        reductionSide P hΩb hΩL u v →
+        reductionSide P u v →
         ‖u - v‖ ^ (p - 1) ≤ c * ‖F - L‖ := by
   obtain ⟨c, hc, h⟩ := energylem.stability Ω hΩb hΩc hΩL p hp hpn ν hν
   have h := h Λ hνΛ b hcar hg
@@ -225,7 +224,7 @@ private theorem reduction_solutions (P : Problem)
       ‖F - L‖ ≤ 1 / ((j : ℝ) + 1)) :
     let solves (j : ℕ) (v : W) : Prop :=
       SatisfiesEnergyEquation P Ω hΩb hΩL p b (mus j) 0 v ∧
-        reductionSide P hΩb hΩL (U j) v
+        reductionSide P (U j) v
     (∃ Ubar : ℕ → W, ∀ j, solves j (Ubar j)) ∧
       (∀ Ubar : ℕ → W, (∀ j, solves j (Ubar j)) →
         Tendsto (fun j => ‖U j - Ubar j‖) atTop (𝓝 0)) := by

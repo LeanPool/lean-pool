@@ -19,7 +19,7 @@ public section
 
 open MeasureTheory Set
 
-namespace PLaplace.Paper.cap_dec
+namespace PLaplace.Paper.capDec
 
 variable {X : Type*} [MeasurableSpace X]
 
@@ -243,6 +243,6 @@ theorem carriers {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n →
     · rintro ⟨rfl, rfl, rfl⟩
       exact hWeighted
 
-end PLaplace.Paper.cap_dec
+end PLaplace.Paper.capDec
 
 end

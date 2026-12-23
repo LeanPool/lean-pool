@@ -325,8 +325,8 @@ theorem DE1_energy_limsup {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens 
     (hρMm : ∀ j, Measurable (ρM j))
     (hiP : ∀ j, Integrable (fun x => (ρP j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hiM : ∀ j, Integrable (fun x => (ρM j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hP : Tendsto (fun j => DE1_densityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
-    (hM : Tendsto (fun j => DE1_densityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
+    (hP : Tendsto (fun j => de1DensityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
+    (hM : Tendsto (fun j => de1DensityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
     {w : ℕ → SobolevSpace Ω p} (hw0 : ∀ j, w j ∈ zeroTraceSubspace Ω p)
     (hw : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
       Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))

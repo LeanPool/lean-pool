@@ -399,7 +399,7 @@ theorem lem_slices.energy {n : ℕ} [NeZero n] (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (_hΩc : IsConnected (Ω : Set (Fin n → ℝ))) (_hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
     (p : ℝ) (hp : 2 < p) (_hpn : p < n)
-    (ϑ₀ : Measure ↥(P.carrier Ω)) [IsFiniteMeasure ϑ₀] (T : Set ℝ) (_hTd : Dense T)
+    (ϑ₀ : Measure ↥(P.carrier Ω)) (T : Set ℝ) (_hTd : Dense T)
     (hT : ∀ t ∈ T, ϑ₀ {x | (x : Fin n → ℝ) 0 = t} = 0) :
     letI : Fact (1 ≤ p) := ⟨by linarith⟩
     let S (Q : Problem) := Submodule.span ℝ {γ : SignedMeasure ↥(Q.carrier Ω) | ∃ t ∈ T,

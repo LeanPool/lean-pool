@@ -138,7 +138,7 @@ private theorem product_rep {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Opens
     exact hx.2 (show f x = g (F x) * φ x by rw [e₁, e₂, e₃])
 
 private theorem ramp_eq_cut (l ε : ℝ) (hε : 0 < ε) :
-    ramp l ε hε = DL1_cut l (l + ε) := by
+    ramp l ε hε = dl1Cut l (l + ε) := by
   funext t
   have he : l < l + ε := by linarith
   obtain ⟨h0, h1, _⟩ := ramp_spec l ε hε
@@ -256,7 +256,7 @@ private theorem ramp_flux_test {n : ℕ} (P : Problem)
   have hp₁ : 1 < p := one_lt_two.trans hp
   have : IsFiniteMeasure μ := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
   have hL : LipschitzWith (Real.toNNReal (l + ε - l)⁻¹) g := by
-    rw [show g = DL1_cut l (l + ε) from ramp_eq_cut l ε hε]
+    rw [show g = dl1Cut l (l + ε) from ramp_eq_cut l ε hε]
     exact DL1_lipschitz_cut (by linarith)
   have h0 : g 0 = 0 := (ramp_spec l ε hε).1 0 hl
   have hB := ramp_abs_le_one l ε hε
@@ -352,7 +352,7 @@ private theorem c0_of_smooth {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Open
     {φ : (Fin n → ℝ) → ℝ} (hφ : P.IsSmoothTest Ω φ) :
     ∃ f : C₀(↥(P.carrier Ω), ℝ), ∀ x : ↥(P.carrier Ω), f x = φ x := by
   cases P with
-  | dirichlet => exact ⟨DL1_testC0 φ hφ, fun _ => rfl⟩
+  | dirichlet => exact ⟨dl1TestC0 φ hφ, fun _ => rfl⟩
   | neumann =>
     have : CompactSpace ↥(Problem.neumann.carrier Ω) := isCompact_iff_compactSpace.1
         hΩb.isCompact_closure
@@ -612,7 +612,7 @@ private theorem level_ramp_identity {n : ℕ} (P : Problem) (Ω : TopologicalSpa
       (_hut k hk₀ W hW) hℓ₀ hε hφ hC
     let g := ramp (ℓ : ℝ) ε hε
     have hgC : Continuous g := by
-      rw [show g = DL1_cut ℓ (ℓ + ε) from ramp_eq_cut ℓ ε hε]
+      rw [show g = dl1Cut ℓ (ℓ + ε) from ramp_eq_cut ℓ ε hε]
       exact DL1_continuous_cut _ _
     let F (x : X) := φ (x : Fin n → ℝ) * g (ut x)
     have hdiff (E : Set X) (hE : MeasurableSet E) (hpE : IsPolar p (Subtype.val '' E)) :
@@ -954,7 +954,7 @@ theorem lem_level.step1 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       obtain ⟨t, ht⟩ := hρTest φ hφ
       exact ⟨t, ht.congr (fun ε => integral_congr_ae (ae_of_all _ fun x => (hfφ x).symm))⟩)
   have : IsFiniteMeasure ς := ⟨hςM.trans_lt ENNReal.ofReal_lt_top⟩
-  refine ⟨ς, hςM, fun φ => hς (Radon.R3_incl φ), ?_⟩
+  refine ⟨ς, hςM, fun φ => hς (Radon.r3Incl φ), ?_⟩
   intro k hk Y hYv φ hφ
   obtain ⟨ψ, K, C, hψ, hLip, hB, hψφ, hD⟩ := compact_smooth_test hΩb hφ
   let A := {x : X | (ℓ : ℝ) < ut x}

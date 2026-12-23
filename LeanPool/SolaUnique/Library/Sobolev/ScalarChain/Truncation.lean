@@ -83,7 +83,7 @@ theorem T4_deriv_trunc (k : ℝ) (hk : 0 < k) (t : ℝ) :
       exact le_max_left _ _
 
 /-- An element of the graph `W^{1,r}(Ω)` is determined by its value and its gradient. -/
-theorem T4_ext {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem T4_ext {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {z z' : SobolevSpace Ω r} (hv : z.value = z'.value) (hg : z.grad = z'.grad) : z = z' := by
   apply Subtype.ext
   apply WithLp.ofLp_injective

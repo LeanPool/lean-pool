@@ -204,7 +204,7 @@ theorem lem_shifted.strict {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
     exact add_le_add (add_le_add hrestrict le_rfl) le_rfl
   have hmass : Tendsto (fun m => (α m).totalVariation Set.univ) atTop
       (𝓝 (μ.totalVariation Set.univ)) := by
-    obtain ⟨hpos, hneg, -⟩ := cap_dec.carriers Problem.dirichlet Ω hΩb hΩc hΩL p hp hpn
+    obtain ⟨hpos, hneg, -⟩ := capDec.carriers Problem.dirichlet Ω hΩb hΩc hΩL p hp hpn
       μ μd μp μm hdec
     have hsplit : μ.totalVariation Set.univ =
         μd.totalVariation Set.univ + (μp : Measure ↥(Problem.dirichlet.carrier Ω)) Set.univ +

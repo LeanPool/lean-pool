@@ -87,13 +87,13 @@ private theorem tube_estimate (hp : 1 < p)
   exact mul_le_mul_of_nonneg_left (WithLp.norm_snd_le _ w.1) (by positivity)
 
 private theorem boundary_multiplier (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
     (U : Set (Fin n → ℝ)) (hU : IsOpen U) (hΓ : frontier (Ω : Set (Fin n → ℝ)) ⊆ U) :
     ∃ (χ : (Fin n → ℝ) → ℝ) (M : SobolevSpace Ω p →L[ℝ] SobolevSpace Ω p),
       Continuous χ ∧ (∀ x ∉ U, χ x = 0) ∧
       ∀ w : SobolevSpace Ω p,
         ((M w).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x => χ x * w.value x) ∧
-        (Submodule.Quotient.mk w : TraceSpace Ω hΩb hΩL p) = Submodule.Quotient.mk (M w) ∧
+        (Submodule.Quotient.mk w : SobolevSpace Ω p ⧸ zeroTraceSubspace Ω p) =
+          Submodule.Quotient.mk (M w) ∧
         (MemLp w.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) →
           MemLp (M w).value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ)))) := by
   have hc : IsCompact (frontier (Ω : Set (Fin n → ℝ))) :=
@@ -223,7 +223,7 @@ theorem step6
     (u₀ : SobolevSpace Ω p) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (R : ℝ → SobolevSpace Ω p)
     (hR : ∀ N : ℝ, 0 < N → (R N).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-      fun x => σ * DMOP.DF3_ramp σ N (u₀.value x))
+      fun x => σ * DMOP.df3Ramp σ N (u₀.value x))
     (hb : ∀ N : ℝ, 0 < N → MemLp (R N).value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))))
     (ht : Tendsto R atTop (𝓝 0)) :
     ∃ d : ℝ → ℕ → ℝ, (∀ (N : ℝ) (hN : 0 < N) (j : ℕ) (hj : 0 < j),
@@ -242,7 +242,7 @@ theorem step6
       (fun j hj => by
         obtain ⟨L, hL, -⟩ := (hU j hj).2.1
         exact ⟨L, hL⟩) ε hε
-  obtain ⟨χ, M, hc, h0, hM⟩ := boundary_multiplier (p := p) hΩb hΩL T ho hΓ
+  obtain ⟨χ, M, hc, h0, hM⟩ := boundary_multiplier (p := p) hΩb T ho hΓ
   refine ⟨fun N => (n : ℝ) * B.toReal * ‖M (R N)‖, ?_, ?_⟩
   · have hl := (((M.continuous.tendsto _).comp ht).norm.const_mul ((n : ℝ) * B.toReal))
     rw [map_zero, norm_zero, mul_zero] at hl

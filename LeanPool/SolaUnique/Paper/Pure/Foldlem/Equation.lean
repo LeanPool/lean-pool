@@ -197,7 +197,7 @@ private theorem transported_test {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k 
       exact Matrix.mulVec_zero _
     · exact Set.indicator_of_notMem ht _
   let T : TopologicalSpace.Opens (Fin (k + 1) → ℝ) := ⟨Ψ.target, Ψ.open_target⟩
-  let q := X3_pull (X3_lipPair_symm hL) p v
+  let q := x3Pull (X3_lipPair_symm hL) p v
   have hqt : (⇑q.value : (Fin (k + 1) → ℝ) → ℝ) =ᵐ[volume.restrict Ψ.target] ψ := by
     have he := X3_pv_ae (X3_lipPair_symm hL) p v.value
     refine he.trans ?_
@@ -269,10 +269,10 @@ private theorem derivative_reflected {k : ℕ} {Φ : (Fin (k + 1) → ℝ) → �
     (fun i => fderiv ℝ (fun z => Φ (reflectLast z)) y (Pi.single i 1)) =
       reflectLast (fun i => fderiv ℝ Φ (reflectLast y) (Pi.single i 1)) := by
   have he : fderiv ℝ (fun z => Φ (reflectLast z)) y =
-      (fderiv ℝ Φ (reflectLast y)).comp (X4_reflL k) := by
-    have hR : HasFDerivAt reflectLast (X4_reflL k) y := by
+      (fderiv ℝ Φ (reflectLast y)).comp (x4ReflL k) := by
+    have hR : HasFDerivAt reflectLast (x4ReflL k) y := by
       rw [← X4_coe_reflL]
-      exact (X4_reflL k).hasFDerivAt
+      exact (x4ReflL k).hasFDerivAt
     exact (((hΦ.differentiable (by simp) (reflectLast y)).hasFDerivAt).comp y hR).fderiv
   funext i
   rw [he, ContinuousLinearMap.comp_apply, X4_reflL_apply, X4_reflectLast_single,
@@ -340,7 +340,7 @@ private theorem test_graph_norm_reflected {k : ℕ} {p : ℝ} [Fact (1 ≤ p)]
     ‖v‖ = ‖u‖ := by
   have hR : ContDiff ℝ ∞ (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ)) := by
     rw [← X4_coe_reflL]
-    exact (X4_reflL k).contDiff
+    exact (x4ReflL k).contDiff
   have hφR := hφ.comp hR
   rw [test_graph_norm hφ hs u hu hug, test_graph_norm hφR hs' v hv hvg]
   have hval := eLpNorm_comp_measurePreserving (p := ENNReal.ofReal p)
@@ -353,14 +353,14 @@ private theorem test_graph_norm_reflected {k : ℕ} {p : ℝ} [Fact (1 ≤ p)]
       ((continuous_smoothGradient hφ).comp X4_continuous_reflectLast).aestronglyMeasurable
     filter_upwards with y
     have hsmooth : smoothGradient (φ ∘ reflectLast) y =
-        X4_reflE k (smoothGradient φ (reflectLast y)) := by
+        x4ReflE k (smoothGradient φ (reflectLast y)) := by
       apply WithLp.ofLp_injective 2
       rw [ofLp_smoothGradient]
       change (fun i => fderiv ℝ (fun z => φ (reflectLast z)) y (Pi.single i 1)) = _
       rw [derivative_reflected hφ]
       funext i
       change reflectLast (fun j => fderiv ℝ φ (reflectLast y) (Pi.single j 1)) i =
-        X4_reflE k (smoothGradient φ (reflectLast y)) i
+        x4ReflE k (smoothGradient φ (reflectLast y)) i
       rw [X4_reflE_apply, X4_reflectLast_apply]
       rfl
     rw [hsmooth, X4_norm_reflE]
@@ -545,7 +545,7 @@ private theorem folded_ball_dual {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (k 
   have hRdiff : ContDiff ℝ ∞ R := by
     change ContDiff ℝ ∞ (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ))
     rw [← X4_coe_reflL]
-    exact (X4_reflL k).contDiff
+    exact (x4ReflL k).contDiff
   have hQS : (OΨ : Set (Fin (k + 1) → ℝ)) ⊆ Ψ.source := hOΨ.symm ▸ (chart_support hO).1
   have htsR {Φ : (Fin (k + 1) → ℝ) → ℝ} (hs : tsupport Φ ⊆ (OΨ : Set (Fin (k + 1) → ℝ))) :
       tsupport (Φ ∘ R) ⊆ (OΨ : Set (Fin (k + 1) → ℝ)) :=
@@ -714,7 +714,7 @@ theorem foldlem.equation {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) →
   have hRdiff : ContDiff ℝ ∞ R := by
     change ContDiff ℝ ∞ (reflectLast : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ))
     rw [← X4_coe_reflL]
-    exact (X4_reflL k).contDiff
+    exact (x4ReflL k).contDiff
   have hDopen : IsOpen (O ∩ (Ω : Set (Fin (k + 1) → ℝ))) := by
     obtain ⟨W, hW, hOW⟩ := hO.2.2
     rw [hOW, Set.inter_assoc, Set.inter_eq_right.mpr subset_closure]

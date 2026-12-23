@@ -782,7 +782,7 @@ open scoped ENNReal NNReal ContDiff
 /-- The mass bound of the level step: if `v` is a supersolution in `B(x, 4ρ) ⊆ D` whose gradient
 equals the gradient `H` of `h` in the collar `13ρ/8 ≤ |y - x| ≤ 15ρ/8`, then every admissible test
 `ψ ≤ 1` supported in `Bc(x, 4ρ/3)` has `∫ b(Dv)·Dψ ≤ m(Bc(x, 2ρ))`, `m` the Riesz measure of `h`. -/
-theorem WU2_mass {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ} [Fact (1 ≤ p)]
+theorem WU2_mass {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p ν Λ : ℝ}
     (hp1 : 1 < p) (hΛ : 0 ≤ Λ) {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (hb : StructureOn D p ν Λ b) {h : (Fin n → ℝ) → ℝ} {H : (Fin n → ℝ) → (Fin n → ℝ)}
     (hjh : MemSobolevLoc D p hp1.le h H) {m : Measure D}

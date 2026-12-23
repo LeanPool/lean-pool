@@ -26,8 +26,7 @@ open scoped ContDiff ENNReal
 open Filter Topology Metric Set
 
 /-- The classes of `C^∞_c(Ω)` tests: the generating set of `zeroTraceSubspace Ω r`. -/
-@[expose] def smoothSobolevTests {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact
-    (1 ≤ r)] :
+@[expose] def smoothSobolevTests {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) :
     Set (SobolevSpace Ω r) :=
   {w | ∃ φ : (Fin n → ℝ) → ℝ,
     ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) ∧
@@ -36,8 +35,7 @@ open Filter Topology Metric Set
       fun x i => fderiv ℝ φ x (Pi.single i 1)}
 
 /-- The generating set of `zeroTraceSubspace` contains its span. -/
-theorem span_smoothSobolevTests_subset {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
-    [Fact (1 ≤ r)] :
+theorem span_smoothSobolevTests_subset {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} :
     (Submodule.span ℝ (smoothSobolevTests Ω r) : Set (SobolevSpace Ω r)) ⊆ smoothSobolevTests Ω
         r := by
   intro v hv
@@ -132,7 +130,7 @@ open scoped ContDiff
 
 /-- Every element of the span of the smooth generators is the class of one smooth test. -/
 theorem exists_smooth_of_mem_span_tests {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] {w : SobolevSpace Ω p}
+    {w : SobolevSpace Ω p}
     (hw : w ∈ Submodule.span ℝ {w : SobolevSpace Ω p | ∃ φ : (Fin n → ℝ) → ℝ,
       ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) ∧
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] φ ∧

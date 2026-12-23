@@ -276,7 +276,7 @@ theorem exists_zeroTrace_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
 
 /-- Smooth compactly supported tests span a dense subspace of the zero-trace space. -/
 theorem span_smoothTests_dense_zeroTrace {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] {s : SobolevSpace B p}
+    {s : SobolevSpace B p}
     (hs : s ∈ Submodule.span ℝ {w : SobolevSpace B p | ∃ φ : (Fin n → ℝ) → ℝ,
       ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (B : Set (Fin n → ℝ)) ∧
       w.value =ᵐ[volume.restrict (B : Set (Fin n → ℝ))] φ ∧
@@ -601,7 +601,7 @@ theorem exists_posPart_zeroTrace {n : ℕ} {B : TopologicalSpace.Opens (Fin n �
         (fun x => max ((w : SobolevSpace B p).value x - g x) 0) := by
   obtain ⟨z, s, C, hbd, hvt, hle⟩ := posPart_approx hg hg0 w
   obtain ⟨zl, k, hk, hconv⟩ := @exists_weakly_convergent_subseq (zeroTraceSubspace B p) _
-    (zeroTraceSubspace B p).normedSpace _ (reflexive_w1pZero B p hp1) z ⟨_, hbd⟩
+    (zeroTraceSubspace B p).normedSpace (reflexive_w1pZero B p hp1) z ⟨_, hbd⟩
   have hvm : MemLp (fun x => max ((w : SobolevSpace B p).value x - g x) 0) (ENNReal.ofReal p)
       (volume.restrict (B : Set (Fin n → ℝ))) := by
     have hgm : AEStronglyMeasurable g (volume.restrict (B : Set (Fin n → ℝ))) :=

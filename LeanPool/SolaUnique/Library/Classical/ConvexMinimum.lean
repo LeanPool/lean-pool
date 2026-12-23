@@ -96,7 +96,7 @@ theorem C1_isCompact_weak_preimage {E : Type*} [NormedAddCommGroup E] [NormedSpa
 /-- A norm-lower-semicontinuous convex energy, finite somewhere and coercive on a nonempty closed
 convex subset of a real reflexive Banach space, attains a finite minimum there. -/
 theorem exists_finite_min_of_reflexive {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [CompleteSpace E] (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
+    (hE : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E))
     (K : Set E) (hne : K.Nonempty) (hK : IsClosed K) (hcK : Convex ℝ K)
     (J : K → WithTop ℝ)
     (hcJ : Convex ℝ {z : E × ℝ | ∃ h : z.1 ∈ K, J ⟨z.1, h⟩ ≤ (z.2 : WithTop ℝ)})

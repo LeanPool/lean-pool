@@ -44,7 +44,7 @@ namespace PLaplace.Paper
 
 /-- `energylem-pieces#borel-representative`: a quasi continuous function
 on a Borel set agrees with a Borel function outside a polar Borel set. -/
-theorem energylem_pieces.borel_representative {n : ℕ} (p : ℝ) [Fact (1 ≤ p)]
+theorem energylemPieces.borel_representative {n : ℕ} (p : ℝ) [Fact (1 ≤ p)]
     (hp : 2 < p) (hpn : p < n)
     (S : Set (Fin n → ℝ)) (hS : MeasurableSet S)
     (f : (Fin n → ℝ) → ℝ) (hf : IsQuasiContinuousOn p S f) :

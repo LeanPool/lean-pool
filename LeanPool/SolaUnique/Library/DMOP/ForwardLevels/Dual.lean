@@ -60,7 +60,7 @@ theorem DL2_inner_toLp {n : ℕ} (z : Fin n → ℝ) (e : EuclideanSpace ℝ (Fi
   simp [mul_comm]
 
 /-- The gradient map `W^{1,p}(Ω) → Lᵖ(Ω; ℝⁿ)`, `w ↦ w.grad`, as a continuous linear map. -/
-@[expose] noncomputable def DL2_gradCLM {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+@[expose] noncomputable def dl2GradCLM {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (p : ℝ) [Fact (1 ≤ p)] :
     SobolevSpace Ω p →L[ℝ]
       Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
@@ -71,7 +71,7 @@ theorem DL2_inner_toLp {n : ℕ} (z : Fin n → ℝ) (e : EuclideanSpace ℝ (Fi
       continuous_subtype_val }
 
 theorem DL2_gradCLM_apply {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : DL2_gradCLM Ω p w = w.grad :=
+    [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : dl2GradCLM Ω p w = w.grad :=
   rfl
 
 /-- A flux in `Lᵖ'(Ω; ℝⁿ)` pairs with the gradients of `W^{1,p}_0(Ω)` to a continuous linear
@@ -92,7 +92,7 @@ theorem DL2_exists_functional {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
     ⟨ENNReal.one_le_ofReal.2 (by rw [le_div_iff₀ (by linarith)]; linarith)⟩
   refine ⟨((innerSL ℝ).lpPairing (volume.restrict (Ω : Set (Fin n → ℝ)))
       (ENNReal.ofReal (p / (p - 1))) (ENNReal.ofReal p) (hf.toLp _)).comp
-      ((DL2_gradCLM Ω p).comp (zeroTraceSubspace Ω p).subtypeL), fun w => ⟨?_, ?_⟩⟩
+      ((dl2GradCLM Ω p).comp (zeroTraceSubspace Ω p).subtypeL), fun w => ⟨?_, ?_⟩⟩
   · have h := (innerSL ℝ).memLp_of_bilin (r := 1) hf (Lp.memLp (w : SobolevSpace Ω p).grad)
     refine (memLp_one_iff_integrable.1 h).congr (Eventually.of_forall fun x => ?_)
     exact DL2_inner_toLp _ _

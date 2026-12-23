@@ -71,7 +71,7 @@ theorem Tcor {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ
     | .neumann, μ => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn a μ 0 u := by
   obtain ⟨hum, hSob, hTrunc, ⟨ut, hutb, hut⟩, hTrace⟩ :=
     Tcor.regularity P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hgrowth ha0 u _hT G _hG μ _hμ
-  obtain ⟨E, _, _, _, hdec, _⟩ := cap_dec.construction P Ω hΩb hΩc hΩL p hp hpn μ
+  obtain ⟨E, _, _, _, hdec, _⟩ := capDec.construction P Ω hΩb hΩc hΩL p hp hpn μ
   let μd : SignedMeasure ↥(P.carrier Ω) := μ.restrict Eᶜ
   let μc : SignedMeasure ↥(P.carrier Ω) := μ.restrict E
   let μp : FiniteMeasure ↥(P.carrier Ω) := ⟨μc.toJordanDecomposition.posPart, inferInstance⟩

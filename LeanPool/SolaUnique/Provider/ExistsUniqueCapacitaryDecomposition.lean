@@ -54,7 +54,7 @@ theorem existsUnique_capacitaryDecomposition {n : ℕ} (P : Problem)
       IsCapacitaryDecomposition p P Ω hΩb μ d.1 d.2.1 d.2.2 :=
   by
     obtain ⟨E₀, _, _, _, hdec, huniq⟩ :=
-      Paper.cap_dec.construction P Ω hΩb hΩc hΩL p hp hpn μ
+      Paper.capDec.construction P Ω hΩb hΩc hΩL p hp hpn μ
     let μc : SignedMeasure ↥(P.carrier Ω) := μ.restrict E₀
     refine ⟨(μ.restrict E₀ᶜ, ⟨μc.toJordanDecomposition.posPart, inferInstance⟩,
       ⟨μc.toJordanDecomposition.negPart, inferInstance⟩), hdec, ?_⟩

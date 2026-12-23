@@ -46,7 +46,7 @@ Route. The bound is proved from the definition of `condenser` with smooth tests 
 * Exceptional sets. The failure set of `f ≥ 1` on `E` and the non-convergence set in `D` are polar,
   so their condenser capacity vanishes (`condenser_eq_zero_iff`), and they have open
   neighbourhoods in `D` on whose compact subsets the smooth cost is small (`PR5_exists_open`).
-* Softening. `PR5_soft c δ φ = c (√(φ² + δ²) - δ)` is smooth, nonnegative, `≥ c (|φ| - δ)`, with
+* Softening. `pr5Soft c δ φ = c (√(φ² + δ²) - δ)` is smooth, nonnegative, `≥ c (|φ| - δ)`, with
   gradient energy at most `c` times that of `φ` (`PR5_soft_spec`); sums of such tests are tests,
   with subadditive energy (`PR5_energy_add`, `PR5_sum`).
 * Fixed scale `j ≥ 3` (`PR5_key`). Off the open sets `U_m = {softened 2^{m+1} |φ_{m+1} - φ_m| > 1}`,
@@ -69,30 +69,30 @@ section PR5Helpers
 open scoped ContDiff ENNReal
 
 /-- The Euclidean gradient field `x ↦ ∇φ(x)` of a function `φ` on `ℝⁿ`. -/
-noncomputable def PR5_grad {n : ℕ} (φ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
+noncomputable def pr5Grad {n : ℕ} (φ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
     EuclideanSpace ℝ (Fin n) := smoothGradient φ x
 
 /-- The `Lᵖ(D)` norm of the gradient of `φ`, `(∫_D |∇φ|^p)^{1/p}`. -/
-noncomputable def PR5_energy {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
+noncomputable def pr5Energy {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     (φ : (Fin n → ℝ) → ℝ) : ℝ≥0∞ :=
-  eLpNorm (PR5_grad φ) (ENNReal.ofReal p) (volume.restrict (D : Set (Fin n → ℝ)))
+  eLpNorm (pr5Grad φ) (ENNReal.ofReal p) (volume.restrict (D : Set (Fin n → ℝ)))
 
 /-- The smooth nonnegative softening `c (√(φ² + δ²) - δ)` of `c |φ|`. -/
-noncomputable def PR5_soft {n : ℕ} (c δ : ℝ) (φ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : ℝ :=
+noncomputable def pr5Soft {n : ℕ} (c δ : ℝ) (φ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : ℝ :=
   c * (Real.sqrt (φ x ^ 2 + δ ^ 2) - δ)
 
-/-- The gradient integral in `smoothCost` is the `p`-th power of `PR5_energy`. -/
+/-- The gradient integral in `smoothCost` is the `p`-th power of `pr5Energy`. -/
 theorem PR5_lintegral_eq {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ ∞ φ) :
     ∫⁻ x in (D : Set (Fin n → ℝ)),
       ENNReal.ofReal (len (fun i => fderiv ℝ φ x (Pi.single i 1)) ^ p) =
-      PR5_energy D p φ ^ p := by
+      pr5Energy D p φ ^ p := by
   have hp0 : 0 < p := lt_of_lt_of_le one_pos Fact.out
-  have hm : AEStronglyMeasurable (PR5_grad φ) (volume.restrict (D : Set (Fin n → ℝ))) :=
+  have hm : AEStronglyMeasurable (pr5Grad φ) (volume.restrict (D : Set (Fin n → ℝ))) :=
     (continuous_smoothGradient hφ).aestronglyMeasurable
-  rw [PR5_energy, ← lintegral_ofReal_norm_rpow_eq hp0 hm]
+  rw [pr5Energy, ← lintegral_ofReal_norm_rpow_eq hp0 hm]
   refine lintegral_congr fun x => ?_
-  rw [norm_ofLp_eq_len, PR5_grad, ofLp_smoothGradient]
+  rw [norm_ofLp_eq_len, pr5Grad, ofLp_smoothGradient]
 
 /-- An admissible smooth test bounds the smooth cost. -/
 theorem PR5_smoothCost_le {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
@@ -100,7 +100,7 @@ theorem PR5_smoothCost_le {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)}
     (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ (D : Set (Fin n → ℝ)))
     (hG : ∃ G : Set (Fin n → ℝ), IsOpen G ∧ K ⊆ G ∧ G ⊆ (D : Set (Fin n → ℝ)) ∧
       ∀ x ∈ G, 1 ≤ φ x) :
-    smoothCost D p K ≤ PR5_energy D p φ ^ p := by
+    smoothCost D p K ≤ pr5Energy D p φ ^ p := by
   rw [← PR5_lintegral_eq hφ]
   unfold smoothCost
   exact iInf_le_of_le φ (iInf_le_of_le hφ (iInf_le_of_le hc (iInf_le_of_le hs
@@ -113,7 +113,7 @@ theorem PR5_exists_test {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {
       tsupport φ ⊆ (D : Set (Fin n → ℝ)) ∧
       (∃ G : Set (Fin n → ℝ), IsOpen G ∧ K ⊆ G ∧ G ⊆ (D : Set (Fin n → ℝ)) ∧
         ∀ x ∈ G, 1 ≤ φ x) ∧
-      PR5_energy D p φ ^ p < c := by
+      pr5Energy D p φ ^ p < c := by
   unfold smoothCost at h
   simp only [iInf_lt_iff] at h
   obtain ⟨φ, h1, h2, h3, h4, h5⟩ := h
@@ -153,35 +153,35 @@ theorem PR5_abs_deriv_le {δ : ℝ} (hδ : 0 < δ) (t : ℝ) :
 /-- The gradient of the softening. -/
 theorem PR5_grad_soft {n : ℕ} {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ ∞ φ) (c : ℝ) {δ : ℝ}
     (hδ : 0 < δ) (x : Fin n → ℝ) :
-    PR5_grad (PR5_soft c δ φ) x =
-      (c * (2 * φ x / (2 * Real.sqrt (φ x ^ 2 + δ ^ 2)))) • PR5_grad φ x := by
+    pr5Grad (pr5Soft c δ φ) x =
+      (c * (2 * φ x / (2 * Real.sqrt (φ x ^ 2 + δ ^ 2)))) • pr5Grad φ x := by
   have hd : HasFDerivAt φ (fderiv ℝ φ x) x := (hφ.differentiable (by simp) x).hasFDerivAt
-  have h : HasFDerivAt (PR5_soft c δ φ)
+  have h : HasFDerivAt (pr5Soft c δ φ)
       (c • (2 * φ x / (2 * Real.sqrt (φ x ^ 2 + δ ^ 2))) • fderiv ℝ φ x) x :=
     (((PR5_hasDerivAt_sqrt hδ (φ x)).comp_hasFDerivAt x hd).sub_const δ).const_mul c
   ext i
-  simp [PR5_grad, smoothGradient, h.fderiv, mul_assoc]
+  simp [pr5Grad, smoothGradient, h.fderiv, mul_assoc]
 
 /-- The softening of an admissible test: smooth, nonnegative, with compact support in `D`, at
 least `c (|φ| - δ)`, and with gradient energy at most `c` times that of `φ`. -/
-theorem PR5_soft_spec {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
+theorem PR5_soft_spec {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ)
     (hs : tsupport φ ⊆ (D : Set (Fin n → ℝ))) {c δ : ℝ} (hc0 : 0 ≤ c) (hδ : 0 < δ) :
-    (ContDiff ℝ ∞ (PR5_soft c δ φ) ∧ HasCompactSupport (PR5_soft c δ φ) ∧
-      tsupport (PR5_soft c δ φ) ⊆ (D : Set (Fin n → ℝ)) ∧ ∀ x, 0 ≤ PR5_soft c δ φ x) ∧
-      (∀ x, c * (|φ x| - δ) ≤ PR5_soft c δ φ x) ∧
-      PR5_energy D p (PR5_soft c δ φ) ≤ ENNReal.ofReal c * PR5_energy D p φ := by
+    (ContDiff ℝ ∞ (pr5Soft c δ φ) ∧ HasCompactSupport (pr5Soft c δ φ) ∧
+      tsupport (pr5Soft c δ φ) ⊆ (D : Set (Fin n → ℝ)) ∧ ∀ x, 0 ≤ pr5Soft c δ φ x) ∧
+      (∀ x, c * (|φ x| - δ) ≤ pr5Soft c δ φ x) ∧
+      pr5Energy D p (pr5Soft c δ φ) ≤ ENNReal.ofReal c * pr5Energy D p φ := by
   have hsq : ∀ t : ℝ, 0 < t ^ 2 + δ ^ 2 := fun t => by nlinarith [sq_nonneg t, pow_pos hδ 2]
-  have hcd : ContDiff ℝ ∞ (PR5_soft c δ φ) :=
+  have hcd : ContDiff ℝ ∞ (pr5Soft c δ φ) :=
     contDiff_const.mul ((((hφ.pow 2).add contDiff_const).sqrt fun x => (hsq (φ x)).ne').sub
       contDiff_const)
-  have hsupp : Function.support (PR5_soft c δ φ) ⊆ Function.support φ := by
+  have hsupp : Function.support (pr5Soft c δ φ) ⊆ Function.support φ := by
     intro x hx h0
     apply hx
-    simp only [PR5_soft]
+    simp only [pr5Soft]
     rw [show φ x = 0 from h0]
     simp [Real.sqrt_sq hδ.le]
-  have hlow : ∀ x, c * (|φ x| - δ) ≤ PR5_soft c δ φ x := fun x =>
+  have hlow : ∀ x, c * (|φ x| - δ) ≤ pr5Soft c δ φ x := fun x =>
     mul_le_mul_of_nonneg_left (by linarith [Real.abs_le_sqrt (by nlinarith [pow_pos hδ 2] :
       φ x ^ 2 ≤ φ x ^ 2 + δ ^ 2)]) hc0
   refine ⟨⟨hcd, hc.mono hsupp, (closure_mono hsupp).trans hs, fun x => ?_⟩, hlow, ?_⟩
@@ -189,7 +189,7 @@ theorem PR5_soft_spec {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p 
       Real.abs_le_sqrt (by nlinarith [sq_nonneg (φ x)])
     rw [abs_of_pos hδ] at h1
     exact mul_nonneg hc0 (by linarith)
-  · rw [PR5_energy, PR5_energy, ← Real.eNorm_of_nonneg hc0, ← eLpNorm_const_smul]
+  · rw [pr5Energy, pr5Energy, ← Real.eNorm_of_nonneg hc0, ← eLpNorm_const_smul]
     refine eLpNorm_mono (continuous_smoothGradient hcd).aestronglyMeasurable fun x => ?_
     rw [PR5_grad_soft hφ c hδ x, Pi.smul_apply, norm_smul, norm_smul, Real.norm_eq_abs,
       Real.norm_eq_abs, abs_mul, abs_of_nonneg hc0, mul_assoc]
@@ -199,15 +199,15 @@ theorem PR5_soft_spec {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p 
 /-- The gradient energy is subadditive. -/
 theorem PR5_energy_add {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
     {g h : (Fin n → ℝ) → ℝ} (hg : ContDiff ℝ ∞ g) (hh : ContDiff ℝ ∞ h) :
-    PR5_energy D p (fun x => g x + h x) ≤ PR5_energy D p g + PR5_energy D p h := by
+    pr5Energy D p (fun x => g x + h x) ≤ pr5Energy D p g + pr5Energy D p h := by
   have hP1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := Fact.out
-  have e : PR5_grad (fun x => g x + h x) = PR5_grad g + PR5_grad h := by
+  have e : pr5Grad (fun x => g x + h x) = pr5Grad g + pr5Grad h := by
     funext x
     ext i
     rw [show (fun x => g x + h x) = g + h from rfl]
-    simp [PR5_grad, smoothGradient, fderiv_add (hg.differentiable (by simp) x)
+    simp [pr5Grad, smoothGradient, fderiv_add (hg.differentiable (by simp) x)
         (hh.differentiable (by simp) x)]
-  rw [PR5_energy, e]
+  rw [pr5Energy, e]
   exact eLpNorm_add_le hP1
 
 /-- Sums of nonnegative admissible tests are nonnegative admissible tests. -/
@@ -228,19 +228,19 @@ theorem PR5_sum {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
       HasCompactSupport (fun x => ∑ i ∈ Finset.range N, g i x) ∧
       tsupport (fun x => ∑ i ∈ Finset.range N, g i x) ⊆ (D : Set (Fin n → ℝ)) ∧
       ∀ x, 0 ≤ ∑ i ∈ Finset.range N, g i x) ∧
-      PR5_energy D p (fun x => ∑ i ∈ Finset.range N, g i x) ≤
-        ∑ i ∈ Finset.range N, PR5_energy D p (g i) := by
+      pr5Energy D p (fun x => ∑ i ∈ Finset.range N, g i x) ≤
+        ∑ i ∈ Finset.range N, pr5Energy D p (g i) := by
   induction N with
   | zero =>
     simp only [Finset.range_zero, Finset.sum_empty]
     refine ⟨⟨contDiff_const, HasCompactSupport.zero, ?_, fun _ => le_rfl⟩, ?_⟩
     · rw [show (fun _ : Fin n → ℝ => (0 : ℝ)) = 0 from rfl, tsupport_zero]
       exact Set.empty_subset _
-    · have e : PR5_grad (fun _ : Fin n → ℝ => (0 : ℝ)) = 0 := by
+    · have e : pr5Grad (fun _ : Fin n → ℝ => (0 : ℝ)) = 0 := by
         funext x
         ext i
-        simp [PR5_grad, smoothGradient]
-      rw [PR5_energy, e, eLpNorm_zero]
+        simp [pr5Grad, smoothGradient]
+      rw [pr5Energy, e, eLpNorm_zero]
   | succ N ih =>
     simp only [Finset.sum_range_succ]
     exact ⟨PR5_adm_add ih.1 (hg N), (PR5_energy_add ih.1.1 (hg N).1).trans (by gcongr; exact ih.2)⟩
@@ -250,8 +250,8 @@ theorem PR5_energy_eq {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p 
     (y : SobolevSpace D p) {φ : (Fin n → ℝ) → ℝ}
     (hg : (fun x => WithLp.ofLp (y.grad x)) =ᵐ[volume.restrict (D : Set (Fin n → ℝ))]
       fun x i => fderiv ℝ φ x (Pi.single i 1)) :
-    PR5_energy D p φ = ENNReal.ofReal ‖y.grad‖ := by
-  rw [ofReal_norm, Lp.eNorm_def, PR5_energy]
+    pr5Energy D p φ = ENNReal.ofReal ‖y.grad‖ := by
+  rw [ofReal_norm, Lp.eNorm_def, pr5Energy]
   refine eLpNorm_congr_ae ?_
   filter_upwards [hg] with x hx
   exact WithLp.ofLp_injective _ ((ofLp_smoothGradient φ x).trans hx.symm)
@@ -263,7 +263,7 @@ theorem PR5_energy_sub {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {p
       fun x i => fderiv ℝ φ x (Pi.single i 1))
     (hb : (fun x => WithLp.ofLp (b.grad x)) =ᵐ[volume.restrict (D : Set (Fin n → ℝ))]
       fun x i => fderiv ℝ ψ x (Pi.single i 1)) :
-    PR5_energy D p (fun x => φ x - ψ x) = ENNReal.ofReal ‖(a - b).grad‖ := by
+    pr5Energy D p (fun x => φ x - ψ x) = ENNReal.ofReal ‖(a - b).grad‖ := by
   refine PR5_energy_eq (a - b) ?_
   have e : (a - b).grad = a.grad - b.grad := rfl
   filter_upwards [Lp.coeFn_sub a.grad b.grad, ha, hb] with x h0 h1 h2
@@ -343,15 +343,15 @@ theorem PR5_norm_grad_le_add {n : ℕ} {D : TopologicalSpace.Opens (Fin n → �
 
 private theorem PR5_softened_energy_bound {n : ℕ} {p : ℝ}
     {D : TopologicalSpace.Opens (Fin n → ℝ)} {g φ : ℕ → (Fin n → ℝ) → ℝ}
-    (hgs : ∀ m, PR5_energy D p (g m) ≤
+    (hgs : ∀ m, pr5Energy D p (g m) ≤
       ENNReal.ofReal ((1 / 2 : ℝ) ^ (m + 1))⁻¹ *
-        PR5_energy D p (fun x => φ (m + 1) x - φ m x))
-    (he1 : ∀ m, PR5_energy D p (fun x => φ (m + 1) x - φ m x) ≤
+        pr5Energy D p (fun x => φ (m + 1) x - φ m x))
+    (he1 : ∀ m, pr5Energy D p (fun x => φ (m + 1) x - φ m x) ≤
       ENNReal.ofReal (2 * (1 / 4 : ℝ) ^ m)) :
-    ∀ m, PR5_energy D p (g m) ≤ ENNReal.ofReal (4 * (1 / 2 : ℝ) ^ m) := fun m => by
-  calc PR5_energy D p (g m)
+    ∀ m, pr5Energy D p (g m) ≤ ENNReal.ofReal (4 * (1 / 2 : ℝ) ^ m) := fun m => by
+  calc pr5Energy D p (g m)
       ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ (m + 1))⁻¹ *
-          PR5_energy D p (fun x => φ (m + 1) x - φ m x) := hgs m
+          pr5Energy D p (fun x => φ (m + 1) x - φ m x) := hgs m
     _ ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ (m + 1))⁻¹ * ENNReal.ofReal (2 * (1 / 4 : ℝ) ^ m) := by
         gcongr
         exact he1 m
@@ -376,8 +376,8 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (hφ : ∀ m, ContDiff ℝ ∞ (φ m) ∧ HasCompactSupport (φ m) ∧
       tsupport (φ m) ⊆ (D : Set (Fin n → ℝ)))
     {a : ℝ} (ha : 0 ≤ a)
-    (he0 : ∀ m, PR5_energy D p (φ m) ≤ ENNReal.ofReal (a + (1 / 4 : ℝ) ^ m))
-    (he1 : ∀ m, PR5_energy D p (fun x => φ (m + 1) x - φ m x) ≤
+    (he0 : ∀ m, pr5Energy D p (φ m) ≤ ENNReal.ofReal (a + (1 / 4 : ℝ) ^ m))
+    (he1 : ∀ m, pr5Energy D p (fun x => φ (m + 1) x - φ m x) ≤
       ENNReal.ofReal (2 * (1 / 4 : ℝ) ^ m))
     {f : (Fin n → ℝ) → ℝ}
     (hE : ∀ x ∈ E, x ∈ S₁ ∨ x ∈ S₂ ∨ (1 ≤ f x ∧ Tendsto (fun m => φ m x) atTop (𝓝 (f x))))
@@ -399,7 +399,7 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     ⟨(hφ (m + 1)).1.sub (hφ m).1, (hφ (m + 1)).2.1.sub (hφ m).2.1,
       (tsupport_sub _ _).trans (Set.union_subset (hφ (m + 1)).2.2 (hφ m).2.2)⟩
   set g : ℕ → (Fin n → ℝ) → ℝ := fun m =>
-    PR5_soft ((1 / 2 : ℝ) ^ (m + 1))⁻¹ ((1 / 2 : ℝ) ^ (m + 1)) (fun x => φ (m + 1) x - φ m x)
+    pr5Soft ((1 / 2 : ℝ) ^ (m + 1))⁻¹ ((1 / 2 : ℝ) ^ (m + 1)) (fun x => φ (m + 1) x - φ m x)
     with hgdef
   have hgs := fun m => PR5_soft_spec (D := D) (p := p) (hψ m).1 (hψ m).2.1 (hψ m).2.2
     (inv_nonneg.2 (pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) (m + 1)))
@@ -416,7 +416,7 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   have hUD : ∀ m, {x | 1 < g m x} ⊆ (D : Set (Fin n → ℝ)) := fun m x hx =>
     (hgs m).1.2.2.1 (subset_tsupport _ (lt_trans one_pos hx).ne')
   -- the softened late approximant
-  set g₀ := PR5_soft c₀ ((1 / 2 : ℝ) ^ j) (φ j) with hg₀def
+  set g₀ := pr5Soft c₀ ((1 / 2 : ℝ) ^ j) (φ j) with hg₀def
   have hg₀s := PR5_soft_spec (D := D) (p := p) (hφ j).1 (hφ j).2.1 (hφ j).2.2 hc₀.le hr0
   have hG₁o : IsOpen {x | 1 < g₀ x} := isOpen_lt continuous_const hg₀s.1.1.continuous
   have hG₁D : {x | 1 < g₀ x} ⊆ (D : Set (Fin n → ℝ)) := fun x hx =>
@@ -487,9 +487,9 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     PR5_exists_test (hG₃ K₃ hK₃ hK₃G)
   obtain ⟨χ₄, hχ₄, hχ₄c, hχ₄s, ⟨O₄, hO₄o, hKO₄, hO₄D, hχ₄1⟩, hχ₄e⟩ :=
     PR5_exists_test (hG₄ K₄ hK₄ hK₄G)
-  have hχ₃e' : PR5_energy D p χ₃ ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ j) :=
+  have hχ₃e' : pr5Energy D p χ₃ ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ j) :=
     ((ENNReal.rpow_lt_rpow_iff hp0).1 hχ₃e).le
-  have hχ₄e' : PR5_energy D p χ₄ ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ j) :=
+  have hχ₄e' : pr5Energy D p χ₄ ≤ ENNReal.ofReal ((1 / 2 : ℝ) ^ j) :=
     ((ENNReal.rpow_lt_rpow_iff hp0).1 hχ₄e).le
   -- the combined test
   have hg₃s := PR5_soft_spec (D := D) (p := p) hχ₃ hχ₃c hχ₃s (c := 2) (δ := 1 / 2)
@@ -498,8 +498,8 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (by norm_num) (by norm_num)
   have hWs := PR5_sum (D := D) (p := p) (fun i => g (j + i)) (fun i => (hgs (j + i)).1) N
   set W : (Fin n → ℝ) → ℝ := fun x => ∑ i ∈ Finset.range N, g (j + i) x with hWdef
-  set g₃ := PR5_soft 2 (1 / 2) χ₃ with hg₃def
-  set g₄ := PR5_soft 2 (1 / 2) χ₄ with hg₄def
+  set g₃ := pr5Soft 2 (1 / 2) χ₃ with hg₃def
+  set g₄ := pr5Soft 2 (1 / 2) χ₄ with hg₄def
   have hA2 := PR5_adm_add hg₀s.1 hWs.1
   have hA3 := PR5_adm_add hA2 hg₃s.1
   have hA4 := PR5_adm_add hA3 hg₄s.1
@@ -531,12 +531,12 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
       have h2 := hχ₄1 x hx
       have h3 := le_abs_self (χ₄ x)
       linarith [h0 x, hW0 x, h30 x]
-  have hg₀e : PR5_energy D p g₀ ≤ ENNReal.ofReal (c₀ * (a + (1 / 4 : ℝ) ^ j)) := by
-    calc PR5_energy D p g₀ ≤ ENNReal.ofReal c₀ * PR5_energy D p (φ j) := hg₀s.2.2
+  have hg₀e : pr5Energy D p g₀ ≤ ENNReal.ofReal (c₀ * (a + (1 / 4 : ℝ) ^ j)) := by
+    calc pr5Energy D p g₀ ≤ ENNReal.ofReal c₀ * pr5Energy D p (φ j) := hg₀s.2.2
       _ ≤ ENNReal.ofReal c₀ * ENNReal.ofReal (a + (1 / 4 : ℝ) ^ j) := by gcongr; exact he0 j
       _ = _ := (ENNReal.ofReal_mul hc₀.le).symm
-  have hWe : PR5_energy D p W ≤ ENNReal.ofReal (8 * (1 / 2 : ℝ) ^ j) := by
-    calc PR5_energy D p W ≤ ∑ i ∈ Finset.range N, PR5_energy D p (g (j + i)) := hWs.2
+  have hWe : pr5Energy D p W ≤ ENNReal.ofReal (8 * (1 / 2 : ℝ) ^ j) := by
+    calc pr5Energy D p W ≤ ∑ i ∈ Finset.range N, pr5Energy D p (g (j + i)) := hWs.2
       _ ≤ ∑ i ∈ Finset.range N, ENNReal.ofReal (4 * (1 / 2 : ℝ) ^ (j + i)) :=
           Finset.sum_le_sum fun i _ => hge (j + i)
       _ = ENNReal.ofReal (∑ i ∈ Finset.range N, 4 * (1 / 2 : ℝ) ^ (j + i)) :=
@@ -552,24 +552,24 @@ theorem PR5_key {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
                 ring
             _ ≤ 4 * (1 / 2 : ℝ) ^ j * 2 := by gcongr
             _ = 8 * (1 / 2 : ℝ) ^ j := by ring
-  have hg₃e : PR5_energy D p g₃ ≤ ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j) := by
-    calc PR5_energy D p g₃ ≤ ENNReal.ofReal 2 * PR5_energy D p χ₃ := hg₃s.2.2
+  have hg₃e : pr5Energy D p g₃ ≤ ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j) := by
+    calc pr5Energy D p g₃ ≤ ENNReal.ofReal 2 * pr5Energy D p χ₃ := hg₃s.2.2
       _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal ((1 / 2 : ℝ) ^ j) := by gcongr
       _ = _ := (ENNReal.ofReal_mul (by norm_num)).symm
-  have hg₄e : PR5_energy D p g₄ ≤ ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j) := by
-    calc PR5_energy D p g₄ ≤ ENNReal.ofReal 2 * PR5_energy D p χ₄ := hg₄s.2.2
+  have hg₄e : pr5Energy D p g₄ ≤ ENNReal.ofReal (2 * (1 / 2 : ℝ) ^ j) := by
+    calc pr5Energy D p g₄ ≤ ENNReal.ofReal 2 * pr5Energy D p χ₄ := hg₄s.2.2
       _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal ((1 / 2 : ℝ) ^ j) := by gcongr
       _ = _ := (ENNReal.ofReal_mul (by norm_num)).symm
-  have hΦe : PR5_energy D p (fun x => g₀ x + W x + g₃ x + g₄ x) ≤
+  have hΦe : pr5Energy D p (fun x => g₀ x + W x + g₃ x + g₄ x) ≤
       ENNReal.ofReal (c₀ * (a + (1 / 4 : ℝ) ^ j) + 12 * (1 / 2 : ℝ) ^ j) := by
     have ha0 : 0 ≤ c₀ * (a + (1 / 4 : ℝ) ^ j) := mul_nonneg hc₀.le (add_nonneg ha (by positivity))
-    calc PR5_energy D p (fun x => g₀ x + W x + g₃ x + g₄ x)
-        ≤ PR5_energy D p (fun x => g₀ x + W x + g₃ x) + PR5_energy D p g₄ :=
+    calc pr5Energy D p (fun x => g₀ x + W x + g₃ x + g₄ x)
+        ≤ pr5Energy D p (fun x => g₀ x + W x + g₃ x) + pr5Energy D p g₄ :=
           PR5_energy_add hA3.1 hg₄s.1.1
-      _ ≤ PR5_energy D p (fun x => g₀ x + W x) + PR5_energy D p g₃ + PR5_energy D p g₄ := by
+      _ ≤ pr5Energy D p (fun x => g₀ x + W x) + pr5Energy D p g₃ + pr5Energy D p g₄ := by
           gcongr
           exact PR5_energy_add hA2.1 hg₃s.1.1
-      _ ≤ PR5_energy D p g₀ + PR5_energy D p W + PR5_energy D p g₃ + PR5_energy D p g₄ := by
+      _ ≤ pr5Energy D p g₀ + pr5Energy D p W + pr5Energy D p g₃ + pr5Energy D p g₄ := by
           gcongr
           exact PR5_energy_add hg₀s.1.1 hWs.1.1
       _ ≤ ENNReal.ofReal (c₀ * (a + (1 / 4 : ℝ) ^ j)) + ENNReal.ofReal (8 * (1 / 2 : ℝ) ^ j) +
@@ -617,12 +617,12 @@ theorem condenser_le_of_qe_one {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)]
       (gt_mem_nhds (by positivity))
   obtain ⟨σ, hσ, hσj⟩ := Filter.extraction_forall_of_eventually hev
   -- the energy bounds
-  have he0 : ∀ m, PR5_energy D p (φ₀ (k (σ m))) ≤
+  have he0 : ∀ m, pr5Energy D p (φ₀ (k (σ m))) ≤
       ENNReal.ofReal (‖(w : SobolevSpace D p).grad‖ + (1 / 4 : ℝ) ^ m) := fun m => by
     rw [PR5_energy_eq _ (hφz₀ (k (σ m))).2.2.2.2]
     refine ENNReal.ofReal_le_ofReal ((PR5_norm_grad_le_add _ w).trans ?_)
     linarith [hσj m]
-  have he1 : ∀ m, PR5_energy D p (fun x => φ₀ (k (σ (m + 1))) x - φ₀ (k (σ m)) x) ≤
+  have he1 : ∀ m, pr5Energy D p (fun x => φ₀ (k (σ (m + 1))) x - φ₀ (k (σ m)) x) ≤
       ENNReal.ofReal (2 * (1 / 4 : ℝ) ^ m) := fun m => by
     rw [PR5_energy_sub _ _ (hφz₀ _).1 (hφz₀ _).1 (hφz₀ (k (σ (m + 1)))).2.2.2.2
       (hφz₀ (k (σ m))).2.2.2.2]

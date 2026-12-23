@@ -27,11 +27,11 @@ upper half-cube, the face `{t = 0}` and the lower half-cube onto the parts of th
 on `frontier Ω` and outside `closure Ω`.
 
 At a frontier point `x` with unit normal `e`, cylinder `(a, b)` and graph `γ` (constant `L`), let
-`T` be the Euclidean reflection exchanging `e_last` and `e` (`X5_T`), `P` the projection killing
-the last coordinate (`X5_P`) and `g v = γ (T (P v))` (`X5_g`). The chart is
-`y ↦ x + T (c P y + (g (c y) + d y_last) e_last)` on the cube, with `c, d > 0` small (`X5_S`), and
-its inverse `w ↦ c⁻¹ P z + d⁻¹ (z_last - g z) e_last` for `z = T⁻¹ (w - x)` (`X5_Sinv`); both are
-global continuous maps inverse to each other, restricted to the cube (`X5_chart`). Inside the
+`T` be the Euclidean reflection exchanging `e_last` and `e` (`x5T`), `P` the projection killing
+the last coordinate (`x5P`) and `g v = γ (T (P v))` (`x5G`). The chart is
+`y ↦ x + T (c P y + (g (c y) + d y_last) e_last)` on the cube, with `c, d > 0` small (`x5S`), and
+its inverse `w ↦ c⁻¹ P z + d⁻¹ (z_last - g z) e_last` for `z = T⁻¹ (w - x)` (`x5Sinv`); both are
+global continuous maps inverse to each other, restricted to the cube (`x5Chart`). Inside the
 cylinder the chart point is `x + z + t e` with `z ⊥ e`, `γ z = g (c y)` and
 `t = g (c y) + d y_last`, so it lies in `Ω` exactly when `y_last > 0` (`X5_fwd_mem_iff`); the
 closure and frontier follow from the homeomorphism (`X5_mem_closure_iff`). A finite subcover of
@@ -84,7 +84,7 @@ theorem X5_len_le_of_abs_le_one {n : ℕ} (v : Fin n → ℝ) (h : ∀ i, |v i| 
 /-! ### Projection killing the last coordinate -/
 
 /-- `v ↦ v - v_last e_last`. -/
-@[expose] noncomputable def X5_P (k : ℕ) : (Fin (k + 1) → ℝ) →ₗ[ℝ] (Fin (k + 1) → ℝ) where
+@[expose] noncomputable def x5P (k : ℕ) : (Fin (k + 1) → ℝ) →ₗ[ℝ] (Fin (k + 1) → ℝ) where
   toFun v := v - v (Fin.last k) • Pi.single (Fin.last k) 1
   map_add' u v := by
     simp only [Pi.add_apply, add_smul]
@@ -93,30 +93,30 @@ theorem X5_len_le_of_abs_le_one {n : ℕ} (v : Fin n → ℝ) (h : ∀ i, |v i| 
     simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, smul_sub, mul_smul]
 
 theorem X5_P_apply (k : ℕ) (v : Fin (k + 1) → ℝ) :
-    X5_P k v = v - v (Fin.last k) • Pi.single (Fin.last k) 1 := rfl
+    x5P k v = v - v (Fin.last k) • Pi.single (Fin.last k) 1 := rfl
 
 theorem X5_P_apply_coord (k : ℕ) (v : Fin (k + 1) → ℝ) (i : Fin (k + 1)) :
-    X5_P k v i = if i = Fin.last k then 0 else v i := by
+    x5P k v i = if i = Fin.last k then 0 else v i := by
   rw [X5_P_apply]
   by_cases h : i = Fin.last k
   · subst h; simp
   · simp [h]
 
-theorem X5_P_last (k : ℕ) (v : Fin (k + 1) → ℝ) : X5_P k v (Fin.last k) = 0 := by
+theorem X5_P_last (k : ℕ) (v : Fin (k + 1) → ℝ) : x5P k v (Fin.last k) = 0 := by
   simp [X5_P_apply_coord]
 
-theorem X5_P_single (k : ℕ) : X5_P k (Pi.single (Fin.last k) 1) = 0 := by
+theorem X5_P_single (k : ℕ) : x5P k (Pi.single (Fin.last k) 1) = 0 := by
   simp [X5_P_apply]
 
-theorem X5_P_P (k : ℕ) (v : Fin (k + 1) → ℝ) : X5_P k (X5_P k v) = X5_P k v := by
-  conv_lhs => rw [X5_P_apply (v := X5_P k v), X5_P_last]
+theorem X5_P_P (k : ℕ) (v : Fin (k + 1) → ℝ) : x5P k (x5P k v) = x5P k v := by
+  conv_lhs => rw [X5_P_apply (v := x5P k v), X5_P_last]
   simp
 
 theorem X5_P_add_last (k : ℕ) (v : Fin (k + 1) → ℝ) :
-    X5_P k v + v (Fin.last k) • Pi.single (Fin.last k) 1 = v := by
+    x5P k v + v (Fin.last k) • Pi.single (Fin.last k) 1 = v := by
   rw [X5_P_apply, sub_add_cancel]
 
-theorem X5_len_P_le (k : ℕ) (v : Fin (k + 1) → ℝ) : len (X5_P k v) ≤ len v := by
+theorem X5_len_P_le (k : ℕ) (v : Fin (k + 1) → ℝ) : len (x5P k v) ≤ len v := by
   refine Real.sqrt_le_sqrt (Finset.sum_le_sum fun i _ => ?_)
   rw [X5_P_apply_coord]
   split_ifs
@@ -130,134 +130,134 @@ theorem X5_dot_single_last (k : ℕ) (v : Fin (k + 1) → ℝ) :
 /-! ### The reflection taking `e_last` to `e` -/
 
 /-- The Euclidean reflection exchanging `e_last` and `e` (the identity when they are equal). -/
-@[expose] noncomputable def X5_R (k : ℕ) (e : Fin (k + 1) → ℝ) :
+@[expose] noncomputable def x5R (k : ℕ) (e : Fin (k + 1) → ℝ) :
     EuclideanSpace ℝ (Fin (k + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k + 1)) :=
   Submodule.reflection (ℝ ∙ (WithLp.toLp 2 (Pi.single (Fin.last k) (1 : ℝ)) - WithLp.toLp 2 e))ᗮ
 
-/-- `X5_R` on coordinate vectors. -/
-@[expose] noncomputable def X5_T (k : ℕ) (e v : Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=
-  WithLp.ofLp (X5_R k e (WithLp.toLp 2 v))
+/-- `x5R` on coordinate vectors. -/
+@[expose] noncomputable def x5T (k : ℕ) (e v : Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=
+  WithLp.ofLp (x5R k e (WithLp.toLp 2 v))
 
-/-- The inverse of `X5_T`. -/
-@[expose] noncomputable def X5_Tinv (k : ℕ) (e v : Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=
-  WithLp.ofLp ((X5_R k e).symm (WithLp.toLp 2 v))
+/-- The inverse of `x5T`. -/
+@[expose] noncomputable def x5Tinv (k : ℕ) (e v : Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=
+  WithLp.ofLp ((x5R k e).symm (WithLp.toLp 2 v))
 
 theorem X5_T_add (k : ℕ) (e u v : Fin (k + 1) → ℝ) :
-    X5_T k e (u + v) = X5_T k e u + X5_T k e v := by
-  simp [X5_T]
+    x5T k e (u + v) = x5T k e u + x5T k e v := by
+  simp [x5T]
 
 theorem X5_T_sub (k : ℕ) (e u v : Fin (k + 1) → ℝ) :
-    X5_T k e (u - v) = X5_T k e u - X5_T k e v := by
-  simp [X5_T]
+    x5T k e (u - v) = x5T k e u - x5T k e v := by
+  simp [x5T]
 
 theorem X5_T_smul (k : ℕ) (e : Fin (k + 1) → ℝ) (r : ℝ) (v : Fin (k + 1) → ℝ) :
-    X5_T k e (r • v) = r • X5_T k e v := by
-  simp [X5_T]
+    x5T k e (r • v) = r • x5T k e v := by
+  simp [x5T]
 
-theorem X5_T_zero (k : ℕ) (e : Fin (k + 1) → ℝ) : X5_T k e 0 = 0 := by
-  simp [X5_T]
+theorem X5_T_zero (k : ℕ) (e : Fin (k + 1) → ℝ) : x5T k e 0 = 0 := by
+  simp [x5T]
 
 theorem X5_Tinv_sub (k : ℕ) (e u v : Fin (k + 1) → ℝ) :
-    X5_Tinv k e (u - v) = X5_Tinv k e u - X5_Tinv k e v := by
-  simp [X5_Tinv]
+    x5Tinv k e (u - v) = x5Tinv k e u - x5Tinv k e v := by
+  simp [x5Tinv]
 
-theorem X5_Tinv_T (k : ℕ) (e v : Fin (k + 1) → ℝ) : X5_Tinv k e (X5_T k e v) = v := by
-  simp [X5_T, X5_Tinv]
+theorem X5_Tinv_T (k : ℕ) (e v : Fin (k + 1) → ℝ) : x5Tinv k e (x5T k e v) = v := by
+  simp [x5T, x5Tinv]
 
-theorem X5_T_Tinv (k : ℕ) (e v : Fin (k + 1) → ℝ) : X5_T k e (X5_Tinv k e v) = v := by
-  simp [X5_T, X5_Tinv]
+theorem X5_T_Tinv (k : ℕ) (e v : Fin (k + 1) → ℝ) : x5T k e (x5Tinv k e v) = v := by
+  simp [x5T, x5Tinv]
 
 theorem X5_dot_T (k : ℕ) (e u v : Fin (k + 1) → ℝ) :
-    dot (X5_T k e u) (X5_T k e v) = dot u v := by
+    dot (x5T k e u) (x5T k e v) = dot u v := by
   rw [X5_dot_eq_inner, X5_dot_eq_inner]
-  simp only [X5_T, WithLp.toLp_ofLp]
+  simp only [x5T, WithLp.toLp_ofLp]
   exact LinearIsometryEquiv.inner_map_map _ _ _
 
-theorem X5_len_T (k : ℕ) (e v : Fin (k + 1) → ℝ) : len (X5_T k e v) = len v := by
-  simp [PLaplace.len_eq_euclideanNorm, X5_T]
+theorem X5_len_T (k : ℕ) (e v : Fin (k + 1) → ℝ) : len (x5T k e v) = len v := by
+  simp [PLaplace.len_eq_euclideanNorm, x5T]
 
-theorem X5_len_Tinv (k : ℕ) (e v : Fin (k + 1) → ℝ) : len (X5_Tinv k e v) = len v := by
-  simp [PLaplace.len_eq_euclideanNorm, X5_Tinv]
+theorem X5_len_Tinv (k : ℕ) (e v : Fin (k + 1) → ℝ) : len (x5Tinv k e v) = len v := by
+  simp [PLaplace.len_eq_euclideanNorm, x5Tinv]
 
 theorem X5_T_single {k : ℕ} {e : Fin (k + 1) → ℝ} (he : len e = 1) :
-    X5_T k e (Pi.single (Fin.last k) 1) = e := by
+    x5T k e (Pi.single (Fin.last k) 1) = e := by
   have h : ‖(WithLp.toLp 2 (Pi.single (Fin.last k) (1 : ℝ)) : EuclideanSpace ℝ (Fin (k + 1)))‖ =
       ‖(WithLp.toLp 2 e : EuclideanSpace ℝ (Fin (k + 1)))‖ := by
     rw [← PLaplace.len_eq_euclideanNorm, ← PLaplace.len_eq_euclideanNorm, he, X5_len_single]
-  simp only [X5_T, X5_R]
+  simp only [x5T, x5R]
   rw [Submodule.reflection_sub h]
 
-theorem X5_T_continuous (k : ℕ) (e : Fin (k + 1) → ℝ) : Continuous (X5_T k e) :=
-  (PiLp.continuous_ofLp 2 _).comp ((X5_R k e).continuous.comp (PiLp.continuous_toLp 2 _))
+theorem X5_T_continuous (k : ℕ) (e : Fin (k + 1) → ℝ) : Continuous (x5T k e) :=
+  (PiLp.continuous_ofLp 2 _).comp ((x5R k e).continuous.comp (PiLp.continuous_toLp 2 _))
 
-theorem X5_Tinv_continuous (k : ℕ) (e : Fin (k + 1) → ℝ) : Continuous (X5_Tinv k e) :=
-  (PiLp.continuous_ofLp 2 _).comp ((X5_R k e).symm.continuous.comp (PiLp.continuous_toLp 2 _))
+theorem X5_Tinv_continuous (k : ℕ) (e : Fin (k + 1) → ℝ) : Continuous (x5Tinv k e) :=
+  (PiLp.continuous_ofLp 2 _).comp ((x5R k e).symm.continuous.comp (PiLp.continuous_toLp 2 _))
 
 theorem X5_dot_TP {k : ℕ} {e : Fin (k + 1) → ℝ} (he : len e = 1) (v : Fin (k + 1) → ℝ) :
-    dot (X5_T k e (X5_P k v)) e = 0 := by
-  have h := X5_dot_T k e (X5_P k v) (Pi.single (Fin.last k) 1)
+    dot (x5T k e (x5P k v)) e = 0 := by
+  have h := X5_dot_T k e (x5P k v) (Pi.single (Fin.last k) 1)
   rw [X5_T_single he] at h
   rw [h, X5_dot_single_last, X5_P_last]
 
 /-! ### The graph shear and its inverse -/
 
 /-- The graph function read through the chart: `v ↦ γ (T (P v))`. -/
-@[expose] noncomputable def X5_g (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ)
+@[expose] noncomputable def x5G (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ)
     (v : Fin (k + 1) → ℝ) : ℝ :=
-  γ (X5_T k e (X5_P k v))
+  γ (x5T k e (x5P k v))
 
 /-- The shear `y ↦ c P y + (g (c y) + d y_last) e_last`. -/
-@[expose] noncomputable def X5_S (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ)
+@[expose] noncomputable def x5S (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ)
     (c d : ℝ) (y : Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=
-  c • X5_P k y + (X5_g k e γ (c • y) + d * y (Fin.last k)) • Pi.single (Fin.last k) 1
+  c • x5P k y + (x5G k e γ (c • y) + d * y (Fin.last k)) • Pi.single (Fin.last k) 1
 
 /-- The inverse shear `z ↦ c⁻¹ P z + d⁻¹ (z_last - g z) e_last`. -/
-@[expose] noncomputable def X5_Sinv (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ)
+@[expose] noncomputable def x5Sinv (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ)
     (c d : ℝ) (z : Fin (k + 1) → ℝ) : Fin (k + 1) → ℝ :=
-  c⁻¹ • X5_P k z + (d⁻¹ * (z (Fin.last k) - X5_g k e γ z)) • Pi.single (Fin.last k) 1
+  c⁻¹ • x5P k z + (d⁻¹ * (z (Fin.last k) - x5G k e γ z)) • Pi.single (Fin.last k) 1
 
 theorem X5_g_zero {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → ℝ) → ℝ} (hγ0 : γ 0 = 0) :
-    X5_g k e γ 0 = 0 := by
-  simp [X5_g, X5_T_zero, hγ0]
+    x5G k e γ 0 = 0 := by
+  simp [x5G, X5_T_zero, hγ0]
 
 theorem X5_P_S (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ) (c d : ℝ)
-    (y : Fin (k + 1) → ℝ) : X5_P k (X5_S k e γ c d y) = c • X5_P k y := by
-  simp [X5_S, X5_P_P, X5_P_single]
+    (y : Fin (k + 1) → ℝ) : x5P k (x5S k e γ c d y) = c • x5P k y := by
+  simp [x5S, X5_P_P, X5_P_single]
 
 theorem X5_S_last (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ) (c d : ℝ)
     (y : Fin (k + 1) → ℝ) :
-    X5_S k e γ c d y (Fin.last k) = X5_g k e γ (c • y) + d * y (Fin.last k) := by
-  simp [X5_S, X5_P_last]
+    x5S k e γ c d y (Fin.last k) = x5G k e γ (c • y) + d * y (Fin.last k) := by
+  simp [x5S, X5_P_last]
 
 theorem X5_g_S (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ) (c d : ℝ)
-    (y : Fin (k + 1) → ℝ) : X5_g k e γ (X5_S k e γ c d y) = X5_g k e γ (c • y) := by
-  rw [X5_g, X5_g, X5_P_S, map_smul]
+    (y : Fin (k + 1) → ℝ) : x5G k e γ (x5S k e γ c d y) = x5G k e γ (c • y) := by
+  rw [x5G, x5G, X5_P_S, map_smul]
 
 theorem X5_P_Sinv (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ) (c d : ℝ)
-    (z : Fin (k + 1) → ℝ) : X5_P k (X5_Sinv k e γ c d z) = c⁻¹ • X5_P k z := by
-  simp [X5_Sinv, X5_P_P, X5_P_single]
+    (z : Fin (k + 1) → ℝ) : x5P k (x5Sinv k e γ c d z) = c⁻¹ • x5P k z := by
+  simp [x5Sinv, X5_P_P, X5_P_single]
 
 theorem X5_Sinv_last (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ) (c d : ℝ)
     (z : Fin (k + 1) → ℝ) :
-    X5_Sinv k e γ c d z (Fin.last k) = d⁻¹ * (z (Fin.last k) - X5_g k e γ z) := by
-  simp [X5_Sinv, X5_P_last]
+    x5Sinv k e γ c d z (Fin.last k) = d⁻¹ * (z (Fin.last k) - x5G k e γ z) := by
+  simp [x5Sinv, X5_P_last]
 
 theorem X5_Sinv_S (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ) {c d : ℝ}
     (hc : c ≠ 0) (hd : d ≠ 0) (y : Fin (k + 1) → ℝ) :
-    X5_Sinv k e γ c d (X5_S k e γ c d y) = y := by
-  rw [X5_Sinv, X5_P_S, X5_S_last, X5_g_S, smul_smul, inv_mul_cancel₀ hc, one_smul,
+    x5Sinv k e γ c d (x5S k e γ c d y) = y := by
+  rw [x5Sinv, X5_P_S, X5_S_last, X5_g_S, smul_smul, inv_mul_cancel₀ hc, one_smul,
     add_sub_cancel_left, ← mul_assoc, inv_mul_cancel₀ hd, one_mul]
   exact X5_P_add_last k y
 
 theorem X5_S_Sinv (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ) → ℝ) {c d : ℝ}
     (hc : c ≠ 0) (hd : d ≠ 0) (z : Fin (k + 1) → ℝ) :
-    X5_S k e γ c d (X5_Sinv k e γ c d z) = z := by
-  have hg : X5_g k e γ (c • X5_Sinv k e γ c d z) = X5_g k e γ z := by
-    rw [X5_g, X5_g, map_smul, X5_P_Sinv, smul_smul, mul_inv_cancel₀ hc, one_smul]
-  have hs : X5_g k e γ z + d * (d⁻¹ * (z (Fin.last k) - X5_g k e γ z)) = z (Fin.last k) := by
+    x5S k e γ c d (x5Sinv k e γ c d z) = z := by
+  have hg : x5G k e γ (c • x5Sinv k e γ c d z) = x5G k e γ z := by
+    rw [x5G, x5G, map_smul, X5_P_Sinv, smul_smul, mul_inv_cancel₀ hc, one_smul]
+  have hs : x5G k e γ z + d * (d⁻¹ * (z (Fin.last k) - x5G k e γ z)) = z (Fin.last k) := by
     field_simp
     ring
-  rw [X5_S, X5_P_Sinv, hg, X5_Sinv_last, smul_smul, mul_inv_cancel₀ hc, one_smul, hs]
+  rw [x5S, X5_P_Sinv, hg, X5_Sinv_last, smul_smul, mul_inv_cancel₀ hc, one_smul, hs]
   exact X5_P_add_last k z
 
 /-! ### Lipschitz bounds -/
@@ -265,7 +265,7 @@ theorem X5_S_Sinv (k : ℕ) (e : Fin (k + 1) → ℝ) (γ : (Fin (k + 1) → ℝ
 theorem X5_g_lip {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → ℝ) → ℝ} {L : ℝ}
     (he : len e = 1) (hL : 0 ≤ L)
     (hγ : ∀ y y' : Fin (k + 1) → ℝ, dot y e = 0 → dot y' e = 0 → |γ y - γ y'| ≤ L * len (y - y'))
-    (u v : Fin (k + 1) → ℝ) : |X5_g k e γ u - X5_g k e γ v| ≤ L * len (u - v) := by
+    (u v : Fin (k + 1) → ℝ) : |x5G k e γ u - x5G k e γ v| ≤ L * len (u - v) := by
   refine (hγ _ _ (X5_dot_TP he u) (X5_dot_TP he v)).trans ?_
   rw [← X5_T_sub, X5_len_T, ← map_sub]
   exact mul_le_mul_of_nonneg_left (X5_len_P_le k _) hL
@@ -273,9 +273,9 @@ theorem X5_g_lip {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → ℝ)
 theorem X5_g_continuous {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → ℝ) → ℝ} {L : ℝ}
     (he : len e = 1) (hL : 0 ≤ L)
     (hγ : ∀ y y' : Fin (k + 1) → ℝ, dot y e = 0 → dot y' e = 0 → |γ y - γ y'| ≤ L * len (y - y')) :
-    Continuous (X5_g k e γ) := by
+    Continuous (x5G k e γ) := by
   have hlip : LipschitzWith (Real.toNNReal L)
-      (fun w : EuclideanSpace ℝ (Fin (k + 1)) => X5_g k e γ (WithLp.ofLp w)) := by
+      (fun w : EuclideanSpace ℝ (Fin (k + 1)) => x5G k e γ (WithLp.ofLp w)) := by
     refine LipschitzWith.of_dist_le_mul fun u v => ?_
     have h := X5_g_lip he hL hγ (WithLp.ofLp u) (WithLp.ofLp v)
     have h2 : len (WithLp.ofLp u - WithLp.ofLp v) = ‖u - v‖ := PLaplace.len_eq_euclideanNorm _
@@ -285,14 +285,14 @@ theorem X5_g_continuous {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) �
   exact hlip.continuous.comp (PiLp.continuous_toLp 2 _)
 
 theorem X5_S_continuous {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → ℝ) → ℝ}
-    (hg : Continuous (X5_g k e γ)) (c d : ℝ) : Continuous (X5_S k e γ c d) := by
-  have hP : Continuous (X5_P k) := LinearMap.continuous_of_finiteDimensional _
+    (hg : Continuous (x5G k e γ)) (c d : ℝ) : Continuous (x5S k e γ c d) := by
+  have hP : Continuous (x5P k) := LinearMap.continuous_of_finiteDimensional _
   exact (hP.const_smul c).add (((hg.comp (continuous_id.const_smul c)).add
     (continuous_const.mul (continuous_apply _))).smul continuous_const)
 
 theorem X5_Sinv_continuous {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → ℝ) → ℝ}
-    (hg : Continuous (X5_g k e γ)) (c d : ℝ) : Continuous (X5_Sinv k e γ c d) := by
-  have hP : Continuous (X5_P k) := LinearMap.continuous_of_finiteDimensional _
+    (hg : Continuous (x5G k e γ)) (c d : ℝ) : Continuous (x5Sinv k e γ c d) := by
+  have hP : Continuous (x5P k) := LinearMap.continuous_of_finiteDimensional _
   exact (hP.const_smul c⁻¹).add ((continuous_const.mul ((continuous_apply _).sub hg)).smul
     continuous_const)
 
@@ -300,18 +300,18 @@ theorem X5_S_lip {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → ℝ)
     (he : len e = 1) (hL : 0 ≤ L)
     (hγ : ∀ y y' : Fin (k + 1) → ℝ, dot y e = 0 → dot y' e = 0 → |γ y - γ y'| ≤ L * len (y - y'))
     (hc : 0 ≤ c) (hd : 0 ≤ d) (y₁ y₂ : Fin (k + 1) → ℝ) :
-    len (X5_S k e γ c d y₁ - X5_S k e γ c d y₂) ≤ (c + L * c + d) * len (y₁ - y₂) := by
-  have hdiff : X5_S k e γ c d y₁ - X5_S k e γ c d y₂ = c • X5_P k (y₁ - y₂) +
-      ((X5_g k e γ (c • y₁) - X5_g k e γ (c • y₂)) + d * (y₁ - y₂) (Fin.last k)) •
+    len (x5S k e γ c d y₁ - x5S k e γ c d y₂) ≤ (c + L * c + d) * len (y₁ - y₂) := by
+  have hdiff : x5S k e γ c d y₁ - x5S k e γ c d y₂ = c • x5P k (y₁ - y₂) +
+      ((x5G k e γ (c • y₁) - x5G k e γ (c • y₂)) + d * (y₁ - y₂) (Fin.last k)) •
         Pi.single (Fin.last k) 1 := by
-    simp only [X5_S, map_sub, Pi.sub_apply]
+    simp only [x5S, map_sub, Pi.sub_apply]
     module
   have hg := X5_g_lip he hL hγ (c • y₁) (c • y₂)
   rw [← smul_sub, X5_len_smul, abs_of_nonneg hc] at hg
   have hl := X5_abs_apply_le_len (y₁ - y₂) (Fin.last k)
   have hP := mul_le_mul_of_nonneg_left (X5_len_P_le k (y₁ - y₂)) hc
   have hn := len_nonneg (y₁ - y₂)
-  have hs : |X5_g k e γ (c • y₁) - X5_g k e γ (c • y₂) + d * (y₁ - y₂) (Fin.last k)| ≤
+  have hs : |x5G k e γ (c • y₁) - x5G k e γ (c • y₂) + d * (y₁ - y₂) (Fin.last k)| ≤
       L * (c * len (y₁ - y₂)) + d * len (y₁ - y₂) := by
     refine (abs_add_le _ _).trans (add_le_add hg ?_)
     rw [abs_mul, abs_of_nonneg hd]
@@ -325,12 +325,12 @@ theorem X5_Sinv_lip {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → �
     (he : len e = 1) (hL : 0 ≤ L)
     (hγ : ∀ y y' : Fin (k + 1) → ℝ, dot y e = 0 → dot y' e = 0 → |γ y - γ y'| ≤ L * len (y - y'))
     (hc : 0 ≤ c) (hd : 0 ≤ d) (z₁ z₂ : Fin (k + 1) → ℝ) :
-    len (X5_Sinv k e γ c d z₁ - X5_Sinv k e γ c d z₂) ≤
+    len (x5Sinv k e γ c d z₁ - x5Sinv k e γ c d z₂) ≤
       (c⁻¹ + d⁻¹ * (1 + L)) * len (z₁ - z₂) := by
-  have hdiff : X5_Sinv k e γ c d z₁ - X5_Sinv k e γ c d z₂ = c⁻¹ • X5_P k (z₁ - z₂) +
-      (d⁻¹ * ((z₁ - z₂) (Fin.last k) - (X5_g k e γ z₁ - X5_g k e γ z₂))) •
+  have hdiff : x5Sinv k e γ c d z₁ - x5Sinv k e γ c d z₂ = c⁻¹ • x5P k (z₁ - z₂) +
+      (d⁻¹ * ((z₁ - z₂) (Fin.last k) - (x5G k e γ z₁ - x5G k e γ z₂))) •
         Pi.single (Fin.last k) 1 := by
-    simp only [X5_Sinv, map_sub, Pi.sub_apply]
+    simp only [x5Sinv, map_sub, Pi.sub_apply]
     module
   have hg := X5_g_lip he hL hγ z₁ z₂
   have hl := X5_abs_apply_le_len (z₁ - z₂) (Fin.last k)
@@ -338,7 +338,7 @@ theorem X5_Sinv_lip {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → �
   have hd' : 0 ≤ d⁻¹ := inv_nonneg.mpr hd
   have hP := mul_le_mul_of_nonneg_left (X5_len_P_le k (z₁ - z₂)) hc'
   have hn := len_nonneg (z₁ - z₂)
-  have hs : |(z₁ - z₂) (Fin.last k) - (X5_g k e γ z₁ - X5_g k e γ z₂)| ≤
+  have hs : |(z₁ - z₂) (Fin.last k) - (x5G k e γ z₁ - x5G k e γ z₂)| ≤
       len (z₁ - z₂) + L * len (z₁ - z₂) :=
     (abs_sub _ _).trans (add_le_add hl hg)
   rw [hdiff]
@@ -351,7 +351,7 @@ theorem X5_Sinv_lip {k : ℕ} {e : Fin (k + 1) → ℝ} {γ : (Fin (k + 1) → �
 /-! ### Charts from global inverse pairs -/
 
 /-- The restriction to an open set `U` of a pair of continuous maps inverse to each other. -/
-@[expose] def X5_chart {E : Type*} [TopologicalSpace E] (f g : E → E)
+@[expose] def x5Chart {E : Type*} [TopologicalSpace E] (f g : E → E)
     (hf : Continuous f) (hg : Continuous g) (hgf : ∀ y, g (f y) = y) (hfg : ∀ w, f (g w) = w)
     (U : Set E) (hU : IsOpen U) : OpenPartialHomeomorph E E where
   toFun := f
@@ -400,39 +400,39 @@ theorem X5_fwd_mem_iff {k : ℕ} {Ω : Set (Fin (k + 1) → ℝ)} {x e : Fin (k 
       (x + y + t • e ∈ Ω ↔ γ y < t))
     (hc : 0 < c) (hd : 0 < d) (hca : c * (k + 1) < a) (hcb : L * c * (k + 1) + d ≤ b)
     {y : Fin (k + 1) → ℝ} (hy : ∀ i, |y i| < 1) :
-    x + X5_T k e (X5_S k e γ c d y) ∈ Ω ↔ 0 < y (Fin.last k) := by
+    x + x5T k e (x5S k e γ c d y) ∈ Ω ↔ 0 < y (Fin.last k) := by
   have hlen : len y ≤ (k + 1 : ℝ) := by
     have := X5_len_le_of_abs_le_one y fun i => (hy i).le
     push_cast at this
     exact this
-  have hsm : c • X5_P k y = X5_P k (c • y) := (map_smul _ _ _).symm
-  have hfwd : x + X5_T k e (X5_S k e γ c d y) = x + X5_T k e (c • X5_P k y) +
-      (X5_g k e γ (c • y) + d * y (Fin.last k)) • e := by
-    rw [X5_S, X5_T_add, X5_T_smul k e (X5_g k e γ (c • y) + d * y (Fin.last k)),
+  have hsm : c • x5P k y = x5P k (c • y) := (map_smul _ _ _).symm
+  have hfwd : x + x5T k e (x5S k e γ c d y) = x + x5T k e (c • x5P k y) +
+      (x5G k e γ (c • y) + d * y (Fin.last k)) • e := by
+    rw [x5S, X5_T_add, X5_T_smul k e (x5G k e γ (c • y) + d * y (Fin.last k)),
       X5_T_single he, add_assoc]
-  have hzdot : dot (X5_T k e (c • X5_P k y)) e = 0 := by
+  have hzdot : dot (x5T k e (c • x5P k y)) e = 0 := by
     rw [hsm]
     exact X5_dot_TP he _
-  have hzlen : len (X5_T k e (c • X5_P k y)) < a := by
+  have hzlen : len (x5T k e (c • x5P k y)) < a := by
     rw [X5_len_T, X5_len_smul, abs_of_pos hc]
-    calc c * len (X5_P k y) ≤ c * (k + 1) :=
+    calc c * len (x5P k y) ≤ c * (k + 1) :=
           mul_le_mul_of_nonneg_left ((X5_len_P_le k y).trans hlen) hc.le
       _ < a := hca
-  have hg0 : |X5_g k e γ (c • y)| ≤ L * c * (k + 1) := by
+  have hg0 : |x5G k e γ (c • y)| ≤ L * c * (k + 1) := by
     have h := X5_g_lip he hL hγ (c • y) 0
     rw [X5_g_zero hγ0, sub_zero, sub_zero, X5_len_smul, abs_of_pos hc] at h
     calc _ ≤ L * (c * len y) := h
       _ ≤ L * (c * (k + 1)) := by gcongr
       _ = L * c * (k + 1) := by ring
-  have htb : |X5_g k e γ (c • y) + d * y (Fin.last k)| < b := by
+  have htb : |x5G k e γ (c • y) + d * y (Fin.last k)| < b := by
     have hyl : d * |y (Fin.last k)| < d := mul_lt_of_lt_one_right hd (hy _)
-    calc |X5_g k e γ (c • y) + d * y (Fin.last k)|
-          ≤ |X5_g k e γ (c • y)| + |d * y (Fin.last k)| := abs_add_le _ _
-      _ = |X5_g k e γ (c • y)| + d * |y (Fin.last k)| := by rw [abs_mul, abs_of_pos hd]
+    calc |x5G k e γ (c • y) + d * y (Fin.last k)|
+          ≤ |x5G k e γ (c • y)| + |d * y (Fin.last k)| := abs_add_le _ _
+      _ = |x5G k e γ (c • y)| + d * |y (Fin.last k)| := by rw [abs_mul, abs_of_pos hd]
       _ < L * c * (k + 1) + d := by linarith
       _ ≤ b := hcb
-  have hγz : γ (X5_T k e (c • X5_P k y)) = X5_g k e γ (c • y) := by
-    rw [X5_g, hsm]
+  have hγz : γ (x5T k e (c • x5P k y)) = x5G k e γ (c • y) := by
+    rw [x5G, hsm]
   rw [hfwd, hdom _ _ hzdot hzlen htb, hγz, lt_add_iff_pos_right]
   constructor
   · intro h
@@ -524,9 +524,9 @@ theorem X5_local_chart {k : ℕ} (Ω : Set (Fin (k + 1) → ℝ)) (hΩo : IsOpen
   have hc0 : c ≠ 0 := hc.ne'
   have hd0 : d ≠ 0 := hd.ne'
   have hgc := X5_g_continuous he hL hγ
-  let f : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) := fun y => x + X5_T k e (X5_S k e γ c d y)
+  let f : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) := fun y => x + x5T k e (x5S k e γ c d y)
   let g : (Fin (k + 1) → ℝ) → (Fin (k + 1) → ℝ) := fun w =>
-    X5_Sinv k e γ c d (X5_Tinv k e (w - x))
+    x5Sinv k e γ c d (x5Tinv k e (w - x))
   have hgf : ∀ y, g (f y) = y := fun y => by
     simp only [f, g, add_sub_cancel_left, X5_Tinv_T, X5_Sinv_S k e γ hc0 hd0]
   have hfg : ∀ w, f (g w) = w := fun w => by
@@ -544,12 +544,12 @@ theorem X5_local_chart {k : ℕ} (Ω : Set (Fin (k + 1) → ℝ)) (hΩo : IsOpen
   have hK1 : 0 ≤ c + L * c + d := add_nonneg (add_nonneg hc.le (mul_nonneg hL hc.le)) hd.le
   have hK2 : 0 ≤ c⁻¹ + d⁻¹ * (1 + L) :=
     add_nonneg (inv_nonneg.2 hc.le) (mul_nonneg (inv_nonneg.2 hd.le) (by linarith))
-  have hT0 : X5_Tinv k e 0 = 0 := by simp [X5_Tinv]
-  refine ⟨X5_chart f g hf hg hgf hfg _ (openBox (n := k + 1) (fun _ => -1) (fun _ => 1)).isOpen,
+  have hT0 : x5Tinv k e 0 = 0 := by simp [x5Tinv]
+  refine ⟨x5Chart f g hf hg hgf hfg _ (openBox (n := k + 1) (fun _ => -1) (fun _ => 1)).isOpen,
     Real.toNNReal (c + L * c + d), Real.toNNReal (c⁻¹ + d⁻¹ * (1 + L)), ?_, rfl, ⟨?_, ?_⟩,
     ?_, ?_, ?_⟩
   · change g x ∈ (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ))
-    have hgx : g x = 0 := by simp [g, hT0, X5_Sinv, X5_g_zero hγ0]
+    have hgx : g x = 0 := by simp [g, hT0, x5Sinv, X5_g_zero hγ0]
     rw [hgx, X5_mem_box]
     intro i
     simp
@@ -561,8 +561,8 @@ theorem X5_local_chart {k : ℕ} (Ω : Set (Fin (k + 1) → ℝ)) (hΩo : IsOpen
   · intro w₁ _ w₂ _
     change len (g w₁ - g w₂) ≤ _
     rw [Real.coe_toNNReal _ hK2]
-    have h := X5_Sinv_lip (c := c) (d := d) he hL hγ hc.le hd.le (X5_Tinv k e (w₁ - x))
-      (X5_Tinv k e (w₂ - x))
+    have h := X5_Sinv_lip (c := c) (d := d) he hL hγ hc.le hd.le (x5Tinv k e (w₁ - x))
+      (x5Tinv k e (w₂ - x))
     rwa [← X5_Tinv_sub, sub_sub_sub_cancel_right, X5_len_Tinv] at h
   · rw [← OpenPartialHomeomorph.image_source_eq_target]
     exact X5_image_inter fun y hy => hmem y ((X5_mem_box y).1 hy)

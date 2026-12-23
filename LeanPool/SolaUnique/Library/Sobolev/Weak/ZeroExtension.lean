@@ -22,8 +22,8 @@ public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 a.e., the indicators of `Ω` times the value and gradient of the argument.
 
 Route. Extension by zero of an `Lʳ(Ω)` class is a linear isometry `Lʳ(Ω) → Lʳ(ℝⁿ)`
-`W3_extendL`; its `r`-product with the same map on gradients is a linear isometry
-`W3_extendPair` of `Lʳ(Ω) × Lʳ(Ω; ℝⁿ)` into `Lʳ(ℝⁿ) × Lʳ(ℝⁿ; ℝⁿ)`. It sends the class of a test
+`w3ExtendL`; its `r`-product with the same map on gradients is a linear isometry
+`w3ExtendPair` of `Lʳ(Ω) × Lʳ(Ω; ℝⁿ)` into `Lʳ(ℝⁿ) × Lʳ(ℝⁿ; ℝⁿ)`. It sends the class of a test
 `φ ∈ C^∞_c(Ω)` to the class of `φ` on `ℝⁿ`, whose weak gradient is its classical gradient by
 integration by parts (`W3_extendPair_mem_of_test`). The preimage of the graph `W^{1,r}(ℝⁿ)`,
 closed because it is complete (`completeSpace_w1p`), is a closed subspace of `W^{1,r}(Ω)`
@@ -51,14 +51,14 @@ theorem W3_memLp_indicator {μ ν : Measure α} {s : Set α} (hs : MeasurableSet
   exact (memLp_indicator_iff_restrict hs.nullMeasurableSet).2 (Lp.memLp f)
 
 /-- Extension by zero `Lᴾ(ν|_s) → Lᴾ(ν)`, as a function. -/
-noncomputable def W3_extend {μ ν : Measure α} {s : Set α} (hs : MeasurableSet s)
+noncomputable def w3Extend {μ ν : Measure α} {s : Set α} (hs : MeasurableSet s)
     (h : ν.restrict s = μ) (f : Lp F P μ) : Lp F P ν :=
   (W3_memLp_indicator hs h f).toLp (s.indicator f)
 
 omit [NormedSpace ℝ F] [Fact (1 ≤ P)] in
 /-- The extension by zero is represented by the indicator of the class. -/
 theorem W3_coeFn_extend {μ ν : Measure α} {s : Set α} (hs : MeasurableSet s)
-    (h : ν.restrict s = μ) (f : Lp F P μ) : ⇑(W3_extend hs h f) =ᵐ[ν] s.indicator f :=
+    (h : ν.restrict s = μ) (f : Lp F P μ) : ⇑(w3Extend hs h f) =ᵐ[ν] s.indicator f :=
   MemLp.coeFn_toLp _
 
 /-- Functions equal `ν|_s`-a.e. have `ν`-a.e. equal extensions by zero. -/
@@ -72,28 +72,28 @@ theorem W3_indicator_ae_congr {β : Type*} [Zero β] {μ ν : Measure α} {s : S
   · simp [hxs]
 
 /-- Extension by zero `Lᴾ(ν|_s) → Lᴾ(ν)` is a linear isometry. -/
-noncomputable def W3_extendL {μ ν : Measure α} {s : Set α} (hs : MeasurableSet s)
+noncomputable def w3ExtendL {μ ν : Measure α} {s : Set α} (hs : MeasurableSet s)
     (h : ν.restrict s = μ) : Lp F P μ →ₗᵢ[ℝ] Lp F P ν where
-  toFun := W3_extend hs h
+  toFun := w3Extend hs h
   map_add' f g := by
     apply Lp.ext
     filter_upwards [W3_coeFn_extend hs h (f + g),
-      Lp.coeFn_add (W3_extend hs h f) (W3_extend hs h g), W3_coeFn_extend hs h f,
+      Lp.coeFn_add (w3Extend hs h f) (w3Extend hs h g), W3_coeFn_extend hs h f,
       W3_coeFn_extend hs h g, W3_indicator_ae_congr hs h (Lp.coeFn_add f g)]
       with x h1 h2 h3 h4 h5
     rw [h1, h2, Pi.add_apply, h3, h4, h5]
     by_cases hx : x ∈ s <;> simp [hx]
   map_smul' c f := by
     apply Lp.ext
-    filter_upwards [W3_coeFn_extend hs h (c • f), Lp.coeFn_smul c (W3_extend hs h f),
+    filter_upwards [W3_coeFn_extend hs h (c • f), Lp.coeFn_smul c (w3Extend hs h f),
       W3_coeFn_extend hs h f, W3_indicator_ae_congr hs h (Lp.coeFn_smul c f)]
       with x h1 h2 h3 h4
     rw [h1, RingHom.id_apply, h2, Pi.smul_apply, h3, h4]
     by_cases hx : x ∈ s <;> simp [hx]
   norm_map' f := by
-    change ‖W3_extend hs h f‖ = ‖f‖
+    change ‖w3Extend hs h f‖ = ‖f‖
     subst h
-    rw [W3_extend, Lp.norm_toLp, Lp.norm_def,
+    rw [w3Extend, Lp.norm_toLp, Lp.norm_def,
       eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
 
 end W3Helpers
@@ -112,7 +112,7 @@ theorem W3_ae_top {n : ℕ} {p : (Fin n → ℝ) → Prop}
 
 /-- Extension by zero of both components, `Lʳ(Ω) × Lʳ(Ω; ℝⁿ) → Lʳ(ℝⁿ) × Lʳ(ℝⁿ; ℝⁿ)`, a linear
 isometry for the `r`-product norms. -/
-noncomputable def W3_extendPair {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ)
+noncomputable def w3ExtendPair {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ)
     [Fact (1 ≤ r)] :
     WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) ×
@@ -123,8 +123,8 @@ noncomputable def W3_extendPair {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n �
           (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
           (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ)))) :=
-  LinearIsometry.withLpProdMap _ (W3_extendL Ω.isOpen.measurableSet (W3_restrict_top Ω))
-    (W3_extendL Ω.isOpen.measurableSet (W3_restrict_top Ω))
+  LinearIsometry.withLpProdMap _ (w3ExtendL Ω.isOpen.measurableSet (W3_restrict_top Ω))
+    (w3ExtendL Ω.isOpen.measurableSet (W3_restrict_top Ω))
 
 /-- The zero extension of the class of a test `φ ∈ C^∞_c(Ω)` lies in `W^{1,r}(ℝⁿ)`: it is the
 class of `φ` itself, whose weak gradient is its classical gradient (integration by parts). -/
@@ -134,13 +134,13 @@ theorem W3_extendPair_mem_of_test {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
     (hv : w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] φ)
     (hg : (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x i => fderiv ℝ φ x (Pi.single i 1)) :
-    W3_extendPair Ω r (w : WithLp (ENNReal.ofReal r)
+    w3ExtendPair Ω r (w : WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
           (volume.restrict (Ω : Set (Fin n → ℝ))))) ∈
       sobolevSubmodule (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) r := by
   have hΩ : MeasurableSet (Ω : Set (Fin n → ℝ)) := Ω.isOpen.measurableSet
-  have hv' : ⇑(WithLp.ofLp (W3_extendPair Ω r (w : WithLp (ENNReal.ofReal r)
+  have hv' : ⇑(WithLp.ofLp (w3ExtendPair Ω r (w : WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
           (volume.restrict (Ω : Set (Fin n → ℝ))))))).1
@@ -150,7 +150,7 @@ theorem W3_extendPair_mem_of_test {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
     rw [Set.indicator_eq_self.2 ((subset_tsupport φ).trans hs)] at h2
     exact h1.trans h2
   have hg' : ∀ᵐ x ∂(volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) :
-      Set (Fin n → ℝ))), ∀ i, (WithLp.ofLp (W3_extendPair Ω r (w : WithLp (ENNReal.ofReal r)
+      Set (Fin n → ℝ))), ∀ i, (WithLp.ofLp (w3ExtendPair Ω r (w : WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
           (volume.restrict (Ω : Set (Fin n → ℝ))))))).2 x i =
@@ -158,7 +158,7 @@ theorem W3_extendPair_mem_of_test {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
     have h1 := W3_coeFn_extend hΩ (W3_restrict_top Ω) w.grad
     have h2 := W3_indicator_ae_congr hΩ (W3_restrict_top Ω) hg
     filter_upwards [h1, h2] with x hx1 hx2 i
-    change W3_extend hΩ (W3_restrict_top Ω) w.grad x i = _
+    change w3Extend hΩ (W3_restrict_top Ω) w.grad x i = _
     rw [hx1]
     by_cases hxΩ : x ∈ (Ω : Set (Fin n → ℝ))
     · have := congrFun hx2 i
@@ -173,7 +173,7 @@ theorem W3_extendPair_mem_of_test {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
     (hψ.continuous_fderiv (by simp)).clm_apply continuous_const
   have hdφc : HasCompactSupport fun x => fderiv ℝ φ x (Pi.single i 1) :=
     hc.fderiv_apply ℝ _
-  have e1 : (fun x => (WithLp.ofLp (W3_extendPair Ω r (w : WithLp (ENNReal.ofReal r)
+  have e1 : (fun x => (WithLp.ofLp (w3ExtendPair Ω r (w : WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
           (volume.restrict (Ω : Set (Fin n → ℝ))))))).1 x *
@@ -182,7 +182,7 @@ theorem W3_extendPair_mem_of_test {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
       fun x => φ x * fderiv ℝ ψ x (Pi.single i 1) := by
     filter_upwards [hv'] with x hx
     rw [hx]
-  have e2 : (fun x => (WithLp.ofLp (W3_extendPair Ω r (w : WithLp (ENNReal.ofReal r)
+  have e2 : (fun x => (WithLp.ofLp (w3ExtendPair Ω r (w : WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
           (volume.restrict (Ω : Set (Fin n → ℝ))))))).2 x i * ψ x)
@@ -207,7 +207,7 @@ theorem W3_extendPair_mem_of_test {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
 `W^{1,r}(ℝⁿ)` is a closed subspace containing the test classes. -/
 theorem W3_extendPair_mem {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ)
     [Fact (1 ≤ r)] (w : SobolevSpace Ω r) (hw : w ∈ zeroTraceSubspace Ω r) :
-    W3_extendPair Ω r (w : WithLp (ENNReal.ofReal r)
+    w3ExtendPair Ω r (w : WithLp (ENNReal.ofReal r)
       (Lp ℝ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
           (volume.restrict (Ω : Set (Fin n → ℝ))))) ∈
@@ -223,9 +223,9 @@ theorem W3_extendPair_mem {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)
       (completeSpace_w1p (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) r)).isClosed
   have hle : zeroTraceSubspace Ω r ≤ (sobolevSubmodule (⊤ : TopologicalSpace.Opens
       (Fin n → ℝ)) r).comap
-        ((W3_extendPair Ω r).toLinearMap ∘ₗ (sobolevSubmodule Ω r).subtype) := by
+        ((w3ExtendPair Ω r).toLinearMap ∘ₗ (sobolevSubmodule Ω r).subtype) := by
     refine Submodule.topologicalClosure_minimal _ ?_
-      (hc.preimage ((W3_extendPair Ω r).continuous.comp continuous_subtype_val))
+      (hc.preimage ((w3ExtendPair Ω r).continuous.comp continuous_subtype_val))
     rw [Submodule.span_le]
     rintro w ⟨φ, hφ, hφc, hs, hv, hg⟩
     exact W3_extendPair_mem_of_test Ω r w φ hφ hφc hs hv hg
@@ -241,11 +241,11 @@ theorem exists_zeroExtension {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
           (Ω : Set (Fin n → ℝ)).indicator ⇑(u : SobolevSpace Ω r).value ∧
         ⇑(Z u).grad =ᵐ[volume]
           (Ω : Set (Fin n → ℝ)).indicator ⇑(u : SobolevSpace Ω r).grad := by
-  refine ⟨{ ((W3_extendPair Ω r).toLinearMap ∘ₗ (sobolevSubmodule Ω r).subtype ∘ₗ
+  refine ⟨{ ((w3ExtendPair Ω r).toLinearMap ∘ₗ (sobolevSubmodule Ω r).subtype ∘ₗ
       (zeroTraceSubspace Ω r).subtype).codRestrict
         (sobolevSubmodule (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) r)
         (fun u => W3_extendPair_mem Ω r u u.2) with
-      norm_map' := fun u => (W3_extendPair Ω r).norm_map _ }, fun u => ⟨?_, ?_⟩⟩
+      norm_map' := fun u => (w3ExtendPair Ω r).norm_map _ }, fun u => ⟨?_, ?_⟩⟩
   · exact W3_ae_top (W3_coeFn_extend Ω.isOpen.measurableSet (W3_restrict_top Ω)
       (u : SobolevSpace Ω r).value)
   · exact W3_ae_top (W3_coeFn_extend Ω.isOpen.measurableSet (W3_restrict_top Ω)

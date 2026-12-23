@@ -66,6 +66,7 @@ private theorem trace_comp (hn : 2 ≤ n) {K : NNReal} {f : ℝ → ℝ} (hf : L
   rw [ht] at hw'
   exact Lp.ext (hw'.trans hz'.symm)
 
+omit [Fact (1 ≤ p)] in
 private theorem pair (hp : 1 < p)
     {F : (Fin n → ℝ) → (Fin n → ℝ)}
     (hF : MemLp F (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
@@ -76,6 +77,7 @@ private theorem pair (hp : 1 < p)
     (Real.HolderConjugate.conjExponent hp).symm.ennrealOfReal
   exact integrable_dot hF ((EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp w.grad)
 
+omit [Fact (1 ≤ p)] in
 private theorem flux_mem
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hp : 2 < p) (hpn : p < n) {ν Λ : ℝ} {hν : 0 < ν} {hνΛ : ν < Λ}
@@ -91,6 +93,7 @@ private theorem flux_mem
     hgrow (Lp.memLp w.grad)
   exact (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp' hB
 
+omit [Fact (1 ≤ p)] in
 private theorem band_pair {F : (Fin n → ℝ) → (Fin n → ℝ)} (hN : 0 < N)
     (w : SobolevSpace Ω p)
     (hw : (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
@@ -113,6 +116,7 @@ private theorem band_pair {F : (Fin n → ℝ) → (Fin n → ℝ)} (hN : 0 < N)
   exact ⟨(hi.const_mul N).congr he.symm, by rw [integral_congr_ae he, integral_const_mul,
     inv_mul_cancel_left₀ hN.ne']⟩
 
+omit [Fact (1 ≤ p)] in
 private theorem bulk_limit
     (u₀ : SobolevSpace Ω p) (v : (Fin n → ℝ) → ℝ)
     (U : ℕ → SobolevSpace Ω p)
@@ -157,7 +161,7 @@ private theorem bulk_limit
   exact ((hx j hj).1 hj').symm
 
 private theorem abs_ramp (hσ : σ = 1 ∨ σ = -1) (N t : ℝ) :
-    |σ * DMOP.DF3_ramp σ N t| ≤ 1 := by
+    |σ * DMOP.df3Ramp σ N t| ≤ 1 := by
   rw [abs_mul, show |σ| = 1 by rcases hσ with rfl | rfl <;> norm_num, one_mul]
   exact DMOP.DF3_abs_ramp_le _ _ _
 
@@ -200,7 +204,7 @@ private theorem diffuse_mass {X : Type} [MeasurableSpace X] (μ : SignedMeasure 
     (h : ∀ᵐ x ∂μ.variation, ∀ᶠ j in atTop, x ∈ S j ∧ w j x = u x)
     (hm : ∀ j : ℕ, 0 < j → AEMeasurable (w j) μ.variation)
     (hσ : σ = 1 ∨ σ = -1) (N : ℝ) :
-    let H := fun s => σ * DMOP.DF3_ramp σ N s
+    let H := fun s => σ * DMOP.df3Ramp σ N s
     (∀ j : ℕ, 0 < j → (μ.restrict (S j)).Integrable (fun x => H (w j x))) ∧
     μ.Integrable (fun x => H (u x)) ∧
     Tendsto (fun j => ∫ᵛ x, H (w j x) ∂<•(μ.restrict (S j))) atTop
@@ -236,8 +240,8 @@ private theorem diffuse_mass {X : Type} [MeasurableSpace X] (μ : SignedMeasure 
 
 private theorem vanishing_diffuse {X : Type} [MeasurableSpace X] (μ : SignedMeasure X)
     (u : X → ℝ) (hσ : σ = 1 ∨ σ = -1)
-    (hi : ∀ N : ℝ, 0 < N → μ.Integrable (fun x => σ * DMOP.DF3_ramp σ N (u x))) :
-    Tendsto (fun N => ∫ᵛ x, σ * DMOP.DF3_ramp σ N (u x) ∂<•μ) atTop (𝓝 0) := by
+    (hi : ∀ N : ℝ, 0 < N → μ.Integrable (fun x => σ * DMOP.df3Ramp σ N (u x))) :
+    Tendsto (fun N => ∫ᵛ x, σ * DMOP.df3Ramp σ N (u x) ∂<•μ) atTop (𝓝 0) := by
   have : IsFiniteMeasure μ.variation := by
     rw [← SignedMeasure.totalVariation_eq_variation]
     infer_instance
@@ -271,7 +275,7 @@ private theorem measure_limit {X : Type} [MeasurableSpace X] [TopologicalSpace X
     (hgp : ∀ j : ℕ, 0 < j → ∀ᵐ x ∂(βp j : Measure X), x ∈ Ep j → (j : ℝ) / 2 < w j x)
     (hgm : ∀ j : ℕ, 0 < j → ∀ᵐ x ∂(βm j : Measure X), x ∈ Em j → (j : ℝ) / 2 < -w j x)
     (hσ : σ = 1 ∨ σ = -1) (hN : 0 < N) :
-    let H := fun s => σ * DMOP.DF3_ramp σ N s
+    let H := fun s => σ * DMOP.df3Ramp σ N s
     let b := if σ = 1 then μp else μm
     μd.Integrable (fun x => H (u x)) ∧
     Tendsto (fun j => ∫ᵛ x, H (w j x) ∂<•(α j)) atTop
@@ -369,27 +373,27 @@ private theorem mass_id
     (α : SignedMeasure ↥(Problem.dirichlet.carrier Ω)) (hα : IsEnergyMeasure .dirichlet Ω hΩb p α)
     (U : SobolevSpace Ω p) (hU : IsEnergyDirichletSolution Ω hΩb hΩL p a α ℒ g U)
     (Ut : (Fin n → ℝ) → ℝ) (hUt : IsQuasiRepOn p .dirichlet Ω hΩb hΩL U Ut)
-    (hN : 0 < N) {K : NNReal} (hK : LipschitzWith K (fun t => σ * DMOP.DF3_ramp σ N t))
+    (hN : 0 < N) {K : NNReal} (hK : LipschitzWith K (fun t => σ * DMOP.df3Ramp σ N t))
     (W R : SobolevSpace Ω p)
     (hw : W.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-      fun x => σ * DMOP.DF3_ramp σ N (U.value x))
+      fun x => σ * DMOP.df3Ramp σ N (U.value x))
     (hwb : MemLp W.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hwg : (fun x => WithLp.ofLp (W.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x => N⁻¹ • {y | N < σ * U.value y ∧ σ * U.value y < 2 * N}.indicator
         (fun y => WithLp.ofLp (U.grad y)) x)
     (hr : R.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-      fun x => σ * DMOP.DF3_ramp σ N (u₀.value x))
+      fun x => σ * DMOP.df3Ramp σ N (u₀.value x))
     (hb : MemLp R.value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))))
     (d : ℝ) (hd : IsBoundaryAction Ω hΩb hΩL p hp hpn ν Λ hν hνΛ a ha hg ℒ Gℒ hGℒ hGℒeq α hα U
         hU.1 R hb d) :
     let B := {y | N < σ * U.value y ∧ σ * U.value y < 2 * N}.indicator
       (fun y => dot (a y (WithLp.ofLp (U.grad y))) (WithLp.ofLp (U.grad y)))
     Integrable B (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-    α.Integrable (fun x => σ * DMOP.DF3_ramp σ N (Ut (x : Fin n → ℝ))) ∧
+    α.Integrable (fun x => σ * DMOP.df3Ramp σ N (Ut (x : Fin n → ℝ))) ∧
     Integrable (fun x => dot (Gℒ x) (WithLp.ofLp (W.grad x))) (volume.restrict (Ω : Set (Fin n →
         ℝ))) ∧
     N⁻¹ * (∫ x in (Ω : Set (Fin n → ℝ)), B x) =
-      (∫ᵛ x, σ * DMOP.DF3_ramp σ N (Ut (x : Fin n → ℝ)) ∂<•α) +
+      (∫ᵛ x, σ * DMOP.df3Ramp σ N (Ut (x : Fin n → ℝ)) ∂<•α) +
       (∫ x in (Ω : Set (Fin n → ℝ)), dot (Gℒ x) (WithLp.ofLp (W.grad x))) + d := by
   intro B
   have hn : 2 ≤ n := by exact_mod_cast (show (2 : ℝ) ≤ n by linarith)
@@ -400,8 +404,8 @@ private theorem mass_id
   have hed := (lem_bdry Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ a ha hg ℒ Gℒ hGℒ hGℒeq
     α hα U hU.1).2.1 W hwb R hb htr e d he hd
   have ht : IsQuasiRepOn p .dirichlet Ω hΩb hΩL W
-      (fun x => σ * DMOP.DF3_ramp σ N (Ut x)) := by
-    refine rep_of_qc hp1 (DMOP.DR1_qc_comp (F := fun t => σ * DMOP.DF3_ramp σ N t) hK.continuous
+      (fun x => σ * DMOP.df3Ramp σ N (Ut x)) := by
+    refine rep_of_qc hp1 (DMOP.DR1_qc_comp (F := fun t => σ * DMOP.df3Ramp σ N t) hK.continuous
         hUt.1) ?_
     filter_upwards [hUt.2.1, hw] with x hx hy
     rw [hx, hy]
@@ -437,6 +441,7 @@ private theorem two_limits (d : ℝ → ℕ → ℝ)
   simp only [add_zero] at hl
   exact hl.congr fun t => (he t).symm
 
+omit [Fact (1 ≤ p)] in
 private theorem load_inner_limit (hp : 1 < p)
     (u₀ : SobolevSpace Ω p) (v : (Fin n → ℝ) → ℝ)
     (U : ℕ → SobolevSpace Ω p)
@@ -515,24 +520,24 @@ theorem step7
     (h₀ : Submodule.Quotient.mk u₀ = g)
     (hUt : ∀ j : ℕ, 0 < j → IsQuasiRepOn p .dirichlet Ω hΩb hΩL (U j) (Ut j))
     (σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
-    (hLip : ∀ N : ℝ, 0 < N → ∃ K : NNReal, LipschitzWith K (fun t => σ * DMOP.DF3_ramp σ N t))
+    (hLip : ∀ N : ℝ, 0 < N → ∃ K : NNReal, LipschitzWith K (fun t => σ * DMOP.df3Ramp σ N t))
     (R : ℝ → SobolevSpace Ω p) (hR : (∀ N : ℝ, 0 < N →
       ((R N).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        fun x => σ * DMOP.DF3_ramp σ N (u x)) ∧
+        fun x => σ * DMOP.df3Ramp σ N (u x)) ∧
       MemLp (R N).value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
       (fun x => WithLp.ofLp ((R N).grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
         fun x => N⁻¹ • {y | N < σ * u y ∧ σ * u y < 2 * N}.indicator D x))
     (ht : Tendsto R atTop (𝓝 0))
     (W : ℕ → ℝ → SobolevSpace Ω p) (hW : ∀ j : ℕ, (∀ N : ℝ, 0 < N →
       ((W j N).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        fun x => σ * DMOP.DF3_ramp σ N ((U j).value x)) ∧
+        fun x => σ * DMOP.df3Ramp σ N ((U j).value x)) ∧
       MemLp (W j N).value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
       (fun x => WithLp.ofLp ((W j N).grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
         fun x => N⁻¹ • {y | N < σ * (U j).value y ∧ σ * (U j).value y < 2 * N}.indicator (fun y
             => WithLp.ofLp ((U j).grad y)) x))
     (R₀ : ℝ → SobolevSpace Ω p)
     (hr : ∀ N : ℝ, 0 < N → (R₀ N).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-      fun x => σ * DMOP.DF3_ramp σ N (u₀.value x))
+      fun x => σ * DMOP.df3Ramp σ N (u₀.value x))
     (hb : ∀ N : ℝ, 0 < N → MemLp (R₀ N).value ⊤ (volume.restrict (Ω : Set (Fin n → ℝ))))
     (d : ℝ → ℕ → ℝ) (hd : (∀ (N : ℝ) (hN : 0 < N) (j : ℕ) (hj : 0 < j),
       IsBoundaryAction Ω hΩb hΩL p hp hpn ν Λ hν hνΛ a ha hg ℒ Gℒ hGℒ hGℒeq
@@ -544,19 +549,19 @@ theorem step7
     (∀ N : ℝ, 0 < N → Integrable (B N) (volume.restrict (Ω : Set (Fin n → ℝ)))) →
     let b := if σ = 1 then μp else μm
     let I := fun N => N⁻¹ * ∫ x in (Ω : Set (Fin n → ℝ)), B N x
-    let M := fun N => ∫ᵛ x, σ * DMOP.DF3_ramp σ N (ut (x : Fin n → ℝ)) ∂<•μd
+    let M := fun N => ∫ᵛ x, σ * DMOP.df3Ramp σ N (ut (x : Fin n → ℝ)) ∂<•μd
     let L := fun N => ∫ x in (Ω : Set (Fin n → ℝ)), dot (Gℒ x) (WithLp.ofLp ((R N).grad x))
     (∀ N : ℝ, 0 < N → ∀ j : ℕ, 0 < j →
     let B := {y | N < σ * (U j).value y ∧ σ * (U j).value y < 2 * N}.indicator
       (fun y => dot (a y (WithLp.ofLp ((U j).grad y))) (WithLp.ofLp ((U j).grad y)))
     Integrable B (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-    (α j).Integrable (fun x => σ * DMOP.DF3_ramp σ N (Ut j (x : Fin n → ℝ))) ∧
+    (α j).Integrable (fun x => σ * DMOP.df3Ramp σ N (Ut j (x : Fin n → ℝ))) ∧
     Integrable (fun x => dot (Gℒ x) (WithLp.ofLp ((W j N).grad x))) (volume.restrict (Ω : Set
         (Fin n → ℝ))) ∧
     N⁻¹ * (∫ x in (Ω : Set (Fin n → ℝ)), B x) =
-      (∫ᵛ x, σ * DMOP.DF3_ramp σ N (Ut j (x : Fin n → ℝ)) ∂<•(α j)) +
+      (∫ᵛ x, σ * DMOP.df3Ramp σ N (Ut j (x : Fin n → ℝ)) ∂<•(α j)) +
       (∫ x in (Ω : Set (Fin n → ℝ)), dot (Gℒ x) (WithLp.ofLp ((W j N).grad x))) + d N j) ∧
-    (∀ N : ℝ, 0 < N → μd.Integrable (fun x => σ * DMOP.DF3_ramp σ N (ut (x : Fin n → ℝ))) ∧
+    (∀ N : ℝ, 0 < N → μd.Integrable (fun x => σ * DMOP.df3Ramp σ N (ut (x : Fin n → ℝ))) ∧
       Integrable (fun x => dot (Gℒ x) (WithLp.ofLp ((R N).grad x)))
         (volume.restrict (Ω : Set (Fin n → ℝ)))) ∧
     (∃ Δ : ℝ → ℝ, (∀ N : ℝ, 0 < N → Tendsto (d N) atTop (𝓝 (Δ N)) ∧

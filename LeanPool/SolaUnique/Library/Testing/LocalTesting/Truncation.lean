@@ -270,7 +270,7 @@ theorem KT2_exists_sobolev {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
 /-! ### Finiteness quasi everywhere -/
 
 private theorem KT2_shifted_cap_energy {n : ℕ} {W Ω : TopologicalSpace.Opens (Fin n → ℝ)}
-    {p ν κ a s t m Cc CB1 J : ℝ} [Fact (1 ≤ p)] {N : ℕ}
+    {p ν κ a s t m Cc CB1 J : ℝ} {N : ℕ}
     (hp1 : 1 < p) (hpN : p ≤ (N : ℝ)) (hκ0 : 0 < κ) (ha0 : 0 < a)
     (hap : a < p - 1) (hs0 : 0 < s) (hNs : (N : ℝ) * κ * s = a / 2)
     (hν : 0 < ν) (ht : 1 ≤ t) (hp1a : p - 1 - a = 1)

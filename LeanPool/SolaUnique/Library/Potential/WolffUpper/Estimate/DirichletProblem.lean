@@ -269,7 +269,7 @@ theorem WU2_exists_dirichlet {n : ℕ} (hn : 1 ≤ n) {B : TopologicalSpace.Open
     (div_pos hν (by positivity)) hK
     (WU2_dirichlet_lower hp1 hν hΛ hb hF0 hA) hKn
   obtain ⟨w, hw⟩ := @surjective_of_monotone_hemicontinuous (zeroTraceSubspace B p) _
-    (zeroTraceSubspace B p).normedSpace _
+    (zeroTraceSubspace B p).normedSpace
     (reflexive_w1pZero B p hp1) A
     (WU2_dirichlet_monotone hp1 hΛ hb hmono hF0 hA)
     (WU2_dirichlet_hemicontinuous hp1 hΛ hb hF0 hA) hcoer 0

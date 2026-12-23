@@ -39,12 +39,12 @@ open MeasureTheory Filter Topology
 namespace PLaplace
 
 /-- The value of a sum of Sobolev elements is the sum of the values. -/
-theorem DC1_value_add {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DC1_value_add {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (a b : SobolevSpace D s) : (a + b).value = a.value + b.value :=
   rfl
 
 /-- The value of a scalar multiple of a Sobolev element is the scalar multiple of the value. -/
-theorem DC1_value_smul {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ} [Fact (1 ≤ s)]
+theorem DC1_value_smul {n : ℕ} {D : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
     (c : ℝ) (a : SobolevSpace D s) : (c • a).value = c • a.value :=
   rfl
 

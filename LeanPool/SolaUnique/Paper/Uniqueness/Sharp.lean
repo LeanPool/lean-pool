@@ -135,7 +135,7 @@ private def SharpHeightEnergy {n : ℕ} (P : Problem)
 
 private theorem sharp_smooth_test {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) {φ : (Fin n → ℝ) → ℝ}
-    (hφ : P.IsSmoothTest Ω φ) : lem_sharp.IsSharpSmoothTest P Ω φ := by
+    (hφ : P.IsSmoothTest Ω φ) : lemSharp.IsSharpSmoothTest P Ω φ := by
   cases P
   · exact hφ
   · have hv : ContDiff ℝ ∞ φ := hφ
@@ -189,19 +189,19 @@ private theorem sharp_selected_data {n : ℕ} (P : Problem) (Ω : TopologicalSpa
               (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(α j)) + Lk (k j) η) := by
   classical
   intro m
-  obtain ⟨f, Gℒ, hrep, _⟩ := lem_sharp.step1 P Ω hΩb p hp hpn L
+  obtain ⟨f, Gℒ, hrep, _⟩ := lemSharp.step1 P Ω hΩb p hp hpn L
   have hrep' := fun v => (hrep v).2
   obtain ⟨hDens, Z, Θ, S, _, hZ0, hZc, hSlices, hUt⟩ :=
-    lem_sharp.step2 P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u hsol hMean
+    lemSharp.step2 P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u hsol hMean
       Du hDu1 ut hut μd μp μm hdec Gℒ
   have hSlice := fun i s k hgood => ((hSlices i s).2.2.1 k hgood).1
   have hInt := fun i k hk => (hDens i).2.1 k hk
   obtain ⟨Lk, _, hEq, _, _, hLk⟩ :=
-    lem_sharp.step3 P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u hsol hMean
+    lemSharp.step3 P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u hsol hMean
       Du hDu1 ut hut μd μp μm hdec hUt f Gℒ hrep' Z S hInt hSlice
   obtain ⟨C₀, hC₀, hco⟩ := lem_coercive.lower_bound p hp ν Λ hν hνΛ
   obtain ⟨_, _, _, _, _, k, α, _, hChosen, hTv, hMass⟩ :=
-    lem_sharp.step4 P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth
+    lemSharp.step4 P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth
       C₀ (zero_le_one.trans hC₀) (hco hpn Ω B hB hgrowth) μ L u hsol hMean Du hDu1 ut μd μp μm hdec
       f Gℒ Z hZ0 hZc Θ S (fun i s => (hSlices i s).1) (fun i s => (hSlices i s).2.1)
       (fun i s t ht => ((hSlices i s).2.2.1 t ht).2) hInt (fun i s => (hSlices i s).2.2.2)
@@ -216,7 +216,7 @@ private theorem sharp_selected_data {n : ℕ} (P : Problem) (Ω : TopologicalSpa
     exact tendsto_atTop.2 fun b => (hN.eventually (eventually_ge_atTop b)).mono
       fun j hj => hj.trans (hk j).1.le
   choose w hw using fun j => htr (k j) (hpK j)
-  have hAg (j : ℕ) : α j = lem_sharp.measureAtHeight μd u ut (⇑f) S (k j) := (hChosen j).2.2.1
+  have hAg (j : ℕ) : α j = lemSharp.measureAtHeight μd u ut (⇑f) S (k j) := (hChosen j).2.2.1
   have hGood (j : ℕ) : k j ∉ Z ∧
       μd.totalVariation {x | |ut (x : Fin n → ℝ)| = k j} = 0 ∧ m {x | |u x| = k j} = 0 := by
     have hbad := (hChosen j).1.2
@@ -296,7 +296,7 @@ private theorem sharp_recovery_data {n : ℕ} (P : Problem) (Ω : TopologicalSpa
       Du hDu1 ut hut μd μp μm hdec htr hPos hNeg
   have hpK (j : ℕ) : 0 < k j := (Nat.cast_add_one_pos j).trans (hk j).1
   obtain ⟨hSel, hMeanT, hStrict, hLoad, hTrace⟩ :=
-    lem_sharp.step5 P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u hsol
+    lemSharp.step5 P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u hsol
       hMean Du hDu ut hut μd μp μm hdec k hpK hkT w hw α Lk hLk hTv hSmooth
   exact ⟨k, hk, α, Lk ∘ k, w, hw, hEn, hStrict, hLoad, hSel, hMeanT, hTrace⟩
 
@@ -306,7 +306,7 @@ renormalized solution for `(B, λ, ℒ)`, with trace `g` (Dirichlet) or with zer
 There are heights `k_N ∈ (N, 2N)`, energy measures `α_N` on `𝓜` and loads `ℒ_N ∈ V'` with
 (sh-i), (sh-ii), (sh-iii); in particular `u` is selected by a strict energy approximation of
 `(λ, ℒ)` for `B`, with traces converging to `g`. -/
-theorem lem_sharp {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+theorem lemSharp {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -381,7 +381,7 @@ theorem lem_sharp {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         (hW : W.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
           (fun x => trunc (k j) (lt_trans (Nat.cast_add_one_pos j) (hk j).1) (G.value x))) :
         Submodule.Quotient.mk W = gs j :=
-      (lem_sharp.recovery_trace Ω hΩb hΩL p u g hu.2 (k j)
+      (lemSharp.recovery_trace Ω hΩb hΩL p u g hu.2 (k j)
         (lt_trans (Nat.cast_add_one_pos j) (hk j).1) (w j) (hw j) G hG W hW).symm
     obtain ⟨G, hG⟩ := Submodule.Quotient.mk_surjective (p := zeroTraceSubspace Ω p) g
     choose T _ hT using fun j => continuous_truncW (Ω := Ω) (r := p) (k j)

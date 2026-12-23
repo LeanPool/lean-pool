@@ -61,7 +61,7 @@ subtracts the two representations.
 
 1. A nonzero dual piece (`DD3_exists_density`). For a finite diffuse `μ ≥ 0` on `Ω`, let
    `J(u) = ‖u‖ + ∫ Ψ(ũ) dμ` on `W^{1,p}_0(Ω)`, with the softplus penalty `Ψ(s) = log (1 + e^{-s})`
-   (`DD3_pen`) and `ũ` a quasi continuous representative of the zero extension of `u`.
+   (`dd3Pen`) and `ũ` a quasi continuous representative of the zero extension of `u`.
    `J` is lower semicontinuous (`DD3_lsc`: take a quasi-everywhere convergent subsequence,
    integration against diffuse measures makes it `μ`-a.e., then Fatou) and finite at `0`
    (quasi-everywhere uniqueness: `0̃ = 0` q.e.). Ekeland's principle
@@ -202,43 +202,43 @@ theorem DD3_ekeland {X : Type*} [MetricSpace X] [CompleteSpace X] {F : X → ℝ
 /-! ### The softplus penalty -/
 
 /-- The penalty `Ψ(s) = log (1 + e^{-s})`. -/
-noncomputable def DD3_pen (s : ℝ) : ℝ := Real.log (1 + Real.exp (-s))
+noncomputable def dd3Pen (s : ℝ) : ℝ := Real.log (1 + Real.exp (-s))
 
 /-- Minus the derivative of the penalty, `σ(s) = e^{-s} / (1 + e^{-s}) ∈ (0, 1]`. -/
-noncomputable def DD3_sig (s : ℝ) : ℝ := Real.exp (-s) / (1 + Real.exp (-s))
+noncomputable def dd3Sig (s : ℝ) : ℝ := Real.exp (-s) / (1 + Real.exp (-s))
 
-theorem DD3_pen_nonneg (s : ℝ) : 0 ≤ DD3_pen s :=
+theorem DD3_pen_nonneg (s : ℝ) : 0 ≤ dd3Pen s :=
   Real.log_nonneg (by linarith [Real.exp_pos (-s)])
 
-theorem DD3_continuous_pen : Continuous DD3_pen :=
+theorem DD3_continuous_pen : Continuous dd3Pen :=
   (continuous_const.add (Real.continuous_exp.comp continuous_neg)).log fun s =>
     (by positivity : (0 : ℝ) < 1 + Real.exp (-s)).ne'
 
-theorem DD3_sig_pos (s : ℝ) : 0 < DD3_sig s := by
-  unfold DD3_sig
+theorem DD3_sig_pos (s : ℝ) : 0 < dd3Sig s := by
+  unfold dd3Sig
   positivity
 
-theorem DD3_sig_le_one (s : ℝ) : DD3_sig s ≤ 1 := by
-  unfold DD3_sig
+theorem DD3_sig_le_one (s : ℝ) : dd3Sig s ≤ 1 := by
+  unfold dd3Sig
   rw [div_le_one (by positivity)]
   linarith
 
-theorem DD3_continuous_sig : Continuous DD3_sig :=
+theorem DD3_continuous_sig : Continuous dd3Sig :=
   (Real.continuous_exp.comp continuous_neg).div
     (continuous_const.add (Real.continuous_exp.comp continuous_neg)) fun s =>
     (by positivity : (0 : ℝ) < 1 + Real.exp (-s)).ne'
 
-theorem DD3_hasDerivAt_pen (s : ℝ) : HasDerivAt DD3_pen (-DD3_sig s) s := by
+theorem DD3_hasDerivAt_pen (s : ℝ) : HasDerivAt dd3Pen (-dd3Sig s) s := by
   have h1 : HasDerivAt (fun s => 1 + Real.exp (-s)) (Real.exp (-s) * -1) s :=
     ((hasDerivAt_neg s).exp).const_add 1
   have h2 := h1.log (by positivity)
-  unfold DD3_pen DD3_sig
+  unfold dd3Pen dd3Sig
   convert h2 using 1
   ring
 
 /-- The penalty is `1`-Lipschitz. -/
-theorem DD3_abs_pen_sub_le (a b : ℝ) : |DD3_pen a - DD3_pen b| ≤ |a - b| := by
-  have hL : LipschitzWith 1 DD3_pen := lipschitzWith_of_nnNorm_deriv_le
+theorem DD3_abs_pen_sub_le (a b : ℝ) : |dd3Pen a - dd3Pen b| ≤ |a - b| := by
+  have hL : LipschitzWith 1 dd3Pen := lipschitzWith_of_nnNorm_deriv_le
     (fun s => (DD3_hasDerivAt_pen s).differentiableAt) (fun s => by
       rw [(DD3_hasDerivAt_pen s).deriv, nnNorm_neg, ← NNReal.coe_le_coe, coe_nnNorm,
         Real.norm_eq_abs, abs_of_pos (DD3_sig_pos s), NNReal.coe_one]
@@ -248,14 +248,14 @@ theorem DD3_abs_pen_sub_le (a b : ℝ) : |DD3_pen a - DD3_pen b| ≤ |a - b| := 
 
 /-- The one-sided difference quotients of the penalty along `t = 1/(k+1)`. -/
 theorem DD3_tendsto_slope (a b : ℝ) :
-    Tendsto (fun k : ℕ => (DD3_pen a - DD3_pen (a + 1 / ((k : ℝ) + 1) * b)) /
-      (1 / ((k : ℝ) + 1))) atTop (𝓝 (DD3_sig a * b)) := by
-  have hd : HasDerivAt (fun t : ℝ => DD3_pen (a + t * b)) (-DD3_sig a * b) 0 := by
+    Tendsto (fun k : ℕ => (dd3Pen a - dd3Pen (a + 1 / ((k : ℝ) + 1) * b)) /
+      (1 / ((k : ℝ) + 1))) atTop (𝓝 (dd3Sig a * b)) := by
+  have hd : HasDerivAt (fun t : ℝ => dd3Pen (a + t * b)) (-dd3Sig a * b) 0 := by
     have h1 : HasDerivAt (fun t : ℝ => a + t * b) b 0 := by
       simpa using ((hasDerivAt_id (0 : ℝ)).mul_const b).const_add a
-    have h2 : HasDerivAt DD3_pen (-DD3_sig a) (a + 0 * b) := by
+    have h2 : HasDerivAt dd3Pen (-dd3Sig a) (a + 0 * b) := by
       simpa using DD3_hasDerivAt_pen a
-    have h3 : HasDerivAt (DD3_pen ∘ fun t : ℝ => a + t * b) (-DD3_sig a * b) 0 :=
+    have h3 : HasDerivAt (dd3Pen ∘ fun t : ℝ => a + t * b) (-dd3Sig a * b) 0 :=
       HasDerivAt.comp (0 : ℝ) h2 h1
     exact h3
   have h2 := hasDerivAt_iff_tendsto_slope_zero.1 hd
@@ -265,7 +265,7 @@ theorem DD3_tendsto_slope (a b : ℝ) :
     simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
     positivity
   have h3 := (h2.comp ht).neg
-  rw [show -(-DD3_sig a * b) = DD3_sig a * b by ring] at h3
+  rw [show -(-dd3Sig a * b) = dd3Sig a * b by ring] at h3
   refine h3.congr' (Eventually.of_forall fun k => ?_)
   simp only [Function.comp, zero_add, zero_mul, add_zero, smul_eq_mul]
   rw [div_eq_inv_mul]
@@ -360,7 +360,7 @@ theorem DD3_lsc {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (Z : zeroTraceSubspace Ω p →ₗᵢ[ℝ] SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p)
     (r : zeroTraceSubspace Ω p → (Fin n → ℝ) → ℝ) (hrm : ∀ v, Measurable (r v))
     (hrq : ∀ v, IsQuasiContinuousRep p (Z v) (r v)) :
-    LowerSemicontinuous fun v => ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r v (x : Fin n → ℝ))) ∂μ := by
+    LowerSemicontinuous fun v => ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v (x : Fin n → ℝ))) ∂μ := by
   intro v y hy
   by_contra hcon
   rw [Filter.not_eventually] at hcon
@@ -368,20 +368,20 @@ theorem DD3_lsc {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
   have hZu : Tendsto (fun k => Z (u k)) atTop (𝓝 (Z v)) := (Z.continuous.tendsto v).comp hu
   obtain ⟨k, -, hqe⟩ := Capacity.exists_subseq_qe_tendsto hn hp hZu (hrq v) (fun j => hrq (u j))
   have hae := DD3_ae_of_qe hp Ω hμ hqe
-  have hmeas : ∀ w, Measurable fun x : Ω => ENNReal.ofReal (DD3_pen (r w (x : Fin n → ℝ))) :=
+  have hmeas : ∀ w, Measurable fun x : Ω => ENNReal.ofReal (dd3Pen (r w (x : Fin n → ℝ))) :=
     fun w => ENNReal.measurable_ofReal.comp
       (DD3_continuous_pen.measurable.comp ((hrm w).comp measurable_subtype_coe))
-  have hfat : ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r v (x : Fin n → ℝ))) ∂μ ≤
-      liminf (fun j => ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r (u (k j)) (x : Fin n → ℝ))) ∂μ)
+  have hfat : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v (x : Fin n → ℝ))) ∂μ ≤
+      liminf (fun j => ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r (u (k j)) (x : Fin n → ℝ))) ∂μ)
         atTop := by
-    calc ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r v (x : Fin n → ℝ))) ∂μ
-        = ∫⁻ x : Ω, liminf (fun j => ENNReal.ofReal (DD3_pen (r (u (k j)) (x : Fin n → ℝ))))
+    calc ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v (x : Fin n → ℝ))) ∂μ
+        = ∫⁻ x : Ω, liminf (fun j => ENNReal.ofReal (dd3Pen (r (u (k j)) (x : Fin n → ℝ))))
             atTop ∂μ := by
           refine lintegral_congr_ae (hae.mono fun x hx => ?_)
           exact (((ENNReal.continuous_ofReal.comp DD3_continuous_pen).tendsto _).comp
             hx).liminf_eq.symm
       _ ≤ _ := lintegral_liminf_le' fun j => (hmeas _).aemeasurable
-  have hle : liminf (fun j => ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r (u (k j)) (x : Fin n → ℝ))) ∂μ)
+  have hle : liminf (fun j => ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r (u (k j)) (x : Fin n → ℝ))) ∂μ)
       atTop ≤ y :=
     liminf_le_of_frequently_le' (Frequently.of_forall fun j => not_lt.1 (huy (k j)))
   exact (not_lt.2 (hfat.trans hle)) hy
@@ -408,8 +408,8 @@ theorem DD3_sub_le_of_ekeland {E : Type*} [SeminormedAddCommGroup E] [NormedSpac
 /-- The penalty along a bounded perturbation of an integrable penalty is integrable. -/
 theorem DD3_integrable_pen_add {X : Type*} [MeasurableSpace X] {μ : Measure X}
     [IsFiniteMeasure μ] {a φ : X → ℝ} (ha : Measurable a) (hφ : Measurable φ) {M : ℝ}
-    (hM : ∀ x, |φ x| ≤ M) (hpen : Integrable (fun x => DD3_pen (a x)) μ) {t : ℝ}
-    (ht : 0 ≤ t) : Integrable (fun x => DD3_pen (a x + t * φ x)) μ := by
+    (hM : ∀ x, |φ x| ≤ M) (hpen : Integrable (fun x => dd3Pen (a x)) μ) {t : ℝ}
+    (ht : 0 ≤ t) : Integrable (fun x => dd3Pen (a x + t * φ x)) μ := by
   refine (hpen.add (integrable_const (t * M))).mono'
     ((DD3_continuous_pen.measurable.comp (ha.add (hφ.const_mul _))).aestronglyMeasurable)
     (Eventually.of_forall fun x => ?_)
@@ -425,20 +425,20 @@ theorem DD3_integrable_pen_add {X : Type*} [MeasurableSpace X] {μ : Measure X}
 most `2 t C` along every `t = 1/(k+1)`, then `∫ σ(a) φ dμ ≤ 2 C`. -/
 theorem DD3_integral_sig_le_of {X : Type*} [MeasurableSpace X] {μ : Measure X}
     [IsFiniteMeasure μ] {a φ : X → ℝ} (ha : Measurable a) (hφ : Measurable φ) {M : ℝ}
-    (hM : ∀ x, |φ x| ≤ M) (hpen : Integrable (fun x => DD3_pen (a x)) μ) {C : ℝ}
-    (h : ∀ k : ℕ, ∫ x, DD3_pen (a x) ∂μ - ∫ x, DD3_pen (a x + 1 / ((k : ℝ) + 1) * φ x) ∂μ ≤
+    (hM : ∀ x, |φ x| ≤ M) (hpen : Integrable (fun x => dd3Pen (a x)) μ) {C : ℝ}
+    (h : ∀ k : ℕ, ∫ x, dd3Pen (a x) ∂μ - ∫ x, dd3Pen (a x + 1 / ((k : ℝ) + 1) * φ x) ∂μ ≤
       2 * (1 / ((k : ℝ) + 1) * C)) :
-    ∫ x, DD3_sig (a x) * φ x ∂μ ≤ 2 * C := by
+    ∫ x, dd3Sig (a x) * φ x ∂μ ≤ 2 * C := by
   have ht0 : ∀ k : ℕ, (0 : ℝ) < 1 / ((k : ℝ) + 1) := fun k => by positivity
-  have hquot : ∀ k : ℕ, ∫ x, (DD3_pen (a x) - DD3_pen (a x + 1 / ((k : ℝ) + 1) * φ x)) /
+  have hquot : ∀ k : ℕ, ∫ x, (dd3Pen (a x) - dd3Pen (a x + 1 / ((k : ℝ) + 1) * φ x)) /
       (1 / ((k : ℝ) + 1)) ∂μ ≤ 2 * C := by
     intro k
     rw [integral_div, integral_sub hpen (DD3_integrable_pen_add ha hφ hM hpen (ht0 k).le),
       div_le_iff₀ (ht0 k)]
     linarith [h k]
-  have hlim : Tendsto (fun k : ℕ => ∫ x, (DD3_pen (a x) -
-      DD3_pen (a x + 1 / ((k : ℝ) + 1) * φ x)) / (1 / ((k : ℝ) + 1)) ∂μ)
-      atTop (𝓝 (∫ x, DD3_sig (a x) * φ x ∂μ)) := by
+  have hlim : Tendsto (fun k : ℕ => ∫ x, (dd3Pen (a x) -
+      dd3Pen (a x + 1 / ((k : ℝ) + 1) * φ x)) / (1 / ((k : ℝ) + 1)) ∂μ)
+      atTop (𝓝 (∫ x, dd3Sig (a x) * φ x ∂μ)) := by
     refine tendsto_integral_of_dominated_convergence (fun _ => M) (fun k => ?_)
       (integrable_const M) (fun k => Eventually.of_forall fun x => ?_)
       (Eventually.of_forall fun x => DD3_tendsto_slope (a x) (φ x))
@@ -462,20 +462,20 @@ theorem DD3_integral_sig_le {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
       (Ω : Set (Fin n → ℝ)).indicator ⇑(u : SobolevSpace Ω p).value)
     (r : zeroTraceSubspace Ω p → (Fin n → ℝ) → ℝ) (hrm : ∀ v, Measurable (r v))
     (hrq : ∀ v, IsQuasiContinuousRep p (Z v) (r v)) (v : zeroTraceSubspace Ω p)
-    (hfin : ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r v x)) ∂μ ≠ ⊤)
+    (hfin : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v x)) ∂μ ≠ ⊤)
     (hmin : ∀ u : zeroTraceSubspace Ω p,
-      ENNReal.ofReal ‖v‖ + ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r v x)) ∂μ ≤
-        ENNReal.ofReal ‖u‖ + ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r u x)) ∂μ +
+      ENNReal.ofReal ‖v‖ + ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v x)) ∂μ ≤
+        ENNReal.ofReal ‖u‖ + ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r u x)) ∂μ +
           ENNReal.ofReal (1 * dist v u))
     {φ : (Fin n → ℝ) → ℝ} {w : zeroTraceSubspace Ω p} (hφ : ContDiff ℝ ∞ φ)
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ (Ω : Set (Fin n → ℝ)))
     (hw : (w : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] φ) :
-    ∫ x : Ω, DD3_sig (r v x) * φ x ∂μ ≤ 2 * ‖w‖ := by
+    ∫ x : Ω, dd3Sig (r v x) * φ x ∂μ ≤ 2 * ‖w‖ := by
   obtain ⟨M, hM⟩ := hφc.exists_bound_of_continuous hφ.continuous
   have hM' : ∀ x : Ω, |φ x| ≤ M := fun x => by simpa [Real.norm_eq_abs] using hM x
   have ham : Measurable fun x : Ω => r v x := (hrm v).comp measurable_subtype_coe
   have hφm : Measurable fun x : Ω => φ x := hφ.continuous.measurable.comp measurable_subtype_coe
-  have hpen0 : Integrable (fun x : Ω => DD3_pen (r v x)) μ := by
+  have hpen0 : Integrable (fun x : Ω => dd3Pen (r v x)) μ := by
     refine ⟨(DD3_continuous_pen.measurable.comp ham).aestronglyMeasurable, ?_⟩
     rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall fun x => DD3_pen_nonneg _)]
     exact lt_top_iff_ne_top.2 hfin
@@ -485,13 +485,13 @@ theorem DD3_integral_sig_le {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
       r v x + 1 / ((k : ℝ) + 1) * φ x :=
     DD3_ae_eq_of_rep hp Ω hμ (hrq _)
       (DD3_rep_add Z hZ (hrq v) hφ.continuous hφs hw (1 / ((k : ℝ) + 1)))
-  have hP : ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r (v + (1 / ((k : ℝ) + 1)) • w) x)) ∂μ =
-      ENNReal.ofReal (∫ x : Ω, DD3_pen (r v x + 1 / ((k : ℝ) + 1) * φ x) ∂μ) := by
+  have hP : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r (v + (1 / ((k : ℝ) + 1)) • w) x)) ∂μ =
+      ENNReal.ofReal (∫ x : Ω, dd3Pen (r v x + 1 / ((k : ℝ) + 1) * φ x) ∂μ) := by
     rw [ofReal_integral_eq_lintegral_ofReal (DD3_integrable_pen_add ham hφm hM' hpen0 hk.le)
       (Eventually.of_forall fun x => DD3_pen_nonneg _)]
     exact lintegral_congr_ae (hrep.mono fun x hx => by simp only [hx])
-  have hP0 : ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r v x)) ∂μ =
-      ENNReal.ofReal (∫ x : Ω, DD3_pen (r v x) ∂μ) :=
+  have hP0 : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v x)) ∂μ =
+      ENNReal.ofReal (∫ x : Ω, dd3Pen (r v x) ∂μ) :=
     (ofReal_integral_eq_lintegral_ofReal hpen0
       (Eventually.of_forall fun x => DD3_pen_nonneg _)).symm
   have h := hmin (v + (1 / ((k : ℝ) + 1)) • w)
@@ -519,22 +519,22 @@ theorem DD3_exists_density {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp
   have hZv : ∀ u : zeroTraceSubspace Ω p, ⇑(Z u).value =ᵐ[volume]
       (Ω : Set (Fin n → ℝ)).indicator ⇑(u : SobolevSpace Ω p).value := fun u => (hZ u).1
   have hJlsc : LowerSemicontinuous fun v : zeroTraceSubspace Ω p =>
-      ENNReal.ofReal ‖v‖ + ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r v x)) ∂μ :=
+      ENNReal.ofReal ‖v‖ + ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v x)) ∂μ :=
     (ENNReal.continuous_ofReal.comp continuous_norm).lowerSemicontinuous.add
       (DD3_lsc hn hp hμ Z r hrm hrq)
   have hr0 : ∀ᵐ x : Ω ∂μ, r 0 x = 0 := DD3_ae_eq_of_rep hp Ω hμ (hrq 0) (DD3_rep_zero hp Z)
   have hJ0 : ENNReal.ofReal ‖(0 : zeroTraceSubspace Ω p)‖ +
-      ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r 0 x)) ∂μ ≠ ⊤ := by
-    have h1 : ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r 0 x)) ∂μ =
-        ∫⁻ _ : Ω, ENNReal.ofReal (DD3_pen 0) ∂μ :=
+      ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r 0 x)) ∂μ ≠ ⊤ := by
+    have h1 : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r 0 x)) ∂μ =
+        ∫⁻ _ : Ω, ENNReal.ofReal (dd3Pen 0) ∂μ :=
       lintegral_congr_ae (hr0.mono fun x hx => by simp only [hx])
     rw [h1, lintegral_const]
     exact ENNReal.add_ne_top.2 ⟨ENNReal.ofReal_ne_top,
       ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top μ _)⟩
   obtain ⟨v, hvJ, hv⟩ := DD3_ekeland hJlsc 0 hJ0 one_pos
-  have hfin : ∫⁻ x : Ω, ENNReal.ofReal (DD3_pen (r v x)) ∂μ ≠ ⊤ :=
+  have hfin : ∫⁻ x : Ω, ENNReal.ofReal (dd3Pen (r v x)) ∂μ ≠ ⊤ :=
     ne_top_of_le_ne_top hJ0 (le_add_self.trans hvJ)
-  refine ⟨fun x => DD3_sig (r v x),
+  refine ⟨fun x => dd3Sig (r v x),
     DD3_continuous_sig.measurable.comp ((hrm v).comp measurable_subtype_coe),
     fun x => ⟨DD3_sig_pos _, DD3_sig_le_one _⟩, fun φ w hφ hφc hφs hwv => ?_⟩
   have h1 := DD3_integral_sig_le hp hμ Z hZv r hrm hrq v hfin hv hφ hφc hφs hwv
@@ -550,7 +550,7 @@ theorem DD3_exists_density {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp
   have hn : ‖-w‖ = ‖w‖ := norm_neg w
   rw [hn] at h2
   simp only [mul_neg, integral_neg] at h2
-  change |∫ x : Ω, DD3_sig (r v x) * φ x ∂μ| ≤ 2 * ‖w‖
+  change |∫ x : Ω, dd3Sig (r v x) * φ x ∂μ| ≤ 2 * ‖w‖
   rw [abs_le]
   constructor <;> linarith
 
@@ -558,7 +558,7 @@ theorem DD3_exists_density {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp
 
 /-- `γ` acts boundedly on smooth tests: `|∫ φ dγ| ≤ A ‖w‖` for every test `φ` with class `w`
 (the hypothesis of `PLaplace.Capacity.existsUnique_energyExtension`). -/
-@[expose] def DD3_TestBound {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
+@[expose] def dd3TestBound {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     [Fact (1 ≤ p)] (γ : Measure Ω) : Prop :=
   ∃ A : ℝ≥0, ∀ (φ : (Fin n → ℝ) → ℝ) (w : zeroTraceSubspace Ω p),
     ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) →
@@ -569,7 +569,7 @@ theorem DD3_exists_density {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp
 
 /-- The zero measure acts boundedly on smooth tests. -/
 theorem DD3_testBound_zero {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
-    [Fact (1 ≤ p)] : DD3_TestBound Ω p 0 :=
+    [Fact (1 ≤ p)] : dd3TestBound Ω p 0 :=
   ⟨0, fun φ w _ _ _ _ _ => by simp⟩
 
 /-- Below a nonzero finite diffuse measure `μ` there is a piece `e μ` with density `0 < e ≤ 1` and
@@ -578,7 +578,7 @@ theorem DD3_exists_piece {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp :
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (μ : Measure Ω) [IsFiniteMeasure μ]
     (hμ : ∀ E : Set Ω, MeasurableSet E → IsPolar p (Subtype.val '' E) → μ E = 0) :
     ∃ e : Ω → ℝ≥0∞, Measurable e ∧ (∀ x, 0 < e x ∧ e x ≤ 1) ∧
-      DD3_TestBound Ω p (μ.withDensity e) := by
+      dd3TestBound Ω p (μ.withDensity e) := by
   obtain ⟨h, hhm, hh, hbd⟩ := DD3_exists_density hn hp Ω μ hμ
   have hf : Measurable fun x => (h x).toNNReal := hhm.real_toNNReal
   refine ⟨fun x => ((h x).toNNReal : ℝ≥0∞), hf.coe_nnreal_ennreal, fun x =>
@@ -600,18 +600,18 @@ theorem DD3_exhaustion {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (μ : Measure Ω) [IsFiniteMeasure μ]
     (hμ : ∀ E : Set Ω, MeasurableSet E → IsPolar p (Subtype.val '' E) → μ E = 0) :
     ∃ e : ℕ → Ω → ℝ≥0∞, (∀ k, Measurable (e k)) ∧ (∀ k x, e k x ≤ 1) ∧
-      (∀ k, DD3_TestBound Ω p (μ.withDensity (e k))) ∧
+      (∀ k, dd3TestBound Ω p (μ.withDensity (e k))) ∧
       μ = Measure.sum fun k => μ.withDensity (e k) := by
   classical
   -- the admissible densities below `g` and the best mass available below `g`
   have hchoice : ∀ g : Ω → ℝ≥0∞, ∃ e : Ω → ℝ≥0∞, g ≤ 1 →
-      (Measurable e ∧ e ≤ g ∧ DD3_TestBound Ω p (μ.withDensity e)) ∧
-      (⨆ (e' : Ω → ℝ≥0∞) (_ : Measurable e' ∧ e' ≤ g ∧ DD3_TestBound Ω p (μ.withDensity e')),
+      (Measurable e ∧ e ≤ g ∧ dd3TestBound Ω p (μ.withDensity e)) ∧
+      (⨆ (e' : Ω → ℝ≥0∞) (_ : Measurable e' ∧ e' ≤ g ∧ dd3TestBound Ω p (μ.withDensity e')),
         ∫⁻ x, e' x ∂μ) ≤ 2 * ∫⁻ x, e x ∂μ := by
     intro g
     by_cases hg : g ≤ 1
     · set s := ⨆ (e' : Ω → ℝ≥0∞) (_ : Measurable e' ∧ e' ≤ g ∧
-        DD3_TestBound Ω p (μ.withDensity e')), ∫⁻ x, e' x ∂μ with hs
+        dd3TestBound Ω p (μ.withDensity e')), ∫⁻ x, e' x ∂μ with hs
       by_cases hs0 : s = 0
       · refine ⟨0, fun _ => ⟨⟨measurable_zero, fun x => zero_le, ?_⟩, by rw [hs0]; exact zero_le⟩⟩
         rw [withDensity_zero]
@@ -638,7 +638,7 @@ theorem DD3_exhaustion {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1
       rw [hgs]
       exact fun x => (tsub_le_self : g k x - E (g k) x ≤ g k x).trans (ih x)
   have hadm : ∀ k, Measurable (E (g k)) ∧ E (g k) ≤ g k ∧
-      DD3_TestBound Ω p (μ.withDensity (E (g k))) := fun k => ((hE (g k)) (hg1 k)).1
+      dd3TestBound Ω p (μ.withDensity (E (g k))) := fun k => ((hE (g k)) (hg1 k)).1
   have hsk := fun k => ((hE (g k)) (hg1 k)).2
   have hem : ∀ k, Measurable (E (g k)) := fun k => (hadm k).1
   -- `g k + ∑_{j<k} e_j = 1`
@@ -694,7 +694,7 @@ theorem DD3_exhaustion {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1
       intro k
       refine le_trans ?_ (hsk k)
       refine le_iSup₂_of_le (f := fun (e'' : Ω → ℝ≥0∞) (_ : Measurable e'' ∧ e'' ≤ g k ∧
-        DD3_TestBound Ω p (μ.withDensity e'')) => ∫⁻ x, e'' x ∂μ)
+        dd3TestBound Ω p (μ.withDensity e'')) => ∫⁻ x, e'' x ∂μ)
         ((fun x => 1 - ∑' j, E (g j) x) * e') ⟨hRm.mul he'm, fun x => ?_, hprod ▸ he'b⟩ le_rfl
       exact (mul_le_of_le_one_right zero_le (he'1 x).2).trans (hRg k x)
     have hzero : ∫⁻ x, ((fun x => 1 - ∑' j, E (g j) x) * e') x ∂μ = 0 :=
@@ -723,11 +723,11 @@ theorem DD3_exhaustion {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp : 1
 /-! ### Classes of smooth tests, loads, and the summation -/
 
 /-- The classical gradient of `φ` as a vector of `EuclideanSpace ℝ (Fin n)`. -/
-noncomputable def DD3_grad {n : ℕ} (φ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
+noncomputable def dd3Grad {n : ℕ} (φ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
     EuclideanSpace ℝ (Fin n) := smoothGradient φ x
 
 theorem DD3_hasCompactSupport_grad {n : ℕ} {φ : (Fin n → ℝ) → ℝ} (hc : HasCompactSupport φ) :
-    HasCompactSupport (DD3_grad φ) :=
+    HasCompactSupport (dd3Grad φ) :=
   (hc.fderiv (𝕜 := ℝ)).comp_left
     (g := fun L : (Fin n → ℝ) →L[ℝ] ℝ =>
       (WithLp.toLp 2 fun i => L (Pi.single i 1) : EuclideanSpace ℝ (Fin n)))
@@ -743,21 +743,21 @@ theorem DD3_exists_class {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
         =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] fun x i => fderiv ℝ φ x (Pi.single i 1) := by
   have hv : MemLp φ (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     hφ.continuous.memLp_of_hasCompactSupport hc
-  have hg : MemLp (DD3_grad φ) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+  have hg : MemLp (dd3Grad φ) (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (continuous_smoothGradient hφ).memLp_of_hasCompactSupport (DD3_hasCompactSupport_grad hc)
-  have hmem : HasWeakGradient Ω (⇑(hv.toLp φ)) (fun x i => (hg.toLp (DD3_grad φ)) x i) := by
+  have hmem : HasWeakGradient Ω (⇑(hv.toLp φ)) (fun x i => (hg.toLp (dd3Grad φ)) x i) := by
     refine PLaplace.hasWeakGradient_congr_ae (hasWeakGradient_smooth_compactSupport hφ hc)
         hv.coeFn_toLp.symm ?_
     filter_upwards [hg.coeFn_toLp] with x hx
     funext i
     rw [hx]
     rfl
-  let z : SobolevSpace Ω p := ⟨WithLp.toLp _ (hv.toLp φ, hg.toLp (DD3_grad φ)), hmem⟩
+  let z : SobolevSpace Ω p := ⟨WithLp.toLp _ (hv.toLp φ, hg.toLp (dd3Grad φ)), hmem⟩
   have hzv : z.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] φ := hv.coeFn_toLp
   have hzg : (fun x => WithLp.ofLp (z.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun x i => fderiv ℝ φ x (Pi.single i 1) := by
     filter_upwards [hg.coeFn_toLp] with x hx
-    change WithLp.ofLp ((hg.toLp (DD3_grad φ)) x) = _
+    change WithLp.ofLp ((hg.toLp (dd3Grad φ)) x) = _
     rw [hx]
     rfl
   have hz : z ∈ zeroTraceSubspace Ω p :=

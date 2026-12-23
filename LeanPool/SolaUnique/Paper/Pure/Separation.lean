@@ -43,7 +43,7 @@ Indices `0, 1, 2, 3 : Fin 4` stand for `1, 2, 3, 4`. The pieces with their prope
 separated measure `IsSeparatedMeasure` of `S1`, and `𝒩ⁱ` is `separationNbhd`. `d λ` is
 `d λ⁺ - d λ⁻` for the Jordan decomposition. Sign, support and pointwise bounds of the `L^∞`
 classes are almost-everywhere statements in `Ω`, as in `S1`. -/
-theorem lem_separation {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+theorem lemSeparation {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -111,10 +111,10 @@ theorem lem_separation {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   let : Fact (1 ≤ p) := ⟨by linarith⟩
   dsimp only
   obtain ⟨lamd, lamp, lamm, hdec, C, K, hC, hCd, _, _, _, hK, hKd, hKC, hParts, hCar,
-    _, hC₂, hC₃⟩ := lem_separation.step1 P Ω hΩb hΩc hΩL p hp hpn lam ε hε
+    _, hC₂, hC₃⟩ := lemSeparation.step1 P Ω hΩb hΩc hΩL p hp hpn lam ε hε
   have hRest := fun i => (hParts i).1
   obtain ⟨d, A, _, _, hd, hdm, hComb, _, hWeight, hSep, _, _, hDec, hTVle, hTV, _, _⟩ :=
-    lem_separation.step2 P Ω hΩb hΩc hΩL p hp hpn lam lamd lamp lamm hdec hbal ε hε
+    lemSeparation.step2 P Ω hΩb hΩc hΩL p hp hpn lam lamd lamp lamm hdec hbal ε hε
       C K hC hCd hK hKd (fun i => (hKC i).1) hC₂ hC₃ hCar (fun i => (hKC i).2) hRest
   have hNb := (separationNbhd_spec P Ω K hSep.compact hSep.disjoint).2
   have hLe : ENNReal.ofReal ε ≤ ENNReal.ofReal (2 * ε) :=
@@ -129,12 +129,12 @@ theorem lem_separation {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         ⟨lamd.toJordanDecomposition.negPart, inferInstance⟩, lamp, lamm]
     obtain ⟨r, fHat, hrLp, hr, hDisj, hShrink, hWeak, hSum, hfHat, hfHatSupp, hDom, hMean,
       hOn, hSign, hSupp, hLoss, _⟩ :=
-        lem_separation.step3 P Ω hΩb hΩL K hK hKd lam pieces f hRest hf hfSupp hfMean hfStrict
+        lemSeparation.step3 P Ω hΩb hΩL K hK hKd lam pieces f hRest hf hfSupp hfMean hfStrict
     let lamD : SignedMeasure ↥(P.carrier Ω) :=
       lam.toJordanDecomposition.posPart.withDensityᵥ d -
         lam.toJordanDecomposition.negPart.withDensityᵥ d
     obtain ⟨hNeighborhood, hStrict, hLossLim, hLossBound⟩ :=
-      lem_separation.step4 P Ω hΩb hΩL p hp K pieces A hSep lam lamD ε hε f fHat r hRest
+      lemSeparation.step4 P Ω hΩb hΩL p hp K pieces A hSep lam lamD ε hε f fHat r hRest
         hWeight hComb hTV hTVle hf hfHat hfStrict hrLp (fun j i x => (hr j i x).1)
         hDisj hWeak hSum hOn hSupp hLoss
     refine ⟨fHat, hfHat, hfHatSupp, ⟨fun j => Eventually.of_forall (hDom j),

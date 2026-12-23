@@ -58,11 +58,11 @@ theorem WU2_final_le (ι S W : ENNReal) (C k0 : ℝ) (hC : 0 ≤ C) (hk0 : 1 ≤
         ENNReal.ofReal C * (ENNReal.ofReal k0 * ι + ENNReal.ofReal k0 * W) := by gcongr
     _ = ENNReal.ofReal C * ENNReal.ofReal k0 * (ι + W) := by ring
 
-/-- The reduction of the upper Wolff estimate to the fixed-depth estimate: given `WU2_FixedDepth n
+/-- The reduction of the upper Wolff estimate to the fixed-depth estimate: given `wu2FixedDepth n
 p ν Λ C`, the estimate
 `u(x) ≤ C' (inf_{B(x,R)} u + W^μ(x, 2R))` holds with `C' = C · 2 (2^{n-p})^{1/(p-1)}`. -/
 theorem WU2_of_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) (ν Λ C : ℝ)
-    (hC : 1 ≤ C) (hfd : WU2_FixedDepth n p ν Λ C) :
+    (hC : 1 ≤ C) (hfd : wu2FixedDepth n p ν Λ C) :
     ∃ C' : ℝ, 1 ≤ C' ∧ ∀ (Q : TopologicalSpace.Opens (Fin n → ℝ))
       (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)), Positive.StructureOn Q p ν Λ b →
       (∀ᵐ x ∂(volume.restrict (Q : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
@@ -146,7 +146,7 @@ theorem WU2_of_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
   have key : ∀ N : ℕ,
       (⨅ y : ({y : Fin n → ℝ | len (y - x) ≤ R / 2 ^ N} : Set (Fin n → ℝ)), u y) ≤
         ((ENNReal.ofReal C * (I.toENNReal + ∑ k ∈ Finset.range (N + 1),
-          WU2_term p (μ.map Subtype.val) x (R / 2 ^ k)) : ENNReal) : EReal) := by
+          wu2Term p (μ.map Subtype.val) x (R / 2 ^ k)) : ENNReal) : EReal) := by
     intro N
     have hRN' : R / 2 ^ N ≤ R := div_le_self hR.le (one_le_pow₀ (by norm_num))
     have hKD := hBD (R / 2 ^ N) hRN'
@@ -160,7 +160,7 @@ theorem WU2_of_fixedDepth {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ))
       (fun y hy => hmonoE y (hKD hy)) (fun y hy => (hmono y (hKD hy)).2)
     refine WU2_le_of_tendsto _ _ I (fun j => ⨅ y : (euclidBall x R : Set (Fin n → ℝ)),
         (h j y : EReal))
-      (fun j => ∑ k ∈ Finset.range (N + 1), WU2_term p ((m j).map Subtype.val) x (R / 2 ^ k))
+      (fun j => ∑ k ∈ Finset.range (N + 1), wu2Term p ((m j).map Subtype.val) x (R / 2 ^ k))
       _ C hC0 htend ?_ ?_ ?_ ?_
     · exact fun j => le_iInf fun y => EReal.coe_nonneg.2 (hnn' j y (hBRD y.2))
     · exact fun j => iInf_mono fun y => hhu j y (hBRD y.2)
@@ -222,7 +222,7 @@ theorem exists_value_le_inf_add_wolff {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p 
         u x ≤ (C : EReal) * ((⨅ y : (euclidBall x R : Set (Fin n → ℝ)), u y) +
           (wolff p (by linarith) (μ.map Subtype.val) x (2 * R) : EReal)) := by
   obtain ⟨C, hC, hfd⟩ := WU2_exists_fixedDepth p hp hpn ν Λ hν hΛ
-  exact WU2_of_fixedDepth p hp hpn ν Λ C hC (show WU2_FixedDepth n p ν Λ C from hfd)
+  exact WU2_of_fixedDepth p hp hpn ν Λ C hC (show wu2FixedDepth n p ν Λ C from hfd)
 
 end PLaplace
 

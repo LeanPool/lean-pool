@@ -28,7 +28,7 @@ namespace PLaplace.Capacity
 
 /-- On every open `D`, the condenser capacity of a compact `K ⊆ D` is its smooth near-obstacle
 gradient cost. -/
-theorem condenser_eq_smoothCost {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
+theorem condenser_eq_smoothCost {n : ℕ} {p : ℝ} (hp : 1 < p)
     (D : TopologicalSpace.Opens (Fin n → ℝ)) {K : Set (Fin n → ℝ)} (hK : IsCompact K)
     (hKD : K ⊆ (D : Set (Fin n → ℝ))) :
     condenser D p K = smoothCost D p K := by

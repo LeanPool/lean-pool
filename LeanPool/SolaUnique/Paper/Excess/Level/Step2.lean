@@ -292,7 +292,7 @@ private theorem product_rep {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Opens
 
 private theorem lower_level_cutoff {ℓ δ k : ℝ} (hℓ : 0 ≤ ℓ) (hδ : 0 < δ) (hδk : δ ≤ k)
     (hk₀ : 0 < k) :
-    let g (t : ℝ) := DL1_cut (-ℓ) (-ℓ + δ) (-t)
+    let g (t : ℝ) := dl1Cut (-ℓ) (-ℓ + δ) (-t)
     LipschitzWith (Real.toNNReal (-ℓ + δ - (-ℓ))⁻¹) g ∧
       (∀ t, 0 ≤ g t) ∧ (∀ t, |g t| ≤ 1) ∧
       (∀ {t}, ℓ ≤ t → g t = 0) ∧ (∀ {t}, ℓ < t → deriv g t = 0) ∧
@@ -547,7 +547,7 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       · simp [G]
     obtain ⟨φ, hφ, hφc, hφs, hφr, U, _, hKU, _, hφone⟩ :=
       exists_smooth_cutoff_eq_one hG (hK.image continuous_subtype_val) hKG
-    let g (t : ℝ) := DL1_cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-t)
+    let g (t : ℝ) := dl1Cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-t)
     obtain ⟨hLip, hgNonneg, hgB, hgZero, hgDeriv, hOne⟩ :=
       lower_level_cutoff (ℓ := (ℓ : ℝ)) (by positivity) hδ hδk hk₀
     change ∀ {t}, (ℓ : ℝ) ≤ t → g t = 0 at hgZero
@@ -610,9 +610,9 @@ theorem lem_level.step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
       · have ht' : (ℓ : ℝ) < trunc k hk₀ (u x) := by
           change (ℓ : ℝ) < max (-k) (min (u x) k)
           exact (lt_min h hk).trans_le (le_max_right _ _)
-        have h0 : DL1_cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-trunc k hk₀ (u x)) = 0 :=
+        have h0 : dl1Cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-trunc k hk₀ (u x)) = 0 :=
           hgZero ht'.le
-        have hd : deriv (fun t => DL1_cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-t))
+        have hd : deriv (fun t => dl1Cut (-(ℓ : ℝ)) (-(ℓ : ℝ) + δ) (-t))
             (trunc k hk₀ (u x)) = 0 := hgDeriv ht'
         simp [hz, ht, h0, hd, dot]
       · have hz' : Y.value x = 0 := by

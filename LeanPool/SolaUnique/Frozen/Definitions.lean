@@ -162,8 +162,7 @@ end FactOneLeOfReal
 section SobolevSubmodule
 open MeasureTheory
 /-- The weak-gradient graph in `Lᵖ(Ω) × Lᵖ(Ω; ℝⁿ)` with the `p`-product norm. -/
-noncomputable def sobolevSubmodule {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
-    [Fact (1 ≤ p)] :
+noncomputable def sobolevSubmodule {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) :
     Submodule ℝ (WithLp (ENNReal.ofReal p)
       (Lp ℝ (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) ×
         Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p)
@@ -236,13 +235,13 @@ noncomputable def sobolevSubmodule {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n
 end SobolevSubmodule
 section SobolevSpace
 /-- `W^{1,p}(Ω)`: pairs of `Lᵖ(Ω)` classes `(u, Du)` with `Du` the weak gradient of `u`. -/
-abbrev SobolevSpace {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)] :=
+abbrev SobolevSpace {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) :=
   ↥(sobolevSubmodule Ω p)
 end SobolevSpace
 section SobolevSpaceValue
 /-- The value `u ∈ Lᵖ(Ω)` of `w = (u, Du) ∈ W^{1,p}(Ω)`, as an `Lᵖ` class. -/
 noncomputable def SobolevSpace.value {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (w : SobolevSpace Ω p) :
+    (w : SobolevSpace Ω p) :
     MeasureTheory.Lp ℝ (ENNReal.ofReal p)
       (MeasureTheory.volume.restrict (Ω : Set (Fin n → ℝ))) :=
   (WithLp.ofLp (w : WithLp (ENNReal.ofReal p)
@@ -254,7 +253,7 @@ end SobolevSpaceValue
 section SobolevSpaceGrad
 /-- The weak gradient `Du ∈ Lᵖ(Ω; ℝⁿ)` of `w = (u, Du) ∈ W^{1,p}(Ω)`, as an `Lᵖ` class. -/
 noncomputable def SobolevSpace.grad {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (w : SobolevSpace Ω p) :
+    (w : SobolevSpace Ω p) :
     MeasureTheory.Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p)
       (MeasureTheory.volume.restrict (Ω : Set (Fin n → ℝ))) :=
   (WithLp.ofLp (w : WithLp (ENNReal.ofReal p)
@@ -290,7 +289,7 @@ open MeasureTheory
 open scoped ContDiff
 /-- The element `(1, 0)` of `W^{1,p}(Ω)` for bounded `Ω`. -/
 noncomputable def oneSobolev {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] :
+    (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) :
     SobolevSpace Ω p :=
   haveI : IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact hΩ.measure_lt_top⟩
@@ -744,7 +743,7 @@ section Selects
 open MeasureTheory Filter Topology
 /-- The sequence `U` selects `u` in the sense of (select). -/
 def Selects {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (_hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
+    (_hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ)
     (_hp : 2 < p) (_hpn : p < n)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (U : ℕ → SobolevSpace Ω p)
     (u : (Fin n → ℝ) → ℝ) : Prop :=

@@ -42,7 +42,7 @@ theorem DL1_ext_of_value {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   exact Prod.ext (Lp.ext h) (Lp.ext (sobolev_grad_ae_eq_of_isBounded hΩ v w h))
 
 /-- A smooth test, restricted to the Dirichlet carrier `Ω`, as an element of `C₀(Ω)`. -/
-@[expose] noncomputable def DL1_testC0 {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
+@[expose] noncomputable def dl1TestC0 {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     (φ : (Fin n → ℝ) → ℝ) (hφ : Problem.dirichlet.IsSmoothTest Ω φ) :
     C₀(↥(Problem.dirichlet.carrier Ω), ℝ) where
   toFun := fun x => φ x
@@ -185,7 +185,7 @@ theorem DL1_measure_of_bound {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
   obtain ⟨s, hs, hsC, -⟩ := Radon.existsUnique_of_dense_tests _
     (dense_smooth_testSpace Problem.dirichlet Ω hΩ) T C.toNNReal hT
   refine ⟨s, fun φ hφ => ?_, by rwa [Real.coe_toNNReal C hC0] at hsC⟩
-  have hmem : DL1_testC0 φ hφ ∈ smoothTestSubmodule Problem.dirichlet Ω hΩ :=
+  have hmem : dl1TestC0 φ hφ ∈ smoothTestSubmodule Problem.dirichlet Ω hΩ :=
     Submodule.subset_span ⟨φ, hφ, fun x => rfl⟩
   have h1 := hs ⟨_, hmem⟩
   have h2 : T ⟨_, hmem⟩ = ∫ x in (Ω : Set (Fin n → ℝ)),
@@ -340,39 +340,39 @@ theorem DL1_grad_zero_level {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Open
   rw [h2, DL1_trunc_of_abs_lt hm hlt, hux, sub_self]
 
 /-- The ramp `t ↦ max 0 (min 1 ((t - a) / (b - a)))`: `0` below `a`, `1` above `b`. -/
-@[expose] noncomputable def DL1_cut (a b t : ℝ) : ℝ := max 0 (min 1 ((t - a) / (b - a)))
+@[expose] noncomputable def dl1Cut (a b t : ℝ) : ℝ := max 0 (min 1 ((t - a) / (b - a)))
 
-theorem DL1_cut_nonneg (a b t : ℝ) : 0 ≤ DL1_cut a b t := le_max_left _ _
+theorem DL1_cut_nonneg (a b t : ℝ) : 0 ≤ dl1Cut a b t := le_max_left _ _
 
-theorem DL1_cut_le_one (a b t : ℝ) : DL1_cut a b t ≤ 1 :=
+theorem DL1_cut_le_one (a b t : ℝ) : dl1Cut a b t ≤ 1 :=
   max_le zero_le_one (min_le_left _ _)
 
-theorem DL1_cut_of_le {a b t : ℝ} (hab : a < b) (ht : t ≤ a) : DL1_cut a b t = 0 := by
-  unfold DL1_cut
+theorem DL1_cut_of_le {a b t : ℝ} (hab : a < b) (ht : t ≤ a) : dl1Cut a b t = 0 := by
+  unfold dl1Cut
   have : (t - a) / (b - a) ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
   exact max_eq_left ((min_le_right _ _).trans this)
 
-theorem DL1_cut_of_ge {a b t : ℝ} (hab : a < b) (ht : b ≤ t) : DL1_cut a b t = 1 := by
-  unfold DL1_cut
+theorem DL1_cut_of_ge {a b t : ℝ} (hab : a < b) (ht : b ≤ t) : dl1Cut a b t = 1 := by
+  unfold dl1Cut
   have : 1 ≤ (t - a) / (b - a) := by rw [le_div_iff₀ (by linarith)]; linarith
   rw [min_eq_left this, max_eq_right zero_le_one]
 
 theorem DL1_cut_mid {a b t : ℝ} (hab : a < b) (h1 : a ≤ t) (h2 : t ≤ b) :
-    DL1_cut a b t = (t - a) / (b - a) := by
-  unfold DL1_cut
+    dl1Cut a b t = (t - a) / (b - a) := by
+  unfold dl1Cut
   have e1 : 0 ≤ (t - a) / (b - a) := div_nonneg (by linarith) (by linarith)
   have e2 : (t - a) / (b - a) ≤ 1 := by rw [div_le_iff₀ (by linarith)]; linarith
   rw [min_eq_right e2, max_eq_right e1]
 
-theorem DL1_continuous_cut (a b : ℝ) : Continuous (DL1_cut a b) := by
-  unfold DL1_cut
+theorem DL1_continuous_cut (a b : ℝ) : Continuous (dl1Cut a b) := by
+  unfold dl1Cut
   fun_prop
 
 theorem DL1_lipschitz_cut {a b : ℝ} (hab : a < b) :
-    LipschitzWith (Real.toNNReal (b - a)⁻¹) (DL1_cut a b) := by
+    LipschitzWith (Real.toNNReal (b - a)⁻¹) (dl1Cut a b) := by
   refine LipschitzWith.of_dist_le_mul fun s t => ?_
   rw [Real.dist_eq, Real.dist_eq, Real.coe_toNNReal _ (inv_nonneg.2 (by linarith))]
-  unfold DL1_cut
+  unfold dl1Cut
   have h1 := abs_max_sub_max_le_abs (min 1 ((s - a) / (b - a))) (min 1 ((t - a) / (b - a))) 0
   have h2 := abs_min_sub_min_le_max (1 : ℝ) ((s - a) / (b - a)) 1 ((t - a) / (b - a))
   have h3 : |(s - a) / (b - a) - (t - a) / (b - a)| = (b - a)⁻¹ * |s - t| := by
@@ -387,16 +387,16 @@ theorem DL1_lipschitz_cut {a b : ℝ} (hab : a < b) :
 
 /-- The ramp has derivative `(b - a)⁻¹` on `(a, b)` and `0` off `[a, b]`. -/
 theorem DL1_hasDerivAt_cut {a b t : ℝ} (hab : a < b) (hta : t ≠ a) (htb : t ≠ b) :
-    HasDerivAt (DL1_cut a b) (if a < t ∧ t < b then (b - a)⁻¹ else 0) t := by
+    HasDerivAt (dl1Cut a b) (if a < t ∧ t < b then (b - a)⁻¹ else 0) t := by
   rcases lt_or_gt_of_ne hta with h | h
-  · have hev : DL1_cut a b =ᶠ[𝓝 t] fun _ => 0 := by
+  · have hev : dl1Cut a b =ᶠ[𝓝 t] fun _ => 0 := by
       filter_upwards [Iio_mem_nhds h] with s hs
       exact DL1_cut_of_le hab (le_of_lt hs)
     have hc : ¬ (a < t ∧ t < b) := fun h' => by linarith [h'.1]
     simp only [hc, ↓reduceIte]
     exact (hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq hev
   · rcases lt_or_gt_of_ne htb with h' | h'
-    · have hev : DL1_cut a b =ᶠ[𝓝 t] fun s => (s - a) / (b - a) := by
+    · have hev : dl1Cut a b =ᶠ[𝓝 t] fun s => (s - a) / (b - a) := by
         filter_upwards [Ioo_mem_nhds h h'] with s hs
         exact DL1_cut_mid hab hs.1.le hs.2.le
       have hc : a < t ∧ t < b := ⟨h, h'⟩
@@ -404,7 +404,7 @@ theorem DL1_hasDerivAt_cut {a b t : ℝ} (hab : a < b) (hta : t ≠ a) (htb : t 
       have hd := ((hasDerivAt_id t).sub_const a).div_const (b - a)
       rw [one_div] at hd
       exact hd.congr_of_eventuallyEq hev
-    · have hev : DL1_cut a b =ᶠ[𝓝 t] fun _ => 1 := by
+    · have hev : dl1Cut a b =ᶠ[𝓝 t] fun _ => 1 := by
         filter_upwards [Ioi_mem_nhds h'] with s hs
         exact DL1_cut_of_ge hab (le_of_lt hs)
       have hc : ¬ (a < t ∧ t < b) := fun h'' => by linarith [h''.2]

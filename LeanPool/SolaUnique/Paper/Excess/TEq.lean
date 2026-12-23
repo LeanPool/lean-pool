@@ -327,7 +327,7 @@ private theorem exists_borel_truncation_rep (P : Problem)
     obtain ⟨w, hw⟩ := hT (height j) (hpos j)
     exact (hv _ _ w hw).1
   choose E hEm hEp g hgm hge _ using fun j =>
-    energylem_pieces.borel_representative p hp hpn _ isClosed_closure.measurableSet _ (hqc j)
+    energylemPieces.borel_representative p hp hpn _ isClosed_closure.measurableSet _ (hqc j)
   let N := ⋃ j, E j
   have hNp : IsPolar p N := isPolar_iUnion hp₁ hEp
   let ut (x : Fin n → ℝ) : EReal := limsup (fun j => (g j x : EReal)) atTop

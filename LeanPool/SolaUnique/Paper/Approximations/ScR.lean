@@ -62,7 +62,7 @@ namespace PLaplace.Paper
 `centerlem` for the shift `ξ` (`ξ = DG_j` for `R_j`, `ξ = DG` for `R`) and the common majorant `H`,
 for a measurable `Z : Ω → ℝⁿ`. -/
 noncomputable def remainderAction {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n)
     (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (_ha : IsCaratheodory Ω a) (_hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
@@ -182,7 +182,7 @@ theorem eq_sc_R.bounded {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
 /-- `eq:sc-R`: the remainder actions vanish at `φ ≡ 1`. -/
 theorem eq_sc_R.vanishes_at_one {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (p : ℝ) (hp : 2 < p) (hpn : p < n)
     (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
     (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (ha : IsCaratheodory Ω a) (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)

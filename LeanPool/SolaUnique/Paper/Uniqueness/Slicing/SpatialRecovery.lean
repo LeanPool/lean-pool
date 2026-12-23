@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure
 open MeasureTheory Set Filter Topology
 open scoped BoundedContinuousFunction CompactlySupported ZeroAtInfty
 
-namespace PLaplace.Paper.lem_slicing
+namespace PLaplace.Paper.lemSlicing
 
 private theorem recover_positive {X ι : Type*} [MetricSpace X] [LocallyCompactSpace X]
     [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X]
@@ -233,6 +233,6 @@ theorem spatial_recovery {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       rw [← (hQ _).1]
       exact ENNReal.toReal_nonneg
 
-end PLaplace.Paper.lem_slicing
+end PLaplace.Paper.lemSlicing
 
 end

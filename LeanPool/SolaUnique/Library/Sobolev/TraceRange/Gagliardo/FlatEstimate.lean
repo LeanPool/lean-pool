@@ -301,7 +301,7 @@ theorem DT8_meas_Ioo {X : Type*} [MeasurableSpace X] {H : X → ℝ → ℝ≥0�
     (measurableSet_lt measurable_snd (hb.comp measurable_fst))
 
 /-- The first Hardy-type term of the flat estimate. -/
-noncomputable def DT8_TA (k : ℕ) (p : ℝ) (g : (Fin k → ℝ) → ℝ → ℝ≥0∞)
+noncomputable def dt8TA (k : ℕ) (p : ℝ) (g : (Fin k → ℝ) → ℝ → ℝ≥0∞)
     (y y' : Fin k → ℝ) : ℝ≥0∞ :=
   if 0 < len (y' - y) ∧ len (y' - y) < 1 / 4 then
     ENNReal.ofReal (len (y' - y) ^ (-((k : ℝ) - 1 + p))) *
@@ -311,7 +311,7 @@ noncomputable def DT8_TA (k : ℕ) (p : ℝ) (g : (Fin k → ℝ) → ℝ → �
 
 theorem DT8_TA_meas {k : ℕ} {p : ℝ} {g : (Fin k → ℝ) → ℝ → ℝ≥0∞}
     (hg : Measurable (Function.uncurry g)) :
-    Measurable (Function.uncurry (DT8_TA k p g)) := by
+    Measurable (Function.uncurry (dt8TA k p g)) := by
   have hL : Measurable fun x : (Fin k → ℝ) × (Fin k → ℝ) => len (x.2 - x.1) :=
     PLaplace.continuous_len.measurable.comp (measurable_snd.sub measurable_fst)
   have hJ : Measurable fun x : (Fin k → ℝ) × (Fin k → ℝ) =>
@@ -321,8 +321,8 @@ theorem DT8_TA_meas {k : ℕ} {p : ℝ} {g : (Fin k → ℝ) → ℝ → ℝ≥0
       measurable_const (measurable_const.mul hL)
     exact ((hg.comp (measurable_fst.fst.prodMk measurable_snd)).pow_const p).mul
       ((ENNReal.measurable_ofReal.comp measurable_snd).pow_const _)
-  change Measurable fun x : (Fin k → ℝ) × (Fin k → ℝ) => DT8_TA k p g x.1 x.2
-  unfold DT8_TA
+  change Measurable fun x : (Fin k → ℝ) × (Fin k → ℝ) => dt8TA k p g x.1 x.2
+  unfold dt8TA
   refine Measurable.ite ((measurableSet_lt measurable_const hL).inter
     (measurableSet_lt hL measurable_const)) ?_ measurable_const
   exact (ENNReal.measurable_ofReal.comp (hL.pow_const _)).mul
@@ -332,7 +332,7 @@ theorem DT8_TA_meas {k : ℕ} {p : ℝ} {g : (Fin k → ℝ) → ℝ → ℝ≥0
 /-- The bound of the first Hardy-type term. -/
 theorem DT8_flat_A {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ g : (Fin k → ℝ) → ℝ → ℝ≥0∞, Measurable (Function.uncurry g) →
-      ∫⁻ y, ∫⁻ y', DT8_TA k p g y y' ≤ C * ∫⁻ y, ∫⁻ τ in Ioo (0 : ℝ) 1, g y τ ^ p := by
+      ∫⁻ y, ∫⁻ y', dt8TA k p g y y' ≤ C * ∫⁻ y, ∫⁻ τ in Ioo (0 : ℝ) 1, g y τ ^ p := by
   set α := (p - 1) / 2 with hα
   have hα0 : 0 < α := by rw [hα]; linarith
   set Ct := (k : ℝ) * (volume : Measure (EuclideanSpace ℝ (Fin k))).real (ball 0 1) with hCt
@@ -349,12 +349,12 @@ theorem DT8_flat_A {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
   have hGm : ∀ y, Measurable fun τ => g y τ ^ p * ENNReal.ofReal τ ^ α := fun y =>
     ((hg.comp (measurable_const.prodMk measurable_id)).pow_const p).mul
       (ENNReal.measurable_ofReal.pow_const α)
-  have hpt : ∀ y z, DT8_TA k p g y (y + z) ≤ ∫⁻ τ in Ioo (0 : ℝ) (1 / 2),
+  have hpt : ∀ y z, dt8TA k p g y (y + z) ≤ ∫⁻ τ in Ioo (0 : ℝ) (1 / 2),
       ENNReal.ofReal c0 * (ENNReal.ofReal
         (if τ / 2 < len z then len z ^ (-((k : ℝ) + α)) else 0) *
           (g y τ ^ p * ENNReal.ofReal τ ^ α)) := by
     intro y z
-    simp only [DT8_TA, add_sub_cancel_left]
+    simp only [dt8TA, add_sub_cancel_left]
     split_ifs with h
     · obtain ⟨h0, h1⟩ := h
       rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
@@ -383,9 +383,9 @@ theorem DT8_flat_A {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
     intro τ hτ
     rw [hCt, ← DT8_tail hk hα0 (half_pos hτ.1)]
     congr 1
-  calc ∫⁻ y, ∫⁻ y', DT8_TA k p g y y' = ∫⁻ y, ∫⁻ z, DT8_TA k p g y (y + z) := by
+  calc ∫⁻ y, ∫⁻ y', dt8TA k p g y y' = ∫⁻ y, ∫⁻ z, dt8TA k p g y (y + z) := by
         congr 1; funext y
-        exact (lintegral_add_left_eq_self (fun y' => DT8_TA k p g y y') y).symm
+        exact (lintegral_add_left_eq_self (fun y' => dt8TA k p g y y') y).symm
     _ ≤ ∫⁻ y, ∫⁻ z, ∫⁻ τ in Ioo (0 : ℝ) (1 / 2), ENNReal.ofReal c0 * (ENNReal.ofReal
           (if τ / 2 < len z then len z ^ (-((k : ℝ) + α)) else 0) *
             (g y τ ^ p * ENNReal.ofReal τ ^ α)) := by
@@ -434,7 +434,7 @@ theorem DT8_flat_A {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
         exact lintegral_mono_set (Ioo_subset_Ioo le_rfl (by norm_num))
 
 /-- The horizontal term of the flat estimate. -/
-noncomputable def DT8_TB (k : ℕ) (p : ℝ) (g : (Fin k → ℝ) → ℝ → ℝ≥0∞)
+noncomputable def dt8TB (k : ℕ) (p : ℝ) (g : (Fin k → ℝ) → ℝ → ℝ≥0∞)
     (y y' : Fin k → ℝ) : ℝ≥0∞ :=
   if 0 < len (y' - y) ∧ len (y' - y) < 1 / 4 then
     ENNReal.ofReal (len (y' - y)) ^ (p - 1) *
@@ -457,7 +457,7 @@ theorem DT8_X_meas {k : ℕ} {p α : ℝ} {g : (Fin k → ℝ) → ℝ → ℝ�
 /-- The bound of the horizontal term. -/
 theorem DT8_flat_B {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ g : (Fin k → ℝ) → ℝ → ℝ≥0∞, Measurable (Function.uncurry g) →
-      ∫⁻ y, ∫⁻ y', DT8_TB k p g y y' ≤ C * ∫⁻ y, ∫⁻ τ in Ioo (0 : ℝ) 1, g y τ ^ p := by
+      ∫⁻ y, ∫⁻ y', dt8TB k p g y y' ≤ C * ∫⁻ y, ∫⁻ τ in Ioo (0 : ℝ) 1, g y τ ^ p := by
   set α := (p - 1) / 2 with hα
   have hα0 : 0 < α := by rw [hα]; linarith
   set Ct := (k : ℝ) * (volume : Measure (EuclideanSpace ℝ (Fin k))).real (ball 0 1) with hCt
@@ -465,10 +465,10 @@ theorem DT8_flat_B {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
   refine ⟨ENNReal.ofReal (Ct * (2 ^ α / α)), ENNReal.ofReal_ne_top, fun g hg => ?_⟩
   set V : ℝ → ℝ → ℝ := fun t r => t ^ α * (if t / 2 < r then r ^ (-((k : ℝ) + α)) else 0)
     with hV
-  have hpt : ∀ y z, DT8_TB k p g y (y + z) ≤ ∫⁻ t in Ioo (0 : ℝ) (1 / 2),
+  have hpt : ∀ y z, dt8TB k p g y (y + z) ≤ ∫⁻ t in Ioo (0 : ℝ) (1 / 2),
       ∫⁻ s in Ioo (0 : ℝ) 1, ENNReal.ofReal (V t (len z)) * g (y + s • z) t ^ p := by
     intro y z
-    simp only [DT8_TB, add_sub_cancel_left]
+    simp only [dt8TB, add_sub_cancel_left]
     split_ifs with h
     · obtain ⟨h0, h1⟩ := h
       have hc : ENNReal.ofReal (len z) ^ (p - 1) * ENNReal.ofReal (len z ^ (-((k : ℝ) - 1 + p)))
@@ -515,9 +515,9 @@ theorem DT8_flat_B {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
       field_simp
     calc t ^ α * (Ct * ((t / 2) ^ (-α) / α)) = Ct * ((t ^ α * (t / 2) ^ (-α)) / α) := by ring
       _ = _ := by rw [key]
-  calc ∫⁻ y, ∫⁻ y', DT8_TB k p g y y' = ∫⁻ y, ∫⁻ z, DT8_TB k p g y (y + z) := by
+  calc ∫⁻ y, ∫⁻ y', dt8TB k p g y y' = ∫⁻ y, ∫⁻ z, dt8TB k p g y (y + z) := by
         congr 1; funext y
-        exact (lintegral_add_left_eq_self (fun y' => DT8_TB k p g y y') y).symm
+        exact (lintegral_add_left_eq_self (fun y' => dt8TB k p g y y') y).symm
     _ ≤ ∫⁻ y, ∫⁻ z, ∫⁻ t in Ioo (0 : ℝ) (1 / 2), ∫⁻ s in Ioo (0 : ℝ) 1,
           ENNReal.ofReal (V t (len z)) * g (y + s • z) t ^ p := by
         gcongr with y z
@@ -603,24 +603,24 @@ theorem DT8_flat {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
     linarith
   have hpt : ∀ y ∈ D, ∀ y' ∈ D, (if len (y' - y) < 1 / 4 then
       ENNReal.ofReal (|v y 0 - v y' 0| ^ p / len (y' - y) ^ ((k : ℝ) - 1 + p)) else 0) ≤
-      4 ^ (p - 1) * (DT8_TA k p g y y' + DT8_TA k p g y' y + DT8_TB k p g y y') := by
+      4 ^ (p - 1) * (dt8TA k p g y y' + dt8TA k p g y' y + dt8TB k p g y y') := by
     intro y hy y' hy'
     split_ifs with h1
     · rcases (PLaplace.len_nonneg (y' - y)).lt_or_eq with h0 | h0
       · have hs : len (y - y') = len (y' - y) := len_sub_comm _ _
         refine (DT8_flat_pt hp hg hV hH hy hy' rfl h0 h1).trans (le_of_eq ?_)
-        simp only [DT8_TA, DT8_TB, hs, h0, h1, and_self, ↓reduceIte]
+        simp only [dt8TA, dt8TB, hs, h0, h1, and_self, ↓reduceIte]
         ring
       · rw [← h0, Real.zero_rpow hq.ne', div_zero, ENNReal.ofReal_zero]
         positivity
     · positivity
   have hTA := DT8_TA_meas (p := p) hg
-  have hTA1 : ∀ y, Measurable fun y' => DT8_TA k p g y y' := fun y =>
+  have hTA1 : ∀ y, Measurable fun y' => dt8TA k p g y y' := fun y =>
     hTA.comp (measurable_const.prodMk measurable_id)
-  have hTA2 : ∀ y, Measurable fun y' => DT8_TA k p g y' y := fun y =>
+  have hTA2 : ∀ y, Measurable fun y' => dt8TA k p g y' y := fun y =>
     hTA.comp (measurable_id.prodMk measurable_const)
-  have hO1 : Measurable fun y => ∫⁻ y' in D, DT8_TA k p g y y' := hTA.lintegral_prod_right'
-  have hO2 : Measurable fun y => ∫⁻ y' in D, DT8_TA k p g y' y :=
+  have hO1 : Measurable fun y => ∫⁻ y' in D, dt8TA k p g y y' := hTA.lintegral_prod_right'
+  have hO2 : Measurable fun y => ∫⁻ y' in D, dt8TA k p g y' y :=
     (hTA.comp measurable_swap).lintegral_prod_right'
   have hfull : ∀ F : (Fin k → ℝ) → (Fin k → ℝ) → ℝ≥0∞,
       ∫⁻ y in D, ∫⁻ y' in D, F y y' ≤ ∫⁻ y, ∫⁻ y', F y y' := fun F =>
@@ -629,30 +629,30 @@ theorem DT8_flat {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p) :
   calc ∫⁻ y in D, ∫⁻ y' in D, (if len (y' - y) < 1 / 4 then
           ENNReal.ofReal (|v y 0 - v y' 0| ^ p / len (y' - y) ^ ((k : ℝ) - 1 + p)) else 0)
       ≤ ∫⁻ y in D, ∫⁻ y' in D,
-          4 ^ (p - 1) * (DT8_TA k p g y y' + DT8_TA k p g y' y + DT8_TB k p g y y') := by
+          4 ^ (p - 1) * (dt8TA k p g y y' + dt8TA k p g y' y + dt8TB k p g y y') := by
         refine setLIntegral_mono' hD fun y hy => setLIntegral_mono' hD fun y' hy' => ?_
         exact hpt y hy y' hy'
-    _ = 4 ^ (p - 1) * ((∫⁻ y in D, ∫⁻ y' in D, DT8_TA k p g y y') +
-          (∫⁻ y in D, ∫⁻ y' in D, DT8_TA k p g y' y) +
-          ∫⁻ y in D, ∫⁻ y' in D, DT8_TB k p g y y') := by
+    _ = 4 ^ (p - 1) * ((∫⁻ y in D, ∫⁻ y' in D, dt8TA k p g y y') +
+          (∫⁻ y in D, ∫⁻ y' in D, dt8TA k p g y' y) +
+          ∫⁻ y in D, ∫⁻ y' in D, dt8TB k p g y y') := by
         have e : ∀ y, ∫⁻ y' in D, 4 ^ (p - 1) *
-            (DT8_TA k p g y y' + DT8_TA k p g y' y + DT8_TB k p g y y') =
-            4 ^ (p - 1) * ((∫⁻ y' in D, DT8_TA k p g y y') +
-              (∫⁻ y' in D, DT8_TA k p g y' y) + ∫⁻ y' in D, DT8_TB k p g y y') := by
+            (dt8TA k p g y y' + dt8TA k p g y' y + dt8TB k p g y y') =
+            4 ^ (p - 1) * ((∫⁻ y' in D, dt8TA k p g y y') +
+              (∫⁻ y' in D, dt8TA k p g y' y) + ∫⁻ y' in D, dt8TB k p g y y') := by
           intro y
           rw [lintegral_const_mul' _ _ h4,
-            lintegral_add_left (f := fun y' => DT8_TA k p g y y' + DT8_TA k p g y' y)
+            lintegral_add_left (f := fun y' => dt8TA k p g y y' + dt8TA k p g y' y)
               ((hTA1 y).add (hTA2 y)), lintegral_add_left (hTA1 y)]
         simp_rw [e]
         rw [lintegral_const_mul' _ _ h4,
-          lintegral_add_left (f := fun y => (∫⁻ y' in D, DT8_TA k p g y y') +
-            ∫⁻ y' in D, DT8_TA k p g y' y) (hO1.add hO2), lintegral_add_left hO1]
+          lintegral_add_left (f := fun y => (∫⁻ y' in D, dt8TA k p g y y') +
+            ∫⁻ y' in D, dt8TA k p g y' y) (hO1.add hO2), lintegral_add_left hO1]
     _ ≤ 4 ^ (p - 1) * (CA * (∫⁻ y, ∫⁻ τ in Ioo (0 : ℝ) 1, g y τ ^ p) +
           CA * (∫⁻ y, ∫⁻ τ in Ioo (0 : ℝ) 1, g y τ ^ p) +
           CB * ∫⁻ y, ∫⁻ τ in Ioo (0 : ℝ) 1, g y τ ^ p) := by
         gcongr
         · exact (hfull _).trans (hA g hg)
-        · rw [lintegral_lintegral_swap (f := fun y y' => DT8_TA k p g y' y)
+        · rw [lintegral_lintegral_swap (f := fun y y' => dt8TA k p g y' y)
             (hTA.comp measurable_swap).aemeasurable]
           exact (hfull _).trans (hA g hg)
         · exact (hfull _).trans (hB g hg)

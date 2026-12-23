@@ -559,7 +559,7 @@ theorem integral_dot_nonneg_of_jet {n : ℕ} {Q : TopologicalSpace.Opens (Fin n 
 /-- The flux corresponding to the sum of the obstacle gradient and a zero-trace gradient is in the
 conjugate Lᵖ space. -/
 theorem memLp_shiftFlux {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (hp1 : 1 < p) {ν Λ : ℝ} (hΛ : 0 ≤ Λ)
+    (hp1 : 1 < p) {ν Λ : ℝ} (hΛ : 0 ≤ Λ)
     {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (hb : StructureOn B p ν Λ b)
     {F0 : (Fin n → ℝ) → (Fin n → ℝ)}
     (hF0 : MemLp F0 (ENNReal.ofReal p) (volume.restrict (B : Set (Fin n → ℝ))))

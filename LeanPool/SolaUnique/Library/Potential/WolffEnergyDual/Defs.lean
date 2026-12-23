@@ -30,7 +30,7 @@ namespace PLaplace
 /-- The functional `L` on `W^{1,p}_0(D)` acts on each smooth compactly supported test `φ` in `D` by
 `∫ φ dσ`, for a locally finite positive measure `σ` on `D` (spec `RepresentsOnTests`). -/
 def RepresentsOnTests {n : ℕ} (D : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) [Fact (1 ≤ p)]
-    (σ : Measure D) [IsLocallyFiniteMeasure σ]
+    (σ : Measure D)
     (L : zeroTraceSubspace D p →L[ℝ] ℝ) : Prop :=
   ∀ (φ : (Fin n → ℝ) → ℝ) (w : zeroTraceSubspace D p),
     ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ (D : Set (Fin n → ℝ)) →

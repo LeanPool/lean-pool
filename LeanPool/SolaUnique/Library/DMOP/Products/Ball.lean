@@ -147,17 +147,17 @@ theorem DF4_ext_of_value {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   exact Prod.ext (Lp.ext h) (Lp.ext (sobolev_grad_ae_eq h))
 
 /-- The gradient `∇ψ` as a field with values in `EuclideanSpace ℝ (Fin n)`. -/
-@[expose] noncomputable def DF4_D {n : ℕ} (ψ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
+@[expose] noncomputable def df4D {n : ℕ} (ψ : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
     EuclideanSpace ℝ (Fin n) :=
   (EuclideanSpace.equiv (Fin n) ℝ).symm fun i => fderiv ℝ ψ x (Pi.single i 1)
 
 theorem DF4_continuous_D {n : ℕ} {ψ : (Fin n → ℝ) → ℝ} (hψ : ContDiff ℝ ∞ ψ) :
-    Continuous (DF4_D ψ) :=
+    Continuous (df4D ψ) :=
   (EuclideanSpace.equiv (Fin n) ℝ).symm.continuous.comp
     (continuous_pi fun _ => (hψ.continuous_fderiv (by simp)).clm_apply continuous_const)
 
 theorem DF4_hasCompactSupport_D {n : ℕ} {ψ : (Fin n → ℝ) → ℝ} (hc : HasCompactSupport ψ) :
-    HasCompactSupport (DF4_D ψ) :=
+    HasCompactSupport (df4D ψ) :=
   (hc.fderiv ℝ).comp_left (g := fun L : (Fin n → ℝ) →L[ℝ] ℝ =>
     (EuclideanSpace.equiv (Fin n) ℝ).symm fun i => L (Pi.single i 1)) (by simp; rfl)
 
@@ -170,7 +170,7 @@ theorem DF4_exists_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} 
         fun x i => fderiv ℝ ψ x (Pi.single i 1) := by
   have hv : MemLp ψ (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (hψ.continuous.memLp_of_hasCompactSupport (μ := volume) hc).restrict _
-  have hg : MemLp (DF4_D ψ) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
+  have hg : MemLp (df4D ψ) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     ((DF4_continuous_D hψ).memLp_of_hasCompactSupport (μ := volume)
       (DF4_hasCompactSupport_D hc)).restrict _
   have hmem : HasWeakGradient Ω (⇑(hv.toLp _)) (fun x i => (hg.toLp _) x i) := by
@@ -182,12 +182,12 @@ theorem DF4_exists_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} 
     rfl
   refine ⟨⟨WithLp.toLp _ (hv.toLp _, hg.toLp _), hmem⟩, hv.coeFn_toLp, ?_⟩
   filter_upwards [hg.coeFn_toLp] with x hx
-  change WithLp.ofLp ((hg.toLp (DF4_D ψ)) x) = _
+  change WithLp.ofLp ((hg.toLp (df4D ψ)) x) = _
   rw [hx]
   rfl
 
 /-- The classes of `C^∞_c(Ω)` tests: the generating set of `zeroTraceSubspace Ω r`. -/
-@[expose] def DF4_tests {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1 ≤ r)] :
+@[expose] def df4Tests {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1 ≤ r)] :
     Set (SobolevSpace Ω r) :=
   {w | ∃ φ : (Fin n → ℝ) → ℝ,
     ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) ∧
@@ -197,7 +197,7 @@ theorem DF4_exists_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} 
 
 /-- The generating set of `zeroTraceSubspace` contains its span. -/
 theorem DF4_span_subset {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)] :
-    (Submodule.span ℝ (DF4_tests Ω r) : Set (SobolevSpace Ω r)) ⊆ DF4_tests Ω r := by
+    (Submodule.span ℝ (df4Tests Ω r) : Set (SobolevSpace Ω r)) ⊆ df4Tests Ω r := by
   intro v hv
   induction hv using Submodule.span_induction with
   | mem x hx => exact hx
@@ -364,7 +364,7 @@ theorem DF4_negPart {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
 lies in `W^{1,p}_0(Ω)`: with a cutoff `χ = 1` on `tsupport ψ` and `K ≥ sup |ψ|`,
 `min(ψ, 0) = T_K(ψ + K χ) - K χ`. -/
 theorem DF4_negPart_mem_test {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] {z y : SobolevSpace Ω p} (hz : z ∈ DF4_tests Ω p)
+    [Fact (1 ≤ p)] {z y : SobolevSpace Ω p} (hz : z ∈ df4Tests Ω p)
     (hy : y.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => min (z.value x) 0)) :
     y ∈ zeroTraceSubspace Ω p := by
   obtain ⟨ψ, hψ, hc, hs, hval, hgrad⟩ := hz
@@ -425,8 +425,8 @@ theorem DF4_negPart_mem {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     y ∈ zeroTraceSubspace Ω p := by
   have hp : 1 ≤ p := Fact.out
   have hp0 : 0 < p := by linarith
-  have hv' : v ∈ closure (DF4_tests Ω p) := by
-    have e : zeroTraceSubspace Ω p = (Submodule.span ℝ (DF4_tests Ω p)).topologicalClosure := rfl
+  have hv' : v ∈ closure (df4Tests Ω p) := by
+    have e : zeroTraceSubspace Ω p = (Submodule.span ℝ (df4Tests Ω p)).topologicalClosure := rfl
     rw [e, ← SetLike.mem_coe, Submodule.topologicalClosure_coe] at hv
     exact closure_mono DF4_span_subset hv
   obtain ⟨z₀, hz₀S, hz₀lim⟩ := mem_closure_iff_seq_limit.1 hv'
@@ -439,7 +439,7 @@ theorem DF4_negPart_mem {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   obtain ⟨ns, hns, hae⟩ :=
     (tendstoInMeasure_of_tendsto_eLpNorm (by simpa using hp0) hval0).exists_seq_tendsto_ae
   set z : ℕ → SobolevSpace Ω p := fun j => z₀ (ns j) with hzdef
-  have hzS : ∀ j, z j ∈ DF4_tests Ω p := fun j => hz₀S (ns j)
+  have hzS : ∀ j, z j ∈ df4Tests Ω p := fun j => hz₀S (ns j)
   have hzlim : Tendsto z atTop (𝓝 v) := hz₀lim.comp hns.tendsto_atTop
   have hbd : ∀ j, ∃ K : ℝ, 0 < K ∧
       ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), |(z j).value x| ≤ K := by

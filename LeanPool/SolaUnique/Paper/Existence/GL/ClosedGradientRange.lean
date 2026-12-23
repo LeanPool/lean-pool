@@ -82,7 +82,7 @@ theorem eq_GL.closed_gradient_range {n : ℕ} (Ω : TopologicalSpace.Opens (Fin 
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
     (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
     letI : Fact (1 ≤ p) := ⟨le_of_lt (lt_trans (by norm_num) hp)⟩
-    let D := (DMOP.DL2_gradCLM Ω p).comp (zeroTraceSubspace Ω p).subtypeL
+    let D := (DMOP.dl2GradCLM Ω p).comp (zeroTraceSubspace Ω p).subtypeL
     IsClosed (Set.range D) ∧
       ∃ e : zeroTraceSubspace Ω p ≃L[ℝ] D.range,
         (∀ φ, (e φ).val = (φ : SobolevSpace Ω p).grad) ∧

@@ -30,7 +30,7 @@ import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
 open MeasureTheory Set Filter Topology
 open scoped BoundedContinuousFunction ContDiff
 
-namespace PLaplace.Paper.lem_sharp
+namespace PLaplace.Paper.lemSharp
 
 private theorem truncation_gradient {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     {p : ℝ} [Fact (1 ≤ p)] {u : (Fin n → ℝ) → ℝ} {Du : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -69,7 +69,7 @@ private theorem pairing_norm {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Open
   let : Fact (1 ≤ ENNReal.ofReal p) := ⟨ENNReal.one_le_ofReal.2 hp.le⟩
   let iN : NormedAddCommGroup ↥(P.testSubmodule Ω p) := inferInstance
   let iS : NormedSpace ℝ ↥(P.testSubmodule Ω p) := inferInstance
-  let D := (DMOP.DL2_gradCLM Ω p).comp (P.testSubmodule Ω p).subtypeL
+  let D := (DMOP.dl2GradCLM Ω p).comp (P.testSubmodule Ω p).subtypeL
   let F := ((innerSL ℝ).lpPairing m (ENNReal.ofReal q) (ENNReal.ofReal p) A).comp D
   have hF (φ : ↥(P.testSubmodule Ω p)) : F φ =
       ∫ x, inner ℝ (A x) ((φ : SobolevSpace Ω p).grad x) ∂m := by
@@ -378,19 +378,19 @@ private theorem cutoff_deriv_smul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
 private theorem strip_average_eq {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     {u φ ρ : (Fin n → ℝ) → ℝ} (ψ : Ω →ᵇ ℝ) (hψ : ∀ x, ψ x = φ x)
     (σ k h : ℝ) :
-    lem_slicing.stripAverage (lem_slicing.domainVolume Ω)
+    lemSlicing.stripAverage (lemSlicing.domainVolume Ω)
         (fun x : Ω => σ * u x) (fun x => ψ x * ρ x) k h =
       h⁻¹ * ∫ x in {x | k < σ * u x ∧ σ * u x < k + h}, φ x * ρ x
         ∂(volume.restrict (Ω : Set (Fin n → ℝ))) := by
   let m := volume.restrict (Ω : Set (Fin n → ℝ))
-  have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) (lem_slicing.domainVolume Ω) m :=
+  have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) (lemSlicing.domainVolume Ω) m :=
     ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
   have he := hpres.setIntegral_preimage_emb (MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet)
     (fun x => φ x * ρ x) {x | k < σ * u x ∧ σ * u x < k + h}
-  rw [lem_slicing.stripAverage]
+  rw [lemSlicing.stripAverage]
   simp_rw [hψ]
   change ((∫ x in (Subtype.val : Ω → Fin n → ℝ) ⁻¹'
-    {x | k < σ * u x ∧ σ * u x < k + h}, φ x * ρ x ∂lem_slicing.domainVolume Ω) / h) = _
+    {x | k < σ * u x ∧ σ * u x < k + h}, φ x * ρ x ∂lemSlicing.domainVolume Ω) / h) = _
   rw [he, div_eq_mul_inv, mul_comm]
 
 private theorem cutoff_test_flux {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
@@ -485,4 +485,4 @@ private theorem signed_cutoff_limit {X : Type*} [MeasurableSpace X] {m : SignedM
   rw [norm_mul, Real.norm_eq_abs (cutoffKernel k hk h (u x))]
   exact mul_le_of_le_one_left (norm_nonneg _) (cutoff_kernel_abs_le k hk h (u x))
 
-end PLaplace.Paper.lem_sharp
+end PLaplace.Paper.lemSharp

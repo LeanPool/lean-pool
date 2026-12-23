@@ -44,45 +44,45 @@ structure DT9_Ahlfors (μ : Measure (Fin n → ℝ)) (B : Set (Fin n → ℝ)) (
   lower : ∀ y ∈ B, ∀ r, 0 < r → r ≤ r₀ → ENNReal.ofReal (c * r ^ (n - 1)) ≤ μ (closedBall y r)
 
 /-- The cutoff profile: `1` on `(-∞, 1]`, `0` on `[2, ∞)`, linear in between. -/
-noncomputable def DT9_ψ (r : ℝ) : ℝ := max 0 (min 1 (2 - r))
+noncomputable def dt9Ψ (r : ℝ) : ℝ := max 0 (min 1 (2 - r))
 
-theorem DT9_ψ_nonneg (r : ℝ) : 0 ≤ DT9_ψ r := le_max_left _ _
+theorem DT9_ψ_nonneg (r : ℝ) : 0 ≤ dt9Ψ r := le_max_left _ _
 
-theorem DT9_ψ_le_one (r : ℝ) : DT9_ψ r ≤ 1 := max_le zero_le_one (min_le_left _ _)
+theorem DT9_ψ_le_one (r : ℝ) : dt9Ψ r ≤ 1 := max_le zero_le_one (min_le_left _ _)
 
-theorem DT9_ψ_continuous : Continuous DT9_ψ :=
+theorem DT9_ψ_continuous : Continuous dt9Ψ :=
   continuous_const.max (continuous_const.min (continuous_const.sub continuous_id))
 
-theorem DT9_ψ_eq_one {r : ℝ} (hr : r ≤ 1) : DT9_ψ r = 1 := by
-  unfold DT9_ψ
+theorem DT9_ψ_eq_one {r : ℝ} (hr : r ≤ 1) : dt9Ψ r = 1 := by
+  unfold dt9Ψ
   rw [min_eq_left (by linarith), max_eq_right zero_le_one]
 
-theorem DT9_ψ_eq_zero {r : ℝ} (hr : 2 ≤ r) : DT9_ψ r = 0 := by
-  unfold DT9_ψ
+theorem DT9_ψ_eq_zero {r : ℝ} (hr : 2 ≤ r) : dt9Ψ r = 0 := by
+  unfold dt9Ψ
   exact max_eq_left (min_le_of_right_le (by linarith))
 
-theorem DT9_ψ_lip (r r' : ℝ) : |DT9_ψ r - DT9_ψ r'| ≤ |r - r'| := by
-  unfold DT9_ψ
+theorem DT9_ψ_lip (r r' : ℝ) : |dt9Ψ r - dt9Ψ r'| ≤ |r - r'| := by
+  unfold dt9Ψ
   rw [max_comm 0, max_comm 0]
   refine (abs_max_sub_max_le_abs _ _ _).trans ?_
   refine (abs_min_sub_min_le_max _ _ _ _).trans ?_
   rw [sub_self, abs_zero, max_eq_right (abs_nonneg _), sub_sub_sub_cancel_left, abs_sub_comm]
 
 /-- The weighted average of `β` around `x` at scale `h`. -/
-noncomputable def DT9_av (μ : Measure (Fin n → ℝ)) (β : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ)
+noncomputable def dt9Av (μ : Measure (Fin n → ℝ)) (β : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ)
     (h : ℝ) : ℝ :=
-  (∫ y, β y * DT9_ψ (dist x y / h) ∂μ) / ∫ y, DT9_ψ (dist x y / h) ∂μ
+  (∫ y, β y * dt9Ψ (dist x y / h) ∂μ) / ∫ y, dt9Ψ (dist x y / h) ∂μ
 
 /-- The averages along a continuous positive scale function are continuous. -/
 theorem DT9_av_continuous {μ : Measure (Fin n → ℝ)} [IsFiniteMeasure μ]
     {β : (Fin n → ℝ) → ℝ} (hβ : Integrable β μ) {H : (Fin n → ℝ) → ℝ} (hH : Continuous H)
-    (hHpos : ∀ x, 0 < H x) (hm : ∀ x, 0 < ∫ y, DT9_ψ (dist x y / H x) ∂μ) :
-    Continuous fun x => DT9_av μ β x (H x) := by
-  have hcont : ∀ y, Continuous fun x => DT9_ψ (dist x y / H x) := fun y =>
+    (hHpos : ∀ x, 0 < H x) (hm : ∀ x, 0 < ∫ y, dt9Ψ (dist x y / H x) ∂μ) :
+    Continuous fun x => dt9Av μ β x (H x) := by
+  have hcont : ∀ y, Continuous fun x => dt9Ψ (dist x y / H x) := fun y =>
     DT9_ψ_continuous.comp ((continuous_id.dist continuous_const).div hH fun x => (hHpos x).ne')
-  have hmeas : ∀ x, Continuous fun y => DT9_ψ (dist x y / H x) := fun x =>
+  have hmeas : ∀ x, Continuous fun y => dt9Ψ (dist x y / H x) := fun x =>
     DT9_ψ_continuous.comp ((continuous_const.dist continuous_id).div_const _)
-  have h1 : Continuous fun x => ∫ y, β y * DT9_ψ (dist x y / H x) ∂μ := by
+  have h1 : Continuous fun x => ∫ y, β y * dt9Ψ (dist x y / H x) ∂μ := by
     refine continuous_of_dominated (bound := fun y => ‖β y‖) (fun x => ?_) (fun x => ?_)
       hβ.norm ?_
     · exact hβ.aestronglyMeasurable.mul (hmeas x).aestronglyMeasurable
@@ -92,7 +92,7 @@ theorem DT9_av_continuous {μ : Measure (Fin n → ℝ)} [IsFiniteMeasure μ]
       rw [Real.norm_of_nonneg (DT9_ψ_nonneg _)]
       exact DT9_ψ_le_one _
     · exact Eventually.of_forall fun y => continuous_const.mul (hcont y)
-  have h2 : Continuous fun x => ∫ y, DT9_ψ (dist x y / H x) ∂μ := by
+  have h2 : Continuous fun x => ∫ y, dt9Ψ (dist x y / H x) ∂μ := by
     refine continuous_of_dominated (bound := fun _ => (1 : ℝ)) (fun x => ?_) (fun x => ?_)
       (integrable_const 1) ?_
     · exact (hmeas x).aestronglyMeasurable
@@ -103,7 +103,7 @@ theorem DT9_av_continuous {μ : Measure (Fin n → ℝ)} [IsFiniteMeasure μ]
   exact h1.div h2 fun x => (hm x).ne'
 
 theorem DT9_ψ_integrable (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure μ] (x : Fin n → ℝ)
-    (h : ℝ) : Integrable (fun y => DT9_ψ (dist x y / h)) μ := by
+    (h : ℝ) : Integrable (fun y => dt9Ψ (dist x y / h)) μ := by
   refine Integrable.of_bound (C := 1)
     (DT9_ψ_continuous.comp ((continuous_const.dist continuous_id).div_const _)).aestronglyMeasurable
     (Eventually.of_forall fun y => ?_)
@@ -113,7 +113,7 @@ theorem DT9_ψ_integrable (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure μ] (x
 /-- The weight dominates the indicator of the ball of radius `h`. -/
 theorem DT9_measureReal_le_mass (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure μ]
     (x : Fin n → ℝ) {h : ℝ} (hh : 0 < h) :
-    μ.real (closedBall x h) ≤ ∫ y, DT9_ψ (dist x y / h) ∂μ := by
+    μ.real (closedBall x h) ≤ ∫ y, dt9Ψ (dist x y / h) ∂μ := by
   rw [← integral_indicator_one measurableSet_closedBall]
   refine integral_mono (integrable_indicator_iff measurableSet_closedBall |>.2
     (integrable_const _).integrableOn) (DT9_ψ_integrable μ x h) fun y => ?_
@@ -126,7 +126,7 @@ theorem DT9_measureReal_le_mass (μ : Measure (Fin n → ℝ)) [IsFiniteMeasure 
 
 /-- The weight vanishes off the ball of radius `2 h`. -/
 theorem DT9_ψ_eq_zero_of_notMem {x y : Fin n → ℝ} {h : ℝ} (hh : 0 < h)
-    (hy : y ∉ closedBall x (2 * h)) : DT9_ψ (dist x y / h) = 0 := by
+    (hy : y ∉ closedBall x (2 * h)) : dt9Ψ (dist x y / h) = 0 := by
   refine DT9_ψ_eq_zero ?_
   rw [mem_closedBall, not_le, dist_comm] at hy
   rw [le_div_iff₀ hh]
@@ -136,9 +136,9 @@ theorem DT9_ψ_eq_zero_of_notMem {x y : Fin n → ℝ} {h : ℝ} (hh : 0 < h)
 theorem DT9_av_sub_le {μ : Measure (Fin n → ℝ)} [IsFiniteMeasure μ] {β : (Fin n → ℝ) → ℝ}
     (hβ : Integrable β μ) (y : Fin n → ℝ) {s : ℝ} (hs : 0 < s)
     (hpos : 0 < μ (closedBall y s)) :
-    ‖DT9_av μ β y s - β y‖ₑ ≤
+    ‖dt9Av μ β y s - β y‖ₑ ≤
       (∫⁻ z in closedBall y (2 * s), ‖β z - β y‖ₑ ∂μ) / μ (closedBall y s) := by
-  set w : (Fin n → ℝ) → ℝ := fun z => DT9_ψ (dist y z / s) with hw
+  set w : (Fin n → ℝ) → ℝ := fun z => dt9Ψ (dist y z / s) with hw
   have hwi : Integrable w μ := DT9_ψ_integrable μ y s
   set m : ℝ := ∫ z, w z ∂μ with hm
   have hmle : μ.real (closedBall y s) ≤ m := DT9_measureReal_le_mass μ y hs
@@ -149,11 +149,11 @@ theorem DT9_av_sub_le {μ : Measure (Fin n → ℝ)} [IsFiniteMeasure μ] {β : 
     refine hβ.mul_bdd (c := 1) hwi.aestronglyMeasurable (Eventually.of_forall fun z => ?_)
     rw [Real.norm_of_nonneg (DT9_ψ_nonneg _)]
     exact DT9_ψ_le_one _
-  have heq : DT9_av μ β y s - β y = (∫ z, (β z - β y) * w z ∂μ) / m := by
+  have heq : dt9Av μ β y s - β y = (∫ z, (β z - β y) * w z ∂μ) / m := by
     have h1 : ∫ z, (β z - β y) * w z ∂μ = ∫ z, β z * w z ∂μ - β y * m := by
       simp_rw [sub_mul]
       rw [integral_sub hβw (hwi.const_mul _), integral_const_mul]
-    rw [h1, DT9_av, sub_div, mul_div_assoc, div_self hm0.ne', mul_one]
+    rw [h1, dt9Av, sub_div, mul_div_assoc, div_self hm0.ne', mul_one]
   rw [heq, eNorm_eq_nnNorm, nnNorm_div, ENNReal.coe_div (nnNorm_ne_zero_iff.2 hm0.ne'),
     ← eNorm_eq_nnNorm, ← eNorm_eq_nnNorm, Real.eNorm_of_nonneg hm0.le]
   have hnum : ‖∫ z, (β z - β y) * w z ∂μ‖ₑ ≤
@@ -178,7 +178,7 @@ theorem DT9_av_sub_le {μ : Measure (Fin n → ℝ)} [IsFiniteMeasure μ] {β : 
 theorem DT9_lebesgue {μ : Measure (Fin n → ℝ)} {B : Set (Fin n → ℝ)} {C c r₀ : ℝ}
     (hA : DT9_Ahlfors μ B C c r₀) {β : (Fin n → ℝ) → ℝ} (hβ : Integrable β μ)
     {s : ℕ → ℝ} (hs : ∀ k, 0 < s k) (hs0 : Tendsto s atTop (𝓝 0)) :
-    ∀ᵐ y ∂μ, Tendsto (fun k => DT9_av μ β y (s k)) atTop (𝓝 (β y)) := by
+    ∀ᵐ y ∂μ, Tendsto (fun k => dt9Av μ β y (s k)) atTop (𝓝 (β y)) := by
   have := hA.finite
   have hv :=(Besicovitch.vitaliFamily μ).ae_tendsto_lintegral_eNorm_sub_div
     hβ.locallyIntegrable
@@ -197,7 +197,7 @@ theorem DT9_lebesgue {μ : Measure (Fin n → ℝ)} {B : Set (Fin n → ℝ)} {C
   have hQK : Tendsto (fun k => (∫⁻ z in closedBall y (2 * s k), ‖β z - β y‖ₑ ∂μ) /
       μ (closedBall y (2 * s k)) * K) atTop (𝓝 0) := by
     simpa using ENNReal.Tendsto.mul_const hQ (Or.inr ENNReal.ofReal_ne_top)
-  have hbound : ∀ᶠ k in atTop, ‖DT9_av μ β y (s k) - β y‖ₑ ≤
+  have hbound : ∀ᶠ k in atTop, ‖dt9Av μ β y (s k) - β y‖ₑ ≤
       (∫⁻ z in closedBall y (2 * s k), ‖β z - β y‖ₑ ∂μ) /
         μ (closedBall y (2 * s k)) * K := by
     filter_upwards [hs0.eventually (Iic_mem_nhds hA.r₀_pos)] with k hk
@@ -226,7 +226,7 @@ theorem DT9_lebesgue {μ : Measure (Fin n → ℝ)} {B : Set (Fin n → ℝ)} {C
             congr 1
             rw [mul_pow]
             field_simp
-  have hen : Tendsto (fun k => ‖DT9_av μ β y (s k) - β y‖ₑ) atTop (𝓝 0) :=
+  have hen : Tendsto (fun k => ‖dt9Av μ β y (s k) - β y‖ₑ) atTop (𝓝 0) :=
     tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hQK
       (Eventually.of_forall fun k => bot_le) hbound
   rw [tendsto_iff_norm_sub_tendsto_zero]
@@ -390,19 +390,19 @@ theorem DT9_weights {μ : Measure (Fin n → ℝ)} [IsFiniteMeasure μ] {β : (F
         lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
 /-- The scale `max (2 dist(x, B)) s`. -/
-noncomputable def DT9_H (B : Set (Fin n → ℝ)) (s : ℝ) (x : Fin n → ℝ) : ℝ :=
+noncomputable def dt9H (B : Set (Fin n → ℝ)) (s : ℝ) (x : Fin n → ℝ) : ℝ :=
   max (2 * infDist x B) s
 
 theorem DT9_H_lip (B : Set (Fin n → ℝ)) (s : ℝ) (x x' : Fin n → ℝ) :
-    |DT9_H B s x - DT9_H B s x'| ≤ 2 * dist x x' := by
-  unfold DT9_H
+    |dt9H B s x - dt9H B s x'| ≤ 2 * dist x x' := by
+  unfold dt9H
   refine (abs_max_sub_max_le_abs _ _ _).trans ?_
   rw [← mul_sub, abs_mul, abs_two]
   gcongr
   have := (lipschitz_infDist_pt B).dist_le_mul x x'
   simpa [Real.dist_eq] using this
 
-theorem DT9_H_continuous (B : Set (Fin n → ℝ)) (s : ℝ) : Continuous (DT9_H B s) :=
+theorem DT9_H_continuous (B : Set (Fin n → ℝ)) (s : ℝ) : Continuous (dt9H B s) :=
   (continuous_const.mul (continuous_infDist_pt B)).max continuous_const
 
 /-- The lower mass bound at scales above twice the distance to `B`. -/
@@ -428,26 +428,26 @@ theorem DT9_mass_lower {μ : Measure (Fin n → ℝ)} {B : Set (Fin n → ℝ)} 
         linarith
     _ ≤ h := by nlinarith
 
-/-- The extension at the scale `DT9_H B s`. -/
-noncomputable def DT9_G (μ : Measure (Fin n → ℝ)) (B : Set (Fin n → ℝ)) (β : (Fin n → ℝ) → ℝ)
+/-- The extension at the scale `dt9H B s`. -/
+noncomputable def dt9G (μ : Measure (Fin n → ℝ)) (B : Set (Fin n → ℝ)) (β : (Fin n → ℝ) → ℝ)
     (s : ℝ) (x : Fin n → ℝ) : ℝ :=
-  DT9_av μ β x (DT9_H B s x)
+  dt9Av μ β x (dt9H B s x)
 
-/-- The pointwise Lipschitz estimate of the extension: near `x`, with `h = DT9_H B s x`,
+/-- The pointwise Lipschitz estimate of the extension: near `x`, with `h = dt9H B s x`,
 `|G x' - G x| ≤ K d / (h ((κ h / 2)^(n-1))^2) ∫∫_{S×S} |β y - β z|`, `S = closedBall x (4h)`. -/
 theorem DT9_lip_pt {μ : Measure (Fin n → ℝ)} {B : Set (Fin n → ℝ)} {C c r₀ : ℝ}
     (hA : DT9_Ahlfors μ B C c r₀) {β : (Fin n → ℝ) → ℝ} (hβ : Integrable β μ) {s Hm : ℝ}
-    (hHm : 0 < Hm) {x x' : Fin n → ℝ} (hx : 0 < DT9_H B s x) (hxH : DT9_H B s x ≤ Hm)
-    (hd : dist x x' ≤ DT9_H B s x / 4) :
-    ‖DT9_G μ B β s x' - DT9_G μ B β s x‖ₑ ≤
+    (hHm : 0 < Hm) {x x' : Fin n → ℝ} (hx : 0 < dt9H B s x) (hxH : dt9H B s x ≤ Hm)
+    (hd : dist x x' ≤ dt9H B s x / 4) :
+    ‖dt9G μ B β s x' - dt9G μ B β s x‖ₑ ≤
       ENNReal.ofReal (32 * (1 + C * 16 ^ (n - 1) / (c * min (1 / 2) (r₀ / (2 * Hm)) ^ (n - 1))) /
           (c * min (1 / 2) (r₀ / (2 * Hm)) ^ (n - 1)) ^ 2 * dist x x' /
-          (DT9_H B s x * ((DT9_H B s x / 4) ^ (n - 1)) ^ 2)) *
-        ∫⁻ z in closedBall x (4 * DT9_H B s x),
-          ∫⁻ y in closedBall x (4 * DT9_H B s x), ‖β y - β z‖ₑ ∂μ ∂μ := by
+          (dt9H B s x * ((dt9H B s x / 4) ^ (n - 1)) ^ 2)) *
+        ∫⁻ z in closedBall x (4 * dt9H B s x),
+          ∫⁻ y in closedBall x (4 * dt9H B s x), ‖β y - β z‖ₑ ∂μ ∂μ := by
   have hfin := hA.finite
-  set h := DT9_H B s x with hh
-  set h' := DT9_H B s x' with hh'
+  set h := dt9H B s x with hh
+  set h' := dt9H B s x' with hh'
   set d := dist x x' with hdd
   set S := closedBall x (4 * h) with hS
   set κ := min (1 / 2 : ℝ) (r₀ / (2 * Hm)) with hκ
@@ -464,8 +464,8 @@ theorem DT9_lip_pt {μ : Measure (Fin n → ℝ)} {B : Set (Fin n → ℝ)} {C c
     linarith
   have hh'0 : 0 < h' := by linarith
   -- weights
-  set w : (Fin n → ℝ) → ℝ := fun y => DT9_ψ (dist x' y / h') with hw
-  set w' : (Fin n → ℝ) → ℝ := fun y => DT9_ψ (dist x y / h) with hw'
+  set w : (Fin n → ℝ) → ℝ := fun y => dt9Ψ (dist x' y / h') with hw
+  set w' : (Fin n → ℝ) → ℝ := fun y => dt9Ψ (dist x y / h) with hw'
   have hwS : ∀ y, |w y| ≤ S.indicator 1 y := by
     intro y
     rw [abs_of_nonneg (DT9_ψ_nonneg _)]
@@ -512,7 +512,7 @@ theorem DT9_lip_pt {μ : Measure (Fin n → ℝ)} {B : Set (Fin n → ℝ)} {C c
             nlinarith [this, mul_nonneg hd0 (sq_nonneg h)]
     · rw [indicator_of_notMem hy, mul_zero, hw, hw']
       simp only
-      have h1 : DT9_ψ (dist x' y / h') = 0 := by
+      have h1 : dt9Ψ (dist x' y / h') = 0 := by
         have := hwS y
         rw [indicator_of_notMem hy, abs_nonpos_iff] at this
         exact this
@@ -563,10 +563,10 @@ theorem DT9_lip_pt {μ : Measure (Fin n → ℝ)} {B : Set (Fin n → ℝ)} {C c
   have hSlo' : ENNReal.ofReal ℓ ≤ μ S := by
     rw [← ofReal_measureReal (measure_ne_top μ _)]
     exact ENNReal.ofReal_le_ofReal hSlo
-  have hstep : ‖DT9_G μ B β s x' - DT9_G μ B β s x‖ₑ ≤ ENNReal.ofReal (Λ / ℓ) * J := by
-    have h1 : ‖DT9_G μ B β s x' - DT9_G μ B β s x‖ₑ * ENNReal.ofReal ℓ ≤
+  have hstep : ‖dt9G μ B β s x' - dt9G μ B β s x‖ₑ ≤ ENNReal.ofReal (Λ / ℓ) * J := by
+    have h1 : ‖dt9G μ B β s x' - dt9G μ B β s x‖ₑ * ENNReal.ofReal ℓ ≤
         ENNReal.ofReal Λ * J := (mul_le_mul_of_nonneg_left hSlo' bot_le).trans hW
-    calc ‖DT9_G μ B β s x' - DT9_G μ B β s x‖ₑ ≤ ENNReal.ofReal Λ * J / ENNReal.ofReal ℓ :=
+    calc ‖dt9G μ B β s x' - dt9G μ B β s x‖ₑ ≤ ENNReal.ofReal Λ * J / ENNReal.ofReal ℓ :=
           (ENNReal.le_div_iff_mul_le (Or.inl (ENNReal.ofReal_pos.2 hℓ0).ne')
             (Or.inl ENNReal.ofReal_ne_top)).2 h1
       _ = ENNReal.ofReal (Λ / ℓ) * J := by

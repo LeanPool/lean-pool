@@ -50,13 +50,13 @@ chain rule gives the class
   (`DT4_tendsto_dom`). Their traces are `G ∘ φ j`, which tend to `G ∘ T u` in `σ`-measure
   (`DT4_inMeasure_comp`); limits in measure are unique a.e.
 * Lipschitz outer functions (`DT4_trace_comp`): the Steklov average `G_ε x = ε⁻¹ ∫_x^{x+ε} G`
-  (`DT4_stek`) is `K`-Lipschitz with continuous derivative and `|G_ε - G| ≤ K ε`. If `c` has value
+  (`dt4Stek`) is `K`-Lipschitz with continuous derivative and `|G_ε - G| ≤ K ε`. If `c` has value
   `G ∘ u` and `a` is the class of `G_ε ∘ u`, then `|c - a| ≤ K ε` a.e. on `Ω`, so
   `|T c - T a| ≤ K ε` `σ`-a.e. by the bound transfer, while `T a = G_ε ∘ T u`; hence
   `|T c - G ∘ T u| ≤ 2 K ε` for every `ε = 1 / (m + 1)`.
 * Products: with `|u|, |v| ≤ M` a.e., also `|T u|, |T v| ≤ M` `σ`-a.e. The clamped square
-  `DT4_sq M` is a Lipschitz extension of `t ↦ t²` from `[-2M, 2M]`; the composition rule for the
-  classes of `DT4_sq M ∘ (u ± v)` and the polarization `uv = ((u + v)² - (u - v)²) / 4` give the
+  `dt4Sq M` is a Lipschitz extension of `t ↦ t²` from `[-2M, 2M]`; the composition rule for the
+  classes of `dt4Sq M ∘ (u ± v)` and the polarization `uv = ((u + v)² - (u - v)²) / 4` give the
   trace of a class with value `u v`, and trace consistency across exponents
   (`trace_ae_eq_of_value_ae_eq`, one exponent) passes
   it to `w`.
@@ -324,23 +324,23 @@ theorem DT4_comp_C1 {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n
     (DT4_inMeasure_comp hG (h2.congr_left e2))
 
 /-- The Steklov average `x ↦ ε⁻¹ ∫_x^{x+ε} F`. -/
-noncomputable def DT4_stek (F : ℝ → ℝ) (ε : ℝ) (x : ℝ) : ℝ :=
+noncomputable def dt4Stek (F : ℝ → ℝ) (ε : ℝ) (x : ℝ) : ℝ :=
   ε⁻¹ * ∫ t in x..x + ε, F t
 
 theorem DT4_stek_hasDerivAt {F : ℝ → ℝ} (hF : Continuous F) (ε x : ℝ) :
-    HasDerivAt (DT4_stek F ε) (ε⁻¹ * (F (x + ε) - F x)) x := by
+    HasDerivAt (dt4Stek F ε) (ε⁻¹ * (F (x + ε) - F x)) x := by
   have hH : ∀ y, HasDerivAt (fun z => ∫ t in (0 : ℝ)..z, F t) (F y) y := fun y =>
     (hF.integral_hasStrictDerivAt 0 y).hasDerivAt
-  have e : DT4_stek F ε =
+  have e : dt4Stek F ε =
       fun z => ε⁻¹ * ((∫ t in (0 : ℝ)..z + ε, F t) - ∫ t in (0 : ℝ)..z, F t) := by
     funext z
-    rw [DT4_stek, intervalIntegral.integral_interval_sub_left (hF.intervalIntegrable _ _)
+    rw [dt4Stek, intervalIntegral.integral_interval_sub_left (hF.intervalIntegrable _ _)
       (hF.intervalIntegrable _ _)]
   rw [e]
   exact (((hH (x + ε)).comp_add_const x ε).sub (hH x)).const_mul ε⁻¹
 
 theorem DT4_stek_lip {K : ℝ≥0} {F : ℝ → ℝ} (hF : LipschitzWith K F) {ε : ℝ} (hε : 0 < ε) :
-    LipschitzWith K (DT4_stek F ε) := by
+    LipschitzWith K (dt4Stek F ε) := by
   refine lipschitzWith_of_nnNorm_deriv_le
     (fun x => (DT4_stek_hasDerivAt hF.continuous ε x).differentiableAt) fun x => ?_
   rw [(DT4_stek_hasDerivAt hF.continuous ε x).deriv, ← NNReal.coe_le_coe, coe_nnNorm, norm_mul,
@@ -351,17 +351,17 @@ theorem DT4_stek_lip {K : ℝ≥0} {F : ℝ → ℝ} (hF : LipschitzWith K F) {�
   linarith
 
 theorem DT4_stek_deriv_cont {F : ℝ → ℝ} (hF : Continuous F) (ε : ℝ) :
-    Continuous (deriv (DT4_stek F ε)) := by
-  have e : deriv (DT4_stek F ε) = fun x => ε⁻¹ * (F (x + ε) - F x) :=
+    Continuous (deriv (dt4Stek F ε)) := by
+  have e : deriv (dt4Stek F ε) = fun x => ε⁻¹ * (F (x + ε) - F x) :=
     funext fun x => (DT4_stek_hasDerivAt hF ε x).deriv
   rw [e]
   exact continuous_const.mul ((hF.comp (continuous_id.add continuous_const)).sub hF)
 
 theorem DT4_stek_close {K : ℝ≥0} {F : ℝ → ℝ} (hF : LipschitzWith K F) {ε : ℝ} (hε : 0 < ε)
-    (x : ℝ) : |DT4_stek F ε x - F x| ≤ K * ε := by
-  have e : DT4_stek F ε x - F x = ε⁻¹ * ∫ t in x..x + ε, (F t - F x) := by
+    (x : ℝ) : |dt4Stek F ε x - F x| ≤ K * ε := by
+  have e : dt4Stek F ε x - F x = ε⁻¹ * ∫ t in x..x + ε, (F t - F x) := by
     rw [intervalIntegral.integral_sub (hF.continuous.intervalIntegrable _ _)
-      intervalIntegrable_const, intervalIntegral.integral_const, smul_eq_mul, DT4_stek,
+      intervalIntegrable_const, intervalIntegral.integral_const, smul_eq_mul, dt4Stek,
       add_sub_cancel_left, mul_sub, ← mul_assoc, inv_mul_cancel₀ hε.ne', one_mul]
   have hb : ‖∫ t in x..x + ε, (F t - F x)‖ ≤ (K * ε) * |x + ε - x| := by
     refine intervalIntegral.norm_integral_le_of_norm_le_const fun t ht => ?_
@@ -404,9 +404,9 @@ theorem DT4_trace_comp {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fi
     rw [h2, Pi.sub_apply, h3] at h1
     have h4 := DT4_stek_close hG hε (T u x)
     calc |T c x - G (T u x)|
-        = |(T c x - DT4_stek G ε (T u x)) + (DT4_stek G ε (T u x) - G (T u x))| := by
+        = |(T c x - dt4Stek G ε (T u x)) + (dt4Stek G ε (T u x) - G (T u x))| := by
           ring_nf
-      _ ≤ |T c x - DT4_stek G ε (T u x)| + |DT4_stek G ε (T u x) - G (T u x)| :=
+      _ ≤ |T c x - dt4Stek G ε (T u x)| + |dt4Stek G ε (T u x) - G (T u x)| :=
           abs_add_le _ _
       _ ≤ K * ε + K * ε := add_le_add h1 h4
       _ = 2 * K * ε := by ring
@@ -420,16 +420,16 @@ theorem DT4_trace_comp {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fi
 
 /-- The clamped square `t ↦ (max (-2M) (min (2M) t))²`, a Lipschitz extension of `t²` from
 `[-2M, 2M]`. -/
-noncomputable def DT4_sq (M : ℝ) (t : ℝ) : ℝ :=
+noncomputable def dt4Sq (M : ℝ) (t : ℝ) : ℝ :=
   (max (-(2 * M)) (min (2 * M) t)) ^ 2
 
-theorem DT4_sq_lip {M : ℝ} (hM : 0 ≤ M) : LipschitzWith (Real.toNNReal (4 * M)) (DT4_sq M) := by
+theorem DT4_sq_lip {M : ℝ} (hM : 0 ≤ M) : LipschitzWith (Real.toNNReal (4 * M)) (dt4Sq M) := by
   have hc : LipschitzWith 1 fun t : ℝ => max (-(2 * M)) (min (2 * M) t) :=
     (LipschitzWith.id.const_min (2 * M)).const_max (-(2 * M))
   have hb : ∀ t, |max (-(2 * M)) (min (2 * M) t)| ≤ 2 * M := fun t =>
     abs_le.2 ⟨le_max_left _ _, max_le (by linarith) (min_le_left _ _)⟩
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
-  rw [Real.coe_toNNReal _ (by positivity), Real.dist_eq, Real.dist_eq, DT4_sq, DT4_sq,
+  rw [Real.coe_toNNReal _ (by positivity), Real.dist_eq, Real.dist_eq, dt4Sq, dt4Sq,
     sq_sub_sq, abs_mul]
   have h1 := hc.dist_le_mul x y
   rw [Real.dist_eq, Real.dist_eq, NNReal.coe_one, one_mul] at h1
@@ -437,9 +437,9 @@ theorem DT4_sq_lip {M : ℝ} (hM : 0 ≤ M) : LipschitzWith (Real.toNNReal (4 * 
     (add_le_add (hb x) (hb y))
   exact (mul_le_mul h2 h1 (abs_nonneg _) (by positivity)).trans_eq (by ring)
 
-theorem DT4_sq_eq {M t : ℝ} (ht : |t| ≤ 2 * M) : DT4_sq M t = t ^ 2 := by
+theorem DT4_sq_eq {M t : ℝ} (ht : |t| ≤ 2 * M) : dt4Sq M t = t ^ 2 := by
   obtain ⟨h1, h2⟩ := abs_le.1 ht
-  rw [DT4_sq, min_eq_right h2, max_eq_right h1]
+  rw [dt4Sq, min_eq_right h2, max_eq_right h1]
 
 end DT4Helpers
 

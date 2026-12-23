@@ -72,7 +72,7 @@ private theorem separated_adapted_subsequence {n : ℕ} (P : Problem)
 
 /-- `prop:separated`: two adapted sequences for the same separated measure,
 with energy solutions having the same boundary behaviour, have the same `W^{1,s}` limit. -/
-theorem prop_separated {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+theorem propSeparated {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
@@ -106,52 +106,52 @@ theorem prop_separated {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin
     linarith
   | succ d =>
     obtain ⟨m, Ψ, hΨcover, hΨ⟩ := eq_charts Ω hΩb hΩc hΩL
-    have hboundary : prop_separated.BoundaryBehavior P Ω hΩb hΩL p g U := by
+    have hboundary : propSeparated.BoundaryBehavior P Ω hΩb hΩL p g U := by
       cases P <;> exact hbdry
-    obtain ⟨cover, σ, hσ, hlimits⟩ := prop_separated.prelude P Ω hΩb hΩc hΩL Ψ
+    obtain ⟨cover, σ, hσ, hlimits⟩ := propSeparated.prelude P Ω hΩb hΩc hΩL Ψ
       hΨ hΨcover p hp hpn b hb K lam hsep f hf U hU g hboundary ⟨u, G, hconv⟩ 1 zero_lt_one
     obtain ⟨hae, hstrong⟩ := hlimits u G hconv
     let f' := fun ι j => f ι (σ j)
     let U' := fun ι j => U ι (σ j)
     have hf' ι := separated_adapted_subsequence P Ω hΩb p hp hpn b hb K lam hsep (hf ι) hσ
-    have hU' : prop_separated.EnergyEquations P Ω hΩb hΩL p b f' U' := fun ι j => hU ι (σ j)
-    have hbdry' : prop_separated.BoundaryBehavior P Ω hΩb hΩL p g U' := by
+    have hU' : propSeparated.EnergyEquations P Ω hΩb hΩL p b f' U' := fun ι j => hU ι (σ j)
+    have hbdry' : propSeparated.BoundaryBehavior P Ω hΩb hΩL p g U' := by
       cases P
       · exact fun ι => (hbdry ι).comp hσ.tendsto_atTop
       · exact fun ι j => hbdry ι (σ j)
     have hpatch β (k : ℝ) (hk : 0 < k) :
-        IntegrableOn (fun x => cover.cutoff β x * prop_separated.bandIntegrand b u G k x)
+        IntegrableOn (fun x => cover.cutoff β x * propSeparated.bandIntegrand b u G k x)
           (Ω : Set (Fin (d + 1) → ℝ)) ∧
-        IntegrableOn (prop_separated.cutoffIntegrand b u G k hk (cover.cutoff β))
+        IntegrableOn (propSeparated.cutoffIntegrand b u G k hk (cover.cutoff β))
           (Ω : Set (Fin (d + 1) → ℝ)) ∧
-        (∫ x in (Ω : Set (Fin (d + 1) → ℝ)), cover.cutoff β x * prop_separated.bandIntegrand b u
+        (∫ x in (Ω : Set (Fin (d + 1) → ℝ)), cover.cutoff β x * propSeparated.bandIntegrand b u
             G k x) +
           (∫ x in (Ω : Set (Fin (d + 1) → ℝ)),
-            prop_separated.cutoffIntegrand b u G k hk (cover.cutoff β) x) ≤ 0 := by
+            propSeparated.cutoffIntegrand b u G k hk (cover.cutoff β) x) ≤ 0 := by
       obtain ⟨_, hη, hηc, hη0⟩ := cover.smooth β
       have ht := cover.type β
       rcases cover.geometry β with ⟨x₀, r, hr, hO, hsub, hηs⟩ |
         ⟨hP, x₀, r, hr, hx₀, hO, ⟨Φ, hΦ, hsub⟩, hηs⟩
       · rw [hO] at ht hsub
-        exact prop_separated.step1 P Ω hΩb hΩc hΩL p hp hpn b hb K lam hsep f' hf' U' hU' g hbdry'
+        exact propSeparated.step1 P Ω hΩb hΩc hΩL p hp hpn b hb K lam hsep f' hf' U' hU' g hbdry'
           u G hstrong x₀ r hr hsub ht (cover.cutoff β) hη hηc hηs hη0 k hk
       · subst P
         rw [hO] at ht
         have hfold : IsFoldPatch Ω Φ ((euclidBall x₀ r : Set _) ∩ closure (Ω : Set _)) :=
           ⟨hΦ, fun _ hx => ⟨hsub (subset_closure hx.1), hx.2⟩,
             _, (euclidBall x₀ r).isOpen, rfl⟩
-        obtain ⟨_, _, _, _, _, _, hcomparison⟩ := prop_separated.step2 Ω hΩb hΩc hΩL p hp hpn b hb
+        obtain ⟨_, _, _, _, _, _, hcomparison⟩ := propSeparated.step2 Ω hΩb hΩc hΩL p hp hpn b hb
           K lam hsep f' hf' U' hU' hbdry' u G hstrong x₀ r hr hx₀ Φ hΦ hsub ht
           (cover.cutoff β) hη hηc hηs hη0 hfold
         obtain ⟨_, _, _, hi, hj, _, hle⟩ := hcomparison k hk
         exact ⟨hi, hj, hle⟩
-    have hconclusion := prop_separated.step4 P Ω hΩb hΩc hΩL p hp hpn b hb K hsep.compact
+    have hconclusion := propSeparated.step4 P Ω hΩb hΩc hΩL p hp hpn b hb K hsep.compact
         hsep.disjoint
       cover U' g hbdry' u G hstrong hpatch (by
         intro _η hP
         subst P
         obtain ⟨_, _, _, _, χ, hχ, _, _, _, hχc, hχs, _, _, _, _, _, z, hz, hidentity⟩ :=
-          prop_separated.step3 Ω hΩb hΩc hΩL p hp hpn b hb K lam hsep cover f' hf' U' hU' g hbdry'
+          propSeparated.step3 Ω hΩb hΩc hΩL p hp hpn b hb K lam hsep cover f' hf' U' hU' g hbdry'
             u G hstrong hae
         exact ⟨⟨χ, hχ, hχc, hχs, z, hz⟩, fun k hk => (hidentity k hk).2⟩)
     exact hconclusion.2.2.2

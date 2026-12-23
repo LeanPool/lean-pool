@@ -37,7 +37,7 @@ namespace PLaplace.Paper
 
 /-- `energylem-pieces`: `(eq:en-pieces)` with increasing Borel sets
 exhausting `ϖ`. -/
-theorem energylem_pieces {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+theorem energylemPieces {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
     (ϖ : Measure (Fin n → ℝ)) [IsFiniteMeasure ϖ]
     (hϖ : ∀ E : Set (Fin n → ℝ), MeasurableSet E → IsPolar p E → ϖ E = 0) :
     ∃ (E : ℕ → Set (Fin n → ℝ)) (C : ℕ → ℝ),
@@ -50,14 +50,14 @@ theorem energylem_pieces {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn 
   classical
   let s (i : ℕ) := (1 / 2 : ℝ) ^ i
   have hs (i : ℕ) : 0 < s i := by dsimp [s]; positivity
-  have hminimizers (i : ℕ) := (energylem_pieces.minimizer p hp hpn ϖ hϖ (s i) (hs i)).2.2.2.2
+  have hminimizers (i : ℕ) := (energylemPieces.minimizer p hp hpn ϖ hϖ (s i) (hs i)).2.2.2.2
   choose v hv hmin hb using hminimizers
   have hreps (i : ℕ) : ∃ f : (Fin n → ℝ) → ℝ, IsQuasiContinuousRep p (v i) f := by
     obtain ⟨f, hf, _⟩ := (lem_qc.whole_precise hp hpn (v i)).1
     exact ⟨f, hf⟩
   choose f hf using hreps
   obtain ⟨g, _, _, _, _, _, hE, hmono, _, hfull, htest⟩ :=
-    energylem_pieces.exhaustion p hp hpn ϖ hϖ v (fun i => ⟨hv i, hmin i, hb i⟩) f hf
+    energylemPieces.exhaustion p hp hpn ϖ hϖ v (fun i => ⟨hv i, hmin i, hb i⟩) f hf
   let E (m : ℕ) := ⋂ i ∈ Set.Ici m, {x | g i x < 1}
   refine ⟨E, fun m => (s m)⁻¹ * ‖v m‖ ^ (p - 1), hE, hmono, hfull, ?_⟩
   intro m φ hφ hc w hw

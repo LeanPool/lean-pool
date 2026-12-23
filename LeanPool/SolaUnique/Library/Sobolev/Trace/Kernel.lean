@@ -54,7 +54,7 @@ compactly supported `φ`,
   calculus and Hölder give `∫₀^δ |q|ˢ ≤ 2^(s-1) (δ |q 0|ˢ + δˢ ∫₀^δ |q'|ˢ)` (`DT2_line`); Fubini,
   the Lipschitz image bound for Lebesgue measure (`DT2_lintegral_image_le`) and the comparison of
   Lebesgue measure on the face with the surface measure (`DT2_face_le`) finish.
-* Layer estimate (`DT2_layer_bound`): the `ε`-layer `{x ∈ Ω | dist(x, Ωᶜ) < ε}` (`DT2_layer`) is
+* Layer estimate (`DT2_layer_bound`): the `ε`-layer `{x ∈ Ω | dist(x, Ωᶜ) < ε}` (`dt2Layer`) is
   covered by the chart images of the layer boxes of height `c ε` (Lebesgue number of the chart
   cover of the compact frontier, nearest points `DT2_exists_frontier`), and those images lie in
   the `κ ε`-layer, so `∫_{ε-layer} |φ|ˢ ≤ C (ε ∫ |φ|ˢ dσ + εˢ ∫_{κε-layer} |Dφ|ˢ)`.
@@ -85,12 +85,12 @@ open Set Filter Topology Metric
 open scoped ENNReal Convolution
 
 /-- The layer `(-1, 1)^k × (0, δ)` of the cube, last coordinate normal. -/
-abbrev DT2_box (k : ℕ) (δ : ℝ) : TopologicalSpace.Opens (Fin (k + 1) → ℝ) :=
+abbrev dt2Box (k : ℕ) (δ : ℝ) : TopologicalSpace.Opens (Fin (k + 1) → ℝ) :=
   openBox (Fin.insertNth (Fin.last k) 0 fun _ => -1) (Fin.insertNth (Fin.last k) δ fun _ => 1)
 
 /-- A point of the layer box lies in the cube, at height in `(0, δ)`. -/
 theorem DT2_box_sub {k : ℕ} {δ : ℝ} (hδ : δ ≤ 1) {x : Fin (k + 1) → ℝ}
-    (hx : x ∈ (DT2_box k δ : Set (Fin (k + 1) → ℝ))) :
+    (hx : x ∈ (dt2Box k δ : Set (Fin (k + 1) → ℝ))) :
     x ∈ (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ)) ∧
       0 < x (Fin.last k) ∧ x (Fin.last k) < δ := by
   rw [← Fin.insertNth_self_removeNth (Fin.last k) x] at hx ⊢
@@ -400,10 +400,10 @@ theorem DT2_chart {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) 
           {y | y (Fin.last k) = 0}) = Ψ.target ∩ frontier (Ω : Set (Fin (k + 1) → ℝ)) →
       ∀ φ : (Fin (k + 1) → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
       ∀ δ : ℝ, 0 < δ → δ ≤ 1 →
-      ∫⁻ x in ⇑Ψ '' (DT2_box k δ : Set (Fin (k + 1) → ℝ)), ‖φ x‖ₑ ^ s ≤
+      ∫⁻ x in ⇑Ψ '' (dt2Box k δ : Set (Fin (k + 1) → ℝ)), ‖φ x‖ₑ ^ s ≤
         C * (ENNReal.ofReal δ * (∫⁻ x in Ψ.target, ‖φ x‖ₑ ^ s ∂surfaceMeasure Ω) +
           ENNReal.ofReal δ ^ s *
-            ∫⁻ x in ⇑Ψ '' (DT2_box k δ : Set (Fin (k + 1) → ℝ)), ‖fderiv ℝ φ x‖ₑ ^ s) := by
+            ∫⁻ x in ⇑Ψ '' (dt2Box k δ : Set (Fin (k + 1) → ℝ)), ‖fderiv ℝ φ x‖ₑ ^ s) := by
   classical
   have hs0 : 0 < s := by linarith
   set L : ℝ≥0 := A * ((k + 1 : ℕ) : ℝ≥0) with hL
@@ -421,8 +421,8 @@ theorem DT2_chart {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) 
     (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ)) with hcube
   set face : Set (Fin k → ℝ) :=
     (openBox (fun _ : Fin k => (-1 : ℝ)) (fun _ => 1) : Set (Fin k → ℝ)) with hfaceD
-  set H : Set (Fin (k + 1) → ℝ) := (DT2_box k δ : Set (Fin (k + 1) → ℝ)) with hH
-  have hHm : MeasurableSet H := (DT2_box k δ).isOpen.measurableSet
+  set H : Set (Fin (k + 1) → ℝ) := (dt2Box k δ : Set (Fin (k + 1) → ℝ)) with hH
+  have hHm : MeasurableSet H := (dt2Box k δ).isOpen.measurableSet
   have hcm : MeasurableSet cube := (openBox _ _).isOpen.measurableSet
   have hfm : MeasurableSet face := (openBox _ _).isOpen.measurableSet
   have hHc : H ⊆ cube := fun x hx => (DT2_box_sub hδ1 hx).1
@@ -515,7 +515,7 @@ theorem DT2_chart {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) 
   have h4 : ∫⁻ x in H, ‖fderiv ℝ φ (Ψ' x)‖ₑ ^ s ≤
       Kn * ∫⁻ x in ⇑Ψ '' H, ‖fderiv ℝ φ x‖ₑ ^ s := by
     have hIm : MeasurableSet (⇑Ψ '' H) :=
-      (Ψ.isOpen_image_of_subset_source (DT2_box k δ).isOpen hHsrc).measurableSet
+      (Ψ.isOpen_image_of_subset_source (dt2Box k δ).isOpen hHsrc).measurableSet
     have hIt : ⇑Ψ '' H ⊆ Ψ.target := fun _ ⟨x, hx, hxe⟩ => hxe ▸ Ψ.map_source (hHsrc hx)
     have hback : ⇑Ψ.symm '' (⇑Ψ '' H) = H :=
       Ψ.toPartialEquiv.symm_image_image_of_subset_source hHsrc
@@ -547,20 +547,20 @@ theorem DT2_chart {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) 
           (ENNReal.ofReal δ * S0 + ENNReal.ofReal δ ^ s * G0) := by ring
 
 /-- The part of `Ω` within distance `r` of its complement. -/
-@[expose] def DT2_layer {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) :
+@[expose] def dt2Layer {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) :
     Set (Fin n → ℝ) :=
   {x | x ∈ (Ω : Set (Fin n → ℝ)) ∧ infDist x (Ω : Set (Fin n → ℝ))ᶜ < r}
 
 theorem DT2_layer_isOpen {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) :
-    IsOpen (DT2_layer Ω r) :=
+    IsOpen (dt2Layer Ω r) :=
   Ω.isOpen.inter (isOpen_lt (continuous_infDist_pt _) continuous_const)
 
 theorem DT2_layer_mono {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) {r r' : ℝ}
-    (h : r ≤ r') : DT2_layer Ω r ⊆ DT2_layer Ω r' :=
+    (h : r ≤ r') : dt2Layer Ω r ⊆ dt2Layer Ω r' :=
   fun _ hx => ⟨hx.1, hx.2.trans_le h⟩
 
 theorem DT2_layer_sub {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) :
-    DT2_layer Ω r ⊆ (Ω : Set (Fin n → ℝ)) :=
+    dt2Layer Ω r ⊆ (Ω : Set (Fin n → ℝ)) :=
   fun _ hx => hx.1
 
 /-- A nearest point of the complement of `Ω` lies on the frontier. -/
@@ -608,7 +608,7 @@ theorem DT2_image_box_sub {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) �
         Set (Fin (k + 1) → ℝ)) ∩ {y | y (Fin.last k) = 0}) =
       Ψ.target ∩ frontier (Ω : Set (Fin (k + 1) → ℝ)))
     {δ : ℝ} (hδ : δ ≤ 1) :
-    ⇑Ψ '' (DT2_box k δ : Set (Fin (k + 1) → ℝ)) ⊆ DT2_layer Ω (((A : ℝ) + 1) * δ) := by
+    ⇑Ψ '' (dt2Box k δ : Set (Fin (k + 1) → ℝ)) ⊆ dt2Layer Ω (((A : ℝ) + 1) * δ) := by
   rintro _ ⟨p, hp, rfl⟩
   obtain ⟨hpc, hp0, hpδ⟩ := DT2_box_sub hδ hp
   set q : Fin (k + 1) → ℝ := Fin.insertNth (Fin.last k) 0 (Fin.removeNth (Fin.last k) p) with hq
@@ -651,9 +651,9 @@ theorem DT2_layer_bound {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
     ∃ ε0 : ℝ, 0 < ε0 ∧ ∃ κ : ℝ, 1 ≤ κ ∧ ∃ C : ℝ≥0∞, C ≠ ⊤ ∧
       ∀ ε : ℝ, 0 < ε → ε ≤ ε0 → ∀ φ : (Fin (k + 1) → ℝ) → ℝ, ContDiff ℝ ∞ φ →
         HasCompactSupport φ →
-        ∫⁻ x in DT2_layer Ω ε, ‖φ x‖ₑ ^ s ≤
+        ∫⁻ x in dt2Layer Ω ε, ‖φ x‖ₑ ^ s ≤
           C * (ENNReal.ofReal ε * (∫⁻ x, ‖φ x‖ₑ ^ s ∂surfaceMeasure Ω) +
-            ENNReal.ofReal ε ^ s * ∫⁻ x in DT2_layer Ω (κ * ε), ‖fderiv ℝ φ x‖ₑ ^ s) := by
+            ENNReal.ofReal ε ^ s * ∫⁻ x in dt2Layer Ω (κ * ε), ‖fderiv ℝ φ x‖ₑ ^ s) := by
   have hs0 : 0 < s := by linarith
   obtain ⟨m, Ψ, A, hcov, hΨ⟩ := exists_boundary_charts Ω hb hΩ
   obtain ⟨C1, hC1, hchart⟩ := DT2_chart Ω hs A
@@ -684,7 +684,7 @@ theorem DT2_layer_bound {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
     have := hεle.trans (min_le_left _ _)
     linarith
   -- the layer is covered by the chart images of the layer box
-  have hcover : DT2_layer Ω ε ⊆ ⋃ j, ⇑(Ψ j) '' (DT2_box k δ : Set (Fin (k + 1) → ℝ)) := by
+  have hcover : dt2Layer Ω ε ⊆ ⋃ j, ⇑(Ψ j) '' (dt2Box k δ : Set (Fin (k + 1) → ℝ)) := by
     intro x hx
     obtain ⟨w, hw, hdw⟩ := DT2_exists_frontier Ω hne hx.1
     have hxw : dist x w < ε := by rw [hdw]; exact hx.2
@@ -725,23 +725,23 @@ theorem DT2_layer_bound {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → 
     rw [← Fin.insertNth_self_removeNth (Fin.last k) p] at hpc' ⊢
     obtain ⟨-, hy⟩ := (insertLast_mem_openCube _ _).1 hpc'
     exact (insertLast_mem_openBox _ _ _ _ _ _).2 ⟨⟨hp0, hlt⟩, hy⟩
-  have himg : ∀ j, ⇑(Ψ j) '' (DT2_box k δ : Set (Fin (k + 1) → ℝ)) ⊆
-      DT2_layer Ω (((A : ℝ) + 1) * c * ε) := fun j => by
+  have himg : ∀ j, ⇑(Ψ j) '' (dt2Box k δ : Set (Fin (k + 1) → ℝ)) ⊆
+      dt2Layer Ω (((A : ℝ) + 1) * c * ε) := fun j => by
     obtain ⟨hsrc, hlip, hup, hface, -⟩ := hΨ j
     have := DT2_image_box_sub Ω (Ψ j) A hsrc hlip hup hface hδ1
     rwa [hδ, ← mul_assoc] at this
   set Sg := ∫⁻ x, ‖φ x‖ₑ ^ s ∂surfaceMeasure Ω with hSg
-  set Gg := ∫⁻ x in DT2_layer Ω (((A : ℝ) + 1) * c * ε), ‖fderiv ℝ φ x‖ₑ ^ s with hGg
+  set Gg := ∫⁻ x in dt2Layer Ω (((A : ℝ) + 1) * c * ε), ‖fderiv ℝ φ x‖ₑ ^ s with hGg
   have hδe : ENNReal.ofReal δ = ENNReal.ofReal c * ENNReal.ofReal ε :=
     ENNReal.ofReal_mul hc0.le
   have hδs : ENNReal.ofReal δ ^ s = ENNReal.ofReal c ^ s * ENNReal.ofReal ε ^ s := by
     rw [hδe, ENNReal.mul_rpow_of_nonneg _ _ hs0.le]
-  calc ∫⁻ x in DT2_layer Ω ε, ‖φ x‖ₑ ^ s
-      ≤ ∫⁻ x in ⋃ j, ⇑(Ψ j) '' (DT2_box k δ : Set (Fin (k + 1) → ℝ)), ‖φ x‖ₑ ^ s :=
+  calc ∫⁻ x in dt2Layer Ω ε, ‖φ x‖ₑ ^ s
+      ≤ ∫⁻ x in ⋃ j, ⇑(Ψ j) '' (dt2Box k δ : Set (Fin (k + 1) → ℝ)), ‖φ x‖ₑ ^ s :=
         lintegral_mono_set hcover
-    _ ≤ ∑' j, ∫⁻ x in ⇑(Ψ j) '' (DT2_box k δ : Set (Fin (k + 1) → ℝ)), ‖φ x‖ₑ ^ s :=
+    _ ≤ ∑' j, ∫⁻ x in ⇑(Ψ j) '' (dt2Box k δ : Set (Fin (k + 1) → ℝ)), ‖φ x‖ₑ ^ s :=
         lintegral_iUnion_le _ _
-    _ = ∑ j, ∫⁻ x in ⇑(Ψ j) '' (DT2_box k δ : Set (Fin (k + 1) → ℝ)), ‖φ x‖ₑ ^ s :=
+    _ = ∑ j, ∫⁻ x in ⇑(Ψ j) '' (dt2Box k δ : Set (Fin (k + 1) → ℝ)), ‖φ x‖ₑ ^ s :=
         tsum_fintype _
     _ ≤ ∑ _j : Fin m, C1 * (ENNReal.ofReal δ * Sg + ENNReal.ofReal δ ^ s * Gg) := by
         refine Finset.sum_le_sum fun j _ => ?_
@@ -886,15 +886,15 @@ theorem DT2_pt {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → ℝ)) {s 
     (hη1 : ∀ x, 4 * ε < infDist x (Ω : Set (Fin (k + 1) → ℝ))ᶜ → η x = 1)
     (hDη : ∀ x, ‖fderiv ℝ η x‖ ≤ 1 / ε) {x : Fin (k + 1) → ℝ}
     (hx : x ∈ (Ω : Set (Fin (k + 1) → ℝ))) :
-    ‖φ x - η x * φ x‖ₑ ^ s ≤ (DT2_layer Ω (5 * ε)).indicator (fun y => ‖φ y‖ₑ ^ s) x ∧
+    ‖φ x - η x * φ x‖ₑ ^ s ≤ (dt2Layer Ω (5 * ε)).indicator (fun y => ‖φ y‖ₑ ^ s) x ∧
     ‖(WithLp.toLp 2 (fun j => fderiv ℝ φ x (Pi.single j 1) -
         fderiv ℝ (fun y => η y * φ y) x (Pi.single j 1)) : EuclideanSpace ℝ (Fin (k + 1)))‖ₑ ^ s
-      ≤ (DT2_layer Ω (5 * ε)).indicator (fun y => 2 ^ (s - 1) *
+      ≤ (dt2Layer Ω (5 * ε)).indicator (fun y => 2 ^ (s - 1) *
           (ENNReal.ofReal ((k + 1 : ℕ) : ℝ) ^ s * ‖fderiv ℝ φ y‖ₑ ^ s +
             ENNReal.ofReal ((k + 1 : ℕ) : ℝ) ^ s * ENNReal.ofReal (1 / ε) ^ s *
               ‖φ y‖ₑ ^ s)) x := by
   have hs0 : 0 < s := by linarith
-  by_cases hxL : x ∈ DT2_layer Ω (5 * ε)
+  by_cases hxL : x ∈ dt2Layer Ω (5 * ε)
   · rw [indicator_of_mem hxL, indicator_of_mem hxL]
     have h01 := hη01 x
     constructor
@@ -1064,19 +1064,19 @@ theorem DT2_grad_bound {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
         rw [DT2_norm_rpow]
         exact (lintegral_mono_set hS).trans le_add_self
 
-/-- The mass of an integrable function on the layers `DT2_layer Ω (r j)`, `r j ↓ 0`, tends
+/-- The mass of an integrable function on the layers `dt2Layer Ω (r j)`, `r j ↓ 0`, tends
 to `0`. -/
 theorem DT2_layer_tendsto {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hne : ((Ω : Set (Fin n → ℝ))ᶜ).Nonempty) {f : (Fin n → ℝ) → ℝ≥0∞}
     (hf : ∫⁻ x in (Ω : Set (Fin n → ℝ)), f x ≠ ⊤) {r : ℕ → ℝ} (hr : Antitone r)
     (hr0 : Tendsto r atTop (𝓝 0)) :
-    Tendsto (fun j => ∫⁻ x in DT2_layer Ω (r j), f x) atTop (𝓝 0) := by
-  have hSm : ∀ j, MeasurableSet (DT2_layer Ω (r j)) := fun j =>
+    Tendsto (fun j => ∫⁻ x in dt2Layer Ω (r j), f x) atTop (𝓝 0) := by
+  have hSm : ∀ j, MeasurableSet (dt2Layer Ω (r j)) := fun j =>
     (DT2_layer_isOpen Ω _).measurableSet
-  have hanti : Antitone fun j => DT2_layer Ω (r j) := fun i j hij => DT2_layer_mono Ω (hr hij)
+  have hanti : Antitone fun j => dt2Layer Ω (r j) := fun i j hij => DT2_layer_mono Ω (hr hij)
   have hΩfin : volume (Ω : Set (Fin n → ℝ)) ≠ ⊤ := hb.measure_lt_top.ne
-  have hempty : (⋂ j, DT2_layer Ω (r j)) = ∅ := by
+  have hempty : (⋂ j, dt2Layer Ω (r j)) = ∅ := by
     refine eq_empty_iff_forall_notMem.2 fun x hx => ?_
     rw [mem_iInter] at hx
     have hx0 : x ∈ (Ω : Set (Fin n → ℝ)) := (hx 0).1
@@ -1084,7 +1084,7 @@ theorem DT2_layer_tendsto {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)
       (Ω.isOpen.isClosed_compl.notMem_iff_infDist_pos hne).1 fun h => h hx0
     obtain ⟨j, hj⟩ := (hr0.eventually (gt_mem_nhds hd)).exists
     exact absurd (hx j).2 (not_lt.2 hj.le)
-  have hμ : Tendsto ((volume.restrict (Ω : Set (Fin n → ℝ))) ∘ fun j => DT2_layer Ω (r j))
+  have hμ : Tendsto ((volume.restrict (Ω : Set (Fin n → ℝ))) ∘ fun j => dt2Layer Ω (r j))
       atTop (𝓝 0) := by
     have h := tendsto_measure_iInter_atTop (μ := volume.restrict (Ω : Set (Fin n → ℝ)))
       (fun j => (hSm j).nullMeasurableSet) hanti ⟨0, by
@@ -1107,11 +1107,11 @@ theorem DT2_cut_integrals {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) �
     (hw : w.value =ᵐ[volume.restrict (Ω : Set (Fin (k + 1) → ℝ))] fun x => η x * φ x)
     (hwg : (fun x => WithLp.ofLp (w.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin (k + 1) → ℝ))]
       fun x i => fderiv ℝ (fun y => η y * φ y) x (Pi.single i 1)) :
-    ENNReal.ofReal ‖v - w‖ ^ s ≤ (∫⁻ x in DT2_layer Ω (5 * ε), ‖φ x‖ₑ ^ s) +
+    ENNReal.ofReal ‖v - w‖ ^ s ≤ (∫⁻ x in dt2Layer Ω (5 * ε), ‖φ x‖ₑ ^ s) +
       2 ^ (s - 1) * (ENNReal.ofReal ((k + 1 : ℕ) : ℝ) ^ s *
-          (∫⁻ x in DT2_layer Ω (5 * ε), ‖fderiv ℝ φ x‖ₑ ^ s) +
+          (∫⁻ x in dt2Layer Ω (5 * ε), ‖fderiv ℝ φ x‖ₑ ^ s) +
         ENNReal.ofReal ((k + 1 : ℕ) : ℝ) ^ s * ENNReal.ofReal (1 / ε) ^ s *
-          ∫⁻ x in DT2_layer Ω (5 * ε), ‖φ x‖ₑ ^ s) := by
+          ∫⁻ x in dt2Layer Ω (5 * ε), ‖φ x‖ₑ ^ s) := by
   have hs : 1 ≤ s := Fact.out
   have hs0 : 0 < s := by linarith
   have h2t : (2 : ℝ≥0∞) ^ (s - 1) ≠ ⊤ :=
@@ -1120,17 +1120,17 @@ theorem DT2_cut_integrals {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) �
     ENNReal.rpow_ne_top_of_nonneg hs0.le ENNReal.ofReal_ne_top
   have hes : ENNReal.ofReal (1 / ε) ^ s ≠ ⊤ :=
     ENNReal.rpow_ne_top_of_nonneg hs0.le ENNReal.ofReal_ne_top
-  have hLm : MeasurableSet (DT2_layer Ω (5 * ε)) := (DT2_layer_isOpen Ω _).measurableSet
+  have hLm : MeasurableSet (dt2Layer Ω (5 * ε)) := (DT2_layer_isOpen Ω _).measurableSet
   have hLΩ := DT2_layer_sub Ω (5 * ε)
   have hval : ∫⁻ x in (Ω : Set (Fin (k + 1) → ℝ)), ‖(v - w).value x‖ₑ ^ s ≤
-      ∫⁻ x in DT2_layer Ω (5 * ε), ‖φ x‖ₑ ^ s := by
+      ∫⁻ x in dt2Layer Ω (5 * ε), ‖φ x‖ₑ ^ s := by
     refine DT2_lintegral_le_layer hLm hLΩ ?_
     filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet,
       Lp.coeFn_sub v.value w.value, hv, hw] with x hx h1 h2 h3
     rw [DT2_value_sub, h1, Pi.sub_apply, h2, h3]
     exact (DT2_pt Ω hs hε hη hφ hη01 hη1 hDη hx).1
   have hgrad : ∫⁻ x in (Ω : Set (Fin (k + 1) → ℝ)), ‖(v - w).grad x‖ₑ ^ s ≤
-      ∫⁻ x in DT2_layer Ω (5 * ε), 2 ^ (s - 1) *
+      ∫⁻ x in dt2Layer Ω (5 * ε), 2 ^ (s - 1) *
         (ENNReal.ofReal ((k + 1 : ℕ) : ℝ) ^ s * ‖fderiv ℝ φ x‖ₑ ^ s +
           ENNReal.ofReal ((k + 1 : ℕ) : ℝ) ^ s * ENNReal.ofReal (1 / ε) ^ s * ‖φ x‖ₑ ^ s) := by
     refine DT2_lintegral_le_layer hLm hLΩ ?_
@@ -1157,9 +1157,9 @@ theorem DT2_cut_bound {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
     [Fact (1 ≤ s)] {ε0 κ : ℝ} (hκ : 1 ≤ κ) {C : ℝ≥0∞} (hC : C ≠ ⊤)
     (hLB : ∀ ε : ℝ, 0 < ε → ε ≤ ε0 → ∀ φ : (Fin (k + 1) → ℝ) → ℝ, ContDiff ℝ ∞ φ →
         HasCompactSupport φ →
-        ∫⁻ x in DT2_layer Ω ε, ‖φ x‖ₑ ^ s ≤
+        ∫⁻ x in dt2Layer Ω ε, ‖φ x‖ₑ ^ s ≤
           C * (ENNReal.ofReal ε * (∫⁻ x, ‖φ x‖ₑ ^ s ∂surfaceMeasure Ω) +
-            ENNReal.ofReal ε ^ s * ∫⁻ x in DT2_layer Ω (κ * ε), ‖fderiv ℝ φ x‖ₑ ^ s)) :
+            ENNReal.ofReal ε ^ s * ∫⁻ x in dt2Layer Ω (κ * ε), ‖fderiv ℝ φ x‖ₑ ^ s)) :
     ∃ Q : ℝ≥0∞, Q ≠ ⊤ ∧ ∀ ε : ℝ, 0 < ε → 5 * ε ≤ ε0 → ε ≤ 1 → ∃ P : ℝ≥0∞, P ≠ ⊤ ∧
       ∀ φ : (Fin (k + 1) → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
       ∀ v : SobolevSpace Ω s, v.value =ᵐ[volume.restrict (Ω : Set (Fin (k + 1) → ℝ))] φ →
@@ -1167,7 +1167,7 @@ theorem DT2_cut_bound {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
         (fun x i => fderiv ℝ φ x (Pi.single i 1)) →
       ∃ w ∈ zeroTraceSubspace Ω s, ENNReal.ofReal ‖v - w‖ ^ s ≤
         P * (∫⁻ x, ‖φ x‖ₑ ^ s ∂surfaceMeasure Ω) +
-          Q * ∫⁻ x in DT2_layer Ω (κ * (5 * ε)), ‖fderiv ℝ φ x‖ₑ ^ s := by
+          Q * ∫⁻ x in dt2Layer Ω (κ * (5 * ε)), ‖fderiv ℝ φ x‖ₑ ^ s := by
   have hs : 1 ≤ s := Fact.out
   have hs0 : 0 < s := by linarith
   have h2t : (2 : ℝ≥0∞) ^ (s - 1) ≠ ⊤ :=
@@ -1205,8 +1205,8 @@ theorem DT2_cut_bound {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
   refine ⟨w, hw0, ?_⟩
   have hmain := DT2_cut_integrals Ω hε hηs hφ hη01 hη1 hDη v w hv hvg hwv hwg
   have hX := hLB (5 * ε) (by positivity) hε5 φ hφ hφc
-  have hD' : ∫⁻ x in DT2_layer Ω (5 * ε), ‖fderiv ℝ φ x‖ₑ ^ s ≤
-      ∫⁻ x in DT2_layer Ω (κ * (5 * ε)), ‖fderiv ℝ φ x‖ₑ ^ s :=
+  have hD' : ∫⁻ x in dt2Layer Ω (5 * ε), ‖fderiv ℝ φ x‖ₑ ^ s ≤
+      ∫⁻ x in dt2Layer Ω (κ * (5 * ε)), ‖fderiv ℝ φ x‖ₑ ^ s :=
     lintegral_mono_set (DT2_layer_mono Ω (by nlinarith))
   have hea : ENNReal.ofReal (1 / ε) ^ s * ENNReal.ofReal (5 * ε) ^ s = ENNReal.ofReal 5 ^ s := by
     rw [← ENNReal.mul_rpow_of_nonneg _ _ hs0.le, ← ENNReal.ofReal_mul (by positivity)]
@@ -1217,9 +1217,9 @@ theorem DT2_cut_bound {k : ℕ} (Ω : TopologicalSpace.Opens (Fin (k + 1) → �
   generalize ENNReal.ofReal (5 * ε) = a at hX ha5 hea ⊢
   generalize ENNReal.ofReal (1 / ε) = e at hmain hea ⊢
   generalize ENNReal.ofReal ((k + 1 : ℕ) : ℝ) = M at hmain ⊢
-  generalize (∫⁻ x in DT2_layer Ω (5 * ε), ‖φ x‖ₑ ^ s) = X at hmain hX
-  generalize (∫⁻ x in DT2_layer Ω (5 * ε), ‖fderiv ℝ φ x‖ₑ ^ s) = D' at hmain hD'
-  generalize (∫⁻ x in DT2_layer Ω (κ * (5 * ε)), ‖fderiv ℝ φ x‖ₑ ^ s) = D at hX hD' ⊢
+  generalize (∫⁻ x in dt2Layer Ω (5 * ε), ‖φ x‖ₑ ^ s) = X at hmain hX
+  generalize (∫⁻ x in dt2Layer Ω (5 * ε), ‖fderiv ℝ φ x‖ₑ ^ s) = D' at hmain hD'
+  generalize (∫⁻ x in dt2Layer Ω (κ * (5 * ε)), ‖fderiv ℝ φ x‖ₑ ^ s) = D at hX hD' ⊢
   generalize (∫⁻ x, ‖φ x‖ₑ ^ s ∂surfaceMeasure Ω) = Sg at hX ⊢
   calc ENNReal.ofReal ‖v - w‖ ^ s ≤ X + 2 ^ (s - 1) * (M ^ s * D' + M ^ s * e ^ s * X) := hmain
     _ ≤ C * (a * Sg + a ^ s * D) +
@@ -1289,7 +1289,7 @@ theorem DT2_mem_of_ker {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fi
   have hfin : ∫⁻ x in (Ω : Set (Fin (k + 1) → ℝ)), ‖u.grad x‖ₑ ^ s ≠ ⊤ := by
     rw [lintegral_enorm_rpow_eq hs0]
     exact ENNReal.rpow_ne_top_of_nonneg hs0.le ENNReal.ofReal_ne_top
-  have hγt : Tendsto (fun j => ∫⁻ x in DT2_layer Ω (κ * (5 * εs j)), ‖u.grad x‖ₑ ^ s) atTop
+  have hγt : Tendsto (fun j => ∫⁻ x in dt2Layer Ω (κ * (5 * εs j)), ‖u.grad x‖ₑ ^ s) atTop
       (𝓝 0) := by
     refine DT2_layer_tendsto Ω hb hne hfin (fun i j hij => ?_) ?_
     · exact mul_le_mul_of_nonneg_left (by linarith [hεanti hij]) (by linarith)
@@ -1306,7 +1306,7 @@ theorem DT2_mem_of_ker {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fi
   have hQγ := ENNReal.Tendsto.const_mul hγt (Or.inr hQ't)
   rw [mul_zero] at hQγ
   obtain ⟨j, hj⟩ : ∃ j, Q * (ENNReal.ofReal ((k + 1 : ℕ) : ℝ) ^ s * 2 ^ (s - 1)) *
-      (∫⁻ x in DT2_layer Ω (κ * (5 * εs j)), ‖u.grad x‖ₑ ^ s) < ENNReal.ofReal (r / 2) ^ s :=
+      (∫⁻ x in dt2Layer Ω (κ * (5 * εs j)), ‖u.grad x‖ₑ ^ s) < ENNReal.ofReal (r / 2) ^ s :=
     (hQγ.eventually (gt_mem_nhds hR0)).exists
   obtain ⟨P, hPt, hP⟩ := hcut (εs j) (hεpos j) (hε5 j) (hε1 j)
   have he : Tendsto (fun i => ‖t i - u‖) atTop (𝓝 0) := tendsto_iff_norm_sub_tendsto_zero.1 ht
@@ -1317,8 +1317,8 @@ theorem DT2_mem_of_ker {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fi
     have h2 := ((ENNReal.continuous_rpow_const (y := s)).tendsto 0).comp h1
     rw [ENNReal.zero_rpow_of_pos hs0] at h2
     exact h2
-  have hc : Tendsto (fun _ : ℕ => ∫⁻ x in DT2_layer Ω (κ * (5 * εs j)), ‖u.grad x‖ₑ ^ s)
-      atTop (𝓝 (∫⁻ x in DT2_layer Ω (κ * (5 * εs j)), ‖u.grad x‖ₑ ^ s)) := tendsto_const_nhds
+  have hc : Tendsto (fun _ : ℕ => ∫⁻ x in dt2Layer Ω (κ * (5 * εs j)), ‖u.grad x‖ₑ ^ s)
+      atTop (𝓝 (∫⁻ x in dt2Layer Ω (κ * (5 * εs j)), ‖u.grad x‖ₑ ^ s)) := tendsto_const_nhds
   have hFt := (ENNReal.Tendsto.const_mul (hrp ‖T‖) (Or.inr hPt)).add
     (ENNReal.Tendsto.const_mul (hc.add (hrp 1)) (Or.inr hQ't))
   simp only [mul_zero, zero_add, add_zero] at hFt

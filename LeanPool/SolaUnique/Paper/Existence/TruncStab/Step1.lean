@@ -191,7 +191,7 @@ private theorem parts_le (hΩc : IsConnected (Ω : Set X)) (hL : IsLipschitzDoma
     (hd : IsCapacitaryDecomposition p .neumann Ω hΩb μ d a b) (σ : ℝ) :
     ((if σ = 1 then (a : Measure MΩ) else (b : Measure MΩ)) Set.univ).toReal +
       (d.totalVariation Set.univ).toReal ≤ (μ.totalVariation Set.univ).toReal := by
-  obtain ⟨h₁, h₂, -⟩ := cap_dec.carriers .neumann Ω hΩb hΩc hL p hp hpn μ d a b hd
+  obtain ⟨h₁, h₂, -⟩ := capDec.carriers .neumann Ω hΩb hΩc hL p hp hpn μ d a b hd
   rw [← ENNReal.toReal_add (by split <;> exact measure_ne_top _ _) (measure_ne_top _ _)]
   refine ENNReal.toReal_mono (measure_ne_top _ _) ?_
   simp only [SignedMeasure.totalVariation, h₁, h₂, add_apply]

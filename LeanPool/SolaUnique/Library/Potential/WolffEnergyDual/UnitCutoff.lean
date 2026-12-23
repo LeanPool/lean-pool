@@ -35,11 +35,11 @@ namespace PLaplace
 section F1Helpers
 
 /-- The constant bounding the integrand of the Wolff potential on `[ρ, ∞)`. -/
-noncomputable def F1_tailBound {n : ℕ} (p : ℝ) (σ : Measure (Fin n → ℝ)) (ρ : ℝ) : ENNReal :=
+noncomputable def f1TailBound {n : ℕ} (p : ℝ) (σ : Measure (Fin n → ℝ)) (ρ : ℝ) : ENNReal :=
   (σ Set.univ / ENNReal.ofReal ρ ^ ((n : ℝ) - p)) ^ (1 / (p - 1)) / ENNReal.ofReal ρ
 
 lemma F1_tailBound_lt_top {n : ℕ} (p : ℝ) (σ : Measure (Fin n → ℝ)) [IsFiniteMeasure σ]
-    (ρ : ℝ) (hρ : 0 < ρ) (hp : 1 < p) : F1_tailBound p σ ρ < ⊤ := by
+    (ρ : ℝ) (hρ : 0 < ρ) (hp : 1 < p) : f1TailBound p σ ρ < ⊤ := by
   have hρ' : 0 < ENNReal.ofReal ρ := ENNReal.ofReal_pos.2 hρ
   refine ENNReal.div_lt_top (ENNReal.rpow_lt_top_of_nonneg ?_ ?_).ne hρ'.ne'
   · have : 0 < p - 1 := by linarith
@@ -47,11 +47,11 @@ lemma F1_tailBound_lt_top {n : ℕ} (p : ℝ) (σ : Measure (Fin n → ℝ)) [Is
   · refine ENNReal.div_ne_top (measure_ne_top σ _) ?_
     exact (ENNReal.rpow_pos hρ' ENNReal.ofReal_ne_top).ne'
 
-/-- On `[ρ, ∞)` the integrand of the Wolff potential is at most `F1_tailBound p σ ρ`. -/
+/-- On `[ρ, ∞)` the integrand of the Wolff potential is at most `f1TailBound p σ ρ`. -/
 lemma F1_integrand_le {n : ℕ} (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ))
     (σ : Measure (Fin n → ℝ)) (x : Fin n → ℝ) (ρ t : ℝ) (hρ : 0 < ρ) (ht : ρ ≤ t) :
     ((σ {y | len (y - x) < t} / ENNReal.ofReal t ^ ((n : ℝ) - p)) ^ (1 / (p - 1))) /
-        ENNReal.ofReal t ≤ F1_tailBound p σ ρ := by
+        ENNReal.ofReal t ≤ f1TailBound p σ ρ := by
   have hρ' : 0 < ENNReal.ofReal ρ := ENNReal.ofReal_pos.2 hρ
   have hnp : 0 ≤ (n : ℝ) - p := by linarith
   have hp1 : 0 ≤ 1 / (p - 1) := by
@@ -59,7 +59,7 @@ lemma F1_integrand_le {n : ℕ} (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ))
     positivity
   have hle : ENNReal.ofReal ρ ≤ ENNReal.ofReal t := ENNReal.ofReal_le_ofReal ht
   have hσ : σ {y | len (y - x) < t} ≤ σ Set.univ := measure_mono (μ := σ) (Set.subset_univ _)
-  unfold F1_tailBound
+  unfold f1TailBound
   gcongr
 
 /-- The Wolff potential at cutoff `1` exceeds the one at cutoff `ρ` by at most a constant
@@ -67,7 +67,7 @@ independent of the centre. -/
 lemma F1_wolff_one_le {n : ℕ} (p : ℝ) (hp : 1 < p) (hpn : p < (n : ℝ))
     (σ : Measure (Fin n → ℝ)) (x : Fin n → ℝ) (ρ : ℝ) (hρ : 0 < ρ) :
     wolff p hp σ x 1 ≤
-      wolff p hp σ x ρ + F1_tailBound p σ ρ * MeasureTheory.volume (Set.Icc ρ 1) := by
+      wolff p hp σ x ρ + f1TailBound p σ ρ * MeasureTheory.volume (Set.Icc ρ 1) := by
   unfold wolff
   have hsub : Set.Ioo (0 : ℝ) 1 ⊆ Set.Ioo 0 ρ ∪ Set.Icc ρ 1 := by
     intro t ht
@@ -90,7 +90,7 @@ theorem wolffEnergy_one_lt_top {n : ℕ} (p : ℝ) (hp : 1 < p) (hpn : p < (n : 
     (hE : wolffEnergy p hp σ ρ < ⊤) : wolffEnergy p hp σ 1 < ⊤ := by
   have hle : wolffEnergy p hp σ 1 ≤
       wolffEnergy p hp σ ρ +
-        (F1_tailBound p σ ρ * MeasureTheory.volume (Set.Icc ρ 1)) * σ Set.univ := by
+        (f1TailBound p σ ρ * MeasureTheory.volume (Set.Icc ρ 1)) * σ Set.univ := by
     unfold wolffEnergy
     rw [← lintegral_const, ← lintegral_add_right _ measurable_const]
     exact lintegral_mono fun y => F1_wolff_one_le p hp hpn σ y ρ hρ

@@ -34,7 +34,7 @@ there, and equal at every point of `B(x, R)` to the limit of the ball means `⨍
 The argument, for any `β > 0`:
 * The mean over an admissible ball lies in its essential interval, and these intervals are
   nested (`HD2_mean_mem`, `HD2_esup_mono`, `HD2_einf_anti`). The decay makes the widths tend to
-  zero, so the means `⨍_{B(y,t)} h` form a Cauchy filter as `t ↓ 0`; `h' = HD2_rep h` is their
+  zero, so the means `⨍_{B(y,t)} h` form a Cauchy filter as `t ↓ 0`; `h' = hd2Rep h` is their
   limit. A limit of means at a point `w` of an admissible ball `B(z, ρ)` lies in the essential
   interval of `B(z, ρ)`.
 * `h' = h` a.e.: instead of Lebesgue differentiation, take the countably many balls with centres
@@ -96,35 +96,35 @@ theorem HD2_closedBall_subset_ball {x y : Fin n → ℝ} {R s : ℝ} (h : len (y
   linarith [PLaplace.len_sub_le z y x]
 
 /-- The essential supremum of `h` on `B(y, s)`, as an extended real. -/
-noncomputable def HD2_esup (h : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) (s : ℝ) : EReal :=
+noncomputable def hd2Esup (h : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) (s : ℝ) : EReal :=
   essSup (fun z => (h z : EReal)) (volume.restrict (euclidBall y s : Set (Fin n → ℝ)))
 
 /-- The essential infimum of `h` on `B(y, s)`, as an extended real. -/
-noncomputable def HD2_einf (h : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) (s : ℝ) : EReal :=
+noncomputable def hd2Einf (h : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) (s : ℝ) : EReal :=
   essInf (fun z => (h z : EReal)) (volume.restrict (euclidBall y s : Set (Fin n → ℝ)))
 
 /-- The limit of the ball means `⨍_{B(y,t)} h` as `t ↓ 0` (a junk value where there is none). -/
-noncomputable def HD2_rep (h : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) : ℝ :=
+noncomputable def hd2Rep (h : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) : ℝ :=
   limUnder (𝓝[>] (0 : ℝ)) fun t => ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z
 
 /-- The essential supremum increases with the ball. -/
 theorem HD2_esup_mono (h : (Fin n → ℝ) → ℝ) {y y' : Fin n → ℝ} {s s' : ℝ}
     (hsub : (euclidBall y' s' : Set (Fin n → ℝ)) ⊆ euclidBall y s) :
-    HD2_esup h y' s' ≤ HD2_esup h y s :=
+    hd2Esup h y' s' ≤ hd2Esup h y s :=
   essSup_mono_measure' (Measure.restrict_mono_set volume hsub)
 
 /-- The essential infimum decreases with the ball. -/
 theorem HD2_einf_anti (h : (Fin n → ℝ) → ℝ) {y y' : Fin n → ℝ} {s s' : ℝ}
     (hsub : (euclidBall y' s' : Set (Fin n → ℝ)) ⊆ euclidBall y s) :
-    HD2_einf h y s ≤ HD2_einf h y' s' :=
+    hd2Einf h y s ≤ hd2Einf h y' s' :=
   essInf_antitone_measure
     (Measure.absolutelyContinuous_of_le (Measure.restrict_mono_set volume hsub))
 
 /-- With finite essential extrema, `h` lies a.e. on the ball between them. -/
 theorem HD2_ae_bounds (h : (Fin n → ℝ) → ℝ) (y : Fin n → ℝ) (t : ℝ)
-    (hsup : HD2_esup h y t ≠ ⊤) (hinf : HD2_einf h y t ≠ ⊥) :
+    (hsup : hd2Esup h y t ≠ ⊤) (hinf : hd2Einf h y t ≠ ⊥) :
     ∀ᵐ z ∂volume.restrict (euclidBall y t : Set (Fin n → ℝ)),
-      (HD2_einf h y t).toReal ≤ h z ∧ h z ≤ (HD2_esup h y t).toReal := by
+      (hd2Einf h y t).toReal ≤ h z ∧ h z ≤ (hd2Esup h y t).toReal := by
   filter_upwards [ae_le_essSup (f := fun z => (h z : EReal))
       (μ := volume.restrict (euclidBall y t : Set (Fin n → ℝ))),
     ae_essInf_le (f := fun z => (h z : EReal))
@@ -155,9 +155,9 @@ theorem HD2_mean_mem {x : Fin n → ℝ} {R : ℝ} {h : (Fin n → ℝ) → ℝ}
     (hloc : LocallyIntegrableOn h (euclidBall x R : Set (Fin n → ℝ)) volume)
     {y : Fin n → ℝ} {t : ℝ} (ht : 0 < t)
     (hK : {z : Fin n → ℝ | len (z - y) ≤ t} ⊆ (euclidBall x R : Set (Fin n → ℝ)))
-    (hsup : HD2_esup h y t ≠ ⊤) (hinf : HD2_einf h y t ≠ ⊥) :
-    (HD2_einf h y t).toReal ≤ ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ∧
-      ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ≤ (HD2_esup h y t).toReal := by
+    (hsup : hd2Esup h y t ≠ ⊤) (hinf : hd2Einf h y t ≠ ⊥) :
+    (hd2Einf h y t).toReal ≤ ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ∧
+      ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ≤ (hd2Esup h y t).toReal := by
   have hBK : (euclidBall y t : Set (Fin n → ℝ)) ⊆ {z | len (z - y) ≤ t} :=
     fun z hz => by
       change len (z - y) < t at hz
@@ -192,23 +192,23 @@ private theorem HD2_limit_mem_interval {n : ℕ} {x : Fin n → ℝ} {R : ℝ}
     {h : (Fin n → ℝ) → ℝ}
     (hA : ∀ (y : Fin n → ℝ) (t : ℝ), 0 < t →
       {z : Fin n → ℝ | len (z - y) ≤ t} ⊆ (euclidBall x R : Set (Fin n → ℝ)) →
-      (HD2_einf h y t).toReal ≤ ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ∧
-        ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ≤ (HD2_esup h y t).toReal)
+      (hd2Einf h y t).toReal ≤ ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ∧
+        ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ≤ (hd2Esup h y t).toReal)
     (hB : ∀ (y : Fin n → ℝ) (t : ℝ) (y' : Fin n → ℝ) (t' : ℝ), 0 < t →
       {z : Fin n → ℝ | len (z - y) ≤ t} ⊆ (euclidBall x R : Set (Fin n → ℝ)) → 0 < t' →
       {z : Fin n → ℝ | len (z - y') ≤ t'} ⊆ (euclidBall x R : Set (Fin n → ℝ)) →
       (euclidBall y' t' : Set (Fin n → ℝ)) ⊆ euclidBall y t →
-      (HD2_einf h y t).toReal ≤ (HD2_einf h y' t').toReal ∧
-        (HD2_esup h y' t').toReal ≤ (HD2_esup h y t).toReal) :
+      (hd2Einf h y t).toReal ≤ (hd2Einf h y' t').toReal ∧
+        (hd2Esup h y' t').toReal ≤ (hd2Esup h y t).toReal) :
     ∀ (z : Fin n → ℝ) (ρ : ℝ) (w : Fin n → ℝ) (v : ℝ), 0 < ρ →
       {u : Fin n → ℝ | len (u - z) ≤ ρ} ⊆ (euclidBall x R : Set (Fin n → ℝ)) →
       len (w - z) < ρ →
       Tendsto (fun t : ℝ => ⨍ u in (euclidBall w t : Set (Fin n → ℝ)), h u) (𝓝[>] 0) (𝓝 v) →
-      (HD2_einf h z ρ).toReal ≤ v ∧ v ≤ (HD2_esup h z ρ).toReal := by
+      (hd2Einf h z ρ).toReal ≤ v ∧ v ≤ (hd2Esup h z ρ).toReal := by
   intro z ρ w v hρ hK hw hv
   have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ),
-      (HD2_einf h z ρ).toReal ≤ ⨍ u in (euclidBall w t : Set (Fin n → ℝ)), h u ∧
-        ⨍ u in (euclidBall w t : Set (Fin n → ℝ)), h u ≤ (HD2_esup h z ρ).toReal := by
+      (hd2Einf h z ρ).toReal ≤ ⨍ u in (euclidBall w t : Set (Fin n → ℝ)), h u ∧
+        ⨍ u in (euclidBall w t : Set (Fin n → ℝ)), h u ≤ (hd2Esup h z ρ).toReal := by
     filter_upwards [Ioo_mem_nhdsGT (sub_pos.mpr hw)] with t ht
     have hKt : {u : Fin n → ℝ | len (u - w) ≤ t} ⊆ (euclidBall x R : Set (Fin n → ℝ)) :=
       (HD2_closedBall_subset (by linarith [ht.2])).trans hK
@@ -257,24 +257,24 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
       ∀ y ∈ (euclidBall x R : Set (Fin n → ℝ)),
         Tendsto (fun t : ℝ => ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z)
           (𝓝[>] 0) (𝓝 (h' y)) := by
-  -- the hypotheses, in terms of `HD2_esup` and `HD2_einf`
+  -- the hypotheses, in terms of `hd2Esup` and `hd2Einf`
   have hfin' : ∀ (y : Fin n → ℝ) (s : ℝ), 0 < s →
       {z : Fin n → ℝ | len (z - y) ≤ s} ⊆ (euclidBall x R : Set (Fin n → ℝ)) →
-      (HD2_esup h y s ≠ ⊥ ∧ HD2_esup h y s ≠ ⊤) ∧
-        (HD2_einf h y s ≠ ⊥ ∧ HD2_einf h y s ≠ ⊤) := hfin
+      (hd2Esup h y s ≠ ⊥ ∧ hd2Esup h y s ≠ ⊤) ∧
+        (hd2Einf h y s ≠ ⊥ ∧ hd2Einf h y s ≠ ⊤) := hfin
   have hdec' : ∀ (y : Fin n → ℝ) (r s : ℝ), 0 < r → r ≤ s →
       {z : Fin n → ℝ | len (z - y) ≤ s} ⊆ (euclidBall x R : Set (Fin n → ℝ)) →
-      (HD2_esup h y r).toReal - (HD2_einf h y r).toReal ≤
-        C * (r / s) ^ β * ((HD2_esup h y s).toReal - (HD2_einf h y s).toReal) := hdecay
+      (hd2Esup h y r).toReal - (hd2Einf h y r).toReal ≤
+        C * (r / s) ^ β * ((hd2Esup h y s).toReal - (hd2Einf h y s).toReal) := hdecay
   -- (A) the mean over an admissible ball lies in its essential interval
   have hA : ∀ (y : Fin n → ℝ) (t : ℝ), 0 < t →
       {z : Fin n → ℝ | len (z - y) ≤ t} ⊆ (euclidBall x R : Set (Fin n → ℝ)) →
-      (HD2_einf h y t).toReal ≤ ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ∧
-        ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ≤ (HD2_esup h y t).toReal :=
+      (hd2Einf h y t).toReal ≤ ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ∧
+        ⨍ z in (euclidBall y t : Set (Fin n → ℝ)), h z ≤ (hd2Esup h y t).toReal :=
     fun y t ht hK => HD2_mean_mem hloc ht hK (hfin' y t ht hK).1.2 (hfin' y t ht hK).2.1
   have hosc0 : ∀ (y : Fin n → ℝ) (t : ℝ), 0 < t →
       {z : Fin n → ℝ | len (z - y) ≤ t} ⊆ (euclidBall x R : Set (Fin n → ℝ)) →
-      0 ≤ (HD2_esup h y t).toReal - (HD2_einf h y t).toReal := by
+      0 ≤ (hd2Esup h y t).toReal - (hd2Einf h y t).toReal := by
     intro y t ht hK
     have := hA y t ht hK
     linarith [this.1, this.2]
@@ -283,8 +283,8 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
       {z : Fin n → ℝ | len (z - y) ≤ t} ⊆ (euclidBall x R : Set (Fin n → ℝ)) → 0 < t' →
       {z : Fin n → ℝ | len (z - y') ≤ t'} ⊆ (euclidBall x R : Set (Fin n → ℝ)) →
       (euclidBall y' t' : Set (Fin n → ℝ)) ⊆ euclidBall y t →
-      (HD2_einf h y t).toReal ≤ (HD2_einf h y' t').toReal ∧
-        (HD2_esup h y' t').toReal ≤ (HD2_esup h y t).toReal :=
+      (hd2Einf h y t).toReal ≤ (hd2Einf h y' t').toReal ∧
+        (hd2Esup h y' t').toReal ≤ (hd2Esup h y t).toReal :=
     fun y t y' t' ht hK ht' hK' hsub =>
       ⟨EReal.toReal_le_toReal (HD2_einf_anti h hsub) (hfin' y t ht hK).2.1
           (hfin' y' t' ht' hK').2.2,
@@ -295,8 +295,8 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
   -- (E) the decay, with `|C|` in place of `C`
   have hE : ∀ (y : Fin n → ℝ) (r s : ℝ), 0 < r → r ≤ s →
       {z : Fin n → ℝ | len (z - y) ≤ s} ⊆ (euclidBall x R : Set (Fin n → ℝ)) →
-      (HD2_esup h y r).toReal - (HD2_einf h y r).toReal ≤
-        |C| * (r / s) ^ β * ((HD2_esup h y s).toReal - (HD2_einf h y s).toReal) := by
+      (hd2Esup h y r).toReal - (hd2Einf h y r).toReal ≤
+        |C| * (r / s) ^ β * ((hd2Esup h y s).toReal - (hd2Einf h y s).toReal) := by
     intro y r s hr hrs hK
     have hs : 0 < s := hr.trans_le hrs
     have h3 : 0 ≤ (r / s) ^ β := Real.rpow_nonneg (div_nonneg hr.le hs.le) _
@@ -315,7 +315,7 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
     refine cauchy_map_iff_exists_tendsto.mp (Metric.cauchy_iff.mpr ⟨inferInstance, ?_⟩)
     intro ε hε
     obtain ⟨ρ0, hρ0, hsmall⟩ := HD2_exists_small hβ |C| s0
-      ((HD2_esup h y s0).toReal - (HD2_einf h y s0).toReal) hε
+      ((hd2Esup h y s0).toReal - (hd2Einf h y s0).toReal) hε
     obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, ρ = min ρ0 s0 / 2 := ⟨_, rfl⟩
     have hρpos : 0 < ρ := by rw [hρ]; exact half_pos (lt_min hρ0 hs0pos)
     have hρ0' : ρ < ρ0 := by
@@ -327,8 +327,8 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
     have hKρ : {z : Fin n → ℝ | len (z - y) ≤ ρ} ⊆ (euclidBall x R : Set (Fin n → ℝ)) :=
       (HD2_closedBall_subset (by rw [HD2_len_sub_self]; linarith)).trans hK0
     have hmem : ∀ t ∈ Set.Ioo (0 : ℝ) ρ,
-        (HD2_einf h y ρ).toReal ≤ ⨍ u in (euclidBall y t : Set (Fin n → ℝ)), h u ∧
-          ⨍ u in (euclidBall y t : Set (Fin n → ℝ)), h u ≤ (HD2_esup h y ρ).toReal := by
+        (hd2Einf h y ρ).toReal ≤ ⨍ u in (euclidBall y t : Set (Fin n → ℝ)), h u ∧
+          ⨍ u in (euclidBall y t : Set (Fin n → ℝ)), h u ≤ (hd2Esup h y ρ).toReal := by
       intro t ht
       have hKt : {z : Fin n → ℝ | len (z - y) ≤ t} ⊆ (euclidBall x R : Set (Fin n → ℝ)) :=
         (HD2_closedBall_subset (by rw [HD2_len_sub_self]; linarith [ht.2])).trans hKρ
@@ -347,17 +347,17 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
     constructor <;> linarith
   have hlim : ∀ y ∈ (euclidBall x R : Set (Fin n → ℝ)),
       Tendsto (fun t : ℝ => ⨍ u in (euclidBall y t : Set (Fin n → ℝ)), h u) (𝓝[>] 0)
-        (𝓝 (HD2_rep h y)) :=
+        (𝓝 (hd2Rep h y)) :=
     fun y hy => tendsto_nhds_limUnder (hconv y hy)
-  refine ⟨HD2_rep h, ?_, ?_, hlim⟩
-  · -- Step 2: `HD2_rep h = h` a.e. on `B(x, R)`, through a countable family of balls
+  refine ⟨hd2Rep h, ?_, ?_, hlim⟩
+  · -- Step 2: `hd2Rep h = h` a.e. on `B(x, R)`, through a countable family of balls
     obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense (Fin n → ℝ)
     have : Countable D := hDc.to_subtype
     have hae : ∀ᵐ z ∂(volume : Measure (Fin n → ℝ)), ∀ i : D × ℚ,
         (0 < (i.2 : ℝ) ∧ {u : Fin n → ℝ | len (u - (i.1 : Fin n → ℝ)) ≤ (i.2 : ℝ)} ⊆
           (euclidBall x R : Set (Fin n → ℝ))) →
         z ∈ (euclidBall (i.1 : Fin n → ℝ) (i.2 : ℝ) : Set (Fin n → ℝ)) →
-        (HD2_einf h i.1 i.2).toReal ≤ h z ∧ h z ≤ (HD2_esup h i.1 i.2).toReal := by
+        (hd2Einf h i.1 i.2).toReal ≤ h z ∧ h z ≤ (hd2Esup h i.1 i.2).toReal := by
       rw [ae_all_iff]
       intro i
       by_cases hi : 0 < (i.2 : ℝ) ∧ {u : Fin n → ℝ | len (u - (i.1 : Fin n → ℝ)) ≤ (i.2 : ℝ)} ⊆
@@ -375,7 +375,7 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
     have hK2 : {u : Fin n → ℝ | len (u - z) ≤ 2 * s0} ⊆ (euclidBall x R : Set (Fin n → ℝ)) :=
       HD2_closedBall_subset_ball (by rw [hs0]; linarith)
     obtain ⟨ρ0, hρ0, hsmall⟩ := HD2_exists_small hβ |C| s0
-      ((HD2_esup h z (2 * s0)).toReal - (HD2_einf h z (2 * s0)).toReal) hε
+      ((hd2Esup h z (2 * s0)).toReal - (hd2Einf h z (2 * s0)).toReal) hε
     obtain ⟨q, hq0, hq1⟩ := exists_rat_btwn (lt_min hρ0 hs0pos)
     have hqρ : (q : ℝ) < ρ0 := hq1.trans_le (min_le_left _ _)
     have hqs : (q : ℝ) < s0 := hq1.trans_le (min_le_right _ _)
@@ -387,15 +387,15 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
       (HD2_closedBall_subset (by linarith)).trans hK2
     have hKcq : {u : Fin n → ℝ | len (u - c) ≤ (q : ℝ)} ⊆ (euclidBall x R : Set (Fin n → ℝ)) :=
       (HD2_closedBall_subset (by rw [HD2_len_sub_self]; linarith)).trans hKcs
-    have h1 : (HD2_einf h c q).toReal ≤ h z ∧ h z ≤ (HD2_esup h c q).toReal :=
+    have h1 : (hd2Einf h c q).toReal ≤ h z ∧ h z ≤ (hd2Esup h c q).toReal :=
       hz (⟨c, hcD⟩, q) ⟨hq0, hKcq⟩ hzc
-    have h2 := hD c q z (HD2_rep h z) hq0 hKcq hzc (hlim z hzΩ)
+    have h2 := hD c q z (hd2Rep h z) hq0 hKcq hzc (hlim z hzΩ)
     have hosc := hE c q s0 hq0 hqs.le hKcs
     have hmono := hB z (2 * s0) c s0 (by linarith) hK2 hs0pos hKcs
       (HD2_ball_subset (by linarith))
-    have h3 : |C| * ((q : ℝ) / s0) ^ β * ((HD2_esup h c s0).toReal - (HD2_einf h c s0).toReal) ≤
+    have h3 : |C| * ((q : ℝ) / s0) ^ β * ((hd2Esup h c s0).toReal - (hd2Einf h c s0).toReal) ≤
         |C| * ((q : ℝ) / s0) ^ β *
-          ((HD2_esup h z (2 * s0)).toReal - (HD2_einf h z (2 * s0)).toReal) :=
+          ((hd2Esup h z (2 * s0)).toReal - (hd2Einf h z (2 * s0)).toReal) :=
       mul_le_mul_of_nonneg_left (by linarith [hmono.1, hmono.2])
         (mul_nonneg (abs_nonneg C) (Real.rpow_nonneg (div_nonneg hq0.le hs0pos.le) _))
     have hsm := hsmall q hq0 hqρ
@@ -409,7 +409,7 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
     have hK6 : {u : Fin n → ℝ | len (u - y) ≤ 6 * d} ⊆ (euclidBall x R : Set (Fin n → ℝ)) :=
       HD2_closedBall_subset_ball (by rw [hd]; linarith)
     have hOsc := hosc0 y (6 * d) (by linarith) hK6
-    have hL : 0 ≤ |C| * ((HD2_esup h y (6 * d)).toReal - (HD2_einf h y (6 * d)).toReal) /
+    have hL : 0 ≤ |C| * ((hd2Esup h y (6 * d)).toReal - (hd2Einf h y (6 * d)).toReal) /
         (2 * d) ^ β :=
       div_nonneg (mul_nonneg (abs_nonneg C) hOsc) (Real.rpow_nonneg (by linarith) _)
     have hBy : (euclidBall y d : Set (Fin n → ℝ)) ⊆ euclidBall x R :=
@@ -444,16 +444,16 @@ theorem exists_locHolder_of_osc_decay {n : ℕ} {C β : ℝ} (hβ : 0 < β) (x :
         ring
       have hnn : 0 ≤ |C| * (2 * len (z - w) / (4 * d)) ^ β :=
         mul_nonneg (abs_nonneg C) (Real.rpow_nonneg (div_nonneg hr.le (by linarith)) _)
-      calc |HD2_rep h z - HD2_rep h w|
-          ≤ (HD2_esup h z (2 * len (z - w))).toReal -
-              (HD2_einf h z (2 * len (z - w))).toReal :=
+      calc |hd2Rep h z - hd2Rep h w|
+          ≤ (hd2Esup h z (2 * len (z - w))).toReal -
+              (hd2Einf h z (2 * len (z - w))).toReal :=
             abs_sub_le_iff.mpr ⟨by linarith [hz'.2, hw'.1], by linarith [hz'.1, hw'.2]⟩
         _ ≤ |C| * (2 * len (z - w) / (4 * d)) ^ β *
-              ((HD2_esup h z (4 * d)).toReal - (HD2_einf h z (4 * d)).toReal) := hosc
+              ((hd2Esup h z (4 * d)).toReal - (hd2Einf h z (4 * d)).toReal) := hosc
         _ ≤ |C| * (2 * len (z - w) / (4 * d)) ^ β *
-              ((HD2_esup h y (6 * d)).toReal - (HD2_einf h y (6 * d)).toReal) :=
+              ((hd2Esup h y (6 * d)).toReal - (hd2Einf h y (6 * d)).toReal) :=
             mul_le_mul_of_nonneg_left (by linarith [hmono.1, hmono.2]) hnn
-        _ = |C| * ((HD2_esup h y (6 * d)).toReal - (HD2_einf h y (6 * d)).toReal) /
+        _ = |C| * ((hd2Esup h y (6 * d)).toReal - (hd2Einf h y (6 * d)).toReal) /
               (2 * d) ^ β * len (z - w) ^ β := by
             rw [hcoef]; ring
 

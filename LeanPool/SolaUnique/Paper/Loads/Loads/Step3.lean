@@ -286,11 +286,11 @@ private theorem load_pairing_add_smul {n : ℕ}
     add_apply, smul_apply, hFv, hHw]
 
 private def SameLoadBoundary {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
-    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
+    (p : ℝ) [Fact (1 ≤ p)]
     (U W : SobolevSpace Ω p) : Prop :=
   match P with
-  | .dirichlet => (Submodule.Quotient.mk W : TraceSpace Ω hΩb hΩL p) = Submodule.Quotient.mk U
+  | .dirichlet => (Submodule.Quotient.mk W : SobolevSpace Ω p ⧸ zeroTraceSubspace Ω p) =
+      Submodule.Quotient.mk U
   | .neumann => (∫ x in (Ω : Set (Fin n → ℝ)), U.value x) = 0 ∧
       (∫ x in (Ω : Set (Fin n → ℝ)), W.value x) = 0
 
@@ -303,7 +303,7 @@ private def HasAuxiliaryComparison {n : ℕ} (P : Problem)
   ∀ (U W : SobolevSpace Ω p),
     SatisfiesEnergyEquation P Ω hΩb hΩL p b μ L U →
     SatisfiesEnergyEquation P Ω hΩb hΩL p b (μ + η) 0 W →
-    SameLoadBoundary P Ω hΩb hΩL p U W →
+    SameLoadBoundary P Ω p U W →
     ‖U - W‖ ^ (p - 1) ≤ c * ‖L - F‖
 
 private theorem uniform_auxiliary_comparison {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
@@ -582,7 +582,7 @@ private structure PureAuxiliaries {n : ℕ} (P : Problem)
       ∃ W : ℕ → SobolevSpace Ω p, Selects Ω hΩb p hp hpn b W (limits l) ∧
         ∀ j, IsEnergyMeasure P Ω hΩb p (σs j) ∧
           SatisfiesEnergyEquation P Ω hΩb hΩL p b (σs j) 0 (W j) ∧
-          SameLoadBoundary P Ω hΩb hΩL p (U j) (W j)
+          SameLoadBoundary P Ω p (U j) (W j)
 
 private theorem choose_pure_auxiliaries {n : ℕ} [NeZero n] (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))

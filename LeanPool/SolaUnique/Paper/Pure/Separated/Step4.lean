@@ -21,7 +21,7 @@ public section
 open Filter MeasureTheory Topology
 open scoped ContDiff
 
-namespace PLaplace.Paper.prop_separated
+namespace PLaplace.Paper.propSeparated
 
 private theorem sum_comparison {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     {ι : Type*} [Fintype ι] (η : ι → (Fin n → ℝ) → ℝ)
@@ -259,6 +259,6 @@ theorem step4 {d : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin (d + 1) 
       exact (mul_eq_zero.mp h0).resolve_left hvol.ne'
   exact ⟨hglobal, hgrad, ⟨c, hc, hc0⟩, hc.mono fun x hx => sub_eq_zero.mp (hx.trans hc0)⟩
 
-end PLaplace.Paper.prop_separated
+end PLaplace.Paper.propSeparated
 
 end

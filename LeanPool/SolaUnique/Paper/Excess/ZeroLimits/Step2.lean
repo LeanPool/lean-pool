@@ -238,7 +238,7 @@ private theorem weak_fixed_truncations (P : Problem) {p : ℝ} [Fact (1 ≤ p)]
           Tendsto (fun j => ℓ (w (ns (ks j)))) atTop (𝓝 (ℓ (V : SobolevSpace Ω p))) := by
     obtain ⟨V, ks, hks, hlim⟩ := @exists_weakly_convergent_subseq (↥S) inferInstance
         (Submodule.normedSpace S)
-      (hclosed.completeSpace_coe) hR
+      hR
       (fun j => v (ns j)) ⟨_, fun j => hnorm (ns j)⟩
     have hlim' (ℓ : StrongDual ℝ (SobolevSpace Ω p)) :=
       hlim (ℓ.comp S.subtypeL)

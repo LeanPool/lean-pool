@@ -671,7 +671,7 @@ private theorem open_mass {S : Set (Fin n → ℝ)} (hS : IsClosed S)
   have : LocallyCompactSpace ↥S := hS.locallyCompactSpace
   apply Radon.open_le_liminf_of_vague (m := fun j => (b j : Measure ↥S)) _ hU
   intro f
-  exact FiniteMeasure.tendsto_iff_forall_integral_tendsto.mp hb (Radon.R3_incl f).toBCF
+  exact FiniteMeasure.tendsto_iff_forall_integral_tendsto.mp hb (Radon.r3Incl f).toBCF
 
 private theorem open_map_mass {S T : Set (Fin n → ℝ)} (hT : IsClosed T) (i : S ⊆ T)
     {b : ℕ → FiniteMeasure ↥S} {B : FiniteMeasure ↥T}

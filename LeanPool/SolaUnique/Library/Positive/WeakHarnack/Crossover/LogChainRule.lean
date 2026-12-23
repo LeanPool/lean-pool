@@ -247,7 +247,7 @@ theorem Z3_hasWeakGradient_congr {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
 
 /-- A pair of integrable functions with the weak gradient identity is a Sobolev element. -/
 theorem Z3_exists_sobolev {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {s : ℝ}
-    [Fact (1 ≤ s)] {u : (Fin n → ℝ) → ℝ} {g : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)}
+    {u : (Fin n → ℝ) → ℝ} {g : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)}
     (hu : MemLp u (ENNReal.ofReal s) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hg : MemLp g (ENNReal.ofReal s) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hW : HasWeakGradient Ω u (fun x i => g x i)) :

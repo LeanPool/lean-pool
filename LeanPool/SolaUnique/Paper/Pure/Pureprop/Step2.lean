@@ -479,7 +479,7 @@ theorem pureprop.step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   have hpow : 0 < 1 / (p - 1) := one_div_pos.mpr (by linarith)
   have hcompare (ε : ℝ) (hε : 0 < ε) : Compare ε := by
     obtain ⟨K, d, lamHat, hsep, hd, _, ⟨hnear, hbalD, hcomb, _⟩, hretain⟩ :=
-      lem_separation Ω hΩb hΩc hΩL p hp hpn P lam hbal ε hε
+      lemSeparation Ω hΩb hΩc hΩL p hp hpn P lam hbal ε hε
     refine ⟨K, d, lamHat, hsep, hd, hnear, hbalD, hcomb, ?_⟩
     intro Λ hνΛ b hbstruct hb g μs U hU
     have hgrow := growth_of_centered hν hνΛ hbstruct
@@ -541,7 +541,7 @@ theorem pureprop.step2 {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         (hfHat i) (fun j => hbounded _ (hfHat i j)) (hretain_c i).2 (hretain_a i).2.2
         (UHat i) (fun j => (hUHat i j).1) g (hHatBdy i)
     have hueq : uHat 0 =ᵐ[m[Ω]] uHat 1 := by
-      refine prop_separated P Ω hΩb hΩc hΩL p hp hpn b hb K lamHat hsep
+      refine propSeparated P Ω hΩb hΩc hΩL p hp hpn b hb K lamHat hsep
         (fun i => fHat i ∘ τ i) (fun i => adapted_subsequence (hAdapt i) (hτ i))
         (fun i => UHat i ∘ τ i) (fun i j => (hUHat i (τ i j)).1) g ?_ uHat GHat ?_
       · cases P with

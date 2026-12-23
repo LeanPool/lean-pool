@@ -24,7 +24,7 @@ public section
 open MeasureTheory Set Filter Topology
 open scoped BoundedContinuousFunction
 
-namespace PLaplace.Paper.lem_sharp
+namespace PLaplace.Paper.lemSharp
 
 private theorem decomposition_mass {n : ℕ} {P : Problem} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     {p : ℝ} [Fact (1 ≤ p)] {hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))}
@@ -96,9 +96,9 @@ private theorem select_height {N : ℝ} (hN : 0 < N) {Θ : ℝ → ℝ}
 
 private theorem band_on_subtype {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (g : (Fin n → ℝ) → ℝ) (A : Set (Fin n → ℝ)) :
-    ∫ x in (Subtype.val : Ω → Fin n → ℝ) ⁻¹' A, g x ∂lem_slicing.domainVolume Ω =
+    ∫ x in (Subtype.val : Ω → Fin n → ℝ) ⁻¹' A, g x ∂lemSlicing.domainVolume Ω =
       ∫ x in A, g x ∂(volume.restrict (Ω : Set (Fin n → ℝ))) := by
-  have hm : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) (lem_slicing.domainVolume Ω)
+  have hm : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) (lemSlicing.domainVolume Ω)
       (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
   exact hm.setIntegral_preimage_emb (MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet) g A
@@ -117,7 +117,7 @@ private theorem variation_at_height_le {n : ℕ} {P : Problem}
         ENNReal.ofReal (∫ x in {x | k ≤ |u x|}, |f x| ∂(volume.restrict (Ω : Set (Fin n → ℝ))))
             := by
   classical
-  let d := lem_slicing.domainVolume Ω
+  let d := lemSlicing.domainVolume Ω
   let m := volume.restrict (Ω : Set (Fin n → ℝ))
   let C := {x | k ≤ |u x|}
   let fC := fun x : Ω => if k ≤ |u x| then f x else 0
@@ -360,7 +360,7 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
         {x | |u x| < t} (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hMass : ∀ (i s : Bool) a b, 0 < a → a < b → (∫ k in a..b, Θ i s k) =
       ∫ x in (fun x : Ω => (if s then 1 else -1) * u x) ⁻¹' Ioo a b,
-        |dot (if i then B x (Du x) else WithLp.ofLp (Gℒ x)) (Du x)| ∂lem_slicing.domainVolume Ω)
+        |dot (if i then B x (Du x) else WithLp.ofLp (Gℒ x)) (Du x)| ∂lemSlicing.domainVolume Ω)
     (hPos : Tendsto (fun N : ℝ => N⁻¹ * ∫ x in {x | N < u x ∧ u x < 2 * N},
       dot (B x (Du x)) (Du x) ∂(volume.restrict (Ω : Set (Fin n → ℝ)))) atTop
       (𝓝 ((μp : Measure ↥(P.carrier Ω)).real univ)))
@@ -518,6 +518,6 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     exact hall
   exact (limsup_le_limsup (Eventually.of_forall hTV)).trans_eq hU.limsup_eq
 
-end PLaplace.Paper.lem_sharp
+end PLaplace.Paper.lemSharp
 
 end

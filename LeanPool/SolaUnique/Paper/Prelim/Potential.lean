@@ -38,7 +38,7 @@ chosen after `n, p, ν, Λ` and before `Q`, `b`, `u`, `x₀`, `r`. The other par
   unique (`Positive.IsRieszMeasure`, a regular locally finite measure on `Q`); and every
   quasi continuous representative on `Q` of `min{u, k}` equals it quasi everywhere in `Q`.
 * (p-c): for the capacitary decomposition `μ = μ_d + μ_c` of the Riesz measure (in the form of
-  `cap_dec.local`), `μ_c({u < ∞}) = 0`.
+  `capDec.local`), `μ_c({u < ∞}) = 0`.
 * (p-d): for `u` `b`-superharmonic and nonnegative in `B_{3r}(x₀) ⊂ Q`, with Riesz measure `μ` on
   that ball, `c_W⁻¹ W^μ(x₀, r) ≤ u(x₀) ≤ c_W (inf_{B_r(x₀)} u + W^μ(x₀, 2r))`, in `EReal`. The
   sentence "superharmonic and nonnegative in `B_{3r}(x₀)`" is read with both properties on the

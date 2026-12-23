@@ -38,7 +38,7 @@ For `n ≥ 1`, `1 < p`, `w ∈ W^{1,p}(ℝⁿ)` and `t > 0`, the superlevel set
 
 * Balls. `euclidBall` is transported to `EuclideanSpace` (`PR1_len_eq`, `PR1_volume_ball`);
   ball averages are integrals over the centred ball of translates (`PR1_avg_eq`).
-* Maximal function. `PR1_T ρ g N` is the maximum of the averages over the radii
+* Maximal function. `pr1T ρ g N` is the maximum of the averages over the radii
   `ρ 0, …, ρ N`. Vitali's covering lemma gives the weak `(1,1)` bound with constant `3ⁿ`
   (`PR1_weak11`); splitting `g` at height `s/2` and the layer-cake formula give the strong
   `(p,p)` bound uniformly in `N` (`PR1_strong`).
@@ -81,16 +81,16 @@ theorem PR1_len_self (x : Fin n → ℝ) : len (x - x) = 0 := by
   simp
 
 /-- The constant `|B(0,1)|` of the volume formula. -/
-noncomputable def PR1_ballConst (n : ℕ) : ENNReal :=
+noncomputable def pr1BallConst (n : ℕ) : ENNReal :=
   ENNReal.ofReal (√Real.pi ^ n / Real.Gamma (n / 2 + 1))
 
-theorem PR1_ballConst_pos : 0 < PR1_ballConst n := by
-  unfold PR1_ballConst
+theorem PR1_ballConst_pos : 0 < pr1BallConst n := by
+  unfold pr1BallConst
   refine ENNReal.ofReal_pos.2 (div_pos (pow_pos (Real.sqrt_pos.2 Real.pi_pos) _)
     (Real.Gamma_pos_of_pos (by positivity)))
 
 theorem PR1_volume_ball [Nonempty (Fin n)] (x : Fin n → ℝ) (r : ℝ) :
-    volume (euclidBall x r : Set (Fin n → ℝ)) = ENNReal.ofReal r ^ n * PR1_ballConst n := by
+    volume (euclidBall x r : Set (Fin n → ℝ)) = ENNReal.ofReal r ^ n * pr1BallConst n := by
   have h : (euclidBall x r : Set (Fin n → ℝ)) =
       WithLp.toLp 2 ⁻¹' Metric.ball (WithLp.toLp 2 x : EuclideanSpace ℝ (Fin n)) r := by
     ext y
@@ -283,7 +283,7 @@ namespace PLaplace.Capacity
 variable {n : ℕ}
 
 /-- The element of `W^{1,p}(ℝⁿ)` with a given value and gradient. -/
-noncomputable def PR1_mk {p : ℝ} [Fact (1 ≤ p)] {v : (Fin n → ℝ) → ℝ}
+noncomputable def pr1Mk {p : ℝ} {v : (Fin n → ℝ) → ℝ}
     {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)}
     (hv : MemLp v (ENNReal.ofReal p)
       (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))))
@@ -298,32 +298,32 @@ noncomputable def PR1_mk {p : ℝ} [Fact (1 ≤ p)] {v : (Fin n → ℝ) → ℝ
     funext i
     rw [hx]⟩
 
-theorem PR1_mk_value {p : ℝ} [Fact (1 ≤ p)] {v : (Fin n → ℝ) → ℝ}
+theorem PR1_mk_value {p : ℝ} {v : (Fin n → ℝ) → ℝ}
     {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)}
     (hv : MemLp v (ENNReal.ofReal p)
       (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))))
     (hH : MemLp H (ENNReal.ofReal p)
       (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))))
     (hw : HasWeakGradient (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) v (fun x i => H x i)) :
-    (PR1_mk hv hH hw).value =ᵐ[volume] v := by
+    (pr1Mk hv hH hw).value =ᵐ[volume] v := by
   have h := hv.coeFn_toLp
   simp only [TopologicalSpace.Opens.coe_top, Measure.restrict_univ] at h
   exact h
 
-theorem PR1_mk_grad {p : ℝ} [Fact (1 ≤ p)] {v : (Fin n → ℝ) → ℝ}
+theorem PR1_mk_grad {p : ℝ} {v : (Fin n → ℝ) → ℝ}
     {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)}
     (hv : MemLp v (ENNReal.ofReal p)
       (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))))
     (hH : MemLp H (ENNReal.ofReal p)
       (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))))
     (hw : HasWeakGradient (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) v (fun x i => H x i)) :
-    (PR1_mk hv hH hw).grad =ᵐ[volume] H := by
+    (pr1Mk hv hH hw).grad =ᵐ[volume] H := by
   have h := hH.coeFn_toLp
   simp only [TopologicalSpace.Opens.coe_top, Measure.restrict_univ] at h
   exact h
 
 /-- The jet of an element. -/
-theorem PR1_jet {p : ℝ} [Fact (1 ≤ p)]
+theorem PR1_jet {p : ℝ}
     (a : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
     HasWeakGradient (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) (⇑a.value)
       (fun x i => a.grad x i) := a.2
@@ -370,16 +370,16 @@ namespace PLaplace.Capacity
 variable {n : ℕ}
 
 /-- The centred ball average `A_r g x`. -/
-noncomputable def PR1_A (r : ℝ) (g : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : ℝ :=
+noncomputable def pr1A (r : ℝ) (g : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : ℝ :=
   ⨍ y in (euclidBall x r : Set (Fin n → ℝ)), g y
 
 /-- The maximal function over the radii `ρ 0, …, ρ N`. -/
-noncomputable def PR1_T (ρ : ℕ → ℝ) (g : (Fin n → ℝ) → ℝ) : ℕ → (Fin n → ℝ) → ℝ
-  | 0 => PR1_A (ρ 0) g
-  | N + 1 => fun x => max (PR1_T ρ g N x) (PR1_A (ρ (N + 1)) g x)
+noncomputable def pr1T (ρ : ℕ → ℝ) (g : (Fin n → ℝ) → ℝ) : ℕ → (Fin n → ℝ) → ℝ
+  | 0 => pr1A (ρ 0) g
+  | N + 1 => fun x => max (pr1T ρ g N x) (pr1A (ρ (N + 1)) g x)
 
 theorem PR1_T_ge (ρ : ℕ → ℝ) (g : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
-    ∀ N k, k ≤ N → PR1_A (ρ k) g x ≤ PR1_T ρ g N x
+    ∀ N k, k ≤ N → pr1A (ρ k) g x ≤ pr1T ρ g N x
   | 0, k, hk => by rw [Nat.le_zero.1 hk]; exact le_rfl
   | N + 1, k, hk => by
     rcases Nat.lt_or_eq_of_le hk with hk | rfl
@@ -387,17 +387,17 @@ theorem PR1_T_ge (ρ : ℕ → ℝ) (g : (Fin n → ℝ) → ℝ) (x : Fin n →
     · exact le_max_right _ _
 
 theorem PR1_T_exists (ρ : ℕ → ℝ) (g : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
-    ∀ N, ∃ k ≤ N, PR1_T ρ g N x = PR1_A (ρ k) g x
+    ∀ N, ∃ k ≤ N, pr1T ρ g N x = pr1A (ρ k) g x
   | 0 => ⟨0, le_rfl, rfl⟩
   | N + 1 => by
     obtain ⟨k, hk, h⟩ := PR1_T_exists ρ g x N
-    change ∃ k ≤ N + 1, max (PR1_T ρ g N x) (PR1_A (ρ (N + 1)) g x) = _
-    rcases le_total (PR1_T ρ g N x) (PR1_A (ρ (N + 1)) g x) with h' | h'
+    change ∃ k ≤ N + 1, max (pr1T ρ g N x) (pr1A (ρ (N + 1)) g x) = _
+    rcases le_total (pr1T ρ g N x) (pr1A (ρ (N + 1)) g x) with h' | h'
     · exact ⟨N + 1, le_rfl, max_eq_right h'⟩
     · exact ⟨k, hk.trans (Nat.le_succ N), (max_eq_left h').trans h⟩
 
 theorem PR1_A_stronglyMeasurable [Nonempty (Fin n)] {g : (Fin n → ℝ) → ℝ}
-    (hg : StronglyMeasurable g) (r : ℝ) : StronglyMeasurable (PR1_A r g) := by
+    (hg : StronglyMeasurable g) (r : ℝ) : StronglyMeasurable (pr1A r g) := by
   have h : StronglyMeasurable fun x : Fin n → ℝ =>
       ∫ y in (euclidBall (0 : Fin n → ℝ) r : Set (Fin n → ℝ)), g (y + x) :=
     StronglyMeasurable.integral_prod_right'
@@ -405,27 +405,27 @@ theorem PR1_A_stronglyMeasurable [Nonempty (Fin n)] {g : (Fin n → ℝ) → ℝ
       (hg.comp_measurable (measurable_snd.add measurable_fst))
   have h2 := h.const_smul
     (volume (euclidBall (0 : Fin n → ℝ) r : Set (Fin n → ℝ))).toReal⁻¹
-  have he : PR1_A r g = (volume (euclidBall (0 : Fin n → ℝ) r : Set (Fin n → ℝ))).toReal⁻¹ •
+  have he : pr1A r g = (volume (euclidBall (0 : Fin n → ℝ) r : Set (Fin n → ℝ))).toReal⁻¹ •
       fun x : Fin n → ℝ => ∫ y in (euclidBall (0 : Fin n → ℝ) r : Set (Fin n → ℝ)), g (y + x) := by
     funext x
-    simp only [PR1_A, PR1_avg_eq, Pi.smul_apply]
+    simp only [pr1A, PR1_avg_eq, Pi.smul_apply]
   rw [he]
   exact h2
 
 theorem PR1_T_measurable [Nonempty (Fin n)] (ρ : ℕ → ℝ) {g : (Fin n → ℝ) → ℝ}
-    (hg : StronglyMeasurable g) : ∀ N, Measurable (PR1_T ρ g N)
+    (hg : StronglyMeasurable g) : ∀ N, Measurable (pr1T ρ g N)
   | 0 => (PR1_A_stronglyMeasurable hg _).measurable
   | N + 1 => (PR1_T_measurable ρ hg N).max (PR1_A_stronglyMeasurable hg _).measurable
 
 theorem PR1_A_nonneg {g : (Fin n → ℝ) → ℝ} (hg : ∀ y, 0 ≤ g y) (r : ℝ) (x : Fin n → ℝ) :
-    0 ≤ PR1_A r g x := by
-  unfold PR1_A
+    0 ≤ pr1A r g x := by
+  unfold pr1A
   rw [setAverage_eq, smul_eq_mul]
   exact mul_nonneg (inv_nonneg.2 measureReal_nonneg) (setIntegral_nonneg
     (measurableSet_euclidBall x r) fun y _ => hg y)
 
 theorem PR1_T_nonneg (ρ : ℕ → ℝ) {g : (Fin n → ℝ) → ℝ} (hg : ∀ y, 0 ≤ g y) (N : ℕ)
-    (x : Fin n → ℝ) : 0 ≤ PR1_T ρ g N x :=
+    (x : Fin n → ℝ) : 0 ≤ pr1T ρ g N x :=
   (PR1_A_nonneg hg (ρ 0) x).trans (PR1_T_ge ρ g x N 0 (Nat.zero_le N))
 
 /-- Splitting at height `s`: `A_r g ≤ A_r (g 1_{g > s}) + s`. -/
@@ -433,8 +433,8 @@ theorem PR1_A_le_split [Nonempty (Fin n)] {g : (Fin n → ℝ) → ℝ} (hgm : M
     (hgi : ∀ (x : Fin n → ℝ) (r : ℝ), IntegrableOn g (euclidBall x r : Set (Fin n → ℝ)) volume)
     {r : ℝ}
     (hr : 0 < r) {s : ℝ} (hs : 0 ≤ s) (x : Fin n → ℝ) :
-    PR1_A r g x ≤ PR1_A r ({y | s < g y}.indicator g) x + s := by
-  unfold PR1_A
+    pr1A r g x ≤ pr1A r ({y | s < g y}.indicator g) x + s := by
+  unfold pr1A
   set B : Set (Fin n → ℝ) := (euclidBall x r : Set (Fin n → ℝ))
   have hB : MeasurableSet B := measurableSet_euclidBall x r
   have hV : 0 < volume.real B :=
@@ -463,7 +463,7 @@ theorem PR1_T_le_split [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < �
     (hgi : ∀ (x : Fin n → ℝ) (r : ℝ), IntegrableOn g (euclidBall x r : Set (Fin n → ℝ)) volume)
     {s : ℝ}
     (hs : 0 ≤ s) (x : Fin n → ℝ) :
-    ∀ N, PR1_T ρ g N x ≤ PR1_T ρ ({y | s < g y}.indicator g) N x + s
+    ∀ N, pr1T ρ g N x ≤ pr1T ρ ({y | s < g y}.indicator g) N x + s
   | 0 => PR1_A_le_split hgm hgi (hρ 0) hs x
   | N + 1 => by
     change max _ _ ≤ max _ _ + s
@@ -474,13 +474,13 @@ theorem PR1_T_le_split [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < �
 /-- A large average controls the measure of its ball. -/
 theorem PR1_lt_avg [Nonempty (Fin n)] {h : (Fin n → ℝ) → ℝ} (hh0 : ∀ y, 0 ≤ h y)
     (hhm : Measurable h) {x : Fin n → ℝ} {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
-    (hl : s < PR1_A r h x) :
+    (hl : s < pr1A r h x) :
     ENNReal.ofReal s * volume (euclidBall x r : Set (Fin n → ℝ)) ≤
       ∫⁻ y in (euclidBall x r : Set (Fin n → ℝ)), ENNReal.ofReal (h y) := by
   set B : Set (Fin n → ℝ) := (euclidBall x r : Set (Fin n → ℝ))
   have hV : 0 < volume.real B :=
     ENNReal.toReal_pos (PR1_volume_ball_pos x hr).ne' (PR1_volume_ball_ne_top x r)
-  unfold PR1_A at hl
+  unfold pr1A at hl
   rw [setAverage_eq, smul_eq_mul, lt_inv_mul_iff₀ hV,
     integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall hh0)
       hhm.aestronglyMeasurable] at hl
@@ -498,10 +498,10 @@ theorem PR1_lt_avg [Nonempty (Fin n)] {h : (Fin n → ℝ) → ℝ} (hh0 : ∀ y
 theorem PR1_weak11 [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < ρ k)
     {h : (Fin n → ℝ) → ℝ} (hh0 : ∀ y, 0 ≤ h y) (hhm : Measurable h) (N : ℕ) {s : ℝ}
     (hs : 0 < s) :
-    volume {x | s < PR1_T ρ h N x} ≤
+    volume {x | s < pr1T ρ h N x} ≤
       3 ^ n * (ENNReal.ofReal s)⁻¹ * ∫⁻ y, ENNReal.ofReal (h y) := by
-  set S := {x | s < PR1_T ρ h N x}
-  have hex : ∀ x ∈ S, ∃ k, k ≤ N ∧ s < PR1_A (ρ k) h x := by
+  set S := {x | s < pr1T ρ h N x}
+  have hex : ∀ x ∈ S, ∃ k, k ≤ N ∧ s < pr1A (ρ k) h x := by
     intro x hx
     obtain ⟨k, hk, he⟩ := PR1_T_exists ρ h x N
     exact ⟨k, hk, he ▸ hx⟩
@@ -594,7 +594,7 @@ theorem PR1_integrableOn_ball [Nonempty (Fin n)] {p : ℝ} (hp : 1 ≤ p) {g : (
 theorem PR1_strong [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < ρ k) {p : ℝ} (hp : 1 < p)
     {g : (Fin n → ℝ) → ℝ} (hg0 : ∀ y, 0 ≤ g y) (hgm : Measurable g)
     (hg : MemLp g (ENNReal.ofReal p) volume) (N : ℕ) :
-    ∫⁻ x, ENNReal.ofReal (PR1_T ρ g N x ^ p) ≤
+    ∫⁻ x, ENNReal.ofReal (pr1T ρ g N x ^ p) ≤
       ENNReal.ofReal p * 3 ^ n * 2 * ENNReal.ofReal (2 ^ (p - 1) / (p - 1)) *
         ∫⁻ y, ENNReal.ofReal (g y ^ p) := by
   have hp0 : 0 < p := by linarith
@@ -608,7 +608,7 @@ theorem PR1_strong [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < ρ k)
     exact (ENNReal.measurable_ofReal.comp (hgm.comp measurable_snd)).mul
       (ENNReal.measurable_ofReal.comp (measurable_fst.pow_const _))
   -- the pointwise layer bound
-  have hlayer : ∀ t ∈ Ioi (0 : ℝ), volume {x | t < PR1_T ρ g N x} *
+  have hlayer : ∀ t ∈ Ioi (0 : ℝ), volume {x | t < pr1T ρ g N x} *
       ENNReal.ofReal (t ^ (p - 1)) ≤ 3 ^ n * 2 * ∫⁻ y, F t y := by
     intro t ht
     have ht : 0 < t := ht
@@ -619,18 +619,18 @@ theorem PR1_strong [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < ρ k)
       · exact hg0 y
       · exact le_rfl
     have hgtm : Measurable gt := hgm.indicator (measurableSet_lt measurable_const hgm)
-    have hsub : {x | t < PR1_T ρ g N x} ⊆ {x | t / 2 < PR1_T ρ gt N x} := by
+    have hsub : {x | t < pr1T ρ g N x} ⊆ {x | t / 2 < pr1T ρ gt N x} := by
       intro x hx
       have := PR1_T_le_split hρ hgm hgi (by linarith : 0 ≤ t / 2) x N
-      change t / 2 < PR1_T ρ gt N x
-      have hx' : t < PR1_T ρ g N x := hx
+      change t / 2 < pr1T ρ gt N x
+      have hx' : t < pr1T ρ g N x := hx
       linarith
     have hw := PR1_weak11 hρ hgt0 hgtm N (by linarith : 0 < t / 2)
     have hF : ∀ y, ENNReal.ofReal (gt y) * ENNReal.ofReal (t ^ (p - 2)) = F t y := by
       intro y
       simp only [F, gt, indicator, mem_ofPred_eq]
       split_ifs <;> simp
-    calc volume {x | t < PR1_T ρ g N x} * ENNReal.ofReal (t ^ (p - 1))
+    calc volume {x | t < pr1T ρ g N x} * ENNReal.ofReal (t ^ (p - 1))
         ≤ 3 ^ n * (ENNReal.ofReal (t / 2))⁻¹ * (∫⁻ y, ENNReal.ofReal (gt y)) *
             ENNReal.ofReal (t ^ (p - 1)) := by
           gcongr
@@ -665,8 +665,8 @@ theorem PR1_strong [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < ρ k)
       ring_nf
     rw [this, Real.rpow_one]
     ring
-  calc ∫⁻ x, ENNReal.ofReal (PR1_T ρ g N x ^ p)
-      = ENNReal.ofReal p * ∫⁻ t in Ioi 0, volume {x | t < PR1_T ρ g N x} *
+  calc ∫⁻ x, ENNReal.ofReal (pr1T ρ g N x ^ p)
+      = ENNReal.ofReal p * ∫⁻ t in Ioi 0, volume {x | t < pr1T ρ g N x} *
           ENNReal.ofReal (t ^ (p - 1)) :=
         lintegral_rpow_eq_lintegral_meas_lt_mul volume
           (Eventually.of_forall (PR1_T_nonneg ρ hg0 N))
@@ -713,26 +713,26 @@ theorem PR1_integrableOn_ball' [Nonempty (Fin n)] {E : Type*} [NormedAddCommGrou
 /-- The norm of an average is at most the average of the norm. -/
 theorem PR1_norm_avg_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (H : (Fin n → ℝ) → E) (x : Fin n → ℝ) (r : ℝ) :
-    ‖⨍ y in (euclidBall x r : Set (Fin n → ℝ)), H y‖ ≤ PR1_A r (fun y => ‖H y‖) x := by
-  unfold PR1_A
+    ‖⨍ y in (euclidBall x r : Set (Fin n → ℝ)), H y‖ ≤ pr1A r (fun y => ‖H y‖) x := by
+  unfold pr1A
   rw [setAverage_eq, setAverage_eq, norm_smul, smul_eq_mul, Real.norm_eq_abs,
     abs_of_nonneg (inv_nonneg.2 measureReal_nonneg)]
   exact mul_le_mul_of_nonneg_left (norm_integral_le_integral_norm _)
     (inv_nonneg.2 measureReal_nonneg)
 
 /-- Averages are monotone in an a.e. larger locally integrable integrand. -/
-theorem PR1_A_mono [Nonempty (Fin n)] {g₁ g₂ : (Fin n → ℝ) → ℝ} (h : ∀ᵐ y, g₁ y ≤ g₂ y)
+theorem PR1_A_mono {g₁ g₂ : (Fin n → ℝ) → ℝ} (h : ∀ᵐ y, g₁ y ≤ g₂ y)
     (h₁ : ∀ (x : Fin n → ℝ) (r : ℝ), IntegrableOn g₁ (euclidBall x r : Set (Fin n → ℝ)) volume)
     (h₂ : ∀ (x : Fin n → ℝ) (r : ℝ), IntegrableOn g₂ (euclidBall x r : Set (Fin n → ℝ)) volume)
-    (r : ℝ) (x : Fin n → ℝ) : PR1_A r g₁ x ≤ PR1_A r g₂ x := by
-  unfold PR1_A
+    (r : ℝ) (x : Fin n → ℝ) : pr1A r g₁ x ≤ pr1A r g₂ x := by
+  unfold pr1A
   rw [setAverage_eq, setAverage_eq, smul_eq_mul, smul_eq_mul]
   exact mul_le_mul_of_nonneg_left (setIntegral_mono_ae (h₁ x r) (h₂ x r) h)
     (inv_nonneg.2 measureReal_nonneg)
 
 theorem PR1_A_congr {g₁ g₂ : (Fin n → ℝ) → ℝ} (h : g₁ =ᵐ[volume] g₂) (r : ℝ)
-    (x : Fin n → ℝ) : PR1_A r g₁ x = PR1_A r g₂ x := by
-  unfold PR1_A
+    (x : Fin n → ℝ) : pr1A r g₁ x = pr1A r g₂ x := by
+  unfold pr1A
   rw [setAverage_eq, setAverage_eq, setIntegral_congr_ae (measurableSet_euclidBall x r)
     (h.mono fun y hy _ => hy)]
 
@@ -740,12 +740,12 @@ theorem PR1_T_mono [Nonempty (Fin n)] (ρ : ℕ → ℝ) {g₁ g₂ : (Fin n →
     (h : ∀ᵐ y, g₁ y ≤ g₂ y)
     (h₁ : ∀ (x : Fin n → ℝ) (r : ℝ), IntegrableOn g₁ (euclidBall x r : Set (Fin n → ℝ)) volume)
     (h₂ : ∀ (x : Fin n → ℝ) (r : ℝ), IntegrableOn g₂ (euclidBall x r : Set (Fin n → ℝ)) volume)
-    (x : Fin n → ℝ) : ∀ N, PR1_T ρ g₁ N x ≤ PR1_T ρ g₂ N x
+    (x : Fin n → ℝ) : ∀ N, pr1T ρ g₁ N x ≤ pr1T ρ g₂ N x
   | 0 => PR1_A_mono h h₁ h₂ _ x
   | N + 1 => max_le_max (PR1_T_mono ρ h h₁ h₂ x N) (PR1_A_mono h h₁ h₂ _ x)
 
 theorem PR1_T_congr (ρ : ℕ → ℝ) {g₁ g₂ : (Fin n → ℝ) → ℝ} (h : g₁ =ᵐ[volume] g₂)
-    (x : Fin n → ℝ) : ∀ N, PR1_T ρ g₁ N x = PR1_T ρ g₂ N x
+    (x : Fin n → ℝ) : ∀ N, pr1T ρ g₁ N x = pr1T ρ g₂ N x
   | 0 => PR1_A_congr h _ x
   | N + 1 => by
     change max _ _ = max _ _
@@ -755,7 +755,7 @@ theorem PR1_T_congr (ρ : ℕ → ℝ) {g₁ g₂ : (Fin n → ℝ) → ℝ} (h 
 theorem PR1_T_memLp [Nonempty (Fin n)] {ρ : ℕ → ℝ} (hρ : ∀ k, 0 < ρ k) {p : ℝ} (hp : 1 < p)
     {g : (Fin n → ℝ) → ℝ} (hg0 : ∀ y, 0 ≤ g y) (hgm : Measurable g)
     (hg : MemLp g (ENNReal.ofReal p) volume) (N : ℕ) :
-    MemLp (PR1_T ρ g N) (ENNReal.ofReal p) volume := by
+    MemLp (pr1T ρ g N) (ENNReal.ofReal p) volume := by
   have hp0 : 0 < p := by linarith
   refine PR1_memLp_of_lintegral hp0 (PR1_T_nonneg ρ hg0 N)
     (PR1_T_measurable ρ hgm.stronglyMeasurable N).aestronglyMeasurable
@@ -785,33 +785,33 @@ namespace PLaplace.Capacity
 variable {n : ℕ}
 
 /-- A whole-space jet: value and Euclidean gradient in `Lᵖ` with the weak-gradient identity. -/
-def PR1_J (p : ℝ) (v : (Fin n → ℝ) → ℝ) (H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)) : Prop :=
+def pr1J (p : ℝ) (v : (Fin n → ℝ) → ℝ) (H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)) : Prop :=
   MemLp v (ENNReal.ofReal p) volume ∧ MemLp H (ENNReal.ofReal p) volume ∧
     HasWeakGradient (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) v (fun x i => H x i)
 
-theorem PR1_J_elem {p : ℝ} [Fact (1 ≤ p)]
+theorem PR1_J_elem {p : ℝ}
     (a : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
-    PR1_J p (⇑a.value) (⇑a.grad) :=
+    pr1J p (⇑a.value) (⇑a.grad) :=
   ⟨(Lp.memLp a.value).mono_measure PR1_restrict_top.symm.le,
     (Lp.memLp a.grad).mono_measure PR1_restrict_top.symm.le, PR1_jet a⟩
 
 /-- The element of a jet. -/
-noncomputable def PR1_Jmk {p : ℝ} [Fact (1 ≤ p)] {v : (Fin n → ℝ) → ℝ}
-    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : PR1_J p v H) :
+noncomputable def pr1Jmk {p : ℝ} {v : (Fin n → ℝ) → ℝ}
+    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : pr1J p v H) :
     SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p :=
-  PR1_mk (by rw [PR1_restrict_top]; exact h.1) (by rw [PR1_restrict_top]; exact h.2.1) h.2.2
+  pr1Mk (by rw [PR1_restrict_top]; exact h.1) (by rw [PR1_restrict_top]; exact h.2.1) h.2.2
 
-theorem PR1_Jmk_value {p : ℝ} [Fact (1 ≤ p)] {v : (Fin n → ℝ) → ℝ}
-    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : PR1_J p v H) :
-    (PR1_Jmk h).value =ᵐ[volume] v := PR1_mk_value _ _ _
+theorem PR1_Jmk_value {p : ℝ} {v : (Fin n → ℝ) → ℝ}
+    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : pr1J p v H) :
+    (pr1Jmk h).value =ᵐ[volume] v := PR1_mk_value _ _ _
 
-theorem PR1_Jmk_grad {p : ℝ} [Fact (1 ≤ p)] {v : (Fin n → ℝ) → ℝ}
-    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : PR1_J p v H) :
-    (PR1_Jmk h).grad =ᵐ[volume] H := PR1_mk_grad _ _ _
+theorem PR1_Jmk_grad {p : ℝ} {v : (Fin n → ℝ) → ℝ}
+    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : pr1J p v H) :
+    (pr1Jmk h).grad =ᵐ[volume] H := PR1_mk_grad _ _ _
 
 theorem PR1_J_add {p : ℝ} {v₁ v₂ : (Fin n → ℝ) → ℝ}
-    {H₁ H₂ : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h₁ : PR1_J p v₁ H₁)
-    (h₂ : PR1_J p v₂ H₂) : PR1_J p (fun x => v₁ x + v₂ x) (fun x => H₁ x + H₂ x) := by
+    {H₁ H₂ : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h₁ : pr1J p v₁ H₁)
+    (h₂ : pr1J p v₂ H₂) : pr1J p (fun x => v₁ x + v₂ x) (fun x => H₁ x + H₂ x) := by
   refine ⟨h₁.1.add h₂.1, h₁.2.1.add h₂.2.1, ?_⟩
   intro i φ hφ hc hs
   obtain ⟨a₁, b₁, c₁⟩ := h₁.2.2 i φ hφ hc hs
@@ -826,8 +826,8 @@ theorem PR1_J_add {p : ℝ} {v₁ v₂ : (Fin n → ℝ) → ℝ}
     ring
 
 theorem PR1_J_smul {p : ℝ} {v : (Fin n → ℝ) → ℝ}
-    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : PR1_J p v H) (c : ℝ) :
-    PR1_J p (fun x => c * v x) (fun x => c • H x) := by
+    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : pr1J p v H) (c : ℝ) :
+    pr1J p (fun x => c * v x) (fun x => c • H x) := by
   refine ⟨h.1.const_mul c, h.2.1.const_smul c, ?_⟩
   intro i φ hφ hc hs
   obtain ⟨a, b, e⟩ := h.2.2 i φ hφ hc hs
@@ -839,8 +839,8 @@ theorem PR1_J_smul {p : ℝ} {v : (Fin n → ℝ) → ℝ}
     ring
 
 theorem PR1_J_congr {p : ℝ} {v v' : (Fin n → ℝ) → ℝ}
-    {H H' : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : PR1_J p v H) (hv : v = v')
-    (hH : H = H') : PR1_J p v' H' := hv ▸ hH ▸ h
+    {H H' : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : pr1J p v H) (hv : v = v')
+    (hH : H = H') : pr1J p v' H' := hv ▸ hH ▸ h
 
 theorem PR1_lipschitz_abs : LipschitzWith 1 (fun s : ℝ => |s|) :=
   LipschitzWith.of_dist_le_mul fun a b => by
@@ -849,8 +849,8 @@ theorem PR1_lipschitz_abs : LipschitzWith 1 (fun s : ℝ => |s|) :=
 
 /-- The absolute value of a jet (the Lipschitz chain rule). -/
 theorem PR1_J_abs {p : ℝ} (hp : 1 ≤ p) {v : (Fin n → ℝ) → ℝ}
-    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : PR1_J p v H) :
-    PR1_J p (fun x => |v x|) (fun x => deriv (fun s : ℝ => |s|) (v x) • H x) := by
+    {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h : pr1J p v H) :
+    pr1J p (fun x => |v x|) (fun x => deriv (fun s : ℝ => |s|) (v x) • H x) := by
   have hG : MemLp (fun x => WithLp.ofLp (H x)) (ENNReal.ofReal p) volume :=
     (PiLp.lipschitzWith_ofLp 2 _).comp_memLp (by simp) h.2.1
   have hv' : MemLp v (ENNReal.ofReal p)
@@ -902,11 +902,11 @@ theorem PR1_norm_comb_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
 
 /-- The maximum of two jets, with the gradient bounded by the larger gradient. -/
 theorem PR1_J_max {p : ℝ} (hp : 1 ≤ p) {v₁ v₂ : (Fin n → ℝ) → ℝ}
-    {H₁ H₂ : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h₁ : PR1_J p v₁ H₁)
-    (h₂ : PR1_J p v₂ H₂) :
-    ∃ H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n), PR1_J p (fun x => max (v₁ x) (v₂ x)) H ∧
+    {H₁ H₂ : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} (h₁ : pr1J p v₁ H₁)
+    (h₂ : pr1J p v₂ H₂) :
+    ∃ H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n), pr1J p (fun x => max (v₁ x) (v₂ x)) H ∧
       ∀ x, ‖H x‖ ≤ max ‖H₁ x‖ ‖H₂ x‖ := by
-  have hsub : PR1_J p (fun x => v₁ x + -1 * v₂ x) (fun x => H₁ x + (-1 : ℝ) • H₂ x) :=
+  have hsub : pr1J p (fun x => v₁ x + -1 * v₂ x) (fun x => H₁ x + (-1 : ℝ) • H₂ x) :=
     PR1_J_add h₁ (PR1_J_smul h₂ (-1))
   have habs := PR1_J_abs hp hsub
   have hsum := PR1_J_smul (PR1_J_add (PR1_J_add h₁ h₂) habs) (1 / 2)
@@ -961,9 +961,9 @@ theorem PR1_avg_apply {H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)} {x : 
   exact ((EuclideanSpace.proj (𝕜 := ℝ) i).integral_comp_comm hH).symm
 
 /-- The fixed-radius average of an element is a jet. -/
-theorem PR1_J_avg [Nonempty (Fin n)] {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
+theorem PR1_J_avg [Nonempty (Fin n)] {p : ℝ} (hp : 1 < p)
     (b : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) {r : ℝ} (hr : 0 < r) :
-    PR1_J p (PR1_A r ⇑b.value)
+    pr1J p (pr1A r ⇑b.value)
       (fun x : Fin n → ℝ => ⨍ y in (euclidBall x r : Set (Fin n → ℝ)), b.grad y) := by
   obtain ⟨hu, hG, hw⟩ := PR1_J_elem b
   refine ⟨PR1_avg_memLp hp (Lp.stronglyMeasurable _) hu hr,
@@ -983,8 +983,8 @@ theorem PR1_J_avg [Nonempty (Fin n)] {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
 finite maximal function of the gradient norm. -/
 theorem PR1_J_T [Nonempty (Fin n)] {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p) {ρ : ℕ → ℝ}
     (hρ : ∀ k, 0 < ρ k) (b : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
-    ∀ N, ∃ H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n), PR1_J p (PR1_T ρ ⇑b.value N) H ∧
-      ∀ x, ‖H x‖ ≤ PR1_T ρ (fun y => ‖b.grad y‖) N x
+    ∀ N, ∃ H : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n), pr1J p (pr1T ρ ⇑b.value N) H ∧
+      ∀ x, ‖H x‖ ≤ pr1T ρ (fun y => ‖b.grad y‖) N x
   | 0 => ⟨_, PR1_J_avg hp b (hρ 0), fun x => PR1_norm_avg_le _ x _⟩
   | N + 1 => by
     obtain ⟨H, hJ, hH⟩ := PR1_J_T hp hρ b N
@@ -1005,16 +1005,16 @@ variable {n : ℕ}
 
 theorem PR1_lt_A_iff [Nonempty (Fin n)] {f : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ} {r t : ℝ}
     (hr : 0 < r) :
-    t < PR1_A r f x ↔ t * volume.real (euclidBall x r : Set (Fin n → ℝ)) <
+    t < pr1A r f x ↔ t * volume.real (euclidBall x r : Set (Fin n → ℝ)) <
       ∫ y in (euclidBall x r : Set (Fin n → ℝ)), f y := by
   have hV : 0 < volume.real (euclidBall x r : Set (Fin n → ℝ)) :=
     ENNReal.toReal_pos (PR1_volume_ball_pos x hr).ne' (PR1_volume_ball_ne_top x r)
-  unfold PR1_A
+  unfold pr1A
   rw [setAverage_eq, smul_eq_mul, lt_inv_mul_iff₀ hV, mul_comm]
 
 /-- Continuity from below in the radius: a strict lower bound for the integral over a ball
 persists on a slightly smaller ball. -/
-theorem PR1_radius_below [Nonempty (Fin n)] {f : (Fin n → ℝ) → ℝ}
+theorem PR1_radius_below {f : (Fin n → ℝ) → ℝ}
     (hfi : ∀ (x : Fin n → ℝ) (r : ℝ), IntegrableOn f (euclidBall x r : Set (Fin n → ℝ)) volume)
     {x : Fin n → ℝ} {r c : ℝ} (hr : 0 < r)
     (h : c < ∫ y in (euclidBall x r : Set (Fin n → ℝ)), f y) :
@@ -1062,7 +1062,7 @@ theorem PR1_radius_below [Nonempty (Fin n)] {f : (Fin n → ℝ) → ℝ}
 /-- The superlevel set of the maximal function is open. -/
 theorem PR1_isOpen_superlevel [Nonempty (Fin n)] {f : (Fin n → ℝ) → ℝ} (hf0 : ∀ y, 0 ≤ f y)
     (hfi : ∀ (x : Fin n → ℝ) (r : ℝ), IntegrableOn f (euclidBall x r : Set (Fin n → ℝ)) volume)
-    (t : ℝ) : IsOpen {x : Fin n → ℝ | ∃ r : ℝ, 0 < r ∧ t < PR1_A r f x} := by
+    (t : ℝ) : IsOpen {x : Fin n → ℝ | ∃ r : ℝ, 0 < r ∧ t < pr1A r f x} := by
   rw [isOpen_iff_mem_nhds]
   rintro x ⟨r, hr, hx⟩
   rw [PR1_lt_A_iff hr] at hx
@@ -1088,15 +1088,15 @@ theorem PR1_isOpen_superlevel [Nonempty (Fin n)] {f : (Fin n → ℝ) → ℝ} (
     _ < r := by linarith
 
 /-- An enumeration of the rationals. -/
-noncomputable def PR1_q : ℕ → ℚ := Classical.choose (exists_surjective_nat ℚ)
+noncomputable def pr1Q : ℕ → ℚ := Classical.choose (exists_surjective_nat ℚ)
 
-theorem PR1_q_surj : Function.Surjective PR1_q := Classical.choose_spec (exists_surjective_nat ℚ)
+theorem PR1_q_surj : Function.Surjective pr1Q := Classical.choose_spec (exists_surjective_nat ℚ)
 
 /-- Positive rational radii; every positive rational occurs. -/
-noncomputable def PR1_ρ (m : ℕ) : ℝ := if 0 < PR1_q m then (PR1_q m : ℝ) else 1
+noncomputable def pr1Ρ (m : ℕ) : ℝ := if 0 < pr1Q m then (pr1Q m : ℝ) else 1
 
-theorem PR1_ρ_pos (m : ℕ) : 0 < PR1_ρ m := by
-  unfold PR1_ρ
+theorem PR1_ρ_pos (m : ℕ) : 0 < pr1Ρ m := by
+  unfold pr1Ρ
   split_ifs with h
   · exact_mod_cast h
   · exact one_pos
@@ -1104,15 +1104,15 @@ theorem PR1_ρ_pos (m : ℕ) : 0 < PR1_ρ m := by
 /-- Rational radii suffice for the superlevel set. -/
 theorem PR1_exists_rat [Nonempty (Fin n)] {f : (Fin n → ℝ) → ℝ} (hf0 : ∀ y, 0 ≤ f y)
     (hfi : ∀ (x : Fin n → ℝ) (r : ℝ), IntegrableOn f (euclidBall x r : Set (Fin n → ℝ)) volume)
-    {x : Fin n → ℝ} {t r : ℝ} (ht : 0 < t) (hr : 0 < r) (h : t < PR1_A r f x) :
-    ∃ m, t < PR1_A (PR1_ρ m) f x := by
+    {x : Fin n → ℝ} {t r : ℝ} (ht : 0 < t) (hr : 0 < r) (h : t < pr1A r f x) :
+    ∃ m, t < pr1A (pr1Ρ m) f x := by
   rw [PR1_lt_A_iff hr] at h
   obtain ⟨r', hr', hr'r, h'⟩ := PR1_radius_below hfi hr h
   obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn hr'r
   obtain ⟨m, hm⟩ := PR1_q_surj q
   have hq0 : (0 : ℚ) < q := by exact_mod_cast hr'.trans hq1
-  have hρ : PR1_ρ m = q := by
-    unfold PR1_ρ
+  have hρ : pr1Ρ m = q := by
+    unfold pr1Ρ
     simp [hm, hq0]
   refine ⟨m, ?_⟩
   rw [hρ, PR1_lt_A_iff (hr'.trans hq1)]
@@ -1139,7 +1139,7 @@ namespace PLaplace.Capacity
 variable {n : ℕ}
 
 /-- The value map `W^{1,p}(ℝⁿ) → Lᵖ` as a continuous linear map. -/
-@[expose] noncomputable def PR1_valueCLM (p : ℝ) [Fact (1 ≤ p)] :
+@[expose] noncomputable def pr1ValueCLM (p : ℝ) [Fact (1 ≤ p)] :
     SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p →L[ℝ]
       Lp ℝ (ENNReal.ofReal p)
         (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))) :=
@@ -1150,7 +1150,7 @@ variable {n : ℕ}
 
 theorem PR1_valueCLM_apply {p : ℝ} [Fact (1 ≤ p)]
     (a : SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p) :
-    PR1_valueCLM p a = a.value := rfl
+    pr1ValueCLM p a = a.value := rfl
 
 /-- Integration of the value over a set of finite measure is a continuous functional. -/
 theorem PR1_exists_functional {p : ℝ} [Fact (1 ≤ p)] {A : Set (Fin n → ℝ)}
@@ -1165,7 +1165,7 @@ theorem PR1_exists_functional {p : ℝ} [Fact (1 ≤ p)] {A : Set (Fin n → ℝ
     exact hμA
   set g := indicatorConstLp (ENNReal.ofReal p).conjExponent hA hμA' (1 : ℝ)
   refine ⟨(((ContinuousLinearMap.mul ℝ ℝ).lpPairing _ (ENNReal.ofReal p)
-    (ENNReal.ofReal p).conjExponent).flip g).comp (PR1_valueCLM p), fun a => ?_⟩
+    (ENNReal.ofReal p).conjExponent).flip g).comp (pr1ValueCLM p), fun a => ?_⟩
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
     ContinuousLinearMap.lpPairing_eq_integral, PR1_valueCLM_apply, ← integral_indicator hA]
   have hg := indicatorConstLp_coeFn (p := (ENNReal.ofReal p).conjExponent) (hs := hA)
@@ -1287,7 +1287,7 @@ theorem capacity_maximal_superlevel_le {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1
   have hgi := PR1_integrableOn_ball hp.le hgLp
   -- the element `|w|`
   have hJb := PR1_J_abs hp.le (PR1_J_elem w)
-  set b := PR1_Jmk hJb with hb
+  set b := pr1Jmk hJb with hb
   have hbv : (⇑b.value) =ᵐ[volume] f := PR1_Jmk_value hJb
   have hbg : ∀ᵐ y ∂volume, ‖b.grad y‖ ≤ g y := by
     filter_upwards [PR1_Jmk_grad hJb] with y hy
@@ -1300,18 +1300,18 @@ theorem capacity_maximal_superlevel_le {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1
   -- the finite maxima of the averages, as elements
   choose H hJ hH using PR1_J_T hp PR1_ρ_pos b
   set m : ℕ → SobolevSpace (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) p :=
-    fun N => PR1_Jmk (hJ N) with hm
-  have hmv : ∀ N, (⇑(m N).value) =ᵐ[volume] PR1_T PR1_ρ f N := fun N => by
+    fun N => pr1Jmk (hJ N) with hm
+  have hmv : ∀ N, (⇑(m N).value) =ᵐ[volume] pr1T pr1Ρ f N := fun N => by
     filter_upwards [PR1_Jmk_value (hJ N)] with x hx
     rw [hx, PR1_T_congr _ hbv x N]
   have hbound : ∀ N, ENNReal.ofReal (‖m N‖ ^ p) ≤ K * ENNReal.ofReal (‖w‖ ^ p) := by
     intro N
-    have h1 : ∫⁻ x, ‖(m N).value x‖ₑ ^ p = ∫⁻ x, ENNReal.ofReal (PR1_T PR1_ρ f N x ^ p) := by
+    have h1 : ∫⁻ x, ‖(m N).value x‖ₑ ^ p = ∫⁻ x, ENNReal.ofReal (pr1T pr1Ρ f N x ^ p) := by
       rw [PR1_lintegral_enorm_rpow hp0]
       refine lintegral_congr_ae ?_
       filter_upwards [hmv N] with x hx
       rw [hx, Real.norm_of_nonneg (PR1_T_nonneg _ hf0 N x)]
-    have h2 : ∫⁻ x, ‖(m N).grad x‖ₑ ^ p ≤ ∫⁻ x, ENNReal.ofReal (PR1_T PR1_ρ g N x ^ p) := by
+    have h2 : ∫⁻ x, ‖(m N).grad x‖ₑ ^ p ≤ ∫⁻ x, ENNReal.ofReal (pr1T pr1Ρ g N x ^ p) := by
       rw [PR1_lintegral_enorm_rpow hp0]
       refine lintegral_mono_ae ?_
       filter_upwards [PR1_Jmk_grad (hJ N)] with x hx
@@ -1375,27 +1375,27 @@ theorem capacity_maximal_superlevel_le {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1
   have hEo : IsOpen {x : Fin n → ℝ | ∃ r : ℝ, 0 < r ∧
       t < ⨍ y in (euclidBall x r : Set (Fin n → ℝ)), |w.value y|} :=
     PR1_isOpen_superlevel hf0 hfi t
-  have hVm : ∀ j, MeasurableSet {x | t < PR1_A (PR1_ρ j) f x} := fun j =>
+  have hVm : ∀ j, MeasurableSet {x | t < pr1A (pr1Ρ j) f x} := fun j =>
     measurableSet_lt measurable_const
       (PR1_A_stronglyMeasurable hfm.stronglyMeasurable _).measurable
-  have hzsv : ∀ N, ∀ᵐ x ∂volume, (zs N).value x = t⁻¹ * PR1_T PR1_ρ f N x := by
+  have hzsv : ∀ N, ∀ᵐ x ∂volume, (zs N).value x = t⁻¹ * pr1T pr1Ρ f N x := by
     intro N
     have h1 : (zs N).value = t⁻¹ • (m N).value := by
-      change PR1_valueCLM p (t⁻¹ • m N) = t⁻¹ • PR1_valueCLM p (m N)
+      change pr1ValueCLM p (t⁻¹ • m N) = t⁻¹ • pr1ValueCLM p (m N)
       exact map_smul _ _ _
     have h2 := Lp.coeFn_smul t⁻¹ (m N).value
     simp only [TopologicalSpace.Opens.coe_top, Measure.restrict_univ] at h2
     filter_upwards [h2, hmv N] with x hx hx'
     rw [h1, hx, Pi.smul_apply, hx', smul_eq_mul]
-  have hV1 : ∀ j, ∀ᵐ x ∂volume, x ∈ {x | t < PR1_A (PR1_ρ j) f x} → 1 ≤ z.value x := by
+  have hV1 : ∀ j, ∀ᵐ x ∂volume, x ∈ {x | t < pr1A (pr1Ρ j) f x} → 1 ≤ z.value x := by
     intro j
     refine PR1_ae_ge_one_of_weak hp hzk (hVm j) ?_
     filter_upwards [eventually_ge_atTop j] with i hi
     filter_upwards [hzsv (k i)] with x hx hxV
     rw [hx]
-    have hT : PR1_A (PR1_ρ j) f x ≤ PR1_T PR1_ρ f (k i) x :=
+    have hT : pr1A (pr1Ρ j) f x ≤ pr1T pr1Ρ f (k i) x :=
       PR1_T_ge _ _ x _ j (hi.trans (hk.id_le i))
-    have hxV' : t < PR1_A (PR1_ρ j) f x := hxV
+    have hxV' : t < pr1A (pr1Ρ j) f x := hxV
     rw [le_inv_mul_iff₀ ht]
     linarith
   have hae : ∀ᵐ x ∂(volume.restrict {x : Fin n → ℝ | ∃ r : ℝ, 0 < r ∧

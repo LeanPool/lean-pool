@@ -138,6 +138,7 @@ private theorem flux_memLp [IsFiniteMeasure mΩ] {a : X → X → X}
   simpa only [Pi.add_apply, norm_len] using
     (norm_le_len (a x (G x))).trans ((hx (G x)).trans (Real.le_norm_self _))
 
+omit [Fact (1 ≤ p)] in
 private theorem selects_congr (hp : 2 < p) (hpn : p < n) (a : X → X → X)
     {U : ℕ → W} {u v : X → ℝ}
     (hu : Selects Ω hΩb p hp hpn a U u) (he : u =ᵐ[mΩ] v) :

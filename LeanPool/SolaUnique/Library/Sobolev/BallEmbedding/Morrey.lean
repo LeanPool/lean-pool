@@ -99,10 +99,10 @@ theorem E4_volume_lenBall (hn : 0 < n) :
       EuclideanSpace.volume_closedBall, Fintype.card_fin]
 
 /-- The Euclidean length of the classical gradient. -/
-noncomputable def E4_gradLen (u : (Fin n → ℝ) → ℝ) (w : Fin n → ℝ) : ℝ :=
+noncomputable def e4GradLen (u : (Fin n → ℝ) → ℝ) (w : Fin n → ℝ) : ℝ :=
   len (fun i => fderiv ℝ u w (Pi.single i 1))
 
-theorem E4_measurable_gradLen (u : (Fin n → ℝ) → ℝ) : Measurable (E4_gradLen u) := by
+theorem E4_measurable_gradLen (u : (Fin n → ℝ) → ℝ) : Measurable (e4GradLen u) := by
   have h : Measurable fun w => (fun i => fderiv ℝ u w (Pi.single i (1 : ℝ))) :=
     Measurable.of_eval fun i => measurable_fderiv_apply_const ℝ u _
   exact PLaplace.continuous_len.measurable.comp h
@@ -112,7 +112,7 @@ theorem E4_enorm_sub_le {U : Set (Fin n → ℝ)} (hU : IsOpen U) {u : (Fin n �
     (hu : ContDiffOn ℝ 1 u U) {x z : Fin n → ℝ}
     (hseg : ∀ t ∈ Icc (0 : ℝ) 1, x + t • (z - x) ∈ U) :
     ‖u x - u z‖ₑ ≤
-      (∫⁻ t in Ioc (0 : ℝ) 1, ‖E4_gradLen u (x + t • (z - x))‖ₑ) * ‖len (z - x)‖ₑ := by
+      (∫⁻ t in Ioc (0 : ℝ) 1, ‖e4GradLen u (x + t • (z - x))‖ₑ) * ‖len (z - x)‖ₑ := by
   have hd : ∀ t ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun t : ℝ => u (x + t • (z - x)))
       (fderiv ℝ u (x + t • (z - x)) (z - x)) t := by
     intro t ht
@@ -137,7 +137,7 @@ theorem E4_enorm_sub_le {U : Set (Fin n → ℝ)} (hU : IsOpen U) {u : (Fin n �
   refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono fun t => ?_)
   rw [← eNorm_mul, Real.eNorm_eq_ofReal_abs, Real.eNorm_eq_ofReal_abs]
   refine ENNReal.ofReal_le_ofReal ?_
-  unfold E4_gradLen
+  unfold e4GradLen
   rw [abs_of_nonneg (mul_nonneg (PLaplace.len_nonneg _) (PLaplace.len_nonneg _))]
   exact E4_abs_clm_le _ _
 
@@ -201,26 +201,26 @@ theorem E4_core {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0∞}
     ∫⁻ z in S, ‖u x - u z‖ₑ ≤
       ENNReal.ofReal (d ^ (1 + (n : ℝ) * (1 - 1 / r))) * κ ^ (1 - 1 / r) *
         ENNReal.ofReal (1 / (1 - (n : ℝ) / r)) *
-        eLpNorm (E4_gradLen u) (ENNReal.ofReal r) (volume.restrict U) := by
-  have hg : Measurable (E4_gradLen u) := E4_measurable_gradLen u
+        eLpNorm (e4GradLen u) (ENNReal.ofReal r) (volume.restrict U) := by
+  have hg : Measurable (e4GradLen u) := E4_measurable_gradLen u
   have hr0 : 0 < r := by linarith
   have hq : 0 ≤ 1 - 1 / r := by rw [sub_nonneg, div_le_one hr0]; linarith
   have step1 : ∫⁻ z in S, ‖u x - u z‖ₑ ≤
-      (∫⁻ z in S, ∫⁻ t in Ioc (0 : ℝ) 1, ‖E4_gradLen u (x + t • (z - x))‖ₑ) *
+      (∫⁻ z in S, ∫⁻ t in Ioc (0 : ℝ) 1, ‖e4GradLen u (x + t • (z - x))‖ₑ) *
         ENNReal.ofReal d := by
     rw [← lintegral_mul_const' _ _ ENNReal.ofReal_ne_top]
     refine setLIntegral_mono' hS fun z hz => (E4_enorm_sub_le hU hu (hseg z hz)).trans ?_
     gcongr
     rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (PLaplace.len_nonneg _)]
     exact ENNReal.ofReal_le_ofReal (hSd z hz)
-  have hmeas : Measurable (fun p : (Fin n → ℝ) × ℝ => ‖E4_gradLen u (x + p.2 • (p.1 - x))‖ₑ) :=
+  have hmeas : Measurable (fun p : (Fin n → ℝ) × ℝ => ‖e4GradLen u (x + p.2 • (p.1 - x))‖ₑ) :=
     (hg.comp (by fun_prop : Continuous fun p : (Fin n → ℝ) × ℝ =>
       x + p.2 • (p.1 - x)).measurable).eNorm
-  have step2 : ∫⁻ z in S, ∫⁻ t in Ioc (0 : ℝ) 1, ‖E4_gradLen u (x + t • (z - x))‖ₑ =
-      ∫⁻ t in Ioc (0 : ℝ) 1, ∫⁻ z in S, ‖E4_gradLen u (x + t • (z - x))‖ₑ :=
+  have step2 : ∫⁻ z in S, ∫⁻ t in Ioc (0 : ℝ) 1, ‖e4GradLen u (x + t • (z - x))‖ₑ =
+      ∫⁻ t in Ioc (0 : ℝ) 1, ∫⁻ z in S, ‖e4GradLen u (x + t • (z - x))‖ₑ :=
     lintegral_lintegral_swap hmeas.aemeasurable
-  have step3 : ∀ t ∈ Ioc (0 : ℝ) 1, ∫⁻ z in S, ‖E4_gradLen u (x + t • (z - x))‖ₑ ≤
-      eLpNorm (E4_gradLen u) (ENNReal.ofReal r) (volume.restrict U) * κ ^ (1 - 1 / r) *
+  have step3 : ∀ t ∈ Ioc (0 : ℝ) 1, ∫⁻ z in S, ‖e4GradLen u (x + t • (z - x))‖ₑ ≤
+      eLpNorm (e4GradLen u) (ENNReal.ofReal r) (volume.restrict U) * κ ^ (1 - 1 / r) *
         ENNReal.ofReal (d ^ ((n : ℝ) * (1 - 1 / r))) *
         ENNReal.ofReal (t ^ (-((n : ℝ) / r))) := by
     intro t ht
@@ -234,22 +234,22 @@ theorem E4_core {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0∞}
       change len (x + t • (z - x) - x) ≤ t * d
       rw [add_sub_cancel_left, E4_len_smul, abs_of_pos ht.1]
       exact mul_le_mul_of_nonneg_left (hSd z hz) ht.1.le
-    calc ∫⁻ z in S, ‖E4_gradLen u (x + t • (z - x))‖ₑ
-        = ∫⁻ z in S, A.indicator (fun w => ‖E4_gradLen u w‖ₑ) (x + t • (z - x)) :=
+    calc ∫⁻ z in S, ‖e4GradLen u (x + t • (z - x))‖ₑ
+        = ∫⁻ z in S, A.indicator (fun w => ‖e4GradLen u w‖ₑ) (x + t • (z - x)) :=
           setLIntegral_congr_fun hS fun z hz =>
-            (indicator_of_mem (hmem z hz) (fun w => ‖E4_gradLen u w‖ₑ)).symm
-      _ ≤ ∫⁻ z, A.indicator (fun w => ‖E4_gradLen u w‖ₑ) (x + t • (z - x)) :=
+            (indicator_of_mem (hmem z hz) (fun w => ‖e4GradLen u w‖ₑ)).symm
+      _ ≤ ∫⁻ z, A.indicator (fun w => ‖e4GradLen u w‖ₑ) (x + t • (z - x)) :=
           setLIntegral_le_lintegral _ _
-      _ = ENNReal.ofReal ((t ^ n)⁻¹) * ∫⁻ w in A, ‖E4_gradLen u w‖ₑ := by
+      _ = ENNReal.ofReal ((t ^ n)⁻¹) * ∫⁻ w in A, ‖e4GradLen u w‖ₑ := by
           rw [E4_lintegral_comp_homothety x ht.1 (hg.eNorm.indicator hAm),
             lintegral_indicator hAm]
       _ ≤ ENNReal.ofReal ((t ^ n)⁻¹) *
-            (eLpNorm (E4_gradLen u) (ENNReal.ofReal r) (volume.restrict U) *
+            (eLpNorm (e4GradLen u) (ENNReal.ofReal r) (volume.restrict U) *
               volume A ^ (1 - 1 / r)) := by
           gcongr
           exact E4_setLIntegral_le hr1.le inter_subset_left hg.aestronglyMeasurable
       _ ≤ ENNReal.ofReal ((t ^ n)⁻¹) *
-            (eLpNorm (E4_gradLen u) (ENNReal.ofReal r) (volume.restrict U) *
+            (eLpNorm (e4GradLen u) (ENNReal.ofReal r) (volume.restrict U) *
               (ENNReal.ofReal (t * d) ^ n * κ) ^ (1 - 1 / r)) := by
           gcongr
           rw [← hκ x (t * d)]
@@ -264,8 +264,8 @@ theorem E4_core {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0∞}
             E4_rpow_identity ht.1 hd, ENNReal.ofReal_mul (Real.rpow_nonneg ht.1.le _)]
           ring
   have hnr1 : (n : ℝ) / r < 1 := (div_lt_one hr0).2 hnr
-  have step4 : ∫⁻ t in Ioc (0 : ℝ) 1, ∫⁻ z in S, ‖E4_gradLen u (x + t • (z - x))‖ₑ ≤
-      eLpNorm (E4_gradLen u) (ENNReal.ofReal r) (volume.restrict U) * κ ^ (1 - 1 / r) *
+  have step4 : ∫⁻ t in Ioc (0 : ℝ) 1, ∫⁻ z in S, ‖e4GradLen u (x + t • (z - x))‖ₑ ≤
+      eLpNorm (e4GradLen u) (ENNReal.ofReal r) (volume.restrict U) * κ ^ (1 - 1 / r) *
         ENNReal.ofReal (d ^ ((n : ℝ) * (1 - 1 / r))) *
         ENNReal.ofReal (1 / (1 - (n : ℝ) / r)) := by
     refine (setLIntegral_mono' measurableSet_Ioc step3).trans ?_
@@ -277,7 +277,7 @@ theorem E4_core {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0∞}
     linarith
   calc ∫⁻ z in S, ‖u x - u z‖ₑ ≤ _ := step1
     _ = _ := by rw [step2]
-    _ ≤ eLpNorm (E4_gradLen u) (ENNReal.ofReal r) (volume.restrict U) * κ ^ (1 - 1 / r) *
+    _ ≤ eLpNorm (e4GradLen u) (ENNReal.ofReal r) (volume.restrict U) * κ ^ (1 - 1 / r) *
           ENNReal.ofReal (d ^ ((n : ℝ) * (1 - 1 / r))) *
           ENNReal.ofReal (1 / (1 - (n : ℝ) / r)) * ENNReal.ofReal d := by gcongr
     _ = _ := by
@@ -311,7 +311,7 @@ theorem E4_osc {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0∞}
     ‖u x - u y‖ₑ * (ENNReal.ofReal (len (x - y) / 4) ^ n * κ) ≤
       2 * (ENNReal.ofReal (len (x - y) ^ (1 + (n : ℝ) * (1 - 1 / r))) * κ ^ (1 - 1 / r) *
         ENNReal.ofReal (1 / (1 - (n : ℝ) / r)) *
-        eLpNorm (E4_gradLen u) (ENNReal.ofReal r)
+        eLpNorm (e4GradLen u) (ENNReal.ofReal r)
           (volume.restrict {y | len (y - x₀) < R})) := by
   set U := {y : Fin n → ℝ | len (y - x₀) < R} with hU_def
   have hUo : IsOpen U := E4_isOpen_ball x₀ R
@@ -396,7 +396,7 @@ theorem E4_sup {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0∞}
     ‖u x‖ₑ * (ENNReal.ofReal (R / 2) ^ n * κ) ≤
       ENNReal.ofReal ((2 * R) ^ (1 + (n : ℝ) * (1 - 1 / r))) * κ ^ (1 - 1 / r) *
         ENNReal.ofReal (1 / (1 - (n : ℝ) / r)) *
-        eLpNorm (E4_gradLen u) (ENNReal.ofReal r) (volume.restrict {y | len (y - x₀) < R}) +
+        eLpNorm (e4GradLen u) (ENNReal.ofReal r) (volume.restrict {y | len (y - x₀) < R}) +
       eLpNorm u (ENNReal.ofReal r) (volume.restrict {y | len (y - x₀) < R}) *
         (ENNReal.ofReal (R / 2) ^ n * κ) ^ (1 - 1 / r) := by
   set U := {y : Fin n → ℝ | len (y - x₀) < R} with hU_def
@@ -436,12 +436,12 @@ theorem E4_osc_real {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0�
       volume {y : Fin n → ℝ | len (y - x) ≤ s} = ENNReal.ofReal s ^ n * κ)
     {x₀ : Fin n → ℝ} {R : ℝ} (hR : 0 < R) {u : (Fin n → ℝ) → ℝ}
     (hu : ContDiffOn ℝ 1 u {y | len (y - x₀) < R})
-    (hM : eLpNorm (E4_gradLen u) (ENNReal.ofReal r)
+    (hM : eLpNorm (e4GradLen u) (ENNReal.ofReal r)
       (volume.restrict {y | len (y - x₀) < R}) ≠ ⊤)
     {x y : Fin n → ℝ} (hx : len (x - x₀) < R) (hy : len (y - x₀) < R) :
     |u x - u y| ≤ 2 * 4 ^ n * ((κ ^ (1 - 1 / r)).toReal * (1 / (1 - (n : ℝ) / r))) / κ.toReal *
       len (x - y) ^ (1 - (n : ℝ) / r) *
-      (eLpNorm (E4_gradLen u) (ENNReal.ofReal r)
+      (eLpNorm (e4GradLen u) (ENNReal.ofReal r)
         (volume.restrict {y | len (y - x₀) < R})).toReal := by
   have hr0 : 0 < r := by linarith
   have hq : 0 ≤ 1 - 1 / r := by rw [sub_nonneg, div_le_one hr0]; linarith
@@ -463,7 +463,7 @@ theorem E4_osc_real {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0�
   · have h := E4_osc hr1 hnr hκ hR hu hx hy
     have hfin : 2 * (ENNReal.ofReal (len (x - y) ^ (1 + (n : ℝ) * (1 - 1 / r))) *
         κ ^ (1 - 1 / r) * ENNReal.ofReal (1 / (1 - (n : ℝ) / r)) *
-        eLpNorm (E4_gradLen u) (ENNReal.ofReal r)
+        eLpNorm (e4GradLen u) (ENNReal.ofReal r)
           (volume.restrict {y | len (y - x₀) < R})) ≠ ⊤ :=
       ENNReal.mul_ne_top (by simp) (ENNReal.mul_ne_top (ENNReal.mul_ne_top
         (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hκq) ENNReal.ofReal_ne_top) hM)
@@ -489,10 +489,10 @@ theorem E4_sup_real {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0�
       volume {y : Fin n → ℝ | len (y - x) ≤ s} = ENNReal.ofReal s ^ n * κ)
     {x₀ : Fin n → ℝ} {R : ℝ} (hR : 0 < R) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ u : (Fin n → ℝ) → ℝ, ContDiffOn ℝ 1 u {y | len (y - x₀) < R} →
-      eLpNorm (E4_gradLen u) (ENNReal.ofReal r) (volume.restrict {y | len (y - x₀) < R}) ≠ ⊤ →
+      eLpNorm (e4GradLen u) (ENNReal.ofReal r) (volume.restrict {y | len (y - x₀) < R}) ≠ ⊤ →
       eLpNorm u (ENNReal.ofReal r) (volume.restrict {y | len (y - x₀) < R}) ≠ ⊤ →
       ∀ x, len (x - x₀) < R → |u x| ≤ K *
-        ((eLpNorm (E4_gradLen u) (ENNReal.ofReal r)
+        ((eLpNorm (e4GradLen u) (ENNReal.ofReal r)
             (volume.restrict {y | len (y - x₀) < R})).toReal +
           (eLpNorm u (ENNReal.ofReal r) (volume.restrict {y | len (y - x₀) < R})).toReal) := by
   have hr0 : 0 < r := by linarith
@@ -526,7 +526,7 @@ theorem E4_sup_real {r : ℝ} (hr1 : 1 < r) (hnr : (n : ℝ) < r) {κ : ℝ≥0�
     (ENNReal.toReal_nonneg (a := eLpNorm u (ENNReal.ofReal r)
       (volume.restrict {y | len (y - x₀) < R})))
   have h2 := mul_nonneg (ENNReal.toReal_nonneg (a := V ^ (1 - 1 / r)))
-    (ENNReal.toReal_nonneg (a := eLpNorm (E4_gradLen u) (ENNReal.ofReal r)
+    (ENNReal.toReal_nonneg (a := eLpNorm (e4GradLen u) (ENNReal.ofReal r)
       (volume.restrict {y | len (y - x₀) < R})))
   nlinarith
 
@@ -577,11 +577,11 @@ theorem E4_grad_ae {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact
     rw [e0, e2]
     linarith
 
-theorem E4_value_sub {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem E4_value_sub {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (a b : SobolevSpace Ω r) : (a - b).value = a.value - b.value := by
   simp only [SobolevSpace.value, Submodule.coe_sub, WithLp.ofLp_sub, Prod.fst_sub]
 
-theorem E4_grad_sub {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem E4_grad_sub {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (a b : SobolevSpace Ω r) : (a - b).grad = a.grad - b.grad := by
   simp only [SobolevSpace.grad, Submodule.coe_sub, WithLp.ofLp_sub, Prod.snd_sub]
 
@@ -598,12 +598,12 @@ weak gradient. -/
 theorem E4_eLpNorm_gradLen_eq {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
     (a : SobolevSpace Ω r) {f : (Fin n → ℝ) → ℝ} (hf : ContDiffOn ℝ ∞ f (Ω : Set (Fin n → ℝ)))
     (haf : a.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] f) :
-    eLpNorm (E4_gradLen f) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) =
+    eLpNorm (e4GradLen f) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) =
       eLpNorm (⇑a.grad) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
   refine eLpNorm_congr_norm_ae (E4_measurable_gradLen f).aestronglyMeasurable
     (Lp.aestronglyMeasurable _) ?_
   filter_upwards [E4_grad_ae a hf haf] with x hx
-  rw [Real.norm_eq_abs, E4_gradLen, abs_of_nonneg (PLaplace.len_nonneg _)]
+  rw [Real.norm_eq_abs, e4GradLen, abs_of_nonneg (PLaplace.len_nonneg _)]
   simp_rw [← hx]
   rw [PLaplace.len_eq_euclideanNorm]
 
@@ -618,7 +618,7 @@ theorem E4_holder_sobolev {r : ℝ} [Fact (1 ≤ r)] (hr1 : 1 < r) (hnr : (n : �
     {x y : Fin n → ℝ} (hx : len (x - x₀) < R) (hy : len (y - x₀) < R) :
     |f x - f y| ≤ 2 * 4 ^ n * ((κ ^ (1 - 1 / r)).toReal * (1 / (1 - (n : ℝ) / r))) /
       κ.toReal * len (x - y) ^ (1 - (n : ℝ) / r) * ‖a.grad‖ := by
-  have hM : eLpNorm (E4_gradLen f) (ENNReal.ofReal r)
+  have hM : eLpNorm (e4GradLen f) (ENNReal.ofReal r)
       (volume.restrict {y | len (y - x₀) < R}) =
       eLpNorm (⇑a.grad) (ENNReal.ofReal r)
         (volume.restrict (euclidBall x₀ R : Set (Fin n → ℝ))) :=
@@ -639,7 +639,7 @@ theorem E4_sup_sobolev {r : ℝ} [Fact (1 ≤ r)] (hr1 : 1 < r) (hnr : (n : ℝ)
       ∀ x, len (x - x₀) < R → |f x| ≤ K * ‖a‖ := by
   obtain ⟨K, hK0, hK⟩ := E4_sup_real hr1 hnr hκ0 hκtop hκ (x₀ := x₀) hR
   refine ⟨2 * K, by positivity, fun a f hf haf x hx => ?_⟩
-  have hM : eLpNorm (E4_gradLen f) (ENNReal.ofReal r)
+  have hM : eLpNorm (e4GradLen f) (ENNReal.ofReal r)
       (volume.restrict {y | len (y - x₀) < R}) =
       eLpNorm (⇑a.grad) (ENNReal.ofReal r)
         (volume.restrict (euclidBall x₀ R : Set (Fin n → ℝ))) :=

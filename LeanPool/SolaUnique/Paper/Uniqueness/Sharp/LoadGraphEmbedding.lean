@@ -18,7 +18,7 @@ public section
 
 open MeasureTheory
 
-namespace PLaplace.Paper.lem_sharp
+namespace PLaplace.Paper.lemSharp
 
 /-- `lem:sharp#load-graph-embedding`.
 The value-gradient map is a linear isometry for the Sobolev graph norm, and every load induces
@@ -40,6 +40,6 @@ theorem load_graph_embedding {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
   intro w
   exact congrArg L (D.equivRange.symm_apply_apply w)
 
-end PLaplace.Paper.lem_sharp
+end PLaplace.Paper.lemSharp
 
 end

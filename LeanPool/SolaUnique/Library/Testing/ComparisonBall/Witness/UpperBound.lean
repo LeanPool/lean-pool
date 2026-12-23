@@ -76,30 +76,30 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
   have hab : 13 * R / 8 < 7 * R / 4 := by linarith
   have hψc := KB2_bump_contDiff x₀ (13 * R / 8) (7 * R / 4)
   have hψcs := KB2_bump_hasCompactSupport x₀ ha0 hab
-  have hψs : tsupport (KB2_bump x₀ (13 * R / 8) (7 * R / 4)) ⊆
+  have hψs : tsupport (kb2Bump x₀ (13 * R / 8) (7 * R / 4)) ⊆
       (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)) :=
     (KB2_tsupport_bump x₀ ha0 hab).trans fun y (hy : len (y - x₀) ≤ 7 * R / 4) =>
       show len (y - x₀) < 4 * R by linarith
   have hφS : ∀ (s : ℝ) (hs : 1 ≤ s), MemSobolev (euclidBall x₀ (4 * R)) s hs
-      (fun y => 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y)
+      (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y)
       (fun y => (0 : Fin n → ℝ) -
-        fun i => fderiv ℝ (KB2_bump x₀ (13 * R / 8) (7 * R / 4)) y (Pi.single i 1)) :=
+        fun i => fderiv ℝ (kb2Bump x₀ (13 * R / 8) (7 * R / 4)) y (Pi.single i 1)) :=
     fun s hs => ⟨(memLp_const 1).sub (hψc.continuous.memLp_of_hasCompactSupport hψcs),
       (memLp_const (0 : Fin n → ℝ)).sub
         ((KB2_grad_smooth hψc hψcs).1.memLp_of_hasCompactSupport (KB2_grad_smooth hψc hψcs).2),
       PLaplace.hasWeakGradient_sub (KB2_hasWeakGradient_const 1)
           (PLaplace.hasWeakGradient_of_contDiff hψc)⟩
-  have hφb : MemLp (fun y => 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y) ⊤
+  have hφb : MemLp (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y) ⊤
       (volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) :=
     (memLp_top_const 1).sub (hψc.continuous.memLp_of_hasCompactSupport hψcs)
-  have hφ0 : ∀ y, 0 ≤ 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y := fun y =>
+  have hφ0 : ∀ y, 0 ≤ 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y := fun y =>
     sub_nonneg.2 (KB2_bump_le_one _ _ _ _)
-  have hφ1 : ∀ y, 7 * R / 4 ≤ len (y - x₀) → 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y = 1 :=
+  have hφ1 : ∀ y, 7 * R / 4 ≤ len (y - x₀) → 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y = 1 :=
     fun y hy => by rw [KB2_bump_of_ge ha0 hab hy, sub_zero]
-  have hφz : ∀ y, len (y - x₀) ≤ 13 * R / 8 → 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y = 0 :=
+  have hφz : ∀ y, len (y - x₀) ≤ 13 * R / 8 → 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y = 0 :=
     fun y hy => by rw [KB2_bump_of_le ha0 hab hy, sub_self]
   have hGφ0 : ∀ y, (len (y - x₀) < 13 * R / 8 ∨ 7 * R / 4 < len (y - x₀)) →
-      ((0 : Fin n → ℝ) - fun i => fderiv ℝ (KB2_bump x₀ (13 * R / 8) (7 * R / 4)) y
+      ((0 : Fin n → ℝ) - fun i => fderiv ℝ (kb2Bump x₀ (13 * R / 8) (7 * R / 4)) y
         (Pi.single i 1)) = 0 := fun y hy => by
     funext i
     simp [KB2_fderiv_bump ha0 hab hy i]
@@ -111,7 +111,7 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
   have hZ0 : v2 - v1 - z ∈ zeroTraceSubspace (euclidBall x₀ (4 * R)) p :=
     sub_mem (sub_mem hv20 hv10) hz0
   have hZv : (v2 - v1 - z).value =ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))]
-      fun x => KB2_ramp M (u x) * (fun y => 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y) x := by
+      fun x => kb2Ramp M (u x) * (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y) x := by
     have hsub : (v2 - v1 - z).value = v2.value - v1.value - z.value := rfl
     filter_upwards [hv2v, hv1v, hnnu, hzv, Lp.coeFn_sub (v2.value - v1.value) z.value,
       Lp.coeFn_sub v2.value v1.value] with x h1 h2 h3 h4 h5 h6
@@ -120,36 +120,36 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
     ring
   -- The product identity.
   obtain ⟨hI1, -, -, -, hId⟩ := hprod ((n : ℝ) + 1) (by linarith)
-    (fun y => 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y)
+    (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y)
     (fun y => (0 : Fin n → ℝ) -
-      fun i => fderiv ℝ (KB2_bump x₀ (13 * R / 8) (7 * R / 4)) y (Pi.single i 1))
-    (KB2_ramp M) (2 * M) h2M (hφS _ _) hφb (continuous_const.sub hψc.continuous).continuousOn
+      fun i => fderiv ℝ (kb2Bump x₀ (13 * R / 8) (7 * R / 4)) y (Pi.single i 1))
+    (kb2Ramp M) (2 * M) h2M (hφS _ _) hφb (continuous_const.sub hψc.continuous).continuousOn
     ⟨1, KB2_ramp_lipschitz M⟩
     (fun t ht => by rw [KB2_ramp_of_ge hM.le ht, KB2_ramp_of_ge hM.le le_rfl])
     (fun t ht => by rw [KB2_ramp_of_le hM.le (by linarith), KB2_ramp_of_le hM.le (by linarith)])
     ⟨_, hZ0, hZv⟩
   -- The right side vanishes: `φ = 0` on the support of `μ`.
   have hφμ : ∀ᵐ y : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))) ∂μ,
-      1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) (y : Fin n → ℝ) = 0 := by
+      1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) (y : Fin n → ℝ) = 0 := by
     filter_upwards [Measure.support_mem_ae (μ := μ)] with y hy
     exact hφz _ (le_of_lt ((show len ((y : Fin n → ℝ) - x₀) < R from hsupp hy).trans
       (by linarith)))
   have e1 : ∀ (s : Set ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))))
       (g : ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R))) → ℝ),
-      ∫ x, g x * (1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) (x : Fin n → ℝ)) ∂(μ.restrict s) = 0 :=
+      ∫ x, g x * (1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) (x : Fin n → ℝ)) ∂(μ.restrict s) = 0 :=
     fun s g => integral_eq_zero_of_ae (by
       filter_upwards [ae_restrict_of_ae hφμ] with y hy
       rw [Pi.zero_apply, hy, mul_zero])
   have e2 : ∀ (s : Set ↥(Problem.dirichlet.carrier (euclidBall x₀ (4 * R)))),
-      ∫ x, (1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) (x : Fin n → ℝ)) ∂(μ.restrict s) = 0 :=
+      ∫ x, (1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) (x : Fin n → ℝ)) ∂(μ.restrict s) = 0 :=
     fun s => integral_eq_zero_of_ae (by
       filter_upwards [ae_restrict_of_ae hφμ] with y hy
       rw [Pi.zero_apply, hy])
   rw [hvi, hμp, e1, e2, mul_zero, add_zero] at hId
   -- The cross term vanishes: `Dψ` lives in the shell, where the ramp of `u` is zero.
-  have hsec : ∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)), KB2_ramp M (u x) *
+  have hsec : ∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)), kb2Ramp M (u x) *
       dot (b x (G x)) ((fun y => (0 : Fin n → ℝ) -
-        fun i => fderiv ℝ (KB2_bump x₀ (13 * R / 8) (7 * R / 4)) y (Pi.single i 1)) x) = 0 := by
+        fun i => fderiv ℝ (kb2Bump x₀ (13 * R / 8) (7 * R / 4)) y (Pi.single i 1)) x) = 0 := by
     refine integral_eq_zero_of_ae ?_
     filter_upwards [hshell] with x h1
     rw [Pi.zero_apply]
@@ -161,14 +161,14 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
   rw [hsec, add_zero] at hId
   -- Hence `G = 0` where `M < u < 2M` and `φ ≠ 0`.
   have hFnn : 0 ≤ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))]
-      fun x => deriv (KB2_ramp M) (u x) * (fun y => 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y) x *
+      fun x => deriv (kb2Ramp M) (u x) * (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y) x *
         dot (b x (G x)) (G x) := by
     filter_upwards [hb.2.2] with x hx
     exact mul_nonneg (mul_nonneg (KB2_ramp_mono M).deriv_nonneg (hφ0 x))
       (le_trans (mul_nonneg hν.le (Real.rpow_nonneg (Real.sqrt_nonneg _) _)) (hx (G x)).1)
   have hF0 := (integral_eq_zero_iff_of_nonneg_ae hFnn hI1).1 hId
   have hG0 : ∀ᵐ x ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))),
-      M < u x → u x < 2 * M → 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) x ≠ 0 → G x = 0 := by
+      M < u x → u x < 2 * M → 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) x ≠ 0 → G x = 0 := by
     filter_upwards [hF0, hb.2.2] with x h0 hx h1 h2 h3
     rw [Pi.zero_apply, KB2_deriv_ramp h1 h2, one_mul] at h0
     have hd0 : dot (b x (G x)) (G x) = 0 := (mul_eq_zero.1 h0).resolve_left h3
@@ -179,18 +179,18 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
   -- The gradient of the zero-trace element vanishes.
   have hv2S := KB2_memSobolev_of v2
   have hrbd : ∀ᵐ x ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))),
-      ‖(KB2_ramp M ∘ ⇑v2.value) x‖ ≤ M := Eventually.of_forall fun x => by
+      ‖(kb2Ramp M ∘ ⇑v2.value) x‖ ≤ M := Eventually.of_forall fun x => by
     rw [Real.norm_eq_abs, Function.comp_apply, abs_of_nonneg (KB2_ramp_nonneg hM.le _)]
     exact KB2_ramp_le _ _
-  have hrm : AEStronglyMeasurable (KB2_ramp M ∘ ⇑v2.value)
+  have hrm : AEStronglyMeasurable (kb2Ramp M ∘ ⇑v2.value)
       (volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))) :=
     (KB2_ramp_lipschitz M).continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable _)
   have hJ := lipschitz_comp_jet hpf hv2S (KB2_ramp_lipschitz M) (MemLp.of_bound hrm M hrbd)
   have hP := bounded_mul_jet hpf hJ (hφS p hpf) (MemLp.of_bound hrm M hrbd) hφb
   have hZS := KB2_memSobolev_of (v2 - v1 - z)
   have hval : ⇑(v2 - v1 - z).value =ᵐ[volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))]
-      fun x => (KB2_ramp M ∘ ⇑v2.value) x *
-        (fun y => 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y) x := by
+      fun x => (kb2Ramp M ∘ ⇑v2.value) x *
+        (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y) x := by
     filter_upwards [hZv, hv2v] with x h1 h2
     rw [h1, Function.comp_apply, h2, KB2_ramp_trunc_eq hM h2M]
   have hgrad := weakGradient_ae_eq
@@ -200,7 +200,7 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
       have h1 := (hZS.2.2 i φt hφt hct hst).2.2
       have h2 := (hP.1.2.2 i φt hφt hct hst).2.2
       have h1' : ∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)),
-          (KB2_ramp M ∘ ⇑v2.value) x * (fun y => 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y) x *
+          (kb2Ramp M ∘ ⇑v2.value) x * (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y) x *
             fderiv ℝ φt x (Pi.single i 1) =
           -∫ x in (euclidBall x₀ (4 * R) : Set (Fin n → ℝ)), (v2 - v1 - z).grad x i * φt x := by
         rw [← h1]
@@ -209,22 +209,22 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
         rw [hx]
       exact neg_inj.1 (h1'.symm.trans h2)
   have hHf : ∀ᵐ x ∂(volume.restrict (euclidBall x₀ (4 * R) : Set (Fin n → ℝ))),
-      (KB2_ramp M ∘ ⇑v2.value) x • ((fun y => (0 : Fin n → ℝ) -
-        fun i => fderiv ℝ (KB2_bump x₀ (13 * R / 8) (7 * R / 4)) y (Pi.single i 1)) x) +
-      (fun y => 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) y) x •
-        (deriv (KB2_ramp M) (v2.value x) • fun i => v2.grad x i) = 0 := by
+      (kb2Ramp M ∘ ⇑v2.value) x • ((fun y => (0 : Fin n → ℝ) -
+        fun i => fderiv ℝ (kb2Bump x₀ (13 * R / 8) (7 * R / 4)) y (Pi.single i 1)) x) +
+      (fun y => 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) y) x •
+        (deriv (kb2Ramp M) (v2.value x) • fun i => v2.grad x i) = 0 := by
     filter_upwards [hv2v, hv2g, hnnu, hG0, hshell] with x h1 h2 h3 h4 h5
     have hg2 : (fun i => v2.grad x i) = {x | |u x| < 2 * M}.indicator G x := by
       rw [← h2]
     simp only [Function.comp_apply]
     rw [h1, hg2, KB2_ramp_trunc_eq hM h2M]
-    have t1 : KB2_ramp M (u x) • ((0 : Fin n → ℝ) -
-        fun i => fderiv ℝ (KB2_bump x₀ (13 * R / 8) (7 * R / 4)) x (Pi.single i 1)) = 0 := by
+    have t1 : kb2Ramp M (u x) • ((0 : Fin n → ℝ) -
+        fun i => fderiv ℝ (kb2Bump x₀ (13 * R / 8) (7 * R / 4)) x (Pi.single i 1)) = 0 := by
       by_cases hx : len (x - x₀) < 13 * R / 8 ∨ 7 * R / 4 < len (x - x₀)
       · rw [hGφ0 x hx, smul_zero]
       · rw [not_or, not_lt, not_lt] at hx
         rw [KB2_ramp_of_le hM.le (h5 (by linarith [hx.1]) (by linarith [hx.2])), zero_smul]
-    have t2 : (1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) x) • (deriv (KB2_ramp M)
+    have t2 : (1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) x) • (deriv (kb2Ramp M)
         (trunc (2 * M) h2M (u x)) • {x | |u x| < 2 * M}.indicator G x) = 0 := by
       by_cases hu2 : |u x| < 2 * M
       · have htr : trunc (2 * M) h2M (u x) = u x := by
@@ -235,7 +235,7 @@ theorem KB2_exterior (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < (n
         rcases lt_trichotomy (u x) M with hlt | heq | hgt
         · rw [KB2_deriv_ramp_of_lt hM.le hlt, zero_smul, smul_zero]
         · rw [heq, KB2_deriv_ramp_self hM, zero_smul, smul_zero]
-        · by_cases hφx : 1 - KB2_bump x₀ (13 * R / 8) (7 * R / 4) x = 0
+        · by_cases hφx : 1 - kb2Bump x₀ (13 * R / 8) (7 * R / 4) x = 0
           · rw [hφx, zero_smul]
           · rw [h4 hgt (lt_of_abs_lt hu2) hφx, smul_zero, smul_zero]
       · rw [Set.indicator_of_notMem (show x ∉ {x | |u x| < 2 * M} from hu2), smul_zero,

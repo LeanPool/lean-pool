@@ -290,29 +290,29 @@ theorem KT3_integrable_eta_lenp {n : ℕ} {Q : TopologicalSpace.Opens (Fin n →
 
 /-- The cutoff profile `t ↦ min 1 (max 0 ((4 t - 5 λ) / (2 λ)))`: zero below `5λ/4`, one above
 `7λ/4`, with slope `2/λ` in between. -/
-noncomputable def KT3_cut (lam t : ℝ) : ℝ := min 1 (max 0 ((4 * t - 5 * lam) / (2 * lam)))
+noncomputable def kt3Cut (lam t : ℝ) : ℝ := min 1 (max 0 ((4 * t - 5 * lam) / (2 * lam)))
 
-theorem KT3_cut_nonneg (lam t : ℝ) : 0 ≤ KT3_cut lam t :=
+theorem KT3_cut_nonneg (lam t : ℝ) : 0 ≤ kt3Cut lam t :=
   le_min zero_le_one (le_max_left _ _)
 
-theorem KT3_cut_le_one (lam t : ℝ) : KT3_cut lam t ≤ 1 := min_le_left _ _
+theorem KT3_cut_le_one (lam t : ℝ) : kt3Cut lam t ≤ 1 := min_le_left _ _
 
 theorem KT3_cut_eq_zero {lam t : ℝ} (hlam : 0 < lam) (ht : t ≤ 5 * lam / 4) :
-    KT3_cut lam t = 0 := by
-  unfold KT3_cut
+    kt3Cut lam t = 0 := by
+  unfold kt3Cut
   rw [max_eq_left (div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)),
     min_eq_right zero_le_one]
 
 theorem KT3_cut_eq_one {lam t : ℝ} (hlam : 0 < lam) (ht : 7 * lam / 4 ≤ t) :
-    KT3_cut lam t = 1 := by
-  unfold KT3_cut
+    kt3Cut lam t = 1 := by
+  unfold kt3Cut
   have h1 : 1 ≤ (4 * t - 5 * lam) / (2 * lam) := by
     rw [le_div_iff₀ (by linarith)]
     linarith
   rw [max_eq_right (by linarith), min_eq_left h1]
 
 theorem KT3_cut_lipschitz {lam : ℝ} (hlam : 0 < lam) :
-    LipschitzWith (Real.toNNReal (2 / lam)) (KT3_cut lam) := by
+    LipschitzWith (Real.toNNReal (2 / lam)) (kt3Cut lam) := by
   have hlin : LipschitzWith (Real.toNNReal (2 / lam)) (fun t : ℝ => (4 * t - 5 * lam) / (2 *
       lam)) :=
     LipschitzWith.of_dist_le_mul fun x y => by
@@ -324,19 +324,19 @@ theorem KT3_cut_lipschitz {lam : ℝ} (hlam : 0 < lam) :
   exact h1
 
 theorem KT3_abs_deriv_cut_le {lam : ℝ} (hlam : 0 < lam) (t : ℝ) :
-    |deriv (KT3_cut lam) t| ≤ 2 / lam := by
+    |deriv (kt3Cut lam) t| ≤ 2 / lam := by
   have h := norm_deriv_le_of_lipschitz (x₀ := t) (KT3_cut_lipschitz hlam)
   rw [Real.norm_eq_abs, Real.coe_toNNReal _ (by positivity)] at h
   exact h
 
 theorem KT3_deriv_cut_eq_zero {lam t : ℝ} (hlam : 0 < lam)
-    (ht : t < 5 * lam / 4 ∨ 7 * lam / 4 < t) : deriv (KT3_cut lam) t = 0 := by
+    (ht : t < 5 * lam / 4 ∨ 7 * lam / 4 < t) : deriv (kt3Cut lam) t = 0 := by
   rcases ht with ht | ht
-  · have e : KT3_cut lam =ᶠ[𝓝 t] fun _ => 0 := by
+  · have e : kt3Cut lam =ᶠ[𝓝 t] fun _ => 0 := by
       filter_upwards [Iio_mem_nhds ht] with s hs using KT3_cut_eq_zero hlam (le_of_lt hs)
     rw [e.deriv_eq]
     exact deriv_const t 0
-  · have e : KT3_cut lam =ᶠ[𝓝 t] fun _ => 1 := by
+  · have e : kt3Cut lam =ᶠ[𝓝 t] fun _ => 1 := by
       filter_upwards [Ioi_mem_nhds ht] with s hs using KT3_cut_eq_one hlam (le_of_lt hs)
     rw [e.deriv_eq]
     exact deriv_const t 1

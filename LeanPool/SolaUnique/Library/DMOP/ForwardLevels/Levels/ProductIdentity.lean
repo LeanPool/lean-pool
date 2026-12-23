@@ -141,7 +141,7 @@ theorem DL1_flux_bound {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fi
     exact (mul_nonneg hν.le (Real.rpow_nonneg (Real.sqrt_nonneg _) p)).trans (hx (G x))
   -- the bound at each `ε ∈ (0, k)`
   have hstep : ∀ ε : ℝ, 0 < ε → ε < k →
-      |∫ x in (Ω : Set (Fin n → ℝ)), DL1_inner k ε (u x) *
+      |∫ x in (Ω : Set (Fin n → ℝ)), dl1Inner k ε (u x) *
         dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))| ≤
       (2 * μd.variation.real Set.univ +
         (μp : Measure ↥(Problem.dirichlet.carrier Ω)).real Set.univ +
@@ -150,29 +150,29 @@ theorem DL1_flux_bound {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fi
     have hkε : 0 < k - ε := by linarith
     obtain ⟨Ki, hKi⟩ := DL1_lipschitz_inner (k := k) hε
     obtain ⟨Ko, hKo⟩ := DL1_lipschitz_odd (k := k) hε
-    have hik : DL1_inner k ε k = 0 := DL1_inner_of_ge hε hεk (by rw [abs_of_pos hk])
-    have hik' : DL1_inner k ε (-k) = 0 :=
+    have hik : dl1Inner k ε k = 0 := DL1_inner_of_ge hε hεk (by rw [abs_of_pos hk])
+    have hik' : dl1Inner k ε (-k) = 0 :=
       DL1_inner_of_ge hε hεk (by rw [abs_neg, abs_of_pos hk])
-    have hiM : ∀ t : ℝ, k ≤ t → DL1_inner k ε t = DL1_inner k ε k := fun t ht => by
+    have hiM : ∀ t : ℝ, k ≤ t → dl1Inner k ε t = dl1Inner k ε k := fun t ht => by
       rw [hik, DL1_inner_of_ge hε hεk (by rw [abs_of_pos (by linarith)]; exact ht)]
-    have him : ∀ t : ℝ, t ≤ -k → DL1_inner k ε t = DL1_inner k ε (-k) := fun t ht => by
+    have him : ∀ t : ℝ, t ≤ -k → dl1Inner k ε t = dl1Inner k ε (-k) := fun t ht => by
       rw [hik', DL1_inner_of_ge hε hεk (by rw [abs_of_neg (by linarith)]; linarith)]
-    have hok : DL1_odd k ε k = 1 := by
-      unfold DL1_odd
+    have hok : dl1Odd k ε k = 1 := by
+      unfold dl1Odd
       rw [DL1_cut_of_ge (by linarith) le_rfl,
         DL1_cut_of_le (by linarith) (by linarith : -k ≤ k - ε), sub_zero]
-    have hok' : DL1_odd k ε (-k) = -1 := by
-      unfold DL1_odd
+    have hok' : dl1Odd k ε (-k) = -1 := by
+      unfold dl1Odd
       rw [DL1_cut_of_le (by linarith) (by linarith : -k ≤ k - ε),
         DL1_cut_of_ge (by linarith) (by linarith : k ≤ -(-k)), zero_sub]
-    have hoM : ∀ t : ℝ, k ≤ t → DL1_odd k ε t = DL1_odd k ε k := fun t ht => by
+    have hoM : ∀ t : ℝ, k ≤ t → dl1Odd k ε t = dl1Odd k ε k := fun t ht => by
       rw [hok]
-      unfold DL1_odd
+      unfold dl1Odd
       rw [DL1_cut_of_ge (by linarith) ht,
         DL1_cut_of_le (by linarith) (by linarith : -t ≤ k - ε), sub_zero]
-    have hom : ∀ t : ℝ, t ≤ -k → DL1_odd k ε t = DL1_odd k ε (-k) := fun t ht => by
+    have hom : ∀ t : ℝ, t ≤ -k → dl1Odd k ε t = dl1Odd k ε (-k) := fun t ht => by
       rw [hok']
-      unfold DL1_odd
+      unfold dl1Odd
       rw [DL1_cut_of_le (by linarith) (by linarith : t ≤ k - ε),
         DL1_cut_of_ge (by linarith) (by linarith : k ≤ -t), zero_sub]
     -- the product identity for `h_ε ψ`
@@ -187,7 +187,7 @@ theorem DL1_flux_bound {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fi
     have hy0 : ε⁻¹ • (v - v') ∈ zeroTraceSubspace Ω p :=
       Submodule.smul_mem _ _ (Submodule.sub_mem _ hv0 hv'0)
     have hyv : (ε⁻¹ • (v - v')).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        fun x => DL1_odd k ε (u x) * (fun _ : Fin n → ℝ => (1 : ℝ)) x := by
+        fun x => dl1Odd k ε (u x) * (fun _ : Fin n → ℝ => (1 : ℝ)) x := by
       have e : (ε⁻¹ • (v - v')).value = ε⁻¹ • (v.value - v'.value) := rfl
       filter_upwards [Lp.coeFn_smul ε⁻¹ (v.value - v'.value), Lp.coeFn_sub v.value v'.value,
         hvv, hv'v] with x h1 h2 h3 h4
@@ -197,29 +197,29 @@ theorem DL1_flux_bound {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fi
     obtain ⟨hJ1, -, -, hE2⟩ := DL1_prod_apply hP hk hKo hoM hom
       (ψ := fun _ => (1 : ℝ)) contDiff_const (C := 1) (fun _ => by simp) (fun _ => by simp)
       ⟨_, hy0, hyv⟩
-    have hz : (∫ x in (Ω : Set (Fin n → ℝ)), DL1_odd k ε (u x) * dot (a x (G x))
+    have hz : (∫ x in (Ω : Set (Fin n → ℝ)), dl1Odd k ε (u x) * dot (a x (G x))
         (fun i => fderiv ℝ (fun _ : Fin n → ℝ => (1 : ℝ)) x (Pi.single i 1))) = 0 := by
       simp [dot]
     rw [hz, hok, hok', add_zero] at hE2
     simp only [integral_const, smul_eq_mul] at hE2
     rw [hik, hik', zero_mul, zero_mul, sub_zero, add_zero] at hE1
     -- the bounds
-    have hbd1 : |∫ᵛ x, DL1_inner k ε ((max ((-k : ℝ) : EReal) (min (k : EReal)
+    have hbd1 : |∫ᵛ x, dl1Inner k ε ((max ((-k : ℝ) : EReal) (min (k : EReal)
         (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•μd| ≤ L * μd.variation.real Set.univ :=
       DL1_abs_vint_le μd hL0 fun x => by
         rw [abs_mul, abs_of_nonneg (DL1_inner_nonneg hε hεk _)]
-        calc DL1_inner k ε _ * |ψ x| ≤ 1 * L :=
+        calc dl1Inner k ε _ * |ψ x| ≤ 1 * L :=
               mul_le_mul (DL1_inner_le_one _) (hL x) (abs_nonneg _) zero_le_one
           _ = L := one_mul L
-    have hbd2 : ∫ᵛ x, DL1_odd k ε ((max ((-k : ℝ) : EReal) (min (k : EReal)
+    have hbd2 : ∫ᵛ x, dl1Odd k ε ((max ((-k : ℝ) : EReal) (min (k : EReal)
         (U (x : Fin n → ℝ)))).toReal) * 1 ∂<•μd ≤ μd.variation.real Set.univ := by
       refine (le_abs_self _).trans ((DL1_abs_vint_le μd zero_le_one fun x => ?_).trans_eq
         (one_mul _))
       rw [mul_one]
       exact DL1_abs_odd_le hε hεk _
     have hdom : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-        |deriv (DL1_inner k ε) (u x) * ψ x * dot (a x (G x)) (G x)| ≤
-          L * (deriv (DL1_odd k ε) (u x) * 1 * dot (a x (G x)) (G x)) := by
+        |deriv (dl1Inner k ε) (u x) * ψ x * dot (a x (G x)) (G x)| ≤
+          L * (deriv (dl1Odd k ε) (u x) * 1 * dot (a x (G x)) (G x)) := by
       filter_upwards [hpos, DL1_grad_zero_level hT (k - ε), DL1_grad_zero_level hT k,
         DL1_grad_zero_level hT (-(k - ε)), DL1_grad_zero_level hT (-k)] with x hx0 h1 h2 h3 h4
       by_cases hG : G x = 0
@@ -230,35 +230,35 @@ theorem DL1_flux_bound {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fi
         have e4 : -u x ≠ k := fun h => hG (h4 (by linarith))
         have hd := DL1_deriv_inner_le hε e1 e2 e3 e4
         rw [abs_mul, abs_mul, abs_of_nonneg hx0, mul_one]
-        calc |deriv (DL1_inner k ε) (u x)| * |ψ x| * dot (a x (G x)) (G x) ≤
-            deriv (DL1_odd k ε) (u x) * L * dot (a x (G x)) (G x) :=
+        calc |deriv (dl1Inner k ε) (u x)| * |ψ x| * dot (a x (G x)) (G x) ≤
+            deriv (dl1Odd k ε) (u x) * L * dot (a x (G x)) (G x) :=
               mul_le_mul_of_nonneg_right (mul_le_mul hd (hL x) (abs_nonneg _)
                 ((abs_nonneg _).trans hd)) hx0
-          _ = L * (deriv (DL1_odd k ε) (u x) * dot (a x (G x)) (G x)) := by ring
+          _ = L * (deriv (dl1Odd k ε) (u x) * dot (a x (G x)) (G x)) := by ring
     have hmain : |∫ x in (Ω : Set (Fin n → ℝ)),
-        deriv (DL1_inner k ε) (u x) * ψ x * dot (a x (G x)) (G x)| ≤
-        L * ∫ x in (Ω : Set (Fin n → ℝ)), deriv (DL1_odd k ε) (u x) * 1 *
+        deriv (dl1Inner k ε) (u x) * ψ x * dot (a x (G x)) (G x)| ≤
+        L * ∫ x in (Ω : Set (Fin n → ℝ)), deriv (dl1Odd k ε) (u x) * 1 *
           dot (a x (G x)) (G x) := by
       calc _ ≤ ∫ x in (Ω : Set (Fin n → ℝ)),
-            |deriv (DL1_inner k ε) (u x) * ψ x * dot (a x (G x)) (G x)| :=
+            |deriv (dl1Inner k ε) (u x) * ψ x * dot (a x (G x)) (G x)| :=
             abs_integral_le_integral_abs
-        _ ≤ ∫ x in (Ω : Set (Fin n → ℝ)), L * (deriv (DL1_odd k ε) (u x) * 1 *
+        _ ≤ ∫ x in (Ω : Set (Fin n → ℝ)), L * (deriv (dl1Odd k ε) (u x) * 1 *
             dot (a x (G x)) (G x)) := integral_mono_ae hI1.abs (hJ1.const_mul L) hdom
         _ = _ := integral_const_mul L _
-    have hEq : (∫ x in (Ω : Set (Fin n → ℝ)), DL1_inner k ε (u x) *
+    have hEq : (∫ x in (Ω : Set (Fin n → ℝ)), dl1Inner k ε (u x) *
         dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))) =
-        (∫ᵛ x, DL1_inner k ε ((max ((-k : ℝ) : EReal) (min (k : EReal)
+        (∫ᵛ x, dl1Inner k ε ((max ((-k : ℝ) : EReal) (min (k : EReal)
           (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•μd) -
-        ∫ x in (Ω : Set (Fin n → ℝ)), deriv (DL1_inner k ε) (u x) * ψ x *
+        ∫ x in (Ω : Set (Fin n → ℝ)), deriv (dl1Inner k ε) (u x) * ψ x *
           dot (a x (G x)) (G x) := by linarith
     rw [hEq]
     have h3 := mul_le_mul_of_nonneg_left hbd2 hL0
-    calc _ ≤ |∫ᵛ x, DL1_inner k ε ((max ((-k : ℝ) : EReal) (min (k : EReal)
+    calc _ ≤ |∫ᵛ x, dl1Inner k ε ((max ((-k : ℝ) : EReal) (min (k : EReal)
           (U (x : Fin n → ℝ)))).toReal) * ψ x ∂<•μd| +
-          |∫ x in (Ω : Set (Fin n → ℝ)), deriv (DL1_inner k ε) (u x) * ψ x *
+          |∫ x in (Ω : Set (Fin n → ℝ)), deriv (dl1Inner k ε) (u x) * ψ x *
             dot (a x (G x)) (G x)| := abs_sub _ _
       _ ≤ L * μd.variation.real Set.univ + L * ∫ x in (Ω : Set (Fin n → ℝ)),
-          deriv (DL1_odd k ε) (u x) * 1 * dot (a x (G x)) (G x) := add_le_add hbd1 hmain
+          deriv (dl1Odd k ε) (u x) * 1 * dot (a x (G x)) (G x) := add_le_add hbd1 hmain
       _ ≤ _ := by rw [hE2]; nlinarith
   -- `ε → 0`
   set ε : ℕ → ℝ := fun j => k / ((j : ℝ) + 2) with hεdef
@@ -270,7 +270,7 @@ theorem DL1_flux_bound {n : ℕ} {hn : 2 ≤ n} {Ω : TopologicalSpace.Opens (Fi
     nlinarith
   have hεlim : Tendsto ε atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
-  have hlim : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), DL1_inner k (ε j) (u x) *
+  have hlim : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), dl1Inner k (ε j) (u x) *
       dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))) atTop
       (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), {x | |u x| < k}.indicator
         (fun x => dot (a x (G x)) (fun i => fderiv ℝ ψ x (Pi.single i 1))) x)) := by

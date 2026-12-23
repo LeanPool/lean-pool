@@ -33,7 +33,7 @@ private noncomputable def truncSmoothTestC₀ {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (φ : (Fin n → ℝ) → ℝ) (hφ : P.IsSmoothTest Ω φ) : C₀(P.carrier Ω, ℝ) :=
   match P with
-  | .dirichlet => Testing.RR4_testC0 φ hφ
+  | .dirichlet => Testing.rr4TestC0 φ hφ
   | .neumann =>
     letI : CompactSpace (Problem.carrier .neumann Ω) :=
       isCompact_iff_compactSpace.1 hb.isCompact_closure

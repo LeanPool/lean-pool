@@ -59,14 +59,14 @@ variable {n : ℕ}
 /-! ### The classical gradient is the weak gradient -/
 
 /-- The classical gradient of `f` at `x`, as a Euclidean vector. -/
-@[expose] noncomputable def E3_grad (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : EuclideanSpace ℝ
+@[expose] noncomputable def e3Grad (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : EuclideanSpace ℝ
     (Fin n) :=
   WithLp.toLp 2 (fun i => fderiv ℝ f x (Pi.single i 1))
 
 theorem E3_grad_apply (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) (i : Fin n) :
-    E3_grad f x i = fderiv ℝ f x (Pi.single i 1) := rfl
+    e3Grad f x i = fderiv ℝ f x (Pi.single i 1) := rfl
 
-theorem E3_measurable_grad (f : (Fin n → ℝ) → ℝ) : Measurable (E3_grad f) :=
+theorem E3_measurable_grad (f : (Fin n → ℝ) → ℝ) : Measurable (e3Grad f) :=
   (PiLp.continuous_toLp 2 _).measurable.comp
     (measurable_pi_iff.mpr fun i => measurable_fderiv_apply_const ℝ f (Pi.single i 1))
 
@@ -78,10 +78,10 @@ theorem E3_grad_ae_eq {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {f : (Fin n 
     {G : (Fin n → ℝ) → EuclideanSpace ℝ (Fin n)}
     (hG : ∀ i, LocallyIntegrableOn (fun x => G x i) (Ω : Set (Fin n → ℝ)) volume)
     (hw : HasWeakGradient Ω u (fun x i => G x i)) :
-    G =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] E3_grad f := by
+    G =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] e3Grad f := by
   have hΩ : IsOpen (Ω : Set (Fin n → ℝ)) := Ω.isOpen
   have hf' := hasWeakGradient_of_contDiffOn hf
-  have key : ∀ i, ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), G x i = E3_grad f x i := by
+  have key : ∀ i, ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), G x i = e3Grad f x i := by
     intro i
     have hcont : ContinuousOn (fun x => fderiv ℝ f x (Pi.single i 1)) Ω :=
       (hf.continuousOn_fderiv_of_isOpen hΩ (by simp)).clm_apply continuousOn_const
@@ -252,20 +252,20 @@ theorem E3_triple_le {S : Set (Fin n → ℝ)} {H : (Fin n → ℝ) → ℝ≥0�
 
 theorem E3_fderiv_apply_le (f : (Fin n → ℝ) → ℝ) (p : Fin n → ℝ) {v : Fin n → ℝ} {d : ℝ}
     (hv : ∀ i, |v i| ≤ d) :
-    ‖fderiv ℝ f p v‖ ≤ n * d * ‖E3_grad f p‖ := by
+    ‖fderiv ℝ f p v‖ ≤ n * d * ‖e3Grad f p‖ := by
   have hexp : fderiv ℝ f p v = ∑ i, v i * fderiv ℝ f p (Pi.single i 1) := by
     conv_lhs => rw [show v = ∑ i, v i • Pi.single i (1 : ℝ) by ext j; simp [Pi.single_apply]]
     simp [map_sum, map_smul]
   rw [hexp]
   calc ‖∑ i, v i * fderiv ℝ f p (Pi.single i 1)‖
       ≤ ∑ i, ‖v i * fderiv ℝ f p (Pi.single i 1)‖ := norm_sum_le _ _
-    _ ≤ ∑ _i : Fin n, d * ‖E3_grad f p‖ := by
+    _ ≤ ∑ _i : Fin n, d * ‖e3Grad f p‖ := by
         refine Finset.sum_le_sum fun i _ => ?_
         rw [norm_mul, Real.norm_eq_abs]
-        have h1 : ‖fderiv ℝ f p (Pi.single i 1)‖ ≤ ‖E3_grad f p‖ :=
-          PiLp.norm_apply_le (E3_grad f p) i
+        have h1 : ‖fderiv ℝ f p (Pi.single i 1)‖ ≤ ‖e3Grad f p‖ :=
+          PiLp.norm_apply_le (e3Grad f p) i
         exact mul_le_mul (hv i) h1 (norm_nonneg _) ((abs_nonneg _).trans (hv i))
-    _ = n * d * ‖E3_grad f p‖ := by
+    _ = n * d * ‖e3Grad f p‖ := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
 
 /-- The fundamental theorem of calculus along a segment inside the ball. -/
@@ -302,34 +302,34 @@ theorem E3_pointwise {s : ℝ} (hs : 1 ≤ s) {x₀ : Fin n → ℝ} {R : ℝ} (
     (hy : y ∈ (euclidBall x₀ R : Set (Fin n → ℝ))) :
     ‖f x - f y‖ₑ ^ s ≤ ENNReal.ofReal (2 * R * n) ^ s *
       ∫⁻ t in Ioc (0 : ℝ) 1, (euclidBall x₀ R : Set (Fin n → ℝ)).indicator
-        (fun z => ‖E3_grad f z‖ₑ ^ s) (y + t • (x - y)) := by
+        (fun z => ‖e3Grad f z‖ₑ ^ s) (y + t • (x - y)) := by
   have hs0 : 0 < s := by linarith
   have: IsProbabilityMeasure (volume.restrict (Ioc (0 : ℝ) 1)) :=
     ⟨by simp [Real.volume_Ioc]⟩
   have hpt : ∀ t ∈ Ioc (0 : ℝ) 1, ‖fderiv ℝ f (y + t • (x - y)) (x - y)‖ₑ ≤
-      ENNReal.ofReal (2 * R * n) * ‖E3_grad f (y + t • (x - y))‖ₑ := by
+      ENNReal.ofReal (2 * R * n) * ‖e3Grad f (y + t • (x - y))‖ₑ := by
     intro t _
     rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
     calc ‖fderiv ℝ f (y + t • (x - y)) (x - y)‖
-        ≤ n * (2 * R) * ‖E3_grad f (y + t • (x - y))‖ :=
+        ≤ n * (2 * R) * ‖e3Grad f (y + t • (x - y))‖ :=
           E3_fderiv_apply_le f _ (E3_ball_diam hx hy)
-      _ = 2 * R * n * ‖E3_grad f (y + t • (x - y))‖ := by ring
+      _ = 2 * R * n * ‖e3Grad f (y + t • (x - y))‖ := by ring
   have hmeas : AEMeasurable (fun t : ℝ => ENNReal.ofReal (2 * R * n) *
-      ‖E3_grad f (y + t • (x - y))‖ₑ) (volume.restrict (Ioc (0 : ℝ) 1)) := by
+      ‖e3Grad f (y + t • (x - y))‖ₑ) (volume.restrict (Ioc (0 : ℝ) 1)) := by
     refine (Measurable.const_mul ?_ _).aemeasurable
     exact ((E3_measurable_grad f).comp (by fun_prop)).eNorm
   calc ‖f x - f y‖ₑ ^ s
       ≤ (∫⁻ t in Ioc (0 : ℝ) 1, ENNReal.ofReal (2 * R * n) *
-          ‖E3_grad f (y + t • (x - y))‖ₑ) ^ s :=
+          ‖e3Grad f (y + t • (x - y))‖ₑ) ^ s :=
         ENNReal.rpow_le_rpow ((E3_segment hf hx hy).trans
           (setLIntegral_mono' measurableSet_Ioc hpt)) hs0.le
     _ ≤ ∫⁻ t in Ioc (0 : ℝ) 1, (ENNReal.ofReal (2 * R * n) *
-          ‖E3_grad f (y + t • (x - y))‖ₑ) ^ s :=
+          ‖e3Grad f (y + t • (x - y))‖ₑ) ^ s :=
         E3_rpow_lintegral_le hs hmeas
     _ = ∫⁻ t in Ioc (0 : ℝ) 1, ENNReal.ofReal (2 * R * n) ^ s *
           (euclidBall x₀ R : Set (Fin n → ℝ)).indicator
-            (fun z => ‖E3_grad f z‖ₑ ^ s) (y + t • (x - y)) := by
+            (fun z => ‖e3Grad f z‖ₑ ^ s) (y + t • (x - y)) := by
         refine setLIntegral_congr_fun measurableSet_Ioc fun t ht => ?_
         rw [ENNReal.mul_rpow_of_nonneg _ _ hs0.le,
           indicator_of_mem (E3_ball_convex hx hy (Ioc_subset_Icc_self ht))]
@@ -431,7 +431,7 @@ theorem E3_smooth {s : ℝ} (hs : 1 ≤ s) {x₀ : Fin n → ℝ} {R : ℝ} (hR 
     eLpNorm (fun x => f x - (volume.real (euclidBall x₀ R : Set (Fin n → ℝ)))⁻¹ *
         ∫ y in (euclidBall x₀ R : Set (Fin n → ℝ)), f y) (ENNReal.ofReal s)
         (volume.restrict (euclidBall x₀ R : Set (Fin n → ℝ))) ≤
-      ENNReal.ofReal (2 * n * 2 ^ n * R) * eLpNorm (E3_grad f) (ENNReal.ofReal s)
+      ENNReal.ofReal (2 * n * 2 ^ n * R) * eLpNorm (e3Grad f) (ENNReal.ofReal s)
         (volume.restrict (euclidBall x₀ R : Set (Fin n → ℝ))) := by
   set B : Set (Fin n → ℝ) := (euclidBall x₀ R : Set (Fin n → ℝ)) with hB
   have hs0 : 0 < s := by linarith
@@ -439,7 +439,7 @@ theorem E3_smooth {s : ℝ} (hs : 1 ≤ s) {x₀ : Fin n → ℝ} {R : ℝ} (hR 
   have hB0 : volume B ≠ 0 := (E3_volume_ball_pos x₀ hR).ne'
   have hBt : volume B ≠ ⊤ := (volume_euclidBall_lt_top x₀ hR).ne
   set c := (volume.real B)⁻¹ * ∫ y in B, f y with hc
-  set H : (Fin n → ℝ) → ℝ≥0∞ := B.indicator (fun z => ‖E3_grad f z‖ₑ ^ s) with hH
+  set H : (Fin n → ℝ) → ℝ≥0∞ := B.indicator (fun z => ‖e3Grad f z‖ₑ ^ s) with hH
   have hHm : Measurable H := ((E3_measurable_grad f).eNorm.pow_const s).indicator hBm
   have hK : ENNReal.ofReal (2 * R * n) ^ s ≠ ⊤ :=
     ENNReal.rpow_ne_top_of_nonneg hs0.le ENNReal.ofReal_ne_top
@@ -470,10 +470,10 @@ theorem E3_smooth {s : ℝ} (hs : 1 ≤ s) {x₀ : Fin n → ℝ} {R : ℝ} (hR 
           ring
       _ = ENNReal.ofReal (2 * R * n) ^ s * 2 ^ n * ∫⁻ z, H z := by
           rw [ENNReal.inv_mul_cancel hB0 hBt, one_mul]
-  have hHint : ∫⁻ z, H z = ∫⁻ z in B, ‖E3_grad f z‖ₑ ^ s := lintegral_indicator hBm _
+  have hHint : ∫⁻ z, H z = ∫⁻ z in B, ‖e3Grad f z‖ₑ ^ s := lintegral_indicator hBm _
   have hfm : AEStronglyMeasurable (fun x => f x - c) (volume.restrict B) :=
     hfi.aestronglyMeasurable.sub aestronglyMeasurable_const
-  have hgm : AEStronglyMeasurable (E3_grad f) (volume.restrict B) :=
+  have hgm : AEStronglyMeasurable (e3Grad f) (volume.restrict B) :=
     (E3_measurable_grad f).aestronglyMeasurable
   have hp0 : ENNReal.ofReal s ≠ 0 := by simpa using hs0
   have hs1 : 0 ≤ 1 / s := one_div_nonneg.2 hs0.le
@@ -535,7 +535,7 @@ theorem poincare_ball_mean {n : ℕ} (hn : 1 ≤ n) (s : ℝ) [Fact (1 ≤ s)] :
     have hfi : IntegrableOn (fj j) (euclidBall x₀ R : Set (Fin n → ℝ)) :=
       ((Lp.memLp (wj j).value).integrable hp1).congr hv
     have hg : ⇑(wj j).grad =ᵐ[volume.restrict (euclidBall x₀ R : Set (Fin n → ℝ))]
-        E3_grad (fj j) := by
+        e3Grad (fj j) := by
       refine E3_grad_ae_eq hC hv (fun i => ?_) (wj j).2
       exact IntegrableOn.locallyIntegrableOn (((EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp'
         (Lp.memLp (wj j).grad)).integrable hp1)

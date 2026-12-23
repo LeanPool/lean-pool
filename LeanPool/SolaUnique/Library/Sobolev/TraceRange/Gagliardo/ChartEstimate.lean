@@ -143,10 +143,10 @@ theorem DT8_len_e {k : ℕ} :
   simp [dot]
 
 /-- The face `(-1, 1)^k`. -/
-abbrev DT8_face (k : ℕ) : TopologicalSpace.Opens (Fin k → ℝ) := cubeFace k
+abbrev dt8Face (k : ℕ) : TopologicalSpace.Opens (Fin k → ℝ) := cubeFace k
 
-theorem DT8_convex_face (k : ℕ) : Convex ℝ (DT8_face k : Set (Fin k → ℝ)) := by
-  simp only [DT8_face, cubeFace, openBox, TopologicalSpace.Opens.coe_mk]
+theorem DT8_convex_face (k : ℕ) : Convex ℝ (dt8Face k : Set (Fin k → ℝ)) := by
+  simp only [dt8Face, cubeFace, openBox, TopologicalSpace.Opens.coe_mk]
   exact convex_pi fun _ _ => convex_Ioo _ _
 
 /-- The inverse of a bi-Lipschitz chart enlarges Lebesgue measure by at most `A^n`. -/
@@ -229,7 +229,7 @@ theorem DT8_fubini {k : ℕ} {H : (Fin (k + 1) → ℝ) → ℝ≥0∞} (hH : Me
   rfl
 
 /-- The Slobodeckij kernel of order `1 - 1/p` on the `(n - 1)`-dimensional boundary. -/
-noncomputable def DT8_K (n : ℕ) (p : ℝ) (f : (Fin n → ℝ) → ℝ) (x y : Fin n → ℝ) : ℝ≥0∞ :=
+noncomputable def dt8K (n : ℕ) (p : ℝ) (f : (Fin n → ℝ) → ℝ) (x y : Fin n → ℝ) : ℝ≥0∞ :=
   if x = y then 0 else
     ENNReal.ofReal (|f x - f y| ^ p / len (x - y) ^ ((n : ℝ) - 1 + (p - 1)))
 
@@ -255,9 +255,9 @@ theorem DT8_near_pt {k : ℕ} {p : ℝ} (hp : 1 < p) {φ : (Fin (k + 1) → ℝ)
     (hsrc : Ψ.source =
       (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ)))
     (hlip : LipPair Ψ A A) {δ : ℝ} (hδ : A * δ ≤ 1 / 4) {a b : Fin k → ℝ}
-    (ha : a ∈ (DT8_face k : Set (Fin k → ℝ))) (hb : b ∈ (DT8_face k : Set (Fin k → ℝ))) :
+    (ha : a ∈ (dt8Face k : Set (Fin k → ℝ))) (hb : b ∈ (dt8Face k : Set (Fin k → ℝ))) :
     (if len (Ψ (Fin.insertNth (Fin.last k) 0 a) - Ψ (Fin.insertNth (Fin.last k) 0 b)) < δ then
-      DT8_K (k + 1) p φ (Ψ (Fin.insertNth (Fin.last k) 0 a))
+      dt8K (k + 1) p φ (Ψ (Fin.insertNth (Fin.last k) 0 a))
         (Ψ (Fin.insertNth (Fin.last k) 0 b)) else 0) ≤
       ENNReal.ofReal ((A : ℝ) ^ ((k : ℝ) - 1 + p)) * (if len (b - a) < 1 / 4 then
         ENNReal.ofReal (|φ (Ψ (Fin.insertNth (Fin.last k) 0 a)) -
@@ -280,7 +280,7 @@ theorem DT8_near_pt {k : ℕ} {p : ℝ} (hp : 1 < p) {φ : (Fin (k + 1) → ℝ)
     exact h
   by_cases h1 : len (x - y) < δ
   · simp only [h1, ↓reduceIte]
-    unfold DT8_K
+    unfold dt8K
     by_cases hxy : x = y
     · simp only [hxy, ↓reduceIte]; positivity
     simp only [hxy, ↓reduceIte]
@@ -328,7 +328,7 @@ theorem DT8_chart_near {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
     {δ : ℝ} (hδ : A * δ ≤ 1 / 4) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ φ : (Fin (k + 1) → ℝ) → ℝ, ContDiff ℝ 1 φ → HasCompactSupport φ →
       ∫⁻ x in Ψ.target, ∫⁻ y in Ψ.target,
-          (if len (x - y) < δ then DT8_K (k + 1) p φ x y else 0)
+          (if len (x - y) < δ then dt8K (k + 1) p φ x y else 0)
           ∂surfaceMeasure Ω ∂surfaceMeasure Ω ≤
         C * ∫⁻ x in (Ω : Set (Fin (k + 1) → ℝ)), ‖fderiv ℝ φ x‖ₑ ^ p := by
   classical
@@ -343,8 +343,8 @@ theorem DT8_chart_near {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
     ENNReal.mul_ne_top (ENNReal.mul_ne_top hc hc) (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
       (ENNReal.mul_ne_top hCf (ENNReal.mul_ne_top hAp
         (ENNReal.pow_ne_top ENNReal.coe_ne_top)))), fun φ hφ hφc => ?_⟩
-  set D : Set (Fin k → ℝ) := (DT8_face k : Set (Fin k → ℝ)) with hD
-  have hDm : MeasurableSet D := (DT8_face k).isOpen.measurableSet
+  set D : Set (Fin k → ℝ) := (dt8Face k : Set (Fin k → ℝ)) with hD
+  have hDm : MeasurableSet D := (dt8Face k).isOpen.measurableSet
   set Q : Set (Fin (k + 1) → ℝ) :=
     (openBox (n := k + 1) (fun _ => -1) (fun _ => 1) : Set (Fin (k + 1) → ℝ)) with hQ
   have hQm : MeasurableSet Q := (openBox _ _).isOpen.measurableSet
@@ -452,15 +452,15 @@ theorem DT8_chart_near {k : ℕ} (hk : 1 ≤ k) {p : ℝ} (hp : 1 < p)
             (ENNReal.continuous_rpow_const.comp hdφ).measurable
   -- assemble
   have hT := DT8_transport hc hg'm hle
-    (fun x y => if len (x - y) < δ then DT8_K (k + 1) p φ x y else 0)
+    (fun x y => if len (x - y) < δ then dt8K (k + 1) p φ x y else 0)
   calc ∫⁻ x in Ψ.target, ∫⁻ y in Ψ.target,
-          (if len (x - y) < δ then DT8_K (k + 1) p φ x y else 0)
+          (if len (x - y) < δ then dt8K (k + 1) p φ x y else 0)
           ∂surfaceMeasure Ω ∂surfaceMeasure Ω
       ≤ (A : ℝ≥0∞) ^ k * (A : ℝ≥0∞) ^ k * ∫⁻ a in D, ∫⁻ b in D,
-          (if len (g' a - g' b) < δ then DT8_K (k + 1) p φ (g' a) (g' b) else 0) := hT
+          (if len (g' a - g' b) < δ then dt8K (k + 1) p φ (g' a) (g' b) else 0) := hT
     _ = (A : ℝ≥0∞) ^ k * (A : ℝ≥0∞) ^ k * ∫⁻ a in D, ∫⁻ b in D,
           (if len (Ψ (Fin.insertNth (Fin.last k) 0 a) - Ψ (Fin.insertNth (Fin.last k) 0 b)) < δ
-            then DT8_K (k + 1) p φ (Ψ (Fin.insertNth (Fin.last k) 0 a))
+            then dt8K (k + 1) p φ (Ψ (Fin.insertNth (Fin.last k) 0 a))
               (Ψ (Fin.insertNth (Fin.last k) 0 b)) else 0) := by
         congr 1
         refine setLIntegral_congr_fun hDm fun a ha => setLIntegral_congr_fun hDm fun b hb => ?_

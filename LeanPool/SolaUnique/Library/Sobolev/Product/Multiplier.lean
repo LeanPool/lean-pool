@@ -315,7 +315,7 @@ theorem P4_exists_isMulOf_le {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : 
       _ = (2 * A + B) * ‖w‖ := by ring
 
 /-- The product relation is additive. -/
-theorem P4_isMulOf_add {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem P4_isMulOf_add {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {η : (Fin n → ℝ) → ℝ} {H : (Fin n → ℝ) → (Fin n → ℝ)} {w w' z z' : SobolevSpace Ω r}
     (hz : IsMulOf η H w z) (hz' : IsMulOf η H w' z') : IsMulOf η H (w + w') (z + z') := by
   have e1 : (z + z').value = z.value + z'.value := rfl
@@ -338,7 +338,7 @@ theorem P4_isMulOf_add {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [
     ring
 
 /-- The product relation is homogeneous. -/
-theorem P4_isMulOf_smul {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
+theorem P4_isMulOf_smul {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     {η : (Fin n → ℝ) → ℝ} {H : (Fin n → ℝ) → (Fin n → ℝ)} {w z : SobolevSpace Ω r} (c : ℝ)
     (hz : IsMulOf η H w z) : IsMulOf η H (c • w) (c • z) := by
   have e1 : (c • z).value = c • z.value := rfl

@@ -579,7 +579,7 @@ theorem RR4_measure_of_bound {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   obtain ⟨s, hs, hsC, -⟩ := Radon.existsUnique_of_dense_tests _
     (dense_smooth_testSpace Problem.dirichlet Ω hΩ) T C.toNNReal hT
   refine ⟨s, fun φ hφ => ?_, by rwa [Real.coe_toNNReal C hC0] at hsC⟩
-  have hmem : RR4_testC0 φ hφ ∈ smoothTestSubmodule Problem.dirichlet Ω hΩ :=
+  have hmem : rr4TestC0 φ hφ ∈ smoothTestSubmodule Problem.dirichlet Ω hΩ :=
     Submodule.subset_span ⟨φ, hφ, fun x => rfl⟩
   have h1 := hs ⟨_, hmem⟩
   have h2 : T ⟨_, hmem⟩ = ∫ x in (Ω : Set (Fin n → ℝ)),

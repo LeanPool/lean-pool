@@ -25,10 +25,10 @@ On a bounded open `Ω ⊆ ℝⁿ` and `1 < p < ∞`, the functionals `v ↦ ∫_
 `f ∈ C^∞_c(Ω)` are norm dense in the dual of the test space `V = P.testSubmodule Ω p`
 `PLaplace.dense_smooth_density_loads`.
 
-* `H3_valueCLM`: the value map `W^{1,p}(Ω) → Lᵖ(Ω)` as a continuous linear map.
+* `h3ValueCLM`: the value map `W^{1,p}(Ω) → Lᵖ(Ω)` as a continuous linear map.
 * `H3_exists_load`: each `f ∈ C^∞_c(Ω)` defines a continuous load `v ↦ ∫_Ω f · val v` on any
   subspace `V` of `W^{1,p}(Ω)`, by the Hölder pairing of `Lᵖ(Ω)` with the conjugate exponent.
-* `H3_loadSubmodule`: these loads form a submodule of `V'` (the tests are a vector space and the
+* `h3LoadSubmodule`: these loads form a submodule of `V'` (the tests are a vector space and the
   integrands are integrable by Hölder, `H3_integrable_mul`).
 * `H3_eq_zero_of_annihilated`: a `v ∈ W^{1,p}(Ω)` with `∫_Ω f · val v = 0` for every test `f` is
   zero: `val v = 0` a.e. in `Ω` by the fundamental lemma, so the weak-gradient identity gives
@@ -51,7 +51,7 @@ open Filter
 open scoped ContDiff
 
 /-- The value map `W^{1,p}(Ω) → Lᵖ(Ω)`, `w ↦ w.value`, as a continuous linear map. -/
-@[expose] noncomputable def H3_valueCLM {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+@[expose] noncomputable def h3ValueCLM {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (p : ℝ) [Fact (1 ≤ p)] :
     SobolevSpace Ω p →L[ℝ] Lp ℝ (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
   { toFun := fun w => w.value
@@ -61,7 +61,7 @@ open scoped ContDiff
       continuous_subtype_val }
 
 theorem H3_valueCLM_apply {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : H3_valueCLM Ω p w = w.value :=
+    [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : h3ValueCLM Ω p w = w.value :=
   rfl
 
 /-- A smooth Dirichlet test lies in every `Lᵠ(Ω)`. -/
@@ -92,7 +92,7 @@ theorem H3_exists_load {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
   have hfL := H3_memLp_test hf (ENNReal.ofReal p).conjExponent
   refine ⟨(((ContinuousLinearMap.mul ℝ ℝ).lpPairing (volume.restrict (Ω : Set (Fin n → ℝ)))
       (ENNReal.ofReal p) (ENNReal.ofReal p).conjExponent).flip (hfL.toLp f)).comp
-      ((H3_valueCLM Ω p).comp V.subtypeL), fun v => ?_⟩
+      ((h3ValueCLM Ω p).comp V.subtypeL), fun v => ?_⟩
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
     ContinuousLinearMap.lpPairing_eq_integral]
   refine integral_congr_ae ?_
@@ -114,7 +114,7 @@ theorem H3_isSmoothTest_const_mul {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
   ⟨contDiff_const.mul hf.1, hf.2.1.mul_left, tsupport_mul_subset_right.trans hf.2.2⟩
 
 /-- The smooth density loads on a subspace `V` of `W^{1,p}(Ω)` form a submodule of `V'`. -/
-noncomputable def H3_loadSubmodule {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
+noncomputable def h3LoadSubmodule {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
     [Fact (1 ≤ p)] (V : Submodule ℝ (SobolevSpace Ω p)) : Submodule ℝ (StrongDual ℝ V) where
   carrier := {ℓ : StrongDual ℝ V | ∃ f : (Fin n → ℝ) → ℝ,
       Problem.dirichlet.IsSmoothTest Ω f ∧
@@ -197,17 +197,17 @@ theorem H3_eq_zero_of_annihilated {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
   refine Subtype.ext (WithLp.ofLp_injective _ ?_)
   exact Prod.ext h1 h2
 
-/-- For a complete reflexive subspace `V` of `W^{1,p}(Ω)` on a bounded `Ω`, the smooth density
+/-- For a reflexive subspace `V` of `W^{1,p}(Ω)` on a bounded `Ω`, the smooth density
 loads are dense in `V'`. -/
 theorem H3_dense_of_reflexive {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
-    (V : Submodule ℝ (SobolevSpace Ω p)) [CompleteSpace V]
+    (V : Submodule ℝ (SobolevSpace Ω p))
     (hV : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ V)) :
     Dense {ℓ : StrongDual ℝ V | ∃ f : (Fin n → ℝ) → ℝ,
       Problem.dirichlet.IsSmoothTest Ω f ∧
       ∀ v : V, ℓ v = ∫ x in (Ω : Set (Fin n → ℝ)), f x * (v : SobolevSpace Ω p).value x} := by
   refine (@dense_dual_submodule_iff_annihilator V (Submodule.normedAddCommGroup V)
-    (Submodule.normedSpace V) _ hV (H3_loadSubmodule Ω p V)).2 fun v hv => ?_
+    (Submodule.normedSpace V) hV (h3LoadSubmodule Ω p V)).2 fun v hv => ?_
   have h : ∀ f : (Fin n → ℝ) → ℝ, Problem.dirichlet.IsSmoothTest Ω f →
       ∫ x in (Ω : Set (Fin n → ℝ)), f x * (v : SobolevSpace Ω p).value x = 0 := by
     intro f hf
@@ -220,7 +220,7 @@ end H3Helpers
 
 /-- On a bounded open `Ω` and `1 < p < ∞`, the functionals `v ↦ ∫_Ω f · val v`, `f ∈ C^∞_c(Ω)`, are
 norm dense in the dual of `W^{1,p}_0(Ω)` (Dirichlet) and of `W^{1,p}(Ω)` (Neumann). -/
-theorem dense_smooth_density_loads {n : ℕ} [NeZero n] (P : Problem)
+theorem dense_smooth_density_loads {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (p : ℝ) [Fact (1 ≤ p)] (hp : 1 < p) :
     Dense {ℓ : StrongDual ℝ (P.testSubmodule Ω p) | ∃ f : (Fin n → ℝ) → ℝ,
@@ -229,14 +229,14 @@ theorem dense_smooth_density_loads {n : ℕ} [NeZero n] (P : Problem)
         ℓ v = ∫ x in (Ω : Set (Fin n → ℝ)), f x * (v : SobolevSpace Ω p).value x} := by
   cases P with
   | dirichlet =>
-    have : CompleteSpace (Problem.dirichlet.testSubmodule Ω p) := completeSpace_w1pZero Ω p
     exact H3_dense_of_reflexive hΩ _ (reflexive_w1pZero Ω p hp)
   | neumann =>
     have hc : IsClosed ((⊤ : Submodule ℝ (SobolevSpace Ω p)) : Set (SobolevSpace Ω p)) := by
       simp
-    have : CompleteSpace (Problem.neumann.testSubmodule Ω p) := hc.isComplete.completeSpace_coe
-    exact H3_dense_of_reflexive hΩ _
-      (reflexive_of_isClosed_submodule (reflexive_w1p Ω p hp) ⊤ (by simp))
+    have href : Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ
+        (↥(⊤ : Submodule ℝ (SobolevSpace Ω p)))) :=
+      reflexive_of_isClosed_submodule (X := SobolevSpace Ω p) (reflexive_w1p Ω p hp) ⊤ hc
+    exact H3_dense_of_reflexive hΩ (Problem.neumann.testSubmodule Ω p) href
 
 end PLaplace
 

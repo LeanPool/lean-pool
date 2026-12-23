@@ -56,13 +56,13 @@ section A15_helpers
 variable {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ} [Fact (1 ≤ p)]
 
 /-- The value map `W^{1,p}(Ω) → Lᵖ(Ω)`, `w ↦ w.value`, as a continuous linear map. -/
-@[expose] noncomputable def A15_valueL :
+@[expose] noncomputable def a15ValueL :
     SobolevSpace Ω p →L[ℝ] Lp ℝ (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
   (ContinuousLinearMap.fst ℝ _ _).comp
     ((WithLp.prodContinuousLinearEquiv (ENNReal.ofReal p) ℝ _ _).toContinuousLinearMap.comp
       (Submodule.subtypeL _))
 
-theorem A15_valueL_apply (w : SobolevSpace Ω p) : A15_valueL w = w.value := rfl
+theorem A15_valueL_apply (w : SobolevSpace Ω p) : a15ValueL w = w.value := rfl
 
 /-- An element of `W^{1,p}(Ω)` with zero value is zero: its weak gradient vanishes a.e. -/
 theorem A15_eq_zero_of_value_eq_zero (x : SobolevSpace Ω p) (hx : x.value = 0) : x = 0 := by
@@ -129,8 +129,8 @@ theorem A15_tendsto_dual_of_value
   have hval : x.value = 0 := by
     apply SeparatingDual.eq_zero_of_forall_dual_eq_zero (R := ℝ)
     intro L
-    have h1 := hx (L.comp A15_valueL)
-    have h2 : Tendsto (fun j => (L.comp A15_valueL) (w (ns (k j)))) atTop (𝓝 0) := by
+    have h1 := hx (L.comp a15ValueL)
+    have h2 : Tendsto (fun j => (L.comp a15ValueL) (w (ns (k j)))) atTop (𝓝 0) := by
       apply squeeze_zero_norm (a := fun j => ‖L‖ * ‖(w (ns (k j))).value‖)
       · intro j
         exact L.le_opNorm _

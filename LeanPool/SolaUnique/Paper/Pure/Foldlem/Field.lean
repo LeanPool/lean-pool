@@ -213,7 +213,7 @@ private theorem ae_field_transform {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (
       simp only [foldField, ite_eq_left hpos, Matrix.toLin'_apply, ← hK, J]
   refine ⟨upper, upper.mono fun y hy => ?_⟩
   obtain ⟨x, hx, d, hd, hdℓ, hdInv, S, T, hS, hT, hTi, hST, hB⟩ := hy
-  let R := (X4_reflL k).toLinearMap
+  let R := (x4ReflL k).toLinearMap
   have hR (z : Fin (k + 1) → ℝ) : R z = reflectLast z := X4_reflL_apply z
   refine ⟨x, hx, d, hd, hdℓ, hdInv, R.comp S, T.comp R, ?_, ?_, ?_, ?_, ?_⟩
   · intro z

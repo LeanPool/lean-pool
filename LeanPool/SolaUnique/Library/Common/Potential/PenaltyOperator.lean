@@ -98,7 +98,7 @@ theorem coercive_pointwise {n : ℕ} {p ν Λ : ℝ} (hp : 1 < p) (hν : 0 < ν)
 
 /-- The negative-part penalty of the value defines an Lᵖ-dual field. -/
 theorem memLp_pen {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (hp2 : 2 ≤ p) [IsFiniteMeasure (volume.restrict (B : Set (Fin n → ℝ)))]
+    (hp2 : 2 ≤ p) [IsFiniteMeasure (volume.restrict (B : Set (Fin n → ℝ)))]
     (c : ℝ) (w : SobolevSpace B p) :
     MemLp (fun x => -c * max (-(w.value x)) 0) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (B : Set (Fin n → ℝ))) := by
@@ -286,7 +286,7 @@ theorem penalized_eq_add {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} 
 
 /-- The penalized operator pairing has a lower bound controlled by the gradient norm. -/
 theorem penalized_lower {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
-    [Fact (1 ≤ p)] (hp2 : 2 ≤ p) [IsFiniteMeasure (volume.restrict (B : Set (Fin n → ℝ)))]
+    [Fact (1 ≤ p)] (hp2 : 2 ≤ p)
     {ν Λ : ℝ} (hν : 0 < ν) (hΛ : 0 ≤ Λ) {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     (hb : StructureOn B p ν Λ b) {F0 : (Fin n → ℝ) → (Fin n → ℝ)}
     (hF0 : MemLp F0 (ENNReal.ofReal p) (volume.restrict (B : Set (Fin n → ℝ)))) {c : ℝ}
@@ -539,7 +539,7 @@ theorem exists_penalized_solution {n : ℕ} (hn : 1 ≤ n) {B : TopologicalSpace
     (div_pos hν (by positivity)) hK
     (penalized_lower hp2 hν hΛ hb hF0 hc hA) hKn
   exact @surjective_of_monotone_hemicontinuous (zeroTraceSubspace B p) _
-    (zeroTraceSubspace B p).normedSpace _
+    (zeroTraceSubspace B p).normedSpace
     (reflexive_w1pZero B p hp1) A
     (penalized_monotone hp2 hΛ hb hmono hF0 hc hA)
     (penalized_hemicontinuous hp2 hΛ hb hF0 hc hA) hcoer 0

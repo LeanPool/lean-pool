@@ -99,6 +99,7 @@ private theorem zero_pairing_of_cutoff
   exact tendsto_nhds_unique ((L.continuous.tendsto φ).comp hwlim)
     (tendsto_const_nhds.congr (fun j => (hw j).symm))
 
+omit [Fact (1 ≤ p)] in
 private theorem flux_bound_from_energy
     {D : Set (Fin n → ℝ)} {χ : (Fin n → ℝ) → ℝ}
     (hD : D ⊆ (Ω : Set (Fin n → ℝ))) (hDmeas : MeasurableSet D)
