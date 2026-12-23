@@ -1,0 +1,59 @@
+slug: seven-cosines
+title: Seven cosines on a line
+summary: >-
+  Let C be the set of cosines of rational multiples of 2π. An affine line
+  y = a + bx with ab ≠ 0 contains at most seven points of C × C, and exactly
+  sixteen lines attain the bound. The corresponding equation in two complex
+  roots of unity has at most 26 ordered solutions, with equality on the same
+  lines, and at most 24 elsewhere.
+branch: algebraic number theory
+entry_module: LeanPool.SevenCosines
+authors:
+  - Florent Tariolle
+source:
+  title: 'Seven cosines on a line: the sharp bound seven and the sixteen extremal lines'
+  authors:
+    - Florent Tariolle
+  url: https://github.com/Tariolle/seven-cosines/blob/7ba9154a5673430405e4ef2f1f81f580a3449c5e/docs/proof.md
+  doi: 10.5281/zenodo.25456712
+  github_repo: Tariolle/seven-cosines
+  commit: 7ba9154a5673430405e4ef2f1f81f580a3449c5e
+  announcement_url: https://github.com/Tariolle/seven-cosines/commit/552ad4e
+  announcement_date: '2026-12-20'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream formalization.yaml credits GPT-6.3 Astra agents with finding the proof and writing the Lean development under Florent Tariolle's direction, and Claude Opus 5.5 with the port and audit.
+main_declarations:
+  - Sept.affine_cosines
+  - Sept.extremal_lines
+  - Sept.roots_of_unity
+  - Sept.other_pairs
+  - Sept.extremal_parametrization
+  - Sept.extremal_root_lines
+main_results:
+  - declaration: Sept.affine_cosines
+    informal: >-
+      For real a,b with ab ≠ 0, at most seven first coordinates x satisfy x and a+bx in C.
+      Equality holds exactly when the set of doubled absolute axis intercepts is
+      the set {1,φ} or {1,1/φ}, with φ the golden ratio.
+    source_ref: Upstream README, sharp bound and equality criterion, and docs/proof.md.
+  - declaration: Sept.extremal_lines
+    informal: Exactly sixteen pairs (a,b) with ab ≠ 0 give seven such points.
+    source_ref: Upstream README, the sixteen extremal lines.
+  - declaration: Sept.roots_of_unity
+    informal: >-
+      The equation w+w⁻¹=2a+b(z+z⁻¹) has at most 26 ordered pairs of complex roots
+      of unity for ab ≠ 0, with equality under the same intercept condition.
+    source_ref: Upstream README, roots of unity result.
+  - declaration: Sept.other_pairs
+    informal: Off the sixteen extremal lines there are at most 24 ordered pairs of roots of unity satisfying the equation.
+    source_ref: Upstream README, roots of unity result.
+  - declaration: Sept.extremal_parametrization
+    informal: The line parametrization by the project function line gives precisely the seven-point lines when ab ≠ 0.
+    source_ref: Upstream Sept.lean and Sept/Count.lean, parametrization.
+  - declaration: Sept.extremal_root_lines
+    informal: Exactly sixteen pairs (a,b) with ab ≠ 0 give 26 ordered root-of-unity solutions.
+    source_ref: Upstream Sept.lean, extremal_root_lines.
+msc: ['11R18', '11D61', '11L03']
+tags: [cyclotomic fields, roots of unity, diophantine geometry, trigonometry]
