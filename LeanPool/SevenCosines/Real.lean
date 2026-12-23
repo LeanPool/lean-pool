@@ -37,7 +37,7 @@ theorem cos_root {t : ℝ} (ht : t ∈ C) : ∃ z, Root z ∧ tr z = 2 * (t : �
   obtain ⟨q, rfl⟩ := ht
   let w := ((2 * π * (q : ℝ) : ℝ) : ℂ) * Complex.I
   refine ⟨Complex.exp w, ⟨q.den, q.den_pos, ?_⟩, ?_⟩
-  · rw [← Complex.exp_nat_mul]
+  · rw [← Complex.exp_natCast_mul]
     convert Complex.exp_int_mul_two_pi_mul_I q.num using 2
     unfold w
     push_cast
