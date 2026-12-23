@@ -51,7 +51,7 @@ theorem positive_response_inverse_square
     convert hlim using 1
     · funext b
       rfl
-    · ring
+    · ring_nf
   · intro b hb
     have hsource : 0 < coupling * sourceMass :=
       mul_pos coupling_pos (source_calibration 0).2
