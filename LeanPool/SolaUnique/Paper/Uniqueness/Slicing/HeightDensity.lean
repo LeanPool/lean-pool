@@ -32,11 +32,11 @@ def positiveHeights : TopologicalSpace.Opens ℝ := ⟨Ioi 0, isOpen_Ioi⟩
 open Radon
 
 private theorem heightInclusion : MeasurableEmbedding (Subtype.val : positiveHeights → ℝ) :=
-  MeasurableEmbedding.subtype_coe isOpen_Ioi.measurableSet
+  MeasurableEmbedding.subtypeVal isOpen_Ioi.measurableSet
 
 private theorem bounded_height_set {E : Set positiveHeights} (hE : IsCompact E) :
     ∃ m : ℝ, 0 < m ∧ Subtype.val '' E ⊆ Ioo 0 m := by
-  obtain ⟨b, hb⟩ := (hE.image continuous_subtype_val).bddAbove
+  obtain ⟨b, hb⟩ := (hE.image continuous_subtypeVal).bddAbove
   refine ⟨max b 0 + 1, by positivity, ?_⟩
   rintro t ⟨s, hs, rfl⟩
   exact ⟨s.property, (hb ⟨s, hs, rfl⟩).trans_lt (by linarith [le_max_left b 0])⟩
@@ -486,7 +486,7 @@ theorem height_density {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hρpos : 0 ≤ᵐ[domainVolume Ω] ρ) :
     let μ := domainVolume Ω
     let v : Ω → ℝ := fun x => σ * u x
-    let f : BorelTest Ω → Ω → ℝ := fun φ x => φ.1 x * ρ x
+    let f : BorelTest Ω → Ω → ℝ := fun φ x => φ.val x * ρ x
     ∃ θ : BorelTest Ω → positiveHeights → ℝ,
       (∀ φ, IsSlicingDensity μ v (f φ) (θ φ) ∧
         ∀ k : positiveHeights, HeightLebesguePoint (extendHeight (θ φ)) k →
@@ -506,9 +506,9 @@ theorem height_density {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
             Tendsto (fun i => θ (compactTest (ζ i)) k) atTop (𝓝 (Θ k)) := by
   classical
   intro μ v f
-  have he := MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
+  have he := MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
   have heμ : Measure.map (Subtype.val : Ω → (Fin n → ℝ)) μ =
-      volume.restrict (Ω : Set (Fin n → ℝ)) := map_comap_subtype_coe Ω.isOpen.measurableSet _
+      volume.restrict (Ω : Set (Fin n → ℝ)) := map_comap_subtypeVal Ω.isOpen.measurableSet _
   have hu' : AEMeasurable (fun x : Ω => u x) μ :=
     he.aemeasurable_map_iff.1 (heμ.symm ▸ hu.1.aestronglyMeasurable.aemeasurable)
   have hv : AEMeasurable v μ := measurable_const.aemeasurable.mul hu'
@@ -537,12 +537,12 @@ theorem height_density {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     exact hx.2
   have hdens (φ : BorelTest Ω) :
       ∃ θ, IsSlicingDensity μ v (f φ) θ ∧ (0 ≤ᵐ[μ] f φ → ∀ t, 0 ≤ θ t) := by
-    refine signed_density hv (φ.2.1.aemeasurable.mul hρ) (fun E hE => ?_) (fun m hm => ?_)
+    refine signed_density hv (φ.property.1.aemeasurable.mul hρ) (fun E hE => ?_) (fun m hm => ?_)
     · filter_upwards [hz E hE] with x hx hxE
-      change φ.1 x * ρ x = 0
+      change φ.val x * ρ x = 0
       rw [hx hxE, mul_zero]
-    · obtain ⟨C, hC⟩ := φ.2.2
-      exact (hρfin m hm).bdd_mul φ.2.1.aestronglyMeasurable
+    · obtain ⟨C, hC⟩ := φ.property.2
+      exact (hρfin m hm).bdd_mul φ.property.1.aestronglyMeasurable
         (Eventually.of_forall fun x => hC x)
   choose θ hd hnon using hdens
   refine ⟨θ, fun φ => ⟨hd φ, density_right (hd φ)⟩, ?_⟩
