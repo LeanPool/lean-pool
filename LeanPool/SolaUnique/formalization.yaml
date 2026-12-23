@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: SOLA are unique
+  description: Formalizes the existence, uniqueness and stability of absolute renormalized solutions
+    of nonlinear elliptic equations with p-growth and arbitrary finite signed measure data on bounded
+    connected Lipschitz domains, for 2 < p < n and strongly monotone operators asymptotically homogeneous
+    at infinity. The Dirichlet problem has a unique solution with prescribed Sobolev trace; the Neumann
+    problem is solvable for balanced data and unique up to constants. Solutions obtained as limits
+    of approximations are unique. Includes the supporting Sobolev, capacity, trace, nonlinear potential
+    and measure theory.
+  authors:
+  - Cristiana De Filippis
+  - Tuomo Kuusi
+  - Giuseppe Mingione
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35J62
+  - 35R06
+  - 35A02
+  - 31C15
+  arxiv:
+  - math.AP
+sources:
+- title: SOLA are unique
+  relationship: formalizes
+  id: https://arxiv.org/abs/2612.27173
+related_formalizations:
+- name: tuomokuusi/SOLAareunique
+  id: https://github.com/tuomokuusi/SOLAareunique/tree/81296d06397aec326b86415e6c6f9c7bc4993fd4
+  relationship: adapts
+  note: 'Source revision recorded on import: 81296d06397aec326b86415e6c6f9c7bc4993fd4.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PLaplace.absoluteRenormalized_dirichlet_wellPosed
+  - declaration: PLaplace.absoluteRenormalized_neumann_wellPosed
+  - declaration: PLaplace.selects_of_sola_dirichlet
+  - declaration: PLaplace.selects_of_vague_dirichlet
+  - declaration: PLaplace.selects_of_weak_neumann
+  - declaration: PLaplace.existsUnique_capacitaryDecomposition
+  - declaration: PLaplace.existsUnique_energyPairing
+  - declaration: PLaplace.existsUnique_liftEnergySolution
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Cristiana De Filippis approved the definitions and eight main statements before
+      formalization; Tuomo Kuusi directed the work and reviewed the statements.
+  - method: agent
+    models:
+    - gpt-6-luna
+    - gpt-6.2-sol
+    - claude-opus-5-5
+    - claude-sonnet-5-5
+    - gpt-6.3-astra
+    - gemini-4-carbon
+    framework: Codex, Claude Code and Antigravity, directed by Tuomo Kuusi
+  notes: Upstream reports AI agents wrote the Lean proofs and intermediate statements. The initial public revision uses Lean 4.35.0. The later documentation revision
+    b8047beef23c901ca77a40a0f55b5874640b9d43 uses Lean 4.37.1. Lean Pool ports
+    the initial proof sources to its pinned Lean 4.36.0.
+review:
+  status: agent-reviewed
+  notes: The upstream authors approved and reviewed the eight main statements. The upstream metadata
+    reports kernel and comparator verification; the upstream record does not claim external peer
+    review.
+fidelity:
+  divergences: Upstream documents 61 deviations in doc/deviations.md, including realization of the
+    Sobolev trace space as the quotient W^{1,p}/W^{1,p}_0. The five main theorems retain the paper’s
+    explicit hypotheses; uniqueness is almost-everywhere uniqueness.

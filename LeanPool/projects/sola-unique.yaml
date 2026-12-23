@@ -1,0 +1,90 @@
+slug: sola-unique
+title: SOLA are unique
+summary: >-
+  Formalizes the existence, uniqueness and stability of absolute renormalized
+  solutions of nonlinear elliptic equations with p-growth and arbitrary finite
+  signed measure data on bounded connected Lipschitz domains, for 2 < p < n
+  and strongly monotone operators asymptotically homogeneous at infinity.
+  The Dirichlet problem has a unique solution with prescribed Sobolev trace;
+  the Neumann problem is solvable for balanced data and unique up to constants.
+  Solutions obtained as limits of approximations are unique. Includes the
+  supporting Sobolev, capacity, trace, nonlinear potential and measure theory.
+branch: analysis
+entry_module: LeanPool.SolaUnique
+authors:
+  - Cristiana De Filippis
+  - Tuomo Kuusi
+  - Giuseppe Mingione
+source:
+  title: SOLA are unique
+  arxiv: '2612.27173'
+  url: https://github.com/tuomokuusi/SOLAareunique/tree/81296d06397aec326b86415e6c6f9c7bc4993fd4
+  github_repo: tuomokuusi/SOLAareunique
+  commit: 81296d06397aec326b86415e6c6f9c7bc4993fd4
+  announcement_url: https://github.com/tuomokuusi/SOLAareunique/commit/81296d06397aec326b86415e6c6f9c7bc4993fd4
+  announcement_date: '2026-12-21T19:40:10Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream formalization.yaml states that AI agents wrote the Lean proofs and
+  intermediate statements; Cristiana De Filippis approved the definitions and
+  main statements, and Tuomo Kuusi directed the formalization and reviewed them.
+main_declarations:
+  - PLaplace.absoluteRenormalized_dirichlet_wellPosed
+  - PLaplace.absoluteRenormalized_neumann_wellPosed
+  - PLaplace.selects_of_sola_dirichlet
+  - PLaplace.selects_of_vague_dirichlet
+  - PLaplace.selects_of_weak_neumann
+  - PLaplace.existsUnique_capacitaryDecomposition
+  - PLaplace.existsUnique_energyPairing
+  - PLaplace.existsUnique_liftEnergySolution
+main_results:
+  - declaration: PLaplace.absoluteRenormalized_dirichlet_wellPosed
+    informal: >-
+      The signed Dirichlet problem under the paper's growth, homogeneity and rate
+      assumptions has a unique absolute renormalized solution given a Sobolev
+      quotient trace and continuous load. It is also the unique lifted solution,
+      is selected by every strict energy approximation, and such approximations
+      exist with smooth compactly supported densities.
+    source_ref: arXiv:2612.27173, Theorem 1
+  - declaration: PLaplace.absoluteRenormalized_neumann_wellPosed
+    informal: >-
+      The signed Neumann problem has a solution precisely for balanced data.
+      There is a unique zero-mean solution, every solution is its translate by a
+      constant, and strict balanced energy approximations select it.
+    source_ref: arXiv:2612.27173, Theorem 2
+  - declaration: PLaplace.selects_of_sola_dirichlet
+    informal: >-
+      For homogeneous Dirichlet data and a field vanishing at zero gradient,
+      bounded densities with uniformly bounded L1 norms converging in distributions
+      select the absolute renormalized solution.
+    source_ref: arXiv:2612.27173, Theorem 3
+  - declaration: PLaplace.selects_of_vague_dirichlet
+    informal: >-
+      Dirichlet energy solutions with uniformly bounded total variation data,
+      vague measure convergence and norm convergence of traces and loads select
+      the renormalized solution for the limit.
+    source_ref: arXiv:2612.27173, Theorem 4
+  - declaration: PLaplace.selects_of_weak_neumann
+    informal: >-
+      Balanced Neumann energy data of uniformly bounded total variation converging
+      weakly on the closure, with convergent loads, have balanced limit data.
+      Zero-mean energy solutions select the unique normalized limit solution.
+    source_ref: arXiv:2612.27173, Theorem 5
+  - declaration: PLaplace.existsUnique_capacitaryDecomposition
+    informal: Every signed measure has a unique diffuse and positive and negative concentrated decomposition relative to Sobolev capacity.
+    source_ref: arXiv:2612.27173, Definition 1 and Lemma 2.8
+  - declaration: PLaplace.existsUnique_energyPairing
+    informal: Every energy measure has a unique continuous pairing with the test space extending its smooth-test integrals.
+    source_ref: arXiv:2612.27173, Section 1.3
+  - declaration: PLaplace.existsUnique_liftEnergySolution
+    informal: The energy lift of the trace and continuous load exists and is unique under the standing hypotheses.
+    source_ref: arXiv:2612.27173, Definition 4
+msc: ['35J62', '35R06', '35A02', '31C15']
+tags:
+  - nonlinear elliptic equations
+  - renormalized solutions
+  - Sobolev spaces
+  - measure data
+  - capacity
