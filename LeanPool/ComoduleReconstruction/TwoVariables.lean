@@ -22,7 +22,7 @@ For three coalgebras we only need that `s : C ⊗ (D ⊗ E) → V` is determined
 on the triple tensor products (`externalCoactAlong_eq_iff₃`).
 -/
 
-public section
+@[expose] public section
 
 open scoped TensorProduct
 open CategoryTheory TauCeti TauCeti.Comodule
@@ -42,7 +42,7 @@ variable (M N : Type*) [AddCommMonoid M] [Module R M] [Comodule R C M]
 variable [AddCommMonoid N] [Module R N] [Comodule R D N]
 
 /-- The map `m ⊗ n ↦ ∑ (m₀ ⊗ n₀) ⊗ s(m₁ ⊗ n₁)` of a linear map `s : C ⊗ D → V`. -/
-@[expose] def externalCoactAlong :
+noncomputable def externalCoactAlong :
     (C ⊗[R] D →ₗ[R] V) →ₗ[R] M ⊗[R] N →ₗ[R] (M ⊗[R] N) ⊗[R] V :=
   coactAlong (C := C ⊗[R] D) (M ⊗[R] N)
 
@@ -86,13 +86,14 @@ theorem tensor_ext_tensorFunctional {M N : Type*} [AddCommMonoid M] [Module k M]
       | add t t' ht ht' => simp only [TensorProduct.add_tmul, map_add, ht, ht']
       | tmul m n => simp [mul_smul]
   apply (TensorProduct.assoc k M N V).injective
-  refine tensor_ext_functional fun φ => tensor_ext_functional fun ψ => ?_
+  refine tensor_ext_functional (M := M) (W := N ⊗[k] V) fun φ =>
+    tensor_ext_functional (M := N) (W := V) fun ψ => ?_
   rw [key, key, h]
 
 variable (k C D V) in
 /-- The families of linear maps `η_{M,N} : M ⊗ N → (M ⊗ N) ⊗ V`, natural in the finite-dimensional
 `C`-comodule `M` and the finite-dimensional `D`-comodule `N`. -/
-@[expose] def NaturalFamily₂ : Submodule k (∀ (M : FGComoduleCat.{u, v, v} k C)
+def NaturalFamily₂ : Submodule k (∀ (M : FGComoduleCat.{u, v, v} k C)
     (N : FGComoduleCat.{u, w, w} k D), M ⊗[k] N →ₗ[k] (M ⊗[k] N) ⊗[k] V) where
   carrier := {η | ∀ ⦃M M' : FGComoduleCat.{u, v, v} k C⦄ ⦃N N' : FGComoduleCat.{u, w, w} k D⦄
     (f : M ⟶ M') (g : N ⟶ N') (m : M) (n : N),
@@ -106,7 +107,7 @@ variable (k C D V) in
 
 variable (k C D V) in
 /-- The natural family `m ⊗ n ↦ ∑ (m₀ ⊗ n₀) ⊗ s(m₁ ⊗ n₁)` of a linear map `s : C ⊗ D → V`. -/
-@[expose] def familyOfLinear₂ : (C ⊗[k] D →ₗ[k] V) →ₗ[k] NaturalFamily₂ k C D V where
+noncomputable def familyOfLinear₂ : (C ⊗[k] D →ₗ[k] V) →ₗ[k] NaturalFamily₂ k C D V where
   toFun s := ⟨fun M N => externalCoactAlong M N s, fun _ _ _ _ f g m n =>
     coactAlong_naturality s (externalMap f.hom g.hom) (m ⊗ₜ[k] n)⟩
   map_add' s t := Subtype.ext (funext fun M => funext fun N =>
@@ -143,7 +144,7 @@ noncomputable def slice (η : NaturalFamily₂ k C D V) (N : FGComoduleCat.{u, w
           LinearEquiv.coe_coe, TensorProduct.rid_tmul, map_smul]
         rfl⟩
   map_add' n n' := Subtype.ext <| funext fun M => LinearMap.ext fun m => by
-    simp [TensorProduct.tmul_add]
+    simp
   map_smul' c n := Subtype.ext <| funext fun M => LinearMap.ext fun m => by
     simp
 

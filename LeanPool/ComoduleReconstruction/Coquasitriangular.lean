@@ -29,7 +29,7 @@ No condition is put on the braiding beyond the axioms: it is not assumed to be t
 underlying vector spaces, nor to be compatible with it.
 -/
 
-public section
+@[expose] public section
 
 open scoped TensorProduct
 open CategoryTheory MonoidalCategory TauCeti TauCeti.Comodule WithConv

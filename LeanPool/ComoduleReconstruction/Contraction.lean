@@ -23,7 +23,7 @@ coefficients are the tensors of matrix coefficients (`matrixCoefficient_external
 Comodules, their morphisms and their matrix coefficients are those of Tau Ceti.
 -/
 
-public section
+@[expose] public section
 
 open scoped TensorProduct
 open TauCeti TauCeti.Comodule
@@ -38,7 +38,7 @@ variable (M : Type*) [AddCommMonoid M] [Module R M] [Comodule R C M]
 
 /-- The map `m ↦ ∑ m₀ ⊗ s(m₁)` obtained by applying a linear map `s : C → V` to the coalgebra
 factor of a coaction. -/
-@[expose] def coactAlong : (C →ₗ[R] V) →ₗ[R] M →ₗ[R] M ⊗[R] V where
+def coactAlong : (C →ₗ[R] V) →ₗ[R] M →ₗ[R] M ⊗[R] V where
   toFun s := s.lTensor M ∘ₗ coact (R := R) (C := C) (M := M)
   map_add' s t := by rw [LinearMap.lTensor_add, LinearMap.add_comp]
   map_smul' r s := by rw [LinearMap.lTensor_smul, LinearMap.smul_comp, RingHom.id_apply]
@@ -80,7 +80,7 @@ theorem coactAlong_naturality {N : Type*} [AddCommMonoid N] [Module R N] [Comodu
     (s : C →ₗ[R] V) (f : Hom R C M N) (m : M) :
     coactAlong N s (f.toLinearMap m) = f.toLinearMap.rTensor V (coactAlong M s m) := by
   rw [coactAlong_apply, coactAlong_apply, ← LinearMap.lTensor_rTensor_comm,
-    LinearMap.rTensor_def, map_coact_apply]
+    LinearMap.rTensor_def, Hom.map_coact_apply]
   rfl
 
 /-- Evaluating a contraction against a functional `φ` gives the value of `s` on a matrix
@@ -105,7 +105,7 @@ variable [AddCommMonoid N] [Module R N] [Comodule R D N]
 
 variable (R C D) in
 /-- The external coaction `m ⊗ n ↦ ∑ (m₀ ⊗ n₀) ⊗ (m₁ ⊗ n₁)`. -/
-@[expose] def externalCoact : M ⊗[R] N →ₗ[R] (M ⊗[R] N) ⊗[R] (C ⊗[R] D) :=
+def externalCoact : M ⊗[R] N →ₗ[R] (M ⊗[R] N) ⊗[R] (C ⊗[R] D) :=
   (TensorProduct.tensorTensorTensorComm R M C N D).toLinearMap ∘ₗ
     TensorProduct.map (coact (R := R) (C := C)) (coact (R := R) (C := D))
 
@@ -113,6 +113,7 @@ theorem externalCoact_tmul (m : M) (n : N) :
     externalCoact R C D M N (m ⊗ₜ n) = TensorProduct.tensorTensorTensorComm R M C N D
       (coact (R := R) (C := C) m ⊗ₜ coact (R := R) (C := D) n) := rfl
 
+omit [Coalgebra R C] [Coalgebra R D] [Comodule R C M] [Comodule R D N] in
 variable {M N} in
 /-- Two maps applied to the coalgebra factors before or after the middle exchange. -/
 theorem lTensor_map_tensorTensorTensorComm {V W : Type*} [AddCommMonoid V] [Module R V]
@@ -155,7 +156,7 @@ private theorem assoc_rTensor_externalCoact (p : M ⊗[R] C) (q : N ⊗[R] D) :
 variable (R C D) in
 /-- The external tensor product of a `C`-comodule and a `D`-comodule, a comodule over `C ⊗ D`.
 It is not an instance, since a tensor product can carry other coactions. -/
-@[expose, implicit_reducible]
+@[implicit_reducible]
 def externalTensor : Comodule R (C ⊗[R] D) (M ⊗[R] N) where
   coact := externalCoact R C D M N
   coassoc := by
@@ -181,7 +182,7 @@ theorem externalTensor_coact :
 variable {M N}
 
 /-- The product functional `φ ⊗ ψ` on `M ⊗ N`. -/
-@[expose] def tensorFunctional (φ : M →ₗ[R] R) (ψ : N →ₗ[R] R) : M ⊗[R] N →ₗ[R] R :=
+def tensorFunctional (φ : M →ₗ[R] R) (ψ : N →ₗ[R] R) : M ⊗[R] N →ₗ[R] R :=
   LinearMap.mul' R R ∘ₗ TensorProduct.map φ ψ
 
 omit [Comodule R C M] [Comodule R D N] in
@@ -201,10 +202,10 @@ theorem matrixCoefficient_external (φ : M →ₗ[R] R) (ψ : N →ₗ[R] R) (m 
   | tmul m' c =>
     induction coact (R := R) (C := D) n with
     | add y y' hy hy' => simp only [TensorProduct.tmul_add, map_add, hy, hy']
-    | tmul n' d => simp [TensorProduct.smul_tmul_smul]
+    | tmul n' d => simp [TensorProduct.tmul_smul, TensorProduct.smul_tmul', smul_smul, mul_comm]
 
 /-- The external tensor product of two morphisms of comodules. -/
-@[expose] def externalMap {M' N' : Type*} [AddCommMonoid M'] [Module R M'] [Comodule R C M']
+def externalMap {M' N' : Type*} [AddCommMonoid M'] [Module R M'] [Comodule R C M']
     [AddCommMonoid N'] [Module R N'] [Comodule R D N'] (f : Hom R C M M') (g : Hom R D N N') :
     Hom R (C ⊗[R] D) (M ⊗[R] N) (M' ⊗[R] N') where
   toLinearMap := TensorProduct.map f.toLinearMap g.toLinearMap

@@ -24,7 +24,7 @@ The same holds in two variables: a natural coaction of a coalgebra `E` on the sp
 (`naturalCoactionEquiv₂`).
 -/
 
-public section
+@[expose] public section
 
 open scoped TensorProduct
 open CategoryTheory TauCeti TauCeti.Comodule
@@ -108,7 +108,7 @@ end NaturalCoaction
 noncomputable def naturalCoactionEquiv : (C →ₗc[k] D) ≃ NaturalCoaction k C D where
   toFun := NaturalCoaction.ofCoalgHom k C D
   invFun := NaturalCoaction.toCoalgHom
-  left_inv f := CoalgHom.toLinearMap_injective
+  left_inv f := CoalgHom.linearMapOfClass_injective
     (naturalFamilyEquiv.symm_apply_apply f.toLinearMap)
   right_inv ρ := NaturalCoaction.ext (naturalFamilyEquiv.apply_symm_apply ρ.family)
 
@@ -119,7 +119,7 @@ theorem naturalCoactionEquiv_family (f : C →ₗc[k] D) (M : FGComoduleCat.{u, 
 theorem coalgHom_ext_coactAlong {f g : C →ₗc[k] D}
     (h : ∀ M : FGComoduleCat.{u, v, v} k C,
       coactAlong M f.toLinearMap = coactAlong M g.toLinearMap) : f = g :=
-  CoalgHom.toLinearMap_injective ((coactAlong_eq_iff _ _).mp h)
+  CoalgHom.linearMapOfClass_injective ((coactAlong_eq_iff _ _).mp h)
 
 /-- The coaction of a corestricted comodule is the contraction with the coalgebra map. -/
 theorem corestrict_coact_eq (f : C →ₗc[k] D) (M : FGComoduleCat.{u, v, v} k C) :
@@ -182,8 +182,9 @@ theorem existsUnique_corestrict_iso :
     ∃! f : C →ₗc[k] D, ∃ α : F ≅ FGComoduleCat.corestrict f,
       ∀ M, (forget₂ (FGComoduleCat.{u, w, v} k D) (SemimoduleCat.{v} k)).map (α.hom.app M) =
         e.hom.app M := by
-  have hf : ∀ M, coactAlong M (coactionOfFunctor F e).toCoalgHom.toLinearMap =
-      transportedCoact F e M := (coactionOfFunctor F e).coactAlong_symm
+  have hf : ∀ M : FGComoduleCat.{u, v, v} k C,
+      coactAlong M (coactionOfFunctor F e).toCoalgHom.toLinearMap = transportedCoact F e M :=
+    (coactionOfFunctor F e).coactAlong_symm
   refine ⟨(coactionOfFunctor F e).toCoalgHom, ?_, ?_⟩
   · refine ⟨NatIso.ofComponents (fun M => FGComoduleCat.isoOfLinearEquiv
       (N := (FGComoduleCat.corestrict (coactionOfFunctor F e).toCoalgHom).obj M)
@@ -266,7 +267,7 @@ noncomputable def naturalCoactionEquiv₂ : (C ⊗[k] D →ₗc[k] E) ≃ Natura
       map_comp_comul := (externalCoactAlong_coassoc_iff _).mp fun M N t => by
         rw [externalCoactAlong_naturalFamilyEquiv₂_symm]
         exact ρ.coassoc M N t }
-  left_inv f := CoalgHom.toLinearMap_injective
+  left_inv f := CoalgHom.linearMapOfClass_injective
     (naturalFamilyEquiv₂.symm_apply_apply f.toLinearMap)
   right_inv ρ := NaturalCoaction₂.ext (naturalFamilyEquiv₂.apply_symm_apply ρ.family)
 

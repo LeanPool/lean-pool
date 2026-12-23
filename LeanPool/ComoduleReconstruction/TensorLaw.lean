@@ -34,7 +34,7 @@ object are the algebra maps `H → A` (`tensorFamilyEquiv`). For `H` a commutati
 neither commutativity nor an antipode is used here.
 -/
 
-public section
+@[expose] public section
 
 open scoped TensorProduct
 open TauCeti TauCeti.Comodule
@@ -65,7 +65,7 @@ theorem tensorLawEquiv_family (μ : C ⊗[k] C →ₗc[k] C) (M N : FGComoduleCa
     (tensorLawEquiv μ).family.1 M N = externalCoactAlong M N μ.toLinearMap := rfl
 
 /-- The comodule `M ⊗ N` for the tensor product defined by `μ : C ⊗ C → C`. -/
-@[expose, implicit_reducible]
+@[implicit_reducible]
 def lawTensor (μ : C ⊗[k] C →ₗc[k] C) (M N : Type*) [AddCommMonoid M] [Module k M]
     [Comodule k C M] [AddCommMonoid N] [Module k N] [Comodule k C N] : Comodule k C (M ⊗[k] N) :=
   Corestrict μ

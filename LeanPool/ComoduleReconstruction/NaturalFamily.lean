@@ -25,7 +25,7 @@ The linear map is glued from its restrictions to the finite-dimensional subcomod
 cover `C` by the fundamental theorem on comodules (in Tau Ceti).
 -/
 
-public section
+@[expose] public section
 
 open scoped TensorProduct
 open CategoryTheory TauCeti TauCeti.Comodule
@@ -37,13 +37,15 @@ universe u v w x
 variable {k : Type u} [Field k] {C : Type v} [AddCommGroup C] [Module k C] [Coalgebra k C]
 variable {V : Type x} [AddCommGroup V] [Module k V]
 
-/-- Two elements of `M ⊗ V` agree if all functionals on `M` give them the same value in `V`. -/
-theorem tensor_ext_functional {M : Type*} [AddCommMonoid M] [Module k M] {x y : M ⊗[k] V}
-    (h : ∀ φ : M →ₗ[k] k, TensorProduct.lid k V (φ.rTensor V x) =
-      TensorProduct.lid k V (φ.rTensor V y)) : x = y := by
+/-- Two elements of `M ⊗ W` agree if all functionals on `M` give them the same value in `W`. -/
+theorem tensor_ext_functional {M : Type*} [AddCommMonoid M] [Module k M]
+    {W : Type*} [AddCommMonoid W] [Module k W] {x y : M ⊗[k] W}
+    (h : ∀ φ : M →ₗ[k] k, TensorProduct.lid k W (φ.rTensor W x) =
+      TensorProduct.lid k W (φ.rTensor W y)) : x = y := by
+  let : AddCommGroup M := Module.addCommMonoidToAddCommGroup k
   let b := Module.Free.chooseBasis k M
-  have key : ∀ (z : M ⊗[k] V) i, TensorProduct.equivFinsuppOfBasisLeft b z i =
-      TensorProduct.lid k V ((b.coord i).rTensor V z) := fun z i => by
+  have key : ∀ (z : M ⊗[k] W) i, TensorProduct.equivFinsuppOfBasisLeft b z i =
+      TensorProduct.lid k W ((b.coord i).rTensor W z) := fun z i => by
     induction z with
     | tmul m v => simp
     | add z z' hz hz' => simp only [map_add, Finsupp.add_apply, hz, hz']
@@ -54,7 +56,7 @@ theorem tensor_ext_functional {M : Type*} [AddCommMonoid M] [Module k M] {x y : 
 variable (k C V) in
 /-- The natural families of linear maps `η_M : M → M ⊗ V`, for `M` a finite-dimensional
 comodule. -/
-@[expose] def NaturalFamily :
+def NaturalFamily :
     Submodule k (∀ M : FGComoduleCat.{u, v, v} k C, M →ₗ[k] M ⊗[k] V) where
   carrier := {η | ∀ ⦃M N : FGComoduleCat.{u, v, v} k C⦄ (f : M ⟶ N) (m : M),
     η N (f.hom.toLinearMap m) = f.hom.toLinearMap.rTensor V (η M m)}
@@ -70,7 +72,7 @@ theorem mem_naturalFamily {η : ∀ M : FGComoduleCat.{u, v, v} k C, M →ₗ[k]
 
 variable (k C V) in
 /-- The natural family `m ↦ ∑ m₀ ⊗ s(m₁)` of a linear map `s : C → V`. -/
-@[expose] def familyOfLinear : (C →ₗ[k] V) →ₗ[k] NaturalFamily k C V where
+def familyOfLinear : (C →ₗ[k] V) →ₗ[k] NaturalFamily k C V where
   toFun s := ⟨fun M => coactAlong M s, fun _ _ f m => coactAlong_naturality s f.hom m⟩
   map_add' s t := Subtype.ext (funext fun M => map_add (coactAlong M) s t)
   map_smul' r s := Subtype.ext (funext fun M => map_smul (coactAlong M) r s)
@@ -97,12 +99,16 @@ noncomputable abbrev regularCounit (N : FiniteRegular k C) : regularObject N →
 /-- The inclusion of a finite-dimensional subcomodule of `C` in a larger one. -/
 noncomputable def regularInclusion {N Q : FiniteRegular k C} (h : N.1 ≤ Q.1) :
     regularObject N ⟶ regularObject Q :=
-  ObjectProperty.homMk
-    (ComoduleCat.ofHom ((Subcomodule.subtype N.1).codRestrict Q.1 fun n => h n.2))
+  ObjectProperty.homMk (ComoduleCat.ofHom (R := k) (C := C)
+    ((Subcomodule.subtype N.1).codRestrict Q.1 fun n => by
+      rw [Subcomodule.subtype_apply]
+      exact h n.2))
 
 theorem regularInclusion_toLinearMap {N Q : FiniteRegular k C} (h : N.1 ≤ Q.1) :
     (regularInclusion h).hom.toLinearMap = Submodule.inclusion h :=
-  LinearMap.ext fun n => Subtype.ext (Comodule.Hom.codRestrict_apply _ _ _ n)
+  LinearMap.ext fun n => Subtype.ext <|
+    (Comodule.Hom.codRestrict_apply (Subcomodule.subtype N.1) Q.1 _ n).trans
+      (Subcomodule.subtype_apply N.1 n)
 
 /-- The value of a natural family on a finite-dimensional subcomodule of `C`, read through the
 counit. -/
@@ -139,7 +145,8 @@ theorem exists_regular_hom (M : FGComoduleCat.{u, v, v} k C) (φ : M →ₗ[k] k
   let N : FiniteRegular k C :=
     ⟨c.range, Subcomodule.mem_finiteSubcomodules.mpr c.range_finite⟩
   let f : M ⟶ regularObject N :=
-    ObjectProperty.homMk (ComoduleCat.ofHom (c.codRestrict c.range c.mem_range_self))
+    ObjectProperty.homMk
+      (ComoduleCat.ofHom (R := k) (C := C) (c.codRestrict c.range c.mem_range_self))
   have hf : ∀ m : M, SMulMemClass.subtype N.1 (f.hom.toLinearMap m) =
       matrixCoefficient (R := k) (C := C) φ m := fun m =>
     (Comodule.Hom.codRestrict_apply c c.range c.mem_range_self m).trans

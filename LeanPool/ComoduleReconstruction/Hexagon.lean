@@ -18,7 +18,7 @@ Let `H` be a bialgebra over a field and `r` a form on `H ⊗ H`. On the triple t
 `r (μ ⊗ id) = r₁₃ * r₂₃` in the convolution algebra.
 -/
 
-public section
+@[expose] public section
 
 open scoped TensorProduct
 open TauCeti TauCeti.Comodule WithConv
@@ -34,19 +34,19 @@ section Legs
 variable {R C : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
 
 /-- The form `r₁₂ : a ⊗ (b ⊗ c) ↦ r(a ⊗ b) ε(c)`. -/
-@[expose] noncomputable def leg₁₂ (r : WithConv (C ⊗[R] C →ₗ[R] R)) :
+noncomputable def leg₁₂ (r : WithConv (C ⊗[R] C →ₗ[R] R)) :
     WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) :=
   toConv (r.ofConv ∘ₗ ((TensorProduct.rid R C).toLinearMap ∘ₗ
     (Coalgebra.counit (R := R) (A := C)).lTensor C).lTensor C)
 
 /-- The form `r₁₃ : a ⊗ (b ⊗ c) ↦ ε(b) r(a ⊗ c)`. -/
-@[expose] noncomputable def leg₁₃ (r : WithConv (C ⊗[R] C →ₗ[R] R)) :
+noncomputable def leg₁₃ (r : WithConv (C ⊗[R] C →ₗ[R] R)) :
     WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) :=
   toConv (r.ofConv ∘ₗ ((TensorProduct.lid R C).toLinearMap ∘ₗ
     (Coalgebra.counit (R := R) (A := C)).rTensor C).lTensor C)
 
 /-- The form `r₂₃ : a ⊗ (b ⊗ c) ↦ ε(a) r(b ⊗ c)`. -/
-@[expose] noncomputable def leg₂₃ (r : WithConv (C ⊗[R] C →ₗ[R] R)) :
+noncomputable def leg₂₃ (r : WithConv (C ⊗[R] C →ₗ[R] R)) :
     WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) :=
   toConv (r.ofConv ∘ₗ (TensorProduct.lid R (C ⊗[R] C)).toLinearMap ∘ₗ
     (Coalgebra.counit (R := R) (A := C)).rTensor (C ⊗[R] C))
@@ -205,12 +205,12 @@ theorem tripleAction_eq_iff (S T : WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k))
   exact h M N P t
 
 /-- The form `r (id ⊗ μ) : a ⊗ (b ⊗ c) ↦ r(a ⊗ bc)`. -/
-@[expose] noncomputable def mulRight (r : WithConv (H ⊗[k] H →ₗ[k] k)) :
+noncomputable def mulRight (r : WithConv (H ⊗[k] H →ₗ[k] k)) :
     WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k) :=
   toConv (r.ofConv ∘ₗ (LinearMap.mul' k H).lTensor H)
 
 /-- The form `r (μ ⊗ id) : a ⊗ (b ⊗ c) ↦ r(ab ⊗ c)`. -/
-@[expose] noncomputable def mulLeft (r : WithConv (H ⊗[k] H →ₗ[k] k)) :
+noncomputable def mulLeft (r : WithConv (H ⊗[k] H →ₗ[k] k)) :
     WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k) :=
   toConv (r.ofConv ∘ₗ (LinearMap.mul' k H).rTensor H ∘ₗ
     (TensorProduct.assoc k H H H).symm.toLinearMap)

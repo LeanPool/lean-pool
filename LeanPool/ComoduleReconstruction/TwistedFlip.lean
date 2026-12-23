@@ -27,7 +27,7 @@ once:
   (`twistedFlip_hexagon_forward_iff`, `twistedFlip_hexagon_reverse_iff`).
 -/
 
-public section
+@[expose] public section
 
 open scoped TensorProduct
 open TauCeti TauCeti.Comodule WithConv
@@ -55,7 +55,7 @@ theorem convolutionAction_eq_rid (M : Type*) [AddCommMonoid M] [Module R M] [Com
 variable (A) in
 /-- A form on `C` as a linear map with values in an algebra `A`; it is multiplicative for the
 convolution products. -/
-@[expose] def scalarForm : WithConv (C →ₗ[R] R) →ₐ[R] WithConv (C →ₗ[R] A) :=
+def scalarForm : WithConv (C →ₗ[R] R) →ₐ[R] WithConv (C →ₗ[R] A) :=
   (Algebra.ofId R A).convPostcomp
 
 @[simp]
@@ -125,7 +125,7 @@ variable [AddCommMonoid N] [Module R N] [Comodule R D N]
 
 /-- The operator `m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) m₀ ⊗ n₀` of a form `r` on `C ⊗ D`. The product of forms is the
 composition of operators. -/
-@[expose] noncomputable def pairAction : WithConv (C ⊗[R] D →ₗ[R] R) →ₐ[R] Module.End R (M ⊗[R] N) :=
+noncomputable def pairAction : WithConv (C ⊗[R] D →ₗ[R] R) →ₐ[R] Module.End R (M ⊗[R] N) :=
   convolutionAction (C := C ⊗[R] D) (M := M ⊗[R] N)
 
 theorem pairAction_eq_rid (r : WithConv (C ⊗[R] D →ₗ[R] R)) (t : M ⊗[R] N) :
@@ -134,7 +134,7 @@ theorem pairAction_eq_rid (r : WithConv (C ⊗[R] D →ₗ[R] R)) (t : M ⊗[R] 
   convolutionAction_eq_rid _ _ _
 
 /-- The flip twisted by a form `r` on `C ⊗ D`: `m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) n₀ ⊗ m₀`. -/
-@[expose] noncomputable def twistedFlip (r : WithConv (C ⊗[R] D →ₗ[R] R)) :
+noncomputable def twistedFlip (r : WithConv (C ⊗[R] D →ₗ[R] R)) :
     M ⊗[R] N →ₗ[R] N ⊗[R] M :=
   (TensorProduct.comm R M N).toLinearMap ∘ₗ pairAction M N r
 
@@ -150,7 +150,7 @@ theorem twistedFlip_tmul_of_coact (r : WithConv (C ⊗[R] D →ₗ[R] R)) {m : M
   simp
 
 /-- The form `r₂₁ : d ⊗ c ↦ r(c ⊗ d)`. -/
-@[expose] def swapForm (r : WithConv (C ⊗[R] D →ₗ[R] R)) : WithConv (D ⊗[R] C →ₗ[R] R) :=
+def swapForm (r : WithConv (C ⊗[R] D →ₗ[R] R)) : WithConv (D ⊗[R] C →ₗ[R] R) :=
   toConv (r.ofConv ∘ₗ (TensorProduct.comm R D C).toLinearMap)
 
 @[simp]
@@ -262,11 +262,11 @@ variable {k : Type u} [Field k] {H : Type v} [Ring H] [Bialgebra k H]
 variable (k H) in
 /-- The multiplication `μ : a ⊗ b ↦ ab` as an element of the convolution algebra of linear maps
 `H ⊗ H → H`. -/
-@[expose] noncomputable def mulForm : WithConv (H ⊗[k] H →ₗ[k] H) := toConv (LinearMap.mul' k H)
+noncomputable def mulForm : WithConv (H ⊗[k] H →ₗ[k] H) := toConv (LinearMap.mul' k H)
 
 variable (k H) in
 /-- The opposite multiplication `μᵒᵖ : a ⊗ b ↦ ba`. -/
-@[expose] noncomputable def mulOpForm : WithConv (H ⊗[k] H →ₗ[k] H) :=
+noncomputable def mulOpForm : WithConv (H ⊗[k] H →ₗ[k] H) :=
   toConv (LinearMap.mul' k H ∘ₗ (TensorProduct.comm k H H).toLinearMap)
 
 /-- The flips twisted by `r` are colinear for the diagonal coactions, for all `M` and `N`, if and only

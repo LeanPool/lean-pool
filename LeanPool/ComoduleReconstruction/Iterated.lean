@@ -15,7 +15,7 @@ Rules to transport the contractions `externalCoactAlong` through the symmetry
 itself a tensor product whose coaction is `m ⊗ n ↦ ∑ (m₀ ⊗ n₀) ⊗ μ(m₁ ⊗ n₁)` for a linear map `μ`.
 -/
 
-public section
+@[expose] public section
 
 open scoped TensorProduct
 open TauCeti TauCeti.Comodule
@@ -44,7 +44,8 @@ theorem externalCoactAlong_comm [Comodule R C M] [Comodule R D N] (s : D ⊗[R] 
   | tmul m n =>
     rw [TensorProduct.comm_tmul, externalCoactAlong_tmul, externalCoactAlong_tmul]
     induction coact (R := R) (C := C) m with
-    | add x x' hx hx' => simp only [TensorProduct.add_tmul, TensorProduct.tmul_add, map_add, hx, hx']
+    | add x x' hx hx' =>
+      simp only [TensorProduct.add_tmul, TensorProduct.tmul_add, map_add, hx, hx']
     | tmul m' c =>
       induction coact (R := R) (C := D) n with
       | add y y' hy hy' =>
