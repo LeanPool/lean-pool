@@ -79,11 +79,12 @@ no evanescent set, and (iii) $`m(X)=m({}^oX)`$ (resp. $`m({}^pX)`$) for every no
 ## What remains
 
 `LeanPool.StochasticAnalysisToolkit.DoleansProjection` proves the optional half of condition
-(iii), $`M^P_A(X)=M^P_A({}^oX)`$ for any given optional projection, and Proposition 1.46. Still
-missing: the sufficiency of (i)–(iii) (Dellacherie IV T 41), the predictable half of (iii), the
-uniqueness of `A` given $`M^P_A`$ on the optional σ-field alone (it uses the existence of
-optional projections, or the optional section theorem, Jacod's 1.16, which is not formalised),
-and the signed measure (1.34) of an element of $`\mathcal A_{\mathrm{loc}}`$.
+(iii), $`M^P_A(X)=M^P_A({}^oX)`$ for any given optional projection, and Proposition 1.46;
+`LeanPool.StochasticAnalysisToolkit.ProjectionExistence` proves, from the existence of optional
+projections, the uniqueness of `A` given $`M^P_A`$ on the optional σ-field alone
+(`MeasureTheory.IsIntegrableIncreasingProcess.indist_of_doleansMeasure_optional_eq`). Still
+missing: the sufficiency of (i)–(iii) (Dellacherie IV T 41), the predictable half of (iii) for a
+given projection, and the signed measure (1.34) of an element of $`\mathcal A_{\mathrm{loc}}`$.
 
 ## References
 

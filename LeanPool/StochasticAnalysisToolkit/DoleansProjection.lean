@@ -80,9 +80,11 @@ needs no usual condition and no section theorem.
 * The sufficiency in Theorem 1.33 (a finite measure with (i)–(iii) is a Doléans measure,
   Dellacherie's IV T 41), in both cases. The necessity in the predictable case is in
   `LeanPool.StochasticAnalysisToolkit.DoleansPredictable`, in a form without projections.
-* The existence of optional projections, and with it the uniqueness of `A` given $`M^P_A`$ on the
-  optional σ-field alone: (iii) is stated here for any given projection. Existence goes through
-  the càdlàg version of a martingale, which is not in this project.
+* (iii) for nonnegative unbounded `X`: (iii) is stated here for any given projection, and
+  optional projections are constructed for bounded `X` only, in
+  `LeanPool.StochasticAnalysisToolkit.ProjectionExistence`. That module also proves the
+  uniqueness of `A` given $`M^P_A`$ on the optional σ-field alone
+  (`MeasureTheory.IsIntegrableIncreasingProcess.indist_of_doleansMeasure_optional_eq`).
 
 ## References
 

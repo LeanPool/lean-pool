@@ -136,8 +136,11 @@ project:
     not distinguish a process from an optional projection, the identity
     E(M_T A_T) = E ∫_[0,T] M_s dA_s for a nonnegative uniformly integrable martingale M, the
     predictability of the left limits of an adapted càdlàg process, and that the left limits of a
-    uniformly integrable càdlàg martingale are a predictable projection of it. Results that need
-    the predictable section theorem or the existence of projections are not included.
+    uniformly integrable càdlàg martingale are a predictable projection of it. Under the usual
+    conditions they prove that bounded measurable processes have optional and predictable
+    projections, and that two integrable increasing processes whose Doléans measures agree on the
+    optional σ-algebra are indistinguishable. Results that need the predictable section theorem
+    are not included.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -436,10 +439,12 @@ sources:
     announced times and Corollary 1.45, with the definitions (0.27), (0.30), (0.34) and (0.39);
     Proposition 1.10 only for the jumps of an adapted càdlàg process. Also (1.30) for increasing
     processes, (1.32) and Proposition 1.46; from Theorem 1.33, conditions (i) and (ii), the
-    uniqueness, and the necessity of (iii) in the optional case for a given projection and in the
-    predictable case without projections; Corollary 1.29 for the class M at announced times, and
-    localised for M_loc; the projections of Theorem 1.23 as definitions, without their existence
-    or uniqueness. Results that need the predictable section theorem 1.16 are not formalised.
+    uniqueness, also from the optional σ-algebra alone, and the necessity of (iii) in the optional
+    case for a given projection and in the predictable case without projections; Corollary 1.29
+    for the class M at announced times, and localised for M_loc; Theorem 1.23, the existence of
+    the optional and predictable projections of bounded processes under the usual conditions (the
+    predictable one at announced times), without their uniqueness. Results that need the
+    predictable section theorem 1.16 are not formalised.
 - title: Asymptotic evaluation of certain Markov process expectations for large time, I
   id: https://doi.org/10.1002/cpa.3160280102
   relationship: formalizes
@@ -625,6 +630,9 @@ status:
   - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure_eq_of_forall_isPredictableTime
   - declaration: MeasureTheory.IsUniformlyIntegrableMartingale.lintegral_stoppedValueTerminal_mul_eq
   - declaration: MeasureTheory.IsUniformlyIntegrableMartingale.isPredictableProjection_leftLim
+  - declaration: MeasureTheory.exists_isOptionalProjection
+  - declaration: MeasureTheory.exists_isPredictableProjection
+  - declaration: MeasureTheory.IsIntegrableIncreasingProcess.indist_of_doleansMeasure_optional_eq
 automation:
   methods:
   - method: other

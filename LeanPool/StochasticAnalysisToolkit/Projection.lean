@@ -19,12 +19,15 @@ there is an optional (resp. predictable) process `Y`, unique up to indistinguish
 $`Y_T=E(X_T\mid\mathcal F_T)`$ (resp. $`Y_T=E(X_T\mid\mathcal F_{T-})`$) on
 $`\lbrace T<\infty\rbrace`$ for every stopping time (resp. predictable time) `T`.
 
-This file defines the two projections as predicates on a pair of processes. Their existence and
-uniqueness are not proved here: existence goes through the càdlàg version of a martingale, and
-uniqueness through the section theorems (Jacod's 1.16), which are not formalised. The results
-of `LeanPool.StochasticAnalysisToolkit.DoleansProjection` take a projection as a hypothesis, and
-`LeanPool.StochasticAnalysisToolkit.PredictableProjectionMartingale` exhibits the predictable
-projection of a uniformly integrable martingale.
+This file defines the two projections as predicates on a pair of processes. Their existence, for
+bounded measurable processes under the usual conditions, is proved in
+`LeanPool.StochasticAnalysisToolkit.ProjectionExistence`
+(`MeasureTheory.exists_isOptionalProjection` and `MeasureTheory.exists_isPredictableProjection`),
+through the càdlàg version of a martingale from Lean Pool's KLS project, which this file does not
+import. Their uniqueness goes through the section theorems (Jacod's 1.16), which are not
+formalised. The results of `LeanPool.StochasticAnalysisToolkit.DoleansProjection` take a
+projection as a hypothesis, and `LeanPool.StochasticAnalysisToolkit.PredictableProjectionMartingale`
+exhibits the predictable projection of a uniformly integrable martingale.
 
 ## Setting
 

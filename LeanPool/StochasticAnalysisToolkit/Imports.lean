@@ -117,6 +117,7 @@ public import LeanPool.StochasticAnalysisToolkit.PredictableProjectionMartingale
 public import LeanPool.StochasticAnalysisToolkit.PredictableTime
 public import LeanPool.StochasticAnalysisToolkit.ProductFourthMoment
 public import LeanPool.StochasticAnalysisToolkit.Projection
+public import LeanPool.StochasticAnalysisToolkit.ProjectionExistence
 public import LeanPool.StochasticAnalysisToolkit.QuantileMarkTransport
 public import LeanPool.StochasticAnalysisToolkit.RandomMeasureIntegral
 public import LeanPool.StochasticAnalysisToolkit.RioMartingaleMoments
