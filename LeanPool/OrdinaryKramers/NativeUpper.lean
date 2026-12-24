@@ -5,45 +5,6 @@ Authors: Mark Gladden
 -/
 module
 public import LeanPool.OrdinaryKramers.NativeAcquisition
-public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Isometric
-
-public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-public import Mathlib.LinearAlgebra.Matrix.Rank
-public import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Data.List.FinRange
-public import Mathlib.Analysis.InnerProductSpace.Rayleigh
-public import Mathlib.Analysis.InnerProductSpace.Trace
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.Positive
-public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-public import Mathlib.LinearAlgebra.Isomorphisms
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.Data.Finset.Max
-public import Mathlib.Analysis.Matrix.Order
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.Analysis.Matrix.PosDef
-public import Mathlib.Data.Fintype.Prod
-public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.Fin.SuccPred
-public import Mathlib.Analysis.Fourier.ZMod
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Polynomial
-public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.LinearAlgebra.Matrix.Notation
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Module
-public import Mathlib.Tactic.NoncommRing
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Ring
 
 /-! # Orientation selection and final projector error for Kramers doublets -/
 
@@ -1119,8 +1080,7 @@ lemma positive_pivot_ratio (P Q : M3) (b : ℝ) (hb : 0 ≤ b)
   nlinarith
 
 lemma triple_product_error (a b c x y z δ : ℝ) (hδ : 0 ≤ δ)
-    (_ha : |a| ≤ 2) (hb : |b| ≤ 2) (hc : |c| ≤ 2)
-    (hx : |x| ≤ 2) (hy : |y| ≤ 2) (_hz : |z| ≤ 2)
+    (hb : |b| ≤ 2) (hc : |c| ≤ 2) (hx : |x| ≤ 2) (hy : |y| ≤ 2)
     (hax : |a - x| ≤ δ) (hby : |b - y| ≤ δ) (hcz : |c - z| ≤ δ) :
     |a*b*c-x*y*z| ≤ 12*δ := by
   have h1 : |(a-x)*b*c| ≤ 4*δ := by
@@ -1153,8 +1113,8 @@ lemma coefficient_det_error (A B : M3) (δ : ℝ) (hδ : 0 ≤ δ)
     (hdiff : ∀ i j, |A i j - B i j| ≤ δ) : |A.det-B.det| ≤ 72*δ := by
   have h (i j k l p q : Fin 3) :
       |A i j*A k l*A p q-B i j*B k l*B p q| ≤ 12*δ :=
-    triple_product_error _ _ _ _ _ _ δ hδ (hA i j) (hA k l) (hA p q)
-      (hB i j) (hB k l) (hB p q) (hdiff i j) (hdiff k l) (hdiff p q)
+    triple_product_error _ _ _ _ _ _ δ hδ (hA k l) (hA p q)
+      (hB i j) (hB k l) (hdiff i j) (hdiff k l) (hdiff p q)
   have a := abs_le.mp (h 0 0 1 1 2 2)
   have b := abs_le.mp (h 0 0 1 2 2 1)
   have c := abs_le.mp (h 0 1 1 0 2 2)
@@ -2433,6 +2393,15 @@ theorem sixMatrix_pad (l : List RQuat) (hl : l.length ≤ 6) :
   · simp only [List.length_cons] at hl
     omega
 
+@[simp] lemma det3_mirror_first (p q r : RQuat) : det3 (mirror p) q r = -det3 p q r := by
+  simp [det3,mirror]; ring
+@[simp] lemma det3_mirror_second (p q r : RQuat) : det3 p (mirror q) r = -det3 p q r := by
+  simp [det3,mirror]; ring
+@[simp] lemma det3_mirror_third (p q r : RQuat) : det3 p q (mirror r) = -det3 p q r := by
+  simp [det3,mirror]; ring
+@[simp] lemma det3_one_first (p q : RQuat) : det3 oneQ p q = 0 := by simp [det3,oneQ]
+@[simp] lemma det3_one_second (p q : RQuat) : det3 p oneQ q = 0 := by simp [det3,oneQ]
+@[simp] lemma det3_one_third (p q : RQuat) : det3 p q oneQ = 0 := by simp [det3,oneQ]
 
 end AbphLean.GRR01.QuaternionMirror
 
@@ -2463,15 +2432,6 @@ def SignedGain.eval (U : ι → RQuat) : SignedGain ι → RQuat
   simp [dot,mirror]; ring
 @[local simp] lemma dot_mirror_right (p q : RQuat) : dot p (mirror q) = -dot p q := by
   simp [dot,mirror]; ring
-@[simp] lemma det3_mirror_first (p q r : RQuat) : det3 (mirror p) q r = -det3 p q r := by
-  simp [det3,mirror]; ring
-@[simp] lemma det3_mirror_second (p q r : RQuat) : det3 p (mirror q) r = -det3 p q r := by
-  simp [det3,mirror]; ring
-@[simp] lemma det3_mirror_third (p q r : RQuat) : det3 p q (mirror r) = -det3 p q r := by
-  simp [det3,mirror]; ring
-@[simp] lemma det3_one_first (p q : RQuat) : det3 oneQ p q = 0 := by simp [det3,oneQ]
-@[simp] lemma det3_one_second (p q : RQuat) : det3 p oneQ q = 0 := by simp [det3,oneQ]
-@[simp] lemma det3_one_third (p q : RQuat) : det3 p q oneQ = 0 := by simp [det3,oneQ]
 @[local simp] lemma dot_one_left (p : RQuat) : dot oneQ p = 0 := by simp [dot,oneQ]
 @[local simp] lemma dot_one_right (p : RQuat) : dot p oneQ = 0 := by simp [dot,oneQ]
 
@@ -3260,23 +3220,6 @@ theorem failed_relative_gate_scale_sq (R : S.BaseTranscript) (hn : ¬R.relativeP
         ≤ 2051) hb
 
 
-/-- Failure of normalization also suppresses the optional query, even when
-    the nonanchor catalogue is empty. No numerical gain bound is claimed on
-    that branch. -/
-theorem normalization_failure_no_orientation_read (R : S.BaseTranscript)
-    (hn : ¬normalizationGate S) :
-    rawCandidateSelector S.rho S.h S.noiseBudget S.noiseBudget_nonneg R.rawObservation = none ∧
-    R.tailFlag (rawCandidateSelector S.rho S.h S.noiseBudget S.noiseBudget_nonneg) = 0 := by
-  have hr : ¬selectorRelativeGate S.noiseBudget R.normalizedCandidate :=
-    fun h => hn (R.raw_selector_relative_gate_exact.mp h).1
-  have hnone : rawCandidateSelector S.rho S.h S.noiseBudget S.noiseBudget_nonneg R.rawObservation
-      = none := by
-    rw [R.raw_selector_selects_candidate]
-    exact candidate_selector_none_of_relative_failure _ _ _ hr
-  refine ⟨hnone,?_⟩
-  unfold tailFlag
-  rw [hnone]
-
 end NativeMenu.BaseTranscript
 end C110.SingleStrength
 
@@ -3690,12 +3633,6 @@ lemma det3_swap23 (x y z : RQuat) : det3 x z y = -det3 x y z := by
   simp only [det3]; ring
 lemma det3_cycle (x y z : RQuat) : det3 y z x = det3 x y z := by
   simp only [det3]; ring
-@[local simp] lemma det3_mirror1 (x y z : RQuat) : det3 (mirror x) y z = -det3 x y z := by
-  simp only [det3, mirror]; ring
-@[local simp] lemma det3_mirror2 (x y z : RQuat) : det3 x (mirror y) z = -det3 x y z := by
-  simp only [det3, mirror]; ring
-@[local simp] lemma det3_mirror3 (x y z : RQuat) : det3 x y (mirror z) = -det3 x y z := by
-  simp only [det3, mirror]; ring
 
 lemma unit_imag_euclidean_norm_le_one (q : RQuat) (hq : normSq q = 1) :
     ‖WithLp.toLp 2 (imag q)‖ ≤ 1 := by
@@ -3861,7 +3798,7 @@ theorem star_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o a b 
     (hanchor : ∀ i, U o i = oneQ ∧ U i o = oneQ)
     (hao : a ≠ o) (hbo : b ≠ o) (hco : c ≠ o) (hdo : d ≠ o)
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
-    (hbc : b ≠ c) (_hbd : b ≠ d) (_hcd : c ≠ d)
+    (hbc : b ≠ c)
     (hH : MirrorBound U H) : |det3 (U a b) (U a c) (U a d)| ≤ 6*H := by
   let x := U a b
   let y := U a c
@@ -3869,18 +3806,18 @@ theorem star_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o a b 
   let h := U b c
   have hxy : |det3 x y h| ≤ H/2 := by
     have ht := triangle_visibility U H hH a b c hab hbc hac.symm
-    rw [hrev a c, det3_mirror3, abs_neg, det3_swap23, abs_neg] at ht
+    rw [hrev a c, det3_mirror_third, abs_neg, det3_swap23, abs_neg] at ht
     exact ht
   have hxhz : |det3 x h z| ≤ H/2 := by
     have hp := path_visibility U H hH o c b a d
       (hanchor c).1 (hanchor d).2 hco.symm hbc.symm hab.symm had hdo
-    rw [hrev b c, hrev a b, det3_mirror1, det3_mirror2, neg_neg,
+    rw [hrev b c, hrev a b, det3_mirror_first, det3_mirror_second, neg_neg,
       det3_swap12, abs_neg] at hp
     exact hp
   have hhyz : |det3 h y z| ≤ H/2 := by
     have hp := path_visibility U H hH o b c a d
       (hanchor b).1 (hanchor d).2 hbo.symm hbc hac.symm had hdo
-    rw [hrev a c, det3_mirror2, abs_neg] at hp
+    rw [hrev a c, det3_mirror_second, abs_neg] at hp
     exact hp
   have hH0 : 0 ≤ H := by
     have ha := abs_nonneg (det3 x y h)
@@ -3908,7 +3845,7 @@ theorem star_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o a b 
     rw [abs_mul, htwo] at hword
     linarith
   have ht1 : |x.s*det3 h (mirror y) z| ≤ H/2 := by
-    rw [abs_mul, det3_mirror2, abs_neg]
+    rw [abs_mul, det3_mirror_second, abs_neg]
     calc
       _ ≤ 1 * |det3 h y z| := mul_le_mul_of_nonneg_right (scalar_abs_le_one x (hu a b))
           (abs_nonneg _)
@@ -3920,7 +3857,7 @@ theorem star_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o a b 
           (by simpa using hu a c)) (abs_nonneg _)
       _ ≤ H/2 := by simpa using hxhz
   have ht4 : |z.s*det3 x h (mirror y)| ≤ H/2 := by
-    rw [abs_mul, det3_mirror3, abs_neg, det3_swap23, abs_neg]
+    rw [abs_mul, det3_mirror_third, abs_neg, det3_swap23, abs_neg]
     calc
       _ ≤ 1 * |det3 x y h| := mul_le_mul_of_nonneg_right (scalar_abs_le_one z (hu a d))
           (abs_nonneg _)
@@ -3929,7 +3866,7 @@ theorem star_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o a b 
     (h.s*det3 x (mirror y) z) ((mirror y).s*det3 x h z)
     (z.s*det3 x h (mirror y))
   have hmabs : |h.s*det3 x (mirror y) z| = |h.s| * |det3 x y z| := by
-    rw [abs_mul, det3_mirror2, abs_neg]
+    rw [abs_mul, det3_mirror_second, abs_neg]
   rw [hmabs] at hm
   have hmain : (3/4) * |det3 x y z| ≤ |h.s| * |det3 x y z| :=
     mul_le_mul_of_nonneg_right hhscalar (abs_nonneg _)
@@ -4078,9 +4015,9 @@ theorem wedge_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o a b
     (hrev : ∀ i j, U j i = mirror (U i j))
     (hanchor : ∀ i, U o i = oneQ ∧ U i o = oneQ)
     (hao : a ≠ o) (hbo : b ≠ o) (hco : c ≠ o) (hdo : d ≠ o) (heo : e ≠ o)
-    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hae : a ≠ e)
-    (hbc : b ≠ c) (_hbd : b ≠ d) (_hbe : b ≠ e)
-    (hcd : c ≠ d) (hce : c ≠ e) (hde : d ≠ e)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c)
+    (hcd : c ≠ d) (hde : d ≠ e)
     (hH : MirrorBound U H) : |det3 (U a b) (U b c) (U d e)| ≤ 384*H := by
   let x := U a b
   let y := U b c
@@ -4090,12 +4027,12 @@ theorem wedge_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o a b
   have hh1 : |det3 x h z| ≤ H/2 := by
     have hp := path_visibility U H hH o b a d e
       (hanchor b).1 (hanchor e).2 hbo.symm hab.symm had hde heo
-    rw [hrev a b, det3_mirror1, abs_neg] at hp
+    rw [hrev a b, det3_mirror_first, abs_neg] at hp
     exact hp
   have hh2 : |det3 x y h| ≤ H/2 := by
     have hp := path_visibility U H hH o c b a d
       (hanchor c).1 (hanchor d).2 hco.symm hbc.symm hab.symm had hdo
-    rw [hrev b c, hrev a b, det3_mirror1, det3_mirror2, neg_neg,
+    rw [hrev b c, hrev a b, det3_mirror_first, det3_mirror_second, neg_neg,
       det3_swap12, abs_neg] at hp
     exact hp
   have hk0 : |det3 k y z| ≤ H/2 := by
@@ -4108,8 +4045,8 @@ theorem wedge_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o a b
       (hanchor a).1 (hanchor d).2 hao.symm hab hbc hcd hdo
   have hstar : |det3 h k z| ≤ 6*H := by
     have hs := star_visibility U H o d a c e hu hrev hanchor hdo hao hco heo
-      had.symm hcd.symm hde hac hae hce hH
-    rw [hrev a d, hrev c d, det3_mirror1, det3_mirror2, neg_neg] at hs
+      had.symm hcd.symm hde hac hH
+    rw [hrev a d, hrev c d, det3_mirror_first, det3_mirror_second, neg_neg] at hs
     exact hs
   have hH0 : 0 ≤ H := by linarith [abs_nonneg (det3 x h z)]
   by_cases hsmall : |det3 x y z| ≤ 384*H
@@ -4163,19 +4100,19 @@ theorem wedge_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o a b
       rw [abs_mul, show |(2 : ℝ)| = 2 by norm_num] at hw
       linarith
     have ht1 : |x.s*det3 y (mirror z) (mirror h)| ≤ |det3 h y z| := by
-      rw [det3_mirror2, det3_mirror3, neg_neg, det3_cycle h y z]
+      rw [det3_mirror_second, det3_mirror_third, neg_neg, det3_cycle h y z]
       exact scalar_det_term_bound x h y z (hu a b)
     have ht2 : |y.s*det3 x (mirror z) (mirror h)| ≤ |det3 x h z| := by
-      rw [det3_mirror2, det3_mirror3, neg_neg, det3_swap23, mul_neg, abs_neg]
+      rw [det3_mirror_second, det3_mirror_third, neg_neg, det3_swap23, mul_neg, abs_neg]
       exact scalar_det_term_bound y x h z (hu b c)
     have ht3 : |(mirror z).s*det3 x y (mirror h)| ≤ |det3 x y h| := by
-      rw [det3_mirror3, mul_neg, abs_neg]
+      rw [det3_mirror_third, mul_neg, abs_neg]
       exact scalar_det_term_bound (mirror z) x y h (by simpa using hu d e)
     have hm := fourterm_last_le (x.s*det3 y (mirror z) (mirror h))
       (y.s*det3 x (mirror z) (mirror h)) ((mirror z).s*det3 x y (mirror h))
       ((mirror h).s*det3 x y (mirror z))
     have hmabs : |(mirror h).s*det3 x y (mirror z)| = |h.s| * |det3 x y z| := by
-      rw [abs_mul, det3_mirror3, abs_neg]
+      rw [abs_mul, det3_mirror_third, abs_neg]
       rfl
     rw [hmabs] at hm
     have hmain := mul_le_mul_of_nonneg_right hhscalar (abs_nonneg (det3 x y z))
@@ -4224,21 +4161,18 @@ namespace AbphLean.GRR01.QuaternionMirror
   simp only [det3]; ring
 @[simp] lemma det3_repeat23 (x y : RQuat) : det3 x y y = 0 := by
   simp only [det3]; ring
-@[local simp] lemma det3_one1 (x y : RQuat) : det3 oneQ x y = 0 := by simp [det3, oneQ]
-@[local simp] lemma det3_one2 (x y : RQuat) : det3 x oneQ y = 0 := by simp [det3, oneQ]
-@[local simp] lemma det3_one3 (x y : RQuat) : det3 x y oneQ = 0 := by simp [det3, oneQ]
 
 lemma det3_fixed_mirror1 (x y z : RQuat) (hx : x = mirror x) : det3 x y z = 0 := by
   have he := congrArg (fun t => det3 t y z) hx
-  rw [det3_mirror1] at he
+  rw [det3_mirror_first] at he
   linarith
 lemma det3_fixed_mirror2 (x y z : RQuat) (hy : y = mirror y) : det3 x y z = 0 := by
   have he := congrArg (fun t => det3 x t z) hy
-  rw [det3_mirror2] at he
+  rw [det3_mirror_second] at he
   linarith
 lemma det3_fixed_mirror3 (x y z : RQuat) (hz : z = mirror z) : det3 x y z = 0 := by
   have he := congrArg (fun t => det3 x y t) hz
-  rw [det3_mirror3] at he
+  rw [det3_mirror_third] at he
   linarith
 
 lemma abs_det3_swap12 (x y z : RQuat) : |det3 y x z| = |det3 x y z| := by
@@ -4251,15 +4185,15 @@ lemma abs_det3_cycle (x y z : RQuat) : |det3 y z x| = |det3 x y z| := by
 lemma abs_det3_edge_rev1 {ι : Type*} (U : ι → ι → RQuat)
     (hrev : ∀ i j, U j i = mirror (U i j)) (a b c d e f : ι) :
     |det3 (U b a) (U c d) (U e f)| = |det3 (U a b) (U c d) (U e f)| := by
-  rw [hrev a b, det3_mirror1, abs_neg]
+  rw [hrev a b, det3_mirror_first, abs_neg]
 lemma abs_det3_edge_rev2 {ι : Type*} (U : ι → ι → RQuat)
     (hrev : ∀ i j, U j i = mirror (U i j)) (a b c d e f : ι) :
     |det3 (U a b) (U d c) (U e f)| = |det3 (U a b) (U c d) (U e f)| := by
-  rw [hrev c d, det3_mirror2, abs_neg]
+  rw [hrev c d, det3_mirror_second, abs_neg]
 lemma abs_det3_edge_rev3 {ι : Type*} (U : ι → ι → RQuat)
     (hrev : ∀ i j, U j i = mirror (U i j)) (a b c d e f : ι) :
     |det3 (U a b) (U c d) (U f e)| = |det3 (U a b) (U c d) (U e f)| := by
-  rw [hrev e f, det3_mirror3, abs_neg]
+  rw [hrev e f, det3_mirror_third, abs_neg]
 
 section Patterns
 variable {ι : Type*} (U : ι → ι → RQuat) (o : ι) (B : ℝ)
@@ -4285,7 +4219,7 @@ lemma shared_edge_triple_bound (a b c d e : ι)
   classical
   by_cases hac : a = c
   · subst c
-    rw [hrev a b, det3_mirror2, det3_repeat12, neg_zero, abs_zero]
+    rw [hrev a b, det3_mirror_second, det3_repeat12, neg_zero, abs_zero]
     exact hB
   have hstart (f : ι) (hfo : f ≠ o) :
       ∀ v, v = a ∨ v = b ∨ v = c → v ≠ f →
@@ -4305,7 +4239,7 @@ lemma shared_edge_triple_bound (a b c d e : ι)
       exact hb
     · by_cases hfa : f = a
       · subst f
-        rw [hrev a b, det3_mirror3, det3_repeat13, neg_zero, abs_zero]
+        rw [hrev a b, det3_mirror_third, det3_repeat13, neg_zero, abs_zero]
         exact hB
       by_cases hfc : f = c
       · subst f; simp only [det3_repeat23, abs_zero]; exact hB
@@ -4316,7 +4250,7 @@ lemma shared_edge_triple_bound (a b c d e : ι)
       · subst f; exact ht a b c hab hbc (Ne.symm hac)
       by_cases hfb : f = b
       · subst f
-        rw [hrev b c, det3_mirror3, det3_repeat23, neg_zero, abs_zero]
+        rw [hrev b c, det3_mirror_third, det3_repeat23, neg_zero, abs_zero]
         exact hB
       exact hp a b c f hao hbo hco hfo hab hbc hvf
   by_cases hda : d = a
@@ -4383,17 +4317,17 @@ theorem all_edge_triples_of_five_patterns (a b c d e f : ι) :
     |det3 (U a b) (U c d) (U e f)| ≤ B := by
   classical
   by_cases hao : a = o
-  · subst a; rw [(hanchor b).1, det3_one1, abs_zero]; exact hB
+  · subst a; rw [(hanchor b).1, det3_one_first, abs_zero]; exact hB
   by_cases hbo : b = o
-  · subst b; rw [(hanchor a).2, det3_one1, abs_zero]; exact hB
+  · subst b; rw [(hanchor a).2, det3_one_first, abs_zero]; exact hB
   by_cases hco : c = o
-  · subst c; rw [(hanchor d).1, det3_one2, abs_zero]; exact hB
+  · subst c; rw [(hanchor d).1, det3_one_second, abs_zero]; exact hB
   by_cases hdo : d = o
-  · subst d; rw [(hanchor c).2, det3_one2, abs_zero]; exact hB
+  · subst d; rw [(hanchor c).2, det3_one_second, abs_zero]; exact hB
   by_cases heo : e = o
-  · subst e; rw [(hanchor f).1, det3_one3, abs_zero]; exact hB
+  · subst e; rw [(hanchor f).1, det3_one_third, abs_zero]; exact hB
   by_cases hfo : f = o
-  · subst f; rw [(hanchor e).2, det3_one3, abs_zero]; exact hB
+  · subst f; rw [(hanchor e).2, det3_one_third, abs_zero]; exact hB
   by_cases hab : a = b
   · subst b
     rw [det3_fixed_mirror1 (U a a) (U c d) (U e f) (hrev a a), abs_zero]
@@ -4460,13 +4394,13 @@ theorem visibility_of_matching_bound {ι : Type*} (U : ι → ι → RQuat)
     have hb := path_visibility U H hH o a b c d
       (hanchor a).1 (hanchor d).2 (Ne.symm hao) hab hbc hcd hdo
     linarith
-  · intro a b c d hao hbo hco hdo hab hac had hbc hbd hcd
+  · intro a b c d hao hbo hco hdo hab hac had hbc _hbd _hcd
     have hb := star_visibility U H o a b c d hu hrev hanchor
-      hao hbo hco hdo hab hac had hbc hbd hcd hH
+      hao hbo hco hdo hab hac had hbc hH
     linarith
-  · intro a b c d e hao hbo hco hdo heo hab hac had hae hbc hbd hbe hcd hce hde
+  · intro a b c d e hao hbo hco hdo heo hab hac had _hae hbc _hbd _hbe hcd _hce hde
     have hb := wedge_visibility U H o a b c d e hu hrev hanchor
-      hao hbo hco hdo heo hab hac had hae hbc hbd hbe hcd hce hde hH
+      hao hbo hco hdo heo hab hac had hbc hcd hde hH
     linarith
 
 end AbphLean.GRR01.QuaternionMirror
@@ -4954,35 +4888,35 @@ theorem matching_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o 
   have hh0 : |det3 h y z|≤B := by
     have hw := wedge_visibility U H o b c d e f hu hrev hanchor
       hbo hco hdo heo hfo
-      hbc hbd hbe hbf hcd hce hcf hde hdf hef hH
+      hbc hbd hbe hcd hde hef hH
     exact hw
   have hh1 : |det3 x h z|≤B := by
     have hw := wedge_visibility U H o a b c e f hu hrev hanchor
       hao hbo hco heo hfo
-      hab hac hae haf hbc hbe hbf hce hcf hef hH
+      hab hac hae hbc hce hef hH
     exact hw
   have hk1 : |det3 x k z|≤B := by
     have hw := wedge_visibility U H o d e f a b hu hrev hanchor
       hdo heo hfo hao hbo
-      hde hdf had.symm hbd.symm hef hae.symm hbe.symm haf.symm hbf.symm hab hH
+      hde hdf had.symm hef haf.symm hab hH
     rw [det3_cycle] at hw
     exact hw
   have hk2 : |det3 x y k|≤B := by
     have hw := wedge_visibility U H o c d e a b hu hrev hanchor
       hco hdo heo hao hbo
-      hcd hce hac.symm hbc.symm hde had.symm hbd.symm hae.symm hbe.symm hab hH
+      hcd hce hac.symm hde hae.symm hab hH
     rw [det3_cycle] at hw
     exact hw
   have hl0 : |det3 l y z|≤B := by
     have hw := wedge_visibility U H o e f a c d hu hrev hanchor
       heo hfo hao hco hdo
-      hef hae.symm hce.symm hde.symm haf.symm hcf.symm hdf.symm hac had hcd hH
+      hef hae.symm hce.symm haf.symm hac hcd hH
     rw [← det3_cycle] at hw
     exact hw
   have hl2 : |det3 x y l|≤B := by
     have hw := wedge_visibility U H o f a b c d hu hrev hanchor
       hfo hao hbo hco hdo
-      haf.symm hbf.symm hcf.symm hdf.symm hab hac had hbc hbd hcd hH
+      haf.symm hbf.symm hcf.symm hab hbc hcd hH
     rw [← det3_cycle] at hw
     exact hw
   have hh2 : |det3 x y h|≤B := by
@@ -6846,39 +6780,23 @@ def decodedPhysicalProjector (R : S.SharedRadii) (U : NonanchorId k → RQuat) (
 
 /-- A single rectangular J extending an actual isometry of the original
     ungauged joint span, and physical projector outputs for every label. -/
-structure OriginalSpanRepairCertificate (S : NativeMenu k p) (A : Matrix p (FullIndex (k + 1)) ℂ)
-    (Ghat : FullGram (k + 1)) (D : ℝ) where
-  measured_hermitian : Ghat.IsHermitian
-  repaired_psd : (repaired Ghat).PosSemidef
-  block_normalizers_posDef : ∀ i, ((frameBlock Ghat i)ᴴ*frameBlock Ghat i).PosDef
+structure OriginalSpanRepairCertificate (S : NativeMenu k p) (Ghat : FullGram (k + 1))
+    (D : ℝ) where
   /-- One rectangular comparison matrix acting isometrically on the original joint frame span. -/
   J : Matrix (FullIndex (k+1)) p ℂ
-  J_frameX : J*A = CFC.sqrt (sourceGram A)
   J_original_span : ∀ x ∈ S.originalFrameMatrix.toEuclideanLin.range, ‖J.toEuclideanLin x‖=‖x‖
   J_orthogonal_zero : ∀ x ∈ S.originalFrameMatrix.toEuclideanLin.rangeᗮ, J.toEuclideanLin x=0
-  J_original_projector : ∀ i, J*(S.Q i*(S.Q i)ᴴ)*Jᴴ = canonicalProjector (sourceGram A) i
   physical_rank_two : ∀ i, (projector Ghat i).IsHermitian ∧
     projector Ghat i*projector Ghat i=projector Ghat i ∧ (projector Ghat i).rank=2
-  uniform_pointwise : ∀ i,
-    ‖projector Ghat i-J*(S.Q i*(S.Q i)ᴴ)*Jᴴ‖ ≤ min 1 (4*Real.sqrt D)
   uniform_max : Finset.univ.sup' Finset.univ_nonempty
       (fun i : Fin (k+1) => ‖projector Ghat i-J*(S.Q i*(S.Q i)ᴴ)*Jᴴ‖) ≤ min 1 (4*Real.sqrt D)
-  observed_positive : D < observedMinimum Ghat measured_hermitian → ∀ i,
-    ‖projector Ghat i-J*(S.Q i*(S.Q i)ᴴ)*Jᴴ‖ ≤
-      2*D/(Real.sqrt (observedMinimum Ghat measured_hermitian-D)+Real.sqrt
-          (observedMinimum Ghat measured_hermitian))
-  observed_positive_max : D < observedMinimum Ghat measured_hermitian →
-    Finset.univ.sup' Finset.univ_nonempty
-      (fun i : Fin (k+1) => ‖projector Ghat i-J*(S.Q i*(S.Q i)ᴴ)*Jᴴ‖) ≤
-      2*D/(Real.sqrt (observedMinimum Ghat measured_hermitian-D)+Real.sqrt
-          (observedMinimum Ghat measured_hermitian))
 
 /-- The actual physical Gram repair read back in the original space, from a
     true gauged physical frame matrix and a Hermitian identity-diagonal raw Gram. -/
 def certifyOriginalSpanRepair (S : NativeMenu k p) (H : QMat) (hH : H ∈ unitary QMat)
     (Ghat : FullGram (k + 1)) (hhat : Ghat.IsHermitian) (hdiag : ∀ i, block Ghat i = 1)
     (D : ℝ) (herr : ‖Ghat - S.nativeTrueReconstructionGram H‖ ≤ D) :
-    OriginalSpanRepairCertificate S (S.nativeBlockFrame H) Ghat D := by
+    OriginalSpanRepairCertificate S Ghat D := by
   let A := S.nativeBlockFrame H
   have hA : ∀ i, (sourceFrame A i)ᴴ*sourceFrame A i=1 := S.native_sourceFrame_isometry H hH
   have hrange := S.native_gauge_range_is_original H hH
@@ -6890,32 +6808,16 @@ def certifyOriginalSpanRepair (S : NativeMenu k p) (H : QMat) (hH : H ∈ unitar
       ‖projector Ghat i-J*(S.Q i*(S.Q i)ᴴ)*Jᴴ‖ ≤ min 1 (4*Real.sqrt D) := by
     rw [← hJ i]
     exact physicalProjector_error_min_bound A hA Ghat hhat hdiag D he i
-  have hsharp (hp : D < observedMinimum Ghat hhat) (i : Fin (k+1)) :
-      ‖projector Ghat i-J*(S.Q i*(S.Q i)ᴴ)*Jᴴ‖ ≤
-        2*D/(Real.sqrt (observedMinimum Ghat hhat-D)+Real.sqrt (observedMinimum Ghat hhat)) := by
-    rw [← hJ i]
-    exact observed_gate_physical_projector_error_sharp A hA Ghat hhat hdiag D he hp i
   refine {
-    measured_hermitian := hhat
-    repaired_psd := repaired_posSemidef Ghat hhat
-    block_normalizers_posDef := frameBlock_gram_posDef Ghat hhat hdiag
     J := J
-    J_frameX := activeSpanMatrix_mul A
     J_original_span := ?_
     J_orthogonal_zero := ?_
-    J_original_projector := ?_
     physical_rank_two := ?_
-    uniform_pointwise := hnear
-    uniform_max := Finset.sup'_le _ _ (fun i _ => hnear i)
-    observed_positive := hsharp
-    observed_positive_max := fun hp => Finset.sup'_le _ _ (fun i _ => hsharp hp i) }
+    uniform_max := Finset.sup'_le _ _ (fun i _ => hnear i) }
   · rw [← hrange]
     exact activeSpanMatrix_norm A
   · rw [← hrange]
     exact activeSpanMatrix_orthogonal_zero A
-  · intro i
-    rw [← hJ i]
-    exact activeSpanMatrix_sourceProjector A i
   · intro i
     exact ⟨projector_hermitian Ghat i,projector_idempotent Ghat hhat hdiag i,
       projector_rank_two Ghat hhat hdiag i⟩
@@ -6925,57 +6827,9 @@ def certifyOriginalSpanRepair (S : NativeMenu k p) (H : QMat) (hH : H ∈ unitar
 def certifyObservedSpanRepair (R : S.SharedRadii) (U : NonanchorId k → RQuat)
     (H : QMat) (hH : H ∈ unitary QMat) (D : ℝ)
     (herr : ‖observedReconstructionGram R U - S.nativeTrueReconstructionGram H‖ ≤ D) :
-    OriginalSpanRepairCertificate S (S.nativeBlockFrame H) (observedReconstructionGram R U) D :=
+    OriginalSpanRepairCertificate S (observedReconstructionGram R U) D :=
   S.certifyOriginalSpanRepair H hH (observedReconstructionGram R U)
     (observed_reconstruction_isHermitian R U) (observed_reconstruction_diagonal_identity R U) D herr
-
-/-- On normalization refusal the fixed identity data Gram makes physical
-    rank-two outputs with no unsupported accuracy and no true-data input. -/
-def normalizationFallbackProjector {k : ℕ} (i : Fin (k + 1)) : FullGram (k+1) :=
-  projector (1 : FullGram (k+1)) i
-
-omit [Nonempty p] in
-theorem trivial_original_span_repair (S : NativeMenu k p) :
-    ∃ J : Matrix (FullIndex (k+1)) p ℂ,
-      (∀ x ∈ S.originalFrameMatrix.toEuclideanLin.range, ‖J.toEuclideanLin x‖ = ‖x‖) ∧
-      (∀ x ∈ S.originalFrameMatrix.toEuclideanLin.rangeᗮ, J.toEuclideanLin x=0) ∧
-      (∀ i : Fin (k+1), (normalizationFallbackProjector i).IsHermitian ∧
-        normalizationFallbackProjector i*normalizationFallbackProjector
-            i=normalizationFallbackProjector i ∧
-        (normalizationFallbackProjector i).rank=2) ∧
-      (∀ i : Fin (k+1), ‖normalizationFallbackProjector i-J*(S.Q i*(S.Q i)ᴴ)*Jᴴ‖≤1) := by
-  let I : FullGram (k+1) := 1
-  have hDiag (i : Fin (k+1)) : block I i=1 := by
-    ext a b
-    simp [I,block,Matrix.one_apply]
-  let D := ‖I-S.nativeTrueReconstructionGram (1 : QMat)‖
-  have hunit : (1 : QMat)∈unitary QMat := (unitary QMat).one_mem
-  let C := S.certifyOriginalSpanRepair 1 hunit I Matrix.isHermitian_one hDiag D le_rfl
-  refine ⟨C.J,C.J_original_span,C.J_orthogonal_zero, C.physical_rank_two,?_⟩
-  intro i
-  exact (C.uniform_pointwise i).trans (min_le_left _ _)
-
-/-- With exactly two settings there is no nonanchor gain to estimate. -/
-def pairOnlyReconstructionGains : NonanchorId 1 → RQuat := fun e => Fin.elim0 e
-
-/-- The separate m=2 outcome uses the single actual clipped pair radius,
-    identity anchored gains and the literal Gram repair at q=0. -/
-theorem actual_two_setting_pair_readback {T : NativeMenu 1 p} (R : T.SharedRadii) :
-    Fintype.card (UpperPair (Fin 2)) = 1 ∧
-    Nonempty (OriginalSpanRepairCertificate T (T.nativeBlockFrame (1 : QMat))
-      (observedReconstructionGram R pairOnlyReconstructionGains)
-          (errorBudget T.h T.Δ T.η T.β)) := by
-  have hH : (1 : QMat)∈unitary QMat := (unitary QMat).one_mem
-  have hAlign (e : NonanchorId 1) :
-      ‖(1 : QMat)*AbphLean.GRR01.QuaternionMirror.toMatrix
-          (pairOnlyReconstructionGains e)*(1 : QMat)ᴴ-
-        T.anchorGain (edgeL e) (edgeR e)‖≤0 := Fin.elim0 e
-  have herr := physical_reconstruction_gram_error R pairOnlyReconstructionGains (1 : QMat) hH
-    (0 : ℝ) le_rfl hAlign
-  refine ⟨?_,⟨certifyObservedSpanRepair R pairOnlyReconstructionGains 1 hH _ ?_⟩⟩
-  · rw [upperPair_card,Fintype.card_fin]
-    decide
-  · simpa only [Nat.cast_one,one_mul,add_zero] using herr
 
 end C110.SingleStrength.NativeMenu
 
@@ -7000,15 +6854,14 @@ theorem actual_budget_replacement_bound (R : S.BaseTranscript) (hg : normalizati
   have h : R.physicalGramBudget≤R.uniformPhysicalBudget := R.physical_gram_budget_le_uniform hg
   exact min_le_min le_rfl (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt h) (by norm_num))
 
-/-- Frozen §5 projector estimate and its observed-positive refinement for
-    both data-only selector outcomes. The one common isometry in either
-    certificate is on the unchanged original joint span. -/
+/-- Frozen §5 projector estimate for both data-only selector outcomes, with one common
+    isometry on the original joint span. -/
 theorem actual_selector_physical_readback (R : S.BaseTranscript) (hg : normalizationGate S) :
     (rawCandidateSelector S.rho S.h S.noiseBudget S.noiseBudget_nonneg R.rawObservation = none ∧
       R.tailFlag (rawCandidateSelector S.rho S.h S.noiseBudget S.noiseBudget_nonneg)=0 ∧
       R.selectedGainBudget=R.properFallbackBudget ∧
       ∃ H : QMat, H∈unitary QMat ∧ H.det=1 ∧
-        Nonempty (OriginalSpanRepairCertificate S (S.nativeBlockFrame H)
+        Nonempty (OriginalSpanRepairCertificate S
           (observedReconstructionGram R.radii
               (searchPositiveGains R.normalizedCandidate)) R.physicalGramBudget)) ∨
     (∃ w : CandidateWord k, ∃ hw : w.admissible,
@@ -7017,7 +6870,7 @@ theorem actual_selector_physical_readback (R : S.BaseTranscript) (hg : normaliza
       R.tailFlag (rawCandidateSelector S.rho S.h S.noiseBudget S.noiseBudget_nonneg)=1 ∧
       R.selectedGainBudget=R.certifiedPolarBudget ∧
       ∀ O : R.radii.WordRead w.2 hw, ∃ H : QMat, H∈unitary QMat ∧ H.det=1 ∧
-        Nonempty (OriginalSpanRepairCertificate S (S.nativeBlockFrame H)
+        Nonempty (OriginalSpanRepairCertificate S
           (observedReconstructionGram R.radii (R.measuredCertifiedGain w
               O.estimate)) R.physicalGramBudget)) := by
   rcases R.actual_decoded_gram_branches hg with ⟨hsel,H,hH,hd,herr⟩ | ⟨w,hw,hsel,hwproof⟩
@@ -7032,24 +6885,6 @@ theorem actual_selector_physical_readback (R : S.BaseTranscript) (hg : normaliza
     · intro O
       obtain ⟨H,hH,hd,herr⟩ := hwproof O
       exact ⟨H,hH,hd,⟨certifyObservedSpanRepair R.radii _ H hH _ herr⟩⟩
-
-/-- On normalization refusal the protocol makes no optional orientation
-    query. A fixed data-free physical choice gives the correct worst-case
-    cap one on the original span without asserting any gain accuracy. -/
-theorem actual_normalization_failure_physical_fallback (R : S.BaseTranscript)
-    (hg : ¬normalizationGate S) :
-    rawCandidateSelector S.rho S.h S.noiseBudget S.noiseBudget_nonneg R.rawObservation = none ∧
-    R.tailFlag (rawCandidateSelector S.rho S.h S.noiseBudget S.noiseBudget_nonneg)=0 ∧
-    ∃ J : Matrix (FullIndex (k+1)) p ℂ,
-      (∀ x ∈ S.originalFrameMatrix.toEuclideanLin.range, ‖J.toEuclideanLin x‖=‖x‖) ∧
-      (∀ x ∈ S.originalFrameMatrix.toEuclideanLin.rangeᗮ, J.toEuclideanLin x=0) ∧
-      (∀ i : Fin (k+1), (normalizationFallbackProjector i).IsHermitian ∧
-        normalizationFallbackProjector i*normalizationFallbackProjector
-            i=normalizationFallbackProjector i ∧
-        (normalizationFallbackProjector i).rank=2) ∧
-      (∀ i : Fin (k+1), ‖normalizationFallbackProjector i-J*(S.Q i*(S.Q i)ᴴ)*Jᴴ‖≤1) := by
-  obtain ⟨h0,h1⟩ := R.normalization_failure_no_orientation_read hg
-  exact ⟨h0,h1,S.trivial_original_span_repair⟩
 
 end C110.SingleStrength.NativeMenu.BaseTranscript
 
@@ -7071,13 +6906,6 @@ def ordinaryStrength (Δ u : ℝ) : ℝ := Δ*u/6
 /-- Ordinary slope error budget from finite coupling, absolute read error and proportional
 read error. -/
 def ordinaryError (h Δ η β : ℝ) : ℝ := 2*h/Δ+η/h+β
-/-- Protected scalar target clipped by the promised overlap floor. -/
-def protectedT (ρ u : ℝ) : ℝ := min u (ρ/256)
-/-- Protected coupling strength chosen from the gap, overlap floor and scalar target. -/
-def protectedStrength (Δ ρ t : ℝ) : ℝ := Δ*Real.sqrt ((ρ/16)*t/36)
-/-- Protected slope-error expression with quadratic coupling and read-error terms. -/
-def protectedError (h Δ ρ η β : ℝ) : ℝ := 12*h^2/((ρ/16)*Δ^2)+5*η/h+3*β
-
 theorem three_three_halves : (3:ℝ)^(3/2:ℝ) = 3*Real.sqrt 3 := by
   rw [show (3/2:ℝ)=1+1/2 by norm_num, Real.rpow_add (by norm_num : (0:ℝ)<3),
     Real.rpow_one,← Real.sqrt_eq_rpow]
@@ -7259,63 +7087,6 @@ theorem targetU_implies_actual_envelope {ρ N κ δ u : ℝ}
   have hf : 4*Real.sqrt D≤δ := by linarith only [hroot]
   exact ⟨hτ,hb,hS,hD,(min_le_right _ _).trans hf⟩
 
-theorem protected_prescribed_budget {ρ N R Δ η β : ℝ}
-    (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) (hN : 1 ≤ N) (hR : 0 < R) (hΔ : 0 < Δ)
-    (hη : η ≤ protectedStrength Δ ρ (protectedT ρ (targetU ρ N R)) *
-      protectedT ρ (targetU ρ N R) / 15) (hβ : β ≤ protectedT ρ (targetU ρ N R) / 9) :
-    let u := targetU ρ N R
-    let t := protectedT ρ u
-    let h := protectedStrength Δ ρ t
-    0<h ∧ h≤Δ/8 ∧ h≤(ρ/16)*Δ/4 ∧ protectedError h Δ ρ η β≤u ∧
-      2*h/Δ+η/h+β+protectedError h Δ ρ η β≤ρ/64 := by
-  let u := targetU ρ N R
-  let t := protectedT ρ u
-  let x := (ρ/16)*t/36
-  let h := protectedStrength Δ ρ t
-  have hu := (targetU_spec hρ (lt_of_lt_of_le zero_lt_one hN) hR).1
-  have ht : 0<t := lt_min hu (by positivity)
-  have htu : t≤u := min_le_left _ _
-  have htρ : t≤ρ/256 := min_le_right _ _
-  have hx : 0<x := by unfold x; positivity
-  have hh : 0<h := by unfold h protectedStrength; exact mul_pos hΔ (Real.sqrt_pos.2 hx)
-  have hlow : Real.sqrt x≤ρ/384 := by
-    apply (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mp
-    rw [Real.sq_sqrt hx.le]
-    unfold x
-    have hp := mul_le_mul_of_nonneg_left htρ (le_of_lt hρ)
-    nlinarith only [hp]
-  have hhρ : h≤Δ*ρ/384 := by
-    have hmul := mul_le_mul_of_nonneg_left hlow hΔ.le
-    change Δ*Real.sqrt x≤_
-    linarith
-  have hhD : h≤Δ/8 := by
-    have hmul := mul_le_mul_of_nonneg_left hρ1 hΔ.le
-    linarith
-  have hhg : h≤(ρ/16)*Δ/4 := by
-    have hp : 0≤Δ*ρ := mul_nonneg hΔ.le hρ.le
-    nlinarith
-  have hbias : 12*h^2/((ρ/16)*Δ^2)=t/3 := by
-    change 12*(Δ*Real.sqrt x)^2/((ρ/16)*Δ^2)=t/3
-    rw [mul_pow,Real.sq_sqrt hx.le]
-    unfold x
-    field_simp
-    ring
-  have hηt : η/h≤t/15 := by
-    apply (div_le_iff₀ hh).mpr
-    have hz : η≤h*t/15 := hη
-    linarith
-  have hβt : β≤t/9 := hβ
-  have hsum : protectedError h Δ ρ η β≤t := by
-    unfold protectedError
-    rw [hbias]
-    have hscaled : 5*η/h=5*(η/h) := by ring
-    rw [hscaled]
-    linarith
-  have hv : 2*h/Δ≤ρ/192 := by
-    apply (div_le_iff₀ hΔ).mpr
-    nlinarith only [hhρ]
-  exact ⟨hh,hhD,hhg,hsum.trans htu,by linarith⟩
-
 end C110.Resources
 
 noncomputable section
@@ -7469,7 +7240,7 @@ def exactOrdinarySelector (_R : S.BaseTranscript) : (BaseQuery k → ℝ)
     proves a physical rank-two output and J on the original joint span. -/
 def AccuracyOnObservedGains (R : S.BaseTranscript) (U : NonanchorId k → RQuat) (δ : ℝ) : Prop :=
   ∃ H : QMat, H∈unitary QMat ∧ H.det=1 ∧
-    ∃ C : OriginalSpanRepairCertificate S (S.nativeBlockFrame H)
+    ∃ C : OriginalSpanRepairCertificate S
         (observedReconstructionGram R.radii U) R.physicalGramBudget,
       Finset.univ.sup' Finset.univ_nonempty
         (fun i : Fin (k+1) => ‖decodedPhysicalProjector R.radii U i-
@@ -7555,32 +7326,4 @@ theorem some_positive_ordinary_resource_reconstruction (S : NativeMenu k p) (δ 
     S.ordinary_appendixE_finite_count_and_accuracy δ hδ hN η β he.le hb.le le_rfl le_rfl
   exact ⟨T,rfl,rfl,rfl,rfl,rfl,rfl,he,hb,hg,hn,hr⟩
 
-/-- Printed R2 bookkeeping for two pair slots and three slots per selected
-    word. This is a cardinality statement, not a replacement acquisition or
-    readback proof for the independent protected protocol. -/
-abbrev ProtectedQuerySlots (k : ℕ) (extra : Fin 2) :=
-  (UpperPair (Fin (k+1)) × Fin 2) ⊕
-    (((NonanchorId k ⊕ UpperPair (NonanchorId k)) ⊕ Fin extra.val) × Fin 3)
-
-theorem protected_slots_exact_count (k : ℕ) (extra : Fin 2) :
-    Fintype.card (ProtectedQuerySlots k extra) =
-      2*(k+1).choose 2+3*(k.choose 2+(k.choose 2).choose 2+extra.val) ∧
-    Fintype.card (ProtectedQuerySlots k extra)≤
-      2*(k+1).choose 2+3*(k.choose 2+(k.choose 2).choose 2+1) := by
-  have he : Fintype.card (ProtectedQuerySlots k extra) =
-      2*(k+1).choose 2+3*(k.choose 2+(k.choose 2).choose 2+extra.val) := by
-    simp only [ProtectedQuerySlots,Fintype.card_sum,Fintype.card_prod,
-        upperPair_card,Fintype.card_fin,
-      NonanchorId]
-    omega
-  refine ⟨he,?_⟩
-  rw [he]
-  have h := extra.isLt
-  omega
-
 end C110.SingleStrength.NativeMenu
-
-
-/- These identities are used as local computational rules in the historical proof sections.
-At the combined module boundary, retain the theorems but use the canonical global
-dot-product and one-slot determinant simplifications instead of competing rules. -/

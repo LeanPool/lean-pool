@@ -1822,7 +1822,7 @@ lemma energy_zero (rho theta : ℝ) : energy n rho theta 0 = -rho*Real.cos (thet
   simp [energy]
 
 
-lemma cosine_le_on_arc {a x : ℝ} (ha : 0 ≤ a) (_hapi : a ≤ Real.pi)
+lemma cosine_le_on_arc {a x : ℝ} (ha : 0 ≤ a)
     (hax : a ≤ x) (hxa : x ≤ 2 * Real.pi - a) : Real.cos x ≤ Real.cos a := by
   by_cases hx : x ≤ Real.pi
   · exact Real.cos_le_cos_of_nonneg_of_le_pi ha hx hax
@@ -2557,12 +2557,9 @@ theorem phase_closed_arc_minimum (n : ℕ) [NeZero n] (hn : 3 ≤ n) (ρ phi : �
     (hρ : 0 ≤ ρ) (hp : 0 ≤ phi) (hπ : phi ≤ Real.pi) (k : ZMod n) :
     -ρ*Real.cos (phi/n) ≤ TwistedRing.energy n ρ phi k := by
   have hnpos : 0 < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
-  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
   have hk : (k.val : ℝ)+1 ≤ n := by exact_mod_cast (ZMod.val_lt k)
   have hpi := Real.pi_pos
   have hpa : 0 ≤ phi/(n : ℝ) := div_nonneg hp hnpos.le
-  have hbound : phi/(n : ℝ) ≤ Real.pi :=
-    (div_le_iff₀ hnpos).mpr (hπ.trans (by nlinarith [mul_le_mul_of_nonneg_right hn1 hpi.le]))
   have hleft : phi/(n : ℝ) ≤ (phi+2*Real.pi*k.val)/(n : ℝ) :=
     div_le_div_of_nonneg_right (by nlinarith [mul_nonneg hpi.le (Nat.cast_nonneg k.val : (0:ℝ)
         ≤ k.val)]) hnpos.le
@@ -2574,7 +2571,7 @@ theorem phase_closed_arc_minimum (n : ℕ) [NeZero n] (hn : 3 ≤ n) (ρ phi : �
     rw [he]
     linarith
   exact mul_le_mul_of_nonpos_left
-    (TwistedRing.cosine_le_on_arc hpa hbound hleft hright) (neg_nonpos.mpr hρ)
+    (TwistedRing.cosine_le_on_arc hpa hleft hright) (neg_nonpos.mpr hρ)
 
 private theorem native_ordered_spectrum (n : ℕ) [NeZero n] (hn : 3 ≤ n)
     (ρ : ℝ) (U : ZMod n → QMat) (hU : ∀ i, U i ∈ unitary QMat)
@@ -3936,14 +3933,6 @@ theorem SharedRadii.wordPairRead_reuses_key (A : S.SharedRadii)
     A.wordPairRead w hw i = A.wordPairRead v hv j := congrArg A.y h
 
 namespace BaseTranscript
-/-- The optional selector takes only the raw base transcript. This type does
-    not assert that an arbitrary selector meets the orientation gate. -/
-def TailObservation (R : S.BaseTranscript)
-    (select : (BaseQuery k → ℝ) → Option (OrientationWord k)) : Type :=
-  match select R.rawObservation with
-  | none => Unit
-  | some w => R.radii.WordRead w.slots w.cyclic
-
 /-- Zero-or-one indicator of whether the selector asks for an extra word reading. -/
 def tailFlag (R : S.BaseTranscript) (select : (BaseQuery k → ℝ)
     → Option (OrientationWord k)) : Fin 2 :=
@@ -4434,7 +4423,7 @@ lemma dot_normalization_error (a b : ℝ) (v w : Fin 3 → ℝ)
       (normalized_dot_abs a b v w hr hs) (abs_nonneg _)
     _ = |radius a v*radius b w-1| := by rw [one_mul, abs_sub_comm]
 
-theorem radius_product_error (r s t : ℝ) (_ht : 0 ≤ t)
+theorem radius_product_error (r s t : ℝ)
     (hr0 : 0 ≤ r) (hr1 : r ≤ 9 / 8)
     (hr : |r - 1| ≤ 4 * t / 7) (hs : |s - 1| ≤ 4 * t / 7) :
     |r*s-1| ≤ 17*t/14 := by
@@ -4514,7 +4503,7 @@ theorem normalization_budget (a ar : ι → ℝ) (v w : ι → Fin 3 → ℝ)
       _ ≤ 16*E*tau := by nlinarith
   · intro i j
     have hp := radius_product_error (radius (ar i) (w i)) (radius (ar j) (w j))
-      (8*E*tau) (by positivity) (Real.sqrt_nonneg _) (hr i).2.1 (hr i).2.2 (hr j).2.2
+      (8*E*tau) (Real.sqrt_nonneg _) (hr i).2.1 (hr i).2.2 (hr j).2.2
     calc
       _ = |(dotProduct (normalizedVector (ar i) (w i)) (normalizedVector (ar j) (w j))-
           dotProduct (w i) (w j))+(dotProduct (w i) (w j)-dotProduct (v i) (v j))| := by
@@ -4698,10 +4687,7 @@ theorem joint_radius_product_bound (R : S.BaseTranscript) (hg : normalizationGat
     |R.jointRadius i*R.jointRadius j-1| ≤ 17*radiusBudget0 S/14 := by
   have hi := R.joint_radius_bounds hg i
   have hj := R.joint_radius_bounds hg j
-  refine radius_product_error _ _ _ ?_ (by linarith [hi.1]) hi.2.1 hi.2.2 hj.2.2
-  unfold radiusBudget0
-  have ht := S.noiseBudget_nonneg
-  positivity
+  exact radius_product_error _ _ _ (by linarith [hi.1]) hi.2.1 hi.2.2 hj.2.2
 
 /-- The exact printed joint four-coordinate normalization, at the actual
     transcript and printed gate. Both scalar and dot errors have the same
