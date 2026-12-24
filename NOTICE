@@ -117,6 +117,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/ClassificationOfSurfaces  https://github.com/mccorvie/classification-of-surfaces
   LeanPool/CographDistance           https://github.com/Horace-Maxwell/ai4math-results
   LeanPool/CommutativeAlgebraToolkit https://github.com/mycaule/lean-pool
+  LeanPool/ComoduleReconstruction    https://github.com/Commutator-IO/GrothendieckArchivesProofs
   LeanPool/CompactSpectral           https://github.com/abenenson/compact-spectral
   LeanPool/CompactnessAndDegeneracy  https://github.com/openai/ten-proofs
   LeanPool/CompleteMultipartiteListPacking
@@ -338,6 +339,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/LeanModularForms          https://github.com/CBirkbeck/LeanModularForms
   LeanPool/LeanPolyABC               https://github.com/seewoo5/lean-poly-abc
   LeanPool/LeanQuantumAlg            https://github.com/QudeLeap/Lean-QuantumAlg
+  LeanPool/LeastActionProjectile     https://github.com/Commutator-IO/EulerArchivesProofs
   LeanPool/LehmerE10                 https://github.com/dillon-11/lehmer-E10
   LeanPool/Lentil                    https://github.com/verse-lab/Lentil
   LeanPool/LiCriterion               https://github.com/nicholasbulka/li-criterion-rh-equivalence-lean
@@ -361,6 +363,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Malliavin                 https://github.com/savarin/lean-malliavin
   LeanPool/MarkoffModP               https://github.com/yuma-mizuno/markoff-modp
   LeanPool/MarkovProcess             https://github.com/scottnarmstrong/markovprocess
+  LeanPool/MarmorPathFamilies        https://github.com/linh-math-proofs/marmor-path-intersecting-families
   LeanPool/MarshallHall              https://github.com/arthur742ramos/marshallhalltheorem
   LeanPool/MassFormula               https://github.com/0stellensatz/MassFormula
   LeanPool/MatchingLogic             https://github.com/eveil-labs/matching-logic-lean
@@ -467,6 +470,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/RamseyReservoir           https://github.com/Egly443/lean-ramsey-reservoir
   LeanPool/RareDistances             https://github.com/dwijm12/erdos-132
   LeanPool/RareSubtreePatterns       https://github.com/igor-kortchemski/rare-subtree-patterns
+  LeanPool/RationalSlopeExponents    https://github.com/ericlisg/sum-difference-exponents-lean
   LeanPool/Ratpoints                 https://github.com/MichaelStollBayreuth/RatpointsLean
   LeanPool/ReadL1                    https://github.com/zblore/fc-read-l1
   LeanPool/RearrangementNumber       https://github.com/vo-rodrigues/rr-equals-nonmeager-paper
@@ -496,17 +500,20 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Sendov                    https://github.com/teorth/sendov
   LeanPool/Sensitivity               https://github.com/SamuelSchlesinger/sensitivity-conjecture
   LeanPool/SetTheory                 https://github.com/znssong/SetTheory
+  LeanPool/SevenCosines              https://github.com/Tariolle/seven-cosines
   LeanPool/SeveralComplexVariables   https://github.com/bjbraams/lean-scv
   LeanPool/SharpSingularity          https://github.com/yuhaolei-ctrl/sharp-singularity-lean
   LeanPool/SharpSymmetryBounds       https://github.com/carlok/sharp-symmetry-bounds-lean
   LeanPool/ShelahHalesJewett         https://github.com/gdahia/ShelahHalesJewett
   LeanPool/ShellsortMean             https://github.com/EternalYMZ/Optimal-mean-comparisons-in-Shellsort
+  LeanPool/ShrinkingPyjamas          https://github.com/linh-math-proofs/li-2611-26622-p51
   LeanPool/SidorenkoCases            https://github.com/yooeonwoo/sidorenko-conjecture-cases-lean
   LeanPool/Siegel                    https://github.com/jtraverso/siegel-theorem
   LeanPool/SingularModuli            https://github.com/ElodinLaarz/lean-thesis
   LeanPool/SixExponentials           https://github.com/carlok/six-exponentials-lean
   LeanPool/SlotTrees                 https://github.com/aripatti/slot-trees
   LeanPool/SmoothedOctagon           https://github.com/vltanh/lean4-smoothed-octagon
+  LeanPool/SolaUnique                https://github.com/tuomokuusi/SOLAareunique
   LeanPool/SolovayKitaev             https://github.com/zblore/solovay-kitaev-lean
   LeanPool/SophieGermainArchives     https://github.com/mycaule/lean-pool
   LeanPool/SparseCirculantTwists     https://github.com/tch-netizen/sparse-circulant-twisted-states
@@ -601,6 +608,7 @@ MIT permission notice that follows them.
   LeanPool/C19Heisenberg             https://github.com/gpartin/leanheisenbergderivation
   LeanPool/C19LightDeflection        https://github.com/gpartin/LeanLensingDerivation
   LeanPool/C19Maxwell                https://github.com/gpartin/LeanMaxwellDerivation
+  LeanPool/C19Newton                 https://github.com/gpartin/LeanNewtonDerivation
   LeanPool/C19Pauli                  https://github.com/gpartin/LeanPauliDerivation
   LeanPool/C19Pulse                  https://github.com/gpartin/LeanDarkEnergyDerivation
   LeanPool/CakeCutting               https://github.com/lollococce/lean-envy-free-cake-cutting
