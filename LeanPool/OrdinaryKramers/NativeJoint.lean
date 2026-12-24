@@ -18,9 +18,10 @@ noncomputable section
 open Matrix
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexConjugate
 namespace C110.SingleStrength.PrivatePreflight
-open AbphLean.GRR01.QuaternionMirror (RQuat toMatrix mirror)
+open AbphLean.GRR01.QuaternionMirror (RQuat)
 open AbphLean.GRR01.HolonomyReduction (QMat)
 open GRR01.PhysicalGramRepair (FullIndex FullGram projector)
+open NativeMenu
 
 /-- Rule for choosing an optional orientation word from the public calibration and base readings. -/
 abbrev Selector (k : ℕ) := (ρ h τ : ℝ) → 0 ≤ τ → (BaseQuery k → ℝ) → Option (OrientationWord k)
@@ -31,7 +32,7 @@ abbrev Decoder (k : ℕ) := ℝ → ℝ → (BaseQuery k → ℝ) → Option (Or
 
 /-- Predicted half trace of the ordered product of candidate gains on a selected word. -/
 def predicted {k : ℕ} (U : NonanchorId k → RQuat) (w : OrientationWord k) : ℝ :=
-  wordTrace w.n (fun i => toMatrix (labelledGain U (w.slots i) (w.slots (i+1))))
+  predictedTraceFromSlots w.slots U
 
 /-- Candidate gains after resolving their common mirror choice with the optional extra reading. -/
 def updatedGains {k : ℕ} (ρ h : ℝ) (y : BaseQuery k → ℝ) (z : Option (OrientationWord k × ℝ)) :
@@ -40,23 +41,24 @@ def updatedGains {k : ℕ} (ρ h : ℝ) (y : BaseQuery k → ℝ) (z : Option (O
   match z with
   | none => C
   | some (w, v) =>
-    let a := predicted C w
-    let b := predicted (fun e => mirror (C e)) w
-    let t := oneRingTrace w.n ρ h v
-    fun e => if orientationSign ((a+b)/2) (a-b) t then mirror (C e) else C e
+    let trace := predictedTraceFromSlots w.slots
+    orientReconstructionGains C (predictedTraceMean trace C) (predictedTraceDifference trace C)
+      (oneRingTrace w.n ρ h v)
+
+/-- Radius estimates from the pair observations in the raw base data. -/
+def rawRadii {k : ℕ} (ρ h : ℝ) (y : BaseQuery k → ℝ) (pair : UpperPair (Fin (k + 1))) : ℝ :=
+  decodedRadius ρ h (y (Sum.inl pair))
 
 /-- A reconstructed overlap block built from its measured radius and oriented gain;
 diagonal blocks are identities. -/
 def fromRawBlock {k : ℕ} (ρ h : ℝ) (y : BaseQuery k → ℝ) (U : NonanchorId k → RQuat)
     (i j : Fin (k + 1)) : QMat :=
-  if hne : i≠j then decodedRadius ρ h (y (Sum.inl (sortedPair i j hne))) •
-      toMatrix (labelledGain U i j) else 1
+  reconstructionBlockFromRadii (rawRadii ρ h y) U i j
 
 /-- A single total decoder, independent of the physical source and of the theorem's witness map. -/
 def rawDecode {k : ℕ} : Decoder k := fun ρ h y z i =>
   let U := updatedGains ρ h y z
-  let G : FullGram (k+1) := fun a b => fromRawBlock ρ h y U a.1 b.1 a.2 b.2
-  projector G i
+  projector (reconstructionGramFromRadii (rawRadii ρ h y) U) i
 
 /-- Physical accuracy relative to one common isometric embedding on the original joint span.
 There is no idealized Gram matrix, branch label, or recovery hypothesis in this predicate. -/
@@ -68,8 +70,6 @@ def OutputOK {k : ℕ} {p : Type*} [Fintype p] [DecidableEq p]
     (∀ x ∈ A.toEuclideanLin.rangeᗮ, J.toEuclideanLin x = 0) ∧
     (∀ i, (E i).IsHermitian ∧ E i * E i = E i ∧ (E i).rank = 2) ∧
     Finset.univ.sup' Finset.univ_nonempty (fun i => ‖E i-J*(Q i*(Q i)ᴴ)*Jᴴ‖) ≤ δ
-
-open NativeMenu
 
 variable {k : ℕ} {p : Type*} [Fintype p] [DecidableEq p] [Nonempty p] {S : NativeMenu k p}
 

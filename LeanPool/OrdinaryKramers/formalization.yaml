@@ -2,10 +2,10 @@ version: v0.4
 project:
   name: Six-state reconstruction of Kramers ground-space geometry from energy minima
   description: Five statements for ordinary spectroscopy with a common Kramers structure.
-    A data-only protocol reconstructs the ground-space geometry, including an exact
-    two-label specialization. A matching pair of fixtures has identical static width-five
-    spectra and adaptive transcripts and yields a uniform projector-error floor at
-    width five.
+    A data-only protocol reconstructs ground-space geometry to a prescribed positive
+    tolerance, with a one-reading recovery theorem for two labels. A matching pair
+    of fixtures has identical static width-five characteristic polynomials and adaptive
+    transcripts and yields a uniform projector-error floor at width five.
   authors:
   - Mark Gladden
   responsible_maintainers:
@@ -23,10 +23,11 @@ sources:
   authors:
   - Mark Gladden
   id: https://github.com/VanGogh7777/c110-lean/blob/c5c569317360a664480c4e208f0154b4923b8a01/paper/c110_manuscript_v0_3_finaldraft.pdf
-  location: v0.3, Sections 4–5 and Appendix D
+  location: v0.3, Sections 2.2, 4.2 and 5, Theorems 1–2 and Appendix E
   relationship: formalizes
-  note: The included PDF is the original v0.3 manuscript. The selection is confined
-    to ordinary spectroscopy.
+  note: The selection covers ordinary spectroscopy. The static and adaptive
+    characteristic-polynomial results and the adaptive error floor extend the
+    manuscript's Hermitian controller model to arbitrary complex controller matrices.
 status:
   scope: Ordinary raw protocol, two-label recovery, and matching static, adaptive,
     and quantitative width-five obstructions.

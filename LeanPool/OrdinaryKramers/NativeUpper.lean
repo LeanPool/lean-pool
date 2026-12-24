@@ -563,17 +563,32 @@ instance {k : ℕ} : Nonempty (CandidateWord k) := ⟨⟨0,fun _ => 0⟩⟩
 def CandidateWord.admissible {k : ℕ} (w : CandidateWord k) : Prop :=
   ∀ i, w.2 i ≠ w.2 (i+1)
 
-/-- Normalized trace predicted by the candidate gains on the selected cyclic word. -/
+/-- Normalized trace predicted by candidate gains on the given cyclic slots. -/
+def predictedTraceFromSlots {k n : ℕ} (slots : ZMod n → Fin (k + 1))
+    (U : NonanchorId k → RQuat) : ℝ :=
+  wordTrace n (fun i => toMatrix (labelledGain U (slots i) (slots (i + 1))))
+
+/-- Normalized trace predicted on a word in the candidate catalogue. -/
 def CandidateWord.predictedTrace {k : ℕ} (U : NonanchorId k → RQuat) (w : CandidateWord k) : ℝ :=
-  wordTrace (w.1.val+3) (fun i => toMatrix (labelledGain U (w.2 i) (w.2 (i+1))))
+  predictedTraceFromSlots w.2 U
+
+/-- Mean of a prediction evaluated on the original and mirrored gains. -/
+def predictedTraceMean {k : ℕ} (trace : (NonanchorId k → RQuat) → ℝ)
+    (U : NonanchorId k → RQuat) : ℝ :=
+  (trace U + trace (fun e => mirror (U e))) / 2
+
+/-- Difference of a prediction evaluated on the original and mirrored gains. -/
+def predictedTraceDifference {k : ℕ} (trace : (NonanchorId k → RQuat) → ℝ)
+    (U : NonanchorId k → RQuat) : ℝ :=
+  trace U - trace (fun e => mirror (U e))
 
 /-- Mean of the direct and globally mirrored predicted traces. -/
 def CandidateWord.evenPart {k : ℕ} (U : NonanchorId k → RQuat) (w : CandidateWord k) : ℝ :=
-  (w.predictedTrace U + w.predictedTrace (fun a => mirror (U a)))/2
+  predictedTraceMean (fun gains => w.predictedTrace gains) U
 
 /-- Signed difference between the direct and globally mirrored predicted traces. -/
 def CandidateWord.oddPart {k : ℕ} (U : NonanchorId k → RQuat) (w : CandidateWord k) : ℝ :=
-  w.predictedTrace U - w.predictedTrace (fun a => mirror (U a))
+  predictedTraceDifference (fun gains => w.predictedTrace gains) U
 
 /-- Absolute mirror-trace difference on legal words, and zero on illegal words. -/
 def CandidateWord.separation {k : ℕ} (U : NonanchorId k → RQuat) (w : CandidateWord k) : ℝ := by
@@ -825,7 +840,7 @@ theorem labelled_gain_true_matrix (S : NativeMenu k p) (i j : Fin (k + 1)) :
 theorem true_candidate_word_is_physical (S : NativeMenu k p) (w : CandidateWord k) :
     w.predictedTrace S.anchorCoordinates =
       wordTrace (w.1.val+3) (fun i => S.U (w.2 i) (w.2 (i+1))) := by
-  unfold CandidateWord.predictedTrace
+  unfold CandidateWord.predictedTrace predictedTraceFromSlots
   simp only [S.labelled_gain_true_matrix,anchorGain]
   exact anchored_word_trace_invariant _ _ _ (fun i => S.edgeUnitary 0 (w.2 i))
 
@@ -834,6 +849,11 @@ end NativeMenu
 /-- Literal sign rule from the single measured estimate. False retains
     the positive candidate representative; true takes its global mirror. -/
 def orientationSign (F h t : ℝ) : Bool := decide ((t-F)*h < 0)
+
+/-- Resolve the common mirror choice from one measured trace. -/
+def orientReconstructionGains {k : ℕ} (U : NonanchorId k → RQuat)
+    (mean contrast reading : ℝ) (i : NonanchorId k) : RQuat :=
+  if orientationSign mean contrast reading then mirror (U i) else U i
 
 private theorem orientationSign_correct (F h Ftrue htrue ε δ τ t : ℝ) (flip : Bool)
     (hF : |Ftrue - F| ≤ ε) (hO : |htrue - h| ≤ δ)
@@ -891,13 +911,15 @@ theorem source_chart_trace_correct (R : S.BaseTranscript) (hg : normalizationGat
   · have ht : R.sourceChartGains hg = fun i => mirror (S.anchorCoordinates i) := by
       funext i
       simp [sourceChartGains,hf]
-    simp only [hf,ite_true,CandidateWord.evenPart,CandidateWord.oddPart,ht,mirror_mirror]
+    simp only [hf, ite_true, CandidateWord.evenPart, CandidateWord.oddPart,
+      predictedTraceMean, predictedTraceDifference, ht, mirror_mirror]
     ring
   · have he : R.sourcePivotFlip hg = false := by cases h : R.sourcePivotFlip hg <;> simp_all
     have ht : R.sourceChartGains hg = S.anchorCoordinates := by
       funext i
       simp [sourceChartGains,he]
-    simp only [he,Bool.false_eq_true,ite_false,CandidateWord.evenPart,CandidateWord.oddPart,ht]
+    simp only [he, Bool.false_eq_true, ite_false, CandidateWord.evenPart, CandidateWord.oddPart,
+      predictedTraceMean, predictedTraceDifference, ht]
     ring
 
 /-- Conditional readback of the actual single physical orientation read. The
@@ -2561,7 +2583,7 @@ theorem CandidateWord.predicted_six_product {k : ℕ} (w : CandidateWord k)
     (U : NonanchorId k → RQuat) :
     w.predictedTrace U = (sixProduct (fun i => (w.paddedSignedFactors i).eval U)).s := by
   rw [w.paddedEval_exact U,← six_halfTrace,sixMatrix_pad]
-  · unfold predictedTrace wordTrace wordHolonomy holonomy
+  · unfold predictedTrace predictedTraceFromSlots wordTrace wordHolonomy holonomy
     have hList : (List.ofFn (fun i : Fin (w.1.val+3) =>
         toMatrix (labelledGain U (w.2 (i.val : ZMod (w.1.val+3)))
             (w.2 ((i.val : ZMod (w.1.val+3))+1))))) =
@@ -2614,8 +2636,8 @@ theorem physical_word_parity_certificate (R : S.BaseTranscript) (hg : normalizat
     (fun i j l => SignedGain.triple_bound U (2*d) (by positivity)
       (fun a z j => (hT a z j).2) _ _ _)
   change |w.evenPart U-w.evenPart C| ≤ 306*b ∧ |w.oddPart U-w.oddPart C| ≤ 131072*d*e
-  simp only [CandidateWord.evenPart,CandidateWord.oddPart,CandidateWord.predicted_six_product,
-    SignedGain_eval_global_mirror]
+  simp only [CandidateWord.evenPart, CandidateWord.oddPart, predictedTraceMean,
+    predictedTraceDifference, CandidateWord.predicted_six_product, SignedGain_eval_global_mirror]
   exact hcert
 
 /-- No hypothesized parity certificate remains on the measured sign path.
@@ -3116,7 +3138,7 @@ theorem actual_positive_polar_gauge (R : S.BaseTranscript) (hg : normalizationGa
 def measuredCertifiedGain (R : S.BaseTranscript) (w : CandidateWord k) (reading : ℝ)
     (i : NonanchorId k) : RQuat :=
   let C := searchPositiveGains R.normalizedCandidate
-  if orientationSign (w.evenPart C) (w.oddPart C) reading then mirror (C i) else C i
+  orientReconstructionGains C (w.evenPart C) (w.oddPart C) reading i
 
 /-- The actual single-reading certified branch reaches the printed proper
     SU(2) budget, with no postulated sign, alignment, or true rank. -/
@@ -3132,7 +3154,7 @@ theorem actual_certified_one_read_polar_gain (R : S.BaseTranscript)
   obtain ⟨H,hH,hd,herr⟩ := R.actual_positive_polar_gauge hg hRel
   refine ⟨H,hH,hd,fun i => ?_⟩
   rw [← S.anchorCoordinates_readback]
-  unfold measuredCertifiedGain
+  unfold measuredCertifiedGain orientReconstructionGains
   dsimp only
   rw [hs]
   have hh := herr i
@@ -5107,8 +5129,8 @@ theorem candidate_wordlist_mirror_difference {k : ℕ} (U : NonanchorId k
   have hm : mirrorGain (labelledGain U) = labelledGain (fun i => mirror (U i)) := by
     funext i j
     exact (labelledGain_mirror U i j).symm
-  simp only [mirrorDifference,CandidateWord.oddPart,CandidateWord.predictedTrace,
-      wordTrace,wordHolonomy,
+  simp only [mirrorDifference,CandidateWord.oddPart,predictedTraceDifference,
+    CandidateWord.predictedTrace,predictedTraceFromSlots,wordTrace,wordHolonomy,
     closedWordMatrix_eq_holonomy,hm,halfTrace]
 
 /-- Exhaustive finite predicted maximum really bounds every allowed closed
@@ -5517,11 +5539,15 @@ theorem all_native_gains_in_candidate_gauge (S : NativeMenu k p) (U : NonanchorI
     _ = ‖H*X*Hᴴ‖ := (CStarRing.norm_mul_mem_unitary (H*X) hstar).symm
     _ ≤ q := by rw [hx]; exact hall
 
-/-- The decoder's observation-only blocks. Their radius uses exactly the
-    shared sorted-pair reading; the true gauge is not a decoder input. -/
+/-- A reconstruction block using the measured radius of the sorted label pair. -/
+def reconstructionBlockFromRadii (radius : UpperPair (Fin (k + 1)) → ℝ) (U : NonanchorId k → RQuat)
+    (i j : Fin (k + 1)) : QMat :=
+  if h : i ≠ j then radius (sortedPair i j h) • toMatrix (labelledGain U i j) else 1
+
+/-- The decoder's observation-only blocks, using the transcript's shared radii. -/
 def observedReconstructionBlock (R : S.SharedRadii) (U : NonanchorId k → RQuat)
     (i j : Fin (k + 1)) : QMat :=
-  if h : i≠j then R.radius (sortedPair i j h) • toMatrix (labelledGain U i j) else 1
+  reconstructionBlockFromRadii R.radius U i j
 
 /-- Full frame assembled from the anchored native frames in the common gauge. -/
 def nativeBlockFrame (S : NativeMenu k p) (H : QMat) : Matrix p (Fin (k+1) × Spin) ℂ :=
@@ -5532,10 +5558,15 @@ def nativeTrueReconstructionGram (S : NativeMenu k p) (H : QMat) :
     Matrix (Fin (k+1) × Spin) (Fin (k+1) × Spin) ℂ :=
   (S.nativeBlockFrame H)ᴴ*S.nativeBlockFrame H
 
-/-- Full observed Gram assembled from the shared radii and candidate gains. -/
+/-- Full reconstructed Gram assembled from observed radii and candidate gains. -/
+def reconstructionGramFromRadii (radius : UpperPair (Fin (k + 1)) → ℝ) (U : NonanchorId k → RQuat) :
+    Matrix (Fin (k + 1) × Spin) (Fin (k + 1) × Spin) ℂ :=
+  fun a b => reconstructionBlockFromRadii radius U a.1 b.1 a.2 b.2
+
+/-- Full observed Gram assembled from the transcript's shared radii and candidate gains. -/
 def observedReconstructionGram (R : S.SharedRadii) (U : NonanchorId k → RQuat) :
     Matrix (Fin (k+1) × Spin) (Fin (k+1) × Spin) ℂ :=
-  fun a b => observedReconstructionBlock R U a.1 b.1 a.2 b.2
+  reconstructionGramFromRadii R.radius U
 
 /-- Two-by-two block of a full Gram matrix indexed by a pair of labels. -/
 def reconstructionBlock {m : Type*} (A : Matrix (m × Spin) (m × Spin) ℂ) (i j : m) : QMat :=
@@ -5567,7 +5598,8 @@ theorem physical_each_reconstruction_block (R : S.SharedRadii) (U : NonanchorId 
       (S.nativeTrueReconstructionGram H) i j‖≤_
   rw [S.native_true_reconstruction_block H hH]
   by_cases hij : i=j
-  · rw [ite_eq_left hij,observedReconstructionBlock,dite_eq_right (not_ne_iff.mpr hij),
+  · rw [ite_eq_left hij,observedReconstructionBlock,reconstructionBlockFromRadii,
+      dite_eq_right (not_ne_iff.mpr hij),
       sub_self,norm_zero]
     have hu : 0≤errorBudget S.h S.Δ S.η S.β := by
       unfold errorBudget
@@ -5577,7 +5609,8 @@ theorem physical_each_reconstruction_block (R : S.SharedRadii) (U : NonanchorId 
       have := S.hβ
       positivity
     exact add_nonneg hu hq
-  · rw [ite_eq_right hij,observedReconstructionBlock,dite_eq_left hij]
+  · rw [ite_eq_right hij,observedReconstructionBlock,reconstructionBlockFromRadii,
+        dite_eq_left hij]
     let rh := R.radius (sortedPair i j hij)
     let A := toMatrix (labelledGain U i j)
     let B := Hᴴ*S.anchorGain i j*H
@@ -5610,11 +5643,14 @@ theorem observed_reconstruction_isHermitian (R : S.SharedRadii) (U : NonanchorId
       (observedReconstructionBlock R U j i)ᴴ = observedReconstructionBlock R U i j := by
     by_cases hij : i=j
     · subst j
-      simp only [observedReconstructionBlock,dite_eq_right (not_ne_iff.mpr rfl),
+      simp only [observedReconstructionBlock,reconstructionBlockFromRadii,
+      dite_eq_right (not_ne_iff.mpr rfl),
           Matrix.conjTranspose_one]
     · have hd : i≠j := hij
       have hd' : j≠i := hd.symm
-      rw [observedReconstructionBlock,dite_eq_left hd',observedReconstructionBlock,dite_eq_left hd,
+      rw [observedReconstructionBlock,reconstructionBlockFromRadii,
+        dite_eq_left hd',observedReconstructionBlock,reconstructionBlockFromRadii,
+        dite_eq_left hd,
         sortedPair_reverse i j hd, labelledGain_reverse_exact U i j,toMatrix_mirror]
       simp only [Matrix.conjTranspose_smul,star_trivial,Matrix.conjTranspose_conjTranspose]
   ext ⟨i,a⟩ ⟨j,b⟩
@@ -5742,7 +5778,8 @@ theorem physical_reconstruction_gram_error (R : S.SharedRadii) (U : NonanchorId 
   have hdiag (i : Fin (k+1)) : reconstructionBlock A i i=0 := by
     change observedReconstructionBlock R U i i-reconstructionBlock
         (S.nativeTrueReconstructionGram H) i i=0
-    rw [observedReconstructionBlock,dite_eq_right (not_ne_iff.mpr rfl),
+    rw [observedReconstructionBlock,reconstructionBlockFromRadii,
+      dite_eq_right (not_ne_iff.mpr rfl),
       S.native_true_reconstruction_block H hH,ite_eq_left rfl,sub_self]
   have hu : 0≤errorBudget S.h S.Δ S.η S.β := by
     unfold errorBudget
@@ -6936,7 +6973,8 @@ theorem observed_reconstruction_diagonal_identity (R : S.SharedRadii)
     (U : NonanchorId k → RQuat) (i : Fin (k + 1)) :
     block (observedReconstructionGram R U) i = 1 := by
   change observedReconstructionBlock R U i i=1
-  rw [observedReconstructionBlock,dite_eq_right (not_ne_iff.mpr rfl)]
+  rw [observedReconstructionBlock,reconstructionBlockFromRadii,
+      dite_eq_right (not_ne_iff.mpr rfl)]
 
 /-- The literal printed correction, square-root, block inverse-square-root,
     and projector, with no gauge or true Gram an input to the decoder. -/
