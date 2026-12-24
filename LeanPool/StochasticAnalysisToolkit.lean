@@ -13,6 +13,9 @@ public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinMcDiarmid
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinSemigroup
 public import LeanPool.StochasticAnalysisToolkit.DiscreteMalliavinStein
 public import LeanPool.StochasticAnalysisToolkit.DoblerPeccatiConstant
+public import LeanPool.StochasticAnalysisToolkit.DoleansMeasure
+public import LeanPool.StochasticAnalysisToolkit.DoleansPredictable
+public import LeanPool.StochasticAnalysisToolkit.DoleansProjection
 public import LeanPool.StochasticAnalysisToolkit.DonskerVaradhan
 public import LeanPool.StochasticAnalysisToolkit.FiniteVariation
 public import LeanPool.StochasticAnalysisToolkit.GaussianDeconvolution
@@ -107,8 +110,10 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonSteinChen
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
 public import LeanPool.StochasticAnalysisToolkit.PolyaUniformConvergence
 public import LeanPool.StochasticAnalysisToolkit.PredictableJump
+public import LeanPool.StochasticAnalysisToolkit.PredictableProjectionMartingale
 public import LeanPool.StochasticAnalysisToolkit.PredictableTime
 public import LeanPool.StochasticAnalysisToolkit.ProductFourthMoment
+public import LeanPool.StochasticAnalysisToolkit.Projection
 public import LeanPool.StochasticAnalysisToolkit.QuantileMarkTransport
 public import LeanPool.StochasticAnalysisToolkit.RioMartingaleMoments
 public import LeanPool.StochasticAnalysisToolkit.SlutskyL2
@@ -206,7 +211,8 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `MeasureTheory.isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal`,
   `MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub`,
   `MeasureTheory.IsStronglyPredictable.variationProcess`,
-  `MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff`
+  `MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff`,
+  `MeasureTheory.Adapted.isStronglyPredictable_leftLim`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57, 60G07, 60G40
 -/

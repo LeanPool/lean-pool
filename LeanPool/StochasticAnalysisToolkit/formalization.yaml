@@ -128,8 +128,16 @@ project:
     almost sure convergence of right-continuous supermartingales, optional sampling at unbounded
     stopping times, the class (D) and stopping-time characterisations of uniformly integrable
     martingales, the decomposition of a process of finite variation, the conditional expectation
-    of the jump at an announced time and the martingale criterion for a single jump. Results that
-    need the predictable section theorem are not included.
+    of the jump at an announced time and the martingale criterion for a single jump. They also
+    define the Doléans measure of an increasing process and the optional and predictable
+    projections of a process, and prove that the Doléans measure charges no evanescent set and
+    determines the increasing process, that it sees a process only through its expectations at
+    stopping times (at predictable times when the increasing process is predictable), that it does
+    not distinguish a process from an optional projection, the identity
+    E(M_T A_T) = E ∫_[0,T] M_s dA_s for a nonnegative uniformly integrable martingale M, the
+    predictability of the left limits of an adapted càdlàg process, and that the left limits of a
+    uniformly integrable càdlàg martingale are a predictable projection of it. Results that need
+    the predictable section theorem or the existence of projections are not included.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -426,8 +434,12 @@ sources:
     integrability of the density process. From Chapter I, Proposition 1.9(a), the predictable half
     of Theorem 1.14, Theorems 1.17 and 1.18, Lemmas 1.19(b), 1.20 and 1.35, Lemma 1.21 for
     announced times and Corollary 1.45, with the definitions (0.27), (0.30), (0.34) and (0.39);
-    Proposition 1.10 only for the jumps of an adapted càdlàg process. Results that need the
-    predictable section theorem 1.16 are not formalised.
+    Proposition 1.10 only for the jumps of an adapted càdlàg process. Also (1.30) for increasing
+    processes, (1.32) and Proposition 1.46; from Theorem 1.33, conditions (i) and (ii), the
+    uniqueness, and the necessity of (iii) in the optional case for a given projection and in the
+    predictable case without projections; Corollary 1.29 for the class M at announced times, and
+    localised for M_loc; the projections of Theorem 1.23 as definitions, without their existence
+    or uniqueness. Results that need the predictable section theorem 1.16 are not formalised.
 - title: Asymptotic evaluation of certain Markov process expectations for large time, I
   id: https://doi.org/10.1002/cpa.3160280102
   relationship: formalizes
@@ -604,6 +616,15 @@ status:
   - declaration: MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub
   - declaration: MeasureTheory.IsStronglyPredictable.variationProcess
   - declaration: MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff
+  - declaration: MeasureTheory.Adapted.isStronglyPredictable_leftLim
+  - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure
+  - declaration: MeasureTheory.IsIncreasingProcess.doleansMeasure_eq_zero_of_ae_forall_notMem
+  - declaration: MeasureTheory.IsIncreasingProcess.doleansMeasure_eq_iff_indist
+  - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure_eq_lintegral_hittingAfter
+  - declaration: MeasureTheory.IsOptionalProjection.integral_doleansMeasure_eq
+  - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure_eq_of_forall_isPredictableTime
+  - declaration: MeasureTheory.IsUniformlyIntegrableMartingale.lintegral_stoppedValueTerminal_mul_eq
+  - declaration: MeasureTheory.IsUniformlyIntegrableMartingale.isPredictableProjection_leftLim
 automation:
   methods:
   - method: other

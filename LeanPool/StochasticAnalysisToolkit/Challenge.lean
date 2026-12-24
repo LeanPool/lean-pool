@@ -60,6 +60,7 @@ public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
 public import LeanPool.StochasticAnalysisToolkit.LocalMartingale
 public import LeanPool.StochasticAnalysisToolkit.StoppingCharacterization
 public import LeanPool.StochasticAnalysisToolkit.OneJump
+public import LeanPool.StochasticAnalysisToolkit.PredictableProjectionMartingale
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -1011,4 +1012,10 @@ public theorem problem_isUniformlyIntegrableMartingale_indicator_le_iff :
       IsUniformlyIntegrableMartingale
           (fun t : ℝ≥0 ↦ {ω | T ω ≤ (t : WithTop ℝ≥0)}.indicator Z) 𝓕 μ ↔
         ∀ᵐ ω ∂μ, 0 < T ω → T ω < ⊤ → μ[Z | 𝓕.strictPast T] ω = 0 :=
+  sorry
+
+public theorem problem_isStronglyPredictable_leftLim :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {X : ℝ≥0 → Ω → ℝ}
+      (_hX : Adapted 𝓕 X) (_hc : ∀ ω, IsCadlag (X · ω)),
+      IsStronglyPredictable 𝓕 fun t ω ↦ Function.leftLim (X · ω) t :=
   sorry
