@@ -52,12 +52,12 @@ theorem vacant_axial (h : ℝ) {p q : C19Born.Field} {x : Site}
     (empty : q.psi x = 0) (previous : p.chi x = Receiver.axial)
     (background : q.chi = fun _ => Receiver.axial) :
     (C19Born.next h p q).chi x = Receiver.axial := by
-  have constant : lap q.chi x = 0 := by
+  have laplacian_zero : lap q.chi x = 0 := by
     rw [background]
     funext j
     simp [lap, scalarC19Laplacian]
   change advance h (p.chi x) (q.chi x) (gradC q x) = _
-  rw [gradC, empty, constant, previous, background]
+  rw [gradC, empty, laplacian_zero, previous, background]
   unfold InfiniteDynamics.regulatorGradient
   funext j
   fin_cases j <;> norm_num [advance, c3Add, LeanDirac.c3Add,
