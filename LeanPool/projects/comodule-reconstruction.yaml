@@ -1,0 +1,153 @@
+slug: comodule-reconstruction
+title: Reconstruction of coalgebras from their finite-dimensional comodules
+summary: Natural structures on the finite-dimensional comodules over a coalgebra C over a field
+  are determined by linear maps out of C. Families of linear maps M → M ⊗ V natural in the
+  comodule M are the maps m ↦ ∑ m₀ ⊗ s(m₁) for a unique linear map s from C to V, and the same
+  holds in two variables. Applied to coactions this gives four correspondences. Functors to the
+  comodules over a second coalgebra D that commute with the forgetful functors up to isomorphism
+  come from a unique coalgebra map from C to D. Natural comodule structures on tensor products M
+  ⊗ N come from a unique coalgebra map from C ⊗ C to C, and the associators, unitors and flips
+  of vector spaces are morphisms of comodules exactly when this multiplication is associative,
+  unital and commutative respectively. For a bialgebra H and an algebra A, not necessarily
+  commutative, natural families M → M ⊗ A compatible with tensor products and coinvariant
+  vectors are the algebra maps from H to A. Finally natural maps from M ⊗ N to N ⊗ M are the
+  flips twisted by a unique linear form on C ⊗ C, and the braidings of the monoidal category of
+  finite-dimensional H-comodules are in bijection with the coquasitriangular forms on H ⊗ H; the
+  symmetric braidings are those with r₂₁ * r = 1. Bicharacters of commutative monoids and the
+  Koszul sign rule are the examples. The comodules are those of Tau Ceti.
+branch: category theory
+entry_module: LeanPool.ComoduleReconstruction
+authors:
+- Michel Hua
+source:
+  title: 'GrothendieckArchivesProofs, formalisation of notes by A. Grothendieck, folder 10
+    (comodules and tensor categories)'
+  url: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Reconstruction.lean
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.ComoduleReconstruction.existsUnique_coactAlong
+- LeanPool.ComoduleReconstruction.existsUnique_corestrict_iso
+- LeanPool.ComoduleReconstruction.existsUnique_tensorLaw
+- LeanPool.ComoduleReconstruction.assoc_colinear_iff
+- LeanPool.ComoduleReconstruction.comm_colinear_iff
+- LeanPool.ComoduleReconstruction.isTensorFamily_iff
+- LeanPool.ComoduleReconstruction.existsUnique_twistedFlip
+- LeanPool.ComoduleReconstruction.existsUnique_form_of_braidedCategory
+- LeanPool.ComoduleReconstruction.existsUnique_braidedCategory_of_form
+- LeanPool.ComoduleReconstruction.braiding_symmetric_iff
+- LeanPool.ComoduleReconstruction.isCoquasitriangular_one_iff
+- LeanPool.ComoduleReconstruction.isCoquasitriangular_bicharacterForm
+main_results:
+- declaration: LeanPool.ComoduleReconstruction.existsUnique_coactAlong
+  informal: 'Let C be a coalgebra over a field k and V a vector space. For every family of
+    linear maps η_M : M → M ⊗ V, natural in the finite-dimensional C-comodule M, there is a
+    unique linear map s : C → V such that η_M(m) = ∑ m₀ ⊗ s(m₁) for all M and m.'
+- declaration: LeanPool.ComoduleReconstruction.existsUnique_corestrict_iso
+  informal: 'Let C and D be coalgebras over a field, F a functor from finite-dimensional
+    C-comodules to finite-dimensional D-comodules, and e an isomorphism from the composite of F
+    with the forgetful functor to vector spaces onto the forgetful functor of C-comodules. There
+    is a unique coalgebra map f : C → D such that e lifts to an isomorphism from F to the
+    corestriction of comodules along f.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Functors.lean
+- declaration: LeanPool.ComoduleReconstruction.existsUnique_tensorLaw
+  informal: 'Let C be a coalgebra over a field, and give M ⊗ N a C-comodule structure for all
+    finite-dimensional C-comodules M and N, such that f ⊗ g is a morphism of comodules whenever
+    f and g are. There is a unique coalgebra map μ : C ⊗ C → C such that every one of these
+    coactions is m ⊗ n ↦ ∑ (m₀ ⊗ n₀) ⊗ μ(m₁ ⊗ n₁). No associativity or unit is assumed.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+- declaration: LeanPool.ComoduleReconstruction.assoc_colinear_iff
+  informal: 'For a coalgebra map μ : C ⊗ C → C over a field, the associators (M ⊗ N) ⊗ P → M ⊗
+    (N ⊗ P) of vector spaces commute with the coactions defined by μ for all finite-dimensional
+    C-comodules M, N, P if and only if μ is associative.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+- declaration: LeanPool.ComoduleReconstruction.comm_colinear_iff
+  informal: 'For a coalgebra map μ : C ⊗ C → C over a field, the flips M ⊗ N → N ⊗ M of vector
+    spaces commute with the coactions defined by μ for all finite-dimensional C-comodules M and
+    N if and only if μ is commutative.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+- declaration: LeanPool.ComoduleReconstruction.isTensorFamily_iff
+  informal: 'Let H be a bialgebra over a field k, A a k-algebra, neither assumed commutative,
+    and s : H → A a linear map. The natural family m ↦ ∑ m₀ ⊗ s(m₁) on finite-dimensional
+    H-comodules is compatible with tensor products and sends every coinvariant vector m to m ⊗ 1
+    if and only if s is multiplicative and s(1) = 1.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Points.lean
+- declaration: LeanPool.ComoduleReconstruction.existsUnique_twistedFlip
+  informal: 'Let C be a coalgebra over a field k. For every family of linear maps ψ : M ⊗ N → N
+    ⊗ M, natural in the finite-dimensional C-comodules M and N, there is a unique linear form r
+    on C ⊗ C such that ψ(m ⊗ n) = ∑ r(m₁ ⊗ n₁) n₀ ⊗ m₀ for all M and N.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
+- declaration: LeanPool.ComoduleReconstruction.existsUnique_form_of_braidedCategory
+  informal: Let H be a bialgebra over a field k (k and H in the same universe). For every
+    braiding of the monoidal category of finite-dimensional H-comodules there is a unique linear
+    form r on H ⊗ H that is coquasitriangular and such that the braiding is m ⊗ n ↦ ∑ r(m₁ ⊗ n₁)
+    n₀ ⊗ m₀.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
+- declaration: LeanPool.ComoduleReconstruction.existsUnique_braidedCategory_of_form
+  informal: Let H be a bialgebra over a field k (k and H in the same universe) and r a
+    coquasitriangular form on H ⊗ H. The monoidal category of finite-dimensional H-comodules has
+    a unique braiding equal to m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) n₀ ⊗ m₀.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
+- declaration: LeanPool.ComoduleReconstruction.braiding_symmetric_iff
+  informal: The braiding of finite-dimensional H-comodules defined by a coquasitriangular form r
+    is a symmetry, that is, its composite with the braiding in the other order is the identity,
+    if and only if r₂₁ * r = 1 for the convolution product, where r₂₁(a ⊗ b) = r(b ⊗ a).
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
+- declaration: LeanPool.ComoduleReconstruction.isCoquasitriangular_one_iff
+  informal: For a bialgebra H over a field, the form ε ⊗ ε on H ⊗ H, the unit of the convolution
+    product, is coquasitriangular if and only if H is commutative.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
+- declaration: LeanPool.ComoduleReconstruction.isCoquasitriangular_bicharacterForm
+  informal: 'For a commutative monoid G, a field k and a bicharacter χ : G × G → kˣ, the linear
+    form on k[G] ⊗ k[G] with g ⊗ h ↦ χ(g, h) is coquasitriangular.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Koszul.lean
+- declaration: LeanPool.ComoduleReconstruction.naturalFamilyEquiv
+  informal: The space of linear maps C → V is linearly isomorphic to the space of families of
+    linear maps M → M ⊗ V natural in the finite-dimensional C-comodule M, by s ↦ (m ↦ ∑ m₀ ⊗
+    s(m₁)).
+- declaration: LeanPool.ComoduleReconstruction.endForgetMulEquiv
+  informal: The monoid of natural endomorphisms of the forgetful functor from finite-dimensional
+    C-comodules to vector spaces is isomorphic to the monoid of linear forms on C for the
+    convolution product.
+- declaration: LeanPool.ComoduleReconstruction.lid_colinear_iff
+  informal: 'For a coalgebra map μ : C ⊗ C → C and a group-like element e, the left unitors k ⊗
+    M → M commute with the coactions defined by μ, for k with the coaction 1 ↦ 1 ⊗ e, for all
+    finite-dimensional C-comodules M if and only if μ(e ⊗ a) = a for all a.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+- declaration: LeanPool.ComoduleReconstruction.rid_colinear_iff
+  informal: 'For a coalgebra map μ : C ⊗ C → C and a group-like element e, the right unitors M ⊗
+    k → M commute with the coactions defined by μ, for k with the coaction 1 ↦ 1 ⊗ e, for all
+    finite-dimensional C-comodules M if and only if μ(a ⊗ e) = a for all a.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+- declaration: LeanPool.ComoduleReconstruction.tensorFamilyEquiv
+  informal: For a bialgebra H over a field k and a k-algebra A, the algebra maps H → A are in
+    bijection with the natural families M → M ⊗ A on finite-dimensional H-comodules that are
+    compatible with tensor products and send every coinvariant vector m to m ⊗ 1.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Points.lean
+- declaration: LeanPool.ComoduleReconstruction.twistedFlip_invol_iff
+  informal: For a linear form r on C ⊗ C, the maps m ⊗ n ↦ ∑ r(m₁ ⊗ n₁) n₀ ⊗ m₀ satisfy that the
+    one for (N, M) composed with the one for (M, N) is the identity for all finite-dimensional
+    C-comodules M and N if and only if r₂₁ * r = 1.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
+- declaration: LeanPool.ComoduleReconstruction.braidedCategoryEquiv
+  informal: For a bialgebra H over a field k, in the same universe, the coquasitriangular forms
+    on H ⊗ H are in bijection with the braidings of the monoidal category of finite-dimensional
+    H-comodules.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
+- declaration: LeanPool.ComoduleReconstruction.twistedFlip_koszul
+  informal: For the bicharacter (i, j) ↦ (-1)^(ij) of ℤ/2, homogeneous vectors m and n of
+    degrees i and j in comodules over k[ℤ/2] are exchanged by m ⊗ n ↦ (-1)^(ij) n ⊗ m.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Koszul.lean
+tags:
+- comodules
+- coalgebras
+- tannakian-reconstruction
+- coquasitriangular
+- braided-categories
+msc:
+- 16T15
+- 18M15
+- 16T05
+- 16T25

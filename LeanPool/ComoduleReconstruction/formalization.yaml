@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Reconstruction of coalgebras from their finite-dimensional comodules
+  description: Natural structures on the finite-dimensional comodules over a coalgebra
+    C over a field are determined by linear maps out of C. Families of linear maps
+    M → M ⊗ V natural in the comodule M are the maps m ↦ ∑ m₀ ⊗ s(m₁) for a unique
+    linear map s from C to V, and the same holds in two variables. Applied to coactions
+    this gives four correspondences. Functors to the comodules over a second coalgebra
+    D that commute with the forgetful functors up to isomorphism come from a unique
+    coalgebra map from C to D. Natural comodule structures on tensor products M ⊗
+    N come from a unique coalgebra map from C ⊗ C to C, and the associators, unitors
+    and flips of vector spaces are morphisms of comodules exactly when this multiplication
+    is associative, unital and commutative respectively. For a bialgebra H and an algebra A, not
+    necessarily commutative, natural families M → M ⊗ A compatible with tensor products
+    and coinvariant vectors are the algebra maps from H to A. Finally natural maps
+    from M ⊗ N to N ⊗ M are the flips twisted by a unique linear form on C ⊗ C, and
+    the braidings of the monoidal category of finite-dimensional H-comodules are in
+    bijection with the coquasitriangular forms on H ⊗ H; the symmetric braidings are
+    those with r₂₁ * r = 1. Bicharacters of commutative monoids and the Koszul sign
+    rule are the examples. The comodules are those of Tau Ceti.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 16T15
+  - 18M15
+  - 16T05
+  - 16T25
+sources:
+- title: P. Deligne and J. S. Milne, Tannakian categories, Lecture Notes in Mathematics 900
+    (1982)
+  id: https://doi.org/10.1007/978-3-540-38955-2_4
+  relationship: background
+  note: Reconstruction of a coalgebra from its finite-dimensional comodules and the forgetful
+    functor. The statements formalized here are not numbered statements of the text.
+- title: C. Kassel, Quantum groups, Graduate Texts in Mathematics 155 (1995)
+  id: https://doi.org/10.1007/978-1-4612-0783-2
+  relationship: background
+  note: Braided categories, universal R-forms and their relation. The statements formalized here
+    are not numbered statements of the text.
+related_formalizations:
+- name: GrothendieckArchivesProofs, folder 10 (reconstruction of a coalgebra)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Reconstruction.lean
+  relationship: adapts
+  note: Source of the natural families in one and two variables, written with AI assistance
+    while formalising A. Grothendieck's notes; restated here for the comodules of Tau Ceti and
+    for arbitrary coefficients.
+- name: GrothendieckArchivesProofs, folder 10 (functors over the forgetful functor)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Functors.lean
+  relationship: adapts
+  note: Source of the correspondence with coalgebra maps, stated here for functors between the
+    comodules of two coalgebras, up to isomorphism.
+- name: GrothendieckArchivesProofs, folder 10 (tensor products)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+  relationship: adapts
+  note: Source of the correspondence between tensor products of comodules and multiplications.
+- name: GrothendieckArchivesProofs, folder 10 (families compatible with tensor products)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Points.lean
+  relationship: adapts
+  note: Source of the correspondence with algebra maps. The case of Hopf algebras is in Tau Ceti
+    and is left out.
+- name: GrothendieckArchivesProofs, folder 10 (flips)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
+  relationship: adapts
+  note: Source of the twisted flips and their forms, extended here to braidings that need not be
+    symmetric and to the braided categories of Mathlib.
+- name: GrothendieckArchivesProofs, folder 10 (Koszul sign rule)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Koszul.lean
+  relationship: adapts
+  note: Source of the sign rule, obtained here as a bicharacter.
+- name: Tau Ceti, comodules
+  id: https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Coalgebra/Comodule
+  relationship: builds-on
+  note: Comodules, their categories, matrix coefficients, corestriction and the monoidal
+    category of finite-dimensional comodules over a bialgebra are used from Tau Ceti.
+- name: Tau Ceti, Tannakian reconstruction for affine group schemes
+  id: https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/AlgebraicGroup/Representation/Tannaka
+  relationship: other
+  note: Tau Ceti reconstructs the points of a commutative Hopf algebra from tensor automorphisms
+    of the forgetful functor. That theorem is not repeated here.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.ComoduleReconstruction.existsUnique_coactAlong
+  - declaration: LeanPool.ComoduleReconstruction.existsUnique_corestrict_iso
+  - declaration: LeanPool.ComoduleReconstruction.existsUnique_tensorLaw
+  - declaration: LeanPool.ComoduleReconstruction.assoc_colinear_iff
+  - declaration: LeanPool.ComoduleReconstruction.comm_colinear_iff
+  - declaration: LeanPool.ComoduleReconstruction.isTensorFamily_iff
+  - declaration: LeanPool.ComoduleReconstruction.existsUnique_twistedFlip
+  - declaration: LeanPool.ComoduleReconstruction.existsUnique_form_of_braidedCategory
+  - declaration: LeanPool.ComoduleReconstruction.existsUnique_braidedCategory_of_form
+  - declaration: LeanPool.ComoduleReconstruction.braiding_symmetric_iff
+  - declaration: LeanPool.ComoduleReconstruction.isCoquasitriangular_one_iff
+  - declaration: LeanPool.ComoduleReconstruction.isCoquasitriangular_bicharacterForm
+  - declaration: LeanPool.ComoduleReconstruction.naturalFamilyEquiv
+  - declaration: LeanPool.ComoduleReconstruction.endForgetMulEquiv
+  - declaration: LeanPool.ComoduleReconstruction.lid_colinear_iff
+  - declaration: LeanPool.ComoduleReconstruction.rid_colinear_iff
+  - declaration: LeanPool.ComoduleReconstruction.tensorFamilyEquiv
+  - declaration: LeanPool.ComoduleReconstruction.twistedFlip_invol_iff
+  - declaration: LeanPool.ComoduleReconstruction.braidedCategoryEquiv
+  - declaration: LeanPool.ComoduleReconstruction.twistedFlip_koszul
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
