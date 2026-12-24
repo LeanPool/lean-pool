@@ -6034,59 +6034,16 @@ theorem projector_rank_two (Ghat : FullGram m) (hhat : Ghat.IsHermitian)
 end GRR01.PhysicalGramRepair
 
 
-/-! An actual operator square-root Hölder estimate, obtained using operator
-monotonicity and scalar shifts. No square-root continuity estimate is a premise. -/
-
 open Matrix
 open scoped MatrixOrder Matrix.Norms.L2Operator ComplexOrder
 noncomputable section
 namespace GRR01.PhysicalGramRepair
 
-section AbstractSqrt
-variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [Nontrivial A]
-
-omit [Nontrivial A] in
-theorem sqrt_add_scalar_le (a : A) (ha : 0 ≤ a) (t : ℝ) (ht : 0 ≤ t) :
-    CFC.sqrt (a + t • 1) ≤ CFC.sqrt a + Real.sqrt t • 1 := by
-  have hX : 0 ≤ CFC.sqrt a + Real.sqrt t • (1 : A) :=
-    add_nonneg (CFC.sqrt_nonneg a) (smul_nonneg (Real.sqrt_nonneg _) zero_le_one)
-  have hexp : (CFC.sqrt a + Real.sqrt t • (1 : A)) ^ 2 =
-      a + t • 1 + (2 * Real.sqrt t) • CFC.sqrt a := by
-    rw [pow_two, add_mul, mul_add, mul_add]
-    simp only [CFC.sqrt_mul_sqrt_self a ha, mul_smul_comm, smul_mul_assoc,
-      mul_one, one_mul, smul_smul, Real.mul_self_sqrt ht]
-    module
-  have hsquare : a + t • (1 : A) ≤ (CFC.sqrt a + Real.sqrt t • (1 : A)) ^ 2 := by
-    rw [hexp]
-    exact le_add_of_nonneg_right (smul_nonneg (by positivity) (CFC.sqrt_nonneg a))
-  calc
-    CFC.sqrt (a + t • 1) ≤ CFC.sqrt ((CFC.sqrt a + Real.sqrt t • (1 : A)) ^ 2) :=
-      CFC.monotone_sqrt hsquare
-    _ = CFC.sqrt a + Real.sqrt t • (1 : A) := CFC.sqrt_sq _ hX
-
-omit [Nontrivial A] in
-theorem sqrt_sub_le_scalar (a b : A) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    CFC.sqrt a - CFC.sqrt b ≤ Real.sqrt ‖a - b‖ • (1 : A) := by
-  have hab : a ≤ b + ‖a - b‖ • (1 : A) := by
-    have hd := IsSelfAdjoint.le_algebraMap_norm_self (a - b)
-      (ha.isSelfAdjoint.sub hb.isSelfAdjoint)
-    rw [Algebra.algebraMap_eq_smul_one] at hd
-    exact (sub_le_iff_le_add').mp hd
-  have hm := (CFC.monotone_sqrt hab).trans (sqrt_add_scalar_le b hb _ (norm_nonneg _))
-  exact (sub_le_iff_le_add').mpr hm
-
-theorem sqrt_holder (a b : A) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    ‖CFC.sqrt a - CFC.sqrt b‖ ≤ Real.sqrt ‖a - b‖ := by
-  have hu := sqrt_sub_le_scalar a b ha hb
-  have hl : -(Real.sqrt ‖a - b‖ • (1 : A)) ≤ CFC.sqrt a - CFC.sqrt b := by
-    have hh := sqrt_sub_le_scalar b a hb ha
-    rw [norm_sub_rev] at hh
-    simpa only [neg_sub] using neg_le_neg hh
-  have hn := IsSelfAdjoint.norm_le_max_of_le_of_le hl hu
-    ((CFC.sqrt_nonneg a).isSelfAdjoint.sub (CFC.sqrt_nonneg b).isSelfAdjoint)
-  simpa only [norm_neg, norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _),
-    max_self, mul_one, norm_one] using hn
-end AbstractSqrt
+theorem sqrt_holder {A : Type*}
+    [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [Nontrivial A]
+    (a b : A) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    ‖CFC.sqrt a - CFC.sqrt b‖ ≤ Real.sqrt ‖a - b‖ :=
+  MatrixGeometry.sqrt_holder a b ha hb
 
 variable {m : ℕ} [NeZero m]
 
@@ -6129,10 +6086,8 @@ theorem frameBlock_reconstruction (Ghat : FullGram m) (hhat : Ghat.IsHermitian)
   rw [normalizedFrame, Matrix.mul_assoc,
     inverseSqrt_mul_sqrt _ (frameBlock_gram_posDef Ghat hhat hdiag i), Matrix.mul_one]
 
-theorem frame_norm_one_of_gram (Q : Frame m) (hQ : Qᴴ * Q = 1) : ‖Q‖ = 1 := by
-  have hn := Matrix.l2_opNorm_conjTranspose_mul_self Q
-  rw [hQ, norm_one] at hn
-  nlinarith [norm_nonneg Q]
+theorem frame_norm_one_of_gram (Q : Frame m) (hQ : Qᴴ * Q = 1) : ‖Q‖ = 1 :=
+  MatrixGeometry.frame_norm_one Q hQ
 
 theorem normalizedFrame_norm_one (Ghat : FullGram m) (hhat : Ghat.IsHermitian)
     (hdiag : ∀ i, block Ghat i = 1) (i : Fin m) : ‖normalizedFrame Ghat i‖ = 1 :=
@@ -6388,99 +6343,6 @@ theorem canonicalProjector_error_min_bound (Ghat G : FullGram m) (hhat : Ghat.Is
 
 end GRR01.PhysicalGramRepair
 
-
-noncomputable section
-open Matrix
-namespace GRR01.ActiveSpan
-variable {n d e : Type*} [Fintype n] [DecidableEq n] [Fintype d] [DecidableEq d]
-  [Fintype e] [DecidableEq e]
-
-omit [DecidableEq d] [DecidableEq e] in
-theorem equalGram_norm (A : Matrix d n ℂ) (B : Matrix e n ℂ)
-    (h : Aᴴ * A = Bᴴ * B) (x : EuclideanSpace ℂ n) :
-    ‖A.toEuclideanLin x‖ = ‖B.toEuclideanLin x‖ := by
-  classical
-  have hi : inner ℂ (A.toEuclideanLin x) (A.toEuclideanLin x) =
-      inner ℂ (B.toEuclideanLin x) (B.toEuclideanLin x) := by
-    rw [← LinearMap.adjoint_inner_right, ← LinearMap.adjoint_inner_right,
-      ← Matrix.toEuclideanLin_conjTranspose_eq_adjoint,
-      ← Matrix.toEuclideanLin_conjTranspose_eq_adjoint]
-    change inner ℂ x ((Aᴴ.toEuclideanLin ∘ₗ A.toEuclideanLin) x) =
-      inner ℂ x ((Bᴴ.toEuclideanLin ∘ₗ B.toEuclideanLin) x)
-    rw [← Matrix.toLpLin_mul_same, ← Matrix.toLpLin_mul_same, h]
-  have hr : ‖A.toEuclideanLin x‖ ^ 2 = ‖B.toEuclideanLin x‖ ^ 2 := by
-    rw [norm_sq_eq_re_inner (𝕜 := ℂ), norm_sq_eq_re_inner (𝕜 := ℂ), hi]
-  nlinarith [norm_nonneg (A.toEuclideanLin x), norm_nonneg (B.toEuclideanLin x)]
-
-section Generic
-variable {V E F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
-  [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-  [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-variable (T : V →ₗ[ℂ] E) (S : V →ₗ[ℂ] F) (hn : ∀ x, ‖T x‖ = ‖S x‖)
-
-include hn
-theorem ker_le_of_norm : T.ker ≤ S.ker := by
-  intro x hx
-  rw [LinearMap.mem_ker] at hx ⊢
-  apply norm_eq_zero.mp
-  rw [← hn, hx, norm_zero]
-
-/-- Complex-linear range map determined by sending each first-factor image to the
- second-factor image. -/
-def rangeLift : T.range →ₗ[ℂ] F :=
-  ((T.ker).liftQ S (ker_le_of_norm T S hn)).comp T.quotKerEquivRange.symm.toLinearMap
-
-theorem rangeLift_image (x : V) (hx : T x ∈ T.range) :
-    rangeLift T S hn ⟨T x, hx⟩ = S x := by
-  simp [rangeLift]
-
-theorem rangeLift_norm (x : T.range) : ‖rangeLift T S hn x‖ = ‖x‖ := by
-  obtain ⟨v, hv⟩ := x.property
-  have hx : x = ⟨T v, LinearMap.mem_range_self T v⟩ := Subtype.ext hv.symm
-  rw [hx, rangeLift_image]
-  exact (hn v).symm
-
-/-- Isometric range map furnished by equality of norms on the two factorizations. -/
-def rangeIsometry : T.range →ₗᵢ[ℂ] F :=
-  { rangeLift T S hn with norm_map' := rangeLift_norm T S hn }
-
-variable [FiniteDimensional ℂ E]
-/-- Extension of the range isometry by orthogonal projection onto the original image. -/
-def spanMap : E →L[ℂ] F :=
-  (rangeIsometry T S hn).toContinuousLinearMap.comp T.range.orthogonalProjectionOnto
-
-theorem spanMap_image (x : V) : spanMap T S hn (T x) = S x := by
-  change rangeLift T S hn (T.range.orthogonalProjectionOnto (T x)) = S x
-  have hp : T.range.orthogonalProjectionOnto (T x) =
-      ⟨T x, LinearMap.mem_range_self T x⟩ :=
-    T.range.orthogonalProjectionOnto_mem_subspace_eq_self ⟨T x, LinearMap.mem_range_self T x⟩
-  rw [hp, rangeLift_image]
-
-theorem spanMap_norm (x : E) (hx : x ∈ T.range) : ‖spanMap T S hn x‖ = ‖x‖ := by
-  change ‖rangeIsometry T S hn (T.range.orthogonalProjectionOnto x)‖ = _
-  rw [(rangeIsometry T S hn).norm_map]
-  change ‖(T.range.orthogonalProjectionOnto x : E)‖ = ‖x‖
-  exact T.range.norm_orthogonalProjectionOnto_apply hx
-
-theorem spanMap_orthogonal_zero (x : E) (hx : x ∈ T.rangeᗮ) : spanMap T S hn x = 0 := by
-  change rangeIsometry T S hn (T.range.orthogonalProjectionOnto x) = 0
-  rw [T.range.orthogonalProjectionOnto_apply_of_mem_orthogonal hx, map_zero]
-
-variable [CompleteSpace E] [CompleteSpace F]
-theorem spanMap_adjoint_comp :
-    (spanMap T S hn).adjoint.comp (spanMap T S hn) = T.range.starProjection := by
-  let L := (rangeIsometry T S hn).toContinuousLinearMap
-  let P := T.range.orthogonalProjectionOnto
-  have hL : L.adjoint.comp L = 1 := (rangeIsometry T S hn).adjoint_comp_self
-  change (L.comp P).adjoint.comp (L.comp P) = _
-  rw [ContinuousLinearMap.adjoint_comp]
-  rw [← ContinuousLinearMap.comp_assoc, ContinuousLinearMap.comp_assoc P.adjoint,
-    hL, ContinuousLinearMap.one_def, ContinuousLinearMap.comp_id]
-  exact congrArg (fun Q => Q.comp P) T.range.adjoint_orthogonalProjectionOnto
-end Generic
-end GRR01.ActiveSpan
-
-
 open scoped MatrixOrder Matrix.Norms.L2Operator ComplexOrder
 namespace GRR01.PhysicalGramRepair
 variable {m : ℕ} {d : Type*} [Fintype d] [DecidableEq d]
@@ -6526,18 +6388,19 @@ omit [DecidableEq d] in
 theorem sourceSqrt_norm (A : Matrix d (FullIndex m) ℂ) (x : EuclideanSpace ℂ (FullIndex m)) :
     ‖A.toEuclideanLin x‖ = ‖(CFC.sqrt (sourceGram A)).toEuclideanLin x‖ := by
   classical
-  exact GRR01.ActiveSpan.equalGram_norm A _ (sourceSqrt_gram A).symm x
+  exact MatrixGeometry.equalGram_norm A _ (sourceSqrt_gram A).symm x
 
 /-- One map, defined from A alone, on the complete joint active source span. -/
 def activeSpanIsometry (A : Matrix d (FullIndex m) ℂ) :
     A.toEuclideanLin.range →ₗᵢ[ℂ] EuclideanSpace ℂ (FullIndex m) :=
-  GRR01.ActiveSpan.rangeIsometry A.toEuclideanLin
+  MatrixGeometry.rangeIsometry A.toEuclideanLin
     (CFC.sqrt (sourceGram A)).toEuclideanLin (sourceSqrt_norm A)
 
 /-- Its actual zero extension; it need not be an isometry on the full ambient space. -/
 def activeSpanMap (A : Matrix d (FullIndex m) ℂ) :
     EuclideanSpace ℂ d →L[ℂ] EuclideanSpace ℂ (FullIndex m) :=
-  (activeSpanIsometry A).toContinuousLinearMap.comp A.toEuclideanLin.range.orthogonalProjectionOnto
+  MatrixGeometry.spanMap A.toEuclideanLin
+    (CFC.sqrt (sourceGram A)).toEuclideanLin (sourceSqrt_norm A)
 
 /-- Literal rectangular matrix of the active-span map. -/
 def activeSpanMatrix (A : Matrix d (FullIndex m) ℂ) : Matrix (FullIndex m) d ℂ :=
@@ -6550,22 +6413,22 @@ theorem activeSpanMatrix_toEuclideanLin (A : Matrix d (FullIndex m) ℂ) :
 omit [DecidableEq d] in
 theorem activeSpanMap_image (A : Matrix d (FullIndex m) ℂ) (x : EuclideanSpace ℂ (FullIndex m)) :
     activeSpanMap A (A.toEuclideanLin x) = (CFC.sqrt (sourceGram A)).toEuclideanLin x :=
-  GRR01.ActiveSpan.spanMap_image A.toEuclideanLin _ (sourceSqrt_norm A) x
+  MatrixGeometry.spanMap_image A.toEuclideanLin _ (sourceSqrt_norm A) x
 
 omit [DecidableEq d] in
 theorem activeSpanMap_norm (A : Matrix d (FullIndex m) ℂ) (x : EuclideanSpace ℂ d)
     (hx : x ∈ A.toEuclideanLin.range) : ‖activeSpanMap A x‖ = ‖x‖ :=
-  GRR01.ActiveSpan.spanMap_norm A.toEuclideanLin _ (sourceSqrt_norm A) x hx
+  MatrixGeometry.spanMap_norm A.toEuclideanLin _ (sourceSqrt_norm A) x hx
 
 omit [DecidableEq d] in
 theorem activeSpanMap_orthogonal_zero (A : Matrix d (FullIndex m) ℂ) (x : EuclideanSpace ℂ d)
     (hx : x ∈ A.toEuclideanLin.rangeᗮ) : activeSpanMap A x = 0 :=
-  GRR01.ActiveSpan.spanMap_orthogonal_zero A.toEuclideanLin _ (sourceSqrt_norm A) x hx
+  MatrixGeometry.spanMap_orthogonal_zero A.toEuclideanLin _ (sourceSqrt_norm A) x hx
 
 omit [DecidableEq d] in
 theorem activeSpanMap_adjoint_comp (A : Matrix d (FullIndex m) ℂ) :
     (activeSpanMap A).adjoint.comp (activeSpanMap A) = A.toEuclideanLin.range.starProjection :=
-  GRR01.ActiveSpan.spanMap_adjoint_comp A.toEuclideanLin _ (sourceSqrt_norm A)
+  MatrixGeometry.spanMap_adjoint_comp A.toEuclideanLin _ (sourceSqrt_norm A)
 
 theorem activeSpanMatrix_mul (A : Matrix d (FullIndex m) ℂ) :
     activeSpanMatrix A * A = CFC.sqrt (sourceGram A) := by

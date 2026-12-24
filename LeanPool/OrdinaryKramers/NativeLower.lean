@@ -5,6 +5,7 @@ Authors: Mark Gladden
 -/
 module
 
+public import LeanPool.OrdinaryKramers.MatrixGeometry
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Analysis.Complex.Basic
@@ -407,15 +408,6 @@ section GramTransfer
 
 variable {d k : Type*} [Fintype d] [DecidableEq d] [Fintype k] [DecidableEq k]
 
-omit [DecidableEq d] in
-private theorem gram_norm_sq (A : Matrix d k ℂ) (x : EuclideanSpace ℂ k) :
-    ‖A.toEuclideanLin x‖ ^ 2 =
-      RCLike.re (inner ℂ x ((Aᴴ * A).toEuclideanLin x)) := by
-  classical
-  rw [InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℂ), Matrix.toLpLin_mul_same,
-    Matrix.toEuclideanLin_conjTranspose_eq_adjoint, LinearMap.comp_apply,
-    LinearMap.adjoint_inner_right]
-
 omit [Fintype k] [DecidableEq k] in
 /-- Equal rectangular Grams imply a unitary on the common whole ambient space.
     This uses no full-rank assumption on the selected columns. -/
@@ -423,44 +415,23 @@ theorem exists_total_unitary_of_equal_gram [Finite k] (A B : Matrix d k ℂ) (hA
     ∃ U : Matrix d d ℂ, U * A = B ∧ Uᴴ * U = 1 ∧ U * Uᴴ = 1 := by
   classical
   let : Fintype k := Fintype.ofFinite k
-  let f := A.toEuclideanLin
-  let g := B.toEuclideanLin
-  have hn (x) : ‖f x‖ = ‖g x‖ :=
-    (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
-      (by dsimp [f, g]; rw [gram_norm_sq, gram_norm_sq, hAB])
-  have hk : f.ker ≤ g.ker := by
-    intro x hx
-    rw [LinearMap.mem_ker] at hx ⊢
-    exact norm_eq_zero.mp ((hn x).symm.trans (by simp [hx]))
-  let l : f.range →ₗ[ℂ] EuclideanSpace ℂ d :=
-    (f.ker.liftQ g hk).comp f.quotKerEquivRange.symm.toLinearMap
-  have hl (x) (hx : f x ∈ f.range) : l ⟨f x, hx⟩ = g x := by
-    simp [l, LinearMap.quotKerEquivRange_symm_apply_image, Submodule.liftQ_apply]
-  let iso : f.range →ₗᵢ[ℂ] EuclideanSpace ℂ d :=
-    { toLinearMap := l
-      norm_map' := by
-        intro ⟨y, hy⟩
-        obtain ⟨x, rfl⟩ := hy
-        change ‖l ⟨f x, LinearMap.mem_range_self f x⟩‖ = ‖f x‖
-        exact (congrArg norm (hl x (LinearMap.mem_range_self f x))).trans (hn x).symm }
-  let full := iso.extend
-  have hsurj : Function.Surjective full :=
-    LinearMap.injective_iff_surjective.mp full.injective
-  let e := LinearIsometryEquiv.ofSurjective full hsurj
-  let b := EuclideanSpace.basisFun d ℂ
-  let U := LinearMap.toMatrix b.toBasis b.toBasis e.toLinearEquiv.toLinearMap
-  have hU : U.toEuclideanLin = e.toLinearEquiv.toLinearMap := by
+  let columns := EuclideanSpace.basisFun k ℂ
+  let first (i : k) := A.toEuclideanLin (columns i)
+  let second (i : k) := B.toEuclideanLin (columns i)
+  have hgram : Matrix.gram ℂ first = Matrix.gram ℂ second := by
+    ext i j
+    exact GRR01.MatrixGeometry.equalGram_inner A B hAB (columns i) (columns j)
+  obtain ⟨alignment, halignment⟩ := TauCeti.gram_eq_iff_exists_linearIsometryEquiv.mp hgram
+  let basis := EuclideanSpace.basisFun d ℂ
+  let U := LinearMap.toMatrix basis.toBasis basis.toBasis alignment.toLinearEquiv.toLinearMap
+  have hU : U.toEuclideanLin = alignment.toLinearEquiv.toLinearMap := by
     rw [Matrix.toEuclideanLin_eq_toLin_orthonormal]
     exact Matrix.toLin_toMatrix _ _ _
-  have hu : U ∈ Matrix.unitaryGroup d ℂ := e.toMatrix_mem_unitaryGroup b b
-  refine ⟨U, ?_, ?_, Matrix.mem_unitaryGroup_iff.mp hu⟩
-  · apply Matrix.toEuclideanLin.injective
-    rw [Matrix.toLpLin_mul_same, hU]
-    apply LinearMap.ext
-    intro x
-    change full (f x) = g x
-    exact (LinearIsometry.extend_apply iso ⟨f x, LinearMap.mem_range_self f x⟩).trans (hl x _)
-  · exact Unitary.star_mul_self_of_mem hu
+  have hu : U ∈ Matrix.unitaryGroup d ℂ := alignment.toMatrix_mem_unitaryGroup basis basis
+  refine ⟨U, ?_, Unitary.star_mul_self_of_mem hu, Matrix.mem_unitaryGroup_iff.mp hu⟩
+  apply Matrix.toEuclideanLin.injective
+  rw [Matrix.toLpLin_mul_same, hU]
+  exact columns.toBasis.ext halignment
 
 end GramTransfer
 
@@ -1081,12 +1052,6 @@ open scoped Matrix.Norms.L2Operator
 
 variable {d : Type*} [Fintype d] [DecidableEq d]
 
-omit [DecidableEq d] in
-private theorem isometric_frame_opNorm (Q : Matrix d Spin ℂ) (hq : Qᴴ * Q = 1) : ‖Q‖ = 1 := by
-  have h := Matrix.l2_opNorm_conjTranspose_mul_self Q
-  rw [hq, norm_one] at h
-  nlinarith [norm_nonneg Q]
-
 private theorem trace_two_opNorm (B : Block) : ‖Matrix.trace B‖ ≤ 2 * ‖B‖ := by
   have hh (j : Spin) : ‖B j j‖ ≤ ‖B‖ := by
     let v : EuclideanSpace ℂ Spin := PiLp.single 2 j 1
@@ -1115,7 +1080,7 @@ private theorem trace_one_rank_two_factor (Q : Matrix d Spin ℂ) (hq : Qᴴ * Q
     ‖Matrix.trace (A * (Q * Qᴴ))‖ ≤ 2 * ‖A‖ := by
   have h : Matrix.trace (A * (Q * Qᴴ)) = Matrix.trace (Qᴴ * A * Q) := by
     rw [← Matrix.mul_assoc, Matrix.trace_mul_comm, ← Matrix.mul_assoc]
-  have hn := isometric_frame_opNorm Q hq
+  have hn := GRR01.MatrixGeometry.frame_norm_one Q hq
   rw [h]
   apply (trace_two_opNorm _).trans
   have hb := (Matrix.l2_opNorm_mul (Qᴴ * A) Q).trans
@@ -1129,7 +1094,7 @@ def frameProjector (Q : Matrix d Spin ℂ) : Matrix d d ℂ := Q * Qᴴ
 private theorem frame_projection_opNorm_le (Q : Matrix d Spin ℂ) (hq : Qᴴ * Q = 1) :
     ‖frameProjector Q‖ ≤ 1 := by
   have h := Matrix.l2_opNorm_mul Q Qᴴ
-  rwa [Matrix.l2_opNorm_conjTranspose, isometric_frame_opNorm Q hq, one_mul] at h
+  rwa [Matrix.l2_opNorm_conjTranspose, GRR01.MatrixGeometry.frame_norm_one Q hq, one_mul] at h
 
 /-- Ordered product of six matrices indexed by the manuscript's labels. -/
 def sixProduct (A : Label → Matrix d d ℂ) : Matrix d d ℂ :=

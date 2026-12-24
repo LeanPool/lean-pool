@@ -7,6 +7,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.OrdinaryKramers
+public import LeanPool.OrdinaryKramers.MatrixGeometry
 public import LeanPool.OrdinaryKramers.NativeAcquisition
 public import LeanPool.OrdinaryKramers.NativeJoint
 public import LeanPool.OrdinaryKramers.NativeLower

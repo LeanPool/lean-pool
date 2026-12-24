@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mark Gladden
 -/
 module
+public import LeanPool.OrdinaryKramers.MatrixGeometry
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Isometric
 
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
@@ -741,52 +742,11 @@ end PairMeasurement
 
 section PairMetric
 
-/-- Positive operator square-root estimate from Appendix B, including singular Grams. -/
-private theorem sqrt_add_scalar_le {A : Type*}
-    [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
-    (a : A) (ha : 0 ≤ a) (t : ℝ) (ht : 0 ≤ t) :
-    CFC.sqrt (a + t • 1) ≤ CFC.sqrt a + Real.sqrt t • 1 := by
-  have hX : 0 ≤ CFC.sqrt a + Real.sqrt t • (1 : A) :=
-    add_nonneg (CFC.sqrt_nonneg a) (smul_nonneg (Real.sqrt_nonneg _) zero_le_one)
-  have hexp : (CFC.sqrt a + Real.sqrt t • (1 : A)) ^ 2 =
-      a + t • 1 + (2 * Real.sqrt t) • CFC.sqrt a := by
-    rw [pow_two, add_mul, mul_add, mul_add]
-    simp only [CFC.sqrt_mul_sqrt_self a ha, mul_smul_comm, smul_mul_assoc,
-      mul_one, one_mul, smul_smul, Real.mul_self_sqrt ht]
-    module
-  have hsquare : a + t • (1 : A) ≤ (CFC.sqrt a + Real.sqrt t • (1 : A)) ^ 2 := by
-    rw [hexp]
-    exact le_add_of_nonneg_right (smul_nonneg (by positivity) (CFC.sqrt_nonneg a))
-  calc
-    CFC.sqrt (a + t • 1) ≤ CFC.sqrt ((CFC.sqrt a + Real.sqrt t • (1 : A)) ^ 2) :=
-      CFC.monotone_sqrt hsquare
-    _ = CFC.sqrt a + Real.sqrt t • (1 : A) := CFC.sqrt_sq _ hX
-
-private theorem sqrt_sub_le_scalar {A : Type*}
-    [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
-    (a b : A) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    CFC.sqrt a - CFC.sqrt b ≤ Real.sqrt ‖a - b‖ • (1 : A) := by
-  have hab : a ≤ b + ‖a - b‖ • (1 : A) := by
-    have hd := IsSelfAdjoint.le_algebraMap_norm_self (a - b)
-      (ha.isSelfAdjoint.sub hb.isSelfAdjoint)
-    rw [Algebra.algebraMap_eq_smul_one] at hd
-    exact (sub_le_iff_le_add').mp hd
-  have hm := (CFC.monotone_sqrt hab).trans (sqrt_add_scalar_le b hb _ (norm_nonneg _))
-  exact (sub_le_iff_le_add').mpr hm
-
 theorem sqrt_holder {A : Type*}
     [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [Nontrivial A]
     (a b : A) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    ‖CFC.sqrt a - CFC.sqrt b‖ ≤ Real.sqrt ‖a - b‖ := by
-  have hu := sqrt_sub_le_scalar a b ha hb
-  have hl : -(Real.sqrt ‖a - b‖ • (1 : A)) ≤ CFC.sqrt a - CFC.sqrt b := by
-    have hh := sqrt_sub_le_scalar b a hb ha
-    rw [norm_sub_rev] at hh
-    simpa only [neg_sub] using neg_le_neg hh
-  have hn := IsSelfAdjoint.norm_le_max_of_le_of_le hl hu
-    ((CFC.sqrt_nonneg a).isSelfAdjoint.sub (CFC.sqrt_nonneg b).isSelfAdjoint)
-  simpa only [norm_neg, norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _),
-    max_self, mul_one, norm_one] using hn
+    ‖CFC.sqrt a - CFC.sqrt b‖ ≤ Real.sqrt ‖a - b‖ :=
+  GRR01.MatrixGeometry.sqrt_holder a b ha hb
 
 /-- Spin-by-slot coordinate index for the reconstructed pair. -/
 abbrev PairAmbient := Spin × Pair
@@ -944,15 +904,6 @@ section CommonActiveSpan
 variable {d e b : Type*} [Fintype d] [Fintype e] [Fintype b]
   [DecidableEq d] [DecidableEq e] [DecidableEq b]
 
-omit [DecidableEq d] in
-private theorem input_gram_norm_sq (A : Matrix d b ℂ) (x : EuclideanSpace ℂ b) :
-    ‖A.toEuclideanLin x‖ ^ 2 =
-      RCLike.re (inner ℂ x ((Aᴴ * A).toEuclideanLin x)) := by
-  classical
-  rw [InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℂ), Matrix.toLpLin_mul_same,
-    Matrix.toEuclideanLin_conjTranspose_eq_adjoint, LinearMap.comp_apply,
-    LinearMap.adjoint_inner_right]
-
 omit [DecidableEq e] in
 /-- The exact linear reference map sends A*x to B*x on the original active
     span, even if the joint Gram is singular. On its orthogonal complement,
@@ -963,46 +914,17 @@ theorem one_common_active_span_map (A : Matrix d b ℂ) (B : Matrix e b ℂ)
       ∀ x : EuclideanSpace ℂ d, x ∈ A.toEuclideanLin.range →
         ‖J.toEuclideanLin x‖ = ‖x‖ := by
   classical
-  let f := A.toEuclideanLin
-  let g := B.toEuclideanLin
-  have hn (x) : ‖f x‖ = ‖g x‖ :=
-    (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
-      (by dsimp [f, g]; rw [input_gram_norm_sq, input_gram_norm_sq, hAB])
-  have hk : f.ker ≤ g.ker := by
-    intro x hx
-    rw [LinearMap.mem_ker] at hx ⊢
-    exact norm_eq_zero.mp ((hn x).symm.trans (by simp [hx]))
-  let l : f.range →ₗ[ℂ] EuclideanSpace ℂ e :=
-    (f.ker.liftQ g hk).comp f.quotKerEquivRange.symm.toLinearMap
-  have hl (x) (hx : f x ∈ f.range) : l ⟨f x, hx⟩ = g x := by
-    simp [l, LinearMap.quotKerEquivRange_symm_apply_image, Submodule.liftQ_apply]
-  have hi (x : f.range) : ‖l x‖ = ‖x‖ := by
-    obtain ⟨y, hy⟩ := x.property
-    have he : x = ⟨f y, LinearMap.mem_range_self f y⟩ := Subtype.ext hy.symm
-    rw [he]
-    change ‖l ⟨f y, _⟩‖ = ‖f y‖
-    exact (congrArg norm (hl y (LinearMap.mem_range_self f y))).trans (hn y).symm
-  let M : EuclideanSpace ℂ d →ₗ[ℂ] EuclideanSpace ℂ e :=
-    l.comp f.range.orthogonalProjectionOnto.toLinearMap
-  let J := LinearMap.toMatrix (EuclideanSpace.basisFun d ℂ).toBasis
-    (EuclideanSpace.basisFun e ℂ).toBasis M
-  have hJ : J.toEuclideanLin = M := by
-    rw [Matrix.toEuclideanLin_eq_toLin_orthonormal]
-    exact Matrix.toLin_toMatrix _ _ _
-  have hproj (x : EuclideanSpace ℂ d) (hx : x ∈ f.range) :
-      M x = l ⟨x,hx⟩ := by
-    change l (f.range.orthogonalProjectionOnto x) = l ⟨x,hx⟩
-    exact congrArg l (f.range.orthogonalProjectionOnto_mem_subspace_eq_self ⟨x,hx⟩)
+  let hn := GRR01.MatrixGeometry.equalGram_norm A B hAB
+  let M := GRR01.MatrixGeometry.spanMap A.toEuclideanLin B.toEuclideanLin hn
+  let J := Matrix.toEuclideanLin.symm M.toLinearMap
+  have hJ : J.toEuclideanLin = M.toLinearMap := Matrix.toEuclideanLin.apply_symm_apply _
   refine ⟨J, ?_, ?_⟩
   · apply Matrix.toEuclideanLin.injective
     rw [Matrix.toLpLin_mul_same, hJ]
-    apply LinearMap.ext
-    intro x
-    change M (f x) = g x
-    exact (hproj (f x) (LinearMap.mem_range_self f x)).trans (hl x _)
+    exact LinearMap.ext (GRR01.MatrixGeometry.spanMap_image A.toEuclideanLin B.toEuclideanLin hn)
   · intro x hx
-    rw [hJ, hproj x hx]
-    exact hi ⟨x,hx⟩
+    rw [hJ]
+    exact GRR01.MatrixGeometry.spanMap_norm A.toEuclideanLin B.toEuclideanLin hn x hx
 
 end CommonActiveSpan
 
@@ -4865,57 +4787,14 @@ variable {n d e : Type*} [Fintype n] [DecidableEq n] [Fintype d] [DecidableEq d]
 omit [DecidableEq d] [DecidableEq e] in
 theorem equalGram_norm (A : Matrix d n ℝ) (B : Matrix e n ℝ)
     (h : Aᵀ * A = Bᵀ * B) (x : EuclideanSpace ℝ n) :
-    ‖A.toEuclideanLin x‖ = ‖B.toEuclideanLin x‖ := by
-  classical
-  have hi : inner ℝ (A.toEuclideanLin x) (A.toEuclideanLin x) =
-      inner ℝ (B.toEuclideanLin x) (B.toEuclideanLin x) := by
-    rw [← LinearMap.adjoint_inner_right, ← LinearMap.adjoint_inner_right,
-      ← Matrix.toEuclideanLin_conjTranspose_eq_adjoint,
-      ← Matrix.toEuclideanLin_conjTranspose_eq_adjoint]
-    change inner ℝ x ((Aᵀ.toEuclideanLin ∘ₗ A.toEuclideanLin) x) =
-      inner ℝ x ((Bᵀ.toEuclideanLin ∘ₗ B.toEuclideanLin) x)
-    rw [← Matrix.toLpLin_mul_same, ← Matrix.toLpLin_mul_same, h]
-  have hr : ‖A.toEuclideanLin x‖ ^ 2 = ‖B.toEuclideanLin x‖ ^ 2 := by
-    simpa only [real_inner_self_eq_norm_sq] using hi
-  nlinarith [norm_nonneg (A.toEuclideanLin x), norm_nonneg (B.toEuclideanLin x)]
-
-section Generic
-variable {V E F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-variable (T : V →ₗ[ℝ] E) (S : V →ₗ[ℝ] F) (hn : ∀ x, ‖T x‖ = ‖S x‖)
-
-include hn
-theorem ker_le_of_norm : T.ker ≤ S.ker := by
-  intro x hx
-  rw [LinearMap.mem_ker] at hx ⊢
-  apply norm_eq_zero.mp
-  rw [← hn, hx, norm_zero]
-
-/-- Linear map on the range of the first factor induced by equal norms of the two factors. -/
-def rangeLift : T.range →ₗ[ℝ] F :=
-  ((T.ker).liftQ S (ker_le_of_norm T S hn)).comp T.quotKerEquivRange.symm.toLinearMap
-
-theorem rangeLift_image (x : V) (hx : T x ∈ T.range) :
-    rangeLift T S hn ⟨T x, hx⟩ = S x := by
-  simp [rangeLift]
-
-theorem rangeLift_norm (x : T.range) : ‖rangeLift T S hn x‖ = ‖x‖ := by
-  obtain ⟨v, hv⟩ := x.property
-  have hx : x = ⟨T v, LinearMap.mem_range_self T v⟩ := Subtype.ext hv.symm
-  rw [hx, rangeLift_image]
-  exact (hn v).symm
-
-/-- Norm-preserving version of the induced map between factor ranges. -/
-def rangeIsometry : T.range →ₗᵢ[ℝ] F :=
-  { rangeLift T S hn with norm_map' := rangeLift_norm T S hn }
-
-end Generic
+    ‖A.toEuclideanLin x‖ = ‖B.toEuclideanLin x‖ :=
+  MatrixGeometry.equalGram_norm A B
+    (by simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using h) x
 
 /-- Rank-free isometry extension. The output is orthogonal on the complete ambient space. -/
 def equalGramIsometry (A B : Matrix d n ℝ) (h : Aᵀ * A = Bᵀ * B) :
     EuclideanSpace ℝ d →ₗᵢ[ℝ] EuclideanSpace ℝ d :=
-  (rangeIsometry A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h)).extend
+  (MatrixGeometry.rangeIsometry A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h)).extend
 
 omit [DecidableEq d] in
 theorem equalGramIsometry_image (A B : Matrix d n ℝ) (h : Aᵀ * A = Bᵀ * B)
@@ -4923,9 +4802,10 @@ theorem equalGramIsometry_image (A B : Matrix d n ℝ) (h : Aᵀ * A = Bᵀ * B)
         = B.toEuclideanLin x := by
   classical
   have he := LinearIsometry.extend_apply
-    (rangeIsometry A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h))
+    (MatrixGeometry.rangeIsometry A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h))
     ⟨A.toEuclideanLin x, LinearMap.mem_range_self _ _⟩
-  exact he.trans (rangeLift_image A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h) x _)
+  exact he.trans (MatrixGeometry.rangeIsometry_image A.toEuclideanLin B.toEuclideanLin
+    (equalGram_norm A B h) x)
 
 /-- Orthogonal change of coordinates between factors with identical real Gram matrices. -/
 def equalGramOrthogonal (A B : Matrix d n ℝ) (h : Aᵀ * A = Bᵀ * B) : Matrix d d ℝ :=
@@ -5072,42 +4952,18 @@ omit [DecidableEq n] [DecidableEq d] in
   rw [hc]
   ring
 
-section Span
-variable {V E F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-variable (T : V →ₗ[ℝ] E) (S : V →ₗ[ℝ] F) (hn : ∀ x, ‖T x‖ = ‖S x‖)
-
-/-- Continuous map that acts isometrically on the factor range by first projecting to it. -/
-def spanMap : E →L[ℝ] F :=
-  (rangeIsometry T S hn).toContinuousLinearMap.comp T.range.orthogonalProjectionOnto
-
-theorem spanMap_image (x : V) : spanMap T S hn (T x) = S x := by
-  change rangeLift T S hn (T.range.orthogonalProjectionOnto (T x)) = S x
-  have hp : T.range.orthogonalProjectionOnto (T x) =
-      ⟨T x, LinearMap.mem_range_self T x⟩ :=
-    T.range.orthogonalProjectionOnto_mem_subspace_eq_self ⟨T x, LinearMap.mem_range_self T x⟩
-  rw [hp, rangeLift_image]
-
-theorem spanMap_norm_le : ‖spanMap T S hn‖ ≤ 1 := by
-  apply (spanMap T S hn).opNorm_le_bound (by norm_num)
-  intro x
-  change ‖rangeIsometry T S hn (T.range.orthogonalProjectionOnto x)‖ ≤ 1 * ‖x‖
-  rw [LinearIsometry.norm_map, one_mul]
-  exact T.range.norm_orthogonalProjectionOnto_apply_le x
-end Span
-
 /-- Rectangular matrix implementing the common-span map for two real factors. -/
 def factorSpanMatrix (A : Matrix d n ℝ) (B : Matrix e n ℝ)
     (h : Aᵀ * A = Bᵀ * B) : Matrix e d ℝ :=
-  Matrix.toEuclideanLin.symm (spanMap A.toEuclideanLin B.toEuclideanLin
+  Matrix.toEuclideanLin.symm (MatrixGeometry.spanMap A.toEuclideanLin B.toEuclideanLin
     (equalGram_norm A B h)).toLinearMap
 
 omit [DecidableEq e] in
 theorem factorSpanMatrix_toEuclideanLin (A : Matrix d n ℝ) (B : Matrix e n ℝ)
     (h : Aᵀ * A = Bᵀ * B) :
     (factorSpanMatrix A B h).toEuclideanLin =
-      (spanMap A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h)).toLinearMap := by
+      (MatrixGeometry.spanMap A.toEuclideanLin B.toEuclideanLin
+        (equalGram_norm A B h)).toLinearMap := by
   classical
   exact Matrix.toEuclideanLin.apply_symm_apply _
 
@@ -5119,7 +4975,7 @@ theorem factorSpanMatrix_image (A : Matrix d n ℝ) (B : Matrix e n ℝ)
   rw [Matrix.toLpLin_mul_same, factorSpanMatrix_toEuclideanLin]
   apply LinearMap.ext
   intro x
-  exact spanMap_image A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h) x
+  exact MatrixGeometry.spanMap_image A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h) x
 
 omit [DecidableEq e] in
 theorem factorSpanMatrix_norm_le (A : Matrix d n ℝ) (B : Matrix e n ℝ)
@@ -5128,11 +4984,11 @@ theorem factorSpanMatrix_norm_le (A : Matrix d n ℝ) (B : Matrix e n ℝ)
   rw [Matrix.l2_opNorm_def]
   simp only [LinearEquiv.trans_apply, factorSpanMatrix_toEuclideanLin]
   rw [show LinearMap.toContinuousLinearMap
-    (spanMap A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h)).toLinearMap =
-    spanMap A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h) from by
+    (MatrixGeometry.spanMap A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h)).toLinearMap =
+    MatrixGeometry.spanMap A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h) from by
       ext x
       rfl]
-  exact spanMap_norm_le A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h)
+  exact MatrixGeometry.spanMap_norm_le A.toEuclideanLin B.toEuclideanLin (equalGram_norm A B h)
 
 /-- Compression of a common enlarged factor space to the two physical factor spaces. -/
 def factorComparison (V W : Matrix d n ℝ) (S T : Matrix e n ℝ)
