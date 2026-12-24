@@ -58,15 +58,28 @@ theorem cubical_plane_bivector_square
       cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
       cubicalBit0, cubicalBit1]
 
+private theorem cubical_plane_bivector_smul
+    (axis : Fin 3) (scale : ℂ) (amplitude : CubicalCell8) :
+    cubicalPlaneBivector axis (fun corner => scale * amplitude corner) =
+      fun corner => scale * cubicalPlaneBivector axis amplitude corner := by
+  funext corner
+  fin_cases axis <;> simp [cubicalPlaneBivector, cubicalGamma] <;> ring
+
 theorem cubical_sigma_square
     (axis : Fin 3) (amplitude : CubicalCell8) :
     cubicalSigma axis (cubicalSigma axis amplitude) = amplitude := by
   funext corner
-  fin_cases axis <;> fin_cases corner <;>
-    simp [cubicalSigma, cubicalPlaneBivector, cubicalGamma,
-      cubicalIncidenceSign, cubicalFlip, cubicalFlip0, cubicalFlip1,
-      cubicalFlip2, cubicalBit0, cubicalBit1] <;>
-    ring_nf <;> rw [Complex.I_sq] <;> ring
+  unfold cubicalSigma
+  simp only [cubical_plane_bivector_smul, cubical_plane_bivector_square,
+    ← mul_assoc, neg_mul_neg]
+  rw [neg_mul, I_mul_I, neg_neg, one_mul]
+
+private theorem cubical_sigma_smul
+    (axis : Fin 3) (scale : ℂ) (amplitude : CubicalCell8) :
+    cubicalSigma axis (fun corner => scale * amplitude corner) =
+      fun corner => scale * cubicalSigma axis amplitude corner := by
+  funext corner
+  simp only [cubicalSigma, cubical_plane_bivector_smul, mul_left_comm]
 
 theorem cubical_sigma_01_product (amplitude : CubicalCell8) :
     cubicalSigma 0 (cubicalSigma 1 amplitude) =
@@ -310,11 +323,12 @@ theorem cubical_spin_commutator_12 (amplitude : CubicalCell8) :
         cubicalSpin 2 (cubicalSpin 1 amplitude) corner) =
       fun corner => I * cubicalSpin 0 amplitude corner := by
   funext corner
-  fin_cases corner <;>
-    simp [cubicalSpin, scaledCubicalSpin, cubicalSigma,
-      cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
-      cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalBit0, cubicalBit1] <;> ring_nf
+  unfold cubicalSpin scaledCubicalSpin
+  simp only [cubical_sigma_smul,
+    cubical_sigma_12_product, cubical_sigma_21_product,
+    native_cubical_spin_scale_eq_half]
+  push_cast
+  ring
 
 theorem cubical_spin_commutator_20 (amplitude : CubicalCell8) :
     (fun corner =>
@@ -322,23 +336,23 @@ theorem cubical_spin_commutator_20 (amplitude : CubicalCell8) :
         cubicalSpin 0 (cubicalSpin 2 amplitude) corner) =
       fun corner => I * cubicalSpin 1 amplitude corner := by
   funext corner
-  fin_cases corner <;>
-    simp [cubicalSpin, scaledCubicalSpin, cubicalSigma,
-      cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
-      cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalBit0, cubicalBit1] <;> ring_nf
+  unfold cubicalSpin scaledCubicalSpin
+  simp only [cubical_sigma_smul,
+    cubical_sigma_20_product, cubical_sigma_02_product,
+    native_cubical_spin_scale_eq_half]
+  push_cast
+  ring
 
 theorem cubical_spin_component_square
     (axis : Fin 3) (amplitude : CubicalCell8) :
     cubicalSpin axis (cubicalSpin axis amplitude) =
       fun corner => (1 / 4 : ℂ) * amplitude corner := by
   funext corner
-  fin_cases axis <;> fin_cases corner <;>
-    simp [cubicalSpin, scaledCubicalSpin, cubicalSigma,
-      cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
-      cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalBit0, cubicalBit1] <;>
-    ring_nf <;> rw [Complex.I_sq] <;> ring
+  unfold cubicalSpin scaledCubicalSpin
+  simp only [cubical_sigma_smul, cubical_sigma_square,
+    native_cubical_spin_scale_eq_half]
+  push_cast
+  ring
 
 theorem cubical_spin_casimir (amplitude : CubicalCell8) :
     (fun corner =>
@@ -378,37 +392,101 @@ def standardCubicalSpin
     (nativeCubicalSpinScale : ℂ) *
       (-I * standardCubicalPlaneBivector axis z component)
 
+-- Each row of the spin generator selects one input and multiplies it by
+-- a scalar. Record that action once for the subsequent covariance proofs.
+private def standardSpinColumn (axis : Fin 3) (component : Fin 4) : Fin 4 :=
+  if axis = 0 then component else (![1, 0, 3, 2] : Fin 4 → Fin 4) component
+
+private def standardSpinCoefficient : Fin 3 → Fin 4 → ℂ
+  | 0 => ![-1 / 2, 1 / 2, -1 / 2, 1 / 2]
+  | 1 => ![-I / 2, I / 2, -I / 2, I / 2]
+  | _ => fun _ => 1 / 2
+
+private theorem standard_spin_apply (axis : Fin 3) (z : CubicalCell4) (component : Fin 4) :
+    standardCubicalSpin axis z component =
+      standardSpinCoefficient axis component * z (standardSpinColumn axis component) := by
+  fin_cases axis <;> fin_cases component <;>
+    norm_num [standardCubicalSpin, standardCubicalPlaneBivector, standardCubicalGamma,
+      cubicalStandardAlphaX, cubicalStandardAlphaY, cubicalStandardAlphaZ,
+      native_cubical_spin_scale_eq_half, standardSpinColumn, standardSpinCoefficient] <;>
+    ring_nf <;> norm_num [I_sq]
+
+-- A momentum supported on the chosen axis extracts one incidence generator.
+private theorem cubical_gamma_intertwines
+    (embed : CubicalCell4 → CubicalCell8)
+    (spatial : ∀ px py pz spinor, cubicalNativeSpatial px py pz (embed spinor) =
+      embed (cubicalStandardSpatial px py pz spinor))
+    (axis : Fin 3) (z : CubicalCell4) :
+    cubicalGamma axis (embed z) = embed (standardCubicalGamma axis z) := by
+  let px : ℂ := if axis = 2 then -1 else 0
+  let py : ℂ := if axis = 1 then -1 else 0
+  let pz : ℂ := if axis = 0 then 1 else 0
+  have native : cubicalNativeSpatial px py pz (embed z) = cubicalGamma axis (embed z) := by
+    funext corner
+    fin_cases axis <;> simp [px, py, pz, cubicalNativeSpatial, cubicalIncidenceLinear]
+  have standard : cubicalStandardSpatial px py pz z = standardCubicalGamma axis z := by
+    funext component
+    fin_cases axis <;> simp [px, py, pz, cubicalStandardSpatial, standardCubicalGamma]
+  rw [← native, ← standard]
+  exact spatial px py pz z
+
+private theorem cubical_plane_intertwines
+    (embed : CubicalCell4 → CubicalCell8)
+    (spatial : ∀ px py pz spinor, cubicalNativeSpatial px py pz (embed spinor) =
+      embed (cubicalStandardSpatial px py pz spinor))
+    (axis : Fin 3) (z : CubicalCell4) :
+    cubicalPlaneBivector axis (embed z) = embed (standardCubicalPlaneBivector axis z) := by
+  fin_cases axis <;>
+    simp [cubicalPlaneBivector, standardCubicalPlaneBivector,
+      cubical_gamma_intertwines embed spatial]
+
+private theorem cubical_dirac_embed_minus_sub_smul
+    (a b : ℂ) (z w : CubicalCell4) :
+    cubicalDiracEmbedMinus (fun component => a * z component - b * w component) =
+      fun corner => a * cubicalDiracEmbedMinus z corner - b * cubicalDiracEmbedMinus w corner := by
+  funext corner
+  fin_cases corner <;>
+    simp [cubicalDiracEmbedMinus, cubicalEmbedMinus, standardToCubicalMinus] <;> ring
+
+private theorem cubical_dirac_embed_minus_smul (a : ℂ) (z : CubicalCell4) :
+    cubicalDiracEmbedMinus (fun component => a * z component) =
+      fun corner => a * cubicalDiracEmbedMinus z corner := by
+  simpa only [zero_mul, sub_zero] using cubical_dirac_embed_minus_sub_smul a 0 z z
+
 theorem cubical_spin_intertwines_minus
     (axis : Fin 3) (z : CubicalCell4) :
     cubicalSpin axis (cubicalDiracEmbedMinus z) =
       cubicalDiracEmbedMinus (standardCubicalSpin axis z) := by
+  unfold cubicalSpin scaledCubicalSpin cubicalSigma standardCubicalSpin
+  rw [cubical_plane_intertwines cubicalDiracEmbedMinus
+    cubical_native_spatial_intertwines_minus]
+  simpa only [mul_assoc] using
+    (cubical_dirac_embed_minus_smul ((nativeCubicalSpinScale : ℂ) * -I)
+      (standardCubicalPlaneBivector axis z)).symm
+
+private theorem cubical_dirac_embed_plus_sub_smul
+    (a b : ℂ) (z w : CubicalCell4) :
+    cubicalDiracEmbedPlus (fun component => a * z component - b * w component) =
+      fun corner => a * cubicalDiracEmbedPlus z corner - b * cubicalDiracEmbedPlus w corner := by
   funext corner
-  fin_cases axis <;> fin_cases corner <;>
-    simp [cubicalSpin, scaledCubicalSpin, cubicalSigma,
-      cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
-      cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalDiracEmbedMinus, cubicalEmbedMinus, standardToCubicalMinus,
-      standardCubicalSpin, standardCubicalPlaneBivector,
-      standardCubicalGamma, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ,
-      cubicalBit0, cubicalBit1] <;>
-    ring_nf <;> simp <;> ring
+  fin_cases corner <;>
+    simp [cubicalDiracEmbedPlus, cubicalEmbedPlus, standardToCubicalPlus] <;> ring
+
+private theorem cubical_dirac_embed_plus_smul (a : ℂ) (z : CubicalCell4) :
+    cubicalDiracEmbedPlus (fun component => a * z component) =
+      fun corner => a * cubicalDiracEmbedPlus z corner := by
+  simpa only [zero_mul, sub_zero] using cubical_dirac_embed_plus_sub_smul a 0 z z
 
 theorem cubical_spin_intertwines_plus
     (axis : Fin 3) (z : CubicalCell4) :
     cubicalSpin axis (cubicalDiracEmbedPlus z) =
       cubicalDiracEmbedPlus (standardCubicalSpin axis z) := by
-  funext corner
-  fin_cases axis <;> fin_cases corner <;>
-    simp [cubicalSpin, scaledCubicalSpin, cubicalSigma,
-      cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
-      cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalDiracEmbedPlus, cubicalEmbedPlus, standardToCubicalPlus,
-      standardCubicalSpin, standardCubicalPlaneBivector,
-      standardCubicalGamma, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ,
-      cubicalBit0, cubicalBit1] <;>
-    ring_nf <;> simp <;> ring
+  unfold cubicalSpin scaledCubicalSpin cubicalSigma standardCubicalSpin
+  rw [cubical_plane_intertwines cubicalDiracEmbedPlus
+    cubical_native_spatial_intertwines_plus]
+  simpa only [mul_assoc] using
+    (cubical_dirac_embed_plus_smul ((nativeCubicalSpinScale : ℂ) * -I)
+      (standardCubicalPlaneBivector axis z)).symm
 
 /-- Coordinate basis vector of the standard four-component cell space. -/
 def standardCell4Basis (basis : Fin 4) : CubicalCell4 :=
@@ -643,45 +721,41 @@ theorem cubical_continuous_turn_four_pi
   simp [Real.cos_two_pi,
     Real.sin_two_pi]
 
+private theorem standard_cubical_turn_eq_plane (angle : ℝ) (axis : Fin 3) (z : CubicalCell4) :
+    standardCubicalContinuousTurn angle axis z = fun component =>
+      (Real.cos (nativeCubicalSpinScale * angle) : ℂ) * z component -
+        (Real.sin (nativeCubicalSpinScale * angle) : ℂ) *
+          standardCubicalPlaneBivector axis z component := by
+  funext component
+  simp only [standardCubicalContinuousTurn, standardCubicalRotorCoefficients,
+    standardCubicalSpin, native_cubical_spin_scale_eq_half]
+  push_cast
+  ring_nf
+  simp [I_sq, sub_eq_add_neg]
+
 theorem cubical_continuous_turn_intertwines_minus
     (angle : ℝ) (axis : Fin 3) (z : CubicalCell4) :
     cubicalContinuousTurn angle axis (cubicalDiracEmbedMinus z) =
       cubicalDiracEmbedMinus
         (standardCubicalContinuousTurn angle axis z) := by
+  rw [standard_cubical_turn_eq_plane]
   funext corner
-  fin_cases axis <;> fin_cases corner <;>
-    simp [cubicalContinuousTurn, standardCubicalContinuousTurn,
-      standardCubicalRotorCoefficients,
-      cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
-      cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalBit0, cubicalBit1, standardCubicalSpin,
-      standardCubicalPlaneBivector, standardCubicalGamma,
-      cubicalStandardAlphaX, cubicalStandardAlphaY,
-      cubicalStandardAlphaZ,
-      cubicalDiracEmbedMinus, cubicalEmbedMinus,
-      standardToCubicalMinus] <;> ring_nf <;>
-    norm_num [pow_succ, Complex.I_sq] <;>
-    simp [sub_eq_add_neg]
+  rw [cubicalContinuousTurn, cubical_plane_intertwines cubicalDiracEmbedMinus
+    cubical_native_spatial_intertwines_minus]
+  exact congrFun (cubical_dirac_embed_minus_sub_smul _ _ z
+    (standardCubicalPlaneBivector axis z)).symm corner
 
 theorem cubical_continuous_turn_intertwines_plus
     (angle : ℝ) (axis : Fin 3) (z : CubicalCell4) :
     cubicalContinuousTurn angle axis (cubicalDiracEmbedPlus z) =
       cubicalDiracEmbedPlus
         (standardCubicalContinuousTurn angle axis z) := by
+  rw [standard_cubical_turn_eq_plane]
   funext corner
-  fin_cases axis <;> fin_cases corner <;>
-    simp [cubicalContinuousTurn, standardCubicalContinuousTurn,
-      standardCubicalRotorCoefficients,
-      cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
-      cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalBit0, cubicalBit1, standardCubicalSpin,
-      standardCubicalPlaneBivector, standardCubicalGamma,
-      cubicalStandardAlphaX, cubicalStandardAlphaY,
-      cubicalStandardAlphaZ,
-      cubicalDiracEmbedPlus, cubicalEmbedPlus,
-      standardToCubicalPlus] <;> ring_nf <;>
-    norm_num [pow_succ, Complex.I_sq] <;>
-    simp [sub_eq_add_neg]
+  rw [cubicalContinuousTurn, cubical_plane_intertwines cubicalDiracEmbedPlus
+    cubical_native_spatial_intertwines_plus]
+  exact congrFun (cubical_dirac_embed_plus_sub_smul _ _ z
+    (standardCubicalPlaneBivector axis z)).symm corner
 
 /-! ## Lorentz boosts from the already-derived transport operators -/
 
@@ -695,35 +769,43 @@ def standardCubicalBoost
     (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   fun component => (I / 2) * standardCubicalGamma axis z component
 
+private def standardBoostColumn : Fin 3 → Fin 4 → Fin 4
+  | 0 => ![2, 3, 0, 1]
+  | _ => ![3, 2, 1, 0]
+
+private def standardBoostCoefficient : Fin 3 → Fin 4 → ℂ
+  | 0 => ![I / 2, -I / 2, I / 2, -I / 2]
+  | 1 => ![-1 / 2, 1 / 2, -1 / 2, 1 / 2]
+  | _ => fun _ => -I / 2
+
+private theorem standard_boost_apply (axis : Fin 3) (z : CubicalCell4) (component : Fin 4) :
+    standardCubicalBoost axis z component =
+      standardBoostCoefficient axis component * z (standardBoostColumn axis component) := by
+  fin_cases axis <;> fin_cases component <;>
+    norm_num [standardCubicalBoost, standardCubicalGamma, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ, standardBoostColumn,
+      standardBoostCoefficient] <;>
+    ring_nf <;> norm_num [I_sq]
+
 theorem cubical_boost_intertwines_minus
     (axis : Fin 3) (z : CubicalCell4) :
     cubicalBoost axis (cubicalDiracEmbedMinus z) =
       cubicalDiracEmbedMinus (standardCubicalBoost axis z) := by
   funext corner
-  fin_cases axis <;> fin_cases corner <;>
-    simp [cubicalBoost, standardCubicalBoost, cubicalGamma,
-      cubicalIncidenceSign, cubicalFlip, cubicalFlip0,
-      cubicalFlip1, cubicalFlip2, cubicalBit0, cubicalBit1,
-      standardCubicalGamma, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ,
-      cubicalDiracEmbedMinus, cubicalEmbedMinus,
-      standardToCubicalMinus] <;>
-    ring_nf <;> norm_num [pow_succ, Complex.I_sq]
+  rw [cubicalBoost, cubical_gamma_intertwines cubicalDiracEmbedMinus
+    cubical_native_spatial_intertwines_minus]
+  exact congrFun (cubical_dirac_embed_minus_smul (I / 2)
+    (standardCubicalGamma axis z)).symm corner
 
 theorem cubical_boost_intertwines_plus
     (axis : Fin 3) (z : CubicalCell4) :
     cubicalBoost axis (cubicalDiracEmbedPlus z) =
       cubicalDiracEmbedPlus (standardCubicalBoost axis z) := by
   funext corner
-  fin_cases axis <;> fin_cases corner <;>
-    simp [cubicalBoost, standardCubicalBoost, cubicalGamma,
-      cubicalIncidenceSign, cubicalFlip, cubicalFlip0,
-      cubicalFlip1, cubicalFlip2, cubicalBit0, cubicalBit1,
-      standardCubicalGamma, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ,
-      cubicalDiracEmbedPlus, cubicalEmbedPlus,
-      standardToCubicalPlus] <;>
-    ring_nf <;> norm_num [pow_succ, Complex.I_sq]
+  rw [cubicalBoost, cubical_gamma_intertwines cubicalDiracEmbedPlus
+    cubical_native_spatial_intertwines_plus]
+  exact congrFun (cubical_dirac_embed_plus_smul (I / 2)
+    (standardCubicalGamma axis z)).symm corner
 
 theorem standard_cubical_gamma_square
     (axis : Fin 3) (z : CubicalCell4) :
@@ -1045,14 +1127,11 @@ theorem cubical_pauli_lubanski_boost_covariant_time
       fun _ => 0 := by
   funext component
   fin_cases axis <;> fin_cases component <;>
-    simp [cubicalPauliLubanskiBoostVariationTime,
-      cubicalPauliLubanskiTime, cubicalPauliLubanskiSpace,
-      cubicalMomentumCrossBoost, cubicalMomentumBoostSpace,
-      standardCubicalBoost, standardCubicalSpin,
-      standardCubicalPlaneBivector, standardCubicalGamma,
-      cubicalStandardAlphaX, cubicalStandardAlphaY,
-      cubicalStandardAlphaZ] <;>
-    ring_nf <;> norm_num [pow_succ, Complex.I_sq]
+    simp [cubicalPauliLubanskiBoostVariationTime, cubicalMomentumBoostSpace,
+      cubicalPauliLubanskiTime, cubicalPauliLubanskiSpace, cubicalMomentumCrossBoost,
+      standard_boost_apply, standardBoostColumn, standardBoostCoefficient,
+      standard_spin_apply, standardSpinColumn, standardSpinCoefficient] <;>
+    ring_nf <;> norm_num [pow_succ, I_sq]
 
 /-- The three repaired spatial components obey the infinitesimal four-vector
 law for every boost axis, including both parallel and transverse cases. -/
@@ -1071,14 +1150,12 @@ theorem cubical_pauli_lubanski_boost_covariant_space
         else 0)) = fun _ => 0 := by
   funext component
   fin_cases axis <;> fin_cases other <;> fin_cases component <;>
-    simp [cubicalPauliLubanskiBoostVariationSpace,
-      cubicalPauliLubanskiTime, cubicalPauliLubanskiSpace,
-      cubicalMomentumCrossBoost, cubicalMomentumBoostEnergy,
-      cubicalMomentumBoostSpace, standardCubicalBoost,
-      standardCubicalSpin, standardCubicalPlaneBivector,
-      standardCubicalGamma, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
-    ring_nf <;> norm_num [pow_succ, Complex.I_sq]
+    simp [cubicalPauliLubanskiBoostVariationSpace, cubicalMomentumBoostSpace,
+      cubicalMomentumBoostEnergy, cubicalPauliLubanskiTime, cubicalPauliLubanskiSpace,
+      cubicalMomentumCrossBoost,
+      standard_boost_apply, standardBoostColumn, standardBoostCoefficient,
+      standard_spin_apply, standardSpinColumn, standardSpinCoefficient] <;>
+    ring_nf <;> norm_num [pow_succ, I_sq]
 
 /-- The Pauli--Lubanski time component is a scalar under the already-derived
 infinitesimal spatial rotations, including the simultaneous momentum change. -/
@@ -1095,10 +1172,8 @@ theorem cubical_pauli_lubanski_rotation_covariant_time
   funext component
   fin_cases axis <;> fin_cases component <;>
     simp [cubicalPauliLubanskiTime, cubicalMomentumRotation,
-      standardCubicalSpin, standardCubicalPlaneBivector,
-      standardCubicalGamma, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
-    ring_nf <;> norm_num [pow_succ, Complex.I_sq]
+      standard_spin_apply, standardSpinColumn, standardSpinCoefficient] <;>
+    ring_nf <;> norm_num [pow_succ, I_sq]
 
 /-- The repaired spatial components rotate covariantly together with their
 momentum argument in the orientation convention fixed by the Dirac symbol. -/
@@ -1118,13 +1193,10 @@ theorem cubical_pauli_lubanski_rotation_covariant_space
           other) = fun _ => 0 := by
   funext component
   fin_cases axis <;> fin_cases other <;> fin_cases component <;>
-    simp [cubicalPauliLubanskiSpace,
-      cubicalMomentumCrossBoost, cubicalMomentumRotation,
-      standardCubicalBoost, standardCubicalSpin,
-      standardCubicalPlaneBivector, standardCubicalGamma,
-      cubicalStandardAlphaX, cubicalStandardAlphaY,
-      cubicalStandardAlphaZ] <;>
-    ring_nf <;> norm_num [pow_succ, Complex.I_sq]
+    simp [cubicalPauliLubanskiSpace, cubicalMomentumRotation, cubicalMomentumCrossBoost,
+      standard_boost_apply, standardBoostColumn, standardBoostCoefficient,
+      standard_spin_apply, standardSpinColumn, standardSpinCoefficient] <;>
+    ring_nf <;> norm_num [pow_succ, I_sq]
 
 /-- The derived Pauli--Lubanski vector is orthogonal to four-momentum for
 arbitrary energy and momentum. -/
@@ -1137,9 +1209,8 @@ theorem cubical_pauli_lubanski_orthogonal
         momentum 2 * cubicalPauliLubanskiSpace energy momentum 2 z component) =
       fun _ => 0 := by
   funext component
-  fin_cases component <;>
-    simp [cubicalPauliLubanskiTime, cubicalPauliLubanskiSpace,
-      cubicalMomentumCrossBoost] <;> ring
+  simp only [cubicalPauliLubanskiTime, cubicalPauliLubanskiSpace, cubicalMomentumCrossBoost]
+  ring
 
 /-- Minkowski square of the cubical Pauli--Lubanski operator. -/
 def cubicalPauliLubanskiSquare
@@ -1161,23 +1232,32 @@ theorem standard_spin_component_square
       fun component => (1 / 4 : ℂ) * z component := by
   funext component
   fin_cases axis <;> fin_cases component <;>
-    simp [standardCubicalSpin, standardCubicalPlaneBivector,
-      standardCubicalGamma, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
-    ring_nf <;> norm_num [pow_succ, Complex.I_sq]
+    norm_num [standard_spin_apply, standardSpinColumn, standardSpinCoefficient, ← mul_assoc,
+      I_mul_I] <;>
+    ring_nf <;> norm_num [I_sq]
 
 theorem rest_pauli_lubanski_spin_half
     (mass : ℂ) (z : CubicalCell4) :
     cubicalPauliLubanskiSquare mass (fun _ => 0) z =
       fun component => -(3 / 4 : ℂ) * mass ^ 2 * z component := by
+  have atRestTime (w : CubicalCell4) (component : Fin 4) :
+      cubicalPauliLubanskiTime (fun _ => 0) w component = 0 := by
+    simp [cubicalPauliLubanskiTime]
+  have atRestSpace (axis : Fin 3) (w : CubicalCell4) :
+      cubicalPauliLubanskiSpace mass (fun _ => 0) axis w =
+        fun component => mass * standardCubicalSpin axis w component := by
+    funext component
+    fin_cases axis <;> simp [cubicalPauliLubanskiSpace, cubicalMomentumCrossBoost]
+  have scaleSpin (axis : Fin 3) (w : CubicalCell4) (component : Fin 4) :
+      standardCubicalSpin axis (fun i => mass * w i) component =
+        mass * standardCubicalSpin axis w component := by
+    simp only [standard_spin_apply, mul_left_comm]
   funext component
-  fin_cases component <;>
-    simp [cubicalPauliLubanskiSquare, cubicalPauliLubanskiTime,
-      cubicalPauliLubanskiSpace, cubicalMomentumCrossBoost,
-      standardCubicalSpin, standardCubicalPlaneBivector,
-      standardCubicalGamma, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
-    ring_nf <;> norm_num [pow_succ, Complex.I_sq] <;> ring
+  simp only [cubicalPauliLubanskiSquare, atRestTime, atRestSpace, scaleSpin,
+    congrFun (standard_spin_component_square 0 z) component,
+    congrFun (standard_spin_component_square 1 z) component,
+    congrFun (standard_spin_component_square 2 z) component]
+  ring
 
 /-! ## Complete Lorentz and spin certificate -/
 

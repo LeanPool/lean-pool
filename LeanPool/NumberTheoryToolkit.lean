@@ -5,10 +5,12 @@ Authors: Michel Hua
 -/
 module
 
+public import LeanPool.NumberTheoryToolkit.ChebotarevFourierMinors
 public import LeanPool.NumberTheoryToolkit.ChineseRemainderSolvable
 public import LeanPool.NumberTheoryToolkit.LegendreSymbolThree
 public import LeanPool.NumberTheoryToolkit.MinpolyTwoCos
 public import LeanPool.NumberTheoryToolkit.OddReciprocalPowers
+public import LeanPool.NumberTheoryToolkit.OppositeBorels
 public import LeanPool.NumberTheoryToolkit.OrderOfTraceMatrix
 public import LeanPool.NumberTheoryToolkit.PerfectPowerSeries
 public import LeanPool.NumberTheoryToolkit.PrimesBelowProduct
@@ -17,6 +19,8 @@ public import LeanPool.NumberTheoryToolkit.SigmaRatio
 public import LeanPool.NumberTheoryToolkit.SqAddMulSqEqOne
 public import LeanPool.NumberTheoryToolkit.SquareRootsOfOne
 public import LeanPool.NumberTheoryToolkit.SquarefreePowers
+public import LeanPool.NumberTheoryToolkit.ToriInApposition
+public import LeanPool.NumberTheoryToolkit.WeightedCyclicShift
 
 /-!
 # Divisor sums, the Legendre symbol at 3, perfect powers, two series and 2 cos(2π/n)
@@ -32,9 +36,11 @@ Main declarations: `ArithmeticFunction.mul_sigma_one_lt_sigma_one_mul`,
   `Squarefree.zmod_pow_mul_carmichael_add_one`, `Polynomial.compAddInv_minpoly_two_mul_cos`,
   `Polynomial.map_minpoly_two_mul_cos_prime`,
   `Polynomial.orderOf_of_aeval_minpoly_two_mul_cos_of_two_lt`, `ZMod.natCard_sq_eq_one_of_odd`,
-  `ZMod.natCard_isIdempotentElem_of_odd`
+  `ZMod.natCard_isIdempotentElem_of_odd`, `IsPrimitiveRoot.det_pow_mul_ne_zero`,
+  `Matrix.GeneralLinearGroup.inf_coordinateFlag_eq_bot_iff_prime`,
+  `Matrix.GeneralLinearGroup.areOppositeBorels_of_cyclicTorus_le_iff_prime`
 Tags: divisor-sums, legendre-symbol, chinese-remainder-theorem, perfect-powers, euler-products
-MSC: 11A25, 11A15, 11A07, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18, 11T24
+MSC: 11A25, 11A15, 11A07, 11N25, 11M06, 40A05, 11A63, 11A51, 11R18, 11T24, 20G15
 -/
 
 /-!
@@ -63,4 +69,9 @@ side `1`. At odd prime powers the square-root count specializes
 classification also applies to noncommutative local rings in which `2` is a unit. The conic and
 square-root counts adapt GrothendieckArchivesProofs'
 `Literature/Geometry/Alderliefste2612_00011v4SupportPlanes.lean`.
+
+Chebotarev's theorem follows Frenkel's proof (arXiv:math/0312398). It and its application to
+Borel subgroups through tori in apposition adapt GrothendieckArchivesProofs (Kostant's question
+as transmitted by Grothendieck, folder 123; hexagon:2612.01515, AI-produced and checked by no
+person), generalised from `ℂ` to algebraically closed fields of characteristic zero.
 -/

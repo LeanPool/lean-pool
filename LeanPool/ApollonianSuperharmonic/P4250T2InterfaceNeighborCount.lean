@@ -707,7 +707,53 @@ private theorem finite_countAt614 :
             owner j ≠ owner 0) → (Finset.univ.filter (fun j : Fin 4 => owner j = owner (j +
             1))).card + (Finset.univ.image owner).card = 4 ) := by
   classical
-  decide +kernel
+  as_aux_lemma =>
+    let valid (owner : Fin 4 → Fin 3 × Bool) : Prop :=
+      (¬ (owner 0 = owner 2 ∧ owner 1 ≠ owner 0 ∧ owner 3 ≠ owner 0) ∧
+        ¬ (owner 1 = owner 3 ∧ owner 0 ≠ owner 1 ∧ owner 2 ≠ owner 1)) →
+      (∃ j, owner j ≠ owner 0) →
+      (Finset.univ.filter (fun j : Fin 4 => owner j = owner (j + 1))).card +
+        (Finset.univ.image owner).card = 4
+    -- Only the equality pattern matters. Fix the label in sector zero before
+    -- checking the remaining three labels.
+    have check : ∀ b c d : Fin 3 × Bool, valid ![(0, false), b, c, d] := by
+      decide
+    intro owner hdiagonal hnonconstant
+    let relabel := Equiv.swap (owner 0) (0, false)
+    let normalized : Fin 4 → Fin 3 × Bool := relabel ∘ owner
+    have normalized_zero : normalized 0 = (0, false) := Equiv.swap_apply_left _ _
+    have normalized_table :
+        normalized = ![(0, false), normalized 1, normalized 2, normalized 3] := by
+      funext j
+      fin_cases j
+      · exact normalized_zero
+      · rfl
+      · rfl
+      · rfl
+    have normalized_valid : valid normalized := by
+      rw [normalized_table]
+      exact check _ _ _
+    have sameLabel (i j : Fin 4) : normalized i = normalized j ↔ owner i = owner j :=
+      relabel.injective.eq_iff
+    have sameEdges :
+        (Finset.univ.filter (fun j : Fin 4 => normalized j = normalized (j + 1))).card =
+          (Finset.univ.filter (fun j : Fin 4 => owner j = owner (j + 1))).card := by
+      congr 1
+      ext j
+      constructor
+      · intro hj
+        obtain ⟨member, equal⟩ := Finset.mem_filter.mp hj
+        exact Finset.mem_filter.mpr ⟨member, (sameLabel j (j + 1)).mp equal⟩
+      · intro hj
+        obtain ⟨member, equal⟩ := Finset.mem_filter.mp hj
+        exact Finset.mem_filter.mpr ⟨member, (sameLabel j (j + 1)).mpr equal⟩
+    have sameOwners : (Finset.univ.image normalized).card = (Finset.univ.image owner).card := by
+      change (Finset.univ.image (relabel ∘ owner)).card = _
+      rw [← Finset.image_image, Finset.card_image_of_injective _ relabel.injective]
+    dsimp only [valid] at normalized_valid
+    rw [sameEdges, sameOwners] at normalized_valid
+    exact normalized_valid (by simpa only [ne_eq, sameLabel] using hdiagonal)
+      (by simpa only [ne_eq, sameLabel] using hnonconstant)
 
 private theorem hncount :
     (by

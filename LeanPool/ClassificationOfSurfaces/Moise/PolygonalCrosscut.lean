@@ -2591,22 +2591,22 @@ noncomputable def swap12 (C : G.MeshCrosscut M) : G.swap12.MeshCrosscut M where
 
 /-- A mesh triangle lies wholly on one side of a realized crosscut. -/
 theorem triangle_interior_side (C : G.MeshCrosscut M) (T : M.Triangle) :
-    interior (M.triangleCarrier T.1) ⊆ G.J13.interiorRegion ∨
-      interior (M.triangleCarrier T.1) ⊆ G.J23.interiorRegion := by
-  have htriangleSupport : M.triangleCarrier T.1 ⊆ M.toPlaneComplex.support := by
+    interior (M.triangleCarrier T.val) ⊆ G.J13.interiorRegion ∨
+      interior (M.triangleCarrier T.val) ⊆ G.J23.interiorRegion := by
+  have htriangleSupport : M.triangleCarrier T.val ⊆ M.toPlaneComplex.support := by
     rw [M.toPlaneComplex_support]
-    exact Set.subset_iUnion_of_subset T.1
-      (Set.subset_iUnion_of_subset T.2 subset_rfl)
-  have hinside12 : interior (M.triangleCarrier T.1) ⊆ G.J12.interiorRegion := by
+    exact Set.subset_iUnion_of_subset T.val
+      (Set.subset_iUnion_of_subset T.property subset_rfl)
+  have hinside12 : interior (M.triangleCarrier T.val) ⊆ G.J12.interiorRegion := by
     rw [← G.J12.interior_closedRegion,
       ← PolygonalTheta.MeshCrosscut.support_eq C]
     exact interior_mono htriangleSupport
   have hdisjointChord :
-      Disjoint (interior (M.triangleCarrier T.1)) G.B3 := by
+      Disjoint (interior (M.triangleCarrier T.val)) G.B3 := by
     rw [← PolygonalTheta.MeshCrosscut.chordCarrier C]
     exact M.disjoint_interior_triangleCarrier_edgeCarrier T
       (PolygonalTheta.MeshCrosscut.chordEdge_mem C)
-  have hsplit : interior (M.triangleCarrier T.1) ⊆
+  have hsplit : interior (M.triangleCarrier T.val) ⊆
       G.J13.interiorRegion ∪ G.J23.interiorRegion := by
     intro p hp
     exact G.interior12_diff_chord_subset

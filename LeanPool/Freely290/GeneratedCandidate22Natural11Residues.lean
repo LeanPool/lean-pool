@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.Candidate22Natural11Core
+import LeanPool.Freely290.ResidueGridReplay
 
 /-! # Generated candidate 22 natural 11 residues
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 
 namespace Freely290
+
+open scoped ResidueGridReplay
 
 /-- The finite choice of a certified representation in the candidate 22 natural 11 selector 0 a 00
 table.

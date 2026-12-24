@@ -59,7 +59,7 @@ theorem ball_distinct_from_vacuum_launch (R : ℝ) (hR : 0 < R) (a : ℕ → ℝ
   intro m p eqn
   have pos := ((hs.2 m).1 (fun _ => 0))
   rw [eqn] at pos
-  simp [ApprovedLight.launch,Corkscrew.history,V37Substrate.density,Stage1Native.c3Zero] at pos
+  simp [ApprovedLight.launch,Corkscrew.history,V37Substrate.density,LeanDirac.c3Zero] at pos
 
 end
 end LeanEinstein.Stage2

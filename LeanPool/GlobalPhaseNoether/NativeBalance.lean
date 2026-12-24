@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.CenteredDefect
@@ -17,6 +23,7 @@ noncomputable section
 
 /-! Adapters from the generic balance laws to the locked v40.5 native action. -/
 
+/-- The normalized C19 Hamiltonian at the given field state and velocity. -/
 def nativeEnergy (state : State Site) (velocity : Velocity Site)
     (geometry : C19Lattice Site) : ℝ :=
   nativeHamiltonian state velocity geometry
@@ -38,12 +45,15 @@ theorem nativeEnergy_nonnegative
     state velocity geometry (by norm_num [chi0])
       (by rw [chi_kinetic_normalization_eq_one]; norm_num)
 
+/-- The component indexed by zero of the native Ψ field at one site. -/
 def nativePsiScalar (state : State Site) (site : Site) : ℂ :=
   state.psi site 0
 
+/-- The velocity of the component indexed by zero of the native Ψ field at one site. -/
 def nativePsiScalarVelocity (velocity : Velocity Site) (site : Site) : ℂ :=
   velocity.psiDot site 0
 
+/-- The phase pairing of Ψ component zero with its velocity, summed over the sites. -/
 def nativePsiPhaseCharge (state : State Site) (velocity : Velocity Site) : ℝ :=
   materialCharge (fun site => nativePsiScalar state site)
     (fun site => nativePsiScalarVelocity velocity site)
@@ -65,6 +75,7 @@ theorem nativePsiPhaseCharge_zero_of_real_data
   intro site hsite
   simp [nativePsiScalar, nativePsiScalarVelocity, hstate, hvelocity]
 
+/-- The change in native energy between two states at fixed velocity and geometry. -/
 def nativeEnergyIncrement (old now : State Site)
     (velocity : Velocity Site) (geometry : C19Lattice Site) : ℝ :=
   nativeEnergy now velocity geometry - nativeEnergy old velocity geometry
@@ -82,4 +93,3 @@ theorem v40_5_constants_in_scope :
 
 end
 end LeanNoether
-

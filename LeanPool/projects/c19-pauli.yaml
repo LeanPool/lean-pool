@@ -1,0 +1,56 @@
+slug: c19-pauli
+title: Sharp spin uncertainty for cubical Dirac packets
+summary: Sharp spin uncertainty bounds for the cubical Dirac readout. On a periodic cubic C19 lattice
+  of positive side length, the two spatially averaged spin weights along a unit axis sum to the
+  V3.7 action phase pairing for a nonzero preparation on the quadratic mass-19 positive-frequency
+  shell. Both eight-corner embeddings preserve the normalized readings. An exact covariance
+  identity gives bounds for pairs of unit axes, and both rest polarizations attain the minimum
+  three-axis variance sum of one half.
+branch: mathematical physics
+entry_module: LeanPool.C19Pauli
+authors:
+- G. D. Partin
+source:
+  title: LeanPauliDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanPauliDerivation/tree/4c0db710ca5829745667ab531051e2e2903c5713
+  github_repo: gpartin/LeanPauliDerivation
+  commit: 4c0db710ca5829745667ab531051e2e2903c5713
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
+main_declarations:
+- C19Pauli.optimal_factor
+- C19Pauli.corner_action
+- C19Pauli.action_gap
+- C19Pauli.action_uncertainty
+- C19Pauli.corner_sum
+- C19Pauli.action_sharp
+main_results:
+- declaration: C19Pauli.optimal_factor
+  informal: The best universal coefficient in the three cyclic product inequalities for finite
+    spinor windows of positive total intensity is one half.
+- declaration: C19Pauli.corner_action
+  informal: For a nonzero periodic preparation and a unit axis, each corner embedding gives the
+    same normalized two-channel weights. The two fractions are nonnegative and sum to one.
+- declaration: C19Pauli.action_gap
+  informal: For a nonzero periodic preparation and any pair of unit axes, the covariance inequality
+    has an exact gap determined by the total polarization.
+- declaration: C19Pauli.action_uncertainty
+  informal: For a nonzero periodic preparation, the product of the spreads along two unit axes
+    bounds half the absolute spin mean along their cross product.
+- declaration: C19Pauli.corner_sum
+  informal: For a nonzero periodic preparation, the three coordinate variances sum to at least one
+    half in either eight-corner representation.
+- declaration: C19Pauli.action_sharp
+  informal: Both rest polarizations attain the three-axis minimum on every periodic cubic C19
+    lattice of positive side length.
+tags:
+- mathematical-physics
+- uncertainty-principle
+- spin
+msc:
+- 81P15
+- 81R05

@@ -12,8 +12,8 @@ The upstream MIT notice is included in LeanPool/C19FreeWaveLorentz.lean.
 
 module
 
-public import LeanPool.C19FreeWaveLorentz.AlignedInteraction
-public import LeanPool.C19FreeWaveLorentz.PacketSectorReadouts
+public import LeanPool.LatticeDiracDerivation.Core.VariationalTools
+public import LeanPool.C19FreeWaveLorentz.PacketPhase
 
 /-! # Free phase records and a source obstruction for the same action -/
 
@@ -100,8 +100,8 @@ theorem director_clock_no_transverse_emission [Fintype S] (g : C19Lattice S)
     Stage1Native.exteriorAreaBondFirstVariation, Stage1Native.bondAreaDifference,
     Stage1Native.bondAreaFirstVariation, Stage1Native.wedgeFirstVariation,
     LeanEinstein.FlatClock.variationDelta, LeanEinstein.chiSpatialKineticVariation,
-    directorClockState, pureChiDirection, transverseLightTest, c19Bond, c3RealPair, c3Add,
-    c3Zero, difference, wedge, Fin.sum_univ_three]
+    directorClockState, pureChiDirection, transverseLightTest, c19Bond, LeanDirac.c3RealPair,
+    LeanDirac.c3Add, LeanDirac.c3Zero, difference, wedge, Fin.sum_univ_three]
 
 /-- The same subspace has zero aligned Ψ force, so its second transverse
 matter component does not provide an escape from the emitter obstruction. -/
@@ -116,8 +116,8 @@ theorem director_clock_no_aligned_matter [Fintype S] (g : C19Lattice S)
     Stage1Native.exteriorAreaBondFirstVariation, Stage1Native.bondAreaDifference,
     Stage1Native.bondAreaFirstVariation, Stage1Native.wedgeFirstVariation,
     LeanEinstein.FlatClock.variationDelta, LeanEinstein.chiSpatialKineticVariation,
-    directorClockState, purePsiDirection, c19Bond, c3RealPair, c3Add,
-    c3Zero, difference, wedge, Fin.sum_univ_three]
+    directorClockState, purePsiDirection, c19Bond, LeanDirac.c3RealPair, LeanDirac.c3Add,
+    LeanDirac.c3Zero, difference, wedge, Fin.sum_univ_three]
 
 end
 end LeanLorentz

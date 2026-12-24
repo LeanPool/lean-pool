@@ -1,0 +1,98 @@
+/-
+Copyright (c) 2026 Fabrice Baudoin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabrice Baudoin
+-/
+
+-- Modified for Lean Pool.
+
+module
+
+public import LeanPool.LiYau.Lie.LargePath
+
+/-! # Compare nearby parameter values using a second chart at a fixed fraction of the scale -/
+
+@[expose] public section
+
+open Set Filter Topology MeasureTheory Metric Real
+open scoped Manifold ContDiff
+namespace LiYau
+noncomputable section
+variable {E H X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [MetricSpace X] [ChartedSpace H X] [Group X] [LieGroup I ∞ X]
+  {v : GroupLieAlgebra I X} [Fintype ι] {V : ι → GroupLieAlgebra I X}
+  {f g : X → ℝ} {x : X}
+namespace Horizontal
+variable {y z : X} {r s t : ℝ} {γ : ℝ → X} {a : ι → ℝ}
+
+
+variable [I.Boundaryless]
+variable [FiniteDimensional ℝ E]
+
+local notation "T" => tangentSpaceCastModel I (1:X)
+local notation "𝔤" => GroupLieAlgebra I X
+local notation "Op" => E →L[ℝ] E
+local notation "κ" => Fin (Module.finrank ℝ E)
+namespace Large
+open Weighted
+variable {N : ℕ} (W : Weights (layers V N))
+variable {F G : ℝ → E → X} {J M K L : ℝ × E → E →L[ℝ] E} {A B : E →L[ℝ] E}
+
+variable {P : E → X} {Q : X → E} {u : E} {ρ C : ℝ}
+
+variable {W : Weights (layers V N)}
+omit [I.Boundaryless]
+
+
+variable {D : ℝ} {v₁ v₂ : E}
+
+theorem Atlas.compare (h : Atlas W F ρ C) (i : 0 < r) (j : r < ρ)
+    (p : 0 < D) (q : D * r < ρ) (u₁ : v₁ ∈ closedBall 0 (ρ / 2))
+    (u₂ : v₂ ∈ closedBall 0 (ρ / 2))
+    (b : 4 * ‖scale W D⁻¹‖ * dist v₂ v₁ < ρ) :
+    ∃ t ≤ C*(D*r)⁻¹, Travel V 1 ((F r v₁)⁻¹ * F r v₂) t := by
+  let φ := fun s : ℝ => s • (v₂-v₁) + v₁
+  let x := (F r v₁)⁻¹
+  let γ := fun s => x*F r (φ s)
+  let M := ‖scale W D⁻¹‖ * (2*dist v₂ v₁)
+  have f := h.chart _ i j
+  have a : Continuous (F r) := continuous_iff_continuousAt.mpr fun _ => (f.smooth _).continuousAt
+  have c : Continuous γ := (contMDiff_mul_left (I:=I) (n:=∞) (a:=x)).continuous.comp
+    (a.comp (by unfold φ; fun_prop))
+  have g : 0 < D*r := by positivity
+  have L := h.chart _ g q
+  have e : F (D*r) 0 = γ 0 := by simp [γ,φ,x,L.center]
+  have z : ‖(0:E)‖ + 2*M*1 < ρ := by unfold M;rw [norm_zero];linarith
+  obtain ⟨v,l,w⟩ := cover_path W g.ne' L zero_le_one
+    (by unfold M; positivity : 0 ≤ M) c.continuousOn e z (by
+      intro s hs
+      have m : φ s ∈ closedBall 0 (ρ/2) := by
+        have a := (convex_closedBall (0:E) (ρ/2)) u₁ u₂
+          (sub_nonneg.mpr hs.2.le) hs.1.le (sub_add_cancel _ _)
+        rw [show φ s = (1-s) • v₁ + s • v₂ by unfold φ;rw [sub_smul,smul_sub,one_smul];abel]
+        exact a
+      have r₀ : ‖φ s‖ < ρ := (show ‖φ s‖ ≤ ρ/2 by simpa using m).trans_lt (half_lt_self h.pos)
+      obtain ⟨A,k,d⟩ := f.bounds _ r₀
+      have y : HasDerivAt φ (v₂-v₁) s := by
+        simpa [φ] using ((hasDerivAt_id' s).smul_const (v₂-v₁)).add_const v₁
+      have H₀ : Body I (fun _ : ℝ => x) s 0 := body_const s x
+      have H := H₀.mul (body_comp (φ:=φ) (z:=s) d y.hasFDerivAt)
+      rw [ContinuousLinearMap.comp_zero,zero_add] at H
+      refine ⟨H.1,scale W D⁻¹ (A (v₂-v₁)),?_,?_⟩
+      · exact ((scale W D⁻¹).le_opNorm _).trans (mul_le_mul_of_nonneg_left
+          (by rw [dist_eq_norm];exact (almost_id k _).2) (norm_nonneg _))
+      have E : D*r*D⁻¹ = r := by field_simp
+      rw [scale_mul,E]
+      have J := H.2 (1:ℝ)
+      change _ = mulInvariantVectorField ((T).symm
+        (scale W r (A ((1:ℝ) • (v₂-v₁))))) (γ s) at J
+      rw [one_smul] at J
+      exact J)
+  have y := h.cost _ g q v (w.trans_lt z)
+  rwa [l,show γ 1 = (F r v₁)⁻¹ * F r v₂ by simp [γ,φ,x]] at y
+
+end Large
+end Horizontal
+end
+end LiYau

@@ -204,6 +204,37 @@ private lemma linearIndependent_of_tensor_coordinates
   refine linearIndependent_iff'.1 independent indices (coord j ∘ coefficients) ?_ index mem
   simpa [vector, smul_tmul'] using vanishes j vector
 
+section CompletedBaseChange
+
+variable {A : Type} [CommRing S] [CommRing A] [Algebra S A] [Module.Flat S A]
+
+/-- Flat extension of scalars on crystalline test algebras followed by p-adic completion. -/
+private noncomputable def completedBaseChange :
+    CrysTest (p := p) S ⥤ CrysTest (p := p) A :=
+  ObjectProperty.lift (IsCompleteTorsionFree ·.1) (ι _ ⋙ algBaseChange A ⋙ algCompletion A p)
+    (isCompleteTorsionFree_completion fun _ _ e ↦ ·.2.isSMulRegular_natCast.lTensor _ (mod_cast e))
+
+/-- The canonical map from ordinary to completed base change. -/
+private noncomputable def completedBaseChangeMap :
+    (ι _ ⋙ algBaseChange A : CrysTest (p := p) S ⥤ CommAlg A) ⟶
+      completedBaseChange (p := p) ⋙ ι _ :=
+  (ι _ ⋙ algBaseChange A).whiskerLeft (algCompletion.of A p)
+
+/-- The adjunction between completed base change and restriction of scalars on test algebras. -/
+private noncomputable def completedBaseChangeAdjunction :
+    completedBaseChange (p := p) (S := S) (A := A) ⊣ CrysTest.restrictScalars S := by
+  let L := completedBaseChange (p := p) (S := S) (A := A)
+  let o := completedBaseChangeMap (p := p) (S := S) (A := A)
+  let E X Y : (L X ⟶ Y) ≃ (X ⟶ CrysTest.restrictScalars _ Y) := .trans (.mk _ .mk)
+    (.trans (.ofBijective _ (isBijOnCompletion_completion.comp_bijective (o.1 X) Y.2.2))
+    ((algBaseChangeAdj.homEquiv ..).trans (.mk (⟨·⟩) (·.1))))
+  exact .mkOfHomEquiv ⟨E, fun f ↦ (E ..).surjective.forall.2 fun g ↦ by
+    rw [Equiv.symm_apply_eq, Equiv.symm_apply_apply]
+    ext
+    exact congrArg _ (o.naturality_apply f (1 ⊗ₜ _)), by tauto⟩
+
+end CompletedBaseChange
+
 variable {R} [CommRing S] [CommRing R] {r : R →+* _ ⧸ pdIdeal S} {X : CommAlg R ⥤ Type 1} (V :
   Subfunctor X) [h : CrysPeriodAlgebra] [Algebra R OC] [Algebra S Amax] (i :
   pdReduction ocToAmaxModPd ⋙ restrictAlg R OC ⟶ CrysTest.restrictScalars S ⋙ pdReduction r)
@@ -237,17 +268,17 @@ lemma span_range_crysComparison_pull_eq_top (_ : IsIso i) [IsDomain S] [IsDiscre
     (·.dvd)), @Amax.nonempty_adicBasis _ _ S _ _ _ rfl hp.prime.isMaximal_span_singleton hS.2
   algebraize [r, (algebraMap _ Bcris).comp (algebraMap S Amax)]
   let N := freeAb (pdReduction r ⋙ V.toFunctor)
-  let L : CrysTest S ⥤ _ :=
-    ObjectProperty.lift (IsCompleteTorsionFree ·.1) (ι _ ⋙ algBaseChange _ ⋙ algCompletion Amax _)
-    (isCompleteTorsionFree_completion fun _ _ e ↦ ·.2.isSMulRegular_natCast.lTensor _ (mod_cast e))
-  let o : _ ⟶ L ⋙ ι _ := (ι _ ⋙ algBaseChange _).whiskerLeft (algCompletion.of ..)
-  let E A B : (L A ⟶ B) ≃ (A ⟶ CrysTest.restrictScalars _ B) := .trans (.mk _ .mk)
-    (.trans (.ofBijective _ (isBijOnCompletion_completion.comp_bijective (o.1 A) B.2.2))
-    ((algBaseChangeAdj.homEquiv ..).trans (.mk (⟨·⟩) (·.1))))
-  let a : L ⊣ _ := .mkOfHomEquiv ⟨E, fun f ↦ (E ..).surjective.forall.2 fun g ↦ by
-    simp only [Equiv.symm_apply_eq, Equiv.symm_apply_apply]
-    ext
-    exact congrArg _ (o.naturality_apply f (1 ⊗ₜ _)), by tauto⟩
+  let L := completedBaseChange (p := p) (S := S) (A := Amax)
+  let o := completedBaseChangeMap (p := p) (S := S) (A := Amax)
+  let a := completedBaseChangeAdjunction (p := p) (S := S) (A := Amax)
+  have triangle (Y : CrysTest Amax) :
+      a.unit.app ((CrysTest.restrictScalars S).obj Y) ≫
+        (CrysTest.restrictScalars S).map (a.counit.app Y) = 𝟙 _ := by
+    have counit : (a.homEquiv ((CrysTest.restrictScalars S).obj Y) Y).symm (𝟙 _) =
+        a.counit.app Y := by
+      rw [a.homEquiv_counit, CategoryTheory.Functor.map_id, Category.id_comp]
+    symm
+    simpa only [Equiv.symm_apply_eq, a.homEquiv_unit, CategoryTheory.Functor.id_obj] using counit
   have hN : FP N := hV.2 _ (FP.isClosedClass.comap (restrictAlong _)) fun b _ ↦
     ((FP.isClosedClass.comap (restrictAlong (@pdReduction p _ S ..))).of_bijective _
     (pointMap_algBaseChange_unit_bijective b.R) (.pdReduction_reprBy _) :)
@@ -296,6 +327,6 @@ lemma span_range_crysComparison_pull_eq_top (_ : IsIso i) [IsDomain S] [IsDiscre
       LinearMap.coe_mk, AddHom.coe_mk, ← H.push_comp, Category.assoc, t, u, θ]
     exact (crysComparison.pull_push _ _ _ (by
       ext
-      exact congr(⟨_ ⊗ₜ $(a.4 _) _⟩)) ..).trans (Abelian.Ext.comp_mk₀_id _))⟩)
+      exact congr(⟨_ ⊗ₜ $(triangle _) _⟩)) ..).trans (Abelian.Ext.comp_mk₀_id _))⟩)
 
 end GRH

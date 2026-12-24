@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.Variational
@@ -16,11 +22,12 @@ noncomputable section
 /-! Finite path aggregation.  These bounds are bookkeeping tools for a later
 finite-support conservation proof; they do not replace that proof. -/
 
+/-- The centered defect between consecutive states of a path when the acceleration is zero. -/
 def pathStepResidual [Fintype I] (U : Coordinate I → ℝ) (h : ℝ)
     (states : ℕ → Coordinate I) (n : ℕ) : ℝ :=
-  oneStepWorkResidual U h (states n) (states (n + 1))
-    (fun _ => 0)
+  centeredDefect U h (states n) (states (n + 1)) (fun _ => 0)
 
+/-- Sum the zero-acceleration step residuals over the first `N` steps of the path. -/
 def pathResidualTotal [Fintype I] (U : Coordinate I → ℝ) (h : ℝ)
     (states : ℕ → Coordinate I) (N : ℕ) : ℝ :=
   Finset.sum (Finset.range N) (pathStepResidual U h states)
@@ -61,9 +68,7 @@ theorem pathStepResidual_zero_of_exact_work [Fintype I]
     (hwork : oneStepPotentialWork U h (states n) (states (n + 1))
       (fun _ : I => 0) = h ^ 2 * normSq (fun _ : I => 0) / 2) :
     pathStepResidual U h states n = 0 := by
-  unfold pathStepResidual oneStepWorkResidual
-  rw [hwork]
-  simp [normSq, dot]
+  exact (centeredDefect_zero_iff U h (states n) (states (n + 1)) (fun _ => 0)).2 hwork
 
 theorem pathResidualTotal_zero_of_exact_work [Fintype I]
     (U : Coordinate I → ℝ) (h : ℝ) (states : ℕ → Coordinate I)
@@ -78,6 +83,7 @@ theorem pathResidualTotal_zero_of_exact_work [Fintype I]
   exact pathStepResidual_zero_of_exact_work U h states n
     (hwork n (Finset.mem_range.mp hn))
 
+/-- The contribution to the total residual from the `M` steps starting at index `N`. -/
 def pathResidualDifference [Fintype I] (U : Coordinate I → ℝ)
     (h : ℝ) (states : ℕ → Coordinate I) (N M : ℕ) : ℝ :=
   pathResidualTotal U h states (N + M) - pathResidualTotal U h states N
@@ -97,4 +103,3 @@ theorem pathResidualDifference_expanded [Fintype I] (U : Coordinate I → ℝ)
 
 end
 end LeanNoether
-

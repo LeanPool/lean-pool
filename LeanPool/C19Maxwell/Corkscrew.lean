@@ -7,7 +7,7 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
-public import LeanPool.C19Core.Incident
+public import LeanPool.LatticeDiracDerivation.Core.Incident
 
 /-! # Corkscrew -/
 
@@ -18,7 +18,6 @@ noncomputable section
 open Stage1Native Stage1Native.SharedAction BigOperators Filter Topology
 open scoped Stage2
 open Stage2 (Site)
-open FlatClock (incident)
 
 /-- Components perpendicular to z turn through the four lateral face normals as
 the phase advances. The third component keeps the full χ magnitude at 19. -/
@@ -39,7 +38,8 @@ theorem fixed_density (a s b θ : ℝ) (hand : s ^ 2 = 1) (radius : a ^ 2 + b ^ 
 private theorem axial (f : ℤ → ℂ) (i : Site) :
     scalarC19Laplacian infiniteGeometry (fun j => f (j 2)) i =
       6*(2*f (i 2)-f (i 2+1)-f (i 2-1)) := by
-  norm_num [scalarC19Laplacian,infiniteGeometry,Fin.sum_univ_succ,c19Weight,c19Coord,sub_eq_add_neg]
+  norm_num [scalarC19Laplacian, infiniteGeometry, Fin.sum_univ_succ, c19Weight, c19Coord,
+    LeanDirac.c19Weight, LeanDirac.c19Coord, sub_eq_add_neg]
   ring
 
 private theorem even_difference (a s b θ δ : ℝ) (j : Fin 3) :
@@ -78,37 +78,8 @@ theorem free_wave (a s b k ω h : ℝ) (hand : s ^ 2 = 1) (radius : a ^ 2 + b ^ 
     EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q
       (n+2)) := by
   intro q
-  rw [← show incident 19 = Stage1.incidentPotential infiniteGeometry from funext fun s => funext
-    fun i => funext fun p => funext fun c => Stage1.incident_is_native s i p c]
-  intro i u v
-  let mid := q (n+1)
-  have den : density (mid.chi i)=361 := fixed_density _ _ _ _ hand radius
-  have empty (l) : mid.psi l=c3Zero := rfl
-  have wedge0 (l) : wedge (mid.chi l) (mid.psi l)=c3Zero := by
-    rw [empty]; funext j; fin_cases j <;> simp [wedge,c3Zero]
-  have hd := v37_site_slope 19 mid i u v
-  dsimp only at hd
-  simp only [wedge0,scalarC19Laplacian,sub_self,mul_zero,Finset.sum_const_zero] at hd
-  have wz (x : C3) : c3RealPair (fun _ => 0) x = 0 := by simp [c3RealPair]
-  have zz : density c3Zero=0 := by simp [density,c3Zero]
-  simp only [wz,empty,zz,c3_real_pair_zero_left,mul_zero,zero_mul,add_zero,zero_add] at hd
-  have well := (((density_line_hasDerivAt (mid.chi i) v).sub_const (19^2)).pow 6).div_const (4*19^8)
-  have line : c3Line (mid.chi i) v 0=mid.chi i := by funext j; simp [c3Line,c3Add,c3ScaleReal]
-  rw [line,den] at well
-  norm_num at well
-  refine ⟨chiSpatialIncidentVariation infiniteGeometry mid.chi i v,?_,?_⟩
-  · change HasDerivAt (fun t => incident 19 mid i (c3Line (mid.psi i) u t) (c3Line (mid.chi i) v
-      t)) _ 0
-    rw [empty]
-    convert hd.fun_add well using 1 <;> norm_num [incident,FlatClock.well]
-  · have sec : (fun j => (q (n+2)).chi i j-2*(q (n+1)).chi i j+(q n).chi i j) =
-        c3ScaleReal (-(2*h^2)) (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l
-          j) i) :=
-      funext (native_balance a s b k ω h disp n i)
-    rw [sec,c3_real_pair_scale_left,spring_empty_force_pair]
-    have zp : (fun j => (q (n+2)).psi i j-2*(q (n+1)).psi i j+(q n).psi i j)=c3Zero := by
-      funext j; simp [q,history,c3Zero]
-    rw [zp,c3_real_pair_zero_left]; ring
+  exact Stage1.vacuum_euler_step q h n (fun _ _ => rfl)
+    (fun _ => fixed_density _ _ _ _ hand radius) (native_balance a s b k ω h disp n)
 
 /-- At the source timestep 1/19 every axial wavenumber has a real phase
 advance fixed by the action, including a quarter turn per spatial layer. -/

@@ -199,7 +199,10 @@ private theorem allGlobalRequests_edge (e : D.Edge) (permit : Bool) :
         (Finset.univ.filter (fun b : D.LocalBin v =>
           D.stateGlobalSpecies false b = .edge e permit)).card =
         (Finset.univ.filter (fun j : D.JobCopy v => (D.jobPosition j).1 = e)).card := by
-    cases permit <;> simp [D.stateGlobalSpecies_edge_count, D.card_jobCopy_edge]
+    rw [D.stateGlobalSpecies_edge_count, D.stateGlobalSpecies_edge_count, D.card_jobCopy_edge]
+    cases permit <;>
+      simp only [Bool.not_true, Bool.not_false, Bool.false_eq_true, Bool.true_eq_false,
+        false_and, true_and, ite_false, add_zero, zero_add]
   unfold allGlobalRequests
   simp only [Fintype.sum_bool, hpair]
   exact D.sum_card_jobCopy_edge e
@@ -258,9 +261,11 @@ theorem doubled_stateFlagSpecies_count (f : FlagSpecies) :
           (Finset.univ.filter (fun b : D.LocalBin v => D.stateFlagSpecies b = f)).card := by
     simp only [Finset.card_filter, Fintype.sum_sigma, Fintype.sum_prod_type]
   rw [hsum]
+  simp only [Fintype.sum_bool, D.stateFlagSpecies_count]
   cases f <;>
-    simp [D.stateFlagSpecies_count, flagStock, treeFlags,
-      jobFlags, Finset.sum_add_distrib, two_mul, Nat.mul_add]
+    simp only [flagStock, treeFlags, jobFlags, Finset.sum_add_distrib, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, two_mul]
+  rfl
 
 end BinPackingGap.InventoryData
 
@@ -478,7 +483,7 @@ theorem card_integralGlobalSpecies (C : Finset D.Vertex) (hC : C.card = D.k)
         rw [hC] at hu
         dsimp [globalStock]
         omega
-      · simpa [globalStock, hC] using D.integral_up_true_count C
+      · simpa only [globalStock, hC] using D.integral_up_true_count C
   | um one =>
       cases one
       · have ht := D.integral_um_total C
@@ -486,7 +491,7 @@ theorem card_integralGlobalSpecies (C : Finset D.Vertex) (hC : C.card = D.k)
         rw [hC] at hu
         dsimp [globalStock]
         omega
-      · simpa [globalStock, hC] using D.integral_um_true_count C
+      · simpa only [globalStock, hC] using D.integral_um_true_count C
   | edge e permit =>
       rw [Finset.card_filter, Fintype.sum_sigma]
       have hj := D.card_integralEdgeJobs C e permit
@@ -519,7 +524,10 @@ theorem card_integralFlagSpecies (f : FlagSpecies) :
     intro b _
     rfl
   rw [hsum]
-  cases f <;> simp [D.stateFlagSpecies_count, flagStock, treeFlags, jobFlags]
+  cases f <;>
+    simp only [D.stateFlagSpecies_count, flagStock, treeFlags, jobFlags,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rfl
 
 end BinPackingGap.InventoryData
 

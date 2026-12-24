@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.Definitions
@@ -15,16 +21,20 @@ variable {I : Type}
 
 /-! Algebraic work-energy identities used by the v40.5 balance layer. -/
 
-def velocityStep [Fintype I] (h : ℝ) (v a : Coordinate I) : Coordinate I :=
+/-- Advance the velocity by the time step times the acceleration. -/
+def velocityStep (h : ℝ) (v a : Coordinate I) : Coordinate I :=
   v + h • a
 
+/-- The kinetic energy after a velocity step minus the initial kinetic energy. -/
 def kineticIncrement [Fintype I] (h : ℝ) (v a : Coordinate I) : ℝ :=
   kinetic (velocityStep h v a) - kinetic v
 
+/-- The linear term in velocity and acceleration plus the quadratic term in acceleration
+in the kinetic energy increment. -/
 def workTerm [Fintype I] (h : ℝ) (v a : Coordinate I) : ℝ :=
   h * dot v a + h ^ 2 * normSq a / 2
 
-theorem velocityStep_apply [Fintype I] (h : ℝ) (v a : Coordinate I) (i : I) :
+theorem velocityStep_apply (h : ℝ) (v a : Coordinate I) (i : I) :
     velocityStep h v a i = v i + h * a i := by
   simp [velocityStep]
 
@@ -62,9 +72,12 @@ theorem kinetic_increment_nonnegative_of_orthogonal [Fintype I]
   have hsq : 0 ≤ normSq a := normSq_nonnegative a
   positivity
 
+/-- The potential at the next position minus the potential at the initial position. -/
 def potentialIncrement (U : Coordinate I → ℝ) (q qNext : Coordinate I) : ℝ :=
   U qNext - U q
 
+/-- The residual of the discrete work relation, obtained by adding the step-scaled force
+and velocity pairing to the potential increment. -/
 def balanceRemainder [Fintype I] (U : Coordinate I → ℝ) (q qNext : Coordinate I)
     (h : ℝ) (v g : Coordinate I) : ℝ :=
   potentialIncrement U q qNext + h * dot g v
@@ -131,4 +144,3 @@ theorem energy_defect_zero [Fintype I]
 
 end
 end LeanNoether
-

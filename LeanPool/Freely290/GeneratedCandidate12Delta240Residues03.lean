@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.Candidate12Delta240TransferCore
+import LeanPool.Freely290.DiagonalResidueReplay
 
 /-! # Generated candidate 12 delta 240 residues 03
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 
 namespace Freely290
+
+open scoped DiagonalResidueReplay
 
 /-- The finite choice of a certified representation in the candidate 12 delta 240 selector 3 a 00
 table.

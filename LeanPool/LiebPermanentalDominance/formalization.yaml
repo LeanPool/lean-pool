@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Lieb’s permanental dominance for immanants
+  description: >-
+    Proves permanental dominance for the normalized immanants of the full
+    symmetric group at every positive order for complex Hermitian positive
+    semidefinite matrices.
+  authors:
+    - Dmitriy Kunisky
+  license: Apache-2.0
+classification:
+  msc2020:
+    - 15A15
+    - 20C30
+    - 05E10
+sources:
+  - title: Lieb’s permanental dominance conjecture for immanants
+    id: https://github.com/tkunisky/lieb-permanental-dominance/blob/24bd5ac59a73b688feaaad632cd51681320f473c/paper/paper-all-orders.pdf
+    relationship: formalizes
+related_formalizations:
+  - name: Lieb’s permanental dominance conjecture for immanants in Lean 4
+    id: https://github.com/tkunisky/lieb-permanental-dominance/tree/24bd5ac59a73b688feaaad632cd51681320f473c
+    relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: Lieb.normImmanant_le_permanent
+    - declaration: Lieb.normImmanant_le_permanent_of_ge_10_132
+    - declaration: Lieb.exists_normImmanant_le_permanent
+    - declaration: Lieb.normImmanant_le_permanent_of_durfeeRank_le_seven
+    - declaration: Lieb.normImmanant_le_permanent_of_le_63
+automation:
+  methods:
+    - method: other
+  notes: AI agents wrote the upstream Lean proofs under Dmitriy Kunisky’s direction.
+review:
+  status: Under Lean Pool validation

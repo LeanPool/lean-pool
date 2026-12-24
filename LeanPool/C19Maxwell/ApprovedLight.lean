@@ -8,6 +8,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Maxwell.Corkscrew
+public import LeanPool.C19Maxwell.FaceDifferences
 
 /-! # Approved Light -/
 
@@ -31,8 +32,6 @@ def Probe.rightHand : Probe → Bool
 def Probe.hand (p : Probe) : ℝ := if p.rightHand then 1 else -1
 /-- Spatial phase advance of the reference launch, π/2 per axial step. -/
 def pitch₀ : ℝ := Real.pi/2
-/-- Time increment used by the reference corkscrew history. -/
-def step : ℝ := 1/19
 /-- Temporal phase advance determined by the reference pitch and discrete dispersion. -/
 def angle₀ := Real.arccos (1-12*step^2*(1-Real.cos pitch₀))
 /-- Native two-field history at the reference pitch for the chosen handedness. -/

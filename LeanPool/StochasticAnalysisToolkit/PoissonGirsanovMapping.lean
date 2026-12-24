@@ -5,8 +5,8 @@ Authors: Michel Hua
 -/
 module
 
+public import LeanPool.StochasticAnalysisToolkit.PoissonLaw
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
-public import TauCeti.Probability.PointProcess.Poisson.Construction
 public import TauCeti.Probability.PointProcess.Poisson.Independence
 public import TauCeti.MeasureTheory.Measure.WithDensity
 
@@ -75,11 +75,6 @@ open scoped ENNReal NNReal
 namespace MeasureTheory.Measure
 
 variable {X Y Ω : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Ω]
-
-/-- Equal intensities give equal Poisson laws (the σ-finiteness instances may differ). -/
-theorem poissonLaw_congr {Λ₁ Λ₂ : Measure X} [SigmaFinite Λ₁] [SigmaFinite Λ₂] (h : Λ₁ = Λ₂) :
-    Λ₁.poissonLaw = Λ₂.poissonLaw := by
-  subst h; rfl
 
 /-- **Mapping theorem**, law form: the image of the Poisson law with σ-finite intensity `Λ`
 under `ξ ↦ γ_# ξ` is the Poisson law with intensity `γ_# Λ`, provided `γ_# Λ` is σ-finite. -/

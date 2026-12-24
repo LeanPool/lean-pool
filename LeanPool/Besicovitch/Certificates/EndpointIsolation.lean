@@ -325,37 +325,51 @@ private theorem endpoint_signs {s B : ℝ} (hsL : (6933 / 10000 : ℝ) < s)
   have hbounds := endpoint_auxiliary_bounds hsL hsU hBL hBU
   change (73 / 100 : ℝ) < b ∧ b < 74 / 100 ∧ 2 < D ∧ D < 21 / 10 at hbounds
   rcases hbounds with ⟨hbL, hbU, hDL, hDU⟩
+  have hs_nonneg : 0 ≤ s := (by norm_num : (0 : ℝ) ≤ 6933 / 10000).trans hsL.le
+  have hB_nonneg : 0 ≤ B := (by norm_num : (0 : ℝ) ≤ 28737 / 10000).trans hBL.le
+  have hb_nonneg : 0 ≤ b := (by norm_num : (0 : ℝ) ≤ 73 / 100).trans hbL.le
+  have hD_nonneg : 0 ≤ D := (by norm_num : (0 : ℝ) ≤ 2).trans hDL.le
+  have hs_sq_lower := (sq_lt_sq₀ (by norm_num) hs_nonneg).2 hsL
+  have hs_sq_upper := (sq_lt_sq₀ hs_nonneg (by norm_num)).2 hsU
+  have hB_sq_lower := (sq_lt_sq₀ (by norm_num) hB_nonneg).2 hBL
+  have hB_sq_upper := (sq_lt_sq₀ hB_nonneg (by norm_num)).2 hBU
+  have hD_sq_lower := (sq_lt_sq₀ (by norm_num) hD_nonneg).2 hDL
+  have hD_sq_upper := (sq_lt_sq₀ hD_nonneg (by norm_num)).2 hDU
+  have hb_sq_upper := (sq_lt_sq₀ hb_nonneg (by norm_num)).2 hbU
   have hA : 0 < A2 := by
-    dsimp [A2]
-    nlinarith [sq_nonneg (B - 28737 / 10000)]
+    dsimp only [A2]
+    linarith only [hB_sq_lower]
   have hC : 0 < C2 := by
-    dsimp [C2]
-    nlinarith [sq_nonneg B, sq_nonneg D, sq_nonneg s]
+    dsimp only [C2]
+    linarith only [hB_sq_lower, hD_sq_lower, hs_sq_upper]
+  have hsb : (6933 / 10000 : ℝ) * (73 / 100) ≤ s * b :=
+    mul_le_mul hsL.le hbL.le (by norm_num) hs_nonneg
   have hR : (19 / 5 : ℝ) < R := by
-    dsimp [R]
-    nlinarith [mul_pos (sub_pos.mpr hsL) (sub_pos.mpr hbL), sq_nonneg s]
+    dsimp only [R]
+    linarith only [hsb, hs_sq_lower]
   have hAupper : A2 < 4 := by
-    dsimp [A2]
-    nlinarith [sq_nonneg (B - 28738 / 10000)]
+    dsimp only [A2]
+    linarith only [hB_sq_upper]
   have hCupper : C2 < (9 / 2 : ℝ) := by
-    dsimp [C2]
-    nlinarith [sq_nonneg (B - 28738 / 10000), sq_nonneg (D - 21 / 10),
-      sq_nonneg (s - 6933 / 10000)]
+    dsimp only [C2]
+    linarith only [hB_sq_upper, hD_sq_upper, hs_sq_lower]
+  have hR_pos := (by norm_num : (0 : ℝ) < 19 / 5).trans hR
+  have hR_sq := (sq_lt_sq₀ (by norm_num) hR_pos.le).2 hR
   have hQ : 0 < R ^ 2 - A2 - C2 := by
-    nlinarith [sq_nonneg (R - 19 / 5)]
+    linarith only [hR_sq, hAupper, hCupper]
   have hx : x < 0 := by
-    dsimp [x]
-    nlinarith [sq_nonneg (B - 28737 / 10000)]
+    dsimp only [x]
+    linarith only [hB_sq_lower]
   have hz : z < 0 := by
-    dsimp [z]
-    nlinarith [sq_nonneg (b - 74 / 100), sq_nonneg (D - 2)]
+    dsimp only [z]
+    linarith only [hb_sq_upper, hD_sq_lower]
   have hk : k < 0 := by
-    dsimp [k]
-    nlinarith [sq_nonneg (b - 74 / 100), sq_nonneg (s - 6933 / 10000)]
-  have hkxz : k - x * z < 0 := by
-    nlinarith [mul_pos (neg_pos.mpr hx) (neg_pos.mpr hz)]
+    dsimp only [k]
+    linarith only [hb_sq_upper, hs_sq_lower]
+  have hkxz : k - x * z < 0 :=
+    (sub_lt_self _ (mul_pos_of_neg_of_neg hx hz)).trans hk
   dsimp only [D, b, A2, C2, R, x, z, k]
-  exact ⟨hA, hC, (by norm_num : (0 : ℝ) < 19 / 5).trans hR, hQ, hx, hz, hkxz⟩
+  exact ⟨hA, hC, hR_pos, hQ, hx, hz, hkxz⟩
 
 private theorem abs_apply_le_one_of_mem_endpointCertificateBox {x : EndpointCertificateSpace}
     (hx : x ∈ endpointCertificateBox) (i : Fin 2) : |x i| ≤ 1 := by

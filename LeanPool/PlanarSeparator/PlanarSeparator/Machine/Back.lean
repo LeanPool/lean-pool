@@ -117,7 +117,7 @@ theorem back_exec {D Q : Type*} [Fintype D] [DecidableEq D] [Fintype Q] [Decidab
       c₃.output = c₂.output ∧ k₃ = 3 := by
     have hw₂ := e₂.wb_right
     unfold copyOut
-    exec_block
+    exec_known_block
     refine ⟨by config_simp; exact hmo, by config_simp; exact hδ, by config_simp; exact ha,
       fun r h1 h2 h3 => by simp only [upd_apply, h1, h2, h3, ↓reduceIte], rfl, rfl, rfl⟩
   have hr₃' : ∀ r, 100 ≤ r → r ≠ 127 → r ≠ 128 → r ≠ 129 → c₃.nreg r = c.nreg r :=

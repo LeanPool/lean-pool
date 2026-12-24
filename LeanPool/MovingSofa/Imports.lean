@@ -43,6 +43,7 @@ public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.CachedTrigonometry
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.ExactTaylor
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.NewtonImageCertificates
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.ProductCellBounds
+public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.RoundedJacobianRows
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.Core.SparseJacobian
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.CachedIntervals
 public import LeanPool.MovingSofa.GerverSofa.KernelOnly.PartE.Certificates.Bundle001

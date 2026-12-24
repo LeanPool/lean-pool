@@ -1,0 +1,486 @@
+/-
+Copyright (c) 2026 Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Cristiana De Filippis, Tuomo Kuusi, Giuseppe Mingione
+-/
+
+/- Modified by Lean Pool contributors for the module layout and pinned Lean and Mathlib. -/
+
+module
+
+public import LeanPool.SolaUnique.Paper.Excess.TEq
+public import LeanPool.SolaUnique.Paper.Prelim.Qc.BorelVersion
+public import LeanPool.SolaUnique.Paper.Prelim.Qc.ClosureRepresentative
+public import LeanPool.SolaUnique.Paper.Prelim.Qc.Identities
+public import LeanPool.SolaUnique.Library.Common.Sobolev.SobolevGraph
+public import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
+public import LeanPool.SolaUnique.Library.Sobolev.Product.CompactSupport
+public import LeanPool.SolaUnique.Library.Sobolev.Product.Global
+public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Truncation
+public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Lipschitz
+public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.NullPreimage
+public import LeanPool.SolaUnique.Library.Sobolev.ScalarChain.Limit
+public import LeanPool.SolaUnique.Library.Capacity.MeasurePairing.QE
+public import LeanPool.SolaUnique.Library.Capacity.Representative.Unique
+public import LeanPool.SolaUnique.Library.DMOP.Predicates.Representatives
+public import LeanPool.SolaUnique.Library.Common.Sobolev.MeasureBasics
+public import LeanPool.SolaUnique.Library.Classical.SmoothTestMeasure.Density
+public import LeanPool.SolaUnique.Library.Classical.SmoothTestMeasure.ConstantMass
+public import LeanPool.SolaUnique.Library.Measure.SignedRadon.Variation
+public import LeanPool.SolaUnique.Library.Measure.SignedRadon.SignedRiesz
+public import Mathlib.MeasureTheory.VectorMeasure.SetIntegral
+public import Mathlib.Topology.ContinuousMap.CompactlySupported
+import LeanPool.SolaUnique.Paper.Excess.Trunc.CutoffProducts
+
+/-! # Trunc: Sublevel Gluing -/
+
+public section
+
+open MeasureTheory Filter Topology
+open scoped CompactlySupported ENNReal ContDiff
+
+namespace PLaplace.Paper
+
+private theorem cutoffCarrierMeasurable {n : ℕ} (P : Problem)
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) : MeasurableSet (P.carrier Ω) := by
+  cases P
+  · exact Ω.isOpen.measurableSet
+  · exact isClosed_closure.measurableSet
+
+open scoped ZeroAtInfty
+
+private theorem truncSmoothIntegralExt {n : ℕ} (P : Problem)
+    (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (m m' : SignedMeasure ↥(P.carrier Ω))
+    (h : ∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →
+      (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•m) = ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•m') : m = m' := by
+  have := locallyCompactSpace_problemCarrier P Ω
+  obtain ⟨L, hL⟩ := Radon.c0Action_bijective.1 m
+  obtain ⟨L', hL'⟩ := Radon.c0Action_bijective.1 m'
+  have heq : ∀ f ∈ smoothTestSubmodule P Ω hb, L f = L' f := by
+    intro f hf
+    induction hf using Submodule.span_induction with
+    | mem f hf =>
+      obtain ⟨φ, hφ, hφf⟩ := hf
+      rw [hL, hL']
+      simp_rw [hφf]
+      exact h φ hφ
+    | zero => simp
+    | add f g _ _ hf hg => simp only [map_add, hf, hg]
+    | smul c f _ hf => simp only [map_smul, hf]
+  have hclosed : IsClosed {g : C₀(P.carrier Ω, ℝ) | L g = L' g} :=
+    isClosed_eq L.continuous L'.continuous
+  apply Radon.R3_ext
+  intro g
+  rw [← hL, ← hL']
+  exact hclosed.closure_subset_iff.2 heq (dense_smooth_testSpace P Ω hb g)
+
+private noncomputable def truncOpenCutoff (k : ℝ) (j : ℕ) (t : ℝ) : ℝ :=
+  min 1 (((j : ℝ) + 1) * max (k - |t|) 0)
+
+private theorem truncOpenCutoff_lipschitz (k : ℝ) (j : ℕ) :
+    ∃ K : NNReal, LipschitzWith K (truncOpenCutoff k j) := by
+  let b := ((j : ℝ) + 1)
+  have ha : LipschitzWith 1 (fun t : ℝ => |t|) := by
+    apply lipschitzWith_iff_dist_le_mul.2
+    intro x y
+    simp only [Real.dist_eq, NNReal.coe_one, one_mul]
+    exact abs_abs_sub_abs_le _ _
+  have hf : LipschitzWith 1 (fun t : ℝ => k - |t|) :=
+    (LipschitzWith.const k).sub ha |>.weaken (by simp)
+  let K : NNReal := ⟨b, by dsimp [b]; positivity⟩
+  have hg : LipschitzWith K (fun t : ℝ => b * t) := by
+    apply lipschitzWith_iff_dist_le_mul.2
+    intro x y
+    simp only [Real.dist_eq]
+    rw [← mul_sub, abs_mul, abs_of_nonneg (by dsimp [b]; positivity : 0 ≤ b)]
+    rfl
+  exact ⟨_, (hg.comp (hf.max_const 0)).const_min 1⟩
+
+private theorem truncOpenCutoff_bounds (k : ℝ) (j : ℕ) (t : ℝ) :
+    0 ≤ truncOpenCutoff k j t ∧ truncOpenCutoff k j t ≤ 1 := by
+  unfold truncOpenCutoff
+  exact ⟨le_min zero_le_one (mul_nonneg (by positivity) (le_max_right _ _)), min_le_left _ _⟩
+
+private theorem truncOpenCutoff_zero {k t : ℝ} (h : k ≤ |t|) (j : ℕ) :
+    truncOpenCutoff k j t = 0 := by
+  simp [truncOpenCutoff, max_eq_right (sub_nonpos.2 h)]
+
+private theorem truncOpenCutoff_clip {k l : ℝ} (hk : 0 < k) (hl : 0 < l) (hkl : k ≤ l)
+    (j : ℕ) (t : ℝ) : truncOpenCutoff k j (trunc l hl t) = truncOpenCutoff k j t := by
+  by_cases ht : |t| < k
+  · rw [T6_trunc_eq_self l hl (ht.le.trans hkl)]
+  · rw [truncOpenCutoff_zero (not_lt.1 ht), truncOpenCutoff_zero _ j]
+    exact not_lt.1 (fun hc => ht ((DMOP.DP1_abs_trunc_lt_iff hk hl hkl t).1 hc))
+
+private theorem truncOpenCutoff_integral {X : Type*} [MeasurableSpace X] (m : SignedMeasure X)
+    {v φ : X → ℝ} (hv : Measurable v) (hφ : Measurable φ) {C : ℝ} (hC : ∀ x, ‖φ x‖ ≤ C)
+    (k : ℝ) :
+    Tendsto (fun j : ℕ => ∫ᵛ x, φ x * truncOpenCutoff k j (v x) ∂<•m) atTop
+      (𝓝 (∫ᵛ x, φ x ∂<•(m.restrict {x | |v x| < k}))) := by
+  have : IsFiniteMeasure m.variation := by rw [← m.totalVariation_eq_variation]; infer_instance
+  have hS : MeasurableSet {x | |v x| < k} :=
+    (continuous_abs.measurable.comp hv) measurableSet_Iio
+  rw [← VectorMeasure.integral_indicator hS]
+  refine VectorMeasure.tendsto_integral_of_dominated_convergence (fun _ => C) ?_
+    (integrable_const _) ?_ ?_
+  · intro j
+    obtain ⟨_, hlip⟩ := truncOpenCutoff_lipschitz k j
+    exact (hφ.mul (hlip.continuous.measurable.comp hv)).aestronglyMeasurable
+  · exact fun j => Eventually.of_forall fun x => by
+      rw [norm_mul, Real.norm_of_nonneg (truncOpenCutoff_bounds k j (v x)).1]
+      exact (mul_le_of_le_one_right (norm_nonneg _) (truncOpenCutoff_bounds k j (v x)).2).trans
+          (hC x)
+  · exact Eventually.of_forall fun x => by
+      apply tendsto_const_nhds.congr'
+      by_cases hx : |v x| < k
+      · have hkx : 0 < k - |v x| := sub_pos.2 hx
+        have hN : Tendsto (fun j : ℕ => (j : ℝ) + 1) atTop atTop :=
+          tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
+        filter_upwards [hN.eventually (eventually_ge_atTop (1 / (k - |v x|)))] with j hj
+        have h1 : 1 ≤ ((j : ℝ) + 1) * max (k - |v x|) 0 := by
+          rw [max_eq_left hkx.le]
+          exact (div_le_iff₀ hkx).1 hj
+        rw [Set.indicator_of_mem (show x ∈ {y | |v y| < k} from hx),
+          truncOpenCutoff, min_eq_left h1, mul_one]
+      · exact Eventually.of_forall fun j => by
+          change {y | |v y| < k}.indicator φ x = φ x * truncOpenCutoff k j (v x)
+          rw [Set.indicator_of_notMem (show x ∉ {y | |v y| < k} from hx),
+            truncOpenCutoff_zero (not_lt.1 hx) j, mul_zero]
+
+private theorem truncRestrictEqAE {X : Type*} [MeasurableSpace X] (s : SignedMeasure X)
+    {A B : Set X} (hA : MeasurableSet A) (hB : MeasurableSet B)
+    (heq : A =ᵐ[s.totalVariation] B) :
+    s.restrict A = s.restrict B := by
+  ext E hE
+  rw [VectorMeasure.restrict_apply _ hA hE, VectorMeasure.restrict_apply _ hB hE]
+  have hEAB : E ∩ A =ᵐ[s.totalVariation] E ∩ B := by
+    filter_upwards [heq] with x hx
+    exact and_congr_right (fun _ => hx)
+  have hI {T : Set X} (hT : MeasurableSet T) :
+      (∫ᵛ x, T.indicator (fun _ : X => (1 : ℝ)) x ∂<•s) = s T := by
+    rw [VectorMeasure.integral_indicator hT, M5_integral_one,
+      VectorMeasure.restrict_apply _ hT MeasurableSet.univ, Set.univ_inter]
+  rw [← hI (hE.inter hA), ← hI (hE.inter hB)]
+  apply VectorMeasure.integral_congr_ae
+  rw [← SignedMeasure.totalVariation_eq_variation]
+  filter_upwards [hEAB] with x hx
+  by_cases h : x ∈ E ∩ A
+  · rw [Set.indicator_of_mem h, Set.indicator_of_mem (hx.mp h)]
+  · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem (fun hB => h (hx.mpr hB))]
+
+private theorem glue_compatible_restrictions {n : ℕ} {P : Problem}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {M₀ : ℝ}
+    (m : ℝ → SignedMeasure ↥(P.carrier Ω))
+    (A : ℝ → Set ↥(P.carrier Ω)) (hAm : ∀ k, MeasurableSet (A k)) (hAmn : Monotone A)
+    (hpair : ∀ k l : ℝ, 0 < k → k < l → (m k).restrict (A k) = (m l).restrict (A k))
+    (hBound : ∀ k : ℝ, 0 < k → (m k).totalVariation Set.univ ≤ ENNReal.ofReal M₀)
+    (polar : Set ↥(P.carrier Ω) → Prop)
+    (hdiff : ∀ k : ℝ, 0 < k → ∀ E : Set ↥(P.carrier Ω),
+      MeasurableSet E → polar E → (m k).totalVariation E = 0) :
+    ∃ mstar : SignedMeasure ↥(P.carrier Ω), mstar.totalVariation Set.univ ≤ ENNReal.ofReal M₀ ∧
+      (∀ E, MeasurableSet E → polar E → mstar.totalVariation E = 0) ∧
+      (∀ k : ℝ, 0 < k → (m k).restrict (A k) = mstar.restrict (A k)) := by
+  classical
+  let X := ↥(P.carrier Ω)
+  have := locallyCompactSpace_problemCarrier P Ω
+  let level := fun j : ℕ => (j : ℝ) + 1
+  have hpos (j : ℕ) : 0 < level j := by dsimp [level]; positivity
+  have hmono : Monotone level := fun i j h => by
+    change (i : ℝ) + 1 ≤ (j : ℝ) + 1
+    exact add_le_add_left (Nat.cast_le.2 h) 1
+  let M := max M₀ 0
+  let r : ℕ → SignedMeasure X := fun j => (m (level j)).restrict (A (level j))
+  have hr (i j : ℕ) (hij : i ≤ j) :
+      (r j).restrict (A (level i)) = r i := by
+    rcases lt_or_eq_of_le hij with h | rfl
+    · rw [show r j = (m (level j)).restrict (A (level j)) from rfl,
+        VectorMeasure.restrict_restrict _ (hAm _) (hAm _),
+        Set.inter_eq_left.2 (hAmn (hmono hij))]
+      exact (hpair (level i) (level j) (hpos i)
+        (by change (i : ℝ) + 1 < (j : ℝ) + 1; exact add_lt_add_left (Nat.cast_lt.2 h) 1)).symm
+    · rw [show r i = (m (level i)).restrict (A (level i)) from rfl,
+        VectorMeasure.restrict_restrict _ (hAm _) (hAm _), Set.inter_self]
+  have hvar (s : SignedMeasure X) (k : ℝ) :
+      SignedMeasure.totalVariation (s.restrict (A k)) = s.totalVariation.restrict (A k) := by
+    simp only [SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_restrict (hAm k)]
+  let b := fun j => (r j).totalVariation.real Set.univ
+  have hb (j : ℕ) : b j ≤ M := by
+    have h := hBound (level j) (hpos j)
+    dsimp [b, r, M]
+    rw [hvar, measureReal_def, Measure.restrict_apply_univ]
+    exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top ((measure_mono (Set.subset_univ _)).trans
+        h)).trans_eq
+      ENNReal.toReal_ofReal'
+  have hbm : Monotone b := by
+    intro i j hij
+    change (r i).totalVariation.real Set.univ ≤ _
+    rw [← hr i j hij, hvar, measureReal_def, Measure.restrict_apply_univ]
+    exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (Set.subset_univ _))
+  have hbBound : BddAbove (Set.range b) := ⟨M, by
+    rintro _ ⟨j, rfl⟩
+    exact hb j⟩
+  have hbLim := tendsto_atTop_ciSup hbm hbBound
+  choose L hL using (Radon.c0Action_bijective (X := X)).1
+  have hLin (s s' : SignedMeasure X) : L (s - s') = L s - L s' := by
+    ext f
+    simp only [hL, _root_.sub_apply]
+    apply VectorMeasure.integral_sub_vectorMeasure
+    · exact Radon.R2_integrable_of_bound s f.continuous.measurable ‖f‖ (fun x => by
+        rw [← Real.norm_eq_abs, ← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm (f := f)]
+        exact BoundedContinuousFunction.norm_coe_le_norm f.toBCF x)
+    · exact Radon.R2_integrable_of_bound s' f.continuous.measurable ‖f‖ (fun x => by
+        rw [← Real.norm_eq_abs, ← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm (f := f)]
+        exact BoundedContinuousFunction.norm_coe_le_norm f.toBCF x)
+  have hnormDiff (i j : ℕ) (hij : i ≤ j) :
+      ‖L (r j) - L (r i)‖ = b j - b i := by
+    have hcompl : r j - r i = (r j).restrict (A (level i))ᶜ := by
+      rw [← hr i j hij, sub_eq_iff_eq_add, add_comm, VectorMeasure.restrict_add_restrict_compl
+          (hAm _)]
+    have hrvar : (r i).totalVariation.real Set.univ = (r j).totalVariation.real (A (level i)) := by
+      calc
+        _ = (SignedMeasure.totalVariation ((r j).restrict (A (level i)))).real Set.univ :=
+          congrArg (fun z : SignedMeasure X => z.totalVariation.real Set.univ) (hr i j hij).symm
+        _ = _ := by rw [hvar, measureReal_def, Measure.restrict_apply_univ, measureReal_def]
+    rw [← hLin, Radon.norm_c0Action _ _ (hL _)]
+    rw [hcompl, SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_restrict (hAm
+        _).compl,
+      measureReal_def, Measure.restrict_apply_univ, ← SignedMeasure.totalVariation_eq_variation]
+    rw [measure_compl (hAm _) (measure_ne_top _ _), ENNReal.toReal_sub_of_le
+      (measure_mono (Set.subset_univ _)) (measure_ne_top _ _)]
+    change (r j).totalVariation.real Set.univ - (r j).totalVariation.real (A (level i)) = b j - b i
+    rw [← hrvar]
+  have hcauchy : CauchySeq (fun j => L (r j)) := by
+    rw [Metric.cauchySeq_iff]
+    intro ε hε
+    obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 hbLim.cauchySeq ε hε
+    refine ⟨N, fun i hi j hj => ?_⟩
+    rcases le_total i j with hij | hji
+    · rw [dist_comm, dist_eq_norm, hnormDiff i j hij]
+      simpa only [Real.dist_eq, abs_of_nonneg (sub_nonneg.2 (hbm hij))] using hN j hj i hi
+    · rw [dist_eq_norm, hnormDiff j i hji]
+      simpa only [Real.dist_eq, abs_of_nonneg (sub_nonneg.2 (hbm hji))] using hN i hi j hj
+  obtain ⟨Lstar, hLstar⟩ := cauchySeq_tendsto_of_complete hcauchy
+  have hNormBound : ‖Lstar‖ ≤ M := by
+    apply le_of_tendsto' hLstar.norm
+    intro j
+    rw [Radon.norm_c0Action _ _ (hL _)]
+    exact hb j
+  obtain ⟨mstar, hmstar, _⟩ := Radon.c0Action_bijective.2 Lstar
+  have hLL : L mstar = Lstar := by ext f; rw [hL, hmstar]
+  have hnormLim : Tendsto (fun j => ‖L (r j) - L mstar‖) atTop (𝓝 0) := by
+    rw [hLL]
+    simpa only [sub_self, norm_zero] using (hLstar.sub (tendsto_const_nhds (x := Lstar))).norm
+  have happly (E : Set X) (hE : MeasurableSet E) : Tendsto (fun j => r j E) atTop (𝓝 (mstar E))
+      := by
+    rw [tendsto_iff_dist_tendsto_zero]
+    apply squeeze_zero (fun _ => dist_nonneg) (fun j => ?_) hnormLim
+    rw [dist_eq_norm, ← hLin, Radon.norm_c0Action _ _ (hL _)]
+    have hh := VectorMeasure.eNorm_measure_le_variation (r j - mstar) E
+    rw [← SignedMeasure.totalVariation_eq_variation] at hh
+    have h := ENNReal.toReal_mono (measure_ne_top _ _) (hh.trans (measure_mono (Set.subset_univ _)))
+    rw [toReal_eNorm] at h
+    exact h
+  have hmsB : mstar.totalVariation Set.univ ≤ ENNReal.ofReal M₀ := by
+    rw [← hLL, Radon.norm_c0Action _ _ (hL _), measureReal_def] at hNormBound
+    rw [← ENNReal.ofReal_toReal (measure_ne_top mstar.totalVariation Set.univ)]
+    refine (ENNReal.ofReal_le_ofReal hNormBound).trans_eq ?_
+    simp [M]
+  have hmsD (E : Set X) (hE : MeasurableSet E) (hpol : polar E) :
+      mstar.totalVariation E = 0 := by
+    rw [SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_apply_eq_zero hE]
+    intro U hU hUm
+    refine tendsto_nhds_unique (happly U hUm) ?_
+    apply tendsto_const_nhds.congr
+    intro j
+    have hsubset : U ∩ A (level j) ⊆ E := Set.inter_subset_left.trans hU
+    have hPi := hdiff (level j) (hpos j) E hE hpol
+    rw [SignedMeasure.totalVariation_eq_variation, VectorMeasure.variation_apply_eq_zero hE] at hPi
+    exact ((VectorMeasure.restrict_apply _ (hAm _) hUm).trans (hPi _ hsubset (hUm.inter (hAm
+        _)))).symm
+  have hRestrict (k : ℝ) (hk : 0 < k) : (m k).restrict (A k) = mstar.restrict (A k) := by
+    ext E hE
+    rw [VectorMeasure.restrict_apply _ (hAm _) hE, VectorMeasure.restrict_apply _ (hAm _) hE]
+    refine tendsto_nhds_unique ?_ (happly _ (hE.inter (hAm _)))
+    apply tendsto_const_nhds.congr'
+    have htop : Tendsto level atTop atTop :=
+      tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
+    filter_upwards [htop.eventually (eventually_gt_atTop k)] with j hj
+    have h := hpair k (level j) hk hj
+    have he := congrFun (congrArg (fun σ : SignedMeasure X => ⇑σ) h) E
+    rw [VectorMeasure.restrict_apply _ (hAm _) hE, VectorMeasure.restrict_apply _ (hAm _) hE] at he
+    change _ = (m (level j)).restrict (A (level j)) (E ∩ A k)
+    rw [VectorMeasure.restrict_eq_self _ (hAm _) (hE.inter (hAm _))
+      (Set.inter_subset_right.trans (hAmn hj.le))]
+    exact he
+  exact ⟨mstar, hmsB, hmsD, hRestrict⟩
+
+/-- `lem:trunc#sublevel-gluing`: a single diffuse signed measure with all the open-sublevel
+restrictions. -/
+theorem lem_trunc.sublevel_gluing {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+    (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
+    (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
+    (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
+    (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
+    (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
+    (a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (_ha : IsCaratheodory Ω a) (_hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ a)
+    (_ha0 : ∀ᵐ x ∂volume.restrict (Ω : Set (Fin n → ℝ)), a x 0 = 0)
+    -- Assumption (T), with its constant `M₀`
+    (u : (Fin n → ℝ) → ℝ) (_hu : Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))))
+    (M₀ : ℝ)
+    (_hT : ∀ (k : ℝ) (hk : 0 < k), ∃ w : ↥(P.testSubmodule Ω p),
+      (w : SobolevSpace Ω p).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+        (fun x => trunc k hk (u x)) ∧
+      ∀ φ : (Fin n → ℝ) → ℝ, P.IsSmoothTest Ω φ →
+        Integrable (fun x => dot (a x (WithLp.ofLp ((w : SobolevSpace Ω p).grad x)))
+          (fun i => fderiv ℝ φ x (Pi.single i 1))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
+        |∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp ((w : SobolevSpace Ω p).grad x)))
+          (fun i => fderiv ℝ φ x (Pi.single i 1))| ≤
+          M₀ * (⨆ x : ↥(Ω : Set (Fin n → ℝ)), |φ x|))
+    -- the measures `m_k`
+    (m : ℝ → SignedMeasure ↥(P.carrier Ω))
+    (_hm : ∀ (k : ℝ) (hk : 0 < k) (φ : (Fin n → ℝ) → ℝ), P.IsSmoothTest Ω φ →
+      (m k).Integrable (fun x => φ (x : Fin n → ℝ)) ∧
+      ∀ w : SobolevSpace Ω p,
+        w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
+        ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
+            (fun i => fderiv ℝ φ x (Pi.single i 1)) =
+          ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
+    (ut₀ : (Fin n → ℝ) → ℝ) (hut₀ : Measurable ut₀)
+    (hrep₀ : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
+      w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
+      IsQuasiRepOn p P Ω hΩb hΩL w (fun x => trunc k hk (ut₀ x))) :
+      ∃ mstar : SignedMeasure ↥(P.carrier Ω),
+        mstar.totalVariation Set.univ ≤ ENNReal.ofReal M₀ ∧
+        (∀ E : Set ↥(P.carrier Ω), MeasurableSet E → IsPolar p (Subtype.val '' E) →
+          mstar.totalVariation E = 0) ∧
+        (∀ ut : (Fin n → ℝ) → ℝ, Measurable ut →
+          (∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
+            w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
+            IsQuasiRepOn p P Ω hΩb hΩL w (fun x => trunc k hk (ut x))) →
+          ∀ k : ℝ, 0 < k →
+            (m k).restrict {x | |ut (x : Fin n → ℝ)| < k} =
+              mstar.restrict {x | |ut (x : Fin n → ℝ)| < k}) := by
+  classical
+  let dx := volume.restrict (Ω : Set (Fin n → ℝ))
+  have : IsFiniteMeasure dx := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
+  have hp₁ : 1 ≤ p := Fact.out
+  have hS := cutoffCarrierMeasurable P Ω
+  have := locallyCompactSpace_problemCarrier P Ω
+  let X := ↥(P.carrier Ω)
+  let A := fun k : ℝ => {x : X | |ut₀ x| < k}
+  have hAm (k : ℝ) : MeasurableSet (A k) :=
+    ((continuous_abs.measurable.comp hut₀).comp measurable_subtype_coe) measurableSet_Iio
+  have hAmn : Monotone A := fun _ _ hkl _ hx => lt_of_lt_of_le hx hkl
+  have hEq := (eq_T_eq P Ω hΩb _hΩc hΩL p hp hpn ν Λ hν hνΛ a _ha _hgrowth _ha0
+    u _hu M₀ _hT).2.1 m _hm
+  have hdiff (k : ℝ) (hk : 0 < k) :
+      ∀ E : Set X, MeasurableSet E → IsPolar p (Subtype.val '' E) → (m k).totalVariation E = 0 :=
+    (hEq k hk).2.2.2.2.1
+  have hpair (k l : ℝ) (hk : 0 < k) (hkl : k < l) : (m k).restrict (A k) = (m l).restrict (A k)
+      := by
+    have hl := hk.trans hkl
+    obtain ⟨w, hw, _⟩ := _hT k hk
+    obtain ⟨v, hv, _⟩ := _hT l hl
+    let wk : SobolevSpace Ω p := w
+    let wl : SobolevSpace Ω p := v
+    have hgg : ∀ᵐ x ∂dx, |u x| < k → wk.grad x = wl.grad x := by
+      obtain ⟨v', hv', _⟩ := exists_truncation k hk wl
+      have hvv : v'.value =ᵐ[dx] wk.value := by
+        filter_upwards [hv'.1, hw, hv] with x hvx hwx hvl
+        rw [hvx, hwx, hvl]
+        by_cases ht : |u x| ≤ l
+        · rw [T6_trunc_eq_self l hl ht]
+        · unfold trunc
+          have hlt : l < |u x| := lt_of_not_ge ht
+          rcases lt_abs.1 hlt with ht | ht
+          · rw [min_eq_right ht.le, max_eq_right (by linarith : -l ≤ l), min_eq_right hkl.le,
+              min_eq_right (by linarith : k ≤ u x)]
+          · rw [min_eq_left (by linarith : u x ≤ l), max_eq_left (by linarith : u x ≤ -l),
+              min_eq_left (by linarith : -l ≤ k), max_eq_left (by linarith : -l ≤ -k),
+              min_eq_left (by linarith : u x ≤ k), max_eq_left (by linarith : u x ≤ -k)]
+      filter_upwards [sobolev_grad_ae_eq hvv, hv'.2, hv] with x hx hx' hxl hux
+      rw [← hx, hx', hxl, T6_trunc_eq_self l hl (hux.le.trans hkl.le), ite_eq_left hux]
+    apply truncSmoothIntegralExt P Ω hΩb
+    intro φ hφ
+    have hφs : ContDiff ℝ ∞ φ := by cases P <;> first | exact hφ.1 | exact hφ
+    obtain ⟨C, hC⟩ := (hΩb.isCompact_closure.image hφs.continuous.norm).bddAbove
+    have hC' (x : X) : ‖φ (x : Fin n → ℝ)‖ ≤ C := by
+      apply hC
+      refine ⟨x, ?_, rfl⟩
+      cases P
+      · exact subset_closure x.2
+      · exact x.2
+    have he (j : ℕ) :
+        (∫ᵛ x : X, φ x * truncOpenCutoff k j (ut₀ x) ∂<•(m k)) =
+          ∫ᵛ x : X, φ x * truncOpenCutoff k j (ut₀ x) ∂<•(m l) := by
+      obtain ⟨K, hF⟩ := truncOpenCutoff_lipschitz k j
+      obtain ⟨z, f, hzB, hzf, hq, hzv, _⟩ :=
+        cutoff_product P Ω hΩb _hΩc hΩL hp hpn wl (hrep₀ l hl wl hv) (K := K) hF
+          (fun t => abs_le.2 ⟨by linarith [(truncOpenCutoff_bounds k j t).1],
+            (truncOpenCutoff_bounds k j t).2⟩) hφ
+      have hq' : QuasiEverywhereOn p (P.carrier Ω)
+          (fun x => f x = φ x * truncOpenCutoff k j (ut₀ x)) := by
+        simpa only [truncOpenCutoff_clip hk hl hkl.le] using hq
+      have hkint := (hEq k hk).2.2.2.2.2 wk hw z hzB f hzf
+      have hlint := (hEq l hl).2.2.2.2.2 wl hv z hzB f hzf
+      have hzero : ∀ᵐ x ∂dx, k ≤ |u x| → (z : SobolevSpace Ω p).value x = 0 := by
+        filter_upwards [hzv, hv] with x hx hvx hux
+        rw [hx, hvx, truncOpenCutoff_clip hk hl hkl.le, truncOpenCutoff_zero hux, mul_zero]
+      have hzeroG := grad_zero_on_null_preimage hp₁
+        (memSobolevLoc_of_sobolevSpace hp₁ (z : SobolevSpace Ω p))
+        (Z := {0}) (by simp)
+      rw [← cutoff_qe_signed (by linarith) hS _ (hdiff k hk) hq',
+        ← cutoff_qe_signed (by linarith) hS _ (hdiff l hl) hq', ← hkint.2.2, ← hlint.2.2]
+      apply integral_congr_ae
+      filter_upwards [hgg, hzero, hzeroG] with x hgx hzv' hzg'
+      by_cases hx : |u x| < k
+      · rw [hgx hx]
+      · have hz' : WithLp.ofLp ((z : SobolevSpace Ω p).grad x) = 0 :=
+          hzg' (Set.mem_singleton_iff.2 (hzv' (le_of_not_gt hx)))
+        simp only [hz', dot, Pi.zero_apply, mul_zero, Finset.sum_const_zero]
+    have hT (s : SignedMeasure X) := truncOpenCutoff_integral s
+      (hut₀.comp measurable_subtype_coe) (hφs.continuous.measurable.comp measurable_subtype_coe)
+          hC' k
+    exact tendsto_nhds_unique (hT (m k)) ((hT (m l)).congr (fun j => (he j).symm))
+  obtain ⟨mstar, hmsB, hmsD, hRestrict⟩ := glue_compatible_restrictions m A hAm hAmn hpair
+    (fun k hk => (hEq k hk).1) (fun E => IsPolar p (Subtype.val '' E)) hdiff
+  refine ⟨mstar, hmsB, hmsD, ?_⟩
+  intro ut hut hrep k hk
+  let B := {x : X | |ut x| < k}
+  have hBm : MeasurableSet B :=
+    ((continuous_abs.measurable.comp hut).comp measurable_subtype_coe) measurableSet_Iio
+  obtain ⟨w, hw, _⟩ := _hT k hk
+  have hwt : MemLp (w : SobolevSpace Ω p).value ⊤ dx := by
+    refine memLp_top_of_bound (Lp.aestronglyMeasurable _) k ?_
+    filter_upwards [hw] with x hx
+    rw [hx, Real.norm_eq_abs]
+    exact abs_trunc_le_height k hk _
+  obtain ⟨f, _, _, _, huniq⟩ :=
+    lem_qc.borel_version p hp hpn P Ω hΩb _hΩc hΩL w hwt
+  have hqe := cutoff_qe_trans (by linarith : 1 < p)
+    (f := fun x => trunc k hk (ut₀ x)) (g := f) (h := fun x => trunc k hk (ut x)) ?_
+    (huniq _ (hrep k hk _ hw))
+  · have hae (s : SignedMeasure X) (hs : ∀ E : Set X, MeasurableSet E →
+        IsPolar p (Subtype.val '' E) → s.totalVariation E = 0) :
+        A k =ᵐ[s.totalVariation] B := by
+      apply Capacity.ae_of_qe_of_diffuse (by linarith : 1 < p) (P.carrier Ω) hS hs
+      refine isPolar_mono ?_ hqe
+      rintro x ⟨y, hy, rfl⟩
+      refine ⟨y.2, fun he => hy ?_⟩
+      change (|ut₀ (y : Fin n → ℝ)| < k) ↔ (|ut (y : Fin n → ℝ)| < k)
+      rw [← DMOP.DP1_abs_trunc_lt_iff hk hk le_rfl (ut₀ y),
+        ← DMOP.DP1_abs_trunc_lt_iff hk hk le_rfl (ut y), he]
+    rw [← truncRestrictEqAE _ (hAm _) hBm (hae _ (hdiff k hk)),
+      ← truncRestrictEqAE _ (hAm _) hBm (hae _ hmsD)]
+    exact hRestrict k hk
+  · have hq := huniq _ (hrep₀ k hk _ hw)
+    unfold QuasiEverywhereOn at hq ⊢
+    refine isPolar_mono ?_ hq
+    rintro x ⟨hx, hne⟩
+    exact ⟨hx, fun he => hne he.symm⟩
+
+end PLaplace.Paper
+
+end

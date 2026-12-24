@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Bond graphs, Dirac structures and energy balance
+  description: A constant Dirac structure on a real inner product space is a subspace of
+    flow-effort pairs equal to its orthogonal for the symmetric power pairing. In finite
+    dimension the inner product identifies the effort space with the full dual. Every
+    Dirac structure conserves power. In finite dimension a subspace is Dirac exactly when
+    power vanishes on it and its dimension equals that of the flow space, and the product
+    of two subspaces K and L is Dirac exactly when L is the orthogonal of K. The graph of a
+    linear map in either direction is Dirac exactly when the map is skew-adjoint.
+    Zero- and one-junctions, transformers, gyrators with a skew-adjoint effort-from-flow
+    map, and finite-dimensional Kirchhoff networks are Dirac structures. The Kirchhoff
+    specialization of Mathlib's kernel–adjoint orthogonality gives Tellegen's theorem.
+    At any time when the junction conserves power and every storage element's energy
+    derivative equals the power on its bond, the stored energy changes at the rate of minus
+    the power into the resistive and source bonds. If the resistors dissipate at that time,
+    this gives a differential dissipation inequality. When junction power conservation
+    and the storage laws hold at every time, the energy is constant if all bonds are storage
+    bonds, and nonincreasing if there are no sources and the resistors dissipate at every
+    time. The series RLC circuit and the DC motor are worked out.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - '94C05'
+  - '93C05'
+  - '53D17'
+sources:
+- title: 'Port-Hamiltonian Systems Theory: An Introductory Overview (A. van der Schaft, D. Jeltsema)'
+  id: https://doi.org/10.1561/2600000002
+  relationship: formalizes
+- title: Dirac manifolds (T. Courant)
+  id: https://doi.org/10.1090/S0002-9947-1990-0998124-1
+  relationship: formalizes
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.BondGraphs.IsDirac.power_eq_zero
+  - declaration: LeanPool.BondGraphs.isDirac_iff_power_eq_zero_and_finrank
+  - declaration: LeanPool.BondGraphs.isDirac_prod_iff
+  - declaration: LeanPool.BondGraphs.isDirac_flowGraph_iff
+  - declaration: LeanPool.BondGraphs.isDirac_zeroJunction
+  - declaration: LeanPool.BondGraphs.isDirac_kirchhoffNetwork
+  - declaration: LeanPool.BondGraphs.energy_balance
+  - declaration: LeanPool.BondGraphs.dcMotor_energy_balance
+  - declaration: LeanPool.BondGraphs.isDirac_effortGraph_iff
+  - declaration: LeanPool.BondGraphs.isDirac_oneJunction
+  - declaration: LeanPool.BondGraphs.IsDirac.eq_of_le
+  - declaration: LeanPool.BondGraphs.inner_eq_zero_of_mem_kirchhoffNetwork
+  - declaration: LeanPool.BondGraphs.transformer_power
+  - declaration: LeanPool.BondGraphs.deriv_storedEnergy_le
+  - declaration: LeanPool.BondGraphs.storedEnergy_eq_of_isolated
+  - declaration: LeanPool.BondGraphs.antitone_storedEnergy
+  - declaration: LeanPool.BondGraphs.rlc_energy_balance
+  - declaration: LeanPool.BondGraphs.antitone_rlcEnergy
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.PhaseCharge
@@ -16,9 +22,11 @@ variable {Site : Type} [Fintype Site]
 
 /-! C19 bond currents built from the two native fields. -/
 
+/-- The inner product of the two native fields at a site, used as the bond's endpoint signal. -/
 def siteSignal (state : State Site) (site : Site) : ℂ :=
   inner (state.psi site) (state.chi site)
 
+/-- The bond-weighted phase pairing of the source signal with the target signal. -/
 def c19BondCurrent (geometry : C19Lattice Site)
     (state : State Site) (edge : C19Edge Site) : ℝ :=
   phaseCurrent (c19Bond geometry edge).weight
@@ -45,6 +53,7 @@ theorem c19BondCurrent_reverse (geometry : C19Lattice Site)
     c19_reverse_bond_weight]
   rw [phaseCurrent_swap]
 
+/-- The sum of directed bond currents over edges with the given site as their source. -/
 def sourceFlux (geometry : C19Lattice Site) (state : State Site)
     (site : Site) : ℝ :=
   by
@@ -53,6 +62,7 @@ def sourceFlux (geometry : C19Lattice Site) (state : State Site)
       if (c19Bond geometry edge).source = site then
         c19BondCurrent geometry state edge else 0
 
+/-- The sum of directed bond currents over edges with the given site as their target. -/
 def targetFlux (geometry : C19Lattice Site) (state : State Site)
     (site : Site) : ℝ :=
   by
@@ -61,6 +71,7 @@ def targetFlux (geometry : C19Lattice Site) (state : State Site)
       if (c19Bond geometry edge).target = site then
         c19BondCurrent geometry state edge else 0
 
+/-- The signed current leaving a site, given by its source flux minus its target flux. -/
 def divergence (geometry : C19Lattice Site) (state : State Site)
     (site : Site) : ℝ :=
   sourceFlux geometry state site - targetFlux geometry state site
@@ -71,6 +82,7 @@ theorem divergence_eq_source_minus_target
       sourceFlux geometry state site - targetFlux geometry state site := by
   rfl
 
+/-- The site contribution to the charge balance, defined as the negative current divergence. -/
 def localChargeRate (geometry : C19Lattice Site) (state : State Site)
     (site : Site) : ℝ := -divergence geometry state site
 
@@ -87,8 +99,10 @@ theorem localChargeRate_source_target_split
   unfold localChargeRate divergence
   ring
 
+/-- A region specified by membership in a set of lattice sites. -/
 abbrev finiteRegion (Site : Type) := Set Site
 
+/-- The directed current summed over edges from inside the region to outside it. -/
 def boundaryCurrent (geometry : C19Lattice Site) (state : State Site)
     (inside : finiteRegion Site) : ℝ :=
   by
@@ -98,12 +112,14 @@ def boundaryCurrent (geometry : C19Lattice Site) (state : State Site)
           (c19Bond geometry edge).target ∉ inside then
         c19BondCurrent geometry state edge else 0
 
+/-- The total charge rate from the local balance at each site in the region. -/
 def regionChargeRate (geometry : C19Lattice Site) (state : State Site)
     (inside : finiteRegion Site) : ℝ :=
   by
     classical
     exact ∑ site : Site, if site ∈ inside then localChargeRate geometry state site else 0
 
+/-- The current sum over directed edges whose two endpoints are inside the region. -/
 def regionInternalCancellation (geometry : C19Lattice Site)
     (state : State Site) (inside : finiteRegion Site) : ℝ :=
   by
@@ -128,4 +144,3 @@ theorem c19_current_reverse_pair
 
 end
 end LeanNoether
-

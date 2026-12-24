@@ -236,6 +236,62 @@ def CompactSupportTriple.EquivariantlyHomotopic (a b : CompactSupportTriple E F)
     (ρE : EquivariantStructure G E) (ρF : EquivariantStructure G F) : Prop :=
   Nonempty (CompactSupportTriple.EquivariantHomotopy ρE ρF a b)
 
+/-- Compose two fixed-action boundary homotopies with the same compact control. -/
+theorem CompactSupportTriple.EquivariantHomotopy.comp_on_control
+    {ρE : EquivariantStructure G E} {ρF : EquivariantStructure G F}
+    {a b c : CompactSupportTriple E F} (hb : b.IsEquivariant ρE ρF) (S : Set X)
+    (H : CompactSupportTriple.EquivariantHomotopy ρE ρF a b)
+    (J : CompactSupportTriple.EquivariantHomotopy ρE ρF b c)
+    (hH : H.control = S) (hJ : J.control = S) :
+    ∃ K : CompactSupportTriple.EquivariantHomotopy ρE ρF a c, K.control = S := by
+  -- Work on precisely one control; equality transport changes only its proof certificates.
+  rcases H with ⟨K, hK, hKI, haK, hbK, H₀, hH₀⟩
+  rcases J with ⟨L, hL, hLI, hbL, hcL, J₀, hJ₀⟩
+  dsimp only at hH hJ
+  subst K
+  subst L
+  let hS := hK
+  let hInv := hKI
+  let mid := (b.enlarge S hS hbK).boundary
+  have hmid := (hb.enlarge S hS hbK hInv).inverse
+  let C := mid.symm.pullback (⟨Prod.snd, continuous_snd⟩ : C(I × (Sᶜ : Set X), (Sᶜ : Set X)))
+  let Q := H₀.iso.trans (C.trans J₀.iso)
+  -- The explicit path is J(t) composed with b inverse composed with H(t).
+  -- Its original middle map cancels at both endpoints and intertwines at every time.
+  refine ⟨{ control := S
+            isCompact_control := hS
+            invariant_control := hInv
+            left_control := haK
+            right_control := hcL
+            homotopy := { iso := Q, map_zero := ?_, map_one := ?_ }
+            intertwines := ?_ }, rfl⟩
+  · intro x v
+    change J₀.iso.linearEquiv (0, x)
+      ((mid.linearEquiv x).symm (H₀.iso.linearEquiv (0, x) v)) = _
+    erw [J₀.map_zero x, H₀.map_zero x]
+    exact (mid.linearEquiv x).apply_symm_apply _
+  · intro x v
+    change J₀.iso.linearEquiv (1, x)
+      ((mid.linearEquiv x).symm (H₀.iso.linearEquiv (1, x) v)) = _
+    erw [H₀.map_one x, (mid.linearEquiv x).symm_apply_apply]
+    exact J₀.map_one x v
+  · intro t g x v
+    let gx : (Sᶜ : Set X) :=
+      ⟨g • x.val, fun hx ↦ x.property ((hInv g x.val).mp hx)⟩
+    change J₀.iso.linearEquiv (t, gx)
+      ((mid.linearEquiv gx).symm (H₀.iso.linearEquiv (t, gx)
+        (ρE.linearMap g x.val v))) =
+      ρF.linearMap g x.val (J₀.iso.linearEquiv (t, x)
+        ((mid.linearEquiv x).symm (H₀.iso.linearEquiv (t, x) v)))
+    rw [hH₀ t g x v]
+    have hi := hmid.boundary_intertwines g x (H₀.iso.linearEquiv (t, x) v)
+    change (mid.linearEquiv gx).symm
+      (ρF.linearMap g x.val (H₀.iso.linearEquiv (t, x) v)) =
+      ρE.linearMap g x.val ((mid.linearEquiv x).symm
+        (H₀.iso.linearEquiv (t, x) v)) at hi
+    rw [hi]
+    exact hJ₀ t g x _
+
 /-- Fixed-action homotopy is an equivalence on equivariant triples and forgets correctly. -/
 theorem CompactSupportTriple.equivariantlyHomotopic_properties
     (ρE : EquivariantStructure G E) (ρF : EquivariantStructure G F) :
@@ -397,51 +453,8 @@ theorem CompactSupportTriple.equivariantlyHomotopic_properties
         or_congr (H.invariant_control g x) (J.invariant_control g x)
       obtain ⟨H', hH'⟩ := henlarge H S hS Set.subset_union_left hInv
       obtain ⟨J', hJ'⟩ := henlarge J S hS Set.subset_union_right hInv
-      -- Work on precisely one control; equality transport changes only its proof certificates.
-      rcases H' with ⟨K, hK, hKI, haK, hbK, H₀, hH₀⟩
-      rcases J' with ⟨L, hL, hLI, hbL, hcL, J₀, hJ₀⟩
-      dsimp only at hH' hJ'
-      subst K
-      subst L
-      let mid := (b.val.enlarge S hS hbK).boundary
-      have hmid := (b.property.enlarge S hS hbK hInv).inverse
-      let C := mid.symm.pullback (⟨Prod.snd, continuous_snd⟩ : C(I × (Sᶜ : Set X), (Sᶜ : Set X)))
-      let Q := H₀.iso.trans (C.trans J₀.iso)
-      -- The explicit path is J(t) composed with b inverse composed with H(t).
-      -- Its original middle map cancels at both endpoints and intertwines at every time.
-      refine ⟨{ control := S
-                isCompact_control := hS
-                invariant_control := hInv
-                left_control := haK
-                right_control := hcL
-                homotopy := { iso := Q, map_zero := ?_, map_one := ?_ }
-                intertwines := ?_ }⟩
-      · intro x v
-        change J₀.iso.linearEquiv (0, x)
-          ((mid.linearEquiv x).symm (H₀.iso.linearEquiv (0, x) v)) = _
-        erw [J₀.map_zero x, H₀.map_zero x]
-        exact (mid.linearEquiv x).apply_symm_apply _
-      · intro x v
-        change J₀.iso.linearEquiv (1, x)
-          ((mid.linearEquiv x).symm (H₀.iso.linearEquiv (1, x) v)) = _
-        erw [H₀.map_one x, (mid.linearEquiv x).symm_apply_apply]
-        exact J₀.map_one x v
-      · intro t g x v
-        let gx : (Sᶜ : Set X) :=
-          ⟨g • x.val, fun hx ↦ x.property ((hInv g x.val).mp hx)⟩
-        change J₀.iso.linearEquiv (t, gx)
-          ((mid.linearEquiv gx).symm (H₀.iso.linearEquiv (t, gx)
-            (ρE.linearMap g x.val v))) =
-          ρF.linearMap g x.val (J₀.iso.linearEquiv (t, x)
-            ((mid.linearEquiv x).symm (H₀.iso.linearEquiv (t, x) v)))
-        rw [hH₀ t g x v]
-        have hi := hmid.boundary_intertwines g x (H₀.iso.linearEquiv (t, x) v)
-        change (mid.linearEquiv gx).symm
-          (ρF.linearMap g x.val (H₀.iso.linearEquiv (t, x) v)) =
-          ρE.linearMap g x.val ((mid.linearEquiv x).symm
-            (H₀.iso.linearEquiv (t, x) v)) at hi
-        rw [hi]
-        exact hJ₀ t g x _
+      exact ⟨(CompactSupportTriple.EquivariantHomotopy.comp_on_control b.property S
+        H' J' hH' hJ').choose⟩
   · rintro a b ⟨H⟩
     exact ⟨H.control, H.isCompact_control, H.left_control, H.right_control, ⟨H.homotopy⟩⟩
 

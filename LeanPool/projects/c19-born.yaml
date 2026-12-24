@@ -1,0 +1,64 @@
+slug: c19-born
+title: Exact spin fractions from discrete charge and face intensities
+summary: For a positive time step, free C19 evolution preserves both spin fractions and positive
+  phase charge when the two initial transverse layers are spatially uniform and proportional to
+  one nonzero polarization with positive signed turn, and both initial χ fields are spatially
+  uniform. The fractions agree with periodic positive-frequency rest charges and a separate face
+  experiment using a prescribed single-site pulse and fixed phase references. In a separate exchange-symmetric detector with positive equal central input weights,
+  omitting either input changes a receiver field coordinate at a different layer. Readouts that
+  respect arm exchange give no exclusive records. As a corollary of the infinite pigeonhole
+  principle, when the same deterministic binary readout sees only the current history of each reset,
+  an adversarial sequence of distinct unit phases can defeat convergence to equal record frequencies.
+branch: mathematical physics
+entry_module: LeanPool.C19Born
+authors:
+- G. D. Partin
+source:
+  title: LeanBornRuleDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f947bc132ff80fb23327c572aada
+  github_repo: gpartin/LeanBornRuleDerivation
+  commit: 08d5120fe813f947bc132ff80fb23327c572aada
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local
+  port.
+main_declarations:
+- C19Born.Angles.unique_split
+- C19Born.Angles.weights_from_action
+- C19Born.Live.all_steps
+- C19Born.Optics.combined
+- C19Born.Memory.symmetry_iff
+- C19Born.Memory.two_contacts
+- C19Born.Memory.equal_weights_no_wins
+main_results:
+- declaration: C19Born.Angles.unique_split
+  informal: Reconstruction and the two opposite eigenvalues uniquely determine the components.
+- declaration: C19Born.Angles.weights_from_action
+  informal: The two rest component charges add to the input charge and obey the half-angle formulas.
+- declaration: C19Born.Live.all_steps
+  informal: For a positive timestep, two uniform transverse layers proportional to one nonzero
+    polarization with positive signed turn and spatially uniform χ fields on both initial layers
+    conserve the per-site charge and both fractions at every step.
+- declaration: C19Born.Optics.combined
+  informal: A prescribed single-site pulse of any nonzero polarization and fixed phase references
+    yield both fractions from face intensities after one free update at any positive timestep.
+- declaration: C19Born.Memory.symmetry_iff
+  informal: A free history is exchange-symmetric on a pair of consecutive layers exactly when it is
+    symmetric on both starting layers.
+- declaration: C19Born.Memory.two_contacts
+  informal: In the matched detector, omitting either nonzero input changes a receiver field
+    coordinate at a different layer for sufficiently small nonzero steps. A deterministic readout
+    that reverses labels on arm exchange gives no exclusive records.
+- declaration: C19Born.Memory.equal_weights_no_wins
+  informal: Positive equal input weights coexist with two responses and zero strict wins at all sampled
+    times for the symmetric preparation and sufficiently small nonzero steps.
+tags:
+- mathematical-physics
+- polarization
+- spin
+msc:
+- 81P15
+- 81R05

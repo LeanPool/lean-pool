@@ -29,6 +29,13 @@ project:
     x and y are linearly independent and span a plane stable under the matrix, on which
     it acts in the basis (x, y) by [[a, b], [−b, a]]. A supporting result computes the
     order of Tau Ceti's rotation through 2π/h via Mathlib's primitive-root theorem.
+    For a symmetric bilinear form over a commutative ring and finitely many vectors with
+    invertible Gram matrix G, it corrects a vector α to α − Σ (G⁻¹a)ᵢ Dᵢ, which is orthogonal
+    to the Dᵢ. It computes the pairing of two corrected vectors as B α β − (G⁻¹a)ᵀ b and
+    characterises when correction within a span plus a radical is possible. It also proves
+    that a lattice with bottom and a well-founded strict order is distributive exactly when
+    every sup-irreducible element is sup-prime, extending Mathlib's supPrime_iff_supIrred by
+    the converse through the sets of irreducibles below each element.
     Supporting files restate,
     in the forms these proofs use, results that also exist elsewhere, namely Cauchy–Binet
     for minors (in the pool and Tau Ceti), perfectness of E(n, A) and the Whitehead
@@ -51,6 +58,7 @@ classification:
   - 54E52
   - 46L10
   - 28A25
+  - 06D05
 sources:
 - title: Singular values, minors and elementary matrices, with lemmas in combinatorics
     and analysis
@@ -87,6 +95,15 @@ related_formalizations:
     over a commutative ring, and pair independence for torsion-free modules over linearly
     ordered commutative rings. The rotation laws use Tau Ceti’s special linear group
     rotation and its order uses Mathlib’s primitive-root theorem.
+- name: GrothendieckArchivesProofs vertical correction proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/132f464/Literature/AlgebraicGeometry/Alderliefste2612_02987VerticalCorrection.lean
+  relationship: adapts
+  note: Source for the Gram-matrix correction, generalised from the vertical correction of
+    heights at singular fibres of a hyperplane pencil (hexagon:2612.02987).
+- name: GrothendieckArchivesProofs strata of a join
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/7e4b2d8/Literature/Order/Alderliefste2612_02941PrimeStrata.lean
+  relationship: adapts
+  note: Source for the finite-lattice criterion; the diamond M₃ stays there.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -114,6 +131,10 @@ status:
   - declaration: Matrix.mulVec_im_of_mulVec_eq_smul
   - declaration: LinearMap.linearIndependent_pair_of_rotation
   - declaration: LinearMap.mapsTo_span_pair_of_rotation
+  - declaration: LinearMap.apply_gramCorrection_gramCorrection
+  - declaration: LinearMap.apply_gramCorrection_eq_zero
+  - declaration: LinearMap.exists_add_apply_eq_zero_iff
+  - declaration: forall_supPrime_iff_inf_sup_le
 automation:
   methods:
   - method: other

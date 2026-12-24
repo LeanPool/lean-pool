@@ -1,16 +1,24 @@
 slug: lattice-dirac-derivation
 title: Free linearized Dirac sector from a reciprocal C19 lattice action
-summary: Machine-checks a single proof chain from a declared reciprocal two-field action on
-  directed C19 cubic geometry to a free linearized Dirac sector. The current sixth-power-plus-chi-spring
-  action is a nonlinear extension of the retained quartic reference action; their proved equality
-  is restricted to the selected uniform-vacuum transverse family. The chain derives the action's
-  first variation, proves the simultaneous two-profile Hessian, constructs a lossless four-component
-  readout and cubical Clifford factorization, and proves the covariant free Dirac residual with
-  explicit finite-lattice and centered-time remainders. Downstream results cover scoped Lorentz,
-  spin-one-half, spectral, free-spinor, bilinear, helicity, Gordon, and propagator identities.
-  The real cube has a quaternion commutant and a sphere of compatible complex structures with
-  equivalent free evolution. The endpoint remains a free linearized mode with no claim of an
-  interacting or localized electron.
+summary: Machine-checks a single proof chain from a declared reciprocal two-field action on directed
+  C19 cubic geometry to a free linearized Dirac sector. The current sixth-power-plus-chi-spring action
+  is a nonlinear extension of the retained quartic reference action; their proved equality is restricted
+  to the selected uniform-vacuum transverse family. The chain derives the action's first variation,
+  proves the simultaneous two-profile Hessian, constructs a lossless four-component readout and cubical
+  Clifford factorization, and proves the covariant free Dirac residual with explicit finite-lattice
+  and centered-time remainders. Downstream results cover scoped Lorentz, spin-one-half, spectral,
+  free-spinor, bilinear, helicity, Gordon, and propagator identities. The real cube has a quaternion
+  commutant and a sphere of compatible complex structures with equivalent free evolution. The endpoint
+  remains a free linearized mode with no claim of an interacting or localized electron. The shared
+  action and first variation support a gauge extension and an optical metric. The centered gauge update
+  conserves phase charge at nonzero time step, while native examples obstruct a universal identification
+  with the effective face source. For aligned nonzero backgrounds the optical extension derives a
+  symmetric tensor from a prescribed radius clock and isotropic outer cone, with a bracket realization
+  under joint positive refinement.
+  For summably dominated positive packets the exact and tangent spectral components
+  converge together at bounded times. In the separate optical Metric extension,
+  the squared ratio of clock-calibrated radar range to the baseline tends to the
+  spatial coefficient under the stated fast-branch and round-trip timing assumptions.
 branch: mathematical physics
 entry_module: LeanPool.LatticeDiracDerivation
 authors:
@@ -19,19 +27,23 @@ source:
   title: LeanDiracDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDiracDerivation/tree/ea8060a4994a36c8b0f7c457f859759a680bc1de
+  url: https://github.com/gpartin/LeanDiracDerivation/tree/3dea633b9ffa47e35a7635211b951ea493977ada
   github_repo: gpartin/LeanDiracDerivation
-  commit: ea8060a4994a36c8b0f7c457f859759a680bc1de
+  commit: 3dea633b9ffa47e35a7635211b951ea493977ada
 license: MIT
 status: verified
 provenance: mix
-provenance_evidence: G. D. Partin directed the mathematical development and reviewed the proofs;
-  AI agents assisted with Lean implementation, refactoring, documentation, and verification.
-  The real-cube extension was implemented by an AI agent under the author’s direction. The reorganization
-  preserves the reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
+provenance_evidence: G. D. Partin directed the mathematical development and reviewed the proofs; AI
+  agents assisted with Lean implementation, refactoring, documentation, and verification. The real-cube
+  extension was implemented by an AI agent under the author’s direction. The reorganization preserves
+  the reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151. AI agents also implemented
+  the gauge and optical proofs under the author’s direction. The shared core, gauge and optical source
+  revisions are recorded in the formalization metadata.
 main_declarations:
 - LeanDirac.complete_dirac_derivation
 - LeanDirac.substrate_action_mode_to_free_dirac
+- LeanDirac.substrate_action
+- LeanDirac.substrate_action_variation
 - LeanDirac.substrate_transverse_action_compatibility
 - LeanDirac.periodic_modal_action_hessian
 - LeanDirac.cubical_vector_bivector_isometry
@@ -53,81 +65,186 @@ main_declarations:
 - LeanDirac.cube_sphere_trajectory
 - LeanDirac.cube_no_preferred_unit
 - LeanDirac.cube_oriented_entry
+- LeanGauge.no_section
+- LeanGauge.curved_square
+- LeanGauge.native_overlap
+- LeanGauge.cut_gap
+- LeanGauge.identity_variation
+- LeanGauge.local_symmetry
+- LeanGauge.discrete_continuity
+- LeanGauge.smooth_maxwell
+- LeanGauge.plane_preserved
+- LeanGauge.rank_bound
+- LeanGauge.Axial.native_density_limit
+- LeanGauge.Face.ampere
+- LeanGauge.Face.source_without_matter
+- LeanGauge.Matter.continuity
+- LeanGauge.Matter.neutral_mismatch
+- LeanGauge.Matter.mismatch_exists
+- LeanGauge.Matter.paired_obstruction
+- LeanMetric.LocalTensor.opticalMetric
+- LeanMetric.LocalTensor.rotatingBackground
+- LeanMetric.LocalTensor.realized
+- LeanMetric.LocalTensor.speedLimit
+- LeanMetric.LocalTensor.vacuumLimit
+- LeanDirac.positive_packet_convergence
+- LeanMetric.Timing.c19_radar
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: Packages the production chain from the substrate action and its derived first variation
     through the exact transverse restriction, free Dirac result, and scoped free-particle consequences.
 - declaration: LeanDirac.substrate_action_mode_to_free_dirac
-  informal: For bounded finite-periodic momenta, connects the substrate-action tangent directly
-    to a vanishing covariant free Dirac residual while retaining the explicit finite-C19 spatial
-    remainder bound.
+  informal: For finite-periodic momenta with each component bounded by a radius between zero and one
+    half, identifies the native tangent generator and bounds the finite C19 spatial remainder by 40
+    times the fourth power of the radius. The continuum generator’s readout gives a vanishing covariant
+    free Dirac residual.
+- declaration: LeanDirac.substrate_action
+  informal: Certifies chi0 = 19, kappa = 19, equal relative kinetic weight B = 1, the normalized sixth-power-plus-chi-spring
+    C19 action, and nonnegativity of its Hamiltonian.
+- declaration: LeanDirac.substrate_action_variation
+  informal: Derives directional first variations for every local, area, and chi-spring potential contribution
+    used by the substrate action.
 - declaration: LeanDirac.substrate_transverse_action_compatibility
-  informal: Proves that the substrate action and first variation restrict exactly to the audited
-    equal-metric tangent on the selected uniform-vacuum transverse family and finite-periodic
-    tangent quotient; it does not equate the full nonlinear radial dynamics of the current and
-    reference actions.
+  informal: Proves that the substrate action and first variation restrict exactly to the audited equal-metric
+    tangent on the selected uniform-vacuum transverse family and finite-periodic tangent quotient;
+    it does not equate the full nonlinear radial dynamics of the current and reference actions.
 - declaration: LeanDirac.periodic_modal_action_hessian
-  informal: Proves the finite-periodic action Hessian with both transverse Fourier profiles
-    present simultaneously and derives the selected channel's force.
+  informal: Proves the finite-periodic action Hessian with both transverse Fourier profiles present
+    simultaneously and derives the selected channel's force.
 - declaration: LeanDirac.cubical_vector_bivector_isometry
-  informal: Proves that the cubical vector-to-bivector map is invertible and norm-preserving
-    and records the native antisymmetric product in those coordinates.
+  informal: Proves that the cubical vector-to-bivector map is invertible and norm-preserving and records
+    the native antisymmetric product in those coordinates.
 - declaration: LeanDirac.kinetic_metric_classification
-  informal: Classifies the common inherited and C19-weighted kinetic metrics and proves that
-    a common cubical turn alone preserves every relative weight.
+  informal: Classifies the common inherited and C19-weighted kinetic metrics and proves that a common
+    cubical turn alone preserves every relative weight.
 - declaration: LeanDirac.equal_inherited_metric_forces_B_one
-  informal: Proves that a common inherited Euclidean metric for the cubical vector and bivector
-    sectors uniquely forces the relative kinetic weight B = 1.
+  informal: Proves that a common inherited Euclidean metric for the cubical vector and bivector sectors
+    uniquely forces the relative kinetic weight B = 1.
 - declaration: LeanDirac.reference_radial_response
-  informal: Preserves the three ordered candidate squared responses 38/63, 38, and 722 for the
-    retained quartic reference action, without attributing them to the current sixth-power radial
-    law.
+  informal: Preserves the three ordered candidate squared responses 38/63, 38, and 722 for the retained
+    quartic reference action, without attributing them to the current sixth-power radial law.
 - declaration: LeanDirac.cubical_flavor_classification
-  informal: Classifies the two exhaustive rank-four cubical copies and proves their projections,
-    exact embeddings, and zero-only intersection.
+  informal: Classifies the two exhaustive rank-four cubical copies and proves their projections, exact
+    embeddings, and zero-only intersection.
 - declaration: LeanDirac.lorentz_spin_half_from_native_action
-  informal: Packages the cubical Lorentz algebra, finite transformations, double-cover sign,
-    spin-one-half spectrum, and scoped Pauli--Lubanski statements derived downstream of the
-    native free-sector construction.
+  informal: Packages the cubical Lorentz algebra, finite transformations, double-cover sign, spin-one-half
+    spectrum, and scoped Pauli--Lubanski statements derived downstream of the native free-sector construction.
 - declaration: LeanDirac.complete_covariant_observables
-  informal: Assembles the covariant free-spinor, residue, generated-transformation, bilinear,
-    Clifford-completeness, and moving-spin certificates.
+  informal: Assembles the covariant free-spinor, residue, generated-transformation, bilinear, Clifford-completeness,
+    and moving-spin certificates.
 - declaration: LeanDirac.covariant_observable_fierz_completeness
-  informal: Proves the componentwise sixteen-channel Clifford/Fierz completeness identity with
-    its finite-count normalizations.
+  informal: Proves the componentwise sixteen-channel Clifford/Fierz completeness identity with its
+    finite-count normalizations.
 - declaration: LeanDirac.covariant_observable_on_shell_pauli_lubanski_spin_half
-  informal: On the stated mass shell, proves that the inherited Pauli--Lubanski square acts
-    as minus three quarters of the mass squared.
+  informal: On the stated mass shell, proves that the inherited Pauli--Lubanski square acts as minus
+    three quarters of the mass squared.
 - declaration: LeanDirac.free_fermion_no_global_exact_local_oriented_root
-  informal: Exhibits a Brillouin-zone obstruction to relabeling the continuum-oriented Clifford
-    factor as an exact global local root of the finite C19 symbol.
+  informal: Exhibits a Brillouin-zone obstruction to relabeling the continuum-oriented Clifford factor
+    as an exact global local root of the finite C19 symbol.
 - declaration: LeanDirac.free_fermion_absolute_energy_scale_not_selected
   informal: Proves that the dimensionless native mass does not by itself select a physical energy
     conversion factor.
 - declaration: LeanDirac.realCube_spin_half
-  informal: The nonzero scale satisfying the oriented real rotation bracket is uniquely one
-    half.
+  informal: The nonzero scale satisfying the oriented real rotation bracket is uniquely one half.
 - declaration: LeanDirac.realCube_dirac_trajectory_iff
-  informal: The real eight-corner evolution and free Dirac spinor evolution correspond in both
-    directions, including the time derivative at any given instant.
+  informal: The real eight-corner evolution and free Dirac spinor evolution correspond in both directions,
+    including the time derivative at any given instant.
 - declaration: LeanDirac.cube_commutant_classification
-  informal: Every real-linear map commuting with parity and all three signed flips has unique
-    quaternion coordinates, and every such quaternion acts compatibly.
+  informal: Every real-linear map commuting with parity and all three signed flips has unique quaternion
+    coordinates, and every such quaternion acts compatibly.
 - declaration: LeanDirac.cube_complex_sphere
-  informal: The compatible real maps squaring to minus the identity correspond exactly to the
-    unit sphere of purely imaginary quaternions.
+  informal: The compatible real maps squaring to minus the identity correspond exactly to the unit
+    sphere of purely imaginary quaternions.
 - declaration: LeanDirac.cube_two_generators
   informal: Every real cube has a unique expansion with two quaternion coefficients on the corner
     impulses at zero and one.
 - declaration: LeanDirac.cube_sphere_trajectory
-  informal: For each fixed compatible imaginary unit a single orthogonal frame carries all free
-    modes to the standard Dirac equation, including derivative existence at each time in both
-    directions.
+  informal: For each fixed compatible imaginary unit a single orthogonal frame carries all free modes
+    to the standard Dirac equation, including derivative existence at each time in both directions.
 - declaration: LeanDirac.cube_no_preferred_unit
   informal: No compatible imaginary unit commutes with both distinguished signed double flips.
 - declaration: LeanDirac.cube_oriented_entry
-  informal: Within the sphere, fixing one oriented matrix entry to minus one selects the signed
-    yz flip. This condition is extra data.
+  informal: Within the sphere, fixing one oriented matrix entry to minus one selects the signed yz
+    flip. This condition is extra data.
+- declaration: LeanGauge.no_section
+  informal: No continuous choice of unit frame represents every compatible orientation.
+- declaration: LeanGauge.curved_square
+  informal: The normalized projected comparison has a square with positive imaginary loop phase.
+- declaration: LeanGauge.native_overlap
+  informal: On the stated polarized family the native wedge energy retains the full complex overlap.
+- declaration: LeanGauge.cut_gap
+  informal: For constant chi = (19,0,0) and psi = (0,±1,0), the potential above the all-positive configuration
+    is twice the sum of directed sign-crossing weights.
+- declaration: LeanGauge.identity_variation
+  informal: Identity links recover the imported substrate first variation in every direction.
+- declaration: LeanGauge.local_symmetry
+  informal: Transforming the added links together with the matter field preserves the modified potential.
+- declaration: LeanGauge.discrete_continuity
+  informal: Stationarity of the added real field action at every link implies zero discrete current
+    divergence.
+- declaration: LeanGauge.smooth_maxwell
+  informal: For a selected component and point, stationarity at the selected link at every refinement,
+    exact smooth slice samples, positive meshes tending to zero, and convergent sources give the inhomogeneous
+    Maxwell equation for that component in mixed slice derivatives.
+- declaration: LeanGauge.plane_preserved
+  informal: The centered native update preserves the selected component subspace for two prepared
+    initial layers.
+- declaration: LeanGauge.rank_bound
+  informal: The curvature of a single unit complex pair has vanishing four-dimensional Pfaffian.
+- declaration: LeanGauge.Axial.native_density_limit
+  informal: For independent scalar time and axial profiles differentiable at zero and fixed nonzero
+    time scale, the scaled kinetic-minus-spring difference quotient tends to half the squared time
+    derivative minus six times the squared axial derivative.
+- declaration: LeanGauge.Face.ampere
+  informal: For a nonzero time step the native update gives a staggered Ampère equation with longitudinal,
+    stencil and potential terms.
+- declaration: LeanGauge.Face.source_without_matter
+  informal: A periodic longitudinal texture has effective current minus 912 at the origin despite
+    zero matter.
+- declaration: LeanGauge.Matter.continuity
+  informal: The phase charge and directed wedge flux obey an exact local conservation law for the
+    native centered update.
+- declaration: LeanGauge.Matter.neutral_mismatch
+  informal: On identical uniform layers with chi = (19,0,0) and psi = (0,0,1), both densities vanish
+    yet no constant rescales the routed matter flux to the first face-current component.
+- declaration: LeanGauge.Matter.mismatch_exists
+  informal: For a nonzero time step there is a trajectory on any nonempty closed finite additive grid
+    that excludes every nonzero constant charge identification at every step.
+- declaration: LeanGauge.Matter.paired_obstruction
+  informal: Matching the face and phase currents at the same nonzero scale on a state and its conjugate
+    forces zero response.
+- declaration: LeanMetric.LocalTensor.opticalMetric
+  informal: For aligned nonzero amplitudes r and p, the transverse action polynomial has roots 0 <
+    l < 1 < f. With x = r²/361, the prescribed radius clock and isotropic outer cone determine the
+    unique symmetric tensor diag(-x,l,l,l), where l = x/f. It has a two-sided inverse and excludes
+    the inner null cone.
+- declaration: LeanMetric.LocalTensor.rotatingBackground
+  informal: Nonnegative native loads give an exact aligned homogeneous orbit of the centered C19 update
+    for all sufficiently small steps in a sequence tending to zero.
+- declaration: LeanMetric.LocalTensor.realized
+  informal: For nonzero aligned amplitudes with nonnegative loads and a fixed unit direction, let
+    the positive spatial, scale and temporal parameter sequences a, e and T each tend to zero. Every
+    strict bracket around the fast root f above the slow root l eventually contains a squared modulation
+    parameter with two nonzero coupled amplitudes at the refined spatial symbol and time step T(n)
+    e(n).
+- declaration: LeanMetric.LocalTensor.speedLimit
+  informal: Along a fixed unit direction, if the spatial step a tends to zero, a, e, and T are eventually
+    nonzero, and the squared modulation parameter converges to f, then the squared coordinate phase
+    speed converges to f.
+- declaration: LeanMetric.LocalTensor.vacuumLimit
+  informal: As the squared normalized regulator and matter amplitudes approach one and zero respectively,
+    the optical quadratic form tends pointwise to the flat interval.
+- declaration: LeanDirac.positive_packet_convergence
+  informal: The exact positive packet component approaches the tangent sum under a summable
+    bound and modewise shrinking bands.
+- declaration: LeanMetric.Timing.c19_radar
+  informal: >-
+    For positive clock and load parameters and positive baseline, with a fixed unit
+    direction, vanishing spatial step and eventually nonzero mesh parameters, assume
+    the fast branch limit and the stated eventual round-trip timing law. Then the
+    squared ratio of the clock-calibrated radar range to the baseline tends to the
+    spatial coefficient; the unsquared nonnegative ratio tends to its square root.
+    Source: [pinned optical Metric radar theorem](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/LeanMetric/Synchronization.lean#L96).
 tags:
 - mathematical-physics
 - dirac-operator

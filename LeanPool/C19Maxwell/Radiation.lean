@@ -30,8 +30,10 @@ theorem radial_frequency {d : V} (hd : inner3 d d = 1) {r : ℝ} (hr : 0 < r) :
     rw [h, mul_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 12)]; ring
   nlinarith
 
-/-- Local flux and momentum point along the actual wave vector. The
-normal component of the stress flux equals the energy per volume. -/
+/-- The energy flux and momentum are nonnegative multiples of the propagation direction.
+At positive energy density they point along it, and at zero energy density they vanish.
+The projection of each stress-flux column onto that direction is the energy density times
+the corresponding direction component. -/
 theorem directed_transport {d : V} (hd : inner3 d d = 1) {r : ℝ} (hr : 0 < r)
     (m : Mode (scale r d)) (θ : ℝ) :
     poynting m θ = scale (Real.sqrt 12 * energy m θ) d ∧
@@ -99,7 +101,9 @@ theorem polarized_radiation {d : V} (f : Frame d) {r : ℝ} (hr : 0 < r)
   simp [inner3, hr.ne', ha.ne'] at h
 
 /-- The direction is arbitrary. Even after imposing nonzero optical amplitude,
-the hypotheses are inhabited for every nonzero three-dimensional wave vector. -/
+the hypotheses are inhabited for every nonzero three-dimensional wave vector.
+At nonnegative macroscopic times the readings converge along each positive refinement
+whose rescaled sites and layers approach the observation point. -/
 theorem every_wavevector (k : V) (hk : k ≠ 0)
     (a b : ℝ) (ha : 0 < a) (bound : a ^ 2 + b ^ 2 ≤ 361) :
     ∃ m : Mode k, Radiation m ∧ electric m (Real.pi/2) ≠ 0 ∧

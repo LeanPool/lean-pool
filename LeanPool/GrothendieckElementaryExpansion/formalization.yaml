@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Elementary expansions of Grothendieck coherator models
+  description: For a Grothendieck coherator in the Ara–Henry convention and a boundary-cellular
+    model X, attaching an (n+1)-disk to X along its source n-face gives a weak equivalence.
+    Weak equivalence here means bijections on components and the based homotopy quotients.
+    The development includes globular sets and theories, their presheaf models, dimension
+    cutoffs, boundary lifting, cylinder constructions and the induced homotopy-group
+    isomorphisms.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 55Q05
+  - 18N20
+sources:
+- title: The Grothendieck homotopy hypothesis via elementary expansions
+  id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: adapts
+  note: 'Source revision recorded on import: 25d68c071b4859f800ddbe07a3d51f37830104d2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OAI.Grothendieck.elementary_expansion
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -89,6 +89,9 @@ theorem IsEndpointPair.radicands_pos {c B : ℝ} (h : IsEndpointPair c B) :
   · nlinarith
   · nlinarith [sq_nonneg (4 * c ^ 2 - 2 * c - B)]
 
+private theorem balance_cross_term (a b : ℝ) : (a + b) ^ 2 - a ^ 2 - b ^ 2 = 2 * a * b := by
+  ring
+
 /-- The radical balance equation implies its exact polynomial equation. -/
 theorem IsEndpointPair.endpointBalanceResidual_eq_zero {c B : ℝ}
     (h : IsEndpointPair c B) : endpointBalanceResidual c B = 0 := by
@@ -112,7 +115,7 @@ theorem IsEndpointPair.endpointBalanceResidual_eq_zero {c B : ℝ}
   have hR : A + C = R := by
     simpa only [IsEndpointPair, D, b, A2, C2, A, C, R] using h.2.2.2.2.1
   change (R ^ 2 - A2 - C2) ^ 2 - 4 * A2 * C2 = 0
-  rw [← hA, ← hC, ← hR]
+  rw [← hA, ← hC, ← hR, balance_cross_term]
   ring
 
 /-- The Gram equation says exactly that its residual vanishes. -/
@@ -149,14 +152,32 @@ theorem IsEndpointPair.isEndpointPolynomialPair {c B : ℝ} (h : IsEndpointPair 
     simpa [C] using Real.sqrt_pos.2 hC2
   have hR_eq : A + C = R := by
     simpa only [D, b, A2, C2, A, C, R] using hbalance
-  have hR : 0 < R := by
-    linarith
+  have hR : 0 < R := hR_eq ▸ add_pos hA hC
   have hQ : 0 < R ^ 2 - A2 - C2 := by
-    rw [← hA_sq, ← hC_sq, ← hR_eq]
-    nlinarith [mul_pos hA hC]
+    rw [← hA_sq, ← hC_sq, ← hR_eq, balance_cross_term]
+    exact mul_pos (mul_pos (by norm_num) hA) hC
   dsimp only [IsEndpointPolynomialPair]
   exact ⟨hc_lo, hc_hi, hB_lo, hB_hi, hA2, hC2, hR, hQ,
     h.endpointBalanceResidual_eq_zero, h.endpointGramResidual_eq_zero, hx, hz, hk⟩
+
+private theorem sum_sqrt_eq_of_signed_balance {A C R : ℝ}
+    (hA : 0 ≤ A) (hC : 0 ≤ C) (hR : 0 ≤ R) (hcross : 0 ≤ R ^ 2 - A - C)
+    (hbalance : (R ^ 2 - A - C) ^ 2 - 4 * A * C = 0) :
+    Real.sqrt A + Real.sqrt C = R := by
+  have hA_sq := Real.sq_sqrt hA
+  have hC_sq := Real.sq_sqrt hC
+  have hprod : 0 ≤ 2 * Real.sqrt A * Real.sqrt C :=
+    mul_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
+  have hcross_eq : R ^ 2 - A - C = 2 * Real.sqrt A * Real.sqrt C := by
+    apply (sq_eq_sq₀ hcross hprod).mp
+    calc
+      (R ^ 2 - A - C) ^ 2 = 4 * A * C := sub_eq_zero.mp hbalance
+      _ = (2 * Real.sqrt A * Real.sqrt C) ^ 2 := by
+        rw [mul_pow, mul_pow, hA_sq, hC_sq]
+        norm_num
+  apply (sq_eq_sq₀ (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) hR).mp
+  rw [add_sq, hA_sq, hC_sq, ← hcross_eq]
+  ring
 
 /-- The sign conditions in the polynomial system undo both squaring steps. -/
 theorem isEndpointPair_of_isEndpointPolynomialPair {c B : ℝ}
@@ -165,8 +186,6 @@ theorem isEndpointPair_of_isEndpointPolynomialPair {c B : ℝ}
   let b := (2 * B - 3 * c ^ 2 + 2 * c - 1) / (c + 1)
   let A2 := (B ^ 2 - 1) / 2
   let C2 := (B ^ 2 + D ^ 2) / 2 - c ^ 2
-  let A := Real.sqrt A2
-  let C := Real.sqrt C2
   let R := 3 * c * b + c ^ 2 - 1
   let x := (5 - B ^ 2) / 4
   let z := (1 + 4 * b ^ 2 - D ^ 2) / 4
@@ -181,22 +200,8 @@ theorem isEndpointPair_of_isEndpointPolynomialPair {c B : ℝ}
   change x < 0 at hx
   change z < 0 at hz
   change k - x * z < 0 at hk
-  have hA_sq : A ^ 2 = A2 := by
-    simpa [A] using Real.sq_sqrt hA2.le
-  have hC_sq : C ^ 2 = C2 := by
-    simpa [C] using Real.sq_sqrt hC2.le
-  have hA : 0 < A := by
-    simpa [A] using Real.sqrt_pos.2 hA2
-  have hC : 0 < C := by
-    simpa [C] using Real.sqrt_pos.2 hC2
-  have hbalance' : (R ^ 2 - A2 - C2) ^ 2 - 4 * A2 * C2 = 0 := by
-    change endpointBalanceResidual c B = 0
-    exact hbalance
-  have hQ_eq : R ^ 2 - A2 - C2 = 2 * A * C := by
-    rw [← hA_sq, ← hC_sq] at hbalance' hQ
-    nlinarith [mul_pos hA hC]
-  have hR_eq : A + C = R := by
-    nlinarith [hQ_eq, hA_sq, hC_sq]
+  have hR_eq : Real.sqrt A2 + Real.sqrt C2 = R :=
+    sum_sqrt_eq_of_signed_balance hA2.le hC2.le hR.le hQ.le hbalance
   have hgram' :
       (k - x * z) ^ 2 = (1 - x ^ 2) * (b ^ 2 - z ^ 2) := by
     apply sub_eq_zero.mp

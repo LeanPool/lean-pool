@@ -6,6 +6,8 @@ Authors: Rémy Degenne
 -- Lean Pool port: project-qualified imports and Lean Pool style.
 -- Modified 2026-10-31 by the KLS formalization project: Lean/Mathlib v4.35.0 replacements
 -- of deprecated names (identifier-only); see vendor/port.patch.
+-- Modified 2026-12-23 in Lean Pool: `IsPreBrownianReal.exists_continuous_modification` is renamed
+-- `exists_holder_modification`, so that it no longer clashes with Tau Ceti's lemma of that name.
 module
 
 public import LeanPool.KLS.BrownianMotion.Auxiliary.HasLaw
@@ -227,7 +229,7 @@ lemma IsPreBrownianReal.isAEKolmogorovProcess {n : ℕ} (hn : 0 < n) (h : IsPreB
 
 /-- If `X` is a pre-Brownian process then there exists a modification of `X` which is measurable
 and locally β-Hölder for `0 < β < 1/2` (and thus continuous). See `IsPreBrownianReal.mk`. -/
-lemma IsPreBrownianReal.exists_continuous_modification (h : IsPreBrownianReal X P) :
+lemma IsPreBrownianReal.exists_holder_modification (h : IsPreBrownianReal X P) :
     ∃ Y : ℝ≥0 → Ω → ℝ, (∀ t, Measurable (Y t)) ∧ (∀ t, Y t =ᵐ[P] X t)
       ∧ ∀ ω t (β : ℝ≥0) (_ : 0 < β) (_ : β < ⨆ n, (((n + 2 : ℕ) : ℝ) - 1) / (2 * (n + 2 : ℕ))),
         ∃ U ∈ 𝓝 t, ∃ C, HolderOnWith C β (Y · ω) U :=
@@ -238,12 +240,12 @@ lemma IsPreBrownianReal.exists_continuous_modification (h : IsPreBrownianReal X 
 
 /-- If `h : IsPreBrownianReal X P`, then `h.mk X` is a continuous modification of `X`. -/
 protected noncomputable def IsPreBrownianReal.mk (X) (h : IsPreBrownianReal X P) : ℝ≥0 → Ω → ℝ :=
-  h.exists_continuous_modification.choose
+  h.exists_holder_modification.choose
 
 lemma IsPreBrownianReal.memHolder_mk (h : IsPreBrownianReal X P) (ω : Ω) (t : ℝ≥0) (β : ℝ≥0)
     (hβ_pos : 0 < β) (hβ_lt : β < 2⁻¹) :
     ∃ U ∈ 𝓝 t, ∃ C, HolderOnWith C β (h.mk X · ω) U := by
-  convert h.exists_continuous_modification.choose_spec.2.2 ω t β hβ_pos ?_
+  convert h.exists_holder_modification.choose_spec.2.2 ω t β hβ_pos ?_
   · rfl
   suffices ⨆ n, (((n + 2 : ℕ) : ℝ) - 1) / (2 * (n + 2 : ℕ)) = 2⁻¹ by rw [this]; norm_cast
   refine iSup_eq_of_forall_le_of_tendsto (F := Filter.atTop) (fun n ↦ ?_) ?_
@@ -266,11 +268,11 @@ lemma IsPreBrownianReal.memHolder_mk (h : IsPreBrownianReal X P) (ω : Ω) (t : 
 @[fun_prop]
 lemma IsPreBrownianReal.measurable_mk (h : IsPreBrownianReal X P) (t : ℝ≥0) :
     Measurable (h.mk X t) :=
-  h.exists_continuous_modification.choose_spec.1 t
+  h.exists_holder_modification.choose_spec.1 t
 
 lemma IsPreBrownianReal.mk_ae_eq (h : IsPreBrownianReal X P) (t : ℝ≥0) :
     h.mk X t =ᵐ[P] X t :=
-  h.exists_continuous_modification.choose_spec.2.1 t
+  h.exists_holder_modification.choose_spec.2.1 t
 
 lemma IsPreBrownianReal.continuous_mk (h : IsPreBrownianReal X P) (ω : Ω) :
     Continuous (h.mk X · ω) := by

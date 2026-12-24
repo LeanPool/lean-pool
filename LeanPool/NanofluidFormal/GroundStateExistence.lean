@@ -300,24 +300,26 @@ theorem sol_close (hε : 0 ≤ ε) {μ₀ μ T MF M₀ : ℝ} (hT : 0 ≤ T)
     have h1 : 2 * a * b ≤ a ^ 2 + b ^ 2 := two_mul_le_add_sq a b
     have h2 : -(2 * ε * μ * (a * b)) ≤ ε * |μ| * (a ^ 2 + b ^ 2) := by
       have hab : |2 * (a * b)| ≤ a ^ 2 + b ^ 2 := by
-        rw [abs_le]; constructor <;> nlinarith [sq_nonneg (a + b), sq_nonneg (a - b)]
-      have := neg_abs_le (ε * μ * (2 * (a * b)))
-      rw [abs_mul, abs_mul, abs_of_nonneg hε] at this
-      nlinarith [mul_le_mul_of_nonneg_left hab (mul_nonneg hε (abs_nonneg μ))]
+        rw [abs_mul, abs_of_nonneg two_pos.le, abs_mul, ← sq_abs a, ← sq_abs b]
+        simpa only [mul_assoc] using two_mul_le_add_sq |a| |b|
+      have hsign := neg_abs_le (ε * μ * (2 * (a * b)))
+      rw [abs_mul, abs_mul, abs_of_nonneg hε] at hsign
+      linarith only [hsign, mul_le_mul_of_nonneg_left hab (mul_nonneg hε (abs_nonneg μ))]
     have h3 : -(2 * ε * F t * b ^ 2) ≤ 2 * ε * MF * b ^ 2 := by
-      have := neg_abs_le (F t)
-      nlinarith [mul_nonneg (mul_nonneg hε (sq_nonneg b)) (by linarith : 0 ≤ MF + F t)]
+      have hFsum : 0 ≤ MF + F t := by linarith only [hMFt, neg_abs_le (F t)]
+      linarith only [mul_nonneg (mul_nonneg hε (sq_nonneg b)) hFsum]
     have h4 : -(2 * (ε * (μ - μ₀) * H₀ t) * b) ≤ κ ^ 2 + b ^ 2 := by
       set c := ε * (μ - μ₀) * H₀ t
       have hc2 : c ^ 2 ≤ κ ^ 2 := by
         rw [← sq_abs c]; exact pow_le_pow_left₀ (abs_nonneg _) hκt 2
-      nlinarith [sq_nonneg (c + b)]
+      change -(2 * c * b) ≤ κ ^ 2 + b ^ 2
+      linarith only [hc2, sq_nonneg (c + b)]
     have hE : E t = a ^ 2 + b ^ 2 := rfl
-    have h5 : 0 ≤ a ^ 2 + 2 * ε * MF * a ^ 2 := by
-      have := mul_nonneg (mul_nonneg (mul_nonneg two_pos.le hε) hMF0) (sq_nonneg a)
-      nlinarith [sq_nonneg a]
+    have h5 : 0 ≤ a ^ 2 + 2 * ε * MF * a ^ 2 :=
+      add_nonneg (sq_nonneg a)
+        (mul_nonneg (mul_nonneg (mul_nonneg two_pos.le hε) hMF0) (sq_nonneg a))
     rw [e, hE, hC]
-    linarith [h1, h2, h3, h4, h5]
+    linarith only [h1, h2, h3, h4, h5]
   -- Grönwall: `E e^{-Ct} - κ² t` is antitone
   set g : ℝ → ℝ := fun t => E t * exp (-(C * t)) - κ ^ 2 * t with hg
   have hgd : ∀ t ∈ Icc 0 T, HasDerivWithinAt g
@@ -385,27 +387,28 @@ theorem dsol_close (hFc : ContinuousOn F (Ici 0)) (hε : 0 ≤ ε) (μ₁ : ℝ)
   have hb := sol_close hε hT h₁ h (by rw [h0, h₁0]) (by rw [h1, h₁1])
     (fun t ht => (Real.norm_eq_abs _ ▸ hMF t ht).trans (le_abs_self _))
     (fun t ht => (Real.norm_eq_abs _ ▸ hM₀ t ht).trans (le_abs_self _)) t ht
-  have hC : 2 + ε * |μ| + 2 * ε * |MF| ≤ C₁ := by rw [hC₁]; nlinarith
+  have hC : 2 + ε * |μ| + 2 * ε * |MF| ≤ C₁ := by
+    rw [hC₁]
+    exact add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left hμabs hε)) le_rfl
   have hbound : (ε * |μ - μ₁| * |M₀|) ^ 2 * T * exp ((2 + ε * |μ| + 2 * ε * |MF|) * T) ≤
       |μ - μ₁| ^ 2 * K := by
     rw [hK]
-    have := exp_le_exp.mpr (mul_le_mul_of_nonneg_right hC hT)
+    have hexp := exp_le_exp.mpr (mul_le_mul_of_nonneg_right hC hT)
     have e : (ε * |μ - μ₁| * |M₀|) ^ 2 = |μ - μ₁| ^ 2 * (ε * |M₀|) ^ 2 := by ring
     rw [e]
-    have : 0 ≤ |μ - μ₁| ^ 2 * (ε * |M₀|) ^ 2 * T := by positivity
-    nlinarith
+    linarith only [mul_le_mul_of_nonneg_left hexp
+      (mul_nonneg (mul_nonneg (sq_nonneg (|μ - μ₁|)) (sq_nonneg (ε * |M₀|))) hT)]
   have hsmall : |μ - μ₁| ^ 2 * K ≤ η ^ 2 := by
-    have h1' : |μ - μ₁| ^ 2 ≤ (η / (K + 1)) ^ 2 :=
-      pow_le_pow_left₀ (abs_nonneg _) hμ2.le 2
-    have h2' : (η / (K + 1)) ^ 2 * K ≤ η ^ 2 := by
-      rw [div_pow, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-      nlinarith [sq_nonneg η, sq_nonneg K]
-    nlinarith
+    have hsquared := pow_le_pow_left₀ (abs_nonneg _) hμ2.le 2
+    refine (mul_le_mul_of_nonneg_right hsquared hK0).trans ?_
+    rw [div_pow, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+    have hKsq : K ≤ (K + 1) ^ 2 := by linarith only [hK0, sq_nonneg K]
+    exact mul_le_mul_of_nonneg_left hKsq (sq_nonneg η)
   have hE := hb.trans (hbound.trans hsmall)
   have hsq : ∀ z : ℝ, z ^ 2 ≤ η ^ 2 → |z| ≤ η := fun z hz => by
     rw [← Real.sqrt_sq_eq_abs, ← Real.sqrt_sq hη.le]; exact Real.sqrt_le_sqrt hz
-  exact ⟨hsq _ (by nlinarith [sq_nonneg ((dsol F ε μ).2 t - (dsol F ε μ₁).2 t)]),
-    hsq _ (by nlinarith [sq_nonneg ((dsol F ε μ).1 t - (dsol F ε μ₁).1 t)])⟩
+  exact ⟨hsq _ (le_trans (le_add_of_nonneg_right (sq_nonneg _)) hE),
+    hsq _ (le_trans (le_add_of_nonneg_left (sq_nonneg _)) hE)⟩
 
 /-! ### Oscillation for large `μ`, none for `μ ≤ 0` -/
 

@@ -9,19 +9,34 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
+public import LeanPool.C19Maxwell.Balance
+public import LeanPool.C19Maxwell.Maxwell
+public import LeanPool.C19Maxwell.Medium
 public import LeanPool.C19Maxwell.Radiation
+public import LeanPool.C19Maxwell.Selection
+public import LeanPool.C19Maxwell.ScalarPacket
 
 /-!
-# Polarized vacuum Maxwell waves and their energy and momentum on C19
+# C19 Maxwell waves, summable packets and local balance laws
 
-Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/8ba1c40fa36fa88d01a8c658680f2f33d920c64f
+Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/880d86a25bf6af6e7746e4ba72f451f371d12b4a
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell`,
   `LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields`, `LeanEinstein.Wave.every_wavevector`,
-  `LeanEinstein.Wave.directed_transport`, `LeanEinstein.Wave.energy_limit`
+  `LeanEinstein.Wave.directed_transport`, `LeanEinstein.Wave.energy_limit`,
+  `MaxwellPackets.Series.compatible`, `MaxwellPackets.Balance.gap`
 Tags: mathematical-physics, maxwell-equations, waves, continuum-limit
 MSC: 78A25, 35L05
+-/
+
+/-! ## Extension
+
+For summable transverse amplitudes, free evolution is equivalent to a
+pointwise condition on the intermediate layers. Regularity and domination
+control the Maxwell limit and sampled observables. Two crossing waves
+give an exact counterexample to a pointwise energy identification.
+The comparison concerns local diagnostics and implies no loss of energy.
 -/
 
 /-

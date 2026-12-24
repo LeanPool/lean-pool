@@ -1,0 +1,47 @@
+slug: bbl-wealth
+title: Nonstationarity and growth in the Benhabib–Bisin–Luo wealth model
+summary: >-
+  Proves that wealth grows almost surely and that the Benhabib–Bisin–Luo
+  dynamics admit no stationary wealth distribution under the explosive-type
+  hypothesis and a measurable optimal bequest rule. It also proves the
+  spectral growth formula for mean wealth and concentration of relative
+  wealth, and develops the finite-chain Poisson equation and ergodic theorem.
+branch: mathematical economics
+entry_module: LeanPool.BBLWealth
+authors:
+  - Alexis Akira Toda
+source:
+  title: The Estimated Benhabib-Bisin-Luo Model Has No Stationary Wealth Distribution
+  arxiv: '2612.29086'
+  github_repo: alexisakira/BBL-lean
+  commit: f4f821850156143ea9b523378f3431f5a2ceb331
+  announcement_url: https://arxiv.org/abs/2612.29086
+  announcement_date: '2026-12-17'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: Upstream credits Claude Opus 5.5 on every mathematical source commit. Alexis Akira Toda authored the paper and directed the formalization.
+main_declarations:
+  - BBL.Economy.Assumptions.theorem_1
+  - BBL.Economy.Assumptions.theorem_2
+main_results:
+  - declaration: BBL.Economy.Assumptions.theorem_1
+    informal: In the common-lifetime model with an explosive self-transitioning type, there is no stationary wealth distribution and the almost-sure log growth rate is strictly positive.
+    source_ref: Theorem 1 and equation (8)
+  - declaration: BBL.Economy.Assumptions.theorem_2
+    informal: >-
+      Under Theorem 1's hypotheses, with strictly positive integrable initial wealth,
+      heterogeneous returns, and positive self-transition probabilities, mean wealth
+      has a strictly higher asymptotic log growth rate than individual wealth almost
+      surely. For every fraction p strictly between zero and one, the supremum of
+      wealth shares held by measurable groups of population share at most p tends to one.
+    source_ref: Theorem 2 and the top-share conclusion of its proof
+tags:
+  - wealth-distribution
+  - finite-markov-chains
+  - ergodic-theory
+  - perron-frobenius
+msc:
+  - 91B70
+  - 60J10
+  - 15B51

@@ -49,7 +49,7 @@ def c19IntegerWeight (direction : C19Neighbor) : ℤ :=
 
 theorem c19_weight_is_integer_weight (direction : C19Neighbor) :
     c19Weight direction = (c19IntegerWeight direction : ℝ) := by
-  unfold c19Weight c19IntegerWeight
+  unfold c19Weight LeanDirac.c19Weight c19IntegerWeight
   split <;> norm_num
 
 /-- Weighted sum of the offsets along one coordinate axis. -/

@@ -15,6 +15,7 @@ public import LeanPool.GrothendieckVanishing.CohomologyAPI
 public import LeanPool.GrothendieckVanishing.CohomologyCalculus
 public import LeanPool.GrothendieckVanishing.CohomologyConnectingMaps
 public import LeanPool.GrothendieckVanishing.CohomologyFoundations
+public import LeanPool.GrothendieckVanishing.CohomologySectionIso
 public import LeanPool.GrothendieckVanishing.CohomologyVanishing
 public import LeanPool.GrothendieckVanishing.ConstantSheafFlasque
 public import LeanPool.GrothendieckVanishing.FinitelyGeneratedDiagrams

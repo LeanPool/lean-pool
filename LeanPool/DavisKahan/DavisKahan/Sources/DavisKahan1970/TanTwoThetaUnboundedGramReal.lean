@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Claude Opus 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.Sources.DavisKahan1970.TanTwoThetaUnboundedGramMiddle
@@ -300,19 +302,18 @@ def complexifyBoundedCutoff (Ω : TauCeti.BoundedCutoff A U τ) :
         rwa [mul_pow] at this
       rw [← sq_le_sq₀ (norm_nonneg _) (mul_nonneg hτ (norm_nonneg _)), mul_pow, hsplit,
         hwsq, mul_add]
-      linarith
+      exact add_le_add s1 s2
     · have hzre : Ω.toProj (re v) = 0 := by
         by_contra hne
         have hpos : 0 < ‖Ω.toProj (re v)‖ := norm_pos_iff.2 hne
-        nlinarith [h1, norm_nonneg (A ⟨Ω.toProj (re v), hdre⟩)]
+        exact (not_lt_of_ge ((norm_nonneg _).trans h1)) (mul_neg_of_neg_of_pos hτ hpos)
       have hzim : Ω.toProj (im v) = 0 := by
         by_contra hne
         have hpos : 0 < ‖Ω.toProj (im v)‖ := norm_pos_iff.2 hne
-        nlinarith [h2, norm_nonneg (A ⟨Ω.toProj (im v), hdim⟩)]
+        exact (not_lt_of_ge ((norm_nonneg _).trans h2)) (mul_neg_of_neg_of_pos hτ hpos)
       have hw0 : w = 0 := by
         have hsq : ‖w‖ ^ 2 = 0 := by rw [hwsq, hzre, hzim]; simp
-        have hn : ‖w‖ = 0 := by nlinarith [norm_nonneg w]
-        exact norm_eq_zero.mp hn
+        exact norm_eq_zero.mp ((pow_eq_zero_iff (Nat.succ_ne_zero 1)).mp hsq)
       have hdomzero : (⟨w, hmem⟩ : (TauCeti.LinearPMap.complexifyReal A).domain) = 0 :=
         Subtype.ext hw0
       rw [hdomzero, (TauCeti.LinearPMap.complexifyReal A).map_zero, ← hwdef, hw0]

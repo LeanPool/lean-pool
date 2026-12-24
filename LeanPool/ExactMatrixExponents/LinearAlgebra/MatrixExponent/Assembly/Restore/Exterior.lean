@@ -708,9 +708,9 @@ theorem queries (hw : 3 ≤ w) (ht : Access F w P (m + d) v z)
   have move := Window.reads_net hw ht (fun X : I => A.rows X.raw) (fun X => X.q.core.reciprocal) cap
   have stop := Computes.of_map (L := P) (x := fun X : I => gathered A X.raw)
     (Map.circuit hw (spread_net A N r s)) (fun _ => rfl)
-  have done := (start.comp (keep.par (scan.par move))).comp stop
-  simp only [one_mul] at done
-  exact done
+  have neighbours := keep.par_unweighted_left (scan.par_unweighted_left move)
+  have read := start.comp_unweighted_left neighbours
+  exact read.comp_unweighted_right stop
 
 end MatrixMultiplicationAllFields.MatrixExponent.Assembly.Restore
 end
@@ -882,9 +882,7 @@ theorem control :
   have finish := Computes.of_map (A := RawReply A N r s) (B := (result A N r s u).format) (L
     := P) (x := fun X : I => (D.nav X.raw.1, X.respond))
     (Map.circuit hw (render_circuit A N r s u)) (fun X => X.rendered)
-  have run := (start.comp go).comp finish
-  simp only [one_mul] at run
-  exact run
+  exact (start.comp_unweighted_left go).comp_unweighted_right finish
 
 end MatrixMultiplicationAllFields.MatrixExponent.Assembly.Restore
 end

@@ -3,12 +3,11 @@ title: The Last Exception for Two-Colour Rado Numbers
 summary: >-
   Determines the exact last exception c*(k) for the 2-colour Rado number R(c, k)
   of x + y + c = kz for every integer k ≥ 3, where c*(k) = k(k² + k − 4)/2 for odd k
-  and k(k² − 2)/2 for even k. Proves both halves unconditionally in pure core Lean 4
+  and k(k² − 2)/2 for even k. Proves the upper range and exact boundary value in pure core Lean 4
   (zero Mathlib imports): (1) an original reflection proof (x ↦ N + 1 − x) combined with
   Martinelli and Schaal's lower bound showing R(c, k) = LB(c, k) for every valid c > c*(k)
-  (k odd or c even), and (2) an explicit boundary colouring avoiding monochromatic
-  solutions on [1, LB(c*(k), k)]. Finite existence of R(c*(k), k) is left outside
-  the formalization. As a corollary, the project characterizes the
+  (k odd or c even), and (2) a boundary colouring and a reflection argument showing
+  R(c*(k), k) = LB(c*(k), k) + 1. As a corollary, the project characterizes the
   cutoff ν(k) and settles the Kim–Song–Hwang (2023) conjecture ν(5) = 66.
 branch: extremal combinatorics and Ramsey theory
 entry_module: LeanPool.RadoNumbersLastException
@@ -40,7 +39,6 @@ main_results:
     every 2-colouring of [1, LB(c, k)] has a monochromatic solution of x + y + c = kz while
     some 2-colouring of [1, LB(c, k) − 1] has none, and (2) some 2-colouring of
     [1, LB(c*(k), k)] has no monochromatic solution of x + y + c*(k) = kz.
-    Finite existence of R(c*(k), k) is left outside the formalization.
 - declaration: RadoNu.rado_eq_LB
   informal: >-
     For every k ≥ 3 and every valid c > c*(k), the 2-colour Rado number R(c, k)
@@ -58,6 +56,10 @@ main_results:
   informal: >-
     Settles the Kim–Song–Hwang (2023) conjecture ν(5) = 66: R(c, 5) = LB(c, 5) for
     all c ≥ 66, and fails for c = 65.
+- declaration: RadoNu.boundary_value
+  informal: >-
+    For every k ≥ 3, the 2-colour Rado number at the last exception c*(k) equals
+    LB(c*(k), k) + 1.
 - declaration: RadoNu.rado_last_exception_rado
   informal: >-
     Restates the both-halves characterization using IsRado and Forced, including

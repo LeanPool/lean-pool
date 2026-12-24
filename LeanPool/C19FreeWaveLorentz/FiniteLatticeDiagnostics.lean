@@ -137,7 +137,7 @@ frequency by a separate time discretization error. -/
 theorem centered_frequency_error (dt θ frequencySq : ℝ) (hdt : dt ≠ 0)
     (hθ : |θ| ≤ 1) (hphase : 2 * (1 - Real.cos θ) = dt ^ 2 * frequencySq) :
     |(θ / dt) ^ 2 - frequencySq| ≤ (5 / 48 : ℝ) * θ ^ 4 / dt ^ 2 := by
-  have b := LeanDirac.cosine_phase_error_bound θ (|θ|/2) (by positivity)
+  have b := LeanDirac.cosine_phase_error_bound θ (|θ|/2)
     (by ring_nf; exact le_rfl) (by linarith)
   have ha : |θ|^4 = θ ^ 4 := by
     calc

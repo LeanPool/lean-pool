@@ -681,6 +681,7 @@ public import LeanPool.Freely290.Candidate22Delta468BUniversal
 public import LeanPool.Freely290.Candidate22Delta468Gap10Definitions
 public import LeanPool.Freely290.Candidate22Delta468Gap10Initial
 public import LeanPool.Freely290.Candidate22Delta468Gap10PaletteCheck
+public import LeanPool.Freely290.Candidate22Delta468Gap10Replay
 public import LeanPool.Freely290.Candidate22Delta468Gap10ResidueData
 public import LeanPool.Freely290.Candidate22Delta468Gap10Tail
 public import LeanPool.Freely290.Candidate22Delta468Gap10Universal
@@ -3435,6 +3436,7 @@ public import LeanPool.Freely290.DeterminantThreeTernary
 public import LeanPool.Freely290.DeterminantTwentySixEvenTernary
 public import LeanPool.Freely290.DeterminantTwentyTwoEvenTernary
 public import LeanPool.Freely290.DeterminantTwentyTwoEvenValues
+public import LeanPool.Freely290.DiagonalResidueReplay
 public import LeanPool.Freely290.DiscriminantBitCover
 public import LeanPool.Freely290.DisjunctivePeriodicShiftTail
 public import LeanPool.Freely290.DivisibleCyclicNormCover
@@ -4261,6 +4263,7 @@ public import LeanPool.Freely290.MultiplierRationalPeriodicTail
 public import LeanPool.Freely290.NathansonDeterminant
 public import LeanPool.Freely290.NaturalShiftCase
 public import LeanPool.Freely290.NaturalShortcutPeriodicSources
+public import LeanPool.Freely290.NeighborWitnessReplay
 public import LeanPool.Freely290.NineteenMaskMultiple
 public import LeanPool.Freely290.NineteenMaskMultipleData
 public import LeanPool.Freely290.NineteenMaskMultipleWords000
@@ -4393,6 +4396,7 @@ public import LeanPool.Freely290.OneTwoFiveSeed
 public import LeanPool.Freely290.OneTwoFiveTail
 public import LeanPool.Freely290.OneTwoFiveTheorem
 public import LeanPool.Freely290.OneTwoFour
+public import LeanPool.Freely290.OneTwoFourBasisReplay
 public import LeanPool.Freely290.OneTwoFourCrossThirtyOneCandidate
 public import LeanPool.Freely290.OneTwoFourCrossThirtyOneTail
 public import LeanPool.Freely290.OneTwoFourCrossThirtyOneTheorem
@@ -4406,6 +4410,7 @@ public import LeanPool.Freely290.OneTwoSixTail
 public import LeanPool.Freely290.OneTwoTen
 public import LeanPool.Freely290.OneTwoTenTail
 public import LeanPool.Freely290.OneTwoThree
+public import LeanPool.Freely290.OneTwoThreeBasisReplay
 public import LeanPool.Freely290.OneTwoThreeCrossEscalation
 public import LeanPool.Freely290.OneTwoThreeCrossEscalationCore
 public import LeanPool.Freely290.OneTwoThreeCrossEscalationRepresentatives
@@ -4549,6 +4554,7 @@ public import LeanPool.Freely290.RegularTernarySharperTail
 public import LeanPool.Freely290.RegularTernaryTail
 public import LeanPool.Freely290.RegularTernaryTheorem
 public import LeanPool.Freely290.ResidueBinaryShiftMask
+public import LeanPool.Freely290.ResidueGridReplay
 public import LeanPool.Freely290.ScaledOneOneThreeNeighbor
 public import LeanPool.Freely290.ScaledPeriodicResidueInitialCertificate
 public import LeanPool.Freely290.ScaledPeriodicResidueInitialRows
@@ -4746,6 +4752,7 @@ public import LeanPool.Freely290.SharedBinaryWindowBasisR8
 public import LeanPool.Freely290.SharedWindowSquareExceptions
 public import LeanPool.Freely290.ShiftMaskWindowBound
 public import LeanPool.Freely290.ShortRegularInitial
+public import LeanPool.Freely290.SignedBasisReplay
 public import LeanPool.Freely290.SmallObstructions
 public import LeanPool.Freely290.SparseNaturalShiftInitial
 public import LeanPool.Freely290.SplitPrime26Depth16D3
@@ -4900,6 +4907,7 @@ public import LeanPool.Freely290.TernaryEscalation
 public import LeanPool.Freely290.TernaryGramSix
 public import LeanPool.Freely290.TernaryReduction
 public import LeanPool.Freely290.TernarySubformCover
+public import LeanPool.Freely290.TernaryTruantReplay
 public import LeanPool.Freely290.TernaryUniversalBranches
 public import LeanPool.Freely290.ThreeFreelySeeds
 public import LeanPool.Freely290.ThreeSquaresChamber

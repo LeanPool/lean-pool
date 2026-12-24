@@ -57,7 +57,8 @@ def IsOntoLatticeIsomorphism {X : Type u} {Y : Type v}
 def NormsEquivalentOnFVL (p q : Exponent) (E : Type u)
     [NormedAddCommGroup E] [NormedSpace ℝ E] : Prop :=
   ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ v : FVL E,
-    c * ‖ofFVL p v‖ ≤ ‖ofFVL q v‖ ∧ ‖ofFVL q v‖ ≤ C * ‖ofFVL p v‖
+    c * ‖ofFVL p (E := E) v‖ ≤ ‖ofFVL q (E := E) v‖ ∧
+      ‖ofFVL q (E := E) v‖ ≤ C * ‖ofFVL p (E := E) v‖
 
 /-- The eight conditions of Theorem 5.1, in the paper’s order:
 
@@ -209,7 +210,7 @@ theorem cross_parameter_inclusion [CompleteSpace E] (p q : Exponent)
     rintro ⟨c, C, hc, _, hnorm⟩
     apply (inclusion_surjective_iff_boundedBelow hpq.le).mpr
     refine ⟨c, hc, fun f => ?_⟩
-    exact (denseRange_ofFVL p).induction_on f
+    exact (denseRange_ofFVL p (E := E)).induction_on f
       (isClosed_le (continuous_const.mul continuous_norm) J.toContinuousLinearMap.continuous.norm)
       (fun v => by simpa only [inclusion_ofFVL] using (hnorm v).1)
   tfae_have 3 → 5 := inclusion_qConvex_of_surjective hpq.le

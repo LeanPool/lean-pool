@@ -1,6 +1,13 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
-public import LeanPool.C19Core.Differential
+public import LeanPool.LatticeDiracDerivation.Core.Differential
+public import LeanPool.LatticeDiracDerivation.Core.VariationalTools
 public import LeanPool.GlobalPhaseNoether.NoetherTheorem
 
 /-! Canonical momentum identities for real coordinate directions. -/
@@ -37,32 +44,13 @@ def chiCanonicalMomentum (B : ℝ) (v direction : Velocity Site) : ℝ :=
 def canonicalKineticMomentum (B : ℝ) (v direction : Velocity Site) : ℝ :=
   psiCanonicalMomentum v direction + chiCanonicalMomentum B v direction
 
-theorem kinetic_velocity_hasDerivAt_canonical
-    (B : ℝ) (v direction : Velocity Site) :
-    HasDerivAt
-      (fun eps : ℝ => LeanDirac.kinetic B (velocityLineCanonical v direction eps))
-      (canonicalKineticMomentum B v direction) 0 := by
-  have hp := HasDerivAt.fun_sum (u := Finset.univ)
-    (fun site _ => density_quadratic_line_hasDerivAt
-      (v.psiDot site) (direction.psiDot site) c3Zero)
-  have hc := HasDerivAt.fun_sum (u := Finset.univ)
-    (fun site _ => density_quadratic_line_hasDerivAt
-      (v.chiDot site) (direction.chiDot site) c3Zero)
-  have h := (hp.div_const 2).add ((hc.const_mul B).div_const 2)
-  convert h using 1
-  · funext eps
-    simp [LeanDirac.kinetic, velocityLineCanonical, c3Line, c3QuadraticLine]
-  · unfold canonicalKineticMomentum psiCanonicalMomentum chiCanonicalMomentum
-    simp_rw [← Finset.mul_sum]
-    ring
-
 theorem canonical_momentum_is_kinetic_directional_derivative
     (B : ℝ) (v direction : Velocity Site) :
     HasDerivAt
       (fun eps : ℝ => LeanDirac.kinetic B (velocityLineCanonical v direction eps))
       (canonicalKineticMomentum B v direction) 0 :=
-  kinetic_velocity_hasDerivAt_canonical B v direction
+  Stage1Native.kinetic_velocity_hasDerivAt B
+    ⟨v.psiDot, v.chiDot⟩ ⟨direction.psiDot, direction.chiDot⟩
 
 end
 end LeanNoether
-

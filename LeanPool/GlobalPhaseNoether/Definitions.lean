@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
-import LeanPool.C19Core.SubstrateAction
-import LeanPool.C19Core.C19Geometry
-public import LeanPool.C19Core.Foundation
-public import LeanPool.C19Core.SubstrateAction
-public import LeanPool.C19Core.C19Geometry
+public import LeanPool.LatticeDiracDerivation.Core.Foundation
+public import LeanPool.LatticeDiracDerivation.Core.SubstrateAction
+public import LeanPool.LatticeDiracDerivation.Core.C19Geometry
 
 /-! # Coordinate and action interfaces
 
@@ -104,4 +108,3 @@ theorem dot_sum [Fintype I] (x : Coordinate I) (a b : ℝ) :
 
 end
 end LeanNoether
-

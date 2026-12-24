@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.Definitions
@@ -54,15 +60,13 @@ theorem noether_current_derivative
   exact h
 
 theorem noether_current_conserved
-    (p xi _pDot _xiDot : ℝ → Coordinate I)
-    (hdiff : Differentiable ℝ (fun s => canonicalPair (p s) (xi s)))
+    (p xi : ℝ → Coordinate I)
     (hderiv : ∀ t, HasDerivAt (fun s => canonicalPair (p s) (xi s)) 0 t) :
     ∀ s t, canonicalPair (p s) (xi s) = canonicalPair (p t) (xi t) := by
   intro s t
-  apply is_const_of_deriv_eq_zero hdiff
+  apply is_const_of_deriv_eq_zero (fun u => (hderiv u).differentiableAt)
   intro u
   exact (hderiv u).deriv
 
 end
 end LeanNoether
-

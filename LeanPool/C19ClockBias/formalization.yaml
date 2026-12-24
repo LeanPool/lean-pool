@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Material clock reconstruction and opposite inference errors on a C19 lattice
+  description: Three material intensities and two coherent sum intensities recover
+    the radial source in a transverse C19 history. A finite-region balance characterizes
+    the integrated error relative to forward site energy. Equal readings can give
+    opposite errors even after spatial summation. For compact initial data the full
+    error cannot stay uniformly positive forever. At release in the aligned family,
+    the inferred central source cancels against the inferred source on the neighboring
+    shell.
+    For a compact perturbation starting with flat axial data, a static
+    regional estimate changes sign and exceeds positive regional forward
+    energy by a factor between 49034 and 49035 at layer 37 for sufficiently
+    small positive amplitudes.
+    Opposite errors persist at sufficiently small positive launch scales for both signs
+    of the preparation, uniformly for fractional period errors bounded by a fixed
+    multiple of the scale.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 39A12
+  - 65M06
+sources:
+- title: Opposite inference errors under timing perturbations
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/LeanDarkMatterDerivation/ClockTolerance.lean#L156
+  relationship: other
+- title: A transient regional overestimate at layer 37
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
+  relationship: other
+  note: V3 regional inference theorem. The separate optical probes are outside this port.
+- title: Material reconstruction and finite-region bounds for transient C19 source
+    inference
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/34b308e4577e994d96ac55c60df7e257d4cfa790/DYNAMIC_INFERENCE.md
+  relationship: other
+  note: V2 transverse reconstruction, signed balance, pulse and persistence theorems.
+- title: Local clock inference in a freely evolving C19 lattice, V1
+  id: https://github.com/gpartin/LeanDarkMatterDerivation/blob/ff3e89c54ff99c53441060fed1d428f45a967e46/README.md
+  relationship: other
+  note: Original proof, calibration and critical controls.
+related_formalizations:
+- name: C19FieldSectors
+  id: https://github.com/LeanPool/lean-pool/tree/8e17d7e0f497f44a5a005787ff083a8399373cf2/LeanPool/C19FieldSectors
+  relationship: other
+- name: LatticeDiracDerivation
+  id: https://github.com/LeanPool/lean-pool/tree/8e17d7e0f497f44a5a005787ff083a8399373cf2/LeanPool/LatticeDiracDerivation
+  relationship: other
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Dent.Inference.scalar_read
+  - declaration: Dent.Inference.material_window
+  - declaration: Dent.Inference.scalar_witness
+  - declaration: Dent.Inference.zero_tail
+  - declaration: Dent.Dynamic.clocks
+  - declaration: Dent.Dynamic.audit
+  - declaration: Dent.Dynamic.local_balance
+  - declaration: Dent.Dynamic.criterion
+  - declaration: Dent.Dynamic.opposite
+  - declaration: Dent.Dynamic.no_floor
+  - declaration: Dent.Transient.compact_bias
+  - declaration: Dent.Inference.Timing.opposite
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the research and selected the framework. AI produced
+    most of the proofs and the port.
+review:
+  status: Local review
+  notes: The estimates compare a radial readout with native forward energy. The persistence
+    bound covers full spatial support. Gravitational mass and halo formation remain
+    open.

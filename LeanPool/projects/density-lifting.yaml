@@ -1,0 +1,41 @@
+slug: density-lifting
+title: Failure of weak density-lifting invariance with an uncountable subgroup
+summary: Answers Problem 3.26 of Das, Ghosh, and Aziz by constructing an arithmetic sequence whose canonical
+  block sequence statistically characterizes an uncountable subset of the circle, despite failure of weak density-lifting
+  invariance. The development characterizes failure of weak density-lifting invariance by growth of the block
+  starts and constructs an injective Cantor-series map on divergent null-lift sets.
+branch: topological algebra
+entry_module: LeanPool.DensityLifting
+authors:
+- Linh V. H. Le
+source:
+  title: Weak Density-Lifting Invariance, Mesoscopic Blocks, and Uncountable Statistically Characterized Subgroups
+  url: https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326/blob/0cb712a6b386d5cb1a8cdd29a1b706413676c2e7/RESEARCH_NOTE.pdf
+  arxiv: 2501.13626v2
+  github_repo: linh-math-proofs/das-ghosh-aziz-2501-13626-q326
+  commit: 0cb712a6b386d5cb1a8cdd29a1b706413676c2e7
+  announcement_url: https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326/commit/02a3ea37dc83be46d316e54987ff972dbc0ff431
+  announcement_date: '2026-12-08T19:47:20Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream manifest credits language models with most of the Lean formalization.
+main_declarations:
+- DasGhoshAziz2501Q326.exists_not_weaklyDLI_uncountable
+- DasGhoshAziz2501Q326.not_mainStatement
+main_results:
+- declaration: DasGhoshAziz2501Q326.exists_not_weaklyDLI_uncountable
+  informal: There exists an arithmetic sequence that fails weak density-lifting invariance whose canonical
+    block sequence statistically characterizes an uncountable subset of the circle.
+  source_ref: Le, pinned research note, Theorems 1 and 2, restricted to the Lean injection and uncountability.
+- declaration: DasGhoshAziz2501Q326.not_mainStatement
+  informal: The universal countability claim of Problem 3.26 is false.
+  source_ref: Das, Ghosh, and Aziz, Section 3, Problem 3.26. The counterexample is in Theorem 2 of the pinned research note.
+tags:
+- statistical-convergence
+- circle-group
+- asymptotic-density
+msc:
+- 22B05
+- 11B05
+- 40A05

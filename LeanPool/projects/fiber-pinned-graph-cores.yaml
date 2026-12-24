@@ -1,0 +1,53 @@
+slug: fiber-pinned-graph-cores
+title: Fiber-pinned counterexamples to closure of graph cores under direct product
+summary: Disproves Conjecture 3 of Okrasa and Rzążewski. The direct product of two finite, connected,
+  directly indecomposable, homomorphically incomparable graph cores can fail to be a core. The fiber-pinning
+  construction works from any finite connected triangle-free simple graph with no proper three-coloring.
+  Starting from the Grötzsch graph gives factors with 3 and at most 34 vertices.
+branch: combinatorics
+entry_module: LeanPool.FiberPinnedGraphCores
+authors:
+- Linh V. H. Le
+source:
+  title: Disproof of Conjecture 3 of Okrasa and Rzążewski via Fiber-Pinned Direct Products
+  url: https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores/blob/a847b1e9dcbe3a70571a31174a8ac39929babb91/RESEARCH_NOTE.pdf
+  github_repo: linh-math-proofs/okrasa-rzazewski-product-cores
+  commit: a847b1e9dcbe3a70571a31174a8ac39929babb91
+  announcement_url: https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores/commit/c703125c22a83746a34d546e1b16b50638dcf6ef
+  announcement_date: '2026-12-05T23:24:22Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Linh V. H. Le's upstream manifest credits Gemini with most of the proof and
+  prose and names Gemini and Claude for AI-assisted proof search and Lean formalization.
+main_declarations:
+- OkrasaRzazewski1906.productCoreConjecture_false
+- OkrasaRzazewski1906.theorem_fiberPinned_counterexample
+- OkrasaRzazewski1906.corollary_grotzsch_counterexample
+- OkrasaRzazewski1906.indecomposable_of_core_deg_le_three
+main_results:
+- declaration: OkrasaRzazewski1906.productCoreConjecture_false
+  informal: There exist finite connected directly indecomposable homomorphically incomparable cores
+    whose direct product fails to be a core.
+  source_ref: Le, Corollary 2. The conjecture is stated in Okrasa and Rzążewski, arXiv:1906.08371v3, §5.
+- declaration: OkrasaRzazewski1906.theorem_fiberPinned_counterexample
+  informal: From a finite connected triangle-free simple graph without a proper three-coloring and a chosen
+    vertex, the construction gives a counterexample with first factor K₃ and second factor of order
+    at most three times the original order plus one.
+  source_ref: Existential consequence of Le's Theorem 1. The proof chooses a core of the specified fiber-pinned extension.
+- declaration: OkrasaRzazewski1906.corollary_grotzsch_counterexample
+  informal: The Grötzsch graph gives a counterexample whose factors have 3 and at most 34 vertices.
+  source_ref: Le, Corollary 2, for the Grötzsch specialization and the vertex bound.
+- declaration: OkrasaRzazewski1906.indecomposable_of_core_deg_le_three
+  informal: A finite connected non-2-colorable simple graph core with a vertex of degree at most three
+    is directly indecomposable.
+  source_ref: Le, Lemma 3, for the low-degree direct indecomposability criterion.
+tags:
+- graph-homomorphisms
+- graph-cores
+- direct-products
+- graph-coloring
+msc:
+- 05C15
+- 05C60
+- 05C76

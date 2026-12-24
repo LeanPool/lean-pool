@@ -58,7 +58,8 @@ theorem curl_chain {f : ℝ → V} {θ : ℝ} {y : V}
     dt k f θ = scale (-freq k) y := by
   have g (a j) : gradient k f θ a j = y j * k a := partial_chain (h j) (k a)
   refine ⟨?_,?_,?_⟩
-  · funext j; fin_cases j <;> simp [curl, spin, cross3, g] <;> ring
+  · exact congrArg antisymmetricComponents (funext fun a => funext fun j =>
+      (g a j).trans (mul_comm (y j) (k a)))
   · simp only [divergence, g, inner3]; ring
   · funext j; exact (partial_chain (h j) _).trans (mul_comm _ _)
 
@@ -110,7 +111,7 @@ theorem vacuum (θ : ℝ) : MaxwellAt k (electric m) (magnetic m) θ := by
   · unfold inner3 scale
     unfold inner3 at p
     linear_combination freq k * p
-  · intro j; fin_cases j <;> simp [scale, cross3] <;> ring
+  · intro j; fin_cases j <;> simp [scale, cross3, antisymmetricComponents] <;> ring
   · intro j
     rw [triple, p]
     unfold scale

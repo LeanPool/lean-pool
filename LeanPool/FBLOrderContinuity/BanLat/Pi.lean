@@ -110,3 +110,15 @@ instance instBanachLattice [∀ i, BanachLattice (X i)] :
     BanachLattice (PiLp p X) where
 
 end PiLp
+
+
+namespace PiLp
+
+/-- Assemble a finite family of real-valued operators into an operator with the ℓᵖ norm. -/
+noncomputable def ofFamily {p : ℝ≥0∞} {ι E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (φ : ι → E →L[ℝ] ℝ) :
+    E →L[ℝ] PiLp p (fun _ : ι => ℝ) :=
+  (PiLp.continuousLinearEquiv p ℝ (fun _ : ι => ℝ)).symm.toContinuousLinearMap.comp
+    (ContinuousLinearMap.pi φ)
+
+end PiLp

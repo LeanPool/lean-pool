@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.GlobalConservation
@@ -22,9 +28,11 @@ analogue of the first spatial moment of a continuity equation.  It is the
 strongest translation statement available without asserting a continuum
 stress-energy tensor or a physical ruler calibration. -/
 
+/-- The first moment of the site charge with respect to a prescribed scalar position. -/
 def chargeMoment (position charge : Site → ℝ) : ℝ :=
   ∑ site, position site * charge site
 
+/-- The directed current moment that weights each edge by its target minus source position. -/
 def positionBondMoment (geometry : C19Lattice Site) (state : State Site)
     (position : Site → ℝ) : ℝ :=
   ∑ edge : C19Edge Site,
@@ -39,13 +47,8 @@ theorem weighted_sourceFlux_eq_source_moment
       ∑ edge : C19Edge Site,
         position (c19Bond geometry edge).source *
           c19BondCurrent geometry state edge := by
-  classical
-  unfold sourceFlux
-  simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro edge hedge
-  simp
+  exact sum_weighted_endpointFlux geometry state (fun edge => (c19Bond geometry edge).source)
+    position
 
 theorem weighted_targetFlux_eq_target_moment
     (geometry : C19Lattice Site) (state : State Site)
@@ -54,13 +57,8 @@ theorem weighted_targetFlux_eq_target_moment
       ∑ edge : C19Edge Site,
         position (c19Bond geometry edge).target *
           c19BondCurrent geometry state edge := by
-  classical
-  unfold targetFlux
-  simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro edge hedge
-  simp
+  exact sum_weighted_endpointFlux geometry state (fun edge => (c19Bond geometry edge).target)
+    position
 
 theorem weighted_divergence_eq_neg_positionBondMoment
     (geometry : C19Lattice Site) (state : State Site)
@@ -109,4 +107,3 @@ theorem charge_moment_update_balance
 
 end
 end LeanNoether
-

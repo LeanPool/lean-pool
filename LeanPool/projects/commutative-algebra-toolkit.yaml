@@ -24,6 +24,18 @@ summary: A collection of general results in commutative algebra and neighbouring
   from a projective semimodule P with an additive commutative group structure to a semimodule X
   with an additive commutative monoid structure admit an explicit four-shear automorphism of
   P × P when they have equal ranges. Precomposing (g, 0) with this automorphism gives (h, 0).
+  In an associative ring in which the prime p vanishes, Jacobson's formula expresses
+  (a + b)^p as a^p + b^p plus a sum of Lie polynomials s_i(a, b); for derivations of a
+  commutative algebra of characteristic p, it gives (D + D')^p = D^p + D'^p + Σ s_i(D, D')
+  as derivations. For a connection ∇ on a module over a commutative ring of
+  characteristic p, the p-curvature ψ(D) = (∇_D)^p − ∇_(D^p) is linear over the ring,
+  satisfies ψ(f D) = f^p ψ(D) by Hochschild's formula, and is additive in D when ∇ is
+  integrable. For an integrable connection and a finite family of pairwise commuting derivations
+  D_i with D_i^p = 0 and coordinates D_i x_j = δ_ij, the p-curvature vanishes along the chosen
+  derivations exactly when their common horizontal sections span the module. This is the
+  algebraic spanning criterion related to Katz's Theorem 5.1. Over a local ring, a complex
+  P₁ → P₂ → P₃ with P₂ finite and P₃ finite free that is exact at the special fibre stays
+  exact after tensoring with any module, and splits at P₂ when P₂ is also free.
 branch: commutative algebra
 entry_module: LeanPool.CommutativeAlgebraToolkit
 authors:
@@ -52,6 +64,17 @@ main_declarations:
 - Unimodular.ker_sum_zmod
 - Unimodular.ker_sum_field
 - LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
+- JacobsonFormula.add_pow_eq_add_sum_lieTerm
+- Derivation.powChar_add
+- IsLocalRing.exact_lTensor_of_exact_lTensor_residueField
+- IsLocalRing.exists_isCompl_of_exact_lTensor_residueField
+- HochschildFormula.mul_pow_char
+- Derivation.powChar_smul
+- Connection.pCurvature_apply_smul
+- Connection.pCurvature_smul
+- Connection.pCurvature_add
+- Connection.span_horizontal_eq_top_iff
+- Connection.pCurvature_eq_zero_iff_span_horizontal_eq_top
 main_results:
 - declaration: Polynomial.intValuedBasis
   informal: The binomial polynomials X choose n, for n ≥ 0, form a basis over ℤ of the
@@ -136,6 +159,66 @@ main_results:
     g B = h and h C = g, the composite of the four shears carries (g ∘ pr₁) to (h ∘ pr₁).
   source_ref: GrothendieckArchivesProofs comp_fourStep, adapting the four block operations in the
     proof of Lemma 2.1.
+- declaration: JacobsonFormula.add_pow_eq_add_sum_lieTerm
+  informal: Let p be a prime and R an associative ring in which p = 0. For a and b in R,
+    (a + b)^p = a^p + b^p + Σ_{i=1}^{p-1} s_i(a, b), where i s_i(a, b) is the coefficient of
+    t^(i-1) in ad(t a + b)^(p-1)(a); each s_i(a, b) is a Lie polynomial in a and b.
+  source_ref: N. Jacobson, Lie algebras, Interscience (1962), Chapter V, Section 7.
+- declaration: Derivation.powChar_add
+  informal: For derivations D and D' of a commutative algebra A of prime characteristic p,
+    the p-th powers D^p, D'^p and (D + D')^p are derivations, and
+    (D + D')^p = D^p + D'^p + Σ_{i=1}^{p-1} s_i(D, D'), the s_i computed with the bracket of
+    derivations.
+  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math.
+    IHÉS 39 (1970), equations (5.0.2) and (5.2.6) (https://numdam.org/item/10.1007/BF02684688.pdf).
+    The Lean result extends the closure
+    under p-th iteration and the sum formula from derivations on a smooth scheme over
+    a characteristic-p base to derivations of arbitrary commutative algebras of
+    characteristic p.
+- declaration: IsLocalRing.exact_lTensor_of_exact_lTensor_residueField
+  informal: Let R be a local ring with residue field k and P₁ → P₂ → P₃ a complex of
+    R-modules with P₂ finite and P₃ finite free. If k ⊗ P₁ → k ⊗ P₂ → k ⊗ P₃ is exact, then
+    M ⊗ P₁ → M ⊗ P₂ → M ⊗ P₃ is exact for every R-module M.
+- declaration: IsLocalRing.exists_isCompl_of_exact_lTensor_residueField
+  informal: Under the same hypotheses with P₂ also finite free, P₂ = I ⊕ J with I = f(P₁),
+    I and J free, f a split surjection onto I and g restricted to J a split injection.
+  source_ref: F. Alderliefste, hexagon:2612.04459v2, Lemma 2.2
+    (https://hexagonmath.org/2612.04459v2), AI-produced and not checked by a person.
+- declaration: HochschildFormula.mul_pow_char
+  informal: Let A be a commutative ring of prime characteristic p with a derivation D, and let
+    S be a ring map from A to a ring R and N an element of R with N S(c) = S(c) N + S(D c)
+    for all c. Then (S(f) N)^p = S(f^p) N^p + S((f D)^(p-1)(f)) N for every f in A.
+  source_ref: G. Hochschild, "Simple algebras with purely inseparable splitting fields of
+    exponent 1", Trans. Amer. Math. Soc. 79 (1955), 477–489, Lemma 1; N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), (5.2).
+- declaration: Derivation.powChar_smul
+  informal: For a derivation D and an element f of a commutative ring of prime characteristic
+    p, (f D)^p = f^p D^p + ((f D)^(p-1)(f)) D as derivations.
+  source_ref: G. Hochschild, Trans. Amer. Math. Soc. 79 (1955), Lemma 1.
+- declaration: Connection.pCurvature_apply_smul
+  informal: For a connection ∇ on a module M over a commutative ring A of prime characteristic
+    p and a derivation D of A, the p-curvature ψ(D) = (∇_D)^p − ∇_(D^p) is A-linear.
+  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Proposition 5.2.
+- declaration: Connection.pCurvature_smul
+  informal: For a connection ∇ on a module over a commutative ring A of prime characteristic
+    p, ψ(f D) = f^p ψ(D) for every f in A and every derivation D.
+  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Proposition 5.2.
+- declaration: Connection.pCurvature_add
+  informal: For an integrable connection ∇ (∇_[D, D'] = [∇_D, ∇_D']) on a module over a
+    commutative ring of prime characteristic p, ψ(D + D') = ψ(D) + ψ(D').
+  source_ref: N. Katz, "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Proposition 5.2.
+- declaration: Connection.span_horizontal_eq_top_iff
+  informal: Let A be a commutative ring of prime characteristic p, D_i (i in a finite type)
+    derivations of A with D_i^p = 0 and elements x_j with D_i x_j = δ_ij, and N_i pairwise
+    commuting connections along D_i on an A-module M. Then N_i^p = 0 for all i if and only if
+    the elements m with N_i m = 0 for all i span M over A.
+  source_ref: Algebraic spanning criterion related to the local proof of N. Katz,
+    "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Theorem 5.1.
+- declaration: Connection.pCurvature_eq_zero_iff_span_horizontal_eq_top
+  informal: Under the same hypotheses on the D_i and x_j, with the D_i pairwise commuting, an
+    integrable connection ∇ on M has ψ(D_i) = 0 for all i if and only if the sections killed
+    by every ∇_(D_i) span M over A.
+  source_ref: Algebraic spanning criterion related to the local proof of N. Katz,
+    "Nilpotent connections and the monodromy theorem", Publ. Math. IHÉS 39 (1970), Theorem 5.1.
 tags:
 - commutative-algebra
 - integer-valued-polynomials
@@ -150,3 +233,7 @@ msc:
 - 13A50
 - 20F05
 - 13C10
+- 17B50
+- 12H05
+- 14F10
+- 13H99

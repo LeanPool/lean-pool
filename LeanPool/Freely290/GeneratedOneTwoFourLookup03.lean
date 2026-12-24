@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.OneTwoFourEscalationRepresentatives
+import LeanPool.Freely290.OneTwoFourBasisReplay
 
 /-! # Checked signed 124 substitutions for first coordinate index 3
 -/
@@ -17,6 +18,8 @@ public import LeanPool.Freely290.OneTwoFourEscalationRepresentatives
 @[expose] public section
 
 namespace Freely290
+
+open scoped OneTwoFourBasisReplay
 
 /-- The one two four upgrade lookup 03 00 table for finite certificate replay. -/
 def oneTwoFourUpgradeLookup03At00 : Fin 29 → (Fin 765 × Fin 8) :=

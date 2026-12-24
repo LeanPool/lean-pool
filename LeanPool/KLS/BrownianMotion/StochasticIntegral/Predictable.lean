@@ -6,6 +6,8 @@ Authors: Kexing Ying, Greg Neustroev, Shehzad Hathi
 -- Lean Pool port: project-qualified imports and Lean Pool style.
 -- Modified 2026-10-27 by the KLS formalization project: update deprecated aliases and
 -- proof-local bindings for warning-free Lean v4.33.0 builds; see vendor/port.patch.
+-- Modified 2026-12-23 in Lean Pool: unused copies of `IsStronglyPredictable.mul` and
+-- `Filtration.predictable_le_prod` removed; Tau Ceti provides both.
 
 module
 
@@ -71,14 +73,6 @@ lemma IsStronglyPredictable.const {ι E : Type*} [Preorder ι] [OrderBot ι]
     IsStronglyPredictable 𝓕 (fun _ _ ↦ c : ι → Ω → E) := by
   unfold IsStronglyPredictable
   fun_prop
-
-@[to_additive (attr := to_fun)]
-lemma IsStronglyPredictable.mul [Mul E] [ContinuousMul E]
-    {mΩ : MeasurableSpace Ω} {𝓕 : Filtration ι mΩ} {X Y : ι → Ω → E}
-    (hX : IsStronglyPredictable 𝓕 X) (hY : IsStronglyPredictable 𝓕 Y) :
-    IsStronglyPredictable 𝓕 (X * Y) := by
-  unfold IsStronglyPredictable at hX hY ⊢
-  exact hX.mul hY
 
 @[to_additive (attr := to_fun)]
 lemma IsStronglyPredictable.inv [Inv E] [ContinuousInv E]
@@ -436,15 +430,5 @@ lemma isSetSemiring_predictableRectangles (𝓕 : Filtration ι m) :
         ext ⟨t, ω⟩
         simp only [Set.mem_sdiff, Set.mem_prod, Set.mem_Ioc, Set.mem_union, R₁, R₂, R₃]
         grind
-
-/-- The predictable σ-algebra is a sub-σ-algebra of the product σ-algebra. -/
-lemma predictable_le_prod {T : Type*} [LinearOrder T] [TopologicalSpace T] [OrderBot T]
-    [OrderTopology T] [MeasurableSpace T] [BorelSpace T] (𝓕 : Filtration T m) :
-    𝓕.predictable ≤ Prod.instMeasurableSpace := by
-  unfold Filtration.predictable
-  apply MeasurableSpace.generateFrom_le
-  rintro s (⟨A, hA, rfl⟩ | ⟨i, A, hA, rfl⟩)
-  · exact (measurableSet_singleton _).prod (𝓕.le _ _ hA)
-  · exact measurableSet_Ioi.prod (𝓕.le _ _ hA)
 
 end MeasureTheory.Filtration

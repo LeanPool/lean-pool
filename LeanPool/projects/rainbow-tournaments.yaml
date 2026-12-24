@@ -1,0 +1,43 @@
+slug: rainbow-tournaments
+title: Rainbow-connected tournaments without Hamilton transversals
+summary: Disproves the conjecture in Section 5 of Chakraborti, Kim, Lee, and Seo. For each n ≥ 7 there
+  is a color-indexed family of n tournaments on the same n vertices, with repetitions allowed, which has
+  rainbow directed paths between every distinct ordered pair but admits no transversal Hamilton cycle.
+  The proof removes loops from rainbow walks and analyzes the two possible color matchings across the
+  cuts of an explicit family of tournament orientations.
+branch: extremal graph theory
+entry_module: LeanPool.RainbowTournaments
+authors:
+- Linh V. H. Le
+source:
+  title: Strongly rainbow-connected tournament systems without a transversal Hamilton cycle
+  url: https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/blob/448013ba31fce57abc47eee8cce50e60c49015f5/NOTE.pdf
+  github_repo: linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected
+  commit: 448013ba31fce57abc47eee8cce50e60c49015f5
+  announcement_url: https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/commit/cbff36faed4aeff356cfc845b0912f47ccbac6e9
+  announcement_date: '2026-12-08T03:53:52Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream formalization metadata credits Claude and Gemini for agent-assisted
+  Lean proof development.
+main_declarations:
+- RainbowTournaments.counterexample
+- RainbowTournaments.not_conjecture
+main_results:
+- declaration: RainbowTournaments.counterexample
+  informal: For every n ≥ 7, there is a family indexed by Fin n of tournaments on Fin n that is strongly
+    rainbow-connected and has no transversal directed Hamilton cycle.
+  source_ref: Le’s pinned note, Theorem 1, combining the connectivity and cut arguments.
+- declaration: RainbowTournaments.not_conjecture
+  informal: There is no eventual threshold guaranteeing a transversal directed Hamilton cycle for every
+    strongly rainbow-connected family of n tournaments on n vertices.
+  source_ref: Chakraborti, Kim, Lee, and Seo, Section 5, with the negative answer in Le’s Theorem 1.
+tags:
+- tournaments
+- rainbow-paths
+- hamilton-cycles
+msc:
+- 05C20
+- 05C38
+- 05C70

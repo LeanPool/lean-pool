@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.Candidate28Rational118Core
+import LeanPool.Freely290.DiagonalResidueReplay
 
 /-! # Generated candidate 28 rational 118 piece 00 selectors 17
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 
 namespace Freely290
+
+open scoped DiagonalResidueReplay
 
 /-- The finite choice of a certified representation in the candidate 28 rational 118 piece 00
 selector 6 a 02 table.

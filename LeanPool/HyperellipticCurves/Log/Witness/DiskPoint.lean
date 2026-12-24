@@ -6,12 +6,12 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Log.Charts.PhiChart
 public import LeanPool.HyperellipticCurves.Log.Witness.DiskWitness
 
 import LeanPool.HyperellipticCurves.ForMathlib.PowerSeries
-import LeanPool.HyperellipticCurves.Series.HenselRoot
 
 /-!
 # The auxiliary point of a residue disk (`lem:global-generic`, per-disk half over `O`)
@@ -82,7 +82,8 @@ theorem exists_isPipelineCerts_phi (hf : f.Monic) (hu : uτ.Monic) (hdvdτ : uτ
     movingPair_dvd hsep hm hb hfa h2 hyQ
   have hd₃ : phiU₃ a xQ ∣ phiV₃ xQ yQ m₀ ^ 2 - f.map PowerSeries.C :=
     map_dvd_sq_sub _ (pair_dvd (neg_sub xQ a ▸ hsep.neg) hm₀ hyQ (by rwa [neg_pow_two]))
-  refine exists_isPipelineCerts_powerSeries (hf.map _) hu₁ (hu.map _) hu₃ hd₁
+  refine exists_isPipelineCerts_powerSeries
+    (D := phiConfig f a b xQ yQ m m₀ uτ vτ) (hf.map _) hu₁ (hu.map _) hu₃ hd₁
     (map_dvd_sq_sub _ hdvdτ) hd₃ d' ?_
   rwa [map_C_map_seriesResidue, phiConfig_map_seriesResidue]
 
@@ -250,8 +251,11 @@ theorem exists_isPipelineCerts_phi_weierstrass (hf : f.Monic) (hdeg : 0 < f.natD
   have hd₃ : phiU₃ ω xQ ∣ phiV₃ xQ yQ m₀ ^ 2 - f.map PowerSeries.C :=
     map_dvd_sq_sub _ (pair_dvd (neg_sub xQ ω ▸ hsep.neg) hm₀ hyQ
       (by rw [neg_zero, zero_pow two_ne_zero]; exact hω.symm))
-  refine exists_isPipelineCerts_powerSeries (hf.map _)
-    ((monic_X_sub_C _).mul (monic_X_sub_C _)) (hu.map _) hu₃ hd₁
+  let configuration :=
+    diskConfig ((X - C (weierstrassSeries hf hdeg hω hωu)) * (X - C (PowerSeries.C xQ)))
+      (pairV (weierstrassSeries hf hdeg hω hωu) PowerSeries.X m) ω xQ yQ m₀ uτ vτ
+  refine exists_isPipelineCerts_powerSeries (D := configuration)
+    (hf.map _) ((monic_X_sub_C _).mul (monic_X_sub_C _)) (hu.map _) hu₃ hd₁
     (map_dvd_sq_sub _ hdvdτ) hd₃ d' ?_
   have hres : seriesResidue O (weierstrassSeries hf hdeg hω hωu) = residue O ω := by
     rw [seriesResidue_apply, constantCoeff_weierstrassSeries]
@@ -263,11 +267,9 @@ theorem exists_isPipelineCerts_phi_weierstrass (hf : f.Monic) (hdeg : 0 < f.natD
   have hV₁ : (pairV (weierstrassSeries hf hdeg hω hωu) PowerSeries.X m).map (seriesResidue O)
       = (pairV ω 0 (PowerSeries.constantCoeff m)).map (residue O) := by
     rw [pairV_map, pairV_map, hres, seriesResidue_X, seriesResidue_apply, map_zero]
-  have hcfg : (diskConfig ((X - C (weierstrassSeries hf hdeg hω hωu)) * (X - C (PowerSeries.C xQ)))
-        (pairV (weierstrassSeries hf hdeg hω hωu) PowerSeries.X m) ω xQ yQ m₀ uτ vτ).map
-        (seriesResidue O)
+  have hcfg : configuration.map (seriesResidue O)
       = (diskCenterConfig ω 0 xQ yQ (PowerSeries.constantCoeff m) m₀ uτ vτ).map (residue O) := by
-    simp only [PipelineData.map, diskConfig, diskCenterConfig, hU₁, hV₁,
+    simp only [configuration, PipelineData.map, diskConfig, diskCenterConfig, hU₁, hV₁,
       map_C_map_seriesResidue, phiU₃, phiV₃]
   rwa [map_C_map_seriesResidue, hcfg]
 

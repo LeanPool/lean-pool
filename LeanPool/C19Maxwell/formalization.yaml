@@ -1,13 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: Polarized vacuum Maxwell waves and their energy and momentum on C19
-  description: Constructs freely evolving vacuum plane waves for every nonzero spatial wave vector.
-    For prepared transverse polarizations, differences measured on integer sites and time layers
-    converge to fields satisfying all four vacuum Maxwell equations and local energy and momentum
-    conservation. The native energy limit accounts for both quadratures. Exact staggered Maxwell
-    laws are retained for the original axial launch. Charged sources and unrestricted superpositions
-    are outside this result.
+  name: C19 Maxwell waves, summable packets and local balance laws
+  description: Constructs freely evolving vacuum plane waves for every nonzero spatial wave vector
+    and admissible transverse semiaxes. At nonnegative macroscopic times the electric and magnetic
+    readings converge along positive scales tending to zero when the rescaled integer sites and time
+    layers approach the observation point. The limiting fields satisfy the four vacuum Maxwell equations
+    and local energy and momentum conservation. The native energy limit accounts for both quadratures.
+    The original axial launch satisfies exact staggered Maxwell laws.
+    For summable transverse amplitudes, free evolution is equivalent to a
+    pointwise condition on the intermediate layers. Regularity and domination
+    control the Maxwell limit and sampled observables. Two crossing waves
+    give an exact counterexample to a pointwise energy identification.
+    The comparison concerns local diagnostics and implies no loss of energy.
   authors:
   - G. D. Partin
   license: MIT
@@ -16,6 +21,10 @@ classification:
   - 78A25
   - 35L05
 sources:
+- title: C19 Maxwell waves, summable packets and local balance laws
+  id: https://github.com/gpartin/LeanMaxwellDerivation/tree/880d86a25bf6af6e7746e4ba72f451f371d12b4a
+  relationship: other
+  note: Source snapshot for this extension. Earlier ports retain their own provenance.
 - title: LeanMaxwellDerivation
   id: https://github.com/gpartin/LeanMaxwellDerivation/tree/8ba1c40fa36fa88d01a8c658680f2f33d920c64f
   relationship: other
@@ -38,12 +47,14 @@ status:
   - declaration: LeanEinstein.Wave.every_wavevector
   - declaration: LeanEinstein.Wave.directed_transport
   - declaration: LeanEinstein.Wave.energy_limit
+  - declaration: MaxwellPackets.Series.compatible
+  - declaration: MaxwellPackets.Balance.gap
 automation:
   methods:
   - method: other
   notes: G. D. Partin directed the research. AI assistants produced the Lean proofs and this port.
     The axial proofs retain the reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
-    The additional arbitrary-direction results are proposed for review.
+    The packet and balance extensions are proposed for review.
 review:
   status: Local verification
-  notes: The accepted axial results are preserved. The expanded project awaits Lean Pool review.
+  notes: The extension awaits review.

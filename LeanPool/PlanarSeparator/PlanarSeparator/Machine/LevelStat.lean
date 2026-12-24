@@ -103,7 +103,7 @@ theorem lstat_exec (L : ℕ → ℕ) (c : Config) (hc : WordsBounded W c) (hL : 
   obtain ⟨c₁, k₁, e₁, hI₁⟩ : ∃ c₁ k₁, Exec P W (block [.copyN 74 100, .copyN 122 100]) c c₁ k₁ ∧
       (WordsBounded W c₁ ∧ Lay n m c₁ ∧ c₁.output = c.output ∧ c₁.nmem = c.nmem ∧
       c₁.nreg 74 = 0 ∧ c₁.nreg 122 = 0 ∧ k₁ = 2) := by
-    exec_block
+    exec_known_block
     exact ⟨‹_›, hL.of fun r h1 _ => by
       config_simp; simp only [upd_apply]; split_ifs <;> omega,
       rfl, rfl, by config_simp; exact hL.r100, by config_simp; exact hL.r100, rfl⟩
@@ -148,7 +148,7 @@ theorem lstat_exec (L : ℕ → ℕ) (c : Config) (hc : WordsBounded W c) (hL : 
       have hlci' : lcF L (i + 1) (L i) = lcF L i (L i) + 1 := by
         simp [lcF, range_add_one, filter_insert]
       unfold lsBody
-      exec_block
+      exec_known_block
       all_goals try (config_simp; (try simp only [r1, r2, r3, r4]); omega)
       refine ⟨⟨‹_›, Lay.of ⟨a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15,
         a16, a17, a18, a19, a20, a21⟩ fun r h1 h2 => by
@@ -209,7 +209,7 @@ theorem median_exec (hn : 1 ≤ n) (lw : ℕ → ℕ) (Wt : ℕ) (c : Config)
     have r1 : c.nmem (c.nreg 117 + c.nreg 100) = lw 0 := by rw [a17, a0]; exact hlw 0 (by omega)
     have h0 := hlwl 0 hn
     simp only [mTest, List.cons_append, List.nil_append]
-    exec_block
+    exec_known_block
     all_goals try (config_simp; (try simp only [r1]); omega)
     refine ⟨by dsimp only [I]; exact ⟨‹_›, rfl, rfl,
       fun r h1 h2 => by
@@ -238,7 +238,7 @@ theorem median_exec (hn : 1 ≤ n) (lw : ℕ → ℕ) (Wt : ℕ) (c : Config)
       rw [sum_range_succ] at hs
       have hr117 : c'.nreg 117 = 13 * m + 5 * n := by rw [hr 117 (by omega) (by omega), a17]
       simp only [mTest, List.cons_append, List.nil_append]
-      exec_block
+      exec_known_block
       all_goals try (config_simp; (try simp only [r1, r2]); omega)
       refine ⟨by dsimp only [I]; exact ⟨‹_›, by exact hm, by exact ho,
         fun r h1 h2 => by
@@ -275,7 +275,7 @@ theorem sqrtL_exec (c : Config) (hc : WordsBounded W c) (hL : Lay n m c) :
     c'.nreg 81 = (c'.nreg 124 + 1) * (c'.nreg 124 + 1) ∧ c'.nreg 82 = n + 1
   obtain ⟨c₁, k₁, e₁, hI₁, rfl⟩ : ∃ c₁ k₁, Exec P W (block [.copyN 124 100, .copyN 81 101,
       .addN 82 104 101]) c c₁ k₁ ∧ I c₁ ∧ k₁ = 3 := by
-    exec_block
+    exec_known_block
     · config_simp; omega
     refine ⟨by dsimp only [I]; exact ⟨‹_›, rfl, rfl,
       fun r h1 h2 => by simp only [upd_apply]; split_ifs <;> omega,
@@ -292,7 +292,7 @@ theorem sqrtL_exec (c : Config) (hc : WordsBounded W c) (hL : Lay n m c) :
       have hsq' : (t + 1 + 1) * (t + 1 + 1) = (t + 1) * (t + 1) + 2 * (t + 1) + 1 := by
         simp only [Nat.add_mul, Nat.mul_add]; omega
       have htn : t + 1 ≤ n := le_trans (Nat.le_mul_self _) hsq
-      exec_block
+      exec_known_block
       · omega
       · config_simp; omega
       · config_simp; rw [g101, ht]; omega
@@ -385,7 +385,7 @@ theorem findJ_exec (lc : ℕ → ℕ) (l₁ : ℕ) (hl₁ : l₁ ≤ n) (c : Con
       (block [.addN 83 124 101, .divN 85 104 83, .copyN 125 100]) c c₁ k₁ ∧ WordsBounded W c₁ ∧
       c₁.nmem = c.nmem ∧ c₁.output = c.output ∧ (∀ r, 100 ≤ r → r ≠ 125 → c₁.nreg r = c.nreg r) ∧
       c₁.nreg 85 = n / (Nat.sqrt n + 1) ∧ c₁.nreg 125 = 0 ∧ k₁ = 3 := by
-    exec_block
+    exec_known_block
     · omega
     exact ⟨‹_›, rfl, rfl, fun r h1 h2 => by
       config_simp; simp only [upd_apply]; split_ifs <;> omega,
@@ -422,7 +422,7 @@ theorem findJ_exec (lc : ℕ → ℕ) (l₁ : ℕ) (hl₁ : l₁ ≤ n) (c : Con
       · refine spec_ifLtN_false (by rw [g123]; exact hlt) ?_
         have r1 : c'.nmem (c'.nreg 118 + (c'.nreg 123 - c'.nreg 125)) = lc (l₁ - c'.nreg 125) := by
           rw [hm, g118, g123]; exact hlc _ (by omega)
-        exec_block
+        exec_known_block
         · config_simp; rw [g118]; omega
         refine ⟨⟨‹_›, by config_simp; exact hm, by config_simp; exact ho,
           fun r h1 h2 => by
@@ -471,7 +471,7 @@ theorem findJ'_exec (lc : ℕ → ℕ) (l₁ : ℕ) (hl₁ : l₁ ≤ n) (c : Co
           lc (l₁ + 1 + c'.nreg 126) := by
         rw [hm, g118, g123, g101]; exact hlc _ (by omega)
       unfold cntJ'
-      exec_block
+      exec_known_block
       all_goals try (config_simp; omega)
       refine ⟨⟨‹_›, by config_simp; exact hm, by config_simp; exact ho,
         fun r h1 h2 => by

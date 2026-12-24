@@ -12,6 +12,6 @@ the permission granted by that license.
 
 module  -- shake: keep-all
 
-public import LeanPool.C19Core.C19Geometry
+public import LeanPool.LatticeDiracDerivation.Core.C19Geometry
 
 /-! Compatibility import for clients of the original module. -/

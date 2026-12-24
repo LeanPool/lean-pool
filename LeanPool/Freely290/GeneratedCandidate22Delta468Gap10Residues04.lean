@@ -11,6 +11,7 @@ module
 meta import LeanPool.Freely290.PackedNumeral
 
 public import LeanPool.Freely290.Candidate22Delta468Gap10ResidueData
+import LeanPool.Freely290.Candidate22Delta468Gap10Replay
 
 /-! # Generated candidate 22 delta 468 gap 10 residues 04
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 
 @[expose] public section
 namespace Freely290
+
+open scoped Candidate22Delta468Gap10Replay
 
 /-- The finite choice of a certified representation in the candidate 22 delta 468 gap 10 choose 4 0
 table.

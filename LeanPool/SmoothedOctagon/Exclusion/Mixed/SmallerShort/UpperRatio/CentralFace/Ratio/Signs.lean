@@ -287,6 +287,16 @@ private theorem upperRatioNumeratorGroup_le {X A : ℝ}
     linarith only [hAA 11 5 (by norm_num), hm 11 4, hm 11 3, hAA 11 2 (by norm_num), hm 11 1,
       hXX 11 0 (by norm_num)]
 
+/-- Group the shared powers of `B` and `K` before substituting the shifted coordinates. -/
+private theorem upperRatioNumerator_factored (a l S K B D Dx u v : ℝ) :
+    urcxN0 a l S K B D Dx u v =
+      B ^ 2 * (K ^ 2 * (K ^ 2 * urcxPa l B u v - a * K * urcxP1 S D Dx u v +
+          a * urcxP2 a S D u) +
+        a * (K * urcxG0 a K B * urcxH1 S K D Dx u v + urcxC0 a l S K B * urcxH0 S K D u)) +
+      l * (B - a) * a * K ^ 4 := by
+  unfold urcxN0
+  ring
+
 /-- **`N₀ < 0`** (cleared form): `aB²K⁴R₀(U, V) < 0`. -/
 theorem urcx_N0_neg {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 1 ≤ a)
     (ha2 : a ≤ 4 / 3) :
@@ -311,7 +321,8 @@ theorem urcx_N0_neg {x a : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5) (ha : 1
       upperRatioNumeratorRow3 upperRatioNumeratorRow4 upperRatioNumeratorRow5
       upperRatioNumeratorRow6 upperRatioNumeratorRow7 upperRatioNumeratorRow8
       upperRatioNumeratorRow9 upperRatioNumeratorRow10 upperRatioNumeratorRow11
-    unfold urcxN0 urcxPa urcxP1 urcxP2 urcxG0 urcxC0 urcxH0 urcxH1 urcxE0 urcxE1
+    rw [upperRatioNumerator_factored]
+    unfold urcxPa urcxP1 urcxP2 urcxG0 urcxC0 urcxH0 urcxH1 urcxE0 urcxE1
       urcxDx urcxU urcxV urcxl urcK urcbp ssDg upperRatioNumeratorBase
     ring
   rw [decomposition]

@@ -72,7 +72,7 @@ theorem occupied_control : ∃ q : Run RunningBody.bath,
   change V37CycleClockLoad.clock (HandoffTests.popHistory (10/19) n) i = _
   norm_num [V37CycleClockLoad.clock, V37CycleClockLoad.y, HandoffTests.popHistory,
     rotatingLayers, V2.clockAmplitude, V2.harmonicPhaseStep, V2.centeredPhaseRateSq,
-    c3ScaleComplex, c3ScaleReal, haloDirection, basis, density, Fin.sum_univ_three,
+    c3ScaleComplex, LeanDirac.c3ScaleReal, haloDirection, basis, density, Fin.sum_univ_three,
     Complex.normSq_apply]
   rw [show (⟨1,0⟩ : ℂ) = 1 by rfl]
   norm_num [chi0]

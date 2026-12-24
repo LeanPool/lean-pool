@@ -7,6 +7,6 @@ Authors: G. D. Partin
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module  -- shake: keep-all
 
-public import LeanPool.C19Core.V37Substrate
+public import LeanPool.LatticeDiracDerivation.Core.V37Substrate
 
 /-! Compatibility import for clients of the original module. -/

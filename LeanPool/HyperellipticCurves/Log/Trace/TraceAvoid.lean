@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Log.Trace.TraceAssemble
 
@@ -74,7 +75,7 @@ theorem isCoprime_phiU₁
       PowerSeries.constantCoeff_C, map_ofNat]
     exact h2.mul hb
   have h₃ : IsUnit (2 * -yQ) := by rw [mul_neg]; exact (h2.mul hyQ).neg
-  have h₂ : IsUnit (2 * PowerSeries.C (-yQ)) := isUnit_two_mul_map PowerSeries.C h₃
+  have h₂ := isUnit_two_mul_map (PowerSeries.C : O →+* O⟦X⟧) (x := -yQ) h₃
   rw [phiU₁, phiV₁]
   exact isCoprime_pairV hm h₁ h₂
 

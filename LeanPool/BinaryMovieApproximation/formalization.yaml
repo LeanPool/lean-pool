@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp resource costs for approximating a reversible binary movie
+  description: For the prescribed reversible binary process and fixed positive design parameters,
+    the infima of stationary entropy production, mean jump rate and peak escape rate over finite stationary
+    hidden models in the fixed-window total-variation ball have matching orders ε⁻¹, ε⁻¹ and ε⁻².
+    A single finite witness realizes the three upper bounds and the stated exact observable constraints.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60J27
+  - 82C05
+sources:
+- title: The dissipation cost of approximating a reversible binary movie
+  authors:
+  - Mark Gladden
+  id: https://hexagonmath.org/2612.03983v1
+  relationship: formalizes
+  note: Theorem 1, including (4)–(5), and Appendix A. The finite witness approximates the short movie;
+    exact short-movie equality is for the ideal target.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C195.WitnessExact.frozenRateWithExactObservables
+automation:
+  methods:
+  - method: other
+  notes: The Lean proofs were predominantly AI-generated under human direction.
+review:
+  status: Local theorem verification; Lean Pool review not yet performed.
+  notes: The verified library excludes the exercise-only Challenge proof hole. This package selects
+    Theorem 1, not every result in the paper.

@@ -43,22 +43,9 @@ lemma abs_pointwise_le {f : ℕ → ℝ} (hf : ∀ k, |f k| ≤ 1) {q : ℝ} (hq
     (hn : n ≤ 1) :
     |q * (f (n + u + v + 1) - f (1 + v)) - (n : ℝ) * (f (n + u + v) - f (1 + v))| ≤
       2 * q * ((n : ℝ) + u) + 2 * ((n : ℝ) * u) := by
-  have h1 : |f (n + u + v + 1) - f (1 + v)| ≤ 2 * ((n : ℝ) + u) := by
-    have := abs_sub_le_two_mul_of_abs_le_one hf (1 + v) (n + u)
-    rw [show 1 + v + (n + u) = n + u + v + 1 by ring] at this
-    simpa using this
-  have h2 : |(n : ℝ) * (f (n + u + v) - f (1 + v))| ≤ 2 * ((n : ℝ) * u) := by
-    interval_cases n
-    · simp
-    · have := abs_sub_le_two_mul_of_abs_le_one hf (1 + v) u
-      rw [show 1 + v + u = 1 + u + v by ring] at this
-      simpa using this
-  calc _ ≤ |q * (f (n + u + v + 1) - f (1 + v))| + |(n : ℝ) * (f (n + u + v) - f (1 + v))| :=
-        abs_sub _ _
-    _ ≤ q * (2 * ((n : ℝ) + u)) + 2 * ((n : ℝ) * u) := by
-        rw [abs_mul, abs_of_nonneg hq]
-        exact add_le_add (mul_le_mul_of_nonneg_left h1 hq) h2
-    _ = _ := by ring
+  have h (k : ℕ) : |f (k + 2) - f (k + 1)| ≤ 2 := by
+    simpa only [Nat.cast_one, mul_one] using abs_sub_le_two_mul_of_abs_le_one hf (k + 1) 1
+  exact (abs_pointwise_le_of_succ_sub_le h hq hn (u := u) (v := v)).trans_eq (by ring)
 
 /-- The natural-number and real indicators agree after casting. -/
 lemma natCast_indicator_one {Ω : Type*} (s : Set Ω) (ω : Ω) :
@@ -187,7 +174,9 @@ theorem abs_map_sub_poissonMeasure_le (P : Measure Ω) [IsProbabilityMeasure P]
     intro ω
     rw [Real.norm_eq_abs, hDdef, hRdef]
     refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => ?_)
-    have h := abs_pointwise_le hf (hq0 i) (hNle i ω) (u := U i ω) (v := V i ω)
+    have h := abs_pointwise_le_of_succ_sub_le
+      (fun k => abs_steinSolution_succ_sub_le_two r A (k + 1)) (hq0 i) (hNle i ω)
+      (u := U i ω) (v := V i ω)
     rw [← hWdec i ω, hNcast] at h
     rw [hSdec i ω, ← hIU i ω]
     linarith

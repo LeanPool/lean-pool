@@ -43,6 +43,9 @@ theorem). Hence `(C, quotientTopology U T₁)` with the sheafified generic model
   the sheafified generic model;
 * `LeanPool.ClassifyingTopoi.IsClassifyingSite.exists_orderEmbedding_quotients_ici`: the
   quotients of `T` embed, as an order, into the topologies finer than `J`;
+* `LeanPool.ClassifyingTopoi.isModel_sheafify_iff_quotientTopology_le`: for `J₁ ≥ J`, the
+  sheafified generic model is a model of `T₁` in `Sh(C, J₁)` iff `quotientTopology U T₁ ≤ J₁`,
+  so `Sh(C, quotientTopology U T₁)` is the largest such subtopos of `Sh(C, J)`;
 * `LeanPool.ClassifyingTopoi.IsClassifyingSite.exists_orderIso_quotients'`: bridges between
   Morita-equivalent theories, assuming only `SievesDefinable` on the two classifying sites
   instead of `HasQuotientTopologies`.
@@ -233,6 +236,16 @@ theorem quotientTopology_le_iff {J₁ : GrothendieckTopology C} (h : J ≤ J₁)
     have := hT σ hσ
     exact (isDenseFor_of_isIso_map_of_adjunction (sheafifyAdjunction h) _).mono_class
       fun X hX => ⟨⟨G.obj, hG⟩, hX⟩
+
+/-- For a topology `J₁ ≥ J`, the sheafified structure is a model of `T₁` in `Sh(C, J₁)` iff
+`J₁` is finer than `quotientTopology U T₁`. Among the subtopoi `Sh(C, J₁)` of `Sh(C, J)`,
+`Sh(C, quotientTopology U T₁)` is thus the largest one in which `U` becomes a model of `T₁`. -/
+theorem isModel_sheafify_iff_quotientTopology_le {J₁ : GrothendieckTopology C} (h : J ≤ J₁) :
+    (U.map (sheafToPresheaf J (Type u) ⋙ presheafToSheaf J₁ (Type u))).IsModel T₁ ↔
+      quotientTopology U T₁ ≤ J₁ := by
+  have := isLeftAdjoint_sheafify h
+  rw [U.isModel_map_iff_isIso (sheafToPresheaf J (Type u) ⋙ presheafToSheaf J₁ (Type u)) T₁,
+    quotientTopology_le_iff U T₁ h]
 
 end Quotient
 

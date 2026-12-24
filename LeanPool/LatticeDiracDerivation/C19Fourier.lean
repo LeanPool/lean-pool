@@ -13,6 +13,6 @@ the permission granted by that license.
 module  -- shake: keep-all
 
 public import LeanPool.LatticeDiracDerivation.NativeAction
-public import LeanPool.C19Core.C19Fourier
+public import LeanPool.LatticeDiracDerivation.Core.C19Fourier
 
 /-! Compatibility import for clients of the original module. -/

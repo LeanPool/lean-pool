@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.Energy
@@ -16,30 +22,35 @@ noncomputable section
 /-! The centered update has a measurable finite-step defect.  This module
 does not promote Verlet to exact conservation for a nonlinear potential. -/
 
-def centeredPosition [Fintype I] (h : ℝ) (old now : Coordinate I)
+/-- The next position in the centered update, using the previous and current positions and the
+acceleration at the current position. -/
+def centeredPosition (h : ℝ) (old now : Coordinate I)
     (a : Coordinate I) : Coordinate I :=
   2 • now - old + h ^ 2 • a
 
-def centeredVelocity [Fintype I] (h : ℝ) (old now : Coordinate I) : Coordinate I :=
+/-- The displacement from `old` to `now`, scaled by the inverse time step. -/
+def centeredVelocity (h : ℝ) (old now : Coordinate I) : Coordinate I :=
   h⁻¹ • (now - old)
 
+/-- The centered step's potential increment plus the linear work term, less the quadratic
+acceleration term. -/
 def centeredDefect [Fintype I] (U : Coordinate I → ℝ) (h : ℝ)
     (old now : Coordinate I) (a : Coordinate I) : ℝ :=
   potentialIncrement U now (centeredPosition h old now a) +
     h * dot a (centeredVelocity h old now) -
     h ^ 2 * normSq a / 2
 
-theorem centeredPosition_apply [Fintype I] (h : ℝ) (old now a : Coordinate I)
+theorem centeredPosition_apply (h : ℝ) (old now a : Coordinate I)
     (i : I) :
     centeredPosition h old now a i = 2 * now i - old i + h ^ 2 * a i := by
   simp [centeredPosition, smul_eq_mul]
 
-theorem centeredVelocity_apply [Fintype I] (h : ℝ) (old now : Coordinate I)
+theorem centeredVelocity_apply (h : ℝ) (old now : Coordinate I)
     (i : I) :
     centeredVelocity h old now i = h⁻¹ * (now i - old i) := by
   simp [centeredVelocity, smul_eq_mul]
 
-theorem centeredVelocity_step [Fintype I] (h : ℝ) (hh : h ≠ 0)
+theorem centeredVelocity_step (h : ℝ) (hh : h ≠ 0)
     (old now a : Coordinate I) :
     centeredVelocity h now (centeredPosition h old now a) =
       centeredVelocity h old now + h • a := by
@@ -56,20 +67,28 @@ theorem centeredDefect_eq_energy_difference [Fintype I]
         h ^ 2 * normSq a / 2 := by
   rfl
 
+theorem centeredDefect_zero_iff [Fintype I]
+    (U : Coordinate I → ℝ) (h : ℝ) (old now a : Coordinate I) :
+    centeredDefect U h old now a = 0 ↔
+      potentialIncrement U now (centeredPosition h old now a) +
+        h * dot a (centeredVelocity h old now) =
+        h ^ 2 * normSq a / 2 :=
+  sub_eq_zero
+
 theorem centeredDefect_zero_of_exact_work [Fintype I]
     (U : Coordinate I → ℝ) (h : ℝ) (old now a : Coordinate I)
     (hwork : potentialIncrement U now (centeredPosition h old now a) =
       -h * dot a (centeredVelocity h old now) + h ^ 2 * normSq a / 2) :
     centeredDefect U h old now a = 0 := by
-  unfold centeredDefect
-  rw [hwork]
-  ring
+  apply (centeredDefect_zero_iff U h old now a).2
+  linarith
 
 theorem centeredDefect_bound [Fintype I]
     (U : Coordinate I → ℝ) (h : ℝ) (old now a : Coordinate I)
     (r : ℝ) (hr : |centeredDefect U h old now a| ≤ r) :
     |centeredDefect U h old now a| ≤ r := hr
 
+/-- The sum of centered defects over the first `N` steps of the state and acceleration sequences. -/
 def cumulativeDefect [Fintype I] (U : Coordinate I → ℝ) (h : ℝ)
     (states : ℕ → Coordinate I) (accelerations : ℕ → Coordinate I)
     (N : ℕ) : ℝ :=
@@ -129,4 +148,3 @@ theorem cumulativeDefect_bound_zero [Fintype I]
 
 end
 end LeanNoether
-

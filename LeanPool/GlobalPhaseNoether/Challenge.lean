@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Lean Pool contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Lean Pool contributors
 -/
 module
 
-public import LeanPool.GlobalPhaseNoether.Imports
+public import LeanPool.GlobalPhaseNoether
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -41,4 +42,12 @@ public theorem problem_canonical_momentum_derivative
           (fun eps : ℝ => LeanDirac.kinetic B
             (LeanNoether.velocityLineCanonical v direction eps))
           (LeanNoether.canonicalKineticMomentum B v direction) 0 :=
+  sorry
+
+public theorem problem_centered_phase_charge_conserved
+    : ∀ {Site : Type} {Edge : Type*} [Fintype Site] [Fintype Edge]
+        (chi0Value B h : ℝ) (_ : h ≠ 0) (old now next : LeanDirac.State Site)
+        (bond : Edge → LeanDirac.Bond Site)
+        (_ : LeanNoether.SatisfiesCenteredEquation chi0Value B h old now next bond),
+        LeanNoether.phaseLinkCharge B h now next = LeanNoether.phaseLinkCharge B h old now :=
   sorry

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp long-wave uncertainty on the C19 lattice
+  description: The native phase-current identity, invariance under constant field offsets, and unit-ramp
+    calibration determine the complex momentum operator and fix the current gain at 12 on the infinite
+    C19 lattice. A centered commutator estimate
+    gives a state-dependent uncertainty inequality for four-component fields. Weighted binomial envelopes
+    applied to the spectral rest spinor give actual spread products converging to one half. The result
+    concerns a spatial observable at one instant and assumes no probability postulate.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81P15
+  - 39A14
+sources:
+- title: LeanHeisenbergDerivation
+  id: https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116
+  relationship: other
+  note: Upstream Lean formalization.
+related_formalizations:
+- name: gpartin/leanheisenbergderivation
+  id: https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116
+  relationship: adapts
+  note: Local source revision 2a47943df4a08d96b7f576be3936fb00bf2bd116.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Heisenberg.unique_gain
+  - declaration: C19Heisenberg.four_component
+  - declaration: C19Heisenberg.optimal
+  - declaration: C19Heisenberg.dirac_sharp
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
+review:
+  status: Local verification
+  notes: The statements concern finite spatial snapshots and a long-wave limit.

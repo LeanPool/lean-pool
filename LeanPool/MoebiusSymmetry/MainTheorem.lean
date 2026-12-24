@@ -38,7 +38,10 @@ element of `H`, then `|F| ≤ 4N` when `N ≤ n`, and when `N > n` the number `N
 group, with holomorphic part dihedral of order `2n`, for which `|F| = 4n`.
 
 The bound follows the equation-based form of Theorem 4 described in Remark 7, and the sharpness
-clause follows Theorem 8 of the cited draft. -/
+clause follows Theorem 8 of the cited draft.
+
+The Palomar Registry record links this declaration to its Lean 4.36 reproducibility revision.
+[Registry record](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000041&version=1). -/
 theorem sharp_four_n_bound :
     (∀ (n : ℕ) (P : MvPolynomial (Fin 2) ℂ), IsRealCurve n P →
       ∀ F : Subgroup (Equiv.Perm (OnePoint ℂ)), Finite F → (∀ f ∈ F, IsSymmetry n P f) →

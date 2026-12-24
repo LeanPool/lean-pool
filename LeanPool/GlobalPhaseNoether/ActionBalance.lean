@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.NativeBalance
@@ -19,6 +25,7 @@ increment.  The latter keeps the work residual separate from the full energy
 increment; zero work residual alone is not exact discrete Hamiltonian
 conservation for a nonlinear centered update. -/
 
+/-- The normalized C19 kinetic energy minus the substrate potential at a field state. -/
 def nativeLagrangian (state : State Site) (velocity : Velocity Site)
     (geometry : C19Lattice Site) : ℝ :=
   normalizedSubstrateC19Lagrangian state velocity geometry
@@ -91,4 +98,3 @@ theorem centered_path_energy_conserved_iff
 
 end
 end LeanNoether
-

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.MomentumBalance
@@ -17,6 +23,7 @@ variable {Site : Type} [Fintype Site]
 /-! Finite-region balance notation.  A boundary theorem is stated in terms of
 the directed C19 current and does not introduce an external force. -/
 
+/-- A bond's boundary sign, equal to the source membership indicator minus the target indicator. -/
 def incidence (inside : finiteRegion Site) (geometry : C19Lattice Site)
     (edge : C19Edge Site) : ℝ :=
   by
@@ -24,6 +31,7 @@ def incidence (inside : finiteRegion Site) (geometry : C19Lattice Site)
     exact (if (c19Bond geometry edge).source ∈ inside then 1 else 0) -
       (if (c19Bond geometry edge).target ∈ inside then 1 else 0)
 
+/-- The net outward flux from a region, weighting each directed current by its boundary sign. -/
 def regionFlux (geometry : C19Lattice Site) (state : State Site)
     (inside : finiteRegion Site) : ℝ :=
   by
@@ -31,15 +39,7 @@ def regionFlux (geometry : C19Lattice Site) (state : State Site)
     exact ∑ edge : C19Edge Site,
       incidence inside geometry edge * c19BondCurrent geometry state edge
 
-def outgoingFlux (geometry : C19Lattice Site) (state : State Site)
-    (inside : finiteRegion Site) : ℝ :=
-  by
-    classical
-    exact ∑ edge : C19Edge Site,
-      if (c19Bond geometry edge).source ∈ inside ∧
-          (c19Bond geometry edge).target ∉ inside then
-        c19BondCurrent geometry state edge else 0
-
+/-- The directed current summed over edges from outside the region to inside it. -/
 def incomingFlux (geometry : C19Lattice Site) (state : State Site)
     (inside : finiteRegion Site) : ℝ :=
   by
@@ -53,9 +53,9 @@ theorem regionFlux_eq_outgoing_minus_incoming
     (geometry : C19Lattice Site) (state : State Site)
     (inside : finiteRegion Site) :
     regionFlux geometry state inside =
-      outgoingFlux geometry state inside - incomingFlux geometry state inside := by
+      boundaryCurrent geometry state inside - incomingFlux geometry state inside := by
   classical
-  unfold regionFlux outgoingFlux incomingFlux
+  unfold regionFlux boundaryCurrent incomingFlux
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro edge hedge
@@ -63,25 +63,6 @@ theorem regionFlux_eq_outgoing_minus_incoming
   by_cases hs : (c19Bond geometry edge).source ∈ inside <;>
     by_cases ht : (c19Bond geometry edge).target ∈ inside <;>
       simp [hs, ht]
-
-theorem boundaryCurrent_eq_outgoing
-    (geometry : C19Lattice Site) (state : State Site)
-    (inside : finiteRegion Site) :
-    boundaryCurrent geometry state inside = outgoingFlux geometry state inside := by
-  rfl
-
-def netRegionChargeRate (geometry : C19Lattice Site) (state : State Site)
-    (inside : finiteRegion Site) : ℝ :=
-  by
-    classical
-    exact ∑ site : Site, if site ∈ inside then localChargeRate geometry state site else 0
-
-theorem netRegionChargeRate_eq_regionChargeRate
-    (geometry : C19Lattice Site) (state : State Site)
-    (inside : finiteRegion Site) :
-    netRegionChargeRate geometry state inside =
-      regionChargeRate geometry state inside := by
-  rfl
 
 theorem empty_region_has_zero_flux
     (geometry : C19Lattice Site) (state : State Site) :
@@ -99,4 +80,3 @@ theorem full_region_has_zero_flux
 
 end
 end LeanNoether
-

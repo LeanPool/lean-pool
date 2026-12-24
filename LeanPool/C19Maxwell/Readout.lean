@@ -22,11 +22,11 @@ open LeanDirac (latticePhase)
 
 /-- Oriented cross product in the face frame. -/
 def cross3 (x y : V) : V :=
-  ![x 1*y 2 - x 2*y 1, x 2*y 0 - x 0*y 2, x 0*y 1 - x 1*y 0]
+  antisymmetricComponents (fun a j => x a * y j)
 
 /-- Antisymmetric components of an array of face differences. -/
 def spin (a : Fin 3 → V) : V :=
-  ![a 1 2-a 2 1, a 2 0-a 0 2, a 0 1-a 1 0]
+  antisymmetricComponents a
 
 /-- Phase at a macroscopic point and time. -/
 def phase (k x : V) (t : ℝ) := inner3 k x - freq k * t
@@ -110,10 +110,7 @@ theorem face_limit (θ : ℝ) (a j : Fin 3) :
 
 theorem magnetic_limit (θ : ℝ) (j : Fin 3) :
     Tendsto (fun e => spin (faceReading m θ e) j) (𝓝[≠] 0) (𝓝 (magnetic m θ j)) := by
-  fin_cases j
-  · exact (face_limit m θ 1 2).sub (face_limit m θ 2 1)
-  · exact (face_limit m θ 2 0).sub (face_limit m θ 0 2)
-  · exact (face_limit m θ 0 1).sub (face_limit m θ 1 0)
+  exact tendsto_antisymmetricComponents (face_limit m θ) j
 
 theorem transverse (θ : ℝ) : inner3 k (tangent m θ) = 0 := by
   have u := m.transverseU
@@ -123,15 +120,15 @@ theorem transverse (θ : ℝ) : inner3 k (tangent m θ) = 0 := by
   linear_combination -Real.sin θ * u + Real.cos θ * v
 
 theorem perpendicular (x y : V) : inner3 x (cross3 x y) = 0 := by
-  simp [inner3, cross3]; ring
+  simp [inner3, cross3, antisymmetricComponents]; ring
 
 theorem triple (x y z : V) (j : Fin 3) :
     cross3 x (cross3 y z) j = y j * inner3 x z - z j * inner3 x y := by
-  fin_cases j <;> simp [inner3, cross3] <;> ring
+  fin_cases j <;> simp [inner3, cross3, antisymmetricComponents] <;> ring
 
 theorem lagrange (x y : V) :
     inner3 (cross3 x y) (cross3 x y) = inner3 x x * inner3 y y - (inner3 x y)^2 := by
-  simp [inner3, cross3]; ring
+  simp [inner3, cross3, antisymmetricComponents]; ring
 
 theorem inner_scale (r s : ℝ) (x y : V) :
     inner3 (scale r x) (scale s y) = r * s * inner3 x y := by

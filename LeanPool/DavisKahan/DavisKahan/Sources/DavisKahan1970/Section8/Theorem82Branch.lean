@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, OpenAI GPT-5.6 Thinking, Claude Opus 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 
@@ -276,20 +278,18 @@ theorem theorem8_2_perturbationHalfGap_complex
     have hlowbnd : Real.sqrt 2 * f t ≤ ‖sinTwoAngleOperator Q (R t)‖ :=
       sqrt_two_mul_directedGap_le_norm_sinTwoAngleOperator Q (R t) hclose
     have h2 : Real.sqrt 2 * f t * delta ≤ 2 * (t * gam) := by nlinarith [hsin, hlowbnd]
-    have htg : t * gam ≤ gam := by nlinarith [ht.1, ht.2, hgam0]
-    have hstrict : Real.sqrt 2 * f t * delta < delta := by nlinarith [h2, htg, hsmall]
-    have hlt : Real.sqrt 2 * f t < 1 := by
-      by_contra hcon
-      rw [not_lt] at hcon
-      nlinarith [hstrict, hdelta]
+    have htg : t * gam ≤ gam := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right ht.2 hgam0
+    have hstrict : Real.sqrt 2 * f t * delta < delta := by
+      linarith only [h2, htg, hsmall]
+    have hlt : Real.sqrt 2 * f t < 1 :=
+      (mul_lt_mul_iff_left₀ hdelta).mp (by simpa only [one_mul] using hstrict)
     have hs2 : Real.sqrt 2 * (Real.sqrt 2 / 2) = 1 := by
       rw [show Real.sqrt 2 * (Real.sqrt 2 / 2) = Real.sqrt 2 ^ 2 / 2 by ring,
         Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
       norm_num
     have hpos2 : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
-    by_contra hcon
-    rw [not_lt] at hcon
-    nlinarith [hlt, hs2, hpos2, hcon]
+    exact lt_of_mul_lt_mul_left (hlt.trans_eq hs2.symm) hpos2.le
   -- connectedness: `f` never reaches the quarter turn
   have hall : ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → f t < Real.sqrt 2 / 2 := by
     intro s hs

@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, OpenAI GPT-5.6 Thinking
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.TanTheta.Vector
@@ -331,7 +333,11 @@ theorem tanTheta_unbounded_vector_of_centered_bounds
           _ = ρ ^ 2 * pv ^ 2 * q ^ 2 := by
             rw [show ‖x‖ ^ 2 - q ^ 2 = pv ^ 2 by linarith [hpyVx]]
       have hq2 : (0 : ℝ) < q ^ 2 := by positivity
-      nlinarith [hCineq, hq2]
+      rw [mul_pow, mul_pow]
+      apply le_of_mul_le_mul_right _ hq2
+      calc
+        δ ^ 2 * q ^ 2 * q ^ 2 = δ ^ 2 * (q ^ 2) ^ 2 := by ring
+        _ ≤ ρ ^ 2 * pv ^ 2 * q ^ 2 := hCineq
     have hsqrt := Real.sqrt_le_sqrt hfin
     rwa [Real.sqrt_sq (mul_nonneg hδ.le (norm_nonneg _)),
       Real.sqrt_sq (mul_nonneg hρ0 (norm_nonneg _))] at hsqrt

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
 public import LeanPool.GlobalPhaseNoether.Variational
@@ -22,6 +28,7 @@ energy derivative to a constant energy.  It does not apply the conclusion to
 the centered Verlet update, whose discrete energy defect is already recorded
 in `CenteredDefect`. -/
 
+/-- The sum of the kinetic power `dot v a` and the supplied potential energy rate. -/
 def continuousPowerResidual [Fintype I]
     (v a : Coordinate I) (potentialRate : ℝ) : ℝ :=
   dot v a + potentialRate
@@ -48,4 +55,3 @@ theorem continuous_energy_two_time_equal
 
 end
 end LeanNoether
-

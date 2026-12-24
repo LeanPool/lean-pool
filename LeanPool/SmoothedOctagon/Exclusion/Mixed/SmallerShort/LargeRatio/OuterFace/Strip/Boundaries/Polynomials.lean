@@ -205,6 +205,15 @@ theorem valueLower8_eq (X e : ℝ) :
 /-- The quantity `55 ^ 6 * 5 ^ 18` in the outer-strip boundary polynomials. -/
 noncomputable def normalizationUpper : ℝ := 55 ^ 6 * 5 ^ 18
 
+private theorem map_cleared_boundary {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
+    (e1 e2 e3 e4 c1 c2 c3 x a : R) :
+    f (cleared e1 e2 e3 e4 c1 c2 c3 x a (S0Central.gapDenominator x)
+      (S0Central.betaNumerator x a)) =
+      cleared (f e1) (f e2) (f e3) (f e4) (f c1) (f c2) (f c3) (f x) (f a)
+        (S0Central.gapDenominator (f x)) (S0Central.betaNumerator (f x) (f a)) := by
+  simp only [cleared, S0Central.betaNumerator, S0Central.gapDenominator,
+    map_add, map_sub, map_mul, map_pow, map_one, map_ofNat]
+
 /-- The factored upper-boundary numerator has degree at most 18 in the horizontal variable
 and at most six in the displacement. Compare it with the coefficient table on this grid. -/
 private theorem valueUpper_eq_of_grid (e1 e2 e3 e4 c1 c2 c3 : ℝ)
@@ -234,10 +243,10 @@ private theorem valueUpper_eq_of_grid (e1 e2 e3 e4 c1 c2 c3 : ℝ)
     · dsimp only [x, a, cleared, S0Central.gapDenominator, S0Central.betaNumerator]
       compute_degree!
     · intro z
-      dsimp only [x, a, cleared, S0Central.gapDenominator, S0Central.betaNumerator]
-      simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
-        Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat,
-        mul_one_div]
+      change (Polynomial.evalRingHom z) (Polynomial.C normalizationUpper * _) = _
+      rw [map_mul, map_cleared_boundary]
+      simp only [x, a, Polynomial.coe_evalRingHom, Polynomial.eval_add, Polynomial.eval_mul,
+        Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat, mul_one_div]
   · intro e
     refine ⟨∑ i ∈ Finset.range 19, Polynomial.C (coefficient i e) * Polynomial.X ^ i, ?_, ?_⟩
     · apply Nat.lt_succ_of_le
@@ -257,10 +266,10 @@ private theorem valueUpper_eq_of_grid (e1 e2 e3 e4 c1 c2 c3 : ℝ)
     · dsimp only [x, a, cleared, S0Central.gapDenominator, S0Central.betaNumerator]
       compute_degree!
     · intro z
-      dsimp only [x, a, cleared, S0Central.gapDenominator, S0Central.betaNumerator]
-      simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
-        Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat,
-        mul_one_div]
+      change (Polynomial.evalRingHom z) (Polynomial.C normalizationUpper * _) = _
+      rw [map_mul, map_cleared_boundary]
+      simp only [x, a, Polynomial.coe_evalRingHom, Polynomial.eval_add, Polynomial.eval_mul,
+        Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat, mul_one_div]
   · intro X
     refine ⟨∑ i ∈ Finset.range 19, polynomial i * Polynomial.C (X ^ i), ?_, ?_⟩
     · apply Nat.lt_succ_of_le
@@ -365,11 +374,28 @@ private theorem map_coefficientUpper2 {R S : Type*} [CommRing R] [CommRing S]
     unfold coefficientUpper2
     split <;> simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
 
+/-- The nineteen grid rows can be checked in three consecutive blocks. -/
+private theorem outerStrip_row_blocks {P : Fin 19 → Prop}
+    (first : ∀ i : Fin 6, P (Fin.castAdd 13 i))
+    (middle : ∀ i : Fin 6, P (Fin.natAdd 6 (Fin.castAdd 7 i)))
+    (last : ∀ i : Fin 7, P (Fin.natAdd 6 (Fin.natAdd 6 i))) :
+    ∀ i, P i := by
+  intro i
+  refine Fin.addCases (m := 6) (n := 13) (motive := P) first ?_ i
+  intro j
+  exact Fin.addCases (m := 6) (n := 7) (motive := fun k ↦ P (Fin.natAdd 6 k)) middle last j
+
+private theorem valueUpper2_rational_rows : ∀ (i : Fin 19) (j : Fin 7),
+    let x := 12 / 5 + (i.val : ℚ)
+    let a := (22 * x + 20 + 13 * (j.val : ℚ)) / 55
+    (55 ^ 6 * 5 ^ 18 : ℚ) * clearedUpper2 x a = valueUpper2 (i.val : ℚ) (j.val : ℚ) := by
+  refine outerStrip_row_blocks ?_ ?_ ?_ <;> decide +kernel
+
 private theorem valueUpper2_rational_samples : ∀ (i : Fin 19) (j : Fin 7),
     let x := 12 / 5 + (i.val : ℚ)
     let a := (22 * x + 20 + 13 * (j.val : ℚ)) / 55
     (55 ^ 6 * 5 ^ 18 : ℚ) * clearedUpper2 x a = valueUpper2 (i.val : ℚ) (j.val : ℚ) := by
-  decide +kernel
+  as_aux_lemma => exact valueUpper2_rational_rows
 
 theorem valueUpper2_eq (X e : ℝ) :
     normalizationUpper * clearedUpper2 (12 / 5 + X)
@@ -389,9 +415,9 @@ theorem valueUpper2_eq (X e : ℝ) :
   · intro i j
     unfold normalizationUpper
     have h := congrArg (Rat.castHom ℝ) (valueUpper2_rational_samples i j)
-    dsimp only [clearedUpper2, numerator2, cleared, S0Central.gapDenominator,
-      S0Central.betaNumerator, valueUpper2] at h ⊢
-    simpa only [map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
+    dsimp only [clearedUpper2, numerator2, valueUpper2] at h ⊢
+    simpa only [map_cleared_boundary, map_sum, map_mul, map_add, map_sub, map_pow, map_neg,
+      map_natCast, map_ofNat,
       map_one, map_zero, map_div₀, map_coefficientUpper2] using h
 
 /-- The quantity `numeratorT x a (S0Central.gapDenominator x) (S0Central.betaNumerator x a)` in the
@@ -482,11 +508,17 @@ private theorem map_coefficientUpperT {R S : Type*} [CommRing R] [CommRing S]
     unfold coefficientUpperT
     split <;> simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
 
+private theorem valueUpperT_rational_rows : ∀ (i : Fin 19) (j : Fin 7),
+    let x := 12 / 5 + (i.val : ℚ)
+    let a := (22 * x + 20 + 13 * (j.val : ℚ)) / 55
+    (55 ^ 6 * 5 ^ 18 : ℚ) * clearedUpperT x a = valueUpperT (i.val : ℚ) (j.val : ℚ) := by
+  refine outerStrip_row_blocks ?_ ?_ ?_ <;> decide +kernel
+
 private theorem valueUpperT_rational_samples : ∀ (i : Fin 19) (j : Fin 7),
     let x := 12 / 5 + (i.val : ℚ)
     let a := (22 * x + 20 + 13 * (j.val : ℚ)) / 55
     (55 ^ 6 * 5 ^ 18 : ℚ) * clearedUpperT x a = valueUpperT (i.val : ℚ) (j.val : ℚ) := by
-  decide +kernel
+  as_aux_lemma => exact valueUpperT_rational_rows
 
 theorem valueUpperT_eq (X e : ℝ) :
     normalizationUpper * clearedUpperT (12 / 5 + X)
@@ -506,9 +538,9 @@ theorem valueUpperT_eq (X e : ℝ) :
   · intro i j
     unfold normalizationUpper
     have h := congrArg (Rat.castHom ℝ) (valueUpperT_rational_samples i j)
-    dsimp only [clearedUpperT, numeratorT, cleared, S0Central.gapDenominator,
-      S0Central.betaNumerator, valueUpperT] at h ⊢
-    simpa only [map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
+    dsimp only [clearedUpperT, numeratorT, valueUpperT] at h ⊢
+    simpa only [map_cleared_boundary, map_sum, map_mul, map_add, map_sub, map_pow, map_neg,
+      map_natCast, map_ofNat,
       map_one, map_zero, map_div₀, map_coefficientUpperT] using h
 
 /-- The quantity `numerator8 x a (S0Central.gapDenominator x) (S0Central.betaNumerator x a)` in the
@@ -606,11 +638,17 @@ private theorem map_coefficientUpper8 {R S : Type*} [CommRing R] [CommRing S]
     unfold coefficientUpper8
     split <;> simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
 
+private theorem valueUpper8_rational_rows : ∀ (i : Fin 19) (j : Fin 7),
+    let x := 12 / 5 + (i.val : ℚ)
+    let a := (22 * x + 20 + 13 * (j.val : ℚ)) / 55
+    (55 ^ 6 * 5 ^ 18 : ℚ) * clearedUpper8 x a = valueUpper8 (i.val : ℚ) (j.val : ℚ) := by
+  refine outerStrip_row_blocks ?_ ?_ ?_ <;> decide +kernel
+
 private theorem valueUpper8_rational_samples : ∀ (i : Fin 19) (j : Fin 7),
     let x := 12 / 5 + (i.val : ℚ)
     let a := (22 * x + 20 + 13 * (j.val : ℚ)) / 55
     (55 ^ 6 * 5 ^ 18 : ℚ) * clearedUpper8 x a = valueUpper8 (i.val : ℚ) (j.val : ℚ) := by
-  decide +kernel
+  as_aux_lemma => exact valueUpper8_rational_rows
 
 theorem valueUpper8_eq (X e : ℝ) :
     normalizationUpper * clearedUpper8 (12 / 5 + X)
@@ -630,9 +668,9 @@ theorem valueUpper8_eq (X e : ℝ) :
   · intro i j
     unfold normalizationUpper
     have h := congrArg (Rat.castHom ℝ) (valueUpper8_rational_samples i j)
-    dsimp only [clearedUpper8, numerator8, cleared, S0Central.gapDenominator,
-      S0Central.betaNumerator, valueUpper8] at h ⊢
-    simpa only [map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
+    dsimp only [clearedUpper8, numerator8, valueUpper8] at h ⊢
+    simpa only [map_cleared_boundary, map_sum, map_mul, map_add, map_sub, map_pow, map_neg,
+      map_natCast, map_ofNat,
       map_one, map_zero, map_div₀, map_coefficientUpper8] using h
 
 end SmoothedOctagon.S0Outer.Boundaries

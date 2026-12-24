@@ -72,7 +72,7 @@ theorem frame_exists (d : V) (h : inner3 d d = 1) : Nonempty (Frame d) := by
     rw [show x = normalize v from rfl, normalize, scale_right, hv, mul_zero]
   refine ⟨⟨x, cross3 d x, h, a, ?_, b, perpendicular d x, ?_, rfl⟩⟩
   · rw [lagrange, a, b, h]; norm_num
-  · simp [inner3, cross3]; ring
+  · simp [inner3, cross3, antisymmetricComponents]; ring
 
 variable {d : V} (f : Frame d)
 

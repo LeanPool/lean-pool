@@ -27,6 +27,7 @@ public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Homomorphisms
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Infinitary
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.InverseImage
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.LocallyFiltering
+public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.ManySorted
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Morleyization
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.NormalForm
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.NormalFormSemantics
@@ -53,8 +54,10 @@ public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Tensor
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.TypeSemantics
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Unconditional
 public import LeanPool.ToposTheoreticBridges.DeMorgan
+public import LeanPool.ToposTheoreticBridges.DisjointCover
 public import LeanPool.ToposTheoreticBridges.EssentialPoints
 public import LeanPool.ToposTheoreticBridges.Morita
+public import LeanPool.ToposTheoreticBridges.SheafRegular
 public import LeanPool.ToposTheoreticBridges.Sites
 public import LeanPool.ToposTheoreticBridges.Submission
 public import LeanPool.ToposTheoreticBridges.Subpresheaf
