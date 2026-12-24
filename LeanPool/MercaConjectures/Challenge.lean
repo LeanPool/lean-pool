@@ -10,7 +10,7 @@ public import LeanPool.MercaConjectures.Merca
 meta import LeanPoolLinters.Challenge
 
 /-!
-# Four conjectures of Merca on the number of divisors modulo 4
+# Lean Pool challenge statements for the four conjectures of Merca on the number of divisors modulo 4
 
 The statements, with each proof left as `sorry`. `Solution.lean` proves each statement.
 
