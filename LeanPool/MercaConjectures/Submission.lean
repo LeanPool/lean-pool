@@ -27,7 +27,10 @@ namespace MercaConjecturesChallenge
 
 open MercaConjectures
 
+/-- The challenge family, identified with the canonical divisor-count definition. -/
 abbrev B (r p : ℕ) : Set ℕ := MercaConjectures.B r p
+
+/-- The cubefree predicate used by the challenge statements. -/
 abbrev Cubefree (m : ℕ) : Prop := MercaConjectures.Cubefree m
 
 open scoped Classical in
