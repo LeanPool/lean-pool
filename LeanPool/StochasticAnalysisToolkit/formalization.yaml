@@ -119,6 +119,28 @@ project:
     increasing and there are almost surely finitely many events by the horizon. Rio's inequality
     bounds the square of the L^p norm of a real martingale, p ≥ 2, by that of its initial value plus
     p - 1 times the sum of the squares of the L^p norms of its increments.
+    Files on the general theory of processes follow Chapter I of Jacod's Calcul stochastique et
+    problèmes de martingales (1979). They define predictable times in Jacod's sense, accessible and
+    totally inaccessible times, the σ-algebra strictly before a random time, processes of finite
+    and integrable variation, Jacod's localisation and uniformly integrable martingales with càdlàg
+    paths. They prove the σ-algebra identity at an announced time, the predictability of the début
+    of a predictable set, stopping times that exhaust the jumps of an adapted càdlàg process, the
+    almost sure convergence of right-continuous supermartingales, optional sampling at unbounded
+    stopping times, the class (D) and stopping-time characterisations of uniformly integrable
+    martingales, the decomposition of a process of finite variation, the conditional expectation
+    of the jump at an announced time and the martingale criterion for a single jump. They also
+    define the Doléans measure of an increasing process and the optional and predictable
+    projections of a process, and prove that the Doléans measure charges no evanescent set and
+    determines the increasing process, that it sees a process only through its expectations at
+    stopping times (at predictable times when the increasing process is predictable), that it does
+    not distinguish a process from an optional projection, the identity
+    E(M_T A_T) = E ∫_[0,T] M_s dA_s for a nonnegative uniformly integrable martingale M, the
+    predictability of the left limits of an adapted càdlàg process, and that the left limits of a
+    uniformly integrable càdlàg martingale are a predictable projection of it. Under the usual
+    conditions they prove that bounded measurable processes have optional and predictable
+    projections, and that two integrable increasing processes whose Doléans measures agree on the
+    optional σ-algebra are indistinguishable. Results that need the predictable section theorem
+    are not included.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -132,6 +154,8 @@ classification:
   - 60E15
   - 60G44
   - 60G57
+  - 60G07
+  - 60G40
 sources:
 - title: Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung
   id: https://doi.org/10.1007/BF01218878
@@ -406,11 +430,21 @@ sources:
     martingale representation for jump processes with totally inaccessible jump times.
 - title: Calcul stochastique et problèmes de martingales
   id: https://doi.org/10.1007/BFb0064907
-  relationship: background
+  relationship: formalizes
   authors:
   - Jean Jacod
   note: Absolute continuity of laws of point processes on the terminal σ-algebra through uniform
-    integrability of the density process.
+    integrability of the density process. From Chapter I, Proposition 1.9(a), the predictable half
+    of Theorem 1.14, Theorems 1.17 and 1.18, Lemmas 1.19(b), 1.20 and 1.35, Lemma 1.21 for
+    announced times and Corollary 1.45, with the definitions (0.27), (0.30), (0.34) and (0.39);
+    Proposition 1.10 only for the jumps of an adapted càdlàg process. Also (1.30) for increasing
+    processes, (1.32) and Proposition 1.46; from Theorem 1.33, conditions (i) and (ii), the
+    uniqueness, also from the optional σ-algebra alone, and the necessity of (iii) in the optional
+    case for a given projection and in the predictable case without projections; Corollary 1.29
+    for the class M at announced times, and localised for M_loc; Theorem 1.23, the existence of
+    the optional and predictable projections of bounded processes under the usual conditions (the
+    predictable one at announced times), without their uniqueness. Results that need the
+    predictable section theorem 1.16 are not formalised.
 - title: Asymptotic evaluation of certain Markov process expectations for large time, I
   id: https://doi.org/10.1002/cpa.3160280102
   relationship: formalizes
@@ -578,6 +612,27 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
   - declaration: MeasureTheory.apply_eq_add_sum_jump_add_integral
   - declaration: ProbabilityTheory.eLpNorm_martingale_sq_le
+  - declaration: TauCeti.IsAnnouncingSequence.strictPast_eq_iSup
+  - declaration: MeasurableSet.isPredictableTime_debut
+  - declaration: MeasureTheory.Supermartingale.exists_ae_tendsto_of_isRightContinuous
+  - declaration: MeasureTheory.Supermartingale.condExp_stoppedValueTerminal_ae_le_restrict_le
+  - declaration: MeasureTheory.isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue
+  - declaration: MeasureTheory.isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal
+  - declaration: MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub
+  - declaration: MeasureTheory.IsStronglyPredictable.variationProcess
+  - declaration: MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff
+  - declaration: MeasureTheory.Adapted.isStronglyPredictable_leftLim
+  - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure
+  - declaration: MeasureTheory.IsIncreasingProcess.doleansMeasure_eq_zero_of_ae_forall_notMem
+  - declaration: MeasureTheory.IsIncreasingProcess.doleansMeasure_eq_iff_indist
+  - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure_eq_lintegral_hittingAfter
+  - declaration: MeasureTheory.IsOptionalProjection.integral_doleansMeasure_eq
+  - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure_eq_of_forall_isPredictableTime
+  - declaration: MeasureTheory.IsUniformlyIntegrableMartingale.lintegral_stoppedValueTerminal_mul_eq
+  - declaration: MeasureTheory.IsUniformlyIntegrableMartingale.isPredictableProjection_leftLim
+  - declaration: MeasureTheory.exists_isOptionalProjection
+  - declaration: MeasureTheory.exists_isPredictableProjection
+  - declaration: MeasureTheory.IsIntegrableIncreasingProcess.indist_of_doleansMeasure_optional_eq
 automation:
   methods:
   - method: other
