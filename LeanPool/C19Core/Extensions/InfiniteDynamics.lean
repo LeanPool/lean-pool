@@ -1,15 +1,14 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
--/
-
-/-
 Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under Apache 2.0 license as described in publication/LICENSE-LeanPool.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-
+/-
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
+-/
 module
 
 public import LeanPool.C19Core.Incident

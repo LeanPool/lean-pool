@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -14,8 +15,6 @@ public import LeanPool.C19Core.Extensions.CoarseGraining.AreaConvergence
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
-set_option linter.style.longLine false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -68,8 +67,10 @@ theorem channelTaylor_of_profile (g : C19Lattice Site) (ε Mx : ℝ)
       f (point i + (-ε) • (fun a => (c19Coord a n : ℝ))) =
         f (point (g.neighbor i (c19Reverse n))))
     (h₄ : ∀ i n b j z s,
-      |iteratedDeriv 4 (spatialLine (fun x => vectorCoord b j z (f x)) (point i) n) s| ≤ 12*Mx) :
-    ChannelTaylor g ε (2*Mx) (f ∘ point) (fun i => channelHessianOfProfile f (point i)) := by
+      |iteratedDeriv 4 (spatialLine (fun x => vectorCoord b j z (f x)) (point i) n) s| ≤
+        12 * Mx) :
+    ChannelTaylor g ε (2 * Mx) (f ∘ point)
+      (fun i => channelHessianOfProfile f (point i)) := by
   intro i n
   have hk : 0 ≤ Mx*ε^4 := by positivity
   rw [mul_assoc]
@@ -81,7 +82,8 @@ theorem channelTaylor_of_profile (g : C19Lattice Site) (ε Mx : ℝ)
   have hsp := spatialTaylor_of_profile g ε Mx scalar point hsd
     (fun i n => congrArg P (hplus i n)) (fun i n => congrArg P (hminus i n))
     (fun i n s => h₄ i n b j z s) i n
-  simpa [P, scalar, vectorSymmetric, channelCurvature, channelHessianOfProfile, directionalCurvature,
+  simpa [P, scalar, vectorSymmetric, channelCurvature, channelHessianOfProfile,
+    directionalCurvature,
     symmetricDifference, sub_eq_add_neg, add_assoc, add_left_comm, add_comm, two_mul, smul_eq_mul]
     using hsp
 
@@ -92,7 +94,7 @@ def timeSecond (f : ℝ → SiteVector) (t : ℝ) : SiteVector :=
 /-- Temporal consistency comes from the smooth position curves, before comparing their force. -/
 theorem vector_time_consistency [Fintype Site] (f : Site → ℝ → SiteVector) (t h Mt : ℝ)
     (hh : h ≠ 0) (hMt : 0 ≤ Mt) (hf : ∀ i, ContDiff ℝ 4 (f i))
-    (h₄ : ∀ i b j z s, |iteratedDeriv 4 (fun x => vectorCoord b j z (f i x)) s| ≤ 12*Mt) :
+    (h₄ : ∀ i b j z s, |iteratedDeriv 4 (fun x => vectorCoord b j z (f i x)) s| ≤ 12 * Mt) :
     ‖centeredDefect (fun _ => fun i => timeSecond (f i) t) h
       (fun i => f i (t-h)) (fun i => f i t) (fun i => f i (t+h))‖ ≤ (2*Mt)*h^2 := by
   apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
@@ -128,8 +130,9 @@ theorem smooth_reference_consistency [Fintype Site] (g : C19Lattice Site)
       f t (point (g.neighbor i (c19Reverse n))))
     (hx₄ : ∀ i n b j z s,
       |iteratedDeriv 4 (spatialLine (fun x => vectorCoord b j z (channels (f t x)))
-        (point i) n) s| ≤ 12*Mx)
-    (ht₄ : ∀ i b j z s, |iteratedDeriv 4 (fun x => vectorCoord b j z (f x (point i))) s| ≤ 12*Mt)
+        (point i) n) s| ≤ 12 * Mx)
+    (ht₄ : ∀ i b j z s, |iteratedDeriv 4 (fun x => vectorCoord b j z (f x (point i))) s| ≤
+      12 * Mt)
     (hpde : (fun i => timeSecond (fun s => f s (point i)) t) =
       effectiveVectorForce ε (fun i => f t (point i))
         (fun i => channelHessianOfProfile (channels ∘ f t) (point i))) :
@@ -183,7 +186,8 @@ theorem periodic_area_active :
     rw [← hw, Finset.sum_smul]
     apply Finset.sum_congr rfl
     intro n _
-    have hr : (periodicC19Geometry 2).neighbor areaOrigin n = periodicC19Neighbor 2 areaOrigin n := rfl
+    have hr :
+        (periodicC19Geometry 2).neighbor areaOrigin n = periodicC19Neighbor 2 areaOrigin n := rfl
     rw [hr]
     by_cases hn : c19Coord 0 n = 0
     · have h := (hz n).mpr hn

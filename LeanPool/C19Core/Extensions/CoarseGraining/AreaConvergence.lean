@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -14,7 +15,6 @@ public import LeanPool.C19Core.Extensions.CoarseGraining.AreaStability
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -32,7 +32,8 @@ theorem full_consistency (g : C19Lattice Site) (ε h M Mx Mt : ℝ)
     (old now next : VectorLayer Site) (H : Site → ChannelHessian)
     (hM : 0 ≤ M) (hMx : 0 ≤ Mx) (hq : ‖now‖ ≤ M)
     (hx : ChannelTaylor g ε Mx (channels ∘ now) H)
-    (ht : ‖centeredDefect (fun _ => effectiveVectorForce ε now H) h old now next‖ ≤ Mt*h^2) :
+    (ht :
+      ‖centeredDefect (fun _ => effectiveVectorForce ε now H) h old now next‖ ≤ Mt * h ^ 2) :
     ‖centeredDefect (vectorForce g) h old now next‖ ≤ vectorResidualBound ε h M Mx Mt := by
   have hz := full_spatial_consistency g ε Mx M now H hM hMx hq hx
   have he : centeredDefect (vectorForce g) h old now next =
@@ -86,7 +87,7 @@ theorem full_vector_convergence (M : ℝ) (hM : 1 ≤ M) :
 
 /-- Exported C19Core declaration: full_vector_rate. -/
 theorem full_vector_rate (h ε T M L Mx Mt : ℝ) (n : ℕ)
-    (hh : 0 ≤ h) (hhε : h ≤ ε^2) (hT : (n:ℝ)*h ≤ T)
+    (hh : 0 ≤ h) (hhε : h ≤ ε ^ 2) (hT : (n : ℝ) * h ≤ T)
     (hM : 0 ≤ M) (hL : 0 ≤ L) (hx : 0 ≤ Mx) (ht : 0 ≤ Mt) :
     centeredError h L 0 (vectorResidualBound ε h M Mx Mt) n ≤
       Real.exp ((1+2*L)*T) * (2*T*(Mt+(1+2*M/19^2)*24*Mx)) * ε^4 := by

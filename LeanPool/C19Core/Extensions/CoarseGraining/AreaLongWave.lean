@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -14,9 +15,6 @@ public import LeanPool.C19Core.Extensions.CoarseGraining.LongWaveEquations
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
-set_option linter.style.longLine false
-set_option linter.style.openClassical false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -38,8 +36,10 @@ def stateOfLayer (q : VectorLayer Site) : State Site :=
 @[simp] theorem stateOfLayer_vectorLayer (q : State Site) : stateOfLayer (vectorLayer q) = q :=
   by cases q; rfl
 
-@[simp] theorem vectorLayer_stateOfLayer (q : VectorLayer Site) : vectorLayer (stateOfLayer q) = q :=
-  by funext i; exact Prod.eta _
+@[simp] theorem vectorLayer_stateOfLayer (q : VectorLayer Site) :
+    vectorLayer (stateOfLayer q) = q := by
+  funext i
+  exact Prod.eta _
 
 /-- These are the two transported channels of the native action. -/
 def channels (p : SiteVector) : SiteVector := (wedge p.2 p.1, p.2)

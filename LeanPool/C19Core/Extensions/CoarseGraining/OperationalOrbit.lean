@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -15,7 +16,6 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -90,7 +90,6 @@ def calibrationWell (s : ℝ) : ℝ := 3*(s-19^2)^5/19^8
 /-- Exported C19Core declaration: calibrationChiRate. -/
 def calibrationChiRate (p q s D : ℝ) : ℝ := p+q+calibrationWell s+q*D/19^2
 
-set_option linter.flexible false in
 /-- Exported C19Core declaration: stencil_calibration. -/
 private theorem stencil_calibration (g : C19Lattice Site) (u : Site → ℂ) (a b c : ℂ) (i : Site) :
     vectorStencil g (channels ∘ calibrationLayer u a b c) i =
@@ -106,11 +105,25 @@ private theorem stencil_calibration (g : C19Lattice Site) (u : Site → ℂ) (a 
     let eval : SiteVector →L[ℝ] ℂ :=
       (ContinuousLinearMap.proj j).comp (ContinuousLinearMap.fst ℝ C3 C3)
     change eval (vectorStencil g (channels ∘ calibrationLayer u a b c) i) = _
-    fin_cases j <;>
-      simp [vectorStencil, map_sum, map_smul, map_sub, eval, channels, calibrationLayer, wedge,
-        spectralRulerForce]
-    simp only [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun n _ => by ring
+    fin_cases j
+    · simp [vectorStencil, map_sum, map_smul, map_sub, eval, channels,
+        calibrationLayer, wedge, spectralRulerForce]
+    · have hsum :
+          (∑ n : C19Neighbor, (2 * (c19Weight n : ℂ)) *
+            (c * (b * u (g.neighbor i n)) - c * (b * u i))) =
+            c * b * ∑ n : C19Neighbor, 2 * (c19Weight n : ℂ) *
+              (u (g.neighbor i n) - u i) := by
+        calc
+          _ = ∑ n, c * b *
+              (2 * (c19Weight n : ℂ) * (u (g.neighbor i n) - u i)) := by
+            apply Finset.sum_congr rfl
+            intro n hn
+            ring
+          _ = _ := by rw [Finset.mul_sum]
+      simpa [vectorStencil, map_sum, map_smul, map_sub, eval, channels,
+        calibrationLayer, wedge, spectralRulerForce] using hsum
+    · simp [vectorStencil, map_sum, map_smul, map_sub, eval, channels,
+        calibrationLayer, wedge, spectralRulerForce]
   · funext j
     exact hχ j
 
@@ -118,7 +131,7 @@ private theorem stencil_calibration (g : C19Lattice Site) (u : Site → ℂ) (a 
 the reciprocal loading of the χ phase by the traveling polarization. -/
 theorem calibration_vector_force (g : C19Lattice Site) (u : Site → ℂ) (D : ℝ)
     (hu : ∀ i, normSq (u i) = 1)
-    (hsp : ∀ i, spectralRulerForce g u i = -(D:ℂ)*u i)
+    (hsp : ∀ i, spectralRulerForce g u i = -(D : ℂ) * u i)
     (a b c : ℂ) :
     vectorForce g (calibrationLayer u a b c) =
       calibrationLayer u (-(clockRate (normSq a) (normSq b) (normSq c) : ℝ) • a)
@@ -158,7 +171,7 @@ def calibrationHistory (u : Site → ℂ) (p q s D h : ℝ) (n : ℕ) : State Si
 theorem calibration_exact [Fintype Site] (g : C19Lattice Site) (u : Site → ℂ)
     (p q s D h : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : 0 ≤ s)
     (hu : ∀ i, normSq (u i) = 1)
-    (hsp : ∀ i, spectralRulerForce g u i = -(D:ℂ)*u i)
+    (hsp : ∀ i, spectralRulerForce g u i = -(D : ℂ) * u i)
     (ht₁ : 0 ≤ centeredPhaseRateSq h (clockRate p q s))
     (ht₂ : 0 ≤ centeredPhaseRateSq h (rulerRate p q s D))
     (ht₃ : 0 ≤ centeredPhaseRateSq h (calibrationChiRate p q s D)) (n : ℕ) :

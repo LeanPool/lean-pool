@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -17,7 +18,6 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.longLine false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -136,7 +136,8 @@ theorem patchForce_smooth : ContDiff ℝ 1 patchForce := by
   exact (smooth_localForce (hq none)).add (smooth_response (hq none) hsum)
 
 /-- Exported C19Core declaration: subpatch_bound. -/
-private theorem subpatch_bound [Fintype Site] (g : C19Lattice Site) (q : VectorLayer Site) (i : Site) :
+private theorem subpatch_bound [Fintype Site] (g : C19Lattice Site)
+    (q : VectorLayer Site) (i : Site) :
     ‖forcePatch g q i‖ ≤ ‖q‖ := by
   apply (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr
   intro n

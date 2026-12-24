@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -14,7 +15,6 @@ public import LeanPool.C19Core.Extensions.CoarseGraining.SlowEnvelope
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -119,8 +119,8 @@ theorem native_carrier_removed_pair [Fintype Site] (g : C19Lattice Site) (h K : 
     (hk : 0 ≤ centeredPhaseRateSq h K) (n : ℕ)
     (old now next : State Site)
     (hstep : LeanGauge.advance h (c19Bond g) (carrierLayer (harmonicPhaseStep h K ^ n) old)
-      (carrierLayer (harmonicPhaseStep h K ^ (n+1)) now) =
-        carrierLayer (harmonicPhaseStep h K ^ (n+2)) next)
+      (carrierLayer (harmonicPhaseStep h K ^ (n + 1)) now) =
+        carrierLayer (harmonicPhaseStep h K ^ (n + 2)) next)
     (i : Site) (j : Fin 3) :
     let z := harmonicPhaseStep h K
     let f := vectorForce g (vectorLayer now) i

@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -15,8 +16,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
-set_option linter.style.longLine false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -93,8 +92,9 @@ theorem axisStencilRate_pos (θ : ℝ) (hθ : θ ≠ 0) (hπ : |θ| ≤ Real.pi)
 cubes per ruler wavelength, independently of occupation or the time step. -/
 theorem spectral_ruler_resolution_bound (p q s δ : ℝ) (N : ℕ)
     (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : 0 < s) (hN : 0 < N)
-    (hfixed : δ ≤ s*axisStencilRate (axisAngle N)/(19^2*clockRate p q s)) :
-    δ*(N:ℝ)^2 ≤ 48*Real.pi^2/19^2 := by
+    (hfixed : δ ≤ s * axisStencilRate (axisAngle N) /
+      (19 ^ 2 * clockRate p q s)) :
+    δ * (N : ℝ) ^ 2 ≤ 48 * Real.pi ^ 2 / 19 ^ 2 := by
   have ht : 0 < (N:ℝ) := by exact_mod_cast hN
   have hK : 0 < clockRate p q s := by unfold clockRate; positivity
   have hfit : s*axisStencilRate (axisAngle N)/(19^2*clockRate p q s) ≤
@@ -107,9 +107,10 @@ theorem spectral_ruler_resolution_bound (p q s δ : ℝ) (N : ℕ)
         mul_le_mul_of_nonneg_right hle hn
       _ = _ := by ring
   have hbound := hfixed.trans (hfit.trans
-    (div_le_div_of_nonneg_right (axisStencilRate_bounds (axisAngle N)).2 (by norm_num : 0 ≤ (19:ℝ)^2)))
-  apply (le_div_iff₀ (by norm_num : 0 < (19:ℝ)^2)).mpr
-  have hn := (le_div_iff₀ (by norm_num : 0 < (19:ℝ)^2)).mp hbound
+    (div_le_div_of_nonneg_right (axisStencilRate_bounds (axisAngle N)).2
+      (by norm_num : 0 ≤ (19 : ℝ) ^ 2)))
+  apply (le_div_iff₀ (by norm_num : 0 < (19 : ℝ) ^ 2)).mpr
+  have hn := (le_div_iff₀ (by norm_num : 0 < (19 : ℝ) ^ 2)).mp hbound
   unfold axisAngle at hn
   rw [div_pow] at hn
   have hz := mul_le_mul_of_nonneg_right hn (show 0 ≤ (N:ℝ)^2 by positivity)
@@ -149,7 +150,7 @@ theorem slow_clock_balance (s D slow : ℝ) (hD : 0 ≤ D) :
   ring
 
 /-- Exported C19Core declaration: matched_occupations_pos. -/
-theorem matched_occupations_pos (s D slow : ℝ) (hs : s < 19^2)
+theorem matched_occupations_pos (s D slow : ℝ) (hs : s < 19 ^ 2)
     (hD : 0 ≤ D) (hslow : 0 ≤ slow) :
     0 < matchedClockOccupation s slow ∧ 0 < matchedRulerOccupation s D := by
   have hw : calibrationWell s < 0 := by
@@ -180,8 +181,8 @@ theorem slow_clock_area_error (s θ : ℝ) (hs : 0 ≤ s) (hθ : θ ≠ 0) (h₁
       ring
 
 /-- The same slow clock gives a diverging uniform Ψ rate at fixed nonzero χ occupation. -/
-theorem slow_clock_rest_lower_bound (s θ B : ℝ) (hs₁ : s < 19^2)
-    (hθ : θ ≠ 0) (hB : B*θ^2 < s) :
+theorem slow_clock_rest_lower_bound (s θ B : ℝ) (hs₁ : s < 19 ^ 2)
+    (hθ : θ ≠ 0) (hB : B * θ ^ 2 < s) :
     B < clockRate (matchedClockOccupation s (θ^2))
       (matchedRulerOccupation s (axisStencilRate θ)) s / θ^2 := by
   have hp := matched_occupations_pos s (axisStencilRate θ) (θ^2) hs₁
@@ -193,12 +194,14 @@ theorem slow_clock_rest_lower_bound (s θ B : ℝ) (hs₁ : s < 19^2)
 /-- This is a genuine exact periodic family. Its two Ψ occupations are
 positive, and the normalized phase of each nonzero component can be read. -/
 theorem periodic_matched_calibration (N : ℕ) [NeZero N] (s slow h : ℝ)
-    (hs : 0 < s) (hs₁ : s < 19^2) (hslow : 0 ≤ slow)
+    (hs : 0 < s) (hs₁ : s < 19 ^ 2) (hslow : 0 ≤ slow)
     (ht₁ : 0 ≤ centeredPhaseRateSq h
-      (clockRate (matchedClockOccupation s slow) (matchedRulerOccupation s (axisStencilRate (axisAngle N))) s))
+      (clockRate (matchedClockOccupation s slow)
+        (matchedRulerOccupation s (axisStencilRate (axisAngle N))) s))
     (ht₂ : 0 ≤ centeredPhaseRateSq h
-      (rulerRate (matchedClockOccupation s slow) (matchedRulerOccupation s (axisStencilRate (axisAngle N)))
-        s (axisStencilRate (axisAngle N))))
+      (rulerRate (matchedClockOccupation s slow)
+        (matchedRulerOccupation s (axisStencilRate (axisAngle N))) s
+        (axisStencilRate (axisAngle N))))
     (ht₃ : 0 ≤ centeredPhaseRateSq h slow) :
     let q := calibrationHistory (axisWave N) (matchedClockOccupation s slow)
       (matchedRulerOccupation s (axisStencilRate (axisAngle N))) s (axisStencilRate (axisAngle N)) h
@@ -229,9 +232,9 @@ theorem observed_ruler_resolution_bound (N : ℕ) [NeZero N] (p q s h δ : ℝ) 
     (ht₂ : 0 ≤ centeredPhaseRateSq h (rulerRate p q s (axisStencilRate (axisAngle N))))
     (hfixed :
       let q := calibrationHistory (axisWave N) p q s (axisStencilRate (axisAngle N)) h
-      δ ≤ rulerReading (phaseDeficit ((q n).psi i 1) ((q (n+1)).psi i 1))
-        (phaseDeficit ((q n).psi i 2) ((q (n+1)).psi i 2))) :
-    δ*(N:ℝ)^2 ≤ 48*Real.pi^2/19^2 := by
+      δ ≤ rulerReading (phaseDeficit ((q n).psi i 1) ((q (n + 1)).psi i 1))
+        (phaseDeficit ((q n).psi i 2) ((q (n + 1)).psi i 2))) :
+    δ * (N : ℝ) ^ 2 ≤ 48 * Real.pi ^ 2 / 19 ^ 2 := by
   have hpos : 0 < N := Nat.pos_of_ne_zero (NeZero.ne N)
   have hr := calibration_phase_readings (axisWave N) p q s (axisStencilRate (axisAngle N)) h n i
     hp hq hs.le hh (axisWave_norm N i) ht₁ ht₂
@@ -270,9 +273,9 @@ theorem observed_slow_clock_rates {Site : Type} (u : Site → ℂ)
     (ht₁ : 0 ≤ centeredPhaseRateSq h (clockRate p q s))
     (ht₂ : 0 ≤ centeredPhaseRateSq h (rulerRate p q s D))
     (ht₃ : 0 ≤ centeredPhaseRateSq h (calibrationChiRate p q s D))
-    (hb : calibrationChiRate p q s D = θ^2) :
+    (hb : calibrationChiRate p q s D = θ ^ 2) :
     let old := calibrationHistory u p q s D h n
-    let now := calibrationHistory u p q s D h (n+1)
+    let now := calibrationHistory u p q s D h (n + 1)
     let P := phaseDeficit (old.psi i 1) (now.psi i 1)
     let R := phaseDeficit (old.psi i 2) (now.psi i 2)
     let C := phaseDeficit (old.chi i 0) (now.chi i 0)
@@ -314,7 +317,7 @@ theorem positive_calibration_step (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (h
 /-- A positive timestep and an exact orbit exist for every nondegenerate
 periodic side. Both transported area contributions are nonzero. -/
 theorem matched_periodic_orbit_exists (N : ℕ) [NeZero N] (hN : 2 ≤ N) (s slow : ℝ)
-    (hs : 0 < s) (hs₁ : s < 19^2) (hslow : 0 ≤ slow) :
+    (hs : 0 < s) (hs₁ : s < 19 ^ 2) (hslow : 0 ≤ slow) :
     let D := axisStencilRate (axisAngle N)
     let p := matchedClockOccupation s slow
     let q := matchedRulerOccupation s D

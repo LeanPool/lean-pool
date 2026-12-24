@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -16,8 +17,6 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
-set_option linter.style.longLine false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -30,7 +29,7 @@ def centeredPhaseAngle (h K : ℝ) : ℝ := 2*Real.arcsin (h*Real.sqrt K/2)
 
 /-- Exported C19Core declaration: harmonicPhaseStep_eq_exp. -/
 theorem harmonicPhaseStep_eq_exp (h K : ℝ) (hh : 0 ≤ h) (hK : 0 ≤ K)
-    (hband : h^2*K ≤ 4) :
+     (hband : h ^ 2 * K ≤ 4) :
     harmonicPhaseStep h K = Complex.exp ((centeredPhaseAngle h K : ℝ)*Complex.I) := by
   let y := h*Real.sqrt K/2
   have hy : 0 ≤ y := by dsimp [y]; positivity
@@ -52,7 +51,7 @@ theorem harmonicPhaseStep_eq_exp (h K : ℝ) (hh : 0 ≤ h) (hK : 0 ≤ K)
 
 /-- Exported C19Core declaration: relative_phase_powers_eq_exp. -/
 theorem relative_phase_powers_eq_exp (h A B : ℝ) (n : ℕ) (hh : 0 ≤ h)
-    (hA : 0 ≤ A) (hB : 0 ≤ B) (hA' : h^2*A ≤ 4) (hB' : h^2*B ≤ 4) :
+     (hA : 0 ≤ A) (hB : 0 ≤ B) (hA' : h ^ 2 * A ≤ 4) (hB' : h ^ 2 * B ≤ 4) :
     relativePhaseStep h A B ^ n =
       Complex.exp ((((n:ℝ)*(centeredPhaseAngle h B-centeredPhaseAngle h A):ℝ):ℂ)*Complex.I) := by
   unfold relativePhaseStep
@@ -103,7 +102,8 @@ def relativeClockRate (h K base load : ℝ) : ℝ :=
   load/(2*Real.sqrt base*Real.sqrt (1-h^2*base/4)*Real.sqrt K)
 
 /-- Exported C19Core declaration: phaseAngle_deriv. -/
-private theorem phaseAngle_deriv {h A : ℝ} (hh : 0 ≤ h) (hA : 0 < A) (hB : h^2*A < 4) :
+private theorem phaseAngle_deriv {h A : ℝ} (hh : 0 ≤ h) (hA : 0 < A)
+    (hB : h ^ 2 * A < 4) :
     HasDerivAt (centeredPhaseAngle h)
       (h/(2*Real.sqrt A*Real.sqrt (1-h^2*A/4))) A := by
   let u := h*Real.sqrt A/2
@@ -116,16 +116,22 @@ private theorem phaseAngle_deriv {h A : ℝ} (hh : 0 ≤ h) (hA : 0 < A) (hB : h
   have hu₀ : u ≠ -1 := by linarith
   have h₁ := ((Real.hasDerivAt_sqrt hA.ne').const_mul h).div_const 2
   have h₂ := ((Real.hasDerivAt_arcsin hu₀ hu₁).comp A h₁).const_mul 2
-  change HasDerivAt (centeredPhaseAngle h) (2*(1/Real.sqrt (1-u^2)*(h*(1/(2*Real.sqrt A))/2))) A at h₂
   rw [he] at h₂
   convert h₂ using 1
-  ring
+  · funext x
+    unfold centeredPhaseAngle
+    simp only [Function.comp_apply]
+  · have hsA : Real.sqrt A ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hA)
+    have hs1pos : 0 < 1 - h ^ 2 * A / 4 := by nlinarith
+    have hs1 : Real.sqrt (1 - h ^ 2 * A / 4) ≠ 0 :=
+      ne_of_gt (Real.sqrt_pos.2 hs1pos)
+    field_simp [hsA, hs1]
 
 /-- Both rates have the same unperturbed carrier. Differentiating their
 phase difference cancels the common load. The denominator is χ ticks
 multiplied by the squared spatial ruler chord, not the χ beat itself. -/
 theorem measured_relative_rate_limit {h K base : ℝ} {a b ref : ℝ → ℝ} {a' b' : ℝ}
-    (hh : 0 < h) (hK : 0 < K) (hbase : 0 < base) (hband : h^2*base < 4)
+     (hh : 0 < h) (hK : 0 < K) (hbase : 0 < base) (hband : h ^ 2 * base < 4)
     (ha : a 0 = base) (hb : b 0 = base) (hr : ref 0 = K)
     (hda : HasDerivAt a a' 0) (hdb : HasDerivAt b b' 0) (hdr : ContinuousAt ref 0) :
     Tendsto (fun x =>
@@ -171,12 +177,14 @@ theorem measured_relative_rate_limit {h K base : ℝ} {a b ref : ℝ → ℝ} {a
 /-- Integrate the certified phase rate over a fixed measured time. -/
 theorem relative_phase_at_measured_time {h ω T : ℝ} {a b ref x : ℕ → ℝ} {steps : ℕ → ℕ}
     (hh : 0 ≤ h)
-    (hstable : ∀ᶠ j in atTop, 0 ≤ a j ∧ 0 ≤ b j ∧ h^2*a j ≤ 4 ∧ h^2*b j ≤ 4)
+     (hstable : ∀ᶠ j in atTop, 0 ≤ a j ∧ 0 ≤ b j ∧ h ^ 2 * a j ≤ 4 ∧ h ^ 2 * b j ≤ 4)
     (hrate : Tendsto (fun j =>
-      (centeredPhaseAngle h (b j)-centeredPhaseAngle h (a j))/measuredSlowTick h (ref j) (x j))
+       (centeredPhaseAngle h (b j) - centeredPhaseAngle h (a j)) /
+         measuredSlowTick h (ref j) (x j))
       atTop (𝓝 ω))
     (htick : ∀ᶠ j in atTop, measuredSlowTick h (ref j) (x j) ≠ 0)
-    (htime : Tendsto (fun j => (steps j : ℝ)*measuredSlowTick h (ref j) (x j)) atTop (𝓝 T)) :
+     (htime : Tendsto (fun j => (steps j : ℝ) * measuredSlowTick h (ref j) (x j))
+       atTop (𝓝 T)) :
     Tendsto (fun j => relativePhaseStep h (a j) (b j) ^ steps j) atTop
       (𝓝 (Complex.exp (((T*ω : ℝ) : ℂ)*Complex.I))) := by
   have ht := htime.mul hrate
@@ -208,15 +216,18 @@ private theorem ruler_deriv : HasDerivAt doubledRulerRate 96 0 := by
 
 /-- Exported C19Core declaration: twoChi_beat_limit. -/
 theorem twoChi_beat_limit (h p s : ℝ) (hh : 0 < h)
-    (hk : 0 < p+calibrationWell s) (hb : h^2*(p+calibrationWell s) < 4) :
+     (hk : 0 < p + calibrationWell s) (hb : h ^ 2 * (p + calibrationWell s) < 4) :
     Tendsto (fun x =>
       (centeredPhaseAngle h (twoChiProbeRate p s (24*x) (doubledRulerRate x)) -
-        centeredPhaseAngle h (refinedReference p s x))/measuredSlowTick h (refinedReference p s x) x)
-      (𝓝[≠] (0:ℝ)) (𝓝 (relativeClockRate h (p+calibrationWell s) (p+calibrationWell s) (p/19^2))) := by
+        centeredPhaseAngle h (refinedReference p s x)) /
+          measuredSlowTick h (refinedReference p s x) x)
+      (𝓝[≠] (0 : ℝ))
+      (𝓝 (relativeClockRate h (p + calibrationWell s) (p + calibrationWell s) (p / 19 ^ 2))) := by
   have hd := reference_deriv p s
   have hf : HasDerivAt (fun x => twoChiProbeRate p s (24*x) (doubledRulerRate x))
       (24+p*96/19^2) 0 := hd.add ((ruler_deriv.const_mul p).div_const (19^2))
-  have hr : refinedReference p s 0 = p+calibrationWell s := by simp [refinedReference, twoChiReferenceRate]
+  have hr : refinedReference p s 0 = p + calibrationWell s := by
+    simp [refinedReference, twoChiReferenceRate]
   have hp : twoChiProbeRate p s (24*0) (doubledRulerRate 0) = p+calibrationWell s := by
     simp [twoChiProbeRate, twoChiReferenceRate, doubledRulerRate]
   have he : (24+p*96/19^2-24)/96 = p/19^2 := by ring
@@ -225,25 +236,27 @@ theorem twoChi_beat_limit (h p s : ℝ) (hh : 0 < h)
 
 /-- Exported C19Core declaration: twoChi_psi_shift_limit. -/
 theorem twoChi_psi_shift_limit (h p s b b' : ℝ) (hh : 0 < h)
-    (hk : 0 < p+calibrationWell s) (ha : 0 < p+s) (hb : h^2*(p+s) < 4) :
+     (hk : 0 < p + calibrationWell s) (ha : 0 < p + s) (hb : h ^ 2 * (p + s) < 4) :
     Tendsto (fun x =>
       (centeredPhaseAngle h (twoChiPsiRate p s b' (doubledRulerRate x)) -
         centeredPhaseAngle h (twoChiPsiRate p s b (doubledRulerRate x)))/
-          measuredSlowTick h (refinedReference p s x) x)
-      (𝓝[≠] (0:ℝ)) (𝓝 (relativeClockRate h (p+calibrationWell s) (p+s) ((b'-b)/19^2))) := by
+           measuredSlowTick h (refinedReference p s x) x)
+       (𝓝[≠] (0 : ℝ))
+       (𝓝 (relativeClockRate h (p + calibrationWell s) (p + s) ((b' - b) / 19 ^ 2))) := by
   have hd (v : ℝ) : HasDerivAt (fun x => twoChiPsiRate p s v (doubledRulerRate x)) (v*96/19^2) 0 :=
     ((ruler_deriv.const_mul v).div_const (19^2)).const_add (p+s)
   have hzero (v : ℝ) : twoChiPsiRate p s v (doubledRulerRate 0) = p+s := by
     simp [twoChiPsiRate, doubledRulerRate]
-  have hr : refinedReference p s 0 = p+calibrationWell s := by simp [refinedReference, twoChiReferenceRate]
+  have hr : refinedReference p s 0 = p + calibrationWell s := by
+    simp [refinedReference, twoChiReferenceRate]
   have he : (b'*96/19^2-b*96/19^2)/96 = (b'-b)/19^2 := by ring
   simpa only [he] using measured_relative_rate_limit hh hk ha hb
     (hzero b) (hzero b') hr (hd b) (hd b') (reference_deriv p s).continuousAt
 
 /-- Exported C19Core declaration: twoChi_psi_response_positive. -/
-theorem twoChi_psi_response_positive (h p s b b' : ℝ) (hK : 0 < p+calibrationWell s)
-    (hA : 0 < p+s) (hB : h^2*(p+s) < 4) (hbb : b < b') :
-    0 < relativeClockRate h (p+calibrationWell s) (p+s) ((b'-b)/19^2) := by
+ theorem twoChi_psi_response_positive (h p s b b' : ℝ) (hK : 0 < p + calibrationWell s)
+     (hA : 0 < p + s) (hB : h ^ 2 * (p + s) < 4) (hbb : b < b') :
+     0 < relativeClockRate h (p + calibrationWell s) (p + s) ((b' - b) / 19 ^ 2) := by
   unfold relativeClockRate
   have h₁ : 0 < 1-h^2*(p+s)/4 := by linarith
   positivity
@@ -327,7 +340,7 @@ theorem periodic_ruler_rates (j : ℕ) :
 
 /-- Exported C19Core declaration: sample_fixed_measured_time. -/
 theorem sample_fixed_measured_time (h p s T : ℝ) (hh : 0 < h)
-    (hK : 0 < p+calibrationWell s) (hT : 0 ≤ T) :
+    (hK : 0 < p + calibrationWell s) (hT : 0 ≤ T) :
     ∃ steps : ℕ → ℕ,
       Tendsto (fun j => (steps j : ℝ)*measuredSlowTick h
         (refinedReference p s (periodicRulerRefinement j)) (periodicRulerRefinement j))
@@ -369,10 +382,11 @@ theorem sample_fixed_measured_time (h p s T : ℝ) (hh : 0 < h)
 on the physical phase chart. The time index may round to any native
 step whose measured reading tends to the chosen elapsed reading. -/
 theorem periodic_twoChi_slow_phases (h p s b b' T : ℝ) (steps : ℕ → ℕ)
-    (hh : 0 < h) (hk : 0 < p+calibrationWell s) (ha : 0 < p+s)
-    (hχ : h^2*(p+calibrationWell s) < 4) (hψ : h^2*(p+s) < 4)
-    (ht : Tendsto (fun j => (steps j : ℝ)*
-      measuredSlowTick h (refinedReference p s (periodicRulerRefinement j)) (periodicRulerRefinement j))
+    (hh : 0 < h) (hk : 0 < p + calibrationWell s) (ha : 0 < p + s)
+    (hχ : h ^ 2 * (p + calibrationWell s) < 4) (hψ : h ^ 2 * (p + s) < 4)
+    (ht : Tendsto (fun j => (steps j : ℝ) *
+      measuredSlowTick h (refinedReference p s (periodicRulerRefinement j))
+        (periodicRulerRefinement j))
       atTop (𝓝 T)) :
     let x := periodicRulerRefinement
     let R := refinedReference p s ∘ x

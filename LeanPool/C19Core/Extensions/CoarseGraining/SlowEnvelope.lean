@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -14,7 +15,6 @@ public import LeanPool.C19Core.Extensions.CoarseGraining.OperationalScale
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -56,7 +56,7 @@ theorem relative_step_chord (h A B : ℝ) (hA : 0 ≤ centeredPhaseRateSq h A) :
 
 /-- Exported C19Core declaration: radial_rate_difference. -/
 private theorem radial_rate_difference (h A B : ℝ) (ha : 0 ≤ A) (hab : A ≤ B)
-    (hB : h^2*B ≤ 1) :
+    (hB : h ^ 2 * B ≤ 1) :
     0 ≤ centeredPhaseRateSq h A ∧
     centeredPhaseRateSq h A ≤ centeredPhaseRateSq h B ∧
     centeredPhaseRateSq h B - centeredPhaseRateSq h A ≤ B-A := by
@@ -78,7 +78,7 @@ private theorem radial_rate_difference (h A B : ℝ) (ha : 0 ≤ A) (hab : A ≤
 /-- A nonzero carrier gap converts a squared-rate change to a phase change.
 The constant does not involve the size of the periodic array. -/
 theorem relative_step_bound (h A B μ : ℝ) (hh : 0 ≤ h) (hh₁ : h ≤ 1)
-    (ha : 0 ≤ A) (hab : A ≤ B) (hB : h^2*B ≤ 1) (hμ : 0 < μ)
+    (ha : 0 ≤ A) (hab : A ≤ B) (hB : h ^ 2 * B ≤ 1) (hμ : 0 < μ)
     (hgap : μ ≤ Real.sqrt (centeredPhaseRateSq h A)) :
     ‖relativePhaseStep h A B - 1‖ ≤ h*(B-A)*(1/2+1/μ) := by
   obtain ⟨hA, hAB, hD⟩ := radial_rate_difference h A B ha hab hB
@@ -125,8 +125,8 @@ private theorem norm_pow_sub_one (z : ℂ) (hz : ‖z‖ = 1) (n : ℕ) :
 
 /-- The chord travelled by the native χ reference per step is exactly h θ. -/
 theorem slow_chi_clock_chord (h θ : ℝ) (hh : 0 ≤ h) (hθ : 0 ≤ θ)
-    (hk : 0 ≤ centeredPhaseRateSq h (θ^2)) :
-    ‖harmonicPhaseStep h (θ^2) - 1‖ = h*θ := by
+    (hk : 0 ≤ centeredPhaseRateSq h (θ ^ 2)) :
+    ‖harmonicPhaseStep h (θ ^ 2) - 1‖ = h * θ := by
   have hu := (harmonicPhaseStep_laws h (θ^2) hk).1
   have hc : normSq (harmonicPhaseStep h (θ^2) - 1) = (h*θ)^2 := by
     simp only [normSq_apply, Complex.sub_re, Complex.sub_im, one_re, one_im, sub_zero,
@@ -140,8 +140,8 @@ area-driven relative Ψ phase change goes to zero with the spatial pitch. -/
 theorem envelope_on_chi_clock (h θ p q s μ T : ℝ) (n : ℕ)
     (hh : 0 ≤ h) (hh₁ : h ≤ 1) (hθ : 0 < θ) (hp : 0 ≤ p) (hq : 0 ≤ q) (hs : 0 ≤ s)
     (hμ : 0 < μ) (hgap : μ ≤ Real.sqrt (centeredPhaseRateSq h (clockRate p q s)))
-    (hband : h^2*rulerRate p q s (axisStencilRate θ) ≤ 1)
-    (ht : (n:ℝ)*h*θ ≤ T) :
+    (hband : h ^ 2 * rulerRate p q s (axisStencilRate θ) ≤ 1)
+    (ht : (n : ℝ) * h * θ ≤ T) :
     ‖relativePhaseStep h (clockRate p q s) (rulerRate p q s (axisStencilRate θ))^n-1‖ ≤
       T*θ*(12*s/19^2)*(1/2+1/μ) := by
   let A := clockRate p q s
@@ -175,9 +175,9 @@ theorem envelope_on_chi_clock (h θ p q s μ T : ℝ) (n : ℕ)
 on the Ψ carrier. Softening χ within this family cannot rescue the beat. -/
 theorem envelope_uniform_on_chi_clock (h θ p q s T : ℝ) (n : ℕ)
     (hh : 0 ≤ h) (hh₁ : h ≤ 1) (hθ : 0 < θ) (hp : 0 ≤ p) (hq : 0 ≤ q)
-    (hs : 0 < s) (hs₁ : s ≤ 19^2)
-    (hband : h^2*rulerRate p q s (axisStencilRate θ) ≤ 1)
-    (ht : (n:ℝ)*h*θ ≤ T) :
+    (hs : 0 < s) (hs₁ : s ≤ 19 ^ 2)
+    (hband : h ^ 2 * rulerRate p q s (axisStencilRate θ) ≤ 1)
+    (ht : (n : ℝ) * h * θ ≤ T) :
     ‖relativePhaseStep h (clockRate p q s) (rulerRate p q s (axisStencilRate θ))^n-1‖ ≤
       T*θ*(12/19^2)*(19^2/2+38) := by
   let A := clockRate p q s
@@ -217,9 +217,9 @@ theorem envelope_uniform_on_chi_clock (h θ p q s T : ℝ) (n : ℕ)
 theorem measured_envelope_on_chi_clock {Site : Type} (u : Site → ℂ)
     (h θ p q s T : ℝ) (n : ℕ) (i : Site)
     (hh : 0 ≤ h) (hh₁ : h ≤ 1) (hθ : 0 < θ) (hp : 0 ≤ p) (hq : 0 ≤ q)
-    (hs : 0 < s) (hs₁ : s ≤ 19^2)
-    (hband : h^2*rulerRate p q s (axisStencilRate θ) ≤ 1)
-    (ht : (n:ℝ)*h*θ ≤ T) :
+    (hs : 0 < s) (hs₁ : s ≤ 19 ^ 2)
+    (hband : h ^ 2 * rulerRate p q s (axisStencilRate θ) ≤ 1)
+    (ht : (n : ℝ) * h * θ ≤ T) :
     let state := calibrationHistory u p q s (axisStencilRate θ) h
     let z₀ := relativePsiPhase (state 0) i
     ‖relativePsiPhase (state n) i-z₀‖ ≤ (T*θ*(12/19^2)*(19^2/2+38))*‖z₀‖ := by
@@ -231,7 +231,7 @@ theorem measured_envelope_on_chi_clock {Site : Type} (u : Site → ℂ)
 /-- The exact sine part of the demodulated step factors through the difference
 of squared rates. This is a genuine Ψ phase observable on the longer clock. -/
 theorem relative_step_im_formula (h A B : ℝ) (hh : h ≠ 0) (ha : 0 ≤ A)
-    (hab : A ≤ B) (hband : h^2*B ≤ 1)
+    (hab : A ≤ B) (hband : h ^ 2 * B ≤ 1)
     (hcarrier : 0 < centeredPhaseRateSq h A) :
     let a := Real.sqrt (centeredPhaseRateSq h A)
     let b := Real.sqrt (centeredPhaseRateSq h B)
@@ -260,8 +260,8 @@ theorem relative_step_im_formula (h A B : ℝ) (hh : h ≠ 0) (ha : 0 ≤ A)
 
 /-- Exported C19Core declaration: chi_on_area_time. -/
 theorem chi_on_area_time (h θ : ℝ) (hh : 0 < h) (hθ : 0 < θ)
-    (hk : 0 ≤ centeredPhaseRateSq h (θ^2)) :
-    ‖harmonicPhaseStep h (θ^2)-1‖/(h*θ^2) = 1/θ := by
+    (hk : 0 ≤ centeredPhaseRateSq h (θ ^ 2)) :
+    ‖harmonicPhaseStep h (θ ^ 2) - 1‖ / (h * θ ^ 2) = 1 / θ := by
   rw [slow_chi_clock_chord h θ hh.le hθ.le hk]
   field_simp
 
@@ -329,7 +329,8 @@ private theorem unit_phase_powers_close (x y : ℂ) (hx : ‖x‖ = 1) (hy : ‖
 /-- At fixed accumulated χ time the χ clock itself converges to its unit
 phase orbit. Together with the Ψ estimate this certifies the distinct limits. -/
 theorem chi_phase_converges_on_clock (h θ T : ℝ) (n : ℕ)
-    (hh : 0 ≤ h) (hθ : 0 ≤ θ) (hdt : h*θ ≤ 1) (ht : (n:ℝ)*(h*θ) ≤ T) :
+    (hh : 0 ≤ h) (hθ : 0 ≤ θ) (hdt : h * θ ≤ 1)
+    (ht : (n : ℝ) * (h * θ) ≤ T) :
     ‖harmonicPhaseStep h (θ^2)^n - Complex.exp (((n:ℝ)*(h*θ):ℝ)*Complex.I)‖ ≤ 2*T*(h*θ) := by
   let r := h*θ
   let x := harmonicPhaseStep r 1

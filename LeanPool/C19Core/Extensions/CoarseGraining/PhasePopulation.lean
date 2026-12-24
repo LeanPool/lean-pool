@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -14,8 +15,6 @@ public import LeanPool.C19Core.Extensions.CoarseGraining.PhaseModulation
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
-set_option linter.style.longLine false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -57,21 +56,21 @@ sample when the total is held fixed. The split is invisible even to the
 individual phase readings, so it is also invisible to the clock and ruler. -/
 theorem split_chi_phases_equal (u : Site → ℂ) (p b c b' c' L D h : ℝ)
     (hb : 0 < b) (hc : 0 < c) (hb' : 0 < b') (hc' : 0 < c')
-    (hs : b+c = b'+c') (n : ℕ) (i : Site) :
+    (hs : b + c = b' + c') (n : ℕ) (i : Site) :
     (threeComponentPhases (twoChiHistory u p b c L D h n) i).2 =
       (threeComponentPhases (twoChiHistory u p b' c' L D h n) i).2 := by
   simp only [threeComponentPhases, twoChiHistory, stateOfLayer, twoChiLayer]
-  change (unitPhase (clockAmplitude b h (twoChiProbeRate p (b+c) L D) n*u i),
-      unitPhase (clockAmplitude c h (twoChiReferenceRate p (b+c) L) n*star (u i))) =
-    (unitPhase (clockAmplitude b' h (twoChiProbeRate p (b'+c') L D) n*u i),
-      unitPhase (clockAmplitude c' h (twoChiReferenceRate p (b'+c') L) n*star (u i)))
+  change (unitPhase (clockAmplitude b h (twoChiProbeRate p (b + c) L D) n * u i),
+       unitPhase (clockAmplitude c h (twoChiReferenceRate p (b + c) L) n * star (u i))) =
+     (unitPhase (clockAmplitude b' h (twoChiProbeRate p (b' + c') L D) n * u i),
+       unitPhase (clockAmplitude c' h (twoChiReferenceRate p (b' + c') L) n * star (u i)))
   rw [← hs, clock_amplitude_unit_phase _ _ _ hb, clock_amplitude_unit_phase _ _ _ hc,
     clock_amplitude_unit_phase _ _ _ hb', clock_amplitude_unit_phase _ _ _ hc']
 
 /-- Exported C19Core declaration: split_launch_phases_equal. -/
 theorem split_launch_phases_equal (u : Site → ℂ) (p b c b' c' L D h : ℝ)
     (hb : 0 < b) (hc : 0 < c) (hb' : 0 < b') (hc' : 0 < c')
-    (hs : b+c = b'+c') (i : Site) :
+    (hs : b + c = b' + c') (i : Site) :
     threeComponentPhases (twoChiHistory u p b c L D h 0) i =
       threeComponentPhases (twoChiHistory u p b' c' L D h 0) i := by
   apply Prod.ext
@@ -80,9 +79,9 @@ theorem split_launch_phases_equal (u : Site → ℂ) (p b c b' c' L D h : ℝ)
 
 /-- Exported C19Core declaration: split_populations. -/
 theorem split_populations (u : Site → ℂ) (p b c L D h : ℝ)
-    (hb : 0 ≤ b) (hc : 0 ≤ c) (i : Site) (hu : normSq (u i)=1) (n : ℕ)
-    (hsb : 0 ≤ centeredPhaseRateSq h (twoChiProbeRate p (b+c) L D))
-    (hsc : 0 ≤ centeredPhaseRateSq h (twoChiReferenceRate p (b+c) L)) :
+    (hb : 0 ≤ b) (hc : 0 ≤ c) (i : Site) (hu : normSq (u i) = 1) (n : ℕ)
+    (hsb : 0 ≤ centeredPhaseRateSq h (twoChiProbeRate p (b + c) L D))
+    (hsc : 0 ≤ centeredPhaseRateSq h (twoChiReferenceRate p (b + c) L)) :
     normSq ((twoChiHistory u p b c L D h n).chi i 1) = b ∧
     normSq ((twoChiHistory u p b c L D h n).chi i 2) = c := by
   change normSq (clockAmplitude b h _ n*u i) = b ∧
@@ -93,9 +92,10 @@ theorem split_populations (u : Site → ℂ) (p b c L D h : ℝ)
 
 /-- Exported C19Core declaration: population_shift_at_fixed_time. -/
 theorem population_shift_at_fixed_time (h p b c b' c' T : ℝ) (hh : 0 < h) (hp : 0 ≤ p)
-    (hs : b+c = b'+c')
-    (hk : 0 < p+calibrationWell (b+c)) (ha : 0 < p+(b+c))
-    (hχ : h^2*(p+calibrationWell (b+c)) < 4) (hψ : h^2*(p+(b+c)) < 4) (hT : 0 ≤ T) :
+    (hs : b + c = b' + c')
+    (hk : 0 < p + calibrationWell (b + c)) (ha : 0 < p + (b + c))
+    (hχ : h ^ 2 * (p + calibrationWell (b + c)) < 4)
+    (hψ : h ^ 2 * (p + (b + c)) < 4) (hT : 0 ≤ T) :
     ∃ steps : ℕ → ℕ,
       Tendsto (fun j => (steps j : ℝ)*measuredSlowTick h
         (refinedReference p (b+c) (periodicRulerRefinement j)) (periodicRulerRefinement j))
@@ -116,7 +116,7 @@ theorem population_shift_at_fixed_time (h p b c b' c' T : ℝ) (hh : 0 < h) (hp 
 
 /-- Exported C19Core declaration: split_witness_band. -/
 private theorem split_witness_band (N : ℕ) (b c : ℝ) (hb : 0 ≤ b) (hc : 0 ≤ c)
-    (hs : b+c=256) :
+    (hs : b + c = 256) :
     let d := axisStencilRate (2*axisAngle N)
     let l := axisStencilRate (axisAngle N)
     0 ≤ centeredPhaseRateSq (1/64) (twoChiPsiRate 4 (b+c) b d) ∧
@@ -138,7 +138,9 @@ private theorem split_witness_band (N : ℕ) (b c : ℝ) (hb : 0 ≤ b) (hc : 0 
   dsimp only
   rw [hs]
   refine ⟨hs' _ ?_ ?_, hs' _ ?_ ?_, hs' _ ?_ ?_⟩
-  all_goals (norm_num [twoChiPsiRate, twoChiProbeRate, twoChiReferenceRate, calibrationWell]; linarith)
+  all_goals
+    norm_num [twoChiPsiRate, twoChiProbeRate, twoChiReferenceRate, calibrationWell]
+    linarith
 
 /-- The concrete counterexample has the same three phases at launch and
 the same two χ phases throughout. Only the split of a fixed total χ

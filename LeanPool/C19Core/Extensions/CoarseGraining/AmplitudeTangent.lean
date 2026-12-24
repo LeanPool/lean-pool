@@ -1,12 +1,13 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
 -/
 
 /-
-Copyright (c) 2026 G. D. Partin. All rights reserved.
-Released under MIT license as described in the file LICENSE.
-Authors: G. D. Partin
+Downstream LeanPool port of gpartin/C19Core at commit
+08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+MIT-licensed; its attribution is retained in the repository notices.
 -/
 module
 
@@ -15,7 +16,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.longLine false
 
 @[expose] public section
 namespace C19Core.CoarseGraining
@@ -159,7 +159,8 @@ theorem polarized_centered_step [Fintype Site] (g : C19Lattice Site) (h : ℝ)
       polarizedLayer (fun i => scalarCenteredStep h (a₀ i) (a i) (polarizedPsiForce g a b c i))
         (fun i => scalarCenteredStep h (b₀ i) (b i) (polarizedChiForce g a b c i))
         (fun i => scalarCenteredStep h (c₀ i) (c i) (polarizedChiForce g a c b i)) := by
-  rw [native_vector_step, vectorLayer_stateOfLayer, vectorLayer_stateOfLayer, polarized_vector_force]
+  rw [native_vector_step, vectorLayer_stateOfLayer,
+    vectorLayer_stateOfLayer, polarized_vector_force]
   funext i
   apply Prod.ext <;> funext j <;>
     simp only [Pi.add_apply, Pi.sub_apply, two_nsmul, Prod.fst_add, Prod.snd_add, Prod.fst_sub,
