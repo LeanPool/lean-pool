@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Global phase symmetry and Noether conservation
+  description: A finite complex three-component lattice action is differentiated in real
+    coordinates. The development proves the canonical kinetic momentum and the zero contraction
+    of the complete action variation with the common global phase generator. It stops at this
+    action-level result and does not identify a physical charge or continuum theory.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37J35
+  - 49J40
+  - 70H03
+sources:
+- title: LeanNoetherDerivation
+  id: https://github.com/gpartin/LeanNoetherDerivation/tree/7bdd61caab20f0116fbd420717b50109fb574e58
+  relationship: other
+  note: Primary source project. This card is a reviewed local adaptation pending external review.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanNoether.substrate_potential_phase_contraction_zero
+  - declaration: LeanNoether.substrate_lagrangian_phase_directional_derivative_zero
+  - declaration: LeanNoether.canonical_momentum_is_kinetic_directional_derivative
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the mathematical development; AI assistants assisted with Lean
+    implementation, refactoring, porting, and verification.
+review:
+  status: Local static precheck passed; compile pending dependency-cache repair
+  notes: The source declarations are pinned to the recorded owner commit. Production files are
+    sorry-free and the card metadata has no internal framework labels. The target-branch fetch was
+    unavailable during this preparation, and the cached LeanPool dependencies contain missing or
+    incompatible compiled artifacts; CI must perform the final clean build.

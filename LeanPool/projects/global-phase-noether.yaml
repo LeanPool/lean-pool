@@ -1,0 +1,46 @@
+slug: global-phase-noether
+title: Global phase symmetry and Noether conservation
+summary: Proves the canonical kinetic momentum and the zero directional variation of a finite
+  complex three-component lattice action under a common global phase rotation. The result is an
+  action-level symmetry and conservation-law precursor; it does not assert a physical charge or
+  a continuum field theory.
+branch: mathematical physics
+entry_module: LeanPool.GlobalPhaseNoether
+authors:
+- G. D. Partin
+source:
+  title: LeanNoetherDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanNoetherDerivation/tree/7bdd61caab20f0116fbd420717b50109fb574e58
+  github_repo: gpartin/LeanNoetherDerivation
+  commit: 7bdd61caab20f0116fbd420717b50109fb574e58
+license: MIT
+status: local-verification
+provenance: AI
+provenance_evidence: G. D. Partin directed the mathematical development; AI assistants assisted with
+  Lean implementation, refactoring, porting, and verification. The port preserves the source
+  declarations and records its source commit explicitly.
+main_declarations:
+- LeanNoether.substrate_potential_phase_contraction_zero
+- LeanNoether.substrate_lagrangian_phase_directional_derivative_zero
+- LeanNoether.canonical_momentum_is_kinetic_directional_derivative
+main_results:
+- declaration: LeanNoether.substrate_potential_phase_contraction_zero
+  informal: The complete finite potential has zero real directional derivative along the common
+    phase tangent, including local, directed-area, and spring contributions.
+- declaration: LeanNoether.substrate_lagrangian_phase_directional_derivative_zero
+  informal: The full action has zero directional derivative along the common phase rotation when
+    the kinetic and potential contributions are combined.
+- declaration: LeanNoether.canonical_momentum_is_kinetic_directional_derivative
+  informal: The canonical kinetic momentum is exactly the real directional derivative of the
+    kinetic term in every finite coordinate direction.
+tags:
+- symmetry
+- conservation-law
+- variational-calculus
+- lattice-dynamics
+msc:
+- 37J35
+- 49J40
+- 70H03
