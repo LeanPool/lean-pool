@@ -115,7 +115,7 @@ private lemma finIdx_eq_of_card_le (h : F.card ≤ k) : finIdx F t k = t := by
 private lemma finIdx_le (hF : ∀ s ∈ F, s ≤ t) (k : ℕ) : finIdx F t k ≤ t := by
   unfold finIdx
   split_ifs with h
-  · exact hF _ (F.orderIsoOfFin rfl ⟨k, h⟩).2
+  · exact hF _ (F.orderIsoOfFin rfl ⟨k, h⟩).property
   · exact le_rfl
 
 private lemma finIdx_lt_finIdx_iff (hk : k < F.card) (hl : l < F.card) :
@@ -134,7 +134,7 @@ private lemma finIdx_monotone (hF : ∀ s ∈ F, s ≤ t) : Monotone (finIdx F t
 
 private lemma exists_finIdx_eq {s : ι} (hs : s ∈ F) : ∃ k, k < F.card ∧ finIdx F t k = s := by
   obtain ⟨k, hk⟩ := (F.orderIsoOfFin rfl).surjective ⟨s, hs⟩
-  exact ⟨k, k.2, by rw [finIdx, dite_eq_left k.2, Fin.eta, hk]⟩
+  exact ⟨k, k.isLt, by rw [finIdx, dite_eq_left k.isLt, Fin.eta, hk]⟩
 
 /-- Mathlib's `MeasureTheory.upcrossingsBefore_lt_of_exists_upcrossing` with the levels reached
 rather than crossed (after `LeanPool.KLS.BrownianMotion.Auxiliary.Upcrossing`). -/
@@ -444,7 +444,7 @@ private theorem Submartingale.ae_tendsto_limitProcess_natCast (hX : Submartingal
     intro s u hsu
     obtain ⟨q, hsq, hqu⟩ := exists_rat_btwn (show (s : ℝ) < u from hsu)
     exact ⟨_, ⟨q, rfl⟩, Real.lt_toNNReal_iff_coe_lt.2 hsq,
-      (Real.toNNReal_lt_iff_lt_coe (s.2.trans hsq.le)).2 hqu⟩
+      (Real.toNNReal_lt_iff_lt_coe (s.val_nonneg.trans hsq.le)).2 hqu⟩
   have hDN : ∀ n : ℕ, (n : ℝ≥0) ∈ D := fun n ↦ ⟨n, by simp⟩
   filter_upwards [hlim, hrc, hX.ae_not_frequently_lt_and_frequently_gt
     (countable_range fun q : ℚ ↦ (q : ℝ).toNNReal) hK] with ω h1 h2 h3
