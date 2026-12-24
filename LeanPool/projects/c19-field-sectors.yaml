@@ -12,9 +12,9 @@ source:
   title: LeanGravityDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d
+  url: https://github.com/gpartin/LeanGravityDerivation/tree/f0f80f90db31815833df1a8eba88ffd6688c6ac7
   github_repo: gpartin/LeanGravityDerivation
-  commit: dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d
+  commit: f0f80f90db31815833df1a8eba88ffd6688c6ac7
 license: MIT
 status: verified
 provenance: AI
@@ -24,6 +24,7 @@ provenance_evidence: G. D. Partin directed the mathematical investigation and re
 main_declarations:
 - LeanEinstein.Stage2.clock_from_measured_energy
 - LeanEinstein.Stage2.massive_ball_clock
+- LeanEinstein.Stage2.measuredWeakSourceResponse
 main_results:
 - declaration: LeanEinstein.Stage2.clock_from_measured_energy
   informal: A decaying tangent on the admitted rotating family has its magnitude-clock perturbation
@@ -31,6 +32,9 @@ main_results:
 - declaration: LeanEinstein.Stage2.massive_ball_clock
   informal: The native clock deficit of a positive-radius solid ball converges on refinement
     and its far-field coefficient is proportional to the measured first-order mass.
+- declaration: LeanEinstein.Stage2.measuredWeakSourceResponse
+  informal: The packaged measured weak-source response exposes the coefficient and positivity
+    assumptions needed by downstream observer comparisons without importing a motion law.
 tags:
 - mathematical-physics
 - discrete-green-function
