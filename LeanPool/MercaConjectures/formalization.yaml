@@ -55,6 +55,12 @@ status:
     Conjectures 2, 3, 4 and 5 of the Axioms article. Conjectures 1, 6 and 7 are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
+  main_results:
+    - declaration: MercaConjectures.conjecture2_false
+    - declaration: MercaConjectures.conjecture2_corrected
+    - declaration: MercaConjectures.conjecture3
+    - declaration: MercaConjectures.conjecture4_false
+    - declaration: MercaConjectures.conjecture5
   axioms: []
 
 automation:
