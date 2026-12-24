@@ -32,8 +32,9 @@ automation:
   notes: G. D. Partin directed the mathematical development; AI assistants assisted with Lean
     implementation, refactoring, porting, and verification.
 review:
-  status: Local static precheck passed; compile pending dependency-cache repair
+  status: Local verification passed; external CI pending
   notes: The source declarations are pinned to the recorded owner commit. Production files are
-    sorry-free and the card metadata has no internal framework labels. The target-branch fetch was
-    unavailable during this preparation, and the cached LeanPool dependencies contain missing or
-    incompatible compiled artifacts; CI must perform the final clean build.
+    sorry-free, the card metadata has no internal framework labels, the isolated project build
+    passes, the LeanPool linter and style checks pass, the generated-index check passes, and the
+    challenge/submission pair validates. The target-branch fetch was unavailable during this
+    preparation; external CI remains the final repository-wide gate.
