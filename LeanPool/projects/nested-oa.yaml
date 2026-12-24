@@ -1,0 +1,40 @@
+slug: nested-oa
+title: Binary subarrays in cyclic difference schemes
+summary: Formalizes a construction proving the Niu--Lei--Tian conjecture on nested
+  orthogonal arrays. For every odd s at least 5 it constructs a cyclic difference
+  scheme whose development contains an OA(8, 4, 2, 3), with explicit certificates
+  through s = 73 and a general orthomorphism construction above that range.
+branch: combinatorial design theory and nested orthogonal arrays
+entry_module: LeanPool.NestedOA
+authors:
+- Matthew Fong
+source:
+  title: Binary subarrays in cyclic difference schemes: a proof of Conjecture 2.16 of Niu, Lei and Tian
+  authors:
+  - Matthew Fong
+  arxiv: 2612.07687
+  doi: 10.5281/zenodo.25423830
+  url: https://github.com/matthewfongappdev-lgtm/nested-oa-binary-subarrays
+  github_repo: matthewfongappdev-lgtm/nested-oa-binary-subarrays
+  commit: 0bc310fcb284635ea7d891477449ef981a340694e
+license: MIT
+status: verified
+provenance: AI
+main_declarations:
+- P044B.main_theorem
+- P044.main_theorem
+main_results:
+- declaration: P044B.main_theorem
+  informal: For every odd s with 5 ≤ s ≤ 73, there is a cyclic difference scheme D₃(s², 4, s) whose development contains an OA(8, 4, 2, 3), and the outer size s³ is optimal.
+  source_ref: Problems/P044B.lean; Conjecture 2.16 of Niu, Lei and Tian.
+- declaration: P044.main_theorem
+  informal: For every odd s ≥ 5, there is a cyclic difference scheme D₃(s², 4, s) whose development contains an OA(8, 4, 2, 3), and the outer size s³ is optimal.
+  source_ref: Problems/P044.lean; the general orthomorphism construction extends the explicit range.
+tags:
+- combinatorial-designs
+- orthogonal-arrays
+- difference-schemes
+- finite-fields
+msc:
+- 05B05
+- 05B20
