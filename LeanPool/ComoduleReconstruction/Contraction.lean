@@ -124,7 +124,7 @@ theorem lTensor_map_tensorTensorTensorComm {V W : Type*} [AddCommMonoid V] [Modu
         (TensorProduct.tensorTensorTensorComm R M C N D (p ⊗ₜ q)) =
       TensorProduct.tensorTensorTensorComm R M V N W (s.lTensor M p ⊗ₜ t.lTensor N q) := by
   simpa only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.lTensor_def,
-    TensorProduct.map_id, LinearEquiv.coe_coe] using
+    TensorProduct.map_id, LinearEquiv.coe_toLinearMap] using
     (LinearMap.congr_fun (TensorProduct.tensorTensorTensorComm_comp_map R
       (LinearMap.id : M →ₗ[R] M) s (LinearMap.id : N →ₗ[R] N) t) (p ⊗ₜ q)).symm
 
