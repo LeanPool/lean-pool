@@ -19,7 +19,6 @@ open Matrix
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexConjugate
 namespace C110.SingleStrength.PrivatePreflight
 open AbphLean.GRR01.QuaternionMirror (RQuat)
-open AbphLean.GRR01.HolonomyReduction (QMat)
 open GRR01.PhysicalGramRepair (FullIndex FullGram projector)
 open NativeMenu
 
@@ -41,19 +40,13 @@ def updatedGains {k : ℕ} (ρ h : ℝ) (y : BaseQuery k → ℝ) (z : Option (O
   match z with
   | none => C
   | some (w, v) =>
-    let trace := predictedTraceFromSlots w.slots
+    let trace := fun gains => predicted gains w
     orientReconstructionGains C (predictedTraceMean trace C) (predictedTraceDifference trace C)
       (oneRingTrace w.n ρ h v)
 
 /-- Radius estimates from the pair observations in the raw base data. -/
 def rawRadii {k : ℕ} (ρ h : ℝ) (y : BaseQuery k → ℝ) (pair : UpperPair (Fin (k + 1))) : ℝ :=
   decodedRadius ρ h (y (Sum.inl pair))
-
-/-- A reconstructed overlap block built from its measured radius and oriented gain;
-diagonal blocks are identities. -/
-def fromRawBlock {k : ℕ} (ρ h : ℝ) (y : BaseQuery k → ℝ) (U : NonanchorId k → RQuat)
-    (i j : Fin (k + 1)) : QMat :=
-  reconstructionBlockFromRadii (rawRadii ρ h y) U i j
 
 /-- A single total decoder, independent of the physical source and of the theorem's witness map. -/
 def rawDecode {k : ℕ} : Decoder k := fun ρ h y z i =>
