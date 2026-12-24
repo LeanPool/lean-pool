@@ -21,25 +21,33 @@ nested orthogonal array conjecture.
 
 namespace P044
 
+/-- A row has four entries indexed by `Fin 4`. -/
 abbrev Row (α : Type) := Fin 4 → α
+
+/-- A cyclic difference scheme with entries in `ZMod s`. -/
 abbrev Scheme (s : ℕ) := ZMod s × ZMod s → Row (ZMod s)
 
 variable {s : ℕ}
 
+/-- Every three-column difference map of `D` is bijective. -/
 def IsD3 (D : Scheme s) : Prop :=
   ∀ i j k : Fin 4, i ≠ j → i ≠ k → j ≠ k →
     Function.Bijective (fun r => (D r j - D r i, D r k - D r i))
 
+/-- Develop a difference-scheme row by translating it in `ZMod s`. -/
 def develop (D : Scheme s) (p : (ZMod s × ZMod s) × ZMod s) : Row (ZMod s) :=
   fun i => D p.1 i + p.2
 
+/-- Project one row onto three selected columns. -/
 def project {ι α : Type} (A : ι → Row α) (i j k : Fin 4) (r : ι) :=
   (A r i, A r j, A r k)
 
+/-- The array `A` is orthogonal on every triple of columns. -/
 def IndexOneOA {ι α : Type} (A : ι → Row α) : Prop :=
   ∀ i j k : Fin 4, i ≠ j → i ≠ k → j ≠ k →
     Function.Bijective (project A i j k)
 
+/-- The array contains the eight even-weight binary words after relabelling. -/
 def ContainsBinary {ι : Type} (A : ι → Row (ZMod s)) : Prop :=
   ∃ (B : Fin 8 → Row (Fin 2)) (pick : Fin 8 ↪ ι)
     (label : Fin 4 → (Fin 2 ↪ ZMod s)),
@@ -59,7 +67,7 @@ lemma bound [NeZero s] : RunBound s := by
 lemma size [NeZero s] : Nat.card ((ZMod s × ZMod s) × ZMod s) = s ^ 3 := by
   simp [Nat.card_eq_fintype_card, ZMod.card, pow_succ]
 
-lemma developed [NeZero s] {D : Scheme s} (h : IsD3 D) : IndexOneOA (develop D) := by
+lemma developed {D : Scheme s} (h : IsD3 D) : IndexOneOA (develop D) := by
   intro i j k ij ik jk
   obtain ⟨hi, hs⟩ := h i j k ij ik jk
   constructor
@@ -121,6 +129,7 @@ lemma isD3_of [NeZero s] (D : Scheme s) (P : Row (ZMod s) → Prop)
 /-- The diagonally cyclic Latin square `F(x,y) = x + f(y-x)`. -/
 def Fsq (f : ZMod s → ZMod s) (x y : ZMod s) : ZMod s := x + f (y - x)
 
+/-- A row whose two opposite entries have equal `Fsq` values. -/
 def Rel (f : ZMod s → ZMod s) (r : Row (ZMod s)) : Prop :=
   Fsq f (r 0) (r 1) = Fsq f (r 2) (r 3)
 
@@ -218,7 +227,7 @@ lemma evenB_par (r : Fin 8) :
     (evenB r 0 = evenB r 1 ↔ evenB r 2 = evenB r 3) := by
   revert r; unfold evenB; decide
 
-lemma binary_of [NeZero s] (f : ZMod s ≃ ZMod s) {b c : ZMod s} (L1 L2 : Fin 2 ↪ ZMod s)
+lemma binary_of (f : ZMod s ≃ ZMod s) {b c : ZMod s} (L1 L2 : Fin 2 ↪ ZMod s)
     (hv : ∀ x y : Fin 2, Fsq f (L1 x) (L2 y) = if x = y then f b else f c) :
     ContainsBinary (develop (schemeOf f)) := by
   have hkey : ∀ r, Fsq f (wordOf L1 L2 r 0) (wordOf L1 L2 r 1) =
@@ -870,6 +879,7 @@ def square9 (x y : ZMod 9) : ZMod 9 :=
     475160283, 561703842, 638412057, 780624135, 857231460]
   ↑(rows x / 10 ^ (8 - y.val) % 10)
 
+/-- The explicit order-nine difference scheme. -/
 def scheme9 : Scheme 9 :=
   fun p => ![0, p.1, p.2, square9 p.1 p.2]
 
