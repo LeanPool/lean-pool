@@ -107,11 +107,11 @@ public theorem problem_braiding_symmetric_iff.{u} :
   _root_.LeanPool.ComoduleReconstruction.braiding_symmetric_iff
 
 public theorem problem_isCoquasitriangular_one_iff.{u, v} :
-    ∀ {k : Type u} {H : Type v} [Field k] [Ring H] [Bialgebra k H],
+    ∀ {k : Type u} {H : Type v} [CommSemiring k] [Semiring H] [Bialgebra k H],
       IsCoquasitriangular (1 : WithConv (H ⊗[k] H →ₗ[k] k)) ↔ ∀ a b : H, a * b = b * a :=
   _root_.LeanPool.ComoduleReconstruction.isCoquasitriangular_one_iff
 
 public theorem problem_isCoquasitriangular_bicharacterForm.{u, v} :
-    ∀ {k : Type u} {G : Type v} [Field k] [CommMonoid G] (χ : G →* G →* kˣ),
+    ∀ {k : Type u} {G : Type v} [CommSemiring k] [CommMonoid G] (χ : G →* G →* kˣ),
       IsCoquasitriangular (bicharacterForm χ) :=
   _root_.LeanPool.ComoduleReconstruction.isCoquasitriangular_bicharacterForm
