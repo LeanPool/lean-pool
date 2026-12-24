@@ -8,6 +8,7 @@ module
 public import LeanPool.StochasticAnalysisToolkit.DoleansProjection
 public import LeanPool.StochasticAnalysisToolkit.PredictableProjectionMartingale
 import LeanPool.KLS.BrownianMotion.StochasticIntegral.Quasimartingale.CadlagModification
+import TauCeti.Probability.Process.Predictable.Basic
 
 /-!
 # Existence of the optional and predictable projections (Jacod 1979, Theorem 1.23)
@@ -509,15 +510,8 @@ private theorem isOptionalProjection_of_isProj (h : IsProj 𝓕.optional (option
   measurable := h.measurable
   ae_eq_condExp T hT := h.ae_eq (T, hT.measurableSpace) ⟨hT, rfl⟩
 
-/-- Calendar time is predictable: the sets `(t, ∞) × Ω` are predictable. -/
-private theorem measurable_predictable_prod_fst (𝓕 : Filtration ℝ≥0 m) :
-    Measurable[𝓕.predictable] (Prod.fst : ℝ≥0 × Ω → ℝ≥0) :=
-  measurable_of_Ioi fun t ↦ by
-    simpa only [Set.prod_univ] using
-      measurableSet_predictable_Ioi_prod (𝓕 := 𝓕) (i := t) MeasurableSet.univ
-
 private theorem measurable_optional_fst : Measurable[𝓕.optional] (Prod.fst : ℝ≥0 × Ω → ℝ≥0) :=
-  (measurable_predictable_prod_fst 𝓕).mono 𝓕.predictable_le_optional le_rfl
+  𝓕.measurable_fst_predictable.mono 𝓕.predictable_le_optional le_rfl
 
 variable [IsFiniteMeasure P] [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 
@@ -649,7 +643,7 @@ private theorem isProj_predictable_mul {f : ℝ≥0 → ℝ} {c : ℝ} (hf : Mea
     (hfc : ∀ t, |f t| ≤ c) {Z : Ω → ℝ} (hZ : Integrable Z P) :
     IsProj 𝓕.predictable (predictablePairs 𝓕) P (fun t ω ↦ f t * Z ω)
       (fun t ω ↦ f t * leftLim (cadlagCondExp 𝓕 P Z · ω) t) :=
-  isProj_mul predictablePairs_good hf hfc hZ (hf.comp (measurable_predictable_prod_fst 𝓕))
+  isProj_mul predictablePairs_good hf hfc hZ (hf.comp 𝓕.measurable_fst_predictable)
     (Adapted.isStronglyPredictable_leftLim
       (fun t ↦ (stronglyAdapted_cadlagCondExp Z t).measurable)
       (isCadlag_cadlagCondExp Z)).measurable fun p ⟨hT, he⟩ ↦ by
