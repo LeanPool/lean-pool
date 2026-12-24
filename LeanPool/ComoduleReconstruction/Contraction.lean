@@ -161,7 +161,7 @@ def externalTensor : Comodule R (C ⊗[R] D) (M ⊗[R] N) where
   coact := externalCoact R C D M N
   coassoc := by
     refine TensorProduct.ext' fun m n => ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [externalCoact_tmul, assoc_rTensor_externalCoact, coassoc_apply, coassoc_apply,
       ← lTensor_map_tensorTensorTensorComm, ← LinearMap.lTensor_comp_apply]
     rfl
