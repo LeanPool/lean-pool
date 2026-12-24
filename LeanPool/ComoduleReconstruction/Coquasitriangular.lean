@@ -41,7 +41,7 @@ universe u v
 
 section Definition
 
-variable {k : Type u} {H : Type v} [Field k] [Ring H] [Bialgebra k H]
+variable {k : Type u} {H : Type v} [CommSemiring k] [Semiring H] [Bialgebra k H]
 
 /-- A form `r` on `H ⊗ H` is *coquasitriangular*, or a universal `R`-form, if it is invertible for
 the convolution product, `r * μ = μᵒᵖ * r`, `r (id ⊗ μ) = r₁₃ * r₁₂` and
@@ -394,7 +394,8 @@ theorem braiding_symmetric_iff
 
 /-- The unit `ε ⊗ ε` of the convolution algebra, whose twisted flip is the flip of vector spaces, is
 coquasitriangular if and only if `H` is commutative. -/
-theorem isCoquasitriangular_one_iff {k : Type u} {H : Type v} [Field k] [Ring H] [Bialgebra k H] :
+theorem isCoquasitriangular_one_iff {k : Type u} {H : Type v}
+    [CommSemiring k] [Semiring H] [Bialgebra k H] :
     IsCoquasitriangular (1 : WithConv (H ⊗[k] H →ₗ[k] k)) ↔ ∀ a b : H, a * b = b * a := by
   have hcomm : scalarForm H (1 : WithConv (H ⊗[k] H →ₗ[k] k)) * mulForm k H =
       mulOpForm k H * scalarForm H 1 ↔ ∀ a b : H, a * b = b * a := by
@@ -402,24 +403,7 @@ theorem isCoquasitriangular_one_iff {k : Type u} {H : Type v} [Field k] [Ring H]
     refine ⟨fun h a b => congrArg (fun f : WithConv (H ⊗[k] H →ₗ[k] H) => f (a ⊗ₜ b)) h,
       fun h => WithConv.ext (TensorProduct.ext' h)⟩
   refine ⟨fun h => hcomm.mp h.mul_comm, fun h => ⟨isUnit_one, hcomm.mpr h, ?_, ?_⟩⟩
-  · have h1 : mulRight (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by simp [mulRight, mul_comm])
-    have h2 : leg₁₃ (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
-        simp [leg₁₃, mul_left_comm, mul_comm])
-    have h3 : leg₁₂ (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
-        simp [leg₁₂, mul_left_comm, mul_comm])
-    rw [h1, h2, h3, one_mul]
-  · have h1 : mulLeft (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
-        simp [mulLeft, mul_left_comm, mul_comm])
-    have h2 : leg₁₃ (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
-        simp [leg₁₃, mul_left_comm, mul_comm])
-    have h3 : leg₂₃ (1 : WithConv (H ⊗[k] H →ₗ[k] k)) = 1 :=
-      WithConv.ext (TensorProduct.ext_threefold' fun a b c => by
-        simp [leg₂₃, mul_comm])
-    rw [h1, h2, h3, one_mul]
+  · rw [map_one, map_one, map_one, one_mul]
+  · rw [map_one, map_one, map_one, one_mul]
 
 end LeanPool.ComoduleReconstruction

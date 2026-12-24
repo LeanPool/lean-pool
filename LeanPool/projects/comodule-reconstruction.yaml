@@ -61,13 +61,15 @@ main_results:
 - declaration: LeanPool.ComoduleReconstruction.assoc_colinear_iff
   informal: 'For a coalgebra map μ : C ⊗ C → C over a field, the associators (M ⊗ N) ⊗ P → M ⊗
     (N ⊗ P) of vector spaces commute with the coactions defined by μ for all finite-dimensional
-    C-comodules M, N, P if and only if μ is associative.'
-  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+    C-comodules M, N, P if and only if μ is associative. This is the comodule-side
+    version of assoc_intertwines_iff.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Dictionary.lean#L162
 - declaration: LeanPool.ComoduleReconstruction.comm_colinear_iff
   informal: 'For a coalgebra map μ : C ⊗ C → C over a field, the flips M ⊗ N → N ⊗ M of vector
     spaces commute with the coactions defined by μ for all finite-dimensional C-comodules M and
-    N if and only if μ is commutative.'
-  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+    N if and only if μ is commutative. This is the comodule-side version of
+    comm_intertwines_iff.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Dictionary.lean#L264
 - declaration: LeanPool.ComoduleReconstruction.isTensorFamily_iff
   informal: 'Let H be a bialgebra over a field k, A a k-algebra, neither assumed commutative,
     and s : H → A a linear map. The natural family m ↦ ∑ m₀ ⊗ s(m₁) on finite-dimensional
@@ -96,12 +98,12 @@ main_results:
     if and only if r₂₁ * r = 1 for the convolution product, where r₂₁(a ⊗ b) = r(b ⊗ a).
   source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
 - declaration: LeanPool.ComoduleReconstruction.isCoquasitriangular_one_iff
-  informal: For a bialgebra H over a field, the form ε ⊗ ε on H ⊗ H, the unit of the convolution
-    product, is coquasitriangular if and only if H is commutative.
+  informal: For a bialgebra H over a commutative semiring, the form ε ⊗ ε on H ⊗ H, the unit
+    of the convolution product, is coquasitriangular if and only if H is commutative.
   source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
 - declaration: LeanPool.ComoduleReconstruction.isCoquasitriangular_bicharacterForm
-  informal: 'For a commutative monoid G, a field k and a bicharacter χ : G × G → kˣ, the linear
-    form on k[G] ⊗ k[G] with g ⊗ h ↦ χ(g, h) is coquasitriangular.'
+  informal: 'For a commutative monoid G, a commutative semiring k and a bicharacter χ : G × G → kˣ,
+    the linear form on k[G] ⊗ k[G] with g ⊗ h ↦ χ(g, h) is coquasitriangular.'
   source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Koszul.lean
 - declaration: LeanPool.ComoduleReconstruction.naturalFamilyEquiv
   informal: The space of linear maps C → V is linearly isomorphic to the space of families of
@@ -114,13 +116,15 @@ main_results:
 - declaration: LeanPool.ComoduleReconstruction.lid_colinear_iff
   informal: 'For a coalgebra map μ : C ⊗ C → C and a group-like element e, the left unitors k ⊗
     M → M commute with the coactions defined by μ, for k with the coaction 1 ↦ 1 ⊗ e, for all
-    finite-dimensional C-comodules M if and only if μ(e ⊗ a) = a for all a.'
-  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+    finite-dimensional C-comodules M if and only if μ(e ⊗ a) = a for all a. This is the
+    comodule-side version of the left unitor part of unit_intertwines_iff.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Dictionary.lean#L196
 - declaration: LeanPool.ComoduleReconstruction.rid_colinear_iff
   informal: 'For a coalgebra map μ : C ⊗ C → C and a group-like element e, the right unitors M ⊗
     k → M commute with the coactions defined by μ, for k with the coaction 1 ↦ 1 ⊗ e, for all
-    finite-dimensional C-comodules M if and only if μ(a ⊗ e) = a for all a.'
-  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
+    finite-dimensional C-comodules M if and only if μ(a ⊗ e) = a for all a. This is the
+    comodule-side version of the right unitor part of unit_intertwines_iff.'
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Dictionary.lean#L196
 - declaration: LeanPool.ComoduleReconstruction.tensorFamilyEquiv
   informal: For a bialgebra H over a field k and a k-algebra A, the algebra maps H → A are in
     bijection with the natural families M → M ⊗ A on finite-dimensional H-comodules that are
@@ -137,8 +141,9 @@ main_results:
     H-comodules.
   source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Symmetries.lean
 - declaration: LeanPool.ComoduleReconstruction.twistedFlip_koszul
-  informal: For the bicharacter (i, j) ↦ (-1)^(ij) of ℤ/2, homogeneous vectors m and n of
-    degrees i and j in comodules over k[ℤ/2] are exchanged by m ⊗ n ↦ (-1)^(ij) n ⊗ m.
+  informal: For a commutative ring k and the bicharacter (i, j) ↦ (-1)^(ij) of ℤ/2, homogeneous
+    elements m and n of degrees i and j in comodules over k[ℤ/2] are exchanged by
+    m ⊗ n ↦ (-1)^(ij) n ⊗ m.
   source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Koszul.lean
 tags:
 - comodules

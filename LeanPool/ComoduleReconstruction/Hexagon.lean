@@ -6,6 +6,8 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.ComoduleReconstruction.TwistedFlip
+public import Mathlib.RingTheory.Bialgebra.TensorProduct
+public import Mathlib.RingTheory.Coalgebra.Convolution
 
 /-!
 # The hexagons for flips twisted by a bilinear form
@@ -34,32 +36,35 @@ section Legs
 variable {R C : Type*} [CommSemiring R] [AddCommMonoid C] [Module R C] [Coalgebra R C]
 
 /-- The form `r₁₂ : a ⊗ (b ⊗ c) ↦ r(a ⊗ b) ε(c)`. -/
-noncomputable def leg₁₂ (r : WithConv (C ⊗[R] C →ₗ[R] R)) :
-    WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) :=
-  toConv (r.ofConv ∘ₗ ((TensorProduct.rid R C).toLinearMap ∘ₗ
-    (Coalgebra.counit (R := R) (A := C)).lTensor C).lTensor C)
+noncomputable def leg₁₂ :
+    WithConv (C ⊗[R] C →ₗ[R] R) →ₐ[R] WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) :=
+  (Coalgebra.TensorProduct.map (CoalgHom.id R C)
+    ((Coalgebra.TensorProduct.rid R R C).toCoalgHom.comp
+      (Coalgebra.TensorProduct.map (CoalgHom.id R C) (Coalgebra.counitCoalgHom R C)))).convPrecomp
 
 /-- The form `r₁₃ : a ⊗ (b ⊗ c) ↦ ε(b) r(a ⊗ c)`. -/
-noncomputable def leg₁₃ (r : WithConv (C ⊗[R] C →ₗ[R] R)) :
-    WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) :=
-  toConv (r.ofConv ∘ₗ ((TensorProduct.lid R C).toLinearMap ∘ₗ
-    (Coalgebra.counit (R := R) (A := C)).rTensor C).lTensor C)
+noncomputable def leg₁₃ :
+    WithConv (C ⊗[R] C →ₗ[R] R) →ₐ[R] WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) :=
+  (Coalgebra.TensorProduct.map (CoalgHom.id R C)
+    ((Coalgebra.TensorProduct.lid R C).toCoalgHom.comp
+      (Coalgebra.TensorProduct.map (Coalgebra.counitCoalgHom R C) (CoalgHom.id R C)))).convPrecomp
 
 /-- The form `r₂₃ : a ⊗ (b ⊗ c) ↦ ε(a) r(b ⊗ c)`. -/
-noncomputable def leg₂₃ (r : WithConv (C ⊗[R] C →ₗ[R] R)) :
-    WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) :=
-  toConv (r.ofConv ∘ₗ (TensorProduct.lid R (C ⊗[R] C)).toLinearMap ∘ₗ
-    (Coalgebra.counit (R := R) (A := C)).rTensor (C ⊗[R] C))
+noncomputable def leg₂₃ :
+    WithConv (C ⊗[R] C →ₗ[R] R) →ₐ[R] WithConv (C ⊗[R] (C ⊗[R] C) →ₗ[R] R) :=
+  ((Coalgebra.TensorProduct.lid R (C ⊗[R] C)).toCoalgHom.comp
+    (Coalgebra.TensorProduct.map (Coalgebra.counitCoalgHom R C)
+      (CoalgHom.id R (C ⊗[R] C)))).convPrecomp
 
 @[simp]
 theorem leg₁₂_tmul (r : WithConv (C ⊗[R] C →ₗ[R] R)) (a b c : C) :
     leg₁₂ r (a ⊗ₜ (b ⊗ₜ c)) = r (a ⊗ₜ b) * Coalgebra.counit (R := R) c := by
-  simp [leg₁₂, mul_comm]
+  simp [leg₁₂, TensorProduct.tmul_smul, mul_comm]
 
 @[simp]
 theorem leg₁₃_tmul (r : WithConv (C ⊗[R] C →ₗ[R] R)) (a b c : C) :
     leg₁₃ r (a ⊗ₜ (b ⊗ₜ c)) = Coalgebra.counit (R := R) b * r (a ⊗ₜ c) := by
-  simp [leg₁₃]
+  simp [leg₁₃, TensorProduct.tmul_smul]
 
 @[simp]
 theorem leg₂₃_tmul (r : WithConv (C ⊗[R] C →ₗ[R] R)) (a b c : C) :
@@ -186,6 +191,30 @@ theorem lTensor_pairAction_leftComm (r : WithConv (C ⊗[R] C →ₗ[R] R)) (t :
 
 end Legs
 
+section MulForms
+variable {k : Type u} [CommSemiring k] {H : Type v} [Semiring H] [Bialgebra k H]
+
+/-- The form `r (id ⊗ μ) : a ⊗ (b ⊗ c) ↦ r(a ⊗ bc)`. -/
+noncomputable def mulRight :
+    WithConv (H ⊗[k] H →ₗ[k] k) →ₐ[k] WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k) :=
+  (Coalgebra.TensorProduct.map (CoalgHom.id k H) (Bialgebra.mulCoalgHom k H)).convPrecomp
+
+/-- The form `r (μ ⊗ id) : a ⊗ (b ⊗ c) ↦ r(ab ⊗ c)`. -/
+noncomputable def mulLeft :
+    WithConv (H ⊗[k] H →ₗ[k] k) →ₐ[k] WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k) :=
+  ((Coalgebra.TensorProduct.map (Bialgebra.mulCoalgHom k H) (CoalgHom.id k H)).comp
+    (Coalgebra.TensorProduct.assoc k k H H H).symm.toCoalgHom).convPrecomp
+
+@[simp]
+theorem mulRight_tmul (r : WithConv (H ⊗[k] H →ₗ[k] k)) (a b c : H) :
+    mulRight r (a ⊗ₜ (b ⊗ₜ c)) = r (a ⊗ₜ (b * c)) := rfl
+
+@[simp]
+theorem mulLeft_tmul (r : WithConv (H ⊗[k] H →ₗ[k] k)) (a b c : H) :
+    mulLeft r (a ⊗ₜ (b ⊗ₜ c)) = r ((a * b) ⊗ₜ c) := rfl
+
+end MulForms
+
 section Hexagon
 
 variable {k : Type u} [Field k] {H : Type v} [Ring H] [Bialgebra k H]
@@ -199,25 +228,6 @@ theorem tripleAction_eq_iff (S T : WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k))
   refine LinearMap.ext fun t => (TensorProduct.rid k (M ⊗[k] (N ⊗[k] P))).injective ?_
   rw [← pairAction_eq_rid, ← pairAction_eq_rid]
   exact h M N P t
-
-/-- The form `r (id ⊗ μ) : a ⊗ (b ⊗ c) ↦ r(a ⊗ bc)`. -/
-noncomputable def mulRight (r : WithConv (H ⊗[k] H →ₗ[k] k)) :
-    WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k) :=
-  toConv (r.ofConv ∘ₗ (LinearMap.mul' k H).lTensor H)
-
-/-- The form `r (μ ⊗ id) : a ⊗ (b ⊗ c) ↦ r(ab ⊗ c)`. -/
-noncomputable def mulLeft (r : WithConv (H ⊗[k] H →ₗ[k] k)) :
-    WithConv (H ⊗[k] (H ⊗[k] H) →ₗ[k] k) :=
-  toConv (r.ofConv ∘ₗ (LinearMap.mul' k H).rTensor H ∘ₗ
-    (TensorProduct.assoc k H H H).symm.toLinearMap)
-
-@[simp]
-theorem mulRight_tmul (r : WithConv (H ⊗[k] H →ₗ[k] k)) (a b c : H) :
-    mulRight r (a ⊗ₜ (b ⊗ₜ c)) = r (a ⊗ₜ (b * c)) := rfl
-
-@[simp]
-theorem mulLeft_tmul (r : WithConv (H ⊗[k] H →ₗ[k] k)) (a b c : H) :
-    mulLeft r (a ⊗ₜ (b ⊗ₜ c)) = r ((a * b) ⊗ₜ c) := rfl
 
 attribute [local instance] Comodule.tensor
 
@@ -304,12 +314,6 @@ theorem rTensor_twistedFlip_lTensor (r : WithConv (H ⊗[k] H →ₗ[k] k))
       (g := (TensorProduct.comm k N (M ⊗[k] P)).toLinearMap ∘ₗ
         (TensorProduct.leftComm k M N P).toLinearMap)
       (TensorProduct.ext_threefold' fun m n p => by simp) y
-  have h2 : ∀ (f : M ⊗[k] P →ₗ[k] M ⊗[k] P) (y : N ⊗[k] (M ⊗[k] P)),
-      f.rTensor N (TensorProduct.comm k N (M ⊗[k] P) y) =
-        TensorProduct.comm k N (M ⊗[k] P) (f.lTensor N y) := fun f y => by
-    induction y with
-    | add y y' hy hy' => simp only [map_add, hy, hy']
-    | tmul n w => simp
   have h3 : ∀ y : M ⊗[k] (N ⊗[k] P), (TensorProduct.comm k M P).toLinearMap.rTensor N
       (TensorProduct.comm k N (M ⊗[k] P) (TensorProduct.leftComm k M N P y)) =
         (TensorProduct.assoc k P M N).symm (TensorProduct.comm k (M ⊗[k] N) P
@@ -322,7 +326,7 @@ theorem rTensor_twistedFlip_lTensor (r : WithConv (H ⊗[k] H →ₗ[k] k))
           (TensorProduct.assoc k M N P).symm.toLinearMap)
       (TensorProduct.ext_threefold' fun m n p => by simp) y
   rw [twistedFlip, twistedFlip, LinearMap.lTensor_comp_apply, h1, lTensor_pairAction,
-    LinearMap.rTensor_comp_apply, h2, lTensor_pairAction_leftComm, h3, map_mul]
+    LinearMap.rTensor_comp_apply, LinearMap.rTensor_comm, lTensor_pairAction_leftComm, h3, map_mul]
   rfl
 
 /-- The flips twisted by `r` satisfy the hexagon for `ψ_{M, N ⊗ P}` if and only if

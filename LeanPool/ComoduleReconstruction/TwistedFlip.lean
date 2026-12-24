@@ -272,9 +272,9 @@ end Field
 
 /-! ### Colinearity over a bialgebra -/
 
-section Colinear
+section Multiplication
 
-variable {k : Type u} [Field k] {H : Type v} [Ring H] [Bialgebra k H]
+variable {k : Type u} [CommSemiring k] {H : Type v} [Semiring H] [Algebra k H]
 
 variable (k H) in
 /-- The multiplication `μ : a ⊗ b ↦ ab` as an element of the convolution algebra of linear maps
@@ -285,6 +285,12 @@ variable (k H) in
 /-- The opposite multiplication `μᵒᵖ : a ⊗ b ↦ ba`. -/
 noncomputable def mulOpForm : WithConv (H ⊗[k] H →ₗ[k] H) :=
   toConv (LinearMap.mul' k H ∘ₗ (TensorProduct.comm k H H).toLinearMap)
+
+end Multiplication
+
+section Colinear
+
+variable {k : Type u} [Field k] {H : Type v} [Ring H] [Bialgebra k H]
 
 /-- The flips twisted by `r` are colinear for the diagonal coactions, for all `M` and `N`, if and
 only if `r * μ = μᵒᵖ * r`. -/
