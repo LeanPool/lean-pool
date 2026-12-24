@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.Variational
 
+/-! Finite path aggregation bounds. -/
+
 @[expose] public section
 
 namespace LeanNoether

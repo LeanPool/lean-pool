@@ -2,10 +2,16 @@ module
 
 import LeanPool.C19Core.SubstrateAction
 import LeanPool.C19Core.C19Geometry
-import 
 public import LeanPool.C19Core.Foundation
 public import LeanPool.C19Core.SubstrateAction
 public import LeanPool.C19Core.C19Geometry
+
+/-! # Coordinate and action interfaces
+
+This project keeps the conservation layer separate from the sector-specific
+Dirac, Maxwell, and gravity readouts.  The finite real coordinate interface is
+the form used by the proofs below; `nativeHamiltonian` records the exact
+Hamiltonian supplied by the shared action modules. -/
 
 @[expose] public section
 
@@ -15,20 +21,16 @@ open BigOperators
 open LeanDirac
 noncomputable section
 
-/-! # Coordinate and action interfaces
-
-This project keeps the conservation layer separate from the sector-specific
-Dirac, Maxwell, and gravity readouts.  The finite real coordinate interface is
-the form used by the proofs below; `nativeHamiltonian` records the exact v40.5
-Hamiltonian supplied by `C19Core`. -/
-
 variable {Site : Type} {I : Type}
 
+/-- A finite real coordinate family. -/
 abbrev Coordinate (I : Type) := I → ℝ
 
+/-- The coordinate dot product. -/
 def dot [Fintype I] (x y : Coordinate I) : ℝ :=
   ∑ i, x i * y i
 
+/-- The squared coordinate norm. -/
 def normSq [Fintype I] (x : Coordinate I) : ℝ := dot x x
 
 theorem dot_comm [Fintype I] (x y : Coordinate I) : dot x y = dot y x := by
@@ -63,11 +65,14 @@ theorem normSq_nonnegative [Fintype I] (x : Coordinate I) : 0 ≤ normSq x := by
   unfold normSq dot
   exact Finset.sum_nonneg (fun i hi => by simpa [pow_two] using sq_nonneg (x i))
 
+/-- Quadratic kinetic energy on real coordinates. -/
 def kinetic [Fintype I] (v : Coordinate I) : ℝ := normSq v / 2
 
+/-- The sum of kinetic and potential terms along a finite path state. -/
 def pathEnergy [Fintype I] (U : Coordinate I → ℝ)
     (q v : Coordinate I) : ℝ := kinetic v + U q
 
+/-- The native Hamiltonian associated with a finite field state. -/
 def nativeHamiltonian [Fintype Site]
     (state : LeanDirac.State Site) (velocity : LeanDirac.Velocity Site)
     (geometry : LeanDirac.C19Lattice Site) : ℝ :=

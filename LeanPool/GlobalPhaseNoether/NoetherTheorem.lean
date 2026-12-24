@@ -3,6 +3,8 @@ module
 public import LeanPool.GlobalPhaseNoether.Definitions
 public import LeanPool.GlobalPhaseNoether.Symmetry
 
+/-! Action-level global phase contraction and conservation statements. -/
+
 @[expose] public section
 
 namespace LeanNoether
@@ -20,6 +22,7 @@ generator.  The symmetry identity is the contraction of the Euler--Lagrange
 force with `xi` plus the momentum pairing with the generator derivative.
 -/
 
+/-- The canonical momentum paired with a symmetry generator. -/
 def canonicalPair (p xi : Coordinate I) : ℝ := dot p xi
 
 theorem hasDerivAt_canonicalPair
@@ -37,7 +40,7 @@ theorem hasDerivAt_canonicalPair
   rw [hfun] at hsum
   convert hsum using 1 <;>
     unfold canonicalPair dot <;>
-    simp [Finset.sum_add_distrib, add_comm, add_left_comm, add_assoc]
+    simp [Finset.sum_add_distrib, add_comm]
 
 theorem noether_current_derivative
     (p xi pDot xiDot : ℝ → Coordinate I) (t : ℝ)
@@ -51,7 +54,7 @@ theorem noether_current_derivative
   exact h
 
 theorem noether_current_conserved
-    (p xi pDot xiDot : ℝ → Coordinate I)
+    (p xi _pDot _xiDot : ℝ → Coordinate I)
     (hdiff : Differentiable ℝ (fun s => canonicalPair (p s) (xi s)))
     (hderiv : ∀ t, HasDerivAt (fun s => canonicalPair (p s) (xi s)) 0 t) :
     ∀ s t, canonicalPair (p s) (xi s) = canonicalPair (p t) (xi t) := by

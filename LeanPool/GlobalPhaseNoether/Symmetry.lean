@@ -2,6 +2,10 @@ module
 
 public import LeanPool.C19Core.SubstrateAction
 
+/-! Algebraic phase actions on the two native complex fields.  These are
+deliberately kept separate from the Noether current until the canonical
+momentum pairing is proved. -/
+
 @[expose] public section
 
 namespace LeanNoether
@@ -13,16 +17,15 @@ noncomputable section
 
 variable {Site : Type} {Edge : Type*}
 
-/-! Algebraic phase actions on the two native complex fields.  These are
-deliberately kept separate from the Noether current until the canonical
-momentum pairing is proved. -/
-
+/-- Scalar multiplication of a complex three-component field. -/
 def scaleC3 (z : ℂ) (u : C3) : C3 := fun j => z * u j
 
+/-- Independent phase action on the two field components. -/
 def phaseState (zPsi zChi : ℂ) (s : State Site) : State Site where
   psi := fun i => scaleC3 zPsi (s.psi i)
   chi := fun i => scaleC3 zChi (s.chi i)
 
+/-- Independent phase action on the two velocity components. -/
 def phaseVelocity (zPsi zChi : ℂ) (v : Velocity Site) : Velocity Site where
   psiDot := fun i => scaleC3 zPsi (v.psiDot i)
   chiDot := fun i => scaleC3 zChi (v.chiDot i)
@@ -65,7 +68,7 @@ theorem substrateC19Potential_phase_invariant
       simp_rw [wedge_scaleC3]
       rw [difference_scaleC3,
         density_scaleC3 (zChi * zPsi) ?_]
-      simpa [Complex.normSq_mul, hzChi, hzPsi]
+      simp [Complex.normSq_mul, hzChi, hzPsi]
   · apply Finset.sum_congr rfl
     intro e he
     unfold substrateChiSpringBond

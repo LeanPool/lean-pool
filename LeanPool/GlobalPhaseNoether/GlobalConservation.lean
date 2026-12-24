@@ -3,6 +3,8 @@ module
 public import LeanPool.GlobalPhaseNoether.Continuity
 public import LeanPool.GlobalPhaseNoether.BoundaryFlux
 
+/-! Global conservation identities assembled from local balances. -/
+
 @[expose] public section
 
 namespace LeanNoether

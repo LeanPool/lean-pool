@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.MomentumBalance
 
+/-! Boundary-flux bookkeeping for finite bond collections. -/
+
 @[expose] public section
 
 namespace LeanNoether

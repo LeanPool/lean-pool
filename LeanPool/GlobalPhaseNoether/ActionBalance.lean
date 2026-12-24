@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.NativeBalance
 
+/-! Action-level balance identities for the finite lattice state. -/
+
 @[expose] public section
 
 namespace LeanNoether

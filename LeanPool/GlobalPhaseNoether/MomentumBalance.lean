@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.BondCurrent
 
+/-! Momentum balance identities from antisymmetric bond currents. -/
+
 @[expose] public section
 
 namespace LeanNoether
@@ -14,7 +16,7 @@ variable {Site : Type} [Fintype Site]
 
 /-! First-moment identities for the directed C19 bond current. -/
 
-def coordinate (axis : Fin 3) (site : Site) : ℝ :=
+def coordinate (_axis : Fin 3) (_site : Site) : ℝ :=
   0
 
 def edgeDisplacement (axis : Fin 3) (geometry : C19Lattice Site)
@@ -28,6 +30,7 @@ def bondMoment (axis : Fin 3) (geometry : C19Lattice Site)
   ∑ edge : C19Edge Site,
     edgeDisplacement axis geometry edge * c19BondCurrent geometry state edge
 
+omit [Fintype Site] in
 theorem edgeDisplacement_reverse (axis : Fin 3) (geometry : C19Lattice Site)
     (edge : C19Edge Site) :
     edgeDisplacement axis geometry (reverseC19Edge geometry edge) =
@@ -43,6 +46,7 @@ theorem edgeDisplacement_reverse (axis : Fin 3) (geometry : C19Lattice Site)
   norm_num [Int.cast_neg]
   ring
 
+omit [Fintype Site] in
 theorem bondMoment_pair_double (axis : Fin 3) (geometry : C19Lattice Site)
     (state : State Site) (edge : C19Edge Site) :
     edgeDisplacement axis geometry edge * c19BondCurrent geometry state edge +
@@ -73,10 +77,10 @@ def centerOfMassCoordinate (charge : Site → ℝ)
 
 theorem centerOfMassCoordinate_zero_charge
     (charge : Site → ℝ) (position : Site → ℝ) (total : ℝ)
-    (hzero : ∀ site, charge site = 0) (htotal : total ≠ 0) :
+    (hzero : ∀ site, charge site = 0) (_htotal : total ≠ 0) :
     centerOfMassCoordinate charge position total = 0 := by
   unfold centerOfMassCoordinate
-  simp [hzero, htotal]
+  simp [hzero]
 
 theorem centerOfMassCoordinate_scale
     (charge : Site → ℝ) (position : Site → ℝ) (total scale : ℝ)

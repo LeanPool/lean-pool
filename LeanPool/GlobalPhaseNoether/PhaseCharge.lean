@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.Definitions
 
+/-! Real phase pairings for the finite complex state. -/
+
 @[expose] public section
 
 namespace LeanNoether

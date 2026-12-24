@@ -3,6 +3,8 @@ module
 public import LeanPool.GlobalPhaseNoether.CenteredDefect
 public import LeanPool.GlobalPhaseNoether.BondCurrent
 
+/-! Native field balance identities. -/
+
 @[expose] public section
 
 namespace LeanNoether

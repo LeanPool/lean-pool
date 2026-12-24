@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.PhaseCharge
 
+/-! Bond-current identities induced by the finite action. -/
+
 @[expose] public section
 
 namespace LeanNoether
@@ -23,6 +25,7 @@ def c19BondCurrent (geometry : C19Lattice Site)
     (fun _ : Unit => siteSignal state (c19Bond geometry edge).source)
     (fun _ : Unit => siteSignal state (c19Bond geometry edge).target)
 
+omit [Fintype Site] in
 theorem c19BondCurrent_expanded (geometry : C19Lattice Site)
     (state : State Site) (edge : C19Edge Site) :
     c19BondCurrent geometry state edge =
@@ -32,6 +35,7 @@ theorem c19BondCurrent_expanded (geometry : C19Lattice Site)
           (fun _ : Unit => siteSignal state (c19Bond geometry edge).target) := by
   rfl
 
+omit [Fintype Site] in
 theorem c19BondCurrent_reverse (geometry : C19Lattice Site)
     (state : State Site) (edge : C19Edge Site) :
     c19BondCurrent geometry state (reverseC19Edge geometry edge) =
@@ -109,10 +113,12 @@ def regionInternalCancellation (geometry : C19Lattice Site)
           (c19Bond geometry edge).target ∈ inside then
         c19BondCurrent geometry state edge else 0
 
+omit [Fintype Site] in
 theorem c19_current_weight_positive (geometry : C19Lattice Site)
     (edge : C19Edge Site) : 0 < (c19Bond geometry edge).weight :=
   c19_bond_weight_positive geometry edge
 
+omit [Fintype Site] in
 theorem c19_current_reverse_pair
     (geometry : C19Lattice Site) (state : State Site) (edge : C19Edge Site) :
     c19BondCurrent geometry state edge +

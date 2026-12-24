@@ -4,7 +4,9 @@ Released under MIT license as described in the file LICENSE.
 -/
 module
 
-public import LeanPool.GlobalPhaseNoether.Imports
+public import LeanPool.GlobalPhaseNoether.NoetherTheorem
+public import LeanPool.GlobalPhaseNoether.CanonicalMomentum
+public import LeanPool.GlobalPhaseNoether.PhaseContraction
 
 /-!
 # Global phase symmetry and Noether conservation

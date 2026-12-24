@@ -3,6 +3,8 @@ module
 public import LeanPool.C19Core.SubstrateActionVariation
 public import LeanPool.GlobalPhaseNoether.CanonicalMomentum
 
+/-! Contraction of the action variation with the common phase tangent. -/
+
 @[expose] public section
 
 namespace LeanNoether
@@ -13,16 +15,18 @@ noncomputable section
 
 variable {Site : Type} {Edge : Type*}
 
-/-! ### V40.5 phase-generator contraction
+/-! ### Phase-generator contraction
 
 The common global phase tangent is the real tangent `I * field`.  This file
-proves its contraction with the complete V40.5 potential first variation is
+proves its contraction with the complete potential first variation is
 zero, term by term.  No prepared background or equation of motion is used. -/
 
+/-- The common phase tangent on the two native fields. -/
 def commonPhaseTangent (s : State Site) : State Site where
   psi := fun site => fun component => Complex.I * s.psi site component
   chi := fun site => fun component => Complex.I * s.chi site component
 
+/-- The common phase tangent on the velocity fields. -/
 def commonPhaseVelocityTangent (v : Velocity Site) : Velocity Site where
   psiDot := fun site => fun component => Complex.I * v.psiDot site component
   chiDot := fun site => fun component => Complex.I * v.chiDot site component
@@ -153,10 +157,10 @@ theorem substrate_lagrangian_phase_directional_derivative_zero
       (fun eps : ℝ =>
         substrateLagrangian chi0Value B
           (stateLine s (commonPhaseTangent s) eps)
-          (velocityLineV40_5 v (commonPhaseVelocityTangent v) eps)
+              (velocityLineCanonical v (commonPhaseVelocityTangent v) eps)
           bond)
       0 0 := by
-  have hk := kinetic_velocity_hasDerivAt_v40_5
+  have hk := kinetic_velocity_hasDerivAt_canonical
     B v (commonPhaseVelocityTangent v)
   have hp := substrate_potential_hasDerivAt
     chi0Value s (commonPhaseTangent s) bond

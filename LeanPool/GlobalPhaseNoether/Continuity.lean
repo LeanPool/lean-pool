@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.NativeBalance
 
+/-! Exact finite-step continuity identities. -/
+
 @[expose] public section
 
 namespace LeanNoether

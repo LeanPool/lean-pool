@@ -3,6 +3,8 @@ module
 public import LeanPool.GlobalPhaseNoether.Energy
 public import LeanPool.GlobalPhaseNoether.CenteredDefect
 
+/-! Real-coordinate variational identities for the finite action. -/
+
 @[expose] public section
 
 namespace LeanNoether

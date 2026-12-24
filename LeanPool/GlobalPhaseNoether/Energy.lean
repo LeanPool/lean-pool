@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.Definitions
 
+/-! Work-energy identities for the finite action. -/
+
 @[expose] public section
 
 namespace LeanNoether
@@ -100,7 +102,7 @@ theorem balance_with_remainder [Fintype I]
   rw [kinetic_increment_eq_work]
   unfold workTerm potentialIncrement balanceRemainder
   rw [dot_comm v g]
-  simp only [balanceRemainder, potentialIncrement]
+  simp only [potentialIncrement]
   ring
 
 theorem centered_energy_defect_is_explicit [Fintype I]

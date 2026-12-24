@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.GlobalConservation
 
+/-! First-moment balance identities for finite sites. -/
+
 @[expose] public section
 
 namespace LeanNoether

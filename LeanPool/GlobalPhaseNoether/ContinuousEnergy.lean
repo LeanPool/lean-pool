@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.Variational
 
+/-! Continuous-time energy identities for the finite action. -/
+
 @[expose] public section
 
 namespace LeanNoether

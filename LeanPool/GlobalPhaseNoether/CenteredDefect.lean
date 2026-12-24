@@ -2,6 +2,8 @@ module
 
 public import LeanPool.GlobalPhaseNoether.Energy
 
+/-! Finite-step centered-update defect identities. -/
+
 @[expose] public section
 
 namespace LeanNoether
@@ -42,7 +44,7 @@ theorem centeredVelocity_step [Fintype I] (h : ℝ) (hh : h ≠ 0)
     centeredVelocity h now (centeredPosition h old now a) =
       centeredVelocity h old now + h • a := by
   funext i
-  simp [centeredVelocity, centeredPosition, smul_eq_mul, sub_eq_add_neg, hh]
+  simp [centeredVelocity, centeredPosition, smul_eq_mul, sub_eq_add_neg]
   field_simp [hh]
   ring
 
@@ -112,7 +114,7 @@ theorem cumulativeDefect_bound [Fintype I]
       cumulativeDefect_abs_le_sum U h states accelerations N
     _ ≤ Finset.sum (Finset.range N) (fun _n => r) :=
       Finset.sum_le_sum (fun n hn => hr n (Finset.mem_range.mp hn))
-    _ = N * r := by simp [Nat.cast_ofNat]
+    _ = N * r := by simp
 
 theorem cumulativeDefect_bound_zero [Fintype I]
     (U : Coordinate I → ℝ) (h : ℝ)
