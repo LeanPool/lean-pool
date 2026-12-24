@@ -9,7 +9,7 @@ entry_module: LeanPool.NestedOA
 authors:
 - Matthew Fong
 source:
-  title: Binary subarrays in cyclic difference schemes: a proof of Conjecture 2.16 of Niu, Lei and Tian
+  title: "Binary subarrays in cyclic difference schemes: a proof of Conjecture 2.16 of Niu, Lei and Tian"
   authors:
   - Matthew Fong
   arxiv: 2612.07687
