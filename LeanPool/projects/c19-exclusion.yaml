@@ -1,0 +1,69 @@
+slug: c19-exclusion
+title: Pauli exclusion algebra from cubical Dirac modes
+summary: At fixed momentum in either positive-energy Dirac copy, two weighted cubical raises compose
+  to zero as an operator exactly when the second state lies in the complex span of the nonzero first
+  state. The opposite spin gives a nonzero operator. An ordered pair of launches realizes one component
+  as a two-layer field diagnostic. At a positive time step, repeating a nonzero spin input gives a zero
+  record and a nonzero matter difference from the one-launch control.
+  No decision using only the history prepared from the summed word can reproduce the test for all equal-strength
+  inputs. This is an algebraic exclusion criterion with explicit limits on occupation interpretations.
+branch: mathematical physics
+entry_module: LeanPool.C19Exclusion
+authors:
+- G. D. Partin
+source:
+  title: LeanBellDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
+  github_repo: gpartin/LeanBellDerivation
+  commit: 4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local
+  port.
+main_declarations:
+- C19Bell.CornerPair.exchange
+- C19Bell.CornerPair.bonds
+- C19Bell.CornerPair.full_sector
+- C19Bell.CornerPair.live_record
+- C19Bell.DirectExclusion.classification
+- C19Bell.DirectExclusion.comparison
+- C19Bell.Creation.no_exclusion
+- C19Bell.CornerPair.no_sum_decision
+main_results:
+- declaration: C19Bell.CornerPair.exchange
+  informal: The two weighted cubical raises satisfy the standard exterior-creation anticommutation
+    relation in three axes.
+- declaration: C19Bell.CornerPair.bonds
+  informal: With reference entry 000 equal to one, the two-bit output reproduces the native C19 area
+    Laplacian.
+- declaration: C19Bell.CornerPair.full_sector
+  informal: All positive shell words of one momentum and one copy have unique spin coordinates. With
+    a nonzero first word, the pair operator vanishes exactly on its span and the opposite spin is independent.
+- declaration: C19Bell.CornerPair.live_record
+  informal: A free two-path launch gives the ordered component at layers two and three with coefficient
+    128 times the sixth power of the time step.
+- declaration: C19Bell.DirectExclusion.classification
+  informal: All complex bilinear scalar tests on the fixed sector that vanish on equal inputs are unique
+    multiples of the ordered record at each positive step.
+- declaration: C19Bell.DirectExclusion.comparison
+  informal: At a positive time step, repeating a nonzero spin input gives a zero record and a nonzero
+    matter difference from the one-launch control. For that input and its opposite-spin partner, a
+    common additive loader and a fixed history reader fail to reproduce the signed record in at least
+    one order. At step zero the matter difference and both records vanish, and a constant zero reader
+    agrees in both orders.
+- declaration: C19Bell.Creation.no_exclusion
+  informal: For each copy and momentum, no rule for choosing single-raise weights rejects the occupied
+    full Dirac word and detects its opposite-spin partner for every nonzero spin input.
+- declaration: C19Bell.CornerPair.no_sum_decision
+  informal: No predicate on a full free history prepared from the total word alone can recognize exactly
+    the nonzero pair operators, even at fixed positive input size.
+tags:
+- mathematical-physics
+- spin
+- exterior-algebra
+msc:
+- 81R05
+- 81Q05
