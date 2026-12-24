@@ -27,18 +27,26 @@ and $`B+C=\int_0^\cdot\lvert dA_s\rvert`$; if $`A`$ is predictable, so are $`B`$
 * Jacod's increasing processes (0.31) take values in $`[0,\infty]`$, are right-continuous and
   **need not vanish at time `0`**; $`\mathcal V^+`$ (0.32) asks them to be adapted and finite.
   Here they are real-valued and nonnegative with càdlàg paths; for nondecreasing real paths,
-  right-continuity already gives càdlàg (a private `Monotone.isCadlag`). $`\mathcal V`$ (0.33) is
-  $`\mathcal V^+-\mathcal V^+`$, the adapted right-continuous processes of finite variation on
-  every compact; here with càdlàg paths, and again $`A_0`$ is arbitrary.
+  right-continuity already gives càdlàg (Mathlib's `Monotone.tendsto_nhdsLT` gives the left
+  limits). $`\mathcal V`$ (0.33) is $`\mathcal V^+-\mathcal V^+`$, the adapted right-continuous
+  processes of finite variation on every compact; here with càdlàg paths, and again $`A_0`$ is
+  arbitrary.
 * With Jacod's convention $`A_{0-}=0`$, the variation process is
   $`\int_0^t\lvert dA_s\rvert=\lvert A_0\rvert+\mathrm{Var}_{[0,t]}(A)`$, so its value at `0`
   is $`\lvert A_0\rvert`$ (0.33).
+* `MeasureTheory.variationProcess A t ω` is $`\lvert A_0(\omega)\rvert`$ plus the variation of
+  the path on `[0, t]` converted to a real number by `ENNReal.toReal`, which sends `∞` to `0`
+  (`MeasureTheory.variationProcess_eq`). Where that variation is infinite, the value is
+  $`\lvert A_0(\omega)\rvert`$; it is Jacod's $`\int_0^t\lvert dA_s\rvert`$ only for paths of
+  finite variation on `[0, t]`.
 
 ## Main definitions
 
 * `MeasureTheory.IsIncreasingProcess ℱ A`: $`A\in\mathcal V^+`$.
 * `MeasureTheory.IsFiniteVariationProcess ℱ A`: $`A\in\mathcal V`$.
-* `MeasureTheory.variationProcess A`: the process $`\int_0^\cdot\lvert dA_s\rvert`$.
+* `MeasureTheory.variationProcess A`: the process
+  $`\lvert A_0\rvert+\mathrm{Var}_{[0,t]}(A)`$, with an infinite variation counted as `0`; it is
+  $`\int_0^\cdot\lvert dA_s\rvert`$ for paths of locally bounded variation.
 
 ## Main results
 
@@ -47,8 +55,9 @@ and $`B+C=\int_0^\cdot\lvert dA_s\rvert`$; if $`A`$ is predictable, so are $`B`$
 * `MeasureTheory.StronglyAdapted.variationProcess`,
   `MeasureTheory.IsStronglyPredictable.variationProcess`: the variation process of an adapted
   (resp. predictable) process with right-continuous paths is adapted (resp. predictable), with
-  no finiteness assumption on the variation. The predictable case contains Tau Ceti's continuous
-  case `MeasureTheory.StronglyAdapted.isStronglyPredictable_variationOnFromTo`.
+  no finiteness assumption on the variation, so with an infinite variation counted as `0`. The
+  predictable case contains Tau Ceti's continuous case
+  `MeasureTheory.StronglyAdapted.isStronglyPredictable_variationOnFromTo`.
 * `MeasureTheory.isFiniteVariationProcess_iff_exists_isIncreasingProcess_sub`:
   $`\mathcal V=\mathcal V^+-\mathcal V^+`$ (0.33).
 * `MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub`: Lemma 1.35,
@@ -145,16 +154,6 @@ theorem isCadlag_variationOnFromTo (hf : LocallyBoundedVariationOn f univ) (hc :
 
 end LocallyBoundedVariationOn
 
-/-- A nondecreasing right-continuous function is càdlàg. Private: Tau Ceti `main` already has the
-same theorem as `Monotone.isCadlag` (`TauCeti/Topology/Order/Cadlag.lean`), not yet in the pinned
-revision; after the next Tau Ceti bump, use that one instead. -/
-private theorem Monotone.isCadlag {α β : Type*} [LinearOrder α] [TopologicalSpace α]
-    [OrderTopology α]
-    [ConditionallyCompleteLinearOrder β] [TopologicalSpace β] [OrderTopology β] {f : α → β}
-    (hf : Monotone f) (hr : IsRightContinuous f) : IsCadlag f where
-  isRightContinuous := hr
-  tendsto_nhdsLT x := ⟨_, hf.tendsto_nhdsLT x⟩
-
 namespace MeasureTheory
 
 variable {Ω E : Type*} {m : MeasurableSpace Ω}
@@ -222,7 +221,9 @@ variable {ℱ : Filtration ℝ≥0 m} {A : ℝ≥0 → Ω → ℝ} {ω : Ω}
 
 /-- The variation process $`\int_0^t\lvert dA_s\rvert`$ of Jacod (0.33), with the convention
 $`A_{0-}=0`$: the jump $`\lvert A_0\rvert`$ at time `0` plus the variation of the path on
-`[0, t]`. It is meaningful for paths of locally bounded variation. -/
+`[0, t]`. That variation is taken as a real number by Mathlib's `variationOnFromTo`, that is by
+`ENNReal.toReal`, so it counts as `0` where it is infinite and the value there is
+$`\lvert A_0\rvert`$. The definition is Jacod's for paths of locally bounded variation. -/
 noncomputable def variationProcess (A : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) : ℝ :=
   |A 0 ω| + variationOnFromTo (A · ω) univ 0 t
 
@@ -264,7 +265,9 @@ theorem isCadlag_variationProcess (hA : LocallyBoundedVariationOn (A · ω) univ
     (hc : IsCadlag (A · ω)) : IsCadlag (variationProcess A · ω) :=
   IsCadlag.const.fun_add (hA.isCadlag_variationOnFromTo hc 0)
 
-/-- The variation process of an adapted process with right-continuous paths is adapted. -/
+/-- The variation process of an adapted process with right-continuous paths is adapted. No
+finiteness of the variation is assumed: where the variation of a path on `[0, t]` is infinite,
+`variationProcess A t ω` is $`\lvert A_0(\omega)\rvert`$. -/
 theorem StronglyAdapted.variationProcess (hA : StronglyAdapted ℱ A)
     (hc : ∀ ω, IsRightContinuous (A · ω)) : StronglyAdapted ℱ (variationProcess A) := by
   intro t
@@ -275,8 +278,10 @@ theorem StronglyAdapted.variationProcess (hA : StronglyAdapted ℱ A)
       |A 0 ω| + (eVariationOn (A · ω) (Icc 0 t)).toReal from funext (variationProcess_eq A t)]
   exact ((continuous_abs.measurable.comp h0).add hv.ennreal_toReal).stronglyMeasurable
 
-/-- The variation process of a predictable process with right-continuous paths is
-predictable. -/
+/-- The variation process $`\lvert A_0\rvert+\mathrm{Var}_{[0,t]}(A)`$ of a predictable process
+with right-continuous paths is predictable. No finiteness of the variation is assumed: where the
+variation of a path on `[0, t]` is infinite, `variationProcess A t ω` is
+$`\lvert A_0(\omega)\rvert`$ (`ENNReal.toReal ∞ = 0`). -/
 theorem IsStronglyPredictable.variationProcess (hA : IsStronglyPredictable ℱ A)
     (hc : ∀ ω, IsRightContinuous (A · ω)) : IsStronglyPredictable ℱ (variationProcess A) := by
   have hm : Measurable[ℱ.predictable] (Function.uncurry A) := StronglyMeasurable.measurable hA

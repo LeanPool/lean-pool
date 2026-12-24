@@ -127,5 +127,6 @@ public import LeanPool.StochasticAnalysisToolkit.StrictPast
 public import LeanPool.StochasticAnalysisToolkit.SubgaussianTransport
 public import LeanPool.StochasticAnalysisToolkit.Submission
 public import LeanPool.StochasticAnalysisToolkit.SupermartingaleConvergence
+public import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
 public import LeanPool.StochasticAnalysisToolkit.UStatisticVariance
 public import LeanPool.StochasticAnalysisToolkit.UniformlyIntegrable

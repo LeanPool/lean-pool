@@ -8,9 +8,9 @@ module
 public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
 public import LeanPool.StochasticAnalysisToolkit.IntegrableVariation
 public import TauCeti.Probability.Martingale.ClassD
+import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
 import TauCeti.MeasureTheory.Function.UniformIntegrable
 import TauCeti.Probability.Martingale.LpLimit
-import TauCeti.Probability.Process.Stopping
 
 /-!
 # Local martingales and class (D): Lemma 1.19 of Jacod (1979)
@@ -132,30 +132,6 @@ variable {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {μ
 
 section Localisation
 
-/-- A càdlàg path stopped at any random time is càdlàg. Private: the same statement is private in
-`LeanPool.StochasticAnalysisToolkit.IntegrableVariation`, and Tau Ceti `main` has
-`IsCadlag.stoppedProcess`, not yet in the pinned revision. -/
-private theorem isCadlag_stoppedProcess {τ : Ω → WithTop ℝ≥0} {ω : Ω} (hX : IsCadlag (X · ω)) :
-    IsCadlag (stoppedProcess X τ · ω) where
-  isRightContinuous t := (hX.isRightContinuous t).stoppedProcess
-  tendsto_nhdsLT t := by
-    cases hτ : τ ω with
-    | top =>
-      simpa only [stoppedProcess, hτ, min_top_right, WithTop.untopA, WithTop.untopD_coe] using
-        hX.tendsto_nhdsLT t
-    | coe u =>
-      by_cases htu : t ≤ u
-      · obtain ⟨l, hl⟩ := hX.tendsto_nhdsLT t
-        refine ⟨l, hl.congr' ?_⟩
-        filter_upwards [self_mem_nhdsWithin] with s (hs : s < t)
-        refine (stoppedProcess_eq_of_le ?_).symm
-        rw [hτ]
-        exact_mod_cast hs.le.trans htu
-      · refine ⟨X u ω, tendsto_const_nhds.congr' ?_⟩
-        filter_upwards [Ioo_mem_nhdsLT (lt_of_not_ge htu)] with s hs
-        rw [stoppedProcess_eq_of_ge (by rw [hτ]; exact_mod_cast hs.1.le), hτ]
-        rfl
-
 /-- $`\mathcal M\subset\mathcal M_{\mathrm{loc}}`$: an element of $`\mathcal M`$ is localised by
 the sequence constantly equal to `∞`. -/
 theorem IsUniformlyIntegrableMartingale.locallyStopped
@@ -180,7 +156,7 @@ theorem Martingale.locallyStopped_isUniformlyIntegrableMartingale [IsFiniteMeasu
     ext t ω
     simp only [stoppedProcess, ← WithTop.coe_min, WithTop.untopA, WithTop.untopD_coe]
   refine isUniformlyIntegrableMartingale_of_ae_eq_condExp (hX.integrable c) ?_
-    (fun ω ↦ isCadlag_stoppedProcess (hcadlag ω)) fun t ↦ ?_
+    (fun ω ↦ TauCetiBackports.IsCadlag.stoppedProcess (hcadlag ω)) fun t ↦ ?_
   · rw [hstop]
     exact fun t ↦ (hX.stronglyAdapted (min t c)).mono (𝓕.mono (min_le_left t c))
   · rw [hstop]

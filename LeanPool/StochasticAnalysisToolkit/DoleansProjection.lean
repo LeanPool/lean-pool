@@ -104,14 +104,26 @@ namespace MeasureTheory
 variable {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m} {P : Measure Ω}
   {A B M : ℝ≥0 → Ω → ℝ}
 
-/-- The value at a random time, `0` where it is infinite, as an indicator. -/
-private theorem stoppedValueTerminal_zero_eq_indicator {E : Type*} [Zero E] (X : ℝ≥0 → Ω → E)
+/-! ### The value at a random time, `0` where the time is infinite -/
+
+/-- The value of `X` at a random time `T`, with terminal value `0`, is Mathlib's
+`stoppedValue X T` on `{T ≠ ⊤}` and `0` elsewhere. -/
+theorem stoppedValueTerminal_zero_eq_indicator {E : Type*} [Zero E] (X : ℝ≥0 → Ω → E)
     (T : Ω → WithTop ℝ≥0) :
     stoppedValueTerminal X 0 T = {ω | T ω ≠ ⊤}.indicator (stoppedValue X T) := by
   funext ω
   by_cases h : T ω = ⊤
   · simp [stoppedValueTerminal_of_eq_top h, h]
   · simp [stoppedValueTerminal_of_ne_top h, h]
+
+/-- The value of a jointly measurable process at a measurable random time, `0` where the time is
+infinite, is measurable. -/
+theorem measurable_stoppedValueTerminal_zero {E : Type*} [Zero E] [MeasurableSpace E]
+    {X : ℝ≥0 → Ω → E} (hX : Measurable (uncurry X)) {T : Ω → WithTop ℝ≥0} (hT : Measurable T) :
+    Measurable (stoppedValueTerminal X 0 T) := by
+  rw [stoppedValueTerminal_zero_eq_indicator]
+  exact (hX.comp (hT.untopA.prodMk measurable_id)).indicator
+    (hT (measurableSet_singleton ⊤).compl)
 
 /-! ### The change of time -/
 
@@ -124,9 +136,9 @@ private theorem continuousWithinAt_Ici (ω : Ω) (s : ℝ≥0) :
     ContinuousWithinAt (A · ω) (Ici s) s :=
   continuousWithinAt_Ioi_iff_Ici.1 ((hA.isCadlag ω).isRightContinuous s)
 
-/-- The first time `A` reaches the level `s` is at most `t` iff $`A_t\ge s`$ (Tau Ceti's
-`Monotone.hittingAfter_Ici_le_iff`). -/
-private theorem hittingAfter_Ici_le_coe_iff (s : ℝ) (t : ℝ≥0) (ω : Ω) :
+/-- For $`A\in\mathcal V^+`$, the first time `A` reaches the level `s` is at most `t` iff
+$`A_t\ge s`$ (Tau Ceti's `Monotone.hittingAfter_Ici_le_iff`). -/
+theorem hittingAfter_Ici_le_coe_iff (s : ℝ) (t : ℝ≥0) (ω : Ω) :
     hittingAfter A (Ici s) 0 ω ≤ t ↔ s ≤ A t ω := by
   rw [(hA.monotone ω).hittingAfter_Ici_le_iff (hA.continuousWithinAt_Ici ω)]
   exact and_iff_right zero_le
@@ -295,15 +307,6 @@ private theorem stoppedValueTerminal_comp {E F : Type*} (G : E → F) (u : ℝ�
   | top => simp [stoppedValueTerminal_of_eq_top h, hζ]
   | coe t => simp [stoppedValueTerminal_of_eq_coe h]
 
-/-- The value at a stopping time of a measurable process, `0` where the time is infinite, is
-measurable. -/
-private theorem measurable_stoppedValueTerminal_zero {X : ℝ≥0 → Ω → ℝ}
-    (hX : Measurable (uncurry X)) {T : Ω → WithTop ℝ≥0} (hT : IsStoppingTime ℱ T) :
-    Measurable (stoppedValueTerminal X 0 T) := by
-  rw [stoppedValueTerminal_zero_eq_indicator]
-  exact (hX.comp (hT.measurable'.untopA.prodMk measurable_id)).indicator
-    (hT.measurable' (measurableSet_singleton ⊤).compl)
-
 namespace IsOptionalProjection
 
 variable {X Y : ℝ≥0 → Ω → ℝ}
@@ -325,7 +328,7 @@ theorem integrable_doleansMeasure [IsFiniteMeasure P] (hA : IsIncreasingProcess 
   rw [stoppedValueTerminal_comp _ Y 0 0 fun _ ↦ eNorm_zero,
     stoppedValueTerminal_comp _ X 0 0 fun _ ↦ eNorm_zero,
     ← eLpNorm_one_eq_lintegral_eNorm
-      (measurable_stoppedValueTerminal_zero hXm hT).aestronglyMeasurable]
+      (measurable_stoppedValueTerminal_zero hXm hT.measurable').aestronglyMeasurable]
   refine (lintegral_congr_ae ((hY.ae_eq_condExp hT).fun_comp (‖·‖ₑ))).trans_le ?_
   exact lintegral_eNorm_le_eLpNorm_one.trans (eLpNorm_condExp_le_eLpNorm _ le_rfl)
 

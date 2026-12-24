@@ -74,14 +74,6 @@ namespace IsIncreasingProcess
 variable (hA : IsIncreasingProcess ℱ A)
 include hA
 
-/-- The first time `A` reaches the level `s` is at most `t` iff $`A_t\ge s`$ (Tau Ceti's
-`Monotone.hittingAfter_Ici_le_iff`). -/
-private theorem hittingAfter_Ici_le_coe_iff (s : ℝ) (t : ℝ≥0) (ω : Ω) :
-    hittingAfter A (Ici s) 0 ω ≤ t ↔ s ≤ A t ω := by
-  rw [(hA.monotone ω).hittingAfter_Ici_le_iff fun u ↦
-    continuousWithinAt_Ioi_iff_Ici.1 ((hA.isCadlag ω).isRightContinuous u)]
-  exact and_iff_right zero_le
-
 /-- **The levels of a predictable increasing process are reached at predictable times**: for a
 predictable element `A` of $`\mathcal V^+`$, the first time $`\tau_s`$ that `A` reaches the level
 `s` is a predictable time in Jacod's sense (0.27), since $`[\![0,\tau_s[\![`$ is the predictable
