@@ -1,0 +1,62 @@
+slug: ordinary-kramers-ground-space
+title: 'Ordinary Kramers ground-space identification: finite measurements and a sharp
+  width obstruction'
+summary: A finite-strength ordinary measurement protocol recovers Kramers ground-space
+  geometry under the specified noise and gap assumptions. An explicit pair gives indistinguishability
+  for every static and finite adaptive width-five protocol and a quantitative accuracy
+  floor. The separate protected-readout extensions of the manuscript are not asserted
+  here.
+branch: mathematical physics
+entry_module: LeanPool.OrdinaryKramers
+authors:
+- Mark Gladden
+source:
+  title: Six-state reconstruction of Kramers ground-space geometry from energy minima
+  github_repo: VanGogh7777/c110-lean
+  commit: ba37107af84a8617e6104682f3ec02e42435c1e0
+  url: https://github.com/VanGogh7777/c110-lean/tree/ba37107af84a8617e6104682f3ec02e42435c1e0/ordinary-v0-3-lean-pool
+  paper_url: https://github.com/VanGogh7777/c110-lean/blob/c5c569317360a664480c4e208f0154b4923b8a01/paper/c110_manuscript_v0_3_finaldraft.pdf
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- C110.SingleStrength.PrivatePreflight.uniform_ordinary_raw_protocol
+- C110.SingleStrength.two_label_achieves_requested_accuracy
+- C110.MatchingFixture.actual_width_five_static_spectra
+- C110.MatchingFixture.adaptive_transcript_unchanged
+- C110.MatchingFixture.no_adaptive_width_five_uniform_accuracy
+main_results:
+- declaration: C110.SingleStrength.PrivatePreflight.uniform_ordinary_raw_protocol
+  informal: Under the specified gap, nonempty measurement menu and error budgets,
+    a common selector and decoder recover the ordinary geometry to the requested tolerance
+    from every allowed measurement transcript.
+  source_ref: '[v0.3 registered scope](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000095&version=1)'
+  import: LeanPool.OrdinaryKramers
+- declaration: C110.SingleStrength.two_label_achieves_requested_accuracy
+  informal: For the stated two-label unitary-overlap and spectral-gap model, one noisy
+    finite-strength reading reconstructs the two rank-two projectors to the target
+    accuracy up to the stated isometry.
+  source_ref: '[v0.3 registered scope](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000095&version=1)'
+  import: LeanPool.OrdinaryKramers
+- declaration: C110.MatchingFixture.actual_width_five_static_spectra
+  informal: The paired physical fixtures have the same static characteristic polynomial
+    for every query of width at most five, with fixed strength, offsets and controller.
+  source_ref: '[v0.3 registered scope](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000095&version=1)'
+  import: LeanPool.OrdinaryKramers
+- declaration: C110.MatchingFixture.adaptive_transcript_unchanged
+  informal: Every finite adaptive query policy of width at most five has identical
+    polynomial transcripts on the paired physical fixtures.
+  source_ref: '[v0.3 registered scope](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000095&version=1)'
+  import: LeanPool.OrdinaryKramers
+- declaration: C110.MatchingFixture.no_adaptive_width_five_uniform_accuracy
+  informal: Any estimator fitting both fixtures after the stated isometries incurs
+    projector error at least 1/1572864.
+  source_ref: '[v0.3 registered scope](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000095&version=1)'
+  import: LeanPool.OrdinaryKramers
+tags:
+- quantum measurement
+- spectral reconstruction
+- matrix analysis
+msc:
+- 81P15
+- 15A18
