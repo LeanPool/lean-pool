@@ -314,7 +314,7 @@ theorem c19_phase_angle_abs_le_two_mul
     _ = 2 * radius := by ring
 
 theorem cosine_phase_error_bound
-    (angle radius : ℝ) (_hradius : 0 ≤ radius)
+    (angle radius : ℝ)
     (hangle : |angle| ≤ 2 * radius) (hsmall : 2 * radius ≤ 1) :
     |2 * (1 - Real.cos angle) - angle ^ 2| ≤ (5/3 : ℝ) * radius ^ 4 := by
   have hunit : |angle| ≤ 1 := hangle.trans hsmall
@@ -351,7 +351,7 @@ theorem c19_spatial_remainder_bound
       rw [abs_mul, abs_of_pos (c19_weight_positive direction)]
       exact mul_le_mul_of_nonneg_left
         (cosine_phase_error_bound
-          (c19PhaseAngle momentum direction) radius hradius
+          (c19PhaseAngle momentum direction) radius
           (c19_phase_angle_abs_le_two_mul momentum radius hradius
             hmomentum direction) hsmall)
         (le_of_lt (c19_weight_positive direction))
