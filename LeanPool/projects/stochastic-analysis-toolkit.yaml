@@ -131,6 +131,7 @@ branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
 - Michel Hua
+- C. Vuong
 source:
   doi: 10.1016/j.spa.2018.07.019
   title: Malliavin and Dirichlet structures for independent random variables

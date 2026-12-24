@@ -129,7 +129,7 @@ public import LeanPool.StochasticAnalysisToolkit.UniformlyIntegrable
 # Discrete Malliavin–Stein calculus for independent random variables
 
 Source: doi:10.1016/j.spa.2018.07.019
-Authors: Michel Hua
+Authors: Michel Hua, C. Vuong
 Status: verified
 Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le`,
   `ProbabilityTheory.DiscreteMalliavin.abs_expect_deriv_sub_mul_le`,
