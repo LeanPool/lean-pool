@@ -9,3 +9,4 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.MercaConjectures
 public import LeanPool.MercaConjectures.Merca
 public import LeanPool.MercaConjectures.Solution
+public import LeanPool.MercaConjectures.Submission
