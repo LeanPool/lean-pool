@@ -4,6 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sohan Bhat
 -/
 
+module
+
+public import LeanPool.MercaConjectures.Solution
+
 /-!
 # Four conjectures of Merca on divisor-count congruences
 
@@ -16,7 +20,3 @@ Main declarations: `MercaConjectures.conjecture2_false`, `MercaConjectures.conje
 Tags: number theory, divisor congruences, prime numbers
 MSC: 11A25
 -/
-
-module
-
-public import LeanPool.MercaConjectures.Solution
