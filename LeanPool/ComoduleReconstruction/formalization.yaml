@@ -56,6 +56,12 @@ related_formalizations:
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10TensorLaws.lean
   relationship: adapts
   note: Source of the correspondence between tensor products of comodules and multiplications.
+- name: GrothendieckArchivesProofs, folder 10 (tensor coherence dictionary)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Dictionary.lean
+  relationship: adapts
+  note: The associativity and commutativity criteria are comodule-side versions of
+    assoc_intertwines_iff and comm_intertwines_iff. The left and right unit criteria
+    are comodule-side versions of the two parts of unit_intertwines_iff.
 - name: GrothendieckArchivesProofs, folder 10 (families compatible with tensor products)
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/RepresentationTheory/Folder10Points.lean
   relationship: adapts

@@ -12,15 +12,16 @@ public import Mathlib.Data.ZMod.Basic
 /-!
 # Bicharacters and the sign rule
 
-Let `G` be a commutative monoid and `k` a field. Comodules over the monoid algebra `k[G]` are
-`G`-graded vector spaces. A bicharacter `χ : G × G → kˣ` extends to a coquasitriangular form on
-`k[G]` (`isCoquasitriangular_bicharacterForm`), whose braiding is `m ⊗ n ↦ χ(g, h) n ⊗ m` for `m`
-homogeneous of degree `g` and `n` homogeneous of degree `h` (`twistedFlip_bicharacterForm`). It is a
-symmetry if `χ(g, h) χ(h, g) = 1` (`swapForm_bicharacterForm_mul`).
+Let `G` be a commutative monoid and `k` a commutative semiring. Comodules over the monoid algebra
+`k[G]` are `G`-graded modules. A bicharacter `χ : G × G → kˣ` extends to a coquasitriangular form on
+`k[G]` (`isCoquasitriangular_bicharacterForm`). The twisted flip is `m ⊗ n ↦ χ(g, h) n ⊗ m` for `m`
+homogeneous of degree `g` and `n` homogeneous of degree `h` (`twistedFlip_bicharacterForm`). Over a
+field this gives the braiding, which is a symmetry if `χ(g, h) χ(h, g) = 1`
+(`swapForm_bicharacterForm_mul`).
 
-For `G = ℤ/2` and `χ(i, j) = (-1)^{ij}` this is the sign rule of super vector spaces
-(`koszulBicharacter`): two odd vectors are exchanged with the sign `-1`. If `2 ≠ 0` in `k`, its
-form is not that of the flip of vector spaces (`bicharacterForm_koszul_eq_one_iff`).
+Over a commutative ring, for `G = ℤ/2` and `χ(i, j) = (-1)^{ij}`, this is the sign rule of
+super modules (`koszulBicharacter`): two odd vectors are exchanged with the sign `-1`. If `2 ≠ 0`
+in `k`, its form differs from the ordinary flip (`bicharacterForm_koszul_eq_one_iff`).
 -/
 
 @[expose] public section
@@ -32,7 +33,9 @@ namespace LeanPool.ComoduleReconstruction
 
 universe u v
 
-variable {k : Type u} {G : Type v} [Field k] [CommMonoid G]
+section Bicharacter
+
+variable {k : Type u} {G : Type v} [CommSemiring k] [CommMonoid G]
 
 /-- The form `g ⊗ h ↦ χ(g, h)` on the monoid algebra defined by a bicharacter `χ`. -/
 noncomputable def bicharacterForm (χ : G →* G →* kˣ) :
@@ -117,7 +120,13 @@ theorem swapForm_bicharacterForm_mul (χ : G →* G →* kˣ) (hχ : ∀ g h, χ
         MonoidHom.inv_apply, eq_inv_of_mul_eq_one_left (hχ h g)]
   rw [h, bicharacterForm_mul, inv_mul_cancel, bicharacterForm_one]
 
+end Bicharacter
+
 /-! ### The sign rule -/
+
+section SignRule
+
+variable {k : Type u} [CommRing k]
 
 variable (k) in
 /-- The sign `(-1)^{ab}` is additive in `b ∈ ℤ/2`. -/
@@ -179,5 +188,7 @@ theorem bicharacterForm_koszul_eq_one_iff :
       change (((-1 : kˣ) ^ (i.toAdd.val * j.toAdd.val) : kˣ) : k) = _
       simp
     simp [hij, h]
+
+end SignRule
 
 end LeanPool.ComoduleReconstruction

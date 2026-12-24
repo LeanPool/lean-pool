@@ -7,6 +7,7 @@ module
 
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Basic
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Contracting coactions with linear maps, and external tensor products
@@ -122,12 +123,10 @@ theorem lTensor_map_tensorTensorTensorComm {V W : Type*} [AddCommMonoid V] [Modu
     (TensorProduct.map s t).lTensor (M ⊗[R] N)
         (TensorProduct.tensorTensorTensorComm R M C N D (p ⊗ₜ q)) =
       TensorProduct.tensorTensorTensorComm R M V N W (s.lTensor M p ⊗ₜ t.lTensor N q) := by
-  induction p with
-  | add p p' hp hp' => simp only [TensorProduct.add_tmul, map_add, hp, hp']
-  | tmul m c =>
-    induction q with
-    | add q q' hq hq' => simp only [TensorProduct.tmul_add, map_add, hq, hq']
-    | tmul n d => simp
+  simpa only [LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.lTensor_def,
+    TensorProduct.map_id, LinearEquiv.coe_coe] using
+    (LinearMap.congr_fun (TensorProduct.tensorTensorTensorComm_comp_map R
+      (LinearMap.id : M →ₗ[R] M) s (LinearMap.id : N →ₗ[R] N) t) (p ⊗ₜ q)).symm
 
 private theorem assoc_rTensor_externalCoact (p : M ⊗[R] C) (q : N ⊗[R] D) :
     TensorProduct.assoc R (M ⊗[R] N) (C ⊗[R] D) (C ⊗[R] D)
@@ -183,12 +182,13 @@ variable {M N}
 
 /-- The product functional `φ ⊗ ψ` on `M ⊗ N`. -/
 def tensorFunctional (φ : M →ₗ[R] R) (ψ : N →ₗ[R] R) : M ⊗[R] N →ₗ[R] R :=
-  LinearMap.mul' R R ∘ₗ TensorProduct.map φ ψ
+  TensorProduct.dualDistrib R M N (φ ⊗ₜ ψ)
 
 omit [Comodule R C M] [Comodule R D N] in
 @[simp]
 theorem tensorFunctional_tmul (φ : M →ₗ[R] R) (ψ : N →ₗ[R] R) (m : M) (n : N) :
-    tensorFunctional φ ψ (m ⊗ₜ n) = φ m * ψ n := rfl
+    tensorFunctional φ ψ (m ⊗ₜ n) = φ m * ψ n :=
+  TensorProduct.dualDistrib_apply φ ψ m n
 
 /-- The matrix coefficients of an external tensor product: `c_{φ ⊗ ψ, m ⊗ n} = c_{φ, m} ⊗ c_{ψ, n}`.
 -/
