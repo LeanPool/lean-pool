@@ -143,6 +143,7 @@ project:
     are not included.
   authors:
   - Michel Hua
+  - C. Vuong
   license: Apache-2.0
 classification:
   msc2020:

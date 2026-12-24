@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 C. Vuong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: C. Vuong
 -/
 module
 
@@ -105,22 +105,6 @@ namespace MeasureTheory
 variable {Ω : Type*} {m : MeasurableSpace Ω} {P : Measure Ω}
 
 section Helpers
-
-/-- The value at a random time, zero where it is infinite, as an indicator. -/
-private theorem stoppedValueTerminal_zero_eq_indicator (X : ℝ≥0 → Ω → ℝ)
-    (T : Ω → WithTop ℝ≥0) :
-    stoppedValueTerminal X 0 T = {ω | T ω ≠ ⊤}.indicator (stoppedValue X T) := by
-  funext ω
-  by_cases h : T ω = ⊤
-  · simp [stoppedValueTerminal_of_eq_top h, h]
-  · simp [stoppedValueTerminal_of_ne_top h, h]
-
-private theorem measurable_stoppedValueTerminal_zero {X : ℝ≥0 → Ω → ℝ}
-    (hX : Measurable (uncurry X)) {T : Ω → WithTop ℝ≥0} (hT : Measurable T) :
-    Measurable (stoppedValueTerminal X 0 T) := by
-  rw [stoppedValueTerminal_zero_eq_indicator]
-  exact (hX.comp (hT.untopA.prodMk measurable_id)).indicator
-    (hT (measurableSet_singleton ⊤).compl)
 
 private theorem abs_stoppedValueTerminal_zero_le {X : ℝ≥0 → Ω → ℝ} {C : ℝ}
     (hC : ∀ t ω, |X t ω| ≤ C) (T : Ω → WithTop ℝ≥0) (ω : Ω) :

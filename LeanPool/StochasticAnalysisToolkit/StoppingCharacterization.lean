@@ -1,11 +1,12 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 C. Vuong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: C. Vuong
 -/
 module
 
 public import LeanPool.StochasticAnalysisToolkit.OptionalSampling
+import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
 
 /-!
 # The class $`\mathcal M`$ characterised by expectations at stopping times
@@ -95,17 +96,13 @@ section Sufficiency
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {X : ℝ≥0 → Ω → E} {ξ : Ω → E}
 
-/-- The time identically `⊤` is a stopping time. -/
-private theorem isStoppingTime_const_top : IsStoppingTime 𝓕 fun _ ↦ (⊤ : WithTop ℝ≥0) :=
-  fun _ ↦ by simp
-
 /-- The time $`t_A`$, equal to `t` on an event `A` of $`\mathcal F_t`$ and to `⊤` off `A`, is a
 stopping time. -/
 private theorem isStoppingTime_piecewise_coe_top {t : ℝ≥0} {A : Set Ω} [DecidablePred (· ∈ A)]
     (hA : MeasurableSet[𝓕 t] A) :
     IsStoppingTime 𝓕 (A.piecewise (fun _ ↦ (t : WithTop ℝ≥0)) fun _ ↦ ⊤) :=
-  (isStoppingTime_const 𝓕 t).piecewise_of_le isStoppingTime_const_top (fun _ ↦ le_rfl)
-    (fun _ ↦ le_top) hA
+  (isStoppingTime_const 𝓕 t).piecewise_of_le (TauCetiBackports.MeasureTheory.isStoppingTime_top 𝓕)
+    (fun _ ↦ le_rfl) (fun _ ↦ le_top) hA
 
 /-- **Jacod (1979), proof of Lemma 1.20**: if $`X_t`$ and the terminal variable `ξ` are integrable
 and $`E(X_T)=E(X_0)`$ for every stopping time `T`, with $`X_T=\xi`$ on $`\{T=\infty\}`$, then
@@ -120,7 +117,7 @@ theorem ae_eq_condExp_of_integral_stoppedValueTerminal [SigmaFiniteFiltration μ
     (fun A hA _ ↦ ?_) (hadp t).aestronglyMeasurable
   have hAm := 𝓕.le t A hA
   have h := (heq _ (isStoppingTime_piecewise_coe_top hA)).trans
-    (heq _ isStoppingTime_const_top).symm
+    (heq _ (TauCetiBackports.MeasureTheory.isStoppingTime_top 𝓕)).symm
   rw [stoppedValueTerminal_piecewise_coe_top, stoppedValueTerminal_top,
     integral_piecewise hAm (hX t).integrableOn hξ.integrableOn, ← integral_add_compl hAm hξ]
     at h
@@ -168,7 +165,8 @@ variable {X : ℝ≥0 → Ω → ℝ} {ξ : Ω → ℝ}
 private theorem integrable_of_forall_integrable_stoppedValueTerminal
     (h : ∀ τ, IsStoppingTime 𝓕 τ → Integrable (stoppedValueTerminal X ξ τ) μ) :
     (∀ t, Integrable (X t) μ) ∧ Integrable ξ μ :=
-  ⟨fun t ↦ h _ (isStoppingTime_const 𝓕 t), h _ isStoppingTime_const_top⟩
+  ⟨fun t ↦ h _ (isStoppingTime_const 𝓕 t),
+    h _ (TauCetiBackports.MeasureTheory.isStoppingTime_top 𝓕)⟩
 
 variable [IsFiniteMeasure μ]
 
