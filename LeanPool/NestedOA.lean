@@ -10,7 +10,7 @@ public import LeanPool.NestedOA.P044
 /-!
 # Binary subarrays in cyclic difference schemes
 
-Source: arxiv:2612.07687, doi:10.5281/zenodo.25423830, url:https://github.com/matthewfongappdev-lgtm/nested-oa-binary-subarrays
+Source: doi:10.5281/zenodo.25423830, url:https://github.com/matthewfongappdev-lgtm/nested-oa-binary-subarrays
 Authors: Matthew Fong
 Status: verified
 Main declarations: `P044B.main_theorem`, `P044.main_theorem`

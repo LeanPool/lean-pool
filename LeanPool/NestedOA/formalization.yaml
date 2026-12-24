@@ -15,7 +15,7 @@ classification:
   - 05B20
 sources:
 - title: "Binary subarrays in cyclic difference schemes: a proof of Conjecture 2.16 of Niu, Lei and Tian"
-  id: https://arxiv.org/abs/2612.07687
+  id: https://doi.org/10.5281/zenodo.25423830
   relationship: formalizes
 related_formalizations:
 - name: matthewfongappdev-lgtm/nested-oa-binary-subarrays
