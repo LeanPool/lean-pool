@@ -126,6 +126,12 @@ project:
     symmetric step kernels that vanish on the diagonal cells, have the same L² norm, and keep the
     bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
     factor as close to one as desired.
+    Operations on point processes with a predictable intensity λ come next. Independent marks add a
+    factor to the reference measure (the marking theorem). Keeping each point with probability
+    min(1, K / λ) gives a process of intensity min(λ, K). Neither result needs a bound on λ. The
+    superposition of two independent processes, the second restricted to a set D, has intensity
+    λ + 1_D λ'. If λ and ν are bounded, the number of points has finite moments of every order, and
+    Dynkin's formula holds for C¹ functions whose derivative has polynomial growth.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -490,6 +496,19 @@ sources:
   authors:
   - László Lovász
   note: Approximation of symmetric bounded kernels by step functions.
+- title: Simulation of nonhomogeneous Poisson processes by thinning
+  id: https://doi.org/10.1002/nav.3800260304
+  relationship: background
+  authors:
+  - P. A. W. Lewis
+  - G. S. Shedler
+  note: Thinning with the probability intensity over bound, for Poisson processes.
+- title: On Lewis' simulation method for point processes
+  id: https://doi.org/10.1109/TIT.1981.1056305
+  relationship: background
+  authors:
+  - Yosihiko Ogata
+  note: Thinning for point processes with a stochastic intensity.
 - title: Optimum bounds for the distributions of martingales in Banach spaces
   id: https://doi.org/10.1214/aop/1176988477
   relationship: background
@@ -605,6 +624,11 @@ status:
   - declaration: ProbabilityTheory.eLpNorm_martingale_sq_le
   - declaration: MeasureTheory.sq_integral_norm_fourier_le
   - declaration: MeasureTheory.exists_symm_step_kernel_of_bounds
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
 automation:
   methods:
   - method: other

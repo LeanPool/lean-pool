@@ -113,6 +113,12 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   symmetric step kernels that vanish on the diagonal cells, have the same L² norm, and keep the
   bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
   factor as close to one as desired.
+  Operations on point processes with a predictable intensity λ come next. Independent marks add a
+  factor to the reference measure (the marking theorem). Keeping each point with probability
+  min(1, K / λ) gives a process of intensity min(λ, K). Neither result needs a bound on λ. The
+  superposition of two independent processes, the second restricted to a set D, has intensity
+  λ + 1_D λ'. If λ and ν are bounded, the number of points has finite moments of every order, and
+  Dynkin's formula holds for C¹ functions whose derivative has polynomial growth.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -209,6 +215,11 @@ main_declarations:
 - ProbabilityTheory.eLpNorm_martingale_sq_le
 - MeasureTheory.sq_integral_norm_fourier_le
 - MeasureTheory.exists_symm_step_kernel_of_bounds
+- ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
+- ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin
+- ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
+- ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
+- ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -846,6 +857,47 @@ main_results:
   source_ref: 'For the approximation of symmetric bounded kernels by step functions, see L. Lovász,
     Large Networks and Graph Limits, AMS Colloquium Publications 60, 2012, doi:10.1090/coll/060. The
     simultaneous control of the influences and of the operator norm is stated here for its own sake.'
+- declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
+  informal: 'Let the points (T_n, Z_n) have predictable intensity λ on [0, τ] with respect to an s-finite
+    ν, and let the ζ_n be independent with law ρ, independent of the process. Then the points with the marks
+    (Z_n, ζ_n) have the intensity λ with respect to ν ⊗ ρ, on the product space and for a filtration
+    under which ζ_n is known from T_n on.'
+  source_ref: 'For Poisson processes, see J. F. C. Kingman, Poisson Processes, Oxford University Press 1993,
+    Section 5.2. For stochastic intensities and marks, see P. Brémaud, Point Processes and Queues,
+    Springer 1981, doi:10.1007/978-1-4684-9477-8, Chapter VIII.'
+- declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin
+  informal: 'Let the points (T_n, Z_n) have predictable intensity λ on [0, τ] with respect to an s-finite
+    ν, and let K ≥ 0. Give the points independent uniform variables u_n and keep the points with
+    u_n λ(T_n, Z_n) ≤ K. The points that are kept, in increasing order, have the intensity min(λ, K).
+    The intensity λ need not be bounded or integrable.'
+  source_ref: 'P. A. W. Lewis, G. S. Shedler, Simulation of nonhomogeneous Poisson processes by thinning, Naval
+    Res. Logist. Quart. 26 (1979), 403–413, doi:10.1002/nav.3800260304; Y. Ogata, On Lewis''
+    simulation method for point processes, IEEE Trans. Inform. Theory 27 (1981), 23–31,
+    doi:10.1109/TIT.1981.1056305.'
+- declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
+  informal: 'Let two independent processes have predictable intensities λ and λ'' on [0, τ] with respect
+    to the same s-finite ν, and almost surely finitely many points on [0, τ]. The points of the first
+    and the points of the second in a measurable set D of times and marks, listed in increasing
+    order, have the intensity λ + 1_D λ'' on the product space.'
+  source_ref: 'For Poisson processes, see J. F. C. Kingman, Poisson Processes, Oxford University Press 1993,
+    Section 2.2. For the definition of the intensity, see P. Brémaud, Point Processes and Queues,
+    Springer 1981, doi:10.1007/978-1-4684-9477-8, Chapter II. The restriction of the second process
+    to D is an addition of the Lean statement.'
+- declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
+  informal: 'If the predictable intensity satisfies λ ≤ C, with respect to a finite measure ν, then the
+    number of points on [0, τ] has finite moments of every order.'
+  source_ref: 'The proof applies the identity that defines the intensity to powers of the number of earlier
+    points. For this identity, see P. Brémaud, Point Processes and Queues, Springer 1981,
+    doi:10.1007/978-1-4684-9477-8, Chapter II.'
+- declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
+  informal: 'Let the predictable intensity satisfy λ ≤ C, with respect to a finite measure ν, and let X be
+    the path with bounded predictable jumps c and drift β, in a separable Banach space. If f is C¹
+    with ‖f''(x)‖ ≤ L (1 + ‖x‖)^p, then f(X_τ) is integrable, and its mean is f(x₀) plus the mean of
+    the drift term and of the jump term of the generator.'
+  source_ref: 'E. B. Dynkin, Markov Processes, Vol. I, Springer 1965, Chapter V,
+    doi:10.1007/978-3-662-00031-1, for Markov processes. The Lean statement extends
+    integral_apply_path_of_ae_finite from a bounded derivative to polynomial growth, for a bounded
+    intensity.'
 tags:
 - malliavin-calculus
 - steins-method
