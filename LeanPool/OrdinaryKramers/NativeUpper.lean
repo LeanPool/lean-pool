@@ -1561,131 +1561,173 @@ namespace AbphLean.GRR01.QuaternionMirror
 def sixProduct (p : Fin 6 → RQuat) : RQuat :=
   mulQ (mulQ (mulQ (mulQ (mulQ (p 0) (p 1)) (p 2)) (p 3)) (p 4)) (p 5)
 
+/-- A mirror-invariant factor of a monomial. The odd determinant is tracked separately. -/
+private inductive ParityFactor where
+  | scalar : Fin 6 → ParityFactor
+  | inner : Fin 6 → Fin 6 → ParityFactor
+
+private def parityFactorValue (p : Fin 6 → RQuat) : ParityFactor → ℝ
+  | .scalar i => (p i).s
+  | .inner i j => dot (p i) (p j)
+
+private structure SignedMonomial where
+  negative : Bool
+  factors : List ParityFactor
+
+private def applyMonomialSign : Bool → ℝ → ℝ
+  | false, value => value
+  | true, value => -value
+
+/-- Table mapping the twenty matching triples to three distinct factor positions. -/
+def matchingTripleIndices : Fin 20 → Fin 6 × Fin 6 × Fin 6 :=
+  ![(0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 1, 5), (0, 2, 3),
+    (0, 2, 4), (0, 2, 5), (0, 3, 4), (0, 3, 5), (0, 4, 5),
+    (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5),
+    (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5)]
+
+/-- One of the twenty oriented triples formed from six imaginary matching factors. -/
+def matchingTriple (p : Fin 6 → RQuat) (i : Fin 20) : ℝ :=
+  let indices := matchingTripleIndices i
+  det3 (p indices.1) (p indices.2.1) (p indices.2.2)
+
+private structure OddMonomial where
+  determinant : Fin 20
+  monomial : SignedMonomial
+
+private def evenMonomials : Fin 76 → SignedMonomial :=
+  ![⟨false, [.scalar 0, .scalar 1, .scalar 2, .scalar 3, .scalar 4, .scalar 5]⟩,
+    ⟨true, [.scalar 2, .scalar 3, .scalar 4, .scalar 5, .inner 0 1]⟩,
+    ⟨true, [.scalar 1, .scalar 3, .scalar 4, .scalar 5, .inner 0 2]⟩,
+    ⟨true, [.scalar 1, .scalar 2, .scalar 4, .scalar 5, .inner 0 3]⟩,
+    ⟨true, [.scalar 1, .scalar 2, .scalar 3, .scalar 5, .inner 0 4]⟩,
+    ⟨true, [.scalar 1, .scalar 2, .scalar 3, .scalar 4, .inner 0 5]⟩,
+    ⟨true, [.scalar 0, .scalar 3, .scalar 4, .scalar 5, .inner 1 2]⟩,
+    ⟨true, [.scalar 0, .scalar 2, .scalar 4, .scalar 5, .inner 1 3]⟩,
+    ⟨true, [.scalar 0, .scalar 2, .scalar 3, .scalar 5, .inner 1 4]⟩,
+    ⟨true, [.scalar 0, .scalar 2, .scalar 3, .scalar 4, .inner 1 5]⟩,
+    ⟨true, [.scalar 0, .scalar 1, .scalar 4, .scalar 5, .inner 2 3]⟩,
+    ⟨true, [.scalar 0, .scalar 1, .scalar 3, .scalar 5, .inner 2 4]⟩,
+    ⟨true, [.scalar 0, .scalar 1, .scalar 3, .scalar 4, .inner 2 5]⟩,
+    ⟨true, [.scalar 0, .scalar 1, .scalar 2, .scalar 5, .inner 3 4]⟩,
+    ⟨true, [.scalar 0, .scalar 1, .scalar 2, .scalar 4, .inner 3 5]⟩,
+    ⟨true, [.scalar 0, .scalar 1, .scalar 2, .scalar 3, .inner 4 5]⟩,
+    ⟨false, [.scalar 4, .scalar 5, .inner 0 1, .inner 2 3]⟩,
+    ⟨true, [.scalar 4, .scalar 5, .inner 0 2, .inner 1 3]⟩,
+    ⟨false, [.scalar 4, .scalar 5, .inner 0 3, .inner 1 2]⟩,
+    ⟨false, [.scalar 3, .scalar 5, .inner 0 1, .inner 2 4]⟩,
+    ⟨true, [.scalar 3, .scalar 5, .inner 0 2, .inner 1 4]⟩,
+    ⟨false, [.scalar 3, .scalar 5, .inner 0 4, .inner 1 2]⟩,
+    ⟨false, [.scalar 3, .scalar 4, .inner 0 1, .inner 2 5]⟩,
+    ⟨true, [.scalar 3, .scalar 4, .inner 0 2, .inner 1 5]⟩,
+    ⟨false, [.scalar 3, .scalar 4, .inner 0 5, .inner 1 2]⟩,
+    ⟨false, [.scalar 2, .scalar 5, .inner 0 1, .inner 3 4]⟩,
+    ⟨true, [.scalar 2, .scalar 5, .inner 0 3, .inner 1 4]⟩,
+    ⟨false, [.scalar 2, .scalar 5, .inner 0 4, .inner 1 3]⟩,
+    ⟨false, [.scalar 2, .scalar 4, .inner 0 1, .inner 3 5]⟩,
+    ⟨true, [.scalar 2, .scalar 4, .inner 0 3, .inner 1 5]⟩,
+    ⟨false, [.scalar 2, .scalar 4, .inner 0 5, .inner 1 3]⟩,
+    ⟨false, [.scalar 2, .scalar 3, .inner 0 1, .inner 4 5]⟩,
+    ⟨true, [.scalar 2, .scalar 3, .inner 0 4, .inner 1 5]⟩,
+    ⟨false, [.scalar 2, .scalar 3, .inner 0 5, .inner 1 4]⟩,
+    ⟨false, [.scalar 1, .scalar 5, .inner 0 2, .inner 3 4]⟩,
+    ⟨true, [.scalar 1, .scalar 5, .inner 0 3, .inner 2 4]⟩,
+    ⟨false, [.scalar 1, .scalar 5, .inner 0 4, .inner 2 3]⟩,
+    ⟨false, [.scalar 1, .scalar 4, .inner 0 2, .inner 3 5]⟩,
+    ⟨true, [.scalar 1, .scalar 4, .inner 0 3, .inner 2 5]⟩,
+    ⟨false, [.scalar 1, .scalar 4, .inner 0 5, .inner 2 3]⟩,
+    ⟨false, [.scalar 1, .scalar 3, .inner 0 2, .inner 4 5]⟩,
+    ⟨true, [.scalar 1, .scalar 3, .inner 0 4, .inner 2 5]⟩,
+    ⟨false, [.scalar 1, .scalar 3, .inner 0 5, .inner 2 4]⟩,
+    ⟨false, [.scalar 1, .scalar 2, .inner 0 3, .inner 4 5]⟩,
+    ⟨true, [.scalar 1, .scalar 2, .inner 0 4, .inner 3 5]⟩,
+    ⟨false, [.scalar 1, .scalar 2, .inner 0 5, .inner 3 4]⟩,
+    ⟨false, [.scalar 0, .scalar 5, .inner 1 2, .inner 3 4]⟩,
+    ⟨true, [.scalar 0, .scalar 5, .inner 1 3, .inner 2 4]⟩,
+    ⟨false, [.scalar 0, .scalar 5, .inner 1 4, .inner 2 3]⟩,
+    ⟨false, [.scalar 0, .scalar 4, .inner 1 2, .inner 3 5]⟩,
+    ⟨true, [.scalar 0, .scalar 4, .inner 1 3, .inner 2 5]⟩,
+    ⟨false, [.scalar 0, .scalar 4, .inner 1 5, .inner 2 3]⟩,
+    ⟨false, [.scalar 0, .scalar 3, .inner 1 2, .inner 4 5]⟩,
+    ⟨true, [.scalar 0, .scalar 3, .inner 1 4, .inner 2 5]⟩,
+    ⟨false, [.scalar 0, .scalar 3, .inner 1 5, .inner 2 4]⟩,
+    ⟨false, [.scalar 0, .scalar 2, .inner 1 3, .inner 4 5]⟩,
+    ⟨true, [.scalar 0, .scalar 2, .inner 1 4, .inner 3 5]⟩,
+    ⟨false, [.scalar 0, .scalar 2, .inner 1 5, .inner 3 4]⟩,
+    ⟨false, [.scalar 0, .scalar 1, .inner 2 3, .inner 4 5]⟩,
+    ⟨true, [.scalar 0, .scalar 1, .inner 2 4, .inner 3 5]⟩,
+    ⟨false, [.scalar 0, .scalar 1, .inner 2 5, .inner 3 4]⟩,
+    ⟨true, [.inner 0 1, .inner 2 3, .inner 4 5]⟩,
+    ⟨false, [.inner 0 1, .inner 2 4, .inner 3 5]⟩,
+    ⟨true, [.inner 0 1, .inner 2 5, .inner 3 4]⟩,
+    ⟨false, [.inner 0 2, .inner 1 3, .inner 4 5]⟩,
+    ⟨true, [.inner 0 2, .inner 1 4, .inner 3 5]⟩,
+    ⟨false, [.inner 0 2, .inner 1 5, .inner 3 4]⟩,
+    ⟨true, [.inner 0 3, .inner 1 2, .inner 4 5]⟩,
+    ⟨false, [.inner 0 3, .inner 1 4, .inner 2 5]⟩,
+    ⟨true, [.inner 0 3, .inner 1 5, .inner 2 4]⟩,
+    ⟨false, [.inner 0 4, .inner 1 2, .inner 3 5]⟩,
+    ⟨true, [.inner 0 4, .inner 1 3, .inner 2 5]⟩,
+    ⟨false, [.inner 0 4, .inner 1 5, .inner 2 3]⟩,
+    ⟨true, [.inner 0 5, .inner 1 2, .inner 3 4]⟩,
+    ⟨false, [.inner 0 5, .inner 1 3, .inner 2 4]⟩,
+    ⟨true, [.inner 0 5, .inner 1 4, .inner 2 3]⟩]
+
+private def oddMonomials : Fin 44 → OddMonomial :=
+  ![⟨0, ⟨false, [.scalar 3, .scalar 4, .scalar 5]⟩⟩,
+    ⟨1, ⟨false, [.scalar 2, .scalar 4, .scalar 5]⟩⟩,
+    ⟨2, ⟨false, [.scalar 2, .scalar 3, .scalar 5]⟩⟩,
+    ⟨3, ⟨false, [.scalar 2, .scalar 3, .scalar 4]⟩⟩,
+    ⟨4, ⟨false, [.scalar 1, .scalar 4, .scalar 5]⟩⟩,
+    ⟨5, ⟨false, [.scalar 1, .scalar 3, .scalar 5]⟩⟩,
+    ⟨6, ⟨false, [.scalar 1, .scalar 3, .scalar 4]⟩⟩,
+    ⟨7, ⟨false, [.scalar 1, .scalar 2, .scalar 5]⟩⟩,
+    ⟨8, ⟨false, [.scalar 1, .scalar 2, .scalar 4]⟩⟩,
+    ⟨9, ⟨false, [.scalar 1, .scalar 2, .scalar 3]⟩⟩,
+    ⟨10, ⟨false, [.scalar 0, .scalar 4, .scalar 5]⟩⟩,
+    ⟨11, ⟨false, [.scalar 0, .scalar 3, .scalar 5]⟩⟩,
+    ⟨12, ⟨false, [.scalar 0, .scalar 3, .scalar 4]⟩⟩,
+    ⟨13, ⟨false, [.scalar 0, .scalar 2, .scalar 5]⟩⟩,
+    ⟨14, ⟨false, [.scalar 0, .scalar 2, .scalar 4]⟩⟩,
+    ⟨15, ⟨false, [.scalar 0, .scalar 2, .scalar 3]⟩⟩,
+    ⟨16, ⟨false, [.scalar 0, .scalar 1, .scalar 5]⟩⟩,
+    ⟨17, ⟨false, [.scalar 0, .scalar 1, .scalar 4]⟩⟩,
+    ⟨18, ⟨false, [.scalar 0, .scalar 1, .scalar 3]⟩⟩,
+    ⟨19, ⟨false, [.scalar 0, .scalar 1, .scalar 2]⟩⟩,
+    ⟨0, ⟨true, [.scalar 5, .inner 3 4]⟩⟩,
+    ⟨16, ⟨true, [.scalar 5, .inner 0 1]⟩⟩,
+    ⟨13, ⟨false, [.scalar 5, .inner 0 2]⟩⟩,
+    ⟨7, ⟨true, [.scalar 5, .inner 1 2]⟩⟩,
+    ⟨0, ⟨true, [.scalar 4, .inner 3 5]⟩⟩,
+    ⟨17, ⟨true, [.scalar 4, .inner 0 1]⟩⟩,
+    ⟨14, ⟨false, [.scalar 4, .inner 0 2]⟩⟩,
+    ⟨8, ⟨true, [.scalar 4, .inner 1 2]⟩⟩,
+    ⟨0, ⟨true, [.scalar 3, .inner 4 5]⟩⟩,
+    ⟨18, ⟨true, [.scalar 3, .inner 0 1]⟩⟩,
+    ⟨15, ⟨false, [.scalar 3, .inner 0 2]⟩⟩,
+    ⟨9, ⟨true, [.scalar 3, .inner 1 2]⟩⟩,
+    ⟨1, ⟨true, [.scalar 2, .inner 4 5]⟩⟩,
+    ⟨19, ⟨true, [.scalar 2, .inner 0 1]⟩⟩,
+    ⟨15, ⟨false, [.scalar 2, .inner 0 3]⟩⟩,
+    ⟨9, ⟨true, [.scalar 2, .inner 1 3]⟩⟩,
+    ⟨4, ⟨true, [.scalar 1, .inner 4 5]⟩⟩,
+    ⟨19, ⟨true, [.scalar 1, .inner 0 2]⟩⟩,
+    ⟨18, ⟨false, [.scalar 1, .inner 0 3]⟩⟩,
+    ⟨9, ⟨true, [.scalar 1, .inner 2 3]⟩⟩,
+    ⟨10, ⟨true, [.scalar 0, .inner 4 5]⟩⟩,
+    ⟨19, ⟨true, [.scalar 0, .inner 1 2]⟩⟩,
+    ⟨18, ⟨false, [.scalar 0, .inner 1 3]⟩⟩,
+    ⟨15, ⟨true, [.scalar 0, .inner 2 3]⟩⟩]
+
 /-- An indexed mirror-even summand in the six-factor expansion. -/
-def evenTerm (p : Fin 6 → RQuat) : Fin 76 → ℝ :=
-  ![([(p 0).s, (p 1).s, (p 2).s, (p 3).s, (p 4).s, (p 5).s] : List ℝ).prod,
-    -(([(p 2).s, (p 3).s, (p 4).s, (p 5).s, dot (p 0) (p 1)] : List ℝ).prod),
-    -(([(p 1).s, (p 3).s, (p 4).s, (p 5).s, dot (p 0) (p 2)] : List ℝ).prod),
-    -(([(p 1).s, (p 2).s, (p 4).s, (p 5).s, dot (p 0) (p 3)] : List ℝ).prod),
-    -(([(p 1).s, (p 2).s, (p 3).s, (p 5).s, dot (p 0) (p 4)] : List ℝ).prod),
-    -(([(p 1).s, (p 2).s, (p 3).s, (p 4).s, dot (p 0) (p 5)] : List ℝ).prod),
-    -(([(p 0).s, (p 3).s, (p 4).s, (p 5).s, dot (p 1) (p 2)] : List ℝ).prod),
-    -(([(p 0).s, (p 2).s, (p 4).s, (p 5).s, dot (p 1) (p 3)] : List ℝ).prod),
-    -(([(p 0).s, (p 2).s, (p 3).s, (p 5).s, dot (p 1) (p 4)] : List ℝ).prod),
-    -(([(p 0).s, (p 2).s, (p 3).s, (p 4).s, dot (p 1) (p 5)] : List ℝ).prod),
-    -(([(p 0).s, (p 1).s, (p 4).s, (p 5).s, dot (p 2) (p 3)] : List ℝ).prod),
-    -(([(p 0).s, (p 1).s, (p 3).s, (p 5).s, dot (p 2) (p 4)] : List ℝ).prod),
-    -(([(p 0).s, (p 1).s, (p 3).s, (p 4).s, dot (p 2) (p 5)] : List ℝ).prod),
-    -(([(p 0).s, (p 1).s, (p 2).s, (p 5).s, dot (p 3) (p 4)] : List ℝ).prod),
-    -(([(p 0).s, (p 1).s, (p 2).s, (p 4).s, dot (p 3) (p 5)] : List ℝ).prod),
-    -(([(p 0).s, (p 1).s, (p 2).s, (p 3).s, dot (p 4) (p 5)] : List ℝ).prod),
-    ([(p 4).s, (p 5).s, dot (p 0) (p 1), dot (p 2) (p 3)] : List ℝ).prod,
-    -(([(p 4).s, (p 5).s, dot (p 0) (p 2), dot (p 1) (p 3)] : List ℝ).prod),
-    ([(p 4).s, (p 5).s, dot (p 0) (p 3), dot (p 1) (p 2)] : List ℝ).prod,
-    ([(p 3).s, (p 5).s, dot (p 0) (p 1), dot (p 2) (p 4)] : List ℝ).prod,
-    -(([(p 3).s, (p 5).s, dot (p 0) (p 2), dot (p 1) (p 4)] : List ℝ).prod),
-    ([(p 3).s, (p 5).s, dot (p 0) (p 4), dot (p 1) (p 2)] : List ℝ).prod,
-    ([(p 3).s, (p 4).s, dot (p 0) (p 1), dot (p 2) (p 5)] : List ℝ).prod,
-    -(([(p 3).s, (p 4).s, dot (p 0) (p 2), dot (p 1) (p 5)] : List ℝ).prod),
-    ([(p 3).s, (p 4).s, dot (p 0) (p 5), dot (p 1) (p 2)] : List ℝ).prod,
-    ([(p 2).s, (p 5).s, dot (p 0) (p 1), dot (p 3) (p 4)] : List ℝ).prod,
-    -(([(p 2).s, (p 5).s, dot (p 0) (p 3), dot (p 1) (p 4)] : List ℝ).prod),
-    ([(p 2).s, (p 5).s, dot (p 0) (p 4), dot (p 1) (p 3)] : List ℝ).prod,
-    ([(p 2).s, (p 4).s, dot (p 0) (p 1), dot (p 3) (p 5)] : List ℝ).prod,
-    -(([(p 2).s, (p 4).s, dot (p 0) (p 3), dot (p 1) (p 5)] : List ℝ).prod),
-    ([(p 2).s, (p 4).s, dot (p 0) (p 5), dot (p 1) (p 3)] : List ℝ).prod,
-    ([(p 2).s, (p 3).s, dot (p 0) (p 1), dot (p 4) (p 5)] : List ℝ).prod,
-    -(([(p 2).s, (p 3).s, dot (p 0) (p 4), dot (p 1) (p 5)] : List ℝ).prod),
-    ([(p 2).s, (p 3).s, dot (p 0) (p 5), dot (p 1) (p 4)] : List ℝ).prod,
-    ([(p 1).s, (p 5).s, dot (p 0) (p 2), dot (p 3) (p 4)] : List ℝ).prod,
-    -(([(p 1).s, (p 5).s, dot (p 0) (p 3), dot (p 2) (p 4)] : List ℝ).prod),
-    ([(p 1).s, (p 5).s, dot (p 0) (p 4), dot (p 2) (p 3)] : List ℝ).prod,
-    ([(p 1).s, (p 4).s, dot (p 0) (p 2), dot (p 3) (p 5)] : List ℝ).prod,
-    -(([(p 1).s, (p 4).s, dot (p 0) (p 3), dot (p 2) (p 5)] : List ℝ).prod),
-    ([(p 1).s, (p 4).s, dot (p 0) (p 5), dot (p 2) (p 3)] : List ℝ).prod,
-    ([(p 1).s, (p 3).s, dot (p 0) (p 2), dot (p 4) (p 5)] : List ℝ).prod,
-    -(([(p 1).s, (p 3).s, dot (p 0) (p 4), dot (p 2) (p 5)] : List ℝ).prod),
-    ([(p 1).s, (p 3).s, dot (p 0) (p 5), dot (p 2) (p 4)] : List ℝ).prod,
-    ([(p 1).s, (p 2).s, dot (p 0) (p 3), dot (p 4) (p 5)] : List ℝ).prod,
-    -(([(p 1).s, (p 2).s, dot (p 0) (p 4), dot (p 3) (p 5)] : List ℝ).prod),
-    ([(p 1).s, (p 2).s, dot (p 0) (p 5), dot (p 3) (p 4)] : List ℝ).prod,
-    ([(p 0).s, (p 5).s, dot (p 1) (p 2), dot (p 3) (p 4)] : List ℝ).prod,
-    -(([(p 0).s, (p 5).s, dot (p 1) (p 3), dot (p 2) (p 4)] : List ℝ).prod),
-    ([(p 0).s, (p 5).s, dot (p 1) (p 4), dot (p 2) (p 3)] : List ℝ).prod,
-    ([(p 0).s, (p 4).s, dot (p 1) (p 2), dot (p 3) (p 5)] : List ℝ).prod,
-    -(([(p 0).s, (p 4).s, dot (p 1) (p 3), dot (p 2) (p 5)] : List ℝ).prod),
-    ([(p 0).s, (p 4).s, dot (p 1) (p 5), dot (p 2) (p 3)] : List ℝ).prod,
-    ([(p 0).s, (p 3).s, dot (p 1) (p 2), dot (p 4) (p 5)] : List ℝ).prod,
-    -(([(p 0).s, (p 3).s, dot (p 1) (p 4), dot (p 2) (p 5)] : List ℝ).prod),
-    ([(p 0).s, (p 3).s, dot (p 1) (p 5), dot (p 2) (p 4)] : List ℝ).prod,
-    ([(p 0).s, (p 2).s, dot (p 1) (p 3), dot (p 4) (p 5)] : List ℝ).prod,
-    -(([(p 0).s, (p 2).s, dot (p 1) (p 4), dot (p 3) (p 5)] : List ℝ).prod),
-    ([(p 0).s, (p 2).s, dot (p 1) (p 5), dot (p 3) (p 4)] : List ℝ).prod,
-    ([(p 0).s, (p 1).s, dot (p 2) (p 3), dot (p 4) (p 5)] : List ℝ).prod,
-    -(([(p 0).s, (p 1).s, dot (p 2) (p 4), dot (p 3) (p 5)] : List ℝ).prod),
-    ([(p 0).s, (p 1).s, dot (p 2) (p 5), dot (p 3) (p 4)] : List ℝ).prod,
-    -(([dot (p 0) (p 1), dot (p 2) (p 3), dot (p 4) (p 5)] : List ℝ).prod),
-    ([dot (p 0) (p 1), dot (p 2) (p 4), dot (p 3) (p 5)] : List ℝ).prod,
-    -(([dot (p 0) (p 1), dot (p 2) (p 5), dot (p 3) (p 4)] : List ℝ).prod),
-    ([dot (p 0) (p 2), dot (p 1) (p 3), dot (p 4) (p 5)] : List ℝ).prod,
-    -(([dot (p 0) (p 2), dot (p 1) (p 4), dot (p 3) (p 5)] : List ℝ).prod),
-    ([dot (p 0) (p 2), dot (p 1) (p 5), dot (p 3) (p 4)] : List ℝ).prod,
-    -(([dot (p 0) (p 3), dot (p 1) (p 2), dot (p 4) (p 5)] : List ℝ).prod),
-    ([dot (p 0) (p 3), dot (p 1) (p 4), dot (p 2) (p 5)] : List ℝ).prod,
-    -(([dot (p 0) (p 3), dot (p 1) (p 5), dot (p 2) (p 4)] : List ℝ).prod),
-    ([dot (p 0) (p 4), dot (p 1) (p 2), dot (p 3) (p 5)] : List ℝ).prod,
-    -(([dot (p 0) (p 4), dot (p 1) (p 3), dot (p 2) (p 5)] : List ℝ).prod),
-    ([dot (p 0) (p 4), dot (p 1) (p 5), dot (p 2) (p 3)] : List ℝ).prod,
-    -(([dot (p 0) (p 5), dot (p 1) (p 2), dot (p 3) (p 4)] : List ℝ).prod),
-    ([dot (p 0) (p 5), dot (p 1) (p 3), dot (p 2) (p 4)] : List ℝ).prod,
-    -(([dot (p 0) (p 5), dot (p 1) (p 4), dot (p 2) (p 3)] : List ℝ).prod)]
+@[no_expose] def evenTerm (p : Fin 6 → RQuat) (i : Fin 76) : ℝ :=
+  let monomial := evenMonomials i
+  applyMonomialSign monomial.negative (monomial.factors.map (parityFactorValue p)).prod
 
 /-- An indexed mirror-odd summand in the six-factor expansion. -/
-def oddTerm (p : Fin 6 → RQuat) : Fin 44 → ℝ :=
-  ![(det3 (p 0) (p 1) (p 2)) * ([(p 3).s, (p 4).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 0) (p 1) (p 3)) * ([(p 2).s, (p 4).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 0) (p 1) (p 4)) * ([(p 2).s, (p 3).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 0) (p 1) (p 5)) * ([(p 2).s, (p 3).s, (p 4).s] : List ℝ).prod,
-    (det3 (p 0) (p 2) (p 3)) * ([(p 1).s, (p 4).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 0) (p 2) (p 4)) * ([(p 1).s, (p 3).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 0) (p 2) (p 5)) * ([(p 1).s, (p 3).s, (p 4).s] : List ℝ).prod,
-    (det3 (p 0) (p 3) (p 4)) * ([(p 1).s, (p 2).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 0) (p 3) (p 5)) * ([(p 1).s, (p 2).s, (p 4).s] : List ℝ).prod,
-    (det3 (p 0) (p 4) (p 5)) * ([(p 1).s, (p 2).s, (p 3).s] : List ℝ).prod,
-    (det3 (p 1) (p 2) (p 3)) * ([(p 0).s, (p 4).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 1) (p 2) (p 4)) * ([(p 0).s, (p 3).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 1) (p 2) (p 5)) * ([(p 0).s, (p 3).s, (p 4).s] : List ℝ).prod,
-    (det3 (p 1) (p 3) (p 4)) * ([(p 0).s, (p 2).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 1) (p 3) (p 5)) * ([(p 0).s, (p 2).s, (p 4).s] : List ℝ).prod,
-    (det3 (p 1) (p 4) (p 5)) * ([(p 0).s, (p 2).s, (p 3).s] : List ℝ).prod,
-    (det3 (p 2) (p 3) (p 4)) * ([(p 0).s, (p 1).s, (p 5).s] : List ℝ).prod,
-    (det3 (p 2) (p 3) (p 5)) * ([(p 0).s, (p 1).s, (p 4).s] : List ℝ).prod,
-    (det3 (p 2) (p 4) (p 5)) * ([(p 0).s, (p 1).s, (p 3).s] : List ℝ).prod,
-    (det3 (p 3) (p 4) (p 5)) * ([(p 0).s, (p 1).s, (p 2).s] : List ℝ).prod,
-    -((det3 (p 0) (p 1) (p 2)) * ([(p 5).s, dot (p 3) (p 4)] : List ℝ).prod),
-    -((det3 (p 2) (p 3) (p 4)) * ([(p 5).s, dot (p 0) (p 1)] : List ℝ).prod),
-    (det3 (p 1) (p 3) (p 4)) * ([(p 5).s, dot (p 0) (p 2)] : List ℝ).prod,
-    -((det3 (p 0) (p 3) (p 4)) * ([(p 5).s, dot (p 1) (p 2)] : List ℝ).prod),
-    -((det3 (p 0) (p 1) (p 2)) * ([(p 4).s, dot (p 3) (p 5)] : List ℝ).prod),
-    -((det3 (p 2) (p 3) (p 5)) * ([(p 4).s, dot (p 0) (p 1)] : List ℝ).prod),
-    (det3 (p 1) (p 3) (p 5)) * ([(p 4).s, dot (p 0) (p 2)] : List ℝ).prod,
-    -((det3 (p 0) (p 3) (p 5)) * ([(p 4).s, dot (p 1) (p 2)] : List ℝ).prod),
-    -((det3 (p 0) (p 1) (p 2)) * ([(p 3).s, dot (p 4) (p 5)] : List ℝ).prod),
-    -((det3 (p 2) (p 4) (p 5)) * ([(p 3).s, dot (p 0) (p 1)] : List ℝ).prod),
-    (det3 (p 1) (p 4) (p 5)) * ([(p 3).s, dot (p 0) (p 2)] : List ℝ).prod,
-    -((det3 (p 0) (p 4) (p 5)) * ([(p 3).s, dot (p 1) (p 2)] : List ℝ).prod),
-    -((det3 (p 0) (p 1) (p 3)) * ([(p 2).s, dot (p 4) (p 5)] : List ℝ).prod),
-    -((det3 (p 3) (p 4) (p 5)) * ([(p 2).s, dot (p 0) (p 1)] : List ℝ).prod),
-    (det3 (p 1) (p 4) (p 5)) * ([(p 2).s, dot (p 0) (p 3)] : List ℝ).prod,
-    -((det3 (p 0) (p 4) (p 5)) * ([(p 2).s, dot (p 1) (p 3)] : List ℝ).prod),
-    -((det3 (p 0) (p 2) (p 3)) * ([(p 1).s, dot (p 4) (p 5)] : List ℝ).prod),
-    -((det3 (p 3) (p 4) (p 5)) * ([(p 1).s, dot (p 0) (p 2)] : List ℝ).prod),
-    (det3 (p 2) (p 4) (p 5)) * ([(p 1).s, dot (p 0) (p 3)] : List ℝ).prod,
-    -((det3 (p 0) (p 4) (p 5)) * ([(p 1).s, dot (p 2) (p 3)] : List ℝ).prod),
-    -((det3 (p 1) (p 2) (p 3)) * ([(p 0).s, dot (p 4) (p 5)] : List ℝ).prod),
-    -((det3 (p 3) (p 4) (p 5)) * ([(p 0).s, dot (p 1) (p 2)] : List ℝ).prod),
-    (det3 (p 2) (p 4) (p 5)) * ([(p 0).s, dot (p 1) (p 3)] : List ℝ).prod,
-    -((det3 (p 1) (p 4) (p 5)) * ([(p 0).s, dot (p 2) (p 3)] : List ℝ).prod)]
+@[no_expose] def oddTerm (p : Fin 6 → RQuat) (i : Fin 44) : ℝ :=
+  let term := oddMonomials i
+  applyMonomialSign term.monomial.negative
+    (matchingTriple p term.determinant * (term.monomial.factors.map (parityFactorValue p)).prod)
 
 /-- Sum of the 76 mirror-even terms of the six-factor scalar expansion. -/
 def even6 (p : Fin 6 → RQuat) : ℝ := ∑ i, evenTerm p i
@@ -1694,8 +1736,11 @@ def odd6 (p : Fin 6 → RQuat) : ℝ := ∑ i, oddTerm p i
 
 theorem six_scalar_polynomial (p : Fin 6 → RQuat) :
     (sixProduct p).s = even6 p + odd6 p := by
-  simp only [sixProduct, even6, odd6, evenTerm, oddTerm, Fin.sum_univ_succ,
-    Matrix.cons_val_zero, Matrix.cons_val_succ,
+  simp only [even6, odd6, Fin.sum_univ_succ]
+  simp only [evenTerm, oddTerm, evenMonomials, oddMonomials,
+    Matrix.cons_val_zero, Matrix.cons_val_succ]
+  simp only [sixProduct, matchingTriple, matchingTripleIndices, Matrix.cons_val,
+    applyMonomialSign, parityFactorValue, List.map_cons, List.map_nil,
     List.prod_cons, List.prod_nil, mul_one, mulQ, dot, det3]
   ring
 
@@ -1707,13 +1752,22 @@ theorem six_scalar_polynomial (p : Fin 6 → RQuat) :
   simp only [det3, mirror]
   ring
 
+private lemma parityFactorValue_mirror (p : Fin 6 → RQuat) (factor : ParityFactor) :
+    parityFactorValue (fun j => mirror (p j)) factor = parityFactorValue p factor := by
+  cases factor <;> simp [parityFactorValue, -dot_eq_dotProduct]
+
+private lemma applyMonomialSign_neg (negative : Bool) (value : ℝ) :
+    applyMonomialSign negative (-value) = -applyMonomialSign negative value := by
+  cases negative <;> rfl
+
 theorem evenTerm_mirror (p : Fin 6 → RQuat) (i : Fin 76) :
     evenTerm (fun j => mirror (p j)) i = evenTerm p i := by
-  fin_cases i <;> simp [evenTerm, -dot_eq_dotProduct]
+  simp only [evenTerm, funext (parityFactorValue_mirror p)]
 
 theorem oddTerm_mirror (p : Fin 6 → RQuat) (i : Fin 44) :
     oddTerm (fun j => mirror (p j)) i = -oddTerm p i := by
-  fin_cases i <;> simp [oddTerm, -dot_eq_dotProduct]
+  simp only [oddTerm, funext (parityFactorValue_mirror p), matchingTriple, det3_mirror_triple,
+    neg_mul, applyMonomialSign_neg]
 
 theorem six_even_identity (p : Fin 6 → RQuat) :
     ((sixProduct p).s + (sixProduct (fun i => mirror (p i))).s) / 2 = even6 p := by
@@ -1813,161 +1867,32 @@ lemma determinant_product_error (D Dh : ℝ) (a ah : List ℝ) (b R T : ℝ)
 
 
 /-- Coefficient weight used for bounding an even term of the expansion. -/
-def evenWeight : Fin 76 → ℝ :=
-  ![6,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    5,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    4,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3]
+@[no_expose] def evenWeight (i : Fin 76) : ℝ := (evenMonomials i).factors.length
+
 /-- Coefficient weight used for bounding an odd term of the expansion. -/
-def oddWeight : Fin 44 → ℝ :=
-  ![3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    3,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2]
+@[no_expose] def oddWeight (i : Fin 44) : ℝ := (oddMonomials i).monomial.factors.length
 
-/-- Scalar and inner-product factors appearing in a mirror-even monomial. -/
-private inductive EvenSensitivityFactor where
-  | scalar : Fin 6 → EvenSensitivityFactor
-  | inner : Fin 6 → Fin 6 → EvenSensitivityFactor
-
-private def evenSensitivityValue (p : Fin 6 → RQuat) : EvenSensitivityFactor → ℝ
-  | .scalar i => (p i).s
-  | .inner i j => dot (p i) (p j)
-
-/-- A monomial's sensitivity is bounded by its number of scalar and inner-product factors. -/
-private lemma evenSensitivityFactors_bound (p ph : Fin 6 → RQuat) (b : ℝ)
-    (hb : 0 ≤ b) (hps : ∀ i, |(p i).s| ≤ 1) (hhs : ∀ i, |(ph i).s| ≤ 1)
+private lemma parityFactors_forall₂ (p ph : Fin 6 → RQuat) (b : ℝ)
+    (hps : ∀ i, |(p i).s| ≤ 1) (hhs : ∀ i, |(ph i).s| ≤ 1)
     (hpd : ∀ i j, |dot (p i) (p j)| ≤ 1) (hhd : ∀ i j, |dot (ph i) (ph j)| ≤ 1)
     (hs : ∀ i, |(p i).s - (ph i).s| ≤ b)
     (hd : ∀ i j, |dot (p i) (p j) - dot (ph i) (ph j)| ≤ b)
-    (fs : List EvenSensitivityFactor) :
-    |(fs.map (evenSensitivityValue p)).prod - (fs.map (evenSensitivityValue ph)).prod| ≤
-      (fs.length : ℝ) * b := by
-  have hz :
-      List.Forall₂ (fun x y : ℝ => |x| ≤ 1 ∧ |y| ≤ 1 ∧ |x - y| ≤ b)
-        (fs.map (evenSensitivityValue p)) (fs.map (evenSensitivityValue ph)) := by
-    induction fs with
-    | nil => exact .nil
-    | cons f fs ih =>
-      apply List.Forall₂.cons _ ih
-      cases f with
-      | scalar i => exact ⟨hps i, hhs i, hs i⟩
-      | inner i j => exact ⟨hpd i j, hhd i j, hd i j⟩
-  simpa only [List.length_map] using
-    list_product_error (fs.map (evenSensitivityValue p))
-      (fs.map (evenSensitivityValue ph)) b hb hz
+    (factors : List ParityFactor) :
+    List.Forall₂ (fun x y : ℝ => |x| ≤ 1 ∧ |y| ≤ 1 ∧ |x - y| ≤ b)
+      (factors.map (parityFactorValue p)) (factors.map (parityFactorValue ph)) := by
+  induction factors with
+  | nil => exact .nil
+  | cons factor factors ih =>
+    apply List.Forall₂.cons _ ih
+    cases factor with
+    | scalar i => exact ⟨hps i, hhs i, hs i⟩
+    | inner i j => exact ⟨hpd i j, hhd i j, hd i j⟩
+
+private lemma abs_applyMonomialSign_sub (negative : Bool) (x y : ℝ) :
+    |applyMonomialSign negative x - applyMonomialSign negative y| = |x - y| := by
+  cases negative
+  · rfl
+  · rw [applyMonomialSign, applyMonomialSign, neg_sub_neg, abs_sub_comm]
 
 lemma evenTerm_error (p ph : Fin 6 → RQuat) (b : ℝ) (hb : 0 ≤ b)
     (hps : ∀ i, |(p i).s| ≤ 1) (hhs : ∀ i, |(ph i).s| ≤ 1)
@@ -1975,215 +1900,9 @@ lemma evenTerm_error (p ph : Fin 6 → RQuat) (b : ℝ) (hb : 0 ≤ b)
     (hs : ∀ i, |(p i).s - (ph i).s| ≤ b)
     (hd : ∀ i j, |dot (p i) (p j) - dot (ph i) (ph j)| ≤ b)
     (i : Fin 76) : |evenTerm p i-evenTerm ph i| ≤ evenWeight i*b := by
-  have factors := evenSensitivityFactors_bound p ph b hb hps hhs hpd hhd hs hd
-  have negFactors (fs : List EvenSensitivityFactor) :
-      |-((fs.map (evenSensitivityValue p)).prod) -
-        -((fs.map (evenSensitivityValue ph)).prod)| ≤ (fs.length : ℝ) * b := by
-    rw [neg_sub_neg, abs_sub_comm]
-    exact factors fs
-  fin_cases i
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 1, .scalar 2, .scalar 3, .scalar 4, .scalar 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 2, .scalar 3, .scalar 4, .scalar 5, .inner 0 1]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 1, .scalar 3, .scalar 4, .scalar 5, .inner 0 2]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 1, .scalar 2, .scalar 4, .scalar 5, .inner 0 3]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 1, .scalar 2, .scalar 3, .scalar 5, .inner 0 4]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 1, .scalar 2, .scalar 3, .scalar 4, .inner 0 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 3, .scalar 4, .scalar 5, .inner 1 2]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 2, .scalar 4, .scalar 5, .inner 1 3]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 2, .scalar 3, .scalar 5, .inner 1 4]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 2, .scalar 3, .scalar 4, .inner 1 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 1, .scalar 4, .scalar 5, .inner 2 3]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 1, .scalar 3, .scalar 5, .inner 2 4]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 1, .scalar 3, .scalar 4, .inner 2 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 1, .scalar 2, .scalar 5, .inner 3 4]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 1, .scalar 2, .scalar 4, .inner 3 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 1, .scalar 2, .scalar 3, .inner 4 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 4, .scalar 5, .inner 0 1, .inner 2 3]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 4, .scalar 5, .inner 0 2, .inner 1 3]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 4, .scalar 5, .inner 0 3, .inner 1 2]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 3, .scalar 5, .inner 0 1, .inner 2 4]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 3, .scalar 5, .inner 0 2, .inner 1 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 3, .scalar 5, .inner 0 4, .inner 1 2]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 3, .scalar 4, .inner 0 1, .inner 2 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 3, .scalar 4, .inner 0 2, .inner 1 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 3, .scalar 4, .inner 0 5, .inner 1 2]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 2, .scalar 5, .inner 0 1, .inner 3 4]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 2, .scalar 5, .inner 0 3, .inner 1 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 2, .scalar 5, .inner 0 4, .inner 1 3]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 2, .scalar 4, .inner 0 1, .inner 3 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 2, .scalar 4, .inner 0 3, .inner 1 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 2, .scalar 4, .inner 0 5, .inner 1 3]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 2, .scalar 3, .inner 0 1, .inner 4 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 2, .scalar 3, .inner 0 4, .inner 1 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 2, .scalar 3, .inner 0 5, .inner 1 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 1, .scalar 5, .inner 0 2, .inner 3 4]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 1, .scalar 5, .inner 0 3, .inner 2 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 1, .scalar 5, .inner 0 4, .inner 2 3]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 1, .scalar 4, .inner 0 2, .inner 3 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 1, .scalar 4, .inner 0 3, .inner 2 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 1, .scalar 4, .inner 0 5, .inner 2 3]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 1, .scalar 3, .inner 0 2, .inner 4 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 1, .scalar 3, .inner 0 4, .inner 2 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 1, .scalar 3, .inner 0 5, .inner 2 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 1, .scalar 2, .inner 0 3, .inner 4 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 1, .scalar 2, .inner 0 4, .inner 3 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 1, .scalar 2, .inner 0 5, .inner 3 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 5, .inner 1 2, .inner 3 4]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 5, .inner 1 3, .inner 2 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 5, .inner 1 4, .inner 2 3]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 4, .inner 1 2, .inner 3 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 4, .inner 1 3, .inner 2 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 4, .inner 1 5, .inner 2 3]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 3, .inner 1 2, .inner 4 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 3, .inner 1 4, .inner 2 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 3, .inner 1 5, .inner 2 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 2, .inner 1 3, .inner 4 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 2, .inner 1 4, .inner 3 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 2, .inner 1 5, .inner 3 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 1, .inner 2 3, .inner 4 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.scalar 0, .scalar 1, .inner 2 4, .inner 3 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.scalar 0, .scalar 1, .inner 2 5, .inner 3 4]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.inner 0 1, .inner 2 3, .inner 4 5]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.inner 0 1, .inner 2 4, .inner 3 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.inner 0 1, .inner 2 5, .inner 3 4]
-  · simp only [evenTerm, evenWeight]
-    exact factors [.inner 0 2, .inner 1 3, .inner 4 5]
-  · simp only [evenTerm, evenWeight]
-    exact negFactors [.inner 0 2, .inner 1 4, .inner 3 5]
-  · change |([dot (p 0) (p 2), dot (p 1) (p 5), dot (p 3) (p 4)] : List ℝ).prod-([dot (ph 0) (ph 2),
-      dot (ph 1) (ph 5), dot (ph 3) (ph 4)] : List ℝ).prod| ≤ 3*b
-    exact factors [.inner 0 2, .inner 1 5, .inner 3 4]
-  · change |evenTerm p 67 - evenTerm ph 67| ≤ evenWeight 67 * b
-    simp only [evenTerm, evenWeight, Matrix.cons_val]
-    exact negFactors [.inner 0 3, .inner 1 2, .inner 4 5]
-  · change |evenTerm p 68 - evenTerm ph 68| ≤ evenWeight 68 * b
-    simp only [evenTerm, evenWeight, Matrix.cons_val]
-    exact factors [.inner 0 3, .inner 1 4, .inner 2 5]
-  · change |evenTerm p 69 - evenTerm ph 69| ≤ evenWeight 69 * b
-    simp only [evenTerm, evenWeight, Matrix.cons_val]
-    exact negFactors [.inner 0 3, .inner 1 5, .inner 2 4]
-  · change |evenTerm p 70 - evenTerm ph 70| ≤ evenWeight 70 * b
-    simp only [evenTerm, evenWeight, Matrix.cons_val]
-    exact factors [.inner 0 4, .inner 1 2, .inner 3 5]
-  · change |evenTerm p 71 - evenTerm ph 71| ≤ evenWeight 71 * b
-    simp only [evenTerm, evenWeight, Matrix.cons_val]
-    exact negFactors [.inner 0 4, .inner 1 3, .inner 2 5]
-  · change |evenTerm p 72 - evenTerm ph 72| ≤ evenWeight 72 * b
-    simp only [evenTerm, evenWeight, Matrix.cons_val]
-    exact factors [.inner 0 4, .inner 1 5, .inner 2 3]
-  · change |evenTerm p 73 - evenTerm ph 73| ≤ evenWeight 73 * b
-    simp only [evenTerm, evenWeight, Matrix.cons_val]
-    exact negFactors [.inner 0 5, .inner 1 2, .inner 3 4]
-  · change |evenTerm p 74 - evenTerm ph 74| ≤ evenWeight 74 * b
-    simp only [evenTerm, evenWeight, Matrix.cons_val]
-    exact factors [.inner 0 5, .inner 1 3, .inner 2 4]
-  · change |evenTerm p 75 - evenTerm ph 75| ≤ evenWeight 75 * b
-    simp only [evenTerm, evenWeight, Matrix.cons_val]
-    exact negFactors [.inner 0 5, .inner 1 4, .inner 2 3]
-
-/-- Error of a determinant times three scalar entries, uniformly in their indices. -/
-private lemma oddDetThreeScalarsError (p ph : Fin 6 → RQuat) (b R T : ℝ)
-    (hb : 0 ≤ b) (hR : 0 ≤ R) (hT : 0 ≤ T)
-    (hps : ∀ i, |(p i).s| ≤ 1) (hhs : ∀ i, |(ph i).s| ≤ 1)
-    (hs : ∀ i, |(p i).s - (ph i).s| ≤ b)
-    (hdet : ∀ i j k, |det3 (p i) (p j) (p k) - det3 (ph i) (ph j) (ph k)| ≤ R)
-    (hmag : ∀ i j k, |det3 (p i) (p j) (p k)| ≤ T)
-    (i j k a c d : Fin 6) :
-    |det3 (p i) (p j) (p k) * ([(p a).s, (p c).s, (p d).s] : List ℝ).prod -
-      det3 (ph i) (ph j) (ph k) * ([(ph a).s, (ph c).s, (ph d).s] : List ℝ).prod| ≤
-      R + 3 * b * T := by
-  exact determinant_product_error _ _ [(p a).s, (p c).s, (p d).s]
-    [(ph a).s, (ph c).s, (ph d).s] b R T hb hR hT
-    (List.Forall₂.cons ⟨hps a, hhs a, hs a⟩
-      (List.Forall₂.cons ⟨hps c, hhs c, hs c⟩
-        (List.Forall₂.cons ⟨hps d, hhs d, hs d⟩ List.Forall₂.nil))) (hdet i j k) (hmag i j k)
-
-/-- Error of a determinant times a scalar entry and a dot product. -/
-private lemma oddDetScalarDotError (p ph : Fin 6 → RQuat) (b R T : ℝ)
-    (hb : 0 ≤ b) (hR : 0 ≤ R) (hT : 0 ≤ T)
-    (hps : ∀ i, |(p i).s| ≤ 1) (hhs : ∀ i, |(ph i).s| ≤ 1)
-    (hpd : ∀ i j, |dot (p i) (p j)| ≤ 1) (hhd : ∀ i j, |dot (ph i) (ph j)| ≤ 1)
-    (hs : ∀ i, |(p i).s - (ph i).s| ≤ b)
-    (hd : ∀ i j, |dot (p i) (p j) - dot (ph i) (ph j)| ≤ b)
-    (hdet : ∀ i j k, |det3 (p i) (p j) (p k) - det3 (ph i) (ph j) (ph k)| ≤ R)
-    (hmag : ∀ i j k, |det3 (p i) (p j) (p k)| ≤ T)
-    (i j k a c d : Fin 6) :
-    |det3 (p i) (p j) (p k) * ([(p a).s, dot (p c) (p d)] : List ℝ).prod -
-      det3 (ph i) (ph j) (ph k) * ([(ph a).s, dot (ph c) (ph d)] : List ℝ).prod| ≤
-      R + 2 * b * T := by
-  exact determinant_product_error _ _ [(p a).s, dot (p c) (p d)]
-    [(ph a).s, dot (ph c) (ph d)] b R T hb hR hT
-    (List.Forall₂.cons ⟨hps a, hhs a, hs a⟩
-      (List.Forall₂.cons ⟨hpd c d, hhd c d, hd c d⟩ List.Forall₂.nil)) (hdet i j k) (hmag i j k)
-
-/-- The two negative determinant products have the same error bound as the positive ones. -/
-private lemma oddNegPairError {x y z : ℝ} (h : |x - y| ≤ z) : |-x - -y| ≤ z := by
-  rw [neg_sub_neg, abs_sub_comm]
-  exact h
+  simp only [evenTerm, evenWeight, abs_applyMonomialSign_sub]
+  have factorBounds := parityFactors_forall₂ p ph b hps hhs hpd hhd hs hd (evenMonomials i).factors
+  simpa only [List.length_map] using list_product_error _ _ b hb factorBounds
 
 lemma oddTerm_error (p ph : Fin 6 → RQuat) (b R T : ℝ)
     (hb : 0 ≤ b) (hR : 0 ≤ R) (hT : 0 ≤ T)
@@ -2194,53 +1913,13 @@ lemma oddTerm_error (p ph : Fin 6 → RQuat) (b R T : ℝ)
     (hdet : ∀ i j k, |det3 (p i) (p j) (p k) - det3 (ph i) (ph j) (ph k)| ≤ R)
     (hmag : ∀ i j k, |det3 (p i) (p j) (p k)| ≤ T)
     (i : Fin 44) : |oddTerm p i-oddTerm ph i| ≤ R+oddWeight i*b*T := by
-  have hthree := oddDetThreeScalarsError p ph b R T hb hR hT hps hhs hs hdet hmag
-  have hmixed := oddDetScalarDotError p ph b R T hb hR hT hps hhs hpd hhd hs hd hdet hmag
-  fin_cases i
-  · exact hthree 0 1 2 3 4 5
-  · exact hthree 0 1 3 2 4 5
-  · exact hthree 0 1 4 2 3 5
-  · exact hthree 0 1 5 2 3 4
-  · exact hthree 0 2 3 1 4 5
-  · exact hthree 0 2 4 1 3 5
-  · exact hthree 0 2 5 1 3 4
-  · exact hthree 0 3 4 1 2 5
-  · exact hthree 0 3 5 1 2 4
-  · exact hthree 0 4 5 1 2 3
-  · exact hthree 1 2 3 0 4 5
-  · exact hthree 1 2 4 0 3 5
-  · exact hthree 1 2 5 0 3 4
-  · exact hthree 1 3 4 0 2 5
-  · exact hthree 1 3 5 0 2 4
-  · exact hthree 1 4 5 0 2 3
-  · exact hthree 2 3 4 0 1 5
-  · exact hthree 2 3 5 0 1 4
-  · exact hthree 2 4 5 0 1 3
-  · exact hthree 3 4 5 0 1 2
-  · exact oddNegPairError (hmixed 0 1 2 5 3 4)
-  · exact oddNegPairError (hmixed 2 3 4 5 0 1)
-  · exact hmixed 1 3 4 5 0 2
-  · exact oddNegPairError (hmixed 0 3 4 5 1 2)
-  · exact oddNegPairError (hmixed 0 1 2 4 3 5)
-  · exact oddNegPairError (hmixed 2 3 5 4 0 1)
-  · exact hmixed 1 3 5 4 0 2
-  · exact oddNegPairError (hmixed 0 3 5 4 1 2)
-  · exact oddNegPairError (hmixed 0 1 2 3 4 5)
-  · exact oddNegPairError (hmixed 2 4 5 3 0 1)
-  · exact hmixed 1 4 5 3 0 2
-  · exact oddNegPairError (hmixed 0 4 5 3 1 2)
-  · exact oddNegPairError (hmixed 0 1 3 2 4 5)
-  · exact oddNegPairError (hmixed 3 4 5 2 0 1)
-  · exact hmixed 1 4 5 2 0 3
-  · exact oddNegPairError (hmixed 0 4 5 2 1 3)
-  · exact oddNegPairError (hmixed 0 2 3 1 4 5)
-  · exact oddNegPairError (hmixed 3 4 5 1 0 2)
-  · exact hmixed 2 4 5 1 0 3
-  · exact oddNegPairError (hmixed 0 4 5 1 2 3)
-  · exact oddNegPairError (hmixed 1 2 3 0 4 5)
-  · exact oddNegPairError (hmixed 3 4 5 0 1 2)
-  · exact hmixed 2 4 5 0 1 3
-  · exact oddNegPairError (hmixed 1 4 5 0 2 3)
+  simp only [oddTerm, oddWeight, abs_applyMonomialSign_sub]
+  let term := oddMonomials i
+  let indices := matchingTripleIndices term.determinant
+  have factorBounds := parityFactors_forall₂ p ph b hps hhs hpd hhd hs hd term.monomial.factors
+  simpa only [List.length_map, matchingTriple] using
+    determinant_product_error _ _ _ _ b R T hb hR hT factorBounds
+      (hdet indices.1 indices.2.1 indices.2.2) (hmag indices.1 indices.2.1 indices.2.2)
 
 theorem six_even_sensitivity (p ph : Fin 6 → RQuat) (b : ℝ) (hb : 0 ≤ b)
     (hps : ∀ i, |(p i).s| ≤ 1) (hhs : ∀ i, |(ph i).s| ≤ 1)
@@ -2259,7 +1938,7 @@ theorem six_even_sensitivity (p ph : Fin 6 → RQuat) (b : ℝ) (hb : 0 ≤ b)
       exact evenTerm_error p ph b hb hps hhs hpd hhd hs hd i
     _ = 306*b := by
       have hw : (∑ i : Fin 76, evenWeight i) = 306 := by
-        norm_num [evenWeight, Fin.sum_univ_succ]
+        norm_num [evenWeight, evenMonomials, Fin.sum_univ_succ]
       rw [← Finset.sum_mul, hw]
 
 theorem six_odd_sensitivity (p ph : Fin 6 → RQuat) (b R T : ℝ)
@@ -2283,7 +1962,7 @@ theorem six_odd_sensitivity (p ph : Fin 6 → RQuat) (b R T : ℝ)
         exact oddTerm_error p ph b R T hb hR hT hps hhs hpd hhd hs hd hdet hmag i
       _ = 44*R+108*b*T := by
         have hw : (∑ i : Fin 44, oddWeight i) = 108 := by
-          norm_num [oddWeight, Fin.sum_univ_succ]
+          norm_num [oddWeight, oddMonomials, Fin.sum_univ_succ]
         simp only [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const,
           Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hw]
         ring
@@ -4519,34 +4198,6 @@ lemma small_coordinate_det (κ : ℝ) (u v w : Fin 3 → ℝ) (κ0 : 0 ≤ κ)
         (ht (u 1) 0 2 0 (hu 1))) (ht (u 2) 0 1 0 (hu 2))
     _ = _ := by ring
 
-/-- One of the twenty oriented triples formed from six imaginary matching factors. -/
-def matchingTriple (p : Fin 6 → RQuat) : Fin 20 → ℝ :=
-  ![det3 (p 0) (p 1) (p 2),
-    det3 (p 0) (p 1) (p 3),
-    det3 (p 0) (p 1) (p 4),
-    det3 (p 0) (p 1) (p 5),
-    det3 (p 0) (p 2) (p 3),
-    det3 (p 0) (p 2) (p 4),
-    det3 (p 0) (p 2) (p 5),
-    det3 (p 0) (p 3) (p 4),
-    det3 (p 0) (p 3) (p 5),
-    det3 (p 0) (p 4) (p 5),
-    det3 (p 1) (p 2) (p 3),
-    det3 (p 1) (p 2) (p 4),
-    det3 (p 1) (p 2) (p 5),
-    det3 (p 1) (p 3) (p 4),
-    det3 (p 1) (p 3) (p 5),
-    det3 (p 1) (p 4) (p 5),
-    det3 (p 2) (p 3) (p 4),
-    det3 (p 2) (p 3) (p 5),
-    det3 (p 2) (p 4) (p 5),
-    det3 (p 3) (p 4) (p 5)]
-
-/-- Table mapping each of the twenty matching triples to three distinct factor positions. -/
-def matchingTripleIndices : Fin 20 → Fin 6 × Fin 6 × Fin 6 :=
-  ![(0,1,2),(0,1,3),(0,1,4),(0,1,5),(0,2,3),(0,2,4),(0,2,5),(0,3,4),(0,3,5),(0,4,5),
-      (1,2,3),(1,2,4),(1,2,5),(1,3,4),(1,3,5),(1,4,5),(2,3,4),(2,3,5),(2,4,5),(3,4,5)]
-
 /-- Six coordinate vectors obtained from the three basis columns and the three free
 matching vectors. -/
 def abstractMatchingCoordinates (h k l : Fin 3 → ℝ) : Fin 6 → (Fin 3 → ℝ) :=
@@ -4671,11 +4322,6 @@ theorem abstract_matching_nonprincipal (h k l : Fin 3 → ℝ) (κ : ℝ)
 
 
 
-private lemma matchingTripleIndices_spec (p : Fin 6 → RQuat) (i : Fin 20) :
-    matchingTriple p i = det3 (p (matchingTripleIndices i).1)
-      (p (matchingTripleIndices i).2.1) (p (matchingTripleIndices i).2.2) := by
-  fin_cases i <;> rfl
-
 theorem matching_nonprincipal_triples (x y z h k l : RQuat) (κ : ℝ)
     (hd : det3 x y z ≠ 0) (κ0 : 0 ≤ κ) (κ1 : κ ≤ 1 / 128)
     (hh : ∀ i, |starCoefficients x y z h i| ≤ κ)
@@ -4692,7 +4338,7 @@ theorem matching_nonprincipal_triples (x y z h k l : RQuat) (κ : ℝ)
       (matching_reconstruction x y z h k l hd j)
       (matching_reconstruction x y z h k l hd n)
   intro i hi
-  rw [matchingTripleIndices_spec,hid,abs_mul,mul_comm |det3 x y z|]
+  rw [matchingTriple, hid, abs_mul, mul_comm |det3 x y z|]
   exact mul_le_mul_of_nonneg_right
     (abstract_matching_nonprincipal _ _ _ κ κ0 κ1 hh hk hl i hi)
     (abs_nonneg _)
@@ -4704,125 +4350,26 @@ lemma matching_det_prod_le (B D : ℝ) (a : List ℝ) (hD : |D| ≤ B)
     _ ≤ |D| * 1 := mul_le_mul_of_nonneg_left (list_abs_prod_le_one a ha) (abs_nonneg D)
     _ ≤ B := by simpa using hD
 
-/-- A determinant keeps its bound after multiplication by three unit-bounded factors. -/
-private lemma matching_det_prod_three_le {B D a b c : ℝ}
-    (hD : |D| ≤ B) (ha : |a| ≤ 1) (hb : |b| ≤ 1) (hc : |c| ≤ 1) :
-    |D * ([a, b, c] : List ℝ).prod| ≤ B := by
-  refine matching_det_prod_le B D [a, b, c] hD ?_
-  intro t ht
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at ht
-  rcases ht with rfl | rfl | rfl
-  · exact ha
-  · exact hb
-  · exact hc
+private lemma abs_applyMonomialSign (negative : Bool) (value : ℝ) :
+    |applyMonomialSign negative value| = |value| := by
+  cases negative <;> simp [applyMonomialSign]
 
-/-- A determinant keeps its bound after multiplication by two unit-bounded factors. -/
-private lemma matching_det_prod_two_le {B D a b : ℝ}
-    (hD : |D| ≤ B) (ha : |a| ≤ 1) (hb : |b| ≤ 1) :
-    |D * ([a, b] : List ℝ).prod| ≤ B := by
-  refine matching_det_prod_le B D [a, b] hD ?_
-  intro t ht
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at ht
-  rcases ht with rfl | rfl
-  · exact ha
-  · exact hb
+private lemma oddMonomials_determinant_ne_principal :
+    ∀ i : Fin 44, i ≠ 5 → (oddMonomials i).determinant ≠ 5 := by decide
 
 /-- Exact Fin44 extraction: only term 5 uses the primary determinant. -/
 lemma matching_odd_nonprincipal (p : Fin 6 → RQuat) (B : ℝ)
     (hp : ∀ i, normSq (p i) = 1)
     (ht : ∀ i : Fin 20, i≠5 → |matchingTriple p i|≤B) :
     ∀ i : Fin 44, i≠5 → |oddTerm p i|≤B := by
-  have hs (i : Fin 6) : |(p i).s|≤1 := scalar_abs_le_one _ (hp i)
-  have hd (i j : Fin 6) : |dot (p i) (p j)|≤1 := dot_abs_le_one_unit _ _ (hp i) (hp j)
   intro i hi
-  fin_cases i
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 0 (by decide)) (hs 3) (hs 4) (hs 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 1 (by decide)) (hs 2) (hs 4) (hs 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 2 (by decide)) (hs 2) (hs 3) (hs 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 3 (by decide)) (hs 2) (hs 3) (hs 4)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 4 (by decide)) (hs 1) (hs 4) (hs 5)
-  · exact False.elim (hi rfl)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 6 (by decide)) (hs 1) (hs 3) (hs 4)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 7 (by decide)) (hs 1) (hs 2) (hs 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 8 (by decide)) (hs 1) (hs 2) (hs 4)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 9 (by decide)) (hs 1) (hs 2) (hs 3)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 10 (by decide)) (hs 0) (hs 4) (hs 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 11 (by decide)) (hs 0) (hs 3) (hs 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 12 (by decide)) (hs 0) (hs 3) (hs 4)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 13 (by decide)) (hs 0) (hs 2) (hs 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 14 (by decide)) (hs 0) (hs 2) (hs 4)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 15 (by decide)) (hs 0) (hs 2) (hs 3)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 16 (by decide)) (hs 0) (hs 1) (hs 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 17 (by decide)) (hs 0) (hs 1) (hs 4)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 18 (by decide)) (hs 0) (hs 1) (hs 3)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_three_le (ht 19 (by decide)) (hs 0) (hs 1) (hs 2)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 0 (by decide)) (hs 5) (hd 3 4)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 16 (by decide)) (hs 5) (hd 0 1)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 13 (by decide)) (hs 5) (hd 0 2)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 7 (by decide)) (hs 5) (hd 1 2)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 0 (by decide)) (hs 4) (hd 3 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 17 (by decide)) (hs 4) (hd 0 1)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 14 (by decide)) (hs 4) (hd 0 2)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 8 (by decide)) (hs 4) (hd 1 2)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 0 (by decide)) (hs 3) (hd 4 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 18 (by decide)) (hs 3) (hd 0 1)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 15 (by decide)) (hs 3) (hd 0 2)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 9 (by decide)) (hs 3) (hd 1 2)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 1 (by decide)) (hs 2) (hd 4 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 19 (by decide)) (hs 2) (hd 0 1)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 15 (by decide)) (hs 2) (hd 0 3)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 9 (by decide)) (hs 2) (hd 1 3)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 4 (by decide)) (hs 1) (hd 4 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 19 (by decide)) (hs 1) (hd 0 2)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 18 (by decide)) (hs 1) (hd 0 3)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 9 (by decide)) (hs 1) (hd 2 3)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 10 (by decide)) (hs 0) (hd 4 5)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 19 (by decide)) (hs 0) (hd 1 2)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 18 (by decide)) (hs 0) (hd 1 3)
-  · simpa [oddTerm, matchingTriple] using
-      matching_det_prod_two_le (ht 15 (by decide)) (hs 0) (hd 2 3)
+  simp only [oddTerm, abs_applyMonomialSign]
+  refine matching_det_prod_le _ _ _ (ht _ (oddMonomials_determinant_ne_principal i hi)) ?_
+  intro value hvalue
+  obtain ⟨factor, _, rfl⟩ := List.mem_map.mp hvalue
+  cases factor with
+  | scalar i => exact scalar_abs_le_one _ (hp i)
+  | inner i j => exact dot_abs_le_one_unit _ _ (hp i) (hp j)
 
 lemma matching_odd_principal_le (p : Fin 6 → RQuat) (B : ℝ)
     (hp : ∀ i, normSq (p i) = 1)
@@ -4970,7 +4517,8 @@ theorem matching_visibility {ι : Type*} (U : ι → ι → RQuat) (H : ℝ) (o 
     rwa [hratio] at ht
   have hmain := matching_odd_principal_le p B pu ht
   have hprincipal : |oddTerm p 5|=|det3 x y z| * |h.s*k.s*l.s| := by
-    simp [p,oddTerm,matchingFactors,abs_mul,mul_assoc]
+    simp [p, oddTerm, oddMonomials, matchingTriple, matchingTripleIndices, applyMonomialSign,
+      parityFactorValue, matchingFactors, abs_mul, mul_assoc]
   have hmainlow : (1-27*κ^2)*|det3 x y z|≤|oddTerm p 5| := by
     rw [hprincipal,mul_comm |det3 x y z|]
     exact mul_le_mul_of_nonneg_right hs (abs_nonneg _)
