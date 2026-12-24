@@ -24,17 +24,15 @@ open scoped ArithmeticFunction.sigma
 
 namespace MercaConjectures
 
-/-- Definition 1 of the source. For an odd prime `p`, `B r p` is the set of nonnegative integers
-`β < p²` such that `σ₀(8(p²n + β) + r) ≡ 0 (mod 4)` for all nonnegative integers `n`. -/
-def B (r p : ℕ) : Set ℕ :=
-  {β | β < p ^ 2 ∧ ∀ n : ℕ, σ 0 (8 * (p ^ 2 * n + β) + r) ≡ 0 [MOD 4]}
+/-- Definition 1 of the source, using the equivalent divisor-count formulation proved in
+`Merca.B`. -/
+def B (r p : ℕ) : Set ℕ := Merca.B r p
 
 /-- A number is cubefree if the cube of no prime divides the number. -/
 def Cubefree (m : ℕ) : Prop := ∀ q : ℕ, q.Prime → ¬ q ^ 3 ∣ m
 
-/-- Both definitions of `B` agree. -/
-theorem B_eq (r p : ℕ) : B r p = Merca.B r p := by
-  ext β; simp [B, Merca.B, ArithmeticFunction.sigma_zero_apply, Nat.modEq_zero_iff_dvd]
+/-- The pool-facing `B` name is an alias for the canonical definition in `Merca`. -/
+theorem B_eq (r p : ℕ) : B r p = Merca.B r p := rfl
 
 theorem odd_ne {p : ℕ} (h : Odd p) : p ≠ 2 := by rintro rfl; exact absurd h (by decide)
 

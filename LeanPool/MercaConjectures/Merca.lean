@@ -16,12 +16,10 @@ public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Nat.ModEq
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Ring
 
@@ -548,7 +546,7 @@ theorem ncard_not_isSquare {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
       (Finset.univ.filter fun a : ZMod p => ¬ IsSquare a).card := by exact_mod_cast heq
   omega
 
-theorem ncard_ne_zero {p : ℕ} [Fact p.Prime] : {x : ZMod p | x ≠ 0}.ncard = p - 1 := by
+theorem ncard_ne_zero {p : ℕ} [NeZero p] : {x : ZMod p | x ≠ 0}.ncard = p - 1 := by
   classical
   have hset : {x : ZMod p | x ≠ 0} = ↑((Finset.univ : Finset (ZMod p)).erase 0) := by
     ext x; simp
@@ -709,9 +707,6 @@ theorem not_mem_B {r p β : ℕ} (hp : p.Prime) (hr : r % 2 = 1)
     (h : ¬ (β < p ^ 2 ∧ p ∣ 8 * β + r ∧ ¬ p ^ 2 ∣ 8 * β + r)) : β ∉ B r p :=
   fun hb => h ⟨hb.1, dvd_of_mem_B hp hr hb, not_sq_dvd_of_mem_B hp hr hb⟩
 
-theorem eq_of_prime_dvd_prime {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (h : p ∣ q) : p = q :=
-  (Nat.prime_dvd_prime_iff_eq hp hq).mp h
-
 /-- A prime cube gives a counterexample to Conjecture 4. If `8n + r = p ^ 3` for a prime `p`,
 then `8n + r` has exactly four divisors, and `n` lies in no set `B r q`. -/
 theorem prime_cube_counterexample {r n p : ℕ} (hp : p.Prime) (hr : r % 2 = 1)
@@ -724,7 +719,7 @@ theorem prime_cube_counterexample {r n p : ℕ} (hp : p.Prime) (hr : r % 2 = 1)
     refine not_mem_B hq hr ?_
     rintro ⟨-, hd, hnd⟩
     rw [h] at hd hnd
-    have hqp := eq_of_prime_dvd_prime hq hp (hq.dvd_of_dvd_pow hd)
+    have hqp := (Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow hd)
     subst hqp
     exact hnd (pow_dvd_pow _ (by norm_num))
 
