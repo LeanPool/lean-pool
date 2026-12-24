@@ -10,19 +10,18 @@ public import LeanPool.MercaConjectures.Merca
 meta import LeanPoolLinters.Challenge
 
 /-!
-# Lean Pool challenge statements for the four conjectures of Merca on the number of divisors modulo 4
+# Merca divisor congruence challenge statements
 
 The statements, with each proof left as `sorry`. `Solution.lean` proves each statement.
 
-Source: M. Merca, *Families of Ramanujan-Type Congruences Modulo 4 for the Number of Divisors*,
-Axioms 11 (2022), no. 7, 342, <https://doi.org/10.3390/axioms11070342>
+Source: doi:10.3390/axioms11070342
 -/
 
 challenge_pair
 
-@[expose] public section
-
 open scoped ArithmeticFunction.sigma
+
+public section
 
 namespace MercaConjecturesChallenge
 
@@ -72,3 +71,5 @@ theorem conjecture5 (n : ℕ)
   sorry
 
 end MercaConjecturesChallenge
+
+end
