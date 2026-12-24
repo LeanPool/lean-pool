@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Reciprocal C19 lattice action and first variation
+  description: Defines a two-field action with directed exterior-area bonds, a sixth-power density
+    well and a vector spring. Proves the real directional derivative of the finite potential,
+    including the spring and both bond endpoints. The coordinate force and centered update use
+    the same potential. The current source also includes reusable background, bond-current,
+    infinite-dynamics and coarse-graining modules with native vector-force, consistency and
+    convergence interfaces. No continuum or particle interpretation is assumed.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 39A12
+  - 49J40
+  - 65M06
+sources:
+- title: C19Core
+  id: https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae
+  relationship: other
+  note: Primary upstream project. The reviewed Lean Pool port has its own history.
+related_formalizations:
+- name: gpartin/LeanMetricDerivation
+  id: https://github.com/gpartin/LeanMetricDerivation
+  relationship: adapts
+  note: 'Metric source revision: 8b01b216ff3f9ea58f01e04bce61d60f05f3f103.'
+- name: gpartin/LeanGaugeDerivation
+  id: https://github.com/gpartin/LeanGaugeDerivation
+  relationship: adapts
+  note: 'Gauge source revision: e48eb1187de34bd8cd3a44634bce118365b20ee6.'
+- name: gpartin/LeanDiracDerivation
+  id: https://github.com/gpartin/LeanDiracDerivation
+  relationship: adapts
+  note: 'Source revision recorded on import: 6d625e07be36489b870455d68f3496227b8eb442.'
+- name: gpartin/LeanEinsteinDerivation
+  id: https://github.com/gpartin/LeanEinsteinDerivation
+  relationship: adapts
+  note: 'Source revision recorded on import: e30a7ca6ec72e5f1f3bb55879993af4def112fe8.'
+- name: Lean Pool reviewed adaptation
+  id: https://github.com/LeanPool/lean-pool/tree/3bd5a9a3fa55fc75099ac90a48da4cafe8e08151/LeanPool/LatticeDiracDerivation
+  relationship: adapts
+  note: Preserves the accepted statements and hypotheses, including downstream review edits.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanDirac.substrate_action
+  - declaration: LeanDirac.substrate_action_variation
+  - declaration: C19Core.CoarseGraining.native_vector_force
+    informal: The vector-channel readout of native acceleration equals the action-derived vector
+      force on the declared C19 geometry.
+  - declaration: C19Core.CoarseGraining.native_vector_step
+    informal: The vector-channel centered update is the synchronous native update with the same
+      action-derived force.
+  - declaration: C19Core.CoarseGraining.full_spatial_consistency
+    informal: Smooth spatial profiles have a bounded C19 vector truncation error.
+  - declaration: C19Core.CoarseGraining.full_vector_convergence
+    informal: The vector coarse-graining error has an explicit refinement-rate bound under the
+      stated smoothness hypotheses.
+  - declaration: C19Core.CoarseGraining.polarized_native_step_derivative
+    informal: The polarized sector's native centered step admits the proved amplitude tangent.
+  - declaration: C19Core.CoarseGraining.twoChi_vector_force
+    informal: The two-chi carrier force is reduced to native spectral rates without adding a
+      field or an external projector.
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the mathematical development and reviewed the proofs; AI agents
+    assisted with Lean implementation, refactoring, documentation, and verification. The real-cube
+    extension was implemented by an AI agent under the author’s direction. The reorganization
+    preserves the reviewed Lean Pool adaptation at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
+review:
+  status: Local verification
+  notes: Verified declarations relocated from the accepted Lean Pool project. Card grouping
+    proposed for review.

@@ -1,0 +1,41 @@
+slug: c19-core
+title: Reciprocal lattice action and native coarse-graining
+summary: Provides the shared reciprocal two-field lattice action, its first variation and centered
+  update, together with reusable background, bond-current, infinite-dynamics and coarse-graining
+  interfaces. The coarse modules expose native vector-force, consistency, convergence, polarized
+  tangent and two-carrier identities without adding an external field or continuum law.
+branch: mathematical physics
+entry_module: LeanPool.C19Core
+authors:
+- G. D. Partin
+source:
+  title: C19Core
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae
+  github_repo: gpartin/C19Core
+  commit: 08d4e14fc0b26857a08f631224cb58794a5abeae
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the mathematical development; AI assistants assisted with
+  the Lean implementation and downstream port. The source revision and downstream adaptations are
+  recorded explicitly.
+main_declarations:
+- LeanDirac.substrate_action
+- LeanDirac.substrate_action_variation
+main_results:
+- declaration: LeanDirac.substrate_action
+  informal: Defines the reciprocal two-field lattice action used by downstream derivations.
+- declaration: LeanDirac.substrate_action_variation
+  informal: Derives both native coordinate variations from the same action.
+tags:
+- lattice-field-theory
+- reciprocal-action
+- cubic-lattice
+- coarse-graining
+- discrete-dynamics
+msc:
+- 39A12
+- 49J40
+- 65M06
