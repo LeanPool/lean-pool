@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Pauli exclusion algebra from cubical Dirac modes
+  description: At fixed momentum in either positive-energy Dirac copy, two weighted cubical raises compose
+    to zero as an operator exactly when the second state lies in the complex span of the nonzero first
+    state. The opposite spin gives a nonzero operator. An ordered pair of launches realizes one component
+    as a two-layer field diagnostic. The matter response can remain nonzero when this diagnostic vanishes.
+    No decision using only the history prepared from the summed word can reproduce the test for all equal-strength
+    inputs. This is an algebraic exclusion criterion with explicit limits on occupation interpretations.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81R05
+  - 81Q05
+sources:
+- title: LeanBellDerivation
+  id: https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
+  relationship: other
+  note: Upstream Lean formalization.
+related_formalizations:
+- name: gpartin/LeanBellDerivation
+  id: https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
+  relationship: adapts
+  note: Upstream revision 4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Bell.CornerPair.exchange
+  - declaration: C19Bell.CornerPair.bonds
+  - declaration: C19Bell.CornerPair.full_sector
+  - declaration: C19Bell.CornerPair.live_record
+  - declaration: C19Bell.DirectExclusion.classification
+  - declaration: C19Bell.DirectExclusion.comparison
+  - declaration: C19Bell.Creation.no_exclusion
+  - declaration: C19Bell.CornerPair.no_sum_decision
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
+review:
+  status: Local verification
+  notes: The calculation concerns a composed cubical operator and an ordered diagnostic. It establishes
+    no occupation law for free evolution.
