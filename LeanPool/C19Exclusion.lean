@@ -26,10 +26,11 @@ MSC: 81R05, 81Q05
 At fixed momentum in either positive-energy Dirac copy, two weighted cubical raises compose to
 zero as an operator exactly when the second state lies in the complex span of the nonzero first
 state. The opposite spin gives a nonzero operator. An ordered pair of launches realizes one
-component as a two-layer field diagnostic. The matter response can remain nonzero when this
-diagnostic vanishes. No decision using only the history prepared from the summed word can
-reproduce the test for all equal-strength inputs. This is an algebraic exclusion criterion with
-explicit limits on occupation interpretations.
+component as a two-layer field diagnostic. At a positive time step, repeating a nonzero spin
+input gives a zero record and a nonzero matter difference from the one-launch control.
+No decision using only the history prepared from the summed word can reproduce the test for
+all equal-strength inputs. This is an algebraic exclusion criterion with explicit limits on
+occupation interpretations.
 -/
 
 /-

@@ -47,6 +47,23 @@ open C19Born C19Born.Angles C19Pauli LeanEinstein.Stage1
 open LeanDirac (UniformCell2 CubicalCell4)
 open LeanEinstein.V37Substrate (C3)
 
+/-- A site with no local matter retains the constant axial substrate. -/
+theorem vacant_axial (h : ℝ) {p q : C19Born.Field} {x : Site}
+    (empty : q.psi x = 0) (previous : p.chi x = Receiver.axial)
+    (background : q.chi = fun _ => Receiver.axial) :
+    (C19Born.next h p q).chi x = Receiver.axial := by
+  have constant : lap q.chi x = 0 := by
+    rw [background]
+    funext j
+    simp [lap, scalarC19Laplacian]
+  change advance h (p.chi x) (q.chi x) (gradC q x) = _
+  rw [gradC, empty, constant, previous, background]
+  unfold InfiniteDynamics.regulatorGradient
+  funext j
+  fin_cases j <;> norm_num [advance, c3Add, LeanDirac.c3Add,
+    c3ScaleReal, LeanDirac.c3ScaleReal, Receiver.axial, adj, density,
+    Fin.sum_univ_succ, Complex.normSq_apply]
+
 /-- Transverse components at a given site and layer. -/
 def pairAt (f : History) (k : ℕ) (x : Site) := Receiver.transverse ((f k).psi x)
 
@@ -66,7 +83,7 @@ end C19Bell
 namespace C19Bell.Arrival
 open LeanEinstein.V37Substrate LeanEinstein.Stage1 C19Born C19Pauli
 open Stage1Native Stage1Native.SharedAction
-open C19Born.Optics (tip overlap)
+open C19Born.Optics (quarter tip overlap)
 open LeanDirac (UniformCell2)
 open Complex (I)
 open scoped ComplexConjugate
@@ -75,7 +92,7 @@ open scoped ComplexConjugate
 def transverse (q : C19Born.Field) := ∀ x, q.psi x 2 = 0 ∧ q.chi x 0 = 0 ∧ q.chi x 1 = 0
 
 theorem plane {q : C19Born.Field} (hq : transverse q) (x : Site) :
-    Count.W q x 0 = 0 ∧ areaLap q x 0 = 0 ∧
+    InfiniteDynamics.W q x 0 = 0 ∧ areaLap q x 0 = 0 ∧
     gradP q x 2 = 0 ∧ gradC q x 0 = 0 ∧ gradC q x 1 = 0 := by
   have w (y) : wedge (q.chi y) (q.psi y) 0 = 0 := by
     simp [wedge,(hq y).2.1,(hq y).2.2]
@@ -109,12 +126,9 @@ def sides (u v : UniformCell2) : C19Born.Field :=
   ⟨fun x => if x = tip 0 then Action.lift2 u else
      if x = tip 1 then Action.lift2 v else 0, fun _ => Receiver.axial⟩
 
-/-- The launch quarter turn. -/
-def rot (u : UniformCell2) : UniformCell2 := fun j => I*u j
-
 /-- Free evolution of the facing sources. -/
 def flight (h : ℝ) (u v : UniformCell2) :=
-  run h (sides (rot u) (rot v)) (sides u v)
+  run h (sides (quarter u) (quarter v)) (sides u v)
 
 theorem live (h : ℝ) (u v : UniformCell2) :
     FreelyEvolves h (flight h u v) := free _ _ _
@@ -136,20 +150,11 @@ private theorem vacant (h : ℝ) (u v b : UniformCell2) (x : Site)
     q.psi x = Corner.times (2*(h:ℂ)^2) (Action.lift2 b) := by
   intro q
   have z (r s : UniformCell2) : (sides r s).psi x = 0 := by simp [sides,a,c]
-  have l : lap (sides u v).chi x = 0 := by
-    funext j
-    simp [lap,scalarC19Laplacian,sides]
-  have e : q = C19Born.next h (sides (rot u) (rot v)) (sides u v) :=
+  have e : q = C19Born.next h (sides (quarter u) (quarter v)) (sides u v) :=
     unique_step (live h u v 0) (next_step h _ _)
   rw [e]
   constructor
-  · change advance h Receiver.axial Receiver.axial (gradC (sides u v) x) = _
-    rw [gradC,z,l]
-    unfold InfiniteDynamics.regulatorGradient
-    funext j
-    fin_cases j <;> norm_num [advance,sides,c3Add,LeanDirac.c3Add,
-      c3ScaleReal,LeanDirac.c3ScaleReal,Receiver.axial,adj,density,
-      Fin.sum_univ_succ,Complex.normSq_apply]
+  · exact vacant_axial h (z u v) rfl rfl
   · change advance h _ _ (gradP (sides u v) x) = _
     rw [gradP,z,z]
     unfold InfiniteDynamics.matterGradient
@@ -187,8 +192,8 @@ def along (u : UniformCell2) (p : C3) := u 0 * p 1 = u 1 * p 0
 private theorem preserves (u : UniformCell2) {q : C19Born.Field}
     (t : transverse q) (s : ∀ x, along u (q.psi x)) (x : Site) :
     along u (gradP q x) := by
-  have w (y : Site) : u 0 * Count.W q y 2 = u 1 * Count.W q y 1 := by
-    simp only [Count.W,wedge,(t y).1,mul_zero,zero_sub]
+  have w (y : Site) : u 0 * InfiniteDynamics.W q y 2 = u 1 * InfiniteDynamics.W q y 1 := by
+    simp only [InfiniteDynamics.W,wedge,(t y).1,mul_zero,zero_sub]
     unfold along at s
     linear_combination -(q.chi y 2) * s y
   have eq : u 0 * areaLap q x 2 = u 1 * areaLap q x 1 := by
@@ -197,7 +202,6 @@ private theorem preserves (u : UniformCell2) {q : C19Born.Field}
     apply Finset.sum_congr rfl
     intro d _
     dsimp only
-    unfold Count.W at w
     linear_combination (c19Weight d : ℂ) * (w x - w (infiniteGeometry.neighbor x d))
   unfold along at *
   simp only [gradP,InfiniteDynamics.matterGradient,c3Add,LeanDirac.c3Add,
@@ -214,9 +218,9 @@ theorem locked (h : ℝ) (u v : UniformCell2) (e : Exchange.det u v = 0) (n : �
   induction n using Nat.twoStepInduction with
   | zero =>
     intro x
-    change along u ((sides (rot u) (rot v)).psi x)
+    change along u ((sides (quarter u) (quarter v)).psi x)
     simp only [sides]
-    split_ifs <;> simp only [along,Action.lift2,rot,Pi.zero_apply,mul_zero] <;>
+    split_ifs <;> simp only [along,Action.lift2,quarter,Pi.zero_apply,mul_zero] <;>
       first | ring1 | linear_combination I * eq
   | one =>
     intro x

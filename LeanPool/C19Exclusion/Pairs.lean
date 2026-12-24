@@ -15,7 +15,7 @@ public import LeanPool.C19Exclusion.Comparison
 noncomputable section
 
 namespace C19Bell.CornerPair
-open LeanDirac (UniformCell2 CubicalCell8 CubicalCorner cubicalCoboundaryAxis cubicalAxisBit
+open LeanDirac (UniformCell2 CubicalCell8 cubicalCoboundaryAxis cubicalAxisBit
   cubicalIncidenceSign cubicalFlip cubicalBit0 cubicalBit1 cubicalBit2 cubicalFlip0 cubicalFlip1
   cubicalFlip2 LatticeMomentum)
 open C19Born LeanEinstein.V37Substrate LeanEinstein.Stage1
@@ -24,34 +24,10 @@ open C19Pauli.Action (lift2)
 open SpinTest (partner)
 open SpinDimension (mode)
 
-private theorem expand (u v : C3) (w : CubicalCell8) (a : CubicalCorner) :
-    raiseBits u (raiseBits v w) a =
-      ∑ i, ∑ j, u i * v j * cubicalCoboundaryAxis i (cubicalCoboundaryAxis j w) a := by
-  unfold raiseBits
-  apply Finset.sum_congr rfl
-  intro i _
-  by_cases e : cubicalAxisBit i a = 1
-  · simp only [cubicalCoboundaryAxis,e,ite_true,Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro j _
-    ring
-  · simp [cubicalCoboundaryAxis,e]
-
-/-- The minus sign comes from the incidence relations of the cube. -/
+/-- Weighted exterior creation anticommutes on the oriented cube. -/
 theorem exchange (u v : C3) (w : CubicalCell8) :
-    raiseBits u (raiseBits v w) = -raiseBits v (raiseBits u w) := by
-  funext a
-  rw [Pi.neg_apply,expand,expand,Finset.sum_comm (f := fun i j =>
-    v i * u j * cubicalCoboundaryAxis i (cubicalCoboundaryAxis j w) a),
-    ← Finset.sum_neg_distrib]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [← Finset.sum_neg_distrib]
-  apply Finset.sum_congr rfl
-  intro j _
-  have e := congrFun (eq_neg_iff_add_eq_zero.mpr (Bits.relations i j w).1) a
-  rw [e,Pi.neg_apply]
-  ring
+    raiseBits u (raiseBits v w) = -raiseBits v (raiseBits u w) :=
+  Creation.exchange u v w
 
 /-- The entire cube word after both raises. The two-bit entries give
 the V3.7 area with its native component order. -/
@@ -74,21 +50,30 @@ theorem area (u v : C3) (w : CubicalCell8) :
   funext i
   fin_cases i <;> rfl
 
-/-- This is the actual χ,Ψ area in the action, before the bond sum.
-The second identity uses Ψ on two time layers, as in the memory meter. -/
+/-- The native χ,Ψ area before the bond sum. -/
+theorem native_area (q : C19Born.Field) (x : Site) (w : CubicalCell8) :
+    twoBits (raiseBits (q.chi x) (raiseBits (q.psi x) w)) =
+      (fun i => InfiniteDynamics.W q x i * w 0) :=
+  area _ _ _
+
+/-- The native memory meter uses Ψ on two time layers. -/
+theorem native_memory (p q : C19Born.Field) (x : Site) (w : CubicalCell8) :
+    raiseBits (p.psi x) (raiseBits (q.psi x) w) 6 = Arrival.memory p q x * w 0 :=
+  congrFun (area (p.psi x) (q.psi x) w) 0
+
+/-- The native area and two-layer memory identities. -/
 theorem native (p q : C19Born.Field) (x : Site) (w : CubicalCell8) :
     twoBits (raiseBits (q.chi x) (raiseBits (q.psi x) w)) =
-      (fun i => Count.W q x i * w 0) ∧
+      (fun i => InfiniteDynamics.W q x i * w 0) ∧
     raiseBits (p.psi x) (raiseBits (q.psi x) w) 6 = Arrival.memory p q x * w 0 := by
-  exact ⟨area _ _ _,congrFun (area (p.psi x) (q.psi x) w) 0⟩
+  exact ⟨native_area q x w, native_memory p q x w⟩
 
 theorem bonds (q : C19Born.Field) (w : CubicalCell8) (root : w 0 = 1) :
     lap (fun x => twoBits (raiseBits (q.chi x) (raiseBits (q.psi x) w))) = areaLap q := by
-  have a (x) : twoBits (raiseBits (q.chi x) (raiseBits (q.psi x) w)) = Count.W q x := by
-    rw [(native q q x w).1,root]
+  have a (x) : twoBits (raiseBits (q.chi x) (raiseBits (q.psi x) w)) = InfiniteDynamics.W q x := by
+    rw [native_area q x w,root]
     simp
-  simp only [a]
-  rfl
+  simp only [areaLap, a]
 
 /-- Use precisely the transverse embedding of the single-mode inputs.
 There is no subtraction or spin selector in this definition. -/
@@ -107,9 +92,9 @@ theorem spin_test {u : UniformCell2} (hu : u ≠ 0) (w : CubicalCell8) :
     (pair u (partner u) w = 0 ↔ w 0 = 0 ∧ w 1 = 0) := by
   have nz := Complex.ofReal_ne_zero.mpr (Angles.size_pos hu).ne'
   refine ⟨Creation.twice _ _,exchange _ _ _,?_,?_⟩
-  · rw [amplitude,(SpinTest.determinant u).2]
+  · rw [amplitude,SpinTest.partner_determinant u]
     rfl
-  rw [amplitude,(SpinTest.determinant u).2]
+  rw [amplitude,SpinTest.partner_determinant u]
   constructor
   · intro e
     exact ⟨(mul_eq_zero.mp (congrFun e 6)).resolve_left nz,
@@ -171,11 +156,8 @@ theorem dirac_iff (b : Bool) (k : LatticeMomentum) {u : UniformCell2} (hu : u �
   · rintro ⟨z,rfl⟩
     exact ⟨z,map_smul _ _ _⟩
   · rintro ⟨z,e⟩
-    refine ⟨z,?_⟩
-    by_contra bad
-    apply Whole.nonzero b k (sub_ne_zero.mpr bad)
-    change mode b k (v - z • u) = 0
-    rw [map_sub,map_smul,e,sub_self]
+    refine ⟨z, SpinDimension.mode_injective b k ?_⟩
+    rw [map_smul, e]
 
 /-- Compare a composition with the ordered two-sample V3.7 readout.
 The native experiment has distinct paths. No pair operator enters it. -/
@@ -186,7 +168,7 @@ theorem live_record (h : ℝ) (u v : UniformCell2) (w : CubicalCell8) :
       128 * (h:ℂ)^6 * pair u v w 6 := by
   intro f
   refine ⟨SharedCorner.live h u v,?_⟩
-  rw [(native (f 2) (f 3) (Optics.tip 0) w).2]
+  rw [native_memory (f 2) (f 3) (Optics.tip 0) w]
   change SharedCorner.record h u v * w 0 = _
   rw [SharedCorner.recorded,amplitude]
   change 128 * (h:ℂ)^6 * Exchange.det u v * w 0 =
@@ -205,7 +187,7 @@ theorem verdict (b : Bool) (k : LatticeMomentum) {u : UniformCell2} (hu : u ≠ 
       raiseBits (choose v) (mode b k (partner v)) ≠ 0 := by
   refine ⟨funext (fun w => (spin_test hu w).1),?_,funext (fun w => (spin_test hu w).2.1),
     SpinDimension.opposite b k hu,Creation.no_exclusion b k⟩
-  rw [Ne,zero_iff,(SpinTest.determinant u).2]
+  rw [Ne,zero_iff,SpinTest.partner_determinant u]
   exact Complex.ofReal_ne_zero.mpr (Angles.size_pos hu).ne'
 
 end C19Bell.CornerPair
@@ -226,15 +208,11 @@ theorem full_sector (b : Bool) (k : LatticeMomentum) (x y : CubicalCell8)
       pair u (partner u) ≠ 0 ∧ LinearIndependent ℂ ![x,mode b k (partner u)] := by
   obtain ⟨u,rfl⟩ := (characterize b k x).mpr ⟨hx,ex⟩
   obtain ⟨v,rfl⟩ := (characterize b k y).mpr ⟨hy,ey⟩
-  have inj : Function.Injective (mode b k) := by
-    intro a c e
-    by_contra ne
-    apply Whole.nonzero b k (sub_ne_zero.mpr ne)
-    change mode b k (a-c) = 0
-    rw [map_sub,e,sub_self]
+  have injective := mode_injective b k
   have hu : u ≠ 0 := fun e => nx (by rw [e,map_zero])
   have t := verdict b k hu
-  exact ⟨u,v,rfl,rfl,fun _ e => inj e,fun _ e => inj e,dirac_iff b k hu v,t.2.1,t.2.2.2.1⟩
+  exact ⟨u, v, rfl, rfl, fun _ e => injective e, fun _ e => injective e,
+    dirac_iff b k hu v, t.2.1, t.2.2.2.1⟩
 
 /-- Even a decision on the entire history cannot recover pair vanishing
 from a single total word. The counterexample uses equal nonzero input sizes.

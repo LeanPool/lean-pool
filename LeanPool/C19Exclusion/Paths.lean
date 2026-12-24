@@ -46,7 +46,7 @@ theorem translated {h : ℝ} {f : History} (hf : FreelyEvolves h f) (a : Site) (
         funext j
         simp only [lap,scalarC19Laplacian,e]
       have w : areaLap (shift a (f (n+1))) x = areaLap (f (n+1)) (x-a) :=
-        st (Count.W (f (n+1)))
+        st (InfiniteDynamics.W (f (n+1)))
       have c : lap (shift a (f (n+1))).chi x = lap (f (n+1)).chi (x-a) :=
         st (f (n+1)).chi
       simp only [cell,C19Born.next,gradP,gradC,w,c]
@@ -55,6 +55,9 @@ theorem translated {h : ℝ} {f : History} (hf : FreelyEvolves h f) (a : Site) (
 
 /-- Neighbor of the observation site. -/
 abbrev atD (d : C19Neighbor) := Count.nb (tip 0) d
+
+theorem atD_ne_second (d : C19Neighbor) : atD d ≠ tip 1 := by
+  fin_cases d <;> decide
 
 /-- Weight of all second legs through a specified neighbor. -/
 def routeWeight (d : C19Neighbor) : ℝ :=
@@ -89,27 +92,18 @@ open LeanDirac C19Heisenberg C19Pauli C19Born
 open Creation (electron)
 
 theorem electron_linear (copy : Bool) (k : LatticeMomentum) (c : ℂ) (v : UniformCell2) :
-    electron copy k (fun j => c*v j) = fun j => c*electron copy k v j := by
-  have s : spinor k (fun j => c*v j) = fun j => c*spinor k v j := by
-    unfold spinor canonicalSpectralMomentumReadout
-    rw [canonical_spectral_readout_positive_phase _ _ _ _ _ (shell_pos _).ne',
-        canonical_spectral_readout_positive_phase _ _ _ _ _ (shell_pos _).ne']
-    funext j
-    fin_cases j <;> simp [normalizedPositiveFrequencyEmbedding,positivePauliSpatial] <;> ring
-  unfold electron
-  rw [s]
-  simpa only [zero_mul,add_zero] using embed_linear copy c 0 (spinor k v) (spinor k v)
+    electron copy k (fun j => c*v j) = fun j => c*electron copy k v j :=
+  map_smul (SpinDimension.mode copy k) c v
 
 end C19Bell.Whole
 
 namespace C19Bell.SharedCorner
 open LeanEinstein.V37Substrate LeanEinstein.Stage1 C19Born C19Pauli
 open Stage1Native Stage1Native.SharedAction
-open C19Born.Optics (tip overlap)
+open C19Born.Optics (quarter tip overlap)
 open LeanDirac (UniformCell2)
-open Arrival (memory rot)
 open scoped ComplexConjugate
-open Whole (atD routeWeight shift)
+open Whole (atD atD_ne_second routeWeight shift)
 
 /-- Two distinct launch sites in the common axial reference field. -/
 def seed (u v : UniformCell2) : C19Born.Field :=
@@ -118,7 +112,7 @@ def seed (u v : UniformCell2) : C19Born.Field :=
 
 /-- Free run with a common initial phase step on the two sites. -/
 def flow (h : ℝ) (u v : UniformCell2) :=
-  run h (seed (rot u) (rot v)) (seed u v)
+  run h (seed (quarter u) (quarter v)) (seed u v)
 
 theorem live (h : ℝ) (u v : UniformCell2) : FreelyEvolves h (flow h u v) := free _ _ _
 
@@ -127,7 +121,7 @@ theorem charged (h : ℝ) (u v : UniformCell2) :
     localCharge h (flow h u v) 0 (tip 1) = Angles.size v / h := by
   constructor <;> simp [flow,localCharge,pairAt,run,InfiniteDynamics.evolve,seed,
       show tip 1 ≠ tip 8 by decide,
-      Receiver.transverse,Live.charge,rot,Action.lift2,
+      Receiver.transverse,Live.charge,quarter,Action.lift2,
       Angles.size,LeanDirac.uniformCell2Density,Fin.sum_univ_two,
       Complex.mul_im,Complex.normSq_apply] <;> ring
 
@@ -142,16 +136,17 @@ theorem alone (h : ℝ) (u : UniformCell2) (n : ℕ) :
     have z : Action.lift2 0 = 0 := by funext j; fin_cases j <;> rfl
     simp [Arrival.sides,e,z]
   rw [← Whole.translated (Arrival.live h u 0)]
-  have r : rot 0 = 0 := by funext j; simp [rot]
-  change run h (seed (rot u) (rot 0)) (seed u 0) n =
-    run h (shift (tip 3) (Arrival.sides (rot u) (rot 0))) (shift (tip 3) (Arrival.sides u 0)) n
+  have r : quarter 0 = 0 := by funext j; simp [quarter]
+  change run h (seed (quarter u) (quarter 0)) (seed u 0) n =
+    run h (shift (tip 3) (Arrival.sides (quarter u) (quarter 0)))
+      (shift (tip 3) (Arrival.sides u 0)) n
   rw [r,s,s]
 
 theorem silent (h : ℝ) (u v : UniformCell2) (x : Site) (z : x ≠ tip 1)
     (a : ∀ d, Count.nb x d ≠ tip 1) :
     cell (flow h u v 2) x = cell (flow h u 0 2) x := by
-  apply step_local h (p := seed (rot u) (rot v)) (q := seed u v)
-    (r := seed (rot u) (rot 0)) (s := seed u 0)
+  apply step_local h (p := seed (quarter u) (quarter v)) (q := seed u v)
+    (r := seed (quarter u) (quarter 0)) (s := seed u 0)
   · simp [cell,seed,z]
   · simp [cell,seed,z]
   · intro d
@@ -161,29 +156,20 @@ theorem silent (h : ℝ) (u v : UniformCell2) (x : Site) (z : x ≠ tip 1)
 theorem early (h : ℝ) (u v : UniformCell2) :
     (flow h u v 2).chi (tip 0) = Receiver.axial ∧
     (flow h u v 2).psi (tip 0) = Corner.times (4*(h:ℂ)^2) (Action.lift2 u) := by
-  have e := silent h u v (tip 0) (by decide) (by decide)
+  have e := silent h u v (tip 0) (by decide) atD_ne_second
   rw [alone] at e
   simp only [cell,shift,show tip 0 - tip 3 = tip 9 by decide,Prod.mk.injEq] at e
   rw [e.1,e.2]
   exact Arrival.edge h u 0
 
 theorem second (h : ℝ) (u v : UniformCell2) :
-    flow h u v 2 = C19Born.next h (seed (rot u) (rot v)) (seed u v) :=
+    flow h u v 2 = C19Born.next h (seed (quarter u) (quarter v)) (seed u v) :=
   unique_step (live h u v 0) (next_step h _ _)
 
 theorem vacant (h : ℝ) (u v : UniformCell2) (x : Site) (p : x ≠ tip 8) (q : x ≠ tip 1) :
     (flow h u v 2).chi x = Receiver.axial := by
-  have l : lap (seed u v).chi x = 0 := by
-    funext i
-    simp [lap,scalarC19Laplacian,seed]
   rw [second]
-  change advance h Receiver.axial Receiver.axial (gradC (seed u v) x) = _
-  rw [gradC,show (seed u v).psi x = 0 by simp [seed,p,q],l]
-  unfold InfiniteDynamics.regulatorGradient
-  funext i
-  fin_cases i <;> norm_num [advance,seed,c3Add,LeanDirac.c3Add,
-      c3ScaleReal,LeanDirac.c3ScaleReal,Receiver.axial,adj,density,
-    Fin.sum_univ_succ,Complex.normSq_apply]
+  exact vacant_axial h (by simp [seed, p, q]) rfl rfl
 
 theorem occupied (h : ℝ) (u v : UniformCell2) :
     cell (flow h u v 2) (tip 8) = cell (flow h u 0 2) (tip 8) :=
@@ -196,8 +182,7 @@ theorem same_lap (h : ℝ) (u v : UniformCell2) :
     by_cases p : atD d = tip 8
     · rw [p]
       exact (Prod.mk.inj (occupied h u v)).2
-    have q : atD d ≠ tip 1 := by fin_cases d <;> decide
-    rw [vacant h u v _ p q,vacant h u 0 _ p q]
+    rw [vacant h u v _ p (atD_ne_second d), vacant h u 0 _ p (atD_ne_second d)]
   unfold atD Count.nb at e
   funext j
   simp only [lap,scalarC19Laplacian,e,(early h u v).1,(early h u 0).1]

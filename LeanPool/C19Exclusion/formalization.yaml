@@ -5,7 +5,8 @@ project:
   description: At fixed momentum in either positive-energy Dirac copy, two weighted cubical raises compose
     to zero as an operator exactly when the second state lies in the complex span of the nonzero first
     state. The opposite spin gives a nonzero operator. An ordered pair of launches realizes one component
-    as a two-layer field diagnostic. The matter response can remain nonzero when this diagnostic vanishes.
+    as a two-layer field diagnostic. At a positive time step, repeating a nonzero spin input gives a zero
+    record and a nonzero matter difference from the one-launch control.
     No decision using only the history prepared from the summed word can reproduce the test for all equal-strength
     inputs. This is an algebraic exclusion criterion with explicit limits on occupation interpretations.
   authors:
@@ -25,6 +26,33 @@ related_formalizations:
   id: https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
   relationship: adapts
   note: Upstream revision 4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed.
+- name: Tau Ceti exterior algebra coordinates
+  id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/LinearAlgebra/ExteriorAlgebra/Coordinates.lean#L95-L190
+  relationship: builds-on
+  note: The proof transports Module.Basis.exteriorCreation_mul_exteriorCreation_add_swap
+    to the cube using Module.Basis.exteriorCreation_apply and the active axes of each corner.
+- name: Lean Pool finite-ring fermion support
+  id: https://github.com/LeanPool/lean-pool/blob/4b710ecf594c19f0734730fd686141c3042ec5a4/LeanPool/FiniteRingFermionSupport/C174Fock.lean#L242-L245
+  relationship: independent
+  note: C174Fock.car_cre_cre establishes creation anticommutation for occupation matrices, whose
+    entries for three modes agree with the cubical raises under corner-bit indexing.
+- name: Lean Pool lattice Dirac derivation
+  id: https://github.com/LeanPool/lean-pool/blob/4b710ecf594c19f0734730fd686141c3042ec5a4/LeanPool/LatticeDiracDerivation/SpinorSectorBasis.lean#L118-L128
+  relationship: builds-on
+  note: The Dirac development includes the four-component spinor decomposition.
+    C19Bell.CornerPair.full_sector adds the pair-operator kernel for the full cubical words of a fixed copy.
+- name: Mathlib determinant
+  id: https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Determinant.lean#L645-L652
+  relationship: builds-on
+  note: The classification applies AlternatingMap.eq_smul_basis_det to the restricted spin test.
+    The C19 result identifies the generator with the two-layer field record after rescaling
+    by the nonzero time-step factor.
+- name: Lean Pool C19 arrival contrasts
+  id: https://github.com/LeanPool/lean-pool/blob/4b710ecf594c19f0734730fd686141c3042ec5a4/LeanPool/C19Born/Memory.lean#L306-L324
+  relationship: builds-on
+  note: C19Born.Memory.two_contacts establishes separate contrasts at layers two and three.
+    C19Bell.CornerPair.live_record identifies the signed composition at one site with a component of
+    the pair operator and computes its coefficient.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -37,6 +65,21 @@ status:
   - declaration: C19Bell.DirectExclusion.comparison
   - declaration: C19Bell.Creation.no_exclusion
   - declaration: C19Bell.CornerPair.no_sum_decision
+alignment:
+  - declaration: C19Bell.CornerPair.exchange
+    claim: Standard exterior-creation anticommutation in the three-axis cube coordinates.
+  - declaration: C19Bell.DirectExclusion.comparison
+    claim: At a positive time step, repeating a nonzero spin input gives a zero record and a nonzero
+      matter difference from the one-launch control. For that input and its opposite-spin partner, a
+      common additive loader and fixed history reader miss the signed record in at least one order.
+    note: At time step zero the formulas in C19Bell.SharedCorner.matter and
+      C19Bell.SharedCorner.recorded make the matter difference and both records zero, so a constant
+      zero reader agrees in both orders.
+  - declaration: C19Bell.Creation.no_exclusion
+    claim: For each copy and momentum, no choice rule for the weights makes a single raise reject
+      the occupied word and detect its opposite-spin partner for all nonzero spin inputs.
+    note: The pointwise obstruction C19Bell.Creation.no_partner assumes the selected spin coordinate
+      is nonzero.
 automation:
   methods:
   - method: other

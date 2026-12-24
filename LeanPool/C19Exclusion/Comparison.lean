@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Exclusion.Record
+import Mathlib.LinearAlgebra.Determinant
 
 /-! # Alternating tests and indistinguishable sums -/
 
@@ -78,41 +79,53 @@ theorem exchange_sign (B : Test) (b : Bool) (k : LatticeMomentum) :
   · intro e w
     exact Exchange.self_neg_zero (e w w)
 
+private def alternatingAmp (B : Test) (b : Bool) (k : LatticeMomentum) (d : diagonal B b k) :
+    UniformCell2 [⋀^Fin 2]→ₗ[ℂ] ℂ where
+  toMultilinearMap :=
+    MultilinearMap.mk' (fun u => amp B b k (u 0) (u 1))
+      (by
+        intro u i x y
+        fin_cases i <;> simp [amp, Function.update, LinearMap.add_apply])
+      (by
+        intro u i r x
+        fin_cases i <;> simp [amp, Function.update, LinearMap.smul_apply])
+  map_eq_zero_of_eq' u i j eq ne := by
+    fin_cases i <;> fin_cases j
+    · exact (ne rfl).elim
+    · exact (congrArg (amp B b k (u 0)) eq).symm.trans (d (u 0))
+    · exact (congrArg (amp B b k (u 0)) eq).trans (d (u 0))
+    · exact (ne rfl).elim
+
 /-- Classify *all* bilinear tests on either common positive-frequency
 sector. The coefficient may be zero. The ordered two-path reading is
 used as a basis for comparison only. -/
 theorem classification {h : ℝ} (hh : 0 < h) (B : Test) (b : Bool) (k : LatticeMomentum) :
     diagonal B b k ↔
       ∃! c : ℂ, ∀ u v, amp B b k u v = c * record h u v := by
-  let x : UniformCell2 := ![1,0]
-  let y : UniformCell2 := ![0,1]
-  have expand (u : UniformCell2) : mode b k u = u 0 • mode b k x + u 1 • mode b k y := by
-    rw [← map_smul,← map_smul,← map_add]
-    congr 1
-    funext i
-    fin_cases i <;> simp [x,y]
+  let e := Pi.basisFun ℂ (Fin 2)
+  have determinant (u v : UniformCell2) : e.det ![u, v] = Exchange.det u v := by
+    rw [Module.Basis.det_apply, Matrix.det_fin_two]
+    simp [e, Module.Basis.toMatrix_apply, Exchange.det, mul_comm]
   have nz : (128:ℂ)*(h:ℂ)^6 ≠ 0 :=
     mul_ne_zero (by norm_num) (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr hh.ne'))
   constructor
   · intro d
-    have a := (exchange_sign B b k).mp d y x
-    have dx := d x
-    have dy := d y
-    refine ⟨amp B b k x y / (128*(h:ℂ)^6),?_,?_⟩
+    let A := alternatingAmp B b k d
+    refine ⟨A e / (128*(h:ℂ)^6), ?_, ?_⟩
     · intro u v
-      rw [SharedCorner.recorded,← mul_assoc,div_mul_cancel₀ _ nz]
-      unfold amp at a dx dy ⊢
-      rw [expand u,expand v]
-      simp only [map_add,map_smul,LinearMap.add_apply,LinearMap.smul_apply,
-        smul_eq_mul,dx,dy,a,Exchange.det]
-      ring
+      rw [SharedCorner.recorded, ← mul_assoc, div_mul_cancel₀ _ nz, ← determinant]
+      exact DFunLike.congr_fun (A.eq_smul_basis_det e) ![u, v]
     · intro c hc
       apply (eq_div_iff nz).mpr
-      have r := hc x y
-      rw [SharedCorner.recorded,show Exchange.det x y = 1 by simp [Exchange.det,x,y],mul_one] at r
+      have r := hc (e 0) (e 1)
+      change A e = c * record h (e 0) (e 1) at r
+      have coordinates : ![e 0, e 1] = ⇑e := by
+        funext i
+        fin_cases i <;> rfl
+      rw [SharedCorner.recorded, ← determinant, coordinates, e.det_self, mul_one] at r
       exact r.symm
   · rintro ⟨c,hc,_⟩ w
-    rw [hc,SharedCorner.recorded,Exchange.repeated,mul_zero,mul_zero]
+    rw [hc, SharedCorner.record_self, mul_zero]
 
 /-- Once one component passes the diagonal test, either it vanishes
 on this entire sector or it accepts every nonzero opposite-spin pair. -/
@@ -124,7 +137,7 @@ theorem opposite_iff {h : ℝ} (hh : 0 < h) (B : Test) (b : Bool) (k : LatticeMo
   · exact fun e => ⟨u,partner u,e⟩
   · rintro ⟨v,w,ok⟩
     rw [hc] at ok ⊢
-    exact mul_ne_zero (left_ne_zero_of_mul ok) (SharedCorner.controls hh hu b k).2.1
+    exact mul_ne_zero (left_ne_zero_of_mul ok) (SharedCorner.record_partner_ne_zero hh hu)
 
 /-- Any symmetric reading agreeing with a bilinear pair amplitude
 on all spin inputs must be zero there if the diagonal is dark. -/
@@ -154,8 +167,8 @@ theorem native_zero (h : ℝ) (bg : Data) (load : CubicalCell8 → Data)
   constructor
   · apply erase B b k d raw
     intro u v
-    exact congrArg read (NativePair.labels h bg L u v read).2.2.1
-  · exact erase B b k d mixed (fun u v => (NativePair.mixed h bg (L u) (L v) read).1)
+    exact congrArg read (NativePair.launch_comm h bg (L u) (L v))
+  · exact erase B b k d mixed (fun u v => NativePair.response_comm h bg (L u) (L v) read)
 
 /-- A single opposite-spin pair already witnesses the obstruction.
 For a nonzero alternating target, at least one ordering is missed by
@@ -167,7 +180,7 @@ theorem order_error (h : ℝ) (bg : Data) (load : CubicalCell8 → Data)
     let R := fun a c => read (launch h bg (L a) (L c))
     ‖z‖ ≤ ‖R u v - z‖ ∨ ‖z‖ ≤ ‖R v u - (-z)‖ := by
   intro L R
-  have same : R u v = R v u := congrArg read (NativePair.labels h bg L u v read).2.2.1
+  have same : R u v = R v u := congrArg read (NativePair.launch_comm h bg (L u) (L v))
   have t := norm_sub_le (R v u - (-z)) (R u v - z)
   rw [show R v u - (-z) - (R u v - z) = 2*z by rw [same]; ring, norm_mul] at t
   norm_num at t
@@ -190,12 +203,13 @@ theorem comparison {h : ℝ} (hh : 0 < h) (bg : Data) (load : CubicalCell8 → D
       ‖record h u v‖ ≤ ‖R v u - record h v u‖) ∧
     ¬ (R u v = record h u v ∧ R v u = record h v u) := by
   intro v L R
-  obtain ⟨same,diff,sign,_,_,matter,_⟩ := SharedCorner.controls hh hu b k
-  have rev : record h v u = -record h u v := sign
+  have diff : record h u v ≠ 0 := SharedCorner.record_partner_ne_zero hh hu
+  have rev := SharedCorner.record_swap h u v
   have err := order_error h bg load read b k u v (record h u v)
-  refine ⟨SpinDimension.opposite b k hu,same,diff,matter,by rw [rev]; exact err,?_⟩
+  refine ⟨SpinDimension.opposite b k hu,SharedCorner.record_self h u,diff,
+    SharedCorner.arrives hh u hu b k,by rw [rev]; exact err,?_⟩
   rintro ⟨a,c⟩
-  have e : R u v = R v u := congrArg read (NativePair.labels h bg L u v read).2.2.1
+  have e : R u v = R v u := congrArg read (NativePair.launch_comm h bg (L u) (L v))
   exact diff (Exchange.self_neg_zero (a.symm.trans (e.trans (c.trans rev))))
 
 open Complex (I)

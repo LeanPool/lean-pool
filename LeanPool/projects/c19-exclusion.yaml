@@ -3,7 +3,8 @@ title: Pauli exclusion algebra from cubical Dirac modes
 summary: At fixed momentum in either positive-energy Dirac copy, two weighted cubical raises compose
   to zero as an operator exactly when the second state lies in the complex span of the nonzero first
   state. The opposite spin gives a nonzero operator. An ordered pair of launches realizes one component
-  as a two-layer field diagnostic. The matter response can remain nonzero when this diagnostic vanishes.
+  as a two-layer field diagnostic. At a positive time step, repeating a nonzero spin input gives a zero
+  record and a nonzero matter difference from the one-launch control.
   No decision using only the history prepared from the summed word can reproduce the test for all equal-strength
   inputs. This is an algebraic exclusion criterion with explicit limits on occupation interpretations.
 branch: mathematical physics
@@ -33,8 +34,8 @@ main_declarations:
 - C19Bell.CornerPair.no_sum_decision
 main_results:
 - declaration: C19Bell.CornerPair.exchange
-  informal: The signed cube incidences force opposite signs when the order of the two weighted raises
-    is reversed.
+  informal: The two weighted cubical raises satisfy the standard exterior-creation anticommutation
+    relation in three axes.
 - declaration: C19Bell.CornerPair.bonds
   informal: With reference entry 000 equal to one, the two-bit output reproduces the native C19 area
     Laplacian.
@@ -48,11 +49,14 @@ main_results:
   informal: All complex bilinear scalar tests on the fixed sector that vanish on equal inputs are unique
     multiples of the ordered record at each positive step.
 - declaration: C19Bell.DirectExclusion.comparison
-  informal: The identical-spin record vanishes while the matter response remains nonzero. An additive
-    input rule with the same loader cannot reproduce both signed orders.
+  informal: At a positive time step, repeating a nonzero spin input gives a zero record and a nonzero
+    matter difference from the one-launch control. For that input and its opposite-spin partner, a
+    common additive loader and a fixed history reader fail to reproduce the signed record in at least
+    one order. At step zero the matter difference and both records vanish, and a constant zero reader
+    agrees in both orders.
 - declaration: C19Bell.Creation.no_exclusion
-  informal: No choice of weights gives the same exclusion criterion by one raise applied directly to
-    an occupied full Dirac word.
+  informal: For each copy and momentum, no rule for choosing single-raise weights rejects the occupied
+    full Dirac word and detects its opposite-spin partner for every nonzero spin input.
 - declaration: C19Bell.CornerPair.no_sum_decision
   informal: No predicate on a full free history prepared from the total word alone can recognize exactly
     the nonzero pair operators, even at fixed positive input size.
