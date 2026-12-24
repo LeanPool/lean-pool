@@ -15,11 +15,12 @@ public import LeanPool.C19Maxwell.Medium
 public import LeanPool.C19Maxwell.Radiation
 public import LeanPool.C19Maxwell.Selection
 public import LeanPool.C19Maxwell.ScalarPacket
+public import LeanPool.C19Maxwell.BalancePackage
 
 /-!
 # C19 Maxwell waves, summable packets and local balance laws
 
-Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/880d86a25bf6af6e7746e4ba72f451f371d12b4a
+Source: url:https://github.com/gpartin/LeanMaxwellDerivation/tree/d955239735a9494d67046ad61108f6151825b402
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.CorkscrewMaxwell.vacuum_maxwell`,

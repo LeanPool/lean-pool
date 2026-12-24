@@ -16,7 +16,7 @@ classification:
   - 35J08
 sources:
 - title: LeanGravityDerivation
-  id: https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d
+  id: https://github.com/gpartin/LeanGravityDerivation/tree/f0f80f90db31815833df1a8eba88ffd6688c6ac7
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
 related_formalizations:

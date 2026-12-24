@@ -82,6 +82,9 @@ main_declarations:
 - LeanGauge.Matter.neutral_mismatch
 - LeanGauge.Matter.mismatch_exists
 - LeanGauge.Matter.paired_obstruction
+- LeanGauge.Matter.regional_balance
+- LeanGauge.Matter.closed_detector_balance
+- LeanGauge.Matter.zero_readout_has_zero_boundary
 - LeanMetric.LocalTensor.opticalMetric
 - LeanMetric.LocalTensor.rotatingBackground
 - LeanMetric.LocalTensor.realized
@@ -89,6 +92,12 @@ main_declarations:
 - LeanMetric.LocalTensor.vacuumLimit
 - LeanDirac.positive_packet_convergence
 - LeanMetric.Timing.c19_radar
+- LeanMetric.operational_metric_tensor_eq
+- LeanMetric.operational_metric_signature
+- LeanMetric.Echo.clock_return
+- LeanMetric.Echo.twoLegs
+- LeanEinstein.Stage2.measuredWeakSourceResponse
+- LeanEinstein.Wave.prepared_balance_polarization
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: Packages the production chain from the substrate action and its derived first variation
@@ -213,6 +222,12 @@ main_results:
 - declaration: LeanGauge.Matter.paired_obstruction
   informal: Matching the face and phase currents at the same nonzero scale on a state and its conjugate
     forces zero response.
+- declaration: LeanGauge.Matter.regional_balance
+  informal: The native phase charge of a finite region changes exactly by its directed boundary flux.
+- declaration: LeanGauge.Matter.closed_detector_balance
+  informal: A closed finite detector conserves the phase charge measured by the native centered update.
+- declaration: LeanGauge.Matter.zero_readout_has_zero_boundary
+  informal: A zero regional phase readout has zero boundary flux under the stated native state.
 - declaration: LeanMetric.LocalTensor.opticalMetric
   informal: For aligned nonzero amplitudes r and p, the transverse action polynomial has roots 0 <
     l < 1 < f. With x = r²/361, the prescribed radius clock and isotropic outer cone determine the
@@ -245,6 +260,18 @@ main_results:
     squared ratio of the clock-calibrated radar range to the baseline tends to the
     spatial coefficient; the unsquared nonnegative ratio tends to its square root.
     Source: [pinned optical Metric radar theorem](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/LeanMetric/Synchronization.lean#L96).
+- declaration: LeanMetric.operational_metric_tensor_eq
+  informal: A measured positive clock and cone calibration selects the unique tensor already proved by the optical metric construction.
+- declaration: LeanMetric.operational_metric_signature
+  informal: The same operational calibration carries the proved Lorentzian sign and inverse properties to the observer-facing tensor readout.
+- declaration: LeanMetric.Echo.clock_return
+  informal: The finite C19 return construction produces a local return clock on the same trajectory as the material clock.
+- declaration: LeanMetric.Echo.twoLegs
+  informal: The return path decomposes into two directed C19 legs with the declared neighbor geometry.
+- declaration: LeanEinstein.Stage2.measuredWeakSourceResponse
+  informal: The packaged measured weak-source response exposes the coefficient and positivity assumptions needed by downstream observer comparisons without importing a motion law.
+- declaration: LeanEinstein.Wave.prepared_balance_polarization
+  informal: One prepared transverse carrier packages radiation, energy-momentum balance, stress traction, and polarization handedness without adding a Maxwell state.
 tags:
 - mathematical-physics
 - dirac-operator

@@ -13,11 +13,12 @@ public import LeanPool.C19FieldSectors.Stage2.SolidBody
 public import LeanPool.C19FieldSectors.Stage2.Stencil
 public import LeanPool.C19FieldSectors.Stage2.SourceAudit
 public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
+public import LeanPool.C19FieldSectors.Stage2.MeasuredBalance
 
 /-!
 # Clock Green function and inverse-distance response on C19
 
-Source: url:https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d
+Source: url:https://github.com/gpartin/LeanGravityDerivation/tree/f0f80f90db31815833df1a8eba88ffd6688c6ac7
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.clock_from_measured_energy`,

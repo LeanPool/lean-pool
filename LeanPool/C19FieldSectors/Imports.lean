@@ -27,6 +27,7 @@ public import LeanPool.C19FieldSectors.Stage2.C19PoissonIntegral
 public import LeanPool.C19FieldSectors.Stage2.CorkscrewMaxwell
 public import LeanPool.C19FieldSectors.Stage2.Extended
 public import LeanPool.C19FieldSectors.Stage2.FreeDiracSector
+public import LeanPool.C19FieldSectors.Stage2.MeasuredBalance
 public import LeanPool.C19FieldSectors.Stage2.PointSource
 public import LeanPool.C19FieldSectors.Stage2.PopulatedFamily
 public import LeanPool.C19FieldSectors.Stage2.SolidBallClock
