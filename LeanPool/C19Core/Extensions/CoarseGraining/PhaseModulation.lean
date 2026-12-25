@@ -1,12 +1,12 @@
 /-
-Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
-The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
--/
-
-/-
 Copyright (c) 2026 G. D. Partin. All rights reserved.
 Released under MIT license as described in the file LICENSE.
 Authors: G. D. Partin
+-/
+
+/-
+Adapted from gpartin/C19Core at commit 08d4e14fc0b26857a08f631224cb58794a5abeae.
+The upstream source is MIT-licensed; this downstream copy preserves the source attribution.
 -/
 module
 
