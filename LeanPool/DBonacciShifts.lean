@@ -1,0 +1,44 @@
+/-
+Copyright (c) 2026 Ranbaixin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ranbaixin
+-/
+module
+
+public import LeanPool.DBonacciShifts.ProbeCount
+
+/-!
+# State bounds and single-suffix tests for shifted d-bonacci words
+
+Source: url:https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes
+Authors: Ranbaixin
+Status: verified
+Main declarations: `Multinacci.logarithmic`, `Multinacci.lower`, `Multinacci.fibonacci`,
+  `Multinacci.CanonicalPoint.complete`, `Multinacci.CanonicalPoint.same_budget`,
+  `Multinacci.CanonicalPoint.full_bound`, `Multinacci.CanonicalPoint.inclusive`,
+  `Multinacci.Probes.one_probe`, `Multinacci.Probes.unique_small`, `Multinacci.Probes.exactly_two`,
+  `Multinacci.Probes.width`
+Tags: automata-theory, state-complexity, d-bonacci, numeration-systems
+MSC: 68Q45, 68R15
+-/
+
+/-
+MIT License
+
+Copyright (c) 2026 Ranbaixin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-/
