@@ -39,6 +39,8 @@ status:
   main_results:
   - declaration: LeanEinstein.Stage2.clock_from_measured_energy
   - declaration: LeanEinstein.Stage2.massive_ball_clock
+  - declaration: LeanEinstein.Stage2.measuredWeakSourceResponse
+    informal: The packaged measured weak-source response exposes the coefficient and positivity assumptions needed by downstream observer comparisons without importing a motion law.
 automation:
   methods:
   - method: other

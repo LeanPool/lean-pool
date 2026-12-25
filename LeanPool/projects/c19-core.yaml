@@ -24,11 +24,29 @@ provenance_evidence: G. D. Partin directed the mathematical development; AI assi
 main_declarations:
 - LeanDirac.substrate_action
 - LeanDirac.substrate_action_variation
+- C19Core.CoarseGraining.native_vector_force
+- C19Core.CoarseGraining.native_vector_step
+- C19Core.CoarseGraining.full_spatial_consistency
+- C19Core.CoarseGraining.full_vector_convergence
+- C19Core.CoarseGraining.polarized_native_step_derivative
+- C19Core.CoarseGraining.twoChi_vector_force
 main_results:
 - declaration: LeanDirac.substrate_action
   informal: Defines the reciprocal two-field lattice action used by downstream derivations.
 - declaration: LeanDirac.substrate_action_variation
   informal: Derives both native coordinate variations from the same action.
+- declaration: C19Core.CoarseGraining.native_vector_force
+  informal: The vector-channel readout of native acceleration equals the action-derived vector force on the declared C19 geometry.
+- declaration: C19Core.CoarseGraining.native_vector_step
+  informal: The vector-channel centered update is the synchronous native update with the same action-derived force.
+- declaration: C19Core.CoarseGraining.full_spatial_consistency
+  informal: Smooth spatial profiles have a bounded C19 vector truncation error.
+- declaration: C19Core.CoarseGraining.full_vector_convergence
+  informal: The vector coarse-graining error has an explicit refinement-rate bound under the stated smoothness hypotheses.
+- declaration: C19Core.CoarseGraining.polarized_native_step_derivative
+  informal: The polarized sector's native centered step admits the proved amplitude tangent.
+- declaration: C19Core.CoarseGraining.twoChi_vector_force
+  informal: The two-chi carrier force is reduced to native spectral rates without adding a field or an external projector.
 tags:
 - lattice-field-theory
 - reciprocal-action

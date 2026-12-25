@@ -49,6 +49,8 @@ status:
   - declaration: LeanEinstein.Wave.energy_limit
   - declaration: MaxwellPackets.Series.compatible
   - declaration: MaxwellPackets.Balance.gap
+  - declaration: LeanEinstein.Wave.prepared_balance_polarization
+    informal: One prepared transverse carrier packages radiation, energy-momentum balance, stress traction, and polarization handedness without adding a Maxwell state.
 automation:
   methods:
   - method: other
