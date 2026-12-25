@@ -1,0 +1,84 @@
+slug: layer-relations
+title: Periods and computation of coded block relations for uniform substitutions
+summary: For a uniform substitution on n letters, compare the coded images of each letter pair after
+  exactly r iterations, including r = 0. The letters retain their labels. For the least onset s
+  and least positive period P, there are s + P distinct relations. With M = binom(n, 2), the onset
+  satisfies s ≤ max(1, n − 2) M and P divides every common multiple of 1 through M. For n and the
+  substitution length at least two, every permutation order on n − 1 symbols occurs as a least positive
+  period. Finite tables compute the exact parameters. The proofs bound the number and indices of
+  comparison queries and characterize minimality by a finite test.
+branch: automata theory
+entry_module: LeanPool.LayerRelations
+authors:
+- Ranbaixin
+source:
+  title: Computing the exact orbit of coded block relations
+  authors:
+  - Ranbaixin
+  url: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver
+  github_repo: Ranbaixin/tribonacci-shift-complexity
+  commit: f8373ce5d03797aa3504b903ff6aa6bb87b5d551
+license: MIT
+status: verified
+provenance: AI
+provenance_note: OpenAI Codex developed the mathematical arguments, produced most of the Lean proofs
+  and assisted with checking, documentation and the Lean Pool adaptation. DeepSeek Flash and MiMo
+  assisted earlier work in the wider project. No model output is a proof premise.
+main_declarations:
+- NP13.classify
+- NP13.exact_permutation
+- NP13.Paper.original
+- NP13.measure_spec
+- NP13.analyse
+- NP13.query_bound
+- NP13.at_certificate_iff
+main_results:
+- declaration: NP13.classify
+  informal: For any finite alphabet of size n, common row length k and letter coding, there are
+    s ≥ 0 and d > 0 such that levels i and i + e agree, for e > 0, exactly when i ≥ s and d divides
+    e. There are s + d labelled relations. With M = binom(n, 2), one has s ≤ max(1, n − 2) M and
+    d divides every common multiple of 1 through M.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6e5c21902b7496eb96884e590437a0c93b7a57e/results/layer-cycles/LayerOrbit.lean#L28
+- declaration: NP13.exact_permutation
+  informal: For each permutation of m > 0 symbols and k ≥ 2, some length-k substitution on m + 1
+    letters realizes the permutation order as its least positive eventual period. A starting letter
+    begins its own image, every letter occurs in an iterate of that start, both binary colours occur
+    and the number of distinct relations is at least the order.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6e5c21902b7496eb96884e590437a0c93b7a57e/results/layer-cycles/ExactLandau.lean#L100
+- declaration: NP13.Paper.original
+  informal: For every n ≥ 2 and k ≥ 2 there is a length-k substitution on n letters with a prolongable
+    start, all letters reachable and both binary colours used. Its least positive eventual period
+    is the largest order of a permutation on n − 1 symbols. Its number of distinct relations is
+    at least that order.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6e5c21902b7496eb96884e590437a0c93b7a57e/results/layer-cycles/Paper.lean#L25
+- declaration: NP13.measure_spec
+  informal: Given a finite alphabet, a uniform substitution and decidable equality on letters and
+    colours, the pair table at level r contains exactly those ordered pairs whose two coded blocks
+    at level r agree.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver/LayerOracle.lean#L53
+- declaration: NP13.analyse
+  informal: For those inputs the Boolean comparator supplies a solver that returns the least onset
+    s and least positive period P. With M = binom(n, 2) the onset is at most max(1, n − 2) M, the
+    range has size s + P, and precisely the positive multiples of P give repetitions from each level
+    at least s, with no earlier repetitions.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver/LayerAlgorithm.lean#L11
+- declaration: NP13.query_bound
+  informal: For arbitrary natural M and T, the solver admits a decision tree with at most T + M(M
+    + 1)/2 queries. Each query compares levels i and j with i ≤ T and i ≤ j ≤ i + M!. The bound
+    T + M! < 2^(max(T, M²) + 1) limits the layer indices. This counts comparator calls and does
+    not bound the cost of each call.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver/LayerAlgorithm.lean#L21
+- declaration: NP13.at_certificate_iff
+  informal: For a uniform substitution on a finite alphabet and any coding, s and P satisfy the
+    exact repetition rule with P > 0 if and only if P is positive, levels s and s + P agree, levels
+    s − 1 and s − 1 + P differ when s ≥ 1, and levels s and s + P/p differ for each prime p dividing
+    P.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver/OrbitCertificate.lean#L68
+tags:
+- automata-theory
+- uniform-substitutions
+- combinatorics-on-words
+- periodicity
+msc:
+- 68R15
+- 68Q45

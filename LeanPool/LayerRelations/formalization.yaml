@@ -1,0 +1,178 @@
+version: v0.4
+project:
+  name: Periods and computation of coded block relations for uniform substitutions
+  description: For a uniform substitution on n letters, compare the coded images of each letter
+    pair after exactly r iterations, including r = 0. The letters retain their labels. For the least
+    onset s and least positive period P, there are s + P distinct relations. With M = binom(n, 2),
+    the onset satisfies s ≤ max(1, n − 2) M and P divides every common multiple of 1 through M.
+    For n and the substitution length at least two, every permutation order on n − 1 symbols occurs
+    as a least positive period. Finite tables compute the exact parameters. The proofs bound the
+    number and indices of comparison queries and characterize minimality by a finite test.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.FL
+  - math.CO
+  msc2020:
+  - 68R15
+  - 68Q45
+sources:
+- title: Repeated relations and permutation periods of uniform substitutions
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/bb3c480ec7606e548749d6b504dcf32879a9cf41/results/layer-cycles
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: The layer-solver source reuses all sixteen layer-cycles implementation modules unchanged.
+    NP13.classify supplies the repetition theorem and both bounds.
+- title: A sharp onset bound for exact-length state equivalence
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/edad72c6d96748c20bcfbf9d4a62a8b392b51028/results/edge-periods
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: PairTools adapts finite counting arguments from EdgeRows and Counting. No special edge hypothesis
+    is required.
+- title: Mathlib, cardinality of finite sets
+  type: other
+  id: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Finset/Card.lean
+  authors:
+  - Leonardo de Moura
+  - Jeremy Avigad
+  relationship: background
+  note: Finset.card_image_iff bounds the number of strict coarsenings of the partitions of test
+    profiles.
+- title: Mathlib, pigeonhole principle
+  type: other
+  id: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Fintype/Pigeonhole.lean
+  authors:
+  - Mario Carneiro
+  relationship: background
+  note: Finite.exists_ne_map_eq_of_infinite gives a repetition along multiples of a return length.
+- title: Mathlib, cycle type of a permutation
+  type: other
+  id: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/GroupTheory/Perm/Cycle/Type.lean
+  authors:
+  - Thomas Browning
+  relationship: background
+  note: Equiv.Perm.lcm_cycleType identifies the lcm of cycle lengths with the permutation order.
+- title: On Uniformly Recurrent Morphic Sequences
+  type: paper
+  id: https://doi.org/10.1142/S0129054109006966
+  authors:
+  - François Nicolas
+  - Yuri Pritykin
+  relationship: background
+  note: Section 4.1, Lemmas 11 and 12, Question 13 and the proof of Theorem 19. The relation, eventual
+    periodicity and unordered-pair graph are prior work.
+- title: Computing orbit period in max–min algebra
+  type: paper
+  id: https://doi.org/10.1016/S0166-218X(99)00174-2
+  authors:
+  - Martin Gavalec
+  relationship: background
+  note: A polynomial algorithm for the period of an entire max-min vector orbit predates this development.
+- title: Orbits in max–min algebra
+  type: paper
+  id: https://doi.org/10.1016/j.laa.2005.09.009
+  authors:
+  - Blanka Semančíková
+  relationship: background
+  note: The Boolean orbit of disagreement vectors is a special case of the max-min orbit setting.
+- title: Computing the exact orbit of coded block relations
+  type: original-proof
+  relationship: other
+  note: A Lean implementation from explicit substitution rows, with comparison bounds and a finite
+    minimality criterion.
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver
+  authors:
+  - Ranbaixin
+- title: Repeated relations and permutation periods of uniform substitutions
+  type: original-proof
+  relationship: other
+  note: The formal proofs of the quantitative onset bound and realizable periods are given here.
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/c6e5c21902b7496eb96884e590437a0c93b7a57e/results/layer-cycles
+  authors:
+  - Ranbaixin
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: OpenAI Codex developed the mathematics, formalized the proofs, performed independent
+      checks and prepared this submission. DeepSeek Flash and MiMo assisted earlier work in the
+      wider project only.
+  notes: OpenAI Codex developed the mathematical arguments, produced most of the Lean proofs and
+    assisted with checking, documentation and the Lean Pool adaptation. DeepSeek Flash and MiMo
+    assisted earlier work in the wider project. No model output is a proof premise.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: The source packages record agent review and deterministic checking of the original results.
+    No external peer review is claimed.
+fidelity:
+  divergences: Level zero is included and letters keep their labels. Classification allows any common
+    substitution length, including zero. Realization requires length at least two and uses both
+    binary colours. The permutation examples give a lower bound for the largest count. The general
+    extremal growth question remains outside these statements. The algorithm uses ordered pairs,
+    including diagonal pairs. The decision tree counts comparisons of whole relations and gives
+    no running-time or optimality claim. Finding the prime divisors lies outside the finite test.
+    In the certificate theorem the finite enumeration of the alphabet is passed explicitly in the
+    same argument position as in the source.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: NP13.classify
+    sorry_count: 0
+  - declaration: NP13.exact_permutation
+    sorry_count: 0
+  - declaration: NP13.Paper.original
+    sorry_count: 0
+  - declaration: NP13.measure_spec
+    sorry_count: 0
+  - declaration: NP13.analyse
+    sorry_count: 0
+  - declaration: NP13.query_bound
+    sorry_count: 0
+  - declaration: NP13.at_certificate_iff
+    sorry_count: 0
+  notes: Seven source results in the proof library. The exercise file is excluded. No priority claim
+    is made.
+related_formalizations:
+- name: Repeated relations and permutation periods of uniform substitutions
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/c6e5c21902b7496eb96884e590437a0c93b7a57e/results/layer-cycles
+  relationship: adapts
+  note: The pinned MIT source supplies 3 main statements.
+- name: Computing the exact orbit of coded block relations
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver
+  relationship: adapts
+  note: The pinned MIT source supplies 4 main statements.
+- name: Palomar registration of the layer-solver source
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000150&version=1
+  relationship: other
+  note: This registration covers the source version of the solver component.
+- id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/bb3c480ec7606e548749d6b504dcf32879a9cf41/results/layer-cycles
+  relationship: builds-on
+  note: The layer-solver source reuses all sixteen layer-cycles implementation modules unchanged.
+    NP13.classify supplies the repetition theorem and both bounds.
+- id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/edad72c6d96748c20bcfbf9d4a62a8b392b51028/results/edge-periods
+  relationship: builds-on
+  note: PairTools adapts finite counting arguments from EdgeRows and Counting. No special edge hypothesis
+    is required.
+- id: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Finset/Card.lean
+  relationship: builds-on
+  note: Finset.card_image_iff bounds the number of strict coarsenings of the partitions of test
+    profiles.
+- id: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Fintype/Pigeonhole.lean
+  relationship: builds-on
+  note: Finite.exists_ne_map_eq_of_infinite gives a repetition along multiples of a return length.
+- id: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/GroupTheory/Perm/Cycle/Type.lean
+  relationship: builds-on
+  note: Equiv.Perm.lcm_cycleType identifies the lcm of cycle lengths with the permutation order.
