@@ -705,4 +705,3 @@ theorem IsMPPLocallyFinite.klDiv_mppLaw_girsanovKernel_poissonMPPKernel_eq_setLI
 end MPP
 
 end ProbabilityTheory.MarkedPointProcess
-

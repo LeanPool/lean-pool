@@ -130,8 +130,8 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   Files on point processes with time-dependent random compensators define the compensator of an
   increasing process in Jacod's dual form and prove its martingale characterisation (Theorem 1.38 of
   Jacod 1979, without the section theorem), and connect it with random measures whose compensator
-  has a predictable, unbounded intensity ψ(t, ω, z) dt ν(dz). In infinite activity (ν σ-finite,
-  atoms not enumerable in time) they build the L¹ and L² integrals against the compensated measure
+  has a predictable, unbounded intensity ψ(t, ω, z) dt ν(dz). With σ-finite ν, without requiring
+  atoms to be enumerable in time order, they build the L¹ and L² integrals against the compensated measure
   with Itô's isometry, and prove Watanabe's characterisation of Poisson random measures, the
   Girsanov density of a random predictable factor under an L¹ or a Hellinger bound with Girsanov's
   theorem for it, the independent and stationary increments of the Lévy–Itô jump part of a Poisson
@@ -1086,8 +1086,10 @@ main_results:
     uniqueness needs the predictable section theorem.
 - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.eLpNorm_compensatedL2Integral
   informal: Let ξ be an adapted random measure on [0, ∞) × E whose compensator is ψ(s, ω, z) ds
-    ν(dz) for a predictable ψ with values in [0, ∞] and a σ-finite ν, and that almost surely charges
-    each time with at most one atom. For every predictable H that is square integrable against P(dω)
+    ν(dz) for a predictable ψ with values in [0, ∞] and a σ-finite ν. Assume ξ is almost surely
+    finite on bounded time intervals on a countable mark cover and time-simple, meaning that its
+    measure is s-finite and its charged time slices restrict to point masses. For every predictable
+    H that is square integrable against P(dω)
     ψ ds ν(dz), the L² compensated integral of H against ξ - ψ ds ν(dz) has the same L² norm under P
     as H against that measure.
   source_ref: J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
@@ -1105,7 +1107,8 @@ main_results:
     the deterministic compensator ds ⊗ ν and in infinite activity.
 - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.withDensity_girsanovHellingerDensity
   informal: Let ξ be an adapted random measure on [0, ∞) × E with compensator ds ν(dz) on [0, T] ×
-    E, ν σ-finite, almost surely integer-valued with at most one atom at each time, and let φ be a
+    E with σ-finite ν. Assume ξ is almost surely finite on bounded time intervals on a countable
+    mark cover, integer-valued and time-simple, with mass at most one on each time slice. Let φ be a
     predictable factor with values in [0, ∞] such that ∫_[0,T]×E (√φ - 1)² ds ν(dz) ≤ K almost
     surely for a finite K. The Girsanov density of φ, the L¹ limit of the densities on boxes [0, T]
     × B with ν(B) < ∞, has mean one, and under the law with this density ξ has the compensator φ ds
@@ -1180,8 +1183,9 @@ main_results:
   informal: On the canonical space of sequences (T_n, Z_n) in [0, ∞] × E, let θ give for each path
     an order isomorphism of [0, ∞], with θ(t) adapted to the natural filtration of the points, and
     let g_n be a change of marks read on the past with a left inverse g*_n in the mark variable. For
-    every path that starts at time 0 and is nondecreasing, the explicit recursion clockMarkInverse
-    recovers the path from its image under the clock θ and the change of marks g.
+    every path that starts at time 0 and has strictly increasing finite event times, with ∞
+    allowed to repeat at the end, the explicit recursion clockMarkInverse recovers the path
+    from its image under the clock θ and the change of marks g.
   source_ref: L. Coutin and L. Decreusefond, Invertibility of functionals of the Poisson process and
     applications, arXiv:2307.02887, Lemma 3.2 and Theorem 3.3, the case g = id without marks; J.
     Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714, Springer

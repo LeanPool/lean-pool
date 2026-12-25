@@ -144,8 +144,8 @@ project:
     Files on point processes with time-dependent random compensators define the compensator of an
     increasing process in Jacod's dual form and prove its martingale characterisation (Theorem 1.38
     of Jacod 1979, without the section theorem), and connect it with random measures whose
-    compensator has a predictable, unbounded intensity ψ(t, ω, z) dt ν(dz). In infinite activity (ν
-    σ-finite, atoms not enumerable in time) they build the L¹ and L² integrals against the
+    compensator has a predictable, unbounded intensity ψ(t, ω, z) dt ν(dz). With σ-finite ν,
+    without requiring atoms to be enumerable in time order, they build the L¹ and L² integrals against the
     compensated measure with Itô's isometry, and prove Watanabe's characterisation of Poisson random
     measures, the Girsanov density of a random predictable factor under an L¹ or a Hellinger bound
     with Girsanov's theorem for it, the independent and stationary increments of the Lévy–Itô jump
