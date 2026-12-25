@@ -31,9 +31,11 @@ noncomputable section
 variable {S E : Type}
 variable [Fintype S] [Fintype E]
 
+/-- The native phase charge read out over a finite detector region. -/
 def regionalCharge (region : Finset S) (h : ℝ) (s t : State S) : ℝ :=
   region.sum (fun x => charge h s t x)
 
+/-- The outward native phase flux through a finite detector region. -/
 def regionalFlux (region : Finset S) (s : State S) (b : E → Bond S) : ℝ :=
   region.sum (fun x => outward s b x)
 
