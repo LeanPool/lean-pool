@@ -131,6 +131,7 @@ branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
 - Michel Hua
+- C. Vuong
 source:
   doi: 10.1016/j.spa.2018.07.019
   title: Malliavin and Dirichlet structures for independent random variables
@@ -913,11 +914,15 @@ main_results:
     process with every path regular rather than classes up to indistinguishability, and the
     uniqueness holds among all pairs of processes.'
 - declaration: MeasureTheory.IsStronglyPredictable.variationProcess
-  informal: The variation process |A_0| + ∫_0^t |dA_s| of a predictable real process A indexed by
-    [0, ∞) with right-continuous paths is predictable.
+  informal: Let A be a predictable real process indexed by [0, ∞) with right-continuous paths, and
+    no assumption on the variation of its paths. Then the process (t, ω) ↦ |A_0(ω)| + V_t(ω) is
+    predictable, where V_t(ω) is the variation of the path of ω on [0, t] converted to a real number
+    by ENNReal.toReal, so V_t(ω) = 0 where that variation is infinite. For paths of finite
+    variation on compact intervals this process is Jacod's ∫_0^t |dA_s| with A_{0-} = 0.
   source_ref: 'J. Jacod, Calcul stochastique et problèmes de martingales, Lecture Notes in Math. 714,
     Springer (1979), doi:10.1007/BFb0064907, Lemma 1.35, p. 17, the step of the predictable case that
-    makes the parts B and C predictable when A is.'
+    makes the parts B and C predictable when A is. Jacod takes A of finite variation; the Lean
+    statement assumes only right-continuous paths.'
 - declaration: MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff
   informal: For a finite measure, a stopping time T and an integrable F_T-measurable variable Z,
     the process X_t = Z 1_{T ≤ t} is a uniformly integrable martingale iff E(Z | F_{T-}) = 0 almost

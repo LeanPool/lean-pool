@@ -113,9 +113,6 @@ private theorem Phi_pos (x : ℝ) : 0 < Φ x := cdf_gaussianReal_pos 0 one_ne_ze
 
 private theorem Phi_lt_one (x : ℝ) : Φ x < 1 := cdf_gaussianReal_lt_one 0 one_ne_zero x
 
-private theorem tendsto_phi_atTop : Tendsto φ atTop (𝓝 0) :=
-  tendsto_gaussianPDFReal_zero_one_cocompact.mono_left atTop_le_cocompact
-
 private theorem four_mul_cdf_gaussianReal_mul_le_of_nonneg {x : ℝ} (hx : 0 ≤ x) :
     4 * (Φ x * (1 - Φ x)) ≤ √(2 * Real.pi) * φ x := by
   set c := √(2 * Real.pi) with hc
@@ -187,7 +184,7 @@ private theorem four_mul_cdf_gaussianReal_mul_le_of_nonneg {x : ℝ} (hx : 0 ≤
       rw [(hE t).deriv]
       exact mul_nonpos_of_nonneg_of_nonpos (phi_pos t).le (hneg t (Ioi_subset_Ici_self ht))
     have hlim : Tendsto E atTop (𝓝 0) := by
-      have := (tendsto_phi_atTop.const_mul c).sub
+      have := (tendsto_gaussianPDFReal_zero_one_atTop.const_mul c).sub
         (((tendsto_cdf_atTop (μ := gaussianReal 0 1)).mul
           ((tendsto_const_nhds (x := (1 : ℝ))).sub
             (tendsto_cdf_atTop (μ := gaussianReal 0 1)))).const_mul 4)

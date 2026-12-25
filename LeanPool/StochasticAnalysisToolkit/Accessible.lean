@@ -1,11 +1,12 @@
 /-
-Copyright (c) 2026 Michel Hua. All rights reserved.
+Copyright (c) 2026 C. Vuong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Michel Hua
+Authors: C. Vuong
 -/
 module
 
 public import LeanPool.StochasticAnalysisToolkit.PredictableTime
+import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
 
 /-!
 # Accessible and totally inaccessible stopping times (Jacod 1979, before Proposition 1.10)
@@ -100,20 +101,6 @@ variable [Preorder ι] [OrderBot ι] {𝓕 : Filtration ι m} {P : Measure Ω} {
 theorem isPredictableTime_top : IsPredictableTime 𝓕 (fun _ : Ω ↦ (⊤ : WithTop ι)) := by
   simp only [IsPredictableTime, WithTop.coe_lt_top, ofPred_true]
   exact @MeasurableSet.univ _ 𝓕.predictable
-
-omit [OrderBot ι] in
-/-- The restriction $`T_A`$ of a stopping time to `A ∈ 𝓕_T` is a stopping time:
-`{T_A ≤ i} = A ∩ {T ≤ i}`. A private copy of Tau Ceti main's `IsStoppingTime.piecewise_top`,
-which the pinned Tau Ceti does not have yet, until the next bump. -/
-private theorem isStoppingTime_piecewise_top (hT : IsStoppingTime 𝓕 T) {A : Set Ω}
-    [DecidablePred (· ∈ A)] (hA : MeasurableSet[hT.measurableSpace] A) :
-    IsStoppingTime 𝓕 (A.piecewise T fun _ ↦ ⊤) := by
-  intro i
-  have he : {ω | A.piecewise T (fun _ ↦ (⊤ : WithTop ι)) ω ≤ i} = A ∩ {ω | T ω ≤ i} := by
-    ext ω
-    by_cases hω : ω ∈ A <;> simp [hω]
-  rw [he]
-  exact hA.2 i
 
 /-- If `T_A` is totally inaccessible and `T_{A'ᶜ}` is accessible, with `A ⊆ {T < ∞}`, then
 `A \ A'` is `P`-null: on it the predictable times covering `T_{A'ᶜ}` meet `T_A`. -/
@@ -241,7 +228,7 @@ theorem IsStoppingTime.exists_totallyInaccessible_accessible [IsFiniteMeasure P]
   have hmem (ω : Ω) : ω ∈ A ↔ T ω ≠ ⊤ ∧ ω ∉ meetSet T S := by rw [hA_def]; rfl
   have hA : MeasurableSet[hT.measurableSpace] A := hA_def ▸ hT.measurableSet_ne_top'.diff hB
   refine ⟨A, hA, fun ω hω ↦ ((hmem ω).1 hω).1,
-    ⟨isStoppingTime_piecewise_top hT hA, fun R hR ↦ ?_⟩, S, hS, ?_⟩
+    ⟨TauCetiBackports.MeasureTheory.IsStoppingTime.piecewise_top hT hA, fun R hR ↦ ?_⟩, S, hS, ?_⟩
   · -- `{T_A = R < ∞}` is `A ∩ {T = R}`; adding `R` to the maximal family shows it is null.
     have hC : {ω | A.piecewise T (fun _ ↦ ⊤) ω = R ω ∧ A.piecewise T (fun _ ↦ ⊤) ω ≠ ⊤} =
         A ∩ {ω | T ω = R ω} := by
@@ -282,7 +269,8 @@ theorem IsStoppingTime.exists_isTotallyInaccessibleTime_isAccessibleTime [IsFini
       IsTotallyInaccessibleTime 𝓕 P (A.piecewise T fun _ ↦ ⊤) ∧
       IsAccessibleTime 𝓕 P (Aᶜ.piecewise T fun _ ↦ ⊤) := by
   obtain ⟨A, hA, hAT, hi, S, hS, hcov⟩ := hT.exists_totallyInaccessible_accessible (P := P)
-  refine ⟨A, hA, hAT, hi, isStoppingTime_piecewise_top hT hA.compl, S, hS,
+  refine ⟨A, hA, hAT, hi,
+    TauCetiBackports.MeasureTheory.IsStoppingTime.piecewise_top hT hA.compl, S, hS,
     Eventually.of_forall fun ω hω ↦ ?_⟩
   by_cases hωA : ω ∈ Aᶜ
   · rw [piecewise_eq_of_mem _ _ _ hωA] at hω ⊢
