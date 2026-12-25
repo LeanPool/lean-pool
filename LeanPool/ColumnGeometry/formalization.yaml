@@ -1,0 +1,107 @@
+version: v0.4
+project:
+  name: Column collisions and affine planes in binary codes of length 48
+  description: Consider an eight-dimensional binary linear code of length 48 with all nonzero weights
+    in {20, 24, 28}. At most four unordered pairs of distinct positions induce equal coordinate functionals,
+    and at least 67 words have weight 24. One full-support code attains both bounds. A second result
+    gives a sharp bound of six positions in the affine span described by agreement at three positions.
+    Repeated columns count with multiplicity. Both upper bounds allow zero columns.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.IT
+  - math.CO
+  msc2020:
+  - 94B05
+  - 05B25
+sources:
+- title: Prior Lean development for Sharp column collision and central weight bounds at length 48
+  type: other
+  relationship: adapts
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/1e3e96fdd80dfd161d61ff130e292514090de7be
+  authors:
+  - Ranbaixin
+  note: This standalone comparison project includes the substantive proofs. Its challenge states the
+    indicated results independently.
+- title: Prior Lean development for Six coordinate positions on an affine plane in the dual of a binary
+    code
+  type: other
+  relationship: adapts
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/6e2c84dce9f99568d4f141eb1df0441d2fa9ca23
+  authors:
+  - Ranbaixin
+  note: This standalone comparison project includes the substantive proofs. Its challenge states the
+    indicated results independently.
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: Mathematical derivations, Lean development, reproducible finite certificates and
+      preparation of this adaptation. The finite weight check uses groups of sixteen messages.
+  - method: agent
+    models:
+    - DeepSeek Flash
+    - MiMo V2.6 Flash
+    - MiMo V2.6 Pro
+    prompting_notes: Earlier project-level mathematical investigations and checks. No model output
+      is an axiom.
+  notes: OpenAI Codex wrote most of the Lean proofs and assisted with mathematical arguments, finite
+    certificates, verification, editing and the Lean Pool adaptation. Earlier DeepSeek Flash and MiMo
+    V2.6 Flash and Pro work concerned the wider project. No model output serves as an axiom.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: The source components underwent agent review and local kernel replay. This describes the two
+    source versions and does not certify their combined port. No external peer review is claimed.
+fidelity:
+  divergences: The two statements use the same submodule of binary words as in the original challenges.
+    A collision counts a pair of distinct positions, including a pair of zero columns if present. Full
+    support is required only for the witness in the first theorem. The second theorem describes the
+    affine span by agreement on the code at up to three occupied positions. It counts distinct positions
+    even when their coordinate functionals coincide. Neither the three positions nor the functionals
+    are required to be distinct. No classification of codes is claimed.
+status:
+  notes: The count excludes the separate challenge module. Each entry names an original compared result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.ColumnGeometry.collisionExtrema
+    sorry_count: 0
+  - declaration: LeanPool.ColumnGeometry.planeMaximum
+    sorry_count: 0
+related_formalizations:
+- name: Earlier standalone proof of the collision and central weight extrema
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/1e3e96fdd80dfd161d61ff130e292514090de7be
+  relationship: adapts
+  note: The earlier ExactChallenge and ExactSolution give the two extrema. This port uses their
+    packaged version and shares the common proofs with the plane theorem.
+- name: Earlier standalone proof of the affine plane bound
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/6e2c84dce9f99568d4f141eb1df0441d2fa9ca23
+  relationship: adapts
+  note: The earlier PlaneChallenge and PlaneSolution state and prove the six-position result.
+    This port uses their packaged version and counts positions with multiplicity.
+- name: Sharp column collision and central weight bounds at length 48
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/3934af210549baf2634fa865643a2f10c584e88f/results/p4
+  relationship: adapts
+  note: The MIT source at commit 3934af210549baf2634fa865643a2f10c584e88f supplies the statement and
+    proof.
+- name: Palomar registration of p4
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000131&version=1
+  relationship: other
+  note: This registration covers the original component only.
+- name: Six coordinate positions on an affine plane in the dual of a binary code
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/bebc54f8fbc8b26e5ab3e537dbdce712a244a63e/results/plane-six
+  relationship: adapts
+  note: The MIT source at commit bebc54f8fbc8b26e5ab3e537dbdce712a244a63e supplies the statement and
+    proof.
+- name: Palomar registration of plane-six
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000028&version=1
+  relationship: other
+  note: This registration covers the original component only.
