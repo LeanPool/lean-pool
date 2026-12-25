@@ -42,8 +42,6 @@ provenance_evidence: G. D. Partin directed the mathematical development and revi
 main_declarations:
 - LeanDirac.complete_dirac_derivation
 - LeanDirac.substrate_action_mode_to_free_dirac
-- LeanDirac.substrate_action
-- LeanDirac.substrate_action_variation
 - LeanDirac.substrate_transverse_action_compatibility
 - LeanDirac.periodic_modal_action_hessian
 - LeanDirac.cubical_vector_bivector_isometry
@@ -105,12 +103,6 @@ main_results:
     half, identifies the native tangent generator and bounds the finite C19 spatial remainder by 40
     times the fourth power of the radius. The continuum generator’s readout gives a vanishing covariant
     free Dirac residual.
-- declaration: LeanDirac.substrate_action
-  informal: Certifies chi0 = 19, kappa = 19, equal relative kinetic weight B = 1, the normalized sixth-power-plus-chi-spring
-    C19 action, and nonnegativity of its Hamiltonian.
-- declaration: LeanDirac.substrate_action_variation
-  informal: Derives directional first variations for every local, area, and chi-spring potential contribution
-    used by the substrate action.
 - declaration: LeanDirac.substrate_transverse_action_compatibility
   informal: Proves that the substrate action and first variation restrict exactly to the audited equal-metric
     tangent on the selected uniform-vacuum transverse family and finite-periodic tangent quotient;

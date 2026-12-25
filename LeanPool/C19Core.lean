@@ -67,6 +67,7 @@ module
 public import LeanPool.C19Core.Dynamics
 public import LeanPool.C19Core.Incident
 public import LeanPool.C19Core.C19Fourier
+public import LeanPool.C19Core.Extensions.CoarseGraining
 public import LeanPool.C19Core.V37Substrate
 public import LeanPool.C19Core.Reversal
 

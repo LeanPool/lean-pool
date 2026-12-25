@@ -92,8 +92,6 @@ status:
   main_results:
   - declaration: LeanDirac.complete_dirac_derivation
   - declaration: LeanDirac.substrate_action_mode_to_free_dirac
-  - declaration: LeanDirac.substrate_action
-  - declaration: LeanDirac.substrate_action_variation
   - declaration: LeanDirac.substrate_transverse_action_compatibility
   - declaration: LeanDirac.periodic_modal_action_hessian
   - declaration: LeanDirac.cubical_vector_bivector_isometry
