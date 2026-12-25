@@ -106,7 +106,7 @@ lemma measure_pos_of_evident_belief {P : Partition Ω}
 omit [IsProbabilityMeasure μ] in
 /-- A set of positive measure is nonempty. -/
 lemma nonempty_of_measure_pos {s : Set Ω} (h : 0 < μ s) : s.Nonempty :=
-  Set.ne_empty_iff_nonempty.mpr fun he ↦ by simp [he] at h
+  Set.ne_empty_iff_nonempty.mp fun he ↦ by simp [he] at h
 
 omit [IsProbabilityMeasure μ] in
 /-- If `A ⊆ P.belief μ p {ω | P.probabilityAt μ E ω = r}`, then probability equals r on A. -/
@@ -226,8 +226,9 @@ lemma core_bound.tsum_decomp_A {P : Partition Ω} (hP : P.Measurable)
     exact ⟨⟨s, hs⟩, hA, hωs⟩
   conv_lhs => rw [hUnion]
   exact measure_iUnion
-    (fun s t hst ↦ (P.property.pairwiseDisjoint s.property t.property (fun h ↦ hst (Subtype.ext h))).mono
-      inter_subset_right inter_subset_right)
+    (fun s t hst ↦
+      (P.property.pairwiseDisjoint s.property t.property (fun h ↦ hst (Subtype.ext h))).mono
+        inter_subset_right inter_subset_right)
     (fun s ↦ hA.inter (hP s.val s.property))
 
 lemma core_bound.abs_sub_div_le_of_mul {T q r b : ℝ} (hT : 0 < T)
@@ -296,8 +297,7 @@ lemma core_bound {P : Partition Ω} (hP : P.Measurable) (hP' : ∀ s ∈ P, μ s
     core_bound.tsum_decomp_A hP hP' (hE.inter hA)
   have hAtom : ∀ (s : P.val), 0 < μ (A ∩ s.val) →
       |(μ (E ∩ A ∩ s.val) / μ (A ∩ s.val)).toReal - r.toReal| ≤ 1 - p.toReal := fun s hAs ↦ by
-    obtain ⟨ω, hω⟩ : (A ∩ s.val).Nonempty :=
-      Set.ne_empty_iff_nonempty.mpr (fun h ↦ by simp [h] at hAs)
+    obtain ⟨ω, hω⟩ := nonempty_of_measure_pos hAs
     exact core_bound.atom_real_bound hP' hA s.property hAs
       (core_bound.atom_E_eq hP' hAR s.property hω) (core_bound.atom_evidence hP' hAev s.property hω)
   rw [ENNReal.toReal_div]
