@@ -1,12 +1,13 @@
 slug: c19-teleportation
 title: Teleportation algebra from cubical Bell readouts
 summary: A nonzero alternating record from one freely evolving C19 history supplies a normalized
-  pair. Four one-sided cubical rotations give a complete orthonormal basis. Contracting a spin input
-  with this basis gives four equal weights. A two-bit label suffices for exact recovery and one bit
-  cannot recover even the input line for all nonzero columns. Without the label the receiver matrix
-  is independent of a normalized input. Conditional rotations preserve arbitrary finite reference
-  correlations. The results concern joint coefficients and specified protocol operations. They do
-  not establish physical measurement outcomes or a communication mechanism.
+  pair. Four one-sided cubical rotations give a complete orthonormal basis. Contracting a spin
+  input with this basis gives four equal weights. For these four branches, a two-bit label
+  suffices for exact recovery, and a deterministic branch label allowing recovery of every
+  nonzero input line requires at least four values. Without the label the receiver matrix is
+  independent of a normalized input. Conditional rotations preserve arbitrary finite reference
+  correlations. The results concern joint coefficients and specified protocol operations. They
+  do not establish physical measurement outcomes or a communication mechanism.
 branch: mathematical physics
 entry_module: LeanPool.C19Teleportation
 authors:
@@ -46,8 +47,9 @@ main_results:
 - declaration: C19Teleportation.exact_recovery
   informal: Independent phases for the analyzer and the pair leave only a removable common phase.
 - declaration: C19Teleportation.line_capacity
-  informal: Any deterministic classical label permitting recovery of the complex line for every nonzero
-    input requires at least four values.
+  informal: For the matched Bell contraction, a deterministic encoding of the four branches
+    requires at least four labels if the decoder can recover every nonzero input line from the
+    label and receiver column.
 - declaration: C19Teleportation.decoupling
   informal: Without the label the joint reference and receiver matrix factors as the reference marginal
     times a maximally mixed spin.

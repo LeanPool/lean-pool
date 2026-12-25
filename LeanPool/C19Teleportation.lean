@@ -26,11 +26,12 @@ MSC: 81P45, 81P40
 /-
 A nonzero alternating record from one freely evolving C19 history supplies a normalized pair.
 Four one-sided cubical rotations give a complete orthonormal basis. Contracting a spin input
-with this basis gives four equal weights. A two-bit label suffices for exact recovery and one
-bit cannot recover even the input line for all nonzero columns. Without the label the receiver
-matrix is independent of a normalized input. Conditional rotations preserve arbitrary finite
-reference correlations. The results concern joint coefficients and specified protocol
-operations. They do not establish physical measurement outcomes or a communication mechanism.
+with this basis gives four equal weights. For these four branches, a two-bit label suffices for
+exact recovery, and a deterministic branch label allowing recovery of every nonzero input line
+requires at least four values. Without the label the receiver matrix is independent of a
+normalized input. Conditional rotations preserve arbitrary finite reference correlations. The
+results concern joint coefficients and specified protocol operations. They do not establish
+physical measurement outcomes or a communication mechanism.
 -/
 
 /-
