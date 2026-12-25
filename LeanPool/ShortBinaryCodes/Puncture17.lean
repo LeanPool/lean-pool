@@ -126,7 +126,7 @@ private theorem six (C : Space 17) (hd : ∀ x : C, x ≠ 0 → 5 ≤ wt x.val)
   have he (y : f.range) : 2 ∣ wt y.val := by
     obtain ⟨x,hx⟩ := LinearMap.mem_range.mp y.property
     rw [← hx]
-    exact even_of_sum _ (LinearMap.mem_ker.mp x.property)
+    exact even_of_sum x.val.val (show p x.val = 0 from x.property)
   have hm (y : f.range) (hy : y ≠ 0) : 6 ≤ wt y.val := by
     have a : 5 ≤ wt y.val := hd (j y) (fun h => hy (ji h))
     have b := he y
