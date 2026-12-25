@@ -61,6 +61,13 @@ public import LeanPool.StochasticAnalysisToolkit.LocalMartingale
 public import LeanPool.StochasticAnalysisToolkit.StoppingCharacterization
 public import LeanPool.StochasticAnalysisToolkit.OneJump
 public import LeanPool.StochasticAnalysisToolkit.PredictableProjectionMartingale
+public import LeanPool.StochasticAnalysisToolkit.Compensator
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessCompensatedIntegral
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessWatanabePoisson
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessHawkesHalfLineGeneral
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyRate
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessLevyItoJumps
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessClockInvertibility
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -1018,4 +1025,94 @@ public theorem problem_isStronglyPredictable_leftLim :
     ∀ {Ω : Type*} {m : MeasurableSpace Ω} {𝓕 : Filtration ℝ≥0 m} {X : ℝ≥0 → Ω → ℝ}
       (_hX : Adapted 𝓕 X) (_hc : ∀ ω, IsCadlag (X · ω)),
       IsStronglyPredictable 𝓕 fun t ω ↦ Function.leftLim (X · ω) t :=
+  sorry
+
+public theorem problem_isCompensator_iff :
+    ∀ {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m} {P : Measure Ω}
+      {A B : ℝ≥0 → Ω → ℝ} [IsFiniteMeasure P] (_hA : IsIncreasingProcess ℱ A)
+      (_hAl : LocallyStopped (IsIntegrableIncreasingProcess ℱ · P) ℱ A P)
+      (_hB : IsIncreasingProcess ℱ B)
+      (_hBl : LocallyStopped (IsIntegrableIncreasingProcess ℱ · P) ℱ B P),
+      IsCompensator ℱ A B P ↔ IsStronglyPredictable ℱ B ∧ A 0 =ᵐ[P] B 0 ∧
+        LocallyStopped (IsUniformlyIntegrableMartingale · ℱ P) ℱ (A - B) P :=
+  sorry
+
+public theorem problem_eLpNorm_compensatedL2Integral :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      {ℱ : Filtration ℝ≥0 mΩ} {ξ : Ω → Measure (ℝ≥0 × E)} {ν : Measure E}
+      {ψ : (ℝ≥0 × Ω) × E → ℝ≥0∞} [SigmaFinite ν] {H : (ℝ≥0 × Ω) × E → ℝ} [IsFiniteMeasure P]
+      (_h : MarkedPointProcess.HasRandomMeasureIntensity P ℱ ξ ν ψ)
+      (_hξ : MarkedPointProcess.IsAdaptedRandomMeasure P ℱ ξ)
+      (_hs : ∀ᵐ ω ∂P, MarkedPointProcess.IsTimeSimple (ξ ω))
+      (_hH : Measurable[ℱ.predictable.prod inferInstance] H)
+      (_hH2 : MemLp H 2 (MarkedPointProcess.compensatorMeasure P ν ψ)),
+      eLpNorm (MarkedPointProcess.compensatedL2Integral P ξ ν ψ H) 2 P =
+        eLpNorm H 2 (MarkedPointProcess.compensatorMeasure P ν ψ) :=
+  sorry
+
+public theorem problem_isPoissonRandomMeasure :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      {ℱ : Filtration ℝ≥0 mΩ} {ξ : Ω → Measure (ℝ≥0 × E)} {ν : Measure E}
+      [IsProbabilityMeasure P] [SigmaFinite ν]
+      (_h : MarkedPointProcess.HasRandomMeasureIntensity P ℱ ξ ν 1) (_hξ : Measurable ξ)
+      (_hint : ∀ᵐ ω ∂P, (ξ ω).IsIntegerValued)
+      (_hsimple : ∀ᵐ ω ∂P, ∀ t : ℝ≥0, ξ ω ({t} ×ˢ Set.univ) ≤ 1),
+      TauCeti.Probability.IsPoissonRandomMeasure P ξ (TauCeti.nnvolume.prod ν) :=
+  sorry
+
+public theorem problem_trim_iSup_mppLaw_hawkesFactor_mutuallySingular :
+    ∀ {E : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E] {ν : Measure E}
+      [IsFiniteMeasure ν] {μ : E → ℝ≥0∞} {h : ℝ≥0∞ × E × E → ℝ≥0∞} (z₀ : E)
+      (_hμ : Measurable μ) (_hh : Measurable h) (_hμfin : ∫⁻ z, μ z ∂ν ≠ ⊤)
+      (_hμpos : ∫⁻ z, μ z ∂ν ≠ 0) {c : ℝ≥0∞} (_hc : c < 1)
+      (_hhc : ∀ z', ∫⁻ q, h (q.1, q.2, z') ∂(MarkedPointProcess.ennvolume.prod ν) ≤ c)
+      (_hμtop : ∀ z, μ z ≠ ⊤) (_hhtop : ∀ q, h q ≠ ⊤)
+      [∀ n, IsMarkovKernel (MarkedPointProcess.girsanovKernel
+        (MarkedPointProcess.poissonMPPKernel ν z₀ n) (MarkedPointProcess.hawkesFactor μ h n))]
+      (_hnot : ¬ ((∀ᵐ z ∂ν, μ z = 1) ∧
+        ∀ᵐ z' ∂ν, ∫⁻ q, h (q.1, q.2, z') ∂(MarkedPointProcess.ennvolume.prod ν) = 0)),
+      (MarkedPointProcess.mppLaw (fun n => MarkedPointProcess.girsanovKernel
+          (MarkedPointProcess.poissonMPPKernel ν z₀ n) (MarkedPointProcess.hawkesFactor μ h n))
+          (Measure.dirac (0, z₀))).trim
+          (iSup_le (MarkedPointProcess.mppFiltrationNNReal
+            (MarkedPointProcess.measurable_seqTime (E := E))
+            MarkedPointProcess.measurable_seqMark).le) ⟂ₘ
+        (MarkedPointProcess.mppLaw (MarkedPointProcess.poissonMPPKernel ν z₀)
+          (Measure.dirac (0, z₀))).trim
+          (iSup_le (MarkedPointProcess.mppFiltrationNNReal
+            (MarkedPointProcess.measurable_seqTime (E := E))
+            MarkedPointProcess.measurable_seqMark).le) :=
+  sorry
+
+public theorem problem_iSup_mppIntensityEnergy_sub_eq_zero_iff :
+    ∀ {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] {P : Measure Ω}
+      {ν : Measure E} {𝓕 𝓖 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+      {a b : (ℝ≥0∞ × Ω) × E → ℝ≥0} [IsFiniteMeasure P] [IsFiniteMeasure ν]
+      (_hG : ∀ τ : ℝ, MarkedPointProcess.HasPredictableIntensity P 𝓖 T Z ν a τ)
+      (_hF : ∀ τ : ℝ, MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν b τ) (_hle : 𝓕 ≤ 𝓖)
+      (_hfin : ∀ S : ℝ, MarkedPointProcess.mppIntensityEnergy P ν S a ≠ ⊤),
+      ⨆ S : ℝ, MarkedPointProcess.mppIntensityEnergy P ν S a -
+          MarkedPointProcess.mppIntensityEnergy P ν S b = 0 ↔
+        ∀ S : ℝ, a =ᵐ[MarkedPointProcess.mppHorizonMeasure P ν S] b :=
+  sorry
+
+public theorem problem_hasIndepIncrements_levyJumpProcess :
+    ∀ {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {P : Measure Ω}
+      {N : Ω → Measure (ℝ≥0 × EuclideanSpace ℝ ι)} {ν : Measure (EuclideanSpace ℝ ι)}
+      [SigmaFinite ν]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N (TauCeti.nnvolume.prod ν))
+      (_hν : MarkedPointProcess.IsLevyMeasure ν),
+      HasIndepIncrements (MarkedPointProcess.levyJumpProcess P N ν) P :=
+  sorry
+
+public theorem problem_clockMarkInverse_clockMarkPath_of_mem :
+    ∀ {E : Type*} [MeasurableSpace E] {θ : (ℕ → ℝ≥0∞ × E) → ℝ≥0∞ ≃o ℝ≥0∞}
+      {g ginv : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → E}
+      (_hθ : ∀ t, Measurable[MarkedPointProcess.mppFiltration
+        (MarkedPointProcess.measurable_cutTime (E := E)) MarkedPointProcess.measurable_seqMark t]
+        fun ω => θ ω t)
+      (_hleft : ∀ n x (q : ℝ≥0∞ × E), ginv n (x, q.1, g n (x, q)) = q.2) (z₀ : E)
+      {ω : ℕ → ℝ≥0∞ × E} (_h1 : ω ∈ MarkedPointProcess.mppIncreasing MarkedPointProcess.seqTime)
+      (_h2 : MarkedPointProcess.seqTime 0 ω = 0),
+      MarkedPointProcess.clockMarkInverse θ ginv z₀ (MarkedPointProcess.clockMarkPath θ g ω) = ω :=
   sorry

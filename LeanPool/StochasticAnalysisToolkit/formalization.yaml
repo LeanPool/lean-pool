@@ -141,6 +141,25 @@ project:
     projections, and that two integrable increasing processes whose Doléans measures agree on the
     optional σ-algebra are indistinguishable. Results that need the predictable section theorem
     are not included.
+    Files on point processes with time-dependent random compensators define the compensator of an
+    increasing process in Jacod's dual form and prove its martingale characterisation (Theorem 1.38
+    of Jacod 1979, without the section theorem), and connect it with random measures whose
+    compensator has a predictable, unbounded intensity ψ(t, ω, z) dt ν(dz). In infinite activity (ν
+    σ-finite, atoms not enumerable in time) they build the L¹ and L² integrals against the
+    compensated measure with Itô's isometry, and prove Watanabe's characterisation of Poisson random
+    measures, the Girsanov density of a random predictable factor under an L¹ or a Hellinger bound
+    with Girsanov's theorem for it, the independent and stationary increments of the Lévy–Itô jump
+    part of a Poisson random measure, and the construction of self-exciting random measures, linear
+    Hawkes processes among them, as strong solutions of a Poisson thinning equation. For marked
+    point processes of finite activity they prove that an intensity in the natural filtration
+    determines the law, a non-explosion criterion, the existence of linear Hawkes laws, the
+    Hellinger criteria of Kabanov, Liptser and Shiryaev for unbounded random factors, that a
+    non-trivial subcritical Hawkes law is singular to the Poisson law on the whole half-line
+    although its density has mean one on every finite horizon, the relative entropy of a
+    Girsanov–Poisson law with an unbounded factor, the growth of the entropy of Hawkes laws with the
+    horizon, the entropy defect of two intensities of one process in nested filtrations, the change
+    of an intensity under an adapted clock and a change of marks, the natural filtration of the
+    time-changed process, and the pathwise inversion of one clock and a change of marks.
   authors:
   - Michel Hua
   - C. Vuong
@@ -157,6 +176,7 @@ classification:
   - 60G57
   - 60G07
   - 60G40
+  - 60G51
 sources:
 - title: Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung
   id: https://doi.org/10.1007/BF01218878
@@ -241,7 +261,8 @@ sources:
   relationship: formalizes
   authors:
   - Lasse Leskelä
-  note: The relative entropy of Poisson random measures of finite intensity.
+  note: The relative entropy of Poisson random measures of finite intensity, and the compensated
+    likelihood ratio of Theorem 4.4 for a random predictable factor in infinite activity.
 - title: A Course on Point Processes
   id: https://doi.org/10.1007/978-1-4613-9308-5
   relationship: formalizes
@@ -372,7 +393,7 @@ sources:
   - A. N. Shiryaev
   note: Equation (155) and Theorem 20 give the Hellinger criterion for multivariate point
     processes. Lean specializes its atomless case to marked Poisson laws and applies the
-    criterion in both directions for equivalence.
+    criterion in both directions for equivalence, also for unbounded random factors.
 - title: Absolute Continuity of Poisson Random Fields
   id: https://doi.org/10.2977/prims/1195170849
   relationship: background
@@ -445,7 +466,11 @@ sources:
     for the class M at announced times, and localised for M_loc; Theorem 1.23, the existence of
     the optional and predictable projections of bounded processes under the usual conditions (the
     predictable one at announced times), without their uniqueness. Results that need the
-    predictable section theorem 1.16 are not formalised.
+    predictable section theorem 1.16 are not formalised. From Chapter I also Theorem 1.38, the
+    equivalence of (i) and (ii) for increasing processes; from Chapter III, (3.63)–(3.71) and
+    Theorem 3.34(b), for absolutely continuous compensators; Theorem 7.31, 8.25–8.30, Theorem 8.35
+    and Corollary 8.37 for Girsanov densities and Hellinger criteria without time atoms; §X.1 for
+    time changes.
 - title: Asymptotic evaluation of certain Markov process expectations for large time, I
   id: https://doi.org/10.1002/cpa.3160280102
   relationship: formalizes
@@ -526,6 +551,66 @@ sources:
   - Philip E. Protter
   note: The change of variables formula for finite variation processes, in Chapter II. Lean treats
     paths in a Banach space with finitely many jumps and an integrable velocity.
+- title: On discontinuous additive functionals and Lévy measures of a Markov process
+  id: https://doi.org/10.4099/jjm1924.34.0_53
+  relationship: formalizes
+  authors:
+  - S. Watanabe
+  note: The martingale characterisation of Poisson processes, proved in Lean for integer-valued
+    random measures with compensator ds ⊗ ν and σ-finite ν, through Jacod 1979, Theorem 3.34(b).
+- title: The capacity of a channel of the Poisson type
+  id: https://doi.org/10.1137/1123013
+  relationship: background
+  authors:
+  - Yu. M. Kabanov
+  note: The mutual information E ∫ (λ log λ - λ̂ log λ̂) of a point process and its intensity in a
+    smaller filtration, the defect of the entropy criterion proved in Lean.
+- title: Stability of nonlinear Hawkes processes
+  id: https://doi.org/10.1214/aop/1065725193
+  relationship: background
+  authors:
+  - Pierre Brémaud
+  - Laurent Massoulié
+  note: The Poisson embedding of Hawkes processes. Lean builds self-exciting random measures, linear
+    Hawkes processes among them, by monotone Picard iteration of the thinning equation.
+- title: Simulation of nonhomogeneous Poisson processes by thinning
+  id: https://doi.org/10.1002/nav.3800260304
+  relationship: background
+  authors:
+  - P. A. W. Lewis
+  - G. S. Shedler
+  note: Thinning a Poisson random measure to a given intensity.
+- title: A cluster process representation of a self-exciting process
+  id: https://doi.org/10.2307/3212693
+  relationship: background
+  authors:
+  - Alan G. Hawkes
+  - David Oakes
+  note: The subcritical linear Hawkes process, whose law Lean shows to be singular to the Poisson
+    law on the whole half-line unless it is trivial.
+- title: Lévy Processes and Stochastic Calculus
+  id: https://doi.org/10.1017/CBO9780511809781
+  relationship: background
+  authors:
+  - David Applebaum
+  note: The Lévy–Itô decomposition, Section 2.4; Lean builds its jump part from a Poisson random
+    measure and proves independent and stationary increments.
+- title: Invertibility of functionals of the Poisson process and applications
+  id: https://arxiv.org/abs/2307.02887
+  relationship: background
+  authors:
+  - Laure Coutin
+  - Laurent Decreusefond
+  note: Left and right inverses of a time change of the Poisson process (Lemma 3.2, Theorems 3.3 and
+    3.4); Lean inverts one adapted clock and a change of marks path by path.
+- title: On the entropy rate of stationary point processes and its discrete approximation
+  id: https://doi.org/10.1007/BF00534210
+  relationship: background
+  authors:
+  - F. Papangelou
+  note: The entropy rate of stationary point processes; Lean proves that the entropy of a
+    non-trivial Hawkes law on [0, t] tends to infinity, with linear lower bounds, but not the
+    existence of the rate.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -634,6 +719,16 @@ status:
   - declaration: MeasureTheory.exists_isOptionalProjection
   - declaration: MeasureTheory.exists_isPredictableProjection
   - declaration: MeasureTheory.IsIntegrableIncreasingProcess.indist_of_doleansMeasure_optional_eq
+  - declaration: MeasureTheory.isCompensator_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.eLpNorm_compensatedL2Integral
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.isPoissonRandomMeasure
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.withDensity_girsanovHellingerDensity
+  - declaration: ProbabilityTheory.MarkedPointProcess.IsMPPLocallyFinite.girsanovKernel_poissonMPPKernel_absolutelyContinuous_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.trim_iSup_mppLaw_hawkesFactor_mutuallySingular
+  - declaration: ProbabilityTheory.MarkedPointProcess.iSup_mppIntensityEnergy_sub_eq_zero_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasIndepIncrements_levyJumpProcess
+  - declaration: ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasRandomMeasureIntensity_thinningSolution_hawkes
+  - declaration: ProbabilityTheory.MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem
 automation:
   methods:
   - method: other
