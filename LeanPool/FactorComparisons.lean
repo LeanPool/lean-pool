@@ -8,6 +8,7 @@ module
 public import LeanPool.FactorComparisons.BinarySolution
 public import LeanPool.FactorComparisons.FactorOrder
 public import LeanPool.FactorComparisons.FactorialSolution
+public import LeanPool.FactorComparisons.Palette
 public import LeanPool.FactorComparisons.Solution
 
 /-!
@@ -18,7 +19,8 @@ Authors: Ranbaixin
 Status: verified
 Main declarations: `FactorBound.factor_upper`, `FactorBound.factorial_lower`,
   `FactorBound.binary_lower`, `FactorBound.Unanimity.lcm_lower`,
-  `FactorBound.Unanimity.phase_lower`, `FactorBound.above_landau`
+  `FactorBound.Unanimity.phase_lower`, `FactorBound.above_landau`, `FactorBound.Many.partitions`,
+  `FactorBound.Many.rows`, `FactorBound.many_factorials`, `FactorBound.Many.palette`
 Tags: automata-theory, automatic-sequences, state-complexity, factor-equality
 MSC: 68Q45, 68R15
 -/
@@ -26,8 +28,9 @@ MSC: 68Q45, 68R15
 /-
 The source listed above supplies the fixed-base results. The partition bound and
 the earlier two lower bounds come from separate snapshots of the same repository.
-The project card links each result to its proof. The formalization metadata gives
-all three source versions and their respective Palomar registrations.
+A fourth snapshot supplies the bounds from transversal partitions. The project
+card links each result to its proof. The three Palomar records in the metadata
+cover only the earlier snapshots.
 -/
 
 /-

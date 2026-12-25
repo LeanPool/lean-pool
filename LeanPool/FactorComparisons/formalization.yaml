@@ -3,10 +3,11 @@ project:
   name: State bounds for comparing factors of automatic sequences
   description: A comparator reads two starting positions and their common length on synchronized
     tracks, most significant digit first. For an m-state generator in base k ≥ 2, a total comparator
-    with m^4 (2m)^(8m) states suffices. The five lower bounds allow partial deterministic comparators.
-    They cover a growing radix, binary inputs and fixed radices. For every fixed k and m ≥ 2, one
-    generator with at most m states forces at least m² comparator states and strictly more than
-    the order of every permutation of m letters.
+    with m^4 (2m)^(8m) states suffices. The lower bounds allow partial deterministic comparators.
+    For fixed k and m ≥ 2, one generator with at most m states forces at least m² comparator states
+    and more than the order of every permutation of m letters. With a growing base, distinct transversal
+    partitions give a lower bound that reaches (t!)^l for l permuted rows of width t and one fixed
+    row.
   authors:
   - Ranbaixin
   responsible_maintainers:
@@ -26,7 +27,7 @@ sources:
   relationship: adapts
   note: Section 6, Open Problem 3 motivates the comparison of two factors. These bounds concern
     padded, synchronized, most-significant-digit-first inputs. The optimal fixed-base order is outside
-    the scope of the six theorems.
+    the scope of the ten theorems.
   authors:
   - Delaram Moradi
   - Narad Rampersad
@@ -49,6 +50,16 @@ sources:
   relationship: background
   note: Section 1.1 describes the maximum order using cycle lengths and a prime-power budget. The
     cost reduction is proved in Lean here.
+- title: Self-Verifying Predicates in Büchi Arithmetic
+  type: other
+  id: https://arxiv.org/abs/2507.19717
+  authors:
+  - Mazen Khodier
+  - Luke Schaeffer
+  - Jeffrey Shallit
+  relationship: background
+  note: Section 4 concerns output-sensitive construction. We count comparator states in terms of
+    generator states, with no algorithmic running-time claim.
 automation:
   methods:
   - method: agent
@@ -70,11 +81,14 @@ fidelity:
   divergences: The upper bound uses a total comparator. For every lower bound a missing transition
     rejects. Empty words and leading zeros are allowed. The factorial construction varies the base.
     Permutation orders are expressed by least common multiples of cycle lengths. Shared inputs and
-    the residue lemmas are represented once.
+    the residue lemmas are represented once. For transversal partitions the base grows with the
+    partition count. The counting bound allows unused colours. The partitions and palette
+    statements take the same decision procedure for equality on the row type as an explicit
+    argument. The predicate and the quantified domain are unchanged.
 status:
-  notes: The six results come from three separate MIT-licensed snapshots. The exercise file lies
-    outside the proof library. The theorems make no claim of optimal generator size or construction
-    time.
+  notes: The ten results come from four MIT-licensed snapshots. The exercise file lies outside the
+    proof library. The theorems make no claim of optimal generator size, optimal asymptotics or
+    construction time.
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
@@ -89,6 +103,14 @@ status:
   - declaration: FactorBound.Unanimity.phase_lower
     sorry_count: 0
   - declaration: FactorBound.above_landau
+    sorry_count: 0
+  - declaration: FactorBound.Many.partitions
+    sorry_count: 0
+  - declaration: FactorBound.Many.rows
+    sorry_count: 0
+  - declaration: FactorBound.many_factorials
+    sorry_count: 0
+  - declaration: FactorBound.Many.palette
     sorry_count: 0
 related_formalizations:
 - name: A partition bound for factor equality in automatic sequences
@@ -117,3 +139,9 @@ related_formalizations:
   id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000163&version=1
   relationship: other
   note: This record covers only the original version at commit 54d9b85026a03c31fe3311bbf34faae5fda00fd1.
+- name: Transversal partitions force large factor-equality automata
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette
+  relationship: adapts
+  note: The four transversal partition bounds reuse the input semantics, permutation enumeration
+    and partial-comparator lemmas from the earlier factorial construction. The three registration
+    links cover the earlier snapshots only.
