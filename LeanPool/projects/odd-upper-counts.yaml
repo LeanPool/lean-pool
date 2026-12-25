@@ -1,0 +1,40 @@
+slug: odd-upper-counts
+title: Counting set families with odd upper counts
+entry_module: LeanPool.OddUpperCounts
+authors:
+- Sinity
+source:
+  title: Counting set families with odd upper counts
+  url: https://hexagonmath.org/2612.05298
+  github_repo: Sinity/odd-upper-counts
+  commit: 44faf9429560934a0b9da9d4d3d084a6e453fd2c
+  announcement_url: https://github.com/Sinity/open-math-agents/commit/196637e3372b7196d9a908702126dd8269d5923c
+  announcement_date: '2026-12-20T20:23:34Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Sinity directed the project. The upstream metadata credits OpenAI Codex
+  with developing the mathematics and Lean proof and credits Claude Fable 5.2 with reviewing
+  an earlier mathematical argument. The family definition credits zarnab222-dev.
+summary: The base-two logarithm of the count of set families on an n-element ground set in
+  which each member belongs to an odd number of members by inclusion, counting itself,
+  divided by 2ⁿ tends to log₂(3/2). The proof uses binary incidence matrices between
+  consecutive Boolean layers and qualitative influence estimates for monotone lattice laws.
+branch: combinatorics
+main_declarations:
+- OMA.solution
+main_results:
+- declaration: OMA.solution
+  informal: Let F(n) count the families of subsets of an n-element set in which every member
+    is contained in an odd number of members, including itself. Then log₂(F(n)) / 2ⁿ
+    converges to log₂(3/2).
+  source_ref: 'Counting set families with odd upper counts, proof at 44faf9429560934a0b9da9d4d3d084a6e453fd2c;
+    MathOverflow 420184, update asking for the limiting constant.'
+tags:
+- asymptotic-enumeration
+- boolean-lattices
+- combinatorics
+- influences
+msc:
+- 05A16
+- 05D05
