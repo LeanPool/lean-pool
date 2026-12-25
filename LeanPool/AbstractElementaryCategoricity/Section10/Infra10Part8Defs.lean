@@ -267,7 +267,7 @@ theorem StableDiagram.fiber_le_of_same {K : AbstractElementaryClass.{u}} (SD : S
     intro i hi
     exact (SD.preserves_atomic hα hM hN hMc hNc _ _ hs (Sum.inl i) (Sum.inl i0)).mpr hi
   · push Not at hy
-    have : IsEmpty {i : ι // cB i = y} := ⟨fun i => hy i.1 i.2⟩
+    have : IsEmpty {i : ι // cB i = y} := ⟨fun i => hy i.val i.property⟩
     rw [Cardinal.mk_eq_zero]
     exact zero_le
 

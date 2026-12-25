@@ -81,10 +81,10 @@ theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       have hι : Nonempty ι := ⟨⟨∅, hL.empty_mem⟩⟩
       have : Fintype ι := Fintype.ofFinite ι
       obtain ⟨i, -, hi⟩ := Finset.exists_max_image (Finset.univ : Finset ι)
-        (fun s => A.kappa s.1) Finset.univ_nonempty
-      have hle : ∀ s, s ∈ L → A.kappa s ≤ A.kappa i.1 := fun s hs =>
+        (fun s => A.kappa s.val) Finset.univ_nonempty
+      have hle : ∀ s, s ∈ L → A.kappa s ≤ A.kappa i.val := fun s hs =>
         hi ⟨s, hs⟩ (Finset.mem_univ _)
-      have hγm : γ ≤ A.kappa i.1 := A.lower i.1 i.2
+      have hγm : γ ≤ A.kappa i.val := A.lower i.val i.property
       have hbelowLift : ∀ {n' : ℕ} {L' : Set (Finset (Fin n'))} (hL' : Admissible n' L')
           (A' : CardinalAssignment n' L' γ)
           (X' Y' : GeometricSystem K n' L') (PX' : X'.IsPointed D) (PY' : Y'.IsPointed D)
@@ -98,24 +98,24 @@ theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         have hι' : Nonempty ι' := ⟨⟨∅, hL'.empty_mem⟩⟩
         have : Fintype ι' := Fintype.ofFinite ι'
         obtain ⟨j, -, hj⟩ := Finset.exists_max_image (Finset.univ : Finset ι')
-          (fun s => A'.kappa s.1) Finset.univ_nonempty
-        have hlej : ∀ s, s ∈ L' → A'.kappa s ≤ A'.kappa j.1 := fun s hs =>
+          (fun s => A'.kappa s.val) Finset.univ_nonempty
+        have hlej : ∀ s, s ∈ L' → A'.kappa s ≤ A'.kappa j.val := fun s hs =>
           hj ⟨s, hs⟩ (Finset.mem_univ _)
-        have hmρ : A'.kappa j.1 < ρ := hbelow j.1 j.2
-        have hγj : γ ≤ A'.kappa j.1 := A'.lower j.1 j.2
-        by_cases hjeq : A'.kappa j.1 = γ
+        have hmρ : A'.kappa j.val < ρ := hbelow j.val j.property
+        have hγj : γ ≤ A'.kappa j.val := A'.lower j.val j.property
+        by_cases hjeq : A'.kappa j.val = γ
         · exact hbase hL' A' (fun s hs =>
             le_antisymm (by simpa [hjeq] using hlej s hs) (A'.lower s hs))
             X' Y' PX' PY' hassign' h' hpt'
-        · have hγlt : γ < A'.kappa j.1 := lt_of_le_of_ne hγj (fun h => hjeq h.symm)
-          exact (IH (A'.kappa j.1) hmρ hγj).2 hL' A' X' Y' PX' PY' hassign' hlej h' hpt'
-      by_cases hsmall : A.kappa i.1 < ρ
+        · have hγlt : γ < A'.kappa j.val := lt_of_le_of_ne hγj (fun h => hjeq h.symm)
+          exact (IH (A'.kappa j.val) hmρ hγj).2 hL' A' X' Y' PX' PY' hassign' hlej h' hpt'
+      by_cases hsmall : A.kappa i.val < ρ
       · exact hbelowLift hL A X Y PX PY hassign
           (fun s hs => (hle s hs).trans_lt hsmall) h hpt
-      · have hEq : A.kappa i.1 = ρ := le_antisymm (hmax i.1 i.2) (le_of_not_gt hsmall)
+      · have hEq : A.kappa i.val = ρ := le_antisymm (hmax i.val i.property) (le_of_not_gt hsmall)
         by_cases hgt : γ < ρ
         · exact infra_14_3_step K D hD hγ hls0 hγ0 hγΔ hγbasis hγinact hgt hbelowLift hL A X Y
-            PX PY hassign hmax ⟨i.1, i.2, hEq⟩ h hpt
+            PX PY hassign hmax ⟨i.val, i.property, hEq⟩ h hpt
         · have hργ' : ρ = γ := le_antisymm (le_of_not_gt hgt) hργ
           exact hbase hL A (fun s hs =>
             le_antisymm ((hmax s hs).trans hργ'.le) (A.lower s hs)) X Y PX PY hassign h hpt
@@ -124,11 +124,11 @@ theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have hι : Nonempty ι := ⟨⟨∅, hL.empty_mem⟩⟩
   have : Fintype ι := Fintype.ofFinite ι
   obtain ⟨i, -, hi⟩ := Finset.exists_max_image (Finset.univ : Finset ι)
-    (fun s => A.kappa s.1) Finset.univ_nonempty
-  have hle : ∀ s, s ∈ L → A.kappa s ≤ A.kappa i.1 := fun s hs =>
+    (fun s => A.kappa s.val) Finset.univ_nonempty
+  have hle : ∀ s, s ∈ L → A.kappa s ≤ A.kappa i.val := fun s hs =>
     hi ⟨s, hs⟩ (Finset.mem_univ _)
-  have hγm : γ ≤ A.kappa i.1 := A.lower i.1 i.2
-  exact (hlift (A.kappa i.1) hγm).2 hL A X Y PX PY hassign hle h hpt
+  have hγm : γ ≤ A.kappa i.val := A.lower i.val i.property
+  exact (hlift (A.kappa i.val) hγm).2 hL A X Y PX PY hassign hle h hpt
 
 end
 end AEC

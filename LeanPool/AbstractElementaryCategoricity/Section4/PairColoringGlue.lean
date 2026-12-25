@@ -121,7 +121,7 @@ noncomputable def pairDescentColor {C ι : Type u} [LinearOrder C] [WellFoundedL
     [LinearOrder ι] (u : ι → C → Ordinal.{u})
     (hdesc : ∀ ⦃i j : ι⦄, i < j → ∃ c : C, u j c < u i c)
     (s : {t : Finset ι // t.card = 2}) : C :=
-  firstDescentCoord u (hdesc (orderedPairOfCardTwo_fst_lt_snd s.1 s.2))
+  firstDescentCoord u (hdesc (orderedPairOfCardTwo_fst_lt_snd s.val s.property))
 
 theorem pairDescentColor_of_lt {C ι : Type u} [LinearOrder C] [WellFoundedLT C]
     [LinearOrder ι] (u : ι → C → Ordinal.{u})

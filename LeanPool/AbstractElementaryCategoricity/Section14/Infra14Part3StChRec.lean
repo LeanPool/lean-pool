@@ -34,28 +34,30 @@ open Cardinal
 theorem infra_14_3_st_ch_rec {J : Type u} [LinearOrder J] [WellFoundedLT J] {σ : Type v}
     (Q : ∀ i : J, ({j // j < i} → σ) → σ → Prop)
     (step : ∀ i (c : {j // j < i} → σ),
-      (∀ x : {j // j < i}, Q x.1 (fun y => c ⟨y.1, y.2.trans x.2⟩) (c x)) → ∃ b, Q i c b) :
-    ∃ F : J → σ, ∀ i, Q i (fun j => F j.1) (F i) := by
+      (∀ x : {j // j < i},
+        Q x.val (fun y => c ⟨y.val, y.property.trans x.property⟩) (c x)) → ∃ b, Q i c b) :
+    ∃ F : J → σ, ∀ i, Q i (fun j => F j.val) (F i) := by
   classical
   rcases isEmpty_or_nonempty J with hJ | hJ
   · exact ⟨fun i => isEmptyElim i, fun i => isEmptyElim i⟩
   obtain ⟨i0, -, hi0⟩ := (wellFounded_lt (α := J)).has_min Set.univ
     ⟨Classical.arbitrary J, trivial⟩
-  have : IsEmpty {j // j < i0} := ⟨fun x => hi0 x.1 trivial x.2⟩
+  have : IsEmpty {j // j < i0} := ⟨fun x => hi0 x.val trivial x.property⟩
   have : Nonempty σ := ⟨Classical.choose (step i0 isEmptyElim (fun x => isEmptyElim x))⟩
   let G : ∀ i : J, (∀ j : J, j < i → σ) → σ := fun i r =>
-    if h : ∀ x : {j // j < i}, Q x.1 (fun y => r y.1 (y.2.trans x.2)) (r x.1 x.2) then
-      Classical.choose (step i (fun x => r x.1 x.2) h)
+    if h : ∀ x : {j // j < i},
+        Q x.val (fun y => r y.val (y.property.trans x.property)) (r x.val x.property) then
+      Classical.choose (step i (fun x => r x.val x.property) h)
     else Classical.arbitrary σ
   let F : J → σ := (wellFounded_lt (α := J)).fix G
   have hF : ∀ i, F i = G i (fun j _ => F j) := fun i => (wellFounded_lt (α := J)).fix_eq G i
   refine ⟨F, fun i => (wellFounded_lt (α := J)).induction (C := fun i => Q i (fun j =>
-    F j.1) (F i)) i ?_⟩
+    F j.val) (F i)) i ?_⟩
   intro i ih
-  have h : ∀ x : {j // j < i}, Q x.1 (fun y => F y.1) (F x.1) := fun x => ih x.1 x.2
+  have h : ∀ x : {j // j < i}, Q x.val (fun y => F y.val) (F x.val) := fun x => ih x.val x.property
   rw [hF i]
   simp only [G, h, implies_true, ↓reduceDIte]
-  exact Classical.choose_spec (step i (fun x => F x.1) h)
+  exact Classical.choose_spec (step i (fun x => F x.val) h)
 
 end
 end AEC

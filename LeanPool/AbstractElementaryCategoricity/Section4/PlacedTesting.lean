@@ -342,14 +342,14 @@ theorem exists_embedding {v w : LowerSet ↥F.T → Ordinal.{u}} (W : Layout F v
   have hIex : ∀ i : W.I, ∃ i' : W'.I,
       (∀ t, W.ιT t = W.e i → W'.e i' = W'.ιT t) ∧
       (∀ (h : W.e i ∉ Set.range W.ιT) (c : LowerSet ↥F.T)
-        (hc : OrderAmalgam.cut W.ιT (W.e i) = c), i' = (ψ c ⟨i, h, hc⟩).1) := by
+        (hc : OrderAmalgam.cut W.ιT (W.e i) = c), i' = (ψ c ⟨i, h, hc⟩).val) := by
     intro i
     by_cases h : W.e i ∈ Set.range W.ιT
     · obtain ⟨t, ht⟩ := h
       obtain ⟨i', hi'⟩ := (W'.base_iff t).mpr ((W.base_iff t).mp ⟨i, ht.symm⟩)
       refine ⟨i', fun t' ht' => ?_, fun h' => absurd ⟨t, ht⟩ h'⟩
       rw [hi', W.ιT.injective (ht'.trans ht.symm)]
-    · refine ⟨(ψ _ ⟨i, h, rfl⟩).1, fun t ht => absurd ⟨t, ht⟩ h, fun h' c hc => ?_⟩
+    · refine ⟨(ψ _ ⟨i, h, rfl⟩).val, fun t ht => absurd ⟨t, ht⟩ h, fun h' c hc => ?_⟩
       subst hc
       rfl
   choose hI hI_T hI_N using hIex
@@ -357,7 +357,7 @@ theorem exists_embedding {v w : LowerSet ↥F.T → Ordinal.{u}} (W : Layout F v
       OrderAmalgam.cut W'.ιT (W'.e (hI i)) = OrderAmalgam.cut W.ιT (W.e i) := by
     intro i h
     rw [hI_N i h _ rfl]
-    exact (ψ _ ⟨i, h, rfl⟩).2
+    exact (ψ _ ⟨i, h, rfl⟩).property
   -- the map of the joint orders
   have hLex : ∀ x : W.L, ∃ y : W'.L,
       (∀ t, W.ιT t = x → y = W'.ιT t) ∧ (∀ i, W.e i = x → y = W'.e (hI i)) := by
@@ -527,14 +527,14 @@ theorem exists_frozenData {lab : Type u} {arity : lab → ℕ} (hσinf : aleph0 
     exact hα
   let k : ↥(tupleSupport z ∪ tupleSupport z') ≃ ↥(Set.range j₀) :=
     Equiv.ofInjective j₀ j₀.injective
-  let ιfun : ↥(Set.range j₀) → L := fun t => (k.symm t).1
+  let ιfun : ↥(Set.range j₀) → L := fun t => (k.symm t).val
   have ιinj : Function.Injective ιfun := fun a b h => k.symm.injective (Subtype.ext h)
   let ordT : LinearOrder ↥(Set.range j₀) := LinearOrder.lift' ιfun ιinj
   let ιT : ↥(Set.range j₀) ↪o L := ⟨⟨ιfun, ιinj⟩, Iff.rfl⟩
   have hrange : ∀ x, x ∈ tupleSupport z ∪ tupleSupport z' → x ∈ Set.range ιT := by
     intro x hx
     refine ⟨k ⟨x, hx⟩, ?_⟩
-    change (k.symm (k ⟨x, hx⟩)).1 = x
+    change (k.symm (k ⟨x, hx⟩)).val = x
     rw [Equiv.symm_apply_apply]
   let ε : α ≃ ↥(Set.range a₀) := Equiv.ofInjective a₀ a₀.injective
   have hz : ∀ a, termSupport (z a) ⊆ Set.range ιT := fun a x hx =>

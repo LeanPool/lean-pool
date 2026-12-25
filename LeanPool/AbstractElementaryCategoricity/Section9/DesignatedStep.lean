@@ -98,7 +98,7 @@ theorem DesignatedC.general {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {J Kf 
   classical
   let β₁ := {q : β × P // p q.1 = Sum.inr q.2}
   have hβ₁ : #β₁ < μ := by
-    refine (Cardinal.mk_le_of_injective (f := fun q : β₁ => q.1.1) ?_).trans_lt hβ
+    refine (Cardinal.mk_le_of_injective (f := fun q : β₁ => q.val.1) ?_).trans_lt hβ
     rintro ⟨⟨b, x⟩, hx⟩ ⟨⟨b', x'⟩, hx'⟩ hbb
     dsimp only at hbb hx hx'
     subst hbb
@@ -108,20 +108,20 @@ theorem DesignatedC.general {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {J Kf 
   have hsum : #(α ⊕ β₁) < μ := by
     rw [mk_sum, lift_id, lift_id]
     exact add_lt_of_lt hμinf hα hβ₁
-  have h := hC (fun q : β₁ => q.1.2) hβ₁
+  have h := hC (fun q : β₁ => q.val.2) hβ₁
   let φ : β → α ⊕ β₁ := fun b =>
     match hb : p b with
     | Sum.inl a => Sum.inl a
     | Sum.inr x => Sum.inr ⟨(b, x), hb⟩
   have h' := diagEq_comp_map φ _ _ hsum hβ h
-  have e1 : (fun b => Sum.elim d (fun q : β₁ => pJ q.1.2) (φ b)) =
+  have e1 : (fun b => Sum.elim d (fun q : β₁ => pJ q.val.2) (φ b)) =
       fun b => Sum.elim d pJ (p b) := by
     funext b
     dsimp only [φ]
     split
     · next a hb => exact (congrArg (Sum.elim d pJ) hb).symm
     · next x hb => exact (congrArg (Sum.elim d pJ) hb).symm
-  have e2 : (fun b => Sum.elim d' (fun q : β₁ => pK q.1.2) (φ b)) =
+  have e2 : (fun b => Sum.elim d' (fun q : β₁ => pK q.val.2) (φ b)) =
       fun b => Sum.elim d' pK (p b) := by
     funext b
     dsimp only [φ]
@@ -272,14 +272,14 @@ private theorem designated_comparison_of_bounded_tests
       (∀ t ∈ Y, Designated (designatedParts fs 𝒱) κ t) → #Y ≤ g σ →
       N.natRel.AgreeOnTerms Ps P' Y := by
     intro Y hY hYcard β₀ par hpar
-    have hex : ∀ t : ↥Y, ∃ p : P, N.occ hμ I hI (rep₂ p) = N.occ hμ I hI t.1 := by
+    have hex : ∀ t : ↥Y, ∃ p : P, N.occ hμ I hI (rep₂ p) = N.occ hμ I hI t.val := by
       intro t
-      obtain ⟨Q, hQ, hl, -⟩ := hY t.1 t.2
+      obtain ⟨Q, hQ, hl, -⟩ := hY t.val t.property
       rw [Set.mem_singleton_iff.mp hQ] at hl
-      have hl' : t.1.label.1 ∈ 𝒱 := hl
-      obtain ⟨x, hx⟩ := (W.isStructIso_bijective J Jp θJ hθJ t.1.label.1).2
-        (N.occ hμ I hI t.1).2
-      obtain ⟨p, hp⟩ := hcov ⟨t.1.label.1, x⟩ hl'
+      have hl' : t.val.label.1 ∈ 𝒱 := hl
+      obtain ⟨x, hx⟩ := (W.isStructIso_bijective J Jp θJ hθJ t.val.label.1).2
+        (N.occ hμ I hI t.val).2
+      obtain ⟨p, hp⟩ := hcov ⟨t.val.label.1, x⟩ hl'
       refine ⟨p, ?_⟩
       change N.occ hμ I hI (repP (θJ.mapOcc (pJ p))) = _
       rw [hrepP, hp]
@@ -295,12 +295,12 @@ private theorem designated_comparison_of_bounded_tests
       refine N.natDiag_congr_occ hμ hI Ps.f _ _ fun i => ?_
       rcases i with a | t
       · exact Or.inl rfl
-      · exact Or.inr ⟨t.1, rep₂ (pY t), rfl, rfl, (hpY t).symm⟩
+      · exact Or.inr ⟨t.val, rep₂ (pY t), rfl, rfl, (hpY t).symm⟩
     have c2 : N.NatDiag (P'.joint (fun t => rep₂ (pY t))) (P'.joint (Subtype.val : ↥Y → _)) := by
       refine N.natDiag_congr_occ hμ hI P'.f _ _ fun i => ?_
       rcases i with a | t
       · exact Or.inl rfl
-      · exact Or.inr ⟨rep₂ (pY t), t.1, rfl, rfl, hpY t⟩
+      · exact Or.inr ⟨rep₂ (pY t), t.val, rfl, rfl, hpY t⟩
     have base : N.NatDiag (Ps.joint (Subtype.val : ↥Y → _)) (P'.joint (Subtype.val : ↥Y → _)) :=
       N.natDiag_trans _ _ _ c1 (N.natDiag_trans _ _ _ h2
         (N.natDiag_trans _ _ _ (N.natDiag_symm _ _ h1) c2))

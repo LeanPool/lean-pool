@@ -79,7 +79,7 @@ lemma Cut.upper_up {α : Type v} [LinearOrder α] (c : Cut α) {x y : α}
 /-- The greatest index at which a nonzero element of `Gamma` has a nonzero coefficient. -/
 noncomputable def gammaRank (g : Gamma δ) (hg : g ≠ 0) : OrdIndex δ :=
   (ofColex g).support.max' (by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hempty
     exact hg (ofColex.injective (support_eq_empty.mp hempty)))
 
@@ -137,7 +137,7 @@ lemma coeffZ_basisZN_ne {α i : OrdIndex δ} {n : ℤ} (h : i ≠ α) : coeffZ (
   simp [basisZN, coeffZ, ofColex_toColex, single_eq_of_ne h]
 
 lemma coeffZ_sub (a b : Gamma δ) (i : OrdIndex δ) : coeffZ (a - b) i = coeffZ a i - coeffZ b i := by
-  simp [coeffZ, sub_eq_add_neg, Finsupp.add_apply]
+  simp [coeffZ, sub_eq_add_neg]
 
 /-- Replace the coefficient at one index while preserving all other coefficients. -/
 noncomputable def withCoeff (x : Gamma δ) (α : OrdIndex δ) (n : ℤ) : Gamma δ :=

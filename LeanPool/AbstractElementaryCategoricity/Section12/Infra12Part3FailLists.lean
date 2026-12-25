@@ -48,44 +48,44 @@ theorem infra_12_3_fail_lists (K : AbstractElementaryClass.{u}) (SD : StableDiag
     {μ : Cardinal.{u}} (hXc : Model.card (X.vertex Finset.univ) = μ)
     (hYc : Model.card (Y.vertex Finset.univ) = μ) (hls : SD.t (ls K) ≤ μ)
     {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
-      (X.vertex s.1).carrier) (hfail : ¬ h.JointDiagramAt SD occ) :
+      (X.vertex s.val).carrier) (hfail : ¬ h.JointDiagramAt SD occ) :
     ∃ (αf β : Type u) (f : αf → ((X.lowerLayer hL).vertex Finset.univ).carrier)
       (tf : β → {s : Finset (Fin m) // s ≠ Finset.univ})
-      (d : ∀ j, ((X.upperLayer hL hQ).vertex (tf j).1).carrier) (σ : Cardinal.{u}),
+      (d : ∀ j, ((X.upperLayer hL hQ).vertex (tf j).val).carrier) (σ : Cardinal.{u}),
       aleph0 ≤ σ ∧ σ < μ ∧ #αf ≤ σ ∧ #β ≤ σ ∧
       TopListsDiffer SD (X.upperLayer hL hQ) (Y.upperLayer hL hQ)
         (topTestList _ (fun a => X.layerMap hL hQ Finset.univ (f a)) tf d)
         (topTestList _ (fun a => Y.layerMap hL hQ Finset.univ (h.splitLower hL Finset.univ (f
           a))) tf
-          (fun j => (h.splitUpper hL hQ).onFace _ (tf j).2 (d j))) := by
+          (fun j => (h.splitUpper hL hQ).onFace _ (tf j).property (d j))) := by
   classical
   unfold PrescribedBoundaryIso.JointDiagramAt at hfail
   push Not at hfail
   obtain ⟨σ, hσ, hσinf, hX', hY', hns⟩ := hfail
-  let p : α → Prop := fun i => Fin.last m ∉ (occ i).1.1
+  let p : α → Prop := fun i => Fin.last m ∉ (occ i).1.val
   let E : {i // p i} ⊕ {i // ¬ p i} ≃ α := Equiv.sumCompl p
-  have hsub_c : ∀ i : {i // p i}, (occ i.1).1.1 ⊆ castUp m Finset.univ := fun i x hx => by
+  have hsub_c : ∀ i : {i // p i}, (occ i.val).1.val ⊆ castUp m Finset.univ := fun i x hx => by
     induction x using Fin.lastCases with
-    | last => exact absurd hx i.2
+    | last => exact absurd hx i.property
     | cast j => exact Finset.mem_map_of_mem _ (Finset.mem_univ j)
   have hsub_w : ∀ j : {i // ¬ p i},
-      (occ j.1).1.1 ⊆ withLast m (toOld m (occ j.1).1.1) := fun j x hx => by
+      (occ j.val).1.val ⊆ withLast m (toOld m (occ j.val).1.val) := fun j x hx => by
     induction x using Fin.lastCases with
     | last => exact last_mem_withLast m _
     | cast i => exact Finset.mem_insert_of_mem (Finset.mem_map_of_mem _ (mem_toOld.mpr hx))
-  have hne : ∀ j : {i // ¬ p i}, toOld m (occ j.1).1.1 ≠ Finset.univ := fun j heq =>
-    (occ j.1).1.2 (by
+  have hne : ∀ j : {i // ¬ p i}, toOld m (occ j.val).1.val ≠ Finset.univ := fun j heq =>
+    (occ j.val).1.property (by
       apply Finset.eq_univ_of_forall
       intro x
       induction x using Fin.lastCases with
-      | last => exact not_not.mp j.2
+      | last => exact not_not.mp j.property
       | cast i => exact mem_toOld.mp (by rw [heq]; exact Finset.mem_univ i))
   let f : {i // p i} → ((X.lowerLayer hL).vertex Finset.univ).carrier :=
-    fun i => X.le (hsub_c i) (occ i.1).2
+    fun i => X.le (hsub_c i) (occ i.val).2
   let tf : {i // ¬ p i} → {s : Finset (Fin m) // s ≠ Finset.univ} :=
-    fun j => ⟨toOld m (occ j.1).1.1, hne j⟩
-  let d : ∀ j, ((X.upperLayer hL hQ).vertex (tf j).1).carrier :=
-    fun j => X.le (hsub_w j) (occ j.1).2
+    fun j => ⟨toOld m (occ j.val).1.val, hne j⟩
+  let d : ∀ j, ((X.upperLayer hL hQ).vertex (tf j).val).carrier :=
+    fun j => X.le (hsub_w j) (occ j.val).2
   have hαf : #{i // p i} ≤ σ := (Cardinal.mk_subtype_le _).trans hσ
   have hβ : #{i // ¬ p i} ≤ σ := (Cardinal.mk_subtype_le _).trans hσ
   have hsum : #({i // p i} ⊕ {i // ¬ p i}) ≤ σ := by rw [Cardinal.mk_congr E]; exact hσ
@@ -121,14 +121,15 @@ theorem infra_12_3_fail_lists (K : AbstractElementaryClass.{u}) (SD : StableDiag
   have hys : ∀ c, Y.le (Finset.subset_univ _)
       (topTestList (Y.upperLayer hL hQ)
         (fun a => Y.layerMap hL hQ Finset.univ (h.splitLower hL Finset.univ (f a))) tf
-        (fun j => (h.splitUpper hL hQ).onFace _ (tf j).2 (d j)) c) =
-      Y.le (Finset.subset_univ _) (h.onFace (occ (E c)).1.1 (occ (E c)).1.2 (occ (E c)).2) := by
+        (fun j => (h.splitUpper hL hQ).onFace _ (tf j).property (d j)) c) =
+      Y.le (Finset.subset_univ _)
+        (h.onFace (occ (E c)).1.val (occ (E c)).1.property (occ (E c)).2) := by
     rintro (i | j)
     · change Y.le _ (Y.le _ (h.onFace _ _ (X.le _ _))) = _
-      rw [hcomm _ _ (occ i.1).1.2]
+      rw [hcomm _ _ (occ i.val).1.property]
       exact l3 _ _ _ _ _
     · change Y.le _ (Y.le _ (h.onFace _ _ (X.le _ _))) = _
-      rw [hcomm _ _ (occ j.1).1.2]
+      rw [hcomm _ _ (occ j.val).1.property]
       exact l3 _ _ _ _ _
   have B := SD.of_strong hsum (X.inK _) (X.inK _) h0 hX' _ _ (X.le (Finset.subset_univ _)) hσinf
     (X.le_strong _) hxs

@@ -111,7 +111,7 @@ theorem infra_85_requested_stage [CategoricalUnbounded K]
     | none =>
       have hlen : #D.bIdx < D.μ := by
         have : Finite D.bIdx := Finite.of_equiv _ (D.realEq.trans (P.arity _ _)).symm
-        exact (lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ D.hμ)
+        exact (mk_lt_aleph0 _).trans_le (W.eligible_infinite _ D.hμ)
       let g := (U.legX i).comp j
       have hg := W.comp _ _ (U.legX_arrow i) hj
       have hm : SameGaloisType (asTuple D.incl D.incl_arrow D.b)

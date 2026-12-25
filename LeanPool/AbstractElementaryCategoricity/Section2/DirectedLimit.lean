@@ -339,8 +339,7 @@ lemma directLimit_of_countable (K : AbstractElementaryClass.{u}) (S : DirectedSy
     intro i
     obtain ⟨n, hn⟩ := henum i
     refine ⟨n, ?_⟩
-    rw [← hn]
-    exact cofinalSeq_enum_le S enum n
+    rw [← hn]; exact cofinalSeq_enum_le S enum n
   let stage : Index S → ℕ := fun i => Nat.find (hcof i)
   have hstage : ∀ i, i ≤ seq (stage i) := fun i => Nat.find_spec (hcof i)
   have hstage_min : ∀ i n, i ≤ seq n → stage i ≤ n := fun i n h => Nat.find_min' (hcof i) h
@@ -755,8 +754,7 @@ private theorem directLimit_of_cofinal_subsystems (K : AbstractElementaryClass.{
       (fun a => (stageSpec j hj).2.1 (into hi hj hij.le a)) ?_
     intro a b hab
     have hab' : (stageSys j hj).rel (into hi hj hij.le a) (into hi hj hij.le b) := by
-      dsimp [into, stageSys, subsystem]
-      exact hab
+      dsimp [into, stageSys, subsystem]; exact hab
     exact (stageLim j hj).compat hab'
   let step (i j : _root_.Ordinal) (hi : i < δ) (hj : j < δ) (hij : i < j) :
       Language.Embedding K.τ (stageLim i hi).obj.carrier (stageLim j hj).obj.carrier :=
@@ -773,8 +771,7 @@ private theorem directLimit_of_cofinal_subsystems (K : AbstractElementaryClass.{
       (hij : i < j) (hjk : j < k) :
       (step j k hj hk hjk).comp (step i j hi hj hij) =
         step i k hi hk (hij.trans hjk) := by
-    apply limit_ext (stageLim i hi)
-    intro a
+    apply limit_ext (stageLim i hi); intro a
     refine (Language.Embedding.comp_assoc _ _ _).trans ?_
     refine (congrArg (step j k hj hk hjk).comp (step_spec i j hi hj hij a)).trans ?_
     exact (step_spec j k hj hk hjk (into hi hj hij.le a)).trans
@@ -804,8 +801,7 @@ private theorem directLimit_of_cofinal_subsystems (K : AbstractElementaryClass.{
           (stageLim k hk).canon (into hi hk hlt.le ⟨a, ha⟩) x := hS
       rw [hS'] at hW
       exact hW.symm
-    · subst heq
-      rfl
+    · subst heq; rfl
   let L := algebraicLimit T
   let stageOrd (a : Index T) := (stageOf a).1
   have stageOrd_lt (a : Index T) : stageOrd a < δ := (stageOf a).2.val.down
@@ -825,16 +821,14 @@ private theorem directLimit_of_cofinal_subsystems (K : AbstractElementaryClass.{
     have hidx : into hi hk (le_max_left i (stageOrd a)) ⟨a, ha⟩ =
         into (stageOrd_lt a) hk (le_max_right i (stageOrd a)) ⟨a, mem_stage a⟩ :=
       Subtype.ext rfl
-    simp only [φ]
-    rw [h1]
+    simp only [φ]; rw [h1]
     have htr := canon_transport (stageLim k hk) hidx x
     have hmp := eqMp_id (congrArg (fun t => ((stageSys k hk).obj t).carrier) hidx) x
     rw [hmp] at htr
     rw [← congrArg (W.incl k hk) htr]
     exact h2.symm
   have φcompat {a b : Index T} (hab : a ≤ b) : (φ b).comp (T.map hab) = φ a := by
-    ext x
-    let k := max (stageOrd a) (stageOrd b)
+    ext x; let k := max (stageOrd a) (stageOrd b)
     have hk : k < δ := max_lt (stageOrd_lt a) (stageOrd_lt b)
     have hφa := through a (stageOrd a) (stageOrd_lt a) (mem_stage a) x
     have hφb := through b (stageOrd b) (stageOrd_lt b) (mem_stage b) (T.map hab x)
@@ -845,8 +839,7 @@ private theorem directLimit_of_cofinal_subsystems (K : AbstractElementaryClass.{
     have habk : (stageSys k hk).rel
         (into (stageOrd_lt a) hk (le_max_left _ _) ⟨a, mem_stage a⟩)
         (into (stageOrd_lt b) hk (le_max_right _ _) ⟨b, mem_stage b⟩) := by
-      dsimp [into, stageSys, subsystem]
-      exact hab
+      dsimp [into, stageSys, subsystem]; exact hab
     have hcan := congrFun (congrArg DFunLike.coe ((stageLim k hk).compat habk)) x
     have hcan' : (stageLim k hk).canon
           (into (stageOrd_lt b) hk (le_max_right _ _) ⟨b, mem_stage b⟩) (T.map hab x) =
@@ -885,8 +878,7 @@ private theorem directLimit_of_cofinal_subsystems (K : AbstractElementaryClass.{
       ((stageSpec (stageOrd a) (stageOrd_lt a)).2.1 ⟨a, mem_stage a⟩)
       (hWstrong (stageOrd a) (stageOrd_lt a))
   have hfac (a : Index T) : L.canon a = eLim.symm.toEmbedding.comp (φ a) := by
-    ext x
-    change L.canon a x = eLim.symm (φ a x)
+    ext x; change L.canon a x = eLim.symm (φ a x)
     exact ((eLim.left_inv (L.canon a x)).symm.trans (congrArg eLim.symm (hlift a x)))
   have hcan (a : Index T) : K.Strong (L.canon a) := by
     rw [hfac a]
@@ -917,16 +909,14 @@ private theorem directLimit_of_cofinal_subsystems (K : AbstractElementaryClass.{
     hN psi_strong psi_comp
   refine ⟨fW.comp eLim.toEmbedding, ?_, ?_⟩
   · exact K.strong_trans eLim.toEmbedding fW (strong_of_equiv K eLim hmemL) hfW
-  · intro a
-    ext x
+  · intro a; ext x
     have hlim : eLim (L.canon a x) = φ a x := by
       simp only [eLim]
       exact hlift a x
     have hthrough : φ a x =
         W.incl (stageOrd a) (stageOrd_lt a)
           ((stageLim (stageOrd a) (stageOrd_lt a)).canon ⟨a, mem_stage a⟩ x) := by
-      dsimp [φ]
-      rfl
+      dsimp [φ]; rfl
     have hincl := congrFun (congrArg DFunLike.coe
       (hfWincl (stageOrd a) (stageOrd_lt a)))
       ((stageLim (stageOrd a) (stageOrd_lt a)).canon ⟨a, mem_stage a⟩ x)
@@ -1005,7 +995,8 @@ lemma directLimit_in_class (K : AbstractElementaryClass.{u}) (S : DirectedSystem
                   simpa [f, hx, hy] using hxy
                 injection h' with hval
                 exact Subtype.ext (congrArg (fun z : Set.Iio p => (z : α)) hval)
-              · have h' : (Sum.inl ⟨x.val, hx⟩ : Set.Iio p ⊕ PUnit.{u + 1}) = Sum.inr PUnit.unit := by
+              · have h' : (Sum.inl ⟨x.val, hx⟩ : Set.Iio p ⊕ PUnit.{u + 1}) =
+                    Sum.inr PUnit.unit := by
                   simp [f, hx, hy] at hxy
                 cases h'
             · by_cases hy : y.val < p
@@ -1013,8 +1004,10 @@ lemma directLimit_in_class (K : AbstractElementaryClass.{u}) (S : DirectedSystem
                     Sum.inl ⟨y.val, hy⟩ := by
                   simp [f, hx, hy] at hxy
                 cases h'
-              · have hxeq : x.val = p := (lt_or_eq_of_le (Set.mem_ofPred.mp x.property)).resolve_left hx
-                have hyeq : y.val = p := (lt_or_eq_of_le (Set.mem_ofPred.mp y.property)).resolve_left hy
+              · have hxeq : x.val = p :=
+                  (lt_or_eq_of_le (Set.mem_ofPred.mp x.property)).resolve_left hx
+                have hyeq : y.val = p :=
+                  (lt_or_eq_of_le (Set.mem_ofPred.mp y.property)).resolve_left hy
                 exact Subtype.ext (hxeq.trans hyeq.symm)
           have hle : Cardinal.mk {x : α | x ≤ p} ≤ Cardinal.mk (Set.Iio p) + 1 := by
             have hsum : Cardinal.mk (Set.Iio p ⊕ PUnit.{u + 1}) =

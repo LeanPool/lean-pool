@@ -79,18 +79,19 @@ theorem extend {m : ℕ} (X Y : N.Obj m) (h : BoundaryMap K (N.faces X) (N.faces
   have hv : ∀ (i : N.idx X) (hi : IsProper (N.occ X i).1), (N.occ Y (f i hi)).1 = (N.occ X i).1 :=
     fun i hi => congrArg Sigma.fst (hf i hi).2
   let F : (N.ch.C m).ProperMarkIdx X → (N.ch.C m).ProperMarkIdx Y := fun i =>
-    ⟨f i.1 i.2, show IsProper (N.occ Y (f i.1 i.2)).1 from (hv i.1 i.2).symm ▸ i.2⟩
+    ⟨f i.val i.property,
+      show IsProper (N.occ Y (f i.val i.property)).1 from (hv i.val i.property).symm ▸ i.property⟩
   have hinj : Function.Injective F := by
     intro i i' hii
-    have he : f i.1 i.2 = f i'.1 i'.2 := congrArg Subtype.val hii
+    have he : f i.val i.property = f i'.val i'.property := congrArg Subtype.val hii
     apply Subtype.ext
     apply mark_ext X
-    · rw [← hv i.1 i.2, ← hv i'.1 i'.2, he]
-    · rw [← (hf i.1 i.2).1, ← (hf i'.1 i'.2).1, he]
+    · rw [← hv i.val i.property, ← hv i'.val i'.property, he]
+    · rw [← (hf i.val i.property).1, ← (hf i'.val i'.property).1, he]
   have hsurj : Function.Surjective F := by
     intro j
-    obtain ⟨i, hk, hvi⟩ := h2 j.1 j.2
-    have hi : IsProper (N.occ X i).1 := hvi ▸ j.2
+    obtain ⟨i, hk, hvi⟩ := h2 j.val j.property
+    have hi : IsProper (N.occ X i).1 := hvi ▸ j.property
     refine ⟨⟨i, hi⟩, Subtype.ext ?_⟩
     apply mark_ext Y
     · exact (hv i hi).trans hvi
@@ -98,9 +99,10 @@ theorem extend {m : ℕ} (X Y : N.Obj m) (h : BoundaryMap K (N.faces X) (N.faces
   let σ := Equiv.ofBijective F ⟨hinj, hsurj⟩
   have hpm : h.PreservesMarks (N.ch.C m) := by
     refine ⟨σ, fun i => ⟨?_, ?_⟩⟩
-    · exact CubeChain.lab_eq_of_kind m Y X _ _ (ULift.ext (hv i.1 i.2)) (hf i.1 i.2).1
+    · exact CubeChain.lab_eq_of_kind m Y X _ _ (ULift.ext (hv i.val i.property))
+        (hf i.val i.property).1
     · apply CubeScheme.occOf_injective
-      exact (hf i.1 i.2).2.symm
+      exact (hf i.val i.property).2.symm
   obtain ⟨e, hse, hagree⟩ := N.exact m X Y h hiso hpm
   obtain ⟨hperm, hbij⟩ := ((N.ch.marked m).componentwiseIso X Y e).1 hse
   obtain ⟨-, σ', hσ'⟩ := ((N.ch.marked m).arrows X Y e).1 hperm

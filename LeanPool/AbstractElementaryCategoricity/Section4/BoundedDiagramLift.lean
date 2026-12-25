@@ -279,13 +279,13 @@ theorem agreeOn_of_lifts [CategoricalUnbounded K] {P P' : Placement E.lab E.arit
   have h2 := hP' hYcard (Subtype.val : ↥Y → (E.obj I).carrier) hjY hBc hJc'
   have h3 := D.trans hjY _ hB _ hJc hBc hJc' _ _ _ (D.symm hjY hB _ hBc hJc _ _ h1) h2
   have h4 : SameNaturalDiagram K E D ρ hjY
-      (P.joint (fun y : ↥Y => supportTermOf E y.1))
-      (P'.joint (fun y : ↥Y => supportTermOf E y.1)) :=
+      (P.joint (fun y : ↥Y => supportTermOf E y.val))
+      (P'.joint (fun y : ↥Y => supportTermOf E y.val)) :=
     sameNaturalDiagram_of_same_realize hρinf P.f P'.f _ _ hJc hJc' _ _ h3
   have h5 := h4.relevel hρinf hτ hj
     (Sum.map id (Set.rangeFactorization (fun b => E.realize (par b))))
   have e1 : ∀ Q : Placement E.lab E.arity I α, SameNaturalDiagram K E D τ hj (Q.joint par)
-      (fun c => Q.joint (fun y : ↥Y => supportTermOf E y.1)
+      (fun c => Q.joint (fun y : ↥Y => supportTermOf E y.val)
         (Sum.map id (Set.rangeFactorization (fun b => E.realize (par b))) c)) := by
     intro Q
     refine sameNaturalDiagram_of_realize_eq _ _ ?_

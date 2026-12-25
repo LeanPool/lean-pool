@@ -49,7 +49,7 @@ theorem infra_78_marginal_general_level (P : SingleModelData K) :
   intro μ hμ X p θ hfin hθ hθμ
   have hel : μ ∈ P.eligible := Tail.mem (infra_78_closedTail_tail P) hμ
   have hlt : ℵ₀ < μ := P.aleph0_lt hel
-  have hidx0 : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
+  have hidx0 : #p.idx ≤ ℵ₀ := (Cardinal.mk_lt_aleph0 p.idx).le
   obtain ⟨host, incl, hincl, val, h12⟩ :=
     infra_612_exists_level_copy p (hidx0.trans (P.aleph0_le hel))
   let p' : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_78_closedTail_tail P) hμ) X :=

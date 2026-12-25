@@ -41,14 +41,14 @@ theorem infra_11_12_ch_include (K : AbstractElementaryClass.{u}) (S : SystemShap
     (hR : ∀ s hs, #(R s hs) ≤ κ) :
     ∃ b : GLSubext Gd sf f, a.Le b ∧ complementTotal b.extra ≤ κ ∧
       ∀ s hs y, y ∈ R s hs → ∃ x, b.h.onVertex s x = y := by
-  have hι : #(Σ s : {s : Finset (Fin n) // s ∈ L}, ↥(R s.1 s.2)) ≤ κ := by
+  have hι : #(Σ s : {s : Finset (Fin n) // s ∈ L}, ↥(R s.val s.property)) ≤ κ := by
     have := complementTotal_le_of_forall R hκ hR
     unfold complementTotal at this
     rwa [Cardinal.lift_id] at this
   obtain ⟨U', sg', hsg', sh', hsh', g', h', extra', hsub', hcov, htot'⟩ :=
     hbd μ hμ a.U Y a.sh a.hsh a.h a.sub.2.2.1
-      (fun c : Σ s : {s : Finset (Fin n) // s ∈ L}, ↥(R s.1 s.2) =>
-        (⟨c.1.1, c.2.1⟩ : Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier))
+      (fun c : Σ s : {s : Finset (Fin n) // s ∈ L}, ↥(R s.val s.property) =>
+        (⟨c.1.val, c.2.val⟩ : Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier))
       (hι.trans_lt hκμ)
   obtain ⟨hc1, hc2, hc3, hc4, hc5, hc6⟩ := hsub'
   obtain ⟨ha1, ha2, ha3, ha4, ha5, ha6⟩ := a.sub

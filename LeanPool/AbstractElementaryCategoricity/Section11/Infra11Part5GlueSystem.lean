@@ -98,7 +98,7 @@ theorem strong_subtype {M N : Model K.τ} (g : Language.Embedding K.τ M.carrier
   have heq : S.subtype = g.comp e.symm.toEmbedding := by
     ext y
     have h1 : g' (e.symm y) = y := e.apply_symm_apply y
-    calc S.subtype y = (g' (e.symm y) : S).1 := by rw [h1]; rfl
+    calc S.subtype y = (g' (e.symm y) : S).val := by rw [h1]; rfl
       _ = _ := rfl
   rw [heq]
   exact K.strong_trans _ _ (strong_of_equiv K e.symm hmem) hg
@@ -124,7 +124,8 @@ theorem mem_R {t : Finset (Fin (n + 1))} {y : (Y.vertex (toOld n t)).carrier} :
   unfold R
   split_ifs with h
   · simp [h]
-  · simp [h, Language.Hom.mem_range]
+  · change (∃ x, (f.onVertex (toOld n t)).toHom x = y) ↔ _
+    simp [h]
 
 /-- The glued vertex. -/
 abbrev V (t : Finset (Fin (n + 1))) : Model K.τ := subModel (Y.vertex (toOld n t)) (R f t)
@@ -141,7 +142,7 @@ noncomputable def le' {s t : Finset (Fin (n + 1))} (h : s ⊆ t) :
     Language.Embedding K.τ (V f s).carrier (V f t).carrier :=
   Language.Embedding.codRestrict (R f t) ((Y.le (toOld_mono h)).comp (R f s).subtype) (by
     intro c
-    rcases (mem_R f).mp c.2 with hl | ⟨x, hx⟩
+    rcases (mem_R f).mp c.property with hl | ⟨x, hx⟩
     · exact (mem_R f).mpr (Or.inl (h hl))
     · refine (mem_R f).mpr (Or.inr ⟨X.le (toOld_mono h) x, ?_⟩)
       rw [comm_apply, hx]; rfl)
@@ -266,7 +267,7 @@ theorem indep_castUp (s : Finset (Fin n)) (S : Set (X.vertex s).carrier) :
     (glued f hL hQ hQu C).indep (castUp n s) (a0 f s '' S) ↔ X.indep s S := by
   change Y.indep _ (Subtype.val '' (a0 f s '' S)) ↔ _
   rw [Set.image_image,
-    show (fun x => (a0 f s x).1) = (fun x => Y.le (le_of_eq (toOld_castUp s).symm)
+    show (fun x => (a0 f s x).val) = (fun x => Y.le (le_of_eq (toOld_castUp s).symm)
       (f.onVertex s x)) from rfl, ← Set.image_image (Y.le _),
     indep_transport Y (toOld_castUp s).symm, ← f.indep_image]
 
@@ -274,7 +275,7 @@ theorem indep_withLast (s : Finset (Fin n)) (S : Set (Y.vertex s).carrier) :
     (glued f hL hQ hQu C).indep (withLast n s) (b0 f s '' S) ↔ Y.indep s S := by
   change Y.indep _ (Subtype.val '' (b0 f s '' S)) ↔ _
   rw [Set.image_image,
-    show (fun x => (b0 f s x).1) = Y.le (le_of_eq (toOld_withLast s).symm) from rfl,
+    show (fun x => (b0 f s x).val) = Y.le (le_of_eq (toOld_withLast s).symm) from rfl,
     indep_transport Y (toOld_withLast s).symm]
 
 theorem lower_castUp (s : Finset (Fin n)) :
@@ -289,7 +290,7 @@ theorem lower_castUp (s : Finset (Fin n)) :
     obtain ⟨p, hp, hpz⟩ := hz
     have hus : toOld n u ⊆ s := (toOld_mono hut).trans (le_of_eq (toOld_castUp s))
     refine ⟨X.le hus p, ⟨toOld n u, toOld_mem hQ hu, hus, p, hp, rfl⟩, Subtype.ext ?_⟩
-    change Y.le _ (f.onVertex s (X.le hus p)) = Y.le _ z.1
+    change Y.le _ (f.onVertex s (X.le hus p)) = Y.le _ z.val
     rw [← hpz, comm_apply, le_le]
   · rintro ⟨x, ⟨u', hu', hus, p, hp, rfl⟩, rfl⟩
     refine ⟨castUp n u', castUp_mem_extendFamily hu', castUp_mono hus, a0 f u' p, ?_, ?_⟩
@@ -307,13 +308,13 @@ theorem lower_withLast (hC : IsPieceExtension f C)
   constructor
   · rintro ⟨u, hu, hut, z, hz, rfl⟩
     have hus : toOld n u ⊆ s := (toOld_mono hut).trans (le_of_eq (toOld_withLast s))
-    have hq : z.1 ∈ Y.piece (toOld n u) (toOld_mem hQ hu) := by
+    have hq : z.val ∈ Y.piece (toOld n u) (toOld_mem hQ hu) := by
       unfold gPiece at hz
       split_ifs at hz with hl
       · rw [← (hC _ _).2]; exact Or.inr hz
       · exact f.extends_piece _ _ hz
-    refine ⟨Y.le hus z.1, ⟨toOld n u, toOld_mem hQ hu, hus, z.1, hq, rfl⟩, Subtype.ext ?_⟩
-    change Y.le _ (Y.le hus z.1) = Y.le _ z.1
+    refine ⟨Y.le hus z.val, ⟨toOld n u, toOld_mem hQ hu, hus, z.val, hq, rfl⟩, Subtype.ext ?_⟩
+    change Y.le _ (Y.le hus z.val) = Y.le _ z.val
     rw [le_le]
   · rintro ⟨x, ⟨u', hu', hus, q, hq, rfl⟩, rfl⟩
     rw [← (hC u' hu').2] at hq

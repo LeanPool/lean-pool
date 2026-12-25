@@ -37,7 +37,7 @@ theorem infra_12_5_freeze_card {J₀ L : Type u} [LinearOrder J₀] [LinearOrder
     #(TiledTesting.frozenSet e S) ≤ max (max #S #J₀) aleph0 := by
   classical
   let f : J₀ ⊕ ({p : Σ i, H i // TiledTesting.Exc e S p} × ℚ) → TiledOrder J₀ H :=
-    Sum.elim (fun a => toLex (Sum.inl a)) (fun pq => TiledTesting.fib pq.1.1.1 pq.1.1.2 pq.2)
+    Sum.elim (fun a => toLex (Sum.inl a)) (fun pq => TiledTesting.fib pq.1.val.1 pq.1.val.2 pq.2)
   have hsub : {x | TiledTesting.InFrozen e S x} ⊆ Set.range f := by
     intro x hx
     rcases hxx : ofLex x with a | p

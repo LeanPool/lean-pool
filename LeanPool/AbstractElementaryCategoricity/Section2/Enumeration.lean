@@ -82,7 +82,8 @@ theorem slot_card (K : AbstractElementaryClass.{u}) (n : ℕ) :
         ULift.up (Classical.choose e.property)) <| by
         intro e₁ e₂ h
         apply Subtype.ext
-        have hidx : Classical.choose e₁.property = Classical.choose e₂.property := ULift.up_injective h
+        have hidx : Classical.choose e₁.property = Classical.choose e₂.property :=
+          ULift.up_injective h
         rw [Classical.choose_spec e₁.property, Classical.choose_spec e₂.property, hidx]
     rw [mk_uLift, mk_fin, lift_natCast] at hle
     exact hle

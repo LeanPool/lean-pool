@@ -541,8 +541,7 @@ theorem infra_73_alt2
       IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf (Equiv.refl uIdx) ∧
       ¬ IsTiedFree f q qB eB := by
   classical
-  let F := infra73Family seq
-  let α := (uIdx ⊕ cIdx) ⊕ (seq.κIndex × q.idx)
+  let F := infra73Family seq; let α := (uIdx ⊕ cIdx) ⊕ (seq.κIndex × q.idx)
   let alignQ : α → Occurrence K oneVertexShape (P.scheme.asSystem q.hν q.host) :=
     alignJoint e (typeJoint (p := q) F)
   let alignQ' : α → Occurrence K oneVertexShape (P.scheme.asSystem q'.hν q'.host) :=
@@ -556,10 +555,8 @@ theorem infra_73_alt2
   have hcQ'src : Model.card q'.host.model = μ := by simpa [hq'ν] using q'.host.card
   let Q : P.scheme.Object μ hμ := SMObject.ofModel q.host.model q.host.mem hcQsrc
   let B : P.scheme.Object μ hμ := SMObject.ofModel q'.host.model q'.host.mem hcQ'src
-  let eQ : q.host.model.carrier ≃[K.τ] Q.model.carrier :=
-    SMObject.ofModelEquiv q.host.model q.host.mem hcQsrc
-  let eBtr : q'.host.model.carrier ≃[K.τ] B.model.carrier :=
-    SMObject.ofModelEquiv q'.host.model q'.host.mem hcQ'src
+  let eQ := SMObject.ofModelEquiv q.host.model q.host.mem hcQsrc
+  let eBtr := SMObject.ofModelEquiv q'.host.model q'.host.mem hcQ'src
   have hSameHost : P.D.SameD q.host.model q'.host.model
       (fun i => q.host.val (alignQ i)) (fun i => q'.host.val (alignQ' i)) :=
     (SingleModelData.diagramEq_iff_sameD (P := P) q.hν q'.hν q.host q'.host
@@ -591,23 +588,18 @@ theorem infra_73_alt2
       idx := q'.idx
       val := fun i => B.occ (eBtr (q'.host.val (q'.val i))) }
   have hφValue (i : α) : φ.onVertex (xsQ i).1 (xsQ i).2 = eBtr (q'.host.val (alignQ' i)) := by
-    have hvalue := congrArg B.val (hφ i)
-    change eBtr (q'.host.val (alignQ' i)) =
+    have hvalue := congrArg B.val (hφ i); change eBtr (q'.host.val (alignQ' i)) =
       φ.onVertex (xsQ i).1 (xsQ i).2 at hvalue
     exact hvalue.symm
-  have hφTuple (k : uIdx ⊕ cIdx) :
-      φ.onVertex (xsQ (Sum.inl k)).1 (xsQ (Sum.inl k)).2 =
+  have hφTuple (k : uIdx ⊕ cIdx) : φ.onVertex (xsQ (Sum.inl k)).1 (xsQ (Sum.inl k)).2 =
         eBtr (q'.host.val (q'.val (e'.symm k))) := hφValue (Sum.inl k)
-  have hφFam (j : seq.κIndex × q.idx) :
-      φ.onVertex (xsQ (Sum.inr j)).1 (xsQ (Sum.inr j)).2 =
+  have hφFam (j : seq.κIndex × q.idx) : φ.onVertex (xsQ (Sum.inr j)).1 (xsQ (Sum.inr j)).2 =
         eBtr (q'.incl.onVertex (F j).1 (F j).2) := hφValue (Sum.inr j)
   have hExt : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) := by
     refine ⟨μ, hμ, B, f1, SystemArrow.refl (P.scheme.asSystem hμ B), trivial, trivial, ?_, ?_⟩
-    · intro v
-      ext x
+    · intro v; ext x
       simp only [f, f1, qB, TupleOver.restrict, SystemArrow.comp, SystemArrow.refl,
-        Language.Embedding.comp_apply]
-      rfl
+        Language.Embedding.comp_apply]; rfl
     · intro i
       apply Sigma.ext
       · exact Subsingleton.elim _ _
@@ -626,8 +618,7 @@ theorem infra_73_alt2
           change (φ.onVertex PUnit.unit) (eQ (q.val (e.symm (e' i))).2) =
             eBtr (q'.host.val (q'.val i))
           rw [Equiv.symm_apply_apply] at hφi
-          simp only [SMObject.val, oneVertexVal] at hφi ⊢
-          exact hφi
+          simp only [SMObject.val, oneVertexVal] at hφi ⊢; exact hφi
         have hEr : (SystemArrow.refl (P.scheme.asSystem hμ B)).onVertex (qB.val i).1
             (qB.val i).2 = eBtr (q'.host.val (q'.val i)) := by
           change (Language.Embedding.refl K.τ B.model.carrier) (qB.val i).2 =
@@ -637,25 +628,20 @@ theorem infra_73_alt2
   have hMargS : SameGaloisType (q.marginal e)
       ((qB.marginal (eB.symm.trans e)).restrict f hf)
       (Equiv.refl uIdx) (Equiv.refl uIdx) := by
-    have hExt' := hExt
-    rcases hExt' with ⟨ρ, hρ, top, fA, fB, hfA, hfB, hcomm, hval⟩
+    have hExt' := hExt; rcases hExt' with ⟨ρ, hρ, top, fA, fB, hfA, hfB, hcomm, hval⟩
     refine ⟨ρ, hρ, top, fA, fB, hfA, hfB, hcomm, ?_⟩
-    intro a
-    have hix : (eB.symm.trans e).symm (Sum.inl a) = eB (e.symm (Sum.inl a)) := by
+    intro a; have hix : (eB.symm.trans e).symm (Sum.inl a) = eB (e.symm (Sum.inl a)) := by
       simp [Equiv.symm_symm]
     have hv := hval (eB (e.symm (Sum.inl a)))
     rw [Equiv.symm_apply_apply] at hv
-    simp only [TupleOver.marginal, TupleOver.restrict, Equiv.refl_symm] at hv ⊢
-    exact hv
+    simp only [TupleOver.marginal, TupleOver.restrict, Equiv.refl_symm] at hv ⊢; exact hv
   have hidxu : #uIdx ≤ σ := by
     have : #uIdx ≤ #q.idx := by
-      rw [Cardinal.mk_congr e, mk_sum, lift_id]
-      exact le_self_add
+      rw [Cardinal.mk_congr e, mk_sum, lift_id]; exact le_self_add
     exact this.trans hidx
   have hidxuμ : #uIdx < μ := by
     have : #uIdx ≤ #q.idx := by
-      rw [Cardinal.mk_congr e, mk_sum, lift_id]
-      exact le_self_add
+      rw [Cardinal.mk_congr e, mk_sum, lift_id]; exact le_self_add
     exact this.trans_lt hidxμ
   have hMargFree : IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf
       (Equiv.refl uIdx) :=
@@ -666,8 +652,7 @@ theorem infra_73_alt2
   intro hTied
   obtain ⟨β, Zt, hβ, hdiff⟩ :=
     infra_73_differing_test P σ hσ hμ hrec hσSucc q q' e e' hqν hq'ν hidx hidxμ hneq
-  have hβτ : #β ≤ seq.τ := hβ.trans hτge
-  have hβμ : #β < μ := hβτ.trans_lt hτμ
+  have hβτ : #β ≤ seq.τ := hβ.trans hτge; have hβμ : #β < μ := hβτ.trans_lt hτμ
   let Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B) :=
     fun j => B.occ (eBtr (q'.incl.onVertex (Zt j).1 (Zt j).2))
   have hmove : infra73IsMove f seq Z Zt := by
@@ -678,21 +663,18 @@ theorem infra_73_alt2
     let g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B) :=
       oneVertexArrow gEmb hgStrong
     refine isMove_of_matching_family f g trivial seq Zt ?_ ?_
-    · rw [mk_sum, lift_id, lift_id]
-      exact add_lt_of_lt (P.aleph0_le hμ) hidxμ hβμ
+    · rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt (P.aleph0_le hμ) hidxμ hβμ
     · intro i j
       exact (hφFam (i, j)).symm
   have hBad := hTied seq Z Zt hlong hβτ hβμ hmove
   let eRe : (q.idx ⊕ β) ≃ ((uIdx ⊕ cIdx) ⊕ β) := Equiv.sumCongr e (Equiv.refl β)
   have hReFun : alignJoint e (typeJoint (p := q) Zt) =
       fun t => typeJoint (p := q) Zt (eRe.symm t) := by
-    funext t
-    cases t <;> rfl
+    funext t; cases t <;> rfl
   have hAlign : P.scheme.DiagramEq (X := q.host) (Y := B)
       (alignJoint e (typeJoint (p := q) Zt))
       (fun t => infra612Anchored eB qB.incl qB.val Z (eRe.symm t)) := by
-    rw [hReFun]
-    exact (P.scheme.diagram_reindex q.host B eRe (typeJoint (p := q) Zt)
+    rw [hReFun]; exact (P.scheme.diagram_reindex q.host B eRe (typeJoint (p := q) Zt)
       (infra612Anchored eB qB.incl qB.val Z)).mp hBad
   have hBack : P.scheme.DiagramEq (X := B) (Y := q'.host)
       (fun t => infra612Anchored eB qB.incl qB.val Z (eRe.symm t))
@@ -711,32 +693,26 @@ theorem infra_73_alt2
     have hEq : (fun t => ⟨((infra612Anchored eB qB.incl qB.val Z (eRe.symm t))).1,
         back.onVertex _ ((infra612Anchored eB qB.incl qB.val Z (eRe.symm t))).2⟩) =
         alignJoint e' (typeJoint (p := q') Zt) := by
-      funext t
-      cases t with
+      funext t; cases t with
       | inl k =>
         have hsym : eRe.symm (Sum.inl k) = Sum.inl (e.symm k) := rfl
         have hidx : eB (e.symm k) = e'.symm k := by
           simp [eB, Equiv.trans_apply, Equiv.apply_symm_apply]
-        rw [hsym]
-        apply Sigma.ext
+        rw [hsym]; apply Sigma.ext
         · exact Subsingleton.elim _ _
         · have hEl : backEmb (eBtr (q'.val (eB (e.symm k))).2) = (q'.val (e'.symm k)).2 := by
-            rw [hidx]
-            simp only [backEmb, Language.Equiv.coe_toEmbedding]
+            rw [hidx]; simp only [backEmb, Language.Equiv.coe_toEmbedding]
             exact Language.Equiv.symm_apply_apply eBtr _
           exact heq_of_eq hEl
       | inr b =>
-        have hsym : eRe.symm (Sum.inr b) = Sum.inr b := rfl
-        rw [hsym]
-        apply Sigma.ext
+        have hsym : eRe.symm (Sum.inr b) = Sum.inr b := rfl; rw [hsym]; apply Sigma.ext
         · exact Subsingleton.elim _ _
         · have hEl : backEmb (eBtr (q'.incl.onVertex (Zt b).1 (Zt b).2)) =
               q'.incl.onVertex (Zt b).1 (Zt b).2 := by
             simp only [backEmb, Language.Equiv.coe_toEmbedding]
             exact Language.Equiv.symm_apply_apply eBtr _
           exact heq_of_eq hEl
-    rw [hEq] at hPres
-    exact hPres
+    rw [hEq] at hPres; exact hPres
   exact hdiff (P.scheme.diagram_trans q.host B q'.host _ _ _ hAlign hBack)
 
 /-! ## Isolation upgrades an extension to tied freeness
@@ -1093,8 +1069,7 @@ theorem infra_73_tied_answer
           ψ.onVertex _ (seqJoint (seq.family i) Z' t).2⟩ :
           Occurrence K oneVertexShape (P.scheme.asSystem hμ B))) =
         seqJoint (fun j => ⟨(seq.family i j).1, f.onVertex _ (seq.family i j).2⟩) Z := by
-      funext t
-      cases t with
+      funext t; cases t with
       | inl j => exact hψF i j
       | inr k => exact (hψZ k).symm
     rw [heq] at h

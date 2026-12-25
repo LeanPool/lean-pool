@@ -36,8 +36,8 @@ theorem iota_cast83 {H : ℕ → Type u} [∀ k, LinearOrder (H k)]
       (p : H k), h (e.trans f) p = h f (h e p))
     {I J : Type u} [LinearOrder J] {s : OCol83.Idx I} {t1 t2 : OCol83.Idx J}
     (h12 : t1 = t2)
-    (hc : t1.1.card = s.1.card) (e1 : Fin (s.1.card.pred + 1) ↪o Fin (t1.1.card.pred + 1))
-    (e2 : Fin (s.1.card.pred + 1) ↪o Fin (t2.1.card.pred + 1)) (x : H s.1.card.pred) :
+    (hc : t1.val.card = s.val.card) (e1 : Fin (s.val.card.pred + 1) ↪o Fin (t1.val.card.pred + 1))
+    (e2 : Fin (s.val.card.pred + 1) ↪o Fin (t2.val.card.pred + 1)) (x : H s.val.card.pred) :
     OCol83.iota (OCol83.phiH h J) (OCol83.phiH_comp h hcomp J)
       (OCol83.phiH_id h hid J) t1 (h e1 x) =
       OCol83.iota (OCol83.phiH h J) (OCol83.phiH_comp h hcomp J)

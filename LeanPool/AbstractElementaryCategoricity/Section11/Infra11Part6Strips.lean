@@ -59,7 +59,7 @@ theorem infra_11_6_strips (μ : Cardinal.{u}) (hμ : ℵ₀ ≤ μ) : Prop116Str
     change (ofLex x).1 = i
     exact le_antisymm (hb' ▸ h2) (ha' ▸ h1)
   · rw [← hW]
-    refine Cardinal.mk_congr ⟨fun p => (ofLex p.1).2, fun w => ⟨toLex (i, w), rfl⟩,
+    refine Cardinal.mk_congr ⟨fun p => (ofLex p.val).2, fun w => ⟨toLex (i, w), rfl⟩,
       fun p => ?_, fun w => rfl⟩
     obtain ⟨p, hp⟩ := p
     have hp' : (ofLex p).1 = i := hp

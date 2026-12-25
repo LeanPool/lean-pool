@@ -237,7 +237,7 @@ theorem eligible_subclass (B : SingleModelData K) :
   have hstrong : μ.IsStrongLimit := by
     refine ⟨(aleph0_pos.trans_le hinf).ne', fun θ hθ => ?_⟩
     obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := f) bddAbove_of_small).mp hθ
-    exact ((hpoint n).working.strongLimit.2 hn).trans_le (hμn n)
+    exact ((hpoint n).working.strongLimit.isStrongPrelimit hn).trans_le (hμn n)
   have hcof : Ordinal.cof μ.ord = ℵ₀ := by
     dsimp [μ]
     rw [Ordinal.iSup_ord]

@@ -62,10 +62,10 @@ theorem infra_79s_tied_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.
         obtain ⟨W0, hW0⟩ := infra_610s_ta_move hW g hg hνl seq Wq (hWq.trans_lt hιν)
         have ht := hXA seq Wq W0 hκ hWτ (hWq.trans_lt hιν) hW0
         refine le_trans ?_ (seq.few_exceptions W0 hWτ)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (fun j₁ j₂ hj => Subtype.ext (by simpa using congrArg Subtype.val hj))
         have c3 := W.diagram_trans _ _ _ _ _ _
-          (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ ht) hgood) (hW0 j.1)
+          (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ ht) hgood) (hW0 j.val)
         have c4 := WorkingScheme.diagramEq_precomp (W := W) _ _ _ _ (Sum.map e1.symm id)
           (Sum.map_injective.mpr ⟨e1.symm.injective, Function.injective_id⟩) c3
         have hx : (fun t => General.infra612Anchored e1 m.incl m.val Wq
@@ -75,10 +75,10 @@ theorem infra_79s_tied_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.
           · change m.val (e1 (e1.symm k)) = m.val k
             rw [Equiv.apply_symm_apply]
           · rfl
-        have hy : (fun t => seqJoint (fun k => (⟨(seq.family j.1 k).1,
-            g.onVertex (seq.family j.1 k).1 (seq.family j.1 k).2⟩ :
+        have hy : (fun t => seqJoint (fun k => (⟨(seq.family j.val k).1,
+            g.onVertex (seq.family j.val k).1 (seq.family j.val k).2⟩ :
               Occurrence K S (W.asSystem hl A))) Wq (Sum.map e1.symm id t)) =
-            seqJoint (fun k => g.mapOcc (seq.family j.1 (e1.symm k))) Wq := by
+            seqJoint (fun k => g.mapOcc (seq.family j.val (e1.symm k))) Wq := by
           funext t
           rcases t with k | x <;> rfl
         rw [hx, hy] at c4

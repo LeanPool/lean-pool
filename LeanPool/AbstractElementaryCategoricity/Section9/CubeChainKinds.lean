@@ -46,7 +46,7 @@ theorem layerFace_lower_ne_upper (s t : Set (Fin n)) : layerFace false s ≠ lay
   exact Fin.castSucc_ne_last i hi
 
 theorem layerFace_upper_ne_empty (t : Set (Fin n)) : layerFace true t ≠ ∅ :=
-  Set.nonempty_iff_ne_empty.mp ⟨Fin.last n, Set.mem_insert _ _⟩
+  Set.ne_empty_iff_nonempty.mpr ⟨Fin.last n, Set.mem_insert _ _⟩
 
 theorem layerFace_lower_eq_empty {s : Set (Fin n)} (h : layerFace false s = ∅) : s = ∅ := by
   simpa [layerFace] using h

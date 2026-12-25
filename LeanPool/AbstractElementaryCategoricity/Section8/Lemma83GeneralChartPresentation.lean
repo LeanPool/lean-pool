@@ -253,9 +253,9 @@ noncomputable def chPullNaturalPresentation
     let tgt (z : β) : CJ :=
       (chPullTerm Hc fs (v z.1) (moved z.1)).pos z.2
     let Uc : Set CI := Set.range src
-    let choose (x : Uc) : β := Classical.choose (Set.mem_range.mp x.2)
-    have hchoose (x : Uc) : src (choose x) = x.1 :=
-      Classical.choose_spec (Set.mem_range.mp x.2)
+    let choose (x : Uc) : β := Classical.choose (Set.mem_range.mp x.property)
+    have hchoose (x : Uc) : src (choose x) = x.val :=
+      Classical.choose_spec (Set.mem_range.mp x.property)
     have hpatEq (z w : β) : src z = src w ↔ tgt z = tgt w := by
       rcases z with ⟨i, a⟩
       rcases w with ⟨j, b⟩

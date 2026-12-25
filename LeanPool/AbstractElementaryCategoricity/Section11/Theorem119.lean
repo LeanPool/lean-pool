@@ -49,7 +49,7 @@ abbrev ClassifyExtend {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n :
           (∀ t, Function.Bijective (f.onVertex t)) ∧
           (∀ x, f.onVertex ∅ x = e0 x) ∧
           ∀ s (hs : s ∈ L) (hs0 : s ≠ ∅) (x : X.piece s hs),
-            f.onVertex s x.1 = (e s hs hs0 x).1
+            f.onVertex s x.val = (e s hs hs0 x).val
 
 /-- Second assertion of Theorem 11.9 at `μ` (aec.tex 4472 "Suppose X → Y and X → Z are arrows in
 G_L. Choose pieces of X, extend them to pieces of Y and Z, and prescribe a bijection C_s^Y ≃ C_s^Z
@@ -68,7 +68,7 @@ abbrev ClassifyAmalgam {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n 
           ∃ g : GeometricArrow K Y Z, g.IsPointed PY PZ ∧
             (∀ t, Function.Bijective (g.onVertex t)) ∧
             (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
-            ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1
+            ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.val = (e s hs y).val
 
 end
 end AEC

@@ -45,14 +45,14 @@ theorem infra_12_3_act_lower (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
-          (∀ i, Fin.last m ∉ (occ i).1.1) → h.JointDiagramAt SD occ := by
+            (X.vertex s.val).carrier),
+          (∀ i, Fin.last m ∉ (occ i).1.val) → h.JointDiagramAt SD occ := by
   obtain ⟨lam, hvc⟩ := infra_12_3_vertex_card K D hD hD0 hls0
   refine ⟨Order.succ lam, fun μ hμ X Y PX PY hX hY h hh α occ hlow σ hσ hσinf hXc hYc => ?_⟩
   have hlt : lam < μ := Order.succ_le_iff.mp hμ
   set cu : Finset (Fin (m + 1)) := castUp m Finset.univ with hcu_def
   have hcu : cu ≠ Finset.univ := castUp_ne_univ _
-  have hsub : ∀ i, (occ i).1.1 ⊆ cu := fun i j hj => by
+  have hsub : ∀ i, (occ i).1.val ⊆ cu := fun i j hj => by
     have hne : j ≠ Fin.last m := fun e => hlow i (e ▸ hj)
     exact Finset.mem_map.2 ⟨j.castPred hne, Finset.mem_univ _, Fin.castSucc_castPred j hne⟩
   have hXcu : SD.t σ ≤ Model.card (X.vertex cu) := by
@@ -71,9 +71,9 @@ theorem infra_12_3_act_lower (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     e.toEmbedding hσinf (h.onFace_strong cu hcu) (fun i => rfl)
   -- the strong inclusion of the lower top of Y
   have h3 := SD.of_strong hσ (Y.inK cu) (Y.inK _) hYcu hYc (fun i => e (a i))
-    (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))
+    (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.val (occ i).1.property (occ i).2))
     (Y.le (Finset.subset_univ cu)) hσinf (Y.le_strong _) (fun i => by
-      have hc := DFunLike.congr_fun (h.comm _ cu (occ i).1.2 hcu (hsub i)) (occ i).2
+      have hc := DFunLike.congr_fun (h.comm _ cu (occ i).1.property hcu (hsub i)) (occ i).2
       change e (X.le (hsub i) (occ i).2) = Y.le (hsub i) (h.onFace _ _ (occ i).2) at hc
       change Y.le (Finset.subset_univ cu) (e (X.le (hsub i) (occ i).2)) = _
       rw [hc]

@@ -59,9 +59,9 @@ theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalData 
   obtain ⟨T1⟩ := infra_12_3_tree_root K D SD PX hX f (β := β) (Q := Q)
   have bound : ∀ c : Set {a : Σ ℓ : Ordinal.{u}, StrictTree K D SD L Q μ ℓ β X PX f //
       1 ≤ a.1 ∧ a.1 ≤ Order.succ tailEpsilon},
-      IsChain (fun x y => StrictTree.Agrees x.1 y.1) c →
+      IsChain (fun x y => StrictTree.Agrees x.val y.val) c →
       ∃ ub : {a : Σ ℓ : Ordinal.{u}, StrictTree K D SD L Q μ ℓ β X PX f //
-        1 ≤ a.1 ∧ a.1 ≤ Order.succ tailEpsilon}, ∀ a ∈ c, StrictTree.Agrees a.1 ub.1 := by
+        1 ≤ a.1 ∧ a.1 ≤ Order.succ tailEpsilon}, ∀ a ∈ c, StrictTree.Agrees a.val ub.val := by
     intro c hc
     rcases c.eq_empty_or_nonempty with rfl | hne
     · exact ⟨⟨⟨1, T1⟩, le_rfl, by simp⟩,
@@ -70,14 +70,15 @@ theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalData 
       IsChain.image_of_map_rel _ _ Subtype.val (fun _ _ h => h) hc
     obtain ⟨v, hv⟩ := infra_12_3_tree_union (Subtype.val '' c) hS (hne.image _)
       (Order.succ tailEpsilon)
-      (by rintro _ ⟨a, -, rfl⟩; exact a.2.2)
+      (by rintro _ ⟨a, -, rfl⟩; exact a.property.2)
     obtain ⟨a0, ha0⟩ := hne
     refine ⟨⟨⟨min v.1 (Order.succ tailEpsilon), v.2.restrict (min_le_left _ _)⟩,
-      le_min ((a0.2.1).trans (hv a0.1 ⟨a0, ha0, rfl⟩).1) (a0.2.1.trans a0.2.2),
+      le_min ((a0.property.1).trans (hv a0.val ⟨a0, ha0, rfl⟩).1)
+        (a0.property.1.trans a0.property.2),
         min_le_right _ _⟩, ?_⟩
     intro a ha
-    obtain ⟨h0, e⟩ := hv a.1 ⟨a, ha, rfl⟩
-    exact ⟨le_min h0 a.2.2, e⟩
+    obtain ⟨h0, e⟩ := hv a.val ⟨a, ha, rfl⟩
+    exact ⟨le_min h0 a.property.2, e⟩
   obtain ⟨⟨⟨ℓ, T⟩, h1, h2⟩, hm⟩ := exists_maximal_of_chains_bounded bound (fun h h' => trans h h')
   simp only at h1 h2 hm
   have hpos : 0 < ℓ := lt_of_lt_of_le zero_lt_one h1

@@ -87,7 +87,7 @@ theorem infra_78s_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   rintro T' hT' μ ⟨⟨⟨ma, me⟩, mk⟩, mr⟩ hμ X p θ hθ hθμ hp hpν
   have hpθ : #p.idx ≤ θ := by
     rcases hp with hfin | ⟨hle, -⟩
-    · exact (Cardinal.lt_aleph0_of_finite p.idx).le.trans hθ
+    · exact (Cardinal.mk_lt_aleph0 p.idx).le.trans hθ
     · exact hle
   -- "Fix a bounded approximation list I_p in X which determines p at a sufficient testing arity."
   obtain ⟨seq, hdet⟩ := Ha μ ma hμ X p θ hθ hθμ hpθ hpν

@@ -96,7 +96,7 @@ abbrev data (fs : W.template.FiniteSupport) (ft : FixedTerms fs) : SampleLangDat
   witW v := { onFunction := fun _ f => Fn.wit v f, onRelation := fun _ r => PEmpty.elim r }
   satSort := Rel.sat
   sat_def := fun _ _ => rfl
-  markC j := Fn.markC j.1
+  markC j := Fn.markC j.val
   vtx v := Rel.vtx v
   isRet := Rel.isRet
 
@@ -260,21 +260,21 @@ open Classical in
 /-- The chart evaluation maps (3346). -/
 noncomputable def evJ (v : S.Vertex) (l : fs.Lab v)
     (p : {pos : Fin (fs.arity v l) → C.Sm.J.α // StrictMono pos}) : C.Car :=
-  C.occ ⟨v, C.Sm.M.incl.onVertex v (C.Sm.eJ v (fs.realize v ⟨l, p.1, p.2⟩))⟩
+  C.occ ⟨v, C.Sm.M.incl.onVertex v (C.Sm.eJ v (fs.realize v ⟨l, p.val, p.property⟩))⟩
 open Classical in
 /-- Evaluate a labeled term using the upper chart representation. -/
 noncomputable def evZ (v : S.Vertex) (l : fs.Lab v)
     (p : {pos : Fin (fs.arity v l) → C.Sm.Z.α // StrictMono pos}) : C.Car :=
-  C.occ ⟨v, C.Sm.eZ v (fs.realize v ⟨l, p.1, p.2⟩)⟩
+  C.occ ⟨v, C.Sm.eZ v (fs.realize v ⟨l, p.val, p.property⟩)⟩
 open Classical in
 /-- Interpret a term evaluation symbol of the appropriate chart sort. -/
 noncomputable def evalF (s : Fin 2) (v : S.Vertex) (l : fs.Lab v)
     (xs : Fin (fs.arity v l) → C.Car) : C.Car :=
   if s = 0 then
-    (if h : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.J.α // StrictMono pos}, xs = C.cJ ∘ p.1 then
+    (if h : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.J.α // StrictMono pos}, xs = C.cJ ∘ p.val then
       C.evJ fs v l h.choose else C.dflt)
   else
-    (if h : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.Z.α // StrictMono pos}, xs = C.cZ ∘ p.1 then
+    (if h : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.Z.α // StrictMono pos}, xs = C.cZ ∘ p.val then
       C.evZ fs v l h.choose else C.dflt)
 
 open Classical in
@@ -397,7 +397,7 @@ theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
   · intro v l pos h
     change C.evalF fs 0 v l (C.cJ ∘ pos) = _
     have hh : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.J.α // StrictMono pos},
-        C.cJ ∘ pos = C.cJ ∘ p.1 := ⟨⟨pos, h⟩, rfl⟩
+        C.cJ ∘ pos = C.cJ ∘ p.val := ⟨⟨pos, h⟩, rfl⟩
     unfold evalF
     rw [ite_eq_left rfl, dite_eq_left hh]
     rw [show hh.choose = ⟨pos, h⟩ from
@@ -406,7 +406,7 @@ theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
   · intro v l pos h
     change C.evalF fs 1 v l (C.cZ ∘ pos) = _
     have hh : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.Z.α // StrictMono pos},
-        C.cZ ∘ pos = C.cZ ∘ p.1 := ⟨⟨pos, h⟩, rfl⟩
+        C.cZ ∘ pos = C.cZ ∘ p.val := ⟨⟨pos, h⟩, rfl⟩
     unfold evalF
     rw [ite_eq_right (by decide), dite_eq_left hh]
     rw [show hh.choose = ⟨pos, h⟩ from
@@ -466,8 +466,8 @@ theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
     rw [e1, e2]
   · change C.relMapF fs Rel.isRet ![x] ↔ _
     simp only [relMapF, Matrix.cons_val_zero]
-  · change C.funMapF fs (Fn.markC j.1) _ = _
-    rw [funMapF, dite_eq_left j.2]
+  · change C.funMapF fs (Fn.markC j.val) _ = _
+    rw [funMapF, dite_eq_left j.isLt]
   · change C.relMapF fs (Rel.vtx v) ![x] ↔ _
     simp only [relMapF, Matrix.cons_val_zero]
 
@@ -481,20 +481,20 @@ theorem ddEval_str (hdd : ∀ j : ft.ι, C.Sm.M.incl.onVertex (ft.vtx j)
   intro j
   change C.evalF fs 0 _ _ _ = C.evalF fs 1 _ _ _
   have h0 : ∃ p : {pos : Fin (fs.arity (ft.vtx j) (ft.lab0 j)) → C.Sm.J.α // StrictMono pos},
-      (fun a => (Fin.cast (ft.arity0 j) a).elim0 : _ → C.Car) = C.cJ ∘ p.1 :=
+      (fun a => (Fin.cast (ft.arity0 j) a).elim0 : _ → C.Car) = C.cJ ∘ p.val :=
     ⟨⟨fun a => (Fin.cast (ft.arity0 j) a).elim0, fun a => (Fin.cast (ft.arity0 j) a).elim0⟩,
       funext fun a => (Fin.cast (ft.arity0 j) a).elim0⟩
   have h1 : ∃ p : {pos : Fin (fs.arity (ft.vtx j) (ft.lab0 j)) → C.Sm.Z.α // StrictMono pos},
-      (fun a => (Fin.cast (ft.arity0 j) a).elim0 : _ → C.Car) = C.cZ ∘ p.1 :=
+      (fun a => (Fin.cast (ft.arity0 j) a).elim0 : _ → C.Car) = C.cZ ∘ p.val :=
     ⟨⟨fun a => (Fin.cast (ft.arity0 j) a).elim0, fun a => (Fin.cast (ft.arity0 j) a).elim0⟩,
       funext fun a => (Fin.cast (ft.arity0 j) a).elim0⟩
   unfold evalF
   rw [ite_eq_left rfl, dite_eq_left h0, ite_eq_right (by decide), dite_eq_left h1]
   change C.occ
-    ⟨_, C.Sm.M.incl.onVertex _ (C.Sm.eJ _ (fs.realize _ ⟨_, h0.choose.1, h0.choose.2⟩))⟩ =
-    C.occ ⟨_, C.Sm.eZ _ (fs.realize _ ⟨_, h1.choose.1, h1.choose.2⟩)⟩
-  rw [ft.eq_term j ⟨_, h0.choose.1, h0.choose.2⟩ rfl, ft.eq_term j ⟨_, h1.choose.1,
-    h1.choose.2⟩ rfl,
+    ⟨_, C.Sm.M.incl.onVertex _ (C.Sm.eJ _ (fs.realize _ ⟨_, h0.choose.val, h0.choose.property⟩))⟩ =
+    C.occ ⟨_, C.Sm.eZ _ (fs.realize _ ⟨_, h1.choose.val, h1.choose.property⟩)⟩
+  rw [ft.eq_term j ⟨_, h0.choose.val, h0.choose.property⟩ rfl, ft.eq_term j ⟨_, h1.choose.val,
+    h1.choose.property⟩ rfl,
     hdd j]
 
 end Ctx

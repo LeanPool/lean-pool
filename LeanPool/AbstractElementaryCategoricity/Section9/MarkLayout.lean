@@ -84,11 +84,11 @@ theorem Layer.MarkEmbedding.transfer {upper : Bool} {L : Layer D C upper}
           IsProper (L.vmap ⟨(C.markData.dat (L.obj J) i).1.down⟩).down} ≃
         {k : C.markData.idx (L.obj Kf) //
           IsProper (L.vmap ⟨(C.markData.dat (L.obj Kf) k).1.down⟩).down},
-      ∀ i, C.markData.lab (L.obj Kf) (τ i).1 = C.markData.lab (L.obj J) i.1 ∧
-        (⟨(C.markData.dat (L.obj J) i.1).1,
-            L.inducedFaceMap J Kf h _ i.2 (C.markData.dat (L.obj J) i.1).2⟩ :
+      ∀ i, C.markData.lab (L.obj Kf) (τ i).val = C.markData.lab (L.obj J) i.val ∧
+        (⟨(C.markData.dat (L.obj J) i.val).1,
+            L.inducedFaceMap J Kf h _ i.property (C.markData.dat (L.obj J) i.val).2⟩ :
           Occurrence K (cubeShape.{u} n) (C.W.asSystem (L.levels hμ) (L.obj Kf))) =
-          C.markData.dat (L.obj Kf) (τ i).1 := by
+          C.markData.dat (L.obj Kf) (τ i).val := by
   obtain ⟨σ, hσ⟩ := hm
   have prop : ∀ (A : D.W.Object μ hμ) (i : C.markData.idx (L.obj A)),
       IsProper (L.vmap ⟨(C.markData.dat (L.obj A) i).1.down⟩).down →
@@ -104,12 +104,12 @@ theorem Layer.MarkEmbedding.transfer {upper : Bool} {L : Layer D C upper}
     exact hi
   let fwd : ∀ i : {i : C.markData.idx (L.obj J) //
       IsProper (L.vmap ⟨(C.markData.dat (L.obj J) i).1.down⟩).down}, D.ProperMarkIdx J :=
-    fun i => ⟨M.idx J i.1, prop J i.1 i.2⟩
-  have hk : ∀ i, ∃ k, M.idx Kf k = (σ (fwd i)).1 := fun i =>
-    M.onto Kf _ (C.markData.lab (L.obj J) i.1) ((hσ (fwd i)).1.trans (M.lab J i.1))
+    fun i => ⟨M.idx J i.val, prop J i.val i.property⟩
+  have hk : ∀ i, ∃ k, M.idx Kf k = (σ (fwd i)).val := fun i =>
+    M.onto Kf _ (C.markData.lab (L.obj J) i.val) ((hσ (fwd i)).1.trans (M.lab J i.val))
   choose f hf using hk
   have fprop : ∀ i, IsProper (L.vmap ⟨(C.markData.dat (L.obj Kf) (f i)).1.down⟩).down :=
-    fun i => back Kf (f i) (by rw [hf]; exact (σ (fwd i)).2)
+    fun i => back Kf (f i) (by rw [hf]; exact (σ (fwd i)).property)
   let g : _ → {k : C.markData.idx (L.obj Kf) //
       IsProper (L.vmap ⟨(C.markData.dat (L.obj Kf) k).1.down⟩).down} := fun i => ⟨f i, fprop i⟩
   have g_inj : Function.Injective g := by
@@ -122,12 +122,12 @@ theorem Layer.MarkEmbedding.transfer {upper : Bool} {L : Layer D C upper}
     rintro ⟨k, hkp⟩
     set e := σ.symm ⟨M.idx Kf k, prop Kf k hkp⟩ with he
     have hse : σ e = ⟨M.idx Kf k, prop Kf k hkp⟩ := σ.apply_symm_apply _
-    have hlab : D.markData.lab J e.1 = M.tag (C.markData.lab (L.obj Kf) k) := by
+    have hlab : D.markData.lab J e.val = M.tag (C.markData.lab (L.obj Kf) k) := by
       rw [← (hσ e).1, hse]
       exact M.lab Kf k
-    obtain ⟨i, hi⟩ := M.onto J e.1 _ hlab
+    obtain ⟨i, hi⟩ := M.onto J e.val _ hlab
     have hip : IsProper (L.vmap ⟨(C.markData.dat (L.obj J) i).1.down⟩).down :=
-      back J i (by rw [hi]; exact e.2)
+      back J i (by rw [hi]; exact e.property)
     refine ⟨⟨i, hip⟩, Subtype.ext (M.idx_injective Kf ?_)⟩
     have : fwd ⟨i, hip⟩ = e := Subtype.ext hi
     rw [hf, this, hse]
@@ -138,7 +138,7 @@ theorem Layer.MarkEmbedding.transfer {upper : Bool} {L : Layer D C upper}
   · apply L.pullOcc_injective Kf
     change _ = L.pullOcc Kf (C.markData.dat (L.obj Kf) (f i))
     rw [← M.dat, hf, ← (hσ (fwd i)).2]
-    exact (L.boundaryOcc_pullOcc h _ i.2 _ (M.dat J i.1) _).symm
+    exact (L.boundaryOcc_pullOcc h _ i.property _ (M.dat J i.val) _).symm
 
 namespace Increment
 
@@ -234,7 +234,7 @@ theorem upper_preservesMarks (step : Increment C D p) {μ} {hμ : μ ∈ D.W.eli
     exact layerFace_upper_proper_iff _
   refine ⟨((Equiv.subtypeEquivRight (hiff J)).symm.trans τ).trans
     (Equiv.subtypeEquivRight (hiff Kf)), fun i => ?_⟩
-  obtain ⟨hl, hd⟩ := hτ ⟨i.1, (hiff J i.1).2 i.2⟩
+  obtain ⟨hl, hd⟩ := hτ ⟨i.val, (hiff J i.val).2 i.property⟩
   exact ⟨hl, hd⟩
 
 theorem axisMark_boundary_map
@@ -265,14 +265,14 @@ theorem axisMark_boundary_map
     exact CubeScheme.IsProper.fin_last_singleton n hn
   let idxJ : D.ProperMarkIdx J := ⟨dJ, hproperJ⟩
   obtain ⟨σ, hσ⟩ := hm
-  have hlabels : D.markData.lab Kf (σ idxJ).1 = D.markData.lab Kf dK := by
+  have hlabels : D.markData.lab Kf (σ idxJ).val = D.markData.lab Kf dK := by
     calc
       _ = D.markData.lab J dJ := (hσ idxJ).1
       _ = step.markLabel (.inr (.inr i)) := by
         simpa [dJ, jJ] using (step.mark_axis J jJ).2
       _ = D.markData.lab Kf dK := by
         simpa [dK, jK] using (step.mark_axis Kf jK).2.symm
-  have hidx : (σ idxJ).1 = dK :=
+  have hidx : (σ idxJ).val = dK :=
     hD.label_injective Kf hlabels
   have hocc := (hσ idxJ).2
   rw [hidx] at hocc

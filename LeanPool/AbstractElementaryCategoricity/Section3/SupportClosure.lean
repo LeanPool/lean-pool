@@ -296,7 +296,8 @@ lemma stage_card {θ a : Cardinal.{u}} (ha : ℵ₀ ≤ a) (hsucc : Order.succ �
       refine (mul_le_mul'
         ((Cardinal.mk_le_of_injective Subtype.val_injective).trans (by
           rw [Cardinal.mk_ord_toType]))
-        (ciSup_le' (fun j : {j : (Order.succ θ).ord.ToType // j < i} => ih j.val j.property))).trans ?_
+        (ciSup_le' (fun j : {j : (Order.succ θ).ord.ToType // j < i} =>
+          ih j.val j.property))).trans ?_
       exact (mul_le_mul' hsucc le_rfl).trans (by rw [Cardinal.mul_eq_self ha])
     refine (mk_union_le _ _).trans ((add_le_add hS hprev).trans ?_)
     rw [Cardinal.add_eq_self ha])
@@ -660,7 +661,8 @@ theorem support_closure (θ a : Cardinal.{u}) (hθ : ℵ₀ ≤ θ) (ha : Order.
   have hbound : ∃ b : β.ToType, ∀ x ∈ T0, x ≤ b := by
     let fOrd : ↥T0 → _root_.Ordinal.{u} := fun x => (Ordinal.ToType.toOrd x.val).val
     have hsup : (⨆ x, fOrd x) < β :=
-      Ordinal.iSup_lt_of_lt_cof (lt_of_le_of_lt hcard hcof) (fun x => (Ordinal.ToType.toOrd x.val).property)
+      Ordinal.iSup_lt_of_lt_cof (lt_of_le_of_lt hcard hcof)
+        (fun x => (Ordinal.ToType.toOrd x.val).property)
     have h1 : (⨆ x, fOrd x) + 1 < β := hlim.succ_lt hsup
     refine ⟨Ordinal.ToType.mk ⟨(⨆ x, fOrd x) + 1, h1⟩, ?_⟩
     intro x hx

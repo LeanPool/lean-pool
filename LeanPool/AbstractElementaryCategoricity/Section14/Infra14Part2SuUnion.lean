@@ -36,7 +36,7 @@ theorem su_card_sigma {ι : Type} [Finite ι] {β : ι → Type u} (S : ∀ j, S
   rw [mk_sigma]
   refine (sum_le_lift_mk_mul_iSup _).trans ?_
   have h1 : Cardinal.lift.{u} #ι ≤ χ :=
-    (Cardinal.lift_lt_aleph0.2 (Cardinal.lt_aleph0_of_finite ι)).le.trans hχ
+    (Cardinal.lift_lt_aleph0.2 (Cardinal.mk_lt_aleph0 ι)).le.trans hχ
   have h2 : iSup (fun j => #(S j)) ≤ χ := ciSup_le' h
   exact (mul_le_mul' h1 h2).trans (mul_eq_self hχ).le
 

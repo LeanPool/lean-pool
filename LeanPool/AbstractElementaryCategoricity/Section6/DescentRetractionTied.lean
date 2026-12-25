@@ -133,9 +133,9 @@ theorem infra_617_tied_from_retractions
     refine le_trans (Cardinal.mk_le_of_injective
       (f := fun (k : {k : κIndex // ¬ P.scheme.DiagramEq (X := q.host) (Y := A)
         (typeJoint (p := q) Z) (seqJoint (fun j => pushOcc toA (I k j)) Z)}) =>
-        (⟨e k.1, by
+        (⟨e k.val, by
           by_contra hnone
-          exact k.2 (hgood k.1 (fun b => by
+          exact k.property (hgood k.val (fun b => by
             by_contra hne
             exact hnone ⟨b, hne⟩))⟩ : {i : ι // ∃ b : β,
               (r i).onVertex (Z b).1 (incl.onVertex (Z b).1 (Z b).2) ≠ (Z b).2})) ?_) hExc

@@ -53,7 +53,7 @@ theorem infra_12_2_fw_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         ∀ {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
           (b : α → (Y.vertex Finset.univ).carrier), BoundaryMatch SD h μ a b →
         ∀ (v : β → (X.vertex Finset.univ).carrier) {γ : Type u} (occ : γ →
-          Σ s : {s : Finset (Fin (n + 1)) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
+          Σ s : {s : Finset (Fin (n + 1)) // s ≠ Finset.univ}, (X.vertex s.val).carrier),
           #((α ⊕ β) ⊕ γ) < μ →
           ∃ c : β → (Y.vertex Finset.univ).carrier,
             ∀ (σ : Cardinal.{u}) (hσ : #((α ⊕ β) ⊕ γ) ≤ σ) (_hσinf : aleph0 ≤ σ)
@@ -62,7 +62,8 @@ theorem infra_12_2_fw_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
               SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
                 (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
                 (Sum.elim (Sum.elim b c) (fun i =>
-                  Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) := by
+                  Y.le (Finset.subset_univ _)
+                    (h.onFace (occ i).1.val (occ i).1.property (occ i).2))) := by
   classical
   have : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
   obtain ⟨Tc, hTc, hcard⟩ := infra_12_2_act_card K D hD hD0 hls0 hL

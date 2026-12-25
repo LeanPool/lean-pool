@@ -94,7 +94,7 @@ theorem infra_9_5_base_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   have hinf : ℵ₀ ≤ M.μ := W.eligible_infinite M.μ M.hμ
   have hb : #M.bIdx < M.μ := by
     have : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (P.arity M.hμ M.X)).symm
-    exact (Cardinal.lt_aleph0_of_finite _).trans_le hinf
+    exact (Cardinal.mk_lt_aleph0 _).trans_le hinf
   -- relative isolation of `tp(b⁻, v / X⁻)` (Definition 7.4)
   obtain ⟨γ, Z, hγ, H⟩ := M.dominated ι t hι
   -- base homogeneity: an isomorphism agreeing with `e` on `a` and on the fragment

@@ -53,8 +53,8 @@ theorem lsClosed_lsStrCh [DecidableEq M.carrier] (ch : ∀ A : Set M.carrier, Ch
   have : Nonempty (Hull83.red (lsInl K) A).carrier := hA.to_subtype
   refine strong_of_witness_closed ch (A := Hull83.red (lsInl K) A)
     (Hull83.redEmb (lsInl K) A.subtype) fun n η x => ?_
-  exact ⟨⟨_, A.fun_mem (Sum.inr η : (lsLang K).Functions (n + 1)) (fun i => (x i).1)
-    (fun i => (x i).2)⟩, rfl⟩
+  exact ⟨⟨_, A.fun_mem (Sum.inr η : (lsLang K).Functions (n + 1)) (fun i => (x i).val)
+    (fun i => (x i).property)⟩, rfl⟩
 
 
 end LS83

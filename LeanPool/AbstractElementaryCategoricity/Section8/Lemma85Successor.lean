@@ -73,7 +73,7 @@ theorem infra_85_successor_tests [CategoricalUnbounded K]
   have hμsl := (testingClosed_mem_eligible D.C D.g (D.mem hμD.1)).1.working.strongLimit
   have : Finite (C.pair C.origin).bIdx := Finite.of_equiv _
     ((C.pair C.origin).realEq.trans (P.arity _ _)).symm
-  have hm := (lt_aleph0_of_finite (C.pair C.origin).bIdx).le
+  have hm := (mk_lt_aleph0 (C.pair C.origin).bIdx).le
   let σ := max ℵ₀ (max #α κ)
   have hσ0 : ℵ₀ ≤ σ := le_max_left _ _
   have hασ : #α ≤ σ := (le_max_left _ _).trans (le_max_right _ _)
@@ -87,7 +87,7 @@ theorem infra_85_successor_tests [CategoricalUnbounded K]
     ((Order.lt_succ _).trans_le hνD.2))
   let χ : Cardinal.{u} := 2 ^ lam
   have hlamχ : lam < χ := cantor _
-  have hχν : χ < ν := hνsl.2 hlamν
+  have hχν : χ < ν := hνsl.isStrongPrelimit hlamν
   have hpow : χ ^ σ = χ := by
     dsimp [χ]; rw [← power_mul, mul_eq_left (hσ0.trans hσlam) hσlam (aleph0_pos.trans_le hσ0).ne']
   obtain ⟨w, hw, htypes⟩ := infra_85_place_isolated_tests D.N U.incl j U.incl_arrow hj
@@ -148,7 +148,7 @@ theorem infra_85_comparison_types [CategoricalUnbounded K]
   let q' := asTuple cB hcB (seqJoint (f.mapOcc ∘ M.b) (f.mapOcc ∘ u))
   have : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (P.arity _ _)).symm
   have hp : #p.idx < M.μ := WorkingScheme.sum_mk_lt_of_lt (W.eligible_infinite _ M.hμ)
-    ((lt_aleph0_of_finite M.bIdx).trans_le (W.eligible_infinite _ M.hμ)) hα
+    ((mk_lt_aleph0 M.bIdx).trans_le (W.eligible_infinite _ M.hμ)) hα
   obtain ⟨ι, Z, hZ⟩ := IsIsolatingFragment.of_relativelyIsolated (M.dominated α u hα)
   have hmark := infra_82_mark_tied_general P hTA hle M.incl M.incl_arrow cT hcT aC haC t ht
     hst M.b (t.mapOcc ∘ M.b) (Equiv.refl _) M.realEq M.realizes e he (fun _ => rfl)
@@ -334,7 +334,7 @@ theorem infra_85_successor_place [CategoricalUnbounded K]
     have hh := types L.M hνq hμq hνμ.le L.a U.incl j L.t L.f L.ha U.incl_arrow hj L.ht L.hf
       L.squareT L.squareB ⟨_, hreal⟩ heq (Sum.elim u L.M.b)
       (WorkingScheme.sum_mk_lt_of_lt (W.eligible_infinite _ L.M.hμ) hu
-        ((lt_aleph0_of_finite L.M.bIdx).trans_le (W.eligible_infinite _ L.M.hμ)))
+        ((mk_lt_aleph0 L.M.bIdx).trans_le (W.eligible_infinite _ L.M.hμ)))
     obtain ⟨ρ, hρ, H, g, g', hg, hg', hc, hv⟩ := hh
     refine ⟨ρ, hρ, H, g, g', hg, hg', hc, ?_⟩
     rintro (a | i)

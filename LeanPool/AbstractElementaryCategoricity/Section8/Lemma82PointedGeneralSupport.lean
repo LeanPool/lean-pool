@@ -391,7 +391,7 @@ theorem infra_82_pointed_sufficiency_general {K : AbstractElementaryClass.{u}}
     have hBlt : #(ι ⊕ bIdx) < μ := by
       have hfinB : Finite bIdx := Finite.of_equiv _ (eR.trans (P.arity hμ X)).symm
       exact WorkingScheme.sum_mk_lt_of_lt (W.eligible_infinite μ hμ) hι
-        ((Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite μ hμ))
+        ((Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite μ hμ))
     obtain ⟨φ, hφ, hcomp, hv⟩ :=
       h75 incl hincl (SystemArrow.comp e incl') hg (Sum.elim t b)
         (Sum.elim t' (fun j => b' (σ j))) hBlt hAll hAll₂ hGal
@@ -483,7 +483,7 @@ theorem infra_82_assign_idx_le {K : AbstractElementaryClass.{u}} {S : SystemShap
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ) :
     #(P.assign hμ X).idx ≤ μ := by
   have hfin : Finite (P.assign hμ X).idx := Finite.of_equiv _ (P.arity hμ X).symm
-  exact (Cardinal.lt_aleph0_of_finite _).le.trans (W.eligible_infinite μ hμ)
+  exact (Cardinal.mk_lt_aleph0 _).le.trans (W.eligible_infinite μ hμ)
 
 /-- The mark of `N`, read over `M.X` along the base iso `e` and reindexed by `σ`. -/
 def infra82MarkOverIso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

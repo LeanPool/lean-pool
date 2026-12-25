@@ -61,7 +61,7 @@ theorem infra_83_remove_arity_general {K : AbstractElementaryClass.{u}}
   have hb : #(D.bIdx I hI) < #I := by
     obtain ⟨em, -⟩ := D.hmarkC I hI
     have : Finite (D.bIdx I hI) := Finite.of_equiv _ em.symm
-    exact lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) (D.hTL _ hI).1.le
+    exact lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) (D.hTL _ hI).1.le
   -- "At each step the whole new list, the preceding list, and b satisfy the isolation
   -- conclusion already proved"
   have hisoN := fun n => (hBA I hI).2 (q n) (α n) (c n) (hcard n) (hq n)

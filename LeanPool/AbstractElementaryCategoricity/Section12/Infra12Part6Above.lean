@@ -110,13 +110,13 @@ theorem infra_12_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       ((Cardinal.mul_eq_left hσ'inf hσ'inf Cardinal.aleph0_pos.ne').le.trans hσ'χ))
   -- the retained old entries and their supports S0
   have hold' : ∀ i : old, ∃ t : SupportTerm E.lab E.arity J, (∀ a, t.pos a ∉ V) ∧
-      zStar i = SupportTerm.along incl t := fun i => hold i.1 i.2
+      zStar i = SupportTerm.along incl t := fun i => hold i.val i.property
   choose tOld htOldV htOld using hold'
   let S0 : Set J := ⋃ i : old, termSupport (tOld i)
   have hS0 : #S0 ≤ χ := by
     refine (Cardinal.mk_iUnion_le _).trans ?_
     have hfin : ∀ i : old, #↥(termSupport (tOld i)) ≤ aleph0 := fun i =>
-      (Set.finite_range _).lt_aleph0.le
+      (Set.finite_range _).mk_lt_aleph0.le
     calc #old * ⨆ i, #↥(termSupport (tOld i)) ≤ σ' * aleph0 :=
           mul_le_mul' ((Cardinal.mk_subtype_le _).trans hα') (ciSup_le' hfin)
       _ = σ' := Cardinal.mul_eq_left hσ'inf hσ'inf Cardinal.aleph0_pos.ne'
@@ -135,15 +135,16 @@ theorem infra_12_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     ((Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hμinf hSμ.le hVμ.le))
     (hVμ ▸ Cardinal.mk_le_mk_of_subset Set.subset_union_right)
   have hVne : Nonempty V := Cardinal.mk_ne_zero_iff.mp (hVμ ▸ h0μ.ne')
-  have : Nonempty W := ⟨⟨hVne.some.1, Or.inr hVne.some.2⟩⟩
+  have : Nonempty W := ⟨⟨hVne.some.val, Or.inr hVne.some.property⟩⟩
   let J' : Set Jstar := Set.range incl ∪ tupleSupport zStar
   have : Nonempty J' := ⟨⟨incl (Classical.arbitrary J), Or.inl ⟨_, rfl⟩⟩⟩
   have hJ' : #J' = μ := infra_12_6_ab_shrink incl zStar hJ hμinf (hασ.trans hσμ.le)
-  let e : W ↪o J' := OrderEmbedding.ofStrictMono (fun x => ⟨incl x.1, Or.inl ⟨x.1, rfl⟩⟩)
+  let e : W ↪o J' := OrderEmbedding.ofStrictMono (fun x => ⟨incl x.val, Or.inl ⟨x.val, rfl⟩⟩)
     (fun a b h => incl.strictMono h)
   have hEW : Model.card (E.obj W) = μ := orderPresentation_obj_card E hWμ hls.le hμinf
   have hEJ' : Model.card (E.obj J') = μ := orderPresentation_obj_card E hJ' hls.le hμinf
-  let iS : S ↪o W := OrderEmbedding.ofStrictMono (fun x => ⟨x.1, Or.inl x.2⟩) (fun a b h => h)
+  let iS : S ↪o W := OrderEmbedding.ofStrictMono (fun x => ⟨x.val, Or.inl x.property⟩)
+    (fun a b h => h)
   let iW : W ↪o J := OrderEmbedding.subtype (· ∈ W)
   let γ := SupportTerm E.lab E.arity S
   let w : γ → SupportTerm E.lab E.arity W := fun j => SupportTerm.along iS j
@@ -205,11 +206,11 @@ theorem infra_12_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         le_rfl).trans
         (Cardinal.mul_eq_left hχinf hχinf Cardinal.aleph0_pos.ne').le)
       let ιp := {x : Σ i, Fin (E.arity (z i).label) // (z x.1).pos x.2 ∈ S}
-      let p : ιp → J := fun x => (z x.1.1).pos x.1.2
+      let p : ιp → J := fun x => (z x.val.1).pos x.val.2
       have hιp : #ιp ≤ σ' + g σ' 0 := (Cardinal.mk_subtype_le _).trans ((hsig _).trans
         ((mul_le_mul' hα' le_rfl).trans
           ((Cardinal.mul_eq_left hσ'inf hσ'inf Cardinal.aleph0_pos.ne').le.trans hσ'χ)))
-      obtain ⟨qpos', hq'S, hsame, hside⟩ := hmove hιp p (fun x => x.2) hρ qpos (fun x =>
+      obtain ⟨qpos', hq'S, hsame, hside⟩ := hmove hιp p (fun x => x.property) hρ qpos (fun x =>
         hrV x.1 x.2)
       let pos' : ∀ k, Fin (E.arity (r k).label) → J := fun k b => qpos' ⟨k, b⟩
       have hrr : ∀ k b l c, ((r k).pos b < (r l).pos c ↔ pos' k b < pos' l c) := fun k b l c => by
@@ -219,7 +220,7 @@ theorem infra_12_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         (hrr k a k b).1 ((r k).increasing hab)
       have hsz' : #(α ⊕ ι') ≤ σ' + g σ' 0 := hsz
       have hA := infra_12_6_ab_pattern_strip K E D V S hVc z (fun i a =>
-        ((z' i).pos a).2) r hrV pos'
+        ((z' i).pos a).property) r hrV pos'
         hmono (fun k b => hSV _ (hq'S _)) (fun i a k b hiS => by
           have h1 := hsame.2 (Sum.inl (Sum.inl ⟨⟨i, a⟩, hiS⟩)) (Sum.inr ⟨k, b⟩)
           have h2 := hsame.2 (Sum.inr ⟨k, b⟩) (Sum.inl (Sum.inl ⟨⟨i, a⟩, hiS⟩))

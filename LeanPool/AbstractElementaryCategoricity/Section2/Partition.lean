@@ -98,7 +98,8 @@ lemma card_ksubset {β : Type u} [LinearOrder β] {μ : Cardinal.{u}}
     intro s t hst
     apply Subtype.ext
     apply Finset.coe_injective
-    rw [← Finset.range_orderEmbOfFin s.val s.property, ← Finset.range_orderEmbOfFin t.val t.property]
+    rw [← Finset.range_orderEmbOfFin s.val s.property,
+      ← Finset.range_orderEmbOfFin t.val t.property]
     exact congrArg Set.range (funext (congrFun hst))
   have hfun : #(Fin n → β) = #β ^ n := by
     have hequiv : #(Fin n → β) = #(ULift.{u} (Fin n) → β) :=
@@ -801,7 +802,8 @@ lemma subsetColor_apply {m : ℕ} {idx α C : Type u} [LinearOrder idx]
     {v : α} (hnot : v ∉ (s.val.attach).map ⟨fun z => g ⟨z.val, hsub z.val z.property⟩, hinj⟩) :
     subsetColor color default g v s =
       color ⟨insert v ((s.val.attach).map ⟨fun z => g ⟨z.val, hsub z.val z.property⟩, hinj⟩), by
-        rw [Finset.card_insert_of_notMem hnot, Finset.card_map, Finset.card_attach, s.property]⟩ := by
+        rw [Finset.card_insert_of_notMem hnot, Finset.card_map, Finset.card_attach,
+          s.property]⟩ := by
   unfold subsetColor
   rw [dite_eq_left hsub, dite_eq_left hinj, dite_eq_left hnot]
 
@@ -904,7 +906,8 @@ lemma branch_end {m : ℕ} {idx α : Type u} [LinearOrder idx] [WellFoundedLT id
     have hsubIdx : ∀ j ∈ heights, j ≤ i := fun j hj => Finset.le_max' heights j hj
     have hprefix : ∀ j (hj : j ∈ heights), g ⟨j, hsubIdx j hj⟩ = point j :=
       fun j hj => nodePrefix_point e color default hu (hsubIdx j hj) hinc
-    have hinjG : Function.Injective (fun z : {j // j ∈ heights} => g ⟨z.val, hsubIdx z.val z.property⟩) := by
+    have hinjG : Function.Injective
+        (fun z : {j // j ∈ heights} => g ⟨z.val, hsubIdx z.val z.property⟩) := by
       intro a b hab
       have hpts : point a.val = point b.val := by
         rw [← hprefix a.val a.property, ← hprefix b.val b.property]

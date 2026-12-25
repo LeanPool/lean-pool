@@ -39,12 +39,12 @@ theorem Es_term {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {SL : SampleLang83G W P R} (Hc : Hulls83G SL) (A : EvalCol83G SL Hc)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) (s : Finset I)
-    (U : OCol83.Idx I) (hU : U.1 ⊆ s) (x : HullK Hc U.1.card.pred) :
+    (U : OCol83.Idx I) (hU : U.val ⊆ s) (x : HullK Hc U.val.card.pred) :
     ∃ τ : SL.L.Term ({a // a ∈ s} × Fin SL.r), Es Hc A I hI U x =
-      @Language.Term.realize SL.L _ (A.lstr I hI) _ (fun q => A.seq I hI q.1.1 q.2) τ := by
+      @Language.Term.realize SL.L _ (A.lstr I hI) _ (fun q => A.seq I hI q.1.val q.2) τ := by
   let _i : SL.L.Structure (A.EH I hI) := A.lstr I hI
   rw [Es_apply]
-  refine ⟨x.out.relabel (fun ai => (⟨U.1.orderEmbOfFin (card_succ_pred U) ai.1,
+  refine ⟨x.out.relabel (fun ai => (⟨U.val.orderEmbOfFin (card_succ_pred U) ai.1,
     hU (Finset.orderEmbOfFin_mem _ _ _)⟩, ai.2)), ?_⟩
   rw [Language.Term.realize_relabel]
   rfl
@@ -55,11 +55,11 @@ theorem cH_term {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {SL : SampleLang83G W P R} (Hc : Hulls83G SL) (A : EvalCol83G SL Hc) (t : Fin 3)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) (s : Finset I)
-    (U : OCol83.Idx I) (hU : U.1 ⊆ s) (p : G Hc t U.1.card.pred) :
+    (U : OCol83.Idx I) (hU : U.val ⊆ s) (p : G Hc t U.val.card.pred) :
     ∃ τ : SL.L.Term ({a // a ∈ s} × Fin SL.r), cH Hc A t I hI (chι Hc t I U p) =
-      @Language.Term.realize SL.L _ (A.lstr I hI) _ (fun q => A.seq I hI q.1.1 q.2) τ := by
+      @Language.Term.realize SL.L _ (A.lstr I hI) _ (fun q => A.seq I hI q.1.val q.2) τ := by
   rw [cH_spec]
-  exact Es_term Hc A I hI s U hU p.1
+  exact Es_term Hc A I hI s U hU p.val
 
 /-- English (Lemma 8.3 proof): 3387 "Every term has finite arity"; 3364 "The evaluation and
   representation functions give both directions of generation"; 3366 "Representation equalities
@@ -86,22 +86,22 @@ theorem infra_83_eval_supp_general {K : AbstractElementaryClass.{u}} {S : System
         ∀ v x (s : Finset I), InSupp83 (FbT Hc) I s (Sum.inl v) ((eXo Hc A N I hI v).symm x) →
         ∃ Q : Finset (Ch Hc 0 I), (∀ z ∈ Q, ∃ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
             cH Hc A 0 I hI z = @Language.Term.realize SL.L _ (A.lstr I hI) _ (fun p =>
-              A.seq I hI p.1.1 p.2) t) ∧
+              A.seq I hI p.1.val p.2) t) ∧
           InSupp83 W.template (Ch Hc 0 I) Q v ((eXo Hc A N I hI v).symm x)) ∧
       (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T),
         ∀ v y (s : Finset I), InSupp83 (FbT Hc) I s (Sum.inr v) ((eYo Hc A N I hI v).symm y) →
         ∃ Q : Finset (Ch Hc 0 I ⊕ₗ Ch Hc 2 I),
           (∀ z ∈ Q, ∃ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
             Sum.elim (cH Hc A 0 I hI) (cH Hc A 2 I hI) (ofLex z) =
-              @Language.Term.realize SL.L _ (A.lstr I hI) _ (fun p => A.seq I hI p.1.1 p.2) t) ∧
+              @Language.Term.realize SL.L _ (A.lstr I hI) _ (fun p => A.seq I hI p.1.val p.2) t) ∧
           InSupp83 W.template (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) Q v
             ((eLo Hc A N I hI v).symm ((toLo Hc A N I hI).onVertex v y))) := by
   classical
   refine ⟨fun I _ _ _ hI y => ?_, fun I _ _ _ hI v x s hs => ?_, fun I _ _ _ hI v y s hs => ?_⟩
   · obtain ⟨u, ρ, hρ⟩ := OCol83.template_cover W.template SL.fs (hG Hc 1) (hG_id Hc 1)
       (hG_comp Hc 1) I y.1 ((eYo Hc A N I hI y.1).symm y.2)
-    obtain ⟨hne, y', hy'⟩ := supp_of_cover Hc 1 I u.1 y.1 u subset_rfl ρ
-    exact ⟨u.1, hne, y', hy'.trans hρ⟩
+    obtain ⟨hne, y', hy'⟩ := supp_of_cover Hc 1 I u.val y.1 u subset_rfl ρ
+    exact ⟨u.val, hne, y', hy'.trans hρ⟩
   · obtain ⟨hne, y', hy'⟩ := hs
     obtain ⟨U, ρ, hUs, hρ⟩ := supp_cover Hc 0 I s v y'
     have hx : (eXo Hc A N I hI v).symm x = (W.template.onOrder (chι Hc 0 I U)).onVertex v ρ :=
@@ -124,7 +124,7 @@ theorem infra_83_eval_supp_general {K : AbstractElementaryClass.{u}} {S : System
     obtain ⟨U, ρ, hUs, hρ⟩ := supp_cover Hc 1 I s v y'
     have hy : (eYo Hc A N I hI v).symm y = (W.template.onOrder (chι Hc 1 I U)).onVertex v ρ :=
       hy'.symm.trans hρ
-    obtain ⟨θ1, h1⟩ := (level_emb Hc U.1.card.pred).2
+    obtain ⟨θ1, h1⟩ := (level_emb Hc U.val.card.pred).2
     obtain ⟨l', g', hg', l'', q, hq, -, hσ, -⟩ := h1.2.1 v ρ
     have hlam := XY_spec Hc |>.2 I v _ _ (relZL_of Hc I v U ρ (θ1 v ρ) (h1.2.1 v ρ))
     have hL : (eLo Hc A N I hI v).symm ((toLo Hc A N I hI).onVertex v y) =

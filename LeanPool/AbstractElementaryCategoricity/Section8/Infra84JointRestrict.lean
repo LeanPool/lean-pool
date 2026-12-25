@@ -54,7 +54,7 @@ theorem infra_84_joint_restrict {K : AbstractElementaryClass.{u}} {S : SystemSha
   have hidx : #(F.M.bIdx ⊕ ι) < F.M.μ := by
     have : Finite F.M.bIdx :=
       Finite.of_equiv _ (F.M.realEq.trans (P.arity F.M.hμ F.M.X)).symm
-    have hb : #F.M.bIdx < ℵ₀ := Cardinal.lt_aleph0_of_finite _
+    have hb : #F.M.bIdx < ℵ₀ := Cardinal.mk_lt_aleph0 _
     rw [mk_sum, lift_id, lift_id]
     exact add_lt_of_lt (W.eligible_infinite _ F.M.hμ) (hb.trans_le (W.eligible_infinite _
       F.M.hμ)) hι

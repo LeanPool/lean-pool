@@ -331,17 +331,17 @@ theorem MarkedPair.exhaust_component
   classical
   let idx (n : ℕ) := {i : α n // ∃ x, xs n i = embed x}
   let entries (n : ℕ) (i : idx n) : Occurrence K S (W.asSystem M.hμ B) :=
-    Classical.choose i.2
-  have hentry : ∀ n (i : idx n), xs n i.1 = embed (entries n i) :=
-    fun _ i => Classical.choose_spec i.2
+    Classical.choose i.property
+  have hentry : ∀ n (i : idx n), xs n i.val = embed (entries n i) :=
+    fun _ i => Classical.choose_spec i.property
   apply hW.2.2.2.1.exhaustion B B partf entries
   · intro n
     exact (mk_subtype_le _).trans_lt (hα n)
   · intro n
     obtain ⟨e, he⟩ := hmono n
-    refine ⟨fun i => ⟨e i.1, ?_⟩, ?_⟩
-    · obtain ⟨x, hx⟩ := i.2
-      exact ⟨x, (he i.1).trans hx⟩
+    refine ⟨fun i => ⟨e i.val, ?_⟩, ?_⟩
+    · obtain ⟨x, hx⟩ := i.property
+      exact ⟨x, (he i.val).trans hx⟩
     · intro i
       apply hembed
       rw [← hentry, ← hentry, he]

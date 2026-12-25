@@ -121,7 +121,7 @@ theorem infra_9_6_one_upper
       hTied' hK'
   have : Finite pX.idx := Finite.of_equiv _ (p.arity hμ0 X).symm
   have hidx : #pX.idx < μ :=
-    (Cardinal.lt_aleph0_of_finite pX.idx).trans_le (C.W.eligible_infinite μ hμ0)
+    (Cardinal.mk_lt_aleph0 pX.idx).trans_le (C.W.eligible_infinite μ hμ0)
   have hSource : SameGaloisType pX
       (asTuple mJ.incl mJ.permitted mJ.mark) (Equiv.refl _) (Equiv.refl _) :=
     mJ.realizes.symm

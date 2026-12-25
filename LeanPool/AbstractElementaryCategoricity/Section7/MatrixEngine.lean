@@ -357,26 +357,26 @@ theorem infra_78_pairMatrix_compLaw : (infra78PairMatrix hρκ s0 sop limE hsop)
 include hρκ hsop in
 /-- At a limit stage the recursion matrix is given by the limit operator on the earlier stages. -/
 theorem infra_78_pairMatrix_limit {k : (Order.succ ρ).ord.ToType} (hk : Order.IsSuccLimit k) :
-    infra78LimSpec (fun j : Set.Iio k => infra78PcObj s0 sop limE j.1)
-      (fun i j : Set.Iio k => infra78PcMap s0 sop limE i.1 j.1)
-      (limE k (fun j => infra78PcObj s0 sop limE j.1)
-        (fun i j => infra78PcMap s0 sop limE i.1 j.1))
-      (infra78PcObj s0 sop limE k, fun j => infra78PcMap s0 sop limE j.1 k) := by
+    infra78LimSpec (fun j : Set.Iio k => infra78PcObj s0 sop limE j.val)
+      (fun i j : Set.Iio k => infra78PcMap s0 sop limE i.val j.val)
+      (limE k (fun j => infra78PcObj s0 sop limE j.val)
+        (fun i j => infra78PcMap s0 sop limE i.val j.val))
+      (infra78PcObj s0 sop limE k, fun j => infra78PcMap s0 sop limE j.val k) := by
   have hmin : ¬ IsMin k := hk.not_isMin
   have hs : ¬ ∃ β, β ⋖ k := fun ⟨β, hβ⟩ => hk.isSuccPrelimit β hβ
   obtain ⟨hA, hI, hC⟩ := infra_78_pairChain_laws hρκ s0 sop limE hsop
   obtain ⟨hc, hm⟩ := infra_78_engine_lim_eq s0 infra78StepId infra78StepComp sop
     (infra78PairLop s0 limE) hmin hs
   have hspec := infra_78_pairLop_spec s0 limE k _ _
-    (infra_78_limSpec_exists hρκ hk (fun j : Set.Iio k => infra78PcObj s0 sop limE j.1)
-      (fun i j : Set.Iio k => infra78PcMap s0 sop limE i.1 j.1) _
+    (infra_78_limSpec_exists hρκ hk (fun j : Set.Iio k => infra78PcObj s0 sop limE j.val)
+      (fun i j : Set.Iio k => infra78PcMap s0 sop limE i.val j.val) _
       ⟨fun i j h => hA i j h, fun i => hI i, fun i j l h₁ h₂ => hC i j l h₁ h₂⟩)
   have hout : (infra78PcObj s0 sop limE k, fun j : Set.Iio k =>
-    infra78PcMap s0 sop limE j.1 k) =
-      infra78PairLop s0 limE k (fun j : Set.Iio k => infra78PcObj s0 sop limE j.1)
-        (fun i j : Set.Iio k => infra78PcMap s0 sop limE i.1 j.1) := by
+    infra78PcMap s0 sop limE j.val k) =
+      infra78PairLop s0 limE k (fun j : Set.Iio k => infra78PcObj s0 sop limE j.val)
+        (fun i j : Set.Iio k => infra78PcMap s0 sop limE i.val j.val) := by
     refine Prod.ext hc (funext fun j => ?_)
-    exact (hm j.1).trans (dite_eq_left j.2)
+    exact (hm j.val).trans (dite_eq_left j.property)
   rw [hout]
   exact hspec
 
@@ -385,9 +385,11 @@ theorem infra_78_pairMatrix_contAtLimits :
     (infra78PairMatrix hρκ s0 sop limE hsop).ContAtLimits := by
   refine ⟨fun i hi x => ?_, fun i hi x => ?_⟩
   · obtain ⟨j, y, hy⟩ := (infra_78_pairMatrix_limit hρκ s0 sop limE hsop hi).2.2.2.1 x
-    exact ⟨j.1, j.2, y, (infra_78_pairMatrix_stepX_apply hρκ s0 sop limE hsop j.2.le y).trans hy⟩
+    exact ⟨j.val, j.property, y,
+      (infra_78_pairMatrix_stepX_apply hρκ s0 sop limE hsop j.property.le y).trans hy⟩
   · obtain ⟨j, y, hy⟩ := (infra_78_pairMatrix_limit hρκ s0 sop limE hsop hi).2.2.2.2 x
-    exact ⟨j.1, j.2, y, (infra_78_pairMatrix_stepY_apply hρκ s0 sop limE hsop j.2.le y).trans hy⟩
+    exact ⟨j.val, j.property, y,
+      (infra_78_pairMatrix_stepY_apply hρκ s0 sop limE hsop j.property.le y).trans hy⟩
 
 include hρκ hsop in
 /-- At a successor stage the recursion matrix is given by the successor operator. -/

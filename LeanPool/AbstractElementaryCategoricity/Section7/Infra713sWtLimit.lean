@@ -70,8 +70,8 @@ theorem infra_713s_wt_limit {W : WorkingScheme K S} (hW : IsWorkingPackage W) {�
     let G : (Σ i, ((W.asSystem hμ (M i)).obj v).carrier) → ((W.asSystem hμ N).obj v).carrier :=
       fun p => (g p.1).onVertex v p.2
     let r : Set.range G → (Σ i, ((W.asSystem hμ (M i)).obj v).carrier) :=
-      fun y => Classical.choose y.2
-    have hr : ∀ y, G (r y) = y.1 := fun y => Classical.choose_spec y.2
+      fun y => Classical.choose y.property
+    have hr : ∀ y, G (r y) = y.val := fun y => Classical.choose_spec y.property
     refine ⟨Set.range r, ?_, fun i x => ?_⟩
     · calc #(Set.range r) ≤ #(Set.range G) := Cardinal.mk_range_le
         _ ≤ #((W.asSystem hμ N).obj v).carrier := Cardinal.mk_subtype_le _

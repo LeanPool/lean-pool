@@ -64,8 +64,8 @@ theorem not_none_generates {C : Type u}
   obtain ⟨H, hH, d0, hc⟩ := hpart ι hRι D hD color
   have : Infinite ↥H := Cardinal.infinite_iff.mpr (by simpa using hH)
   obtain ⟨f₀, hmono | hanti⟩ := Infinite.exists_strictMono_or_strictAnti ↥H
-  · let f : ℕ → ι := fun n => (f₀ n).1
-    have hfH (n : ℕ) : f n ∈ H := (f₀ n).2
+  · let f : ℕ → ι := fun n => (f₀ n).val
+    have hfH (n : ℕ) : f n ∈ H := (f₀ n).property
     have hfmono : StrictMono f := fun n m hnm => Subtype.coe_lt_coe.mpr (hmono hnm)
     have hfm01 : f 0 < f 1 := hfmono Nat.zero_lt_one
     have hsub01 : ∀ x ∈ ({f 0, f 1} : Finset ι), x ∈ H := by

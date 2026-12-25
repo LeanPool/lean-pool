@@ -82,7 +82,7 @@ open Classical in
 def infra78BkTuple (i : (Order.succ ρ).ord.ToType) (s : Set (infra78BkCarrier M i)) :
     TupleOver K oneVertexShape P.scheme hκ (M.X i) :=
   ⟨κ, hκ, M.Y i, M.pair i, M.pair_permitted i, (Sum.inr ⁻¹' s : Set _),
-    fun k => (M.Y i).occ k.1⟩
+    fun k => (M.Y i).occ k.val⟩
 
 
 open Classical in
@@ -141,7 +141,7 @@ requirement 1 holds at every stage `i` with `cf(i) > λ`. -/
 theorem infra_78_bookkeeping_req1_high_cof (hM : M.CompLaw) {ℓ : Cardinal.{u}}
     (hℓel : ℓ ∈ P.eligible) (R : ∀ i, Set (infra78BkCarrier M i))
     (hmono : ∀ {j i} (h : j < i), infra78BkStep M h '' R j ⊆ R i)
-    (hlim : ∀ i, Order.IsSuccLimit i → R i = ⋃ j : Set.Iio i, infra78BkStep M j.2 '' R j.1)
+    (hlim : ∀ i, Order.IsSuccLimit i → R i = ⋃ j : Set.Iio i, infra78BkStep M j.property '' R j.val)
     (hsupp : ∀ i, ¬ Order.IsSuccLimit i → ∀ s ⊆ R i, #s ≤ ℓ → infra78BkReq1 M hℓel i s (R i))
     (i : (Order.succ ρ).ord.ToType) (hcof : ℓ < Order.cof (Set.Iio i))
     (s : Set (infra78BkCarrier M i)) (hs : s ⊆ R i) (hsl : #s ≤ ℓ) :
@@ -193,7 +193,7 @@ theorem infra_78_bookkeeping_req1_high_cof (hM : M.CompLaw) {ℓ : Cardinal.{u}}
     exact ⟨infra78BkStep M hjk z, hmono hjk ⟨z, hz, rfl⟩,
       (infra_78_bkStep_trans M hM hjk hki z).symm⟩
   -- a small preimage inside `R k`
-  have hpre : ∀ x : s, ∃ z ∈ R k, infra78BkStep M hki z = x.1 := fun x => hsk x.2
+  have hpre : ∀ x : s, ∃ z ∈ R k, infra78BkStep M hki z = x.val := fun x => hsk x.property
   choose pre hpreR hpreEq using hpre
   set s' : Set (infra78BkCarrier M k) := Set.range pre
   have hs'R : s' ⊆ R k := by rintro _ ⟨x, rfl⟩; exact hpreR x
@@ -261,7 +261,7 @@ noncomputable def infra78SeqHostTransfer {P : SingleModelData K} {μ : Cardinal.
   few_exceptions := fun {ι} Z hZ => by
     classical
     refine le_trans ?_ (s.few_exceptions Z hZ)
-    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
       (by
         intro j₁ j₂ hj
         apply Subtype.ext
@@ -304,52 +304,52 @@ def Infra78Matrix.ContAtLimits : Prop :=
 open Classical in
 /-- The stage of the matrix with ordinal index `α` below the ordinal of `i`. -/
 noncomputable def infra78Stg (i : (Order.succ ρ).ord.ToType) (α : Ordinal.{u})
-    (hα : α < (Ordinal.ToType.toOrd i).1) : (Order.succ ρ).ord.ToType :=
-  Ordinal.ToType.mk ⟨α, hα.trans (Ordinal.ToType.toOrd i).2⟩
+    (hα : α < (Ordinal.ToType.toOrd i).val) : (Order.succ ρ).ord.ToType :=
+  Ordinal.ToType.mk ⟨α, hα.trans (Ordinal.ToType.toOrd i).property⟩
 
 open Classical in
 theorem infra_78_stg_lt (i : (Order.succ ρ).ord.ToType) (α : Ordinal.{u})
-    (hα : α < (Ordinal.ToType.toOrd i).1) : infra78Stg (ρ := ρ) i α hα < i := by
+    (hα : α < (Ordinal.ToType.toOrd i).val) : infra78Stg (ρ := ρ) i α hα < i := by
   have : Ordinal.ToType.mk (Ordinal.ToType.toOrd i) = i := Ordinal.ToType.mk.apply_symm_apply i
   conv_rhs => rw [← this]
   exact Ordinal.ToType.mk.lt_iff_lt.2 hα
 
 open Classical in
 theorem infra_78_stg_mono (i : (Order.succ ρ).ord.ToType) {α β : Ordinal.{u}}
-    (hα : α < (Ordinal.ToType.toOrd i).1) (hβ : β < (Ordinal.ToType.toOrd i).1) (h : α ≤ β) :
+    (hα : α < (Ordinal.ToType.toOrd i).val) (hβ : β < (Ordinal.ToType.toOrd i).val) (h : α ≤ β) :
     infra78Stg (ρ := ρ) i α hα ≤ infra78Stg i β hβ :=
   Ordinal.ToType.mk.le_iff_le.2 h
 
 open Classical in
 theorem infra_78_stg_surj (i j : (Order.succ ρ).ord.ToType) (hj : j < i) :
-    ∃ α, ∃ hα : α < (Ordinal.ToType.toOrd i).1, infra78Stg (ρ := ρ) i α hα = j :=
-  ⟨(Ordinal.ToType.toOrd j).1, Ordinal.ToType.mk.symm.lt_iff_lt.2 hj,
+    ∃ α, ∃ hα : α < (Ordinal.ToType.toOrd i).val, infra78Stg (ρ := ρ) i α hα = j :=
+  ⟨(Ordinal.ToType.toOrd j).val, Ordinal.ToType.mk.symm.lt_iff_lt.2 hj,
     Ordinal.ToType.mk.apply_symm_apply j⟩
 
 open Classical in
 theorem infra_78_stg_ord_limit (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSuccLimit i) :
-    (0 : Ordinal.{u}) < (Ordinal.ToType.toOrd i).1 ∧
-      Order.IsSuccLimit (Ordinal.ToType.toOrd i).1 := by
-  have hne : (Ordinal.ToType.toOrd i).1 ≠ 0 := by
+    (0 : Ordinal.{u}) < (Ordinal.ToType.toOrd i).val ∧
+      Order.IsSuccLimit (Ordinal.ToType.toOrd i).val := by
+  have hne : (Ordinal.ToType.toOrd i).val ≠ 0 := by
     intro h0
     apply hi.not_isMin
     intro j _
     have : (Ordinal.ToType.toOrd i) ≤ Ordinal.ToType.toOrd j := by
-      change (Ordinal.ToType.toOrd i).1 ≤ (Ordinal.ToType.toOrd j).1
+      change (Ordinal.ToType.toOrd i).val ≤ (Ordinal.ToType.toOrd j).val
       rw [h0]; exact zero_le
     exact Ordinal.ToType.mk.symm.le_iff_le.1 this
   refine ⟨pos_iff_ne_zero.2 hne, ?_⟩
   rw [Order.isSuccLimit_iff]
   refine ⟨fun hm => hne (hm.eq_bot), ?_⟩
   intro b hb
-  have hbδ : b < (Ordinal.ToType.toOrd i).1 := hb.lt
+  have hbδ : b < (Ordinal.ToType.toOrd i).val := hb.lt
   apply hi.isSuccPrelimit (infra78Stg i b hbδ)
   refine ⟨infra_78_stg_lt i b hbδ, fun c hbc hci => ?_⟩
-  have h1 : b < (Ordinal.ToType.toOrd c).1 := by
+  have h1 : b < (Ordinal.ToType.toOrd c).val := by
     have := Ordinal.ToType.mk.symm.lt_iff_lt.2 hbc
     simp only [infra78Stg, OrderIso.symm_apply_apply] at this
     exact this
-  have h2 : (Ordinal.ToType.toOrd c).1 < (Ordinal.ToType.toOrd i).1 :=
+  have h2 : (Ordinal.ToType.toOrd c).val < (Ordinal.ToType.toOrd i).val :=
     Ordinal.ToType.mk.symm.lt_iff_lt.2 hci
   exact hb.2 h1 h2
 
@@ -358,7 +358,7 @@ open Classical in
 law and continuity at limits). -/
 noncomputable def infra78StageChain (hM : M.CompLaw) (hC : M.ContAtLimits)
     (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSuccLimit i) : SameLevelChain P hκ where
-  δ := (Ordinal.ToType.toOrd i).1
+  δ := (Ordinal.ToType.toOrd i).val
   hlim := infra_78_stg_ord_limit i hi
   obj α hα := M.X (infra78Stg i α hα)
   le hα hβ h := M.stepX (infra_78_stg_mono i hα hβ h)
@@ -380,17 +380,17 @@ open Classical in
 theorem infra_78_stageChain_cof (hM : M.CompLaw) (hC : M.ContAtLimits)
     (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSuccLimit i) :
     (infra78StageChain M hM hC i hi).δ.cof = Order.cof (Set.Iio i) := by
-  change (Ordinal.ToType.toOrd i).1.cof = _
-  let f : Set.Iio i → Set.Iio (Ordinal.ToType.toOrd i).1 := fun j =>
-    ⟨(Ordinal.ToType.toOrd j.1).1, Ordinal.ToType.mk.symm.lt_iff_lt.2 j.2⟩
+  change (Ordinal.ToType.toOrd i).val.cof = _
+  let f : Set.Iio i → Set.Iio (Ordinal.ToType.toOrd i).val := fun j =>
+    ⟨(Ordinal.ToType.toOrd j.val).val, Ordinal.ToType.mk.symm.lt_iff_lt.2 j.property⟩
   have hf : StrictMono f := fun a b hab => by
-    change (Ordinal.ToType.toOrd a.1).1 < (Ordinal.ToType.toOrd b.1).1
+    change (Ordinal.ToType.toOrd a.val).val < (Ordinal.ToType.toOrd b.val).val
     exact Ordinal.ToType.mk.symm.lt_iff_lt.2 hab
   have hfs : Function.Surjective f := by
     intro α
-    refine ⟨⟨infra78Stg i α.1 α.2, infra_78_stg_lt i α.1 α.2⟩, ?_⟩
+    refine ⟨⟨infra78Stg i α.val α.property, infra_78_stg_lt i α.val α.property⟩, ?_⟩
     apply Subtype.ext
-    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk _)).1 = α.1
+    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk _)).val = α.val
     rw [OrderIso.symm_apply_apply]
   have e := (hf.orderIsoOfSurjective f hfs).trans Ordinal.ToType.mk
   rw [OrderIso.cof_congr e, Ordinal.cof_toType]
@@ -400,7 +400,7 @@ open Classical in
 `k` above a given `j₀ < i` (composition law). -/
 theorem infra_78_bk_pull (hM : M.CompLaw) {ℓ : Cardinal.{u}} (R : ∀ i, Set (infra78BkCarrier M i))
     (hmono : ∀ {j i} (h : j < i), infra78BkStep M h '' R j ⊆ R i)
-    (hlim : ∀ i, Order.IsSuccLimit i → R i = ⋃ j : Set.Iio i, infra78BkStep M j.2 '' R j.1)
+    (hlim : ∀ i, Order.IsSuccLimit i → R i = ⋃ j : Set.Iio i, infra78BkStep M j.property '' R j.val)
     (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSuccLimit i) (hcof : ℓ < Order.cof (Set.Iio i))
     (s : Set (infra78BkCarrier M i)) (hs : s ⊆ R i) (hsl : #s ≤ ℓ)
     (j₀ : (Order.succ ρ).ord.ToType) (hj₀ : j₀ < i) :
@@ -451,14 +451,14 @@ theorem infra_78_bk_pull (hM : M.CompLaw) {ℓ : Cardinal.{u}} (R : ∀ i, Set (
     obtain ⟨z, hz, rfl⟩ := hsj hx
     exact ⟨infra78BkStep M hj₁k z, hmono hj₁k ⟨z, hz, rfl⟩,
       (infra_78_bkStep_trans M hM hj₁k hki z).symm⟩
-  have hpre : ∀ x : s, ∃ z ∈ R k, infra78BkStep M hki z = x.1 := fun x => hsk x.2
+  have hpre : ∀ x : s, ∃ z ∈ R k, infra78BkStep M hki z = x.val := fun x => hsk x.property
   choose pre hpreR hpreEq using hpre
   refine ⟨k, hki, lt_of_le_of_lt (le_max_left _ _) hmk, hk, Set.range pre, ?_,
     Cardinal.mk_range_le.trans hsl, ?_⟩
   · rintro _ ⟨x, rfl⟩; exact hpreR x
   · ext x
     constructor
-    · rintro ⟨_, ⟨y, rfl⟩, rfl⟩; rw [hpreEq y]; exact y.2
+    · rintro ⟨_, ⟨y, rfl⟩, rfl⟩; rw [hpreEq y]; exact y.property
     · intro hx; exact ⟨pre ⟨x, hx⟩, ⟨_, rfl⟩, hpreEq _⟩
 
 open Classical in
@@ -477,7 +477,7 @@ theorem infra_78_bookkeeping_req2_high_cof (hM : M.CompLaw) (hC : M.ContAtLimits
     (hrec : κ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ κ)
     (R : ∀ i, Set (infra78BkCarrier M i))
     (hmono : ∀ {j i} (h : j < i), infra78BkStep M h '' R j ⊆ R i)
-    (hlim : ∀ i, Order.IsSuccLimit i → R i = ⋃ j : Set.Iio i, infra78BkStep M j.2 '' R j.1)
+    (hlim : ∀ i, Order.IsSuccLimit i → R i = ⋃ j : Set.Iio i, infra78BkStep M j.property '' R j.val)
     (hsupp : ∀ i, ¬ Order.IsSuccLimit i → ∀ s ⊆ R i, #s ≤ ℓ →
       #(Sum.inr ⁻¹' s : Set (M.Y i).model.carrier) ≤ σ →
       ∃ seq : ApproximationSequence (infra78BkTuple M i s), seq.τ = ℓ ∧
@@ -508,10 +508,10 @@ theorem infra_78_bookkeeping_req2_high_cof (hM : M.CompLaw) (hC : M.ContAtLimits
     infra_78_bk_pull M hM R hmono hlim i hi hcof s hs hsl j₀ hj₀
   -- the top points of `s'` correspond to those of `s`
   have hmemY : ∀ y : (Sum.inr ⁻¹' s' : Set (M.Y k).model.carrier),
-      (M.stepY hk.le).onVertex PUnit.unit y.1 ∈ (Sum.inr ⁻¹' s : Set (M.Y i).model.carrier) := by
+      (M.stepY hk.le).onVertex PUnit.unit y.val ∈ (Sum.inr ⁻¹' s : Set (M.Y i).model.carrier) := by
     intro y
     rw [← hs'eq]
-    exact ⟨Sum.inr y.1, y.2, rfl⟩
+    exact ⟨Sum.inr y.val, y.property, rfl⟩
   let eF : (Sum.inr ⁻¹' s' : Set (M.Y k).model.carrier) →
       (Sum.inr ⁻¹' s : Set (M.Y i).model.carrier) := fun y => ⟨_, hmemY y⟩
   have heF : Function.Bijective eF := by
@@ -567,7 +567,7 @@ open Classical in
 /-- The tuple of top points of `s ⊆ |X| ⊕ |Y|` over `X` (realized in `Y` along `f`). -/
 def infra78PairTuple (s : Set (X.model.carrier ⊕ Y.model.carrier)) :
     TupleOver K oneVertexShape P.scheme hκ X :=
-  ⟨κ, hκ, Y, f, hf, (Sum.inr ⁻¹' s : Set _), fun k => Y.occ k.1⟩
+  ⟨κ, hκ, Y, f, hf, (Sum.inr ⁻¹' s : Set _), fun k => Y.occ k.val⟩
 
 open Classical in
 /-- Pair-local closure requirement 1 request. -/
@@ -608,7 +608,7 @@ so every list of length `≤ λ` from `s` (with arbitrary repetitions) is an INJ
 of it. -/
 def infra78PairRep (ℓ : Cardinal.{u}) (s : Set (X.model.carrier ⊕ Y.model.carrier)) :
     (Sum.inr ⁻¹' s : Set Y.model.carrier) × ℓ.ord.ToType → Y.model.carrier :=
-  fun x => x.1.1
+  fun x => x.1.val
 
 open Classical in
 /-- Pair-local list-indexed closure requirement 2 request (the repetition list of `s`). -/
@@ -812,7 +812,7 @@ theorem infra_78_bookkeeping_req2_list_high_cof (hM : M.CompLaw) (hC : M.ContAtL
     (hℓσ : ℓ ≤ σ) (hrec : κ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ κ)
     (R : ∀ i, Set (infra78BkCarrier M i))
     (hmono : ∀ {j i} (h : j < i), infra78BkStep M h '' R j ⊆ R i)
-    (hlim : ∀ i, Order.IsSuccLimit i → R i = ⋃ j : Set.Iio i, infra78BkStep M j.2 '' R j.1)
+    (hlim : ∀ i, Order.IsSuccLimit i → R i = ⋃ j : Set.Iio i, infra78BkStep M j.property '' R j.val)
     (hsupp : ∀ i, ¬ Order.IsSuccLimit i → ∀ {I : Type u} (d : I → (M.Y i).model.carrier),
       #I ≤ ℓ → (∀ k, (Sum.inr (d k) : infra78BkCarrier M i) ∈ R i) →
       ∃ seq : ApproximationSequence (infra78BkListTuple M i d), seq.τ = ℓ ∧

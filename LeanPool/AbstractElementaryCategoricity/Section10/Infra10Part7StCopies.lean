@@ -117,7 +117,7 @@ theorem infra_10_7_st_copies (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   -- the parameters at stage `i`: `M₀`, `Z`, and all earlier copies
   let Par : (i : θ.ord.ToType) → (∀ j, j < i → List B.M.carrier) → Set B.M.carrier :=
     fun i prev => Set.range B.copy ∪ Set.range Z ∪
-      ⋃ j : {j : θ.ord.ToType // j < i}, {a | a ∈ prev j.1 j.2}
+      ⋃ j : {j : θ.ord.ToType // j < i}, {a | a ∈ prev j.val j.property}
   obtain ⟨x, hxeq⟩ : ∃ x : θ.ord.ToType → List B.M.carrier,
       ∀ i, x i = Y (Par i (fun j _ => x j)) :=
     ⟨_, fun i => WellFounded.fix_eq (wellFounded_lt (α := θ.ord.ToType))
@@ -128,12 +128,12 @@ theorem infra_10_7_st_copies (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     have h1 : #(Set.range B.copy) ≤ D.lam0 :=
       Cardinal.mk_range_le.trans (le_of_eq (by simpa [Model.card] using D.card_eq))
     have h2 : #(Set.range Z) ≤ D.lam0 := Cardinal.mk_range_le.trans (hβ.trans hθl).le
-    have h3 : #(⋃ j : {j : θ.ord.ToType // j < i}, {a | a ∈ x j.1}) ≤ D.lam0 := by
+    have h3 : #(⋃ j : {j : θ.ord.ToType // j < i}, {a | a ∈ x j.val}) ≤ D.lam0 := by
       refine (Cardinal.mk_iUnion_le _).trans ?_
       have hs : #{j : θ.ord.ToType // j < i} ≤ θ :=
         (Cardinal.mk_subtype_le _).trans (Cardinal.mk_ord_toType θ).le
-      have hf : (⨆ j : {j : θ.ord.ToType // j < i}, #({a | a ∈ x j.1} : Set B.M.carrier)) ≤ ℵ₀ :=
-        ciSup_le' fun j => (List.finite_toSet (x j.1)).lt_aleph0.le
+      have hf : (⨆ j : {j : θ.ord.ToType // j < i}, #({a | a ∈ x j.val} : Set B.M.carrier)) ≤ ℵ₀ :=
+        ciSup_le' fun j => (List.finite_toSet (x j.val)).mk_lt_aleph0.le
       calc _ ≤ θ * ℵ₀ := mul_le_mul' hs hf
         _ = θ := Cardinal.mul_eq_left hθ0 hθ0 (by simp)
         _ ≤ D.lam0 := hθl.le

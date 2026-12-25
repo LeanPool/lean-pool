@@ -72,7 +72,7 @@ noncomputable def infra611SeqTransport {P : SingleModelData K} {ν : Cardinal.{u
     exact seq.concat_bounded
   few_exceptions := fun {β} W hW => by
     refine le_trans ?_ (seq.few_exceptions W (hW.trans hτle))
-    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩) (by
+    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩) (by
       intro j₁ j₂ hj
       apply Subtype.ext
       have := congrArg Subtype.val hj
@@ -83,7 +83,7 @@ noncomputable def infra611SeqTransport {P : SingleModelData K} {ν : Cardinal.{u
     have D := infra_78_diagramEq_of_sameGalois h W (hb.trans_le (infra_611_le_nu t1))
       (hb.trans_le (infra_611_le_nu t2))
     have hgood' : P.scheme.DiagramEq (X := t1.host) (Y := A)
-        (alignJoint (Equiv.refl t1.idx) (typeJoint (p := t1) W)) (seqJoint (seq.family j.1) W) :=
+        (alignJoint (Equiv.refl t1.idx) (typeJoint (p := t1) W)) (seqJoint (seq.family j.val) W) :=
       infra_611_dEq_comp hgood id (fun c => by cases c <;> rfl) (fun _ => rfl)
     have X := P.scheme.diagram_trans _ _ _ _ _ _ (P.scheme.diagram_symm _ _ _ _ D) hgood'
     refine infra_611_dEq_comp X (Sum.map e' id) ?_ (fun c => by cases c <;> rfl)
@@ -146,18 +146,18 @@ theorem infra_611_tied_mixed
         let fW : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B) :=
           fun b => pushOcc f (W b)
         refine le_trans ?_ (hmaj fW hW)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext
             have := congrArg Subtype.val hj
             exact this)
-        have h2 := P.scheme.diagram_preserved A B f hf (seqJoint (I j.1) W) hsum
+        have h2 := P.scheme.diagram_preserved A B f hf (seqJoint (I j.val) W) hsum
           (hsum.trans_le hνμ)
-        have hpush : (fun t => (⟨(seqJoint (I j.1) W t).1,
-            f.onVertex (seqJoint (I j.1) W t).1 (seqJoint (I j.1) W t).2⟩ :
+        have hpush : (fun t => (⟨(seqJoint (I j.val) W t).1,
+            f.onVertex (seqJoint (I j.val) W t).1 (seqJoint (I j.val) W t).2⟩ :
               Occurrence K oneVertexShape (P.scheme.asSystem hμ B))) =
-            seqJoint (fun k => pushOcc f (I j.1 k)) fW := by
+            seqJoint (fun k => pushOcc f (I j.val k)) fW := by
           funext t
           cases t <;> rfl
         rw [hpush] at h2

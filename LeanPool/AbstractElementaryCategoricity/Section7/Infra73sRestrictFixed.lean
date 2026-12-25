@@ -82,8 +82,8 @@ theorem infra_73s_restrict_fixed {K : AbstractElementaryClass.{u}} {S : SystemSh
   have hmaj : IsMajorityValue seq Y q.hν q.host
       (typeJoint (p := q) (General.pushParams g Y)) := by
     have hfew := infra_72_majority_eq_type seq (General.pushParams g Y) hβτ
-    refine le_trans (Cardinal.mk_le_of_injective (f := fun i => ⟨i.1, fun hgood =>
-      i.2 (W.diagram_trans _ _ _ _ _ _ (hpres i.1) hgood)⟩) ?_) hfew
+    refine le_trans (Cardinal.mk_le_of_injective (f := fun i => ⟨i.val, fun hgood =>
+      i.property (W.diagram_trans _ _ _ _ _ _ (hpres i.val) hgood)⟩) ?_) hfew
     intro a b hab
     simp only [Subtype.mk.injEq] at hab
     exact Subtype.ext hab

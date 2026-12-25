@@ -88,7 +88,7 @@ theorem infra_84_joint_Tprime {K : AbstractElementaryClass.{u}} {S : SystemShape
     have hι : #ι < F.M.μ := F.hM.symm ▸ hu
     have : Finite F.M.bIdx :=
       Finite.of_equiv (Fin P.n) (F.M.realEq.trans (P.arity F.M.hμ F.M.X)).symm
-    have hb : #F.M.bIdx < ℵ₀ := Cardinal.lt_aleph0_of_finite _
+    have hb : #F.M.bIdx < ℵ₀ := Cardinal.mk_lt_aleph0 _
     change #(F.M.bIdx ⊕ ι) < F.M.μ
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt (W.eligible_infinite _ F.M.hμ)

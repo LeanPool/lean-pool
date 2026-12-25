@@ -52,10 +52,10 @@ def PlacedMatch {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) {n : �
     (e : (Y.vertex Finset.univ).carrier ≃[K.τ] (E.obj J).carrier)
     {ζ : Type u} (x : ζ → (X.vertex Finset.univ).carrier)
     (zStar : ζ → SupportTerm E.lab E.arity Jstar) (κ : Cardinal.{u}) : Prop :=
-  ∀ {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
+  ∀ {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier)
     (rq : γ → SupportTerm E.lab E.arity J),
     (∀ i, E.realize (rq i) =
-      e (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) →
+      e (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.val (occ i).1.property (occ i).2))) →
     #γ ≤ κ → #(ζ ⊕ γ) < μ →
     ∀ (σ : Cardinal.{u}) (hσ : #(ζ ⊕ γ) ≤ σ) (_hσinf : aleph0 ≤ σ)
       (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ)) (hJ : SD.t σ ≤ Model.card (E.obj Jstar)),

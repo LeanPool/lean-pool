@@ -45,7 +45,7 @@ theorem exists_orderEmbedding_extend {α β : Type*} [LinearOrder α] [LinearOrd
       · have hTS : T = S := le_antisymm (Finset.sdiff_eq_empty_iff_subset.mp h) hST
         subst hTS
         exact ⟨f, rfl⟩
-      · obtain ⟨a, ha⟩ := Finset.ne_empty_iff_nonempty.mpr h
+      · obtain ⟨a, ha⟩ := Finset.ne_empty_iff_nonempty.mp h
         rw [Finset.mem_sdiff] at ha
         obtain ⟨g', hg'⟩ := exists_orderEmbedding_insert S f a
         have hST' : insert a S ⊆ T := Finset.insert_subset ha.1 hST

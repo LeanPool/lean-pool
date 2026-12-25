@@ -48,11 +48,11 @@ theorem infra_12_2_pad_levels (K : AbstractElementaryClass.{u}) (SD : StableDiag
   classical
   let bb : Cardinal.{u} := max (ls K) aleph0
   let rr : Cardinal.{u} → Cardinal.{u} := fun c =>
-    ⨆ p : Set.Iic c × Set.Iic c, infra69PadRecursion p.1.1 bb p.2.1 (Order.succ p.1.1).ord
+    ⨆ p : Set.Iic c × Set.Iic c, infra69PadRecursion p.1.val bb p.2.val (Order.succ p.1.val).ord
   have hrr : ∀ {c σ κ : Cardinal.{u}}, σ ≤ c → κ ≤ c →
       infra69PadRecursion σ bb κ (Order.succ σ).ord ≤ rr c := fun {c σ κ} hσ hκ =>
     le_ciSup (f := fun p : Set.Iic c × Set.Iic c =>
-      infra69PadRecursion p.1.1 bb p.2.1 (Order.succ p.1.1).ord) bddAbove_of_small (⟨σ, hσ⟩,
+      infra69PadRecursion p.1.val bb p.2.val (Order.succ p.1.val).ord) bddAbove_of_small (⟨σ, hσ⟩,
         ⟨κ, hκ⟩)
   refine ⟨{μ | ls K < μ ∧ aleph0 < μ ∧ (∀ σ, σ < μ → SD.t σ < μ) ∧
       ∀ σ κ, aleph0 ≤ σ → σ < μ → κ < μ → infra69PadRecursionClosed σ bb κ μ},

@@ -84,16 +84,22 @@ theorem infra_14_2_su_small (K : AbstractElementaryClass.{u})
   have hlow : ∀ s (hs : s ∈ L), s ⊆ t → A.kappa s ≤ χ := by
     intro s hs hst
     have h1 : #(HX s hs) ≤ #Q :=
-      mk_le_of_injective (f := fun z : HX s hs => (⟨X.le hst z, s, hs, hst, z, z.2, rfl⟩ : Q))
+      mk_le_of_injective (f := fun z : HX s hs =>
+        (⟨X.le hst z, s, hs, hst, z, z.property, rfl⟩ : Q))
         (fun a b hab => Subtype.ext ((X.le hst).injective (congrArg Subtype.val hab)))
     have hk : A.kappa s < κ := by
       rw [← hcard s hs]; exact (h1.trans hQ.le).trans_lt hlt
     exact hsmall s hs hk
   rw [← hQ]
   refine (mk_le_of_surjective (f := fun p : Σ s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L},
-      HX s.1 s.2.2 => (⟨X.le p.1.2.1 p.2.1, p.1.1, p.1.2.2, p.1.2.1, p.2.1, p.2.2, rfl⟩ : Q))
-      ?_).trans (su_card_sigma (fun s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L} => HX s.1 s.2.2)
-      (hγ.trans hχ) fun s => (hcard s.1 s.2.2).le.trans (hlow s.1 s.2.2 s.2.1))
+      HX s.val s.property.2 =>
+        (⟨X.le p.1.property.1 p.2.val, p.1.val, p.1.property.2, p.1.property.1,
+          p.2.val, p.2.property, rfl⟩ : Q))
+      ?_).trans
+        (su_card_sigma (fun s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L} =>
+          HX s.val s.property.2)
+          (hγ.trans hχ) fun s => (hcard s.val s.property.2).le.trans
+            (hlow s.val s.property.2 s.property.1))
   rintro ⟨_, s, hs, hst, z, hz, rfl⟩
   exact ⟨⟨⟨s, hst, hs⟩, z, hz⟩, rfl⟩
 

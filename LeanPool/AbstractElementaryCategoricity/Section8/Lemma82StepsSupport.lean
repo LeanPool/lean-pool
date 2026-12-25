@@ -123,7 +123,7 @@ theorem infra_82_closure_bounds {K : AbstractElementaryClass.{u}} {S : SystemSha
   refine ⟨T, ⟨fun _ hμ => hμ.1, ?_, ⟨?_⟩⟩, fun _ hμ => hμ.2⟩
   · intro θ
     -- Choose each next level past all bounds below the preceding level.
-    let b (x : Cardinal.{u}) := x ⊔ ⨆ κ : Set.Iio x, bound κ.1
+    let b (x : Cardinal.{u}) := x ⊔ ⨆ κ : Set.Iio x, bound κ.val
     let next (x : Cardinal.{u}) := Classical.choose (hR.2.1 (Order.succ (b x)))
     have hnext (x : Cardinal.{u}) : b x < next x ∧ next x ∈ R := by
       obtain ⟨hle, hmem⟩ := Classical.choose_spec (hR.2.1 (Order.succ (b x)))
@@ -141,7 +141,7 @@ theorem infra_82_closure_bounds {K : AbstractElementaryClass.{u}} {S : SystemSha
       hR.2.2.sup f hf hstrict, ?_⟩
     intro κ hκ
     obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := f) bddAbove_of_small).mp hκ
-    let costs : Set.Iio (f n) → Cardinal.{u} := fun x => bound x.1
+    let costs : Set.Iio (f n) → Cardinal.{u} := fun x => bound x.val
     have hsmall : Small.{u} ↥(Set.Iio (f n)) := small_Iio (f n)
     have hbound : bound κ ≤ ⨆ x, costs x :=
       le_ciSup (f := costs) (bddAbove_of_small (h := @small_range _ _ costs hsmall)) ⟨κ, hn⟩

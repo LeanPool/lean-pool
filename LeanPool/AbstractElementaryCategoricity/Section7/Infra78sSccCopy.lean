@@ -51,9 +51,9 @@ theorem infra_78s_scc_copy (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   have hμI : μ ≤ #seq.κIndex := by
     rw [← hτμ]; exact (le_self_add).trans hbig.le
   obtain ⟨s, hs⟩ := Cardinal.le_mk_iff_exists_set.1 hμI
-  refine ⟨s, fun l => seq.family l.1, hs, fun {ι} Z hι => ?_⟩
+  refine ⟨s, fun l => seq.family l.val, hs, fun {ι} Z hι => ?_⟩
   refine le_trans ?_ (seq.few_exceptions Z (hτμ ▸ hι.le))
-  exact Cardinal.mk_le_of_injective (f := fun l => ⟨l.1.1, l.2⟩)
+  exact Cardinal.mk_le_of_injective (f := fun l => ⟨l.val.val, l.property⟩)
     (fun a b h => Subtype.ext (Subtype.ext (by simpa using congrArg Subtype.val h)))
 
 end

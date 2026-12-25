@@ -226,8 +226,10 @@ lemma card_eq (hδ : Order.IsSuccLimit δ) : lift.{u + 1} δ.card = #(HOrder δ)
 /-- The greatest `Γδ` coordinate at which a nonzero vector of `H(δ)` is nonzero. -/
 noncomputable def rankOf (a : HOrder δ) (ha : a ≠ 0) : Gamma δ :=
   (ofColex a).support.max' (by
-    rw [Finset.ne_empty_iff_nonempty, Ne, support_eq_empty]
-    simpa using ha)
+    apply Finset.ne_empty_iff_nonempty.mp
+    intro h
+    apply ha
+    exact support_eq_empty.mp h)
 
 lemma le_rankOf (a : HOrder δ) (ha : a ≠ 0) {j : Gamma δ} (hj : j ∈ (ofColex a).support) :
     j ≤ rankOf a ha :=
@@ -244,12 +246,14 @@ lemma coeff_rank_pos {a : HOrder δ} (ha : 0 < a) : 0 < coeff a (rankOf a ha.ne'
   have himem : i ∈ (ofColex a).support := mem_support_iff.mpr (by simpa [coeff] using hlt.ne')
   have hrank : rankOf a ha.ne' = i := by
     apply le_antisymm
-    · apply Finset.max'_le
-      intro j hj
-      rcases lt_trichotomy j i with hltj | heq | hgt
-      · exact hltj.le
-      · exact le_of_eq heq
-      · exact (mem_support_iff.mp hj (by simpa [coeff] using (hi j hgt).symm)).elim
+    · have hmax : (ofColex a).support.max' ⟨i, himem⟩ ≤ i := by
+        apply Finset.max'_le
+        intro j hj
+        rcases lt_trichotomy j i with hltj | heq | hgt
+        · exact hltj.le
+        · exact le_of_eq heq
+        · exact (mem_support_iff.mp hj (by simpa [coeff] using (hi j hgt).symm)).elim
+      simpa only [rankOf] using hmax
     · exact Finset.le_max' _ i himem
   simpa [coeff, hrank] using hlt
 
@@ -465,7 +469,7 @@ lemma exists_strict_bound_of_not_cofinal {α : Type v} [LinearOrder α] {s : Set
   exact ⟨β, hβ⟩
 
 lemma rankSupportCard (g : Gamma δ) : #((ofColex g).support : Set (OrdIndex δ)) < ℵ₀ :=
-  finset_card_lt_aleph0 _
+  mk_finset_lt_aleph0 _
 
 lemma posCone_coinitiality (hδ : Order.IsSuccLimit δ) :
     setCoinitiality (Ioi (0 : HOrder δ)) = Order.cof (OrdIndex δ) := by
@@ -763,12 +767,14 @@ lemma rank_eq_of_witness {a : HOrder δ} (ha : 0 < a) (i : Gamma δ)
     (hi : ∀ j, i < j → coeff a j = 0) (hpos : 0 < coeff a i) : rankOf a ha.ne' = i := by
   have himem : i ∈ (ofColex a).support := mem_support_iff.mpr (by simpa [coeff] using hpos.ne')
   apply le_antisymm
-  · apply Finset.max'_le
-    intro j hj
-    rcases lt_trichotomy j i with hlt | heq | hgt
-    · exact hlt.le
-    · exact le_of_eq heq
-    · exact (mem_support_iff.mp hj (by simpa [coeff] using hi j hgt)).elim
+  · have hmax : (ofColex a).support.max' ⟨i, himem⟩ ≤ i := by
+      apply Finset.max'_le
+      intro j hj
+      rcases lt_trichotomy j i with hlt | heq | hgt
+      · exact hlt.le
+      · exact le_of_eq heq
+      · exact (mem_support_iff.mp hj (by simpa [coeff] using hi j hgt)).elim
+    simpa only [rankOf] using hmax
   · exact Finset.le_max' _ i himem
 
 lemma shear_pos {g : Gamma δ} {factor : ℚ} {lower x : HOrder δ} (hf : 0 < factor)

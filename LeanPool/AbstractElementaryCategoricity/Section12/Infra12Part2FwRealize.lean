@@ -65,7 +65,7 @@ theorem infra_12_2_fw_realize (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       ∀ rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
         (∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) →
       ∀ V : Set (d.Vertex Finset.univ), V.OrdConnected → #V = μ →
-        (∀ p ∈ V, d.tileOf p.1 = some (topSlot σ' htop)) → (∀ i k, (rb i).pos k ∉ V) →
+        (∀ p ∈ V, d.tileOf p.val = some (topSlot σ' htop)) → (∀ i k, (rb i).pos k ∉ V) →
       ∀ {Jstar : Type u} [LinearOrder Jstar] [Nonempty Jstar] (incl : d.Vertex Finset.univ ↪o Jstar)
         (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
         (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) →

@@ -53,13 +53,13 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- The colimit injection of the chart order of kind `t` at a finite support `u` of `I`. -/
 noncomputable abbrev chι (t : Fin 3) (I : Type u) [LinearOrder I] (u : OCol83.Idx I) :
-    G Hc t u.1.card.pred ↪o Ch Hc t I :=
+    G Hc t u.val.card.pred ↪o Ch Hc t I :=
   OCol83.iota (OCol83.phiH (hG Hc t) I) (OCol83.phiH_comp (hG Hc t) (hG_comp Hc t) I)
     (OCol83.phiH_id (hG Hc t) (hG_id Hc t) I) u
 
 /-- The value in the witness structure of a hull chart element. -/
 noncomputable abbrev hv {t : Fin 3} {k : ℕ} (x : G Hc t k) : (wit Hc k).M :=
-  Hull83.hullVal (wit Hc k).v x.1
+  Hull83.hullVal (wit Hc k).v x.val
 
 /-- The value of a hull position of `J + W` (3346 "sorts for the orders and charts"). -/
 noncomputable def hvL {k : ℕ} (x : G Hc 0 k ⊕ₗ G Hc 2 k) : (wit Hc k).M :=
@@ -71,8 +71,8 @@ when, over one finite support `u`, the chart evaluations of `X` on the `J`-posit
 def RelJZ (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex)
     (x : ((W.template.present (Ch Hc 0 I)).obj v).carrier)
     (y : ((W.template.present (Ch Hc 1 I)).obj v).carrier) : Prop :=
-  ∃ (u : OCol83.Idx I) (l : SL.fs.Lab v) (g : Fin (SL.fs.arity v l) → G Hc 0 u.1.card.pred)
-    (hg : StrictMono g) (l' : SL.fs.Lab v) (g' : Fin (SL.fs.arity v l') → G Hc 1 u.1.card.pred)
+  ∃ (u : OCol83.Idx I) (l : SL.fs.Lab v) (g : Fin (SL.fs.arity v l) → G Hc 0 u.val.card.pred)
+    (hg : StrictMono g) (l' : SL.fs.Lab v) (g' : Fin (SL.fs.arity v l') → G Hc 1 u.val.card.pred)
     (hg' : StrictMono g'),
     SL.fs.realize v ⟨l, chι Hc 0 I u ∘ g, (chι Hc 0 I u).strictMono.comp hg⟩ = x ∧
     SL.fs.realize v ⟨l', chι Hc 1 I u ∘ g', (chι Hc 1 I u).strictMono.comp hg'⟩ = y ∧
@@ -86,9 +86,9 @@ finite support, the representation tag and coordinates of chart `J + W` at the c
 def RelZL (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex)
     (y : ((W.template.present (Ch Hc 1 I)).obj v).carrier)
     (w : ((W.template.present (Ch Hc 0 I ⊕ₗ Ch Hc 2 I)).obj v).carrier) : Prop :=
-  ∃ (u : OCol83.Idx I) (l' : SL.fs.Lab v) (g' : Fin (SL.fs.arity v l') → G Hc 1 u.1.card.pred)
+  ∃ (u : OCol83.Idx I) (l' : SL.fs.Lab v) (g' : Fin (SL.fs.arity v l') → G Hc 1 u.val.card.pred)
     (hg' : StrictMono g') (l'' : SL.fs.Lab v)
-    (q : Fin (SL.fs.arity v l'') → G Hc 0 u.1.card.pred ⊕ₗ G Hc 2 u.1.card.pred)
+    (q : Fin (SL.fs.arity v l'') → G Hc 0 u.val.card.pred ⊕ₗ G Hc 2 u.val.card.pred)
     (hq : StrictMono q),
     SL.fs.realize v ⟨l', chι Hc 1 I u ∘ g', (chι Hc 1 I u).strictMono.comp hg'⟩ = y ∧
     SL.fs.realize v ⟨l'', lexSumEmb83 (chι Hc 0 I u) (chι Hc 2 I u) ∘ q,

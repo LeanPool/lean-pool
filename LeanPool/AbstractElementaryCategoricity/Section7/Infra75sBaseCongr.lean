@@ -53,11 +53,11 @@ theorem infra_75s_base_congr {K : AbstractElementaryClass.{u}} {S : SystemShape.
       concat_bounded := seq'.concat_bounded
       few_exceptions := fun {ι'} Z' h' => by
         have h0 := seq'.few_exceptions Z' (h'.trans hι)
-        refine le_trans (Cardinal.mk_le_of_injective (f := fun s => (⟨s.1, ?_⟩ :
+        refine le_trans (Cardinal.mk_le_of_injective (f := fun s => (⟨s.val, ?_⟩ :
           {i : seq'.κIndex // ¬ W.DiagramEq (X := p'.host) (Y := A)
             (typeJoint (p := p') Z') (seqJoint (seq'.family i) Z')})) ?_) h0
         · intro hc
-          apply s.2
+          apply s.property
           have d := hD Z' (h'.trans_lt hιμ)
           exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ d) hc
         · intro s1 s2 h

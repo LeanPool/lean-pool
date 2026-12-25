@@ -48,11 +48,12 @@ theorem infra_79s_rp_family {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   obtain ⟨R⟩ := D.retract hlT B U f hf
   -- choose `ν` indices of the family
   obtain ⟨s, hs⟩ := Cardinal.le_mk_iff_exists_set.1 (hνl.trans_eq R.index_card.symm)
-  refine ⟨s, fun i => R.retr i.1, fun i => R.retr_arrow i.1, hs, fun a => ?_⟩
+  refine ⟨s, fun i => R.retr i.val, fun i => R.retr_arrow i.val, hs, fun a => ?_⟩
   have hfin := R.almost_id a
   exact Finite.of_injective
-    (fun i : {i : s // (R.retr i.1).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2} =>
-      (⟨i.1.1, i.2⟩ : {j : R.index // (R.retr j).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2}))
+    (fun i : {i : s // (R.retr i.val).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2} =>
+      (⟨i.val.val, i.property⟩ :
+        {j : R.index // (R.retr j).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2}))
     (fun x y h => by
       have h' := congrArg Subtype.val h
       exact Subtype.ext (Subtype.ext h'))

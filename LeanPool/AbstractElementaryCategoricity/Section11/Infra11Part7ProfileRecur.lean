@@ -77,7 +77,8 @@ theorem exists_dominating_sequence {I : Type u} [LinearOrder I] [WellFoundedLT I
       ∀ i, max m (Cardinal.sum fun j : {j : I // j < i} => g (seq j.val)) < seq i := by
   classical
   let step : ∀ i : I, (∀ j, j < i → Cardinal.{u}) → Cardinal.{u} := fun i rec =>
-    Classical.choose (hS (max m (Cardinal.sum fun j : {j : I // j < i} => g (rec j.val j.property))))
+    Classical.choose (hS (max m (Cardinal.sum fun j : {j : I // j < i} =>
+      g (rec j.val j.property))))
   let seq : I → Cardinal.{u} := WellFounded.fix (wellFounded_lt (α := I)) step
   have hseq : ∀ i, seq i = step i (fun j _ => seq j) := fun i => WellFounded.fix_eq _ _ i
   refine ⟨seq, fun i => ?_, fun i => ?_⟩

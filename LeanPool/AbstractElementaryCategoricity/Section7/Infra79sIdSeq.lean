@@ -106,7 +106,7 @@ theorem infra_79s_id_seq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       · change j.mapOcc (inc'.mapOcc (Z k)) = (SystemArrow.comp ι q.incl).mapOcc (Z k)
         rw [← SystemArrow.mapOcc_comp, hc]
     rw [eA] at dA
-    refine (Cardinal.mk_le_of_injective (f := fun i => (⟨i.1, fun hs => i.2
+    refine (Cardinal.mk_le_of_injective (f := fun i => (⟨i.val, fun hs => i.property
       (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ dA) hs)⟩ :
         {i : seq.κIndex // ¬ W.DiagramEq (X := C) (Y := X)
           (typeJoint (p := asTuple inc' hinc' val') Z) (seqJoint (seq.family i) Z)}))

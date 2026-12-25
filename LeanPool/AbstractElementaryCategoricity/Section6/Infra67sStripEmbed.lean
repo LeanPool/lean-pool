@@ -138,7 +138,7 @@ theorem infra_67s_strip_embed_padded_core {K : AbstractElementaryClass.{u}} {S :
   have hfresh : ∀ n, IsPadded ↥(Tw.X (n + 1) \ Tw.X n) := fun n => by
     rw [hfr n]
     refine General.isPadded_of_embedding (hVp n)
-      (OrderEmbedding.ofStrictMono (fun x => ⟨inr x.1, x.1, x.2, rfl⟩)
+      (OrderEmbedding.ofStrictMono (fun x => ⟨inr x.val, x.val, x.property, rfl⟩)
         (fun a b h => inr.strictMono h)) ?_
     change #↥(inr '' V n) = #↥(V n)
     exact mk_image_eq inr.injective

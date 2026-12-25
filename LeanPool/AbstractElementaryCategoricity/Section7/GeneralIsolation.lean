@@ -74,7 +74,7 @@ theorem cardOcc (X : W.Object μ hμ) : #(Occurrence K S (W.asSystem hμ X)) ≤
   change #(Σ v, ((W.asSystem hμ X).obj v).carrier) ≤ μ
   simp only [mk_sigma, show (fun v => #((W.asSystem hμ X).obj v).carrier) = fun _ => μ from
     funext (W.vertex_card hμ X), sum_const, lift_id]
-  exact mul_le_of_le hinf ((lt_aleph0_of_finite S.Vertex).le.trans hinf) le_rfl
+  exact mul_le_of_le hinf ((mk_lt_aleph0 S.Vertex).le.trans hinf) le_rfl
 
 
 /-- Compress both legs of a possibly larger Galois witness together, retaining all
@@ -219,10 +219,10 @@ theorem retractionSequence {A H : W.Object μ hμ}
     have hb (b : β) : #(bad b) ≤ ℵ₀ := by
       have := R.almost_id (Z b)
       have : Finite (bad b) := Finite.of_injective
-        (fun k : bad b => (⟨emb k.1, k.2⟩ : {j : R.index // (R.retr j).onVertex (Z b).1
+        (fun k : bad b => (⟨emb k.val, k.property⟩ : {j : R.index // (R.retr j).onVertex (Z b).1
           (i.onVertex (Z b).1 (Z b).2) ≠ (Z b).2}))
         (fun _ _ h => Subtype.ext (emb.injective (congrArg Subtype.val h)))
-      exact (lt_aleph0_of_finite _).le
+      exact (mk_lt_aleph0 _).le
     apply (mk_subtype_mono (q := fun k => k ∈ ⋃ b, bad b) ?_).trans
       ((mk_iUnion_le bad).trans ((mul_le_mul' (le_self_add : #β ≤ #β + ℵ₀)
         ((ciSup_le' hb).trans le_add_self)).trans (mul_eq_self le_add_self).le))

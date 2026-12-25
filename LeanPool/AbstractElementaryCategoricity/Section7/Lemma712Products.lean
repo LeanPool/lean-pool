@@ -114,7 +114,7 @@ theorem infra_712_finiteProduct_toLevel :
         exact inferInstance
       exact Finite.of_equiv _ El
     obtain ⟨left', eL, rL, hν, hrL, hRL⟩ :=
-      infra_712_level_copy left ((Cardinal.lt_aleph0_of_finite _).le.trans (P.aleph0_le hμ))
+      infra_712_level_copy left ((Cardinal.mk_lt_aleph0 _).le.trans (P.aleph0_le hμ))
     have hIH : IsFiniteProductTiedLevel n (fun i => b i.castSucc) left' (El.trans eL.symm) :=
       infra_712_finiteProduct_toLevel n (fun i => b i.castSucc) (fun i => hb _) left El hL left'
         eL rL hrL hRL
@@ -155,12 +155,12 @@ theorem infra_712_productTied_transfer (P : SingleModelData K) {μ : Cardinal.{u
     have h := infra_612_sameGalois_trans_equiv hSx ex.symm
     rwa [Equiv.self_trans_symm, Equiv.refl_trans] at h
   have hX := infra_612_galois_trans_cross_level_of_base_end P ℵ₀ le_rfl hμ h0 h1 A p' p x ep
-    ex.symm (Cardinal.lt_aleph0_of_finite _).le hp (Or.inl hp') hP hSx'
+    ex.symm (Cardinal.mk_lt_aleph0 _).le hp (Or.inl hp') hP hSx'
   refine ⟨x, ep.trans ex, by simpa using hX, y, eq.trans ey, ?_, ?_⟩
   · refine infra_78_tiedFreeMixed_left_congr (q := q) (q' := q') (qB := y) x.incl ey eq hT
       (fun {β} Z hβ => ?_)
     have D := infra_72_diagramEq_of_sameGalois hQ Z hq' hq
-      ((Cardinal.lt_aleph0_of_finite _).trans hlt) hβ
+      ((Cardinal.mk_lt_aleph0 _).trans hlt) hβ
     refine infra_612_dEq_comp D (Sum.map eq id) ?_ ?_
     · rintro (k | j)
       · change _ = typeJoint (p := q') Z (Sum.inl (eq.symm (eq k)))
@@ -170,7 +170,7 @@ theorem infra_712_productTied_transfer (P : SingleModelData K) {μ : Cardinal.{u
   · have hJx' := infra_612_sameGalois_trans_equiv hJx (e.symm.trans (Equiv.sumCongr ex ey)).symm
     rw [Equiv.self_trans_symm] at hJx'
     have R := infra_612_galois_trans_cross_level_of_base_end P ℵ₀ le_rfl hμ h0 h1 A J' J
-      (x.join y) g _ (Cardinal.lt_aleph0_of_finite _).le hj (Or.inl hj') hJ hJx'
+      (x.join y) g _ (Cardinal.mk_lt_aleph0 _).le hj (Or.inl hj') hJ hJx'
     have hE : g.trans ((Equiv.refl (x.idx ⊕ y.idx)).trans
         (e.symm.trans (Equiv.sumCongr ex ey)).symm).symm =
         e'.symm.trans (Equiv.sumCongr (ep.trans ex) (eq.trans ey)) := by
@@ -213,8 +213,8 @@ amalgam each; then `infra_712_productTied_transfer`. -/
 theorem infra_712_products_of_L (P : SingleModelData K) (hL : infra712ProductsLStatement P) :
     infra712ProductsStatement P := by
   intro μ hμ h0 h1 hw1 hw2 A L _ _ _ hind C hC i hfree n ix hinj
-  have hinj' : Function.Injective (fun s => (ix s).1) := fun a b h => hinj (Subtype.ext h)
-  have H := hL hμ h0 h1 hw1 hw2 A L hind i n (fun s => (ix s).1) hinj' (fun s => (ix s).2)
+  have hinj' : Function.Injective (fun s => (ix s).val) := fun a b h => hinj (Subtype.ext h)
+  have H := hL hμ h0 h1 hw1 hw2 A L hind i n (fun s => (ix s).val) hinj' (fun s => (ix s).property)
   have hincl : ∀ v, (C.toTop.onVertex v).comp (((C.step (le_top : (i : WithTop L.δ) ≤
     ⊤)).onVertex v).comp
       ((C.into (i : WithTop L.δ)).onVertex v)) = (C.listToTop.onVertex v).comp (L.incl.onVertex
@@ -222,15 +222,15 @@ theorem infra_712_products_of_L (P : SingleModelData K) (hL : infra712ProductsLS
     intro v
     rw [C.into_step]
     exact C.comm_A v
-  have hsel : ∀ (s : Fin n) (a : L.indexAt (ix s).1),
+  have hsel : ∀ (s : Fin n) (a : L.indexAt (ix s).val),
       C.toTop.mapOcc ((C.step (le_top : (i : WithTop L.δ) ≤ ⊤)).mapOcc
-        (C.mark (ix s).1 (i : WithTop L.δ) (WithTop.coe_lt_coe.2 (ix s).2) a)) =
-      C.listToTop.mapOcc (L.val (ix s).1 a) := by
+        (C.mark (ix s).val (i : WithTop L.δ) (WithTop.coe_lt_coe.2 (ix s).property) a)) =
+      C.listToTop.mapOcc (L.val (ix s).val a) := by
     intro s a
     rw [C.mark_step]
     exact C.mark_spec _ a
   refine infra_712_productTied_transfer P hμ h0 h1 (p := L.one i)
-    (q := L.subConcat n (fun s => (ix s).1)) (J := L.consJoint i n (fun s => (ix s).1))
+    (q := L.subConcat n (fun s => (ix s).val)) (J := L.consJoint i n (fun s => (ix s).val))
     (p' := TupleOver.restrict ((C.truncate i hfree).into ⊤) _ (C.markTuple i))
     (q' := (C.truncate i hfree).selectionOver (C.markTuple i) n ix)
     (J' := (C.truncate i hfree).jointWith (C.markTuple i) n ix)
@@ -245,11 +245,11 @@ theorem infra_712_products_of_L (P : SingleModelData K) (hL : infra712ProductsLS
     rintro (k | ⟨s, a⟩)
     · exact C.mark_spec i k
     · exact hsel s a
-  · have := fun s : Fin n => L.finite_each (ix s).1
-    exact inferInstanceAs (Finite (Σ s : Fin n, L.indexAt (ix s).1))
-  · have := fun s : Fin n => L.finite_each (ix s).1
+  · have := fun s : Fin n => L.finite_each (ix s).val
+    exact inferInstanceAs (Finite (Σ s : Fin n, L.indexAt (ix s).val))
+  · have := fun s : Fin n => L.finite_each (ix s).val
     have := L.finite_each i
-    exact inferInstanceAs (Finite (L.indexAt i ⊕ Σ s : Fin n, L.indexAt (ix s).1))
+    exact inferInstanceAs (Finite (L.indexAt i ⊕ Σ s : Fin n, L.indexAt (ix s).val))
 
 /-- Two Galois identifications through a level-`μ` middle compose (finite first tuple). -/
 theorem infra_712_gtrans (h0 : μ ∈ recursionClosedLevels P ℵ₀) (h1 : Order.succ ℵ₀ ≤ μ)
@@ -263,7 +263,7 @@ theorem infra_712_gtrans (h0 : μ ∈ recursionClosedLevels P ℵ₀) (h1 : Orde
   have h23' := infra_612_sameGalois_trans_equiv h23 d.symm
   rw [Equiv.self_trans_symm] at h23'
   have := infra_612_galois_trans_cross_level_of_base_end P ℵ₀ le_rfl hμ h0 h1 A t1 t2 t3
-    (a.trans b.symm) (c.trans d.symm).symm (Cardinal.lt_aleph0_of_finite _).le h2 hend h12'
+    (a.trans b.symm) (c.trans d.symm).symm (Cardinal.mk_lt_aleph0 _).le h2 hend h12'
     h23'.swap_refl
   rwa [Equiv.symm_symm] at this
 
@@ -272,7 +272,7 @@ theorem infra_712_sg_congr_left {t1 t2 : TupleOver K oneVertexShape P.scheme hμ
     (hf : ∀ x, f x = f' x) : SameGaloisType t1 t2 f' g := Equiv.ext hf ▸ h
 
 theorem infra_712_card_le_fin {α : Type u} [Finite α] (hμ : μ ∈ P.eligible) : #α ≤ μ :=
-  (Cardinal.lt_aleph0_of_finite _).le.trans (P.aleph0_le hμ)
+  (Cardinal.mk_lt_aleph0 _).le.trans (P.aleph0_le hμ)
 
 /-- **List products, last entry of an injective selection (proved, cycle 87).** -/
 theorem infra_712_products_L_snoc (h0 : μ ∈ recursionClosedLevels P ℵ₀)
@@ -296,14 +296,14 @@ theorem infra_712_products_L_snoc (h0 : μ ∈ recursionClosedLevels P ℵ₀)
   have hfb : Finite (L.one (ixs (Fin.last n))).idx := hfe _
   have hP1 := infra_712_productTied_pull_left hrL hRL (infra_712_productTied_pull_joint hrJ hRJ hP)
   obtain ⟨J2, e2, hP2⟩ := infra_612_tied_exists P ℵ₀ le_rfl hμ h0 h1
-    (L.one (ixs (Fin.last n))) left' rfl hLν (Cardinal.lt_aleph0_of_finite _).le
+    (L.one (ixs (Fin.last n))) left' rfl hLν (Cardinal.mk_lt_aleph0 _).le
   have hfJ2 : Finite J2.idx := Finite.of_equiv _ e2
   obtain ⟨J2', eJ2, rJ2, hJ2ν, hrJ2, hRJ2⟩ := infra_712_level_copy J2 (infra_712_card_le_fin hμ)
   have hfJ2' : Finite J2'.idx := Finite.of_equiv _ eJ2.symm
   have hP2' := infra_712_productTied_pull_joint hrJ2 hRJ2 hP2
   have hsym := infra_612_tied_symm_level_joints P ℵ₀ le_rfl hμ h0 h1 left'
-    (L.one (ixs (Fin.last n))) hLν rfl (Cardinal.lt_aleph0_of_finite _).le
-    (Cardinal.lt_aleph0_of_finite _).le joint' J2' _ _ hP1 hP2' hJν hJ2ν
+    (L.one (ixs (Fin.last n))) hLν rfl (Cardinal.mk_lt_aleph0 _).le
+    (Cardinal.mk_lt_aleph0 _).le joint' J2' _ _ hP1 hP2' hJν hJ2ν
   -- the joint side
   let c : (L.consJoint (ixs (Fin.last n)) n (fun s => ixs s.castSucc)).idx ≃
       (L.subConcat (n + 1) ixs).idx :=
@@ -343,7 +343,7 @@ theorem infra_712_products_L_snoc (h0 : μ ∈ recursionClosedLevels P ℵ₀)
     (fun s => hfe _) left El hleft left' eL rL hrL hRL
   have hperm := infra_612_tied_finite_perm_level P ℵ₀ le_rfl hμ h0 h1 n
     (fun s => L.one (ixs s.castSucc)) (fun s => ⟨rfl,
-      (Cardinal.lt_aleph0_of_finite (L.indexAt (ixs s.castSucc))).le⟩) 1
+      (Cardinal.mk_lt_aleph0 (L.indexAt (ixs s.castSucc))).le⟩) 1
     joint0' left' _ _ hlev0 hlevL hJ0ν hLν
   have hQ := infra_712_gtrans h0 h1 _ _ _ _ hJ0ν (Or.inl rfl)
     (hfS n (fun s => ixs s.castSucc)) hQ1 hperm

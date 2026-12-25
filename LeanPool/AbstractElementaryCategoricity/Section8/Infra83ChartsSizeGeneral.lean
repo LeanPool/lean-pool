@@ -75,7 +75,7 @@ theorem charts83_coord_emb {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     (OCol83.phiH_id (Charts83G.hG Hc t) (Charts83G.hG_id Hc t) I)
     (fun s i hi => Charts83G.slotEl Hc t _ (OCol83.pos s i hi))
     (fun {s t'} hst i hi => by
-      change Charts83G.hG Hc t (placeSucc hst s.2 t'.2) _ = _
+      change Charts83G.hG Hc t (placeSucc hst s.property t'.property) _ = _
       rw [charts83_hG_slotEl, OCol83.pos_place])
     (fun s i i' hi hi' hii' => charts83_slotEl_mono Hc t _ (OCol83.pos_strictMono s i i' hi hi'
       hii'))
@@ -97,7 +97,7 @@ theorem infra_83_charts_size_general {K : AbstractElementaryClass.{u}} {S : Syst
   classical
   have hinf : Infinite I := Cardinal.infinite_iff.mpr h0
   have hpI : IsPadded I := ⟨⟨Set.univ, Cardinal.mk_univ, (Subrelation.wf (fun {a b} h => h)
-    (InvImage.wf (fun x : (Set.univ : Set I) => x.1) wellFounded_lt))⟩⟩
+    (InvImage.wf (fun x : (Set.univ : Set I) => x.val) wellFounded_lt))⟩⟩
   have hc : ∀ t, #(Charts83G.Ch Hc t I) = #I := by
     intro t
     refine le_antisymm ?_ (Cardinal.mk_le_of_injective (charts83_coord_emb Hc t I).some.injective)

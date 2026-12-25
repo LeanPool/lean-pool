@@ -779,14 +779,15 @@ values each of size `< #I` need not be small without a common bound. -/
   repX : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v x
       (s : Finset I), InSupp83 F I s (Sum.inl v) ((eX I hI v).symm x) →
     ∃ Q : Finset (JH I hI).α, (∀ z ∈ Q, ∃ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
-        cJH I hI z = @Language.Term.realize SL.L _ (lstr I hI) _ (fun p => seq I hI p.1.1 p.2) t) ∧
+        cJH I hI z = @Language.Term.realize SL.L _ (lstr I hI) _
+          (fun p => seq I hI p.1.val p.2) t) ∧
       InSupp83 W.template (JH I hI).α Q v ((genX I hI v).symm x)
   repL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v y
       (s : Finset I), InSupp83 F I s (Sum.inr v) ((eY I hI v).symm y) →
     ∃ Q : Finset ((JH I hI).α ⊕ₗ (WH I hI).α),
       (∀ z ∈ Q, ∃ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
         Sum.elim (cJH I hI) (cWH I hI) (ofLex z) =
-          @Language.Term.realize SL.L _ (lstr I hI) _ (fun p => seq I hI p.1.1 p.2) t) ∧
+          @Language.Term.realize SL.L _ (lstr I hI) _ (fun p => seq I hI p.1.val p.2) t) ∧
       InSupp83 W.template ((JH I hI).α ⊕ₗ (WH I hI).α) Q v
         ((genL I hI v).symm ((toLH I hI).onVertex v y))
   /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the occurrences of `Y_H` in the
@@ -804,7 +805,7 @@ values each of size `< #I` need not be small without a common bound. -/
       (y : Occurrence K S (W.asSystem (hT.1 hI) (Y I hI))) (s : Finset I),
     InSupp83 F I s (Sum.inr y.1) ((eY I hI y.1).symm y.2) →
     ∃ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
-      occH I hI y = @Language.Term.realize SL.L _ (lstr I hI) _ (fun p => seq I hI p.1.1 p.2) t
+      occH I hI y = @Language.Term.realize SL.L _ (lstr I hI) _ (fun p => seq I hI p.1.val p.2) t
   vtxH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v y,
     @Language.Structure.RelMap SL.L _ (lstr I hI) 1 (SL.vtx v) ![occH I hI ⟨v, y⟩]
   repLH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v y,

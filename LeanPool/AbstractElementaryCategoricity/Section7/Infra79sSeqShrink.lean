@@ -45,7 +45,8 @@ theorem infra_79s_seq_shrink {K : AbstractElementaryClass.{u}} {S : SystemShape.
   · intro ι Z hι
     refine le_trans ?_ (seq.few_exceptions Z hι)
     exact Cardinal.mk_le_of_injective
-      (f := fun x => (⟨x.val.val, x.property⟩ : {i : seq.κIndex // ¬ W.DiagramEq (X := p.host) (Y := A)
+      (f := fun x => (⟨x.val.val, x.property⟩ :
+        {i : seq.κIndex // ¬ W.DiagramEq (X := p.host) (Y := A)
         (typeJoint Z) (seqJoint (seq.family i) Z)}))
       (fun a b h => Subtype.ext (Subtype.ext (by simpa using congrArg Subtype.val h)))
   · change seq.τ + ℵ₀ < #s

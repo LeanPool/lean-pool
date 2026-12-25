@@ -47,7 +47,7 @@ theorem infra_9_5_type_claim_two (K : AbstractElementaryClass.{u}) [CategoricalU
         #ι < μ →
         SameGaloisType
           (asTuple (step.axis J).pair.incl (step.axis J).pair.incl_arrow
-            (Sum.elim (fun i => C.boundaryOcc (step.upper.obj J) (v i).1.1 (v i).2)
+            (Sum.elim (fun i => C.boundaryOcc (step.upper.obj J) (v i).1.val (v i).2)
               (step.axis J).pair.b))
           (markedJointOver (step.axis J).pair (step.axis Kf).pair
             (CubeScheme.Layer.lowerSystemArrow (L := step.lower) J Kf h)
@@ -56,9 +56,9 @@ theorem infra_9_5_type_claim_two (K : AbstractElementaryClass.{u}) [CategoricalU
               (((p.arity (step.axis J).pair.hμ (step.axis J).pair.X).trans
                 (p.arity (step.axis Kf).pair.hμ (step.axis Kf).pair.X).symm).trans
                 (step.axis Kf).pair.realEq.symm))
-            (fun i => C.boundaryOcc (step.upper.obj Kf) (v i).1.1
+            (fun i => C.boundaryOcc (step.upper.obj Kf) (v i).1.val
               ((CubeScheme.Layer.upperBoundaryMap (L := step.upper) J Kf h).onFace
-                (v i).1.2 (v i).2)))
+                (v i).1.property (v i).2)))
           (Equiv.refl _) (Equiv.refl _) := by
   cases prev with
   | succ prev0 working0 step0 lift0 iso0 tied0 =>
@@ -76,26 +76,26 @@ theorem infra_9_5_type_claim_two (K : AbstractElementaryClass.{u}) [CategoricalU
     let hU := CubeScheme.Layer.upperBoundaryMap (L := step.upper) J Kf h
     have marks := step.axisMark_upper_boundary_map it hD J Kf h hm (by decide)
     choose hp hmark using marks
-    let t := Sum.elim (fun i => C.boundaryOcc (step.upper.obj J) (v i).1.1 (v i).2)
+    let t := Sum.elim (fun i => C.boundaryOcc (step.upper.obj J) (v i).1.val (v i).2)
       (step.axis J).mark
     have ht : ∀ i, IsProper (t i).1.down := by
       rintro (i | i)
-      · exact (v i).1.2
+      · exact (v i).1.property
       · exact hp i
     have : Finite (p.assign (step.lower.levels hμ) (step.lower.obj J)).idx :=
       Finite.of_equiv _ (p.arity _ _).symm
     have hlen : #(ι ⊕ (p.assign (step.lower.levels hμ) (step.lower.obj J)).idx) < μ := by
       rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
       exact Cardinal.add_lt_of_lt (C.W.eligible_infinite μ (step.lower.levels hμ)) hι
-        ((Cardinal.lt_aleph0_of_finite _).trans_le (C.W.eligible_infinite μ (step.lower.levels hμ)))
+        ((Cardinal.mk_lt_aleph0 _).trans_le (C.W.eligible_infinite μ (step.lower.levels hμ)))
     have htG := H μ (step.lower.levels hμ) hμT.1
       (step.lower.obj J) (step.upper.obj J) (step.upper.obj Kf)
       a b (step.axis J).permitted hb hU (step.upper_preservesMarks h hm)
       (step.upperBoundaryMap_axis_incl h) t ht hlen
     have hvals :
         (fun i => C.boundaryOcc (step.upper.obj Kf) _ (hU.onFace (ht i) (t i).2)) =
-          Sum.elim (fun i => C.boundaryOcc (step.upper.obj Kf) (v i).1.1
-            (hU.onFace (v i).1.2 (v i).2))
+          Sum.elim (fun i => C.boundaryOcc (step.upper.obj Kf) (v i).1.val
+            (hU.onFace (v i).1.property (v i).2))
             (fun j => (step.axis Kf).mark
               (((p.arity _ (step.lower.obj J)).trans (p.arity _ (step.lower.obj Kf)).symm) j)) := by
       funext i
@@ -154,7 +154,7 @@ theorem infra_9_5_type_claim (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         #ι < μ →
         SameGaloisType
           (asTuple (step.axis J).pair.incl (step.axis J).pair.incl_arrow
-            (Sum.elim (fun i => C.boundaryOcc (step.upper.obj J) (v i).1.1 (v i).2)
+            (Sum.elim (fun i => C.boundaryOcc (step.upper.obj J) (v i).1.val (v i).2)
               (step.axis J).pair.b))
           (markedJointOver (step.axis J).pair (step.axis Kf).pair
             (CubeScheme.Layer.lowerSystemArrow (L := step.lower) J Kf h)
@@ -163,9 +163,9 @@ theorem infra_9_5_type_claim (K : AbstractElementaryClass.{u}) [CategoricalUnbou
               (((p.arity (step.axis J).pair.hμ (step.axis J).pair.X).trans
                 (p.arity (step.axis Kf).pair.hμ (step.axis Kf).pair.X).symm).trans
                 (step.axis Kf).pair.realEq.symm))
-            (fun i => C.boundaryOcc (step.upper.obj Kf) (v i).1.1
+            (fun i => C.boundaryOcc (step.upper.obj Kf) (v i).1.val
               ((CubeScheme.Layer.upperBoundaryMap (L := step.upper) J Kf h).onFace
-                (v i).1.2 (v i).2)))
+                (v i).1.property (v i).2)))
           (Equiv.refl _) (Equiv.refl _) := by
   cases m with
   | zero =>

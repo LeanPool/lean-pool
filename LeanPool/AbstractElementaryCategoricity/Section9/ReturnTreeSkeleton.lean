@@ -53,7 +53,8 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
   let fam (i : E) (rec : ∀ j, j < i → (Set.Iio j → Bool) → N) (p : Set.Iio i → Bool) :
       WithBot (Set.Iio i) → N :=
     fun k => WithBot.recBotCoe root
-      (fun j => child (rec j.val j.property (fun m => p ⟨m.val, lt_trans m.property j.property⟩)) (p j)) k
+      (fun j => child (rec j.val j.property
+        (fun m => p ⟨m.val, lt_trans m.property j.property⟩)) (p j)) k
   let step (i : E) (rec : ∀ j, j < i → (Set.Iio j → Bool) → N) (p : Set.Iio i → Bool) : N :=
     lim (WithBot (Set.Iio i)) inferInstance inferInstance (fam i rec p)
   let node : ∀ i : E, (Set.Iio i → Bool) → N := (wellFounded_lt (α := E)).fix step
@@ -66,7 +67,8 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
   have key : ∀ i : E, ∀ p : Set.Iio i → Bool,
       Valid (node i p) ∧ le root (node i p) ∧
         ∀ (j : E) (hj : j < i),
-          le (child (node j (fun m => p ⟨m.val, lt_trans m.property hj⟩)) (p ⟨j, hj⟩)) (node i p) := by
+          le (child (node j (fun m => p ⟨m.val, lt_trans m.property hj⟩))
+            (p ⟨j, hj⟩)) (node i p) := by
     intro i
     induction i using (wellFounded_lt (α := E)).induction with
     | _ i ih =>
@@ -84,7 +86,9 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
         | bot =>
           induction k' using WithBot.recBotCoe with
           | bot => exact hrefl _
-          | coe j => exact htrans _ _ _ (ih j.val j.property _).2.1 (hchild _ _ (ih j.val j.property _).1).2
+          | coe j =>
+            exact htrans _ _ _ (ih j.val j.property _).2.1
+              (hchild _ _ (ih j.val j.property _).1).2
         | coe j =>
           induction k' using WithBot.recBotCoe with
           | bot => exact absurd hkk (WithBot.not_coe_le_bot j)
@@ -93,7 +97,8 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
             rcases eq_or_lt_of_le hjj with rfl | hlt
             · exact hrefl _
             · exact htrans _ _ _
-                ((ih j'.val j'.property (fun m => p ⟨m.val, lt_trans m.property j'.property⟩)).2.2 j.val hlt)
+                ((ih j'.val j'.property
+                    (fun m => p ⟨m.val, lt_trans m.property j'.property⟩)).2.2 j.val hlt)
                 (hchild _ _ (ih j'.val j'.property _).1).2
       obtain ⟨hU, hle⟩ := hlim _ inferInstance inferInstance _ (hcard i) hv hmono
       exact ⟨hU, hle ⊥, fun j hj => hle ((⟨j, hj⟩ : Set.Iio i) : WithBot (Set.Iio i))⟩

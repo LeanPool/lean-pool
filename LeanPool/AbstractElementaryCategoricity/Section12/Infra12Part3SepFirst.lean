@@ -45,7 +45,7 @@ theorem branchSnoc_restrict {i tailEpsilon : Ordinal.{u}} (hi : Order.succ i ≤
   unfold branchSnoc branchRestrict
   split_ifs with h
   · rfl
-  · have hx : x.1 = i := le_antisymm (Order.lt_succ_iff.mp x.2) (not_lt.mp h)
+  · have hx : x.val = i := le_antisymm (Order.lt_succ_iff.mp x.property) (not_lt.mp h)
     exact congrArg η (Subtype.ext hx.symm)
 
 theorem infra_12_3_sep_first {tailEpsilon : Ordinal.{u}} (η1 η2 : Set.Iio tailEpsilon → Bool)
@@ -60,10 +60,10 @@ theorem infra_12_3_sep_first {tailEpsilon : Ordinal.{u}} (η1 η2 : Set.Iio tail
       by_contra hx
       exact hc ⟨x, hx⟩)
   obtain ⟨x, hxs, hm⟩ := WellFounded.has_min wellFounded_lt _ hex
-  refine ⟨x.1, Order.succ_le_of_lt x.2, ?_, hxs⟩
+  refine ⟨x.val, Order.succ_le_of_lt x.property, ?_, hxs⟩
   funext y
   by_contra hne
-  exact hm ⟨y.1, _⟩ hne y.2
+  exact hm ⟨y.val, _⟩ hne y.property
 
 end
 end AEC

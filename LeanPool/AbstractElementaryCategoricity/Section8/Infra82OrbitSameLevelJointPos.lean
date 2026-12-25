@@ -50,7 +50,7 @@ theorem infra_82_orbit_same_level_joint_pos {K : AbstractElementaryClass.{u}}
   have hfin : Finite M.bIdx :=
     Finite.of_equiv _ (M.realEq.trans (P.arity M.hμ M.X)).symm
   have hb : #M.bIdx < M.μ :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite M.μ M.hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite M.μ M.hμ)
   have hidx : #(M.bIdx ⊕ ι) < M.μ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt (W.eligible_infinite M.μ M.hμ) hb hι

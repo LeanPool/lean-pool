@@ -158,17 +158,17 @@ variable {I : Type u} [LinearOrder I] [Nonempty I] {A : Type u}
 
 /-- The supports `S_X ⊆ I` of a parameter set `X ⊆ A` (with one extra point). -/
 noncomputable def paramSupport (X : Set A) : Set I :=
-  {Classical.arbitrary I} ∪ tupleSupport (fun x : ↥X => rep x.1)
+  {Classical.arbitrary I} ∪ tupleSupport (fun x : ↥X => rep x.val)
 
 theorem termSupport_subset_paramSupport {X : Set A} {x : A} (hx : x ∈ X) :
     termSupport (rep x) ⊆ paramSupport rep X :=
-  fun _ hi => Or.inr (termSupport_subset_tupleSupport (fun x : ↥X => rep x.1) ⟨x, hx⟩ hi)
+  fun _ hi => Or.inr (termSupport_subset_tupleSupport (fun x : ↥X => rep x.val) ⟨x, hx⟩ hi)
 
 theorem paramSupport_mono {X Y : Set A} (h : X ⊆ Y) : paramSupport rep X ⊆ paramSupport rep Y := by
   rintro i (hi | hi)
   · exact Or.inl hi
   · obtain ⟨x, hx⟩ := Set.mem_iUnion.mp hi
-    exact termSupport_subset_paramSupport rep (h x.2) hx
+    exact termSupport_subset_paramSupport rep (h x.property) hx
 
 theorem mk_paramSupport_le {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ) {X : Set A} (hX : #X ≤ χ) :
     #(paramSupport rep X) ≤ χ := by
@@ -204,7 +204,7 @@ theorem compact_placement [WellFoundedLT I] {L : Type u} [LinearOrder L]
   by_contra hno
   push Not at hno
   have hbad : ∀ P : Placement lab arity I α, ∃ Y : Set A, ∃ hY : #Y ≤ χ,
-      ¬N.R (P.joint (fun b : ↥Y => rep b.1)) (q hY (Subtype.val : ↥Y → A)) := by
+      ¬N.R (P.joint (fun b : ↥Y => rep b.val)) (q hY (Subtype.val : ↥Y → A)) := by
     intro P
     obtain ⟨β, hβ, p, hfail⟩ := hno P
     refine ⟨Set.range p, mk_range_le.trans hβ, fun hsol => hfail ?_⟩
@@ -253,14 +253,14 @@ theorem compact_placement [WellFoundedLT I] {L : Type u} [LinearOrder L]
     have hsubs : G (X i) ⊆ ⋃ i, G (X i) := Set.subset_iUnion (fun i => G (X i)) i
     have hGc : #(G (X i)) ≤ χ := hGcard _ (hXcard i)
     have h1 : N.R (Ps.joint (fun b : ↥(G (X i)) =>
-      rep b.1)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
+      rep b.val)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
       hrestr Ps hXs hGc Subtype.val (Set.inclusion hsubs) hPs
-    have h2 : N.R (Ps.joint (fun x : ↥(G (X i)) => rep x.1))
-        (P'.joint (fun x : ↥(G (X i)) => rep x.1)) :=
+    have h2 : N.R (Ps.joint (fun x : ↥(G (X i)) => rep x.val))
+        (P'.joint (fun x : ↥(G (X i)) => rep x.val)) :=
       N.noEvent Ps P' (paramSupport_mono rep (hGsub (X i))) hprof hNE
-        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport rep x.2)
+        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport rep x.property)
     have h3 : N.R (P'.joint (fun b : ↥(G (X i)) =>
-      rep b.1)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
+      rep b.val)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
       N.trans _ _ _ (N.symm _ _ h2) h1
     exact hbadfail P' (hrestr P' hGc (hbadcard P') Subtype.val (Set.inclusion hbadsub) h3)
   choose ev hev using fun i => Ps.exists_event_of_not_noEvent (hevent i)
@@ -322,7 +322,7 @@ theorem padded_compact_placement {L : Type u} [LinearOrder L]
   by_contra hno
   push Not at hno
   have hbad : ∀ P : Placement lab arity I α, ∃ Y : Set A, ∃ hY : #Y ≤ κ,
-      ¬N.R (P.joint (fun b : ↥Y => rep b.1)) (q (hY.trans hκγ) (Subtype.val : ↥Y → A)) := by
+      ¬N.R (P.joint (fun b : ↥Y => rep b.val)) (q (hY.trans hκγ) (Subtype.val : ↥Y → A)) := by
     intro P
     obtain ⟨β, hβ, p, hfail⟩ := hno P
     refine ⟨Set.range p, mk_range_le.trans hβ, fun hsol => hfail ?_⟩
@@ -382,19 +382,19 @@ theorem padded_compact_placement {L : Type u} [LinearOrder L]
     have hGc : #(G (X i)) ≤ (infra69PadRecursion σ b κ (Order.succ σ).ord) := by
       have hlt : Order.succ (i : Ordinal) ≤ (Order.succ σ).ord :=
         ((Cardinal.isSuccLimit_ord (hσinf.trans (Order.le_succ σ))).succ_lt
-          (Ordinal.ToType.toOrd i).2).le
+          (Ordinal.ToType.toOrd i).property).le
       exact (hGbound i _ (hXcard i)).trans ((infra_69_pad_recursion_two_le σ b κ (i :
         Ordinal)).trans
         (infra_69_pad_recursion_mono σ b κ hlt))
     have h1 : N.R (Ps.joint (fun b : ↥(G (X i)) =>
-      rep b.1)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
+      rep b.val)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
       hrestr Ps hXs hGc Subtype.val (Set.inclusion hsubs) hPs
-    have h2 : N.R (Ps.joint (fun x : ↥(G (X i)) => rep x.1))
-        (P'.joint (fun x : ↥(G (X i)) => rep x.1)) :=
+    have h2 : N.R (Ps.joint (fun x : ↥(G (X i)) => rep x.val))
+        (P'.joint (fun x : ↥(G (X i)) => rep x.val)) :=
       N.noEvent Ps P' (paramSupport_mono rep (hGsub (X i))) hprof hNE
-        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport rep x.2)
+        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport rep x.property)
     have h3 : N.R (P'.joint (fun b : ↥(G (X i)) =>
-      rep b.1)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
+      rep b.val)) (q hGc (Subtype.val : ↥(G (X i)) → A)) :=
       N.trans _ _ _ (N.symm _ _ h2) h1
     exact hbadfail P' (hrestr P' hGc ((hbadcard P').trans hκγ) Subtype.val (Set.inclusion
       hbadsub) h3)

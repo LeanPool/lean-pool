@@ -181,27 +181,27 @@ theorem infra_713s_wu_nonsurj_card (v : S.Vertex) :
   let F : {β : WithTop L₀.δ // ∃ k, ∃ h : β ⋖ k,
       ¬ Function.Surjective ((D.step h.le).onVertex v)} →
       ((W.asSystem hμ (D.stage ⊤)).obj v).carrier := fun b =>
-    (D.step (le_top : b.2.choose ≤ ⊤)).onVertex v
-      (not_forall.1 b.2.choose_spec.choose_spec).choose
+    (D.step (le_top : b.property.choose ≤ ⊤)).onVertex v
+      (not_forall.1 b.property.choose_spec.choose_spec).choose
   have key : ∀ b1 b2 : {β : WithTop L₀.δ // ∃ k, ∃ h : β ⋖ k,
-      ¬ Function.Surjective ((D.step h.le).onVertex v)}, b1.1 < b2.1 → F b1 ≠ F b2 := by
+      ¬ Function.Surjective ((D.step h.le).onVertex v)}, b1.val < b2.val → F b1 ≠ F b2 := by
     intro b1 b2 hlt heq
-    have h1 := b1.2.choose_spec.choose
-    have h2 := b2.2.choose_spec.choose
-    have hk1 : b1.2.choose ≤ b2.1 := le_of_not_gt fun h => h1.2 hlt h
-    have hy2 := (not_forall.1 b2.2.choose_spec.choose_spec).choose_spec
+    have h1 := b1.property.choose_spec.choose
+    have h2 := b2.property.choose_spec.choose
+    have hk1 : b1.property.choose ≤ b2.val := le_of_not_gt fun h => h1.2 hlt h
+    have hy2 := (not_forall.1 b2.property.choose_spec.choose_spec).choose_spec
     apply hy2
-    refine ⟨(D.step hk1).onVertex v (not_forall.1 b1.2.choose_spec.choose_spec).choose, ?_⟩
+    refine ⟨(D.step hk1).onVertex v (not_forall.1 b1.property.choose_spec.choose_spec).choose, ?_⟩
     have e1 := DFunLike.congr_fun (D.step_comp hk1 h2.le v)
-      (not_forall.1 b1.2.choose_spec.choose_spec).choose
-    have e2 := DFunLike.congr_fun (D.step_comp (hk1.trans h2.le) (le_top : b2.2.choose ≤ ⊤)
-      v) (not_forall.1 b1.2.choose_spec.choose_spec).choose
-    apply (D.step (le_top : b2.2.choose ≤ ⊤)).onVertex v |>.injective
+      (not_forall.1 b1.property.choose_spec.choose_spec).choose
+    have e2 := DFunLike.congr_fun (D.step_comp (hk1.trans h2.le) (le_top : b2.property.choose ≤ ⊤)
+      v) (not_forall.1 b1.property.choose_spec.choose_spec).choose
+    apply (D.step (le_top : b2.property.choose ≤ ⊤)).onVertex v |>.injective
     refine (congrArg _ e1).trans (e2.trans ?_)
     exact heq
   refine (Cardinal.mk_le_of_injective (f := F) ?_).trans (W.vertex_card hμ (D.stage ⊤) v).le
   intro b1 b2 h
-  rcases lt_trichotomy b1.1 b2.1 with hl | he | hg
+  rcases lt_trichotomy b1.val b2.val with hl | he | hg
   · exact absurd h (key b1 b2 hl)
   · exact Subtype.ext he
   · exact absurd h.symm (key b2 b1 hg)
@@ -277,15 +277,15 @@ def infra713sWuTriv (β : WithTop L.δ) : Prop :=
 /-- Limit hypotheses on the earlier states and transitions. -/
 def infra713sWuLimHyp (k : WithTop L.δ) (cf : Set.Iio k → infra713sWuState W μ hμ)
     (mf : Set.Iio k → Set.Iio k → infra713sWuU W μ hμ → infra713sWuU W μ hμ) : Prop :=
-  (∀ i, ¬ i ⋖ k) ∧ (∃ i, i < k) ∧ (∀ i : Set.Iio k, infra713sWuOK C C' e ei i.1 (cf i)) ∧
+  (∀ i, ¬ i ⋖ k) ∧ (∃ i, i < k) ∧ (∀ i : Set.Iio k, infra713sWuOK C C' e ei i.val (cf i)) ∧
   (∀ i j, i ≤ j → Infra713sWuIsArr (cf i).1 (cf j).1 (mf i j)) ∧
   (∀ i o, mf i i ⟨(cf i).1, o⟩ = ⟨(cf i).1, o⟩) ∧
   (∀ i j l, i ≤ j → j ≤ l → ∀ o, mf i l ⟨(cf i).1, o⟩ = mf j l (mf i j ⟨(cf i).1, o⟩)) ∧
-  (∀ i j (h : i ≤ j) o, mf i j ((cf i).2.1 ⟨C.stage i.1, o⟩) =
-    (cf j).2.1 ⟨C.stage j.1, (C.step (show i.1 ≤ j.1 from h)).mapOcc o⟩) ∧
-  (∀ i j (h : i ≤ j) o, mf i j ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.1), o⟩) =
-    (cf j).2.2 ⟨C'.stage (e.withTopCongr j.1),
-      (C'.step (e.withTopCongr.monotone (show i.1 ≤ j.1 from h))).mapOcc o⟩)
+  (∀ i j (h : i ≤ j) o, mf i j ((cf i).2.1 ⟨C.stage i.val, o⟩) =
+    (cf j).2.1 ⟨C.stage j.val, (C.step (show i.val ≤ j.val from h)).mapOcc o⟩) ∧
+  (∀ i j (h : i ≤ j) o, mf i j ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.val), o⟩) =
+    (cf j).2.2 ⟨C'.stage (e.withTopCongr j.val),
+      (C'.step (e.withTopCongr.monotone (show i.val ≤ j.val from h))).mapOcc o⟩)
 
 /-- Limit specification. -/
 def infra713sWuLimSpec (k : WithTop L.δ) (cf : Set.Iio k → infra713sWuState W μ hμ)
@@ -294,11 +294,11 @@ def infra713sWuLimSpec (k : WithTop L.δ) (cf : Set.Iio k → infra713sWuState W
     Prop :=
   infra713sWuOK C C' e ei k R.1 ∧ (∀ i, Infra713sWuIsArr (cf i).1 R.1.1 (R.2 i)) ∧
   (∀ i j, i ≤ j → ∀ o, R.2 j (mf i j ⟨(cf i).1, o⟩) = R.2 i ⟨(cf i).1, o⟩) ∧
-  (∀ i o, R.1.2.1 ⟨C.stage k, (C.step (le_of_lt i.2)).mapOcc o⟩ =
-    R.2 i ((cf i).2.1 ⟨C.stage i.1, o⟩)) ∧
+  (∀ i o, R.1.2.1 ⟨C.stage k, (C.step (le_of_lt i.property)).mapOcc o⟩ =
+    R.2 i ((cf i).2.1 ⟨C.stage i.val, o⟩)) ∧
   (∀ i o, R.1.2.2 ⟨C'.stage (e.withTopCongr k),
-      (C'.step (e.withTopCongr.monotone (le_of_lt i.2))).mapOcc o⟩ =
-    R.2 i ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.1), o⟩))
+      (C'.step (e.withTopCongr.monotone (le_of_lt i.property))).mapOcc o⟩ =
+    R.2 i ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.val), o⟩))
 
 /-- The system is constant from `b` on (same object, identity transitions, onto steps). -/
 def infra713sWuStableAt (k : WithTop L.δ) (cf : Set.Iio k → infra713sWuState W μ hμ)
@@ -306,9 +306,9 @@ def infra713sWuStableAt (k : WithTop L.δ) (cf : Set.Iio k → infra713sWuState 
     (b : Set.Iio k) : Prop :=
   (∀ i, b ≤ i → (cf i).1 = (cf b).1) ∧
   (∀ i, b ≤ i → ∀ w : infra713sWuU W μ hμ, w.1 = (cf b).1 → mf b i w = w) ∧
-  (∀ i (h : b ≤ i) v, Function.Surjective ((C.step (show b.1 ≤ i.1 from h)).onVertex v)) ∧
+  (∀ i (h : b ≤ i) v, Function.Surjective ((C.step (show b.val ≤ i.val from h)).onVertex v)) ∧
   (∀ i (h : b ≤ i) v, Function.Surjective
-    ((C'.step (e.withTopCongr.monotone (show b.1 ≤ i.1 from h))).onVertex v))
+    ((C'.step (e.withTopCongr.monotone (show b.val ≤ i.val from h))).onVertex v))
 
 /-- **7.12(2) successor, packed (any scheme).** -/
 theorem infra_713s_wu_succ_R (Hs : infra713sWuSuccHyp W μ hμ) (hap : General.AmalgamationAt W hμ)
@@ -476,16 +476,16 @@ theorem infra_713s_wu_base_R (k : WithTop L.δ) (hk : IsMin k) :
 /-- **Validity at a limit (any scheme).** -/
 theorem infra_713s_wu_limit_finish (k : WithTop L.δ) (hs : ∀ i, ¬ i ⋖ k) (hne : ∃ i, i < k)
     (cf : Set.Iio k → infra713sWuState W μ hμ)
-    (hok : ∀ i : Set.Iio k, infra713sWuOK C C' e ei i.1 (cf i))
+    (hok : ∀ i : Set.Iio k, infra713sWuOK C C' e ei i.val (cf i))
     (R : infra713sWuState W μ hμ)
     (l : Set.Iio k → infra713sWuU W μ hμ → infra713sWuU W μ hμ)
     (HG : Infra713sWuIsArr (C.stage k) R.1 R.2.1)
     (HG' : Infra713sWuIsArr (C'.stage (e.withTopCongr k)) R.1 R.2.2)
-    (H1 : ∀ i o, R.2.1 ⟨C.stage k, (C.step (le_of_lt i.2)).mapOcc o⟩ =
-      l i ((cf i).2.1 ⟨C.stage i.1, o⟩))
+    (H1 : ∀ i o, R.2.1 ⟨C.stage k, (C.step (le_of_lt i.property)).mapOcc o⟩ =
+      l i ((cf i).2.1 ⟨C.stage i.val, o⟩))
     (H2 : ∀ i o, R.2.2 ⟨C'.stage (e.withTopCongr k),
-        (C'.step (e.withTopCongr.monotone (le_of_lt i.2))).mapOcc o⟩ =
-      l i ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.1), o⟩)) :
+        (C'.step (e.withTopCongr.monotone (le_of_lt i.property))).mapOcc o⟩ =
+      l i ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.val), o⟩)) :
     infra713sWuOK C C' e ei k R := by
   obtain ⟨i0, hi0⟩ := hne
   refine ⟨HG, HG', fun o => ?_, fun m hmk a => ?_⟩
@@ -533,13 +533,13 @@ theorem infra_713s_wu_cof_R (hW : IsWorkingPackage W) (k : WithTop L.δ)
       SystemArrow K S (W.asSystem hμ (C'.stage (e.withTopCongr i))) (W.asSystem hμ (cf i).1) :=
     fun i => (hok i).2.1.arr
   have hnGa : ∀ i j (h : i ≤ j), SystemArrow.comp (G i) (n i j h) =
-      SystemArrow.comp (C.step (show i.1 ≤ j.1 from h)) (G j) :=
+      SystemArrow.comp (C.step (show i.val ≤ j.val from h)) (G j) :=
     fun i j h => infra_713s_wu_arrow_eq fun o => infra_713s_wu_occ_inj (by
       have := hnG i j h o
       rw [(hok i).1.arr_apply, hnapp i j h, (hok j).1.arr_apply] at this
       exact this)
   have hnGa' : ∀ i j (h : i ≤ j), SystemArrow.comp (G' i) (n i j h) =
-      SystemArrow.comp (C'.step (e.withTopCongr.monotone (show i.1 ≤ j.1 from h))) (G' j) :=
+      SystemArrow.comp (C'.step (e.withTopCongr.monotone (show i.val ≤ j.val from h))) (G' j) :=
     fun i j h => infra_713s_wu_arrow_eq fun o => infra_713s_wu_occ_inj (by
       have := hnG' i j h o
       rw [(hok i).2.1.arr_apply, hnapp i j h, (hok j).2.1.arr_apply] at this
@@ -547,13 +547,13 @@ theorem infra_713s_wu_cof_R (hW : IsWorkingPackage W) (k : WithTop L.δ)
   obtain ⟨U, l, Gk, Gk', hl, hGk, hGk', hlc, hGkc, hGkc'⟩ := infra_713s_wu_limit hW C C'
     e.withTopCongr k hs hne HC (fun i => (cf i).1) n (fun i j h => (hn i j h).arr_perm) hid hcomp
     G G' (fun i => (hok i).1.arr_perm) (fun i => (hok i).2.1.arr_perm) hnGa hnGa'
-  have H1 : ∀ i o, infra713sWuPack Gk ⟨C.stage k, (C.step (le_of_lt i.2)).mapOcc o⟩ =
-      infra713sWuPack (l i) ((cf i).2.1 ⟨C.stage i.1, o⟩) := fun i o => by
+  have H1 : ∀ i o, infra713sWuPack Gk ⟨C.stage k, (C.step (le_of_lt i.property)).mapOcc o⟩ =
+      infra713sWuPack (l i) ((cf i).2.1 ⟨C.stage i.val, o⟩) := fun i o => by
     rw [infra_713s_wuPack_apply, (hok i).1.arr_apply, infra_713s_wuPack_apply]
     exact congrArg (Sigma.mk U) (congrArg (fun F => SystemArrow.mapOcc F o) (hGkc i))
   have H2 : ∀ i o, infra713sWuPack Gk' ⟨C'.stage (e.withTopCongr k),
-      (C'.step (e.withTopCongr.monotone (le_of_lt i.2))).mapOcc o⟩ =
-      infra713sWuPack (l i) ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.1), o⟩) := fun i o => by
+      (C'.step (e.withTopCongr.monotone (le_of_lt i.property))).mapOcc o⟩ =
+      infra713sWuPack (l i) ((cf i).2.2 ⟨C'.stage (e.withTopCongr i.val), o⟩) := fun i o => by
     rw [infra_713s_wuPack_apply, (hok i).2.1.arr_apply, infra_713s_wuPack_apply]
     exact congrArg (Sigma.mk U) (congrArg (fun F => SystemArrow.mapOcc F o) (hGkc' i))
   refine ⟨((U, infra713sWuPack Gk, infra713sWuPack Gk'), fun i => infra713sWuPack (l i)),
@@ -613,16 +613,17 @@ theorem infra_713s_wu_stable_R (k : WithTop L.δ) (cf : Set.Iio k → infra713sW
   have hs' : ∀ i, ¬ i ⋖ E k := fun i hi => by
     have h1 : E (E.symm i) ⋖ E k := by rw [E.apply_symm_apply]; exact hi
     exact hs _ ((apply_covBy_apply_iff E).1 h1)
-  have hsk := infra_713s_wu_surj_limit C k hs b.1 b.2 (fun i h hi v => hsb ⟨i, hi⟩ h v)
-  have hsk' := infra_713s_wu_surj_limit C' (E k) hs' (E b.1) (E.strictMono b.2)
+  have hsk := infra_713s_wu_surj_limit C k hs b.val b.property (fun i h hi v => hsb ⟨i, hi⟩ h v)
+  have hsk' := infra_713s_wu_surj_limit C' (E k) hs' (E b.val) (E.strictMono b.property)
     (fun i' h hi' v => by
       obtain ⟨i, rfl⟩ := E.surjective i'
       exact hsb' ⟨i, E.lt_iff_lt.1 hi'⟩ (E.le_iff_le.1 h) v)
-  obtain ⟨Gk, HG, H1⟩ := infra_713s_wu_stable_side C k (fun i : Set.Iio k => i.1)
-    (fun _ _ h => h) (fun i => i.2) b (cf b).1 (fun i => (cf i).2.1) mf (hok b).1 hnb hsb hsk
+  obtain ⟨Gk, HG, H1⟩ := infra_713s_wu_stable_side C k (fun i : Set.Iio k => i.val)
+    (fun _ _ h => h) (fun i => i.property) b (cf b).1 (fun i => (cf i).2.1) mf (hok b).1 hnb hsb hsk
     hnG
-  obtain ⟨Gk', HG', H2⟩ := infra_713s_wu_stable_side C' (E k) (fun i : Set.Iio k => E i.1)
-    (fun _ _ h => E.monotone h) (fun i => E.strictMono i.2) b (cf b).1 (fun i => (cf i).2.2) mf
+  obtain ⟨Gk', HG', H2⟩ := infra_713s_wu_stable_side C' (E k) (fun i : Set.Iio k => E i.val)
+    (fun _ _ h => E.monotone h) (fun i => E.strictMono i.property) b (cf b).1
+      (fun i => (cf i).2.2) mf
     (hok b).2.1 hnb hsb' hsk' hnG'
   have hnapp : ∀ i j (h : i ≤ j) o, mf i j ⟨(cf i).1, o⟩ = ⟨(cf j).1, (hn i j h).arr.mapOcc o⟩ :=
     fun i j h o => (hn i j h).arr_apply o
@@ -691,11 +692,13 @@ theorem infra_713s_wu_nontriv_card (hsz : #(Σ i, L.indexAt i) < μ) :
       exact hc (Or.inr (Set.mem_iUnion.2 ⟨v, k, h, fun hs => hx (hs x)⟩))
   have h1 : #S1 ≤ μ := by
     refine (Cardinal.mk_le_of_injective (f := fun b : S1 =>
-      (⟨b.2.choose, Classical.choice b.2.choose_spec.2⟩ : Σ i, L.indexAt i)) ?_).trans hsz.le
+      (⟨b.property.choose, Classical.choice b.property.choose_spec.2⟩ :
+        Σ i, L.indexAt i)) ?_).trans hsz.le
     intro b1 b2 h
     have := congrArg Sigma.fst h
-    exact Subtype.ext (b1.2.choose_spec.1.trans ((congrArg _ this).trans b2.2.choose_spec.1.symm))
-  have hV : #S.Vertex ≤ μ := (Cardinal.lt_aleph0_of_finite S.Vertex).le.trans hμ0
+    exact Subtype.ext
+      (b1.property.choose_spec.1.trans ((congrArg _ this).trans b2.property.choose_spec.1.symm))
+  have hV : #S.Vertex ≤ μ := (Cardinal.mk_lt_aleph0 S.Vertex).le.trans hμ0
   have hUn : ∀ f : S.Vertex → Set (WithTop L.δ), (∀ v, #(f v) ≤ μ) → #(⋃ v, f v) ≤ μ := by
     intro f hf
     calc #(⋃ v, f v) ≤ Cardinal.sum (fun v => #(f v)) := Cardinal.mk_iUnion_le_sum_mk
@@ -706,9 +709,9 @@ theorem infra_713s_wu_nontriv_card (hsz : #(Σ i, L.indexAt i) < μ) :
   have h2 : #S2 ≤ μ := hUn _ fun v => infra_713s_wu_nonsurj_card C v
   have h3 : #S3 ≤ μ := hUn _ fun v => by
     refine (Cardinal.mk_le_of_injective (f := fun b =>
-      (⟨e.withTopCongr b.1, e.withTopCongr b.2.choose,
-        (apply_covBy_apply_iff e.withTopCongr).2 b.2.choose_spec.choose,
-        b.2.choose_spec.choose_spec⟩ : {β' : WithTop L'.δ // ∃ k, ∃ h : β' ⋖ k,
+      (⟨e.withTopCongr b.val, e.withTopCongr b.property.choose,
+        (apply_covBy_apply_iff e.withTopCongr).2 b.property.choose_spec.choose,
+        b.property.choose_spec.choose_spec⟩ : {β' : WithTop L'.δ // ∃ k, ∃ h : β' ⋖ k,
           ¬ Function.Surjective ((C'.step h.le).onVertex v)})) ?_).trans
       (infra_713s_wu_nonsurj_card C' v)
     intro b1 b2 h

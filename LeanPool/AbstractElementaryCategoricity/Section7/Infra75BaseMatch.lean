@@ -126,14 +126,15 @@ theorem match_append_edges {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     let full := seqJoint b c
     let κ := Σ k : bIdx ⊕ ι, {j : S.Vertex // S.specified (full k).1 j}
     let edgeY : κ → Occurrence K S (W.asSystem hμ Y) :=
-      fun p => ⟨p.2.1, (W.asSystem hμ Y).edge p.2.2 (full p.1).2⟩
+      fun p => ⟨p.2.val, (W.asSystem hμ Y).edge p.2.property (full p.1).2⟩
     let full₂ := seqJoint b₂ c₂
     let hvtx : ∀ k, (full k).1 = (full₂ k).1 :=
       sameGalois_vertex incl hincl incl₂ hincl₂ full full₂ hmatch
     let edgeY₂ : κ → Occurrence K S (W.asSystem hμ Y₂) :=
       fun p =>
-        ⟨p.2.1,
-          (W.asSystem hμ Y₂).edge (show S.specified (full₂ p.1).1 p.2.1 from hvtx p.1 ▸ p.2.2)
+        ⟨p.2.val,
+          (W.asSystem hμ Y₂).edge
+            (show S.specified (full₂ p.1).1 p.2.val from hvtx p.1 ▸ p.2.property)
             (full₂ p.1).2⟩
     SameGaloisType
       (asTuple incl hincl (seqJoint b (seqJoint c edgeY)))
@@ -171,14 +172,14 @@ theorem match_append_edges {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
       cases hvtx
       have hcarrier : f1.onVertex v x = f2.onVertex v y :=
         eq_of_heq (Sigma.ext_iff.mp hpt).2
-      have hs : S.specified v p.2.1 := by
-        have hspec := p.2.2
+      have hs : S.specified v p.2.val := by
+        have hspec := p.2.property
         simpa [full, ho] using hspec
       have hY := DFunLike.congr_fun (f1.comm hs) x
       have hY₂ := DFunLike.congr_fun (f2.comm hs) y
       have hface :
-          f1.onVertex p.2.1 ((W.asSystem hμ Y).edge hs x) =
-            f2.onVertex p.2.1 ((W.asSystem hμ Y₂).edge hs y) :=
+          f1.onVertex p.2.val ((W.asSystem hμ Y).edge hs x) =
+            f2.onVertex p.2.val ((W.asSystem hμ Y₂).edge hs y) :=
         hY.trans ((congrArg ((W.asSystem hρ top).edge hs) hcarrier).trans hY₂.symm)
       have edge_of_eq {sys : SystemObject K S}
           {o : Occurrence K S sys} {v0 : S.Vertex} {x0 : (sys.obj v0).carrier}
@@ -191,23 +192,23 @@ theorem match_append_edges {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
         have hx1 : x1 = x0 := eq_of_heq (Sigma.ext_iff.mp heq).2
         subst hx1
         exact congrArg (fun h => sys.edge h x1) (Subsingleton.elim hs0 hs')
-      have hYL : (W.asSystem hμ Y).edge p.2.2 (full p.1).2 =
+      have hYL : (W.asSystem hμ Y).edge p.2.property (full p.1).2 =
           (W.asSystem hμ Y).edge hs x :=
-        edge_of_eq (sys := W.asSystem hμ Y) ho p.2.2 hs
-      have hs₂ : S.specified (full₂ p.1).1 p.2.1 := hvtx p.1 ▸ p.2.2
+        edge_of_eq (sys := W.asSystem hμ Y) ho p.2.property hs
+      have hs₂ : S.specified (full₂ p.1).1 p.2.val := hvtx p.1 ▸ p.2.property
       have hYR : (W.asSystem hμ Y₂).edge hs₂ (full₂ p.1).2 =
           (W.asSystem hμ Y₂).edge hs y :=
         edge_of_eq (sys := W.asSystem hμ Y₂) ho₂ hs₂ hs
       have hpush :
-          f1.onVertex p.2.1 ((W.asSystem hμ Y).edge p.2.2 (full p.1).2) =
-            f2.onVertex p.2.1 ((W.asSystem hμ Y₂).edge hs₂ (full₂ p.1).2) := by
+          f1.onVertex p.2.val ((W.asSystem hμ Y).edge p.2.property (full p.1).2) =
+            f2.onVertex p.2.val ((W.asSystem hμ Y₂).edge hs₂ (full₂ p.1).2) := by
         rw [hYL, hYR]
         exact hface
       unfold asTuple edgeY edgeY₂
       dsimp only [seqJoint, Equiv.refl_symm, Equiv.refl_apply]
       exact congrArg
-        (fun z : ((W.asSystem hρ top).obj p.2.1).carrier =>
-          (⟨p.2.1, z⟩ : Occurrence K S (W.asSystem hρ top))) hpush
+        (fun z : ((W.asSystem hρ top).obj p.2.val).carrier =>
+          (⟨p.2.val, z⟩ : Occurrence K S (W.asSystem hρ top))) hpush
 
 end
 end AEC

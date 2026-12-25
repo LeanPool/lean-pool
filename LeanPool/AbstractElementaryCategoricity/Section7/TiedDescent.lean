@@ -57,8 +57,8 @@ theorem infra_76_pad_recursion_mono_sigma {σ σ' b a : Cardinal.{u}} (hσ : σ 
         infra_69_pad_recursion_limit h0 (fun j hj => hsuc ⟨j, hj⟩)]
       have : Nonempty (Set.Iio i) := ⟨⟨0,
         lt_of_le_of_ne (bot_le : (0 : Ordinal.{u}) ≤ i) (Ne.symm h0)⟩⟩
-      exact ciSup_le fun t => (ih t.1 t.2).trans
-        (le_ciSup (f := fun t : Set.Iio i => infra69PadRecursion σ' b a t.1)
+      exact ciSup_le fun t => (ih t.val t.property).trans
+        (le_ciSup (f := fun t : Set.Iio i => infra69PadRecursion σ' b a t.val)
           bddAbove_of_small t)
 
 open Classical in

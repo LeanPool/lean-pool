@@ -111,7 +111,7 @@ theorem infra_14_3_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   obtain ⟨Fs, hF⟩ := infra_14_3_st_ch_rec (σ := LiftStage D PX PY h HX HY A κ)
     (fun (i : J) c b => LiftStage.ChainStep c b (reqX i) (reqY i)) (fun i c hc => by
       by_cases hemp : ∀ k, ¬ k < i
-      · have : IsEmpty {j // j < i} := ⟨fun x => hemp x.1 x.2⟩
+      · have : IsEmpty {j // j < i} := ⟨fun x => hemp x.val x.property⟩
         exact infra_14_3_st_ch_init K D hD hγ hls0 hγ0 hγΔ hγbasis hκ ih hL A X Y PX PY hassign hmax
           hreach h hpt htop HX HY hcard hspanX hspanY hbasX hbasY hface (reqX i) (reqY i) (hsX i)
           (hsY i) {j // j < i} c
@@ -120,7 +120,7 @@ theorem infra_14_3_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           have hm' : ∀ x, (c x).Le (c m) := by
             intro x
             rcases (hm x).lt_or_eq with hlt | heq
-            · exact (hc m).1 ⟨x.1, hlt⟩
+            · exact (hc m).1 ⟨x.val, hlt⟩
             · rw [heq]; exact LiftStage.Le.refl _
           exact infra_14_3_st_ch_succ K D hD hγ hls0 hγ0 hγΔ hγbasis hκ ih hL A X Y PX PY hassign
             hmax
@@ -133,7 +133,7 @@ theorem infra_14_3_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           have : Nonempty {j // j < i} := ⟨⟨k0, hk0⟩⟩
           have hnot : ¬ ((∃ j, j < i ∧ ∀ k, k < i → k ≤ j) ∨ (∀ k, ¬ k < i)) := by
             rintro (⟨j, hj, hjk⟩ | h')
-            · exact hmx ⟨⟨j, hj⟩, fun x => hjk x.1 x.2⟩
+            · exact hmx ⟨⟨j, hj⟩, fun x => hjk x.val x.property⟩
             · exact hemp h'
           have hrX : reqX i = fun _ => ∅ := funext fun t => by
             simp only [reqX, seg, hnot, ↓reduceIte, Set.image_empty]
@@ -145,12 +145,13 @@ theorem infra_14_3_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnboun
             hreach h hpt htop HX HY hcard hspanX hspanY hbasX hbasY hface {j // j < i} (hIio i) c
             (fun x y hxy => ?_) (fun x => (hc x).2.2.2.1) (fun x => ?_)
           · rcases hxy.lt_or_eq with hlt | heq
-            · exact (hc y).1 ⟨x.1, hlt⟩
+            · exact (hc y).1 ⟨x.val, hlt⟩
             · rw [heq]; exact LiftStage.Le.refl _
           · exact LiftStage.UniformOver.of_reindex
-              (c := fun y : {k : J // k < x.1} => c ⟨y.1, y.2.trans x.2⟩)
-              (c' := fun y : {y // y < x} => c y.1) (b := c x)
-              (fun y => ⟨⟨⟨y.1, y.2.trans x.2⟩, y.2⟩, rfl⟩) (fun y => ⟨⟨y.1.1, y.2⟩, rfl⟩)
+              (c := fun y : {k : J // k < x.val} => c ⟨y.val, y.property.trans x.property⟩)
+              (c' := fun y : {y // y < x} => c y.val) (b := c x)
+              (fun y => ⟨⟨⟨y.val, y.property.trans x.property⟩, y.property⟩, rfl⟩)
+              (fun y => ⟨⟨y.val.val, y.property⟩, rfl⟩)
               (hc x).2.2.2.2)
   have hle : ∀ i j, i ≤ j → (Fs i).Le (Fs j) := by
     intro i j hij

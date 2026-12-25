@@ -52,8 +52,8 @@ theorem infra_9_5_joint_one (K : AbstractElementaryClass.{u}) (D : CubeScheme K 
       (h : BoundaryMap K (D.faces _ J) (D.faces _ Kf)), h.PreservesMarks D →
       ∀ {α : Type u} (xs : α → BoundaryElt (D.faces _ J)), #α < μ →
         D.W.DiagramEq (X := J) (Y := Kf)
-          (fun i => D.boundaryOcc J (xs i).1.1 (xs i).2)
-          (fun i => D.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2)) := by
+          (fun i => D.boundaryOcc J (xs i).1.val (xs i).2)
+          (fun i => D.boundaryOcc Kf (xs i).1.val (h.onFace (xs i).1.property (xs i).2)) := by
   intro μ hμ J Kf h hm α xs hα
   cases hIter with
   | succ prev working step lift iso =>
@@ -68,15 +68,15 @@ theorem infra_9_5_joint_one (K : AbstractElementaryClass.{u}) (D : CubeScheme K 
     rw [hw0]
     exact fun heq => Set.empty_ne_univ heq
   have hy : ∀ i, ∃ y : ((D.faces hμ J).obj (L.vmap v0).down).carrier,
-      D.boundaryOcc J (xs i).1.1 (xs i).2 = D.boundaryOcc J _ y ∧
-      D.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2) =
+      D.boundaryOcc J (xs i).1.val (xs i).2 = D.boundaryOcc J _ y ∧
+      D.boundaryOcc Kf (xs i).1.val (h.onFace (xs i).1.property (xs i).2) =
         D.boundaryOcc Kf _ (h.onFace hw y) := fun i =>
-    D.boundaryOcc_transport h ((IsProper.fin_one_eq_empty (xs i).1.2).trans hw0.symm)
-      (xs i).1.2 hw (xs i).2
+    D.boundaryOcc_transport h ((IsProper.fin_one_eq_empty (xs i).1.property).trans hw0.symm)
+      (xs i).1.property hw (xs i).2
   choose y hy1 hy2 using hy
-  rw [show (fun i => D.boundaryOcc J (xs i).1.1 (xs i).2) =
+  rw [show (fun i => D.boundaryOcc J (xs i).1.val (xs i).2) =
       fun i => D.boundaryOcc J _ (y i) from funext hy1,
-    show (fun i => D.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2)) =
+    show (fun i => D.boundaryOcc Kf (xs i).1.val (h.onFace (xs i).1.property (xs i).2)) =
       fun i => D.boundaryOcc Kf _ (h.onFace hw (y i)) from funext hy2]
   let ys : L.toSchemeProjection.Retained J α := fun i => ⟨v0, y i⟩
   let ys' : L.toSchemeProjection.Retained Kf α := fun i => ⟨v0, h.onFace hw (y i)⟩

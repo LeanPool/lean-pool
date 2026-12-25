@@ -46,34 +46,34 @@ def StrongSub (N : P.scheme.Object μ hμ) : Type u :=
 variable {N : P.scheme.Object μ hμ}
 
 /-- The subset. -/
-def StrongSub.set (s : StrongSub N) : Set N.model.carrier := Set.range s.1.2
+def StrongSub.set (s : StrongSub N) : Set N.model.carrier := Set.range s.val.2
 
 /-- The embedding as a scheme arrow. -/
 def StrongSub.arr (s : StrongSub N) :
-    SystemArrow K oneVertexShape (P.scheme.asSystem hμ s.1.1) (P.scheme.asSystem hμ N) :=
-  oneVertexArrow (hM := s.1.1.mem) (hN := N.mem) s.1.2 s.2
+    SystemArrow K oneVertexShape (P.scheme.asSystem hμ s.val.1) (P.scheme.asSystem hμ N) :=
+  oneVertexArrow (hM := s.val.1.mem) (hN := N.mem) s.val.2 s.property
 
 /-- The inclusion between two strong subsets (factor through the larger one; strong by
 coherence). -/
 def StrongSub.incl (s t : StrongSub N) (h : s.set ⊆ t.set) :
-    SystemArrow K oneVertexShape (P.scheme.asSystem hμ s.1.1) (P.scheme.asSystem hμ t.1.1) :=
-  oneVertexArrow (hM := s.1.1.mem) (hN := t.1.1.mem)
-    (factorEmbedding s.1.2 t.1.2 (fun a => h ⟨a, rfl⟩))
-    (K.coherence _ s.1.2 t.1.2 s.2 t.2 (factorEmbedding_comp _ _ _))
+    SystemArrow K oneVertexShape (P.scheme.asSystem hμ s.val.1) (P.scheme.asSystem hμ t.val.1) :=
+  oneVertexArrow (hM := s.val.1.mem) (hN := t.val.1.mem)
+    (factorEmbedding s.val.2 t.val.2 (fun a => h ⟨a, rfl⟩))
+    (K.coherence _ s.val.2 t.val.2 s.property t.property (factorEmbedding_comp _ _ _))
 
 theorem StrongSub.incl_spec (s t : StrongSub N) (h : s.set ⊆ t.set) (x) :
-    t.1.2 ((s.incl t h).onVertex PUnit.unit x) = s.1.2 x :=
-  DFunLike.congr_fun (factorEmbedding_comp s.1.2 t.1.2 (fun a => h ⟨a, rfl⟩)) x
+    t.val.2 ((s.incl t h).onVertex PUnit.unit x) = s.val.2 x :=
+  DFunLike.congr_fun (factorEmbedding_comp s.val.2 t.val.2 (fun a => h ⟨a, rfl⟩)) x
 
 /-- Uniqueness of maps over `N`. -/
 theorem StrongSub.arrow_eq {X : P.scheme.Object μ hμ} (t : StrongSub N)
-    (f g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ t.1.1))
-    (h : ∀ x, t.1.2 (f.onVertex PUnit.unit x) = t.1.2 (g.onVertex PUnit.unit x)) : f = g := by
+    (f g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ t.val.1))
+    (h : ∀ x, t.val.2 (f.onVertex PUnit.unit x) = t.val.2 (g.onVertex PUnit.unit x)) : f = g := by
   apply SystemArrow.ext
   intro v
   cases v
   ext x
-  exact t.1.2.injective (h x)
+  exact t.val.2.injective (h x)
 
 
 section Ops
@@ -85,7 +85,7 @@ structure SuccOut (s : StrongSub L.host) (i : L.δ) where
   /-- The next object in the recursive construction of the witnessing chain. -/
   Y : P.scheme.Object μ hμ
   /-- The transition arrow from the current stage to the chosen next object. -/
-  f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ s.1.1) (P.scheme.asSystem hμ Y)
+  f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ s.val.1) (P.scheme.asSystem hμ Y)
   /-- The occurrences in the next object that witness the current list row. -/
   b : L.indexAt i → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y)
   /-- Compare the successor object with the host of the original list. -/
@@ -98,7 +98,7 @@ include ht hc in
 theorem succOut_nonempty (s : StrongSub L.host) (i : L.δ) : Nonempty (SuccOut L s i) := by
   have := L.finite_each i
   obtain ⟨Y, f, hf, b, h, hAll, -, hcomp, hv⟩ :=
-    infra_712_succ P hμ ht hc s.1.1 L.host s.arr trivial (L.indexAt i) (L.val i)
+    infra_712_succ P hμ ht hc s.val.1 L.host s.arr trivial (L.indexAt i) (L.val i)
   exact ⟨⟨Y, f, b, h, hAll, hcomp, hv⟩⟩
 
 /-- The chosen successor output. -/
@@ -131,14 +131,14 @@ theorem limOut_nonempty (hδ : #L.δ ≤ μ) [LinearOrder L.δ] (k : WithTop L.�
     rw [Cardinal.mk_option]
     exact Cardinal.add_le_of_le (P.aleph0_le hμ) hδ (Cardinal.one_le_aleph0.trans (P.aleph0_le hμ))
   obtain ⟨U, u, h, hu, hcov, hh⟩ := infra_712_limit P hμ L.host (Set.Iio k) hι
-    (fun j => (cf j).1.1) (fun {i j} hij => (cf i).incl (cf j) (hmono i j hij))
+    (fun j => (cf j).val.1) (fun {i j} hij => (cf i).incl (cf j) (hmono i j hij))
     (fun {i j l} hij hjl v => by
       cases v
       ext x
-      apply (cf l).1.2.injective
-      change (cf l).1.2 (((cf j).incl (cf l) (hmono j l hjl)).onVertex PUnit.unit
+      apply (cf l).val.2.injective
+      change (cf l).val.2 (((cf j).incl (cf l) (hmono j l hjl)).onVertex PUnit.unit
         (((cf i).incl (cf j) (hmono i j hij)).onVertex PUnit.unit x)) =
-        (cf l).1.2 (((cf i).incl (cf l) (hmono i l (hij.trans hjl))).onVertex PUnit.unit x)
+        (cf l).val.2 (((cf i).incl (cf l) (hmono i l (hij.trans hjl))).onVertex PUnit.unit x)
       rw [StrongSub.incl_spec, StrongSub.incl_spec, StrongSub.incl_spec])
     (fun j => (cf j).arr)
     (fun {i j} hij v => by
@@ -231,9 +231,9 @@ theorem StrongSub.incl_comp (s t r : StrongSub N) (h1 : s.set ⊆ t.set) (h2 : t
     ((t.incl r h2).onVertex v).comp ((s.incl t h1).onVertex v) = (s.incl r h3).onVertex v := by
   cases v
   ext x
-  apply r.1.2.injective
-  change r.1.2 ((t.incl r h2).onVertex PUnit.unit ((s.incl t h1).onVertex PUnit.unit x)) =
-    r.1.2 ((s.incl r h3).onVertex PUnit.unit x)
+  apply r.val.2.injective
+  change r.val.2 ((t.incl r h2).onVertex PUnit.unit ((s.incl t h1).onVertex PUnit.unit x)) =
+    r.val.2 ((s.incl r h3).onVertex PUnit.unit x)
   rw [StrongSub.incl_spec, StrongSub.incl_spec, StrongSub.incl_spec]
 
 theorem StrongSub.incl_bijective (s t : StrongSub N) (h1 : s.set ⊆ t.set) (h2 : t.set ⊆ s.set)
@@ -241,7 +241,7 @@ theorem StrongSub.incl_bijective (s t : StrongSub N) (h1 : s.set ⊆ t.set) (h2 
   cases v
   refine ⟨((s.incl t h1).onVertex PUnit.unit).injective, fun y => ?_⟩
   obtain ⟨x, hx⟩ := h2 ⟨y, rfl⟩
-  refine ⟨x, t.1.2.injective ?_⟩
+  refine ⟨x, t.val.2.injective ?_⟩
   exact (StrongSub.incl_spec s t h1 x).trans hx
 
 section Build
@@ -258,7 +258,7 @@ theorem stage_min {k : WithTop L.δ} (h : IsMin k) : stage ht hc L hδ k = s0 L 
   (infra_78_engine_min_eq (s0 L) () (fun _ _ => ()) (sop ht hc L) (lop L hδ) h).1
 
 theorem stage_lim {k : WithTop L.δ} (hk : ¬ IsMin k) (hs : ¬ ∃ β, β ⋖ k) :
-    stage ht hc L hδ k = limStage L hδ k (fun j => stage ht hc L hδ j.1) :=
+    stage ht hc L hδ k = limStage L hδ k (fun j => stage ht hc L hδ j.val) :=
   (infra_78_engine_lim_eq (s0 L) () (fun _ _ => ()) (sop ht hc L) (lop L hδ) hk hs).1
 
 omit [WellFoundedLT L.δ] in
@@ -303,7 +303,7 @@ theorem succ_dom (s t : StrongSub L.host) (i : L.δ) (hts : t = succStage ht hc 
     exact (DFunLike.congr_fun (congrArg (fun e => e.onVertex PUnit.unit)
       (succOut ht hc L s i).comp) x).symm
   have hb : (fun a => (⟨PUnit.unit, Classical.choose (hmem a)⟩ :
-      Occurrence K oneVertexShape (P.scheme.asSystem hμ (succStage ht hc L s i).1.1))) =
+      Occurrence K oneVertexShape (P.scheme.asSystem hμ (succStage ht hc L s i).val.1))) =
       (succOut ht hc L s i).b := by
     funext a
     refine Sigma.ext rfl (heq_of_eq ?_)
@@ -322,7 +322,7 @@ variable (ht : μ ∈ infra78ClosedTail P) (hc : μ ∈ infra615Closed P)
 
 /-- The pre-chain of Lemma 7.12(1), built inside `L.host`. -/
 def preChain : TiedListPreChain L where
-  stage j := (stage ht hc L hδ j).1.1
+  stage j := (stage ht hc L hδ j).val.1
   into j := (s0 L).incl (stage ht hc L hδ j) (s0_sub ht hc L hδ j)
   into_arrow _ := trivial
   step h := (stage ht hc L hδ _).incl (stage ht hc L hδ _) (stage_mono ht hc L hδ h)
@@ -337,12 +337,12 @@ def preChain : TiedListPreChain L where
     cases v
     have hk : ¬ IsMin j := not_isMin_iff.2 hex
     have hs : ¬ ∃ β, β ⋖ j := fun ⟨β, hβ⟩ => hno β hβ
-    have hx : (stage ht hc L hδ j).1.2 x ∈ (limStage L hδ j (fun i =>
-      stage ht hc L hδ i.1)).set := by
+    have hx : (stage ht hc L hδ j).val.2 x ∈ (limStage L hδ j (fun i =>
+      stage ht hc L hδ i.val)).set := by
       rw [← stage_lim ht hc L hδ hk hs]; exact ⟨x, rfl⟩
     obtain ⟨⟨i, hi⟩, y, hy⟩ := (limStage_spec L hδ j _ hex
       (fun a b hab => stage_mono ht hc L hδ hab) _).1 hx
-    refine ⟨i, hi, y, (stage ht hc L hδ j).1.2.injective ?_⟩
+    refine ⟨i, hi, y, (stage ht hc L hδ j).val.2.injective ?_⟩
     exact (StrongSub.incl_spec _ _ _ y).trans hy
   top := L.host
   toTop := (stage ht hc L hδ ⊤).arr
@@ -356,7 +356,7 @@ def preChain : TiedListPreChain L where
   mark i j h a := ⟨PUnit.unit, Classical.choose (val_mem ht hc L hδ i j h a)⟩
   mark_step i j k hj hjk a := by
     refine Sigma.ext rfl (heq_of_eq ?_)
-    apply (stage ht hc L hδ k).1.2.injective
+    apply (stage ht hc L hδ k).val.2.injective
     exact (StrongSub.incl_spec _ _ _ _).trans ((Classical.choose_spec
       (val_mem ht hc L hδ i j hj a)).trans
       (Classical.choose_spec (val_mem ht hc L hδ i k (lt_of_lt_of_le hj hjk) a)).symm)

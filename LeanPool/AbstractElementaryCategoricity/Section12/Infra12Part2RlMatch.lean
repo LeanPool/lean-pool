@@ -49,14 +49,14 @@ theorem infra_12_2_rl_match {K : AbstractElementaryClass.{u}} [CategoricalUnboun
     {Jstar : Type u} [LinearOrder Jstar] [Nonempty Jstar] (incl : d.Vertex Finset.univ ↪o Jstar)
     (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar)
     (hpl : PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar μ)
-    (q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) →
+    (q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier) →
       SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hq0 : ∀ o, Tm.E.realize (q0 o) =
-      pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)))
+      pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.val o.1.property o.2)))
     (z : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hzold : ∀ i, SupportTerm.along incl (z (Sum.inl i)) = SupportTerm.along incl (rb i))
     (hz : ∀ {ι : Type u} (q : ι → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-      (X.vertex s.1).carrier)) (κ : Cardinal.{u})
+      (X.vertex s.val).carrier)) (κ : Cardinal.{u})
       (hq : #((α ⊕ β) ⊕ ι) ≤ κ), aleph0 ≤ κ → κ < μ →
         SameNaturalDiagram K Tm.E SD κ hq (Sum.elim z (fun k => q0 (q k)))
           (Sum.elim zStar (fun k => SupportTerm.along incl (q0 (q k))))) :
@@ -82,7 +82,7 @@ theorem infra_12_2_rl_match {K : AbstractElementaryClass.{u}} [CategoricalUnboun
   have S4 := SD.of_strong hσ hMJ (Y.inK _) hJ hY
     (fun k => Tm.E.realize (Sum.elim z (fun k => q0 (occ k)) k))
     (Sum.elim (Sum.elim b (fun j => (pY.iso Finset.univ).symm (Tm.E.realize (z (Sum.inr j)))))
-      (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
+      (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.val (occ i).1.property (occ i).2)))
     (pY.iso Finset.univ).symm.toEmbedding hσinf (strong_of_equiv K _ hMJ) (by
       rintro ((i | j) | i)
       · change (pY.iso Finset.univ).symm (Tm.E.realize (z (Sum.inl i))) = b i

@@ -358,8 +358,7 @@ theorem infra_75_place
   have hδle : #δ ≤ κ :=
     (le_max_left #δ ℵ₀).trans ((le_max_right _ _).trans (le_max_left _ _))
   have hαle : #((bIdx ⊕ γ) ⊕ β) ≤ κ := by
-    simp only [mk_sum, lift_id]
-    exact add_le_of_le hκinf hγle hβle
+    simp only [mk_sum, lift_id]; exact add_le_of_le hκinf hγle hβle
   have hMc : P.D.t κ ≤ Model.card Y.model := by
     rw [Y.card]; exact (P.t_lt hμ hκinf hκμ).le
   have hNc : P.D.t κ ≤ Model.card N.model := by
@@ -385,15 +384,11 @@ theorem infra_75_place
   have hover : ∀ k (i : bIdx ⊕ γ),
       s k = (seqJoint b (fun j => Y.occ (c j)) i).2 →
       s' k = (seqJoint b' (fun j => N.occ (c' j)) i).2 := by
-    intro k i hk
-    obtain ⟨a, haι, haρ⟩ := hhit (Sum.inl i)
+    intro k i hk; obtain ⟨a, haι, haρ⟩ := hhit (Sum.inl i)
     have hxs : xs (Sum.inl i) = (seqJoint b (fun j => Y.occ (c j)) i).2 := by
-      simp only [xs, tOld, asTuple, e0, infra_75_refl_coe, SMObject.val, oneVertexVal]
-      rfl
+      simp only [xs, tOld, asTuple, e0, infra_75_refl_coe, SMObject.val, oneVertexVal]; rfl
     have hys : ys (Sum.inl i) = (seqJoint b' (fun j => N.occ (c' j)) i).2 := by
-      simp only [ys, tOld', asTuple, e0, infra_75_refl_coe, SMObject.val,
-        oneVertexVal]
-      rfl
+      simp only [ys, tOld', asTuple, e0, infra_75_refl_coe, SMObject.val, oneVertexVal]; rfl
     have haι' : ιA a = s k := hk ▸ hxs.symm ▸ haι
     have haeq : aS k = a := ιA.injective ((haS k).trans haι'.symm)
     have hs' : s' k = ρA (aS k) := rfl
@@ -408,10 +403,8 @@ theorem infra_75_place
   have hθμ : #θ < μ :=
     infra_75_sum_lt (P.aleph0_le hμ) (infra_75_sum_lt (P.aleph0_le hμ) hbμ hδ) hβ
   have hθle : #θ ≤ κ := by
-    have hb : #bIdx ≤ #(bIdx ⊕ γ) := by
-      simp only [mk_sum, lift_id]; exact le_self_add
-    have hbκ : #bIdx ≤ κ := hb.trans hγle
-    simp only [θ, mk_sum, lift_id]
+    have hb : #bIdx ≤ #(bIdx ⊕ γ) := by simp only [mk_sum, lift_id]; exact le_self_add
+    have hbκ : #bIdx ≤ κ := hb.trans hγle; simp only [θ, mk_sum, lift_id]
     have hbd : #bIdx + #δ ≤ κ := add_le_of_le hκinf hbκ hδle
     exact add_le_of_le hκinf hbd hβle
   let zY : β → Y.model.carrier := fun j => incl.onVertex (X.occ (zc j)).1 (zc j)
@@ -425,46 +418,33 @@ theorem infra_75_place
     | Sum.inl (Sum.inr k) => s' k
     | Sum.inr j => zN j
   have hBspec : ∀ i : bIdx, ∃ a, ιA a = (b i).2 ∧ ρA a = (b' i).2 := by
-    intro i
-    obtain ⟨a, haι, haρ⟩ := hhit (Sum.inl (Sum.inl i))
+    intro i; obtain ⟨a, haι, haρ⟩ := hhit (Sum.inl (Sum.inl i))
     have hxs : xs (Sum.inl (Sum.inl i)) = (b i).2 := by
       simp only [xs, tOld, asTuple, e0, infra_75_refl_coe, seqJoint, SMObject.val,
-        oneVertexVal]
-      rfl
+        oneVertexVal]; rfl
     have hys : ys (Sum.inl (Sum.inl i)) = (b' i).2 := by
       simp only [ys, tOld', asTuple, e0, infra_75_refl_coe, seqJoint, SMObject.val,
-        oneVertexVal]
-      rfl
+        oneVertexVal]; rfl
     exact ⟨a, haι.trans hxs, haρ.trans hys⟩
   let aθ : θ → A.carrier
     | Sum.inl (Sum.inl i) => Classical.choose (hBspec i)
     | Sum.inl (Sum.inr k) => aS k
     | Sum.inr j => Classical.choose (hhit (Sum.inr j))
   have haθι : ∀ t, ιA (aθ t) = fullY t := by
-    intro t
-    match t with
-    | Sum.inl (Sum.inl i) =>
-        simpa [aθ, fullY] using (Classical.choose_spec (hBspec i)).1
-    | Sum.inl (Sum.inr k) =>
-        simpa [aθ, fullY] using haS k
+    intro t; match t with
+    | Sum.inl (Sum.inl i) => simpa [aθ, fullY] using (Classical.choose_spec (hBspec i)).1
+    | Sum.inl (Sum.inr k) => simpa [aθ, fullY] using haS k
     | Sum.inr j =>
         have hspec := Classical.choose_spec (hhit (Sum.inr j))
-        have hxs : xs (Sum.inr j) = zY j := by
-          simp only [xs, zY]
-          rfl
+        have hxs : xs (Sum.inr j) = zY j := by simp only [xs, zY]; rfl
         simpa [aθ, fullY, hxs] using hspec.1
   have haθρ : ∀ t, ρA (aθ t) = fullN t := by
-    intro t
-    match t with
-    | Sum.inl (Sum.inl i) =>
-        simpa [aθ, fullN] using (Classical.choose_spec (hBspec i)).2
-    | Sum.inl (Sum.inr k) =>
-        simp [aθ, fullN, s']
+    intro t; match t with
+    | Sum.inl (Sum.inl i) => simpa [aθ, fullN] using (Classical.choose_spec (hBspec i)).2
+    | Sum.inl (Sum.inr k) => simp [aθ, fullN, s']
     | Sum.inr j =>
         have hspec := Classical.choose_spec (hhit (Sum.inr j))
-        have hys : ys (Sum.inr j) = zN j := by
-          simp only [ys, zN]
-          rfl
+        have hys : ys (Sum.inr j) = zN j := by simp only [ys, zN]; rfl
         simpa [aθ, fullN, hys] using hspec.2
   let σs : Cardinal.{u} := max #θ ℵ₀
   have hσsinf : ℵ₀ ≤ σs := le_max_right _ _
@@ -479,61 +459,45 @@ theorem infra_75_place
     rw [hcA]; exact P.D.mono σs κ hσsκ
   have hsameθ := P.D.same_of_common_hull hσsle hσsinf hAmem Y.mem N.mem hAs hYs hNs
     ιA ρA hιA hρA aθ fullY fullN haθι haθρ
-  have hSameD : P.D.SameD Y.model N.model fullY fullN :=
-    ⟨Y.mem, N.mem, hYs, hNs, hsameθ⟩
+  have hSameD : P.D.SameD Y.model N.model fullY fullN := ⟨Y.mem, N.mem, hYs, hNs, hsameθ⟩
   have hDE : SingleModelData.DiagramEq hμ hμ Y N fullY fullN :=
     (SingleModelData.diagramEq_iff_sameD hμ hμ Y N fullY fullN hθμ hθμ).mpr hSameD
   have hcarrierY : ∀ t, (listY t).2 = fullY t := by
-    intro t
-    match t with
+    intro t; match t with
     | Sum.inl (Sum.inl i) =>
         simp [listY, alignJoint, typeJoint, qS, asTuple, seqJoint, fullY, Equiv.refl_symm]
     | Sum.inl (Sum.inr k) =>
         simp [listY, alignJoint, typeJoint, qS, asTuple, seqJoint, fullY, Equiv.refl_symm,
-          SMObject.occ, oneVertexOcc]
-        rfl
+          SMObject.occ, oneVertexOcc]; rfl
     | Sum.inr j =>
         simp only [SMObject.occ, oneVertexOcc, asTuple, alignJoint, typeJoint, qS, listY, fullY,
-          zY, zc]
-        exact infra_75_push_unit incl (Z j)
+          zY, zc]; exact infra_75_push_unit incl (Z j)
   have hcarrierN : ∀ t, (listN t).2 = fullN t := by
-    intro t
-    match t with
+    intro t; match t with
     | Sum.inl (Sum.inl i) =>
         simp [listN, alignJoint, typeJoint, qS', asTuple, seqJoint, fullN, Equiv.refl_symm]
     | Sum.inl (Sum.inr k) =>
         simp [listN, alignJoint, typeJoint, qS', asTuple, seqJoint, fullN, Equiv.refl_symm,
-          SMObject.occ, oneVertexOcc]
-        rfl
+          SMObject.occ, oneVertexOcc]; rfl
     | Sum.inr j =>
         simp only [SMObject.occ, oneVertexOcc, asTuple, alignJoint, typeJoint, qS', listN, fullN,
-          zN, zc]
-        exact infra_75_push_unit f (Z j)
+          zN, zc]; exact infra_75_push_unit f (Z j)
   have hDiag : P.scheme.DiagramEq (X := qS.host) (Y := qS'.host) listY listN := by
     have hfunY : (fun t => (listY t).2) = fullY := funext hcarrierY
     have hfunN : (fun t => (listN t).2) = fullN := funext hcarrierN
     change SingleModelData.DiagramEq hμ hμ qS.host qS'.host
       (fun t => (listY t).2) (fun t => (listN t).2)
-    simp only [hfunY, hfunN] at hDE ⊢
-    exact hDE
+    simp only [hfunY, hfunN] at hDE ⊢; exact hDE
   have hMarg : SameGaloisType (qS.marginal (Equiv.refl (bIdx ⊕ δ)))
       (qS'.marginal (Equiv.refl (bIdx ⊕ δ))) (Equiv.refl bIdx) (Equiv.refl bIdx) := by
     simpa [qS, qS', TupleOver.marginal, asTuple, seqJoint, Equiv.refl_symm] using hGalB
   have hGalS := hfrag qS' (Equiv.refl (bIdx ⊕ δ)) rfl hMarg hDiag
-  refine ⟨s', hGalS, hover, A, ιA, ρA, hιA, hρA, ?_⟩
-  intro i
-  refine ⟨aθ (Sum.inl i), ?_, ?_⟩
-  · have h1 := haθι (Sum.inl i)
-    cases i with
-    | inl a =>
-        simpa [fullY, seqJoint, SMObject.val, oneVertexVal] using h1
-    | inr k =>
-        have hocc : (Y.occ (s k)).2 = s k := rfl
-        simpa [fullY, seqJoint, hocc] using h1
-  · have h1 := haθρ (Sum.inl i)
-    cases i with
-    | inl a =>
-        simpa [fullN, seqJoint, SMObject.val, oneVertexVal] using h1
+  refine ⟨s', hGalS, hover, A, ιA, ρA, hιA, hρA, ?_⟩; intro i; refine ⟨aθ (Sum.inl i), ?_, ?_⟩
+  · have h1 := haθι (Sum.inl i); cases i with
+    | inl a => simpa [fullY, seqJoint, SMObject.val, oneVertexVal] using h1
+    | inr k => have hocc : (Y.occ (s k)).2 = s k := rfl; simpa [fullY, seqJoint, hocc] using h1
+  · have h1 := haθρ (Sum.inl i); cases i with
+    | inl a => simpa [fullN, seqJoint, SMObject.val, oneVertexVal] using h1
     | inr k =>
         have hocc : (N.occ (s' k)).2 = s' k := rfl
         simpa [fullN, seqJoint, s', hocc] using h1
@@ -698,7 +662,7 @@ theorem infra_75_embed
         (asTuple incl hincl (seqJoint b (fun x => Y.occ (j n x))))
         (asTuple f hf (seqJoint b' (fun x => N.occ (p x))))
         (Equiv.refl (bIdx ⊕ (M n).carrier)) (Equiv.refl (bIdx ⊕ (M n).carrier)) }
-  have hstep : ∀ n (prev : Stage n), ∃ s : Stage (n + 1), ∀ x, s.1 (ιS n x) = prev.1 x := by
+  have hstep : ∀ n (prev : Stage n), ∃ s : Stage (n + 1), ∀ x, s.val (ιS n x) = prev.val x := by
     intro n prev
     have hIso := hAll (M (n + 1)).carrier (fun x => Y.occ (j (n + 1) x))
       (by simpa [Model.card] using hMc (n + 1))
@@ -706,20 +670,20 @@ theorem infra_75_embed
       infra_75_sum_lt (P.aleph0_le hμ) hb (by simpa [Model.card] using hMc n)
     obtain ⟨h', hh', hGal', hext⟩ :=
       infra_75_tower_step hμ incl hincl f hf b b' hGalB (j n) (hj n) (j (n + 1)) (hj (n + 1))
-        (hMc n) (hMc (n + 1)) (ιS n) (hιS n) prev.1 hγ hb prev.2.2 hIso
+        (hMc n) (hMc (n + 1)) (ιS n) (hιS n) prev.val hγ hb prev.property.2 hIso
     exact ⟨⟨h', hh', hGal'⟩, hext⟩
   let seq : ∀ n, Stage n := fun n =>
     Nat.rec (motive := fun n => Stage n) ⟨h0, hh0, hGal0⟩
       (fun n prev => Classical.choose (hstep n prev)) n
-  have hseq : ∀ n x, (seq (n + 1)).1 (ιS n x) = (seq n).1 x :=
+  have hseq : ∀ n x, (seq (n + 1)).val (ιS n x) = (seq n).val x :=
     fun n => Classical.choose_spec (hstep n (seq n))
-  have hcoh : ∀ n x y, j (n + 1) y = j n x → (seq (n + 1)).1 y = (seq n).1 x := by
+  have hcoh : ∀ n x y, j (n + 1) y = j n x → (seq (n + 1)).val y = (seq n).val x := by
     intro n x y hxy
     have hy : y = ιS n x := (j (n + 1)).injective (hxy.trans (hιS n x).symm)
     rw [hy]
     exact hseq n x
   obtain ⟨F, hF, hFj⟩ := exists_strong_of_nat_exhaustion Y.mem N.mem M j hj
-    (fun n x => ⟨ιS n x, hιS n x⟩) hcov (fun n => (seq n).1) (fun n => (seq n).2.1) hcoh
+    (fun n x => ⟨ιS n x, hιS n x⟩) hcov (fun n => (seq n).val) (fun n => (seq n).property.1) hcoh
   refine ⟨oneVertexArrow F hF, trivial, ?_, ?_⟩
   · apply SystemArrow.ext
     intro v
@@ -738,8 +702,8 @@ theorem infra_75_embed
       exact hseq.trans hx
     have hfix := infra_75_fixes_carrier incl hincl f hf
       (seqJoint b (fun y => Y.occ (j n y)))
-      (seqJoint b' (fun y => N.occ ((seq n).1 y))) (seq n).2.2 (i := Sum.inr x) hi
-    have hFx : F (j n x) = (seq n).1 x := hFj n x
+      (seqJoint b' (fun y => N.occ ((seq n).val y))) (seq n).property.2 (i := Sum.inr x) hi
+    have hFx : F (j n x) = (seq n).val x := hFj n x
     change F (incl.onVertex v a) = f.onVertex v a
     rw [hunit, funit, ← hx, hFx]
     exact hfix
@@ -754,8 +718,8 @@ theorem infra_75_embed
       exact hL.trans ((hx.symm).trans hR.symm)
     have heq := infra_75_preserves_eq incl hincl f hf
       (seqJoint b (fun y => Y.occ (j 0 y)))
-      (seqJoint b' (fun y => N.occ ((seq 0).1 y))) (seq 0).2.2 hidx hij
-    have hFx : F (j 0 x) = (seq 0).1 x := hFj 0 x
+      (seqJoint b' (fun y => N.occ ((seq 0).val y))) (seq 0).property.2 hidx hij
+    have hFx : F (j 0 x) = (seq 0).val x := hFj 0 x
     change (oneVertexArrow (hM := Y.mem) (hN := N.mem) F hF).onVertex (b i).1 (b i).2 = (b' i).2
     have hv : (b i).1 = PUnit.unit := Subsingleton.elim _ _
     have hcar := infra_75_onVertex_eq_unit
@@ -764,10 +728,10 @@ theorem infra_75_embed
     change F (b i).2 = (b' i).2
     have hbcar : (b i).2 = j 0 x := hx.symm
     rw [hbcar, hFx]
-    have hb' : (seqJoint b' (fun y => N.occ ((seq 0).1 y)) (Sum.inl i)).2 = (b' i).2 := by
+    have hb' : (seqJoint b' (fun y => N.occ ((seq 0).val y)) (Sum.inl i)).2 = (b' i).2 := by
       simp [seqJoint]
-    have himg : (seqJoint b' (fun y => N.occ ((seq 0).1 y)) (Sum.inr x)).2 = (seq 0).1 x := by
-      have hocc : (N.occ ((seq 0).1 x)).2 = (seq 0).1 x := rfl
+    have himg : (seqJoint b' (fun y => N.occ ((seq 0).val y)) (Sum.inr x)).2 = (seq 0).val x := by
+      have hocc : (N.occ ((seq 0).val x)).2 = (seq 0).val x := rfl
       simp [seqJoint, hocc]
       rfl
     rw [← himg, ← hb', heq]
@@ -1037,16 +1001,16 @@ theorem infra_75_iso
               (seqJoint b (fun j => Y.occ (st.c j)) i).2 ∧
             (seqJoint b₂ (fun j => Y₂.occ (st'.c₂ j)) (θ i)).2 =
               (seqJoint b₂ (fun j => Y₂.occ (st.c₂ j)) i).2) ∧
-          (∀ a : ↥(AY n), ∃ i, st'.c i = a.1) ∧
-          (∀ a : ↥(A2 n), ∃ i, st'.c₂ i = a.1) ∧
-          (∀ a : ↥(AX n), ∃ i, st'.c i = incl.onVertex PUnit.unit a.1 ∧
-            st'.c₂ i = incl₂.onVertex PUnit.unit a.1) := by
+          (∀ a : ↥(AY n), ∃ i, st'.c i = a.val) ∧
+          (∀ a : ↥(A2 n), ∃ i, st'.c₂ i = a.val) ∧
+          (∀ a : ↥(AX n), ∃ i, st'.c i = incl.onVertex PUnit.unit a.val ∧
+            st'.c₂ i = incl₂.onVertex PUnit.unit a.val) := by
     intro n st
     have hβ : #(↥(AX n)) < μ := by simpa using hAX n
     have hδY : #(↥(AY n)) < μ := by simpa using hAY n
     have hδ₂ : #(↥(A2 n)) < μ := by simpa using hA2 n
     exact infra_75_baf_step hμ incl hincl incl₂ hincl₂ b b₂ hb hGalB hAll hAll₂ st
-      (fun a : ↥(AX n) => a.1) (fun a : ↥(AY n) => a.1) (fun a : ↥(A2 n) => a.1) hβ hδY hδ₂
+      (fun a : ↥(AX n) => a.val) (fun a : ↥(AY n) => a.val) (fun a : ↥(A2 n) => a.val) hβ hδY hδ₂
   let next (n : ℕ) (st : Infra75Enum P hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂) :=
     Classical.choose (hstep n st)
   let seq : ℕ → Infra75Enum P hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ :=

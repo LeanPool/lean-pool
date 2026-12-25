@@ -70,7 +70,7 @@ theorem exists_countable_set_exhaustion {X : Type u} {ζ : Cardinal.{u}}
   have hsaleph : #s = aleph0 := hscard.trans hcofα
   obtain ⟨hden⟩ := Cardinal.denumerable_iff.mpr hsaleph
   let eNat : s ≃ ℕ := Denumerable.eqv s
-  let g : ℕ → α := fun n => (eNat.symm n).1
+  let g : ℕ → α := fun n => (eNat.symm n).val
   let gInc : ℕ → α := Nat.rec (g 0) fun n prev => max prev (g (n + 1))
   have gInc_mono : ∀ n, gInc n ≤ gInc (n + 1) := fun n => le_max_left _ _
   have gInc_ge : ∀ n, g n ≤ gInc n := by
@@ -445,9 +445,9 @@ theorem forth (hζ : ls K < ζ)
   have hMc : D.t σ ≤ Model.card M := by rw [hcM]; exact htσ.le
   have hNc : D.t σ ≤ Model.card N := by rw [hcN]; exact htσ.le
   -- The current match, read as a diagram equality in the ambient `ζ`-models.
-  have hlift : ∀ p : R, ∃ a, ι a = p.1.1 ∧ ρ a = p.1.2 := fun p => hcov p.1 p.2
+  have hlift : ∀ p : R, ∃ a, ι a = p.val.1 ∧ ρ a = p.val.2 := fun p => hcov p.val p.property
   choose a ha1 ha2 using hlift
-  have hsame : D.same hR hM hN hMc hNc (fun p : R => p.1.1) (fun p : R => p.1.2) :=
+  have hsame : D.same hR hM hN hMc hNc (fun p : R => p.val.1) (fun p : R => p.val.2) :=
     D.same_of_common_hull hR hσ hA hM hN hAc hMc hNc ι ρ hι hρ a _ _ ha1 ha2
   -- Enlarge the bound and rebuild the hull around the old match and `S`.
   obtain ⟨σ', hσ', hls', hSσ', hσσ', hσ'ζ⟩ := exists_stage_bound K hζ hS hσζ hσ
@@ -517,11 +517,11 @@ theorem exists_equiv_of_hullMatch (K : AbstractElementaryClass.{u}) (D : StableD
   obtain ⟨SB, hSB, -, hSBcov⟩ :=
     exists_countable_set_exhaustion (X := N.carrier) hcN hζinf hcof
   have step : ∀ (Q : {R // HullMatch K D ζ M N R}) (n : ℕ),
-      ∃ Q' : {R // HullMatch K D ζ M N R}, Q.1 ⊆ Q'.1 ∧
-        (∀ s ∈ SA n, ∃ y, (s, y) ∈ Q'.1) ∧ ∀ t ∈ SB n, ∃ x, (x, t) ∈ Q'.1 := by
+      ∃ Q' : {R // HullMatch K D ζ M N R}, Q.val ⊆ Q'.val ∧
+        (∀ s ∈ SA n, ∃ y, (s, y) ∈ Q'.val) ∧ ∀ t ∈ SB n, ∃ x, (x, t) ∈ Q'.val := by
     intro Q n
     obtain ⟨R₁, h01, hR₁, hc₁⟩ :=
-      HullMatch.forth hζ hclosed hM hN hcM hcN Q.2 (SA n) (hSA n)
+      HullMatch.forth hζ hclosed hM hN hcM hcN Q.property (SA n) (hSA n)
     obtain ⟨R₂, h12, hR₂, hc₂⟩ :=
       HullMatch.back hζ hclosed hM hN hcM hcN hR₁ (SB n) (hSB n)
     exact ⟨⟨R₂, hR₂⟩, h01.trans h12,
@@ -530,19 +530,19 @@ theorem exists_equiv_of_hullMatch (K : AbstractElementaryClass.{u}) (D : StableD
   let seq : ℕ → {R // HullMatch K D ζ M N R} :=
     fun n => Nat.rec ⟨R₀, h₀⟩ (fun n Q => next Q n) n
   have hseq : ∀ n, seq (n + 1) = next (seq n) n := fun n => rfl
-  obtain ⟨e, he⟩ := exists_equiv_of_commonDomain_chain (L := K.τ) (fun n => (seq n).1)
+  obtain ⟨e, he⟩ := exists_equiv_of_commonDomain_chain (L := K.τ) (fun n => (seq n).val)
     (fun n => by
-      show (seq n).1 ⊆ (seq (n + 1)).1
+      show (seq n).val ⊆ (seq (n + 1)).val
       rw [hseq]; exact (hnext (seq n) n).1)
-    (fun n => (seq n).2.commonDomain)
+    (fun n => (seq n).property.commonDomain)
     (fun x => by
       obtain ⟨n, hn⟩ := hSAcov x
       obtain ⟨y, hy⟩ := (hnext (seq n) n).2.1 x hn
-      exact ⟨n + 1, y, by show (x, y) ∈ (seq (n + 1)).1; rw [hseq]; exact hy⟩)
+      exact ⟨n + 1, y, by show (x, y) ∈ (seq (n + 1)).val; rw [hseq]; exact hy⟩)
     (fun y => by
       obtain ⟨n, hn⟩ := hSBcov y
       obtain ⟨x, hx⟩ := (hnext (seq n) n).2.2 y hn
-      exact ⟨n + 1, x, by show (x, y) ∈ (seq (n + 1)).1; rw [hseq]; exact hx⟩)
+      exact ⟨n + 1, x, by show (x, y) ∈ (seq (n + 1)).val; rw [hseq]; exact hx⟩)
   exact ⟨e, fun p hp => he 0 p hp⟩
 
 open Classical in

@@ -165,7 +165,7 @@ theorem infra_11_12_cu_realize [CategoricalUnbounded K] {S : SystemShape.{u}}
   · unfold complementTotal
     congr 1
     exact Cardinal.mk_congr (Equiv.sigmaCongrRight fun s =>
-      (Equiv.Set.image _ (extra0 s.1 s.2) (φ.onVertex s.1).injective).symm)
+      (Equiv.Set.image _ (extra0 s.val s.property) (φ.onVertex s.val).injective).symm)
   · rw [Set.image_image]
     exact Set.image_congr fun x _ => hhψ s x
 
@@ -246,7 +246,7 @@ theorem infra_11_12_ch_union (K : AbstractElementaryClass.{u}) (S : SystemShape.
         Cardinal.lift_uzero, Cardinal.aleph0_mul_eq hκ] at this
       exact this
     refine le_trans (Cardinal.mk_le_of_injective
-      (f := fun x : C s hs => (⟨b.h.onVertex s x.1, x.2⟩ : ↥(⋃ m, R m s hs)))
+      (f := fun x : C s hs => (⟨b.h.onVertex s x.val, x.property⟩ : ↥(⋃ m, R m s hs)))
       (fun x y hxy => Subtype.ext ((b.h.onVertex s).injective (congrArg Subtype.val hxy)))) h1
   have hUL : (Gd.G b.U).LargeVertices D := (Gd.uniform μ hW b.U).largeVertices hlam0
   have hYL : (Gd.G Y).LargeVertices D := (Gd.uniform μ hW Y).largeVertices hlam0

@@ -53,9 +53,9 @@ theorem EligibleSubclass.strictlyClosedUnder {S T : Set Cardinal.{u}}
   obtain ⟨hsub, hunb, hsup⟩ := h
   have hle : ∀ (f : ℕ → Cardinal.{u}) n, f n ≤ sSup (Set.range f) := fun f n =>
     le_csSup bddAbove_of_small (Set.mem_range_self n)
-  let U : Cardinal.{u} → Cardinal.{u} := fun c => ⨆ τ : Set.Iic c, g τ.1
+  let U : Cardinal.{u} → Cardinal.{u} := fun c => ⨆ τ : Set.Iic c, g τ.val
   have hU : ∀ c σ, σ ≤ c → g σ ≤ U c := fun c σ hσ =>
-    le_ciSup (f := fun τ : Set.Iic c => g τ.1) bddAbove_of_small ⟨σ, hσ⟩
+    le_ciSup (f := fun τ : Set.Iic c => g τ.val) bddAbove_of_small ⟨σ, hσ⟩
   refine ⟨fun μ hμ => hsub hμ.1, fun κ => ?_, ⟨fun f hf hs => ?_⟩⟩
   · let c : ℕ → Cardinal.{u} := fun n => Nat.rec (Classical.choose (hunb κ))
       (fun _ c => Classical.choose (hunb (Order.succ (c ⊔ U c)))) n

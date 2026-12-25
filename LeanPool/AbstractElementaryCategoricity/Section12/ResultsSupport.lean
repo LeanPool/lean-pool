@@ -62,7 +62,7 @@ def Lemma125Conclusion (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
       ∀ (t s : α → SupportTerm E.lab E.arity Istar)
         (c : β → SupportTerm E.lab E.arity (TiledOrder J₀ H)),
       (∀ (ι : Type u)
-          (q : ι → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
+          (q : ι → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.val))
           (_hq : #ι ≤ g σ τ) (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + g σ τ),
         SameNaturalDiagram K E D (σ + τ + g σ τ) hquery
           (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
@@ -72,7 +72,7 @@ def Lemma125Conclusion (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
             (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar))
               (q i).2))) →
       ∀ (κ : Cardinal.{u}) (ι : Type u)
-        (q : ι → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
+        (q : ι → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.val))
         (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ), κ < μ →
         SameNaturalDiagram K E D (σ + τ + κ) hquery
           (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))

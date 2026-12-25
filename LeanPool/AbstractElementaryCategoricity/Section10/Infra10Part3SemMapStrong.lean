@@ -68,7 +68,7 @@ theorem infra_10_3_sem_map_strong (K : AbstractElementaryClass.{u}) [Categorical
         hcl.ls_lt.le hcl.inf M hM hMc (Set.range f ∪ {x | x ∈ xs}) (by
           refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hcl.inf ?_ ?_)
           · exact Cardinal.mk_range_le.trans D.card_eq.le
-          · exact (Set.Finite.lt_aleph0 (List.finite_toSet xs)).le.trans hcl.inf)
+          · exact (Set.Finite.mk_lt_aleph0 (List.finite_toSet xs)).le.trans hcl.inf)
       have c1 : ∀ m, ∃ y, s' y = f m := fun m => hcov _ (Or.inl ⟨m, rfl⟩)
       have c2 : ∀ x ∈ xs, ∃ y, s' y = x := fun x hx => hcov _ (Or.inr hx)
       have hf'' : ∀ m, s' (factorEmbedding f s' c1 m) = f m :=

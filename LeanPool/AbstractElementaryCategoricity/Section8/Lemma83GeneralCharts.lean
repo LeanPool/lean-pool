@@ -67,13 +67,13 @@ open scoped Classical in
 noncomputable instance instLinearOrderG (t : Fin 3) (k : ℕ) : LinearOrder (G Hc t k) :=
   have := infra_83_chart_order_general SL (wit Hc k).M (wit Hc k).mem t
   @LinearOrder.lift' _ _ (linearOrderOfSTO (fun a b : {x : (wit Hc k).M // SL.InK t x} =>
-      SL.LtK t a.1 b.1))
-    (fun x : G Hc t k => (⟨Hull83.hullVal (wit Hc k).v x.1,
-      x.2⟩ : {x : (wit Hc k).M // SL.InK t x}))
+      SL.LtK t a.val b.val))
+    (fun x : G Hc t k => (⟨Hull83.hullVal (wit Hc k).v x.val,
+      x.property⟩ : {x : (wit Hc k).M // SL.InK t x}))
     (fun _x _y h => Subtype.ext (Hull83.hullVal_injective _ (congrArg Subtype.val h)))
 
 theorem lt_iff (t : Fin 3) (k : ℕ) (x y : G Hc t k) :
-    x < y ↔ SL.LtK t (Hull83.hullVal (wit Hc k).v x.1) (Hull83.hullVal (wit Hc k).v y.1) :=
+    x < y ↔ SL.LtK t (Hull83.hullVal (wit Hc k).v x.val) (Hull83.hullVal (wit Hc k).v y.val) :=
   Iff.rfl
 
 theorem tp (k l : ℕ) (e : Fin (k + 1) ↪o Fin (l + 1)) :
@@ -99,20 +99,21 @@ theorem inK_hullMap {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (t : Fin 3) (
 noncomputable def hG (t : Fin 3) {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) : G Hc t k ↪o G Hc t
     l :=
   OrderEmbedding.ofStrictMono
-    (fun x => ⟨Hull83.hullMap (Prod.map e id) (tp Hc k l e) x.1, (inK_hullMap Hc e t x.1).2 x.2⟩)
+    (fun x => ⟨Hull83.hullMap (Prod.map e id) (tp Hc k l e) x.val,
+      (inK_hullMap Hc e t x.val).2 x.property⟩)
     (fun x y hxy => by
       rw [lt_iff] at hxy ⊢
-      exact (emb_rel2 (hm Hc e) _ x.1 y.1).trans
-        (emb_rel2 (Hull83.hullEmb (wit Hc k).v) _ x.1 y.1).symm |>.2 hxy)
+      exact (emb_rel2 (hm Hc e) _ x.val y.val).trans
+        (emb_rel2 (Hull83.hullEmb (wit Hc k).v) _ x.val y.val).symm |>.2 hxy)
 
 theorem hG_id (t : Fin 3) (k : ℕ) (p : G Hc t k) : hG Hc t (idEmb (α := Fin (k + 1))) p = p :=
-  Subtype.ext (Hull83.hullMap_id _ (tp Hc k k idEmb) p.1)
+  Subtype.ext (Hull83.hullMap_id _ (tp Hc k k idEmb) p.val)
 
 theorem hG_comp (t : Fin 3) {k l m : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1))
     (f : Fin (l + 1) ↪o Fin (m + 1)) (p : G Hc t k) :
     hG Hc t (e.trans f) p = hG Hc t f (hG Hc t e p) :=
   Subtype.ext (Hull83.hullMap_comp (Prod.map e id) (Prod.map f id) (tp Hc k l e) (tp Hc l m f)
-    (tp Hc k m (e.trans f)) p.1).symm
+    (tp Hc k m (e.trans f)) p.val).symm
 
 /-- The slot of kind `t` of the distinguished sequence. -/
 def slot (t : Fin 3) : Fin SL.r := ![SL.jSlot, SL.zSlot, SL.wSlot] t
@@ -158,19 +159,19 @@ noncomputable def chSupport {I : Type u} [LinearOrder I] (k : ℕ)
 /-- The coordinate embedding induced by an increasing list on its finite support. -/
 noncomputable def chSupportCoord {I : Type u} [LinearOrder I] {k : ℕ}
     (q : Fin (k + 1) → I) (hq : StrictMono q) :
-    Fin (k + 1) ↪o Fin ((chSupport k q hq).1.card.pred + 1) := by
-  have hcard : (chSupport k q hq).1.card = k + 1 := by
+    Fin (k + 1) ↪o Fin ((chSupport k q hq).val.card.pred + 1) := by
+  have hcard : (chSupport k q hq).val.card = k + 1 := by
     dsimp [chSupport]
     rw [Finset.card_image_of_injective _ hq.injective, Finset.card_univ]
     simp
-  have hlen : (chSupport k q hq).1.card.pred + 1 = k + 1 := by
+  have hlen : (chSupport k q hq).val.card.pred + 1 = k + 1 := by
     simp [hcard]
   exact (Fin.castOrderIso hlen.symm).toOrderEmbedding
 
 /-- Realize a finite-stage point at a specified nonempty support. -/
 noncomputable def chPointAt (t : Fin 3) {I : Type u} [LinearOrder I]
     (U : OCol83.Idx I) {k : ℕ} (p : G Hc t k)
-    (e : Fin (k + 1) ↪o Fin (U.1.card.pred + 1)) : Ch Hc t I :=
+    (e : Fin (k + 1) ↪o Fin (U.val.card.pred + 1)) : Ch Hc t I :=
   OCol83.iota (OCol83.phiH (hG Hc t) I)
     (OCol83.phiH_comp (hG Hc t) (hG_comp Hc t) I)
     (OCol83.phiH_id (hG Hc t) (hG_id Hc t) I) U (hG Hc t e p)
@@ -184,35 +185,35 @@ noncomputable def chPoint (t : Fin 3) {I : Type u} [LinearOrder I]
 
 /-- A nonempty finite support has the expected successor cardinality. -/
 theorem chCardSuccPred {I : Type u} (U : OCol83.Idx I) :
-    U.1.card = U.1.card.pred + 1 :=
-  (Nat.succ_pred_eq_of_pos (Finset.card_pos.mpr U.2)).symm
+    U.val.card = U.val.card.pred + 1 :=
+  (Nat.succ_pred_eq_of_pos (Finset.card_pos.mpr U.property)).symm
 
 /-- The canonical enumeration of a finite support realizes its finite-stage points as colimit
 inclusions. -/
 theorem chPoint_orderEmb (t : Fin 3) {I : Type u} [LinearOrder I]
-    (U : OCol83.Idx I) (p : G Hc t U.1.card.pred) :
-    chPoint Hc t U.1.card.pred p (U.1.orderEmbOfFin (chCardSuccPred U))
-        (U.1.orderEmbOfFin (chCardSuccPred U)).strictMono =
+    (U : OCol83.Idx I) (p : G Hc t U.val.card.pred) :
+    chPoint Hc t U.val.card.pred p (U.val.orderEmbOfFin (chCardSuccPred U))
+        (U.val.orderEmbOfFin (chCardSuccPred U)).strictMono =
       OCol83.iota (OCol83.phiH (hG Hc t) I)
         (OCol83.phiH_comp (hG Hc t) (hG_comp Hc t) I)
         (OCol83.phiH_id (hG Hc t) (hG_id Hc t) I) U p := by
-  let q := U.1.orderEmbOfFin (chCardSuccPred U)
+  let q := U.val.orderEmbOfFin (chCardSuccPred U)
   have hq : StrictMono q := q.strictMono
-  let V := chSupport U.1.card.pred q hq
+  let V := chSupport U.val.card.pred q hq
   have hV : V = U := by
     apply Subtype.ext
-    exact Finset.image_orderEmbOfFin_univ U.1 (chCardSuccPred U)
-  have hc : V.1.card = U.1.card :=
-    congrArg (fun s : OCol83.Idx I => s.1.card) hV
+    exact Finset.image_orderEmbOfFin_univ U.val (chCardSuccPred U)
+  have hc : V.val.card = U.val.card :=
+    congrArg (fun s : OCol83.Idx I => s.val.card) hV
   unfold chPoint
   change OCol83.iota (OCol83.phiH (hG Hc t) I)
       (OCol83.phiH_comp (hG Hc t) (hG_comp Hc t) I)
       (OCol83.phiH_id (hG Hc t) (hG_id Hc t) I) V
       (hG Hc t (chSupportCoord q hq) p) = _
-  conv_rhs => rw [← hG_id Hc t U.1.card.pred p]
+  conv_rhs => rw [← hG_id Hc t U.val.card.pred p]
   exact iota_cast83 (hG Hc t) (hG_id Hc t) (hG_comp Hc t)
     hV hc (chSupportCoord q hq)
-    (idEmb (α := Fin (U.1.card.pred + 1))) p
+    (idEmb (α := Fin (U.val.card.pred + 1))) p
 
 /-- The finite-stage chart order embeds into the colimit along a chosen list of input positions. -/
 noncomputable def chPointMap (t : Fin 3) {I : Type u} [LinearOrder I]
@@ -226,25 +227,25 @@ noncomputable def chPointMap (t : Fin 3) {I : Type u} [LinearOrder I]
 /-- The increasing list gives the canonical positions of its entries in its finite support. -/
 theorem chSupport_pos {I : Type u} [LinearOrder I] {k : ℕ}
     (q : Fin (k + 1) → I) (hq : StrictMono q)
-    (hcard : (chSupport k q hq).1.card = k + 1) (i : Fin (k + 1)) :
+    (hcard : (chSupport k q hq).val.card = k + 1) (i : Fin (k + 1)) :
     OCol83.pos (chSupport k q hq) (q i)
         (Finset.mem_image_of_mem q (Finset.mem_univ i)) =
       Fin.cast (Nat.succ_pred
-        (Finset.card_pos.mpr (chSupport k q hq).2).ne').symm
+        (Finset.card_pos.mpr (chSupport k q hq).property).ne').symm
         (Fin.cast hcard.symm i) := by
   let U := chSupport k q hq
-  have hfun : (fun j : Fin U.1.card => q (Fin.cast hcard j)) =
-      U.1.orderEmbOfFin rfl := by
+  have hfun : (fun j : Fin U.val.card => q (Fin.cast hcard j)) =
+      U.val.orderEmbOfFin rfl := by
     apply Finset.orderEmbOfFin_unique rfl
     · intro j
       exact Finset.mem_image_of_mem q (Finset.mem_univ (Fin.cast hcard j))
     · exact hq.comp (Fin.castOrderIso hcard).strictMono
-  have hi : q i ∈ U.1 := Finset.mem_image_of_mem q (Finset.mem_univ i)
-  have hindex : (U.1.orderIsoOfFin rfl).symm ⟨q i, hi⟩ = Fin.cast hcard.symm i := by
-    apply (U.1.orderIsoOfFin rfl).injective
+  have hi : q i ∈ U.val := Finset.mem_image_of_mem q (Finset.mem_univ i)
+  have hindex : (U.val.orderIsoOfFin rfl).symm ⟨q i, hi⟩ = Fin.cast hcard.symm i := by
+    apply (U.val.orderIsoOfFin rfl).injective
     apply Subtype.ext
     rw [OrderIso.apply_symm_apply]
-    change q i = U.1.orderEmbOfFin rfl (Fin.cast hcard.symm i)
+    change q i = U.val.orderEmbOfFin rfl (Fin.cast hcard.symm i)
     have hcast : Fin.cast hcard (Fin.cast hcard.symm i) = i :=
       OrderIso.apply_symm_apply (Fin.castOrderIso hcard) i
     simpa [hcast] using congrFun hfun (Fin.cast hcard.symm i)
@@ -255,7 +256,7 @@ theorem chSupportCoord_pos {I : Type u} [LinearOrder I] {k : ℕ}
     chSupportCoord q hq i =
       OCol83.pos (chSupport k q hq) (q i)
         (Finset.mem_image_of_mem q (Finset.mem_univ i)) := by
-  have hcard : (chSupport k q hq).1.card = k + 1 := by
+  have hcard : (chSupport k q hq).val.card = k + 1 := by
     dsimp [chSupport]
     rw [Finset.card_image_of_injective _ hq.injective, Finset.card_univ]
     simp
@@ -267,7 +268,7 @@ theorem chSupportCoord_pos {I : Type u} [LinearOrder I] {k : ℕ}
 /-- The realization at a finite support commutes with the chart-colimit map. -/
 theorem chMap_chPointAt (t : Fin 3) {I I' : Type u} [LinearOrder I] [LinearOrder I']
     (f : I ↪o I') (U : OCol83.Idx I) {k : ℕ} (p : G Hc t k)
-    (e : Fin (k + 1) ↪o Fin (U.1.card.pred + 1)) :
+    (e : Fin (k + 1) ↪o Fin (U.val.card.pred + 1)) :
     chMap Hc t f (chPointAt Hc t U p e) =
       chPointAt Hc t (imageIndex f U) p (e.trans (indexCast f U)) := by
   change OCol83.colMap (hG Hc t) (hG_id Hc t) (hG_comp Hc t) f
@@ -288,26 +289,26 @@ theorem chMap_chPoint (t : Fin 3) {I I' : Type u} [LinearOrder I] [LinearOrder I
   let U := chSupport k q hq
   let V := chSupport k (f ∘ q) (f.strictMono.comp hq)
   let W := OCol83.up (imageIndex f U) V
-  have h1 : (imageIndex f U).1 ⊆ W.1 := Finset.subset_union_left
-  have h2 : (chSupport k (f ∘ q) (f.strictMono.comp hq)).1 ⊆ W.1 :=
+  have h1 : (imageIndex f U).val ⊆ W.val := Finset.subset_union_left
+  have h2 : (chSupport k (f ∘ q) (f.strictMono.comp hq)).val ⊆ W.val :=
     Finset.subset_union_right
-  let e1 : Fin (k + 1) ↪o Fin (U.1.card.pred + 1) := chSupportCoord q hq
-  let e2 : Fin (k + 1) ↪o Fin (V.1.card.pred + 1) :=
+  let e1 : Fin (k + 1) ↪o Fin (U.val.card.pred + 1) := chSupportCoord q hq
+  let e2 : Fin (k + 1) ↪o Fin (V.val.card.pred + 1) :=
     chSupportCoord (f ∘ q) (f.strictMono.comp hq)
   have hcomp :
-      (e1.trans (indexCast f U)).trans (placeSucc h1 (imageIndex f U).2 W.2) =
-        e2.trans (placeSucc h2 V.2 W.2) := by
+      (e1.trans (indexCast f U)).trans (placeSucc h1 (imageIndex f U).property W.property) =
+        e2.trans (placeSucc h2 V.property W.property) := by
     apply RelEmbedding.ext
     intro i
     apply Fin.ext
-    have hiU : q i ∈ (chSupport k q hq).1 :=
+    have hiU : q i ∈ (chSupport k q hq).val :=
       Finset.mem_image_of_mem q (Finset.mem_univ i)
-    have hiV : (f ∘ q) i ∈ (chSupport k (f ∘ q) (f.strictMono.comp hq)).1 :=
+    have hiV : (f ∘ q) i ∈ (chSupport k (f ∘ q) (f.strictMono.comp hq)).val :=
       Finset.mem_image_of_mem (f ∘ q) (Finset.mem_univ i)
-    have hiV' : f (q i) ∈ (chSupport k (f ∘ q) (f.strictMono.comp hq)).1 := by
+    have hiV' : f (q i) ∈ (chSupport k (f ∘ q) (f.strictMono.comp hq)).val := by
       simpa [Function.comp_apply] using hiV
-    have hiU' : q i ∈ U.1 := by simpa [U] using hiU
-    have hiImage : f (q i) ∈ (imageIndex f U).1 :=
+    have hiU' : q i ∈ U.val := by simpa [U] using hiU
+    have hiImage : f (q i) ∈ (imageIndex f U).val :=
       Finset.mem_map_of_mem f.toEmbedding hiU'
     rw [show e1 = chSupportCoord q hq from rfl,
       show e2 = chSupportCoord (f ∘ q) (f.strictMono.comp hq) from rfl]
@@ -322,9 +323,9 @@ theorem chMap_chPoint (t : Fin 3) {I I' : Type u} [LinearOrder I] [LinearOrder I
       OCol83.phiH (hG Hc t) I' h1
           (hG Hc t (e1.trans (indexCast f U)) p) =
         OCol83.phiH (hG Hc t) I' h2 (hG Hc t e2 p) := by
-    change hG Hc t (placeSucc h1 (imageIndex f U).2 W.2)
+    change hG Hc t (placeSucc h1 (imageIndex f U).property W.property)
         (hG Hc t (e1.trans (indexCast f U)) p) =
-      hG Hc t (placeSucc h2 V.2 W.2) (hG Hc t e2 p)
+      hG Hc t (placeSucc h2 V.property W.property) (hG Hc t e2 p)
     rw [← hG_comp, ← hG_comp, hcomp]
   change chMap Hc t f (chPointAt Hc t U p e1) = chPointAt Hc t V p e2
   rw [chMap_chPointAt]
@@ -427,9 +428,9 @@ theorem chPullRealize_surjective (fs : W.template.FiniteSupport)
     (OCol83.phiH (hG Hc 0) I)
     (OCol83.phiH_comp (hG Hc 0) (hG_comp Hc 0) I)
     (OCol83.phiH_id (hG Hc 0) (hG_id Hc 0) I) t.pos
-  let k := U.1.card.pred
-  have hcard : U.1.card = k + 1 := chCardSuccPred U
-  let q := U.1.orderEmbOfFin hcard
+  let k := U.val.card.pred
+  have hcard : U.val.card = k + 1 := chCardSuccPred U
+  let q := U.val.orderEmbOfFin hcard
   have hq : StrictMono q := q.strictMono
   have hmono : StrictMono y := by
     intro a b hab
@@ -449,9 +450,9 @@ theorem chPullRealize_surjective (fs : W.template.FiniteSupport)
   dsimp [label]
   apply SupportTerm.ext_of_label_eq (by rfl)
   intro a
-  change chPoint Hc 0 U.1.card.pred (y a)
-    (U.1.orderEmbOfFin (chCardSuccPred U))
-    (U.1.orderEmbOfFin (chCardSuccPred U)).strictMono = t.pos a
+  change chPoint Hc 0 U.val.card.pred (y a)
+    (U.val.orderEmbOfFin (chCardSuccPred U))
+    (U.val.orderEmbOfFin (chCardSuccPred U)).strictMono = t.pos a
   rw [chPoint_orderEmb Hc 0 U (y a), hy a]
 
 /-- Substitution in the pulled-back realization is induced by `chMap`. -/
@@ -484,11 +485,11 @@ theorem finiteConfig_orderIso {α : Type v} {I J : Type u} [Fintype α]
   classical
   let U := Finset.univ.image q
   let V := Finset.univ.image r
-  have q_exists (x : U) : ∃ a, q a = x.1 := by
-    obtain ⟨a, -, ha⟩ := Finset.mem_image.mp x.2
+  have q_exists (x : U) : ∃ a, q a = x.val := by
+    obtain ⟨a, -, ha⟩ := Finset.mem_image.mp x.property
     exact ⟨a, ha⟩
   let qPre (x : U) := Classical.choose (q_exists x)
-  have qPre_spec (x : U) : q (qPre x) = x.1 := Classical.choose_spec (q_exists x)
+  have qPre_spec (x : U) : q (qPre x) = x.val := Classical.choose_spec (q_exists x)
   let eFun (x : U) : V :=
     ⟨r (qPre x), Finset.mem_image_of_mem r (Finset.mem_univ _)⟩
   have hcoord (a : α) :
@@ -505,7 +506,7 @@ theorem finiteConfig_orderIso {α : Type v} {I J : Type u} [Fintype α]
     exact (qPre_spec x).symm.trans (hQ.trans (qPre_spec y))
   have hsurj : Function.Surjective eFun := by
     intro y
-    obtain ⟨a, -, ha⟩ := Finset.mem_image.mp y.2
+    obtain ⟨a, -, ha⟩ := Finset.mem_image.mp y.property
     refine ⟨⟨q a, Finset.mem_image_of_mem q (Finset.mem_univ a)⟩, ?_⟩
     apply Subtype.ext
     have hQ :
@@ -569,11 +570,11 @@ theorem chPointMap_patternKind {α : Type v} {I J : Type u} [Finite α] [Nonempt
   let : Nonempty V :=
     ⟨⟨r' z0, Finset.mem_image_of_mem r' (Finset.mem_univ z0)⟩⟩
   let incU : U ↪o I :=
-    { toFun := fun x => x.1
+    { toFun := fun x => x.val
       inj' := Subtype.val_injective
       map_rel_iff' := fun {a b} => Iff.rfl }
   let incV : V ↪o J :=
-    { toFun := fun x => x.1
+    { toFun := fun x => x.val
       inj' := Subtype.val_injective
       map_rel_iff' := fun {a b} => Iff.rfl }
   let qU (a : α) (i : Fin (k a + 1)) : U :=

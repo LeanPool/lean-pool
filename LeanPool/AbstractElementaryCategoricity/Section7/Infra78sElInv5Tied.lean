@@ -88,10 +88,10 @@ theorem infra_78s_el_inv5_tied (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     rw [h1 a (le_max_left _ _), h1 a0 (le_max_right _ _)]
   -- the stages below the limit, indexed by ordinals, as one chain over `X_∞`
   obtain ⟨hδ0, hδlim⟩ := infra_78_stg_ord_limit (ρ := ρ) k hk
-  let st : ∀ α, α < (Ordinal.ToType.toOrd k).1 → {a // a < k} := fun α hα =>
+  let st : ∀ α, α < (Ordinal.ToType.toOrd k).val → {a // a < k} := fun α hα =>
     ⟨infra78Stg (ρ := ρ) k α hα, infra_78_stg_lt k α hα⟩
   let C' : General.SameLevelChain W hκ :=
-    { δ := (Ordinal.ToType.toOrd k).1
+    { δ := (Ordinal.ToType.toOrd k).val
       hlim := ⟨hδ0, hδlim⟩
       obj := fun α hα => (C.st (st α hα)).Xo
       le := fun hα hβ h => (C.arr _ _ (infra_78_stg_mono k hα hβ h)).fX
@@ -103,7 +103,7 @@ theorem infra_78s_el_inv5_tied (W : WorkingScheme K S) (hW : IsWorkingPackage W)
       toUnion_comp := fun _ _ _ => hlXc _ _ _
       joint := fun x => by
         obtain ⟨a, y, hy⟩ := hcX x
-        obtain ⟨α, hα, he⟩ := infra_78_stg_surj k a.1 a.2
+        obtain ⟨α, hα, he⟩ := infra_78_stg_surj k a.val a.property
         have ha : st α hα = a := Subtype.ext he
         subst ha
         exact ⟨α, hα, y, hy⟩ }

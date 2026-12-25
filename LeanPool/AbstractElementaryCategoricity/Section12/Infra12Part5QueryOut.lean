@@ -42,7 +42,7 @@ theorem infra_12_5_query_out (K : AbstractElementaryClass.{u}) (E : OrderPresent
         Placement E.lab E.arity (TiledOrder J₀ H) (α ⊕ β))
       {y | Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y}) :
     ∀ (κ : Cardinal.{u}) (ι : Type u) (q : ι → Σ A : 𝒜,
-      SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
+      SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.val))
       (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ),
         SameNaturalDiagram K E D (σ + τ + κ) hquery
           (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
@@ -56,13 +56,14 @@ theorem infra_12_5_query_out (K : AbstractElementaryClass.{u}) (E : OrderPresent
   refine hag (fun i => SupportTerm.along (OrderEmbedding.subtype _) (q i).2) (σ + τ + κ) hτ
     hquery ?_
   intro i
-  refine ⟨(Set.univ, insert 0 (Fin.succ '' (↑(q i).1.1 : Set (Fin m)))),
-    ⟨(q i).1.1, (q i).1.2, rfl⟩, trivial, fun k => ?_⟩
-  have hk : ((q i).2.pos k).1 ∈ TiledOrder.part (J₀ := J₀) (H := H) (q i).1.1 :=
-    ((q i).2.pos k).2
-  change TiledTesting.tileCol ((q i).2.pos k).1 ∈ insert 0 (Fin.succ '' (↑(q i).1.1 : Set (Fin m)))
+  refine ⟨(Set.univ, insert 0 (Fin.succ '' (↑(q i).1.val : Set (Fin m)))),
+    ⟨(q i).1.val, (q i).1.property, rfl⟩, trivial, fun k => ?_⟩
+  have hk : ((q i).2.pos k).val ∈ TiledOrder.part (J₀ := J₀) (H := H) (q i).1.val :=
+    ((q i).2.pos k).property
+  change TiledTesting.tileCol ((q i).2.pos k).val ∈
+    insert 0 (Fin.succ '' (↑(q i).1.val : Set (Fin m)))
   revert hk
-  generalize ((q i).2.pos k).1 = x
+  generalize ((q i).2.pos k).val = x
   intro hk
   rcases hxx : ofLex x with a | p
   · simp [TiledTesting.tileCol, hxx]

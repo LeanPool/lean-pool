@@ -71,7 +71,7 @@ theorem infra_79s_lift_isolate {K : AbstractElementaryClass.{u}} {S : SystemShap
   obtain ⟨B, Y, ι, hι, g, hg, bq, hgal, htied, hcont⟩ := H1 ν l n1 l1 hν hl hνl X p hp hpν
   have hsmall : #p.idx < ν := by
     rcases hp with hfin | ⟨hlt, -⟩
-    · exact (Cardinal.lt_aleph0_of_finite p.idx).trans_le (W.eligible_infinite ν hν)
+    · exact (Cardinal.mk_lt_aleph0 p.idx).trans_le (W.eligible_infinite ν hν)
     · exact hlt
   have h78 : Finite (asTuple g hg bq).idx ∨
       (#(asTuple g hg bq).idx ≤ ν ∧ General.SatisfiesContinuityTied Cl (asTuple g hg bq)) := by

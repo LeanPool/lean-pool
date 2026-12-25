@@ -39,14 +39,16 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         X.UniformAt μ → Y.UniformAt μ →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
+            (X.vertex s.val).carrier),
           #α < μ →
           ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (_hσinf : aleph0 ≤ σ)
             (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
             (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
-              (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))
+              (fun i =>
+                Y.le (Finset.subset_univ _)
+                  (h.onFace (occ i).1.val (occ i).1.property (occ i).2))
                 := by
   exact infra_12_3_above K D hD hD0 hls0 SD hL
 

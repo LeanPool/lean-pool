@@ -63,7 +63,7 @@ theorem infra_10_7_image (K : AbstractElementaryClass.{u})
         _ = Model.card D.M0 := by simp [Model.card]
         _ = D.lam0 := D.card_eq
     have hFcard : #({z : B.carrier | z ∈ F} : Set _) ≤ ℵ₀ :=
-      le_of_lt (Set.Finite.lt_aleph0 (List.finite_toSet F))
+      le_of_lt (Set.Finite.mk_lt_aleph0 (List.finite_toSet F))
     have hcovle : #covered ≤ D.lam0 := by
       refine (Cardinal.mk_union_le _ _).trans ?_
       exact Cardinal.add_le_of_le hinf hrange (hFcard.trans hinf)

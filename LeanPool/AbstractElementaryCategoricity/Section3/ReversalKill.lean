@@ -56,7 +56,7 @@ theorem mk_subBelow_le {θ : Cardinal.{u}} (S : Set (Below θ)) : #(↥S) ≤ θ
 index equivalence of `canonicalOfTuple`. -/
 noncomputable def normIndexEquiv {ι : Type u} {θ : Cardinal.{u}} (hι : #ι ≤ θ) :
     ι ≃ ↥(Set.range (embedBelow hι)) :=
-  Equiv.ofInjective (embedBelow hι).1 (embedBelow hι).2
+  Equiv.ofInjective (embedBelow hι).toFun (embedBelow hι).inj'
 
 /-- A tuple reindexed by the subset `range (embedBelow hι)` of `θ`. -/
 noncomputable def normTuple {α ι : Type u} {θ : Cardinal.{u}} (hι : #ι ≤ θ) (xs : ι → α) :
@@ -91,7 +91,7 @@ noncomputable def OrbitNaming.normalize {K : AbstractElementaryClass.{u}} {θ : 
 theorem OrbitNaming.name_congr_set {K : AbstractElementaryClass.{u}} {θ : Cardinal.{u}}
     (N₀ : OrbitNaming K θ) {M : Model K.τ} (hM : K.Mem M) {S T : Set (Below θ)} (h : S = T)
     (zs : ↥S → M.carrier) (ws : ↥T → M.carrier)
-    (hzw : ∀ j : ↥S, zs j = ws ⟨j.1, h ▸ j.2⟩) (hS : #(↥S) ≤ θ) (hT : #(↥T) ≤ θ) :
+    (hzw : ∀ j : ↥S, zs j = ws ⟨j.val, h ▸ j.property⟩) (hS : #(↥S) ≤ θ) (hT : #(↥T) ≤ θ) :
     N₀.name hM zs hS = N₀.name hM ws hT := by
   subst h
   have hfun : zs = ws := funext hzw
@@ -265,11 +265,11 @@ theorem recordAssign_of_realizes_reindex {K : AbstractElementaryClass.{u}}
       have hi := hre (reindex.symm i)
       rw [Equiv.apply_symm_apply] at hi
       rw [hi]
-      exact (reindex.symm i).2
+      exact (reindex.symm i).property
   refine congrArg some
     (N₀.name_congr_set (orderPresentation_obj_mem E I) hset
       (fun j => xs (reindex j)) (normTuple hι xs) (fun j => ?_) _ _)
-  change xs (reindex j) = xs ((normIndexEquiv hι).symm ⟨j.1, hset ▸ j.2⟩)
+  change xs (reindex j) = xs ((normIndexEquiv hι).symm ⟨j.val, hset ▸ j.property⟩)
   congr 1
   apply (normIndexEquiv hι).injective
   rw [Equiv.apply_symm_apply]
@@ -446,7 +446,7 @@ noncomputable def failingCof (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u
     (i : Below (Order.succ (profilePaletteBound K θ))) : Cardinal.{u} :=
   Order.succ (max θ
     (failingPriorBound θ fun j : {j : Below (Order.succ (profilePaletteBound K θ)) // j < i} =>
-      failingSequence K θ hUnb j.1))
+      failingSequence K θ hUnb j.val))
 
 theorem failingCof_isRegular (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u})
     (hθ : aleph0 ≤ θ)
@@ -467,7 +467,7 @@ theorem failingCof_le (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u})
     failingCof K θ hUnb i ≤ failingSequence K θ hUnb i := by
   rw [failingSequence_eq K θ hUnb i]
   have h := Classical.choose_spec (exists_fail_above K θ hUnb
-    (failingPriorBound θ fun j : {j // j < i} => failingSequence K θ hUnb j.1))
+    (failingPriorBound θ fun j : {j // j < i} => failingSequence K θ hUnb j.val))
   refine Order.succ_le_of_lt (max_lt ?_ h.2.1)
   exact (Order.lt_succ θ).trans_le ((le_max_right _ _).trans h.2.2.1)
 
@@ -476,12 +476,12 @@ theorem failingSequence_lt_failingCof (K : AbstractElementaryClass.{u}) (θ : Ca
     {i j : Below (Order.succ (profilePaletteBound K θ))} (hij : i < j) :
     failingSequence K θ hUnb i < failingCof K θ hUnb j := by
   have hle : failingSequence K θ hUnb i ≤
-      failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.1 := by
+      failingPriorBound θ fun k : {k // k < j} => failingSequence K θ hUnb k.val := by
     dsimp [failingPriorBound]
     exact (le_max_left _ _).trans <| (Order.le_succ _).trans
       (Cardinal.le_sum (fun k : {k // k < j} =>
-        Order.succ (max (failingSequence K θ hUnb k.1)
-          (failingSequence K θ hUnb k.1 ^ θ))) ⟨i, hij⟩)
+        Order.succ (max (failingSequence K θ hUnb k.val)
+          (failingSequence K θ hUnb k.val ^ θ))) ⟨i, hij⟩)
   exact (hle.trans (le_max_right _ _)).trans_lt (Order.lt_succ _)
 
 /-- The recurring record-to-name function at stage `i` of the failing sequence. -/
@@ -522,12 +522,12 @@ theorem exists_pair_same_profile (K : AbstractElementaryClass.{u}) (E : OrderPre
   have hnontriv : Nontrivial (f ⁻¹' {Φ}) :=
     Cardinal.one_lt_iff_nontrivial.mp (lt_of_lt_of_le one_lt_two h2)
   obtain ⟨x, y, hxy⟩ := exists_pair_ne (f ⁻¹' {Φ})
-  have hfx : f x.1 = Φ := x.2
-  have hfy : f y.1 = Φ := y.2
-  have hne : x.1 ≠ y.1 := fun heq => hxy (Subtype.ext heq)
+  have hfx : f x.val = Φ := x.property
+  have hfy : f y.val = Φ := y.property
+  have hne : x.val ≠ y.val := fun heq => hxy (Subtype.ext heq)
   rcases lt_or_gt_of_ne hne with hlt | hgt
-  · exact ⟨x.1, y.1, hlt, hfx.trans hfy.symm⟩
-  · exact ⟨y.1, x.1, hgt, hfy.trans hfx.symm⟩
+  · exact ⟨x.val, y.val, hlt, hfx.trans hfy.symm⟩
+  · exact ⟨y.val, x.val, hgt, hfy.trans hfx.symm⟩
 
 /-- From unboundedly many failing categoricity cardinals: two failing sizes `a < μ` with
 `a^θ ≤ μ`, a `CommonProfileSetup` for the normalized naming, a common asymmetric named

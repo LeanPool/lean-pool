@@ -33,11 +33,11 @@ open FirstOrder Cardinal
 /-- The inclusion of finite suborders `s ⊆ t` of `I`. -/
 def finsetIncl83 {I : Type u} [LinearOrder I] {s t : Finset I} (h : s ⊆ t) :
     {x // x ∈ s} ↪o {x // x ∈ t} :=
-  OrderEmbedding.ofStrictMono (fun x => ⟨x.1, h x.2⟩) (fun _ _ hab => hab)
+  OrderEmbedding.ofStrictMono (fun x => ⟨x.val, h x.property⟩) (fun _ _ hab => hab)
 
 instance instNonemptyIdx83 {I : Type u} (s : OCol83.Idx I) :
-    Nonempty {x // x ∈ s.1} :=
-  s.2.to_subtype
+    Nonempty {x // x ∈ s.val} :=
+  s.property.to_subtype
 
 /-- **Exhausting lists** (proof of Lemma 8.3, aec.tex 3388-3390): "Choose nested bounded lists
 exhausting Y_H in countably many steps. They may be chosen so that at each step every entry uses at
@@ -90,17 +90,18 @@ theorem infra_83_ra_exhaust_general {K : AbstractElementaryClass.{u}}
       rw [Cardinal.mk_sigma]
       refine (Cardinal.sum_le_sum _ (fun _ => κ) (fun v => hsmall J v)).trans ?_
       rw [Cardinal.sum_const']
-      exact (mul_le_mul' ((Cardinal.lt_aleph0_of_finite _).le.trans (le_max_left _ _))
+      exact (mul_le_mul' ((Cardinal.mk_lt_aleph0 _).le.trans (le_max_left _ _))
         (le_max_right _ _)).trans (Cardinal.mul_eq_self (le_max_left _ _)).le
     · have h0 : #(Piece J) = 0 :=
-        Cardinal.mk_eq_zero_iff.2 ⟨fun ⟨o, ⟨⟨x⟩, _⟩⟩ => hJ ⟨x.1, x.2⟩⟩
+        Cardinal.mk_eq_zero_iff.2 ⟨fun ⟨o, ⟨⟨x⟩, _⟩⟩ => hJ ⟨x.val, x.property⟩⟩
       rw [h0]
       exact zero_le
   -- 3388: an exhaustion of `I` by countably many sets of size below `#I` (countable cofinality)
   obtain ⟨A, hAk, hAs, hAc⟩ := exists_countable_set_exhaustion (X := I) rfl hω.le hcof
   obtain ⟨hNk, hNs, hNJ⟩ := infra_83_nested_lists hω (max_lt hω hκ) A
     (monotone_nat_of_le_succ hAs) hAc hAk Piece hPcard
-  refine ⟨fun n => ↥(nestedList83 A Piece n), fun n i => i.1, fun n i => ⟨i.1, hNs n i.2⟩,
+  refine ⟨fun n => ↥(nestedList83 A Piece n), fun n i => i.val,
+    fun n i => ⟨i.val, hNs n i.property⟩,
     fun n => n, hNk, fun n i => rfl, fun o => ?_, fun n i => ?_, ?_⟩
   · -- exhaustion: every element has finite support (3387 "Every term has finite arity")
     obtain ⟨s, hne, y, hy⟩ := D.finitary I hI o
@@ -108,7 +109,7 @@ theorem infra_83_ra_exhaust_general {K : AbstractElementaryClass.{u}}
     obtain ⟨n, hn⟩ := hNJ s
     exact ⟨n, ⟨o, hn ho⟩, rfl⟩
   · -- entries of stage `n` use at most `n` horizontal indices (3389)
-    obtain ⟨⟨J, hJA, hJc⟩, hne, x, hx⟩ := Set.mem_iUnion.1 i.2
+    obtain ⟨⟨J, hJA, hJc⟩, hne, x, hx⟩ := Set.mem_iUnion.1 i.property
     unfold Template83G.HorizSupport
     exact ⟨J, hne, hJc, x, hx⟩
   · -- 3390: the vertex witness models `F^b(s)` over finite `s`, each inside one stage
@@ -116,17 +117,17 @@ theorem infra_83_ra_exhaust_general {K : AbstractElementaryClass.{u}}
     let Sys : DirectedSystem K.τ :=
       { ι := OCol83.Idx I
         nonempty := ⟨⟨{Classical.arbitrary I}, Finset.singleton_nonempty _⟩⟩
-        rel := fun s t => s.1 ⊆ t.1
+        rel := fun s t => s.val ⊆ t.val
         refl := fun s => Finset.Subset.refl _
         trans := fun h1 h2 => h1.trans h2
         directed := fun s t => ⟨OCol83.up s t, Finset.subset_union_left, Finset.subset_union_right⟩
-        obj := fun s => (D.F.present {x // x ∈ s.1}).obj (Sum.inr v)
+        obj := fun s => (D.F.present {x // x ∈ s.val}).obj (Sum.inr v)
         map := fun {s t} hst => (D.F.onOrder (finsetIncl83 hst)).onVertex (Sum.inr v)
         map_refl := fun s => by
           ext x
-          have e : finsetIncl83 (Finset.Subset.refl s.1) = (OrderIso.refl _).toOrderEmbedding :=
+          have e : finsetIncl83 (Finset.Subset.refl s.val) = (OrderIso.refl _).toOrderEmbedding :=
             RelEmbedding.ext fun _ => rfl
-          change (D.F.onOrder (finsetIncl83 (Finset.Subset.refl s.1))).onVertex (Sum.inr v) x = x
+          change (D.F.onOrder (finsetIncl83 (Finset.Subset.refl s.val))).onVertex (Sum.inr v) x = x
           rw [e]
           exact D.F.onOrder_id _ x
         map_trans := fun {s t w} h1 h2 => by
@@ -139,24 +140,24 @@ theorem infra_83_ra_exhaust_general {K : AbstractElementaryClass.{u}}
     let g : ∀ j : OCol83.Idx I, (Sys.obj j).carrier ↪[K.τ]
         ((W.asSystem (D.hT.1 hI) (D.Y I hI)).obj v).carrier := fun j =>
       (D.eY I hI v).toEmbedding.comp
-        ((D.F.onOrder (OrderEmbedding.subtype (· ∈ j.1))).onVertex (Sum.inr v))
+        ((D.F.onOrder (OrderEmbedding.subtype (· ∈ j.val))).onVertex (Sum.inr v))
     refine ⟨Sys, g, fun j => (D.F.present _).inK _, fun hjk => (D.F.onOrder _).onVertex_strong _,
       fun j => K.strong_trans _ _ ((D.F.onOrder _).onVertex_strong _)
         (strong_equiv83 ((D.F.present I).inK _) _), fun {j k} hjk => ?_, fun a => ?_, fun j => ?_⟩
     · ext y
-      have e : OrderEmbedding.subtype (· ∈ j.1) =
-          (finsetIncl83 hjk).trans (OrderEmbedding.subtype (· ∈ k.1)) :=
+      have e : OrderEmbedding.subtype (· ∈ j.val) =
+          (finsetIncl83 hjk).trans (OrderEmbedding.subtype (· ∈ k.val)) :=
         RelEmbedding.ext fun _ => rfl
-      change D.eY I hI v ((D.F.onOrder (OrderEmbedding.subtype (· ∈ k.1))).onVertex (Sum.inr v)
+      change D.eY I hI v ((D.F.onOrder (OrderEmbedding.subtype (· ∈ k.val))).onVertex (Sum.inr v)
         ((D.F.onOrder (finsetIncl83 hjk)).onVertex (Sum.inr v) y)) =
-        D.eY I hI v ((D.F.onOrder (OrderEmbedding.subtype (· ∈ j.1))).onVertex (Sum.inr v) y)
+        D.eY I hI v ((D.F.onOrder (OrderEmbedding.subtype (· ∈ j.val))).onVertex (Sum.inr v) y)
       rw [e]
       exact (congrArg (D.eY I hI v) (D.F.onOrder_comp _ _ _ y)).symm
     · obtain ⟨s, ⟨x0⟩, y, hy⟩ := D.finitary I hI ⟨v, a⟩
-      refine ⟨⟨s, ⟨x0.1, x0.2⟩⟩, y, ?_⟩
+      refine ⟨⟨s, ⟨x0.val, x0.property⟩⟩, y, ?_⟩
       change D.eY I hI v _ = a
       exact (congrArg (D.eY I hI v) hy).trans (Language.Equiv.apply_symm_apply _ _)
-    · obtain ⟨n, hn⟩ := hNJ j.1
+    · obtain ⟨n, hn⟩ := hNJ j.val
       exact ⟨n, fun y => ⟨⟨_, hn ⟨inferInstance, y, rfl⟩⟩, rfl⟩⟩
 
 end

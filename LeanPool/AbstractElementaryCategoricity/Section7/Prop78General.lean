@@ -122,7 +122,7 @@ theorem infra_78_tiedFree_trans_gen
         obtain ⟨W0, hW0⟩ := infra_610_move_query g hg seq W hWτ (hW.trans_lt hιμ)
         have ht := hXA seq W W0 hκ hWτ (hW.trans_lt hιμ) hW0
         refine le_trans ?_ (seq.few_exceptions W0 hWτ)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext
@@ -130,7 +130,7 @@ theorem infra_78_tiedFree_trans_gen
             exact this)
         have e1 := P.scheme.diagram_symm _ _ _ _ ht
         have e2 := P.scheme.diagram_trans _ _ _ _ _ _ e1 hgood
-        have e3 := P.scheme.diagram_trans _ _ _ _ _ _ e2 (hW0 j.1)
+        have e3 := P.scheme.diagram_trans _ _ _ _ _ _ e2 (hW0 j.val)
         erw [infra_78_anchored_refl Q W] at e3
         exact e3 }
   have hκb : b.τ + ℵ₀ < #b.κIndex := (add_le_add hι le_rfl).trans_lt hκ
@@ -478,8 +478,8 @@ theorem infra_78_rc_inv5_all_def77 (hidx : #(uIdx ⊕ cIdx) ≤ σ)
       ((infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY h).onVertex PUnit.unit x =
         (infra78RcMap Xb hℓel cand s0 e0 i j).2 x := fun h x =>
     infra_78_pairMatrix_stepY_apply hρκ s0 _ _ hsop h x
-  have IH' : ∀ j : Set.Iio k, infra78StageInv5 Xb (infra78RcObj Xb hℓel cand s0 e0 j.1) :=
-    fun j => IH j.1 j.2
+  have IH' : ∀ j : Set.Iio k, infra78StageInv5 Xb (infra78RcObj Xb hℓel cand s0 e0 j.val) :=
+    fun j => IH j.val j.property
   have hcoh := infra_78_opMatrix_coherent hρκ Xb (infra78Rcl ρ hℓel) cand s0 e0
   obtain ⟨j0, hj0⟩ := not_isMin_iff.1 hk.not_isMin
   have hgk : infra78IsArr Xb (infra78RcObj Xb hℓel cand s0 e0 k).X (infra78RcObj Xb hℓel
@@ -492,40 +492,40 @@ theorem infra_78_rc_inv5_all_def77 (hidx : #(uIdx ⊕ cIdx) ≤ σ)
     exact h
   refine ⟨hgk, ?_⟩
   exact infra_78_limit_inv5_cocone_def77 σ hσ hμT.1 (infra_73_tail_succ hμT) hk
-    (fun j => (infra78RcObj Xb hℓel cand s0 e0 j.1).X) (fun j =>
-      (infra78RcObj Xb hℓel cand s0 e0 j.1).Y) (fun j =>
-      infra78ToArr (infra78RcObj Xb hℓel cand s0 e0 j.1).hp)
-    (fun {a b} h => (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepX (show a.1 ≤ b.1 from h))
+    (fun j => (infra78RcObj Xb hℓel cand s0 e0 j.val).X) (fun j =>
+      (infra78RcObj Xb hℓel cand s0 e0 j.val).Y) (fun j =>
+      infra78ToArr (infra78RcObj Xb hℓel cand s0 e0 j.val).hp)
+    (fun {a b} h => (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepX (show a.val ≤ b.val from h))
     (fun h₁ h₂ => hM.1 h₁ h₂) Xb
     (fun j => infra78ToArr (IH' j).1)
     (fun {a b} h => infra_78_arrow_ext fun x =>
-      ((hsX (show a.1 ≤ b.1 from h) _).trans ((congrArg _ (infra_78_toArr_apply _ x)).trans
-        (congrFun (hcoh a.1 b.1 h).1 x).symm)).trans (infra_78_toArr_apply _ x).symm)
-    (fun j => infra78StageMark (infra78RcObj Xb hℓel cand s0 e0 j.1)) hu
-    pA hνκ hpA ι0 eA (fun j => hseed j.1 (IH' j)) hD
+      ((hsX (show a.val ≤ b.val from h) _).trans ((congrArg _ (infra_78_toArr_apply _ x)).trans
+        (congrFun (hcoh a.val b.val h).1 x).symm)).trans (infra_78_toArr_apply _ x).symm)
+    (fun j => infra78StageMark (infra78RcObj Xb hℓel cand s0 e0 j.val)) hu
+    pA hνκ hpA ι0 eA (fun j => hseed j.val (IH' j)) hD
     (fun j => (IH' j).2)
     (infra78RcObj Xb hℓel cand s0 e0 k).X (infra78RcObj Xb hℓel cand s0 e0 k).Y (fun j =>
-      (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepX j.2.le) (fun j =>
-      (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY j.2.le)
+      (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepX j.property.le) (fun j =>
+      (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY j.property.le)
     (infra78ToArr (infra78RcObj Xb hℓel cand s0 e0 k).hp)
-    (fun {a c'} h => (hM.1 (show a.1 ≤ c'.1 from h) c'.2.le).symm)
-    (fun j => (infra78RcMatrix hρκ Xb hℓel cand s0 e0).comm j.2.le)
+    (fun {a c'} h => (hM.1 (show a.val ≤ c'.val from h) c'.property.le).symm)
+    (fun j => (infra78RcMatrix hρκ Xb hℓel cand s0 e0).comm j.property.le)
     (fun x => by
       obtain ⟨j, hj, y, hy⟩ := hCont.1 k hk x
       exact ⟨⟨j, hj⟩, y, hy⟩)
     (infra78ToArr hgk)
     (fun j => infra_78_arrow_ext fun x =>
-      ((hsX j.2.le _).trans ((congrArg _ (infra_78_toArr_apply _ x)).trans
-        (congrFun (hcoh j.1 k j.2.le).1 x).symm)).trans (infra_78_toArr_apply _ x).symm)
+      ((hsX j.property.le _).trans ((congrArg _ (infra_78_toArr_apply _ x)).trans
+        (congrFun (hcoh j.val k j.property.le).1 x).symm)).trans (infra_78_toArr_apply _ x).symm)
     (infra78StageMark (infra78RcObj Xb hℓel cand s0 e0 k))
     (fun j u => by
       change (⟨PUnit.unit, (infra78RcObj Xb hℓel cand s0 e0 k).e.b u⟩ : Occurrence K
         oneVertexShape _) =
-        ⟨PUnit.unit, ((infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY j.2.le).onVertex
-          PUnit.unit ((infra78RcObj Xb hℓel cand s0 e0 j.1).e.b u)⟩
-      rw [(hcoh j.1 k j.2.le).2]
+        ⟨PUnit.unit, ((infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY j.property.le).onVertex
+          PUnit.unit ((infra78RcObj Xb hℓel cand s0 e0 j.val).e.b u)⟩
+      rw [(hcoh j.val k j.property.le).2]
       exact congrArg (fun y => (⟨PUnit.unit, y⟩ : Occurrence K oneVertexShape
-        (P.scheme.asSystem _ (infra78RcObj Xb hℓel cand s0 e0 k).Y))) (hsY j.2.le _).symm)
+        (P.scheme.asSystem _ (infra78RcObj Xb hℓel cand s0 e0 k).Y))) (hsY j.property.le _).symm)
 
 end SeedInv5Def77
 
@@ -1086,7 +1086,7 @@ theorem infra_79_retraction_pair_bounded (P : SingleModelData K) :
   have hνR : ν ≤ #R.index := R.index_card.symm ▸ hνl
   obtain ⟨s, hs⟩ := Cardinal.le_mk_iff_exists_set.mp hνR
   let r : s → SystemArrow K oneVertexShape (P.scheme.asSystem hl.1 U)
-      (P.scheme.asSystem hl.1 B) := fun i => R.retr i.1
+      (P.scheme.asSystem hl.1 B) := fun i => R.retr i.val
   have hιs : #s ≤ ν := hs.le
   have hx : ∀ k, ∃ x, bU k = ⟨PUnit.unit, x⟩ := fun k => by
     generalize bU k = o
@@ -1179,7 +1179,7 @@ theorem infra_79_retraction_pair_bounded (P : SingleModelData K) :
     exact ⟨(lA 0).onVertex PUnit.unit z, (hlA' 0 z).trans hz⟩
   · have := R.almost_id a
     exact Finite.of_injective
-      (fun i => (⟨i.1.1, i.2⟩ : {j : R.index //
+      (fun i => (⟨i.val.val, i.property⟩ : {j : R.index //
         (R.retr j).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2}))
       (fun i j h => by
         apply Subtype.ext; apply Subtype.ext
@@ -1244,7 +1244,7 @@ theorem infra_78_tiedFreeMixed_trans_gen2
         obtain ⟨W0, hW0⟩ := infra_78_move_query_mixed g hg hνl seq W (hW.trans_lt hιν)
         have ht := hXA seq W W0 hκ hWτ (hW.trans_lt hιν) hW0
         refine le_trans ?_ (seq.few_exceptions W0 hWτ)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext
@@ -1252,7 +1252,7 @@ theorem infra_78_tiedFreeMixed_trans_gen2
             exact this)
         have c1 := P.scheme.diagram_symm _ _ _ _ ht
         have c2 := P.scheme.diagram_trans _ _ _ _ _ _ c1 hgood
-        have c3 := P.scheme.diagram_trans _ _ _ _ _ _ c2 (hW0 j.1)
+        have c3 := P.scheme.diagram_trans _ _ _ _ _ _ c2 (hW0 j.val)
         have c4 := (P.scheme.diagram_reindex _ _ (Equiv.sumCongr e1 (Equiv.refl β)) _ _).mp c3
         refine infra_73_diagramEq_of_eq c4 ?_ ?_
         · rintro (k | x)

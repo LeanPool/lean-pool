@@ -43,7 +43,7 @@ def BoundaryMatch {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) {n : 
     (μ : Cardinal.{u}) {α : Type u} (a : α → (X.vertex Finset.univ).carrier)
     (b : α → (Y.vertex Finset.univ).carrier) : Prop :=
   ∀ {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-      (X.vertex s.1).carrier),
+      (X.vertex s.val).carrier),
     #(α ⊕ γ) < μ →
     ∀ (σ : Cardinal.{u}) (hσ : #(α ⊕ γ) ≤ σ) (_hσinf : aleph0 ≤ σ)
       (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
@@ -51,7 +51,7 @@ def BoundaryMatch {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) {n : 
       SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
         (Sum.elim a (fun i => X.le (Finset.subset_univ _) (occ i).2))
         (Sum.elim b (fun i => Y.le (Finset.subset_univ _)
-          (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
+          (h.onFace (occ i).1.val (occ i).1.property (occ i).2)))
 
 
 namespace PrescribedBoundaryIso
@@ -91,7 +91,7 @@ variable {K : AbstractElementaryClass.{u}} {SD : StableDiagram K} {n : ℕ}
 /-- The invariant (15) for `h` gives it for `h⁻¹` with the two sides interchanged. -/
 theorem symm (hab : BoundaryMatch SD h μ a b) : BoundaryMatch SD h.symm μ b a := by
   intro γ occ hlt σ hσ hσinf hY hX
-  have H := hab (fun i => ⟨(occ i).1, (h.onFace (occ i).1.1 (occ i).1.2).symm (occ i).2⟩)
+  have H := hab (fun i => ⟨(occ i).1, (h.onFace (occ i).1.val (occ i).1.property).symm (occ i).2⟩)
     hlt σ hσ hσinf hX hY
   simp only [Language.Equiv.apply_symm_apply] at H
   exact SD.symm hσ _ _ hX hY _ _ H
@@ -99,7 +99,7 @@ theorem symm (hab : BoundaryMatch SD h μ a b) : BoundaryMatch SD h.symm μ b a 
 /-- The invariant (15) for `h⁻¹` with the sides interchanged gives it for `h`. -/
 theorem of_symm (hba : BoundaryMatch SD h.symm μ b a) : BoundaryMatch SD h μ a b := by
   intro γ occ hlt σ hσ hσinf hX hY
-  have H := hba (fun i => ⟨(occ i).1, h.onFace (occ i).1.1 (occ i).1.2 (occ i).2⟩)
+  have H := hba (fun i => ⟨(occ i).1, h.onFace (occ i).1.val (occ i).1.property (occ i).2⟩)
     hlt σ hσ hσinf hY hX
   simp only [PrescribedBoundaryIso.symm_onFace, Language.Equiv.symm_apply_apply] at H
   exact SD.symm hσ _ _ hY hX _ _ H
