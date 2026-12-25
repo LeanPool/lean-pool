@@ -27,32 +27,6 @@ update subtracts the gradient multiplied by the squared time step.
 
 @[expose] public section
 
-
-namespace Stage1Native
-
-noncomputable section
-
-variable {Site : Type}
-
-/-- Pulling a field back by a map of sites that permutes the weighted neighbor stencil
-commutes with the scalar C19 Laplacian. -/
-theorem scalarC19Laplacian_equivariant (geometry : C19Lattice Site) (siteMap : Site → Site)
-    (permutation : Equiv.Perm C19Neighbor)
-    (weight : ∀ direction, c19Weight (permutation direction) = c19Weight direction)
-    (neighbor : ∀ site direction, siteMap (geometry.neighbor site direction) =
-      geometry.neighbor (siteMap site) (permutation direction))
-    (field : Site → ℂ) (site : Site) :
-    scalarC19Laplacian geometry (fun y => field (siteMap y)) site =
-      scalarC19Laplacian geometry field (siteMap site) := by
-  unfold scalarC19Laplacian
-  apply Fintype.sum_equiv permutation
-  intro direction
-  simp only [weight, neighbor]
-
-
-end
-end Stage1Native
-
 noncomputable section
 namespace LeanEinstein.Stage1.InfiniteDynamics
 open LeanEinstein LeanEinstein.Stage1 LeanEinstein.V37Substrate
@@ -70,12 +44,11 @@ def adj (c w : C3) : C3
   | 1 => conj (c 0) * w 0 - conj (c 2) * w 2
   | _ => conj (c 0) * w 1 + conj (c 1) * w 2
 
-/-- Exported C19Core declaration: area_pair. -/
 theorem area_pair (p c w u v : C3) :
     c3RealPair w (c3Add (wedge v p) (wedge c u)) =
     c3RealPair (adj c w) u - c3RealPair (adj p w) v := by
-  simp [c3RealPair, Fin.sum_univ_succ, c3Add,
-      adj, wedge, Complex.mul_re, Complex.mul_im]
+  simp [c3RealPair, LeanDirac.c3RealPair, Fin.sum_univ_succ, c3Add,
+      LeanDirac.c3Add, adj, wedge, Complex.mul_re, Complex.mul_im]
   ring
 
 /-- C19 difference on each component. -/
@@ -107,7 +80,6 @@ def gradP (q : Field) (x : CubicSite) : C3 :=
 def gradC (q : Field) (x : CubicSite) : C3 :=
   regulatorGradient (q.psi x) (q.chi x) (areaLap q x) (lap q.chi x)
 
-/-- Exported C19Core declaration: gradient. -/
 theorem gradient (q : Field) (x : CubicSite) (u v : C3) :
     HasDerivAt (fun t => incidentPotential infiniteGeometry q x
       (c3Line (q.psi x) u t) (c3Line (q.chi x) v t))
@@ -121,7 +93,7 @@ theorem gradient (q : Field) (x : CubicSite) (u v : C3) :
   apply (hd.fun_add hw).congr_deriv
   have he : c3Line (q.chi x) v 0 = q.chi x := by
     funext j
-    simp [c3Line, c3Add, c3ScaleReal]
+    simp [c3Line, LeanDirac.c3Line, LeanDirac.c3Add, LeanDirac.c3ScaleReal]
   rw [he]
   have sum (a b d : C3) : c3RealPair (c3Add a b) d =
       c3RealPair a d + c3RealPair b d := c3_real_pair_add_left a b d
@@ -138,30 +110,27 @@ def next (h : ℝ) (p q : Field) : Field :=
   ⟨fun x => advance h (p.psi x) (q.psi x) (gradP q x),
    fun x => advance h (p.chi x) (q.chi x) (gradC q x)⟩
 
-/-- Exported C19Core declaration: kick. -/
 private theorem kick (h : ℝ) (a b g u : C3) :
     c3RealPair (fun j => advance h a b g j - 2 * b j + a j) u =
     -(h ^ 2) * c3RealPair g u := by
   rw [← c3_real_pair_scale_left]
   congr 1
   funext j
-  simp [advance, c3ScaleReal]
+  simp [advance, c3ScaleReal, LeanDirac.c3ScaleReal]
   ring
 
-/-- Exported C19Core declaration: next_step. -/
 theorem next_step (h : ℝ) (p q : Field) : Step h p q (next h p q) := by
   intro x u v
   refine ⟨_, gradient q x u v, ?_⟩
   simp only [next, kick]
   ring
 
-/-- Exported C19Core declaration: separates. -/
 private theorem separates (u v : C3) (he : ∀ d, c3RealPair u d = c3RealPair v d) : u = v := by
   have hz : density (fun j => u j - v j) = 0 := by
     rw [← c3_real_pair_self, show (fun j => u j - v j) =
         (fun j => u j + c3ScaleReal (-1) v j) by
           funext j
-          simp [c3ScaleReal, sub_eq_add_neg],
+          simp [c3ScaleReal, LeanDirac.c3ScaleReal, sub_eq_add_neg],
       c3_real_pair_add_left, c3_real_pair_scale_left, he]
     ring
   funext j
@@ -170,7 +139,6 @@ private theorem separates (u v : C3) (he : ∀ d, c3RealPair u d = c3RealPair v 
   exact (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => Complex.normSq_nonneg _)).mp hz
     j (Finset.mem_univ _)
 
-/-- Exported C19Core declaration: unique_step. -/
 theorem unique_step {h : ℝ} {p q r s : Field}
     (hr : Step h p q r) (hs : Step h p q s) : r = s := by
   have eq (x : CubicSite) (u v : C3) :
@@ -182,7 +150,7 @@ theorem unique_step {h : ℝ} {p q r s : Field}
     obtain ⟨_, hb, eb⟩ := hs x u v
     rw [ha.unique hb] at ea
     linarith
-  have zero (u : C3) : c3RealPair u 0 = 0 := by simp [c3RealPair]
+  have zero (u : C3) : c3RealPair u 0 = 0 := by simp [c3RealPair, LeanDirac.c3RealPair]
   have hp : r.psi = s.psi := by
     funext x j
     have e := separates (fun k => r.psi x k - 2 * q.psi x k + p.psi x k)
@@ -208,11 +176,9 @@ def evolve (h : ℝ) (p q : Field) : ℕ → Field
 /-- The Cauchy history from the two initial fields. -/
 abbrev run (h : ℝ) (p q : Field) := evolve h p q
 
-/-- Exported C19Core declaration: free. -/
 theorem free (h : ℝ) (p q : Field) : FreelyEvolves h (evolve h p q) :=
   fun n => by rw [evolve]; exact next_step _ _ _
 
-/-- Exported C19Core declaration: unique_run. -/
 theorem unique_run {h : ℝ} {f : ℕ → Field} (hf : FreelyEvolves h f) :
     f = evolve h (f 0) (f 1) := by
   funext n
