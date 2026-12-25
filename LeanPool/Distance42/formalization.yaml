@@ -1,0 +1,257 @@
+version: v0.4
+project:
+  name: Plane extensions at length 48 and weight-28 frequencies at length 42
+  description: In a binary linear code of length 48 and dimension eight with nonzero
+    weights in {20,24,28},
+    a plane of column mass six lies in at most five or exactly seven three-flats of mass eight.
+    All seven possible counts occur in full-support examples. Both counts five and seven occur
+    in one full-support example. The proof counts fibres, permits repeated and zero columns,
+    and establishes multiplicity and incidence theorems for the full-support length 42 quotient
+    with 64 messages. Consider binary linear codes of length 42 and minimum distance at least
+    20. A word of weight at least 32 forces at most four words of weight 28, with equality examples
+    in dimensions five and six. In dimension six the possible counts are zero through five and
+    seven. A count of at least six forces full support and exactly 49, 7 and 7 words of weights
+    20, 24 and 28. No divisibility, support, projectivity or symmetry hypothesis is imposed.
+    In a binary linear code of length 42 with minimum distance at least 20, suppose there are
+    t > 0 words of weight 28 and a word of weight h at least 32. The latter is unique. The attainable
+    triples (h,t,k), where k is the dimension, are exactly h = 32 with 1 <= t <= 4 and t+1 <=
+    k <= 6, or t = 1 with 2 <= k <= 5 for h = 33 or 34, 2 <= k <= 4 for h = 35, or 2 <= k <=
+    6 for h = 36. Zero and repeated columns are allowed.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.IT
+  - math.CO
+  msc2020:
+  - 94B05
+  - 05B25
+sources:
+- title: Eight positions on an affine three-flat in the dual of a binary code
+  type: other
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b9b6c9c6473792d1aa0aed3033596529a3e8e993/results/affine-eight
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: Reuses only the example matrix, transposed into column form. Here the count varies over
+    extensions of a fixed plane.
+- title: Six coordinate positions on an affine plane in the dual of a binary code
+  type: other
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/bebc54f8fbc8b26e5ab3e537dbdce712a244a63e/results/plane-six
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: Explains the choice of plane mass. That extremal bound is not assumed.
+- title: Compatible optimal flags of two binary codes at length 48
+  type: other
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/5a26bf18f66075e6efeeed538b67d2afe33152e6/results/flag-hierarchy
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: Earlier flag results provide context for the quotient construction.
+- title: Sharp column collision and central weight bounds at length 48
+  type: other
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/3934af210549baf2634fa865643a2f10c584e88f/results/p4
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: Earlier collision and central weight bounds in length 48.
+- title: Earlier Lean source for the full-support generator
+  type: other
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/1e3e96fdd80dfd161d61ff130e292514090de7be
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: Earlier formal verification of the example used in the three-flat result.
+- title: Computer classification of linear codes
+  type: paper
+  id: https://arxiv.org/abs/2002.07826
+  authors:
+  - Iliya Bouyukliev
+  - Stefka Bouyuklieva
+  - Sascha Kurz
+  relationship: background
+  note: The length 21 class table is relevant through the message multiplicity transform.
+- title: Database with linear codes
+  type: other
+  id: https://zenodo.org/records/3957236
+  authors:
+  - Iliya Bouyukliev
+  - Stefka Bouyuklieva
+  - Sascha Kurz
+  relationship: background
+  note: Independent numerical comparison only. No data or classification results are required
+    for the proof.
+- title: On the Binary Projective Codes with Dimension 6
+  type: paper
+  id: https://www.moi.math.bas.bg/~iliya/q2_d6.pdf
+  authors:
+  - Iliya Bouyukliev
+  relationship: background
+  note: Appendix 2 includes the projective case t=0 of the length 42 problem.
+- title: Codes and Projective Multisets
+  type: paper
+  id: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v5i1r37
+  authors:
+  - S. Dodunekov
+  - J. Simonis
+  relationship: background
+  note: Section 5 gives the general dual transform used to compare smaller codes.
+- title: The [46,9,20]2 code is unique
+  type: paper
+  id: https://arxiv.org/abs/1906.02621
+  authors:
+  - Sascha Kurz
+  relationship: background
+  note: Table 1 includes length 42 and dimension 6 allowing weight 32 as well.
+- title: The extension spectrum of six-position planes in binary codes of length 48
+  type: original-proof
+  relationship: other
+  note: Character sums and parity on binary slices give the gap and the extremal structure.
+- title: The extension spectrum of six-position planes in binary codes of length 48
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/bf874f1c308772527960d20506abfce3b35f74b4/results/flat-extensions
+  note: The length-48 examples and the full-support quotient lemmas are included once. They
+    supply constructions and tools for the length-42 distance results.
+- title: Bounds on the minimum distance of locally recoverable codes
+  type: paper
+  id: https://arxiv.org/abs/2401.00418
+  authors:
+  - Sascha Kurz
+  relationship: background
+  note: Table 2 in Section 5 reports 35 classes for the binary [42,6,20] parameters and groups
+    them by locality. We do not require the list.
+- title: Weight 28 in binary codes of length 42 and minimum distance at least 20
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/9751004c469015f77bfb67bb945adad39dc65884/results/distance42
+  note: The length-42 bound in the presence of a heavy word and its support lemmas are used
+    in the positive-frequency joint spectrum.
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: Mathematical derivations, Lean proofs, reproducible finite certificates,
+      source checks, documentation and the integrated Lean Pool port.
+  - method: agent
+    models:
+    - DeepSeek Flash
+    - MiMo V2.6 Flash
+    - MiMo V2.6 Pro
+    prompting_notes: Historical exploration and checks across the project. No external answer
+      is an axiom.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: The recorded Codex reviews concern the original statements, proofs, witnesses and verification
+    evidence. They do not certify this port. No human peer review is claimed.
+fidelity:
+  divergences: Plane mass counts positions with multiplicity. The formal geometric count uses
+    the fibres of a linear surjection to six bits. A second fibre of mass two gives a containing
+    affine three-flat of mass eight together with the chosen mass-six fibre. FlatPlane.gap
+    allows zero columns. FlatPlane.both and FlatPlane.spectrum have full-support length-48
+    witnesses. The separate length-42 distance and heavy-word statements allow zero and
+    repeated forms unless an explicit support assumption is given. The quotient incidence
+    lemmas require 64 messages, full support and the specified three-weight restriction. The
+    separate length-42 distance spectrum assumes dimension six and minimum distance at least
+    20. The distance bound forces injectivity. The bound of four requires a word of weight at
+    least 32. Both heavy-word existence equivalences and the uniqueness statement require positive
+    weight-28 frequency. No general equivalence classification is asserted.
+status:
+  scope: For a mass-six fibre of a linear projection from eight bits to six, the possible numbers
+    of mass-two fibres are 0 through 5 and 7 under the length-48 three-weight hypothesis. The
+    resulting length-42 constructions help prove the same spectrum for the weight-28 frequency
+    at dimension six and minimum distance at least 20. A word of weight at least 32 bounds this
+    frequency by four. When the frequency is positive, the joint spectrum specifies the possible
+    dimensions and heavy weights.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FlatPlane.gap
+    file: LeanPool/Distance42/PlaneReduction.lean
+    sorry_count: 0
+  - declaration: FlatPlane.both
+    file: LeanPool/Distance42/PlaneSharp.lean
+    sorry_count: 0
+  - declaration: FlatGap.doubles
+    file: LeanPool/Distance42/FlatGap.lean
+    sorry_count: 0
+  - declaration: FlatGap.fano
+    file: LeanPool/Distance42/PlaneSeven.lean
+    sorry_count: 0
+  - declaration: FlatGap.all_matched
+    file: LeanPool/Distance42/PlaneSeven.lean
+    sorry_count: 0
+  - declaration: FlatPlane.spectrum
+    file: LeanPool/Distance42/PlaneSpectrum.lean
+    sorry_count: 0
+  - declaration: FlatGap.high_weight_four
+    file: LeanPool/Distance42/FourBound.lean
+    sorry_count: 0
+  - declaration: FlatGap.four_attained
+    file: LeanPool/Distance42/FourSharp.lean
+    sorry_count: 0
+  - declaration: FlatGap.four_attained_six
+    file: LeanPool/Distance42/SixSharp.lean
+    sorry_count: 0
+  - declaration: FlatGap.rigidity
+    file: LeanPool/Distance42/Distance42.lean
+    sorry_count: 0
+  - declaration: FlatGap.distance_spectrum
+    file: LeanPool/Distance42/Distance42.lean
+    sorry_count: 0
+  - declaration: HeavySpectrum.spectrum
+    file: LeanPool/Distance42/HeavySpectrum.lean
+    sorry_count: 0
+  - declaration: HeavySpectrum.projected
+    file: LeanPool/Distance42/HeavySpectrum.lean
+    sorry_count: 0
+  - declaration: HeavySpectrum.unique
+    file: LeanPool/Distance42/HeavySpectrum.lean
+    sorry_count: 0
+  notes: The three original developments compare six, five and three declarations on Lean 4.35.0.
+    This pair covers the same fourteen statements. The deliberate placeholders are confined
+    to Challenge.lean. No classification table is used.
+related_formalizations:
+- name: The extension spectrum of six-position planes in binary codes of length 48
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/bf874f1c308772527960d20506abfce3b35f74b4/results/flat-extensions
+  relationship: adapts
+  note: Original MIT source at bf874f1c308772527960d20506abfce3b35f74b4. All ten modules are
+    shared with the distance development.
+- name: Weight 28 in binary codes of length 42 and minimum distance at least 20
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/9751004c469015f77bfb67bb945adad39dc65884/results/distance42
+  relationship: adapts
+  note: Original MIT source at 9751004c469015f77bfb67bb945adad39dc65884. This source includes
+    the restricted quotient and the minimum-distance arguments.
+- name: The joint spectrum of a heavy word and the positive weight-28 frequency in length 42
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/251a294fe87b3eaf2bb4e3abfbe304702c2e404d/results/heavy42
+  relationship: adapts
+  note: Original MIT source at 251a294fe87b3eaf2bb4e3abfbe304702c2e404d. Five modules are shared
+    with the preceding length-42 development.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b9b6c9c6473792d1aa0aed3033596529a3e8e993/results/affine-eight
+  relationship: builds-on
+  note: Reuses only the example matrix, transposed into column form. Here the count varies over
+    extensions of a fixed plane.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/bebc54f8fbc8b26e5ab3e537dbdce712a244a63e/results/plane-six
+  relationship: builds-on
+  note: Explains the choice of plane mass. That extremal bound is not assumed.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/5a26bf18f66075e6efeeed538b67d2afe33152e6/results/flag-hierarchy
+  relationship: builds-on
+  note: Earlier flag results provide context for the quotient construction.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/3934af210549baf2634fa865643a2f10c584e88f/results/p4
+  relationship: builds-on
+  note: Earlier collision and central weight bounds in length 48.
+- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/1e3e96fdd80dfd161d61ff130e292514090de7be
+  relationship: builds-on
+  note: Earlier formal verification of the example used in the three-flat result.
