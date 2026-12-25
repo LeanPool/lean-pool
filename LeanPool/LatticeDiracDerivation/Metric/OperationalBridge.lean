@@ -27,7 +27,7 @@ open LeanMetric.LocalTensor
 
 noncomputable section
 
-/-! A calibration consisting of positive clock and cone readouts and a fitted tensor. -/
+/-- A calibration consisting of positive clock and cone readouts and a fitted tensor. -/
 structure OperationalMetricCalibration (x f : ℝ) where
   /-- The clock coefficient is positive. -/
   clockPositive : 0 < x
