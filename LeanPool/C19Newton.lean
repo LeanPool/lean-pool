@@ -13,7 +13,7 @@ public import LeanPool.C19Newton.Release
 /-!
 # Native C19 clock response, center acceleration and material-current obstructions
 
-Source: url:https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+Source: url:https://github.com/gpartin/LeanNewtonDerivation/tree/fbc7ec2181f23927fac093c00ab30a5fb9061138
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanNewton.action_phase_charge_first_moment_increment`,
