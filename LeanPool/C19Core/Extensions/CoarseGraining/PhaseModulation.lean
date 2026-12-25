@@ -15,9 +15,6 @@ public import Mathlib.Analysis.Complex.RealDeriv
 
 /-! LeanPool C19Core coarse-graining module. -/
 
-set_option linter.style.whitespace false
-set_option linter.style.longLine false
-
 @[expose] public section
 namespace C19Core.CoarseGraining
 open LeanDirac Complex Filter
@@ -41,10 +38,9 @@ def polarizedPsiForce (g : C19Lattice Site) (a b c : Site → ℂ) (i : Site) : 
 def polarizedChiForce (g : C19Lattice Site) (a b c : Site → ℂ) (i : Site) : ℂ :=
   let p := normSq (a i)
   let s := normSq (b i)+normSq (c i)
-  (-(↑(p+calibrationWell s) : ℂ)*b i+spectralRulerForce g b i+
+  (-(↑(p + calibrationWell s) : ℂ) * b i + spectralRulerForce g b i+
     star (a i)*spectralRulerForce g (b*a) i/361)
 
-set_option linter.flexible false in
 /-- Exported C19Core declaration: polarized_stencil. -/
 private theorem polarized_stencil (g : C19Lattice Site) (a b c : Site → ℂ) (i : Site) :
     vectorStencil g (channels ∘ polarizedLayer a b c) i =
@@ -55,18 +51,66 @@ private theorem polarized_stencil (g : C19Lattice Site) (a b c : Site → ℂ) (
     let eval : SiteVector →L[ℝ] ℂ := (ContinuousLinearMap.proj j).comp
       (ContinuousLinearMap.fst ℝ C3 C3)
     change eval (vectorStencil g (channels ∘ polarizedLayer a b c) i) = _
-    fin_cases j <;> simp [vectorStencil, map_sum, eval, polarizedLayer, channels, wedge,
-      spectralRulerForce, Complex.real_smul, ← Finset.sum_neg_distrib, Pi.mul_apply]
-    all_goals
+    fin_cases j
+    · simp only [Fin.zero_eta, Fin.isValue, vectorStencil, Function.comp_apply, channels,
+        polarizedLayer, Prod.mk_sub_mk, Matrix.sub_cons, Matrix.head_cons, sub_self,
+        Matrix.tail_cons, Matrix.zero_empty, Prod.smul_mk, Matrix.smul_cons, smul_zero,
+        real_smul, ofReal_mul, ofReal_ofNat, Matrix.smul_empty, map_sum,
+        ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst', map_smul,
+        ContinuousLinearMap.proj_apply, Pi.sub_apply, wedge, Matrix.cons_val_zero,
+        Matrix.cons_val_one, mul_zero, zero_sub, sub_neg_eq_add, smul_add, smul_neg,
+        Nat.succ_eq_add_one, Nat.reduceAdd, spectralRulerForce, Pi.mul_apply,
+        ← Finset.sum_neg_distrib, eval]
       apply Finset.sum_congr rfl
       intro n _
       ring
+    · simp only [Fin.mk_one, Fin.isValue, vectorStencil, Function.comp_apply, channels,
+        polarizedLayer, Prod.mk_sub_mk, Matrix.sub_cons, Matrix.head_cons, sub_self,
+        Matrix.tail_cons, Matrix.zero_empty, Prod.smul_mk, Matrix.smul_cons, smul_zero,
+        real_smul, ofReal_mul, ofReal_ofNat, Matrix.smul_empty, map_sum,
+        ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst', map_smul,
+        ContinuousLinearMap.proj_apply, Pi.sub_apply, wedge, Matrix.cons_val_zero,
+        Matrix.cons_val, mul_zero, zero_sub, sub_neg_eq_add, smul_add, smul_neg,
+        Nat.succ_eq_add_one, Nat.reduceAdd, spectralRulerForce, Pi.mul_apply,
+        ← Finset.sum_neg_distrib, Matrix.cons_val_one, eval]
+      apply Finset.sum_congr rfl
+      intro n _
+      ring
+    · simp only [Fin.reduceFinMk, Fin.isValue, vectorStencil, Function.comp_apply, channels,
+        polarizedLayer, Prod.mk_sub_mk, Matrix.sub_cons, Matrix.head_cons, sub_self,
+        Matrix.tail_cons, Matrix.zero_empty, Prod.smul_mk, Matrix.smul_cons, smul_zero,
+        real_smul, ofReal_mul, ofReal_ofNat, Matrix.smul_empty, map_sum,
+        ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst', map_smul,
+        ContinuousLinearMap.proj_apply, Pi.sub_apply, wedge, Matrix.cons_val_one,
+        Matrix.cons_val_zero, Matrix.cons_val, mul_zero, Finset.sum_const_zero,
+        Nat.succ_eq_add_one, Nat.reduceAdd, spectralRulerForce, Pi.mul_apply,
+        ← Finset.sum_neg_distrib, eval]
   · funext j
     let eval : SiteVector →L[ℝ] ℂ := (ContinuousLinearMap.proj j).comp
       (ContinuousLinearMap.snd ℝ C3 C3)
     change eval (vectorStencil g (channels ∘ polarizedLayer a b c) i) = _
-    fin_cases j <;> simp [vectorStencil, map_sum, eval, polarizedLayer, channels,
-      spectralRulerForce, Complex.real_smul]
+    fin_cases j
+    · simp only [Fin.zero_eta, Fin.isValue, vectorStencil, Function.comp_apply, channels,
+        polarizedLayer, Prod.mk_sub_mk, Matrix.sub_cons, Matrix.head_cons, sub_self,
+        Matrix.tail_cons, Matrix.zero_empty, Prod.smul_mk, Matrix.smul_cons, smul_zero,
+        real_smul, ofReal_mul, ofReal_ofNat, Matrix.smul_empty, map_sum,
+        ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd',
+        ContinuousLinearMap.proj_apply, Matrix.cons_val_zero, Finset.sum_const_zero,
+        Nat.succ_eq_add_one, Nat.reduceAdd, spectralRulerForce, eval]
+    · simp only [Fin.mk_one, Fin.isValue, vectorStencil, Function.comp_apply, channels,
+        polarizedLayer, Prod.mk_sub_mk, Matrix.sub_cons, Matrix.head_cons, sub_self,
+        Matrix.tail_cons, Matrix.zero_empty, Prod.smul_mk, Matrix.smul_cons, smul_zero,
+        real_smul, ofReal_mul, ofReal_ofNat, Matrix.smul_empty, map_sum,
+        ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd',
+        ContinuousLinearMap.proj_apply, Matrix.cons_val_one, Matrix.cons_val_zero,
+        Nat.succ_eq_add_one, Nat.reduceAdd, spectralRulerForce, eval]
+    · simp only [Fin.reduceFinMk, Fin.isValue, vectorStencil, Function.comp_apply, channels,
+        polarizedLayer, Prod.mk_sub_mk, Matrix.sub_cons, Matrix.head_cons, sub_self,
+        Matrix.tail_cons, Matrix.zero_empty, Prod.smul_mk, Matrix.smul_cons, smul_zero,
+        real_smul, ofReal_mul, ofReal_ofNat, Matrix.smul_empty, map_sum,
+        ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd',
+        ContinuousLinearMap.proj_apply, Matrix.cons_val, Nat.succ_eq_add_one,
+        Nat.reduceAdd, spectralRulerForce, eval]
 
 /-- This sector is invariant for arbitrary spatial profiles, including
 phase and density ripples. Both area products have their native forces. -/
@@ -177,13 +221,15 @@ two input readings and the densities exactly unchanged for every amplitude. -/
 theorem common_chi_phase_ripple_tangent (g : C19Lattice Site) (a b c : Site → ℂ)
     (ξ : Site → ℝ) (i : Site) :
     HasDerivAt (fun t => polarizedPsiForce g a (phaseRipple ξ t*b) (phaseRipple ξ t*c) i)
-      ((star (b i)*phaseLinkTangent g ξ (b*a) i+star (c i)*phaseLinkTangent g ξ (c*a) i)/361) 0 := by
+      ((star (b i) * phaseLinkTangent g ξ (b * a) i +
+          star (c i) * phaseLinkTangent g ξ (c * a) i) / 361) 0 := by
   have he (t : ℝ) : polarizedPsiForce g a (phaseRipple ξ t*b) (phaseRipple ξ t*c) i =
       polarizedPsiForce g a b c i +
         (star (b i)*phaseLinkShift g (phaseRipple ξ t) (b*a) i+
           star (c i)*phaseLinkShift g (phaseRipple ξ t) (c*a) i)/361 := by
     have hu : normSq (phaseRipple ξ t i) = 1 := by
-      rw [normSq_eq_norm_sq, show ‖phaseRipple ξ t i‖ = 1 from Complex.norm_exp_ofReal_mul_I _, one_pow]
+      rw [normSq_eq_norm_sq,
+        show ‖phaseRipple ξ t i‖ = 1 from Complex.norm_exp_ofReal_mul_I _, one_pow]
     linear_combination common_chi_phase_psi_force g a b c (phaseRipple ξ t) i hu
   simp_rw [he]
   exact ((((phase_link_deriv g ξ (b*a) i).const_mul (star (b i))).add
@@ -197,8 +243,8 @@ private theorem spectral_mul_const (g : C19Lattice Site) (a : ℂ) (u : Site →
 
 /-- Exported C19Core declaration: wave_force_scaled. -/
 private theorem wave_force_scaled (g : C19Lattice Site) (u : Site → ℂ) (L : ℝ)
-    (hu : ∀ i, spectralRulerForce g u i = -(L:ℂ)*u i) (a : ℂ) (i : Site) :
-    spectralRulerForce g (fun j => a*u j) i = -(L:ℂ)*(a*u i) := by
+    (hu : ∀ i, spectralRulerForce g u i = -(L : ℂ) * u i) (a : ℂ) (i : Site) :
+    spectralRulerForce g (fun j => a * u j) i = -(L : ℂ) * (a * u i) := by
   rw [spectral_mul_const, hu]
   ring
 
@@ -214,25 +260,24 @@ structure PolarizedRates where
 /-- Exported C19Core declaration: polarizedRates. -/
 def polarizedRates (p b c Lb Lc Db Dc : ℝ) : PolarizedRates :=
   ⟨p+b+c+(b*Db+c*Dc)/361,
-    p+calibrationWell (b+c)+Lb+p*Db/361,
-    p+calibrationWell (b+c)+Lc+p*Dc/361⟩
+    p + calibrationWell (b + c) + Lb + p * Db / 361,
+    p + calibrationWell (b + c) + Lc + p * Dc / 361⟩
 
-set_option linter.flexible false in
 /-- Exported C19Core declaration: polarized_modal_force. -/
 private theorem polarized_modal_force (g : C19Lattice Site) (u v w : Site → ℂ)
     (Lb Lc Db Dc : ℝ) (a b c : ℂ)
     (hu : ∀ i, normSq (u i) = 1) (hv : ∀ i, normSq (v i) = 1) (hw : ∀ i, normSq (w i) = 1)
-    (hb : ∀ i, spectralRulerForce g v i = -(Lb:ℂ)*v i)
-    (hc : ∀ i, spectralRulerForce g w i = -(Lc:ℂ)*w i)
-    (hab : ∀ i, spectralRulerForce g (v*u) i = -(Db:ℂ)*(v*u) i)
-    (hac : ∀ i, spectralRulerForce g (w*u) i = -(Dc:ℂ)*(w*u) i) :
+    (hb : ∀ i, spectralRulerForce g v i = -(Lb : ℂ) * v i)
+    (hc : ∀ i, spectralRulerForce g w i = -(Lc : ℂ) * w i)
+    (hab : ∀ i, spectralRulerForce g (v * u) i = -(Db : ℂ) * (v * u) i)
+    (hac : ∀ i, spectralRulerForce g (w * u) i = -(Dc : ℂ) * (w * u) i) :
     let r := polarizedRates (normSq a) (normSq b) (normSq c) Lb Lc Db Dc
     vectorForce g (polarizedLayer (fun i => a*u i) (fun i => b*v i) (fun i => c*w i)) =
       polarizedLayer (fun i => -(r.psi:ℂ)*(a*u i)) (fun i => -(r.probe:ℂ)*(b*v i))
         (fun i => -(r.reference:ℂ)*(c*w i)) := by
   rw [polarized_vector_force]
   have hprod (b a : ℂ) (v u : Site → ℂ) :
-      ((fun i => b*v i)*(fun i => a*u i)) = fun i => (b*a)*(v*u) i := by
+      ((fun i => b * v i) * (fun i => a * u i)) = fun i => (b * a) * (v * u) i := by
     funext i
     simp only [Pi.mul_apply]
     ring
@@ -241,23 +286,53 @@ private theorem polarized_modal_force (g : C19Lattice Site) (u v w : Site → �
   have hu' : star (u i)*u i=1 := by rw [hnorm, hu]; norm_num
   have hv' : star (v i)*v i=1 := by rw [hnorm, hv]; norm_num
   have hw' : star (w i)*w i=1 := by rw [hnorm, hw]; norm_num
-  have hB := wave_force_scaled g (v*u) Db hab (b*a) i
-  have hC := wave_force_scaled g (w*u) Dc hac (c*a) i
+  have hB := wave_force_scaled g (v * u) Db hab (b * a) i
+  have hC := wave_force_scaled g (w * u) Dc hac (c * a) i
   simp only [Pi.mul_apply] at hB hC
-  apply Prod.ext <;> funext j <;> fin_cases j <;>
-    simp [polarizedLayer, polarizedPsiForce, polarizedChiForce, polarizedRates,
-      hprod, wave_force_scaled g v Lb hb, wave_force_scaled g w Lc hc,
-      normSq_mul, hu, hv, hw, Pi.mul_apply] <;>
-      simp only [starRingEnd_apply]
-  · rw [hB, hC]
+  apply Prod.ext <;> funext j <;> fin_cases j
+  · simp only [polarizedLayer, polarizedPsiForce, normSq_mul, hu, mul_one, hv, hw,
+      star_mul', hprod, Pi.mul_apply,
+      polarizedChiForce, wave_force_scaled g v Lb hb, neg_mul,
+      wave_force_scaled g w Lc hc, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero,
+      polarizedRates]
+    rw [hB, hC]
+    simp only [ofReal_add, ofReal_mul, ofReal_div, ofReal_ofNat]
     linear_combination
-      (-(Db:ℂ)*a*u i/361)*(b*star b*hv'+hnorm b) +
-      (-(Dc:ℂ)*a*u i/361)*(c*star c*hw'+hnorm c)
-  · rw [hB]
-    linear_combination (-(Db:ℂ)*b*v i/361)*(a*star a*hu'+hnorm a)
-  · rw [hC, add_comm (normSq c) (normSq b)]
-    linear_combination (-(Dc:ℂ)*c*w i/361)*(a*star a*hu'+hnorm a)
-
+      (-(Db : ℂ) * a * u i / 361) * (b * star b * hv' + hnorm b) +
+      (-(Dc : ℂ) * a * u i / 361) * (c * star c * hw' + hnorm c)
+  · simp only [polarizedLayer, polarizedPsiForce, normSq_mul, hu, mul_one, hv, hw,
+      star_mul', hprod, Pi.mul_apply,
+      polarizedChiForce, wave_force_scaled g v Lb hb, neg_mul,
+      wave_force_scaled g w Lc hc, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
+      Matrix.cons_val_zero, polarizedRates]
+  · simp only [polarizedLayer, polarizedPsiForce, normSq_mul, hu, mul_one, hv, hw,
+      star_mul', hprod, Pi.mul_apply,
+      polarizedChiForce, wave_force_scaled g v Lb hb, neg_mul,
+      wave_force_scaled g w Lc hc, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val,
+      polarizedRates]
+  · simp only [polarizedLayer, polarizedPsiForce, normSq_mul, hu, mul_one, hv, hw,
+      star_mul', hprod, Pi.mul_apply,
+      polarizedChiForce, wave_force_scaled g v Lb hb, neg_mul,
+      wave_force_scaled g w Lc hc, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero,
+      polarizedRates]
+  · simp only [polarizedLayer, polarizedPsiForce, normSq_mul, hu, mul_one, hv, hw,
+      star_mul', hprod, Pi.mul_apply,
+      polarizedChiForce, wave_force_scaled g v Lb hb, neg_mul,
+      wave_force_scaled g w Lc hc, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
+      Matrix.cons_val_zero, polarizedRates]
+    rw [hB]
+    simp only [ofReal_add, ofReal_mul, ofReal_div, ofReal_ofNat]
+    linear_combination
+      (-(Db : ℂ) * b * v i / 361) * (a * star a * hu' + hnorm a)
+  · simp only [polarizedLayer, polarizedPsiForce, normSq_mul, hu, mul_one, hv, hw,
+      star_mul', hprod, Pi.mul_apply,
+      polarizedChiForce, wave_force_scaled g v Lb hb, neg_mul,
+      wave_force_scaled g w Lc hc, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val,
+      polarizedRates]
+    rw [hC, add_comm (normSq c) (normSq b)]
+    simp only [ofReal_add, ofReal_mul, ofReal_div, ofReal_ofNat]
+    linear_combination
+      (-(Dc : ℂ) * c * w i / 361) * (a * star a * hu' + hnorm a)
 /-- Exported C19Core declaration: polarizedHistory. -/
 def polarizedHistory (u v w : Site → ℂ) (p b c h : ℝ) (r : PolarizedRates) (n : ℕ) : State Site :=
   stateOfLayer (polarizedLayer (fun i => clockAmplitude p h r.psi n*u i)
@@ -267,10 +342,10 @@ def polarizedHistory (u v w : Site → ℂ) (p b c h : ℝ) (r : PolarizedRates)
 theorem polarized_history_exact [Fintype Site] (g : C19Lattice Site) (u v w : Site → ℂ)
     (p b c Lb Lc Db Dc h : ℝ) (hp : 0 ≤ p) (hb' : 0 ≤ b) (hc' : 0 ≤ c)
     (hu : ∀ i, normSq (u i) = 1) (hv : ∀ i, normSq (v i) = 1) (hw : ∀ i, normSq (w i) = 1)
-    (hb : ∀ i, spectralRulerForce g v i = -(Lb:ℂ)*v i)
-    (hc : ∀ i, spectralRulerForce g w i = -(Lc:ℂ)*w i)
-    (hab : ∀ i, spectralRulerForce g (v*u) i = -(Db:ℂ)*(v*u) i)
-    (hac : ∀ i, spectralRulerForce g (w*u) i = -(Dc:ℂ)*(w*u) i)
+    (hb : ∀ i, spectralRulerForce g v i = -(Lb : ℂ) * v i)
+    (hc : ∀ i, spectralRulerForce g w i = -(Lc : ℂ) * w i)
+    (hab : ∀ i, spectralRulerForce g (v * u) i = -(Db : ℂ) * (v * u) i)
+    (hac : ∀ i, spectralRulerForce g (w * u) i = -(Dc : ℂ) * (w * u) i)
     (n : ℕ) (ht : let r := polarizedRates p b c Lb Lc Db Dc
       0 ≤ centeredPhaseRateSq h r.psi ∧ 0 ≤ centeredPhaseRateSq h r.probe ∧
         0 ≤ centeredPhaseRateSq h r.reference) :
@@ -377,15 +452,16 @@ theorem tripled_ruler_rate (θ : ℝ) :
 
 /-- Exported C19Core declaration: refinedTwistedPsi. -/
 def refinedTwistedPsi (p b c x : ℝ) : ℝ :=
-  p+(b+c)+(b*tripledRulerRate x+c*(24*x))/361
+  p + (b + c) + (b * tripledRulerRate x + c * (24 * x)) / 361
 
 /-- Exported C19Core declaration: twistPhaseRate. -/
 def twistPhaseRate (h p b c : ℝ) : ℝ :=
-  relativeClockRate h (p+calibrationWell (b+c)) (p+(b+c)) ((5*b+c)/(4*361))
+  relativeClockRate h (p + calibrationWell (b + c)) (p + (b + c)) ((5 * b + c) / (4 * 361))
 
 /-- Exported C19Core declaration: twist_phase_rate_limit. -/
 theorem twist_phase_rate_limit (h p b c : ℝ) (hh : 0 < h)
-    (hk : 0 < p+calibrationWell (b+c)) (ha : 0 < p+(b+c)) (hb : h^2*(p+(b+c)) < 4) :
+    (hk : 0 < p + calibrationWell (b + c)) (ha : 0 < p + (b + c))
+    (hb : h ^ 2 * (p + (b + c)) < 4) :
     Tendsto (fun x =>
       (centeredPhaseAngle h (refinedTwistedPsi p b c x) -
         centeredPhaseAngle h (twoChiPsiRate p (b+c) b (doubledRulerRate x))) /
@@ -415,7 +491,7 @@ theorem twist_phase_rate_limit (h p b c : ℝ) (hh : 0 < h)
   have hzero : twoChiPsiRate p (b+c) b (doubledRulerRate 0) = p+(b+c) := by
     simp [twoChiPsiRate, doubledRulerRate]
   have hz : refinedTwistedPsi p b c 0 = p+(b+c) := by simp [refinedTwistedPsi, tripledRulerRate]
-  have hr : refinedReference p (b+c) 0 = p+calibrationWell (b+c) := by
+  have hr : refinedReference p (b + c) 0 = p + calibrationWell (b + c) := by
     simp [refinedReference, twoChiReferenceRate]
   have hcont : ContinuousAt (refinedReference p (b+c)) 0 := by
     unfold refinedReference twoChiReferenceRate
@@ -426,18 +502,18 @@ theorem twist_phase_rate_limit (h p b c : ℝ) (hh : 0 < h)
 
 /-- Exported C19Core declaration: twist_phase_rate_positive. -/
 theorem twist_phase_rate_positive (h p b c : ℝ)
-    (hk : 0 < p+calibrationWell (b+c)) (ha : 0 < p+(b+c))
-    (hb : h^2*(p+(b+c)) < 4) (hb' : 0 < b) (hc : 0 ≤ c) :
+    (hk : 0 < p + calibrationWell (b + c)) (ha : 0 < p + (b + c))
+    (hb : h ^ 2 * (p + (b + c)) < 4) (hb' : 0 < b) (hc : 0 ≤ c) :
     0 < twistPhaseRate h p b c := by
   unfold twistPhaseRate relativeClockRate
-  have hk' : 0 < 1-h^2*(p+(b+c))/4 := by linarith
+  have hk' : 0 < 1 - h ^ 2 * (p + (b + c)) / 4 := by linarith
   positivity
 
 /-- The common χ winding leaves a finite Ψ phase difference on the same
 measured chart. Obtaining it does not require an amplifying instability. -/
 theorem measured_twist_at_fixed_time (h p b c T : ℝ) (hh : 0 < h) (hp : 0 ≤ p)
-    (hk : 0 < p+calibrationWell (b+c)) (ha : 0 < p+(b+c))
-    (hb : h^2*(p+(b+c)) < 4) (hT : 0 ≤ T) :
+    (hk : 0 < p + calibrationWell (b + c)) (ha : 0 < p + (b + c))
+    (hb : h ^ 2 * (p + (b + c)) < 4) (hT : 0 ≤ T) :
     ∃ steps : ℕ → ℕ,
       Tendsto (fun j => (steps j : ℝ)*measuredSlowTick h
         (refinedReference p (b+c) (periodicRulerRefinement j)) (periodicRulerRefinement j))
@@ -459,7 +535,7 @@ theorem measured_twist_at_fixed_time (h p b c T : ℝ) (hh : 0 < h) (hp : 0 ≤ 
   have hB : Tendsto (B ∘ x) atTop (𝓝 (p+(b+c))) := by
     have hc : Continuous B := by unfold B refinedTwistedPsi tripledRulerRate; fun_prop
     simpa [B, refinedTwistedPsi, tripledRulerRate] using (hc.tendsto 0).comp hx
-  have hR : Tendsto (R ∘ x) atTop (𝓝 (p+calibrationWell (b+c))) := by
+  have hR : Tendsto (R ∘ x) atTop (𝓝 (p + calibrationWell (b + c))) := by
     have hc : Continuous R := by unfold R refinedReference twoChiReferenceRate; fun_prop
     simpa [R, refinedReference, twoChiReferenceRate] using (hc.tendsto 0).comp hx
   have hAd := (tendsto_const_nhds (x := h^2)).mul hA
@@ -493,8 +569,8 @@ theorem measured_twist_at_fixed_time (h p b c T : ℝ) (hh : 0 < h) (hp : 0 ≤ 
 
 /-- Exported C19Core declaration: phase_pair_separates_at_measured_time. -/
 theorem phase_pair_separates_at_measured_time (h p b c : ℝ) (hh : 0 < h) (hp : 0 < p)
-    (hk : 0 < p+calibrationWell (b+c)) (ha : 0 < p+(b+c))
-    (hb : h^2*(p+(b+c)) < 4) (hb' : 0 < b) (hc : 0 ≤ c) :
+    (hk : 0 < p + calibrationWell (b + c)) (ha : 0 < p + (b + c))
+    (hb : h ^ 2 * (p + (b + c)) < 4) (hb' : 0 < b) (hc : 0 ≤ c) :
     ∃ T > 0, ∃ steps : ℕ → ℕ,
       Tendsto (fun j => (steps j : ℝ)*measuredSlowTick h
         (refinedReference p (b+c) (periodicRulerRefinement j)) (periodicRulerRefinement j))
@@ -535,7 +611,8 @@ theorem phase_closure_witness_histories (N : ℕ) [NeZero N] (n : ℕ) :
     all_goals
       apply hs <;> norm_num [twoChiPsiRate, twoChiProbeRate, twoChiReferenceRate, calibrationWell]
       all_goals linarith
-  · refine twisted_chi_history_exact N 4 64 192 (1/64) (by norm_num) (by norm_num) (by norm_num) n ?_
+  · refine twisted_chi_history_exact N 4 64 192 (1 / 64)
+      (by norm_num) (by norm_num) (by norm_num) n ?_
     dsimp only
     refine ⟨hs _ ?_ ?_, hs _ ?_ ?_, hs _ ?_ ?_⟩
     all_goals (norm_num [twistedRates, polarizedRates, calibrationWell]; linarith)
