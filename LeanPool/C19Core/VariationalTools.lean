@@ -56,9 +56,8 @@ end Stage1Native
 namespace Stage1Native
 
 theorem c19_weight_positive (neighbor : C19Neighbor) :
-    0 < c19Weight neighbor := by
-  unfold c19Weight
-  split <;> norm_num
+    0 < c19Weight neighbor :=
+  LeanDirac.c19_weight_positive neighbor
 
 /-- Weighted directed bond determined by a C19 site and direction. -/
 def c19Bond (geometry : C19Lattice Site) (edge : C19Edge Site) : Bond Site where

@@ -9,13 +9,12 @@ module
 
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.IntervalCases
+public import LeanPool.C19Core.C19Geometry
 
 /-! Native V3.7 starting action for the static weak-field derivation.
 The sums use directed C19 incidences, including both ends of each physical bond.
 The native field and cubical definitions retain the conventions of the checked
-research action. This module uses only Lean and Mathlib.
+research action and share the C19 stencil with the Dirac development.
 
 The offsets, reverse-direction identity, and periodic geometry originate in
 G. D. Partin's earlier [Dirac geometry formalization][dirac-geometry].
@@ -70,41 +69,19 @@ abbrev C19Neighbor := Fin 18
 
 /-- Signed integer displacement along an axis for a C19 direction. -/
 def c19Coord (axis : Fin 3) (neighbor : C19Neighbor) : ℤ :=
-  match neighbor.val, axis.val with
-  | 0, 0 => 1 | 1, 0 => -1 | 2, 1 => 1 | 3, 1 => -1
-  | 4, 2 => 1 | 5, 2 => -1
-  | 6, 0 => -1 | 6, 1 => -1
-  | 7, 0 => -1 | 7, 1 => 1
-  | 8, 0 => 1 | 8, 1 => -1
-  | 9, 0 => 1 | 9, 1 => 1
-  | 10, 0 => -1 | 10, 2 => -1
-  | 11, 0 => -1 | 11, 2 => 1
-  | 12, 0 => 1 | 12, 2 => -1
-  | 13, 0 => 1 | 13, 2 => 1
-  | 14, 1 => -1 | 14, 2 => -1
-  | 15, 1 => -1 | 15, 2 => 1
-  | 16, 1 => 1 | 16, 2 => -1
-  | 17, 1 => 1 | 17, 2 => 1
-  | _, _ => 0
+  LeanDirac.c19Coord axis neighbor
 
 /-- Weight of a C19 direction, two for faces and one for edges. -/
 def c19Weight (neighbor : C19Neighbor) : ℝ :=
-  if neighbor.val < 6 then 2 else 1
+  LeanDirac.c19Weight neighbor
 
 /-- Index of the oppositely oriented C19 direction. -/
 def c19Reverse (neighbor : C19Neighbor) : C19Neighbor :=
-  ⟨match neighbor.val with
-    | 0 => 1 | 1 => 0 | 2 => 3 | 3 => 2 | 4 => 5 | 5 => 4
-    | 6 => 9 | 7 => 8 | 8 => 7 | 9 => 6
-    | 10 => 13 | 11 => 12 | 12 => 11 | 13 => 10
-    | 14 => 17 | 15 => 16 | 16 => 15 | _ => 14,
-    by
-      have h := neighbor.isLt
-      interval_cases neighbor.val <;> decide⟩
+  LeanDirac.c19Reverse neighbor
 
 theorem c19_reverse_coord (axis : Fin 3) (neighbor : C19Neighbor) :
-    c19Coord axis (c19Reverse neighbor) = -c19Coord axis neighbor := by
-  fin_cases axis <;> fin_cases neighbor <;> rfl
+    c19Coord axis (c19Reverse neighbor) = -c19Coord axis neighbor :=
+  LeanDirac.c19_reverse_coord axis neighbor
 
 /-- Neighbor map with the reverse-direction law for each site and bond. -/
 structure C19Lattice (Site : Type) where
@@ -122,14 +99,13 @@ abbrev PeriodicCubicSite (L : ℕ) := Fin 3 → ZMod L
 /-- Neighbor obtained by adding the C19 offset in periodic coordinates. -/
 def periodicC19Neighbor (L : ℕ) (site : PeriodicCubicSite L)
     (neighbor : C19Neighbor) : PeriodicCubicSite L :=
-  fun axis => site axis + (c19Coord axis neighbor : ℤ)
+  LeanDirac.periodicC19Neighbor L site neighbor
 
 theorem periodic_c19_neighbor_reverse (L : ℕ)
     (site : PeriodicCubicSite L) (neighbor : C19Neighbor) :
     periodicC19Neighbor L (periodicC19Neighbor L site neighbor)
-      (c19Reverse neighbor) = site := by
-  funext axis
-  simp [periodicC19Neighbor, c19_reverse_coord]
+      (c19Reverse neighbor) = site :=
+  LeanDirac.periodic_c19_neighbor_reverse L site neighbor
 
 /-- Reciprocal C19 geometry of a periodic cubic box. -/
 def periodicC19Geometry (L : ℕ) : C19Lattice (PeriodicCubicSite L) where
