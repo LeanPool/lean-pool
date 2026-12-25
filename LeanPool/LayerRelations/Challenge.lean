@@ -6,14 +6,15 @@ Authors: Ranbaixin
 module
 
 public import LeanPool.LayerRelations.LayerAlgorithm
+public import LeanPool.LayerRelations.WidthTheorems
 meta import LeanPoolLinters.Challenge
 
 /-!
-# Repetitions and computation of labelled block relations
+# Labelled block relations and exact-length output agreement
 
-The first three exercises classify repetitions and realize permutation orders. The remaining
-four link literal substitutions to finite tables, solve for the first repetition, bound the
-number and size of oracle queries, and characterize minimality by a finite test.
+Seven exercises concern uniform substitutions, their repetition parameters and the finite
+solver. Five further exercises use a connected family of edges in a state machine to bound the
+onset and test periods.
 -/
 
 challenge_pair
@@ -76,4 +77,49 @@ public theorem problem_at_certificate_iff :
       (1 ≤ s → NP13.At φ h (s - 1) ≠ NP13.At φ h (s - 1 + P)) ∧
       ∀ p : ℕ, Nat.Prime p → p ∣ P → NP13.At φ h s ≠ NP13.At φ h (s + P / p)) ↔
     (0 < P ∧ ∀ i e : ℕ, 0 < e → (NP13.At φ h i = NP13.At φ h (i + e) ↔ s ≤ i ∧ P ∣ e)) :=
+  sorry
+
+open LengthRows
+
+public theorem problem_uniform_shift :
+    ∀ {Q A E C : Type} {step : Q → A → Q} {l r : E → Q} {pick : E → A} {next : E → E}
+      (_finiteE : Fintype E) [Nonempty E] [Fintype Q]
+      (_tr : Follows step l r pick next) (_sp : Spans l r) (s : ℕ),
+    ∃ p : ℕ, s < p ∧ ∀ (f : Q → C) n, Fintype.card Q - 2 ≤ n →
+      ∀ x y, MatchRows step f n x y ↔ MatchRows step f (n + p) x y :=
+  sorry
+
+public theorem problem_onset_bound :
+    ∀ {Q A E C : Type} {step : Q → A → Q} {l r : E → Q} {pick : E → A} {next : E → E}
+      (_finiteE : Fintype E) [Nonempty E] [Fintype Q]
+      (_tr : Follows step l r pick next) (_sp : Spans l r) (f : Q → C) (s d : ℕ)
+      (_per : ∀ j, s ≤ j → ∀ x y, MatchRows step f j x y ↔ MatchRows step f (j + d) x y)
+      (n : ℕ) (_hn : Fintype.card Q - 2 ≤ n) (x y : Q),
+    MatchRows step f n x y ↔ MatchRows step f (n + d) x y :=
+  sorry
+
+public theorem problem_tight :
+    ∀ (k : ℕ),
+    ∃ (t : Fin (k + 3) → Bool → Fin (k + 3)) (b : Fin (k + 3) → Bool)
+      (u v : Fin (k + 2) → Fin (k + 3)) (a : Fin (k + 2) → Bool)
+      (g : Fin (k + 2) → Fin (k + 2)),
+      Spans u v ∧ Follows t u v a g ∧ t 0 false = 0 ∧
+      (∀ x, ∃ w : List Bool, w.foldl t 0 = x) ∧
+      (∀ x y, x ≠ y → ∃ w, eval t b x w ≠ eval t b y w) ∧
+      ∀ n d : ℕ, 0 < d →
+        ((∀ x y, MatchRows t b n x y ↔ MatchRows t b (n + d) x y) ↔ k + 1 ≤ n) :=
+  sorry
+
+public theorem problem_cyclic_test :
+    ∀ {Q A E : Type} {step : Q → A → Q} {l r : E → Q} {pick : E → A} {next : E → E}
+      (_tr : Follows step l r pick next) (_sp : Spans l r)
+      {N : ℕ} (_pos : 0 < N) (_cycle : ∀ e, hop next N e = e) (o : Q → Bool) (d : ℕ),
+    Period step o d ↔ ∀ e, Calm o l r e ↔ Calm o l r (hop next d e) :=
+  sorry
+
+public theorem problem_period_120 :
+    ∃ (t : Fin 14 → Bool → Fin 14) (b : Fin 14 → Bool) (q : Fin 14),
+      t q false = q ∧ (∀ x, ∃ w : List Bool, w.foldl t q = x) ∧
+      (∀ x y, x ≠ y → ∃ w, eval t b x w ≠ eval t b y w) ∧
+      ∀ d : ℕ, Period t b d ↔ 120 ∣ d :=
   sorry
