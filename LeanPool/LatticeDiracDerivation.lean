@@ -75,7 +75,9 @@ public import LeanPool.LatticeDiracDerivation.Gauge.Source
 public import LeanPool.LatticeDiracDerivation.Gauge.Split
 public import LeanPool.LatticeDiracDerivation.Gauge.SquareEnergy
 public import LeanPool.LatticeDiracDerivation.Gauge.TimeCharge
+public import LeanPool.LatticeDiracDerivation.Gauge.OperationalCharge
 public import LeanPool.LatticeDiracDerivation.Metric.OpticalBridge
+public import LeanPool.LatticeDiracDerivation.Metric.OperationalBridge
 public import LeanPool.LatticeDiracDerivation.RealToComplexSpinor
 public import LeanPool.LatticeDiracDerivation.FieldBridge
 public import LeanPool.LatticeDiracDerivation.SpectralTails
@@ -86,7 +88,7 @@ public import LeanPool.LatticeDiracDerivation.Metric.Synchronization
 /-!
 # Free linearized Dirac sector from a reciprocal C19 lattice action
 
-Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/3dea633b9ffa47e35a7635211b951ea493977ada
+Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/50fb939b16d7092fdbeb38a9e9671ecf05ca2ff2
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanDirac.complete_dirac_derivation`,
@@ -109,13 +111,18 @@ Main declarations: `LeanDirac.complete_dirac_derivation`,
   `LeanGauge.plane_preserved`, `LeanGauge.rank_bound`, `LeanGauge.Axial.native_density_limit`,
   `LeanGauge.Face.ampere`, `LeanGauge.Face.source_without_matter`, `LeanGauge.Matter.continuity`,
   `LeanGauge.Matter.neutral_mismatch`, `LeanGauge.Matter.mismatch_exists`,
-  `LeanGauge.Matter.paired_obstruction`, `LeanMetric.LocalTensor.opticalMetric`,
-  `LeanMetric.LocalTensor.rotatingBackground`, `LeanMetric.LocalTensor.realized`,
-  `LeanMetric.LocalTensor.speedLimit`, `LeanMetric.LocalTensor.vacuumLimit`,
-  `LeanDirac.positive_packet_convergence`, `LeanMetric.Timing.c19_radar`
+  `LeanGauge.Matter.paired_obstruction`, `LeanGauge.Matter.regional_balance`,
+  `LeanGauge.Matter.closed_detector_balance`, `LeanGauge.Matter.zero_readout_has_zero_boundary`,
+  `LeanMetric.LocalTensor.opticalMetric`, `LeanMetric.LocalTensor.rotatingBackground`,
+  `LeanMetric.LocalTensor.realized`, `LeanMetric.LocalTensor.speedLimit`,
+  `LeanMetric.LocalTensor.vacuumLimit`, `LeanDirac.positive_packet_convergence`,
+  `LeanMetric.Timing.c19_radar`, `LeanMetric.operational_metric_tensor_eq`,
+  `LeanMetric.operational_metric_signature`, `LeanMetric.Echo.clock_return`,
+  `LeanMetric.Echo.twoLegs`
 Tags: mathematical-physics, dirac-operator, clifford-algebra, lattice, fourier-analysis
 MSC: 81Q05, 15A66, 65M06, 81R20
 -/
+
 
 /-
 Upstream license for the imported material

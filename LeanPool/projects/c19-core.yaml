@@ -42,7 +42,7 @@ main_results:
 - declaration: C19Core.CoarseGraining.full_spatial_consistency
   informal: Smooth spatial profiles have a bounded C19 vector truncation error.
 - declaration: C19Core.CoarseGraining.full_vector_convergence
-  informal: The vector coarse-graining error has an explicit refinement-rate bound under the stated smoothness hypotheses.
+  informal: For a finite horizon, initially matching native and reference layers, bounded reference amplitudes, channel-Taylor residual bounds, and a centered stability slack, the vector coarse-graining error has the stated explicit refinement-rate bound.
 - declaration: C19Core.CoarseGraining.polarized_native_step_derivative
   informal: The polarized sector's native centered step admits the proved amplitude tangent.
 - declaration: C19Core.CoarseGraining.twoChi_vector_force

@@ -71,15 +71,21 @@ public import LeanPool.C19Core.V37Substrate
 public import LeanPool.C19Core.Reversal
 
 /-!
-# Reciprocal C19 lattice action and first variation
+# Reciprocal lattice action and native coarse-graining
 
 Source: url:https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae
 Authors: G. D. Partin
 Status: verified
-Main declarations: `LeanDirac.substrate_action`, `LeanDirac.substrate_action_variation`
-Tags: mathematical-physics, lattice, first-variation, difference-equations
+Main declarations: `LeanDirac.substrate_action`, `LeanDirac.substrate_action_variation`,
+  `C19Core.CoarseGraining.native_vector_force`, `C19Core.CoarseGraining.native_vector_step`,
+  `C19Core.CoarseGraining.full_spatial_consistency`,
+  `C19Core.CoarseGraining.full_vector_convergence`,
+  `C19Core.CoarseGraining.polarized_native_step_derivative`,
+  `C19Core.CoarseGraining.twoChi_vector_force`
+Tags: lattice-field-theory, reciprocal-action, cubic-lattice, coarse-graining, discrete-dynamics
 MSC: 39A12, 49J40, 65M06
 -/
+
 
 /-
 Upstream license for the imported material

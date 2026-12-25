@@ -33,8 +33,7 @@ main_results:
   informal: The native clock deficit of a positive-radius solid ball converges on refinement
     and its far-field coefficient is proportional to the measured first-order mass.
 - declaration: LeanEinstein.Stage2.measuredWeakSourceResponse
-  informal: The packaged measured weak-source response exposes the coefficient and positivity
-    assumptions needed by downstream observer comparisons without importing a motion law.
+  informal: Packages the exact energy and clock derivatives of the finite weak-source readout together with its far-field inverse-distance limit; it is a first-order clock response and does not derive two-body motion.
 tags:
 - mathematical-physics
 - discrete-green-function

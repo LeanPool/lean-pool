@@ -162,6 +162,28 @@ theorem normSq_one_sub_exp_I (angle : ℝ) :
 def c19QuadraticSymbol (momentum : LatticeMomentum) : ℝ :=
   12 * (momentum 0 ^ 2 + momentum 1 ^ 2 + momentum 2 ^ 2)
 
+/-! The positive native-mass tangent branch used by the Dirac spectral readout. -/
+/-- The square-root dispersion energy for a C19 tangent mode. -/
+def tangentEnergy (k : LatticeMomentum) := Real.sqrt (19 ^ 2 + c19QuadraticSymbol k)
+
+theorem tangent_square (k : LatticeMomentum) :
+    tangentEnergy k ^ 2 = 19 ^ 2 + c19QuadraticSymbol k := by
+  apply Real.sq_sqrt
+  unfold c19QuadraticSymbol
+  positivity
+
+theorem tangent_square_continuum (k : LatticeMomentum) :
+    tangentEnergy k ^ 2 = chi0 ^ 2 + (c19ContinuumSpeed * k 0) ^ 2 +
+      (c19ContinuumSpeed * k 1) ^ 2 + (c19ContinuumSpeed * k 2) ^ 2 := by
+  rw [tangent_square, chi0, c19QuadraticSymbol, mul_pow, mul_pow, mul_pow,
+    c19_continuum_speed_square]
+  ring
+
+theorem tangent_lower (k : LatticeMomentum) : 19 ≤ tangentEnergy k := by
+  have hn : 0 ≤ tangentEnergy k := Real.sqrt_nonneg _
+  have hp : 0 ≤ c19QuadraticSymbol k := by unfold c19QuadraticSymbol; positivity
+  nlinarith [tangent_square k]
+
 /-- Contract the C19 phase with one stencil coordinate using the isotropic moment. -/
 theorem c19_linear_axis_moment
     (momentum : LatticeMomentum) (axis : Fin 3) :
@@ -292,7 +314,7 @@ theorem c19_phase_angle_abs_le_two_mul
     _ = 2 * radius := by ring
 
 theorem cosine_phase_error_bound
-    (angle radius : ℝ) (_hradius : 0 ≤ radius)
+    (angle radius : ℝ)
     (hangle : |angle| ≤ 2 * radius) (hsmall : 2 * radius ≤ 1) :
     |2 * (1 - Real.cos angle) - angle ^ 2| ≤ (5/3 : ℝ) * radius ^ 4 := by
   have hunit : |angle| ≤ 1 := hangle.trans hsmall
@@ -329,7 +351,7 @@ theorem c19_spatial_remainder_bound
       rw [abs_mul, abs_of_pos (c19_weight_positive direction)]
       exact mul_le_mul_of_nonneg_left
         (cosine_phase_error_bound
-          (c19PhaseAngle momentum direction) radius hradius
+          (c19PhaseAngle momentum direction) radius
           (c19_phase_angle_abs_le_two_mul momentum radius hradius
             hmomentum direction) hsmall)
         (le_of_lt (c19_weight_positive direction))

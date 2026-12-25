@@ -5,8 +5,8 @@ Authors: G. D. Partin
 -/
 
 /-
-Downstream LeanPool port of gpartin/C19Core at commit
-08d4e14fc0b26857a08f631224cb58794a5abeae. The upstream C19Core source is
+Downstream LeanPool port of gpartin/LeanGaugeDerivation at commit
+d4588bbd5d59dfad40c7aecd80d2cc08ba37213f. The upstream source is
 MIT-licensed; its attribution is retained in the repository notices.
 -/
 module

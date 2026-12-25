@@ -96,8 +96,6 @@ main_declarations:
 - LeanMetric.operational_metric_signature
 - LeanMetric.Echo.clock_return
 - LeanMetric.Echo.twoLegs
-- LeanEinstein.Stage2.measuredWeakSourceResponse
-- LeanEinstein.Wave.prepared_balance_polarization
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: Packages the production chain from the substrate action and its derived first variation
@@ -227,7 +225,7 @@ main_results:
 - declaration: LeanGauge.Matter.closed_detector_balance
   informal: A closed finite detector conserves the phase charge measured by the native centered update.
 - declaration: LeanGauge.Matter.zero_readout_has_zero_boundary
-  informal: A zero regional phase readout has zero boundary flux under the stated native state.
+  informal: If the native outward flux is pointwise zero at every site in the declared finite region, the regional boundary-flux sum is zero; a zero charge readout alone is not the premise.
 - declaration: LeanMetric.LocalTensor.opticalMetric
   informal: For aligned nonzero amplitudes r and p, the transverse action polynomial has roots 0 <
     l < 1 < f. With x = r²/361, the prescribed radius clock and isotropic outer cone determine the
@@ -268,10 +266,6 @@ main_results:
   informal: The finite C19 return construction produces a local return clock on the same trajectory as the material clock.
 - declaration: LeanMetric.Echo.twoLegs
   informal: The return path decomposes into two directed C19 legs with the declared neighbor geometry.
-- declaration: LeanEinstein.Stage2.measuredWeakSourceResponse
-  informal: The packaged measured weak-source response exposes the coefficient and positivity assumptions needed by downstream observer comparisons without importing a motion law.
-- declaration: LeanEinstein.Wave.prepared_balance_polarization
-  informal: One prepared transverse carrier packages radiation, energy-momentum balance, stress traction, and polarization handedness without adding a Maxwell state.
 tags:
 - mathematical-physics
 - dirac-operator

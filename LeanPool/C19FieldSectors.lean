@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-
-
 /- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
 module
 
@@ -18,14 +16,15 @@ public import LeanPool.C19FieldSectors.Stage2.MeasuredBalance
 /-!
 # Clock Green function and inverse-distance response on C19
 
-Source: url:https://github.com/gpartin/LeanGravityDerivation/tree/f0f80f90db31815833df1a8eba88ffd6688c6ac7
+Source: url:https://github.com/gpartin/LeanGravityDerivation/tree/52589ede1eba48c1dfff09ede11b4b1c09073dc7
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.clock_from_measured_energy`,
-  `LeanEinstein.Stage2.massive_ball_clock`
+  `LeanEinstein.Stage2.massive_ball_clock`, `LeanEinstein.Stage2.measuredWeakSourceResponse`
 Tags: mathematical-physics, discrete-green-function, discrete-laplacian, continuum-limit
 MSC: 39A12, 35J08
 -/
+
 
 /-
 Upstream license for the imported material

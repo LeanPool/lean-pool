@@ -113,6 +113,13 @@ def reverseC19Edge (geometry : C19Lattice Site)
     (edge : C19Edge Site) : C19Edge Site :=
   (geometry.neighbor edge.1 edge.2, c19Reverse edge.2)
 
+/-! The directed-edge reversal is an involutive permutation. -/
+/-- The permutation induced by reversing every directed C19 edge. -/
+def c19EdgeReverseEquiv (geometry : C19Lattice Site) : Equiv.Perm (C19Edge Site) :=
+  Function.Involutive.toPerm (reverseC19Edge geometry) (by
+    rintro ⟨site, direction⟩
+    simp [reverseC19Edge, geometry.neighbor_reverse, c19_reverse_involutive])
+
 theorem c19_reverse_bond_source (geometry : C19Lattice Site)
     (edge : C19Edge Site) :
     (c19Bond geometry (reverseC19Edge geometry edge)).source =

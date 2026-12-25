@@ -146,8 +146,6 @@ status:
   - declaration: LeanGauge.Matter.regional_balance
   - declaration: LeanGauge.Matter.closed_detector_balance
   - declaration: LeanGauge.Matter.zero_readout_has_zero_boundary
-  - declaration: LeanEinstein.Stage2.measuredWeakSourceResponse
-  - declaration: LeanEinstein.Wave.prepared_balance_polarization
 automation:
   methods:
   - method: other
