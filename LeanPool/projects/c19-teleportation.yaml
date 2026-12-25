@@ -1,0 +1,70 @@
+slug: c19-teleportation
+title: Teleportation algebra from cubical Bell readouts
+summary: A nonzero alternating record from one freely evolving C19 history supplies a normalized
+  pair. Four one-sided cubical rotations give a complete orthonormal basis. Contracting a spin input
+  with this basis gives four equal weights. A two-bit label suffices for exact recovery and one bit
+  cannot recover even the input line for all nonzero columns. Without the label the receiver matrix
+  is independent of a normalized input. Conditional rotations preserve arbitrary finite reference
+  correlations. The results concern joint coefficients and specified protocol operations. They do
+  not establish physical measurement outcomes or a communication mechanism.
+branch: mathematical physics
+entry_module: LeanPool.C19Teleportation
+authors:
+- G. D. Partin
+source:
+  title: LeanTeleportationDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanTeleportationDerivation/tree/2ce5cec9443dea9d4963b02dd38afdae9751f388
+  github_repo: gpartin/LeanTeleportationDerivation
+  commit: 2ce5cec9443dea9d4963b02dd38afdae9751f388
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local
+  port.
+main_declarations:
+- C19Teleportation.orthonormal
+- C19Teleportation.decomposition
+- C19Teleportation.recoverable_iff
+- C19Teleportation.exact_recovery
+- C19Teleportation.line_capacity
+- C19Teleportation.decoupling
+- C19Teleportation.reference_channel
+- C19Teleportation.teleportation
+- C19Teleportation.native_channel
+- C19Teleportation.example_launch
+main_results:
+- declaration: C19Teleportation.orthonormal
+  informal: The four one-sided rotations of a normalized alternating pair are orthonormal.
+- declaration: C19Teleportation.decomposition
+  informal: The three-spin array expands in the four alternatives with the computed signs and relative
+    phases.
+- declaration: C19Teleportation.recoverable_iff
+  informal: For a nonzero analysis scale, the unturned contraction is injective exactly when the
+    resource determinant is nonzero.
+- declaration: C19Teleportation.exact_recovery
+  informal: Independent phases for the analyzer and the pair leave only a removable common phase.
+- declaration: C19Teleportation.line_capacity
+  informal: Any deterministic classical label permitting recovery of the complex line for every nonzero
+    input requires at least four values.
+- declaration: C19Teleportation.decoupling
+  informal: Without the label the joint reference and receiver matrix factors as the reference marginal
+    times a maximally mixed spin.
+- declaration: C19Teleportation.reference_channel
+  informal: Label-controlled correction preserves every entry of the joint matrix with a finite reference.
+- declaration: C19Teleportation.teleportation
+  informal: One freely evolving unequal-energy launch gives the pair and the analyzer, quarter weights,
+    exact recovery and an input-independent unread receiver for unit inputs.
+- declaration: C19Teleportation.native_channel
+  informal: The same history yields reference decoupling, recovery, entanglement swapping at the
+    coefficient level and a strict one-bit obstruction.
+- declaration: C19Teleportation.example_launch
+  informal: Explicit momenta at any positive scale and positive time step realize exact reconstruction.
+tags:
+- mathematical-physics
+- quantum-information
+- teleportation
+msc:
+- 81P45
+- 81P40
