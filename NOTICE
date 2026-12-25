@@ -421,6 +421,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/OrderMaintenance          https://github.com/dfirsov/order_maintenance
   LeanPool/OrderPQ                   https://github.com/wupr/order-p-q
   LeanPool/OrdinaryChowla            https://github.com/Vlado-V/ordinary-chowla
+  LeanPool/OrdinaryKramers           https://github.com/VanGogh7777/c110-lean
   LeanPool/OrthogonalitySpaces       https://github.com/Commutator-IO/GrothendieckArchivesProofs
   LeanPool/PDL                       https://github.com/m4lvin/lean4-pdl
   LeanPool/PFR                       https://github.com/teorth/pfr
@@ -601,8 +602,10 @@ MIT permission notice that follows them.
   LeanPool/Brouwer                   https://github.com/math-xmum/Brouwer
       Copyright (c) 2025 Math_XMUM
 
+  LeanPool/C19Bell                   https://github.com/gpartin/LeanBellDerivation
   LeanPool/C19Born                   https://github.com/gpartin/LeanBornRuleDerivation
   LeanPool/C19ClockBias              https://github.com/gpartin/LeanDarkMatterDerivation
+  LeanPool/C19Exclusion              https://github.com/gpartin/LeanBellDerivation
   LeanPool/C19FieldSectors           https://github.com/gpartin/LeanGravityDerivation
   LeanPool/C19FreeWaveLorentz        https://github.com/gpartin/LeanLorentzInvariance
   LeanPool/C19Heisenberg             https://github.com/gpartin/leanheisenbergderivation
@@ -648,6 +651,7 @@ MIT permission notice that follows them.
                                      https://github.com/long-mathematics/gaussian-moments-counterexamples
   LeanPool/Gieseking                 https://github.com/Guilhermefds/gieseking-lean
   LeanPool/GinibrePoincare           https://github.com/djalilchafai/ginibre-poincare
+  LeanPool/GlobalPhaseNoether        https://github.com/gpartin/LeanNoetherDerivation
   LeanPool/GrahamLPT                 https://github.com/JD-Jones-ASES/graham-lpt-lean
   LeanPool/HSDInteriorPointLP        https://github.com/makoto-yamashita/proof-on-a-homogeneous-self-dual-interior-point-method-for-linear-programming
   LeanPool/HersteinJordan            https://github.com/stalex444/herstein-jordan-homomorphisms
@@ -669,6 +673,7 @@ MIT permission notice that follows them.
   LeanPool/MaximumMatching           https://github.com/ziyang-theory/maximum_matching
   LeanPool/MoebiusSymmetry           https://github.com/carlok/moebius-symmetry-curves-lean
   LeanPool/NaslundCounterexample     https://github.com/JD-Jones-ASES/ns-lean
+  LeanPool/NestedOA                  https://github.com/matthewfongappdev-lgtm/nested-oa-binary-subarrays
   LeanPool/Nivat                     https://github.com/boonsuan/nivat
   LeanPool/PCFTheory                 https://github.com/YnirPaz/PCF-Theory
       The upstream MIT LICENSE file contains no copyright line; the repository
