@@ -36,6 +36,7 @@ def nativePairStep (h : ℝ) (bond : Edge → Bond Site)
     (layers : State Site × State Site) : State Site × State Site :=
   (layers.2, LeanGauge.advance h bond layers.1 layers.2)
 
+/-- Repeated native two-layer updates from the two committed initial layers. -/
 def nativeRunPair (h : ℝ) (bond : Edge → Bond Site)
     (old now : State Site) : ℕ → State Site × State Site
   | 0 => (old, now)
