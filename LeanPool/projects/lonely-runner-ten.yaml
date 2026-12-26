@@ -1,0 +1,65 @@
+slug: lonely-runner-ten
+title: The lonely runner conjecture up to ten runners
+summary: >-
+  Proves the lonely runner bound for at most ten runners, including the stationary
+  runner. The development formalizes both the positive-integer speed formulation
+  and the signed-speed formulation on the unit circle. It uses lattice covolume
+  bounds, tight-orbit arguments, and kernel-checked finite certificates.
+branch: combinatorics and number theory
+entry_module: LeanPool.LonelyRunnerTen
+authors:
+  - David H. Silver
+source:
+  title: Nine and ten lonely runners
+  authors:
+    - Tanupat Trakulthongchai
+  doi: 10.37236/14972
+  url: https://github.com/silverdavi/lonely-runner-ten-palomar/tree/13c844837c432cf6f706e4e501d9ff5ccc16113f
+  github_repo: silverdavi/lonely-runner-ten-palomar
+  commit: 13c844837c432cf6f706e4e501d9ff5ccc16113f
+  announcement_url: https://github.com/silverdavi/lonely-runner/releases/tag/v3.0.0
+  announcement_date: '2026-12-19T14:38:15Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: >-
+  David H. Silver supervised the AI agents that generated the Lean and C++ code.
+  The Lean certificate checker and proof modules are attributed to Silver.
+  The signed-speed statement also credits the Formal Conjectures authors.
+main_declarations:
+  - LonelyRunner.lrc_five
+  - LonelyRunner.lrc_six
+  - LonelyRunner.lrc_seven
+  - LonelyRunner.lrc_eight
+  - LonelyRunner.lrc_nine
+  - LonelyRunner.hypH_ten
+  - LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_five_runners
+  - LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_ten_runners
+main_results:
+  - declaration: LonelyRunner.lrc_five
+    informal: The lonely runner bound holds for five distinct positive integer speeds.
+  - declaration: LonelyRunner.lrc_six
+    informal: The lonely runner bound holds for six distinct positive integer speeds.
+  - declaration: LonelyRunner.lrc_seven
+    informal: The lonely runner bound holds for seven distinct positive integer speeds.
+  - declaration: LonelyRunner.lrc_eight
+    informal: The lonely runner bound holds for eight distinct positive integer speeds.
+  - declaration: LonelyRunner.lrc_nine
+    informal: The lonely runner bound holds for nine distinct positive integer speeds.
+  - declaration: LonelyRunner.hypH_ten
+    informal: The bound holds simultaneously for every number of moving runners below ten.
+  - declaration: LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_five_runners
+    informal: >-
+      With one to four moving runners of distinct nonzero signed integer speeds, the
+      loneliness gap on the unit circle is at least one over the total number of runners.
+  - declaration: LonelyRunnerConjecture.lonely_runner_conjecture.variants.up_to_ten_runners
+    informal: >-
+      With one to nine moving runners of distinct nonzero signed integer speeds, the
+      loneliness gap on the unit circle is at least one over the total number of runners.
+tags:
+  - lonely-runner
+  - diophantine-approximation
+  - finite-certificates
+msc:
+  - 11J13
+  - 05D10
