@@ -72,7 +72,7 @@ theorem exists_extended_projection_equation_degree_le
     (d : ℕ) (hdimdeg : HasProjectiveDimensionDegree I m d) :
     ∃ f : MvPolynomial (Fin (m + 2)) K, Irreducible f ∧
       0 < f.totalDegree ∧ f.totalDegree ≤ d ∧
-      RingHom.ker (projectionCoordinateMap I l) = Ideal.span {f} :=
+      RingHom.ker (projectionCoordinateMap I l).toRingHom = Ideal.span {f} :=
   exists_hypersurface_projection_equation_degree_le I l hl d hdimdeg (fun i => X i.succ)
     (fun _ => by simp) (algebraicIndependent_projectionCoordinateMap_X_succ I l hinj)
 
@@ -95,7 +95,7 @@ theorem exists_homogeneous_extended_projection_equation
     (d : ℕ) (hdimdeg : HasProjectiveDimensionDegree I m d) :
     ∃ f : MvPolynomial (Fin (m + 2)) K,
       Irreducible f ∧ f.IsHomogeneous d ∧ f.totalDegree = d ∧ 0 < d ∧
-      RingHom.ker (projectionCoordinateMap I l) = Ideal.span {f} := by
+      RingHom.ker (projectionCoordinateMap I l).toRingHom = Ideal.span {f} := by
   obtain ⟨f, hf, hfpos, _, hker⟩ := exists_extended_projection_equation_degree_le I l
     (fun i => (hl i).totalDegree_le) hinj d hdimdeg
   have hlead := homogeneous_finite_birational_projection_leadingCoeff_eq (F := F) I hI l hl

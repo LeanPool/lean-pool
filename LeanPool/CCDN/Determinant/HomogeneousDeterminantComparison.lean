@@ -114,8 +114,16 @@ theorem homogeneous_no_auxiliary_comparison {n d M t : ℕ}
     exists_small_homogeneous_vanishing_polynomial f hf hf0 hdM points hzero
   have hr := integer_homogeneous_evaluation_rank_eq f hf hf0 hdM points hzero hrel
   have he : ((evaluationMatrix (homogeneousMonomials n M) points).map ((↑) : ℤ → ℚ)).rank = s := by
-    rw [Matrix.rank_eq_finrank_span_row, ← hspan, ← Matrix.rank_eq_finrank_span_row,
-      hli.rank_matrix, Fintype.card_fin]
+    let A₀ := (evaluationMatrix (homogeneousMonomials n M) points).map ((↑) : ℤ → ℚ)
+    let A₁ := (evaluationMatrix (homogeneousMonomials n M) (points ∘ a)).map ((↑) : ℤ → ℚ)
+    calc
+      _ = Module.finrank ℚ (Submodule.span ℚ (Set.range A₀)) :=
+        (Matrix.finrank_span_range_row A₀).symm
+      _ = Module.finrank ℚ (Submodule.span ℚ (Set.range A₁)) := by
+        exact congrArg
+          (fun S : Submodule ℚ (Fin ((n + M).choose M) → ℚ) => Module.finrank ℚ S) hspan.symm
+      _ = A₁.rank := Matrix.finrank_span_range_row A₁
+      _ = s := by simpa [A₁] using hli.rank_matrix
   rw [he] at hr
   refine ⟨s, a, ha, hs, hr, hli, ?_⟩
   have hle : |((order.leadingCoeff f : ℤ) : ℝ)| ≤ |((order.leadingCoeff g : ℤ) : ℝ)| := by

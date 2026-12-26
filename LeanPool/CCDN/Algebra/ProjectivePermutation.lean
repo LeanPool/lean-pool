@@ -25,7 +25,7 @@ open MvPolynomial
 def projectivePermutedIdeal {K : Type*} [Field K] {n : ℕ}
     (I : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : Equiv.Perm (Fin (n + 1))) :
     Ideal (MvPolynomial (Fin (n + 1)) K) :=
-  RingHom.ker ((Ideal.Quotient.mkₐ K I).comp (renameEquiv K e).toAlgHom)
+  RingHom.ker ((Ideal.Quotient.mkₐ K I).comp (renameEquiv K e).toAlgHom).toRingHom
 
 /-- A polynomial `f` lies in the permuted ideal `projectivePermutedIdeal I e` if and only if
 `rename e f` lies in `I`. -/
@@ -38,15 +38,18 @@ lemma mem_projectivePermutedIdeal {K : Type*} [Field K] {n : ℕ}
 
 instance projectivePermutedIdeal_isPrime {K : Type*} [Field K] {n : ℕ}
     (I : Ideal (MvPolynomial (Fin (n + 1)) K)) [I.IsPrime]
-    (e : Equiv.Perm (Fin (n + 1))) : (projectivePermutedIdeal I e).IsPrime :=
-  RingHom.ker_isPrime _
+    (e : Equiv.Perm (Fin (n + 1))) : (projectivePermutedIdeal I e).IsPrime := by
+  exact RingHom.ker_isPrime
+    (((Ideal.Quotient.mkₐ K I).comp (renameEquiv K e).toAlgHom).toRingHom)
 
 private theorem projectiveHilbertFunction_permuted {K : Type*} [Field K] {n : ℕ}
     (I : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : Equiv.Perm (Fin (n + 1))) (M : ℕ) :
     projectiveHilbertFunction (projectivePermutedIdeal I e) M = projectiveHilbertFunction I M := by
   let ψ := (Ideal.Quotient.mkₐ K I).comp (renameEquiv K e).toAlgHom
-  let φ := Ideal.kerLiftAlg ψ
-  let V := homogeneousCoordinateSpace (RingHom.ker ψ) M
+  let J : Ideal (MvPolynomial (Fin (n + 1)) K) := RingHom.ker ψ.toRingHom
+  let φ : (MvPolynomial (Fin (n + 1)) K ⧸ J) →ₐ[K]
+      (MvPolynomial (Fin (n + 1)) K ⧸ I) := Ideal.kerLiftAlg ψ
+  let V := homogeneousCoordinateSpace J M
   have he : V.map φ.toLinearMap = homogeneousCoordinateSpace I M := by
     ext x
     constructor
@@ -57,7 +60,7 @@ private theorem projectiveHilbertFunction_permuted {K : Type*} [Field K] {n : �
     · intro hx
       obtain ⟨f, hf, rfl⟩ := Submodule.mem_map.mp hx
       refine Submodule.mem_map.mpr
-        ⟨(Ideal.Quotient.mk (RingHom.ker ψ)) (rename e.symm f),
+        ⟨(Ideal.Quotient.mk J) (rename e.symm f),
           Submodule.mem_map.mpr ⟨rename e.symm f, hf.rename_isHomogeneous, rfl⟩, ?_⟩
       change (Ideal.Quotient.mk I) (rename e (rename e.symm f)) = (Ideal.Quotient.mk I) f
       exact congrArg (Ideal.Quotient.mk I) ((renameEquiv K e).apply_symm_apply f)

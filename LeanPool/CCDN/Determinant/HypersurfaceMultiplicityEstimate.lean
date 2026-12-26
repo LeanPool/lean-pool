@@ -10,6 +10,7 @@ Upstream: jasondavies/ccdn-dimension-growth @ bb025e7207f3a35a21b898629f5678b72a
 
 public import LeanPool.CCDN.Determinant.HypersurfaceLocalDeterminant
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-! Sharp leading term for the hypersurface local determinant exponent.
 The linear error depends on dimension alone, not on singular multiplicity. -/

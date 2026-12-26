@@ -41,7 +41,7 @@ theorem exists_minimal_product_subset (P : Finset ℕ) {X U : ℝ}
   obtain ⟨hRP, hRX⟩ := mem_filter.mp hRS
   have hRP' : R ⊆ P := mem_powerset.mp hRP
   have hRne : R.Nonempty := by
-    apply nonempty_iff_ne_empty.mpr
+    rw [← ne_empty_iff_nonempty]
     intro he
     simp only [he, prod_empty] at hRX
     linarith
@@ -69,7 +69,7 @@ theorem exists_subset_erase_boundary {α : Type*} [DecidableEq α] (R : Finset �
   obtain ⟨T, hTS, hmin⟩ := S.exists_min_image Finset.card hS
   obtain ⟨hTR, hWT⟩ := mem_filter.mp hTS
   have hTne : T.Nonempty := by
-    apply nonempty_iff_ne_empty.mpr
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     exact hempty hWT
   obtain ⟨p, hp⟩ := hTne

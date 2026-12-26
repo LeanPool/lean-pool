@@ -71,8 +71,11 @@ theorem exists_standard_auxiliary_of_zero_determinants {n N t M : ℕ}
       intro he
       exact hbad (he ▸ hstd j)
     have hc : (map (Int.castRingHom ℚ) g).coeff m = 0 := by
-      simp only [g, polynomialOfCoefficients, map_sum, map_monomial, coeff_sum,
-        coeff_monomial, hne, ite_false, Finset.sum_const_zero]
+      dsimp [g]
+      rw [polynomialOfCoefficients, map_sum, coeff_sum]
+      apply Finset.sum_eq_zero
+      intro j _
+      simp [MvPolynomial.coeff_monomial, Ne.symm (hne j)]
     exact (mem_support_iff.mp hm) hc
   refine ⟨g, hg0, ?_, totalDegree_polynomialOfCoefficients_le mon v hdegree, ?_⟩
   · intro hdvd

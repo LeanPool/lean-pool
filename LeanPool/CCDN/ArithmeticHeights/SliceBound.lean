@@ -143,7 +143,8 @@ theorem hasSliceBound_closedBall [NormedAddCommGroup E] [NormedSpace ℝ E]
   set d : ℝ≥0∞ := W {r : Ioi (0 : ℝ) | (r : ℝ) ≤ ρ} with hddef
   have hnorm : ∀ (u : sphere (0 : E) 1) (r : Ioi (0 : ℝ)), ‖(r : ℝ) • (u : E)‖ = (r : ℝ) := by
     intro u r
-    rw [norm_smul, mem_sphere_zero_iff_norm.mp u.property, mul_one, Real.norm_eq_abs, abs_of_pos r.property]
+    rw [norm_smul, mem_sphere_zero_iff_norm.mp u.property, mul_one,
+      Real.norm_eq_abs, abs_of_pos r.property]
   have hgsmul : ∀ (u : sphere (0 : E) 1) (r : Ioi (0 : ℝ)),
       gaussDensity ((r : ℝ) • (u : E)) = ENNReal.ofReal (Real.exp (-π * (r : ℝ) ^ 2)) := by
     intro u r; rw [gaussDensity_def, hnorm]

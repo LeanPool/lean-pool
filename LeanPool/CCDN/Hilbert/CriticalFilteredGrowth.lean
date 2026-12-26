@@ -42,7 +42,7 @@ private lemma exists_singleton_complement {K A : Type*} [Field K] [AddCommGroup 
     have he := le_antisymm hUV h
     rw [he] at hd
     omega
-  obtain ⟨w, hwV, hwU⟩ := IsConcreteLE.not_le_iff_exists.mp hnot
+  obtain ⟨w, hwV, hwU⟩ := not_le_iff_exists_mem_notMem.mp hnot
   refine ⟨w, hwV, hwU, ?_⟩
   symm
   have hle : U ⊔ Submodule.span K {w} ≤ V :=

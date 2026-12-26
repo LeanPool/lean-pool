@@ -79,7 +79,7 @@ theorem plane_projection_degree_eq_of_full_parameter {K R F τ : Type*}
     (hdegree : HasFilteredCurveDegree I d)
     (φ : (MvPolynomial τ K ⧸ I) →ₐ[K] F)
     (f : MvPolynomial (Fin 2) K) (hf : f ≠ 0)
-    (hker : RingHom.ker (projectionCoordinateMap I a) = Ideal.span {f})
+    (hker : RingHom.ker (projectionCoordinateMap I a).toRingHom = Ideal.span {f})
     (j k : Fin 2) (u : R) (hu : Transcendental K u)
     (he : φ ((Ideal.Quotient.mk I) (a j)) = algebraMap R F u)
     (hprim : IntermediateField.adjoin R {φ ((Ideal.Quotient.mk I) (a k))} = ⊤)

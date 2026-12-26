@@ -97,7 +97,7 @@ theorem exists_bounded_integer_closure_normalization (m k : ℕ)
       exists_fin_integer_closure_elimination_step (n := m + 1 + k) (m := m) I d hdimdeg
         (by omega)
     let ψ := projectionCoordinateMap I (fun i => integerLinearForm (c i))
-    let J := RingHom.ker ψ
+    let J := ψ.ker
     have : J.IsPrime := hprime
     obtain ⟨a, ha, hinta, hinja, hconea⟩ := ih J e hdimdegJ
     let a' : Fin (m + 1) → Fin (m + 1 + (k + 1)) → ℤ :=
@@ -108,13 +108,18 @@ theorem exists_bounded_integer_closure_normalization (m k : ℕ)
     have hcomp := RingHom.IsIntegral.trans ψa.toRingHom φ.toRingHom hinta hφ
     have heq : φ.comp ψa = projectionCoordinateMap I (fun i => integerLinearForm (a' i)) := by
       ext i
-      simp only [AlgHom.comp_apply, ψa, projectionCoordinateMap, aeval_X,
+      change φ (ψa (X i)) = _
+      simp only [ψa, projectionCoordinateMap, AlgHom.comp_apply, aeval_X,
         Ideal.Quotient.mkₐ_eq_mk]
-      change (Ideal.Quotient.mk I)
-        (aeval (fun t => integerLinearForm (c t)) (integerLinearForm (a i))) =
-          (Ideal.Quotient.mk I) (integerLinearForm (a' i))
-      rw [integerLinearForm_comp]
-      rfl
+      change (Ideal.kerLiftAlg ψ) ((Ideal.Quotient.mk J) (integerLinearForm (a i))) = _
+      calc
+        _ = ψ (integerLinearForm (a i)) := by
+          rfl
+        _ = (Ideal.Quotient.mk I) (integerLinearForm (a' i)) := by
+          change (Ideal.Quotient.mk I)
+            (aeval (fun t => integerLinearForm (c t)) (integerLinearForm (a i))) = _
+          rw [integerLinearForm_comp]
+          rfl
     refine ⟨a', ?_, ?_, ?_, ?_⟩
     · intro i j
       have hbound := integerLinearForm_matrix_height (a i) c

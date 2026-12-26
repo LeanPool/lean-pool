@@ -242,7 +242,7 @@ private theorem hasSliceBound_prodBallPi_aux.{u} {κ : Type*} [DecidableEq κ] [
     intro α _ blk hα
     refine hasSliceBound_univ_of_le_one gaussPi_le_one fun x k => ?_
     have h : (Finset.univ : Finset {j : α // blk j = k}) = ∅ :=
-      Finset.eq_empty_iff_forall_notMem.mpr fun j _ => hα.elim j.1
+      Finset.eq_empty_iff_forall_notMem.mpr fun j _ => hα.elim j.val
     change ∑ j : {j : α // blk j = k}, (x j) ^ 2 ≤ _
     rw [h, Finset.sum_empty]
     exact sq_nonneg _
@@ -302,17 +302,18 @@ private theorem hasSliceBound_prodBallPi_aux.{u} {κ : Type*} [DecidableEq κ] [
       congr 2
       ring
     have hiff : ∀ (x : α → ℝ) (k : κ), k ≠ blk j₀ →
-        ((∑ j : {j : {j : α // ¬ (blk j = blk j₀)} // blkt j = k}, (x j.1.1) ^ 2
+        ((∑ j : {j : {j : α // ¬ (blk j = blk j₀)} // blkt j = k}, (x j.val.val) ^ 2
             ≤ ballRadius (Fintype.card {j : {j : α // ¬ (blk j = blk j₀)} // blkt j = k}) ^ 2)
-          ↔ (∑ j : {j : α // blk j = k}, (x j.1) ^ 2
+          ↔ (∑ j : {j : α // blk j = k}, (x j.val) ^ 2
             ≤ ballRadius (Fintype.card {j : α // blk j = k}) ^ 2)) := by
       intro x k hk
       let e : {j : {j : α // ¬ (blk j = blk j₀)} // blkt j = k} ≃ {j : α // blk j = k} :=
-        { toFun := fun j => ⟨j.1.1, j.2⟩
-          invFun := fun j => ⟨⟨j.1, fun hcon => hk (by rw [← j.2, hcon])⟩, j.2⟩
+        { toFun := fun j => ⟨j.val.val, j.property⟩
+          invFun := fun j =>
+            ⟨⟨j.val, fun hcon => hk (by rw [← j.property, hcon])⟩, j.property⟩
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
-      rw [Fintype.sum_equiv e (fun j => (x j.1.1) ^ 2) (fun j => (x j.1) ^ 2)
+      rw [Fintype.sum_equiv e (fun j => (x j.val.val) ^ 2) (fun j => (x j.val) ^ 2)
         (fun _ => rfl), Fintype.card_congr e]
     have hset : (L : (α → ℝ) → _) ⁻¹' ({y : {j : α // blk j = blk j₀} → ℝ |
           ∑ j, (y j) ^ 2 ≤ ballRadius (Fintype.card {j : α // blk j = blk j₀}) ^ 2}
@@ -329,7 +330,7 @@ private theorem hasSliceBound_prodBallPi_aux.{u} {κ : Type*} [DecidableEq κ] [
           · subst hk
             have hz : (Finset.univ :
                 Finset {j : {j : α // ¬ (blk j = blk j₀)} // blkt j = blk j₀}) = ∅ :=
-              Finset.eq_empty_iff_forall_notMem.mpr fun j _ => j.1.2 j.2
+              Finset.eq_empty_iff_forall_notMem.mpr fun j _ => j.val.property j.property
             change ∑ j : {j : {j : α // ¬ (blk j = blk j₀)} // blkt j = blk j₀},
               ((L x).2 j) ^ 2 ≤ _
             rw [hz, Finset.sum_empty]

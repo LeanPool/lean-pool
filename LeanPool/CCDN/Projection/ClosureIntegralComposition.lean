@@ -50,24 +50,35 @@ theorem closure_projection_integral_comp
     (hbintegral : (projectionCoordinateMap (projectiveClosureIdeal I)
       (closureProjectionCoordinates b)).IsIntegral)
     (haintegral : (projectionCoordinateMap
-      (projectiveClosureIdeal (RingHom.ker (projectionCoordinateMap I b)))
+      (projectiveClosureIdeal (RingHom.ker (projectionCoordinateMap I b).toRingHom))
       (closureProjectionCoordinates a)).IsIntegral) :
     (projectionCoordinateMap (projectiveClosureIdeal I)
       (closureProjectionCoordinates (fun j => aeval b (a j)))).IsIntegral := by
   rw [projectiveClosureIdeal_projection_kernel I b hb] at haintegral
   let ψ := projectionCoordinateMap (projectiveClosureIdeal I) (closureProjectionCoordinates b)
-  let φ := Ideal.kerLiftAlg ψ
+  let J : Ideal (MvPolynomial (Fin (m + 1)) K) :=
+    (↑ψ : MvPolynomial (Fin (m + 1)) K →+*
+      (MvPolynomial (Fin (n + 1)) K ⧸ projectiveClosureIdeal I)).ker
+  let φ : (MvPolynomial (Fin (m + 1)) K ⧸ J) →ₐ[K]
+      (MvPolynomial (Fin (n + 1)) K ⧸ projectiveClosureIdeal I) := Ideal.kerLiftAlg ψ
   have hφ : φ.IsIntegral := hbintegral.kerLift
-  let χ := projectionCoordinateMap (RingHom.ker ψ) (closureProjectionCoordinates a)
+  let χ := projectionCoordinateMap J (closureProjectionCoordinates a)
   have hcomp := RingHom.IsIntegral.trans χ.toRingHom φ.toRingHom haintegral hφ
   have heq : φ.comp χ = projectionCoordinateMap (projectiveClosureIdeal I)
       (closureProjectionCoordinates (fun j => aeval b (a j))) := by
     ext i
-    simp only [AlgHom.comp_apply, χ, projectionCoordinateMap, aeval_X,
+    change φ (χ (X i)) = _
+    change φ ((Ideal.Quotient.mk J)
+      (aeval (closureProjectionCoordinates a) (X i))) = _
+    rw [Ideal.kerLiftAlg_mk]
+    simp only [ψ, projectionCoordinateMap, AlgHom.comp_apply, aeval_X,
       Ideal.Quotient.mkₐ_eq_mk]
     change (Ideal.Quotient.mk (projectiveClosureIdeal I))
-      (aeval (closureProjectionCoordinates b) (closureProjectionCoordinates a i)) = _
-    rw [closureProjectionCoordinates_comp]
+        (aeval (closureProjectionCoordinates b) (closureProjectionCoordinates a i)) =
+      (Ideal.Quotient.mk (projectiveClosureIdeal I))
+        (closureProjectionCoordinates (fun j => aeval b (a j)) i)
+    exact congrArg (Ideal.Quotient.mk (projectiveClosureIdeal I))
+      (closureProjectionCoordinates_comp a b i)
   change (φ.comp χ).IsIntegral at hcomp
   rwa [heq] at hcomp
 

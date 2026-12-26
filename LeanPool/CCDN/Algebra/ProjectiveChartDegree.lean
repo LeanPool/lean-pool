@@ -90,12 +90,14 @@ theorem projective_chart_filtered_finrank {K F : Type*} [Field K] [Field F] [Alg
     {n : ℕ} (I : Ideal (MvPolynomial (Fin (n + 1)) K))
     (q : (MvPolynomial (Fin (n + 1)) K ⧸ I) →ₐ[K] F) (hq : Function.Injective q)
     (h0 : q ((Ideal.Quotient.mk I) (X 0)) ≠ 0) (M : ℕ) :
-    Module.finrank K (filteredCoordinateSpace (RingHom.ker (projectiveChartCoordinateMap I q)) M) =
+    Module.finrank K
+        (filteredCoordinateSpace (RingHom.ker (projectiveChartCoordinateMap I q).toRingHom) M) =
       projectiveHilbertFunction I M := by
   let ψ := projectiveChartCoordinateMap I q
-  let η := Ideal.kerLiftAlg ψ
+  let J : Ideal (MvPolynomial (Fin n) K) := RingHom.ker ψ.toRingHom
+  let η : (MvPolynomial (Fin n) K ⧸ J) →ₐ[K] F := Ideal.kerLiftAlg ψ
   let V := homogeneousCoordinateSpace I M
-  let W := filteredCoordinateSpace (RingHom.ker ψ) M
+  let W := filteredCoordinateSpace J M
   let c := (q ((Ideal.Quotient.mk I) (X 0)))⁻¹ ^ M
   let φ : (MvPolynomial (Fin (n + 1)) K ⧸ I) →ₗ[K] F :=
     (LinearMap.mulLeft K c).comp q.toLinearMap
@@ -108,7 +110,7 @@ theorem projective_chart_filtered_finrank {K F : Type*} [Field K] [Field F] [Alg
     · intro hx
       obtain ⟨u, hu, rfl⟩ := Submodule.mem_map.mp hx
       obtain ⟨f, hf, rfl⟩ := Submodule.mem_map.mp hu
-      refine Submodule.mem_map.mpr ⟨(Ideal.Quotient.mk (RingHom.ker ψ)) (affineChart n f), ?_, ?_⟩
+      refine Submodule.mem_map.mpr ⟨(Ideal.Quotient.mk J) (affineChart n f), ?_, ?_⟩
       · exact Submodule.mem_map.mpr ⟨affineChart n f,
           (mem_restrictTotalDegree _ _ _).mpr
             ((affineChart_totalDegree_le f).trans hf.totalDegree_le),
@@ -136,7 +138,7 @@ theorem projective_chart_degree {F : Type*} [Field F] [Algebra ℚ F] {n d : ℕ
     (q : (MvPolynomial (Fin (n + 1)) ℚ ⧸ I) →ₐ[ℚ] F) (hq : Function.Injective q)
     (h0 : q ((Ideal.Quotient.mk I) (X 0)) ≠ 0)
     (hdegree : HasProjectiveCurveDegree I d) :
-    HasAffineCurveDegree (RingHom.ker (projectiveChartCoordinateMap I q)) d := by
+    HasAffineCurveDegree (RingHom.ker (projectiveChartCoordinateMap I q).toRingHom) d := by
   obtain ⟨N, c, hN⟩ := hdegree
   refine ⟨N, c, ?_⟩
   intro M hM

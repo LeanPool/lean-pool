@@ -56,7 +56,7 @@ theorem lattice_flag_minima_product_le
     intro i
     have hxi := hcoord x hx i
     have hyi := hcoord y hy i
-    rw [map_sub, Finsupp.sub_apply]
+    rw [map_sub, sub_apply]
     apply abs_lt.mpr
     change -(r i) < _ ∧ _ < r i
     constructor <;> linarith
@@ -64,8 +64,10 @@ theorem lattice_flag_minima_product_le
     (ZSpan.fundamentalDomain_measurableSet u) hsep
   have hunit : volume.real (ZSpan.fundamentalDomain c.toBasis) = 1 := by
     rw [measureReal_congr (ZSpan.fundamentalDomain_ae_parallelepiped c.toBasis volume)]
-    change (volume (parallelepiped c)).toReal = 1
-    rw [c.volume_parallelepiped, ENNReal.toReal_one]
+    have hc : volume (parallelepiped ℝ (c.toBasis : Fin n → E)) = 1 := by
+      simpa using c.volume_parallelepiped
+    change ENNReal.toReal (volume (parallelepiped ℝ (c.toBasis : Fin n → E))) = 1
+    rw [hc, ENNReal.toReal_one]
   have hvol : volume.real (ZSpan.fundamentalDomain u) =
       (∏ i, a i) / (n : ℝ) ^ n := by
     rw [ZSpan.measureReal_fundamentalDomain u volume c.toBasis]

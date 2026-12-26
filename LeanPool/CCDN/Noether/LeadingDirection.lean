@@ -44,7 +44,9 @@ private lemma exists_bivariate_top_coefficient {R : Type*} [CommRing R]
   let g := (bivariatePolynomialEquiv R).symm f
   have hg : g ≠ 0 := (map_ne_zero_iff _ (bivariatePolynomialEquiv R).symm.injective).mpr hf
   have hs : g.support.Nonempty := by
-    exact Finset.nonempty_iff_ne_empty.mpr (fun h => hg (MvPolynomial.support_eq_empty.mp h))
+    rw [← Finset.ne_empty_iff_nonempty]
+    intro h
+    exact hg (MvPolynomial.support_eq_empty.mp h)
   obtain ⟨m, hm, hmax⟩ := Finset.exists_mem_eq_sup g.support hs (fun s => s.sum (fun _ e => e))
   refine ⟨m 0, m 1, ?_, ?_⟩
   · change _ = g.support.sup (fun s => s.sum (fun _ e => e))

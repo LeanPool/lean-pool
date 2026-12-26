@@ -31,7 +31,7 @@ def infinityCoordinateMap {K σ : Type*} [Field K] (I : Ideal (MvPolynomial σ K
 /-- The homogeneous ideal of the section at infinity of the projective closure of `I`, defined as
 the kernel of `infinityCoordinateMap I`. -/
 def leadingInfinityIdeal {K σ : Type*} [Field K] (I : Ideal (MvPolynomial σ K)) :
-    Ideal (MvPolynomial σ K) := RingHom.ker (infinityCoordinateMap I)
+    Ideal (MvPolynomial σ K) := RingHom.ker (infinityCoordinateMap I).toRingHom
 
 /-- If `f` lies in the ideal at infinity of `I`, then modulo `I` each homogeneous component of `f`
 of degree `n + 1` lies in the filtration piece of degree at most `n`. -/
@@ -41,6 +41,7 @@ lemma leadingInfinityIdeal_component_mem {K σ : Type*} [Field K]
     (Ideal.Quotient.mk I) (homogeneousComponent (n + 1) f) ∈ filteredCoordinateSpace I n := by
   have hm : quotientRadialMap I f ∈ projectiveInfinityIdeal I := by
     apply Ideal.Quotient.eq_zero_iff_mem.mp
+    change infinityCoordinateMap I f = 0 at hf
     exact hf
   rw [projectiveInfinityIdeal,
     Ideal.mem_span_singleton (α := projectiveCoordinateAlgebra I)] at hm

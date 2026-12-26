@@ -9,6 +9,7 @@ module
 Upstream: jasondavies/ccdn-dimension-growth @ bb025e7207f3a35a21b898629f5678b72aa7e44f. -/
 
 public import LeanPool.CCDN.Noether.EulerClosedFormRank
+public import Mathlib.Algebra.MvPolynomial.Division
 import LeanPool.CCDN.ForMathlib.MvPolynomial
 import LeanPool.CCDN.Hilbert.HomogeneousHilbert
 import LeanPool.CCDN.Noether.ShearNormalization
@@ -28,7 +29,7 @@ private lemma totalDegree_sub_top_component_le {R σ : Type*} [CommRing R]
   apply Finset.sup_le
   intro m hm
   have hm0 := mem_support_iff.mp hm
-  rw [coeff_sub, coeff_homogeneousComponent] at hm0
+  rw [AddMonoidAlgebra.coeff_sub, sub_apply, coeff_homogeneousComponent] at hm0
   by_cases he : m.degree = k + 1
   · simp only [he, ite_true, sub_self, ne_eq, not_true_eq_false] at hm0
   · simp only [he, ite_false, sub_zero] at hm0
@@ -56,7 +57,7 @@ private theorem exists_eulerPairCoordinates {F : Type*} [Field F]
     have hh : X (1 : Fin 2) ∣ X 0 * P := by
       rw [show X 0 * P = -(X 1 * Q) by linear_combination htop]
       exact dvd_neg.mpr (dvd_mul_right _ _)
-    exact (X_dvd_mul_iff.mp hh).resolve_left (by
+    exact (MvPolynomial.X_dvd_mul_iff.mp hh).resolve_left (by
       rw [X_dvd_X]
       decide)
   obtain ⟨r, hr⟩ := hdiv

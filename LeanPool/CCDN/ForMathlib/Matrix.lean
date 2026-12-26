@@ -90,16 +90,18 @@ theorem ker_mulVecLin_submatrix_eq_of_span_row_eq
 
 /-- There are exactly rank-many independent rows. -/
 theorem exists_rank_linearIndependent_rows
-    {F ι ν : Type*} [Field F] [Fintype ν] (A : Matrix ι ν F) :
+    {F ι ν : Type*} [Field F] [Finite ν] (A : Matrix ι ν F) :
     ∃ a : Fin A.rank → ι, Function.Injective a ∧
       LinearIndependent F (A.submatrix a id).row := by
+  classical
+  let := Fintype.ofFinite ν
   obtain ⟨s, a, ha, hi, hs⟩ := exists_fin_linearIndependent_row_span_eq A
   have hk := ker_mulVecLin_submatrix_eq_of_span_row_eq A a hs
   have h₁ := (A.submatrix a id).mulVecLin.finrank_range_add_finrank_ker
   have h₂ := A.mulVecLin.finrank_range_add_finrank_ker
-  change (A.submatrix a id).rank + _ = _ at h₁
-  change A.rank + _ = _ at h₂
-  rw [hi.rank_matrix, Fintype.card_fin, hk] at h₁
+  rw [finrank_range_mulVecLin, Module.finrank_pi] at h₁ h₂
+  rw [hi.rank_matrix, hk] at h₁
+  simp only [Fintype.card_fin] at h₁
   have he : s = A.rank := by omega
   subst s
   exact ⟨a, ha, hi⟩
@@ -124,7 +126,7 @@ theorem exists_det_submatrix_ne_zero_of_linearIndependent_row
 /-- Every rank lower bound is witnessed by a nonzero minor with distinct rows
 and distinct columns, without any finiteness requirement on the rows. -/
 theorem exists_det_submatrix_ne_zero_of_le_rank
-    {F ι ν : Type*} [Field F] [Fintype ν] (A : Matrix ι ν F)
+    {F ι ν : Type*} [Field F] [Finite ν] (A : Matrix ι ν F)
     (r : ℕ) (hr : r ≤ A.rank) :
     ∃ (a : Fin r → ι) (c : Fin r → ν), Function.Injective a ∧
       Function.Injective c ∧ (A.submatrix a c).det ≠ 0 := by
@@ -136,9 +138,11 @@ theorem exists_det_submatrix_ne_zero_of_le_rank
   exact ⟨a ∘ b, c, ha.comp hb, hc, hd⟩
 
 /-- A nonzero `k × k` minor shows that a matrix over a domain has rank at least `k`. -/
-theorem le_rank_of_det_submatrix_ne_zero {R ι ν : Type*} [CommRing R] [IsDomain R] [Fintype ν]
+theorem le_rank_of_det_submatrix_ne_zero {R ι ν : Type*} [CommRing R] [IsDomain R] [Finite ν]
     {k : ℕ} (A : Matrix ι ν R) (r : Fin k → ι) (c : Fin k → ν)
     (h : (A.submatrix r c).det ≠ 0) : k ≤ A.rank := by
+  classical
+  let := Fintype.ofFinite ν
   simpa only [rank_of_det_ne_zero h, Fintype.card_fin] using A.rank_submatrix_le r c
 
 /-- The rows selected by a nonzero minor are distinct: a repeated row forces the determinant
@@ -167,16 +171,20 @@ def HasNonzeroMinor {R ι ν : Type*} [CommRing R] (A : Matrix ι ν R) (r : ℕ
   ∃ (a : Fin r → ι) (c : Fin r → ν), (A.submatrix a c).det ≠ 0
 
 /-- Every rank lower bound over a field is witnessed by a nonzero minor. -/
-theorem hasNonzeroMinor_of_le_rank {F ι ν : Type*} [Field F] [Fintype ν] (A : Matrix ι ν F)
-    {r : ℕ} (hr : r ≤ A.rank) : A.HasNonzeroMinor r :=
+theorem hasNonzeroMinor_of_le_rank {F ι ν : Type*} [Field F] [Finite ν] (A : Matrix ι ν F)
+    {r : ℕ} (hr : r ≤ A.rank) : A.HasNonzeroMinor r := by
+  classical
+  let := Fintype.ofFinite ν
   let ⟨a, c, _, _, h⟩ := exists_det_submatrix_ne_zero_of_le_rank A r hr
-  ⟨a, c, h⟩
+  exact ⟨a, c, h⟩
 
 /-- A nonzero `r × r` minor of a matrix over a domain shows `r ≤ A.rank`. -/
-theorem HasNonzeroMinor.le_rank {R ι ν : Type*} [CommRing R] [IsDomain R] [Fintype ν]
-    {A : Matrix ι ν R} {r : ℕ} (h : A.HasNonzeroMinor r) : r ≤ A.rank :=
+theorem HasNonzeroMinor.le_rank {R ι ν : Type*} [CommRing R] [IsDomain R] [Finite ν]
+    {A : Matrix ι ν R} {r : ℕ} (h : A.HasNonzeroMinor r) : r ≤ A.rank := by
+  classical
+  let := Fintype.ofFinite ν
   let ⟨a, c, hdet⟩ := h
-  le_rank_of_det_submatrix_ne_zero A a c hdet
+  exact le_rank_of_det_submatrix_ne_zero A a c hdet
 
 variable {o R : Type*} {m' : o → Type*} [Fintype o] [DecidableEq o]
   [∀ i, Fintype (m' i)] [∀ i, DecidableEq (m' i)] [CommRing R]

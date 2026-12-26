@@ -29,8 +29,17 @@ lemma bivariatePolynomialEquiv_monomial {R : Type*} [CommRing R]
   rw [bivariatePolynomialEquiv_coeff]
   have he : m = Finsupp.cons i (Finsupp.single 0 j) ↔ m 0 = i ∧ m 1 = j := by
     rw [eq_comm, bivariate_exponent_eq_iff]
-  by_cases h₀ : m 0 = i <;> by_cases h₁ : m 1 = j <;>
-    simp [MvPolynomial.coeff_monomial, coeff_monomial, he, h₀, h₁]
+  by_cases h : m = Finsupp.cons i (Finsupp.single 0 j)
+  · subst m
+    have hidx :
+        (Finsupp.cons i (Finsupp.single 0 j) : Fin 2 →₀ ℕ) 1 = j := by
+      change (Finsupp.cons i (Finsupp.single 0 j)) (Fin.succ (0 : Fin 1)) = j
+      rw [Finsupp.cons_succ, Finsupp.single_eq_same]
+    rw [hidx]
+    simp
+  · by_cases h₀ : m 0 = i <;> by_cases h₁ : m 1 = j
+    · exact (h (he.mpr ⟨h₀, h₁⟩)).elim
+    all_goals simp [MvPolynomial.coeff_monomial, coeff_monomial, h₀, h₁, Ne.symm h]
 
 /-- For the monomial equation with outer and inner exponents `s` and `t`, the closed-form operator
 sends the pair `(monomial, 0)` with exponents `m`, `n` to a single monomial with coefficient

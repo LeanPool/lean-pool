@@ -113,6 +113,7 @@ This is the negation of `Set.powersetCard.nontrivial_iff`. -/
 theorem subsingleton_iff {α : Type*} [Finite α] {n : ℕ} :
     Subsingleton (Set.powersetCard α n) ↔ n = 0 ∨ Nat.card α ≤ n := by
   rw [← not_nontrivial_iff_subsingleton, nontrivial_iff]
+  simp only [ENat.card_eq_coe_natCard, ENat.natCast_lt_natCast]
   omega
 
 end Set.powersetCard

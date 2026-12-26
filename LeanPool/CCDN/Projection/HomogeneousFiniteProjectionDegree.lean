@@ -41,11 +41,11 @@ theorem homogeneous_finite_birational_projection_leadingCoeff_eq
     (hfield : IntermediateField.adjoin K
       (Set.range (fun i => algebraMap (MvPolynomial τ K ⧸ I) F
         ((Ideal.Quotient.mk I) (a i)))) = ⊤) :
-    (filteredHilbertPolynomial (RingHom.ker (projectionCoordinateMap I a))).leadingCoeff =
+    (filteredHilbertPolynomial (RingHom.ker (projectionCoordinateMap I a).toRingHom)).leadingCoeff =
       (filteredHilbertPolynomial I).leadingCoeff := by
   let A := MvPolynomial τ K ⧸ I
   let ψ := projectionCoordinateMap I a
-  let J := RingHom.ker ψ
+  let J := RingHom.ker ψ.toRingHom
   have : J.IsPrime := RingHom.ker_isPrime ψ.toRingHom
   let R := MvPolynomial σ K ⧸ J
   let φ : R →ₐ[K] A := Ideal.kerLiftAlg ψ

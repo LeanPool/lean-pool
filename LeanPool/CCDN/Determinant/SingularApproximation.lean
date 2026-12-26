@@ -32,7 +32,7 @@ lemma origin_power_eval_dvd {σ : Type*} (p : ℤ) (x : σ → ℤ) (hx : ∀ j,
     change eval x (X j) ∈ Ideal.span {p}
     rw [eval_X]
     exact Ideal.mem_span_singleton.mpr (hx j)
-  have hpow := (pow_le_pow_left' hI N).trans (Ideal.le_comap_pow (eval x) N)
+  have hpow := (pow_le_pow_left hI N).trans (Ideal.le_comap_pow (eval x) N)
   have hmem := hpow hu
   change eval x u ∈ (Ideal.span {p}) ^ N at hmem
   rw [Ideal.span_singleton_pow] at hmem

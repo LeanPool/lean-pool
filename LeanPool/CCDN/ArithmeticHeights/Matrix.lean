@@ -494,7 +494,7 @@ private lemma sum_sq_mul_le (v : NumberField.InfinitePlace K) (A : Matrix m n K)
         calc v ((A * B) i j) ^ 2 = v (∑ k, A i k * B k j) ^ 2 := by rw [Matrix.mul_apply]
           _ ≤ (∑ k, v (A i k) * v (B k j)) ^ 2 := by
               gcongr ?_ ^ 2
-              refine (v.1.sum_le _ _).trans_eq (Finset.sum_congr rfl fun k _ ↦ ?_)
+              refine (v.val.sum_le _ _).trans_eq (Finset.sum_congr rfl fun k _ ↦ ?_)
               exact map_mul ..
           _ ≤ _ := Finset.sum_mul_sq_le_sq_mul_sq _ _ _
     _ = (∑ i, ∑ k, v (A i k) ^ 2) * ∑ j, ∑ k, v (B k j) ^ 2 := (Finset.sum_mul_sum ..).symm

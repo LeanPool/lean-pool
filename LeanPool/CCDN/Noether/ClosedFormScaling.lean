@@ -116,7 +116,7 @@ theorem closedForm_coefficient_rank_lower
   have hdim : Module.finrank F (ClosedFormColumns d → F) = 2 * d ^ 2 := by
     simp [ClosedFormColumns, BivariateGrid, pow_two, two_mul]
   rw [hdim] at he
-  change (closedFormCoefficientMatrix d f).rank + _ = _ at he
+  rw [Matrix.finrank_range_mulVecLin] at he
   omega
 
 end

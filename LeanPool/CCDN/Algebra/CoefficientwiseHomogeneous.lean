@@ -53,7 +53,7 @@ lemma neg {f : MvPolynomial σ (MvPolynomial τ R)} {d : ℕ}
     (hf : CoefficientwiseHomogeneous f d) :
     CoefficientwiseHomogeneous (-f) d := by
   intro m
-  rw [coeff_neg]
+  rw [AddMonoidAlgebra.coeff_neg]
   exact (hf m).neg
 
 /-- A finite sum of coefficientwise homogeneous polynomials of degree `d` is coefficientwise

@@ -34,7 +34,8 @@ lemma fractionalIdeal_ringEquiv_coeIdeal (K L : Type*) [CommRing K] [CommRing L]
   · rintro ⟨x, hx, rfl⟩
     obtain ⟨a, ha, rfl⟩ := (FractionalIdeal.mem_coeIdeal A⁰).mp hx
     apply (FractionalIdeal.mem_coeIdeal B⁰).mpr
-    refine ⟨g a, Ideal.mem_map_of_mem g ha, ?_⟩
+    have hga : g a ∈ Ideal.map (g : A →+* B) I := Ideal.mem_map_of_mem (g : A →+* B) ha
+    refine ⟨g a, hga, ?_⟩
     exact (IsFractionRing.semilinearEquivOfRingEquiv_algebraMap K L g a).symm
   · intro hy
     obtain ⟨a, ha, rfl⟩ := (FractionalIdeal.mem_coeIdeal B⁰).mp hy

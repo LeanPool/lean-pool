@@ -27,7 +27,7 @@ private lemma origin_power_pderiv_zero {K σ : Type*} [Field K]
   have hc := hf (Finsupp.single j 1)
     (by simp; omega)
   simpa only [eval_zero, constantCoeff_eq, coeff_pderiv, zero_add,
-    Finsupp.coe_zero, Pi.zero_apply, Nat.cast_zero, zero_add, mul_one] using hc
+    FunLike.coe_zero, Pi.zero_apply, Nat.cast_zero, zero_add, mul_one] using hc
 
 /-- Only singular points can have local order at least two. -/
 theorem singular_of_origin_order_ge_two {K σ : Type*} [Field K]

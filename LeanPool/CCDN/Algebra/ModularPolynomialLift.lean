@@ -29,7 +29,7 @@ private lemma coeff_modularPolynomialLift {σ : Type*} {p : ℕ}
     (modularPolynomialLift f).coeff e = (f.coeff e).val := by
   classical
   simp only [modularPolynomialLift, coeff_sum, coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with he
   · rfl
   · have hc : f.coeff e = 0 := by simpa only [mem_support_iff, not_not] using he

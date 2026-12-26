@@ -38,7 +38,7 @@ private theorem integer_pderiv_coefficient_bound {σ : Type*} [Finite σ]
   · have he : e j + 1 ≤ f.totalDegree := by
       have h := ((degreeOf_le_iff).mp (degreeOf_le_totalDegree f j))
         (e + Finsupp.single j 1) (mem_support_iff.mpr hz)
-      simpa only [Finsupp.add_apply, Finsupp.single_eq_same] using h
+      simpa only [add_apply, Finsupp.single_eq_same] using h
     push_cast
     rw [abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ (e j : ℝ) + 1)]
     have heR : (e j : ℝ) + 1 ≤ (f.totalDegree : ℝ) + 1 := by

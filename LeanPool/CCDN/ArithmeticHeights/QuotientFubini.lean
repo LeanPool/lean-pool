@@ -219,7 +219,8 @@ theorem measure_inter_add_eq_of_separated (μ : Measure E) [μ.IsAddLeftInvarian
         exact ⟨hu, ⟨a, ha, (u : E), u.property, add_comm _ _⟩⟩
       obtain ⟨v₀, hv₀⟩ := hex
       exact ⟨v₀, (hiff _ (hmemL _)).2 hv₀, fun v hv ↦ huniq2 v v₀ ((hiff _ (hmemL v)).1 hv) hv₀⟩
-    · have hmemL : ∀ v : L, (v : E) + x ∉ SL := fun v h ↦ hx ((mem_add_lattice_iff L v.property x).1 h)
+    · have hmemL : ∀ v : L, (v : E) + x ∉ SL :=
+        fun v h ↦ hx ((mem_add_lattice_iff L v.property x).1 h)
       have hiff : ∀ v : L, ((v : E) + x ∈ D ↔ (v : E) + x ∈ FL) := by
         intro v
         have h1 : (v : E) + x ∉ SΛ := fun h ↦ hmemL v (hsub h)

@@ -63,14 +63,14 @@ theorem hypersurface_map_eq_zero_iff_dvd
   constructor
   · intro hg
     by_contra hnd
-    let I := RingHom.ker ψ
+    let I := RingHom.ker ψ.toRingHom
     let φ := Ideal.kerLiftAlg ψ
     have hAI : AlgebraicIndependent K (fun i => (Ideal.Quotient.mk I) (b i)) := by
       apply AlgebraicIndependent.of_comp φ
       exact hi
     have hlo := independent_linear_card_le_hilbert_dimension I b hb hAI
     have hhi := proper_intersection_hilbert_dimension_le hf.prime hnd I
-      (RingHom.ker_ne_top ψ) hψ hg
+      (RingHom.ker_ne_top ψ.toRingHom) hψ hg
     simp only [Fintype.card_fin] at hlo
     omega
   · rintro ⟨u, rfl⟩
@@ -87,14 +87,14 @@ theorem exists_hypersurface_projection_equation
     (hb : ∀ i, (b i).totalDegree ≤ 1)
     (hi : AlgebraicIndependent K (fun i => projectionCoordinateMap I a (b i))) :
     ∃ f : MvPolynomial (Fin (n + 2)) K, Irreducible f ∧
-      RingHom.ker (projectionCoordinateMap I a) = Ideal.span {f} := by
+      RingHom.ker (projectionCoordinateMap I a).toRingHom = Ideal.span {f} := by
   let ψ := projectionCoordinateMap I a
-  have hker : RingHom.ker ψ ≠ ⊥ := by
+  have hker : RingHom.ker ψ.toRingHom ≠ ⊥ := by
     intro he
     exact linear_projection_not_injective_of_hilbert_dimension_lt I a ha
       (by simpa only [Fintype.card_fin] using hd)
       ((RingHom.injective_iff_ker_eq_bot ψ.toRingHom).mpr he)
-  have hprime : (RingHom.ker ψ).IsPrime := RingHom.ker_isPrime ψ.toRingHom
+  have hprime : (RingHom.ker ψ.toRingHom).IsPrime := RingHom.ker_isPrime ψ.toRingHom
   obtain ⟨f, hfmem, hf⟩ := hprime.exists_mem_prime_of_ne_bot hker
   refine ⟨f, hf.irreducible, ?_⟩
   ext g

@@ -29,8 +29,8 @@ theorem projection_kernel_homogeneousComponent_mem
     (I : Ideal (MvPolynomial τ K))
     (hI : IsHomogeneousIdeal I)
     (a : σ → MvPolynomial τ K) (ha : ∀ i, (a i).IsHomogeneous 1)
-    (p : MvPolynomial σ K) (hp : p ∈ RingHom.ker (projectionCoordinateMap I a)) (N : ℕ) :
-    homogeneousComponent N p ∈ RingHom.ker (projectionCoordinateMap I a) := by
+    (p : MvPolynomial σ K) (hp : p ∈ RingHom.ker (projectionCoordinateMap I a).toRingHom) (N : ℕ) :
+    homogeneousComponent N p ∈ RingHom.ker (projectionCoordinateMap I a).toRingHom := by
   change (Ideal.Quotient.mk I) (aeval a (homogeneousComponent N p)) = 0
   apply Ideal.Quotient.eq_zero_iff_mem.mpr
   rw [← homogeneousComponent_aeval_linear a ha]
@@ -69,7 +69,7 @@ theorem homogeneous_projection_equation
     (hI : IsHomogeneousIdeal I)
     (a : σ → MvPolynomial τ K) (ha : ∀ i, (a i).IsHomogeneous 1)
     (f : MvPolynomial σ K) (hf : f ≠ 0)
-    (hgen : RingHom.ker (projectionCoordinateMap I a) = Ideal.span {f}) :
+    (hgen : RingHom.ker (projectionCoordinateMap I a).toRingHom = Ideal.span {f}) :
     f.IsHomogeneous f.totalDegree :=
   principal_generator_isHomogeneous _ (projection_kernel_homogeneousComponent_mem I hI a ha)
     f hf hgen

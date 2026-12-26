@@ -204,7 +204,7 @@ private theorem span_of_basis_intPoints (V : Submodule ℚ (ι → ℚ)) {κ : T
     Submodule.span ℚ (Set.range fun i ↦ Rat.piIntCast ι (b i : ι → ℤ)) = V := by
   refine le_antisymm (Submodule.span_le.2 ?_) fun v hv ↦ ?_
   · rintro _ ⟨i, rfl⟩
-    exact (b i).2
+    exact (b i).property
   · obtain ⟨N, z, hN, hz⟩ := exists_intCast_smul v
     have hzΛ : z ∈ V.intPoints := by
       rw [Submodule.mem_intPoints, ← hz]

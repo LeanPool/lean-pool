@@ -358,8 +358,8 @@ omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpa
 private theorem existsUnique_of_eq {M N : Submodule ℤ E} (h : M = N) {F : Set E} {x : E}
     (hM : ∃! v : M, (v : E) + x ∈ F) : ∃! v : N, (v : E) + x ∈ F := by
   obtain ⟨u, hu, huq⟩ := hM
-  refine ⟨⟨(u : E), h ▸ u.2⟩, hu, fun w hw ↦ ?_⟩
-  have hwm : (w : E) ∈ M := h ▸ w.2
+  refine ⟨⟨(u : E), h ▸ u.property⟩, hu, fun w hw ↦ ?_⟩
+  have hwm : (w : E) ∈ M := h ▸ w.property
   have hwu : (⟨(w : E), hwm⟩ : M) = u := huq _ hw
   exact Subtype.ext (congrArg (fun z : M ↦ (z : E)) hwu)
 
