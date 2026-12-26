@@ -11,6 +11,7 @@ public import LeanPool.DensityGradient.Action
 public import LeanPool.DensityGradient.Basic
 public import LeanPool.DensityGradient.Bounds
 public import LeanPool.DensityGradient.C19Density
+public import LeanPool.DensityGradient.CoupledEnergy
 public import LeanPool.DensityGradient.Critical
 public import LeanPool.DensityGradient.Gradient
 public import LeanPool.DensityGradient.Predictions

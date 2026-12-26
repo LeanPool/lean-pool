@@ -121,12 +121,15 @@ theorem compFpp_pos_high {y : Rat} (h : 545 ≤ y) :
 theorem compFpp_361 : compFpp 361 = -1/2 := by
   simp [compFpp] <;> grind
 
+/-- The fourth- and sixth-order remainder of a symmetric compensated split. -/
+@[expose] def splittingRemainder (y d : Rat) : Rat :=
+  (15 * (y - 361)^2 * (d * d)^2 + (d * d)^3) / (2 * 19^8)
+
 /-- The symmetric two-site energy difference is the quadratic term
 `compFpp y * (d * d)` plus a fourth- and sixth-order remainder. -/
 theorem splitting_identity (S0 y d : Rat) :
     compF S0 (y+d) + compF S0 (y-d) - 2 * compF S0 y
-    = compFpp y * (d*d)
-      + (15 * (y-361)^2 * (d*d)^2 + (d*d)^3) / (2 * 19^8) := by
+    = compFpp y * (d * d) + splittingRemainder y d := by
   have gen : ∀ N : Rat,
       ((y+d-361)^6/(4*N) + (S0*S0-(y+d)*(y+d))/4)
       + ((y-d-361)^6/(4*N) + (S0*S0-(y-d)*(y-d))/4)
@@ -134,60 +137,39 @@ theorem splitting_identity (S0 y d : Rat) :
       = ((15/2)*(y-361)^4/N - 1/2)*(d*d)
         + (15*(y-361)^2*(d*d)^2 + (d*d)^3)/(2*N) := by
     intro N; grind
-  unfold compF compFpp
+  unfold compF compFpp splittingRemainder
   exact gen (19^8)
 
 /-- Remainder in splitting identity is nonnegative. -/
 theorem splitting_remainder_nonneg (y d : Rat) :
-    0 ≤ (15 * (y-361)^2 * (d*d)^2 + (d*d)^3) / (2 * 19^8) := by
-  have h1 : 0 ≤ (y-361)^2 := by have := sq_nonneg' (y-361); grind
-  have h2 : 0 ≤ (d*d)^2 := by have := sq_nonneg' (d*d); grind
-  have h3 : 0 ≤ (d*d)^3 := by
-    have hd : 0 ≤ d*d := sq_nonneg' d
-    have hcube : 0 ≤ (d*d) * ((d*d) * (d*d)) :=
-      Rat.mul_nonneg hd (Rat.mul_nonneg hd hd)
-    have e : (d*d)^3 = (d*d) * ((d*d) * (d*d)) := by grind
-    rw [e]; exact hcube
-  have hnum : 0 ≤ 15 * (y-361)^2 * (d*d)^2 + (d*d)^3 := by
-    apply Rat.add_nonneg _ h3
-    exact Rat.mul_nonneg (Rat.mul_nonneg (by grind) h1) h2
-  have hdiv : ∀ n : Rat, n / (2 * 19^8) = n * (1/(2 * 19^8)) := by
-    intro n; grind
-  rw [hdiv]
-  apply Rat.mul_nonneg hnum
+    0 ≤ splittingRemainder y d := by
+  have densitySquare : 0 ≤ (y - 361)^2 := by
+    have := sq_nonneg' (y - 361)
+    grind
+  have splitSquare := sq_nonneg' d
+  have numerator := Rat.add_nonneg
+    (Rat.mul_nonneg (Rat.mul_nonneg (by decide : (0 : Rat) ≤ 15) densitySquare)
+      (Rat.pow_nonneg (n := 2) splitSquare))
+    (Rat.pow_nonneg (n := 3) splitSquare)
+  unfold splittingRemainder
   grind
 
 /-- Convex region: splitting never lowers compensated energy.
 Uniform density is splitting-stable there, exact, all d. -/
 theorem splitting_stable {S0 y d : Rat} (h : 0 ≤ compFpp y) :
     2 * compF S0 y ≤ compF S0 (y+d) + compF S0 (y-d) := by
-  have hid := splitting_identity S0 y d
-  have hr := splitting_remainder_nonneg y d
-  have hm : 0 ≤ compFpp y * (d*d) :=
-    Rat.mul_nonneg h (sq_nonneg' d)
-  generalize compF S0 (y+d) = A at hid ⊢
-  generalize compF S0 (y-d) = B at hid ⊢
-  generalize compF S0 y = C at hid ⊢
-  generalize compFpp y * (d*d) = M at hid hm
-  generalize (15 * (y-361)^2 * (d*d)^2 + (d*d)^3) / (2 * 19^8) = R at hid hr
-  grind
+  apply (Rat.le_iff_sub_nonneg _ _).mpr
+  rw [splitting_identity]
+  exact Rat.add_nonneg (Rat.mul_nonneg h (sq_nonneg' d)) (splitting_remainder_nonneg y d)
 
 /-- A chosen symmetric split lowers energy if its remainder is smaller than the
 negated quadratic term. -/
 theorem splitting_unstable {S0 y d : Rat}
-    (h : (15 * (y-361)^2 * (d*d)^2 + (d*d)^3) / (2 * 19^8)
-         < -compFpp y * (d*d)) :
+    (h : splittingRemainder y d < -compFpp y * (d * d)) :
     compF S0 (y+d) + compF S0 (y-d) < 2 * compF S0 y := by
-  have hid := splitting_identity S0 y d
-  have hlt : compF S0 (y+d) + compF S0 (y-d) - 2 * compF S0 y < 0 := by
-    rw [hid]
-    generalize compFpp y = q at h ⊢
-    generalize d*d = u at h ⊢
-    generalize (15 * (y-361)^2 * (d*d)^2 + (d*d)^3) / (2 * 19^8) = R at h ⊢
+  have difference : compF S0 (y+d) + compF S0 (y-d) - 2 * compF S0 y < 0 := by
+    rw [splitting_identity]
     grind
-  generalize compF S0 (y+d) = A at hlt ⊢
-  generalize compF S0 (y-d) = B at hlt ⊢
-  generalize compF S0 y = C at hlt ⊢
   grind
 
 /-! ## Stationary obstruction, common-frequency ansatz -/
@@ -230,11 +212,7 @@ compensation and positive compensated curvature, respectively. -/
 theorem two_boundaries {S0 rho : Rat}
     (hS : rho ≤ S0) (hstab : rho ≤ 177) :
     0 ≤ compensation S0 rho ∧ 0 < compFpp rho :=
-  ⟨compensation_nonneg_iff.mpr hS, compFpp_pos_low hstab⟩
-
-/-- The conjunction of equality and inequality with the bound 177 is contradictory. -/
-theorem rc_ne_S0_general {S0 : Rat} (h : S0 ≠ 177) :
-    ¬ (S0 = 177 ∧ S0 ≠ 177) := by grind
+  ⟨(Rat.le_iff_sub_nonneg rho S0).mp hS, compFpp_pos_low hstab⟩
 
 /-- Interface spring cost nonnegative: chi step costs energy,
 exact square form for amplitudes a1 a2 one bond. -/

@@ -6,7 +6,9 @@ Authors: Joseph Bolle
 
 module
 
-public import LeanPool.DensityGradient.Stability
+public import LeanPool.DensityGradient.Bounds
+public import LeanPool.DensityGradient.CoupledEnergy
+public import LeanPool.DensityGradient.Predictions
 
 /-!
 # Density-gradient sector masses and compensated C19 splitting
@@ -14,9 +16,8 @@ public import LeanPool.DensityGradient.Stability
 Source: doi:10.5281/zenodo.25661461, url:https://github.com/malahydeal/lean-pool/tree/5cf9621b9fbc994c2c14eaead206e00bdbb7da78/LeanPool/DensityGradient
 Authors: Joseph Bolle
 Status: verified
-Main declarations: `LeanPool.DensityGradient.sectorA_lab`,
-  `LeanPool.DensityGradient.no_constant_mass`, `LeanPool.DensityGradient.gradTerm_const`,
-  `LeanPool.DensityGradient.D_stiffness`, `LeanPool.DensityGradient.compensation_nonneg_iff`,
+Main declarations: `LeanPool.DensityGradient.chain_landau_minimizers`,
+  `LeanPool.DensityGradient.coupled_split_uniform_minimizer_iff`,
   `LeanPool.DensityGradient.compFpp_pos_low`, `LeanPool.DensityGradient.splitting_stable`,
   `LeanPool.DensityGradient.no_common_freq_step`, `LeanPool.DensityGradient.two_boundaries`
 Tags: mathematical-physics, dirac, density

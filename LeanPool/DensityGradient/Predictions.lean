@@ -6,6 +6,7 @@ Authors: Joseph Bolle
 
 module
 
+public import LeanPool.DensityGradient.Bounds
 public import LeanPool.DensityGradient.C19Density
 
 /-!
@@ -13,7 +14,7 @@ public import LeanPool.DensityGradient.C19Density
 
 Density ratio x, sector A mass 511x/1000 MeV declared calibration,
 stiffness 12x/361, gap squared. Falsifiable form: gradient sign
-and magnitude at stated Dr (Bounds.pred_sign), constant-density
+and magnitude at stated `Dr` (`pred_sign`), constant-density
 recovery, heavy/light gradient ratio. Candidate only.
 -/
 
@@ -21,20 +22,13 @@ namespace LeanPool.DensityGradient
 
 public section
 
-theorem pred_sectorA_1 : sectorA 1 = 511/1000 := by
-  simp [sectorA] <;> grind
-theorem pred_stiffness_1 : stiffness 1 = 12/361 := by
-  simp [stiffness] <;> grind
 theorem pred_gap_sq_1 : sectorA 1 * sectorA 1
     = 261121/1000000 := by
-  rw [pred_sectorA_1] <;> grind
-theorem pred_sectorA_2 : sectorA 2 = 1022/1000 := by
-  simp [sectorA] <;> grind
+  simpa only [sectorA_lab] using lab_gap_sq
+
 theorem pred_stiffness_2 : stiffness 2 = 24/361 := by
   simp [stiffness] <;> grind
-theorem pred_gap_sq_2 : sectorA 2 * sectorA 2
-    = 1044484/1000000 := by
-  rw [pred_sectorA_2] <;> grind
+
 theorem pred_sectorA_3 : sectorA 3 = 1533/1000 := by
   simp [sectorA] <;> grind
 theorem pred_stiffness_3 : stiffness 3 = 36/361 := by
@@ -92,15 +86,26 @@ theorem pred_gap_sq_20 : sectorA 20 * sectorA 20
     = 104448400/1000000 := by
   rw [pred_sectorA_20] <;> grind
 
-/-- Ramp table: Dr values from gate profiles as exact fractions,
-gradient component for psi2 = 1 is exactly -Dr. -/
+/-- The fractions are the continuum peak slopes of the gate's three tanh ramps,
+obtained by dividing amplitude by width. They serve as prescribed forward
+differences in the rational model. The gate's sampled numerical maxima are
+approximately `0.004998959`, `0.024870600`, and `0.085721532`.
+With the second spinor component equal to one, the first gradient component
+is the negative of the prescribed difference.
+
+See the [gate script](https://zenodo.org/api/records/25661461/files/01-density-gradient-gate.py/content)
+and [results](https://zenodo.org/api/records/25661461/files/01-density-gradient-results.json/content). -/
 theorem pred_ramp_table (r:Field)(psi:Spinor)(n:Nat)
     (hp:psi.2 n = 1) :
     (D r n = 1/200 → (gradTerm r psi).1 n = -1/200)
     ∧ (D r n = 1/40 → (gradTerm r psi).1 n = -1/40)
     ∧ (D r n = 7/80 → (gradTerm r psi).1 n = -7/80) := by
-  refine ⟨fun hr => ?_, fun hr => ?_, fun hr => ?_⟩ <;>
-    simp [gradTerm, hr, hp] <;> grind
+  refine ⟨?_, fun hr => pred_sign r psi n hr hp, ?_⟩
+  · intro hr
+    rw [gradTerm_fst, hr, hp, Rat.mul_one] <;> grind
+  · intro hr
+    rw [gradTerm_fst, hr, hp, Rat.mul_one] <;> grind
+
 /-- Heavy sector gradient exceeds light at same Dr > 0. -/
 theorem heavy_grad_dominates {dr:Rat}(h:0<dr) :
     (1/200000000) * dr < (511/1000) * dr := by

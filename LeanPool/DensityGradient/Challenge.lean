@@ -6,7 +6,7 @@ Authors: Joseph Bolle
 
 module
 
-public import LeanPool.DensityGradient.Stability
+public import LeanPool.DensityGradient
 meta import LeanPoolLinters.Challenge
 
 /-! # Density-gradient sector and splitting exercises -/
@@ -14,19 +14,6 @@ meta import LeanPoolLinters.Challenge
 challenge_pair
 
 open LeanPool.DensityGradient
-
-public theorem sectorA_lab_challenge : sectorA 1 = 511 / 1000 := sorry
-
-public theorem no_constant_mass_challenge : ∀ (r : Field) (i j : Nat),
-    r i ≠ r j → ∀ c : Rat, ¬ (r i = c ∧ r j = c) := sorry
-
-public theorem gradTerm_const_challenge : ∀ (c : Rat) (psi : Spinor),
-    gradTerm (constField c) psi = (constField 0, constField 0) := sorry
-
-public theorem D_stiffness_challenge : ∀ (rho : Field),
-    D (fun n => stiffness (rho n)) = fun n => (12 / 361) * D rho n := sorry
-
-public theorem compensation_nonneg_iff_challenge : ∀ {S0 rho : Rat}, 0 ≤ compensation S0 rho ↔ rho ≤ S0 := sorry
 
 public theorem compFpp_pos_low_challenge : ∀ {y : Rat}, y ≤ 177 → 0 < compFpp y := sorry
 
@@ -38,3 +25,18 @@ public theorem no_common_freq_step_challenge : ∀ {y1 y2 : Rat},
 
 public theorem two_boundaries_challenge : ∀ {S0 rho : Rat},
     rho ≤ S0 → rho ≤ 177 → 0 ≤ compensation S0 rho ∧ 0 < compFpp rho := sorry
+
+public theorem chain_landau_minimizers_challenge :
+    ∀ (n : Nat) (rc rho coupling : Rat)
+    (field : Fin (n + 1) → Rat), 0 < coupling → (∃ a : Rat, a * a = rho - rc) →
+      ((∀ other : Fin (n + 1) → Rat,
+          chainLandauEnergy n rc rho coupling field ≤ chainLandauEnergy n rc rho coupling other) ↔
+        ∃ a : Rat, a * a = rho - rc ∧ ∀ i, field i = a) :=
+  sorry
+
+public theorem coupled_split_uniform_minimizer_iff_challenge :
+    ∀ (S0 y coupling : Rat), 0 < y → y < S0 →
+      ((∀ d : Rat, 0 ≤ y + d → y + d ≤ S0 → 0 ≤ y - d → y - d ≤ S0 →
+          coupledSplitEnergy S0 y coupling 0 ≤ coupledSplitEnergy S0 y coupling d) ↔
+        0 ≤ compFpp y + 4 * coupling) :=
+  sorry

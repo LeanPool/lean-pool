@@ -6,7 +6,8 @@ Authors: Joseph Bolle
 
 module
 
-public import LeanPool.DensityGradient.Predictions
+public import LeanPool.DensityGradient.Action
+public import LeanPool.DensityGradient.C19Density
 
 /-!
 # Critical density, sector readout, gradient link
@@ -53,8 +54,8 @@ theorem sq_mono' {a b : Rat} (ha : 0 ≤ a) (h : a ≤ b) :
 @[expose] def compensation (S0 rho : Rat) : Rat := S0 - rho
 
 theorem compensation_nonneg_iff {S0 rho : Rat} :
-    0 ≤ compensation S0 rho ↔ rho ≤ S0 := by
-  simp [compensation] <;> grind
+    0 ≤ compensation S0 rho ↔ rho ≤ S0 :=
+  (Rat.le_iff_sub_nonneg rho S0).symm
 
 theorem compensation_zero_iff {S0 rho : Rat} :
     compensation S0 rho = 0 ↔ rho = S0 := by
@@ -119,26 +120,6 @@ theorem landau_stable {rc rho m : Rat} (h : rho ≤ rc) :
     have := sq_nonneg' (m * m); grind
   simp [landauE] <;> grind
 
-/-- A supplied nonzero rational `m` with `m * m = rho - rc` attains
-the global lower bound and has negative energy. -/
-theorem landau_unstable {rc rho m : Rat} (h : rho - rc = m * m)
-    (hm : m ≠ 0) :
-    landauE rc rho m = -((rho - rc) * (rho - rc) / 4)
-    ∧ landauE rc rho m < 0 := by
-  have hsq : 0 < m * m := sq_pos' hm
-  constructor
-  · have hf := landau_factor rc rho m
-    rw [show m * m - (rho - rc) = 0 by grind] at hf
-    grind
-  · have hf := landau_factor rc rho m
-    rw [show m * m - (rho - rc) = 0 by grind] at hf
-    have hpos : 0 < (rho - rc) * (rho - rc) / 4 := by
-      have he : (rho - rc) * (rho - rc) = (m * m) * (m * m) := by
-        rw [h]
-      rw [he]
-      have := Rat.mul_pos hsq hsq; grind
-    grind
-
 /-- Global lower bound all rho: E >= -(rho-rc)^2/4, equality
 iff m^2 = rho-rc. -/
 theorem landau_lower_bound (rc rho m : Rat) :
@@ -157,15 +138,23 @@ theorem landau_minimizer_iff {rc rho m : Rat} :
   · intro he
     have hsq : (m * m - (rho - rc)) * (m * m - (rho - rc)) = 0 := by
       grind
-    by_cases hz : m * m - (rho - rc) = 0
-    · grind
-    · exfalso
-      have hpos : 0 < (m * m - (rho - rc)) * (m * m - (rho - rc)) := by
-        have hnn := sq_nonneg' (m * m - (rho - rc)); grind
-      grind
+    rcases Rat.mul_eq_zero.mp hsq with zero | zero <;> grind
   · intro he
     rw [show m * m - (rho - rc) = 0 by grind] at hf
     grind
+
+/-- A supplied nonzero rational `m` with `m * m = rho - rc` attains
+the global lower bound and has negative energy. -/
+theorem landau_unstable {rc rho m : Rat} (h : rho - rc = m * m)
+    (hm : m ≠ 0) :
+    landauE rc rho m = -((rho - rc) * (rho - rc) / 4)
+    ∧ landauE rc rho m < 0 := by
+  have equality := landau_minimizer_iff.mpr h.symm
+  refine ⟨equality, ?_⟩
+  rw [equality, h]
+  have positive := sq_pos' hm
+  have squarePositive := Rat.mul_pos positive positive
+  grind
 
 /-- Boundary itself: at rho = rc, E = m^4/4, quartic flat. -/
 theorem landau_at_critical (rc m : Rat) :
@@ -210,8 +199,8 @@ theorem readout_unique {a b a' b' : Rat}
     · grind
   constructor <;> grind
 
-/-- Sector masses ordered: heavy above light for x > 0. -/
-theorem sector_ordered {x : Rat} (_hx : 0 < x) (hx1 : 1 ≤ x) :
+/-- The heavy sector exceeds the light sector when `1 ≤ x`. -/
+theorem sector_ordered {x : Rat} (hx1 : 1 ≤ x) :
     sectorB x < sectorA x := by
   simp [sectorA, sectorB] <;> grind
 
@@ -227,9 +216,8 @@ theorem readout_interval {lo hi x : Rat}
 A mass gradient exactly. -/
 theorem density_grad_of_sectorA (rho : Field) (n : Nat) :
     D rho n = (1000 / 511) * D (fun k => sectorA (rho k)) n := by
-  have he : D (fun k => sectorA (rho k)) n = (511/1000) * D rho n := by
-    simp [D, sectorA] <;> grind
-  rw [he] <;> grind
+  rw [D_sectorA rho]
+  grind
 
 /-- Critical crossing readout: sector A mass at compensation
 boundary and stiffness there, one statement. -/

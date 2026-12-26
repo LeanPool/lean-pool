@@ -11,11 +11,14 @@ public import LeanPool.DensityGradient.Gradient
 /-!
 # Bounds, obstruction, predictions
 
-Obstruction: no single constant mass matches a varying profile
-at two sites with different r (mass readout differs), local
-rotation preserves det/trace so cannot flatten r, real rescaling
-adds anti-symmetric (anti-Hermitian analogue) term unless constant.
-Predictions: exact rational ramp numbers matching gate profiles.
+A constant mass cannot match a profile that differs between two sites.
+The determinant of the mass matrix preserves the squared mass in the
+rotation obstruction. The commutator in `Action` gives the extra term
+from rescaling by a varying field.
+
+The ramp examples use exact continuum peak slopes as inputs to the rational
+forward-difference model. The gate reports sampled numerical gradients
+for the continuous profiles.
 -/
 
 namespace LeanPool.DensityGradient
@@ -27,17 +30,16 @@ equals r at both sites. -/
 theorem no_constant_mass (r:Field)(i j:Nat)(h:r i ≠ r j) :
     ∀ c:Rat, ¬ (r i = c ∧ r j = c) := by
   intro c hc; exact h (hc.1.trans hc.2.symm)
-/-- Stronger: constant-mass square differs from varying square
-on a test spinor concentrated in component 1 at site i when
-r(i+1)r(i) ≠ c^2 and psi2 = 0, D^2 psi1 = 0 hypotheses given. -/
+/-- The squared operator differs from the constant-mass readout on the given
+test spinor at this site when the squared masses differ. -/
 theorem obstruction_square (r:Field)(psi:Spinor)(n:Nat)(c:Rat)
     (hpsi:psi.2 n = 0) (hD:D (D psi.1) n = 0) (hD2:D psi.2 n = 0)
     (h1:psi.1 n = 1) (hne:r n * r n ≠ c*c) :
     (H r (H r psi)).1 n ≠ c*c := by
   rw [H_sq_clean_fst, hpsi, hD, hD2, h1]; simp <;> grind
-/-- Rotation obstruction: conjugation by any matrix with det 1
-preserves det of mass term, so flattened mass c must satisfy
-c^2 = r^2. -/
+/-- Multiplying the mass matrix on both sides by matrices of determinant one
+preserves its determinant. If the result is another mass matrix, their
+squared masses agree. -/
 theorem rotation_preserves_mass_sq (u:Mat2)(r c:Rat)
     (hu:Mat2.det u = 1)
     (h:Mat2.mul (Mat2.mul u (Mat2.smul r Mat2.sigma3)) u
@@ -45,11 +47,8 @@ theorem rotation_preserves_mass_sq (u:Mat2)(r c:Rat)
   have hd := congrArg Mat2.det h
   simp [Mat2.det_mul, hu, Mat2.mass_det] at hd
   grind
-/-- Rescaling obstruction (real analogue): rescaling factor f
-with Df ≠ 0 adds nonzero term Df * psi; only constant f adds 0. -/
-theorem rescaling_term (f psi:Field)(n:Nat) :
-    D (mulOp f psi) n - f (n+1) * D psi n = D f n * psi n := by
-  exact commutator f psi n
+/-- If the commutator's correction vanishes for every field, the rescaling
+factor has zero forward difference at that site. -/
 theorem rescaling_zero_iff (f:Field)(n:Nat)
     (h:∀ psi:Field, D f n * psi n = 0) : D f n = 0 := by
   have := h (constField 1); simpa [constField] using this
@@ -66,42 +65,33 @@ theorem not_boundary_only :
 /-- Lipschitz: sector A mass change bounded by coupling times
 density change, exact equality form. -/
 theorem sectorA_lipschitz (x y:Rat) :
-    absRat (sectorA x - sectorA y) = (511/1000) * absRat (x - y) := by
+    (sectorA x - sectorA y).abs = (511/1000) * (x - y).abs := by
   rw [show sectorA x - sectorA y = (511/1000)*(x-y) by
-        simp [sectorA] <;> grind, absRat_mul,
-      show absRat (511/1000 : Rat) = 511/1000 from
-        absRat_of_nonneg (by grind)]
+        simp [sectorA] <;> grind, rat_abs_mul,
+      Rat.abs_of_nonneg (show (0 : Rat) ≤ 511/1000 by grind)]
 theorem sectorB_lipschitz (x y:Rat) :
-    absRat (sectorB x - sectorB y) = (1/200000000) * absRat (x - y) := by
+    (sectorB x - sectorB y).abs = (1/200000000) * (x - y).abs := by
   rw [show sectorB x - sectorB y = (1/200000000)*(x-y) by
-        simp [sectorB] <;> grind, absRat_mul,
-      show absRat (1/200000000 : Rat) = 1/200000000 from
-        absRat_of_nonneg (by grind)]
+        simp [sectorB] <;> grind, rat_abs_mul,
+      Rat.abs_of_nonneg (show (0 : Rat) ≤ 1/200000000 by grind)]
 /-- Interval propagation: density in [lo,hi] puts sector A in
 [511/1000 lo, 511/1000 hi] for lo ≤ hi. -/
 theorem sectorA_interval {lo hi x:Rat} (h1:lo≤x)(h2:x≤hi) :
     (511/1000)*lo ≤ sectorA x ∧ sectorA x ≤ (511/1000)*hi := by
   constructor <;> simp [sectorA] <;> grind
-/-- Gradient bound for sector A from density-gradient bound. -/
-theorem sectorA_grad_bound (rho:Field)(psi:Spinor)(n:Nat)(B P:Rat)
-    (hB:0≤B)(hP:0≤P)(h1:absRat (D rho n)≤B)(h2:absRat (psi.2 n)≤P) :
-    absRat ((gradTerm (fun k => sectorA (rho k)) psi).1 n)
-      ≤ (511/1000) * B * P := by
-  have hD : absRat (D (fun k => sectorA (rho k)) n)
-      ≤ (511/1000) * B := by
-    have he : D (fun k => sectorA (rho k)) n
-        = (511/1000) * D rho n := by simp [D, sectorA] <;> grind
-    rw [he, absRat_mul,
-      show absRat (511/1000 : Rat) = 511/1000 from
-        absRat_of_nonneg (by grind)]
-    exact Rat.mul_le_mul_of_nonneg_left h1 (by grind)
-  have h := gradTerm_bound (fun k => sectorA (rho k)) psi n
-    ((511/1000)*B) P (by grind) hP hD h2
-  grind
-/-- Predictions, exact rational gate analogues. -/
+/-- Gradient bound for sector A from density-gradient and spinor bounds. -/
+theorem sectorA_grad_bound (rho : Field) (psi : Spinor) (n : Nat) (B P : Rat)
+    (hB : (D rho n).abs ≤ B) (hP : (psi.2 n).abs ≤ P) :
+    ((gradTerm (fun k => sectorA (rho k)) psi).1 n).abs ≤ (511/1000) * B * P := by
+  have coefficient_nonneg : (0 : Rat) ≤ 511/1000 := by grind
+  refine gradTerm_bound (fun k => sectorA (rho k)) psi n ((511/1000) * B) P ?_ hP
+  rw [D_sectorA, rat_abs_mul, Rat.abs_of_nonneg coefficient_nonneg]
+  exact Rat.mul_le_mul_of_nonneg_left hB coefficient_nonneg
+
+/-- Exact arithmetic examples for the rational model. -/
 theorem pred_ramp_005 : (511/1000:Rat) + 1/20 = 561/1000 := by grind
-theorem pred_grad_gentle : absRat ((1:Rat)/200) = 1/200 :=
-  absRat_of_nonneg (by grind)
+theorem pred_grad_gentle : ((1 : Rat)/200).abs = 1/200 :=
+  Rat.abs_of_nonneg (by grind)
 theorem pred_sectorA_double : sectorA 2 = 511/500 := by
   simp [sectorA] <;> grind
 theorem pred_sectorA_half : sectorA (1/2) = 511/2000 := by
