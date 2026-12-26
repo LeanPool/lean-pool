@@ -206,8 +206,8 @@ theorem IsExtremal.minimum (hab : a < b) {m A : ℝ} (hm : m < -1) {γ γ' : Cur
   · have : 0 ≤ |s| ^ (-m) := by positivity
     nlinarith
 
-/-- For `m > 0` the curve found gives the least value among the curves with the same end
-tangents whose curvature is never nought and lies on the same side. -/
+/-- For `m > 0`, Euler's curve minimizes the energy among competitors with the same end slopes
+and the same strict curvature sign. Equality forces the same slopes throughout the interval. -/
 theorem IsExtremal.minimum_of_pos (hab : a < b) {m A : ℝ} (hm : 0 < m) {γ γ' : Curve a b}
     (h : IsExtremal m A γ) (ht : SameTangents γ γ') (hc : ∀ x ∈ Icc a b, 0 < A * γ'.q x) :
     energy m γ ≤ energy m γ' ∧ (energy m γ' = energy m γ → ∀ x ∈ Icc a b, γ'.p x = γ.p x) := by
@@ -222,8 +222,8 @@ theorem IsExtremal.minimum_of_pos (hab : a < b) {m A : ℝ} (hm : 0 < m) {γ γ'
   have h2 := add_one_le_exp (log s * -m)
   nlinarith [mul_pos hm (sub_pos.2 h1)]
 
-/-- For `−1 < m < 0` the curve found does give the greatest value, but only among the curves
-with the same end tangents and without inflexion. -/
+/-- For `−1 < m < 0`, Euler's curve maximizes the energy among competitors with the same end slopes
+and the same weak curvature sign. Equality forces the same slopes throughout the interval. -/
 theorem IsExtremal.maximum (hab : a < b) {m A : ℝ} (hm : -1 < m) (hm0 : m < 0) {γ γ' : Curve a b}
     (h : IsExtremal m A γ) (ht : SameTangents γ γ') (hc : ∀ x ∈ Icc a b, 0 ≤ A * γ'.q x) :
     energy m γ' ≤ energy m γ ∧ (energy m γ' = energy m γ → ∀ x ∈ Icc a b, γ'.p x = γ.p x) := by

@@ -32,20 +32,23 @@ MSC: 49J05, 49K15, 53A04, 74K10, 01A50
 # The problem
 
 Among the curves between two points Euler seeks those for which the integral of a power `rᵐ` of the
-radius of curvature along the arc is a maximum or a minimum. For `m > 0` he calls the curves found
-minima; for `m < 0` he calls them maxima, since a straight line then gives the least value, nought.
-But the equation for the curves is of the fourth order, and the end tangents have to be given too,
-which in general excludes the straight line.
+radius of curvature along the arc is a maximum or a minimum. Euler derives the curve equation in
+E99 § 8. In § 9 he discusses the cycloid for `m = 1` and sets aside `m = -1` because his integral
+then depends only on the end tangents. In § 10 he calls the curves maxima for the remaining
+negative exponents. The comparisons here use graphs over `[a, b]` with `a < b` and prescribed end
+slopes, with the unsigned density agreeing with the radius-power density at nonzero curvature.
 
 # The proof
 
 For `m ≠ 0`, with `u = slopeMap m y'`, the energy density is `|u'|^(-m)`. The end tangents fix
 the mean of `u'`, and Euler's curves are those on which `u'` is constant. Bernoulli's inequality
-gives a minimum for `m < -1`. For `m > 0` it gives a minimum among competitors whose second
-derivative is everywhere nonzero and has the same sign as the extremal's. For `-1 < m < 0` it
-gives a maximum among competitors whose second derivative has the same weak sign as the
-extremal's, allowing zero. A wave of small amplitude and high frequency shows there is no
-maximum for `m < -1`.
+gives a minimum for `m < -1`. For `m > 0` it gives a fixed-slope minimum among competitors whose
+second derivative is everywhere nonzero and has the same sign as the extremal's. For `-1 < m < 0`
+it gives a maximum among competitors whose second derivative has the same weak sign as the
+extremal's, allowing zero. In both cases equality forces the same slopes everywhere, giving
+uniqueness up to vertical translation. A wave of small amplitude and high frequency shows there
+is no maximum for `m < -1`. If the second derivative is nonzero throughout the closed interval,
+there are competitors of greater energy arbitrarily close in the C² distance.
 
 # Sources
 

@@ -1,23 +1,25 @@
 slug: curvature-power
 title: "Powers of the radius of curvature: Euler's curves and the rectangular elastica"
 summary: >-
-  For a graph y = y(x) over [a, b] with a continuous second derivative and the radius of curvature
-  r, studies the integral E_m of r^m along the arc, for real m; E_(−2) is the elastic
-  (one-dimensional Willmore) energy. L. Euler (E99) found the curves with (1 + y'²)^((3m+1)/(2m))
-  = A y'' and said that for every negative m they make E_m a maximum. For m < −1 the opposite is
-  proved: the least value of E_m among the graphs with given slopes at a and b is (b − a)^(m+1)
-  |U(y'(b)) − U(y'(a))|^(−m), where U(p) = ∫₀ᵖ (1 + t²)^(−(3m+1)/(2m)) dt; it is attained by
-  Euler's curve, or by a straight line, and Euler's curve is the only one up to a vertical shift.
-  There is no greatest value: near any curve, in ordinates and slopes and with the same ends and
-  end tangents, E_m is as great as one likes, and a curve without inflexion is not a local maximum
-  even for the C² distance. For −1 < m < 0 Euler's curve is the unique maximum among the graphs
-  without inflexion with its end tangents, but for −1/2 < m < 0 there is no upper bound once
-  inflexions are allowed. For m > 0 it is the unique minimum among graphs whose second
-  derivative is everywhere nonzero and has the same sign as the extremal's. The rectangular
-  elastica dx = y² dy/√(c⁴ − y⁴) gives E_(−2) = 4(b − a)/c², its least value. In the results
-  on minima and maxima only the abscissae of the ends and
-  the slopes there are given, not the ordinates; the equation with a second constant, which fixed
-  ends need, is not treated.
+  For a graph y = y(x) with a continuous second derivative over [a, b], where a < b, E_m is the
+  integral of an unsigned curvature density. Where y'' is nonzero, the density agrees with that
+  of the radius-power integral ∫ r^m ds. At zero curvature the Lean density for positive m is
+  zero by the convention for real powers. E_(−2) is the elastic (one-dimensional Willmore)
+  energy. In E99 § 8 Euler derives the curve equation (1 + y'²)^((3m+1)/(2m)) = A y''. In § 9 he
+  sets aside m = −1 because his integral depends only on the end tangents, and in § 10 he calls
+  the curves maxima for the other negative exponents. For m < −1 the least E_m at prescribed end
+  slopes is (b − a)^(m+1) |U(y'(b)) − U(y'(a))|^(−m), where U(p) = ∫₀ᵖ (1 + t²)^(−(3m+1)/(2m))
+  dt. Euler's curve attains this value, with a straight line when the end slopes agree. The
+  minimizer is unique up to vertical translation. Near any graph, in ordinates and slopes and
+  with the same ends and end slopes, the energy is unbounded above. If the second derivative is
+  nowhere zero on the closed interval, there are graphs of greater energy arbitrarily close also
+  in second derivative. For −1 < m < 0 the curve is the unique maximizer up to vertical
+  translation among graphs with the same end slopes and the same weak curvature sign, allowing
+  zero. For −1/2 < m < 0 the energy is unbounded above when the sign restriction is dropped. For
+  m > 0 the curve is the unique minimizer up to vertical translation among graphs with the same
+  end slopes and the same strict curvature sign throughout the interval. On the branch 0 < y < c,
+  the rectangular elastica dx = y² dy/√(c⁴ − y⁴) gives E_(−2) = 4(b − a)/c², the least value for
+  its end slopes. The extremum comparisons prescribe end slopes and leave the end heights free.
 branch: calculus of variations
 entry_module: LeanPool.CurvaturePower
 authors:
@@ -61,7 +63,7 @@ main_results:
     same slope everywhere, so that it differs by a vertical shift.
   source_ref: >-
     Contrary to L. Euler, E99, Comment. acad. sci. Petrop. 10 (1747), 164–180, § 10, who calls
-    these curves maxima for negative m. For m = −2 the function U is the function G of H.-C.
+    these curves maxima for negative m other than m = −1. For m = −2 the function U is the function G of H.-C.
     Grunau and S. Okabe, arXiv:2103.15382, (1.6), who note that Euler knew the elastica in
     explicit form.
 - declaration: CurvaturePower.IsExtremal.maximum
@@ -70,22 +72,24 @@ main_results:
     graphs over the same interval with the same end slopes and with A y'' ≥ 0, and any other with
     the same value has the same slope everywhere.
   source_ref: >-
-    Euler, E99, § 10, with a restriction on inflexions, which cannot be dropped for −1/2 < m < 0.
+    Euler, E99, § 10, with a weak curvature-sign condition. Dropping that condition leaves the
+    energy unbounded above for −1/2 < m < 0.
 - declaration: CurvaturePower.IsExtremal.minimum_of_pos
   informal: >-
     For m > 0 a curve with A y'' = (1 + y'²)^((3m+1)/(2m)) has the least E_m among the graphs over
     the same interval with the same end slopes and with A y'' > 0, and any other with the same
     value has the same slope everywhere.
   source_ref: >-
-    Euler, E99, § 9.
+    Euler, E99, § 8, for the curve equation. The minimum for every positive exponent with
+    prescribed end slopes and the same strict curvature sign is a fixed-slope variant.
 - declaration: CurvaturePower.exists_near_energy_gt
   informal: >-
     For m < −1, near any graph, uniformly in ordinates and slopes, there are graphs with the same
     ends and end tangents for which E_m is as great as one likes.
 - declaration: CurvaturePower.exists_near_energy_gt_of_ne_zero
   informal: >-
-    For m < −1, if y'' does not vanish, there are graphs with the same ends and end tangents, as
-    near as one likes in y, y' and y'', for which E_m is greater.
+    For m < −1, if y'' is nonzero throughout [a, b], there are graphs with the same ends and
+    end tangents, as near as one likes in y, y' and y'', for which E_m is greater.
 - declaration: CurvaturePower.exists_energy_gt_of_neg
   informal: >-
     For −1/2 < m < 0 and any graph there are graphs with the same ends and end tangents for which

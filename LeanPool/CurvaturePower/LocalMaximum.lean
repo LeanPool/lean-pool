@@ -9,11 +9,11 @@ public import LeanPool.CurvaturePower.Curve
 import Mathlib.Analysis.Convex.Deriv
 
 /-!
-# No local maximum without inflexion
+# Local improvement at nowhere-zero curvature
 
-For `m < -1` a curve whose second derivative does not vanish is not a maximum among the curves with
-the same ends and end tangents that are near to it, even if the second derivatives are to be near
-too. The gain comes from the uniform convexity of the power `-m > 1`.
+For `m < -1` and second derivative nonzero throughout the closed interval, there are competitors
+of greater energy with the same ends and end tangents, arbitrarily close even in second derivative.
+The gain comes from the uniform convexity of the power `-m > 1`.
 -/
 
 @[expose] public section
@@ -83,9 +83,9 @@ theorem exists_gain {n A B : ℝ} (hn : 1 < n) (hA : 0 < A) (hB : 0 < B) : ∃ c
     rw [show -(q + u) = -q - u by ring, show -(q - u) = -q + u by ring]
     linarith
 
-/-- For `m < −1`: if the curve has no inflexion, there is another
-with the same ends and end tangents, as near to it as one likes in ordinates, slopes and second
-derivatives, on which `∫ rᵐ ds` is greater. -/
+/-- For `m < −1`, a curve whose second derivative is nonzero throughout the closed interval has
+competitors of greater energy with the same ends and end tangents, arbitrarily close in ordinates,
+slopes and second derivatives. -/
 theorem exists_near_energy_gt_of_ne_zero (hab : a < b) {m : ℝ} (hm : m < -1) (γ : Curve a b)
     (hq : ∀ x ∈ Icc a b, γ.q x ≠ 0) {δ : ℝ} (hδ : 0 < δ) :
     ∃ γ' : Curve a b, SameEnds γ γ' ∧ (∀ x ∈ Icc a b, |γ'.y x - γ.y x| ≤ δ ∧

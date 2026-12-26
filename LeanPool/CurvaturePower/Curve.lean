@@ -12,8 +12,10 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 /-!
 # Graphs and the integral of a power of the radius of curvature
 
-Curves are graphs `y = y(x)` over an interval, with a continuous second derivative. The integral of
-the power `m` of the radius of curvature along the arc is `energy m`. For `m = -2` it is the
+Curves are graphs `y = y(x)` over an interval, with a continuous second derivative. The energy
+`energy m` integrates an unsigned curvature density. At nonzero curvature it agrees with the
+density of the radius-power integral `∫ rᵐ ds`. For positive `m` the Lean density is zero at
+zero curvature by the convention for real powers of zero. For `m = -2` this energy is the
 elastic, or one-dimensional Willmore, energy.
 
 A wave of small amplitude and high frequency can be added to a curve without a change of its ends
@@ -45,13 +47,14 @@ structure Curve (a b : ℝ) where
 def SameEnds (γ γ' : Curve a b) : Prop :=
   γ'.y a = γ.y a ∧ γ'.y b = γ.y b ∧ γ'.p a = γ.p a ∧ γ'.p b = γ.p b
 
-/-- The integrand `Z` of Euler, for which `rᵐ ds = Z dx`. -/
+/-- The unsigned version of Euler's density in E99 § 5, using `|q|` for the second derivative
+factor. For `q ≠ 0` it satisfies `rᵐ ds = density m p q dx`. -/
 noncomputable def density (m p q : ℝ) : ℝ := (1 + p ^ 2) ^ ((3 * m + 1) / 2) * |q| ^ (-m)
 
-/-- The integral `∫ rᵐ ds`. -/
+/-- The integral of the unsigned density along the graph. -/
 noncomputable def energy (m : ℝ) (γ : Curve a b) : ℝ := ∫ x in a..b, density m (γ.p x) (γ.q x)
 
-/-- The integrand is `rᵐ √(1 + p²)`, with `r = (1 + p²)^(3/2)/|q|`. -/
+/-- At nonzero curvature the integrand is `rᵐ √(1 + p²)`, with `r = (1 + p²)^(3/2)/|q|`. -/
 theorem density_eq (m p : ℝ) {q : ℝ} (hq : q ≠ 0) :
     density m p q = ((1 + p ^ 2) ^ (3 / 2 : ℝ) / |q|) ^ m * √(1 + p ^ 2) := by
   have h : 0 < 1 + p ^ 2 := by positivity
