@@ -213,7 +213,7 @@ private lemma gradient_mul_hUmem_2 :
             ∀ (n : ℕ), MemLp (m0 := MeasureSpace.toMeasurableSpace) (Uₙ n) (2 : ℝ≥0∞) volume
     := by
   intro u hu ε₀ ε hε_pos Uₙ n
-  apply (memLp_iff).2
+  apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
   have hbound := young_convolution_nonneg_integral_one_of_aemeasurable
     (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num)
     (mollifier_nonneg (hε_pos n))
@@ -235,7 +235,7 @@ private lemma gradient_mul_hVmem_3 :
             ∀ (n : ℕ), MemLp (m0 := MeasureSpace.toMeasurableSpace) (Vₙ n) (2 : ℝ≥0∞) volume
     := by
   intro v hv ε₀ ε hε_pos Vₙ n
-  apply (memLp_iff).2
+  apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
   have hbound := young_convolution_nonneg_integral_one_of_aemeasurable
     (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num)
     (mollifier_nonneg (hε_pos n))
@@ -260,7 +260,7 @@ private lemma gradient_mul_hDUmem_4 :
             ∀ (n : ℕ), MemLp (m0 := MeasureSpace.toMeasurableSpace) (DUₙ n) (2 : ℝ≥0∞) volume
     := by
   intro Du hDu i ε₀ ε hε_pos DUₙ n
-  apply (memLp_iff).2
+  apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
   have hbound := young_convolution_nonneg_integral_one_of_aemeasurable
     (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num)
     (mollifier_nonneg (hε_pos n))
@@ -285,7 +285,7 @@ private lemma gradient_mul_hDVmem_5 :
             ∀ (n : ℕ), MemLp (m0 := MeasureSpace.toMeasurableSpace) (DVₙ n) (2 : ℝ≥0∞) volume
     := by
   intro Dv hDv i ε₀ ε hε_pos DVₙ n
-  apply (memLp_iff).2
+  apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
   have hbound := young_convolution_nonneg_integral_one_of_aemeasurable
     (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num)
     (mollifier_nonneg (hε_pos n))

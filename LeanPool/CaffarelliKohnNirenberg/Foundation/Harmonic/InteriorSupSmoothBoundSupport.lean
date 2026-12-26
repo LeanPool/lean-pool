@@ -201,24 +201,24 @@ theorem exists_smooth_cutoff_one_near_compact
         ∀ x ∈ W, ξ x = 1 := by
   classical
   let d : ∀ x : K, ℝ := fun x => Classical.choose
-    (Metric.nhds_basis_closedBall.mem_iff.1 (hU.mem_nhds (hKU x.2)))
-  have hd : ∀ x : K, 0 < d x ∧ Metric.closedBall x.1 (d x) ⊆ U := by
+    (Metric.nhds_basis_closedBall.mem_iff.1 (hU.mem_nhds (hKU x.property)))
+  have hd : ∀ x : K, 0 < d x ∧ Metric.closedBall x.val (d x) ⊆ U := by
     intro x
     exact Classical.choose_spec
-      (Metric.nhds_basis_closedBall.mem_iff.1 (hU.mem_nhds (hKU x.2)))
-  let b : ∀ x : K, ContDiffBump x.1 := fun x =>
+      (Metric.nhds_basis_closedBall.mem_iff.1 (hU.mem_nhds (hKU x.property)))
+  let b : ∀ x : K, ContDiffBump x.val := fun x =>
     ⟨d x / 2, d x, half_pos (hd x).1, half_lt_self (hd x).1⟩
-  have hbout : ∀ x : K, Metric.closedBall x.1 (b x).rOut ⊆ U := by
+  have hbout : ∀ x : K, Metric.closedBall x.val (b x).rOut ⊆ U := by
     intro x
     simpa [b] using (hd x).2
-  have hcover : K ⊆ ⋃ x : K, Metric.ball x.1 (b x).rIn := by
+  have hcover : K ⊆ ⋃ x : K, Metric.ball x.val (b x).rIn := by
     intro y hy
     refine Set.mem_iUnion.2 ⟨⟨y, hy⟩, ?_⟩
     exact Metric.mem_ball_self (b ⟨y, hy⟩).rIn_pos
   obtain ⟨s, hs⟩ := hK.elim_finite_subcover
-    (fun x : K => Metric.ball x.1 (b x).rIn)
+    (fun x : K => Metric.ball x.val (b x).rIn)
     (fun _ => Metric.isOpen_ball) hcover
-  let W : Set Vec3 := ⋃ x ∈ s, Metric.ball x.1 (b x).rIn
+  let W : Set Vec3 := ⋃ x ∈ s, Metric.ball x.val (b x).rIn
   have hWopen : IsOpen W := by
     dsimp [W]
     exact isOpen_biUnion fun _ _ => Metric.isOpen_ball
@@ -259,15 +259,15 @@ theorem exists_smooth_cutoff_one_near_compact
     dsimp [ξ]
     constructor <;> linarith only [hPnonneg, hPle]
   have hξsupport : Function.support ξ ⊆
-      ⋃ x ∈ s, Metric.closedBall x.1 (b x).rOut := by
+      ⋃ x ∈ s, Metric.closedBall x.val (b x).rOut := by
     intro y hy
     by_contra hnot
     have hzero : ∀ x ∈ s, (b x : Vec3 → ℝ) y = 0 := by
       intro x hxs
-      have hclosed : y ∉ Metric.closedBall x.1 (b x).rOut := by
+      have hclosed : y ∉ Metric.closedBall x.val (b x).rOut := by
         intro hyclosed
         exact hnot (Set.mem_iUnion₂.2 ⟨x, hxs, hyclosed⟩)
-      have hball : y ∉ Metric.ball x.1 (b x).rOut := fun hyball =>
+      have hball : y ∉ Metric.ball x.val (b x).rOut := fun hyball =>
         hclosed (Metric.ball_subset_closedBall hyball)
       have hns : y ∉ Function.support (b x : Vec3 → ℝ) := by
         simpa only [(b x).support_eq] using hball
@@ -282,23 +282,23 @@ theorem exists_smooth_cutoff_one_near_compact
     change ξ y ≠ 0 at hy
     exact hy hξy
   have hTcompact : IsCompact
-      (⋃ x ∈ s, Metric.closedBall x.1 (b x).rOut) := by
-    exact s.isCompact_biUnion fun x hx => isCompact_closedBall x.1 (b x).rOut
+      (⋃ x ∈ s, Metric.closedBall x.val (b x).rOut) := by
+    exact s.isCompact_biUnion fun x hx => isCompact_closedBall x.val (b x).rOut
   have hξcompact : HasCompactSupport ξ :=
     HasCompactSupport.of_support_subset_isCompact hTcompact hξsupport
-  have hTsubU : (⋃ x ∈ s, Metric.closedBall x.1 (b x).rOut) ⊆ U := by
+  have hTsubU : (⋃ x ∈ s, Metric.closedBall x.val (b x).rOut) ⊆ U := by
     intro y hy
     rcases Set.mem_iUnion₂.1 hy with ⟨x, hxs, hyx⟩
     exact hbout x hyx
   have hξtsupport : tsupport ξ ⊆ U := by
     have hclosure : closure (Function.support ξ) ⊆
-        ⋃ x ∈ s, Metric.closedBall x.1 (b x).rOut :=
+        ⋃ x ∈ s, Metric.closedBall x.val (b x).rOut :=
       closure_minimal hξsupport hTcompact.isClosed
     exact hclosure.trans hTsubU
   have hξone : ∀ y ∈ W, ξ y = 1 := by
     intro y hy
     rcases Set.mem_iUnion₂.1 hy with ⟨x, hxs, hyx⟩
-    have hclosed : y ∈ Metric.closedBall x.1 (b x).rIn :=
+    have hclosed : y ∈ Metric.closedBall x.val (b x).rIn :=
       Metric.ball_subset_closedBall hyx
     have hbval : (b x : Vec3 → ℝ) y = 1 := (b x).one_of_mem_closedBall hclosed
     have hPzero : P s y = 0 := Finset.prod_eq_zero hxs ?_

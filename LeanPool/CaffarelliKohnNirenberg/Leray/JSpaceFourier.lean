@@ -79,7 +79,7 @@ private theorem schwartzGradient_memLp (ψ : 𝓢(Vec3, ℝ)) :
     MemLp (schwartzGradient ψ) (2 : ℝ≥0∞) volume := by
   apply MemLp.of_eval
   intro i
-  have h := (∂_{basisVec i} ψ).memLp (2 : ℝ≥0∞) volume
+  have h := (∂_{basisVec i} ψ).memLp (2 : ℝ≥0∞) (by norm_num) volume
   have heq : (fun x : Vec3 => schwartzGradient ψ x i) =
       fun x => (∂_{basisVec i} ψ) x := by
     funext x
@@ -161,7 +161,7 @@ private theorem schwartz_abs_eLpNorm (ψ : 𝓢(Vec3, ℝ)) :
     funext x
     simp only [Real.norm_eq_abs]
   rw [habs]
-  exact eLpNorm_norm ψ (ψ.memLp (2 : ℝ≥0∞) volume).aestronglyMeasurable
+  exact eLpNorm_norm ψ (ψ.memLp (2 : ℝ≥0∞) (by norm_num) volume).aestronglyMeasurable
 
 private theorem schwartzGradient_cutoff_tail_tendsto (ψ : 𝓢(Vec3, ℝ)) :
     Tendsto (fun n : ℕ => eLpNorm
@@ -271,7 +271,7 @@ private theorem cutoffSchwartzGradient_toLp_tendsto (ψ : 𝓢(Vec3, ℝ)) :
         (32 / r n) * |ψ x|) (2 : ℝ≥0∞) volume := by
     exact ((schwartzGradient_memLp ψ).indicator
       (CKN.measurableSet_euclideanBall 0 (r n)).compl.nullMeasurableSet).norm.add
-      ((ψ.memLp (2 : ℝ≥0∞) volume).norm.const_mul _)
+      ((ψ.memLp (2 : ℝ≥0∞) (by norm_num) volume).norm.const_mul _)
   have hψabs := schwartz_abs_eLpNorm ψ
   have hmajorBound (n : ℕ) :
       eLpNorm (fun x : Vec3 => ‖((CKN.euclideanBall (0 : Vec3) (r n))ᶜ.indicator grad) x‖ +
@@ -302,7 +302,7 @@ private theorem cutoffSchwartzGradient_toLp_tendsto (ψ : 𝓢(Vec3, ℝ)) :
         atTop (nhds 0) := by
       simpa [r] using ENNReal.Tendsto.mul_const
         cutoffSchwartzGradient_radius_factor_tendsto
-        (Or.inr ((ψ.memLp (2 : ℝ≥0∞) volume).eLpNorm_ne_top))
+        (Or.inr ((ψ.memLp (2 : ℝ≥0∞) (by norm_num) volume).eLpNorm_ne_top))
     have hsum := htailTendsto.add hprod
     have hnonneg : ∀ᶠ n : ℕ in atTop, (0 : ℝ≥0∞) + 0 ≤ eLpNorm
         (fun x : Vec3 => ‖((CKN.euclideanBall (0 : Vec3) (r n))ᶜ.indicator grad) x‖ +
@@ -369,11 +369,9 @@ private theorem cutoffSchwartzGradient_toLp_tendsto (ψ : 𝓢(Vec3, ℝ)) :
       Filter.Eventually.of_forall fun _ => by simp
     simpa using tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hmajor
       hnonneg (Filter.Eventually.of_forall herrorBound)
-  have hgradLimit : Tendsto gradNLp atTop (nhds gradLp) :=
-    (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' gradN
-      (fun n => cutoffSchwartzGradient_memLp ψ n) grad (schwartzGradient_memLp ψ)).2
-      herrorTendsto
-  simpa [gradNLp, gradN, gradLp, grad] using hgradLimit
+  simpa [gradNLp, gradN, gradLp, grad] using
+    ((Lp.tendsto_Lp_iff_tendsto_eLpNorm'' gradN
+      (fun n => cutoffSchwartzGradient_memLp ψ n) grad (schwartzGradient_memLp ψ)).2 herrorTendsto)
 
 /-- The weak divergence identity extends from compact tests to every real
 Schwartz test. -/

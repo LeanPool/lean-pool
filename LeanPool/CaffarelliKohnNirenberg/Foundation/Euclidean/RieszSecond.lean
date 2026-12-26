@@ -207,19 +207,19 @@ theorem rieszSecondCubeStar_volume (Q : DyadicIndex) :
 theorem rieszSecondCubeStar_volume_sum {F : Vec3 → ℝ} {height : ℝ}
     (D : CZDecomposition F height) :
     (∑' Q : {Q // Q ∈ D.cubes},
-      volume (rieszSecondCubeStar Q.1)) ≤
+      volume (rieszSecondCubeStar Q.val)) ≤
       ENNReal.ofReal (32 * Real.pi * Real.sqrt 3) *
         (dyadicL1Norm F / ENNReal.ofReal height) := by
   calc
-    (∑' Q : {Q // Q ∈ D.cubes}, volume (rieszSecondCubeStar Q.1)) ≤
+    (∑' Q : {Q // Q ∈ D.cubes}, volume (rieszSecondCubeStar Q.val)) ≤
         ∑' Q : {Q // Q ∈ D.cubes},
           ENNReal.ofReal (32 * Real.pi * Real.sqrt 3) *
-            volume (dyadicCubeSet Q.1) := by
+            volume (dyadicCubeSet Q.val) := by
       apply tsum_le_tsum
       intro Q
-      exact rieszSecondCubeStar_volume Q.1
+      exact rieszSecondCubeStar_volume Q.val
     _ = ENNReal.ofReal (32 * Real.pi * Real.sqrt 3) *
-        (∑' Q : {Q // Q ∈ D.cubes}, volume (dyadicCubeSet Q.1)) := by
+        (∑' Q : {Q // Q ∈ D.cubes}, volume (dyadicCubeSet Q.val)) := by
       rw [ENNReal.tsum_mul_left]
     _ ≤ ENNReal.ofReal (32 * Real.pi * Real.sqrt 3) *
         (dyadicL1Norm F / ENNReal.ofReal height) := by
@@ -233,27 +233,27 @@ theorem rieszSecond_bad_output_measure {F : Vec3 → ℝ} {height level : ℝ}
     {C_H : ℝ≥0∞}
     (hBoutside :
       (∫⁻ x in (⋃ Q : {Q // Q ∈ D.cubes},
-          rieszSecondCubeStar Q.1)ᶜ, ENNReal.ofReal |B x|) ≤
+          rieszSecondCubeStar Q.val)ᶜ, ENNReal.ofReal |B x|) ≤
         C_H * (2 * dyadicL1Norm F)) :
     volume {x | level < |B x|} ≤
       ENNReal.ofReal (32 * Real.pi * Real.sqrt 3) *
           (dyadicL1Norm F / ENNReal.ofReal height) +
         (C_H * (2 * dyadicL1Norm F)) / ENNReal.ofReal level := by
-  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1
+  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val
   have hU : MeasurableSet U := by
     dsimp [U]
     apply MeasurableSet.iUnion
     intro Q
-    exact measurableSet_rieszSecondCubeStar Q.1
+    exact measurableSet_rieszSecondCubeStar Q.val
   have hUvol : volume U ≤
       ENNReal.ofReal (32 * Real.pi * Real.sqrt 3) *
         (dyadicL1Norm F / ENNReal.ofReal height) := by
     calc
       volume U ≤ ∑' Q : {Q // Q ∈ D.cubes},
-          volume (rieszSecondCubeStar Q.1) := by
+          volume (rieszSecondCubeStar Q.val) := by
         dsimp [U]
         exact measure_iUnion_le
-          (s := fun Q : {Q // Q ∈ D.cubes} => rieszSecondCubeStar Q.1)
+          (s := fun Q : {Q // Q ∈ D.cubes} => rieszSecondCubeStar Q.val)
       _ ≤ ENNReal.ofReal (32 * Real.pi * Real.sqrt 3) *
           (dyadicL1Norm F / ENNReal.ofReal height) :=
         rieszSecondCubeStar_volume_sum D
@@ -595,27 +595,27 @@ theorem rieszSecond_hormander_sum_bound {F : Vec3 → ℝ} {height : ℝ}
     (D : CZDecomposition F height) {T : (Vec3 → ℝ) → Vec3 → ℝ}
     {C_H : ℝ≥0∞}
     (hH : ∀ Q : {Q // Q ∈ D.cubes},
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
-        ENNReal.ofReal |T (dyadicBadPart F Q.1) x|) ≤
-        C_H * ∫⁻ x in dyadicCubeSet Q.1,
-          ENNReal.ofReal |dyadicBadPart F Q.1 x|) :
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
+        ENNReal.ofReal |T (dyadicBadPart F Q.val) x|) ≤
+        C_H * ∫⁻ x in dyadicCubeSet Q.val,
+          ENNReal.ofReal |dyadicBadPart F Q.val x|) :
     (∑' Q : {Q // Q ∈ D.cubes},
-      ∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
-        ENNReal.ofReal |T (dyadicBadPart F Q.1) x|) ≤
+      ∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
+        ENNReal.ofReal |T (dyadicBadPart F Q.val) x|) ≤
       C_H * (2 * dyadicL1Norm F) := by
   calc
     (∑' Q : {Q // Q ∈ D.cubes},
-      ∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
-        ENNReal.ofReal |T (dyadicBadPart F Q.1) x|) ≤
+      ∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
+        ENNReal.ofReal |T (dyadicBadPart F Q.val) x|) ≤
         ∑' Q : {Q // Q ∈ D.cubes},
-          C_H * ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal |dyadicBadPart F Q.1 x| := by
+          C_H * ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal |dyadicBadPart F Q.val x| := by
       apply tsum_le_tsum
       intro Q
       exact hH Q
     _ = C_H * (∑' Q : {Q // Q ∈ D.cubes},
-          ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal |dyadicBadPart F Q.1 x|) := by
+          ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal |dyadicBadPart F Q.val x|) := by
       rw [ENNReal.tsum_mul_left]
     _ ≤ C_H * (2 * dyadicL1Norm F) := by
       gcongr
@@ -636,14 +636,14 @@ theorem rieszSecond_hormander_sum_bound_of_kernel
         ∫⁻ x in {x | 2 * vec3EuclideanNorm y < vec3EuclideanNorm x},
           ENNReal.ofReal |K (x-y) - K x| ≤
             ENNReal.ofReal (64 * Real.pi * C₂)) →
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
-        ENNReal.ofReal |T (dyadicBadPart F Q.1) x|) ≤
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
+        ENNReal.ofReal |T (dyadicBadPart F Q.val) x|) ≤
         ENNReal.ofReal (64 * Real.pi * C₂) *
-          ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal |dyadicBadPart F Q.1 x|) :
+          ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal |dyadicBadPart F Q.val x|) :
     (∑' Q : {Q // Q ∈ D.cubes},
-      ∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
-        ENNReal.ofReal |T (dyadicBadPart F Q.1) x|) ≤
+      ∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
+        ENNReal.ofReal |T (dyadicBadPart F Q.val) x|) ≤
       ENNReal.ofReal (64 * Real.pi * C₂) * (2 * dyadicL1Norm F) := by
   apply rieszSecond_hormander_sum_bound D
   intro Q
@@ -659,27 +659,27 @@ theorem rieszSecond_bad_part_exterior_bound
     {B : Vec3 → ℝ} {Tbad : {Q // Q ∈ D.cubes} → Vec3 → ℝ}
     {C_H : ℝ≥0∞}
     (hpoint : ∀ᵐ x ∂(volume.restrict
-        (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+        (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
       ENNReal.ofReal |B x| ≤
         ∑' Q : {Q // Q ∈ D.cubes}, ENNReal.ofReal |Tbad Q x|)
     (hmeas : ∀ Q : {Q // Q ∈ D.cubes},
       AEMeasurable (fun x => ENNReal.ofReal |Tbad Q x|)
         (volume.restrict
-          (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ))
+          (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ))
     (hbridge : ∀ Q : {Q // Q ∈ D.cubes},
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |Tbad Q x|) ≤
-        C_H * ∫⁻ x in dyadicCubeSet Q.1,
-          ENNReal.ofReal |dyadicBadPart F Q.1 x|) :
+        C_H * ∫⁻ x in dyadicCubeSet Q.val,
+          ENNReal.ofReal |dyadicBadPart F Q.val x|) :
     (∫⁻ x in (⋃ Q : {Q // Q ∈ D.cubes},
-        rieszSecondCubeStar Q.1)ᶜ, ENNReal.ofReal |B x|) ≤
+        rieszSecondCubeStar Q.val)ᶜ, ENNReal.ofReal |B x|) ≤
       C_H * (2 * dyadicL1Norm F) := by
-  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1
+  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val
   have hU : MeasurableSet U := by
     dsimp [U]
     apply MeasurableSet.iUnion
     intro Q
-    exact measurableSet_rieszSecondCubeStar Q.1
+    exact measurableSet_rieszSecondCubeStar Q.val
   have hsum : (∑' Q : {Q // Q ∈ D.cubes},
       ∫⁻ x in Uᶜ, ENNReal.ofReal |Tbad Q x|) ≤
       C_H * (2 * dyadicL1Norm F) := by
@@ -687,23 +687,23 @@ theorem rieszSecond_bad_part_exterior_bound
       (∑' Q : {Q // Q ∈ D.cubes},
           ∫⁻ x in Uᶜ, ENNReal.ofReal |Tbad Q x|) ≤
           ∑' Q : {Q // Q ∈ D.cubes},
-            ∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+            ∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
               ENNReal.ofReal |Tbad Q x| := by
         apply tsum_le_tsum
         intro Q
-        have hsub : Uᶜ ⊆ (rieszSecondCubeStar Q.1)ᶜ := by
+        have hsub : Uᶜ ⊆ (rieszSecondCubeStar Q.val)ᶜ := by
           intro x hx hxQ
           exact hx (mem_iUnion.2 ⟨Q, hxQ⟩)
         exact lintegral_mono_set hsub
       _ ≤ ∑' Q : {Q // Q ∈ D.cubes}, C_H *
-          ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal |dyadicBadPart F Q.1 x| := by
+          ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal |dyadicBadPart F Q.val x| := by
         apply tsum_le_tsum
         intro Q
         exact hbridge Q
       _ = C_H * (∑' Q : {Q // Q ∈ D.cubes},
-          ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal |dyadicBadPart F Q.1 x|) := by
+          ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal |dyadicBadPart F Q.val x|) := by
         rw [ENNReal.tsum_mul_left]
       _ ≤ C_H * (2 * dyadicL1Norm F) := by
         gcongr
@@ -739,18 +739,18 @@ theorem rieszSecond_weak_type_unconditional
       ∃ Tbad : {Q // Q ∈ D.cubes} → Vec3 → ℝ,
         Integrable (B D) volume ∧
         (∀ᵐ x ∂(volume.restrict
-            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
           ENNReal.ofReal |B D x| ≤
             ∑' Q : {Q // Q ∈ D.cubes}, ENNReal.ofReal |Tbad Q x|) ∧
         (∀ Q : {Q // Q ∈ D.cubes},
           AEMeasurable (fun x => ENNReal.ofReal |Tbad Q x|)
             (volume.restrict
-              (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ)) ∧
+              (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ)) ∧
         (∀ Q : {Q // Q ∈ D.cubes},
-          (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+          (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
             ENNReal.ofReal |Tbad Q x|) ≤
-            C_H * ∫⁻ x in dyadicCubeSet Q.1,
-              ENNReal.ofReal |dyadicBadPart F Q.1 x|)) :
+            C_H * ∫⁻ x in dyadicCubeSet Q.val,
+              ENNReal.ofReal |dyadicBadPart F Q.val x|)) :
     volume {x | level < |T x|} ≤
       ENNReal.ofReal (8 * C₂ ^ 2 * level / (level / 2) ^ 2) *
           ENNReal.ofReal A +

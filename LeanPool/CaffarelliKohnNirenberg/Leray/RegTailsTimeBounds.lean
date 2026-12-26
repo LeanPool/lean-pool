@@ -108,7 +108,7 @@ theorem regTails_time_rpow_three_halves_le_of_sq_integral
   have hg' : MemLp g (ENNReal.ofReal 2) μ := by simpa using hg
   have hpowMem : MemLp (fun t : ℝ => |g t| ^ (3 / 2 : ℝ))
       (ENNReal.ofReal (4 / 3 : ℝ)) μ := by
-    have h := hg'.norm_rpow_div (ENNReal.ofReal (3 / 2 : ℝ))
+    have h := hg'.norm_rpow_div (q := ENNReal.ofReal (3 / 2 : ℝ)) (by norm_num) (by finiteness)
     have hexp : ENNReal.ofReal (4 / 3 : ℝ) =
         (ENNReal.ofReal 2) / ENNReal.ofReal (3 / 2 : ℝ) := by
       rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < (3 / 2 : ℝ))]

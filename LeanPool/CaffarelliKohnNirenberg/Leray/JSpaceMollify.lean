@@ -60,7 +60,7 @@ theorem spatialMollifyVec3_memLp {a : Vec3 → Vec3} {ε : ℝ} (hε : 0 < ε)
     (CKN.mollifier_integral_one (d := 3) hε)
     ((CKN.mollifier_contDiff (d := 3) hε (n := 0)).continuous.measurable)
     hai.aestronglyMeasurable.aemeasurable
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact (show eLpNorm (fun x : Vec3 => spatialMollifyVec3 a ε hε x i)
       (2 : ℝ≥0∞) volume ≤ eLpNorm (fun x : Vec3 => a x i) 2 volume by
         simpa [spatialMollifyVec3, CKN.mollify, CKN.mollifier] using hbound).trans_lt

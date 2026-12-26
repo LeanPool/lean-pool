@@ -61,6 +61,54 @@ private theorem sliceMollifierDeriv_eq_zero {d : ℕ} (n : ℕ) (i : Fin d)
     sliceMollifierDeriv (d := d) n i z = 0 :=
   fderiv_mollifier_apply_eq_zero (sliceRadius_pos n) hz i
 
+private theorem slice_pairing_hDzero {d : ℕ} {ι : Type*} [Fintype ι]
+    {Ω : Set (Vec d)} (hΩ : IsOpen Ω) {Q : Set (Vec d)} (hQ : Dense Q)
+    {g : Vec d → ι → ℝ}
+    (hg : ∀ i : ι, MeasureTheory.LocallyIntegrableOn (fun x => g x i) Ω MeasureTheory.volume)
+    {κ : ℕ → ι → Vec d → ℝ}
+    (hκcont : ∀ (n : ℕ) (i : ι), Continuous (κ n i))
+    (hκzero : ∀ (n : ℕ) (i : ι), ∀ z : Vec d, sliceRadius n < ‖z‖ → κ n i z = 0)
+    (hzero : ∀ y ∈ Q, ∀ n : ℕ, closedBall y (sliceRadius n) ⊆ Ω →
+      ∫ x in Ω, ∑ i : ι, g x i * κ n i (x - y) ∂MeasureTheory.volume = 0) :
+    ∀ n : ℕ, ∀ y : Vec d, closedBall y (sliceRadius n) ⊆ Ω →
+      ∑ i : ι, ∫ x, g x i * κ n i (x - y) ∂MeasureTheory.volume = 0 := by
+  intro n
+  have hUopen : IsOpen {y : Vec d | closedBall y (sliceRadius n) ⊆ Ω} := by
+    rw [Metric.isOpen_iff]
+    intro y₀ hy₀
+    obtain ⟨δ', hδ'pos, hδ'Ω, hδ'ball⟩ := exists_delta_cthickening_subset hΩ hy₀
+    exact ⟨δ', hδ'pos, fun y hy =>
+      (hδ'ball y (le_of_lt (Metric.mem_ball.mp hy))).trans hδ'Ω⟩
+  have hcont : ∀ y ∈ {y : Vec d | closedBall y (sliceRadius n) ⊆ Ω},
+      ContinuousAt (fun y : Vec d => ∑ i : ι,
+        ∫ x, g x i * κ n i (x - y) ∂MeasureTheory.volume) y := by
+    intro y₀ hy₀
+    exact tendsto_finsetSum _ fun i _ =>
+      continuousAt_integral_mul_translate hΩ (hg i) (hκcont n i)
+        (fun z hz => hκzero n i z hz) hy₀
+  have hqz : ∀ y ∈ {y : Vec d | closedBall y (sliceRadius n) ⊆ Ω} ∩ Q,
+      ∑ i : ι, ∫ x, g x i * κ n i (x - y) ∂MeasureTheory.volume = 0 := by
+    intro y hy
+    have h1 := hzero y hy.2 n hy.1
+    have h2 : ∫ x, ∑ i : ι, g x i * κ n i (x - y) ∂MeasureTheory.volume = 0 := by
+      rw [← h1]
+      symm
+      refine MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero ?_
+      intro x hx
+      refine Finset.sum_eq_zero fun i _ => ?_
+      have hxb : sliceRadius n < ‖x - y‖ := by
+        by_contra hcon
+        refine hx (hy.1 ?_)
+        simpa only [Metric.mem_closedBall, dist_eq_norm] using not_lt.mp hcon
+      rw [hκzero n i _ hxb, mul_zero]
+    have hintbl : ∀ i : ι, MeasureTheory.Integrable
+        (fun x => g x i * κ n i (x - y)) MeasureTheory.volume := fun i =>
+      integrable_mul_translate (hg i) (hκcont n i)
+        (fun z hz => hκzero n i z hz) hy.1
+    rw [MeasureTheory.integral_finsetSum _ fun i _ => hintbl i] at h2
+    exact h2
+  exact eq_zero_of_dense_of_continuousAt hQ hUopen hcont hqz
+
 /-- The general mollifier-bump family upgrade.  The pairing of a field `g` that
 is locally integrable on an open set `Ω` against the kernels `κ n i` centred at
 the points of a dense set `Q` determines the pairing against any transform `T`
@@ -110,44 +158,7 @@ theorem slice_pairing_zero_of_mollifier_family {d : ℕ} {ι : Type*} [Fintype �
     intro i x hx
     simp only [hGdef, Set.indicator_of_mem hx]
   -- Step 1: the bump pairing vanishes at every admissible centre.
-  have hDzero : ∀ n : ℕ, ∀ y : Vec d, closedBall y (sliceRadius n) ⊆ Ω →
-      ∑ i : ι, ∫ x, g x i * κ n i (x - y) ∂MeasureTheory.volume = 0 := by
-    intro n
-    have hUopen : IsOpen {y : Vec d | closedBall y (sliceRadius n) ⊆ Ω} := by
-      rw [Metric.isOpen_iff]
-      intro y₀ hy₀
-      obtain ⟨δ', hδ'pos, hδ'Ω, hδ'ball⟩ := exists_delta_cthickening_subset hΩ hy₀
-      exact ⟨δ', hδ'pos, fun y hy =>
-        (hδ'ball y (le_of_lt (Metric.mem_ball.mp hy))).trans hδ'Ω⟩
-    have hcont : ∀ y ∈ {y : Vec d | closedBall y (sliceRadius n) ⊆ Ω},
-        ContinuousAt (fun y : Vec d => ∑ i : ι,
-          ∫ x, g x i * κ n i (x - y) ∂MeasureTheory.volume) y := by
-      intro y₀ hy₀
-      exact tendsto_finsetSum _ fun i _ =>
-        continuousAt_integral_mul_translate hΩ (hg i) (hκcont n i)
-          (fun z hz => hκzero n i z hz) hy₀
-    have hqz : ∀ y ∈ {y : Vec d | closedBall y (sliceRadius n) ⊆ Ω} ∩ Q,
-        ∑ i : ι, ∫ x, g x i * κ n i (x - y) ∂MeasureTheory.volume = 0 := by
-      intro y hy
-      have h1 := hzero y hy.2 n hy.1
-      have h2 : ∫ x, ∑ i : ι, g x i * κ n i (x - y) ∂MeasureTheory.volume = 0 := by
-        rw [← h1]
-        symm
-        refine MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero ?_
-        intro x hx
-        refine Finset.sum_eq_zero fun i _ => ?_
-        have hxb : sliceRadius n < ‖x - y‖ := by
-          by_contra hcon
-          refine hx (hy.1 ?_)
-          simpa only [Metric.mem_closedBall, dist_eq_norm] using not_lt.mp hcon
-        rw [hκzero n i _ hxb, mul_zero]
-      have hintbl : ∀ i : ι, MeasureTheory.Integrable
-          (fun x => g x i * κ n i (x - y)) MeasureTheory.volume := fun i =>
-        integrable_mul_translate (hg i) (hκcont n i)
-          (fun z hz => hκzero n i z hz) hy.1
-      rw [MeasureTheory.integral_finsetSum _ fun i _ => hintbl i] at h2
-      exact h2
-    exact eq_zero_of_dense_of_continuousAt hQ hUopen hcont hqz
+  have hDzero := slice_pairing_hDzero hΩ hQ hg hκcont hκzero hzero
   -- Step 2: for small radii every point of `tsupport ψ` is an admissible centre.
   have hadm : ∀ n : ℕ, sliceRadius n ≤ δ → ∀ y ∈ tsupport ψ,
       closedBall y (sliceRadius n) ⊆ Ω := by

@@ -115,13 +115,9 @@ theorem exists_buGaussian_shell_cover (ρ r : ℝ)
       r_bound := r / 2
       r_le := fun _ => le_rfl }
   let M := Besicovitch.multiplicity BUGaussianSpace
-  have hN :
-      IsEmpty (Besicovitch.SatelliteConfig BUGaussianSpace M
-        (Besicovitch.goodτ BUGaussianSpace)) := by
-    simpa [M] using Besicovitch.isEmpty_satelliteConfig_multiplicity BUGaussianSpace
-  obtain ⟨family, hdisj, hcover⟩ :=
-    Besicovitch.exist_disjoint_covering_families
-      (Besicovitch.one_lt_goodτ BUGaussianSpace) hN p
+  have hN := Besicovitch.isEmpty_satelliteConfig_multiplicity BUGaussianSpace
+  obtain ⟨family, hdisj, hcover⟩ := Besicovitch.exist_disjoint_covering_families
+    (Besicovitch.one_lt_goodτ BUGaussianSpace) hN p
   have hcenterSep : ∀ i (b b' : β), b ∈ family i → b' ∈ family i → b ≠ b' →
       r ≤ dist (p.c b) (p.c b') := by
     intro i b b' hb hb' hne
@@ -333,10 +329,8 @@ theorem exists_buGaussian_transition_cover (ρ r : ℝ) (hρ : 4 < ρ)
         Besicovitch.multiplicity BUGaussianSpace ^ 2) := by
   let S := buGaussianTransitionShell ρ
   let K := closure S
-  obtain ⟨hKcompact, hKouter, hKinner⟩ :=
-    buGaussianTransitionShell_closure_bounds ρ hρ
-  obtain ⟨C, hCK, hCfinite, hCcover⟩ :=
-    hKcompact.finite_cover_balls (div_pos hr (by norm_num : 0 < (2 : ℝ)))
+  obtain ⟨hKcompact, hKouter, hKinner⟩ := buGaussianTransitionShell_closure_bounds ρ hρ
+  obtain ⟨C, hCK, hCfinite, hCcover⟩ := hKcompact.finite_cover_balls (div_pos hr (by norm_num : 0 < (2 : ℝ)))
   let CFin := hCfinite.toFinset
   let β := {y : BUGaussianSpace // y ∈ CFin}
   let p : Besicovitch.BallPackage β BUGaussianSpace :=
@@ -346,9 +340,8 @@ theorem exists_buGaussian_transition_cover (ρ r : ℝ) (hρ : 4 < ρ)
       r_bound := r / 2
       r_le := fun _ => le_rfl }
   let M := Besicovitch.multiplicity BUGaussianSpace
-  have hN :
-      IsEmpty (Besicovitch.SatelliteConfig BUGaussianSpace M
-        (Besicovitch.goodτ BUGaussianSpace)) := by
+  have hN : IsEmpty (Besicovitch.SatelliteConfig BUGaussianSpace M
+      (Besicovitch.goodτ BUGaussianSpace)) := by
     simpa [M] using Besicovitch.isEmpty_satelliteConfig_multiplicity BUGaussianSpace
   obtain ⟨family, hdisj, hcover⟩ :=
     Besicovitch.exist_disjoint_covering_families

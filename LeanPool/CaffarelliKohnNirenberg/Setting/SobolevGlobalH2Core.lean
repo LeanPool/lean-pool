@@ -192,7 +192,7 @@ private theorem h2Core_fderiv_memLp
     (hgi : ∀ i : Fin 3, MemLp (fun y => (fderiv ℝ g y) (basisVec i))
       (ENNReal.ofReal (6 : ℝ)) volume) (U : Set Vec3) : MemLp (fun y => ‖fderiv ℝ g y‖)
       (ENNReal.ofReal (6 : ℝ)) (volume.restrict U) := by
-  apply (memLp_iff.mpr ?_)
+  apply (memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (by norm_num)).ne').mpr
   have hmeas : AEStronglyMeasurable (fun y => ‖fderiv ℝ g y‖)
       (volume.restrict U) :=
     (hg.continuous_fderiv (by norm_num)).norm.aestronglyMeasurable.restrict

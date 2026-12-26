@@ -66,8 +66,8 @@ theorem regularised_schwartz_convolution_norm_le
       _ = _ := by simp
   have hFinite : (eLpNorm κ (2 : ℝ≥0∞) volume *
       eLpNorm ψ (2 : ℝ≥0∞) volume) ≠ ∞ :=
-    (ENNReal.mul_lt_top (κ.memLp 2 volume).eLpNorm_lt_top
-      (ψ.memLp 2 volume).eLpNorm_lt_top).ne
+    (ENNReal.mul_lt_top (κ.memLp 2 (by norm_num) volume).eLpNorm_lt_top
+      (ψ.memLp 2 (by norm_num) volume).eLpNorm_lt_top).ne
   have hReal := ENNReal.toReal_mono hFinite hBound
   simpa only [toReal_eNorm, ENNReal.toReal_mul,
     SchwartzMap.norm_toLp] using hReal

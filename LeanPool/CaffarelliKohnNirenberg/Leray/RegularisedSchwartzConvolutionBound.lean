@@ -96,8 +96,8 @@ theorem regularisedSchwartzMollify_norm_le
     ρ ε hε ψ x
   have hFinite : (eLpNorm k (2 : ℝ≥0∞) volume *
       eLpNorm ψ (2 : ℝ≥0∞) volume) ≠ ∞ :=
-    (ENNReal.mul_lt_top (k.memLp 2 volume).eLpNorm_lt_top
-      (ψ.memLp 2 volume).eLpNorm_lt_top).ne
+    (ENNReal.mul_lt_top (k.memLp 2 (by norm_num) volume).eLpNorm_lt_top
+      (ψ.memLp 2 (by norm_num) volume).eLpNorm_lt_top).ne
   have hReal := ENNReal.toReal_mono hFinite hBound
   simpa only [toReal_eNorm, ENNReal.toReal_mul,
     SchwartzMap.norm_toLp, C, k,

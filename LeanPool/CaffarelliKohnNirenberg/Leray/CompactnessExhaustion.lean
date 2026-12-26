@@ -47,7 +47,7 @@ theorem exists_compact_exhaustion_of_open_vec3
   let K : ℕ → Set Vec3 := fun n => Subtype.val '' E n
   refine ⟨K, ?_, ?_, ?_, ?_, ?_⟩
   · intro n
-    exact (E.isCompact n).image continuous_subtype_val
+    exact (E.isCompact n).image continuous_subtypeVal
   · intro n x hx
     rcases hx with ⟨y, hy, rfl⟩
     exact y.property
@@ -57,7 +57,7 @@ theorem exists_compact_exhaustion_of_open_vec3
     rcases hx with ⟨y, hy, rfl⟩
     have hyInterior : y ∈ interior (E (n + 1)) := E.subset_interior_succ n hy
     have hopen : IsOpen (Subtype.val '' interior (E (n + 1))) :=
-      hU.isOpenMap_subtype_val _ isOpen_interior
+      hU.isOpenMap_subtypeVal _ isOpen_interior
     have hsubset : Subtype.val '' interior (E (n + 1)) ⊆ K (n + 1) :=
       image_mono interior_subset
     exact mem_interior_iff_mem_nhds.mpr
@@ -122,7 +122,7 @@ time window contained in that domain. -/
 theorem exists_rational_compact_time_window_around
     {I : Set ℝ} (hI : IsOpen I) {t : ℝ} (ht : t ∈ I) :
     ∃ p : RationalCompactTimeWindow I,
-      t ∈ Set.Ioo (p.1.1 : ℝ) (p.1.2 : ℝ) := by
+      t ∈ Set.Ioo (p.val.1 : ℝ) (p.val.2 : ℝ) := by
   obtain ⟨a, b, ⟨hat, htb⟩, hab⟩ :=
     mem_nhds_iff_exists_Ioo_subset.mp (hI.mem_nhds ht)
   obtain ⟨q, haq, hqt⟩ := exists_rat_btwn hat

@@ -85,7 +85,7 @@ private theorem lpNorm_mono_ball {h : Vec3 → ℝ} {x₀ : Vec3} {ρ : ℝ}
       eLpNorm h (ENNReal.ofReal (3 / 2 : ℝ))
         (volume.restrict (euclideanBall x₀ ρ)) :=
     eLpNorm_mono_measure h (Measure.restrict_mono_set volume hS)
-  exact ENNReal.toReal_mono hmem.ne hle
+  exact ENNReal.toReal_mono hmem.eLpNorm_ne_top hle
 
 /-- The local form of `eq:harm-sup`: around every centre of the three-quarter
 ball the datum is bounded almost everywhere on a ball of radius `ρ/8` by the

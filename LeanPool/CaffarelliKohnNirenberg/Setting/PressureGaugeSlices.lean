@@ -500,9 +500,9 @@ private theorem lintegral_enorm_gauge_lt_top {J : Set ℝ} {c : ℝ → ℝ}
     (hc : MemLp c (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict J)) :
     (∫⁻ t in J, ‖c t‖ₑ) < ∞ := by
   have hpow : (∫⁻ t in J, ‖c t‖ₑ ^ ((ENNReal.ofReal (3 / 2 : ℝ)).toReal)) < ∞ :=
-    lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (by
+      lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (by
       simp only [ne_eq, ENNReal.ofReal_eq_zero, not_le]
-      norm_num) (by finiteness) hc
+      norm_num) (by finiteness) hc.eLpNorm_lt_top
   have htoReal : (ENNReal.ofReal (3 / 2 : ℝ)).toReal = (3 / 2 : ℝ) := by
     rw [ENNReal.toReal_ofReal (by norm_num)]
   rw [htoReal] at hpow

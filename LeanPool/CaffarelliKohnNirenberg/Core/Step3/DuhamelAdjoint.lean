@@ -309,6 +309,45 @@ theorem duhamel_of_adjoint_identity
   · exact h1
   · exact h2
 
+private theorem duhamel_cutoff_for_test
+    {v g : ParabolicPoint → Vec3} {h : Fin 3 → ParabolicPoint → Vec3}
+    {ζ : Vec3 × ℝ → ℝ} (hζ : ContDiff ℝ (⊤ : ℕ∞) ζ)
+    (hζc : HasCompactSupport ζ) (hsupport : DuhamelSupportData v g h) :
+    ∃ χ : Vec3 × ℝ → ℝ,
+      χ ∈ spaceTimeTestFunction (V := ℝ) Set.univ Set.univ ∧
+      (∀ i : Fin 3, ∀ z ∈ tsupport (fun w => v w i),
+        χ z = 1 ∧
+          timePartial (fun w => χ w * backwardTestPotential ζ w) z =
+            timePartial (fun w => backwardTestPotential ζ w) z ∧
+          ∀ j : Fin 3,
+            spatialSecondPartial (fun w => χ w * backwardTestPotential ζ w) j j z =
+              spatialSecondPartial (fun w => backwardTestPotential ζ w) j j z) ∧
+      (∀ i : Fin 3, ∀ z ∈ tsupport (fun w => g w i), χ z = 1) ∧
+      (∀ j i : Fin 3, ∀ z ∈ tsupport (fun w => h j w i),
+        χ z = 1 ∧ ∀ k : Fin 3,
+          spatialPartial (fun w => χ w * backwardTestPotential ζ w) k z =
+            spatialPartial (fun w => backwardTestPotential ζ w) k z) := by
+  let χ : Vec3 × ℝ → ℝ := CKN.spaceTimeCutoff (0 : Vec3) hsupport.t₀ hsupport.r hsupport.R
+  have hcanonical : χ ∈ spaceTimeTestFunction (V := ℝ) Set.univ Set.univ ∧
+      (∀ z : Vec3 × ℝ, z.1 ∈ euclideanBall (0 : Vec3) hsupport.r →
+        z.2 ∈ Icc (hsupport.t₀ - hsupport.r ^ 2) hsupport.t₀ → χ z = 1) := by
+    simpa [χ] using (canonical_spaceTime_cutoff_box hsupport.hr hsupport.hrR)
+  rcases hcanonical with ⟨hχ, hχone⟩
+  refine ⟨χ, hχ, ?_, ?_, ?_⟩
+  · intro k z hz
+    rcases hsupport.v_support k z hz with ⟨hzx, hzt⟩
+    rcases canonical_cutoff_potential_agreement hζ hζc hχ hχone hzx hzt with
+      ⟨hvalue, htime, hsecond, -⟩
+    exact ⟨hvalue, htime, hsecond⟩
+  · intro k z hz
+    rcases hsupport.g_support k z hz with ⟨hzx, hzt⟩
+    exact hχone z hzx ⟨hzt.1.le, hzt.2.le⟩
+  · intro j k z hz
+    rcases hsupport.h_support j k z hz with ⟨hzx, hzt⟩
+    rcases canonical_cutoff_potential_agreement hζ hζc hχ hχone hzx hzt with
+      ⟨hvalue, -, -, hspatial⟩
+    exact ⟨hvalue, hspatial⟩
+
 theorem duhamel_of_cutoff_localized_equation
     {v g : ParabolicPoint → Vec3}
     {h : Fin 3 → ParabolicPoint → Vec3}
@@ -347,49 +386,7 @@ theorem duhamel_of_cutoff_localized_equation
         (∫ z : Vec3 × ℝ, ζ z * v z i) =
           ∫ z : Vec3 × ℝ, ζ z * duhamelPotential g h z i := by
     intro ζ hζ hζc i
-    have hcut : ∃ χ : Vec3 × ℝ → ℝ,
-        χ ∈ spaceTimeTestFunction (V := ℝ) Set.univ Set.univ ∧
-        (∀ i : Fin 3, ∀ z ∈ tsupport (fun w => v w i),
-          χ z = 1 ∧
-            timePartial (fun w => χ w * backwardTestPotential ζ w) z =
-              timePartial (fun w => backwardTestPotential ζ w) z ∧
-            ∀ j : Fin 3,
-              spatialSecondPartial
-                  (fun w => χ w * backwardTestPotential ζ w) j j z =
-                spatialSecondPartial
-                  (fun w => backwardTestPotential ζ w) j j z) ∧
-        (∀ i : Fin 3, ∀ z ∈ tsupport (fun w => g w i), χ z = 1) ∧
-        (∀ j i : Fin 3, ∀ z ∈ tsupport (fun w => h j w i),
-          χ z = 1 ∧
-            ∀ k : Fin 3,
-              spatialPartial
-                  (fun w => χ w * backwardTestPotential ζ w) k z =
-                spatialPartial
-                (fun w => backwardTestPotential ζ w) k z) := by
-      let χ : Vec3 × ℝ → ℝ :=
-        CKN.spaceTimeCutoff (0 : Vec3) hsupport.t₀ hsupport.r hsupport.R
-      have hcanonical :
-          χ ∈ spaceTimeTestFunction (V := ℝ) Set.univ Set.univ ∧
-            (∀ z : Vec3 × ℝ, z.1 ∈ euclideanBall (0 : Vec3) hsupport.r →
-              z.2 ∈ Icc (hsupport.t₀ - hsupport.r ^ 2) hsupport.t₀ →
-                χ z = 1) := by
-        simpa [χ] using
-          (canonical_spaceTime_cutoff_box hsupport.hr hsupport.hrR)
-      rcases hcanonical with ⟨hχ, hχone⟩
-      refine ⟨χ, hχ, ?_, ?_, ?_⟩
-      · intro k z hz
-        rcases hsupport.v_support k z hz with ⟨hzx, hzt⟩
-        rcases canonical_cutoff_potential_agreement hζ hζc hχ hχone hzx hzt with
-          ⟨hvalue, htime, hsecond, -⟩
-        exact ⟨hvalue, htime, hsecond⟩
-      · intro k z hz
-        rcases hsupport.g_support k z hz with ⟨hzx, hzt⟩
-        exact hχone z hzx ⟨hzt.1.le, hzt.2.le⟩
-      · intro j k z hz
-        rcases hsupport.h_support j k z hz with ⟨hzx, hzt⟩
-        rcases canonical_cutoff_potential_agreement hζ hζc hχ hχone hzx hzt with
-          ⟨hvalue, -, -, hspatial⟩
-        exact ⟨hvalue, hspatial⟩
+    have hcut := duhamel_cutoff_for_test hζ hζc hsupport
     rcases hcut with ⟨χ, hχ, hvχ, hgχ, hhχ⟩
     let P : Vec3 × ℝ → ℝ := fun z => χ z * backwardTestPotential ζ z
     have hχdiff : ContDiff ℝ (⊤ : ℕ∞) χ := hχ.1

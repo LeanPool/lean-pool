@@ -81,26 +81,26 @@ theorem regularisedBesselShiftedStokesIntegrand_intervalIntegrable
       (regularisedBesselShiftedStokesIntegrand k F t) := by
     have hposCont : Continuous
         (fun q : {x : ℝ // x ∈ Set.Ioi (0 : ℝ)} =>
-          regularisedBesselStokesOperator (Set.mem_Ioi.mp q.2) k (F (t - q))) := by
+          regularisedBesselStokesOperator (Set.mem_Ioi.mp q.property) k (F (t - q))) := by
       rw [continuous_iff_continuousAt]
       intro q
       let posTime : {x : ℝ // x ∈ Set.Ioi (0 : ℝ)} → {x : ℝ // 0 < x} :=
-        fun r => ⟨r, Set.mem_Ioi.mp r.2⟩
+        fun r => ⟨r, Set.mem_Ioi.mp r.property⟩
       have hposTime : Continuous posTime :=
-        continuous_subtype_val.subtype_mk (fun r => Set.mem_Ioi.mp r.2)
+        continuous_subtypeVal.subtype_mk (fun r => Set.mem_Ioi.mp r.property)
       have hG : ContinuousAt
           (fun r : {x : ℝ // 0 < x} => F (t - r)) (posTime q) := by
         exact hF.continuousAt.comp
-          ((continuous_const.sub continuous_subtype_val).continuousAt)
+          ((continuous_const.sub continuous_subtypeVal).continuousAt)
       have ht : Tendsto posTime (𝓝 q) (𝓝 (posTime q)) :=
         hposTime.continuousAt.tendsto
       have hjoint := regularisedBesselStokesOperator_continuousAt_apply
-        (Set.mem_Ioi.mp q.2) k (fun r => F (t - r)) hG
+        (Set.mem_Ioi.mp q.property) k (fun r => F (t - r)) hG
       change Tendsto
         (fun x : {x : ℝ // x ∈ Set.Ioi (0 : ℝ)} =>
-          regularisedBesselStokesOperator (Set.mem_Ioi.mp x.2) k (F (t - x)))
+          regularisedBesselStokesOperator (Set.mem_Ioi.mp x.property) k (F (t - x)))
         (𝓝 q)
-        (𝓝 (regularisedBesselStokesOperator (Set.mem_Ioi.mp q.2) k (F (t - q))) )
+        (𝓝 (regularisedBesselStokesOperator (Set.mem_Ioi.mp q.property) k (F (t - q))) )
       exact Filter.Tendsto.comp (f := posTime) hjoint.tendsto ht
     have hbase : ContinuousOn
         (fun τ : ℝ => if hτ : 0 < τ then
@@ -115,9 +115,9 @@ theorem regularisedBesselShiftedStokesIntegrand_intervalIntegrable
             (fun τ : ℝ => if hτ : 0 < τ then
               regularisedBesselStokesOperator hτ k (F (t - τ)) else 0) =
             (fun q : {x : ℝ // x ∈ Set.Ioi (0 : ℝ)} =>
-              regularisedBesselStokesOperator (Set.mem_Ioi.mp q.2) k (F (t - q))) := by
+              regularisedBesselStokesOperator (Set.mem_Ioi.mp q.property) k (F (t - q))) := by
           funext q
-          have hq : 0 < (q : ℝ) := Set.mem_Ioi.mp q.2
+          have hq : 0 < (q : ℝ) := Set.mem_Ioi.mp q.property
           simp [Set.domRestrict, hq]
         rw [hEq]
         exact hposCont

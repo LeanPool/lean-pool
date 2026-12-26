@@ -61,7 +61,7 @@ theorem regularisedSchwartzTensorBilinear_bessel_even_norm_le
   refine ⟨L * B, mul_nonneg hL hB, ?_⟩
   intro g f
   let Φ : ComplexVec3 →L[ℝ] ComplexVec3 →L[ℝ] ComplexTensor3 :=
-    regularisedComplexTensorOuterCLM.bilinearRestrictScalars ℝ
+    regularisedComplexTensorOuterCLM.bilinearRestrictScalars ℝ ℝ
   have hΦ : ‖Φ‖ ≤ 1 := by
     rw [ContinuousLinearMap.norm_bilinearRestrictScalars]
     apply ContinuousLinearMap.opNorm_le_bound₂ _ zero_le_one
@@ -72,7 +72,9 @@ theorem regularisedSchwartzTensorBilinear_bessel_even_norm_le
   let T : 𝓢(L2Vec3, ComplexTensor3) := regularisedSchwartzTensorBilinear ρ ε hε g f
   have hTfun : (T : L2Vec3 → ComplexTensor3) = fun y => Φ (G y) (f y) := by
     funext y
-    rfl
+    simp [T, G, Φ, regularisedSchwartzTensorBilinear_apply,
+      regularisedComplexTensorOuterCLM, regularisedComplexTensorOuterLinear,
+      ContinuousLinearMap.bilinearRestrictScalars_apply]
   let V : ℝ := ‖g.toLp 2‖
   have hV : 0 ≤ V := norm_nonneg _
   let S : L2Vec3 → ℝ := fun x => ∑ p ∈ Finset.range (2 * k + 1),

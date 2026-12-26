@@ -993,6 +993,7 @@ theorem weak_time_derivative_sq
           ((spaceTimeSet Ω I).indicator w (parabolicHomeomorph.symm q)) i *
           ((spaceTimeSet Ω I).indicator Dtw (parabolicHomeomorph.symm q)) i *
           φ q ∂(volume : Measure (Vec3 × ℝ))) := by
+  classical
   let V : Set ParabolicPoint := spaceTimeSet Ω I
   let U : Set (Vec3 × ℝ) := Ω ×ˢ I
   let w₀ : ParabolicPoint → Vec3 := V.indicator w
@@ -1002,10 +1003,8 @@ theorem weak_time_derivative_sq
   let u : Fin 3 → Vec3 × ℝ → ℝ := fun i q => w₀ (parabolicHomeomorph.symm q) i
   let g : Fin 3 → Vec3 × ℝ → ℝ := fun i q => Dtw₀ (parabolicHomeomorph.symm q) i
   have hderiv₀ := hasSpaceTimeWeakDerivs_indicator hΩ hI hderiv
-  have hL2u (i : Fin 3) : MemLp (u i) 2 (volume : Measure (Vec3 × ℝ)) := by
-    exact hL2w i
-  have hL2g (i : Fin 3) : MemLp (g i) 2 (volume : Measure (Vec3 × ℝ)) := by
-    exact hL2time i
+  have hL2u (i : Fin 3) : MemLp (u i) 2 (volume : Measure (Vec3 × ℝ)) := hL2w i
+  have hL2g (i : Fin 3) : MemLp (g i) 2 (volume : Measure (Vec3 × ℝ)) := hL2time i
   let δ : ℕ → ℝ := fun n => δ₀ / (n + 1 : ℝ)
   have hδpos (n : ℕ) : 0 < δ n := by
     apply div_pos hδ₀
@@ -1026,8 +1025,10 @@ theorem weak_time_derivative_sq
     apply spaceTimeMollify_contDiff (hδpos n)
     exact (hL2g i).locallyIntegrable (by norm_num)
   have hUεmem (i : Fin 3) (n : ℕ) : MemLp (uε i n) 2 (volume : Measure (Vec3 × ℝ)) := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact (spaceTimeMollify_eLpNorm_le (hδpos n) (hL2u i)).trans_lt (hL2u i).eLpNorm_lt_top
   have hGεmem (i : Fin 3) (n : ℕ) : MemLp (gε i n) 2 (volume : Measure (Vec3 × ℝ)) := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact (spaceTimeMollify_eLpNorm_le (hδpos n) (hL2g i)).trans_lt (hL2g i).eLpNorm_lt_top
   have hUεconv (i : Fin 3) :
       Tendsto (fun n => eLpNorm (uε i n - u i) 2 (volume : Measure (Vec3 × ℝ)))
@@ -1179,7 +1180,6 @@ theorem weak_time_derivative_sq
       have hscale : Continuous (fun x : ℝ => -(2 * x)) := by continuity
       exact (hscale.tendsto _).comp (hBlim i)
     exact tendsto_nhds_unique (heq ▸ hAseq) hBseq'
-  classical
   have hsum : (∑ i : Fin 3,
       ∫ q : Vec3 × ℝ, u i q ^ 2 * ψ q ∂(volume : Measure (Vec3 × ℝ))) =
       -(2 * ∑ i : Fin 3,

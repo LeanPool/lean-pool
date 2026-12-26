@@ -67,10 +67,10 @@ private theorem heat_integrable_from_morrey
       have hPpos : 0 < P := lt_of_lt_of_le zero_lt_one hP
       have hz : morreyNorm P 6 (fun _ : ParabolicPoint => (0 : ℝ)) = 0 := by
         have hzcell : ∀ (z : ParabolicPoint) (r : {r : ℝ // 0 < r}),
-            morreyCell P 6 (fun _ : ParabolicPoint => (0 : ℝ)) z r.1 = 0 := by
+            morreyCell P 6 (fun _ : ParabolicPoint => (0 : ℝ)) z r.val = 0 := by
           intro z r
           unfold morreyCell cylinderPowerIntegral
-          have hroot : (∫⁻ w in parabolicCylinder z.1 z.2 r.1,
+          have hroot : (∫⁻ w in parabolicCylinder z.1 z.2 r.val,
               ENNReal.ofReal |(0 : ℝ)| ^ P) = 0 := by
             simp only [abs_zero, ENNReal.ofReal_zero]
             rw [ENNReal.zero_rpow_of_pos hPpos]
@@ -116,10 +116,10 @@ private theorem heat_spatial_integrable_from_morrey
       have hPpos : 0 < P := lt_of_lt_of_le zero_lt_one hP
       have hz : morreyNorm P 6 (fun _ : ParabolicPoint => (0 : ℝ)) = 0 := by
         have hzcell : ∀ (z : ParabolicPoint) (r : {r : ℝ // 0 < r}),
-            morreyCell P 6 (fun _ : ParabolicPoint => (0 : ℝ)) z r.1 = 0 := by
+              morreyCell P 6 (fun _ : ParabolicPoint => (0 : ℝ)) z r.val = 0 := by
           intro z r
           unfold morreyCell cylinderPowerIntegral
-          have hroot : (∫⁻ w in parabolicCylinder z.1 z.2 r.1,
+          have hroot : (∫⁻ w in parabolicCylinder z.1 z.2 r.val,
               ENNReal.ofReal |(0 : ℝ)| ^ P) = 0 := by
             simp only [abs_zero, ENNReal.ofReal_zero]
             rw [ENNReal.zero_rpow_of_pos hPpos]
@@ -140,10 +140,10 @@ private theorem heat_spatial_integrable_from_morrey
       · have hPpos : 0 < P := lt_of_lt_of_le zero_lt_one hP
         have hz : morreyNorm P θ (fun _ : ParabolicPoint => (0 : ℝ)) = 0 := by
           have hzcell : ∀ (z : ParabolicPoint) (r : {r : ℝ // 0 < r}),
-              morreyCell P θ (fun _ : ParabolicPoint => (0 : ℝ)) z r.1 = 0 := by
+              morreyCell P θ (fun _ : ParabolicPoint => (0 : ℝ)) z r.val = 0 := by
             intro z r
             unfold morreyCell cylinderPowerIntegral
-            have hroot : (∫⁻ w in parabolicCylinder z.1 z.2 r.1,
+            have hroot : (∫⁻ w in parabolicCylinder z.1 z.2 r.val,
                 ENNReal.ofReal |(0 : ℝ)| ^ P) = 0 := by
               simp only [abs_zero, ENNReal.ofReal_zero]
               rw [ENNReal.zero_rpow_of_pos hPpos]

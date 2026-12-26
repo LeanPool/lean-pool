@@ -77,7 +77,7 @@ theorem ae_eq_zero_of_memLp_six_of_hasWeakGradientOn_zero {q : Vec3 → ℝ}
       funext x
       exact forcePressure_mollify_const_of_weakGradient_zero hqloc hgrad (hεpos n) x 0
     have hdiffMem : MemLp (fun x => mollify q (ε n) (hεpos n) x - q x) 6 volume :=
-      hn
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 hn
     have hcMem : MemLp (fun _ : Vec3 => c) 6 volume := by
       have hsum := hdiffMem.add hq
       have hfun : ((fun x => mollify q (ε n) (hεpos n) x - q x) + q) = fun _ => c := by

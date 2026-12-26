@@ -95,13 +95,13 @@ theorem realStokesOperator_continuousAt_apply {t₀ : ℝ} (ht₀ : 0 < t₀)
     (ht : Tendsto t l (𝓝 (⟨t₀, ht₀⟩ : {x : ℝ // 0 < x})))
     (G : {x : ℝ // 0 < x} → RealTensorL2)
     (hG : ContinuousAt G ⟨t₀, ht₀⟩) :
-    Tendsto (fun x => realStokesOperator (t x).2 (G (t x))) l
+    Tendsto (fun x => realStokesOperator (t x).property (G (t x))) l
       (𝓝 (realStokesOperator ht₀ (G ⟨t₀, ht₀⟩))) := by
   let t₀' : {x : ℝ // 0 < x} := ⟨t₀, ht₀⟩
   let F : α → RealTensorL2 := G ∘ t
   have hF : Tendsto F l (𝓝 (G t₀')) := hG.tendsto.comp ht
   have htval : Tendsto (fun x => (t x : ℝ)) l (𝓝 (t₀' : ℝ)) :=
-    (continuous_subtype_val.continuousAt.tendsto.comp ht)
+    (continuous_subtypeVal.continuousAt.tendsto.comp ht)
   have hFdiff : Tendsto (fun x => F x - G t₀') l (𝓝 0) := by
     have hconst : Tendsto (fun _ : α => G t₀') l (𝓝 (G t₀')) := tendsto_const_nhds
     simpa using hF.sub hconst
@@ -109,14 +109,14 @@ theorem realStokesOperator_continuousAt_apply {t₀ : ℝ} (ht₀ : 0 < t₀)
     (tendsto_zero_iff_norm_tendsto_zero).1 hFdiff
   have hnear : ∀ᶠ x in l, (t₀' : ℝ) / 2 < (t x : ℝ) := by
     have hopen : Set.Ioi ((t₀' : ℝ) / 2) ∈ 𝓝 (t₀' : ℝ) :=
-      Ioi_mem_nhds (by linarith only [t₀'.2])
+      Ioi_mem_nhds (by linarith only [t₀'.property])
     exact htval.eventually_mem hopen
   let B : ℝ := 1 / Real.sqrt (Real.exp 1 * (t₀' : ℝ))
   have hupper : Tendsto (fun x => B * ‖F x - G t₀'‖) l (𝓝 0) := by
     have hBconst : Tendsto (fun _ : α => B) l (𝓝 B) := tendsto_const_nhds
     simpa only [mul_zero] using hBconst.mul hFnorm
   have hfirstNorm : Tendsto
-      (fun x => ‖realStokesOperator (t x).2 (F x - G t₀')‖) l (𝓝 0) := by
+      (fun x => ‖realStokesOperator (t x).property (F x - G t₀')‖) l (𝓝 0) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
       tendsto_const_nhds hupper ?_ ?_
     · exact Filter.Eventually.of_forall fun x => norm_nonneg _
@@ -129,35 +129,35 @@ theorem realStokesOperator_continuousAt_apply {t₀ : ℝ} (ht₀ : 0 < t₀)
         · apply Real.sqrt_le_sqrt
           nlinarith only [hx, Real.exp_pos (1 : ℝ)]
       calc
-        ‖realStokesOperator (t x).2 (F x - G t₀')‖ ≤
+        ‖realStokesOperator (t x).property (F x - G t₀')‖ ≤
           (1 / Real.sqrt (2 * Real.exp 1 * (t x : ℝ))) *
-            ‖F x - G t₀'‖ := realStokesOperator_norm_le (t x).2 _
+            ‖F x - G t₀'‖ := realStokesOperator_norm_le (t x).property _
         _ ≤ B * ‖F x - G t₀'‖ :=
           mul_le_mul_of_nonneg_right hcoef (norm_nonneg _)
   have hfirst : Tendsto
-      (fun x => realStokesOperator (t x).2 (F x - G t₀')) l (𝓝 0) :=
+      (fun x => realStokesOperator (t x).property (F x - G t₀')) l (𝓝 0) :=
     (tendsto_zero_iff_norm_tendsto_zero).2 hfirstNorm
   have hfixed : Tendsto
-      (fun x => realStokesOperator (t x).2 (G t₀')) l
-      (𝓝 (realStokesOperator t₀'.2 (G t₀'))) := by
+      (fun x => realStokesOperator (t x).property (G t₀')) l
+      (𝓝 (realStokesOperator t₀'.property (G t₀'))) := by
     have htime := realStokesOperator_continuousAt ht₀ (G t₀')
     exact htime.tendsto.comp ht
   have hsecond : Tendsto
-      (fun x => realStokesOperator (t x).2 (G t₀') -
-        realStokesOperator t₀'.2 (G t₀')) l (𝓝 0) := by
-    have hconst : Tendsto (fun _ : α => realStokesOperator t₀'.2 (G t₀'))
-        l (𝓝 (realStokesOperator t₀'.2 (G t₀'))) := tendsto_const_nhds
+      (fun x => realStokesOperator (t x).property (G t₀') -
+        realStokesOperator t₀'.property (G t₀')) l (𝓝 0) := by
+    have hconst : Tendsto (fun _ : α => realStokesOperator t₀'.property (G t₀'))
+        l (𝓝 (realStokesOperator t₀'.property (G t₀'))) := tendsto_const_nhds
     simpa using hfixed.sub hconst
   have hsum := hfirst.add hsecond
-  have hadd : (fun x => realStokesOperator (t x).2 (G (t x))) =
-      fun x => realStokesOperator (t x).2 (F x - G t₀') +
-        (realStokesOperator (t x).2 (G t₀') -
-          realStokesOperator t₀'.2 (G t₀')) +
-          realStokesOperator t₀'.2 (G t₀') := by
+  have hadd : (fun x => realStokesOperator (t x).property (G (t x))) =
+      fun x => realStokesOperator (t x).property (F x - G t₀') +
+        (realStokesOperator (t x).property (G t₀') -
+          realStokesOperator t₀'.property (G t₀')) +
+          realStokesOperator t₀'.property (G t₀') := by
     funext x
-    rw [← realStokesContinuousLinearMap_apply (t x).2,
-      ← realStokesContinuousLinearMap_apply (t x).2,
-      ← realStokesContinuousLinearMap_apply (t x).2,
+    rw [← realStokesContinuousLinearMap_apply (t x).property,
+      ← realStokesContinuousLinearMap_apply (t x).property,
+      ← realStokesContinuousLinearMap_apply (t x).property,
       map_sub]
     dsimp [F]
     abel

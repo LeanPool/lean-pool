@@ -39,9 +39,9 @@ theorem regularisedSchwartzTensorBilinear_L2_norm_le
   intro g f
   let T := regularisedSchwartzTensorBilinear ρ ε hε g f
   have hTrep : (T.toLp 2 : ComplexTensorL2) =ᵐ[volume]
-      (T : L2Vec3 → ComplexTensor3) := T.coeFn_toLp 2 volume
+      (T : L2Vec3 → ComplexTensor3) := T.coeFn_toLp (p := 2) (by norm_num) volume
   have hFrep : (f.toLp 2 : ComplexVectorL2) =ᵐ[volume]
-      (f : L2Vec3 → ComplexVec3) := f.coeFn_toLp 2 volume
+      (f : L2Vec3 → ComplexVec3) := f.coeFn_toLp (p := 2) (by norm_num) volume
   have hpoint : ∀ᵐ x ∂volume,
       ‖(T.toLp 2 : ComplexTensorL2) x‖ ≤
         C * ‖g.toLp 2‖ * ‖(f.toLp 2 : ComplexVectorL2) x‖ := by

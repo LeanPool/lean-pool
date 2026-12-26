@@ -223,7 +223,7 @@ private theorem weakTestPairing_zero_of_fourier_orthogonal
         (MeasureTheory.Lp.fourierTransformₗᵢ L2Vec3 ComplexVec3) gLp ξ) =ᵐ[volume]
         fun ξ => 𝓕 gS ξ := by
     rw [hFourierG]
-    exact ((𝓕 gS).memLp 2 volume).coeFn_toLp
+    exact SchwartzMap.coeFn_toLp (𝓕 gS) (by norm_num) volume
   have hPlanch : inner ℂ
       ((MeasureTheory.Lp.fourierTransformₗᵢ L2Vec3 ComplexVec3) v)
       ((MeasureTheory.Lp.fourierTransformₗᵢ L2Vec3 ComplexVec3) gLp) =
@@ -285,7 +285,7 @@ theorem realPart_isWeakDivFree_of_fourierOrthogonal
         Complex.reCLM.integral_comp_comm hPairIntegrable
       _ = 0 := by rw [hPairIntegral]; rfl
   have hGradAE : (fun x : L2Vec3 => gLp x) =ᵐ[volume] fun x => gS x :=
-    (gS.memLp 2 volume).coeFn_toLp
+    SchwartzMap.coeFn_toLp gS (by norm_num) volume
   have hRealPairIntegralS :
       ∫ x : L2Vec3, Complex.re (inner ℂ (v x) (gS x)) = 0 := by
     apply (integral_congr_ae ?_).trans hRealPairIntegral

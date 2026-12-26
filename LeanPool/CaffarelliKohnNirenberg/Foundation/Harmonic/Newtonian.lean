@@ -42,12 +42,7 @@ lemma shift_fderiv_apply_basisVec {u : Vec3 → ℝ}
   have houter : HasFDerivAt u (fderiv ℝ u (x - y)) (x - y) :=
     ((hu.differentiable (by simp)) (x - y)).hasFDerivAt
   have hinner : HasFDerivAt (fun z : Vec3 => x - z)
-      (-ContinuousLinearMap.id ℝ Vec3) y := by
-    convert (hasFDerivAt_const x y).sub (hasFDerivAt_id y) using 1
-    · funext z
-      rfl
-    · ext z
-      simp
+      (-(1 : Vec3 →L[ℝ] Vec3)) y := (hasFDerivAt_id y).const_sub x
   have hcomp := HasFDerivAt.comp y houter hinner
   have hval := congrArg (fun L : Vec3 →L[ℝ] ℝ => L (CKN.basisVec i)) hcomp.fderiv
   dsimp at hval
@@ -341,12 +336,7 @@ theorem heatKernel_laplacian_integral_eq_smooth {u : Vec3 → ℝ}
     have houter : HasFDerivAt v (fderiv ℝ v (x - y)) (x - y) :=
       (hvd (x - y)).hasFDerivAt
     have hinner : HasFDerivAt (fun z : Vec3 => x - z)
-        (-ContinuousLinearMap.id ℝ Vec3) y := by
-      convert (hasFDerivAt_const x y).sub (hasFDerivAt_id y) using 1
-      · funext z
-        rfl
-      · ext z
-        simp
+        (-(1 : Vec3 →L[ℝ] Vec3)) y := (hasFDerivAt_id y).const_sub x
     exact (HasFDerivAt.comp y houter hinner).differentiableAt
   have hcompact_integrable (f g : Vec3 → ℝ) (hf : Continuous f)
       (hg : Continuous g) (hgs : HasCompactSupport g) :

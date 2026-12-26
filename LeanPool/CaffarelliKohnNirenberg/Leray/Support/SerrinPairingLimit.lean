@@ -65,7 +65,7 @@ theorem serrin_memLp_interpolate {E : Type} [NormedAddCommGroup E] {f : α → E
       _ = (∫⁻ x, ‖f x‖ₑ ^ p.toReal ∂μ) + ∫⁻ x, ‖f x‖ₑ ^ q.toReal ∂μ :=
         lintegral_add_left' (hm.eNorm.pow_const _) _
       _ < ⊤ := ENNReal.add_lt_top.mpr ⟨hpfin.lt_top, hqfin.lt_top⟩
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal hr0 hrtop hm]
+  rw [memLp_iff_eLpNorm_of_ne_zero hr0, eLpNorm_eq_lintegral_rpow_eNorm_toReal hr0 hrtop hm]
   exact ENNReal.rpow_lt_top_of_nonneg (by positivity) hrfin.ne
 
 private theorem serrin_eLpNorm_mul_le {p q : ℝ≥0∞} [ENNReal.HolderTriple p q 1]
@@ -171,7 +171,8 @@ theorem serrin_weighted_pairing_tendsto {p q : ℝ≥0∞} [hpq : ENNReal.Holder
     have hsmall : ∀ᶠ n in atTop, eLpNorm (fun x => Fs n x - F x) p μ < ⊤ :=
       (tendsto_order.1 hFlim).2 1 one_pos |>.mono fun _ h => h.trans ENNReal.one_lt_top
     filter_upwards [hsmall, hFs] with n hn hm
-    have hd : MemLp (fun x => Fs n x - F x) p μ := hn
+    have hd : MemLp (fun x => Fs n x - F x) p μ :=
+      (memLp_iff_eLpNorm_of_ne_zero (ENNReal.HolderConjugate.ne_zero p q)).2 hn
     have h := hd.add hF
     refine h.congr_norm hm (Eventually.of_forall fun x => ?_)
     simp
@@ -179,7 +180,8 @@ theorem serrin_weighted_pairing_tendsto {p q : ℝ≥0∞} [hpq : ENNReal.Holder
     have hsmall : ∀ᶠ n in atTop, eLpNorm (fun x => Gs n x - G x) q μ < ⊤ :=
       (tendsto_order.1 hGlim).2 1 one_pos |>.mono fun _ h => h.trans ENNReal.one_lt_top
     filter_upwards [hsmall, hGs] with n hn hm
-    have hd : MemLp (fun x => Gs n x - G x) q μ := hn
+    have hd : MemLp (fun x => Gs n x - G x) q μ :=
+      (memLp_iff_eLpNorm_of_ne_zero (ENNReal.HolderConjugate.ne_zero q p)).2 hn
     have h := hd.add hG
     refine h.congr_norm hm (Eventually.of_forall fun x => ?_)
     simp

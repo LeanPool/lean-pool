@@ -133,7 +133,7 @@ private theorem regularisedScalarConvolution_memLp
   have hyoung := CKN.young_convolution_nonneg_integral_one_of_aemeasurable
     (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num) hκnonneg hκint hκmass
     hκ hf.aestronglyMeasurable.aemeasurable
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact hyoung.trans_lt hf.eLpNorm_lt_top
 
 private theorem regularisedScalarConvolution_derivative
@@ -244,7 +244,7 @@ private theorem regularisedScalarConvolution_memLp_of_compactSupport
     hfabs.aestronglyMeasurable.aemeasurable
   have hqMajor : MemLp (regularisedScalarConvolution q (fun x => |f x|))
       (2 : ℝ≥0∞) volume := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact hqYoung.trans_lt hfabs.eLpNorm_lt_top
   have hqLp : MemLp q (2 : ℝ≥0∞) volume :=
     hqContinuous.memLp_of_hasCompactSupport hqCompact

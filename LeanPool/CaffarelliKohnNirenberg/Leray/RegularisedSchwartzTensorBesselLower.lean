@@ -139,7 +139,7 @@ theorem regularisedSchwartz_iteratedFDeriv_eLpNorm_le_bessel
     have hnorm : eLpNorm (g w) 2 volume = eLpNorm (h : L2Vec3 → ComplexVec3) 2 volume :=
       eLpNorm_norm _ h.continuous.aestronglyMeasurable
     have hfin : eLpNorm (h : L2Vec3 → ComplexVec3) 2 volume ≠ ⊤ :=
-      (h.memLp 2 volume).eLpNorm_ne_top
+      (h.memLp 2 (by norm_num) volume).eLpNorm_ne_top
     have htoLp : ‖h.toLp 2‖ = (eLpNorm (h : L2Vec3 → ComplexVec3) 2 volume).toReal :=
       SchwartzMap.norm_toLp
     rw [hnorm, ← ENNReal.ofReal_toReal hfin, ← htoLp]
