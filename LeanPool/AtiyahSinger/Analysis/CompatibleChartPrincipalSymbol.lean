@@ -69,6 +69,22 @@ private theorem integrable_full_quantization {n r q : ℕ} {m : ℝ}
   exact (SchwartzMap.bilinLeftCLM
     (ContinuousLinearMap.id ℂ (Er →L[ℂ] Eq)).flip (hphase.smul hg) w).integrable
 
+private def quantizeLinearMap {n r q : ℕ} {m : ℝ}
+    (u : 𝓢(EuclideanSpace ℝ (Fin n), EuclideanSpace ℂ (Fin r)))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    symbolSpace (n := n) Set.univ isOpen_univ m r q →ₗ[ℂ] EuclideanSpace ℂ (Fin q) :=
+  { toFun := fun b ↦ quantize b.val u x
+    map_add' := by
+      intro b d
+      simp only [quantize, Submodule.coe_add, Pi.add_apply, add_apply, smul_add]
+      rw [integral_add (integrable_full_quantization b.val b.property u x)
+        (integrable_full_quantization d.val d.property u x), smul_add]
+    map_smul' := by
+      intro t b
+      simp only [quantize, Submodule.coe_smul, Pi.smul_apply, smul_apply,
+        RingHom.id_apply, smul_comm (Complex.exp _), integral_smul]
+      exact smul_comm _ _ _ }
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   {E : M → Type*} [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
@@ -230,24 +246,13 @@ theorem AtlasPseudodifferentialOperator.principalSymbol_eq_of_compatible_represe
   have hquant (u : 𝓢(X, EuclideanSpace ℂ (Fin r))) (x : X) :
       quantize a u x = (∑ j : Fin N, quantize (p (Sum.inl j)) u x) -
         ∑ j : Fin N', quantize (p (Sum.inr j)) u x := by
-    let Q : symbolSpace Set.univ isOpen_univ m r q →ₗ[ℂ] EuclideanSpace ℂ (Fin q) :=
-      { toFun := fun b ↦ quantize b.val u x
-        map_add' := by
-          intro b d
-          simp only [quantize, Submodule.coe_add, Pi.add_apply, add_apply, smul_add]
-          rw [integral_add (integrable_full_quantization b.val b.property u x)
-            (integrable_full_quantization d.val d.property u x), smul_add]
-        map_smul' := by
-          intro t b
-          simp only [quantize, Submodule.coe_smul, Pi.smul_apply, smul_apply,
-            RingHom.id_apply, smul_comm (Complex.exp _), integral_smul]
-          exact smul_comm _ _ _ }
+    let Q := quantizeLinearMap (m := m) (q := q) u x
     have hQ := map_sub Q
       (∑ j : Fin N, (⟨p (Sum.inl j), hp (Sum.inl j)⟩ :
         symbolSpace Set.univ isOpen_univ m r q))
       (∑ j : Fin N', (⟨p (Sum.inr j), hp (Sum.inr j)⟩ :
         symbolSpace Set.univ isOpen_univ m r q))
-    simpa only [map_sum, Q, LinearMap.coe_mk, AddHom.coe_mk,
+    simpa only [map_sum, Q, quantizeLinearMap, LinearMap.coe_mk, AddHom.coe_mk,
       Submodule.coe_sub, Submodule.coe_sum] using hQ
   have haeq : a = compactKernelSymbol k := by
     apply symbol_eq_of_quantize_eq m m a (compactKernelSymbol k) ha

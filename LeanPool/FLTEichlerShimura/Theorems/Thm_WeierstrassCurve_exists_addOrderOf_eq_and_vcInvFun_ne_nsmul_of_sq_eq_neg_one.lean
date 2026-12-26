@@ -333,7 +333,7 @@ private theorem torsion_card_le_twice_root_bound
     Nat.finite_of_card_ne_zero (by rw [show Nat.card Ep = p ^ 2 from hcard]; positivity)
   have : Fintype Ep := Fintype.ofFinite Ep
   classical
-  let g : Ep → Option L := fun T => xco (T.1 : W.toAffine.Point)
+  let g : Ep → Option L := fun T => xco (T.val : W.toAffine.Point)
   let s : Finset Ep := Finset.univ.filter (fun T => T ≠ 0)
   have hs_card : s.card = p ^ 2 - 1 := by
     have : s.card + 1 = p ^ 2 := by
@@ -348,7 +348,7 @@ private theorem torsion_card_le_twice_root_bound
     have hsub : s.filter (fun T => g T = g T₁) ⊆ {T₁, -T₁} := by
       intro T hT
       rw [Finset.mem_filter] at hT
-      have hx : xco (T.1 : W.toAffine.Point) = xco (T₁.1 : W.toAffine.Point) := hT.2
+      have hx : xco (T.val : W.toAffine.Point) = xco (T₁.val : W.toAffine.Point) := hT.2
       rcases eq_or_eq_neg_of_xco_eq hx with h1 | h1
       · rw [Finset.mem_insert]; left; exact Subtype.ext h1
       · rw [Finset.mem_insert, Finset.mem_singleton]; right
@@ -444,7 +444,7 @@ theorem solution
       intro T hT
       rw [hEp_mem] at hT ⊢
       rw [← map_zsmul, hT, map_zero]
-    let σ' : Ep →+ Ep := (σ.domRestrict Ep).codRestrict Ep (fun T => hσEp T T.2)
+    let σ' : Ep →+ Ep := (σ.domRestrict Ep).codRestrict Ep (fun T => hσEp T T.property)
     obtain ⟨eb⟩ : Nonempty (ZMod p × ZMod p ≃+ Ep) := by
       have hpL : ((p : ℕ) : L) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
       have h := W.nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed (K := L) hpL

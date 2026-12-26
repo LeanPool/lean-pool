@@ -74,7 +74,7 @@ theorem infra_613s_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
         obtain ⟨Y0, hY0⟩ := infra_610s_ta_move hW g hg le_rfl seq Y (hY.trans_lt hιμ)
         have ht := hXA seq Y Y0 hκ hYτ (hY.trans_lt hιμ) hY0
         refine le_trans ?_ (seq.few_exceptions Y0 hYτ)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext
@@ -82,7 +82,7 @@ theorem infra_613s_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
             exact this)
         have e1 := W.diagram_symm _ _ _ _ ht
         have e2 := W.diagram_trans _ _ _ _ _ _ e1 hgood
-        have e3 := W.diagram_trans _ _ _ _ _ _ e2 (hY0 j.1)
+        have e3 := W.diagram_trans _ _ _ _ _ _ e2 (hY0 j.val)
         exact infra_613s_diagramEq_of_eq e3 (fun t => by cases t <;> rfl) (fun t => rfl) }
   have hκb : b.τ + ℵ₀ < #b.κIndex := (add_le_add hι le_rfl).trans_lt hκ
   have hιb : #ι ≤ b.τ := le_rfl

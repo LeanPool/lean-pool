@@ -126,11 +126,11 @@ def slowResidual : Mass := (1 - b₀)⁻¹ • (slowLaw 1 - b₀ • halfBernoul
 
 theorem residual_nonneg (x : ℤ) : 0 ≤ slowResidual x := by
   have hC : 0 < 1 - b₀ := sub_pos.mpr b₀_lt_one
-  simp only [slowResidual, lp.coeFn_smul, lp.coeFn_sub, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [slowResidual, FunLike.coe_smul, FunLike.coe_sub, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   refine mul_nonneg (inv_nonneg.mpr hC.le) (sub_nonneg.mpr ?_)
   have hx : b₀ * (1 / 2 : ℝ) = a₀ := by unfold b₀; ring
   rw [halfBernoulli]
-  simp only [lp.coeFn_smul, lp.coeFn_add, Pi.smul_apply, Pi.add_apply, smul_eq_mul, ← mul_assoc, hx,
+  simp only [FunLike.coe_smul, FunLike.coe_add, Pi.smul_apply, Pi.add_apply, smul_eq_mul, ← mul_assoc, hx,
     atom_apply]
   by_cases h0 : x = 0
   · subst x

@@ -95,7 +95,7 @@ theorem lowerFrontier_attained {r : ℝ} (h : ∃ e : ℝ, (1, r, e) ∈ frontie
   have hbelow : BddBelow slice := ⟨0, fun _ hmem => frontierEpigraph_energy_nonneg hmem⟩
   have hmin : sInf slice ∈ slice := hclosed.csInf_mem h hbelow
   refine ⟨sInf slice, hmin, le_antisymm (lowerFrontier_le_of_mem hmin) ?_⟩
-  exact le_iInf fun e => ENNReal.ofReal_le_ofReal (csInf_le hbelow e.2)
+  exact le_iInf fun e => ENNReal.ofReal_le_ofReal (csInf_le hbelow e.property)
 
 /-- A finite-time generator-valued probability barycenter is feasible at any
 budget at least its mean energy. The three integrals use the same measure. -/

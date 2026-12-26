@@ -170,7 +170,7 @@ element `m` and the
 successor `⁺`). It is **ordinary addition** by `m`: `n ↦ m + n`. -/
 def addIso (m : ℕ) : ℕ ≃ {k : ℕ // k ∈ upSet m} where
   toFun n := ⟨m + n, Nat.le_add_right m n⟩
-  invFun k := k.1 - m
+  invFun k := k.val - m
   left_inv n := by change m + n - m = n; omega
   right_inv := by
     rintro ⟨k, hk⟩

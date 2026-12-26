@@ -314,6 +314,62 @@ private theorem exists_equivariantSymbolDirectSum_realization
   exact ⟨R₁, R₂, R, P₁, P₂, Q, hP₁g, hP₁, hP₁class, hP₂g, hP₂, hP₂class, hQ, hQclass,
     hQfiber⟩
 
+omit hM hT2 hSC hC [MeasurableSpace M] hBorel [LieGroup IG ∞ G] [CompactSpace G] [T2Space G]
+  [MeasurableSpace G] [BorelSpace G] hE₁ hF₁ hE₂ hF₂ hE hF hσF₁ hσF₂ hσF
+  [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin q₁)) F₁)]
+  [FiberBundle (EuclideanSpace ℂ (Fin q₁)) F₁] [VectorBundle ℂ (EuclideanSpace ℂ (Fin q₁)) F₁]
+  [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin q₂)) F₂)]
+  [FiberBundle (EuclideanSpace ℂ (Fin q₂)) F₂] [VectorBundle ℂ (EuclideanSpace ℂ (Fin q₂)) F₂]
+  [TopologicalSpace (TotalSpace (EuclideanSpace ℂ (Fin q)) F)]
+  [FiberBundle (EuclideanSpace ℂ (Fin q)) F] [VectorBundle ℂ (EuclideanSpace ℂ (Fin q)) F] in
+private theorem smoothSectionMap_sum_projections_equivariant :
+    letI := modelTopology (EuclideanSpace ℂ (Fin r₁)) E₁
+    letI := modelTopology (EuclideanSpace ℂ (Fin r₂)) E₂
+    letI := modelTopology (EuclideanSpace ℂ (Fin r)) E
+    letI := sumTopology (E := E₁) (F := E₂)
+    ∀ (e : Iso (E₁ ×ᵇ E₂) E), e.IsEquivariant (σE₁.sum σE₂) σE →
+      ∀ (h₁ : IsSmoothBundleMap (n := n) (r := r) (q := r₁)
+        (fun x ↦ (LinearMap.fst ℂ (E₁ x) (E₂ x)).comp (e.linearEquiv x).symm.toLinearMap))
+        (h₂ : IsSmoothBundleMap (n := n) (r := r) (q := r₂)
+          (fun x ↦ (LinearMap.snd ℂ (E₁ x) (E₂ x)).comp (e.linearEquiv x).symm.toLinearMap)),
+        let p₁ := smoothSectionMap _ h₁
+        let p₂ := smoothSectionMap _ h₂
+        let RE := σE.smoothSectionRepresentation IG hσE
+        let RE₁ := σE₁.smoothSectionRepresentation IG hσE₁
+        let RE₂ := σE₂.smoothSectionRepresentation IG hσE₂
+        ∀ g u, (p₁ (RE g u), p₂ (RE g u)) = (RE₁ g (p₁ u), RE₂ g (p₂ u)) := by
+  let := modelTopology (EuclideanSpace ℂ (Fin r₁)) E₁
+  let := modelTopology (EuclideanSpace ℂ (Fin r₂)) E₂
+  let := modelTopology (EuclideanSpace ℂ (Fin r)) E
+  let := sumTopology (E := E₁) (F := E₂)
+  intro e heg h₁ h₂
+  have hinverse (g : G) (x : M) (u : E x) :
+      (e.linearEquiv (g • x)).symm (σE.linearMap g x u) =
+        (σE₁.linearMap g x ((e.linearEquiv x).symm u).1,
+          σE₂.linearMap g x ((e.linearEquiv x).symm u).2) := by
+    apply (e.linearEquiv (g • x)).injective
+    rw [LinearEquiv.apply_symm_apply]
+    exact (congrArg (σE.linearMap g x) ((e.linearEquiv x).apply_symm_apply u)).symm.trans
+      (heg g x ((e.linearEquiv x).symm u)).symm
+  intro p₁ p₂ RE RE₁ RE₂ g u
+  apply Prod.ext
+  · apply Subtype.ext
+    funext x
+    obtain ⟨y, rfl⟩ := MulAction.surjective g x
+    change ((e.linearEquiv (g • y)).symm
+      (σE.sectionLinearMap g u.val (g • y))).1 =
+      σE₁.sectionLinearMap g (p₁ u).val (g • y)
+    rw [σE.sectionLinearMap_smul, σE₁.sectionLinearMap_smul]
+    exact congrArg Prod.fst (hinverse g y (u.val y))
+  · apply Subtype.ext
+    funext x
+    obtain ⟨y, rfl⟩ := MulAction.surjective g x
+    change ((e.linearEquiv (g • y)).symm
+      (σE.sectionLinearMap g u.val (g • y))).2 =
+      σE₂.sectionLinearMap g (p₂ u).val (g • y)
+    rw [σE.sectionLinearMap_smul, σE₂.sectionLinearMap_smul]
+    exact congrArg Prod.snd (hinverse g y (u.val y))
+
 -- The same six independent bundles are tracked through four compositions and two L² decompositions.
 /-- An actual smooth equivariant direct-sum decomposition adds the full symbol indices. -/
 theorem equivariantHomogeneousAnalyticIndex_eq_add_of_directSum
@@ -390,66 +446,16 @@ theorem equivariantHomogeneousAnalyticIndex_eq_add_of_directSum
       hQfiber⟩ := exists_equivariantSymbolDirectSum_realization IG σE₁ σF₁ σE₂ σF₂ hσE₁ hσF₁
     hσE₂ hσF₂ μ s₁ hi₁ hs₁ s₂ hi₂ hs₂ s hi e f he₁ he₂ hf₁ hf₂ hsum
   -- The original inverse bundle maps intertwine the specified actions.
-  have heInvg (g : G) (x : M) (u : E x) :
-      (e.linearEquiv (g • x)).symm (σE.linearMap g x u) =
-        (σE₁.linearMap g x ((e.linearEquiv x).symm u).1,
-          σE₂.linearMap g x ((e.linearEquiv x).symm u).2) := by
-    apply (e.linearEquiv (g • x)).injective
-    rw [LinearEquiv.apply_symm_apply]
-    exact (congrArg (σE.linearMap g x) ((e.linearEquiv x).apply_symm_apply u)).symm.trans
-      (heg g x ((e.linearEquiv x).symm u)).symm
-  have hfInvg (g : G) (x : M) (u : F x) :
-      (f.linearEquiv (g • x)).symm (σF.linearMap g x u) =
-        (σF₁.linearMap g x ((f.linearEquiv x).symm u).1,
-          σF₂.linearMap g x ((f.linearEquiv x).symm u).2) := by
-    apply (f.linearEquiv (g • x)).injective
-    rw [LinearEquiv.apply_symm_apply]
-    exact (congrArg (σF.linearMap g x) ((f.linearEquiv x).apply_symm_apply u)).symm.trans
-      (hfg g x ((f.linearEquiv x).symm u)).symm
   let RE := σE.smoothSectionRepresentation IG hσE
   let RE₁ := σE₁.smoothSectionRepresentation IG hσE₁
   let RE₂ := σE₂.smoothSectionRepresentation IG hσE₂
   let RF := σF.smoothSectionRepresentation IG hσF
   let RF₁ := σF₁.smoothSectionRepresentation IG hσF₁
   let RF₂ := σF₂.smoothSectionRepresentation IG hσF₂
-  have heSection (g : G) (u : smoothSections (n := n) (r := r) E) :
-      (p₁ (RE g u), p₂ (RE g u)) = (RE₁ g (p₁ u), RE₂ g (p₂ u)) := by
-    apply Prod.ext
-    · apply Subtype.ext
-      funext x
-      obtain ⟨y, rfl⟩ := MulAction.surjective g x
-      change ((e.linearEquiv (g • y)).symm
-        (σE.sectionLinearMap g u.val (g • y))).1 =
-        σE₁.sectionLinearMap g (p₁ u).val (g • y)
-      rw [σE.sectionLinearMap_smul, σE₁.sectionLinearMap_smul]
-      exact congrArg Prod.fst (heInvg g y (u.val y))
-    · apply Subtype.ext
-      funext x
-      obtain ⟨y, rfl⟩ := MulAction.surjective g x
-      change ((e.linearEquiv (g • y)).symm
-        (σE.sectionLinearMap g u.val (g • y))).2 =
-        σE₂.sectionLinearMap g (p₂ u).val (g • y)
-      rw [σE.sectionLinearMap_smul, σE₂.sectionLinearMap_smul]
-      exact congrArg Prod.snd (heInvg g y (u.val y))
-  have hfSection (g : G) (u : smoothSections (n := n) (r := q) F) :
-      (pF₁ (RF g u), pF₂ (RF g u)) = (RF₁ g (pF₁ u), RF₂ g (pF₂ u)) := by
-    apply Prod.ext
-    · apply Subtype.ext
-      funext x
-      obtain ⟨y, rfl⟩ := MulAction.surjective g x
-      change ((f.linearEquiv (g • y)).symm
-        (σF.sectionLinearMap g u.val (g • y))).1 =
-        σF₁.sectionLinearMap g (pF₁ u).val (g • y)
-      rw [σF.sectionLinearMap_smul, σF₁.sectionLinearMap_smul]
-      exact congrArg Prod.fst (hfInvg g y (u.val y))
-    · apply Subtype.ext
-      funext x
-      obtain ⟨y, rfl⟩ := MulAction.surjective g x
-      change ((f.linearEquiv (g • y)).symm
-        (σF.sectionLinearMap g u.val (g • y))).2 =
-        σF₂.sectionLinearMap g (pF₂ u).val (g • y)
-      rw [σF.sectionLinearMap_smul, σF₂.sectionLinearMap_smul]
-      exact congrArg Prod.snd (hfInvg g y (u.val y))
+  have heSection := smoothSectionMap_sum_projections_equivariant IG σE₁ σE₂ σE
+    hσE₁ hσE₂ hσE e heg heInv.1 heInv.2
+  have hfSection := smoothSectionMap_sum_projections_equivariant IG σF₁ σF₂ σF
+    hσF₁ hσF₂ hσF f hfg hfInv.1 hfInv.2
   have hQsection (u : smoothSections (n := n) (r := r) E) :
       (pF₁ (Q.toLinearMap u), pF₂ (Q.toLinearMap u)) =
         (P₁.toLinearMap (p₁ u), P₂.toLinearMap (p₂ u)) := by

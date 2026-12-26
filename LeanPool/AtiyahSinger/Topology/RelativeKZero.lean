@@ -98,7 +98,7 @@ def relativeKZeroForget (A : Set X) :
 
 /-- Restriction of absolute classes along the original subspace inclusion. -/
 def complexKZeroRestriction (A : Set X) : ComplexKZero X →+ ComplexKZero A :=
-  complexKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+  complexKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- A forgotten relative class restricts to zero on A. -/
 theorem complexKZeroRestriction_relativeKZeroForget (A : Set X) (a : RelativeKZero A) :
@@ -108,7 +108,7 @@ theorem complexKZeroRestriction_relativeKZeroForget (A : Set X) (a : RelativeKZe
   defining reduced-class condition makes this evaluation zero. -/
   let q : C(X, PointedQuotient A) :=
     ⟨PointedQuotient.of A, PointedQuotient.continuous_of A⟩
-  let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   -- On A the quotient map is constant at the same distinguished base point.
   have heval : (ContinuousMap.compRightAlgHom ℂ ℂ i).toRingHom.comp
       (ContinuousMap.compRightAlgHom ℂ ℂ q).toRingHom =
@@ -283,7 +283,7 @@ private theorem exists_blockConjugation_overClosedSubset
     [CompactSpace X] [T2Space X] (A : Set X) (hA : IsClosed A)
     (P Q : IdempotentMatrix C(X, ℂ)) :
     let φ : C(X, ℂ) →+* C(A, ℂ) :=
-      (ContinuousMap.compRightAlgHom ℂ ℂ ⟨Subtype.val, continuous_subtype_val⟩).toRingHom
+      (ContinuousMap.compRightAlgHom ℂ ℂ ⟨Subtype.val, continuous_subtypeVal⟩).toRingHom
     (P.map φ).IsEquivalent (Q.map φ) →
       ∃ U V : Matrix (Fin P.size ⊕ Fin Q.size) (Fin P.size ⊕ Fin Q.size) C(X, ℂ),
         V * U = 1 ∧
@@ -394,7 +394,7 @@ theorem range_relativeKZeroForget [CompactSpace X] [T2Space X]
   obtain ⟨p, n, hp⟩ := ComplexBundle.exists_class_sub_trivial a
   rw [ComplexBundle.kZeroClass_image, ComplexBundle.kZeroClass_trivial] at hp
   let φ : C(X, ℂ) →+* C(A, ℂ) :=
-    (ContinuousMap.compRightAlgHom ℂ ℂ ⟨Subtype.val, continuous_subtype_val⟩).toRingHom
+    (ContinuousMap.compRightAlgHom ℂ ℂ ⟨Subtype.val, continuous_subtypeVal⟩).toRingHom
   let q := IdempotentMatrix.identity C(X, ℂ) n
   have hclass : kZeroClass C(A, ℂ) (p.map φ) = kZeroClass C(A, ℂ) (q.map φ) := by
     change kZeroMap φ a = 0 at ha
@@ -600,7 +600,7 @@ theorem relativeKZeroForget_empty_bijective [CompactSpace X] [T2Space X] :
       invFun := fun x ↦ ⟨x, Set.notMem_empty x⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
-      continuous_toFun := continuous_subtype_val
+      continuous_toFun := continuous_subtypeVal
       continuous_invFun := continuous_id.subtype_mk _ }
   let e := (PointedQuotient.onePointHomeomorph
     (∅ : Set X) isClosed_empty).trans ec.onePointCongr

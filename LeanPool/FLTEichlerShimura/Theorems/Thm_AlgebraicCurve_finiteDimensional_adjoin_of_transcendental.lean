@@ -123,7 +123,7 @@ theorem finiteDimensional_adjoin_of_transcendental' (x : F)
         rw [Set.mem_singleton_iff] at hz
         subst hz
         exact IntermediateField.subset_adjoin E S (Set.mem_insert _ _)
-      exact hle c.2
+      exact hle c.property
     rw [← b.sum_repr y]
     refine Subfield.sum_mem _ fun i _ => ?_
     rw [IntermediateField.smul_def]

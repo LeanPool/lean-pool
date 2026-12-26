@@ -53,7 +53,7 @@ open scoped BigOperators
 theorem simplex_affineCombination_eq_weighted_sum {ι α : Type*} [Fintype ι]
     (point : ι → α → ℝ) (x : stdSimplex ℝ ι) :
     Finset.univ.affineCombination ℝ point x = fun v ↦ ∑ p, x p * point p v := by
-  rw [Finset.univ.affineCombination_eq_linear_combination point x x.2.2]
+  rw [Finset.univ.affineCombination_eq_linear_combination point x x.property.2]
   funext v
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
 
@@ -63,7 +63,7 @@ theorem affineMap_apply_weighted_sum {ι α β : Type*} [Fintype ι]
     (x : stdSimplex ℝ ι) :
     a (fun v ↦ ∑ p, x p * point p v) = fun v ↦ ∑ p, x p * a (point p) v := by
   rw [← simplex_affineCombination_eq_weighted_sum point x,
-    Finset.univ.map_affineCombination point x x.2.2 a,
+    Finset.univ.map_affineCombination point x x.property.2 a,
     simplex_affineCombination_eq_weighted_sum (a ∘ point) x]
   rfl
 
@@ -74,7 +74,7 @@ theorem affineCombination_injective_of_affineIndependent
     Function.Injective (fun x : stdSimplex ℝ ι ↦
       Finset.univ.affineCombination ℝ source x) := by
   intro x y hxy
-  have hweights := (hsource.affineCombination_eq_iff_eq x.2.2 y.2.2).mp hxy
+  have hweights := (hsource.affineCombination_eq_iff_eq x.property.2 y.property.2).mp hxy
   exact Subtype.ext (funext fun i ↦ hweights i (Finset.mem_univ i))
 
 theorem simplex_eq_of_weighted_sum_eq_of_affineIndependent
@@ -103,7 +103,7 @@ def ambientFaceCarrier (t : Finset K.Vertex) : Set (K.Vertex → ℝ) :=
 
 /-- The carrier of a listed triangle as a subset of the realization. -/
 def faceCarrier (t : Finset K.Vertex) : Set K.realization :=
-  {x | ∀ v ∉ t, x.1 v = 0}
+  {x | ∀ v ∉ t, x.val v = 0}
 
 theorem mem_realization_iff (x : K.Vertex → ℝ) :
     x ∈ GeometricRealization K.Vertex K.faces ↔
@@ -112,7 +112,7 @@ theorem mem_realization_iff (x : K.Vertex → ℝ) :
   tauto
 
 theorem mem_faceCarrier_iff (t : Finset K.Vertex) (x : K.realization) :
-    x ∈ K.faceCarrier t ↔ ∀ v ∉ t, x.1 v = 0 :=
+    x ∈ K.faceCarrier t ↔ ∀ v ∉ t, x.val v = 0 :=
   Iff.rfl
 
 theorem faceCarrier_eq_preimage (t : Finset K.Vertex) :
@@ -120,7 +120,7 @@ theorem faceCarrier_eq_preimage (t : Finset K.Vertex) :
   ext x
   simp only [faceCarrier, ambientFaceCarrier, Set.mem_ofPred_eq, Set.mem_preimage]
   constructor
-  · exact fun hx => ⟨x.2.1, hx⟩
+  · exact fun hx => ⟨x.property.1, hx⟩
   · exact fun hx => hx.2
 
 theorem faceCarrier_closed (t : Finset K.Vertex) : IsClosed (K.faceCarrier t) := by
@@ -134,13 +134,13 @@ theorem faceCarrier_closed (t : Finset K.Vertex) : IsClosed (K.faceCarrier t) :=
     rw [hrepr]
     exact (isClosed_stdSimplex ℝ K.Vertex).inter
       (isClosed_biInter fun v _ => isClosed_eq (continuous_apply v) continuous_const)
-  exact hclosed.preimage continuous_subtype_val
+  exact hclosed.preimage continuous_subtypeVal
 
 theorem realization_eq_iUnion_faceCarrier :
-    (Set.univ : Set K.realization) = ⋃ t : {t // t ∈ K.faces}, K.faceCarrier t.1 := by
+    (Set.univ : Set K.realization) = ⋃ t : {t // t ∈ K.faces}, K.faceCarrier t.val := by
   apply Set.Subset.antisymm
   · intro x _
-    rcases x.2.2 with ⟨t, ht, hxt⟩
+    rcases x.property.2 with ⟨t, ht, hxt⟩
     exact Set.mem_iUnion.mpr ⟨⟨t, ht⟩, hxt⟩
   · exact Set.subset_univ _
 
@@ -159,13 +159,13 @@ def restrictFaces (p : Finset K.Vertex → Prop) [DecidablePred p] : IntrinsicTw
 def restrictFacesInclusion (p : Finset K.Vertex → Prop)
     [decidablePred : DecidablePred p] :
     (K.restrictFaces p).realization → K.realization :=
-  fun x => ⟨x.1, x.2.1, by
-    rcases x.2.2 with ⟨t, ht, hxt⟩
+  fun x => ⟨x.val, x.property.1, by
+    rcases x.property.2 with ⟨t, ht, hxt⟩
     exact ⟨t, (@Finset.mem_filter _ p decidablePred _ _).mp ht |>.1, hxt⟩⟩
 
 @[simp] theorem restrictFacesInclusion_val (p : Finset K.Vertex → Prop) [DecidablePred p]
     (x : (K.restrictFaces p).realization) :
-    (K.restrictFacesInclusion p x).1 = x.1 := rfl
+    (K.restrictFacesInclusion p x).val = x.val := rfl
 
 theorem isEmbedding_restrictFacesInclusion (p : Finset K.Vertex → Prop)
     [decidablePred : DecidablePred p] :
@@ -191,12 +191,12 @@ theorem restrictFacesInclusion_range (p : Finset K.Vertex → Prop)
   ext x
   constructor
   · rintro ⟨y, rfl⟩
-    rcases y.2.2 with ⟨t, ht, hyt⟩
+    rcases y.property.2 with ⟨t, ht, hyt⟩
     have ht' := (@Finset.mem_filter _ p decidablePred _ _).mp ht
     exact ⟨t, ht'.1, ht'.2, hyt⟩
   · rintro ⟨t, ht, hpt, hxt⟩
     let y : (K.restrictFaces p).realization :=
-      ⟨x.1, x.2.1,
+      ⟨x.val, x.property.1,
         ⟨t, (@Finset.mem_filter _ p decidablePred _ _).mpr ⟨ht, hpt⟩, hxt⟩⟩
     exact ⟨y, Subtype.ext rfl⟩
 
@@ -225,24 +225,24 @@ abbrev Edge : Type := {e : Finset K.Vertex // e ∈ K.edges}
 
 /-- The intrinsic one-skeleton, as the finite union of all barycentric edge carriers. -/
 def oneSkeleton : Set K.realization :=
-  {x | ∃ e : K.Edge, x ∈ K.faceCarrier e.1}
+  {x | ∃ e : K.Edge, x ∈ K.faceCarrier e.val}
 
 theorem mem_oneSkeleton_iff (x : K.realization) :
-    x ∈ K.oneSkeleton ↔ ∃ e : K.Edge, x ∈ K.faceCarrier e.1 :=
+    x ∈ K.oneSkeleton ↔ ∃ e : K.Edge, x ∈ K.faceCarrier e.val :=
   Iff.rfl
 
 theorem faceCarrier_edge_subset_oneSkeleton (e : K.Edge) :
-    K.faceCarrier e.1 ⊆ K.oneSkeleton :=
+    K.faceCarrier e.val ⊆ K.oneSkeleton :=
   fun _ hx => ⟨e, hx⟩
 
 theorem oneSkeleton_eq_iUnion_faceCarrier :
-    K.oneSkeleton = ⋃ e : K.Edge, K.faceCarrier e.1 := by
+    K.oneSkeleton = ⋃ e : K.Edge, K.faceCarrier e.val := by
   ext x
   simp only [oneSkeleton, Subtype.exists, exists_prop, Set.mem_ofPred_eq, Set.mem_iUnion]
 
 theorem oneSkeleton_closed : IsClosed K.oneSkeleton := by
   rw [K.oneSkeleton_eq_iUnion_faceCarrier]
-  exact isClosed_iUnion_of_finite fun e => K.faceCarrier_closed e.1
+  exact isClosed_iUnion_of_finite fun e => K.faceCarrier_closed e.val
 
 /-! ### Cyclic data on a maximal face -/
 
@@ -250,16 +250,16 @@ theorem oneSkeleton_closed : IsClosed K.oneSkeleton := by
 abbrev Face : Type := {t : Finset K.Vertex // t ∈ K.faces}
 
 /-- A chosen cyclic enumeration of the three vertices of a maximal face. -/
-noncomputable def faceVertexEquiv (t : K.Face) : Fin 3 ≃ t.1 :=
+noncomputable def faceVertexEquiv (t : K.Face) : Fin 3 ≃ t.val :=
   Fintype.equivOfCardEq (by
-    rw [Fintype.card_fin, Fintype.card_coe, K.faces_card t.1 t.2])
+    rw [Fintype.card_fin, Fintype.card_coe, K.faces_card t.val t.property])
 
 /-- Cyclically indexed vertices of a maximal face. -/
 noncomputable def faceVertex (t : K.Face) (i : ZMod 3) : K.Vertex :=
-  (K.faceVertexEquiv t ((ZMod.finEquiv 3).symm i)).1
+  (K.faceVertexEquiv t ((ZMod.finEquiv 3).symm i)).val
 
-theorem faceVertex_mem (t : K.Face) (i : ZMod 3) : K.faceVertex t i ∈ t.1 :=
-  (K.faceVertexEquiv t ((ZMod.finEquiv 3).symm i)).2
+theorem faceVertex_mem (t : K.Face) (i : ZMod 3) : K.faceVertex t i ∈ t.val :=
+  (K.faceVertexEquiv t ((ZMod.finEquiv 3).symm i)).property
 
 theorem faceVertex_injective (t : K.Face) : Function.Injective (K.faceVertex t) := by
   intro i j hij
@@ -294,7 +294,7 @@ noncomputable def faceEdge (t : K.Face) (i : ZMod 3) : K.Edge := by
   refine ⟨{K.faceVertex t i, K.faceVertex t (i + 1)}, ?_⟩
   rw [edges]
   apply Finset.mem_biUnion.mpr
-  refine ⟨t.1, t.2, Finset.mem_powersetCard.mpr ⟨?_, ?_⟩⟩
+  refine ⟨t.val, t.property, Finset.mem_powersetCard.mpr ⟨?_, ?_⟩⟩
   · intro v hv
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with rfl | rfl
@@ -303,11 +303,11 @@ noncomputable def faceEdge (t : K.Face) (i : ZMod 3) : K.Edge := by
   · simp [K.faceVertex_ne_next t i]
 
 @[simp] theorem faceEdge_val (t : K.Face) (i : ZMod 3) :
-    (K.faceEdge t i).1 = {K.faceVertex t i, K.faceVertex t (i + 1)} := rfl
+    (K.faceEdge t i).val = {K.faceVertex t i, K.faceVertex t (i + 1)} := rfl
 
 /-- The consecutive face edges share exactly their common cyclic vertex. -/
 theorem faceEdge_inter_next (t : K.Face) (i : ZMod 3) :
-    (K.faceEdge t i).1 ∩ (K.faceEdge t (i + 1)).1 =
+    (K.faceEdge t i).val ∩ (K.faceEdge t (i + 1)).val =
       {K.faceVertex t (i + 1)} := by
   ext v
   simp only [faceEdge_val, Finset.mem_inter, Finset.mem_insert,
@@ -324,8 +324,8 @@ theorem faceEdge_inter_next (t : K.Face) (i : ZMod 3) :
 theorem faceEdge_ne_next (t : K.Face) (i : ZMod 3) :
     K.faceEdge t i ≠ K.faceEdge t (i + 1) := by
   intro h
-  have hval := congrArg (fun e : K.Edge => e.1) h
-  have hmem : K.faceVertex t i ∈ (K.faceEdge t (i + 1)).1 := by
+  have hval := congrArg (fun e : K.Edge => e.val) h
+  have hmem : K.faceVertex t i ∈ (K.faceEdge t (i + 1)).val := by
     rw [← hval]
     simp
   simp only [faceEdge_val, Finset.mem_insert, Finset.mem_singleton] at hmem
@@ -345,24 +345,24 @@ abbrev UsedVertex : Type := {v : K.Vertex // ∃ t ∈ K.faces, v ∈ t}
 
 /-- A cyclic face vertex with explicit evidence that it occurs in the complex. -/
 noncomputable def faceUsedVertex (t : K.Face) (i : ZMod 3) : K.UsedVertex :=
-  ⟨K.faceVertex t i, t.1, t.2, K.faceVertex_mem t i⟩
+  ⟨K.faceVertex t i, t.val, t.property, K.faceVertex_mem t i⟩
 
 /-- A chosen maximal face containing a used vertex. -/
 noncomputable def usedVertexParent (v : K.UsedVertex) : Finset K.Vertex :=
-  Classical.choose v.2
+  Classical.choose v.property
 
 theorem usedVertexParent_mem (v : K.UsedVertex) : K.usedVertexParent v ∈ K.faces :=
-  (Classical.choose_spec v.2).1
+  (Classical.choose_spec v.property).1
 
-theorem usedVertex_mem_parent (v : K.UsedVertex) : v.1 ∈ K.usedVertexParent v :=
-  (Classical.choose_spec v.2).2
+theorem usedVertex_mem_parent (v : K.UsedVertex) : v.val ∈ K.usedVertexParent v :=
+  (Classical.choose_spec v.property).2
 
 /-- The canonical barycentric point of a used vertex. -/
 noncomputable def vertexPoint (v : K.UsedVertex) : K.realization :=
-  ⟨Pi.single v.1 1, single_mem_stdSimplex ℝ v.1, by
+  ⟨Pi.single v.val 1, single_mem_stdSimplex ℝ v.val, by
     refine ⟨K.usedVertexParent v, K.usedVertexParent_mem v, ?_⟩
     intro w hw
-    have hwv : w ≠ v.1 := by
+    have hwv : w ≠ v.val := by
       intro h
       subst w
       exact hw (K.usedVertex_mem_parent v)
@@ -372,18 +372,18 @@ theorem injective_vertexPoint : Function.Injective K.vertexPoint := by
   intro v w hvw
   apply Subtype.ext
   by_contra hvw'
-  have hcoord := congrArg (fun x : K.realization => x.1 v.1) hvw
+  have hcoord := congrArg (fun x : K.realization => x.val v.val) hvw
   simp [vertexPoint, hvw'] at hcoord
 
 theorem vertexPoint_mem_faceCarrier_iff (v : K.UsedVertex) (s : Finset K.Vertex) :
-    K.vertexPoint v ∈ K.faceCarrier s ↔ v.1 ∈ s := by
+    K.vertexPoint v ∈ K.faceCarrier s ↔ v.val ∈ s := by
   constructor
   · intro hv
     by_contra hvs
-    have := hv v.1 hvs
+    have := hv v.val hvs
     simp [vertexPoint] at this
   · intro hvs w hw
-    have hwv : w ≠ v.1 := by
+    have hwv : w ≠ v.val := by
       intro h
       subst w
       exact hw hvs
@@ -391,38 +391,38 @@ theorem vertexPoint_mem_faceCarrier_iff (v : K.UsedVertex) (s : Finset K.Vertex)
 
 /-- A chosen old face containing an edge. -/
 noncomputable def edgeParent (e : K.Edge) : Finset K.Vertex :=
-  Classical.choose (K.exists_face_of_mem_edges e.2)
+  Classical.choose (K.exists_face_of_mem_edges e.property)
 
 theorem edgeParent_mem (e : K.Edge) : K.edgeParent e ∈ K.faces :=
-  (Classical.choose_spec (K.exists_face_of_mem_edges e.2)).1
+  (Classical.choose_spec (K.exists_face_of_mem_edges e.property)).1
 
-theorem edge_subset_parent (e : K.Edge) : e.1 ⊆ K.edgeParent e :=
-  (Classical.choose_spec (K.exists_face_of_mem_edges e.2)).2
+theorem edge_subset_parent (e : K.Edge) : e.val ⊆ K.edgeParent e :=
+  (Classical.choose_spec (K.exists_face_of_mem_edges e.property)).2
 
 /-- The chosen first endpoint of an intrinsic edge. -/
 noncomputable def edgeFirst (e : K.Edge) : K.Vertex :=
-  (Finset.card_eq_two.mp (K.card_of_mem_edges e.2)).choose
+  (Finset.card_eq_two.mp (K.card_of_mem_edges e.property)).choose
 
 /-- The chosen second endpoint of an intrinsic edge. -/
 noncomputable def edgeSecond (e : K.Edge) : K.Vertex :=
-  (Finset.card_eq_two.mp (K.card_of_mem_edges e.2)).choose_spec.choose
+  (Finset.card_eq_two.mp (K.card_of_mem_edges e.property)).choose_spec.choose
 
 theorem edgeFirst_ne_edgeSecond (e : K.Edge) : K.edgeFirst e ≠ K.edgeSecond e :=
-  (Finset.card_eq_two.mp (K.card_of_mem_edges e.2)).choose_spec.choose_spec.1
+  (Finset.card_eq_two.mp (K.card_of_mem_edges e.property)).choose_spec.choose_spec.1
 
-theorem edge_eq_pair (e : K.Edge) : e.1 = {K.edgeFirst e, K.edgeSecond e} :=
-  (Finset.card_eq_two.mp (K.card_of_mem_edges e.2)).choose_spec.choose_spec.2
+theorem edge_eq_pair (e : K.Edge) : e.val = {K.edgeFirst e, K.edgeSecond e} :=
+  (Finset.card_eq_two.mp (K.card_of_mem_edges e.property)).choose_spec.choose_spec.2
 
-theorem edgeFirst_mem (e : K.Edge) : K.edgeFirst e ∈ e.1 := by
+theorem edgeFirst_mem (e : K.Edge) : K.edgeFirst e ∈ e.val := by
   rw [K.edge_eq_pair e]
   simp
 
-theorem edgeSecond_mem (e : K.Edge) : K.edgeSecond e ∈ e.1 := by
+theorem edgeSecond_mem (e : K.Edge) : K.edgeSecond e ∈ e.val := by
   rw [K.edge_eq_pair e]
   simp
 
 /-- The canonical barycentric realization point associated to a vertex of an edge. -/
-noncomputable def edgeVertexPoint (e : K.Edge) (v : K.Vertex) (hv : v ∈ e.1) :
+noncomputable def edgeVertexPoint (e : K.Edge) (v : K.Vertex) (hv : v ∈ e.val) :
     K.realization :=
   ⟨Pi.single v 1, single_mem_stdSimplex ℝ v, by
     refine ⟨K.edgeParent e, K.edgeParent_mem e, ?_⟩
@@ -433,7 +433,7 @@ noncomputable def edgeVertexPoint (e : K.Edge) (v : K.Vertex) (hv : v ∈ e.1) :
       exact hw (K.edge_subset_parent e hv)
     simp [hwv]⟩
 
-theorem edgeVertexPoint_eq_vertexPoint (e : K.Edge) (v : K.Vertex) (hv : v ∈ e.1) :
+theorem edgeVertexPoint_eq_vertexPoint (e : K.Edge) (v : K.Vertex) (hv : v ∈ e.val) :
     K.edgeVertexPoint e v hv = K.vertexPoint
       ⟨v, K.edgeParent e, K.edgeParent_mem e, K.edge_subset_parent e hv⟩ := by
   apply Subtype.ext
@@ -475,14 +475,14 @@ theorem vertexPoint_edgeSecondUsed (e : K.Edge) :
 /-- The canonical first endpoint depends only on its underlying used vertex, not on the chosen
 maximal face witnessing that the vertex is used. -/
 theorem edgeFirstPoint_eq_vertexPoint_of_eq (e : K.Edge) (v : K.UsedVertex)
-    (h : K.edgeFirst e = v.1) :
+    (h : K.edgeFirst e = v.val) :
     K.edgeFirstPoint e = K.vertexPoint v := by
   apply Subtype.ext
   simp [edgeFirstPoint, edgeVertexPoint, vertexPoint, h]
 
 /-- The analogous proof-independence statement for the second endpoint. -/
 theorem edgeSecondPoint_eq_vertexPoint_of_eq (e : K.Edge) (v : K.UsedVertex)
-    (h : K.edgeSecond e = v.1) :
+    (h : K.edgeSecond e = v.val) :
     K.edgeSecondPoint e = K.vertexPoint v := by
   apply Subtype.ext
   simp [edgeSecondPoint, edgeVertexPoint, vertexPoint, h]
@@ -506,10 +506,10 @@ theorem faceEdge_endpoint_order (t : K.Face) (i : ZMod 3) :
 
 /-- The canonical interval parametrization of an intrinsic edge. -/
 noncomputable def edgePath (e : K.Edge) (r : Set.Icc (0 : ℝ) 1) : K.realization := by
-  let x := AffineMap.lineMap (K.edgeFirstPoint e).1 (K.edgeSecondPoint e).1 r.1
+  let x := AffineMap.lineMap (K.edgeFirstPoint e).val (K.edgeSecondPoint e).val r.val
   refine ⟨x, ?_, ?_⟩
   · exact convex_stdSimplex ℝ K.Vertex |>.lineMap_mem
-      (K.edgeFirstPoint e).2.1 (K.edgeSecondPoint e).2.1 r.2
+      (K.edgeFirstPoint e).property.1 (K.edgeSecondPoint e).property.1 r.property
   · refine ⟨K.edgeParent e, K.edgeParent_mem e, ?_⟩
     intro w hw
     have hwFirst : w ≠ K.edgeFirst e := by
@@ -525,8 +525,8 @@ noncomputable def edgePath (e : K.Edge) (r : Set.Icc (0 : ℝ) 1) : K.realizatio
 
 theorem continuous_edgePath (e : K.Edge) : Continuous (K.edgePath e) := by
   apply Continuous.subtype_mk
-  exact (AffineMap.lineMap (k := ℝ) (K.edgeFirstPoint e).1
-    (K.edgeSecondPoint e).1).continuous_of_finiteDimensional.comp continuous_subtype_val
+  exact (AffineMap.lineMap (k := ℝ) (K.edgeFirstPoint e).val
+    (K.edgeSecondPoint e).val).continuous_of_finiteDimensional.comp continuous_subtypeVal
 
 theorem edgePath_zero (e : K.Edge) :
     K.edgePath e ⟨0, by simp⟩ = K.edgeFirstPoint e := by
@@ -541,19 +541,19 @@ theorem edgePath_one (e : K.Edge) :
     Subtype.coe_eta]
 
 @[simp] theorem edgePath_apply_first (e : K.Edge) (r : Set.Icc (0 : ℝ) 1) :
-    (K.edgePath e r).1 (K.edgeFirst e) = 1 - r.1 := by
+    (K.edgePath e r).val (K.edgeFirst e) = 1 - r.val := by
   simp [edgePath, edgeFirstPoint, edgeSecondPoint, edgeVertexPoint,
     AffineMap.lineMap_apply_module, K.edgeFirst_ne_edgeSecond e]
 
 @[simp] theorem edgePath_apply_second (e : K.Edge) (r : Set.Icc (0 : ℝ) 1) :
-    (K.edgePath e r).1 (K.edgeSecond e) = r.1 := by
+    (K.edgePath e r).val (K.edgeSecond e) = r.val := by
   simp [edgePath, edgeFirstPoint, edgeSecondPoint, edgeVertexPoint,
     AffineMap.lineMap_apply_module, K.edgeFirst_ne_edgeSecond e]
 
 theorem injective_edgePath (e : K.Edge) : Function.Injective (K.edgePath e) := by
   intro r s hrs
   apply Subtype.ext
-  have hcoord := congrArg (fun x : K.realization => x.1 (K.edgeSecond e)) hrs
+  have hcoord := congrArg (fun x : K.realization => x.val (K.edgeSecond e)) hrs
   simpa using hcoord
 
 /-- An ambient map restricted to the canonical interval of one intrinsic edge. -/
@@ -596,7 +596,7 @@ theorem faceCarrier_inter (s t : Finset K.Vertex) :
 
 /-- The canonical interval path covers exactly the barycentric carrier of its edge. -/
 theorem range_edgePath (e : K.Edge) :
-    Set.range (K.edgePath e) = K.faceCarrier e.1 := by
+    Set.range (K.edgePath e) = K.faceCarrier e.val := by
   ext x
   constructor
   · rintro ⟨r, rfl⟩ v hv
@@ -612,26 +612,26 @@ theorem range_edgePath (e : K.Edge) :
       AffineMap.lineMap_apply_module, hvFirst, hvSecond]
   · intro hx
     let r : Set.Icc (0 : ℝ) 1 :=
-      ⟨x.1 (K.edgeSecond e), mem_Icc_of_mem_stdSimplex x.2.1 (K.edgeSecond e)⟩
+      ⟨x.val (K.edgeSecond e), mem_Icc_of_mem_stdSimplex x.property.1 (K.edgeSecond e)⟩
     refine ⟨r, Subtype.ext ?_⟩
     funext v
     by_cases hvFirst : v = K.edgeFirst e
     · subst v
       rw [K.edgePath_apply_first]
-      have hsumPair : x.1 (K.edgeFirst e) + x.1 (K.edgeSecond e) = 1 := by
+      have hsumPair : x.val (K.edgeFirst e) + x.val (K.edgeSecond e) = 1 := by
         calc
-          x.1 (K.edgeFirst e) + x.1 (K.edgeSecond e) = ∑ w ∈ e.1, x.1 w := by
+          x.val (K.edgeFirst e) + x.val (K.edgeSecond e) = ∑ w ∈ e.val, x.val w := by
             rw [K.edge_eq_pair e]
             simp [K.edgeFirst_ne_edgeSecond e]
-          _ = ∑ w, x.1 w := Finset.sum_subset (Finset.subset_univ e.1)
+          _ = ∑ w, x.val w := Finset.sum_subset (Finset.subset_univ e.val)
             (fun w _ hw => hx w hw)
-          _ = 1 := x.2.1.2
+          _ = 1 := x.property.1.2
       dsimp [r]
       linarith
     · by_cases hvSecond : v = K.edgeSecond e
       · subst v
         rw [K.edgePath_apply_second]
-      · have hv : v ∉ e.1 := by
+      · have hv : v ∉ e.val := by
           rw [K.edge_eq_pair e]
           simp [hvFirst, hvSecond]
         rw [hx v hv]
@@ -640,21 +640,21 @@ theorem range_edgePath (e : K.Edge) :
 
 /-- The open barycentric carriers of distinct intrinsic edges are disjoint. -/
 theorem disjoint_edgePath_image_Ioo {e d : K.Edge} (hed : e ≠ d) :
-    Disjoint (K.edgePath e '' {r : Set.Icc (0 : ℝ) 1 | 0 < r.1 ∧ r.1 < 1})
-      (K.edgePath d '' {r : Set.Icc (0 : ℝ) 1 | 0 < r.1 ∧ r.1 < 1}) := by
+    Disjoint (K.edgePath e '' {r : Set.Icc (0 : ℝ) 1 | 0 < r.val ∧ r.val < 1})
+      (K.edgePath d '' {r : Set.Icc (0 : ℝ) 1 | 0 < r.val ∧ r.val < 1}) := by
   rw [Set.disjoint_left]
   rintro x ⟨r, hr, rfl⟩ ⟨s, hs, hpaths⟩
-  change 0 < r.1 ∧ r.1 < 1 at hr
-  change 0 < s.1 ∧ s.1 < 1 at hs
-  have hsCarrier : K.edgePath d s ∈ K.faceCarrier d.1 := by
+  change 0 < r.val ∧ r.val < 1 at hr
+  change 0 < s.val ∧ s.val < 1 at hs
+  have hsCarrier : K.edgePath d s ∈ K.faceCarrier d.val := by
     rw [← K.range_edgePath d]
     exact ⟨s, rfl⟩
-  have hedSubset : e.1 ⊆ d.1 := by
+  have hedSubset : e.val ⊆ d.val := by
     intro v hv
     by_contra hvd
-    have hzero : (K.edgePath d s).1 v = 0 := hsCarrier v hvd
-    have hcoord := congrArg (fun y : K.realization => y.1 v) hpaths
-    have hpositive : 0 < (K.edgePath e r).1 v := by
+    have hzero : (K.edgePath d s).val v = 0 := hsCarrier v hvd
+    have hcoord := congrArg (fun y : K.realization => y.val v) hpaths
+    have hpositive : 0 < (K.edgePath e r).val v := by
       rw [K.edge_eq_pair e] at hv
       simp only [Finset.mem_insert, Finset.mem_singleton] at hv
       rcases hv with rfl | rfl
@@ -663,16 +663,16 @@ theorem disjoint_edgePath_image_Ioo {e d : K.Edge} (hed : e ≠ d) :
       · rw [K.edgePath_apply_second]
         exact hr.1
     linarith
-  have hedge : e.1 = d.1 := Finset.eq_of_subset_of_card_le hedSubset (by
-    rw [K.card_of_mem_edges e.2, K.card_of_mem_edges d.2])
+  have hedge : e.val = d.val := Finset.eq_of_subset_of_card_le hedSubset (by
+    rw [K.card_of_mem_edges e.property, K.card_of_mem_edges d.property])
   exact hed (Subtype.ext hedge)
 
 theorem faceCarrier_empty : K.faceCarrier ∅ = ∅ := by
   ext x
   simp only [Set.mem_empty_iff_false, iff_false]
   intro hx
-  have hsum := x.2.1.2
-  have hzero : ∀ v, x.1 v = 0 := by
+  have hsum := x.property.1.2
+  have hzero : ∀ v, x.val v = 0 := by
     intro v
     exact hx v (Finset.notMem_empty v)
   simp_rw [hzero] at hsum
@@ -681,19 +681,19 @@ theorem faceCarrier_empty : K.faceCarrier ∅ = ∅ := by
 /-- A realization point supported on one used vertex is its canonical vertex point. -/
 theorem eq_vertexPoint_of_mem_faceCarrier_singleton
     (v : K.UsedVertex) (x : K.realization)
-    (hx : x ∈ K.faceCarrier ({v.1} : Finset K.Vertex)) :
+    (hx : x ∈ K.faceCarrier ({v.val} : Finset K.Vertex)) :
     x = K.vertexPoint v := by
-  have hxv : x.1 v.1 = 1 := by
-    have hsum := x.2.1.2
-    rw [Finset.sum_eq_single v.1] at hsum
+  have hxv : x.val v.val = 1 := by
+    have hsum := x.property.1.2
+    rw [Finset.sum_eq_single v.val] at hsum
     · exact hsum
     · intro w _ hwv
       exact hx w (by simp [hwv])
     · intro hv
-      exact False.elim (hv (Finset.mem_univ v.1))
+      exact False.elim (hv (Finset.mem_univ v.val))
   apply Subtype.ext
   funext w
-  by_cases hwv : w = v.1
+  by_cases hwv : w = v.val
   · subst w
     simp [vertexPoint, hxv]
   · simp [vertexPoint, hwv, hx w (by simp [hwv])]
@@ -701,12 +701,12 @@ theorem eq_vertexPoint_of_mem_faceCarrier_singleton
 /-- A nonempty barycentric carrier with at most one vertex, contained in a listed face,
 consists of one canonical vertex point. -/
 theorem exists_eq_vertexPoint_of_mem_faceCarrier_of_card_le_one
-    (t : K.Face) {s : Finset K.Vertex} (hst : s ⊆ t.1)
+    (t : K.Face) {s : Finset K.Vertex} (hst : s ⊆ t.val)
     (hcard : s.card ≤ 1) {x : K.realization}
     (hx : x ∈ K.faceCarrier s) :
     ∃ v : K.UsedVertex, x = K.vertexPoint v := by
   have hsNonempty : s.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty]
     intro hs
     subst s
     rw [K.faceCarrier_empty] at hx
@@ -715,18 +715,18 @@ theorem exists_eq_vertexPoint_of_mem_faceCarrier_of_card_le_one
     have := Finset.card_pos.mpr hsNonempty
     omega
   obtain ⟨v, rfl⟩ := Finset.card_eq_one.mp hsCard
-  have hvt : v ∈ t.1 := hst (by simp only [Finset.mem_singleton])
-  let vUsed : K.UsedVertex := ⟨v, t.1, t.2, hvt⟩
+  have hvt : v ∈ t.val := hst (by simp only [Finset.mem_singleton])
+  let vUsed : K.UsedVertex := ⟨v, t.val, t.property, hvt⟩
   exact ⟨vUsed, K.eq_vertexPoint_of_mem_faceCarrier_singleton vUsed x (by
     simpa only [vUsed] using hx)⟩
 
 /-- Exact range of an intrinsic edge after applying an ambient map. -/
 theorem range_mappedEdgePath (h : K.realization → Plane) (e : K.Edge) :
-    Set.range (K.mappedEdgePath h e) = h '' K.faceCarrier e.1 := by
+    Set.range (K.mappedEdgePath h e) = h '' K.faceCarrier e.val := by
   ext y
   constructor
   · rintro ⟨r, rfl⟩
-    have hr : K.edgePath e r ∈ K.faceCarrier e.1 := by
+    have hr : K.edgePath e r ∈ K.faceCarrier e.val := by
       rw [← K.range_edgePath e]
       exact ⟨r, rfl⟩
     exact ⟨K.edgePath e r, hr, rfl⟩
@@ -741,13 +741,13 @@ theorem isCompact_range_mappedEdgePath {h : K.realization → Plane} (hh : Conti
 
 /-- Nonincident intrinsic edges have disjoint ranges under an injective map. -/
 theorem disjoint_range_mappedEdgePath {h : K.realization → Plane}
-    (hh : Function.Injective h) {e d : K.Edge} (hed : Disjoint e.1 d.1) :
+    (hh : Function.Injective h) {e d : K.Edge} (hed : Disjoint e.val d.val) :
     Disjoint (Set.range (K.mappedEdgePath h e))
       (Set.range (K.mappedEdgePath h d)) := by
   rw [K.range_mappedEdgePath h e, K.range_mappedEdgePath h d,
     Set.disjoint_iff_inter_eq_empty, ← Set.image_inter hh,
-    K.faceCarrier_inter e.1 d.1]
-  have hinter : e.1 ∩ d.1 = ∅ := Finset.disjoint_iff_inter_eq_empty.mp hed
+    K.faceCarrier_inter e.val d.val]
+  have hinter : e.val ∩ d.val = ∅ := Finset.disjoint_iff_inter_eq_empty.mp hed
   rw [hinter, K.faceCarrier_empty, Set.image_empty]
 
 /-- `f` is affine on an intrinsic set when it is the restriction of an ambient affine map in
@@ -755,7 +755,7 @@ barycentric coordinates. -/
 def IsAffineOnSetTo {E : Type*} [AddCommGroup E] [Module ℝ E]
     (f : K.realization → E) (A : Set K.realization) : Prop :=
   ∃ a : (K.Vertex → ℝ) →ᵃ[ℝ] E,
-    ∀ x : K.realization, x ∈ A → f x = a x.1
+    ∀ x : K.realization, x ∈ A → f x = a x.val
 
 /-- Restrict an intrinsic affine-on-set certificate to a smaller source set. -/
 theorem IsAffineOnSetTo.mono {E : Type*} [AddCommGroup E] [Module ℝ E]
@@ -774,7 +774,7 @@ theorem IsAffineOnSet.continuousOn {f : K.realization → Plane}
     {A : Set K.realization} (hf : K.IsAffineOnSet f A) :
     ContinuousOn f A := by
   obtain ⟨a, ha⟩ := hf
-  exact (a.continuous_of_finiteDimensional.comp continuous_subtype_val).continuousOn.congr
+  exact (a.continuous_of_finiteDimensional.comp continuous_subtypeVal).continuousOn.congr
     fun x hx => ha x hx
 
 /-- `f` is affine on one intrinsic face when it is the restriction of an ambient affine map in
@@ -782,7 +782,7 @@ barycentric coordinates. -/
 def IsAffineOnFaceTo {E : Type*} [AddCommGroup E] [Module ℝ E]
     (f : K.realization → E) (t : Finset K.Vertex) : Prop :=
   ∃ a : (K.Vertex → ℝ) →ᵃ[ℝ] E,
-    ∀ x : K.realization, x ∈ K.faceCarrier t → f x = a x.1
+    ∀ x : K.realization, x ∈ K.faceCarrier t → f x = a x.val
 
 /-- The plane-target specialization used by PL approximation. -/
 abbrev IsAffineOnFace (f : K.realization → Plane) (t : Finset K.Vertex) : Prop :=
@@ -792,7 +792,7 @@ theorem IsAffineOnFace.continuousOn {f : K.realization → Plane}
     {t : Finset K.Vertex} (hf : K.IsAffineOnFace f t) :
     ContinuousOn f (K.faceCarrier t) := by
   obtain ⟨a, ha⟩ := hf
-  exact (a.continuous_of_finiteDimensional.comp continuous_subtype_val).continuousOn.congr
+  exact (a.continuous_of_finiteDimensional.comp continuous_subtypeVal).continuousOn.congr
     fun x hx => ha x hx
 
 /-- A faithful intrinsic subdivision.  The refined realization is homeomorphic to the original;
@@ -804,7 +804,7 @@ structure Subdivision where
   homeo : refined.realization ≃ₜ K.realization
   affineOnFace : ∀ t ∈ refined.faces,
     ∃ a : (refined.Vertex → ℝ) →ᵃ[ℝ] (K.Vertex → ℝ),
-      ∀ x : refined.realization, x ∈ refined.faceCarrier t → (homeo x).1 = a x.1
+      ∀ x : refined.realization, x ∈ refined.faceCarrier t → (homeo x).val = a x.val
   subordinate : ∀ t ∈ refined.faces,
     ∃ u ∈ K.faces, ∀ x : refined.realization,
       x ∈ refined.faceCarrier t → homeo x ∈ K.faceCarrier u
@@ -840,7 +840,7 @@ noncomputable def trans {K : IntrinsicTwoComplex}
     refine ⟨b.comp a, ?_⟩
     intro x hx
     rw [AffineMap.comp_apply]
-    change (R.homeo (Q.homeo x)).1 = b (a x.1)
+    change (R.homeo (Q.homeo x)).val = b (a x.val)
     rw [hb (Q.homeo x) (htu x hx), ha x hx]
   subordinate := by
     intro t ht
@@ -880,13 +880,13 @@ of closed refined faces and transported back through the subdivision homeomorphi
 theorem continuous {f : K.realization → Plane} (hf : K.IsPLMap f) : Continuous f := by
   obtain ⟨R, hR⟩ := hf
   have hclosed : ∀ t : {t // t ∈ R.refined.faces},
-      IsClosed (R.refined.faceCarrier t.1) :=
-    fun t => R.refined.faceCarrier_closed t.1
+      IsClosed (R.refined.faceCarrier t.val) :=
+    fun t => R.refined.faceCarrier_closed t.val
   have hlocal : ∀ t : {t // t ∈ R.refined.faces},
-      ContinuousOn (f ∘ R.homeo) (R.refined.faceCarrier t.1) :=
-    fun t => (hR t.1 t.2).continuousOn
+      ContinuousOn (f ∘ R.homeo) (R.refined.faceCarrier t.val) :=
+    fun t => (hR t.val t.property).continuousOn
   let carriers : {t // t ∈ R.refined.faces} → Set R.refined.realization :=
-    fun t => R.refined.faceCarrier t.1
+    fun t => R.refined.faceCarrier t.val
   have hfinite : LocallyFinite carriers := locallyFinite_of_finite carriers
   have hcomp : Continuous (f ∘ R.homeo) :=
     hfinite.continuous R.refined.realization_eq_iUnion_faceCarrier.symm hclosed hlocal
@@ -898,14 +898,14 @@ end IsPLMap
 /-- A globally affine map in barycentric coordinates is intrinsically PL. -/
 theorem isPLMap_of_affine (f : K.realization → Plane)
     (a : (K.Vertex → ℝ) →ᵃ[ℝ] Plane)
-    (ha : ∀ x : K.realization, f x = a x.1) : K.IsPLMap f := by
+    (ha : ∀ x : K.realization, f x = a x.val) : K.IsPLMap f := by
   refine ⟨Subdivision.refl K, ?_⟩
   intro t ht
   exact ⟨a, fun x hx => ha x⟩
 
 /-- The affine barycentric map determined by positions assigned to the vertices. -/
 noncomputable def barycentricMap (p : K.Vertex → Plane) (x : K.realization) : Plane :=
-  ∑ v, x.1 v • p v
+  ∑ v, x.val v • p v
 
 theorem barycentricMap_isPL (p : K.Vertex → Plane) :
     K.IsPLMap (K.barycentricMap p) := by
@@ -921,8 +921,8 @@ theorem barycentricMap_isPL (p : K.Vertex → Plane) :
 structure PLHomeomorph (L : IntrinsicTwoComplex) where
   /-- The `toHomeomorph` declaration. -/
   toHomeomorph : K.realization ≃ₜ L.realization
-  isPL_to : K.IsPLMapTo (fun x => (toHomeomorph x).1)
-  isPL_inv : L.IsPLMapTo (fun x => (toHomeomorph.symm x).1)
+  isPL_to : K.IsPLMapTo (fun x => (toHomeomorph x).val)
+  isPL_inv : L.IsPLMapTo (fun x => (toHomeomorph.symm x).val)
 
 namespace PLHomeomorph
 

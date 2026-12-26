@@ -30,7 +30,7 @@ theorem exists_shear (S : Finset Pt) (B : Finset ℝ) :
     simp only [mem_map, mem_univ, true_and, Function.Embedding.coeFn_mk]
     constructor
     · intro hp; exact hsurj p hp
-    · rintro ⟨r, rfl⟩; exact (S.equivFin.symm r).2
+    · rintro ⟨r, rfl⟩; exact (S.equivFin.symm r).property
   obtain ⟨t, ht⟩ := Infinite.exists_notMem_finset
     (B ∪ (univ : Finset (Fin S.card × Fin S.card)).image
       fun ij => -((P ij.1).1 - (P ij.2).1) / ((P ij.1).2 - (P ij.2).2))

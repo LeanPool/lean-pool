@@ -38,9 +38,9 @@ noncomputable def eSeq (t : ℕ → ℂ) : ℕ → ℂ
     ((k : ℂ) + 1)⁻¹ * (-1) ^ (k + 2) *
       ∑ a ∈ ((antidiagonal (k + 1)).filter
           (fun a => a.1 < k + 1)).attach,
-        (-1) ^ a.1.1 * eSeq t a.1.1 * t a.1.2
+        (-1) ^ a.val.1 * eSeq t a.val.1 * t a.val.2
   decreasing_by
-    exact (Finset.mem_filter.mp a.2).2
+    exact (Finset.mem_filter.mp a.property).2
 
 /-- The defining relation of `eSeq`, unattached and cleared of the
 inverse. -/

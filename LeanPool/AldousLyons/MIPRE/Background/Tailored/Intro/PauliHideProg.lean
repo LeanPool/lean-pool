@@ -117,7 +117,7 @@ theorem seg_dite {Q : ℕ} (p σ a : ℕ) (t : Fin Q) (f : Fin Q → ZMod 2) (hp
     rw [Nat.mul_comm Q]; omega
   · rw [ite_eq_right hσ, dite_eq_right]
     intro h
-    exact hσ ((block_iff t.2).1 h).symm
+    exact hσ ((block_iff t.isLt).1 h).symm
 
 variable (k : ℕ) (hk : 1 ≤ k)
 
@@ -130,7 +130,7 @@ theorem fldAt_unitV {N : ℕ} (o : ℕ) (l : Fin N) :
       if h : o ≤ l ∧ (l : ℕ) < o + k then bsh k hk ⟨l - o, by omega⟩ else 0 := by
   apply (shoupCoordinateEquiv k hk).injective
   funext i
-  simp only [fldAt, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [fldAt, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.apply_symm_apply, LinearMap.pi_apply, getv_unitV]
   by_cases h : o ≤ (l : ℕ) ∧ (l : ℕ) < o + k
   · rw [dite_eq_left h]
@@ -157,7 +157,7 @@ theorem dot_pauliXProj_unitV {N : ℕ} (o : ℕ) (w : Fin (2 ^ 2 ^ j * k) → ZM
       if h : o ≤ l ∧ (l : ℕ) < o + 2 ^ 2 ^ j * k then coef k hk hodd j w ⟨l - o, by omega⟩
       else 0 := by
   rw [← (PauliFullAnswerProgram.registerNumbering (2 ^ j) k).sum_comp, Fintype.sum_prod_type]
-  simp only [pauliXProj, LinearMap.pi_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [pauliXProj, LinearMap.pi_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.coe_proj, Function.eval, Equiv.symm_apply_apply]
   rw [← (cubeEnumeration (2 ^ j)).symm.sum_comp]
   simp only [Equiv.apply_symm_apply, PauliFullAnswerProgram.registerNumbering, Equiv.trans_apply,
@@ -175,7 +175,7 @@ theorem dot_pauliXProj_unitV {N : ℕ} (o : ℕ) (w : Fin (2 ^ 2 ^ j * k) → ZM
       simp only [coef, hsymm]
       refine Finset.sum_congr rfl fun s _ => ?_
       have hc : o + (bb₀ : ℕ) * k ≤ l ∧ (l : ℕ) < o + bb₀ * k + k := by
-        have := (block_iff (bb := bb₀) (bb₀ := bb₀) i₀.2).2 rfl
+        have := (block_iff (bb := bb₀) (bb₀ := bb₀) i₀.isLt).2 rfl
         omega
       rw [dite_eq_left hc, mul_comm]
       congr 1
@@ -190,14 +190,14 @@ theorem dot_pauliXProj_unitV {N : ℕ} (o : ℕ) (w : Fin (2 ^ 2 ^ j * k) → ZM
       · simp
       · intro hc
         apply hbb
-        exact Fin.ext ((block_iff i₀.2).1 ⟨by omega, by omega⟩)
+        exact Fin.ext ((block_iff i₀.isLt).1 ⟨by omega, by omega⟩)
     · simp
   · refine Finset.sum_eq_zero fun bb _ => Finset.sum_eq_zero fun s _ => ?_
     rw [dite_eq_right]
     · simp
     · intro hc
       have : (bb : ℕ) * k + k ≤ 2 ^ 2 ^ j * k := by
-        have := Nat.mul_le_mul_right k (Nat.succ_le_of_lt bb.2)
+        have := Nat.mul_le_mul_right k (Nat.succ_le_of_lt bb.isLt)
         rwa [Nat.succ_mul] at this
       omega
 

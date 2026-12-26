@@ -577,7 +577,7 @@ theorem component_step (k : ℕ) (𝔅 : Bramble H)
       intro u v r z hz
       rw [SimpleGraph.Walk.support_map, List.mem_map] at hz
       obtain ⟨w, _, rfl⟩ := hz
-      exact Finset.mem_coe.mp w.2
+      exact Finset.mem_coe.mp w.property
     have htnotanc : t ∉ Anc D.isTree s s := by
       rw [anc_root D.isTree s]
       exact hts

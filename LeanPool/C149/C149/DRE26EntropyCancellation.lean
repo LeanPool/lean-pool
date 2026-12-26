@@ -50,7 +50,7 @@ lemma matrixLog_repeat {τ : Matrix k k ℂ} (hτ : τ.IsHermitian) :
 omit [DecidableEq k] [Nonempty k] in
 lemma input_pairing_repeat (C₀ C₁ H : Matrix k k ℂ) :
     rTr (reference C₀ C₁ * reference H H) = rTr ((C₀+C₁)*H) := by
-  simp [reference, fromBlocks_multiply, rTr, trace_fromBlocks, add_mul, trace_add]
+  simp [reference, fromBlocks_multiply, rTr, add_mul, trace_add]
 
 omit [Nonempty k] in
 lemma output_pairing_repeat (C₀ C₁ H : Matrix k k ℂ) (c : ℝ) (hc2 : c ^ 2 ≤ 1) :
@@ -58,13 +58,13 @@ lemma output_pairing_repeat (C₀ C₁ H : Matrix k k ℂ) (c : ℝ) (hc2 : c ^ 
       rTr ((C₀+C₁)*H) := by
   rw [cq_congruence_reference C₀ C₁ c hc2]
   simp only [reference, fromBlocks_multiply, mul_zero, add_zero, zero_add,
-    trace_fromBlocks, rTr, Matrix.trace_smul, Matrix.smul_mul,
+    Matrix.trace_fromBlocks, rTr, Matrix.trace_smul, Matrix.smul_mul,
     Complex.add_re, Complex.smul_re]
   rw [show (C₀ + c^2 • C₁) * H = C₀*H + c^2 • (C₁*H) by
     rw [add_mul, Matrix.smul_mul]]
   simp only [Matrix.trace_add, Matrix.trace_smul, Complex.add_re, Complex.smul_re,
     add_mul]
-  ring
+  ring_nf
 
 omit [Nonempty k] in
 /-- The separable physical output is dominated by the repeated helper,
@@ -208,7 +208,7 @@ theorem physical_entropy_bounds
   have hDsum (t : ℝ) (ht : 0<t) : D₀ t+D₁ t=τ :=
     regularizedBlock_sum A B C₀ C₁ τ hS hC t (ne_of_gt (by linarith))
   have hDTr (t : ℝ) (ht : 0<t) : rTr (reference (D₀ t) (D₁ t))=1 := by
-    simpa only [rTr,reference,trace_fromBlocks,← Matrix.trace_add,hDsum t ht] using hτTr
+    simpa only [rTr,reference,Matrix.trace_fromBlocks,← Matrix.trace_add,hDsum t ht] using hτTr
   have hInput : Tendsto (fun t => reference (D₀ t) (D₁ t)) (𝓝 0)
       (𝓝 (reference C₀ C₁)) := by
     simp_rw [D₀,D₁,reference_regularizedBlock]

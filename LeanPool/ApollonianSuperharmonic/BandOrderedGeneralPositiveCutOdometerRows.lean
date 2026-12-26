@@ -625,74 +625,75 @@ end PositiveCutOdometerGeometry
 
 namespace PositiveCutOdometerConclusion
 
-private theorem positiveCutConclusion :
-    (by
-      classical
-      exact
-        ∀ (q : Fin 4 -> CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C0 :
-            BandCircle), ∀ (T : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q cfg
-            C0 T), ∀ (h : PartialOdometer), ∀ (P : Fin 3 -> Bool -> ProtoTile), ∀ (r : Fin 3 ->
-            Bool -> PartialOdometer), ∀ (Q : Fin 3 -> Bool -> ProtoTile), ∀ (S : Fin 3 -> Bool ->
-            ProtoTile), ∀ (u : Fin 3 -> Bool -> PartialOdometer), ∀ (v : Fin 3 -> Bool ->
-            PartialOdometer), ∀ (g : IntegerLatticeFunction), ∀ (x : GaussianInt),
-            (BandOrderedGeneralOdometerRowData q cfg C0 T cert h P r Q S u v g) → (∀ (geometry :
-            PositiveCutCompanionRow cert x), (0 < (q 2).1) → ((0 < (q 3).1) → ((0 <
-            (cfg.firstPredecessor 1).1) → (
-        let I : GaussianInt := ⟨0, 1⟩
-        let cOff (z : GaussianInt) : Real × Real :=
-          (1 / 2 : Real) • (GaussianRealPoint z -
-            (-(GaussianRealPoint z).2, (GaussianRealPoint z).1))
-        let sOff (z : GaussianInt) : Real × Real :=
-          ((1 / 2 : Real) * ((z.re : Real) - (z.im : Real)),
-            (1 / 2 : Real) * ((z.im : Real) + (z.re : Real)))
-        let W := BandVectors.1 (q 3) (q 2)
-        let Z := BandVectors.1 (cfg.firstPredecessor 1) (q 3)
-        let X := BandVectors.1 (q 2) (cfg.firstPredecessor 1)
-        let A := BandVectors.2 (q 3) (q 2)
-        let B := BandVectors.2 (cfg.firstPredecessor 1) (q 3)
-        let D := BandVectors.2 (q 2) (cfg.firstPredecessor 1)
-        (cOff W + cOff Z + cOff X = 0) → ((sOff A + sOff B + sOff D = 0) → ((TileCentroid (Q 0
-            false) - TileCentroid T = 0) → ((TileCentroid (Q 1 true) - TileCentroid T = -cOff X)
-            → ((TileCentroid (Q 2 true) - TileCentroid T = -cOff Z) → ((TileCentroid (S 1 false)
-            - TileCentroid T = cOff X) → ((TileCentroid (S 2 false) - TileCentroid T = cOff Z) →
-            (∀ (z : ℝ × ℝ), ∀ (zO : ℝ × ℝ), (PartialOdometerSlope (u (0 : Fin (3 : ℕ)) false) =
-            some zO) → (∀ (zQ1 : ℝ × ℝ), (PartialOdometerSlope (u (1 : Fin (3 : ℕ)) true) = some
-            zQ1) → (∀ (zQ2 : ℝ × ℝ), (PartialOdometerSlope (u (2 : Fin (3 : ℕ)) true) = some zQ2)
-            → (∀ (zS1 : ℝ × ℝ), (PartialOdometerSlope (v (1 : Fin (3 : ℕ)) false) = some zS1) →
-            (∀ (zS2 : ℝ × ℝ), (PartialOdometerSlope (v (2 : Fin (3 : ℕ)) false) = some zS2) →
-            ((zO - z = 0) → ((zQ1 - z = -sOff D) → ((zQ2 - z = -sOff B) → ((zS1 - z = sOff D) →
-            ((zS2 - z = sOff B) → (
-        let cTarget (s : Fin 4) : Real × Real :=
-          (1 / 2 : Real) • GaussianRealPoint
-            (I ^ s.val *
-              (BandVectors.1 (geometry.birth geometry.parentIndex.succ) (geometry.birth 0) +
-                BandVectors.1 (geometry.birth 0) (geometry.birth geometry.parentIndex.succ)))
-        let sTarget (s : Fin 4) : Real × Real :=
-          (1 / 2 : Real) • GaussianRealPoint
-            ((-I) ^ s.val *
-              (BandVectors.2 (geometry.birth geometry.parentIndex.succ) (geometry.birth 0) +
-                BandVectors.2 (geometry.birth 0) (geometry.birth geometry.parentIndex.succ)))
-        (cTarget 1 = -cOff (BandVectors.1 (geometry.birth geometry.parentIndex.succ)
-            (geometry.birth 0)) ∧ cTarget 3 = cOff (BandVectors.1 (geometry.birth
-            geometry.parentIndex.succ) (geometry.birth 0)) ∧ cTarget 0 = cOff (BandVectors.1
-            (geometry.birth 0) (geometry.birth geometry.parentIndex.succ)) ∧ cTarget 2 = -cOff
-            (BandVectors.1 (geometry.birth 0) (geometry.birth geometry.parentIndex.succ))) →
-            ((sTarget 1 = -sOff (BandVectors.2 (geometry.birth geometry.parentIndex.succ)
-            (geometry.birth 0)) ∧ sTarget 3 = sOff (BandVectors.2 (geometry.birth
-            geometry.parentIndex.succ) (geometry.birth 0)) ∧ sTarget 0 = sOff (BandVectors.2
-            (geometry.birth 0) (geometry.birth geometry.parentIndex.succ)) ∧ sTarget 2 = -sOff
-            (BandVectors.2 (geometry.birth 0) (geometry.birth geometry.parentIndex.succ))) → ((∀
-            (Uhat : ProtoTile), ∀ (What : ProtoTile), ∀ (hu : PartialOdometer), ∀ (hw :
-            PartialOdometer), (TileOdometer (geometry.birth 0) Uhat hu) → ((TileOdometer
-            (geometry.birth geometry.parentIndex.succ) What hw) → ((FootprintVertices Uhat =
-            FootprintVertices geometry.child) → ((FootprintVertices What = FootprintVertices
-            geometry.parent) → ((GlobalOdometerExtends g hu) → ((GlobalOdometerExtends g hw) →
-            ((OdometerCompatibility hu hw) → ((0 < (geometry.birth geometry.parentIndex.succ).1)
-            → (∀ (pU : Real × Real), ∀ (pW : Real × Real), (PartialOdometerSlope hu = some pU) →
-            ((PartialOdometerSlope hw = some pW) → ((TileCentroid What - TileCentroid Uhat =
-            cTarget geometry.rotation) → ((pW - pU = sTarget geometry.rotation) →
-            (FourNeighborLaplacian g x = 1))))))))))))) → (FourNeighborLaplacian g x =
-            1)))))))))))))))))))))))) ) := by
+private abbrev PositiveCutConclusionStatement : Prop := by
+  classical
+  exact
+      ∀ (q : Fin 4 -> CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C0 :
+          BandCircle), ∀ (T : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q cfg
+          C0 T), ∀ (h : PartialOdometer), ∀ (P : Fin 3 -> Bool -> ProtoTile), ∀ (r : Fin 3 ->
+          Bool -> PartialOdometer), ∀ (Q : Fin 3 -> Bool -> ProtoTile), ∀ (S : Fin 3 -> Bool ->
+          ProtoTile), ∀ (u : Fin 3 -> Bool -> PartialOdometer), ∀ (v : Fin 3 -> Bool ->
+          PartialOdometer), ∀ (g : IntegerLatticeFunction), ∀ (x : GaussianInt),
+          (BandOrderedGeneralOdometerRowData q cfg C0 T cert h P r Q S u v g) → (∀ (geometry :
+          PositiveCutCompanionRow cert x), (0 < (q 2).1) → ((0 < (q 3).1) → ((0 <
+          (cfg.firstPredecessor 1).1) → (
+      let I : GaussianInt := ⟨0, 1⟩
+      let cOff (z : GaussianInt) : Real × Real :=
+        (1 / 2 : Real) • (GaussianRealPoint z -
+          (-(GaussianRealPoint z).2, (GaussianRealPoint z).1))
+      let sOff (z : GaussianInt) : Real × Real :=
+        ((1 / 2 : Real) * ((z.re : Real) - (z.im : Real)),
+          (1 / 2 : Real) * ((z.im : Real) + (z.re : Real)))
+      let W := BandVectors.1 (q 3) (q 2)
+      let Z := BandVectors.1 (cfg.firstPredecessor 1) (q 3)
+      let X := BandVectors.1 (q 2) (cfg.firstPredecessor 1)
+      let A := BandVectors.2 (q 3) (q 2)
+      let B := BandVectors.2 (cfg.firstPredecessor 1) (q 3)
+      let D := BandVectors.2 (q 2) (cfg.firstPredecessor 1)
+      (cOff W + cOff Z + cOff X = 0) → ((sOff A + sOff B + sOff D = 0) → ((TileCentroid (Q 0
+          false) - TileCentroid T = 0) → ((TileCentroid (Q 1 true) - TileCentroid T = -cOff X)
+          → ((TileCentroid (Q 2 true) - TileCentroid T = -cOff Z) → ((TileCentroid (S 1 false)
+          - TileCentroid T = cOff X) → ((TileCentroid (S 2 false) - TileCentroid T = cOff Z) →
+          (∀ (z : ℝ × ℝ), ∀ (zO : ℝ × ℝ), (PartialOdometerSlope (u (0 : Fin (3 : ℕ)) false) =
+          some zO) → (∀ (zQ1 : ℝ × ℝ), (PartialOdometerSlope (u (1 : Fin (3 : ℕ)) true) = some
+          zQ1) → (∀ (zQ2 : ℝ × ℝ), (PartialOdometerSlope (u (2 : Fin (3 : ℕ)) true) = some zQ2)
+          → (∀ (zS1 : ℝ × ℝ), (PartialOdometerSlope (v (1 : Fin (3 : ℕ)) false) = some zS1) →
+          (∀ (zS2 : ℝ × ℝ), (PartialOdometerSlope (v (2 : Fin (3 : ℕ)) false) = some zS2) →
+          ((zO - z = 0) → ((zQ1 - z = -sOff D) → ((zQ2 - z = -sOff B) → ((zS1 - z = sOff D) →
+          ((zS2 - z = sOff B) → (
+      let cTarget (s : Fin 4) : Real × Real :=
+        (1 / 2 : Real) • GaussianRealPoint
+          (I ^ s.val *
+            (BandVectors.1 (geometry.birth geometry.parentIndex.succ) (geometry.birth 0) +
+              BandVectors.1 (geometry.birth 0) (geometry.birth geometry.parentIndex.succ)))
+      let sTarget (s : Fin 4) : Real × Real :=
+        (1 / 2 : Real) • GaussianRealPoint
+          ((-I) ^ s.val *
+            (BandVectors.2 (geometry.birth geometry.parentIndex.succ) (geometry.birth 0) +
+              BandVectors.2 (geometry.birth 0) (geometry.birth geometry.parentIndex.succ)))
+      (cTarget 1 = -cOff (BandVectors.1 (geometry.birth geometry.parentIndex.succ)
+          (geometry.birth 0)) ∧ cTarget 3 = cOff (BandVectors.1 (geometry.birth
+          geometry.parentIndex.succ) (geometry.birth 0)) ∧ cTarget 0 = cOff (BandVectors.1
+          (geometry.birth 0) (geometry.birth geometry.parentIndex.succ)) ∧ cTarget 2 = -cOff
+          (BandVectors.1 (geometry.birth 0) (geometry.birth geometry.parentIndex.succ))) →
+          ((sTarget 1 = -sOff (BandVectors.2 (geometry.birth geometry.parentIndex.succ)
+          (geometry.birth 0)) ∧ sTarget 3 = sOff (BandVectors.2 (geometry.birth
+          geometry.parentIndex.succ) (geometry.birth 0)) ∧ sTarget 0 = sOff (BandVectors.2
+          (geometry.birth 0) (geometry.birth geometry.parentIndex.succ)) ∧ sTarget 2 = -sOff
+          (BandVectors.2 (geometry.birth 0) (geometry.birth geometry.parentIndex.succ))) → ((∀
+          (Uhat : ProtoTile), ∀ (What : ProtoTile), ∀ (hu : PartialOdometer), ∀ (hw :
+          PartialOdometer), (TileOdometer (geometry.birth 0) Uhat hu) → ((TileOdometer
+          (geometry.birth geometry.parentIndex.succ) What hw) → ((FootprintVertices Uhat =
+          FootprintVertices geometry.child) → ((FootprintVertices What = FootprintVertices
+          geometry.parent) → ((GlobalOdometerExtends g hu) → ((GlobalOdometerExtends g hw) →
+          ((OdometerCompatibility hu hw) → ((0 < (geometry.birth geometry.parentIndex.succ).1)
+          → (∀ (pU : Real × Real), ∀ (pW : Real × Real), (PartialOdometerSlope hu = some pU) →
+          ((PartialOdometerSlope hw = some pW) → ((TileCentroid What - TileCentroid Uhat =
+          cTarget geometry.rotation) → ((pW - pU = sTarget geometry.rotation) →
+          (FourNeighborLaplacian g x = 1))))))))))))) → (FourNeighborLaplacian g x =
+          1))))))))))))))))))))))))
+
+private theorem positiveCutConclusion : PositiveCutConclusionStatement := by
   classical
   intro q cfg C0 T cert h P r Q S u v g x data geometry pos2 pos3 posO I cOff sOff W Z X A B D
       sumC sumS centO centQ1 centQ2 centS1 centS2 z zO hzO zQ1 hzQ1 zQ2 hzQ2 zS1 hzS1 zS2 hzS2

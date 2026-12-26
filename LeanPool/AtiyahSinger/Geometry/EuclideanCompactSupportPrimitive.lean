@@ -34,6 +34,28 @@ namespace AtiyahSinger
 open Filter MeasureTheory Set
 open scoped BigOperators ContDiff Topology
 
+private theorem fderiv_form_zero_of_extDeriv_zero
+    {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    (θ : U → U [⋀^Fin 0]→L[ℝ] ℂ) (hdθ : ∀ y, extDeriv θ y = 0) (y : U) :
+    fderiv ℝ θ y = 0 := by
+  apply ContinuousLinearMap.ext
+  intro v
+  apply ContinuousAlternatingMap.ext
+  intro w
+  have h := congrArg (fun a : U [⋀^Fin 1]→L[ℝ] ℂ ↦ a (fun _ ↦ v)) (hdθ y)
+  change ContinuousAlternatingMap.alternatizeUncurryFin (fderiv ℝ θ y)
+    (fun _ ↦ v) = 0 at h
+  rw [ContinuousAlternatingMap.alternatizeUncurryFin_apply] at h
+  change (∑ i : Fin 1, (-1 : ℤ) ^ i.val •
+    (fderiv ℝ θ y v) (i.removeNth (fun _ : Fin 1 ↦ v))) = 0 at h
+  rw [Fin.sum_univ_one] at h
+  simp only [Fin.val_zero, pow_zero, one_smul] at h
+  have hw : (0 : Fin 1).removeNth (fun _ : Fin 1 ↦ v) = w := by
+    funext k
+    exact Fin.elim0 k
+  rw [hw] at h
+  exact h
+
 -- The dimension induction retains the actual tail primitive and both compact support sets.
 /-- Every closed compactly supported Euclidean form of positive degree below the dimension
 has a smooth compactly supported primitive for the original exterior derivative. -/
@@ -92,27 +114,10 @@ theorem exists_smooth_compactlySupported_euclideanFormPrimitive (n p : ℕ)
         -- A closed zero-form is constant; positive-dimensional Euclidean space is noncompact.
         have hn : 0 < n := by omega
         let : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hn
-        have hfd (y : U) : fderiv ℝ θ y = 0 := by
-          apply ContinuousLinearMap.ext
-          intro v
-          apply ContinuousAlternatingMap.ext
-          intro w
-          have h := congrArg (fun a : U [⋀^Fin 1]→L[ℝ] ℂ ↦ a (fun _ ↦ v)) (hdθ y)
-          change ContinuousAlternatingMap.alternatizeUncurryFin (fderiv ℝ θ y)
-            (fun _ ↦ v) = 0 at h
-          rw [ContinuousAlternatingMap.alternatizeUncurryFin_apply] at h
-          change (∑ i : Fin 1, (-1 : ℤ) ^ i.val •
-            (fderiv ℝ θ y v) (i.removeNth (fun _ : Fin 1 ↦ v))) = 0 at h
-          rw [Fin.sum_univ_one] at h
-          simp only [Fin.val_zero, pow_zero, one_smul] at h
-          have hw : (0 : Fin 1).removeNth (fun _ : Fin 1 ↦ v) = w := by
-            funext k
-            exact Fin.elim0 k
-          rw [hw] at h
-          exact h
         obtain ⟨y₀, hy₀⟩ := (Set.ne_univ_iff_exists_notMem _).mp hθcompact.ne_univ
         have hθzero (y : U) : θ y = 0 :=
-          (is_const_of_fderiv_eq_zero (hθ.differentiable (by simp)) hfd y y₀).trans
+          (is_const_of_fderiv_eq_zero (hθ.differentiable (by simp))
+            (fderiv_form_zero_of_extDeriv_zero θ hdθ) y y₀).trans
             (image_eq_zero_of_notMem_tsupport hy₀)
         refine ⟨0, contDiff_const, ?_, ?_, ?_, ∅, isCompact_empty, ?_⟩
         · intro x

@@ -687,11 +687,11 @@ theorem clamped_duhamel_measurable (g : ℝ → Vec 2 → ℝ)
     (hi : ∀ X, IntegrableOn (fun t => g t X) (Icc a b)) (X : Vec 2) :
     Measurable (fun s => transverseModeKernel rate (fun t => g t X)
       (projIcc a b hab s) b • f (projIcc a b hab s) X) := by
-  have hproj := (continuous_projIcc (a := a) (b := b) (h := hab)).subtype_val
+  have hproj := (continuous_projIcc (a := a) (b := b) (h := hab)).subtypeVal
   have hi' : IntegrableOn (fun t => g t X) (uIcc a b) := by
     simpa [uIcc_of_le hab] using hi X
   have hk := (transverseModeKernel_continuousOn_left rate (fun t => g t X) a b hi').comp_continuous
-    hproj (fun s => by rw [uIcc_of_le hab]; exact (projIcc a b hab s).2)
+    hproj (fun s => by rw [uIcc_of_le hab]; exact (projIcc a b hab s).property)
   exact hk.measurable.smul ((hf X).comp hproj.measurable)
 
 end AVRegularity.CycleComparison.Lift

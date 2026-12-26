@@ -94,7 +94,7 @@ theorem subsingleton_relativeSingularHomology_zero
     [PathConnectedSpace X] (A : Set X) (hA : A.Nonempty) :
     Subsingleton (relativeSingularHomology R A 0) := by
   obtain ⟨a, ha⟩ := hA
-  let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let s : C(PUnit.{u + 1}, A) := ContinuousMap.const _ ⟨a, ha⟩
   let : PathConnectedSpace (TopCat.of X) := inferInstanceAs (PathConnectedSpace X)
   have : IsIso (singularHomologyMap R (i.comp s) 0) := by
@@ -130,7 +130,7 @@ def relativeSingularTripleSequence (A B : Set X) (hAB : A ⊆ B) :
   X₂ := relativeSingularChains R A
   X₃ := relativeSingularChains R B
   f := relativeSingularChainsMap R
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X)) (fun _ hx ↦ hx)
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(B, X)) (fun _ hx ↦ hx)
   g := relativeSingularChainsMap R (ContinuousMap.id X) (fun _ hx ↦ hAB hx)
   zero := by
     apply (cancel_epi
@@ -146,7 +146,7 @@ def relativeSingularTripleSequence (A B : Set X) (hAB : A ⊆ B) :
 theorem shortExact_relativeSingularTripleSequence (A B : Set X) (hAB : A ⊆ B) :
     (relativeSingularTripleSequence R A B hAB).ShortExact := by
   let S := relativeSingularTripleSequence R A B hAB
-  let i : C(B, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(B, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hmono (k : ℕ) : Mono (S.f.f k) := by
     let : IsSplitMono (S.f.f k) :=
       isSplitMono_relativeSingularChainsMap_preimage R i Subtype.val_injective A k
@@ -186,14 +186,14 @@ theorem isIso_relativeSingularHomologyMap_of_absolute
     (hX : ∀ k : ℕ, IsIso (singularHomologyMap R f k))
     (hA : ∀ k : ℕ, IsIso (singularHomologyMap R
       (⟨fun x ↦ ⟨f x, hf x.property⟩,
-        (f.continuous.comp continuous_subtype_val).subtype_mk _⟩ : C(A, B)) k))
+        (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩ : C(A, B)) k))
     (k : ℕ) : IsIso (relativeSingularHomologyMap R f hf k) := by
   let SA := ShortComplex.mk (singularSubspaceChains R A)
     (relativeSingularChainsProjection R A) (cokernel.condition _)
   let SB := ShortComplex.mk (singularSubspaceChains R B)
     (relativeSingularChainsProjection R B) (cokernel.condition _)
   let fA : C(A, B) := ⟨fun x ↦ ⟨f x, hf x.property⟩,
-    (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let φ : SA ⟶ SB :=
     { τ₁ := (singularChainsFunctor R).map (TopCat.ofHom fA)
       τ₂ := (singularChainsFunctor R).map (TopCat.ofHom f)
@@ -213,7 +213,7 @@ theorem isIso_relativeSingularHomologyMap_of_absolute
 theorem subsingleton_relativeSingularHomology_of_contractible
     (A : Set X) [ContractibleSpace X] [ContractibleSpace A] (k : ℕ) :
     Subsingleton (relativeSingularHomology R A k) := by
-  let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hmap (j : ℕ) : IsIso (singularHomologyMap R i j) := by
     cases j with
     | zero =>

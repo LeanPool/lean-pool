@@ -124,13 +124,13 @@ lemma measurable_distrib [Countable I]
       apply Measurable.prodMk
       · apply Measurable.fun_comp
         · fun_prop
-        · apply Measurable.subtype_val
+        · apply Measurable.subtypeVal
           fun_prop
       · apply measurable_eq_rec
         simp only [Sigma.eta]
         apply Measurable.fun_comp
         · fun_prop
-        · apply Measurable.subtype_val
+        · apply Measurable.subtypeVal
           fun_prop
     · fun_prop
   have : (fun x ↦ ⟨x.2.fst, (x.1, x.2.snd)⟩) = (fun x ↦ f (ix x) x) := by

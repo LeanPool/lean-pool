@@ -193,7 +193,7 @@ theorem nativeProfile_four_bridge_actual_row_low_slot_zero {ι Ω : Type}
       filter_upwards with t
       let U := nativeProfileRowOccupied r
       let D := {i : Fin 4 // i ∈ U}
-      let K (i : Fin 4) (j : D) := brightBridgeCovariance α T (a i) (b i) (c i) (t j.1)
+      let K (i : Fin 4) (j : D) := brightBridgeCovariance α T (a i) (b i) (c i) (t j.val)
       have hD : Fintype.card D < 4 := by simpa only [D, Fintype.card_coe, U] using hr
       have hK (i j : Fin 4) (l : D) (hij : i ≠ j) : K i l * K j l = 0 := by
         rcases lt_or_gt_of_ne hij with h | h

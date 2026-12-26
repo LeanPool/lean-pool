@@ -268,7 +268,7 @@ theorem volume_real_le_covolume (L : Submodule ℤ (Fin 2 → ℝ)) [DiscreteTop
       funext z
       rw [Submodule.vadd_def, vadd_eq_add, add_comm]
     rw [e, e]
-    exact hP x x.2 y y.2 (fun h ↦ hxy (Subtype.ext h))
+    exact hP x x.property y y.property (fun h ↦ hxy (Subtype.ext h))
   have hfin : volume (ZSpan.fundamentalDomain (b.ofZLatticeBasis ℝ)) ≠ ⊤ :=
     (ZSpan.fundamentalDomain_isBounded _).measure_lt_top.ne
   have hH : volume H ≤ volume (interior H) := by
@@ -316,7 +316,7 @@ theorem ofReal_abs_det_le_volume {C : Set (Fin 2 → ℝ)} (hC : Convex ℝ C)
     simp
     norm_num
   calc ENNReal.ofReal |x 0 * y 1 - x 1 * y 0| = volume (f '' S) := by
-        rw [MeasureTheory.Measure.addHaar_image_linearMap, LinearMap.det_toLin', hvolS,
+        rw [MeasureTheory.Measure.addHaar_image_linearMap, Matrix.det_mulVecLin, hvolS,
           mul_one, Matrix.det_fin_two_of]
         congr 2; ring
     _ ≤ volume C := measure_mono hSC

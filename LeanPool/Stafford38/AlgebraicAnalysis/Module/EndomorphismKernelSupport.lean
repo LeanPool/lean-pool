@@ -45,24 +45,24 @@ theorem endomorphism_kernel_support_subset_cokernel_support
     IsNoetherian.injective_of_surjective_endomorphism _ hsurj
   obtain ⟨x, hx⟩ := hp
   let x' : LocalizedModule p.asIdeal.primeCompl E :=
-    LocalizedModule.mk x.1 1
+    LocalizedModule.mk x.val 1
   have hxzero : x' = 0 := by
     apply hinj
     dsimp [x']
     rw [LocalizedModule.map_mk]
-    simp [LinearMap.mem_ker.mp x.2]
+    simp [LinearMap.mem_ker.mp x.property]
   have hxzero' :
       IsLocalizedModule.mk' (LocalizedModule.mkLinearMap p.asIdeal.primeCompl E)
-        x.1 (1 : p.asIdeal.primeCompl) = 0 := by
+        x.val (1 : p.asIdeal.primeCompl) = 0 := by
     rw [← IsLocalizedModule.mk_eq_mk']
     exact hxzero
   obtain ⟨s, hs⟩ :=
     (IsLocalizedModule.mk'_eq_zero'
       (LocalizedModule.mkLinearMap p.asIdeal.primeCompl E) (1 : p.asIdeal.primeCompl)).mp
       hxzero'
-  have hs' : (s.1 : R) • x = 0 := by
+  have hs' : (s.val : R) • x = 0 := by
     apply Subtype.ext
     exact hs
-  exact hx s.1 s.2 hs'
+  exact hx s.val s.property hs'
 
 end AlgebraicAnalysis

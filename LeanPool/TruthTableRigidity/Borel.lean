@@ -56,17 +56,17 @@ theorem InducedByBorel.symm {π : TTDegree ≃o TTDegree} (h : InducedByBorel π
     exact ⟨n, by simpa only [p, hn] using hw⟩
   have hmeas : ∀ n, MeasurableSet {Z | p n Z} := by
     intro n
-    have c1 : Measurable fun Z => F ((e n).1.1 Z) := hF.comp (e n).1.2.continuous.measurable
-    exact (measurableSet_eq_fun ((e n).2.1.2.continuous.measurable.comp c1) measurable_id).inter
-      (measurableSet_eq_fun (e n).2.2.2.continuous.measurable c1)
-  refine ⟨fun Z => (e (Nat.find (hcover Z))).1.1 Z,
-    Measurable.find (fun n => (e n).1.2.continuous.measurable) hmeas hcover, fun Z => ?_⟩
+    have c1 : Measurable fun Z => F ((e n).1.val Z) := hF.comp (e n).1.property.continuous.measurable
+    exact (measurableSet_eq_fun ((e n).2.1.property.continuous.measurable.comp c1) measurable_id).inter
+      (measurableSet_eq_fun (e n).2.2.property.continuous.measurable c1)
+  refine ⟨fun Z => (e (Nat.find (hcover Z))).1.val Z,
+    Measurable.find (fun n => (e n).1.property.continuous.measurable) hmeas hcover, fun Z => ?_⟩
   have h := Nat.find_spec (hcover Z)
   set n := Nat.find (hcover Z)
-  have e1 : ttDegree (F ((e n).1.1 Z)) = ttDegree Z :=
+  have e1 : ttDegree (F ((e n).1.val Z)) = ttDegree Z :=
     InverseWitness.degree_eq h
   rw [hπ] at e1
-  change ttDegree ((e n).1.1 Z) = π.symm (ttDegree Z)
+  change ttDegree ((e n).1.val Z) = π.symm (ttDegree Z)
   rw [← e1, OrderIso.symm_apply_apply]
 
 /-- An automorphism of the truth-table degrees which is induced by a Borel

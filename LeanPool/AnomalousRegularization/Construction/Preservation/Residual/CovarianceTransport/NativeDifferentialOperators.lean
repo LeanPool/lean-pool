@@ -246,7 +246,7 @@ theorem native_scalar_cell_inverse_pointwise_primitive
     (hpR : ∀ t ∈ Icc a b,
       AVenhance.IsZ2Periodic (Providers.Transverse.strongRhs (G t) (v t) (g t) (c t)))
     (hmR : Measurable (fun Z : {Z : ℝ × Vec 2 // Z.1 ∈ Icc a b} =>
-      Providers.Transverse.strongRhs (G Z.1.1) (v Z.1.1) (g Z.1.1) (c Z.1.1) Z.1.2))
+      Providers.Transverse.strongRhs (G Z.val.1) (v Z.val.1) (g Z.val.1) (c Z.val.1) Z.val.2))
     (B : ℝ → ℝ) (hB : IntegrableOn B (Icc a b))
     (hb : ∀ t ∈ Icc a b, ∀ x,
       ‖Providers.Transverse.strongRhs (G t) (v t) (g t) (c t) x‖ ≤ B t) :
@@ -358,7 +358,7 @@ theorem native_cell_inverse_pointwise_primitive
     (hpR : ∀ t ∈ Icc a b,
       AVenhance.IsZ2Periodic (fun x => -cellOperator (G t) (v t) (c t) x + g t x))
     (hmR : Measurable (fun Z : {Z : ℝ × Vec 2 // Z.1 ∈ Icc a b} =>
-      -cellOperator (G Z.1.1) (v Z.1.1) (c Z.1.1) Z.1.2 + g Z.1.1 Z.1.2))
+      -cellOperator (G Z.val.1) (v Z.val.1) (c Z.val.1) Z.val.2 + g Z.val.1 Z.val.2))
     (B : ℝ → ℝ) (hB : IntegrableOn B (Icc a b))
     (hb : ∀ t ∈ Icc a b, ∀ x, ‖-cellOperator (G t) (v t) (c t) x + g t x‖ ≤ B t) :
     ∀ t ∈ Icc a b, ∀ x, c t x - c a x =
@@ -399,13 +399,13 @@ theorem native_cell_inverse_pointwise_primitive
     rw [hRs r hr, hRs r hr]
     exact congrArg l (hpR r hr n z)
   have hrm : Measurable (fun Z : {Z : ℝ × Vec 2 // Z.1 ∈ Icc a b} =>
-      Providers.Transverse.strongRhs (G Z.1.1) (v Z.1.1) (fun y => l (g Z.1.1 y))
-        (fun y => l (c Z.1.1 y)) Z.1.2) := by
+      Providers.Transverse.strongRhs (G Z.val.1) (v Z.val.1) (fun y => l (g Z.val.1 y))
+        (fun y => l (c Z.val.1 y)) Z.val.2) := by
     have he : (fun Z : {Z : ℝ × Vec 2 // Z.1 ∈ Icc a b} =>
-        Providers.Transverse.strongRhs (G Z.1.1) (v Z.1.1) (fun y => l (g Z.1.1 y))
-          (fun y => l (c Z.1.1 y)) Z.1.2) =
-        (fun Z : {Z : ℝ × Vec 2 // Z.1 ∈ Icc a b} => l (R Z.1.1 Z.1.2)) :=
-      funext fun Z => hRs Z.1.1 Z.2 Z.1.2
+        Providers.Transverse.strongRhs (G Z.val.1) (v Z.val.1) (fun y => l (g Z.val.1 y))
+          (fun y => l (c Z.val.1 y)) Z.val.2) =
+        (fun Z : {Z : ℝ × Vec 2 // Z.1 ∈ Icc a b} => l (R Z.val.1 Z.val.2)) :=
+      funext fun Z => hRs Z.val.1 Z.property Z.val.2
     rw [he]
     exact l.continuous.measurable.comp hmR
   have hbound (r : ℝ) (hr : r ∈ Icc a b) (z : Vec 2) :
@@ -444,10 +444,10 @@ theorem native_cell_inverse_primitive_of_reserved_rhs
     exact (heq t ht (z + AVenhance.latticeShift n)).symm.trans
       ((Qdf.periodic t Y n z).trans (heq t ht z))
   have hm : Measurable (fun Z : {Z : ℝ × Vec 2 // Z.1 ∈ Icc a b} =>
-      -cellOperator (G Z.1.1) (v Z.1.1) (c Z.1.1) Z.1.2 + g Z.1.1 Z.1.2) := by
-    convert (Qdf.measurable Y).comp measurable_subtype_coe using 1
+      -cellOperator (G Z.val.1) (v Z.val.1) (c Z.val.1) Z.val.2 + g Z.val.1 Z.val.2) := by
+    convert (Qdf.measurable Y).comp measurable_subtypeVal using 1
     funext Z
-    exact (heq Z.1.1 Z.2 Z.1.2).symm
+    exact (heq Z.val.1 Z.property Z.val.2).symm
   have hb (t : ℝ) (ht : t ∈ Icc a b) (z : Vec 2) :
       ‖-cellOperator (G t) (v t) (c t) z + g t z‖ ≤ Qdf.budget 0 := by
     rw [← heq t ht z]
@@ -484,27 +484,27 @@ theorem native_local_reserve_window_data
     (hmodel : ∀ Y ∈ Ω, ∃ (U : Set (Vec 2)) (g : ℝ → Vec 2 → Vec 2 → V),
       IsOpen U ∧ Y ∈ U ∧ Nonempty (EntryWeakProofs.IndependentParameterSourceReserve 0 g) ∧
       ∀ t ∈ Icc a b, ∀ Z ∈ U, ∀ z, g t z Z = f t z Z) :
-    (∀ t ∈ Icc a b, Continuous (fun X : Ω × Vec 2 => f t X.2 X.1.1)) ∧
+    (∀ t ∈ Icc a b, Continuous (fun X : Ω × Vec 2 => f t X.2 X.1.val)) ∧
     (∀ Y ∈ Ω, Measurable (fun Z : ℝ × Vec 2 =>
       if Z.1 ∈ Icc a b then f Z.1 Z.2 Y else 0)) ∧
     (∀ K : Set (Vec 2), IsCompact K → K ⊆ Ω → ∃ B : ℝ, 0 ≤ B ∧
       ∀ t ∈ Icc a b, ∀ Y ∈ K, ∀ z, ‖f t z Y‖ ≤ B) := by
   classical
-  choose U g hU hYU hQ heq using fun Y : Ω => hmodel Y Y.2
+  choose U g hU hYU hQ heq using fun Y : Ω => hmodel Y Y.property
   let Q (Y : Ω) := Classical.choice (hQ Y)
   refine ⟨?_, ?_, ?_⟩
   · intro t ht
     apply continuous_iff_continuousAt.mpr
     intro X
-    have hc : Continuous (fun Z : Ω × Vec 2 => g X.1 t Z.2 Z.1.1) :=
+    have hc : Continuous (fun Z : Ω × Vec 2 => g X.1 t Z.2 Z.1.val) :=
       ((Q X.1).regular t).continuous.comp
-        (continuous_snd.prodMk (continuous_subtype_val.comp continuous_fst))
+        (continuous_snd.prodMk (continuous_subtypeVal.comp continuous_fst))
     apply hc.continuousAt.congr_of_eventuallyEq
-    have hn : ∀ᶠ Z : Ω × Vec 2 in 𝓝 X, Z.1.1 ∈ U X.1 :=
-      (continuous_subtype_val.comp continuous_fst).continuousAt.preimage_mem_nhds
+    have hn : ∀ᶠ Z : Ω × Vec 2 in 𝓝 X, Z.1.val ∈ U X.1 :=
+      (continuous_subtypeVal.comp continuous_fst).continuousAt.preimage_mem_nhds
         ((hU X.1).mem_nhds (hYU X.1))
     filter_upwards [hn] with Z hZ
-    exact (heq X.1 t ht Z.1.1 hZ Z.2).symm
+    exact (heq X.1 t ht Z.1.val hZ Z.2).symm
   · intro Y hY
     let Y' : Ω := ⟨Y, hY⟩
     have hm : Measurable (fun Z : ℝ × Vec 2 =>
@@ -543,7 +543,7 @@ theorem native_local_reserve_joint_data
       ∀ t ∈ Icc a b, ∀ Y ∈ K, ∀ z,
         ‖iteratedFDeriv ℝ q (fun Z : Vec 2 × Vec 2 => f t Z.1 Z.2) (z, Y)‖ ≤ B := by
   classical
-  choose U g hU hYU hQ heq using fun Y : Ω => hmodel Y Y.2
+  choose U g hU hYU hQ heq using fun Y : Ω => hmodel Y Y.property
   let Q (Y : Ω) := Classical.choice (hQ Y)
   have hlocal (Y : Ω) (t : ℝ) (ht : t ∈ Icc a b) (Z : Vec 2) (hZ : Z ∈ U Y)
       (z : Vec 2) :
@@ -588,7 +588,7 @@ theorem native_local_reserves_moving_ac
     (K : Set (Vec 2 × Vec 2)) (hK : IsCompact K) (hconv : Convex ℝ K)
     (hKΩ : Prod.snd '' K ⊆ Ω) (γ : ℝ → K)
     (hγ : AbsolutelyContinuousOnInterval γ a b) :
-    AbsolutelyContinuousOnInterval (fun t => f t (γ t).1.1 (γ t).1.2) a b := by
+    AbsolutelyContinuousOnInterval (fun t => f t (γ t).val.1 (γ t).val.2) a b := by
   classical
   let nativeCompactChart : CompactSpace K := isCompact_iff_compactSpace.mp hK
   obtain ⟨hfc, hfb⟩ := native_local_reserve_joint_data 1 f hfmodel
@@ -597,13 +597,13 @@ theorem native_local_reserves_moving_ac
   have hproj : IsCompact (Prod.snd '' K) := hK.image continuous_snd
   obtain ⟨B, _hB, hb⟩ := hdb _ hproj hKΩ
   obtain ⟨L, hL, hl⟩ := hfb 1 le_rfl _ hproj hKΩ
-  have hmem (X : K) : X.1 ∈ univ ×ˢ Ω := ⟨mem_univ _, hKΩ ⟨X.1, X.2, rfl⟩⟩
-  have hfs (t : ℝ) (ht : t ∈ Icc a b) : Continuous (fun X : K => f t X.1.1 X.1.2) :=
-    (hfc t ht).continuousOn.comp_continuous continuous_subtype_val hmem
-  have hds (t : ℝ) (ht : t ∈ Icc a b) : Continuous (fun X : K => df t X.1.1 X.1.2) :=
-    (hdfc t ht).continuousOn.comp_continuous continuous_subtype_val hmem
+  have hmem (X : K) : X.val ∈ univ ×ˢ Ω := ⟨mem_univ _, hKΩ ⟨X.val, X.property, rfl⟩⟩
+  have hfs (t : ℝ) (ht : t ∈ Icc a b) : Continuous (fun X : K => f t X.val.1 X.val.2) :=
+    (hfc t ht).continuousOn.comp_continuous continuous_subtypeVal hmem
+  have hds (t : ℝ) (ht : t ∈ Icc a b) : Continuous (fun X : K => df t X.val.1 X.val.2) :=
+    (hdfc t ht).continuousOn.comp_continuous continuous_subtypeVal hmem
   have hLip (t : ℝ) (ht : t ∈ Icc a b) :
-      LipschitzWith (⟨L, hL⟩ : NNReal) (fun X : K => f t X.1.1 X.1.2) := by
+      LipschitzWith (⟨L, hL⟩ : NNReal) (fun X : K => f t X.val.1 X.val.2) := by
     have hdiff : ∀ X ∈ K, DifferentiableAt ℝ (fun Z : Vec 2 × Vec 2 => f t Z.1 Z.2) X := by
       intro X hX
       exact ((hfc t ht).contDiffAt ((isOpen_univ.prod hΩ).mem_nhds
@@ -616,13 +616,13 @@ theorem native_local_reserves_moving_ac
       simpa only [norm_iteratedFDeriv_one] using hl t ht X.2 ⟨X, hX, rfl⟩ X.1
     exact (Convex.lipschitzOnWith_of_nnNorm_fderiv_le hdiff hbound hconv).to_restrict
   exact native_window_moving_primitive_ac hab
-    (fun t (X : K) => f t X.1.1 X.1.2) (fun t (X : K) => df t X.1.1 X.1.2)
+    (fun t (X : K) => f t X.val.1 X.val.2) (fun t (X : K) => df t X.val.1 X.val.2)
     hfs hds
-    (fun X => (hdm X.1.2 (hmem X).2).comp (measurable_id.prodMk measurable_const))
+    (fun X => (hdm X.val.2 (hmem X).2).comp (measurable_id.prodMk measurable_const))
     (fun _ => B) (integrableOn_const isCompact_Icc.measure_ne_top)
-    (fun t ht X => hb t ht X.1.2 ⟨X.1, X.2, rfl⟩ X.1.1)
-    (fun t ht X => (hp t ht X.1.2 (hmem X).2 X.1.1).trans
-      (intervalIntegral.integral_of_le (f := fun s => df s X.1.1 X.1.2)
+    (fun t ht X => hb t ht X.val.2 ⟨X.val, X.property, rfl⟩ X.val.1)
+    (fun t ht X => (hp t ht X.val.2 (hmem X).2 X.val.1).trans
+      (intervalIntegral.integral_of_le (f := fun s => df s X.val.1 X.val.2)
         (μ := volume) ht.1).symm)
     γ hγ ⟨L, hL⟩ hLip
 
@@ -816,8 +816,8 @@ theorem NativeLocalTimeData.compact
     (K : Set (Vec 2 × Vec 2)) (hK : IsCompact K) (hKΩ : Prod.snd '' K ⊆ Ω) :
     let _nativeCompactTimeChart : CompactSpace K := isCompact_iff_compactSpace.mp hK
     ∃ U dU : ℝ → C(K, V),
-      (∀ t ∈ Icc a b, ∀ X : K, U t X = f t X.1.1 X.1.2) ∧
-      (∀ t ∈ Icc a b, ∀ X : K, dU t X = df t X.1.1 X.1.2) ∧
+      (∀ t ∈ Icc a b, ∀ X : K, U t X = f t X.val.1 X.val.2) ∧
+      (∀ t ∈ Icc a b, ∀ X : K, dU t X = df t X.val.1 X.val.2) ∧
       AbsolutelyContinuousOnInterval U a b ∧
       ∀ᵐ t ∂volume.restrict (Icc a b), HasDerivAt U (dU t) t := by
   classical
@@ -827,16 +827,17 @@ theorem NativeLocalTimeData.compact
   obtain ⟨_, hdm, hdb⟩ := native_local_reserve_window_data df (Q.rhs 0)
   have hproj : IsCompact (Prod.snd '' K) := hK.image continuous_snd
   obtain ⟨B, _hB, hb⟩ := hdb _ hproj hKΩ
-  have hmem (X : K) : X.1 ∈ univ ×ˢ Ω := ⟨mem_univ _, hKΩ ⟨X.1, X.2, rfl⟩⟩
+  have hmem (X : K) : X.val ∈ univ ×ˢ Ω := ⟨mem_univ _, hKΩ ⟨X.val, X.property, rfl⟩⟩
   exact native_window_compact_primitive_data hab
-    (fun t (X : K) => f t X.1.1 X.1.2) (fun t (X : K) => df t X.1.1 X.1.2)
-    (fun t ht => (hfc t ht).continuousOn.comp_continuous continuous_subtype_val hmem)
-    (fun t ht => (hdfc t ht).continuousOn.comp_continuous continuous_subtype_val hmem)
-    (fun X => (hdm X.1.2 (hmem X).2).comp (measurable_id.prodMk measurable_const))
+    (fun t (X : K) => f t X.val.1 X.val.2) (fun t (X : K) => df t X.val.1 X.val.2)
+    (fun t ht => (hfc t ht).continuousOn.comp_continuous continuous_subtypeVal hmem)
+    (fun t ht => (hdfc t ht).continuousOn.comp_continuous continuous_subtypeVal hmem)
+    (fun X => (hdm X.val.2 (hmem X).2).comp (measurable_id.prodMk measurable_const))
     (fun _ => B) (integrableOn_const isCompact_Icc.measure_ne_top)
-    (fun t ht X => hb t ht X.1.2 ⟨X.1, X.2, rfl⟩ X.1.1)
-    (fun t ht X => (Q.primitive t ht X.1.2 (hmem X).2 X.1.1).trans
-      (intervalIntegral.integral_of_le (f := fun s => df s X.1.1 X.1.2) (μ := volume) ht.1).symm)
+    (fun t ht X => hb t ht X.val.2 ⟨X.val, X.property, rfl⟩ X.val.1)
+    (fun t ht X => (Q.primitive t ht X.val.2 (hmem X).2 X.val.1).trans
+      (intervalIntegral.integral_of_le
+        (f := fun s => df s X.val.1 X.val.2) (μ := volume) ht.1).symm)
 
 /-- The literal RHS of local time data is integrable at every admissible label,
 including all endpoints of the original window. -/
@@ -1013,7 +1014,7 @@ theorem NativeLocalTimeData.continuous_window
       split_ifs with hX
       · exact hX
       · exact hp⟩
-  have he : (fun X => (δ X).1) =ᶠ[𝓝 p.2] id := by
+  have he : (fun X => (δ X).val) =ᶠ[𝓝 p.2] id := by
     have hn : K ∈ 𝓝 p.2 := Filter.mem_of_superset
       (Metric.isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr (lt_add_one ‖p.2‖)))
       Metric.ball_subset_closedBall
@@ -1028,7 +1029,7 @@ theorem NativeLocalTimeData.continuous_window
     (hU.comp continuous_fst).continuousAt.eval (hδ.comp continuousAt_snd)
   apply hj.congr_of_eventuallyEq
   filter_upwards [continuousAt_snd.preimage_mem_nhds he] with q hq
-  rw [hUeq q.1 q.1.2 (δ q.2)]
+  rw [hUeq q.1 q.1.property (δ q.2)]
   exact congrArg (fun X : Vec 2 × Vec 2 => f q.1 X.1 X.2) hq.symm
 
 /-- A positive physical clock transports the same local time data and includes
@@ -1075,12 +1076,12 @@ theorem NativeLocalTimeData.global_moving_ac
   obtain ⟨R, hR⟩ := isCompact_Icc.exists_bound_of_continuousOn hgc
   let K := Metric.closedBall (0 : Vec 2 × Vec 2) R
   let Γ : ℝ → K := fun s => ⟨γ (projIcc a b hab s),
-    mem_closedBall_zero_iff.mpr (hR _ (projIcc a b hab s).2)⟩
-  have he (s : ℝ) (hs : s ∈ Icc a b) : (Γ s).1 = γ s := by
+    mem_closedBall_zero_iff.mpr (hR _ (projIcc a b hab s).property)⟩
+  have he (s : ℝ) (hs : s ∈ Icc a b) : (Γ s).val = γ s := by
     dsimp only [Γ]
     rw [projIcc_of_mem hab hs]
   have hΓ : AbsolutelyContinuousOnInterval Γ a b := by
-    have hg' : AbsolutelyContinuousOnInterval (fun s => (Γ s).1) a b :=
+    have hg' : AbsolutelyContinuousOnInterval (fun s => (Γ s).val) a b :=
       hγ.congr (fun s hs => (he s (by simpa only [uIcc_of_le hab] using hs)).symm)
     simpa only [AbsolutelyContinuousOnInterval, Subtype.dist_eq] using hg'
   have hmove := native_local_reserves_moving_ac hab isOpen_univ f df
@@ -1115,7 +1116,7 @@ private def native_reserve_time_indicator
   derivative_bound n hn t X := by
     by_cases ht : t ∈ I
     · simpa only [indicator_of_mem ht] using Q.derivative_bound n hn t X
-    · simpa only [indicator_of_notMem ht, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    · simpa only [indicator_of_notMem ht, iteratedFDeriv_fun_zero, norm_zero]
         using Q.budget_nonneg n
 
 /-- A coefficient time window extends by constant values at its two endpoints.
@@ -1131,12 +1132,12 @@ theorem NativeLocalTimeData.time_clamp
       (fun t z Y => (Ioc a b).indicator (fun s => df s z Y) t) := by
   classical
   have hclock : Measurable (fun t : ℝ => (projIcc a b hab t : ℝ)) :=
-    continuous_projIcc.subtype_val.measurable
+    continuous_projIcc.subtypeVal.measurable
   refine ⟨?_, ?_, ?_⟩
   · intro R Y hY
     obtain ⟨U, g, hU, hYU, ⟨Qg⟩, heq⟩ := Q.coefficient R Y hY
     exact ⟨U, _, hU, hYU, ⟨Qg.timeReparam _ hclock⟩,
-      fun t _ Z hZ z => heq _ (projIcc a b hab t).2 Z hZ z⟩
+      fun t _ Z hZ z => heq _ (projIcc a b hab t).property Z hZ z⟩
   · intro R Y hY
     obtain ⟨U, g, hU, hYU, ⟨Qg⟩, heq⟩ := Q.rhs R Y hY
     refine ⟨U, _, hU, hYU, ⟨native_reserve_time_indicator Qg (Ioc a b) measurableSet_Ioc⟩,

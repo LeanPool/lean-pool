@@ -81,7 +81,7 @@ private theorem kl_tilt {k : ℕ} (hk : 0 < k) {θ y : ℝ} (hθ : |θ| ≤ 1 / 
       have := Real.add_one_le_exp (y * (1 - θ) / k - 1)
       linarith
     have h2 := pow_le_pow_left₀ (by positivity) h1 k
-    rw [← Real.exp_nat_mul] at h2
+    rw [← Real.exp_natCast_mul] at h2
     have e1 : (k : ℝ) * (y * (1 - θ) / k - 1) = y * (1 - θ) - k := by field_simp
     rw [e1, Real.exp_sub] at h2
     have e2 : y ^ k = ((k : ℝ) * (1 - θ)⁻¹) ^ k * (y * (1 - θ) / k) ^ k := by
@@ -92,11 +92,11 @@ private theorem kl_tilt {k : ℕ} (hk : 0 < k) {θ y : ℝ} (hθ : |θ| ≤ 1 / 
     calc ((k : ℝ) * (1 - θ)⁻¹) ^ k * (y * (1 - θ) / k) ^ k
         ≤ ((k : ℝ) * (1 - θ)⁻¹) ^ k * (Real.exp (y * (1 - θ)) / Real.exp k) := by gcongr
       _ = _ := by
-        have e3 : Real.exp (k : ℝ) = Real.exp 1 ^ k := by rw [← Real.exp_nat_mul, mul_one]
+        have e3 : Real.exp (k : ℝ) = Real.exp 1 ^ k := by rw [← Real.exp_natCast_mul, mul_one]
         rw [e3, div_pow, mul_pow]
         field_simp
   have hinv : (1 - θ)⁻¹ ^ k ≤ Real.exp (k * (θ + 2 * θ ^ 2)) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     refine pow_le_pow_left₀ (by positivity) ?_ k
     rw [← Real.exp_log (inv_pos.mpr hθ1), Real.log_inv]
     exact Real.exp_le_exp.mpr hlog
@@ -308,7 +308,7 @@ theorem tendsto_klGamma (hδ : Tendsto δ l (𝓝[>] 0))
   change _ = (δ a)⁻¹ * (y a ^ k a / ((k a).factorial : ℝ) * Real.exp (-y a))
   have e1 : y a ^ k a * Real.exp (-y a) = ((k a : ℝ) / Real.exp 1) ^ k a *
       Real.exp (k a * (Real.log (1 + h a) - h a)) := by
-    rw [mul_sub, Real.exp_sub, Real.exp_nat_mul, Real.exp_log h1, div_pow, ← Real.exp_nat_mul,
+    rw [mul_sub, Real.exp_sub, Real.exp_natCast_mul, Real.exp_log h1, div_pow, ← Real.exp_natCast_mul,
       hyk, mul_pow, show -(k a * (1 + h a)) = -((k a : ℝ) * 1) + -(k a * h a) by ring,
       Real.exp_add, Real.exp_neg, Real.exp_neg]
     field_simp

@@ -30,7 +30,7 @@ private theorem prime_ideal_strict_hilbert_dimension_drop
     (hdim : (filteredHilbertPolynomial I).natDegree = m + 1)
     (hJ : J ≠ ⊤) (hIJ : I < J) :
     (filteredHilbertPolynomial J).natDegree ≤ m := by
-  obtain ⟨f, hfJ, hfI⟩ := IsConcreteLE.not_le_iff_exists.mp (not_le_of_gt hIJ)
+  obtain ⟨f, hfJ, hfI⟩ := not_le_iff_exists_mem_notMem.mp (not_le_of_gt hIJ)
   have hsection : I ⊔ Ideal.span {f} ≤ J :=
     sup_le hIJ.le (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hfJ))
   have hsectionproper : I ⊔ Ideal.span {f} ≠ ⊤ :=

@@ -236,7 +236,7 @@ theorem finiteWord_from_to (w : List α) :
 omit [Fintype α] in
 theorem finiteWord_to_from {n : ℕ} (w : Fin n → α) (i : Fin n) :
     (finiteWordFromFin w).get
-      ⟨i.1, by simp [finiteWordFromFin]⟩ = w i := by
+      ⟨i.val, by simp [finiteWordFromFin]⟩ = w i := by
   simp [finiteWordFromFin]
 
 omit [Fintype α] in

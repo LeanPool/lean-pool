@@ -785,45 +785,45 @@ theorem ocCutoff_eq_zero_of_other_slot {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → �
   rw [ocCutoff, Real.smoothTransition.zero_of_nonpos harg]
 
 theorem ocCutoff_support_finite {α q : ℝ} {Λ m : ℕ} (hΛ : 1 ≤ Λ) {t : ℝ} :
-    {k : {k : ℤ // Odd k} | ocCutoff α q Λ m k.1 t ≠ 0}.Finite := by
+    {k : {k : ℤ // Odd k} | ocCutoff α q Λ m k.val t ≠ 0}.Finite := by
   classical
   have htau : 0 < ocTau α q Λ m :=
     AVRegularity.Construction.Stream.ocTau_pos (Λ := Λ) (m := m) hΛ
   let lo : ℝ := t / ocTau α q Λ m - 5 / 4
   let hi : ℝ := t / ocTau α q Λ m + 5 / 4
-  have hbound (k : {k : ℤ // Odd k}) (hk : ocCutoff α q Λ m k.1 t ≠ 0) :
-      lo < (k.1 : ℝ) ∧ (k.1 : ℝ) < hi := by
+  have hbound (k : {k : ℤ // Odd k}) (hk : ocCutoff α q Λ m k.val t ≠ 0) :
+      lo < (k.val : ℝ) ∧ (k.val : ℝ) < hi := by
     have harg : 0 < 5 / 2 -
-        2 * |t - (k.1 : ℝ) * ocTau α q Λ m| / ocTau α q Λ m := by
+        2 * |t - (k.val : ℝ) * ocTau α q Λ m| / ocTau α q Λ m := by
       by_contra h
       have hnonpos : 5 / 2 -
-          2 * |t - (k.1 : ℝ) * ocTau α q Λ m| / ocTau α q Λ m ≤ 0 := le_of_not_gt h
+          2 * |t - (k.val : ℝ) * ocTau α q Λ m| / ocTau α q Λ m ≤ 0 := le_of_not_gt h
       exact hk (Real.smoothTransition.zero_of_nonpos hnonpos)
-    have hratio : 2 * |t - (k.1 : ℝ) * ocTau α q Λ m| / ocTau α q Λ m < 5 / 2 := by
+    have hratio : 2 * |t - (k.val : ℝ) * ocTau α q Λ m| / ocTau α q Λ m < 5 / 2 := by
       linarith [harg]
     have hmul := (div_lt_iff₀ htau).mp hratio
-    have hdist : |t - (k.1 : ℝ) * ocTau α q Λ m| <
+    have hdist : |t - (k.val : ℝ) * ocTau α q Λ m| <
         (5 / 4) * ocTau α q Λ m := by linarith
     rw [abs_lt] at hdist
-    have hleft : (t / ocTau α q Λ m) - 5 / 4 < (k.1 : ℝ) := by
-      have hmul : t < ((k.1 : ℝ) + 5 / 4) * ocTau α q Λ m := by linarith [hdist.2]
+    have hleft : (t / ocTau α q Λ m) - 5 / 4 < (k.val : ℝ) := by
+      have hmul : t < ((k.val : ℝ) + 5 / 4) * ocTau α q Λ m := by linarith [hdist.2]
       have hdiv := (div_lt_iff₀ htau).2 hmul
       linarith
-    have hright : (k.1 : ℝ) < (t / ocTau α q Λ m) + 5 / 4 := by
-      have hmul : ((k.1 : ℝ) - 5 / 4) * ocTau α q Λ m < t := by linarith [hdist.1]
+    have hright : (k.val : ℝ) < (t / ocTau α q Λ m) + 5 / 4 := by
+      have hmul : ((k.val : ℝ) - 5 / 4) * ocTau α q Λ m < t := by linarith [hdist.1]
       have hdiv := (lt_div_iff₀ htau).2 hmul
       linarith
     exact ⟨hleft, hright⟩
   let I : Set ℤ := Set.Icc (Int.ceil lo) (Int.ceil hi)
   have hfiniteI : I.Finite := Set.finite_Icc _ _
-  have hpre : Set.Finite ((fun k : {k : ℤ // Odd k} => k.1) ⁻¹' I) :=
+  have hpre : Set.Finite ((fun k : {k : ℤ // Odd k} => k.val) ⁻¹' I) :=
     hfiniteI.preimage (by
         intro a ha b hb hab
         exact Subtype.ext hab)
   apply Set.Finite.subset hpre
   intro k hk
   have hb := hbound k hk
-  change k.1 ∈ I
+  change k.val ∈ I
   simp only [I, Set.mem_Icc]
   exact ⟨Int.ceil_le.mpr (le_of_lt hb.1),
     Int.cast_le.mp (le_trans (le_of_lt hb.2) (Int.le_ceil hi))⟩

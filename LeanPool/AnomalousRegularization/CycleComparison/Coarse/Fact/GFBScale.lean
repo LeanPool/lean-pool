@@ -34,14 +34,14 @@ those of `TorusAdj.coarseFlux`, with `1 ≤ R`. -/
 def GAdj.coarseFlux (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M)
     (b : ℝ → Vec 2 → Vec 2) (D p : ℕ) (hD : 1 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (R Kc Q : ℕ) (hR : 1 ≤ R) (hQR : R + 2 * p + D + 2 ≤ Q) (hQK : Kc + 1 ≤ Q)
     (hb : ContDiff ℝ (Q : ℕ) (b s)) (hbp : AVenhance.IsZ2Periodic (b s)) (Bb : ℕ → ℝ)
     (hBb : ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hAp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l)
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l)
     (ρ : ℝ) {Cf : Fin 2 → ℝ}
     (hF : ∀ j, (TorusAdj.coarseFluxDiv (E := E) Hc hM b D p hD AD s j R Kc Q hQR hQK hb hbp Bb hBb
       hA hAp BA hBA).FBound ρ (Cf j)) (hCf : ∀ j, 0 ≤ Cf j) :
@@ -68,19 +68,19 @@ hypotheses are those of `TorusAdj.edgeFluxPair`, with `1 ≤ R`. -/
 def GAdj.edgeFluxPair (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M)
     (D H p : ℕ) (hD : 1 ≤ D)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (v u : ι) (s : ℝ) (R Kc Q : ℕ) (hR : 1 ≤ R) (hQR : R + 2 * p + D ≤ Q) (hQK : Kc ≤ Q)
     (hC : ∀ r d, ContDiff ℝ (Q : ℕ) (CE r v u d s))
     (hp : ∀ r d, AVenhance.IsZ2Periodic (CE r v u d s)) (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.1 l)
+      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.val l)
     (ρ : ℝ) {Cf : Fin 2 → ℝ}
     (hF : ∀ j, (TorusAdj.edgeFluxPairDiv Hc hM D H p hD CE v u s j R Kc Q hQR hQK hC hp BE
       hBE).FBound ρ (Cf j)) (hCf : ∀ j, 0 ≤ Cf j) :
     GAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v) =>
       AVRegularity.covPolyP Hc p (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-        AVRegularity.wordAdjoint (d.1 - 1)
+        AVRegularity.wordAdjoint (d.val - 1)
           (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
             (AVRegularity.covPolyQ Hc p ψ y)) x)) (4 * p + D - 1) Kc ρ (∑ j, Cf j) :=
   GAdj.ofDiv hR (fun j => TorusAdj.edgeFluxPairDiv Hc hM D H p hD CE v u s j R Kc Q hQR hQK hC hp
@@ -102,25 +102,25 @@ def gfbWordConst (ρ : ℝ) (Kc m : ℕ) : ℝ := 2 ^ (m - 1) * ((Kc : ℝ) / ρ
 /-- The factorial-norm constant of the divergence-form diagonal flux. -/
 def gfbDiagConst (ρ : ℝ) (D Kc : ℕ) (BA : ℕ → ℕ → ℝ) : ℝ :=
   ∑ d : Finset.Icc 2 D,
-    gfbWordConst ρ Kc (d.1 - 1) * fbMulConst ρ (tensorBound (d.1 - 1) (BA d.1)) Kc
+    gfbWordConst ρ Kc (d.val - 1) * fbMulConst ρ (tensorBound (d.val - 1) (BA d.val)) Kc
 
 /-- The factorial-norm constant of the divergence-form edge flux block. -/
 def gfbEdgeConst (ρ : ℝ) (D H Kc : ℕ) (BE : ℕ → ℕ → ℕ → ℝ) : ℝ :=
   ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-    gfbWordConst ρ Kc (d.1 - 1) * fbMulConst ρ (BE r d.1) Kc
+    gfbWordConst ρ Kc (d.val - 1) * fbMulConst ρ (BE r d.val) Kc
 
 theorem gfbWordConst_nonneg {ρ : ℝ} (hρ : 0 < ρ) (Kc m : ℕ) : 0 ≤ gfbWordConst ρ Kc m := by
   unfold gfbWordConst; positivity
 
 theorem gfbDiagConst_nonneg {ρ : ℝ} (hρ : 0 < ρ) {D Kc : ℕ} {BA : ℕ → ℕ → ℝ}
-    (hB : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BA d.1 l) : 0 ≤ gfbDiagConst ρ D Kc BA :=
+    (hB : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BA d.val l) : 0 ≤ gfbDiagConst ρ D Kc BA :=
   Finset.sum_nonneg fun d _ => mul_nonneg (gfbWordConst_nonneg hρ _ _)
     (fbMulConst_nonneg hρ.le fun l hl => by
       have := hB d l hl
       unfold tensorBound; positivity)
 
 theorem gfbEdgeConst_nonneg {ρ : ℝ} (hρ : 0 < ρ) {D H Kc : ℕ} {BE : ℕ → ℕ → ℕ → ℝ}
-    (hB : ∀ r, ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BE r d.1 l) :
+    (hB : ∀ r, ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BE r d.val l) :
     0 ≤ gfbEdgeConst ρ D H Kc BE :=
   Finset.sum_nonneg fun r _ => Finset.sum_nonneg fun d _ =>
     mul_nonneg (gfbWordConst_nonneg hρ _ _) (fbMulConst_nonneg hρ.le (hB r d))
@@ -190,17 +190,17 @@ omit [BorelSpace E] [MeasurableSpace E] in
 /-- The divergence-form diagonal flux. -/
 theorem diagFluxDiv (hρ : 0 < ρ) (D : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (j : Fin 2) (R Kc Q : ℕ) (hQR : R + D ≤ Q) (hQK : Kc ≤ Q)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     (TorusAdj.diagFluxDiv (E := E) D AD s j R Kc Q hQR hQK hA hp BA hBA).FBound ρ
       (gfbDiagConst ρ D Kc BA) := by
   unfold TorusAdj.diagFluxDiv
   refine FBound.ofOp _ (FBound.sum _ (fun d => FBound.liftOrder
-    (FBound.comp (FBound.wordDiv (E := E) hρ (d.1 - 1) j R Kc) (FBound.tensorFlux hρ.le)
+    (FBound.comp (FBound.wordDiv (E := E) hρ (d.val - 1) j R Kc) (FBound.tensorFlux hρ.le)
       (fbMulConst_nonneg hρ.le (fun l hl => ?_)) le_rfl (by omega))
     (mul_nonneg (gfbWordConst_nonneg hρ _ _) (fbMulConst_nonneg hρ.le (fun l hl => ?_))) _))
   all_goals
@@ -213,17 +213,17 @@ theorem edgeFluxBlockDiv (hρ : 0 < ρ) {X Y : Type*} [NormedAddCommGroup X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
     [CompleteSpace Y] [FiniteDimensional ℝ Y] (D H : ℕ)
     (C : ℕ → ∀ d : Finset.Icc 2 D, Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => Y)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => X)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => Y)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => X)))
     (j : Fin 2) (R Kc Q : ℕ) (hQR : R + D ≤ Q) (hQK : Kc ≤ Q)
     (hC : ∀ r d, ContDiff ℝ (Q : ℕ) (C r d)) (hp : ∀ r d, AVenhance.IsZ2Periodic (C r d))
     (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (C r d) l x‖ ≤ BE r d.1 l) :
+      ‖coefficientDerivativeArray (C r d) l x‖ ≤ BE r d.val l) :
     (TorusAdj.edgeFluxBlockDiv D H C j R Kc Q hQR hQK hC hp BE hBE).FBound ρ
       (gfbEdgeConst ρ D H Kc BE) := by
   unfold TorusAdj.edgeFluxBlockDiv
   refine FBound.sumMem _ (fun r _ => FBound.sum _ (fun d => FBound.liftOrder
-    (FBound.comp (FBound.wordDiv (E := Y) hρ (d.1 - 1) j R Kc) (FBound.adjointCoeffOp hρ.le)
+    (FBound.comp (FBound.wordDiv (E := Y) hρ (d.val - 1) j R Kc) (FBound.adjointCoeffOp hρ.le)
       (fbMulConst_nonneg hρ.le (coefficient_bound_nonneg (hBE r d))) le_rfl (by omega))
     (mul_nonneg (gfbWordConst_nonneg hρ _ _)
       (fbMulConst_nonneg hρ.le (coefficient_bound_nonneg (hBE r d)))) _))
@@ -276,7 +276,7 @@ theorem gfbEdgeCg_eq (ρ : ℝ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) (Kc p D H : �
 
 theorem gfbFluxDivConst_nonneg {ρ : ℝ} (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ)
     {M : ℝ} (hM : 0 ≤ M) (Kc p D : ℕ) {Bb : ℕ → ℝ} {BA : ℕ → ℕ → ℝ}
-    (hB : ∀ l ≤ Kc, 0 ≤ Bb l) (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BA d.1 l) :
+    (hB : ∀ l ≤ Kc, 0 ≤ Bb l) (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BA d.val l) :
     0 ≤ gfbFluxDivConst ρ Hc M Kc p D Bb BA := by
   have hc := fbCovConst_nonneg hρ Hc Kc
   have hcc := fbMulConst_nonneg hρ.le (commBound_nonneg hM hB)
@@ -290,13 +290,13 @@ theorem gfbFluxDivConst_nonneg {ρ : ℝ} (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (F
 
 theorem gfbCoarseDivConst_nonneg {ρ : ℝ} (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ)
     {M : ℝ} (hM : 0 ≤ M) (Kc p D : ℕ) {Bb : ℕ → ℝ} {BA : ℕ → ℕ → ℝ}
-    (hB : ∀ l ≤ Kc, 0 ≤ Bb l) (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BA d.1 l) :
+    (hB : ∀ l ≤ Kc, 0 ≤ Bb l) (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BA d.val l) :
     0 ≤ gfbCoarseDivConst ρ Hc M Kc p D Bb BA :=
   mul_nonneg (gfbFluxDivConst_nonneg hρ Hc hM Kc p D hB hBA) (covPolyConst_nonneg hρ Hc p Kc)
 
 theorem gfbEdgeDivConst_nonneg {ρ : ℝ} (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ)
     (Kc p D H : ℕ) {BE : ℕ → ℕ → ℕ → ℝ}
-    (hB : ∀ r, ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BE r d.1 l) :
+    (hB : ∀ r, ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BE r d.val l) :
     0 ≤ gfbEdgeDivConst ρ Hc Kc p D H BE := by
   have hk := covPolyConst_nonneg hρ Hc p Kc
   have he := gfbEdgeConst_nonneg (H := H) hρ hB
@@ -313,14 +313,14 @@ omit [BorelSpace E] [MeasurableSpace E] in
 theorem fluxDiv (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M)
     (b : ℝ → Vec 2 → Vec 2) (D p : ℕ) (hD : 1 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (j : Fin 2) (R Kc Q : ℕ) (hQR : R + 2 * p + D + 2 ≤ Q) (hQK : Kc + 1 ≤ Q)
     (hb : ContDiff ℝ (Q : ℕ) (b s)) (hbp : AVenhance.IsZ2Periodic (b s)) (Bb : ℕ → ℝ)
     (hBb : ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hAp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     (TorusAdj.fluxDiv (E := E) Hc hM b D p hD AD s j R Kc Q hQR hQK hb hbp Bb hBb hA hAp BA
       hBA).FBound ρ (gfbFluxDivConst ρ Hc M Kc p D Bb BA) := by
   have hdg : 0 ≤ gfbDiagConst ρ D Kc BA :=
@@ -352,14 +352,14 @@ omit [BorelSpace E] [MeasurableSpace E] in
 theorem coarseFluxDiv (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ}
     (hM : covBound Hc ≤ M) (b : ℝ → Vec 2 → Vec 2) (D p : ℕ) (hD : 1 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (j : Fin 2) (R Kc Q : ℕ) (hQR : R + 2 * p + D + 2 ≤ Q) (hQK : Kc + 1 ≤ Q)
     (hb : ContDiff ℝ (Q : ℕ) (b s)) (hbp : AVenhance.IsZ2Periodic (b s)) (Bb : ℕ → ℝ)
     (hBb : ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hAp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     (TorusAdj.coarseFluxDiv (E := E) Hc hM b D p hD AD s j R Kc Q hQR hQK hb hbp Bb hBb hA hAp
       BA hBA).FBound ρ (gfbCoarseDivConst ρ Hc M Kc p D Bb BA) := by
   have hkap := covPolyConst_nonneg hρ Hc p Kc
@@ -378,13 +378,13 @@ theorem edgeFluxPairDiv {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGro
     (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M) (D H p : ℕ)
     (hD : 1 ≤ D)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (v u : ι) (s : ℝ) (j : Fin 2) (R Kc Q : ℕ) (hQR : R + 2 * p + D ≤ Q) (hQK : Kc ≤ Q)
     (hC : ∀ r d, ContDiff ℝ (Q : ℕ) (CE r v u d s))
     (hp : ∀ r d, AVenhance.IsZ2Periodic (CE r v u d s)) (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.1 l) :
+      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.val l) :
     (TorusAdj.edgeFluxPairDiv Hc hM D H p hD CE v u s j R Kc Q hQR hQK hC hp BE hBE).FBound ρ
       (gfbEdgeDivConst ρ Hc Kc p D H BE) := by
   have hec : 0 ≤ gfbEdgeConst ρ D H Kc BE :=
@@ -410,14 +410,14 @@ constant `gfbCoarseCg = ∑ⱼ gfbCoarseDivConst = 2 * gfbCoarseDivConst`. -/
 def GAdj.coarseFluxF (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M)
     (b : ℝ → Vec 2 → Vec 2) (D p : ℕ) (hD : 1 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (R Kc Q : ℕ) (hR : 1 ≤ R) (hQR : R + 2 * p + D + 2 ≤ Q) (hQK : Kc + 1 ≤ Q)
     (hb : ContDiff ℝ (Q : ℕ) (b s)) (hbp : AVenhance.IsZ2Periodic (b s)) (Bb : ℕ → ℝ)
     (hBb : ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hAp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l)
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l)
     (ρ : ℝ) (hρ : 0 < ρ) :
     GAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E) =>
       fun x => -(AVRegularity.coarseFluxAdjoint D b AD Hc p s
@@ -439,17 +439,17 @@ def GAdj.edgeFluxPairF {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGrou
     (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M)
     (D H p : ℕ) (hD : 1 ≤ D)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (v u : ι) (s : ℝ) (R Kc Q : ℕ) (hR : 1 ≤ R) (hQR : R + 2 * p + D ≤ Q) (hQK : Kc ≤ Q)
     (hC : ∀ r d, ContDiff ℝ (Q : ℕ) (CE r v u d s))
     (hp : ∀ r d, AVenhance.IsZ2Periodic (CE r v u d s)) (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.1 l)
+      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.val l)
     (ρ : ℝ) (hρ : 0 < ρ) :
     GAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v) =>
       AVRegularity.covPolyP Hc p (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-        AVRegularity.wordAdjoint (d.1 - 1)
+        AVRegularity.wordAdjoint (d.val - 1)
           (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
             (AVRegularity.covPolyQ Hc p ψ y)) x)) (4 * p + D - 1) Kc ρ
       (gfbEdgeCg ρ Hc Kc p D H BE) :=
@@ -687,11 +687,11 @@ theorem gfbAssemble {κ κ0 fa1 F1 cc CC X dg DC S : ℝ} (hκ : 0 ≤ κ) (hκ�
 theorem gfbDiag_le {ρ : ℝ} (hρ : 0 < ρ) (Kc D : ℕ) {BA : ℕ → ℕ → ℝ}
     (hB : ∀ d l, 0 ≤ BA d l) :
     gfbDiagConst ρ D Kc BA ≤ gfbDiagCoef Kc D *
-      ∑ d : Finset.Icc 2 D, fbMulConst ρ (BA d.1) Kc / ρ ^ (d.1 - 2) := by
+      ∑ d : Finset.Icc 2 D, fbMulConst ρ (BA d.val) Kc / ρ ^ (d.val - 2) := by
   unfold gfbDiagConst
   rw [Finset.mul_sum]
-  exact Finset.sum_le_sum fun d _ => gfbDiagTerm hρ Kc D d.1 (Finset.mem_Icc.mp d.2).1
-    (Finset.mem_Icc.mp d.2).2 (fun l _ => hB _ l)
+  exact Finset.sum_le_sum fun d _ => gfbDiagTerm hρ Kc D d.val (Finset.mem_Icc.mp d.property).1
+    (Finset.mem_Icc.mp d.property).2 (fun l _ => hB _ l)
 
 /-- One edge term. -/
 theorem gfbEdgeTerm {ρ : ℝ} (hρ : 0 < ρ) (Kc D d : ℕ) (hd2 : 2 ≤ d) (hdD : d ≤ D)
@@ -721,13 +721,14 @@ theorem gfbEdgeTerm {ρ : ℝ} (hρ : 0 < ρ) (Kc D d : ℕ) (hd2 : 2 ≤ d) (hd
 theorem gfbEdge_le {ρ : ℝ} (hρ : 0 < ρ) (Kc D H : ℕ) {BE : ℕ → ℕ → ℕ → ℝ}
     (hB : ∀ r d l, 0 ≤ BE r d l) :
     gfbEdgeConst ρ D H Kc BE ≤ gfbEdgeCoef Kc D *
-      ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, fbMulConst ρ (BE r d.1) Kc / ρ ^ (d.1 - 2) := by
+      ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
+        fbMulConst ρ (BE r d.val) Kc / ρ ^ (d.val - 2) := by
   unfold gfbEdgeConst
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun r _ => ?_
   rw [Finset.mul_sum]
-  exact Finset.sum_le_sum fun d _ => gfbEdgeTerm hρ Kc D d.1 (Finset.mem_Icc.mp d.2).1
-    (Finset.mem_Icc.mp d.2).2 (fun l _ => hB _ _ l)
+  exact Finset.sum_le_sum fun d _ => gfbEdgeTerm hρ Kc D d.val (Finset.mem_Icc.mp d.property).1
+    (Finset.mem_Icc.mp d.property).2 (fun l _ => hB _ _ l)
 
 /-- Scale bound (D) for the coarse flux gradient constant. -/
 theorem gfbCoarseCg_le {ρ : ℝ} (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M a B₀ lam : ℝ}
@@ -738,7 +739,8 @@ theorem gfbCoarseCg_le {ρ : ℝ} (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) �
       lam ^ ((1 : ℤ) - ((l + 1 : ℕ) : ℤ)))) (hBA : ∀ d l, 0 ≤ BA d l) :
     gfbCoarseCg ρ Hc M Kc p D Bb BA ≤ gfbD Kc D p * (M * a * B₀ +
       ∑ d : Finset.Icc 2 D,
-        (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) * BA d.1 l) / ρ ^ (d.1 - 2)) := by
+        (∑ l ∈ Finset.range (Kc + 1),
+          ρ ^ l / (l.factorial : ℝ) * BA d.val l) / ρ ^ (d.val - 2)) := by
   have hM0 : 0 ≤ M := (covBound_nonneg Hc).trans hM
   have hc0 := fbCovConst_nonneg hρ Hc Kc
   have hcle := gfbCovConst_le hρ Hc Kc hc4
@@ -746,14 +748,14 @@ theorem gfbCoarseCg_le {ρ : ℝ} (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) �
     rw [hBb l]; positivity
   have hcc0 := fbMulConst_nonneg hρ.le (commBound_nonneg hM0 hBb0)
   have hcc := gfbComm_le hρ hM0 ha hB0 hlam hu hBb Kc
-  have hdg0 := gfbDiagConst_nonneg (D := D) (Kc := Kc) hρ (fun d l _ => hBA d.1 l)
+  have hdg0 := gfbDiagConst_nonneg (D := D) (Kc := Kc) hρ (fun d l _ => hBA d.val l)
   have hdg := gfbDiag_le hρ Kc D hBA
   have hkap := covPolyConst_nonneg hρ Hc p Kc
   have hX : 0 ≤ M * a * B₀ := by
     have : 0 ≤ B₀ := zero_le_one.trans hB0
     positivity
-  have hS : 0 ≤ ∑ d : Finset.Icc 2 D, fbMulConst ρ (BA d.1) Kc / ρ ^ (d.1 - 2) :=
-    Finset.sum_nonneg fun d _ => div_nonneg (fbMulConst_nonneg hρ.le (fun l _ => hBA d.1 l))
+  have hS : 0 ≤ ∑ d : Finset.Icc 2 D, fbMulConst ρ (BA d.val) Kc / ρ ^ (d.val - 2) :=
+    Finset.sum_nonneg fun d _ => div_nonneg (fbMulConst_nonneg hρ.le (fun l _ => hBA d.val l))
       (by positivity)
   have hfa := gfbFluxA_mono hc0 hcle p
   have hmain := gfbAssemble (κ := covPolyConst (fbCovConst ρ Hc Kc) p)
@@ -761,7 +763,7 @@ theorem gfbCoarseCg_le {ρ : ℝ} (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) �
     (F1 := fluxConstA (4 * (Kc : ℝ) ^ 2) 1 p) (cc := fbMulConst ρ (commBound M Bb) Kc)
     (CC := gfbCommCoef Kc) (X := M * a * B₀) (dg := gfbDiagConst ρ D Kc BA)
     (DC := gfbDiagCoef Kc D)
-    (S := ∑ d : Finset.Icc 2 D, fbMulConst ρ (BA d.1) Kc / ρ ^ (d.1 - 2)) hkap
+    (S := ∑ d : Finset.Icc 2 D, fbMulConst ρ (BA d.val) Kc / ρ ^ (d.val - 2)) hkap
     (gfbCovPoly_mono hc0 hcle p) (gfbFluxA_nonneg hc0 p) hfa hcc hdg0 hdg
     (gfbCommCoef_nonneg Kc) (gfbDiagCoef_nonneg Kc D) hX hS
   rw [gfbCoarseCg_eq]
@@ -775,22 +777,22 @@ theorem gfbEdgeCg_le {ρ : ℝ} (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ)
     (hc4 : covBound Hc ≤ 4 * ρ ^ 2) {BE : ℕ → ℕ → ℕ → ℝ} (hBE : ∀ r d l, 0 ≤ BE r d l) :
     gfbEdgeCg ρ Hc Kc p D H BE ≤ gfbE Kc D H p *
       ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-        (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) * BE r d.1 l) /
-          ρ ^ (d.1 - 2) := by
+        (∑ l ∈ Finset.range (Kc + 1), ρ ^ l / (l.factorial : ℝ) * BE r d.val l) /
+          ρ ^ (d.val - 2) := by
   have hc0 := fbCovConst_nonneg hρ Hc Kc
   have hcle := gfbCovConst_le hρ Hc Kc hc4
   have hkap := covPolyConst_nonneg hρ Hc p Kc
   have hk1 := gfbCovPoly_mono hc0 hcle p
   have hk0 := gfbKap_nonneg Kc p
-  have he0 := gfbEdgeConst_nonneg (D := D) (Kc := Kc) (H := H) hρ (fun r d l _ => hBE r d.1 l)
+  have he0 := gfbEdgeConst_nonneg (D := D) (Kc := Kc) (H := H) hρ (fun r d l _ => hBE r d.val l)
   have he := gfbEdge_le hρ Kc D H hBE
   have hS : 0 ≤ ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-      fbMulConst ρ (BE r d.1) Kc / ρ ^ (d.1 - 2) :=
+      fbMulConst ρ (BE r d.val) Kc / ρ ^ (d.val - 2) :=
     Finset.sum_nonneg fun r _ => Finset.sum_nonneg fun d _ =>
-      div_nonneg (fbMulConst_nonneg hρ.le (fun l _ => hBE r d.1 l)) (by positivity)
+      div_nonneg (fbMulConst_nonneg hρ.le (fun l _ => hBE r d.val l)) (by positivity)
   have h1 : edgeFluxPairConst (fbCovConst ρ Hc Kc) p (gfbEdgeConst ρ D H Kc BE) ≤
       gfbKap Kc p * ((gfbEdgeCoef Kc D * (∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, fbMulConst ρ
-        (BE r d.1) Kc / ρ ^ (d.1 - 2))) * gfbKap Kc p) := by
+        (BE r d.val) Kc / ρ ^ (d.val - 2))) * gfbKap Kc p) := by
     unfold edgeFluxPairConst
     exact mul_le_mul hk1 (mul_le_mul he hk1 hkap (mul_nonneg (gfbEdgeCoef_nonneg Kc D) hS))
       (mul_nonneg he0 hkap) hk0

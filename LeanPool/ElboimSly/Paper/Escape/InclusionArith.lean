@@ -25,7 +25,7 @@ lemma log_le_of_div_four_hundred {n : ℝ} (hn : 400 ≤ n) : Real.log n ≤ 5 +
   have h400 : Real.log 400 ≤ 6 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
     have h := Real.exp_one_gt_d9
-    have : Real.exp 6 = (Real.exp 1) ^ 6 := by rw [← Real.exp_nat_mul]; norm_num
+    have : Real.exp 6 = (Real.exp 1) ^ 6 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [this]
     have h2 : (2.7182818283 : ℝ) ^ 6 ≤ (Real.exp 1) ^ 6 := pow_le_pow_left₀ (by norm_num) h.le 6
     linarith only [h2]
@@ -44,7 +44,7 @@ lemma log_thirtysix_le : Real.log 36 ≤ 4 := by
   rw [Real.log_le_iff_le_exp (by norm_num)]
   have h := Real.exp_one_gt_d9
   have h2 : (2.7182818283 : ℝ) ^ 4 ≤ (Real.exp 1) ^ 4 := pow_le_pow_left₀ (by norm_num) h.le 4
-  have : Real.exp 4 = (Real.exp 1) ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+  have : Real.exp 4 = (Real.exp 1) ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [this]
   linarith only [h2]
 

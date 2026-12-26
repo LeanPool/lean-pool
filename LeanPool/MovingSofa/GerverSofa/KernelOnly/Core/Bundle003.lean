@@ -80,8 +80,8 @@ def pointHull (a b : RatInterval × RatInterval) : RatInterval × RatInterval :=
 /-- Exact interval enclosure of one physical time cell. -/
 def cellTimeInterval (i : Cell) : RatInterval :=
   intervalHull
-    (ExactReplay.scale (nodeCoeff i.1) ExactReplay.piI)
-    (ExactReplay.scale (nodeCoeff (i.1 + 1)) ExactReplay.piI)
+    (ExactReplay.scale (nodeCoeff i.val) ExactReplay.piI)
+    (ExactReplay.scale (nodeCoeff (i.val + 1)) ExactReplay.piI)
 
 /-- Exact interval evaluation of one path phase on one complete mesh cell. -/
 def cellPieceInterval (j : Nat) (i : Cell) : RatInterval × RatInterval :=
@@ -153,14 +153,14 @@ def cellPieceInterval (j : Nat) (i : Cell) : RatInterval × RatInterval :=
 /-- The path enclosure for a cell.  Four cells contain a switching angle and
 therefore take the hull of the two adjacent analytic phases. -/
 def cellPathInterval (i : Cell) : RatInterval × RatInterval :=
-  if i.1 = 0 then cellPieceInterval 1 i
-  else if i.1 = 1 then pointHull (cellPieceInterval 1 i) (cellPieceInterval 2 i)
-  else if i.1 ≤ 26 then cellPieceInterval 2 i
-  else if i.1 = 27 then pointHull (cellPieceInterval 2 i) (cellPieceInterval 3 i)
-  else if i.1 ≤ 35 then cellPieceInterval 3 i
-  else if i.1 = 36 then pointHull (cellPieceInterval 3 i) (cellPieceInterval 4 i)
-  else if i.1 ≤ 61 then cellPieceInterval 4 i
-  else if i.1 = 62 then pointHull (cellPieceInterval 4 i) (cellPieceInterval 5 i)
+  if i.val = 0 then cellPieceInterval 1 i
+  else if i.val = 1 then pointHull (cellPieceInterval 1 i) (cellPieceInterval 2 i)
+  else if i.val ≤ 26 then cellPieceInterval 2 i
+  else if i.val = 27 then pointHull (cellPieceInterval 2 i) (cellPieceInterval 3 i)
+  else if i.val ≤ 35 then cellPieceInterval 3 i
+  else if i.val = 36 then pointHull (cellPieceInterval 3 i) (cellPieceInterval 4 i)
+  else if i.val ≤ 61 then cellPieceInterval 4 i
+  else if i.val = 62 then pointHull (cellPieceInterval 4 i) (cellPieceInterval 5 i)
   else cellPieceInterval 5 i
 
 /-- Exact interval image of `Gu` on one product cell. -/

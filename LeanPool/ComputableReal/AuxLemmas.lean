@@ -82,7 +82,7 @@ end Real
 theorem cauchy_real_mk (x : CauSeq ℚ abs) : ∀ ε > 0, ∃ i, ∀ j ≥ i, |x j - Real.mk x| < ε := by
   intro ε hε
   obtain ⟨q, hq, hq'⟩ := exists_rat_btwn hε
-  obtain ⟨i, hi⟩ := x.2.cauchy₂ (by simpa using hq)
+  obtain ⟨i, hi⟩ := x.property.cauchy₂ (by simpa using hq)
   simp_rw [abs_sub_comm]
   refine ⟨i, fun j hj ↦ lt_of_le_of_lt (Real.mk_near_of_forall_near ⟨i, fun k hk ↦ ?_⟩) hq'⟩
   exact_mod_cast (hi k hk j hj).le

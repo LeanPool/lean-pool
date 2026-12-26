@@ -80,7 +80,7 @@ def flat : NeighborhoodSystem ℕ :=
 theorem flat_empty_not_mem : ¬ flat.mem (∅ : Set ℕ) := by
   rintro (h | ⟨n, h⟩)
   · exact Set.empty_ne_univ h
-  · exact absurd h.symm (Set.singleton_ne_empty n)
+  · exact absurd h.symm (Set.singleton_nonempty n)
 
 /-- The atom `↑{n}` (a finite element). -/
 theorem flat_mem_singleton (n : ℕ) : flat.mem {n} := Or.inr ⟨n, rfl⟩
@@ -173,7 +173,7 @@ theorem stemNOD : NestedOrDisjoint stemMem := by
     intro m
     by_cases h : m = 0 ∨ m = 1
     · simp_all only [Set.singleton_subset_iff, Set.mem_insert_iff, Set.mem_singleton_iff,
-      Set.inter_singleton_of_mem, Set.singleton_ne_empty, or_false]
+      Set.inter_singleton_of_mem, Set.singleton_nonempty, or_false]
     · simp_all only [not_or, Set.singleton_subset_iff, Set.mem_insert_iff,
       Set.mem_singleton_iff, or_self, not_false_eq_true, Set.inter_singleton_of_notMem, or_true]
   rintro X Y (rfl | rfl | ⟨n, rfl⟩) (rfl | rfl | ⟨m, rfl⟩)

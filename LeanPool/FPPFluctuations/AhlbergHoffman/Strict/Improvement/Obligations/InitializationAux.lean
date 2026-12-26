@@ -75,20 +75,20 @@ theorem one_le_natAbs_add {d : Plane} (hd : d ≠ 0) {n : ℕ+} {m : ℕ} (hm : 
 norm.
 -/
 theorem h_eq_of_cone (f : FlatFace μ) {x : Plane} {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
-    (hx : x = α • f.a + β • f.b) : f.h x = μ.1 x := by
+    (hx : x = α • f.a + β • f.b) : f.h x = μ.val x := by
   have ha : f.h f.a = 1 := by
-    have : f.a ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+    have : f.a ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
       rw [f.contact_eq]; exact left_mem_segment ℝ _ _
     exact this.2
   have hb : f.h f.b = 1 := by
-    have : f.b ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+    have : f.b ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
       rw [f.contact_eq]; exact right_mem_segment ℝ _ _
     exact this.2
   have h1 : f.h x = α + β := by
     rw [hx, map_add, map_smul, map_smul, ha, hb]; simp
-  have h2 : μ.1 x ≤ α + β := by
-    calc μ.1 x = μ.1 (α • f.a + β • f.b) := by rw [hx]
-      _ ≤ μ.1 (α • f.a) + μ.1 (β • f.b) := map_add_le_add _ _ _
+  have h2 : μ.val x ≤ α + β := by
+    calc μ.val x = μ.val (α • f.a + β • f.b) := by rw [hx]
+      _ ≤ μ.val (α • f.a) + μ.val (β • f.b) := map_add_le_add _ _ _
       _ = α + β := by
         rw [map_smul_eq_mul, map_smul_eq_mul, f.norm_a, f.norm_b, Real.norm_eq_abs,
           Real.norm_eq_abs,
@@ -119,11 +119,11 @@ theorem directionB_cone (g : RoadGeometry f) :
   rw [h₀, h₁]
   module
 
-theorem h_directionA (g : RoadGeometry f) : f.h (directionA g) = μ.1 (directionA g) := by
+theorem h_directionA (g : RoadGeometry f) : f.h (directionA g) = μ.val (directionA g) := by
   obtain ⟨α, β, hα, hβ, h⟩ := directionA_cone g
   exact h_eq_of_cone f hα hβ h
 
-theorem h_directionB (g : RoadGeometry f) : f.h (directionB g) = μ.1 (directionB g) := by
+theorem h_directionB (g : RoadGeometry f) : f.h (directionB g) = μ.val (directionB g) := by
   obtain ⟨α, β, hα, hβ, h⟩ := directionB_cone g
   exact h_eq_of_cone f hα hβ h
 
@@ -149,7 +149,7 @@ theorem directionB_ne_zero (g : RoadGeometry f) : directionB g ≠ 0 := by
 
 /-- `sup { max 0 (g z - μ z) : |z|₁ ≤ L n }`, the paper's `f(n) - 1` up to the positive part. -/
 noncomputable def ballGap (gm : ℤ × ℤ → ℝ) (μ : PlaneNorm) (L : ℝ) (n : ℕ+) : ℝ :=
-  ⨆ z : {z : ℤ × ℤ // latticeL1 z ≤ L * (n : ℝ)}, max 0 (gm z.1 - μ.1 (toPlane z.1))
+  ⨆ z : {z : ℤ × ℤ // latticeL1 z ≤ L * (n : ℝ)}, max 0 (gm z.val - μ.val (toPlane z.val))
 
 theorem ballGap_nonneg (gm : ℤ × ℤ → ℝ) (μ : PlaneNorm) (L : ℝ) (n : ℕ+) :
     0 ≤ ballGap gm μ L n :=
@@ -158,34 +158,34 @@ theorem ballGap_nonneg (gm : ℤ × ℤ → ℝ) (μ : PlaneNorm) (L : ℝ) (n :
 theorem ballGap_bddAbove (gm : ℤ × ℤ → ℝ) (μ : PlaneNorm) {w : ℝ} (hw : 0 ≤ w)
     (hlip : ∀ z, gm z ≤ w * latticeL1 z) (L : ℝ) (n : ℕ+) :
     BddAbove (Set.range fun z : {z : ℤ × ℤ // latticeL1 z ≤ L * (n : ℝ)} =>
-      max 0 (gm z.1 - μ.1 (toPlane z.1))) := by
+      max 0 (gm z.val - μ.val (toPlane z.val))) := by
   refine ⟨w * (L * (n : ℝ)), ?_⟩
   rintro _ ⟨z, rfl⟩
-  have h1 : w * latticeL1 z.1 ≤ w * (L * (n : ℝ)) := mul_le_mul_of_nonneg_left z.2 hw
-  have h0 : 0 ≤ w * latticeL1 z.1 := mul_nonneg hw (latticeL1_nonneg _)
+  have h1 : w * latticeL1 z.val ≤ w * (L * (n : ℝ)) := mul_le_mul_of_nonneg_left z.property hw
+  have h0 : 0 ≤ w * latticeL1 z.val := mul_nonneg hw (latticeL1_nonneg _)
   refine max_le (h0.trans h1) ?_
-  have := apply_nonneg μ.1 (toPlane z.1)
-  linarith [hlip z.1]
+  have := apply_nonneg μ.val (toPlane z.val)
+  linarith [hlip z.val]
 
 theorem le_ballGap {gm : ℤ × ℤ → ℝ} {w : ℝ} (hw : 0 ≤ w) (hlip : ∀ z, gm z ≤ w * latticeL1 z)
     (L : ℝ) (n : ℕ+) {z : ℤ × ℤ} (hz : latticeL1 z ≤ L * (n : ℝ)) :
-    gm z - μ.1 (toPlane z) ≤ ballGap gm μ L n :=
+    gm z - μ.val (toPlane z) ≤ ballGap gm μ L n :=
   (le_max_right _ _).trans (le_ciSup (ballGap_bddAbove gm μ hw hlip L n) (⟨z, hz⟩ :
     {z : ℤ × ℤ // latticeL1 z ≤ L * (n : ℝ)}))
 
 theorem ballGap_mono {gm : ℤ × ℤ → ℝ} {w : ℝ} (hw : 0 ≤ w) (hlip : ∀ z, gm z ≤ w * latticeL1 z)
     {L : ℝ} (hL : 0 ≤ L) {n n' : ℕ+} (hnn : n ≤ n') : ballGap gm μ L n ≤ ballGap gm μ L n' := by
   refine Real.iSup_le (fun z => ?_) (ballGap_nonneg gm μ L n')
-  have hz' : latticeL1 z.1 ≤ L * (n' : ℝ) := by
-    refine z.2.trans (mul_le_mul_of_nonneg_left ?_ hL)
+  have hz' : latticeL1 z.val ≤ L * (n' : ℝ) := by
+    refine z.property.trans (mul_le_mul_of_nonneg_left ?_ hL)
     exact_mod_cast PNat.coe_le_coe _ _ |>.2 hnn
-  exact le_ciSup (ballGap_bddAbove gm μ hw hlip L n') (⟨z.1, hz'⟩ :
+  exact le_ciSup (ballGap_bddAbove gm μ hw hlip L n') (⟨z.val, hz'⟩ :
     {z : ℤ × ℤ // latticeL1 z ≤ L * (n' : ℝ)})
 
 theorem ballGap_le {gm : ℤ × ℤ → ℝ} {L ε : ℝ} (hε : 0 ≤ ε) {n : ℕ+}
-    (h : ∀ z : ℤ × ℤ, latticeL1 z ≤ L * (n : ℝ) → |gm z - μ.1 (toPlane z)| ≤ ε * (n : ℝ)) :
+    (h : ∀ z : ℤ × ℤ, latticeL1 z ≤ L * (n : ℝ) → |gm z - μ.val (toPlane z)| ≤ ε * (n : ℝ)) :
     ballGap gm μ L n ≤ ε * (n : ℝ) :=
-  Real.iSup_le (fun z => max_le (by positivity) ((le_abs_self _).trans (h z.1 z.2)))
+  Real.iSup_le (fun z => max_le (by positivity) ((le_abs_self _).trans (h z.val z.property)))
     (by positivity)
 
 /-! ### One patch period -/
@@ -194,7 +194,7 @@ theorem ballGap_le {gm : ℤ × ℤ → ℝ} {L ε : ℝ} (hε : 0 ≤ ε) {n : 
 mean at most
 `m (C + ballGap n) + |h d|`. -/
 theorem side_bound {gm : ℤ × ℤ → ℝ} {w : ℝ} (hw : 0 ≤ w) (hlip : ∀ z, gm z ≤ w * latticeL1 z)
-    {L : ℝ} {d : Plane} (hd : f.h d = μ.1 d) (hdL : planeL1 d ≤ L)
+    {L : ℝ} {d : Plane} (hd : f.h d = μ.val d) (hdL : planeL1 d ≤ L)
     {n : ℕ+} {m : ℕ} (hm : 1 ≤ m) {z : ℤ × ℤ} (hz : toPlane z = ((n : ℝ) / m) • d)
     {Cc pm : ℝ} (hpm : pm ≤ m * (Cc + (gm z - tilt n * f.h (toPlane z)))) :
     pm ≤ m * (Cc + ballGap gm μ L n) + |f.h d| := by
@@ -212,11 +212,11 @@ theorem side_bound {gm : ℤ × ℤ → ℝ} {w : ℝ} (hw : 0 ≤ w) (hlip : �
       _ = L * n := mul_comm _ _
   have hg := le_ballGap (μ := μ) hw hlip L n hlat
   have hhz : f.h (toPlane z) = (n / m) * f.h d := by rw [hz, map_smul, smul_eq_mul]
-  have hμz : μ.1 (toPlane z) = (n / m) * μ.1 d := by
+  have hμz : μ.val (toPlane z) = (n / m) * μ.val d := by
     rw [hz, map_smul_eq_mul, Real.norm_eq_abs, abs_of_nonneg hc0]
-  have hhμ : f.h (toPlane z) = μ.1 (toPlane z) := by rw [hhz, hμz, hd]
+  have hhμ : f.h (toPlane z) = μ.val (toPlane z) := by rw [hhz, hμz, hd]
   have e1 : gm z - tilt n * f.h (toPlane z) =
-      (gm z - μ.1 (toPlane z)) + f.h (toPlane z) * (1 - tilt n) := by rw [← hhμ]; ring
+      (gm z - μ.val (toPlane z)) + f.h (toPlane z) * (1 - tilt n) := by rw [← hhμ]; ring
   have key : (m : ℝ) * (f.h (toPlane z) * (1 - tilt n)) = f.h d / (2 * n) := by
     rw [hhz, tilt]
     field_simp
@@ -226,7 +226,7 @@ theorem side_bound {gm : ℤ × ℤ → ℝ} {w : ℝ} (hw : 0 ≤ w) (hlip : �
           div_le_div_of_nonneg_right (le_abs_self _) (by positivity)
       _ ≤ |f.h d| := div_le_self (abs_nonneg _) (by linarith)
   calc pm ≤ m * (Cc + (gm z - tilt n * f.h (toPlane z))) := hpm
-    _ = m * (Cc + (gm z - μ.1 (toPlane z))) + m * (f.h (toPlane z) * (1 - tilt n)) := by
+    _ = m * (Cc + (gm z - μ.val (toPlane z))) + m * (f.h (toPlane z) * (1 - tilt n)) := by
         rw [e1]; ring
     _ ≤ m * (Cc + ballGap gm μ L n) + |f.h d| := by
         have := mul_le_mul_of_nonneg_left (add_le_add_right hg Cc) hm0.le
@@ -241,7 +241,7 @@ roads.
 theorem assemble {P : Measure Config} [IsProbabilityMeasure P] (g : RoadGeometry f)
     (gm : ℤ × ℤ → ℝ) (w : ℝ) (hw : 0 ≤ w) (hlip : ∀ z, gm z ≤ w * latticeL1 z)
     (hunif : ∀ C ε : ℝ, 0 < C → 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ z : ℤ × ℤ,
-      latticeL1 z ≤ C * n → |gm z - μ.1 (toPlane z)| ≤ ε * n)
+      latticeL1 z ≤ C * n → |gm z - μ.val (toPlane z)| ≤ ε * n)
     (Cc : ℝ) (hCc : 0 ≤ Cc) (m : ℕ) (hm : 1 ≤ m) (q : ℕ+)
     (hq : ∀ n : ℕ+, (q : ℕ) ∣ (n : ℕ) → ∃ π : RoadPair P g n, ∃ zA zB : ℤ × ℤ,
       toPlane zA = ((n : ℝ) / m) • directionA g ∧ toPlane zB = ((n : ℝ) / m) • directionB g ∧

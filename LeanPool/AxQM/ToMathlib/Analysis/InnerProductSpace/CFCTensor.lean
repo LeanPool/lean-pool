@@ -12,7 +12,7 @@ public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.CFC
 public import LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.TensorPower
 public import LeanPool.AxQM.ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.GeometricMean
 public import LeanPool.AxQM.ToMathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
-public import TauCeti.Analysis.InnerProductSpace.CourantFischer
+public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 
 /-!
 # CFC functions distribute over the tensor product (log, sqrt, conjSqrt, geometric mean)
@@ -44,6 +44,13 @@ invertibility (`isUnit_mapL`), and ring-inverse (`ringInverse_mapL`).
 @[expose] public section
 
 open scoped InnerProductSpace TensorProduct
+
+/-- Specialize the real continuous functional calculus to finite-dimensional tensor spaces. -/
+instance TensorProduct.instContinuousFunctionalCalculus_isSelfAdjoint {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] :
+    ContinuousFunctionalCalculus ℝ (E ⊗[ℂ] F →L[ℂ] E ⊗[ℂ] F) IsSelfAdjoint :=
+  IsSelfAdjoint.instContinuousFunctionalCalculus (A := (E ⊗[ℂ] F →L[ℂ] E ⊗[ℂ] F))
 
 /-! ### CLM-level self-adjointness of `TensorProduct.mapL` -/
 
@@ -103,7 +110,7 @@ theorem cfc_log_tensorMap
     rw [← ContinuousLinearMap.coe_coe, TensorProduct.toLinearMap_mapL]
     exact LinearMap.IsSymmetric.tensorMap_apply_eigenvectorBasis_smul
       hA.isSymmetric hB.isSymmetric hdE hdF i j
-  rw [(hA.tensorMapL hB).cfc_log_apply_smul_of_apply_eq_smul (n := Module.finrank ℂ (E ⊗[ℂ] F)) rfl
+  erw [(hA.tensorMapL hB).cfc_log_apply_smul_of_apply_eq_smul (n := Module.finrank ℂ (E ⊗[ℂ] F)) rfl
       (fun k ↦ hev ▸ LinearMap.IsSymmetric.tensorMap_eigenvalues_pos
         hA.isSymmetric hB.isSymmetric hdE hdF rfl hA_pos hB_pos k) hmu,
     add_apply, TensorProduct.mapL_tmul, TensorProduct.mapL_tmul,
@@ -147,7 +154,7 @@ theorem cfc_rpow_const_tensorMap
     rw [← ContinuousLinearMap.coe_coe, TensorProduct.toLinearMap_mapL]
     exact LinearMap.IsSymmetric.tensorMap_apply_eigenvectorBasis_smul
       hA.isSymmetric hB.isSymmetric hdE hdF i j
-  rw [(hA.tensorMapL hB).cfc_rpow_const_apply_smul_of_apply_eq_smul
+  erw [(hA.tensorMapL hB).cfc_rpow_const_apply_smul_of_apply_eq_smul
       (n := Module.finrank ℂ (E ⊗[ℂ] F)) rfl
       (fun k ↦ hev ▸ LinearMap.IsSymmetric.tensorMap_eigenvalues_pos
         hA.isSymmetric hB.isSymmetric hdE hdF rfl hA_pos hB_pos k) y hmu,

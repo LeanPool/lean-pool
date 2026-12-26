@@ -44,7 +44,7 @@ omit [Fact (0 < β)] in
 theorem cycTreg_le {n : ℕ} (hn : 1 ≤ n) (h : cycWalk ν 0 0 ((n : ℝ) * β) = 0) :
     cycTreg ν ≤ ENNReal.ofReal ((n : ℝ) * β) :=
   iInf_le (fun k : {k : ℕ // 1 ≤ k ∧ cycWalk ν 0 0 ((k : ℝ) * β) = 0} =>
-    ENNReal.ofReal ((k.1 : ℝ) * β)) ⟨n, hn, h⟩
+    ENNReal.ofReal ((k.val : ℝ) * β)) ⟨n, hn, h⟩
 
 omit [Fact (0 < β)] in
 theorem cycTreg_lt_top_iff : cycTreg ν < ⊤ ↔ ∃ n : ℕ, 1 ≤ n ∧ cycWalk ν 0 0 ((n : ℝ) * β) = 0 := by
@@ -85,7 +85,7 @@ theorem exists_cycTreg_eq (h : cycTreg ν < ⊤) :
   obtain ⟨hn, h0⟩ := Nat.find_spec hex
   refine ⟨Nat.find hex, hn, h0, le_antisymm (cycTreg_le hn h0) ?_⟩
   refine le_iInf fun k => ENNReal.ofReal_le_ofReal ?_
-  exact mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.find_min' hex ⟨k.2.1, k.2.2⟩) hβ.le
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.find_min' hex ⟨k.property.1, k.property.2⟩) hβ.le
 
 /-- Closing (b). -/
 theorem cycWalk_add_treg (hν : Good ν) (h : cycTreg ν < ⊤) (s : ℝ) :

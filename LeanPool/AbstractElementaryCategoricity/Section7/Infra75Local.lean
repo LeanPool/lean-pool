@@ -102,10 +102,10 @@ theorem infra_75_forth_edge {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     sameGalois_vertex incl hincl incl₂ hincl₂ full full₂ hmatch
   let edgeIdx := Σ k : bIdx ⊕ ι, {j : S.Vertex // S.specified (full k).1 j}
   let edgeY : edgeIdx → Occurrence K S (W.asSystem hμ Y) :=
-    fun p => ⟨p.2.1, (W.asSystem hμ Y).edge p.2.2 (full p.1).2⟩
+    fun p => ⟨p.2.val, (W.asSystem hμ Y).edge p.2.property (full p.1).2⟩
   let edgeY₂ : edgeIdx → Occurrence K S (W.asSystem hμ Y₂) :=
-    fun p => ⟨p.2.1,
-      (W.asSystem hμ Y₂).edge (hvtx p.1 ▸ p.2.2) (full₂ p.1).2⟩
+    fun p => ⟨p.2.val,
+      (W.asSystem hμ Y₂).edge (hvtx p.1 ▸ p.2.property) (full₂ p.1).2⟩
   let φ : κ → edgeIdx := fun i =>
     ⟨Classical.choose (hedge i),
       ⟨Classical.choose (Classical.choose_spec (hedge i)),
@@ -149,10 +149,10 @@ theorem infra_75_back_edge {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     sameGalois_vertex incl hincl incl₂ hincl₂ full full₂ hmatch
   let edgeIdx := Σ k : bIdx ⊕ ι, {j : S.Vertex // S.specified (full k).1 j}
   let edgeY : edgeIdx → Occurrence K S (W.asSystem hμ Y) :=
-    fun p => ⟨p.2.1, (W.asSystem hμ Y).edge p.2.2 (full p.1).2⟩
+    fun p => ⟨p.2.val, (W.asSystem hμ Y).edge p.2.property (full p.1).2⟩
   let edgeY₂ : edgeIdx → Occurrence K S (W.asSystem hμ Y₂) :=
-    fun p => ⟨p.2.1,
-      (W.asSystem hμ Y₂).edge (hvtx p.1 ▸ p.2.2) (full₂ p.1).2⟩
+    fun p => ⟨p.2.val,
+      (W.asSystem hμ Y₂).edge (hvtx p.1 ▸ p.2.property) (full₂ p.1).2⟩
   let φ : κ → edgeIdx := fun i =>
     let k := Classical.choose (hedge i)
     let j := Classical.choose (Classical.choose_spec (hedge i))

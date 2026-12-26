@@ -76,7 +76,7 @@ theorem edge_dart_getElem_eq {x y : ℤ × ℤ} (γ : grid.Walk x y) {j : ℕ} (
     (u : ℤ × ℤ) (o : Bool)
     (hbond : (γ.getVert j = u ∧ γ.getVert (j + 1) = u + (cond o (0, 1) (1, 0) : ℤ × ℤ)) ∨
       (γ.getVert j = u + (cond o (0, 1) (1, 0) : ℤ × ℤ) ∧ γ.getVert (j + 1) = u)) :
-    (γ.darts[j]).edge = (cond o (vEdge u) (hEdge u)).1 := by
+    (γ.darts[j]).edge = (cond o (vEdge u) (hEdge u)).val := by
   rw [SimpleGraph.Walk.darts_getElem_eq_getVert]
   cases o <;>
   · rcases hbond with ⟨h1, h2⟩ | ⟨h1, h2⟩

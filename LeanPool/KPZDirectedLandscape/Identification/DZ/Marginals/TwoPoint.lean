@@ -45,7 +45,7 @@ open KPZDirectedLandscape
 rationals. -/
 theorem ciSup_rat_eq_of_isLUB {g : ℝ → ℝ} (hg : Continuous g) {a : ℝ} (ha : IsLUB (range g) a) :
     ⨆ q : ℚ, g q = a := by
-  refine IsLUB.ciSup_eq ⟨?_, fun b hb => ha.2 ?_⟩
+  refine IsLUB.iSup_eq ⟨?_, fun b hb => ha.2 ?_⟩
   · rintro _ ⟨q, rfl⟩
     exact ha.1 (mem_range_self _)
   · rintro _ ⟨x, rfl⟩

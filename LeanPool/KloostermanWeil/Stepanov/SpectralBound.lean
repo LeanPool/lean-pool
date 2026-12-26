@@ -36,7 +36,7 @@ abbrev CarlitzRootIndex (p : ℕ) :=
 noncomputable def normalizedCarlitzSquaredRoot
     (p : ℕ) [Fact p.Prime] (c : ZMod p)
     (x : CarlitzRootIndex p) : ℂ :=
-  let t := x.1.1 ^ 2 * c
+  let t := x.1.val ^ 2 * c
   let root := if x.2 then carlitzAlpha p t else carlitzBeta p t
   root ^ 2 / (p : ℂ)
 
@@ -74,8 +74,8 @@ theorem sum_normalizedCarlitzSquaredRoot_pow
     ∑ x : CarlitzRootIndex p,
         normalizedCarlitzSquaredRoot p c x ^ n =
       (∑ m : {m : ZMod p // m ≠ 0},
-        (carlitzAlpha p (m.1 ^ 2 * c) ^ (2 * n) +
-          carlitzBeta p (m.1 ^ 2 * c) ^ (2 * n))) /
+        (carlitzAlpha p (m.val ^ 2 * c) ^ (2 * n) +
+          carlitzBeta p (m.val ^ 2 * c) ^ (2 * n))) /
         (p : ℂ) ^ n := by
   rw [Fintype.sum_prod_type]
   simp only [normalizedCarlitzSquaredRoot, Fintype.sum_bool,
@@ -89,21 +89,21 @@ theorem rootPowerSum_eq_neg_errorAggregate_sub_one
     (p n : ℕ) [Fact p.Prime] (c : ZMod p) (hc : c ≠ 0)
     (hn : n ≠ 0) :
     (∑ m : {m : ZMod p // m ≠ 0},
-      (carlitzAlpha p (m.1 ^ 2 * c) ^ n +
-        carlitzBeta p (m.1 ^ 2 * c) ^ n)) =
+      (carlitzAlpha p (m.val ^ 2 * c) ^ n +
+        carlitzBeta p (m.val ^ 2 * c) ^ n)) =
       - errorAggregate p n c - 1 := by
   rw [errorAggregate_eq_Kext_sum p n c hn]
   have hs :
       (∑ m : {m : ZMod p // m ≠ 0},
         (let : NeZero n := ⟨hn⟩
-         Kext p n (m.1 ^ 2 * c))) =
+         Kext p n (m.val ^ 2 * c))) =
       ∑ m : {m : ZMod p // m ≠ 0},
-        -(carlitzAlpha p (m.1 ^ 2 * c) ^ n +
-          carlitzBeta p (m.1 ^ 2 * c) ^ n) := by
+        -(carlitzAlpha p (m.val ^ 2 * c) ^ n +
+          carlitzBeta p (m.val ^ 2 * c) ^ n) := by
     apply Finset.sum_congr rfl
     intro m hm
-    have ht : m.1 ^ 2 * c ≠ 0 :=
-      mul_ne_zero (pow_ne_zero 2 m.2) hc
+    have ht : m.val ^ 2 * c ≠ 0 :=
+      mul_ne_zero (pow_ne_zero 2 m.property) hc
     exact Kext_eq_neg_root_power_sum_pos p n ht hn
   rw [hs]
   rw [Finset.sum_neg_distrib]
@@ -136,8 +136,8 @@ theorem normalizedCarlitzSquaredRoot_powerSum_eventually
   let card := (hyperellipticAffinePointFinset
     (kloostermanCurvePolynomial p (2 * n) c)).card
   let S : ℂ := ∑ m : {m : ZMod p // m ≠ 0},
-    (carlitzAlpha p (m.1 ^ 2 * c) ^ (2 * n) +
-      carlitzBeta p (m.1 ^ 2 * c) ^ (2 * n))
+    (carlitzAlpha p (m.val ^ 2 * c) ^ (2 * n) +
+      carlitzBeta p (m.val ^ 2 * c) ^ (2 * n))
   have hS : S = (q : ℂ) - (card : ℂ) - 1 := by
     have hroot :=
       rootPowerSum_eq_neg_errorAggregate_sub_one p (2 * n) c hc (by omega)
@@ -199,10 +199,10 @@ theorem carlitzAlpha_norm_sq_le_prime
     (p : ℕ) [Fact p.Prime] (hpodd : Odd p)
     (c : ZMod p) (hc : c ≠ 0)
     (m : {m : ZMod p // m ≠ 0}) :
-    ‖carlitzAlpha p (m.1 ^ 2 * c)‖ ^ 2 ≤ p := by
+    ‖carlitzAlpha p (m.val ^ 2 * c)‖ ^ 2 ≤ p := by
   have h := normalizedCarlitzSquaredRoot_norm_le_one
     p hpodd c hc (m, true)
-  change ‖carlitzAlpha p (m.1 ^ 2 * c) ^ 2 / (p : ℂ)‖ ≤ 1 at h
+  change ‖carlitzAlpha p (m.val ^ 2 * c) ^ 2 / (p : ℂ)‖ ≤ 1 at h
   rw [norm_div, norm_pow, Complex.norm_natCast] at h
   exact (div_le_one (by exact_mod_cast
     (show 0 < p from (show p.Prime from Fact.out).pos))).mp h
@@ -211,10 +211,10 @@ theorem carlitzBeta_norm_sq_le_prime
     (p : ℕ) [Fact p.Prime] (hpodd : Odd p)
     (c : ZMod p) (hc : c ≠ 0)
     (m : {m : ZMod p // m ≠ 0}) :
-    ‖carlitzBeta p (m.1 ^ 2 * c)‖ ^ 2 ≤ p := by
+    ‖carlitzBeta p (m.val ^ 2 * c)‖ ^ 2 ≤ p := by
   have h := normalizedCarlitzSquaredRoot_norm_le_one
     p hpodd c hc (m, false)
-  change ‖carlitzBeta p (m.1 ^ 2 * c) ^ 2 / (p : ℂ)‖ ≤ 1 at h
+  change ‖carlitzBeta p (m.val ^ 2 * c) ^ 2 / (p : ℂ)‖ ≤ 1 at h
   rw [norm_div, norm_pow, Complex.norm_natCast] at h
   exact (div_le_one (by exact_mod_cast
     (show 0 < p from (show p.Prime from Fact.out).pos))).mp h

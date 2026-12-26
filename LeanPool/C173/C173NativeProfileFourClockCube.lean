@@ -30,7 +30,7 @@ theorem nativeProfile_four_force_clock_map_cube (H : ℝ≥0) :
   let μ := (volume : Measure ℝ).comap (Subtype.val : Horizon (H : ℝ) → ℝ)
   let ν := (volume : Measure ℝ).restrict (Set.Icc 0 (H : ℝ))
   have hOne : MeasurePreserving (Subtype.val : Horizon (H : ℝ) → ℝ) μ ν :=
-    ⟨measurable_subtype_coe, map_comap_subtype_coe measurableSet_Icc (volume : Measure ℝ)⟩
+    ⟨measurable_subtypeVal, map_comap_subtypeVal measurableSet_Icc (volume : Measure ℝ)⟩
   have hPi : MeasurePreserving (fun t : Fin 4 → Horizon (H : ℝ) ↦ fun i ↦ (t i : ℝ))
       (Measure.pi fun _ : Fin 4 ↦ μ) (Measure.pi fun _ : Fin 4 ↦ ν) :=
     measurePreserving_pi _ (fun _ : Fin 4 ↦ ν) (fun _ ↦ hOne)
@@ -49,7 +49,7 @@ theorem nativeProfile_four_force_clock_integral_real (H : ℝ≥0)
   classical
   have hM : Measurable (fun t : Fin 4 → Horizon (H : ℝ) ↦ fun i ↦ (t i : ℝ)) :=
     Measurable.of_eval (fun i ↦
-      (measurable_subtype_coe : Measurable (Subtype.val : Horizon (H : ℝ) → ℝ)).comp
+      (measurable_subtypeVal : Measurable (Subtype.val : Horizon (H : ℝ) → ℝ)).comp
         (measurable_pi_apply i))
   rw [← integral_map hM.aemeasurable hF.aestronglyMeasurable,
     nativeProfile_four_force_clock_map_cube]

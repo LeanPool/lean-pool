@@ -131,7 +131,7 @@ private theorem integral_harmonicMehler_axis_pair {ω t : ℝ} (hω : 0 < ω) (h
     have hExp : exp (-ω * t / 2 - ω * x ^ 2 / 2) * q ^ n =
         exp (-t * ((n : ℝ) + 1 / 2) * ω) * exp (-ω / 2 * x ^ 2) := by
       dsimp only [q, Mehler.drift]
-      rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
       congr 1
       ring
     have hCancel : σ * C * Real.sqrt (2 * π) = exp (-ω * t / 2 - ω * x ^ 2 / 2) := by

@@ -35,6 +35,25 @@ variable {E F : Type*}
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
 
+private theorem contMDiff_fixedFiberEquiv
+    {V F H X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace H] [TopologicalSpace X] [ChartedSpace H X]
+    (I : ModelWithCorners ℝ V H)
+    {E : X → Type*} [∀ x, AddCommGroup (E x)] [∀ x, Module ℝ (E x)]
+    [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace F E)]
+    [FiberBundle F E] [VectorBundle ℝ F E] [ContMDiffVectorBundle ∞ F E I]
+    (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
+    (x : X) (hx : x ∈ e.baseSet) :
+    ContMDiff 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) ∞
+      (fun w : F ↦ (⟨x, (e.continuousLinearEquivAt ℝ x hx).symm w⟩ : TotalSpace F E)) := by
+  intro w
+  have hpair : ContMDiffAt 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) ∞ (fun z : F ↦ (x, z)) w :=
+    contMDiffAt_const.prodMk contMDiffAt_id
+  have hsym := (e.contMDiffAt_symm (e.mem_target.mpr hx)).comp w hpair
+  exact hsym.congr_of_eventuallyEq (Filter.Eventually.of_forall fun z ↦
+    (e.symm_apply_eq_mk_continuousLinearEquivAt_symm (R := ℝ) x hx z).symm)
+
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
 /-- The same parameter-preserving normalized tube restricts to the original slice normal. -/
 theorem exists_tubularNeighborhood_parameterSlice
@@ -87,7 +106,7 @@ theorem exists_tubularNeighborhood_parameterSlice
     exact ⟨inc.contMDiff.contMDiffAt.comp z (Bundle.contMDiffAt_proj νf),
       (Bundle.contMDiffAt_totalSpace_iff.mp (hes z)).2⟩
   have hT : ContMDiff (𝓘(ℝ, ℝ × E).prod 𝓘(ℝ, Vg)) 𝓘(ℝ, ℝ × F) ∞
-      (T.totalMap g hg) := contMDiff_subtype_val.comp T.diffeomorph.contMDiff
+      (T.totalMap g hg) := contMDiff_subtypeVal.comp T.diffeomorph.contMDiff
   let τ (z : NBf) : N := (T.totalMap g hg (L z)).2
   have hτ : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, Vf)) 𝓘(ℝ, F) ∞ τ := by
     have h : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, Vf))
@@ -108,7 +127,7 @@ theorem exists_tubularNeighborhood_parameterSlice
     apply (ContMDiff.subtypeVal_comp_iff T.target a).mp
     have h : ContMDiff 𝓘(ℝ, F) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
         (fun y : U ↦ (t, y.val)) :=
-      contMDiff_const.prodMk (contMDiff_subtype_val (I := 𝓘(ℝ, F)) (U := U))
+      contMDiff_const.prodMk (contMDiff_subtypeVal (I := 𝓘(ℝ, F)) (U := U))
     simpa only [modelWithCornersSelf_prod] using! h
   let w (y : U) : NBg := T.diffeomorph.symm (a y)
   have hw : ContMDiff 𝓘(ℝ, F) (𝓘(ℝ, ℝ × E).prod 𝓘(ℝ, Vg)) ∞ w :=
@@ -186,28 +205,11 @@ theorem exists_tubularNeighborhood_parameterSlice
   let γ (u : Vg) : ℝ × N := T.totalMap g hg ⟨(t, x), cg.symm u⟩
   let δ (u : Vf) : N := τ ⟨x, cf.symm u⟩
   have hγ : ContMDiff 𝓘(ℝ, Vg) 𝓘(ℝ, ℝ × F) ∞ γ := by
-    apply hT.comp
-    intro u
-    apply Bundle.contMDiffAt_totalSpace_iff.mpr
-    refine ⟨contMDiffAt_const, ?_⟩
-    have hc (v : Vg) :
-        (trivializationAt Vg νg (t, x) ⟨(t, x), cg.symm v⟩).2 = v := by
-      have hh := cg.apply_symm_apply v
-      rw [Trivialization.continuousLinearEquivAt_apply] at hh
-      exact hh
-    simpa only [hc] using!
-      (contMDiffAt_id : ContMDiffAt 𝓘(ℝ, Vg) 𝓘(ℝ, Vg) ∞ id u)
-  have hδ : ContMDiff 𝓘(ℝ, Vf) 𝓘(ℝ, F) ∞ δ := by
-    apply hτ.comp
-    intro u
-    apply Bundle.contMDiffAt_totalSpace_iff.mpr
-    refine ⟨contMDiffAt_const, ?_⟩
-    have hc (v : Vf) : (trivializationAt Vf νf x ⟨x, cf.symm v⟩).2 = v := by
-      have hh := cf.apply_symm_apply v
-      rw [Trivialization.continuousLinearEquivAt_apply] at hh
-      exact hh
-    simpa only [hc] using!
-      (contMDiffAt_id : ContMDiffAt 𝓘(ℝ, Vf) 𝓘(ℝ, Vf) ∞ id u)
+    exact hT.comp (contMDiff_fixedFiberEquiv 𝓘(ℝ, ℝ × E) (trivializationAt Vg νg (t, x))
+      (t, x) (mem_baseSet_trivializationAt Vg νg (t, x)))
+  have hδ : ContMDiff 𝓘(ℝ, Vf) 𝓘(ℝ, F) ∞ δ :=
+    hτ.comp (contMDiff_fixedFiberEquiv 𝓘(ℝ, E) (trivializationAt Vf νf x) x
+      (mem_baseSet_trivializationAt Vf νf x))
   have hcurve : γ ∘ A = fun u : Vf ↦ (t, δ u) := by
     funext u
     change T.totalMap g hg ⟨(t, x), cg.symm (cg (e x (cf.symm u)))⟩ = (t, δ u)

@@ -157,10 +157,10 @@ theorem actual_top_miss {R k : ℕ} {u T : Fin R → ℝ} (hT : ∀ i, 0 < T i) 
     have h := (direct_moments R k P.n t u T hT (sideProfile read) P.hs P.hsmall).2
     simpa only [p, fun s => joint_side_real L u T hT blank read s] using h
   have hLo : lo ^ P.s = Real.exp (-(P.s * P.A)) ^ t := by
-    rw [← Real.exp_nat_mul, Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]; congr 1;
+    rw [← Real.exp_natCast_mul, Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]; congr 1;
     ring
   have hHi : (hi ^ P.s)⁻¹ = Real.exp (P.s * P.S) ^ t := by
-    rw [← Real.exp_nat_mul, Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp, ←
+    rw [← Real.exp_natCast_mul, Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp, ←
       Real.exp_neg];
     congr 1; ring
   have b1 :=

@@ -122,7 +122,7 @@ theorem classify_pggg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsP
 
 /-- A contraction of `pggg` is 1PI iff it is one of the 12 listed. -/
 theorem isOnePI_iff_pggg (C : Contraction 1 1 kindsPggg) : IsOnePI C ↔ C ∈ onePIPggg :=
-  (classify_pggg C.1.1 C (mem_withSigmaK _ invs_pggg_complete C)).trans (by simp)
+  (classify_pggg C.val.1 C (mem_withSigmaK _ invs_pggg_complete C)).trans (by simp)
 
 /-- The signed sum over the 1PI contractions of `pggg`, for any instances. -/
 theorem sum_isOnePI_pggg {instF : Fintype (Contraction 1 1 kindsPggg)}

@@ -219,7 +219,7 @@ theorem can_finsupp_bound :
 
 @[effect] theorem can_finsupp_lapply :
     Can (FS ι M, ALL (R : Type*) [Semiring R] [Module R M],
-      decEqE ι ⟶ₑ addOps M ⟶ₑ getE (@Finsupp.lapply ι M R _ _ _)) := by
+      decEqE ι ⟶ₑ addOps M ⟶ₑ getE (FunLike.evalLinearMap R (ι →₀ M))) := by
   eff_intro' ι M R i x
   eff_change getE (x i)
   eff

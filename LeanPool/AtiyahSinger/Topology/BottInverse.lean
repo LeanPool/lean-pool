@@ -148,21 +148,21 @@ private theorem polynomialBlock
     apply memℓp_gen
     simp only [ENNReal.toReal_one, Real.rpow_one]
     apply Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun k ↦ hnorm₁ (x k))
-    simpa only [ENNReal.toReal_one, Real.rpow_one] using x.2.summable (by simp)
+    simpa only [ENNReal.toReal_one, Real.rpow_one] using x.memℓp.summable (by simp)
   have hmem₂ (x : PositiveWienerModule A (n + m)) :
       Memℓp (fun k : ℕ ↦ (c (x k)).2) 1 := by
     apply memℓp_gen
     simp only [ENNReal.toReal_one, Real.rpow_one]
     apply Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun k ↦ hnorm₂ (x k))
-    simpa only [ENNReal.toReal_one, Real.rpow_one] using x.2.summable (by simp)
+    simpa only [ENNReal.toReal_one, Real.rpow_one] using x.memℓp.summable (by simp)
   have hmem_inv (x : PositiveWienerModule A n × PositiveWienerModule A m) :
       Memℓp (fun k : ℕ ↦ c.symm (x.1 k, x.2 k)) 1 := by
     apply memℓp_gen
     simp only [ENNReal.toReal_one, Real.rpow_one]
     apply Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _)
       (fun k ↦ hnorm_inv (x.1 k, x.2 k))
-    have hx₁ : Summable (fun k : ℕ ↦ ‖x.1 k‖) := by simpa using x.1.2.summable
-    have hx₂ : Summable (fun k : ℕ ↦ ‖x.2 k‖) := by simpa using x.2.2.summable
+    have hx₁ : Summable (fun k : ℕ ↦ ‖x.1 k‖) := by simpa using x.1.memℓp.summable
+    have hx₂ : Summable (fun k : ℕ ↦ ‖x.2 k‖) := by simpa using x.2.memℓp.summable
     exact hx₁.add hx₂
   let e : PositiveWienerModule A (n + m) ≃ₗ[A]
       PositiveWienerModule A n × PositiveWienerModule A m :=
@@ -419,7 +419,7 @@ private theorem constantIndex (n k : ℕ)
     rfl
   have hcoeff (j : ℤ) : f.coeff j = if 0 = j then 1 else 0 := by
     rw [hf, ← LaurentPolynomial.single_eq_C]
-    simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+    simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, eq_comm]
   have hp : (p.shift (0 : ℤ)).IsPolynomial := by
     intro j hj
     change f.coeff j = 0
@@ -604,7 +604,7 @@ private theorem familyClass_eq {n : ℕ}
       LinearMap.proj_apply, lp.lsingle_apply]
     change (∑ j : Fin d,
       lp.single (E := fun _ : ℕ ↦ Fin n → A) 1 (j : ℕ) (E t x j)) k = E t x k
-    rw [lp.coeFn_sum, Finset.sum_apply]
+    rw [FunLike.coe_sum, Finset.sum_apply]
     by_cases hkd : k < d
     · rw [Finset.sum_eq_single (⟨k, hkd⟩ : Fin d)]
       · simp
@@ -650,7 +650,7 @@ private theorem familyClass_eq {n : ℕ}
   have hSJ (t : I) (v : Fin d → Fin n → A) (k : ℕ) :
       S t (J v) k = ∑ j : Fin d, (g t ((k : ℤ) - j)).mulVec (v j) := by
     simp only [J, lowPolynomialEmbedding, LinearMap.sum_apply, LinearMap.comp_apply,
-      LinearMap.proj_apply, lp.lsingle_apply, map_sum, lp.coeFn_sum, Finset.sum_apply]
+      LinearMap.proj_apply, lp.lsingle_apply, map_sum, FunLike.coe_sum, Finset.sum_apply]
     apply Finset.sum_congr rfl
     intro j hj
     exact positiveWienerToeplitz_single (g t) j k (v j)
@@ -762,8 +762,8 @@ private theorem evaluate_matrixPathSum {n : ℕ}
     (r : ℤ →₀ C(I, Matrix (Fin n) (Fin n) A)) (z : Circle) (t : I) :
     (r.sum (fun j a ↦ (z : ℂ) ^ j • a)) t =
       r.sum (fun j a ↦ (z : ℂ) ^ j • a t) :=
-  (ContinuousMap.sum_apply r.support (fun j ↦ (z : ℂ) ^ j • r j) t).trans
-    (Finset.sum_congr rfl (fun j _ ↦ ContinuousMap.smul_apply ((z : ℂ) ^ j) (r j) t))
+  (sum_apply r.support (fun j ↦ (z : ℂ) ^ j • r j) t).trans
+    (Finset.sum_congr rfl (fun _ _ ↦ rfl))
 
 private theorem uniformInverse {n : ℕ}
     (r : LaurentPolynomial C(I, Matrix (Fin n) (Fin n) A))
@@ -835,7 +835,7 @@ private theorem uniformInverse {n : ℕ}
     simp only [ENNReal.toReal_one, Real.rpow_one]
     apply Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _)
       (fun k ↦ ContinuousMap.norm_coe_le_norm (b k) t)
-    have hs := b.2.summable (by simp)
+    have hs := b.memℓp.summable (by simp)
     exact hs.congr (fun k ↦ by
       simp only [ENNReal.toReal_one, Real.rpow_one]
       rfl)
@@ -874,7 +874,7 @@ private theorem uniformInverse {n : ℕ}
         simp
       _ = (b * laurentPolynomialWiener r) k t := by
         rw [hright]
-        simp only [ContinuousMap.sum_apply, ContinuousMap.mul_apply]
+        simp only [sum_apply, mul_apply]
       _ = (lp.single (E := fun _ : ℤ ↦ Matrix (Fin n) (Fin n) A) 1 0 1) k := by
         rw [hbr]
         change (lp.single (E := fun _ : ℤ ↦ C(I, Matrix (Fin n) (Fin n) A))
@@ -897,7 +897,7 @@ private theorem uniformInverse {n : ℕ}
         simp
       _ = (laurentPolynomialWiener r * b) k t := by
         rw [hleft]
-        simp only [ContinuousMap.sum_apply, ContinuousMap.mul_apply]
+        simp only [sum_apply, mul_apply]
       _ = (lp.single (E := fun _ : ℤ ↦ Matrix (Fin n) (Fin n) A) 1 0 1) k := by
         rw [hrb]
         change (lp.single (E := fun _ : ℤ ↦ C(I, Matrix (Fin n) (Fin n) A))
@@ -1053,9 +1053,8 @@ theorem shiftedCokernelIndex_eq_of_stablyHomotopic (p q : LaurentMatrixLoop A)
       rw [evalPolynomial_value]
       dsimp only [s]
       erw [shiftValue (B := C(I, Matrix (Fin d) (Fin d) A)) r (K : ℤ) z]
-      exact (ContinuousMap.smul_apply ((z : ℂ) ^ (K : ℤ))
-        (laurentPolynomialCircleValue r z) t).trans
-        (congrArg (((z : ℂ) ^ (K : ℤ)) • ·) (evaluate_matrixPathSum r.coeff z t))
+      change (z : ℂ) ^ (K : ℤ) • (laurentPolynomialCircleValue r z) t = _
+      exact congrArg (((z : ℂ) ^ (K : ℤ)) • ·) (evaluate_matrixPathSum r.coeff z t)
     have hi (t : I) (z : Circle) : IsUnit (laurentPolynomialCircleValue (f t) z) := by
       rw [hv, Algebra.smul_def]
       have hz : IsUnit ((z : ℂ) ^ (K : ℤ)) :=
@@ -1085,7 +1084,7 @@ theorem shiftedCokernelIndex_eq_of_stablyHomotopic (p q : LaurentMatrixLoop A)
           LaurentPolynomial.C 0 * LaurentPolynomial.T 1)).coeff j = 0
       simp only [map_zero, zero_mul, add_zero, map_one, mul_one]
       simp only [LaurentPolynomial.T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply,
-        show (K : ℤ) ≠ j by omega, ite_false]
+        show j ≠ (K : ℤ) by omega, ite_false]
     obtain ⟨hpK, _⟩ := p.nonempty_shiftedCokernel_add_equiv k (l + R) hk
     obtain ⟨hqK', _⟩ := q.nonempty_shiftedCokernel_add_equiv l (k + R) hl
     have hqK : (q.shift (K : ℤ)).IsPolynomial := by

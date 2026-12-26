@@ -75,13 +75,13 @@ theorem cantorBendixson_add (s : Closeds X) (a b : Ordinal.{v}) :
     apply le_antisymm
     · apply le_iInf
       intro i
-      rw [← ih i.1 i.2]
-      exact iInf_le (fun j : Iio (a + b) ↦ s.cantorBendixson j.1)
-        ⟨a + i.1, (add_lt_add_iff_left a).mpr i.2⟩
+      rw [← ih i.val i.property]
+      exact iInf_le (fun j : Iio (a + b) ↦ s.cantorBendixson j.val)
+        ⟨a + i.val, (add_lt_add_iff_left a).mpr i.property⟩
     · apply le_iInf
       intro i
-      obtain ⟨j, hj, hij⟩ := (Ordinal.lt_add_iff hb.ne_bot).mp i.2
-      exact (iInf_le (fun k : Iio b ↦ (s.cantorBendixson a).cantorBendixson k.1)
+      obtain ⟨j, hj, hij⟩ := (Ordinal.lt_add_iff hb.ne_bot).mp i.property
+      exact (iInf_le (fun k : Iio b ↦ (s.cantorBendixson a).cantorBendixson k.val)
         ⟨j, hj⟩).trans
         ((ih j hj) ▸ s.cantorBendixson_antitone hij)
 
@@ -136,11 +136,11 @@ theorem cantorBendixson_congr_on_open (s t : Closeds X) {U : Set X} (hU : IsOpen
     constructor
     · rintro ⟨hx, hxU⟩
       refine ⟨Closeds.mem_iInf.mpr (fun i ↦ ?_), hxU⟩
-      exact ((Set.ext_iff.mp (ih i.1 i.2) x).mp
+      exact ((Set.ext_iff.mp (ih i.val i.property) x).mp
         ⟨Closeds.mem_iInf.mp hx i, hxU⟩).1
     · rintro ⟨hx, hxU⟩
       refine ⟨Closeds.mem_iInf.mpr (fun i ↦ ?_), hxU⟩
-      exact ((Set.ext_iff.mp (ih i.1 i.2) x).mpr
+      exact ((Set.ext_iff.mp (ih i.val i.property) x).mpr
         ⟨Closeds.mem_iInf.mp hx i, hxU⟩).1
 
 /-- Local inclusion of closed sets implies local inclusion at every derivative stage. -/
@@ -455,7 +455,7 @@ theorem image_cantorBendixson_eq (hf : IsClosedEmbedding f) (s : Closeds X)
       rintro _ ⟨x, hx, rfl⟩
       apply Closeds.mem_iInf.mpr
       intro i
-      exact ih i.1 i.2 ⟨x, Closeds.mem_iInf.mp hx i, rfl⟩
+      exact ih i.val i.property ⟨x, Closeds.mem_iInf.mp hx i, rfl⟩
   · exact hf.isClosedMap.cantorBendixson_image_subset
       (fun y ↦ (Set.finite_singleton y).preimage hf.injective.injOn) s o
 
@@ -496,11 +496,11 @@ theorem image_cantorBendixson_top_eq (hf : IsOpenEmbedding f) (o : Ordinal.{w}) 
       constructor
       · rintro ⟨x, hx, rfl⟩
         refine ⟨Closeds.mem_iInf.mpr fun i ↦ ?_, mem_range_self x⟩
-        exact (Set.ext_iff.mp (ih i.1 i.2) (f x)).mp
+        exact (Set.ext_iff.mp (ih i.val i.property) (f x)).mp
           ⟨x, Closeds.mem_iInf.mp hx i, rfl⟩ |>.1
       · rintro ⟨hy, x, rfl⟩
         refine ⟨x, Closeds.mem_iInf.mpr fun i ↦ ?_, rfl⟩
-        have hi := (Set.ext_iff.mp (ih i.1 i.2) (f x)).mpr
+        have hi := (Set.ext_iff.mp (ih i.val i.property) (f x)).mpr
           ⟨Closeds.mem_iInf.mp hy i, mem_range_self x⟩
         obtain ⟨z, hz, hzx⟩ := hi
         exact hf.injective hzx ▸ hz

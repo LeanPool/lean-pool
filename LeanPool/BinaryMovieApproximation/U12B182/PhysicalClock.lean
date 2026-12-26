@@ -25,7 +25,7 @@ omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem jump_shift {f : RegularPath X} {a t : ℝ} {x e : X} :
     Jump (timeShift a f) x e t↔Jump f x e (a+t) := by
-  change (x≠e ∧ f.1 (t+a)=e ∧ ∃ l<t,∀ s,l<s→s<t→f.1 (s+a)=x) ↔ _
+  change (x≠e ∧ f.val (t+a)=e ∧ ∃ l<t,∀ s,l<s→s<t→f.val (s+a)=x) ↔ _
   simp only [add_comm t a]
   constructor
   · rintro ⟨ne,fe,l,lt,v⟩

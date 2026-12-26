@@ -29,7 +29,7 @@ private def domain : Submodule ℂ H where
   smul_mem' := fun c a ha => (ha.smul c).congr (Lp.coeFn_smul c a).symm
 
 private theorem dense_domain : DenseRange (domain V).subtype := by
-  apply denseRange_subtype_val.mpr
+  apply denseRange_subtypeVal.mpr
   apply Dense.mono _ (Lp.simpleFunc.dense (E:=ℂ) (μ:=(volume : Measure V)) (p:=2)
     ENNReal.ofNat_ne_top)
   intro f hf

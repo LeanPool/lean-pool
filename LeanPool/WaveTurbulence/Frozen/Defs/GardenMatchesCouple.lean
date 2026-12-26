@@ -36,6 +36,6 @@ open TTree
 def Garden.MatchesCouple (G : Garden 2) (T : TTree × TTree)
     (P : List ((Fin 2 × Path) × (Fin 2 × Path))) : Prop :=
   IsCouple G ∧ G.tree 0 = T.1 ∧ G.tree 1 = T.2 ∧
-    ∀ ℓ : GLeaf G.tree, (ℓ.1, (G.pair ℓ).1) ∈ symmPairs P
+    ∀ ℓ : GLeaf G.tree, (ℓ.val, (G.pair ℓ).val) ∈ symmPairs P
 
 end WaveTurbulence

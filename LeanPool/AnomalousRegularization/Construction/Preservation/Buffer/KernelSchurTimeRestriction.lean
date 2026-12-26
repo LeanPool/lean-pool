@@ -64,10 +64,10 @@ theorem continuous_phase_norm_le_contextSize
     (F : {p : ℤ // Odd p} → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
     (mres : ℝ) (L : ℕ) (p : {p : ℤ // Odd p})
     (f : C(AddCircle 1, ℂ))
-    (hcoeff : ∀ h : ℤ, ‖fourierCoeff f h‖ₑ ≤ ctxModeSup D b j₀ i p.1 (F p) mres h)
+    (hcoeff : ∀ h : ℤ, ‖AddCircle.fourierCoeff f h‖ₑ ≤ ctxModeSup D b j₀ i p.val (F p) mres h)
     (θ : ℝ) (hθ : 0 ≤ θ) (hsize : ctxSize D b j₀ i F mres L ≤ ENNReal.ofReal θ) :
     ‖f‖ ≤ θ := by
-  have hsum : (∑' h : ℤ, ‖fourierCoeff f h‖ₑ) ≤ ENNReal.ofReal θ := by
+  have hsum : (∑' h : ℤ, ‖AddCircle.fourierCoeff f h‖ₑ) ≤ ENNReal.ofReal θ := by
     apply le_trans _ hsize
     unfold ctxSize
     apply tsum_le_tsum
@@ -82,12 +82,12 @@ theorem continuous_phase_norm_le_contextSize
         ENNReal.ofReal_le_ofReal (one_le_mul_of_one_le_of_one_le he hp)
     exact (hcoeff h).trans ((one_mul _).symm.le.trans
       ((mul_le_mul_left hw _).trans (mul_le_mul_right
-        (le_iSup (fun p : {p : ℤ // Odd p} => ctxModeSup D b j₀ i p.1 (F p) mres h) p) _)))
-  have hs : Summable (fun h : ℤ => ‖fourierCoeff f h‖) :=
+        (le_iSup (fun p : {p : ℤ // Odd p} => ctxModeSup D b j₀ i p.val (F p) mres h) p) _)))
+  have hs : Summable (fun h : ℤ => ‖AddCircle.fourierCoeff f h‖) :=
     tsum_eNorm_ne_top_iff_summable_norm.mp (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hsum)
   apply (continuous_phase_norm_le_fourier_norm_sum f hs).trans
   apply (ENNReal.ofReal_le_ofReal_iff hθ).mp
-  rw [ENNReal.ofReal_tsum_of_nonneg (fun h => norm_nonneg (fourierCoeff f h)) hs]
+  rw [ENNReal.ofReal_tsum_of_nonneg (fun h => norm_nonneg (AddCircle.fourierCoeff f h)) hs]
   simpa only [ofReal_norm] using hsum
 
 end AVRegularity.Construction.Preservation.Buffer
@@ -312,27 +312,29 @@ theorem finalPhase_value_norm_le_contextSize
     (D : OCData) (b : ℝ) (hb : 0 ≤ b) (j₀ i : ℕ)
     (F : {p : ℤ // Odd p} → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
     (mres : ℝ) (L : ℕ) (p : {p : ℤ // Odd p}) (dd : ChainData) (n : ℕ)
-    (hdd : ∃ ch : RealChain, IsAdmissibleChain D b j₀ i p.1 ch ∧
+    (hdd : ∃ ch : RealChain, IsAdmissibleChain D b j₀ i p.val ch ∧
       ch.data = dd ∧ ch.children.length = n)
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.1)
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.val)
     (x : ChainParamsC n) (hx : x ∈ carrierC D b dd n mres)
     (hreal : ∀ a, (x.2.2 a).im = 0)
     (hc : Continuous (fun s : ℝ => F p dd n t
-      (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)))
+      (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)))
     (hp : Function.Periodic (fun s : ℝ => F p dd n t
-      (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) 1)
+      (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) 1)
     (θ : ℝ) (hθ : 0 ≤ θ) (hsize : ctxSize D b j₀ i F mres L ≤ ENNReal.ofReal θ) :
     ‖F p dd n t x‖ ≤ θ := by
   let g := fun s : ℝ => F p dd n t
-    (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)
+    (x.1, x.2.1, x.2.2 + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)
   let C : C(AddCircle (1 : ℝ), ℂ) := ⟨hp.lift, periodic_profileLift_continuous g hc hp⟩
-  have hcoeff : ∀ h : ℤ, ‖fourierCoeff C h‖ₑ ≤ ctxModeSup D b j₀ i p.1 (F p) mres h := by
+  have hcoeff : ∀ h : ℤ, ‖AddCircle.fourierCoeff C h‖ₑ ≤ ctxModeSup D b j₀ i p.val (F p) mres h
+    := by
     intro h
-    have heq : fourierCoeff C h = finalPhaseCoeff (transverseIndex p.1) (F p dd n t) x h :=
+    have heq : AddCircle.fourierCoeff C h =
+      finalPhaseCoeff (transverseIndex p.val) (F p dd n t) x h :=
       (unitProfileFourierCoeff_eq_lift_coeff g hp h).symm.trans
-        (finalPhaseCoeff_eq_fourierCoeffOn (transverseIndex p.1) (F p dd n t) x h).symm
+        (finalPhaseCoeff_eq_fourierCoeffOn (transverseIndex p.val) (F p dd n t) x h).symm
     rw [heq]
-    exact finalPhaseCoeff_enorm_le_ctxModeSup D b j₀ i p.1 (F p) mres h dd n hdd t ht x hx hreal
+    exact finalPhaseCoeff_enorm_le_ctxModeSup D b j₀ i p.val (F p) mres h dd n hdd t ht x hx hreal
   have hC := continuous_phase_norm_le_contextSize D b hb j₀ i F mres L p C hcoeff θ hθ hsize
   have hzero : C (0 : AddCircle (1 : ℝ)) = F p dd n t x := by
     change g (0 : ℝ) = _
@@ -456,7 +458,7 @@ theorem context_exponential_mode_budget
     (D : OCData) (b : ℝ) (j₀ i : ℕ)
     (F : {p : ℤ // Odd p} → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
     (mres : ℝ) (L : ℕ) (p : {p : ℤ // Odd p}) (c : ℤ → ℂ)
-    (hc : ∀ h : ℤ, ‖c h‖ₑ ≤ ctxModeSup D b j₀ i p.1 (F p) mres h)
+    (hc : ∀ h : ℤ, ‖c h‖ₑ ≤ ctxModeSup D b j₀ i p.val (F p) mres h)
     (θ : ℝ) (hsize : ctxSize D b j₀ i F mres L ≤ ENNReal.ofReal θ) :
     (∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|)) *
       ‖c h‖ₑ) ≤ ENNReal.ofReal θ := by
@@ -474,7 +476,7 @@ theorem context_exponential_mode_budget
   exact (mul_le_mul_right (hc h) _).trans
     ((mul_le_mul_left hw _).trans (mul_le_mul_right
       (le_iSup (fun p : {p : ℤ // Odd p} =>
-        ctxModeSup D b j₀ i p.1 (F p) mres h) p) _))
+        ctxModeSup D b j₀ i p.val (F p) mres h) p) _))
 
 theorem context_profile_regular_and_jet_bound
     (D : OCData) (b : ℝ) (hb : 0 < b) (j₀ i : ℕ)
@@ -482,7 +484,7 @@ theorem context_profile_regular_and_jet_bound
     (mres : ℝ) (L : ℕ) (p : {p : ℤ // Odd p})
     (f : ℝ → ℂ) (hf : Continuous f) (hp : Function.Periodic f 1)
     (hc : ∀ h : ℤ, ‖unitProfileFourierCoeff f h‖ₑ ≤
-      ctxModeSup D b j₀ i p.1 (F p) mres h)
+      ctxModeSup D b j₀ i p.val (F p) mres h)
     (θ : ℝ) (hθ : 0 ≤ θ) (hsize : ctxSize D b j₀ i F mres L ≤ ENNReal.ofReal θ)
     (q : ℕ) : ContDiff ℝ q f ∧ ∀ j : ℕ, j ≤ q → ∀ x : ℝ,
       ‖iteratedDeriv j f x‖ ≤
@@ -669,18 +671,18 @@ theorem native_complex_context_norm_le
     (D : OCData) (b : ℝ) (hb : 0 < b) (j₀ i : ℕ) (p : {p : ℤ // Odd p})
     (hε : 0 < D.eps (i - 1)) (f : GenSort.Sem .ctx)
     (F : {p : ℤ // Odd p} → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
-    (hF : IsHolExtension D b j₀ i p.1 f (F p))
-    (ha : ∀ Y : Vec 2, IsAdmissibleChain D b j₀ i p.1 ⟨i - 1, [p.1], Y, []⟩)
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.1)
+    (hF : IsHolExtension D b j₀ i p.val f (F p))
+    (ha : ∀ Y : Vec 2, IsAdmissibleChain D b j₀ i p.val ⟨i - 1, [p.val], Y, []⟩)
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.val)
     (mres : ℝ) (hm : 0 ≤ mres) (hm2 : mres ≤ 2) (L : ℕ)
     (θ : ℝ) (hθ : 0 ≤ θ) (hsize : ctxSize D b j₀ i F mres L ≤ ENNReal.ofReal θ)
     (z : Fin 2 → ℂ) (hreal : ∀ a, (z a).im = 0)
-    (hp : ∀ Y : Vec 2, Function.Periodic (fun s : ℝ => F p ⟨i - 1, [p.1]⟩ 0 t
+    (hp : ∀ Y : Vec 2, Function.Periodic (fun s : ℝ => F p ⟨i - 1, [p.val]⟩ 0 t
       ((fun a => (Y a : ℂ)), (fun k : Fin 0 => Fin.elim0 k),
-        z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) 1)
+        z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) 1)
     (Z : Fin 2 → ℂ)
     (hZ : (∑ a, |(Z a).im|) < (1 + mres / 4) * (1 / 100) * D.eps (i - 1)) :
-    ‖F p ⟨i - 1, [p.1]⟩ 0 t (Z, (fun k : Fin 0 => Fin.elim0 k), z)‖ ≤ θ := by
+    ‖F p ⟨i - 1, [p.val]⟩ 0 t (Z, (fun k : Fin 0 => Fin.elim0 k), z)‖ ≤ θ := by
   let R := (1 + (2 : ℝ) / 4) * (1 / 100) * D.eps (i - 1)
   have hR : 0 < R := by dsimp [R]; positivity
   have hRm : (1 + mres / 4) * (1 / 100) * D.eps (i - 1) ≤ R := by
@@ -689,53 +691,53 @@ theorem native_complex_context_norm_le
     apply mul_le_mul_of_nonneg_right _ (by norm_num)
     linarith only [hm2]
   have hZ' : (∑ a, |(Z a).im|) < R := hZ.trans_le hRm
-  let B := fun (W : Fin 2 → ℂ) (s : ℝ) => F p ⟨i - 1, [p.1]⟩ 0 t
+  let B := fun (W : Fin 2 → ℂ) (s : ℝ) => F p ⟨i - 1, [p.val]⟩ 0 t
     (W, (fun k : Fin 0 => Fin.elim0 k),
-      z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)
+      z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)
   have hphaseReal (s : ℝ) : ∀ a,
-      ((z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0) a).im = 0 := by
+      ((z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0) a).im = 0 := by
     intro a
     simp only [Pi.add_apply, Complex.add_im, hreal, zero_add]
     split_ifs <;> simp only [Complex.ofReal_im, Complex.zero_im]
   have hB : ∀ s, DifferentiableOn ℂ (fun W => B W s)
       {W : Fin 2 → ℂ | (∑ a, |(W a).im|) < R} := fun s =>
-    native_holomorphic_base_slice D b hb j₀ i p.1 f (F p) hF t ht _ (hphaseReal s)
+    native_holomorphic_base_slice D b hb j₀ i p.val f (F p) hF t ht _ (hphaseReal s)
   have hper := phase_periodic_on_complex_base_of_real_periodic R hR B hB hp Z hZ'
   let x : ChainParamsC 0 := (Z, (fun k : Fin 0 => Fin.elim0 k), z)
-  have hx : x ∈ carrierC D b ⟨i - 1, [p.1]⟩ 0 mres := by
+  have hx : x ∈ carrierC D b ⟨i - 1, [p.val]⟩ 0 mres := by
     refine ⟨hZ, ?_, ?_⟩
     · intro k
       exact Fin.elim0 k
-    · change |(z (transverseIndex p.1)).im| < (3 + mres / 4) * b
+    · change |(z (transverseIndex p.val)).im| < (3 + mres / 4) * b
       rw [hreal, abs_zero]
       positivity
   let g : ℝ → ChainParamsC 0 := fun s =>
     (Z, (fun k : Fin 0 => Fin.elim0 k),
-      z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)
+      z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)
   have hg : Continuous g := by
     have hh : Continuous (fun s : ℝ =>
-        z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0) := by
+        z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0) := by
       apply continuous_const.add
       apply continuous_pi
       intro a
-      by_cases ha : a = transverseIndex p.1
+      by_cases ha : a = transverseIndex p.val
       · simpa only [ite_eq_left ha] using Complex.continuous_ofReal
       · simp only [ite_eq_right ha]
         exact continuous_const
     exact continuous_const.prodMk (continuous_const.prodMk hh)
-  have hmaps : MapsTo g univ (carrierC D b ⟨i - 1, [p.1]⟩ 0 2) := by
+  have hmaps : MapsTo g univ (carrierC D b ⟨i - 1, [p.val]⟩ 0 2) := by
     intro s _
     refine ⟨hZ', ?_, ?_⟩
     · intro k
       exact Fin.elim0 k
-    · change |((z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)
-        (transverseIndex p.1)).im| < (3 + (2 : ℝ) / 4) * b
+    · change |((z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)
+        (transverseIndex p.val)).im| < (3 + (2 : ℝ) / 4) * b
       rw [hphaseReal s, abs_zero]
       positivity
-  have hc : Continuous (fun s => F p ⟨i - 1, [p.1]⟩ 0 t (g s)) :=
-    continuousOn_univ.mp ((hF.1 ⟨i - 1, [p.1]⟩ 0 t ht).continuousOn.comp hg.continuousOn hmaps)
-  exact finalPhase_value_norm_le_contextSize D b hb.le j₀ i F mres L p ⟨i - 1, [p.1]⟩ 0
-    ⟨⟨i - 1, [p.1], 0, []⟩, ha 0, rfl, rfl⟩ t ht x hx hreal hc hper θ hθ hsize
+  have hc : Continuous (fun s => F p ⟨i - 1, [p.val]⟩ 0 t (g s)) :=
+    continuousOn_univ.mp ((hF.1 ⟨i - 1, [p.val]⟩ 0 t ht).continuousOn.comp hg.continuousOn hmaps)
+  exact finalPhase_value_norm_le_contextSize D b hb.le j₀ i F mres L p ⟨i - 1, [p.val]⟩ 0
+    ⟨⟨i - 1, [p.val], 0, []⟩, ha 0, rfl, rfl⟩ t ht x hx hreal hc hper θ hθ hsize
 
 end AVRegularity.Construction.Preservation.Buffer
 end
@@ -801,7 +803,7 @@ def windowVelocity (a b : ℝ) (hab : a ≤ b) (v : ℝ → Vec 2 → Vec 2) : �
 theorem windowVelocity_continuous {a b : ℝ} (hab : a ≤ b) (v : ℝ → Vec 2 → Vec 2)
     (hv : Continuous (Function.uncurry v)) : Continuous (Function.uncurry (windowVelocity a b hab
       v)) :=
-  hv.comp (((continuous_subtype_val.comp (continuous_projIcc (a := a) (b := b) (h := hab))).comp
+  hv.comp (((continuous_subtypeVal.comp (continuous_projIcc (a := a) (b := b) (h := hab))).comp
     continuous_fst).prodMk continuous_snd)
 
 /-- The torus transport source from the interval-clamped velocity acting on the weak gradient of the
@@ -933,25 +935,25 @@ theorem native_complex_phase_regular_and_jet_bound
     (D : OCData) (b : ℝ) (hb : 0 < b) (j₀ i : ℕ) (p : {p : ℤ // Odd p})
     (hε : 0 < D.eps (i - 1)) (f : GenSort.Sem .ctx)
     (F : {p : ℤ // Odd p} → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ)
-    (hF : IsHolExtension D b j₀ i p.1 f (F p))
-    (ha : ∀ Y : Vec 2, IsAdmissibleChain D b j₀ i p.1 ⟨i - 1, [p.1], Y, []⟩)
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.1)
+    (hF : IsHolExtension D b j₀ i p.val f (F p))
+    (ha : ∀ Y : Vec 2, IsAdmissibleChain D b j₀ i p.val ⟨i - 1, [p.val], Y, []⟩)
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ i p.val)
     (mres : ℝ) (hm : 0 ≤ mres) (hm2 : mres ≤ 2) (L : ℕ)
     (θ : ℝ) (hθ : 0 ≤ θ) (hsize : ctxSize D b j₀ i F mres L ≤ ENNReal.ofReal θ)
     (z : Fin 2 → ℂ) (hreal : ∀ a, (z a).im = 0)
-    (hp : ∀ Y : Vec 2, Function.Periodic (fun s : ℝ => F p ⟨i - 1, [p.1]⟩ 0 t
+    (hp : ∀ Y : Vec 2, Function.Periodic (fun s : ℝ => F p ⟨i - 1, [p.val]⟩ 0 t
       ((fun a => (Y a : ℂ)), (fun k : Fin 0 => Fin.elim0 k),
-        z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) 1)
+        z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) 1)
     (Z : Fin 2 → ℂ)
     (hZ : (∑ a, |(Z a).im|) < (1 + mres / 4) * (1 / 100) * D.eps (i - 1))
     (q : ℕ) :
-    ContDiff ℝ q (fun s : ℝ => F p ⟨i - 1, [p.1]⟩ 0 t
+    ContDiff ℝ q (fun s : ℝ => F p ⟨i - 1, [p.val]⟩ 0 t
       (Z, (fun k : Fin 0 => Fin.elim0 k),
-        z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) ∧
+        z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) ∧
       ∀ j ≤ q, ∀ s : ℝ,
-        ‖iteratedDeriv j (fun s : ℝ => F p ⟨i - 1, [p.1]⟩ 0 t
+        ‖iteratedDeriv j (fun s : ℝ => F p ⟨i - 1, [p.val]⟩ 0 t
           (Z, (fun k : Fin 0 => Fin.elim0 k),
-            z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)) s‖ ≤
+            z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)) s‖ ≤
               ((j.factorial : ℝ) * (2 * Real.pi / (3 * Real.pi * b)) ^ j) * θ := by
   let R := (1 + (2 : ℝ) / 4) * (1 / 100) * D.eps (i - 1)
   have hR : 0 < R := by dsimp [R]; positivity
@@ -961,64 +963,64 @@ theorem native_complex_phase_regular_and_jet_bound
     apply mul_le_mul_of_nonneg_right _ (by norm_num)
     linarith only [hm2]
   have hZ' : (∑ a, |(Z a).im|) < R := hZ.trans_le hRm
-  let B := fun (W : Fin 2 → ℂ) (s : ℝ) => F p ⟨i - 1, [p.1]⟩ 0 t
+  let B := fun (W : Fin 2 → ℂ) (s : ℝ) => F p ⟨i - 1, [p.val]⟩ 0 t
     (W, (fun k : Fin 0 => Fin.elim0 k),
-      z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)
+      z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)
   have hphaseReal (s : ℝ) : ∀ a,
-      ((z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0) a).im = 0 := by
+      ((z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0) a).im = 0 := by
     intro a
     simp only [Pi.add_apply, Complex.add_im, hreal, zero_add]
     split_ifs <;> simp only [Complex.ofReal_im, Complex.zero_im]
   have hB : ∀ s, DifferentiableOn ℂ (fun W => B W s)
       {W : Fin 2 → ℂ | (∑ a, |(W a).im|) < R} := fun s =>
-    native_holomorphic_base_slice D b hb j₀ i p.1 f (F p) hF t ht _ (hphaseReal s)
+    native_holomorphic_base_slice D b hb j₀ i p.val f (F p) hF t ht _ (hphaseReal s)
   have hper := phase_periodic_on_complex_base_of_real_periodic R hR B hB hp Z hZ'
   let x : ChainParamsC 0 := (Z, (fun k : Fin 0 => Fin.elim0 k), z)
-  have hx : x ∈ carrierC D b ⟨i - 1, [p.1]⟩ 0 mres := by
+  have hx : x ∈ carrierC D b ⟨i - 1, [p.val]⟩ 0 mres := by
     refine ⟨hZ, ?_, ?_⟩
     · intro k
       exact Fin.elim0 k
-    · change |(z (transverseIndex p.1)).im| < (3 + mres / 4) * b
+    · change |(z (transverseIndex p.val)).im| < (3 + mres / 4) * b
       rw [hreal, abs_zero]
       positivity
   let g : ℝ → ChainParamsC 0 := fun s =>
     (Z, (fun k : Fin 0 => Fin.elim0 k),
-      z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)
+      z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)
   have hg : Continuous g := by
     have hh : Continuous (fun s : ℝ =>
-        z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0) := by
+        z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0) := by
       apply continuous_const.add
       apply continuous_pi
       intro a
-      by_cases ha : a = transverseIndex p.1
+      by_cases ha : a = transverseIndex p.val
       · simpa only [ite_eq_left ha] using Complex.continuous_ofReal
       · simp only [ite_eq_right ha]
         exact continuous_const
     exact continuous_const.prodMk (continuous_const.prodMk hh)
-  have hmaps : MapsTo g univ (carrierC D b ⟨i - 1, [p.1]⟩ 0 2) := by
+  have hmaps : MapsTo g univ (carrierC D b ⟨i - 1, [p.val]⟩ 0 2) := by
     intro s _
     refine ⟨hZ', ?_, ?_⟩
     · intro k
       exact Fin.elim0 k
-    · change |((z + fun a => if a = transverseIndex p.1 then (s : ℂ) else 0)
-        (transverseIndex p.1)).im| < (3 + (2 : ℝ) / 4) * b
+    · change |((z + fun a => if a = transverseIndex p.val then (s : ℂ) else 0)
+        (transverseIndex p.val)).im| < (3 + (2 : ℝ) / 4) * b
       rw [hphaseReal s, abs_zero]
       positivity
-  have hc : Continuous (fun s => F p ⟨i - 1, [p.1]⟩ 0 t (g s)) :=
-    continuousOn_univ.mp ((hF.1 ⟨i - 1, [p.1]⟩ 0 t ht).continuousOn.comp hg.continuousOn hmaps)
+  have hc : Continuous (fun s => F p ⟨i - 1, [p.val]⟩ 0 t (g s)) :=
+    continuousOn_univ.mp ((hF.1 ⟨i - 1, [p.val]⟩ 0 t ht).continuousOn.comp hg.continuousOn hmaps)
   have hcoeff (h : ℤ) :
-      ‖CycleComparison.Lift.unitProfileFourierCoeff (fun s => F p ⟨i - 1, [p.1]⟩ 0 t (g s)) h‖ₑ ≤
-        ctxModeSup D b j₀ i p.1 (F p) mres h := by
+      ‖CycleComparison.Lift.unitProfileFourierCoeff (fun s => F p ⟨i - 1, [p.val]⟩ 0 t (g s)) h‖ₑ ≤
+        ctxModeSup D b j₀ i p.val (F p) mres h := by
     have he : CycleComparison.Lift.unitProfileFourierCoeff
-        (fun s => F p ⟨i - 1, [p.1]⟩ 0 t (g s)) h =
-        finalPhaseCoeff (transverseIndex p.1) (F p ⟨i - 1, [p.1]⟩ 0 t) x h :=
-      (finalPhaseCoeff_eq_fourierCoeffOn (transverseIndex p.1)
-        (F p ⟨i - 1, [p.1]⟩ 0 t) x h).symm
+        (fun s => F p ⟨i - 1, [p.val]⟩ 0 t (g s)) h =
+        finalPhaseCoeff (transverseIndex p.val) (F p ⟨i - 1, [p.val]⟩ 0 t) x h :=
+      (finalPhaseCoeff_eq_fourierCoeffOn (transverseIndex p.val)
+        (F p ⟨i - 1, [p.val]⟩ 0 t) x h).symm
     rw [he]
-    exact finalPhaseCoeff_enorm_le_ctxModeSup D b j₀ i p.1 (F p) mres h ⟨i - 1, [p.1]⟩ 0
-      ⟨⟨i - 1, [p.1], 0, []⟩, ha 0, rfl, rfl⟩ t ht x hx hreal
+    exact finalPhaseCoeff_enorm_le_ctxModeSup D b j₀ i p.val (F p) mres h ⟨i - 1, [p.val]⟩ 0
+      ⟨⟨i - 1, [p.val], 0, []⟩, ha 0, rfl, rfl⟩ t ht x hx hreal
   exact context_profile_regular_and_jet_bound D b hb j₀ i F mres L p
-    (fun s => F p ⟨i - 1, [p.1]⟩ 0 t (g s)) hc hper hcoeff θ hθ hsize q
+    (fun s => F p ⟨i - 1, [p.val]⟩ 0 t (g s)) hc hper hcoeff θ hθ hsize q
 
 end AVRegularity.Construction.Preservation.Buffer
 end
@@ -1153,7 +1155,7 @@ theorem kernelSchurMatrix_time_restrict {a b c d ρ ν : ℝ} {k D : ℕ}
   apply Finset.sum_le_sum
   intro q _
   have hq := Finset.mem_Icc.mp q.property
-  have hc : 0 ≤ P.c (q.1 - 2) := (P.hS i j α).2.2.1 _ (by omega)
+  have hc : 0 ≤ P.c (q.val - 2) := (P.hS i j α).2.2.1 _ (by omega)
   apply div_le_div_of_nonneg_right _
     (mul_nonneg P.diffusivity_pos.le (pow_nonneg (P.hr i j α).le _))
   apply mul_le_mul_of_nonneg_right _ hc

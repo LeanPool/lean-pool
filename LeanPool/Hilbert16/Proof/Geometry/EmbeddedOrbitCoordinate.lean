@@ -175,9 +175,9 @@ theorem embeddedOrbitCoordinate (U : Set Plane) (A : Set ℝ)
     hemb.tendsto_nhds_iff.mpr (by
       simpa only [Function.comp_def, domRestrict_apply, η, hcθ] using hγtop)
   have hθbot : Tendsto θ atBot (𝓝 (0 : ℝ)) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hηbot
+    continuous_subtypeVal.continuousAt.tendsto.comp hηbot
   have hθtop : Tendsto θ atTop (𝓝 (1 : ℝ)) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hηtop
+    continuous_subtypeVal.continuousAt.tendsto.comp hηtop
   -- A nonzero tangent makes the explicit squared-coordinate denominator positive.
   have hv : ContDiffOn ℝ ∞ (deriv c) A := by
     exact (hc.fderiv_of_isOpen hA (m := ∞) (by simp)).clm_apply

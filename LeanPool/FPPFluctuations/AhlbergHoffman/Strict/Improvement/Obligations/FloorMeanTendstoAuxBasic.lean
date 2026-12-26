@@ -193,23 +193,23 @@ lemma abs_sub_le_two_mul (hsub : ∀ z w, G (z + w) ≤ G z + G w) (hbd : ∀ z,
 lemma abs_limit_sub_le (hsub : ∀ z w, G (z + w) ≤ G z + G w)
     (hbd : ∀ z, G z ≤ m * l1 z) (hm : 0 ≤ m) (μ : PlaneNorm)
     (hlim : ∀ z : ℤ × ℤ,
-      Tendsto (fun n : ℕ => G (n • z) / n) atTop (𝓝 (μ.1 (toPlane z))))
+      Tendsto (fun n : ℕ => G (n • z) / n) atTop (𝓝 (μ.val (toPlane z))))
     (x : Plane) {ℓ : ℝ}
     (hℓ : Tendsto (fun n : ℕ => G (latticeFloor ((n : ℝ) • x)) / n) atTop (𝓝 ℓ))
-    {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ y, μ.1 y ≤ C * ‖y‖) (N : ℕ) (hN : 0 < N) :
-    |ℓ - μ.1 x| ≤ (2 * m + 2 * C) / N := by
+    {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ y, μ.val y ≤ C * ‖y‖) (N : ℕ) (hN : 0 < N) :
+    |ℓ - μ.val x| ≤ (2 * m + 2 * C) / N := by
   set zN := latticeFloor ((N : ℝ) • x) with hzN
   have hNr : (0 : ℝ) < N := by exact_mod_cast hN
   have hmul : Tendsto (fun j : ℕ => j * N) atTop atTop :=
     tendsto_atTop_mono (fun j => Nat.le_mul_of_pos_right j hN) tendsto_id
   have h1 := hℓ.comp hmul
   have h2 : Tendsto (fun j : ℕ => G (j • zN) / ((j * N : ℕ) : ℝ)) atTop
-      (𝓝 (μ.1 (toPlane zN) / N)) := by
+      (𝓝 (μ.val (toPlane zN) / N)) := by
     refine ((hlim zN).div_const (N : ℝ)).congr fun j => ?_
     push_cast
     rw [div_div]
   have h3 := (h1.sub h2).abs
-  have h4 : |ℓ - μ.1 (toPlane zN) / N| ≤ 2 * m / N := by
+  have h4 : |ℓ - μ.val (toPlane zN) / N| ≤ 2 * m / N := by
     refine le_of_tendsto h3 ?_
     filter_upwards [eventually_ge_atTop 1] with j hj
     have hj' : (0 : ℝ) < j := by exact_mod_cast hj
@@ -220,12 +220,12 @@ lemma abs_limit_sub_le (hsub : ∀ z w, G (z + w) ≤ G z + G w)
       _ = 2 * m / N * ((j * N : ℕ) : ℝ) := by
         push_cast
         field_simp
-  have h5 : |μ.1 (toPlane zN) / N - μ.1 x| ≤ 2 * C / N := by
+  have h5 : |μ.val (toPlane zN) / N - μ.val x| ≤ 2 * C / N := by
     set u : Plane := (N : ℝ)⁻¹ • toPlane zN with hu
-    have hμu : μ.1 u = μ.1 (toPlane zN) / N := by
+    have hμu : μ.val u = μ.val (toPlane zN) / N := by
       rw [hu, map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hNr), inv_mul_eq_div]
     rw [← hμu]
-    refine (abs_sub_map_le_sub μ.1 u x).trans ((hC _).trans ?_)
+    refine (abs_sub_map_le_sub μ.val u x).trans ((hC _).trans ?_)
     have hc : (0 : ℝ) ≤ (N : ℝ)⁻¹ := (inv_pos.2 hNr).le
     have hnorm : ‖u - x‖ ≤ 2 * (N : ℝ)⁻¹ := by
       refine norm_le_two_mul_of_coord _ hc ?_ ?_
@@ -235,24 +235,24 @@ lemma abs_limit_sub_le (hsub : ∀ z w, G (z + w) ≤ G z + G w)
         simpa [hu, hzN, latticeFloor, toPlane] using this
     calc C * ‖u - x‖ ≤ C * (2 * (N : ℝ)⁻¹) := mul_le_mul_of_nonneg_left hnorm hC0
       _ = 2 * C / N := by ring
-  calc |ℓ - μ.1 x| = |(ℓ - μ.1 (toPlane zN) / N) + (μ.1 (toPlane zN) / N - μ.1 x)| := by ring_nf
-    _ ≤ |ℓ - μ.1 (toPlane zN) / N| + |μ.1 (toPlane zN) / N - μ.1 x| := abs_add_le _ _
+  calc |ℓ - μ.val x| = |(ℓ - μ.val (toPlane zN) / N) + (μ.val (toPlane zN) / N - μ.val x)| := by ring_nf
+    _ ≤ |ℓ - μ.val (toPlane zN) / N| + |μ.val (toPlane zN) / N - μ.val x| := abs_add_le _ _
     _ ≤ 2 * m / N + 2 * C / N := add_le_add h4 h5
     _ = (2 * m + 2 * C) / N := by ring
 
 theorem tendsto_floor_div_eq (hG0 : ∀ z, 0 ≤ G z) (hsub : ∀ z w, G (z + w) ≤ G z + G w)
     (hbd : ∀ z, G z ≤ m * l1 z) (hm : 0 ≤ m) (μ : PlaneNorm)
     (hlim : ∀ z : ℤ × ℤ,
-      Tendsto (fun n : ℕ => G (n • z) / n) atTop (𝓝 (μ.1 (toPlane z))))
+      Tendsto (fun n : ℕ => G (n • z) / n) atTop (𝓝 (μ.val (toPlane z))))
     (x : Plane) :
-    Tendsto (fun n : ℕ => G (latticeFloor ((n : ℝ) • x)) / n) atTop (𝓝 (μ.1 x)) := by
+    Tendsto (fun n : ℕ => G (latticeFloor ((n : ℝ) • x)) / n) atTop (𝓝 (μ.val x)) := by
   obtain ⟨ℓ, hℓ⟩ := exists_tendsto_floor hG0 hsub hbd hm x
-  obtain ⟨C, hC0, hC⟩ := Convex.exists_le_mul_norm μ.1
+  obtain ⟨C, hC0, hC⟩ := Convex.exists_le_mul_norm μ.val
   have hK : 0 ≤ 2 * m + 2 * C := by positivity
-  have hℓx : ℓ = μ.1 x := by
+  have hℓx : ℓ = μ.val x := by
     by_contra hne
-    have hd : 0 < |ℓ - μ.1 x| := abs_pos.2 (sub_ne_zero.2 hne)
-    obtain ⟨N, hN⟩ := exists_nat_gt ((2 * m + 2 * C) / |ℓ - μ.1 x|)
+    have hd : 0 < |ℓ - μ.val x| := abs_pos.2 (sub_ne_zero.2 hne)
+    obtain ⟨N, hN⟩ := exists_nat_gt ((2 * m + 2 * C) / |ℓ - μ.val x|)
     have hNpos : 0 < N := by
       have : (0 : ℝ) < N := lt_of_le_of_lt (div_nonneg hK hd.le) hN
       exact_mod_cast this
@@ -266,10 +266,10 @@ theorem tendsto_floor_div_eq (hG0 : ∀ z, 0 ≤ G z) (hsub : ∀ z w, G (z + w)
 theorem floorMean_tendsto_pnat (hG0 : ∀ z, 0 ≤ G z) (hsub : ∀ z w, G (z + w) ≤ G z + G w)
     (hbd : ∀ z, G z ≤ m * l1 z) (hm : 0 ≤ m) (μ : PlaneNorm)
     (hlim : ∀ z : ℤ × ℤ,
-      Tendsto (fun n : ℕ => G (n • z) / n) atTop (𝓝 (μ.1 (toPlane z))))
+      Tendsto (fun n : ℕ => G (n • z) / n) atTop (𝓝 (μ.val (toPlane z))))
     (x : Plane) :
     Tendsto (fun k : ℕ+ => ((k : ℕ) : ℝ)⁻¹ * G (latticeFloor (((k : ℕ) : ℝ) • x)))
-      atTop (𝓝 (μ.1 x)) :=
+      atTop (𝓝 (μ.val x)) :=
   ((tendsto_floor_div_eq hG0 hsub hbd hm μ hlim x).comp tendsto_PNat_val_atTop_atTop).congr
     fun _ => (inv_mul_eq_div _ _).symm
 

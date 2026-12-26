@@ -82,9 +82,9 @@ theorem nonempty_tensor_image_linearEquiv (p q : IdempotentMatrix R) :
       p.tensorMatrix q := by
     have h := TensorProduct.toMatrix_map bp bq bp bq p.matrix.mulVecLin q.matrix.mulVecLin
     have hp : LinearMap.toMatrix bp bp p.matrix.mulVecLin = p.matrix :=
-      LinearMap.toMatrix'_toLin' p.matrix
+      Matrix.toMatrix'_mulVecLin p.matrix
     have hq : LinearMap.toMatrix bq bq q.matrix.mulVecLin = q.matrix :=
-      LinearMap.toMatrix'_toLin' q.matrix
+      Matrix.toMatrix'_mulVecLin q.matrix
     rw [hp, hq] at h
     ext i j
     simpa [b, IdempotentMatrix.tensorMatrix, LinearMap.toMatrix_apply,
@@ -217,7 +217,7 @@ theorem existsUnique_kZeroMul (R : Type u) [CommRing R] :
   have hext {A : Type u} [AddCommGroup A] (f g : KZero R →+ A)
       (h : ∀ p, f (kZeroClass R p) = g (kZeroClass R p)) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   -- Descend separately in the second variable, then in the first.
   let v (p : IdempotentMatrix R) : KZero R →+ KZero R :=
@@ -269,7 +269,7 @@ theorem kZeroMul_comm (x y : KZero R) : kZeroMul R x y = kZeroMul R y x := by
   have hext {A : Type u} [AddCommGroup A] (f g : KZero R →+ A)
       (h : ∀ p, f (kZeroClass R p) = g (kZeroClass R p)) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   have h : kZeroMul R = (kZeroMul R).flip := by
     apply hext
@@ -295,7 +295,7 @@ theorem kZeroMul_assoc (x y z : KZero R) :
   have hext {A : Type u} [AddCommGroup A] (f g : KZero R →+ A)
       (h : ∀ p, f (kZeroClass R p) = g (kZeroClass R p)) : f = g := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   -- Prove the tensor associator identity on triples of actual matrix images.
   have hgen (p q r : IdempotentMatrix R) :
@@ -349,7 +349,7 @@ theorem kZeroMul_one_left (x : KZero R) :
   have h : kZeroMul R (kZeroClass R (IdempotentMatrix.identity R 1)) =
       AddMonoidHom.id (KZero R) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro p
     change kZeroMul R (kZeroClass R (IdempotentMatrix.identity R 1))
       (kZeroClass R p) = kZeroClass R p
@@ -383,10 +383,10 @@ theorem kZeroMap_mul (φ : R →+* S) (x y : KZero R) :
   have h : (kZeroMul R).compr₂ (kZeroMap φ) =
       ((kZeroMul S).compl₂ (kZeroMap φ)).comp (kZeroMap φ) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro p
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro q
     change kZeroMap φ (kZeroMul R (kZeroClass R p) (kZeroClass R q)) =
       kZeroMul S (kZeroMap φ (kZeroClass R p)) (kZeroMap φ (kZeroClass R q))

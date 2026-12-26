@@ -162,7 +162,7 @@ theorem powerset_𝔹_def :
       simp_all
 
 /-- Boolean negation, defined as the symmetric difference with `true`. -/
-protected abbrev not (p : ZFBool) : ZFBool := ⟨true Δ p.1, by
+protected abbrev not (p : ZFBool) : ZFBool := ⟨true Δ p.val, by
   let ⟨p, hp⟩ := p
   rw [mem_𝔹_iff] at hp ⊢
   rcases hp with rfl | rfl

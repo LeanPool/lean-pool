@@ -102,7 +102,7 @@ noncomputable def infra78SeqDiagramTransfer {P : SingleModelData K} {ν : Cardin
     rw [this]; exact seq.concat_bounded
   few_exceptions := fun {β} Z hZ => by
     refine le_trans ?_ (seq.few_exceptions Z hZ)
-    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
       (by
         intro j₁ j₂ hj
         apply Subtype.ext

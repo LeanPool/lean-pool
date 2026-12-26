@@ -35,7 +35,7 @@ theorem P5606T1SubtileTerminalTransport
         BandPackingSymmetryQuadrupleAction w
           ![q 0, q a.succ, q (a + 1).succ, q (a + 2).succ] =
             FordRecursiveQuadruple P) ∨
-      (∃ K : DiamondParameter, 1 < K.1 ∧
+      (∃ K : DiamondParameter, 1 < K.val ∧
         BandPackingSymmetryQuadrupleAction w
           ![q 0, q a.succ, q (a + 1).succ, q (a + 2).succ] =
             DiamondRecursiveQuadruple K))

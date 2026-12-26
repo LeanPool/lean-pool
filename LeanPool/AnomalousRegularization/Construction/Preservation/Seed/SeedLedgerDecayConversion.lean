@@ -146,7 +146,7 @@ theorem stage_invariant_constants_mono : Assembly.StageInvariantConstantsMonoSta
     hG0, hHprod, _hprod, _hm0, hmm, _hmb⟩
   rcases hI with ⟨hnat, htags, hgen, hshift, htrans, hcert, henv, hled, hkern, _hschur,
     hquiet⟩
-  have hres (v : CompIn G.comps) : compReserve kI v.1 = compReserve kS v.1 := by
+  have hres (v : CompIn G.comps) : compReserve kI v.val = compReserve kS v.val := by
     simp only [compReserve, hG0, hHprod]
   have hdom : ∀ p c, G.innerDomain (Set.Icc tS tf) kI.mEnv p c ⊆
       G.innerDomain (Set.Icc tS tf) kS.mEnv p c := by
@@ -172,7 +172,7 @@ theorem stage_invariant_constants_mono : Assembly.StageInvariantConstantsMonoSta
     exact (ctxSize_weight_mono D bw j₀ G.level _ _ hLstar).trans hsize
   · intro K hK
     obtain ⟨ha, hm⟩ := henv K (fun v => (hK v).trans hKs)
-    have henvMono (F : ChartedFamily (CompIn G.comps) (fun v => hr v.1.root) Dm OddSlot
+    have henvMono (F : ChartedFamily (CompIn G.comps) (fun v => hr v.val.root) Dm OddSlot
         (StageCtx D bw j₀ G.level)) (b : CompIn G.comps → CompIn G.comps → ℝ)
         (hh : IsEnvelope F (G.mass law) K (G.innerDomain (Set.Icc tS tf) kS.mEnv)
           (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1)) (rhoStar D kS.c₀ G.level)
@@ -244,12 +244,12 @@ private theorem schur_constants_mono
     (v u : CompIn G.comps) :
     kernelSchurMatrix ν ρ π k Dm a b c
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1) v u ≤
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val) v u ≤
     kernelSchurMatrix ν ρ π k Dm a b C
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1) v u := by
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val) v u := by
   unfold kernelSchurMatrix
   apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
   apply Finset.sum_le_sum
@@ -276,8 +276,8 @@ theorem seed_ledger_decay_conversion :
   let c : ℕ → ℝ := fun j => max (kI.cker j) 0
   have hc (j : ℕ) : 0 ≤ c j := le_max_right _ _
   have hh (kk : Fin (kI.Ks + 1)) := FullLift.uniform_native_kernel_schur_of_certificates
-    α s q hα0 hα1 hs0 hs1 hq Λ hΛ ζ hζ bw hbw kk.1
-    (kk.1 + succSchedD D₀ N p (H+1)) (succSchedD D₀ N p (H+1)) le_rfl c (fun j _ => hc j)
+    α s q hα0 hα1 hs0 hs1 hq Λ hΛ ζ hζ bw hbw kk.val
+    (kk.val + succSchedD D₀ N p (H+1)) (succSchedD D₀ N p (H+1)) le_rfl c (fun j _ => hc j)
   choose A hA m₀ hm₀ hb using hh
   let Atot : ℝ := ∑ kk, A kk
   have hAtot : 0 ≤ Atot := Finset.sum_nonneg fun kk _ => hA kk
@@ -316,12 +316,12 @@ theorem seed_ledger_decay_conversion :
   rcases hI with ⟨hnat, _htags, _hgen, _hshift, htrans, hcert, _henv, hledger, hkern, _hschur,
     _hquiet⟩
   have hprod : kS.Hprod = kS.G0 + H + 1 := halloc.2.2.2.2.2.2.2.2.1
-  have hreserve (v : CompIn seed.comps) : 0 ≤ compReserve kS v.1 := by
-    have hg : compGrade v.1 = 0 := by simp only [compGrade, hseed.2.1 v, List.length_nil]
+  have hreserve (v : CompIn seed.comps) : 0 ≤ compReserve kS v.val := by
+    have hg : compGrade v.val = 0 := by simp only [compGrade, hseed.2.1 v, List.length_nil]
     exact (by positivity : (0 : ℝ) ≤ 1 / ((kS.Hprod : ℝ) + 1)).trans
-      (Buffer.compReserve_ge_allocated_gap kS H hprod v.1 (by rw [hg]; omega))
-  have hreserve2 (v : CompIn seed.comps) : compReserve kS v.1 ≤ 2 :=
-    (Buffer.compReserve_le_one kS v.1).trans (by norm_num)
+      (Buffer.compReserve_ge_allocated_gap kS H hprod v.val (by rw [hg]; omega))
+  have hreserve2 (v : CompIn seed.comps) : compReserve kS v.val ≤ 2 :=
+    (Buffer.compReserve_le_one kS v.val).trans (by norm_num)
   have hwidth (v u : CompIn seed.comps) (γ : seed.fam.Γ v u) :
       (seed.kernelOf (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK v u γ).width =
         (seed.fam.identity v u γ).record.width := (hkern v u γ).2.1
@@ -354,8 +354,8 @@ theorem seed_ledger_decay_conversion :
     (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK hwidth tS tf
     (rhoStar D kI.c₀ seed.level) (Ce * D.eps n ^ τe) (seed.mass law) (seed.marker law)
     hρpos (hρle.trans hεmono) hρle hlen
-    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.1) hledger w hw
+    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.val) hledger w hw
   have hq16D : D.q < 17 / 16 := hDq.symm ▸ hq.2.1
   have hn1 : 1 ≤ n := by rw [hseed.1] at hi; exact hi
   have hstep : D.eps n ≤ 2 * D.eps (n-1) ^ q := by

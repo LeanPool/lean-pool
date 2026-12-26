@@ -129,12 +129,12 @@ theorem continuous_torusLift {v : (Fin n → ℝ) → ℂ} (hv : Continuous v)
 
 theorem mFourier_torusProj (k : Fin n → ℤ) (x : Fin n → ℝ) :
     UnitAddTorus.mFourier k (torusProj x) = character k (fun j => (x j : ℂ)) := by
-  have h : ∀ j, fourier (k j) ((x j : ℝ) : UnitAddCircle) =
+  have h : ∀ j, AddCircle.fourier (k j) ((x j : ℝ) : UnitAddCircle) =
       Complex.exp (2 * Real.pi * Complex.I * (k j : ℂ) * (x j : ℂ)) := by
     intro j
-    rw [fourier_coe_apply]
+    rw [AddCircle.fourier_coe_apply]
     simp
-  change ∏ j, fourier (k j) ((x j : ℝ) : UnitAddCircle) = _
+  change ∏ j, AddCircle.fourier (k j) ((x j : ℝ) : UnitAddCircle) = _
   simp only [h, ← Complex.exp_sum, character]
   congr 1
   rw [Finset.mul_sum]

@@ -375,7 +375,7 @@ private lemma sum_X_pow_eq_multinomial_sum (m : ℕ) :
               (fun x => Multiset.count x ↑a))
             = (↑a : Multiset (Fin (k + 1))).card :=
         Multiset.toFinset_sum_count_eq _
-      have hcard_eq : (↑a : Multiset (Fin (k + 1))).card = m := a.2
+      have hcard_eq : (↑a : Multiset (Fin (k + 1))).card = m := a.property
       rw [show
           (((↑a : Multiset (Fin (k + 1))).toFinset.sum
               fun x => (↑a : Multiset (Fin (k + 1))).toFinsupp x) : ℕ)
@@ -444,7 +444,7 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
                         from even_iff_two_dvd.mp (by simp +arith +decide [parity_simps]))])
               rw [h_multinomial, MvPolynomial.coeff_sum]
               rw [Finset.sum_eq_single (fun i => c i - (σ i : ℕ))]
-              · norm_num [MvPolynomial.coeff_smul, MvPolynomial.coeff_X_pow,
+              · norm_num [AddMonoidAlgebra.coeff_smul, MvPolynomial.coeff_X_pow,
                   Finset.prod_pow_eq_pow_sum]
                 erw [MvPolynomial.coeff_C_mul]
                 rw [Nat.cast_div_charZero]
@@ -458,7 +458,7 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
                 · rw [← h_coeff]
                   norm_num +zetaDelta at *
                   exact Nat.prod_factorial_dvd_factorial_sum univ fun i => c i - ↑(σ i)
-              · intro d hd hd'; rw [MvPolynomial.coeff_smul]
+              · intro d hd hd'; rw [AddMonoidAlgebra.coeff_smul]
                 simp_all (config := { decide := Bool.true }) only [nsmul_eq_mul, mul_eq_zero,
                   Nat.cast_eq_zero, Nat.div_eq_zero_iff]
                 rw [show (∏ i : Fin (k + 1),
@@ -487,7 +487,7 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
             -- By definition of $snd$, we know that $snd(i) = \sigma(i)$ for all $i$.
             have hsnd : ∀ i, snd i = (σ i : ℕ) := by
               intro i; specialize a_1; replace a := congr_arg (fun f => f i) a;
-              simp_all only [ne_eq, Finsupp.coe_add, Pi.add_apply]
+              simp_all only [ne_eq, FunLike.coe_add, Pi.add_apply]
               obtain ⟨left, right⟩ := a_1
               -- Since snd is a monomial in the product of X_i^( i), its support is exactly the set
               -- of indices where  i is non-zero. Therefore, (snd i) must equal ( i : ℕ).
@@ -509,7 +509,7 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
                       Decidable.not_not]
                 exact h_snd_support
               simp +decide [h_snd_support, Finsupp.single_apply]
-            simp_all +decide only [toFinsupp, ne_eq, Finsupp.ext_iff, Finsupp.coe_add, Pi.add_apply,
+            simp_all +decide only [toFinsupp, ne_eq, Finsupp.ext_iff, FunLike.coe_add, Pi.add_apply,
                 Finsupp.coe_mk, Fin.val_eq_zero_iff, implies_true, and_true]
             exact fun i => eq_tsub_of_add_eq <| a i
           · contrapose!
@@ -518,7 +518,7 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
             simp_all only [Finset.mem_antidiagonal, mul_ne_zero_iff, ne_eq]
             obtain ⟨left, right⟩ := a
             ext a : 1
-            simp_all only [Finsupp.coe_add, Finsupp.coe_mk, Pi.add_apply, Nat.sub_add_cancel]
+            simp_all only [FunLike.coe_add, Finsupp.coe_mk, Pi.add_apply, Nat.sub_add_cancel]
       next h =>
         rw [Finset.sum_eq_zero]
         intros
@@ -529,7 +529,7 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
         simp_all only
         rw [Finsupp.ext_iff] at a
         specialize a w
-        simp_all only [Finsupp.coe_add, Pi.add_apply]
+        simp_all only [FunLike.coe_add, Pi.add_apply]
         -- Since $snd w < \sigma w$, the exponent of $w$ in $snd$ is less than $\sigma w$, which
         -- means the coefficient of $snd$ in the product of $X_i^{\sigma i}$ is zero.
         have h_snd_w : snd w < σ w := by
@@ -538,12 +538,12 @@ lemma coeff_term (c : Fin (k + 1) → ℕ) (m : ℕ) (σ : Equiv.Perm (Fin (k + 
           linarith
         rw [Finset.prod_eq_prod_sdiff_singleton_mul <| Finset.mem_univ w]
         rw [MvPolynomial.coeff_mul]
-        have fwd : LE.le (α := ℕ) (snd w : ℕ) (σ w : Fin (k + 1)).1 := le_of_lt h_snd_w
-        have fwd_1 : c w ≤ (σ w).1 := le_of_lt h
+        have fwd : LE.le (α := ℕ) (snd w : ℕ) (σ w : Fin (k + 1)).val := le_of_lt h_snd_w
+        have fwd_1 : c w ≤ (σ w).val := le_of_lt h
         refine Or.inr <| Finset.sum_eq_zero fun x hx => ?_
         simp_all only [mem_antidiagonal, mul_eq_zero]
         subst hx
-        simp_all only [Finsupp.coe_add, Pi.add_apply]
+        simp_all only [FunLike.coe_add, Pi.add_apply]
         obtain ⟨fst_1, snd⟩ := x
         simp_all only
         rw [MvPolynomial.coeff_X_pow]

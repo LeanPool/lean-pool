@@ -198,11 +198,9 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         have h1 : (Level102.lam (t η) (hv η)).Same (Level102.rebase ψ hs' q2) := hS
         have h2 : r η = r1 := hrη η rfl
         have h3 := LamType.Same.trans hL (hφS η) h1
-        rw [h2] at h3
-        exact LamType.Same.trans hL hSr1 h3
+        rw [h2] at h3; exact LamType.Same.trans hL hSr1 h3
   obtain ⟨F, e, m, hFz, hV, hMap, hcoh, hGood⟩ :=
     infra_10_2_chain K hL lam0.ord le_rfl F0 hF0 Good step
-  have hδ : lam0.ord ≤ lam0.ord := le_rfl
   let eI : Ordinal.{u} → Ordinal.{u} → TCar lam0 → TCar lam0 := fun i k =>
     if i < k then e i k else id
   have hSR : ∀ i k, i ≤ k → k ≤ lam0.ord → SR K (F i).sA (F k).sA (eI i k) := by

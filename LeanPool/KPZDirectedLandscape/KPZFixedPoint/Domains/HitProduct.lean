@@ -109,7 +109,7 @@ private theorem domain_gridMoment_bound (J : Finset ℝ) (i : J) (b R : ℝ) (n 
         dsimp only [f]
         split_ifs <;> positivity) fun j _ => hfactor j
     _ = Real.exp (R * b ^ 2 * J.card) := by
-      rw [Finset.prod_const, Finset.card_univ, Fintype.card_coe, ← Real.exp_nat_mul, mul_comm]
+      rw [Finset.prod_const, Finset.card_univ, Fintype.card_coe, ← Real.exp_natCast_mul, mul_comm]
     _ ≤ _ := Real.exp_le_exp.mpr
       (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hJ) (mul_nonneg hR (sq_nonneg b)))
 

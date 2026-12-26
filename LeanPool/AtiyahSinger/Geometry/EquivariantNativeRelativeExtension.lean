@@ -168,8 +168,8 @@ theorem exists_equivariant_native_relative_excision_data
   intro σT σF hσT hσF hσTvalue c hc hcg hcext h k
   let IG := 𝓘(ℝ, VG)
   let i : C(U, M) := ContinuousMap.subtypeVal (U : Set M)
-  let EU := E.pullback i contMDiff_subtype_val
-  let FU := F.pullback i contMDiff_subtype_val
+  let EU := E.pullback i contMDiff_subtypeVal
+  let FU := F.pullback i contMDiff_subtypeVal
   let KU : Set U := i ⁻¹' K
   let LU : Set U := i ⁻¹' L
   have hKU : K ⊆ U := hKL.trans hLU
@@ -183,7 +183,7 @@ theorem exists_equivariant_native_relative_excision_data
     change (g • x : U).val ∈ K ↔ x.val ∈ K
     rw [hU]
     exact hKi g x.val
-  let j : C(U, N) := ⟨fun x ↦ (e x).val, continuous_subtype_val.comp e.continuous⟩
+  let j : C(U, N) := ⟨fun x ↦ (e x).val, continuous_subtypeVal.comp e.continuous⟩
   let KN : Set N := j '' KU
   have hKN : IsCompact KN := hKUc.image j.continuous
   have hKNi (g : G) (y : N) : g • y ∈ KN ↔ y ∈ KN := by
@@ -222,12 +222,12 @@ theorem exists_equivariant_native_relative_excision_data
   let := modelTopology (EuclideanSpace ℂ (Fin F.rank)) ((i : U → M) *ᵖ F.Fiber)
   let σEU : EquivariantStructure G EU.Fiber := σT.modelPullback i hU
   let σFU : EquivariantStructure G FU.Fiber := σF.modelPullback i hU
-  have hσEU := σT.modelPullback_isSmooth IG hσT i hU contMDiff_subtype_val
-  have hσFU := σF.modelPullback_isSmooth IG hσF i hU contMDiff_subtype_val
+  have hσEU := σT.modelPullback_isSmooth IG hσT i hU contMDiff_subtypeVal
+  have hσFU := σF.modelPullback_isSmooth IG hσF i hU contMDiff_subtypeVal
   let cU (x : U) : EU.Fiber x →L[ℂ] FU.Fiber x :=
     (c.linearMap x.val).toContinuousLinearMap
   have hcU : IsSmoothBundleMap (n := n) (r := EU.rank) (q := FU.rank)
-      (fun x ↦ (cU x).toLinearMap) := hc.pullback i contMDiff_subtype_val
+      (fun x ↦ (cU x).toLinearMap) := hc.pullback i contMDiff_subtypeVal
   have hcUg (g : G) (x : U) (v : EU.Fiber x) :
       cU (g • x) (σEU.linearMap g x v) = σFU.linearMap g x (cU x v) := by
     let D : TotalSpace Unit T → TotalSpace Unit F.Fiber :=
@@ -236,8 +236,8 @@ theorem exists_equivariant_native_relative_excision_data
     exact (congrArg D (σT.modelPullback_lift i hU g x v)).trans
       ((congrArg (TotalSpace.mk (g • i x)) (hcg g (i x) v)).trans
         (σF.modelPullback_lift i hU g x (cU x v)).symm)
-  obtain ⟨hUmetric, hhU, _⟩ := h.existsUnique_pullback i contMDiff_subtype_val
-  obtain ⟨kUmetric, hkU, _⟩ := k.existsUnique_pullback i contMDiff_subtype_val
+  obtain ⟨hUmetric, hhU, _⟩ := h.existsUnique_pullback i contMDiff_subtypeVal
+  obtain ⟨kUmetric, hkU, _⟩ := k.existsUnique_pullback i contMDiff_subtypeVal
   let μU := μ.comap (Subtype.val : U → M)
   -- Pull back the actual exterior frames determined by c, retaining their canonical trivial target.
   obtain ⟨τT, τF, hτT, hτF, hτc, hτTg, hτFg⟩ :=
@@ -249,9 +249,9 @@ theorem exists_equivariant_native_relative_excision_data
   let τEU (x : WU) := τT ⟨i x.val, hWU x⟩
   let τFU (x : WU) := τF ⟨i x.val, hWU x⟩
   have hτEU := isSmoothBundleMap_exteriorFrame_pullback E W WU i
-    contMDiff_subtype_val hWU τT hτT
+    contMDiff_subtypeVal hWU τT hτT
   have hτFU := isSmoothBundleMap_exteriorFrame_pullback F W WU i
-    contMDiff_subtype_val hWU τF hτF
+    contMDiff_subtypeVal hWU τF hτF
   have hWUi (g : G) (x : WU) : i (g • x.val) ∈ W := by
     change (g • x.val : U).val ∉ K
     rw [hU]

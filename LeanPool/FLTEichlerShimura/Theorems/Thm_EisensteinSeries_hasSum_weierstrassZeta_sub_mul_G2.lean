@@ -410,7 +410,7 @@ lemma row_eq_crow_add {z : ℂ} (hz : ¬ IsLatticePt τ z) (m : ℤ) :
 lemma im_int_mul (m : ℤ) : ((m : ℂ) * τ).im = m * τ.im := by simp
 
 lemma summable_crow_nat (z : ℂ) : Summable fun n : ℕ => crow τ z n := by
-  have hτ : 0 < τ.im := τ.2
+  have hτ : 0 < τ.im := τ.coe_im_pos
   set ρ : ℝ := Real.exp (-2 * π * τ.im) with hρ
   have hρ0 : 0 ≤ ρ := (Real.exp_pos _).le
   have hρ1 : ρ < 1 := by rw [hρ, Real.exp_lt_one_iff]; nlinarith [Real.pi_pos]
@@ -444,9 +444,9 @@ lemma summable_crow_nat (z : ℂ) : Summable fun n : ℕ => crow τ z n := by
   rw [hsplit]
   refine (norm_add_le _ _).trans ?_
   have e1 : Real.exp (-2 * π * (((n : ℤ) : ℂ) * τ).im) = ρ ^ n := by
-    rw [im_int_mul, hρ, ← Real.exp_nat_mul]; push_cast; ring_nf
+    rw [im_int_mul, hρ, ← Real.exp_natCast_mul]; push_cast; ring_nf
   have e2 : Real.exp (2 * π * (z - ((n : ℤ) : ℂ) * τ).im) = Real.exp (2 * π * z.im) * ρ ^ n := by
-    rw [Complex.sub_im, im_int_mul, hρ, ← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
+    rw [Complex.sub_im, im_int_mul, hρ, ← Real.exp_natCast_mul, ← Real.exp_add]; push_cast; ring_nf
   rw [e1] at hb1
   rw [e2] at hb2
   calc _ ≤ 2 * π * ρ ^ n / (1 - ρ) + 2 * π * (Real.exp (2 * π * z.im) * ρ ^ n) / (1 - ρ) :=
@@ -454,7 +454,7 @@ lemma summable_crow_nat (z : ℂ) : Summable fun n : ℕ => crow τ z n := by
     _ = A * ρ ^ n := by rw [hA, hK]; field_simp
 
 lemma summable_crow_neg (z : ℂ) : Summable fun n : ℕ => crow τ z (-n) := by
-  have hτ : 0 < τ.im := τ.2
+  have hτ : 0 < τ.im := τ.coe_im_pos
   set ρ : ℝ := Real.exp (-2 * π * τ.im) with hρ
   have hρ0 : 0 ≤ ρ := (Real.exp_pos _).le
   have hρ1 : ρ < 1 := by rw [hρ, Real.exp_lt_one_iff]; nlinarith [Real.pi_pos]
@@ -491,9 +491,9 @@ lemma summable_crow_neg (z : ℂ) : Summable fun n : ℕ => crow τ z (-n) := by
   rw [hsplit]
   refine (norm_sub_le _ _).trans ?_
   have e1 : Real.exp (-2 * π * (((n : ℤ) : ℂ) * τ).im) = ρ ^ n := by
-    rw [im_int_mul, hρ, ← Real.exp_nat_mul]; push_cast; ring_nf
+    rw [im_int_mul, hρ, ← Real.exp_natCast_mul]; push_cast; ring_nf
   have e2 : Real.exp (-2 * π * (z + ((n : ℤ) : ℂ) * τ).im) = Real.exp (-2 * π * z.im) * ρ ^ n := by
-    rw [Complex.add_im, im_int_mul, hρ, ← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
+    rw [Complex.add_im, im_int_mul, hρ, ← Real.exp_natCast_mul, ← Real.exp_add]; push_cast; ring_nf
   rw [e2] at hb2
   rw [e1] at hb1
   calc _ ≤ 2 * π * (Real.exp (-2 * π * z.im) * ρ ^ n) / (1 - ρ) + 2 * π * ρ ^ n / (1 - ρ) :=

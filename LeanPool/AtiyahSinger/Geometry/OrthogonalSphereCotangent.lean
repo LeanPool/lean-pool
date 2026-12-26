@@ -218,7 +218,7 @@ private theorem continuousAt_orthogonalSphereInverseDerivative (r : ℕ)
     simpa only [hD] using h
   let parameter (q : Q) : Mat × OrthogonalSphere r := (q.1⁻¹.val, D q.1 q.2.proj)
   have hparameter : ContinuousAt parameter q₀ :=
-    (continuous_subtype_val.continuousAt.comp continuousAt_fst.inv).prodMk hbase
+    (continuous_subtypeVal.continuousAt.comp continuousAt_fst.inv).prodMk hbase
   -- Differentiate the smooth full-matrix extension only in its sphere variable.
   have hfamily : ContMDiffAt (((𝓘(ℝ, Mat)).prod J).prod J) J ∞
       (fun p : (Mat × OrthogonalSphere r) × OrthogonalSphere r ↦ F p.1.1 p.2)

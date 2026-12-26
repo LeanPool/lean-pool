@@ -37,14 +37,14 @@ lemma csqrt_deriv (z : ℍ) : deriv (fun a : ℂ => cexp ((1 / (2 : ℂ))* (log 
   have : (fun a ↦ cexp (1 / 2 * Complex.log a)) = cexp ∘ (fun a ↦ (1 / 2 * Complex.log a)) := by
     ext z
     simp only [one_div, comp_apply]
-  have hzz : ↑z ∈ slitPlane := mem_slitPlane_iff.mpr (Or.inr (ne_of_lt z.2).symm)
+  have hzz : ↑z ∈ slitPlane := mem_slitPlane_iff.mpr (Or.inr (ne_of_lt z.coe_im_pos).symm)
   rw [this, deriv_comp]
   · simp only [one_div, Complex.deriv_exp, deriv_const_mul_field', neg_mul,
     smul_eq_mul]
     rw [Complex.exp_neg]
     field_simp
     have hsq : cexp (Complex.log (z : ℂ) / 2) ^ 2 = cexp (Complex.log (z : ℂ)) := by
-      rw [← Complex.exp_nat_mul]; grind
+      rw [← Complex.exp_natCast_mul]; grind
     simpa [hsq, (Complex.hasDerivAt_log hzz).deriv, Complex.exp_log <| ne_zero z]
       using Complex.mul_inv_cancel <| ne_zero z
   · exact DifferentiableAt.cexp differentiableAt_id
@@ -52,24 +52,24 @@ lemma csqrt_deriv (z : ℍ) : deriv (fun a : ℂ => cexp ((1 / (2 : ℂ))* (log 
     refine Complex.differentiableAt_log hzz
 
 lemma csqrt_differentiableAt (z : ℍ) : DifferentiableAt ℂ csqrt z :=
-  (Complex.differentiableAt_log (mem_slitPlane_iff.mpr (Or.inr (ne_of_lt z.2).symm))).const_mul
+  (Complex.differentiableAt_log (mem_slitPlane_iff.mpr (Or.inr (ne_of_lt z.coe_im_pos).symm))).const_mul
     _ |>.cexp
 
 
 lemma csqrt_I : (csqrt (Complex.I)) ^ 24 = 1 := by
   unfold csqrt
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   conv =>
     enter [1, 1]
     rw [← mul_assoc, show ((24 : ℕ) : ℂ) * (1 / 2) = (12 : ℕ) by field_simp; ring]
-  rw [Complex.exp_nat_mul, Complex.exp_log I_ne_zero]
+  rw [Complex.exp_natCast_mul, Complex.exp_log I_ne_zero]
   have : Complex.I ^ 12 = (.I ^ 4) ^ 3 := by rw [← npow_mul]
   simp [this, Complex.I_pow_four]
 
 lemma csqrt_pow_24 (z : ℂ) (hz : z ≠ 0) : (csqrt z) ^ 24 = z ^ 12 := by
   unfold csqrt
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   conv =>
     enter [1, 1]
     rw [← mul_assoc, show ((24 : ℕ) : ℂ) * (1 / 2) = (12 : ℕ) by field_simp; ring]
-  rw [Complex.exp_nat_mul, Complex.exp_log hz]
+  rw [Complex.exp_natCast_mul, Complex.exp_log hz]

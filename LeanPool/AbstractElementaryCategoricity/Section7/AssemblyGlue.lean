@@ -44,7 +44,7 @@ theorem infra_78_matrix_assembly_level (P : SingleModelData K) :
   have hκel : κ ∈ P.eligible := Tail.mem (infra_73_tail P μ hμInf) hκT
   have hrecμθ : μ ∈ recursionClosedLevels P θ := (hμ.2.1 θ hθ hθμ).1
   have hrecκθ : κ ∈ recursionClosedLevels P θ := hκTθ.1
-  have hpfin : #p.idx < ℵ₀ := Cardinal.mk_lt_aleph0
+  have hpfin : #p.idx < ℵ₀ := Cardinal.mk_lt_aleph0 p.idx
   have hidxθ : #p.idx ≤ θ := hpfin.le.trans hθ
   have hidxμ : #p.idx < μ := hpfin.trans_le hμInf
   have hidxρ : #p.idx ≤ ρ := hidxμ.le.trans hlρ.le
@@ -63,7 +63,7 @@ theorem infra_78_matrix_assembly_level (P : SingleModelData K) :
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact (add_le_add hidxμ.le hc).trans (add_eq_self hμInf).le
   have hcof : ∀ δ : (Order.succ ρ).ord.ToType, Order.IsSuccLimit δ →
-      #p.idx < (Ordinal.ToType.toOrd δ).1.cof := fun δ hδ => infra_78_finite_lt_stage_cof δ hδ
+      #p.idx < (Ordinal.ToType.toOrd δ).val.cof := fun δ hδ => infra_78_finite_lt_stage_cof δ hδ
   obtain ⟨i, -, hiso⟩ := infra_78_isolation_over_A P μ hμInf hκT (uIdx := p.idx)
     (cIdx := θ.ord.ToType) hρκ X0 hel s0 s0.e hidx
     (infra_78_rc_inv5_all P μ hμInf hκT hρκ X0 hel (infra78CandS θ.ord.ToType) s0 s0.e hidx hcof

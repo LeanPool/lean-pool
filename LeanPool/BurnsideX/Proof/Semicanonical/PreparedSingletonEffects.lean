@@ -68,7 +68,7 @@ theorem prepared_processed_length_gt_seventyeight_of_at_most_one_neighbour
         simpa only [Nat.cast_ofNat] using
           (Nat.cast_le (α := ℚ)).mpr (show 78 ≤ (123 : ℕ) from Nat.le_add_right 78 45)
       exact hnum.trans_lt hIso
-    · have hpos : 0 < adjacent.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hempty)
+    · have hpos : 0 < adjacent.card := Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hempty)
       obtain ⟨k, hk⟩ := Finset.card_eq_one.mp (le_antisymm hfew (Nat.succ_le_of_lt hpos))
       change adjacent = {k} at hk
       have hkadj := (Finset.mem_filter.mp (show k ∈ adjacent by

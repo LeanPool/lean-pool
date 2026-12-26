@@ -1023,6 +1023,13 @@ private theorem old_boundary_membership :
   simp only [Finset.mem_insert, Finset.mem_erase, hleft, hright, false_or]
   exact and_comm
 
+private theorem replace_triangle_vertex {α : Type} [DecidableEq α] (a b z d : α)
+    (hab : a ≠ b) (hbz : b ≠ z) :
+    insert d (({a, b, z} : Finset α).erase b) = {a, d, z} := by
+  ext w
+  by_cases hwa : w = a <;> by_cases hwb : w = b <;> by_cases hwz : w = z <;>
+    simp_all [Finset.mem_insert, Finset.mem_singleton, Finset.mem_erase]
+
 private theorem hledger :
     (by
       classical
@@ -1103,9 +1110,7 @@ private theorem hledger :
       change {e.1, e.2.2} ∈ c.boundary h at hEdge
       have hcountAB : ((c.faces h).filter
           (fun G => e.1 ∈ G ∧ e.2.2 ∈ G)).card = 1 := by
-        have hprev := ih' e.1 e.2.2 hab
-        rw [ite_eq_left hEdge] at hprev
-        exact hprev
+        simpa only [ite_eq_left hEdge] using ih' e.1 e.2.2 hab
       rcases Finset.card_eq_one.mp hcountAB with ⟨F, hfilter⟩
       have hFfilter : F ∈ (c.faces h).filter
           (fun G => e.1 ∈ G ∧ e.2.2 ∈ G) := by
@@ -1128,30 +1133,19 @@ private theorem hledger :
       let N := P3523T1BoundaryFaceSplit A e.1 e.2.1 e.2.2
       let B := insert {e.1, e.2.1}
         (insert {e.2.1, e.2.2} ((c.boundary h).erase {e.1, e.2.2}))
-      have hda : e.2.1 ≠ e.1 := by
-        intro heq
-        exact hd (heq ▸ ha)
-      have hdb : e.2.1 ≠ e.2.2 := by
-        intro heq
-        exact hd (heq ▸ hb)
+      have hda : e.2.1 ≠ e.1 := fun heq => hd (heq ▸ ha)
+      have hdb : e.2.1 ≠ e.2.2 := fun heq => hd (heq ▸ hb)
       have hzF : z ∈ F := by rw [hFtriple]; simp
       have hdz : e.2.1 ≠ z := by
         intro heq
         exact hd (heq ▸ (hstage h (by omega) F hF).2 hzF)
       have hleftTriple : insert e.2.1 (F.erase e.2.2) = {e.1, e.2.1, z} := by
-        clear * - e F z hab hza hzb hFtriple
         rw [hFtriple]
-        ext w
-        by_cases hwa : w = e.1 <;> by_cases hwb : w = e.2.2 <;>
-          by_cases hwz : w = z <;>
-          simp_all [Finset.mem_insert, Finset.mem_singleton, Finset.mem_erase]
+        exact replace_triangle_vertex _ _ _ _ hab hzb.symm
       have hrightTriple : insert e.2.1 (F.erase e.1) = {e.2.1, e.2.2, z} := by
-        clear * - e F z hab hza hzb hFtriple
         rw [hFtriple]
-        ext w
-        by_cases hwa : w = e.1 <;> by_cases hwb : w = e.2.2 <;>
-          by_cases hwz : w = z <;>
-          simp_all [Finset.mem_insert, Finset.mem_singleton, Finset.mem_erase]
+        simpa only [Finset.insert_comm] using
+          replace_triangle_vertex e.2.2 e.1 z e.2.1 hab.symm hza.symm
       have hnoB (w : Fin (n + 3)) : {e.2.1, w} ∉ c.boundary h := by
         intro hP
         exact hd (hboundary_support h (by omega) {e.2.1, w} hP e.2.1 (by simp))

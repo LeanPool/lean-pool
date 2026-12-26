@@ -191,7 +191,7 @@ lemma ift_gives_graph_impl (f : E → ℝ) (μ : ℝ) (x₀ : E) (hμ : 0 < μ)
     intro n₁ n₂ heq
     have h0 : (F'.comp (ContinuousLinearMap.inr ℝ ↥T ↥N)) (n₁ - n₂) = 0 := by
       rw [map_sub, heq, sub_self]
-    have hmem : (↑(n₁ - n₂) : E) ∈ N := Submodule.sub_mem _ n₁.2 n₂.2
+    have hmem : (↑(n₁ - n₂) : E) ∈ N := Submodule.sub_mem _ n₁.property n₂.property
     -- Evaluate F'(0, n₁-n₂) at the element ⟨↑(n₁-n₂), hmem⟩ ∈ N
     have heval : (F'.comp (ContinuousLinearMap.inr ℝ ↥T ↥N)) (n₁ - n₂)
         ⟨↑(n₁ - n₂), hmem⟩ = 0 := by rw [h0]; rfl
@@ -391,7 +391,7 @@ lemma ift_gives_graph_impl₂ (f : E → ℝ) (μ : ℝ) (x₀ : E) (hμ : 0 < �
     intro n₁ n₂ heq
     have h0 : (F'.comp (ContinuousLinearMap.inr ℝ ↥T ↥N)) (n₁ - n₂) = 0 := by
       rw [map_sub, heq, sub_self]
-    have hmem : (↑(n₁ - n₂) : E) ∈ N := Submodule.sub_mem _ n₁.2 n₂.2
+    have hmem : (↑(n₁ - n₂) : E) ∈ N := Submodule.sub_mem _ n₁.property n₂.property
     have heval : (F'.comp (ContinuousLinearMap.inr ℝ ↥T ↥N)) (n₁ - n₂)
         ⟨↑(n₁ - n₂), hmem⟩ = 0 := by rw [h0]; rfl
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply] at heval

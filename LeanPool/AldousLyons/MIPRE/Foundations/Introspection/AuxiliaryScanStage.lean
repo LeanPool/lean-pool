@@ -93,7 +93,7 @@ theorem stage_correct (f : PolyTimeFun AuxiliarySource.Context BitStr) (m : Poly
     rw [applyBits_matrixBits]
     congr 1
     exact congrArg (fun f => f (AuxiliaryPrefix.solveStage L (CL.proj S y)))
-      (Matrix.toLin'_toMatrix' L)
+      (LinearMap.mulVecLin_toMatrix' L)
   simp only [stage, pair_apply, AuxiliaryProgram.equal, ap₂_apply, comp_apply,
     encoded_apply, treeEq_apply]
   change (decide (encode (applyBits (m ctx)

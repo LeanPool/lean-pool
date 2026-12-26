@@ -193,8 +193,8 @@ theorem exists_coupling_of_finite_ordered_observations {A B D : Type*}
     (hf : ∀ d, Continuous (f d)) (hg : ∀ d, Continuous (g d))
     (hfinite : ∀ F : Finset D, ∃ π : Measure ((F → ℝ) × (F → ℝ)),
       IsProbabilityMeasure π ∧
-      π.fst = μ.map (fun x d => f d.1 x) ∧
-      π.snd = ν.map (fun y d => g d.1 y) ∧
+      π.fst = μ.map (fun x d => f d.val x) ∧
+      π.snd = ν.map (fun y d => g d.val y) ∧
       ∀ᵐ p ∂π, p.1 ≤ p.2) :
     ∃ Γ : Measure (A × B), IsProbabilityMeasure Γ ∧ Γ.fst = μ ∧ Γ.snd = ν ∧
       ∀ᵐ p ∂Γ, ∀ d, f d p.1 ≤ g d p.2 := by
@@ -204,10 +204,10 @@ theorem exists_coupling_of_finite_ordered_observations {A B D : Type*}
       IsProbabilityMeasure Γ ∧ Γ.fst = μ ∧ Γ.snd = ν ∧
       ∀ᵐ p ∂Γ, ∀ d ∈ F, f d p.1 ≤ g d p.2 := by
     obtain ⟨π, hπprob, hπfst, hπsnd, hπorder⟩ := hfinite F
-    have hfm : Measurable (fun x : A => fun d : F => f d.1 x) :=
-      .of_eval fun d => (hf d.1).measurable
-    have hgm : Measurable (fun y : B => fun d : F => g d.1 y) :=
-      .of_eval fun d => (hg d.1).measurable
+    have hfm : Measurable (fun x : A => fun d : F => f d.val x) :=
+      .of_eval fun d => (hf d.val).measurable
+    have hgm : Measurable (fun y : B => fun d : F => g d.val y) :=
+      .of_eval fun d => (hg d.val).measurable
     have hR : MeasurableSet {p : (F → ℝ) × (F → ℝ) | p.1 ≤ p.2} := by
       change MeasurableSet {p : (F → ℝ) × (F → ℝ) | ∀ d, p.1 d ≤ p.2 d}
       simp only [ofPred_forall]

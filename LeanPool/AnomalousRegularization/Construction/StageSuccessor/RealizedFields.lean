@@ -132,10 +132,10 @@ theorem stage_transfer_fields : StageTransferFieldsStatement := by
     diagonal_lift_family hi, ?_, ?_⟩
   · intro p c s _hs d I t X
     classical
-    let A := c.1.recenter D (D.eps (G.level - 1 - 1) • X)
-    by_cases hA : IsAdmissibleChain D b j₀ (G.level - 1) p.1 A
+    let A := c.val.recenter D (D.eps (G.level - 1 - 1) • X)
+    by_cases hA : IsAdmissibleChain D b j₀ (G.level - 1) p.val A
     all_goals dsimp only [A] at hA
-    · have hslot : Odd A.slot := by rw [hA.2.2.2.1]; exact p.2
+    · have hslot : Odd A.slot := by rw [hA.2.2.2.1]; exact p.property
       by_cases hdg : s.IsDiag
       · intro n z
         simp only [sourceTransferredFlux, ite_eq_left hA, ite_eq_left hdg]
@@ -157,7 +157,7 @@ theorem stage_transfer_fields : StageTransferFieldsStatement := by
           rw [hctx]
           intro k t ht A B hp
           exact normalized_source_phase hi Cc s k A B hp t ht
-        have he := transferAt_periodic_of_phase_window D hi.base hi.profile p.1
+        have he := transferAt_periodic_of_phase_window D hi.base hi.profile p.val
           (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
           (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor (C s)) A hf
           hA.2.2.1 hslot t d I
@@ -168,8 +168,8 @@ theorem stage_transfer_fields : StageTransferFieldsStatement := by
       simp only [sourceTransferredFlux, ite_eq_right hA]
   · intro p c s _hs d I t X z hd
     classical
-    let A := c.1.recenter D (D.eps (G.level - 1 - 1) • X)
-    by_cases hA : IsAdmissibleChain D b j₀ (G.level - 1) p.1 A
+    let A := c.val.recenter D (D.eps (G.level - 1 - 1) • X)
+    by_cases hA : IsAdmissibleChain D b j₀ (G.level - 1) p.val A
     all_goals dsimp only [A] at hA
     · by_cases hdg : s.IsDiag
       · have hord : ((s.prov G.level).tags P).order = Mn.N + 1 + 4 * Mn.p := by
@@ -178,7 +178,7 @@ theorem stage_transfer_fields : StageTransferFieldsStatement := by
         simp only [sourceTransferredFlux, ite_eq_left hA, ite_eq_left hdg]
         rw [diagonal_coefficient_above_order hi t A hA.2.2.1 z d I (hord ▸ hd), smul_zero]
       · simp only [sourceTransferredFlux, ite_eq_left hA, ite_eq_right hdg]
-        exact transferAt_above_degree D G.level p.1 _ _ _ t A z d I hd
+        exact transferAt_above_degree D G.level p.val _ _ _ t A z d I hd
     · simp only [sourceTransferredFlux, ite_eq_right hA]
 
 /-- One actual-successor producer for the cascade and terminal entry. -/

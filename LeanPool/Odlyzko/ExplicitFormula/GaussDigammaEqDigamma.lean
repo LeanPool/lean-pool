@@ -350,7 +350,7 @@ theorem gaussDigammaPartialIntegrand_eq
       have hpow_n :
           Complex.exp (-(n : ℂ) * x) =
             Complex.exp (-x) ^ n := by
-        rw [← Complex.exp_nat_mul]
+        rw [← Complex.exp_natCast_mul]
         simp
       have hpow_s :
           Complex.exp (-(s + n) * x) =
@@ -482,7 +482,7 @@ theorem tendsto_integral_gaussDigammaPartialIntegrand
     apply hfactor.congr'
     filter_upwards [] with n
     rw [gaussDigammaPartialIntegrand_eq s n hx.ne']
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     simp
 
 theorem tendsto_gaussDigammaPartialSum

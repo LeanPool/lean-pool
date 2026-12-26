@@ -591,7 +591,7 @@ theorem IsSymbol.symbolComp (hU : IsOpen U) {a : SymbolFunction n r q}
       exact h
   -- Apply the general real bilinear estimate to the actual complex matrix composition.
   let B := (ContinuousLinearMap.compL ℂ (EuclideanSpace ℂ (Fin r))
-    (EuclideanSpace ℂ (Fin q)) (EuclideanSpace ℂ (Fin k))).bilinearRestrictScalars ℝ
+    (EuclideanSpace ℂ (Fin q)) (EuclideanSpace ℂ (Fin k))).bilinearRestrictScalars ℝ ℝ
   refine ⟨B.isBoundedBilinearMap.contDiff.comp₂_contDiffOn hb.1 ha.1, ?_⟩
   intro K hKU hK i j
   exact mixed_bilinear_estimate j hU hKU B b a l m hb.1 ha.1

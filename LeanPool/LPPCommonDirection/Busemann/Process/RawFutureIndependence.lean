@@ -42,8 +42,8 @@ theorem rawFutureIndepPast_of_actualWeakLimit
       let U : ProcessSample →
           (Sum {x : Lattice // x ∈ I} (ℕ × {x : Lattice // x ∈ J} × Fin 2) → ℝ) :=
         fun s a => match a with
-          | .inl x => s.1 x.1
-          | .inr (j, x, i) => s.2 j x.1 i
+          | .inl x => s.1 x.val
+          | .inr (j, x, i) => s.2 j x.val i
       IndepFun U (pastVariables I) (P : Measure ProcessSample) := by
   classical
   let q (n : ℕ) : ProbabilityMeasure (Environment × Fin (n + 1)) :=
@@ -59,8 +59,8 @@ theorem rawFutureIndepPast_of_actualWeakLimit
   let U : ProcessSample →
       (Sum {x : Lattice // x ∈ I} (ℕ × {x : Lattice // x ∈ J} × Fin 2) → ℝ) :=
     fun s a => match a with
-      | .inl x => s.1 x.1
-      | .inr (j, x, i) => s.2 j x.1 i
+      | .inl x => s.1 x.val
+      | .inr (j, x, i) => s.2 j x.val i
   let PastIndex := {x : Lattice // ∀ z ∈ I, ¬ z ≤ x}
   let : Countable Lattice := inferInstance
   let : Countable {x : Lattice // x ∈ I} := Subtype.countable
@@ -72,16 +72,16 @@ theorem rawFutureIndepPast_of_actualWeakLimit
     apply continuous_pi
     intro a
     cases a with
-    | inl x => exact (continuous_apply x.1).comp continuous_fst
+    | inl x => exact (continuous_apply x.val).comp continuous_fst
     | inr q =>
       rcases q with ⟨j, x, i⟩
-      exact (continuous_apply i).comp ((continuous_apply x.1).comp
+      exact (continuous_apply i).comp ((continuous_apply x.val).comp
         ((continuous_apply j).comp continuous_snd))
   have hPastcont : Continuous (pastVariables I) := by
-    change Continuous (fun s : ProcessSample => fun x : PastIndex => s.1 x.1)
+    change Continuous (fun s : ProcessSample => fun x : PastIndex => s.1 x.val)
     apply continuous_pi
     intro x
-    exact (continuous_apply x.1).comp continuous_fst
+    exact (continuous_apply x.val).comp continuous_fst
   have hUmeas : Measurable U := hUcont.measurable
   have hPastmeas : Measurable (pastVariables I) := hPastcont.measurable
   -- The finite theorem uses the same local future index and the actual
@@ -89,11 +89,11 @@ theorem rawFutureIndepPast_of_actualWeakLimit
   let F (n : ℕ) : Environment × Fin (n + 1) →
       (Sum {x : Lattice // x ∈ I} (ℕ × {x : Lattice // x ∈ J} × Fin 2) → ℝ) :=
     fun p a => match a with
-      | .inl x => p.1 x.1
+      | .inl x => p.1 x.val
       | .inr (j, x, i) =>
-          finiteBusemannEdge p.1 (h j) x.1 ((p.2.val + 1 : ℕ) : ℤ) i
+          finiteBusemannEdge p.1 (h j) x.val ((p.2.val + 1 : ℕ) : ℤ) i
   let G (n : ℕ) : Environment × Fin (n + 1) → (PastIndex → ℝ) :=
-    fun p x => p.1 x.1
+    fun p x => p.1 x.val
   have hS (n : ℕ) : Measurable (S n) :=
     measurable_fst.prodMk (measurable_finiteBusemannArrayAtSharedHorizon n h)
   have hUS (n : ℕ) : U ∘ S n = F n := by

@@ -50,7 +50,7 @@ theorem norm_klPhase_vertical_le (T : ℝ) (n : ℕ) (w : ℝ) {r : ℝ} (hr : 0
   rw [norm_klPhase_ofReal T n w hr.le, klPhase, norm_mul, norm_pow, Complex.norm_exp]
   have hz : ‖(r : ℂ) + y * Complex.I‖ ≤ r * Real.exp (y ^ 2 / (2 * r ^ 2)) := by
     refine le_of_sq_le_sq ?_ (by positivity)
-    rw [← Complex.normSq_eq_norm_sq, Complex.normSq_add_mul_I, mul_pow, ← Real.exp_nat_mul]
+    rw [← Complex.normSq_eq_norm_sq, Complex.normSq_add_mul_I, mul_pow, ← Real.exp_natCast_mul]
     have h := Real.add_one_le_exp (y ^ 2 / r ^ 2)
     have e : ((2 : ℕ) : ℝ) * (y ^ 2 / (2 * r ^ 2)) = y ^ 2 / r ^ 2 := by push_cast; field_simp
     rw [e]
@@ -74,7 +74,7 @@ theorem norm_klPhase_vertical_le (T : ℝ) (n : ℕ) (w : ℝ) {r : ℝ} (hr : 0
         Real.exp (T * (r ^ 2 - 1) / 2 - w * (r - 1) - T * y ^ 2 / 2) := by gcongr
     _ = r ^ n * Real.exp (T * (r ^ 2 - 1) / 2 - w * (r - 1)) *
         Real.exp (-((T - n / r ^ 2) / 2) * y ^ 2) := by
-      rw [mul_pow, ← Real.exp_nat_mul, mul_assoc, mul_assoc, ← Real.exp_add, ← Real.exp_add]
+      rw [mul_pow, ← Real.exp_natCast_mul, mul_assoc, mul_assoc, ← Real.exp_add, ← Real.exp_add]
       congr 2
       field_simp
       ring

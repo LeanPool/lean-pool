@@ -65,7 +65,7 @@ private theorem descentTransition_smooth (i j : A.Index) :
   let e := EuclideanSpace.equiv (Fin (A.rank j)) ℂ
   have hc := (e.symm.toContinuousLinearMap.restrictScalars ℝ).contMDiff
     |>.comp_contMDiffOn (A.contMDiffOn_coordChange i j a)
-  exact ((ContinuousLinearMap.smulRightL ℂ (V i) (V j)
+  exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ (V i) (V j)
     ((ContinuousLinearMap.proj a).comp
       (EuclideanSpace.equiv (Fin (A.rank i)) ℂ).toContinuousLinearMap)).restrictScalars ℝ).contMDiff
     |>.comp_contMDiffOn hc

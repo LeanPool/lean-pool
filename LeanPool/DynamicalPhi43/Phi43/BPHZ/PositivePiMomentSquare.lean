@@ -50,7 +50,7 @@ theorem lintegral_enorm_sq_sub_sq_pow_le {Ω : Type*} [MeasurableSpace Ω] {P : 
       intro ω
       have h := ENNReal.rpow_add_le_mul_rpow_add_rpow ‖f ω‖ₑ ‖g ω‖ₑ hq0
       simp only [ENNReal.rpow_natCast] at h
-      refine (pow_le_pow_left' (eNorm_add_le _ _) _).trans (h.trans (le_of_eq ?_))
+      refine (pow_le_pow_left (eNorm_add_le _ _) _).trans (h.trans (le_of_eq ?_))
       congr 1
       have : ((2 * q : ℕ) : ℝ) - 1 = ((2 * q - 1 : ℕ) : ℝ) := by
         rw [Nat.cast_sub (by omega)]; simp

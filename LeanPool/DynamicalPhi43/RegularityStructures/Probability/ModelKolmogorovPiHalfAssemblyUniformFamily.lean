@@ -97,7 +97,7 @@ theorem exists_kernelBlockEnvelope_weightedFamily_lintegral_pow_moment_le_unifor
       _ = m ^ (p - 1) * ∫⁻ ω, ∫⁻ w, K w * (Y ω w) ^ p ∂volume ∂P :=
           lintegral_const_mul _ hFmeas
       _ ≤ ENNReal.ofReal M0 ^ (p - 1) * ∫⁻ w, G w ∂volume :=
-          mul_le_mul' (pow_le_pow_left' hm _) hswap
+          mul_le_mul' (pow_le_pow_left hm _) hswap
   refine hstoch.trans ?_
   have hsp : ∀ j, (s ^ (α j / 4)) ^ p = s ^ (α j * p / 4) := fun j => by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hs.le]; congr 1; ring

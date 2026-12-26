@@ -197,7 +197,7 @@ theorem dyadic_observed_window (k : ℕ) (c : ℝ) (hc : Real.log (3 / 2) ≤ c)
       Q.map (fun f (t : Icc 0 T)=>approxLabel k c hc j (f.val t)) := by
   dsimp only
   have msub : Measurable (Subtype.val : RegularPath
-    (ApproxWord k c hc j)→_) := measurable_subtype_coe
+    (ApproxWord k c hc j)→_) := measurable_subtypeVal
   let shade (f : Icc 0 T→ApproxWord k c hc j) (t : Icc 0 T) := approxLabel k c hc j (f t)
   have mLabel : Measurable shade :=
     Measurable.of_eval (fun t=>(measurable_of_countable (approxLabel k c hc j)).comp

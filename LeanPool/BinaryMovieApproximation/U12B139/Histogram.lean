@@ -23,12 +23,11 @@ def counts {n : ℕ} (f : Fin n → I) : I →₀ ℕ :=
 open Classical in
 theorem counts_apply {n : ℕ} (f : Fin n → I) (i : I) :
     counts f i=(univ.filter (fun j=>f j=i)).card := by
-  simp only [counts,Finsupp.finsetSum_apply,Finsupp.single_apply]
-  exact Finset.sum_boole _ _
+  simp only [counts, sum_apply, Finsupp.single_apply, eq_comm (a := i), Finset.card_filter]
 
 theorem counts_total [Fintype I] {n : ℕ} (f : Fin n → I) : ∑ i,counts f i=n := by
   classical
-  simp only [counts,Finsupp.finsetSum_apply]
+  simp only [counts,sum_apply]
   rw [Finset.sum_comm]
   simp [Finsupp.single_apply]
 

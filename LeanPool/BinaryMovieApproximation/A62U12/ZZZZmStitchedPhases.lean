@@ -66,7 +66,7 @@ def entryTest (i j : Y) : Mat Y→L[ℝ]ℝ := LinearMap.toContinuousLinearMap
 theorem partial_positive (S : Mat Y) (G : W → Mat Y) (hS : ∀ t, 0 ≤ t → positiveM (propM S t))
     (hG : ∀ w, positiveM (G w)) (n : ℕ) (t : ℝ≥0) :
     positiveM (partialP S (∑ w, G w) (n + 1) t) := fun i j =>
-  (simplex_semigroup S G hS hG n t t.2 (entryTest i j) (fun _ hk => hk i j)).1
+  (simplex_semigroup S G hS hG n t t.val_nonneg (entryTest i j) (fun _ hk => hk i j)).1
 /-- Push the starting row forward by the matrix, summing over all initial states. -/
 def pushRow (p : Y → ℝ) (K : Mat Y) (j : Y) := ∑ i,p i*K i j
 omit [DecidableEq Y] in

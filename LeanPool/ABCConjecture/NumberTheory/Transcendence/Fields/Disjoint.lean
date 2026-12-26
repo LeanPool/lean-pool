@@ -11,6 +11,7 @@ public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Fields.Kaehler
 public import Mathlib.FieldTheory.LinearDisjoint
 
 import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.FieldDerivation
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-! # Algebraic disjointness and linear disjointness
 
@@ -82,7 +83,7 @@ theorem algebraicDisjoint_iff :
   constructor
   · intro h
     obtain ⟨t, ht, hi, hs⟩ := exists_basis_subset F (A : Set E)
-    have := (ai_field_iff.mp (h hi (fun x => ht x.2))).2
+    have := (ai_field_iff.mp (h hi (fun x => ht x.property))).2
     rw [Subtype.range_coe] at this
     exact this.mono_left (dSpan_le_iff.mpr hs)
   intro h I x hx hm
@@ -110,7 +111,7 @@ theorem liftDeriv (h : A.AlgebraicDisjoint B) (d : Derivation F B B) :
     ∃ d' : Derivation F E E, (∀ x : B, d' x = d x) ∧ ∀ x ∈ A, d' x = 0 := by
   obtain ⟨t, ht, hi, hs⟩ := exists_basis_subset F (A : Set E)
   obtain ⟨d', hd, hv⟩ := OAI.NumberTheory.Transcendence.FieldDerivation.extend_derivation
-    (h hi (fun x => ht x.2)) d (fun _ => 0)
+    (h hi (fun x => ht x.property)) d (fun _ => 0)
   exact ⟨d', hd, fun x hx =>
     OAI.NumberTheory.Transcendence.FieldDerivation.deriv_zero_of_isAlgebraic_adjoin
     (mem_acl.mp (hs hx)) (fun y hy => hv ⟨y, hy⟩)⟩
@@ -137,11 +138,11 @@ theorem span_alg (h : A.AlgebraicDisjoint B) {s : Set E} (hs : s ⊆ A)
   rw [← he, ← Subtype.range_coe (s := t)] at hxs
   obtain ⟨c, rfl⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hxs
   refine Submodule.sum_mem _ fun i hi' => ?_
-  have hc := (h.coeff_alg hi (fun j => hs (ht j.2)) _ _ hx i hi').isIntegral
+  have hc := (h.coeff_alg hi (fun j => hs (ht j.property)) _ _ hx i hi').isIntegral
   have hm : (c i : E) ∈ B ⊓ algebraicClosure F E :=
-    ⟨(c i).2, mem_algebraicClosure_iff.mpr (hc.map B.val).isAlgebraic⟩
+    ⟨(c i).property, mem_algebraicClosure_iff.mpr (hc.map B.val).isAlgebraic⟩
   exact (Submodule.span ↥(B ⊓ algebraicClosure F E) s).smul_mem ⟨_, hm⟩
-    (Submodule.subset_span (ht i.2))
+    (Submodule.subset_span (ht i.property))
 
 theorem li_of_li_alg (h : A.AlgebraicDisjoint B)
     (ha : LinearIndependent ↥(B ⊓ algebraicClosure F E) a) (hm : ∀ i, a i ∈ A) :
@@ -155,7 +156,7 @@ theorem ld_of_ld_alg (h : A.AlgebraicDisjoint B)
     (halg : A.LinearDisjoint ↥(B ⊓ algebraicClosure F E)) : A.LinearDisjoint B := by
   let b := Module.Free.chooseBasis F A
   apply LinearDisjoint.of_basis_left b
-  exact h.li_of_li_alg (halg.linearIndependent_left b.linearIndependent) fun i => (b i).2
+  exact h.li_of_li_alg (halg.linearIndependent_left b.linearIndependent) fun i => (b i).property
 
 theorem linearDisjoint [IsAlgClosed F] (h : A.AlgebraicDisjoint B) : A.LinearDisjoint B := by
   apply h.ld_of_ld_alg
@@ -388,25 +389,29 @@ variable {F E : Type*} [Field F] [Field E] [Algebra F E]
 
 theorem LinearDisjoint.ker_aeval {L : Type*} [Field L] [Algebra F L] [Algebra L E]
     [IsScalarTower F L E] (h : A.LinearDisjoint L) (hm : ∀ i, a i ∈ A) :
-    RingHom.ker (aeval (R := L) a) =
-      (RingHom.ker (aeval a)).map (MvPolynomial.map (algebraMap F L)) := by
+    RingHom.ker (aeval (R := L) a).toRingHom =
+      (RingHom.ker (aeval (R := F) a).toRingHom).map (MvPolynomial.map (algebraMap F L)) := by
   let b := Module.Free.chooseBasis F L
   have he (p : MvPolynomial ι F) : aeval a p ∈ A := by
     let x : ι → A := fun i => ⟨_, hm i⟩
     change aeval (algebraMap A E ∘ x) p ∈ A
     rw [aeval_algebraMap_apply]
-    exact (aeval x p).2
+    exact (aeval x p).property
   apply le_antisymm
   · intro p hp
     obtain ⟨t, q, rfl⟩ := exists_basisExpansion b p
-    simp only [RingHom.mem_ker, map_sum, map_mul, aeval_map_algebraMap, aeval_C] at hp
+    rw [RingHom.mem_ker] at hp
+    change aeval (R := L) a _ = 0 at hp
+    simp only [map_sum, map_mul, aeval_map_algebraMap, aeval_C] at hp
     have hq := linearIndependent_iff'.mp (h.linearIndependent_right' b.linearIndependent) t
       (fun j => ⟨_, he (q j)⟩) hp
     refine sum_mem fun j hj => Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ?_)
     exact congrArg Subtype.val (hq j hj)
   · rw [Ideal.map_le_iff_le_comap]
     intro p hp
-    rw [Ideal.mem_comap, RingHom.mem_ker, aeval_map_algebraMap]
+    rw [Ideal.mem_comap, RingHom.mem_ker]
+    change aeval (R := L) a (MvPolynomial.map (algebraMap F L) p) = 0
+    rw [aeval_map_algebraMap]
     exact RingHom.mem_ker.mp hp
 
 theorem RelLD.ld {K B : IntermediateField F E} (h : RelLD K A B)
@@ -416,8 +421,9 @@ theorem RelLD.ld {K B : IntermediateField F E} (h : RelLD K A B)
 
 theorem RelLD.ker_aeval {K B : IntermediateField F E}
     (h : RelLD K A B) (hK : K ≤ B) (hm : ∀ i, a i ∈ A) :
-    RingHom.ker (aeval (R := B) a) =
-      (RingHom.ker (aeval a)).map (MvPolynomial.map (inclusion hK).toRingHom) := by
+    RingHom.ker (aeval (R := B) a).toRingHom =
+      (RingHom.ker (aeval (R := K) a).toRingHom).map
+        (MvPolynomial.map (inclusion hK).toRingHom) := by
   have hp := h.ld le_rfl (supOver_of_le hK).ge
   exact hp.ker_aeval (a := a) (fun i => (show A ≤ K ⊔ A from le_sup_right) (hm i))
 

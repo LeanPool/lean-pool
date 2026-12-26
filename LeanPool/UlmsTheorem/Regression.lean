@@ -109,7 +109,7 @@ theorem ulm_44_zero : ulmInvariant 2 (0 : Ordinal) (G := ZMod 4 × ZMod 4) = 0 :
   have htop : ulmDenSubmodule 2 (0 : Ordinal) (G := ZMod 4 × ZMod 4) = ⊤ := by
     ext y
     simp only [Submodule.mem_top, iff_true]
-    exact hsub y.2
+    exact hsub y.property
   have hss : Subsingleton (ulmQuotient 2 (0 : Ordinal) (G := ZMod 4 × ZMod 4)) := by
     rw [ulmQuotient, htop]
     infer_instance

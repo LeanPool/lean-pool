@@ -45,7 +45,7 @@ theorem exists_split_of_linear_idem {n : ℕ}
       (congrArg (fun g : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) => ⇑g) hf) y
   have hU : ∀ u : LinearMap.range f, f ↑u = ↑u := by
     intro u
-    obtain ⟨y, hy⟩ := LinearMap.mem_range.1 u.2
+    obtain ⟨y, hy⟩ := LinearMap.mem_range.1 u.property
     rw [← hy, hff]
   obtain ⟨r, ⟨b⟩⟩ :
       ∃ r : ℕ,
@@ -75,9 +75,9 @@ theorem exists_split_of_matrix_idem {n : ℕ}
       (T : Matrix (Fin r) (Fin n) ℂ), S * T = M ∧ T * S = 1 := by
   obtain ⟨r, s, t, hst, hts⟩ :=
     exists_split_of_linear_idem (Matrix.toLin' M)
-      (by rw [← Matrix.toLin'_mul, hM])
+      (by rw [← Matrix.mulVecLin_mul, hM])
   refine ⟨r, LinearMap.toMatrix' s, LinearMap.toMatrix' t, ?_, ?_⟩
-  · rw [← LinearMap.toMatrix'_comp, hst, LinearMap.toMatrix'_toLin']
+  · rw [← LinearMap.toMatrix'_comp, hst, Matrix.toMatrix'_mulVecLin]
   · rw [← LinearMap.toMatrix'_comp, hts, LinearMap.toMatrix'_id]
 
 end Matrices

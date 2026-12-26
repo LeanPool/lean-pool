@@ -38,8 +38,8 @@ theorem native_spring_seven_component_eq_row_clock_terms {H : ℝ≥0}
   let Uf := nativeSpringExtendedU G α k z
   let ez : Horizon (H : ℝ) := ⟨0, le_rfl, H.coe_nonneg⟩
   let eh : Horizon (H : ℝ) := ⟨H, H.coe_nonneg, le_rfl⟩
-  have hR0 : R 0 = ez := projIcc_of_mem H.coe_nonneg ez.2
-  have hRH : R (H : ℝ) = eh := projIcc_of_mem H.coe_nonneg eh.2
+  have hR0 : R 0 = ez := projIcc_of_mem H.coe_nonneg ez.property
+  have hRH : R (H : ℝ) = eh := projIcc_of_mem H.coe_nonneg eh.property
   have v0 (p : ℕ) (l : List (Fin 2)) (c : ℝ) :
       nativeSpringClockTermValue G α k y ⟨.endpointZero, p, l, c⟩ z = c * B p l 0 := by
     rw [native_spring_clock_term_value_site_sum]
@@ -74,7 +74,7 @@ theorem native_spring_seven_component_eq_row_clock_terms {H : ℝ≥0}
     rfl
   have hZ (t : ℝ) :
       extendPath H.coe_nonneg z ((R t) : ℝ) = extendPath H.coe_nonneg z t := by
-    conv_lhs => unfold extendPath; rw [projIcc_of_mem H.coe_nonneg (R t).2]
+    conv_lhs => unfold extendPath; rw [projIcc_of_mem H.coe_nonneg (R t).property]
     rfl
   have eqQ (n : ℕ) (t : ℝ) : Q n t = J (List.replicate n 0) t := by
     calc

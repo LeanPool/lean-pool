@@ -163,13 +163,13 @@ theorem operator'
     (hop : NativeKernelOperatorsAt X.α X.q X.ζ A.Λ A.bw kk A.Dt cc A₁ m₁) (hm₁ : m₁ + 2 ≤ M)
     {Sb : ℝ} (hSb : markedLedger (c.Gt'.mass c.lawT) (c.Gt'.marker c.lawT) c.Gt'.fam ≤ Sb)
     (hsm : A₁ * Sb ≤ 1 / 8) :
-    ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn c.Gt'.comps => ScalarH v.1.root)
-        (Γ := c.Gt'.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) c.tp (c.a + A.T₀)
+    ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn c.Gt'.comps => ScalarH v.val.root)
+        (Γ := c.Gt'.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) c.tp (c.a + A.T₀)
         (rhoEnh c.D cr M) (c.D.κ (M - 1)) kk A.Dt,
       R.B = (fun (v u : CompIn c.Gt'.comps) (γ : c.Gt'.fam.Γ v u)
-          (d : ↥(Finset.Icc 2 A.Dt)) => c.Gt'.physCoeff v u γ d.1) ∧
+          (d : ↥(Finset.Icc 2 A.Dt)) => c.Gt'.physCoeff v u γ d.val) ∧
       R.C = (fun (v u : CompIn c.Gt'.comps) (_ : c.Gt'.fam.Γ v u) =>
-          ContinuousLinearMap.id ℝ (ScalarH u.1.root)) ∧
+          ContinuousLinearMap.id ℝ (ScalarH u.val.root)) ∧
       R.S = c.Gt'.sysS (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀ A.hφ₀ ∧
       R.π = (fun v => c.Gt'.mass c.lawT v / c.Gt'.marker c.lawT v ^ 2) ∧
       R.r = (fun v u γ => (c.Gt'.kernelOf (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr)
@@ -181,13 +181,13 @@ theorem operator'
   have hΛ128 : 128 ≤ c.D.Λ := by rw [hΛD]; exact hΛ
   have hq1 : 1 < c.D.q := by rw [hq]; exact X.hq.1
   have hlevW : c.Gw.level = M := c.weak.2.2.1
-  have hbirth : ∀ w : CompIn c.Gw.comps, w.1.births = [] := c.weak.2.2.2.2.1
+  have hbirth : ∀ w : CompIn c.Gw.comps, w.val.births = [] := c.weak.2.2.2.2.1
   have hlev : c.Gt'.level = M - 1 := by rw [c.succ.2.1, hlevW]
-  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.1 := fun w =>
+  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.val := fun w =>
     termReserve_nonneg x.reserve1
       (termGrade_le_one (fun u => by simp [compGrade, hbirth u]) c.succ w)
-  have hres2 : ∀ w : CompIn c.Gt'.comps, compReserve kW w.1 ≤ 2 := fun w =>
-    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.1).trans (by norm_num)
+  have hres2 : ∀ w : CompIn c.Gt'.comps, compReserve kW w.val ≤ 2 := fun w =>
+    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.val).trans (by norm_num)
   have hnat := c.succ.2.2.2.1
   have hεpos : 0 < c.D.eps (M - 1 - 1) := Construction.Stream.ocEpsilon_pos hΛ1
   have hν : 0 < c.D.κ (M - 1) :=
@@ -216,9 +216,10 @@ theorem operator'
     hν' hST hres hres2 (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr)
     (fun v u γ => (hWL v u γ).1) A.φ₀ A.hφ₀ c.tp (c.a + A.T₀) (c.D.termRho cr M) Sb
     (c.Gt'.mass c.lawT) (c.Gt'.marker c.lawT) htptf hρ0 hρ' hρ2 hlen
-    (fun v => AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ128 c.lawT v.1)
+    (fun v =>
+      AVRegularity.Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ128 c.lawT v.val)
     (fun v => AVRegularity.Construction.Preservation.Buffer.birth_compMarker_pos hq1 hΛ128 c.lawT
-      v.1) hSb hsm
+      v.val) hSb hsm
     (fun v u γ => hreg0 v u γ _ hρ0) (c.Gt'.marker c.lawT) (Or.inr rfl)
   rw [hkap] at hop'
   exact hop'
@@ -302,7 +303,7 @@ theorem price_ctx
       (firstPrefixBirthFactor c.lawT * c.D.eps (M - 1) ^ (laterPrefixExponent c.D A - A.η₀ / 4)) ≤
         1 / 8)
     (yom : ∀ v u (_ : c.Gt'.fam.Γ v u), ℝ →
-      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.1.root))
+      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.val.root))
     (hy : TermYomSpec c kc yom) (l : ℕ) (hl : 1 ≤ l) :
     FreshPrefixPriceStatement (termFrame c kc yom) l
       (freshPrefixConstantGen Cw A₂ (firstPrefixBirthFactor c.lawT) (A.Mt M sXT sZT c.tp cr)) := by
@@ -479,7 +480,7 @@ private theorem Rows_empty {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)
     rw [he] at ht
     exact ht.elim
   · intro v
-    exact MemLp.zero' (ε := TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+    exact MemLp.zero' (ε := TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
   · simp only [Frame.rowEnergy, Frame.sourceDissipation, he, Measure.restrict_empty,
       integral_zero_measure, mul_zero, le_refl]
 
@@ -521,11 +522,11 @@ theorem Rows_mem : RowsMemStatement := by
   · change MemLp (fun t => truncTo (kc + 2 * A.pT + 1) (c.Zw u t)) 2
       (volume.restrict (Set.Icc c.tp (c.a + A.T₀)))
     simp only [truncTo, h, dite_true]
-    exact (truncateTorusHk (E := ScalarH u.1.root) h).comp_memLp' (c.sol.2.1 u)
+    exact (truncateTorusHk (E := ScalarH u.val.root) h).comp_memLp' (c.sol.2.1 u)
   · change MemLp (fun t => truncTo (kc + 2 * A.pT + 1) (c.Zw u t)) 2
       (volume.restrict (Set.Icc c.tp (c.a + A.T₀)))
     simp only [truncTo, h, dite_false]
-    exact MemLp.zero' (ε := TorusHk (kc + 2 * A.pT + 1) (ScalarH u.1.root))
+    exact MemLp.zero' (ε := TorusHk (kc + 2 * A.pT + 1) (ScalarH u.val.root))
 
 end AVRegularity.Construction.Residual.Presentation
 end
@@ -676,13 +677,13 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- The actual all-row native operator and analytic drift budget of the terminal frame. -/
 structure LayerNativeData (kc : ℕ) where
   /-- The native torus kernel operator at the terminal frontier order. -/
-  R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn c.Gt'.comps => ScalarH v.1.root)
-    (Γ := c.Gt'.fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
+  R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn c.Gt'.comps => ScalarH v.val.root)
+    (Γ := c.Gt'.fam.Γ) (G := fun _ u _ => ScalarH u.val.root)
     c.tp (c.a + A.T₀) (rhoEnh c.D cr M) (c.D.κ (M - 1)) (kc + 2 * A.pT) A.Dt
   coeff : R.B = fun (v u : CompIn c.Gt'.comps) (γ : c.Gt'.fam.Γ v u)
-    (d : ↥(Finset.Icc 2 A.Dt)) => c.Gt'.physCoeff v u γ d.1
+    (d : ↥(Finset.Icc 2 A.Dt)) => c.Gt'.physCoeff v u γ d.val
   identification : R.C = fun (v u : CompIn c.Gt'.comps) (_ : c.Gt'.fam.Γ v u) =>
-    ContinuousLinearMap.id ℝ (ScalarH u.1.root)
+    ContinuousLinearMap.id ℝ (ScalarH u.val.root)
   regularizer : R.S = c.Gt'.sysS (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW)
     (A.Kn_ c.D M cr) A.φ₀ A.hφ₀
   weight : R.π = fun v => c.Gt'.mass c.lawT v / c.Gt'.marker c.lawT v ^ 2
@@ -705,13 +706,13 @@ structure LayerNativeData (kc : ℕ) where
 /-- The retained solution at the frontier order, with zero trace on new words. -/
 def LayerSolutionAt (kc : ℕ) : Prop :=
   let G := c.Gt'.retained M 1 A.RT
-  ∃ Y : ∀ v : CompIn G.comps, ℝ → TorusHk (kc + 2 * A.pT) (ScalarH v.1.root),
+  ∃ Y : ∀ v : CompIn G.comps, ℝ → TorusHk (kc + 2 * A.pT) (ScalarH v.val.root),
   ∃ Yk : ∀ v u (_ : G.fam.Γ v u), ℝ →
-      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.1.root),
+      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.val.root),
     G.IsRegSolution (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀ A.hφ₀
       (c.D.κ (M - 1)) (streamVel (c.D.Φ (M - 1))) (kc + 2 * A.pT) c.tp (c.a + A.T₀)
       (termY0 c kc) (fun _ _ => 0) (fun _ _ => 0) Y (termYw c kc) Yk ∧
-    ∀ v : CompIn G.comps, v.1 ∉ c.Gw.comps → termY0 c kc v = 0
+    ∀ v : CompIn G.comps, v.val ∉ c.Gw.comps → termY0 c kc v = 0
 
 /-- Native data are needed only on an ordered terminal window. -/
 def LayerNativeAt (kc : ℕ) : Prop :=
@@ -926,10 +927,10 @@ theorem Layer_solution_at
       cker j₀ M) (kc : ℕ) (hk : kc + 2 * A.pT ≤ A.Khat Kout) :
     LayerSolutionAt c kc := by
   let G := c.Gt'.retained M 1 A.RT
-  let Y : ∀ v : CompIn G.comps, ℝ → TorusHk (kc + 2 * A.pT) (ScalarH v.1.root) :=
+  let Y : ∀ v : CompIn G.comps, ℝ → TorusHk (kc + 2 * A.pT) (ScalarH v.val.root) :=
     fun v t => truncateTorusHk hk (c.Z v t)
   let Yk : ∀ v u (_ : G.fam.Γ v u), ℝ →
-      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.1.root) :=
+      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.val.root) :=
     fun v u γ t => truncateTorusHk (by omega) (c.Zk v u γ t)
   refine ⟨Y, Yk, ?_, ?_⟩
   · have hkw : kc + 2 * A.pT + 1 ≤ A.Khat Kout + 1 := Nat.succ_le_succ hk

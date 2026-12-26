@@ -59,7 +59,7 @@ theorem globalChernClass_eq_neg_one_pow_smul_of_conjugateLinear_involution
   apply (singularCohomologyPullback_rankStrata_bijective ℤ M (2 * k)).injective
   funext r
   let S := rankStratum M r
-  let i : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let A := Restrict M S
   let := isFiniteRank_restrict (E := M) (S : Set X)
   let hA := rankHermitianMetric M (cohomologyModelMetric E h) r

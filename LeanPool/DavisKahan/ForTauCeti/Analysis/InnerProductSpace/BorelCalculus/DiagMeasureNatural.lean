@@ -134,14 +134,14 @@ theorem map_val_diagMeasure_eq_of_intertwines (ha : IsStarNormal a) (e : H ≃�
   refine MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure fun g => ?_
   have hgc : Continuous fun z : ℂ => ((g z : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp g.continuous
-  rw [integral_map measurable_subtype_coe.aemeasurable
+  rw [integral_map measurable_subtypeVal.aemeasurable
       g.continuous.aestronglyMeasurable,
-    integral_map measurable_subtype_coe.aemeasurable
+    integral_map measurable_subtypeVal.aemeasurable
       g.continuous.aestronglyMeasurable]
   have hEa : ∫ w : spectrum ℂ a, g (w : ℂ) ∂(diagMeasure ha ξ)
       = (⟪ξ, cfc (fun z : ℂ => ((g z : ℝ) : ℂ)) a ξ⟫_ℂ).re := by
     have hG := integral_diagMeasure_ofReal ha ξ
-      (⟨fun w : spectrum ℂ a => g (w : ℂ), g.continuous.comp continuous_subtype_val⟩ :
+      (⟨fun w : spectrum ℂ a => g (w : ℂ), g.continuous.comp continuous_subtypeVal⟩ :
         C(spectrum ℂ a, ℝ))
     simp only [ContinuousMap.coe_mk] at hG
     rw [hG, cfc_apply (f := fun z : ℂ => ((g z : ℝ) : ℂ)) (a := a) ha hgc.continuousOn]
@@ -150,7 +150,7 @@ theorem map_val_diagMeasure_eq_of_intertwines (ha : IsStarNormal a) (e : H ≃�
   have hEb : ∫ w : spectrum ℂ b, g (w : ℂ) ∂(diagMeasure hb (e ξ))
       = (⟪e ξ, cfc (fun z : ℂ => ((g z : ℝ) : ℂ)) b (e ξ)⟫_ℂ).re := by
     have hG := integral_diagMeasure_ofReal hb (e ξ)
-      (⟨fun w : spectrum ℂ b => g (w : ℂ), g.continuous.comp continuous_subtype_val⟩ :
+      (⟨fun w : spectrum ℂ b => g (w : ℂ), g.continuous.comp continuous_subtypeVal⟩ :
         C(spectrum ℂ b, ℝ))
     simp only [ContinuousMap.coe_mk] at hG
     rw [hG, cfc_apply (f := fun z : ℂ => ((g z : ℝ) : ℂ)) (a := b) hb hgc.continuousOn]

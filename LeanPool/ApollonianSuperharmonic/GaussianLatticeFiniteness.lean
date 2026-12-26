@@ -45,8 +45,8 @@ theorem gaussianLatticeDisk_finite (radius : ℝ) :
   let interval := Set.Icc (-(N : ℤ)) (N : ℤ)
   let : Finite interval := (Set.finite_Icc _ _).to_subtype
   let encode (x : S) : interval × interval :=
-    (⟨x.1.re, (bounds x x.2).1, (bounds x x.2).2.1⟩,
-      ⟨x.1.im, (bounds x x.2).2.2.1, (bounds x x.2).2.2.2⟩)
+    (⟨x.val.re, (bounds x x.property).1, (bounds x x.property).2.1⟩,
+      ⟨x.val.im, (bounds x x.property).2.2.1, (bounds x x.property).2.2.2⟩)
   let : Finite S := Finite.of_injective encode (by
     intro x y hxy
     apply Subtype.ext

@@ -247,8 +247,8 @@ theorem eLpNorm_cube_translate {β : Type*} [NormedAddCommGroup β] {f : Vec 2 �
 theorem memLp_cube_translate {β : Type*} [NormedAddCommGroup β] {f : Vec 2 → β}
     (hf : AVenhance.IsZ2Periodic f) (h : MemLp f 2 (volume.restrict AVenhance.unitCube))
     (a : Vec 2) : MemLp (fun x => f (x + a)) 2 (volume.restrict AVenhance.unitCube) := by
-  rw [memLp_iff, eLpNorm_cube_translate hf a]
-  exact h
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0), eLpNorm_cube_translate hf a]
+  exact h.eLpNorm_lt_top
 
 theorem integrable_cube_translate {β : Type*} [NormedAddCommGroup β] {f : Vec 2 → β}
     (hf : AVenhance.IsZ2Periodic f) (h : Integrable f (volume.restrict AVenhance.unitCube))

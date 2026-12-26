@@ -44,9 +44,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
@@ -231,7 +231,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem rootFluxDefect_smooth (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
-    (G G' : GenStage D hr Dm bw j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (G G' : GenStage D hr Dm bw j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (t : ℝ) (n : ℕ)
     (hcoef : ∀ (v u : CompIn G'.comps) (γ : G'.fam.Γ v u) (d : ℕ),
       ContDiff ℝ (n : ℕ) (G'.physCoeff v u γ d t) ∧ IsZ2Periodic (G'.physCoeff v u γ d t))
@@ -240,27 +240,27 @@ theorem rootFluxDefect_smooth (P : ProvParams) (seedK freshK : ℕ → KernelSpe
     ContDiff ℝ (n : ℕ) (fun x => rootFluxDefect P seedK freshK φ₀ G G' aZ v t x) ∧
       IsZ2Periodic (fun x => rootFluxDefect P seedK freshK φ₀ G G' aZ v t x) := by
   classical
-  have term : ∀ (u : CompIn G'.comps) (hu : u.1 ∈ G.comps) (γ : G'.fam.Γ v u) (d : ℕ), d ≤ Dm →
+  have term : ∀ (u : CompIn G'.comps) (hu : u.val ∈ G.comps) (γ : G'.fam.Γ v u) (d : ℕ), d ≤ Dm →
       ContDiff ℝ (n : ℕ) (fun x => G'.physCoeff v u γ d t x (WithLp.toLp 2
         fun word : DerivativeWord2 (d - 1) =>
-          orderedDerivative word (fun y => aZ t y ⟨u.1, hu⟩ -
+          orderedDerivative word (fun y => aZ t y ⟨u.val, hu⟩ -
             (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-              (fun y' => aZ t y' ⟨u.1, hu⟩) y) x)) ∧
+              (fun y' => aZ t y' ⟨u.val, hu⟩) y) x)) ∧
       IsZ2Periodic (fun x => G'.physCoeff v u γ d t x (WithLp.toLp 2
         fun word : DerivativeWord2 (d - 1) =>
-          orderedDerivative word (fun y => aZ t y ⟨u.1, hu⟩ -
+          orderedDerivative word (fun y => aZ t y ⟨u.val, hu⟩ -
             (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-              (fun y' => aZ t y' ⟨u.1, hu⟩) y) x)) := by
+              (fun y' => aZ t y' ⟨u.val, hu⟩) y) x)) := by
     intro u hu γ d hd
-    obtain ⟨h1, h2⟩ := haZ ⟨u.1, hu⟩
+    obtain ⟨h1, h2⟩ := haZ ⟨u.val, hu⟩
     have hK := AVRegularity.IterationPassage.Passage.regularKernel_contDiff_periodic hφs hφsupp
       (G'.kernelOf P seedK freshK v u γ) t h1 h2
-    have hDf : ContDiff ℝ ((n + Dm : ℕ) : ℕ∞) (fun y => aZ t y ⟨u.1, hu⟩ -
+    have hDf : ContDiff ℝ ((n + Dm : ℕ) : ℕ∞) (fun y => aZ t y ⟨u.val, hu⟩ -
         (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-          (fun y' => aZ t y' ⟨u.1, hu⟩) y) := h1.sub hK.1
-    have hDp : IsZ2Periodic (fun y => aZ t y ⟨u.1, hu⟩ -
+          (fun y' => aZ t y' ⟨u.val, hu⟩) y) := h1.sub hK.1
+    have hDp : IsZ2Periodic (fun y => aZ t y ⟨u.val, hu⟩ -
         (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-          (fun y' => aZ t y' ⟨u.1, hu⟩) y) := fun m x => by
+          (fun y' => aZ t y' ⟨u.val, hu⟩) y) := fun m x => by
       simp only [h2 m x, hK.2 m x]
     refine ⟨?_, ?_⟩
     · refine (hcoef v u γ d).1.clm_apply ?_
@@ -270,29 +270,29 @@ theorem rootFluxDefect_smooth (P : ProvParams) (seedK freshK : ℕ → KernelSpe
     · intro m x
       have e1 := (hcoef v u γ d).2 m x
       have e2 : ∀ word : DerivativeWord2 (d - 1), orderedDerivative word
-          (fun y => aZ t y ⟨u.1, hu⟩ - (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-            (fun y' => aZ t y' ⟨u.1, hu⟩) y) (x + latticeShift m) = orderedDerivative word
-          (fun y => aZ t y ⟨u.1, hu⟩ - (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-            (fun y' => aZ t y' ⟨u.1, hu⟩) y) x :=
+          (fun y => aZ t y ⟨u.val, hu⟩ - (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
+            (fun y' => aZ t y' ⟨u.val, hu⟩) y) (x + latticeShift m) = orderedDerivative word
+          (fun y => aZ t y ⟨u.val, hu⟩ - (G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
+            (fun y' => aZ t y' ⟨u.val, hu⟩) y) x :=
         fun word => ChartTransport.isZ2Periodic_orderedDerivative word hDp m x
       simp only [e1, e2]
   constructor
   · unfold rootFluxDefect
     refine ContDiff.sum fun u _ => ?_
-    by_cases hu : u.1 ∈ G.comps
+    by_cases hu : u.val ∈ G.comps
     · simp only [hu, dite_true]
       refine ContDiff.sum fun γ _ => ?_
       refine ContDiff.sum fun d _ => ?_
-      exact (term u hu γ d.1 (Finset.mem_Icc.1 d.2).2).1
+      exact (term u hu γ d.val (Finset.mem_Icc.1 d.property).2).1
     · simp only [hu, dite_false]; exact contDiff_const
   · intro m x
     unfold rootFluxDefect
     refine Finset.sum_congr rfl fun u _ => ?_
-    by_cases hu : u.1 ∈ G.comps
+    by_cases hu : u.val ∈ G.comps
     · simp only [hu, dite_true]
       refine Finset.sum_congr rfl fun γ _ => ?_
       refine Finset.sum_congr rfl fun d _ => ?_
-      exact (term u hu γ d.1 (Finset.mem_Icc.1 d.2).2).2 m x
+      exact (term u hu γ d.val (Finset.mem_Icc.1 d.property).2).2 m x
     · simp only [hu, dite_false]
 
 end Generic
@@ -677,7 +677,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **Jet locality of the glued mean flux** (the stage facts as hypotheses). -/
 theorem gluedMeanFlux_triple (Mn : SuccMenu)
     (G : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hord : 1 ≤ Dm)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -690,7 +690,7 @@ theorem gluedMeanFlux_triple (Mn : SuccMenu)
     (s : ℕ) (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ)
     (rs ns : Finset ℕ) (hrs : ∀ r ∈ rs, r ≤ depth)
     (hE : (∃ r ∈ rs, r ≠ 0) → ActualFluxJointSmooth G)
-    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
+    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
     (h₁ : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a₁ t))
     (h₂ : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a₂ t))
     (hj : SameJetAt (s + Dm + Mn.N) x (a₁ t) (a₂ t)) (v : CompIn G.comps) :
@@ -734,7 +734,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **Jet locality of the glued mean flux at the level `m = G.level`.** -/
 theorem gluedMeanFlux_triple_m (Mn : SuccMenu)
     (G : GenStage D hr Dm b j₀) (m depth : ℕ) (hm : G.level = m)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hord : 1 ≤ Dm)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -747,7 +747,7 @@ theorem gluedMeanFlux_triple_m (Mn : SuccMenu)
     (s : ℕ) (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ)
     (rs ns : Finset ℕ) (hrs : ∀ r ∈ rs, r ≤ depth)
     (hE : (∃ r ∈ rs, r ≠ 0) → ActualFluxJointSmooth G)
-    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
+    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
     (h₁ : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a₁ t))
     (h₂ : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a₂ t))
     (hj : SameJetAt (s + Dm + Mn.N) x (a₁ t) (a₂ t)) (v : CompIn G.comps) :
@@ -839,7 +839,7 @@ theorem reconMeanFluxAt_of_ctx
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
       Ce cker j₀ M) (x : TermResAux c) (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     ReconMeanFluxAt c x kc F1 F2 F3 := by
   intro hreal hsm v t ht
   obtain ⟨h1, h2, h3⟩ := hreal
@@ -899,7 +899,7 @@ theorem reconW_bounded (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout -
 /-- `‖F_c s‖` is integrable on the window. -/
 theorem reconFc_norm_integrable (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (v : CompIn c.Gw.comps)
     (h1 : MemLp (F1 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
     (h2 : MemLp (F2 v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
@@ -919,7 +919,7 @@ theorem reconFc_norm_integrable (kc : ℕ)
 theorem reconDensityAt_proof (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     ReconDensityAt c kc hW hf F1 F2 F3 := by
   intro hTR aC B₀C lamC AD CE Aedge Cstar Θc hlet hsm
   obtain ⟨P, -⟩ := hlet
@@ -995,7 +995,7 @@ variable (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread
 theorem reconTransferAt_proof (x : TermResAux c) (kc : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     ReconTransferAt c x kc hW hf F1 F2 F3 := by
   intro aC B₀C lamC AD CE Aedge Cstar Θc hlet hweak hjets hswap hmean v t ht ψ hψ hp
   obtain ⟨P, -⟩ := hlet
@@ -1061,7 +1061,7 @@ theorem reconDefectConvPlusAt_of_glued_swap
       Ce cker j₀ M) (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (hG : ∀ r ∈ Finset.range (A.dW + 1), ReconGluedMeanAt c r) (hS : ReconMacroSwapAt c kc hW hf) :
     ReconDefectConvPlusAt c x kc ℓ hW hf F1 F2 F3 :=
   reconDefectConvPlusAt_of_steps c x kc ℓ hW hf F1 F2 F3

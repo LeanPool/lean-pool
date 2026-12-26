@@ -64,14 +64,14 @@ private noncomputable def certificate
     normalizedFixedCircle := bundle.normalizedCircle
     normalized_fixed_circle_eq := by
       calc
-        bundle.normalizedCircle.1.1 = q 0 := bundle.normalized_circle_eq.symm
-        _ = BandPackingSymmetryCircleAction bundle.symmetry C.1.1 := by
+        bundle.normalizedCircle.val.val = q 0 := bundle.normalized_circle_eq.symm
+        _ = BandPackingSymmetryCircleAction bundle.symmetry C.val.val := by
           have hq0 := congrFun bundle.normalized_presentation_eq 0
           calc
             q 0 = BandPackingSymmetryCircleAction bundle.symmetry
                 (bundle.rotatedPresentation 0) := by
                   simpa [BandPackingSymmetryQuadrupleAction] using hq0
-            _ = BandPackingSymmetryCircleAction bundle.symmetry C.1.1 := by
+            _ = BandPackingSymmetryCircleAction bundle.symmetry C.val.val := by
                   rw [bundle.rotated_presentation_eq]
                   simp [bundle.presentation_child]
     normalizedRoot := root
@@ -95,7 +95,7 @@ private noncomputable def certificate
       obtain ⟨edge, hp, he⟩ := bundle.edgeAtPoint
       have hvert := BoundaryFootprintInclusion.edgeVertex F edge he.2 bundle.normalizedPoint hp
       have hdom := PositiveCurvatureTileOdometerDomain
-        bundle.normalizedCircle.1.1 F bundle.normalizedFixedFunction
+        bundle.normalizedCircle.val.val F bundle.normalizedFixedFunction
         bundle.normalizedCircle.property placement.adjacency.2.1
       exact (Set.ext_iff.mp hdom bundle.normalizedPoint).mpr hvert
     normalized_root_odometer := bundle.normalized_root_odometer
@@ -1501,7 +1501,7 @@ end SelectedRowGeometry
 
 namespace SelectedRowConclusions
 
-private theorem firstCyclicGeometry :
+private abbrev FirstCyclicRowInputs : Prop :=
     (by
       classical
       exact
@@ -1677,7 +1677,9 @@ private theorem firstCyclicGeometry :
                   bundle.selectedSlot = placement.rightSecondSlot ∧
                   bundle.selectedSign = true ∧
                   rightGeometry placement.rightFirstSlot placement.rightSecondSlot
-                    1 false true))))))))))))) ) := by
+                    1 false true))))))))))))) )
+
+private theorem firstCyclicGeometry : FirstCyclicRowInputs := by
   classical
   intro C D T N h k x bundle placement selectedEdge chosenBoundary q F root norm
       childInterfaces turnOutgoing turnNeg boundaryRecords centeredExactTurn tripleTurnOutgoing
@@ -1834,7 +1836,7 @@ private theorem firstCyclicGeometry :
     · rw [hpos] at hp
       cases hp
 
-private theorem secondCyclicCase :
+private abbrev SecondCyclicRowInputs : Prop :=
     (by
       classical
       exact
@@ -2010,7 +2012,9 @@ private theorem secondCyclicCase :
                   bundle.selectedSlot = placement.rightSecondSlot ∧
                   bundle.selectedSign = true ∧
                   rightGeometry placement.rightFirstSlot placement.rightSecondSlot
-                    1 false true))))))))))))) ) := by
+                    1 false true))))))))))))) )
+
+private theorem secondCyclicCase : SecondCyclicRowInputs := by
   classical
   intro C D T N h k x bundle placement selectedEdge chosenBoundary q F root norm childInterfaces
       turnOutgoing turnNeg boundaryRecords centeredExactTurn tripleTurnOutgoing
@@ -2173,7 +2177,7 @@ private theorem secondCyclicCase :
     · rw [hpos] at hp
       cases hp
 
-private theorem thirdCyclicCase :
+private abbrev ThirdCyclicRowInputs : Prop :=
     (by
       classical
       exact
@@ -2349,7 +2353,9 @@ private theorem thirdCyclicCase :
                   bundle.selectedSlot = placement.rightSecondSlot ∧
                   bundle.selectedSign = true ∧
                   rightGeometry placement.rightFirstSlot placement.rightSecondSlot
-                    1 false true))))))))))))) ) := by
+                    1 false true))))))))))))) )
+
+private theorem thirdCyclicCase : ThirdCyclicRowInputs := by
   classical
   intro C D T N h k x bundle placement selectedEdge chosenBoundary q F root norm childInterfaces
       turnOutgoing turnNeg boundaryRecords centeredExactTurn tripleTurnOutgoing

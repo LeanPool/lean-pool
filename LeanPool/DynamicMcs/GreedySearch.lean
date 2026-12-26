@@ -254,9 +254,9 @@ lemma mcsLoop_valid (chosen : Finset (Vert n)) (k : ℕ) (hk : chosen.card + k =
         intro hc
         have hcard : chosen.card = n := by simp [hc]
         omega
-      set p := (greedyPick G chosen hchosen).1 with hpdef
+      set p := (greedyPick G chosen hchosen).val with hpdef
       have hp : p ∉ chosen :=
-        (Finset.mem_sdiff.mp (greedyPick G chosen hchosen).2.1).2
+        (Finset.mem_sdiff.mp (greedyPick G chosen hchosen).property.1).2
       have hrec : (insert p chosen).card + km = n := by
         have hins : (insert p chosen).card = chosen.card + 1 :=
           Finset.card_insert_of_notMem hp
@@ -286,7 +286,7 @@ lemma mcsLoop_valid (chosen : Finset (Vert n)) (k : ℕ) (hk : chosen.card + k =
         exact hp (by rw [← hprefF]; exact List.mem_toFinset.mpr (heq ▸ ha))
       · refine prefix_valid_append pref p hpref ?_
         rw [hprefF]
-        exact (greedyPick G chosen hchosen).2
+        exact (greedyPick G chosen hchosen).property
 
 /-- Recombining a valid MCS prefix with the greedy suffix yields a valid MCS
 ordering of the same graph. -/

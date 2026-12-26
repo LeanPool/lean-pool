@@ -37,7 +37,7 @@ theorem sourceWeakTransport_value {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -97,7 +97,7 @@ theorem sourceWeakLowerCarrier_norm_le_ae {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -109,7 +109,7 @@ theorem sourceWeakLowerCarrier_norm_le_ae {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -169,7 +169,7 @@ theorem sourceLimitDriftField_raw_value_ae {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -218,7 +218,7 @@ theorem sourceWeakCoupledFlux_value {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -267,7 +267,7 @@ theorem sourceLimitEdgeField_raw_value_ae {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -282,8 +282,8 @@ theorem sourceLimitEdgeField_raw_value_ae {a b : ℝ} (hab : a ≤ b)
         (sourceProjectedCoefficients_isMeasurable a b ρ hρ v hv hvm V hV hbv K D A hAc hAf hAm)
         i j d W t =ᵐ[volume] fun x =>
           A i j d (clampPoint a b hab t) x (WithLp.toLp 2
-            (fun word : DerivativeWord2 (d.1 - 1) =>
-              (weakHighCarrier K a b W j t).toFunction.jet ⟨⟨d.1 - 1, by
+            (fun word : DerivativeWord2 (d.val - 1) =>
+              (weakHighCarrier K a b W j t).toFunction.jet ⟨⟨d.val - 1, by
                 have hh := AVRegularity.CoupledEnergyPlane.Variational.admissibleOrders_reserve K D
                   i j d; omega⟩, word⟩ x)) := by
   have he := sourceWeakCoupledFlux_value hab ρ hρ v hv V hV hbv K D A hAc hAf hvm hAm W hW i j d
@@ -319,7 +319,7 @@ theorem sourceSobolevFlux_value {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -385,7 +385,7 @@ theorem sourceSobolevFlux_value_ae {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -442,7 +442,7 @@ theorem sourceLimitFluxField_raw_value_ae {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -516,7 +516,7 @@ theorem sourceFixedBandSobolevRhs_ae {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -587,7 +587,7 @@ theorem sourceFixedBandSobolevPrimitive_eq_sourcePrimitive {a b : ℝ} (hab : a 
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -657,7 +657,7 @@ theorem sourceRawSpatialRhs_time_ae_native {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)

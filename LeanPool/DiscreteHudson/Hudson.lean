@@ -409,7 +409,7 @@ theorem inner_phasePoint_of_stabilizer (hd : Odd d) (ψ : Config d n → ℂ) (h
       map_add_eq_mul' := by
         intro u v
         simp only [AddMemClass.coe_add, symp_add_right, AddChar.map_add_eq_mul]
-        have h1 := hχmul u u.2 v v.2
+        have h1 := hχmul u u.property v v.property
         field_simp
         linear_combination (ω (symp a u) * ω (symp a v)) * h1 }
   -- `⟨ψ|A(a)|ψ⟩ = N/dⁿ Σ_m φ(m)`

@@ -40,7 +40,7 @@ namespace SquareIncidenceProof
 private theorem hbagcard :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
     cornerBag.card = 4 * T.cells.card := by
   classical
@@ -50,7 +50,7 @@ private theorem hbagcard :
 private theorem hcountpos :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
     ∀ (z : GaussianInt), (z ∈ cornerBag.toFinset) → (1 ≤ cornerBag.count z) := by
   classical
@@ -64,7 +64,7 @@ private abbrev hvertexSet :=
 private theorem hvertexCard :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
     ((cornerBag.toFinset : Set GaussianInt) = FootprintVertices T) → (cornerBag.toFinset.card =
         (FootprintVertices T).ncard) := by
@@ -76,7 +76,7 @@ private theorem hvertexCard :
 private theorem hcountle :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
     ∀ (z : GaussianInt), cornerBag.count z ≤ 4 := by
   classical
@@ -134,7 +134,7 @@ private abbrev hcornerCount := ApollonianSuperharmonic.TileCornerMultiplicity.co
 private theorem hweighted :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
     let N : Nat → Nat := fun k =>
       (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
@@ -162,7 +162,7 @@ private theorem hweighted :
 private theorem hunweighted :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
     let N : Nat → Nat := fun k =>
       (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
@@ -191,7 +191,7 @@ private theorem hunweighted :
 private theorem hedgeBagCard :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     edgeBag.card = 4 * T.cells.card := by
@@ -202,7 +202,7 @@ private theorem hedgeBagCard :
 private theorem hedgeCountPos :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     ∀ (e : GaussianInt × Bool), (e ∈ edgeBag.toFinset) → (1 ≤ edgeBag.count e) := by
@@ -214,7 +214,7 @@ private theorem hedgeCountPos :
 private theorem hedgeCountFalse :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     ∀ (z : GaussianInt), edgeBag.count (z, false) =
@@ -244,7 +244,7 @@ private theorem hedgeCountFalse :
 private theorem hedgeCountTrue :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     ∀ (z : GaussianInt), edgeBag.count (z, true) =
@@ -274,7 +274,7 @@ private theorem hedgeCountTrue :
 private theorem hedgeCountLe :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     (∀ (z : GaussianInt), edgeBag.count (z, false) = (if z ∈ T.cells then 1 else 0) + (if z - I ∈
@@ -293,7 +293,7 @@ private theorem hedgeCountLe :
 private theorem hedgeMultiplicity :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     (∀ (e : GaussianInt × Bool), (e ∈ edgeBag.toFinset) → (1 ≤ edgeBag.count e)) → ((∀ (e :
@@ -318,7 +318,7 @@ private theorem hedgeMultiplicity :
 private theorem hedgePartition :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     (∀ (e : GaussianInt × Bool), (e ∈ edgeBag.toFinset) → (1 ≤ edgeBag.count e)) → ((∀ (e :
@@ -343,7 +343,7 @@ private theorem hedgePartition :
 private theorem hedgeIdentity :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     (edgeBag.card = 4 * T.cells.card) → ((edgeBag.card = (edgeBag.toFinset.filter fun e =>
@@ -360,7 +360,7 @@ private theorem hedgeIdentity :
 private theorem hedgeSet :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
@@ -413,7 +413,7 @@ private theorem hedgeSet :
 private theorem hedgeCard :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
@@ -431,7 +431,7 @@ private theorem hedgeCard :
 private theorem hboundarySet :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     (∀ (z : GaussianInt), edgeBag.count (z, false) = (if z ∈ T.cells then 1 else 0) + (if z - I ∈
@@ -491,7 +491,7 @@ private theorem hboundarySet :
 private theorem hboundaryCard :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     let edgeOf : GaussianInt × Bool → Finset GaussianInt := fun p =>
@@ -510,11 +510,11 @@ private theorem hboundaryCard :
 private theorem hboundaryEndpointCard :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     let boundaryTags := edgeBag.toFinset.filter fun e => edgeBag.count e = 1
-    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.1.bind fun p =>
+    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.val.bind fun p =>
       if p.2 then ([p.1, p.1 + I] : List GaussianInt)
       else ([p.1, p.1 + 1] : List GaussianInt)
     boundaryEndpointBag.card = 2 * boundaryTags.card := by
@@ -538,11 +538,11 @@ private theorem hboundaryEndpointCard :
 private theorem hboundaryEndpointCount :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     let boundaryTags := edgeBag.toFinset.filter fun e => edgeBag.count e = 1
-    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.1.bind fun p =>
+    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.val.bind fun p =>
       if p.2 then ([p.1, p.1 + I] : List GaussianInt)
       else ([p.1, p.1 + 1] : List GaussianInt)
     ∀ (z : GaussianInt), boundaryEndpointBag.count z =
@@ -601,7 +601,7 @@ private theorem hboundaryEndpointCount :
 private theorem hboundaryFalse :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     (∀ (z : GaussianInt), edgeBag.count (z, false) = (if z ∈ T.cells then 1 else 0) + (if z - I ∈
@@ -621,7 +621,7 @@ private theorem hboundaryFalse :
 private theorem hboundaryTrue :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     (∀ (z : GaussianInt), edgeBag.count (z, true) = (if z ∈ T.cells then 1 else 0) + (if z - 1 ∈
@@ -641,16 +641,16 @@ private theorem hboundaryTrue :
 private theorem hlocalBoundaryDegree :
     ∀ (T : ProtoTile), (NoCheckerboardCellVertex (T.cells : Set LatticeCell)) → (
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     (∀ (z : GaussianInt), cornerBag.count z = (if z ∈ T.cells then 1 else 0) + (if z - 1 ∈
         T.cells then 1 else 0) + (if z - I ∈ T.cells then 1 else 0) + (if z - 1 - I ∈ T.cells
         then 1 else 0)) → (
     let boundaryTags := edgeBag.toFinset.filter fun e => edgeBag.count e = 1
-    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.1.bind fun p =>
+    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.val.bind fun p =>
       if p.2 then ([p.1, p.1 + I] : List GaussianInt)
       else ([p.1, p.1 + 1] : List GaussianInt)
     (∀ (z : GaussianInt), boundaryEndpointBag.count z = (if (z, false) ∈ boundaryTags then 1 else
@@ -680,13 +680,13 @@ private theorem hlocalBoundaryDegree :
 private theorem hboundaryVertices :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     let boundaryTags := edgeBag.toFinset.filter fun e => edgeBag.count e = 1
-    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.1.bind fun p =>
+    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.val.bind fun p =>
       if p.2 then ([p.1, p.1 + I] : List GaussianInt)
       else ([p.1, p.1 + 1] : List GaussianInt)
     (∀ (z : GaussianInt), boundaryEndpointBag.count z = if cornerBag.count z = 1 ∨
@@ -707,7 +707,7 @@ private theorem hboundaryVertices :
 private theorem hboundaryVerticesCard :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
     let N : Nat → Nat := fun k =>
       (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
@@ -737,16 +737,16 @@ private theorem hboundaryVerticesCard :
 private theorem hboundaryNumerical :
     ∀ (T : ProtoTile),
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
-    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+    let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
       ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
         List (GaussianInt × Bool))
     let N : Nat → Nat := fun k =>
       (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
     let boundaryTags := edgeBag.toFinset.filter fun e => edgeBag.count e = 1
     (boundaryTags.card = (BoundaryFootprintEdges T).ncard) → (
-    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.1.bind fun p =>
+    let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.val.bind fun p =>
       if p.2 then ([p.1, p.1 + I] : List GaussianInt)
       else ([p.1, p.1 + 1] : List GaussianInt)
     (boundaryEndpointBag.card = 2 * boundaryTags.card) → ((∀ (z : GaussianInt),
@@ -779,7 +779,7 @@ end SquareIncidenceProof
 theorem FiniteSquareIncidenceIdentities (T : ProtoTile) (hne : T.cells.Nonempty)
     (hcheck : NoCheckerboardCellVertex (T.cells : Set LatticeCell)) :
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
     let N : Nat → Nat := fun k =>
       (cornerBag.toFinset.filter fun z => cornerBag.count z = k).card
@@ -792,9 +792,9 @@ theorem FiniteSquareIncidenceIdentities (T : ProtoTile) (hne : T.cells.Nonempty)
   classical
   dsimp only
   let I : GaussianInt := ⟨0, 1⟩
-  let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+  let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
     ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
-  let edgeBag : Multiset (GaussianInt × Bool) := T.cells.1.bind fun c =>
+  let edgeBag : Multiset (GaussianInt × Bool) := T.cells.val.bind fun c =>
     ([(c, false), (c, true), (c + I, false), (c + 1, true)] :
       List (GaussianInt × Bool))
   let N : Nat → Nat := fun k =>
@@ -855,7 +855,7 @@ theorem FiniteSquareIncidenceIdentities (T : ProtoTile) (hne : T.cells.Nonempty)
             T hedgeCountFalse hedgeCountTrue
   have hboundaryCard : boundaryTags.card = (BoundaryFootprintEdges T).ncard :=
       SquareIncidenceProof.hboundaryCard T edgeOf_injective hboundarySet
-  let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.1.bind fun p =>
+  let boundaryEndpointBag : Multiset GaussianInt := boundaryTags.val.bind fun p =>
     if p.2 then ([p.1, p.1 + I] : List GaussianInt)
     else ([p.1, p.1 + 1] : List GaussianInt)
   have hboundaryEndpointCard : boundaryEndpointBag.card = 2 * boundaryTags.card :=

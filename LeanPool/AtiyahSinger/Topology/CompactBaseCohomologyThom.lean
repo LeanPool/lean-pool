@@ -87,12 +87,12 @@ theorem compactSupportCohomologyClass_zeroSection_bijective (k : ℕ) :
       change ¬ ‖v.snd‖ ≤ a at hv
       exact hv (by simpa [hz] using ha.le)
     let i : C(A, C) := ⟨fun v ↦ ⟨v.val, hAC v.property⟩,
-      continuous_subtype_val.subtype_mk _⟩
+      continuous_subtypeVal.subtype_mk _⟩
     have hne (v : C) : v.val.snd ≠ 0 := v.property
     let q (v : C) : ℝ := max 1 ((a + 1) / ‖v.val.snd‖)
     have hq (v : C) : 1 ≤ q v := le_max_left _ _
     have hqCont : Continuous q := continuous_const.max
-      (continuous_const.div (hnorm.comp continuous_subtype_val)
+      (continuous_const.div (hnorm.comp continuous_subtypeVal)
         (fun v ↦ norm_ne_zero_iff.mpr (hne v)))
     have hfar (v : C) : a < ‖q v • v.val.snd‖ := by
       rw [norm_smul, Real.norm_of_nonneg (le_trans zero_le_one (hq v))]
@@ -102,7 +102,7 @@ theorem compactSupportCohomologyClass_zeroSection_bijective (k : ℕ) :
     let g : C(C, A) :=
       ⟨fun v ↦ ⟨⟨v.val.proj, q v • v.val.snd⟩, not_le.mpr (hfar v)⟩,
         ((continuous_bundleFiberScale F E).comp
-          (hqCont.prodMk continuous_subtype_val)).subtype_mk _⟩
+          (hqCont.prodMk continuous_subtypeVal)).subtype_mk _⟩
     let scale (t : unitInterval) (v : C) : ℝ :=
       1 + (1 - (t : ℝ)) * (q v - 1)
     have hscale (t : unitInterval) (v : C) : 1 ≤ scale t v := by
@@ -123,7 +123,7 @@ theorem compactSupportCohomologyClass_zeroSection_bijective (k : ℕ) :
           (le_mul_of_one_le_left (norm_nonneg _) (hscale p.1 (i p.2)))
       · exact ((continuous_bundleFiberScale F E).comp
           ((hscaleCont.comp (continuous_fst.prodMk (i.continuous.comp continuous_snd))).prodMk
-            (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+            (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
       · intro v
         apply Subtype.ext
         simp [scale, g, i]
@@ -138,7 +138,7 @@ theorem compactSupportCohomologyClass_zeroSection_bijective (k : ℕ) :
       · exact smul_ne_zero (ne_of_gt (lt_of_lt_of_le zero_lt_one (hscale p.1 p.2)))
           (hne p.2)
       · exact ((continuous_bundleFiberScale F E).comp
-          (hscaleCont.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+          (hscaleCont.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
       · intro v
         apply Subtype.ext
         simp [scale, g, i]

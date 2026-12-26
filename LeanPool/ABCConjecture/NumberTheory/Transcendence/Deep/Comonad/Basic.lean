@@ -349,7 +349,7 @@ theorem pred_germ_iff (s : S.Fam A U) (x : S.ptOver U p) :
     induction g using inductionOn with | _ W t w =>
     rw [map_germ, germ_eq_iff] at h
     obtain ⟨V, y, i, j, hi, _, e⟩ := h
-    exact ⟨V, y, i, hi, fun q z => e q z ▸ (t q _).2⟩
+    exact ⟨V, y, i, hi, fun q z => e q z ▸ (t q _).property⟩
   · rintro ⟨V, y, i, rfl, h⟩
     rw [← germ_res]
     exact pred_germ y h
@@ -360,7 +360,7 @@ theorem Pred.inductionOn {F : ∀ a : G A p, Pred P a → Prop} (a : G A p) (h :
       (h : ∀ q y, P q (s q y)), F (germ s x) (pred_germ _ h)) : F a h := by
   obtain ⟨g, rfl⟩ := h
   induction g using G.inductionOn with | _ U s x =>
-  exact of_germ U _ x (fun q y => (s q y).2)
+  exact of_germ U _ x (fun q y => (s q y).property)
 
 @[elab_as_elim]
 theorem Pred.inductionOn₂ {F : ∀ a : G A p, Pred P a → ∀ b : G B p, Pred Q b → Prop}
@@ -371,7 +371,7 @@ theorem Pred.inductionOn₂ {F : ∀ a : G A p, Pred P a → ∀ b : G B p, Pred
   obtain ⟨a, rfl⟩ := ha
   obtain ⟨b, rfl⟩ := hb
   induction a, b using G.inductionOn₂ with | _ U s t x =>
-  exact of_germ U _ _ x (fun q y => (s q y).2) (fun q y => (t q y).2)
+  exact of_germ U _ _ x (fun q y => (s q y).property) (fun q y => (t q y).property)
 
 theorem Pred.mono {P' : ∀ q, A q → Prop} {a : G A p} (h : Pred P a)
     (f : ∀ q x, P q x → P' q x) : Pred P' a := by

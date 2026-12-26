@@ -252,21 +252,21 @@ theorem eq_zero_of_leaves_zero {V : Type*} [AddCommGroup V] (δ : GNode tree →
     (hδ : ∀ b : GBranch tree, δ b.toNode = δ (b.child 0) - δ (b.child 1) + δ (b.child 2))
     (a : GNode tree) (ha : ∀ ℓ : GLeaf tree, a.IsDesc ℓ.toNode → δ ℓ.toNode = 0) : δ a = 0 := by
   classical
-  set B := (Finset.univ : Finset (GNode tree)).sup fun a => a.1.2.length with hB
-  have hle : ∀ a : GNode tree, a.1.2.length ≤ B := fun a =>
-    Finset.le_sup (f := fun a : GNode tree => a.1.2.length) (Finset.mem_univ a)
-  induction hm : B - a.1.2.length using Nat.strong_induction_on generalizing a with
+  set B := (Finset.univ : Finset (GNode tree)).sup fun a => a.val.2.length with hB
+  have hle : ∀ a : GNode tree, a.val.2.length ≤ B := fun a =>
+    Finset.le_sup (f := fun a : GNode tree => a.val.2.length) (Finset.mem_univ a)
+  induction hm : B - a.val.2.length using Nat.strong_induction_on generalizing a with
   | _ m ih =>
-    rcases (TTree.mem_nodes_iff _ _).1 a.2 with hl | hb
-    · exact ha ⟨a.1, hl⟩ (GNode.isDesc_refl a)
-    · let b : GBranch tree := ⟨a.1, hb⟩
+    rcases (TTree.mem_nodes_iff _ _).1 a.property with hl | hb
+    · exact ha ⟨a.val, hl⟩ (GNode.isDesc_refl a)
+    · let b : GBranch tree := ⟨a.val, hb⟩
       have hab : b.toNode = a := rfl
       rw [← hab, hδ b]
       have hc : ∀ i, δ (b.child i) = 0 := by
         intro i
-        have hlen : (b.child i).1.2.length = a.1.2.length + 1 := by
+        have hlen : (b.child i).val.2.length = a.val.2.length + 1 := by
           simp [GBranch.child, b]
-        refine ih (B - (b.child i).1.2.length) ?_ (b.child i) (fun ℓ hℓ => ha ℓ ?_) rfl
+        refine ih (B - (b.child i).val.2.length) ?_ (b.child i) (fun ℓ hℓ => ha ℓ ?_) rfl
         · have := hle (b.child i)
           omega
         · exact (GBranch.isDesc_child b i).trans hℓ
@@ -276,42 +276,42 @@ theorem eq_zero_of_leaves_zero {V : Type*} [AddCommGroup V] (δ : GNode tree →
 /-- A leaf has no strict descendants. -/
 theorem GLeaf.eq_of_isDesc {a ℓ : GLeaf tree} (h : a.toNode.IsDesc ℓ.toNode) : a = ℓ := by
   obtain ⟨hj, r, hr⟩ := h
-  have hj' : a.1.1 = ℓ.1.1 := hj
-  have hr' : a.1.2 ++ r = ℓ.1.2 := hr
+  have hj' : a.val.1 = ℓ.val.1 := hj
+  have hr' : a.val.2 ++ r = ℓ.val.2 := hr
   rcases r with _ | ⟨i, r⟩
   · rw [List.append_nil] at hr'
     exact Subtype.ext (Prod.ext hj' hr')
   · exfalso
-    have hn : a.1.2 ++ [i] ∈ (tree a.1.1).nodes := by
-      refine TTree.mem_nodes_of_prefix _ (q := ℓ.1.2) ?_ ⟨r, ?_⟩
+    have hn : a.val.2 ++ [i] ∈ (tree a.val.1).nodes := by
+      refine TTree.mem_nodes_of_prefix _ (q := ℓ.val.2) ?_ ⟨r, ?_⟩
       · rw [hj']
-        exact TTree.leaves_subset_nodes _ ℓ.2
+        exact TTree.leaves_subset_nodes _ ℓ.property
       · rw [← hr']
         simp
-    exact TTree.not_mem_branching_of_mem_leaves _ a.2 (TTree.branching_of_append_mem _ hn)
+    exact TTree.not_mem_branching_of_mem_leaves _ a.property (TTree.branching_of_append_mem _ hn)
 
 /-- A leaf below a branching node lies below one of its children. -/
 theorem GBranch.exists_child_isDesc (b : GBranch tree) {ℓ : GLeaf tree}
     (h : b.toNode.IsDesc ℓ.toNode) : ∃ i, (b.child i).IsDesc ℓ.toNode := by
   obtain ⟨hj, r, hr⟩ := h
-  have hj' : b.1.1 = ℓ.1.1 := hj
-  have hr' : b.1.2 ++ r = ℓ.1.2 := hr
+  have hj' : b.val.1 = ℓ.val.1 := hj
+  have hr' : b.val.2 ++ r = ℓ.val.2 := hr
   rcases r with _ | ⟨i, r⟩
   · exfalso
     rw [List.append_nil] at hr'
-    have hℓ := ℓ.2
+    have hℓ := ℓ.property
     rw [← hj', ← hr'] at hℓ
-    exact TTree.not_mem_branching_of_mem_leaves _ hℓ b.2
+    exact TTree.not_mem_branching_of_mem_leaves _ hℓ b.property
   · refine ⟨i, hj', r, ?_⟩
-    change b.1.2 ++ [i] ++ r = ℓ.1.2
+    change b.val.2 ++ [i] ++ r = ℓ.val.2
     rw [← hr']
     simp
 
 /-- The children of a branching node have no common descendant. -/
 theorem GBranch.eq_of_isDesc_child (b : GBranch tree) {i j : Fin 3} {a : GNode tree}
     (hi : (b.child i).IsDesc a) (hj : (b.child j).IsDesc a) : i = j := by
-  have hi' : b.1.2 ++ [i] <+: a.1.2 := hi.2
-  have hj' : b.1.2 ++ [j] <+: a.1.2 := hj.2
+  have hi' : b.val.2 ++ [i] <+: a.val.2 := hi.2
+  have hj' : b.val.2 ++ [j] <+: a.val.2 := hj.2
   have h := (List.prefix_of_prefix_length_le hi' hj' (by simp)).eq_of_length (by simp)
   simpa using h
 
@@ -334,9 +334,9 @@ theorem GBranch.sum_leavesBelow {M : Type*} [AddCommMonoid M] (b : GBranch tree)
 
 /-- The signs of the children of a node of sign `ζ` are `(ζ, -ζ, ζ)`. -/
 theorem nodeSign_child (sig : Fin w → ℤˣ) (b : GBranch tree) :
-    nodeSign sig (b.child 0).1 = nodeSign sig b.1 ∧
-      nodeSign sig (b.child 1).1 = -nodeSign sig b.1 ∧
-      nodeSign sig (b.child 2).1 = nodeSign sig b.1 := by
+    nodeSign sig (b.child 0).val = nodeSign sig b.val ∧
+      nodeSign sig (b.child 1).val = -nodeSign sig b.val ∧
+      nodeSign sig (b.child 2).val = nodeSign sig b.val := by
   simp [nodeSign, TTree.pathSign, GBranch.child, List.count_append, pow_succ]
 
 /-- **The sum rule** (T L640–L642: `ζ_𝔫 k_𝔫 = ∑_{ℓ ≤ 𝔫} ζ_ℓ k_ℓ`): for a branching-consistent
@@ -345,38 +345,38 @@ values at the leaves below it. -/
 theorem sum_rule {V : Type*} [AddCommGroup V] (sig : Fin w → ℤˣ) (δ : GNode tree → V)
     (hδ : ∀ b : GBranch tree, δ b.toNode = δ (b.child 0) - δ (b.child 1) + δ (b.child 2))
     (a : GNode tree) :
-    ((nodeSign sig a.1 : ℤˣ) : ℤ) • δ a =
-      ∑ ℓ ∈ a.leavesBelow, ((nodeSign sig ℓ.1 : ℤˣ) : ℤ) • δ ℓ.toNode := by
+    ((nodeSign sig a.val : ℤˣ) : ℤ) • δ a =
+      ∑ ℓ ∈ a.leavesBelow, ((nodeSign sig ℓ.val : ℤˣ) : ℤ) • δ ℓ.toNode := by
   classical
-  set B := (Finset.univ : Finset (GNode tree)).sup fun a => a.1.2.length with hB
-  have hle : ∀ a : GNode tree, a.1.2.length ≤ B := fun a =>
-    Finset.le_sup (f := fun a : GNode tree => a.1.2.length) (Finset.mem_univ a)
-  induction hm : B - a.1.2.length using Nat.strong_induction_on generalizing a with
+  set B := (Finset.univ : Finset (GNode tree)).sup fun a => a.val.2.length with hB
+  have hle : ∀ a : GNode tree, a.val.2.length ≤ B := fun a =>
+    Finset.le_sup (f := fun a : GNode tree => a.val.2.length) (Finset.mem_univ a)
+  induction hm : B - a.val.2.length using Nat.strong_induction_on generalizing a with
   | _ m ih =>
-    rcases (TTree.mem_nodes_iff _ _).1 a.2 with hl | hb
-    · let ℓa : GLeaf tree := ⟨a.1, hl⟩
+    rcases (TTree.mem_nodes_iff _ _).1 a.property with hl | hb
+    · let ℓa : GLeaf tree := ⟨a.val, hl⟩
       have hmem : ℓa ∈ a.leavesBelow :=
         Finset.mem_filter.2 ⟨Finset.mem_univ _, GNode.isDesc_refl a⟩
       rw [Finset.sum_eq_single_of_mem ℓa hmem fun ℓ hℓ hne =>
         absurd (GLeaf.eq_of_isDesc (a := ℓa) (Finset.mem_filter.1 hℓ).2).symm hne]
       rfl
-    · let b : GBranch tree := ⟨a.1, hb⟩
+    · let b : GBranch tree := ⟨a.val, hb⟩
       have hab : b.toNode = a := rfl
-      have hc : ∀ i, ((nodeSign sig (b.child i).1 : ℤˣ) : ℤ) • δ (b.child i) =
-          ∑ ℓ ∈ (b.child i).leavesBelow, ((nodeSign sig ℓ.1 : ℤˣ) : ℤ) • δ ℓ.toNode := by
+      have hc : ∀ i, ((nodeSign sig (b.child i).val : ℤˣ) : ℤ) • δ (b.child i) =
+          ∑ ℓ ∈ (b.child i).leavesBelow, ((nodeSign sig ℓ.val : ℤˣ) : ℤ) • δ ℓ.toNode := by
         intro i
-        have hlen : (b.child i).1.2.length = a.1.2.length + 1 := by
+        have hlen : (b.child i).val.2.length = a.val.2.length + 1 := by
           simp [GBranch.child, b]
-        refine ih (B - (b.child i).1.2.length) ?_ (b.child i) rfl
+        refine ih (B - (b.child i).val.2.length) ?_ (b.child i) rfl
         have := hle (b.child i)
         omega
       obtain ⟨h0, h1, h2⟩ := nodeSign_child sig b
       rw [← hab, b.sum_leavesBelow, Fin.sum_univ_three, ← hc 0, ← hc 1, ← hc 2, hδ b, h0, h1,
         h2]
       simp only [Units.val_neg, neg_smul, smul_sub, smul_add]
-      change _ = ((nodeSign sig b.1 : ℤˣ) : ℤ) • δ (b.child 0) +
-        -(((nodeSign sig b.1 : ℤˣ) : ℤ) • δ (b.child 1)) +
-          ((nodeSign sig b.1 : ℤˣ) : ℤ) • δ (b.child 2)
+      change _ = ((nodeSign sig b.val : ℤˣ) : ℤ) • δ (b.child 0) +
+        -(((nodeSign sig b.val : ℤˣ) : ℤ) • δ (b.child 1)) +
+          ((nodeSign sig b.val : ℤˣ) : ℤ) • δ (b.child 2)
       abel
 
 /-- **Decorations with at most one exceptional leaf per tree** (WAVE-B B2, the paired-tree kernel
@@ -385,20 +385,20 @@ labelling vanishing at the roots and at all non-exceptional leaves vanishes iden
 at the exceptional leaf is forced by the sum rule at its root. -/
 theorem eq_zero_of_roots_leaves_zero {V : Type*} [AddCommGroup V] (δ : GNode tree → V)
     (hδ : ∀ b : GBranch tree, δ b.toNode = δ (b.child 0) - δ (b.child 1) + δ (b.child 2))
-    (E : GLeaf tree → Prop) (hE : ∀ ℓ ℓ' : GLeaf tree, E ℓ → E ℓ' → ℓ.1.1 = ℓ'.1.1 → ℓ = ℓ')
+    (E : GLeaf tree → Prop) (hE : ∀ ℓ ℓ' : GLeaf tree, E ℓ → E ℓ' → ℓ.val.1 = ℓ'.val.1 → ℓ = ℓ')
     (hroot : ∀ j, δ (GNode.root tree j) = 0) (hleaf : ∀ ℓ : GLeaf tree, ¬ E ℓ → δ ℓ.toNode = 0)
     (a : GNode tree) : δ a = 0 := by
   classical
   have hall : ∀ ℓ : GLeaf tree, δ ℓ.toNode = 0 := by
     intro ℓ₀
     by_cases h₀ : E ℓ₀
-    · have hmem : ℓ₀ ∈ (GNode.root tree ℓ₀.1.1).leavesBelow :=
+    · have hmem : ℓ₀ ∈ (GNode.root tree ℓ₀.val.1).leavesBelow :=
         Finset.mem_filter.2 ⟨Finset.mem_univ _, rfl, List.nil_prefix⟩
-      have hs := sum_rule (fun _ => 1) δ hδ (GNode.root tree ℓ₀.1.1)
+      have hs := sum_rule (fun _ => 1) δ hδ (GNode.root tree ℓ₀.val.1)
       rw [hroot, smul_zero, Finset.sum_eq_single_of_mem ℓ₀ hmem fun ℓ hℓ hne => by
         rw [hleaf ℓ fun hEℓ => hne (hE ℓ ℓ₀ hEℓ h₀ (Finset.mem_filter.1 hℓ).2.1.symm),
           smul_zero]] at hs
-      rcases Int.units_eq_one_or (nodeSign (fun _ => (1 : ℤˣ)) ℓ₀.1) with h | h <;>
+      rcases Int.units_eq_one_or (nodeSign (fun _ => (1 : ℤˣ)) ℓ₀.val) with h | h <;>
         rw [h] at hs <;> first | simpa using hs | simpa using hs.symm
     · exact hleaf ℓ₀ h₀
   exact eq_zero_of_leaves_zero δ hδ a fun ℓ _ => hall ℓ
@@ -435,7 +435,7 @@ theorem IsPairedTree.lone_value {G : Garden 1} (hT : IsPairedTree G) {V : Type*}
     intro ℓ hℓ
     by_contra hm
     exact (Finset.mem_erase.1 hℓ).1 (hT.eq_of_isLone (hT.2 ℓ hm) h₀)
-  have hzero : ∑ ℓ ∈ Finset.univ.erase ℓ₀, ((nodeSign G.sig ℓ.1 : ℤˣ) : ℤ) • κ ℓ.toNode = 0 := by
+  have hzero : ∑ ℓ ∈ Finset.univ.erase ℓ₀, ((nodeSign G.sig ℓ.val : ℤˣ) : ℤ) • κ ℓ.toNode = 0 := by
     refine Finset.sum_involution (fun ℓ _ => G.pair ℓ) (fun ℓ hℓ => ?_) (fun ℓ hℓ _ => ?_)
       (fun ℓ hℓ => ?_) (fun ℓ _ => G.pair_pair ℓ)
     · have hne : G.pair ℓ ≠ ℓ := fun h => ((G.pair_eq_iff ℓ).1 h) (hun ℓ hℓ)
@@ -472,12 +472,12 @@ theorem layer_le_of_isDesc {a c : GNode LG.garden.tree} (h : a.IsDesc c) :
     have : c = a := Subtype.ext (Prod.ext hj.symm (by simpa using hq.symm))
     rw [this]
   | append_singleton q i ih =>
-    have hmem : a.1.2 ++ q ++ [i] ∈ (LG.garden.tree c.1.1).nodes := by
+    have hmem : a.val.2 ++ q ++ [i] ∈ (LG.garden.tree c.val.1).nodes := by
       rw [← List.append_assoc] at hq
       rw [hq]
-      exact c.2
+      exact c.property
     let b : GBranch LG.garden.tree :=
-      ⟨(c.1.1, a.1.2 ++ q), TTree.branching_of_append_mem _ hmem⟩
+      ⟨(c.val.1, a.val.2 ++ q), TTree.branching_of_append_mem _ hmem⟩
     have hcb : c = b.child i := by
       apply Subtype.ext
       refine Prod.ext rfl ?_
@@ -496,12 +496,12 @@ theorem eq_of_mem_attachNodes {p : ℕ} {u u' : GNode LG.garden.tree} (hu : u �
   have hq0 : q ≠ [] := by
     rintro rfl
     exact hne (Subtype.ext (Prod.ext hj (by simpa using hq)))
-  have hne' : u'.1.2 ≠ [] := by
+  have hne' : u'.val.2 ≠ [] := by
     rw [← hq]
     simp [hq0]
   have hpar := hu'.2
   simp only [parentLayer, hne', ite_false] at hpar
-  have hdesc : u.IsDesc ⟨(u'.1.1, u'.1.2.dropLast), TTree.dropLast_mem_nodes _ u'.2⟩ := by
+  have hdesc : u.IsDesc ⟨(u'.val.1, u'.val.2.dropLast), TTree.dropLast_mem_nodes _ u'.property⟩ := by
     refine ⟨hj, q.dropLast, ?_⟩
     simp only
     rw [← hq, List.dropLast_append_of_ne_nil hq0]
@@ -610,9 +610,9 @@ theorem norm_phaseIntegral_le {w d : ℕ} (L γ δ : ℝ) (LG : LayeredGarden w)
     (up : GBranch LG.garden.tree → ℝ) (s : ℝ) (k : GNode LG.garden.tree → Mom d) :
     ‖phaseIntegral L γ δ LG.garden (kDomain LG up s) s k‖ ≤
       (volume : Measure (LG.garden.FreeBranch → ℝ)).real
-        (Set.pi Set.univ fun b => Icc (LG.layer b.1.toNode : ℝ) (LG.layer b.1.toNode + 1)) := by
+        (Set.pi Set.univ fun b => Icc (LG.layer b.val.toNode : ℝ) (LG.layer b.val.toNode + 1)) := by
   set Box : Set (LG.garden.FreeBranch → ℝ) :=
-    Set.pi Set.univ fun b => Icc (LG.layer b.1.toNode : ℝ) (LG.layer b.1.toNode + 1)
+    Set.pi Set.univ fun b => Icc (LG.layer b.val.toNode : ℝ) (LG.layer b.val.toNode + 1)
   have hBm : MeasurableSet Box := MeasurableSet.univ_pi fun _ => measurableSet_Icc
   have hBc : IsCompact Box := isCompact_univ_pi fun _ => isCompact_Icc
   rw [← integral_indicator_one hBm]
@@ -620,11 +620,11 @@ theorem norm_phaseIntegral_le {w d : ℕ} (L γ δ : ℝ) (LG : LayeredGarden w)
     (integrableOn_const hBc.measure_lt_top.ne)) (Filter.Eventually.of_forall fun τ => ?_)
   by_cases hD : LG.garden.extendTime s τ ∈ kDomain LG up s
   · have hτ : τ ∈ Box := fun b _ => by
-      have h := hD b.1
-      have he : LG.garden.extendTime s τ b.1 = τ b := by
+      have h := hD b.val
+      have he : LG.garden.extendTime s τ b.val = τ b := by
         unfold Garden.extendTime
         split
-        · exact absurd ‹_› b.2
+        · exact absurd ‹_› b.property
         · rfl
       rw [he] at h
       exact ⟨h.1.le, h.2.1.le⟩
@@ -647,29 +647,29 @@ theorem summable_kernelK_summand {w d : ℕ} (L γ δ : ℝ) (F : ℕ → Mom d 
     (up : GBranch LG.garden.tree → ℝ) (s : ℝ) (k₀ : Mom d) (nroot : Fin w → (Fin d → ℤ))
     (nfl : Fin d → ℤ)
     (hlone : ∀ j, (Finset.univ.filter fun ℓ : GLeaf LG.garden.tree =>
-      ℓ.1.1 = j ∧ LG.garden.IsLone ℓ).card ≤ 1)
+      ℓ.val.1 = j ∧ LG.garden.IsLone ℓ).card ≤ 1)
     (hF : ∀ ℓ ∈ inputLeaves LG.garden,
       Summable fun n : Fin d → ℤ => |F (LG.layer ℓ.toNode) (k₀ + latticePoint L n)|) :
     Summable fun κ : GenDecoration LG.garden d nroot nfl =>
-      ‖(epsDec LG.garden κ.1 : ℂ) *
-        phaseIntegral L γ δ LG.garden (kDomain LG up s) s (cosetDecoration LG.garden L k₀ κ.1) *
+      ‖(epsDec LG.garden κ.val : ℂ) *
+        phaseIntegral L γ δ LG.garden (kDomain LG up s) s (cosetDecoration LG.garden L k₀ κ.val) *
         ∏ ℓ ∈ inputLeaves LG.garden,
-          (F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀ κ.1 ℓ.toNode) : ℂ)‖ := by
+          (F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀ κ.val ℓ.toNode) : ℂ)‖ := by
   classical
   have hlone' : ∀ ℓ ℓ' : GLeaf LG.garden.tree, LG.garden.IsLone ℓ → LG.garden.IsLone ℓ' →
-      ℓ.1.1 = ℓ'.1.1 → ℓ = ℓ' := fun ℓ ℓ' h h' hj =>
-    Finset.card_le_one.1 (hlone ℓ.1.1) ℓ (Finset.mem_filter.2 ⟨Finset.mem_univ _, rfl, h⟩) ℓ'
+      ℓ.val.1 = ℓ'.val.1 → ℓ = ℓ' := fun ℓ ℓ' h h' hj =>
+    Finset.card_le_one.1 (hlone ℓ.val.1) ℓ (Finset.mem_filter.2 ⟨Finset.mem_univ _, rfl, h⟩) ℓ'
       (Finset.mem_filter.2 ⟨Finset.mem_univ _, hj.symm, h'⟩)
   let ι := {ℓ : GLeaf LG.garden.tree // ℓ ∈ inputLeaves LG.garden}
-  let Φ : GenDecoration LG.garden d nroot nfl → (ι → (Fin d → ℤ)) := fun κ ℓ => κ.1 ℓ.1.toNode
+  let Φ : GenDecoration LG.garden d nroot nfl → (ι → (Fin d → ℤ)) := fun κ ℓ => κ.val ℓ.val.toNode
   -- the decoration is determined by its input-leaf values
   have hΦ : Function.Injective Φ := by
     intro κ κ' hκ
-    let δ : GNode LG.garden.tree → (Fin d → ℤ) := fun a => κ.1 a - κ'.1 a
+    let δ : GNode LG.garden.tree → (Fin d → ℤ) := fun a => κ.val a - κ'.val a
     have hδb : ∀ b : GBranch LG.garden.tree, δ b.toNode = δ (b.child 0) - δ (b.child 1) +
       δ (b.child 2) := by
       intro b
-      simp only [δ, κ.2.1.1 b, κ'.2.1.1 b]
+      simp only [δ, κ.property.1.1 b, κ'.property.1.1 b]
       abel
     have hin : ∀ ℓ ∈ inputLeaves LG.garden, δ ℓ.toNode = 0 := fun ℓ hℓ => by
       have := congrFun hκ ⟨ℓ, hℓ⟩
@@ -693,15 +693,15 @@ theorem summable_kernelK_summand {w d : ℕ} (L γ δ : ℝ) (F : ℕ → Mom d 
             exact hne this.symm
           have hps : LG.garden.sign (LG.garden.pair ℓ).toNode = 1 := by
             have := LG.garden.pair_sign ℓ hne
-            change nodeSign LG.garden.sig (LG.garden.pair ℓ).1 = -nodeSign LG.garden.sig ℓ.1 at this
-            change nodeSign LG.garden.sig (LG.garden.pair ℓ).1 = 1
+            change nodeSign LG.garden.sig (LG.garden.pair ℓ).val = -nodeSign LG.garden.sig ℓ.val at this
+            change nodeSign LG.garden.sig (LG.garden.pair ℓ).val = 1
             rw [this]
             change -LG.garden.sign ℓ.toNode = 1
             rw [hs']
             rfl
           have h0 := hin (LG.garden.pair ℓ) (by simp [inputLeaves, hps, hpm])
           simp only [δ] at h0 ⊢
-          rw [κ.2.1.2 ℓ, κ'.2.1.2 ℓ]
+          rw [κ.property.1.2 ℓ, κ'.property.1.2 ℓ]
           exact h0
       · -- a marked leaf that is not lone is a flower
         have hfl : LG.garden.IsFlower ℓ := by
@@ -710,25 +710,25 @@ theorem summable_kernelK_summand {w d : ℕ} (L γ δ : ℝ) (F : ℕ → Mom d 
           · cases tag
             · exact absurd hmk hnl
             · exact hmk
-        simp [δ, κ.2.2.2 ℓ hfl, κ'.2.2.2 ℓ hfl]
+        simp [δ, κ.property.2.2 ℓ hfl, κ'.property.2.2 ℓ hfl]
     have hroot : ∀ j, δ (GNode.root LG.garden.tree j) = 0 := fun j => by
-      simp [δ, κ.2.2.1 j, κ'.2.2.1 j]
+      simp [δ, κ.property.2.1 j, κ'.property.2.1 j]
     apply Subtype.ext
     funext a
     exact sub_eq_zero.1
       (eq_zero_of_roots_leaves_zero δ hδb LG.garden.IsLone hlone' hroot hleaf a)
   -- the dominating summable family
-  let f : ι → (Fin d → ℤ) → ℝ := fun ℓ n => |F (LG.layer ℓ.1.toNode) (k₀ + latticePoint L n)|
+  let f : ι → (Fin d → ℤ) → ℝ := fun ℓ n => |F (LG.layer ℓ.val.toNode) (k₀ + latticePoint L n)|
   have hf : Summable fun z : ι → (Fin d → ℤ) => ∏ ℓ, f ℓ (z ℓ) :=
-    summable_pi_prod f (fun _ _ => abs_nonneg _) fun ℓ => hF ℓ.1 ℓ.2
+    summable_pi_prod f (fun _ _ => abs_nonneg _) fun ℓ => hF ℓ.val ℓ.property
   set C := (volume : Measure (LG.garden.FreeBranch → ℝ)).real
-    (Set.pi Set.univ fun b => Icc (LG.layer b.1.toNode : ℝ) (LG.layer b.1.toNode + 1))
+    (Set.pi Set.univ fun b => Icc (LG.layer b.val.toNode : ℝ) (LG.layer b.val.toNode + 1))
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun κ => ?_)
     ((hf.comp_injective hΦ).mul_left C)
   rw [norm_mul, norm_mul, norm_prod]
   simp only [Complex.norm_real, Real.norm_eq_abs, Function.comp_apply]
   have hprod : ∏ ℓ ∈ inputLeaves LG.garden, |F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀
-    κ.1 ℓ.toNode)| =
+    κ.val ℓ.toNode)| =
       ∏ ℓ : ι, f ℓ (Φ κ ℓ) := by
     rw [← Finset.prod_coe_sort]
     rfl
@@ -737,14 +737,14 @@ theorem summable_kernelK_summand {w d : ℕ} (L γ δ : ℝ) (F : ℕ → Mom d 
   have hP : 0 ≤ ∏ ℓ : ι, f ℓ (Φ κ ℓ) := Finset.prod_nonneg fun _ _ => abs_nonneg _
   calc _ ≤ 1 * C * ∏ ℓ : ι, f ℓ (Φ κ ℓ) := by
         gcongr
-        · exact abs_epsDec_le_one LG.garden κ.1
+        · exact abs_epsDec_le_one LG.garden κ.val
         · exact norm_phaseIntegral_le L γ δ LG up s _
     _ = C * ∏ ℓ : ι, f ℓ (Φ κ ℓ) := by ring
 
 /-- At most one lone leaf per tree, from pairwise uniqueness of the lone leaves. -/
 theorem card_lone_le_one {w : ℕ} {G : Garden w}
     (h : ∀ ℓ ℓ' : GLeaf G.tree, G.IsLone ℓ → G.IsLone ℓ' → ℓ = ℓ') (j : Fin w) :
-    (Finset.univ.filter fun ℓ : GLeaf G.tree => ℓ.1.1 = j ∧ G.IsLone ℓ).card ≤ 1 :=
+    (Finset.univ.filter fun ℓ : GLeaf G.tree => ℓ.val.1 = j ∧ G.IsLone ℓ).card ≤ 1 :=
   Finset.card_le_one.2 fun ℓ hℓ ℓ' hℓ' =>
     h ℓ ℓ' (Finset.mem_filter.1 hℓ).2.2 (Finset.mem_filter.1 hℓ').2.2
 

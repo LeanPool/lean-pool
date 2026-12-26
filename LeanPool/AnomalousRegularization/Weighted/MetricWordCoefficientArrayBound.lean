@@ -105,10 +105,10 @@ order two. -/
 def wordDiagonalCoefficient (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (κ : Fin (N + 1) → ι → ℕ) (i i' : Fin (N + 1) × ι)
     (d : admissibleOrders (fun p => κ p.1 p.2) D i i') (t : ℝ) :
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i'.2)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i'.2)) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i.2) :=
   if i.1 = i'.1 then
-    if hv : i.2 = i'.2 ∧ d.1 = 2 then metricFlux (G t - 1) (d.1 - 1) hv.1 (by omega) else 0
+    if hv : i.2 = i'.2 ∧ d.val = 2 then metricFlux (G t - 1) (d.val - 1) hv.1 (by omega) else 0
   else 0
 
 open Classical in
@@ -118,13 +118,14 @@ def wordPredecessorCoefficient (letters : Fin N → CycleLetter ι h D)
     (κ : Fin (N + 1) → ι → ℕ) (X₀ : Vec 2) (δ : ℝ)
     (i i' : Fin (N + 1) × ι)
     (d : admissibleOrders (fun p => κ p.1 p.2) D i i') (t : ℝ) (z : Vec 2) :
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i'.2)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i'.2)) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i.2) :=
   if hs : i.1.val = i'.1.val + 1 then
     slowEvalCoefficient
       (fun f z => taylorSlow (if (letters ⟨i'.1.val, by omega⟩).positive then 1 else 0)
         (letters ⟨i'.1.val, by omega⟩).slow f X₀ (δ • z))
-      ((letters ⟨i'.1.val, by omega⟩).edge i.2 i'.2 ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z
+      ((letters ⟨i'.1.val, by omega⟩).edge i.2 i'.2 ⟨d.val,
+        (Finset.mem_filter.mp d.property).1⟩) t z
   else 0
 
 theorem wordChainCoefficient_split (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
@@ -345,13 +346,13 @@ coefficient. -/
 def wordCouplingInput (κ : Fin (N + 1) → ι → ℕ) (i i' : Fin (N + 1) × ι)
     (d : admissibleOrders (fun p => κ p.1 p.2) D i i')
     (W : PlaneHk Set.univ (κ i'.1 i'.2 + 1) (h i'.2)) (z : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i'.2) :=
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i'.2) :=
   WithLp.toLp 2 (fun word => W.toFunction.jet
-    ⟨⟨d.1 - 1, by
-      have hh := Finset.mem_filter.mp d.2
+    ⟨⟨d.val - 1, by
+      have hh := Finset.mem_filter.mp d.property
       have ho := Finset.mem_Icc.mp hh.1
       have hs := hh.2
-      change κ i.1 i.2 + d.1 ≤ κ i'.1 i'.2 + 2 at hs
+      change κ i.1 i.2 + d.val ≤ κ i'.1 i'.2 + 2 at hs
       omega⟩, word⟩ z)
 
 /-- Sum the diagonal coefficient applied to the stored derivative tensors of the word carriers. -/
@@ -458,7 +459,7 @@ theorem wordDiagonalFlux_eq (hD : 2 ≤ D) (G : ℝ → Matrix (Fin 2) (Fin 2) �
     rw [Finset.sum_eq_single d2]
     · simp [wordDiagonalCoefficient, d2, metricFlux, wordCouplingInput]
     · intro d _ hne
-      have hd : d.1 ≠ 2 := fun h => hne (Subtype.ext h)
+      have hd : d.val ≠ 2 := fun h => hne (Subtype.ext h)
       simp [wordDiagonalCoefficient, hd]
     · intro hn
       exact (hn (Finset.mem_univ d2)).elim

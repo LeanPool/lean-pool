@@ -137,7 +137,7 @@ theorem coe_resK (g : localGal K ι) : (resK K ι g : GQ) = resQ ι g := rfl
 
 @[fun_prop]
 theorem continuous_resK : Continuous (resK K ι) :=
-  ((continuous_resQ ι).comp continuous_subtype_val).subtype_mk _
+  ((continuous_resQ ι).comp continuous_subtypeVal).subtype_mk _
 
 theorem isClosed_localGal : IsClosed (localGal K ι : Set (GQp p)) :=
   (isClosed_GK K).preimage (continuous_resQ ι)
@@ -433,7 +433,7 @@ theorem isClosed_isGeoFrobAt : IsClosed {g | IsGeoFrobAt K ι g} :=
 
 theorem isClosed_isGeoFrobK : IsClosed {σ | IsGeoFrobK K ι σ} :=
   ((isClosed_isGeoFrobAt K ι).isCompact.image (continuous_resQ ι)).isClosed.preimage
-    continuous_subtype_val
+    continuous_subtypeVal
 
 /-! ### Place relation -/
 
@@ -464,7 +464,7 @@ theorem SamePlace.of_le (h : SamePlace K ι ι') (hle : L ≤ K) :
 
 /-! ### Topological Chebotarev interface -/
 
-scoped instance (p : Nat.Primes) : Fact (p : ℕ).Prime := ⟨p.2⟩
+scoped instance (p : Nat.Primes) : Fact (p : ℕ).Prime := ⟨p.property⟩
 
 /-- Density of geometric Frobenii at places with local degree one,
 even deleting any finite set of primes.

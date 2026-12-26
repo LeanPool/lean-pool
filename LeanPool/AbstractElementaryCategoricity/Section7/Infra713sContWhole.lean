@@ -106,7 +106,7 @@ theorem infra_713s_cont_whole {K : AbstractElementaryClass.{u}} {S : SystemShape
     let ρ : ι → L0.whole.idx := fun s => eq.symm (ix s)
     have hρ : Function.Injective ρ := eq.symm.injective.comp hix
     have hlt : #(L0.whole.reindex ρ).idx < ν1 :=
-      (Cardinal.lt_aleph0_of_finite ι).trans_le (W.eligible_infinite _ hμ')
+      (Cardinal.mk_lt_aleph0 ι).trans_le (W.eligible_infinite _ hμ')
     have H1 := Hcf ν1 n2 hμ' (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1) L0.whole q eq
       rfl hsz' hqν hq' ρ hρ
     have H2 : General.IsTiedFreeMixed (C'.toUnion 0 C'.hlim.1) (L0.whole.reindex ρ)

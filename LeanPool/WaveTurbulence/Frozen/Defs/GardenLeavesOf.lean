@@ -33,7 +33,7 @@ variable {w : ℕ} (G : Garden w)
 
 /-- The leaves of the trees `𝒯_j, j ∈ A`. -/
 def leavesOf (A : Finset (Fin w)) : Finset (GLeaf G.tree) :=
-  Finset.univ.filter fun ℓ => ℓ.1.1 ∈ A
+  Finset.univ.filter fun ℓ => ℓ.val.1 ∈ A
 
 end Garden
 end WaveTurbulence

@@ -36,10 +36,13 @@ theorem product_face {I J X : Type*} [Fintype J] [MeasurableSpace X] (f : J ↪ 
     ext v;constructor
     · intro h i hi;obtain ⟨j,hj,rfl⟩ := Finset.mem_map.mp hi;rw [e];exact h j hj
     · intro h j hj;rw [←e j];exact h (f j) (Finset.mem_map.mpr ⟨j,hj,rfl⟩)
+  have mE : ∀ i ∈ s.map f, MeasurableSet (E i) := by
+    intro i hi
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_map.mp hi
+    rw [e]
+    exact ht j hj
   rw [Measure.map_apply (Measurable.of_eval (fun j : J => measurable_pi_apply
-    (f j))) (.pi s.countable_toSet (fun i _ => ht i)),eq,
-    Measure.infinitePi_pi _ (fun i _
-      => by unfold E;split <;> first | apply ht | exact MeasurableSet.univ),Finset.prod_map]
+    (f j))) (.pi s.countable_toSet ht), eq, Measure.infinitePi_pi _ mE, Finset.prod_map]
   exact Finset.prod_congr rfl (fun j _ => congrArg (m (f j)) (e j))
 /-- Embed the indices of a finite visit block into the phase-and-cycle coordinates. -/
 def slotEmb (b : Bool) (n : ℕ) : Fin (n+1)↪Ix :=

@@ -188,7 +188,7 @@ def punctureHomeomorph (hSc : IsClosed S) (hS : S.Nonempty) :
     exact ⟨⟨x, hxS⟩, Subtype.ext hx⟩
   let e := Equiv.ofBijective f hf
   refine ⟨e, ?_, ?_⟩
-  · exact ((continuous_mk S).comp continuous_subtype_val).subtype_mk _
+  · exact ((continuous_mk S).comp continuous_subtypeVal).subtype_mk _
   · apply Metric.continuous_iff.mpr
     intro b ε hε
     have hbpos : 0 < infDist (e.symm b).val S :=
@@ -226,7 +226,7 @@ theorem preconnectedSpace_of_transversal (hSc : IsClosed S) (hS : S.Nonempty)
     apply Set.eq_univ_of_forall
     intro x
     by_contra hx
-    exact hit Uᶜ hU.compl ⟨x, hx⟩ (hit U hU (Set.nonempty_iff_ne_empty.mpr he))
+    exact hit Uᶜ hU.compl ⟨x, hx⟩ (hit U hU (Set.ne_empty_iff_nonempty.mpr he))
 
 /-- A clopen transversal in a totally disconnected space becomes a dispersion point. -/
 theorem hasDispersionPoint_of_transversal [TotallyDisconnectedSpace X]

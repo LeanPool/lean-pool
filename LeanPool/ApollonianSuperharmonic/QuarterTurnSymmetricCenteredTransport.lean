@@ -67,7 +67,7 @@ theorem QuarterTurnSymmetricCenteredTransport : ∀ (T : ProtoTile),
       dsimp [u]
       norm_num
     exact ⟨u, hu, ho.1, fun _ => ho.2 hempty, hf, hcent⟩
-  · have hne : T.cells.Nonempty := Finset.nonempty_iff_ne_empty.mpr hempty
+  · have hne : T.cells.Nonempty := Finset.ne_empty_iff_nonempty.symm.mpr hempty
     let real_parts := T.cells.image (fun x => x.re)
     let imag_parts := T.cells.image (fun x => x.im)
     have real_ne : real_parts.Nonempty := hne.image _

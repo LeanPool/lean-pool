@@ -52,7 +52,7 @@ def psPerm (π : Equiv.Perm (Fin N)) : Equiv.Perm (Wick.PhotonSlot (gauges N)) w
   right_inv _ := Sigma.ext (π.apply_symm_apply _) HEq.rfl
 
 @[simp] theorem fvPerm_val (π : Equiv.Perm (Fin N)) (t : Wick.FermionVertex (gauges N)) :
-    (fvPerm π t).1 = π t.1 := rfl
+    (fvPerm π t).val = π t.val := rfl
 
 @[simp] theorem psPerm_fst (π : Equiv.Perm (Fin N)) (a : Wick.PhotonSlot (gauges N)) :
     (psPerm π a).1 = π a.1 := rfl
@@ -70,20 +70,20 @@ def extP (π : Equiv.Perm (Fin N)) : Fin nA ⊕ Wick.PhotonSlot (gauges N) ≃
 /-- **Relabelling a contraction** of `N` gauge vertices by `π`: vertex `t` becomes `π t`. -/
 def relabel (π : Equiv.Perm (Fin N)) (C : Contraction nf nA (gauges N)) :
     Contraction nf nA (gauges N) :=
-  ⟨((extF π).permCongr C.1.1, (extP π).permCongr C.1.2), fun b => by
-    simp only [Equiv.permCongr_apply, Equiv.symm_apply_apply, (C.2 _).1, Equiv.apply_symm_apply,
+  ⟨((extF π).permCongr C.val.1, (extP π).permCongr C.val.2), fun b => by
+    simp only [Equiv.permCongr_apply, Equiv.symm_apply_apply, (C.property _).1, Equiv.apply_symm_apply,
       true_and]
     intro h
-    exact (C.2 _).2 ((extP π).injective (h.trans ((extP π).apply_symm_apply b).symm))⟩
+    exact (C.property _).2 ((extP π).injective (h.trans ((extP π).apply_symm_apply b).symm))⟩
 
 theorem relabel_fst_apply (π : Equiv.Perm (Fin N)) (C : Contraction nf nA (gauges N))
     (x : Fin nf ⊕ Wick.FermionVertex (gauges N)) :
-    (relabel π C).1.1 (extF π x) = extF π (C.1.1 x) := by
+    (relabel π C).val.1 (extF π x) = extF π (C.val.1 x) := by
   simp [relabel]
 
 theorem relabel_snd_apply (π : Equiv.Perm (Fin N)) (C : Contraction nf nA (gauges N))
     (x : Fin nA ⊕ Wick.PhotonSlot (gauges N)) :
-    (relabel π C).1.2 (extP π x) = extP π (C.1.2 x) := by
+    (relabel π C).val.2 (extP π x) = extP π (C.val.2 x) := by
   simp [relabel]
 
 @[simp] theorem extF_inl (π : Equiv.Perm (Fin N)) (i : Fin nf) :
@@ -143,53 +143,53 @@ def fermionLineEquiv : FermionLine C ≃ FermionLine (relabel π C) :=
     have := relabel_fst_apply π C (.inr t)
     simp only [extF_inr] at this
     rw [this]
-    cases C.1.1 (.inr t) <;> rfl
+    cases C.val.1 (.inr t) <;> rfl
 
 theorem tail_eq {κ : Fin N → Wick.VertexKind} {C : Contraction nf nA κ} (f : FermionLine C)
-    {s : Wick.FermionVertex κ} (h : C.1.1 (.inr f.1) = .inr s) : f.tail = s :=
+    {s : Wick.FermionVertex κ} (h : C.val.1 (.inr f.val) = .inr s) : f.tail = s :=
   (Sum.getRight_eq_iff _).mpr h
 
 theorem head_eq {κ : Fin N → Wick.VertexKind} {C : Contraction nf nA κ} (g : PhotonLine C)
-    {b : Wick.PhotonSlot κ} (h : C.1.2 (.inr g.1) = .inr b) : g.head = b :=
+    {b : Wick.PhotonSlot κ} (h : C.val.2 (.inr g.val) = .inr b) : g.head = b :=
   Sum.inr_injective ((LoopBound.apply_inr_photonLine g).symm.trans h)
 
 theorem fermionLineEquiv_ends (f : FermionLine C) :
     Line.ends (Sum.inl (fermionLineEquiv π C f) : Line (relabel π C)) =
       (π (Line.ends (Sum.inl f : Line C)).1, π (Line.ends (Sum.inl f : Line C)).2) := by
-  obtain ⟨s, hs⟩ : ∃ s, C.1.1 (.inr f.1) = .inr s := Sum.isRight_iff.mp f.2
-  have h' : (relabel π C).1.1 (.inr (fermionLineEquiv π C f).1) = .inr (fvPerm π s) := by
-    have := relabel_fst_apply π C (.inr f.1)
+  obtain ⟨s, hs⟩ : ∃ s, C.val.1 (.inr f.val) = .inr s := Sum.isRight_iff.mp f.property
+  have h' : (relabel π C).val.1 (.inr (fermionLineEquiv π C f).val) = .inr (fvPerm π s) := by
+    have := relabel_fst_apply π C (.inr f.val)
     simp only [extF_inr, hs] at this
     exact this
   simp only [Line.ends, tail_eq _ h', tail_eq _ hs]
   rfl
 
-theorem relabel_snd_inr (a b : Wick.PhotonSlot (gauges N)) (h : C.1.2 (.inr a) = .inr b) :
-    (relabel π C).1.2 (.inr (psPerm π a)) = .inr (psPerm π b) := by
+theorem relabel_snd_inr (a b : Wick.PhotonSlot (gauges N)) (h : C.val.2 (.inr a) = .inr b) :
+    (relabel π C).val.2 (.inr (psPerm π a)) = .inr (psPerm π b) := by
   have := relabel_snd_apply π C (.inr a)
   simp only [extP_inr, h] at this
   exact this
 
-theorem psPerm_ne {a b : Wick.PhotonSlot (gauges N)} (h : C.1.2 (.inr a) = .inr b) :
+theorem psPerm_ne {a b : Wick.PhotonSlot (gauges N)} (h : C.val.2 (.inr a) = .inr b) :
     Wick.photonKey (psPerm π a) ≠ Wick.photonKey (psPerm π b) := fun hk => by
   have hab := (psPerm π).injective (Chord.photonKey_injective hk)
   subst hab
-  exact (C.2 _).2 h
+  exact (C.property _).2 h
 
 /-- The image of a photon line: the line of the two relabelled fields. -/
 def photonLineMap (g : PhotonLine C) : PhotonLine (relabel π C) :=
-  if h : Wick.photonKey (psPerm π g.1) < Wick.photonKey (psPerm π g.head) then
-    ⟨psPerm π g.1, psPerm π g.head,
+  if h : Wick.photonKey (psPerm π g.val) < Wick.photonKey (psPerm π g.head) then
+    ⟨psPerm π g.val, psPerm π g.head,
       relabel_snd_inr π C _ _ (LoopBound.apply_inr_photonLine g), h⟩
   else
-    ⟨psPerm π g.head, psPerm π g.1, relabel_snd_inr π C _ _ (LoopBound.apply_inr_head g),
+    ⟨psPerm π g.head, psPerm π g.val, relabel_snd_inr π C _ _ (LoopBound.apply_inr_head g),
       lt_of_le_of_ne (not_lt.mp h)
         (psPerm_ne π C (LoopBound.apply_inr_photonLine g)).symm⟩
 
 theorem photonLineMap_cases (g : PhotonLine C) :
-    ((photonLineMap π C g).1 = psPerm π g.1 ∧ (photonLineMap π C g).head = psPerm π g.head) ∨
-      ((photonLineMap π C g).1 = psPerm π g.head ∧
-        (photonLineMap π C g).head = psPerm π g.1) := by
+    ((photonLineMap π C g).val = psPerm π g.val ∧ (photonLineMap π C g).head = psPerm π g.head) ∨
+      ((photonLineMap π C g).val = psPerm π g.head ∧
+        (photonLineMap π C g).head = psPerm π g.val) := by
   unfold photonLineMap
   split_ifs with h
   · exact Or.inl ⟨rfl, head_eq _ (relabel_snd_inr π C _ _ (LoopBound.apply_inr_photonLine g))⟩
@@ -207,35 +207,35 @@ theorem photonLineMap_injective : Function.Injective (photonLineMap π C) := by
   rcases photonLineMap_cases π C g₁ with ⟨a₁, b₁⟩ | ⟨a₁, b₁⟩ <;>
     rcases photonLineMap_cases π C g₂ with ⟨a₂, b₂⟩ | ⟨a₂, b₂⟩
   · exact (psPerm π).injective (a₁.symm.trans (h₁.trans a₂))
-  · have x : g₁.1 = g₂.head := (psPerm π).injective (a₁.symm.trans (h₁.trans a₂))
-    have y : g₁.head = g₂.1 := (psPerm π).injective (b₁.symm.trans (hh.trans b₂))
+  · have x : g₁.val = g₂.head := (psPerm π).injective (a₁.symm.trans (h₁.trans a₂))
+    have y : g₁.head = g₂.val := (psPerm π).injective (b₁.symm.trans (hh.trans b₂))
     rw [x, y] at k₁
     exact absurd (k₁.trans k₂) (lt_irrefl _)
-  · have x : g₁.head = g₂.1 := (psPerm π).injective (a₁.symm.trans (h₁.trans a₂))
-    have y : g₁.1 = g₂.head := (psPerm π).injective (b₁.symm.trans (hh.trans b₂))
+  · have x : g₁.head = g₂.val := (psPerm π).injective (a₁.symm.trans (h₁.trans a₂))
+    have y : g₁.val = g₂.head := (psPerm π).injective (b₁.symm.trans (hh.trans b₂))
     rw [x, y] at k₁
     exact absurd (k₁.trans k₂) (lt_irrefl _)
-  · have y : g₁.1 = g₂.1 := (psPerm π).injective (b₁.symm.trans (hh.trans b₂))
+  · have y : g₁.val = g₂.val := (psPerm π).injective (b₁.symm.trans (hh.trans b₂))
     exact y
 
 theorem photonLineMap_surjective : Function.Surjective (photonLineMap π C) := by
   intro g'
-  obtain ⟨b', hb', hk'⟩ := g'.2
-  obtain ⟨a, ha⟩ := (psPerm π).surjective g'.1
+  obtain ⟨b', hb', hk'⟩ := g'.property
+  obtain ⟨a, ha⟩ := (psPerm π).surjective g'.val
   have h1 := relabel_snd_apply π C (.inr a)
   rw [extP_inr, ha, hb'] at h1
-  obtain ⟨c, hc⟩ : ∃ c, C.1.2 (.inr a) = .inr c := by
-    rcases hC : C.1.2 (.inr a) with i | c
+  obtain ⟨c, hc⟩ : ∃ c, C.val.2 (.inr a) = .inr c := by
+    rcases hC : C.val.2 (.inr a) with i | c
     · rw [hC] at h1
       cases h1
     · exact ⟨c, rfl⟩
   rw [hc, extP_inr] at h1
   have hgb : psPerm π c = b' := (Sum.inr_injective h1).symm
   have hkac : Wick.photonKey a ≠ Wick.photonKey c := fun hk =>
-    (C.2 _).2 (hc.trans (congrArg _ (Chord.photonKey_injective hk).symm))
+    (C.property _).2 (hc.trans (congrArg _ (Chord.photonKey_injective hk).symm))
   rcases lt_or_gt_of_ne hkac with hlt | hlt
   · have hhead : PhotonLine.head (C := C) ⟨a, c, hc, hlt⟩ = c := head_eq _ hc
-    have hcond : Wick.photonKey (psPerm π (⟨a, c, hc, hlt⟩ : PhotonLine C).1) <
+    have hcond : Wick.photonKey (psPerm π (⟨a, c, hc, hlt⟩ : PhotonLine C).val) <
         Wick.photonKey (psPerm π (PhotonLine.head (C := C) ⟨a, c, hc, hlt⟩)) := by
       rw [hhead, hgb]
       exact ha ▸ hk'
@@ -243,9 +243,9 @@ theorem photonLineMap_surjective : Function.Surjective (photonLineMap π C) := b
     unfold photonLineMap
     rw [dite_eq_left hcond]
     exact ha
-  · have hca : C.1.2 (.inr c) = .inr a := by rw [← hc, (C.2 _).1]
+  · have hca : C.val.2 (.inr c) = .inr a := by rw [← hc, (C.property _).1]
     have hhead : PhotonLine.head (C := C) ⟨c, a, hca, hlt⟩ = a := head_eq _ hca
-    have hcond : ¬ Wick.photonKey (psPerm π (⟨c, a, hca, hlt⟩ : PhotonLine C).1) <
+    have hcond : ¬ Wick.photonKey (psPerm π (⟨c, a, hca, hlt⟩ : PhotonLine C).val) <
         Wick.photonKey (psPerm π (PhotonLine.head (C := C) ⟨c, a, hca, hlt⟩)) := by
       rw [hhead]
       change ¬ Wick.photonKey (psPerm π c) < _
@@ -270,11 +270,11 @@ theorem lineEquiv_ends (f : Line C) :
   · exact Or.inl (fermionLineEquiv_ends π C f)
   · rcases photonLineMap_cases π C g with ⟨a, b⟩ | ⟨a, b⟩
     · left
-      change ((photonLineMap π C g).1.1, (photonLineMap π C g).head.1) = _
+      change ((photonLineMap π C g).val.1, (photonLineMap π C g).head.1) = _
       rw [a, b]
       rfl
     · right
-      change ((photonLineMap π C g).1.1, (photonLineMap π C g).head.1) = _
+      change ((photonLineMap π C g).val.1, (photonLineMap π C g).head.1) = _
       rw [a, b]
       rfl
 
@@ -318,9 +318,9 @@ end Lines
 theorem externalsAttached_relabel_iff (π : Equiv.Perm (Fin N))
     (C : Contraction nf nA (gauges N)) :
     ExternalsAttached (relabel π C) ↔ ExternalsAttached C := by
-  have hF : ∀ i, (relabel π C).1.1 (.inl i) = extF π (C.1.1 (.inl i)) := fun i =>
+  have hF : ∀ i, (relabel π C).val.1 (.inl i) = extF π (C.val.1 (.inl i)) := fun i =>
     relabel_fst_apply π C (.inl i)
-  have hP : ∀ i, (relabel π C).1.2 (.inl i) = extP π (C.1.2 (.inl i)) := fun i =>
+  have hP : ∀ i, (relabel π C).val.2 (.inl i) = extP π (C.val.2 (.inl i)) := fun i =>
     relabel_snd_apply π C (.inl i)
   have kF : ∀ x : Fin nf ⊕ Wick.FermionVertex (gauges N), ∀ j,
       extF π x ≠ .inl j ↔ x ≠ .inl j := by

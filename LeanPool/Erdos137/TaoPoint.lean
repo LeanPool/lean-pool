@@ -99,7 +99,7 @@ theorem veryBad_large_prime_sq {p n k i : ℕ} (hp : p.Prime) (hk : k ≤ p) (hi
   have hfac : (F k n).factorization p = ∑ j ∈ Finset.range k, (n + j).factorization p := by
     unfold F
     rw [Nat.factorization_prod (by intro j _; omega)]
-    rw [Finset.sum_apply']
+    rw [sum_apply]
   -- Every summand with j ≠ i vanishes: p ∤ (n+j) by uniqueness.
   have hsingle : (∑ j ∈ Finset.range k, (n + j).factorization p)
       = (n + i).factorization p := by

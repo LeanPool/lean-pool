@@ -74,7 +74,7 @@ theorem not_anisotropic_of_two_lt_finrank (q : QuadraticForm K V)
   have hcard : Fintype.card { x : Fin n → K // MvPolynomial.eval x f = 0 } = 1 := by
     rw [Fintype.card_eq_one_iff]
     refine ⟨⟨0, hzero⟩, fun y ↦ ?_⟩
-    have hy : q (b.equivFun.symm (y : Fin n → K)) = 0 := (hval _).symm.trans y.2
+    have hy : q (b.equivFun.symm (y : Fin n → K)) = 0 := (hval _).symm.trans y.property
     exact Subtype.ext (b.equivFun.symm.injective ((hani _ hy).trans (map_zero _).symm))
   -- Chevalley–Warning says the characteristic divides that count.
   set p := ringChar K with hp

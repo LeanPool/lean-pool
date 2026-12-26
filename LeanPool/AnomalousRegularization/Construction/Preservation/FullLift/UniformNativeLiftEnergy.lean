@@ -38,17 +38,17 @@ theorem native_liftedFieldW_readout_strong_energy_le
       K + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
     (hk : r + N + 2 * p ≤ Naux)
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
     (hYw : ∀ v, MemLp (Yw v) 2 (volume.restrict (Set.Icc tp tf)))
     (hcompat : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
       truncateTorusHk (Nat.le_succ Naux) (Yw v t) = Y v t)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root))
     (hfield : IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ a u w)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((r + 1 + N : ℕ) : ℕ∞) (a t))
     (Sbar : ℝ) (hSbar : 0 ≤ Sbar) (hSSbar : S ≤ Sbar)
@@ -112,19 +112,19 @@ theorem native_liftedFieldW_readout_energy_of_higher_values
       K + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
     (hk : r + N + 2 * p ≤ Naux)
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
     (hYw : ∀ v, MemLp (Yw v) 2 (volume.restrict (Set.Icc tp tf)))
     (hcompat : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
       truncateTorusHk (Nat.le_succ Naux) (Yw v t) = Y v t)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root))
     (hfield : IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ a u w)
-    (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.1.root))
+    (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.val.root))
     (heq : ∀ v, ∀ t ∈ Set.Icc tp tf,
       Y v t = truncateTorusHk (by omega : Naux ≤ Naux + 3) (Yhi v t))
     (Sbar : ℝ) (hSbar : 0 ≤ Sbar) (hSSbar : S ≤ Sbar)
@@ -189,19 +189,19 @@ theorem native_liftedFieldW_readout_energy_real_price
       K + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
     (hk : r + N + 2 * p ≤ Naux)
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
     (hYw : ∀ v, MemLp (Yw v) 2 (volume.restrict (Set.Icc tp tf)))
     (hcompat : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
       truncateTorusHk (Nat.le_succ Naux) (Yw v t) = Y v t)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root))
     (hfield : IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ a u w)
-    (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.1.root))
+    (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.val.root))
     (heq : ∀ v, ∀ t ∈ Set.Icc tp tf,
       Y v t = truncateTorusHk (by omega : Naux ≤ Naux + 3) (Yhi v t))
     (Sbar : ℝ) (hSbar : 0 ≤ Sbar) (hSSbar : S ≤ Sbar)
@@ -269,25 +269,25 @@ theorem uniform_native_lift_energy_of_higher_values {α s q : ℝ}
       (M : ℕ) (kI : InvConsts) (tA tB S θK : ℝ),
     IsStageInvariant law P seedK freshK φ₀ hφ₀ M kI tA tB S θK G →
     S ≤ Sbar → m₀ ≤ G.level → G.level < D.term → j₀ ≤ G.level → G.fam.HasDepthAtMost H →
-    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
       (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
     ∀ (Gr : GenStage D hr Dm bw j₀) (Naux : ℕ) (hk : r + N + 2 * p ≤ Naux),
     ∀ (η tp tf : ℝ)
-      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.1.root)),
+      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.val.root)),
     (∀ v, ∀ t ∈ Set.Icc tp tf,
       Y v t = truncateTorusHk (by omega : Naux ≤ Naux + 3) (Yhi v t)) →
-    ∀ (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root)),
+    ∀ (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)),
     (∀ v, MemLp (Yw v) 2 (volume.restrict (Set.Icc tp tf))) →
     (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
       truncateTorusHk (Nat.le_succ Naux) (Yw v t) = Y v t) →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root)),
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root)),
     IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ a u w →
     ∀ (wgt : CompIn G.comps → ℝ), (wgt = fun _ => 1) ∨ wgt = G.marker law →
     ∀ rs : ℝ, 0 < rs → rs ≤ D.eps G.level →

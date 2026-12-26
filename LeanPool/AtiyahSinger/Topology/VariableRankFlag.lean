@@ -46,7 +46,7 @@ attribute [local instance] isFiniteRank_restrict
 /-- Restrict the original Hermitian form to the actual rank-r subspace. -/
 def rankHermitianMetric (r : ℕ) :
     ContinuousHermitianMetric (Restrict E (rankStratum E r)) :=
-  h.pullback ⟨Subtype.val, continuous_subtype_val⟩
+  h.pullback ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- The existing fixed-rank flag, on precisely the original fibers in the rank-r stratum. -/
 def RankFlagBundle (r : ℕ) : Type (max u v) :=
@@ -102,7 +102,7 @@ def rankFlagInclusion (r : ℕ) : C(RankFlagBundle E h r, VariableRankFlagBundle
 def variableRankFlagProjection : C(VariableRankFlagBundle E h, X) where
   toFun := fun p ↦ (rankFlagProjection E h p.1 p.2).val
   continuous_toFun := continuous_sigma fun r ↦
-    continuous_subtype_val.comp (rankFlagProjection E h r).continuous
+    continuous_subtypeVal.comp (rankFlagProjection E h r).continuous
 
 /-- Each original rank stratum is also closed, so the componentwise construction is clopen. -/
 theorem isClosed_rankStratum (r : ℕ) : IsClosed (rankStratum E r : Set X) := by

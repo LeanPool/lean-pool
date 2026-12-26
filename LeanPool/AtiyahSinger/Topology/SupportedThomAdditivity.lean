@@ -92,7 +92,7 @@ private theorem thomTensorSymbol_sum_compatibility
       simp only [thomTensorSymbol, LinearMap.coe_comp, Function.comp_apply,
         LinearMap.inl_apply, LinearMap.inr_apply, LinearMap.prod_apply, Function.prod,
         LinearMap.coprod_apply, LinearMap.prodMap_apply, LinearMap.neg_apply,
-        TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe,
+        TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap,
         map_zero, map_neg, zero_add, add_zero,
         Prod.fst_zero, Prod.snd_zero, Prod.fst_neg, Prod.snd_neg,
         hd, hd', hU, hV, hu₀, hu₁, hv₀, hv₁]

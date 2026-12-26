@@ -28,31 +28,31 @@ namespace Ordinal
 instance : Nonempty (Iio omega0.{u}) := ⟨0, omega0_pos⟩
 
 theorem coe_succ_Iio {α : Type*} [PartialOrder α] [SuccOrder α] {a : α} (h : IsSuccPrelimit a)
-    {x : Iio a} : (succ x).1 = succ x.1 := by
+    {x : Iio a} : (succ x).val = succ x.val := by
   apply coe_succ_of_mem
   have := Subtype.mem x
   rw [mem_Iio] at this ⊢
   exact h.succ_lt this
 
 theorem succ_Iio {α : Type*} [PartialOrder α] [SuccOrder α] {a : α} (h : IsSuccPrelimit a)
-    {x : Iio a} : succ x = ⟨succ x.1, h.succ_lt x.2⟩ :=
+    {x : Iio a} : succ x = ⟨succ x.val, h.succ_lt x.property⟩ :=
   Subtype.val_inj.mp <| coe_succ_Iio h
 
 /-- The order isomorphism between ℕ and the first ω ordinals. -/
 @[simps! apply]
 def relIsoNatOmega0 : ℕ ≃o Iio ω where
   toFun n := ⟨n, natCast_lt_omega0 n⟩
-  invFun n := Classical.choose (lt_omega0.1 n.2)
+  invFun n := Classical.choose (lt_omega0.1 n.property)
   left_inv n := by
     simp_all
-  right_inv n := Subtype.ext (Classical.choose_spec (lt_omega0.1 n.2)).symm
+  right_inv n := Subtype.ext (Classical.choose_spec (lt_omega0.1 n.property)).symm
   map_rel_iff' := by
     intro a b
     change (a : Ordinal) ≤ (b : Ordinal) ↔ a ≤ b
     exact Nat.cast_le
 
 @[simp]
-theorem relIso_nat_omega0_coe_symm_apply (o : Iio ω) : relIsoNatOmega0.symm o = o.1 := by
+theorem relIso_nat_omega0_coe_symm_apply (o : Iio ω) : relIsoNatOmega0.symm o = o.val := by
   obtain ⟨o, h⟩ := o
   rcases lt_omega0.mp h with ⟨n, hn⟩
   simp_rw [hn]
@@ -93,7 +93,7 @@ all predecessors `o' : Iio o`, we get a function `(o : Iio l) → C o`. -/
 def boundedRec {l : Ordinal} {C : Iio l → Sort*}
     (H : (o : Iio l) → ((o' : Iio o) → C o') → C o) (o : Iio l) : C o :=
   WellFoundedLT.fix (motive := fun p ↦ (h : p < l) → C ⟨p, h⟩)
-    (fun o h h' ↦ H ⟨o, h'⟩ fun o' ↦ h o'.1 o'.2 (o'.2.trans h')) o o.2
+    (fun o h h' ↦ H ⟨o, h'⟩ fun o' ↦ h o'.val o'.property (o'.property.trans h')) o o.property
 
 theorem boundedRec_eq {l} {C} (H o) :
     @boundedRec l C H o = H o (fun o' ↦ @boundedRec l C H o') := by
@@ -108,11 +108,11 @@ theorem boundedRec_eq {l} {C} (H o) :
 def boundedLimitRec' {l : Ordinal} (lLim : IsSuccLimit l) {motive : Iio l → Sort*} (o : Iio l)
     (zero : motive ⟨0, by rw [mem_Iio]; exact lLim.bot_lt⟩)
     (succAux : (o : Iio l) → motive o →
-      motive ⟨o.1 + 1, by
+      motive ⟨o.val + 1, by
         rw [mem_Iio]
         simpa only [Order.succ_eq_add_one] using
-          lLim.succ_lt (by simpa only [mem_Iio] using o.2)⟩)
-    (limit : (o : Iio l) → IsSuccLimit o.1 → (Π o' < o, motive o') → motive o) :
+          lLim.succ_lt (by simpa only [mem_Iio] using o.property)⟩)
+    (limit : (o : Iio l) → IsSuccLimit o.val → (Π o' < o, motive o') → motive o) :
     motive o := by
   obtain ⟨o, hoMem⟩ := o
   apply limitRecOn (motive := fun p ↦
@@ -124,8 +124,8 @@ def boundedLimitRec' {l : Ordinal} (lLim : IsSuccLimit l) {motive : Iio l → So
     exact succAux ⟨p, by rw [mem_Iio]; exact hp'⟩ (IH hp')
   · intro p hpLim IH hp
     exact limit ⟨p, by rw [mem_Iio]; exact hp⟩ hpLim fun a ha ↦ by
-      have ha' : a.1 < p := ha
-      exact IH a.1 ha' (ha'.trans hp)
+      have ha' : a.val < p := ha
+      exact IH a.val ha' (ha'.trans hp)
   · simpa only [mem_Iio] using hoMem
 
 theorem boundedLimitRec'_zero {l} (lLim : IsSuccLimit l) {motive} (H₁ H₂ H₃) :
@@ -137,10 +137,10 @@ theorem boundedLimitRec'_zero {l} (lLim : IsSuccLimit l) {motive} (H₁ H₂ H�
 
 theorem boundedLimitRec'_succ {l} (lLim : IsSuccLimit l) {motive} (o H₁ H₂ H₃) :
     @boundedLimitRec' l lLim motive
-      ⟨o.1 + 1, by
+      ⟨o.val + 1, by
         rw [mem_Iio]
         simpa only [Order.succ_eq_add_one] using
-          lLim.succ_lt (by simpa only [mem_Iio] using o.2)⟩ H₁ H₂ H₃ = H₂ o
+          lLim.succ_lt (by simpa only [mem_Iio] using o.property)⟩ H₁ H₂ H₃ = H₂ o
     (@boundedLimitRec' l lLim motive o H₁ H₂ H₃) := by
     rcases o with ⟨o, ho⟩
     unfold boundedLimitRec'
@@ -173,7 +173,7 @@ theorem not_exists_ssubset_chain_lift {α : Type u} {S : Set α} {ℓ : Ordinal.
     rwa [aux1, aux2, Cardinal.lift_lt]
   use fun i ↦ by
     have := hf.2 i (succ i) (by
-      change i.1 < (succ i).1
+      change i.val < (succ i).val
       rw [coe_succ_Iio hℓ.isSuccPrelimit]
       exact lt_succ _)
     let x := Classical.choose <| exists_of_ssubset this
@@ -191,11 +191,11 @@ theorem not_exists_ssubset_chain_lift {α : Type u} {S : Set α} {ℓ : Ordinal.
   · intro ho
     exact spec'.2 <| hsub _ _ (succ_le_of_lt ho) spec.1
 
-theorem mk_Iio_subtype {o : Ordinal} {p : Iio o} : #(Iio p) = #(Iio p.1) := by
+theorem mk_Iio_subtype {o : Ordinal} {p : Iio o} : #(Iio p) = #(Iio p.val) := by
   apply mk_congr
-  let f : Iio p → Iio p.1 := fun ⟨x, h⟩ ↦ ⟨x, h⟩
-  let g : Iio p.1 → Iio p := fun ⟨x, h⟩ ↦ ⟨⟨x,
-    have : p.1 < o := p.2
+  let f : Iio p → Iio p.val := fun ⟨x, h⟩ ↦ ⟨x, h⟩
+  let g : Iio p.val → Iio p := fun ⟨x, h⟩ ↦ ⟨⟨x,
+    have : p.val < o := p.property
     have := h.trans this
     this⟩, h⟩
   exact ⟨f, g, congrFun rfl, congrFun rfl⟩

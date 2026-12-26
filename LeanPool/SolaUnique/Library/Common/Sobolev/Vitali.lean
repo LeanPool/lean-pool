@@ -105,7 +105,7 @@ theorem uniformIntegrable_of_tails {α E : Type*} [MeasurableSpace α] {μ : Mea
             change A < ‖g i x‖ ^ s
             calc A < A + 1 := by linarith
               _ = (C : ℝ) ^ s := hCs.symm
-              _ ≤ ‖g i x‖ ^ s := Real.rpow_le_rpow C.2 hx' hs0.le
+              _ ≤ ‖g i x‖ ^ s := Real.rpow_le_rpow C.val_nonneg hx' hs0.le
           rw [Set.indicator_of_mem (show x ∈ {x | C ≤ ‖g i x‖₊} from hx),
             Set.indicator_of_mem hmem, ← ofReal_norm,
             ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) hs0.le]

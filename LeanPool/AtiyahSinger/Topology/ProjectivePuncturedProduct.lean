@@ -48,10 +48,10 @@ def puncturedProdHomotopyEquiv :
       invFun := fun z ↦ ⟨(z.1, z.2.val), z.2.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
-      continuous_toFun := (continuous_fst.comp continuous_subtype_val).prodMk
-        ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+      continuous_toFun := (continuous_fst.comp continuous_subtypeVal).prodMk
+        ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)
       continuous_invFun :=
-        (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _ }
+        (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _ }
   exact d.toHomotopyEquiv.trans
     ((ContinuousMap.HomotopyEquiv.refl X).prodCongr (puncturedHomotopyEquiv e he))
 

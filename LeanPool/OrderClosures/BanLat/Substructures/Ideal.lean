@@ -525,26 +525,26 @@ abbrev principalSubmodule (a : X) : Submodule ℝ X :=
 /-- The gauge norm as a `Norm` instance on the principal ideal. -/
 noncomputable instance instNormPrincipal (a : X) :
     Norm ↥(principalSubmodule a) where
-  norm x := gaugeNorm a x.1
+  norm x := gaugeNorm a x.val
 
 /-- The principal ideal inherits a lattice structure from `X`. -/
 noncomputable instance instLatticePrincipal (a : X) :
     Lattice ↥(principalSubmodule a) where
-  sup x y := ⟨x.1 ⊔ y.1, (principal a).sup_mem x.2 y.2⟩
-  inf x y := ⟨x.1 ⊓ y.1, (principal a).inf_mem x.2 y.2⟩
-  le_sup_left := fun x y => show x.1 ≤ x.1 ⊔ y.1 from le_sup_left
-  le_sup_right := fun x y => show y.1 ≤ x.1 ⊔ y.1 from le_sup_right
-  sup_le := fun x y z h1 h2 => show x.1 ⊔ y.1 ≤ z.1 from sup_le h1 h2
-  inf_le_left := fun x y => show x.1 ⊓ y.1 ≤ x.1 from inf_le_left
-  inf_le_right := fun x y => show x.1 ⊓ y.1 ≤ y.1 from inf_le_right
-  le_inf := fun x y z h1 h2 => show x.1 ≤ y.1 ⊓ z.1 from le_inf h1 h2
+  sup x y := ⟨x.val ⊔ y.val, (principal a).sup_mem x.property y.property⟩
+  inf x y := ⟨x.val ⊓ y.val, (principal a).inf_mem x.property y.property⟩
+  le_sup_left := fun x y => show x.val ≤ x.val ⊔ y.val from le_sup_left
+  le_sup_right := fun x y => show y.val ≤ x.val ⊔ y.val from le_sup_right
+  sup_le := fun x y z h1 h2 => show x.val ⊔ y.val ≤ z.val from sup_le h1 h2
+  inf_le_left := fun x y => show x.val ⊓ y.val ≤ x.val from inf_le_left
+  inf_le_right := fun x y => show x.val ⊓ y.val ≤ y.val from inf_le_right
+  le_inf := fun x y z h1 h2 => show x.val ≤ y.val ⊓ z.val from le_inf h1 h2
 
 /-- The principal ideal is an ordered additive monoid. -/
 instance instIsOrderedAddMonoidPrincipal (a : X) :
     @IsOrderedAddMonoid ↥(principalSubmodule a)
       inferInstance (instLatticePrincipal a).toPartialOrder.toPreorder where
-  add_le_add_left := fun x y (h : x.1 ≤ y.1) z =>
-    show x.1 + z.1 ≤ y.1 + z.1 from add_le_add_left h _
+  add_le_add_left := fun x y (h : x.val ≤ y.val) z =>
+    show x.val + z.val ≤ y.val + z.val from add_le_add_left h _
 
 /-- In an Archimedean vector lattice, the principal ideal `I_a` with the gauge
 norm is a normed additive commutative group. -/
@@ -554,11 +554,11 @@ noncomputable def principalNormedAddCommGroup [IsVLArchimedean X]
     NormedAddCommGroup ↥(principalSubmodule a) :=
   NormedAddCommGroup.ofCore (𝕜 := ℝ) {
     toCore := {
-      norm_nonneg := fun x => gaugeNorm_nonneg a x.1
-      norm_smul := fun r x => gaugeNorm_smul a r x.1
-      norm_triangle := fun x y => gaugeNorm_add_le a x.2 y.2
+      norm_nonneg := fun x => gaugeNorm_nonneg a x.val
+      norm_smul := fun r x => gaugeNorm_smul a r x.val
+      norm_triangle := fun x y => gaugeNorm_add_le a x.property y.property
     }
-    norm_eq_zero_iff := fun x => (gaugeNorm_eq_zero_iff a x.2).trans
+    norm_eq_zero_iff := fun x => (gaugeNorm_eq_zero_iff a x.property).trans
       ⟨fun h => Subtype.ext h, fun h => congr_arg Subtype.val h⟩
   }
 
@@ -572,7 +572,7 @@ noncomputable def principalVectorLattice (a : X) :
   toModule := (principalSubmodule a).module
   smul_le_smul_of_nonneg_left := by
     intro c hc x y hxy
-    change c • x.1 ≤ c • y.1
+    change c • x.val ≤ c • y.val
     exact smul_le_smul_of_nonneg_left hxy hc
 
 /-- In an Archimedean vector lattice, the principal ideal `I_a` equipped with
@@ -591,14 +591,14 @@ noncomputable def principalNormedVectorLattice [IsVLArchimedean X]
   let solidNorm : HasSolidNorm ↥(principalSubmodule a) := {
     solid := by
       intro x y h
-      change gaugeNorm a x.1 ≤ gaugeNorm a y.1
-      exact gaugeNorm_mono_abs a y.2 h
+      change gaugeNorm a x.val ≤ gaugeNorm a y.val
+      exact gaugeNorm_mono_abs a y.property h
   }
   let normSmul : NormSMulClass ℝ ↥(principalSubmodule a) := {
     norm_smul := by
       intro r x
-      change gaugeNorm a (r • x.1) = ‖r‖ * gaugeNorm a x.1
-      rw [gaugeNorm_smul a r x.1, Real.norm_eq_abs]
+      change gaugeNorm a (r • x.val) = ‖r‖ * gaugeNorm a x.val
+      rw [gaugeNorm_smul a r x.val, Real.norm_eq_abs]
   }
   exact @NormedVectorLattice.mk ↥(principalSubmodule a)
     (principalNormedAddCommGroup a)

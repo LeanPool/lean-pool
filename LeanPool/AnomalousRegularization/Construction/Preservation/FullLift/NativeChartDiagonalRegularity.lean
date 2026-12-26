@@ -48,8 +48,8 @@ theorem uniform_native_kernel_operator_of_certificates (α s q : ℝ)
       G.IsContextCertified k → G.IsNatural M → G.IsShiftInvariant → m₀ + 1 ≤ G.level →
       ∀ (_hi : 1 ≤ G.level) (_hj : j₀ ≤ G.level),
       0 < D.eps (G.level - 1) → 0 < D.eps G.level → 0 < D.kap G.level →
-      G.IsSlotTransverse → (∀ v : CompIn G.comps, 0 ≤ compReserve k v.1) →
-      (∀ v : CompIn G.comps, compReserve k v.1 ≤ 2) →
+      G.IsSlotTransverse → (∀ v : CompIn G.comps, 0 ≤ compReserve k v.val) →
+      (∀ v : CompIn G.comps, compReserve k v.val ≤ 2) →
       ∀ (P : ProvParams) (seedK freshK : ℕ → KernelSpec),
       (∀ v u γ, (G.kernelOf P seedK freshK v u γ).width = (G.fam.identity v u γ).record.width) →
       ∀ (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (a b ρ Sbound : ℝ) (π marker : CompIn G.comps → ℝ),
@@ -61,12 +61,12 @@ theorem uniform_native_kernel_operator_of_certificates (α s q : ℝ)
       (∀ v u γ, IsSpatialRegularizerTorus ρ 0 Dm a b c
         (G.kernelOf P seedK freshK v u γ).width (G.sysS P seedK freshK φ₀ hφ₀ v u γ)) →
       ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = marker →
-      ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-          (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ (D.kap G.level) n Dm,
+      ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+          (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ (D.kap G.level) n Dm,
         R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-          (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1) ∧
+          (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val) ∧
         R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-          ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
+          ContinuousLinearMap.id ℝ (hr u.val.root)) ∧
         R.S = G.sysS P seedK freshK φ₀ hφ₀ ∧ R.π = (fun v => π v / w v ^ 2) ∧
         R.r = (fun v u γ => (G.kernelOf P seedK freshK v u γ).width) ∧ R.c = c ∧ R.θ = A * Sbound
           := by
@@ -116,7 +116,7 @@ theorem effective_window_lift_exists_with_restricted
     (P : IsLiftSetting
       (EntryWeakProofs.restrictLiftData Ksrc hKD { Q with edge := windowEdges a b Q.edge })
       π a b e ν B ρ E ℓ dstar εc lam par V H N K k L qs qf CG Cw Cj price Θ)
-    (hz : ∀ v u d, Ksrc < d.1 → Q.edge v u d = []) :
+    (hz : ∀ v u d, Ksrc < d.val → Q.edge v u d = []) :
     ∃ Cc : ℕ → ℕ → LiftCoeff ι h,
       IsLiftSequence
         (EntryWeakProofs.restrictLiftData Ksrc hKD { Q with edge := windowEdges a b Q.edge })
@@ -126,7 +126,7 @@ theorem effective_window_lift_exists_with_restricted
   obtain ⟨Cc, hc⟩ := Providers.cycle_lift_exists N K k L Ksrc H CG Cw Cj
     (EntryWeakProofs.restrictLiftData Ksrc hKD { Q with edge := windowEdges a b Q.edge })
     π a b e ν B ρ E ℓ dstar εc lam par V qs qf price Θ P
-  have hz' : ∀ v u d, Ksrc < d.1 → windowEdges a b Q.edge v u d = [] := by
+  have hz' : ∀ v u d, Ksrc < d.val → windowEdges a b Q.edge v u d = [] := by
     intro v u d hd
     simp only [windowEdges, hz v u d hd, List.map_nil]
   exact ⟨Cc, hc, windowEdges_liftSequence Q a b _ _ N H Cc
@@ -150,36 +150,36 @@ structure NativeSlotLift (G : GenStage D hr Dm bw j₀) (slot : OddSlot)
   cap : ℕ
   cap_le : cap ≤ Dm
   cap_ge : 2 ≤ cap
-  empty : ∀ v u d, cap < d.1 →
-    (familyLiftData D G.level slot.1 (nativeChain G.level slot.1) (liftLength D G.level)
+  empty : ∀ v u d, cap < d.val →
+    (familyLiftData D G.level slot.val (nativeChain G.level slot.val) (liftLength D G.level)
       (G.fam.fiber slot (G.actual slot))).edge v u d = []
   setting :
-    let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-    let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-    let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) (liftLength D G.level)
+    let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+    let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+    let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) (liftLength D G.level)
       (G.fam.fiber slot (G.actual slot))
     IsLiftSetting (restrictLiftData cap cap_le { Q with edge := windowEdges a b Q.edge })
       π a b (D.eps G.level) (D.kap G.level) (D.kap (G.level - 1)) (liftLength D G.level)
       (D.eps (G.level - 1)) (D.eps G.level / Real.sqrt (D.kap G.level))
       (ocDStar D.q D.Λ G.level (D.kap G.level) (D.kap (G.level - 1)))
       (ocDStar D.q D.Λ G.level (D.kap G.level) (D.kap (G.level - 1)) / liftLength D G.level)
-      (liftLength D G.level / D.eps (G.level - 1)) (pulseParallel slot.1)
-      (pulseShearProfile D.α D.q D.Λ G.level D.ζ (D.kap G.level) slot.1)
+      (liftLength D G.level / D.eps (G.level - 1)) (pulseParallel slot.val)
+      (pulseShearProfile D.α D.q D.Λ G.level D.ζ (D.kap G.level) slot.val)
       H N K k L (K + 4 * (H + 1) * (N + cap) ^ 2)
       (max k (L + 2) + H * cap + 2 * N + 2 * cap) CG Cw Cj (recordMajorant π G.fam) S
   /-- The lift coefficients at each height and degree for the selected native slot. -/
-  coeff : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)
+  coeff : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)
   restricted :
-    let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-    let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-    let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) (liftLength D G.level)
+    let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+    let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+    let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) (liftLength D G.level)
       (G.fam.fiber slot (G.actual slot))
     IsLiftSequence (restrictLiftData cap cap_le { Q with edge := windowEdges a b Q.edge })
       (K + cap + 2) (max (k + 1) (L + 2)) a b N H coeff
   ambient :
-    let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-    let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-    let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) (liftLength D G.level)
+    let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+    let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+    let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) (liftLength D G.level)
       (G.fam.fiber slot (G.actual slot))
     IsLiftSequence Q (K + cap + 2) (max (k + 1) (L + 2)) a b N H coeff
 end
@@ -198,10 +198,10 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 theorem nativeSlotLift_zero_degree_physical_action
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (hh : ℕ) (hhh : hh ≤ H)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (Φ Ψ : Vec 2 → Vec 2) (x : Vec 2) (hinv : Φ (Ψ x) = x) (e t : ℝ)
-    (ht : t ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : t ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     liftApply 0 (slotLift.coeff hh 0) (fun _ Y => f (Φ (liftLength D G.level • Y))) t
       ((liftLength D G.level)⁻¹ • Ψ x) (e⁻¹ • Ψ x) v =
@@ -237,9 +237,9 @@ theorem nativeSlotLift_coefficient_data
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (hh : ℕ) (hhh : hh ≤ H) (n : ℕ) (hn : n ≤ N + slotLift.cap) :
-    AmbientLiftCoefficientData (pulseParallel slot.1)
-      (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+    AmbientLiftCoefficientData (pulseParallel slot.val)
+      (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
       slotLift.setting.window (liftLength D G.level / D.eps (G.level - 1)) n
       (ambientDegreeSlowReserve P₀ (N + slotLift.cap) n)
       (ambientDegreeFastReserve (max k (L + 2)) slotLift.cap H (N + slotLift.cap) hh n)
@@ -258,8 +258,8 @@ theorem nativeSlotLift_zero_order_eq_zero
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (hh : ℕ) (hhh : hh ≤ H) (n : ℕ) (hn : 1 ≤ n)
     (α : DerivativeWord2 0) (t : ℝ)
-    (ht : t ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : t ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (X z : Vec 2) (v u : CompIn G.comps) :
     slotLift.coeff hh n 0 α t X z v u = 0 := by
   exact liftSequence_zero_order_coefficient_zero slotLift.setting (K + slotLift.cap + 2)
@@ -270,9 +270,9 @@ theorem nativeSlotLift_uniform_coefficient_data
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (hh : ℕ) (hhh : hh ≤ H) (n : ℕ) (hn : n ≤ N) :
-    AmbientLiftCoefficientData (pulseParallel slot.1)
-      (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+    AmbientLiftCoefficientData (pulseParallel slot.val)
+      (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
       slotLift.setting.window (liftLength D G.level / D.eps (G.level - 1)) n
       (ambientDegreeSlowReserve P₀ (N + slotLift.cap) n)
       (ambientDegreeFastReserve (max k (L + 2)) slotLift.cap H (N + slotLift.cap) hh n)
@@ -326,10 +326,10 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 theorem nativeSlotLift_pulse_positive_degree_expansion
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (Φ Ψ : Vec 2 → Vec 2) (x : Vec 2) (hinv : Φ (Ψ x) = x) (c e εc τ : ℝ)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     pulsePhysicalLift c (liftLength D G.level) e εc N H slotLift.coeff
       (fun _ => Φ) (fun _ => Ψ) (fun _ => f) τ x v =
@@ -423,7 +423,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- Combine the odd-slot lifts into one coefficient family indexed by integer slots. -/
 def nativeStageLiftFamily
     (slotLifts : ∀ slot : OddSlot, NativeSlotLift G slot π H N K k L CG Cw Cj S) :
-    ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root) := by
+    ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root) := by
   classical
   exact fun j => if hj : Odd j then (slotLifts ⟨j, hj⟩).coeff else fun _ _ _ _ _ _ _ _ _ => 0
 
@@ -447,7 +447,7 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 theorem nativeStageLiftFamily_coefficients_unique
     (slotLifts : ∀ slot : OddSlot, NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hc : ∀ j : ℤ, ∀ hj : Odd j,
       IsLiftSequence
         (familyLiftData D G.level j (nativeChain G.level j) (liftLength D G.level)
@@ -704,7 +704,7 @@ theorem nativeSlotLift_positive_chart_diagonal_word_bound
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (hh : ℕ) (hhh : hh ≤ H) (n : ℕ) (hn0 : 1 ≤ n) (hn : n ≤ N)
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) f)
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     {C : ℝ} (hC : 1 ≤ C)
@@ -712,8 +712,8 @@ theorem nativeSlotLift_positive_chart_diagonal_word_bound
     {rs e : ℝ} (hrs : 0 < rs) (hrse : rs ≤ e) (heρ : e ≤ liftLength D G.level)
     (l : List (Fin 2)) (hl : l.length ≤ r)
     (y x : Vec 2) (hΦy : Φ y = x) (t : ℝ)
-    (ht : t ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : t ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     rs ^ l.length * ‖odL l (fun Y => liftApply n (slotLift.coeff hh n)
       (fun _ Y' => f (Φ (liftLength D G.level • Y'))) t
@@ -774,7 +774,7 @@ theorem nativeSlotLift_positive_chart_diagonal_gradient_bound
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (hh : ℕ) (hhh : hh ≤ H) (n : ℕ) (hn0 : 1 ≤ n) (hn : n ≤ N)
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) f)
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     {C : ℝ} (hC : 1 ≤ C)
@@ -782,8 +782,8 @@ theorem nativeSlotLift_positive_chart_diagonal_gradient_bound
     {rs e : ℝ} (hrs : 0 < rs) (hrse : rs ≤ e) (heρ : e ≤ liftLength D G.level)
     (l : List (Fin 2)) (hl0 : 1 ≤ l.length) (hl : l.length ≤ r)
     (y x : Vec 2) (hΦy : Φ y = x) (t : ℝ)
-    (ht : t ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : t ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     rs ^ (l.length - 1) * ‖odL l (fun Y => liftApply n (slotLift.coeff hh n)
       (fun _ Y' => f (Φ (liftLength D G.level • Y'))) t
@@ -816,7 +816,7 @@ theorem nativeSlotLift_positive_chart_diagonal_dissipation_bound
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (hh : ℕ) (hhh : hh ≤ H) (n : ℕ) (hn0 : 1 ≤ n) (hn : n ≤ N)
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) f)
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     {C : ℝ} (hC : 1 ≤ C)
@@ -827,8 +827,8 @@ theorem nativeSlotLift_positive_chart_diagonal_dissipation_bound
     (hε0 : 0 ≤ εc) (hε1 : εc ≤ 1)
     (l : List (Fin 2)) (hl0 : 1 ≤ l.length) (hl : l.length ≤ r)
     (y x : Vec 2) (hΦy : Φ y = x) (t : ℝ)
-    (ht : t ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : t ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * εc ^ n * (rs ^ (l.length - 1) * ‖odL l (fun Y => liftApply n (slotLift.coeff hh n)
       (fun _ Y' => f (Φ (liftLength D G.level • Y'))) t
@@ -887,8 +887,8 @@ theorem nativeSlotLift_coefficient_slow_shift
     (hi : 1 ≤ G.level)
     (htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)))
     (p : Fin 2 → ℤ) (hh : ℕ) (hhh : hh ≤ H) (n m : ℕ) (α : DerivativeWord2 m)
-    (t : ℝ) (ht : t ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (t : ℝ) (ht : t ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (X z : Vec 2) (v u : CompIn G.comps) :
     slotLift.coeff hh n m α t (X + (liftLength D G.level)⁻¹ • latticeShift p) z v u =
       slotLift.coeff hh n m α t X z v u := by
@@ -896,15 +896,15 @@ theorem nativeSlotLift_coefficient_slow_shift
     (K + slotLift.cap + 2) (max (k + 1) (L + 2)) slotLift.coeff slotLift.restricted
     ((liftLength D G.level)⁻¹ • latticeShift p) ?_ ?_ hh hhh n m α t ht X z v u
   · intro s Y i j
-    exact congrFun (congrFun (native_familyLiftData_metric_shift D G.level hi slot.1
+    exact congrFun (congrFun (native_familyLiftData_metric_shift D G.level hi slot.val
       slotLift.setting.ρ_pos.ne' (G.fam.fiber slot (G.actual slot)) p s Y) i) j
   · intro v' u' d γ hγ β s Y w
-    let d' : Finset.Icc 2 Dm := ⟨d.1, Finset.mem_Icc.mpr
-      ⟨(Finset.mem_Icc.mp d.2).1, (Finset.mem_Icc.mp d.2).2.trans slotLift.cap_le⟩⟩
+    let d' : Finset.Icc 2 Dm := ⟨d.val, Finset.mem_Icc.mpr
+      ⟨(Finset.mem_Icc.mp d.property).1, (Finset.mem_Icc.mp d.property).2.trans slotLift.cap_le⟩⟩
     change γ ∈ windowEdges
-      (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-      (familyLiftData D G.level slot.1 (nativeChain G.level slot.1) (liftLength D G.level)
+      (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+      (familyLiftData D G.level slot.val (nativeChain G.level slot.val) (liftLength D G.level)
         (G.fam.fiber slot (G.actual slot))).edge v' u' d' at hγ
     obtain ⟨δ, hδ, rfl⟩ := List.mem_map.mp hγ
     exact native_familyLiftData_edge_coeff_shift G htorus slot slotLift.setting.ρ_pos.ne'
@@ -941,13 +941,13 @@ theorem nativeSlotLift_pulse_periodic
     (slotLift : NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (hi : 1 ≤ G.level)
     (htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)))
-    (c εc τ : ℝ) (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (c εc τ : ℝ) (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : IsZ2Periodic f)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)) :
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)) :
     IsZ2Periodic (pulsePhysicalLift c (liftLength D G.level) (D.eps G.level) εc N H slotLift.coeff
-      (fun _ y => D.flowOf (G.level - 1) τ y (D.slotAnchor G.level slot.1))
-      (fun _ y => D.flowOf (G.level - 1) (D.slotAnchor G.level slot.1) y τ)
+      (fun _ y => D.flowOf (G.level - 1) τ y (D.slotAnchor G.level slot.val))
+      (fun _ y => D.flowOf (G.level - 1) (D.slotAnchor G.level slot.val) y τ)
       (fun _ => f) τ) := by
   obtain ⟨J, hJ⟩ := TorusCompatible.ocEpsilon_inv_natCast D.q D.Λ G.level
   apply pulsePhysicalLift_static_periodic c (liftLength D G.level) (D.eps G.level) εc N H
@@ -983,7 +983,7 @@ theorem nativeStageLiftFamily_glued_periodic
     (htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (ha : IsZ2Periodic (a τ))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (ha : IsZ2Periodic (a τ))
     (ht : ∀ j ∈ kset, ϖ j τ ≠ 0 →
       c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level j / D.cellScaleSq G.level)
         ((((j : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)) :
@@ -1025,17 +1025,17 @@ theorem nativeSlotLift_chart_diagonal_contDiff
     (P₀ : ℕ) (hreserve : P₀ + (N + slotLift.cap) ≤ K + 4 * (H + 1) * (N + slotLift.cap) ^ 2)
     (hh : ℕ) (hhh : hh ≤ H) (n : ℕ) (hn : n ≤ N)
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
-    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (f : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hf : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) f)
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     (e t : ℝ)
-    (ht : t ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : t ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     ContDiff ℝ (r : ℕ∞) (fun Y => liftApply n (slotLift.coeff hh n)
       (fun _ Y' => f (Φ (liftLength D G.level • Y'))) t
       ((liftLength D G.level)⁻¹ • Y) (e⁻¹ • Y) v) := by
-  let g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root :=
+  let g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root :=
     fun Y => f (Φ (liftLength D G.level • Y))
   have hg : ContDiff ℝ ((r + n : ℕ) : ℕ∞) g :=
     ((hf.comp hΦ).comp (contDiff_const_smul _)).of_le

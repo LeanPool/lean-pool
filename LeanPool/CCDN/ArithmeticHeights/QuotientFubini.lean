@@ -100,7 +100,7 @@ private theorem measurableSet_add_lattice (M : Submodule ℤ G) [Countable M] {A
     ext x
     simp only [Set.mem_add, Set.mem_iUnion, Set.mem_preimage]
     exact ⟨fun ⟨a, ha, l, hl, he⟩ ↦ ⟨⟨l, hl⟩, by simp only [← he]; simpa using ha⟩,
-      fun ⟨l, hx⟩ ↦ ⟨x - (l : G), hx, l, l.2, by abel⟩⟩
+      fun ⟨l, hx⟩ ↦ ⟨x - (l : G), hx, l, l.property, by abel⟩⟩
   rw [h]
   exact MeasurableSet.iUnion fun l ↦ hA.preimage (measurable_id.sub_const _)
 
@@ -112,11 +112,11 @@ private theorem preimage_vadd_add_lattice (M : Submodule ℤ G) {Y : Set G} (g :
   constructor
   · rintro ⟨a, ha, l, hl, he⟩
     have he' : a + l = (g : G) + x := he
-    refine ⟨a, ha, l - (g : G), Submodule.sub_mem _ hl g.2, ?_⟩
+    refine ⟨a, ha, l - (g : G), Submodule.sub_mem _ hl g.property, ?_⟩
     change a + (l - (g : G)) = x
     linear_combination (norm := abel) he'
   · rintro ⟨a, ha, l, hl, rfl⟩
-    refine ⟨a, ha, (g : G) + l, Submodule.add_mem _ g.2 hl, ?_⟩
+    refine ⟨a, ha, (g : G) + l, Submodule.add_mem _ g.property hl, ?_⟩
     change a + ((g : G) + l) = (g : G) + (a + l)
     abel
 
@@ -137,8 +137,8 @@ omit [MeasurableSpace G] [BorelSpace G] in
 private theorem existsUnique_of_eq {M N : Submodule ℤ G} (h : M = N) {F : Set G} {x : G}
     (hM : ∃! v : M, (v : G) + x ∈ F) : ∃! v : N, (v : G) + x ∈ F := by
   obtain ⟨u, hu, huq⟩ := hM
-  refine ⟨⟨(u : G), h ▸ u.2⟩, hu, fun w hw ↦ ?_⟩
-  have hwm : (w : G) ∈ M := h ▸ w.2
+  refine ⟨⟨(u : G), h ▸ u.property⟩, hu, fun w hw ↦ ?_⟩
+  have hwm : (w : G) ∈ M := h ▸ w.property
   have hwu : (⟨(w : G), hwm⟩ : M) = u := huq _ hw
   exact Subtype.ext (congrArg (fun z : M ↦ (z : G)) hwu)
 
@@ -174,7 +174,7 @@ theorem measure_inter_add_eq_of_separated (μ : Measure E) [μ.IsAddLeftInvarian
     refine IsAddFundamentalDomain.mk' ((hmΛ.inter hmSΛ).union (hmL.diff hmSL)).nullMeasurableSet
       fun x ↦ ?_
     by_cases hx : x ∈ SL
-    · have hmemL : ∀ v : L, (v : E) + x ∈ SL := fun v ↦ (mem_add_lattice_iff L v.2 x).2 hx
+    · have hmemL : ∀ v : L, (v : E) + x ∈ SL := fun v ↦ (mem_add_lattice_iff L v.property x).2 hx
       have hiff : ∀ y : E, y ∈ SL → (y ∈ D ↔ y ∈ FΛ ∩ SΛ) := fun y hy ↦ by
         simp only [hD, Set.mem_union, Set.mem_sdiff, hy, not_true_eq_false, and_false, or_false]
       have huniq2 : ∀ v v' : L, (v : E) + x ∈ FΛ ∩ SΛ → (v' : E) + x ∈ FΛ ∩ SΛ → v = v' := by
@@ -187,7 +187,7 @@ theorem measure_inter_add_eq_of_separated (μ : Measure E) [μ.IsAddLeftInvarian
           linear_combination (norm := abel) he₁' - he₂'
         have hdiff : a₁ - a₂ ∈ L := by
           rw [hd1]
-          exact Submodule.sub_mem _ (Submodule.sub_mem _ v.2 v'.2)
+          exact Submodule.sub_mem _ (Submodule.sub_mem _ v.property v'.property)
             (hΛL (Submodule.sub_mem _ hc₁ hc₂))
         have hs := hsep a₁ ha₁ a₂ ha₂ hdiff
         have hw : (v : E) - (v' : E) ∈ Λ := by
@@ -213,13 +213,13 @@ theorem measure_inter_add_eq_of_separated (μ : Measure E) [μ.IsAddLeftInvarian
       have hx'' : a + l = x := hx'
       obtain ⟨u, hu, -⟩ := hΛ a
       have hex : ∃ v : L, (v : E) + x ∈ FΛ ∩ SΛ := by
-        refine ⟨⟨(u : E) - l, Submodule.sub_mem _ (hΛL u.2) hl⟩, ?_⟩
+        refine ⟨⟨(u : E) - l, Submodule.sub_mem _ (hΛL u.property) hl⟩, ?_⟩
         change ((u : E) - l) + x ∈ FΛ ∩ SΛ
         rw [show ((u : E) - l) + x = (u : E) + a from by rw [← hx'']; abel]
-        exact ⟨hu, ⟨a, ha, (u : E), u.2, add_comm _ _⟩⟩
+        exact ⟨hu, ⟨a, ha, (u : E), u.property, add_comm _ _⟩⟩
       obtain ⟨v₀, hv₀⟩ := hex
       exact ⟨v₀, (hiff _ (hmemL _)).2 hv₀, fun v hv ↦ huniq2 v v₀ ((hiff _ (hmemL v)).1 hv) hv₀⟩
-    · have hmemL : ∀ v : L, (v : E) + x ∉ SL := fun v h ↦ hx ((mem_add_lattice_iff L v.2 x).1 h)
+    · have hmemL : ∀ v : L, (v : E) + x ∉ SL := fun v h ↦ hx ((mem_add_lattice_iff L v.property x).1 h)
       have hiff : ∀ v : L, ((v : E) + x ∈ D ↔ (v : E) + x ∈ FL) := by
         intro v
         have h1 : (v : E) + x ∉ SΛ := fun h ↦ hmemL v (hsub h)
@@ -254,11 +254,11 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [MeasurableSpa
 private instance countable_prod_bot (Λ : Submodule ℤ V) [Countable Λ] :
     Countable (Λ.prod (⊥ : Submodule ℤ W)) := by
   refine Function.Injective.countable
-    (f := fun p : Λ.prod (⊥ : Submodule ℤ W) ↦ (⟨p.1.1, p.2.1⟩ : Λ)) ?_
+    (f := fun p : Λ.prod (⊥ : Submodule ℤ W) ↦ (⟨p.val.1, p.property.1⟩ : Λ)) ?_
   intro p q hpq
-  have h1 : p.1.1 = q.1.1 := congrArg Subtype.val hpq
-  have h2 : p.1.2 = 0 := p.2.2
-  have h3 : q.1.2 = 0 := q.2.2
+  have h1 : p.val.1 = q.val.1 := congrArg Subtype.val hpq
+  have h2 : p.val.2 = 0 := p.property.2
+  have h3 : q.val.2 = 0 := q.property.2
   exact Subtype.ext (Prod.ext h1 (h2.trans h3.symm))
 
 omit [NormedSpace ℝ V] [BorelSpace V] [FiniteDimensional ℝ V] [NormedSpace ℝ W] [BorelSpace W]
@@ -271,7 +271,7 @@ theorem isAddFundamentalDomain_prod_univ (μV : Measure V) (μW : Measure W) (Λ
     IsAddFundamentalDomain (Λ.prod (⊥ : Submodule ℤ W)) (F ×ˢ (univ : Set W)) (μV.prod μW) := by
   refine IsAddFundamentalDomain.mk' (hFm.prod MeasurableSet.univ).nullMeasurableSet fun x ↦ ?_
   obtain ⟨v, hv, hu⟩ := hF x.1
-  refine ⟨⟨((v : V), 0), ⟨v.2, Submodule.zero_mem _⟩⟩, ⟨hv, mem_univ _⟩, ?_⟩
+  refine ⟨⟨((v : V), 0), ⟨v.property, Submodule.zero_mem _⟩⟩, ⟨hv, mem_univ _⟩, ?_⟩
   rintro ⟨⟨w₁, w₂⟩, hw⟩ hmem
   have hw₂ : w₂ = 0 := by simpa using hw.2
   subst hw₂
@@ -465,7 +465,7 @@ omit [MeasurableSpace E] [BorelSpace E] in
 has this for a `ZLattice`; a discrete submodule of smaller rank is a `ZLattice` in its own span. -/
 theorem countable_of_discreteTopology (Λ : Submodule ℤ E) [DiscreteTopology Λ] : Countable Λ := by
   have hdisc : DiscreteTopology (ZLattice.comap ℝ Λ (Submodule.span ℝ (Λ : Set E)).subtype) :=
-    ZLattice.comap_discreteTopology ℝ Λ continuous_subtype_val Subtype.val_injective
+    ZLattice.comap_discreteTopology ℝ Λ continuous_subtypeVal Subtype.val_injective
   have hzl : IsZLattice ℝ (ZLattice.comap ℝ Λ (Submodule.span ℝ (Λ : Set E)).subtype) :=
     ⟨span_comap_span_eq_top Λ⟩
   exact Countable.of_equiv _ (comapSpanEquiv Λ).toEquiv
@@ -495,7 +495,7 @@ theorem exists_isAddFundamentalDomain_measure_smul_le (μ : Measure E) [μ.IsAdd
   have hmemΛ' : ∀ y : ↥V, y ∈ Λ' ↔ (y : E) ∈ Λ := fun _ ↦ Iff.rfl
   have hΛV : ∀ v : E, v ∈ Λ → v ∈ V := fun _ hv ↦ Submodule.subset_span hv
   have hdisc : DiscreteTopology Λ' :=
-    ZLattice.comap_discreteTopology ℝ Λ continuous_subtype_val Subtype.val_injective
+    ZLattice.comap_discreteTopology ℝ Λ continuous_subtypeVal Subtype.val_injective
   have hzl : IsZLattice ℝ Λ' := ⟨span_comap_span_eq_top Λ⟩
   have hcount' : Countable Λ' := inferInstance
   -- the fundamental parallelepiped of `Λ` inside its span
@@ -520,9 +520,9 @@ theorem exists_isAddFundamentalDomain_measure_smul_le (μ : Measure E) [μ.IsAdd
       ext y; rw [hmemF y]; simp]
     exact (hFVm.prod MeasurableSet.univ).preimage e.symm.continuous.measurable
   have hπ : ∀ (v : Λ) (x : E),
-      (e.symm ((v : E) + x)).1 = (⟨(v : E), hΛV _ v.2⟩ : ↥V) + (e.symm x).1 := by
+      (e.symm ((v : E) + x)).1 = (⟨(v : E), hΛV _ v.property⟩ : ↥V) + (e.symm x).1 := by
     intro v x
-    have hev : e.symm (v : E) = ((⟨(v : E), hΛV _ v.2⟩ : ↥V), (0 : ↥W)) := by
+    have hev : e.symm (v : E) = ((⟨(v : E), hΛV _ v.property⟩ : ↥V), (0 : ↥W)) := by
       refine e.injective ?_
       rw [ContinuousLinearEquiv.apply_symm_apply, hea]
       simp
@@ -531,7 +531,7 @@ theorem exists_isAddFundamentalDomain_measure_smul_le (μ : Measure E) [μ.IsAdd
   have hFfd : ∀ x : E, ∃! v : Λ, (v : E) + x ∈ F := by
     intro x
     obtain ⟨u, hu, huq⟩ := hFVfd (e.symm x).1
-    have huΛ : ((u : ↥V) : E) ∈ Λ := u.2
+    have huΛ : ((u : ↥V) : E) ∈ Λ := u.property
     refine ⟨⟨((u : ↥V) : E), huΛ⟩, ?_, ?_⟩
     · change ((u : ↥V) : E) + x ∈ F
       rw [hmemF, hπ ⟨((u : ↥V) : E), huΛ⟩ x,
@@ -540,7 +540,7 @@ theorem exists_isAddFundamentalDomain_measure_smul_le (μ : Measure E) [μ.IsAdd
     · intro w hw
       have hw2 : (w : E) + x ∈ F := hw
       rw [hmemF, hπ w x] at hw2
-      have hw' : (⟨⟨(w : E), hΛV _ w.2⟩, w.2⟩ : Λ') = u := huq _ hw2
+      have hw' : (⟨⟨(w : E), hΛV _ w.property⟩, w.property⟩ : Λ') = u := huq _ hw2
       exact Subtype.ext (congrArg (fun z : Λ' ↦ ((z : ↥V) : E)) hw')
   refine ⟨F, hFm, hFfd, ?_⟩
   intro A hAm hAc s hs
@@ -592,9 +592,9 @@ theorem exists_isAddFundamentalDomain_measure_smul_le (μ : Measure E) [μ.IsAdd
       have hpV : (p.1 : E) + (p.2 : E) ∈ V := hΛV _ hp
       have h2 : (p.2 : E) ∈ V := by
         rw [show (p.2 : E) = ((p.1 : E) + (p.2 : E)) - (p.1 : E) from by abel]
-        exact Submodule.sub_mem _ hpV p.1.2
+        exact Submodule.sub_mem _ hpV p.1.property
       have h3 : p.2 = 0 := by
-        have hmem : (p.2 : E) ∈ V ⊓ W := ⟨h2, p.2.2⟩
+        have hmem : (p.2 : E) ∈ V ⊓ W := ⟨h2, p.2.property⟩
         rw [hcompl.inf_eq_bot] at hmem
         exact Subtype.ext (by simpa using hmem)
       refine ⟨(hmemΛ' p.1).2 ?_, h3⟩

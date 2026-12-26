@@ -162,7 +162,7 @@ noncomputable def realFourierIndexEquivFin (N : ℕ) :
 def positiveRepresentativeLift {M N : ℕ} (hMN : M ≤ N)
     (p : {p : ℤ × ℤ // p ∈ positiveFrequencyRepresentatives M}) :
     {p : ℤ × ℤ // p ∈ positiveFrequencyRepresentatives N} :=
-  ⟨p.1, positiveFrequencyRepresentatives_subset hMN p.2⟩
+  ⟨p.val, positiveFrequencyRepresentatives_subset hMN p.property⟩
 
 /-- The representative frequency is unchanged by lifting a positive representative. -/
 theorem representativeFrequency_lift {M N : ℕ} (hMN : M ≤ N)

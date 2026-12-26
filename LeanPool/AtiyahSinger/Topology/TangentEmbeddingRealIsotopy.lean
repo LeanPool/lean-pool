@@ -221,12 +221,12 @@ theorem tangentEmbeddingPushforward_eq_of_real_isotopy
   let K : ContinuousMap.Homotopy (G 0) (G 1) := {
     toFun p := F₀ ((p.1 : ℝ), p.2)
     continuous_toFun := Φ.continuous.snd.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
     map_zero_left w := (hGt 0 w).symm
     map_one_left w := (hGt 1 w).symm }
   have hK : IsOpenEmbedding (fun p : I × X ↦ (p.1, K p)) :=
     isOpenEmbedding_parameter_comp_of_isOpenEmbedding F₀ hF₀
-      (fun t : I ↦ (t : ℝ)) continuous_subtype_val
+      (fun t : I ↦ (t : ℝ)) continuous_subtypeVal
   have hpush := compactSupportKZeroOpenPushforward_eq_of_isotopy (hG 0) (hG 1) K hK
   -- Transport Thom operators by the actual complex isomorphisms, then use the open cylinder.
   let h₀ := (ComplexBundle.nonempty_continuousHermitianMetric (D 0)).some

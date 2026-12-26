@@ -47,8 +47,9 @@ theorem isPadded_of_embedding {I J : Type u} [LinearOrder I] [LinearOrder J] (hI
   obtain ⟨s, hs, hwf⟩ := hI.padded
   refine ⟨⟨f '' s, ?_, ?_⟩⟩
   · rw [Cardinal.mk_image_eq f.injective, hs, h]
-  · let g : ↥(f '' s) → ↥s := fun x => ⟨Classical.choose x.2, (Classical.choose_spec x.2).1⟩
-    have hg : ∀ x : ↥(f '' s), f (g x) = x := fun x => (Classical.choose_spec x.2).2
+  · let g : ↥(f '' s) → ↥s := fun x =>
+      ⟨Classical.choose x.property, (Classical.choose_spec x.property).1⟩
+    have hg : ∀ x : ↥(f '' s), f (g x) = x := fun x => (Classical.choose_spec x.property).2
     have hrel : RelEmbedding ((· < ·) : ↥(f '' s) → ↥(f '' s) → Prop) ((· < ·) : ↥s → ↥s → Prop) :=
       { toFun := g
         inj' := fun x y hxy => Subtype.ext (by rw [← hg x, ← hg y, hxy])
@@ -137,7 +138,7 @@ private theorem unionTags_of_cover [Nonempty I] [IsDirectedOrder I] (hc : UnionC
   refine ⟨⟨fun v => (L v).obj.carrier, ?_, fun i v => ((L v).canon i).toEmbedding, ?_⟩⟩
   · intro v
     obtain ⟨A, hA, ha⟩ := hc v
-    refine (mk_le_of_surjective (f := fun p : A => (L v).canon p.1.1 p.1.2) ?_).trans hA
+    refine (mk_le_of_surjective (f := fun p : A => (L v).canon p.val.1 p.val.2) ?_).trans hA
     intro x
     obtain ⟨i, y, rfl⟩ := (L v).joint x
     obtain ⟨p, hp, k, hik, hpk, heq⟩ := ha i y
@@ -151,8 +152,8 @@ private theorem UnionTags.cover [IsDirectedOrder I] (T : UnionTags D) : UnionCov
   classical
   intro v
   let f (p : Σ i, UnionElt (D.obj i) v) := T.tag p.1 v p.2
-  let rep (x : Set.range f) := Classical.choose x.2
-  have hr (x : Set.range f) : f (rep x) = x := Classical.choose_spec x.2
+  let rep (x : Set.range f) := Classical.choose x.property
+  have hr (x : Set.range f) : f (rep x) = x := Classical.choose_spec x.property
   refine ⟨Set.range rep, mk_range_le.trans ((mk_set_le _).trans (T.small v)), fun i x => ?_⟩
   let z : Set.range f := ⟨f ⟨i, x⟩, ⟨⟨i, x⟩, rfl⟩⟩
   obtain ⟨k, hi, hp⟩ := exists_ge_ge i (rep z).1
@@ -257,7 +258,7 @@ private theorem union_of_countable (hW : HasChainUnions W) (T : UnionTags D)
   by_cases hfin : #s < ℵ₀
   · have := mk_lt_aleph0_iff.mp hfin
     obtain ⟨m, hm⟩ := (Set.finite_univ (α := s)).exists_le
-    exact union_of_top D m.1 m.2 (fun i hi => hm ⟨i, hi⟩ trivial)
+    exact union_of_top D m.val m.property (fun i hi => hm ⟨i, hi⟩ trivial)
   have := mk_le_aleph0_iff.mp hs
   obtain ⟨e, he⟩ := exists_surjective_nat s
   choose up hl hr using fun i j : s => exists_ge_ge i j
@@ -267,8 +268,8 @@ private theorem union_of_countable (hW : HasChainUnions W) (T : UnionTags D)
     cases n with
     | zero => exact le_rfl
     | succ n => exact hr _ _
-  let t (n : ULift.{u} ℕ) : Set I := s ∩ Set.Iic (j n.down).1
-  have top (n : ULift.{u} ℕ) : (j n.down).1 ∈ t n := ⟨(j n.down).2, le_rfl⟩
+  let t (n : ULift.{u} ℕ) : Set I := s ∩ Set.Iic (j n.down).val
+  have top (n : ULift.{u} ℕ) : (j n.down).val ∈ t n := ⟨(j n.down).property, le_rfl⟩
   apply union_of_nested D hW T t (fun a b h _ hi => ⟨hi.1, hi.2.trans (hj h)⟩)
     (fun _ _ hi => hi.1) _ (fun n _ hi _ hk => ⟨_, top n, hi.2, hk.2⟩)
     (fun n => Classical.choice (union_of_top D _ (top n) (fun _ hi => hi.2)))
@@ -344,9 +345,9 @@ private theorem union_by_cardinal [Nonempty I] [IsDirectedOrder I] (hW : HasChai
       let C := κ.ord.ToType
       obtain ⟨e⟩ := Cardinal.eq.mp ((mk_ord_toType κ).trans hκ.symm)
       have : Nonempty C := e.nonempty_congr.mpr hne.to_subtype
-      let seed (c : C) : Set I := (fun z => (e z).1) '' Set.Iic c
+      let seed (c : C) : Set I := (fun z => (e z).val) '' Set.Iic c
       let t (c : C) := hull (seed c)
-      have hmem (c : C) : (e c).1 ∈ t c :=
+      have hmem (c : C) : (e c).val ∈ t c :=
         hseed _ (Set.mem_image_of_mem _ (Set.mem_Iic.mpr (le_refl c)))
       have hcard (c : C) : #(t c) < κ := by
         have hi := mk_Iio_lt c (by rw [mk_ord_toType, Ordinal.type_toType])
@@ -356,12 +357,12 @@ private theorem union_by_cardinal [Nonempty I] [IsDirectedOrder I] (hW : HasChai
           exact mk_insert_le.trans_lt (addOne_lt_of_infinite hbig.le hi)
         exact (hsmall _).trans_lt (max_lt (mk_image_le.trans_lt hic) hbig)
       apply union_of_nested D hW T t (fun _ _ h => hm (Set.image_mono (Set.Iic_subset_Iic.mpr h)))
-        (fun c => hleast (fun _ ⟨x, _, hx⟩ => hx ▸ (e x).2) hs) _
+        (fun c => hleast (fun _ ⟨x, _, hx⟩ => hx ▸ (e x).property) hs) _
         (fun c => dir (hclosed (seed c))) (fun c => Classical.choice
           (ih _ (hcard c) (t c) rfl ⟨_, hmem c⟩ (hclosed _)))
       intro i hi
       obtain ⟨c, hc'⟩ := e.surjective ⟨i, hi⟩
-      exact ⟨c, (show (e c).1 = i from congrArg Subtype.val hc') ▸ hmem c⟩
+      exact ⟨c, (show (e c).val = i from congrArg Subtype.val hc') ▸ hmem c⟩
   exact aux _ Set.univ rfl Set.univ_nonempty (fun _ _ _ _ => trivial)
 
 end DirectedUnions
@@ -487,13 +488,13 @@ abbrev WellFoundedPiece (I : Type u) [LinearOrder I] :=
 
 variable {I : Type u} [LinearOrder I]
 
-local instance (J : WellFoundedPiece I) : WellFoundedLT ↥J.1 := J.2.2
+local instance (J : WellFoundedPiece I) : WellFoundedLT ↥J.val := J.property.2
 
-local instance [Nonempty I] (J : WellFoundedPiece I) : Nonempty ↥J.1 :=
-  mk_ne_zero_iff.mp (by rw [J.2.1]; exact mk_ne_zero I)
+local instance [Nonempty I] (J : WellFoundedPiece I) : Nonempty ↥J.val :=
+  mk_ne_zero_iff.mp (by rw [J.property.1]; exact mk_ne_zero I)
 
 private theorem piece_contains [IsPadded I] (s : Finset I) :
-    ∃ J : WellFoundedPiece I, (s : Set I) ⊆ J.1 := by
+    ∃ J : WellFoundedPiece I, (s : Set I) ⊆ J.val := by
   obtain ⟨J, hc, hw⟩ := IsPadded.padded (I := I)
   obtain ⟨T, ht, hw', hs⟩ :=
     (general_54_wellOrdered_directed s s.finite_toSet J J ⟨hc, hw⟩ ⟨hc, hw⟩).1
@@ -504,21 +505,21 @@ local instance [IsPadded I] : Nonempty (WellFoundedPiece I) :=
 
 local instance [IsPadded I] : IsDirectedOrder (WellFoundedPiece I) where
   directed J J' := by
-    obtain ⟨hc, hw⟩ := (general_54_wellOrdered_directed ∅ Set.finite_empty J.1 J'.1
-      ⟨J.2.1, J.2.2⟩ ⟨J'.2.1, J'.2.2⟩).2
+    obtain ⟨hc, hw⟩ := (general_54_wellOrdered_directed ∅ Set.finite_empty J.val J'.val
+      ⟨J.property.1, J.property.2⟩ ⟨J'.property.1, J'.property.2⟩).2
     exact ⟨⟨_, hc, hw⟩, Set.subset_union_left, Set.subset_union_right⟩
 
 /-- It suffices to take one full-sized piece for each finite support. Its charts jointly
 cover the template, even though the family of *all* full-sized pieces may be much larger. -/
 private theorem piece_cover [Nonempty I] {W : WorkingScheme K S} (P : TermPresentationData W)
-    (piece : Finset I → WellFoundedPiece I) (hs : ∀ s : Finset I, (s : Set I) ⊆ (piece s).1)
+    (piece : Finset I → WellFoundedPiece I) (hs : ∀ s : Finset I, (s : Set I) ⊆ (piece s).val)
     (v : S.Vertex)
     (x : ((W.template.present I).obj v).carrier) :
-    ∃ s y, (W.template.onOrder (OrderEmbedding.subtype (· ∈ (piece s).1))).onVertex v y = x := by
+    ∃ s y, (W.template.onOrder (OrderEmbedding.subtype (· ∈ (piece s).val))).onVertex v y = x := by
   classical
   obtain ⟨t, rfl⟩ := P.fs.realize_surjective v x
   let s := Finset.univ.image t.pos
-  let t' : SupportTerm (P.fs.Lab v) (P.fs.arity v) ↥(piece s).1 :=
+  let t' : SupportTerm (P.fs.Lab v) (P.fs.arity v) ↥(piece s).val :=
     ⟨t.label, fun a => ⟨t.pos a, hs s (Finset.mem_image_of_mem _ (Finset.mem_univ a))⟩,
       fun _ _ h => t.increasing h⟩
   refine ⟨s, P.fs.realize v t', ?_⟩
@@ -548,12 +549,12 @@ theorem general_54_padded_object (W : WorkingScheme K S) (hW : IsWorkingPackage 
       [LinearOrder I]
     [Nonempty I] [IsPadded I] (hI : #I = μ) : Nonempty (PaddedPresentation P hμ I hI) := by
   classical
-  let card (J : WellFoundedPiece I) : #J.1 = μ := J.2.1.trans hI
-  let obj (J : WellFoundedPiece I) := P.pres hμ ↥J.1 (card J)
-  let chart (J : WellFoundedPiece I) := P.e hμ ↥J.1 (card J)
-  let ins (J : WellFoundedPiece I) := W.template.onOrder (OrderEmbedding.subtype (· ∈ J.1))
+  let card (J : WellFoundedPiece I) : #J.val = μ := J.property.1.trans hI
+  let obj (J : WellFoundedPiece I) := P.pres hμ ↥J.val (card J)
+  let chart (J : WellFoundedPiece I) := P.e hμ ↥J.val (card J)
+  let ins (J : WellFoundedPiece I) := W.template.onOrder (OrderEmbedding.subtype (· ∈ J.val))
   have arrows (i j : WellFoundedPiece I) (h : i ≤ j) :=
-    P.arrow hμ hμ ↥i.1 ↥j.1 (card i) (card j) (setInclusionOrderEmbed h)
+    P.arrow hμ hμ ↥i.val ↥j.val (card i) (card j) (setInclusionOrderEmbed h)
   choose arr perm spec using arrows
   let D : UnionDiagram W hμ (WellFoundedPiece I) :=
     { obj := obj
@@ -585,7 +586,7 @@ theorem general_54_padded_object (W : WorkingScheme K S) (hW : IsWorkingPackage 
     change tag j v ((arr i j h).onVertex v _) = _
     rw [spec, tag_chart, tag_chart]
     exact (W.template.onOrder_comp (setInclusionOrderEmbed h)
-      (OrderEmbedding.subtype (· ∈ j.1)) v y).symm
+      (OrderEmbedding.subtype (· ∈ j.val)) v y).symm
   choose piece hs using piece_contains (I := I)
   have joint v (x : ((W.template.present I).obj v).carrier) : ∃ s y, tag (piece s) v y = x := by
     obtain ⟨s, y, rfl⟩ := piece_cover P piece hs v x
@@ -637,15 +638,15 @@ theorem general_54_padded_object (W : WorkingScheme K S) (hW : IsWorkingPackage 
     simp only [Language.Embedding.comp_apply] at h₁ h₂
     rw [glued, ← h₁, glued, ← h₂, P.e_edge]
   · intro ν hν Z toZ hperm hcomm hμν
-    obtain ⟨g, hg, fac⟩ := hf hν Z (fun i => toZ i.1 (card i))
-      (fun i => hperm i.1 (card i)) (fun i j h => by
+    obtain ⟨g, hg, fac⟩ := hf hν Z (fun i => toZ i.val (card i))
+      (fun i => hperm i.val (card i)) (fun i j h => by
         apply SystemArrow.ext
         intro v
         ext y
         obtain ⟨x, rfl⟩ := (chart i v).surjective y
-        change (toZ j.1 (card j)).onVertex v ((arr i j h).onVertex v _) = _
+        change (toZ j.val (card j)).onVertex v ((arr i j h).onVertex v _) = _
         rw [spec]
-        exact (hcomm i.1 j.1 (card i) (card j) h v x).symm) hμν
+        exact (hcomm i.val j.val (card i) (card j) h v x).symm) hμν
     exact ⟨g, hg, fun J _ _ hJ => fac (idx J hJ)⟩
 
 end PaddedPieces
@@ -681,7 +682,8 @@ theorem general_54_padded_arrow (W : WorkingScheme K S) (_hW : IsWorkingPackage 
   have inst2 : ∀ J0 : Set I, Nonempty ↥(J1 J0) := fun J0 => by
     rw [← Cardinal.mk_ne_zero_iff, hJ1 J0, ← hJ]; exact Cardinal.mk_ne_zero J
   let fJ : ∀ J0 : Set I, ↥J0 ↪o ↥(J1 J0) := fun J0 =>
-    OrderEmbedding.ofStrictMono (fun x => ⟨f x, Or.inl ⟨x, x.2, rfl⟩⟩) (fun _ _ h => f.strictMono h)
+    OrderEmbedding.ofStrictMono (fun x => ⟨f x, Or.inl ⟨x, x.property, rfl⟩⟩)
+      (fun _ _ h => f.strictMono h)
   have harr : ∀ (J0 : Set I) [WellFoundedLT ↥J0] [Nonempty ↥J0] (hJ0 : #J0 = μ), ∃ arr :
       SystemArrow K S (W.asSystem hμ (P.pres hμ ↥J0 hJ0))
         (W.asSystem hν (@TermPresentationData.pres _ _ W P ν hν ↥(J1 J0) _ (inst1 J0) (inst2 J0)

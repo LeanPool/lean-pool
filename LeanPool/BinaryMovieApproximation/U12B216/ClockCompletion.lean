@@ -126,7 +126,7 @@ theorem fullTimed_le_all_ingress (T s u : ℝ) (l r : ℕ) (G : Set (Fin (l + r)
   let K := kept x (flips x ω.1) l r T G ω (timeCut T s u ω)
   let R := pickedRanks 0 0 0 T s u x ω
   let f (i : K) : R := ⟨rankAt (flips x ω.1) i.val,by
-    obtain ⟨ii,⟨_,_,after,P⟩,cut⟩:=Finset.mem_filter.mp i.2
+    obtain ⟨ii,⟨_,_,after,P⟩,cut⟩:=Finset.mem_filter.mp i.property
     let j := rankAt (flips x ω.1) i.val
     have ind := Finset.mem_range.mp ii
     have jp := Finset.mem_Ioc.mp (full_stream_length_valid x ω i.val ind)
@@ -151,8 +151,8 @@ theorem fullTimed_le_all_ingress (T s u : ℝ) (l r : ℕ) (G : Set (Fin (l + r)
     intro i j e
     have v := congrArg Subtype.val e
     change rankAt (flips x ω.1) i.val=rankAt (flips x ω.1) j.val at v
-    have hi := Finset.mem_range.mp (Finset.mem_filter.mp i.2).1
-    have hj := Finset.mem_range.mp (Finset.mem_filter.mp j.2).1
+    have hi := Finset.mem_range.mp (Finset.mem_filter.mp i.property).1
+    have hj := Finset.mem_range.mp (Finset.mem_filter.mp j.property).1
     simp only [rankAt,List.getD_eq_getElem _ _ hi,List.getD_eq_getElem _ _ hj] at v
     exact Subtype.ext ((List.Nodup.getElem_inj_iff (Finset.sort_nodup _ _)).mp v)
   have p := Fintype.card_le_of_injective f inj

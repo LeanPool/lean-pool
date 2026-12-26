@@ -94,7 +94,7 @@ theorem drivenContinuousNoise_continuous_local_flow
   choose X hX hX0 hXEq using hAll
   let Φ : drivenBoundedNoiseSpace E M → C(Icc 0 ε, E) := fun N =>
     { toFun := fun t => X N t
-      continuous_toFun := (hX N).comp_continuous continuous_subtype_val (fun t => t.property) }
+      continuous_toFun := (hX N).comp_continuous continuous_subtypeVal (fun t => t.property) }
   refine ⟨ε, hε, Φ,?_,?_,?_⟩
   · apply LipschitzWith.of_dist_le_mul
     intro N Q

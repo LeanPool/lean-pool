@@ -36,10 +36,10 @@ definition is independent of $L_C$.
 -/
 def TilingLattice (C : BandCircle) : AddSubgroup GaussianInt :=
 -- BODY
-  if C.1.1.1 = 1 then ⊤ else
+  if C.val.val.1 = 1 then ⊤ else
     AddSubgroup.closure {u | ∃ q : Fin 4 → CircleCoordinates,
-      SemiProperQuadruple q ∧ q 0 = C.1.1 ∧
-      (∀ j : Fin 3, (q j.succ).1 < C.1.1.1) ∧
+      SemiProperQuadruple q ∧ q 0 = C.val.val ∧
+      (∀ j : Fin 3, (q j.succ).1 < C.val.val.1) ∧
       ∃ j : Fin 3, u = BandVectors.1 (q j.succ) (q 0)}
 
 end ApollonianSuperharmonic

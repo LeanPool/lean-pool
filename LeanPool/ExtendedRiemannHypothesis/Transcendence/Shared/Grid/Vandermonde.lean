@@ -182,7 +182,7 @@ theorem abv_lagrange_le_exp [Fintype ι] {z : ι → K} {C h b : ℝ}
   have hcard : (Fintype.card ι - 1 : ℝ) = (univ.erase i).card := by
     rw [card_erase_of_mem (mem_univ i), card_univ,
       Nat.cast_sub (Fintype.card_pos_iff.mpr ⟨i⟩), Nat.cast_one]
-  rw [hcard, Real.exp_nat_mul, ← prod_const]
+  rw [hcard, Real.exp_natCast_mul, ← prod_const]
   have c0 := c_nonneg hsub
   apply prod_le_prod₀
   · exact fun _ _ => mul_nonneg (mul_nonneg (inv_nonneg.mpr (v.nonneg _)) c0) (by positivity)
@@ -203,7 +203,7 @@ variable [NormedField K] {z : ι → K} {h : ℝ}
 theorem small_vander (hh : 0 ≤ h) (hv : ∀ i, ‖z i‖ ≤ exp h) :
     MatSmall (n * h) (vander n z) := by
   intro i j
-  rw [vander_apply, norm_pow, Real.exp_nat_mul]
+  rw [vander_apply, norm_pow, Real.exp_natCast_mul]
   exact (pow_le_pow_left₀ (norm_nonneg _) (hv i) _).trans
     (pow_le_pow_right₀ (Real.one_le_exp hh) j.isLt.le)
 

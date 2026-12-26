@@ -265,7 +265,7 @@ theorem exists_strictMono_subseq_frozen_distribution_pairings
       (K : Set Plane) ⊆ D ∧ 0 ≤ C ∧ ∀ n,
         negSobolevNorm 2 s D (distributionFunctional (T (subseq n))) ≤ ENNReal.ofReal C := by
     intro K
-    obtain ⟨r, _, hKball⟩ := K.2.isBounded.subset_ball_lt 0 (0 : Plane)
+    obtain ⟨r, _, hKball⟩ := K.isCompact'.isBounded.subset_ball_lt 0 (0 : Plane)
     obtain ⟨k, hk⟩ := exists_nat_gt r
     have hkr : r < (k : ℝ) + 1 := by
       exact lt_trans hk (by exact_mod_cast Nat.lt_succ_self k)

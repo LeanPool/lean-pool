@@ -156,7 +156,7 @@ theorem exists_pow_mul_pow_le_exp_sq_mul_sqrt_log (c r : ℕ) :
   have hLHS : ((c ^ (c * (1 + m + S + T * (a + b))) * (1 + m + S + T + a + b) ^ (c * (1 + m + S))
       : ℕ) : ℝ) = Real.exp (((c * (1 + m + S + T * (a + b)) : ℕ) : ℝ) * Real.log c +
         ((c * (1 + m + S) : ℕ) : ℝ) * Real.log ((1 + m + S + T + a + b : ℕ) : ℝ)) := by
-    rw [Real.exp_add, Real.exp_nat_mul, Real.exp_nat_mul, Real.exp_log hc0, Real.exp_log hY0,
+    rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_natCast_mul, Real.exp_log hc0, Real.exp_log hY0,
       Nat.cast_mul, Nat.cast_pow, Nat.cast_pow]
   rw [hLHS, Real.exp_le_exp]
   push_cast

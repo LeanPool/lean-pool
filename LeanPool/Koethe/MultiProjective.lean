@@ -228,7 +228,7 @@ def segreExponent (j : Fin N → Fin 3) : Vars N →₀ ℕ :=
 @[simp] theorem segreExponent_apply (j : Fin N → Fin 3) (b : Fin N) (c : Fin 3) :
     segreExponent j (b, c) = if j b = c then 1 else 0 := by
   classical
-  simp only [segreExponent, Finsupp.finsetSum_apply]
+  simp only [segreExponent, sum_apply]
   rw [Finset.sum_eq_single b]
   · simp [Finsupp.single_apply, Prod.mk.injEq]
   · intro a _ ha

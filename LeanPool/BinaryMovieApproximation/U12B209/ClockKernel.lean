@@ -27,7 +27,7 @@ def rawClockTime (T : ℝ) (j : ℕ) (ω : Epochs) : ℝ := T*(ω.2 j:ℝ)
 
 open scoped Classical in
 theorem rawClockTime_measurable (T : ℝ) (j : ℕ) : Measurable (rawClockTime T j) :=
-  measurable_const.mul (measurable_subtype_coe.comp ((measurable_pi_apply j).comp measurable_snd))
+  measurable_const.mul (measurable_subtypeVal.comp ((measurable_pi_apply j).comp measurable_snd))
 
 open scoped Classical in
 theorem clock_strict_measurable (T : ℝ) : MeasurableSet {ω : Epochs | strictEpochs T ω} := by

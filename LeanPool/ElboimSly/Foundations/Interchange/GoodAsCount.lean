@@ -82,9 +82,9 @@ theorem exists_finset_paths (y : Fin d → ℤ) (n : ℕ) :
         exact Fin.snoc_init_self v
 
 /-- The two endpoints of an edge are adjacent. -/
-theorem latticeAdj_of_edge {e : Edge d} {u w : Fin d → ℤ} (h : e.1 = s(u, w)) :
+theorem latticeAdj_of_edge {e : Edge d} {u w : Fin d → ℤ} (h : e.val = s(u, w)) :
     LatticeAdj d u w := by
-  obtain ⟨a, b, hab, hadj⟩ := e.2
+  obtain ⟨a, b, hab, hadj⟩ := e.property
   rw [h] at hab
   rcases Sym2.eq_iff.1 hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · exact hadj

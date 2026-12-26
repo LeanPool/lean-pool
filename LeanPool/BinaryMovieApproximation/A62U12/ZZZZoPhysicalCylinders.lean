@@ -43,7 +43,7 @@ theorem clip_accepts (T a : ℝ) (ls : List (ℝ≥0 × Bool)) (ha : 0 ≤ a) (h
   induction ls generalizing a with
   | nil => rfl
   | cons d ls ih =>
-    have h : a+d.1∈Icc 0 T := ⟨add_nonneg ha d.1.2,(mesh_forward _ _).trans ht⟩
+    have h : a+d.1∈Icc 0 T := ⟨add_nonneg ha d.1.val_nonneg,(mesh_forward _ _).trans ht⟩
     change (extendMovie T _ (a+d.1)=d.2 ∧ _∈meshEvent T (a+d.1) ls) ↔ _
     simp [extendMovie,h,ih _ h.1 ht,accepts]
 variable {W : Type*} [Fintype W]

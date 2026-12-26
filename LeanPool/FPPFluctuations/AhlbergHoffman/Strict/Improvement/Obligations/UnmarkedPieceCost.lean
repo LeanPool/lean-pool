@@ -44,7 +44,7 @@ theorem unmarkedPieceCost (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f
       γ.support.length)
     (hun : ¬ IsMarkedCell g n CK z₀ ω)
     (hwin : ∀ k, i ≤ k → k ≤ j → inWindow g n CK z₀ (γ.support.getD k s₀)) :
-    μ.1 (toPlane (γ.support.getD j s₀) - toPlane (γ.support.getD i s₀)) - (n : ℝ) ^ (9 / 10 : ℝ) ≤
+    μ.val (toPlane (γ.support.getD j s₀) - toPlane (γ.support.getD i s₀)) - (n : ℝ) ^ (9 / 10 : ℝ) ≤
       segmentCost ω γ i j := by
   obtain ⟨γ', hs, hd⟩ := UnmarkedPieceCostAux.slice_exists γ i j hij hj
   have hw : ∀ v ∈ γ'.support, inWindow g n CK z₀ v := by
@@ -55,7 +55,7 @@ theorem unmarkedPieceCost (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry f
     ω) γ' (UnmarkedPieceCostAux.darts_mem_of_support g n CK z₀ γ' hw)
   have hxy : ¬ restrictedPassage ω (windowEdges g n CK z₀) (γ.support.getD i s₀) (γ.support.getD j
     s₀) <
-      ENNReal.ofReal (μ.1 (toPlane (γ.support.getD j s₀) - toPlane (γ.support.getD i s₀)) - (n : ℝ)
+      ENNReal.ofReal (μ.val (toPlane (γ.support.getD j s₀) - toPlane (γ.support.getD i s₀)) - (n : ℝ)
         ^ (9 / 10 : ℝ)) :=
     fun h => hun ⟨_, _, hwin i le_rfl hij, hwin j hij le_rfl, h⟩
   have h1 := le_trans (not_lt.1 hxy) hrest

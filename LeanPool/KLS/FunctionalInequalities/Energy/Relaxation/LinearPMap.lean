@@ -204,7 +204,7 @@ submodule `S` of its domain, then the restriction has the same closure as `T`. -
 theorem IsClosable.closure_domRestrict_eq {T : X →ₗ.[ℝ] H} (hT : T.IsClosable)
     {S : Submodule ℝ X} (hS : S ≤ T.domain)
     (hcore : ∀ f : T.domain, ∃ s : ℕ → S,
-      Tendsto (fun n ↦ ((s n : X), T ⟨s n, hS (s n).2⟩)) atTop (𝓝 ((f : X), T f))) :
+      Tendsto (fun n ↦ ((s n : X), T ⟨s n, hS (s n).property⟩)) atTop (𝓝 ((f : X), T f))) :
     (T.domRestrict S).closure = T.closure := by
   have hle : T.domRestrict S ≤ T := LinearPMap.domRestrict_le
   have hres : (T.domRestrict S).IsClosable := hT.leIsClosable hle
@@ -217,7 +217,7 @@ theorem IsClosable.closure_domRestrict_eq {T : X →ₗ.[ℝ] H} (hT : T.IsClosa
   obtain ⟨s, hs⟩ := hcore f
   rw [mem_graph_topologicalClosure_iff]
   have hmem : ∀ n, (s n : X) ∈ (T.domRestrict S).domain := fun n ↦
-    ⟨(s n).2, hS (s n).2⟩
+    ⟨(s n).property, hS (s n).property⟩
   refine ⟨fun n ↦ ⟨s n, hmem n⟩, ?_⟩
   refine hs.congr fun n ↦ ?_
   refine Prod.ext rfl ?_
@@ -231,7 +231,7 @@ theorem IsClosable.closure_domRestrict_eq_of_le {T : X →ₗ.[ℝ] H} (hT : T.I
   have h1 : T.domRestrict S ≤ T.domRestrict S' := by
     refine ⟨fun x hx ↦ ⟨hSS' hx.1, hx.2⟩, ?_⟩
     intro x y hxy
-    have hx : (x : X) ∈ S ⊓ T.domain := x.2
+    have hx : (x : X) ∈ S ⊓ T.domain := x.property
     have e1 : T.domRestrict S x = T ⟨x, hx.2⟩ :=
       LinearPMap.domRestrict_apply (x := x) (y := ⟨x, hx.2⟩) rfl
     have e2 : T.domRestrict S' y = T ⟨x, hx.2⟩ :=
@@ -328,13 +328,13 @@ end OperatorRelaxation
 of the closure, with the corresponding norm bound. -/
 theorem mem_closure_domain_of_frequently (hT : T.IsClosable) {x : X}
     (f : (ofLinearPMap T).ApproximatingSequence x) {L : NNReal}
-    (hL : ∃ᶠ n in atTop, ‖T (f.1 n)‖₊ ≤ L) :
+    (hL : ∃ᶠ n in atTop, ‖T (f.val n)‖₊ ≤ L) :
     ∃ hx : x ∈ T.closure.domain, ‖T.closure ⟨x, hx⟩‖₊ ≤ L := by
   have hG : IsClosed (T.closure.graph : Set (X × H)) := hT.closure_isClosed
-  let g : ℕ → T.domain := f.1
+  let g : ℕ → T.domain := f.val
   have hxy : ∀ n, ((g n : X), T (g n)) ∈ T.closure.graph := fun n ↦
     (LinearPMap.le_graph_of_le (T.le_closure)) (T.mem_graph (g n))
-  have hx : Tendsto (fun n ↦ (g n : X)) atTop (𝓝 x) := f.2
+  have hx : Tendsto (fun n ↦ (g n : X)) atTop (𝓝 x) := f.property
   have hL' : ∃ᶠ n in atTop, ‖T (g n)‖ ≤ (L : ℝ) := by
     refine hL.mono fun n hn ↦ ?_
     exact_mod_cast hn
@@ -353,12 +353,12 @@ theorem sequentialRelaxation_ofLinearPMap_of_notMem (hT : T.IsClosable) {x : X}
   by_contra hlt
   rw [not_le] at hlt
   obtain ⟨r, hr⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hlt
-  have hfreq : ∃ᶠ n in atTop, ‖T (f.1 n)‖₊ ≤ NNReal.sqrt r := by
+  have hfreq : ∃ᶠ n in atTop, ‖T (f.val n)‖₊ ≤ NNReal.sqrt r := by
     have := frequently_lt_of_liminf_lt (by isBoundedDefault) hr.1
     refine this.mono fun n hn ↦ ?_
-    have hn' : (‖T (f.1 n)‖₊ ^ 2 : NNReal) < r := by
+    have hn' : (‖T (f.val n)‖₊ ^ 2 : NNReal) < r := by
       have := hn
-      change ((‖T (f.1 n)‖₊ ^ 2 : NNReal) : ENNReal) < (r : ENNReal) at this
+      change ((‖T (f.val n)‖₊ ^ 2 : NNReal) : ENNReal) < (r : ENNReal) at this
       exact_mod_cast this
     have := NNReal.sqrt_le_sqrt.mpr hn'.le
     rwa [NNReal.sqrt_sq] at this
@@ -374,12 +374,12 @@ theorem sequentialRelaxation_ofLinearPMap_of_mem (hT : T.IsClosable) (x : T.clos
   by_contra hlt
   rw [not_le] at hlt
   obtain ⟨r, hr⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hlt
-  have hfreq : ∃ᶠ n in atTop, ‖T (f.1 n)‖₊ ≤ NNReal.sqrt r := by
+  have hfreq : ∃ᶠ n in atTop, ‖T (f.val n)‖₊ ≤ NNReal.sqrt r := by
     have := frequently_lt_of_liminf_lt (by isBoundedDefault) hr.1
     refine this.mono fun n hn ↦ ?_
-    have hn' : (‖T (f.1 n)‖₊ ^ 2 : NNReal) < r := by
+    have hn' : (‖T (f.val n)‖₊ ^ 2 : NNReal) < r := by
       have := hn
-      change ((‖T (f.1 n)‖₊ ^ 2 : NNReal) : ENNReal) < (r : ENNReal) at this
+      change ((‖T (f.val n)‖₊ ^ 2 : NNReal) : ENNReal) < (r : ENNReal) at this
       exact_mod_cast this
     have := NNReal.sqrt_le_sqrt.mpr hn'.le
     rwa [NNReal.sqrt_sq] at this
@@ -396,7 +396,7 @@ theorem sequentialRelaxation_ofLinearPMap_of_mem (hT : T.IsClosable) (x : T.clos
 "agreement on tests" consequence of closability. -/
 theorem sequentialRelaxation_ofLinearPMap_toAmbient (hT : T.IsClosable) (f : T.domain) :
     (ofLinearPMap T).sequentialRelaxation (f : X) = ((ofLinearPMap T).energy f : ENNReal) := by
-  have hmem : (f : X) ∈ T.closure.domain := T.le_closure.1 f.2
+  have hmem : (f : X) ∈ T.closure.domain := T.le_closure.1 f.property
   rw [sequentialRelaxation_ofLinearPMap_of_mem T hT ⟨f, hmem⟩]
   change ((‖T.closure ⟨f, hmem⟩‖₊ ^ 2 : NNReal) : ENNReal) = ((‖T f‖₊ ^ 2 : NNReal) : ENNReal)
   rw [T.le_closure.2 (x := f) (y := ⟨f, hmem⟩) rfl]
@@ -418,7 +418,7 @@ theorem normSqEnergy_of_mem
     (S : X →ₗ.[ℝ] H') (x : S.domain) :
     normSqEnergy S x = ((‖S x‖₊ ^ 2 : NNReal) : ENNReal) := by
   change (if h : (x : X) ∈ S.domain then ((‖S ⟨x, h⟩‖₊ ^ 2 : NNReal) : ENNReal) else ⊤) = _
-  rw [dite_eq_left x.2]
+  rw [dite_eq_left x.property]
 
 open Classical in
 omit [CompleteSpace H] in

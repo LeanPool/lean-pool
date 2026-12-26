@@ -164,9 +164,9 @@ theorem convexCombination_properties :
       ((1 - (p.1 : ℝ) : ℝ) : ℂ) * (h₀.toCore p.2.proj).inner p.2.snd.1 p.2.snd.2 +
         ((p.1 : ℝ) : ℂ) * (h₁.toCore p.2.proj).inner p.2.snd.1 p.2.snd.2)
     exact ((Complex.continuous_ofReal.comp
-      (continuous_const.sub (continuous_subtype_val.comp continuous_fst))).mul
+      (continuous_const.sub (continuous_subtypeVal.comp continuous_fst))).mul
         (h₀.continuous_pairing.comp continuous_snd)).add
-      ((Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)).mul
+      ((Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)).mul
         (h₁.continuous_pairing.comp continuous_snd))
   · -- Endpoint equality retains the complete original form and its certificates.
     apply hext

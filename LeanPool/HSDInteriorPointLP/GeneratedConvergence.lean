@@ -104,19 +104,19 @@ noncomputable def evenState {n : Nat} (alg : HSDGeneratedAlgorithm n) :
   | 0 => ⟨alg.w0, alg.initial_neigh⟩
   | k + 1 =>
       let e := evenState alg k
-      let o := alg.predictorStep e.1 e.2
-      let ho := alg.predictorStep_wide e.1 e.2
+      let o := alg.predictorStep e.val e.property
+      let ho := alg.predictorStep_wide e.val e.property
       ⟨alg.correctorStep o ho, alg.correctorStep_tight o ho⟩
 
 /-- The even iterate at predictor-corrector pair `k`. -/
 noncomputable def even {n : Nat} (alg : HSDGeneratedAlgorithm n) (k : Nat) :
     HSState n :=
-  (alg.evenState k).1
+  (alg.evenState k).val
 
 /-- Tight-neighborhood proof for generated even iterates. -/
 theorem even_tight {n : Nat} (alg : HSDGeneratedAlgorithm n) (k : Nat) :
     HSDNeighborhood ytmBetaTight (alg.even k) :=
-  (alg.evenState k).2
+  (alg.evenState k).property
 
 /-- The odd iterate obtained after the predictor step from `even k`. -/
 noncomputable def odd {n : Nat} (alg : HSDGeneratedAlgorithm n) (k : Nat) :

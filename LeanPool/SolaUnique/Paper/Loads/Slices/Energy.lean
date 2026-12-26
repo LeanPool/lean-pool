@@ -246,7 +246,7 @@ private theorem abs_integrals_le_sobolev {n : ℕ} [NeZero n]
     calc ‖π.compLp w.grad‖ ≤ ‖π‖ * ‖w.grad‖ := π.norm_compLp_le _
       _ ≤ ‖w.grad‖ := by simpa only [one_mul] using mul_le_mul_of_nonneg_right hπ (norm_nonneg
           w.grad)
-      _ ≤ ‖w‖ := WithLp.norm_snd_le (x := w.1)
+      _ ≤ ‖w‖ := WithLp.norm_snd_le (x := w.val)
 
 private theorem integrable_smooth_carrier {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
@@ -261,7 +261,7 @@ private theorem integrable_smooth_carrier {n : ℕ} (P : Problem)
     · exact Subset.rfl
   obtain ⟨C, hC⟩ := hΩb.isCompact_closure.bddAbove_image hφ.norm.continuousOn
   exact (integrable_const (1 : ℝ)).bdd_mul
-    (c := C) (hφ.comp continuous_subtype_val).aestronglyMeasurable
+    (c := C) (hφ.comp continuous_subtypeVal).aestronglyMeasurable
     (ae_of_all _ fun x => hC (mem_image_of_mem _ (hsub x.property))) |>.congr
       (ae_of_all _ fun _ => mul_one _)
 
@@ -327,7 +327,7 @@ private theorem slice_energy_bound {n : ℕ} [NeZero n] (P : Problem)
   have hweight :
       (∫ x : P.carrier Ω, ‖φ (x : Fin (m + 1) → ℝ)‖ ∂γ.variation) =
         ∫ y in K, G (e y) := by
-    have hF : Continuous F := hφ₀.continuous.comp continuous_subtype_val
+    have hF : Continuous F := hφ₀.continuous.comp continuous_subtypeVal
     rw [hvar, integral_withDensity_eq_integral_toReal_smul hF.eNorm.measurable
       (ae_of_all _ fun _ => by simp)]
     simp only [eNorm_eq_nnNorm, ENNReal.coe_toReal, coe_nnNorm, smul_eq_mul, Real.norm_eq_abs]
@@ -371,14 +371,14 @@ private theorem slice_mutuallySingular {n : ℕ} [NeZero n] (P : Problem)
   let ν := (hausdorffSlice Ω t).comap (Subtype.val : P.carrier Ω → Fin n → ℝ)
   let H : Set ↥(P.carrier Ω) := {x | (x : Fin n → ℝ) 0 = t}
   have hp : Measurable fun x : P.carrier Ω => (x : Fin n → ℝ) 0 :=
-    (measurable_pi_apply 0).comp measurable_subtype_coe
+    (measurable_pi_apply 0).comp measurable_subtypeVal
   have hH : MeasurableSet H := hp (measurableSet_singleton t)
   have hac : γ.totalVariation ≪ ν := by
     simpa only [VectorMeasure.ennrealToMeasure_toENNRealVectorMeasure] using
       (γ.absolutelyContinuous_ennreal_iff ν.toENNRealVectorMeasure).1
         (ν.withDensityᵥ_absolutelyContinuous (fun x : P.carrier Ω => φ₀ x))
   have hz : ν Hᶜ = 0 := by
-    let e := MeasurableEmbedding.subtype_coe (carrier_measurable P Ω)
+    let e := MeasurableEmbedding.subtypeVal (carrier_measurable P Ω)
     rw [show ν = (hausdorffSlice Ω t).comap Subtype.val from rfl, e.comap_apply,
       hausdorffSlice, Measure.restrict_apply (e.measurableSet_image.mpr hH.compl)]
     have hempty : Subtype.val '' Hᶜ ∩ ((Ω : Set (Fin n → ℝ)) ∩ {x | x 0 = t}) = ∅ := by

@@ -81,14 +81,14 @@ theorem wordChainCoefficient_split (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (d : admissibleOrders (fun p => κ p.1 p.2) D i i') (t : ℝ) (z : Vec 2) :
     planeChainCoefficient (wordChainData G letters X0 δ) κ i i' d t z =
       (if i.1 = i'.1 then
-        (if hv : i.2 = i'.2 ∧ d.1 = 2 then
-          metricFlux (G t - 1) (d.1 - 1) hv.1 (by omega) else 0) else 0) +
+        (if hv : i.2 = i'.2 ∧ d.val = 2 then
+          metricFlux (G t - 1) (d.val - 1) hv.1 (by omega) else 0) else 0) +
       (if hs : i.1.val = i'.1.val + 1 then
         slowEvalCoefficient
           (fun f z => taylorSlow (if (letters ⟨i'.1.val, by omega⟩).positive then 1 else 0)
             (letters ⟨i'.1.val, by omega⟩).slow f X0 (δ • z))
           ((letters ⟨i'.1.val, by omega⟩).edge i.2 i'.2
-            ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z else 0) := by
+            ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) t z else 0) := by
   simp [planeChainCoefficient, wordChainData, slowEvalCoefficient, metricFlux_zero]
 
 end AVRegularity.CycleWords
@@ -288,11 +288,11 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
 theorem originalCellFiber_slowFlux_expansion (F : ChartedFamily ι h D P Ctx)
     (p : P) (c : Ctx p) (v u : ι) (d : Finset.Icc 2 D)
     (ev : (Vec 2 → ℝ) → Vec 2 → ℝ) (s t : ℝ) (φ z : Vec 2)
-    (g : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) :
+    (g : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) :
     slowEvalCoefficient ev (F.cellFiber s φ p c v u d) t z g =
-      ∑ γ : F.Γ v u, if d.1 ≤ (F.identity v u γ).maxOrder then
-        ∑ w : DerivativeWord2 (d.1 - 1), ∑ k : Fin 2,
-          ev (fun X => F.flux p c v u γ d.1 w (s * t) X (z + φ) k) z •
+      ∑ γ : F.Γ v u, if d.val ≤ (F.identity v u γ).maxOrder then
+        ∑ w : DerivativeWord2 (d.val - 1), ∑ k : Fin 2,
+          ev (fun X => F.flux p c v u γ d.val w (s * t) X (z + φ) k) z •
             Weighted.fluxCoordinateInjection k (F.identity v u γ).map (g w)
       else 0 := by
   classical
@@ -318,7 +318,7 @@ namespace AVRegularity.CycleWords
 theorem pulseVelocity_eq_shear_sum {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (t : ℝ) (y : Vec 2) (j : Fin 2) :
     streamVel (ocPulseStream α q Λ ζ m) t y j =
-      ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t * ocShearVel α q Λ m k.1 y j := by
+      ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t * ocShearVel α q Λ m k.val y j := by
   classical
   by_cases ha : ∃ k : ℤ, Odd k ∧ ocPulse α q Λ ζ m k t ≠ 0
   · obtain ⟨k, hk, hp⟩ := ha
@@ -327,9 +327,9 @@ theorem pulseVelocity_eq_shear_sum {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     symm
     apply tsum_eq_single (⟨k, hk⟩ : {k : ℤ // Odd k})
     intro l hl
-    have hz : ocPulse α q Λ ζ m l.1 t = 0 := by
+    have hz : ocPulse α q Λ ζ m l.val t = 0 := by
       by_contra hne
-      exact hl (Subtype.ext (CycleReference.odd_pulse_support_unique hΛ hζ l.2 hk hne hp))
+      exact hl (Subtype.ext (CycleReference.odd_pulse_support_unique hΛ hζ l.property hk hne hp))
     rw [hz, zero_mul]
   · have hp : ∀ k : ℤ, Odd k → ocPulse α q Λ ζ m k t = 0 := by
       intro k hk
@@ -337,9 +337,9 @@ theorem pulseVelocity_eq_shear_sum {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
       exact ha ⟨k, hk, hne⟩
     rw [CycleReference.pulseStreamVel_eq_zero_of_quiet hp y]
     have hz : (fun k : {k : ℤ // Odd k} =>
-        ocPulse α q Λ ζ m k.1 t * ocShearVel α q Λ m k.1 y j) = (fun _ => 0) := by
+        ocPulse α q Λ ζ m k.val t * ocShearVel α q Λ m k.val y j) = (fun _ => 0) := by
       funext k
-      rw [hp k.1 k.2, zero_mul]
+      rw [hp k.val k.property, zero_mul]
     rw [hz, tsum_zero]
     rfl
 
@@ -363,9 +363,10 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 def wordChainJetArray (κ : Fin (N + 1) → ι → ℕ)
     (U : ∀ p : Fin (N + 1) × ι, PlaneHk Set.univ (κ p.1 p.2 + 1) (h p.2))
     (i i' : Fin (N + 1) × ι) (d : admissibleOrders (fun p => κ p.1 p.2) D i i')
-    (z : Vec 2) : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i'.2) :=
+    (z : Vec 2) : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i'.2) :=
   WithLp.toLp 2 fun word => (U i').toFunction.jet
-    ⟨⟨d.1 - 1, by have hd := (Finset.mem_filter.mp d.2).2; dsimp only at hd; omega⟩, word⟩ z
+    ⟨⟨d.val - 1, by have hd := (Finset.mem_filter.mp d.property).2; dsimp only at hd; omega⟩,
+      word⟩ z
 
 /-- The total raw flux of the chain from the current metric and previous letter. -/
 def wordChainRawFlux (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
@@ -388,7 +389,7 @@ def wordChainPreviousFlux (letters : Fin N → CycleLetter ι h D) (X0 : Vec 2) 
         (fun f z => taylorSlow (if (letters ⟨i'.1.val, by omega⟩).positive then 1 else 0)
           (letters ⟨i'.1.val, by omega⟩).slow f X0 (δ • z))
         ((letters ⟨i'.1.val, by omega⟩).edge i.2 i'.2
-          ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z else 0)
+          ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) t z else 0)
       (wordChainJetArray κ U i i' d z)
 
 omit [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
@@ -416,8 +417,8 @@ theorem wordChainRawFlux_split (hD : 2 ≤ D)
   let A (i' : Fin (N + 1) × ι)
       (d : admissibleOrders (fun p => κ p.1 p.2) D i i') :=
     (if i.1 = i'.1 then
-      (if hv : i.2 = i'.2 ∧ d.1 = 2 then
-        metricFlux (G t - 1) (d.1 - 1) hv.1 (by omega) else 0) else 0)
+      (if hv : i.2 = i'.2 ∧ d.val = 2 then
+        metricFlux (G t - 1) (d.val - 1) hv.1 (by omega) else 0) else 0)
       (wordChainJetArray κ U i i' d z)
   have hs : wordChainRawFlux G letters X0 δ κ U i t z =
       (∑ i', ∑ d, A i' d) + wordChainPreviousFlux letters X0 δ κ U i t z := by
@@ -435,7 +436,7 @@ theorem wordChainRawFlux_split (hD : 2 ≤ D)
       intro k
       simp [A, d2, metricFlux, wordChainJetArray]
     · intro d _ hne
-      have hd : d.1 ≠ 2 := fun he => hne (Subtype.ext he)
+      have hd : d.val ≠ 2 := fun he => hne (Subtype.ext he)
       simp [A, hd]
     · intro hn
       exact False.elim (hn (Finset.mem_univ d2))

@@ -978,7 +978,7 @@ theorem conj_assoc_symm_tmul (T : E ⊗[𝕜] (F ⊗[𝕜] G) →ₗ[𝕜] E ⊗
     (TensorProduct.assoc 𝕜 E F G).symm.conj T ((x ⊗ₜ[𝕜] y) ⊗ₜ[𝕜] z) =
       (TensorProduct.assoc 𝕜 E F G).symm (T (x ⊗ₜ[𝕜] (y ⊗ₜ[𝕜] z))) := by
   rw [LinearEquiv.conj_apply, LinearEquiv.symm_symm]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.assoc_tmul]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, TensorProduct.assoc_tmul]
 
 /-- `restrictRight` over the composite factor `F ⊗ G` factors as iterated `restrictRight`s after
 re-association: pairing out the `bF j ⊗ bG k` slot equals pairing out `bG k` then `bF j`. -/
@@ -1147,7 +1147,7 @@ theorem partialTraceLeft_assoc_conj_map (bE : OrthonormalBasis ιE 𝕜 E)
     TensorProduct.sum_tmul]
   refine Finset.sum_congr rfl fun e _ ↦ ?_
   rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply]
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [TensorProduct.assoc_symm_tmul, TensorProduct.map_tmul, restrictLeft_assoc_tmul]
 
 /-- The `LinearMap`-level form of the *forward* associator-conjugation `assocIsometry`: conjugating
@@ -1212,7 +1212,7 @@ theorem assocIsometry_symm_conjStarAlgEquiv_mapL_mapL [FiniteDimensional 𝕜 E]
   rw [assocIsometry_symm_conjStarAlgEquiv_toLinearMap, LinearEquiv.conj_apply]
   simp only [TensorProduct.toLinearMap_mapL]
   refine TensorProduct.ext_threefold fun x y z => ?_
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_symm,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_symm,
     TensorProduct.assoc_tmul, TensorProduct.map_tmul, TensorProduct.assoc_symm_tmul]
 
 /-- **The associator conjugation is additive.** `conjStarAlgEquiv (X + Y) = conjStarAlgEquiv X +

@@ -37,7 +37,7 @@ private lemma select {E : Type} [AddCommGroup E] [Module K E]
       (∀ e : E, (∀ i, l (x i) e = 0) → ∀ z, l z e = 0) := by
   obtain ⟨s, hsub, hspan, hind⟩ := exists_linearIndependent K (Set.range l)
   let := hind.finite
-  choose x hx using fun i : s ↦ hsub i.2
+  choose x hx using fun i : s ↦ hsub i.property
   refine ⟨s, Fintype.ofFinite _, x, ?_, ?_⟩
   · intro u
     obtain ⟨f, hf⟩ := Fields.exists_linearMap hind u
@@ -65,7 +65,7 @@ private lemma of_not_first [CharZero K] [FiniteDimensional K (Derivation k K K)]
   have mem (D : Derivation k K K) : D ∈ Q ↔ ∀ j, D (y j) = 0 :=
     LinearMap.mem_ker.trans funext_iff
   have hp : P < Q := by
-    refine lt_of_le_of_ne (fun D hD ↦ (mem D).mpr fun j ↦ (y j).2 ⟨D, hD⟩) (fun eq ↦ h ?_)
+    refine lt_of_le_of_ne (fun D hD ↦ (mem D).mpr fun j ↦ (y j).property ⟨D, hD⟩) (fun eq ↦ h ?_)
     refine ⟨J, inferInstance, fun j ↦ y j, ?_, ?_⟩
     · exact FieldDerivation.algebraicIndependent_iff_deriv.mpr hy
     · exact fun D ↦ (iff_of_eq (congrArg (D ∈ ·) eq)).trans (mem D)
@@ -141,7 +141,7 @@ private lemma clear {I : Type} [Fintype I] (x : I → K) (d : ℕ) (v : Absolute
   refine ⟨∏ i, y i ^ d, ?_, ?_, ?_⟩
   · simp only [map_prod, map_pow, hy]
     exact Finset.prod_pos fun _ _ ↦ pow_pos (lt_of_lt_of_le zero_lt_one (le_max_right _ _)) _
-  · simp only [map_prod, map_pow, hy, Finset.mul_sum, Real.exp_sum, Real.exp_nat_mul]
+  · simp only [map_prod, map_pow, hy, Finset.mul_sum, Real.exp_sum, Real.exp_natCast_mul]
     apply Finset.prod_le_prod₀
     · exact fun _ _ ↦ pow_nonneg (le_trans zero_le_one (le_max_right _ _)) _
     intro i _
@@ -198,7 +198,7 @@ public lemma first (hP : Involutive P) (p : AdelicMetric G P)
     filter_upwards [hp] with v hv a ha
     let w := G.abs v
     obtain ⟨q, hq, hqexp, hqf⟩ := clear x d w
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     suffices w (q⁻¹ ^ N * t a) ≤ 1 by
       rw [map_mul, map_pow, map_inv₀, inv_pow, inv_mul_le_iff₀ (pow_pos hq _), mul_one] at this
       exact this.trans (pow_le_pow_left₀ hq.le hqexp _)

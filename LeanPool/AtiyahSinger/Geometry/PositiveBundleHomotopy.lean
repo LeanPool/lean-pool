@@ -96,7 +96,7 @@ theorem exists_positiveBundle_properHomotopy
         (⟨z.2.proj, A z.2.proj z.2.snd⟩ : TotalSpace F V))).mp
           (hA.comp continuous_snd).continuousAt).2
     have ht : ContinuousAt (fun z : I × TotalSpace F V ↦ (z.1 : ℝ)) p :=
-      (continuous_subtype_val.comp continuous_fst).continuousAt
+      (continuous_subtypeVal.comp continuous_fst).continuousAt
     apply ((((continuousAt_const (y := (1 : ℝ))).sub ht).smul hv).add
       (ht.smul hw)).congr_of_eventuallyEq
     filter_upwards [hb.continuousAt
@@ -127,7 +127,7 @@ theorem exists_positiveBundle_properHomotopy
       have heinv : Continuous (fun q : I × U ↦
           (⟨q.2.val, (eLin q.2).symm v⟩ : TotalSpace F V)) := by
         have hc := e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-          ((continuous_subtype_val.comp continuous_snd).prodMk (continuous_const (y := v)))
+          ((continuous_subtypeVal.comp continuous_snd).prodMk (continuous_const (y := v)))
           (fun q : I × U ↦ e.mem_target.mpr q.2.property)
         exact hc.congr (fun q ↦ (hpoint q.2 v).symm)
       have hf := hJ.comp (continuous_fst.prodMk heinv)
@@ -146,16 +146,16 @@ theorem exists_positiveBundle_properHomotopy
       rw [continuousOn_iff_continuous_domRestrict]
       let base (p : W) : I × U := (p.val.1, ⟨p.val.2.proj, p.property⟩)
       have hbase : Continuous base :=
-        (continuous_fst.comp continuous_subtype_val).prodMk
-          ((hb.comp continuous_subtype_val).subtype_mk _)
+        (continuous_fst.comp continuous_subtypeVal).prodMk
+          ((hb.comp continuous_subtypeVal).subtype_mk _)
       have hcoords : Continuous (fun p : W ↦ (e p.val.2).2) :=
         continuous_snd.comp (e.toOpenPartialHomeomorph.continuousOn.comp_continuous
-          (continuous_snd.comp continuous_subtype_val)
+          (continuous_snd.comp continuous_subtypeVal)
           (fun p : W ↦ e.mem_source.mpr p.property))
       have hvalues : Continuous (fun p : W ↦ (B (base p)).symm (e p.val.2).2) :=
         (hBi.comp hbase).clm_apply hcoords
       have hc := e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-        ((hb.comp continuous_subtype_val).prodMk hvalues)
+        ((hb.comp continuous_subtypeVal).prodMk hvalues)
         (fun p : W ↦ e.mem_target.mpr p.property)
       apply hc.congr
       intro p

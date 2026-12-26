@@ -35,13 +35,13 @@ theorem native_grid_measure {X : Type*} [Finite X] [MeasurableSpace X] [Measurab
   classical
   let := Fintype.ofFinite X
   rw [translated_native P stat b (-L) W,
-    Measure.map_map (gridFromMovie_meas hh W0) ((readWindow_meas ..).comp measurable_subtype_coe)]
+    Measure.map_map (gridFromMovie_meas hh W0) ((readWindow_meas ..).comp measurable_subtypeVal)]
   have E : gridFromMovie hh W0 ∘ (readWindow b 0 W ∘ (Subtype.val : RegularPath X→(ℝ→X)))=
       (takeFrames ⌊W/h⌋₊ ∘ nativeTape b h) ∘ Subtype.val := by
     funext f i
     change b (f.val ((i.val:ℝ)*h+0))=b (f.val ((i.val:ℝ)*h))
     rw [add_zero]
-  rw [E,←Measure.map_map ((takeFrames_meas _).comp (nativeTape_meas b h)) measurable_subtype_coe,
+  rw [E,←Measure.map_map ((takeFrames_meas _).comp (nativeTape_meas b h)) measurable_subtypeVal,
     ←Measure.map_map (takeFrames_meas _) (nativeTape_meas b h)]
 
 open Classical Set MeasureTheory A62U12.Ideal A62U12.Path A62U12.Family U12B136 U12B139 U12B145 in
@@ -121,7 +121,7 @@ theorem quadratic_native_price (k c hc u v z) (hu : 0 < u) (hv : u < v)
   have stat : ∀ d,P.map (timeShift d)=P := by rw [uniq P pl];exact st
   rw [ideal_grid_measure k c hc L W0 hh,native_grid_measure b P stat L W0 hh] at tv
   let _ : IsProbabilityMeasure (P.map Subtype.val) :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr prob
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr prob
   have contrast : 16*(ε+2*ε)≤G*s := by
     change _≤G*(64*ε/G)
     rw [show G*(64*ε/G)=64*ε by field_simp]

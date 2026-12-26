@@ -89,12 +89,12 @@ theorem continuous_mk : Continuous
 theorem continuousOn_qq : ContinuousOn (qq a b c) {z | Ok a b c z} := by
   rw [continuousOn_iff_continuous_domRestrict]
   have : ({z | Ok a b c z}.domRestrict (qq a b c)) =
-      fun z ↦ Quot.mk _ ⟨_, mem_base z.2⟩ := by
+      fun z ↦ Quot.mk _ ⟨_, mem_base z.property⟩ := by
     funext z
-    exact qq_of_ok z.2
+    exact qq_of_ok z.property
   rw [this]
   refine continuous_mk.comp (Continuous.subtype_mk ?_ _)
-  exact OnePoint.continuous_coe.comp (continuous_pl.comp continuous_subtype_val)
+  exact OnePoint.continuous_coe.comp (continuous_pl.comp continuous_subtypeVal)
 
 /-! ### The invariant -/
 
@@ -162,7 +162,7 @@ theorem keyPl_of_notMem {x : EuclideanPlane}
   exact h i hi h'
 
 theorem keyS_glue {p q : modelBase (2 * a + b + c)} (h : ModelGlue a b (2 * a + b + c) p q) :
-    keyS a b c p.1 = keyS a b c q.1 := by
+    keyS a b c p.val = keyS a b c q.val := by
   have hmir : ∀ u : EuclideanPlane, ‖modelMirror u‖ = ‖u‖ := fun u ↦ by
     have h₁ : ‖modelMirror u‖ ^ 2 = ‖u‖ ^ 2 := by
       rw [norm_sq, norm_sq]
@@ -195,7 +195,7 @@ theorem keyS_glue {p q : modelBase (2 * a + b + c)} (h : ModelGlue a b (2 * a + 
 
 /-- The invariant of a point of the model. -/
 noncomputable def keyM : SurfaceModel a b c → Option ((ℕ × ℝ) ⊕ EuclideanPlane) :=
-  Quot.lift (fun p ↦ keyS a b c p.1) fun _ _ h ↦ keyS_glue h
+  Quot.lift (fun p ↦ keyS a b c p.val) fun _ _ h ↦ keyS_glue h
 
 theorem keyM_qq {z : ℝ × ℝ} (h : Ok a b c z) :
     keyM (qq a b c z) = some (keyPl a b c (pl z)) := by

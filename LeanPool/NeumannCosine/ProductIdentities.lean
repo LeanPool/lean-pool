@@ -181,19 +181,19 @@ theorem two_cosines_two_sines (L : ℝ) (hL : 0 < L) (u v : ℕ → ℝ)
           Real.sin ((k : ℝ) * Real.pi * x / L) =
       L / 8 *
         ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = (n : ℤ) - k},
-            u p.1.1 * v p.1.2) +
+            u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -((n : ℤ) - k)},
-            u p.1.1 * v p.1.2) +
+            u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = (n : ℤ) - k},
-            u p.1.1 * v p.1.2) +
+            u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = -((n : ℤ) - k)},
-            u p.1.1 * v p.1.2) -
+            u p.val.1 * v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = (n : ℤ) + k},
-            u p.1.1 * v p.1.2) -
+            u p.val.1 * v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -((n : ℤ) + k)},
-            u p.1.1 * v p.1.2) -
+            u p.val.1 * v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = (n : ℤ) + k},
-            u p.1.1 * v p.1.2)) :=
+            u p.val.1 * v p.val.2)) :=
   two_cosines_two_sines_of_kernel L u v hu hv n k hn hk
     (kernel_cos_cos_sin_sin L hL n k)
 
@@ -204,10 +204,10 @@ theorem cos_cos_cos (L : ℝ) (hL : 0 < L) (u v : ℕ → ℝ)
         (∑' i : ℕ, u i * Real.cos ((i : ℝ) * Real.pi * x / L)) *
           (∑' j : ℕ, v j * Real.cos ((j : ℝ) * Real.pi * x / L)) *
           Real.cos ((k : ℝ) * Real.pi * x / L) =
-      L / 4 * ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = k}, u p.1.1 * v p.1.2) +
+      L / 4 * ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = k}, u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -(k : ℤ)},
-            u p.1.1 * v p.1.2) +
-          (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = k}, u p.1.1 * v p.1.2)) +
+            u p.val.1 * v p.val.2) +
+          (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = k}, u p.val.1 * v p.val.2)) +
         L / 4 * (if k = 0 then u 0 * v 0 else 0) :=
   cos_cos_cos_of_kernel L u v hu hv k (kernel_cos_cos_cos L hL k)
 
@@ -222,19 +222,19 @@ theorem cos_cos_cos_cos (L : ℝ) (hL : 0 < L) (u v w : ℕ → ℝ)
           Real.cos ((k : ℝ) * Real.pi * x / L) =
       L / 8 *
         ((∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 + t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 - t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 - t.2.2 = -(k : ℤ)},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 + t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 + t.2.2 = -(k : ℤ)},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 - t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 - t.2.2 = -(k : ℤ)},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2)) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2)) +
         L / 8 * (if k = 0 then u 0 * v 0 * w 0 else 0) :=
   cos_cos_cos_cos_of_kernel L u v w hu hv hw k (kernel_cos_cos_cos_cos L hL k)
 
@@ -261,19 +261,19 @@ theorem two_cosines_two_sines_lp (L : ℝ) (hL : 0 < L)
           Real.sin ((k : ℝ) * Real.pi * x / L) =
       L / 8 *
         ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = (n : ℤ) - k},
-            u p.1.1 * v p.1.2) +
+            u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -((n : ℤ) - k)},
-            u p.1.1 * v p.1.2) +
+            u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = (n : ℤ) - k},
-            u p.1.1 * v p.1.2) +
+            u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = -((n : ℤ) - k)},
-            u p.1.1 * v p.1.2) -
+            u p.val.1 * v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = (n : ℤ) + k},
-            u p.1.1 * v p.1.2) -
+            u p.val.1 * v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -((n : ℤ) + k)},
-            u p.1.1 * v p.1.2) -
+            u p.val.1 * v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = (n : ℤ) + k},
-            u p.1.1 * v p.1.2)) :=
+            u p.val.1 * v p.val.2)) :=
   two_cosines_two_sines L hL u v (summable_norm_of_lp_one u)
     (summable_norm_of_lp_one v) n k hn hk
 
@@ -284,10 +284,10 @@ theorem cos_cos_cos_lp (L : ℝ) (hL : 0 < L) (u v : lp (fun _ : ℕ => ℝ) 1)
         (∑' i : ℕ, u i * Real.cos ((i : ℝ) * Real.pi * x / L)) *
           (∑' j : ℕ, v j * Real.cos ((j : ℝ) * Real.pi * x / L)) *
           Real.cos ((k : ℝ) * Real.pi * x / L) =
-      L / 4 * ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = k}, u p.1.1 * v p.1.2) +
+      L / 4 * ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = k}, u p.val.1 * v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -(k : ℤ)},
-            u p.1.1 * v p.1.2) +
-          (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = k}, u p.1.1 * v p.1.2)) +
+            u p.val.1 * v p.val.2) +
+          (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = k}, u p.val.1 * v p.val.2)) +
         L / 4 * (if k = 0 then u 0 * v 0 else 0) :=
   cos_cos_cos L hL u v (summable_norm_of_lp_one u) (summable_norm_of_lp_one v) k
 
@@ -301,19 +301,19 @@ theorem cos_cos_cos_cos_lp (L : ℝ) (hL : 0 < L)
           Real.cos ((k : ℝ) * Real.pi * x / L) =
       L / 8 *
         ((∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 + t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 - t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 - t.2.2 = -(k : ℤ)},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 + t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 + t.2.2 = -(k : ℤ)},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 - t.2.2 = k},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 - t.2.2 = -(k : ℤ)},
-            u t.1.1 * v t.1.2.1 * w t.1.2.2)) +
+            u t.val.1 * v t.val.2.1 * w t.val.2.2)) +
         L / 8 * (if k = 0 then u 0 * v 0 * w 0 else 0) :=
   cos_cos_cos_cos L hL u v w (summable_norm_of_lp_one u)
     (summable_norm_of_lp_one v) (summable_norm_of_lp_one w) k

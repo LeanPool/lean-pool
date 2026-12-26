@@ -60,17 +60,17 @@ theorem fluxTermOf_raw (t : ℝ) (ht : t ∈ Set.Icc a b) (i j : ι) (α : Γ i 
     (d : ↥(Finset.Icc 2 D)) (Y : TorusHk (k + D - 1) (G i j α)) :
     (P.fluxTermOf t ht i j α d Y).toFunction.jet (valueIndex2 k)
         =ᵐ[volume.restrict AVenhance.unitCube]
-      fun x => P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        Y.toFunction.jet ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
-  have hd := Finset.mem_Icc.1 d.2
-  have hr : d.1 - 1 = (d.1 - 2) + 1 := by omega
-  have hlow : k + ((d.1 - 2) + 1) ≤ k + D - 1 := by omega
+      fun x => P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        Y.toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
+  have hd := Finset.mem_Icc.1 d.property
+  have hr : d.val - 1 = (d.val - 2) + 1 := by omega
+  have hlow : k + ((d.val - 2) + 1) ≤ k + D - 1 := by omega
   have hb := torusKernelFluxTerm_base_ae hr ρ P.radius_pos a b (P.B i j α d)
     (P.hB_fin i j α d) t ht (P.hB_smooth i j α d t ht) (P.hB_per i j α d t ht)
     (truncateTorusHk hlow Y)
-  have hj : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ word : DerivativeWord2 (d.1 - 1),
-      (truncateTorusHk hlow Y).toFunction.jet ⟨⟨d.1 - 1, by omega⟩, word⟩ x =
-      Y.toFunction.jet ⟨⟨d.1 - 1, by omega⟩, word⟩ x := by
+  have hj : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ word : DerivativeWord2 (d.val - 1),
+      (truncateTorusHk hlow Y).toFunction.jet ⟨⟨d.val - 1, by omega⟩, word⟩ x =
+      Y.toFunction.jet ⟨⟨d.val - 1, by omega⟩, word⟩ x := by
     apply ae_all_iff.mpr
     intro word
     exact truncateTorusHk_toFunction_jet_ae hlow Y _
@@ -105,20 +105,20 @@ theorem liftForcing_raw_ae (y : ∀ i j (α : Γ i j), ℝ → TorusHk (k + D - 
   have hterm : ∀ (j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)),
       (P.fluxTermOf t ht i j α d (y i j α t - P.higherInput w i j α t)).toFunction.jet
           (valueIndex2 k) =ᵐ[volume.restrict AVenhance.unitCube]
-        fun x => P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        fun x => P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (y i j α t).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) -
-          P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) -
+          P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             (P.higherInput w i j α t).toFunction.jet
-              ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
+              ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
     intro j α d
-    have hj : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ word : DerivativeWord2 (d.1 - 1),
+    have hj : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ word : DerivativeWord2 (d.val - 1),
         (y i j α t - P.higherInput w i j α t).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x =
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x =
           (y i j α t).toFunction.jet
-              ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x -
+              ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x -
             (P.higherInput w i j α t).toFunction.jet
-              ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x := by
+              ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x := by
       apply ae_all_iff.mpr
       intro word
       exact torusJet_sub_ae' _ _ _
@@ -131,12 +131,12 @@ theorem liftForcing_raw_ae (y : ∀ i j (α : Γ i j), ℝ → TorusHk (k + D - 
   have hsum := torusJet_sum_ae_of_eq (K := k) (fun j : ι => ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
       P.fluxTermOf t ht i j α d (y i j α t - P.higherInput w i j α t)) (valueIndex2 k)
     (fun j x => ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-      (P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      (P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (y i j α t).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) -
-        P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) -
+        P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (P.higherInput w i j α t).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x)))
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x)))
     (fun j => by
       apply torusJet_sum_ae_of_eq
       intro α
@@ -271,12 +271,12 @@ omit [DecidableEq ι] in
 theorem fluxTermOf_time_stronglyMeasurable (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D))
     (Yt : Set.Icc a b → TorusHk (k + D - 1) (G i j α)) (hY : StronglyMeasurable Yt) :
     StronglyMeasurable (fun t : Set.Icc a b => P.fluxTermOf t t.property i j α d (Yt t)) := by
-  have hlow : k + ((d.1 - 2) + 1) ≤ k + D - 1 := by
-    have := Finset.mem_Icc.1 d.2
+  have hlow : k + ((d.val - 2) + 1) ≤ k + D - 1 := by
+    have := Finset.mem_Icc.1 d.property
     omega
   have hY' := (truncateTorusHk (E := G i j α) hlow).continuous.comp_stronglyMeasurable hY
   exact torusKernelFluxTerm_time_stronglyMeasurable
-    (by have := Finset.mem_Icc.1 d.2; omega) ρ P.radius_pos a b
+    (by have := Finset.mem_Icc.1 d.property; omega) ρ P.radius_pos a b
     (P.B i j α d) (P.hB_fin i j α d) (P.hB_meas i j α d)
     (P.hB_smooth i j α d) (P.hB_per i j α d) _ hY'
 
@@ -286,9 +286,9 @@ constant independent of the time. -/
 theorem fluxTermOf_norm_le (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (t : ℝ) (ht : t ∈ Set.Icc a b) (Y : TorusHk (k + D - 1) (G i j α)),
       ‖P.fluxTermOf t ht i j α d Y‖ ≤ C * ‖Y‖ := by
-  have hd := Finset.mem_Icc.1 d.2
-  have hr : d.1 - 1 = (d.1 - 2) + 1 := by omega
-  have hlow : k + ((d.1 - 2) + 1) ≤ k + D - 1 := by omega
+  have hd := Finset.mem_Icc.1 d.property
+  have hr : d.val - 1 = (d.val - 2) + 1 := by omega
+  have hlow : k + ((d.val - 2) + 1) ≤ k + D - 1 := by omega
   have hwmin := factorialWeightMin_pos ρ P.radius_pos (K := k)
   have hwmax : 0 ≤ factorialWeightMax ρ k :=
     (factorialWeight_nonneg ρ 0).trans (factorialWeight_le_max ρ (0 : Fin (k + 1)))
@@ -299,11 +299,11 @@ theorem fluxTermOf_norm_le (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
   set Z := truncateTorusHk hlow Y with hZ
   have hZn : ‖Z‖ ≤ ‖truncateTorusHk (E := G i j α) hlow‖ * ‖Y‖ :=
     (truncateTorusHk (E := G i j α) hlow).le_opNorm Y
-  have hder : derivFactorialNormSq (d.1 - 2 + 1) ρ Z.val ≤
+  have hder : derivFactorialNormSq (d.val - 2 + 1) ρ Z.val ≤
       1 ^ 2 * 1 ^ 2 * (factorialWeightMax ρ k * ‖Z‖ ^ 2) := by
     rw [one_pow, one_mul, one_mul]
     exact derivFactorialNormSq_le_jetNormSq ρ Z.val
-  have hfl := torusKernelFluxTerm_factorialNorm_le (m := d.1 - 2) (r := d.1 - 1) hr ρ
+  have hfl := torusKernelFluxTerm_factorialNorm_le (m := d.val - 2) (r := d.val - 1) hr ρ
     P.radius_pos a b (P.B i j α d) (P.hB_fin i j α d) t ht (P.hB_smooth i j α d t ht)
     (P.hB_per i j α d t ht) Z 1 zero_le_one 1 zero_le_one (factorialWeightMax ρ k * ‖Z‖ ^ 2)
     (mul_nonneg hwmax (sq_nonneg _)) hder
@@ -341,7 +341,7 @@ theorem fluxTermOf_clamped_aestronglyMeasurable (i j : ι) (α : Γ i j) (d : �
   let mk : ℝ → TorusHk (k + D - 1) (G i j α) := AEStronglyMeasurable.mk Yt hY
   have hmk : StronglyMeasurable mk := hY.stronglyMeasurable_mk
   have hsub : StronglyMeasurable (fun s : Set.Icc a b => mk (s : ℝ)) :=
-    hmk.comp_measurable measurable_subtype_coe
+    hmk.comp_measurable measurable_subtypeVal
   have hH := P.fluxTermOf_time_stronglyMeasurable i j α d (fun s : Set.Icc a b => mk (s : ℝ)) hsub
   have hFm : StronglyMeasurable (fun t : ℝ =>
       P.fluxTermOf (Set.projIcc a b P.htime t) (Set.projIcc a b P.htime t).property i j α d
@@ -572,7 +572,7 @@ theorem pfc_fluxTerm_bound
     (r : ℝ) (hr : 0 < r) (hrρ : r ≤ ρ)
     (hCid : ∀ i j (α : Γ i j), P.C i j α = ContinuousLinearMap.id ℝ ℝ)
     (hSop : ∀ i j (α : Γ i j), P.S i j α = (isoPairedKernel r n).op φ₀ hφ)
-    (n0 : ℕ) (hzero : ∀ i j (α : Γ i j) (d : ↥(Finset.Icc 2 D)), n0 < d.1 →
+    (n0 : ℕ) (hzero : ∀ i j (α : Γ i j) (d : ↥(Finset.Icc 2 D)), n0 < d.val →
       coefficientSeminorm ρ k a b (P.B i j α d) = 0)
     {Lw : ℕ} (hLw : k + L + n0 ≤ Lw + 2)
     (t : ℝ) (ht : t ∈ Set.Icc a b)
@@ -585,47 +585,48 @@ theorem pfc_fluxTerm_bound
     Real.sqrt (factorialNormSq ρ
         (P.fluxTermOf t ht i j α d (y i j α t - P.higherInput w i j α t)).val) ≤
       (r / ρ) ^ L * ((coefficientSeminorm ρ k a b (P.B i j α d)).toReal *
-        (pfcChat hc hd hnonneg hmass hsupp hφ n L hL k (d.1 - 2) / r ^ (d.1 - 2)) *
+        (pfcChat hc hd hnonneg hmass hsupp hφ n L hL k (d.val - 2) / r ^ (d.val - 2)) *
         ‖P.C i j α‖ * Real.sqrt (gradFactorialNormSq ρ (W j).val)) := by
   have hρ : 0 < ρ := P.radius_pos
-  have hdm := Finset.mem_Icc.1 d.2
+  have hdm := Finset.mem_Icc.1 d.property
   have hG0 : 0 ≤ gradFactorialNormSq ρ (W j).val := by
     unfold gradFactorialNormSq
     exact Finset.sum_nonneg fun _ _ => mul_nonneg (factorialWeight_nonneg ρ _)
       (Finset.sum_nonneg fun _ _ => sq_nonneg _)
   have hQ0 : 0 ≤ (r / ρ) ^ L := by positivity
-  by_cases hdn : d.1 ≤ n0
+  by_cases hdn : d.val ≤ n0
   · have hCn : ‖P.C i j α‖ = 1 := by rw [hCid]; exact ContinuousLinearMap.norm_id
-    have hord : k + (d.1 - 2 + 1) ≤ k + D - 1 := by omega
+    have hord : k + (d.val - 2 + 1) ≤ k + D - 1 := by omega
     have hv : (y i j α t - P.higherInput w i j α t).val (valueIndex2 (k + D - 1)) =
         (w j t).val (valueIndex2 (k + 1)) -
           (isoPairedKernel r n).op φ₀ hφ t ((w j t).val (valueIndex2 (k + 1))) := by
       change (y i j α t).val (valueIndex2 (k + D - 1)) -
         (P.higherInput w i j α t).val (valueIndex2 (k + D - 1)) = _
       rw [P.higherInput_of_mem w i j α t ht, P.lift_value, hSop, hCid, pfc_compLp_id, hyv]
-    have hterm := pfc_term_sq hc hd hnonneg hmass hsupp hφ n L hL k (d.1 - 2) (Lw := Lw)
+    have hterm := pfc_term_sq hc hd hnonneg hmass hsupp hφ n L hL k (d.val - 2) (Lw := Lw)
       (by omega) r ρ hr hrρ t (W j)
       (truncateTorusHk hord (y i j α t - P.higherInput w i j α t))
       (by
         change (y i j α t - P.higherInput w i j α t).val (valueIndex2 (k + D - 1)) = _
         rw [hv, hWv j])
     unfold TorusKernelOperator.fluxTermOf
-    have hmain := torusKernelFluxTerm_factorialNorm_le (m := d.1 - 2) (r := d.1 - 1)
+    have hmain := torusKernelFluxTerm_factorialNorm_le (m := d.val - 2) (r := d.val - 1)
       (by omega) ρ P.radius_pos a b (P.B i j α d) (P.hB_fin i j α d) t ht
       (P.hB_smooth i j α d t ht) (P.hB_per i j α d t ht)
       (truncateTorusHk hord (y i j α t - P.higherInput w i j α t))
       ((r / ρ) ^ L) hQ0
-      (pfcChat hc hd hnonneg hmass hsupp hφ n L hL k (d.1 - 2) / r ^ (d.1 - 2))
+      (pfcChat hc hd hnonneg hmass hsupp hφ n L hL k (d.val - 2) / r ^ (d.val - 2))
       (div_nonneg (pfcChat_nonneg hc hd hnonneg hmass hsupp hφ n L hL k _) (by positivity))
       (gradFactorialNormSq ρ (W j).val) hG0 (by rw [← mul_pow]; exact hterm)
     rw [hCn]
     refine hmain.trans (le_of_eq ?_)
     ring
   · have h0 := hzero i j α d (not_le.mp hdn)
-    have hz := pfc_fluxTerm_zero (K := k) (m := d.1 - 2) (r := d.1 - 1) (by omega) ρ P.radius_pos
+    have hz := pfc_fluxTerm_zero (K := k) (m := d.val - 2) (r := d.val - 1)
+      (by omega) ρ P.radius_pos
       a b (P.B i j α d) (P.hB_fin i j α d) t ht (P.hB_smooth i j α d t ht)
       (P.hB_per i j α d t ht)
-      (truncateTorusHk (by omega : k + (d.1 - 2 + 1) ≤ k + D - 1)
+      (truncateTorusHk (by omega : k + (d.val - 2 + 1) ≤ k + D - 1)
         (y i j α t - P.higherInput w i j α t)) h0
     unfold TorusKernelOperator.fluxTermOf
     refine hz.trans ?_
@@ -660,7 +661,7 @@ theorem pfc_time_mass_bound
     (r : ℝ) (hr : 0 < r) (hrρ : r ≤ ρ)
     (hCid : ∀ i j (α : Γ i j), P.C i j α = ContinuousLinearMap.id ℝ ℝ)
     (hSop : ∀ i j (α : Γ i j), P.S i j α = (isoPairedKernel r n).op φ₀ hφ)
-    (n0 : ℕ) (hzero : ∀ i j (α : Γ i j) (d : ↥(Finset.Icc 2 D)), n0 < d.1 →
+    (n0 : ℕ) (hzero : ∀ i j (α : Γ i j) (d : ↥(Finset.Icc 2 D)), n0 < d.val →
       coefficientSeminorm ρ k a b (P.B i j α d) = 0)
     {Lw : ℕ} (hLw : k + L + n0 ≤ Lw + 2)
     (t : ℝ) (ht : t ∈ Set.Icc a b)
@@ -839,7 +840,7 @@ theorem pfc_grad_continuous (Lw : ℕ) (ρ : ℝ) :
     (continuous_finsetSum _ fun w _ => ?_)
   have h1 : Continuous fun W : TorusHk (Lw + 1) ℝ =>
       W.val ⟨⟨j.val + 1, Nat.succ_lt_succ j.isLt⟩, w⟩ :=
-    (PiLp.continuous_apply 2 _ _).comp continuous_subtype_val
+    (PiLp.continuous_apply 2 _ _).comp continuous_subtypeVal
   exact (h1.norm).pow 2
 
 /-- A time family of higher jets whose values are a.e. those of a measurable family is
@@ -1032,11 +1033,11 @@ theorem weak_entry_paired_forcing_cost (plan : WeakEntryGluePlan) :
       (isoPairedKernel (x.D.termRW A.σw x.M) R.nW).op A.φ₀ A.hφ₀ :=
     fun i j α => sysS_constKernel x.P (isoPairedKernel (x.D.termRW A.σw x.M) R.nW) A.φ₀ A.hφ₀
       i j α
-  have hzero : ∀ i j (α : g.Gw.fam.Γ i j) (d : ↥(Finset.Icc 2 x.Dm)), 1 + A.Jw * A.Nw < d.1 →
+  have hzero : ∀ i j (α : g.Gw.fam.Γ i j) (d : ↥(Finset.Icc 2 x.Dm)), 1 + A.Jw * A.Nw < d.val →
       coefficientSeminorm (x.D.termRStar (plan.radius R) x.M) R.Kw (s.tq (x.M + 1))
         (x.a + A.T₀) (P.B i j α d) = 0 := by
     intro i j α d hd
-    have h0 : P.B i j α d = fun _ _ => 0 := pfc_Gw_physCoeff_zero g i j α d.1 hd
+    have h0 : P.B i j α d = fun _ _ => 0 := pfc_Gw_physCoeff_zero g i j α d.val hd
     rw [h0]
     exact CycleJointProofs.coefficientSeminorm_zero_function _ _ _ _
   have hschur := pfc_schur hok g law hm (Classical.choose (weakEncoding_physCoeff g.encoding))
@@ -1092,12 +1093,12 @@ theorem weak_entry_paired_forcing_cost (plan : WeakEntryGluePlan) :
         (weakStoredLedgerData A).C * x.D.eps x.M ^ weakChi B.α B.q A.η₀) R.L hεpos hc0
       hθ0 (le_of_eq (by rw [hQ]))
   have hre : ∀ v : CompIn (g.stage x.M).comps,
-      (g.Gw.mass law (g.relabel v))⁻¹ = (weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹ := fun v => by
+      (g.Gw.mass law (g.relabel v))⁻¹ = (weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹ := fun v => by
     rw [weakEncoding_mass A.Nw A.Jw A.η₀ _ _ (g.stage x.M) g.Gw g.relabel g.encoding law hm v]
   have hsum : (∑ u, ENNReal.ofReal ((g.Gw.mass law u)⁻¹) *
       ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
         (Wf u t).val) ∂μ) =
-      ∑ v : CompIn (g.stage x.M).comps, ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹) *
+      ∑ v : CompIn (g.stage x.M).comps, ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹) *
         ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
           (weakHighLift g m0 (Whi x.M) v t).val) ∂μ := by
     rw [← g.relabel.sum_comp]
@@ -1109,24 +1110,24 @@ theorem weak_entry_paired_forcing_cost (plan : WeakEntryGluePlan) :
     subst hsv
     rfl
   have hSE := pfc_strongEnergy_sq_ge (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M)
-    (fun v : CompIn (g.stage x.M).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)
+    (fun v : CompIn (g.stage x.M).comps => weakMass x.D A.Nw A.Jw A.η₀ v.val)
     (s.tq (x.M + 1)) (x.a + A.T₀) (weakHighFamily g m0 (Uhi x.M)) (weakHighLift g m0 (Whi x.M))
   calc _ ≤ _ := hint
     _ = ENNReal.ofReal K0 * ∑ v : CompIn (g.stage x.M).comps,
-        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹) *
+        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹) *
           ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
             (weakHighLift g m0 (Whi x.M) v t).val) ∂μ := by rw [hsum]
     _ ≤ ENNReal.ofReal ((Q ^ 2 / plan.radius R ^ (2 * R.L)) *
           x.D.eps x.M ^ (2 * (weakChi B.α B.q A.η₀ + A.σw * R.L)) * x.D.κ x.M ^ 2) *
         ∑ v : CompIn (g.stage x.M).comps,
-        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹) *
+        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹) *
           ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
             (weakHighLift g m0 (Whi x.M) v t).val) ∂μ :=
         mul_le_mul_left (ENNReal.ofReal_le_ofReal hK) _
     _ = ENNReal.ofReal ((Q ^ 2 / plan.radius R ^ (2 * R.L)) *
           x.D.eps x.M ^ (2 * (weakChi B.α B.q A.η₀ + A.σw * R.L)) * x.D.κ x.M) *
         ∑ v : CompIn (g.stage x.M).comps,
-        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.1)⁻¹) *
+        ENNReal.ofReal ((weakMass x.D A.Nw A.Jw A.η₀ v.val)⁻¹) *
           (ENNReal.ofReal (x.D.κ x.M) *
           ∫⁻ t, ENNReal.ofReal (gradFactorialNormSq (x.D.termRStar (plan.radius R) x.M)
             (weakHighLift g m0 (Whi x.M) v t).val) ∂μ) := by

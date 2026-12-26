@@ -36,8 +36,8 @@ variable {L m : ℕ}
 /-- Regard a fixed-total count vector as a leaf inventory. -/
 def leafInventory (x : InventoryState (DyadicNode L) m) :
     LeafInventory L m where
-  count := x.1
-  total_count := x.2
+  count := x.val
+  total_count := x.property
 
 /-- Canonical coherent counts associated with a count-chain state. -/
 def aggregatedInventory (x : InventoryState (DyadicNode L) m) :
@@ -46,13 +46,13 @@ def aggregatedInventory (x : InventoryState (DyadicNode L) m) :
 
 @[simp] theorem leafInventory_count
     (x : InventoryState (DyadicNode L) m) (w : DyadicNode L) :
-    (leafInventory x).count w = x.1 w :=
+    (leafInventory x).count w = x.val w :=
   rfl
 
 @[simp] theorem aggregatedInventory_leaf_count
     (x : InventoryState (DyadicNode L) m) (w : DyadicNode L) :
-    (aggregatedInventory x).count L w = x.1 w := by
-  change ((leafInventory x).aggregate).count L w = x.1 w
+    (aggregatedInventory x).count L w = x.val w := by
+  change ((leafInventory x).aggregate).count L w = x.val w
   rw [(leafInventory x).aggregate.count_leaf]
   rfl
 
@@ -60,7 +60,7 @@ theorem aggregatedInventory_count
     (x : InventoryState (DyadicNode L) m)
     {d : ℕ} (hdL : d ≤ L) (v : DyadicNode d) :
     (aggregatedInventory x).count d v =
-      ∑ w ∈ leafBlock hdL v, x.1 w := by
+      ∑ w ∈ leafBlock hdL v, x.val w := by
   simp [aggregatedInventory, LeafInventory.aggregate,
     LeafInventory.nodeCount, leafInventory, hdL]
 
@@ -116,7 +116,7 @@ def kernel (a : ℝ) (ha : 0 < a) (hm : 0 < m) :
 def inventoryDeficit
     {ι : Type*} [Fintype ι] {m : ℕ}
     (x y : InventoryState ι m) : ℕ :=
-  ∑ i, (y.1 i - x.1 i)
+  ∑ i, (y.val i - x.val i)
 
 theorem inventoryDeficit_eq_zero_iff
     {ι : Type*} [Fintype ι] {m : ℕ}
@@ -125,16 +125,16 @@ theorem inventoryDeficit_eq_zero_iff
   constructor
   · intro hzero
     have hpoint :
-        ∀ i : ι, y.1 i - x.1 i = 0 := by
+        ∀ i : ι, y.val i - x.val i = 0 := by
       rw [inventoryDeficit,
         Finset.sum_eq_zero_iff_of_nonneg
           (fun _ _ => Nat.zero_le _)] at hzero
       exact fun i => hzero i (Finset.mem_univ i)
-    have hyx : ∀ i : ι, y.1 i ≤ x.1 i :=
+    have hyx : ∀ i : ι, y.val i ≤ x.val i :=
       fun i => Nat.sub_eq_zero_iff_le.mp (hpoint i)
     apply InventoryState.ext
-    have hsum : (∑ i, y.1 i) = ∑ i, x.1 i := by
-      rw [x.2, y.2]
+    have hsum : (∑ i, y.val i) = ∑ i, x.val i := by
+      rw [x.property, y.property]
     have hall :=
       (Finset.sum_eq_sum_iff_of_le
         (s := Finset.univ)
@@ -148,29 +148,29 @@ private theorem exists_deficit_and_excess
     {ι : Type*} [Fintype ι] {m : ℕ}
     (x y : InventoryState ι m) (hxy : x ≠ y) :
     ∃ arrived deleted : ι,
-      x.1 arrived < y.1 arrived ∧ y.1 deleted < x.1 deleted := by
+      x.val arrived < y.val arrived ∧ y.val deleted < x.val deleted := by
   have hdeficit : inventoryDeficit x y ≠ 0 := by
     exact fun hzero =>
       hxy ((inventoryDeficit_eq_zero_iff x y).mp hzero)
   have hexists :
-      ∃ arrived : ι, y.1 arrived - x.1 arrived ≠ 0 := by
+      ∃ arrived : ι, y.val arrived - x.val arrived ≠ 0 := by
     by_contra h
     push Not at h
     apply hdeficit
     unfold inventoryDeficit
     simp [h]
   obtain ⟨arrived, harrived⟩ := hexists
-  have harrivedlt : x.1 arrived < y.1 arrived := by
+  have harrivedlt : x.val arrived < y.val arrived := by
     omega
-  have hexcess : ∃ deleted : ι, y.1 deleted < x.1 deleted := by
+  have hexcess : ∃ deleted : ι, y.val deleted < x.val deleted := by
     by_contra h
     push Not at h
     have hsumlt :
-        (∑ i, x.1 i) < ∑ i, y.1 i :=
+        (∑ i, x.val i) < ∑ i, y.val i :=
       Finset.sum_lt_sum
         (fun i _ => h i)
         ⟨arrived, Finset.mem_univ arrived, harrivedlt⟩
-    rw [x.2, y.2] at hsumlt
+    rw [x.property, y.property] at hsumlt
     omega
   obtain ⟨deleted, hdeleted⟩ := hexcess
   exact ⟨arrived, deleted, harrivedlt, hdeleted⟩
@@ -178,19 +178,19 @@ private theorem exists_deficit_and_excess
 theorem inventoryDeficit_move_lt
     {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ℕ}
     (x y : InventoryState ι m) {deleted arrived : ι}
-    (harrived : x.1 arrived < y.1 arrived)
-    (hdeleted : y.1 deleted < x.1 deleted) :
+    (harrived : x.val arrived < y.val arrived)
+    (hdeleted : y.val deleted < x.val deleted) :
     inventoryDeficit (InventoryState.move x deleted arrived) y <
       inventoryDeficit x y := by
-  have hdeletedPos : 0 < x.1 deleted := by omega
+  have hdeletedPos : 0 < x.val deleted := by omega
   have hne : arrived ≠ deleted := by
     intro h
     subst deleted
     omega
-  let deficit : ι → ℕ := fun i => y.1 i - x.1 i
+  let deficit : ι → ℕ := fun i => y.val i - x.val i
   have hfun :
       (fun i =>
-        y.1 i - (InventoryState.move x deleted arrived).1 i) =
+        y.val i - (InventoryState.move x deleted arrived).val i) =
         Function.update deficit arrived (deficit arrived - 1) := by
     funext i
     rw [InventoryState.move_apply_of_pos x hdeletedPos]
@@ -248,7 +248,7 @@ theorem deletionRule_kernel_irreducible
 theorem kernel_move_pos
     (a : ℝ) (ha : 0 < a) (hm : 0 < m)
     (x : InventoryState (DyadicNode L) m)
-    {deleted arrived : DyadicNode L} (hdeleted : 0 < x.1 deleted) :
+    {deleted arrived : DyadicNode L} (hdeleted : 0 < x.val deleted) :
     0 < kernel a ha hm x
       (InventoryState.move x deleted arrived) :=
   (deletionRule a ha hm).kernel_move_pos x hdeleted
@@ -396,34 +396,34 @@ the four-case `updateCount` used by the potential calculation.
 theorem sum_move_eq_updateCount
     {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ℕ}
     (x : InventoryState ι m) (S : Finset ι)
-    {deleted arrived : ι} (hdeleted : 0 < x.1 deleted) :
-    ∑ i ∈ S, (InventoryState.move x deleted arrived).1 i =
-      updateCount (∑ i ∈ S, x.1 i)
+    {deleted arrived : ι} (hdeleted : 0 < x.val deleted) :
+    ∑ i ∈ S, (InventoryState.move x deleted arrived).val i =
+      updateCount (∑ i ∈ S, x.val i)
         (inBlock S deleted) (inBlock S arrived) := by
   rw [InventoryState.move, dite_eq_left hdeleted]
-  let removed := Function.update x.1 deleted (x.1 deleted - 1)
+  let removed := Function.update x.val deleted (x.val deleted - 1)
   change
     (∑ i ∈ S, Function.update removed arrived (removed arrived + 1) i) =
-      updateCount (∑ i ∈ S, x.1 i)
+      updateCount (∑ i ∈ S, x.val i)
         (inBlock S deleted) (inBlock S arrived)
   rw [sum_update_add_one S removed arrived]
-  have hremoved := sum_update_sub_one S x.1 deleted hdeleted
+  have hremoved := sum_update_sub_one S x.val deleted hdeleted
   change (∑ i ∈ S, removed i) =
-    (∑ i ∈ S, x.1 i) - if deleted ∈ S then 1 else 0 at hremoved
+    (∑ i ∈ S, x.val i) - if deleted ∈ S then 1 else 0 at hremoved
   rw [hremoved]
   by_cases hdS : deleted ∈ S <;>
     by_cases haS : arrived ∈ S <;>
     simp [inBlock, hdS, haS, updateCount]
-  have hsumpos : 0 < ∑ i ∈ S, x.1 i := by
+  have hsumpos : 0 < ∑ i ∈ S, x.val i := by
     exact lt_of_lt_of_le hdeleted
       (Finset.single_le_sum
-        (s := S) (f := x.1) (fun _ _ => Nat.zero_le _) hdS)
+        (s := S) (f := x.val) (fun _ _ => Nat.zero_le _) hdS)
   omega
 
 /-- Concrete aggregated count update at every node. -/
 theorem aggregatedInventory_move_count
     (x : InventoryState (DyadicNode L) m)
-    {deleted arrived : DyadicNode L} (hdeleted : 0 < x.1 deleted)
+    {deleted arrived : DyadicNode L} (hdeleted : 0 < x.val deleted)
     {d : ℕ} (hdL : d ≤ L) (v : DyadicNode d) :
     (aggregatedInventory (InventoryState.move x deleted arrived)).count d v =
       updateCount ((aggregatedInventory x).count d v)
@@ -568,9 +568,9 @@ theorem kernel_expected_nodePotentialChange
             harmonicPotential a N) =
         deleteWeight deleted * arrivalWeight arrived *
           change (inBlock S deleted) (inBlock S arrived) := by
-    by_cases hdeleted : 0 < x.1 deleted
+    by_cases hdeleted : 0 < x.val deleted
     · rw [aggregatedInventory_move_count x hdeleted hdL v]
-    · have hempty : x.1 deleted = 0 := by omega
+    · have hempty : x.val deleted = 0 := by omega
       have hweight : deleteWeight deleted = 0 :=
         (deletionRule a ha hm).empty x deleted hempty
       simp [hweight]

@@ -100,7 +100,7 @@ theorem exists_extremal_optimizers {k : ℕ} (f : RowProfiles k) (xy : TimeInter
   have hn : S.Nonempty := ⟨t, ht⟩
   let F : jumpSimplex k xy → ℝ := fun t => ∑ i, t.val i
   have hF : Continuous F := continuous_finsetSum _ (fun i _ =>
-    (continuous_apply i).comp continuous_subtype_val)
+    (continuous_apply i).comp continuous_subtypeVal)
   -- Minimize and maximize the sum of jump coordinates on this fiber.
   obtain ⟨l, hl, hmin⟩ := hc.exists_isMinOn hn hF.continuousOn
   obtain ⟨r, hr, hmax⟩ := hc.exists_isMaxOn hn hF.continuousOn

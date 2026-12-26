@@ -71,7 +71,7 @@ theorem canonical_H_scalar_raw_limits_and_order
     · rw [(hOn hh).1]
       exact tendsto_const_nhds
     · rcases hOff hh with ⟨_, _, hLeftTendsto, _, _, _⟩
-      exact ((continuous_fst.comp continuous_subtype_val).tendsto h).comp hLeftTendsto
+      exact ((continuous_fst.comp continuous_subtypeVal).tendsto h).comp hLeftTendsto
   have right_coordinate_tendsto (h : CoalescingTilt μ) :
       Tendsto (fun n => (right h n).val.1) atTop (𝓝 h.val.1) := by
     rcases hSequences h with ⟨hOn, hOff⟩
@@ -79,7 +79,7 @@ theorem canonical_H_scalar_raw_limits_and_order
     · rw [(hOn hh).2]
       exact tendsto_const_nhds
     · rcases hOff hh with ⟨_, _, _, _, _, hRightTendsto⟩
-      exact ((continuous_fst.comp continuous_subtype_val).tendsto h).comp hRightTendsto
+      exact ((continuous_fst.comp continuous_subtypeVal).tendsto h).comp hRightTendsto
   have left_finite_limit (h : CoalescingTilt μ) :
       Tendsto (fun n => f (left h n)) atTop
         (𝓝 (limUnder atTop (fun n => f (left h n)))) := by

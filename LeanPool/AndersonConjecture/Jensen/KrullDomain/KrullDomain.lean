@@ -380,7 +380,7 @@ private theorem intersection_close_up_ideal_biUnion_card_le {κ : Cardinal} (hκ
     Cardinal.mk ↑(⋃ P ∈ C, E P) ≤ κ := by
   refine (Cardinal.mk_biUnion_le _ _).trans ((mul_le_mul' hC (ciSup_le' fun P => ?_)).trans
     (Cardinal.mul_eq_self hκ).le)
-  exact (Cardinal.le_aleph0_iff_set_countable.mpr (hE P.1 P.2)).trans hκ
+  exact (Cardinal.le_aleph0_iff_set_countable.mpr (hE P.val P.property)).trans hκ
 
 omit [IsAdicComplete (IsLocalRing.maximalIdeal T) T] in
 /- Helper for `intersection_close_up`: the zero ideal together with all associated primes
@@ -453,8 +453,8 @@ include T in theorem
     (hT_card : Cardinal.mk T = Cardinal.mk (IsLocalRing.ResidueField T)) :
     ∃ S : NSubring T, IsAExtension R S ∧
       ∃ (hle : R.carrier ≤ S.carrier) (x₁ : S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) - x₁ * ⟨(y₁ : T), hle y₁.2⟩ ∈
-          Ideal.span {⟨(y₂ : T), hle y₂.2⟩} := by
+        (⟨(c : T), hle c.property⟩ : S.carrier) - x₁ * ⟨(y₁ : T), hle y₁.property⟩ ∈
+          Ideal.span {⟨(y₂ : T), hle y₂.property⟩} := by
   have : IsDomain R.carrier := NSubring.isDomain R
   have : UniqueFactorizationMonoid R.carrier := R.isUFD
   -- Write c = t₁·y₁ + t₂·y₂ with t₁, t₂ ∈ T from the membership in (y₁,y₂)T

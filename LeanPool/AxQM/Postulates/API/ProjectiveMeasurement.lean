@@ -10,6 +10,7 @@ module
 
 public import LeanPool.AxQM.Postulates.Measurement
 public import Mathlib.Analysis.CStarAlgebra.Projection
+public import Mathlib.Algebra.Order.Star.Projection
 public import LeanPool.AxQM.ToMathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 
 /-!

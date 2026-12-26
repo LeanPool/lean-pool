@@ -372,10 +372,10 @@ def PatchSmoothModel {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) (Mout Mb D : �
     (π : ι → ℝ) (K : ι → ℕ) (ν tS tp ρs ρold R : ℝ) (N : ℕ) (hN : 0 < N) (j : Fin 2 → Fin N)
     (y : Vec 2) (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (edgeFree : Prop) : Prop :=
   ∃ P : (∀ i, TorusHk (K i) (h i)) →ₗ[ℝ] (∀ i, PlaneHk Set.univ (max Mout (K i)) (h i)),
@@ -454,10 +454,10 @@ theorem patchModelsGen_of_smooth {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) {Mo
     (hMb : ∀ i, max Mout (K i) ≤ Mb) (hMo : Mout ≤ Mb) (ν tS tp ρs ρold R : ℝ)
     (hR : 0 < R) (hc : 0 < c) (y : ∀ N : ℕ, (Fin 2 → Fin N) → Vec 2) (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (edgeFree : Prop)
     (hS : ∀ (N : ℕ) (hN : 0 < N), 8 ≤ (N : ℝ) * R → (N : ℝ) * R ≤ 9 → ∀ j : Fin 2 → Fin N,

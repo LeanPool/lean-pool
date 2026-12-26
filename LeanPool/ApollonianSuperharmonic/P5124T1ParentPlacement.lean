@@ -25,9 +25,9 @@ namespace ApollonianSuperharmonic
 
 theorem P5124T1ParentPlacement (K : DiamondParameter) (i : Fin 3) (s : Bool) :
     let q := DiamondRecursiveQuadruple K
-    let P := P5124T1ParentModel K.1 i s
+    let P := P5124T1ParentModel K.val i s
     BandPrototile (q i.succ) P ∧
-      TileCentroid P - TileCentroid (DiamondTile K.1) =
+      TileCentroid P - TileCentroid (DiamondTile K.val) =
         (1 / 2 : Real) •
           (GaussianRealPoint (BandVectors.1 (q i.succ) (q 0)) +
             (if s then GaussianRealPoint (BandVectors.1 (q 0) (q i.succ))
@@ -62,9 +62,9 @@ theorem P5124T1ParentPlacement (K : DiamondParameter) (i : Fin 3) (s : Bool) :
       rw [hprev] at hp
       cases s <;>
         exact BandPrototileTranslation _ _ _ hp
-  · have hk : 1 ≤ K.1 := K.2
+  · have hk : 1 ≤ K.val := K.property
     have ht (w : GaussianInt) :=
-      (TileTranslationFormulas (DiamondTile (K.1 - 1)) w).2.2.2.2.1
+      (TileTranslationFormulas (DiamondTile (K.val - 1)) w).2.2.2.2.1
     rw [(flip i).1]
     fin_cases i <;> cases s <;>
       simp [P5124T1ParentModel, singleton_centroid, centroid, ht,

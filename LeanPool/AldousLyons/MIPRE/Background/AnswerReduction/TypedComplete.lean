@@ -177,9 +177,9 @@ variable {ℓ : ℕ} (V : Verifier (ℓ + 1)) (n : ℕ) (P : PcpParams) (hk : 1 
 /-- **A player's data**, from its role, the oracle half of its question and the oracularized
 strategy's outcome. -/
 def hdata : Role → (Fin (V.sampler.dim n) → 𝔽₂) → OAns (Verifier.Answers B) → HPolys P (Fq P hk)
-  | .oracle, x, .pair a b => ofProof hk (pfOf x a.1 b.1)
-  | .alice, _, .single a => ofAnswer hk 0 a.1
-  | .bob, _, .single b => ofAnswer hk 1 b.1
+  | .oracle, x, .pair a b => ofProof hk (pfOf x a.val b.val)
+  | .alice, _, .single a => ofAnswer hk 0 a.val
+  | .bob, _, .single b => ofAnswer hk 1 b.val
   | _, _, _ => ⟨0, 0⟩
 
 theorem lowDeg_hdata (r : Role) (x : Fin (V.sampler.dim n) → 𝔽₂) (u : OAns (Verifier.Answers B)) :
@@ -201,7 +201,8 @@ variable {check : (Fin (V.sampler.dim n) → 𝔽₂) → (Fin P.m' → Fq P hk)
 read off one seed, when every accepted pair's proof is good. -/
 theorem consistent_of_oaccepts
     (hpf : ∀ x (a b : Verifier.Answers B), (V.seeded n B).D ((V.sampler.cl n .alice).eval x)
-      ((V.sampler.cl n .bob).eval x) a b = true → ProofGood hk check x a.1 b.1 (pfOf x a.1 b.1))
+      ((V.sampler.cl n .bob).eval x) a b = true →
+        ProofGood hk check x a.val b.val (pfOf x a.val b.val))
     (r₁ r₂ : Role) (x₀ : Fin (V.sampler.dim n) → 𝔽₂) {u v : OAns (Verifier.Answers B)}
     (h : (V.seeded n B).oaccepts ((V.seeded n B).oquestion r₁ x₀) ((V.seeded n B).oquestion r₂ x₀)
       u v = true) :
@@ -216,7 +217,7 @@ theorem consistent_of_oaccepts
   · subst hr
     have key : ∀ (c : Verifier.Answers B) (v' : Fin 5) (a b : Verifier.Answers B),
         (c = if v' = 0 then a else b) → (v' = 0 ∨ v' = 1) → u = .pair a b →
-        (ofAnswer hk v' c.1).g v' = (hdata V n P hk pfOf .oracle x₀ u).g v' := by
+        (ofAnswer hk v' c.val).g v' = (hdata V n P hk pfOf .oracle x₀ u).g v' := by
       rintro c v' a b hc hv' rfl
       simp only [SeededGame.gameCheck, SeededGame.oquestion] at hgu
       have hg := hpf x₀ a b hgu
@@ -245,7 +246,8 @@ theorem consistent_of_oaccepts
 accepts. -/
 theorem oracle_hdata
     (hpf : ∀ x (a b : Verifier.Answers B), (V.seeded n B).D ((V.sampler.cl n .alice).eval x)
-      ((V.sampler.cl n .bob).eval x) a b = true → ProofGood hk check x a.1 b.1 (pfOf x a.1 b.1))
+      ((V.sampler.cl n .bob).eval x) a b = true →
+        ProofGood hk check x a.val b.val (pfOf x a.val b.val))
     (r₂ : Role) (x₀ : Fin (V.sampler.dim n) → 𝔽₂) {u v : OAns (Verifier.Answers B)}
     (h : (V.seeded n B).oaccepts ((V.seeded n B).oquestion .oracle x₀)
       ((V.seeded n B).oquestion r₂ x₀) u v = true) :
@@ -316,7 +318,8 @@ theorem exists_typedGame_perfectPCC
       (Fin (P.m' + 6) → Fq P hk) → Bool} (Bout : ℕ)
     (hBout : 32 * ((P.k + 1) * (P.m' + 7) * (P.m' + 7)) ≤ Bout) (hV : V.HasPerfectPCC n B)
     (hpf : ∀ x (a b : Verifier.Answers B), (V.seeded n B).D ((V.sampler.cl n .alice).eval x)
-      ((V.sampler.cl n .bob).eval x) a b = true → ProofGood hk check x a.1 b.1 (pfOf x a.1 b.1)) :
+      ((V.sampler.cl n .bob).eval x) a b = true →
+        ProofGood hk check x a.val b.val (pfOf x a.val b.val)) :
     ∃ R : SyncStrategy (typedGame V n P hk S S' check Bout).doubled, R.IsPCC ∧ R.value = 1 := by
   obtain ⟨T, hT, hval⟩ := hV
   let g : Bool × Detyping.Question ArTy (Fin (dim V n P)) → Role × V.Questions n :=

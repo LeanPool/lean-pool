@@ -180,14 +180,15 @@ theorem exists_evolution_evolve_blochState_of_mem_specialOrthogonalGroup
 `|z⟩` the one-qubit gate `unitaryGate hM` (`M ∈ Matrix.unitaryGroup (Fin 2) ℂ`) produces the
 superposition `∑_w M w z · |w⟩`, the `z`-th column of `M`. The general form of the gate-specific
 `hadamardGate_evolvePure_qubitBasis_sum` / `rotZGate_evolvePure_qubitBasis_sum`, read off the column
-action `Matrix.toEuclideanCLM_apply_single` through `unitaryGate_op` and `qubitBasis_vec`. This is
+action `Matrix.toEuclideanCLM_apply_single_eq_sum` through `unitaryGate_op` and
+`qubitBasis_vec`. This is
 the single-wire factor a tower re-expression of a single-qubit register gate matches the register
 two-term superposition against (e.g. `Core/PauliDiagWireTower`). -/
 theorem unitaryGate_evolvePure_qubitBasis_sum {M : Matrix (Fin 2) (Fin 2) ℂ}
     (hM : M ∈ Matrix.unitaryGroup (Fin 2) ℂ) (z : Fin 2) :
     ((unitaryGate hM).evolvePure (qubitBasis z)).vec = ∑ w : Fin 2, M w z • (qubitBasis w).vec := by
   rw [Evolution.evolvePure_vec, unitaryGate_op, qubitBasis_vec]
-  refine (Matrix.toEuclideanCLM_apply_single M z).trans (Finset.sum_congr rfl fun w _ => ?_)
+  refine (Matrix.toEuclideanCLM_apply_single_eq_sum M z).trans (Finset.sum_congr rfl fun w _ => ?_)
   exact congrArg (M w z • ·) (qubitBasis_vec w).symm
 
 end AxQM

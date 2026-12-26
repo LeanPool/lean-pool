@@ -505,7 +505,8 @@ theorem amplitudePlancherel : AmplitudePlancherelStatement.{v} := by
     ⟨fun h => ENNReal.pow_lt_top h, fun h => ENNReal.pow_lt_top_iff.1 h |>.resolve_right
       two_ne_zero⟩
   refine ⟨?_, fun _ => ?_⟩
-  · rw [memLp_iff, memLp_iff, memLp_iff, hsqlt, hsq, hsqlt (eLpNorm A 2 volume),
+  · simp only [memLp_iff_eLpNorm_of_ne_zero (two_ne_zero : (2 : ENNReal) ≠ 0)]
+    rw [hsqlt, hsq, hsqlt (eLpNorm A 2 volume),
       hsqlt (eLpNorm B 2 volume), ← ENNReal.add_lt_top]
     constructor
     · intro h

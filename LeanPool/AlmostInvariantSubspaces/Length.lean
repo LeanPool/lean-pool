@@ -73,8 +73,7 @@ theorem d_add {A B C : Submodule R M} (hBC : C ≤ B) (hAB : B ≤ A) : d A C = 
     · rintro ⟨y, hy⟩
       obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ y
       rw [← hy]
-      have : (Submodule.inclusion hAB y : A) ∈ B.submoduleOf A := by simp [Submodule.submoduleOf]
-      simpa [f, g, Submodule.Quotient.mk_eq_zero] using this
+      simp [f, g, Submodule.Quotient.mk_eq_zero]
   rw [d, d, d, Module.length_eq_add_of_exact f g hf hg hfg, add_comm]
 
 theorem d_mono_left {A A' B : Submodule R M} (h : A ≤ A') : d A B ≤ d A' B := by
@@ -140,13 +139,13 @@ theorem delta_submodular (A S T : Submodule R M) :
 noncomputable def intervalIso (A B : Submodule R M) :
     Submodule R (A ⧸ B.submoduleOf A) ≃o Set.Icc (A ⊓ B) A :=
   (Submodule.comapMkQRelIso (B.submoduleOf A)).trans
-    { toFun := fun S => ⟨S.1.map A.subtype, by
+    { toFun := fun S => ⟨S.val.map A.subtype, by
         refine ⟨?_, Submodule.map_subtype_le _ _⟩
         rintro x ⟨hxA, hxB⟩
-        exact ⟨⟨x, hxA⟩, S.2 (by simpa [Submodule.submoduleOf] using hxB), rfl⟩⟩
-      invFun := fun S => ⟨S.1.submoduleOf A, by
+        exact ⟨⟨x, hxA⟩, S.property (by simpa [Submodule.submoduleOf] using hxB), rfl⟩⟩
+      invFun := fun S => ⟨S.val.submoduleOf A, by
         intro x hx
-        exact S.2.1 ⟨x.2, by simpa [Submodule.submoduleOf] using hx⟩⟩
+        exact S.property.1 ⟨x.property, by simpa [Submodule.submoduleOf] using hx⟩⟩
       left_inv := fun S => by
         ext x
         simp [Submodule.submoduleOf]
@@ -158,7 +157,7 @@ noncomputable def intervalIso (A B : Submodule R M) :
         · rintro ⟨y, hy, rfl⟩
           exact hy
         · intro hx
-          exact ⟨⟨x, S.2.2 hx⟩, hx, rfl⟩
+          exact ⟨⟨x, S.property.2 hx⟩, hx, rfl⟩
       map_rel_iff' := by
         rintro ⟨S, hS⟩ ⟨T, hT⟩
         simp only [Equiv.coe_fn_mk, Subtype.mk_le_mk]

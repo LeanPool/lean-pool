@@ -130,7 +130,7 @@ theorem reconFamilyAt_of_ctx (hcP : 0 < cP) (hΛ : 1 ≤ A.Λ) (ℓ : ℕ) :
     exact ⟨haM.trans ht.1, hend ▸ ht.2⟩
   have hpart := reconFamily_liftPartition (α := c.D.α) (q := c.D.q) (m := M)
     (ζ := c.D.ζ) hΛ1 (hDζ ▸ X.hζ) c.tp (c.tp + rTobs c)
-  have hw : ∀ p : OddSlot, c.Gw.actualFamily.weight p = ocCutoff c.D.α c.D.q c.D.Λ M p.1 := by
+  have hw : ∀ p : OddSlot, c.Gw.actualFamily.weight p = ocCutoff c.D.α c.D.q c.D.Λ M p.val := by
     intro p
     funext t
     have := hnat.2.1 p t

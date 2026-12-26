@@ -36,7 +36,7 @@ open TTree
 pairs of the list `P`. -/
 def Garden.MatchesPairedTree (G : Garden 1) (T : TTree) (lp : Path)
     (P : List ((Fin 1 × Path) × (Fin 1 × Path))) : Prop :=
-  G.tree 0 = T ∧ (∀ ℓ : GLeaf G.tree, G.mark ℓ = if ℓ.1.2 = lp then some .lower else none) ∧
-    ∀ ℓ : GLeaf G.tree, ℓ.1.2 ≠ lp → (ℓ.1, (G.pair ℓ).1) ∈ symmPairs P
+  G.tree 0 = T ∧ (∀ ℓ : GLeaf G.tree, G.mark ℓ = if ℓ.val.2 = lp then some .lower else none) ∧
+    ∀ ℓ : GLeaf G.tree, ℓ.val.2 ≠ lp → (ℓ.val, (G.pair ℓ).val) ∈ symmPairs P
 
 end WaveTurbulence

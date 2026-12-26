@@ -26,7 +26,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P5589T1LinkedUnitValues
-    (C D : BandCircle) (z : GaussianInt) (hz : D.1.1 = (1, 1 + 2 * z))
+    (C D : BandCircle) (z : GaussianInt) (hz : D.val.val = (1, 1 + 2 * z))
     (o : Bool) (base R S U V : ProtoTile)
     (ts rs : List ProtoTile) (hs ks : List PartialOdometer)
     (hm hp f k : PartialOdometer) (g : IntegerLatticeFunction) (x : GaussianInt)
@@ -44,13 +44,13 @@ theorem P5589T1LinkedUnitValues
       y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ →
       ∃ T h, ((T, h) ∈ ts.zip hs ∨ (T, h) ∈ rs.zip ks) ∧
         x ∈ h.domain ∧ y ∈ h.domain ∧
-        (AncestorOdometer D.1.1 C.1.1 T U h f ∨
-          AncestorOdometer D.1.1 C.1.1 T V h k ∨ h = hm ∨ h = hp)) :
+        (AncestorOdometer D.val.val C.val.val T U h f ∨
+          AncestorOdometer D.val.val C.val.val T V h k ∨ h = hm ∨ h = hp)) :
     ∃ a : GaussianInt, ∃ b : ℤ, ∀ y,
       y = x ∨ y = x + 1 ∨ y = x - 1 ∨ y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ →
       g y = P5570T1UnitQuadratic z y + a.re * y.re + a.im * y.im + b := by
 -- BODY
-  have hc : D.1.1.1 = 1 := by rw [hz]
+  have hc : D.val.val.1 = 1 := by rw [hz]
   have headZip : (R, hm) ∈ ts.zip hs := by
     obtain ⟨t, ht⟩ := List.head?_eq_some_iff.mp hf.1.2.1
     obtain ⟨s, hs'⟩ := List.head?_eq_some_iff.mp hhead
@@ -75,7 +75,7 @@ theorem P5589T1LinkedUnitValues
       ![![((1 + z.re : ℤ) : ℝ), (z.im : ℝ)],
         ![(z.im : ℝ), (-z.re : ℝ)]] := by
     unfold CircleMatrix BandCircleEuclideanData
-    simp only [hc, show D.1.1.2 = 1 + 2 * z by rw [hz]]
+    simp only [hc, show D.val.val.2 = 1 + 2 * z by rw [hz]]
     ext i j; fin_cases i <;> fin_cases j
     all_goals simp only [
       Complex.div_re, Complex.div_im, GaussianInt.toComplex_def,
@@ -89,7 +89,7 @@ theorem P5589T1LinkedUnitValues
       (hmem : (T, h) ∈ ts.zip hs ∨ (T, h) ∈ rs.zip ks) :
       ∃ b : ℤ, ∀ y, y ∈ h.domain →
         h.value y = P5570T1UnitQuadratic z y + a.re * y.re + a.im * y.im + b := by
-    have hO : TileOdometer D.1.1 T h := by
+    have hO : TileOdometer D.val.val T h := by
       rcases hmem with hmem | hmem
       · exact List.forall₂_zip hf.2.1 hmem
       · exact List.forall₂_zip hr.2.1 hmem
@@ -137,8 +137,8 @@ theorem P5589T1LinkedUnitValues
   have increment (T : ProtoTile) (h : PartialOdometer) (y : GaussianInt)
       (hy : y = x ∨ y = x + 1 ∨ y = x - 1 ∨ y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩)
       (hxh : x ∈ h.domain) (hyh : y ∈ h.domain)
-      (hroute : AncestorOdometer D.1.1 C.1.1 T U h f ∨
-        AncestorOdometer D.1.1 C.1.1 T V h k ∨ h = hm ∨ h = hp) :
+      (hroute : AncestorOdometer D.val.val C.val.val T U h f ∨
+        AncestorOdometer D.val.val C.val.val T V h k ∨ h = hm ∨ h = hp) :
       g y - g x = h.value y - h.value x := by
     rcases hroute with hf' | hk' | rfl | rfl
     · obtain ⟨c, hc⟩ := hgf

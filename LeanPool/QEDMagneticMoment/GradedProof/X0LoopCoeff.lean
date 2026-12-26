@@ -157,7 +157,7 @@ theorem chordMomentum_eq_sum {L : ℕ} (ℓ : Fin L → Fin 4 → ℝ) (g : Line
       · simp
   · refine (Finset.sum_eq_zero fun s _ => ?_).symm
     split_ifs with h'
-    · exact absurd (h' ▸ s.2) h
+    · exact absurd (h' ▸ s.isLt) h
     · simp
 
 /-- The momentum of a non-chord line, summed over the chords: each chord crossing into the side

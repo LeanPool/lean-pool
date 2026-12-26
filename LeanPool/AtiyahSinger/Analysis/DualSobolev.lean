@@ -258,7 +258,7 @@ theorem dualSmoothToSobolev_injective (s : ℝ) :
     have hdist := congrArg (besselRealization n r s) hcoord
     rw [besselRealization_schwartzSobolevCoordinate,
       besselRealization_schwartzSobolevCoordinate] at hdist
-    apply (SchwartzMap.injective_toLp 2 volume)
+    apply (SchwartzMap.injective_toLp (p := 2) (by norm_num) volume)
     apply (LinearMap.ker_eq_bot.mp Lp.ker_toTemperedDistributionCLM_eq_bot)
     change ((A.localizeDual j α).toLp 2 volume :
         𝓢'(EuclideanSpace ℝ (Fin n), EuclideanSpace ℂ (Fin r))) =

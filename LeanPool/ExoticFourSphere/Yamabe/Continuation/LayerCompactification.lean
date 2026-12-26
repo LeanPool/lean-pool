@@ -246,7 +246,7 @@ theorem ProperFamily.continuous_jr (h : S.ProperFamily s) (k : ℕ) :
     Continuous (S.jr s k) := by
   apply Continuous.subtype_mk
   exact (h.embedding k).continuous.comp
-    (continuous_subtype_val.subtype_mk (fun v : (S.layer k).RegularSolution s => v.property.1))
+    (continuous_subtypeVal.subtype_mk (fun v : (S.layer k).RegularSolution s => v.property.1))
 
 theorem ProperFamily.isEmbedding_pq (h : S.ProperFamily s) (k : ℕ) :
     IsEmbedding (S.pq s k) :=

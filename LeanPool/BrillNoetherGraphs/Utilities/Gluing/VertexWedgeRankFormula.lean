@@ -216,7 +216,7 @@ theorem wedgeAddDivisor_restrict
       simp [wedgeRestrictLeftDivisor, wedgeRestrictRightDivisor]
   | inr b =>
       rw [wedgeAddDivisor_right]
-      simp [wedgeRestrictRightDivisor, b.2]
+      simp [wedgeRestrictRightDivisor, b.property]
 
 /-- Effectivity descends to the canonical left restriction. -/
 theorem effective_wedgeRestrictLeftDivisor

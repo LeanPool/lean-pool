@@ -180,23 +180,23 @@ noncomputable def zeroDecayNet (b : ℝ) (k : ℕ) : Finset X :=
   let grid := zeroDecayGrid mesh[b, k] b (zeroDecayScale k) (32 * b * zeroDecayScale k)
     (zeroDecayNumeratorBound b k)
   grid.attach.map
-    ⟨fun z : ↥grid => ⟨z.1, by
+    ⟨fun z : ↥grid => ⟨z.val, by
       have hl := zeroDecayScale_pos k
-      have hband : zeroDecayScale k ≤ z.1 3 - z.1 2 := (Finset.mem_filter.mp z.2).2.2.1
+      have hband : zeroDecayScale k ≤ z.val 3 - z.val 2 := (Finset.mem_filter.mp z.property).2.2.1
       exact sub_pos.mp (hl.trans_le hband)⟩,
-      fun _ _ heq => Subtype.ext (congrArg (fun z : X => z.1) heq)⟩
+      fun _ _ heq => Subtype.ext (congrArg (fun z : X => z.val) heq)⟩
 
 private theorem mem_zeroDecayNet_iff_grid (b : ℝ) (k : ℕ) (z : X) :
     z ∈ zeroDecayNet b k ↔
-      z.1 ∈ zeroDecayGrid mesh[b, k] b (zeroDecayScale k)
+      z.val ∈ zeroDecayGrid mesh[b, k] b (zeroDecayScale k)
         (32 * b * zeroDecayScale k) (zeroDecayNumeratorBound b k) := by
   unfold zeroDecayNet
   rw [Finset.mem_map]
   constructor
   · rintro ⟨w, _, rfl⟩
-    exact w.2
+    exact w.property
   · intro hz
-    exact ⟨⟨z.1, hz⟩, Finset.mem_attach _ _, Subtype.ext rfl⟩
+    exact ⟨⟨z.val, hz⟩, Finset.mem_attach _ _, Subtype.ext rfl⟩
 
 private theorem encode_numerator {M : ℕ} {a : ℤ} (ha : |a| ≤ (M : ℤ)) :
     ∃ n : Fin (2 * M + 1), (n.val : ℝ) - M = (a : ℝ) := by
@@ -220,10 +220,10 @@ private theorem numerator_abs_le {h b : ℝ} (hh : 0 < h) {a : ℤ}
 the duration band with constant 32, and the four mesh numerator conditions. -/
 theorem mem_zeroDecayNet {b : ℝ} (hb : 2 ≤ b) (k : ℕ) (z : X) :
     z ∈ zeroDecayNet b k ↔
-      (∀ i, |z.1 i| ≤ b) ∧
-      zeroDecayScale k ≤ z.1 3 - z.1 2 ∧
-      z.1 3 - z.1 2 ≤ 32 * b * zeroDecayScale k ∧
-      ∃ a c e f : ℤ, z.1 =
+      (∀ i, |z.val i| ≤ b) ∧
+      zeroDecayScale k ≤ z.val 3 - z.val 2 ∧
+      z.val 3 - z.val 2 ≤ 32 * b * zeroDecayScale k ∧
+      ∃ a c e f : ℤ, z.val =
         ![(a : ℝ) * mesh[b, k], (c : ℝ) * mesh[b, k],
           (e : ℝ) * mesh[b, k], ((e : ℝ) + (f : ℝ)) * mesh[b, k]] := by
   rw [mem_zeroDecayNet_iff_grid]
@@ -240,20 +240,20 @@ theorem mem_zeroDecayNet {b : ℝ} (hb : 2 ≤ b) (k : ℕ) (z : X) :
     rw [← hn]
     simp only [zeroDecayGridPoint, q, M, Int.cast_sub, Int.cast_natCast]
   · rintro ⟨hbox, hlo, hhi, a, c, e, f, hz⟩
-    have hx : z.1 0 = (a : ℝ) * h := congrFun hz 0
-    have hy : z.1 1 = (c : ℝ) * h := congrFun hz 1
-    have ht : z.1 2 = (e : ℝ) * h := congrFun hz 2
-    have hs : z.1 3 = ((e : ℝ) + (f : ℝ)) * h := congrFun hz 3
+    have hx : z.val 0 = (a : ℝ) * h := congrFun hz 0
+    have hy : z.val 1 = (c : ℝ) * h := congrFun hz 1
+    have ht : z.val 2 = (e : ℝ) * h := congrFun hz 2
+    have hs : z.val 3 = ((e : ℝ) + (f : ℝ)) * h := congrFun hz 3
     have hn₀ : |(a : ℝ) * h| ≤ b := hx ▸ hbox 0
     have hn₁ : |(c : ℝ) * h| ≤ b := hy ▸ hbox 1
     have hn₂ : |(e : ℝ) * h| ≤ b := ht ▸ hbox 2
-    have hduration : z.1 3 - z.1 2 = (f : ℝ) * h := by
+    have hduration : z.val 3 - z.val 2 = (f : ℝ) * h := by
       rw [hs, ht]
       ring
     have hn₃ : |(f : ℝ) * h| ≤ 2 * b := by
       rw [← hduration]
-      have htriangle : |z.1 3 - z.1 2| ≤ |z.1 3| + |z.1 2| := by
-        simpa only [sub_zero, zero_sub, abs_neg] using abs_sub_le (z.1 3) 0 (z.1 2)
+      have htriangle : |z.val 3 - z.val 2| ≤ |z.val 3| + |z.val 2| := by
+        simpa only [sub_zero, zero_sub, abs_neg] using abs_sub_le (z.val 3) 0 (z.val 2)
       exact htriangle.trans (by linarith only [hbox 3, hbox 2])
     -- Every valid box point has all four numerators in the encoded range.
     have hb₂ : b ≤ 2 * b := by linarith only [hb]
@@ -265,7 +265,7 @@ theorem mem_zeroDecayNet {b : ℝ} (hb : 2 ≤ b) (k : ℕ) (z : X) :
     refine Finset.mem_filter.mpr ⟨Finset.mem_image.mpr
       ⟨![n₀, n₁, n₂, n₃], Finset.mem_univ _, ?_⟩, hbox, hlo, hhi⟩
     change ![((n₀.val : ℝ) - M) * h, ((n₁.val : ℝ) - M) * h, ((n₂.val : ℝ) - M) * h,
-      (((n₂.val : ℝ) - M) + ((n₃.val : ℝ) - M)) * h] = z.1
+      (((n₂.val : ℝ) - M) + ((n₃.val : ℝ) - M)) * h] = z.val
     rw [he₀, he₁, he₂, he₃]
     exact hz.symm
 
@@ -359,21 +359,21 @@ private theorem inward_time_box {b t s t' s' : ℝ}
   exact ⟨abs_le.mpr ⟨htlo, hord.trans hshi⟩, abs_le.mpr ⟨htlo.trans hord, hshi⟩⟩
 
 private theorem approximation_at_level {b : ℝ} (hb : 2 ≤ b) (k : ℕ) (v : X)
-    (hv : ∀ i, |v.1 i| ≤ b) (hlo : zeroDecayScale k ≤ min (v.1 3 - v.1 2) 1 / 4)
-    (hhi : v.1 3 - v.1 2 ≤ 32 * b * zeroDecayScale k) :
+    (hv : ∀ i, |v.val i| ≤ b) (hlo : zeroDecayScale k ≤ min (v.val 3 - v.val 2) 1 / 4)
+    (hhi : v.val 3 - v.val 2 ≤ 32 * b * zeroDecayScale k) :
     ∃ u ∈ zeroDecayNet b k,
-      (v.1 3 - v.1 2) / 2 ≤ u.1 3 - u.1 2 ∧ u.1 3 - u.1 2 ≤ v.1 3 - v.1 2 ∧
-      ‖u.1 - v.1‖ ≤ mesh[b, k] ∧
-      mesh[b, k] ≤ (min (v.1 3 - v.1 2) 1 / (4 * b)) ^ 3 ∧
-      b * ‖u.1 - v.1‖ ^ (1 / 3 : ℝ) ≤ min (min (v.1 3 - v.1 2) (u.1 3 - u.1 2)) 1 / 2 ∧
+      (v.val 3 - v.val 2) / 2 ≤ u.val 3 - u.val 2 ∧ u.val 3 - u.val 2 ≤ v.val 3 - v.val 2 ∧
+      ‖u.val - v.val‖ ≤ mesh[b, k] ∧
+      mesh[b, k] ≤ (min (v.val 3 - v.val 2) 1 / (4 * b)) ^ 3 ∧
+      b * ‖u.val - v.val‖ ^ (1 / 3 : ℝ) ≤ min (min (v.val 3 - v.val 2) (u.val 3 - u.val 2)) 1 / 2 ∧
       (v ∈ zeroDecayNet b k → u = v) := by
-  let d := v.1 3 - v.1 2
+  let d := v.val 3 - v.val 2
   let r := zeroDecayScale k
   let h := mesh[b, k]
   have hb₀ : 0 < b := by linarith only [hb]
   have hh : 0 < h := zeroDecayMesh_pos hb₀ k
   have hr : 0 < r := zeroDecayScale_pos k
-  have hd : 0 < d := sub_pos.mpr v.2
+  have hd : 0 < d := sub_pos.mpr v.property
   -- The dyadic cutoff leaves at least four mesh widths in the input duration.
   have hmin : 4 * r ≤ min d 1 := by linarith only [hlo]
   obtain ⟨hdr, h1r⟩ := le_min_iff.mp hmin
@@ -399,22 +399,22 @@ private theorem approximation_at_level {b : ℝ} (hb : 2 ≤ b) (k : ℕ) (v : X
     rw [div_le_div_iff₀ hb₀ (by positivity)]
     exact (mul_le_mul_of_nonneg_right hmin hb₀.le).trans_eq' (by ring)
   -- Round space toward zero and the time endpoints inward on the same mesh.
-  let a := spatialNumerator h (v.1 0)
-  let c := spatialNumerator h (v.1 1)
-  let e := ⌈v.1 2 / h⌉
-  let f := ⌊v.1 3 / h⌋
+  let a := spatialNumerator h (v.val 0)
+  let c := spatialNumerator h (v.val 1)
+  let e := ⌈v.val 2 / h⌉
+  let f := ⌊v.val 3 / h⌋
   let t := (e : ℝ) * h
   let s := (f : ℝ) * h
-  obtain ⟨ht₁, ht₂, hs₁, hs₂, hshort, hlong⟩ := inward_rounding_bounds h (v.1 2) (v.1 3) hh
+  obtain ⟨ht₁, ht₂, hs₁, hs₂, hshort, hlong⟩ := inward_rounding_bounds h (v.val 2) (v.val 3) hh
   have hhalf : d / 2 ≤ s - t := by linarith only [hshort, hfit]
   have horder : t < s := sub_pos.mp (lt_of_lt_of_le (by positivity) hhalf)
   let u : X := ⟨![(a : ℝ) * h, (c : ℝ) * h, t, s], horder⟩
-  have huDuration : u.1 3 - u.1 2 = s - t := rfl
-  obtain ⟨ha₁, ha₂⟩ := spatial_rounding_bounds h (v.1 0) hh
-  obtain ⟨hc₁, hc₂⟩ := spatial_rounding_bounds h (v.1 1) hh
+  have huDuration : u.val 3 - u.val 2 = s - t := rfl
+  obtain ⟨ha₁, ha₂⟩ := spatial_rounding_bounds h (v.val 0) hh
+  obtain ⟨hc₁, hc₂⟩ := spatial_rounding_bounds h (v.val 1) hh
   obtain ⟨htbox, hsbox⟩ := inward_time_box (hv 2) (hv 3) ht₁ hs₂ horder.le
-  have ht_error : |t - v.1 2| < h := by rw [abs_of_nonneg (sub_nonneg.mpr ht₁)]; linarith only [ht₂]
-  have hs_error : |s - v.1 3| < h := by rw [abs_of_nonpos (sub_nonpos.mpr hs₂)]; linarith only [hs₁]
+  have ht_error : |t - v.val 2| < h := by rw [abs_of_nonneg (sub_nonneg.mpr ht₁)]; linarith only [ht₂]
+  have hs_error : |s - v.val 3| < h := by rw [abs_of_nonpos (sub_nonpos.mpr hs₂)]; linarith only [hs₁]
   -- The duration numerator is the difference of the two endpoint numerators.
   have hu : u ∈ zeroDecayNet b k := (mem_zeroDecayNet hb k u).mpr (by
     refine ⟨?_, ?_, ?_, a, c, e, f - e, ?_⟩
@@ -434,7 +434,7 @@ private theorem approximation_at_level {b : ℝ} (hb : 2 ≤ b) (k : ℕ) (v : X
         ![(a : ℝ) * h, (c : ℝ) * h, t, ((e : ℝ) + ((f - e : ℤ) : ℝ)) * h]
       rw [hs_grid])
   -- In the product sup norm the four coordinate errors cost just one mesh width.
-  have herr : ‖u.1 - v.1‖ ≤ h := by
+  have herr : ‖u.val - v.val‖ ≤ h := by
     apply (pi_norm_le_iff_of_nonneg hh.le).mpr
     intro i
     rw [Pi.sub_apply, Real.norm_eq_abs]
@@ -443,7 +443,7 @@ private theorem approximation_at_level {b : ℝ} (hb : 2 ≤ b) (k : ℕ) (v : X
     · exact hc₂.le
     · exact ht_error.le
     · exact hs_error.le
-  have hroot : ‖u.1 - v.1‖ ^ (1 / 3 : ℝ) ≤ r / b := by
+  have hroot : ‖u.val - v.val‖ ^ (1 / 3 : ℝ) ≤ r / b := by
     calc
       _ ≤ ((r / b) ^ 3) ^ (1 / 3 : ℝ) :=
         Real.rpow_le_rpow (norm_nonneg _) (herr.trans hcube) (by norm_num)
@@ -465,22 +465,22 @@ private theorem approximation_at_level {b : ℝ} (hb : 2 ≤ b) (k : ℕ) (v : X
   · -- On a grid hit each rounding operation returns its original coordinate.
     intro hgrid
     obtain ⟨_, _, _, a₀, c₀, e₀, f₀, hv_grid⟩ := (mem_zeroDecayNet hb k v).mp hgrid
-    have hv₀ : v.1 0 = (a₀ : ℝ) * h := congrFun hv_grid 0
-    have hv₁ : v.1 1 = (c₀ : ℝ) * h := congrFun hv_grid 1
-    have hv₂ : v.1 2 = (e₀ : ℝ) * h := congrFun hv_grid 2
-    have hv₃ : v.1 3 = ((e₀ + f₀ : ℤ) : ℝ) * h := by
+    have hv₀ : v.val 0 = (a₀ : ℝ) * h := congrFun hv_grid 0
+    have hv₁ : v.val 1 = (c₀ : ℝ) * h := congrFun hv_grid 1
+    have hv₂ : v.val 2 = (e₀ : ℝ) * h := congrFun hv_grid 2
+    have hv₃ : v.val 3 = ((e₀ + f₀ : ℤ) : ℝ) * h := by
       rw [Int.cast_add]
       exact congrFun hv_grid 3
     apply Subtype.ext
     funext i
     fin_cases i
-    · change (spatialNumerator h (v.1 0) : ℝ) * h = v.1 0
+    · change (spatialNumerator h (v.val 0) : ℝ) * h = v.val 0
       rw [hv₀, spatialNumerator_grid h hh a₀]
-    · change (spatialNumerator h (v.1 1) : ℝ) * h = v.1 1
+    · change (spatialNumerator h (v.val 1) : ℝ) * h = v.val 1
       rw [hv₁, spatialNumerator_grid h hh c₀]
-    · change (⌈v.1 2 / h⌉ : ℝ) * h = v.1 2
+    · change (⌈v.val 2 / h⌉ : ℝ) * h = v.val 2
       rw [hv₂, (zeroDecay_grid_coincidence h hh e₀).1]
-    · change (⌊v.1 3 / h⌋ : ℝ) * h = v.1 3
+    · change (⌊v.val 3 / h⌋ : ℝ) * h = v.val 3
       rw [hv₃, (zeroDecay_grid_coincidence h hh (e₀ + f₀)).2]
 
 /-- DOV `P:zero-decay`, lines 2850–2854, states the existence of an
@@ -491,18 +491,18 @@ coincidence. The earlier level choice at line 2845 serves the modulus
 argument for a pair already satisfying `E:u1u2`; it is distinct from this
 clipped-duration approximation level. The mesh bound in terms of duration
 is included for interpolation. -/
-theorem zeroDecayNet_approx {b : ℝ} (hb : 2 ≤ b) (v : X) (hv : ∀ i, |v.1 i| ≤ b) :
-    ∃ k : ℕ, 1 ≤ k ∧ zeroDecayScale k ≤ min (v.1 3 - v.1 2) 1 / 4 ∧
-      min (v.1 3 - v.1 2) 1 / 4 < 2 * zeroDecayScale k ∧
+theorem zeroDecayNet_approx {b : ℝ} (hb : 2 ≤ b) (v : X) (hv : ∀ i, |v.val i| ≤ b) :
+    ∃ k : ℕ, 1 ≤ k ∧ zeroDecayScale k ≤ min (v.val 3 - v.val 2) 1 / 4 ∧
+      min (v.val 3 - v.val 2) 1 / 4 < 2 * zeroDecayScale k ∧
       ∃ u ∈ zeroDecayNet b k,
-        (v.1 3 - v.1 2) / 2 ≤ u.1 3 - u.1 2 ∧ u.1 3 - u.1 2 ≤ v.1 3 - v.1 2 ∧
-        ‖u.1 - v.1‖ ≤ mesh[b, k] ∧
-        mesh[b, k] ≤ (min (v.1 3 - v.1 2) 1 / (4 * b)) ^ 3 ∧
-        b * ‖u.1 - v.1‖ ^ (1 / 3 : ℝ) ≤ min (min (v.1 3 - v.1 2) (u.1 3 - u.1 2)) 1 / 2 ∧
+        (v.val 3 - v.val 2) / 2 ≤ u.val 3 - u.val 2 ∧ u.val 3 - u.val 2 ≤ v.val 3 - v.val 2 ∧
+        ‖u.val - v.val‖ ≤ mesh[b, k] ∧
+        mesh[b, k] ≤ (min (v.val 3 - v.val 2) 1 / (4 * b)) ^ 3 ∧
+        b * ‖u.val - v.val‖ ^ (1 / 3 : ℝ) ≤ min (min (v.val 3 - v.val 2) (u.val 3 - u.val 2)) 1 / 2 ∧
         (v ∈ zeroDecayNet b k → u = v) := by
-  have hbox : v.1 3 - v.1 2 ≤ 2 * b := by
+  have hbox : v.val 3 - v.val 2 ≤ 2 * b := by
     linarith only [(abs_le.mp (hv 3)).2, (abs_le.mp (hv 2)).1]
-  obtain ⟨k, hk, hlo, hlt, hhi⟩ := exists_zeroDecay_level hb (sub_pos.mpr v.2) hbox
+  obtain ⟨k, hk, hlo, hlt, hhi⟩ := exists_zeroDecay_level hb (sub_pos.mpr v.property) hbox
   exact ⟨k, hk, hlo, hlt, approximation_at_level hb k v hv hlo hhi⟩
 
 end PathLaws.DL

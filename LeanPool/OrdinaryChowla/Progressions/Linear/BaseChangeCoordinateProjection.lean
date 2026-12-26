@@ -32,7 +32,7 @@ theorem baseChange_coordinate_eq
     (x : ℝ ⊗[ℚ] V) (i : κ) :
     (c.baseChange ℝ).repr (P.baseChange ℝ x) i = (b.baseChange ℝ).repr x (r i) := by
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul t x =>
     rw [LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul,
       Basis.baseChange_repr_tmul, hP]
@@ -47,7 +47,7 @@ theorem baseChange_coordinate_projector_repr
       if p i then (b.baseChange ℝ).repr x i else 0 := by
   induction x using TensorProduct.inductionOn with
   | add x y hx hy =>
-    simp only [map_add, Finsupp.add_apply] at *
+    simp only [map_add, add_apply] at *
     rw [hx, hy]
     split_ifs <;> simp
   | tmul r x =>

@@ -180,9 +180,9 @@ theorem infra_713s_wu_limit {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     (hG : ∀ i : Set.Iio k, W.permitted (X := C.stage i) (Y := N i) (G i))
     (hG' : ∀ i : Set.Iio k, W.permitted (X := C'.stage (E i)) (Y := N i) (G' i))
     (hnG : ∀ i j (h : i ≤ j), SystemArrow.comp (G i) (n i j h) =
-      SystemArrow.comp (C.step (show i.1 ≤ j.1 from h)) (G j))
+      SystemArrow.comp (C.step (show i.val ≤ j.val from h)) (G j))
     (hnG' : ∀ i j (h : i ≤ j), SystemArrow.comp (G' i) (n i j h) =
-      SystemArrow.comp (C'.step (E.monotone (show i.1 ≤ j.1 from h))) (G' j)) :
+      SystemArrow.comp (C'.step (E.monotone (show i.val ≤ j.val from h))) (G' j)) :
     ∃ (U : W.Object μ hμ)
       (l : ∀ i : Set.Iio k, SystemArrow K S (W.asSystem hμ (N i)) (W.asSystem hμ U))
       (Gk : SystemArrow K S (W.asSystem hμ (C.stage k)) (W.asSystem hμ U))
@@ -190,9 +190,9 @@ theorem infra_713s_wu_limit {K : AbstractElementaryClass.{u}} {S : SystemShape.{
       (∀ i, W.permitted (X := N i) (Y := U) (l i)) ∧
       W.permitted (X := C.stage k) (Y := U) Gk ∧ W.permitted (X := C'.stage (E k)) (Y := U) Gk' ∧
       (∀ i j (h : i ≤ j), SystemArrow.comp (n i j h) (l j) = l i) ∧
-      (∀ i : Set.Iio k, SystemArrow.comp (C.step (le_of_lt i.2)) Gk = SystemArrow.comp (G i)
+      (∀ i : Set.Iio k, SystemArrow.comp (C.step (le_of_lt i.property)) Gk = SystemArrow.comp (G i)
         (l i)) ∧
-      (∀ i : Set.Iio k, SystemArrow.comp (C'.step (E.monotone (le_of_lt i.2))) Gk' =
+      (∀ i : Set.Iio k, SystemArrow.comp (C'.step (E.monotone (le_of_lt i.property))) Gk' =
         SystemArrow.comp (G' i) (l i)) := by
   classical
   have hU := hW.1
@@ -207,17 +207,17 @@ theorem infra_713s_wu_limit {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     intro v
     refine ⟨{p | p.1 ∈ D}, ?_, fun i x => ?_⟩
     · calc #{p : Σ i : Set.Iio k, ((W.asSystem hμ (N i)).obj v).carrier | p.1 ∈ D}
-          ≤ #(Σ d : D, ((W.asSystem hμ (N d.1)).obj v).carrier) := by
-            refine Cardinal.mk_le_of_injective (f := fun p => ⟨⟨p.1.1, p.2⟩, p.1.2⟩) ?_
+          ≤ #(Σ d : D, ((W.asSystem hμ (N d.val)).obj v).carrier) := by
+            refine Cardinal.mk_le_of_injective (f := fun p => ⟨⟨p.val.1, p.property⟩, p.val.2⟩) ?_
             rintro ⟨⟨a, x⟩, ha⟩ ⟨⟨b, y⟩, hb⟩ h
             simp only [Sigma.mk.inj_iff, Subtype.mk.injEq] at h
             obtain ⟨rfl, h2⟩ := h
             obtain rfl := eq_of_heq h2
             rfl
-        _ = Cardinal.sum (fun d : D => #((W.asSystem hμ (N d.1)).obj v).carrier) :=
+        _ = Cardinal.sum (fun d : D => #((W.asSystem hμ (N d.val)).obj v).carrier) :=
           Cardinal.mk_sigma _
         _ ≤ Cardinal.sum (fun _ : D => μ) :=
-          Cardinal.sum_le_sum _ _ fun d => (W.vertex_card hμ (N d.1) v).le
+          Cardinal.sum_le_sum _ _ fun d => (W.vertex_card hμ (N d.val) v).le
         _ = #D * μ := by rw [Cardinal.sum_const']
         _ ≤ μ * μ := mul_le_mul_left hD μ
         _ = μ := Cardinal.mul_eq_self hμ0
@@ -228,7 +228,8 @@ theorem infra_713s_wu_limit {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   obtain ⟨U, l, hl, hlc, -, -⟩ := hU.union hμ (Set.Iio k) N n hn hid hcomp hcardN
   -- both continuous stages factor through the union (aec.tex 3058 "coherent unions")
   obtain ⟨Gk, hGk, hGkc⟩ := infra_713s_wu_factor_continuous hW C k hs hne
-    (fun i : Set.Iio k => i.1) (fun _ _ h => h) (fun i => i.2) (fun j hj => ⟨⟨j, hj⟩, le_rfl⟩)
+    (fun i : Set.Iio k => i.val) (fun _ _ h => h) (fun i => i.property)
+      (fun j hj => ⟨⟨j, hj⟩, le_rfl⟩)
     U (fun i => SystemArrow.comp (G i) (l i)) (fun i => W.comp _ _ (hG i) (hl i))
     (fun i j h => by
       rw [← hlc i j h]
@@ -241,7 +242,7 @@ theorem infra_713s_wu_limit {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   obtain ⟨i0, hi0⟩ := hne
   obtain ⟨Gk', hGk', hGkc'⟩ := infra_713s_wu_factor_continuous hW C' (E k) hs'
     ⟨E i0, E.lt_iff_lt.2 hi0⟩
-    (fun i : Set.Iio k => E i.1) (fun _ _ h => E.monotone h) (fun i => E.lt_iff_lt.2 i.2)
+    (fun i : Set.Iio k => E i.val) (fun _ _ h => E.monotone h) (fun i => E.lt_iff_lt.2 i.property)
     (fun j hj => ⟨⟨E.symm j, by simpa using (E.symm.lt_iff_lt.2 hj)⟩, by simp⟩)
     U (fun i => SystemArrow.comp (G' i) (l i)) (fun i => W.comp _ _ (hG' i) (hl i))
     (fun i j h => by

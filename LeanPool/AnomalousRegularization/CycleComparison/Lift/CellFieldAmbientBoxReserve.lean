@@ -867,7 +867,7 @@ theorem cellFieldInverse_window_time_integral (p q sZ : ℕ) (hq : 2 ≤ q) (hsZ
       (WithTop.coe_le_coe.mpr horder))
     (fun l s _ x => by
       exact congrArg (fun w => ((l w : ℝ) : ℂ))
-        (cell_periodic_linear_profile par.rev _ (hper _ (Set.projIcc a b hab s).2 X) x))
+        (cell_periodic_linear_profile par.rev _ (hper _ (Set.projIcc a b hab s).property X) x))
     (fun l j hj s _ x _ => hjet l j hj s x) t ht z
   have he (s : ℝ) (hs : s ∈ uIcc a t) : F s (z par.rev) = f s X z := by
     rw [uIcc_of_le ht.1] at hs
@@ -931,7 +931,7 @@ theorem liftApply_first_linear_dual_profile_eq (sX sZ : ℕ)
     (fun r => G (Set.projIcc a b P.window r)) (setting_cell_metric P X)
     (localCellDrift a b P.window Q.v) W
     (localCellDrift_measurable a b P.window Q.v (setting_drift_continuous P) P.v_meas)
-    (fun r y => hW _ (Set.projIcc a b P.window r).2 y) par
+    (fun r y => hW _ (Set.projIcc a b P.window r).property y) par
     (fun r y => setting_transverse_drift_zero P _ y) F c sZ a b P.window hc' l
     (by simpa only [F, map_smul, smul_eq_mul, clampedFirstSourceProfile] using!
       setting_first_clamped_profile_measurable P (l U))

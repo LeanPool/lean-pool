@@ -127,44 +127,44 @@ theorem card_dvd_sum_ptStab_eq_bot [Fintype P] [Fintype T] :
     simpa [mul_assoc] using h'
   let X := {σ // σ ∈ D}
   let act : MulAction P X :=
-    { smul g σ := ⟨σ.1.image (g • ·), hD σ.1 σ.2 g⟩
+    { smul g σ := ⟨σ.val.image (g • ·), hD σ.val σ.property g⟩
       one_smul σ := Subtype.ext (by
-        change σ.1.image ((1 : P) • ·) = σ.1
+        change σ.val.image ((1 : P) • ·) = σ.val
         simp)
       mul_smul g h σ := Subtype.ext (by
-        change σ.1.image ((g * h) • ·) = (σ.1.image (h • ·)).image (g • ·)
+        change σ.val.image ((g * h) • ·) = (σ.val.image (h • ·)).image (g • ·)
         rw [Finset.image_image]
         congr 1
         funext x
         exact mul_smul g h x) }
-  have hcard : ∀ (g : P) (σ : X), (g • σ).1.card = σ.1.card := fun g σ =>
+  have hcard : ∀ (g : P) (σ : X), (g • σ).val.card = σ.val.card := fun g σ =>
     Finset.card_image_of_injective _ (MulAction.injective g)
   have hstab : ∀ σ : X, stabilizer P σ = ⊥ := by
     intro σ
     rw [eq_bot_iff]
     intro g hg
-    have himg : σ.1.image (g • ·) = σ.1 := congrArg Subtype.val (mem_stabilizer_iff.1 hg)
-    have hσ := σ.2
+    have himg : σ.val.image (g • ·) = σ.val := congrArg Subtype.val (mem_stabilizer_iff.1 hg)
+    have hσ := σ.property
     simp only [D, Finset.mem_filter] at hσ
     have := mem_ptStab_of_image_eq hmono hσ.1.2.2 himg
     rwa [hσ.2] at this
   rw [← Finset.sum_coe_sort D]
-  change (Fintype.card P : ℤ) ∣ ∑ σ : X, (-1 : ℤ) ^ (σ.1.card + 1)
+  change (Fintype.card P : ℤ) ∣ ∑ σ : X, (-1 : ℤ) ^ (σ.val.card + 1)
   rw [← (selfEquivSigmaOrbits P X).symm.sum_comp, Fintype.sum_sigma]
   refine Finset.dvd_sum fun ω _ => ?_
   have hconst : ∀ y : orbit P ω.out,
-      (-1 : ℤ) ^ (((selfEquivSigmaOrbits P X).symm ⟨ω, y⟩).1.card + 1) =
-        (-1 : ℤ) ^ (ω.out.1.card + 1) := by
+      (-1 : ℤ) ^ (((selfEquivSigmaOrbits P X).symm ⟨ω, y⟩).val.card + 1) =
+        (-1 : ℤ) ^ (ω.out.val.card + 1) := by
     intro y
-    obtain ⟨g, hg⟩ := y.2
-    change (-1 : ℤ) ^ ((y : X).1.card + 1) = _
+    obtain ⟨g, hg⟩ := y.property
+    change (-1 : ℤ) ^ ((y : X).val.card + 1) = _
     rw [← hg, hcard]
   rw [Finset.sum_congr rfl fun y _ => hconst y, Finset.sum_const, nsmul_eq_mul,
     Finset.card_univ]
   have h := card_orbit_mul_card_stabilizer_eq_card_group P ω.out
   have h1 : Fintype.card (stabilizer P ω.out) = 1 :=
     Fintype.card_eq_one_iff.2 ⟨1, fun x => Subtype.ext (by
-      have hx : (x : P) ∈ (⊥ : Subgroup P) := hstab ω.out ▸ x.2
+      have hx : (x : P) ∈ (⊥ : Subgroup P) := hstab ω.out ▸ x.property
       exact Subgroup.mem_bot.1 hx)⟩
   rw [h1, mul_one] at h
   rw [h]

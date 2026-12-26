@@ -36,7 +36,7 @@ def rawRationalTransposeCoordinate {d : ℕ}
     (A : Matrix (Fin d) (Fin d) ℚ) (v : Fin d → ℚ)
     (j : Fin d) : RawRat :=
   rawRatListDot RawRat.zero
-    (rationalColumnOfRows (rationalMatrixRows A) j.1)
+    (rationalColumnOfRows (rationalMatrixRows A) j.val)
     (List.ofFn v)
 
 theorem rawRationalTransposeCoordinate_value {d : ℕ}
@@ -61,12 +61,12 @@ theorem rawRationalTransposeCoordinate_width_le_word {d : ℕ}
     (j : Fin d) :
     rawRatWidth (rawRationalTransposeCoordinate A v j) ≤
       (rationalTransposeMulVectorCanonicalWord A v).length := by
-  let column := rationalColumnOfRows (rationalMatrixRows A) j.1
+  let column := rationalColumnOfRows (rationalMatrixRows A) j.val
   let vector := List.ofFn v
   have hwidth := rawRatWidth_listDot_le RawRat.zero column vector
   simp only [rawRatWidth_zero] at hwidth
   have hcost := rawRatListDotCost_le_codeLength column vector
-  have hcolumn := rationalColumnOfRows_code_length_le j.1
+  have hcolumn := rationalColumnOfRows_code_length_le j.val
     (rationalMatrixRows A) (rationalMatrixRows_haveColumn A j)
   have hcolumn' :
       (binaryListCode rationalEntryBinaryCode column).length ≤
@@ -620,7 +620,7 @@ theorem machineRationalTransposeMulVectorStep_semantics {d : ℕ}
           (binaryListCode rationalEntryBinaryCode
             (rationalTransposePrefix A v k).reverse)).take
         (machineRationalTransposeMulVectorInputBound word).length) _ _ = _
-  rw [show finUnaryCode j = List.replicate j.1 true by rfl,
+  rw [show finUnaryCode j = List.replicate j.val true by rfl,
     machineRationalMatrixTransposeMulVectorEntryCode_encode]
   change machineRationalTransposeMulVectorPack _
       ((pair (rationalEntryBinaryCode

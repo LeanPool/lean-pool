@@ -245,14 +245,14 @@ noncomputable def normalization (v : Place k K) :
 /-- The normalized `ℤᵐ⁰`-valued valuation associated to a coordinate-free place. -/
 noncomputable def valuation (v : Place k K) : Valuation K ℤᵐ⁰ :=
   v.toValuationSubring.valuation.restrict.map
-    (OrderMonoidWithZeroHomClass.toOrderMonoidWithZeroHom v.normalization)
+    (OrderMonoidWithZeroHom.ofClass v.normalization)
 
 /-- The normalized valuation is equivalent to the canonical valuation of the valuation
 subring. -/
 theorem valuation_isEquiv_canonical (v : Place k K) :
     v.valuation.IsEquiv v.toValuationSubring.valuation := by
   exact (Valuation.isEquiv_map_self_of_strictMono
-    (OrderMonoidWithZeroHomClass.toOrderMonoidWithZeroHom v.normalization)
+    (OrderMonoidWithZeroHom.ofClass v.normalization)
     v.normalization.injective).trans
       v.toValuationSubring.valuation.isEquiv_restrict.symm
 
@@ -275,7 +275,7 @@ instance valuation_isTrivialOn (v : Place k K) : v.valuation.IsTrivialOn k where
       rw [v.toValuationSubring.valuation_le_one_iff]
       exact v.triv_on_k c⁻¹
     have hmap_ne : w (algebraMap k K c) ≠ 0 := by simp [hc]
-    have hmap_pos : 0 < w (algebraMap k K c) := zero_lt_iff.mpr hmap_ne
+    have hmap_pos : 0 < w (algebraMap k K c) := pos_iff_ne_zero.mpr hmap_ne
     have hinv_le : (w (algebraMap k K c))⁻¹ ≤ 1 := by
       simpa only [map_inv₀, map_inv] using hc_inv_le
     have hw : w (algebraMap k K c) = 1 :=
@@ -611,7 +611,7 @@ theorem principalDivisorA_algebraMap (c : kˣ) :
     principalDivisorA k K
         (Additive.ofMul (Units.map (algebraMap k K) c)) = 0 := by
   ext v
-  simp only [Finsupp.zero_apply]
+  simp only [zero_apply]
   have hv := placeValuation_eq_exp_neg_principalDivisor k K
     (Additive.ofMul (Units.map (algebraMap k K) c)) v
   change placeValuation k K v (algebraMap k K (c : k)) = _ at hv

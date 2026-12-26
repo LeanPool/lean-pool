@@ -70,7 +70,7 @@ noncomputable def GlobalExistence.volterra (b : ℝ → E → E)
     have hcont := GlobalExistence.continuous_curveRhs b hb had u
     have hprim : Continuous (fun t : ℝ => ∫ r in s..t, GlobalExistence.curveRhs b had u r) :=
       (intervalIntegral.differentiable_integral_of_continuous hcont).continuous
-    exact (continuous_const.add hprim).comp continuous_subtype_val⟩
+    exact (continuous_const.add hprim).comp continuous_subtypeVal⟩
 
 theorem GlobalExistence.volterra_apply (b : ℝ → E → E)
     (hb : Continuous (fun p : ℝ × E => b p.1 p.2))
@@ -132,7 +132,7 @@ theorem GlobalExistence.dist_iterate_volterra_apply_le
           have hiter := ih ⟨r, hr'⟩
           simp only [dist_eq_norm] at hpoint
           rw [dist_eq_norm] at hiter
-          have hscalar : 0 ≤ (K : ℝ) := (K : ℝ≥0).property
+          have hscalar : 0 ≤ (K : ℝ) := K.val_nonneg
           calc
             ‖GlobalExistence.curveRhs b had ((GlobalExistence.volterra b hb had s x)^[n] u) r -
                 GlobalExistence.curveRhs b had ((GlobalExistence.volterra b hb had s x)^[n] v) r‖

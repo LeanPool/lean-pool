@@ -70,6 +70,136 @@ private theorem stagePiece_card {K : AbstractElementaryClass.{u}} {n : ℕ}
       _ = A.kappa s := by rw [retain s hs hk, hcard]
   · exact grow s hs (le_antisymm (hmax s hs) (not_lt.mp hk))
 
+private theorem infra_14_3_st_succ_assignment
+    {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
+    {γ κ : Cardinal.{u}} {D : MinimalData K}
+    {X Y : GeometricSystem K n L} {PX : X.IsPointed D} {PY : Y.IsPointed D}
+    {h : PrescribedBoundaryIso K X Y}
+    {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier}
+    {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}
+    (A : CardinalAssignment n L γ)
+    (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ)
+    (S : LiftStage D PX PY h HX HY A κ)
+    (hcard : ∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s ∧ #(HY s hs) = A.kappa s)
+    (χ : Cardinal.{u}) (hχ : γ ≤ χ) (hχκ : χ < κ)
+    (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
+    (holdX : ∀ t, Model.card (S.UX.vertex t) ≤ χ)
+    (hρS : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ S.rho) :
+    ∃ (Q : Set (Finset (Fin n))) (σ : Finset (Fin n) → Cardinal.{u})
+      (A' : CardinalAssignment (n + 1) (extendFamily n L Q) γ),
+      Q ⊆ L ∧ UpwardClosed L Q ∧
+      (∀ s, s ∈ Q → s ∈ L ∧ A.kappa s = κ) ∧
+      (∀ s, s ∈ L → s ∉ Q → A.kappa s < κ) ∧
+      (∀ s (hs : s ∈ L), #(S.UX.piece s hs) = if A.kappa s < κ then A.kappa s else S.rho) ∧
+      (∀ s (hs : s ∈ L), #(S.UY.piece s hs) = if A.kappa s < κ then A.kappa s else S.rho) ∧
+      (∀ s, s ∈ L → σ s = if A.kappa s < κ then A.kappa s else S.rho) ∧
+      (∀ s, s ∈ L → γ ≤ σ s) ∧
+      (∀ s t, s ∈ L → t ∈ L → s ⊆ t → σ s ≤ σ t) ∧
+      (∀ s, s ∈ L → σ s ≤ χ) ∧
+      (∀ s, s ∈ L → A'.kappa (castUp n s) = σ s) ∧
+      (∀ s, s ∈ Q → A'.kappa (withLast n s) = χ) ∧
+      ∀ t, t ∈ extendFamily n L Q → A'.kappa t < κ := by
+  classical
+  -- the growing labels Q = {s ∈ L : κ_s = κ}
+  let Q : Set (Finset (Fin n)) := {s | s ∈ L ∧ A.kappa s = κ}
+  have hQ : Q ⊆ L := fun s hs => hs.1
+  have hQu : UpwardClosed L Q := infra_14_3_st_upclosed A hmax
+  have hlt : ∀ s (hs : s ∈ L), s ∉ Q → A.kappa s < κ := fun s hs hnq =>
+    lt_of_le_of_ne (hmax s hs) (fun e => hnq ⟨hs, e⟩)
+  -- old piece sizes
+  have hσX := stagePiece_card A hmax S.intoX HX (fun s hs => (hcard s hs).1)
+    S.retainPieceX S.growX
+  have hσY := stagePiece_card A hmax S.intoY HY (fun s hs => (hcard s hs).2)
+    S.retainPieceY S.growY
+  let σ : Finset (Fin n) → Cardinal.{u} := fun s =>
+    haveI := Classical.propDecidable (s ∈ L)
+    if s ∈ L then (if A.kappa s < κ then A.kappa s else S.rho) else γ
+  have hσ : ∀ s, s ∈ L → σ s = if A.kappa s < κ then A.kappa s else S.rho := fun s hs => by
+    simp [σ, hs]
+  have hσγ : ∀ s, s ∈ L → γ ≤ σ s := by
+    intro s hs
+    rw [hσ s hs]
+    split_ifs
+    · exact A.lower s hs
+    · exact S.rho_ge
+  have hσmono : ∀ s t, s ∈ L → t ∈ L → s ⊆ t → σ s ≤ σ t := by
+    intro s t hs ht hst
+    rw [hσ s hs, hσ t ht]
+    split_ifs with h1 h2 h2
+    · exact A.mono s t hs ht hst
+    · exact hρS s hs h1
+    · exact absurd (lt_of_le_of_lt (le_antisymm (hmax s hs)
+      (not_lt.mp h1) ▸ A.mono s t hs ht hst) h2)
+        (lt_irrefl _)
+    · exact le_rfl
+  have hσχ : ∀ s, s ∈ L → σ s ≤ χ := by
+    intro s hs
+    rw [hσ s hs]
+    split_ifs with hk
+    · exact hsmall s hs hk
+    · rw [← S.growX s hs (le_antisymm (hmax s hs) (not_lt.mp hk))]
+      exact (mk_set_le _).trans (holdX s)
+  obtain ⟨A', hA'old, hA'new, hA'lt⟩ := infra_14_3_st_ext_assign hQ σ hσγ hσmono hσχ hχ hχκ
+  exact ⟨Q, σ, A', hQ, hQu, (fun s hs => hs), hlt, hσX, hσY, hσ, hσγ, hσmono, hσχ,
+    hA'old, hA'new, hA'lt⟩
+
+private theorem infra_14_3_st_succ_complements
+    {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
+    {γ κ : Cardinal.{u}} {D : MinimalData K}
+    {X Y : GeometricSystem K n L} {PX : X.IsPointed D} {PY : Y.IsPointed D}
+    {h : PrescribedBoundaryIso K X Y}
+    {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier}
+    {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}
+    (A : CardinalAssignment n L γ) (χ : Cardinal.{u})
+    (S : LiftStage D PX PY h HX HY A κ) (C : LiftCube D PX PY h HX HY A κ)
+    (keepX : GeometricArrow K S.UX C.UX) (keepY : GeometricArrow K S.UY C.UY)
+    (compX : ∀ s, (C.intoX.onVertex s).comp (keepX.onVertex s) = S.intoX.onVertex s)
+    (compY : ∀ s, (C.intoY.onVertex s).comp (keepY.onVertex s) = S.intoY.onVertex s)
+    (hgrow : ∀ s (hs : s ∈ L), A.kappa s = κ →
+      #↥(C.imgX s hs \ S.imgX s hs) = χ ∧ #↥(C.imgY s hs \ S.imgY s hs) = χ)
+    (Q : Set (Finset (Fin n)))
+    (hlt : ∀ s (_hs : s ∈ L), s ∉ Q → A.kappa s < κ) :
+    ∃ (CX' : ∀ s, s ∈ L → Set (C.UX.vertex s).carrier)
+      (CY' : ∀ s, s ∈ L → Set (C.UY.vertex s).carrier),
+      IsPieceExtension keepX CX' ∧ IsPieceExtension keepY CY' ∧
+      (∀ s (hs : s ∈ L), s ∉ Q → CX' s hs = ∅) ∧
+      (∀ s (hs : s ∈ L), s ∉ Q → CY' s hs = ∅) ∧
+      (∀ s (hs : s ∈ L), A.kappa s = κ → #(CX' s hs) = χ) ∧
+      (∀ s (hs : s ∈ L), A.kappa s = κ → #(CY' s hs) = χ) := by
+  classical
+  -- the complementary pieces of the growth arrows
+  let CX' : ∀ s, s ∈ L → Set (C.UX.vertex s).carrier := fun s hs =>
+    C.UX.piece s hs \ keepX.onVertex s '' S.UX.piece s hs
+  let CY' : ∀ s, s ∈ L → Set (C.UY.vertex s).carrier := fun s hs =>
+    C.UY.piece s hs \ keepY.onVertex s '' S.UY.piece s hs
+  have hCX : IsPieceExtension keepX CX' := fun s hs =>
+    ⟨Set.disjoint_sdiff_right, Set.union_sdiff_cancel (keepX.extends_piece s hs)⟩
+  have hCY : IsPieceExtension keepY CY' := fun s hs =>
+    ⟨Set.disjoint_sdiff_right, Set.union_sdiff_cancel (keepY.extends_piece s hs)⟩
+  have hCXn : ∀ s (hs : s ∈ L), s ∉ Q → CX' s hs = ∅ := by
+    intro s hs hnq
+    apply Set.image_eq_empty.mp
+    rw [growthComplement_image keepX S.intoX C.intoX compX s hs,
+      C.retainPieceX s hs (hlt s hs hnq), S.retainPieceX s hs (hlt s hs hnq)]
+    exact Set.sdiff_eq_empty.mpr le_rfl
+  have hCYn : ∀ s (hs : s ∈ L), s ∉ Q → CY' s hs = ∅ := by
+    intro s hs hnq
+    apply Set.image_eq_empty.mp
+    rw [growthComplement_image keepY S.intoY C.intoY compY s hs,
+      C.retainPieceY s hs (hlt s hs hnq), S.retainPieceY s hs (hlt s hs hnq)]
+    exact Set.sdiff_eq_empty.mpr le_rfl
+  have hCXc : ∀ s (hs : s ∈ L), A.kappa s = κ → #(CX' s hs) = χ := by
+    intro s hs hk
+    rw [← mk_image_eq (C.intoX.onVertex s).injective,
+      growthComplement_image keepX S.intoX C.intoX compX s hs]
+    exact (hgrow s hs hk).1
+  have hCYc : ∀ s (hs : s ∈ L), A.kappa s = κ → #(CY' s hs) = χ := by
+    intro s hs hk
+    rw [← mk_image_eq (C.intoY.onVertex s).injective,
+      growthComplement_image keepY S.intoY C.intoY compY s hs]
+    exact (hgrow s hs hk).2
+  exact ⟨CX', CY', hCX, hCY, hCXn, hCYn, hCXc, hCYc⟩
+
 theorem infra_14_3_st_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
@@ -126,77 +256,11 @@ theorem infra_14_3_st_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbound
       S.toLiftCube holdX holdY
   obtain ⟨φS, hφS_face, hφS_top, hφS_comm, hφS_pt⟩ := infra_14_3_st_full hpt S
   obtain ⟨h'C, hpt'C, happC⟩ := infra_14_3_st_restrict hpt C
-  -- the growing labels Q = {s ∈ L : κ_s = κ}
-  let Q : Set (Finset (Fin n)) := {s | s ∈ L ∧ A.kappa s = κ}
-  have hQ : Q ⊆ L := fun s hs => hs.1
-  have hQu : UpwardClosed L Q := infra_14_3_st_upclosed A hmax
-  have hlt : ∀ s (hs : s ∈ L), s ∉ Q → A.kappa s < κ := fun s hs hnq =>
-    lt_of_le_of_ne (hmax s hs) (fun e => hnq ⟨hs, e⟩)
-  -- old piece sizes
-  have hσX := stagePiece_card A hmax S.intoX HX (fun s hs => (hcard s hs).1)
-    S.retainPieceX S.growX
-  have hσY := stagePiece_card A hmax S.intoY HY (fun s hs => (hcard s hs).2)
-    S.retainPieceY S.growY
-  let σ : Finset (Fin n) → Cardinal.{u} := fun s =>
-    haveI := Classical.propDecidable (s ∈ L)
-    if s ∈ L then (if A.kappa s < κ then A.kappa s else S.rho) else γ
-  have hσ : ∀ s, s ∈ L → σ s = if A.kappa s < κ then A.kappa s else S.rho := fun s hs => by
-    simp [σ, hs]
-  have hσγ : ∀ s, s ∈ L → γ ≤ σ s := by
-    intro s hs
-    rw [hσ s hs]
-    split_ifs
-    · exact A.lower s hs
-    · exact S.rho_ge
-  have hσmono : ∀ s t, s ∈ L → t ∈ L → s ⊆ t → σ s ≤ σ t := by
-    intro s t hs ht hst
-    rw [hσ s hs, hσ t ht]
-    split_ifs with h1 h2 h2
-    · exact A.mono s t hs ht hst
-    · exact hρS s hs h1
-    · exact absurd (lt_of_le_of_lt (le_antisymm (hmax s hs)
-      (not_lt.mp h1) ▸ A.mono s t hs ht hst) h2)
-        (lt_irrefl _)
-    · exact le_rfl
-  have hσχ : ∀ s, s ∈ L → σ s ≤ χ := by
-    intro s hs
-    rw [hσ s hs]
-    split_ifs with hk
-    · exact hsmall s hs hk
-    · rw [← S.growX s hs (le_antisymm (hmax s hs) (not_lt.mp hk))]
-      exact (mk_set_le _).trans (holdX s)
-  obtain ⟨A', hA'old, hA'new, hA'lt⟩ := infra_14_3_st_ext_assign hQ σ hσγ hσmono hσχ hχ hχκ
-  -- the complementary pieces of the growth arrows
-  let CX' : ∀ s, s ∈ L → Set (C.UX.vertex s).carrier := fun s hs =>
-    C.UX.piece s hs \ keepX.onVertex s '' S.UX.piece s hs
-  let CY' : ∀ s, s ∈ L → Set (C.UY.vertex s).carrier := fun s hs =>
-    C.UY.piece s hs \ keepY.onVertex s '' S.UY.piece s hs
-  have hCX : IsPieceExtension keepX CX' := fun s hs =>
-    ⟨Set.disjoint_sdiff_right, Set.union_sdiff_cancel (keepX.extends_piece s hs)⟩
-  have hCY : IsPieceExtension keepY CY' := fun s hs =>
-    ⟨Set.disjoint_sdiff_right, Set.union_sdiff_cancel (keepY.extends_piece s hs)⟩
-  have hCXn : ∀ s (hs : s ∈ L), s ∉ Q → CX' s hs = ∅ := by
-    intro s hs hnq
-    apply Set.image_eq_empty.mp
-    rw [growthComplement_image keepX S.intoX C.intoX compX s hs,
-      C.retainPieceX s hs (hlt s hs hnq), S.retainPieceX s hs (hlt s hs hnq)]
-    exact Set.sdiff_eq_empty.mpr le_rfl
-  have hCYn : ∀ s (hs : s ∈ L), s ∉ Q → CY' s hs = ∅ := by
-    intro s hs hnq
-    apply Set.image_eq_empty.mp
-    rw [growthComplement_image keepY S.intoY C.intoY compY s hs,
-      C.retainPieceY s hs (hlt s hs hnq), S.retainPieceY s hs (hlt s hs hnq)]
-    exact Set.sdiff_eq_empty.mpr le_rfl
-  have hCXc : ∀ s (hs : s ∈ L), A.kappa s = κ → #(CX' s hs) = χ := by
-    intro s hs hk
-    rw [← mk_image_eq (C.intoX.onVertex s).injective,
-      growthComplement_image keepX S.intoX C.intoX compX s hs]
-    exact (hgrow s hs hk).1
-  have hCYc : ∀ s (hs : s ∈ L), A.kappa s = κ → #(CY' s hs) = χ := by
-    intro s hs hk
-    rw [← mk_image_eq (C.intoY.onVertex s).injective,
-      growthComplement_image keepY S.intoY C.intoY compY s hs]
-    exact (hgrow s hs hk).2
+  obtain ⟨Q, σ, A', hQ, hQu, hQspec, hlt, hσX, hσY, hσ, hσγ, hσmono, hσχ,
+      hA'old, hA'new, hA'lt⟩ :=
+    infra_14_3_st_succ_assignment A hmax S hcard χ hχ hχκ hsmall holdX hρS
+  obtain ⟨CX', CY', hCX, hCY, hCXn, hCYn, hCXc, hCYc⟩ :=
+    infra_14_3_st_succ_complements A χ S C keepX keepY compX compY hgrow Q hlt
   -- the two layers as systems of the enlarged shape L'
   obtain ⟨Z, PZ, a, b, ha, hb, hab, hpa, hpb, hrA, hrB⟩ :=
     infra_14_3_st_glue K D hD hls0 hL Q hQ hQu S.UX C.UX S.PUX C.PUX keepX hkXp CX' hCX hCXn
@@ -208,7 +272,9 @@ theorem infra_14_3_st_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     rcases mem_extendFamily.mp ht with ⟨s, hs, rfl⟩ | ⟨s, hq, rfl⟩
     · rw [hrA s hs, hrA' s hs, hA'old s hs, hσX s hs, hσY s hs, hσ s hs]
       exact ⟨rfl, rfl⟩
-    · rw [hrB s hq.1 hq, hrB' s hq.1 hq, hA'new s hq, hCXc s hq.1 hq.2, hCYc s hq.1 hq.2]
+    · rw [hrB s (hQspec s hq).1 hq, hrB' s (hQspec s hq).1 hq,
+        hA'new s hq, hCXc s (hQspec s hq).1 (hQspec s hq).2,
+        hCYc s (hQspec s hq).1 (hQspec s hq).2]
       exact ⟨rfl, rfl⟩
   -- the boundary prescription: f_i on the old cube, h_t on the enlarged proper faces
   let φ : ∀ s : Finset (Fin n), (Z.vertex (castUp n s)).carrier ≃[K.τ]

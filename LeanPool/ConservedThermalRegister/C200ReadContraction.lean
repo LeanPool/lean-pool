@@ -57,7 +57,7 @@ theorem mixture_defect (p : PMF I) (F : I → X → PMF X) (q h : X → ℝ≥0�
     _ ≤ eavg q (fun x => eavg p (fun i => a i x ^ 2)) :=
       tsum_le_tsum fun x =>
         mul_le_mul_right
-          ((pow_le_pow_left' (bd x) 2).trans (eavg_square _ _ p.tsum_coe (fun i => one i x)))
+          ((pow_le_pow_left (bd x) 2).trans (eavg_square _ _ p.tsum_coe (fun i => one i x)))
           _
     _ = eavg p (fun i => eavg q (fun x => a i x ^ 2)) :=
       by

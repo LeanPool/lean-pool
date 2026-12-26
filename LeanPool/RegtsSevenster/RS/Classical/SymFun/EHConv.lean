@@ -40,7 +40,7 @@ theorem hSub_empty (m : ℕ) :
   rw [hSub, Finset.filter_false_of_mem, Finset.sum_empty]
   intro w _ hall
   obtain ⟨i, hi⟩ := Multiset.card_pos_iff_exists_mem.mp
-    (by rw [w.2]; omega)
+    (by rw [w.property]; omega)
   exact absurd (hall i hi) (Finset.notMem_empty i)
 
 /-- The mixed e–h convolution with one extra variable. -/

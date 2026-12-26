@@ -45,7 +45,7 @@ theorem nativeStageLiftFamily_glued_gradient_factorial_spatial_energy_le
     (r : ℕ) (hrP : r + 1 ≤ P₀) (hrQ : r + 1 ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -132,7 +132,7 @@ theorem nativeStageLiftFamily_glued_strong_energy_le
     (I : Set ℝ) (hI : MeasurableSet I) (kset : ℝ → Finset ℤ)
     (hodd : ∀ t ∈ I, ∀ j ∈ kset t, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ∀ t ∈ I, ContDiff ℝ ((r + 1 + N : ℕ) : ℕ∞) (a t))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -303,7 +303,7 @@ theorem nativeStageLiftFamily_glued_strong_energy_uniform_budget_le
     (I : Set ℝ) (hI : MeasurableSet I) (kset : ℝ → Finset ℤ)
     (hodd : ∀ t ∈ I, ∀ j ∈ kset t, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ∀ t ∈ I, ContDiff ℝ ((r + 1 + N : ℕ) : ℕ∞) (a t))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -366,7 +366,7 @@ theorem nativeStageLiftFamily_glued_sobolev_strong_energy_le
     (t₀ t₁ : ℝ) (kset : ℝ → Finset ℤ)
     (hodd : ∀ t ∈ (Set.Icc t₀ t₁), ∀ j ∈ kset t, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ∀ t ∈ (Set.Icc t₀ t₁), ContDiff ℝ ((r + 1 + N : ℕ) : ℕ∞) (a t))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -387,14 +387,14 @@ theorem nativeStageLiftFamily_glued_sobolev_strong_energy_le
     (htime : ∀ t ∈ (Set.Icc t₀ t₁), ∀ j ∈ kset t, ϖ j t ≠ 0 →
       c⁻¹ * t ∈ Set.Icc (D.slotStart G.level j / D.cellScaleSq G.level)
         ((((j : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
-    (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N) (hr v.1.root))
-    (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 1) (hr v.1.root))
+    (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N) (hr v.val.root))
+    (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 1) (hr v.val.root))
     (hZ : ∀ v, ∀ t ∈ Set.Icc t₀ t₁, IsClassicalRep (Z v t) (fun x => a t x v) (r + N))
     (hZw : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc t₀ t₁),
       IsClassicalRep (Zw v t) (fun x => a t x v) (r + N + 1))
     (hmeas : ∀ v, AEStronglyMeasurable (Zw v) (volume.restrict (Set.Icc t₀ t₁)))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root))
     (hU : ∀ v, ∀ t ∈ Set.Icc t₀ t₁, IsClassicalRep (U v t)
       (fun x => (gluedLift (kset t) ϖ c (liftLength D G.level) e εc N H (nativeStageLiftFamily
         slotLifts)
@@ -441,7 +441,7 @@ theorem nativeStageLiftFamily_glued_classical_carrier
     (r : ℕ) (hrP : r + 1 ≤ P₀) (hrQ : r + 1 ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ)) (haper : IsZ2Periodic (a τ))
     (ht : ∀ j ∈ kset, ϖ j τ ≠ 0 →
       c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level j / D.cellScaleSq G.level)
@@ -450,8 +450,8 @@ theorem nativeStageLiftFamily_glued_classical_carrier
       (nativeStageLiftFamily slotLifts)
       (fun j s y => D.flowOf (G.level - 1) s y (D.slotAnchor G.level j))
       (fun j s y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y s) a τ
-    ∃ (u : ∀ v : CompIn G.comps, TorusHk r (hr v.1.root))
-      (w : ∀ v : CompIn G.comps, TorusHk (r + 1) (hr v.1.root)),
+    ∃ (u : ∀ v : CompIn G.comps, TorusHk r (hr v.val.root))
+      (w : ∀ v : CompIn G.comps, TorusHk (r + 1) (hr v.val.root)),
       (∀ v, IsClassicalRep (u v) (fun x => F x v) r) ∧
       (∀ v, IsClassicalRep (w v) (fun x => F x v) (r + 1)) ∧
       ∀ v, truncateTorusHk (Nat.le_succ r) (w v) = u v := by
@@ -503,8 +503,8 @@ theorem uniform_native_slot_lifts {α s q : ℝ}
       (M : ℕ) (kI : InvConsts) (tA tB S θK : ℝ),
     IsStageInvariant law P seedK freshK φ₀ hφ₀ M kI tA tB S θK G →
     m₀ ≤ G.level → G.level < D.term → j₀ ≤ G.level → G.fam.HasDepthAtMost H →
-    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
       (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
     ∀ slot : OddSlot, Nonempty (NativeSlotLift G slot (G.mass law) H N K k L CG Cw Cj S) := by
@@ -531,19 +531,19 @@ theorem uniform_native_slot_lifts {α s q : ℝ}
   have ⟨hnat, _, _, _, hpar, hcert, _, _⟩ := hG
   have ⟨hρ, hcell, hlam⟩ := hscale D hDα hDq hDΛ hDζ hband G.level (by omega) (by omega)
   let ρ := liftLength D G.level
-  let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-  let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-  let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+  let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+  let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+  let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
     (G.fam.fiber slot (G.actual slot))
-  have hA := hanalytic (CompIn G.comps) (fun v => hr v.1.root) Dm D
-    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.1 slot.2 ρ hρ.le
+  have hA := hanalytic (CompIn G.comps) (fun v => hr v.val.root) Dm D
+    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.val slot.property ρ hρ.le
     (G.fam.fiber slot (G.actual slot))
   let Ksrc := Dm
   have hKD : Ksrc ≤ Dm := le_rfl
   have h2K : 2 ≤ Ksrc := hDm
-  have hz' : ∀ v u d, Ksrc < d.1 → Q.edge v u d = [] := by
+  have hz' : ∀ v u d, Ksrc < d.val → Q.edge v u d = [] := by
     intro v u d hd
-    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
+    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
   have hres := effective_lift_reserves_le K k L H N Dm Ksrc hKD
   have hsource' := hsource hr D Dm j₀ G law P seedK freshK φ₀ hφ₀ M kI tA tB S θK
     hG hi hj hE hqD hΛ128 hζD hband hreserve hreserve2 hlength slot
@@ -553,7 +553,7 @@ theorem uniform_native_slot_lifts {α s q : ℝ}
     simpa only [Q, familyLiftData, a, b, Cj, one_pow, div_one] using hsource'
   have hsetting := native_lift_setting_of_certificates G kI M hcert hpar hnat hi hj hb
     hΛ1 hζD hband hreserve hreserve2 slot ρ hρ hcell hlam (G.mass law)
-    (fun v => Buffer.birth_compMass_pos hqD hΛ128 law v.1) H N K k L Ksrc hN h2K hKD
+    (fun v => Buffer.birth_compMass_pos hqD hΛ128 law v.val) H N K k L Ksrc hN h2K hKD
     CG Cw Cj (recordMajorant (G.mass law) G.fam) S hdepth hz' hA.2.1
     (fun r hr => hA.1 r (hr.trans hres.1)) (fun r _ => hA.2.2 r)
     (scaledEnvelope_order_mono hres.1 hres.2 hsourceQ)
@@ -598,8 +598,8 @@ theorem uniform_native_weighted_slot_lifts {α s q : ℝ}
       (M : ℕ) (kI : InvConsts) (tA tB S θK : ℝ),
     IsStageInvariant law P seedK freshK φ₀ hφ₀ M kI tA tB S θK G →
     m₀ ≤ G.level → G.level < D.term → j₀ ≤ G.level → G.fam.HasDepthAtMost H →
-    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
       (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
     ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = G.marker law →
@@ -625,9 +625,9 @@ theorem uniform_native_weighted_slot_lifts {α s q : ℝ}
   have hwpos (v : CompIn G.comps) : 0 < w v := by
     rcases hw with rfl | rfl
     · exact zero_lt_one
-    · exact Buffer.birth_compMarker_pos (by rw [hDq]; exact hq.1) hΛ128 law v.1
+    · exact Buffer.birth_compMarker_pos (by rw [hDq]; exact hq.1) hΛ128 law v.val
   have hπ (v : CompIn G.comps) : 0 < G.mass law v / w v ^ 2 :=
-    div_pos (Buffer.birth_compMass_pos (by rw [hDq]; exact hq.1) hΛ128 law v.1)
+    div_pos (Buffer.birth_compMass_pos (by rw [hDq]; exact hq.1) hΛ128 law v.val)
       (sq_pos_of_pos (hwpos v))
   have hqD : 1 < D.q := by rw [hDq]; exact hq.1
   have hi : 1 ≤ G.level := by omega
@@ -635,19 +635,19 @@ theorem uniform_native_weighted_slot_lifts {α s q : ℝ}
   have ⟨hnat, _, _, _, hpar, hcert, _, _⟩ := hG
   have ⟨hρ, hcell, hlam⟩ := hscale D hDα hDq hDΛ hDζ hband G.level (by omega) (by omega)
   let ρ := liftLength D G.level
-  let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-  let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-  let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+  let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+  let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+  let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
     (G.fam.fiber slot (G.actual slot))
-  have hA := hanalytic (CompIn G.comps) (fun v => hr v.1.root) Dm D
-    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.1 slot.2 ρ hρ.le
+  have hA := hanalytic (CompIn G.comps) (fun v => hr v.val.root) Dm D
+    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.val slot.property ρ hρ.le
     (G.fam.fiber slot (G.actual slot))
   let Ksrc := Dm
   have hKD : Ksrc ≤ Dm := le_rfl
   have h2K : 2 ≤ Ksrc := hDm
-  have hz' : ∀ v u d, Ksrc < d.1 → Q.edge v u d = [] := by
+  have hz' : ∀ v u d, Ksrc < d.val → Q.edge v u d = [] := by
     intro v u d hd
-    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
+    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
   have hres := effective_lift_reserves_le K k L H N Dm Ksrc hKD
   have hsource' := hsource hr D Dm j₀ G law P seedK freshK φ₀ hφ₀ M kI tA tB S θK
     hG hi hj hE hqD hΛ128 hζD hband hreserve hreserve2 hlength slot
@@ -701,16 +701,16 @@ theorem native_liftedFieldW_exists_of_prepared_classical_data
     (r : ℕ) (hrP : r + 1 ≤ P₀) (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (hX : sX ≤ K + 2) (hZ : sZ ≤ max (k + 1) (L + 2))
     (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hprepared : ∀ v, ∀ t ∈ Set.Icc tp tf,
       IsCovImage (covPolyP (covPrimitive D G.level t) p)
         (succReadout G.level (D.eps (G.level - 1)) η Naux (fun v' => Y v' t) v) (PZ v t) ∧
       IsClassicalRep (PZ v t) (fun x => a t x v) (Naux - 2 * p))
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a t)) :
-    ∃ (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root)),
+    ∃ (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root)),
       IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y
         (nativeStageLiftFamily slotLifts) PZ a u w := by
   classical
@@ -722,8 +722,8 @@ theorem native_liftedFieldW_exists_of_prepared_classical_data
     (fun j s y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y s) a t
   have hc : 0 < D.cellScaleSq G.level := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hband _
   have hτ : 0 < ocTau D.α D.q D.Λ G.level := Construction.Stream.ocTau_pos hΛ
-  have hex (t : ℝ) : ∃ (u : ∀ v : CompIn G.comps, TorusHk r (hr v.1.root))
-      (w : ∀ v : CompIn G.comps, TorusHk (r + 1) (hr v.1.root)),
+  have hex (t : ℝ) : ∃ (u : ∀ v : CompIn G.comps, TorusHk r (hr v.val.root))
+      (w : ∀ v : CompIn G.comps, TorusHk (r + 1) (hr v.val.root)),
       t ∈ Set.Icc tp tf → (∀ v, IsClassicalRep (u v) (fun x => F t x v) r) ∧
         (∀ v, IsClassicalRep (w v) (fun x => F t x v) (r + 1)) ∧
         ∀ v, truncateTorusHk (Nat.le_succ r) (w v) = u v := by
@@ -781,12 +781,12 @@ theorem native_liftedFieldW_classical_reps
       K + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (r : ℕ) (hrP : r + 1 ≤ P₀) (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root))
     (hfield : IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ a u w)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a t)) :
     let F := fun t => gluedLift (ocObsPulses D.α D.q D.Λ G.level t t)
@@ -866,16 +866,16 @@ theorem native_liftedFieldW_exists_of_higher_retained_values
     (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (hX : sX ≤ K + 2) (hZ : sZ ≤ max (k + 1) (L + 2))
     (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
     (hk : r + N + 2 * p ≤ Naux)
-    (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.1.root))
+    (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.val.root))
     (heq : ∀ v, ∀ t ∈ Set.Icc tp tf,
       Y v t = truncateTorusHk (by omega : Naux ≤ Naux + 3) (Yhi v t)) :
-    ∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root)),
+    ∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root)),
       IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ a u w := by
   obtain ⟨PZ, a, hprepared, ha⟩ := higher_readout_covariance_input_exists D G.level p Naux
     (Naux + 3) (r + N + 1) (by omega) (liftedField_higher_regularity_reserve hk)
@@ -913,12 +913,12 @@ theorem native_liftedFieldW_strong_energy_le
       K + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root))
     (hfield : IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ a u w)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((r + 1 + N : ℕ) : ℕ∞) (a t))
     (Sbar : ℝ) (hSbar : 0 ≤ Sbar) (hSSbar : S ≤ Sbar)
@@ -933,8 +933,8 @@ theorem native_liftedFieldW_strong_energy_le
         (r + 1 + N) C (liftLength D G.level) ∧
       ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y t)
         (r + 1 + N) C (liftLength D G.level))
-    (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N) (hr v.1.root))
-    (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 1) (hr v.1.root))
+    (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N) (hr v.val.root))
+    (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 1) (hr v.val.root))
     (hZ : ∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep (Z v t) (fun x => a t x v) (r + N))
     (hZw : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
       IsClassicalRep (Zw v t) (fun x => a t x v) (r + N + 1))
@@ -1007,21 +1007,21 @@ theorem uniform_native_lift_existence_of_higher_values {α s q : ℝ}
       (M : ℕ) (kI : InvConsts) (tA tB S θK : ℝ),
     IsStageInvariant law P seedK freshK φ₀ hφ₀ M kI tA tB S θK G →
     m₀ ≤ G.level → G.level < D.term → j₀ ≤ G.level → G.fam.HasDepthAtMost H →
-    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
       (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
     ∀ (Gr : GenStage D hr Dm bw j₀) (p Naux : ℕ), r + N + 2 * p ≤ Naux →
     ∀ (η tp tf : ℝ)
-      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.1.root)),
+      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.val.root)),
     (∀ v, ∀ t ∈ Set.Icc tp tf,
       Y v t = truncateTorusHk (by omega : Naux ≤ Naux + 3) (Yhi v t)) →
-    ∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root)),
+    ∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root)),
       IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ a u w := by
   classical
   obtain ⟨Λ₀, hΛ₀, hpack⟩ := uniform_native_weighted_slot_lifts hα0 hα1 hs0 hs1 hq hζ
@@ -1074,12 +1074,12 @@ theorem native_liftedFieldW_covariance_strong_energy_le
       K + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root))
     (hfield : IsLiftedFieldW G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ a u w)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((r + 1 + N : ℕ) : ℕ∞) (a t))
     (Sbar : ℝ) (hSbar : 0 ≤ Sbar) (hSSbar : S ≤ Sbar)
@@ -1094,15 +1094,15 @@ theorem native_liftedFieldW_covariance_strong_energy_le
         (r + 1 + N) C (liftLength D G.level) ∧
       ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y t)
         (r + 1 + N) C (liftLength D G.level))
-    (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N) (hr v.1.root))
-    (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 1) (hr v.1.root))
+    (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N) (hr v.val.root))
+    (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 1) (hr v.val.root))
     (hZ : ∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep (Z v t) (fun x => a t x v) (r + N))
     (hZw : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
       IsClassicalRep (Zw v t) (fun x => a t x v) (r + N + 1))
     (hmeas : ∀ v, AEStronglyMeasurable (Zw v) (volume.restrict (Set.Icc tp tf)))
     {cr Ccov : ℝ} (hcr : 0 < cr) (hcr1 : cr ≤ 1) (hCcov : 0 ≤ Ccov)
-    (z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 2 * p) (hr v.1.root))
-    (zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 2 * p + 1) (hr v.1.root))
+    (z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 2 * p) (hr v.val.root))
+    (zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 2 * p + 1) (hr v.val.root))
     (hzw : ∀ v, MemLp (zw v) 2 (volume.restrict (Set.Icc tp tf)))
     (hcov : ∀ v, ∀ t ∈ Set.Icc tp tf,
       IsCovImage (covPolyP (covPrimitive D G.level t) p) (z v t) (Z v t))

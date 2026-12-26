@@ -358,8 +358,7 @@ theorem weakCont_level_succ_bound (hFlux : WeakContFluxStatement.{u, v}) (hD : 2
   have hsub : Set.Icc a t ⊆ Set.Icc a b := Set.Icc_subset_Icc le_rfl ht.2
   -- the almost-every-time facts of the letter
   have hregAE := letterTermRegular_ae π hπ (letters jj) a b J H (hL jj) ϖ ζ hϖ hϖ1 hζ hζ1 X₀ n
-    (letters jj).order
-    hnJ
+    (letters jj).order hnJ
   have hbndAE := letterTranspose_weightedJetNorm_le_ae π hπ (letters jj) a b J H (hL jj) ϖ ζ hϖ
     hϖ1 hζ hζ1 X₀ (fun q : Fin (N + 1) × ι => κ q.1 q.2) (fun x => (jj.succ, x))
     (fun u => (jj.castSucc, u)) n (letters jj).order hnJ
@@ -379,32 +378,19 @@ theorem weakCont_level_succ_bound (hFlux : WeakContFluxStatement.{u, v}) (hD : 2
       ae_restrict_mem measurableSet_Icc] with r hr hrmem
     exact hr _ (hregΨ r hrmem)
   -- the one-step duality
-  have hempty : ∀ x u (o : Finset.Icc 2 D), (letters jj).order < o.1 → (letters jj).edge x u o = []
-    :=
+  have hempty : ∀ x u (o : Finset.Icc 2 D),
+      (letters jj).order < o.val → (letters jj).edge x u o = [] :=
     fun x u o ho => (hL jj).edge_order x u o ho
   -- the two facts of (17a) on the window of the letters, restricted to `[a, t]`
   unfold WeakContFluxStatement at hFlux
   have hfl := fun x => hFlux π hπ letters a b J H jj x (hL jj)
     (fun u o k w X z => hmeas jj x u o _ (List.get_mem _ _) w X z) ϖ ζ hϖ hϖ1 hζ hζ1 X₀ κ
     (fun q => Uw q.1 q.2) (fun u => hfrom.2.1 (jj.castSucc, u))
-  have hcut : ∀ x (M : ℕ), ∃ S : ℝ → PlaneFluxL2 (h x),
-      MemLp S 2 (volume.restrict (Set.Icc a t)) ∧
-      ∀ᵐ r ∂volume.restrict (Set.Icc a t), ∀ k, ∀ᵐ z ∂volume,
-        z ∈ Metric.ball (0 : Vec 2) ((M : ℝ) + 1) → S r k z =
-          wordChainPreviousFlux letters X₀ (ζ * ϖ) κ (fun p => Uw p.1 p.2 r) (jj.succ, x) r z k :=
-            by
-    intro x M
-    obtain ⟨S, hSl, hS⟩ := (hfl x).1 M
-    exact ⟨S, hSl.mono_measure (Measure.restrict_mono hsub le_rfl),
-      ae_restrict_of_ae_restrict_of_subset hsub hS⟩
-  have hwt : ∀ x, ∃ C : ℝ, 0 ≤ C ∧ ∀ᵐ r ∂volume.restrict (Set.Icc a t), ∀ k : Fin 2,
-      eLpNorm (fun z => (polynomialMomentRoot ϖ z ^ (letters jj).slow)⁻¹ •
-          wordChainPreviousFlux letters X₀ (ζ * ϖ) κ (fun p => Uw p.1 p.2 r) (jj.succ, x) r z k)
-          2 volume ≤
-        ENNReal.ofReal (C * ∑ u, ‖Uw jj.castSucc u r‖) := by
-    intro x
-    obtain ⟨C, hC, hw⟩ := (hfl x).2
-    exact ⟨C, hC, ae_restrict_of_ae_restrict_of_subset hsub hw⟩
+  have hcut (x : ι) (M : ℕ) := ((hfl x).1 M).imp fun S hS =>
+    And.intro (hS.1.mono_measure (Measure.restrict_mono hsub le_rfl))
+      (ae_restrict_of_ae_restrict_of_subset hsub hS.2)
+  have hwt (x : ι) := (hfl x).2.imp fun C hC =>
+    And.intro hC.1 (ae_restrict_of_ae_restrict_of_subset hsub hC.2)
   -- the reversed chains are rapidly decaying uniformly in time
   have hrap := weakCont_reversed_family_bound (show 1 ≤ n + (letters jj).order by omega) a t
     (fun x (e : Fin (Module.finrank ℝ (h x))) τ => ψ x e 0 () τ) (letters jj).slow ϖ r₀ hr₀
@@ -428,20 +414,15 @@ theorem weakCont_level_succ_bound (hFlux : WeakContFluxStatement.{u, v}) (hD : 2
     mul_nonneg (letterNormConst_nonneg _ _ _ _ _) hθζ
   have hP0 : 0 ≤ P := zero_le_one.trans hP
   have hsq : 0 ≤ Real.sqrt (↑(n + (letters jj).order) + 1) := Real.sqrt_nonneg _
-  have hK0 : 0 ≤ Cj n (p + (letters jj).slow) *
-      (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-        ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-      (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) *
-      P ^ Qj n * P ^ Qa (n + (letters jj).order) := by
-    have := hCj n (p + (letters jj).slow)
-    have := hCa (n + (letters jj).order) p
-    positivity
+  let stepCoefficient := Cj n (p + (letters jj).slow) *
+    (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
+      ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
+    (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p)
+  have hstepCoefficient : 0 ≤ stepCoefficient :=
+    mul_nonneg (mul_nonneg (hCj _ _) hLθ) (mul_nonneg hsq (hCa _ _))
   have hsubI : Set.Ioc a t ⊆ Set.Icc a b := Set.Ioc_subset_Icc_self.trans hsub
   refine (ofReal_abs_intervalIntegral_le ht.1 (Bd := ENNReal.ofReal
-      (Cj n (p + (letters jj).slow) *
-        (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-          ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-        (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) *
+      (stepCoefficient *
         P ^ Qj n * P ^ Qa (n + (letters jj).order) *
         (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) ) *
       weightedJetNorm π (-(p : ℝ)) (n + (letters jj).order) ϖ 1
@@ -484,51 +465,15 @@ theorem weakCont_level_succ_bound (hFlux : WeakContFluxStatement.{u, v}) (hD : 2
     refine mul_le_mul_left (mul_le_mul_left (ENNReal.ofReal_le_ofReal ?_) _) _
     rw [letterNorm_eq]
     exact step_constants_le _ _ (hCj _ _) hLθ hsq (hCa _ _) hP0 hrat.1 hrat.2
-  · -- the time integration
-    have hta : 0 ≤ t - a := by linarith [ht.1]
-    have hX : 0 ≤ Cj n (p + (letters jj).slow) *
-        (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-          ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-        (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) *
-        P ^ Qj n * P ^ Qa (n + (letters jj).order) *
-        (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) :=
-      mul_nonneg hK0 (pow_nonneg (by linarith) _)
+  · have hta := sub_nonneg.mpr ht.1
+    have hX : 0 ≤ stepCoefficient * P ^ Qj n * P ^ Qa (n + (letters jj).order) *
+        (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) := by positivity
     rw [mul_right_comm, mul_right_comm (ENNReal.ofReal _) _ (ENNReal.ofReal (t - a)),
       ← ENNReal.ofReal_mul hX]
     refine mul_le_mul_left (mul_le_mul_left (ENNReal.ofReal_le_ofReal ?_) _) _
-    have h1 : (t - a) ≤ 1 + (t - a) := by linarith
-    have hPP : P ^ Qj n * P ^ Qa (n + (letters jj).order) ≤
-        P ^ (Qj n + Qa (n + (letters jj).order) + 1) := by
-      rw [← pow_add]
-      exact pow_le_pow_right₀ hP (Nat.le_succ _)
-    have hC1 : 0 ≤ Cj n (p + (letters jj).slow) *
-        (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-          ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-        (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) := by
-      have := hCj n (p + (letters jj).slow)
-      have := hCa (n + (letters jj).order) p
-      positivity
-    calc Cj n (p + (letters jj).slow) *
-          (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-            ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-          (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p) *
-          P ^ Qj n * P ^ Qa (n + (letters jj).order) *
-          (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) * (t - a)
-        = (Cj n (p + (letters jj).slow) *
-            (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-              ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-            (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p)) *
-          (P ^ Qj n * P ^ Qa (n + (letters jj).order)) *
-          ((1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order)) * (t - a)) := by ring
-      _ ≤ (Cj n (p + (letters jj).slow) *
-            (letterNormConst n (letters jj).order J (letters jj).slow (letters jj).positive *
-              ((letters jj).theta * (if (letters jj).positive then ζ else 1))) *
-            (Real.sqrt (↑(n + (letters jj).order) + 1) * Ca (n + (letters jj).order) p)) *
-          P ^ (Qj n + Qa (n + (letters jj).order) + 1) *
-          (1 + (t - a)) ^ (Qj n + Qa (n + (letters jj).order) + 1) := by
-          rw [pow_succ (1 + (t - a))]
-          gcongr
-      _ = _ := by ring
+    refine (step_interval_constants_le _ _ hstepCoefficient hP hta).trans_eq ?_
+    dsimp only [stepCoefficient]
+    ring
 
 
 /-- **The level claim for every chain** (`wordChain_level_bound` without its flux hypothesis). -/
@@ -856,12 +801,12 @@ theorem weakCont_letterFlux_norm_le {σ : Type*} (L : CycleLetter ι h D) (κ : 
     (W : ∀ u, PlaneHk Set.univ (κ (b u) + 1) (h u)) (s : ℝ) (z : Vec 2) (k : Fin 2)
     (P wz : ℝ) (hP : 0 ≤ P) (hwz : 0 ≤ wz)
     (hcoef : ∀ u (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-      (α : DerivativeWord2 (o.1 - 1)) (k' : Fin 2),
+      (α : DerivativeWord2 (o.val - 1)) (k' : Fin 2),
       ‖((L.edge v u o).get q).map‖ * |letterCoeff L lo X₀ δ s v u o q α k' z| ≤ P * wz) :
     ‖(letterAdmissibleFlux L κ a b v lo X₀ δ W s z) k‖ ≤
       (∑ u, ∑ o : admissibleOrders κ D a (b u),
         ∑ _q : Fin (L.edge v u (admissibleLetterOrder κ D a (b u) o)).length,
-          ∑ _α : DerivativeWord2 (o.1 - 1), ∑ _k' : Fin 2, (1 : ℝ)) * (P * wz) *
+          ∑ _α : DerivativeWord2 (o.val - 1), ∑ _k' : Fin 2, (1 : ℝ)) * (P * wz) *
         ∑ u, ∑ a' : JetIndex2 (κ (b u) + 1), ‖(W u).toFunction.jet a' z‖ := by
   set fk := (letterAdmissibleFlux L κ a b v lo X₀ δ W s z) k with hfk
   set Tz := ∑ u, ∑ a' : JetIndex2 (κ (b u) + 1), ‖(W u).toFunction.jet a' z‖ with hTz
@@ -887,7 +832,7 @@ theorem weakCont_letterFlux_norm_le {σ : Type*} (L : CycleLetter ι h D) (κ : 
       exact norm_nonneg _
   have hsq : ‖fk‖ ^ 2 ≤ (∑ u, ∑ o : admissibleOrders κ D a (b u),
         ∑ _q : Fin (L.edge v u (admissibleLetterOrder κ D a (b u) o)).length,
-          ∑ _α : DerivativeWord2 (o.1 - 1), ∑ _k' : Fin 2, (1 : ℝ)) * (P * wz * Tz * ‖fk‖) := by
+          ∑ _α : DerivativeWord2 (o.val - 1), ∑ _k' : Fin 2, (1 : ℝ)) * (P * wz * Tz * ‖fk‖) := by
     rw [← hL, hexp]
     simp only [Finset.sum_mul, one_mul]
     refine (le_abs_self _).trans ?_
@@ -922,7 +867,7 @@ theorem weakCont_letterFlux_norm_le {σ : Type*} (L : CycleLetter ι h D) (κ : 
       _ = P * wz * Tz * ‖fk‖ := by ring
   set Nc := (∑ u, ∑ o : admissibleOrders κ D a (b u),
     ∑ _q : Fin (L.edge v u (admissibleLetterOrder κ D a (b u) o)).length,
-      ∑ _α : DerivativeWord2 (o.1 - 1), ∑ _k' : Fin 2, (1 : ℝ)) with hNc
+      ∑ _α : DerivativeWord2 (o.val - 1), ∑ _k' : Fin 2, (1 : ℝ)) with hNc
   have hNc0 : 0 ≤ Nc := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
       zero_le_one
@@ -946,16 +891,16 @@ theorem weakCont_letterFlux_weighted {σ : Type*} (L : CycleLetter ι h D) (κ :
     (hFm : AEStronglyMeasurable
       (fun z => (wt z)⁻¹ • (letterAdmissibleFlux L κ a b v lo X₀ δ W s z) k) volume)
     (hcoef : ∀ z u (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-      (α : DerivativeWord2 (o.1 - 1)) (k' : Fin 2),
+      (α : DerivativeWord2 (o.val - 1)) (k' : Fin 2),
       ‖((L.edge v u o).get q).map‖ * |letterCoeff L lo X₀ δ s v u o q α k' z| ≤ P * wt z) :
     eLpNorm (fun z => (wt z)⁻¹ • (letterAdmissibleFlux L κ a b v lo X₀ δ W s z) k) 2 volume ≤
       ENNReal.ofReal (((∑ u, ∑ o : admissibleOrders κ D a (b u),
         ∑ _q : Fin (L.edge v u (admissibleLetterOrder κ D a (b u) o)).length,
-          ∑ _α : DerivativeWord2 (o.1 - 1), ∑ _k' : Fin 2, (1 : ℝ)) * P *
+          ∑ _α : DerivativeWord2 (o.val - 1), ∑ _k' : Fin 2, (1 : ℝ)) * P *
         ∑ u, (Fintype.card (JetIndex2 (κ (b u) + 1)) : ℝ)) * ∑ u, ‖W u‖) := by
   set Nc := (∑ u, ∑ o : admissibleOrders κ D a (b u),
     ∑ _q : Fin (L.edge v u (admissibleLetterOrder κ D a (b u) o)).length,
-      ∑ _α : DerivativeWord2 (o.1 - 1), ∑ _k' : Fin 2, (1 : ℝ)) with hNc
+      ∑ _α : DerivativeWord2 (o.val - 1), ∑ _k' : Fin 2, (1 : ℝ)) with hNc
   have hNc0 : 0 ≤ Nc := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
       zero_le_one
@@ -1024,7 +969,7 @@ theorem weakCont_letterFlux_weighted_exists {σ : Type*} (L : CycleLetter ι h D
       AEStronglyMeasurable
         (fun z => (wt z)⁻¹ • (letterAdmissibleFlux L κ a b v lo X₀ δ W s z) k) volume →
       (∀ z u (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-        (α : DerivativeWord2 (o.1 - 1)) (k' : Fin 2),
+        (α : DerivativeWord2 (o.val - 1)) (k' : Fin 2),
         ‖((L.edge v u o).get q).map‖ * |letterCoeff L lo X₀ δ s v u o q α k' z| ≤ P * wt z) →
       eLpNorm (fun z => (wt z)⁻¹ • (letterAdmissibleFlux L κ a b v lo X₀ δ W s z) k) 2 volume ≤
         ENNReal.ofReal (C * ∑ u, ‖W u‖) := by
@@ -1049,7 +994,7 @@ theorem weakContFlux : WeakContFluxStatement.{u, v} := by
         ∀ z, ‖((ChartedFamily.ofFiber (letters j).edge).identity x u α'.1).map‖ *
           ‖iteratedFDeriv ℝ j' (fun y => taylorSlow (if (letters j).positive then 1 else 0)
             (letters j).slow (fun Y => (ChartedFamily.ofFiber (letters j).edge).flux () () x u
-              α'.1 α'.2.1.1 α'.2.2.1 t Y (y + φ) k) X ((ζ * ϖ) • y)) z‖ ≤
+              α'.1 α'.2.1.val α'.2.2.1 t Y (y + φ) k) X ((ζ * ϖ) • y)) z‖ ≤
         originalFlaggedTaylorFastJetPriceConstant (letters j).positive (letters j).slow J *
           analyticOriginalSourcePrice (ChartedFamily.ofFiber (letters j).edge)
             (fun _ _ => Set.Icc a b ×ˢ Set.univ) (letters j).slow J x u α' *

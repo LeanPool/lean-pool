@@ -756,7 +756,7 @@ theorem machineRationalDirectionUpdateMatrixStep_semantics {d : ℕ}
           (rationalDirectionUpdateRowsPrefix b k).reverse)).take
         (machineRationalDirectionUpdateMatrixInputBound word).length) _ _ = _
   dsimp only [word, rationalDirectionUpdateCanonicalWord]
-  rw [show finUnaryCode i = List.replicate i.1 true by rfl,
+  rw [show finUnaryCode i = List.replicate i.val true by rfl,
     machineRationalDirectionUpdateRowCode_encode]
   change machineRationalTransposeMulVectorPack _
       ((pair (binaryListCode rationalEntryBinaryCode

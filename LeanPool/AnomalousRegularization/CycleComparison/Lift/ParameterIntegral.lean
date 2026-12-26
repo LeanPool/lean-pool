@@ -359,7 +359,7 @@ theorem unitProfileFourierCoeff_profileFourierSeries (c : ℤ → ℂ)
     (hc : Summable c) (n : ℤ) : unitProfileFourierCoeff (profileFourierSeries c) n = c n := by
   let hp := profileFourierSeries_periodic c
   rw [unitProfileFourierCoeff_eq_lift_coeff _ hp]
-  have he : hp.lift = fun x : AddCircle (1 : ℝ) => ∑' m : ℤ, fourier m x * c m := by
+  have he : hp.lift = fun x : AddCircle (1 : ℝ) => ∑' m : ℤ, AddCircle.fourier m x * c m := by
     funext x
     induction x using Quotient.inductionOn with
     | h y => simp only [Function.Periodic.lift_coe, profileFourierSeries]
@@ -565,7 +565,7 @@ theorem transverseCenteredFlux_div (par : Fin 2) (f : ℝ → E) (hf : Continuou
       rw [fderiv_profile_basis _ hd par.rev k z, centeredIntervalPrimitive_deriv f hf, ite_eq_left
         hk]
     · simp only [transverseCenteredFlux, ite_eq_right hk, fastPartial]
-      simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+      simp only [fderiv_fun_const, zero_apply]
   simp only [he]
   simp
 
@@ -819,7 +819,7 @@ theorem fderiv_parameter_stronglyMeasurable (f : T → Vec 2 → E)
   have hS : Continuous S := by
     apply continuous_finsetSum
     intro q _
-    exact (ContinuousLinearMap.smulRightL ℝ (Vec 2) E
+    exact (StrongDual.smulRightL ℝ (Vec 2) E
       (ContinuousLinearMap.proj q)).continuous.comp (continuous_apply q)
   have hv : StronglyMeasurable (fun t (q : Fin 2) => fderiv ℝ (f t) x (basisVec q)) :=
     (measurable_pi_iff.mpr (fun q => fderiv_apply_parameter_measurable f hm hd x (basisVec
@@ -1080,7 +1080,7 @@ theorem isBoxSmooth_clm_of_apply (p q : ℕ) (f : Vec 2 → Vec 2 → E →L[ℝ
       ContinuousLinearMap.proj_apply] using! hh.symm
   rw [he]
   exact IsBoxSmooth.sum Finset.univ fun i _ =>
-    (hf (b i)).clm_comp (ContinuousLinearMap.smulRightL ℝ E F (l i))
+    (hf (b i)).clm_comp (StrongDual.smulRightL ℝ E F (l i))
 end
 
 /-! Linear fast restrictions preserve the rectangular slow reserve. -/

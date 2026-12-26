@@ -45,7 +45,7 @@ theorem exists_orderEmbedding_extend {α β : Type*} [LinearOrder α] [LinearOrd
       · have hTS : T = S := le_antisymm (Finset.sdiff_eq_empty_iff_subset.mp h) hST
         subst hTS
         exact ⟨f, rfl⟩
-      · obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr h
+      · obtain ⟨a, ha⟩ := Finset.ne_empty_iff_nonempty.mp h
         rw [Finset.mem_sdiff] at ha
         obtain ⟨g', hg'⟩ := exists_orderEmbedding_insert S f a
         have hST' : insert a S ⊆ T := Finset.insert_subset ha.1 hST
@@ -66,22 +66,22 @@ theorem exists_orderEmbedding_extend {α β : Type*} [LinearOrder α] [LinearOrd
 order embeds into the dense endpoint-free smaller order, undoing `e` on the range of `e`. -/
 theorem exists_block_ext {α β : Type*} [LinearOrder α] [LinearOrder β] [DenselyOrdered β]
     [NoMinOrder β] [NoMaxOrder β] [Nonempty β] (e : β ↪o α) (Z : Finset α) :
-    ∃ ψ : Z ↪o β, ∀ (z : Z) (b : β), e b = z.1 → ψ z = b := by
+    ∃ ψ : Z ↪o β, ∀ (z : Z) (b : β), e b = z.val → ψ z = b := by
   classical
   let S : Finset α := Z.filter (fun z => z ∈ Set.range e)
   let f : S ↪o β :=
-    OrderEmbedding.ofStrictMono (fun z => Classical.choose (Finset.mem_filter.mp z.2).2) (by
+    OrderEmbedding.ofStrictMono (fun z => Classical.choose (Finset.mem_filter.mp z.property).2) (by
       intro x y hxy
-      have hx := Classical.choose_spec (Finset.mem_filter.mp x.2).2
-      have hy := Classical.choose_spec (Finset.mem_filter.mp y.2).2
+      have hx := Classical.choose_spec (Finset.mem_filter.mp x.property).2
+      have hy := Classical.choose_spec (Finset.mem_filter.mp y.property).2
       rw [← e.lt_iff_lt, hx, hy]
       exact hxy)
   obtain ⟨g, hg⟩ := exists_orderEmbedding_extend S Z (Finset.filter_subset _ _) f
   refine ⟨g, fun z b hb => ?_⟩
-  have hzS : z.1 ∈ S := Finset.mem_filter.mpr ⟨z.2, ⟨b, hb⟩⟩
-  have := congrFun hg ⟨z.1, hzS⟩
+  have hzS : z.val ∈ S := Finset.mem_filter.mpr ⟨z.property, ⟨b, hb⟩⟩
+  have := congrFun hg ⟨z.val, hzS⟩
   simp only [Function.comp_apply, Set.inclusion] at this
-  rw [show z = ⟨z.1, z.2⟩ from rfl]
+  rw [show z = ⟨z.val, z.property⟩ from rfl]
   refine this.trans ?_
   apply e.injective
   rw [hb]
@@ -193,7 +193,7 @@ vertex), and an embedding `eφ : dz ↪ d` with `e ∘ eφ = eι` on the range o
 theorem exists_zdata {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) (e : Embedding d d')
     (P₀ : Finset d'.Pos) :
     ∃ (dz : TiledOrders J₀ σ) (eι : Embedding dz d') (eφ : Embedding dz d),
-      (∀ (s : Finset (Fin n)) (q : d'.Vertex s), q.1 ∈ P₀ →
+      (∀ (s : Finset (Fin n)) (q : d'.Vertex s), q.val ∈ P₀ →
         ∃ q' : dz.Vertex s, eι.vertexMap s q' = q) ∧
       (∀ (s : Finset (Fin n)) (q' : dz.Vertex s) (a : d.Vertex s),
         eι.vertexMap s q' = e.vertexMap s a → eφ.vertexMap s q' = a) := by
@@ -205,7 +205,7 @@ theorem exists_zdata {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) 
   let dz : TiledOrders J₀ σ :=
     ⟨fun i => ↥(Ts i), fun i => ↥(Bs i), fun i => inferInstance, fun i => inferInstance⟩
   have hbuf : ∀ i, ∃ ψ : ↥(Bs i) ↪o d.buffer i,
-      ∀ (z : Bs i) (b : d.buffer i), e.onBuffer i b = z.1 → ψ z = b := by
+      ∀ (z : Bs i) (b : d.buffer i), e.onBuffer i b = z.val → ψ z = b := by
     intro i
     have : DenselyOrdered (d.buffer i) := (hd.2 i).1
     have : NoMinOrder (d.buffer i) := (hd.2 i).2.1
@@ -215,7 +215,7 @@ theorem exists_zdata {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) 
       exact (Cardinal.aleph0_pos.trans_le hμ).ne'
     exact exists_block_ext (e.onBuffer i) (Bs i)
   have htile : ∀ i, ∃ ψ : ↥(Ts i) ↪o d.tile i,
-      ∀ (z : Ts i) (b : d.tile i), e.onTile i b = z.1 → ψ z = b := by
+      ∀ (z : Ts i) (b : d.tile i), e.onTile i b = z.val → ψ z = b := by
     intro i
     have : DenselyOrdered (d.tile i) := (hd.1 i).1
     have : NoMinOrder (d.tile i) := (hd.1 i).2.1
@@ -236,8 +236,8 @@ theorem exists_zdata {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) 
     exact hi
   refine ⟨dz, eι, eφ, ?_, ?_⟩
   · intro s q hq
-    obtain ⟨p, hp⟩ : ∃ p : dz.Pos, eι.posMap p = q.1 := by
-      rcases Pos.cases' q.1 with ⟨j, hj⟩ | ⟨i, b, hb⟩ | ⟨i, x, hx⟩
+    obtain ⟨p, hp⟩ : ∃ p : dz.Pos, eι.posMap p = q.val := by
+      rcases Pos.cases' q.val with ⟨j, hj⟩ | ⟨i, b, hb⟩ | ⟨i, x, hx⟩
       · exact ⟨Pos.init j, by rw [hj]; rfl⟩
       · have hbB : b ∈ Bs i := by
           rw [Finset.mem_preimage]; rw [hb] at hq; exact hq
@@ -245,13 +245,13 @@ theorem exists_zdata {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) 
       · have hxT : x ∈ Ts i := by
           rw [Finset.mem_preimage]; rw [hx] at hq; exact hq
         exact ⟨Pos.til i ⟨x, hxT⟩, by rw [hx]; rfl⟩
-    exact ⟨⟨p, hret s p q.1 hp q.2⟩, Subtype.ext hp⟩
+    exact ⟨⟨p, hret s p q.val hp q.property⟩, Subtype.ext hp⟩
   · intro s q' a h
-    have h1 : eι.posMap q'.1 = e.posMap a.1 := congrArg Subtype.val h
+    have h1 : eι.posMap q'.val = e.posMap a.val := congrArg Subtype.val h
     apply Subtype.ext
-    change eφ.posMap q'.1 = a.1
-    rcases Pos.cases' q'.1 with ⟨j, hj⟩ | ⟨i, b, hb⟩ | ⟨i, x, hx⟩ <;>
-    rcases Pos.cases' a.1 with ⟨k, hk⟩ | ⟨i', c, hc⟩ | ⟨i', y, hy⟩
+    change eφ.posMap q'.val = a.val
+    rcases Pos.cases' q'.val with ⟨j, hj⟩ | ⟨i, b, hb⟩ | ⟨i, x, hx⟩ <;>
+    rcases Pos.cases' a.val with ⟨k, hk⟩ | ⟨i', c, hc⟩ | ⟨i', y, hy⟩
     · rw [hj, hk]
       rw [hj, hk, Embedding.posMap_init, Embedding.posMap_init] at h1
       rw [Embedding.posMap_init, Pos.init_inj h1]

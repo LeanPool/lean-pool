@@ -466,14 +466,14 @@ theorem exists_strong_embedding_over (hL : ClosedLevel K E D g μ) (hI : #I = μ
     Nat.rec (motive := fun n => {zn : (M n).carrier → (E.obj J).carrier //
         LiftsTuple E D hB incl μ f (fun x => j n x) zn})
       ⟨z₀, hz₀⟩
-      (fun n P => ⟨Classical.choose (hstep n P.1 P.2),
-        (Classical.choose_spec (hstep n P.1 P.2)).1⟩) n
-  have hZ : ∀ n x, (Z (n + 1)).1 (ι n x) = (Z n).1 x := fun n x =>
-    (Classical.choose_spec (hstep n (Z n).1 (Z n).2)).2 x
+      (fun n P => ⟨Classical.choose (hstep n P.val P.property),
+        (Classical.choose_spec (hstep n P.val P.property)).1⟩) n
+  have hZ : ∀ n x, (Z (n + 1)).val (ι n x) = (Z n).val x := fun n x =>
+    (Classical.choose_spec (hstep n (Z n).val (Z n).property)).2 x
   -- the copies are strong, nested, and their union is a strong map
   have hex : ∀ n, ∃ h : Language.Embedding K.τ (M n).carrier (E.obj J).carrier,
-      K.Strong h ∧ ∀ x, h x = (Z n).1 x := fun n =>
-    exists_strong_of_liftsTuple hL hcard f hJμ (j n) (hj n) (hMc n) (Z n).2
+      K.Strong h ∧ ∀ x, h x = (Z n).val x := fun n =>
+    exists_strong_of_liftsTuple hL hcard f hJμ (j n) (hj n) (hMc n) (Z n).property
   choose h hh hhZ using hex
   obtain ⟨F, hF, hFj⟩ := exists_strong_of_nat_exhaustion hB hG M j hj
     (fun n x => ⟨ι n x, hι n x⟩) hcov h hh (by
@@ -493,7 +493,7 @@ theorem exists_strong_embedding_over (hL : ClosedLevel K E D g μ) (hI : #I = μ
       (hL.t_lt hρinf hρμ).le.trans hcard.ge
     have hGc : D.t (Model.card (M n) ⊔ aleph0) ≤ Model.card (E.obj J) :=
       (hL.t_lt hρinf hρμ).le.trans hJμ
-    have hsame := (Z n).2 _ hρinf hρμ (fun _ : PUnit.{u + 1} => a) hjρ hBc hGc
+    have hsame := (Z n).property _ hρinf hρμ (fun _ : PUnit.{u + 1} => a) hjρ hBc hGc
     exact (D.preserves_atomic hjρ hB hG hBc hGc _ _ hsame (Sum.inl x)
       (Sum.inr PUnit.unit)).mp hx
   · rw [← hι₀ a, hFj, hhZ]

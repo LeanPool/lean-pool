@@ -415,7 +415,10 @@ private theorem exists_rank_periodic_source_phase
   exact ⟨q, phase.length, hacyc, hTwo, hPhasePositive, hPhaseLe, hSourceStart,
     hq, hDLower, hFit, hDUpper, hOuterFit⟩
 
-private theorem rank_policies_eq_of_two_actual_six_period_contexts (m n : ℕ) (hm : 2 ≤ m)
+section
+
+variable
+    (m n : ℕ) (hm : 2 ≤ m)
     (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (hr : 2 ≤ r)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
@@ -534,7 +537,20 @@ private theorem rank_policies_eq_of_two_actual_six_period_contexts (m n : ℕ) (
           (g kLeftFar)).2.2.length ∨
       ((otherFamilyOcc ∅ (g j)).2.2.length + 4 * aI.toWord.length ≤ (otherFamilyOcc ∅
           (g kLeftFar)).2.2.length ∧
-        0 < kLeftFar.val)) :
+        0 < kLeftFar.val))
+
+include m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners hData hRun f g oldBase newBase
+    hF hG j kRight kRightFar kLeft kLeftFar hPrevious hNext hCosts hEdges aF aI hAFPrimitive
+    hAFCyclic hAFNot hAIPrimitive hAICyclic hAINot tailOldF tailNewF tailOldI tailNewI
+    hOldForward hNewForward hOldInverse hNewInverse hRightOld hRightNew hLeftOld hLeftNew
+    hRightFarOld hRightFarNew hLeftFarOld hLeftFarNew in
+private theorem rank_policies_eq_of_two_actual_six_period_contexts :
     ∀ bit, (allowedLeft (f j) bit ↔ otherAllowedLeft (g j) bit) ∧
       (allowedRight (f j) bit ↔ otherAllowedRight (g j) bit) := by
   classical
@@ -723,7 +739,12 @@ private theorem rank_policies_eq_of_two_actual_six_period_contexts (m n : ℕ) (
         exact Or.inr ⟨hEnd, hRoom.2⟩
   exact fun bit => ⟨hAllowedLeft bit, hAllowedRight bit⟩
 
-theorem exists_rank_data_matching_periodic_window_with_anchors (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
+end
+
+section
+
+variable
+    (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (hr : 2 ≤ r)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -792,7 +813,10 @@ theorem exists_rank_data_matching_periodic_window_with_anchors (m n : ℕ) (hm :
     (j : Fin N)
     (hDeepLeft : L.toWord.length + 6 * a.toWord.length < (familyOcc ∅ j).1.length)
     (hDeepRight : (familyOcc ∅ j).1.length + (familyOcc ∅ j).2.1.length <
-      L.toWord.length + (Npow - 6) * a.toWord.length) :
+      L.toWord.length + (Npow - 6) * a.toWord.length)
+
+/-- A matched periodic window with the marked rows and both neighbouring anchors. -/
+abbrev PeriodicWindowWithAnchors : Prop :=
     ∃ (otherJ : Fin M) (q phase : ℕ),
       0 < phase ∧ phase ≤ a.toWord.length ∧
       (familyOcc ∅ j).1.length = L.toWord.length + q * a.toWord.length + phase ∧
@@ -842,7 +866,612 @@ theorem exists_rank_data_matching_periodic_window_with_anchors (m n : ℕ) (hm :
               (otherSignedOcc (T.image g) (g i)).1.length + (otherSignedOcc (T.image g)
                   (g i)).2.1.length <
                 H'.length + ((List.replicate 15 b.toWord).flatten ++ middle ++ (List.replicate 15
-                    c.toWord).flatten).length) := by
+                    c.toWord).flatten).length)
+
+namespace exists_rank_data_matching_periodic_window_with_anchors
+
+private abbrev AllowedRowsWindowInputs : Prop :=
+    let b : FreeGroup (Fin m) := familyRoots ∅ j
+    let u : List (Fin m × Bool) := (familyOcc ∅ j).2.1
+    ∀ (q : ℕ),
+    ∀ (phase : ℕ),
+    ∀ (_ : u.length < 2 * a.toWord.length),
+    ∀ (_ : 0 < phase),
+    ∀ (_ : phase ≤ a.toWord.length),
+    ∀ (_ : (familyOcc ∅ j).1.length = L.toWord.length + q * a.toWord.length + phase),
+    ∀ (_ : 0 < a.toWord.length),
+    let D : ℕ := min 15 (Npow - q + 6)
+    let W₀ : List (Fin m × Bool) := (List.replicate D a.toWord).flatten
+    let H₀ : List (Fin m × Bool) := L.toWord ++ (List.replicate (q - 6) a.toWord).flatten
+    let R₀ : List (Fin m × Bool) := (List.replicate (Npow - (q - 6 + D)) a.toWord).flatten ++
+      R.toWord
+    let R₁ : List (Fin m × Bool) := (List.replicate (15 - D) a.toWord).flatten ++ newTail
+    let start₀ : ℕ := H₀.length + phase
+    ∀ (i₀ : Fin N),
+    ∀ (_ : familyRoots ∅ i₀ = b),
+    ∀ (i₁ : Fin N),
+    ∀ (i₅ : Fin N),
+    ∀ (_ : (familyOcc ∅ i₅).2.1 = u),
+    ∀ (_ : familyRoots ∅ i₅ = b),
+    ∀ (i₇ : Fin N),
+    ∀ (_ : (familyOcc ∅ i₇).2.1 = u),
+    ∀ (_ : familyRoots ∅ i₇ = b),
+    ∀ (i₁₁ : Fin N),
+    ∀ (_ : Fin N),
+    ∀ (_ : (familyOcc ∅ i₀).1.length = start₀ + 0 * a.toWord.length),
+    ∀ (_ : (familyOcc ∅ i₁).1.length = start₀ + 1 * a.toWord.length),
+    ∀ (K : ℕ),
+    ∀ (oldBase : ℕ),
+    ∀ (newBase : ℕ),
+    ∀ (f : Fin K → Fin N),
+    ∀ (g : Fin K → Fin M),
+    ∀ (jK : Fin K),
+    ∀ (_ : ∀ (i : Fin K), (↑(f i) : ℕ) = oldBase + (↑i : ℕ)),
+    ∀ (_ : ∀ (i : Fin K), (↑(g i) : ℕ) = newBase + (↑i : ℕ)),
+    ∀ (_ : StrictMono f),
+    ∀ (_ : StrictMono g),
+    ∀ (_ : f jK = j),
+    ∀ (_ : 0 < (↑jK : ℕ)),
+    ∀ (_ : (↑jK : ℕ) + 1 < K),
+    ∀ (_ : ∀ (i : Fin K),
+      ∃ P Q,
+        W₀ = P ++ (familyOcc ∅ (f i)).2.1 ++ Q ∧
+          (familyOcc ∅ (f i)).1 = H₀ ++ P ∧
+            (familyOcc ∅ (f i)).2.2 = Q ++ R₀ ∧
+              otherFamilyOcc ∅ (g i) = (newHead ++ P, (familyOcc ∅ (f i)).2.1, Q ++ R₁) ∧
+                otherFamilyRoots ∅ (g i) = familyRoots ∅ (f i)),
+    ∀ (bGuard : FreeGroup (Fin m)),
+    ∀ (cGuard : FreeGroup (Fin m)),
+    ∀ (H : List (Fin m × Bool)),
+    ∀ (H' : List (Fin m × Bool)),
+    ∀ (T : List (Fin m × Bool)),
+    ∀ (T' : List (Fin m × Bool)),
+    ∀ (_ : bGuard = familyRoots ∅ i₀),
+    ∀ (_ : bGuard ^ n ∈ relators n r),
+    ∀ (_ : cGuard ^ n ∈ relators n r),
+    ∀ (_ : ∀ (T_1 : Finset (Fin K)),
+      ∃ middle,
+        (words (Finset.image f T_1)).toWord =
+            H ++ (List.replicate 15 bGuard.toWord).flatten ++ middle ++ (List.replicate 15
+      cGuard.toWord).flatten ++ T ∧
+          (otherWords (Finset.image g T_1)).toWord =
+              H' ++ (List.replicate 15 bGuard.toWord).flatten ++ middle ++ (List.replicate 15
+      cGuard.toWord).flatten ++ T' ∧
+            (∀ (i : Fin K),
+                ∃ P,
+                  (signedOcc (Finset.image f T_1) (f i)).1 = H ++ P ∧
+                    (otherSignedOcc (Finset.image g T_1) (g i)).1 = H' ++ P ∧
+                      (signedOcc (Finset.image f T_1) (f i)).2.1 = (otherSignedOcc
+      (Finset.image g T_1) (g i)).2.1 ∧
+                        signedRoots (Finset.image f T_1) (f i) = otherSignedRoots
+      (Finset.image g T_1) (g i)) ∧
+              (∀ (i : Fin K),
+                  H.length < (signedOcc (Finset.image f T_1) (f i)).1.length ∧
+                    (signedOcc (Finset.image f T_1) (f i)).1.length + (signedOcc (Finset.image
+      f T_1) (f i)).2.1.length <
+                      H.length +
+                        ((List.replicate 15 bGuard.toWord).flatten ++ middle ++
+                            (List.replicate 15 cGuard.toWord).flatten).length) ∧
+                ∀ (i : Fin K),
+                  H'.length < (otherSignedOcc (Finset.image g T_1) (g i)).1.length ∧
+                    (otherSignedOcc (Finset.image g T_1) (g i)).1.length +
+                        (otherSignedOcc (Finset.image g T_1) (g i)).2.1.length <
+                      H'.length +
+                        ((List.replicate 15 bGuard.toWord).flatten ++ middle ++
+                            (List.replicate 15 cGuard.toWord).flatten).length),
+    ∀ (k₁ : Fin K),
+    ∀ (_ : f k₁ = i₁),
+    ∀ (k₅ : Fin K),
+    ∀ (_ : f k₅ = i₅),
+    ∀ (k₇ : Fin K),
+    ∀ (_ : f k₇ = i₇),
+    ∀ (k₁₁ : Fin K),
+    ∀ (_ : f k₁₁ = i₁₁),
+    ∀ (Pc : List (Fin m × Bool)),
+    ∀ (Qc : List (Fin m × Bool)),
+    ∀ (_ : otherFamilyOcc ∅ (g jK) = (newHead ++ Pc, u, Qc ++ R₁)),
+    ∀ (_ : List (Fin m × Bool)),
+    ∀ (_ : List (Fin m × Bool)),
+    ∀ (_ : List (Fin m × Bool)),
+    ∀ (_ : List (Fin m × Bool)),
+    ∀ (_ : Pc.length = 6 * a.toWord.length + phase),
+    ∀ (pf : List (Fin m × Bool)),
+    ∀ (tailF : List (Fin m × Bool)),
+    let aF : FreeGroup (Fin m) := FreeGroup.mk (a.toWord.rotate pf.length)
+    ∀ (_ : aF.toWord.length = a.toWord.length),
+    ∀ (_ : IsPrimitive aF),
+    ∀ (_ : FreeGroup.IsCyclicallyReduced aF.toWord),
+    ∀ (_ : FreeGroup.mk (a.toWord.rotate pf.length) ^ n ∉ ⋃ i, ⋃ (_ : i ≤ r), relators n i),
+    ∀ (_ : A.toWord = (familyOcc ∅ j).1 ++ (List.replicate 6 aF.toWord).flatten ++ (tailF ++
+      R₀)),
+    ∀ (_ : B.toWord = (otherFamilyOcc ∅ (g jK)).1 ++ (List.replicate 6 aF.toWord).flatten ++
+      (tailF ++ R₁)),
+    ∀ (pi : List (Fin m × Bool)),
+    ∀ (tailI : List (Fin m × Bool)),
+    let aI : FreeGroup (Fin m) := FreeGroup.mk (a⁻¹.toWord.rotate pi.length)
+    ∀ (_ : aI.toWord.length = a.toWord.length),
+    ∀ (_ : IsPrimitive aI),
+    ∀ (_ : FreeGroup.IsCyclicallyReduced aI.toWord),
+    ∀ (_ : FreeGroup.mk (a⁻¹.toWord.rotate pi.length) ^ n ∉ ⋃ i, ⋃ (_ : i ≤ r), relators n i),
+    ∀ (_ : A⁻¹.toWord =
+      FreeGroup.invRev (familyOcc ∅ j).2.2 ++ (List.replicate 6 aI.toWord).flatten ++ (tailI
+      ++ FreeGroup.invRev H₀)),
+    ∀ (_ : B⁻¹.toWord =
+      FreeGroup.invRev (otherFamilyOcc ∅ (g jK)).2.2 ++ (List.replicate 6 aI.toWord).flatten
+      ++
+        (tailI ++ FreeGroup.invRev newHead)),
+    ∀ (_ : ∀ (i : Fin K),
+      0 < (↑i : ℕ) →
+        (↑i : ℕ) + 1 < K →
+          lengths (f i) = otherLengths (g i) ∧
+            ∀ (own : Bool) (p : Bool × Bool),
+              (signedOcc
+                        (if own = true then insert (f i) (Finset.univ.filter (fun i₁ : Fin N =>
+                        (i₁ ⋖ f i ∧ p.1 = true) ∨ (f i ⋖ i₁ ∧ p.2 = true)))
+                        else (Finset.univ.filter (fun i₁ : Fin N =>
+                        (i₁ ⋖ f i ∧ p.1 = true) ∨ (f i ⋖ i₁ ∧ p.2 = true))))
+                        (f i)).2.1 =
+                  (otherSignedOcc
+                        (if own = true then insert (g i) (Finset.univ.filter (fun i₁ : Fin M =>
+                        (i₁ ⋖ g i ∧ p.1 = true) ∨ (g i ⋖ i₁ ∧ p.2 = true)))
+                        else (Finset.univ.filter (fun i₁ : Fin M =>
+                        (i₁ ⋖ g i ∧ p.1 = true) ∨ (g i ⋖ i₁ ∧ p.2 = true))))
+                        (g i)).2.1 ∧
+                otherCost (g i) p.1 own p.2 = cost (f i) p.1 own p.2),
+    ∀ (_ : ∀ (i : Fin K), 0 < (↑i : ℕ) → (↑i : ℕ) + 1 < K → ∀ (l own q : Bool), otherCost (g
+      i) l own q = cost (f i) l own q),
+    ∀ (_ : ∀ (i j : Fin K), interacts (f i) (f j) ↔ otherInteracts (g i) (g j)),
+    ∀ (_ : (otherFamilyOcc ∅ (g k₇)).1.length = (otherFamilyOcc ∅ (g jK)).1.length +
+      a.toWord.length),
+    ∀ (_ : (otherFamilyOcc ∅ (g k₁₁)).1.length = (otherFamilyOcc ∅ (g jK)).1.length + 5 *
+      a.toWord.length),
+    ∀ (_ : (familyOcc ∅ i₇).1.length = (familyOcc ∅ j).1.length + a.toWord.length),
+    ∀ (_ : (familyOcc ∅ i₅).1.length + a.toWord.length = (familyOcc ∅ j).1.length),
+    ∀ (_ : k₅ < jK ∧ jK < k₇),
+    ∀ (_ : (familyOcc ∅ i₁₁).1.length = (familyOcc ∅ j).1.length + 5 * a.toWord.length),
+    ∀ (_ : (familyOcc ∅ i₅).2.2.length = (familyOcc ∅ j).2.2.length + a.toWord.length),
+    ∀ (_ : (otherFamilyOcc ∅ (g k₅)).2.2.length = (otherFamilyOcc ∅ (g jK)).2.2.length +
+      a.toWord.length),
+    ∀ (_ : (familyOcc ∅ i₁).2.2.length = (familyOcc ∅ j).2.2.length + 5 * a.toWord.length),
+    ∀ (_ : (otherFamilyOcc ∅ (g k₁)).2.2.length = (otherFamilyOcc ∅ (g jK)).2.2.length + 5 *
+      a.toWord.length),
+    ∀ (_ : (otherFamilyOcc ∅ (g k₇)).2.1 = u),
+    ∀ (_ : (otherFamilyOcc ∅ (g k₅)).2.1 = u),
+    PeriodicWindowWithAnchors m n r N M lengths words familyOcc familyRoots signedOcc signedRoots
+      allowedLeft allowedRight otherLengths otherWords otherFamilyOcc otherFamilyRoots
+      otherSignedOcc otherSignedRoots otherAllowedLeft otherAllowedRight a L newHead j
+
+include m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners hData hRun a L R Npow newHead
+    newTail j in
+private theorem matching_window_of_allowed_rows :
+    AllowedRowsWindowInputs m n r A B N M lengths words familyOcc familyRoots signedOcc
+      signedRoots cost interacts allowedLeft allowedRight otherLengths otherWords otherFamilyOcc
+      otherFamilyRoots otherSignedOcc otherSignedRoots otherCost otherInteracts otherAllowedLeft
+      otherAllowedRight a L R Npow newHead newTail j := by
+  unfold AllowedRowsWindowInputs
+  classical
+  intro b u q phase hTwo hPhasePositive hPhaseLe hSourceStart hapos D W₀ H₀ R₀ R₁ start₀ i₀
+    hRoot₀ i₁ i₅ hBody₅ hRoot₅ i₇ hBody₇ hRoot₇ i₁₁ i₁₂ hStart₀ hStart₁ K oldBase newBase f g
+    jK hF hG hf hg hjF hjPrevious hjNext hOriginal bGuard cGuard H H' T T' hbGuardRoot hbGuard
+    hcGuard hCube k₁ hFi₁ k₅ hFi₅ k₇ hFi₇ k₁₁ hFi₁₁ Pc Qc hOtherC Q₁ Q₅ P₇ P₁₁ hPcLength pf
+    tailF aF hAFLength hAFPrimitive hAFCyclic hAFNot hOldForward hNewForward pi tailI aI
+    hAILength hAIPrimitive hAICyclic hAINot hOldInverse hNewInverse hRows hCosts hEdges
+    hNewRefF hNewFifthF hOldRefF hOldPreviousStart hAnchorOrder hOldFarF hOldRefI' hNewRefI'
+    hOldFarI hNewFarI hNewBody₇ hNewBody₅
+  have hAllowed := rank_policies_eq_of_two_actual_six_period_contexts
+    m n hm hn hbound r hr triangles hprev A B N M
+      lengths cores coreRoots words familyOcc familyRoots familyLeft familyRight sideOcc sideRoots
+      signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots cost interacts
+      allowedLeft allowedRight minimum corners otherLengths otherCores otherCoreRoots otherWords
+      otherFamilyOcc otherFamilyRoots otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots
+      otherSignedOcc otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
+          otherSideCoreRoots
+      otherCost otherInteracts otherAllowedLeft otherAllowedRight otherMinimum otherCorners hData
+          hRun
+      f g oldBase newBase hF hG jK k₇ k₁₁ k₅ k₁ hjPrevious hjNext hCosts hEdges
+      aF aI hAFPrimitive hAFCyclic hAFNot hAIPrimitive hAICyclic hAINot
+      (tailF ++ R₀) (tailF ++ R₁) (tailI ++ FreeGroup.invRev H₀) (tailI ++ FreeGroup.invRev
+          newHead)
+      (by simpa only [hjF] using hOldForward) hNewForward
+      (by simpa only [hjF] using hOldInverse) hNewInverse
+      (by simpa only [hjF, hFi₇, hBody₇, hAFLength, hOldRefF] using
+        periodic_reference_bounds (familyOcc ∅ j).1.length a.toWord.length u.length hTwo)
+      (by simpa only [hNewRefF, hNewBody₇, hAFLength] using
+        periodic_reference_bounds (otherFamilyOcc ∅ (g jK)).1.length a.toWord.length u.length
+            hTwo)
+      (by simpa only [hjF, hFi₅, hBody₅, hAILength, hOldRefI'] using
+        periodic_reference_bounds (familyOcc ∅ j).2.2.length a.toWord.length u.length hTwo)
+      (by simpa only [hNewRefI', hNewBody₅, hAILength] using
+        periodic_reference_bounds (otherFamilyOcc ∅ (g jK)).2.2.length a.toWord.length u.length
+            hTwo)
+      (Or.inl (by simpa only [hjF, hFi₁₁, hAFLength, hOldFarF] using
+        periodic_far_bound (familyOcc ∅ j).1.length a.toWord.length hapos))
+      (Or.inl (by simpa only [hAFLength, hNewFifthF] using
+        periodic_far_bound (otherFamilyOcc ∅ (g jK)).1.length a.toWord.length hapos))
+      (Or.inl (by simpa only [hjF, hFi₁, hAILength, hOldFarI] using
+        periodic_far_bound (familyOcc ∅ j).2.2.length a.toWord.length hapos))
+      (Or.inl (by simpa only [hAILength, hNewFarI] using
+        periodic_far_bound (otherFamilyOcc ∅ (g jK)).2.2.length a.toWord.length hapos))
+  have hTargetStart : (otherFamilyOcc ∅ (g jK)).1.length =
+      newHead.length + 6 * a.toWord.length + phase := by
+    simp only [hOtherC, List.length_append]
+    omega
+  have hRootMatch := (hOriginal jK).choose_spec.choose_spec.2.2.2.2
+  rw [hjF] at hRootMatch
+  refine ⟨g jK, q, phase, hPhasePositive, hPhaseLe, hSourceStart,
+    hTargetStart, ?_, hRootMatch, ?_, ?_, ?_, ?_⟩
+  · exact congrArg (fun t => t.2.1) hOtherC
+  · simpa only [hjF] using (hRows jK hjPrevious hjNext).1
+  · intro own p
+    simpa only [hjF] using ((hRows jK hjPrevious hjNext).2 own p).1
+  · intro bit
+    simpa only [hjF] using hAllowed bit
+  · refine ⟨K, oldBase, newBase, f, g, jK, hF, hG, hf, hg, hjF, rfl, hjPrevious, hjNext,
+      k₅, k₇, hAnchorOrder.1, hAnchorOrder.2, ?_, ?_, ?_, ?_, ?_, ?_,
+      bGuard, cGuard, H, H', T, T', hbGuardRoot.trans hRoot₀, hbGuard, hcGuard, hCube⟩
+    · simpa only [hFi₅] using hBody₅
+    · simpa only [hFi₇] using hBody₇
+    · simpa only [hFi₅] using hRoot₅
+    · simpa only [hFi₇] using hRoot₇
+    · simpa only [hFi₅] using hOldPreviousStart
+    · simpa only [hFi₇] using hOldRefF
+
+private abbrev AnchorRoomWindowInputs : Prop :=
+    let b : FreeGroup (Fin m) := familyRoots ∅ j
+    let u : List (Fin m × Bool) := (familyOcc ∅ j).2.1
+    ∀ (_ : u.length = (familyOcc ∅ j).2.1.length),
+    ∀ (q : ℕ),
+    ∀ (phase : ℕ),
+    ∀ (_ : FreeGroup.IsCyclicallyReduced a.toWord),
+    ∀ (_ : u.length < 2 * a.toWord.length),
+    ∀ (_ : 0 < phase),
+    ∀ (_ : phase ≤ a.toWord.length),
+    ∀ (_ : (familyOcc ∅ j).1.length = L.toWord.length + q * a.toWord.length + phase),
+    ∀ (_ : 13 ≤ min 15 (Npow - q + 6)),
+    ∀ (_ : min 15 (Npow - q + 6) ≤ 15),
+    ∀ (_ : 12 * a.toWord.length + phase + u.length < min 15 (Npow - q + 6) * a.toWord.length),
+    ∀ (_ : 0 < a.toWord.length),
+    let D : ℕ := min 15 (Npow - q + 6)
+    let W₀ : List (Fin m × Bool) := (List.replicate D a.toWord).flatten
+    let H₀ : List (Fin m × Bool) := L.toWord ++ (List.replicate (q - 6) a.toWord).flatten
+    let R₀ : List (Fin m × Bool) := (List.replicate (Npow - (q - 6 + D)) a.toWord).flatten ++
+      R.toWord
+    let R₁ : List (Fin m × Bool) := (List.replicate (15 - D) a.toWord).flatten ++ newTail
+    ∀ (_ : A.toWord = H₀ ++ W₀ ++ R₀),
+    ∀ (_ : B.toWord = newHead ++ W₀ ++ R₁),
+    let start₀ : ℕ := H₀.length + phase
+    ∀ (_ : (familyOcc ∅ j).1.length = start₀ + 6 * a.toWord.length),
+    ∀ (i₀ : Fin N),
+    ∀ (_ : familyRoots ∅ i₀ = b),
+    ∀ (i₁ : Fin N),
+    ∀ (i₅ : Fin N),
+    ∀ (_ : (familyOcc ∅ i₅).2.1 = u),
+    ∀ (_ : familyRoots ∅ i₅ = b),
+    ∀ (i₇ : Fin N),
+    ∀ (_ : (familyOcc ∅ i₇).2.1 = u),
+    ∀ (_ : familyRoots ∅ i₇ = b),
+    ∀ (i₁₁ : Fin N),
+    ∀ (_ : Fin N),
+    ∀ (_ : (familyOcc ∅ i₀).1.length = start₀ + 0 * a.toWord.length),
+    ∀ (_ : (familyOcc ∅ i₁).1.length = start₀ + 1 * a.toWord.length),
+    ∀ (_ : (familyOcc ∅ i₅).1.length = start₀ + 5 * a.toWord.length),
+    ∀ (_ : (familyOcc ∅ i₇).1.length = start₀ + 7 * a.toWord.length),
+    ∀ (_ : (familyOcc ∅ i₁₁).1.length = start₀ + 11 * a.toWord.length),
+    ∀ (K : ℕ),
+    ∀ (oldBase : ℕ),
+    ∀ (newBase : ℕ),
+    ∀ (f : Fin K → Fin N),
+    ∀ (g : Fin K → Fin M),
+    ∀ (jK : Fin K),
+    ∀ (_ : ∀ (i : Fin K), (↑(f i) : ℕ) = oldBase + (↑i : ℕ)),
+    ∀ (_ : ∀ (i : Fin K), (↑(g i) : ℕ) = newBase + (↑i : ℕ)),
+    ∀ (_ : StrictMono f),
+    ∀ (_ : StrictMono g),
+    ∀ (_ : f jK = j),
+    ∀ (_ : 0 < (↑jK : ℕ)),
+    ∀ (_ : (↑jK : ℕ) + 1 < K),
+    ∀ (_ : ∀ (i : Fin K),
+      ∃ P Q,
+        W₀ = P ++ (familyOcc ∅ (f i)).2.1 ++ Q ∧
+          (familyOcc ∅ (f i)).1 = H₀ ++ P ∧
+            (familyOcc ∅ (f i)).2.2 = Q ++ R₀ ∧
+              otherFamilyOcc ∅ (g i) = (newHead ++ P, (familyOcc ∅ (f i)).2.1, Q ++ R₁) ∧
+                otherFamilyRoots ∅ (g i) = familyRoots ∅ (f i)),
+    ∀ (bGuard : FreeGroup (Fin m)),
+    ∀ (cGuard : FreeGroup (Fin m)),
+    ∀ (H : List (Fin m × Bool)),
+    ∀ (H' : List (Fin m × Bool)),
+    ∀ (T : List (Fin m × Bool)),
+    ∀ (T' : List (Fin m × Bool)),
+    ∀ (_ : bGuard = familyRoots ∅ i₀),
+    ∀ (_ : bGuard ^ n ∈ relators n r),
+    ∀ (_ : cGuard ^ n ∈ relators n r),
+    ∀ (_ : ∀ (T_1 : Finset (Fin K)),
+      ∃ middle,
+        (words (Finset.image f T_1)).toWord =
+            H ++ (List.replicate 15 bGuard.toWord).flatten ++ middle ++ (List.replicate 15
+      cGuard.toWord).flatten ++ T ∧
+          (otherWords (Finset.image g T_1)).toWord =
+              H' ++ (List.replicate 15 bGuard.toWord).flatten ++ middle ++ (List.replicate 15
+      cGuard.toWord).flatten ++ T' ∧
+            (∀ (i : Fin K),
+                ∃ P,
+                  (signedOcc (Finset.image f T_1) (f i)).1 = H ++ P ∧
+                    (otherSignedOcc (Finset.image g T_1) (g i)).1 = H' ++ P ∧
+                      (signedOcc (Finset.image f T_1) (f i)).2.1 = (otherSignedOcc
+      (Finset.image g T_1) (g i)).2.1 ∧
+                        signedRoots (Finset.image f T_1) (f i) = otherSignedRoots
+      (Finset.image g T_1) (g i)) ∧
+              (∀ (i : Fin K),
+                  H.length < (signedOcc (Finset.image f T_1) (f i)).1.length ∧
+                    (signedOcc (Finset.image f T_1) (f i)).1.length + (signedOcc (Finset.image
+      f T_1) (f i)).2.1.length <
+                      H.length +
+                        ((List.replicate 15 bGuard.toWord).flatten ++ middle ++
+                            (List.replicate 15 cGuard.toWord).flatten).length) ∧
+                ∀ (i : Fin K),
+                  H'.length < (otherSignedOcc (Finset.image g T_1) (g i)).1.length ∧
+                    (otherSignedOcc (Finset.image g T_1) (g i)).1.length +
+                        (otherSignedOcc (Finset.image g T_1) (g i)).2.1.length <
+                      H'.length +
+                        ((List.replicate 15 bGuard.toWord).flatten ++ middle ++
+                            (List.replicate 15 cGuard.toWord).flatten).length),
+    ∀ (k₁ : Fin K),
+    ∀ (_ : f k₁ = i₁),
+    ∀ (k₅ : Fin K),
+    ∀ (_ : f k₅ = i₅),
+    ∀ (k₇ : Fin K),
+    ∀ (_ : f k₇ = i₇),
+    ∀ (k₁₁ : Fin K),
+    ∀ (_ : f k₁₁ = i₁₁),
+    ∀ (Pc : List (Fin m × Bool)),
+    ∀ (Qc : List (Fin m × Bool)),
+    ∀ (_ : W₀ = Pc ++ u ++ Qc),
+    ∀ (_ : (familyOcc ∅ j).1 = H₀ ++ Pc),
+    ∀ (_ : (familyOcc ∅ j).2.2 = Qc ++ R₀),
+    ∀ (_ : otherFamilyOcc ∅ (g jK) = (newHead ++ Pc, u, Qc ++ R₁)),
+    ∀ (P₁ : List (Fin m × Bool)),
+    ∀ (Q₁ : List (Fin m × Bool)),
+    ∀ (_ : (familyOcc ∅ i₁).2.2 = Q₁ ++ R₀),
+    ∀ (_ : otherFamilyOcc ∅ (g k₁) = (newHead ++ P₁, u, Q₁ ++ R₁)),
+    ∀ (P₅ : List (Fin m × Bool)),
+    ∀ (Q₅ : List (Fin m × Bool)),
+    ∀ (_ : (familyOcc ∅ i₅).2.2 = Q₅ ++ R₀),
+    ∀ (_ : otherFamilyOcc ∅ (g k₅) = (newHead ++ P₅, u, Q₅ ++ R₁)),
+    ∀ (P₇ : List (Fin m × Bool)),
+    ∀ (Q₇ : List (Fin m × Bool)),
+    ∀ (_ : otherFamilyOcc ∅ (g k₇) = (newHead ++ P₇, u, Q₇ ++ R₁)),
+    ∀ (P₁₁ : List (Fin m × Bool)),
+    ∀ (Q₁₁ : List (Fin m × Bool)),
+    ∀ (_ : otherFamilyOcc ∅ (g k₁₁) = (newHead ++ P₁₁, u, Q₁₁ ++ R₁)),
+    ∀ (_ : Pc.length = 6 * a.toWord.length + phase),
+    ∀ (_ : P₇.length = Pc.length + a.toWord.length),
+    ∀ (_ : P₁₁.length = Pc.length + 5 * a.toWord.length),
+    ∀ (_ : Q₅.length = Qc.length + a.toWord.length),
+    ∀ (_ : Q₁.length = Qc.length + 5 * a.toWord.length),
+    PeriodicWindowWithAnchors m n r N M lengths words familyOcc familyRoots signedOcc signedRoots
+      allowedLeft allowedRight otherLengths otherWords otherFamilyOcc otherFamilyRoots
+      otherSignedOcc otherSignedRoots otherAllowedLeft otherAllowedRight a L newHead j
+
+include m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners hData hRun a L R Npow ha hnot
+    newHead newTail j in
+private theorem matching_window_of_anchor_room
+    (hprevCore : ∀ i ≤ r - 1, RankCoreHypotheses m n i triangles) :
+    AnchorRoomWindowInputs m n r A B N M lengths words familyOcc familyRoots signedOcc
+      signedRoots allowedLeft allowedRight otherLengths otherWords otherFamilyOcc
+      otherFamilyRoots otherSignedOcc otherSignedRoots otherAllowedLeft otherAllowedRight a L R
+      Npow newHead newTail j := by
+  unfold AnchorRoomWindowInputs
+  classical
+  intro b u huLength q phase hacyc hTwo hPhasePositive hPhaseLe hSourceStart hDLower hDUpper
+    hOuterFit hapos D W₀ H₀ R₀ R₁ hAwindow hBwindow start₀ hCenterStart i₀ hRoot₀ i₁ i₅ hBody₅
+    hRoot₅ i₇ hBody₇ hRoot₇ i₁₁ i₁₂ hStart₀ hStart₁ hStart₅ hStart₇ hStart₁₁ K oldBase newBase
+    f g jK hF hG hf hg hjF hjPrevious hjNext hOriginal bGuard cGuard H H' T T' hbGuardRoot
+    hbGuard hcGuard hCube k₁ hFi₁ k₅ hFi₅ k₇ hFi₇ k₁₁ hFi₁₁ Pc Qc hWc hLc hRc hOtherC P₁ Q₁
+    hR₁ hOther₁ P₅ Q₅ hR₅ hOther₅ P₇ Q₇ hOther₇ P₁₁ Q₁₁ hOther₁₁ hPcLength hP₇Length
+    hP₁₁Length hQ₅Length hQ₁Length
+  have hRoom : Pc.length + 6 * a.toWord.length < D * a.toWord.length := by
+    change 12 * a.toWord.length + phase + u.length < D * a.toWord.length at hOuterFit
+    omega
+  obtain ⟨pf, qf, tailF, hSplitF, hSixF⟩ := exists_six_rotated_copies_after_prefix a.toWord Pc D
+    (fun hz => ha.ne_one (FreeGroup.toWord_eq_nil_iff.mp hz)) (by omega)
+    ⟨u ++ Qc, by simpa only [W₀, List.append_assoc] using hWc.symm⟩ hRoom
+  change W₀ = Pc ++ (List.replicate 6 (qf ++ pf)).flatten ++ tailF at hSixF
+  let aF := FreeGroup.mk (a.toWord.rotate pf.length)
+  have hAFWord : aF.toWord = qf ++ pf := by
+    rw [FreeGroup.toWord_mk, (cyclicallyReduced_rotate a.toWord hacyc
+        pf.length).isReduced.reduce_eq,
+      hSplitF, List.rotate_append_length_eq]
+  have hAFLength : aF.toWord.length = a.toWord.length := by
+    rw [hAFWord, hSplitF, List.length_append, List.length_append]
+    omega
+  have hAFPrimitive : IsPrimitive aF := ha.rotate pf.length
+  have hAFCyclic : FreeGroup.IsCyclicallyReduced aF.toWord := by
+    rw [FreeGroup.toWord_mk, (cyclicallyReduced_rotate a.toWord hacyc
+        pf.length).isReduced.reduce_eq]
+    exact cyclicallyReduced_rotate a.toWord hacyc pf.length
+  have hAFNot := rotated_pow_not_mem_relators_upto_of_previous m n hm hn hbound r (by omega)
+    hprevCore a hacyc hnot pf.length
+  have hOldForward : A.toWord = (familyOcc ∅ j).1 ++ (List.replicate 6 aF.toWord).flatten ++
+      (tailF ++ R₀) := by
+    rw [hAwindow, hSixF, hAFWord]
+    simp only [hLc, List.append_assoc]
+  have hNewForward : B.toWord = (otherFamilyOcc ∅ (g jK)).1 ++
+      (List.replicate 6 aF.toWord).flatten ++ (tailF ++ R₁) := by
+    rw [hBwindow, hSixF, hAFWord]
+    simp only [hOtherC, List.append_assoc]
+  have hWInv : (List.replicate D a⁻¹.toWord).flatten =
+      FreeGroup.invRev Qc ++ FreeGroup.invRev u ++ FreeGroup.invRev Pc := by
+    have h := congrArg FreeGroup.invRev hWc
+    simpa only [W₀, invRev_flatten_replicate, ← FreeGroup.toWord_inv, FreeGroup.invRev_append,
+      List.append_assoc] using h
+  have hRoomInv : (FreeGroup.invRev Qc).length + 6 * a⁻¹.toWord.length < D * a⁻¹.toWord.length :=
+      by
+    have h := congrArg List.length hWc
+    simp only [W₀, List.length_append, PowerRemainder.length_flatten_replicate] at h
+    simp only [FreeGroup.invRev_length, FreeGroup.toWord_inv]
+    omega
+  have hAInvNonempty : a⁻¹.toWord ≠ [] := by
+    apply List.length_pos_iff.mp
+    simpa only [FreeGroup.toWord_inv, FreeGroup.invRev_length] using hapos
+  obtain ⟨pi, qi, tailI, hSplitI, hSixI⟩ := exists_six_rotated_copies_after_prefix a⁻¹.toWord
+    (FreeGroup.invRev Qc) D hAInvNonempty (by omega)
+    ⟨FreeGroup.invRev u ++ FreeGroup.invRev Pc, by simpa only [List.append_assoc] using
+        hWInv.symm⟩ hRoomInv
+  have hSixIWindow : FreeGroup.invRev W₀ = FreeGroup.invRev Qc ++
+      (List.replicate 6 (qi ++ pi)).flatten ++ tailI := by
+    simpa only [W₀, invRev_flatten_replicate, ← FreeGroup.toWord_inv] using hSixI
+  have hAInvCyclic := cyclicallyReduced_inv a hacyc
+  have hAInvNot : a⁻¹ ^ n ∉ (⋃ i ≤ r, relators n i) := by
+    intro hInv
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hInv
+    obtain ⟨hir, hmem⟩ := Set.mem_iUnion.mp hi
+    have hBack : (a⁻¹ ^ n)⁻¹ ∈ relators n i := by
+      by_cases hi0 : i = 0
+      · subst i
+        rw [relators_zero, Set.mem_singleton_iff] at hmem ⊢
+        rw [hmem, inv_one]
+      · exact relators_inv_of_core n i (by omega) (by omega) (fun k hk => hprevCore k (by omega))
+          _ hmem
+    exact hnot (Set.mem_iUnion.mpr ⟨i, Set.mem_iUnion.mpr ⟨hir, by simpa only [inv_pow,
+        inv_inv] using hBack⟩⟩)
+  let aI := FreeGroup.mk (a⁻¹.toWord.rotate pi.length)
+  have hAIWord : aI.toWord = qi ++ pi := by
+    rw [FreeGroup.toWord_mk, (cyclicallyReduced_rotate a⁻¹.toWord hAInvCyclic
+        pi.length).isReduced.reduce_eq,
+      hSplitI, List.rotate_append_length_eq]
+  have hAILength : aI.toWord.length = a.toWord.length := by
+    have hlen := congrArg List.length hSplitI
+    simp only [FreeGroup.toWord_inv, FreeGroup.invRev_length, List.length_append] at hlen
+    rw [hAIWord, List.length_append]
+    omega
+  have hAIPrimitive : IsPrimitive aI := ha.inv.rotate pi.length
+  have hAICyclic : FreeGroup.IsCyclicallyReduced aI.toWord := by
+    rw [FreeGroup.toWord_mk, (cyclicallyReduced_rotate a⁻¹.toWord hAInvCyclic
+        pi.length).isReduced.reduce_eq]
+    exact cyclicallyReduced_rotate a⁻¹.toWord hAInvCyclic pi.length
+  have hAINot := rotated_pow_not_mem_relators_upto_of_previous m n hm hn hbound r (by omega)
+    hprevCore a⁻¹ hAInvCyclic hAInvNot pi.length
+  have hOldInverse : A⁻¹.toWord = FreeGroup.invRev (familyOcc ∅ j).2.2 ++
+      (List.replicate 6 aI.toWord).flatten ++ (tailI ++ FreeGroup.invRev H₀) := by
+    rw [FreeGroup.toWord_inv, hAwindow]
+    simp only [FreeGroup.invRev_append]
+    rw [hSixIWindow, hAIWord]
+    simp only [hRc, FreeGroup.invRev_append, List.append_assoc]
+  have hNewInverse : B⁻¹.toWord = FreeGroup.invRev (otherFamilyOcc ∅ (g jK)).2.2 ++
+      (List.replicate 6 aI.toWord).flatten ++ (tailI ++ FreeGroup.invRev newHead) := by
+    rw [FreeGroup.toWord_inv, hBwindow]
+    simp only [FreeGroup.invRev_append]
+    rw [hSixIWindow, hAIWord]
+    simp only [hOtherC, FreeGroup.invRev_append, List.append_assoc]
+  have hCubeSimple (S : Finset (Fin K)) (i : Fin K) :
+      (signedOcc (S.image f) (f i)).2.1 = (otherSignedOcc (S.image g) (g i)).2.1 ∧
+      signedRoots (S.image f) (f i) = otherSignedRoots (S.image g) (g i) := by
+    obtain ⟨middle, _hWord, _hOtherWord, hMarks, _hBound, _hOtherBound⟩ := hCube S
+    obtain ⟨P, _hL, _hOtherL, hBody, hRoot⟩ := hMarks i
+    exact ⟨hBody, hRoot⟩
+  have hRows (i : Fin K) (hi0 : 0 < i.val) (hiNext : i.val + 1 < K) :=
+    rank_neighbor_rows_eq_of_signed_window_cube hData.signed hRun.signed hData.tables hRun.tables
+      f g hCubeSimple i (neighbor_mask_image_of_consecutive_indices f oldBase hF i hi0 hiNext)
+        (neighbor_mask_image_of_consecutive_indices g newBase hG i hi0 hiNext)
+  have hCosts (i : Fin K) (hi0 : 0 < i.val) (hiNext : i.val + 1 < K) (l own q : Bool) :
+      otherCost (g i) l own q = cost (f i) l own q := ((hRows i hi0 hiNext).2 own (l, q)).2
+  have hEdges := rank_interactions_eq_of_signed_window_cube hData.signed hRun.signed
+    rankCertificationSequence interacts otherInteracts allowedLeft allowedRight otherAllowedLeft
+        otherAllowedRight
+    hData.policy hRun.policy f g hf.injective hg.injective (fun S i => (hCubeSimple S i).1)
+  have hNewRefF : (otherFamilyOcc ∅ (g k₇)).1.length = (otherFamilyOcc ∅ (g jK)).1.length +
+      a.toWord.length := by
+    simp only [hOther₇, hOtherC, List.length_append]
+    omega
+  have hNewFifthF : (otherFamilyOcc ∅ (g k₁₁)).1.length = (otherFamilyOcc ∅ (g jK)).1.length + 5 *
+      a.toWord.length := by
+    simp only [hOther₁₁, hOtherC, List.length_append]
+    omega
+  have hOldRefI : (FreeGroup.invRev (familyOcc ∅ i₅).2.2).length =
+      (FreeGroup.invRev (familyOcc ∅ j).2.2).length + a.toWord.length := by
+    simp only [FreeGroup.invRev_length, hR₅, hRc, List.length_append]
+    omega
+  have hOldFifthI : (FreeGroup.invRev (familyOcc ∅ i₁).2.2).length =
+      (FreeGroup.invRev (familyOcc ∅ j).2.2).length + 5 * a.toWord.length := by
+    simp only [FreeGroup.invRev_length, hR₁, hRc, List.length_append]
+    omega
+  have hNewRefI : (FreeGroup.invRev (otherFamilyOcc ∅ (g k₅)).2.2).length =
+      (FreeGroup.invRev (otherFamilyOcc ∅ (g jK)).2.2).length + a.toWord.length := by
+    simp only [FreeGroup.invRev_length, hOther₅, hOtherC, List.length_append]
+    omega
+  have hNewFifthI : (FreeGroup.invRev (otherFamilyOcc ∅ (g k₁)).2.2).length =
+      (FreeGroup.invRev (otherFamilyOcc ∅ (g jK)).2.2).length + 5 * a.toWord.length := by
+    simp only [FreeGroup.invRev_length, hOther₁, hOtherC, List.length_append]
+    omega
+  have hOldRefF : (familyOcc ∅ i₇).1.length = (familyOcc ∅ j).1.length + a.toWord.length := by
+    rw [hStart₇, hCenterStart]
+    exact (periodic_adjacent_anchor_arithmetic start₀ a.toWord.length).2.1
+  have hOldPreviousStart : (familyOcc ∅ i₅).1.length + a.toWord.length = (familyOcc ∅ j).1.length
+      := by
+    rw [hStart₅, hCenterStart]
+    exact (periodic_adjacent_anchor_arithmetic start₀ a.toWord.length).1
+  have hAnchorOrder := periodic_adjacent_anchor_order
+    (fun i => (familyOcc ∅ (f i)).1.length) (hData.family.ordered.comp hf) k₅ jK k₇
+    a.toWord.length hapos (by simpa only [hFi₅, hjF] using hOldPreviousStart)
+      (by simpa only [hFi₇, hjF] using hOldRefF)
+  have hOldFarF : (familyOcc ∅ i₁₁).1.length = (familyOcc ∅ j).1.length + 5 * a.toWord.length :=
+      by
+    rw [hStart₁₁, hCenterStart]
+    exact (periodic_adjacent_anchor_arithmetic start₀ a.toWord.length).2.2
+  have hOldRefI' := hOldRefI
+  have hNewRefI' := hNewRefI
+  have hOldFarI := hOldFifthI
+  have hNewFarI := hNewFifthI
+  simp only [FreeGroup.invRev_length] at hOldRefI' hNewRefI' hOldFarI hNewFarI
+  have hNewBody₇ : (otherFamilyOcc ∅ (g k₇)).2.1 = u := congrArg (fun t => t.2.1) hOther₇
+  have hNewBody₅ : (otherFamilyOcc ∅ (g k₅)).2.1 = u := congrArg (fun t => t.2.1) hOther₅
+  exact matching_window_of_allowed_rows
+    m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum
+    corners otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc
+    otherFamilyRoots otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots
+    otherSignedOcc otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
+    otherSideCoreRoots otherCost otherInteracts otherAllowedLeft otherAllowedRight
+    otherMinimum otherCorners hData hRun a L R Npow newHead newTail j
+    q phase hTwo hPhasePositive hPhaseLe hSourceStart
+    hapos i₀ hRoot₀ i₁ i₅ hBody₅ hRoot₅ i₇ hBody₇ hRoot₇ i₁₁ i₁₂ hStart₀ hStart₁ K oldBase
+    newBase f g jK hF hG hf hg hjF hjPrevious hjNext hOriginal bGuard cGuard H H' T T'
+    hbGuardRoot hbGuard hcGuard hCube k₁ hFi₁ k₅ hFi₅ k₇ hFi₇ k₁₁ hFi₁₁ Pc Qc hOtherC Q₁ Q₅ P₇
+    P₁₁ hPcLength pf tailF hAFLength hAFPrimitive hAFCyclic hAFNot hOldForward hNewForward pi
+    tailI hAILength hAIPrimitive hAICyclic hAINot hOldInverse hNewInverse hRows hCosts hEdges
+    hNewRefF hNewFifthF hOldRefF hOldPreviousStart hAnchorOrder hOldFarF hOldRefI' hNewRefI'
+    hOldFarI hNewFarI hNewBody₇ hNewBody₅
+
+end exists_rank_data_matching_periodic_window_with_anchors
+
+open exists_rank_data_matching_periodic_window_with_anchors
+
+include m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners hData hRun hA a L R Npow hNpow
+    ha hnot hAword newHead newTail hBword j hDeepLeft hDeepRight in
+theorem exists_rank_data_matching_periodic_window_with_anchors :
+    PeriodicWindowWithAnchors m n r N M lengths words familyOcc familyRoots signedOcc signedRoots
+      allowedLeft allowedRight otherLengths otherWords otherFamilyOcc otherFamilyRoots
+      otherSignedOcc otherSignedRoots otherAllowedLeft otherAllowedRight a L newHead j := by
   classical
   have hprevCore : ∀ i, i ≤ r - 1 → RankCoreHypotheses m n i triangles :=
     fun i hi => (hprev i hi).toRankCoreHypotheses
@@ -1007,654 +1636,24 @@ theorem exists_rank_data_matching_periodic_window_with_anchors (m n : ℕ) (hm :
     simp only [List.length_append] at h hc h₁
     dsimp only [start₀] at hStart₁
     omega
-  exact matching_window_of_anchor_room hprevCore huLength q phase hacyc hTwo hPhasePositive
+  exact matching_window_of_anchor_room
+    m n hm hn hbound r hr triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum
+    corners otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc
+    otherFamilyRoots otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots
+    otherSignedOcc otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
+    otherSideCoreRoots otherCost otherInteracts otherAllowedLeft otherAllowedRight
+    otherMinimum otherCorners hData hRun a L R Npow ha hnot newHead newTail j
+    hprevCore huLength q phase hacyc hTwo hPhasePositive
     hPhaseLe hSourceStart hDLower hDUpper hOuterFit hapos hAwindow hBwindow hCenterStart i₀
     hRoot₀ i₁ i₅ hBody₅ hRoot₅ i₇ hBody₇ hRoot₇ i₁₁ i₁₂ hStart₀ hStart₁ hStart₅ hStart₇
     hStart₁₁ K oldBase newBase f g jK hF hG hf hg hjF hjPrevious hjNext hOriginal bGuard
     cGuard H H' T T' hbGuardRoot hbGuard hcGuard hCube k₁ hFi₁ k₅ hFi₅ k₇ hFi₇ k₁₁ hFi₁₁ Pc Qc
     hWc hLc hRc hOtherC P₁ Q₁ hR₁ hOther₁ P₅ Q₅ hR₅ hOther₅ P₇ Q₇ hOther₇ P₁₁ Q₁₁ hOther₁₁
     hPcLength hP₇Length hP₁₁Length hQ₅Length hQ₁Length
-where
-  matching_window_of_allowed_rows :
-      let b : FreeGroup (Fin m) := familyRoots ∅ j
-      let u : List (Fin m × Bool) := (familyOcc ∅ j).2.1
-      ∀ (q : ℕ),
-      ∀ (phase : ℕ),
-      ∀ (_ : u.length < 2 * a.toWord.length),
-      ∀ (_ : 0 < phase),
-      ∀ (_ : phase ≤ a.toWord.length),
-      ∀ (_ : (familyOcc ∅ j).1.length = L.toWord.length + q * a.toWord.length + phase),
-      ∀ (_ : 0 < a.toWord.length),
-      let D : ℕ := min 15 (Npow - q + 6)
-      let W₀ : List (Fin m × Bool) := (List.replicate D a.toWord).flatten
-      let H₀ : List (Fin m × Bool) := L.toWord ++ (List.replicate (q - 6) a.toWord).flatten
-      let R₀ : List (Fin m × Bool) := (List.replicate (Npow - (q - 6 + D)) a.toWord).flatten ++
-        R.toWord
-      let R₁ : List (Fin m × Bool) := (List.replicate (15 - D) a.toWord).flatten ++ newTail
-      let start₀ : ℕ := H₀.length + phase
-      ∀ (i₀ : Fin N),
-      ∀ (_ : familyRoots ∅ i₀ = b),
-      ∀ (i₁ : Fin N),
-      ∀ (i₅ : Fin N),
-      ∀ (_ : (familyOcc ∅ i₅).2.1 = u),
-      ∀ (_ : familyRoots ∅ i₅ = b),
-      ∀ (i₇ : Fin N),
-      ∀ (_ : (familyOcc ∅ i₇).2.1 = u),
-      ∀ (_ : familyRoots ∅ i₇ = b),
-      ∀ (i₁₁ : Fin N),
-      ∀ (_ : Fin N),
-      ∀ (_ : (familyOcc ∅ i₀).1.length = start₀ + 0 * a.toWord.length),
-      ∀ (_ : (familyOcc ∅ i₁).1.length = start₀ + 1 * a.toWord.length),
-      ∀ (K : ℕ),
-      ∀ (oldBase : ℕ),
-      ∀ (newBase : ℕ),
-      ∀ (f : Fin K → Fin N),
-      ∀ (g : Fin K → Fin M),
-      ∀ (jK : Fin K),
-      ∀ (_ : ∀ (i : Fin K), (↑(f i) : ℕ) = oldBase + (↑i : ℕ)),
-      ∀ (_ : ∀ (i : Fin K), (↑(g i) : ℕ) = newBase + (↑i : ℕ)),
-      ∀ (_ : StrictMono f),
-      ∀ (_ : StrictMono g),
-      ∀ (_ : f jK = j),
-      ∀ (_ : 0 < (↑jK : ℕ)),
-      ∀ (_ : (↑jK : ℕ) + 1 < K),
-      ∀ (_ : ∀ (i : Fin K),
-        ∃ P Q,
-          W₀ = P ++ (familyOcc ∅ (f i)).2.1 ++ Q ∧
-            (familyOcc ∅ (f i)).1 = H₀ ++ P ∧
-              (familyOcc ∅ (f i)).2.2 = Q ++ R₀ ∧
-                otherFamilyOcc ∅ (g i) = (newHead ++ P, (familyOcc ∅ (f i)).2.1, Q ++ R₁) ∧
-                  otherFamilyRoots ∅ (g i) = familyRoots ∅ (f i)),
-      ∀ (bGuard : FreeGroup (Fin m)),
-      ∀ (cGuard : FreeGroup (Fin m)),
-      ∀ (H : List (Fin m × Bool)),
-      ∀ (H' : List (Fin m × Bool)),
-      ∀ (T : List (Fin m × Bool)),
-      ∀ (T' : List (Fin m × Bool)),
-      ∀ (_ : bGuard = familyRoots ∅ i₀),
-      ∀ (_ : bGuard ^ n ∈ relators n r),
-      ∀ (_ : cGuard ^ n ∈ relators n r),
-      ∀ (_ : ∀ (T_1 : Finset (Fin K)),
-        ∃ middle,
-          (words (Finset.image f T_1)).toWord =
-              H ++ (List.replicate 15 bGuard.toWord).flatten ++ middle ++ (List.replicate 15
-        cGuard.toWord).flatten ++ T ∧
-            (otherWords (Finset.image g T_1)).toWord =
-                H' ++ (List.replicate 15 bGuard.toWord).flatten ++ middle ++ (List.replicate 15
-        cGuard.toWord).flatten ++ T' ∧
-              (∀ (i : Fin K),
-                  ∃ P,
-                    (signedOcc (Finset.image f T_1) (f i)).1 = H ++ P ∧
-                      (otherSignedOcc (Finset.image g T_1) (g i)).1 = H' ++ P ∧
-                        (signedOcc (Finset.image f T_1) (f i)).2.1 = (otherSignedOcc
-        (Finset.image g T_1) (g i)).2.1 ∧
-                          signedRoots (Finset.image f T_1) (f i) = otherSignedRoots
-        (Finset.image g T_1) (g i)) ∧
-                (∀ (i : Fin K),
-                    H.length < (signedOcc (Finset.image f T_1) (f i)).1.length ∧
-                      (signedOcc (Finset.image f T_1) (f i)).1.length + (signedOcc (Finset.image
-        f T_1) (f i)).2.1.length <
-                        H.length +
-                          ((List.replicate 15 bGuard.toWord).flatten ++ middle ++
-                              (List.replicate 15 cGuard.toWord).flatten).length) ∧
-                  ∀ (i : Fin K),
-                    H'.length < (otherSignedOcc (Finset.image g T_1) (g i)).1.length ∧
-                      (otherSignedOcc (Finset.image g T_1) (g i)).1.length +
-                          (otherSignedOcc (Finset.image g T_1) (g i)).2.1.length <
-                        H'.length +
-                          ((List.replicate 15 bGuard.toWord).flatten ++ middle ++
-                              (List.replicate 15 cGuard.toWord).flatten).length),
-      ∀ (k₁ : Fin K),
-      ∀ (_ : f k₁ = i₁),
-      ∀ (k₅ : Fin K),
-      ∀ (_ : f k₅ = i₅),
-      ∀ (k₇ : Fin K),
-      ∀ (_ : f k₇ = i₇),
-      ∀ (k₁₁ : Fin K),
-      ∀ (_ : f k₁₁ = i₁₁),
-      ∀ (Pc : List (Fin m × Bool)),
-      ∀ (Qc : List (Fin m × Bool)),
-      ∀ (_ : otherFamilyOcc ∅ (g jK) = (newHead ++ Pc, u, Qc ++ R₁)),
-      ∀ (_ : List (Fin m × Bool)),
-      ∀ (_ : List (Fin m × Bool)),
-      ∀ (_ : List (Fin m × Bool)),
-      ∀ (_ : List (Fin m × Bool)),
-      ∀ (_ : Pc.length = 6 * a.toWord.length + phase),
-      ∀ (pf : List (Fin m × Bool)),
-      ∀ (tailF : List (Fin m × Bool)),
-      let aF : FreeGroup (Fin m) := FreeGroup.mk (a.toWord.rotate pf.length)
-      ∀ (_ : aF.toWord.length = a.toWord.length),
-      ∀ (_ : IsPrimitive aF),
-      ∀ (_ : FreeGroup.IsCyclicallyReduced aF.toWord),
-      ∀ (_ : FreeGroup.mk (a.toWord.rotate pf.length) ^ n ∉ ⋃ i, ⋃ (_ : i ≤ r), relators n i),
-      ∀ (_ : A.toWord = (familyOcc ∅ j).1 ++ (List.replicate 6 aF.toWord).flatten ++ (tailF ++
-        R₀)),
-      ∀ (_ : B.toWord = (otherFamilyOcc ∅ (g jK)).1 ++ (List.replicate 6 aF.toWord).flatten ++
-        (tailF ++ R₁)),
-      ∀ (pi : List (Fin m × Bool)),
-      ∀ (tailI : List (Fin m × Bool)),
-      let aI : FreeGroup (Fin m) := FreeGroup.mk (a⁻¹.toWord.rotate pi.length)
-      ∀ (_ : aI.toWord.length = a.toWord.length),
-      ∀ (_ : IsPrimitive aI),
-      ∀ (_ : FreeGroup.IsCyclicallyReduced aI.toWord),
-      ∀ (_ : FreeGroup.mk (a⁻¹.toWord.rotate pi.length) ^ n ∉ ⋃ i, ⋃ (_ : i ≤ r), relators n i),
-      ∀ (_ : A⁻¹.toWord =
-        FreeGroup.invRev (familyOcc ∅ j).2.2 ++ (List.replicate 6 aI.toWord).flatten ++ (tailI
-        ++ FreeGroup.invRev H₀)),
-      ∀ (_ : B⁻¹.toWord =
-        FreeGroup.invRev (otherFamilyOcc ∅ (g jK)).2.2 ++ (List.replicate 6 aI.toWord).flatten
-        ++
-          (tailI ++ FreeGroup.invRev newHead)),
-      ∀ (_ : ∀ (i : Fin K),
-        0 < (↑i : ℕ) →
-          (↑i : ℕ) + 1 < K →
-            lengths (f i) = otherLengths (g i) ∧
-              ∀ (own : Bool) (p : Bool × Bool),
-                (signedOcc
-                          (if own = true then insert (f i) (Finset.univ.filter (fun i₁ : Fin N =>
-                          (i₁ ⋖ f i ∧ p.1 = true) ∨ (f i ⋖ i₁ ∧ p.2 = true)))
-                          else (Finset.univ.filter (fun i₁ : Fin N =>
-                          (i₁ ⋖ f i ∧ p.1 = true) ∨ (f i ⋖ i₁ ∧ p.2 = true))))
-                          (f i)).2.1 =
-                    (otherSignedOcc
-                          (if own = true then insert (g i) (Finset.univ.filter (fun i₁ : Fin M =>
-                          (i₁ ⋖ g i ∧ p.1 = true) ∨ (g i ⋖ i₁ ∧ p.2 = true)))
-                          else (Finset.univ.filter (fun i₁ : Fin M =>
-                          (i₁ ⋖ g i ∧ p.1 = true) ∨ (g i ⋖ i₁ ∧ p.2 = true))))
-                          (g i)).2.1 ∧
-                  otherCost (g i) p.1 own p.2 = cost (f i) p.1 own p.2),
-      ∀ (_ : ∀ (i : Fin K), 0 < (↑i : ℕ) → (↑i : ℕ) + 1 < K → ∀ (l own q : Bool), otherCost (g
-        i) l own q = cost (f i) l own q),
-      ∀ (_ : ∀ (i j : Fin K), interacts (f i) (f j) ↔ otherInteracts (g i) (g j)),
-      ∀ (_ : (otherFamilyOcc ∅ (g k₇)).1.length = (otherFamilyOcc ∅ (g jK)).1.length +
-        a.toWord.length),
-      ∀ (_ : (otherFamilyOcc ∅ (g k₁₁)).1.length = (otherFamilyOcc ∅ (g jK)).1.length + 5 *
-        a.toWord.length),
-      ∀ (_ : (familyOcc ∅ i₇).1.length = (familyOcc ∅ j).1.length + a.toWord.length),
-      ∀ (_ : (familyOcc ∅ i₅).1.length + a.toWord.length = (familyOcc ∅ j).1.length),
-      ∀ (_ : k₅ < jK ∧ jK < k₇),
-      ∀ (_ : (familyOcc ∅ i₁₁).1.length = (familyOcc ∅ j).1.length + 5 * a.toWord.length),
-      ∀ (_ : (familyOcc ∅ i₅).2.2.length = (familyOcc ∅ j).2.2.length + a.toWord.length),
-      ∀ (_ : (otherFamilyOcc ∅ (g k₅)).2.2.length = (otherFamilyOcc ∅ (g jK)).2.2.length +
-        a.toWord.length),
-      ∀ (_ : (familyOcc ∅ i₁).2.2.length = (familyOcc ∅ j).2.2.length + 5 * a.toWord.length),
-      ∀ (_ : (otherFamilyOcc ∅ (g k₁)).2.2.length = (otherFamilyOcc ∅ (g jK)).2.2.length + 5 *
-        a.toWord.length),
-      ∀ (_ : (otherFamilyOcc ∅ (g k₇)).2.1 = u),
-      ∀ (_ : (otherFamilyOcc ∅ (g k₅)).2.1 = u),
-      ∃ (otherJ : Fin M) (q phase : ℕ),
-        0 < phase ∧ phase ≤ a.toWord.length ∧
-        (familyOcc ∅ j).1.length = L.toWord.length + q * a.toWord.length + phase ∧
-        (otherFamilyOcc ∅ otherJ).1.length = newHead.length + 6 * a.toWord.length + phase ∧
-        (otherFamilyOcc ∅ otherJ).2.1 = (familyOcc ∅ j).2.1 ∧
-        otherFamilyRoots ∅ otherJ = familyRoots ∅ j ∧
-        lengths j = otherLengths otherJ ∧
-        (∀ (own : Bool) (p : Bool × Bool),
-          (signedOcc (if own then insert j (Finset.univ.filter (fun i : Fin N =>
-            (i ⋖ j ∧ p.1 = true) ∨ (j ⋖ i ∧ p.2 = true)))
-            else Finset.univ.filter (fun i : Fin N =>
-              (i ⋖ j ∧ p.1 = true) ∨ (j ⋖ i ∧ p.2 = true))) j).2.1 =
-          (otherSignedOcc (if own then insert otherJ (Finset.univ.filter (fun i : Fin M =>
-            (i ⋖ otherJ ∧ p.1 = true) ∨ (otherJ ⋖ i ∧ p.2 = true)))
-            else Finset.univ.filter (fun i : Fin M =>
-              (i ⋖ otherJ ∧ p.1 = true) ∨ (otherJ ⋖ i ∧ p.2 = true))) otherJ).2.1) ∧
-        (∀ bit, (allowedLeft j bit ↔ otherAllowedLeft otherJ bit) ∧
-          (allowedRight j bit ↔ otherAllowedRight otherJ bit)) ∧
-        ∃ (K oldBase newBase : ℕ) (f : Fin K → Fin N) (g : Fin K → Fin M) (jK : Fin K),
-          (∀ i, (f i).val = oldBase + i.val) ∧ (∀ i, (g i).val = newBase + i.val) ∧
-          StrictMono f ∧ StrictMono g ∧ f jK = j ∧ g jK = otherJ ∧ 0 < jK.val ∧ jK.val + 1 < K ∧
-          ∃ previous next : Fin K,
-            previous < jK ∧ jK < next ∧
-            (familyOcc ∅ (f previous)).2.1 = (familyOcc ∅ j).2.1 ∧
-            (familyOcc ∅ (f next)).2.1 = (familyOcc ∅ j).2.1 ∧
-            familyRoots ∅ (f previous) = familyRoots ∅ j ∧
-            familyRoots ∅ (f next) = familyRoots ∅ j ∧
-            (familyOcc ∅ (f previous)).1.length + a.toWord.length = (familyOcc ∅ j).1.length ∧
-            (familyOcc ∅ (f next)).1.length = (familyOcc ∅ j).1.length + a.toWord.length ∧
-          ∃ (b c : FreeGroup (Fin m)) (H H' R R' : List (Fin m × Bool)),
-            b = familyRoots ∅ j ∧ b ^ n ∈ relators n r ∧ c ^ n ∈ relators n r ∧
-            ∀ T : Finset (Fin K), ∃ middle : List (Fin m × Bool),
-              (words (T.image f)).toWord = H ++ (List.replicate 15 b.toWord).flatten ++
-                middle ++ (List.replicate 15 c.toWord).flatten ++ R ∧
-              (otherWords (T.image g)).toWord = H' ++ (List.replicate 15 b.toWord).flatten ++
-                middle ++ (List.replicate 15 c.toWord).flatten ++ R' ∧
-              (∀ i, ∃ P : List (Fin m × Bool),
-                (signedOcc (T.image f) (f i)).1 = H ++ P ∧ (otherSignedOcc (T.image g) (g i)).1 =
-                    H' ++ P ∧
-                (signedOcc (T.image f) (f i)).2.1 = (otherSignedOcc (T.image g) (g i)).2.1 ∧
-                signedRoots (T.image f) (f i) = otherSignedRoots (T.image g) (g i)) ∧
-              (∀ i, H.length < (signedOcc (T.image f) (f i)).1.length ∧
-                (signedOcc (T.image f) (f i)).1.length + (signedOcc (T.image f) (f i)).2.1.length <
-                  H.length + ((List.replicate 15 b.toWord).flatten ++ middle ++ (List.replicate 15
-                      c.toWord).flatten).length) ∧
-              (∀ i, H'.length < (otherSignedOcc (T.image g) (g i)).1.length ∧
-                (otherSignedOcc (T.image g) (g i)).1.length + (otherSignedOcc (T.image g)
-                    (g i)).2.1.length <
-                  H'.length + ((List.replicate 15 b.toWord).flatten ++ middle ++ (List.replicate 15
-                      c.toWord).flatten).length) := by
-    classical
-    intro b u q phase hTwo hPhasePositive hPhaseLe hSourceStart hapos D W₀ H₀ R₀ R₁ start₀ i₀
-      hRoot₀ i₁ i₅ hBody₅ hRoot₅ i₇ hBody₇ hRoot₇ i₁₁ i₁₂ hStart₀ hStart₁ K oldBase newBase f g
-      jK hF hG hf hg hjF hjPrevious hjNext hOriginal bGuard cGuard H H' T T' hbGuardRoot hbGuard
-      hcGuard hCube k₁ hFi₁ k₅ hFi₅ k₇ hFi₇ k₁₁ hFi₁₁ Pc Qc hOtherC Q₁ Q₅ P₇ P₁₁ hPcLength pf
-      tailF aF hAFLength hAFPrimitive hAFCyclic hAFNot hOldForward hNewForward pi tailI aI
-      hAILength hAIPrimitive hAICyclic hAINot hOldInverse hNewInverse hRows hCosts hEdges
-      hNewRefF hNewFifthF hOldRefF hOldPreviousStart hAnchorOrder hOldFarF hOldRefI' hNewRefI'
-      hOldFarI hNewFarI hNewBody₇ hNewBody₅
-    have hAllowed := rank_policies_eq_of_two_actual_six_period_contexts
-      m n hm hn hbound r hr triangles hprev A B N M
-        lengths cores coreRoots words familyOcc familyRoots familyLeft familyRight sideOcc sideRoots
-        signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots cost interacts
-        allowedLeft allowedRight minimum corners otherLengths otherCores otherCoreRoots otherWords
-        otherFamilyOcc otherFamilyRoots otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots
-        otherSignedOcc otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
-            otherSideCoreRoots
-        otherCost otherInteracts otherAllowedLeft otherAllowedRight otherMinimum otherCorners hData
-            hRun
-        f g oldBase newBase hF hG jK k₇ k₁₁ k₅ k₁ hjPrevious hjNext hCosts hEdges
-        aF aI hAFPrimitive hAFCyclic hAFNot hAIPrimitive hAICyclic hAINot
-        (tailF ++ R₀) (tailF ++ R₁) (tailI ++ FreeGroup.invRev H₀) (tailI ++ FreeGroup.invRev
-            newHead)
-        (by simpa only [hjF] using hOldForward) hNewForward
-        (by simpa only [hjF] using hOldInverse) hNewInverse
-        (by simpa only [hjF, hFi₇, hBody₇, hAFLength, hOldRefF] using
-          periodic_reference_bounds (familyOcc ∅ j).1.length a.toWord.length u.length hTwo)
-        (by simpa only [hNewRefF, hNewBody₇, hAFLength] using
-          periodic_reference_bounds (otherFamilyOcc ∅ (g jK)).1.length a.toWord.length u.length
-              hTwo)
-        (by simpa only [hjF, hFi₅, hBody₅, hAILength, hOldRefI'] using
-          periodic_reference_bounds (familyOcc ∅ j).2.2.length a.toWord.length u.length hTwo)
-        (by simpa only [hNewRefI', hNewBody₅, hAILength] using
-          periodic_reference_bounds (otherFamilyOcc ∅ (g jK)).2.2.length a.toWord.length u.length
-              hTwo)
-        (Or.inl (by simpa only [hjF, hFi₁₁, hAFLength, hOldFarF] using
-          periodic_far_bound (familyOcc ∅ j).1.length a.toWord.length hapos))
-        (Or.inl (by simpa only [hAFLength, hNewFifthF] using
-          periodic_far_bound (otherFamilyOcc ∅ (g jK)).1.length a.toWord.length hapos))
-        (Or.inl (by simpa only [hjF, hFi₁, hAILength, hOldFarI] using
-          periodic_far_bound (familyOcc ∅ j).2.2.length a.toWord.length hapos))
-        (Or.inl (by simpa only [hAILength, hNewFarI] using
-          periodic_far_bound (otherFamilyOcc ∅ (g jK)).2.2.length a.toWord.length hapos))
-    have hTargetStart : (otherFamilyOcc ∅ (g jK)).1.length =
-        newHead.length + 6 * a.toWord.length + phase := by
-      simp only [hOtherC, List.length_append]
-      omega
-    have hRootMatch := (hOriginal jK).choose_spec.choose_spec.2.2.2.2
-    rw [hjF] at hRootMatch
-    refine ⟨g jK, q, phase, hPhasePositive, hPhaseLe, hSourceStart,
-      hTargetStart, ?_, hRootMatch, ?_, ?_, ?_, ?_⟩
-    · exact congrArg (fun t => t.2.1) hOtherC
-    · simpa only [hjF] using (hRows jK hjPrevious hjNext).1
-    · intro own p
-      simpa only [hjF] using ((hRows jK hjPrevious hjNext).2 own p).1
-    · intro bit
-      simpa only [hjF] using hAllowed bit
-    · refine ⟨K, oldBase, newBase, f, g, jK, hF, hG, hf, hg, hjF, rfl, hjPrevious, hjNext,
-        k₅, k₇, hAnchorOrder.1, hAnchorOrder.2, ?_, ?_, ?_, ?_, ?_, ?_,
-        bGuard, cGuard, H, H', T, T', hbGuardRoot.trans hRoot₀, hbGuard, hcGuard, hCube⟩
-      · simpa only [hFi₅] using hBody₅
-      · simpa only [hFi₇] using hBody₇
-      · simpa only [hFi₅] using hRoot₅
-      · simpa only [hFi₇] using hRoot₇
-      · simpa only [hFi₅] using hOldPreviousStart
-      · simpa only [hFi₇] using hOldRefF
-  matching_window_of_anchor_room
-      (hprevCore : ∀ i ≤ r - 1, RankCoreHypotheses m n i triangles) :
-      let b : FreeGroup (Fin m) := familyRoots ∅ j
-      let u : List (Fin m × Bool) := (familyOcc ∅ j).2.1
-      ∀ (_ : u.length = (familyOcc ∅ j).2.1.length),
-      ∀ (q : ℕ),
-      ∀ (phase : ℕ),
-      ∀ (_ : FreeGroup.IsCyclicallyReduced a.toWord),
-      ∀ (_ : u.length < 2 * a.toWord.length),
-      ∀ (_ : 0 < phase),
-      ∀ (_ : phase ≤ a.toWord.length),
-      ∀ (_ : (familyOcc ∅ j).1.length = L.toWord.length + q * a.toWord.length + phase),
-      ∀ (_ : 13 ≤ min 15 (Npow - q + 6)),
-      ∀ (_ : min 15 (Npow - q + 6) ≤ 15),
-      ∀ (_ : 12 * a.toWord.length + phase + u.length < min 15 (Npow - q + 6) * a.toWord.length),
-      ∀ (_ : 0 < a.toWord.length),
-      let D : ℕ := min 15 (Npow - q + 6)
-      let W₀ : List (Fin m × Bool) := (List.replicate D a.toWord).flatten
-      let H₀ : List (Fin m × Bool) := L.toWord ++ (List.replicate (q - 6) a.toWord).flatten
-      let R₀ : List (Fin m × Bool) := (List.replicate (Npow - (q - 6 + D)) a.toWord).flatten ++
-        R.toWord
-      let R₁ : List (Fin m × Bool) := (List.replicate (15 - D) a.toWord).flatten ++ newTail
-      ∀ (_ : A.toWord = H₀ ++ W₀ ++ R₀),
-      ∀ (_ : B.toWord = newHead ++ W₀ ++ R₁),
-      let start₀ : ℕ := H₀.length + phase
-      ∀ (_ : (familyOcc ∅ j).1.length = start₀ + 6 * a.toWord.length),
-      ∀ (i₀ : Fin N),
-      ∀ (_ : familyRoots ∅ i₀ = b),
-      ∀ (i₁ : Fin N),
-      ∀ (i₅ : Fin N),
-      ∀ (_ : (familyOcc ∅ i₅).2.1 = u),
-      ∀ (_ : familyRoots ∅ i₅ = b),
-      ∀ (i₇ : Fin N),
-      ∀ (_ : (familyOcc ∅ i₇).2.1 = u),
-      ∀ (_ : familyRoots ∅ i₇ = b),
-      ∀ (i₁₁ : Fin N),
-      ∀ (_ : Fin N),
-      ∀ (_ : (familyOcc ∅ i₀).1.length = start₀ + 0 * a.toWord.length),
-      ∀ (_ : (familyOcc ∅ i₁).1.length = start₀ + 1 * a.toWord.length),
-      ∀ (_ : (familyOcc ∅ i₅).1.length = start₀ + 5 * a.toWord.length),
-      ∀ (_ : (familyOcc ∅ i₇).1.length = start₀ + 7 * a.toWord.length),
-      ∀ (_ : (familyOcc ∅ i₁₁).1.length = start₀ + 11 * a.toWord.length),
-      ∀ (K : ℕ),
-      ∀ (oldBase : ℕ),
-      ∀ (newBase : ℕ),
-      ∀ (f : Fin K → Fin N),
-      ∀ (g : Fin K → Fin M),
-      ∀ (jK : Fin K),
-      ∀ (_ : ∀ (i : Fin K), (↑(f i) : ℕ) = oldBase + (↑i : ℕ)),
-      ∀ (_ : ∀ (i : Fin K), (↑(g i) : ℕ) = newBase + (↑i : ℕ)),
-      ∀ (_ : StrictMono f),
-      ∀ (_ : StrictMono g),
-      ∀ (_ : f jK = j),
-      ∀ (_ : 0 < (↑jK : ℕ)),
-      ∀ (_ : (↑jK : ℕ) + 1 < K),
-      ∀ (_ : ∀ (i : Fin K),
-        ∃ P Q,
-          W₀ = P ++ (familyOcc ∅ (f i)).2.1 ++ Q ∧
-            (familyOcc ∅ (f i)).1 = H₀ ++ P ∧
-              (familyOcc ∅ (f i)).2.2 = Q ++ R₀ ∧
-                otherFamilyOcc ∅ (g i) = (newHead ++ P, (familyOcc ∅ (f i)).2.1, Q ++ R₁) ∧
-                  otherFamilyRoots ∅ (g i) = familyRoots ∅ (f i)),
-      ∀ (bGuard : FreeGroup (Fin m)),
-      ∀ (cGuard : FreeGroup (Fin m)),
-      ∀ (H : List (Fin m × Bool)),
-      ∀ (H' : List (Fin m × Bool)),
-      ∀ (T : List (Fin m × Bool)),
-      ∀ (T' : List (Fin m × Bool)),
-      ∀ (_ : bGuard = familyRoots ∅ i₀),
-      ∀ (_ : bGuard ^ n ∈ relators n r),
-      ∀ (_ : cGuard ^ n ∈ relators n r),
-      ∀ (_ : ∀ (T_1 : Finset (Fin K)),
-        ∃ middle,
-          (words (Finset.image f T_1)).toWord =
-              H ++ (List.replicate 15 bGuard.toWord).flatten ++ middle ++ (List.replicate 15
-        cGuard.toWord).flatten ++ T ∧
-            (otherWords (Finset.image g T_1)).toWord =
-                H' ++ (List.replicate 15 bGuard.toWord).flatten ++ middle ++ (List.replicate 15
-        cGuard.toWord).flatten ++ T' ∧
-              (∀ (i : Fin K),
-                  ∃ P,
-                    (signedOcc (Finset.image f T_1) (f i)).1 = H ++ P ∧
-                      (otherSignedOcc (Finset.image g T_1) (g i)).1 = H' ++ P ∧
-                        (signedOcc (Finset.image f T_1) (f i)).2.1 = (otherSignedOcc
-        (Finset.image g T_1) (g i)).2.1 ∧
-                          signedRoots (Finset.image f T_1) (f i) = otherSignedRoots
-        (Finset.image g T_1) (g i)) ∧
-                (∀ (i : Fin K),
-                    H.length < (signedOcc (Finset.image f T_1) (f i)).1.length ∧
-                      (signedOcc (Finset.image f T_1) (f i)).1.length + (signedOcc (Finset.image
-        f T_1) (f i)).2.1.length <
-                        H.length +
-                          ((List.replicate 15 bGuard.toWord).flatten ++ middle ++
-                              (List.replicate 15 cGuard.toWord).flatten).length) ∧
-                  ∀ (i : Fin K),
-                    H'.length < (otherSignedOcc (Finset.image g T_1) (g i)).1.length ∧
-                      (otherSignedOcc (Finset.image g T_1) (g i)).1.length +
-                          (otherSignedOcc (Finset.image g T_1) (g i)).2.1.length <
-                        H'.length +
-                          ((List.replicate 15 bGuard.toWord).flatten ++ middle ++
-                              (List.replicate 15 cGuard.toWord).flatten).length),
-      ∀ (k₁ : Fin K),
-      ∀ (_ : f k₁ = i₁),
-      ∀ (k₅ : Fin K),
-      ∀ (_ : f k₅ = i₅),
-      ∀ (k₇ : Fin K),
-      ∀ (_ : f k₇ = i₇),
-      ∀ (k₁₁ : Fin K),
-      ∀ (_ : f k₁₁ = i₁₁),
-      ∀ (Pc : List (Fin m × Bool)),
-      ∀ (Qc : List (Fin m × Bool)),
-      ∀ (_ : W₀ = Pc ++ u ++ Qc),
-      ∀ (_ : (familyOcc ∅ j).1 = H₀ ++ Pc),
-      ∀ (_ : (familyOcc ∅ j).2.2 = Qc ++ R₀),
-      ∀ (_ : otherFamilyOcc ∅ (g jK) = (newHead ++ Pc, u, Qc ++ R₁)),
-      ∀ (P₁ : List (Fin m × Bool)),
-      ∀ (Q₁ : List (Fin m × Bool)),
-      ∀ (_ : (familyOcc ∅ i₁).2.2 = Q₁ ++ R₀),
-      ∀ (_ : otherFamilyOcc ∅ (g k₁) = (newHead ++ P₁, u, Q₁ ++ R₁)),
-      ∀ (P₅ : List (Fin m × Bool)),
-      ∀ (Q₅ : List (Fin m × Bool)),
-      ∀ (_ : (familyOcc ∅ i₅).2.2 = Q₅ ++ R₀),
-      ∀ (_ : otherFamilyOcc ∅ (g k₅) = (newHead ++ P₅, u, Q₅ ++ R₁)),
-      ∀ (P₇ : List (Fin m × Bool)),
-      ∀ (Q₇ : List (Fin m × Bool)),
-      ∀ (_ : otherFamilyOcc ∅ (g k₇) = (newHead ++ P₇, u, Q₇ ++ R₁)),
-      ∀ (P₁₁ : List (Fin m × Bool)),
-      ∀ (Q₁₁ : List (Fin m × Bool)),
-      ∀ (_ : otherFamilyOcc ∅ (g k₁₁) = (newHead ++ P₁₁, u, Q₁₁ ++ R₁)),
-      ∀ (_ : Pc.length = 6 * a.toWord.length + phase),
-      ∀ (_ : P₇.length = Pc.length + a.toWord.length),
-      ∀ (_ : P₁₁.length = Pc.length + 5 * a.toWord.length),
-      ∀ (_ : Q₅.length = Qc.length + a.toWord.length),
-      ∀ (_ : Q₁.length = Qc.length + 5 * a.toWord.length),
-      ∃ (otherJ : Fin M) (q phase : ℕ),
-        0 < phase ∧ phase ≤ a.toWord.length ∧
-        (familyOcc ∅ j).1.length = L.toWord.length + q * a.toWord.length + phase ∧
-        (otherFamilyOcc ∅ otherJ).1.length = newHead.length + 6 * a.toWord.length + phase ∧
-        (otherFamilyOcc ∅ otherJ).2.1 = (familyOcc ∅ j).2.1 ∧
-        otherFamilyRoots ∅ otherJ = familyRoots ∅ j ∧
-        lengths j = otherLengths otherJ ∧
-        (∀ (own : Bool) (p : Bool × Bool),
-          (signedOcc (if own then insert j (Finset.univ.filter (fun i : Fin N =>
-            (i ⋖ j ∧ p.1 = true) ∨ (j ⋖ i ∧ p.2 = true)))
-            else Finset.univ.filter (fun i : Fin N =>
-              (i ⋖ j ∧ p.1 = true) ∨ (j ⋖ i ∧ p.2 = true))) j).2.1 =
-          (otherSignedOcc (if own then insert otherJ (Finset.univ.filter (fun i : Fin M =>
-            (i ⋖ otherJ ∧ p.1 = true) ∨ (otherJ ⋖ i ∧ p.2 = true)))
-            else Finset.univ.filter (fun i : Fin M =>
-              (i ⋖ otherJ ∧ p.1 = true) ∨ (otherJ ⋖ i ∧ p.2 = true))) otherJ).2.1) ∧
-        (∀ bit, (allowedLeft j bit ↔ otherAllowedLeft otherJ bit) ∧
-          (allowedRight j bit ↔ otherAllowedRight otherJ bit)) ∧
-        ∃ (K oldBase newBase : ℕ) (f : Fin K → Fin N) (g : Fin K → Fin M) (jK : Fin K),
-          (∀ i, (f i).val = oldBase + i.val) ∧ (∀ i, (g i).val = newBase + i.val) ∧
-          StrictMono f ∧ StrictMono g ∧ f jK = j ∧ g jK = otherJ ∧ 0 < jK.val ∧ jK.val + 1 < K ∧
-          ∃ previous next : Fin K,
-            previous < jK ∧ jK < next ∧
-            (familyOcc ∅ (f previous)).2.1 = (familyOcc ∅ j).2.1 ∧
-            (familyOcc ∅ (f next)).2.1 = (familyOcc ∅ j).2.1 ∧
-            familyRoots ∅ (f previous) = familyRoots ∅ j ∧
-            familyRoots ∅ (f next) = familyRoots ∅ j ∧
-            (familyOcc ∅ (f previous)).1.length + a.toWord.length = (familyOcc ∅ j).1.length ∧
-            (familyOcc ∅ (f next)).1.length = (familyOcc ∅ j).1.length + a.toWord.length ∧
-          ∃ (b c : FreeGroup (Fin m)) (H H' R R' : List (Fin m × Bool)),
-            b = familyRoots ∅ j ∧ b ^ n ∈ relators n r ∧ c ^ n ∈ relators n r ∧
-            ∀ T : Finset (Fin K), ∃ middle : List (Fin m × Bool),
-              (words (T.image f)).toWord = H ++ (List.replicate 15 b.toWord).flatten ++
-                middle ++ (List.replicate 15 c.toWord).flatten ++ R ∧
-              (otherWords (T.image g)).toWord = H' ++ (List.replicate 15 b.toWord).flatten ++
-                middle ++ (List.replicate 15 c.toWord).flatten ++ R' ∧
-              (∀ i, ∃ P : List (Fin m × Bool),
-                (signedOcc (T.image f) (f i)).1 = H ++ P ∧ (otherSignedOcc (T.image g) (g i)).1 =
-                    H' ++ P ∧
-                (signedOcc (T.image f) (f i)).2.1 = (otherSignedOcc (T.image g) (g i)).2.1 ∧
-                signedRoots (T.image f) (f i) = otherSignedRoots (T.image g) (g i)) ∧
-              (∀ i, H.length < (signedOcc (T.image f) (f i)).1.length ∧
-                (signedOcc (T.image f) (f i)).1.length + (signedOcc (T.image f) (f i)).2.1.length <
-                  H.length + ((List.replicate 15 b.toWord).flatten ++ middle ++ (List.replicate 15
-                      c.toWord).flatten).length) ∧
-              (∀ i, H'.length < (otherSignedOcc (T.image g) (g i)).1.length ∧
-                (otherSignedOcc (T.image g) (g i)).1.length + (otherSignedOcc (T.image g)
-                    (g i)).2.1.length <
-                  H'.length + ((List.replicate 15 b.toWord).flatten ++ middle ++ (List.replicate 15
-                      c.toWord).flatten).length) := by
-    classical
-    intro b u huLength q phase hacyc hTwo hPhasePositive hPhaseLe hSourceStart hDLower hDUpper
-      hOuterFit hapos D W₀ H₀ R₀ R₁ hAwindow hBwindow start₀ hCenterStart i₀ hRoot₀ i₁ i₅ hBody₅
-      hRoot₅ i₇ hBody₇ hRoot₇ i₁₁ i₁₂ hStart₀ hStart₁ hStart₅ hStart₇ hStart₁₁ K oldBase newBase
-      f g jK hF hG hf hg hjF hjPrevious hjNext hOriginal bGuard cGuard H H' T T' hbGuardRoot
-      hbGuard hcGuard hCube k₁ hFi₁ k₅ hFi₅ k₇ hFi₇ k₁₁ hFi₁₁ Pc Qc hWc hLc hRc hOtherC P₁ Q₁
-      hR₁ hOther₁ P₅ Q₅ hR₅ hOther₅ P₇ Q₇ hOther₇ P₁₁ Q₁₁ hOther₁₁ hPcLength hP₇Length
-      hP₁₁Length hQ₅Length hQ₁Length
-    have hRoom : Pc.length + 6 * a.toWord.length < D * a.toWord.length := by
-      change 12 * a.toWord.length + phase + u.length < D * a.toWord.length at hOuterFit
-      omega
-    obtain ⟨pf, qf, tailF, hSplitF, hSixF⟩ := exists_six_rotated_copies_after_prefix a.toWord Pc D
-      (fun hz => ha.ne_one (FreeGroup.toWord_eq_nil_iff.mp hz)) (by omega)
-      ⟨u ++ Qc, by simpa only [W₀, List.append_assoc] using hWc.symm⟩ hRoom
-    change W₀ = Pc ++ (List.replicate 6 (qf ++ pf)).flatten ++ tailF at hSixF
-    let aF := FreeGroup.mk (a.toWord.rotate pf.length)
-    have hAFWord : aF.toWord = qf ++ pf := by
-      rw [FreeGroup.toWord_mk, (cyclicallyReduced_rotate a.toWord hacyc
-          pf.length).isReduced.reduce_eq,
-        hSplitF, List.rotate_append_length_eq]
-    have hAFLength : aF.toWord.length = a.toWord.length := by
-      rw [hAFWord, hSplitF, List.length_append, List.length_append]
-      omega
-    have hAFPrimitive : IsPrimitive aF := ha.rotate pf.length
-    have hAFCyclic : FreeGroup.IsCyclicallyReduced aF.toWord := by
-      rw [FreeGroup.toWord_mk, (cyclicallyReduced_rotate a.toWord hacyc
-          pf.length).isReduced.reduce_eq]
-      exact cyclicallyReduced_rotate a.toWord hacyc pf.length
-    have hAFNot := rotated_pow_not_mem_relators_upto_of_previous m n hm hn hbound r (by omega)
-      hprevCore a hacyc hnot pf.length
-    have hOldForward : A.toWord = (familyOcc ∅ j).1 ++ (List.replicate 6 aF.toWord).flatten ++
-        (tailF ++ R₀) := by
-      rw [hAwindow, hSixF, hAFWord]
-      simp only [hLc, List.append_assoc]
-    have hNewForward : B.toWord = (otherFamilyOcc ∅ (g jK)).1 ++
-        (List.replicate 6 aF.toWord).flatten ++ (tailF ++ R₁) := by
-      rw [hBwindow, hSixF, hAFWord]
-      simp only [hOtherC, List.append_assoc]
-    have hWInv : (List.replicate D a⁻¹.toWord).flatten =
-        FreeGroup.invRev Qc ++ FreeGroup.invRev u ++ FreeGroup.invRev Pc := by
-      have h := congrArg FreeGroup.invRev hWc
-      simpa only [W₀, invRev_flatten_replicate, ← FreeGroup.toWord_inv, FreeGroup.invRev_append,
-        List.append_assoc] using h
-    have hRoomInv : (FreeGroup.invRev Qc).length + 6 * a⁻¹.toWord.length < D * a⁻¹.toWord.length :=
-        by
-      have h := congrArg List.length hWc
-      simp only [W₀, List.length_append, PowerRemainder.length_flatten_replicate] at h
-      simp only [FreeGroup.invRev_length, FreeGroup.toWord_inv]
-      omega
-    have hAInvNonempty : a⁻¹.toWord ≠ [] := by
-      apply List.length_pos_iff.mp
-      simpa only [FreeGroup.toWord_inv, FreeGroup.invRev_length] using hapos
-    obtain ⟨pi, qi, tailI, hSplitI, hSixI⟩ := exists_six_rotated_copies_after_prefix a⁻¹.toWord
-      (FreeGroup.invRev Qc) D hAInvNonempty (by omega)
-      ⟨FreeGroup.invRev u ++ FreeGroup.invRev Pc, by simpa only [List.append_assoc] using
-          hWInv.symm⟩ hRoomInv
-    have hSixIWindow : FreeGroup.invRev W₀ = FreeGroup.invRev Qc ++
-        (List.replicate 6 (qi ++ pi)).flatten ++ tailI := by
-      simpa only [W₀, invRev_flatten_replicate, ← FreeGroup.toWord_inv] using hSixI
-    have hAInvCyclic := cyclicallyReduced_inv a hacyc
-    have hAInvNot : a⁻¹ ^ n ∉ (⋃ i ≤ r, relators n i) := by
-      intro hInv
-      obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hInv
-      obtain ⟨hir, hmem⟩ := Set.mem_iUnion.mp hi
-      have hBack : (a⁻¹ ^ n)⁻¹ ∈ relators n i := by
-        by_cases hi0 : i = 0
-        · subst i
-          rw [relators_zero, Set.mem_singleton_iff] at hmem ⊢
-          rw [hmem, inv_one]
-        · exact relators_inv_of_core n i (by omega) (by omega) (fun k hk => hprevCore k (by omega))
-            _ hmem
-      exact hnot (Set.mem_iUnion.mpr ⟨i, Set.mem_iUnion.mpr ⟨hir, by simpa only [inv_pow,
-          inv_inv] using hBack⟩⟩)
-    let aI := FreeGroup.mk (a⁻¹.toWord.rotate pi.length)
-    have hAIWord : aI.toWord = qi ++ pi := by
-      rw [FreeGroup.toWord_mk, (cyclicallyReduced_rotate a⁻¹.toWord hAInvCyclic
-          pi.length).isReduced.reduce_eq,
-        hSplitI, List.rotate_append_length_eq]
-    have hAILength : aI.toWord.length = a.toWord.length := by
-      have hlen := congrArg List.length hSplitI
-      simp only [FreeGroup.toWord_inv, FreeGroup.invRev_length, List.length_append] at hlen
-      rw [hAIWord, List.length_append]
-      omega
-    have hAIPrimitive : IsPrimitive aI := ha.inv.rotate pi.length
-    have hAICyclic : FreeGroup.IsCyclicallyReduced aI.toWord := by
-      rw [FreeGroup.toWord_mk, (cyclicallyReduced_rotate a⁻¹.toWord hAInvCyclic
-          pi.length).isReduced.reduce_eq]
-      exact cyclicallyReduced_rotate a⁻¹.toWord hAInvCyclic pi.length
-    have hAINot := rotated_pow_not_mem_relators_upto_of_previous m n hm hn hbound r (by omega)
-      hprevCore a⁻¹ hAInvCyclic hAInvNot pi.length
-    have hOldInverse : A⁻¹.toWord = FreeGroup.invRev (familyOcc ∅ j).2.2 ++
-        (List.replicate 6 aI.toWord).flatten ++ (tailI ++ FreeGroup.invRev H₀) := by
-      rw [FreeGroup.toWord_inv, hAwindow]
-      simp only [FreeGroup.invRev_append]
-      rw [hSixIWindow, hAIWord]
-      simp only [hRc, FreeGroup.invRev_append, List.append_assoc]
-    have hNewInverse : B⁻¹.toWord = FreeGroup.invRev (otherFamilyOcc ∅ (g jK)).2.2 ++
-        (List.replicate 6 aI.toWord).flatten ++ (tailI ++ FreeGroup.invRev newHead) := by
-      rw [FreeGroup.toWord_inv, hBwindow]
-      simp only [FreeGroup.invRev_append]
-      rw [hSixIWindow, hAIWord]
-      simp only [hOtherC, FreeGroup.invRev_append, List.append_assoc]
-    have hCubeSimple (S : Finset (Fin K)) (i : Fin K) :
-        (signedOcc (S.image f) (f i)).2.1 = (otherSignedOcc (S.image g) (g i)).2.1 ∧
-        signedRoots (S.image f) (f i) = otherSignedRoots (S.image g) (g i) := by
-      obtain ⟨middle, _hWord, _hOtherWord, hMarks, _hBound, _hOtherBound⟩ := hCube S
-      obtain ⟨P, _hL, _hOtherL, hBody, hRoot⟩ := hMarks i
-      exact ⟨hBody, hRoot⟩
-    have hRows (i : Fin K) (hi0 : 0 < i.val) (hiNext : i.val + 1 < K) :=
-      rank_neighbor_rows_eq_of_signed_window_cube hData.signed hRun.signed hData.tables hRun.tables
-        f g hCubeSimple i (neighbor_mask_image_of_consecutive_indices f oldBase hF i hi0 hiNext)
-          (neighbor_mask_image_of_consecutive_indices g newBase hG i hi0 hiNext)
-    have hCosts (i : Fin K) (hi0 : 0 < i.val) (hiNext : i.val + 1 < K) (l own q : Bool) :
-        otherCost (g i) l own q = cost (f i) l own q := ((hRows i hi0 hiNext).2 own (l, q)).2
-    have hEdges := rank_interactions_eq_of_signed_window_cube hData.signed hRun.signed
-      rankCertificationSequence interacts otherInteracts allowedLeft allowedRight otherAllowedLeft
-          otherAllowedRight
-      hData.policy hRun.policy f g hf.injective hg.injective (fun S i => (hCubeSimple S i).1)
-    have hNewRefF : (otherFamilyOcc ∅ (g k₇)).1.length = (otherFamilyOcc ∅ (g jK)).1.length +
-        a.toWord.length := by
-      simp only [hOther₇, hOtherC, List.length_append]
-      omega
-    have hNewFifthF : (otherFamilyOcc ∅ (g k₁₁)).1.length = (otherFamilyOcc ∅ (g jK)).1.length + 5 *
-        a.toWord.length := by
-      simp only [hOther₁₁, hOtherC, List.length_append]
-      omega
-    have hOldRefI : (FreeGroup.invRev (familyOcc ∅ i₅).2.2).length =
-        (FreeGroup.invRev (familyOcc ∅ j).2.2).length + a.toWord.length := by
-      simp only [FreeGroup.invRev_length, hR₅, hRc, List.length_append]
-      omega
-    have hOldFifthI : (FreeGroup.invRev (familyOcc ∅ i₁).2.2).length =
-        (FreeGroup.invRev (familyOcc ∅ j).2.2).length + 5 * a.toWord.length := by
-      simp only [FreeGroup.invRev_length, hR₁, hRc, List.length_append]
-      omega
-    have hNewRefI : (FreeGroup.invRev (otherFamilyOcc ∅ (g k₅)).2.2).length =
-        (FreeGroup.invRev (otherFamilyOcc ∅ (g jK)).2.2).length + a.toWord.length := by
-      simp only [FreeGroup.invRev_length, hOther₅, hOtherC, List.length_append]
-      omega
-    have hNewFifthI : (FreeGroup.invRev (otherFamilyOcc ∅ (g k₁)).2.2).length =
-        (FreeGroup.invRev (otherFamilyOcc ∅ (g jK)).2.2).length + 5 * a.toWord.length := by
-      simp only [FreeGroup.invRev_length, hOther₁, hOtherC, List.length_append]
-      omega
-    have hOldRefF : (familyOcc ∅ i₇).1.length = (familyOcc ∅ j).1.length + a.toWord.length := by
-      rw [hStart₇, hCenterStart]
-      exact (periodic_adjacent_anchor_arithmetic start₀ a.toWord.length).2.1
-    have hOldPreviousStart : (familyOcc ∅ i₅).1.length + a.toWord.length = (familyOcc ∅ j).1.length
-        := by
-      rw [hStart₅, hCenterStart]
-      exact (periodic_adjacent_anchor_arithmetic start₀ a.toWord.length).1
-    have hAnchorOrder := periodic_adjacent_anchor_order
-      (fun i => (familyOcc ∅ (f i)).1.length) (hData.family.ordered.comp hf) k₅ jK k₇
-      a.toWord.length hapos (by simpa only [hFi₅, hjF] using hOldPreviousStart)
-        (by simpa only [hFi₇, hjF] using hOldRefF)
-    have hOldFarF : (familyOcc ∅ i₁₁).1.length = (familyOcc ∅ j).1.length + 5 * a.toWord.length :=
-        by
-      rw [hStart₁₁, hCenterStart]
-      exact (periodic_adjacent_anchor_arithmetic start₀ a.toWord.length).2.2
-    have hOldRefI' := hOldRefI
-    have hNewRefI' := hNewRefI
-    have hOldFarI := hOldFifthI
-    have hNewFarI := hNewFifthI
-    simp only [FreeGroup.invRev_length] at hOldRefI' hNewRefI' hOldFarI hNewFarI
-    have hNewBody₇ : (otherFamilyOcc ∅ (g k₇)).2.1 = u := congrArg (fun t => t.2.1) hOther₇
-    have hNewBody₅ : (otherFamilyOcc ∅ (g k₅)).2.1 = u := congrArg (fun t => t.2.1) hOther₅
-    exact matching_window_of_allowed_rows q phase hTwo hPhasePositive hPhaseLe hSourceStart
-      hapos i₀ hRoot₀ i₁ i₅ hBody₅ hRoot₅ i₇ hBody₇ hRoot₇ i₁₁ i₁₂ hStart₀ hStart₁ K oldBase
-      newBase f g jK hF hG hf hg hjF hjPrevious hjNext hOriginal bGuard cGuard H H' T T'
-      hbGuardRoot hbGuard hcGuard hCube k₁ hFi₁ k₅ hFi₅ k₇ hFi₇ k₁₁ hFi₁₁ Pc Qc hOtherC Q₁ Q₅ P₇
-      P₁₁ hPcLength pf tailF hAFLength hAFPrimitive hAFCyclic hAFNot hOldForward hNewForward pi
-      tailI hAILength hAIPrimitive hAICyclic hAINot hOldInverse hNewInverse hRows hCosts hEdges
-      hNewRefF hNewFifthF hOldRefF hOldPreviousStart hAnchorOrder hOldFarF hOldRefI' hNewRefI'
-      hOldFarI hNewFarI hNewBody₇ hNewBody₅
 
+end
 /-- The original projection, preserving its checked comparison interface. -/
 theorem exists_rank_data_matching_periodic_window (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (r : ℕ) (hr : 2 ≤ r)

@@ -98,9 +98,9 @@ theorem Cl_mem {F : Set τ} (h : ∃ X ∈ C, F ⊆ X) : Cl C F ∈ C := by
 /-! ### The neighbourhood system `reprSystem`. -/
 
 /-- Scott's neighbourhood `C(F) = {G ∈ Δ ∣ F ⊆ Gbar}`. -/
-def nbhd (F : Set τ) : Set (Tok C) := {G | F ⊆ Cl C G.1}
+def nbhd (F : Set τ) : Set (Tok C) := {G | F ⊆ Cl C G.val}
 
-@[simp] theorem mem_nbhd {F : Set τ} {G : Tok C} : G ∈ nbhd C F ↔ F ⊆ Cl C G.1 := Iff.rfl
+@[simp] theorem mem_nbhd {F : Set τ} {G : Tok C} : G ∈ nbhd C F ↔ F ⊆ Cl C G.val := Iff.rfl
 
 include hInter in
 /-- `C(F) ⊆ C(G) ↔ G ⊆ Fbar`: comparison of neighbourhoods reduces to inclusion
@@ -112,7 +112,7 @@ theorem nbhd_subset_iff {F G : Set τ} (hF : IsTok C F) :
     have hmem : (⟨F, hF⟩ : Tok C) ∈ nbhd C F := subset_Cl C F
     exact h hmem
   · intro hG H hH
-    exact hG.trans (Cl_subset C (Cl_mem C hInter H.2.2) hH)
+    exact hG.trans (Cl_subset C (Cl_mem C hInter H.property.2) hH)
 
 /-- `C(∅) = Δ`: the empty token's neighbourhood is everything (the master). -/
 theorem nbhd_empty : nbhd C (∅ : Set τ) = Set.univ := by
@@ -130,22 +130,22 @@ include hInter hne in
 neighbourhoods are
 exactly the `C(F)` for tokens `F`, the master is all of `Δ = C(∅)`. -/
 def reprSystem : NeighborhoodSystem (Tok C) where
-  mem N := ∃ F : Tok C, N = nbhd C F.1
+  mem N := ∃ F : Tok C, N = nbhd C F.val
   master := Set.univ
   master_mem := ⟨botTok C hne, (nbhd_empty C).symm⟩
   inter_mem := by
     rintro X Y Z ⟨F, rfl⟩ ⟨F', rfl⟩ ⟨F'', rfl⟩ hZsub
-    have hF''mem : (F'' : Tok C) ∈ nbhd C F''.1 := subset_Cl C F''.1
+    have hF''mem : (F'' : Tok C) ∈ nbhd C F''.val := subset_Cl C F''.val
     have h := hZsub hF''mem
-    have hClF'' : Cl C F''.1 ∈ C := Cl_mem C hInter F''.2.2
-    have hunionsub : F.1 ∪ F'.1 ⊆ Cl C F''.1 := Set.union_subset h.1 h.2
-    refine ⟨⟨F.1 ∪ F'.1, F.2.1.union F'.2.1, Cl C F''.1, hClF'', hunionsub⟩, ?_⟩
+    have hClF'' : Cl C F''.val ∈ C := Cl_mem C hInter F''.property.2
+    have hunionsub : F.val ∪ F'.val ⊆ Cl C F''.val := Set.union_subset h.1 h.2
+    refine ⟨⟨F.val ∪ F'.val, F.property.1.union F'.property.1, Cl C F''.val, hClF'', hunionsub⟩, ?_⟩
     ext G
     simp only [mem_nbhd, Set.mem_inter_iff, Set.union_subset_iff]
   sub_master := fun _ => Set.subset_univ _
 
 @[simp] theorem mem_reprSystem {N : Set (Tok C)} :
-    (reprSystem C hInter hne).mem N ↔ ∃ F : Tok C, N = nbhd C F.1 := Iff.rfl
+    (reprSystem C hInter hne).mem N ↔ ∃ F : Tok C, N = nbhd C F.val := Iff.rfl
 
 @[simp] theorem reprSystem_master : (reprSystem C hInter hne).master = Set.univ := rfl
 
@@ -154,14 +154,14 @@ def reprSystem : NeighborhoodSystem (Tok C) where
 /-- The family `{Fbar ∣ C(F) ∈ x}` of finite-element closures present in the ideal
 element `x`. -/
 def famC (x : (reprSystem C hInter hne).Element) : Set (Set τ) :=
-  {Y | ∃ F : Tok C, x.mem (nbhd C F.1) ∧ Y = Cl C F.1}
+  {Y | ∃ F : Tok C, x.mem (nbhd C F.val) ∧ Y = Cl C F.val}
 
 /-- Scott's `⋃ {Fbar ∣ C(F) ∈ x}`: the set of `C` represented by the ideal element
 `x`. -/
 def toC (x : (reprSystem C hInter hne).Element) : Set τ := ⋃₀ famC C hInter hne x
 
 theorem mem_toC (x : (reprSystem C hInter hne).Element) {t : τ} :
-    t ∈ toC C hInter hne x ↔ ∃ F : Tok C, x.mem (nbhd C F.1) ∧ t ∈ Cl C F.1 := by
+    t ∈ toC C hInter hne x ↔ ∃ F : Tok C, x.mem (nbhd C F.val) ∧ t ∈ Cl C F.val := by
   simp only [toC, famC, Set.mem_sUnion, Set.mem_ofPred_eq]
   simp_all only [↓existsAndEq, and_true, Subtype.exists, exists_and_left, exists_prop]
 
@@ -171,23 +171,23 @@ closure dominates both `Fbar` and `Fbar'`. (From the filter intersection `C(F) �
 ∈ x`, which is
 some `C(F₃)`.) -/
 theorem directed_step (x : (reprSystem C hInter hne).Element) {F F' : Tok C}
-    (hF : x.mem (nbhd C F.1)) (hF' : x.mem (nbhd C F'.1)) :
-    ∃ F₃ : Tok C, x.mem (nbhd C F₃.1) ∧ Cl C F.1 ⊆ Cl C F₃.1 ∧ Cl C F'.1 ⊆ Cl C F₃.1 := by
-  have hinter : x.mem (nbhd C F.1 ∩ nbhd C F'.1) := x.inter_mem hF hF'
-  have hmemD : (reprSystem C hInter hne).mem (nbhd C F.1 ∩ nbhd C F'.1) := x.sub hinter
+    (hF : x.mem (nbhd C F.val)) (hF' : x.mem (nbhd C F'.val)) :
+    ∃ F₃ : Tok C, x.mem (nbhd C F₃.val) ∧ Cl C F.val ⊆ Cl C F₃.val ∧ Cl C F'.val ⊆ Cl C F₃.val := by
+  have hinter : x.mem (nbhd C F.val ∩ nbhd C F'.val) := x.inter_mem hF hF'
+  have hmemD : (reprSystem C hInter hne).mem (nbhd C F.val ∩ nbhd C F'.val) := x.sub hinter
   obtain ⟨F₃, hF₃eq⟩ := hmemD
   rw [hF₃eq] at hinter
-  have hF₃self : (F₃ : Tok C) ∈ nbhd C F₃.1 := subset_Cl C F₃.1
+  have hF₃self : (F₃ : Tok C) ∈ nbhd C F₃.val := subset_Cl C F₃.val
   rw [← hF₃eq] at hF₃self
   refine ⟨F₃, hinter, ?_, ?_⟩
-  · exact Cl_subset C (Cl_mem C hInter F₃.2.2) hF₃self.1
-  · exact Cl_subset C (Cl_mem C hInter F₃.2.2) hF₃self.2
+  · exact Cl_subset C (Cl_mem C hInter F₃.property.2) hF₃self.1
+  · exact Cl_subset C (Cl_mem C hInter F₃.property.2) hF₃self.2
 
 /-- The empty token's neighbourhood `C(∅) = Δ` is in every element (it is the
 master). -/
 theorem mem_nbhd_bot (x : (reprSystem C hInter hne).Element) :
-    x.mem (nbhd C (botTok C hne).1) := by
-  have h : (botTok C hne).1 = (∅ : Set τ) := rfl
+    x.mem (nbhd C (botTok C hne).val) := by
+  have h : (botTok C hne).val = (∅ : Set τ) := rfl
   rw [h, nbhd_empty C]
   exact x.master_mem
 
@@ -196,7 +196,7 @@ contained in some `Fbar`
 with `C(F) ∈ x` — the finite-subcover property of the directed union `toC x`. -/
 theorem exists_tok_of_finite_subset (x : (reprSystem C hInter hne).Element) {s : Set τ}
     (hs : s.Finite) (hsub : s ⊆ toC C hInter hne x) :
-    ∃ F : Tok C, x.mem (nbhd C F.1) ∧ s ⊆ Cl C F.1 := by
+    ∃ F : Tok C, x.mem (nbhd C F.val) ∧ s ⊆ Cl C F.val := by
   revert hsub
   induction s, hs using Set.Finite.induction_on with
   | empty =>
@@ -219,14 +219,14 @@ finite, so the finite-subcover lemma gives `F` with `C(F) ∈ x` and `G ⊆ Fbar
 whence `C(F) ⊆ C(G)`
 and upward closure gives `C(G) ∈ x`. -/
 theorem mem_nbhd_iff (x : (reprSystem C hInter hne).Element) (G : Tok C) :
-    x.mem (nbhd C G.1) ↔ G.1 ⊆ toC C hInter hne x := by
+    x.mem (nbhd C G.val) ↔ G.val ⊆ toC C hInter hne x := by
   constructor
   · intro hx t ht
     rw [mem_toC]
-    exact ⟨G, hx, subset_Cl C G.1 ht⟩
+    exact ⟨G, hx, subset_Cl C G.val ht⟩
   · intro hsub
-    obtain ⟨F, hF, hGF⟩ := exists_tok_of_finite_subset C hInter hne x G.2.1 hsub
-    have hnsub : nbhd C F.1 ⊆ nbhd C G.1 := (nbhd_subset_iff C hInter F.2).mpr hGF
+    obtain ⟨F, hF, hGF⟩ := exists_tok_of_finite_subset C hInter hne x G.property.1 hsub
+    have hnsub : nbhd C F.val ⊆ nbhd C G.val := (nbhd_subset_iff C hInter F.property).mpr hGF
     exact x.up_mem hF ⟨G, rfl⟩ hnsub
 
 /-! ### From a set of `C` to an element: `X ↦ {C(F) ∣ F ⊆ X}`. -/
@@ -235,19 +235,19 @@ theorem mem_nbhd_iff (x : (reprSystem C hInter hne).Element) (G : Tok C) :
 some `C(F)` with
 `F ⊆ X`. -/
 def ofC (X : Set τ) (hX : X ∈ C) : (reprSystem C hInter hne).Element where
-  mem N := (reprSystem C hInter hne).mem N ∧ ∃ F : Tok C, F.1 ⊆ X ∧ nbhd C F.1 ⊆ N
+  mem N := (reprSystem C hInter hne).mem N ∧ ∃ F : Tok C, F.val ⊆ X ∧ nbhd C F.val ⊆ N
   sub h := h.1
   master_mem :=
     ⟨(reprSystem C hInter hne).master_mem, botTok C hne, Set.empty_subset X, Set.subset_univ _⟩
   inter_mem := by
     rintro N M ⟨hN, F, hFX, hFN⟩ ⟨hM, F', hF'X, hF'M⟩
-    have htok : IsTok C (F.1 ∪ F'.1) := ⟨F.2.1.union F'.2.1, X, hX, Set.union_subset hFX hF'X⟩
-    have hsub : nbhd C (F.1 ∪ F'.1) ⊆ N ∩ M := by
+    have htok : IsTok C (F.val ∪ F'.val) := ⟨F.property.1.union F'.property.1, X, hX, Set.union_subset hFX hF'X⟩
+    have hsub : nbhd C (F.val ∪ F'.val) ⊆ N ∩ M := by
       intro G hG
       rw [mem_nbhd, Set.union_subset_iff] at hG
       exact ⟨hFN hG.1, hF'M hG.2⟩
     exact ⟨(reprSystem C hInter hne).inter_mem hN hM ⟨⟨_, htok⟩, rfl⟩ hsub,
-      ⟨F.1 ∪ F'.1, htok⟩, Set.union_subset hFX hF'X, hsub⟩
+      ⟨F.val ∪ F'.val, htok⟩, Set.union_subset hFX hF'X, hsub⟩
   up_mem := by
     rintro N M ⟨_, F, hFX, hFN⟩ hM hNM
     exact ⟨hM, F, hFX, hFN.trans hNM⟩
@@ -260,8 +260,8 @@ theorem toC_ofC (X : Set τ) (hX : X ∈ C) : toC C hInter hne (ofC C hInter hne
     rw [mem_toC] at ht
     obtain ⟨F, hF, htCl⟩ := ht
     obtain ⟨_, F', hF'X, hF'F⟩ := hF
-    have h1 : F.1 ⊆ Cl C F'.1 := (nbhd_subset_iff C hInter F'.2).mp hF'F
-    have hFX : F.1 ⊆ X := h1.trans (Cl_subset C hX hF'X)
+    have h1 : F.val ⊆ Cl C F'.val := (nbhd_subset_iff C hInter F'.property).mp hF'F
+    have hFX : F.val ⊆ X := h1.trans (Cl_subset C hX hF'X)
     exact Cl_subset C hX hFX htCl
   · intro t ht
     have hst : IsTok C {t} := ⟨Set.finite_singleton t, X, hX, Set.singleton_subset_iff.mpr ht⟩
@@ -277,12 +277,12 @@ unions). -/
 theorem toC_mem (x : (reprSystem C hInter hne).Element) : toC C hInter hne x ∈ C := by
   change ⋃₀ famC C hInter hne x ∈ C
   apply hDir (famC C hInter hne x)
-  · exact ⟨Cl C (botTok C hne).1, botTok C hne, mem_nbhd_bot C hInter hne x, rfl⟩
+  · exact ⟨Cl C (botTok C hne).val, botTok C hne, mem_nbhd_bot C hInter hne x, rfl⟩
   · rintro Y ⟨F, _, rfl⟩
-    exact Cl_mem C hInter F.2.2
+    exact Cl_mem C hInter F.property.2
   · rintro Y ⟨F, hF, rfl⟩ Y' ⟨F', hF', rfl⟩
     obtain ⟨F₃, hF₃, hFF₃, hF'F₃⟩ := directed_step C hInter hne x hF hF'
-    exact ⟨Cl C F₃.1, ⟨F₃, hF₃, rfl⟩, hFF₃, hF'F₃⟩
+    exact ⟨Cl C F₃.val, ⟨F₃, hF₃, rfl⟩, hFF₃, hF'F₃⟩
 
 /-- The other round-trip `ofC (toC x) = x`. -/
 theorem ofC_toC (x : (reprSystem C hInter hne).Element) :
@@ -291,12 +291,12 @@ theorem ofC_toC (x : (reprSystem C hInter hne).Element) :
   intro N
   constructor
   · rintro ⟨hN, F, hFtoC, hFN⟩
-    have hxF : x.mem (nbhd C F.1) := (mem_nbhd_iff C hInter hne x F).mpr hFtoC
+    have hxF : x.mem (nbhd C F.val) := (mem_nbhd_iff C hInter hne x F).mpr hFtoC
     exact x.up_mem hxF hN hFN
   · intro hxN
     have hN : (reprSystem C hInter hne).mem N := x.sub hxN
     obtain ⟨G, rfl⟩ := hN
-    have hGtoC : G.1 ⊆ toC C hInter hne x := (mem_nbhd_iff C hInter hne x G).mp hxN
+    have hGtoC : G.val ⊆ toC C hInter hne x := (mem_nbhd_iff C hInter hne x G).mp hxN
     exact ⟨⟨G, rfl⟩, G, hGtoC, subset_rfl⟩
 
 /-! ### The representation isomorphism. -/
@@ -309,9 +309,9 @@ to the domain `|reprSystem|`. The isomorphism sends `x ↦ ⋃ {Fbar ∣ C(F) �
 `X ↦ {C(F) ∣ F ⊆ X}` (`ofC`). -/
 def reprIso : (reprSystem C hInter hne).Element ≃o {X : Set τ // X ∈ C} where
   toFun x := ⟨toC C hInter hne x, toC_mem C hInter hne hDir x⟩
-  invFun X := ofC C hInter hne X.1 X.2
+  invFun X := ofC C hInter hne X.val X.property
   left_inv x := ofC_toC C hInter hne hDir x
-  right_inv X := Subtype.ext (toC_ofC C hInter hne X.1 X.2)
+  right_inv X := Subtype.ext (toC_ofC C hInter hne X.val X.property)
   map_rel_iff' := by
     intro a b
     change toC C hInter hne a ⊆ toC C hInter hne b ↔ a ≤ b
@@ -319,7 +319,7 @@ def reprIso : (reprSystem C hInter hne).Element ≃o {X : Set τ // X ∈ C} whe
     · intro hsub N hN
       have hmemD : (reprSystem C hInter hne).mem N := a.sub hN
       obtain ⟨G, rfl⟩ := hmemD
-      have hGa : G.1 ⊆ toC C hInter hne a := (mem_nbhd_iff C hInter hne a G).mp hN
+      have hGa : G.val ⊆ toC C hInter hne a := (mem_nbhd_iff C hInter hne a G).mp hN
       exact (mem_nbhd_iff C hInter hne b G).mpr (hGa.trans hsub)
     · intro hab t ht
       rw [mem_toC] at ht ⊢

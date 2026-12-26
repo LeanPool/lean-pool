@@ -132,7 +132,7 @@ def sampleLT (x : R) : degreeLT R (m * ν) →ₗ[R] (Slot m ν → R) :=
 lemma ker_sampleLT (hinj : Function.Injective (fun j : Fin m => (j.val : K))) (x : K) :
     (sampleLT (ν := ν) (m := m) x).ker = ⊥ :=
   LinearMap.ker_eq_bot'.mpr fun f h =>
-    Subtype.ext (zero_of_sample_zero hinj x _ (mem_degreeLT.mp f.2) h)
+    Subtype.ext (zero_of_sample_zero hinj x _ (mem_degreeLT.mp f.property) h)
 
 lemma det_ne_zero (hinj : Function.Injective (fun j : Fin m => (j.val : K))) (x : K) :
     (matrix (m := m) (ν := ν) x).det ≠ 0 := by

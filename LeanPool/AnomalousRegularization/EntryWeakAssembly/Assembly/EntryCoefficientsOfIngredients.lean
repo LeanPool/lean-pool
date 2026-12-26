@@ -121,12 +121,12 @@ theorem weak_stage_kernel_prices (plan : WeakCoefficientPlan) (F : WeakWitnessIn
   change SchurBound _ (kernelSchurMatrix (x.D.kap Gw.level) (rhoStar x.D k.c₀ Gw.level)
     (Gw.mass w.law) kk x.Dm w.aM (w.a + A.T₀) k.cker
     (fun v u γ => (Gw.kernelOf x.P seedK seedK v u γ).width)
-    (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.1))
+    (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.val))
   rw [hkt, hρt]
   have hprice (v u : CompIn G.comps) (γ : G.fam.Γ v u) :
       (∑ d : ↥(Finset.Icc 2 x.Dm),
-        (coefficientSeminorm ρ kk w.aM (w.a + A.T₀) (G.physCoeff v u γ d.1)).toReal *
-          k.cker (d.1 - 2) / (ν * r ^ (d.1 - 2))) ≤ C * (G.fam.identity v u γ).record.size := by
+        (coefficientSeminorm ρ kk w.aM (w.a + A.T₀) (G.physCoeff v u γ d.val)).toReal *
+          k.cker (d.val - 2) / (ν * r ^ (d.val - 2))) ≤ C * (G.fam.identity v u γ).record.size := by
     apply weak_kernel_identity_price (fun d => G.physCoeff v u γ d) ν V.C
       (G.fam.identity v u γ).record.size (x.D.eps (x.M + 1)) (x.D.eps x.M) r ρ k.cker
       (G.fam.identity v u γ).maxOrder (1 + A.Jw * A.Nw) x.Dm kk w.aM (w.a + A.T₀)
@@ -141,13 +141,13 @@ theorem weak_stage_kernel_prices (plan : WeakCoefficientPlan) (F : WeakWitnessIn
   have hschur := weakRelabel_schur_of_stored A.Nw A.Jw A.η₀ G Gw e C hC
     (kernelSchurMatrix ν ρ (Gw.mass w.law) kk x.Dm w.aM (w.a + A.T₀) k.cker
       (fun v u γ => (Gw.kernelOf x.P seedK seedK v u γ).width)
-      (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.1))
+      (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.val))
   have hpoint (v u : CompIn G.comps) :
       kernelSchurMatrix ν ρ (Gw.mass w.law) kk x.Dm w.aM (w.a + A.T₀) k.cker
         (fun v u γ => (Gw.kernelOf x.P seedK seedK v u γ).width)
-        (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.1)
-        (e v) (e u) ≤ C * Real.sqrt (weakMass x.D A.Nw A.Jw A.η₀ u.1 /
-          weakMass x.D A.Nw A.Jw A.η₀ v.1) * ∑ γ : G.fam.Γ v u, (G.fam.identity v u γ).record.size
+        (fun _ _ _ => ContinuousLinearMap.id ℝ ℝ) (fun v u γ d => Gw.physCoeff v u γ d.val)
+        (e v) (e u) ≤ C * Real.sqrt (weakMass x.D A.Nw A.Jw A.η₀ u.val /
+          weakMass x.D A.Nw A.Jw A.η₀ v.val) * ∑ γ : G.fam.Γ v u, (G.fam.identity v u γ).record.size
             := by
     unfold kernelSchurMatrix
     rw [weakEncoding_mass A.Nw A.Jw A.η₀ _ _ G Gw e he w.law w.rootMass u,
@@ -366,9 +366,9 @@ theorem entry_coefficients_of_ingredients
     exact (show 1 ≤ 128 by omega).trans ((plan.baseThreshold_ge B).trans hΛ)
   have hεpos : ∀ i, 0 < D.eps i := fun _ => Construction.Stream.ocEpsilon_pos hbase
   have hrootM : ∀ r, 0 < rootM r :=
-    weakRootWeight_pos _ _ (fun v => weakMass_pos D Nw Jw η₀ hN hJ hεpos v.1)
+    weakRootWeight_pos _ _ (fun v => weakMass_pos D Nw Jw η₀ hN hJ hεpos v.val)
   have hrootR : ∀ r, 0 < rootR r :=
-    weakRootWeight_pos _ _ (fun v => weakReadoutWeight_pos D η₀ hεpos v.1)
+    weakRootWeight_pos _ _ (fun v => weakReadoutWeight_pos D η₀ hεpos v.val)
   refine ⟨E.stage, rootM, rootR, E.relabel, he, hrootM, hrootR, ?_⟩
   intro law hlawM hlawR a aM ha haM
   let w : WeakCoefficientWindow c := ⟨law, hlawM, hlawR, a, aM, ha, haM⟩
@@ -412,7 +412,7 @@ theorem entry_coefficients_of_ingredients
     (weakConstruction_output_records P Mn M Jw 0 (D.termRW σw M) stage hc hJ)
   have hmass := weakEncoding_mass_sums_le P Mn M Jw 0 (D.termRW σw M) stage hc hN hJ
     hη.le hε rootM rootR E.stage E.relabel he law hlawM hlawR
-  have hroots : ∀ v : CompIn E.stage.comps, v.1.births = [] := by
+  have hroots : ∀ v : CompIn E.stage.comps, v.val.births = [] := by
     intro v
     obtain ⟨v, rfl⟩ := E.relabel.surjective v
     exact he.2.1 v

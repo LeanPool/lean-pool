@@ -123,7 +123,7 @@ noncomputable def generatorFun (f : S.generatorDomain) : E :=
 
 private theorem tendsto_generatorFun (f : S.generatorDomain) :
     Tendsto (S.differenceQuotient f) (𝓝[>] 0) (𝓝 (S.generatorFun f)) :=
-  tendsto_nhds_limUnder (S.mem_generatorDomain_iff.mp f.2)
+  tendsto_nhds_limUnder (S.mem_generatorDomain_iff.mp f.property)
 
 private theorem generatorFun_eq_of_tendsto (f : S.generatorDomain) {g : E}
     (h : Tendsto (S.differenceQuotient f) (𝓝[>] 0) (𝓝 g)) : S.generatorFun f = g :=

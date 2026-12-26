@@ -308,7 +308,7 @@ every earlier `V_{i+j}`, `0 < j < j'`. -/
 theorem radial_down {V : Fin n → Point} {O : Point} (hn : 3 ≤ n) (hV : IsConvexPolygon V)
     (hO : InPolygon V O) (i j j' : Fin n) (hj : 0 < (j : ℕ)) (hjj : (j : ℕ) < j')
     (h : 0 < sarea O (V i) (V (i + j'))) : 0 < sarea O (V i) (V (i + j)) := by
-  have hj' := j'.2
+  have hj' := j'.isLt
   rw [add_eq_ofNat] at h ⊢
   have hP : V (Fin.ofNat n i.val) = V i := by rw [ofNat_val_eq]
   have hRP : V (Fin.ofNat n (i.val + (n - 1) + 1)) = V i := by
@@ -394,14 +394,14 @@ antiparallel. -/
 theorem complementary_of_isRadialWord {n : ℕ} {V : Fin n → Point} {O : Point} {k : Fin n → ℕ}
     (hnd : RaysNondegenerate V O) (hk : IsRadialWord V O k) : Complementary k := by
   intro i j hj
-  have hjn := j.2
+  have hjn := j.isLt
   have : NeZero n := ⟨by omega⟩
   let j' : Fin n := ⟨n - j, by omega⟩
   have hsum : i + j + j' = i := by
     ext
     simp only [Fin.val_add, j']
     rw [Nat.mod_add_mod, show i.val + j.val + (n - j.val) = i.val + n by omega, Nat.add_mod_right,
-      Nat.mod_eq_of_lt i.2]
+      Nat.mod_eq_of_lt i.isLt]
   have h1 := hk i j hj
   have h2 := hk (i + j) j' (by simp only [j']; omega)
   rw [hsum] at h2

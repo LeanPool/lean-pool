@@ -55,7 +55,7 @@ theorem infra_75s_dEq_sub {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   let E : δ ⊕ ↥(Set.range ρ)ᶜ ≃ γ :=
     (Equiv.sumCongr (Equiv.ofInjective ρ hρ) (Equiv.refl _)).trans (Equiv.Set.sumCompl _)
   have h2 := infra_79s_dEq_transport h E
-    (xs' := Sum.elim xs' (fun c => xs c.1)) (ys' := Sum.elim ys' (fun c => ys c.1))
+    (xs' := Sum.elim xs' (fun c => xs c.val)) (ys' := Sum.elim ys' (fun c => ys c.val))
     (by rintro (k | c) <;> simp [E, hx]) (by rintro (k | c) <;> simp [E, hy])
   exact (W.diagram_restrict X Y _ _ _ _ h2).1
 
@@ -138,8 +138,8 @@ theorem infra_75s_es_step_iso {K : AbstractElementaryClass.{u}} {S : SystemShape
   -- the bounded part of the old list: the entries of `c'` already matched (`e` need not be
   -- injective, and its domain need not be bounded)
   let α0 : Type u := {j : β // ∃ i, e i = j}
-  let sec : α0 → α := fun j => Classical.choose j.2
-  have hsec : ∀ j : α0, e (sec j) = j.1 := fun j => Classical.choose_spec j.2
+  let sec : α0 → α := fun j => Classical.choose j.property
+  have hsec : ∀ j : α0, e (sec j) = j.val := fun j => Classical.choose_spec j.property
   have hα0 : #α0 < μ := (Cardinal.mk_subtype_le _).trans_lt hβ
   -- `d` respects the coincidences of `c` (its full type over `X` is that of `c`)
   have hdc : ∀ i i', c i = c i' → d i = d i' := by
@@ -154,7 +154,7 @@ theorem infra_75s_es_step_iso {K : AbstractElementaryClass.{u}} {S : SystemShape
   -- Relative isolation of `tp(b, c'/X)` (Definition 7.4): an isolating fragment `Z ⊆ X`
   obtain ⟨ι, Z, hι, hiso⟩ := hIsoNew
   -- the old image and the source list have the same diagram over `Z`
-  let t1 : TupleOver K S W hμ X := asTuple f hf (seqJoint b (fun j : α0 => c' j.1))
+  let t1 : TupleOver K S W hμ X := asTuple f hf (seqJoint b (fun j : α0 => c' j.val))
   let t2 : TupleOver K S W hμ X := ⟨μ, hμ, N, g, hg, bIdx ⊕ α0, seqJoint b' (fun j => d (sec j))⟩
   have hGal0 : SameGaloisType t1 t2 (Equiv.refl _) (Equiv.refl _) := by
     obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩ := hGal
@@ -164,7 +164,7 @@ theorem infra_75s_es_step_iso {K : AbstractElementaryClass.{u}} {S : SystemShape
     · have h : (⟨(c (sec j)).1, f1.onVertex (c (sec j)).1 (c (sec j)).2⟩ :
           Occurrence K S (W.asSystem hρ top)) =
           ⟨(d (sec j)).1, f2.onVertex (d (sec j)).1 (d (sec j)).2⟩ := hval (Sum.inr (sec j))
-      change (⟨(c' j.1).1, f1.onVertex (c' j.1).1 (c' j.1).2⟩ :
+      change (⟨(c' j.val).1, f1.onVertex (c' j.val).1 (c' j.val).2⟩ :
           Occurrence K S (W.asSystem hρ top)) =
           ⟨(d (sec j)).1, f2.onVertex (d (sec j)).1 (d (sec j)).2⟩
       rw [← hsec j, hce]
@@ -283,11 +283,11 @@ theorem infra_75s_es_recursion {K : AbstractElementaryClass.{u}} {S : SystemShap
   let D0 : Stage 0 := ⟨Classical.choose d0ex, (Classical.choose_spec d0ex).2⟩
   have stepEx := fun n (s : Stage n) =>
     infra_75s_es_step_iso W hW hμ X Y f hf b hb N g hg b' (c n) (c (n + 1)) (e n) (hce n)
-      (hcard (n + 1)) (hisoN (n + 1)) s.1 s.2
+      (hcard (n + 1)) (hisoN (n + 1)) s.val s.property
   let step : ∀ n, Stage n → Stage (n + 1) := fun n s =>
     ⟨Classical.choose (stepEx n s), (Classical.choose_spec (stepEx n s)).2⟩
   let D : ∀ n, Stage n := fun n => Nat.rec (motive := Stage) D0 step n
-  exact ⟨fun n => (D n).1, fun n i => (Classical.choose_spec (stepEx n (D n))).1 i,
-    fun n => (D n).2⟩
+  exact ⟨fun n => (D n).val, fun n i => (Classical.choose_spec (stepEx n (D n))).1 i,
+    fun n => (D n).property⟩
 end
 end AEC

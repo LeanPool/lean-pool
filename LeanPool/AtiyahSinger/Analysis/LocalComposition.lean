@@ -424,7 +424,7 @@ theorem isAmplitude_leftRightAmplitude (l m : ℝ)
   have hbs : ContDiff ℝ ∞ (Function.uncurry b) := by
     simpa only [Set.univ_prod_univ, contDiffOn_univ] using hb.1
   let B := (ContinuousLinearMap.compL ℂ (EuclideanSpace ℂ (Fin r))
-    (EuclideanSpace ℂ (Fin s)) (EuclideanSpace ℂ (Fin t))).bilinearRestrictScalars ℝ
+    (EuclideanSpace ℂ (Fin s)) (EuclideanSpace ℂ (Fin t))).bilinearRestrictScalars ℝ ℝ
   refine ⟨B.isBoundedBilinearMap.contDiff.comp₂
     (hps.comp (contDiff_fst.fst.prodMk contDiff_snd))
     (hbs.comp (contDiff_fst.snd.prodMk contDiff_snd)), ?_⟩
@@ -1764,7 +1764,7 @@ private theorem amplitudeExpansionTerm_leftRight {n r s t : ℕ}
   let W := EuclideanSpace ℂ (Fin t)
   let e : Fin n → X := fun a ↦ EuclideanSpace.single a 1
   let c : ℕ → ℂ := fun j ↦ (-Complex.I) ^ j / (j.factorial : ℂ)
-  let B := (ContinuousLinearMap.compL ℂ U V W).bilinearRestrictScalars ℝ
+  let B := (ContinuousLinearMap.compL ℂ U V W).bilinearRestrictScalars ℝ ℝ
   let f : smoothFunctionSpace (X := X) (H := V →L[ℂ] W) :=
     ⟨p x, hp.comp (contDiff_const.prodMk contDiff_id)⟩
   let g : smoothFunctionSpace (X := X × X) (H := U →L[ℂ] V) :=

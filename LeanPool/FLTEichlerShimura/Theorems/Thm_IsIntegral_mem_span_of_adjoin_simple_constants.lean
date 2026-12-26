@@ -80,7 +80,7 @@ theorem isIntegral_subring_iff (T : Subring K) (y : K) :
   constructor
   · rintro ⟨p, hm, hp⟩
     refine ⟨p.map (algebraMap ↥T K), hm.map _, fun n ↦ ?_, ?_⟩
-    · rw [Polynomial.coeff_map]; exact (p.coeff n).2
+    · rw [Polynomial.coeff_map]; exact (p.coeff n).property
     · rwa [Polynomial.eval_map]
   · rintro ⟨p, hm, hc, hp⟩
     have hl : p ∈ Polynomial.lifts (algebraMap ↥T K) := by
@@ -97,7 +97,7 @@ theorem isIntegral_subalgebra_iff {R₀ : Type*} [CommRing R₀] [Algebra R₀ K
   constructor
   · rintro ⟨p, hm, hp⟩
     refine ⟨p.map (algebraMap ↥T K), hm.map _, fun n ↦ ?_, ?_⟩
-    · rw [Polynomial.coeff_map]; exact (p.coeff n).2
+    · rw [Polynomial.coeff_map]; exact (p.coeff n).property
     · rwa [Polynomial.eval_map]
   · rintro ⟨p, hm, hc, hp⟩
     have hl : p ∈ Polynomial.lifts (algebraMap ↥T K) := by
@@ -126,7 +126,7 @@ theorem range_algebraMap_subfield (F : IntermediateField ℚ ℂ) :
     Set.range (algebraMap ↥F K) = ⇑(algebraMap ℂ K) '' (F : Set ℂ) := by
   ext x
   constructor
-  · rintro ⟨c, rfl⟩; exact ⟨c, c.2, rfl⟩
+  · rintro ⟨c, rfl⟩; exact ⟨c, c.property, rfl⟩
   · rintro ⟨c, hc, rfl⟩; exact ⟨⟨c, hc⟩, rfl⟩
 
 theorem algebraMap_subfield_apply' (F : IntermediateField ℚ ℂ) (E₀ : IntermediateField ↥F ℂ)
@@ -136,7 +136,7 @@ theorem range_algebraMap_subfield' (F : IntermediateField ℚ ℂ) (E₀ : Inter
     Set.range (algebraMap ↥E₀ K) = ⇑(algebraMap ℂ K) '' (E₀ : Set ℂ) := by
   ext x
   constructor
-  · rintro ⟨c, rfl⟩; exact ⟨c, c.2, rfl⟩
+  · rintro ⟨c, rfl⟩; exact ⟨c, c.property, rfl⟩
   · rintro ⟨c, hc, rfl⟩; exact ⟨⟨c, hc⟩, rfl⟩
 
 theorem charZero_KFld (F : IntermediateField ℚ ℂ) (L₀ : IntermediateField ↥F K) : CharZero ↥L₀ :=
@@ -254,7 +254,7 @@ theorem exists_lift_of_mem_adjoin (hBS : B ⊆ S) {c : ℂ} (hc : IsIntegral ↥
     exact Subalgebra.algebraMap_mem (Algebra.adjoin ↥(TRng F B) {φ g})
       (⟨x, Algebra.subset_adjoin hx⟩ : ↥(TRng F B))
   | algebraMap z =>
-    have hz : (z : ℂ) ∈ IntermediateField.adjoin ↥F {c} := z.2
+    have hz : (z : ℂ) ∈ IntermediateField.adjoin ↥F {c} := z.property
     rw [← IntermediateField.mem_toSubalgebra,
       IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hc.isAlgebraic,
       Algebra.adjoin_singleton_eq_range_aeval] at hz
@@ -429,7 +429,7 @@ theorem mem_span_RSet_of_adjoin_simple (hBS : B ⊆ S) {c : ℂ} (hc : IsIntegra
     have hr' : r ∈ roots := Multiset.mem_toFinset.mp hr
     simp only [zf, dite_eq_left hr']
     exact hZ1 r hr'
-  have hZ5 : ∀ i : Fin pb.dim, (y i : K) ∈ RSet F B S := fun i ↦ ⟨(y i).2, hZ4 i⟩
+  have hZ5 : ∀ i : Fin pb.dim, (y i : K) ∈ RSet F B S := fun i ↦ ⟨(y i).property, hZ4 i⟩
   have hxsum : x = ∑ i : Fin pb.dim, (y i : K) * ι c ^ (i : ℕ) := by
     have := congrArg (fun e : ↥E ↦ (e : K)) hx'
     rw [IntermediateField.coe_sum] at this

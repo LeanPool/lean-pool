@@ -75,7 +75,7 @@ theorem mem_of_smul_mem_of_isCoprime
     apply (hcoprime i).dvd_of_dvd_mul_left
     refine ⟨snf.bN.repr m i, ?_⟩
     have hrepr := snf.repr_apply_embedding_eq_repr_smul m (i := i)
-    simpa only [m, map_smul, Finsupp.smul_apply, smul_eq_mul] using hrepr
+    simpa only [m, map_smul, smul_apply, smul_eq_mul] using hrepr
   choose k hk using hdiv
   rw [snf.bN.mem_submodule_iff']
   refine ⟨k, ?_⟩
@@ -86,8 +86,8 @@ theorem mem_of_smul_mem_of_isCoprime
     rw [hk i]
     simp only [map_sum, map_smul, snf.snf, ← mul_smul,
       snf.bM.repr_self]
-    rw [Finset.sum_apply']
-    simp only [Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply]
+    rw [sum_apply]
+    simp only [smul_apply, smul_eq_mul, Finsupp.single_apply]
     rw [Finset.sum_eq_single i]
     · simp [mul_comm]
     · intro l _ hli
@@ -97,12 +97,12 @@ theorem mem_of_smul_mem_of_isCoprime
   · have hzero : snf.bM.repr x j = 0 := by
       have hz := snf.repr_eq_zero_of_notMem_range m hj
       have hz' : c * snf.bM.repr x j = 0 := by
-        simpa only [m, map_smul, Finsupp.smul_apply, smul_eq_mul] using hz
+        simpa only [m, map_smul, smul_apply, smul_eq_mul] using hz
       exact mul_eq_zero.mp hz' |>.resolve_left hc
     rw [hzero]
     simp only [map_sum, map_smul, snf.snf, ← mul_smul, snf.bM.repr_self]
-    rw [Finset.sum_apply']
-    simp only [Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply]
+    rw [sum_apply]
+    simp only [smul_apply, smul_eq_mul, Finsupp.single_apply]
     symm
     apply Finset.sum_eq_zero
     intro i _

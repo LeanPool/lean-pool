@@ -163,14 +163,14 @@ namespace H
 some neighbourhood of the closed subspace. -/
 theorem taut_injective (hi : IsClosedEmbedding i) {α : H Y} (h : pull i α = 0) :
     ∃ U : Opens Y, (∀ x, i x ∈ U) ∧
-      pull (⟨Subtype.val, continuous_subtype_val⟩ : C(U, Y)) α = 0 := by
+      pull (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, Y)) α = 0 := by
   obtain ⟨b, hb, rfl⟩ := (cochainComplex Y).cl_surjective α
   rw [pull_cl i hb, (cochainComplex X).cl_zero (by rw [cochainComplex.d_pull, hb, map_zero])] at h
   obtain ⟨a, ha⟩ := h
   obtain ⟨c, _, hnear, _⟩ := cochainComplex.extend_aux hi ha (by simp [hb])
   let U : Opens Y := ⟨(supp ((cochainComplex Y).d c - b))ᶜ, (isClosed_supp _).isOpen_compl⟩
   refine ⟨U, fun x => notMem_supp.mpr (GermEq.sub_zero.mpr (hnear x)), ?_⟩
-  let j : C(U, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(U, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hp : (cochainComplex U).d (cochainComplex.pull j c) = cochainComplex.pull j b := by
     rw [cochainComplex.d_pull]
     exact GermEq.ext fun y => (GermEq.sub_zero.mp (notMem_supp.mp y.property)).pull
@@ -184,7 +184,7 @@ theorem taut_surjective (hi : IsClosedEmbedding i) (α : H X) :
   obtain ⟨c, hc, hnear, _⟩ := cochainComplex.extend_aux (a := a) (b :=
     0) hi (by simp [ha]) (by simp)
   let U : Opens Y := ⟨(supp ((cochainComplex Y).d c))ᶜ, (isClosed_supp _).isOpen_compl⟩
-  let j : C(U, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(U, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hp : (cochainComplex U).d (cochainComplex.pull j c) = 0 := by
     rw [cochainComplex.d_pull, ← map_zero (cochainComplex.pull j)]
     exact GermEq.ext fun y => (notMem_supp.mp y.property).pull

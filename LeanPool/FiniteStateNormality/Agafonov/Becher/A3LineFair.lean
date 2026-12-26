@@ -75,7 +75,7 @@ open Classical in
 theorem line_run_edge_iff (M : CompleteDriver a b Q)
     (x : ℕ → Fin a) (y : ℕ → Fin b) (e : M.LegalEdge) (t : ℕ) :
     (M.line.run x y (t+1)).state = some e ↔
-      (M.run x y t).state = e.1.1 ∧ M.readLabel x y (M.run x y t) = e.1.2 := by
+      (M.run x y t).state = e.val.1 ∧ M.readLabel x y (M.run x y t) = e.val.2 := by
   let s := M.line.run x y t
   let r := M.run x y t
   have hp : cursorMap M.lineControl s = r := M.line_run_project x y t
@@ -103,7 +103,7 @@ theorem line_run_edge_iff (M : CompleteDriver a b Q)
 open Classical in
 private theorem line_edge_frequency (M : CompleteDriver a b Q)
     (x : ℕ → Fin a) (y : ℕ → Fin b) (e : M.LegalEdge) (t : ℕ) :
-    M.edgeFrequency x y e.1.1 e.1.2 t =
+    M.edgeFrequency x y e.val.1 e.val.2 t =
       Algthermo.frequency (fun i => (M.line.run x y (i+1)).state = some e) t := by
   classical
   unfold edgeFrequency Algthermo.frequency
@@ -116,7 +116,7 @@ open Classical in
 private theorem edge_limit_of_line (M : CompleteDriver a b Q)
     (x : ℕ → Fin a) (y : ℕ → Fin b) (e : M.LegalEdge) (L : ℝ)
     (h : Tendsto (M.line.stateFrequency x y (some e)) atTop (𝓝 L)) :
-    Tendsto (M.edgeFrequency x y e.1.1 e.1.2) atTop (𝓝 L) := by
+    Tendsto (M.edgeFrequency x y e.val.1 e.val.2) atTop (𝓝 L) := by
   have hshift := M.line.successor_sub_state_tendsto x y (some e)
   change Tendsto (fun t =>
     Algthermo.frequency (fun i => (M.line.run x y (i+1)).state = some e) t -

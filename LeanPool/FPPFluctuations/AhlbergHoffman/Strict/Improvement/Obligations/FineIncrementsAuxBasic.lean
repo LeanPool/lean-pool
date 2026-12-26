@@ -65,8 +65,8 @@ theorem abCoord_norm_le_frame (g : RoadGeometry f) (x : Plane) : ‖abCoord g x�
 
 /-- The norm `μ` is bounded by a constant times the maximum norm of the `(A,B)` coordinates. -/
 theorem exists_mu_le_abCoord (μ : PlaneNorm) (g : RoadGeometry f) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : Plane, μ.1 x ≤ C * ‖abCoord g x‖ := by
-  obtain ⟨c, hc0, hc⟩ := Convex.exists_le_mul_norm μ.1
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : Plane, μ.val x ≤ C * ‖abCoord g x‖ := by
+  obtain ⟨c, hc0, hc⟩ := Convex.exists_le_mul_norm μ.val
   set Λ := MarksOnPathAux.frameInvNorm g with hΛ
   have hΛ0 : 0 ≤ Λ := norm_nonneg _
   refine ⟨c * (Λ * 2), by positivity, fun x => ?_⟩
@@ -76,38 +76,38 @@ theorem exists_mu_le_abCoord (μ : PlaneNorm) (g : RoadGeometry f) :
     calc ‖x‖ = ‖(g.frame.symm : (Fin 2 → ℝ) →L[ℝ] Plane) (g.frame x)‖ := by rw [← h2]
       _ ≤ Λ * ‖g.frame x‖ := ContinuousLinearMap.le_opNorm _ _
       _ ≤ Λ * (2 * ‖abCoord g x‖) := by gcongr
-  calc μ.1 x ≤ c * ‖x‖ := hc x
+  calc μ.val x ≤ c * ‖x‖ := hc x
     _ ≤ c * (Λ * (2 * ‖abCoord g x‖)) := by gcongr
     _ = c * (Λ * 2) * ‖abCoord g x‖ := by ring
 
 /-- The maximum norm of the `(A,B)` coordinates is bounded by a constant times `μ`. -/
 theorem exists_abCoord_le_mu (μ : PlaneNorm) (g : RoadGeometry f) :
-    ∃ L : ℝ, 0 < L ∧ ∀ x : Plane, ‖abCoord g x‖ ≤ L * μ.1 x := by
-  obtain ⟨c, hc0, hc⟩ := Convex.exists_pos_mul_norm_le (μ := μ.1) μ.2
+    ∃ L : ℝ, 0 < L ∧ ∀ x : Plane, ‖abCoord g x‖ ≤ L * μ.val x := by
+  obtain ⟨c, hc0, hc⟩ := Convex.exists_pos_mul_norm_le (μ := μ.val) μ.property
   set F : ℝ := ‖(g.frame : Plane →L[ℝ] (Fin 2 → ℝ))‖ with hF
   have hF0 : 0 ≤ F := norm_nonneg _
   refine ⟨2 * (F + 1) / c, by positivity, fun x => ?_⟩
   have h1 : ‖g.frame x‖ ≤ F * ‖x‖ := ContinuousLinearMap.le_opNorm (g.frame : Plane →L[ℝ] (Fin 2 →
     ℝ)) x
-  have h2 : ‖x‖ ≤ μ.1 x / c := by rw [le_div_iff₀ hc0]; linarith [hc x]
+  have h2 : ‖x‖ ≤ μ.val x / c := by rw [le_div_iff₀ hc0]; linarith [hc x]
   calc ‖abCoord g x‖ ≤ 2 * ‖g.frame x‖ := abCoord_norm_le_frame g x
     _ ≤ 2 * (F * ‖x‖) := by gcongr
-    _ ≤ 2 * ((F + 1) * (μ.1 x / c)) := by
-        have : 0 ≤ μ.1 x / c := (norm_nonneg x).trans h2
+    _ ≤ 2 * ((F + 1) * (μ.val x / c)) := by
+        have : 0 ≤ μ.val x / c := (norm_nonneg x).trans h2
         gcongr
         · linarith
-    _ = 2 * (F + 1) / c * μ.1 x := by ring
+    _ = 2 * (F + 1) / c * μ.val x := by ring
 
 /-! ### The endpoints of the flat face -/
 
 /-- At an endpoint `e` of the flat face, `h e = 1` and `μ e = 1`. -/
 theorem h_eq_one_of_endpoint (f : FlatFace μ) {e : Plane} (he : e = f.a ∨ e = f.b) :
-    f.h e = 1 ∧ μ.1 e = 1 := by
+    f.h e = 1 ∧ μ.val e = 1 := by
   rcases he with he | he
-  · have : e ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  · have : e ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
       rw [f.contact_eq, he]; exact left_mem_segment ℝ _ _
     exact ⟨this.2, he ▸ f.norm_a⟩
-  · have : e ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  · have : e ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
       rw [f.contact_eq, he]; exact right_mem_segment ℝ _ _
     exact ⟨this.2, he ▸ f.norm_b⟩
 

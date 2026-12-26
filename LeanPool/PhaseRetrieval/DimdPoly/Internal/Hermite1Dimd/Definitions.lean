@@ -331,11 +331,11 @@ def phaseAdjustedNorm {d : ℕ} (κ : MultiIndex d) (w : ℂ) (G : FiniteHermite
 
 /-- `positiveFrequencyPolynomial`: positive Frequency Polynomial. -/
 def positiveFrequencyPolynomial (E : Finset ℕ) (b : ℕ → ℂ) : Circle → ℂ :=
-  fun t => Finset.sum E fun n => b n * fourier (n : ℤ) t
+  fun t => Finset.sum E fun n => b n * AddCircle.fourier (n : ℤ) t
 
 /-- `bandLimitedPolynomial`: band Limited Polynomial. -/
 def bandLimitedPolynomial (N L : ℕ) (c : Fin L → ℂ) : Circle → ℂ :=
-  fun t => ∑ m : Fin L, c m * fourier ((N + m.1 : ℕ) : ℤ) t
+  fun t => ∑ m : Fin L, c m * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t
 
 /-- `HasPositiveFrequencySupport`: Has Positive Frequency Support. -/
 def HasPositiveFrequencySupport (P : Circle → ℂ) (E : Finset ℕ) : Prop :=

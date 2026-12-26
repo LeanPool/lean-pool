@@ -152,27 +152,27 @@ lemma exists_intCast_eq_unit {d : ℕ} (hd0 : d ≠ 0)
 
 noncomputable def fiberToUnits (hN : N ≠ 0) {d : ℕ}
     (x : {x : CuspSpace N // cuspDenom N x = d}) : (ZMod (Nat.gcd d (N / d)))ˣ :=
-  (isUnit_intCast_of_isCoprime (x.2 ▸ isCoprime_normalNumerator hN x.1)).unit
+  (isUnit_intCast_of_isCoprime (x.property ▸ isCoprime_normalNumerator hN x.val)).unit
 
 @[scoped simp] lemma val_fiberToUnits (hN : N ≠ 0) {d : ℕ}
     (x : {x : CuspSpace N // cuspDenom N x = d}) :
     (fiberToUnits hN x : ZMod (Nat.gcd d (N / d)))
-      = ((normalNumerator hN x.1 : ℤ) : ZMod (Nat.gcd d (N / d))) :=
+      = ((normalNumerator hN x.val : ℤ) : ZMod (Nat.gcd d (N / d))) :=
   IsUnit.unit_spec _
 
 lemma eq_mk_ratPoint_normalNumerator (hN : N ≠ 0) {d : ℕ}
     (x : {x : CuspSpace N // cuspDenom N x = d}) :
-    x.1 = mk N (ratPoint (normalNumerator hN x.1) d) := by
-  conv_lhs => rw [mk_ratPoint_normalNumerator hN x.1]
-  rw [x.2]
+    x.val = mk N (ratPoint (normalNumerator hN x.val) d) := by
+  conv_lhs => rw [mk_ratPoint_normalNumerator hN x.val]
+  rw [x.property]
 
 lemma fiberToUnits_injective (hN : N ≠ 0) (hcrit : NormalFormCriterion N) {d : ℕ}
     (hd : d ∣ N) : Function.Injective (fiberToUnits (N := N) hN (d := d)) := by
   intro x y hxy
-  have hx := x.2 ▸ isCoprime_normalNumerator hN x.1
-  have hy := y.2 ▸ isCoprime_normalNumerator hN y.1
-  have hval : ((normalNumerator hN x.1 : ℤ) : ZMod (Nat.gcd d (N / d)))
-      = ((normalNumerator hN y.1 : ℤ) : ZMod (Nat.gcd d (N / d))) := by
+  have hx := x.property ▸ isCoprime_normalNumerator hN x.val
+  have hy := y.property ▸ isCoprime_normalNumerator hN y.val
+  have hval : ((normalNumerator hN x.val : ℤ) : ZMod (Nat.gcd d (N / d)))
+      = ((normalNumerator hN y.val : ℤ) : ZMod (Nat.gcd d (N / d))) := by
     rw [← val_fiberToUnits hN x, ← val_fiberToUnits hN y, hxy]
   refine Subtype.ext ?_
   rw [eq_mk_ratPoint_normalNumerator hN x, eq_mk_ratPoint_normalNumerator hN y]
@@ -214,7 +214,7 @@ theorem classification_of_normalFormCriterion (hN : N ≠ 0)
   refine ⟨(Equiv.sigmaFiberEquiv (cuspDenomDvd N hN)).symm.trans
     (Equiv.sigmaCongrRight fun d => ?_)⟩
   refine (Equiv.subtypeEquivRight fun x => ?_).trans
-    (fiberEquivUnits hN hcrit (Nat.mem_divisors.mp d.2).1)
+    (fiberEquivUnits hN hcrit (Nat.mem_divisors.mp d.property).1)
   rw [Subtype.ext_iff, cuspDenomDvd_coe]
 
 end ModularCurve.CuspSpace

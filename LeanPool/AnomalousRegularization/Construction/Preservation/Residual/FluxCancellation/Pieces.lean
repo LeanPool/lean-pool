@@ -48,17 +48,17 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- The readout of fluxes continuous in space is continuous in space. -/
 theorem fluxCont_readoutFlux {S S' : Finset Comp} (m : ℕ) (E η : ℝ) (sel : Comp → Prop)
-    (Q : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
+    (Q : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
     (v : CompIn S) (t : ℝ) (hQ : ∀ v', Continuous (Q v' t)) :
     Continuous (readoutFlux m E η sel Q v t) := by
   classical
   unfold readoutFlux
   refine continuous_finsetSum _ fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.1 ∧ sel v'.1
+  by_cases h : compParent m v'.val = v.val ∧ sel v'.val
   · simp only [h, and_self, ↓reduceDIte]
     exact (fluxCont_cast (hr := hr) (X := Vec 2)
-      ((compParent_root m v'.1).symm.trans (congrArg Comp.root h.1)) _ (hQ v')).const_smul
-      (E ^ (η * ((compWord m v'.1).length : ℝ)))
+      ((compParent_root m v'.val).symm.trans (congrArg Comp.root h.1)) _ (hQ v')).const_smul
+      (E ^ (η * ((compWord m v'.val).length : ℝ)))
   · simp only [h, ↓reduceDIte]
     exact continuous_const
 
@@ -67,12 +67,13 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- One term of a coefficient flux is continuous. -/
 theorem fluxCont_term {G : GenStage D hr Dm b j₀} {v u : CompIn G.comps} (γ : G.fam.Γ v u)
     {k : ℕ} (d : Finset.Icc 2 Dm) (hDm : Dm ≤ k) (t : ℝ)
-    (hA : Continuous (G.physCoeff v u γ d.1 t)) (f : Vec 2 → hr u.1.root)
+    (hA : Continuous (G.physCoeff v u γ d.val t)) (f : Vec 2 → hr u.val.root)
     (hf : ContDiff ℝ (k : ℕ) f) :
-    Continuous (fun x => G.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 -
+    Continuous (fun x => G.physCoeff v u γ d.val t x
+      (WithLp.toLp 2 fun word : DerivativeWord2 (d.val -
       1) =>
       orderedDerivative word f x)) := by
-  have hd : d.1 - 1 ≤ k := (Nat.sub_le _ _).trans ((Finset.mem_Icc.mp d.2).2.trans hDm)
+  have hd : d.val - 1 ≤ k := (Nat.sub_le _ _).trans ((Finset.mem_Icc.mp d.property).2.trans hDm)
   apply hA.clm_apply
   exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun word =>
     ChartTransport.continuous_orderedDerivative word (hf.of_le (by exact_mod_cast hd)))
@@ -104,13 +105,13 @@ theorem fluxCont_RO (hφ₀ : Integrable F.φ₀) (hφs : ContDiff ℝ (⊤ : �
   refine fluxCont_readoutFlux (hr := hr) _ _ _ _ _ v t fun v' => ?_
   unfold omittedFluxClassical
   refine continuous_finsetSum _ fun u _ => ?_
-  by_cases hu : u.1 ∈ F.Gr.comps
+  by_cases hu : u.val ∈ F.Gr.comps
   · simp only [hu, ↓reduceDIte]
     refine continuous_finsetSum _ fun γ _ => continuous_finsetSum _ fun d _ => ?_
     have hrep := kernel_readout_kernel_classical_rep hφ₀ hφs hφc
-      (F.G'.kernelOf F.P F.seedK F.freshK v' u γ) t (F.Y ⟨u.1, hu⟩ t)
-      (fun x => F.aY t x ⟨u.1, hu⟩) (F.retained ⟨u.1, hu⟩ t ht)
-    exact fluxCont_term γ d hDm t (hA v' u γ d.1 t ht) _ hrep.2.1
+      (F.G'.kernelOf F.P F.seedK F.freshK v' u γ) t (F.Y ⟨u.val, hu⟩ t)
+      (fun x => F.aY t x ⟨u.val, hu⟩) (F.retained ⟨u.val, hu⟩ t ht)
+    exact fluxCont_term γ d hDm t (hA v' u γ d.val t ht) _ hrep.2.1
   · simp only [hu, ↓reduceDIte]
     exact continuous_const
 
@@ -125,17 +126,17 @@ theorem fluxCont_rootFluxOn (hφ₀ : Integrable F.φ₀) (hφs : ContDiff ℝ (
   classical
   unfold rootFluxOn
   refine continuous_finsetSum _ fun u' _ => ?_
-  by_cases hu : u'.1 ∈ F.G.comps
+  by_cases hu : u'.val ∈ F.G.comps
   · simp only [hu, ↓reduceDIte]
     refine continuous_finsetSum _ fun γ _ => continuous_finsetSum _ fun d _ => ?_
-    have hZ : ContDiff ℝ (F.Naux : ℕ) (fun x => F.aZ t x ⟨u'.1, hu⟩) :=
-      (F.readout ⟨u'.1, hu⟩ t ht).2.1
+    have hZ : ContDiff ℝ (F.Naux : ℕ) (fun x => F.aZ t x ⟨u'.val, hu⟩) :=
+      (F.readout ⟨u'.val, hu⟩ t ht).2.1
     have hrep := kernel_readout_kernel_classical_rep hφ₀ hφs hφc
       (F.G'.kernelOf F.P F.seedK F.freshK v' u' γ) t
-      (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun w => F.Y w t) ⟨u'.1, hu⟩)
-      (fun x => F.aZ t x ⟨u'.1, hu⟩) (F.readout ⟨u'.1, hu⟩ t ht)
+      (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun w => F.Y w t) ⟨u'.val, hu⟩)
+      (fun x => F.aZ t x ⟨u'.val, hu⟩) (F.readout ⟨u'.val, hu⟩ t ht)
     have hK := hrep.2.1
-    have hA' := hA v' u' γ d.1 t ht
+    have hA' := hA v' u' γ d.val t ht
     cases mode
     · exact fluxCont_term γ d hDm t hA' _ hZ
     · exact fluxCont_term γ d hDm t hA' _ hK
@@ -213,11 +214,11 @@ open scoped Classical in
 at one time, when the field and its kernel averages are `C^{Naux}` and `Dm ≤ Naux`. -/
 theorem rootFluxOn_kernel_eq_sub (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (G G' : GenStage D hr Dm b j₀)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) {Naux : ℕ} (hDm : Dm ≤ Naux)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) {Naux : ℕ} (hDm : Dm ≤ Naux)
     (hg : ∀ w, ContDiff ℝ (Naux : ℕ∞) (fun y => g t y w))
-    (hK : ∀ (v' u' : CompIn G'.comps) (hu : u'.1 ∈ G.comps) (γ : G'.fam.Γ v' u'),
+    (hK : ∀ (v' u' : CompIn G'.comps) (hu : u'.val ∈ G.comps) (γ : G'.fam.Γ v' u'),
       ContDiff ℝ (Naux : ℕ∞) ((G'.kernelOf P seedK freshK v' u' γ).applyClassical φ₀ t
-        (fun y' => g t y' ⟨u'.1, hu⟩)))
+        (fun y' => g t y' ⟨u'.val, hu⟩)))
     (v' : CompIn G'.comps) (x : Vec 2) :
     rootFluxOn P seedK freshK φ₀ G G' .kernel g v' t x =
       rootFluxOn P seedK freshK φ₀ G G' .plain g v' t x -
@@ -225,15 +226,15 @@ theorem rootFluxOn_kernel_eq_sub (P : ProvParams) (seedK freshK : ℕ → Kernel
   unfold rootFluxOn
   rw [← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun u' _ => ?_
-  by_cases hu : u'.1 ∈ G.comps
+  by_cases hu : u'.val ∈ G.comps
   · simp only [hu, ↓reduceDIte]
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun γ _ => ?_
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun d _ => ?_
-    have hd := Finset.mem_Icc.1 d.2
-    have hle : (((d.1 - 1 : ℕ) : ℕ∞) : WithTop ℕ∞) ≤ ((Naux : ℕ∞) : WithTop ℕ∞) := by
-      exact_mod_cast (by omega : d.1 - 1 ≤ Naux)
+    have hd := Finset.mem_Icc.1 d.property
+    have hle : (((d.val - 1 : ℕ) : ℕ∞) : WithTop ℕ∞) ≤ ((Naux : ℕ∞) : WithTop ℕ∞) := by
+      exact_mod_cast (by omega : d.val - 1 ≤ Naux)
     exact kernelSplit_term _ _ _ ((hg _).of_le hle) ((hK v' u' hu γ).of_le hle) x
   · simp [hu]
 
@@ -251,16 +252,17 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- The readout is additive in the flux (pointwise in `v, t, x`). -/
 theorem kernelSplit_readoutFlux_sub {S S' : Finset Comp} (m : ℕ) (E η : ℝ) (sel : Comp → Prop)
-    (F₁ F₂ F₃ : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
+    (F₁ F₂ F₃ : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
     (v : CompIn S) (t : ℝ) (x : Vec 2) (h : ∀ v', F₁ v' t x = F₂ v' t x - F₃ v' t x) :
     readoutFlux m E η sel F₁ v t x =
       readoutFlux m E η sel F₂ v t x - readoutFlux m E η sel F₃ v t x := by
   unfold readoutFlux
   rw [← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases hc : compParent m v'.1 = v.1 ∧ sel v'.1
+  by_cases hc : compParent m v'.val = v.val ∧ sel v'.val
   · simp only [hc, and_self, ↓reduceDIte]
-    rw [h v', kernelSplit_cast_sub ((compParent_root m v'.1).symm.trans (congrArg Comp.root hc.1)),
+    rw [h v',
+      kernelSplit_cast_sub ((compParent_root m v'.val).symm.trans (congrArg Comp.root hc.1)),
       smul_sub]
   · simp [hc]
 
@@ -275,7 +277,7 @@ theorem kernelSplitOn_of_profile (F : Frame D hr Dm b j₀) (hφi : Integrable F
   refine rootFluxOn_kernel_eq_sub F.P F.seedK F.freshK F.φ₀ F.G F.G' F.aZ t hDm
     (fun w => (F.readout w t ht).2.1) ?_ v' x
   intro v'' u' hu γ
-  exact (kernel_readout_kernel_classical_rep hφi hφs hφc _ t _ _ (F.readout ⟨u'.1, hu⟩ t ht)).2.1
+  exact (kernel_readout_kernel_classical_rep hφi hφs hφc _ t _ _ (F.readout ⟨u'.val, hu⟩ t ht)).2.1
 
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation
 
@@ -321,21 +323,21 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 theorem reindex_sum_filter {S : Finset Comp} (ret : Comp → Prop) [DecidablePred ret]
     {M : Type*} [AddCommMonoid M] (T : CompIn S → M) :
-    ∑ v' : CompIn S, (if ret v'.1 then T v' else 0) =
-      ∑ v'' : CompIn (S.filter ret), T ⟨v''.1, (Finset.mem_filter.1 v''.2).1⟩ := by
+    ∑ v' : CompIn S, (if ret v'.val then T v' else 0) =
+      ∑ v'' : CompIn (S.filter ret), T ⟨v''.val, (Finset.mem_filter.1 v''.property).1⟩ := by
   classical
   let g : Comp → M := fun c => if hc : c ∈ S then T ⟨c, hc⟩ else 0
-  have hg : ∀ v' : CompIn S, g v'.1 = T v' := fun v' => by simp [g, v'.2]
-  have h1 : ∑ v' : CompIn S, (if ret v'.1 then T v' else 0) =
+  have hg : ∀ v' : CompIn S, g v'.val = T v' := fun v' => by simp [g, v'.property]
+  have h1 : ∑ v' : CompIn S, (if ret v'.val then T v' else 0) =
       ∑ c ∈ S, if ret c then g c else 0 := by
     rw [← Finset.sum_coe_sort S (fun c => if ret c then g c else 0)]
     refine Finset.sum_congr rfl fun v' _ => ?_
     simp only [hg]
-  have h2 : ∑ v'' : CompIn (S.filter ret), T ⟨v''.1, (Finset.mem_filter.1 v''.2).1⟩ =
+  have h2 : ∑ v'' : CompIn (S.filter ret), T ⟨v''.val, (Finset.mem_filter.1 v''.property).1⟩ =
       ∑ c ∈ S.filter ret, g c := by
     rw [← Finset.sum_coe_sort (S.filter ret) g]
     refine Finset.sum_congr rfl fun v'' _ => ?_
-    exact (hg ⟨v''.1, (Finset.mem_filter.1 v''.2).1⟩).symm
+    exact (hg ⟨v''.val, (Finset.mem_filter.1 v''.property).1⟩).symm
   rw [h1, h2, Finset.sum_filter]
 
 
@@ -344,51 +346,51 @@ open scoped Classical in
 rows. -/
 theorem reindex_readout_split {S S' : Finset Comp} (m : ℕ) (E η : ℝ) (ret : Comp → Prop)
     [DecidablePred ret]
-    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
-    (F1 : ∀ v' : CompIn (S'.filter ret), ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
-    (hF : ∀ v' t x, F1 v' t x = F ⟨v'.1, (Finset.mem_filter.1 v'.2).1⟩ t x)
+    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
+    (F1 : ∀ v' : CompIn (S'.filter ret), ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
+    (hF : ∀ v' t x, F1 v' t x = F ⟨v'.val, (Finset.mem_filter.1 v'.property).1⟩ t x)
     (v : CompIn S) (t : ℝ) (x : Vec 2) :
     readoutFlux m E η (fun _ => True) F1 v t x + readoutFlux m E η (fun c => ¬ ret c) F v t x =
       readoutFlux m E η (fun _ => True) F v t x := by
-  let T : CompIn S' → PiLp 2 (fun _ : Fin 2 => hr v.1.root) := fun v' =>
-    if h : compParent m v'.1 = v.1 then
-      (E ^ (η * ((compWord m v'.1).length : ℝ))) •
+  let T : CompIn S' → PiLp 2 (fun _ : Fin 2 => hr v.val.root) := fun v' =>
+    if h : compParent m v'.val = v.val then
+      (E ^ (η * ((compWord m v'.val).length : ℝ))) •
         cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
-          ((compParent_root m v'.1).symm.trans (congrArg Comp.root h))) (F v' t x)
+          ((compParent_root m v'.val).symm.trans (congrArg Comp.root h))) (F v' t x)
     else 0
   have e1 : readoutFlux m E η (fun _ => True) F v t x = ∑ v' : CompIn S', T v' := by
     unfold readoutFlux
     refine Finset.sum_congr rfl fun v' _ => ?_
-    by_cases h : compParent m v'.1 = v.1 <;> simp [T, h]
+    by_cases h : compParent m v'.val = v.val <;> simp [T, h]
   have e2 : readoutFlux m E η (fun _ => True) F1 v t x =
-      ∑ v' : CompIn S', if ret v'.1 then T v' else 0 := by
+      ∑ v' : CompIn S', if ret v'.val then T v' else 0 := by
     rw [reindex_sum_filter ret T]
     unfold readoutFlux
     refine Finset.sum_congr rfl fun v' _ => ?_
-    by_cases h : compParent m v'.1 = v.1
+    by_cases h : compParent m v'.val = v.val
     · simp [T, h, hF]
     · simp [T, h]
   have e3 : readoutFlux m E η (fun c => ¬ ret c) F v t x =
-      ∑ v' : CompIn S', if ret v'.1 then 0 else T v' := by
+      ∑ v' : CompIn S', if ret v'.val then 0 else T v' := by
     unfold readoutFlux
     refine Finset.sum_congr rfl fun v' _ => ?_
-    by_cases h : compParent m v'.1 = v.1 <;> by_cases hr' : ret v'.1 <;> simp [T, h, hr']
+    by_cases h : compParent m v'.val = v.val <;> by_cases hr' : ret v'.val <;> simp [T, h, hr']
   rw [e1, e2, e3, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases hr' : ret v'.1 <;> simp [hr']
+  by_cases hr' : ret v'.val <;> simp [hr']
 
 
 theorem reindex_sum_dite {S S₂ : Finset Comp} (h : S₂ ⊆ S) {M : Type*} [AddCommMonoid M]
     (T : CompIn S₂ → M) :
-    ∑ u : CompIn S, (if hu : u.1 ∈ S₂ then T ⟨u.1, hu⟩ else 0) = ∑ u : CompIn S₂, T u := by
+    ∑ u : CompIn S, (if hu : u.val ∈ S₂ then T ⟨u.val, hu⟩ else 0) = ∑ u : CompIn S₂, T u := by
   classical
   let g : Comp → M := fun c => if hc : c ∈ S₂ then T ⟨c, hc⟩ else 0
-  have h1 : ∑ u : CompIn S, (if hu : u.1 ∈ S₂ then T ⟨u.1, hu⟩ else 0) = ∑ c ∈ S, g c := by
+  have h1 : ∑ u : CompIn S, (if hu : u.val ∈ S₂ then T ⟨u.val, hu⟩ else 0) = ∑ c ∈ S, g c := by
     rw [← Finset.sum_coe_sort S g]
   have h2 : ∑ u : CompIn S₂, T u = ∑ c ∈ S₂, g c := by
     rw [← Finset.sum_coe_sort S₂ g]
     refine Finset.sum_congr rfl fun u _ => ?_
-    simp [g, u.2]
+    simp [g, u.property]
   rw [h1, h2]
   exact (Finset.sum_subset h (fun c _ hc => by simp [g, hc])).symm
 
@@ -398,20 +400,23 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 the extended family with all columns. -/
 theorem reindex_coeffFlux_eq_omitted (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (G' : GenStage D hr Dm b j₀) (m H J : ℕ)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.1.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.val.root)
     (v' : CompIn (G'.retained m H J).comps) (t : ℝ) (x : Vec 2) :
     coeffFluxOn P seedK freshK φ₀ (G'.retained m H J) .kernel aY v' t x =
       omittedFluxClassical P seedK freshK φ₀ G' (G'.retained m H J) aY
-        ⟨v'.1, (Finset.mem_filter.1 v'.2).1⟩ t x := by
+        ⟨v'.val, (Finset.mem_filter.1 v'.property).1⟩ t x := by
   classical
   unfold coeffFluxOn omittedFluxClassical
   rw [reindex_sum_dite (S := G'.comps) (S₂ := (G'.retained m H J).comps) (Finset.filter_subset _ _)
-    (fun u => ∑ γ : G'.fam.Γ ⟨v'.1, (Finset.mem_filter.1 v'.2).1⟩ ⟨u.1, (Finset.filter_subset _ _
-      u.2)⟩, ∑ d : Finset.Icc 2 Dm,
-      G'.physCoeff ⟨v'.1, (Finset.mem_filter.1 v'.2).1⟩ ⟨u.1, (Finset.filter_subset _ _ u.2)⟩ γ d.1
-        t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        orderedDerivative word ((G'.kernelOf P seedK freshK ⟨v'.1, (Finset.mem_filter.1 v'.2).1⟩
-          ⟨u.1, (Finset.filter_subset _ _ u.2)⟩ γ).applyClassical φ₀ t
+    (fun u => ∑ γ : G'.fam.Γ ⟨v'.val, (Finset.mem_filter.1 v'.property).1⟩ ⟨u.val,
+      (Finset.filter_subset _ _
+      u.property)⟩, ∑ d : Finset.Icc 2 Dm,
+      G'.physCoeff ⟨v'.val, (Finset.mem_filter.1 v'.property).1⟩ ⟨u.val,
+        (Finset.filter_subset _ _ u.property)⟩ γ d.val
+        t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        orderedDerivative word ((G'.kernelOf P seedK freshK ⟨v'.val,
+          (Finset.mem_filter.1 v'.property).1⟩
+          ⟨u.val, (Finset.filter_subset _ _ u.property)⟩ γ).applyClassical φ₀ t
           (fun y => aY t y u)) x))]
   rfl
 
@@ -665,7 +670,7 @@ lifts of the scalar path families, the grade-zero lifts, and the formulas of the
 structure SplitWitness (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) where
   /-- The identities of `G'` are the valid sources. -/
   e : ∀ v' u', G'.fam.Γ v' u' ≃ {s : SuccSource G //
-    s.Valid Mn.A Mn.J ∧ s.srcComp G.level = u'.1 ∧ s.tgtComp G.level = v'.1}
+    s.Valid Mn.A Mn.J ∧ s.srcComp G.level = u'.val ∧ s.tgtComp G.level = v'.val}
   /-- The lifts of the scalar path family of every source. -/
   Cc : ∀ s : SuccSource G, ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (s.pathLen + 1)) (fun _ => ℝ)
   /-- The grade-zero lifts. -/
@@ -673,29 +678,29 @@ structure SplitWitness (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm
   lifts : ∀ s : SuccSource G, s.IsLiftFamily Mn (Cc s)
   diag : IsDiagLifts D Dm b j₀ Mn G.level Cc0
   spec : ∀ v' u' (γ' : G'.fam.Γ v' u'),
-    G'.prov v' u' γ' = (e v' u' γ').1.prov G.level ∧
-    (G'.fam.identity v' u' γ').map = rootPathMap hr u'.1.root (e v' u' γ').1.maps v'.1.root ∧
-    ((¬ (e v' u' γ').1.IsDiag →
+    G'.prov v' u' γ' = (e v' u' γ').val.prov G.level ∧
+    (G'.fam.identity v' u' γ').map = rootPathMap hr u'.val.root (e v' u' γ').val.maps v'.val.root ∧
+    ((¬ (e v' u' γ').val.IsDiag →
       ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1))
         (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux p c v' u' γ' d I t X z =
-          if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-          then transferAt D G.level p.1 ((e v' u' γ').1.lam G.level Mn.η0)
-            (((e v' u' γ').1.prov G.level).tags P).order
-            ((e v' u' γ').1.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
-              (Cc (e v' u' γ').1)) t
-            (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+          if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+          then transferAt D G.level p.val ((e v' u' γ').val.lam G.level Mn.η0)
+            (((e v' u' γ').val.prov G.level).tags P).order
+            ((e v' u' γ').val.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
+              (Cc (e v' u' γ').val)) t
+            (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
           else 0) ∧
-     ((e v' u' γ').1.IsDiag →
+     ((e v' u' γ').val.IsDiag →
       ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1))
         (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux p c v' u' γ' d I t X z =
-          if IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-          then ((e v' u' γ').1.lam G.level Mn.η0 *
+          if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
+          then ((e v' u' γ').val.lam G.level Mn.η0 *
               (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) •
             fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
               Mn.N Mn.p Mn.anchor Cc0 t
-              (c.1.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
+              (c.val.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
           else 0))
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
@@ -737,36 +742,36 @@ open scoped Classical in
 /-- The plain flux out of the roots of the first-source identities alone (those of provenance
 `.letter m .diag []`). -/
 def rootDiagFlux (G G' : GenStage D hr Dm b j₀)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v'.1.root) :=
-  ∑ u' : CompIn G'.comps, if hu : u'.1 ∈ G.comps then
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v'.val.root) :=
+  ∑ u' : CompIn G'.comps, if hu : u'.val ∈ G.comps then
     ∑ γ : G'.fam.Γ v' u',
       if G'.prov v' u' γ = Prov.letter G.level WordLetter.diag [] then
         ∑ d : Finset.Icc 2 Dm,
-          G'.physCoeff v' u' γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-            orderedDerivative word (fun y => g t y ⟨u'.1, hu⟩) x)
+          G'.physCoeff v' u' γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+            orderedDerivative word (fun y => g t y ⟨u'.val, hu⟩) x)
       else 0
     else 0
 
 /-- `Dg`: the readout of the first-source part of the plain flux out of the roots. -/
 def diagReadout (G G' : GenStage D hr Dm b j₀) (m : ℕ) (E η : ℝ)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
-    ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
+    ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   readoutFlux m E η (fun _ => True) (fun v' s y => rootDiagFlux G G' g v' s y)
 
 /-- `Q_p 𝒟 g` as a `PiLp` field. -/
 def covTemporalAt (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   toFluxL (covPolyQ (menuCovPrimitive D Mn m t) p
     (fun y => menuTemporalFlux Mn G m N p CcT a t v y) x)
 
 /-- `Q_p 𝐄^flux P_p g` as a `PiLp` field. -/
 def covMeanAt (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   toFluxL (covPolyQ (menuCovPrimitive D Mn m t) p
     (fun y => menuMeanFluxE Mn G m N depth CcT (menuCovPRep Mn D m p a) t y v) x)
 
@@ -824,7 +829,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
   ℕ), FiniteDimensional ℝ (hr r)] in
 /-- The split input supplies the facts used by the transfer to the coarser chart. -/
 theorem SplitInput.transferInput {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
-    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : SplitInput P Mn G G' depth CcT) : TransferInput Mn G := by
   obtain ⟨Dord, nMax, hMax, npad, hA, -, -, -, -, hsX, hsZ⟩ := hin.range
   have h2 := le_max_right (Mn.N + Dord) (2 * Mn.p)
@@ -856,18 +861,18 @@ def RootSourceBookkeepingStatement : Prop :=
     StageSuccessor.Input P Mn G → IsActualSuccessor D P Mn G G' →
     ∀ W : SplitWitness P Mn G G',
     (∀ c ∈ G.comps, c ∈ G'.comps ∧ compParent G.level c = c ∧ compWord G.level c = []) ∧
-    (∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.1 ∈ G.comps →
-      (W.e v' u' γ').1.word = [] ∧ (W.e v' u' γ').1.oldSrc = u'.1 ∧
-      (W.e v' u' γ').1.oldTgt ∈ G.comps ∧
-      compParent G.level v'.1 = (W.e v' u' γ').1.oldTgt ∧
-      compWord G.level v'.1 = (W.e v' u' γ').1.newWord ∧
-      D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v'.1).length : ℝ)) *
-        (W.e v' u' γ').1.lam G.level Mn.η0 = 1 ∧
-      ((W.e v' u' γ').1.IsDiag ↔
+    (∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'), u'.val ∈ G.comps →
+      (W.e v' u' γ').val.word = [] ∧ (W.e v' u' γ').val.oldSrc = u'.val ∧
+      (W.e v' u' γ').val.oldTgt ∈ G.comps ∧
+      compParent G.level v'.val = (W.e v' u' γ').val.oldTgt ∧
+      compWord G.level v'.val = (W.e v' u' γ').val.newWord ∧
+      D.eps (G.level - 1) ^ (Mn.η0 * ((compWord G.level v'.val).length : ℝ)) *
+        (W.e v' u' γ').val.lam G.level Mn.η0 = 1 ∧
+      ((W.e v' u' γ').val.IsDiag ↔
         G'.prov v' u' γ' = Prov.letter G.level WordLetter.diag [])) ∧
     (∀ s : SuccSource G, s.Valid Mn.A Mn.J → s.word = [] →
       ∃ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'),
-        (W.e v' u' γ').1 = s ∧ u'.1 ∈ G.comps)
+        (W.e v' u' γ').val = s ∧ u'.val ∈ G.comps)
 
 /-- **The Piola-transport step (the Piola transport of one chart piece, at finite order).**
 The statement of `CycleComparison.Reconstruction.transportedCoeff_flux`, indexed by the orders
@@ -946,15 +951,15 @@ def TransferredIdentityEulerianOnStatement : Prop :=
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀),
     StageSuccessor.Input P Mn G → IsActualSuccessor D P Mn G G' → TransferInput Mn G →
     ∀ (W : SplitWitness P Mn G G') (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'),
-    ¬ (W.e v' u' γ').1.IsDiag →
-    ∀ (t : ℝ) (f : Vec 2 → hr u'.1.root), ContDiff ℝ (Dm - 1 : ℕ) f → ∀ x : Vec 2,
+    ¬ (W.e v' u' γ').val.IsDiag →
+    ∀ (t : ℝ) (f : Vec 2 → hr u'.val.root), ContDiff ℝ (Dm - 1 : ℕ) f → ∀ x : Vec 2,
       ∑ d : Finset.Icc 2 Dm,
-          G'.physCoeff v' u' γ' d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          G'.physCoeff v' u' γ' d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word f x) =
-        (W.e v' u' γ').1.lam G.level Mn.η0 •
+        (W.e v' u' γ').val.lam G.level Mn.η0 •
           fluxOpApply Dm
-            (sourceEulerOp (Mn.lenFactor * liftLength D G.level) Mn.anchor (W.e v' u' γ').1
-              (W.Cc (W.e v' u' γ').1) t)
+            (sourceEulerOp (Mn.lenFactor * liftLength D G.level) Mn.anchor (W.e v' u' γ').val
+              (W.Cc (W.e v' u' γ').val) t)
             (G'.fam.identity v' u' γ').map f x
 
 /-- **The transfer step (transfer to the coarser chart collapses to the finer natural chart).**
@@ -1022,7 +1027,7 @@ def HilbertLiftPathSumStatement : Prop :=
     StageSuccessor.Input P Mn G → CovFluxReg.ActualFluxJointSmooth G →
     Mn.N + Dm + 2 ≤ Mn.sX → Mn.N + Dm + 2 ≤ Mn.sZ →
     ∀ (ρ : ℝ), ρ = Mn.lenFactor * liftLength D G.level →
-    ∀ (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    ∀ (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
       (k : ℤ) (hk : Odd k) (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k)),
     IsLiftSequence (familyLiftData D G.level k (nativeChain G.level k) ρ
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
@@ -1031,9 +1036,9 @@ def HilbertLiftPathSumStatement : Prop :=
       (CcT k) →
     ∀ τ ∈ Set.Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
-    ∀ (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root), (∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s)) →
+    ∀ (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root), (∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s)) →
     ∀ (n : ℕ) (X : Vec 2), X ∈ ladderOmega D b j₀ G.level k (nativeChain G.level k) ρ →
-    ∀ (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ),
+    ∀ (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ),
     (∀ (h : ℕ), 1 ≤ h → h ≤ depth →
       ∀ (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ)),
       (∀ h' : ℕ, 1 ≤ h' → h' ≤ h → ∀ π : StagePath G h',
@@ -1045,11 +1050,11 @@ def HilbertLiftPathSumStatement : Prop :=
           Mn.N h' (Cπ h' π)) →
       ℓ (fieldCellMean (fun z => liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
           (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a h n τ X z j) v) =
-        ∑ᶠ π : StagePath G h, if hπ : π.tgt = v.1 ∧ π.src ∈ G.comps then
+        ∑ᶠ π : StagePath G h, if hπ : π.tgt = v.val ∧ π.src ∈ G.comps then
           fieldCellMean (fun z => liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
               (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩)) (Cπ h π)
             (fun s' X' => Pi.single (0 : Fin (h + 1))
-              (ℓ (rootPathMap hr π.src.root π.mapList v.1.root (a s' X' ⟨π.src, hπ.2⟩))))
+              (ℓ (rootPathMap hr π.src.root π.mapList v.val.root (a s' X' ⟨π.src, hπ.2⟩))))
             h n τ X z j) (Fin.last h)
         else 0) ∧
     (∀ (C0 : ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)),
@@ -1072,10 +1077,10 @@ def SourceMeanIdentityStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc ta tb,
         ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)) →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ x : Vec 2,
@@ -1118,10 +1123,10 @@ def FirstSourceIdentityStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc ta tb,
         ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)) →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ x : Vec 2,
@@ -1166,10 +1171,10 @@ def CovarianceFluxRegularityStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (_seedK _freshK : ℕ → KernelSpec) (_φ₀ : Vec 2 → ℝ) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc ta tb,
         ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)) →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb,

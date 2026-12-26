@@ -293,7 +293,7 @@ theorem emb_injective (h : Scaffold b σ φ K₀ K₁) : Function.Injective (emb
   have hk := h.coord_bound x 0 hσ k
   rw [mul_zero] at hk
   have : (b.repr x k : ℝ) = 0 := abs_nonpos_iff.mp hk
-  rw [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+  rw [map_zero, FunLike.coe_zero, Pi.zero_apply]
   exact_mod_cast this
 
 /-- Blueprint S02: `emb σ x ≠ 0` for `x ≠ 0`. -/

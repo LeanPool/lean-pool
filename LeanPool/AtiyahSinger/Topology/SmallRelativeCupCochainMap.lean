@@ -230,7 +230,7 @@ theorem isIso_relativeSingularCochainsToOrdinary_empty (X : Type u) [Topological
       (relativeSingularChainsProjection R (∅ : Set X)).op) := by
   apply isIso_dualCokernelProjection_of_notNonempty R
     (TopCat.toSSet.map (TopCat.ofHom
-      (⟨Subtype.val, continuous_subtype_val⟩ : C((∅ : Set X), X))))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C((∅ : Set X), X))))
   rintro ⟨v⟩
   let f := (TopCat.of (∅ : Set X)).toSSetObjEquiv (op ⦋0⦌) v
   exact (f (Classical.arbitrary _)).property

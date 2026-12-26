@@ -106,7 +106,7 @@ theorem existsUnique_geometricTangentHomologicalOrientation :
   have hW : IsOpen W := hU.inter t.open_baseSet
   have hxW : x ∈ W := ⟨hx, FiberBundle.mem_baseSet_trivializationAt' x⟩
   let j : W → U := fun y ↦ ⟨y.val, y.property.1⟩
-  have hj : Continuous j := continuous_subtype_val.subtype_mk _
+  have hj : Continuous j := continuous_subtypeVal.subtype_mk _
   let e (y : W) : TM y.val ≃L[ℝ] V :=
     t.continuousLinearEquivAt ℝ y.val y.property.2
   let d (y : W) : Module.Basis (Fin n) ℝ V := (c (j y)).map (e y).toLinearEquiv
@@ -124,7 +124,7 @@ theorem existsUnique_geometricTangentHomologicalOrientation :
     exact ((continuous_apply i).comp (continuous_equivFun_basis d₀)).comp (hd k)
   have hD : Continuous D := hmat.matrix_det
   let W' : Set M := Subtype.val '' {y : W | 0 < D y}
-  have hW' : IsOpen W' := hW.isOpenMap_subtype_val _ (isOpen_lt continuous_const hD)
+  have hW' : IsOpen W' := hW.isOpenMap_subtypeVal _ (isOpen_lt continuous_const hD)
   have hxW' : x ∈ W' := by
     refine ⟨⟨x, hxW⟩, ?_, rfl⟩
     change 0 < d₀.det d₀

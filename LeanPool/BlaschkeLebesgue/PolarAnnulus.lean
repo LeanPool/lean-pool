@@ -37,7 +37,7 @@ theorem integral_radial_annulus (f : Space → ℝ) (u : UnitSphere) :
     ∂(volume.comap Subtype.val).withDensity
       (fun r => (Real.toNNReal ((r : ℝ) ^ 2) : ENNReal))) = _
   rw [integral_withDensity_eq_integral_smul
-    ((measurable_subtype_coe.pow_const 2).real_toNNReal)]
+    ((measurable_subtypeVal.pow_const 2).real_toNNReal)]
   simp_rw [NNReal.smul_def, Real.coe_toNNReal _ (sq_nonneg _), smul_eq_mul]
   rw [integral_subtype_comap measurableSet_Ioi
     (fun r : ℝ => r ^ 2 * unitAnnulus.indicator f (r • (u : Space)))]

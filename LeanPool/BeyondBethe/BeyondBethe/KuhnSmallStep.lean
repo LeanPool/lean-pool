@@ -197,7 +197,7 @@ theorem kuhnEvalStep_iterate_call {n : ℕ}
               stack := by
               simp [kuhnEvalStep.eq_def, frame, hrec]
   | case6 fuel col remaining row seen mate hskip seen' oldRow hmate
-      mateWithoutOld recursive hrec ihRec ihRec' ihContinue =>
+      mateWithoutOld recursive hrec ihRec ihContinue =>
       rw [kuhnSearchSteps]
       simp only [hskip, ↓reduceIte, hmate]
       rw [show recursive.mate? = none by exact hrec]
@@ -238,7 +238,7 @@ theorem kuhnEvalStep_iterate_call {n : ℕ}
                       (.search frame :: stack)) =
                   .ret recursive (.search frame :: stack) by
                 simpa [recursiveSteps, recursive] using
-                  ihRec' (.search frame :: stack)]
+                  ihRec (.search frame :: stack)]
         _ = (kuhnEvalStep A)^[continueSteps]
               (.call (fuel + 1) remaining row recursive.seen mate stack) := by
               simp [kuhnEvalStep.eq_def, frame, hrec]

@@ -42,6 +42,18 @@ variable {n : ℕ} {O M : Type*}
 attribute [local instance] t2Space_cotangent locallyCompactSpace_cotangent
   isFiniteRank_model isFiniteRank_pullback
 
+private theorem map_restrict_subtype_measure
+    {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
+    {e : X → Y} (he : MeasurableEmbedding e) {i : Y → Z}
+    {L : Set X} {K A : Set Z} {ν : Measure X} {μ : Measure Z}
+    (hsub : i ⁻¹' K ⊆ i ⁻¹' A) (hL : e ⁻¹' (i ⁻¹' K) = L)
+    (hμ : (Measure.map e ν).restrict (i ⁻¹' A) = (μ.comap i).restrict (i ⁻¹' A)) :
+    Measure.map e (ν.restrict L) = (μ.comap i).restrict (i ⁻¹' K) := by
+  have hm := congrArg (fun ρ : Measure Y ↦ ρ.restrict (i ⁻¹' K)) hμ
+  rw [Measure.restrict_restrict_of_subset hsub, Measure.restrict_restrict_of_subset hsub,
+    he.restrict_map, hL] at hm
+  exact hm
+
 -- The extended limit accommodates the compatible exterior frames and same relative quantization
 -- index.
 /-- Compatible exterior frames give a finite relative quantization its ambient index model. -/
@@ -108,9 +120,7 @@ theorem nonempty_relativeExcisionIndexModel
   let φ : C(O, M) := i.comp p
   let L' : Set M := φ '' L
   have hL' : IsCompact L' := hL.image φ.continuous
-  have hL'U : L' ⊆ U := by
-    rintro _ ⟨x, _, rfl⟩
-    exact (e x).property
+  have hL'U : L' ⊆ U := fun _ ⟨x, _, hx⟩ ↦ hx ▸ (show φ x ∈ U from (e x).property)
   have hLL : e ⁻¹' ((Subtype.val : U → M) ⁻¹' L') = L := by
     ext x
     constructor
@@ -123,8 +133,8 @@ theorem nonempty_relativeExcisionIndexModel
     hdext y (fun h ↦ hy (Set.image_mono hKL h))
   -- The source-top adapter changes neither a point nor a fiber vector.
   let e₀ := diffeomorphFromTop e
-  let GU := G.pullback i contMDiff_subtype_val
-  let HU := H.pullback i contMDiff_subtype_val
+  let GU := G.pullback i contMDiff_subtypeVal
+  let HU := H.pullback i contMDiff_subtypeVal
   have hα₀ := IsSmoothBundleMap.fromTop E GU e (fun x ↦ (α x).toLinearMap) hα
   have hβ₀ := IsSmoothBundleMap.fromTop F HU e (fun x ↦ (β x).toLinearMap) hβ
   have hLL₀ : e₀ ⁻¹' ((Subtype.val : U → M) ⁻¹' L') =
@@ -161,20 +171,8 @@ theorem nonempty_relativeExcisionIndexModel
     support_and_kernel_of_supported_perturbation P S (fun y ↦ (d y).toLinearMap) hd
       hPdecomp L' hL'.isClosed (hS.symm ▸ hPsupport) hdextL g l
   -- Restrict the neighborhood density equality to the same image of the piece support.
-  have hmeasure : Measure.map e (ν.restrict L) =
-      (μ.comap (Subtype.val : U → M)).restrict ((Subtype.val : U → M) ⁻¹' L') := by
-    have hsub : (Subtype.val : U → M) ⁻¹' L' ⊆
-        (Subtype.val : U → M) ⁻¹' (A₀ : Set M) := fun _ hx ↦ hLA hx
-    have hm := congrArg (fun ρ : Measure U ↦
-      ρ.restrict ((Subtype.val : U → M) ⁻¹' L')) hμν
-    rw [Measure.restrict_restrict_of_subset hsub,
-      Measure.restrict_restrict_of_subset hsub] at hm
-    have hr := e.toHomeomorph.measurableEmbedding.restrict_map ν
-      ((Subtype.val : U → M) ⁻¹' L')
-    change (Measure.map e ν).restrict ((Subtype.val : U → M) ⁻¹' L') =
-      Measure.map e (ν.restrict (e ⁻¹' ((Subtype.val : U → M) ⁻¹' L'))) at hr
-    rw [hLL] at hr
-    exact hr.symm.trans hm.symm
+  have hmeasure := map_restrict_subtype_measure e.toHomeomorph.measurableEmbedding
+    (fun _ hx ↦ hLA hx) hLL hμν.symm
   obtain ⟨A, hAvalue, hApair⟩ := exists_pairingPreserving_supportedSectionOpenEmbeddingEquiv
     E G U e L L' hL'.isClosed hL'U hLL α hα h g ν μ
       (fun x hx ↦ hg x (hLA ⟨x, hx, rfl⟩)) hmeasure
@@ -222,7 +220,7 @@ theorem nonempty_relativeExcisionIndexModel
           e₀.symm y =
         mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) e.symm y := by
       have hh := mfderiv_comp y
-        ((contMDiff_subtype_val (U := (⊤ : Opens O)) (n := ∞)).mdifferentiable (by simp)
+        ((contMDiff_subtypeVal (U := (⊤ : Opens O)) (n := ∞)).mdifferentiable (by simp)
           (e₀.symm y)) (e₀.symm.mdifferentiable (by simp) y)
       change mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
         e.symm y = _ at hh

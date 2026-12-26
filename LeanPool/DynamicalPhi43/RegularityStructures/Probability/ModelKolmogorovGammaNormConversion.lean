@@ -38,7 +38,7 @@ theorem randomModel_gammaNormOn_moment_le_of_gammaBound
   refine (lintegral_mono_ae ?_).trans hMoment
   filter_upwards [hB, hBtop] with ω hBω hBtopω
   rw [← ENNReal.coe_toNNReal hBtopω]
-  exact ENNReal.pow_le_pow_left
+  exact pow_le_pow_left
     ((Model.gammaNormOn_le_iff (M := M ω) (γ := γ) (S := S)
       (B ω).toNNReal).2 hBω)
 
@@ -57,7 +57,7 @@ theorem randomModel_gammaDiffNormOn_moment_le_of_gammaDiffBound
   refine (lintegral_mono_ae ?_).trans hMoment
   filter_upwards [hB, hBtop] with ω hBω hBtopω
   rw [← ENNReal.coe_toNNReal hBtopω]
-  exact ENNReal.pow_le_pow_left
+  exact pow_le_pow_left
     ((Model.gammaDiffNormOn_le_iff (M₁ ω) (M₂ ω) γ S
       (B ω).toNNReal).2 hBω)
 

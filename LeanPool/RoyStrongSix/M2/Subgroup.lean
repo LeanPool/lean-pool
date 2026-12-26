@@ -95,7 +95,7 @@ theorem _root_.LeanPool.StrongSix.Thm1.BidegLE.mul
     (hQ : BidegLE Q a' b') : BidegLE (P * Q) (a + a') (b + b') := fun m hm => by
   classical
   obtain ⟨u, hu, v, hv, rfl⟩ := Finset.mem_add.mp (support_mul P Q hm)
-  simp only [Finsupp.add_apply, Finset.sum_add_distrib]
+  simp only [add_apply, Finset.sum_add_distrib]
   exact ⟨add_le_add (hP u hu).1 (hQ v hv).1, add_le_add (hP u hu).2 (hQ v hv).2⟩
 
 theorem _root_.LeanPool.StrongSix.Thm1.BidegLE.pow
@@ -214,7 +214,7 @@ theorem exists_torus_pt [CharZero K] (U : Submodule ℚ (Fin d1 → ℚ)) {c : F
 /-- The character `y ↦ ∏ₖ y_{j k}^{b k}` of `T_U`. -/
 def torusChar (U : Submodule ℚ (Fin d1 → ℚ)) {κ : Type*} [Fintype κ] (jj : κ → Fin d1) (b : κ → ℕ) :
     TU K U →* K where
-  toFun y := ∏ k, ((y.1 (jj k) : Kˣ) : K) ^ b k
+  toFun y := ∏ k, ((y.val (jj k) : Kˣ) : K) ^ b k
   map_one' := by simp
   map_mul' y z := by
     simp only [Subgroup.coe_mul, Pi.mul_apply, Units.val_mul, mul_pow, Finset.prod_mul_distrib]
@@ -276,7 +276,7 @@ abbrev HPts (h0 : Submodule K (Fin d0 → K)) (U : Submodule ℚ (Fin d1 → ℚ
 
 /-- The restriction of a polynomial to `h₀ × T_U`. -/
 noncomputable def restr (h0 : Submodule K (Fin d0 → K)) (U : Submodule ℚ (Fin d1 → ℚ))
-    (P : MvPolynomial (Var d0 d1) K) : HPts h0 U → K := fun g => eval g.1.coords P
+    (P : MvPolynomial (Var d0 d1) K) : HPts h0 U → K := fun g => eval g.val.coords P
 
 theorem exists_indep_quot (U : Submodule ℚ (Fin d1 → ℚ)) :
     ∃ (κ : Type) (_ : Fintype κ) (jj : κ → Fin d1), Function.Injective jj ∧
@@ -355,12 +355,12 @@ theorem exists_indep_restr [CharZero K] (h0 : Submodule K (Fin d0 → K))
     refine (hA.mul hB).mono ?_ ?_
     · simp only [mul_one, mul_zero, Finset.sum_const_zero, add_zero]
       calc ∑ i, (ab.1 i : ℕ) ≤ ∑ _i : Fin h, N0 / h :=
-            Finset.sum_le_sum fun i _ => Nat.lt_succ_iff.mp (ab.1 i).2
+            Finset.sum_le_sum fun i _ => Nat.lt_succ_iff.mp (ab.1 i).isLt
         _ = h * (N0 / h) := by simp
         _ ≤ N0 := Nat.mul_div_le N0 h
     · simp only [mul_one, mul_zero, Finset.sum_const_zero, zero_add]
       calc ∑ k, (ab.2 k : ℕ) ≤ ∑ _k : κ, N1 / r :=
-            Finset.sum_le_sum fun k _ => Nat.lt_succ_iff.mp (ab.2 k).2
+            Finset.sum_le_sum fun k _ => Nat.lt_succ_iff.mp (ab.2 k).isLt
         _ = r * (N1 / r) := by simp [hκ]
         _ ≤ N1 := Nat.mul_div_le N1 r
   · rw [Fintype.linearIndependent_iff]
@@ -372,12 +372,12 @@ theorem exists_indep_restr [CharZero K] (h0 : Submodule K (Fin d0 → K))
         ∑ ab : ι, w ab * ((∏ i, s i ^ (ab.1 i : ℕ)) * χ (fun k => (ab.2 k : ℕ)) y) = 0 := by
       intro s y
       let x : Fin d0 → K := ∑ k, s k • (v k : Fin d0 → K)
-      have hx : x ∈ h0 := Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (v k).2
+      have hx : x ∈ h0 := Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (v k).property
       have hLx : ∀ i, L i x = s i := by
         intro i
         simp only [x, map_sum, map_smul, hLk, smul_eq_mul, mul_ite, mul_one, mul_zero,
           Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-      have := congrFun hw ⟨(x, y.1), hx, y.2⟩
+      have := congrFun hw ⟨(x, y.val), hx, y.property⟩
       simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, restr] at this
       rw [← this]
       refine Finset.sum_congr rfl fun ab _ => ?_

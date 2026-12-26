@@ -641,7 +641,7 @@ theorem slice_end : ∃ κ : ℝ, κ < 1 / 3 ∧ ∀ ε > 0, ∃ N₁ : ℕ, ∀
       intro M hM
       rw [mem_Ico] at hM
       have := Av_tail (M := M) hk' hNpos (by omega) β0.le hb
-      rwa [show -(β ^ 2 * (M : ℝ)) = (M : ℝ) * -β ^ 2 by ring, Real.exp_nat_mul] at this
+      rwa [show -(β ^ 2 * (M : ℝ)) = (M : ℝ) * -β ^ 2 by ring, Real.exp_natCast_mul] at this
     refine (sum_le_sum e3).trans ?_
     -- a geometric series
     have g := geom_sum_Ico_le_of_lt_one (m := N₀) (n := N + 1) q0.le q1

@@ -355,9 +355,10 @@ def compRules (tree : RuleTree) (path : Path) : Array Rule := Id.run do
         out ← trie.foldValuesM (fun rs r => return rs.push r) out
   return out.reverse
 where
-  childrenOf : DiscrTree.Trie Rule → Array (DiscrTree.Key × DiscrTree.Trie Rule)
-    | .node _ children => children
-    | .chain key child => #[(key, child)]
+  childrenOf (trie : DiscrTree.Trie Rule) : Array (DiscrTree.Key × DiscrTree.Trie Rule) :=
+    match trie.force with
+    | ⟨.node _ children, _⟩ => children
+    | ⟨.chain key child, _⟩ => #[(key, child)]
 
 /-! ### Solver -/
 

@@ -232,7 +232,7 @@ lemma conj_E (t : ℝ) : (starRingEnd ℂ) (E t) = E (-t) := by
   ring
 
 lemma E_pow (n : ℕ) (t : ℝ) : E t ^ n = E ((n : ℝ) * t) := by
-  simp only [E, ← Complex.exp_nat_mul]
+  simp only [E, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

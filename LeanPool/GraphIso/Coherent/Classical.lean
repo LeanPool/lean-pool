@@ -226,11 +226,11 @@ theorem comp_eq_of_mem {S : Finset R} {c : R → R → ℕ} {r : ℕ} {x y : R}
 omit [DecidableEq R] in
 /-- Counting over the subtype `↥S` is counting over `S`. -/
 theorem card_univ_filter_val (S : Finset R) (Q : R → Prop) [DecidablePred Q] :
-    ((univ : Finset S).filter fun z => Q z.1).card = (S.filter Q).card := by
-  refine card_bij (fun z _ => z.1) ?_ ?_ ?_
+    ((univ : Finset S).filter fun z => Q z.val).card = (S.filter Q).card := by
+  refine card_bij (fun z _ => z.val) ?_ ?_ ?_
   · intro z hz
     simp only [mem_filter, mem_univ, true_and] at hz ⊢
-    exact ⟨z.2, hz⟩
+    exact ⟨z.property, hz⟩
   · intro a _ b _ e
     exact Subtype.ext e
   · intro w hw
@@ -265,7 +265,7 @@ theorem IsCoh2On.subset {S T : Finset R} {c : R → R → ℕ} (hc : IsCoh2On S 
     (hT : ∀ x ∈ T, ∀ y ∈ S, c x x = c y y → y ∈ T) : IsCoh2On T c := by
   classical
   refine ⟨fun a b a' b' h => ?_, fun a b a' b' h r s => ?_⟩
-  · obtain ⟨h1, h2, h3, h4⟩ := hc.config (hTS a.2) (hTS b.2) (hTS a'.2) (hTS b'.2) h
+  · obtain ⟨h1, h2, h3, h4⟩ := hc.config (hTS a.property) (hTS b.property) (hTS a'.property) (hTS b'.property) h
     refine ⟨?_, h2, h3, h4⟩
     rw [Subtype.ext_iff, Subtype.ext_iff]
     exact h1
@@ -278,11 +278,11 @@ theorem IsCoh2On.subset {S T : Finset R} {c : R → R → ℕ} (hc : IsCoh2On S 
       simp only [mem_filter]
       constructor
       · rintro ⟨hz, h'⟩
-        exact ⟨hTS hz, h', p, hTS p.2, z, hz, rfl⟩
+        exact ⟨hTS hz, h', p, hTS p.property, z, hz, rfl⟩
       · rintro ⟨hz, h', u, hu, w, hw, e⟩
         refine ⟨hT w hw z hz ?_, h'⟩
-        exact (hc.config hu (hTS hw) (hTS p.2) hz e).2.2.2
-    exact (key a b).trans ((hc.card_filter_pred (hTS a.2) (hTS b.2) (hTS a'.2) (hTS b'.2) h
+        exact (hc.config hu (hTS hw) (hTS p.property) hz e).2.2.2
+    exact (key a b).trans ((hc.card_filter_pred (hTS a.property) (hTS b.property) (hTS a'.property) (hTS b'.property) h
       (fun α β => (α = r ∧ β = s) ∧ ∃ u ∈ S, ∃ w ∈ T, c u w = α)).trans (key a' b').symm)
 
 omit [DecidableEq R] in

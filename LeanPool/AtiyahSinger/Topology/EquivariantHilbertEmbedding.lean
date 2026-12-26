@@ -209,7 +209,7 @@ theorem EquivariantStructure.exists_finiteRepresentation_embedding_of_hilbert
     ⟨a.val.1, ⟨a.val.2, ⟨a.val.2, a.property.1⟩⟩⟩
   have hD : Continuous D := by
     apply continuous_induced_rng.mpr
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   let Φ : S → H := fun a ↦ J a.val.1 ((e.linearEquiv a.val.1).symm (D a).snd)
   have hΦ : Continuous Φ := hJ.comp (e.continuous_symm.comp hD)
   have hcompact : IsCompact (Set.range Φ) := isCompact_range hΦ
@@ -253,7 +253,7 @@ theorem EquivariantStructure.exists_finiteRepresentation_embedding_of_hilbert
   let τ : ContRepresentation ℂ G W := continuousSubmoduleRepresentation ρ W hinv
   have hτ : Continuous (fun a : G × W ↦ τ a.1 a.2) :=
     (hρ.comp (continuous_fst.prodMk
-      (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+      (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
   let c : W ≃L[ℂ] (Fin (Module.finrank ℂ W) → ℂ) :=
     (Module.finBasis ℂ W).equivFun.toContinuousLinearEquiv
   let κ := FiniteContinuousRepresentation.ofEquiv τ hτ c

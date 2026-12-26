@@ -399,7 +399,7 @@ theorem analyticOriginalSource_positive_taylor_fast_price (Ks J : ℕ) :
       ∀ᵐ t ∂volume, (∀ Y : Vec 2, (t, Y) ∈ dom p c) → ∀ φ k X j, j ≤ J → ∀ z,
         ‖(F.identity v u α.1).map‖ *
           ‖iteratedFDeriv ℝ j (fun y => taylorSlow 1 Ks
-            (fun Y => F.flux p c v u α.1 α.2.1.1 α.2.2.1 t Y (y + φ) k) X
+            (fun Y => F.flux p c v u α.1 α.2.1.val α.2.2.1 t Y (y + φ) k) X
               ((ζ * ϖ) • y)) z‖ ≤
         C * analyticOriginalSourcePrice F dom Ks J v u α * ζ * polynomialMomentRoot ϖ z ^ Ks := by
   let C := originalPositiveTaylorFastJetPriceConstant Ks J
@@ -421,11 +421,11 @@ theorem analyticOriginalSource_positive_taylor_fast_price (Ks J : ℕ) :
     exact mul_nonneg (mul_nonneg (mul_nonneg hC hB) hζ)
       (pow_nonneg (zero_le_one.trans (polynomialMomentRoot_one_le ϖ z)) Ks)
   have hAp : 0 < A := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hA)
-  let f := fun Y y => F.flux p c v u α.1 α.2.1.1 α.2.2.1 t Y (y + φ) k
+  let f := fun Y y => F.flux p c v u α.1 α.2.1.val α.2.2.1 t Y (y + φ) k
   have hf : IsBoxSmooth Ks J f :=
     Weighted.isBoxSmooth_of_joint_contDiff Ks J _
       (molecular_cell_coefficient_contDiff F dom 1 one_ne_zero (fun _ => Ks + J)
-        henv.1 p c t hdom v u α.1 α.2.1.1 α.2.2.1 φ k)
+        henv.1 p c t hdom v u α.1 α.2.1.val α.2.2.1 φ k)
   have hjet : ∀ r ≤ Ks, ∀ q ≤ J, ∀ Y y,
       (1 : ℝ) ^ q * ‖iteratedFDeriv ℝ r (fun Y' => iteratedFDeriv ℝ q (f Y') y) Y‖ ≤
         (B / A) := by
@@ -477,7 +477,7 @@ theorem analyticOriginalSource_taylor_fast_price (lo Ks J : ℕ) :
       ∀ᵐ t ∂volume, (∀ Y : Vec 2, (t, Y) ∈ dom p c) → ∀ φ k X j, j ≤ J → ∀ z,
         ‖(F.identity v u α.1).map‖ *
           ‖iteratedFDeriv ℝ j (fun y => taylorSlow lo Ks
-            (fun Y => F.flux p c v u α.1 α.2.1.1 α.2.2.1 t Y (y + φ) k) X
+            (fun Y => F.flux p c v u α.1 α.2.1.val α.2.2.1 t Y (y + φ) k) X
               ((ζ * ϖ) • y)) z‖ ≤
         C * analyticOriginalSourcePrice F dom Ks J v u α * polynomialMomentRoot ϖ z ^ Ks := by
   let C := originalTaylorFastJetPriceConstant lo Ks J
@@ -499,11 +499,11 @@ theorem analyticOriginalSource_taylor_fast_price (lo Ks J : ℕ) :
     exact mul_nonneg (mul_nonneg hC hB)
       (pow_nonneg (zero_le_one.trans (polynomialMomentRoot_one_le ϖ z)) Ks)
   have hAp : 0 < A := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hA)
-  let f := fun Y y => F.flux p c v u α.1 α.2.1.1 α.2.2.1 t Y (y + φ) k
+  let f := fun Y y => F.flux p c v u α.1 α.2.1.val α.2.2.1 t Y (y + φ) k
   have hf : IsBoxSmooth Ks J f :=
     Weighted.isBoxSmooth_of_joint_contDiff Ks J _
       (molecular_cell_coefficient_contDiff F dom 1 one_ne_zero (fun _ => Ks + J)
-        henv.1 p c t hdom v u α.1 α.2.1.1 α.2.2.1 φ k)
+        henv.1 p c t hdom v u α.1 α.2.1.val α.2.2.1 φ k)
   have hjet : ∀ r ≤ Ks, ∀ q ≤ J, ∀ Y y,
       (1 : ℝ) ^ q * ‖iteratedFDeriv ℝ r (fun Y' => iteratedFDeriv ℝ q (f Y') y) Y‖ ≤
         (B / A) := by
@@ -702,9 +702,10 @@ theorem geometryResponse_scalar_component_redistribution (F : ChartedFamily ι h
     (V : ℝ → PlaneHk Set.univ (K x) (PiLp 2 (fun _ : Fin 2 => h x)))
     (hV : ∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V t) =ᵐ[volume]
       (fun z => (∑ u, ∑ α : OriginalSourceIndex F x u,
-        taylorSlow 0 Ks (fun X => F.flux p c x u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + phase) α.2.2.2)
+        taylorSlow 0 Ks
+          (fun X => F.flux p c x u α.1 α.2.1.val α.2.2.1 (s * t) X (z + phase) α.2.2.2)
           X0 (δ • z) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity x u α.1).map
-            (planeJetOrder (Uw j u t) (α.2.1.1 - 1) α.2.2.1 z)) +
+            (planeJetOrder (Uw j u t) (α.2.1.val - 1) α.2.2.1 z)) +
         ∑ j' : Fin (J + 1), if j.val = j'.val + 1 then
           WithLp.toLp 2 (fun k : Fin 2 => ∑ l : Fin 2, metricTaylor 1 Ks G t 0 z k l •
             (Uw j' x t).toFunction.jet ⟨⟨1, by omega⟩, fun _ : Fin 1 => l⟩ z) else 0)) :
@@ -947,7 +948,7 @@ theorem analyticOriginalSource_flagged_taylor_fast_price (pos : Bool) (Ks J : �
       ∀ᵐ t ∂volume, (∀ Y : Vec 2, (t, Y) ∈ dom p c) → ∀ φ k X j, j ≤ J → ∀ z,
         ‖(F.identity v u α.1).map‖ *
           ‖iteratedFDeriv ℝ j (fun y => taylorSlow (if pos then 1 else 0) Ks
-            (fun Y => F.flux p c v u α.1 α.2.1.1 α.2.2.1 t Y (y + φ) k) X
+            (fun Y => F.flux p c v u α.1 α.2.1.val α.2.2.1 t Y (y + φ) k) X
               ((ζ * ϖ) • y)) z‖ ≤
         C * analyticOriginalSourcePrice F dom Ks J v u α * (if pos then ζ else 1) *
           polynomialMomentRoot ϖ z ^ Ks := by
@@ -976,7 +977,7 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
 def originalRemainderPrice (F : ChartedFamily ι h D P Ctx) (K : ι → ℕ) (j Kmax : ℕ)
     (dom : F.Domain) (ν e E ρ CR : ℝ) (v u : ι) (α : OriginalSourceIndex F v u) : ℝ :=
   Real.sqrt (multiplicationDensityBudget (K v)) * CR *
-    molecularTaylorPrefixPrice F K Kmax dom ν e E ρ v u α.1 α.2.1.1 α.2.2.1 j *
+    molecularTaylorPrefixPrice F K Kmax dom ν e E ρ v u α.1 α.2.1.val α.2.2.1 j *
       ‖(F.identity v u α.1).map‖
 
 theorem originalRemainderPrice_nonneg (F : ChartedFamily ι h D P Ctx) (K : ι → ℕ)
@@ -1006,7 +1007,7 @@ theorem originalRemainderPrice_sum_envelope_le (F : ChartedFamily ι h D P Ctx)
   have hp (α : OriginalSourceIndex F v u) :
       originalRemainderPrice F K j Kmax dom ν e E ρ CR v u α =
         (Real.sqrt (multiplicationDensityBudget (K v)) * CR * (Kmax.factorial : ℝ) ^ 2) *
-          q α.1 α.2.1.1 α.2.2.1 * ‖(F.identity v u α.1).map‖ := by
+          q α.1 α.2.1.val α.2.2.1 * ‖(F.identity v u α.1).map‖ := by
     unfold originalRemainderPrice molecularTaylorPrefixPrice
     dsimp only [q]
     ring

@@ -261,6 +261,27 @@ private theorem exists_antipodal_circle_iso {UU WW : Type*}
     exact hc.congr (fun z ↦ congrArg (fun d : Maps ↦ d.2 z.2) (hE z.1.1 z.1.2))
   exact ⟨E, hEup, hEant, hEc, hEi⟩
 
+private theorem continuous_doubledTrivialCoordinates (Y : Type) [TopologicalSpace Y]
+    (m : ℕ) : Continuous
+    (fun z : TotalSpace Unit (Trivial Y (Fin m → ℂ) ×ᵇ Trivial Y (Fin m → ℂ)) ↦
+      ((z.proj, z.snd) : Y × ((Fin m → ℂ) × (Fin m → ℂ)))) := by
+  have hd : Continuous (fun z : TotalSpace Unit
+      (Trivial Y (Fin m → ℂ) ×ᵇ Trivial Y (Fin m → ℂ)) ↦
+        ((⟨z.proj, z.snd.1⟩ : TotalSpace Unit (Trivial Y (Fin m → ℂ))),
+          (⟨z.proj, z.snd.2⟩ : TotalSpace Unit (Trivial Y (Fin m → ℂ))))) :=
+    continuous_induced_dom
+  have hl := continuous_induced_dom.comp hd.fst
+  have hr := continuous_induced_dom.comp hd.snd
+  exact hl.fst.prodMk (hl.snd.prodMk hr.snd)
+
+private theorem continuous_doubledTrivialMk (Y : Type) [TopologicalSpace Y] (m : ℕ) : Continuous
+    (fun z : Y × ((Fin m → ℂ) × (Fin m → ℂ)) ↦
+      (⟨z.1, z.2⟩ : TotalSpace Unit
+        (Trivial Y (Fin m → ℂ) ×ᵇ Trivial Y (Fin m → ℂ)))) := by
+  apply continuous_induced_rng.mpr
+  exact (continuous_induced_rng.mpr (continuous_fst.prodMk continuous_snd.fst)).prodMk
+    (continuous_induced_rng.mpr (continuous_fst.prodMk continuous_snd.snd))
+
 -- Descend both continuous inverse maps, then verify the original radial boundary at all points.
 /-- The paired boundary of a radial antipodal isomorphism contracts equivariantly. -/
 theorem exists_antipodal_paired_homotopy_of_radial_iso {r q : ℕ}
@@ -299,8 +320,8 @@ theorem exists_antipodal_paired_homotopy_of_radial_iso {r q : ℕ}
   let starZ (z : Z) : Z := ⟨star z.val, star_ne_zero.mpr z.property⟩
   let circleZ (z : Circle) : Z := ⟨z, z.coe_ne_zero⟩
   let upper : C(I, Z) := ⟨fun t ↦ circleZ (Circle.exp (Real.pi * (t : ℝ))), by
-    exact (continuous_subtype_val.comp
-      (Circle.exp.continuous.comp (continuous_const.mul continuous_subtype_val))).subtype_mk _⟩
+    exact (continuous_subtypeVal.comp
+      (Circle.exp.continuous.comp (continuous_const.mul continuous_subtypeVal))).subtype_mk _⟩
   have hpi : Circle.exp Real.pi = -1 := by
     apply Circle.ext
     simp [Circle.coe_exp, Complex.exp_pi_mul_I]
@@ -341,33 +362,17 @@ theorem exists_antipodal_paired_homotopy_of_radial_iso {r q : ℕ}
   obtain ⟨K, e, hK0, hK1, hKsew, he⟩ :=
     exists_paired_involution_path_homotopy A B hA hB p hp
   -- These coordinate maps retain the existing doubled trivial-bundle topology.
-  have hcoords (Y : Type) [TopologicalSpace Y] (m : ℕ) : Continuous
-      (fun z : TotalSpace Unit (Trivial Y (Fin m → ℂ) ×ᵇ Trivial Y (Fin m → ℂ)) ↦
-        ((z.proj, z.snd) : Y × ((Fin m → ℂ) × (Fin m → ℂ)))) := by
-    have hd : Continuous (fun z : TotalSpace Unit
-        (Trivial Y (Fin m → ℂ) ×ᵇ Trivial Y (Fin m → ℂ)) ↦
-          ((⟨z.proj, z.snd.1⟩ : TotalSpace Unit (Trivial Y (Fin m → ℂ))),
-            (⟨z.proj, z.snd.2⟩ : TotalSpace Unit (Trivial Y (Fin m → ℂ))))) :=
-      continuous_induced_dom
-    have hl := continuous_induced_dom.comp hd.fst
-    have hr := continuous_induced_dom.comp hd.snd
-    exact hl.fst.prodMk (hl.snd.prodMk hr.snd)
-  have hin (Y : Type) [TopologicalSpace Y] (m : ℕ) : Continuous
-      (fun z : Y × ((Fin m → ℂ) × (Fin m → ℂ)) ↦
-        (⟨z.1, z.2⟩ : TotalSpace Unit
-          (Trivial Y (Fin m → ℂ) ×ᵇ Trivial Y (Fin m → ℂ)))) := by
-    apply continuous_induced_rng.mpr
-    exact (continuous_induced_rng.mpr (continuous_fst.prodMk continuous_snd.fst)).prodMk
-      (continuous_induced_rng.mpr (continuous_fst.prodMk continuous_snd.snd))
   let kmap (st : I × I) : LE := K.linearEquiv st
   let kval : (I × I) × UU → WW := fun z ↦ kmap z.1 z.2
   let kinv : (I × I) × WW → UU := fun z ↦ (kmap z.1).symm z.2
   have hKc : Continuous kval := by
     simpa only [kval, kmap, Function.comp_apply] using
-      ((hcoords (I × I) q).comp (K.continuous_total.comp (hin (I × I) r))).snd
+      ((continuous_doubledTrivialCoordinates (I × I) q).comp
+        (K.continuous_total.comp (continuous_doubledTrivialMk (I × I) r))).snd
   have hKi : Continuous kinv := by
     simpa only [kinv, kmap, Function.comp_apply] using
-      ((hcoords (I × I) r).comp (K.continuous_symm.comp (hin (I × I) q))).snd
+      ((continuous_doubledTrivialCoordinates (I × I) r).comp
+        (K.continuous_symm.comp (continuous_doubledTrivialMk (I × I) q))).snd
   let KA : UU ≃ₗ[ℂ] UU := A.prodCongr (A.trans (LinearEquiv.neg ℂ))
   let KB : WW ≃ₗ[ℂ] WW := B.prodCongr (B.trans (LinearEquiv.neg ℂ))
   have hka : Function.Involutive KA := by
@@ -435,8 +440,8 @@ theorem exists_antipodal_paired_homotopy_of_radial_iso {r q : ℕ}
     simp [norm_ne_zero_iff.mpr z.property]
   let N : C(Z, Circle) := {
     toFun z := ⟨‖z.val‖⁻¹ • z.val, hNmem z⟩
-    continuous_toFun := ((continuous_subtype_val.norm.inv₀
-      (fun z : Z ↦ norm_ne_zero_iff.mpr z.property)).smul continuous_subtype_val).subtype_mk
+    continuous_toFun := ((continuous_subtypeVal.norm.inv₀
+      (fun z : Z ↦ norm_ne_zero_iff.mpr z.property)).smul continuous_subtypeVal).subtype_mk
         hNmem }
   have hNneg (z : Z) : N (negZ z) = -(N z) := by
     apply Circle.ext
@@ -465,10 +470,10 @@ theorem exists_antipodal_paired_homotopy_of_radial_iso {r q : ℕ}
   let H : Iso (Trivial (I × Z) U ×ᵇ Trivial (I × Z) U)
       (Trivial (I × Z) W ×ᵇ Trivial (I × Z) W) := {
     linearEquiv tz := E tz.1 (N tz.2)
-    continuous_total := (hin (I × Z) q).comp
-      ((continuous_fst.prodMk hLc).comp (hcoords (I × Z) r))
-    continuous_symm := (hin (I × Z) r).comp
-      ((continuous_fst.prodMk hLi).comp (hcoords (I × Z) q)) }
+    continuous_total := (continuous_doubledTrivialMk (I × Z) q).comp
+      ((continuous_fst.prodMk hLc).comp (continuous_doubledTrivialCoordinates (I × Z) r))
+    continuous_symm := (continuous_doubledTrivialMk (I × Z) r).comp
+      ((continuous_fst.prodMk hLi).comp (continuous_doubledTrivialCoordinates (I × Z) q)) }
   refine ⟨H, e, ?_, ?_, ?_, he⟩
   · intro z v
     change E 0 (N z) v = _

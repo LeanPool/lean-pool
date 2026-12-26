@@ -28,21 +28,21 @@ abbrev Disk (n : ℕ) := closedBall (0 : Fin n → ℝ) 1
 /-- The boundary sphere of the closed unit disk. -/
 abbrev Boundary (n : ℕ) := sphere (0 : Fin n → ℝ) 1
 /-- The union of the bottom and the boundary cylinder of the disk prism. -/
-abbrev Corner (n : ℕ) := {z : I × Disk n // z.1 = 0 ∨ ‖z.2.1‖ = 1}
+abbrev Corner (n : ℕ) := {z : I × Disk n // z.1 = 0 ∨ ‖z.2.val‖ = 1}
 
 /-- The common denominator for the explicit radial projection of the prism to its corner. -/
-def den {n : ℕ} (z : I × Disk n) : ℝ := max (2-(z.1:ℝ)) (2*‖z.2.1‖)
+def den {n : ℕ} (z : I × Disk n) : ℝ := max (2-(z.1:ℝ)) (2*‖z.2.val‖)
 /-- The scale of the radial projection to the corner. -/
 def ratio {n : ℕ} (z : I × Disk n) : ℝ := 2 / den z
 
-lemma norm_le {n : ℕ} (x : Disk n) : ‖x.1‖ ≤ 1 := by
-  simpa only [mem_closedBall,dist_zero_right] using x.2
+lemma norm_le {n : ℕ} (x : Disk n) : ‖x.val‖ ≤ 1 := by
+  simpa only [mem_closedBall,dist_zero_right] using x.property
 
 lemma den_pos {n : ℕ} (z : I × Disk n) : 0 < den z :=
-  lt_of_lt_of_le (by linarith [z.1.2.2] : 0 < 2-(z.1:ℝ)) (le_max_left _ _)
+  lt_of_lt_of_le (by linarith [z.1.property.2] : 0 < 2-(z.1:ℝ)) (le_max_left _ _)
 
 lemma den_le {n : ℕ} (z : I × Disk n) : den z ≤ 2 := by
-  apply max_le <;> linarith [z.1.2.1,norm_le z.2]
+  apply max_le <;> linarith [z.1.property.1,norm_le z.2]
 
 lemma ratio_pos {n : ℕ} (z : I × Disk n) : 0 < ratio z := div_pos (by norm_num) (den_pos z)
 lemma ratio_ge {n : ℕ} (z : I × Disk n) : 1 ≤ ratio z :=
@@ -56,28 +56,28 @@ lemma time_bounds {n : ℕ} (z : I × Disk n) :
   have hden : 2-(z.1:ℝ) ≤ den z := le_max_left _ _
   have hmul := mul_le_mul_of_nonneg_left hden (ratio_pos z).le
   rw [ratio_mul_den] at hmul
-  have ht : 1 ≤ 2-(z.1:ℝ) := by linarith [z.1.2.2]
+  have ht : 1 ≤ 2-(z.1:ℝ) := by linarith [z.1.property.2]
   constructor
   · linarith
   · nlinarith [ratio_ge z]
 
-lemma point_bound {n : ℕ} (z : I × Disk n) : ‖ratio z • z.2.1‖ ≤ 1 := by
+lemma point_bound {n : ℕ} (z : I × Disk n) : ‖ratio z • z.2.val‖ ≤ 1 := by
   rw [norm_smul,Real.norm_of_nonneg (ratio_pos z).le]
-  have hden : 2*‖z.2.1‖ ≤ den z := le_max_right _ _
+  have hden : 2*‖z.2.val‖ ≤ den z := le_max_right _ _
   have hmul := mul_le_mul_of_nonneg_left hden (ratio_pos z).le
   rw [ratio_mul_den] at hmul
   nlinarith
 
 lemma hits_corner {n : ℕ} (z : I × Disk n) :
-    2 - ratio z * (2-(z.1:ℝ)) = 0 ∨ ‖ratio z • z.2.1‖ = 1 := by
-  rcases le_total (2*‖z.2.1‖) (2-(z.1:ℝ)) with h | h
+    2 - ratio z * (2-(z.1:ℝ)) = 0 ∨ ‖ratio z • z.2.val‖ = 1 := by
+  rcases le_total (2*‖z.2.val‖) (2-(z.1:ℝ)) with h | h
   · left
     have he : den z = 2-(z.1:ℝ) := max_eq_left h
     have hm := ratio_mul_den z
     rw [he] at hm
     linarith
   · right
-    have he : den z = 2*‖z.2.1‖ := max_eq_right h
+    have he : den z = 2*‖z.2.val‖ := max_eq_right h
     have hm := ratio_mul_den z
     rw [he] at hm
     rw [norm_smul,Real.norm_of_nonneg (ratio_pos z).le]
@@ -85,47 +85,47 @@ lemma hits_corner {n : ℕ} (z : I × Disk n) :
 
 lemma continuous_ratio (n : ℕ) : Continuous (ratio (n := n)) := by
   apply Continuous.div continuous_const
-  · exact (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).max
-      (continuous_const.mul (continuous_subtype_val.comp continuous_snd).norm)
+  · exact (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).max
+      (continuous_const.mul (continuous_subtypeVal.comp continuous_snd).norm)
   · intro z
     exact ne_of_gt (den_pos z)
 
 /-- Retract the disk prism to its bottom and boundary cylinder. -/
 def retract (n : ℕ) : C(I × Disk n, Corner n) :=
   ⟨fun z => ⟨(⟨2-ratio z*(2-(z.1:ℝ)),time_bounds z⟩,
-    ⟨ratio z • z.2.1,by simpa only [mem_closedBall,dist_zero_right] using point_bound z⟩),
+    ⟨ratio z • z.2.val,by simpa only [mem_closedBall,dist_zero_right] using point_bound z⟩),
     (hits_corner z).imp (fun h => Subtype.ext h) id⟩,
     (((continuous_const.sub ((continuous_ratio n).mul
-      (continuous_const.sub (continuous_subtype_val.comp continuous_fst)))).subtype_mk _).prodMk
-    (((continuous_ratio n).smul (continuous_subtype_val.comp continuous_snd)).subtype_mk
+      (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)))).subtype_mk _).prodMk
+    (((continuous_ratio n).smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk
       _)).subtype_mk _⟩
 
-lemma ratio_eq_one {n : ℕ} (z : Corner n) : ratio z.1 = 1 := by
-  have hd : den z.1 = 2 := by
-    rcases z.2 with h | h
-    · change max (2 - (z.1.1:ℝ)) (2 * ‖z.1.2.1‖) = 2
+lemma ratio_eq_one {n : ℕ} (z : Corner n) : ratio z.val = 1 := by
+  have hd : den z.val = 2 := by
+    rcases z.property with h | h
+    · change max (2 - (z.val.1:ℝ)) (2 * ‖z.val.2.val‖) = 2
       rw [h]
-      change max (2 - (0:ℝ)) (2 * ‖z.1.2.1‖) = 2
+      change max (2 - (0:ℝ)) (2 * ‖z.val.2.val‖) = 2
       rw [sub_zero]
-      exact max_eq_left (by linarith [norm_le z.1.2])
+      exact max_eq_left (by linarith [norm_le z.val.2])
     · simp only [den,h,mul_one]
-      exact max_eq_right (by linarith [z.1.1.2.1])
+      exact max_eq_right (by linarith [z.val.1.property.1])
   simp [ratio,hd]
 
-@[simp] lemma retract_corner {n : ℕ} (z : Corner n) : retract n z.1 = z := by
+@[simp] lemma retract_corner {n : ℕ} (z : Corner n) : retract n z.val = z := by
   apply Subtype.ext
   apply Prod.ext
   · apply Subtype.ext
-    change 2-ratio z.1*(2-(z.1.1:ℝ)) = _
+    change 2-ratio z.val*(2-(z.val.1:ℝ)) = _
     rw [ratio_eq_one]
     ring
   · apply Subtype.ext
-    change ratio z.1 • z.1.2.1 = _
+    change ratio z.val • z.val.2.val = _
     rw [ratio_eq_one,one_smul]
 
 /-- Include the boundary sphere in the disk. -/
 def boundaryInclusion (n : ℕ) : C(Boundary n,Disk n) :=
-  ⟨fun x => ⟨x.1, sphere_subset_closedBall x.2⟩,continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, sphere_subset_closedBall x.property⟩,continuous_subtypeVal.subtype_mk _⟩
 
 /-- Embed the disk as the bottom of its prism. -/
 def bottom (n : ℕ) : C(Disk n,Corner n) :=
@@ -134,7 +134,7 @@ def bottom (n : ℕ) : C(Disk n,Corner n) :=
 /-- Embed the cylinder over the boundary sphere in the corner. -/
 def side (n : ℕ) : C(I × Boundary n,Corner n) :=
   ⟨fun z => ⟨(z.1,boundaryInclusion n z.2),Or.inr (by
-      simpa only [mem_sphere,dist_zero_right,boundaryInclusion,ContinuousMap.coe_mk] using z.2.2)⟩,
+      simpa only [mem_sphere,dist_zero_right,boundaryInclusion,ContinuousMap.coe_mk] using z.2.property)⟩,
     (continuous_fst.prodMk ((boundaryInclusion n).continuous.comp continuous_snd)).subtype_mk _⟩
 
 /-- Present the corner as a quotient of the bottom and the boundary cylinder. -/
@@ -143,11 +143,11 @@ def cornerQuot (n : ℕ) : C(Disk n ⊕ (I × Boundary n),Corner n) :=
 
 theorem cornerQuot_surjective (n : ℕ) : Function.Surjective (cornerQuot n) := by
   intro z
-  rcases z.2 with h | h
-  · refine ⟨Sum.inl z.1.2,Subtype.ext ?_⟩
+  rcases z.property with h | h
+  · refine ⟨Sum.inl z.val.2,Subtype.ext ?_⟩
     exact Prod.ext h.symm rfl
-  · let b : Boundary n := ⟨z.1.2.1,by simpa only [mem_sphere,dist_zero_right] using h⟩
-    exact ⟨Sum.inr (z.1.1,b),Subtype.ext (Prod.ext rfl (Subtype.ext rfl))⟩
+  · let b : Boundary n := ⟨z.val.2.val,by simpa only [mem_sphere,dist_zero_right] using h⟩
+    exact ⟨Sum.inr (z.val.1,b),Subtype.ext (Prod.ext rfl (Subtype.ext rfl))⟩
 
 theorem cornerQuot_isQuotientMap (n : ℕ) : IsQuotientMap (cornerQuot n) :=
   IsQuotientMap.of_surjective_continuous (cornerQuot_surjective n) (cornerQuot n).continuous
@@ -187,7 +187,7 @@ theorem cornerData_factors {n : ℕ} (f : C(Disk n, Y)) (h : C(I × Boundary n, 
       apply congrArg h
       refine Prod.ext (show a.1 = b.1 from congrArg (fun z : I × Disk n => z.1) he) ?_
       apply Subtype.ext
-      exact congrArg (fun z : I × Disk n => z.2.1) he
+      exact congrArg (fun z : I × Disk n => z.2.val) he
 
 /-- Extend the boundary homotopy to the disk with a prescribed initial map. -/
 def extend {n : ℕ} (f : C(Disk n, Y)) (h : C(I × Boundary n, Y))
@@ -197,9 +197,9 @@ def extend {n : ℕ} (f : C(Disk n, Y)) (h : C(I × Boundary n, Y))
 lemma extend_corner {n : ℕ} (f : C(Disk n, Y)) (h : C(I × Boundary n, Y))
     (h0 : ∀ b, h (0, b) = f (boundaryInclusion n b))
     (z : Disk n ⊕ (I × Boundary n)) :
-    extend f h h0 (cornerQuot n z).1 = cornerData f h z := by
+    extend f h h0 (cornerQuot n z).val = cornerData f h z := by
   change (cornerQuot_isQuotientMap n).lift (cornerData f h) (cornerData_factors f h h0) (retract
-    n (cornerQuot n z).1) = _
+    n (cornerQuot n z).val) = _
   rw [retract_corner]
   exact DFunLike.congr_fun ((cornerQuot_isQuotientMap n).lift_comp (cornerData f h)
     (cornerData_factors f h h0)) z

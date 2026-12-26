@@ -39,7 +39,7 @@ All indices in these sets are integers.
 -/
 def P4818T1HalfOpen (K : DiamondParameter) : Set GaussianInt :=
 -- BODY
-  let k : Int := K.1
+  let k : Int := K.val
   {x | x ∈ DiamondVertexDomains K false ∧
     ¬ (x.im = 2 * k ∧ -1 ≤ x.re ∧ x.re ≤ 1) ∧
     ¬ ((∃ j : Int, 1 ≤ j ∧ j ≤ k ∧ x = ⟨k + 1 - j, k + j⟩) ∨

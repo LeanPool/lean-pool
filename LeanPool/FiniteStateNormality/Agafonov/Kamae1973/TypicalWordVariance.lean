@@ -386,10 +386,10 @@ private theorem varianceInternalOccurrenceCount_cast_sum {b L r : ℕ}
   calc
     (((Finset.univ : Finset (Fin (L + 1 - r))).filter fun
         (j : Fin (L + 1 - r)) =>
-      ((List.ofFn u).drop j.1).take r = List.ofFn w).card : ℝ) =
+      ((List.ofFn u).drop j.val).take r = List.ofFn w).card : ℝ) =
         ∑ j ∈ ((Finset.univ : Finset (Fin (L + 1 - r))).filter fun
           (j : Fin (L + 1 - r)) =>
-            ((List.ofFn u).drop j.1).take r = List.ofFn w),
+            ((List.ofFn u).drop j.val).take r = List.ofFn w),
           (1 : ℝ) := by
       simp
     _ = ∑ j : Fin (L + 1 - r),
@@ -644,32 +644,32 @@ private theorem varianceOverlapCount_le {L r : ℕ}
   let encode :
       {k : Fin (L + 1 - r) // startsOverlap j k} → Fin (2 * r - 1) :=
     fun k =>
-      if h : (k.1 : ℕ) ≤ (j : ℕ) then
-        ⟨(j : ℕ) - (k.1 : ℕ), by
-          have hover := k.2
+      if h : (k.val : ℕ) ≤ (j : ℕ) then
+        ⟨(j : ℕ) - (k.val : ℕ), by
+          have hover := k.property
           unfold startsOverlap at hover
           omega⟩
       else
-        ⟨r + ((k.1 : ℕ) - (j : ℕ) - 1), by
-          have hover := k.2
+        ⟨r + ((k.val : ℕ) - (j : ℕ) - 1), by
+          have hover := k.property
           unfold startsOverlap at hover
           omega⟩
   have hencode : Function.Injective encode := by
     intro a b hab
-    have haover := a.2
-    have hbover := b.2
+    have haover := a.property
+    have hbover := b.property
     unfold startsOverlap at haover hbover
     have habval :=
       congrArg (fun z : Fin (2 * r - 1) => (z : ℕ)) hab
     apply Subtype.ext
     apply Fin.ext
-    by_cases ha : (a.1 : ℕ) ≤ (j : ℕ)
-    · by_cases hb : (b.1 : ℕ) ≤ (j : ℕ)
+    by_cases ha : (a.val : ℕ) ≤ (j : ℕ)
+    · by_cases hb : (b.val : ℕ) ≤ (j : ℕ)
       · simp only [encode, dite_eq_left ha, dite_eq_left hb, Fin.val_mk] at habval
         omega
       · simp only [encode, dite_eq_left ha, dite_eq_right hb, Fin.val_mk] at habval
         omega
-    · by_cases hb : (b.1 : ℕ) ≤ (j : ℕ)
+    · by_cases hb : (b.val : ℕ) ≤ (j : ℕ)
       · simp only [encode, dite_eq_right ha, dite_eq_left hb, Fin.val_mk] at habval
         omega
       · simp only [encode, dite_eq_right ha, dite_eq_right hb, Fin.val_mk] at habval

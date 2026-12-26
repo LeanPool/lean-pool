@@ -134,7 +134,7 @@ public theorem cancellationConfigs_swap_mem (G : SimpleGraph V) [DecidableRel G.
     exact Finset.union_subset (hTE.trans hTXY) (Finset.subset_union_right)
   have hNc : N ∈ G.cliqueFinset 3 := by
     rw [SimpleGraph.mem_cliqueFinset_iff, SimpleGraph.isNClique_iff]
-    refine ⟨hclq.1.subset ?_, hN3⟩
+    refine ⟨hclq.isClique.subset ?_, hN3⟩
     intro z hz
     exact hNsub hz
   have heN : e ∈ triEdges N := by

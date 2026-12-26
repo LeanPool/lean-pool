@@ -222,20 +222,20 @@ lemma reindex_left_inv {n : ℕ} (eI : G.I ≃ Fin n) :
 /-- Lifts an equivalence `e : n ≃ m` to a function between simplices. -/
 def mapSimplex {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) :
     standardSimplex ℝ n → standardSimplex ℝ m :=
-  fun x => ⟨fun i => x.1 (e.symm i), by
+  fun x => ⟨fun i => x.val (e.symm i), by
     simp only [standardSimplex, Set.mem_ofPred_eq]
     constructor
-    · intro i; exact x.2.1 (e.symm i)
-    · have h_sum : ∑ i : m, x.1 (e.symm i) = ∑ j : n, x.1 j := by
+    · intro i; exact x.property.1 (e.symm i)
+    · have h_sum : ∑ i : m, x.val (e.symm i) = ∑ j : n, x.val j := by
         rw [← Finset.sum_equiv e.symm]
         · intro _; simp
         · intro _; simp
-      rw [h_sum, x.2.2]⟩
+      rw [h_sum, x.property.2]⟩
 
 @[simp]
 lemma map_simplex_apply {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) (x : standardSimplex ℝ n)
     (i : m) :
-    (mapSimplex e x).1 i = x.1 (e.symm i) := rfl
+    (mapSimplex e x).val i = x.val (e.symm i) := rfl
 
 /-- The simplex map induced by an equivalence is itself an equivalence. -/
 def mapSimplexEquiv {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) :
@@ -244,11 +244,11 @@ def mapSimplexEquiv {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) :
   invFun := mapSimplex e.symm
   left_inv x := by
     ext i
-    change x.1 (e.symm (e i)) = x.1 i
+    change x.val (e.symm (e i)) = x.val i
     rw [e.symm_apply_apply]
   right_inv x := by
     ext i
-    change x.1 (e (e.symm i)) = x.1 i
+    change x.val (e (e.symm i)) = x.val i
     rw [e.apply_symm_apply]
 
 /-- Lifts component-wise equivalences to an equivalence on the space of mixed strategies. -/
@@ -258,11 +258,11 @@ def mapMixedSEquiv {G : FinGame} (e : (i : G.I) → G.SS i ≃ Fin (Fintype.card
   invFun x i := mapSimplex (e i).symm (x i)
   left_inv x := by
     funext i; ext j
-    change (x i).1 ((e i).symm ((e i) j)) = (x i).1 j
+    change (x i).val ((e i).symm ((e i) j)) = (x i).val j
     rw [(e i).symm_apply_apply]
   right_inv x := by
     funext i; ext j
-    change (x i).1 ((e i) ((e i).symm j)) = (x i).1 j
+    change (x i).val ((e i) ((e i).symm j)) = (x i).val j
     rw [(e i).apply_symm_apply]
 
 
@@ -298,11 +298,11 @@ theorem Brouwer.mixedGame (f : G.mixedS → G.mixedS) (hf : Continuous f) : ∃ 
     fun z k => mapSimplex (eS k).symm (z k)
   have map_idx_left : ∀ y, map_idx_inv (map_idx y) = y := by
     intro y; funext k; ext j
-    change (y k).1 ((eS k).symm ((eS k) j)) = (y k).1 j
+    change (y k).val ((eS k).symm ((eS k) j)) = (y k).val j
     rw [(eS k).symm_apply_apply]
   have map_idx_right : ∀ z, map_idx (map_idx_inv z) = z := by
     intro z; funext k; ext j
-    change (z k).1 ((eS k) ((eS k).symm j)) = (z k).1 j
+    change (z k).val ((eS k) ((eS k).symm j)) = (z k).val j
     rw [(eS k).apply_symm_apply]
   let φ : G.mixedS → ProductSimplices card' := fun x => map_idx (reindex x)
   let φ_inv : ProductSimplices card' → G.mixedS := fun w => reindexInv (map_idx_inv w)
@@ -315,7 +315,7 @@ theorem Brouwer.mixedGame (f : G.mixedS → G.mixedS) (hf : Continuous f) : ∃ 
     have h_map : Continuous (mapSimplex (eS k)) := by
       apply Continuous.subtype_mk
       apply continuous_pi; intro i
-      exact (continuous_apply ((eS k).symm i)).comp continuous_subtype_val
+      exact (continuous_apply ((eS k).symm i)).comp continuous_subtypeVal
     simpa [this, φ, reindex, map_idx] using h_map.comp (continuous_apply (eI.symm k))
   have hφinv_cont : Continuous φ_inv := by
     apply continuous_pi; intro i
@@ -339,7 +339,7 @@ theorem Brouwer.mixedGame (f : G.mixedS → G.mixedS) (hf : Continuous f) : ∃ 
     have h_map : Continuous (mapSimplex eSi.symm) := by
       apply Continuous.subtype_mk
       apply continuous_pi; intro j
-      exact (continuous_apply (((eSi.symm).symm j))).comp continuous_subtype_val
+      exact (continuous_apply (((eSi.symm).symm j))).comp continuous_subtypeVal
     have h_eval : Continuous (fun w : ProductSimplices card' => w (eI i)) :=
       continuous_apply (eI i)
     have h_comp : Continuous
@@ -383,14 +383,14 @@ lemma sigma_le_g_function (i : G.I) (σ : G.mixedS) (a : G.SS i) : σ i a ≤ gF
   rw [gFunction]; norm_num
 
 lemma g_function_noneg (i : G.I) (σ : G.mixedS) (a : G.SS i) : 0 ≤ gFunction i σ a := by
-  have h1: 0 ≤ σ i a:= (σ i).2.1 a
+  have h1: 0 ≤ σ i a:= (σ i).property.1 a
   linarith [sigma_le_g_function i σ a]
 
 --variable (sigma : G.mixedS ) (i : G.I) (a : G.SS i)
 
 lemma one_le_sum_g (i : G.I) (σ : G.mixedS) : 1 ≤ ∑ b : G.SS i, gFunction i σ b := by
   calc
-  _ = ∑ b : G.SS i, σ i b := Eq.symm (σ i).2.2
+  _ = ∑ b : G.SS i, σ i b := Eq.symm (σ i).property.2
   _ ≤ _ := Finset.sum_le_sum (by norm_num [sigma_le_g_function i σ])
 
 
@@ -425,7 +425,7 @@ lemma cg : Continuous fun a => gFunction (G:=G) i a s := by
       ext σ; rfl
     rw [<-hfg]
     apply Continuous.comp
-    · have hgg : g =  (fun a => a s) ∘ (fun a => a.1)  := rfl
+    · have hgg : g =  (fun a => a s) ∘ (fun a => a.val)  := rfl
       rw [hgg]
       apply Continuous.comp
       · apply continuous_apply
@@ -511,8 +511,8 @@ theorem ExistsNashEq : ∃ σ : G.mixedS , mixedNashEquilibrium σ := by {
              ≤ ∑ s : G.SS i, y s * G.mixedG i (update σ i (stdSimplex.pure t)) := by
         apply Finset.sum_le_sum
         intro s _
-        exact mul_le_mul_of_nonneg_left (ht s) ((y).2.1 s)
-      have h2 : ∑ s : G.SS i, y s  = 1 := (y).2.2
+        exact mul_le_mul_of_nonneg_left (ht s) ((y).property.1 s)
+      have h2 : ∑ s : G.SS i, y s  = 1 := (y).property.2
       rw [← Finset.sum_mul, h2] at this
       simpa only [one_mul] using this
     obtain ⟨t, ht⟩ := h1
@@ -526,7 +526,7 @@ theorem ExistsNashEq : ∃ σ : G.mixedS , mixedNashEquilibrium σ := by {
       have h2 : 1 ≠ ∑ b : G.SS i, gFunction i σ b := by
         intro h2
         replace h2 : ∑ b : G.SS i, σ i b  = ∑ b : G.SS i,   gFunction  i σ b := by
-          exact (σ i).2.2.trans h2
+          exact (σ i).property.2.trans h2
         unfold gFunction at h2
         replace h2 : ∑ s : G.SS i, max 0 (mixedG i (update σ i (stdSimplex.pure s)) - mixedG i σ)
             = 0 := by

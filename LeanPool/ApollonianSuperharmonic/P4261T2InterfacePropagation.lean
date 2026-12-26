@@ -26,7 +26,7 @@ namespace ApollonianSuperharmonic
 
 theorem P4261T2InterfacePropagation
     (D C : BandCircle) (T T' : ProtoTile) (h h' : PartialOdometer)
-    (hh : TileOdometer C.1.1 T h) (hh' : TileOdometer C.1.1 T' h')
+    (hh : TileOdometer C.val.val T h) (hh' : TileOdometer C.val.val T' h')
     (pkg : P4261T2LiteralInterface D C T T' h h')
     (hcompat : ∀ (U V : ProtoTile) (g k : PartialOdometer),
       (U, g) ∈ pkg.tiles.zip pkg.functions →
@@ -67,8 +67,8 @@ theorem P4261T2InterfacePropagation
     exact hab.trans hbc⟩
   let : Std.Refl rel := ⟨fun _ => rfl⟩
   have hpair := List.isChain_iff_pairwise.mp hchain
-  have hd := PositiveCurvatureTileOdometerDomain C.1.1 T h C.2 hh
-  have hd' := PositiveCurvatureTileOdometerDomain C.1.1 T' h' C.2 hh'
+  have hd := PositiveCurvatureTileOdometerDomain C.val.val T h C.property hh
+  have hd' := PositiveCurvatureTileOdometerDomain C.val.val T' h' C.property hh'
   cases heq : pkg.path with
   | nil =>
       have hl := pkg.length

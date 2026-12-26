@@ -193,10 +193,7 @@ theorem exists_rank_common_right_admissible_row_value (m n s N M : ℕ)
               (newIndex j).val + 1 = (newIndex k).val) := by
             intro hadj
             rcases hadj with hreverse | hforward
-            · have hjk : j < k := by
-                by_contra hn
-                have hh := hComparison.old_order.monotone (le_of_not_gt hn)
-                exact (not_le_of_gt hcover.lt) hh
+            · have hjk := hComparison.old_order.lt_iff_lt.mp hcover.lt
               have hh := hComparison.new_order hjk
               have hh' : (newIndex j).val < (newIndex k).val := hh
               omega
@@ -224,10 +221,7 @@ theorem exists_rank_common_right_admissible_row_value (m n s N M : ℕ)
               (oldIndex j).val + 1 = (oldIndex k).val) := by
             intro hadj
             rcases hadj with hreverse | hforward
-            · have hjk : j < k := by
-                by_contra hn
-                have hh := hComparison.new_order.monotone (le_of_not_gt hn)
-                exact (not_le_of_gt hcover.lt) hh
+            · have hjk := hComparison.new_order.lt_iff_lt.mp hcover.lt
               have hh := hComparison.old_order hjk
               have hh' : (oldIndex j).val < (oldIndex k).val := hh
               omega

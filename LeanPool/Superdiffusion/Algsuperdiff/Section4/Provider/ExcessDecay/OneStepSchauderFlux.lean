@@ -62,7 +62,7 @@ theorem laplacian_radialTest_apply {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ
   rw [laplacian_radial hφ x (x + r • (ξ : 𝔼))]
   have hnorm : ‖(x + r • (ξ : 𝔼)) - x‖ = r := by
     rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hr,
-      mem_sphere_zero_iff_norm.mp ξ.2, mul_one]
+      mem_sphere_zero_iff_norm.mp ξ.property, mul_one]
   rw [hnorm]
 
 /-- **The un-normalized spherical integral is the measure times the normalized average.**

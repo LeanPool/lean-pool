@@ -31,7 +31,7 @@ variable {normalized physical : SixPointConfiguration}
 def ballUnionAt (packing : SixPointPacking normalized) (physical : SixPointConfiguration)
     (scale : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   finiteBallUnion packing.support
-    (fun i ↦ physical i.1.1 i.1.2) (fun i ↦ scale * packing.radius i)
+    (fun i ↦ physical i.val.1 i.val.2) (fun i ↦ scale * packing.radius i)
 
 /-- The physical radii sum is the scale times the normalized radii sum. -/
 theorem sum_radiusAt (packing : SixPointPacking normalized) (scale : ℝ) :
@@ -49,13 +49,13 @@ theorem isOpen_ballUnionAt (packing : SixPointPacking normalized)
 theorem ediam_ballUnionAt_le (packing : SixPointPacking normalized)
     (physical : SixPointConfiguration) {scale : ℝ} (hscale : 0 ≤ scale)
     (hdistance : ∀ i j : packing.support,
-      dist (physical i.1.1 i.1.2) (physical j.1.1 j.1.2) =
-        scale * dist (normalized i.1.1 i.1.2) (normalized j.1.1 j.1.2)) :
+      dist (physical i.val.1 i.val.2) (physical j.val.1 j.val.2) =
+        scale * dist (normalized i.val.1 i.val.2) (normalized j.val.1 j.val.2)) :
     Metric.ediam (packing.ballUnionAt physical scale) ≤
       ENNReal.ofReal (scale * packing.virtualDiameter) := by
   let maximum := packing.support.attach.sup' packing.support_nonempty.attach fun i ↦
     packing.support.attach.sup' packing.support_nonempty.attach fun j ↦
-      dist (physical i.1.1 i.1.2) (physical j.1.1 j.1.2) +
+      dist (physical i.val.1 i.val.2) (physical j.val.1 j.val.2) +
         scale * packing.radius i + scale * packing.radius j
   have hmaximum : maximum ≤ scale * packing.virtualDiameter := by
     dsimp only [maximum]
@@ -65,9 +65,9 @@ theorem ediam_ballUnionAt_le (packing : SixPointPacking normalized)
     intro j hj
     rw [hdistance i j]
     calc
-      scale * dist (normalized i.1.1 i.1.2) (normalized j.1.1 j.1.2) +
+      scale * dist (normalized i.val.1 i.val.2) (normalized j.val.1 j.val.2) +
             scale * packing.radius i + scale * packing.radius j =
-          scale * (dist (normalized i.1.1 i.1.2) (normalized j.1.1 j.1.2) +
+          scale * (dist (normalized i.val.1 i.val.2) (normalized j.val.1 j.val.2) +
             packing.radius i + packing.radius j) := by ring
       _ ≤ scale * packing.virtualDiameter :=
         mul_le_mul_of_nonneg_left (packing.pair_le_virtualDiameter i j) hscale
@@ -78,17 +78,17 @@ theorem ediam_ballUnionAt_le (packing : SixPointPacking normalized)
 theorem disjoint_ballAt (packing : SixPointPacking normalized)
     (physical : SixPointConfiguration) {scale : ℝ} (hscale : 0 ≤ scale)
     (hdistance : ∀ i j : packing.support,
-      dist (physical i.1.1 i.1.2) (physical j.1.1 j.1.2) =
-        scale * dist (normalized i.1.1 i.1.2) (normalized j.1.1 j.1.2))
-    (i j : packing.support) (hij : i ≠ j) (hcolor : i.1.1 = j.1.1) :
-    Disjoint (Metric.ball (physical i.1.1 i.1.2) (scale * packing.radius i))
-      (Metric.ball (physical j.1.1 j.1.2) (scale * packing.radius j)) := by
+      dist (physical i.val.1 i.val.2) (physical j.val.1 j.val.2) =
+        scale * dist (normalized i.val.1 i.val.2) (normalized j.val.1 j.val.2))
+    (i j : packing.support) (hij : i ≠ j) (hcolor : i.val.1 = j.val.1) :
+    Disjoint (Metric.ball (physical i.val.1 i.val.2) (scale * packing.radius i))
+      (Metric.ball (physical j.val.1 j.val.2) (scale * packing.radius j)) := by
   apply Metric.ball_disjoint_ball
   rw [hdistance i j]
   calc
     scale * (packing.radius i : ℝ) + scale * packing.radius j =
         scale * ((packing.radius i : ℝ) + packing.radius j) := by ring
-    _ ≤ scale * dist (normalized i.1.1 i.1.2) (normalized j.1.1 j.1.2) :=
+    _ ≤ scale * dist (normalized i.val.1 i.val.2) (normalized j.val.1 j.val.2) :=
       mul_le_mul_of_nonneg_left (packing.same_color_disjoint i j hij hcolor) hscale
 
 end SixPointPacking

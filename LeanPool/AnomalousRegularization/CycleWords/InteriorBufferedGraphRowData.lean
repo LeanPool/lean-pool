@@ -295,7 +295,7 @@ theorem wordChain_capped_successor_l2_duhamel (hD : 2 ≤ D)
     (κ : Fin (N + 1) → ι → ℕ) (K : ℕ) (d : Fin N → ℕ)
     (hd : ∀ j, (letters j).order = d j) (hreserve : (K + ∑ j, d j) ≤ J)
     (hc : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (X0 : Vec 2) (δ : ℝ)
     (hm : ∀ j x u o (k : Fin ((letters j).edge x u o).length), ∀ wd X z,
       Measurable (fun t => (((letters j).edge x u o).get k).coeff wd t X z))

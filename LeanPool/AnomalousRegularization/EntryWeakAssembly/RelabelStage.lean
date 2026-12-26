@@ -74,11 +74,11 @@ theorem weakStoredTotal_passage_linear (P : ProvParams) (Mn : WeakMenu) (J Din H
       (Fintype.card (CompIn G.comps) : ℝ) * Fintype.card (WeakStoredWords Mn.N Mn.R) *
         (Mn.N + 2) * weakStoredEddyWeight D Mn.N J Mn.η0 G.level := by
   have hnonneg := weakStoredTotal_nonneg G Mn.N J Mn.η0
-  have hpow (h : Fin H) : weakStoredTotal G Mn.N J Mn.η0 ^ (h.1 + 1) ≤
+  have hpow (h : Fin H) : weakStoredTotal G Mn.N J Mn.η0 ^ (h.val + 1) ≤
       weakStoredTotal G Mn.N J Mn.η0 := by
     rw [pow_succ]
     exact mul_le_of_le_one_left hnonneg (pow_le_one₀ hnonneg hsmall)
-  have hh : (∑ h : Fin H, weakStoredTotal G Mn.N J Mn.η0 ^ (h.1 + 1)) ≤
+  have hh : (∑ h : Fin H, weakStoredTotal G Mn.N J Mn.η0 ^ (h.val + 1)) ≤
       ∑ _h : Fin H, weakStoredTotal G Mn.N J Mn.η0 := Finset.sum_le_sum (fun h _ => hpow h)
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hh
   refine (weakStoredTotal_passage_le P Mn J Din H rW G G' hp ht ht' hN hJ heps hpath).trans ?_
@@ -150,7 +150,7 @@ theorem weakEncoding_mass (N J : ℕ) (η : ℝ) (rootM rootR : ℕ → ℝ)
     (G Gw : GenStage D ScalarH Dm b j₀) (ι : CompIn G.comps ≃ CompIn Gw.comps)
     (he : IsWeakEncoding N J η rootM rootR G Gw ι)
     (law : BirthLaw) (hm : law.rootMass = rootM) (v : CompIn G.comps) :
-    Gw.mass law (ι v) = weakMass D N J η v.1 := by
+    Gw.mass law (ι v) = weakMass D N J η v.val := by
   unfold GenStage.mass compMass
   rw [he.2.1 v, List.map_nil, List.prod_nil, mul_one, hm]
   exact (he.2.2.1 v).1
@@ -159,7 +159,7 @@ theorem weakEncoding_readoutWeight (N J : ℕ) (η : ℝ) (rootM rootR : ℕ →
     (G Gw : GenStage D ScalarH Dm b j₀) (ι : CompIn G.comps ≃ CompIn Gw.comps)
     (he : IsWeakEncoding N J η rootM rootR G Gw ι)
     (law : BirthLaw) (hr : law.rootReadout = rootR) (v : CompIn G.comps) :
-    Gw.readoutWeight law (ι v) = weakReadoutWeight D η v.1 := by
+    Gw.readoutWeight law (ι v) = weakReadoutWeight D η v.val := by
   unfold GenStage.readoutWeight compReadout
   rw [he.2.1 v, List.map_nil, List.prod_nil, mul_one, hr]
   exact (he.2.2.1 v).2

@@ -91,9 +91,9 @@ theorem isMeanPresentation_of_flux (I : Set ℝ) (kset : Finset ℤ) (ϖ : ℤ �
     (Cc : ℤ → ℕ → ℕ → LiftCoeff ι h) (chart label : ℤ → ℝ → Vec 2 → Vec 2) (s₀ s₁ : ℤ → ℝ)
     (Lb : ℤ → ℕ → ℕ → MeanCoeff ι h)
     (AD : ∀ d : Finset.Icc 2 (N + D), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (N + D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (hsupp : ∀ k ∈ kset, ∀ t ∈ I, ϖ k t ≠ 0 → c⁻¹ * t ∈ Set.Icc (s₀ k) (s₁ k))
@@ -141,7 +141,7 @@ theorem isMeanPresentation_of_flux (I : Set ℝ) (kset : Finset ℤ) (ϖ : ℤ �
     intro k hk
     by_cases hϖ : ϖ k t = 0
     · refine ⟨?_, fun k' => ?_⟩
-      · simp only [hϖ, zero_smul, fderiv_fun_const, Pi.zero_apply, zero_apply,
+      · simp only [hϖ, zero_smul, fderiv_fun_const, zero_apply,
           Finset.sum_const_zero]
       · simp only [hϖ, zero_smul]
         exact differentiableAt_const _
@@ -335,9 +335,9 @@ def IsActualMeans {ι : Type*} [Fintype ι] {h : ι → Type*}
     (chart label : ℤ → ℝ → Vec 2 → Vec 2) (s₀ s₁ : ℤ → ℝ)
     (Lb : ℤ → ℕ → ℕ → MeanCoeff ι h) (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (AD : ∀ d : Finset.Icc 2 (N + D), ℝ → Vec 2 →
-            PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+            PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (N + D)), ℝ → Vec 2 →
-            (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+            (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
               (PiLp 2 (fun _ : Fin 2 => h v))) : Prop :=
         -- (1) the Eulerian presentation of the glued mean of every grade
         (∀ r, r ≤ H → IsMeanPresentation (Set.Icc T₀ T₁) (N + D) r AD CE Jm
@@ -373,7 +373,7 @@ def IsActualMeans {ι : Type*} [Fintype ι] {h : ι → Type*}
           ∀ (d : Finset.Icc 2 (N + D)) (j : ℕ), j ≤ Kt → ∀ t ∈ Set.Icc T₀ T₁, ∀ x,
             ‖coefficientDerivativeArray (CE r v u d t) j x‖ ≤
               C * M * (∑ k ∈ kset, |ϖ k t|) *
-                ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1))
+                ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val))
 
 /-- **The actual means, with explicit letters.** The letters are `adLetter` (built on scalar
 letters `Lsc` of the diagonal chart-frame means) and `ceLetter`. -/
@@ -591,9 +591,9 @@ theorem actual_means (N D H Kt : ℕ) (hD : 2 ≤ D) (Cχ : ℕ → ℝ) :
             (∀ v, Lb k 0 n d α s X k₀ v v = Ls k n d α s X k₀ • ContinuousLinearMap.id ℝ (h v)) ∧
             (∀ v u, v ≠ u → Lb k 0 n d α s X k₀ v u = 0)) →
       ∃ (AD : ∀ d : Finset.Icc 2 (N + D), ℝ → Vec 2 →
-            PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+            PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
         (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (N + D)), ℝ → Vec 2 →
-            (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+            (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
               (PiLp 2 (fun _ : Fin 2 => h v))),
         -- (1) the Eulerian presentation of the glued mean of every grade
         (∀ r, r ≤ H → IsMeanPresentation (Set.Icc T₀ T₁) (N + D) r AD CE Jm
@@ -629,7 +629,7 @@ theorem actual_means (N D H Kt : ℕ) (hD : 2 ≤ D) (Cχ : ℕ → ℝ) :
           ∀ (d : Finset.Icc 2 (N + D)) (j : ℕ), j ≤ Kt → ∀ t ∈ Set.Icc T₀ T₁, ∀ x,
             ‖coefficientDerivativeArray (CE r v u d t) j x‖ ≤
               C * M * (∑ k ∈ kset, |ϖ k t|) *
-                ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1)) := by
+                ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val)) := by
   obtain ⟨C, hC, hex⟩ := actual_means_explicit N D H Kt hD Cχ
   refine ⟨C, hC, ?_⟩
   intro ι _ h _ _ _ _ kset ϖ T₀ T₁ c ρ εc lam Rχ Q Cc chart label s₀ s₁ Lb Ls Jm hKt hc hρ hεc

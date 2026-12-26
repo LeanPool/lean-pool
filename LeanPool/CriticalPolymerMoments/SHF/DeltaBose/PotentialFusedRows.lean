@@ -168,10 +168,10 @@ theorem lintegral_fusedShiftedPotential_row_le {ι : Type*} [Fintype ι]
 theorem ofReal_incomingKernel_eq_prod {n : ℕ} (β : CollisionPair n) {t : ℝ}
     (ht : 0 < t) (w : FusedConfiguration β) (x : Configuration n) :
     ENNReal.ofReal (incomingKernel β t w x) =
-      (ENNReal.ofReal (heatKernel t (w.1 - x β.1.1)) *
-        ENNReal.ofReal (heatKernel t (w.1 - x β.1.2))) *
+      (ENNReal.ofReal (heatKernel t (w.1 - x β.val.1)) *
+        ENNReal.ofReal (heatKernel t (w.1 - x β.val.2))) *
         ∏ i : Spectator β,
-          ENNReal.ofReal (heatKernel t (w.2 i - x i.1)) := by
+          ENNReal.ofReal (heatKernel t (w.2 i - x i.val)) := by
   rw [incomingKernel_eq_prod]
   rw [ENNReal.ofReal_mul (mul_nonneg (Critical2DKPZ.heatKernel_pos ht _).le
     (Critical2DKPZ.heatKernel_pos ht _).le)]
@@ -180,19 +180,19 @@ theorem ofReal_incomingKernel_eq_prod {n : ℕ} (β : CollisionPair n) {t : ℝ}
 
 /-- The first member of the colliding pair is mapped to the fused position. -/
 @[simp] theorem collisionEmbedding_pair_left {n : ℕ} (α : CollisionPair n)
-    (z : FusedConfiguration α) : (collisionEmbedding α z) α.1.1 = z.1 := by
+    (z : FusedConfiguration α) : (collisionEmbedding α z) α.val.1 = z.1 := by
   simp [collisionEmbedding]
 
 /-- The second member of the colliding pair is mapped to the fused position. -/
 @[simp] theorem collisionEmbedding_pair_right {n : ℕ} (α : CollisionPair n)
-    (z : FusedConfiguration α) : (collisionEmbedding α z) α.1.2 = z.1 := by
+    (z : FusedConfiguration α) : (collisionEmbedding α z) α.val.2 = z.1 := by
   simp [collisionEmbedding]
 
 /-- The collision embedding preserves each spectator position. -/
 @[simp] theorem collisionEmbedding_spectator_apply {n : ℕ} (α : CollisionPair n)
     (z : FusedConfiguration α) (i : Spectator α) :
-    (collisionEmbedding α z) i.1 = z.2 i := by
-  simp [collisionEmbedding, i.2.1, i.2.2]
+    (collisionEmbedding α z) i.val = z.2 i := by
+  simp [collisionEmbedding, i.property.1, i.property.2]
 
 /-- The heat potential of a displacement is unchanged when its endpoints are exchanged. -/
 theorem heatPotential_sub_swap (x y : Plane) :
@@ -276,45 +276,45 @@ theorem lintegral_swappingPotential_row_of_spectatorPair {n : ℕ}
     (α β : CollisionPair n) {t : ℝ} (ht : 0 < t)
     (z : FusedConfiguration α) (i j : Spectator β) (hij : i ≠ j)
     (hweight : ∀ w : FusedConfiguration β,
-      heatPotential ((collisionEmbedding β w) α.1.1 -
-        (collisionEmbedding β w) α.1.2) = heatPotential (w.2 i - w.2 j)) :
+      heatPotential ((collisionEmbedding β w) α.val.1 -
+        (collisionEmbedding β w) α.val.2) = heatPotential (w.2 i - w.2 j)) :
     (∫⁻ w : FusedConfiguration β,
       ENNReal.ofReal (swappingKernel α β t z w) *
-        heatPotential ((collisionEmbedding β w) α.1.1 -
-          (collisionEmbedding β w) α.1.2)) ≤
+        heatPotential ((collisionEmbedding β w) α.val.1 -
+          (collisionEmbedding β w) α.val.2)) ≤
       heatPotentialRowBound t * ENNReal.ofReal (heatKernel (2 * t)
-        ((collisionEmbedding α z) β.1.2 - (collisionEmbedding α z) β.1.1)) := by
+        ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1)) := by
   let x := collisionEmbedding α z
   have hswap (w : FusedConfiguration β) :
       swappingKernel α β t z w = incomingKernel β t w x := by
     simp [swappingKernel, incomingKernel, x]
   have he (w : FusedConfiguration β) :
       ENNReal.ofReal (swappingKernel α β t z w) *
-        heatPotential ((collisionEmbedding β w) α.1.1 -
-          (collisionEmbedding β w) α.1.2) =
-      (ENNReal.ofReal (heatKernel t (w.1 - x β.1.1)) *
-        ENNReal.ofReal (heatKernel t (w.1 - x β.1.2))) *
+        heatPotential ((collisionEmbedding β w) α.val.1 -
+          (collisionEmbedding β w) α.val.2) =
+      (ENNReal.ofReal (heatKernel t (w.1 - x β.val.1)) *
+        ENNReal.ofReal (heatKernel t (w.1 - x β.val.2))) *
         ((∏ k : Spectator β,
-          ENNReal.ofReal (heatKernel t (w.2 k - x k.1))) *
+          ENNReal.ofReal (heatKernel t (w.2 k - x k.val))) *
           heatPotential (w.2 i - w.2 j)) := by
     rw [hswap, ofReal_incomingKernel_eq_prod β ht w x, hweight]
     ac_rfl
   calc (∫⁻ w : FusedConfiguration β,
         ENNReal.ofReal (swappingKernel α β t z w) *
-          heatPotential ((collisionEmbedding β w) α.1.1 -
-            (collisionEmbedding β w) α.1.2))
+          heatPotential ((collisionEmbedding β w) α.val.1 -
+            (collisionEmbedding β w) α.val.2))
       = ∫⁻ w : FusedConfiguration β,
-          (ENNReal.ofReal (heatKernel t (w.1 - x β.1.1)) *
-            ENNReal.ofReal (heatKernel t (w.1 - x β.1.2))) *
+          (ENNReal.ofReal (heatKernel t (w.1 - x β.val.1)) *
+            ENNReal.ofReal (heatKernel t (w.1 - x β.val.2))) *
             ((∏ k : Spectator β,
-              ENNReal.ofReal (heatKernel t (w.2 k - x k.1))) *
+              ENNReal.ofReal (heatKernel t (w.2 k - x k.val))) *
               heatPotential (w.2 i - w.2 j)) := by
                 apply lintegral_congr
                 exact he
     _ ≤ heatPotentialRowBound t * ENNReal.ofReal (heatKernel (2 * t)
-          (x β.1.2 - x β.1.1)) := by
-            exact lintegral_fusedPairPotential_row_le ht (x β.1.1) (x β.1.2)
-              (fun k : Spectator β => x k.1) i j hij
+          (x β.val.2 - x β.val.1)) := by
+            exact lintegral_fusedPairPotential_row_le ht (x β.val.1) (x β.val.2)
+              (fun k : Spectator β => x k.val) i j hij
 
 /-- A swapping row with its potential weight expressed between a beta spectator
 and the merged center. -/
@@ -322,68 +322,68 @@ theorem lintegral_swappingPotential_row_of_centerSpectator {n : ℕ}
     (α β : CollisionPair n) {t : ℝ} (ht : 0 < t)
     (z : FusedConfiguration α) (i : Spectator β)
     (hweight : ∀ w : FusedConfiguration β,
-      heatPotential ((collisionEmbedding β w) α.1.1 -
-        (collisionEmbedding β w) α.1.2) = heatPotential (w.2 i - w.1)) :
+      heatPotential ((collisionEmbedding β w) α.val.1 -
+        (collisionEmbedding β w) α.val.2) = heatPotential (w.2 i - w.1)) :
     (∫⁻ w : FusedConfiguration β,
       ENNReal.ofReal (swappingKernel α β t z w) *
-        heatPotential ((collisionEmbedding β w) α.1.1 -
-          (collisionEmbedding β w) α.1.2)) ≤
+        heatPotential ((collisionEmbedding β w) α.val.1 -
+          (collisionEmbedding β w) α.val.2)) ≤
       heatPotentialRowBound t * ENNReal.ofReal (heatKernel (2 * t)
-        ((collisionEmbedding α z) β.1.2 - (collisionEmbedding α z) β.1.1)) := by
+        ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1)) := by
   let x := collisionEmbedding α z
   have hswap (w : FusedConfiguration β) :
       swappingKernel α β t z w = incomingKernel β t w x := by
     simp [swappingKernel, incomingKernel, x]
   have he (w : FusedConfiguration β) :
       ENNReal.ofReal (swappingKernel α β t z w) *
-        heatPotential ((collisionEmbedding β w) α.1.1 -
-          (collisionEmbedding β w) α.1.2) =
-      (ENNReal.ofReal (heatKernel t (w.1 - x β.1.1)) *
-        ENNReal.ofReal (heatKernel t (w.1 - x β.1.2))) *
+        heatPotential ((collisionEmbedding β w) α.val.1 -
+          (collisionEmbedding β w) α.val.2) =
+      (ENNReal.ofReal (heatKernel t (w.1 - x β.val.1)) *
+        ENNReal.ofReal (heatKernel t (w.1 - x β.val.2))) *
         ((∏ k : Spectator β,
-          ENNReal.ofReal (heatKernel t (w.2 k - x k.1))) *
+          ENNReal.ofReal (heatKernel t (w.2 k - x k.val))) *
           heatPotential (w.2 i - w.1)) := by
     rw [hswap, ofReal_incomingKernel_eq_prod β ht w x, hweight]
     ac_rfl
   calc (∫⁻ w : FusedConfiguration β,
         ENNReal.ofReal (swappingKernel α β t z w) *
-          heatPotential ((collisionEmbedding β w) α.1.1 -
-            (collisionEmbedding β w) α.1.2))
+          heatPotential ((collisionEmbedding β w) α.val.1 -
+            (collisionEmbedding β w) α.val.2))
       = ∫⁻ w : FusedConfiguration β,
-          (ENNReal.ofReal (heatKernel t (w.1 - x β.1.1)) *
-            ENNReal.ofReal (heatKernel t (w.1 - x β.1.2))) *
+          (ENNReal.ofReal (heatKernel t (w.1 - x β.val.1)) *
+            ENNReal.ofReal (heatKernel t (w.1 - x β.val.2))) *
             ((∏ k : Spectator β,
-              ENNReal.ofReal (heatKernel t (w.2 k - x k.1))) *
+              ENNReal.ofReal (heatKernel t (w.2 k - x k.val))) *
               heatPotential (w.2 i - w.1)) := by
                 apply lintegral_congr
                 exact he
     _ ≤ heatPotentialRowBound t * ENNReal.ofReal (heatKernel (2 * t)
-          (x β.1.2 - x β.1.1)) := by
-            exact lintegral_fusedShiftedPotential_row_le ht (x β.1.1) (x β.1.2)
-              (fun k : Spectator β => x k.1) i
+          (x β.val.2 - x β.val.1)) := by
+            exact lintegral_fusedShiftedPotential_row_le ht (x β.val.1) (x β.val.2)
+              (fun k : Spectator β => x k.val) i
 
 /-- The potential row bound for disjoint collision pairs. -/
 theorem lintegral_swappingPotential_row_disjoint {n : ℕ}
     (α β : CollisionPair n) {t : ℝ} (ht : 0 < t)
     (z : FusedConfiguration α)
-    (h11 : α.1.1 ≠ β.1.1) (h12 : α.1.1 ≠ β.1.2)
-    (h21 : α.1.2 ≠ β.1.1) (h22 : α.1.2 ≠ β.1.2) :
+    (h11 : α.val.1 ≠ β.val.1) (h12 : α.val.1 ≠ β.val.2)
+    (h21 : α.val.2 ≠ β.val.1) (h22 : α.val.2 ≠ β.val.2) :
     (∫⁻ w : FusedConfiguration β,
       ENNReal.ofReal (swappingKernel α β t z w) *
-        heatPotential ((collisionEmbedding β w) α.1.1 -
-          (collisionEmbedding β w) α.1.2)) ≤
+        heatPotential ((collisionEmbedding β w) α.val.1 -
+          (collisionEmbedding β w) α.val.2)) ≤
       heatPotentialRowBound t * ENNReal.ofReal (heatKernel (2 * t)
-        ((collisionEmbedding α z) β.1.2 - (collisionEmbedding α z) β.1.1)) := by
-  let i : Spectator β := ⟨α.1.1, ⟨h11, h12⟩⟩
-  let j : Spectator β := ⟨α.1.2, ⟨h21, h22⟩⟩
+        ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1)) := by
+  let i : Spectator β := ⟨α.val.1, ⟨h11, h12⟩⟩
+  let j : Spectator β := ⟨α.val.2, ⟨h21, h22⟩⟩
   have hij : i ≠ j := by
     intro he
     have hv := congrArg Subtype.val he
-    exact (ne_of_lt α.2) hv
+    exact (ne_of_lt α.property) hv
   apply lintegral_swappingPotential_row_of_spectatorPair α β ht z i j hij
   intro w
-  change heatPotential ((collisionEmbedding β w) i.1 -
-      (collisionEmbedding β w) j.1) = heatPotential (w.2 i - w.2 j)
+  change heatPotential ((collisionEmbedding β w) i.val -
+      (collisionEmbedding β w) j.val) = heatPotential (w.2 i - w.2 j)
   rw [collisionEmbedding_spectator_apply, collisionEmbedding_spectator_apply]
 
 /-- The potential-weighted swapping row bound for every distinct pair of
@@ -393,76 +393,76 @@ theorem lintegral_swappingPotential_row_le {n : ℕ}
     (z : FusedConfiguration α) :
     (∫⁻ w : FusedConfiguration β,
       ENNReal.ofReal (swappingKernel α β t z w) *
-        heatPotential ((collisionEmbedding β w) α.1.1 -
-          (collisionEmbedding β w) α.1.2)) ≤
+        heatPotential ((collisionEmbedding β w) α.val.1 -
+          (collisionEmbedding β w) α.val.2)) ≤
       heatPotentialRowBound t * ENNReal.ofReal (heatKernel (2 * t)
-        ((collisionEmbedding α z) β.1.2 - (collisionEmbedding α z) β.1.1)) := by
-  by_cases h11 : α.1.1 = β.1.1
-  · have h12 : α.1.1 ≠ β.1.2 := by
+        ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1)) := by
+  by_cases h11 : α.val.1 = β.val.1
+  · have h12 : α.val.1 ≠ β.val.2 := by
       intro h
-      have hα := α.2
-      have hβ := β.2
+      have hα := α.property
+      have hβ := β.property
       omega
-    have h21 : α.1.2 ≠ β.1.1 := by
+    have h21 : α.val.2 ≠ β.val.1 := by
       intro h
-      have hα := α.2
-      have hβ := β.2
+      have hα := α.property
+      have hβ := β.property
       omega
-    have h22 : α.1.2 ≠ β.1.2 := by
+    have h22 : α.val.2 ≠ β.val.2 := by
       intro h
       apply hne
       apply Subtype.ext
       exact Prod.ext h11 h
-    let i : Spectator β := ⟨α.1.2, ⟨h21, h22⟩⟩
+    let i : Spectator β := ⟨α.val.2, ⟨h21, h22⟩⟩
     apply lintegral_swappingPotential_row_of_centerSpectator α β ht z i
     intro w
-    have hfirst : (collisionEmbedding β w) α.1.1 = w.1 := by
+    have hfirst : (collisionEmbedding β w) α.val.1 = w.1 := by
       rw [h11, collisionEmbedding_pair_left]
-    have hsecond : (collisionEmbedding β w) α.1.2 = w.2 i := by
-      rw [show α.1.2 = i.1 by rfl, collisionEmbedding_spectator_apply]
+    have hsecond : (collisionEmbedding β w) α.val.2 = w.2 i := by
+      rw [show α.val.2 = i.val by rfl, collisionEmbedding_spectator_apply]
     rw [hfirst, hsecond]
     exact heatPotential_sub_swap _ _
-  · by_cases h12 : α.1.1 = β.1.2
-    · have h21 : α.1.2 ≠ β.1.1 := by
+  · by_cases h12 : α.val.1 = β.val.2
+    · have h21 : α.val.2 ≠ β.val.1 := by
         intro h
-        have hα := α.2
-        have hβ := β.2
+        have hα := α.property
+        have hβ := β.property
         omega
-      have h22 : α.1.2 ≠ β.1.2 := by
+      have h22 : α.val.2 ≠ β.val.2 := by
         intro h
-        have hα := α.2
+        have hα := α.property
         omega
-      let i : Spectator β := ⟨α.1.2, ⟨h21, h22⟩⟩
+      let i : Spectator β := ⟨α.val.2, ⟨h21, h22⟩⟩
       apply lintegral_swappingPotential_row_of_centerSpectator α β ht z i
       intro w
-      have hfirst : (collisionEmbedding β w) α.1.1 = w.1 := by
+      have hfirst : (collisionEmbedding β w) α.val.1 = w.1 := by
         rw [h12, collisionEmbedding_pair_right]
-      have hsecond : (collisionEmbedding β w) α.1.2 = w.2 i := by
-        rw [show α.1.2 = i.1 by rfl, collisionEmbedding_spectator_apply]
+      have hsecond : (collisionEmbedding β w) α.val.2 = w.2 i := by
+        rw [show α.val.2 = i.val by rfl, collisionEmbedding_spectator_apply]
       rw [hfirst, hsecond]
       exact heatPotential_sub_swap _ _
-    · by_cases h21 : α.1.2 = β.1.1
-      · have h12' : α.1.1 ≠ β.1.2 := h12
-        let i : Spectator β := ⟨α.1.1, ⟨h11, h12'⟩⟩
+    · by_cases h21 : α.val.2 = β.val.1
+      · have h12' : α.val.1 ≠ β.val.2 := h12
+        let i : Spectator β := ⟨α.val.1, ⟨h11, h12'⟩⟩
         apply lintegral_swappingPotential_row_of_centerSpectator α β ht z i
         intro w
-        have hfirst : (collisionEmbedding β w) α.1.1 = w.2 i := by
-          rw [show α.1.1 = i.1 by rfl, collisionEmbedding_spectator_apply]
-        have hsecond : (collisionEmbedding β w) α.1.2 = w.1 := by
+        have hfirst : (collisionEmbedding β w) α.val.1 = w.2 i := by
+          rw [show α.val.1 = i.val by rfl, collisionEmbedding_spectator_apply]
+        have hsecond : (collisionEmbedding β w) α.val.2 = w.1 := by
           rw [h21, collisionEmbedding_pair_left]
         rw [hfirst, hsecond]
-      · by_cases h22 : α.1.2 = β.1.2
-        · have h12' : α.1.1 ≠ β.1.2 := by
+      · by_cases h22 : α.val.2 = β.val.2
+        · have h12' : α.val.1 ≠ β.val.2 := by
             intro h
-            have hα := α.2
+            have hα := α.property
             omega
-          have h21' : α.1.1 ≠ β.1.1 := h11
-          let i : Spectator β := ⟨α.1.1, ⟨h21', h12'⟩⟩
+          have h21' : α.val.1 ≠ β.val.1 := h11
+          let i : Spectator β := ⟨α.val.1, ⟨h21', h12'⟩⟩
           apply lintegral_swappingPotential_row_of_centerSpectator α β ht z i
           intro w
-          have hfirst : (collisionEmbedding β w) α.1.1 = w.2 i := by
-            rw [show α.1.1 = i.1 by rfl, collisionEmbedding_spectator_apply]
-          have hsecond : (collisionEmbedding β w) α.1.2 = w.1 := by
+          have hfirst : (collisionEmbedding β w) α.val.1 = w.2 i := by
+            rw [show α.val.1 = i.val by rfl, collisionEmbedding_spectator_apply]
+          have hsecond : (collisionEmbedding β w) α.val.2 = w.1 := by
             rw [h22, collisionEmbedding_pair_right]
           rw [hfirst, hsecond]
         · exact lintegral_swappingPotential_row_disjoint α β ht z h11 h12 h21 h22
@@ -472,106 +472,106 @@ the fused input space. -/
 theorem heatPotential_swappingWeight_ne_top_ae {n : ℕ}
     (α β : CollisionPair n) (hne : α ≠ β) :
     ∀ᵐ w : FusedConfiguration β,
-      heatPotential ((collisionEmbedding β w) α.1.1 -
-        (collisionEmbedding β w) α.1.2) ≠ ⊤ := by
-  by_cases h11 : α.1.1 = β.1.1
-  · have h12 : α.1.1 ≠ β.1.2 := by
+      heatPotential ((collisionEmbedding β w) α.val.1 -
+        (collisionEmbedding β w) α.val.2) ≠ ⊤ := by
+  by_cases h11 : α.val.1 = β.val.1
+  · have h12 : α.val.1 ≠ β.val.2 := by
       intro h
-      have hα := α.2
-      have hβ := β.2
+      have hα := α.property
+      have hβ := β.property
       omega
-    have h21 : α.1.2 ≠ β.1.1 := by
+    have h21 : α.val.2 ≠ β.val.1 := by
       intro h
-      have hα := α.2
-      have hβ := β.2
+      have hα := α.property
+      have hβ := β.property
       omega
-    have h22 : α.1.2 ≠ β.1.2 := by
+    have h22 : α.val.2 ≠ β.val.2 := by
       intro h
       apply hne
       apply Subtype.ext
       exact Prod.ext h11 h
-    let i : Spectator β := ⟨α.1.2, ⟨h21, h22⟩⟩
+    let i : Spectator β := ⟨α.val.2, ⟨h21, h22⟩⟩
     have hweight (w : FusedConfiguration β) :
-        heatPotential ((collisionEmbedding β w) α.1.1 -
-          (collisionEmbedding β w) α.1.2) = heatPotential (w.2 i - w.1) := by
-      have hfirst : (collisionEmbedding β w) α.1.1 = w.1 := by
+        heatPotential ((collisionEmbedding β w) α.val.1 -
+          (collisionEmbedding β w) α.val.2) = heatPotential (w.2 i - w.1) := by
+      have hfirst : (collisionEmbedding β w) α.val.1 = w.1 := by
         rw [h11, collisionEmbedding_pair_left]
-      have hsecond : (collisionEmbedding β w) α.1.2 = w.2 i := by
-        rw [show α.1.2 = i.1 by rfl, collisionEmbedding_spectator_apply]
+      have hsecond : (collisionEmbedding β w) α.val.2 = w.2 i := by
+        rw [show α.val.2 = i.val by rfl, collisionEmbedding_spectator_apply]
       rw [hfirst, hsecond]
       exact heatPotential_sub_swap _ _
     have ha := (quasiMeasurePreserving_fused_centerDiff i).ae heatPotential_ne_top_ae
     filter_upwards [ha] with w hw
     rw [hweight]
     exact hw
-  · by_cases h12 : α.1.1 = β.1.2
-    · have h21 : α.1.2 ≠ β.1.1 := by
+  · by_cases h12 : α.val.1 = β.val.2
+    · have h21 : α.val.2 ≠ β.val.1 := by
         intro h
-        have hα := α.2
-        have hβ := β.2
+        have hα := α.property
+        have hβ := β.property
         omega
-      have h22 : α.1.2 ≠ β.1.2 := by
+      have h22 : α.val.2 ≠ β.val.2 := by
         intro h
-        have hα := α.2
+        have hα := α.property
         omega
-      let i : Spectator β := ⟨α.1.2, ⟨h21, h22⟩⟩
+      let i : Spectator β := ⟨α.val.2, ⟨h21, h22⟩⟩
       have hweight (w : FusedConfiguration β) :
-          heatPotential ((collisionEmbedding β w) α.1.1 -
-            (collisionEmbedding β w) α.1.2) = heatPotential (w.2 i - w.1) := by
-        have hfirst : (collisionEmbedding β w) α.1.1 = w.1 := by
+          heatPotential ((collisionEmbedding β w) α.val.1 -
+            (collisionEmbedding β w) α.val.2) = heatPotential (w.2 i - w.1) := by
+        have hfirst : (collisionEmbedding β w) α.val.1 = w.1 := by
           rw [h12, collisionEmbedding_pair_right]
-        have hsecond : (collisionEmbedding β w) α.1.2 = w.2 i := by
-          rw [show α.1.2 = i.1 by rfl, collisionEmbedding_spectator_apply]
+        have hsecond : (collisionEmbedding β w) α.val.2 = w.2 i := by
+          rw [show α.val.2 = i.val by rfl, collisionEmbedding_spectator_apply]
         rw [hfirst, hsecond]
         exact heatPotential_sub_swap _ _
       have ha := (quasiMeasurePreserving_fused_centerDiff i).ae heatPotential_ne_top_ae
       filter_upwards [ha] with w hw
       rw [hweight]
       exact hw
-    · by_cases h21 : α.1.2 = β.1.1
-      · let i : Spectator β := ⟨α.1.1, ⟨h11, h12⟩⟩
+    · by_cases h21 : α.val.2 = β.val.1
+      · let i : Spectator β := ⟨α.val.1, ⟨h11, h12⟩⟩
         have hweight (w : FusedConfiguration β) :
-            heatPotential ((collisionEmbedding β w) α.1.1 -
-              (collisionEmbedding β w) α.1.2) = heatPotential (w.2 i - w.1) := by
-          have hfirst : (collisionEmbedding β w) α.1.1 = w.2 i := by
-            rw [show α.1.1 = i.1 by rfl, collisionEmbedding_spectator_apply]
-          have hsecond : (collisionEmbedding β w) α.1.2 = w.1 := by
+            heatPotential ((collisionEmbedding β w) α.val.1 -
+              (collisionEmbedding β w) α.val.2) = heatPotential (w.2 i - w.1) := by
+          have hfirst : (collisionEmbedding β w) α.val.1 = w.2 i := by
+            rw [show α.val.1 = i.val by rfl, collisionEmbedding_spectator_apply]
+          have hsecond : (collisionEmbedding β w) α.val.2 = w.1 := by
             rw [h21, collisionEmbedding_pair_left]
           rw [hfirst, hsecond]
         have ha := (quasiMeasurePreserving_fused_centerDiff i).ae heatPotential_ne_top_ae
         filter_upwards [ha] with w hw
         rw [hweight]
         exact hw
-      · by_cases h22 : α.1.2 = β.1.2
-        · have h12' : α.1.1 ≠ β.1.2 := by
+      · by_cases h22 : α.val.2 = β.val.2
+        · have h12' : α.val.1 ≠ β.val.2 := by
             intro h
-            have hα := α.2
+            have hα := α.property
             omega
-          let i : Spectator β := ⟨α.1.1, ⟨h11, h12'⟩⟩
+          let i : Spectator β := ⟨α.val.1, ⟨h11, h12'⟩⟩
           have hweight (w : FusedConfiguration β) :
-              heatPotential ((collisionEmbedding β w) α.1.1 -
-                (collisionEmbedding β w) α.1.2) = heatPotential (w.2 i - w.1) := by
-            have hfirst : (collisionEmbedding β w) α.1.1 = w.2 i := by
-              rw [show α.1.1 = i.1 by rfl, collisionEmbedding_spectator_apply]
-            have hsecond : (collisionEmbedding β w) α.1.2 = w.1 := by
+              heatPotential ((collisionEmbedding β w) α.val.1 -
+                (collisionEmbedding β w) α.val.2) = heatPotential (w.2 i - w.1) := by
+            have hfirst : (collisionEmbedding β w) α.val.1 = w.2 i := by
+              rw [show α.val.1 = i.val by rfl, collisionEmbedding_spectator_apply]
+            have hsecond : (collisionEmbedding β w) α.val.2 = w.1 := by
               rw [h22, collisionEmbedding_pair_right]
             rw [hfirst, hsecond]
           have ha := (quasiMeasurePreserving_fused_centerDiff i).ae heatPotential_ne_top_ae
           filter_upwards [ha] with w hw
           rw [hweight]
           exact hw
-        · let i : Spectator β := ⟨α.1.1, ⟨h11, h12⟩⟩
-          let j : Spectator β := ⟨α.1.2, ⟨h21, h22⟩⟩
+        · let i : Spectator β := ⟨α.val.1, ⟨h11, h12⟩⟩
+          let j : Spectator β := ⟨α.val.2, ⟨h21, h22⟩⟩
           have hweight (w : FusedConfiguration β) :
-              heatPotential ((collisionEmbedding β w) α.1.1 -
-                (collisionEmbedding β w) α.1.2) = heatPotential (w.2 i - w.2 j) := by
-            change heatPotential ((collisionEmbedding β w) i.1 -
-                (collisionEmbedding β w) j.1) = heatPotential (w.2 i - w.2 j)
+              heatPotential ((collisionEmbedding β w) α.val.1 -
+                (collisionEmbedding β w) α.val.2) = heatPotential (w.2 i - w.2 j) := by
+            change heatPotential ((collisionEmbedding β w) i.val -
+                (collisionEmbedding β w) j.val) = heatPotential (w.2 i - w.2 j)
             rw [collisionEmbedding_spectator_apply, collisionEmbedding_spectator_apply]
           have hij : i ≠ j := by
             intro he
             have hv := congrArg Subtype.val he
-            exact (ne_of_lt α.2) hv
+            exact (ne_of_lt α.property) hv
           have ha := (quasiMeasurePreserving_fused_spectatorDiff i j hij).ae
             heatPotential_ne_top_ae
           filter_upwards [ha] with w hw

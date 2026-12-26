@@ -694,7 +694,7 @@ theorem AmbientLiftCoefficientData.congr_on_window
     have hej : (fun t => l (d m α (Set.projIcc a b hab t) X z v u)) =
         fun t => l (c m α (Set.projIcc a b hab t) X z v u) := by
       funext t
-      exact congrArg l (heq m hm α v u _ (Set.projIcc a b hab t).2 X z)
+      exact congrArg l (heq m hm α v u _ (Set.projIcc a b hab t).property X z)
     rw [hej]
     exact data.measurable m hm α v u l X z
 end

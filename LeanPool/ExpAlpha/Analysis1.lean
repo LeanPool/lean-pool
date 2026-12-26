@@ -100,7 +100,7 @@ theorem self_pow_growth (δ : ℝ) (hδ : 0 < δ) :
   have h2b : (1 + 1 / (k : ℝ)) ^ k ≤ Real.exp (1 / (k : ℝ)) ^ k :=
     pow_le_pow_left₀ (by positivity) h2a k
   have h2c : Real.exp (1 / (k : ℝ)) ^ k = Real.exp 1 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     field_simp
   have h2d : Real.exp 1 ≤ 3 := by

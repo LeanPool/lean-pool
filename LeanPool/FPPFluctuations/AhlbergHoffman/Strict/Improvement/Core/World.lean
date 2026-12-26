@@ -87,12 +87,12 @@ noncomputable def copyDirection (g : RoadGeometry f) {Λ : Type} (c : RoadCopy �
 
 /-- Translation of a parametrized walk by a lattice vector; the nominal clock is unchanged. -/
 noncomputable def translateWalk (p : ParametrizedWalk) (z : ℤ × ℤ) : ParametrizedWalk :=
-  ⟨((fun i => p.1.1 i + z), p.1.2),
-    (fun i => (Bridge.shiftIso z).map_rel_iff.mpr (p.2.1 i)), p.2.2⟩
+  ⟨((fun i => p.val.1 i + z), p.val.2),
+    (fun i => (Bridge.shiftIso z).map_rel_iff.mpr (p.property.1 i)), p.property.2⟩
 
 /-- The midpoint of an edge, in microscopic coordinates. -/
 noncomputable def edgeMidpoint (e : Edge) : Plane :=
-  Sym2.lift ⟨fun a b => midpoint ℝ (toPlane a) (toPlane b), fun _ _ => midpoint_comm _ _⟩ e.1
+  Sym2.lift ⟨fun a b => midpoint ℝ (toPlane a) (toPlane b), fun _ _ => midpoint_comm _ _⟩ e.val
 
 /-- The strip of a nominal line `{z/n + t d}` (Part V, Section 3.2): edges whose scaled midpoint is
 within `r + K_lat/n` of the line

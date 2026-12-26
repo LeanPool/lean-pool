@@ -73,7 +73,7 @@ theorem Case.childCoefficient (hcommon : WeakPassageCommonOK plan) (x : Case pla
     (hck : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ ((x.c.stage (x.i - 1)).level + 1) k t ≠ 0)
     (y : Vec 2) (d : ℕ) (I : DerivativeWord2 (d - 1)) :
     let m := (x.c.stage (x.i - 1)).level
-    let s := (x.witness.e v u γ).1
+    let s := (x.witness.e v u γ).val
     fluxCoeff (s.fluxOp x.length (x.witness.Cc s) x.witness.Cc0 k t
         ((⟨m - 1, [p], y, []⟩ : RealChain).appendChild x.c.D k t ((x.c.D.eps m)⁻¹ • y)))
         d I 0 =
@@ -84,7 +84,7 @@ theorem Case.childCoefficient (hcommon : WeakPassageCommonOK plan) (x : Case pla
   let G := x.c.stage x.i
   let G' := x.c.stage (x.i - 1)
   let m := G'.level
-  let s := (x.witness.e v u γ).1
+  let s := (x.witness.e v u γ).val
   have hlev : G.level = x.i := (cd_stage_inv x.c x.i x.lower x.upper).1
   have hpw := (x.c.construction.2.2 x.i x.lower x.upper).1
   have hG' : G'.level = x.i - 1 := by
@@ -212,8 +212,8 @@ theorem Case.pathRegular (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     split_ifs at hγ₀ with hvu hd
     · rw [List.mem_singleton] at hγ₀
       subst γ₀
-      have hdD : d.1 ≤ x.cap := (Finset.mem_Icc.mp d.2).2
-      have hg := H.goodDat_path π ⟨u, hvu.2⟩ τ hτ d.1 α j
+      have hdD : d.val ≤ x.cap := (Finset.mem_Icc.mp d.property).2
+      have hg := H.goodDat_path π ⟨u, hvu.2⟩ τ hτ d.val α j
       simp only [pathDat, stageDat, hdD, ite_true] at hg
       have hr := hg.1.of_le (m := ((x.cap + 2 : ℕ) : WithTop ℕ∞)) (WithTop.coe_le_coe.mpr (by
         exact_mod_cast
@@ -362,7 +362,7 @@ theorem Case.scalarSequence (x : Case plan R) (k : ℤ) (hk : Odd k)
       (x.c.D.eps ((x.c.stage x.i).level - 1)) (fun _ _ _ => [])
   let Cc := x.witness.Cc0 k (nativeChain (x.c.stage x.i).level k)
   have hch : IsAdmissibleChain x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k
-      (nativeChain (x.c.stage x.i).level k) := (x.native k hk hj).2
+      (nativeChain (x.c.stage x.i).level k) := (x.native k hk hj).property
   have hL : IsLiftSequence Q R.sX R.sZ
       (x.c.D.slotStart (x.c.stage x.i).level k / x.c.D.cellScaleSq (x.c.stage x.i).level)
       ((((k : ℝ) + 61 / 48) * ocTau x.c.D.α x.c.D.q x.c.D.Λ (x.c.stage x.i).level) /
@@ -461,7 +461,7 @@ theorem Case.sourceFiniteOrder (hcommon : WeakPassageCommonOK plan) (x : Case pl
   classical
   let ctx := x.native k hk hj
   have hc : IsAdmissibleChain x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k
-      (nativeChain (x.c.stage x.i).level k) ∧ Odd k := ⟨ctx.2, hk⟩
+      (nativeChain (x.c.stage x.i).level k) ∧ Odd k := ⟨ctx.property, hk⟩
   have heps : x.c.D.eps ((x.c.stage x.i).level - 1) = x.length := by
     rw [(cd_stage_inv x.c x.i x.lower x.upper).1]
   have hlevel := (cd_stage_inv x.c x.i x.lower x.upper).1
@@ -476,7 +476,7 @@ theorem Case.sourceFiniteOrder (hcommon : WeakPassageCommonOK plan) (x : Case pl
     have hπ : x.originalPath πc = π := by cases π; rfl
     have hl := x.pathSequenceOn πc k hk ctx w n
     dsimp only [Case.pathCoefficients] at hl
-    rw [hπ, heps, show ctx.1 = nativeChain (x.c.stage x.i).level k from rfl,
+    rw [hπ, heps, show ctx.val = nativeChain (x.c.stage x.i).level k from rfl,
       x.nativeLadder_univ k hk hj] at hl
     have hseq : IsLiftSequence (x.pathData πc k hk ctx) R.sX R.sZ (x.left k) (x.right k)
         A.Nw h Cc := by
@@ -485,7 +485,7 @@ theorem Case.sourceFiniteOrder (hcommon : WeakPassageCommonOK plan) (x : Case pl
         using h
     have heQ : x.pathData πc k hk ctx = restrictData x.c.order_ge Q := by
       have he := familyLiftData_recap (hN := weakStage_maxOrder_le x.c x.i x.lower x.upper)
-        (𝒮 := (x.c.stage x.i).exports) x.c.order_ge π ⟨k, hk⟩ ctx k ctx.1
+        (𝒮 := (x.c.stage x.i).exports) x.c.order_ge π ⟨k, hk⟩ ctx k ctx.val
         (x.c.D.eps ((x.c.stage x.i).level - 1))
       simp only [Case.pathData, Case.native, heps, ctx, Q] at he ⊢
       with_unfolding_all exact he
@@ -526,20 +526,20 @@ theorem Case.sourceConstZero (hcommon : WeakPassageCommonOK plan) (x : Case plan
   classical
   let ctx := x.native k hk hj
   have hc : IsAdmissibleChain x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k
-      (nativeChain (x.c.stage x.i).level k) ∧ Odd k := ⟨ctx.2, hk⟩
+      (nativeChain (x.c.stage x.i).level k) ∧ Odd k := ⟨ctx.property, hk⟩
   have H := x.pathSetting hcommon k hk hj hX hZ
   have heps : x.c.D.eps ((x.c.stage x.i).level - 1) = x.length := by
     rw [(cd_stage_inv x.c x.i x.lower x.upper).1]
   have hlevel := (cd_stage_inv x.c x.i x.lower x.upper).1
   cases s with
   | inherited w h π n =>
-    let Q := familyLiftData x.c.D (x.c.stage x.i).level k ctx.1 x.length
+    let Q := familyLiftData x.c.D (x.c.stage x.i).level k ctx.val x.length
       (pathEdges (x.c.stage x.i) π ⟨k, hk⟩ ctx)
-    let Cc := x.witness.Cc (.inherited w h π n) k ctx.1
-    have hl := x.witness.lifts (.inherited w h π n) k ctx.1 hc
+    let Cc := x.witness.Cc (.inherited w h π n) k ctx.val
+    have hl := x.witness.lifts (.inherited w h π n) k ctx.val hc
     dsimp only [WeakSource.IsLiftFamily] at hl
     rw [heps] at hl
-    have hΩ : ladderOmega x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k ctx.1 x.length =
+    have hΩ : ladderOmega x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k ctx.val x.length =
         Set.univ := x.nativeLadder_univ k hk hj
     rw [hΩ] at hl
     have hseq : IsLiftSequenceOn Set.univ Q R.sX R.sZ (x.left k) (x.right k) A.Nw h Cc := by
@@ -627,21 +627,21 @@ theorem Case.nativeZeroMean (hcommon : WeakPassageCommonOK plan) (x : Case plan 
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (τ : ℝ) (hτ : τ ∈ Icc (x.left k) (x.right k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) (a τ)) (n : ℕ) (X : Vec 2) (j : Fin 2)
-    (v : CompIn (x.c.stage x.i).comps) (ℓ : ScalarH v.1.root →L[ℝ] ℝ) :
+    (v : CompIn (x.c.stage x.i).comps) (ℓ : ScalarH v.val.root →L[ℝ] ℝ) :
     ℓ (fieldCellMean (fun z => liftFluxX (x.nativeData k hk hj)
         (x.input.CcR x.i k) a 0 n τ X z j) v) =
       fieldCellMean (fun z => liftFluxX (x.scalarData k)
         (x.witness.Cc0 k (nativeChain (x.c.stage x.i).level k))
-        (hlScal (hs := fun v : CompIn (x.c.stage x.i).comps => ScalarH v.1.root) ℓ a) 0 n τ X z j)
+        (hlScal (hs := fun v : CompIn (x.c.stage x.i).comps => ScalarH v.val.root) ℓ a) 0 n τ X z j)
           0 := by
   classical
   let Q : LiftOperatorData (CompIn (x.c.stage x.i).comps)
-      (fun v => ScalarH v.1.root) x.cap := x.nativeData k hk hj
+      (fun v => ScalarH v.val.root) x.cap := x.nativeData k hk hj
   let Q0 := x.scalarData k
   let C0 := x.witness.Cc0 k (nativeChain (x.c.stage x.i).level k)
-  let hs := fun v : CompIn (x.c.stage x.i).comps => ScalarH v.1.root
+  let hs := fun v : CompIn (x.c.stage x.i).comps => ScalarH v.val.root
   have H := x.pathSetting hcommon k hk hj hX hZ
   have hseq := x.nativeSequence k hk hj
   have hseq0 := x.scalarSequence k hk hj
@@ -776,26 +776,26 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 theorem Case.dimFluxNative (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (v u : CompIn (x.c.stage (x.i - 1)).comps)
     (γ : (x.c.stage (x.i - 1)).fam.Γ v u) (p : OddSlot) (t : ℝ)
-    (hcp : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (x.c.stage (x.i - 1)).level p.1 t ≠ 0)
+    (hcp : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (x.c.stage (x.i - 1)).level p.val t ≠ 0)
     (y : Vec 2) (d : ℕ) (hd : 2 ≤ d) (I : DerivativeWord2 (d - 1)) :
     let G := x.c.stage x.i
     let G' := x.c.stage (x.i - 1)
-    let s := (x.witness.e v u γ).1
+    let s := (x.witness.e v u γ).val
     G'.fam.dimFlux (x.c.D.kap G'.level) (x.c.D.eps G'.level)
       (x.c.D.eps (G'.level - 1)) p (G'.actual p) v u γ d I t y
       ((x.c.D.eps G'.level)⁻¹ • y) =
     s.lam G.level A.η₀ • ∑ k ∈ activeSlots x.c.D
       (by have := (Comparison.weakPassageInstance_base x.c).1; omega) G'.level t,
-      ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (G'.level + 1) k.1 t •
+      ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (G'.level + 1) k.val t •
         transportedCoeff (fun h => chartInvJacobian
-          (labelChange x.c.D G'.level p.1 k.1 t) (y + h)) s.degree
+          (labelChange x.c.D G'.level p.val k.val t) (y + h)) s.degree
           (fun e J => fluxCoeff (s.fluxOp x.length (x.witness.Cc s) x.witness.Cc0
-            k.1 t (nativeChain G.level k.1)) e J
-              (labelChange x.c.D G'.level p.1 k.1 t y)) (d - 1) I 0 := by
+            k.val t (nativeChain G.level k.val)) e J
+              (labelChange x.c.D G'.level p.val k.val t y)) (d - 1) I 0 := by
   classical
   let G := x.c.stage x.i
   let G' := x.c.stage (x.i - 1)
-  let s := (x.witness.e v u γ).1
+  let s := (x.witness.e v u γ).val
   let F := s.fluxOp x.length (x.witness.Cc s) x.witness.Cc0
   have hlevel : G.level = x.i := (cd_stage_inv x.c x.i x.lower x.upper).1
   have hpw := (x.c.construction.2.2 x.i x.lower x.upper).1
@@ -813,35 +813,35 @@ theorem Case.dimFluxNative (hcommon : WeakPassageCommonOK plan) (x : Case plan R
     (EntryWeakProofs.weakData_kap_pos x.c.D hΛ hζ hband G'.level).ne'
   have heps : x.c.D.eps ((x.c.stage x.i).level - 1) = x.length := by rw [hlevel]
   have htp := mem_ocPulseWindow_of_ocCutoff_ne_zero (Construction.Stream.ocTau_pos hΛ) hcp
-  have hlv : transferAt x.c.D G.level p.1 = transferAt x.c.D (G'.level + 1) p.1 := by rw [hL]
+  have hlv : transferAt x.c.D G.level p.val = transferAt x.c.D (G'.level + 1) p.val := by rw [hL]
   have he := dim_transferAt x.c.D hΛ hκ htp (s.lam G.level A.η₀) s.degree F
-    (⟨G'.level - 1, [p.1], y, []⟩ : RealChain) ((x.c.D.eps G'.level)⁻¹ • y) d I
+    (⟨G'.level - 1, [p.val], y, []⟩ : RealChain) ((x.c.D.eps G'.level)⁻¹ • y) d I
   simp only [ChartedFamily.dimFlux, ChartedFamily.slowFlux]
   rw [x.witness.flux v u γ p (G'.actual p) d I t _ _ hd, smul_inv_smul₀ hεc,
     hnat.2.2.1 p, ite_eq_left (isAdmissibleChain_nativeChain_recenter hm hj p y),
     heps, hlv, nativeChain_recenter, he]
   refine congrArg (fun z => s.lam G.level A.η₀ • z) (Finset.sum_congr rfl fun k hk => ?_)
-  have hck : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (G'.level + 1) k.1 t ≠ 0 := by
+  have hck : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (G'.level + 1) k.val t ≠ 0 := by
     simpa [activeSlots] using hk
-  have hsp := x.transferPulse hcommon p.1 p.2 k.1 t hcp hck
+  have hsp := x.transferPulse hcommon p.val p.property k.val t hcp hck
   have htav := mem_availInterval_of_ocCutoff x.c.D hΛ hck (Mtop := x.c.M + A.Jw)
-  have hsav := slotAnchor_mem_availInterval x.c.D (x.c.M + A.Jw) (G'.level + 1) k.1
-  have hco : (fun e J => fluxCoeff (F k.1 t
-        ((⟨G'.level - 1, [p.1], y, []⟩ : RealChain).appendChild x.c.D k.1 t
+  have hsav := slotAnchor_mem_availInterval x.c.D (x.c.M + A.Jw) (G'.level + 1) k.val
+  have hco : (fun e J => fluxCoeff (F k.val t
+        ((⟨G'.level - 1, [p.val], y, []⟩ : RealChain).appendChild x.c.D k.val t
           ((x.c.D.eps G'.level)⁻¹ • y))) e J 0) =
-      fun e J => fluxCoeff (F k.1 t (nativeChain G.level k.1)) e J
-        (labelChange x.c.D G'.level p.1 k.1 t y) := by
+      fun e J => fluxCoeff (F k.val t (nativeChain G.level k.val)) e J
+        (labelChange x.c.D G'.level p.val k.val t y) := by
     funext e J
-    exact x.childCoefficient hcommon v u γ p.1 p.2 k.1 k.2 t hcp hck y e J
-  rw [tc_slot_jacobian hζ hm hε p.1 k.1 t y
+    exact x.childCoefficient hcommon v u γ p.val p.property k.val k.property t hcp hck y e J
+  rw [tc_slot_jacobian hζ hm hε p.val k.val t y
     (fun w hw => hsp w (uIcc_subset_availInterval x.c.D (x.c.M + A.Jw)
-      (G'.level + 1) k.1 htav hsav hw)), hco]
+      (G'.level + 1) k.val htav hsav hw)), hco]
 
 /-- The finer native operator glued in physical space for the actual source of an edge. -/
 abbrev Case.sourceEuler (x : Case plan R)
     {v u : CompIn (x.c.stage (x.i - 1)).comps}
     (γ : (x.c.stage (x.i - 1)).fam.Γ v u) (t : ℝ) :=
-  let s := (x.witness.e v u γ).1
+  let s := (x.witness.e v u γ).val
   gluedFluxOp x.c.D (x.c.stage x.i).level
     (fun k => s.fluxOp x.length (x.witness.Cc s) x.witness.Cc0 k t
       (nativeChain (x.c.stage x.i).level k)) t
@@ -851,11 +851,11 @@ theorem Case.pieceFlux (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (v u : CompIn (x.c.stage (x.i - 1)).comps)
     (γ : (x.c.stage (x.i - 1)).fam.Γ v u) (p : OddSlot) (t : ℝ)
-    (hcp : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (x.c.stage (x.i - 1)).level p.1 t ≠ 0)
-    (Dc : ℕ) (f : Vec 2 → ScalarH u.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (hcp : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (x.c.stage (x.i - 1)).level p.val t ≠ 0)
+    (Dc : ℕ) (f : Vec 2 → ScalarH u.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (y : Vec 2) (j : Fin 2) :
     let G' := x.c.stage (x.i - 1)
-    let s := (x.witness.e v u γ).1
+    let s := (x.witness.e v u γ).val
     ∑ d ∈ Finset.Icc 2 Dc, ∑ α : DerivativeWord2 (d - 1),
       transportedCoeff (chartInvJacobian ⇑((G'.fam.piece p).material t).symm)
         (G'.fam.identity v u γ).maxOrder
@@ -872,7 +872,7 @@ theorem Case.pieceFlux (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
   dsimp only
   let G := x.c.stage x.i
   let G' := x.c.stage (x.i - 1)
-  let s := (x.witness.e v u γ).1
+  let s := (x.witness.e v u γ).val
   let L := fun k => s.fluxOp x.length (x.witness.Cc s) x.witness.Cc0
     k t (nativeChain G.level k)
   have hlevel : G.level = x.i := (cd_stage_inv x.c x.i x.lower x.upper).1
@@ -881,7 +881,7 @@ theorem Case.pieceFlux (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
   have hL : G.level = G'.level + 1 := by rw [hlevel, hG']; have := x.lower; omega
   have hnat : G'.IsNatural (x.c.M + A.Jw) := hpw.2.2.2.2.1
   have hmax : (G'.fam.identity v u γ).maxOrder = s.degree := by
-    change _ = (x.witness.e v u γ).1.degree
+    change _ = (x.witness.e v u γ).val.degree
     rw [x.witness_edge v u]
     exact cd_maxOrder_eq_degree x.c x.i x.lower x.upper v u γ
   have hsrc : x.sourceEuler γ t = gluedFluxOp x.c.D (G'.level + 1) L t := by
@@ -892,26 +892,26 @@ theorem Case.pieceFlux (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
   have hcell := EntryWeakProofs.weakData_cellScaleSq_pos x.c.D hΛ hζ hband G.level
   have hstart := x.startFloor hcommon
   have hj : x.c.j₀ ≤ G.level := by rw [hlevel]; have := x.lower; omega
-  have hs : s.Valid A.Nw A.Rw x.incomingOrder := (x.witness.e v u γ).2.1
+  have hs : s.Valid A.Nw A.Rw x.incomingOrder := (x.witness.e v u γ).property.1
   have hfo : ∀ k ∈ activeSlots x.c.D hΛ G'.level t,
       ∀ g : Vec 2 → ℝ, ContDiff ℝ (⊤ : ℕ∞) g →
-        L k.1 g (x.c.D.flowOf G'.level (x.c.D.slotAnchor (G'.level + 1) k.1) y t) =
+        L k.val g (x.c.D.flowOf G'.level (x.c.D.slotAnchor (G'.level + 1) k.val) y t) =
         ∑ d ∈ Finset.Icc 1 s.degree, ∑ I : DerivativeWord2 (d - 1),
           orderedDerivative I g (x.c.D.flowOf G'.level
-            (x.c.D.slotAnchor (G'.level + 1) k.1) y t) •
-          fluxCoeff (L k.1) d I (x.c.D.flowOf G'.level
-            (x.c.D.slotAnchor (G'.level + 1) k.1) y t) := by
+            (x.c.D.slotAnchor (G'.level + 1) k.val) y t) •
+          fluxCoeff (L k.val) d I (x.c.D.flowOf G'.level
+            (x.c.D.slotAnchor (G'.level + 1) k.val) y t) := by
     intro k hk g hg
-    have hck : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (G'.level + 1) k.1 t ≠ 0 := by
+    have hck : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (G'.level + 1) k.val t ≠ 0 := by
       simpa [activeSlots] using hk
     have htk := mem_ocPulseWindow_of_ocCutoff_ne_zero (Construction.Stream.ocTau_pos hΛ) hck
     rw [← hL] at htk
     have ht' := inv_mul_mem_liftWindowOf hcell htk
-    have hwin : (x.c.D.cellScaleSq G.level)⁻¹ * t ∈ Icc (x.left k.1) (x.right k.1) := by
+    have hwin : (x.c.D.cellScaleSq G.level)⁻¹ * t ∈ Icc (x.left k.val) (x.right k.val) := by
       simpa only [Case.left, Case.right, weakSlotLeft, weakSlotRight, liftWindowOf, hlevel] using
         ht'
-    exact x.sourceFiniteOrder hcommon hX hZ s hs k.1 k.2 hj t hwin _ g hg
-  have key := tc_piece_eulerian x.c.D hΛ G'.level p.1 t y (s.lam G.level A.η₀)
+    exact x.sourceFiniteOrder hcommon hX hZ s hs k.val k.property hj t hwin _ g hg
+  have key := tc_piece_eulerian x.c.D hΛ G'.level p.val t y (s.lam G.level A.η₀)
     s.degree L hfo (G'.fam.identity v u γ).map Dc
     (hf.of_le (WithTop.coe_le_coe.mpr le_top)) j
   rw [tc_material_symm hnat p t, hmax, hsrc]
@@ -928,13 +928,13 @@ theorem Case.sourceEulerExpansion (hcommon : WeakPassageCommonOK plan) (x : Case
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     {v u : CompIn (x.c.stage (x.i - 1)).comps}
     (γ : (x.c.stage (x.i - 1)).fam.Γ v u) (t : ℝ) (Dc : ℕ)
-    (hDc : (x.witness.e v u γ).1.degree ≤ Dc)
+    (hDc : (x.witness.e v u γ).val.degree ≤ Dc)
     (f : Vec 2 → ℝ) (hf : ContDiff ℝ (⊤ : ℕ∞) f) (y : Vec 2) (j : Fin 2) :
     x.sourceEuler γ t f y j =
       ∑ d ∈ Finset.Icc 2 Dc, ∑ I : DerivativeWord2 (d - 1),
         fluxCoeff (x.sourceEuler γ t) d I y j * orderedDerivative I f y := by
   let G := x.c.stage x.i
-  let s := (x.witness.e v u γ).1
+  let s := (x.witness.e v u γ).val
   let L := fun k => s.fluxOp x.length (x.witness.Cc s) x.witness.Cc0 k t
     (nativeChain G.level k)
   have hlevel : G.level = x.i := (cd_stage_inv x.c x.i x.lower x.upper).1
@@ -951,26 +951,26 @@ theorem Case.sourceEulerExpansion (hcommon : WeakPassageCommonOK plan) (x : Case
   rw [he]
   refine sml_glued_expansion x.c.D hΛ (G.level - 1) t y s.degree Dc hDc L ?_ hf j
   intro k hk g hg
-  have hck : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ G.level k.1 t ≠ 0 := by
-    have hck : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (G.level - 1 + 1) k.1 t ≠ 0 := by
+  have hck : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ G.level k.val t ≠ 0 := by
+    have hck : ocCutoff x.c.D.α x.c.D.q x.c.D.Λ (G.level - 1 + 1) k.val t ≠ 0 := by
       simpa [activeSlots] using hk
     simpa only [hlev] using hck
   have htk := mem_ocPulseWindow_of_ocCutoff_ne_zero (Construction.Stream.ocTau_pos hΛ) hck
   have ht' := inv_mul_mem_liftWindowOf hcell htk
-  have hwin : (x.c.D.cellScaleSq G.level)⁻¹ * t ∈ Icc (x.left k.1) (x.right k.1) := by
+  have hwin : (x.c.D.cellScaleSq G.level)⁻¹ * t ∈ Icc (x.left k.val) (x.right k.val) := by
     simpa only [Case.left, Case.right, weakSlotLeft, weakSlotRight, liftWindowOf, hlevel] using ht'
-  exact x.sourceFiniteOrderFromTwo hcommon hX hZ s (x.witness.e v u γ).2.1
-    k.1 k.2 hj t hwin _ g hg
+  exact x.sourceFiniteOrderFromTwo hcommon hX hZ s (x.witness.e v u γ).property.1
+    k.val k.property hj t hwin _ g hg
 
 /-- The physical stored edge contracts to the native glued source, at any finite order cap. -/
 theorem Case.edgePhysicalFlux (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (v u : CompIn (x.c.stage (x.i - 1)).comps)
     (γ : (x.c.stage (x.i - 1)).fam.Γ v u) (t : ℝ) (Dc : ℕ)
-    (f : Vec 2 → ScalarH u.1.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (f : Vec 2 → ScalarH u.val.root) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (y : Vec 2) (j : Fin 2) :
     let G' := x.c.stage (x.i - 1)
-    let s := (x.witness.e v u γ).1
+    let s := (x.witness.e v u γ).val
     ∑ d ∈ Finset.Icc 2 Dc, G'.physCoeff v u γ d t y
         (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j =
       (s.lam (x.c.stage x.i).level A.η₀ •
@@ -994,7 +994,7 @@ theorem Case.edgePhysicalFlux (hcommon : WeakPassageCommonOK plan) (x : Case pla
               (((G'.fam.piece p).material t).symm y)
               ((x.c.D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm y))
             (d - 1) I y j • (G'.fam.identity v u γ).map (orderedDerivative I f y)) =
-        G'.fam.weight p t • (((x.witness.e v u γ).1.lam (x.c.stage x.i).level A.η₀ •
+        G'.fam.weight p t • (((x.witness.e v u γ).val.lam (x.c.stage x.i).level A.η₀ •
           fluxOpApply Dc (x.sourceEuler γ t) (G'.fam.identity v u γ).map f y) j) := by
     intro p _
     rw [← Finset.smul_sum]

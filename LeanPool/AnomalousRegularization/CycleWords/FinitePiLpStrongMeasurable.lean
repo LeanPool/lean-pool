@@ -449,7 +449,7 @@ theorem continuousTorusSymbolPullback_add (μ : Measure X)
     with x h₁ h₂ h₃ h₄
   change (continuousTorusSymbolPullback μ q hq b + continuousTorusSymbolPullback μ q hq c) x =
     continuousTorusSymbolPullback μ q hq b x + continuousTorusSymbolPullback μ q hq c x at h₄
-  rw [h₁, h₄, h₂, h₃, ContinuousMap.add_apply]
+  rw [h₁, h₄, h₂, h₃, add_apply]
 
 theorem continuousTorusSymbolPullback_smul (μ : Measure X)
     (q : X → UnitAddTorus (Fin 2)) (hq : Measurable q)
@@ -462,7 +462,7 @@ theorem continuousTorusSymbolPullback_smul (μ : Measure X)
     with x h₁ h₂ h₃
   change (c • continuousTorusSymbolPullback μ q hq b) x =
     c • continuousTorusSymbolPullback μ q hq b x at h₃
-  rw [h₁, h₃, h₂, ContinuousMap.smul_apply]
+  rw [h₁, h₃, h₂, smul_apply]
 
 theorem continuousTorusSymbolPullback_norm_le (μ : Measure X)
     (q : X → UnitAddTorus (Fin 2)) (hq : Measurable q)
@@ -1046,7 +1046,7 @@ theorem finiteOperator_eq_basis_sum (b : Module.Basis ι ℝ H) (A : H →L[ℝ]
     have hcoord (j : ι) : b.coord j (b k) = if k = j then 1 else 0 := by
       change (b.repr (b k)) j = _
       rw [b.repr_self]
-      exact Finsupp.single_apply
+      simp [Finsupp.single_apply, eq_comm]
     simp [hcoord]
   exact ContinuousLinearMap.ext (fun x => congrArg (fun L : H →ₗ[ℝ] H => L x) he)
 

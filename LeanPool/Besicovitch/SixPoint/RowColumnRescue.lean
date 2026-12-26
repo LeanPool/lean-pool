@@ -648,7 +648,7 @@ private theorem redRootBlueTrianglePacking_virtualDiameter_le
       target := by
   let packing := redRootBlueTrianglePacking configuration hblueLeft hblueRight
   have hpair (i j : packing.support) :
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
         packing.radius i + packing.radius j ≤ target := by
     rcases i with ⟨⟨leftColor, leftLabel⟩, hleft⟩
     rcases j with ⟨⟨rightColor, rightLabel⟩, hright⟩
@@ -711,7 +711,7 @@ private theorem blueRootRedTrianglePacking_virtualDiameter_le
       target := by
   let packing := blueRootRedTrianglePacking configuration hredLeft hredRight
   have hpair (i j : packing.support) :
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
         packing.radius i + packing.radius j ≤ target := by
     rcases i with ⟨⟨leftColor, leftLabel⟩, hleft⟩
     rcases j with ⟨⟨rightColor, rightLabel⟩, hright⟩

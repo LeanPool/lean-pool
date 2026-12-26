@@ -159,13 +159,13 @@ theorem nonempty_linearEquiv_of_glue (hst : IsCoprime s t) (ℓPs : P →ₗ[Λ]
   have hs' : τPs ∘ₗ φs.symm.toLinearMap = φst.symm.toLinearMap ∘ₗ τMs := by
     ext x
     have := LinearMap.congr_fun hs (φs.symm x)
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.apply_symm_apply] at this
     simp [this]
   have ht' : τPt ∘ₗ φt.symm.toLinearMap = φst.symm.toLinearMap ∘ₗ τMt := by
     ext x
     have := LinearMap.congr_fun ht (φt.symm x)
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.apply_symm_apply] at this
     simp [this]
   obtain ⟨φ, hφs, hφt⟩ := exists_glue_linearMap hst ℓPs ℓPt ℓMs ℓMt ℓMst τMs τMt hMs hMt

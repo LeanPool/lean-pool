@@ -54,11 +54,11 @@ instance graphCoverQuiver {V : Type u} [Quiver.{u} V] (root : V) :
 def graphCoverProjection {V : Type u} [Quiver.{u} V] (root : V) :
     graphCoverVertex root ⥤q V where
   obj x := x.1
-  map e := e.1
+  map e := e.val
 
 lemma graphCoverStar_ext {V : Type u} [Quiver.{u} V] {root : V}
     {x z y : graphCoverVertex root} (hy : z = y)
-    {f : x ⟶ z} {e : x ⟶ y} (h : HEq f.1 e.1) :
+    {f : x ⟶ z} {e : x ⟶ y} (h : HEq f.val e.val) :
     (⟨z, f⟩ : Quiver.Star x) = ⟨y, e⟩ := by
   cases hy
   refine Sigma.ext rfl ?_
@@ -66,7 +66,7 @@ lemma graphCoverStar_ext {V : Type u} [Quiver.{u} V] {root : V}
 
 lemma graphCoverCostar_ext {V : Type u} [Quiver.{u} V] {root : V}
     {x z y : graphCoverVertex root} (hy : z = y)
-    {f : z ⟶ x} {e : y ⟶ x} (h : HEq f.1 e.1) :
+    {f : z ⟶ x} {e : y ⟶ x} (h : HEq f.val e.val) :
     (⟨z, f⟩ : Quiver.Costar x) = ⟨y, e⟩ := by
   cases hy
   refine Sigma.ext rfl ?_
@@ -83,14 +83,14 @@ def graphCoverStarEquiv {V : Type u} [Quiver.{u} V] (root : V)
   left_inv := by
     rintro ⟨y, e⟩
     have hy :
-        (⟨y.1, x.2 ≫ (Quiver.FreeGroupoid.of V).map e.1⟩ :
+        (⟨y.1, x.2 ≫ (Quiver.FreeGroupoid.of V).map e.val⟩ :
           graphCoverVertex root) = y := by
       apply Sigma.ext
       · rfl
       · exact heq_of_eq e.property
     let z : graphCoverVertex root :=
-      ⟨y.1, x.2 ≫ (Quiver.FreeGroupoid.of V).map e.1⟩
-    let f : x ⟶ z := ⟨e.1, rfl⟩
+      ⟨y.1, x.2 ≫ (Quiver.FreeGroupoid.of V).map e.val⟩
+    let f : x ⟶ z := ⟨e.val, rfl⟩
     change (⟨z, f⟩ : Quiver.Star x) = ⟨y, e⟩
     exact graphCoverStar_ext hy HEq.rfl
   right_inv := by
@@ -108,23 +108,23 @@ def graphCoverCostarEquiv {V : Type u} [Quiver.{u} V] (root : V)
   left_inv := by
     rintro ⟨y, e⟩
     have hpath :
-        x.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.1) = y.2 := by
+        x.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.val) = y.2 := by
       calc
-        x.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.1) =
-            (y.2 ≫ (Quiver.FreeGroupoid.of V).map e.1) ≫
-              Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.1) :=
-          congrArg (fun q => q ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.1))
+        x.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.val) =
+            (y.2 ≫ (Quiver.FreeGroupoid.of V).map e.val) ≫
+              Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.val) :=
+          congrArg (fun q => q ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.val))
             e.property.symm
         _ = y.2 := by simp [Category.assoc]
     have hy :
-        (⟨y.1, x.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.1)⟩ :
+        (⟨y.1, x.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.val)⟩ :
           graphCoverVertex root) = y := by
       apply Sigma.ext
       · rfl
       · exact heq_of_eq hpath
     let z : graphCoverVertex root :=
-      ⟨y.1, x.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.1)⟩
-    let f : z ⟶ x := ⟨e.1, by simp [z, Category.assoc]⟩
+      ⟨y.1, x.2 ≫ Groupoid.inv ((Quiver.FreeGroupoid.of V).map e.val)⟩
+    let f : z ⟶ x := ⟨e.val, by simp [z, Category.assoc]⟩
     change (⟨z, f⟩ : Quiver.Costar x) = ⟨y, e⟩
     exact graphCoverCostar_ext hy HEq.rfl
   right_inv := by

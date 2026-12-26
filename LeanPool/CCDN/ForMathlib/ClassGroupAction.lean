@@ -47,10 +47,10 @@ lemma classGroup_mulEquiv_mk0 {R S : Type*} [CommRing R] [CommRing S]
     [IsDedekindDomain R] [IsDedekindDomain S]
     (g : R ≃+* S) (I : (Ideal R)⁰) :
     ClassGroup.mulEquiv g (ClassGroup.mk0 I) =
-      ClassGroup.mk0 ⟨I.1.map g,
+      ClassGroup.mk0 ⟨I.val.map g,
         mem_nonZeroDivisors_iff_ne_zero.mpr <|
           (Ideal.map_eq_bot_iff_of_injective g.injective).not.mpr
-            (mem_nonZeroDivisors_iff_ne_zero.mp I.2)⟩ := by
+            (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩ := by
   exact ClassGroup.mulEquiv_mk0 g I
 
 /-- An involutive ring automorphism acts involutively on the class group. -/

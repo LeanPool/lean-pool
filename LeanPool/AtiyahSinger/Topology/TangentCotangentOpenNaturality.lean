@@ -64,10 +64,10 @@ theorem tangentCotangentKZeroEquiv_openEmbedding
   let := h.flatHomeomorph.isOpenEmbedding.locallyCompactSpace
   let I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
   let j : ContMDiffMap I I O M ∞ :=
-    ⟨fun x ↦ (f x : M), contMDiff_subtype_val.comp f.contMDiff⟩
+    ⟨fun x ↦ (f x : M), contMDiff_subtypeVal.comp f.contMDiff⟩
   have hDj (x : O) : mfderiv I I j x = mfderiv I I f x := by
     change mfderiv I I ((Subtype.val : U → M) ∘ f) x = _
-    rw [mfderiv_comp x ((contMDiff_subtype_val (n := ∞)).mdifferentiable (by simp) (f x))
+    rw [mfderiv_comp x ((contMDiff_subtypeVal (n := ∞)).mdifferentiable (by simp) (f x))
       (f.contMDiff.mdifferentiable (by simp) x), mfderiv_openSubtype_val]
     exact ContinuousLinearMap.id_comp _
   have hj : IsLocalDiffeomorph I I ∞ j :=

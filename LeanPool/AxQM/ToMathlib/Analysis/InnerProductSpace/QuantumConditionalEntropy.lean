@@ -176,7 +176,7 @@ theorem quantumRelativeEntropy_mapL_maximallyMixed_left_eq [Nontrivial E]
       LinearMap.trace_tensorMap_id_comp_eq_trace_comp_partialTraceLeft bE, hρF]
   have hre : RCLike.re ((↑(- Real.log (Module.finrank ℂ E)) : ℂ))
       = - Real.log (Module.finrank ℂ E) := RCLike.ofReal_re _
-  rw [hρ.quantumRelativeEntropy_eq_neg_vonNeumannEntropy_sub, hlog,
+  erw [hρ.quantumRelativeEntropy_eq_neg_vonNeumannEntropy_sub, hlog,
     ContinuousLinearMap.toLinearMap_add, LinearMap.add_comp, map_add, ht1, ht2, map_add,
     hρFd.re_trace_cfc_log_self_eq_neg_vonNeumannEntropy, hre]
   ring

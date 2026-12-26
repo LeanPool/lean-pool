@@ -232,7 +232,7 @@ theorem wordBaseSlots_isWordSlots {ι : Type*} [Fintype ι] {h : ι → Type*}
     (hlet : ∀ i, IsCycleLetter π (letters i) dom J H) :
     IsWordSlots letters (wordBaseSlots letters) := by
   intro j x y o hne
-  have ho : o.1 ≤ (letters j).order := by
+  have ho : o.val ≤ (letters j).order := by
     by_contra hlt
     exact hne ((hlet j).edge_order x y o (Nat.lt_of_not_le hlt))
   have hsplit : (∑ i : Fin Nw, if (j.castSucc : Fin (Nw + 1)).val ≤ i.val then
@@ -252,7 +252,7 @@ theorem wordBaseSlots_isWordSlots {ι : Type*} [Fintype ι] {h : ι → Type*}
     · have hle' : ¬ j.val + 1 ≤ i.val := by omega
       simp only [hle, hle', ite_false]
   change (∑ i : Fin Nw, if (j.succ : Fin (Nw + 1)).val ≤ i.val then (letters i).order else 0) +
-      o.1 ≤ (∑ i : Fin Nw, if (j.castSucc : Fin (Nw + 1)).val ≤ i.val then
+      o.val ≤ (∑ i : Fin Nw, if (j.castSucc : Fin (Nw + 1)).val ≤ i.val then
         (letters i).order else 0) + 2
   rw [hsplit]
   omega
@@ -636,7 +636,7 @@ theorem cycle_mixed_words_of_ingredients (hE : RetainedMapExistsStatement.{u, v}
           Measurable fun t => γ.coeff α t X z)
         (X₀ : Vec 2) (κ : Fin (Nw + 1) → ι → ℕ) (_hκf : ∀ x, Kf ≤ κ (Fin.last Nw) x)
         (_hκ : ∀ (j : Fin Nw) x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-          κ j.succ x + o.1 ≤ κ j.castSucc y + 2),
+          κ j.succ x + o.val ≤ κ j.castSucc y + 2),
       ∃ P : (∀ x, PlaneHk Set.univ (κ 0 x) (h x)) →ₗ[ℝ] (∀ x, Vec 2 → h x),
         (∀ f x, (∀ M : ℕ, ContDiff ℝ M (P f x)) ∧
           HasFourierSupportIn (P f x) (2 * K.ξlo * Real.sqrt η)) ∧

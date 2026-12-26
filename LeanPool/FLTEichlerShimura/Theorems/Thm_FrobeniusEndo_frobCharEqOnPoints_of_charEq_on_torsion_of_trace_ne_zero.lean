@@ -764,7 +764,7 @@ theorem charEqPoly_eq_zero_of_forall_torsionBy (hq1 : 1 ≤ q)
       intro hc
       exact (Finset.mem_erase.mp hPmem).1 (ZeroMemClass.coe_eq_zero.mp hc)
     have hPtor : (r : ℤ) • (P : V.toAffine.Point) = 0 :=
-      (Submodule.mem_torsionBy_iff _ _).mp P.2
+      (Submodule.mem_torsionBy_iff _ _).mp P.property
     exact charEqPoly_eval_eq_zero_of_charEq_at Fr hFr hinj hq1 ha hr hq_lt ha_lt hPne hPtor
       (hkill _ hPtor)
   by_contra hne
@@ -1221,8 +1221,8 @@ private theorem card_smallOrder_torsion_translate {G : Type*} [AddCommGroup G]
   have htorsub : ∀ T₁ T₂ : Submodule.torsionBy ℤ G r,
       (r : ℤ) • ((T₁ : G) - (T₂ : G)) = 0 := by
     intro T₁ T₂
-    rw [zsmul_sub, (Submodule.mem_torsionBy_iff _ _).mp T₁.2,
-      (Submodule.mem_torsionBy_iff _ _).mp T₂.2, sub_zero]
+    rw [zsmul_sub, (Submodule.mem_torsionBy_iff _ _).mp T₁.property,
+      (Submodule.mem_torsionBy_iff _ _).mp T₂.property, sub_zero]
   have htransub : ∀ T₁ T₂ : Submodule.torsionBy ℤ G r,
       (P + (T₁ : G)) - (P + (T₂ : G))
         = (T₁ : G) - (T₂ : G) := by
@@ -1350,8 +1350,8 @@ theorem frobPointCharEq_of_charEq_on_torsionBy (hq1 : 1 ≤ q)
   have htorsub : ∀ T₁ T₂ : Submodule.torsionBy ℤ V.toAffine.Point r,
       (r : ℤ) • ((T₁ : V.toAffine.Point) - (T₂ : V.toAffine.Point)) = 0 := by
     intro T₁ T₂
-    rw [zsmul_sub, (Submodule.mem_torsionBy_iff _ _).mp T₁.2,
-      (Submodule.mem_torsionBy_iff _ _).mp T₂.2, sub_zero]
+    rw [zsmul_sub, (Submodule.mem_torsionBy_iff _ _).mp T₁.property,
+      (Submodule.mem_torsionBy_iff _ _).mp T₂.property, sub_zero]
   have htransub : ∀ T₁ T₂ : Submodule.torsionBy ℤ V.toAffine.Point r,
       (P + (T₁ : V.toAffine.Point)) - (P + (T₂ : V.toAffine.Point))
         = (T₁ : V.toAffine.Point) - (T₂ : V.toAffine.Point) := by
@@ -1435,7 +1435,7 @@ theorem frobPointCharEq_of_charEq_on_torsionBy (hq1 : 1 ≤ q)
   rcases charEq_cases_of_charEqPoly_eq_zero Fr hFr hinj hq1 ha hpoly hgood
     with h1 | h2 | h3 | h4 | h5 | h6
   · have hTr : (r : ℤ) • (T : V.toAffine.Point) = 0 :=
-      (Submodule.mem_torsionBy_iff _ _).mp T.2
+      (Submodule.mem_torsionBy_iff _ _).mp T.property
     have hT1 := hkill _ hTr
     have hP1 := charEq_sub_one Fr h1 hT1
     rwa [add_sub_cancel_right] at hP1

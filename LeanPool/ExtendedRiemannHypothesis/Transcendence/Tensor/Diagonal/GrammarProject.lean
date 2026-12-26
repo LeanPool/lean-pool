@@ -102,7 +102,7 @@ theorem equiv_fiber [Finite V] (c : L.Cfg x) {f : V → L.R} (hf : Multiset.tab 
     {G : Map V} (hm : G.Match (onPorts L.sock f)) :
     ∃ e : {g : V → U.R // (∀ v, p.forget (g v) = f v) ∧ G.Match (onPorts U.sock g)} ≃
            {u : U.Cfg x // p.cfg u = c},
-       ∀ g, (e g).1.rows = Multiset.tab g.1 := by
+       ∀ g, (e g).val.rows = Multiset.tab g.val := by
   have hv (g : V → U.R) (hg : ∀ v, p.forget (g v) = f v) :
       U.Valid x (Multiset.tab g) ↔ G.Match (onPorts U.sock g) := by
     rw [p.valid_iff, Multiset.map_tab, funext hg, hf,
@@ -112,15 +112,15 @@ theorem equiv_fiber [Finite V] (c : L.Cfg x) {f : V → L.R} (hf : Multiset.tab 
     have hp := p.matches_of h
     rw [funext hg] at hp
     rwa [hm.unique hp (c.valid.sock_inj hf)]
-  refine ⟨Equiv.ofBijective (fun g => ⟨⟨_, (hv _ g.2.1).mpr g.2.2⟩, ?_⟩) ?_, fun _ => rfl⟩
+  refine ⟨Equiv.ofBijective (fun g => ⟨⟨_, (hv _ g.property.1).mpr g.property.2⟩, ?_⟩) ?_, fun _ => rfl⟩
   · rename_i g
     apply Cfg.ext
     change (Multiset.tab _).map _ = _
-    rw [Multiset.map_tab, funext g.2.1, hf]
+    rw [Multiset.map_tab, funext g.property.1, hf]
   · constructor
     · intro g g' h
       apply Subtype.ext
-      apply Multiset.tab_ext (c.valid.inj hf) g.2.1 g'.2.1
+      apply Multiset.tab_ext (c.valid.inj hf) g.property.1 g'.property.1
       exact congrArg (fun u => (Subtype.val u).rows) h
     · rintro ⟨u,hu⟩
       have : u.rows.map p.forget = Multiset.tab f :=
@@ -138,9 +138,9 @@ theorem bijective_cfg
     obtain ⟨G,hm⟩ := c.valid.exists_match hf
     obtain ⟨e,_⟩ := p.equiv_fiber c hf hm
     obtain ⟨g,hg,huniq⟩ := h W G f (hf.symm ▸ c.valid) hm
-    refine ⟨(e ⟨g,hg⟩).1, (e ⟨g,hg⟩).2, fun u hu => ?_⟩
+    refine ⟨(e ⟨g,hg⟩).val, (e ⟨g,hg⟩).property, fun u hu => ?_⟩
     obtain ⟨g',hg'⟩ := e.surjective ⟨u,hu⟩
-    exact congrArg Subtype.val (hg'.symm.trans (congrArg e (Subtype.ext (huniq _ g'.2))))
+    exact congrArg Subtype.val (hg'.symm.trans (congrArg e (Subtype.ext (huniq _ g'.property))))
   exact ⟨fun _ _ hh => (unique _).unique hh rfl, fun c => (unique c).exists⟩
 
 end Proj
@@ -369,14 +369,14 @@ variable {x : Fin b → Bool}
 
 /-- Aggregate weight at a structural configuration. -/
 def weight (c : L.Cfg x) : ℤ :=
-  ∑ᶠ u : {u // L.proj.cfg u = c}, L.full.weight u.1.rows
+  ∑ᶠ u : {u // L.proj.cfg u = c}, L.full.weight u.val.rows
 
 theorem lift_weight {c : L.Cfg x} (h : L.weight c ≠ 0) :
     ∃ u, L.proj.cfg u = c := by
   classical
   by_contra! hnone
   have hempty : IsEmpty {u // L.proj.cfg u = c} :=
-    ⟨fun u => hnone u.1 u.2⟩
+    ⟨fun u => hnone u.val u.property⟩
   exact h (by simp [weight, finsum_eq_sum_of_fintype])
 
 private theorem sigma_decompose {X : Type} {Y : X → Type}
@@ -399,7 +399,7 @@ theorem weight_eq [Finite V] (c : L.Cfg x) {f : V → L.R}
   let A := {g : V → L.full.R // (∀ v, L.proj.forget (g v) = f v) ∧
     G.Match (onPorts L.full.sock g)}
   let lift (s : S) : A :=
-    ⟨(fun v => ⟨f v,s.1 v⟩), (fun _ => rfl), L.match_full.mpr ⟨hm,s.2⟩⟩
+    ⟨(fun v => ⟨f v,s.val v⟩), (fun _ => rfl), L.match_full.mpr ⟨hm,s.property⟩⟩
   have hlift : Function.Bijective lift := by
     constructor
     · intro s t h
@@ -415,7 +415,7 @@ theorem weight_eq [Finite V] (c : L.Cfg x) {f : V → L.R}
       _ (by simp)]
   · symm
     refine Fintype.sum_equiv ((Equiv.ofBijective _ hlift).trans e) _ _ (fun s => ?_)
-    change ∏ᶠ v, _ = L.full.weight (e (lift s)).1.rows
+    change ∏ᶠ v, _ = L.full.weight (e (lift s)).val.rows
     rw [he, Kit.weight, Multiset.map_tab, Multiset.prod_tab, finprod_eq_prod_of_fintype]
     rfl
 
@@ -431,7 +431,7 @@ variable {X Y : I → Type} [∀ i, Fintype (X i)] [∀ i, Fintype (Y i)]
 open Classical in
 theorem Grammar.sum_pi_fiber {R : Type*} [AddCommMonoid R]
     (π : ∀ i, Y i → X i) (g : (∀ i, Y i) → R) :
-    ∑ y, g y = ∑ x : ∀ i, X i, ∑ y : ∀ i, {y // π i y = x i}, g (fun i => (y i).1) := by
+    ∑ y, g y = ∑ x : ∀ i, X i, ∑ y : ∀ i, {y // π i y = x i}, g (fun i => (y i).val) := by
   let rearr : ((x : ∀ i, X i) × (∀ i, {y // π i y = x i})) ≃
               (∀ i, (x : X i) × {y // π i y = x}) := {
     toFun p i := ⟨p.1 i, p.2 i⟩
@@ -463,8 +463,8 @@ theorem Deck.bundle_eq {b : I → ℕ} (L : ∀ i, Deck (b i) D) (C : CostGate D
   rw [Fintype.prod_sum, Int.cast_sum, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro u _
-  have hc (i : I) : (L i).cost (c i).rows = (L i).full.cost (u i).1.rows := by
-    simpa using (congrArg (fun c => (L i).cost c.rows) (u i).2.symm)
+  have hc (i : I) : (L i).cost (c i).rows = (L i).full.cost (u i).val.rows := by
+    simpa using (congrArg (fun c => (L i).cost c.rows) (u i).property.symm)
   simp only [hc, CostGate.coeff, ite_mul, zero_mul]
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

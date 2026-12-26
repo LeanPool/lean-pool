@@ -244,7 +244,7 @@ theorem norm_bound_aux {a d p y c C cD MP : ℝ} {n : ℕ}
     mul_le_mul ha h2 (pow_nonneg (mul_nonneg h0d h0p) n) (by positivity)
   refine h3.trans ?_
   have key : Real.exp (C * y) * Real.exp (-2 * Real.pi * y) ^ n ≤ 1 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     apply Real.exp_le_one_iff.mpr
     have hny : 0 ≤ (n : ℝ) * y := by positivity
     have hCy : C * y ≤ (n : ℝ) * y := mul_le_mul_of_nonneg_right hC hy
@@ -382,8 +382,8 @@ theorem exists_mem_Tf (τ : ℍ) (hτ : X.ord τ < 0) :
     simp [ρ, hq, hh, mul_inv_rev]
   have ht : ρ q • (g • τ) = ((h : SL(2, ℤ)))⁻¹ • τ := by
     rw [hρ, mul_smul, inv_smul_smul]
-  have hmem : ((h : SL(2, ℤ)))⁻¹ ∈ Γ := inv_mem h.2
-  refine ⟨h, h.2, ρ q • (g • τ), ?_, ?_⟩
+  have hmem : ((h : SL(2, ℤ)))⁻¹ ∈ Γ := inv_mem h.property
+  refine ⟨h, h.property, ρ q • (g • τ), ?_, ?_⟩
   · rw [mem_Tf]
     constructor
     · change X.ord (ρ q • (g • τ)) < 0
@@ -599,7 +599,7 @@ theorem g₀_bounded_slash (σ : SL(2, ℤ)) :
   dsimp only
   rw [hw1]
   have hF : X.F (σ • w) = X.F (ρ q • w) := by
-    rw [hσ, mul_smul, X.inv _ h.2]
+    rw [hσ, mul_smul, X.inv _ h.property]
   rw [hF, levelOne_smul X.Φ σ w]
   have hd : denom (σ : GL (Fin 2) ℝ) w ^ X.k ≠ 0 := zpow_ne_zero _ (denom_ne_zero _ _)
   have halg : X.F (ρ q • w) * (denom (σ : GL (Fin 2) ℝ) w ^ X.k * X.Φ w) *

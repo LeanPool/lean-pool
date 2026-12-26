@@ -1063,7 +1063,7 @@ theorem planarIndex_le_zero (H : Hypermap α) : H.planarIndex ≤ 0 := by
       intro H h
       by_cases hd : H.darts = ∅
       · exact (H.planarIndex_eq_zero_of_darts_card_eq_zero (Finset.card_eq_zero.mpr hd)).le
-      · obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.mpr hd
+      · obtain ⟨x, hx⟩ := Finset.ne_empty_iff_nonempty.mpr hd
         have h1 := H.planarIndex_le_edgeWalkup hx
         have h2 : (H.edgeWalkup x).planarIndex ≤ 0 := ihn _ (by
           change (H.darts.erase x).card ≤ n

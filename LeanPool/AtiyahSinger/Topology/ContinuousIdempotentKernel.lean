@@ -98,7 +98,7 @@ theorem isFiniteRank_idempotentKernel
     obtain ⟨u, hu⟩ := hunit x.val x.property
     have hinv := NormedRing.inverse_continuousAt u
     rw [hu] at hinv
-    exact hinv.comp_of_eq ((hT.comp_continuous continuous_subtype_val
+    exact hinv.comp_of_eq ((hT.comp_continuous continuous_subtypeVal
       (fun x : U ↦ x.property.1)).continuousAt) rfl
   have hcomm (x : X) (hx : x ∈ U) : T x * A x₀ = A x * T x :=
     idempotentIntertwiner_mul (A x) (A x₀) (hAA x hx.1) (hAA x₀ hx₀)
@@ -197,7 +197,7 @@ theorem isFiniteRank_idempotentKernel
       fun z hz ↦ hz.1.1
     have hc : ContinuousOn (fun z : X × K₀ ↦ T z.1 z.2.val) (U ×ˢ Set.univ) :=
       (hT.comp continuous_fst.continuousOn hm).clm_apply
-        (continuous_subtype_val.comp continuous_snd).continuousOn
+        (continuous_subtypeVal.comp continuous_snd).continuousOn
     have hm' : Set.MapsTo (fun z : X × K₀ ↦ (z.1, T z.1 z.2.val))
         (U ×ˢ Set.univ) (e.baseSet ×ˢ Set.univ) := fun z hz ↦ ⟨hm hz, Set.mem_univ _⟩
     have hraw := e.continuousOn_symm.comp (continuous_fst.continuousOn.prodMk hc) hm'

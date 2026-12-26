@@ -40,7 +40,7 @@ theorem generated_top {q : ℕ} (hq : 0 < q) (d : J → B)
       apply adjoin_le_iff.mpr
       rintro _ ⟨i,rfl⟩
       exact ⟨lifted w i,subset_adjoin _ _ ⟨i,rfl⟩,rfl⟩
-    obtain ⟨z,hz,eq⟩ := hM y.2
+    obtain ⟨z,hz,eq⟩ := hM y.property
     exact (Subtype.ext eq : z=y) ▸ hz
 
 /-- The complex image prescribed for a sampled exponential at denominator `q`. -/
@@ -49,7 +49,7 @@ theorem expo_pow (a : Cell → ℝ) {q : ℕ} (hq : 0 < q) (k : Cell) :
     expo a q k ^ q = ((Real.exp (a k) : ℝ):ℂ) := by
   unfold expo
   norm_cast
-  rw [← Real.exp_nat_mul]; congr 1
+  rw [← Real.exp_natCast_mul]; congr 1
   field_simp
 
 /-- Actual positive qth roots in C generate their own field. Only a pre-root

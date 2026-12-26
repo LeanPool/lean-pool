@@ -28,7 +28,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 theorem torusCoupledFlux_trajectory_memLp (K : ι → ℕ) (D : ℕ) {a b : ℝ} (hab : a ≤ b)
     (ρ : ℝ) (hρ : 0 < ρ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hm : Measurable (fun p : Set.Icc a b × Vec 2 => A p.1 p.2))
@@ -44,23 +44,24 @@ theorem torusCoupledFlux_trajectory_memLp (K : ι → ℕ) (D : ℕ) {a b : ℝ}
     MemLp T 2 (volume.restrict (Set.Icc a b)) := by
   have hval : ∀ᵐ t ∂volume.restrict (Set.Icc a b),
       (T t).val (valueIndex2 (K i)) =ᵐ[volume.restrict AVenhance.unitCube] fun x =>
-        A t x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+        A t x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
           (admissibleOrders_high_readout_bound K D i i' d) (U t) x) := by
     filter_upwards [hU, ae_restrict_mem measurableSet_Icc] with t hu ht
     rw [hT t ht]
     have hv := torusCoupledFluxTerm_value_ae ρ hρ K D a b i i' d A hA t ht (hc t ht)
       (hp t ht) (coupledHighGraphReadout K i' (U t))
-    have hx := coupledHighTensorCLM_ae K i' (d.1 - 1)
+    have hx := coupledHighTensorCLM_ae K i' (d.val - 1)
       (admissibleOrders_high_readout_bound K D i i' d) (U t)
     filter_upwards [hv, hx] with x hvx hxx
     rw [hvx, hu i', hxx]
   have hmeas := torusCoefficientCarrier_aestronglyMeasurable K hab U
-    (coupledHighTensorCLM (h := h) K i' (d.1 - 1) (admissibleOrders_high_readout_bound K D i i' d))
+    (coupledHighTensorCLM (h := h) K i' (d.val - 1)
+      (admissibleOrders_high_readout_bound K D i i' d))
     A hm (fun t ht => (hc t ht).continuous) (coefficientSeminorm ρ (K i) a b A).toReal
     ENNReal.toReal_nonneg
     (fun t ht x => plainCoefficient_norm_le_seminorm ρ hρ (K i) a b A hA t ht x) (K i) T hval
   let bound := ((coefficientSeminorm ρ (K i) a b A).toReal *
-    derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+    derivativeReserveFactor ρ (K i) (d.val - 2)) *
     Real.sqrt (factorialWeightMax ρ (K i')) / Real.sqrt (factorialWeightMin ρ (K i))
   apply (highTimeGraphReadout_memLp K a b U i').of_le_mul (c := bound) hmeas
   filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
@@ -71,7 +72,7 @@ theorem torusCoupledFlux_trajectory_memLp (K : ι → ℕ) (D : ℕ) {a b : ℝ}
 
 theorem torusCoupledFlux_exists_memLp (K : ι → ℕ) (D : ℕ) {a b : ℝ} (hab : a ≤ b)
     (ρ : ℝ) (hρ : 0 < ρ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hm : Measurable (fun p : Set.Icc a b × Vec 2 => A p.1 p.2))
@@ -84,7 +85,7 @@ theorem torusCoupledFlux_exists_memLp (K : ι → ℕ) (D : ℕ) {a b : ℝ} (ha
       MemLp T 2 (volume.restrict (Set.Icc a b)) ∧
       (∀ᵐ t ∂volume.restrict (Set.Icc a b),
         (T t).val (valueIndex2 (K i)) =ᵐ[volume.restrict AVenhance.unitCube] fun x =>
-          A t x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+          A t x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
             (admissibleOrders_high_readout_bound K D i i' d) (U t) x)) := by
   let T : ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)) := fun t =>
     if ht : t ∈ Set.Icc a b then torusCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht
@@ -94,24 +95,25 @@ theorem torusCoupledFlux_exists_memLp (K : ι → ℕ) (D : ℕ) {a b : ℝ} (ha
     simp only [T, dite_eq_left ht]
   have hval : ∀ᵐ t ∂volume.restrict (Set.Icc a b),
       (T t).val (valueIndex2 (K i)) =ᵐ[volume.restrict AVenhance.unitCube] fun x =>
-        A t x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+        A t x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
           (admissibleOrders_high_readout_bound K D i i' d) (U t) x) := by
     filter_upwards [hU, ae_restrict_mem measurableSet_Icc] with t hu ht
     rw [he t ht]
     have hv := torusCoupledFluxTerm_value_ae ρ hρ K D a b i i' d A hA t ht (hc t ht)
       (hp t ht) (coupledHighGraphReadout K i' (U t))
-    have hx := coupledHighTensorCLM_ae K i' (d.1 - 1)
+    have hx := coupledHighTensorCLM_ae K i' (d.val - 1)
       (admissibleOrders_high_readout_bound K D i i' d) (U t)
     filter_upwards [hv, hx] with x hvx hxx
     rw [hvx, hu i', hxx]
   have hmeas := torusCoefficientCarrier_aestronglyMeasurable K hab U
-    (coupledHighTensorCLM (h := h) K i' (d.1 - 1) (admissibleOrders_high_readout_bound K D i i' d))
+    (coupledHighTensorCLM (h := h) K i' (d.val - 1)
+      (admissibleOrders_high_readout_bound K D i i' d))
     A hm (fun t ht => (hc t ht).continuous) (coefficientSeminorm ρ (K i) a b A).toReal
     ENNReal.toReal_nonneg
     (fun t ht x => plainCoefficient_norm_le_seminorm ρ hρ (K i) a b A hA t ht x) (K i) T hval
   refine ⟨T, ?_, hval⟩
   let bound := ((coefficientSeminorm ρ (K i) a b A).toReal *
-    derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+    derivativeReserveFactor ρ (K i) (d.val - 2)) *
     Real.sqrt (factorialWeightMax ρ (K i')) / Real.sqrt (factorialWeightMin ρ (K i))
   apply (highTimeGraphReadout_memLp K a b U i').of_le_mul (c := bound) hmeas
   filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
@@ -141,7 +143,7 @@ theorem torusRawSpatialRhs_integrable_and_integral (K : ι → ℕ) (D : ℕ)
     (v : ℝ → Vec 2 → Vec 2) (hv : Continuous (v r))
     (V : ℝ) (hV : 0 ≤ V) (hb : ∀ x, ‖v r x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d, Continuous (A i i' d r))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -174,7 +176,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 theorem torusCoupledFlux_family_exists_memLp (K : ι → ℕ) (D : ℕ) {a b : ℝ} (hab : a ≤ b)
     (ρ : ℝ) (hρ : 0 < ρ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ t ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -187,7 +189,7 @@ theorem torusCoupledFlux_family_exists_memLp (K : ι → ℕ) (D : ℕ) {a b : �
       (∀ i i' d, MemLp (C i i' d) 2 (volume.restrict (Set.Icc a b))) ∧
       (∀ᵐ t ∂volume.restrict (Set.Icc a b), ∀ i i' d,
         (C i i' d t).val (valueIndex2 (K i)) =ᵐ[volume.restrict AVenhance.unitCube]
-          fun x => A i i' d t x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+          fun x => A i i' d t x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
             (admissibleOrders_high_readout_bound K D i i' d) (U t) x)) := by
   have hex (i i' : ι) (d : admissibleOrders K D i i') := torusCoupledFlux_exists_memLp K D hab
     ρ hρ i i' d (A i i' d) (hA i i' d) (hAm i i' d)
@@ -237,7 +239,7 @@ theorem torusRawSpatialRhs_time_ae_native (K : ι → ℕ) (D : ℕ) (ν ρ : �
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -273,7 +275,7 @@ theorem torusRawSpatialRhs_time_integrable_and_integral (K : ι → ℕ) (D : �
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -318,7 +320,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 
 variable (K : ι → ℕ) (D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (a b : ℝ)
   (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (t : ℝ) (ht : t ∈ Set.Icc a b)
   (hc : ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -372,7 +374,7 @@ theorem torusNativeEquation_implies_rawWeakIdentity (K : ι → ℕ) (D : ℕ) (
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -444,7 +446,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable (K : ι → ℕ) (D : ℕ) (a b ρ : ℝ) (hρ : 0 < ρ)
     (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A t))
@@ -508,7 +510,7 @@ theorem torusRawWeakSolution_nativeEquation (K : ι → ℕ) (D : ℕ) (ν ρ : 
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -558,7 +560,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 
 variable (K : ι → ℕ) (D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (a b : ℝ)
   (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (t : ℝ) (ht : t ∈ Set.Icc a b)
   (hc : ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -570,12 +572,12 @@ theorem torusSpatialFluxCarrier_norm_le (w : ∀ i, TorusHk (K i + 1) (h i)) (i 
       (|ν| * ‖torusGradientTensorCLM (E := h i) (K i)‖ +
         ∑ i', ∑ d : admissibleOrders K D i i',
           (((coefficientSeminorm ρ (K i) a b (A i i' d)).toReal *
-            derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+            derivativeReserveFactor ρ (K i) (d.val - 2)) *
             Real.sqrt (factorialWeightMax ρ (K i')) / Real.sqrt (factorialWeightMin ρ (K i)))) *
               ‖w‖ := by
   let L := fun i' (d : admissibleOrders K D i i') =>
     (((coefficientSeminorm ρ (K i) a b (A i i' d)).toReal *
-      derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+      derivativeReserveFactor ρ (K i) (d.val - 2)) *
       Real.sqrt (factorialWeightMax ρ (K i')) / Real.sqrt (factorialWeightMin ρ (K i)))
   have hL (i' : ι) (d : admissibleOrders K D i i') : 0 ≤ L i' d := by
     unfold L derivativeReserveFactor
@@ -630,7 +632,7 @@ theorem torusWeakSolution_difference_nativeEquation (K : ι → ℕ) (D : ℕ) (
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -676,7 +678,7 @@ theorem torusNativeEquation_pack_weakSolution (K : ι → ℕ) (D : ℕ) (ν ρ 
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -719,7 +721,7 @@ theorem torusWeakSolution_difference (K : ι → ℕ) (D : ℕ) (ν ρ : ℝ) (h
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -778,7 +780,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable (K : ι → ℕ) (D : ℕ) (a b ν ρ : ℝ) (hρ : 0 < ρ)
   (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (hc : ∀ t ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d t))
   (hp : ∀ t ∈ Set.Icc a b, ∀ i i' d, AVenhance.IsZ2Periodic (A i i' d t))
@@ -849,7 +851,7 @@ theorem torusSpatialFluxPath_tail_square_tendsto (hab : a ≤ b)
   let L := |ν| * ‖torusGradientTensorCLM (E := h i) (K i)‖ +
     ∑ i', ∑ d : admissibleOrders K D i i',
       (((coefficientSeminorm ρ (K i) a b (A i i' d)).toReal *
-        derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+        derivativeReserveFactor ρ (K i) (d.val - 2)) *
         Real.sqrt (factorialWeightMax ρ (K i')) / Real.sqrt (factorialWeightMin ρ (K i)))
   let P : ℕ → (∀ j, TorusHk (K j + 1) (h j)) →L[ℝ] (∀ j, TorusHk (K j + 1) (h j)) :=
     carrierFamilyProjection (h := h) (fun j => K j + 1)

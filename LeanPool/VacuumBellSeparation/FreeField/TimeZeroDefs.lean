@@ -30,27 +30,27 @@ abbrev SpatialTestFunction : Type :=
 abbrev TimeZeroSource := SpatialTestFunction × SpatialTestFunction
 
 instance : Add SpatialTestFunction where
-  add f g := ⟨f.1 + g.1, f.2.1.add g.2.1, f.2.2.add g.2.2⟩
+  add f g := ⟨f.val + g.val, f.property.1.add g.property.1, f.property.2.add g.property.2⟩
 
 instance : Zero SpatialTestFunction where
   zero := ⟨0, contDiff_const, HasCompactSupport.zero⟩
 
 instance : Neg SpatialTestFunction where
-  neg f := ⟨-f.1, f.2.1.neg, f.2.2.neg⟩
+  neg f := ⟨-f.val, f.property.1.neg, f.property.2.neg⟩
 
 instance : AddCommGroup SpatialTestFunction where
-  add_assoc f g h := Subtype.ext (add_assoc f.1 g.1 h.1)
-  zero_add f := Subtype.ext (zero_add f.1)
-  add_zero f := Subtype.ext (add_zero f.1)
+  add_assoc f g h := Subtype.ext (add_assoc f.val g.val h.val)
+  zero_add f := Subtype.ext (zero_add f.val)
+  add_zero f := Subtype.ext (add_zero f.val)
   nsmul := nsmulRec
-  neg_add_cancel f := Subtype.ext (neg_add_cancel f.1)
+  neg_add_cancel f := Subtype.ext (neg_add_cancel f.val)
   zsmul := zsmulRec
-  add_comm f g := Subtype.ext (add_comm f.1 g.1)
+  add_comm f g := Subtype.ext (add_comm f.val g.val)
 
 /-- The manuscript's unnormalized spatial Fourier transform. -/
 noncomputable def spatialFourier (f : SpatialTestFunction) (p : EuclideanSpace ℝ (Fin 3)) : ℂ :=
   ∫ x : EuclideanSpace ℝ (Fin 3),
-    Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.1 x : ℂ)
+    Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.val x : ℂ)
 
 /-- The time-zero source map appearing before (2.6). -/
 noncomputable def timeZeroOneParticle (m : ℝ) (u : TimeZeroSource)

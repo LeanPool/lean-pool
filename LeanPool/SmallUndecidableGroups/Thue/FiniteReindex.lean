@@ -41,12 +41,12 @@ index zero.  The extra rule makes the index type provably nonempty even when
 the supplied set happens to be empty. -/
 def enumeratedF (T : ThueSystem α) (hT : T.Finite) :
     Fin (ruleCount T hT + 1) → List α :=
-  Fin.cases [] fun i => (ruleEquiv T hT).symm i |>.1.1
+  Fin.cases [] fun i => (ruleEquiv T hT).symm i |>.val.1
 
 /-- The right-hand rule words of a finite enumeration with an additional empty identity rule. -/
 def enumeratedE (T : ThueSystem α) (hT : T.Finite) :
     Fin (ruleCount T hT + 1) → List α :=
-  Fin.cases [] fun i => (ruleEquiv T hT).symm i |>.1.2
+  Fin.cases [] fun i => (ruleEquiv T hT).symm i |>.val.2
 
 theorem enumeratedSystem_eq (T : ThueSystem α) (hT : T.Finite) :
     finiteSystem (enumeratedF T hT) (enumeratedE T hT) =
@@ -56,7 +56,7 @@ theorem enumeratedSystem_eq (T : ThueSystem α) (hT : T.Finite) :
   · rintro ⟨i, rfl⟩
     refine Fin.cases ?_ (fun j => ?_) i
     · exact Set.mem_insert_iff.mpr (Or.inl rfl)
-    · exact Set.mem_insert_iff.mpr (Or.inr ((ruleEquiv T hT).symm j).2)
+    · exact Set.mem_insert_iff.mpr (Or.inr ((ruleEquiv T hT).symm j).property)
   · intro hp
     rcases Set.mem_insert_iff.mp hp with hid | hTpair
     · subst pair
@@ -65,8 +65,8 @@ theorem enumeratedSystem_eq (T : ThueSystem α) (hT : T.Finite) :
       refine ⟨Fin.succ (ruleEquiv T hT z), ?_⟩
       have hz : (ruleEquiv T hT).symm (ruleEquiv T hT z) = z :=
         (ruleEquiv T hT).symm_apply_apply z
-      exact Prod.ext (congrArg (fun w => w.1.1) hz)
-        (congrArg (fun w => w.1.2) hz)
+      exact Prod.ext (congrArg (fun w => w.val.1) hz)
+        (congrArg (fun w => w.val.2) hz)
 
 private theorem step_insert_identity {T : ThueSystem α}
     {X Y : List α} (h : ThueStep (insert ([], []) T) X Y) :

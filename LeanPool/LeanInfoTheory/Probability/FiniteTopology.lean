@@ -50,7 +50,7 @@ theorem continuous_apply_toReal (a : α) :
     Continuous (fun p : PMF α => (p a).toReal) := by
   refine continuous_iff_continuousAt.mpr fun p => ?_
   have heval : Continuous (fun q : PMF α => q a) :=
-    (continuous_apply a).comp continuous_subtype_val
+    (continuous_apply a).comp continuous_subtypeVal
   exact (ENNReal.continuousAt_toReal (p.apply_ne_top a)).comp
     (f := fun q : PMF α => q a) heval.continuousAt
 

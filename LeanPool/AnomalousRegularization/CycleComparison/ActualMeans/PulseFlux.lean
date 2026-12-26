@@ -432,7 +432,7 @@ theorem hiKernel_scaledJet (M Kt : ℕ) (D : ℝ) (hD : 1 ≤ D) :
       · subst h2
         have e : ‖iteratedFDeriv ℝ i
             (hiPart (fun n d α l => windowLetter ϖ c s₀ s₁ (L n d α l) t) 2 d α l) X‖ = 0 := by
-          rw [hiPart_fun_two, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+          rw [hiPart_fun_two, iteratedFDeriv_fun_zero, norm_zero]
         refine e.le.trans (le_of_eq ?_)
         rw [ite_eq_left rfl, zero_mul]
       · rw [hiPart_fun_of_ne _ h2, ite_eq_right h2]
@@ -704,38 +704,38 @@ theorem adLetter_transfer (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
       ∀ (d : Finset.Icc 2 (N + D)) (j : ℕ), j ≤ Kt → ∀ x,
         Rχ ^ j * ‖coefficientDerivativeArray
             (adLetter kset ϖ c ρ εc (N + D) chart label s₀ s₁ Lsc Jm d t) j x‖ ≤
-          C * (A₃ * (∑ n ∈ Finset.Icc d.1 (N + D),
-              if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.1)) +
-            if d.1 = 2 then θ + CJ * g else 0) := by
+          C * (A₃ * (∑ n ∈ Finset.Icc d.val (N + D),
+              if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.val)) +
+            if d.val = 2 then θ + CJ * g else 0) := by
   obtain ⟨C₁, hC₁, hent⟩ := adEntry_scaledJet N D Kt Cχ
   refine ⟨2 ^ Kt * (2 ^ (N + D) * 2) * C₁, by positivity, ?_⟩
   intro kset ϖ c ρ εc lam Rχ chart label s₀ s₁ Lsc Jm A₃ θ g CJ t hM hc hρ hεc hRχ hlam hA hθ hg
     hCJ hϖ0 hsum1 hsupp hchart hlabel hjets hdev hJb hLC hL3 hL2 d j hj x
-  have hd2 := Finset.mem_Icc.1 d.2
-  have hE := fun (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2) =>
+  have hd2 := Finset.mem_Icc.1 d.property
+  have hE := fun (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2) =>
     hent kset ϖ c ρ εc lam Rχ chart label s₀ s₁ Lsc Jm A₃ θ g CJ t hM hc hρ hεc hRχ hlam hA hθ hg
-      hCJ hϖ0 hsum1 hsupp hchart hlabel hjets hdev hJb hLC hL3 hL2 d.1 hd2.1 hd2.2 β k'
+      hCJ hϖ0 hsum1 hsupp hchart hlabel hjets hdev hJb hLC hL3 hL2 d.val hd2.1 hd2.2 β k'
   have hjK : ((j : ℕ) : WithTop ℕ∞) ≤ ((Kt : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast hj
-  have hK : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2), ContDiff ℝ (j : WithTop ℕ∞)
-      (fun x => (gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁ Lsc (d.1 - 1) β k' t x +
-        jmEntry Jm t (d.1 - 1) β k') • ContinuousLinearMap.id ℝ ℝ) := fun β k' =>
+  have hK : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2), ContDiff ℝ (j : WithTop ℕ∞)
+      (fun x => (gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁ Lsc (d.val - 1) β k' t x +
+        jmEntry Jm t (d.val - 1) β k') • ContinuousLinearMap.id ℝ ℝ) := fun β k' =>
     (((hE β k').contDiff).of_le hjK).smul contDiff_const
   have h1 := norm_coefficientDerivativeArray_neg_arrayOp_le
-    (K := fun x β k' => (gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁ Lsc (d.1 - 1) β k'
-      t x + jmEntry Jm t (d.1 - 1) β k') • ContinuousLinearMap.id ℝ ℝ) j hK x
-  have hterm : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2),
+    (K := fun x β k' => (gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁ Lsc (d.val - 1) β k'
+      t x + jmEntry Jm t (d.val - 1) β k') • ContinuousLinearMap.id ℝ ℝ) j hK x
+  have hterm : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2),
       Rχ ^ j * ‖iteratedFDeriv ℝ j (fun x =>
-        (gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁ Lsc (d.1 - 1) β k' t x +
-          jmEntry Jm t (d.1 - 1) β k') • ContinuousLinearMap.id ℝ ℝ) x‖ ≤
-        C₁ * (A₃ * (∑ n ∈ Finset.Icc d.1 (N + D),
-            if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.1)) +
-          if d.1 = 2 then θ + CJ * g else 0) := fun β k' =>
+        (gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁ Lsc (d.val - 1) β k' t x +
+          jmEntry Jm t (d.val - 1) β k') • ContinuousLinearMap.id ℝ ℝ) x‖ ≤
+        C₁ * (A₃ * (∑ n ∈ Finset.Icc d.val (N + D),
+            if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.val)) +
+          if d.val = 2 then θ + CJ * g else 0) := fun β k' =>
     (mul_le_mul_of_nonneg_left
       (norm_iteratedFDeriv_smul_id_le j ((hE β k').contDiff.of_le hjK) x)
       (pow_nonneg hRχ.le j)).trans ((hE β k').bound x j hj)
-  have hB0 : 0 ≤ C₁ * (A₃ * (∑ n ∈ Finset.Icc d.1 (N + D),
-      if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.1)) +
-      if d.1 = 2 then θ + CJ * g else 0) := by
+  have hB0 : 0 ≤ C₁ * (A₃ * (∑ n ∈ Finset.Icc d.val (N + D),
+      if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.val)) +
+      if d.val = 2 then θ + CJ * g else 0) := by
     refine mul_nonneg hC₁ (add_nonneg (mul_nonneg hA (Finset.sum_nonneg fun n _ => ?_)) ?_)
     · split_ifs
       · exact le_rfl
@@ -745,19 +745,19 @@ theorem adLetter_transfer (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
       · exact add_nonneg hθ (mul_nonneg hCJ hg)
       · exact le_rfl
   have h2j : (2 : ℝ) ^ j ≤ 2 ^ Kt := pow_le_pow_right₀ (by norm_num) hj
-  have h2d : (2 : ℝ) ^ (d.1 - 1) ≤ 2 ^ (N + D) := pow_le_pow_right₀ (by norm_num) (by omega)
+  have h2d : (2 : ℝ) ^ (d.val - 1) ≤ 2 ^ (N + D) := pow_le_pow_right₀ (by norm_num) (by omega)
   refine (mul_le_mul_of_nonneg_left h1 (pow_nonneg hRχ.le j)).trans ?_
   rw [mul_left_comm]
   refine (mul_le_mul_of_nonneg_left (scaled_array_sum_le _ _ _ hterm) (by positivity)).trans ?_
-  calc (2 : ℝ) ^ j * (2 ^ (d.1 - 1) * 2 * (C₁ * (A₃ * (∑ n ∈ Finset.Icc d.1 (N + D),
-          if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.1)) +
-          if d.1 = 2 then θ + CJ * g else 0)))
-      = 2 ^ j * (2 ^ (d.1 - 1) * 2) * (C₁ * (A₃ * (∑ n ∈ Finset.Icc d.1 (N + D),
-          if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.1)) +
-          if d.1 = 2 then θ + CJ * g else 0)) := by ring
-    _ ≤ 2 ^ Kt * (2 ^ (N + D) * 2) * (C₁ * (A₃ * (∑ n ∈ Finset.Icc d.1 (N + D),
-          if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.1)) +
-          if d.1 = 2 then θ + CJ * g else 0)) :=
+  calc (2 : ℝ) ^ j * (2 ^ (d.val - 1) * 2 * (C₁ * (A₃ * (∑ n ∈ Finset.Icc d.val (N + D),
+          if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.val)) +
+          if d.val = 2 then θ + CJ * g else 0)))
+      = 2 ^ j * (2 ^ (d.val - 1) * 2) * (C₁ * (A₃ * (∑ n ∈ Finset.Icc d.val (N + D),
+          if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.val)) +
+          if d.val = 2 then θ + CJ * g else 0)) := by ring
+    _ ≤ 2 ^ Kt * (2 ^ (N + D) * 2) * (C₁ * (A₃ * (∑ n ∈ Finset.Icc d.val (N + D),
+          if n = 2 then 0 else c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n - d.val)) +
+          if d.val = 2 then θ + CJ * g else 0)) :=
         mul_le_mul_of_nonneg_right (mul_le_mul h2j
           (mul_le_mul_of_nonneg_right h2d (by norm_num)) (by positivity) (by positivity)) hB0
     _ = _ := by ring

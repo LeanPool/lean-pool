@@ -40,7 +40,7 @@ theorem relativeUnionSingularCohomologyBoundary_triple (R : Type) [CommRing R]
         k (k + 1) rfl ≫ relativeUnionCohomologyComparison R B A (k + 1) =
       relativeSingularCohomologyPullback R
         (⟨fun z ↦ ⟨z.val, Or.inl z.property⟩,
-          continuous_subtype_val.subtype_mk _⟩ : C(B, ↥(B ∪ A)))
+          continuous_subtypeVal.subtype_mk _⟩ : C(B, ↥(B ∪ A)))
         (A := (Subtype.val : B → X) ⁻¹' A)
         (B := (Subtype.val : ↥(B ∪ A) → X) ⁻¹' L)
         (fun _ hz ↦ hAL hz) k ≫
@@ -51,7 +51,7 @@ theorem relativeUnionSingularCohomologyBoundary_triple (R : Type) [CommRing R]
   same short-complex map and apply connecting-homomorphism naturality. -/
   let U := B ∪ A
   let i : C(B, U) := ⟨fun z ↦ ⟨z.val, Or.inl z.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let S := relativeUnionSingularChainSequence R A B
   let T := relativeSingularTripleSequence R L U hLU
   let f := relativeSingularChainsMap R (ContinuousMap.id X) (fun _ hx ↦ hAL hx)

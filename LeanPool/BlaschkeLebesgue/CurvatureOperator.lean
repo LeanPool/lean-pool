@@ -73,7 +73,7 @@ theorem normalSupport_derivative_isPositive {K L : ConvexBody Space}
   fderiv ℝ (normalSupport K) (u : Space)
 
 theorem measurable_sphereCurvature (K : ConvexBody Space) : Measurable (sphereCurvature K) :=
-  (measurable_fderiv ℝ (normalSupport K)).comp measurable_subtype_coe
+  (measurable_fderiv ℝ (normalSupport K)).comp measurable_subtypeVal
 
 theorem sphereCurvature_isPositive {K L : ConvexBody Space}
     (hKL : K + L = unitBallBody) (u : UnitSphere) : (sphereCurvature K u).IsPositive := by

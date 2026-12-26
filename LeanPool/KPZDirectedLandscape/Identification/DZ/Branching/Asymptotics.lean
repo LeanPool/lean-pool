@@ -159,7 +159,7 @@ theorem eventually_branch_sum {δ c K C₀ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 
     have e : scaleErr T ^ 2 / (9 * (5 * scaleMesh T)) = T ^ 10 / 45 := by
       unfold scaleErr scaleMesh
       have e3 : Real.exp (-(2 * T / 3)) = Real.exp (-(T / 3)) ^ 2 := by
-        rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+        rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
       rw [e3]
       field_simp
       ring
@@ -169,7 +169,7 @@ theorem eventually_branch_sum {δ c K C₀ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 
   -- The two power terms.
   have h100 : (6 * scaleErr T) ^ 100 = 6 ^ 100 * (T ^ 1000 * Real.exp (-(100 * T / 3))) := by
     unfold scaleErr
-    rw [mul_pow, mul_pow, ← pow_mul, ← Real.exp_nat_mul]
+    rw [mul_pow, mul_pow, ← pow_mul, ← Real.exp_natCast_mul]
     congr 3
     push_cast
     ring
@@ -177,7 +177,7 @@ theorem eventually_branch_sum {δ c K C₀ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 
       6 ^ 5 * (T ^ 66 * Real.exp (-(4 * T / 3 + δ * T / 3))) := by
     have e4 : (6 * scaleErr T) ^ 4 = 6 ^ 4 * (T ^ 40 * Real.exp (-(4 * T / 3))) := by
       unfold scaleErr
-      rw [mul_pow, mul_pow, ← pow_mul, ← Real.exp_nat_mul]
+      rw [mul_pow, mul_pow, ← pow_mul, ← Real.exp_natCast_mul]
       congr 3
       push_cast
       ring

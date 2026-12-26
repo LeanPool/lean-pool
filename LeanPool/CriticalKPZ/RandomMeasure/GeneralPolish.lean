@@ -175,7 +175,7 @@ theorem vagueMassTest_pairing_le_next_window {X : Type*}
     [T2Space X] [LocallyCompactSpace X]
     (K : CompactExhaustion X) (μ : PositiveRadonMeasure X) (k : ℕ) :
     vaguePairing μ (vagueMassTest K k) ≤ μ.measure.real (K (k + 1)) := by
-  let _ : IsLocallyFiniteMeasure μ.measure := μ.2
+  let _ : IsLocallyFiniteMeasure μ.measure := μ.property
   let W := K (k + 1)
   have hW : MeasurableSet W := (K.isCompact (k + 1)).isClosed.measurableSet
   have hfinite : IsFiniteMeasure (μ.measure.restrict W) := by

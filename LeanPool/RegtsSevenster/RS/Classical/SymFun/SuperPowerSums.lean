@@ -162,7 +162,7 @@ theorem powerSums_zero_of_eventually_zero
     intro m hm
     rw [htS m hm, hSe, Finset.sum_empty]
   by_contra hSne
-  have hSne : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr hSne
+  have hSne : S.Nonempty := Finset.ne_empty_iff_nonempty.mpr hSne
   -- Biject S with Fin n using noncomputable equivFin
   set n := S.card
   have hn : 0 < n := Finset.card_pos.mpr hSne

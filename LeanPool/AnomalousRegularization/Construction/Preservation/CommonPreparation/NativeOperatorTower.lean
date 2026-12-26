@@ -125,8 +125,8 @@ The equation, rather than a norm bound or final preparation clause, certifies it
 def RealizedEvolutionStatement (F : Request hr D Dm bw j₀)
     {X : Type*} [AddCommGroup X] [Module ℝ X] (R : F.InsertionRoute X) : Prop :=
   ∀ f : F.Data 0,
-    ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.1.root))
-      (Y : ∀ v u (_ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+    ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.val.root))
+      (Y : ∀ v u (_ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
       F.G.IsRegSolution F.P F.seedK F.freshK F.φ₀ F.hφ₀ (D.κ F.G.level)
         (streamVel (D.Φ F.G.level)) 0 F.s F.tf f (fun _ _ => 0) (fun _ _ => 0)
         (fun v t => R.trace t (R.full f) v) W Y
@@ -351,20 +351,20 @@ theorem flux_jets_ae'
     (P : KernelEnergy.TorusKernelOperator (h := h) (Γ := Γ) (G := G) a b ρ ν 0 D)
     (cv : ∀ j, h j) (s : ℝ) (hs : s ∈ Set.Icc a b) (i j : ι) (α : Γ i j) :
     ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ (d : ↥(Finset.Icc 2 D))
-      (word : DerivativeWord2 (d.1 - 1)),
+      (word : DerivativeWord2 (d.val - 1)),
       (P.higherInput (fun j _ => ConstHk 1 (cv j)) i j α s).toFunction.jet
-        ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x = 0 := by
+        ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x = 0 := by
   rw [ae_all_iff]
   intro d
   rw [ae_all_iff]
   intro word
-  have hd := Finset.mem_Icc.1 d.2
+  have hd := Finset.mem_Icc.1 d.property
   have hz : (P.higherInput (fun j _ => ConstHk 1 (cv j)) i j α s).val
-      ⟨⟨d.1 - 1, by omega⟩, word⟩ = 0 := by
+      ⟨⟨d.val - 1, by omega⟩, word⟩ = 0 := by
     rw [P.higherInput_of_mem _ i j α s hs]
-    exact lift_jet_zero P cv s hs i j α (d.1 - 1) (by omega) (by omega) word
+    exact lift_jet_zero P cv s hs i j α (d.val - 1) (by omega) (by omega) word
   have h := periodicJetRepresentative_ae
-    (P.higherInput (fun j _ => ConstHk 1 (cv j)) i j α s).val ⟨⟨d.1 - 1, by omega⟩, word⟩
+    (P.higherInput (fun j _ => ConstHk 1 (cv j)) i j α s).val ⟨⟨d.val - 1, by omega⟩, word⟩
   rw [hz] at h
   filter_upwards [h, Lp.coeFn_zero (G i j α) 2 (volume.restrict AVenhance.unitCube)] with x h1 h2
   exact h1.trans h2
@@ -394,9 +394,9 @@ theorem const_weak_solution
       intro m
       exact ConstHk_jet_pos_ae 1 (cv i) _ (by simp)
     have hfl : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ (j : ι) (α : Γ i j)
-        (d : ↥(Finset.Icc 2 D)) (word : DerivativeWord2 (d.1 - 1)),
+        (d : ↥(Finset.Icc 2 D)) (word : DerivativeWord2 (d.val - 1)),
         (P.higherInput (fun j _ => ConstHk 1 (cv j)) i j α s).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x = 0 := by
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x = 0 := by
       rw [ae_all_iff]
       intro j
       rw [ae_all_iff]
@@ -408,9 +408,9 @@ theorem const_weak_solution
     refine ⟨h1, ?_, h3, h4⟩
     refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun α _ =>
       Finset.sum_eq_zero fun d _ => ?_
-    have h0 : (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    have h0 : (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (P.higherInput (fun j _ => ConstHk 1 (cv j)) i j α s).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) = 0 := by
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) = 0 := by
       ext word
       exact h2 j α d word
     rw [h0]
@@ -441,8 +441,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The periodic kernel operator at the requested order for the actual incoming stage. -/
 abbrev PreparationKernelOperator (F : Request hr D Dm bw j₀) (n : ℕ) :=
-  KernelEnergy.TorusKernelOperator (h := fun v : CompIn F.G.comps => hr v.1.root)
-    (Γ := F.G.fam.Γ) (G := fun _ u _ => hr u.1.root)
+  KernelEnergy.TorusKernelOperator (h := fun v : CompIn F.G.comps => hr v.val.root)
+    (Γ := F.G.fam.Γ) (G := fun _ u _ => hr u.val.root)
     F.s F.tf (rhoStar D F.c₀ F.G.level) (D.κ F.G.level) n Dm
 
 /-- Literal highest-order data, for both masses, with one actual regularizer. -/
@@ -453,9 +453,9 @@ structure PreparationTopOperators (F : Request hr D Dm bw j₀) (K : ℕ)
     PreparationKernelOperator F K
   coefficient : ∀ w hw, (operators w hw).B = fun (v u : CompIn F.G.comps) (γ : F.G.fam.Γ v u) (d :
     ↥(Finset.Icc 2 Dm)) =>
-    F.G.physCoeff v u γ d.1
+    F.G.physCoeff v u γ d.val
   inclusion : ∀ w hw, (operators w hw).C = fun (v u : CompIn F.G.comps) (_ : F.G.fam.Γ v u) =>
-    ContinuousLinearMap.id ℝ (hr u.1.root)
+    ContinuousLinearMap.id ℝ (hr u.val.root)
   kernel : ∀ w hw, (operators w hw).S = F.G.sysS F.P F.seedK F.freshK F.φ₀ F.hφ₀
   mass : ∀ w hw, (operators w hw).π = fun v => F.G.mass F.law v / w v ^ 2
   width : ∀ w hw, (operators w hw).r = fun v u γ => (F.G.kernelOf F.P F.seedK F.freshK v u γ).width
@@ -473,9 +473,9 @@ structure PreparationNativeTower (F : Request hr D Dm bw j₀) (K : ℕ)
     (j : Fin (K + 1)) → PreparationKernelOperator F j.val
   coefficient : ∀ w hw j, (operators w hw j).B = fun (v u : CompIn F.G.comps) (γ : F.G.fam.Γ v u)
     (d : ↥(Finset.Icc 2 Dm)) =>
-    F.G.physCoeff v u γ d.1
+    F.G.physCoeff v u γ d.val
   inclusion : ∀ w hw j, (operators w hw j).C = fun (v u : CompIn F.G.comps) (_ : F.G.fam.Γ v u) =>
-    ContinuousLinearMap.id ℝ (hr u.1.root)
+    ContinuousLinearMap.id ℝ (hr u.val.root)
   kernel : ∀ w hw j, (operators w hw j).S = F.G.sysS F.P F.seedK F.freshK F.φ₀ F.hφ₀
   mass : ∀ w hw j, (operators w hw j).π = fun v => F.G.mass F.law v / w v ^ 2
   width : ∀ w hw j, (operators w hw j).r = fun v u γ => (F.G.kernelOf F.P F.seedK F.freshK v u
@@ -529,7 +529,7 @@ structure PreparationNativeSource (F : Request hr D Dm bw j₀)
   p : ℕ
   parameters : F.P = succProvParams D Cw cr σ₀ η₀ N p
   cr_le_one : cr ≤ 1
-  seed_empty : ∀ v : CompIn seed.comps, v.1.births = []
+  seed_empty : ∀ v : CompIn seed.comps, v.val.births = []
   seed_tags : seed.HasTags F.P
   seed_lengths : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
     (seed.fam.identity v u γ).record.length ≤ D.eps seed.level

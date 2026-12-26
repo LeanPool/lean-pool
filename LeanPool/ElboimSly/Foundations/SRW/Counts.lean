@@ -68,17 +68,17 @@ theorem good_rat (hν : ν ∈ goodSet d) (v : Dir d) (q : ℚ) (hq : 0 < q) : I
 theorem good_cnt (hν : ν ∈ goodSet d) (v : Dir d) (t : ℝ) : IsNat (cnt ν v t) := by
   rcases le_or_gt t 0 with ht | ht
   · simp [cnt, Ioc_eq_empty (not_lt.2 ht), isNat_zero]
-  · let s : {q : ℚ // t < q} → Set (Dir d × ℝ) := fun q => ({v} : Set (Dir d)) ×ˢ Ioc 0 (q.1 : ℝ)
+  · let s : {q : ℚ // t < q} → Set (Dir d × ℝ) := fun q => ({v} : Set (Dir d)) ×ˢ Ioc 0 (q.val : ℝ)
     have hnonempty : Nonempty {q : ℚ // t < q} := by
       obtain ⟨q, hq⟩ := exists_rat_gt t; exact ⟨⟨q, hq⟩⟩
     have hs : ∀ i, MeasurableSet (s i) := fun i => measurableSet_rect _ _ measurableSet_Ioc
     have hd : Directed (· ⊇ ·) s := by
       intro i j
-      refine ⟨⟨min i.1 j.1, by rw [Rat.cast_min]; exact lt_min i.2 j.2⟩, ?_, ?_⟩
+      refine ⟨⟨min i.val j.val, by rw [Rat.cast_min]; exact lt_min i.property j.property⟩, ?_, ?_⟩
       · exact prod_mono subset_rfl (Ioc_subset_Ioc_right (by exact_mod_cast min_le_left _ _))
       · exact prod_mono subset_rfl (Ioc_subset_Ioc_right (by exact_mod_cast min_le_right _ _))
     have hn : ∀ i, ∃ n : ℕ, ν (s i) = n := fun i =>
-      good_rat hν v i.1 (by exact_mod_cast ht.trans i.2)
+      good_rat hν v i.val (by exact_mod_cast ht.trans i.property)
     obtain ⟨i, hi⟩ := exists_measure_eq_iInter ν s hs hd hn
     have hI : (⋂ j, s j) = ({v} : Set (Dir d)) ×ˢ Ioc 0 t := by
       ext ⟨a, x⟩
@@ -135,19 +135,19 @@ theorem good_tot_Ioc (hν : ν ∈ goodSet d) {a b : ℝ} (ha : 0 ≤ a) : IsNat
 theorem good_singleton (hν : ν ∈ goodSet d) (v : Dir d) {t : ℝ} (ht : 0 < t) :
     IsNat (ν (({v} : Set (Dir d)) ×ˢ {t})) := by
   let s : {q : ℚ // 0 < q ∧ (q : ℝ) < t} → Set (Dir d × ℝ) :=
-    fun q => ({v} : Set (Dir d)) ×ˢ Ioc (q.1 : ℝ) t
+    fun q => ({v} : Set (Dir d)) ×ˢ Ioc (q.val : ℝ) t
   have hnonempty : Nonempty {q : ℚ // 0 < q ∧ (q : ℝ) < t} := by
     obtain ⟨q, hq0, hqt⟩ := exists_rat_btwn ht
     exact ⟨⟨q, by exact_mod_cast hq0, hqt⟩⟩
   have hs : ∀ i, MeasurableSet (s i) := fun i => measurableSet_rect _ _ measurableSet_Ioc
   have hd : Directed (· ⊇ ·) s := by
     intro i j
-    refine ⟨⟨max i.1 j.1, lt_max_of_lt_left i.2.1, by rw [Rat.cast_max]; exact max_lt i.2.2 j.2.2⟩,
+    refine ⟨⟨max i.val j.val, lt_max_of_lt_left i.property.1, by rw [Rat.cast_max]; exact max_lt i.property.2 j.property.2⟩,
       ?_, ?_⟩
     · exact prod_mono subset_rfl (Ioc_subset_Ioc_left (by exact_mod_cast le_max_left _ _))
     · exact prod_mono subset_rfl (Ioc_subset_Ioc_left (by exact_mod_cast le_max_right _ _))
   have hn : ∀ i, ∃ n : ℕ, ν (s i) = n := fun i =>
-    good_Ioc hν v (by exact_mod_cast i.2.1.le)
+    good_Ioc hν v (by exact_mod_cast i.property.1.le)
   obtain ⟨i, hi⟩ := exists_measure_eq_iInter ν s hs hd hn
   have hI : (⋂ j, s j) = ({v} : Set (Dir d)) ×ˢ {t} := by
     ext ⟨a, x⟩

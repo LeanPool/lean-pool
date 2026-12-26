@@ -92,13 +92,13 @@ omit [DecidableEq k] [Nonempty k] in
 private lemma reference_pairing_repeat (C₀ C₁ H : Matrix k k ℂ) :
     rTr (reference C₀ C₁ * reference H H) = rTr ((C₀+C₁)*H) := by
   classical
-  simp [reference, fromBlocks_multiply, rTr, trace_fromBlocks,
+  simp [reference, fromBlocks_multiply, rTr,
     add_mul, trace_add]
 
 omit [DecidableEq k] [Nonempty k] in
 private lemma reference_trace (C₀ C₁ : Matrix k k ℂ) :
     rTr (reference C₀ C₁) = rTr (C₀+C₁) := by
-  simp [reference, rTr, trace_fromBlocks, trace_add]
+  simp [reference, rTr, trace_add]
 
 omit [Nonempty k] in
 /-- The exact cross entropy against the common-marginal binary maximally

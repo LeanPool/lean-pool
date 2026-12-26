@@ -97,13 +97,13 @@ theorem exists_exp_monomials_small_on_grid {ι : Type*} [Fintype ι] [DecidableE
       calc ∑ ν, ‖∑ i, ((l.2 i : ℕ) : ℂ) * x i ν‖ ≤ ∑ ν, ∑ i, (T : ℝ) * ‖x i ν‖ :=
             Finset.sum_le_sum fun ν _ => (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => by
               rw [norm_mul, Complex.norm_natCast]
-              exact mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.lt_succ_iff.mp (l.2 i).2)
-                (norm_nonneg _))
+              exact mul_le_mul_of_nonneg_right
+                (by exact_mod_cast Nat.lt_succ_iff.mp (l.2 i).isLt) (norm_nonneg _))
         _ = (∑ i, ∑ ν, ‖x i ν‖) * T := by
             rw [Finset.sum_comm, Finset.sum_mul]
             exact Finset.sum_congr rfl fun i _ => by rw [Finset.sum_mul]; simp [mul_comm]
         _ ≤ cx * T := mul_le_mul_of_nonneg_right hcx (by positivity)
-    exact norm_expMono_le k₀ ((Nat.lt_succ_iff.mp l.1.2).trans hT₀T) _ hRb hc hz
+    exact norm_expMono_le k₀ ((Nat.lt_succ_iff.mp l.1.isLt).trans hT₀T) _ hRb hc hz
   have hcardΛ : (Fintype.card (Fin (d₀ * T + 1) × (Fin d₁ → Fin (T + 1))) : ℝ) =
       ((T : ℝ) + 1) ^ (d₀ + d₁) := by
     rw [card_Λ hd₀]; push_cast; ring
@@ -143,7 +143,7 @@ theorem exists_exp_monomials_small_on_grid {ι : Type*} [Fintype ι] [DecidableE
       calc ‖∑ j, ((s j : ℕ) : ℂ) • y j‖ ≤ ∑ j, ‖((s j : ℕ) : ℂ) • y j‖ := norm_sum_le _ _
         _ ≤ ∑ j, (S₁ : ℝ) * ‖y j‖ := Finset.sum_le_sum fun j _ => by
             rw [norm_smul, Complex.norm_natCast]
-            exact mul_le_mul_of_nonneg_right (by exact_mod_cast (s j).2.le) (norm_nonneg _)
+            exact mul_le_mul_of_nonneg_right (by exact_mod_cast (s j).isLt.le) (norm_nonneg _)
         _ = S₁ * ∑ j, ‖y j‖ := by rw [← Finset.mul_sum]
         _ ≤ S₁ * cy := mul_le_mul_of_nonneg_left hcy (by positivity)
     have hball : closedBall (∑ j, ((s j : ℕ) : ℂ) • y j) 1 ⊆ closedBall (0 : ι → ℂ) r := by

@@ -205,7 +205,7 @@ theorem bddAbove_isProductStateAchievableRate [Nonempty (State S)] (E : State S 
         _ = ∑ M, (code n).successProb M := hCeq
         _ ≤ (d : ℝ) ^ n := hdist n
     have hdivq : (d : ℝ) ^ n / Real.exp ((n : ℝ) * R) = q ^ n := by
-      rw [hq_def, div_pow, Real.exp_nat_mul]
+      rw [hq_def, div_pow, Real.exp_natCast_mul]
     rw [← hdivq, le_div_iff₀ (Real.exp_pos _)]
     linarith [hchain]
   -- The two sides converge to `1` and `0`, contradiction.

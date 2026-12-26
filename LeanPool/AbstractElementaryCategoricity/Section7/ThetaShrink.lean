@@ -180,7 +180,7 @@ noncomputable def infra78SeqSub {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     (hρ : Function.Injective ρ) : ApproximationSequence (p.reindex ρ) where
   τ := seq.τ
   κIndex := κ'
-  family := fun a j => seq.family a.1 (ρ j)
+  family := fun a j => seq.family a.val (ρ j)
   concat_bounded := by
     refine lt_of_le_of_lt ?_ seq.concat_bounded
     exact Cardinal.mk_le_of_injective (f := Prod.map Subtype.val ρ)
@@ -188,7 +188,7 @@ noncomputable def infra78SeqSub {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
   few_exceptions := by
     intro β Z hβ
     refine le_trans ?_ (seq.subtuple_uniform ρ hρ Z hβ)
-    exact Cardinal.mk_le_of_injective (f := fun a => ⟨a.1.1, a.2⟩)
+    exact Cardinal.mk_le_of_injective (f := fun a => ⟨a.val.val, a.property⟩)
       (fun a b hab => by
         have h1 := congrArg Subtype.val hab
         exact Subtype.ext (Subtype.ext h1))
@@ -222,7 +222,7 @@ theorem infra_78_obj_card (A : P.scheme.Object ℓ hℓel) :
 is an INJECTIVE reindexing of it. -/
 abbrev infra78BkRep (θ : Cardinal.{u}) (D : Set (infra78BkCarrier M i)) :
     (Sum.inr ⁻¹' D : Set (M.Y i).model.carrier) × θ.ord.ToType → (M.Y i).model.carrier :=
-  fun x => x.1.1
+  fun x => x.1.val
 
 /-- **One step of the `θ⁺` recursion.** A small `D ⊆ T` (closure requirement 1 and the
 list-indexed closure requirement 2 on `T`) lies in the image `E ⊆ T` of a level-`ℓ` pair, and
@@ -248,15 +248,15 @@ theorem infra_78_theta_step (hℓ : ℵ₀ ≤ ℓ) {θ : Cardinal.{u}} (hθℓ 
     exact (mul_le_mul ((Cardinal.mk_preimage_of_injective _ _ Sum.inr_injective).trans hDl)
       hθℓ zero_le zero_le).trans (Cardinal.mul_eq_self hℓ).le
   obtain ⟨seq0, hτ0, hlen0, hin0⟩ := hR2 (infra78BkRep M i θ D) hidx
-    (fun k => hD k.1.2)
+    (fun k => hD k.1.property)
   obtain ⟨κ', hκ'⟩ := Cardinal.le_mk_iff_exists_set.1
     ((le_self_add.trans_lt hlen0).le : ℓ ≤ #seq0.κIndex)
   let seq : ApproximationSequence (infra78BkListTuple M i (infra78BkRep M i θ D)) :=
     infra78SeqSub seq0 κ' id Function.injective_id
-  have hfam : ∀ a b, seq.family a b = seq0.family a.1 b := fun _ _ => rfl
+  have hfam : ∀ a b, seq.family a b = seq0.family a.val b := fun _ _ => rfl
   let Cp : Set (infra78BkCarrier M i) := Set.range
     (fun ab : κ' × (infra78BkListTuple M i (infra78BkRep M i θ D)).idx =>
-      (Sum.inl ((M.X i).val (seq0.family ab.1.1 ab.2)) : infra78BkCarrier M i))
+      (Sum.inl ((M.X i).val (seq0.family ab.1.val ab.2)) : infra78BkCarrier M i))
   have hCp : #Cp ≤ ℓ := by
     refine Cardinal.mk_range_le.trans ?_
     rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id, hκ']
@@ -323,11 +323,11 @@ theorem infra_78_succ_bounded {θ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ) {J : Typ
 /-- The `θ⁺` recursion on bookkeeping sets: `D α = s₀ ∪ ⋃_{β<α} F (D β)`. -/
 noncomputable def infra78ThetaD {C ι : Type u} [LinearOrder ι] [WellFoundedLT ι]
     (s₀ : Set C) (F : Set C → Set C) : ι → Set C :=
-  (wellFounded_lt (α := ι)).fix (fun α rec => s₀ ∪ ⋃ β : Set.Iio α, F (rec β.1 β.2))
+  (wellFounded_lt (α := ι)).fix (fun α rec => s₀ ∪ ⋃ β : Set.Iio α, F (rec β.val β.property))
 
 theorem infra_78_thetaD_eq {C ι : Type u} [LinearOrder ι] [WellFoundedLT ι]
     (s₀ : Set C) (F : Set C → Set C) (α : ι) :
-    infra78ThetaD s₀ F α = s₀ ∪ ⋃ β : Set.Iio α, F (infra78ThetaD s₀ F β.1) :=
+    infra78ThetaD s₀ F α = s₀ ∪ ⋃ β : Set.Iio α, F (infra78ThetaD s₀ F β.val) :=
   (wellFounded_lt (α := ι)).fix_eq _ α
 
 variable {P : SingleModelData K} {ρ κ : Cardinal.{u}} {hκ : κ ∈ P.eligible}
@@ -392,19 +392,19 @@ theorem infra_78_theta_chain {θ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ) (hθℓ :
   have : Nonempty ι := Cardinal.mk_ne_zero_iff.1 (by
     rw [hιc]; exact (Cardinal.aleph0_pos.trans_le (hθ.trans (Order.le_succ θ))).ne')
   let D : ι → Set (infra78BkCarrier M i) := infra78ThetaD s₀ F
-  have hDeq : ∀ α, D α = s₀ ∪ ⋃ β : Set.Iio α, F (D β.1) := infra_78_thetaD_eq s₀ F
+  have hDeq : ∀ α, D α = s₀ ∪ ⋃ β : Set.Iio α, F (D β.val) := infra_78_thetaD_eq s₀ F
   have hgood : ∀ α, D α ⊆ T ∧ #(D α) ≤ ℓ := by
     intro α
     induction α using (wellFounded_lt (α := ι)).induction with
     | _ α ih =>
       rw [hDeq α]
-      refine ⟨Set.union_subset hs₀ (Set.iUnion_subset fun β => (hF _ (ih β.1 β.2).1
-        (ih β.1 β.2).2).1), ?_⟩
+      refine ⟨Set.union_subset hs₀ (Set.iUnion_subset fun β => (hF _ (ih β.val β.property).1
+        (ih β.val β.property).2).1), ?_⟩
       refine (Cardinal.mk_union_le _ _).trans ((add_le_add hs₀l ?_).trans
         (Cardinal.add_eq_self hℓ).le)
       refine Cardinal.mk_iUnion_le_sum_mk.trans ?_
-      refine (Cardinal.sum_le_sum (fun β : Set.Iio α => #(F (D β.1))) (fun _ => ℓ)
-        (fun β : Set.Iio α => (hF _ (ih β.1 β.2).1 (ih β.1 β.2).2).2.1)).trans ?_
+      refine (Cardinal.sum_le_sum (fun β : Set.Iio α => #(F (D β.val))) (fun _ => ℓ)
+        (fun β : Set.Iio α => (hF _ (ih β.val β.property).1 (ih β.val β.property).2).2.1)).trans ?_
       rw [Cardinal.sum_const']
       have hI : #(Set.Iio α) ≤ ℓ := (Cardinal.mk_set_le _).trans (hιc.le.trans hθℓ)
       exact (mul_le_mul hI le_rfl zero_le zero_le).trans (Cardinal.mul_eq_self hℓ).le
@@ -618,7 +618,7 @@ theorem infra_78_theta_free_identity {ℓ κ : Cardinal.{u}} {hℓ : ℓ ∈ P.e
   let b : ApproximationSequence (q.restrict jA hjA) :=
     { τ := c0
       κIndex := κ'
-      family := fun j k => cpre j.1 k
+      family := fun j k => cpre j.val k
       concat_bounded := by
         change #(κ' × q.idx) < ℓ
         rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id, hκ']
@@ -628,7 +628,7 @@ theorem infra_78_theta_free_identity {ℓ κ : Cardinal.{u}} {hℓ : ℓ ∈ P.e
         let jW : β → Occurrence K oneVertexShape (P.scheme.asSystem hκ X) :=
           fun t => pushOcc jA (W t)
         refine le_trans ?_ (seqX.few_exceptions jW (hW.trans (hc0.le.trans hτX)))
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             have h1 := congrArg Subtype.val hj
@@ -637,14 +637,14 @@ theorem infra_78_theta_free_identity {ℓ κ : Cardinal.{u}} {hℓ : ℓ ∈ P.e
           rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
           exact Cardinal.add_lt_of_lt hℓ0 hidx hβℓ
         have hpres := P.scheme.diagram_preserved A X jA hjA
-          (seqJoint (fun k => cpre j.1.1 k) W) hsum (hsum.trans_le hℓκ)
-        have hpush : (fun t => (⟨(seqJoint (fun k => cpre j.1.1 k) W t).1,
-            jA.onVertex _ (seqJoint (fun k => cpre j.1.1 k) W t).2⟩ :
+          (seqJoint (fun k => cpre j.val.val k) W) hsum (hsum.trans_le hℓκ)
+        have hpush : (fun t => (⟨(seqJoint (fun k => cpre j.val.val k) W t).1,
+            jA.onVertex _ (seqJoint (fun k => cpre j.val.val k) W t).2⟩ :
               Occurrence K oneVertexShape (P.scheme.asSystem hκ X))) =
-            seqJoint (seqX.family j.1.1) jW := by
+            seqJoint (seqX.family j.val.val) jW := by
           funext t
           cases t with
-          | inl k => exact hcpre j.1.1 k
+          | inl k => exact hcpre j.val.val k
           | inr t => rfl
         rw [hpush] at hpres
         have htj : typeJoint (p := q.restrict jA hjA) W = typeJoint (p := q) jW := by
@@ -671,9 +671,9 @@ theorem infra_78_theta_free_identity {ℓ κ : Cardinal.{u}} {hℓ : ℓ ∈ P.e
     exact P.scheme.diagram_trans _ _ _ _ _ _ a2 (P.scheme.diagram_symm _ _ _ _ hi2)
   -- `q ↾ A` on `Z₁` and `q` on `Z`, through the copies `b` inside `A`.
   have hS2 : #{j : κ' // ¬ P.scheme.DiagramEq (X := q.host) (Y := X)
-      (typeJoint (p := q) Z) (seqJoint (seqX.family j.1) Z)} ≤ #ι + ℵ₀ := by
+      (typeJoint (p := q) Z) (seqJoint (seqX.family j.val) Z)} ≤ #ι + ℵ₀ := by
     refine le_trans ?_ (seqX.few_exceptions Z (hιℓ.le.trans hτX))
-    exact Cardinal.mk_le_of_injective (f := fun j => ⟨j.1.1, j.2⟩)
+    exact Cardinal.mk_le_of_injective (f := fun j => ⟨j.val.val, j.property⟩)
       (by
         intro j₁ j₂ hj
         have h1 := congrArg Subtype.val hj
@@ -682,7 +682,7 @@ theorem infra_78_theta_free_identity {ℓ κ : Cardinal.{u}} {hℓ : ℓ ∈ P.e
     {j : κ' | ¬ P.scheme.DiagramEq (X := q.host) (Y := A)
       (typeJoint (p := q.restrict jA hjA) Z1) (seqJoint (b.family j) Z1)}
     {j : κ' | ¬ P.scheme.DiagramEq (X := q.host) (Y := X)
-      (typeJoint (p := q) Z) (seqJoint (seqX.family j.1) Z)}
+      (typeJoint (p := q) Z) (seqJoint (seqX.family j.val) Z)}
     hcι (b.few_exceptions Z1 ((le_self_add : #ι ≤ #ι + ℵ₀).trans hιc0))
     hS2
     (by
@@ -691,8 +691,8 @@ theorem infra_78_theta_free_identity {ℓ κ : Cardinal.{u}} {hℓ : ℓ ∈ P.e
       exact hιc0.trans_lt (Order.lt_succ_of_not_isMax (not_isMax c0)))
   simp only [Set.mem_ofPred_eq, not_not] at hj1 hj2
   have hfam : (fun k => (⟨(b.family j k).1, jA.onVertex (b.family j k).1 (b.family j k).2⟩ :
-      Occurrence K oneVertexShape (P.scheme.asSystem hκ X))) = seqX.family j.1 :=
-    funext (hcpre j.1)
+      Occurrence K oneVertexShape (P.scheme.asSystem hκ X))) = seqX.family j.val :=
+    funext (hcpre j.val)
   have hb := hZ1b j
   rw [hfam] at hb
   have E2 : P.scheme.DiagramEq (X := q.host) (Y := q.host)

@@ -76,7 +76,7 @@ theorem traceSeparabilityElement_central (b : Basis ι K L) (x : L) :
   ext j
   simp only [traceSeparabilityElement, Finset.mul_sum,
     Algebra.TensorProduct.tmul_mul_tmul, one_mul, map_sum]
-  simp only [Finset.sum_apply']
+  simp only [sum_apply]
   simp_rw [TensorProduct.equivFinsuppOfBasisLeft_apply_tmul_apply]
   simp only [Basis.repr_self, Finsupp.single_apply, ite_smul, one_smul, zero_smul,
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
@@ -134,7 +134,7 @@ theorem mem_kaehlerAnnihilator_of_separabilityElement
       Submodule.span S (Set.range fun s : S ↦
         (1 : S) ⊗ₜ[R] s - s ⊗ₜ[R] (1 : S)) := by
     rw [KaehlerDifferential.submodule_span_range_eq_ideal]
-    exact x.2
+    exact x.property
   have hxe : (x : S ⊗[R] S) * e = 0 := by
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hxspan
     · rintro y ⟨s, rfl⟩
@@ -151,7 +151,7 @@ theorem mem_kaehlerAnnihilator_of_separabilityElement
     simp [delta, hmul]
   rw [pow_two]
   have hprod : delta * (x : S ⊗[R] S) ∈ I * I :=
-    Ideal.mul_mem_mul hdelta x.2
+    Ideal.mul_mem_mul hdelta x.property
   convert hprod using 1
   · simp only [Submodule.coe_smul, Algebra.smul_def,
       Algebra.TensorProduct.algebraMap_apply]
@@ -254,7 +254,7 @@ private theorem mem_kaehlerAnnihilator_of_mem_differentIdeal_of_basis [Finite κ
     apply (TensorProduct.equivFinsuppOfBasisLeft bA).injective
     ext j
     simp only [e, Finset.mul_sum, Algebra.TensorProduct.tmul_mul_tmul,
-      one_mul, map_sum, Finset.sum_apply']
+      one_mul, map_sum, sum_apply]
     simp_rw [TensorProduct.equivFinsuppOfBasisLeft_apply_tmul_apply]
     simp only [Basis.repr_self, Finsupp.single_apply, ite_smul, one_smul,
       zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]

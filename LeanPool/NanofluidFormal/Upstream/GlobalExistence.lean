@@ -71,7 +71,7 @@ private lemma exists_step {f : ℝ → E → E} {s h : ℝ} {K : ℝ≥0} {B : �
           rw [dist_eq_norm] at this
           exact this
         linarith [norm_le_insert' x x₀]
-      have hK : (0 : ℝ) ≤ K := K.2
+      have hK : (0 : ℝ) ≤ K := K.val_nonneg
       calc ‖f t x‖ ≤ K * ‖x‖ + B := hgr t ht x
         _ ≤ K * (‖x₀‖ + (‖x₀‖ + B + 1)) + B := by gcongr
         _ ≤ (2 * K + 1) * (‖x₀‖ + B + 1) := by nlinarith [norm_nonneg x₀]

@@ -145,7 +145,7 @@ lemma geometric_spanner_to_steiner
       · exact PEmpty.elim s
       · exact PEmpty.elim s
     let f_edge : H.edgeSet → G.edgeSet := fun e =>
-      ⟨Sym2.map proj e.1, by
+      ⟨Sym2.map proj e.val, by
         rcases e with ⟨s, hs⟩
         revert hs
         refine Sym2.ind (fun x y hs => ?_) s

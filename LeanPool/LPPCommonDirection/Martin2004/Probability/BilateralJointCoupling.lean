@@ -50,7 +50,7 @@ theorem exists_bilateralJoint_stationary_majorant
         MeasurePreserving bilateralJointShift (ν : Measure _) (ν : Measure _) ∧
         (∀ᵐ p ∂(ν : Measure BilateralJoint),
           (∀ t : ℤ, 0 ≤ p.2 t) ∧
-          ∀ v : BilateralInterval, p.1 v ≤ ∑ t ∈ Finset.Ico v.1.1 v.1.2, p.2 t) ∧
+          ∀ v : BilateralInterval, p.1 v ≤ ∑ t ∈ Finset.Ico v.val.1 v.val.2, p.2 t) ∧
         ∀ t : ℤ, Integrable (fun p : BilateralJoint => p.2 t) (ν : Measure _) ∧
           (∫ p : BilateralJoint, |p.2 t| ∂(ν : Measure _)) ≤ q ∧
           (∫ p : BilateralJoint, p.2 t ∂(ν : Measure _)) ≤ q := by

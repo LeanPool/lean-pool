@@ -198,7 +198,7 @@ noncomputable def graphFundamentalGroupFreeAbelianizationEquiv
     {V : Type u} [Quiver.{u} V] [Fintype V] [FiniteQuiver V]
     [WeaklyConnected V] (root : V) :
     Additive (Group.Abelianization (graphFundamentalGroup root)) ≃+
-      FreeAbelianGroup (Fin (cycleRank (V := V))) :=
+      FreeAddCommGroup (Fin (cycleRank (V := V))) :=
   MulEquiv.toAdditive (graphFundamentalGroupAbelianizationEquiv root)
 
 end FiniteGraphFreeGroup

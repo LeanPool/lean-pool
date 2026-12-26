@@ -150,7 +150,7 @@ theorem vague_window_mass_le_test {X : Type*} [TopologicalSpace X]
     [T2Space X] [LocallyCompactSpace X]
     (K : CompactExhaustion X) (μ : PositiveRadonMeasure X) (n : ℕ) :
     μ.measure.real (K n) ≤ ∫ x, vagueMassTest K n x ∂μ.measure := by
-  let : IsLocallyFiniteMeasure μ.measure := μ.2
+  let : IsLocallyFiniteMeasure μ.measure := μ.property
   let W := K n
   have hW : MeasurableSet W := (K.isCompact n).isClosed.measurableSet
   have hfinite : IsFiniteMeasure (μ.measure.restrict W) := by
@@ -182,7 +182,7 @@ theorem vague_test_integral_error {X : Type*} [TopologicalSpace X]
     (ε : ℝ) (happrox : ∀ x ∈ K n, |f x - g x| ≤ ε) :
     |(∫ x, f x ∂μ.measure) - ∫ x, g x ∂μ.measure| ≤
       ε * μ.measure.real (K n) := by
-  let : IsLocallyFiniteMeasure μ.measure := μ.2
+  let : IsLocallyFiniteMeasure μ.measure := μ.property
   let W := K n
   have hW : MeasurableSet W := (K.isCompact n).isClosed.measurableSet
   have hfinite : IsFiniteMeasure (μ.measure.restrict W) := by

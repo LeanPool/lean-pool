@@ -10,6 +10,7 @@ public import LeanPool.AnomalousRegularization.CycleWords.Assembly.SeamNorms
 import LeanPool.AnomalousRegularization.CycleWords.Seam.B1PlainStage
 import LeanPool.AnomalousRegularization.CycleWords.MixedWords.BlochContinuity
 import LeanPool.AnomalousRegularization.CycleComparison.Residual.Antidivergence.Main
+import LeanPool.AnomalousRegularization.CycleJoint.Assembly.SeamStatement
 
 /-! Conditional assembly of `cycle_seam` from the five seam ingredients `SeamOldNegativeStatement`,
 `SeamOldScalarStatement`, `SeamFutureKernelStatement`, `SeamTransportStatement` and
@@ -243,130 +244,12 @@ private theorem seam_combined_error_price {Cfast Tfast Cold Knew Ttail Ccut Ctai
     _ ≤ _ := key
     _ = _ := by ring
 
-/-- **`cycle_seam` from its ingredients.** The exact statement from the five seam
-ingredients (a conditional helper). -/
-theorem cycle_seam_of_ingredients
+private theorem cycle_seam_from_ingredients
     (hold : SeamOldNegativeStatement.{u, v}) (hscalar : SeamOldScalarStatement.{u, v})
     (hfut : SeamFutureKernelStatement.{u, v}) (htrans : SeamTransportStatement.{u, v})
-    (hcut : SeamCutoffComplementStatement.{u, v}) (K : ScalarConstants) :
-    ∃ g₁ : ℝ, 0 < g₁ ∧
-    ∀ (D H Kmax pout k : ℕ) (_hD : 2 ≤ D) (Nm Np : ℕ) (dO KsO : Fin Nm → ℕ) (posO : Fin Nm → Bool)
-      (dF KsF : Fin Np → ℕ) (posF : Fin Np → Bool) (_hk : Kmax + ∑ i, dO i + 2 ≤ k),
-    ∃ Q : ℕ, ∀ Mmod Nmod : ℕ, ∃ qΥ : ℕ,
-    ∀ (Cout C0 Cs CU CH : ℝ) (_hCout : 0 < Cout) (_hCH : 0 < CH) (χm : Vec 2 → ℝ)
-      (_hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χm) (_hχ_even : ∀ ξ, χm (-ξ) = χm ξ)
-      (_hχ_supp : ∀ ξ, 2 * K.ξlo ≤ Real.sqrt (vecDot ξ ξ) → χm ξ = 0)
-      (_hχ_one : ∃ ε : ℝ, 0 < ε ∧ ∀ ξ, Real.sqrt (vecDot ξ ξ) ≤ ε → χm ξ = 1),
-    ∃ (c : ℝ) (CM CN : ℕ → ℝ), 0 < c ∧ (∀ M, 0 < CM M) ∧ (∀ N, 0 < CN N) ∧
-      ∀ {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
-        [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)]
-        [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
-        (π : ι → ℝ) (_hπ : ∀ x, 0 < π x)
-        (lettersF : Fin Np → CycleLetter ι h D)
-        (_hlF : ∀ i, (lettersF i).order = dF i ∧ (lettersF i).slow = KsF i ∧
-          (lettersF i).positive = posF i)
-        -- the common scales
-        (η S ηg rstar ϖ : ℝ) (_hη : 0 < η) (_hη1 : η ≤ 1) (_hS : 1 ≤ S) (_hηg : 0 < ηg)
-        (_hηg1 : ηg ≤ 1) (_hrstar : 0 < rstar) (_hrstarC : rstar ≤ Cout) (_hϖ : ϖ = Real.sqrt (η /
-          S))
-        -- the future complete block
-        (tF : ℝ) (GF : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (vF : ℝ → Vec 2 → Vec 2) (gF : ℝ)
-        (_hGmF : IsCellMetric (fun t _ => GF t)) (_hvF : IsCellDrift vF)
-        (_hv0F : ∀ t (k : Fin 2), cellMean (fun x => (vF t x k : ℂ)) = 0)
-        (_hvsF : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (vF t))
-        (_hvwF : ∀ t x, Real.sqrt η * Real.sqrt (∑ i, vF t x i ^ 2) ≤ K.Cw)
-        (_hvjF : ∀ (j : ℕ) t z,
-          ‖iteratedFDeriv ℝ j (fun z' => Real.sqrt η • vF t z') z‖ ≤ K.Cvj j)
-        (_hg0F : 0 ≤ gF) (_hgF : gF ≤ K.g0) (_hg₁F : gF ≤ g₁) (_hGnF : IsMetricNearIdentity (fun t
-          _ => GF t) gF)
-        (regF : BlockRegions) (_pkgF : ScalarPackage K η GF vF tF S ϖ regF)
-        (_hletF : ∀ i, IsCycleLetter π (lettersF i) (Set.Icc tF (tF + S) ×ˢ Set.univ)
-          (2 * (k + Kmax + pout + (∑ i, KsO i + ∑ i, KsF i) + ∑ i, dF i + 2) +
-            max (Finset.univ.sup dO) (Finset.univ.sup dF) + 2) H)
-        (_htransF : ∀ i, IsTransverseOnPulses (lettersF i).edge
-          (fun p : Fin regF.P => Set.Icc (regF.lo p) (regF.hi p)) regF.orient)
-        (_hquietF : ∀ i, IsQuietOn (lettersF i).edge vF (regF.quiet ∩ Set.Icc tF (tF + S)))
-        (_hmeasF : ∀ i x y o, ∀ γ ∈ (lettersF i).edge x y o, ∀ α X z,
-          Measurable fun t => γ.coeff α t X z)
-        (a : ℝ) (_ha : 0 ≤ a) (_haS : a ≤ S) (_hquietMargin : Set.Icc tF (tF + a) ⊆ regF.quiet)
-        (X₀F : Vec 2)
-        (_hC0 : peFactor η ^ Q * (1 + S) ^ Q * (1 + regF.joins) *
-          Real.exp (-c * regF.buffer) ≤ C0),
-      ∃ Kp : (∀ x, Vec 2 → h x) →ₗ[ℝ] (∀ x, Vec 2 → h x),
-        -- the future slots and output orders (the kernel is uniform in them), the old
-        -- letters, the chart transition and the old partial piece
-        ∀ (κF : Fin (Np + 1) → ι → ℕ) (Kout : ι → ℕ) (_hKout : ∀ x, Kout x ≤ Kmax)
-          (_hκFf : ∀ x, Kout x ≤ κF (Fin.last Np) x)
-          (_hκF : ∀ (j : Fin Np) x y (o : Finset.Icc 2 D), (lettersF j).edge x y o ≠ [] →
-            κF j.succ x + o.1 ≤ κF j.castSucc y + 2)
-          (lettersO : Fin Nm → CycleLetter ι h D)
-          (_hlO : ∀ i, (lettersO i).order = dO i ∧ (lettersO i).slow = KsO i ∧
-            (lettersO i).positive = posO i)
-          (Υ Υinv : Vec 2 → Vec 2) (gU δ : ℝ) (_hδ : δ = ϖ * ηg)
-          (_hgU : 0 ≤ gU ∧ gU ≤ K.g0) (_hΥ : IsCenteredTransition Υ Υinv gU δ CU qΥ)
-          (_hΥs : ContDiff ℝ (⊤ : ℕ∞) Υinv)
-          (tO SO aO bO : ℝ) (GO : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (vO : ℝ → Vec 2 → Vec 2) (gO : ℝ)
-          (_hGmO : IsCellMetric (fun t _ => GO t)) (_hvO : IsCellDrift vO)
-          (_hv0O : ∀ t (k : Fin 2), cellMean (fun x => (vO t x k : ℂ)) = 0)
-          (_hvsO : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (vO t))
-          (_hvwO : ∀ t x, Real.sqrt η * Real.sqrt (∑ i, vO t x i ^ 2) ≤ K.Cw)
-          (_hvjO : ∀ (j : ℕ) t z,
-            ‖iteratedFDeriv ℝ j (fun z' => Real.sqrt η • vO t z') z‖ ≤ K.Cvj j)
-          (_hg0O : 0 ≤ gO) (_hgO : gO ≤ K.g0) (_hg₁O : gO ≤ g₁) (_hGnO : IsMetricNearIdentity (fun
-            t _ => GO t) gO)
-          (regO : BlockRegions) (_pkgO : CoreScalarPackage K η GO vO tO SO ϖ regO)
-          (_hwin : tO ≤ aO ∧ aO ≤ bO ∧ bO ≤ tO + SO) (_hdur : bO - aO ≤ CH * S)
-          (_hC0O : peFactor η ^ Q * (1 + S) ^ Q * (1 + regO.joins) *
-            Real.exp (-c * regO.buffer) ≤ C0)
-          (_hseam : Set.Icc (bO - regF.buffer) bO ⊆ regO.quiet ∩ Set.Icc tO (tO + SO))
-          (_hletO : ∀ i, IsCycleLetter π (lettersO i) (Set.Icc aO bO ×ˢ Set.univ)
-            (2 * (k + Kmax + pout + (∑ i, KsO i + ∑ i, KsF i) + ∑ i, dF i + 2) +
-              max (Finset.univ.sup dO) (Finset.univ.sup dF) + 2) H)
-          (_htransO : ∀ i, IsTransverseOnPulses (lettersO i).edge
-            (fun p : Fin regO.P => Set.Icc (regO.lo p) (regO.hi p)) regO.orient)
-          (_hquietO : ∀ i, IsQuietOn (lettersO i).edge vO (regO.quiet ∩ Set.Icc tO (tO + SO)))
-          (_hmeasO : ∀ i x y o, ∀ γ ∈ (lettersO i).edge x y o, ∀ α X z,
-            Measurable fun t => γ.coeff α t X z)
-          (X₀O : Vec 2) (κO : Fin (Nm + 1) → ι → ℕ)
-          (_hκO : ∀ (j : Fin Nm) x y (o : Finset.Icc 2 D), (lettersO j).edge x y o ≠ [] →
-            κO j.succ x + o.1 ≤ κO j.castSucc y + 2)
-          (_hκmatch : ∀ x, κF 0 x ≤ κO (Fin.last Nm) x)
-          (f : ∀ x, PlaneHk Set.univ (κO 0 x) (h x))
-          (_hfsupp : ∀ x, ∀ᵐ z : Vec 2 ∂volume, (Cs / ϖ) ^ 2 < z 0 ^ 2 + z 1 ^ 2 →
-            planeValue (f x) z = 0)
-          (uO : ∀ (j : Fin (Nm + 1)) (x : ι), ℝ → PlaneHk Set.univ (κO j x) (h x))
-          (wO : ∀ (j : Fin (Nm + 1)) (x : ι), ℝ → PlaneHk Set.univ (κO j x + 1) (h x))
-          (_hchainO : IsPlaneChain (wordChainData GO lettersO X₀O δ) κO aO bO vO f
-            (fun _ _ _ => 0) uO wO)
-          (fF : ∀ x, PlaneHk Set.univ (κF 0 x) (h x))
-          (_hfF : ∀ x, planeValue (fF x) =ᵐ[volume]
-            fun z => planeValue (uO (Fin.last Nm) x bO) (Υ z))
-          (uF : ∀ (j : Fin (Np + 1)) (x : ι), ℝ → PlaneHk Set.univ (κF j x) (h x))
-          (wF : ∀ (j : Fin (Np + 1)) (x : ι), ℝ → PlaneHk Set.univ (κF j x + 1) (h x))
-          (_hchainF : IsPlaneChain (wordChainData GF lettersF X₀F δ) κF tF (tF + S) vF fF
-            (fun _ _ _ => 0) uF wF),
-        (∀ x, ∀ M : ℕ, ContDiff ℝ M
-          (Kp (fun x' z => fourierCutoff (fun θ => χm ((Real.sqrt η)⁻¹ • θ))
-              (planeValue (uO (Fin.last Nm) x' bO)) (Υ z)) x)) ∧
-        (∀ M : ℕ, M ≤ Mmod →
-          weightedJetNorm π (pout : ℝ) M ϖ ϖ⁻¹
-              (fun x _ wd z => orderedDerivative wd
-                (Kp (fun x' z' => fourierCutoff (fun θ => χm ((Real.sqrt η)⁻¹ • θ))
-                  (planeValue (uO (Fin.last Nm) x' bO)) (Υ z')) x) z) ≤
-            ENNReal.ofReal (CM M * (wordTheta ηg lettersO * wordTheta ηg lettersF)) *
-              momentNorm π 0 ϖ (fun x => planeValue (f x))) ∧
-        (∀ N : ℕ, 1 ≤ N → N ≤ Nmod →
-          weightedJetNorm π (pout : ℝ) Kmax ϖ rstar
-              (fun x a' wd z => if a' ≤ Kout x then planeJetOrder (uF (Fin.last Np) x (tF + S)) a'
-                wd z -
-                orderedDerivative wd
-                  (Kp (fun x' z' => fourierCutoff (fun θ => χm ((Real.sqrt η)⁻¹ • θ))
-                    (planeValue (uO (Fin.last Nm) x' bO)) (Υ z')) x) z else 0) ≤
-            ENNReal.ofReal (CN N * (wordTheta ηg lettersO * wordTheta ηg lettersF) *
-                peFactor η ^ Q * (1 + S) ^ Q *
-                (Real.exp (-c * S) + (1 + regF.joins) * Real.exp (-c * regF.buffer) +
-                  Real.exp (-c * a) + S ^ (-(N : ℝ) / 2))) *
-              momentNorm π 0 ϖ (fun x => planeValue (f x))) := by
+    (hcut : SeamCutoffComplementStatement.{u, v}) :
+    AVRegularity.CycleJointProofs.Assembly.CycleSeamStatement.{u, v} := by
+  intro K
   classical
   obtain ⟨g1a, hg1a, hold'⟩ := hold K
   obtain ⟨g1b, hg1b, hscalar'⟩ := hscalar K
@@ -478,8 +361,7 @@ theorem cycle_seam_of_ingredients
         (show Q2 ≤ Q1 + Q2 + Q3 by omega)).trans hC0'
     have h1 := hKkernel m M ϖ⁻¹ _ (inv_pos.mpr hϖpos) hrinv hG1
     have h2 := htransm π hπ Υ Υinv gU (ϖ * ηg) ϖ ηg ϖ⁻¹ hgU.1 hgU.2 (hΥ.mono hqm) hΥs hϖpos hϖ1
-      hηg.le hηg1 rfl
-      (inv_pos.mpr hϖpos) le_rfl _ hPi
+      hηg.le hηg1 rfl (inv_pos.mpr hϖpos) le_rfl _ hPi
     have hscaleO : peFactor η ^ Q2 * (1 + S) ^ Q2 * (1 + regO.joins) *
         Real.exp (-c2 * regO.buffer) ≤ C0 :=
       (seam_block_scale_le hPe hSpos.le (Nat.cast_nonneg _) pkgO.buffer_nonneg
@@ -535,8 +417,7 @@ theorem cycle_seam_of_ingredients
       (seamChain_of_isPlaneChain GF lettersF X₀F (ϖ * ηg) κF tF (tF + S) vF fF uF wF hchainF)
     have hT1b := negJetNorm_congr_ae π pin k ϖ 1 hfF
     have hT1c := htransk π hπ Υ Υinv gU (ϖ * ηg) ϖ ηg 1 hgU.1 hgU.2 (hΥ.mono hqk) hΥs hϖpos hϖ1
-      hηg.le hηg1 rfl
-      one_pos hϖinv _ hgOm
+      hηg.le hηg1 rfl one_pos hϖinv _ hgOm
     have hE3 : 0 ≤ Real.exp (-c3 * S) + (1 + regF.joins) * Real.exp (-c3 * regF.buffer) +
         Real.exp (-c3 * a) := by positivity
     have ha1 : 0 ≤ C3 * wordTheta ηg lettersF * peFactor η ^ Q3 * (1 + S) ^ Q3 *
@@ -562,14 +443,139 @@ theorem cycle_seam_of_ingredients
       hϖpos hϖ1 hηg.le hηg1 rfl
       (inv_pos.mpr hϖpos) le_rfl _ fun x => (hgOm x).sub (hPi x)
     have hT2d := hcutN n π hπ η S ϖ hη hη1 hS hϖ _ hgOm
-    have hT2e := hT2e' n
     have hs : 0 ≤ S ^ (-(n : ℝ) / 2) := Real.rpow_nonneg hSpos.le _
     have hT2 := ennreal_chain4 (mul_nonneg (hCK _ _) hΘF) (hC4N n) (mul_nonneg (hC5N n) hs)
       hT2a ((le_of_eq hT2b).trans hT2c) hT2d
-      (hT2e.trans (mul_le_mul_right (hsupp (pin + ∑ i, KsO i)) _))
+      ((hT2e' n).trans (mul_le_mul_right (hsupp (pin + ∑ i, KsO i)) _))
     refine (add_le_add hT1 hT2).trans ?_
     exact seam_combined_error_price hPe hSpos.le hC3 hC4k hC1k (hCK _ _) (hC4N n)
       (hC5N n) (hC1N n) hΘO hΘF (hW _) hE3
       (seam_decay_comparison hSpos.le (Nat.cast_nonneg _) hB ha) hs
+
+/-- **`cycle_seam` from its ingredients.** The exact statement from the five seam
+ingredients (a conditional helper). -/
+theorem cycle_seam_of_ingredients
+    (hold : SeamOldNegativeStatement.{u, v}) (hscalar : SeamOldScalarStatement.{u, v})
+    (hfut : SeamFutureKernelStatement.{u, v}) (htrans : SeamTransportStatement.{u, v})
+    (hcut : SeamCutoffComplementStatement.{u, v}) (K : ScalarConstants) :
+    ∃ g₁ : ℝ, 0 < g₁ ∧
+    ∀ (D H Kmax pout k : ℕ) (_hD : 2 ≤ D) (Nm Np : ℕ) (dO KsO : Fin Nm → ℕ) (posO : Fin Nm → Bool)
+      (dF KsF : Fin Np → ℕ) (posF : Fin Np → Bool) (_hk : Kmax + ∑ i, dO i + 2 ≤ k),
+    ∃ Q : ℕ, ∀ Mmod Nmod : ℕ, ∃ qΥ : ℕ,
+    ∀ (Cout C0 Cs CU CH : ℝ) (_hCout : 0 < Cout) (_hCH : 0 < CH) (χm : Vec 2 → ℝ)
+      (_hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χm) (_hχ_even : ∀ ξ, χm (-ξ) = χm ξ)
+      (_hχ_supp : ∀ ξ, 2 * K.ξlo ≤ Real.sqrt (vecDot ξ ξ) → χm ξ = 0)
+      (_hχ_one : ∃ ε : ℝ, 0 < ε ∧ ∀ ξ, Real.sqrt (vecDot ξ ξ) ≤ ε → χm ξ = 1),
+    ∃ (c : ℝ) (CM CN : ℕ → ℝ), 0 < c ∧ (∀ M, 0 < CM M) ∧ (∀ N, 0 < CN N) ∧
+      ∀ {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
+        [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)]
+        [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
+        (π : ι → ℝ) (_hπ : ∀ x, 0 < π x)
+        (lettersF : Fin Np → CycleLetter ι h D)
+        (_hlF : ∀ i, (lettersF i).order = dF i ∧ (lettersF i).slow = KsF i ∧
+          (lettersF i).positive = posF i)
+        -- the common scales
+        (η S ηg rstar ϖ : ℝ) (_hη : 0 < η) (_hη1 : η ≤ 1) (_hS : 1 ≤ S) (_hηg : 0 < ηg)
+        (_hηg1 : ηg ≤ 1) (_hrstar : 0 < rstar) (_hrstarC : rstar ≤ Cout) (_hϖ : ϖ = Real.sqrt (η /
+          S))
+        -- the future complete block
+        (tF : ℝ) (GF : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (vF : ℝ → Vec 2 → Vec 2) (gF : ℝ)
+        (_hGmF : IsCellMetric (fun t _ => GF t)) (_hvF : IsCellDrift vF)
+        (_hv0F : ∀ t (k : Fin 2), cellMean (fun x => (vF t x k : ℂ)) = 0)
+        (_hvsF : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (vF t))
+        (_hvwF : ∀ t x, Real.sqrt η * Real.sqrt (∑ i, vF t x i ^ 2) ≤ K.Cw)
+        (_hvjF : ∀ (j : ℕ) t z,
+          ‖iteratedFDeriv ℝ j (fun z' => Real.sqrt η • vF t z') z‖ ≤ K.Cvj j)
+        (_hg0F : 0 ≤ gF) (_hgF : gF ≤ K.g0) (_hg₁F : gF ≤ g₁) (_hGnF : IsMetricNearIdentity (fun t
+          _ => GF t) gF)
+        (regF : BlockRegions) (_pkgF : ScalarPackage K η GF vF tF S ϖ regF)
+        (_hletF : ∀ i, IsCycleLetter π (lettersF i) (Set.Icc tF (tF + S) ×ˢ Set.univ)
+          (2 * (k + Kmax + pout + (∑ i, KsO i + ∑ i, KsF i) + ∑ i, dF i + 2) +
+            max (Finset.univ.sup dO) (Finset.univ.sup dF) + 2) H)
+        (_htransF : ∀ i, IsTransverseOnPulses (lettersF i).edge
+          (fun p : Fin regF.P => Set.Icc (regF.lo p) (regF.hi p)) regF.orient)
+        (_hquietF : ∀ i, IsQuietOn (lettersF i).edge vF (regF.quiet ∩ Set.Icc tF (tF + S)))
+        (_hmeasF : ∀ i x y o, ∀ γ ∈ (lettersF i).edge x y o, ∀ α X z,
+          Measurable fun t => γ.coeff α t X z)
+        (a : ℝ) (_ha : 0 ≤ a) (_haS : a ≤ S) (_hquietMargin : Set.Icc tF (tF + a) ⊆ regF.quiet)
+        (X₀F : Vec 2)
+        (_hC0 : peFactor η ^ Q * (1 + S) ^ Q * (1 + regF.joins) *
+          Real.exp (-c * regF.buffer) ≤ C0),
+      ∃ Kp : (∀ x, Vec 2 → h x) →ₗ[ℝ] (∀ x, Vec 2 → h x),
+        -- the future slots and output orders (the kernel is uniform in them), the old
+        -- letters, the chart transition and the old partial piece
+        ∀ (κF : Fin (Np + 1) → ι → ℕ) (Kout : ι → ℕ) (_hKout : ∀ x, Kout x ≤ Kmax)
+          (_hκFf : ∀ x, Kout x ≤ κF (Fin.last Np) x)
+          (_hκF : ∀ (j : Fin Np) x y (o : Finset.Icc 2 D), (lettersF j).edge x y o ≠ [] →
+          κF j.succ x + o.val ≤ κF j.castSucc y + 2)
+          (lettersO : Fin Nm → CycleLetter ι h D)
+          (_hlO : ∀ i, (lettersO i).order = dO i ∧ (lettersO i).slow = KsO i ∧
+            (lettersO i).positive = posO i)
+          (Υ Υinv : Vec 2 → Vec 2) (gU δ : ℝ) (_hδ : δ = ϖ * ηg)
+          (_hgU : 0 ≤ gU ∧ gU ≤ K.g0) (_hΥ : IsCenteredTransition Υ Υinv gU δ CU qΥ)
+          (_hΥs : ContDiff ℝ (⊤ : ℕ∞) Υinv)
+          (tO SO aO bO : ℝ) (GO : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (vO : ℝ → Vec 2 → Vec 2) (gO : ℝ)
+          (_hGmO : IsCellMetric (fun t _ => GO t)) (_hvO : IsCellDrift vO)
+          (_hv0O : ∀ t (k : Fin 2), cellMean (fun x => (vO t x k : ℂ)) = 0)
+          (_hvsO : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (vO t))
+          (_hvwO : ∀ t x, Real.sqrt η * Real.sqrt (∑ i, vO t x i ^ 2) ≤ K.Cw)
+          (_hvjO : ∀ (j : ℕ) t z,
+            ‖iteratedFDeriv ℝ j (fun z' => Real.sqrt η • vO t z') z‖ ≤ K.Cvj j)
+          (_hg0O : 0 ≤ gO) (_hgO : gO ≤ K.g0) (_hg₁O : gO ≤ g₁) (_hGnO : IsMetricNearIdentity (fun
+            t _ => GO t) gO)
+          (regO : BlockRegions) (_pkgO : CoreScalarPackage K η GO vO tO SO ϖ regO)
+          (_hwin : tO ≤ aO ∧ aO ≤ bO ∧ bO ≤ tO + SO) (_hdur : bO - aO ≤ CH * S)
+          (_hC0O : peFactor η ^ Q * (1 + S) ^ Q * (1 + regO.joins) *
+            Real.exp (-c * regO.buffer) ≤ C0)
+          (_hseam : Set.Icc (bO - regF.buffer) bO ⊆ regO.quiet ∩ Set.Icc tO (tO + SO))
+          (_hletO : ∀ i, IsCycleLetter π (lettersO i) (Set.Icc aO bO ×ˢ Set.univ)
+            (2 * (k + Kmax + pout + (∑ i, KsO i + ∑ i, KsF i) + ∑ i, dF i + 2) +
+              max (Finset.univ.sup dO) (Finset.univ.sup dF) + 2) H)
+          (_htransO : ∀ i, IsTransverseOnPulses (lettersO i).edge
+            (fun p : Fin regO.P => Set.Icc (regO.lo p) (regO.hi p)) regO.orient)
+          (_hquietO : ∀ i, IsQuietOn (lettersO i).edge vO (regO.quiet ∩ Set.Icc tO (tO + SO)))
+          (_hmeasO : ∀ i x y o, ∀ γ ∈ (lettersO i).edge x y o, ∀ α X z,
+            Measurable fun t => γ.coeff α t X z)
+          (X₀O : Vec 2) (κO : Fin (Nm + 1) → ι → ℕ)
+          (_hκO : ∀ (j : Fin Nm) x y (o : Finset.Icc 2 D), (lettersO j).edge x y o ≠ [] →
+          κO j.succ x + o.val ≤ κO j.castSucc y + 2)
+          (_hκmatch : ∀ x, κF 0 x ≤ κO (Fin.last Nm) x)
+          (f : ∀ x, PlaneHk Set.univ (κO 0 x) (h x))
+          (_hfsupp : ∀ x, ∀ᵐ z : Vec 2 ∂volume, (Cs / ϖ) ^ 2 < z 0 ^ 2 + z 1 ^ 2 →
+            planeValue (f x) z = 0)
+          (uO : ∀ (j : Fin (Nm + 1)) (x : ι), ℝ → PlaneHk Set.univ (κO j x) (h x))
+          (wO : ∀ (j : Fin (Nm + 1)) (x : ι), ℝ → PlaneHk Set.univ (κO j x + 1) (h x))
+          (_hchainO : IsPlaneChain (wordChainData GO lettersO X₀O δ) κO aO bO vO f
+            (fun _ _ _ => 0) uO wO)
+          (fF : ∀ x, PlaneHk Set.univ (κF 0 x) (h x))
+          (_hfF : ∀ x, planeValue (fF x) =ᵐ[volume]
+            fun z => planeValue (uO (Fin.last Nm) x bO) (Υ z))
+          (uF : ∀ (j : Fin (Np + 1)) (x : ι), ℝ → PlaneHk Set.univ (κF j x) (h x))
+          (wF : ∀ (j : Fin (Np + 1)) (x : ι), ℝ → PlaneHk Set.univ (κF j x + 1) (h x))
+          (_hchainF : IsPlaneChain (wordChainData GF lettersF X₀F δ) κF tF (tF + S) vF fF
+            (fun _ _ _ => 0) uF wF),
+        (∀ x, ∀ M : ℕ, ContDiff ℝ M
+          (Kp (fun x' z => fourierCutoff (fun θ => χm ((Real.sqrt η)⁻¹ • θ))
+              (planeValue (uO (Fin.last Nm) x' bO)) (Υ z)) x)) ∧
+        (∀ M : ℕ, M ≤ Mmod →
+          weightedJetNorm π (pout : ℝ) M ϖ ϖ⁻¹
+              (fun x _ wd z => orderedDerivative wd
+                (Kp (fun x' z' => fourierCutoff (fun θ => χm ((Real.sqrt η)⁻¹ • θ))
+                  (planeValue (uO (Fin.last Nm) x' bO)) (Υ z')) x) z) ≤
+            ENNReal.ofReal (CM M * (wordTheta ηg lettersO * wordTheta ηg lettersF)) *
+              momentNorm π 0 ϖ (fun x => planeValue (f x))) ∧
+        (∀ N : ℕ, 1 ≤ N → N ≤ Nmod →
+          weightedJetNorm π (pout : ℝ) Kmax ϖ rstar
+              (fun x a' wd z => if a' ≤ Kout x then planeJetOrder (uF (Fin.last Np) x (tF + S)) a'
+                wd z -
+                orderedDerivative wd
+                  (Kp (fun x' z' => fourierCutoff (fun θ => χm ((Real.sqrt η)⁻¹ • θ))
+                    (planeValue (uO (Fin.last Nm) x' bO)) (Υ z')) x) z else 0) ≤
+            ENNReal.ofReal (CN N * (wordTheta ηg lettersO * wordTheta ηg lettersF) *
+                peFactor η ^ Q * (1 + S) ^ Q *
+                (Real.exp (-c * S) + (1 + regF.joins) * Real.exp (-c * regF.buffer) +
+                  Real.exp (-c * a) + S ^ (-(N : ℝ) / 2))) *
+              momentNorm π 0 ϖ (fun x => planeValue (f x))) :=
+  cycle_seam_from_ingredients hold hscalar hfut htrans hcut K
 
 end AVRegularity.CycleWords.Assembly

@@ -71,13 +71,13 @@ private noncomputable def lineIndexEquiv (α ι : Type*) :
 /-- An index word with no variable coordinate is equivalently an ordinary alphabet word. -/
 private noncomputable def fixedIndexWordEquiv (α ι : Type*) [Nonempty α] :
     {f : ι → Option α // ∀ i, f i ≠ none} ≃ (ι → α) where
-  toFun f i := (f.1 i).getD (Classical.arbitrary α)
+  toFun f i := (f.val i).getD (Classical.arbitrary α)
   invFun x := ⟨some ∘ x, by simp⟩
   left_inv f := by
     refine Subtype.ext (funext ?_)
     intro i
-    cases hi : f.1 i with
-    | none => exact (f.2 i hi).elim
+    cases hi : f.val i with
+    | none => exact (f.property i hi).elim
     | some b => simp [hi]
   right_inv x := by simp
 

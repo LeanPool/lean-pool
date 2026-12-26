@@ -488,7 +488,7 @@ theorem mu_struct {m : ℕ} (hm1 : 1 ≤ m) (hm : m < 10007 ^ 2)
     omega
   refine ⟨hsf, by rw [hmu, hcard], hL1, hsplit, ⟨fun h => by rw [← hsplit, h]; simp, fun h => ?_⟩⟩
   by_contra hne
-  obtain ⟨q, hq⟩ := Finset.nonempty_iff_ne_empty.2 hne
+  obtain ⟨q, hq⟩ := Finset.ne_empty_iff_nonempty.2 hne
   have h1 : 10007 ≤ ∏ p ∈ Lg, p := by
     have hdvd : q ∣ ∏ p ∈ Lg, p := Finset.dvd_prod_of_mem (fun p => p) hq
     have hpos : 0 < ∏ p ∈ Lg, p := Finset.prod_pos fun p hp =>
@@ -573,7 +573,7 @@ theorem threshold {n W t m : ℕ} (h1 : n + 1 ≤ m) (h2 : m ≤ n + W) (hm10 : 
   refine ⟨hS108, ⟨fun h => ?_, fun h => ?_⟩⟩
   · -- `t ≤ Σ` forces `Lg = ∅`
     by_contra hne
-    obtain ⟨q, hq⟩ := Finset.nonempty_iff_ne_empty.2 hne
+    obtain ⟨q, hq⟩ := Finset.ne_empty_iff_nonempty.2 hne
     have hq1 : 10007 ≤ ∏ p ∈ Lg, p := by
       have hdvd : q ∣ ∏ p ∈ Lg, p := Finset.dvd_prod_of_mem (fun p => p) hq
       have hpos : 0 < ∏ p ∈ Lg, p := Finset.prod_pos fun p hp =>

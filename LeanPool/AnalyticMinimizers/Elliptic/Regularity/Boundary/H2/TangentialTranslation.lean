@@ -116,21 +116,21 @@ noncomputable def tangentialTranslateTestFunctionOnUpper
     (h : ℝ) (φ : TestFunctionOn n (HalfSpace.upper n)) :
     TestFunctionOn n (HalfSpace.upper n) := by
   let a := DifferenceQuotient.coordinateStep k h
-  let f : ℝ^n → ℝ := fun x ↦ φ.1 (x + a)
+  let f : ℝ^n → ℝ := fun x ↦ φ.val (x + a)
   have hf : ContDiff ℝ (⊤ : ℕ∞) f := by
-    exact φ.1.contDiff.comp
+    exact φ.val.contDiff.comp
       ((contDiff_id : ContDiff ℝ (⊤ : ℕ∞) (fun x : ℝ^n ↦ x)).add
         (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : ℝ^n ↦ a)))
   have hcompact : HasCompactSupport f := by
     simpa [f, a, Function.comp_def] using
-      φ.1.hasCompactSupport.comp_homeomorph (Homeomorph.addRight a)
+      φ.val.hasCompactSupport.comp_homeomorph (Homeomorph.addRight a)
   let ψ : 𝓓((⊤ : Opens (ℝ^n)), ℝ) :=
     _root_.TestFunction.mk f hf hcompact (Set.subset_univ _)
   refine ⟨ψ, ?_⟩
   have hsupport :
-      tsupport f = (Homeomorph.addRight a) ⁻¹' tsupport φ.1.toFun := by
+      tsupport f = (Homeomorph.addRight a) ⁻¹' tsupport φ.val.toFun := by
     simpa [f, Function.comp_def] using
-      (tsupport_comp_eq_preimage φ.1.toFun (Homeomorph.addRight a))
+      (tsupport_comp_eq_preimage φ.val.toFun (Homeomorph.addRight a))
   intro x hx
   have hψfun : ψ.toFun = f := by
     funext y
@@ -139,15 +139,15 @@ noncomputable def tangentialTranslateTestFunctionOnUpper
     rw [← hψfun]
     exact hx
   rw [hsupport] at hxf
-  exact (add_coordinateStep_mem_upper_iff k hk h x).mp (φ.2 hxf)
+  exact (add_coordinateStep_mem_upper_iff k hk h x).mp (φ.property hxf)
 
 /-- Pointwise formula for the translated test function: `x ↦ φ(x + h eₖ)`. -/
 @[simp]
 theorem tangentialTranslateTestFunctionOnUpper_apply
     [Fact (0 < n)] (k : Fin n) (hk : k ≠ PDE.Common.lastIndex (n := n))
     (h : ℝ) (φ : TestFunctionOn n (HalfSpace.upper n)) (x : ℝ^n) :
-    (tangentialTranslateTestFunctionOnUpper k hk h φ).1 x =
-      φ.1 (x + DifferenceQuotient.coordinateStep k h) :=
+    (tangentialTranslateTestFunctionOnUpper k hk h φ).val x =
+      φ.val (x + DifferenceQuotient.coordinateStep k h) :=
   rfl
 
 /-- Tangential translation preserves Lebesgue measure restricted to the
@@ -196,7 +196,7 @@ theorem tangentialTranslateH10ToH1OnUpper_testFunction
   let hΩp : MeasurableSet Ωp := HalfSpace.measurableSet_upper (n := n)
   let a := DifferenceQuotient.coordinateStep k h
   let U : H¹((Set.univ : Set (ℝ^n))) :=
-    testFunctionToH1 (n := n) (Ω := Set.univ) ⟨φ.1, subset_univ _⟩
+    testFunctionToH1 (n := n) (Ω := Set.univ) ⟨φ.val, subset_univ _⟩
   let ψ := tangentialTranslateTestFunctionOnUpper k hk h φ
   change restrictCLM (n := n) (k := 1) (p := 2) hΩp (subset_univ Ωp)
       (translateH1 (n := n) a (ZeroTrace.zeroExtendH10 (n := n) (Ω := Ωp) hΩp
@@ -208,15 +208,15 @@ theorem tangentialTranslateH10ToH1OnUpper_testFunction
   apply WkpSpaceOn.ext_of_base_ae (HalfSpace.isOpen_upper (n := n))
   have hle := ae_mono (domainMeasure_le (n := n) (subset_univ Ωp))
   have hUbase : ((((U : WkpAmbientOn n 1 2 Set.univ) (baseIndex n 1) :
-      DerivLp n 2 Set.univ) : ℝ^n → ℝ)) =ᵐ[domainMeasure n Set.univ] φ.1.toFun := by
+      DerivLp n 2 Set.univ) : ℝ^n → ℝ)) =ᵐ[domainMeasure n Set.univ] φ.val.toFun := by
     filter_upwards [mkWkpSpaceOnOfContDiff_apply_ae (n := n) (k := 1) (p := 2) (Ω := Set.univ)
-      (f := φ.1.toFun) φ.1.contDiff φ.1.hasCompactSupport (baseIndex n 1)] with x hx
+      (f := φ.val.toFun) φ.val.contDiff φ.val.hasCompactSupport (baseIndex n 1)] with x hx
     simpa [U, testFunctionToH1, iteratedPartialDeriv] using hx
   have hψbase : ((((testFunctionToH1 (n := n) (Ω := Ωp) ψ : WkpAmbientOn n 1 2 Ωp)
       (baseIndex n 1) : DerivLp n 2 Ωp) : ℝ^n → ℝ)) =ᵐ[domainMeasure n Ωp]
-        fun x ↦ φ.1 (x + a) := by
+        fun x ↦ φ.val (x + a) := by
     filter_upwards [mkWkpSpaceOnOfContDiff_apply_ae (n := n) (k := 1) (p := 2) (Ω := Ωp)
-      (f := ψ.1.toFun) ψ.1.contDiff ψ.1.hasCompactSupport (baseIndex n 1)] with x hx
+      (f := ψ.val.toFun) ψ.val.contDiff ψ.val.hasCompactSupport (baseIndex n 1)] with x hx
     simpa [testFunctionToH1, ψ, a, iteratedPartialDeriv] using hx
   refine (restrictCLM_apply_ae hΩp (subset_univ Ωp) (translateH1 (n := n) a U)
     (baseIndex n 1)).trans ?_

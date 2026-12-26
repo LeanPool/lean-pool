@@ -140,7 +140,7 @@ private theorem isoSetoidOn_measurableSet (φ : L.Sentenceω) (n : ℕ) :
   have hset : {p : ↥(ModelsOfOn (α := Fin n) φ) × ↥(ModelsOfOn (α := Fin n) φ) |
       (isoSetoidOn φ n).r p.1 p.2} =
     ⋃ σ : Equiv.Perm (Fin n),
-      {p | σ • p.1.1 = p.2.1} := by
+      {p | σ • p.1.val = p.2.val} := by
     ext ⟨⟨c₁, hc₁⟩, ⟨c₂, hc₂⟩⟩
     simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     exact iso_iff_orbit n c₁ c₂
@@ -151,17 +151,17 @@ private theorem isoSetoidOn_measurableSet (φ : L.Sentenceω) (n : ℕ) :
   -- Step 3: Each {p | σ • p.1.1 = p.2.1} is preimage of diagonal under
   --         (p ↦ (σ • p.1.1, p.2.1))
   have hgraph : {p : ↥(ModelsOfOn (α := Fin n) φ) × ↥(ModelsOfOn (α := Fin n) φ) |
-      σ • p.1.1 = p.2.1} =
+      σ • p.1.val = p.2.val} =
     (fun p : ↥(ModelsOfOn (α := Fin n) φ) × ↥(ModelsOfOn (α := Fin n) φ) =>
-      (σ • p.1.1, p.2.1)) ⁻¹' {q : StructureSpaceOn L (Fin n) × StructureSpaceOn L (Fin n) |
+      (σ • p.1.val, p.2.val)) ⁻¹' {q : StructureSpaceOn L (Fin n) × StructureSpaceOn L (Fin n) |
         q.1 = q.2} := by
     ext p; simp [Set.mem_ofPred_eq]
   rw [hgraph]
   -- Step 4: The diagonal is closed, hence measurable
   exact isClosed_diagonal.measurableSet.preimage
     (((continuous_perm_smul n σ).comp
-      (continuous_subtype_val.comp continuous_fst)).measurable.prodMk
-        (continuous_subtype_val.comp continuous_snd).measurable)
+      (continuous_subtypeVal.comp continuous_fst)).measurable.prodMk
+        (continuous_subtypeVal.comp continuous_snd).measurable)
 
 /-! ### Per-tier counting dichotomy -/
 

@@ -56,7 +56,7 @@ theorem exists_diagramKernel_singleton_weighted_l2_bound (n : ℕ) (B a T : ℝ)
   refine ⟨C, hC, fun α θ v hθ hv hvT f hf => ?_⟩
   simp_rw [diagramKernel_singleton_weighted_action_eq α θ a v hf]
   have h := weightedCollisionTimeAction_l2_sq_le α θ (T := T) ha hvT hf
-  exact h.trans (mul_le_mul' (pow_le_pow_left'
+  exact h.trans (mul_le_mul' (pow_le_pow_left
     (mul_le_mul' le_rfl (ofReal_integral_scalarDensity_Ioo_le hθ hv hvT).2) 2) le_rfl)
 
 end Critical2DKPZ.SHF.Flow

@@ -35,10 +35,10 @@ is measurable, as in the source remark. Brownian coupling at a time. -/
 @[expose] noncomputable def AdmitsBMCoupling (d : ℕ) (T : ℝ≥0)
     (lawW : Measure (Set.Icc (0 : ℝ≥0) T → Fin d → ℤ)) (σ ε η : ℝ) : Prop :=
   ∃ Q : Measure (WalkPath d T × C(ℝ≥0, Fin d → ℝ)),
-    IsProbabilityMeasure Q ∧ Q.map (fun p => p.1.1) = lawW ∧ IsWienerMeasure d (Q.map Prod.snd) ∧
+    IsProbabilityMeasure Q ∧ Q.map (fun p => p.1.val) = lawW ∧ IsWienerMeasure d (Q.map Prod.snd) ∧
     Q {p | ENNReal.ofReal ε ≤
         ⨆ t : Set.Icc (0 : ℝ≥0) T,
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖} ≤ ENNReal.ofReal η
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • p.2 (t : ℝ≥0)‖} ≤ ENNReal.ofReal η
 
 end ElboimSly
 

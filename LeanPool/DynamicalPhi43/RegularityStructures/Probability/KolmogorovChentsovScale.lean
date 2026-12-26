@@ -47,7 +47,7 @@ theorem edist_unitInterval_le_one (x y : UnitInterval) :
   rw [← ENNReal.ofReal_one]
   apply ENNReal.ofReal_le_ofReal
   rw [abs_le]
-  constructor <;> nlinarith [x.2.1, x.2.2, y.2.1, y.2.2]
+  constructor <;> nlinarith [x.property.1, x.property.2, y.property.1, y.property.2]
 
 theorem dyadicBase_succ (n : ℕ) :
     dyadicBase (n + 1) * 2 = dyadicBase n := by

@@ -108,7 +108,7 @@ omit [Fintype F] [DecidableEq F] in
 theorem LowIndDegPoly.coeff_toMv (g : LowIndDegPoly (F := F) (m := n) (d := d))
     (e : Fin n → Fin (d + 1)) : g.toMv.coeff (expFinsupp e) = g e := by
   simp only [LowIndDegPoly.toMv, coeff_sum, coeff_monomial]
-  rw [Finset.sum_eq_single e (fun e' _ hne => ite_eq_right (expFinsupp_injective.ne hne))
+  rw [Finset.sum_eq_single e (fun e' _ hne => ite_eq_right (expFinsupp_injective.ne (Ne.symm hne)))
     (fun h => absurd (mem_univ e) h)]
   exact ite_eq_left rfl
 
@@ -121,7 +121,7 @@ theorem LowIndDegPoly.degreeOf_toMv_le (g : LowIndDegPoly (F := F) (m := n) (d :
   obtain ⟨e, -, he⟩ := Finset.exists_ne_zero_of_sum_ne_zero hs
   rw [coeff_monomial] at he
   split_ifs at he with h
-  · rw [← h, expFinsupp_apply]
+  · rw [h, expFinsupp_apply]
     exact Nat.lt_succ_iff.mp (e i).isLt
   · exact absurd rfl he
 

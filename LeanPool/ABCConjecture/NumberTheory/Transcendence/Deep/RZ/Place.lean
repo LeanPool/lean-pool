@@ -203,10 +203,10 @@ def toHom : p.dom →+* L where
   toFun x := p.eval x
   map_zero' := p.zero.eval_eq
   map_one' := p.one.eval_eq
-  map_add' x y := ((p.maps_eval x.2).add (p.maps_eval y.2)).eval_eq
-  map_mul' x y := ((p.maps_eval x.2).mul (p.maps_eval y.2)).eval_eq
+  map_add' x y := ((p.maps_eval x.property).add (p.maps_eval y.property)).eval_eq
+  map_mul' x y := ((p.maps_eval x.property).mul (p.maps_eval y.property)).eval_eq
 
-lemma maps_toHom (x : p.dom) : p.Maps x (p.toHom x) := p.maps_eval x.2
+lemma maps_toHom (x : p.dom) : p.Maps x (p.toHom x) := p.maps_eval x.property
 
 lemma maps_zero_of_nonunits (hx : x ∈ p.dom.nonunits) : p.Maps x 0 := by
   obtain (rfl | h) := (p.dom.mem_nonunits_iff_or).mp hx
@@ -307,27 +307,27 @@ lemma comap_comp (q : Place L M) (V : ValuationSubring M) :
   ext; simp [mem_comap]
 
 lemma comap_isSpectralMap :
-    IsSpectralMap (fun v : RZ L => (⟨p.comap v.1⟩ : RZ K)) := by
+    IsSpectralMap (fun v : RZ L => (⟨p.comap v.ring⟩ : RZ K)) := by
   apply isSpectralMap_iff.mpr
   intro x
   by_cases hx : x ∈ p.dom
   · obtain ⟨y, h⟩ := (p.mem_dom).mp hx
     have e : _ = basic y := Set.ext (fun v =>
-      show v ∈ ((fun v : RZ L => (⟨p.comap v.1⟩ : RZ K)) ⁻¹' basic x) ↔ _ from
-        h.mem_comap v.1)
+      show v ∈ ((fun v : RZ L => (⟨p.comap v.ring⟩ : RZ K)) ⁻¹' basic x) ↔ _ from
+        h.mem_comap v.ring)
     rw [e]; exact ⟨isOpen_basic y, isCompact_basic y⟩
-  · have e : ((fun v : RZ L => (⟨p.comap v.1⟩ : RZ K)) ⁻¹' basic x) = ∅ :=
-      Set.eq_empty_of_forall_notMem (fun v h => hx (p.comap_le v.1 h))
+  · have e : ((fun v : RZ L => (⟨p.comap v.ring⟩ : RZ K)) ⁻¹' basic x) = ∅ :=
+      Set.eq_empty_of_forall_notMem (fun v h => hx (p.comap_le v.ring h))
     rw [e]; exact ⟨isOpen_empty, isCompact_empty⟩
 
 /-- The continuous contravariant map of Riemann–Zariski spaces induced by the place. -/
 def rz : C(RZ L, RZ K) := ⟨_, p.comap_isSpectralMap.continuous⟩
 
 lemma rz_comp (q : Place L M) : (q.comp p).rz = p.rz.comp q.rz :=
-  ContinuousMap.ext (fun v => RZ.equiv.injective (p.comap_comp q v.1))
+  ContinuousMap.ext (fun v => RZ.equiv.injective (p.comap_comp q v.ring))
 
 lemma rz_ofHom (f : K →+* L) : (ofHom f).rz = restrict f :=
-  ContinuousMap.ext (fun v => RZ.equiv.injective (comap_ofHom f v.1))
+  ContinuousMap.ext (fun v => RZ.equiv.injective (comap_ofHom f v.ring))
 
 section
 variable {U : ValuationSubring K} {V : ValuationSubring L} (h : U ≤ p.comap V)
@@ -337,12 +337,12 @@ variable {U : ValuationSubring K} {V : ValuationSubring L} (h : U ≤ p.comap V)
 def hom : U →+* V :=
   (p.toHom.comp (Subring.inclusion (show U.toSubring ≤ p.dom.toSubring from
     h.trans (p.comap_le V)))).codRestrict V fun x =>
-      ((p.maps_toHom _).mem_comap V).mp (h x.2)
+      ((p.maps_toHom _).mem_comap V).mp (h x.property)
 
 lemma coe_hom (x : U) : (p.hom h x : L) = p.eval x := rfl
 
 lemma maps_hom (x : U) : p.Maps x (p.hom h x) :=
-  p.maps_eval (p.comap_le V (h x.2))
+  p.maps_eval (p.comap_le V (h x.property))
 
 instance : IsLocalHom (p.hom (U := p.comap V) le_rfl) := by
   constructor
@@ -374,10 +374,10 @@ private lemma exists_maximal (G : Subring (K × L)) (hG : Func G) :
   refine zorn_le_nonempty₀ {H | Func H} ?_ G hG
   intro c hc hch X hX
   have : Nonempty c := ⟨⟨X, hX⟩⟩
-  refine ⟨⨆ H : c, H.1, ?_, fun H h => le_iSup (fun H : c => H.1) ⟨_, h⟩⟩
+  refine ⟨⨆ H : c, H.val, ?_, fun H h => le_iSup (fun H : c => H.val) ⟨_, h⟩⟩
   intro y hy
   obtain ⟨H, h⟩ := (Subring.mem_iSup_of_directed hch.directedOn.directed_val).mp hy
-  exact hc H.2 y h
+  exact hc H.property y h
 
 variable [IsAlgClosed L]
 
@@ -402,7 +402,7 @@ private lemma specializes_point {G : Subring (K × L)} (hG : Maximal Func G)
   obtain ⟨e⟩ : Nonempty (C →ₐ[ResidueField A] L) := nonempty_algHom
   let S := C.toSubring.comap (residue V)
   let i := V.subtype.comp S.subtype
-  let j := e.toRingHom.comp (((residue V).comp S.subtype).codRestrict C (fun z => z.2))
+  let j := e.toRingHom.comp (((residue V).comp S.subtype).codRestrict C (fun z => z.property))
   have le : (i.prod j).range ≤ G := by
     refine hG.2 (func_range i j ?_) (h.trans ?_)
     · intro z hz
@@ -445,11 +445,11 @@ private lemma complete_maximal {G : Subring (K × L)} (hG : Maximal Func G)
   let P := RingHom.ker g
   have : P.IsPrime := RingHom.ker_isPrime g
   have hg : ∀ s : P.primeCompl, IsUnit (g s) :=
-    fun s => isUnit_iff_ne_zero.mpr s.2
+    fun s => isUnit_iff_ne_zero.mpr s.property
   have hf : ∀ s : P.primeCompl, IsUnit (f s) := by
     intro s
-    refine isUnit_iff_ne_zero.mpr (fun e => s.2 (hG.1 (g s) ?_))
-    rw [← e]; exact s.1.2
+    refine isUnit_iff_ne_zero.mpr (fun e => s.property (hG.1 (g s) ?_))
+    rw [← e]; exact s.val.property
   let B := Localization.AtPrime P
   let g' : B →+* L := IsLocalization.lift hg
   have : IsLocalHom g' := by

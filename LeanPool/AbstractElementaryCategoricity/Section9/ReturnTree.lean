@@ -142,15 +142,15 @@ theorem boundaryMap_chain_lift (working : C.IsMarked)
     ((working.arrows _ _ _).1 (hi i)).2
   obtain ⟨τ, hτ⟩ := hm i
   have key (j : C.ProperMarkIdx (X i)) :
-      C.boundaryOcc A _ (Q.onFace (σ j).2 (C.markData.dat U (σ j).1).2) =
-        C.markData.dat A (τ j).1 := by
+      C.boundaryOcc A _ (Q.onFace (σ j).property (C.markData.dat U (σ j).val).2) =
+        C.markData.dat A (τ j).val := by
     have move : ∀ (o : Occurrence K _ (C.W.asSystem hμ U)) (hp : IsProper o.1.down),
-        (incl i).mapOcc (C.markData.dat (X i) j.1) = o →
+        (incl i).mapOcc (C.markData.dat (X i) j.val) = o →
         C.boundaryOcc A _ (Q.onFace hp o.2) =
-          C.boundaryOcc A _ ((q i).onFace j.2 (C.markData.dat (X i) j.1).2) := by
+          C.boundaryOcc A _ ((q i).onFace j.property (C.markData.dat (X i) j.val).2) := by
       rintro o hp rfl
-      exact congrArg (Sigma.mk _) (agrees i _ j.2 _)
-    exact (move _ (σ j).2 (hσ j).2).trans (hτ j).2
+      exact congrArg (Sigma.mk _) (agrees i _ j.property _)
+    exact (move _ (σ j).property (hσ j).2).trans (hτ j).2
   refine ⟨σ.symm.trans τ, fun j => ⟨?_, ?_⟩⟩
   · exact (hτ (σ.symm j)).1.trans
       (by simpa only [Equiv.apply_symm_apply] using (hσ (σ.symm j)).1.symm)
@@ -205,7 +205,7 @@ theorem returnTree_first_divergence
     (xs : (ε → Bool) → α → Occurrence K _ (C.W.asSystem hμ A))
     (tests : (Σ i : ε, Set.Iio i → Bool) → β → Occurrence K _ (C.W.asSystem hμ A))
     (splitSep : ∀ (i : ε) (p : Set.Iio i → Bool) (η θ : ε → Bool),
-      (∀ j, p j = η j.1) → (∀ j, p j = θ j.1) →
+      (∀ j, p j = η j.val) → (∀ j, p j = θ j.val) →
       η i = false → θ i = true →
       ¬ C.W.DiagramEq (X := A) (Y := A)
         (Sum.elim (xs η) (tests ⟨i, p⟩)) (Sum.elim (xs θ) (tests ⟨i, p⟩))) :
@@ -229,9 +229,9 @@ theorem returnTree_first_divergence
     intro j hji
     by_contra hneq
     exact wellFounded_lt.not_lt_min D hneq hji
-  let p : Set.Iio i → Bool := fun j => η j.1
-  have hηp : ∀ j, p j = η j.1 := fun _ => rfl
-  have hθp : ∀ j, p j = θ j.1 := fun j => hprefix j.1 j.2
+  let p : Set.Iio i → Bool := fun j => η j.val
+  have hηp : ∀ j, p j = η j.val := fun _ => rfl
+  have hθp : ∀ j, p j = θ j.val := fun j => hprefix j.val j.property
   by_cases hη : η i = false
   · cases hθ : θ i with
     | false => exact (hdiff (hη.trans hθ.symm)).elim
@@ -257,7 +257,7 @@ theorem returnTree_orbit_bound_of_splits (pd : TermPresentationData C.W)
     (xs : (ε → Bool) → α → Occurrence K _ (C.W.asSystem hμ A))
     (tests : (Σ i : ε, Set.Iio i → Bool) → β → Occurrence K _ (C.W.asSystem hμ A))
     (splitSep : ∀ (i : ε) (p : Set.Iio i → Bool) (η θ : ε → Bool),
-      (∀ j, p j = η j.1) → (∀ j, p j = θ j.1) →
+      (∀ j, p j = η j.val) → (∀ j, p j = θ j.val) →
       η i = false → θ i = true →
       ¬ C.W.DiagramEq (X := A) (Y := A)
         (Sum.elim (xs η) (tests ⟨i, p⟩)) (Sum.elim (xs θ) (tests ⟨i, p⟩))) :

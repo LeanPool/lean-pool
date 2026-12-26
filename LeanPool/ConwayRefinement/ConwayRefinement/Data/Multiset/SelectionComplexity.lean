@@ -52,7 +52,7 @@ theorem existsUnique_isSelected {w : Multiset α} (hw : w ≠ 0) :
     ∃! x, s.IsSelected w x := by
   classical
   have hne : w.toFinset.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty]
     intro h
     exact hw (Multiset.toFinset_eq_empty.mp h)
   obtain ⟨x₀, hx₀, hx₀min⟩ :=

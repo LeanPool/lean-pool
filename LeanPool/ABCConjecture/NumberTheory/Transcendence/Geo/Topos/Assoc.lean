@@ -46,10 +46,10 @@ instance (p : S.pt) : IsCofiltered (S.fiber p).Elements where
     obtain ⟨U, y⟩ := S.inhabited p
     exact ⟨(S.fiber p).elementsMk U y.some⟩
   cone_objs X Y := by
-    obtain ⟨W, z, f, g, h, k⟩ := S.refine_pair X.2 Y.2
+    obtain ⟨W, z, f, g, h, k⟩ := S.refine_pair X.val Y.val
     exact ⟨(S.fiber p).elementsMk W z, ⟨f,h⟩, ⟨g,k⟩, trivial⟩
   cone_maps X Y f g := by
-    obtain ⟨W, z, i, h, k⟩ := S.refine_eq f.1 g.1 X.2 (f.2.trans g.2.symm)
+    obtain ⟨W, z, i, h, k⟩ := S.refine_eq f.hom g.hom X.val (f.map_val.trans g.map_val.symm)
     exact ⟨(S.fiber p).elementsMk W z, ⟨i,h⟩, Functor.Elements.Hom.ext k⟩
 
 variable (P : S.Objᵒᵖ ⥤ Type v)
@@ -156,10 +156,10 @@ def germLift {Z : Type*} (m : ∀ U, S.ptOver U p → P.obj (op U) → Z)
     S.Stalk P p → Z :=
   ((Functor.Elements.π (S.fiber p)).op ⋙ P).descColimitType {
     pt := Z
-    ι j := m _ j.unop.2
+    ι j := m _ j.unop.val
     ι_naturality {_ j'} f := funext fun x =>
-      (h f.unop.1 j'.unop.2 x).trans
-        (congrArg (fun y => m _ y x) f.unop.2) }
+      (h f.unop.hom j'.unop.val x).trans
+        (congrArg (fun y => m _ y x) f.unop.map_val) }
 
 lemma germLift_germ {Z : Type*} (m : ∀ U, S.ptOver U p → P.obj (op U) → Z)
     (h) (x : S.ptOver U p) (s) :

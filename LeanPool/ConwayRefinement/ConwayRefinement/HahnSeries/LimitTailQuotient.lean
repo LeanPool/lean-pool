@@ -127,7 +127,7 @@ theorem archimedeanClass_mk_lt_of_tailQuotient_mk_lt
 theorem exists_tailQuotient_positiveRepresentative_le
     {T : Set (FiniteArchimedeanClass G)}
     {x : TailQuotient T} (hx : 0 < x) :
-    ∃ c : T, (Submodule.Quotient.mk (positiveRepresentative c.1) : TailQuotient T) ≤ x := by
+    ∃ c : T, (Submodule.Quotient.mk (positiveRepresentative c.val) : TailQuotient T) ≤ x := by
   induction x using Submodule.Quotient.induction_on with
   | H x =>
     have hxq : (Submodule.Quotient.mk (0 : G) : TailQuotient T) <

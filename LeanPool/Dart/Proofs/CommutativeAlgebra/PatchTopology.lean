@@ -318,12 +318,12 @@ theorem exists_isClopen_separating {x y : PatchSpec R} (h : x ≠ y) :
   have hne : P.asIdeal ≠ Q.asIdeal := fun he => h (congrArg toPatch (PrimeSpectrum.ext he))
   by_cases hPQ : P.asIdeal ≤ Q.asIdeal
   · obtain ⟨a, haQ, haP⟩ :=
-      IsConcreteLE.not_le_iff_exists.1 (fun hsub => hne (le_antisymm hPQ hsub))
+      not_le_iff_exists_mem_notMem.1 (fun hsub => hne (le_antisymm hPQ hsub))
     refine ⟨patchSet ((basicOpen a : Opens (PrimeSpectrum R)) : Set (PrimeSpectrum R)),
       isClopen_patchSet_basicOpen a, ?_, ?_⟩
     · exact (PrimeSpectrum.mem_basicOpen a P).2 haP
     · exact fun hc => ((PrimeSpectrum.mem_basicOpen a Q).1 hc) haQ
-  · obtain ⟨a, haP, haQ⟩ := IsConcreteLE.not_le_iff_exists.1 hPQ
+  · obtain ⟨a, haP, haQ⟩ := not_le_iff_exists_mem_notMem.1 hPQ
     refine ⟨(patchSet ((basicOpen a : Opens (PrimeSpectrum R)) : Set (PrimeSpectrum R)))ᶜ,
       (isClopen_patchSet_basicOpen a).compl, ?_, ?_⟩
     · exact fun hc => ((PrimeSpectrum.mem_basicOpen a P).1 hc) haP
@@ -824,7 +824,7 @@ theorem not_isFGCRing_quotient_of_isThinPatch_three {Y : Set (PrimeSpectrum R)}
     intro U U' W W' hW hW' hWe hW'e hd
     by_contra hc
     obtain ⟨y, hyW, hymin⟩ :=
-      inter_minSet_nonempty_of_isOpen hY (hW.inter hW') (Set.nonempty_iff_ne_empty.mpr hc)
+      inter_minSet_nonempty_of_isOpen hY (hW.inter hW') (Set.ne_empty_iff_nonempty.mpr hc)
     have h1 : y ∈ U ∩ Y := by
       have : y ∈ W ∩ minSet Y := ⟨hyW.1, hymin⟩
       rw [hWe] at this

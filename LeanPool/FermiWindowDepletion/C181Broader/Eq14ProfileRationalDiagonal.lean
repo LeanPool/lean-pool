@@ -34,7 +34,7 @@ theorem eq14_bounded_antitone_rational_subsequence (B : ℝ) (f : ℕ → ℝ �
   obtain ⟨u, -, φ, hφ, hLim⟩ := hc.isSeqCompact (x := curve) (fun _ => mem_univ _)
   let g (q : ℚ) : ℝ := (u q).val
   have hq (q : ℚ) : Tendsto (fun j : ℕ => f (φ j) (q : ℝ)) atTop (𝓝 (g q)) :=
-    (continuous_subtype_val.tendsto (u q)).comp ((tendsto_pi_nhds.mp hLim) q)
+    (continuous_subtypeVal.tendsto (u q)).comp ((tendsto_pi_nhds.mp hLim) q)
   refine ⟨g, φ, hφ, ?_, (fun q => (u q).property), hq⟩
   intro p q hpq
   have hle : (p : ℝ) ≤ (q : ℝ) := Rat.cast_le.mpr hpq

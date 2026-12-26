@@ -190,7 +190,7 @@ theorem isNilpotent_of_nil [IsNoetherianRing R] (U : Ideal R) [U.IsTwoSided]
   -- It suffices to show `U ≤ K`.
   suffices hUK : U ≤ K by rw [le_antisymm hUK hKU]; exact hKnil
   by_contra hUK
-  obtain ⟨a₀, ha₀U, ha₀K⟩ : ∃ a ∈ U, a ∉ K := IsConcreteLE.not_le_iff_exists.mp hUK
+  obtain ⟨a₀, ha₀U, ha₀K⟩ : ∃ a ∈ U, a ∉ K := not_le_iff_exists_mem_notMem.mp hUK
   -- Step 2: among `a ∈ U \ K`, pick one whose relative annihilator is maximal.
   obtain ⟨-, ⟨a, haU, haK, rfl⟩, hJmax⟩ :=
     set_has_maximal_iff_noetherian.mpr (inferInstance : IsNoetherian R R)

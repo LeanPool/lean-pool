@@ -304,14 +304,14 @@ namespace AVRegularity.CycleReference
 /-- Translation of odd slots by a fixed even slot displacement. -/
 def oddSlotAddEquiv (K : ℤ) (hK : Even K) :
     {k : ℤ // Odd k} ≃ {k : ℤ // Odd k} where
-  toFun k := ⟨k.1 + K, by
-    rcases k.2 with ⟨a, ha⟩
+  toFun k := ⟨k.val + K, by
+    rcases k.property with ⟨a, ha⟩
     rcases hK with ⟨b, hb⟩
     refine ⟨a + b, ?_⟩
     rw [ha, hb]
     ring⟩
-  invFun k := ⟨k.1 - K, by
-    rcases k.2 with ⟨a, ha⟩
+  invFun k := ⟨k.val - K, by
+    rcases k.property with ⟨a, ha⟩
     rcases hK with ⟨b, hb⟩
     refine ⟨a - b, ?_⟩
     rw [ha, hb]
@@ -338,27 +338,27 @@ theorem ocL_sq_int_mod_four (α q : ℝ) (Λ m : ℕ) :
 theorem ocPi_add_mod4zero (k : {k : ℤ // Odd k}) (K : ℤ) (hK : Even K)
     (hK4 : K % 4 = 0) :
     ocPi (oddSlotAddEquiv K hK k) = ocPi k := by
-  have hmod : (k.1 + K) % 4 = k.1 % 4 := by omega
-  by_cases hk : k.1 % 4 = 1 <;>
+  have hmod : (k.val + K) % 4 = k.val % 4 := by omega
+  by_cases hk : k.val % 4 = 1 <;>
     simp [ocPi, oddSlotAddEquiv, hk, hmod]
 
 theorem ocPi_add_mod4two (k : {k : ℤ // Odd k}) (K : ℤ) (hK : Even K)
     (hK4 : K % 4 = 2) :
     ocPi (oddSlotAddEquiv K hK k) = AVenhance.sigmaMat * ocPi k * AVenhance.sigmaMatᵀ := by
-  have hclass : k.1 % 4 = 1 ∨ k.1 % 4 = 3 := by
-    rcases k.2 with ⟨a, ha⟩
-    have hrem := Int.emod_lt k.1 (b := 4) (by norm_num)
-    have hnon := Int.emod_nonneg k.1 (b := 4) (by norm_num)
+  have hclass : k.val % 4 = 1 ∨ k.val % 4 = 3 := by
+    rcases k.property with ⟨a, ha⟩
+    have hrem := Int.emod_lt k.val (b := 4) (by norm_num)
+    have hnon := Int.emod_nonneg k.val (b := 4) (by norm_num)
     omega
-  have hmod : (k.1 + K) % 4 = (k.1 % 4 + 2) % 4 := by
+  have hmod : (k.val + K) % 4 = (k.val % 4 + 2) % 4 := by
     rw [Int.add_emod, hK4]
   rcases hclass with hk | hk
-  · have hs : (k.1 + K) % 4 = 3 := by rw [hmod, hk]; norm_num
+  · have hs : (k.val + K) % 4 = 3 := by rw [hmod, hk]; norm_num
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [ocPi, oddSlotAddEquiv, AVenhance.sigmaMat, Matrix.mul_apply,
         Fin.sum_univ_two, hk, hs]
-  · have hs : (k.1 + K) % 4 = 1 := by rw [hmod, hk]; norm_num
+  · have hs : (k.val + K) % 4 = 1 := by rw [hmod, hk]; norm_num
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [ocPi, oddSlotAddEquiv, AVenhance.sigmaMat, Matrix.mul_apply,
@@ -370,25 +370,25 @@ theorem pulseMatrixSum_time_shift {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hKτ : (K : ℝ) * ocTau α q Λ m = N)
     (hJPP : (J : ℝ) * ocTauPP α q Λ m = N) :
     (∑' k : {k : ℤ // Odd k},
-      (ocPulse α q Λ ζ m k.1 (t + N) * ocPulseMemory α q Λ ζ m ν k.1 (t + N)) • ocPi k) =
+      (ocPulse α q Λ ζ m k.val (t + N) * ocPulseMemory α q Λ ζ m ν k.val (t + N)) • ocPi k) =
     (∑' k : {k : ℤ // Odd k},
-      (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k) := by
+      (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k) := by
   classical
   let e := oddSlotAddEquiv K hK
   let f : {k : ℤ // Odd k} → Matrix (Fin 2) (Fin 2) ℝ := fun k =>
-    (ocPulse α q Λ ζ m k.1 (t + N) * ocPulseMemory α q Λ ζ m ν k.1 (t + N)) • ocPi k
+    (ocPulse α q Λ ζ m k.val (t + N) * ocPulseMemory α q Λ ζ m ν k.val (t + N)) • ocPi k
   change (∑' k, f k) = _
   calc
     (∑' k, f k) = ∑' k, f (e k) := (Equiv.tsum_eq e f).symm
     _ = ∑' k : {k : ℤ // Odd k},
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k := by
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k := by
       apply tsum_congr
       intro k
-      change (ocPulse α q Λ ζ m (k.1 + K) (t + N) *
-          ocPulseMemory α q Λ ζ m ν (k.1 + K) (t + N)) •
+      change (ocPulse α q Λ ζ m (k.val + K) (t + N) *
+          ocPulseMemory α q Λ ζ m ν (k.val + K) (t + N)) •
             ocPi (e k) = _
-      rw [pulse_time_shift hΛ k.1 K J t N hKτ hJPP,
-        pulseMemory_time_shift hΛ ν k.1 K J t N hKτ hJPP,
+      rw [pulse_time_shift hΛ k.val K J t N hKτ hJPP,
+        pulseMemory_time_shift hΛ ν k.val K J t N hKτ hJPP,
         ocPi_add_mod4zero k K hK hK4]
 
 theorem refFlux_time_shift_four {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
@@ -419,24 +419,24 @@ theorem refFlux_time_shift_four {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
 
 theorem ocPi_diagonal (k : {k : ℤ // Odd k}) :
     ocPi k = Matrix.diagonal (fun i : Fin 2 =>
-      if k.1 % 4 = 1 then (if i = 1 then (1 : ℝ) else 0)
+      if k.val % 4 = 1 then (if i = 1 then (1 : ℝ) else 0)
       else if i = 0 then 1 else 0) := by
-  by_cases hk : k.1 % 4 = 1 <;> ext i j <;>
+  by_cases hk : k.val % 4 = 1 <;> ext i j <;>
     fin_cases i <;> fin_cases j <;> simp [ocPi, Matrix.diagonal, hk]
 
 theorem ocPi_smul_posSemidef (k : {k : ℤ // Odd k}) {c : ℝ} (hc : 0 ≤ c) :
     (c • ocPi k).PosSemidef := by
   rw [ocPi_diagonal]
   rw [show c • Matrix.diagonal (fun i : Fin 2 =>
-      if k.1 % 4 = 1 then (if i = 1 then (1 : ℝ) else 0)
+      if k.val % 4 = 1 then (if i = 1 then (1 : ℝ) else 0)
       else if i = 0 then 1 else 0) =
-    Matrix.diagonal (fun i => c * (if k.1 % 4 = 1 then
+    Matrix.diagonal (fun i => c * (if k.val % 4 = 1 then
       (if i = 1 then (1 : ℝ) else 0) else if i = 0 then 1 else 0)) by
       ext i j
       simp [Matrix.diagonal]]
   apply Matrix.PosSemidef.diagonal
   intro i
-  by_cases hk : k.1 % 4 = 1 <;> by_cases hi : i = 1 <;> by_cases h0 : i = 0 <;>
+  by_cases hk : k.val % 4 = 1 <;> by_cases hi : i = 1 <;> by_cases h0 : i = 0 <;>
     simp_all
 
 theorem ocPi_upper_posSemidef (k : {k : ℤ // Odd k}) {H c : ℝ}
@@ -444,41 +444,41 @@ theorem ocPi_upper_posSemidef (k : {k : ℤ // Odd k}) {H c : ℝ}
   rw [ocPi_diagonal]
   have hdiag : H • (1 : Matrix (Fin 2) (Fin 2) ℝ) -
       c • Matrix.diagonal (fun i : Fin 2 =>
-        if k.1 % 4 = 1 then (if i = 1 then (1 : ℝ) else 0)
+        if k.val % 4 = 1 then (if i = 1 then (1 : ℝ) else 0)
         else if i = 0 then 1 else 0) =
-      Matrix.diagonal (fun i => H - c * (if k.1 % 4 = 1 then
+      Matrix.diagonal (fun i => H - c * (if k.val % 4 = 1 then
         (if i = 1 then (1 : ℝ) else 0) else if i = 0 then 1 else 0)) := by
       ext i j
       fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
   rw [hdiag]
   apply Matrix.PosSemidef.diagonal
   intro i
-  by_cases hk : k.1 % 4 = 1 <;> by_cases hi : i = 1 <;> by_cases h0 : i = 0 <;>
+  by_cases hk : k.val % 4 = 1 <;> by_cases hi : i = 1 <;> by_cases h0 : i = 0 <;>
     simp_all
 
 theorem pulseMatrixSum_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) :
-    (∃ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t ≠ 0 ∧
+    (∃ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t ≠ 0 ∧
       (∑' j : {j : ℤ // Odd j},
-        (ocPulse α q Λ ζ m j.1 t * ocPulseMemory α q Λ ζ m ν j.1 t) • ocPi j) =
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k) ∨
-    ((∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t = 0) ∧
+        (ocPulse α q Λ ζ m j.val t * ocPulseMemory α q Λ ζ m ν j.val t) • ocPi j) =
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k) ∨
+    ((∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t = 0) ∧
       (∑' j : {j : ℤ // Odd j},
-        (ocPulse α q Λ ζ m j.1 t * ocPulseMemory α q Λ ζ m ν j.1 t) • ocPi j) = 0) := by
+        (ocPulse α q Λ ζ m j.val t * ocPulseMemory α q Λ ζ m ν j.val t) • ocPi j) = 0) := by
   classical
   let f : {j : ℤ // Odd j} → Matrix (Fin 2) (Fin 2) ℝ := fun j =>
-    (ocPulse α q Λ ζ m j.1 t * ocPulseMemory α q Λ ζ m ν j.1 t) • ocPi j
-  by_cases hex : ∃ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t ≠ 0
+    (ocPulse α q Λ ζ m j.val t * ocPulseMemory α q Λ ζ m ν j.val t) • ocPi j
+  by_cases hex : ∃ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t ≠ 0
   · rcases hex with ⟨k, hk⟩
     left
     refine ⟨k, hk, ?_⟩
     change (∑' j, f j) = f k
     rw [tsum_eq_single k]
     intro j hj
-    have hpj : ocPulse α q Λ ζ m j.1 t = 0 := by
+    have hpj : ocPulse α q Λ ζ m j.val t = 0 := by
       by_contra hne
-      have heq : k.1 = j.1 := odd_pulse_support_unique hΛ hζ
-        (k := k.1) (j := j.1) (t := t) k.2 j.2 hk hne
+      have heq : k.val = j.val := odd_pulse_support_unique hΛ hζ
+        (k := k.val) (j := j.val) (t := t) k.property j.property hk hne
       exact hj (Subtype.ext heq.symm)
     simp [f, hpj]
   · right
@@ -487,7 +487,7 @@ theorem pulseMatrixSum_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
       by_contra hk
       exact hex ⟨k, hk⟩
     · change (∑' j, f j) = 0
-      have hpzero : ∀ j : {j : ℤ // Odd j}, ocPulse α q Λ ζ m j.1 t = 0 := by
+      have hpzero : ∀ j : {j : ℤ // Odd j}, ocPulse α q Λ ζ m j.val t = 0 := by
         intro j
         by_contra hj
         exact hex ⟨j, hj⟩
@@ -500,27 +500,27 @@ theorem pulseMatrixSum_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
 
 theorem pulseMatrixSum_eq_at_active {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ)
-    (k : {k : ℤ // Odd k}) (hk : ocPulse α q Λ ζ m k.1 t ≠ 0) :
+    (k : {k : ℤ // Odd k}) (hk : ocPulse α q Λ ζ m k.val t ≠ 0) :
     (∑' j : {j : ℤ // Odd j},
-      (ocPulse α q Λ ζ m j.1 t * ocPulseMemory α q Λ ζ m ν j.1 t) • ocPi j) =
-      (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k := by
+      (ocPulse α q Λ ζ m j.val t * ocPulseMemory α q Λ ζ m ν j.val t) • ocPi j) =
+      (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k := by
   classical
   rw [tsum_eq_single k]
   intro j hj
-  have hpj : ocPulse α q Λ ζ m j.1 t = 0 := by
+  have hpj : ocPulse α q Λ ζ m j.val t = 0 := by
     by_contra hne
-    have heq : k.1 = j.1 := odd_pulse_support_unique hΛ hζ
-      (k := k.1) (j := j.1) (t := t) k.2 j.2 hk hne
+    have heq : k.val = j.val := odd_pulse_support_unique hΛ hζ
+      (k := k.val) (j := j.val) (t := t) k.property j.property hk hne
     exact hj (Subtype.ext heq.symm)
   simp [hpj]
 
 theorem pulseMatrixSum_eq_zero_of_quiet {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
-    (ν t : ℝ) (hp : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t = 0) :
+    (ν t : ℝ) (hp : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t = 0) :
     (∑' j : {j : ℤ // Odd j},
-      (ocPulse α q Λ ζ m j.1 t * ocPulseMemory α q Λ ζ m ν j.1 t) • ocPi j) = 0 := by
+      (ocPulse α q Λ ζ m j.val t * ocPulseMemory α q Λ ζ m ν j.val t) • ocPi j) = 0 := by
   calc
     (∑' j : {j : ℤ // Odd j},
-      (ocPulse α q Λ ζ m j.1 t * ocPulseMemory α q Λ ζ m ν j.1 t) • ocPi j) =
+      (ocPulse α q Λ ζ m j.val t * ocPulseMemory α q Λ ζ m ν j.val t) • ocPi j) =
         ∑' _j : {j : ℤ // Odd j}, (0 : Matrix (Fin 2) (Fin 2) ℝ) := by
       apply tsum_congr
       intro j
@@ -533,43 +533,43 @@ theorem pulseMatrixSum_time_shift_flip {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → �
     (hKτ : (K : ℝ) * ocTau α q Λ m = N)
     (hJPP : (J : ℝ) * ocTauPP α q Λ m = N) :
     (∑' k : {k : ℤ // Odd k},
-      (ocPulse α q Λ ζ m k.1 (t + N) * ocPulseMemory α q Λ ζ m ν k.1 (t + N)) • ocPi k) =
+      (ocPulse α q Λ ζ m k.val (t + N) * ocPulseMemory α q Λ ζ m ν k.val (t + N)) • ocPi k) =
     AVenhance.sigmaMat *
       (∑' k : {k : ℤ // Odd k},
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k) *
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k) *
       AVenhance.sigmaMatᵀ := by
   classical
   let e := oddSlotAddEquiv K hK
-  by_cases hex : ∃ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t ≠ 0
+  by_cases hex : ∃ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t ≠ 0
   · rcases hex with ⟨k, hk⟩
-    have hk' : ocPulse α q Λ ζ m (e k).1 (t + N) ≠ 0 := by
-      change ocPulse α q Λ ζ m (k.1 + K) (t + N) ≠ 0
-      rw [pulse_time_shift hΛ k.1 K J t N hKτ hJPP]
+    have hk' : ocPulse α q Λ ζ m (e k).val (t + N) ≠ 0 := by
+      change ocPulse α q Λ ζ m (k.val + K) (t + N) ≠ 0
+      rw [pulse_time_shift hΛ k.val K J t N hKτ hJPP]
       exact hk
     rw [pulseMatrixSum_eq_at_active hΛ hζ ν (t + N) (e k) hk',
       pulseMatrixSum_eq_at_active hΛ hζ ν t k hk]
-    change (ocPulse α q Λ ζ m (k.1 + K) (t + N) *
-        ocPulseMemory α q Λ ζ m ν (k.1 + K) (t + N)) • ocPi (e k) = _
-    rw [pulse_time_shift hΛ k.1 K J t N hKτ hJPP,
-      pulseMemory_time_shift hΛ ν k.1 K J t N hKτ hJPP,
+    change (ocPulse α q Λ ζ m (k.val + K) (t + N) *
+        ocPulseMemory α q Λ ζ m ν (k.val + K) (t + N)) • ocPi (e k) = _
+    rw [pulse_time_shift hΛ k.val K J t N hKτ hJPP,
+      pulseMemory_time_shift hΛ ν k.val K J t N hKτ hJPP,
       ocPi_add_mod4two k K hK hK4]
     simp
-  · have hpzero : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t = 0 := by
+  · have hpzero : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t = 0 := by
       intro k
       by_contra hk
       exact hex ⟨k, hk⟩
-    have hpzero' : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 (t + N) = 0 := by
+    have hpzero' : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val (t + N) = 0 := by
       intro k
       by_contra hk
       have hback := pulse_time_shift (α := α) (q := q) (Λ := Λ) (m := m) (ζ := ζ)
-        hΛ (k.1 - K) K J t N hKτ hJPP
-      have hindex : (k.1 - K) + K = k.1 := by ring
-      have hval : ocPulse α q Λ ζ m (k.1 - K) t ≠ 0 := by
+        hΛ (k.val - K) K J t N hKτ hJPP
+      have hindex : (k.val - K) + K = k.val := by ring
+      have hval : ocPulse α q Λ ζ m (k.val - K) t ≠ 0 := by
         intro hz
         apply hk
         rw [← hindex, hback, hz]
-      exact hval (hpzero ⟨k.1 - K, by
-        rcases k.2 with ⟨a, ha⟩
+      exact hval (hpzero ⟨k.val - K, by
+        rcases k.property with ⟨a, ha⟩
         rcases hK with ⟨b, hb⟩
         exact ⟨a - b, by rw [ha, hb]; ring⟩⟩)
     rw [pulseMatrixSum_eq_zero_of_quiet ν (t + N) hpzero',
@@ -652,33 +652,33 @@ theorem refFlux_pointwise_posSemidef {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ
   rcases pulseMatrixSum_single (α := α) (q := q) (Λ := Λ) (m := m) (ζ := ζ)
       hΛ hζ ν t with hactive | hquiet
   · rcases hactive with ⟨k, hpk, hsum⟩
-    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.1 t
+    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.val t
     have hm := ocPulseMemory_range (α := α) (q := q) (Λ := Λ) (m := m)
-      hΛ hζ ν hν k.1 t
+      hΛ hζ ν hν k.val t
     let c : ℝ := ocMu q Λ m ν * ocHStar α q Λ m ν *
-      (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t)
+      (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t)
     have hc : 0 ≤ c := by
       dsimp [c]
       exact mul_nonneg (mul_nonneg hμ.le hH.le) (mul_nonneg hp.1 hm.1)
     have hnormalized : ocMu q Λ m ν *
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) ≤ 1 := by
-      have hprod : ocPulse α q Λ ζ m k.1 t *
-          (ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t) ≤ 1 * 1 :=
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) ≤ 1 := by
+      have hprod : ocPulse α q Λ ζ m k.val t *
+          (ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t) ≤ 1 * 1 :=
         mul_le_mul hp.2 hm.2 (mul_nonneg hμ.le hm.1) (by norm_num)
       calc
         ocMu q Λ m ν *
-            (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) =
-          ocPulse α q Λ ζ m k.1 t *
-            (ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t) := by ring
+            (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) =
+          ocPulse α q Λ ζ m k.val t *
+            (ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t) := by ring
         _ ≤ 1 := by simpa using hprod
     have hcH : c ≤ ocHStar α q Λ m ν := by
       dsimp [c]
       calc
         ocMu q Λ m ν * ocHStar α q Λ m ν *
-            (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) =
+            (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) =
           ocHStar α q Λ m ν *
             (ocMu q Λ m ν *
-              (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t)) := by ring
+              (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t)) := by ring
         _ ≤ ocHStar α q Λ m ν * 1 := mul_le_mul_of_nonneg_left hnormalized hH.le
         _ = ocHStar α q Λ m ν := by ring
     have hflux : ocRefFlux α q Λ ζ m ν t =
@@ -730,33 +730,33 @@ theorem refFlux_shape {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   rcases pulseMatrixSum_single (α := α) (q := q) (Λ := Λ) (m := m) (ζ := ζ)
       hΛ hζ ν t with hactive | hquiet
   · rcases hactive with ⟨k, hpk, hsum⟩
-    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.1 t
+    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.val t
     have hm := ocPulseMemory_range (α := α) (q := q) (Λ := Λ) (m := m)
-      hΛ hζ ν hν k.1 t
+      hΛ hζ ν hν k.val t
     let c : ℝ := ocMu q Λ m ν * ocHStar α q Λ m ν *
-      (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t)
+      (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t)
     have hc : 0 ≤ c := by
       dsimp [c]
       exact mul_nonneg (mul_nonneg hμ.le hH.le) (mul_nonneg hp.1 hm.1)
     have hnormalized : ocMu q Λ m ν *
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) ≤ 1 := by
-      have hprod : ocPulse α q Λ ζ m k.1 t *
-          (ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t) ≤ 1 * 1 :=
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) ≤ 1 := by
+      have hprod : ocPulse α q Λ ζ m k.val t *
+          (ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t) ≤ 1 * 1 :=
         mul_le_mul hp.2 hm.2 (mul_nonneg hμ.le hm.1) (by norm_num)
       calc
         ocMu q Λ m ν *
-            (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) =
-          ocPulse α q Λ ζ m k.1 t *
-            (ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t) := by ring
+            (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) =
+          ocPulse α q Λ ζ m k.val t *
+            (ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t) := by ring
         _ ≤ 1 := by simpa using hprod
     have hcH : c ≤ ocHStar α q Λ m ν := by
       dsimp [c]
       calc
         ocMu q Λ m ν * ocHStar α q Λ m ν *
-            (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) =
+            (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) =
           ocHStar α q Λ m ν *
             (ocMu q Λ m ν *
-              (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t)) := by ring
+              (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t)) := by ring
         _ ≤ ocHStar α q Λ m ν * 1 := mul_le_mul_of_nonneg_left hnormalized hH.le
         _ = ocHStar α q Λ m ν := by ring
     left
@@ -776,7 +776,7 @@ theorem refFlux_entry_norm_le {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     have hH := ocHStar_pos (α := α) (q := q) (Λ := Λ) (m := m) hΛ hν
     have hνc : 0 ≤ ν + c := by linarith
     rw [hflux]
-    fin_cases i <;> fin_cases j <;> by_cases hk : k.1 % 4 = 1 <;>
+    fin_cases i <;> fin_cases j <;> by_cases hk : k.val % 4 = 1 <;>
       simp [Matrix.smul_apply, ocPi, hk, Real.norm_eq_abs,
         abs_of_nonneg hν.le, abs_of_nonneg hνc] <;> linarith
   · rw [hquiet]
@@ -788,35 +788,35 @@ theorem refFlux_entry_norm_le {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
 private theorem pulseMatrixSum_entry_tsum {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (i j : Fin 2) :
     (∑' k : {k : ℤ // Odd k},
-      (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k) i j =
+      (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k) i j =
       ∑' k : {k : ℤ // Odd k},
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) * ocPi k i j := by
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) * ocPi k i j := by
   classical
   rcases pulseMatrixSum_single (α := α) (q := q) (Λ := Λ) (m := m) (ζ := ζ)
       hΛ hζ ν t with hactive | hquiet
   · rcases hactive with ⟨k₀, hk₀, hmatrix⟩
     have hzero (k : {k : ℤ // Odd k}) (hne : k ≠ k₀) :
-        ocPulse α q Λ ζ m k.1 t = 0 := by
+        ocPulse α q Λ ζ m k.val t = 0 := by
       by_contra hk
-      have heq := odd_pulse_support_unique hΛ hζ (k := k₀.1) (j := k.1)
-        (t := t) k₀.2 k.2 hk₀ hk
+      have heq := odd_pulse_support_unique hΛ hζ (k := k₀.val) (j := k.val)
+        (t := t) k₀.property k.property hk₀ hk
       exact hne (Subtype.ext heq.symm)
     have hscalar :
         (∑' k : {k : ℤ // Odd k},
-          (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) * ocPi k i j) =
-          (ocPulse α q Λ ζ m k₀.1 t * ocPulseMemory α q Λ ζ m ν k₀.1 t) * ocPi k₀ i j := by
+          (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) * ocPi k i j) =
+          (ocPulse α q Λ ζ m k₀.val t * ocPulseMemory α q Λ ζ m ν k₀.val t) * ocPi k₀ i j := by
       rw [tsum_eq_single k₀]
       · intro k hk
         simp [hzero k hk]
     have hcoord := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M i j) hmatrix
     calc
-      _ = (ocPulse α q Λ ζ m k₀.1 t * ocPulseMemory α q Λ ζ m ν k₀.1 t) *
+      _ = (ocPulse α q Λ ζ m k₀.val t * ocPulseMemory α q Λ ζ m ν k₀.val t) *
           ocPi k₀ i j := by simpa [Matrix.smul_apply] using hcoord
       _ = _ := hscalar.symm
   · rcases hquiet with ⟨hp, hmatrix⟩
     have hscalar :
         (∑' k : {k : ℤ // Odd k},
-          (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) * ocPi k i j) = 0 := by
+          (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) * ocPi k i j) = 0 := by
       calc
         _ = ∑' _k : {k : ℤ // Odd k}, (0 : ℝ) := by
           apply tsum_congr
@@ -833,25 +833,25 @@ theorem refFlux_entry_measurable {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (i j : Fin 2) : Measurable (fun t => ocRefFlux α q Λ ζ m ν t i j) := by
   have hterm (k : {k : ℤ // Odd k}) :
       Continuous (fun t : ℝ =>
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) * ocPi k i j) := by
-    have hp := ocPulse_continuous (α := α) (q := q) (Λ := Λ) (m := m) hζ k.1
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) * ocPi k i j) := by
+    have hp := ocPulse_continuous (α := α) (q := q) (Λ := Λ) (m := m) hζ k.val
     have hm := ocPulseMemory_continuous (α := α) (q := q) (Λ := Λ) (m := m)
-      hΛ hζ hν k.1
+      hΛ hζ hν k.val
     fun_prop
   have hsum : Measurable (fun t : ℝ =>
       ∑' k : {k : ℤ // Odd k},
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) * ocPi k i j) :=
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) * ocPi k i j) :=
     Measurable.tsum (fun k => (hterm k).measurable)
   have hformula : (fun t => ocRefFlux α q Λ ζ m ν t i j) = fun t =>
       (ν • (1 : Matrix (Fin 2) (Fin 2) ℝ)) i j +
         (ocMu q Λ m ν * ocHStar α q Λ m ν) *
           (∑' k : {k : ℤ // Odd k},
-            (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) * ocPi k i j) := by
+            (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) * ocPi k i j) := by
     funext t
     change ν • ((1 : Matrix (Fin 2) (Fin 2) ℝ) i j) +
       (ocMu q Λ m ν * ocHStar α q Λ m ν) •
         ((∑' k : {k : ℤ // Odd k},
-          (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) • ocPi k) i j) = _
+          (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) • ocPi k) i j) = _
     rw [pulseMatrixSum_entry_tsum (α := α) (q := q) (Λ := Λ) (m := m) (ζ := ζ)
       hΛ hζ ν t i j]
     simp [smul_eq_mul]
@@ -885,7 +885,7 @@ theorem refFlux_has_molecular_eigenvector {α q : ℝ} {Λ m : ℕ} {ζ : ℝ �
     ∃ v : Vec 2, v ≠ 0 ∧ (ocRefFlux α q Λ ζ m ν t).mulVec v = ν • v := by
   rcases refFlux_shape hΛ hζ hν with hactive | hquiet
   · rcases hactive with ⟨k, c, hflux, _, _⟩
-    by_cases hk : k.1 % 4 = 1
+    by_cases hk : k.val % 4 = 1
     · let v : Vec 2 := fun i => if i = 0 then 1 else 0
       have hv : v ≠ 0 := by
         intro hz

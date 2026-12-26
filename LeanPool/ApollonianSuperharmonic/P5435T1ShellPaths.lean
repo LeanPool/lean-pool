@@ -45,7 +45,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P5435T1ShellPaths (K : DiamondParameter) :
-    let k : Int := K.1
+    let k : Int := K.val
     let S := DiamondVertexDomains K false \ DiamondVertexDomains K true
     FourNeighborConnected S ∧
       ((⟨0, 0⟩ : GaussianInt) ∈ S ∧ ⟨0, 2 * k⟩ ∈ S) ∧
@@ -53,16 +53,16 @@ theorem P5435T1ShellPaths (K : DiamondParameter) :
 -- BODY
   classical
   dsimp only
-  let k : Int := K.1
+  let k : Int := K.val
   let S := DiamondVertexDomains K false \ DiamondVertexDomains K true
-  have hk : 0 < K.1 := K.2
+  have hk : 0 < K.val := K.property
   have bounds (x : GaussianInt) : x ∈ S ↔
-      x.re.natAbs ≤ K.1 ∧ (x.im-k).natAbs ≤ K.1 ∧
-        K.1 ≤ x.re.natAbs + (x.im-k).natAbs ∧
-        x.re.natAbs + (x.im-k).natAbs ≤ K.1+1 := by
+      x.re.natAbs ≤ K.val ∧ (x.im-k).natAbs ≤ K.val ∧
+        K.val ≤ x.re.natAbs + (x.im-k).natAbs ∧
+        x.re.natAbs + (x.im-k).natAbs ≤ K.val+1 := by
     change (max x.re.natAbs (max (x.im-k).natAbs
-      (x.re.natAbs + (x.im-k).natAbs - 1)) ≤ K.1 ∧
-        ¬ x.re.natAbs + (x.im-k).natAbs ≤ K.1-1) ↔ _
+      (x.re.natAbs + (x.im-k).natAbs - 1)) ≤ K.val ∧
+        ¬ x.re.natAbs + (x.im-k).natAbs ≤ K.val-1) ↔ _
     rw [max_le_iff, max_le_iff]
     omega
   let Q := fun x y : GaussianInt => x ∈ S ∧ y ∈ S ∧ FourNeighborAdjacent x y
@@ -77,8 +77,8 @@ theorem P5435T1ShellPaths (K : DiamondParameter) :
       exact (Relation.ReflTransGen.single ⟨e.2.1, e.1, hs⟩).trans ih
   let pt (sx sy : Int) (p r : Nat) : GaussianInt := ⟨sx*p, k+sy*r⟩
   have pmem (sx sy : Int) (hsx : sx=1 ∨ sx = -1) (hsy : sy=1 ∨ sy = -1)
-      (p r : Nat) (hp : p ≤ K.1) (hr : r ≤ K.1)
-      (hlo : K.1 ≤ p+r) (hhi : p+r ≤ K.1+1) : pt sx sy p r ∈ S := by
+      (p r : Nat) (hp : p ≤ K.val) (hr : r ≤ K.val)
+      (hlo : K.val ≤ p+r) (hhi : p+r ≤ K.val+1) : pt sx sy p r ∈ S := by
     rw [bounds]
     have he : (pt sx sy p r).re.natAbs = p := by
       rcases hsx with rfl | rfl <;> simp [pt]
@@ -101,19 +101,19 @@ theorem P5435T1ShellPaths (K : DiamondParameter) :
     · apply Or.inr; apply Or.inr; apply Or.inr
       ext <;> simp [pt]; ring
   have quadrant (sx sy : Int) (hsx : sx=1 ∨ sx = -1) (hsy : sy=1 ∨ sy = -1) :
-      ∀ p r : Nat, p ≤ K.1 → r ≤ K.1 → K.1 ≤ p+r → p+r ≤ K.1+1 →
-        Relation.ReflTransGen Q (pt sx sy p r) (pt sx sy 0 K.1) := by
+      ∀ p r : Nat, p ≤ K.val → r ≤ K.val → K.val ≤ p+r → p+r ≤ K.val+1 →
+        Relation.ReflTransGen Q (pt sx sy p r) (pt sx sy 0 K.val) := by
     intro p
     induction p with
     | zero =>
       intro r hp hr hlo hhi
-      have he : r=K.1 := by omega
+      have he : r=K.val := by omega
       subst r
       exact .refl
     | succ p ih =>
       intro r hp hr hlo hhi
       have hstart := pmem sx sy hsx hsy (p+1) r hp hr hlo hhi
-      by_cases hout : p+1+r=K.1+1
+      by_cases hout : p+1+r=K.val+1
       · have hnext := pmem sx sy hsx hsy p r (by omega) hr (by omega) (by omega)
         exact (Relation.ReflTransGen.single ⟨hstart, hnext, horiz sx sy hsx p r⟩).trans
           (ih r (by omega) hr (by omega) (by omega))
@@ -122,14 +122,14 @@ theorem P5435T1ShellPaths (K : DiamondParameter) :
         exact (Relation.ReflTransGen.single ⟨hstart, hpeak, vert sx sy hsy (p+1) r⟩).trans
           ((Relation.ReflTransGen.single ⟨hpeak, hnext, horiz sx sy hsx p (r+1)⟩).trans
             (ih (r+1) (by omega) (by omega) (by omega) (by omega)))
-  let top := pt 1 1 0 K.1
-  let bot := pt 1 (-1) 0 K.1
+  let top := pt 1 1 0 K.val
+  let bot := pt 1 (-1) 0 K.val
   have bridge : Relation.ReflTransGen Q top bot := by
-    have h1 := quadrant 1 1 (Or.inl rfl) (Or.inl rfl) K.1 0
+    have h1 := quadrant 1 1 (Or.inl rfl) (Or.inl rfl) K.val 0
       (by omega) (by omega) (by omega) (by omega)
-    have h2 := quadrant 1 (-1) (Or.inl rfl) (Or.inr rfl) K.1 0
+    have h2 := quadrant 1 (-1) (Or.inl rfl) (Or.inr rfl) K.val 0
       (by omega) (by omega) (by omega) (by omega)
-    have he : pt 1 (-1) K.1 0 = pt 1 1 K.1 0 := by simp [pt]
+    have he : pt 1 (-1) K.val 0 = pt 1 1 K.val 0 := by simp [pt]
     rw [he] at h2
     exact (reverse h1).trans h2
   have signed (n : Int) : ∃ s : Int, (s=1 ∨ s = -1) ∧ n=s*(n.natAbs : Int) := by
@@ -149,13 +149,13 @@ theorem P5435T1ShellPaths (K : DiamondParameter) :
     have hq := quadrant sx sy hsx hsy _ _ hp hr hlo hhi
     rw [← hxpt] at hq
     rcases hsy with rfl | rfl
-    · have he : pt sx 1 0 K.1=top := by simp [pt, top]
+    · have he : pt sx 1 0 K.val=top := by simp [pt, top]
       rw [he] at hq
       exact hq.trans bridge
-    · have he : pt sx (-1) 0 K.1=bot := by simp [pt, bot]
+    · have he : pt sx (-1) 0 K.val=bot := by simp [pt, bot]
       rw [he] at hq
       exact hq
-  have hbot : bot ∈ S := pmem 1 (-1) (Or.inl rfl) (Or.inr rfl) 0 K.1
+  have hbot : bot ∈ S := pmem 1 (-1) (Or.inl rfl) (Or.inr rfl) 0 K.val
     (by omega) (by omega) (by omega) (by omega)
   refine ⟨?_, ?_, ?_⟩
   · refine ⟨⟨bot, hbot⟩, ?_⟩
@@ -170,18 +170,18 @@ theorem P5435T1ShellPaths (K : DiamondParameter) :
         (hc.imp (fun _ _ he => he.2.2))
   · constructor
     · convert hbot using 1; ext <;> simp [bot, pt, k]
-    · have ht := pmem 1 1 (Or.inl rfl) (Or.inl rfl) 0 K.1
+    · have ht := pmem 1 1 (Or.inl rfl) (Or.inl rfl) 0 K.val
         (by omega) (by omega) (by omega) (by omega)
       convert ht using 1; ext <;> simp [pt, k]; ring
   · constructor
-    · have ht := pmem 1 1 (Or.inl rfl) (Or.inl rfl) K.1 1
+    · have ht := pmem 1 1 (Or.inl rfl) (Or.inl rfl) K.val 1
         (by omega) (by omega) (by omega) (by omega)
       convert ht using 1; ext <;> simp [pt, k]
-    · have ht := pmem (-1) (-1) (Or.inr rfl) (Or.inr rfl) 1 (K.1-1)
+    · have ht := pmem (-1) (-1) (Or.inr rfl) (Or.inr rfl) 1 (K.val-1)
         (by omega) (by omega) (by omega) (by omega)
       convert ht using 1
       ext <;> simp only [Int.reduceNeg, Nat.cast_one, mul_one, pt, neg_mul, one_mul, k]
-      have hcast : ((K.1-1 : Nat) : Int)=(K.1 : Int)-1 := by omega
+      have hcast : ((K.val-1 : Nat) : Int)=(K.val : Int)-1 := by omega
       rw [hcast]
       ring
 

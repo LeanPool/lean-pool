@@ -98,7 +98,7 @@ theorem constant_eq_top_iff (F : TestFamily) :
 theorem Holds.mono {F : TestFamily} {C C' : NNReal} (h : Holds F C) (hCC' : C ≤ C') :
     Holds F C' := by
   intro f
-  exact (h f).trans (mul_le_mul_of_nonneg_right hCC' (F.energy f).2)
+  exact (h f).trans (mul_le_mul_of_nonneg_right hCC' (F.energy f).val_nonneg)
 
 /-- Zero variance over zero energy has Rayleigh quotient zero. -/
 theorem rayleigh_zero_zero {F : TestFamily} {f : F.Test}

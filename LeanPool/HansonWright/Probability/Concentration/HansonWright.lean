@@ -1093,7 +1093,7 @@ lemma integral_exp_sq_series_term_le_of_hasSubgaussianMGF_of_le {μ : Measure Ω
     _ = exp 1 * (θ * C0 * exp 1) ^ m := by
         rw [show (m + 1 : ℝ) = (m : ℝ) + 1 by norm_num, exp_add]
         rw [show exp (m : ℝ) = exp 1 ^ m by
-          rw [show (m : ℝ) = (m : ℝ) * 1 by ring, Real.exp_nat_mul]]
+          rw [show (m : ℝ) = (m : ℝ) * 1 by ring, Real.exp_natCast_mul]]
         rw [mul_pow, mul_pow]
         ring
 

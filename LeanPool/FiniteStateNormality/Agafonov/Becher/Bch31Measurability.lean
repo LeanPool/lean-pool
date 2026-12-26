@@ -115,11 +115,11 @@ private theorem config_pos_le {b l : ℕ} (M : Transducer b l)
             simpa [Transducer.config, hprev] using hc
           have hd : d.pos j ≤ t := ih d hprev j
           change
-            (M.step d.state (fun i => x i.1 (d.pos i.1))).map
+            (M.step d.state (fun i => x i.val (d.pos i.val))).map
               (fun r => ⟨r.1, fun k =>
                 if k ∈ M.mask d.state then d.pos k + 1 else d.pos k, d.out ++ r.2⟩) =
               some c at hnext
-          cases hs : M.step d.state (fun i => x i.1 (d.pos i.1)) with
+          cases hs : M.step d.state (fun i => x i.val (d.pos i.val)) with
           | none =>
               simp [hs] at hnext
           | some r =>
@@ -321,8 +321,8 @@ theorem measurableSet_rhoCond_lt_one {b : ℕ} :
       {p : StreamPair b | rhoCond p.1 p.2 < (1 : ℝ≥0∞)} =
         ⋃ M : {M : Transducer b 2 // Compressor M},
           {p : StreamPair b |
-            M.1.Accepts (input2 p.1 p.2) ∧
-              M.1.ratio Nat.two_pos (input2 p.1 p.2) < (1 : ℝ≥0∞)} := by
+            M.val.Accepts (input2 p.1 p.2) ∧
+              M.val.ratio Nat.two_pos (input2 p.1 p.2) < (1 : ℝ≥0∞)} := by
     ext p
     simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
@@ -333,7 +333,7 @@ theorem measurableSet_rhoCond_lt_one {b : ℕ} :
       exact (rhoCond_lt_one_iff p.1 p.2).mpr ⟨M, hM, hA, hR⟩
   rw [hset]
   exact MeasurableSet.iUnion fun M =>
-    (measurableSet_accepts M.1).inter (measurableSet_ratio_lt_one M.1)
+    (measurableSet_accepts M.val).inter (measurableSet_ratio_lt_one M.val)
 
 
 end Agafonov.Becher

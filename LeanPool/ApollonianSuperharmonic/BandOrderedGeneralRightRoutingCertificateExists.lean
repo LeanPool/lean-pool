@@ -57,7 +57,7 @@ private theorem hrootBand :
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (N : ProtoTile), ∀ (h : PartialOdometer), ∀ (k :
             PartialOdometer), ∀ (x : GaussianInt), ∀ (normalization :
             BandOrderedGeneralRightNormalizationCertificate C T N h k x), BandPrototile
-            normalization.normalizedCircle.1.1 normalization.normalizedRoot ) := by
+            normalization.normalizedCircle.val.val normalization.normalizedRoot ) := by
   classical
   intro C T N h k x normalization
   rw [← normalization.normalized_circle_eq]
@@ -578,7 +578,7 @@ theorem BandOrderedGeneralRightRoutingCertificateExists
 -- BODY
   let q := normalization.normalizedPresentation
   have hedge := RightRoutingGeometry.hedge C T N h k x normalization interface
-  have hfixedBand : BandPrototile normalization.normalizedFixedCircle.1.1
+  have hfixedBand : BandPrototile normalization.normalizedFixedCircle.val.val
       normalization.normalizedFixed :=
     TileOdometerBandPrototile _ _ _ normalization.normalized_fixed_odometer
   have hrootRegular := LatticeEdgeRegularity normalization.normalizedCircle

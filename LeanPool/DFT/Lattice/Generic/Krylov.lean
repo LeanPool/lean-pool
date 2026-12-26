@@ -131,7 +131,7 @@ theorem zeroSet_closed_nowhere {P : MvPolynomial V ℝ} (hP : P ≠ 0) :
       interior {v : V → ℝ | MvPolynomial.eval v P = 0} = ∅ := by
   refine ⟨isClosed_eq (MvPolynomial.continuous_eval P) continuous_const, ?_⟩
   by_contra hne
-  obtain ⟨z, hz⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨z, hz⟩ := Set.ne_empty_iff_nonempty.mpr hne
   exact hP (eq_zero_of_vanish_on_open isOpen_interior hz (fun v hv => interior_subset hv))
 
 omit [DecidableEq V] in

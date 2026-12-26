@@ -95,9 +95,9 @@ theorem force_slot_morrey_scaling_le {a P τ : ℝ} (ha : 0 < a) (hP : 0 < P)
       ← ENNReal.rpow_natCast, ENNReal.inv_rpow, ← ENNReal.rpow_neg]
     norm_num
   have hcell (z : ParabolicPoint) (r : {r : ℝ // 0 < r}) :
-      morreyCell P τ (fun w => f (scalingParabolic a z₀ w)) z r.1 =
+      morreyCell P τ (fun w => f (scalingParabolic a z₀ w)) z r.val =
         ENNReal.ofReal a ^ (-5 / τ : ℝ) *
-          morreyCell P τ f (scalingParabolic a z₀ z) (a * r.1) := by
+          morreyCell P τ f (scalingParabolic a z₀ z) (a * r.val) := by
     unfold morreyCell
     rw [force_slot_power_integral_scaling ha, hJac,
       ENNReal.mul_rpow_of_nonneg _ _ (one_div_nonneg.mpr hP.le), ← ENNReal.rpow_mul,
@@ -114,7 +114,7 @@ theorem force_slot_morrey_scaling_le {a P τ : ℝ} (ha : 0 < a) (hP : 0 < P)
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   exact le_iSup_of_le (scalingParabolic a z₀ z)
     (le_iSup (fun s : {s : ℝ // 0 < s} =>
-      morreyCell P τ f (scalingParabolic a z₀ z) s.1) ⟨a * r.1, mul_pos ha r.2⟩)
+      morreyCell P τ f (scalingParabolic a z₀ z) s.val) ⟨a * r.val, mul_pos ha r.property⟩)
 
 /-- A numerical bound for an indicated source transports with both the
 field amplitude and the parabolic Morrey scaling factor retained. -/

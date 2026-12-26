@@ -256,7 +256,7 @@ omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 theorem finitePrimesAbove_weightedOrder_eq_normOrder
     (p : HeightOneSpectrum K[X]) (x : L) (hx : x ≠ 0) :
     (∑ P : p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L),
-        (P.1.inertiaDeg K[X] : ℤ) *
+        (P.val.inertiaDeg K[X] : ℤ) *
           finitePlaceOrder (primeOverHeightOne p P)
             ((ratFuncFiniteIntegralClosureFractionRingEquiv K L).symm x)) =
       ratFuncFiniteOrder p (Algebra.norm (RatFunc K) x) := by
@@ -266,7 +266,7 @@ theorem finitePrimesAbove_weightedOrder_eq_normOrder
     (R := K[X]) (S := RatFuncFiniteIntegralClosure K L) p y
   change finitePlaceOrder p (Algebra.norm (FractionRing K[X]) y) =
     ∑ P : p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L),
-      (P.1.inertiaDeg K[X] : ℤ) *
+      (P.val.inertiaDeg K[X] : ℤ) *
         finitePlaceOrder (primeOverHeightOne p P) y at hcount
   have hnorm_ne : Algebra.norm (FractionRing K[X]) y ≠ 0 := by
     intro hzero
@@ -287,7 +287,7 @@ theorem primesAboveInfinity_weightedOrder_eq_normInfinityOrder
     (x : L) (hx : x ≠ 0) :
     (∑ P : (ratFuncInfinityPlace K).asIdeal.primesOver
         (RatFuncInfinityIntegralClosure K L),
-      (P.1.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
+      (P.val.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
         finitePlaceOrder (primeOverHeightOne (ratFuncInfinityPlace K) P)
           ((ratFuncInfinityIntegralClosureFractionRingEquiv K L).symm x)) =
       ratFuncInfinityOrder (Algebra.norm (RatFunc K) x) := by
@@ -299,7 +299,7 @@ theorem primesAboveInfinity_weightedOrder_eq_normInfinityOrder
       (Algebra.norm (FractionRing (RatFuncInfinityIntegers K)) y) =
     ∑ P : (ratFuncInfinityPlace K).asIdeal.primesOver
         (RatFuncInfinityIntegralClosure K L),
-      (P.1.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
+      (P.val.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
         finitePlaceOrder (primeOverHeightOne (ratFuncInfinityPlace K) P) y at hcount
   have hnorm_ne :
       Algebra.norm (FractionRing (RatFuncInfinityIntegers K)) y ≠ 0 := by
@@ -323,7 +323,7 @@ def finiteExtensionFinitePlaceDegreeSum (x : L) : ℤ :=
   (ratFuncFiniteDivisor (Algebra.norm (RatFunc K) x)).sum
     (fun p _ ↦
       (∑ P : p.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L),
-        (P.1.inertiaDeg K[X] : ℤ) *
+        (P.val.inertiaDeg K[X] : ℤ) *
           finitePlaceOrder (primeOverHeightOne p P)
             ((ratFuncFiniteIntegralClosureFractionRingEquiv K L).symm x)) *
       (ratFuncFinitePlaceDegree p : ℤ))
@@ -332,7 +332,7 @@ def finiteExtensionFinitePlaceDegreeSum (x : L) : ℤ :=
 def finiteExtensionInfinityOrderSum (x : L) : ℤ :=
   ∑ P : (ratFuncInfinityPlace K).asIdeal.primesOver
       (RatFuncInfinityIntegralClosure K L),
-    (P.1.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
+    (P.val.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
       finitePlaceOrder (primeOverHeightOne (ratFuncInfinityPlace K) P)
         ((ratFuncInfinityIntegralClosureFractionRingEquiv K L).symm x)
 

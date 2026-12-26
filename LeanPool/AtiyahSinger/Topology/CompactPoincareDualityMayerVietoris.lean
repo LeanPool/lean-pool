@@ -85,10 +85,10 @@ theorem compactPoincareDuality_bijective_of_mayerVietoris_square
   let iV : C(↥(U ⊓ V), V) := ContinuousMap.inclusion Set.inter_subset_right
   have hiU : IsOpenEmbedding iU :=
     IsOpenEmbedding.inclusion Set.inter_subset_left
-      ((U ⊓ V).isOpen.preimage continuous_subtype_val)
+      ((U ⊓ V).isOpen.preimage continuous_subtypeVal)
   have hiV : IsOpenEmbedding iV :=
     IsOpenEmbedding.inclusion Set.inter_subset_right
-      ((U ⊓ V).isOpen.preimage continuous_subtype_val)
+      ((U ⊓ V).isOpen.preimage continuous_subtypeVal)
   -- The first two squares use the same restricted orientations and actual inclusions.
   have hd (p q : ℕ) (h : p + q = n) :
       (dH q).hom.comp (compactPoincareDuality OI p q h).hom =

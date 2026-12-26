@@ -128,7 +128,7 @@ noncomputable def toGame :
   μ := G.μ
   μ_nonneg := G.μ_nonneg
   μ_sum_one := G.μ_sum_one
-  D x y a b := decide (G.Accepts x y a.1 b.1)
+  D x y a b := decide (G.Accepts x y a.val b.val)
 
 /-- The quantum value of a tailored game. -/
 noncomputable def valStar : ℝ := quantumValue G.toGame

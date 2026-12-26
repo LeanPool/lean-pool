@@ -316,8 +316,8 @@ theorem countable_avoidance
       exact hC_ne_max P hP (le_antisymm hP_le hM_le)
   have exists_avoid : ∀ P ∈ C, ∀ n : ℕ, ∃ z ∈ I * 𝔪 ^ n, z ∉ P :=
     fun P hP n => Set.not_subset.mp (key_sublemma P hP n)
-  have hC_ne : C.Nonempty := Set.nonempty_iff_ne_empty.mpr hC_empty
-  have hD_ne : D.Nonempty := Set.nonempty_iff_ne_empty.mpr hD_empty
+  have hC_ne : C.Nonempty := Set.ne_empty_iff_nonempty.mp hC_empty
+  have hD_ne : D.Nonempty := Set.ne_empty_iff_nonempty.mp hD_empty
   have hCD_nonempty : (C ×ˢ D).Nonempty := Set.Nonempty.prod hC_ne hD_ne
   obtain ⟨enum, henum⟩ := (hC_countable.prod hD_countable).exists_surjective hCD_nonempty
   let P_of : ℕ → Ideal T := fun n => (enum n).val.1

@@ -36,7 +36,7 @@ def OdometerStringRespect (C : BandCircle) (orientation : Bool) (base R S : Prot
     (tiles : List ProtoTile) (hs : List PartialOdometer) : Prop :=
 -- BODY
   TileString C orientation base R S tiles ∧
-    List.Forall₂ (fun T h => TileOdometer C.1.1 T h) tiles hs ∧
+    List.Forall₂ (fun T h => TileOdometer C.val.val T h) tiles hs ∧
     (tiles.zip hs).IsChain (fun X Y => LeftLatticeAdjacent C X.1 Y.1 X.2 Y.2)
 
 end ApollonianSuperharmonic

@@ -130,19 +130,19 @@ theorem Embedding.posMap_mem_cut (e : Embedding d d') (t : SlotLabel σ) {U : Se
 
 /-- The vertex map of `e` at `t`, into a cut of `I'_t` keeping the image of the old `t`-tile. -/
 def Embedding.cutFactor (e : Embedding d d') (t : SlotLabel σ) (U : Set (d'.tile t))
-    (hU : ∀ x, e.onTile t x ∈ U) : d.Vertex t.1 ↪o d'.cut t U :=
-  OrderEmbedding.ofStrictMono (fun p => ⟨e.vertexMap t.1 p, e.posMap_mem_cut t hU p.1⟩)
-    (fun _ _ h => (e.vertexMap t.1).strictMono h)
+    (hU : ∀ x, e.onTile t x ∈ U) : d.Vertex t.val ↪o d'.cut t U :=
+  OrderEmbedding.ofStrictMono (fun p => ⟨e.vertexMap t.val p, e.posMap_mem_cut t hU p.val⟩)
+    (fun _ _ h => (e.vertexMap t.val).strictMono h)
 
 theorem Embedding.cutFactor_cutVertex (e : Embedding d d') (t : SlotLabel σ)
     (U : Set (d'.tile t)) (hU : ∀ x, e.onTile t x ∈ U) :
-    (e.cutFactor t U hU).trans (d'.cutVertex t U) = e.vertexMap t.1 := by
+    (e.cutFactor t U hU).trans (d'.cutVertex t U) = e.vertexMap t.val := by
   ext
   rfl
 
 theorem Embedding.initIncl_cutFactor (e : Embedding d d') (t : SlotLabel σ)
     (U : Set (d'.tile t)) (hU : ∀ x, e.onTile t x ∈ U) :
-    (d.initIncl t.1).trans (e.cutFactor t U hU) = d'.cutInit t U := by
+    (d.initIncl t.val).trans (e.cutFactor t U hU) = d'.cutInit t U := by
   ext
   rfl
 
@@ -159,23 +159,23 @@ variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
 (aec.tex 4420 "This base contains X_t"). -/
 theorem tiledMap_mem_cutPoints (pX : TiledPresentation T d PX) (pY : TiledPresentation T d' PY)
     (e : TiledOrders.Embedding d d') (t : SlotLabel σ) (U : Set (d'.tile t))
-    (hU : ∀ x, e.onTile t x ∈ U) {x : (X.vertex t.1).carrier} (hx : x ∈ X.inP t.1) :
-    tiledMap pX pY e t.1 x ∈ pY.cutPoints t U := by
-  let φ := (T.E.map (e.cutFactor t U hU)).comp (pX.iso t.1).toEmbedding
+    (hU : ∀ x, e.onTile t x ∈ U) {x : (X.vertex t.val).carrier} (hx : x ∈ X.inP t.val) :
+    tiledMap pX pY e t.val x ∈ pY.cutPoints t U := by
+  let φ := (T.E.map (e.cutFactor t U hU)).comp (pX.iso t.val).toEmbedding
   have hφ : K.Strong φ :=
-    K.strong_trans _ _ (strong_of_equiv K (pX.iso t.1) (X.inK t.1)) (T.E.map_strong _)
-  have sq (y) : pY.cutMap t U (φ y) = tiledMap pX pY e t.1 y := by
-    apply (pY.iso t.1).injective
-    change pY.iso t.1 ((pY.iso t.1).symm _) = _
+    K.strong_trans _ _ (strong_of_equiv K (pX.iso t.val) (X.inK t.val)) (T.E.map_strong _)
+  have sq (y) : pY.cutMap t U (φ y) = tiledMap pX pY e t.val y := by
+    apply (pY.iso t.val).injective
+    change pY.iso t.val ((pY.iso t.val).symm _) = _
     rw [Language.Equiv.apply_symm_apply, iso_tiledMap, ← e.cutFactor_cutVertex t U hU]
     exact (DFunLike.congr_fun (T.E.map_comp (e.cutFactor t U hU) (d'.cutVertex t U))
-      (pX.iso t.1 y)).symm
-  have cp : φ.comp (PX.copy t.1) = (cutModel (T := T) t U).copy := by
+      (pX.iso t.val y)).symm
+  have cp : φ.comp (PX.copy t.val) = (cutModel (T := T) t U).copy := by
     ext a
-    change T.E.map (e.cutFactor t U hU) (pX.iso t.1 (PX.copy t.1 a)) =
+    change T.E.map (e.cutFactor t U hU) (pX.iso t.val (PX.copy t.val a)) =
       T.E.map (d'.cutInit t U) (T.copy a)
     rw [pX.pointed, ← e.initIncl_cutFactor t U hU]
-    exact (DFunLike.congr_fun (T.E.map_comp (d.initIncl t.1) (e.cutFactor t U hU))
+    exact (DFunLike.congr_fun (T.E.map_comp (d.initIncl t.val) (e.cutFactor t U hU))
       (T.copy a)).symm
   rw [PX.inP_eq] at hx
   exact ⟨φ x, inPointSet_map D φ hφ cp hx, sq x⟩

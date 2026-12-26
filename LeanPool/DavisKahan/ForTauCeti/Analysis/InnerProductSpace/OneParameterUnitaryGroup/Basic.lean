@@ -173,21 +173,21 @@ uniqueness of limits in the Hausdorff space `H`. -/
 noncomputable def generator (U : OneParameterUnitaryGroup (H := H)) : H →ₗ.[ℂ] H where
   domain := generatorDomain U
   toFun :=
-  { toFun := fun x => x.2.choose
+  { toFun := fun x => x.property.choose
     map_add' := by
       intro x y
-      refine tendsto_nhds_unique (x + y).2.choose_spec ?_
+      refine tendsto_nhds_unique (x + y).property.choose_spec ?_
       have h : genDiffQuot U ((x + y : generatorDomain U) : H)
              = genDiffQuot U (x : H) + genDiffQuot U (y : H) := by
         rw [Submodule.coe_add, genDiffQuot_add]
-      rw [h]; exact x.2.choose_spec.add y.2.choose_spec
+      rw [h]; exact x.property.choose_spec.add y.property.choose_spec
     map_smul' := by
       intro c x
-      refine tendsto_nhds_unique (c • x).2.choose_spec ?_
+      refine tendsto_nhds_unique (c • x).property.choose_spec ?_
       have h : genDiffQuot U ((c • x : generatorDomain U) : H)
              = c • genDiffQuot U (x : H) := by
         rw [Submodule.coe_smul, genDiffQuot_smul]
-      rw [h, RingHom.id_apply]; exact x.2.choose_spec.const_smul c }
+      rw [h, RingHom.id_apply]; exact x.property.choose_spec.const_smul c }
 
 /-- The generator's domain, unfolded. -/
 @[simp] lemma generator_domain (U : OneParameterUnitaryGroup (H := H)) :
@@ -195,7 +195,7 @@ noncomputable def generator (U : OneParameterUnitaryGroup (H := H)) : H →ₗ.[
 /-- The defining property: the generator is the limit of the difference quotient. -/
 lemma generator_tendsto (U : OneParameterUnitaryGroup (H := H)) (x : (generator U).domain) :
     Tendsto (genDiffQuot U (x : H)) (𝓝[≠] 0) (𝓝 (generator U x)) :=
-  x.2.choose_spec
+  x.property.choose_spec
 
 /-! ### Symmetry -/
 
@@ -282,7 +282,7 @@ lemma isSelfAdjoint_of_surjective_addSub
   intro w hw                                        -- hw : w ∈ (A.adjoint).domain
   set W : (A.adjoint).domain := ⟨w, hw⟩ with hWdef
   obtain ⟨x, hx⟩ := hminus (A.adjoint W - I • (W : H))   -- hx : A x - I•(x:H) = A† W - I•(W:H)
-  have hxin : (x : H) ∈ (A.adjoint).domain := (hsym.le_adjoint hdense).1 x.2
+  have hxin : (x : H) ∈ (A.adjoint).domain := (hsym.le_adjoint hdense).1 x.property
   have hxeq : A.adjoint (⟨(x : H), hxin⟩ : (A.adjoint).domain) = A x :=
     ((hsym.le_adjoint hdense).2 (x := x) (y := ⟨(x : H), hxin⟩) rfl).symm
   set W' : (A.adjoint).domain := W - ⟨(x : H), hxin⟩ with hW'def
@@ -299,7 +299,7 @@ lemma isSelfAdjoint_of_surjective_addSub
     have hWcoe : (W : H) = w := by rw [hWdef]
     rw [← hWcoe]; exact hWx
   subst hwx
-  exact ⟨hw, x.2, hxeq⟩
+  exact ⟨hw, x.property, hxeq⟩
 
 /-! ### The time-reversed group -/
 

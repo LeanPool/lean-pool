@@ -60,7 +60,7 @@ noncomputable def representative (condition : Condition21 P)
 
 theorem q_representative (condition : Condition21 P)
     (q : condition.orderValues) :
-    condition.q (condition.representative q) = q.1 :=
+    condition.q (condition.representative q) = q.val :=
   (Classical.choose_spec (Finset.mem_image.mp q.property)).2
 
 /-- Distinct order values have distinct chosen representatives. -/
@@ -82,7 +82,7 @@ noncomputable def normalizedSelected (condition : Condition21 P) :
 /-- The duplicate-free list of exact abelianized orders. -/
 noncomputable def normalizedQ (condition : Condition21 P) :
     Fin condition.orderValues.card → ℕ :=
-  fun i ↦ (condition.valueEquiv i).1
+  fun i ↦ (condition.valueEquiv i).val
 
 theorem normalizedQ_injective (condition : Condition21 P) :
     Function.Injective condition.normalizedQ := by
@@ -93,7 +93,7 @@ theorem normalizedQ_injective (condition : Condition21 P) :
 theorem normalizedQ_pos (condition : Condition21 P)
     (i : Fin condition.orderValues.card) :
     0 < condition.normalizedQ i := by
-  change 0 < (condition.valueEquiv i).1
+  change 0 < (condition.valueEquiv i).val
   rw [← condition.q_representative (condition.valueEquiv i)]
   exact condition.q_pos _
 
@@ -163,7 +163,7 @@ noncomputable def extendedDegree (condition : Condition21 P) (j : Fin n) : ℕ :
     exact if hj : condition.IsNormalizedSelected j then
       condition.normalizedQ (condition.normalizedPreimage j hj)
     else
-      condition.degreeBound + j.1 + 1
+      condition.degreeBound + j.val + 1
 
 theorem extendedDegree_selected (condition : Condition21 P)
     (i : Fin condition.orderValues.card) :

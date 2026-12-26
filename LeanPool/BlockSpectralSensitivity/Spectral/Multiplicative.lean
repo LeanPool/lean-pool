@@ -269,7 +269,7 @@ theorem sum_sq_fibreNorm (g : Input V → Bool) (ψ : Input (W × V) → ℝ) :
 /-- Splitting an input of `comp f g` into its `w`-th block and everything else. -/
 def blockEquiv (w : W) :
     Input V × {x : Input (W × V) // blk x w = zeroInput V} ≃ Input (W × V) where
-  toFun p := setBlk p.2.1 w p.1
+  toFun p := setBlk p.2.val w p.1
   invFun x := ⟨blk x w, setBlk x w (zeroInput V), Function.update_self w _ (blk x)⟩
   left_inv := by
     rintro ⟨z, x, hx⟩
@@ -279,10 +279,10 @@ def blockEquiv (w : W) :
 /-- Every input decomposes as a value for the `w`-th block together with an input whose `w`-th
 block is zero, so a sum over all inputs splits accordingly. -/
 theorem sum_setBlk (w : W) (F : Input (W × V) → ℝ) :
-    ∑ y : {x : Input (W × V) // blk x w = zeroInput V}, ∑ a : Input V, F (setBlk y.1 w a)
+    ∑ y : {x : Input (W × V) // blk x w = zeroInput V}, ∑ a : Input V, F (setBlk y.val w a)
       = ∑ x : Input (W × V), F x := by
   rw [← Fintype.sum_prod_type_right (f := fun p : Input V ×
-    {x : Input (W × V) // blk x w = zeroInput V} ↦ F (setBlk p.2.1 w p.1))]
+    {x : Input (W × V) // blk x w = zeroInput V} ↦ F (setBlk p.2.val w p.1))]
   exact Equiv.sum_comp (blockEquiv (V := V) w) F
 
 /-- Applying `A_g` inside the block `w` and the identity elsewhere is an operator of norm at
@@ -295,39 +295,39 @@ theorem sum_sq_block_le (g : Input V → Bool) (ψ : Input (W × V) → ℝ) (b 
     fun w' hw' ↦ flipSet_apply_of_notMem (Finset.notMem_singleton.mpr hw')
   rw [sq_fibreNorm, ← sum_setBlk w, ← sum_setBlk w, Finset.mul_sum]
   refine Finset.sum_le_sum fun y _ ↦ ?_
-  by_cases hP : ∀ w' : W, w' ≠ w → topBits g y.1 w' = b w'
-  · -- Off `w` the input `setBlk y.1 w a` already agrees with `b`, so lying in the fibre over
+  by_cases hP : ∀ w' : W, w' ≠ w → topBits g y.val w' = b w'
+  · -- Off `w` the input `setBlk y.val w a` already agrees with `b`, so lying in the fibre over
     -- any such `c` is a condition on the single bit `g a`.
-    have hL : ∀ a : Input V, (topBits g (setBlk y.1 w a) = b) ↔ (g a = b w) :=
-      topBits_setBlk_eq_iff g y.1 w hP
-    have hR (a : Input V) : (topBits g (setBlk y.1 w a) = flipSet b {w}) ↔ ¬ (g a = b w) := by
-      rw [topBits_setBlk_eq_iff g y.1 w (fun w' hw' ↦ (hP w' hw').trans (hflip w' hw').symm) a,
+    have hL : ∀ a : Input V, (topBits g (setBlk y.val w a) = b) ↔ (g a = b w) :=
+      topBits_setBlk_eq_iff g y.val w hP
+    have hR (a : Input V) : (topBits g (setBlk y.val w a) = flipSet b {w}) ↔ ¬ (g a = b w) := by
+      rw [topBits_setBlk_eq_iff g y.val w (fun w' hw' ↦ (hP w' hw').trans (hflip w' hw').symm) a,
         flipSet_apply_of_mem (Finset.mem_singleton_self w)]
       cases b w <;> simp
     have hLsum (a : Input V) :
-        (if topBits g (setBlk y.1 w a) = b then
-            (adj g *ᵥ fun z ↦ ψ (setBlk (setBlk y.1 w a) w z)) (blk (setBlk y.1 w a) w)
+        (if topBits g (setBlk y.val w a) = b then
+            (adj g *ᵥ fun z ↦ ψ (setBlk (setBlk y.val w a) w z)) (blk (setBlk y.val w a) w)
           else 0) ^ 2
-          = (if g a = b w then (adj g *ᵥ fun z ↦ ψ (setBlk y.1 w z)) a else 0) ^ 2 := by
+          = (if g a = b w then (adj g *ᵥ fun z ↦ ψ (setBlk y.val w z)) a else 0) ^ 2 := by
       simp only [setBlk_setBlk, blk_setBlk, Function.update_self]
       by_cases hga : g a = b w
       · rw [ite_eq_left ((hL a).2 hga), ite_eq_left hga]
       · rw [ite_eq_right fun h ↦ hga ((hL a).1 h), ite_eq_right hga]
     have hRsum (a : Input V) :
-        (if topBits g (setBlk y.1 w a) = flipSet b {w} then ψ (setBlk y.1 w a) else 0) ^ 2
-          = (if g a = b w then 0 else ψ (setBlk y.1 w a)) ^ 2 := by
+        (if topBits g (setBlk y.val w a) = flipSet b {w} then ψ (setBlk y.val w a) else 0) ^ 2
+          = (if g a = b w then 0 else ψ (setBlk y.val w a)) ^ 2 := by
       by_cases hga : g a = b w
       · rw [ite_eq_right fun h ↦ (hR a).1 h hga, ite_eq_left hga]
       · rw [ite_eq_left ((hR a).2 hga), ite_eq_right hga]
     rw [Finset.sum_congr rfl fun a _ ↦ hLsum a, Finset.sum_congr rfl fun a _ ↦ hRsum a]
-    exact sum_sq_adj_mulVec_side_le g (fun z ↦ ψ (setBlk y.1 w z)) (b w)
-  · -- Off `w` the input `setBlk y.1 w a` disagrees with `b`, so both sides vanish.
+    exact sum_sq_adj_mulVec_side_le g (fun z ↦ ψ (setBlk y.val w z)) (b w)
+  · -- Off `w` the input `setBlk y.val w a` disagrees with `b`, so both sides vanish.
     push Not at hP
     obtain ⟨w', hw'ne, hw'⟩ := hP
-    have hw'flip : topBits g y.1 w' ≠ flipSet b {w} w' := by
+    have hw'flip : topBits g y.val w' ≠ flipSet b {w} w' := by
       rw [hflip w' hw'ne]
       exact hw'
-    simp [topBits_setBlk_ne g y.1 w hw'ne hw', topBits_setBlk_ne g y.1 w hw'ne hw'flip]
+    simp [topBits_setBlk_ne g y.val w hw'ne hw', topBits_setBlk_ne g y.val w hw'ne hw'flip]
 
 /-- The `w`-th summand of the master identity, restricted to the fibre of `topBits g` over `b`.
 This is `sum_sq_block_le` with the constant `A_f b b^w` pulled out of the sum. -/

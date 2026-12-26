@@ -171,7 +171,7 @@ theorem abs_hBase_le (u : ℝ) : |hBase u| ≤ 5 * u ^ 2 := by
     have key : (2 - u) ^ 3 * Real.exp (u - 1 / 2) ≤ 5 := by
       have e1 : (2 - u) ^ 3 = 8 * (1 - u / 2) ^ 3 := by ring
       have e2 : Real.exp (-(u / 2)) ^ 3 * Real.exp (u - 1 / 2) = Real.exp (-(u / 2) - 1 / 2) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; push_cast; ring
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; push_cast; ring
       have e3 : Real.exp (-(u / 2) - 1 / 2) ≤ Real.exp (-(1 / 2)) :=
         Real.exp_le_exp.2 (by linarith)
       have := exp_neg_half_le

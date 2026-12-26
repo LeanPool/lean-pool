@@ -243,6 +243,23 @@ theorem isSymbol_weightedAdjointDifference {m : ℝ}
   rw [heq]
   exact (h₁.add isOpen_univ h₂).add isOpen_univ h₃
 
+omit hHE hHF in
+private theorem isSmoothingOperator_zero :
+    IsSmoothingOperator μ (0 : smoothSections (n := n) (r := q) F →ₗ[ℂ]
+      smoothSections (n := n) (r := r) E) := by
+  let K₀ : SmoothKernel (n := n) (r := q) (q := r) F E :=
+    { toFun := fun _ _ ↦ 0
+      isSmooth := by
+        intro e f _ _
+        change ContMDiffOn _ _ ∞ (fun z : M × M ↦
+          kernelInFrames F E (fun _ _ ↦ 0) e f z) _
+        simp only [kernelInFrames, ContinuousLinearMap.zero_comp,
+          ContinuousLinearMap.comp_zero]
+        exact contMDiffOn_const }
+  refine ⟨K₀, ?_⟩
+  ext u x
+  simp [SmoothKernel.toLinearMap, SmoothKernel.apply, K₀]
+
 -- The weighted local representation retains its pairing and principal remainders together.
 /-- A single local adjoint representation retains its map and its Hermitian principal class. -/
 theorem PseudodifferentialPiece.exists_representation_formalAdjoint {m : ℝ}
@@ -410,18 +427,7 @@ theorem PseudodifferentialPiece.exists_representation_formalAdjoint {m : ℝ}
     (show IsMetricFormalAdjoint h k μ L.toLinearMap T from hT).unique hpair
   refine ⟨1, fun _ ↦ LT, ?_, ?_⟩
   · rw [hmap, Fin.sum_univ_one, sub_self]
-    let K₀ : SmoothKernel (n := n) (r := q) (q := r) F E :=
-      { toFun := fun _ _ ↦ 0
-        isSmooth := by
-          intro e f _ _
-          change ContMDiffOn _ _ ∞ (fun z : M × M ↦
-            kernelInFrames F E (fun _ _ ↦ 0) e f z) _
-          simp only [kernelInFrames, ContinuousLinearMap.zero_comp,
-            ContinuousLinearMap.comp_zero]
-          exact contMDiffOn_const }
-    refine ⟨K₀, ?_⟩
-    ext u x
-    simp [SmoothKernel.toLinearMap, SmoothKernel.apply, K₀]
+    exact isSmoothingOperator_zero
   rw [Fin.sum_univ_one, globalPrincipalSymbolAdjoint_class]
   apply (globalPrincipalSymbolClass_eq_iff F E m _ _).mpr
   -- Retain all three remainders of order m-1 before canceling the density weights.

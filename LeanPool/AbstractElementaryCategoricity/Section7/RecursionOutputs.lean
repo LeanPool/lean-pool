@@ -55,7 +55,7 @@ theorem infra_78_limit_inv5_cocone (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     (g : ∀ j, SystemArrow K oneVertexShape (P.scheme.asSystem hκ Xb) (P.scheme.asSystem hκ (X j)))
     (hg : ∀ {a b : Set.Iio δ} (h : a ≤ b), SystemArrow.comp (g a) (sX h) = g b)
     {uIdx : Type u} (b : ∀ j, uIdx → Occurrence K oneVertexShape (P.scheme.asSystem hκ (Y j)))
-    (hidx : #uIdx ≤ σ) (hcof : #uIdx < (Ordinal.ToType.toOrd δ).1.cof)
+    (hidx : #uIdx ≤ σ) (hcof : #uIdx < (Ordinal.ToType.toOrd δ).val.cof)
     (h5 : ∀ j, IsTiedFree (g j) ((infra78MarkTuple (pair j) (b j)).restrict (g j) trivial)
       (infra78MarkTuple (pair j) (b j)) (Equiv.refl _))
     (Xδ Yδ : P.scheme.Object κ hκ)
@@ -217,7 +217,7 @@ amalgamation + transitivity), limit stages by tied continuity on the chosen cove
 cofinality (e.g. finite marks, `infra_78_rc_inv5_all_finite`). -/
 theorem infra_78_rc_inv5_all (hidx : #(uIdx ⊕ cIdx) ≤ σ)
     (hcof : ∀ δ : (Order.succ ρ).ord.ToType, Order.IsSuccLimit δ →
-      #uIdx < (Ordinal.ToType.toOrd δ).1.cof)
+      #uIdx < (Ordinal.ToType.toOrd δ).val.cof)
     (h5seed : infra78StageInv5 Xb s0) (k : (Order.succ ρ).ord.ToType) :
     infra78StageInv5 Xb (infra78RcObj Xb hℓel cand s0 e0 k) := by
   have hsop := infra_78_succOp_stageArr Xb (infra78Rcl ρ hℓel) cand
@@ -246,8 +246,8 @@ theorem infra_78_rc_inv5_all (hidx : #(uIdx ⊕ cIdx) ≤ σ)
       ((infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY h).onVertex PUnit.unit x =
         (infra78RcMap Xb hℓel cand s0 e0 i j).2 x := fun h x =>
     infra_78_pairMatrix_stepY_apply hρκ s0 _ _ hsop h x
-  have IH' : ∀ j : Set.Iio k, infra78StageInv5 Xb (infra78RcObj Xb hℓel cand s0 e0 j.1) :=
-    fun j => IH j.1 j.2
+  have IH' : ∀ j : Set.Iio k, infra78StageInv5 Xb (infra78RcObj Xb hℓel cand s0 e0 j.val) :=
+    fun j => IH j.val j.property
   have hcoh := infra_78_opMatrix_coherent hρκ Xb (infra78Rcl ρ hℓel) cand s0 e0
   obtain ⟨j0, hj0⟩ := not_isMin_iff.1 hk.not_isMin
   have hgk : infra78IsArr Xb (infra78RcObj Xb hℓel cand s0 e0 k).X (infra78RcObj Xb hℓel
@@ -260,43 +260,43 @@ theorem infra_78_rc_inv5_all (hidx : #(uIdx ⊕ cIdx) ≤ σ)
     exact h
   refine ⟨hgk, ?_⟩
   exact infra_78_limit_inv5_cocone σ hσ hμT.1 (infra_73_tail_succ hμT) hk
-    (fun j => (infra78RcObj Xb hℓel cand s0 e0 j.1).X) (fun j =>
-      (infra78RcObj Xb hℓel cand s0 e0 j.1).Y) (fun j =>
-      infra78ToArr (infra78RcObj Xb hℓel cand s0 e0 j.1).hp)
-    (fun {a b} h => (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepX (show a.1 ≤ b.1 from h))
+    (fun j => (infra78RcObj Xb hℓel cand s0 e0 j.val).X) (fun j =>
+      (infra78RcObj Xb hℓel cand s0 e0 j.val).Y) (fun j =>
+      infra78ToArr (infra78RcObj Xb hℓel cand s0 e0 j.val).hp)
+    (fun {a b} h => (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepX (show a.val ≤ b.val from h))
     (fun h₁ h₂ => hM.1 h₁ h₂) Xb
     (fun j => infra78ToArr (IH' j).1)
     (fun {a b} h => infra_78_arrow_ext fun x =>
-      ((hsX (show a.1 ≤ b.1 from h) _).trans ((congrArg _ (infra_78_toArr_apply _ x)).trans
-        (congrFun (hcoh a.1 b.1 h).1 x).symm)).trans (infra_78_toArr_apply _ x).symm)
-    (fun j => infra78StageMark (infra78RcObj Xb hℓel cand s0 e0 j.1)) hu (hcof k hk)
+      ((hsX (show a.val ≤ b.val from h) _).trans ((congrArg _ (infra_78_toArr_apply _ x)).trans
+        (congrFun (hcoh a.val b.val h).1 x).symm)).trans (infra_78_toArr_apply _ x).symm)
+    (fun j => infra78StageMark (infra78RcObj Xb hℓel cand s0 e0 j.val)) hu (hcof k hk)
     (fun j => (IH' j).2)
     (infra78RcObj Xb hℓel cand s0 e0 k).X (infra78RcObj Xb hℓel cand s0 e0 k).Y (fun j =>
-      (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepX j.2.le) (fun j =>
-      (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY j.2.le)
+      (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepX j.property.le) (fun j =>
+      (infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY j.property.le)
     (infra78ToArr (infra78RcObj Xb hℓel cand s0 e0 k).hp)
-    (fun {a c'} h => (hM.1 (show a.1 ≤ c'.1 from h) c'.2.le).symm)
-    (fun j => (infra78RcMatrix hρκ Xb hℓel cand s0 e0).comm j.2.le)
+    (fun {a c'} h => (hM.1 (show a.val ≤ c'.val from h) c'.property.le).symm)
+    (fun j => (infra78RcMatrix hρκ Xb hℓel cand s0 e0).comm j.property.le)
     (fun x => by
       obtain ⟨j, hj, y, hy⟩ := hCont.1 k hk x
       exact ⟨⟨j, hj⟩, y, hy⟩)
     (infra78ToArr hgk)
     (fun j => infra_78_arrow_ext fun x =>
-      ((hsX j.2.le _).trans ((congrArg _ (infra_78_toArr_apply _ x)).trans
-        (congrFun (hcoh j.1 k j.2.le).1 x).symm)).trans (infra_78_toArr_apply _ x).symm)
+      ((hsX j.property.le _).trans ((congrArg _ (infra_78_toArr_apply _ x)).trans
+        (congrFun (hcoh j.val k j.property.le).1 x).symm)).trans (infra_78_toArr_apply _ x).symm)
     (infra78StageMark (infra78RcObj Xb hℓel cand s0 e0 k))
     (fun j u => by
       change (⟨PUnit.unit, (infra78RcObj Xb hℓel cand s0 e0 k).e.b u⟩ : Occurrence K
         oneVertexShape _) =
-        ⟨PUnit.unit, ((infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY j.2.le).onVertex
-          PUnit.unit ((infra78RcObj Xb hℓel cand s0 e0 j.1).e.b u)⟩
-      rw [(hcoh j.1 k j.2.le).2]
+        ⟨PUnit.unit, ((infra78RcMatrix hρκ Xb hℓel cand s0 e0).stepY j.property.le).onVertex
+          PUnit.unit ((infra78RcObj Xb hℓel cand s0 e0 j.val).e.b u)⟩
+      rw [(hcoh j.val k j.property.le).2]
       exact congrArg (fun y => (⟨PUnit.unit, y⟩ : Occurrence K oneVertexShape
-        (P.scheme.asSystem _ (infra78RcObj Xb hℓel cand s0 e0 k).Y))) (hsY j.2.le _).symm)
+        (P.scheme.asSystem _ (infra78RcObj Xb hℓel cand s0 e0 k).Y))) (hsY j.property.le _).symm)
 
 /-- Finite marks are shorter than every limit cofinality. -/
 theorem infra_78_finite_lt_stage_cof [Finite uIdx] (δ : (Order.succ ρ).ord.ToType)
-    (hδ : Order.IsSuccLimit δ) : #uIdx < (Ordinal.ToType.toOrd δ).1.cof :=
+    (hδ : Order.IsSuccLimit δ) : #uIdx < (Ordinal.ToType.toOrd δ).val.cof :=
   (Cardinal.mk_lt_aleph0_iff.2 ‹_›).trans_le
     (Ordinal.aleph0_le_cof_iff.mpr (Ordinal.one_lt_cof_iff.mpr (infra_78_stg_ord_limit δ hδ).2))
 

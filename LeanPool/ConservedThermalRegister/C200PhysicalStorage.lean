@@ -519,7 +519,7 @@ theorem stationary_transfer {X : Type*} (q : X → ℝ≥0∞) (H P : X → X �
   calc
     _ ≤ eavg q (fun x => eavg (H x) (fun z => a z ^ 2)) :=
       tsum_le_tsum fun x =>
-        mul_le_mul_right ((pow_le_pow_left' (bound x) 2).trans (eavg_square _ a (hn x) ha)) _
+        mul_le_mul_right ((pow_le_pow_left (bound x) 2).trans (eavg_square _ a (hn x) ha)) _
     _ = eavg q (fun z => a z ^ 2) := by
       unfold eavg; simp only [← ENNReal.tsum_mul_left]; rw [tsum_comm]; apply tsum_congr;
       intro z
@@ -782,7 +782,7 @@ noncomputable section
 /-- Exponential weights multiply over the actual integer number of sites. -/
 theorem ee_nat_pow (x : ℝ) (m : ℕ) : ee x ^ m = ee (m * x) := by
   unfold ee
-  rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, Real.exp_nat_mul]
+  rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, Real.exp_natCast_mul]
 
 /-- Coefficient in the negative log of the least good-shell Gibbs point mass. -/
 def atomExponent (u T A : ℝ) :=

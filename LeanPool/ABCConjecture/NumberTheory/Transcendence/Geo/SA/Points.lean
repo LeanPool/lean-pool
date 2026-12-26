@@ -119,7 +119,7 @@ lemma frontier_finite {s : Set ℝ} (hs : SA k (fun x => x ∈ s)) : (frontier s
 
 lemma finite_or_interior {s : Set ℝ} (hs : SA k (fun x => x ∈ s)) :
     s.Finite ∨ (interior s).Nonempty := by
-  rw [Set.nonempty_iff_ne_empty]
+  rw [← Set.ne_empty_iff_nonempty]
   exact or_iff_not_imp_right.mpr fun h =>
     hs.frontier_finite.subset fun _ hx =>
       ⟨subset_closure hx, by rw [not_not.mp h]; simp⟩

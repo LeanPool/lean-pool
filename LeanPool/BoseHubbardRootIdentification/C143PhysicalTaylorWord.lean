@@ -54,7 +54,7 @@ private theorem cornerCoefficient_supported (G : SimpleGraph (Option V))
     change cornerCoefficient G J U s n x a = 0
     rw [cornerCoefficient, ite_eq_left hb, activeCoefficient,
       schrodingerCoreGenerator_eq_drivenCoreAction, smul_pow, LinearMap.smul_apply]
-    simp only [Finsupp.smul_apply, hz, smul_zero]
+    simp only [smul_apply, hz, smul_zero]
 
 /-- A prefix coefficient of total order `n` can reach only sector `k+n`. -/
 theorem cornerCoefficients_supported (G : SimpleGraph (Option V))
@@ -74,7 +74,7 @@ theorem cornerCoefficients_supported (G : SimpleGraph (Option V))
       (∑ j ∈ range (n + 1), cornerCoefficient G J U s (n - j)
         (coefficients (cornerCoefficient G J U) x pref j)))
     intro a ha
-    simp only [map_sum, lp.coeFn_sum, Finset.sum_apply]
+    simp only [map_sum, FunLike.coe_sum, Finset.sum_apply]
     apply Finset.sum_eq_zero
     intro j hj
     have hjn : j ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)

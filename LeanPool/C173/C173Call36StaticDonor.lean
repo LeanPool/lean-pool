@@ -112,7 +112,7 @@ theorem static_unnormalized_donor_error
     unfold β staticQuartic; positivity
   have hpow : MemLp (fun x ↦ (β x)^5) p μ := by
     have hb := staticQuartic_memLp K hK hT (p*5) (Nat.mul_ne_zero hp (by norm_num))
-    have hm := hb.norm_rpow_div (5 : ℝ≥0∞)
+    have hm := hb.norm_rpow_div (q := (5 : ℝ≥0∞)) (Or.inr (by norm_num)) ENNReal.ofNat_ne_top
     have hcast : ((p*5 : ℕ) : ℝ≥0∞) / 5 = (p : ℝ≥0∞) := by
       push_cast
       rw [ENNReal.mul_div_cancel_right (by norm_num) (by simp)]
@@ -157,8 +157,9 @@ theorem static_unnormalized_donor_error
       _ = _ := by
         rw [eLpNorm_const_smul, ← ofReal_norm, Real.norm_eq_abs,
           abs_of_nonneg (pow_nonneg hu 5)]
-  have hE : MemLp (F-J) p μ :=
-    heLp.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hpow.eLpNorm_lt_top)
+  have hE : MemLp (F-J) p μ := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by exact_mod_cast hp)]
+    exact heLp.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hpow.eLpNorm_lt_top)
   have hJ : MemLp J p μ := by
     have hx : F-(F-J) = J := sub_sub_cancel _ _
     simpa only [hx] using hF.sub hE

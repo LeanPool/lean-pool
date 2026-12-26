@@ -97,8 +97,8 @@ private theorem closePairedSubcubeRequests {K : AbstractElementaryClass.{u}} {n 
   let E := Σ j, (M j).carrier
   let inX : ∀ t, (X.vertex t).carrier → E := fun t a => ⟨Sum.inl t, a⟩
   let inY : ∀ t, (Y.vertex t).carrier → E := fun t b => ⟨Sum.inr t, b⟩
-  let seed : Set E := Set.range (fun p : Σ t, seedX t => inX p.1 p.2.1) ∪
-    Set.range (fun p : Σ t, seedY t => inY p.1 p.2.1)
+  let seed : Set E := Set.range (fun p : Σ t, seedX t => inX p.1 p.2.val) ∪
+    Set.range (fun p : Σ t, seedY t => inY p.1 p.2.val)
   have hseed : #seed ≤ χ :=
     su_card_union hχ0 (mk_range_le.trans (su_card_sigma seedX hχ0 hseedXc))
       (mk_range_le.trans (su_card_sigma seedY hχ0 hseedYc))
@@ -132,15 +132,15 @@ private theorem closePairedSubcubeRequests {K : AbstractElementaryClass.{u}} {n 
     · simp only [SY, dite_eq_right hb]; exact Set.finite_empty
   -- the request rule: inclusions, `h_t` and its inverse, supports
   let RX : ∀ t, (X.vertex t).carrier → Set E := fun t a =>
-    Set.range (fun p : {t' : Finset (Fin n) // t ⊆ t'} => inX p.1 (X.le p.2 a)) ∪
+    Set.range (fun p : {t' : Finset (Fin n) // t ⊆ t'} => inX p.val (X.le p.property a)) ∪
       Set.range (fun ht : t ≠ Finset.univ => inY t (h.onFace t ht a)) ∪
-      ⋃ (s : {s : Finset (Fin n) // s ⊆ t}) (hs : s.1 ∈ L),
-        inX s.1 '' (HX s.1 hs ∩ X.le s.2 ⁻¹' SX t a)
+      ⋃ (s : {s : Finset (Fin n) // s ⊆ t}) (hs : s.val ∈ L),
+        inX s.val '' (HX s.val hs ∩ X.le s.property ⁻¹' SX t a)
   let RY : ∀ t, (Y.vertex t).carrier → Set E := fun t b =>
-    Set.range (fun p : {t' : Finset (Fin n) // t ⊆ t'} => inY p.1 (Y.le p.2 b)) ∪
+    Set.range (fun p : {t' : Finset (Fin n) // t ⊆ t'} => inY p.val (Y.le p.property b)) ∪
       Set.range (fun ht : t ≠ Finset.univ => inX t ((h.onFace t ht).symm b)) ∪
-      ⋃ (s : {s : Finset (Fin n) // s ⊆ t}) (hs : s.1 ∈ L),
-        inY s.1 '' (HY s.1 hs ∩ Y.le s.2 ⁻¹' SY t b)
+      ⋃ (s : {s : Finset (Fin n) // s ⊆ t}) (hs : s.val ∈ L),
+        inY s.val '' (HY s.val hs ∩ Y.le s.property ⁻¹' SY t b)
   let R : E → Set E := fun x => match x with
     | ⟨Sum.inl t, a⟩ => RX t a
     | ⟨Sum.inr t, b⟩ => RY t b
@@ -149,11 +149,11 @@ private theorem closePairedSubcubeRequests {K : AbstractElementaryClass.{u}} {n 
     · refine ((Set.finite_range _).union (Set.finite_range _)).union ?_
       refine Set.finite_iUnion fun s => Set.finite_iUnion fun hs => ?_
       refine Set.Finite.image _ ((hSXfin j a).preimage ?_ |>.subset Set.inter_subset_right)
-      exact (X.le s.2).injective.injOn
+      exact (X.le s.property).injective.injOn
     · refine ((Set.finite_range _).union (Set.finite_range _)).union ?_
       refine Set.finite_iUnion fun s => Set.finite_iUnion fun hs => ?_
       refine Set.Finite.image _ ((hSYfin j a).preimage ?_ |>.subset Set.inter_subset_right)
-      exact (Y.le s.2).injective.injOn
+      exact (Y.le s.property).injective.injOn
   obtain ⟨UU, iU, hUmem, hiU, hcov, hclosed, hUcard⟩ :=
     infra_14_2_su_ls_closure K M (fun j => by cases j <;> simp [M, X.inK, Y.inK]) χ hχ0 hlsχ
       R hRfin seed hseed
@@ -245,15 +245,13 @@ private theorem growOrRetainSeed_card {E : Type u} {γ χ κ size : Cardinal.{u}
   · exact hχ.trans ((hfresh hκ).symm.le.trans (mk_le_mk_of_subset hF))
   · exact hsize.trans (hH.symm.le.trans (mk_le_mk_of_subset (hkeep (lt_of_le_of_ne hmax hκ))))
 
-theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+private theorem infra_14_2_subcubes_build (K : AbstractElementaryClass.{u})
+    [CategoricalUnbounded K] (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
     (A : CardinalAssignment n L γ)
     (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
-    (h : PrescribedBoundaryIso K X Y) (_hpt : h.IsPointed PX PY)
-    (_hassign : ∀ s (hs : s ∈ L),
-      X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (_htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (h : PrescribedBoundaryIso K X Y)
+    (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -261,7 +259,7 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
         #Q = Model.card M.M)
     (hχ : γ ≤ χ) (hχκ : χ < κ)
-    (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (_hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
+    (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ)
     (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
     (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
     (HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier)
@@ -271,57 +269,45 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (hspanY : ∀ t, Y.inP t = PointClosureOf (Y.indep t)
       {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧ Y.le hst z = y})
     (hbasX : PX.IsBasisPartition HX) (hbasY : PY.IsBasisPartition HY)
-    (_hface : ∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
-      (h.onFace s ht).toEmbedding '' HX s hs = HY s hs)
     (reqX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier)
     (reqY : ∀ t : Finset (Fin n), Set (Y.vertex t).carrier)
     (hreqX : #(Σ t, {x // x ∈ reqX t}) ≤ χ)
     (hreqY : #(Σ t, {x // x ∈ reqY t}) ≤ χ) :
-    ∃ (UX UY : GeometricSystem K n L) (PUX : UX.IsPointed D) (PUY : UY.IsPointed D)
-      (intoX : GeometricArrow K UX (X.repiece HX)) (intoY : GeometricArrow K UY (Y.repiece HY)),
-      (∀ s (hs : s ∈ L),
-        intoX.onVertex s '' UX.piece s hs = HX s hs ∩ Set.range (intoX.onVertex s) ∧
-        intoY.onVertex s '' UY.piece s hs = HY s hs ∩ Set.range (intoY.onVertex s)) ∧
-      (∀ t, Model.card (UX.vertex t) ≤ χ ∧ Model.card (UY.vertex t) ≤ χ) ∧
-      (∀ t, (intoX.onVertex t).comp (PUX.copy t) = PX.copy t) ∧
-      (∀ t, (intoY.onVertex t).comp (PUY.copy t) = PY.copy t) ∧
-      (∀ t, Function.Injective (intoX.onVertex t)) ∧
-      (∀ t, Function.Injective (intoY.onVertex t)) ∧
-      (∀ t x, x ∈ reqX t → ∃ y, intoX.onVertex t y = x) ∧
-      (∀ t y, y ∈ reqY t → ∃ z, intoY.onVertex t z = y) ∧
-      (∀ t, Model.card (X.vertex t) < κ → Function.Surjective (intoX.onVertex t)) ∧
-      (∀ t, Model.card (Y.vertex t) < κ → Function.Surjective (intoY.onVertex t)) ∧
-      (∀ s (hs : s ∈ L),
-        intoX.onVertex s '' UX.piece s hs ⊆ HX s hs ∧
-        intoY.onVertex s '' UY.piece s hs ⊆ HY s hs ∧
-        (A.kappa s < κ →
-          intoX.onVertex s '' UX.piece s hs = HX s hs ∧
-          intoY.onVertex s '' UY.piece s hs = HY s hs) ∧
-        (A.kappa s = κ → #(UX.piece s hs) = χ ∧ #(UY.piece s hs) = χ)) ∧
+    ∃ (FX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier)
+      (FY : ∀ t : Finset (Fin n), Set (Y.vertex t).carrier)
+      (UU : Finset (Fin n) ⊕ Finset (Fin n) → Model K.τ)
+      (iX : ∀ t, Language.Embedding K.τ (UU (Sum.inl t)).carrier (X.vertex t).carrier)
+      (iY : ∀ t, Language.Embedding K.τ (UU (Sum.inr t)).carrier (Y.vertex t).carrier),
+      (∀ x, K.Mem (UU x)) ∧
+      (∀ t, K.Strong (iX t)) ∧
+      (∀ t, K.Strong (iY t)) ∧
+      (∀ t, Model.card (UU t) ≤ χ) ∧
+      (∀ t a, a ∈
+        reqX t ∪ Set.range (PX.copy t) ∪ {_a | Model.card (X.vertex t) < κ} ∪ FX t ∪
+          {a | ∃ hs : t ∈ L, A.kappa t < κ ∧ a ∈ HX t hs} → a ∈ Set.range (iX t)) ∧
+      (∀ t a, a ∈
+        reqY t ∪ Set.range (PY.copy t) ∪ {_a | Model.card (Y.vertex t) < κ} ∪ FY t ∪
+          {a | ∃ hs : t ∈ L, A.kappa t < κ ∧ a ∈ HY t hs} → a ∈ Set.range (iY t)) ∧
+      (∀ {s t : Finset (Fin n)} (hst : s ⊆ t) (x : (UU (Sum.inl s)).carrier),
+        X.le hst (iX s x) ∈ Set.range (iX t)) ∧
+      (∀ {s t : Finset (Fin n)} (hst : s ⊆ t) (x : (UU (Sum.inr s)).carrier),
+        Y.le hst (iY s x) ∈ Set.range (iY t)) ∧
+      (∀ t (y : (UU (Sum.inl t)).carrier), iX t y ∈ X.inP t →
+        InClosure (X.indep t)
+          {w | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧
+            z ∈ Set.range (iX s) ∧ X.le hst z = w} (iX t y)) ∧
+      (∀ t (y : (UU (Sum.inr t)).carrier), iY t y ∈ Y.inP t →
+        InClosure (Y.indep t)
+          {w | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧
+            z ∈ Set.range (iY s) ∧ Y.le hst z = w} (iY t y)) ∧
       (∀ s (ht : s ≠ Finset.univ),
-        (h.onFace s ht).toEmbedding '' Set.range (intoX.onVertex s) =
-          Set.range (intoY.onVertex s)) ∧
-      ∀ (OldX OldY : GeometricSystem K n L) (POX : OldX.IsPointed D) (POY : OldY.IsPointed D)
-        (oldX : GeometricArrow K OldX (X.repiece HX)) (oldY : GeometricArrow K OldY (Y.repiece HY)),
-        (∀ t, (oldX.onVertex t).comp (POX.copy t) = PX.copy t) →
-        (∀ t, (oldY.onVertex t).comp (POY.copy t) = PY.copy t) →
-        (∀ t, Model.card (OldX.vertex t) ≤ χ) →
-        (∀ t, Model.card (OldY.vertex t) ≤ χ) →
-        (∀ s (hs : s ∈ L), oldX.onVertex s '' OldX.piece s hs ⊆ HX s hs) →
-        (∀ s (hs : s ∈ L), oldY.onVertex s '' OldY.piece s hs ⊆ HY s hs) →
-        (∀ t x, x ∈ Set.range (oldX.onVertex t) → x ∈ reqX t) →
-        (∀ t y, y ∈ Set.range (oldY.onVertex t) → y ∈ reqY t) →
-        ∃ (keepX : GeometricArrow K OldX UX) (keepY : GeometricArrow K OldY UY),
-          keepX.IsPointed POX PUX ∧ keepY.IsPointed POY PUY ∧
-          (∀ t, (intoX.onVertex t).comp (keepX.onVertex t) = oldX.onVertex t) ∧
-          (∀ t, (intoY.onVertex t).comp (keepY.onVertex t) = oldY.onVertex t) ∧
-          ∀ s (hs : s ∈ L), A.kappa s = κ →
-            ∃ freshX : Set (X.vertex s).carrier, ∃ freshY : Set (Y.vertex s).carrier,
-              #freshX = χ ∧ #freshY = χ ∧
-              freshX ⊆ intoX.onVertex s '' UX.piece s hs ∧
-              freshY ⊆ intoY.onVertex s '' UY.piece s hs ∧
-              (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
-              (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) := by
+        (h.onFace s ht).toEmbedding '' Set.range (iX s) = Set.range (iY s)) ∧
+      (∀ t (ht : t ∈ L ∧ A.kappa t = κ),
+        FX t ⊆ HX t ht.1 ∧ #(FX t) = χ ∧ Disjoint (FX t) (reqX t)) ∧
+      (∀ t (ht : t ∈ L ∧ A.kappa t = κ),
+        FY t ⊆ HY t ht.1 ∧ #(FY t) = χ ∧ Disjoint (FY t) (reqY t)) ∧
+      D.diagramBound ≤ Model.card (UU (Sum.inl ∅)) ∧
+      D.diagramBound ≤ Model.card (UU (Sum.inr ∅)) := by
   classical
   have hχ0 : aleph0 ≤ χ := hγ.trans hχ
   have hlsχ : ls K ≤ χ := hls0.trans (hγ0.le.trans hχ)
@@ -426,13 +412,6 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   obtain ⟨UU, iX, iY, hUmem, hStrongX, hStrongY, hUcard,
     hseedX, hseedY, hleX, hleY, hsuppUX, hsuppUY, hcross⟩ :=
     closePairedSubcubeRequests hχ0 hlsχ h HX HY hspanX hspanY seedX seedY hseedXc hseedYc
-  have hcopyX : ∀ t a, PX.copy t a ∈ Set.range (iX t) := fun t a =>
-    hseedX t _ (Or.inl (Or.inl (Or.inl (Or.inr ⟨a, rfl⟩))))
-  have hcopyY : ∀ t a, PY.copy t a ∈ Set.range (iY t) := fun t a =>
-    hseedY t _ (Or.inl (Or.inl (Or.inl (Or.inr ⟨a, rfl⟩))))
-  -- the root subcubes are above the fixed-diagram threshold: their seeds contain the whole root
-  -- piece (if it does not grow) or χ fresh coordinates (aec.tex 5188 "Choose it ... above all
-  -- fixed point and single-model thresholds")
   have hL0 : (∅ : Finset (Fin n)) ∈ L := X.admissible.empty_mem
   have hseedγX := growOrRetainSeed_card hχ (A.lower ∅ hL0) (hmax ∅ hL0)
     (HX ∅ hL0) (FX ∅) (seedX ∅) (hcard ∅ hL0).1 (fun hk => (hFX ∅ ⟨hL0, hk⟩).2.1)
@@ -446,6 +425,95 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have hUbigY : D.diagramBound ≤ Model.card (UU (Sum.inr ∅)) := by
     refine hγΔ.trans (hseedγY.trans ((mk_le_mk_of_subset fun a ha => hseedY ∅ a ha).trans ?_))
     exact mk_range_le
+  exact ⟨FX, FY, UU, iX, iY, hUmem, hStrongX, hStrongY, hUcard,
+    hseedX, hseedY, hleX, hleY, hsuppUX, hsuppUY, hcross, hFX, hFY, hUbigX, hUbigY⟩
+
+theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
+    (A : CardinalAssignment n L γ)
+    (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
+    (h : PrescribedBoundaryIso K X Y) (_hpt : h.IsPointed PX PY)
+    (_hassign : ∀ s (hs : s ∈ L),
+      X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
+    (_htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγΔ : D.diagramBound ≤ γ)
+    (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
+      ∀ Q : Set M.M.carrier,
+        (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
+        {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
+        #Q = Model.card M.M)
+    (hχ : γ ≤ χ) (hχκ : χ < κ)
+    (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (_hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
+    (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
+    (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
+    (HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier)
+    (hcard : ∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s ∧ #(HY s hs) = A.kappa s)
+    (hspanX : ∀ t, X.inP t = PointClosureOf (X.indep t)
+      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y})
+    (hspanY : ∀ t, Y.inP t = PointClosureOf (Y.indep t)
+      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HY s hs ∧ Y.le hst z = y})
+    (hbasX : PX.IsBasisPartition HX) (hbasY : PY.IsBasisPartition HY)
+    (_hface : ∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
+      (h.onFace s ht).toEmbedding '' HX s hs = HY s hs)
+    (reqX : ∀ t : Finset (Fin n), Set (X.vertex t).carrier)
+    (reqY : ∀ t : Finset (Fin n), Set (Y.vertex t).carrier)
+    (hreqX : #(Σ t, {x // x ∈ reqX t}) ≤ χ)
+    (hreqY : #(Σ t, {x // x ∈ reqY t}) ≤ χ) :
+    ∃ (UX UY : GeometricSystem K n L) (PUX : UX.IsPointed D) (PUY : UY.IsPointed D)
+      (intoX : GeometricArrow K UX (X.repiece HX)) (intoY : GeometricArrow K UY (Y.repiece HY)),
+      (∀ s (hs : s ∈ L),
+        intoX.onVertex s '' UX.piece s hs = HX s hs ∩ Set.range (intoX.onVertex s) ∧
+        intoY.onVertex s '' UY.piece s hs = HY s hs ∩ Set.range (intoY.onVertex s)) ∧
+      (∀ t, Model.card (UX.vertex t) ≤ χ ∧ Model.card (UY.vertex t) ≤ χ) ∧
+      (∀ t, (intoX.onVertex t).comp (PUX.copy t) = PX.copy t) ∧
+      (∀ t, (intoY.onVertex t).comp (PUY.copy t) = PY.copy t) ∧
+      (∀ t, Function.Injective (intoX.onVertex t)) ∧
+      (∀ t, Function.Injective (intoY.onVertex t)) ∧
+      (∀ t x, x ∈ reqX t → ∃ y, intoX.onVertex t y = x) ∧
+      (∀ t y, y ∈ reqY t → ∃ z, intoY.onVertex t z = y) ∧
+      (∀ t, Model.card (X.vertex t) < κ → Function.Surjective (intoX.onVertex t)) ∧
+      (∀ t, Model.card (Y.vertex t) < κ → Function.Surjective (intoY.onVertex t)) ∧
+      (∀ s (hs : s ∈ L),
+        intoX.onVertex s '' UX.piece s hs ⊆ HX s hs ∧
+        intoY.onVertex s '' UY.piece s hs ⊆ HY s hs ∧
+        (A.kappa s < κ →
+          intoX.onVertex s '' UX.piece s hs = HX s hs ∧
+          intoY.onVertex s '' UY.piece s hs = HY s hs) ∧
+        (A.kappa s = κ → #(UX.piece s hs) = χ ∧ #(UY.piece s hs) = χ)) ∧
+      (∀ s (ht : s ≠ Finset.univ),
+        (h.onFace s ht).toEmbedding '' Set.range (intoX.onVertex s) =
+          Set.range (intoY.onVertex s)) ∧
+      ∀ (OldX OldY : GeometricSystem K n L) (POX : OldX.IsPointed D) (POY : OldY.IsPointed D)
+        (oldX : GeometricArrow K OldX (X.repiece HX)) (oldY : GeometricArrow K OldY (Y.repiece HY)),
+        (∀ t, (oldX.onVertex t).comp (POX.copy t) = PX.copy t) →
+        (∀ t, (oldY.onVertex t).comp (POY.copy t) = PY.copy t) →
+        (∀ t, Model.card (OldX.vertex t) ≤ χ) →
+        (∀ t, Model.card (OldY.vertex t) ≤ χ) →
+        (∀ s (hs : s ∈ L), oldX.onVertex s '' OldX.piece s hs ⊆ HX s hs) →
+        (∀ s (hs : s ∈ L), oldY.onVertex s '' OldY.piece s hs ⊆ HY s hs) →
+        (∀ t x, x ∈ Set.range (oldX.onVertex t) → x ∈ reqX t) →
+        (∀ t y, y ∈ Set.range (oldY.onVertex t) → y ∈ reqY t) →
+        ∃ (keepX : GeometricArrow K OldX UX) (keepY : GeometricArrow K OldY UY),
+          keepX.IsPointed POX PUX ∧ keepY.IsPointed POY PUY ∧
+          (∀ t, (intoX.onVertex t).comp (keepX.onVertex t) = oldX.onVertex t) ∧
+          (∀ t, (intoY.onVertex t).comp (keepY.onVertex t) = oldY.onVertex t) ∧
+          ∀ s (hs : s ∈ L), A.kappa s = κ →
+            ∃ freshX : Set (X.vertex s).carrier, ∃ freshY : Set (Y.vertex s).carrier,
+              #freshX = χ ∧ #freshY = χ ∧
+              freshX ⊆ intoX.onVertex s '' UX.piece s hs ∧
+              freshY ⊆ intoY.onVertex s '' UY.piece s hs ∧
+              (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
+              (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) := by
+  classical
+  obtain ⟨FX, FY, UU, iX, iY, hUmem, hStrongX, hStrongY, hUcard,
+      hseedX, hseedY, hleX, hleY, hsuppUX, hsuppUY, hcross, hFX, hFY, hUbigX, hUbigY⟩ :=
+    infra_14_2_subcubes_build K D hD γ χ κ A X Y PX PY h hγ hls0 hγ0 hγΔ hγbasis
+      hχ hχκ hmax hsmall HX HY hcard hspanX hspanY hbasX hbasY reqX reqY hreqX hreqY
+  have hcopyX : ∀ t a, PX.copy t a ∈ Set.range (iX t) := fun t a =>
+    hseedX t _ (Or.inl (Or.inl (Or.inl (Or.inr ⟨a, rfl⟩))))
+  have hcopyY : ∀ t a, PY.copy t a ∈ Set.range (iY t) := fun t a =>
+    hseedY t _ (Or.inl (Or.inl (Or.inl (Or.inr ⟨a, rfl⟩))))
   obtain ⟨UX, PUX, intoX, hptX, hrangeX, hpieceX, hkeepX⟩ :=
     infra_14_2_su_system K D hD hls0 X PX HX hbasX (fun t => UU (Sum.inl t)) iX
       (fun t => hUmem _) hStrongX hUbigX hleX hcopyX hsuppUX

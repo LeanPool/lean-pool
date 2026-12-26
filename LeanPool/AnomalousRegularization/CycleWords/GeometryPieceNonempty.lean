@@ -68,16 +68,17 @@ theorem adjointSlot_nonzero_unique {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
 
 theorem adjointCoordinate_eq_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (k : {k : ℤ // Odd k})
-    (hck : adjointSlotCoefficient α q Λ ζ m ν k.1 t ≠ 0) (y : Vec 2) (j : Fin 2) :
+    (hck : adjointSlotCoefficient α q Λ ζ m ν k.val t ≠ 0) (y : Vec 2) (j : Fin 2) :
     adjointCoordinate α q Λ ζ m ν t y j = y j +
-      adjointSlotCoefficient α q Λ ζ m ν k.1 t * ocShearVel α q Λ m k.1 y j := by
+      adjointSlotCoefficient α q Λ ζ m ν k.val t * ocShearVel α q Λ m k.val y j := by
   unfold adjointCoordinate
   congr 1
   apply tsum_eq_single k
   intro l hl
-  have hc : adjointSlotCoefficient α q Λ ζ m ν l.1 t = 0 := by
+  have hc : adjointSlotCoefficient α q Λ ζ m ν l.val t = 0 := by
     by_contra hc
-    exact hl (Subtype.ext (adjointSlot_nonzero_unique hΛ hζ ν t l.1 k.1 l.2 k.2 hc hck))
+    exact hl (Subtype.ext
+      (adjointSlot_nonzero_unique hΛ hζ ν t l.val k.val l.property k.property hc hck))
   exact mul_eq_zero_of_left hc _
 
 end AVRegularity.CycleWords
@@ -238,14 +239,14 @@ namespace AVRegularity.CycleWords
 
 theorem adjointCoordinate_gradient_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (k : {k : ℤ // Odd k})
-    (hck : adjointSlotCoefficient α q Λ ζ m ν k.1 t ≠ 0)
+    (hck : adjointSlotCoefficient α q Λ ζ m ν k.val t ≠ 0)
     (y : Vec 2) (j i : Fin 2) :
     fderiv ℝ (fun z => adjointCoordinate α q Λ ζ m ν t z j) y (basisVec i) =
-      (if i = j then 1 else 0) + adjointSlotCoefficient α q Λ ζ m ν k.1 t *
-        fderiv ℝ (fun z => ocShearVel α q Λ m k.1 z j) y (basisVec i) := by
+      (if i = j then 1 else 0) + adjointSlotCoefficient α q Λ ζ m ν k.val t *
+        fderiv ℝ (fun z => ocShearVel α q Λ m k.val z j) y (basisVec i) := by
   have he := funext (fun z => adjointCoordinate_eq_single hΛ hζ ν t k hck z j)
   rw [he]
-  have hu := (ocShearVel_component_contDiff (α := α) (q := q) (Λ := Λ) (m := m) k.2
+  have hu := (ocShearVel_component_contDiff (α := α) (q := q) (Λ := Λ) (m := m) k.property
     j).differentiable
     (by simp) y
   rw [fderiv_fun_add (differentiableAt_apply j y) (hu.const_mul _), fderiv_const_mul hu]
@@ -256,11 +257,11 @@ theorem adjointCoordinate_gradient_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ �
 /-! Exact diffusion and drift parts of the adjoint coordinate equation. -/
 
 theorem adjointCoordinate_eq_coordinate {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
-    (ν t : ℝ) (hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t = 0)
+    (ν t : ℝ) (hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t = 0)
     (y : Vec 2) (j : Fin 2) : adjointCoordinate α q Λ ζ m ν t y j = y j := by
   have hh : (fun k : {k : ℤ // Odd k} =>
-      ocCutoff α q Λ m k.1 t * adjointPulseMemory α q Λ ζ m ν k.1 t *
-        ocShearVel α q Λ m k.1 y j) = (fun _ => 0) := by
+      ocCutoff α q Λ m k.val t * adjointPulseMemory α q Λ ζ m ν k.val t *
+        ocShearVel α q Λ m k.val y j) = (fun _ => 0) := by
     funext k
     exact mul_eq_zero_of_left (hz k) _
   unfold adjointCoordinate
@@ -278,15 +279,16 @@ theorem adjointCoordinate_diffusion_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ
       (fun x => adjointCoordinate α q Λ ζ m ν t x j) z (basisVec i)) y (basisVec i)) =
         -ocMu q Λ m ν * (adjointCoordinate α q Λ ζ m ν t y j - y j) := by
   classical
-  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t ≠ 0
+  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t ≠ 0
   · obtain ⟨k, hk⟩ := ha
     have he := funext (fun z => adjointCoordinate_eq_single hΛ hζ ν t k hk z j)
     rw [he, congrFun he y, add_sub_cancel_left,
       coordinate_add_laplacian _ _
-        ((ocShearVel_component_contDiff (α := α) (q := q) (Λ := Λ) (m := m) k.2 j).of_le (by simp)),
-      ocShearVel_component_laplacian k.2, ocMu_eq_laplacian_frequency]
+        ((ocShearVel_component_contDiff (α := α) (q := q) (Λ := Λ) (m := m) k.property j).of_le
+          (by simp)),
+      ocShearVel_component_laplacian k.property, ocMu_eq_laplacian_frequency]
     ring
-  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t = 0 := by
+  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t = 0 := by
       intro k
       by_contra hne
       exact ha ⟨k, hne⟩
@@ -308,8 +310,8 @@ namespace AVRegularity.CycleWords
 /-- The remaining time term in the exact adjoint equation for the pulse coordinate. -/
 def adjointResidual (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (m : ℕ)
     (ν t : ℝ) (y : Vec 2) (j : Fin 2) : ℝ :=
-  ∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) t *
-    adjointPulseMemory α q Λ ζ m ν k.1 t * ocShearVel α q Λ m k.1 y j
+  ∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) t *
+    adjointPulseMemory α q Λ ζ m ν k.val t * ocShearVel α q Λ m k.val y j
 
 theorem cutoff_mul_pulse_eq_pulse {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (k : ℤ) (t : ℝ) :
@@ -326,35 +328,35 @@ theorem adjointCoordinate_time_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → 
           streamVel (ocPulseStream α q Λ ζ m) t y j := by
   classical
   obtain ⟨S, hS⟩ := CycleReference.cutoff_locally_finite (α := α) (q := q) (m := m) hΛ t
-  have hct : ∀ k : {k : ℤ // Odd k}, k ∉ S → ocCutoff α q Λ m k.1 t = 0 := hS.self_of_nhds
+  have hct : ∀ k : {k : ℤ // Odd k}, k ∉ S → ocCutoff α q Λ m k.val t = 0 := hS.self_of_nhds
   have hres : adjointResidual α q Λ ζ m ν t y j = ∑ k ∈ S,
-      deriv (ocCutoff α q Λ m k.1) t * adjointPulseMemory α q Λ ζ m ν k.1 t *
-        ocShearVel α q Λ m k.1 y j := by
+      deriv (ocCutoff α q Λ m k.val) t * adjointPulseMemory α q Λ ζ m ν k.val t *
+        ocShearVel α q Λ m k.val y j := by
     apply tsum_eq_sum
     intro k hk
-    rw [cutoff_zero_imp_deriv_zero k.1 t (hct k hk), zero_mul, zero_mul]
+    rw [cutoff_zero_imp_deriv_zero k.val t (hct k hk), zero_mul, zero_mul]
   have hval : adjointCoordinate α q Λ ζ m ν t y j - y j = ∑ k ∈ S,
-      ocCutoff α q Λ m k.1 t * adjointPulseMemory α q Λ ζ m ν k.1 t *
-        ocShearVel α q Λ m k.1 y j := by
+      ocCutoff α q Λ m k.val t * adjointPulseMemory α q Λ ζ m ν k.val t *
+        ocShearVel α q Λ m k.val y j := by
     unfold adjointCoordinate
     rw [add_sub_cancel_left]
     apply tsum_eq_sum
     intro k hk
     rw [hct k hk, zero_mul, zero_mul]
   have hv : streamVel (ocPulseStream α q Λ ζ m) t y j = ∑ k ∈ S,
-      (ocCutoff α q Λ m k.1 t * ocPulse α q Λ ζ m k.1 t) * ocShearVel α q Λ m k.1 y j := by
+      (ocCutoff α q Λ m k.val t * ocPulse α q Λ ζ m k.val t) * ocShearVel α q Λ m k.val y j := by
     simp_rw [cutoff_mul_pulse_eq_pulse hΛ hζ]
     rw [pulseVelocity_eq_shear_sum hΛ hζ]
     apply tsum_eq_sum
     intro k hk
-    have hp : ocPulse α q Λ ζ m k.1 t = 0 := by
-      have hh := cutoff_mul_pulse_eq_pulse (α := α) (q := q) (m := m) hΛ hζ k.1 t
+    have hp : ocPulse α q Λ ζ m k.val t = 0 := by
+      have hh := cutoff_mul_pulse_eq_pulse (α := α) (q := q) (m := m) hΛ hζ k.val t
       rw [hct k hk, zero_mul] at hh
       exact hh.symm
     rw [hp, zero_mul]
   have heq : (fun s => adjointCoordinate α q Λ ζ m ν s y j) =ᶠ[𝓝 t]
-      (fun s => y j + ∑ k ∈ S, ocCutoff α q Λ m k.1 s *
-        adjointPulseMemory α q Λ ζ m ν k.1 s * ocShearVel α q Λ m k.1 y j) := by
+      (fun s => y j + ∑ k ∈ S, ocCutoff α q Λ m k.val s *
+        adjointPulseMemory α q Λ ζ m ν k.val s * ocShearVel α q Λ m k.val y j) := by
     filter_upwards [hS] with s hs
     unfold adjointCoordinate
     congr 1
@@ -362,17 +364,17 @@ theorem adjointCoordinate_time_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → 
     intro k hk
     rw [hs k hk, zero_mul, zero_mul]
   have hder : deriv (fun s => adjointCoordinate α q Λ ζ m ν s y j) t = ∑ k ∈ S,
-      (deriv (ocCutoff α q Λ m k.1) t * adjointPulseMemory α q Λ ζ m ν k.1 t +
-        ocCutoff α q Λ m k.1 t *
-          (ocMu q Λ m ν * adjointPulseMemory α q Λ ζ m ν k.1 t - ocPulse α q Λ ζ m k.1 t)) *
-            ocShearVel α q Λ m k.1 y j := by
+      (deriv (ocCutoff α q Λ m k.val) t * adjointPulseMemory α q Λ ζ m ν k.val t +
+        ocCutoff α q Λ m k.val t *
+          (ocMu q Λ m ν * adjointPulseMemory α q Λ ζ m ν k.val t - ocPulse α q Λ ζ m k.val t)) *
+            ocShearVel α q Λ m k.val y j := by
     rw [heq.deriv_eq]
     apply HasDerivAt.deriv
     apply HasDerivAt.const_add
     apply HasDerivAt.fun_sum
     intro k _
-    exact (((CycleReference.ocCutoff_contDiff hΛ k.1).differentiable (by simp) t).hasDerivAt.mul
-      (adjointPulseMemory_hasDerivAt hΛ hζ ν k.1 t)).mul_const _
+    exact (((CycleReference.ocCutoff_contDiff hΛ k.val).differentiable (by simp) t).hasDerivAt.mul
+      (adjointPulseMemory_hasDerivAt hΛ hζ ν k.val t)).mul_const _
   rw [hder, hres, hval, hv, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro k _
@@ -404,15 +406,15 @@ theorem adjointCoordinate_displacement_bound {α q : ℝ} {Λ m : ℕ} {ζ : ℝ
       (ocMu q Λ m ν)⁻¹ *
         |2 * Real.pi * (ocEpsilon q Λ m) ^ (1 + α) * (ocEpsilon q Λ m)⁻¹| := by
   classical
-  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t ≠ 0
+  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t ≠ 0
   · obtain ⟨k, hk⟩ := ha
     rw [adjointCoordinate_eq_single hΛ hζ ν t k hk y j, add_sub_cancel_left, abs_mul]
-    have hc := adjointSlotCoefficient_range (α := α) (q := q) (m := m) hΛ hζ hν k.1 t
+    have hc := adjointSlotCoefficient_range (α := α) (q := q) (m := m) hΛ hζ hν k.val t
     rw [abs_of_nonneg hc.1]
-    exact mul_le_mul hc.2 (ocShearVel_component_abs_le k.2 y j) (abs_nonneg _) (by
-      have hm := adjointPulseMemory_range (α := α) (q := q) (m := m) hΛ hζ hν k.1 t
+    exact mul_le_mul hc.2 (ocShearVel_component_abs_le k.property y j) (abs_nonneg _) (by
+      have hm := adjointPulseMemory_range (α := α) (q := q) (m := m) hΛ hζ hν k.val t
       exact hm.1.trans hm.2)
-  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t = 0 := by
+  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t = 0 := by
       simpa only [not_exists, not_not] using ha
     rw [adjointCoordinate_eq_coordinate ν t hz y j, sub_self, abs_zero]
     have hm := adjointPulseMemory_range (α := α) (q := q) (m := m) hΛ hζ hν 1 t
@@ -485,27 +487,28 @@ namespace AVRegularity.CycleWords
 
 theorem adjointResidual_eq_single {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (k : {k : ℤ // Odd k})
-    (hck : adjointSlotCoefficient α q Λ ζ m ν k.1 t ≠ 0) (y : Vec 2) (j : Fin 2) :
+    (hck : adjointSlotCoefficient α q Λ ζ m ν k.val t ≠ 0) (y : Vec 2) (j : Fin 2) :
     adjointResidual α q Λ ζ m ν t y j =
-      deriv (ocCutoff α q Λ m k.1) t * adjointPulseMemory α q Λ ζ m ν k.1 t *
-        ocShearVel α q Λ m k.1 y j := by
+      deriv (ocCutoff α q Λ m k.val) t * adjointPulseMemory α q Λ ζ m ν k.val t *
+        ocShearVel α q Λ m k.val y j := by
   unfold adjointResidual
   apply tsum_eq_single k
   intro l hl
-  have hc : adjointSlotCoefficient α q Λ ζ m ν l.1 t = 0 := by
+  have hc : adjointSlotCoefficient α q Λ ζ m ν l.val t = 0 := by
     by_contra hc
-    exact hl (Subtype.ext (adjointSlot_nonzero_unique hΛ hζ ν t l.1 k.1 l.2 k.2 hc hck))
-  rw [(adjointSlot_zero_residual hΛ hζ ν l.1 t hc).1, zero_mul]
+    exact hl (Subtype.ext
+      (adjointSlot_nonzero_unique hΛ hζ ν t l.val k.val l.property k.property hc hck))
+  rw [(adjointSlot_zero_residual hΛ hζ ν l.val t hc).1, zero_mul]
 
 theorem adjointResidual_eq_zero {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ)
-    (hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t = 0)
+    (hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t = 0)
     (y : Vec 2) (j : Fin 2) : adjointResidual α q Λ ζ m ν t y j = 0 := by
   have hh : (fun k : {k : ℤ // Odd k} =>
-      deriv (ocCutoff α q Λ m k.1) t * adjointPulseMemory α q Λ ζ m ν k.1 t *
-        ocShearVel α q Λ m k.1 y j) = (fun _ => 0) := by
+      deriv (ocCutoff α q Λ m k.val) t * adjointPulseMemory α q Λ ζ m ν k.val t *
+        ocShearVel α q Λ m k.val y j) = (fun _ => 0) := by
     funext k
-    rw [(adjointSlot_zero_residual hΛ hζ ν k.1 t (hz k)).1, zero_mul]
+    rw [(adjointSlot_zero_residual hΛ hζ ν k.val t (hz k)).1, zero_mul]
   unfold adjointResidual
   rw [hh, tsum_zero]
 
@@ -519,15 +522,15 @@ theorem adjointResidual_abs_bound {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
         (Real.exp (-ocMu q Λ m ν * (ocTau α q Λ m / 12)) * (ocMu q Λ m ν)⁻¹)) *
           |2 * Real.pi * (ocEpsilon q Λ m) ^ (1 + α) * (ocEpsilon q Λ m)⁻¹| := by
   classical
-  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t ≠ 0
+  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t ≠ 0
   · obtain ⟨k, hk⟩ := ha
     rw [adjointResidual_eq_single hΛ hζ ν t k hk y j, abs_mul]
-    apply mul_le_mul (adjointPulseMemory_cutoff_derivative_bound hΛ hζ hν K hK hb k.1 t)
-      (ocShearVel_component_abs_le k.2 y j) (abs_nonneg _)
+    apply mul_le_mul (adjointPulseMemory_cutoff_derivative_bound hΛ hζ hν K hK hb k.val t)
+      (ocShearVel_component_abs_le k.property y j) (abs_nonneg _)
     have hτ := AVRegularity.Construction.Stream.ocTau_pos (α := α) (q := q) (m := m) hΛ
-    have hm := adjointPulseMemory_range (α := α) (q := q) (m := m) hΛ hζ hν k.1 t
+    have hm := adjointPulseMemory_range (α := α) (q := q) (m := m) hΛ hζ hν k.val t
     exact mul_nonneg (div_nonneg hK hτ.le) (mul_nonneg (Real.exp_pos _).le (hm.1.trans hm.2))
-  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t = 0 := by
+  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t = 0 := by
       simpa only [not_exists, not_not] using ha
     rw [adjointResidual_eq_zero hΛ hζ ν t hz y j, abs_zero]
     have hτ := AVRegularity.Construction.Stream.ocTau_pos (α := α) (q := q) (m := m) hΛ
@@ -540,20 +543,21 @@ theorem adjointResidual_abs_bound {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
 
 theorem pulseVelocity_eq_adjoint_slot {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (k : {k : ℤ // Odd k})
-    (hk : adjointSlotCoefficient α q Λ ζ m ν k.1 t ≠ 0) (y : Vec 2) :
+    (hk : adjointSlotCoefficient α q Λ ζ m ν k.val t ≠ 0) (y : Vec 2) :
     streamVel (ocPulseStream α q Λ ζ m) t y =
-      ocPulse α q Λ ζ m k.1 t • ocShearVel α q Λ m k.1 y := by
-  by_cases hp : ocPulse α q Λ ζ m k.1 t = 0
+      ocPulse α q Λ ζ m k.val t • ocShearVel α q Λ m k.val y := by
+  by_cases hp : ocPulse α q Λ ζ m k.val t = 0
   · have hquiet : ∀ l : ℤ, Odd l → ocPulse α q Λ ζ m l t = 0 := by
       intro l hl
       by_contra hpl
-      by_cases he : l = k.1
+      by_cases he : l = k.val
       · subst l
         exact hpl hp
-      · have hc := CycleReference.ocCutoff_eq_zero_of_other_slot hΛ hζ hl k.2 (Ne.symm he) hpl
+      · have hc := CycleReference.ocCutoff_eq_zero_of_other_slot hΛ hζ hl k.property
+          (Ne.symm he) hpl
         exact hk (by simp [adjointSlotCoefficient, hc])
     rw [CycleReference.pulseStreamVel_eq_zero_of_quiet hquiet y, hp, zero_smul]
-  · exact CycleReference.pulseStreamVel_eq_active hΛ hζ k.2 hp y
+  · exact CycleReference.pulseStreamVel_eq_active hΛ hζ k.property hp y
 
 theorem adjointCoordinate_transport_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (y : Vec 2) (j : Fin 2) :
@@ -561,25 +565,25 @@ theorem adjointCoordinate_transport_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ
       fderiv ℝ (fun z => adjointCoordinate α q Λ ζ m ν t z j) y (basisVec i)) =
         streamVel (ocPulseStream α q Λ ζ m) t y j := by
   classical
-  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t ≠ 0
+  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t ≠ 0
   · obtain ⟨k, hk⟩ := ha
     rw [pulseVelocity_eq_adjoint_slot hΛ hζ ν t k hk y]
     simp only [Pi.smul_apply, smul_eq_mul]
     simp_rw [adjointCoordinate_gradient_single hΛ hζ ν t k hk]
     calc
-      _ = (∑ i : Fin 2, ocPulse α q Λ ζ m k.1 t * ocShearVel α q Λ m k.1 y i *
+      _ = (∑ i : Fin 2, ocPulse α q Λ ζ m k.val t * ocShearVel α q Λ m k.val y i *
           (if i = j then 1 else 0)) +
-          (ocPulse α q Λ ζ m k.1 t * adjointSlotCoefficient α q Λ ζ m ν k.1 t) *
-            ∑ i : Fin 2, ocShearVel α q Λ m k.1 y i *
-              fderiv ℝ (fun z => ocShearVel α q Λ m k.1 z j) y (basisVec i) := by
+          (ocPulse α q Λ ζ m k.val t * adjointSlotCoefficient α q Λ ζ m ν k.val t) *
+            ∑ i : Fin 2, ocShearVel α q Λ m k.val y i *
+              fderiv ℝ (fun z => ocShearVel α q Λ m k.val z j) y (basisVec i) := by
         rw [Finset.mul_sum, ← Finset.sum_add_distrib]
         apply Finset.sum_congr rfl
         intro i _
         ring
       _ = _ := by
-        rw [ocShearVel_self_transport_zero k.2, mul_zero, add_zero]
+        rw [ocShearVel_self_transport_zero k.property, mul_zero, add_zero]
         simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t = 0 := by
+  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t = 0 := by
       intro k
       by_contra hne
       exact ha ⟨k, hne⟩
@@ -735,19 +739,19 @@ theorem adjointCoordinate_gradient_bound {α q : ℝ} {Λ m : ℕ} {ζ : ℝ →
   classical
   have hm := adjointPulseMemory_range (α := α) (q := q) (m := m) hΛ hζ hν 1 t
   have hμ : 0 ≤ (ocMu q Λ m ν)⁻¹ := hm.1.trans hm.2
-  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t ≠ 0
+  by_cases ha : ∃ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t ≠ 0
   · obtain ⟨k, hk⟩ := ha
     rw [adjointCoordinate_gradient_single hΛ hζ ν t k hk y j i]
-    have hc := adjointSlotCoefficient_range (α := α) (q := q) (m := m) hΛ hζ hν k.1 t
+    have hc := adjointSlotCoefficient_range (α := α) (q := q) (m := m) hΛ hζ hν k.val t
     have hd : |(if i = j then (1 : ℝ) else 0)| ≤ 1 := by split_ifs <;> norm_num
     calc
       _ ≤ |(if i = j then (1 : ℝ) else 0)| +
-          |adjointSlotCoefficient α q Λ ζ m ν k.1 t *
-            fderiv ℝ (fun z => ocShearVel α q Λ m k.1 z j) y (basisVec i)| := abs_add_le _ _
+          |adjointSlotCoefficient α q Λ ζ m ν k.val t *
+            fderiv ℝ (fun z => ocShearVel α q Λ m k.val z j) y (basisVec i)| := abs_add_le _ _
       _ ≤ _ := add_le_add hd (by
         rw [abs_mul, abs_of_nonneg hc.1]
-        exact mul_le_mul hc.2 (ocShearVel_gradient_abs_le k.2 y j i) (abs_nonneg _) hμ)
-  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.1 t = 0 := by
+        exact mul_le_mul hc.2 (ocShearVel_gradient_abs_le k.property y j i) (abs_nonneg _) hμ)
+  · have hz : ∀ k : {k : ℤ // Odd k}, adjointSlotCoefficient α q Λ ζ m ν k.val t = 0 := by
       simpa only [not_exists, not_not] using ha
     have he := funext (fun z => adjointCoordinate_eq_coordinate ν t hz z j)
     rw [he, (hasFDerivAt_apply (𝕜 := ℝ) j y).fderiv]

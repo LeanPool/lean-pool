@@ -253,6 +253,9 @@ theorem normalized_static_quotient_taylor_error (G : PairGraph) {α κ T : ℝ}
         have hprod : 4 * (u ^ 5 * M.toReal) = u ^ 5 * (4 * M.toReal) := by ring
         rw [hprod, ENNReal.ofReal_mul (pow_nonneg hu 5), ENNReal.ofReal_one, mul_one, mul_add,
           ← mul_assoc, mul_comm (ENNReal.ofReal 2) (ENNReal.ofReal (u ^ 5)), mul_assoc]
-  exact ⟨memLp_iff.2 (hnorm.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hC)), hnorm⟩
+  have hErr : MemLp (fun y ↦ U y / D - J y / d) 2 Q := by
+    rw [memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)]
+    exact hnorm.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hC)
+  exact ⟨hErr, hnorm⟩
 
 end C173.StaticEq30

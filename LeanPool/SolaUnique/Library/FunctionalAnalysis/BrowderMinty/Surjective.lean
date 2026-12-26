@@ -250,7 +250,7 @@ theorem B2_exists_finset {κ : Type*} (A : X → StrongDual ℝ X)
         rw [norm_smul, Real.norm_of_nonneg (hl k)]
     _ ≤ ∑ k : s, l k * R := by
         refine Finset.sum_le_sum fun k _ => ?_
-        exact mul_le_mul_of_nonneg_left (hv k k.2) (hl k)
+        exact mul_le_mul_of_nonneg_left (hv k k.property) (hl k)
     _ = R := by rw [← Finset.sum_mul, hl1, one_mul]
 
 /-- Minty's trick: hemicontinuity passes `0 ≤ A (u + t • w) w` for small `t > 0` to `t = 0`. -/
@@ -291,11 +291,11 @@ theorem B2_exists_zero
   let t : closedBall (0 : X) R → Set (WeakDual ℝ (StrongDual ℝ X)) := fun v =>
     {φ | φ (A v) ≤ A v v}
   have htc : ∀ v, IsClosed (t v) := fun v =>
-    isClosed_le (WeakDual.eval_continuous (A v)) continuous_const
+    isClosed_le (WeakDual.continuous_eval (A v)) continuous_const
   have hfin : ∀ s : Finset (closedBall (0 : X) R), (K ∩ ⋂ v ∈ s, t v).Nonempty := by
     intro s
     obtain ⟨w, hw, hwv⟩ := B2_exists_finset A hm hR.le s (fun v => (v : X))
-      fun v _ => mem_closedBall_zero_iff.mp v.2
+      fun v _ => mem_closedBall_zero_iff.mp v.property
     refine ⟨StrongDual.toWeakDual (J w), ?_, ?_⟩
     · rw [hK, Set.mem_preimage, mem_closedBall]
       change dist (J w) (J 0) ≤ R

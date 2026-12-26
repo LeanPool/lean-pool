@@ -73,15 +73,15 @@ theorem relativeKZeroForget_injective_of_product_retractions
     let r₁ : C(T, W) :=
       ⟨fun z ↦ ⟨(z.1, (rB z.2).val), Or.inr (rB z.2).property⟩,
         (continuous_fst.prodMk
-          (continuous_subtype_val.comp (rB.continuous.comp continuous_snd))).subtype_mk _⟩
+          (continuous_subtypeVal.comp (rB.continuous.comp continuous_snd))).subtype_mk _⟩
     let r₂ : C(T, W) :=
       ⟨fun z ↦ ⟨((rA z.1).val, z.2), Or.inl (rA z.1).property⟩,
-        ((continuous_subtype_val.comp (rA.continuous.comp continuous_fst)).prodMk
+        ((continuous_subtypeVal.comp (rA.continuous.comp continuous_fst)).prodMk
           continuous_snd).subtype_mk _⟩
     let r₀ : C(T, W) :=
       ⟨fun z ↦ ⟨((rA z.1).val, (rB z.2).val), Or.inl (rA z.1).property⟩,
-        ((continuous_subtype_val.comp (rA.continuous.comp continuous_fst)).prodMk
-          (continuous_subtype_val.comp (rB.continuous.comp continuous_snd))).subtype_mk _⟩
+        ((continuous_subtypeVal.comp (rA.continuous.comp continuous_fst)).prodMk
+          (continuous_subtypeVal.comp (rB.continuous.comp continuous_snd))).subtype_mk _⟩
     let lift (f : C(T, W)) :
         ComplexBundle.Iso (ComplexBundle.FiniteBundle.trivial T n).Fiber
           (ComplexBundle.FiniteBundle.trivial T n).Fiber :=
@@ -116,7 +116,7 @@ theorem relativeKZeroForget_injective_of_product_retractions
         rw [h₁, h₂, LinearEquiv.symm_apply_apply]
     let Γ : ComplexBundle.BundleAutomorphism T :=
       ⟨ComplexBundle.FiniteBundle.trivial T n, γ⟩
-    let j : C(W, T) := ⟨Subtype.val, continuous_subtype_val⟩
+    let j : C(W, T) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hIso : (Γ.pullback j).IsIsomorphic ⟨ComplexBundle.FiniteBundle.trivial W n, β⟩ := by
       refine ⟨ComplexBundle.pullbackTrivialIso j n, ?_⟩
       intro w v
@@ -283,7 +283,7 @@ theorem supportedExternalProduct_symbol_properties :
         all_goals rfl }
   -- Restriction retains this forward map and its original finite bundle topology.
   let restricted := forward.pullback
-    (⟨Subtype.val, continuous_subtype_val⟩ : C((Controlᶜ : Set (X × Y)), X × Y))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C((Controlᶜ : Set (X × Y)), X × Y))
   let fiberEquiv (z : (Controlᶜ : Set (X × Y))) :=
     reciprocalTensorSymbolEquiv (d z.val.1) (d' z.val.1) (e z.val.2) (e' z.val.2)
       (((ρ z.val.1 : ℝ) : ℂ) ^ 2) (((τ z.val.2 : ℝ) : ℂ) ^ 2)
@@ -747,8 +747,8 @@ private theorem closeProductWindows [LocallyCompactSpace X] [LocallyCompactSpace
       simpa only [eW.apply_symm_apply] using h)⟩
     left_inv := fun _ ↦ Subtype.ext (eW.symm_apply_apply _)
     right_inv := fun _ ↦ Subtype.ext (eW.apply_symm_apply _)
-    continuous_toFun := (eW.continuous.comp continuous_subtype_val).subtype_mk _
-    continuous_invFun := (eW.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+    continuous_toFun := (eW.continuous.comp continuous_subtypeVal).subtype_mk _
+    continuous_invFun := (eW.symm.continuous.comp continuous_subtypeVal).subtype_mk _ }
   -- The specified quotient pullback becomes the same complement homeomorphism pullback.
   have hcomplement : relativeKZeroToCompactSupport Q hQ tQ =
       compactSupportKZeroPullback ⟨eC, eC.continuous⟩ eC.isProperMap
@@ -1008,7 +1008,7 @@ private theorem reciprocalDoubleProduct {N O : Type*}
           neg_one_smul, one_smul]
         all_goals rfl }
   let restricted := forward.pullback
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(Q, Z))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(Q, Z))
   let fiberEquiv (z : Q) := reciprocalTensorSymbolEquiv
     (Δa.linearMap z.val.1) (Δai.linearMap z.val.1)
     (Δb.linearMap z.val.2) (Δbi.linearMap z.val.2)
@@ -1083,7 +1083,7 @@ private theorem supportWindowDoubleMaps {S : Type*} [TopologicalSpace S] [T2Spac
   let A := supportWindowBoundary N
   have hA : IsClosed A := isClosed_supportWindowBoundary N
   let aw := a.windowTriple N haN
-  let iN : C(N, S) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iN : C(N, S) := ⟨Subtype.val, continuous_subtypeVal⟩
   let δa := (a.datum.cutoffHom ρ U hU hcontrol hzero).pullback iN
   let δai := (a.datum.inverse.cutoffHom ρ U hU hcontrol hzero).pullback iN
   have hρA (x : A) : ρ x.val.val = 1 :=
@@ -1427,7 +1427,7 @@ private theorem leftWindowSymbolComparison
     let Odd := pairedTensorProductBundle Pa Ca Cb Pb
     let leftLeft := (DoubleSpace.leftMap A).prodMap (DoubleSpace.leftMap B)
     let K := N ×ˢ O
-    let fW : C(N × O, K) := (Homeomorph.Set.prod N O).symm
+    let fW : C(N × O, K) := (Homeomorph.Set.prod N O).symm.toContinuousMap
     let iW := ContinuousMap.subtypeVal K
     let EvenProduct := pairedTensorProductBundle E₀ E₁ F₀ F₁
     let OddProduct := pairedTensorProductBundle E₁ E₀ F₀ F₁
@@ -1532,7 +1532,7 @@ private theorem productWindow_symbolComparison
       let Odd := pairedTensorProductBundle Pa Ca Cb Pb
       let leftLeft := (DoubleSpace.leftMap A).prodMap (DoubleSpace.leftMap B)
       let K := N ×ˢ O
-      let fW : C(N × O, K) := (Homeomorph.Set.prod N O).symm
+      let fW : C(N × O, K) := (Homeomorph.Set.prod N O).symm.toContinuousMap
       let iW := ContinuousMap.subtypeVal K
       ∃ (source : Iso (Even.pullback leftLeft).Fiber
           (((a.externalProductSource b).pullback iW).pullback fW).Fiber)
@@ -1638,7 +1638,7 @@ private theorem productWindow_pullbacks_isIsomorphic
         let K := N ×ˢ O
         letI := isCompact_iff_compactSpace.mp (hN.prod hO)
         let W := supportWindowBoundary K
-        let fW : C(N × O, K) := (Homeomorph.Set.prod N O).symm
+        let fW : C(N × O, K) := (Homeomorph.Set.prod N O).symm.toContinuousMap
         let Q0 := relativeProductSubset A B
         ∀ (hc : c.datum.control ⊆ interior K) (hwindowMap : Set.MapsTo fW Q0 W),
           let leftLeft := (DoubleSpace.leftMap A).prodMap (DoubleSpace.leftMap B)
@@ -1662,8 +1662,8 @@ private theorem productWindow_pullbacks_isIsomorphic
   intro Δa Δai Δb Δbi hΔaLeft hΔaiLeft hΔbLeft hΔbiLeft RA RB Q Even Odd boundary hboundary
     c K W fW Q0 hc hwindowMap leftLeft hleftPair cLeft cW wLeft
   let := isCompact_iff_compactSpace.mp (hN.prod hO)
-  let iN : C(N, X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let iO : C(O, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iN : C(N, X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let iO : C(O, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   let Z := DoubleSpace A × DoubleSpace B
   obtain ⟨eSource, eTarget, hintertwines⟩ := productWindow_symbolComparison
     a b ρ τ N O hN hO haN hbO Δa Δai Δb Δbi hΔaLeft hΔaiLeft hΔbLeft hΔbiLeft
@@ -1715,7 +1715,7 @@ private theorem supportedProductClass_of_windowIso
       let K := N ×ˢ O
       letI := isCompact_iff_compactSpace.mp (hN.prod hO)
       let W := supportWindowBoundary K
-      let fW : C(N × O, K) := (Homeomorph.Set.prod N O).symm
+      let fW : C(N × O, K) := (Homeomorph.Set.prod N O).symm.toContinuousMap
       ∀ hwindowMap : Set.MapsTo fW Q0 W,
         let cW := c.windowTriple K hc
         let wLeft := BundleTriple.ofBoundary (cW.source.pullback fW) (cW.target.pullback fW)
@@ -1816,7 +1816,7 @@ theorem supportedExternalProductTriple_compactSupportClass
     rw [interior_prod_eq]
     intro z hz
     exact ⟨hLN hz.1, hMO hz.2⟩
-  let fW : C(N × O, N ×ˢ O) := (Homeomorph.Set.prod N O).symm
+  let fW : C(N × O, N ×ˢ O) := (Homeomorph.Set.prod N O).symm.toContinuousMap
   have hwindowMap : Set.MapsTo fW (relativeProductSubset A B) (supportWindowBoundary (N ×ˢ O)) :=
     fun z hz ↦ (prod_supportWindowBoundary_iff N O z).mpr hz
   let Ca := clutchingBundle hA aw

@@ -120,7 +120,7 @@ theorem lower_of_gaussian_projection_moments {M : Type*} [PseudoEMetricSpace M]
   have hZ2 : Integrable (fun z => ‖Z z‖ ^ 2) π := hπ.integrable_comp_snd hμ2i
   have hsq : Measurable (fun x : EuclideanSpace ℝ (Fin k) => ‖x‖ ^ 2) := by fun_prop
   have hE : Real.exp (-ρ * t) ^ 2 = q := by
-    rw [hq, ← Real.exp_nat_mul]
+    rw [hq, ← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -148,7 +148,7 @@ theorem lower_of_gaussian_projection_moments {M : Type*} [PseudoEMetricSpace M]
       by simpa using hp.edist_le_mul z.1 z.2
     calc ENNReal.ofReal (‖X z - Z z‖ ^ 2) = edist (p z.1) (p z.2) ^ 2 := by
           rw [edist_dist, dist_eq_norm, ENNReal.ofReal_pow (norm_nonneg _)]
-      _ ≤ edist z.1 z.2 ^ 2 := pow_le_pow_left' h 2
+      _ ≤ edist z.1 z.2 ^ 2 := pow_le_pow_left h 2
   rw [← ofReal_integral_eq_lintegral_ofReal hint
     (Filter.Eventually.of_forall fun z => sq_nonneg _)] at hle
   calc ENNReal.ofReal (ρ * (q * ‖p x₀‖ ^ 2) + k * (1 - s) ^ 2)

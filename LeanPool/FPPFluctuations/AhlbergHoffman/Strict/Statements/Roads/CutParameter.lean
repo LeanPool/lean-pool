@@ -31,7 +31,7 @@ namespace AhlbergHoffman.Strict
 
 /-- The occurrence coordinate of the first hit of nominal level `t`. -/
 noncomputable def cutParameter (p : ParametrizedWalk) (t : ℝ) : ℝ :=
-  sInf {u : ℝ | t ≤ p.1.2 u}
+  sInf {u : ℝ | t ≤ p.val.2 u}
 
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

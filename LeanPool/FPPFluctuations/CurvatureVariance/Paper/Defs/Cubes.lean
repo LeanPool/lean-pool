@@ -162,7 +162,7 @@ def block (n w L : ℕ) (t : EuclideanSpace ℝ (Fin m)) (i : ℕ) (o g : Fin m 
 open Classical in
 /-- The configuration `ω` with the weights of the edges in `G` replaced by those of `ω'`. -/
 noncomputable def resample (G : Set (Sym2 (Vertex m))) (ω ω' : Config m) : Config m :=
-  fun e => if e.1 ∈ G then ω' e else ω e
+  fun e => if e.val ∈ G then ω' e else ω e
 
 /-- The Efron–Stein term `E(X − X^G)²`, `X^G` being `X` after the weights of `G` are resampled
 independently from their law (Section `sec:gain`), as

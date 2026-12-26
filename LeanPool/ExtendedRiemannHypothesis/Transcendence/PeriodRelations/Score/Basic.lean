@@ -198,7 +198,7 @@ lemma Bid.bound (h : Bid v L T s r) {b} (hb : ∀ x, T x ≠ 0 → s x ≤ b) :
     r ≤ v.ρ L T * Real.exp b := by
   obtain ⟨hr,n,hn,hb'⟩ := h
   apply (pow_le_pow_iff_left₀ hr (mul_nonneg (v.nonneg ..) (Real.exp_pos _).le) hn.ne').mp
-  rw [mul_pow, ← v.pow, ← Real.exp_nat_mul]
+  rw [mul_pow, ← v.pow, ← Real.exp_natCast_mul]
   apply hb'.bound
   intro x hx
   simpa using (Finset.sum_le_sum fun i hi => hb _ (Finset.prod_ne_zero_iff.mp hx i hi))

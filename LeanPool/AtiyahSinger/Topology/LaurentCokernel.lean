@@ -191,8 +191,8 @@ theorem nonempty_shiftedCokernel_add_equiv (p : LaurentMatrixLoop A) (k l : ℕ)
       rfl
     have hJlow (v : Fin l → Fin p.size → A) (j : Fin l) : J v j = v j := by
       rw [hJapply]
-      rw [lp.coeFn_sum, Finset.sum_apply, Finset.sum_eq_single j]
-      · simp
+      rw [FunLike.coe_sum, Finset.sum_apply, Finset.sum_eq_single j]
+      · exact lp.single_apply_self (E := fun _ : ℕ ↦ Fin p.size → A) 1 (j : ℕ) (v j)
       · intro i hi hne
         apply lp.single_apply_ne
         intro heq
@@ -200,7 +200,7 @@ theorem nonempty_shiftedCokernel_add_equiv (p : LaurentMatrixLoop A) (k l : ℕ)
       · simp
     have hJhigh (v : Fin l → Fin p.size → A) (j : ℕ) (hj : l ≤ j) : J v j = 0 := by
       rw [hJapply]
-      rw [lp.coeFn_sum, Finset.sum_apply]
+      rw [FunLike.coe_sum, Finset.sum_apply]
       apply Finset.sum_eq_zero
       intro i hi
       apply lp.single_apply_ne
@@ -351,7 +351,7 @@ theorem exists_bottLaurentLoop_cokernel_equiv (p : IdempotentMatrix A) :
         (if 0 = j then 1 - p.matrix else 0) + (if 1 = j then p.matrix else 0) := by
       rw [hf, ← LaurentPolynomial.single_eq_C, ← LaurentPolynomial.single_eq_C_mul_T]
       simp only [AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_single,
-        Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+        add_apply, Finsupp.single_apply, eq_comm]
     have hp : ((bottLaurentLoop p).shift (0 : ℤ)).IsPolynomial := by
       intro j hj
       change f.coeff j = 0

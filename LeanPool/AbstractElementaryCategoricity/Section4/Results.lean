@@ -387,7 +387,7 @@ noncomputable def numStabStage (K : AbstractElementaryClass.{u})
   let B := orbitRecordBound (ls K) σ
   let prev :=
     ⨆ j : { j : (Order.succ (Order.succ B)).ord.ToType // j < i },
-      (numStabStage K σ hσ h j.1).2.1
+      (numStabStage K σ hσ h j.val).2.1
   let κ₀ := leastCategorical K (β ⊔ Order.succ prev)
   have hmem := leastCategorical_mem K (β ⊔ Order.succ prev)
   let hex := h κ₀ (le_sup_left.trans hmem.1) hmem.2
@@ -405,7 +405,7 @@ noncomputable def numStabStage (K : AbstractElementaryClass.{u})
   (κ₀, γ, numStrongClasses K σ γ hσ hcatγ hleγ hrevγ)
 termination_by i
 decreasing_by
-  exact j.2
+  exact j.property
 
 theorem numStabStage_num_le_B (K : AbstractElementaryClass.{u})
     [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
@@ -441,7 +441,7 @@ theorem numStabStage_props (K : AbstractElementaryClass.{u})
   dsimp only
   set prev :=
     ⨆ j : { j : (Order.succ (Order.succ B)).ord.ToType // j < i },
-      (numStabStage K σ hσ h j.1).2.1
+      (numStabStage K σ hσ h j.val).2.1
   set κ₀ := leastCategorical K (β ⊔ Order.succ prev)
   have hmem := leastCategorical_mem K (β ⊔ Order.succ prev)
   set hex := h κ₀ (le_sup_left.trans hmem.1) hmem.2
@@ -477,16 +477,16 @@ theorem numStabStage_num_strict_mono (K : AbstractElementaryClass.{u})
     numStabStage_props K E σ hσ h j
   have hγi_le_prev : (numStabStage K σ hσ h i).2.1 ≤
       (⨆ k : { k : (Order.succ (Order.succ B)).ord.ToType // k < j },
-        (numStabStage K σ hσ h k.1).2.1) := by
+        (numStabStage K σ hσ h k.val).2.1) := by
     exact le_ciSup (Cardinal.bddAbove_of_small
       (s := Set.range fun k : { k : (Order.succ (Order.succ B)).ord.ToType // k < j} =>
-        (numStabStage K σ hσ h k.1).2.1)) ⟨i, hij⟩
+        (numStabStage K σ hσ h k.val).2.1)) ⟨i, hij⟩
   have hγi_le_κ₀j : (numStabStage K σ hσ h i).2.1 ≤ (numStabStage K σ hσ h j).1 := by
     rw [numStabStage.eq_def (i := j)]
     dsimp only
     set prev :=
       ⨆ k : { k : (Order.succ (Order.succ B)).ord.ToType // k < j },
-        (numStabStage K σ hσ h k.1).2.1
+        (numStabStage K σ hσ h k.val).2.1
     have hmem := leastCategorical_mem K (β ⊔ Order.succ prev)
     exact hγi_le_prev.trans ((Order.le_succ prev).trans (le_sup_right.trans hmem.1))
   have hmono_mid :=
@@ -643,7 +643,7 @@ noncomputable def projStabStage (K : AbstractElementaryClass.{u})
   let B := orbitRecordBound (ls K) σ
   let prev :=
     ⨆ j : { j : (Order.succ (Order.succ B)).ord.ToType // j < i },
-      (projStabStage K σ hσ h j.1).2
+      (projStabStage K σ hσ h j.val).2
   let κ₀ := leastCategorical K (β ⊔ Order.succ prev)
   have hmem := leastCategorical_mem K (β ⊔ Order.succ prev)
   let hex := h κ₀ (le_sup_left.trans hmem.1) hmem.2
@@ -653,7 +653,7 @@ noncomputable def projStabStage (K : AbstractElementaryClass.{u})
   (κ, γ)
 termination_by i
 decreasing_by
-  exact j.2
+  exact j.property
 
 theorem projStabStage_props (K : AbstractElementaryClass.{u})
     [CategoricalUnbounded K] (σ : Cardinal.{u})
@@ -670,7 +670,7 @@ theorem projStabStage_props (K : AbstractElementaryClass.{u})
   dsimp only
   set prev :=
     ⨆ j : { j : (Order.succ (Order.succ B)).ord.ToType // j < i },
-      (projStabStage K σ hσ h j.1).2
+      (projStabStage K σ hσ h j.val).2
   set κ₀ := leastCategorical K (β ⊔ Order.succ prev)
   have hmem := leastCategorical_mem K (β ⊔ Order.succ prev)
   set hex := h κ₀ (le_sup_left.trans hmem.1) hmem.2
@@ -692,15 +692,15 @@ theorem projStabStage_γ_le_next (K : AbstractElementaryClass.{u})
   let B := orbitRecordBound (ls K) σ
   have hγi_le_prev : (projStabStage K σ hσ h i).2 ≤
       (⨆ k : { k : (Order.succ (Order.succ B)).ord.ToType // k < j },
-        (projStabStage K σ hσ h k.1).2) :=
+        (projStabStage K σ hσ h k.val).2) :=
     le_ciSup (Cardinal.bddAbove_of_small
       (s := Set.range fun k : { k : (Order.succ (Order.succ B)).ord.ToType // k < j} =>
-        (projStabStage K σ hσ h k.1).2)) ⟨i, hij⟩
+        (projStabStage K σ hσ h k.val).2)) ⟨i, hij⟩
   rw [projStabStage.eq_def (i := j)]
   dsimp only
   set prev :=
     ⨆ k : { k : (Order.succ (Order.succ B)).ord.ToType // k < j },
-      (projStabStage K σ hσ h k.1).2
+      (projStabStage K σ hσ h k.val).2
   have hmem := leastCategorical_mem K (β ⊔ Order.succ prev)
   set hex := h (leastCategorical K (β ⊔ Order.succ prev)) (le_sup_left.trans hmem.1) hmem.2
   set hrest := Classical.choose_spec hex

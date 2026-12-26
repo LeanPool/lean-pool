@@ -99,7 +99,7 @@ theorem geometricCohomologyFiberClass_locally_compatible
   have hV : IsOpen V := hU.inter t.open_baseSet
   have hxV : x ∈ V := ⟨hx, FiberBundle.mem_baseSet_trivializationAt' x⟩
   let j : V → U := fun y ↦ ⟨y.val, y.property.1⟩
-  have hj : Continuous j := continuous_subtype_val.subtype_mk _
+  have hj : Continuous j := continuous_subtypeVal.subtype_mk _
   let e₀ := t.continuousLinearEquivAt ℝ x hxV.2
   let e (y : V) : E y.val ≃L[ℝ] E x :=
     (t.continuousLinearEquivAt ℝ y.val y.property.2).trans e₀.symm
@@ -120,7 +120,7 @@ theorem geometricCohomologyFiberClass_locally_compatible
   have hD : Continuous D := hmat.matrix_det
   -- Shrink until that determinant is positive. The same argument includes the empty basis.
   let W : Set X := Subtype.val '' {y : V | 0 < D y}
-  have hW : IsOpen W := hV.isOpenMap_subtype_val _ (isOpen_lt continuous_const hD)
+  have hW : IsOpen W := hV.isOpenMap_subtypeVal _ (isOpen_lt continuous_const hD)
   have hxW : x ∈ W := by
     refine ⟨⟨x, hxV⟩, ?_, rfl⟩
     change 0 < c₀.det c₀
@@ -131,7 +131,7 @@ theorem geometricCohomologyFiberClass_locally_compatible
     exact z.property
   let p : C(BundleTotalOver r E W, E x) :=
     ⟨fun z ↦ e₀.symm (t z.val).2, e₀.symm.continuous.comp
-      (t.continuousOn.comp_continuous continuous_subtype_val
+      (t.continuousOn.comp_continuous continuous_subtypeVal
         (fun z ↦ t.mem_source.mpr (hWV z.property).2)).snd⟩
   have hp : Set.MapsTo p (bundleNonzeroOver r E W) {w : E x | w ≠ 0} := by
     intro z hz hzero

@@ -27,7 +27,7 @@ theorem expectation_X_mul {n : ℕ} (i : Fin n) (P : MvPolynomial (Fin n) ℂ) :
     simp only [expectation_monomial]
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i),
       ← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.coe_tsub, Pi.sub_apply,
+    simp only [add_apply, Finsupp.single_eq_same, Finsupp.coe_tsub, Pi.sub_apply,
       Finsupp.single_apply]
     simp only [Nat.add_comm 1]
     rw [complex_gaussian_moment_succ]
@@ -39,7 +39,7 @@ theorem expectation_X_mul {n : ℕ} (i : Fin n) (P : MvPolynomial (Fin n) ℂ) :
       intro j hj
       have hji := (Finset.mem_erase.mp hj).1
       simp [hji]
-    simp only [Finsupp.add_apply, Finsupp.single_apply, Finsupp.coe_tsub, Pi.sub_apply] at hp
+    simp only [add_apply, Finsupp.single_apply, Finsupp.coe_tsub, Pi.sub_apply] at hp
     rw [hp]
     ring
   | add P Q hP hQ =>

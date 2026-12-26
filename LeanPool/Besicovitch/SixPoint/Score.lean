@@ -43,9 +43,9 @@ theorem score_mono (packing : SixPointPacking configuration) {s β : ℝ} (hs : 
 
 /-- Transport a packing when every relevant same-color distance can only increase. -/
 def transport (packing : SixPointPacking configuration)
-    (hdistance : ∀ i j : packing.support, i ≠ j → i.1.1 = j.1.1 →
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) ≤
-        dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2)) :
+    (hdistance : ∀ i j : packing.support, i ≠ j → i.val.1 = j.val.1 →
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) ≤
+        dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2)) :
     SixPointPacking configuration' where
   support := packing.support
   meets_color := packing.meets_color
@@ -55,19 +55,19 @@ def transport (packing : SixPointPacking configuration)
 
 @[simp]
 theorem transport_totalRadius (packing : SixPointPacking configuration)
-    (hdistance : ∀ i j : packing.support, i ≠ j → i.1.1 = j.1.1 →
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) ≤
-        dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2)) :
+    (hdistance : ∀ i j : packing.support, i ≠ j → i.val.1 = j.val.1 →
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) ≤
+        dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2)) :
     (packing.transport hdistance).totalRadius = packing.totalRadius := rfl
 
 /-- An upper perturbation of all supported distances bounds the transported virtual diameter. -/
 theorem transport_virtualDiameter_le_add (packing : SixPointPacking configuration)
-    (hdistance : ∀ i j : packing.support, i ≠ j → i.1.1 = j.1.1 →
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) ≤
-        dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2))
+    (hdistance : ∀ i j : packing.support, i ≠ j → i.val.1 = j.val.1 →
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) ≤
+        dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2))
     {eta : ℝ} (hperturb : ∀ i j : packing.support,
-      dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2) ≤
-        dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) + eta) :
+      dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2) ≤
+        dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) + eta) :
     (packing.transport hdistance).virtualDiameter ≤ packing.virtualDiameter + eta := by
   unfold virtualDiameter
   apply Finset.sup'_le
@@ -75,25 +75,25 @@ theorem transport_virtualDiameter_le_add (packing : SixPointPacking configuratio
   apply Finset.sup'_le
   intro j hj
   calc
-    dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2) +
+    dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2) +
           packing.radius i + packing.radius j ≤
-        (dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) + eta) +
+        (dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) + eta) +
           packing.radius i + packing.radius j := by
       simpa only [transport] using
         add_le_add_left (add_le_add_left (hperturb i j) (packing.radius i)) (packing.radius j)
-    _ = (dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    _ = (dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           packing.radius i + packing.radius j) + eta := by ring
     _ ≤ packing.virtualDiameter + eta :=
       add_le_add_left (packing.pair_le_virtualDiameter i j) eta
 
 /-- A lower perturbation of all supported distances bounds the original virtual diameter. -/
 theorem virtualDiameter_le_transport_add (packing : SixPointPacking configuration)
-    (hdistance : ∀ i j : packing.support, i ≠ j → i.1.1 = j.1.1 →
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) ≤
-        dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2))
+    (hdistance : ∀ i j : packing.support, i ≠ j → i.val.1 = j.val.1 →
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) ≤
+        dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2))
     {eta : ℝ} (hperturb : ∀ i j : packing.support,
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) ≤
-        dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2) + eta) :
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) ≤
+        dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2) + eta) :
     packing.virtualDiameter ≤ (packing.transport hdistance).virtualDiameter + eta := by
   unfold virtualDiameter
   apply Finset.sup'_le
@@ -101,13 +101,13 @@ theorem virtualDiameter_le_transport_add (packing : SixPointPacking configuratio
   apply Finset.sup'_le
   intro j hj
   calc
-    dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           packing.radius i + packing.radius j ≤
-        (dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2) + eta) +
+        (dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2) + eta) +
           packing.radius i + packing.radius j := by
       exact add_le_add_left (add_le_add_left (hperturb i j) (packing.radius i))
         (packing.radius j)
-    _ = (dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2) +
+    _ = (dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2) +
           packing.radius i + packing.radius j) + eta := by ring
     _ ≤ (packing.transport hdistance).virtualDiameter + eta := by
       simpa only [transport] using
@@ -115,12 +115,12 @@ theorem virtualDiameter_le_transport_add (packing : SixPointPacking configuratio
 
 /-- Pairwise center errors bound the change in virtual diameter by the same error. -/
 theorem abs_transport_virtualDiameter_sub_le (packing : SixPointPacking configuration)
-    (hdistance : ∀ i j : packing.support, i ≠ j → i.1.1 = j.1.1 →
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) ≤
-        dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2))
+    (hdistance : ∀ i j : packing.support, i ≠ j → i.val.1 = j.val.1 →
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) ≤
+        dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2))
     {eta : ℝ} (hperturb : ∀ i j : packing.support,
-      |dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2) -
-        dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2)| ≤ eta) :
+      |dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2) -
+        dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2)| ≤ eta) :
     |(packing.transport hdistance).virtualDiameter - packing.virtualDiameter| ≤ eta := by
   rw [abs_sub_le_iff]
   constructor
@@ -158,15 +158,15 @@ theorem score_pos_of_virtualDiameter_error (packing : SixPointPacking configurat
 
 /-- A transported packing has positive score when its center error is below the score gain. -/
 theorem transport_score_pos (packing : SixPointPacking configuration)
-    (hdistance : ∀ i j : packing.support, i ≠ j → i.1.1 = j.1.1 →
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) ≤
-        dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2))
+    (hdistance : ∀ i j : packing.support, i ≠ j → i.val.1 = j.val.1 →
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) ≤
+        dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2))
     {s β lower eta : ℝ} (hs : 0 < s) (hsβ : s < β) (hscore : 0 ≤ packing.score s)
     (hlower_pos : 0 < lower) (hlower : lower ≤ packing.virtualDiameter)
     (herror : s * eta < lower * (β - s))
     (hperturb : ∀ i j : packing.support,
-      |dist (configuration' i.1.1 i.1.2) (configuration' j.1.1 j.1.2) -
-        dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2)| ≤ eta) :
+      |dist (configuration' i.val.1 i.val.2) (configuration' j.val.1 j.val.2) -
+        dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2)| ≤ eta) :
     0 < (packing.transport hdistance).score β := by
   refine packing.score_pos_of_virtualDiameter_error (packing.transport hdistance) hs hsβ hscore
     hlower_pos hlower (packing.transport_totalRadius hdistance) ?_ herror

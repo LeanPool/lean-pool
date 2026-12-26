@@ -38,13 +38,13 @@ theorem measurableSet_ringsIn_lo (E : Set (Edge d)) (lo : ℝ) :
     Measure.measurable_coe (measurableSet_singleton _) measurableSet_Ici
 
 theorem measurable_gtime {lo : ℝ} {E : ℕ → Set (Edge d)} (hE : ∀ i, (E i).Finite) (i : ℕ) :
-    Measurable (fun ν : NiceSet d β => gtime lo E i ν.1) := by
+    Measurable (fun ν : NiceSet d β => gtime lo E i ν.val) := by
   induction i with
   | zero =>
-    have h0 : Measurable (fun ν : NiceSet d β => nxtJ ν.1 (E 0) lo) :=
+    have h0 : Measurable (fun ν : NiceSet d β => nxtJ ν.val (E 0) lo) :=
       (measurable_nxtJ (hE 0)).comp (measurable_id.prodMk measurable_const)
     simp only [gtime]
-    exact Measurable.ite (measurable_subtype_coe (measurableSet_ringsIn_lo (E 0) lo))
+    exact Measurable.ite (measurable_subtypeVal (measurableSet_ringsIn_lo (E 0) lo))
       measurable_const h0
   | succ i ih =>
     simp only [gtime]
@@ -55,10 +55,10 @@ theorem exists_greedy_set {lo hi : ℝ} {E : ℕ → Set (Edge d)} (hE : ∀ i, 
       ∀ ν, Nice ν → (GreedyOK lo hi E n ν ↔ ν ∈ U) := by
   let S : Set (NiceSet d β) :=
     (⋂ i, ⋂ (_ : i < n), Subtype.val ⁻¹' hasRingSet (E i)) ∩
-      ⋂ i, ⋂ (_ : i + 1 = n), {ν | gtime lo E i ν.1 ≤ hi}
+      ⋂ i, ⋂ (_ : i + 1 = n), {ν | gtime lo E i ν.val ≤ hi}
   have hS : MeasurableSet S := by
     refine MeasurableSet.inter (MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ =>
-      measurable_subtype_coe (measurableSet_hasRingSet _)) (MeasurableSet.iInter fun i =>
+      measurable_subtypeVal (measurableSet_hasRingSet _)) (MeasurableSet.iInter fun i =>
         MeasurableSet.iInter fun _ => measurableSet_le (measurable_gtime hE i) measurable_const)
   obtain ⟨U, hU, hUS⟩ := (MeasurableSpace.measurableSet_comap).1 hS
   refine ⟨U, hU, fun ν hν => ?_⟩
@@ -95,8 +95,8 @@ theorem exists_noPathFrom_set (lo hi : ℝ) (y : Fin d → ℤ) (n : ℕ) :
       MeasurableSet U ∧ ∀ ν, Nice ν → (GreedyOK lo hi (pathE (extSeq w)) n ν ↔ ν ∈ U) :=
     fun w => exists_greedy_set (fun i => pathE_finite _ i) n
   choose U hU hUi using key
-  refine ⟨⋂ w : {w : Fin (n + 1) → Fin d → ℤ // w 0 = y}, (U w.1)ᶜ,
-    MeasurableSet.iInter fun w => (hU w.1).compl, fun ν hν => ?_⟩
+  refine ⟨⋂ w : {w : Fin (n + 1) → Fin d → ℤ // w 0 = y}, (U w.val)ᶜ,
+    MeasurableSet.iInter fun w => (hU w.val).compl, fun ν hν => ?_⟩
   unfold NoPathFrom
   rw [exists_nRingPath_iff_ext]
   simp only [Set.mem_iInter, Set.mem_compl_iff, not_exists, not_and, Subtype.forall]

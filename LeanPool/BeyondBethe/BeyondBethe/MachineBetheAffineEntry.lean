@@ -300,8 +300,8 @@ rational vector. -/
 def machineBetheAffineEntryCanonicalWord {m : ℕ}
     (i j : Fin (m + 1)) (y : Fin (m * m) → ℚ) : List Bool :=
   pair (List.replicate m true)
-    (pair (List.replicate i.1 true)
-      (pair (List.replicate j.1 true) (rationalFiniteVectorCode y)))
+    (pair (List.replicate i.val true)
+      (pair (List.replicate j.val true) (rationalFiniteVectorCode y)))
 
 /-- The raw rational representing the integer `m-1`. -/
 def rawBetheDimensionMinusOne (m : ℕ) : RawRat :=
@@ -344,7 +344,7 @@ def rawBetheAffineEntry {m : ℕ} (y : Fin (m * m) → ℚ)
   by_cases hi : i = Fin.last m
   · subst i
     simp
-  · have hval : i.1 ≠ m := by
+  · have hval : i.val ≠ m := by
       intro h
       apply hi
       apply Fin.ext
@@ -365,7 +365,7 @@ def rawBetheAffineEntry {m : ℕ} (y : Fin (m * m) → ℚ)
   by_cases hj : j = Fin.last m
   · subst j
     simp
-  · have hval : j.1 ≠ m := by
+  · have hval : j.val ≠ m := by
       intro h
       apply hj
       apply Fin.ext
@@ -408,7 +408,7 @@ def rawBetheAffineEntry {m : ℕ} (y : Fin (m * m) → ℚ)
     (i j : Fin (m + 1)) (y : Fin (m * m) → ℚ) :
     machineBetheAffineEntryRow
         (machineBetheAffineEntryCanonicalWord i j y) =
-      List.replicate i.1 true := by
+      List.replicate i.val true := by
   simp [machineBetheAffineEntryRow, machineBetheAffineEntryRest,
     machineBetheAffineEntryCanonicalWord]
 
@@ -416,7 +416,7 @@ def rawBetheAffineEntry {m : ℕ} (y : Fin (m * m) → ℚ)
     (i j : Fin (m + 1)) (y : Fin (m * m) → ℚ) :
     machineBetheAffineEntryColumn
         (machineBetheAffineEntryCanonicalWord i j y) =
-      List.replicate j.1 true := by
+      List.replicate j.val true := by
   simp [machineBetheAffineEntryColumn, machineBetheAffineEntryRest,
     machineBetheAffineEntryCanonicalWord]
 

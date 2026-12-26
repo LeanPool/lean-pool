@@ -58,35 +58,35 @@ def finListUnaryCode {n : ℕ} (xs : List (Fin n)) : List Bool :=
 
 theorem seenBoolList_insert {n : ℕ} (seen : Finset (Fin n)) (col : Fin n) :
     seenBoolList (insert col seen) =
-      (seenBoolList seen).set col.1 true := by
+      (seenBoolList seen).set col.val true := by
   apply List.ext_get
   · simp
   · intro i hi hi'
     simp only [seenBoolList_length] at hi hi'
-    by_cases h : i = col.1
+    by_cases h : i = col.val
     · subst i
       simp [seenBoolList]
     · have hfin : (⟨i, hi⟩ : Fin n) ≠ col := by
         intro heq
         exact h (congrArg Fin.val heq)
-      have hrev : col.1 ≠ i := by exact fun heq ↦ h heq.symm
+      have hrev : col.val ≠ i := by exact fun heq ↦ h heq.symm
       simp [seenBoolList, hrev, hfin]
 
 theorem columnMateList_update {n : ℕ} (mate : ColumnMate n)
     (col : Fin n) (value : Option (Fin n)) :
     columnMateList (Function.update mate col value) =
-      (columnMateList mate).set col.1 (value.map Fin.val) := by
+      (columnMateList mate).set col.val (value.map Fin.val) := by
   apply List.ext_get
   · simp
   · intro i hi hi'
     simp only [columnMateList_length] at hi hi'
-    by_cases h : i = col.1
+    by_cases h : i = col.val
     · subst i
       simp [columnMateList, Function.update]
     · have hfin : (⟨i, hi⟩ : Fin n) ≠ col := by
         intro heq
         exact h (congrArg Fin.val heq)
-      have hrev : col.1 ≠ i := by exact fun heq ↦ h heq.symm
+      have hrev : col.val ≠ i := by exact fun heq ↦ h heq.symm
       simp [columnMateList, Function.update, hrev, hfin]
 
 /-! ## Frame codes -/

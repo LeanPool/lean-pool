@@ -157,7 +157,7 @@ theorem exists_isCompact_inter_closedBall_of_locallyCompactSpace
     have hydist : dist (y : Point n) x < ε := lt_of_le_of_lt hy hrε
     exact hydist
   have hTclosed : IsClosed T := by
-    exact Metric.isClosed_closedBall.preimage continuous_subtype_val
+    exact Metric.isClosed_closedBall.preimage continuous_subtypeVal
   have hTcompact : IsCompact T := by
     have hST : S ∩ T = T := by
       ext y
@@ -168,7 +168,7 @@ theorem exists_isCompact_inter_closedBall_of_locallyCompactSpace
         exact ⟨hTS hy, hy⟩
     simpa [hST] using hScompact.inter_right hTclosed
   have himage : IsCompact ((fun y : C => (y : Point n)) '' T) :=
-    hTcompact.image continuous_subtype_val
+    hTcompact.image continuous_subtypeVal
   have himage_eq : ((fun y : C => (y : Point n)) '' T) =
       C ∩ Metric.closedBall x r := by
     ext y

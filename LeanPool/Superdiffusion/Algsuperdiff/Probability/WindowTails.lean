@@ -148,7 +148,7 @@ private theorem exp_window_repr (B c₀ : ℝ) (M i : ℕ) :
     B * Real.exp (-c₀ * ((M : ℝ) + (i : ℝ)))
       = (B * Real.exp (-c₀ * (M : ℝ))) * (Real.exp (-c₀)) ^ i := by
   have h1 : (Real.exp (-c₀)) ^ i = Real.exp ((i : ℝ) * (-c₀)) :=
-    (Real.exp_nat_mul (-c₀) i).symm
+    (Real.exp_natCast_mul (-c₀) i).symm
   have h2 : Real.exp (-c₀ * ((M : ℝ) + (i : ℝ)))
       = Real.exp (-c₀ * (M : ℝ)) * Real.exp ((i : ℝ) * (-c₀)) := by
     rw [← Real.exp_add]; congr 1; ring

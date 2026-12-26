@@ -153,9 +153,9 @@ theorem originalFamily_native_flux_normalized_rows_exists (F : ChartedFamily ι 
       (∀ v, MemLp (V v) 2 (volume.restrict (Set.Icc a b))) ∧
       (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V v t) =ᵐ[volume]
         (fun z => ∑ u, ∑ α : OriginalSourceIndex F v u,
-          F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
+          F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
             Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-              (planeJetOrder (U u t) (α.2.1.1 - 1) α.2.2.1 z))) ∧
+              (planeJetOrder (U u t) (α.2.1.val - 1) α.2.2.1 z))) ∧
       (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc a b), ∀ᵐ z ∂volume,
         (π v)⁻¹ * planeFactorialDensity (ρ / e) (V v t) z ≤
           originalSourceGraphConstant Kmax (C 0) *
@@ -378,9 +378,9 @@ theorem geometryActualFamilyFlux_split (F : ChartedFamily ι h D P Ctx) (K : ι 
         (fun q => U q.2) (0, v) t z =
       geometryScalarFlux D G (fun _ u => K u) (fun q => U q.2) (0, v) t z +
         ∑ u, ∑ α : OriginalSourceIndex F v u,
-          F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + δ • z) (z + φ) α.2.2.2 •
+          F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + δ • z) (z + φ) α.2.2.2 •
             Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-              (planeJetOrder (U u) (α.2.1.1 - 1) α.2.2.1 z) := by
+              (planeJetOrder (U u) (α.2.1.val - 1) α.2.2.1 z) := by
   classical
   rw [geometryActualFlux_split]
   congr 1
@@ -534,7 +534,8 @@ def geometryResponseOrderedFlux (J Ks : ℕ) (K : ι → ℕ)
   ∑ j' : Fin (J + 1), ∑ u, ∑ d : admissibleOrders K D v u,
     planeChainCoefficient (geometryResponseData J Ks G 0 edge X0 δ) (fun _ v => K v)
       (j, v) (j', u) d t z
-      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) => planeJetOrder (U j' u) (d.1 - 1) word
+      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+        planeJetOrder (U j' u) (d.val - 1) word
         z))
 
 omit [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
@@ -548,9 +549,9 @@ theorem geometryResponseOrderedFlux_split (F : ChartedFamily ι h D P Ctx)
     geometryResponseOrderedFlux J Ks K G (F.cellFiber s φ p c) X0 δ U j v t z =
       geometryScalarFlux D (fun t _ => G t 0) (fun _ v => K v) (fun q => U j q.2) (0, v) t z +
       (∑ u, ∑ α : OriginalSourceIndex F v u,
-        taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + φ) α.2.2.2)
+        taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + φ) α.2.2.2)
           X0 (δ • z) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-            (planeJetOrder (U j u) (α.2.1.1 - 1) α.2.2.1 z)) +
+            (planeJetOrder (U j u) (α.2.1.val - 1) α.2.2.1 z)) +
       ∑ j' : Fin (J + 1), if j.val = j'.val + 1 then
         WithLp.toLp 2 (fun k : Fin 2 => ∑ l : Fin 2, metricTaylor 1 Ks G t 0 z k l •
           (U j' v).toFunction.jet ⟨⟨1, by omega⟩, fun _ : Fin 1 => l⟩ z) else 0 := by
@@ -561,17 +562,21 @@ theorem geometryResponseOrderedFlux_split (F : ChartedFamily ι h D P Ctx)
       if j = j' then
         planeChainCoefficient (geometryScalarData D (fun t _ => G t 0)) (fun _ v => K v)
           (0, v) (0, u) d t z
-          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) => planeJetOrder (U j' u) (d.1 - 1)
+          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+            planeJetOrder (U j' u) (d.val - 1)
             word z)) +
-        slowEvalCoefficient ev (F.cellFiber s φ p c v u ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z
-          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) => planeJetOrder (U j' u) (d.1 - 1)
+        slowEvalCoefficient ev (F.cellFiber s φ p c v u ⟨d.val,
+          (Finset.mem_filter.mp d.property).1⟩) t z
+          (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+            planeJetOrder (U j' u) (d.val - 1)
             word z)) else 0
   let prev := fun j' : Fin (J + 1) =>
     ∑ u, ∑ d : admissibleOrders K D v u,
       if j.val = j'.val + 1 then
-        (if hv : v = u ∧ d.1 = 2 then
-          metricFlux (metricTaylor 1 Ks G t 0 z) (d.1 - 1) hv.1 (by omega)
-            (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) => planeJetOrder (U j' u) (d.1 -
+        (if hv : v = u ∧ d.val = 2 then
+          metricFlux (metricTaylor 1 Ks G t 0 z) (d.val - 1) hv.1 (by omega)
+            (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+              planeJetOrder (U j' u) (d.val -
               1) word z))
           else 0) else 0
   have hsplit : geometryResponseOrderedFlux J Ks K G (F.cellFiber s φ p c) X0 δ U j v t z =
@@ -604,8 +609,8 @@ theorem geometryResponseOrderedFlux_split (F : ChartedFamily ι h D P Ctx)
         congr 2
         funext word
         dsimp only
-        have hd := (Finset.mem_filter.mp d.2).2
-        rw [planeJetOrder_eq_stored (show d.1 - 1 ≤ K u + 1 by omega)]
+        have hd := (Finset.mem_filter.mp d.property).2
+        rw [planeJetOrder_eq_stored (show d.val - 1 ≤ K u + 1 by omega)]
       · apply Finset.sum_congr rfl
         intro u _
         exact originalCellSource_eval_order_flux F K hdesc p c v u ev s t φ z (U j u)
@@ -623,7 +628,7 @@ theorem geometryResponseOrderedFlux_split (F : ChartedFamily ι h D P Ctx)
       intro u _
       apply Finset.sum_congr rfl
       intro d _
-      by_cases hv : v = u ∧ d.1 = 2
+      by_cases hv : v = u ∧ d.val = 2
       · simp only [dite_eq_left hv]
       · simp only [dite_eq_right hv, zero_apply]
     · simp only [prev, ite_eq_right hj, Finset.sum_const_zero]
@@ -649,9 +654,9 @@ def originalTaylorNativeSourceFlux (F : ChartedFamily ι h D P Ctx) (Ks : ℕ) (
     (U : ∀ u, PlaneHk Set.univ (K u + 1) (h u)) (v : ι) (t : ℝ) (z : Vec 2) :
     PiLp 2 (fun _ : Fin 2 => h v) :=
   ∑ u, ∑ α : OriginalSourceIndex F v u,
-    taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + phase) α.2.2.2)
+    taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + phase) α.2.2.2)
       X0 (δ • z) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-        (planeJetOrder (U u) (α.2.1.1 - 1) α.2.2.1 z)
+        (planeJetOrder (U u) (α.2.1.val - 1) α.2.2.1 z)
 
 /-- The native source flux containing the original Taylor remainder. -/
 def originalRemainderNativeSourceFlux (F : ChartedFamily ι h D P Ctx) (Ks : ℕ) (K : ι → ℕ)
@@ -659,19 +664,20 @@ def originalRemainderNativeSourceFlux (F : ChartedFamily ι h D P Ctx) (Ks : ℕ
     (U : ∀ u, PlaneHk Set.univ (K u + 1) (h u)) (v : ι) (t : ℝ) (z : Vec 2) :
     PiLp 2 (fun _ : Fin 2 => h v) :=
   ∑ u, ∑ α : OriginalSourceIndex F v u,
-    (F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 -
-      taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + phase) α.2.2.2)
+    (F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 -
+      taylorSlow 0 Ks
+        (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + phase) α.2.2.2)
         X0 (δ • z)) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-          (planeJetOrder (U u) (α.2.1.1 - 1) α.2.2.1 z)
+          (planeJetOrder (U u) (α.2.1.val - 1) α.2.2.1 z)
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem originalSource_taylor_remainder_split (F : ChartedFamily ι h D P Ctx) (Ks : ℕ) (K : ι → ℕ)
     (p : P) (c : Ctx p) (s δ : ℝ) (X0 phase : Vec 2)
     (U : ∀ u, PlaneHk Set.univ (K u + 1) (h u)) (v : ι) (t : ℝ) (z : Vec 2) :
     (∑ u, ∑ α : OriginalSourceIndex F v u,
-      F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 •
+      F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 •
         Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-          (planeJetOrder (U u) (α.2.1.1 - 1) α.2.2.1 z)) =
+          (planeJetOrder (U u) (α.2.1.val - 1) α.2.2.1 z)) =
     originalTaylorNativeSourceFlux F Ks K p c s δ X0 phase U v t z +
       originalRemainderNativeSourceFlux F Ks K p c s δ X0 phase U v t z := by
   classical
@@ -847,10 +853,10 @@ def geometryResponseRawFlux (J Ks : ℕ) (K : ι → ℕ)
   ∑ i' : Fin (J + 1) × ι, ∑ d : admissibleOrders (fun p => K p.2) D (j, v) i',
     planeChainCoefficient (geometryResponseData J Ks G 0 edge X0 δ) (fun _ v => K v)
       (j, v) i' d t z
-      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
+      (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
         (U i'.1 i'.2).toFunction.jet
-          ⟨⟨d.1 - 1, by
-            have hd := (Finset.mem_filter.mp d.2).2
+          ⟨⟨d.val - 1, by
+            have hd := (Finset.mem_filter.mp d.property).2
             dsimp only at hd
             omega⟩, word⟩ z))
 
@@ -874,9 +880,9 @@ theorem geometryResponseRawFlux_eq_ordered (J Ks : ℕ) (K : ι → ℕ)
   intro d _
   congr 2
   funext word
-  have hd := (Finset.mem_filter.mp d.2).2
-  change K v + d.1 ≤ K u + 2 at hd
-  exact (congrFun (planeJetOrder_eq_stored (show d.1 - 1 ≤ K u + 1 by omega)
+  have hd := (Finset.mem_filter.mp d.property).2
+  change K v + d.val ≤ K u + 2 at hd
+  exact (congrFun (planeJetOrder_eq_stored (show d.val - 1 ≤ K u + 1 by omega)
     (U j' u) word) z).symm
 
 end AVRegularity.CycleWords
@@ -916,9 +922,9 @@ theorem originalSource_with_native_remainder_exists (F : ChartedFamily ι h D P 
       (∀ v, MemLp (V v) 2 (volume.restrict (Set.Icc a b))) ∧
       (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V v t) =ᵐ[volume]
         (fun z => (∑ u, ∑ α : OriginalSourceIndex F v u,
-          F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
+          F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
             Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-              (planeJetOrder (U u t) (α.2.1.1 - 1) α.2.2.1 z)) + Rval v t z)) ∧
+              (planeJetOrder (U u t) (α.2.1.val - 1) α.2.2.1 z)) + Rval v t z)) ∧
       (∀ n v, ENNReal.ofReal ((π v)⁻¹) *
         (∫⁻ t in Set.Icc a b, weightedFactorialNormSq n ϖ 0 (ρ / e) (K v) (V v t)) ≤
         2 * (ENNReal.ofReal (originalSourceGraphConstant Kmax (C 0)) *
@@ -1027,7 +1033,7 @@ theorem constantMetric_scalar_component_energy_ne_top
     intro k
     simpa only [Real.norm_eq_abs] using CycleEvolution.cellDrift_entry_bound hMv t x k
   have hmmap : Measurable (fun p : Icc a b × Vec 2 => ((p.1 : ℝ), p.2)) :=
-    (measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd
+    (measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd
   obtain ⟨L, hL, hreserve⟩ := exists_half_radius_reserve (Real.exp (18 * Cw n))
     (Real.exp_pos _).le
   exact constantMetric_scalarChain_polynomial_energy_ne_top

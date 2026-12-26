@@ -71,7 +71,7 @@ private theorem degree_add_of_nonneg_leadingCoeff {σ : Type*}
     have hpos : 0 < m.leadingCoeff f :=
       lt_of_le_of_ne hf (Ne.symm (m.leadingCoeff_ne_zero_iff.mpr hf0))
     have hcoeff : (f + g).coeff (m.degree f) ≠ 0 := by
-      rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+      rw [AddMonoidAlgebra.coeff_add, add_apply]
       simpa only [MonomialOrder.leadingCoeff, heq] using
         ne_of_gt (add_pos_of_pos_of_nonneg hpos hg)
     have hd : m.degree (f + g) = m.degree f := by
@@ -81,7 +81,7 @@ private theorem degree_add_of_nonneg_leadingCoeff {σ : Type*}
       · exact m.le_degree (mem_support_iff.mpr hcoeff)
     constructor
     · simp [hd, h]
-    · rw [MonomialOrder.leadingCoeff, hd, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+    · rw [MonomialOrder.leadingCoeff, hd, AddMonoidAlgebra.coeff_add, add_apply]
       simpa only [MonomialOrder.leadingCoeff, heq] using add_nonneg hf hg
   · constructor
     · rw [m.degree_add_of_lt h, sup_eq_left.mpr h.le]

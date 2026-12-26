@@ -46,15 +46,15 @@ def chainTree.concat (x : chainTree V) (A : V) (h : ∀ hx, A ≤ x.val.getLast 
 /-- Auxiliary declaration for the Borel determinacy formalization. -/
 def interGame : Game V where
     tree := chainTree V
-    payoff := {A | (⋂ n, A.1 n) ∈ PO}
+    payoff := {A | (⋂ n, A.val n) ∈ PO}
 variable {V}
 variable {W : Set (Set X)} (hWV : W ⊆ V) (hW : ∀ A ∈ V, ∃ B ∈ W, B ⊆ A)
 lemma extend_mem_iff (x : List W) : x.map (Set.inclusion hWV) ∈ chainTree V ↔ x ∈ chainTree W := by
     simp [chainTree, List.isChain_map]
 /-- Auxiliary declaration for the Borel determinacy formalization. -/
 @[simps] def extend (x : chainTree W) : chainTree V where
-    val := x.1.map (Set.inclusion hWV)
-    property := by simpa only [extend_mem_iff] using x.2
+    val := x.val.map (Set.inclusion hWV)
+    property := by simpa only [extend_mem_iff] using x.property
 /-- Auxiliary declaration for the Borel determinacy formalization. -/
 @[simps] def extend' {x : chainTree W} (a : Tree.ExtensionsAt x) :
     Tree.ExtensionsAt (extend hWV x) where

@@ -53,7 +53,7 @@ lemma conjAct_smul_coe_eq (g : G) :
 lemma conjAct_smul_elt_eq (h : H) :
     ConjAct.toConjAct (h : G) • H = H := by
   have : ConjAct.toConjAct (h : G) • (H : Set G) = H := by
-    rw [conjAct_smul_coe_eq, Subgroup.singleton_mul_subgroup h.2,
+    rw [conjAct_smul_coe_eq, Subgroup.singleton_mul_subgroup h.property,
       Subgroup.subgroup_mul_singleton (by simp)]
   rw [← Subgroup.coe_pointwise_smul] at this; norm_cast at *
 
@@ -186,7 +186,7 @@ lemma one_rep_mem_H (P : HeckePair G) : ((one P).rep : G) ∈ P.H := by
     (Quotient.out_eq (⟦⟨(1 : G), P.Δ.one_mem⟩⟧ : HeckeCoset P))
   change _ = _ at h2; rw [h2, mem_doubleCoset] at hm
   obtain ⟨a, ha, b, hb, hab⟩ := hm
-  rw [show (⟨(1 : G), P.Δ.one_mem⟩ : P.Δ).1 = (1 : G) from rfl, mul_one] at hab
+  rw [show (⟨(1 : G), P.Δ.one_mem⟩ : P.Δ).val = (1 : G) from rfl, mul_one] at hab
   rw [hab]; exact P.H.mul_mem ha hb
 
 end HeckeCoset
@@ -217,14 +217,14 @@ lemma doset_mul_left_eq_self (P : HeckePair G) (h : P.H) (g : G) :
     DoubleCoset.doubleCoset ((h : G) * g) P.H P.H =
     DoubleCoset.doubleCoset g P.H P.H := by
   simp_rw [DoubleCoset.doubleCoset, ← Set.singleton_mul_singleton, ← mul_assoc]
-  conv => enter [1, 1, 1]; rw [Subgroup.subgroup_mul_singleton h.2]
+  conv => enter [1, 1, 1]; rw [Subgroup.subgroup_mul_singleton h.property]
 
 /-- Right-multiplying the representative by an element of `H` does not change the double coset. -/
 lemma DoubleCoset.doubleCoset_mul_right_eq_self (P : HeckePair G)
     (h : P.H) (g : G) : DoubleCoset.doubleCoset (g * h) P.H P.H =
     DoubleCoset.doubleCoset g P.H P.H := by
   simp_rw [DoubleCoset.doubleCoset, ← Set.singleton_mul_singleton, ← mul_assoc]
-  conv => enter [1]; rw [mul_assoc, Subgroup.singleton_mul_subgroup h.2]
+  conv => enter [1]; rw [mul_assoc, Subgroup.singleton_mul_subgroup h.property]
 
 /-- Associativity of group multiplication lifts to double coset representatives. -/
 lemma DoubleCoset.doubleCoset_mul_assoc (f g h : G) :
@@ -377,12 +377,12 @@ abbrev decompQuot (P : HeckePair G) (g : P.Δ) :=
 /-- The decomposition quotient is finite because `Δ ≤ commensurator(H)`. -/
 noncomputable instance instFintypeDecompQuot (P : HeckePair G) (g : P.Δ) :
     Fintype (decompQuot P g) :=
-  Subgroup.fintypeOfIndexNeZero (P.h₁ g.2).1.relIndex_ne_zero
+  Subgroup.fintypeOfIndexNeZero (P.h₁ g.property).1.relIndex_ne_zero
 
 /-- Products of the form `a · h · b` with `h ∈ H`, `a, b ∈ Δ` remain in `Δ`. -/
 lemma delta_mul_mem (i : H) (a b : Δ) (h₀ : H.toSubmonoid ≤ Δ) :
     a * (i : G) * b ∈ Δ := by
-  rw [mul_assoc]; exact Submonoid.mul_mem _ a.2 (Submonoid.mul_mem _ (h₀ i.2) b.2)
+  rw [mul_assoc]; exact Submonoid.mul_mem _ a.property (Submonoid.mul_mem _ (h₀ i.property) b.property)
 
 /-- The additive commutative group structure on the Hecke ring. -/
 noncomputable instance instAddCommGroup𝕋 : AddCommGroup (𝕋 P Z) :=

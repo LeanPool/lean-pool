@@ -145,16 +145,16 @@ theorem term_aestronglyMeasurable (hρ : 0 < ρ) (v u : ι) (r : Fin (R + 1))
       r.val).continuous.comp_stronglyMeasurable
       ((truncateTorusHk (E := PiLp 2 (fun _ : Fin 2 => h u)) (Nat.add_le_add_left
         (Nat.le_of_lt_succ r.isLt) K)).continuous.comp_stronglyMeasurable
-        (hW.comp_measurable measurable_subtype_coe))
+        (hW.comp_measurable measurable_subtypeVal))
   have hb : StronglyMeasurable (fun t : Set.Icc a b =>
-      P.termCLM hρ v u r t t.2 (W t)) := by
+      P.termCLM hρ v u r t t.property (W t)) := by
     have hmul := torusMultiplier_time_stronglyMeasurable ρ hρ
       (fun t : Set.Icc a b => P.coeff v u r t) (P.measurable v u r)
-      (fun t => P.smooth v u r t t.2) (fun t => P.periodic v u r t t.2)
-      (P.jetBound v u r) (fun t => P.jetBound_bounds hρ v u r t t.2) T hT
-    have he : (fun t : Set.Icc a b => P.termCLM hρ v u r t t.2 (W t)) =
-        fun t => (T t).mulCoefficient (P.coeff v u r t) (P.smooth v u r t t.2)
-          (P.periodic v u r t t.2) (P.jetBound_bounds hρ v u r t t.2) := by
+      (fun t => P.smooth v u r t t.property) (fun t => P.periodic v u r t t.property)
+      (P.jetBound v u r) (fun t => P.jetBound_bounds hρ v u r t t.property) T hT
+    have he : (fun t : Set.Icc a b => P.termCLM hρ v u r t t.property (W t)) =
+        fun t => (T t).mulCoefficient (P.coeff v u r t) (P.smooth v u r t t.property)
+          (P.periodic v u r t t.property) (P.jetBound_bounds hρ v u r t t.property) := by
       funext t
       rw [P.termCLM_apply]
       simp only [T, torusKernelDerivativeTensorCLM_apply]
@@ -165,17 +165,17 @@ theorem term_aestronglyMeasurable (hρ : 0 < ρ) (v u : ι) (r : Fin (R + 1))
     apply stronglyMeasurable_of_restrict_of_restrict_compl (s := Set.Icc a b) measurableSet_Icc
     · have he : (Set.Icc a b).domRestrict (fun t => if ht : t ∈ Set.Icc a b then
           P.termCLM hρ v u r t ht (W t) else 0) =
-          fun t : Set.Icc a b => P.termCLM hρ v u r t t.2 (W t) := by
+          fun t : Set.Icc a b => P.termCLM hρ v u r t t.property (W t) := by
         funext t
         change (if ht : (t : ℝ) ∈ Set.Icc a b then
           P.termCLM hρ v u r t ht (W t) else 0) = _
-        rw [dite_eq_left t.2]
+        rw [dite_eq_left t.property]
       rw [he]
       exact hb
     · have he : (Set.Icc a b)ᶜ.domRestrict (fun t => if ht : t ∈ Set.Icc a b then
           P.termCLM hρ v u r t ht (W t) else 0) = fun _ => 0 := by
         funext t
-        simp only [Set.domRestrict, dite_eq_right t.2]
+        simp only [Set.domRestrict, dite_eq_right t.property]
       rw [he]
       exact stronglyMeasurable_const
   refine hext.aestronglyMeasurable.congr ?_
@@ -289,7 +289,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **The glued mean flux is `C^s` in space** (the stage facts as hypotheses). -/
 theorem covTruncReg_gluedMeanFlux_contDiff (Mn : SuccMenu)
     (G : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hord : 1 ≤ Dm)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -302,7 +302,7 @@ theorem covTruncReg_gluedMeanFlux_contDiff (Mn : SuccMenu)
     (s : ℕ) (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ)
     (rs ns : Finset ℕ) (hrs : ∀ r ∈ rs, r ≤ depth)
     (hE : (∃ r ∈ rs, r ≠ 0) → ActualFluxJointSmooth G)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (ha : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a t)) (v : CompIn G.comps) :
     ContDiff ℝ (s : ℕ∞) (fun x => menuGluedMeanFlux Mn G G.level rs ns CcT a t x v) := by
   have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hbase hprof hband G.level
@@ -385,7 +385,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 hypotheses. -/
 theorem covTruncReg_menuGFlux_contDiff (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
     (m N p depth : ℕ) (hm : G.level = m) (hN : N = Mn.N) (hp : p = Mn.p)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hord : 1 ≤ Dm)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -398,7 +398,7 @@ theorem covTruncReg_menuGFlux_contDiff (Mn : SuccMenu) (G : GenStage D hr Dm b j
     (hdepth : 1 ≤ depth → ActualFluxJointSmooth G)
     (s : ℕ) (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ) (K : ℕ)
     (hK : s + Dm + N + 2 * p ≤ K)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (hg : ∀ v, ContDiff ℝ (K : ℕ∞) (fun x => aZ t x v)) (v : CompIn G.comps) :
     ContDiff ℝ (s : ℕ∞) (fun y => menuGFlux Mn G m N p depth CcT aZ v t y) := by
   subst hm hN hp
@@ -557,9 +557,9 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 in the slow variable; this is not supplied by `IsLiftSequence`, which gives periodicity in the fast
 variable only). -/
 def CovTruncGluedPeriodic (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) (t : ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) (t : ℝ)
     (v : CompIn G.comps) : Prop :=
-  ∀ (rs ns : Finset ℕ) (a : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.1.root),
+  ∀ (rs ns : Finset ℕ) (a : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.val.root),
     (∀ w, IsZ2Periodic (fun x => a t x w)) →
       IsZ2Periodic (fun x => menuGluedMeanFlux Mn G m rs ns CcT a t x v)
 
@@ -568,8 +568,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- **`menuGFlux` is periodic**, given the periodicity of the glued mean flux. -/
 theorem covTruncReg_menuGFlux_periodic (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
     (m N p depth : ℕ) (hm : G.level = m) (hN : N = Mn.N) (hp : p = Mn.p)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (v : CompIn G.comps)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (v : CompIn G.comps)
     (hglue : CovTruncGluedPeriodic Mn G m CcT t v) (K : ℕ) (hK : 2 * p + 3 ≤ K)
     (hg : ∀ w, ContDiff ℝ (K : ℕ∞) (fun x => aZ t x w))
     (hper : ∀ w, IsZ2Periodic (fun x => aZ t x w)) :
@@ -633,7 +633,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The lift-sequence clause of a lifted field. -/
 def LiftSeqClause (G : GenStage D hr Dm bw j₀) (m N H sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) : Prop :=
   ∀ (k : ℤ) (hk : Odd k),
     IsLiftSequence (familyLiftData D m k (nativeChain m k) (liftLength D m)
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
@@ -642,9 +642,9 @@ def LiftSeqClause (G : GenStage D hr Dm bw j₀) (m N H sX sZ : ℕ)
 
 /-- The value clause of a lifted field. -/
 def LiftValueClause (G : GenStage D hr Dm bw j₀) (m N H : ℕ) (tp tf : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) {K : ℕ}
-    (û : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.1.root)) : Prop :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) {K : ℕ}
+    (û : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.val.root)) : Prop :=
   ∀ v, ∀ t ∈ Set.Icc tp tf,
     (û v t).toFunction.jet (valueIndex2 K) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => gluedLift (ocObsPulses D.α D.q D.Λ m t t) (fun k => ocCutoff D.α D.q D.Λ m k)
@@ -660,9 +660,9 @@ theorem value_eq_constructed
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (sX sZ : ℕ) (tp tf : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    {r : ℕ} (û : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    {r : ℕ} (û : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
     (hseq : LiftSeqClause G G.level N H sX sZ CcT) (hval : LiftValueClause G G.level N H tp tf CcT
       aRep û) :
     ∀ v, ∀ t ∈ Set.Icc tp tf,
@@ -682,7 +682,7 @@ theorem value_eq_constructed
   apply (hval v t ht).trans
   apply Filter.Eventually.of_forall
   intro x
-  refine congrArg (fun f : ∀ w : CompIn G.comps, hr w.1.root => f v) ?_
+  refine congrArg (fun f : ∀ w : CompIn G.comps, hr w.val.root => f v) ?_
   apply gluedLift_coeff_congr
   intro j hj hcut hh hhh n _hn m α X z v' u
   have hjodd : Odd j := (Finset.mem_filter.mp hj).2.1
@@ -705,11 +705,11 @@ theorem classical_reps
       K + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (r : ℕ) (hrP : r + 1 ≤ P₀) (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (tp tf : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root))
     (hseq : LiftSeqClause G G.level N H sX sZ CcT)
     (hcl : ∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep (PZ v t) (fun x => a t x v) (Naux - 2 * p))
     (hval : LiftValueClause G G.level N H tp tf CcT a u)
@@ -776,11 +776,11 @@ theorem strong_energy_le
       K + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (hrQ : r + 1 ≤ max k (L + 2))
     (p Naux sX sZ : ℕ) (tp tf : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (r + 1) (hr v.val.root))
     (hseq : LiftSeqClause G G.level N H sX sZ CcT)
     (hcl : ∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep (PZ v t) (fun x => a t x v) (Naux - 2 * p))
     (hval : LiftValueClause G G.level N H tp tf CcT a u)
@@ -799,8 +799,8 @@ theorem strong_energy_le
         (r + 1 + N) C (liftLength D G.level) ∧
       ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y t)
         (r + 1 + N) C (liftLength D G.level))
-    (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N) (hr v.1.root))
-    (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 1) (hr v.1.root))
+    (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N) (hr v.val.root))
+    (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (r + N + 1) (hr v.val.root))
     (hZ : ∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep (Z v t) (fun x => a t x v) (r + N))
     (hZw : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
       IsClassicalRep (Zw v t) (fun x => a t x v) (r + N + 1))
@@ -889,7 +889,7 @@ theorem covTruncReg_actualFluxJointSmooth (_x : TermResAux c) (hΛ : 1 ≤ A.Λ)
   intro p v u γ d I t ht n
   refine AVRegularity.Construction.Preservation.FullLift.native_actual_flux_joint_contDiff hcert
     hslot hnat (by omega) (by omega) hb (by rw [hlev]; exact hε) p v u γ d I ?_ ?_ n t ht
-  · have hbv : compGrade v.1 = 0 := by simp [compGrade, hbirths v]
+  · have hbv : compGrade v.val = 0 := by simp [compGrade, hbirths v]
     have := _x.reserve
     unfold compReserve
     rw [hbv]
@@ -898,7 +898,7 @@ theorem covTruncReg_actualFluxJointSmooth (_x : TermResAux c) (hΛ : 1 ≤ A.Λ)
     rw [sub_nonneg, div_le_one h2]
     exact h3
   · unfold compReserve
-    have : (0 : ℝ) ≤ ((kW.G0 + compGrade v.1 : ℕ) : ℝ) / ((kW.Hprod : ℝ) + 1) := by positivity
+    have : (0 : ℝ) ≤ ((kW.G0 + compGrade v.val : ℕ) : ℝ) / ((kW.Hprod : ℝ) + 1) := by positivity
     linarith
 
 /-- The smoothness of `G` at the order `k_c + 4p_T`, and its periodicity once the glued mean flux
@@ -982,9 +982,9 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- Periodicity of the glued mean flux at the bounded grades of a lift sequence. Degrees
 remain unrestricted; IsLiftSequence makes coefficients above its degree cap vanish. -/
 def CovTruncGluedPeriodicBounded (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) (t : ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) (t : ℝ)
     (v : CompIn G.comps) : Prop :=
-  ∀ (rs ns : Finset ℕ) (a : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.1.root),
+  ∀ (rs ns : Finset ℕ) (a : ℝ → Vec 2 → ∀ w : CompIn G.comps, hr w.val.root),
     (∀ r ∈ rs, r ≤ depth) → (∀ w, IsZ2Periodic (fun x => a t x w)) →
       IsZ2Periodic (fun x => menuGluedMeanFlux Mn G m rs ns CcT a t x v)
 
@@ -993,8 +993,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- The exact G flux consumes only bounded grades of the glued mean flux. -/
 theorem covTruncGlued_menuGFlux_periodic (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
     (m N p depth : ℕ) (hm : G.level = m) (hN : N = Mn.N) (hp : p = Mn.p)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (v : CompIn G.comps)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (v : CompIn G.comps)
     (hglue : CovTruncGluedPeriodicBounded Mn G m depth CcT t v) (K : ℕ) (hK : 2 * p + 3 ≤ K)
     (hg : ∀ w, ContDiff ℝ (K : ℕ∞) (fun x => aZ t x w))
     (hper : ∀ w, IsZ2Periodic (fun x => aZ t x w)) :

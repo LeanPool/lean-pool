@@ -65,13 +65,13 @@ theorem DiamondOrientedChildParentEndpoints (K : DiamondParameter) :
   dsimp only
   intro i s U W Z hU hW hZ hposU hposW hposZ hcentW hcentZ
   let b : Bool := decide (s.val % 2 = 1)
-  let M := P5260T1PlacementLedger K.1 i b
-  let D := DiamondTile K.1
+  let M := P5260T1PlacementLedger K.val i b
+  let D := DiamondTile K.val
   obtain ⟨hreg, a, hf, hstep, hv, he⟩ :=
     P5260T1LiteralPlacement K i s U W Z hU hW hZ
       hposU hposW hposZ hcentW hcentZ
   let f := fun z : GaussianInt =>
-    a + (if s.val < 2 then z else ⟨0, 2 * (K.1 : Int)⟩ - z)
+    a + (if s.val < 2 then z else ⟨0, 2 * (K.val : Int)⟩ - z)
   have canonical :
       ∃ R : ExactTileInterfaceTriple D (TileTranslation D M.2.1.1) M.1.1,
         ∃ I : ExactTileInterfaceTriple D (TileTranslation D M.2.1.2) M.1.1,
@@ -82,13 +82,13 @@ theorem DiamondOrientedChildParentEndpoints (K : DiamondParameter) :
             M.2.2.1 ≠ M.2.2.2 := by
     by_cases hi : i = 2
     · subst i
-      have hk : 1 < K.1 := by
+      have hk : 1 < K.val := by
         rcases hreg with hk | ⟨hi, _⟩ | ⟨hi, _⟩
         · exact hk
         · exact False.elim ((by decide : (2 : Fin 3) ≠ 1) hi)
         · exact False.elim ((by decide : (2 : Fin 3) ≠ 0) hi)
-      exact P5260T1PredecessorInterfaces K.1 hk b
-    · exact P5260T1UnitInterfaces K.1 K.2 i b hi hreg
+      exact P5260T1PredecessorInterfaces K.val hk b
+    · exact P5260T1UnitInterfaces K.val K.property i b hi hreg
   obtain ⟨R, I, A, hRp, hIp, hAp, hRca, hIca, hAab, hxy⟩ := canonical
   obtain ⟨R', hRp', _, _, hRca'⟩ :=
     P4055T1ExactTripleImage f hf hstep _ _ _ _ _ _

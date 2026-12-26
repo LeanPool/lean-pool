@@ -76,7 +76,7 @@ private theorem relevantCode_countable (index : ContinuumIndex ↪ ContinuumInde
 
 private theorem relevantLabels_pairwise (index : ContinuumIndex ↪ ContinuumIndex)
     (D : Set ContinuumIndex) :
-    Pairwise fun a b : RelevantCode index D ↦ (label a.1 ∩ label b.1).Finite := by
+    Pairwise fun a b : RelevantCode index D ↦ (label a.val ∩ label b.val).Finite := by
   intro a b hab
   apply label_inter_finite
   exact fun heq ↦ hab (Subtype.ext heq)
@@ -87,7 +87,7 @@ def refinedLabel (index : ContinuumIndex ↪ ContinuumIndex)
   let : Countable (RelevantCode index D) := by exact relevantCode_countable index D hD
   exact Classical.choose
     (exists_disjoint_refinement_countable
-      (fun a : RelevantCode index D ↦ label a.1) (private_decl% (relevantLabels_pairwise index D)))
+      (fun a : RelevantCode index D ↦ label a.val) (private_decl% (relevantLabels_pairwise index D)))
 
 theorem refinedLabel_pairwise (index : ContinuumIndex ↪ ContinuumIndex)
     (D : Set ContinuumIndex) (hD : D.Countable) :
@@ -96,16 +96,16 @@ theorem refinedLabel_pairwise (index : ContinuumIndex ↪ ContinuumIndex)
   let : Countable (RelevantCode index D) := by exact relevantCode_countable index D hD
   exact (Classical.choose_spec
     (exists_disjoint_refinement_countable
-      (fun a : RelevantCode index D ↦ label a.1)
+      (fun a : RelevantCode index D ↦ label a.val)
       (private_decl% (relevantLabels_pairwise index D)))).1
 
 theorem label_diff_refinedLabel_finite (index : ContinuumIndex ↪ ContinuumIndex)
     (D : Set ContinuumIndex) (hD : D.Countable) (a : RelevantCode index D) :
-    (label a.1 \ refinedLabel index D hD a).Finite := by
+    (label a.val \ refinedLabel index D hD a).Finite := by
   let : Countable (RelevantCode index D) := by exact relevantCode_countable index D hD
   exact (Classical.choose_spec
     (exists_disjoint_refinement_countable
-      (fun a : RelevantCode index D ↦ label a.1)
+      (fun a : RelevantCode index D ↦ label a.val)
       (private_decl% (relevantLabels_pairwise index D)))).2 a |>.2
 
 private theorem refinedLabel_unique (index : ContinuumIndex ↪ ContinuumIndex)

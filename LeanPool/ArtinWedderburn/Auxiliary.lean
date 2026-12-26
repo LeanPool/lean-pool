@@ -8,7 +8,6 @@ module
 public import Mathlib.RingTheory.NonUnitalSubring.Defs
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Tactic.NoncommRing

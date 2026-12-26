@@ -75,9 +75,9 @@ theorem expUnitary_argSelfAdjoint_of_continuousOn_arg {u : unitary A}
     ← cfc_comp_smul .., ← cfc_comp' ..]
   conv_rhs => rw [← cfc_id' ℂ (u : A)]
   refine cfc_congr fun y hy ↦ ?_
-  have hy₁ : ‖y‖ = 1 := spectrum.norm_eq_one_of_unitary u.2 hy
+  have hy₁ : ‖y‖ = 1 := spectrum.norm_eq_one_of_unitary u.property hy
   have : Complex.I * y.arg = Complex.log y :=
-    Complex.ext (by simp [Complex.log_re, spectrum.norm_eq_one_of_unitary u.2 hy])
+    Complex.ext (by simp [Complex.log_re, spectrum.norm_eq_one_of_unitary u.property hy])
       (by simp [Complex.log_im])
   simpa [← exp_eq_exp_ℂ, this] using Complex.exp_log (by aesop)
 

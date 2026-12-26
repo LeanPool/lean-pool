@@ -124,10 +124,10 @@ theorem CompactSupportTriple.homotopic_of_bijective_affine
   let r : C(I × (Kᶜ : Set X), ℂ) :=
     ⟨fun z ↦ ((1 - (z.1 : ℝ) : ℝ) : ℂ),
       Complex.continuous_ofReal.comp
-        (continuous_const.sub (continuous_subtype_val.comp continuous_fst))⟩
+        (continuous_const.sub (continuous_subtypeVal.comp continuous_fst))⟩
   let s : C(I × (Kᶜ : Set X), ℂ) :=
     ⟨fun z ↦ ((z.1 : ℝ) : ℂ),
-      Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst)⟩
+      Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst)⟩
   -- Original endpoint continuity gives joint continuity of this same affine family.
   let f : Hom S T :=
     { linearMap z := r z • f₀.linearMap z + s z • f₁.linearMap z

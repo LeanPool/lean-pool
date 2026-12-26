@@ -100,7 +100,7 @@ theorem exists_witness (G H : SimpleGraph V) (hHG : H ≤ G) (f : V → ℕ)
     simp only [Cset, mem_map, mem_filter, mem_univ, true_and,
       Function.Embedding.coe_subtype] at hu
     obtain ⟨w, hw, rfl⟩ := hu
-    exact ⟨w.2, hw⟩
+    exact ⟨w.property, hw⟩
   have hCsum : ∑ w ∈ Cset, (f w + #{t ∈ T | G.Adj w t}) =
       ∑ w ∈ univ.filter (fun w : ↥(((S ∪ T : Finset V) : Set V)ᶜ) =>
         (G.induce ((S ∪ T : Finset V) : Set V)ᶜ).connectedComponentMk w = c),
@@ -151,15 +151,15 @@ theorem oddCnt_le_card_witness (G H : SimpleGraph V) (hHG : H ≤ G) (f : V → 
       (fun w : ↥(((S ∪ T : Finset V) : Set V)ᶜ) => G'.connectedComponentMk w = c),
         (f w + #{t ∈ T | G.Adj w t}))},
       ∃ p ∈ Z, ∃ h : p.1 ∈ ((S ∪ T : Finset V) : Set V)ᶜ,
-        G'.connectedComponentMk ⟨p.1, h⟩ = c.1 := by
+        G'.connectedComponentMk ⟨p.1, h⟩ = c.val := by
     intro c
-    obtain ⟨w, hw, hwit⟩ := exists_witness G H hHG f hdeg S T c.1 c.2
-    have hw2 := mem_compl_union_iff.mp w.2
+    obtain ⟨w, hw, hwit⟩ := exists_witness G H hHG f hdeg S T c.val c.property
+    have hw2 := mem_compl_union_iff.mp w.property
     rcases hwit with ⟨z, hz, hHz⟩ | ⟨t, ht, hGt, hHt⟩
-    · refine ⟨(w.1, z), ?_, w.2, hw⟩
+    · refine ⟨(w.val, z), ?_, w.property, hw⟩
       simp only [Z, mem_filter, mem_product, mem_sdiff, mem_univ, mem_union, true_and]
       exact ⟨by tauto, Or.inl ⟨hz, hHz⟩⟩
-    · refine ⟨(w.1, t), ?_, w.2, hw⟩
+    · refine ⟨(w.val, t), ?_, w.property, hw⟩
       simp only [Z, mem_filter, mem_product, mem_sdiff, mem_univ, mem_union, true_and]
       exact ⟨by tauto, Or.inr ⟨ht, hGt, hHt⟩⟩
   let g : {c : G'.ConnectedComponent // Odd (∑ w ∈ univ.filter

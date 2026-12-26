@@ -167,7 +167,7 @@ theorem famAlgQ_covMat_anchor {W : Set (ℝ × RealChain)} {X : GCtx} (hX : X.Ok
     (hκ : D.kap m = D.κ m) (hκ' : D.kap (m - 1) = D.κ (m - 1)) {C : ℝ≥0}
     (hC : ∀ t ∈ X.T, ∀ a b, |covMat D m 0 t a b| + |covMat D m 0 s₀ a b| ≤ C)
     (a b : Fin 2) :
-    famAlgQ D bw j₀ 𝒮 m k W X (fun q => covMat D m s₀ q.1.1 a b) 0 C := by
+    famAlgQ D bw j₀ 𝒮 m k W X (fun q => covMat D m s₀ q.val.1 a b) 0 C := by
   have he : ∀ t, (TimeLetter.covPrimitive m 0 a b).eval D t = covMat D m 0 t a b :=
     fun t => by simp only [covMat, TimeLetter.eval, hκ, hκ']
   refine ⟨Gen.add (Gen.time (.covPrimitive m 0 a b))
@@ -175,10 +175,10 @@ theorem famAlgQ_covMat_anchor {W : Set (ℝ × RealChain)} {X : GCtx} (hX : X.Ok
     .add (.timeCov m a b) (.timeConst _), .add (.time _) (.time _),
     ⟨_, .add (.time _) (.time _), fun q => ?_⟩, Or.inr ⟨trivial, trivial⟩,
     fun t ht mres _ => ?_⟩
-  · change covMat D m s₀ q.1.1 a b =
-      (TimeLetter.covPrimitive m 0 a b).eval D q.1.1 + -covMat D m 0 s₀ a b
+  · change covMat D m s₀ q.val.1 a b =
+      (TimeLetter.covPrimitive m 0 a b).eval D q.val.1 + -covMat D m 0 s₀ a b
     rw [he]
-    exact (ocCovariance_anchor D hΛ hζ m hν _ s₀ q.1.1 a b).trans (sub_eq_add_neg _ _)
+    exact (ocCovariance_anchor D hΛ hζ m hν _ s₀ q.val.1 a b).trans (sub_eq_add_neg _ _)
   · rw [genNorm_add_eq _ _ _ _ _ (hX.hleaf _ _ _ _ GCtx.fam_ne_ctx),
       genNorm_time_eq _ _ _ _ _ _ (hX.hleaf _ _ _ _ GCtx.fam_ne_ctx),
       genNorm_const_eq _ _ _ _ _ _ (hX.hleaf _ _ _ _ GCtx.fam_ne_ctx), he, abs_neg,
@@ -192,7 +192,7 @@ theorem ctxAlgQ_covMat_anchor {i : ℕ} {pc : ℤ} {P : ℝ → RealChain → Ve
     {C : ℝ≥0}
     (hC : ∀ t ∈ ocPulseWindow D.α D.q D.Λ i pc, ∀ a b,
       |covMat D (i + 1) 0 t a b| + |covMat D (i + 1) 0 s₀ a b| ≤ C) (a b : Fin 2) :
-    ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l => covMat D (i + 1) s₀ l.1.1 a b) 0 C := by
+    ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l => covMat D (i + 1) s₀ l.val.1 a b) 0 C := by
   have he : ∀ t, (TimeLetter.covPrimitive (i + 1) 0 a b).eval D t =
       covMat D (i + 1) 0 t a b :=
     fun t => by simp only [covMat, TimeLetter.eval, hκ, Nat.add_sub_cancel, hκ']
@@ -241,15 +241,15 @@ def SourceLedgerStatement (kI : InvConsts) (κc : MajConsts)
   ∀ (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (s.pathLen + 1)) (fun _ => ℝ)),
     s.IsLiftFamily Mn Cc →
     ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'),
-      G'.prov v' u' γ' = s.prov G.level → s.tgtComp G.level = v'.1 →
+      G'.prov v' u' γ' = s.prov G.level → s.tgtComp G.level = v'.val →
       (∀ (q : OddSlot) (c : StageCtx D b j₀ G'.level q) (d : ℕ)
         (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux q c v' u' γ' d I t X z =
-          if IsAdmissibleChain D b j₀ G'.level q.1
-              (c.1.recenter D (D.eps (G'.level - 1) • X))
-          then transferAt D G.level q.1 (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
+          if IsAdmissibleChain D b j₀ G'.level q.val
+              (c.val.recenter D (D.eps (G'.level - 1) • X))
+          then transferAt D G.level q.val (s.lam G.level Mn.η0) ((s.prov G.level).tags P).order
             (s.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor Cc) t
-            (c.1.recenter D (D.eps (G'.level - 1) • X)) z d I
+            (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
           else 0) → LedgerConcl kI κc G' v' u' γ'
 
 open scoped Classical in
@@ -291,15 +291,15 @@ def DiagLedgerStatement (kI : InvConsts) (κc : MajConsts)
       (∀ (q : OddSlot) (ctx : StageCtx D b j₀ G'.level q) (d : ℕ)
         (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux q ctx v' u' γ' d I t X z =
-          if IsAdmissibleChain D b j₀ G'.level q.1
-              (ctx.1.recenter D (D.eps (G'.level - 1) • X))
+          if IsAdmissibleChain D b j₀ G'.level q.val
+              (ctx.val.recenter D (D.eps (G'.level - 1) • X))
           then (D.eps (G.level - 1) ^ (-Mn.η0) *
               (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) •
             fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
               Mn.N Mn.p Mn.anchor Cc0 t
-              (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
+              (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
           else 0) →
-      0 ≤ compReserve kI v'.1 → LedgerConcl kI κc G' v' u' γ'
+      0 ≤ compReserve kI v'.val → LedgerConcl kI κc G' v' u' γ'
 
 open scoped Classical in
 /-- Complete one-step ledger over an arbitrary menu and tag parameters. -/
@@ -311,7 +311,7 @@ def LedgerAllMenuStatement (kI : InvConsts) (κc : MajConsts)
     ∀ (CH Υ : ℝ), ChainEnv D b CH Υ j₀ → j₀ ≤ G'.level →
     IsActualSuccessor D P Mn G G' →
     ∀ (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u'),
-      0 ≤ compReserve kI v'.1 → LedgerConcl kI κc G' v' u' γ'
+      0 ≤ compReserve kI v'.val → LedgerConcl kI κc G' v' u' γ'
 
 open scoped Classical in
 /-- The complete ledger assembles from its five source cases, independently of menus. -/
@@ -324,25 +324,25 @@ theorem ledger_all_menu_of_cases {kI : InvConsts} {κc : MajConsts}
     (hdiag : DiagLedgerStatement kI κc G G' Mn)
     (hSucc : IsActualSuccessor D P Mn G G')
     {v' u' : CompIn G'.comps} (γ' : G'.fam.Γ v' u')
-    (hres : 0 ≤ compReserve kI v'.1) : LedgerConcl kI κc G' v' u' γ' := by
+    (hres : 0 ≤ compReserve kI v'.val) : LedgerConcl kI κc G' v' u' γ' := by
   obtain ⟨-, -, -, -, -, -, e, Cc, Cc0, hLF, hDL, hfl⟩ := hSucc
   obtain ⟨hprov, -, hndf, hdf⟩ := hfl v' u' γ'
-  by_cases hd : (e v' u' γ').1.IsDiag
+  by_cases hd : (e v' u' γ').val.IsDiag
   · exact hdiag Cc0 hDL v' u' γ'
       (hprov.trans (prov_of_isDiag _ hd G.level))
       (fun q ctx d I t X z h2 => by
         have h := hdf hd q ctx d I t X z h2
         rw [lam_of_isDiag _ hd] at h
         exact h) hres
-  · have hcases : SourceLedgerStatement kI κc G G' P Mn (e v' u' γ').1 := by
-      cases hs : (e v' u' γ').1 with
+  · have hcases : SourceLedgerStatement kI κc G G' P Mn (e v' u' γ').val := by
+      cases hs : (e v' u' γ').val with
       | copyDir t₀ v₀ u₀ γ₀ => exact hdir t₀ v₀ u₀ γ₀
       | copyQuad t₀ h π => exact hquad t₀ h π
       | letterDiag t₀ u₀ => exact False.elim (hd (hs ▸ trivial))
       | letterMean t₀ n h π => exact hmean t₀ n h π
       | letterCov t₀ n h a a' π => exact hcov t₀ n h a a' π
-    exact hcases (e v' u' γ').2.1 (Cc _) (hLF _) v' u' γ' hprov
-      (e v' u' γ').2.2.2 (hndf hd)
+    exact hcases (e v' u' γ').property.1 (Cc _) (hLF _) v' u' γ' hprov
+      (e v' u' γ').property.2.2 (hndf hd)
 
 end AVRegularity.Providers.CascadeInvariants.Menu
 end
@@ -373,7 +373,7 @@ theorem covLetter_famRepQ_anchor (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ e
     {X : GCtx} (hX : X.Ok) (hSl : UEnv.slowC (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁) X ≤ X.S)
     (hη0 : 0 ≤ D.kap m / D.kap (m - 1)) (hη1 : D.kap m / D.kap (m - 1) ≤ 1)
     {Θ : Fin (h + 1) → Fin (h + 1) → ℝ≥0}
-    (hed : ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1))
+    (hed : ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1))
       (c : Fin 2), (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁).IsURepP X (fun l Y z =>
         (((familyLiftData D m k l.1 ρ (edge l.1)).edge v u d).map
           fun γ => γ.map 1 * γ.coeff α l.2 Y z c).sum) 0 0 (Θ v u))
@@ -390,8 +390,8 @@ theorem covLetter_famRepQ_anchor (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ e
       2 : ℝ≥0) : ℝ))
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2) :
     famAlgQ D bw j₀ 𝒮 m k (liftFamW D m 𝒜 t₀ t₁) X (fun q =>
-      fluxCoeff (covLetterFlux D m ρ s₀ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2)
-        n a a' q.1.1 q.1.2) d I 0 c) (covLetR n a a')
+      fluxCoeff (covLetterFlux D m ρ s₀ (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2)
+        n a a' q.val.1 q.val.2) d I 0 c) (covLetR n a a')
       (covLetK n a a' X.S X.Kg * (cH ^ (a + a') * (Real.toNNReal
         (AVRegularity.Providers.GenSem.LiftGenSetup.pmC D m ρ n) *
         (UEnv.fluxXc X Dm (liftB X Dm) h n * pathW Θ h (Fin.last h) 0))) *
@@ -423,31 +423,33 @@ theorem covLetter_famRepQ_anchor (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ e
     (UEnv.fluxXc X Dm (liftB X Dm) h n * pathW Θ h (Fin.last h) 0) with hcE
   -- the leaves
   have hP : ∀ κ, ArrJetGQ (famAlgQ D bw j₀ 𝒮 m k W X) σ w (2 * a) (fun q : W =>
-      pmArr D m ρ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n q.1.1 κ) (n - 1) cE :=
+      pmArr D m ρ (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2) n q.val.1 κ)
+        (n - 1) cE :=
     fun κ => hS.arrJetGQ_pmArr hX hSl hη0 hη1 hed hL₀ h0 hhH hn1 hLn hregn hσ hρ hD0 (2 * a)
       hreg2 κ
-  have hHr : ∀ i j, famAlgQ D bw j₀ 𝒮 m k W X (fun q : W => covMat D m s₀ q.1.1 i j) 0
+  have hHr : ∀ i j, famAlgQ D bw j₀ 𝒮 m k W X (fun q : W => covMat D m s₀ q.val.1 i j) 0
       (cH * w ^ 2) := fun i j =>
     AVRegularity.Providers.CascadeInvariants.Menu.famAlgQ_covMat_anchor hX hΛ hS.hζ hν hκ hκ' hH i j
   have hΨ : ∀ n' r' b j, JetRepGQ (famAlgQ D bw j₀ 𝒮 m k W X) σ n'
-      (dLabelG j (fun (q : W) y => q.1.2.famMap D q.1.1 y b)) r' X.Kg := fun n' r' b j =>
+      (dLabelG j (fun (q : W) y => q.val.2.famMap D q.val.1 y b)) r' X.Kg := fun n' r' b j =>
     (jetRepGQ_dLabel_famMap hX hS.hζ hσ hWS n' b j).mono hR le_rfl (Nat.zero_le _) le_rfl
   have hI : ∀ n' r' b j, JetRepGQ (famAlgQ D bw j₀ 𝒮 m k W X) σ n'
-      (dLabelG j (fun (q : W) x => q.1.2.famMapInv D q.1.1 x b)) r' (invP X.Kg n') :=
+      (dLabelG j (fun (q : W) x => q.val.2.famMapInv D q.val.1 x b)) r' (invP X.Kg n') :=
     fun n' r' b j =>
       (jetRepGQ_dLabel_famMapInv hX hS.hζ hσ hWS n' b j).mono hR le_rfl (Nat.zero_le _) le_rfl
   -- the push-forward
   have hB1 : ∀ c', ArrJetGQ (famAlgQ D bw j₀ 𝒮 m k W X) σ w (2 * a) (fun q : W =>
-      covB1 D m ρ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n q.1.1 q.1.2 c')
+      covB1 D m ρ (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2) n q.val.1 q.val.2 c')
       (n - 1 + n)
       (chartK (2 * a) n (invP X.Kg (2 * a)) (X.S + 2 ^ (2 * a + n) * X.Kg) *
         (compC (invP X.Kg (2 * a)) (2 * a) * X.Kg * cE)) := fun c' =>
-    arrJetGQ_push hR hw hσw (fun q : W => contDiff_famMap q.1.2 q.1.1)
-      (hΨ (2 * a + n) (n - 1)) le_rfl (fun q : W => contDiff_famMapInv q.1.2 q.1.1)
-      (fun q : W => famMapInv_zero hS.hζ q.1.2 q.1.1) (hI (2 * a) (n - 1)) hP c'
+    arrJetGQ_push hR hw hσw (fun q : W => contDiff_famMap q.val.2 q.val.1)
+      (hΨ (2 * a + n) (n - 1)) le_rfl (fun q : W => contDiff_famMapInv q.val.2 q.val.1)
+      (fun q : W => famMapInv_zero hS.hζ q.val.2 q.val.1) (hI (2 * a) (n - 1)) hP c'
   -- composition with the inner covariance operators
   have hB2 : ∀ c', ArrJetGQ (famAlgQ D bw j₀ 𝒮 m k W X) σ w (0 + 2 * a) (fun q : W =>
-      covB2 D m ρ s₀ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a' q.1.1 q.1.2 c')
+      covB2 D m ρ s₀ (familyLiftData D m k q.val.2 ρ (edge q.val.2))
+        (Cc q.val.2) n a' q.val.1 q.val.2 c')
       (n - 1 + n + 2 * a' + n)
       (compK n (2 * a) X.S * (chartK (2 * a) n (invP X.Kg (2 * a))
           (X.S + 2 ^ (2 * a + n) * X.Kg) * (compC (invP X.Kg (2 * a)) (2 * a) * X.Kg * cE) *
@@ -456,11 +458,12 @@ theorem covLetter_famRepQ_anchor (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ e
     exact arrJetGQ_compArr hR hw hσw n
       (ArrJetGQ.mono hR le_rfl (hB1 c') (Nat.le_add_right _ _) le_rfl)
       (ArrJetGQ.mono hR le_rfl
-        (arrJetGQ_covArrPow hR hw hσw (H := fun q : W => covMat D m s₀ q.1.1) hHr a' (2 * a + n))
+        (arrJetGQ_covArrPow hR hw hσw (H := fun q : W => covMat D m s₀ q.val.1) hHr a' (2 * a + n))
         (by omega) le_rfl)
   -- composition with the outer covariance operators
   have hB4 : ∀ c', ArrJetGQ (famAlgQ D bw j₀ 𝒮 m k W X) σ w 0 (fun q : W =>
-      covB4 D m ρ s₀ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a a' q.1.1 q.1.2 c')
+      covB4 D m ρ s₀ (familyLiftData D m k q.val.2 ρ (edge q.val.2))
+        (Cc q.val.2) n a a' q.val.1 q.val.2 c')
       (n - 1 + n + 2 * a' + n + 2 * a + 2 * a)
       (Real.toNNReal |((a.factorial * a'.factorial : ℝ)⁻¹ * (-1) ^ a)| *
         (compK (2 * a) 0 X.S * (covK a 0 X.S * cH ^ a *
@@ -469,15 +472,16 @@ theorem covLetter_famRepQ_anchor (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ e
             (covK a' (2 * a + n) X.S * cH ^ a')))))) := fun c' =>
     arrJetGQ_smul hR _ (arrJetGQ_compArr hR hw hσw (2 * a)
       (ArrJetGQ.mono hR le_rfl
-        (arrJetGQ_covArrPow hR hw hσw (H := fun q : W => covMat D m s₀ q.1.1) hHr a 0)
+        (arrJetGQ_covArrPow hR hw hσw (H := fun q : W => covMat D m s₀ q.val.1) hHr a 0)
         (by omega) le_rfl)
       (ArrJetGQ.mono hR le_rfl (hB2 c') (Nat.le_add_right _ _) le_rfl))
   -- the pull-back
   have e : ∀ (q : W) (x : Vec 2) (c k : Fin 2),
-      (jacMatrix (q.1.2.famMap D q.1.1) x)⁻¹ c k = ((q.1.2.recenter D x).famJac D q.1.1)⁻¹ c k :=
-    fun q x c k => by rw [jacMatrix_famMap hS.hζ q.1.2 (hWS q.1 q.2) q.1.1 x]
+      (jacMatrix (q.val.2.famMap D q.val.1) x)⁻¹ c k =
+        ((q.val.2.recenter D x).famJac D q.val.1)⁻¹ c k :=
+    fun q x c k => by rw [jacMatrix_famMap hS.hζ q.val.2 (hWS q.val q.property) q.val.1 x]
   have hF : ∀ c', ArrJetGQ (famAlgQ D bw j₀ 𝒮 m k W X) σ w 0 (fun q : W => covFin D m ρ s₀
-      (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a a' q.1.1 q.1.2 c')
+      (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2) n a a' q.val.1 q.val.2 c')
       (n - 1 + n + 2 * a' + n + 2 * a + 2 * a + K)
       (chartK 0 K X.Kg (X.S + 2 ^ K * invP X.Kg K) *
         (X.Kg * (Real.toNNReal |((a.factorial * a'.factorial : ℝ)⁻¹ * (-1) ^ a)| *
@@ -485,39 +489,42 @@ theorem covLetter_famRepQ_anchor (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ e
             (compK n (2 * a) X.S * (chartK (2 * a) n (invP X.Kg (2 * a))
                 (X.S + 2 ^ (2 * a + n) * X.Kg) * (compC (invP X.Kg (2 * a)) (2 * a) * X.Kg * cE) *
               (covK a' (2 * a + n) X.S * cH ^ a')))))))) := fun c' =>
-    arrJetGQ_pull hR hw hσw (fun q : W => famMap_zero q.1.2 q.1.1)
-      (fun q : W => (contDiff_famMap q.1.2 q.1.1).of_le (by exact_mod_cast le_top))
-      (hΨ 0 _) (fun q : W => contDiff_famMapInv q.1.2 q.1.1)
+    arrJetGQ_pull hR hw hσw (fun q : W => famMap_zero q.val.2 q.val.1)
+      (fun q : W => (contDiff_famMap q.val.2 q.val.1).of_le (by exact_mod_cast le_top))
+      (hΨ 0 _) (fun q : W => contDiff_famMapInv q.val.2 q.val.1)
       (fun b j => by rw [Nat.zero_add]; exact hI K _ b j)
       (by rw [Nat.zero_add])
       (fun c k => (jetRepGQ_jacInv_famMap hX hS.hζ hσ hWS 0 c k).mono hR le_rfl
         (Nat.zero_le _) le_rfl)
       (fun c k q => by
         simp_rw [e]
-        exact (contDiff_famJacInv hS.hζ q.1.2 (hWS q.1 q.2) q.1.1 c k).of_le
+        exact (contDiff_famJacInv hS.hζ q.val.2 (hWS q.val q.property) q.val.1 c k).of_le
           (by exact_mod_cast le_top))
       hB4 c'
   -- the value at the label `0`
   have hval := rep_fluxCoeff_applyArrQ hR (K := K') (A := fun q : W => covFin D m ρ s₀
-      (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a a' q.1.1 q.1.2) d I
+      (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2) n a a' q.val.1 q.val.2) d I
     (le_max_right _ _) c (fun m' α => (hF c m' α).1.value)
   -- the identity of the letter with its array operator
   have hmono : ContDiff ℝ (⊤ : ℕ∞) (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) :=
     (contDiff_mono (0 : Vec 2) I).of_le le_top
   have key : (fun q : W => fluxCoeff (covLetterFlux D m ρ s₀
-      (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a a' q.1.1 q.1.2) d I 0 c) =
+      (familyLiftData D m k q.val.2 ρ (edge q.val.2))
+        (Cc q.val.2) n a a' q.val.1 q.val.2) d I 0 c) =
       fun q : W => fluxCoeff (fun g y κ => applyArr K' (covFin D m ρ s₀
-        (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a a' q.1.1 q.1.2 κ) g y 0)
+        (familyLiftData D m k q.val.2 ρ (edge q.val.2))
+          (Cc q.val.2) n a a' q.val.1 q.val.2 κ) g y 0)
         d I 0 c := by
     funext q
-    have hreg : LiftRegular (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) 0
-        ((D.cellScaleSq m)⁻¹ * q.1.1) h n (2 * a + Dm + 2) := hreg2 q.1.2 q.2.1 _ q.2.2
-    have hvec : covLetterFlux D m ρ s₀ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2)
-        n a a' q.1.1 q.1.2 (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) 0 =
-        fun c' => applyArr K' (covFin D m ρ s₀ (familyLiftData D m k q.1.2 ρ (edge q.1.2))
-          (Cc q.1.2) n a a' q.1.1 q.1.2 c') (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) 0 0 := by
+    have hreg : LiftRegular (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2) 0
+        ((D.cellScaleSq m)⁻¹ * q.val.1) h n (2 * a + Dm + 2) := hreg2 q.val.2 q.property.1 _
+          q.property.2
+    have hvec : covLetterFlux D m ρ s₀ (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2)
+        n a a' q.val.1 q.val.2 (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) 0 =
+        fun c' => applyArr K' (covFin D m ρ s₀ (familyLiftData D m k q.val.2 ρ (edge q.val.2))
+          (Cc q.val.2) n a a' q.val.1 q.val.2 c') (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) 0 0 := by
       refine funext fun c' => ?_
-      rw [covLetterFlux_applyArr hS.hζ hS.hρ q.1.2 hreg hmono 0 c',
+      rw [covLetterFlux_applyArr hS.hζ hS.hρ q.val.2 hreg hmono 0 c',
         applyArr_eq_of_supp (le_max_left K (d - 1)) (arrSupp_covFin _ _ _ _ _ _ _ _ _ _ _ c')]
     unfold fluxCoeff
     rw [hvec]
@@ -542,7 +549,7 @@ theorem CutoffLiftSetup.slotFamRep_covLetterP_anchor
     {Θ : Fin (h + 1) → Fin (h + 1) → ℝ≥0}
     (hed : ∀ U : RealChain → Set (Vec 2),
       (∀ A, IsAdmissibleChain D b j₀ m k A → U A ⊆ ladderOmega D b j₀ m k A ρ) →
-      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2),
+      ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (c : Fin 2),
         (liftEnv D b j₀ 𝒮 m k ρ {A | IsAdmissibleChain D b j₀ m k A} U
           (D.slotStart m k / D.cellScaleSq m)
           ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m)).IsURepP X
@@ -563,7 +570,7 @@ theorem CutoffLiftSetup.slotFamRep_covLetterP_anchor
           (UEnv.fluxXc X Dm (liftB X Dm) h n * pathW Θ h (Fin.last h) 0))) *
         Real.toNNReal ρ ^ (d - 1)) := by
   obtain ⟨edge', Cc', U, hS, hU⟩ := hset
-  have hed' : ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1))
+  have hed' : ∀ (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1))
       (c : Fin 2), (liftEnv D b j₀ 𝒮 m k ρ {A | IsAdmissibleChain D b j₀ m k A} U
         (D.slotStart m k / D.cellScaleSq m)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m)).IsURepP X
@@ -616,7 +623,7 @@ theorem slotFamRepP_covLetter_of_path_anchor {G : GenStage D hr Dm b j₀} (hΛ 
     (Cc : RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ)) {sX sZ N R : ℕ}
     (hset : CutoffLiftSetup D b j₀ G.exports G.level k ρ (pathEdgesAt G π ⟨k, hk⟩) Cc sX sZ N R)
     (κ : MajConsts) {Δ μ₀ : ℝ} {S Kg Kd : ℝ≥0} (hXok : (oldCtx hcert κ Δ μ₀ S Kg Kd).Ok)
-    (hμ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.1)
+    (hμ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.val)
     (hSl : ENNReal.ofReal |ρ| * (κ.Cslow / ENNReal.ofReal (D.eps (G.level - 1) * Δ)) ≤ S)
     (hη0 : 0 ≤ D.kap G.level / D.kap (G.level - 1))
     (hη1 : D.kap G.level / D.kap (G.level - 1) ≤ 1) (hL₀ : UEnv.liftWt Dm h N ≤ kI.Lstar)
@@ -672,10 +679,10 @@ theorem letterCov_ledger_case_anchor (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.1.recenter D (D.eps (G'.level - 1) • Y))
-        then transferAt D G.level p.1 lam Dγ
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
+        then transferAt D G.level p.val lam Dγ
           ((SuccSource.letterCov t₀ n h a a' π).fluxOp ρ s₀ Cc) t
-          (ctx.1.recenter D (D.eps (G'.level - 1) • Y)) z d I
+          (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     {Cw : ℝ}
     (hsize' : (G'.fam.identity v' u' γ').record.size = Cw *
@@ -683,7 +690,7 @@ theorem letterCov_ledger_case_anchor (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
     (hℓ : ∀ j : Fin h, 3 ≤ (G.fam.identity (π.step j).1 (π.step j).2.1 (π.step j).2.2).maxOrder →
       (G.fam.identity (π.step j).1 (π.step j).2.1 (π.step j).2.2).record.length ≤
         D.eps G.level)
-    {μ₀ : ℝ} (hμ₀ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.1)
+    {μ₀ : ℝ} (hμ₀ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.val)
     (hεn : ∀ k, 0 ≤ D.eps k) (hε0 : 0 < D.eps G'.level) (hε1 : D.eps G'.level ≤ 1)
     (hτ : 0 < ocTau D.α D.q D.Λ (G'.level + 1)) (hκ : 0 < D.kap G'.level)
     (hκκ : D.kap G.level = D.κ G.level) (hκκ' : D.kap (G.level - 1) = D.κ (G.level - 1))
@@ -693,8 +700,8 @@ theorem letterCov_ledger_case_anchor (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
     (hDst : ocDStar D.q D.Λ G.level (D.kap G.level) (D.kap (G.level - 1)) ^ 2 =
       D.kap G'.level * D.cellScaleSq G.level)
     (κc : MajConsts) {ar Δ K W Cold Wr Q : ℝ} {S Kg Kd cH : ℝ≥0} (ha3 : 3 * Real.pi * b < ar)
-    (hΔ : 0 < Δ) (hgap : compReserve kI v'.1 + (covLetR n a a' : ℝ) * Δ ≤ μ₀)
-    (hresΔ : compReserve kI v'.1 + Dm * Δ ≤ 2)
+    (hΔ : 0 < Δ) (hgap : compReserve kI v'.val + (covLetR n a a' : ℝ) * Δ ≤ μ₀)
+    (hresΔ : compReserve kI v'.val + Dm * Δ ≤ 2)
     (hXok : (oldCtx hcert κc Δ μ₀ S Kg Kd).Ok)
     (hSl : ENNReal.ofReal |ρ| * (κc.Cslow / ENNReal.ofReal (D.eps (G.level - 1) * Δ)) ≤ S)
     (hL₀ : UEnv.liftWt Dm h N ≤ kI.Lstar) (hLn : UEnv.liftWt Dm h n ≤ kI.Lstar)
@@ -719,14 +726,14 @@ theorem letterCov_ledger_case_anchor (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
         (D.eps G'.level / (G'.fam.identity v' u' γ').record.length) ^ (d - 2) *
             ∑ α, ∑ c, θ d α c ≤ (G'.fam.identity v' u' γ').record.size) ∧
       ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.1) (Δ : ℝ)
+        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.val) (Δ : ℝ)
           (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
           G'.IsExprFor v' u' γ' d α c e ∧ 0 < Δ ∧ LeavesCertified D b j₀ leaf ∧
           (∀ p, Gen.SolvedFree leaf (e p)) ∧
           ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
               (1 + |(h : ℝ)|) ^ kI.Lstar) *
-            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
-              genMode D κc Δ leaf (e p) (compReserve kI v'.1) h t
+            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
+              genMode D κc Δ leaf (e p) (compReserve kI v'.val) h t
             ≤ ENNReal.ofReal (θ d α c) := by
   have hcs := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκb G.level
   -- the finer outputs
@@ -795,37 +802,37 @@ include hX hζ hσ hWg
 
 /-- **Sized jets of the commutator arrays** `𝒥_H`. -/
 theorem arrJetGQ_jhArr_anchor (hΛ : 1 ≤ D.Λ)
-    (hP : ∀ l : CtxIdx P, l.1.2.1.WellSlotted ∧ l.1.2.1.ctxLevel = i ∧ l.1.2.1.slot = pc)
+    (hP : ∀ l : CtxIdx P, l.val.2.1.WellSlotted ∧ l.val.2.1.ctxLevel = i ∧ l.val.2.1.slot = pc)
     {p' : ℤ} (hp' : IsScheduledIn D i p' pc) (n : ℕ)
     (hreg : ∀ l : CtxIdx P, ∀ a c, ContDiff ℝ n (fun y =>
-      contextStrain D i pc l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a c))
+      contextStrain D i pc l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 + (D.eps i)⁻¹ • y) a c))
     (hstr : ∀ l : CtxIdx P, ∀ a c, ContDiff ℝ n
-      (fun x => strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x a c))
+      (fun x => strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x a c))
     {cH w : ℝ≥0} (hH : ∀ a b, ctxAlgQ D bw j₀ 𝒮 i pc P X
-      (fun l => covMat D (i + 1) s₀ l.1.1 a b) 0 (cH * w ^ 2)) (c : Fin 2) :
+      (fun l => covMat D (i + 1) s₀ l.val.1 a b) 0 (cH * w ^ 2)) (c : Fin 2) :
     ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ w n
-      (fun l => jhArr D (i + 1) s₀ l.1.1 l.1.2.1 l.1.2.2 c) 0
+      (fun l => jhArr D (i + 1) s₀ l.val.1 l.val.2.1 l.val.2.2 c) 0
       (jhK n Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH w) := by
   have hR := repAlgQ_ctxAlgQ (D := D) (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) (i := i) (pc := pc)
     (P := P) hX
   set CS := compC (invP Wg n) n * (Real.toNNReal (ocA D.α D.q D.Λ i) * Wg) with hCS
   have hS := jetRepGQ_strainAtQ (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) hX hζ hσ hWg hΛ hP hp' n hreg
   have hHj : ∀ a b, JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n
-      (fun l (_ : Vec 2) => covMat D (i + 1) s₀ l.1.1 a b) 0 (cH * w ^ 2) :=
+      (fun l (_ : Vec 2) => covMat D (i + 1) s₀ l.val.1 a b) 0 (cH * w ^ 2) :=
     fun a b => jetRepGQ_labelConst hR (hH a b) n
   have hMj : ∀ a b, JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n
-      (fun l x => jhMat D (i + 1) s₀ l.1.1 l.1.2.1 l.1.2.2 x a b) 0
+      (fun l x => jhMat D (i + 1) s₀ l.val.1 l.val.2.1 l.val.2.2 x a b) 0
       (jhK n Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH w * w) := by
     intro a b
     have h1 := JetRepGQ.finsetSum hR (n := n) (r := 0) Finset.univ
-      (F := fun j l x => strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x a j *
-        covMat D (i + 1) s₀ l.1.1 j b)
+      (F := fun j l x => strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x a j *
+        covMat D (i + 1) s₀ l.val.1 j b)
       (fun j _ l => (hstr l a j).mul contDiff_const)
       (fun j _ => JetRepGQ.mul hR (fun l => hstr l a j) (fun _ => contDiff_const) (hS a j)
         (hHj j b))
     have h2 := JetRepGQ.finsetSum hR (n := n) (r := 0) Finset.univ
-      (F := fun j l x => covMat D (i + 1) s₀ l.1.1 a j *
-        strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x b j)
+      (F := fun j l x => covMat D (i + 1) s₀ l.val.1 a j *
+        strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x b j)
       (fun j _ l => contDiff_const.mul (hstr l b j))
       (fun j _ => JetRepGQ.mul hR (fun _ => contDiff_const) (fun l => hstr l b j) (hHj a j)
         (hS b j))
@@ -837,7 +844,7 @@ theorem arrJetGQ_jhArr_anchor (hΛ : 1 ≤ D.Λ)
       ring
     · simp [jhMat, Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply]
   have hMs : ∀ a b l, ContDiff ℝ n
-      (fun x => jhMat D (i + 1) s₀ (l : CtxIdx P).1.1 l.1.2.1 l.1.2.2 x a b) := by
+      (fun x => jhMat D (i + 1) s₀ (l : CtxIdx P).val.1 l.val.2.1 l.val.2.2 x a b) := by
     intro a b l
     simp only [jhMat, Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply]
     exact (ContDiff.sum fun j _ => (hstr l a j).mul contDiff_const).add
@@ -943,37 +950,39 @@ theorem firstSource_ctxAlgQ_anchor (hX : X.Ok) (hζ : IsFastProfile D.ζ)
     (hWg : ∀ L, L ≤ X.L₀ → geoW X.κ X.a L ≤ Wg) (hΛ : 1 ≤ D.Λ) {s : ℝ≥0} (hρ : 0 < ρ)
     (hσw : σ * Real.toNNReal ρ ≤ s) (hN : 1 ≤ N) (T : Finset ℤ)
     (hT : ∀ k, k ∈ T ↔ Odd k ∧ IsScheduledIn D i k pc) {p' : ℤ} (hp' : IsScheduledIn D i p' pc)
-    (hP : ∀ l : CtxIdx P, l.1.2.1.WellSlotted ∧ l.1.2.1.ctxLevel = i ∧ l.1.2.1.slot = pc)
+    (hP : ∀ l : CtxIdx P, l.val.2.1.WellSlotted ∧ l.val.2.1.ctxLevel = i ∧ l.val.2.1.slot = pc)
     (hSreg : ∀ l : CtxIdx P, ∀ a c, ContDiff ℝ ((4 * p : ℕ) : WithTop ℕ∞) (fun y =>
-      contextStrain D i pc l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a c))
+      contextStrain D i pc l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 + (D.eps i)⁻¹ • y) a c))
     (hreg : ∀ l : CtxIdx P, ∀ n, 2 ≤ n → n ≤ N + 1 → ∀ k ∈ T,
-      IsAdmissibleChain D bw j₀ (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) →
-      ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-      LiftRegular (diagQ D Dm (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) ρ)
-        (Cc0 k (l.1.2.1.appendChild D k l.1.1 l.1.2.2)) (0 : Fin 1)
-        ((D.cellScaleSq (i + 1))⁻¹ * l.1.1) 0 n (2 * p + Dm + 2))
+      IsAdmissibleChain D bw j₀ (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) →
+      ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+      LiftRegular (diagQ D Dm (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) ρ)
+        (Cc0 k (l.val.2.1.appendChild D k l.val.1 l.val.2.2)) (0 : Fin 1)
+        ((D.cellScaleSq (i + 1))⁻¹ * l.val.1) 0 n (2 * p + Dm + 2))
     {cH : ℝ≥0} (hH : ∀ a b, ctxAlgQ D bw j₀ 𝒮 i pc P X
-      (fun l => covMat D (i + 1) s₀ l.1.1 a b) 0 (cH * Real.toNNReal ρ ^ 2))
+      (fun l => covMat D (i + 1) s₀ l.val.1 a b) 0 (cH * Real.toNNReal ρ ^ 2))
     {rF : ℕ} {cF : ℝ≥0} (hdf : ∀ c, ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ (Real.toNNReal ρ)
-      (2 * p) (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.1.1 l.1.2.1 l.1.2.2 c) rF cF)
+      (2 * p) (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.val.1 l.val.2.1 l.val.2.2 c) rF cF)
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2) :
     ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l =>
-      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 l.1.1 l.1.2.1 l.1.2.2) d I 0 c)
+      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 l.val.1 l.val.2.1
+        l.val.2.2) d I 0 c)
       (fsR N p rF)
       (fsK N p s Wg cH (jhK (4 * p) Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH (Real.toNNReal ρ))
         cF * Real.toNNReal ρ ^ (d - 1)) := by
   have hR := repAlgQ_ctxAlgQ (D := D) (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) (i := i) (pc := pc)
     (P := P) hX
   have hw : Real.toNNReal ρ ≠ 0 := (Real.toNNReal_pos.mpr hρ).ne'
-  have hW : ∀ l : CtxIdx P, l.1.2.1.WellSlotted := fun l => (hP l).1
+  have hW : ∀ l : CtxIdx P, l.val.2.1.WellSlotted := fun l => (hP l).1
   -- the strain field in the label variable
   have hstr : ∀ l : CtxIdx P, ∀ a c', ContDiff ℝ ((4 * p : ℕ) : WithTop ℕ∞)
-      (fun x => strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x a c') := by
+      (fun x => strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x a c') := by
     intro l a c'
-    have e : (fun x => strainAt D (i + 1) l.1.1 l.1.2.1 l.1.2.2 x a c') =
-        (fun y => contextStrain D i pc l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a
+    have e : (fun x => strainAt D (i + 1) l.val.1 l.val.2.1 l.val.2.2 x a c') =
+        (fun y => contextStrain D i pc l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 +
+          (D.eps i)⁻¹ • y) a
           c')
-          ∘ l.1.2.1.famMapInv D l.1.1 := by
+          ∘ l.val.2.1.famMapInv D l.val.1 := by
       funext x
       simp only [strainAt, Function.comp_apply, Nat.add_sub_cancel, (hP l).2.2]
     have htopV : ∀ (r : ℕ) {g : Vec 2 → Vec 2}, ContDiff ℝ (⊤ : ℕ∞) g →
@@ -983,41 +992,43 @@ theorem firstSource_ctxAlgQ_anchor (hX : X.Ok) (hζ : IsFastProfile D.ζ)
   have hjh := fun c' => arrJetGQ_jhArr_anchor (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) hX hζ hσ hWg hΛ hP hp'
     (4 * p) hSreg hstr hH c'
   have hF : ∀ c', ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ (Real.toNNReal ρ) 0
-      (fun l => fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.1.1 l.1.2.1 l.1.2.2 c') (fsR N p rF)
+      (fun l => fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.val.1 l.val.2.1 l.val.2.2 c') (fsR N p rF)
       (fsK N p s Wg cH (jhK (4 * p) Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH (Real.toNNReal ρ))
         cF) := fun c' =>
-    arrJetGQ_fsArrQ_anchor hR hw hσw (fun l : CtxIdx P => (l.1.1, l.1.2.1, l.1.2.2)) hH hζ hW
+    arrJetGQ_fsArrQ_anchor hR hw hσw (fun l : CtxIdx P => (l.val.1, l.val.2.1, l.val.2.2)) hH hζ hW
       (fun b j => jetRepGQ_ctx_dLabel_famMapQ hX hζ hσ hWg hW 0 b j)
       (fun b j => jetRepGQ_ctx_dLabel_famMapInvQ hX hζ hσ hWg hW _ b j)
       (fun c k => jetRepGQ_ctx_jacInvQ hX hζ hσ hWg hW 0 c k) hjh hdf c'
   -- the extraction
   set K' := max (2 * p + (N + 1 + 2 * p)) (d - 1) with hK'
   have hA := rep_fluxCoeff_applyArrQ hR (K := K')
-    (A := fun l k => fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.1.1 l.1.2.1 l.1.2.2 k) d I
+    (A := fun l k => fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.val.1 l.val.2.1 l.val.2.2 k) d I
     (le_max_right _ _) c (fun m α => (hF c m α).1.value)
   have key : ∀ l : CtxIdx P,
-      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 l.1.1 l.1.2.1 l.1.2.2) d I 0 c =
+      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 l.val.1 l.val.2.1
+        l.val.2.2) d I 0 c =
       fluxCoeff (fun g y k => applyArr K'
-        (fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.1.1 l.1.2.1 l.1.2.2 k) g y 0) d I 0 c := by
+        (fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.val.1 l.val.2.1 l.val.2.2 k) g y 0) d I 0 c := by
     intro l
     have hmono : ContDiff ℝ (⊤ : ℕ∞) (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) :=
       (contDiff_mono (0 : Vec 2) I).of_le le_top
-    have hS' : ∀ k, k ∈ T ↔ Odd k ∧ IsScheduledIn D (i + 1 - 1) k l.1.2.1.slot := by
+    have hS' : ∀ k, k ∈ T ↔ Odd k ∧ IsScheduledIn D (i + 1 - 1) k l.val.2.1.slot := by
       intro k; rw [Nat.add_sub_cancel, (hP l).2.2]; exact hT k
-    have hvec : firstSourceFlux D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 l.1.1 l.1.2.1 l.1.2.2
+    have hvec : firstSourceFlux D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 l.val.1 l.val.2.1 l.val.2.2
         (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) 0 =
-        fun k => applyArr K' (fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.1.1 l.1.2.1 l.1.2.2 k)
+        fun k => applyArr K' (fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.val.1 l.val.2.1 l.val.2.2 k)
           (fun Y : Vec 2 => ∏ j, (Y - 0) (I j)) 0 0 := by
       refine funext fun k => ?_
-      rw [firstSourceFlux_applyArr hζ hρ.ne' hN l.1.1 l.1.2.1 l.1.2.2 T hS' (hstr l) (hreg l)
+      rw [firstSourceFlux_applyArr hζ hρ.ne' hN l.val.1 l.val.2.1 l.val.2.2 T hS' (hstr l) (hreg l)
         hmono 0 k, applyArr_eq_of_supp (le_max_left _ (d - 1))
         (arrSupp_fsArr _ _ _ _ _ _ _ _ _ _ _ _ _ _ k)]
     unfold fluxCoeff
     rw [hvec]
   have e : (fun l : CtxIdx P =>
-      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 l.1.1 l.1.2.1 l.1.2.2) d I 0 c) =
+      fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 l.val.1 l.val.2.1
+        l.val.2.2) d I 0 c) =
       fun l => fluxCoeff (fun g y k => applyArr K'
-        (fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.1.1 l.1.2.1 l.1.2.2 k) g y 0) d I 0 c :=
+        (fsArr D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 T l.val.1 l.val.2.1 l.val.2.2 k) g y 0) d I 0 c :=
     funext key
   rw [e]
   exact hA
@@ -1052,9 +1063,10 @@ theorem slot_firstSource_ctxAlgQ_anchor {CH Υ : ℝ} (env : ChainEnv D bw CH Υ
       Real.toNNReal ρ ^ 2 : ℝ≥0) : ℝ))
     {Cd : ℝ} {cB : ℝ≥0} (hcB : Wl * bleafK D i p Cd ≤ cB * Real.toNNReal ρ)
     (pc : OddSlot) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2) :
-    ctxAlgQ D bw j₀ 𝒮 i pc.1 (slotCtx D bw j₀ i pc.1)
+    ctxAlgQ D bw j₀ 𝒮 i pc.val (slotCtx D bw j₀ i pc.val)
       (diagX D bw j₀ 𝒮 i (2 * p) κc Δ a a₀ L₀ σ (bleafK D i p Cd))
-      (fun l => fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p s₀ Cc0 l.1.1 l.1.2.1 l.1.2.2)
+      (fun l => fluxCoeff (firstSourceFlux D bw j₀ Dm
+        (i + 1) ρ N p s₀ Cc0 l.val.1 l.val.2.1 l.val.2.2)
         d I 0 c)
       (fsR N p (2 * N + 1))
       (fsK N p s Wg cH (jhK (4 * p) Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH (Real.toNNReal ρ))
@@ -1062,35 +1074,38 @@ theorem slot_firstSource_ctxAlgQ_anchor {CH Υ : ℝ} (env : ChainEnv D bw CH Υ
           N p s cB Wc) * Real.toNNReal ρ ^ (d - 1)) := by
   set X := diagX D bw j₀ 𝒮 i (2 * p) κc Δ a a₀ L₀ σ (bleafK D i p Cd) with hXdef
   have hX : X.Ok := diagX_ok hΔ.le
-  set P := slotCtx D bw j₀ i pc.1 with hPdef
-  set T := schedSlots D i pc.1 with hTdef
+  set P := slotCtx D bw j₀ i pc.val with hPdef
+  set T := schedSlots D i pc.val with hTdef
   have hΛ := env.hΛ1
   have hτ : 0 < ocTau D.α D.q D.Λ (i + 1) := Construction.Stream.ocTau_pos hΛ
   have hc : 0 < D.cellScaleSq (i + 1) := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ env.hζ hκ _
   have hkap : ∀ k, 0 < D.kap k := EntryWeakProofs.weakData_kap_pos D hΛ env.hζ hκ
   have hstart := startBound_of_carrierStart env.hΛ1 env.hCH env.hΥ env.hcs
   have hNR : N + Dm + 2 ≤ R := by omega
-  have B := bridgeCtx_of hΛ env.hζ hκ env.hb0 hstart 𝒮 hρ.ne' hN hRX hRZ hNR hDst Cc0 hDL pc.1
-  have hP : ∀ l : CtxIdx P, l.1.2.1.WellSlotted ∧ l.1.2.1.ctxLevel = i ∧ l.1.2.1.slot = pc.1 :=
-    fun l => ⟨l.2.1.2.2.1, l.2.1.1, l.2.1.2.2.2.1⟩
-  obtain ⟨p', hp'⟩ := exists_isScheduledIn hΛ i pc.1
+  have B := bridgeCtx_of hΛ env.hζ hκ env.hb0 hstart 𝒮 hρ.ne' hN hRX hRZ hNR hDst Cc0 hDL pc.val
+  have hP : ∀ l : CtxIdx P, l.val.2.1.WellSlotted ∧ l.val.2.1.ctxLevel = i ∧ l.val.2.1.slot
+    = pc.val :=
+    fun l => ⟨l.property.1.2.2.1, l.property.1.1, l.property.1.2.2.2.1⟩
+  obtain ⟨p', hp'⟩ := exists_isScheduledIn hΛ i pc.val
   -- the strain field and the lifts
   have htop : ∀ r : ℕ, ((r : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := fun r => by
     exact_mod_cast le_top
   have hSreg : ∀ l : CtxIdx P, ∀ a c, ContDiff ℝ ((4 * p : ℕ) : WithTop ℕ∞) (fun y =>
-      contextStrain D i pc.1 l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a c) :=
-    fun l a c => (contDiff_contextStrain_recenter D env.hζ i pc.1 l.1.1 l.1.2.1 (hP l).1 l.1.2.2 a
+      contextStrain D i pc.val l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 +
+        (D.eps i)⁻¹ • y) a c) :=
+    fun l a c => (contDiff_contextStrain_recenter D env.hζ i pc.val l.val.1 l.val.2.1
+      (hP l).1 l.val.2.2 a
       c).of_le (htop (4 * p))
   have hreg : ∀ l : CtxIdx P, ∀ n, 2 ≤ n → n ≤ N + 1 → ∀ k ∈ T,
-      IsAdmissibleChain D bw j₀ (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) →
-      ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-      LiftRegular (diagQ D Dm (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) ρ)
-        (Cc0 k (l.1.2.1.appendChild D k l.1.1 l.1.2.2)) (0 : Fin 1)
-        ((D.cellScaleSq (i + 1))⁻¹ * l.1.1) 0 n (2 * p + Dm + 2) :=
+      IsAdmissibleChain D bw j₀ (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) →
+      ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+      LiftRegular (diagQ D Dm (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) ρ)
+        (Cc0 k (l.val.2.1.appendChild D k l.val.1 l.val.2.2)) (0 : Fin 1)
+        ((D.cellScaleSq (i + 1))⁻¹ * l.val.1) 0 n (2 * p + Dm + 2) :=
     fun l n _ _ k hk hA hcut => liftRegular_of_isLiftSequence D (i + 1) k hA.2.2.1 ρ
       (hDL k _ ((B.hT k).1 hk).1 hA) (R := 2 * p + Dm + 2) (by omega) (by omega) 0 le_rfl n _
       (B.hgood l k hk hcut).1 0
-  have hH : ∀ a b, ctxAlgQ D bw j₀ 𝒮 i pc.1 P X (fun l => covMat D (i + 1) s₀ l.1.1 a b) 0
+  have hH : ∀ a b, ctxAlgQ D bw j₀ 𝒮 i pc.val P X (fun l => covMat D (i + 1) s₀ l.val.1 a b) 0
       (cH * Real.toNNReal ρ ^ 2) :=
     ctxAlgQ_covMat_anchor hX hΛ env.hζ (hκm ▸ hkap (i + 1)) hκm hκi fun t _ a b => hcov t a b
   -- the family calculus of the appended children
@@ -1103,7 +1118,7 @@ theorem slot_firstSource_ctxAlgQ_anchor {CH Υ : ℝ} (env : ChainEnv D bw CH Υ
     mul_nonneg (Construction.Stream.ocEpsilon_pos hΛ).le (Real.sqrt_nonneg _)
   have hchild : ∀ c', ∀ n, 3 ≤ n → n ≤ N + 1 → ∀ k ∈ T,
       ArrJetGQ (famAlgQ D bw j₀ 𝒮 (i + 1) k (childW D i k P) (X.toG S Kg Kd)) σ (Real.toNNReal ρ)
-        (2 * p) (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k n q.1.1 q.1.2 c') (n - 1 + n)
+        (2 * p) (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k n q.val.1 q.val.2 c') (n - 1 + n)
         (childK D (X.toG S Kg Kd) Dm (i + 1) ρ n (2 * p) s) := by
     intro c' n h3 hn k hk
     have hkodd := ((B.hT k).1 hk).1
@@ -1118,12 +1133,12 @@ theorem slot_firstSource_ctxAlgQ_anchor {CH Υ : ℝ} (env : ChainEnv D bw CH Υ
     obtain ⟨rfl, rfl⟩ := heq
     exact ⟨(B.hgood ⟨(t, ch, z), hPz⟩ k hk hcut).2, (B.hgood ⟨(t, ch, z), hPz⟩ k hk hcut).1⟩
   -- the assembled mean arrays
-  have hdf : ∀ c', ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc.1 P X) σ (Real.toNNReal ρ) (2 * p)
-      (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.1.1 l.1.2.1 l.1.2.2 c') (2 * N + 1)
+  have hdf : ∀ c', ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc.val P X) σ (Real.toNNReal ρ) (2 * p)
+      (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.val.1 l.val.2.1 l.val.2.2 c') (2 * N + 1)
       (dfK D (X.toG S Kg Kd) Dm i ρ N p s cB Wc) := fun c' =>
     arrJetGQ_dfArrQ hX B (2 * p) (by omega) (by omega) hWl hcB c'
       (bleaf_leaf pc c' fun g r β hr => exists_leafRep hΛ env.hζ hκ env.hb0 hstart 𝒮 hρ.ne' hN
-        hRX hRZ hNR hDst Cc0 hDL hκm pc.1 c' g (by omega) (by omega) β) S Kg Kd hWc _
+        hRX hRZ hNR hDst Cc0 hDL hκm pc.val c' g (by omega) (by omega) β) S Kg Kd hWc _
       (hchild c')
   exact firstSource_ctxAlgQ_anchor hX env.hζ hσc hWg hΛ hρ hσw hN T B.hT hp' hP hSreg hreg hH hdf d
     I c

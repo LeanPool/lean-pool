@@ -148,7 +148,7 @@ theorem mem_resolventSet_and_norm_le_of_lower_bound (hA : IsSelfAdjoint A)
   have hmem : z ∈ resolventSet A := by
     refine mem_resolventSet_iff.mpr ⟨LinearMap.mkContinuous
       ((A.domain.subtype).comp (e.symm : E →ₗ[𝕜] A.domain)) c⁻¹ hinvbd,
-      fun φ => (e.symm φ).2, ?_, ?_⟩
+      fun φ => (e.symm φ).property, ?_, ?_⟩
     · intro φ
       have h := e.apply_symm_apply φ
       rw [heapp] at h

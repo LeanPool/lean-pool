@@ -360,8 +360,8 @@ theorem unaryGridValues_directedAffineGradient {m : ℕ}
   rw [machineDirectedAffineGradientVectorCode, hinput]
   have hentry : ∀ a b,
       machineDirectedAffineGradientEntryCode
-          (pair (List.replicate a.1 true)
-            (pair (List.replicate b.1 true) payload)) =
+          (pair (List.replicate a.val true)
+            (pair (List.replicate b.val true) payload)) =
         rationalEntryBinaryCode (f a b) := by
     intro a b
     simpa only [payload, f,

@@ -107,14 +107,14 @@ lemma wsum_magic_ineq [PosMulMono k]
     have h_exists_pos : ∃ i, 0 < σ i := by
       by_contra h_all_zero
       push Not at h_all_zero
-      have h_all_eq_zero : ∀ i, σ i = 0 := fun i => le_antisymm (h_all_zero i) (σ.2.1 i)
+      have h_all_eq_zero : ∀ i, σ i = 0 := fun i => le_antisymm (h_all_zero i) (σ.property.1 i)
       have h_sum_zero : ∑ i, σ i = 0 := by simp [h_all_eq_zero]
-      have h_sum_one : ∑ i, σ i = 1 := σ.2.2
+      have h_sum_one : ∑ i, σ i = 1 := σ.property.2
       simp_all
     obtain ⟨i₀, hi₀⟩ := h_exists_pos
     have h_ge : c < ∑ i, σ i * f i := by
       have h_sum_c : ∑ i, σ i * c = c := by
-        have h_sum_eq_one : ∑ i, σ i = 1 := σ.2.2
+        have h_sum_eq_one : ∑ i, σ i = 1 := σ.property.2
         rw [← Finset.sum_mul, h_sum_eq_one, one_mul]
       rw [← h_sum_c]
       apply Finset.sum_lt_sum
@@ -122,7 +122,7 @@ lemma wsum_magic_ineq [PosMulMono k]
         by_cases h_pos : 0 < σ i
         · have h_fi_gt_c : c < f i := H2 i h_pos
           exact mul_le_mul_of_nonneg_left (le_of_lt h_fi_gt_c) (le_of_lt h_pos)
-        · have h_zero : σ i = 0 := le_antisymm (le_of_not_gt h_pos) (σ.2.1 i)
+        · have h_zero : σ i = 0 := le_antisymm (le_of_not_gt h_pos) (σ.property.1 i)
           simp [h_zero]
       · use i₀, Finset.mem_univ i₀
         simp_all

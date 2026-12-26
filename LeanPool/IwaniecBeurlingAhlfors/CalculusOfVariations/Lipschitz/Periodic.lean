@@ -145,7 +145,7 @@ private lemma rd_perExt_line {φ : (Fin m → ℝ) → Fin d → ℝ} {K : NNRea
           rw [dist_comm 0]; exact add_le_add h1 h2
       _ ≤ K * |s - s'| := by
           rw [abs_sub_comm, abs_of_nonneg (by linarith)]
-          have : (0 : ℝ) ≤ K := K.2
+          have : (0 : ℝ) ≤ K := K.val_nonneg
           nlinarith
 
 /-- The periodic extension of a Lipschitz map vanishing off the open cube is Lipschitz (a path
@@ -188,7 +188,7 @@ lemma rd_perExt_lipschitz {φ : (Fin m → ℝ) → Fin d → ℝ} {K : NNReal}
     have h2 := ih w y hwy
     rw [Finset.card_insert_of_notMem hc]
     push_cast
-    have hK : (0 : ℝ) ≤ K := K.2
+    have hK : (0 : ℝ) ≤ K := K.val_nonneg
     calc dist (periodicExtension φ x) (periodicExtension φ y)
         ≤ dist (periodicExtension φ x) (periodicExtension φ w) +
           dist (periodicExtension φ w) (periodicExtension φ y) :=

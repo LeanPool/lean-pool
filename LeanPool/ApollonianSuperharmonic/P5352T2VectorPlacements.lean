@@ -26,12 +26,12 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
-theorem P5352T2VectorPlacements (K : DiamondParameter) (hk : 1 < K.1)
+theorem P5352T2VectorPlacements (K : DiamondParameter) (hk : 1 < K.val)
     (i : Fin 3) (s : Fin 4) :
     let q := DiamondRecursiveQuadruple K
     let A := P5352T2Sources K hk 0
     let D := P5352T2Sources K hk i.succ
-    let M := P5352T2PlacementData K.1 i
+    let M := P5352T2PlacementData K.val i
     BandVectors.1 (q 0) (q i.succ) = M.1.1 ∧
     BandVectors.2 (q 0) (q i.succ) = M.1.2 ∧
     (1 / 2 : ℝ) • GaussianRealPoint
@@ -52,16 +52,16 @@ theorem P5352T2VectorPlacements (K : DiamondParameter) (hk : 1 < K.1)
   have flip := (VectorRecursionLaws _ hq.1).2.2.2.2 hq
   have hv (t : Fin 3) : BandVectors.1 ((DiamondRecursiveQuadruple K) t.succ)
       ((DiamondRecursiveQuadruple K) 0) =
-      ![⟨(K.1 : Int)+1, (K.1 : Int)⟩, ⟨-(K.1 : Int)-1, (K.1 : Int)⟩,
-        ⟨0, -2*(K.1 : Int)⟩] t := by
+      ![⟨(K.val : Int)+1, (K.val : Int)⟩, ⟨-(K.val : Int)-1, (K.val : Int)⟩,
+        ⟨0, -2*(K.val : Int)⟩] t := by
     fin_cases t
     · exact hv0
     · exact hv1
     · exact hv2
   have ha (t : Fin 3) : BandVectors.2 ((DiamondRecursiveQuadruple K) t.succ)
       ((DiamondRecursiveQuadruple K) 0) =
-      ![⟨(K.1 : Int), 1⟩, ⟨0, -(K.1 : Int)⟩,
-        ⟨-(K.1 : Int), (K.1 : Int)-1⟩] t := by
+      ![⟨(K.val : Int), 1⟩, ⟨0, -(K.val : Int)⟩,
+        ⟨-(K.val : Int), (K.val : Int)-1⟩] t := by
     fin_cases t
     · exact ha0
     · exact ha1

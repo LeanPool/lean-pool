@@ -121,7 +121,8 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 
 /-- The order `d ≤ N` as an order `≤ D`. -/
 def capOrder {D N : ℕ} (hN : N ≤ D) (d : Finset.Icc 2 N) : Finset.Icc 2 D :=
-  ⟨d.1, Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp d.2).1, (Finset.mem_Icc.mp d.2).2.trans hN⟩⟩
+  ⟨d.val, Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp d.property).1,
+    (Finset.mem_Icc.mp d.property).2.trans hN⟩⟩
 
 /-- The edges restricted to the orders `≤ N`. -/
 def restrictEdges {D N : ℕ} (hN : N ≤ D) (edge : ConstituentEdges D h) : ConstituentEdges N h :=
@@ -129,7 +130,7 @@ def restrictEdges {D N : ℕ} (hN : N ≤ D) (edge : ConstituentEdges D h) : Con
 
 /-- The edges vanish above the order `N`. -/
 def EdgesBelow (N : ℕ) {D : ℕ} (edge : ConstituentEdges D h) : Prop :=
-  ∀ v u (d : Finset.Icc 2 D), N < d.1 → edge v u d = []
+  ∀ v u (d : Finset.Icc 2 D), N < d.val → edge v u d = []
 
 /-- The lift operator data with the edges restricted to the orders `≤ N`. -/
 def restrictData {D N : ℕ} (hN : N ≤ D) (Q : LiftOperatorData ι h D) : LiftOperatorData ι h N :=
@@ -145,18 +146,18 @@ theorem edgesBelow_liftEdges {D N : ℕ} {edge : ConstituentEdges D h} (hE : Edg
 /-- A sum over the orders `≤ D` of a function vanishing above `N` is its sum over the orders
 `≤ N`. -/
 theorem sum_capOrder {M : Type*} [AddCommMonoid M] {D N : ℕ} (hN : N ≤ D)
-    (f : Finset.Icc 2 D → M) (hf : ∀ d : Finset.Icc 2 D, N < d.1 → f d = 0) :
+    (f : Finset.Icc 2 D → M) (hf : ∀ d : Finset.Icc 2 D, N < d.val → f d = 0) :
     ∑ d : Finset.Icc 2 N, f (capOrder hN d) = ∑ d : Finset.Icc 2 D, f d := by
   classical
   set g : ℕ → M := fun x => if hx : x ∈ Finset.Icc 2 D then f ⟨x, hx⟩ else 0 with hg
   have hD : ∑ d : Finset.Icc 2 D, f d = ∑ x ∈ Finset.Icc 2 D, g x := by
     rw [← Finset.sum_attach (Finset.Icc 2 D) g, Finset.univ_eq_attach]
     refine Finset.sum_congr rfl fun d _ => ?_
-    simp only [hg, d.2, ↓reduceDIte]
+    simp only [hg, d.property, ↓reduceDIte]
   have hN' : ∑ d : Finset.Icc 2 N, f (capOrder hN d) = ∑ x ∈ Finset.Icc 2 N, g x := by
     rw [← Finset.sum_attach (Finset.Icc 2 N) g, Finset.univ_eq_attach]
     refine Finset.sum_congr rfl fun d _ => ?_
-    have hd : d.1 ∈ Finset.Icc 2 D := (capOrder hN d).2
+    have hd : d.val ∈ Finset.Icc 2 D := (capOrder hN d).property
     simp only [hg, hd, ↓reduceDIte]
     rfl
   rw [hD, hN']
@@ -175,7 +176,7 @@ theorem sourceFlux_restrict {D N : ℕ} (hN : N ≤ D) (edge : ConstituentEdges 
   unfold sourceFlux
   refine Finset.sum_congr rfl fun u _ => ?_
   rw [← sum_capOrder hN (fun d : Finset.Icc 2 D => ((edge v u d).map fun γ =>
-      ∑ α : DerivativeWord2 (d.1 - 1), (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u)).sum)
+      ∑ α : DerivativeWord2 (d.val - 1), (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u)).sum)
     (fun d hd => by rw [hE v u d hd]; rfl)]
   rfl
 

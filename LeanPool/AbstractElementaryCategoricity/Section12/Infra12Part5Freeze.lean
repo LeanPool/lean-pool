@@ -49,7 +49,7 @@ theorem infra_12_5_freeze {lab : Type u} {arity : lab → ℕ} {I L α : Type u}
     rw [← Cardinal.le_def, Cardinal.mk_out]
     exact hα
   let k : ↥X ≃ ↥(Set.range j₀) := Equiv.ofInjective j₀ j₀.injective
-  let ιfun : ↥(Set.range j₀) → L := fun t => (k.symm t).1
+  let ιfun : ↥(Set.range j₀) → L := fun t => (k.symm t).val
   have ιinj : Function.Injective ιfun := fun a b h => k.symm.injective (Subtype.ext h)
   let ordT : LinearOrder ↥(Set.range j₀) := LinearOrder.lift' ιfun ιinj
   let ιT : ↥(Set.range j₀) ↪o L := ⟨⟨ιfun, ιinj⟩, Iff.rfl⟩
@@ -57,10 +57,10 @@ theorem infra_12_5_freeze {lab : Type u} {arity : lab → ℕ} {I L α : Type u}
     ext x
     constructor
     · rintro ⟨t, rfl⟩
-      exact (k.symm t).2
+      exact (k.symm t).property
     · intro hx
       refine ⟨k ⟨x, hx⟩, ?_⟩
-      change (k.symm (k ⟨x, hx⟩)).1 = x
+      change (k.symm (k ⟨x, hx⟩)).val = x
       rw [Equiv.symm_apply_apply]
   let ε : α ≃ ↥(Set.range a₀) := Equiv.ofInjective a₀ a₀.injective
   have hz : ∀ a, termSupport (z a) ⊆ Set.range ιT := fun a x hx => by
@@ -76,7 +76,7 @@ theorem infra_12_5_freeze {lab : Type u} {arity : lab → ℕ} {I L α : Type u}
       base := {t | ιT t ∈ Set.range e}
       z := fun a => (z (ε.symm a)).pullback ιT (hz _)
       z' := fun a => (z' (ε.symm a)).pullback ιT (hz' _) }
-  let col : ↥F0.base → Fin m := fun t => κ (Classical.choose t.2)
+  let col : ↥F0.base → Fin m := fun t => κ (Classical.choose t.property)
   refine ⟨⟨F0, col⟩, ιT, ε, hrange, fun t => Iff.rfl, ?_, fun a => ?_, fun a => ?_⟩
   · intro i t ht h
     have h0 : e (Classical.choose ht) = ιT t := Classical.choose_spec ht

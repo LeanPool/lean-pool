@@ -102,10 +102,10 @@ private lemma frame_exists (m : ℕ) :
       · exact one_ne_zero
     ord P := by
       rw [Finsupp.single_apply]
-      split
+      by_cases h : P = O
       · subst P
-        exact ord
-      · exact P.ord_one }
+        simpa only [eq_self_iff_true, ite_true] using ord
+      · rw [ite_eq_right (Ne.symm h), ite_eq_right h, P.ord_one] }
   exact ⟨T, fun _ p => ite_eq_right (Ne.symm p), by simpa [T]⟩
 
 variable [IsCurve F]

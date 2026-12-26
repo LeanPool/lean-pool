@@ -70,7 +70,7 @@ theorem apply_eq_norm_gradient
       _ = ENNReal.ofReal ‖fderiv ℝ f x‖ + ε := by
         have hadd (a : ℝ) (ha : 0 ≤ a) :
             ENNReal.ofReal (a + (ε : ℝ)) = ENNReal.ofReal a + (ε : ENNReal) := by
-          convert! ENNReal.ofReal_add ha ε.2 using 1
+          convert! ENNReal.ofReal_add ha ε.val_nonneg using 1
           simp
         exact hadd _ (by positivity)
   · unfold apply

@@ -573,10 +573,12 @@ theorem cellCurve_version_memLp {μt : Measure ℝ} (R : ℝ → ComplexCellL2)
     (hR : MemLp R 2 μt) (G : ℝ × Vec 2 → ℂ) (hG : StronglyMeasurable G)
     (hGs : ∀ᵐ t ∂μt, (fun y => G (t, y)) =ᵐ[volume.restrict AVenhance.unitCube] R t) :
     MemLp G 2 (μt.prod (volume.restrict AVenhance.unitCube)) := by
-  rw [memLp_iff, eLpNorm_eq_eLpNorm' two_ne_zero ENNReal.ofNat_ne_top hG.aestronglyMeasurable,
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+    eLpNorm_eq_eLpNorm' two_ne_zero ENNReal.ofNat_ne_top hG.aestronglyMeasurable,
     eLpNorm'_eq_lintegral_eNorm]
   have hR' := hR
-  rw [memLp_iff, eLpNorm_eq_eLpNorm' two_ne_zero ENNReal.ofNat_ne_top hR.aestronglyMeasurable,
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+    eLpNorm_eq_eLpNorm' two_ne_zero ENNReal.ofNat_ne_top hR.aestronglyMeasurable,
     eLpNorm'_eq_lintegral_eNorm] at hR'
   simp only [ENNReal.toReal_ofNat] at hR' ⊢
   refine lt_of_le_of_lt (le_of_eq ?_) hR'

@@ -436,7 +436,7 @@ private def lerayHirschLocalMap {ι : Type u} [Fintype ι] (π : C(Y, X))
     lerayHirschSource R d ((relativeSingularCochainsPresheaf R (∅ : Set X)).obj (op V)) ⟶
       (relativeSingularCochainsPresheaf R (∅ : Set Y)).obj (op (π ⁻¹' V)) :=
   lerayHirschRelativeMap R (π.restrictPreimage V) d (fun i ↦
-    singularCocyclePullback R (⟨Subtype.val, continuous_subtype_val⟩ : C(π ⁻¹' V, Y))
+    singularCocyclePullback R (⟨Subtype.val, continuous_subtypeVal⟩ : C(π ⁻¹' V, Y))
       (d i) (c i))
 
 private theorem lerayHirschLocalMap_natural {ι : Type u} [Fintype ι] (π : C(Y, X))
@@ -448,15 +448,15 @@ private theorem lerayHirschLocalMap_natural {ι : Type u} [Fintype ι] (π : C(Y
         (relativeSingularCochainsPresheaf R (∅ : Set Y)).map
           (homOfLE (show π ⁻¹' W ⊆ π ⁻¹' V from fun _ hy ↦ h hy)).op := by
   let g : C(W, V) := ⟨fun x ↦ ⟨x.val, h x.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let f : C(π ⁻¹' W, π ⁻¹' V) := ⟨fun y ↦ ⟨y.val, h y.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
-  let j : C(π ⁻¹' V, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+    continuous_subtypeVal.subtype_mk _⟩
+  let j : C(π ⁻¹' V, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hs : (π.restrictPreimage V).comp f = g.comp (π.restrictPreimage W) := rfl
   have hc : (fun i ↦ singularCocyclePullback R f (d i)
       (singularCocyclePullback R j (d i) (c i))) =
     (fun i ↦ singularCocyclePullback R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(π ⁻¹' W, Y)) (d i) (c i)) := by
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(π ⁻¹' W, Y)) (d i) (c i)) := by
     funext i
     exact lerayHirschCocyclePullback_comp R j f (d i) (c i)
   have H := lerayHirschRelativeMap_natural R (π.restrictPreimage V)
@@ -467,13 +467,13 @@ private theorem lerayHirschLocalMap_natural {ι : Type u} [Fintype ι] (π : C(Y
 private theorem lerayHirschLocalMap_restriction {ι : Type u} [Fintype ι] (π : C(Y, X))
     (d : ι → ℕ) (c : ∀ i, singularCocycles R Y (d i)) (V : Set X) :
     lerayHirschSourceMap R d (lerayHirschRelativePullback R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(V, X))) ≫
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(V, X))) ≫
         lerayHirschLocalMap R π d c V =
       lerayHirschRelativeMap R π d c ≫ lerayHirschRelativePullback R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(π ⁻¹' V, Y)) := by
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(π ⁻¹' V, Y)) := by
   exact lerayHirschRelativeMap_natural R π (π.restrictPreimage V)
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(π ⁻¹' V, Y))
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(V, X)) rfl d c
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(π ⁻¹' V, Y))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(V, X)) rfl d c
 
 private def lerayHirschCechMapComponent {ι κ : Type u} [Fintype ι] (π : C(Y, X))
     (U : κ → Set X) (d : ι → ℕ) (c : ∀ i, singularCocycles R Y (d i))
@@ -672,7 +672,7 @@ theorem homologyMap_singularCohomologyLerayHirschMap_bijective_of_openCover
       Function.Bijective (homologyMap
         (singularCohomologyLerayHirschMap R (π.restrictPreimage (singularCechIntersection U a)) d
           (fun i ↦ singularCocyclePullback R
-            (⟨Subtype.val, continuous_subtype_val⟩ : C(π ⁻¹' singularCechIntersection U a, Y))
+            (⟨Subtype.val, continuous_subtypeVal⟩ : C(π ⁻¹' singularCechIntersection U a, Y))
             (d i) (c i))) n)) (n : ℕ) :
     Function.Bijective (homologyMap (singularCohomologyLerayHirschMap R π d c) n) := by
   /- The exact Čech rows first descend the finite comparison to small cochains.

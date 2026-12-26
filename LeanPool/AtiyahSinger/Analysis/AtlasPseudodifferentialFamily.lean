@@ -228,11 +228,11 @@ theorem AtlasPseudodifferentialOperator.contMDiffOn_apply_parameter {m : ℝ}
           ((B.frameLinearEquiv (K.frameIndex j) w.2 hwj).symm (Pi.single a 1)) =
         (B.chart i ((B.chart (K.frameIndex j)).toPartialEquiv.symm (w.2, Pi.single a 1))).2 := by
     change (B.chart i ⟨w.2, cast (congrArg F ((B.chart (K.frameIndex j)).proj_symm_apply' hwj))
-      ((B.chart (K.frameIndex j)).toOpenPartialHomeomorph.symm (w.2, Pi.single a 1)).2⟩).2 = _
+      ((B.chart (K.frameIndex j)).toOpenPartialHomeomorph.symm (w.2, Pi.single a 1)).snd⟩).2 = _
     exact congrArg (fun z : TotalSpace Unit F ↦ (B.chart i z).2)
       (TotalSpace.mk_cast (F := Unit) (E := F)
         ((B.chart (K.frameIndex j)).proj_symm_apply' (x := Pi.single a 1) hwj)
-        ((B.chart (K.frameIndex j)).toOpenPartialHomeomorph.symm (w.2, Pi.single a 1)).2)
+        ((B.chart (K.frameIndex j)).toOpenPartialHomeomorph.symm (w.2, Pi.single a 1)).snd)
   simp only [hcolumn] at hexpand
   change (B.frameLinearEquiv i w.2 hwi) (s.val w.2) =
     (K.cutoff j w.2 : ℂ)⁻¹ • ∑ a : Fin (B.rank (K.frameIndex j)),

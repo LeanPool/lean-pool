@@ -55,7 +55,7 @@ private theorem extend_kill (i : I) (g : MvPolynomial I K) :
     have h : ¬ ∀ j, (m + Finsupp.single i 2 : I →₀ ℕ) j ≤ 1 := by
       intro h
       specialize h i
-      simp only [Finsupp.add_apply, Finsupp.single_eq_same] at h
+      simp only [add_apply, Finsupp.single_eq_same] at h
       omega
     rw [mul_comm, ← monomial_add_single, extend_monomial, val, ite_eq_right h, smul_zero]
 
@@ -65,7 +65,7 @@ private theorem val_succ (i : I) (m : I →₀ ℕ) :
     val w (m + Finsupp.single i 1) = if ∀ k, m k ≤ 1 then
       (if i ∈ m.support then 0 else w (insert i m.support)) else 0 := by
   have h : (∀ k, (m + Finsupp.single i 1 : I →₀ ℕ) k ≤ 1) ↔ (∀ k, m k ≤ 1) ∧ i ∉ m.support := by
-    simp only [Finsupp.add_apply, Finsupp.mem_support_iff, not_not]
+    simp only [add_apply, Finsupp.mem_support_iff, not_not]
     constructor
     · intro h
       refine ⟨fun k ↦ le_trans (Nat.le_add_right ..) (h k), ?_⟩

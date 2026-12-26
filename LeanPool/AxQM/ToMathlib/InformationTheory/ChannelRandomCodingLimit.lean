@@ -94,7 +94,7 @@ theorem tendsto_channelPackingTerm {R I ε : ℝ} (hlt : R * Real.log 2 < I - 3 
         ≤ Real.exp ((n : ℝ) * R * Real.log 2) * Real.exp (-(n : ℝ) * (I - 3 * ε)) :=
           mul_le_mul_of_nonneg_right hMle (Real.exp_pos _).le
       _ = Real.exp (-(n : ℝ) * γ) := by rw [← Real.exp_add]; congr 1; rw [hγ]; ring
-      _ = (Real.exp (-γ)) ^ n := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = (Real.exp (-γ)) ^ n := by rw [← Real.exp_natCast_mul]; congr 1; ring
 
 /-- **The true-atypical term vanishes** (the joint asymptotic equipartition property). For `ε > 0`,
 the complement of the jointly typical mass,

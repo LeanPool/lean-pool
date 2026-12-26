@@ -139,8 +139,8 @@ end Jump
 lemma IsCadlag.inv {E : Type*} [Group E] [TopologicalSpace E] [ContinuousInv E] [Preorder ι]
     {f : ι → E} (hf : IsCadlag f) :
     IsCadlag (f⁻¹) := by
-  refine ⟨fun i ↦ ContinuousWithinAt.inv (hf.1 i), fun i ↦ ?_⟩
-  obtain ⟨l, hl⟩ := hf.2 i
+  refine ⟨fun i ↦ ContinuousWithinAt.inv (hf.isRightContinuous i), fun i ↦ ?_⟩
+  obtain ⟨l, hl⟩ := hf.tendsto_nhdsLT i
   exact ⟨l⁻¹, hl.inv⟩
 
 lemma IsCadlag.norm {κ F : Type*} [TopologicalSpace κ] [NormedAddCommGroup F] [Preorder κ]
@@ -177,9 +177,9 @@ lemma IsCadlag.comp_of_monotone_of_continuous {κ : Type*} [LinearOrder ι] [Ord
 /-- A càdlàg function is locally bounded. -/
 lemma isLocallyBounded_of_isCadlag {E : Type*} [LinearOrder ι] [PseudoMetricSpace E]
     {f : ι → E} (hf : IsCadlag f) (x : ι) : ∃ t ∈ 𝓝 x, IsBounded (f '' t) := by
-  obtain ⟨l, hl⟩ := hf.2 x
+  obtain ⟨l, hl⟩ := hf.tendsto_nhdsLT x
   obtain ⟨U, ⟨⟨A, ⟨hp, ⟨W, hW⟩⟩⟩, hU⟩⟩ := Metric.exists_isBounded_image_of_tendsto hl
-  obtain ⟨V, ⟨⟨B, ⟨hq, ⟨R, hR⟩⟩⟩, hV⟩⟩ := Metric.exists_isBounded_image_of_tendsto (hf.1 x).tendsto
+  obtain ⟨V, ⟨⟨B, ⟨hq, ⟨R, hR⟩⟩⟩, hV⟩⟩ := Metric.exists_isBounded_image_of_tendsto (hf.isRightContinuous x).tendsto
   refine ⟨A ∩ B, inter_mem hp hq, ?_⟩
   apply IsBounded.subset ((hU.union hV).union (isBounded_singleton : Bornology.IsBounded ({f x})))
   rintro _ ⟨y, ⟨hyL, hyR⟩ , rfl⟩

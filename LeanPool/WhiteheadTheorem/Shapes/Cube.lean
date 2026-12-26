@@ -41,9 +41,9 @@ scoped[Topology.Homotopy] notation "∂I^" n => Cube.boundary (Fin n)
 scoped[Topology.Homotopy] notation "⊔I^" n => Cube.boundaryJar n
 
 /-- `boundaryIncl` -/
-def boundaryIncl (n : ℕ) : C(∂I^n, I^ (Fin n)) := ⟨Subtype.val, continuous_subtype_val⟩
+def boundaryIncl (n : ℕ) : C(∂I^n, I^ (Fin n)) := ⟨Subtype.val, continuous_subtypeVal⟩
 /-- `boundaryJarIncl` -/
-def boundaryJarIncl (n : ℕ) : C(⊔I^n, I^ (Fin n)) := ⟨Subtype.val, continuous_subtype_val⟩
+def boundaryJarIncl (n : ℕ) : C(⊔I^n, I^ (Fin n)) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 instance isEmpty_boundary_zero : IsEmpty (∂I^0) :=
   Set.isEmpty_coe_sort.mpr <| Set.subset_empty_iff.mp fun _ ⟨i, _⟩ ↦ isEmptyElim i
@@ -114,7 +114,7 @@ def homeoNeqLast {n : ℕ} : (I^ Fin n) ≃ₜ I^{ j : Fin (n + 1) // j ≠ Fin.
     { toFun i := ⟨i.castSucc, by
         simp_all ⟩
       invFun i := ⟨i, by
-        have := i.2
+        have := i.property
         simp only [ne_eq] at this
         exact Fin.lt_last_iff_ne_last.mpr this ⟩
       left_inv i := by simp only [Fin.val_castSucc, Fin.eta]
@@ -335,7 +335,7 @@ def inclToBoundaryJarSides {n : ℕ} : C((∂I^n) × I, ⊔I^(n+1)) where
 the $(n+1)$-dimensional cube. -/
 def inclToSides {n : ℕ} : C((∂I^n) × I, I^ Fin (n + 1)) where
   toFun := Subtype.val ∘ inclToBoundaryJarSides
-  continuous_toFun := Continuous.subtype_val inclToBoundaryJarSides.continuous
+  continuous_toFun := Continuous.subtypeVal inclToBoundaryJarSides.continuous
 
 end Cube
 
@@ -366,7 +366,7 @@ def cubeBoundaryIncl (n : ℕ) : cubeBoundary.{u} n ⟶ cube.{u} n :=
   ofHom
     { toFun := fun ⟨⟨p, _⟩⟩ ↦ ⟨p⟩
       continuous_toFun :=
-        continuous_uliftUp.comp <| continuous_subtype_val.comp continuous_induced_dom }
+        continuous_uliftUp.comp <| continuous_subtypeVal.comp continuous_induced_dom }
 
 /-- `cubeBoundaryJarInclToBoundary` -/
 def cubeBoundaryJarInclToBoundary (n : ℕ) : cubeBoundaryJar.{u} n ⟶ cubeBoundary.{u} n :=

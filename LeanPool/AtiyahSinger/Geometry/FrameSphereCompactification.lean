@@ -363,15 +363,10 @@ theorem exists_frameSphereHomeomorph :
   let U (b : B) := (t b).baseSet
   let T (b : B) := associatedSphereTrivialization S b
   let q := associatedBundleProjection (F := OrthogonalSphere r) S.toIsPrincipalBundle
-  have hbase (b : B) : (T b).baseSet = U b :=
-    (exists_associatedBundleTrivialization S.toIsPrincipalBundle
-      (t b) (S.equivariant b)).choose_spec.1
-  have hinverse (b x : B) (y : OrthogonalSphere r) (hx : x ∈ U b) :
-      (T b).toOpenPartialHomeomorph.symm (x, y) =
-        associatedBundleMk G P (OrthogonalSphere r)
-          ((t b).toOpenPartialHomeomorph.symm (x, 1)) y :=
-    (exists_associatedBundleTrivialization S.toIsPrincipalBundle
-      (t b) (S.equivariant b)).choose_spec.2.2 x y hx
+  have hspec (b : B) :=
+    (exists_associatedBundleTrivialization (F := OrthogonalSphere r) S.toIsPrincipalBundle
+      (t b) (S.equivariant b)).choose_spec
+  have hbase (b : B) : (T b).baseSet = U b := (hspec b).1
   -- The local frame is the unit section of the already specified principal atlas.
   -- Outside its domain the atlas at x only supplies a harmless total extension.
   let p (b x : B) : P := if x ∈ U b then
@@ -413,7 +408,8 @@ theorem exists_frameSphereHomeomorph :
   have he_local (b x : B) (y : OrthogonalSphere r) (hx : x ∈ U b) :
       (e ((T b).toOpenPartialHomeomorph.symm (x, y))).val =
         ((⟨x, s b x y.val.fst⟩ : TotalSpace Rr V), y.val.snd) := by
-    rw [hinverse b x y hx, hsection b x hx]
+    rw [show (T b).toOpenPartialHomeomorph.symm (x, y) = _ from (hspec b).2.2 x y hx,
+      hsection b x hx]
     exact he₀ ⟨x, s b x⟩ y
   have he_chart (b : B) (z : Z) (hz : z ∈ (T b).source) :
       (e z).val =
@@ -482,8 +478,7 @@ theorem exists_frameSphereHomeomorph :
     dsimp [back]
     rw [LinearIsometryEquiv.symm_apply_apply]
     rfl
-  have hcontinuous : Continuous e := by
-    exact he_smooth.continuous.subtype_mk _
+  have hcontinuous : Continuous e := he_smooth.continuous.subtype_mk _
   have hinvcontinuous : Continuous e.symm := by
     rw [continuous_iff_continuousAt]
     intro v
@@ -502,15 +497,15 @@ theorem exists_frameSphereHomeomorph :
     have hvD : v.val ∈ D b := S.mem_baseSet b
     have hbackAt := (hback_smooth b).contMDiffAt ((hopenD b).mem_nhds hvD)
     have hg : ContinuousAt g v := by
-      exact (hproj.continuous.continuousAt.comp continuous_subtype_val.continuousAt).prodMk
+      exact (hproj.continuous.continuousAt.comp continuous_subtypeVal.continuousAt).prodMk
         (tendsto_subtype_rng.mpr
-          (hbackAt.continuousAt.comp continuous_subtype_val.continuousAt).snd)
+          (hbackAt.continuousAt.comp continuous_subtypeVal.continuousAt).snd)
     have hgv : g v ∈ (T b).target := (T b).mem_target.mpr
       ((hbase b).symm ▸ S.mem_baseSet b)
     have h := ((T b).toOpenPartialHomeomorph.continuousOn_symm.continuousAt
       ((T b).open_target.mem_nhds hgv)).comp hg
     apply h.congr_of_eventuallyEq
-    filter_upwards [((hproj.continuous.comp continuous_subtype_val).isOpen_preimage _
+    filter_upwards [((hproj.continuous.comp continuous_subtypeVal).isOpen_preimage _
       (t b).open_baseSet).mem_nhds hvD] with w hw
     apply e.injective
     change e (e.symm w) = e ((T b).toOpenPartialHomeomorph.symm (g w))
@@ -523,8 +518,7 @@ theorem exists_frameSphereHomeomorph :
     simpa only [LinearIsometryEquiv.apply_symm_apply] using hformula.symm
   let homeo : Z ≃ₜ SphereCompactification r V :=
     { e with continuous_toFun := hcontinuous, continuous_invFun := hinvcontinuous }
-  have hsmooth : ContMDiff Q K ∞ (fun z : Z ↦ (homeo z).val) := by
-    exact he_smooth
+  have hsmooth : ContMDiff Q K ∞ (fun z : Z ↦ (homeo z).val) := he_smooth
   have hderiv (z : Z) :
       Function.Injective (mfderiv Q K (fun z : Z ↦ (homeo z).val) z) := by
     let b := q z

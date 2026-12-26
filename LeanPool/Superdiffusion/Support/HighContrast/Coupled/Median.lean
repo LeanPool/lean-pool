@@ -133,7 +133,7 @@ theorem exists_two_function_median [IsFiniteMeasure μ]
   rcases eq_or_ne (μ Set.univ) 0 with hzero | hpos0
   · have hz : ∀ s : Set α, μ s = 0 := fun s => measure_mono_null (Set.subset_univ s) hzero
     exact ⟨0, by simp [hz], by simp [hz]⟩
-  have hpos : 0 < μ Set.univ := zero_lt_iff.mpr hpos0
+  have hpos : 0 < μ Set.univ := pos_iff_ne_zero.mpr hpos0
   -- The lower-mass control: whenever the upper mass at `t` reaches the total mass,
   -- the lower mass at `t` stays below it.
   have hLowerMass : ∀ t : ℝ,

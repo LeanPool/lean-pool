@@ -100,7 +100,7 @@ theorem inverseTime_le_iff (t r : ℝ≥0) (x : Ω) :
 theorem inverseTime_le_div (t : ℝ≥0) (x : Ω) :
     (inverseTime φ ρ hm hρ t x : ℝ) ≤ (t : ℝ) / m := by
   let a : ℝ := (inverseTime φ ρ hm hρ t x : ℝ)
-  have ha : 0 ≤ a := (inverseTime φ ρ hm hρ t x).2
+  have ha : 0 ≤ a := (inverseTime φ ρ hm hρ t x).val_nonneg
   have hc : Continuous fun s : ℝ => ρ (φ s.toNNReal x) :=
     ρ.continuous.comp (φ.continuous continuous_real_toNNReal continuous_const)
   have H :=

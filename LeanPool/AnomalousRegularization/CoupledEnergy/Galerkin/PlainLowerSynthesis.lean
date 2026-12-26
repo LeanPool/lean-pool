@@ -92,7 +92,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 variable (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
   (v : Vec 2 → Vec 2) (hv : Continuous v)
   (A : ∀ i i', (d : admissibleOrders K D i i') → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, Continuous (A i i' d))
 
@@ -141,13 +141,13 @@ theorem coupledPlainRawTensor_continuous (N : ℕ) (c : CoupledPlainCoefficients
 theorem plainSpatialTest_pieces_integrable (N D : ℕ) (K : ι → ℕ)
     (v : Vec 2 → Vec 2) (hv : Continuous v)
     (A : ∀ i i', (d : admissibleOrders K D i i') → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, Continuous (A i i' d)) (c z : CoupledPlainCoefficients (h := h) N) :
     (∀ i k, Integrable (fun x => inner ℝ (coupledPlainRawJet N c i 1 (fun _ => k) x)
       (coupledPlainRawJet N z i 1 (fun _ => k) x)) (volume.restrict AVenhance.unitCube)) ∧
     (∀ i k, Integrable (fun x => v x k * inner ℝ (coupledPlainRawJet N c i 1 (fun _ => k) x)
       (coupledPlainRawJet N z i 0 Fin.elim0 x)) (volume.restrict AVenhance.unitCube)) ∧
-    (∀ i i' d k, Integrable (fun x => inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.1 - 1)
+    (∀ i i' d k, Integrable (fun x => inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.val - 1)
       x) k)
       (coupledPlainRawJet N z i 1 (fun _ => k) x)) (volume.restrict AVenhance.unitCube)) := by
   have hc : ∀ i m w, Continuous (coupledPlainRawJet N c i m w) :=
@@ -172,7 +172,7 @@ integrals. -/
 theorem plainSpatialTest_integral_split (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : Vec 2 → Vec 2) (hv : Continuous v)
     (A : ∀ i i', (d : admissibleOrders K D i i') → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, Continuous (A i i' d)) (c z : CoupledPlainCoefficients (h := h) N) :
     (∫ x in AVenhance.unitCube, plainSpatialTestIntegrand N D ν K v A c z x) =
       -ν * (∑ i, ∫ x in AVenhance.unitCube, ∑ k : Fin 2,
@@ -182,7 +182,7 @@ theorem plainSpatialTest_integral_split (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
         inner ℝ (coupledPlainRawJet N c i 1 (fun _ => k) x)
           (coupledPlainRawJet N z i 0 Fin.elim0 x)) -
       (∑ i, ∑ i', ∑ d : admissibleOrders K D i i', ∫ x in AVenhance.unitCube, ∑ k : Fin 2,
-        inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.1 - 1) x) k)
+        inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.val - 1) x) k)
           (coupledPlainRawJet N z i 1 (fun _ => k) x)) := by
   obtain ⟨hd, hvv, haa⟩ := plainSpatialTest_pieces_integrable N D K v hv A hA c z
   have hds (i : ι) := integrable_finsetSum Finset.univ (fun k _ => hd i k)

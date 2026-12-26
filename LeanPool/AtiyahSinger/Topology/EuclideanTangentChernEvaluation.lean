@@ -317,6 +317,27 @@ private theorem rational_signed_product (N : ℕ) (k : ℚ) :
   rw [mul_left_comm, ← pow_add, ← two_mul, pow_mul]
   norm_num
 
+private theorem euclideanTangent_chartAt (N : ℕ)
+    (z₀ z : TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) (EuclideanSpace ℝ (Fin N))) :
+    letI := tangentBundleEuclideanChartedSpace (n := N) (M := EuclideanSpace ℝ (Fin N))
+    let t := chartAt (EuclideanSpace ℝ (Fin (2 * N))) z₀
+    z ∈ t.source ∧ t z = tangentModelCoordinateEquiv N
+      (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) z) := by
+  let cT := tangentBundleEuclideanChartedSpace (n := N) (M := EuclideanSpace ℝ (Fin N))
+  let t := chartAt (EuclideanSpace ℝ (Fin (2 * N))) z₀
+  change z ∈ t.source ∧ t z = _
+  constructor
+  · dsimp only [t, cT, chartAt, tangentBundleEuclideanChartedSpace, linearModelChartedSpace,
+      ChartedSpace.comp, OpenPartialHomeomorph.singletonChartedSpace]
+    change z ∈ (chartAt (ModelProd (EuclideanSpace ℝ (Fin N))
+      (EuclideanSpace ℝ (Fin N))) z₀).toPartialEquiv.source ∧ _
+    rw [tangentBundle_model_space_chartAt]
+    trivial
+  · change tangentModelCoordinateEquiv N
+      (chartAt (ModelProd (EuclideanSpace ℝ (Fin N)) (EuclideanSpace ℝ (Fin N))) z₀ z) = _
+    rw [tangentBundle_model_space_coe_chartAt]
+    rfl
+
 -- Retain the original one-point and native Thom transports.
 
 -- Human-verified.
@@ -438,19 +459,7 @@ theorem euclideanTangentKZeroEquivInt_eq_chern_evaluation (N : ℕ)
   let w₀ : TotalSpace R F := ⟨PUnit.unit, 0⟩
   let z₀ := G w₀
   let t := chartAt R z₀
-  have hcharts (z : TM) : z ∈ t.source ∧ t z = tangentModelCoordinateEquiv N
-      (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) z) := by
-    constructor
-    · dsimp only [t, cT, chartAt, tangentBundleEuclideanChartedSpace, linearModelChartedSpace,
-        ChartedSpace.comp, OpenPartialHomeomorph.singletonChartedSpace]
-      change z ∈ (chartAt (ModelProd (EuclideanSpace ℝ (Fin N))
-        (EuclideanSpace ℝ (Fin N))) z₀).toPartialEquiv.source ∧ _
-      rw [tangentBundle_model_space_chartAt]
-      trivial
-    · change tangentModelCoordinateEquiv N
-        (chartAt (ModelProd (EuclideanSpace ℝ (Fin N)) (EuclideanSpace ℝ (Fin N))) z₀ z) = _
-      rw [tangentBundle_model_space_coe_chartAt]
-      rfl
+  have hcharts := euclideanTangent_chartAt N z₀
   have hchartG (v : V) : t (G (⟨PUnit.unit, v⟩ : TotalSpace R F)) = L₀.symm v := by
     rw [(hcharts _).2, ← euclideanTangent_realification_coordinates N]
     change (realSpinorCoordinateIsometry N).symm

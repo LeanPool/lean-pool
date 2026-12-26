@@ -141,7 +141,7 @@ private theorem rank_submatrixOn
     (S : Finset ι) (T : Finset κ) :
     (submatrixOn M S T).rank
       = Module.finrank K (Submodule.map (restrictTo T) (rowsOn M S)) := by
-  rw [Matrix.rank_eq_finrank_span_row, span_rows_submatrixOn]
+  rw [Matrix.finrank_span_range_row, span_rows_submatrixOn]
 
 private theorem card_le_of_independent_in_span
     [Field K] {ι : Type*} {κ : Type*} (M : ι → κ → K)
@@ -170,7 +170,7 @@ private theorem card_le_of_independent_in_span
   obtain ⟨T, hT⟩ := exists_finset_separating U
   have hinj : Function.Injective (restrictTo T ∘ₗ U.subtype) := by
     intro x y hxy
-    refine Subtype.ext (sub_eq_zero.1 (hT _ (U.sub_mem x.2 y.2) fun j hj => ?_))
+    refine Subtype.ext (sub_eq_zero.1 (hT _ (U.sub_mem x.property y.property) fun j hj => ?_))
     have hj' := congrFun hxy ⟨j, hj⟩
     simpa [restrictTo, sub_eq_zero] using hj'
   have hrange : LinearMap.range (restrictTo T ∘ₗ U.subtype)
@@ -211,7 +211,7 @@ theorem rank_span_rows_le_iff [Field K] {ι : Type*} {κ : Type*} (M : ι → κ
     have hcard := card_le_of_independent_in_span M h
       (fun i : ↥s => ((i : ↥(Submodule.span K (Set.range M))) : κ → K))
       (by exact hs.map' _ (Submodule.ker_subtype _))
-      (fun i => (i : ↥(Submodule.span K (Set.range M))).2)
+      (fun i => (i : ↥(Submodule.span K (Set.range M))).property)
     rwa [Fintype.card_coe] at hcard
 
 /-- The range of `Finsupp.lift` at `M` is the span of the rows of

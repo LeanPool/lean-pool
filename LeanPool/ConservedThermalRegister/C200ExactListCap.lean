@@ -108,10 +108,10 @@ theorem exactCap_eq_printed (a b L : ℕ) (hb : 0 < b) :
   have b0 : (b : ℝ) ≠ 0 := by exact_mod_cast hb.ne'
   have yP : y ^ b = (2 : ℝ) ^ (a * L) := by
     dsimp only [y]
-    rw [←Real.exp_nat_mul]
+    rw [←Real.exp_natCast_mul]
     rw [show (b : ℝ) * (L * ((a : ℝ) / b * Real.log 2)) = ((a * L : ℕ) : ℝ) * Real.log 2 by
       push_cast; field_simp]
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num : 0 < (2 : ℝ))]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : 0 < (2 : ℝ))]
   obtain ⟨ap, _, al, au⟩ := exactCap_bracket a b L hb
   symm
   apply (Nat.ceil_eq_iff ap.ne').mpr

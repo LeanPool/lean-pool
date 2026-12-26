@@ -26,7 +26,7 @@ theorem continuous_closedWindowNNReal (T : ℝ≥0) : Continuous (closedWindowNN
     apply Subtype.ext
     exact (Real.coe_toNNReal _ r.property.1).symm
   rw [eq]
-  exact continuous_real_toNNReal.comp continuous_subtype_val
+  exact continuous_real_toNNReal.comp continuous_subtypeVal
 
 /-- Uniform physical reading from zero through T with the endpoint repeated
 after the final cell. -/
@@ -227,8 +227,8 @@ theorem native_martingale_uniform_L2_integral [mΩ : MeasurableSpace Ω] {P : Me
     simpa only [mesh, Function.comp_def, zero_add] using (h.comp p1).add (h.comp p2)
   have small :=
     native_original_coefficient_refinement_energy P (atTop : Filter (ℕ × ℕ)) X coeff Xm
-      (fun i => (measurable_pi_apply i).comp measurable_subtype_coe) Xc
-      (fun i => (continuous_apply i).comp continuous_subtype_val) C (T : ℝ) hC T.coe_nonneg
+      (fun i => (measurable_pi_apply i).comp measurable_subtypeVal) Xc
+      (fun i => (continuous_apply i).comp continuous_subtypeVal) C (T : ℝ) hC T.coe_nonneg
       (fun x i => x.property i) N w left right mesh wn wt md mesh0
   have pair0 : Tendsto (fun p : ℕ × ℕ => ∫ ω, (U p.1 ω - U p.2 ω) ^ 2 ∂P) atTop (𝓝 0) := by
     apply

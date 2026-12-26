@@ -52,7 +52,7 @@ theorem temporal_compact {b CH R t0 : ℝ} {x0 : X} (hb : 1 ≤ b) (hCH : 1 ≤ 
   let o : K := ⟨x0,mem_closedBall_self (by linarith : 0 ≤ 2*R)⟩
   let F : ℝ × K → ℝ × X := fun z => (z.1,z.2.val)
   have m : MapsTo F (cyl t0 o R) (cyl t0 x0 R) := fun _ hz => hz
-  have c : Continuous F := continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
+  have c : Continuous F := continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)
   have z : q.2 ∈ K := mem_closedBall.mpr
     ((mem_closedBall.mp hq.2).trans (by linarith))
   refine temporal (X:=K) (x0:=o) (t0:=t0) (u:=fun s y => u s y.val)

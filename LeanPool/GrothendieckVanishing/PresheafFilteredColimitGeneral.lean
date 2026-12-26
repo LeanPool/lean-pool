@@ -223,51 +223,51 @@ theorem filtered_colimit_exists_compatible_representatives
     (hcompat : Presheaf.IsCompatible c.pt U sf)
     {t : Finset ι} :
     ∃ (j₁ : J')
-      (x'' : ∀ k : ↥t, ToType ((P.obj j₁).obj (op (U k.1)))),
-      Presheaf.IsCompatible (P.obj j₁) (fun k : ↥t ↦ U k.1) x'' ∧
-      (∀ k : ↥t, ConcreteCategory.hom ((c.ι.app j₁).app (op (U k.1))) (x'' k) = sf k.1) := by
+      (x'' : ∀ k : ↥t, ToType ((P.obj j₁).obj (op (U k.val)))),
+      Presheaf.IsCompatible (P.obj j₁) (fun k : ↥t ↦ U k.val) x'' ∧
+      (∀ k : ↥t, ConcreteCategory.hom ((c.ι.app j₁).app (op (U k.val))) (x'' k) = sf k.val) := by
   classical
   let ev V := (CategoryTheory.evaluation (Opens X)ᵒᵖ AddCommGrpCat.{u}).obj (op V)
   have hcV : ∀ V, IsColimit ((ev V).mapCocone c) := fun V ↦ isColimitOfPreserves (ev V) hc
   choose j_all x_all hx_all using
-    fun k : ↥t ↦ Concrete.isColimit_exists_rep _ (hcV (U k.1)) (sf k.1)
+    fun k : ↥t ↦ Concrete.isColimit_exists_rep _ (hcV (U k.val)) (sf k.val)
   obtain ⟨j₀, hj₀⟩ := IsFiltered.sup_objs_exists (Finset.univ.image j_all)
   let g₀ (k : ↥t) := (hj₀ (Finset.mem_image_of_mem j_all (Finset.mem_univ k))).some
-  let x' (k : ↥t) := ConcreteCategory.hom ((P.map (g₀ k)).app (op (U k.1))) (x_all k)
+  let x' (k : ↥t) := ConcreteCategory.hom ((P.map (g₀ k)).app (op (U k.val))) (x_all k)
   have hx' (k : ↥t) :
-      ConcreteCategory.hom ((c.ι.app j₀).app (op (U k.1))) (x' k) = sf k.1 := by
-    change ConcreteCategory.hom (((P.map (g₀ k)).app (op (U k.1))) ≫
-      (c.ι.app j₀).app (op (U k.1))) (x_all k) = sf k.1
-    rw [show (P.map (g₀ k)).app (op (U k.1)) ≫
-        (c.ι.app j₀).app (op (U k.1)) =
-        (c.ι.app (j_all k)).app (op (U k.1)) from
-      congrArg (fun η ↦ η.app (op (U k.1))) (c.w (g₀ k))]
+      ConcreteCategory.hom ((c.ι.app j₀).app (op (U k.val))) (x' k) = sf k.val := by
+    change ConcreteCategory.hom (((P.map (g₀ k)).app (op (U k.val))) ≫
+      (c.ι.app j₀).app (op (U k.val))) (x_all k) = sf k.val
+    rw [show (P.map (g₀ k)).app (op (U k.val)) ≫
+        (c.ι.app j₀).app (op (U k.val)) =
+        (c.ι.app (j_all k)).app (op (U k.val)) from
+      congrArg (fun η ↦ η.app (op (U k.val))) (c.w (g₀ k))]
     exact hx_all k
   let compatAfter (j : J') (g : j₀ ⟶ j) (p : ↥t × ↥t) : Prop :=
-    ConcreteCategory.hom ((P.obj j).map (Opens.infLELeft (U p.1.1) (U p.2.1)).op)
-      (ConcreteCategory.hom ((P.map g).app (op (U p.1.1))) (x' p.1)) =
-    ConcreteCategory.hom ((P.obj j).map (Opens.infLERight (U p.1.1) (U p.2.1)).op)
-      (ConcreteCategory.hom ((P.map g).app (op (U p.2.1))) (x' p.2))
+    ConcreteCategory.hom ((P.obj j).map (Opens.infLELeft (U p.1.val) (U p.2.val)).op)
+      (ConcreteCategory.hom ((P.map g).app (op (U p.1.val))) (x' p.1)) =
+    ConcreteCategory.hom ((P.obj j).map (Opens.infLERight (U p.1.val) (U p.2.val)).op)
+      (ConcreteCategory.hom ((P.map g).app (op (U p.2.val))) (x' p.2))
   obtain ⟨j₁, g₁, hg₁⟩ : ∃ (j₁ : J') (g₁ : j₀ ⟶ j₁),
       ∀ p : ↥t × ↥t, compatAfter j₁ g₁ p := by
     choose j_pair f_pair hf_pair using fun p : ↥t × ↥t ↦ show ∃ j' f, compatAfter j' f p from by
       rcases p with ⟨k, l⟩
-      let Wkl : Opens X := U k.1 ⊓ U l.1
+      let Wkl : Opens X := U k.val ⊓ U l.val
       let left0 : ToType ((P.obj j₀).obj (op Wkl)) :=
-        ConcreteCategory.hom ((P.obj j₀).map (Opens.infLELeft (U k.1) (U l.1)).op) (x' k)
+        ConcreteCategory.hom ((P.obj j₀).map (Opens.infLELeft (U k.val) (U l.val)).op) (x' k)
       let right0 : ToType ((P.obj j₀).obj (op Wkl)) :=
-        ConcreteCategory.hom ((P.obj j₀).map (Opens.infLERight (U k.1) (U l.1)).op) (x' l)
+        ConcreteCategory.hom ((P.obj j₀).map (Opens.infLERight (U k.val) (U l.val)).op) (x' l)
       have hbase : ConcreteCategory.hom ((c.ι.app j₀).app (op Wkl)) left0 =
           ConcreteCategory.hom ((c.ι.app j₀).app (op Wkl)) right0 := by
         dsimp [left0, right0, Wkl]
-        change ConcreteCategory.hom ((c.ι.app j₀).app (op (U k.1 ⊓ U l.1))) _ =
-          ConcreteCategory.hom ((c.ι.app j₀).app (op (U k.1 ⊓ U l.1))) _
+        change ConcreteCategory.hom ((c.ι.app j₀).app (op (U k.val ⊓ U l.val))) _ =
+          ConcreteCategory.hom ((c.ι.app j₀).app (op (U k.val ⊓ U l.val))) _
         rw [NatTrans.naturality_apply (c.ι.app j₀)
-              (Opens.infLELeft (U k.1) (U l.1)).op (x' k),
+              (Opens.infLELeft (U k.val) (U l.val)).op (x' k),
             NatTrans.naturality_apply (c.ι.app j₀)
-              (Opens.infLERight (U k.1) (U l.1)).op (x' l),
+              (Opens.infLERight (U k.val) (U l.val)).op (x' l),
             hx' k, hx' l]
-        exact hcompat k.1 l.1
+        exact hcompat k.val l.val
       obtain ⟨j', f, hf⟩ := ((Types.FilteredColimit.isColimit_eq_iff'
         (isColimitOfPreserves (CategoryTheory.forget AddCommGrpCat) (hcV Wkl)))
         left0 right0).mp hbase
@@ -280,12 +280,12 @@ theorem filtered_colimit_exists_compatible_representatives
             ConcreteCategory.hom (((P ⋙ ev Wkl) ⋙ forget AddCommGrpCat).map f) right0
         simpa only [left0, right0, Wkl] using hf
       have hleft : ConcreteCategory.hom ((P.map f).app (op Wkl)) left0 =
-          ConcreteCategory.hom ((P.obj j').map (Opens.infLELeft (U k.1) (U l.1)).op)
-            (ConcreteCategory.hom ((P.map f).app (op (U k.1))) (x' k)) := by
+          ConcreteCategory.hom ((P.obj j').map (Opens.infLELeft (U k.val) (U l.val)).op)
+            (ConcreteCategory.hom ((P.map f).app (op (U k.val))) (x' k)) := by
         simp [left0, Wkl]
       have hright : ConcreteCategory.hom ((P.map f).app (op Wkl)) right0 =
-          ConcreteCategory.hom ((P.obj j').map (Opens.infLERight (U k.1) (U l.1)).op)
-            (ConcreteCategory.hom ((P.map f).app (op (U l.1))) (x' l)) := by
+          ConcreteCategory.hom ((P.obj j').map (Opens.infLERight (U k.val) (U l.val)).op)
+            (ConcreteCategory.hom ((P.map f).app (op (U l.val))) (x' l)) := by
         simp [right0, Wkl]
       exact hleft.symm.trans (hf0.trans hright)
     obtain ⟨j₁, T, hT⟩ := IsFiltered.sup_exists ({j₀} ∪ Finset.univ.image j_pair) <|
@@ -293,15 +293,15 @@ theorem filtered_colimit_exists_compatible_representatives
     refine ⟨j₁, T (by simp), fun p ↦ ?_⟩
     rw [← hT (by simp) (by simp) (Finset.mem_image_of_mem _ (Finset.mem_univ p))]
     exact transition_preserves_compat P (f_pair p) (T (by simp)) _ _ (hf_pair p)
-  exact ⟨j₁, fun k ↦ ConcreteCategory.hom ((P.map g₁).app (op (U k.1))) (x' k), fun k l ↦ by
+  exact ⟨j₁, fun k ↦ ConcreteCategory.hom ((P.map g₁).app (op (U k.val))) (x' k), fun k l ↦ by
     simpa [compatAfter] using hg₁ (k, l),
     fun k ↦ by
       change ConcreteCategory.hom
-        ((P.map g₁).app (op (U k.1)) ≫ (c.ι.app j₁).app (op (U k.1)))
-        (x' k) = sf k.1
-      rw [show (P.map g₁).app (op (U k.1)) ≫ (c.ι.app j₁).app (op (U k.1)) =
-          (c.ι.app j₀).app (op (U k.1)) from
-        congrArg (fun η ↦ η.app (op (U k.1))) (c.w g₁)]
+        ((P.map g₁).app (op (U k.val)) ≫ (c.ι.app j₁).app (op (U k.val)))
+        (x' k) = sf k.val
+      rw [show (P.map g₁).app (op (U k.val)) ≫ (c.ι.app j₁).app (op (U k.val)) =
+          (c.ι.app j₀).app (op (U k.val)) from
+        congrArg (fun η ↦ η.app (op (U k.val))) (c.w g₁)]
       exact hx' k⟩
 
 /-- A compatible family on a finite subcover, represented at a single filtered index,
@@ -316,18 +316,18 @@ theorem colimit_exists_gluing_of_compatible_finite_subcover
     (sf : ∀ i, ToType (c.pt.obj (op (U i))))
     {t : Finset ι} (hsup_le : iSup U ≤ ⨆ k ∈ t, U k)
     (j₁ : J')
-    (x'' : ∀ k : ↥t, ToType ((P.obj j₁).obj (op (U k.1))))
-    (hx''_compat : Presheaf.IsCompatible (P.obj j₁) (fun k : ↥t ↦ U k.1) x'')
+    (x'' : ∀ k : ↥t, ToType ((P.obj j₁).obj (op (U k.val))))
+    (hx''_compat : Presheaf.IsCompatible (P.obj j₁) (fun k : ↥t ↦ U k.val) x'')
     (hx'' : ∀ k : ↥t,
-      ConcreteCategory.hom ((c.ι.app j₁).app (op (U k.1))) (x'' k) = sf k.1) :
+      ConcreteCategory.hom ((c.ι.app j₁).app (op (U k.val))) (x'' k) = sf k.val) :
     ∃ s : ToType (c.pt.obj (op (iSup U))),
       ∀ k, k ∈ t → c.pt.map (Opens.leSupr U k).op s = sf k := by
-  let W : ↥t → Opens X := fun k ↦ U k.1
+  let W : ↥t → Opens X := fun k ↦ U k.val
   have hcov_W : iSup W = iSup U := by
     apply le_antisymm
     · refine iSup_le ?_
       intro k
-      exact le_iSup U k.1
+      exact le_iSup U k.val
     · rw [show iSup W = ⨆ k ∈ t, U k from iSup_subtype (p := (· ∈ t))]
       exact hsup_le
   obtain ⟨sW, hsW, _⟩ := (hP j₁).isSheafUniqueGluing W x''
@@ -381,7 +381,7 @@ theorem colimit_restrict_eq_of_eq_on_finite_subcover
     ?_
     (c.pt.map (Opens.leSupr U i).op s - sf i)
     ?_
-  · rw [IsConcreteLE.le_iff]
+  · rw [IsMemLE.le_iff_mem_imp_mem]
     intro x hx
     obtain ⟨k, hk⟩ := Opens.mem_iSup.mp (hsup_le (le_iSup U i hx))
     obtain ⟨hkt, hxk⟩ := Opens.mem_iSup.mp hk

@@ -38,7 +38,7 @@ open scoped BigOperators
 open scoped Function
 
 /-- The `n`-th prime is prime, as an instance. -/
-local instance fact_prime_of_primes (p : Nat.Primes) : Fact (Nat.Prime (p : ℕ)) := ⟨p.2⟩
+local instance fact_prime_of_primes (p : Nat.Primes) : Fact (Nat.Prime (p : ℕ)) := ⟨p.property⟩
 
 /-- The finite embedding of `ℚ` into the product of the completions of `ℚ` at a finite set of
 places (which includes `ℝ`). -/
@@ -103,14 +103,14 @@ lemma exists_int_modEq {ι : Type*} (π : ι → Nat.Primes)
     ∃ r : ℤ, ∀ i ∈ t, r ≡ a i [ZMOD ((π i : ℕ) : ℤ) ^ (k i)] := by
   classical
   set s : ι → ℕ := fun i ↦ (π i : ℕ) ^ k i with hs
-  have hs0 : ∀ i ∈ t, s i ≠ 0 := fun i _ ↦ pow_ne_zero _ (π i).2.ne_zero
+  have hs0 : ∀ i ∈ t, s i ≠ 0 := fun i _ ↦ pow_ne_zero _ (π i).property.ne_zero
   have hpp : Set.Pairwise (↑t : Set ι) (Nat.Coprime on s) := by
     intro i _ j _ hij
     have hne : (π i : ℕ) ≠ (π j : ℕ) := fun h ↦ hij (hπ (Subtype.ext h))
     have hcop : Nat.Coprime (π i : ℕ) (π j : ℕ) :=
-      (Nat.Prime.coprime_iff_not_dvd (π i).2).mpr fun hd ↦ by
-        rcases (Nat.dvd_prime (π j).2).mp hd with h1 | h2
-        · exact (π i).2.ne_one h1
+      (Nat.Prime.coprime_iff_not_dvd (π i).property).mpr fun hd ↦ by
+        rcases (Nat.dvd_prime (π j).property).mp hd with h1 | h2
+        · exact (π i).property.ne_one h1
         · exact hne h2
     exact hcop.pow (k i) (k j)
   let a' : ι → ℕ := fun i ↦ (a i % ((s i : ℕ) : ℤ)).toNat
@@ -193,7 +193,7 @@ theorem approximation' {S : Finset Nat.Primes} {ε : ℝ} (hε : ε > 0)
   have hδ2 : 0 < δ / 2 := half_pos hδpos
   -- Rational approximations at the `p`-adic places.
   have hc_exists : ∀ p : S, ∃ c : ℚ, ‖y.2 p - (c : ℚ_[p])‖ < δ / 2 :=
-    fun p ↦ Padic.rat_dense p.1.1 (y.2 p) hδ2
+    fun p ↦ Padic.rat_dense p.val.val (y.2 p) hδ2
   choose c hc using hc_exists
   -- A common denominator for those approximations.
   set D : ℕ := ∏ p : S, (c p).den with hDdef
@@ -227,22 +227,22 @@ theorem approximation' {S : Finset Nat.Primes} {ε : ℝ} (hε : ε > 0)
       rw [show ((2 : ℝ)⁻¹) ^ m = (2 : ℝ) ^ (-(m : ℤ)) by
         rw [inv_pow, ← zpow_natCast, ← zpow_neg]] at hm
       exact hm⟩
-  set K : S → ℕ := fun p ↦ m + padicValNat p.1.1 D with hKdef
-  set N : ℕ := ∏ p : S, p.1.1 ^ K p with hNdef
+  set K : S → ℕ := fun p ↦ m + padicValNat p.val.val D with hKdef
+  set N : ℕ := ∏ p : S, p.val.val ^ K p with hNdef
   have hNpos : 0 < N := by
     rw [hNdef]
-    exact Finset.prod_pos fun p _ ↦ pow_pos p.1.2.pos _
+    exact Finset.prod_pos fun p _ ↦ pow_pos p.val.property.pos _
   have hNne : N ≠ 0 := hNpos.ne'
   -- Chinese remainder.
-  obtain ⟨r, hr⟩ := exists_int_modEq (fun p : S ↦ p.1) Subtype.val_injective
+  obtain ⟨r, hr⟩ := exists_int_modEq (fun p : S ↦ p.val) Subtype.val_injective
     (Finset.univ : Finset S) K n
   -- A prime `L` outside the finite set.
-  set Q : ℕ := ∏ p : S, p.1.1 with hQdef
+  set Q : ℕ := ∏ p : S, p.val.val with hQdef
   obtain ⟨L, hLge, hLprime⟩ := Nat.exists_infinite_primes (1 + Q)
-  have hpQ : ∀ p : S, p.1.1 ≤ Q := fun p ↦ by
+  have hpQ : ∀ p : S, p.val.val ≤ Q := fun p ↦ by
     rw [hQdef]
-    exact Finset.single_le_prod (fun q _ ↦ (q.1.2.one_lt).le) (Finset.mem_univ p)
-  have hLne : ∀ p : S, p.1.1 ≠ L := by
+    exact Finset.single_le_prod (fun q _ ↦ (q.val.property.one_lt).le) (Finset.mem_univ p)
+  have hLne : ∀ p : S, p.val.val ≠ L := by
     intro p hp
     have := hpQ p
     omega
@@ -280,43 +280,43 @@ theorem approximation' {S : Finset Nat.Primes} {ε : ℝ} (hε : ε > 0)
   have hper : ∀ p : S, ‖y.2 p - x‖ < δ := by
     intro p
     obtain ⟨q₀, hq₀⟩ := (Int.modEq_iff_add_fac).mp (hr p (Finset.mem_univ p))
-    have hdivN : p.1.1 ^ K p ∣ N := by
+    have hdivN : p.val.val ^ K p ∣ N := by
       rw [hNdef]; exact Finset.dvd_prod_of_mem _ (Finset.mem_univ p)
     let w : ℚ := (-(q₀) : ℚ) +
-      ((N / p.1.1 ^ K p : ℕ) : ℚ) * ((s : ℚ) / (L : ℚ) ^ j)
+      ((N / p.val.val ^ K p : ℕ) : ℚ) * ((s : ℚ) / (L : ℚ) ^ j)
     have hxval : (D : ℚ) * x = (r : ℚ) + (N : ℚ) * ((s : ℚ) / (L : ℚ) ^ j) := by
       rw [hxdef]; field_simp
-    have hnq : (n p : ℚ) = (r : ℚ) + ((p.1.1 : ℚ) ^ K p) * (q₀ : ℚ) := by
+    have hnq : (n p : ℚ) = (r : ℚ) + ((p.val.val : ℚ) ^ K p) * (q₀ : ℚ) := by
       rw [hq₀]; push_cast; ring
-    have hNs : (N : ℚ) = ((p.1.1 : ℚ) ^ K p) * ((N / p.1.1 ^ K p : ℕ) : ℚ) := by
+    have hNs : (N : ℚ) = ((p.val.val : ℚ) ^ K p) * ((N / p.val.val ^ K p : ℕ) : ℚ) := by
       rw [← Nat.cast_pow, ← Nat.cast_mul, Nat.mul_div_cancel' hdivN]
     have hval : (D : ℚ) * x - (n p : ℚ) =
-        ((p.1.1 : ℚ) ^ (m + padicValNat p.1.1 D)) * w := by
+        ((p.val.val : ℚ) ^ (m + padicValNat p.val.val D)) * w := by
       rw [hxval, hnq, hNs, hKdef]
       ring
-    have hw : ‖(w : ℚ_[p.1.1])‖ ≤ 1 := by
-      have := norm_add_mul_div_le_one p.1.1 hLprime (hLne p) (-q₀)
-        (N / p.1.1 ^ K p : ℕ) s j
+    have hw : ‖(w : ℚ_[p.val.val])‖ ≤ 1 := by
+      have := norm_add_mul_div_le_one p.val.val hLprime (hLne p) (-q₀)
+        (N / p.val.val ^ K p : ℕ) s j
       simpa [w] using this
-    have hxc' : ‖(c p : ℚ_[p.1.1]) - (x : ℚ_[p.1.1])‖ < δ / 2 := by
-      have hcast : (c p : ℚ_[p.1.1]) - (x : ℚ_[p.1.1]) =
-          -(((x - c p : ℚ) : ℚ_[p.1.1])) := by push_cast; ring
+    have hxc' : ‖(c p : ℚ_[p.val.val]) - (x : ℚ_[p.val.val])‖ < δ / 2 := by
+      have hcast : (c p : ℚ_[p.val.val]) - (x : ℚ_[p.val.val]) =
+          -(((x - c p : ℚ) : ℚ_[p.val.val])) := by push_cast; ring
       rw [hcast, norm_neg]
-      have hle := norm_sub_le p.1.1 hDne (hn_eq p) (norm_natCast_eq p.1.1 hDne) hval hw
-      have hp2 : (2 : ℝ) ≤ (p.1.1 : ℝ) := by exact_mod_cast p.1.2.two_le
-      have hmono : (p.1.1 : ℝ) ^ (-(m : ℤ)) ≤ (2 : ℝ) ^ (-(m : ℤ)) := by
+      have hle := norm_sub_le p.val.val hDne (hn_eq p) (norm_natCast_eq p.val.val hDne) hval hw
+      have hp2 : (2 : ℝ) ≤ (p.val.val : ℝ) := by exact_mod_cast p.val.property.two_le
+      have hmono : (p.val.val : ℝ) ^ (-(m : ℤ)) ≤ (2 : ℝ) ^ (-(m : ℤ)) := by
         simp only [zpow_neg, zpow_natCast]
         exact (inv_le_inv₀ (pow_pos (by positivity) m) (pow_pos (by norm_num) m)).mpr
           (pow_le_pow_left₀ (by norm_num) hp2 m)
       exact lt_of_le_of_lt (hle.trans hmono) hm
-    have htri := dist_triangle (y.2 p) (c p : ℚ_[p.1.1]) (x : ℚ_[p.1.1])
+    have htri := dist_triangle (y.2 p) (c p : ℚ_[p.val.val]) (x : ℚ_[p.val.val])
     rw [dist_eq_norm, dist_eq_norm, dist_eq_norm] at htri
     exact lt_of_le_of_lt htri (by linarith [hc p, hxc'])
   refine ⟨x, ?_⟩
-  have hsumle : Finset.sum (Finset.attach S) (fun n ↦ ‖y.2 n - (x : ℚ_[n.1.1])‖) ≤
+  have hsumle : Finset.sum (Finset.attach S) (fun n ↦ ‖y.2 n - (x : ℚ_[n.val.val])‖) ≤
       (S.card : ℝ) * δ := by
     have := Finset.sum_le_card_nsmul (Finset.attach S)
-      (fun n ↦ ‖y.2 n - (x : ℚ_[n.1.1])‖) δ fun n _ ↦ le_of_lt (hper n)
+      (fun n ↦ ‖y.2 n - (x : ℚ_[n.val.val])‖) δ fun n _ ↦ le_of_lt (hper n)
     rwa [nsmul_eq_mul, Finset.card_attach] at this
   have htwo : ((S.card : ℝ) + 1) * δ = ε / 2 := by
     rw [hδdef]; field_simp
@@ -333,16 +333,16 @@ theorem approximation (S : Finset Nat.Primes) :
   rw [Metric.dense_iff]
   intro y r hr
   obtain ⟨x, hx⟩ := approximation' hr y
-  have h2 : dist y.2 (fun p : S => (x : ℚ_[p.1.1])) ≤
-      Finset.sum (Finset.attach S) (fun n => ‖y.2 n - (x : ℚ_[n.1.1])‖) := by
+  have h2 : dist y.2 (fun p : S => (x : ℚ_[p.val.val])) ≤
+      Finset.sum (Finset.attach S) (fun n => ‖y.2 n - (x : ℚ_[n.val.val])‖) := by
     rw [dist_pi_le_iff (Finset.sum_nonneg fun i _ => norm_nonneg _)]
     intro p
     rw [dist_eq_norm]
-    exact Finset.single_le_sum (f := fun n => ‖y.2 n - (x : ℚ_[n.1.1])‖)
+    exact Finset.single_le_sum (f := fun n => ‖y.2 n - (x : ℚ_[n.val.val])‖)
       (fun i _ => norm_nonneg _) (Finset.mem_attach S p)
   have hmain : dist y (finiteEmbedding S x) ≤
       ‖y.1 - (x : ℝ)‖ +
-        Finset.sum (Finset.attach S) (fun n => ‖y.2 n - (x : ℚ_[n.1.1])‖) := by
+        Finset.sum (Finset.attach S) (fun n => ‖y.2 n - (x : ℚ_[n.val.val])‖) := by
     rw [Prod.dist_eq]
     refine max_le ?_ ?_
     · rw [dist_eq_norm]

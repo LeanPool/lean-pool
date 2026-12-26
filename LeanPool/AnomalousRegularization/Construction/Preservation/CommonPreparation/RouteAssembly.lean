@@ -129,7 +129,7 @@ theorem copyCoeffAt_of_context
   have raw (w : CompIn c.G.comps → ℝ)
       (hw : (w = fun _ => 1) ∨ w = c.G.marker c.law) :=
     hlocal (ι := CompIn c.G.comps × Fin (Hpr + 1))
-      (h := fun v => hr v.1.1.root) α q Λ c.m (c.D.Φ (c.m - 1)) (c.D.hΦ (c.m - 1))
+      (h := fun v => hr v.1.val.root) α q Λ c.m (c.D.Φ (c.m - 1)) (c.D.hΦ (c.m - 1))
       c.request.bufferEnd c.tf Cpad Cage Npad (c.D.κ c.G.level)
       (c.D.eps c.G.level) (rhoStar c.D kI.c₀ c.G.level) hτ
       (hκ.symm ▸ sc.diffusivity_pos) sc.radius_pos hρe heE C
@@ -877,7 +877,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 abbrev RouteHx3 (F : Request hr D Dm bw j₀) (Kbase : ℕ) {CK : ℕ → ℝ} {Θ : ℝ}
     (T : PreparationNativeTower F (Kbase + F.Hpr * (Dm - 2)) CK Θ)
     (hcb : F.bufferEnd ≤ F.tf) : Prop :=
-  NativeExists3 (ι := CompIn F.G.comps) (h := fun i : CompIn F.G.comps => hr i.1.root)
+  NativeExists3 (ι := CompIn F.G.comps) (h := fun i : CompIn F.G.comps => hr i.val.root)
     F.G.actualFamily F.Hpr Kbase (D.eps F.G.level) (D.eps (F.G.level - 1)) (fun _ => ())
     (T.operators (fun _ => 1) (Or.inl rfl) ⟨0, Nat.succ_pos _⟩) (D.Φ F.G.level)
     (F.G.mass F.law) {w | (w = fun _ => 1) ∨ w = F.G.marker F.law} hcb
@@ -902,7 +902,7 @@ theorem request_native (F : Request hr D Dm bw j₀) (hD : 2 ≤ Dm) {Kbase : �
       (rhoStar D F.c₀ F.G.level) F.bufferEnd F.tf (D.eps F.G.level) (D.eps (F.G.level - 1))
       (fun _ => ()) := ⟨hcopy.1, hcopy.2.1, hcopy.2.2.1, hcopy.2.2.2.1⟩
   exact native_exists3 (native_frame_copies (ι := CompIn F.G.comps)
-    (h := fun i : CompIn F.G.comps => hr i.1.root) F.G.actualFamily F.Hpr Kbase hD
+    (h := fun i : CompIn F.G.comps => hr i.val.root) F.G.actualFamily F.Hpr Kbase hD
     (c := F.bufferEnd) rfl hκ hρ (D.eps F.G.level) (D.eps (F.G.level - 1)) (fun _ => ())
     (T.operators (fun _ => 1) (Or.inl rfl) ⟨0, Nat.succ_pos _⟩) D F.G.level (F.G.mass F.law)
     {w | (w = fun _ => 1) ∨ w = F.G.marker F.law} I hcb hdrift hcl)
@@ -910,13 +910,13 @@ theorem request_native (F : Request hr D Dm bw j₀) (hD : 2 ≤ Dm) {Kbase : �
 
 /-- The route seminorm of a request. -/
 def ReqP (F : Request hr D Dm bw j₀) (w : CompIn F.G.comps → ℝ) :=
-  RouteP2 (h := fun i : CompIn F.G.comps => hr i.1.root) (rhoStar D F.c₀ F.G.level)
+  RouteP2 (h := fun i : CompIn F.G.comps => hr i.val.root) (rhoStar D F.c₀ F.G.level)
     (fun i => F.G.mass F.law i / w i ^ 2) (D.κ F.G.level) F.s F.tf F.bufferEnd
 
 /-- The weighted operators of a native tower. -/
 theorem req_ops (F : Request hr D Dm bw j₀) {Kt : ℕ} {CK : ℕ → ℝ} {Θ : ℝ}
     (T : PreparationNativeTower F Kt CK Θ) :
-    OpsG (ι := CompIn F.G.comps) (h := fun i : CompIn F.G.comps => hr i.1.root)
+    OpsG (ι := CompIn F.G.comps) (h := fun i : CompIn F.G.comps => hr i.val.root)
       F.G.actualFamily (T.operators (fun _ => 1) (Or.inl rfl) ⟨0, Nat.succ_pos _⟩)
       (F.G.mass F.law) {w | (w = fun _ => 1) ∨ w = F.G.marker F.law} Θ :=
   ⟨fun w hw => T.operators w hw ⟨0, Nat.succ_pos _⟩,
@@ -927,7 +927,7 @@ theorem req_ops (F : Request hr D Dm bw j₀) {Kt : ℕ} {CK : ℕ → ℝ} {Θ 
 
 /-- The data identity of a request. -/
 abbrev ReqE (F : Request hr D Dm bw j₀) :=
-  PiEquiv (ι := CompIn F.G.comps) (h := fun i : CompIn F.G.comps => hr i.1.root)
+  PiEquiv (ι := CompIn F.G.comps) (h := fun i : CompIn F.G.comps => hr i.val.root)
 
 /-- The native row of the chosen objects. -/
 theorem req_native (F : Request hr D Dm bw j₀) {Kbase : ℕ} {CK : ℕ → ℝ} {Θ : ℝ}

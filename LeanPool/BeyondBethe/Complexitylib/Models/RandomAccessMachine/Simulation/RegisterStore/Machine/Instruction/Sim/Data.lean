@@ -698,47 +698,24 @@ theorem executeInstructionTM_imm_hoareTime_frame
               exact Function.update_of_ne
                 (tapes.data.update_ne_rhs 10).symm _ _]
           exact hready.rhs
+      have hframe (i : Fin n) (hi : ∀ slot, i ≠ tapes.data.update.idx slot) :
+          work (Fin.castSucc i) = baseWork i := by
+        change (fun index => work (Fin.castSucc index)) i = baseWork i
+        have hquery : i ≠ tapes.data.update.entry.query := hi 7
+        have hreplacement : i ≠ tapes.data.update.replacement := hi 10
+        rw [houtcome.frame i hi, hupdateWork, Function.update_of_ne hquery,
+          hvalueWork, Function.update_of_ne hreplacement]
       have hshift : (work tapes.lifted.data.shift).HasBinaryNat 0 := by
-        change ((fun i => work (Fin.castSucc i))
-          tapes.data.shift).HasBinaryNat 0
-        have hqueryNe : tapes.data.shift ≠
-            tapes.data.update.entry.query :=
-          (tapes.data.update_ne_shift 7).symm
-        have hreplacementNe : tapes.data.shift ≠
-            tapes.data.update.replacement :=
-          (tapes.data.update_ne_shift 10).symm
-        rw [houtcome.frame tapes.data.shift (fun slot =>
-              (tapes.data.update_ne_shift slot).symm),
-          hupdateWork, Function.update_of_ne hqueryNe,
-          hvalueWork, Function.update_of_ne hreplacementNe]
+        change (work (Fin.castSucc tapes.data.shift)).HasBinaryNat 0
+        rw [hframe _ (fun slot => (tapes.data.update_ne_shift slot).symm)]
         exact hready.control.lookup.querySource
       have htmp' : (work tapes.lifted.data.tmp).HasBinaryNat 0 := by
-        change ((fun i => work (Fin.castSucc i))
-          tapes.data.tmp).HasBinaryNat 0
-        have hqueryNe : tapes.data.tmp ≠
-            tapes.data.update.entry.query :=
-          (tapes.data.update_ne_tmp 7).symm
-        have hreplacementNe : tapes.data.tmp ≠
-            tapes.data.update.replacement :=
-          (tapes.data.update_ne_tmp 10).symm
-        rw [houtcome.frame tapes.data.tmp (fun slot =>
-              (tapes.data.update_ne_tmp slot).symm),
-          hupdateWork, Function.update_of_ne hqueryNe,
-          hvalueWork, Function.update_of_ne hreplacementNe]
+        change (work (Fin.castSucc tapes.data.tmp)).HasBinaryNat 0
+        rw [hframe _ (fun slot => (tapes.data.update_ne_tmp slot).symm)]
         exact hready.tmp
       have hdbl' : (work tapes.lifted.data.dbl).HasBinaryNat 0 := by
-        change ((fun i => work (Fin.castSucc i))
-          tapes.data.dbl).HasBinaryNat 0
-        have hqueryNe : tapes.data.dbl ≠
-            tapes.data.update.entry.query :=
-          (tapes.data.update_ne_dbl 7).symm
-        have hreplacementNe : tapes.data.dbl ≠
-            tapes.data.update.replacement :=
-          (tapes.data.update_ne_dbl 10).symm
-        rw [houtcome.frame tapes.data.dbl (fun slot =>
-              (tapes.data.update_ne_dbl slot).symm),
-          hupdateWork, Function.update_of_ne hqueryNe,
-          hvalueWork, Function.update_of_ne hreplacementNe]
+        change (work (Fin.castSucc tapes.data.dbl)).HasBinaryNat 0
+        rw [hframe _ (fun slot => (tapes.data.update_ne_dbl slot).symm)]
         exact hready.dbl
       refine ⟨hinp, ?_, hpc, ?_, hsourceContent, hcleanup, ?_, ?_, hshift,
         htmp', hdbl', hparked, hout⟩

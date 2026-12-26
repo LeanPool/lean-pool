@@ -889,7 +889,7 @@ theorem geometryCover_piece_scalar_inputs (Kmax : ℕ) (CG : ℕ → ℝ)
       metricClamp (ta / ocEll q Λ m ν ^ 2) ((ta + T) / ocEll q Λ m ν ^ 2) G p.1 p.2) := by
     have heq : (fun p : Set.Icc left right × Vec 2 =>
         metricClamp (ta / ocEll q Λ m ν ^ 2) ((ta + T) / ocEll q Λ m ν ^ 2) G p.1 p.2) =
-        fun p => G p.1 p.2 := funext fun p => by rw [hc p.1 p.1.2]
+        fun p => G p.1 p.2 := funext fun p => by rw [hc p.1 p.1.property]
     rw [heq]
     exact hgm0
   have hvm := restrict_time_coefficient_measurable (ocCellDrift α q Λ ζ m ν yc)

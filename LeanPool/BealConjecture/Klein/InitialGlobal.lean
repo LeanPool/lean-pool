@@ -38,7 +38,7 @@ theorem setup (loc : LocalGoal) (s : Solution) :
     rw [lv.1]
     simp only [InvData.m, mul_zero, zero_mul, add_zero]
     exact_mod_cast bez
-  · have h : (initial s).map (↑) = invs v := by
+  · have h : (initial s).map (↑·) = invs v := by
       simp [lv.1, initial, InvData.map]
     rw [Form.cast, (IsMap.intCast ℝ).mainForm, h]
     exact PhysicalTheory.mainModel ..

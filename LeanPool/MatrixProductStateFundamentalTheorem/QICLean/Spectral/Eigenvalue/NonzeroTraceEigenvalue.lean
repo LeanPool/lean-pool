@@ -79,7 +79,7 @@ theorem exists_hasEigenvalue_of_trace_ne_zero
   obtain ⟨μ, hμ_ne, hμ_spec⟩ := Matrix.exists_nonzero_spectrum_mem M htr
   refine ⟨μ, hμ_ne, ?_⟩
   rw [End.hasEigenvalue_iff_mem_spectrum]
-  rwa [Matrix.spectrum_toLin']
+  rwa [Matrix.spectrum_mulVecLin]
 
 /-- **Nonzero trace implies a nonzero eigenvector with nonzero eigenvalue.**
 

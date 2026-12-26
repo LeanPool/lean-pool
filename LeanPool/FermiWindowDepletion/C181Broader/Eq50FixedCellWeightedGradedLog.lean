@@ -134,7 +134,7 @@ theorem eq50_fixed_cell_weighted_synthesis_monic_iff {d n : ℕ}
     have az : a j = 0 := (Finsupp.support_subset_iff.mp sup) j (lt_irrefl j)
     refine ⟨p, ⟨?_, ?_⟩, ?_⟩
     · change c k = 1
-      simp only [c, Finsupp.add_apply, Finsupp.single_eq_same, q, show k = f j from rfl,
+      simp only [c, add_apply, Finsupp.single_eq_same, q, show k = f j from rfl,
         Finsupp.embDomain_apply_self, az, add_zero]
     · intro r hr
       change r ∈ c.support at hr

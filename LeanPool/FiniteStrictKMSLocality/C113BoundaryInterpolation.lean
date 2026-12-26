@@ -123,7 +123,7 @@ theorem exponentialPolynomial_unisolvent {p q : ℕ} (_hp : 0 < p) (hq : 0 < q)
 /-- The evaluation map for the thermal boundary equation at a finite node set. -/
 def boundaryEvaluation (p q : ℕ) (nodes : Finset ℝ) :
     (degreeLT ℝ p × degreeLT ℝ q) →ₗ[ℝ] (nodes → ℝ) where
-  toFun fg x := Real.exp (-(x : ℝ)) * fg.1.1.eval (x : ℝ) - fg.2.1.eval (x : ℝ)
+  toFun fg x := Real.exp (-(x : ℝ)) * fg.1.val.eval (x : ℝ) - fg.2.val.eval (x : ℝ)
   map_add' f g := by
     ext x
     simp only [Prod.fst_add, Prod.snd_add, Submodule.coe_add, eval_add, Pi.add_apply]
@@ -132,7 +132,7 @@ def boundaryEvaluation (p q : ℕ) (nodes : Finset ℝ) :
     ext x
     change Real.exp (-(x : ℝ)) * ((t • f.1 : degreeLT ℝ p) : ℝ[X]).eval (x : ℝ) -
         ((t • f.2 : degreeLT ℝ q) : ℝ[X]).eval (x : ℝ) =
-      t * (Real.exp (-(x : ℝ)) * f.1.1.eval (x : ℝ) - f.2.1.eval (x : ℝ))
+      t * (Real.exp (-(x : ℝ)) * f.1.val.eval (x : ℝ) - f.2.val.eval (x : ℝ))
     simp only [Submodule.coe_smul, eval_smul, smul_eq_mul]
     ring
 
@@ -144,14 +144,14 @@ private theorem boundaryEvaluation_injective {p q : ℕ} (hp : 0 < p) (hq : 0 < 
   intro fg hz
   let x := nodes.orderEmbOfFin hn
   have hz' (i : Fin (p + q)) :
-      Real.exp (x i) * (-fg.2.1).eval (x i) + fg.1.1.eval (x i) = 0 := by
+      Real.exp (x i) * (-fg.2.val).eval (x i) + fg.1.val.eval (x i) = 0 := by
     have hi := congr_fun hz ⟨x i, nodes.orderEmbOfFin_mem hn i⟩
-    change Real.exp (-(x i)) * fg.1.1.eval (x i) - fg.2.1.eval (x i) = 0 at hi
+    change Real.exp (-(x i)) * fg.1.val.eval (x i) - fg.2.val.eval (x i) = 0 at hi
     have hh := sub_eq_zero.mp hi
     have hexp : Real.exp (x i) * Real.exp (-(x i)) = 1 := by
       rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
     rw [eval_neg, ← hh, mul_neg, ← mul_assoc, hexp, one_mul, neg_add_cancel]
-  have he := exponentialPolynomial_unisolvent hq hp (neg_mem fg.2.2) fg.1.2
+  have he := exponentialPolynomial_unisolvent hq hp (neg_mem fg.2.property) fg.1.property
     (fun i : Fin (q + p) => x (Fin.cast (Nat.add_comm q p) i))
     (x.strictMono.comp (by
       intro a b hab
@@ -214,17 +214,17 @@ theorem boundaryInterpolation_noMissing {ι : Type*} [Fintype ι] {q : ℕ}
   let b (x : other) := (Real.exp (-a) - Real.exp (-(x : ℝ))) / ((x : ℝ) - a)
   obtain ⟨⟨f₀, g₀⟩, hfg⟩ := boundaryEvaluation_surjective hq' hq' other hn b
   let d : ℝ[X] := X - C a
-  let f : ℝ[X] := 1 + d * f₀.1
-  let g : ℝ[X] := C (Real.exp (-a)) + d * g₀.1
+  let f : ℝ[X] := 1 + d * f₀.val
+  let g : ℝ[X] := C (Real.exp (-a)) + d * g₀.val
   have hdeg (c : ℝ) (p : degreeLT ℝ (q - 1)) :
-      C c + d * p.1 ∈ degreeLT ℝ q := by
-    have hp : p.1.natDegree < q - 1 := by
-      by_cases hz : p.1 = 0
+      C c + d * p.val ∈ degreeLT ℝ q := by
+    have hp : p.val.natDegree < q - 1 := by
+      by_cases hz : p.val = 0
       · simpa [hz] using hq'
-      · exact (natDegree_lt_iff_degree_lt hz).mpr (mem_degreeLT.mp p.2)
-    have hdp : (d * p.1).natDegree ≤ 1 + p.1.natDegree :=
+      · exact (natDegree_lt_iff_degree_lt hz).mpr (mem_degreeLT.mp p.property)
+    have hdp : (d * p.val).natDegree ≤ 1 + p.val.natDegree :=
       natDegree_mul_le_of_le (natDegree_X_sub_C_le _) le_rfl
-    have hd' : (C c + d * p.1).natDegree < q := by
+    have hd' : (C c + d * p.val).natDegree < q := by
       refine (natDegree_add_le _ _).trans_lt (max_lt_iff.mpr ⟨?_, ?_⟩)
       · simpa using hq'.trans_le (Nat.sub_le q 1)
       · omega
@@ -239,7 +239,7 @@ theorem boundaryInterpolation_noMissing {ι : Type*} [Fintype ι] {q : ℕ}
       have hxi : node i ∈ other := Finset.mem_erase.mpr
         ⟨hx, Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩⟩
       have hi := congr_fun hfg ⟨node i, hxi⟩
-      change Real.exp (-(node i)) * f₀.1.eval (node i) - g₀.1.eval (node i) =
+      change Real.exp (-(node i)) * f₀.val.eval (node i) - g₀.val.eval (node i) =
         (Real.exp (-a) - Real.exp (-(node i))) / (node i - a) at hi
       have he := (eq_div_iff (sub_ne_zero.mpr hx)).mp hi
       simp only [f, g, d, eval_add, eval_one, eval_mul, eval_sub, eval_X, eval_C]

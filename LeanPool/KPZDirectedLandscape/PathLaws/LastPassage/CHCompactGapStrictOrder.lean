@@ -31,11 +31,11 @@ local instance instMeasurableSpaceForallNatContinuousMapRealLeanPool :
 
 private def compactGapBad (k m : ℕ) (δ : ℝ) : Set (ℕ → C(ℝ, ℝ)) :=
   {f | ∃ i : ℕ, i + 1 < k ∧ ∃ t : Icc (-(m : ℝ)) (m : ℝ),
-    f i t.1 - f (i + 1) t.1 < δ}
+    f i t.val - f (i + 1) t.val < δ}
 
 private def compactGapCollision (k m : ℕ) : Set (ℕ → C(ℝ, ℝ)) :=
   {f | ∃ i : ℕ, i + 1 < k ∧ ∃ t : Icc (-(m : ℝ)) (m : ℝ),
-    f i t.1 - f (i + 1) t.1 ≤ 0}
+    f i t.val - f (i + 1) t.val ≤ 0}
 
 private theorem compactGapBad_open (k m : ℕ) (δ : ℝ) :
     IsOpen (compactGapBad k m δ) := by
@@ -44,10 +44,10 @@ private theorem compactGapBad_open (k m : ℕ) (δ : ℝ) :
   intro f hf
   obtain ⟨i, hi, t, ht⟩ := hf
   have heval : IsOpen {g : ℕ → C(ℝ, ℝ) |
-      g i t.1 - g (i + 1) t.1 < δ} :=
+      g i t.val - g (i + 1) t.val < δ} :=
     isOpen_lt
-      (((continuous_eval_const t.1).comp (continuous_apply i)).sub
-        ((continuous_eval_const t.1).comp (continuous_apply (i + 1))))
+      (((continuous_eval_const t.val).comp (continuous_apply i)).sub
+        ((continuous_eval_const t.val).comp (continuous_apply (i + 1))))
       continuous_const
   filter_upwards [heval.mem_nhds ht] with g hg
   exact ⟨i, hi, t, hg⟩
@@ -77,7 +77,7 @@ theorem ae_strictAnti_rows_of_compact_min_gap
         (Q n : Measure (ℕ → C(ℝ, ℝ)))
           {f | ∃ i : ℕ, i + 1 < k ∧
             ∃ t : Icc (-(m : ℝ)) (m : ℝ),
-              f i t.1 - f (i + 1) t.1 < δ} ≤ ENNReal.ofReal ε) :
+              f i t.val - f (i + 1) t.val < δ} ≤ ENNReal.ofReal ε) :
     ∀ᵐ f ∂(P : Measure (ℕ → C(ℝ, ℝ))), ∀ t : ℝ,
       StrictAnti (fun i : ℕ => f i t) := by
   classical

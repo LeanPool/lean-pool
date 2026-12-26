@@ -47,8 +47,9 @@ variable {m n r Ns : ℕ} {C : FreeGroup (Fin m)}
       signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
       cost interacts allowedLeft allowedRight minimum corners choice)
 
-include hRun in
-theorem rank_post_whole_prepared_owner_selected_marker_budget
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -80,7 +81,167 @@ theorem rank_post_whole_prepared_owner_selected_marker_budget
     (hBlock : block = (List.replicate d c.toWord).flatten ++ H)
     (M : ℕ)
     (hPower : (words T).toWord = phasePrefix ++ (List.replicate M block).flatten ++ phaseTail)
-    (hWindowEnd : phasePrefix.length + M * block.length ≤ testedEnd) :
+    (hWindowEnd : phasePrefix.length + M * block.length ≤ testedEnd)
+
+namespace rank_post_whole_prepared_owner_selected_marker_budget
+
+include hRun hm hn hbound hr hprev Hinput hCanonical oldPrefix newPrefix sourceTail inputTail
+    hSource hInput T i p hip hLastWhole hActualBound hChanged testedEnd a c ha hcan hnot hc d
+    hd block H phasePrefix phaseTail hRotate hBlock M hPower in
+private theorem budget_of_matched_post_owner_corridor
+    (hCore : ∀ q ≤ r + 1 - 1, RankCoreHypotheses m n q triangles) :
+    let base : Finset (Fin Ns) := {k ∈ T | k ≤ i}
+    ∀ (_ : 0 < (List.replicate d c.toWord).flatten.length),
+    ∀ (_ : (List.replicate d c.toWord).flatten.length ≤ block.length),
+    ∀ (_ : ∀ k < M, phasePrefix.length + k * block.length + (List.replicate d
+      c.toWord).flatten.length ≤ testedEnd),
+    ∀ (_ : (familyOcc ∅ p).1.length + (familyOcc ∅ p).2.1.length < oldPrefix.length),
+    ∀ (bridge : List (Fin m × Bool)),
+    ∀ (_ : oldPrefix = (familyOcc ∅ p).1 ++ (familyOcc ∅ p).2.1 ++ bridge),
+    ∀ (_ : (signedOcc base p).1.length + (signedOcc base p).2.1.length < newPrefix.length),
+    ∀ (actualTail : List (Fin m × Bool)),
+    ∀ (_ : newPrefix ++ actualTail = (words T).toWord),
+    ∀ (_ : List (Fin m × Bool)),
+    let newHead : List (Fin m × Bool) := (signedOcc T p).1 ++ (signedOcc T p).2.1
+    ∀ (_ : newPrefix = newHead ++ bridge),
+    ∀ (_ : newHead.length = (signedOcc T p).1.length + (signedOcc T p).2.1.length),
+    ∀ (_ : ¬testedEnd ≤ newHead.length),
+    let cut : ℕ := min bridge.length (testedEnd - newHead.length)
+    let corridor : List (Fin m × Bool) := List.take cut bridge
+    let bridgeRest : List (Fin m × Bool) := List.drop cut bridge
+    ∀ (_ : cut ≤ bridge.length),
+    ∀ (_ : corridor.length = cut),
+    ∀ (_ : bridge = corridor ++ bridgeRest),
+    ∀ (_ : newHead.length + corridor.length ≤ newPrefix.length ∧ newHead.length +
+      corridor.length ≤ testedEnd),
+    ∀ (_ : ∀ (q : Fin Ns), p ⋖ q → (newHead ++ corridor).length ≤ (signedOcc T q).1.length +
+      (signedOcc T q).2.1.length),
+    {k ∈ Finset.range M |
+          (signedOcc T p).1.length + (signedOcc T p).2.1.length ≤ phasePrefix.length + k *
+      block.length ∧
+            phasePrefix.length + k * block.length + (List.replicate d c.toWord).flatten.length
+      ≤ newPrefix.length}.card ≤
+      if d = 15 then 4 else 3 := by
+  classical
+  intro base hMarkerPos hMarkerLength hMarkerEnd hStrict bridge hOldPrefix hInside actualTail
+    hActualTail rest newHead hNewPrefix hNewHeadLength hPast cut corridor bridgeRest hCutLe
+    hCorridorLength hBridgeSplit hNewHigh hNextEnd
+  let oldHead : List (Fin m × Bool) := (familyOcc ∅ p).1 ++ (familyOcc ∅ p).2.1
+  have hSelf := canonical_word_has_winner_self_replay m n hm hn hbound r hr triangles hprev
+      Hinput hCanonical
+  obtain ⟨_, _, Minput, ls, cs, crs, ws, fs, frs, fls, frrs, ss, srs,
+      os, ors, ols, orrs, scs, scrs, costs, edges, als, ars, mins, cns, bits, hComparison, _⟩ :=
+    (isRankWinnerOutput_iff n (r + 1) Hinput Hinput).mp hSelf
+  have hPrevious : ∀ q, q ≤ (r + 1) - 1 → RankConstructionHypotheses m n q triangles :=
+    fun q hq => hprev q (by omega)
+  have hFalse := rank_winner_run_choices_false_of_canonical_source m n hm hn hbound
+    (r + 1) (by omega) triangles hPrevious Hinput hCanonical Minput ls cs crs ws fs frs fls frrs
+        ss srs
+    os ors ols orrs scs scrs costs edges als ars mins cns bits hComparison
+  have hInputSmall := (rank_canonical_set_succ m n hm hn hbound r hr triangles hprev).bounded
+      Hinput hCanonical
+  have hOtherBound (q : Fin Minput) : ((os ∅ q).2.1.length : ℚ) ≤
+      ((n : ℚ) / 2 + 46) * (ls q : ℚ) :=
+    (hComparison.signed.side ∅ q).length_le_of_no_large_rank_power (by omega) (by omega)
+      ((n : ℚ) / 2 + 46) (by simpa only [hComparison.family.source] using hInputSmall)
+  obtain ⟨otherP, _restP, hPValue, _hPCommon, _hPRight, _hPMatch, _hPRoot, _hPPeriod⟩ :=
+    rank_original_label_value_in_common_prefix hRun.family hComparison.family hm hn hbound hCore
+      oldPrefix sourceTail inputTail hSource hInput p hStrict
+  have hIInput : i.val < Minput := by have := otherP.isLt; change i.val < p.val at hip; omega
+  let changed : Fin (p.val + 1) := ⟨i.val, by change i.val < p.val at hip; omega⟩
+  have hDifferent : choice changed.val ≠ bits changed.val := by
+    intro h
+    have hBad : true = false := hChanged.symm.trans (h.trans (hFalse ⟨i.val, hIInput⟩))
+    cases hBad
+  have hOtherNextEnd (q : Fin Minput) (hq : q.val = p.val + 1) :
+      (oldHead ++ corridor).length ≤ (os ∅ q).1.length + (os ∅ q).2.1.length := by
+    have hEnd : oldPrefix.length ≤ (os ∅ q).1.length + (os ∅ q).2.1.length := by
+      by_contra hNot
+      have hEmpty := ((hComparison.signed.side ∅ q).unprocessed (Finset.notMem_empty q)).1
+      have hInside : (fs ∅ q).1.length + (fs ∅ q).2.1.length < oldPrefix.length := by
+        simpa only [hEmpty] using lt_of_not_ge hNot
+      obtain ⟨k, rest, hValue, _hCommon, _hRight, hMatch, _hRoot, _hPeriod⟩ :=
+        rank_original_label_value_in_common_prefix hComparison.family hRun.family hm hn hbound
+            hCore
+          oldPrefix inputTail sourceTail hInput hSource q hInside
+      have hWholeK : (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ oldPrefix.length
+          := by
+        simpa only [hMatch] using hInside.le
+      have hk := hLastWhole k hWholeK
+      change k.val ≤ p.val at hk
+      omega
+    have hLength := congrArg List.length hOldPrefix
+    simp only [List.length_append, oldHead] at hLength ⊢
+    omega
+  have hSourceCorridor : C.toWord = oldHead ++ corridor ++ (bridgeRest ++ sourceTail) := by
+    simpa only [hOldPrefix, hBridgeSplit, oldHead, List.append_assoc] using hSource
+  have hInputCorridor : Hinput.toWord = oldHead ++ corridor ++ (bridgeRest ++ inputTail) := by
+    simpa only [hOldPrefix, hBridgeSplit, oldHead, List.append_assoc] using hInput
+  have hActualCorridor : (words T).toWord = newHead ++ corridor ++ (bridgeRest ++ actualTail)
+      := by
+    simpa only [hNewPrefix, hBridgeSplit, List.append_assoc] using hActualTail.symm
+  have hCroppedBudget : ((Finset.range M).filter (fun k =>
+      newHead.length ≤ phasePrefix.length + k * block.length ∧
+        phasePrefix.length + k * block.length + (List.replicate d c.toWord).flatten.length ≤
+          newHead.length + corridor.length)).card ≤ if d = 15 then 4 else 3 := by
+    rcases hd with rfl | rfl
+    · simpa only [ite_eq_left rfl, ite_true] using
+        rank_post_owner_corridor_marker_count_le_four_of_changed_prefix
+        (hRun := hRun) (hOtherRun := hComparison) hm hn hbound hr hprev p T hActualBound
+            hOtherBound
+        oldHead newHead corridor (bridgeRest ++ sourceTail) (bridgeRest ++ actualTail)
+            (bridgeRest ++ inputTail)
+        hSourceCorridor hInputCorridor hActualCorridor
+        (by simp only [oldHead, List.length_append]; omega) (by
+          simp only [newHead, List.length_append]
+          omega)
+        hNextEnd hOtherNextEnd changed hDifferent a c ha hcan hnot hc
+        block H phasePrefix phaseTail hRotate hBlock M hPower
+    · simpa only [ite_eq_right (show (30 : ℕ) ≠ 15 by omega)] using
+        rank_post_owner_corridor_double_marker_count_le_three_of_changed_prefix
+        (hRun := hRun) (hOtherRun := hComparison) hm hn hbound hr hprev p T hActualBound
+            hOtherBound
+        oldHead newHead corridor (bridgeRest ++ sourceTail) (bridgeRest ++ actualTail)
+            (bridgeRest ++ inputTail)
+        hSourceCorridor hInputCorridor hActualCorridor
+        (by simp only [oldHead, List.length_append]; omega) (by
+          simp only [newHead, List.length_append]
+          omega)
+        hNextEnd hOtherNextEnd changed hDifferent a c ha hcan hnot hc
+        block H phasePrefix phaseTail hRotate hBlock M hPower
+  have hCountEq : (Finset.range M).filter (fun k =>
+      (signedOcc T p).1.length + (signedOcc T p).2.1.length ≤ phasePrefix.length + k *
+          block.length ∧
+        phasePrefix.length + k * block.length + (List.replicate d c.toWord).flatten.length ≤
+            newPrefix.length) =
+      (Finset.range M).filter (fun k =>
+        newHead.length ≤ phasePrefix.length + k * block.length ∧
+          phasePrefix.length + k * block.length + (List.replicate d c.toWord).flatten.length ≤
+            newHead.length + corridor.length) := by
+    ext k
+    simp only [Finset.mem_filter]
+    constructor
+    · rintro ⟨hk, hLow, hHigh⟩
+      have hEnd := hMarkerEnd k (Finset.mem_range.mp hk)
+      have hLength := congrArg List.length hNewPrefix
+      simp only [List.length_append] at hLength
+      have hMin : cut = bridge.length ∨ cut = testedEnd - newHead.length := min_choice _ _
+      refine ⟨hk, by omega, ?_⟩
+      rcases hMin with hMin | hMin <;> omega
+    · rintro ⟨hk, hLow, hHigh⟩
+      exact ⟨hk, by omega, by omega⟩
+  rw [hCountEq]
+  exact hCroppedBudget
+
+end rank_post_whole_prepared_owner_selected_marker_budget
+
+open rank_post_whole_prepared_owner_selected_marker_budget
+
+include hRun hm hn hbound hr hprev Hinput hCanonical oldPrefix newPrefix sourceTail inputTail
+    hSource hInput T i p j hip hNoInterior hSourceRight hWhole hLastWhole hLeftOnly hRetained
+    hActualBound hChanged testedEnd hHeldEnd a c ha hcan hnot hc d hd block H phasePrefix
+    phaseTail hRotate hBlock M hPower hWindowEnd in
+theorem rank_post_whole_prepared_owner_selected_marker_budget :
     ((Finset.range M).filter (fun k =>
       (signedOcc T p).1.length + (signedOcc T p).2.1.length ≤ phasePrefix.length + k *
           block.length ∧
@@ -238,7 +399,11 @@ theorem rank_post_whole_prepared_owner_selected_marker_budget
       · rw [hEq]
         simp only [List.length_append]
         omega
-    exact budget_of_matched_post_owner_corridor hCore hMarkerPos hMarkerLength hMarkerEnd
+    exact budget_of_matched_post_owner_corridor
+      hRun hm hn hbound hr hprev Hinput hCanonical oldPrefix newPrefix sourceTail inputTail
+      hSource hInput T i p hip hLastWhole hActualBound hChanged testedEnd a c ha hcan hnot
+      hc d hd block H phasePrefix phaseTail hRotate hBlock M hPower hCore
+      hMarkerPos hMarkerLength hMarkerEnd
       hStrict bridge hOldPrefix hInside actualTail hActualTail rest hNewPrefix hNewHeadLength
       hPast hCutLe hCorridorLength hBridgeSplit hNewHigh hNextEnd
   · have hCross : oldPrefix.length ≤ (familyOcc ∅ p).1.length + (familyOcc ∅ p).2.1.length := by
@@ -257,151 +422,8 @@ theorem rank_post_whole_prepared_owner_selected_marker_budget
       omega
     rw [hEmpty, Finset.card_empty]
     exact Nat.zero_le _
-where
-  budget_of_matched_post_owner_corridor
-      (hCore : ∀ q ≤ r + 1 - 1, RankCoreHypotheses m n q triangles) :
-      let base : Finset (Fin Ns) := {k ∈ T | k ≤ i}
-      ∀ (_ : 0 < (List.replicate d c.toWord).flatten.length),
-      ∀ (_ : (List.replicate d c.toWord).flatten.length ≤ block.length),
-      ∀ (_ : ∀ k < M, phasePrefix.length + k * block.length + (List.replicate d
-        c.toWord).flatten.length ≤ testedEnd),
-      ∀ (_ : (familyOcc ∅ p).1.length + (familyOcc ∅ p).2.1.length < oldPrefix.length),
-      ∀ (bridge : List (Fin m × Bool)),
-      ∀ (_ : oldPrefix = (familyOcc ∅ p).1 ++ (familyOcc ∅ p).2.1 ++ bridge),
-      ∀ (_ : (signedOcc base p).1.length + (signedOcc base p).2.1.length < newPrefix.length),
-      ∀ (actualTail : List (Fin m × Bool)),
-      ∀ (_ : newPrefix ++ actualTail = (words T).toWord),
-      ∀ (_ : List (Fin m × Bool)),
-      let newHead : List (Fin m × Bool) := (signedOcc T p).1 ++ (signedOcc T p).2.1
-      ∀ (_ : newPrefix = newHead ++ bridge),
-      ∀ (_ : newHead.length = (signedOcc T p).1.length + (signedOcc T p).2.1.length),
-      ∀ (_ : ¬testedEnd ≤ newHead.length),
-      let cut : ℕ := min bridge.length (testedEnd - newHead.length)
-      let corridor : List (Fin m × Bool) := List.take cut bridge
-      let bridgeRest : List (Fin m × Bool) := List.drop cut bridge
-      ∀ (_ : cut ≤ bridge.length),
-      ∀ (_ : corridor.length = cut),
-      ∀ (_ : bridge = corridor ++ bridgeRest),
-      ∀ (_ : newHead.length + corridor.length ≤ newPrefix.length ∧ newHead.length +
-        corridor.length ≤ testedEnd),
-      ∀ (_ : ∀ (q : Fin Ns), p ⋖ q → (newHead ++ corridor).length ≤ (signedOcc T q).1.length +
-        (signedOcc T q).2.1.length),
-      {k ∈ Finset.range M |
-            (signedOcc T p).1.length + (signedOcc T p).2.1.length ≤ phasePrefix.length + k *
-        block.length ∧
-              phasePrefix.length + k * block.length + (List.replicate d c.toWord).flatten.length
-        ≤ newPrefix.length}.card ≤
-        if d = 15 then 4 else 3 := by
-    classical
-    intro base hMarkerPos hMarkerLength hMarkerEnd hStrict bridge hOldPrefix hInside actualTail
-      hActualTail rest newHead hNewPrefix hNewHeadLength hPast cut corridor bridgeRest hCutLe
-      hCorridorLength hBridgeSplit hNewHigh hNextEnd
-    let oldHead : List (Fin m × Bool) := (familyOcc ∅ p).1 ++ (familyOcc ∅ p).2.1
-    have hSelf := canonical_word_has_winner_self_replay m n hm hn hbound r hr triangles hprev
-        Hinput hCanonical
-    obtain ⟨_, _, Minput, ls, cs, crs, ws, fs, frs, fls, frrs, ss, srs,
-        os, ors, ols, orrs, scs, scrs, costs, edges, als, ars, mins, cns, bits, hComparison, _⟩ :=
-      (isRankWinnerOutput_iff n (r + 1) Hinput Hinput).mp hSelf
-    have hPrevious : ∀ q, q ≤ (r + 1) - 1 → RankConstructionHypotheses m n q triangles :=
-      fun q hq => hprev q (by omega)
-    have hFalse := rank_winner_run_choices_false_of_canonical_source m n hm hn hbound
-      (r + 1) (by omega) triangles hPrevious Hinput hCanonical Minput ls cs crs ws fs frs fls frrs
-          ss srs
-      os ors ols orrs scs scrs costs edges als ars mins cns bits hComparison
-    have hInputSmall := (rank_canonical_set_succ m n hm hn hbound r hr triangles hprev).bounded
-        Hinput hCanonical
-    have hOtherBound (q : Fin Minput) : ((os ∅ q).2.1.length : ℚ) ≤
-        ((n : ℚ) / 2 + 46) * (ls q : ℚ) :=
-      (hComparison.signed.side ∅ q).length_le_of_no_large_rank_power (by omega) (by omega)
-        ((n : ℚ) / 2 + 46) (by simpa only [hComparison.family.source] using hInputSmall)
-    obtain ⟨otherP, _restP, hPValue, _hPCommon, _hPRight, _hPMatch, _hPRoot, _hPPeriod⟩ :=
-      rank_original_label_value_in_common_prefix hRun.family hComparison.family hm hn hbound hCore
-        oldPrefix sourceTail inputTail hSource hInput p hStrict
-    have hIInput : i.val < Minput := by have := otherP.isLt; change i.val < p.val at hip; omega
-    let changed : Fin (p.val + 1) := ⟨i.val, by change i.val < p.val at hip; omega⟩
-    have hDifferent : choice changed.val ≠ bits changed.val := by
-      intro h
-      have hBad : true = false := hChanged.symm.trans (h.trans (hFalse ⟨i.val, hIInput⟩))
-      cases hBad
-    have hOtherNextEnd (q : Fin Minput) (hq : q.val = p.val + 1) :
-        (oldHead ++ corridor).length ≤ (os ∅ q).1.length + (os ∅ q).2.1.length := by
-      have hEnd : oldPrefix.length ≤ (os ∅ q).1.length + (os ∅ q).2.1.length := by
-        by_contra hNot
-        have hEmpty := ((hComparison.signed.side ∅ q).unprocessed (Finset.notMem_empty q)).1
-        have hInside : (fs ∅ q).1.length + (fs ∅ q).2.1.length < oldPrefix.length := by
-          simpa only [hEmpty] using lt_of_not_ge hNot
-        obtain ⟨k, rest, hValue, _hCommon, _hRight, hMatch, _hRoot, _hPeriod⟩ :=
-          rank_original_label_value_in_common_prefix hComparison.family hRun.family hm hn hbound
-              hCore
-            oldPrefix inputTail sourceTail hInput hSource q hInside
-        have hWholeK : (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ oldPrefix.length
-            := by
-          simpa only [hMatch] using hInside.le
-        have hk := hLastWhole k hWholeK
-        change k.val ≤ p.val at hk
-        omega
-      have hLength := congrArg List.length hOldPrefix
-      simp only [List.length_append, oldHead] at hLength ⊢
-      omega
-    have hSourceCorridor : C.toWord = oldHead ++ corridor ++ (bridgeRest ++ sourceTail) := by
-      simpa only [hOldPrefix, hBridgeSplit, oldHead, List.append_assoc] using hSource
-    have hInputCorridor : Hinput.toWord = oldHead ++ corridor ++ (bridgeRest ++ inputTail) := by
-      simpa only [hOldPrefix, hBridgeSplit, oldHead, List.append_assoc] using hInput
-    have hActualCorridor : (words T).toWord = newHead ++ corridor ++ (bridgeRest ++ actualTail)
-        := by
-      simpa only [hNewPrefix, hBridgeSplit, List.append_assoc] using hActualTail.symm
-    have hCroppedBudget : ((Finset.range M).filter (fun k =>
-        newHead.length ≤ phasePrefix.length + k * block.length ∧
-          phasePrefix.length + k * block.length + (List.replicate d c.toWord).flatten.length ≤
-            newHead.length + corridor.length)).card ≤ if d = 15 then 4 else 3 := by
-      rcases hd with rfl | rfl
-      · simpa only [ite_eq_left rfl, ite_true] using
-          rank_post_owner_corridor_marker_count_le_four_of_changed_prefix
-          (hRun := hRun) (hOtherRun := hComparison) hm hn hbound hr hprev p T hActualBound
-              hOtherBound
-          oldHead newHead corridor (bridgeRest ++ sourceTail) (bridgeRest ++ actualTail)
-              (bridgeRest ++ inputTail)
-          hSourceCorridor hInputCorridor hActualCorridor
-          (by simp only [oldHead, List.length_append]; omega) (by
-            simp only [newHead, List.length_append]
-            omega)
-          hNextEnd hOtherNextEnd changed hDifferent a c ha hcan hnot hc
-          block H phasePrefix phaseTail hRotate hBlock M hPower
-      · simpa only [ite_eq_right (show (30 : ℕ) ≠ 15 by omega)] using
-          rank_post_owner_corridor_double_marker_count_le_three_of_changed_prefix
-          (hRun := hRun) (hOtherRun := hComparison) hm hn hbound hr hprev p T hActualBound
-              hOtherBound
-          oldHead newHead corridor (bridgeRest ++ sourceTail) (bridgeRest ++ actualTail)
-              (bridgeRest ++ inputTail)
-          hSourceCorridor hInputCorridor hActualCorridor
-          (by simp only [oldHead, List.length_append]; omega) (by
-            simp only [newHead, List.length_append]
-            omega)
-          hNextEnd hOtherNextEnd changed hDifferent a c ha hcan hnot hc
-          block H phasePrefix phaseTail hRotate hBlock M hPower
-    have hCountEq : (Finset.range M).filter (fun k =>
-        (signedOcc T p).1.length + (signedOcc T p).2.1.length ≤ phasePrefix.length + k *
-            block.length ∧
-          phasePrefix.length + k * block.length + (List.replicate d c.toWord).flatten.length ≤
-              newPrefix.length) =
-        (Finset.range M).filter (fun k =>
-          newHead.length ≤ phasePrefix.length + k * block.length ∧
-            phasePrefix.length + k * block.length + (List.replicate d c.toWord).flatten.length ≤
-              newHead.length + corridor.length) := by
-      ext k
-      simp only [Finset.mem_filter]
-      constructor
-      · rintro ⟨hk, hLow, hHigh⟩
-        have hEnd := hMarkerEnd k (Finset.mem_range.mp hk)
-        have hLength := congrArg List.length hNewPrefix
-        simp only [List.length_append] at hLength
-        have hMin : cut = bridge.length ∨ cut = testedEnd - newHead.length := min_choice _ _
-        refine ⟨hk, by omega, ?_⟩
-        rcases hMin with hMin | hMin <;> omega
-      · rintro ⟨hk, hLow, hHigh⟩
-        exact ⟨hk, by omega, by omega⟩
-    rw [hCountEq]
-    exact hCroppedBudget
+
+end
 include hRun in
 private theorem actual_shared_post_whole_owner_pattern_is_impossible
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
@@ -543,8 +565,9 @@ private theorem actual_shared_post_whole_owner_pattern_is_impossible
       a ha hcan hnot K hTail hTailLong c d e hc hd he between₁ between₂ hGuards
   exact hDifferent (hAgreement changed)
 
-include hRun in
-theorem rank_capped_prepared_owner_selected_marker_budget
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -578,7 +601,13 @@ theorem rank_capped_prepared_owner_selected_marker_budget
     (hBlock : block = (List.replicate d c.toWord).flatten ++ H)
     (M : ℕ)
     (hPower : (words T).toWord = phasePrefix ++ (List.replicate M block).flatten ++ phaseTail)
-    (hWindowEnd : phasePrefix.length + M * block.length ≤ testedEnd) :
+    (hWindowEnd : phasePrefix.length + M * block.length ≤ testedEnd)
+
+include hRun hm hn hbound hr hprev Hinput hCanonical oldPrefix newPrefix sourceTail inputTail
+    lostPrefix cap leftTail hSource hInput T i j hNoInterior hSourceRight hLastWhole
+    hOriginalCut hActualCut hLeftOnly hRetained hActualBound hChanged testedEnd hHeldEnd a c ha
+    hcan hnot hc hAvoid d hd block H phasePrefix phaseTail hRotate hBlock M hPower hWindowEnd in
+theorem rank_capped_prepared_owner_selected_marker_budget :
     ((Finset.range M).filter (fun k =>
       (signedOcc T i).1.length + (signedOcc T i).2.1.length ≤ phasePrefix.length + k *
           block.length ∧
@@ -758,6 +787,8 @@ theorem rank_capped_prepared_owner_selected_marker_budget
       (by simp only [oldHead, List.length_append]; omega)
       (by simp only [newHead, ownHead, List.length_append]; omega)
       testedEnd hHeldEnd hPatternEnd a ha hcan hnot 6 hTail hTailLong c c c hc hc hc H [] hGuards
+
+end
 
 end ActualPrefixStop
 end BurnsideX.Proof

@@ -45,7 +45,7 @@ horizontal edges in Seppäläinen (1998), equation (3.1), with the weight of sit
 read as the mark of the edge from `(i, y)` to `(i + 1, y)`. -/
 noncomputable def columnPassage (ω : Environment) (m n : ℕ) : ℝ :=
   ⨆ y : {y : Fin m → Fin (n + 1) // Monotone y},
-    ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y.1 i : ℕ) : ℤ))
+    ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y.val i : ℕ) : ℤ))
 
 /-- The family of one-site-per-column paths is nonempty: the constant height `0` is admissible. -/
 private instance nonempty_monotoneHeights (m n : ℕ) :
@@ -56,7 +56,7 @@ private instance nonempty_monotoneHeights (m n : ℕ) :
 heights, of the total weight of the chosen sites. Martin (2004), proof of Lemma 4.1. -/
 theorem columnPassage_def (ω : Environment) (m n : ℕ) :
     columnPassage ω m n = ⨆ y : {y : Fin m → Fin (n + 1) // Monotone y},
-      ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y.1 i : ℕ) : ℤ)) :=
+      ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y.val i : ℕ) : ℤ)) :=
   rfl
 
 /-- Every one-site-per-column path has total weight at most `T̃(m, n)`. Martin (2004),
@@ -66,7 +66,7 @@ theorem sum_le_columnPassage (ω : Environment) {m n : ℕ} (y : Fin m → Fin (
     ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y i : ℕ) : ℤ)) ≤ columnPassage ω m n := by
   rw [columnPassage_def]
   exact le_ciSup (f := fun y' : {y' : Fin m → Fin (n + 1) // Monotone y'} =>
-      ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y'.1 i : ℕ) : ℤ)))
+      ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y'.val i : ℕ) : ℤ)))
     (Set.finite_range _).bddAbove ⟨y, hy⟩
 
 /-- `T̃(m, n)` is attained by some one-site-per-column path. The family of paths is finite and
@@ -77,8 +77,8 @@ theorem exists_columnPassage_eq (ω : Environment) (m n : ℕ) :
       columnPassage ω m n = ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y i : ℕ) : ℤ)) := by
   obtain ⟨y, hy⟩ := exists_eq_ciSup_of_finite
     (f := fun y' : {y' : Fin m → Fin (n + 1) // Monotone y'} =>
-      ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y'.1 i : ℕ) : ℤ)))
-  exact ⟨y.1, y.2, by rw [columnPassage_def]; exact hy.symm⟩
+      ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y'.val i : ℕ) : ℤ)))
+  exact ⟨y.val, y.property, by rw [columnPassage_def]; exact hy.symm⟩
 
 /-- A common upper bound for the total weight of every one-site-per-column path bounds
 `T̃(m, n)`. Martin (2004), proof of Lemma 4.1. -/
@@ -87,7 +87,7 @@ theorem columnPassage_le_of_forall {ω : Environment} {m n : ℕ} {c : ℝ}
       ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y i : ℕ) : ℤ)) ≤ c) :
     columnPassage ω m n ≤ c := by
   rw [columnPassage_def]
-  exact ciSup_le fun y => h y.1 y.2
+  exact ciSup_le fun y => h y.val y.property
 
 /-- With no columns the passage time is the empty sum, which is `0`. Martin (2004),
 proof of Lemma 4.1: the only path with `m = 0` has no sites. -/
@@ -112,7 +112,7 @@ theorem measurable_columnPassage (m n : ℕ) :
     Measurable (fun ω : Environment => columnPassage ω m n) := by
   simp only [columnPassage_def]
   refine Measurable.iSup fun y => ?_
-  show Measurable fun ω : Environment => ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y.1 i : ℕ) : ℤ))
+  show Measurable fun ω : Environment => ∑ i : Fin m, ω (((i : ℕ) : ℤ), ((y.val i : ℕ) : ℤ))
   fun_prop
 
 /-- If the one-site weight has a finite mean, then `T̃(m, n)` is integrable under the product law.

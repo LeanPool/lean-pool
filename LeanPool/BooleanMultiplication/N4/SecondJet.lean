@@ -64,7 +64,7 @@ private theorem coeff_monomial_mul_targetANF
           (if s ∪ targetPair i j = t then (1 : F₂) else 0) := by
   rw [targetANF_eq_double_sum]
   simp only [Finset.mul_sum, mul_smul_comm, MonoidAlgebra.coeff_sum,
-    MonoidAlgebra.coeff_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply,
+    MonoidAlgebra.coeff_smul, sum_apply, smul_apply,
     smul_eq_mul, monomial_mul, coeff_monomial]
 
 private theorem hardQuinticProbe_coordinate (r : Fin 8) (t : Fin 7) :

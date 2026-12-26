@@ -60,7 +60,7 @@ local instance bakryBrownianDyadicUniform_pathBorel :
     BorelSpace C(Icc (0 : ℝ) 1, ℝ) := ⟨rfl⟩
 
 /-- The identity path `t ↦ t` on the unit interval, as a continuous map. -/
-def bakryBrownianDyadicLinearPath : C(Icc (0 : ℝ) 1, ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+def bakryBrownianDyadicLinearPath : C(Icc (0 : ℝ) 1, ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- The `N`-th partial sum of the Faber–Schauder series of Brownian motion on `[0, 1]`: the
 linear term `ω none • t` plus the dyadic levels `n < N` with coefficients from `ω`. -/

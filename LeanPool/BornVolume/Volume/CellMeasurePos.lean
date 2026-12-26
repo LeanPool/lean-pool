@@ -10,6 +10,7 @@ module
 
 public import LeanPool.BornVolume.Volume.MomentDirichletN
 public import LeanPool.BornVolume.Volume.VertexReplacement
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-!
 # The Fubini–Study measure of a region of the simplex
@@ -89,7 +90,7 @@ theorem volume_openSimplexFree :
 theorem replaceMap_apply {N : ℕ} (b : Fin N → ℝ) (i : Fin N) (t : Fin N → ℝ) (k : Fin N) :
     (replaceMap b i) t k = b k * t i + (if k = i then 0 else t k) := by
   classical
-  rw [replaceMap, Matrix.toLin'_apply]
+  rw [replaceMap, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
   change (∑ j, ((1 : Matrix (Fin N) (Fin N) ℝ).updateCol i b) k j * t j) = _
   rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ i), Matrix.updateCol_apply,
     ite_eq_left rfl]
@@ -119,7 +120,7 @@ Its cell is the simplex with the origin `0` moved to `b`: the image under the **
 /-- Coordinate formula for the apex linear part: `(apexLin b x) k = x k − (∑ x)·b k`. -/
 theorem apexLin_apply (b : Fin M → ℝ) (x : Fin M → ℝ) (k : Fin M) :
     (apexLin b) x k = x k - (∑ j, x j) * b k := by
-  rw [apexLin, Matrix.toLin'_apply]
+  rw [apexLin, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
   change ((1 - Matrix.of (fun (k : Fin M) (_ : Fin M) => b k)) *ᵥ x) k = _
   rw [Matrix.sub_mulVec, Pi.sub_apply, Matrix.one_mulVec]
   congr 1
@@ -127,7 +128,7 @@ theorem apexLin_apply (b : Fin M → ℝ) (x : Fin M → ℝ) (k : Fin M) :
 
 /-- `det (apexLin b) = 1 − ∑ b` (matrix determinant lemma via `det_one_sub_mul_comm`). -/
 theorem apexLin_det (b : Fin M → ℝ) : LinearMap.det (apexLin b) = 1 - ∑ k, b k := by
-  rw [apexLin, LinearMap.det_toLin']
+  rw [apexLin, Matrix.toLin'_apply', Matrix.det_mulVecLin]
   rw [show (Matrix.of (fun (k : Fin M) (_ : Fin M) => b k))
         = (Matrix.of (fun (k : Fin M) (_ : Fin 1) => b k))
           * (Matrix.of (fun (_ : Fin 1) (_ : Fin M) => (1 : ℝ))) from by

@@ -39,12 +39,12 @@ noncomputable instance submoduleSetFintype
   classical
   infer_instance
 
-lemma zmod2_val_eq_one_of_ne_zero (a : ZMod 2) (ha : a ≠ 0) : a.1 = 1 := by
-  have hlt : a.1 < 2 := a.2
-  have hne : a.1 ≠ 0 := fun h => ha ((ZMod.val_eq_zero a).mp h)
+lemma zmod2_val_eq_one_of_ne_zero (a : ZMod 2) (ha : a ≠ 0) : a.val = 1 := by
+  have hlt : a.val < 2 := a.isLt
+  have hne : a.val ≠ 0 := fun h => ha ((ZMod.val_eq_zero a).mp h)
   omega
 
-lemma zmod2_val_eq_zero_of_ne_one (a : ZMod 2) (ha : a ≠ 1) : a.1 = 0 := by
+lemma zmod2_val_eq_zero_of_ne_one (a : ZMod 2) (ha : a ≠ 1) : a.val = 0 := by
   fin_cases a
   · rfl
   contradiction
@@ -197,7 +197,7 @@ lemma ex_mem_submodule_non_orth_iff_non_orth_mem_basis {n : ℕ}
   · rintro ⟨s, hs, hsx⟩
     exact ⟨s, Submodule.subset_span hs, hsx⟩
 
-lemma weight_le_disj {n k : ℕ} {z : Fin n → (ZMod 2)} : hammingNorm z ≤ k ↔ ∑ i, (z i).1 ≤ k := by
+lemma weight_le_disj {n k : ℕ} {z : Fin n → (ZMod 2)} : hammingNorm z ≤ k ↔ ∑ i, (z i).val ≤ k := by
   simp +decide only [hammingNorm]
   rw [ Finset.card_filter ]
   exact iff_of_eq ( by congr; ext i; rcases z i with ( _ | _ | i ) <;> trivial )
@@ -346,7 +346,7 @@ lemma Matrix.is_ker_for_of_rank_sum_mutually_orth
       exact eq_tsub_of_add_eq ( by norm_num at *; linarith! )
     have h_finrank_M₂ : Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range M₂)) =
       Matrix.rank M₂ := by
-      rw [Matrix.rank_eq_finrank_span_row M₂]
+      rw [Matrix.finrank_span_range_row M₂]
       congr 1
     have h_subspace : Submodule.span (ZMod 2) (Set.range M₂) ≤ LinearMap.ker (Matrix.toLin' M₁) :=
       by

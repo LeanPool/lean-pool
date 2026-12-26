@@ -23,6 +23,6 @@ namespace AVRegularity
 orders `2 ≤ d ≤ D` only (the order range is structural, independent of the slots `K`). -/
 abbrev ConstituentEdges (D : ℕ) {ι : Type*} (h : ι → Type*) [∀ i, NormedAddCommGroup (h i)]
     [∀ i, NormedSpace ℝ (h i)] : Type _ :=
-  ∀ (v u : ι) (d : Finset.Icc 2 D), List (Constituent d.1 (h u) (h v))
+  ∀ (v u : ι) (d : Finset.Icc 2 D), List (Constituent d.val (h u) (h v))
 
 end AVRegularity

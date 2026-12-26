@@ -549,7 +549,7 @@ theorem successiveMinimum_zero_le_one [MeasurableSpace E] [BorelSpace E] [Nontri
   refine successiveMinimum_le one_pos (v := fun _ ↦ (x : E)) (fun _ ↦ ⟨?_, ?_⟩)
     ((linearIndependent_subsingleton_index_iff _).2 fun _ hx ↦ hx0 (Subtype.ext hx))
   · rwa [one_smul]
-  · exact x.2
+  · exact x.property
 
 end ZLattice
 

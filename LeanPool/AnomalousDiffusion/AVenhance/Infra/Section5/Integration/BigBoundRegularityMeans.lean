@@ -610,13 +610,13 @@ noncomputable def BigBoundRegularityMeans.oddPreimageFinset (S : Finset ℤ) :
 
 theorem BigBoundRegularityMeans.oddTsum_eq_preimage_sum
     (S : Finset ℤ) (F : {k : ℤ // Odd k} → ℝ)
-    (hzero : ∀ k, k.1 ∉ S → F k = 0) :
+    (hzero : ∀ k, k.val ∉ S → F k = 0) :
     (∑' k : {k : ℤ // Odd k}, F k) =
       ∑ k ∈ BigBoundRegularityMeans.oddPreimageFinset S, F k := by
   classical
   apply tsum_eq_sum
   intro k hk
-  have hnot : k.1 ∉ S := by
+  have hnot : k.val ∉ S := by
     intro hmem
     apply hk
     simp [BigBoundRegularityMeans.oddPreimageFinset, Set.Finite.mem_toFinset,
@@ -644,53 +644,53 @@ theorem cutoff1_meanZero_of_slice {β : ℝ} (I : Ingredients β)
       (hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq hlocal
     simpa using hz.deriv
   have hrep : cutoff1 I hΦ m κ T t = fun x =>
-      ∑ k ∈ U, deriv (I.xiMK m k.1) t *
-        vecDot (I.chiTilde hΦ m κ k.1 t x)
-          (G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+      ∑ k ∈ U, deriv (I.xiMK m k.val) t *
+        vecDot (I.chiTilde hΦ m κ k.val t x)
+          (G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     funext x
     unfold cutoff1
     exact BigBoundRegularityMeans.oddTsum_eq_preimage_sum S _ (fun k hk => by
-      simp [hxiDerivZero k.1 hk])
+      simp [hxiDerivZero k.val hk])
   have hqsm : ContDiff ℝ (⊤ : ℕ∞) (T t) := hTsm
   have hqper : IsZ2Periodic (T t) := hTper
   have hPsm (k : {k : ℤ // Odd k}) (hk : k ∈ U) :
-      ContDiff ℝ (⊤ : ℕ∞) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t) :=
-    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).1
+      ContDiff ℝ (⊤ : ℕ∞) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t) :=
+    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).1
   have hPper (k : {k : ℤ // Odd k}) (hk : k ∈ U) :
-      IsZ2Periodic (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t) :=
-    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).2.1
+      IsZ2Periodic (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t) :=
+    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).2.1
   have hPdiv (k : {k : ℤ // Odd k}) (hk : k ∈ U) (x : Vec 2) :
-      vecDiv (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t) x = 0 :=
-    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).2.2 x
+      vecDiv (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t) x = 0 :=
+    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).2.2 x
   have hpair (x : Vec 2) : cutoff1 I hΦ m κ T t x =
-      ∑ k ∈ U, deriv (I.xiMK m k.1) t *
+      ∑ k ∈ U, deriv (I.xiMK m k.val) t *
         vecDot (spaceGrad (T t) x)
-          (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) := by
+          (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t x) := by
     rw [hrep]
     apply Finset.sum_congr rfl
     intro k hk
     calc
-      _ = deriv (I.xiMK m k.1) t *
-          vecDot (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) (spaceGrad (T t) x)
+      _ = deriv (I.xiMK m k.val) t *
+          vecDot (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t x) (spaceGrad (T t) x)
               :=
-            congrArg (fun v => deriv (I.xiMK m k.1) t * v)
-              (BigBoundRegularityMeans.G_pairing_pushforward I hΦ m κ T k.1 t x
+            congrArg (fun v => deriv (I.xiMK m k.val) t * v)
+              (BigBoundRegularityMeans.G_pairing_pushforward I hΦ m κ T k.val t x
                 (hTsm.of_le (by norm_num)))
-      _ = deriv (I.xiMK m k.1) t *
-          vecDot (spaceGrad (T t) x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x)
+      _ = deriv (I.xiMK m k.val) t *
+          vecDot (spaceGrad (T t) x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t x)
               := by
             rw [BigBoundRegularityMeans.vecDot_comm]
   unfold MeanZeroOn
   have hmean := BigBoundRegularityMeans.meanZeroOn_weighted_grad_pairing U
-    (fun k => deriv (I.xiMK m k.1) t) (fun _ => T t)
-    (fun k => BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t)
+    (fun k => deriv (I.xiMK m k.val) t) (fun _ => T t)
+    (fun k => BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t)
     (fun _ _ => hqsm) (fun _ _ => hqper) hPsm hPper hPdiv
   calc
     (∫ x in unitCube, cutoff1 I hΦ m κ T t x) =
         ∫ x in unitCube, ∑ k ∈ U,
-          deriv (I.xiMK m k.1) t *
+          deriv (I.xiMK m k.val) t *
             vecDot (spaceGrad (T t) x)
-              (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) := by
+              (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t x) := by
           congr 1
           funext x
           exact hpair x
@@ -748,62 +748,62 @@ theorem twistie1_meanZero_of_slice {β : ℝ} (I : Ingredients β)
     exact BigBoundRegularityMeans.vecDiv_contDiff_infty hVsm
   have hQper : IsZ2Periodic Q := BigBoundRegularityMeans.vecDiv_isZ2Periodic hVsm hVper
   have hrepr : twistie1 I hΦ m κ T t = fun x =>
-      ∑ k ∈ U, I.xiMK m k.1 t *
-        vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) := by
+      ∑ k ∈ U, I.xiMK m k.val t *
+        vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t x) := by
     funext x
     unfold twistie1
     have hsum := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-      (fun k => vecDot (I.chiTilde hΦ m κ k.1 t x)
-        ((flowGradK I hΦ m k.1 t x).mulVec (gradDiv
+      (fun k => vecDot (I.chiTilde hΦ m κ k.val t x)
+        ((flowGradK I hΦ m k.val t x).mulVec (gradDiv
           (fun s y => (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
             (spaceGrad (T s) y)) t x)))
-    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t *
-        vecDot (I.chiTilde hΦ m κ k.1 t x)
-          ((flowGradK I hΦ m k.1 t x).mulVec (gradDiv
+    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t *
+        vecDot (I.chiTilde hΦ m κ k.val t x)
+          ((flowGradK I hΦ m k.val t x).mulVec (gradDiv
             (fun s y => (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
               (spaceGrad (T s) y)) t x))) =
-        ∑ k ∈ U, I.xiMK m k.1 t *
-          vecDot (I.chiTilde hΦ m κ k.1 t x)
-            ((flowGradK I hΦ m k.1 t x).mulVec (gradDiv
+        ∑ k ∈ U, I.xiMK m k.val t *
+          vecDot (I.chiTilde hΦ m κ k.val t x)
+            ((flowGradK I hΦ m k.val t x).mulVec (gradDiv
               (fun s y => (I.Kmat κ m s + I.sMat hΦ m κ s y).mulVec
                 (spaceGrad (T s) y)) t x)) from by
           simpa only [smul_eq_mul] using hsum]
     apply Finset.sum_congr rfl
     intro k hk
     have hG := G_eq_flowGrad_mulVec I hΦ m
-      (fun _ y => Q y) (lIdx β I.Λ m k.1) t x
+      (fun _ y => Q y) (lIdx β I.Λ m k.val) t x
       ((hQsm.differentiable (by norm_num) x).hasFDerivAt)
-      ((xFlow_spatial_contDiff_two I hΦ m (lIdx β I.Λ m k.1) t).differentiable
-        (by norm_num) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)).hasFDerivAt
-      (BigBoundRegularityMeans.xFlowInv_right_inverse I hΦ m (lIdx β I.Λ m k.1) t x)
+      ((xFlow_spatial_contDiff_two I hΦ m (lIdx β I.Λ m k.val) t).differentiable
+        (by norm_num) (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)).hasFDerivAt
+      (BigBoundRegularityMeans.xFlowInv_right_inverse I hΦ m (lIdx β I.Λ m k.val) t x)
     have hpair := BigBoundRegularityMeans.G_pairing_pushforward I hΦ m κ (fun _ y => Q y)
-      k.1 t x (hQsm.of_le (by norm_num))
-    have hG' : G I hΦ m (fun _ y => Q y) (lIdx β I.Λ m k.1) t x =
-        (flowGradK I hΦ m k.1 t x).mulVec (spaceGrad Q x) := by
+      k.val t x (hQsm.of_le (by norm_num))
+    have hG' : G I hΦ m (fun _ y => Q y) (lIdx β I.Λ m k.val) t x =
+        (flowGradK I hΦ m k.val t x).mulVec (spaceGrad Q x) := by
       simpa [flowGradK] using hG
-    change I.xiMK m k.1 t * vecDot
-      (I.chiTilde hΦ m κ k.1 t x)
-      ((flowGradK I hΦ m k.1 t x).mulVec (spaceGrad Q x)) = _
+    change I.xiMK m k.val t * vecDot
+      (I.chiTilde hΦ m κ k.val t x)
+      ((flowGradK I hΦ m k.val t x).mulVec (spaceGrad Q x)) = _
     calc
-      _ = I.xiMK m k.1 t * vecDot
-          (I.chiTilde hΦ m κ k.1 t x)
-          (G I hΦ m (fun _ y => Q y) (lIdx β I.Λ m k.1) t x) := by
+      _ = I.xiMK m k.val t * vecDot
+          (I.chiTilde hΦ m κ k.val t x)
+          (G I hΦ m (fun _ y => Q y) (lIdx β I.Λ m k.val) t x) := by
             rw [← hG']
-      _ = I.xiMK m k.1 t *
-          vecDot (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) (spaceGrad Q x) :=
-            congrArg (fun v => I.xiMK m k.1 t * v) hpair
-      _ = I.xiMK m k.1 t *
-          vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) := by
+      _ = I.xiMK m k.val t *
+          vecDot (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t x) (spaceGrad Q x) :=
+            congrArg (fun v => I.xiMK m k.val t * v) hpair
+      _ = I.xiMK m k.val t *
+          vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ ↑k t x) := by
             rw [BigBoundRegularityMeans.vecDot_comm]
   have hPdiv (k : {k : ℤ // Odd k}) (hk : k ∈ U) (x : Vec 2) :
-      vecDiv (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t) x = 0 :=
-    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).2.2 x
+      vecDiv (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t) x = 0 :=
+    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).2.2 x
   have hmean := BigBoundRegularityMeans.meanZeroOn_weighted_grad_pairing U
-    (fun k => I.xiMK m k.1 t) (fun _ => Q)
-    (fun k => BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t)
+    (fun k => I.xiMK m k.val t) (fun _ => Q)
+    (fun k => BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t)
     (fun _ _ => hQsm) (fun _ _ => hQper)
-    (fun k _ => (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).1)
-    (fun k _ => (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).2.1) hPdiv
+    (fun k _ => (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).1)
+    (fun k _ => (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).2.1) hPdiv
   unfold MeanZeroOn at hmean ⊢
   rw [hrepr]
   exact hmean
@@ -825,61 +825,61 @@ theorem tiny_meanZero_of_slice {β : ℝ} (I : Ingredients β)
   have hrepr :
       (fun x => tiny I hΦ m κ d e t x) = fun x =>
         vecDiv (fun y => d t y + e t y) x +
-          ∑ k ∈ U, I.xiMK m k.1 t *
+          ∑ k ∈ U, I.xiMK m k.val t *
             vecDot (spaceGrad Q x)
-              (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) := by
+              (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t x) := by
     funext x
     unfold tiny
     have hsum := xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-      (fun k => vecDot (I.chiTilde hΦ m κ k.1 t x)
-        ((flowGradK I hΦ m k.1 t x).mulVec (gradDiv e t x)))
-    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t *
-        vecDot (I.chiTilde hΦ m κ k.1 t x)
-          ((flowGradK I hΦ m k.1 t x).mulVec (gradDiv e t x))) =
-        ∑ k ∈ U, I.xiMK m k.1 t *
-          vecDot (I.chiTilde hΦ m κ k.1 t x)
-            ((flowGradK I hΦ m k.1 t x).mulVec (gradDiv e t x)) from by
+      (fun k => vecDot (I.chiTilde hΦ m κ k.val t x)
+        ((flowGradK I hΦ m k.val t x).mulVec (gradDiv e t x)))
+    rw [show (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t *
+        vecDot (I.chiTilde hΦ m κ k.val t x)
+          ((flowGradK I hΦ m k.val t x).mulVec (gradDiv e t x))) =
+        ∑ k ∈ U, I.xiMK m k.val t *
+          vecDot (I.chiTilde hΦ m κ k.val t x)
+            ((flowGradK I hΦ m k.val t x).mulVec (gradDiv e t x)) from by
           simpa only [smul_eq_mul] using hsum]
     apply congrArg (fun r : ℝ => vecDiv (fun y => d t y + e t y) x + r)
     apply Finset.sum_congr rfl
     intro k hk
     have hG := G_eq_flowGrad_mulVec I hΦ m
-      (fun _ y => Q y) (lIdx β I.Λ m k.1) t x
+      (fun _ y => Q y) (lIdx β I.Λ m k.val) t x
       ((hQsm.differentiable (by norm_num) x).hasFDerivAt)
-      ((xFlow_spatial_contDiff_two I hΦ m (lIdx β I.Λ m k.1) t).differentiable
-        (by norm_num) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)).hasFDerivAt
-      (BigBoundRegularityMeans.xFlowInv_right_inverse I hΦ m (lIdx β I.Λ m k.1) t x)
+      ((xFlow_spatial_contDiff_two I hΦ m (lIdx β I.Λ m k.val) t).differentiable
+        (by norm_num) (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)).hasFDerivAt
+      (BigBoundRegularityMeans.xFlowInv_right_inverse I hΦ m (lIdx β I.Λ m k.val) t x)
     have hpair := BigBoundRegularityMeans.G_pairing_pushforward I hΦ m κ (fun _ y => Q y)
-      k.1 t x (hQsm.of_le (by norm_num))
-    have hG' : G I hΦ m (fun _ y => Q y) (lIdx β I.Λ m k.1) t x =
-        (flowGradK I hΦ m k.1 t x).mulVec (spaceGrad Q x) := by
+      k.val t x (hQsm.of_le (by norm_num))
+    have hG' : G I hΦ m (fun _ y => Q y) (lIdx β I.Λ m k.val) t x =
+        (flowGradK I hΦ m k.val t x).mulVec (spaceGrad Q x) := by
       simpa [flowGradK] using hG
-    change I.xiMK m k.1 t *
-      vecDot (I.chiTilde hΦ m κ k.1 t x)
-        ((flowGradK I hΦ m k.1 t x).mulVec (spaceGrad Q x)) = _
+    change I.xiMK m k.val t *
+      vecDot (I.chiTilde hΦ m κ k.val t x)
+        ((flowGradK I hΦ m k.val t x).mulVec (spaceGrad Q x)) = _
     calc
-      _ = I.xiMK m k.1 t * vecDot
-          (I.chiTilde hΦ m κ k.1 t x)
-          (G I hΦ m (fun _ y => Q y) (lIdx β I.Λ m k.1) t x) := by
+      _ = I.xiMK m k.val t * vecDot
+          (I.chiTilde hΦ m κ k.val t x)
+          (G I hΦ m (fun _ y => Q y) (lIdx β I.Λ m k.val) t x) := by
             rw [← hG']
-      _ = I.xiMK m k.1 t *
-          vecDot (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) (spaceGrad Q x) :=
-            congrArg (fun v => I.xiMK m k.1 t * v) hpair
-      _ = I.xiMK m k.1 t *
-          vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) := by
+      _ = I.xiMK m k.val t *
+          vecDot (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t x) (spaceGrad Q x) :=
+            congrArg (fun v => I.xiMK m k.val t * v) hpair
+      _ = I.xiMK m k.val t *
+          vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ ↑k t x) := by
             rw [BigBoundRegularityMeans.vecDot_comm]
   let H : {k : ℤ // Odd k} → Vec 2 → Vec 2 := fun k y =>
-    Q y • BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t y
+    Q y • BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t y
   let W : Vec 2 → Vec 2 := fun y => d t y + e t y +
-    ∑ k ∈ U, I.xiMK m k.1 t • H k y
+    ∑ k ∈ U, I.xiMK m k.val t • H k y
   have hHsm (k : {k : ℤ // Odd k}) (_hk : k ∈ U) :
       ContDiff ℝ (⊤ : ℕ∞) (H k) := by
-    exact hQsm.smul (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).1
+    exact hQsm.smul (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).1
   have hHper (k : {k : ℤ // Odd k}) (_hk : k ∈ U) : IsZ2Periodic (H k) := by
     intro z x
     change Q (x + latticeShift z) •
-        BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t (x + latticeShift z) = _
-    rw [hQper z x, (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).2.1 z x]
+        BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t (x + latticeShift z) = _
+    rw [hQper z x, (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).2.1 z x]
   have hBaseSm : ContDiff ℝ (⊤ : ℕ∞) (fun y => d t y + e t y) := hdsm.add hesm
   have hBasePer : IsZ2Periodic (fun y => d t y + e t y) := by
     intro z x
@@ -887,18 +887,18 @@ theorem tiny_meanZero_of_slice {β : ℝ} (I : Ingredients β)
       d t x + e t x
     rw [hdper z x, heper z x]
   have hSumSm : ContDiff ℝ (⊤ : ℕ∞) (fun y =>
-      ∑ k ∈ U, I.xiMK m k.1 t • H k y) := by
+      ∑ k ∈ U, I.xiMK m k.val t • H k y) := by
     apply ContDiff.sum
     intro k hk
     exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-      (fun _ : Vec 2 => I.xiMK m k.1 t)).smul (hHsm k hk)
+      (fun _ : Vec 2 => I.xiMK m k.val t)).smul (hHsm k hk)
   have hSumPer : IsZ2Periodic (fun y =>
-      ∑ k ∈ U, I.xiMK m k.1 t • H k y) := by
+      ∑ k ∈ U, I.xiMK m k.val t • H k y) := by
     intro z x
     funext i
     simp only [Finset.sum_apply, Pi.smul_apply]
-    change (∑ k ∈ U, I.xiMK m k.1 t * H k (x + latticeShift z) i) =
-      ∑ k ∈ U, I.xiMK m k.1 t * H k x i
+    change (∑ k ∈ U, I.xiMK m k.val t * H k (x + latticeShift z) i) =
+      ∑ k ∈ U, I.xiMK m k.val t * H k x i
     apply Finset.sum_congr rfl
     intro k hk
     rw [congrFun (hHper k hk z x) i]
@@ -906,11 +906,11 @@ theorem tiny_meanZero_of_slice {β : ℝ} (I : Ingredients β)
   have hWper : IsZ2Periodic W := by
     intro z x
     change (fun y => d t y + e t y) (x + latticeShift z) +
-        (fun y => ∑ k ∈ U, I.xiMK m k.1 t • H k y) (x + latticeShift z) = _
+        (fun y => ∑ k ∈ U, I.xiMK m k.val t • H k y) (x + latticeShift z) = _
     rw [hBasePer z x, hSumPer z x]
   have hsumDer (x : Vec 2) : HasFDerivAt
-      (fun y => ∑ k ∈ U, I.xiMK m k.1 t • H k y)
-      (fderiv ℝ (fun y => ∑ k ∈ U, I.xiMK m k.1 t • H k y) x) x :=
+      (fun y => ∑ k ∈ U, I.xiMK m k.val t • H k y)
+      (fderiv ℝ (fun y => ∑ k ∈ U, I.xiMK m k.val t • H k y) x) x :=
     (hSumSm.differentiable (by simp) x).hasFDerivAt
   have hbaseDer (x : Vec 2) : HasFDerivAt (fun y => d t y + e t y)
       (fderiv ℝ (fun y => d t y + e t y) x) x :=
@@ -919,24 +919,24 @@ theorem tiny_meanZero_of_slice {β : ℝ} (I : Ingredients β)
       HasFDerivAt (H k) (fderiv ℝ (H k) x) x :=
     (hHsm k hk).differentiable (by simp) x |>.hasFDerivAt
   have hPdiv (k : {k : ℤ // Odd k}) (hk : k ∈ U) (x : Vec 2) :
-      vecDiv (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t) x = 0 :=
-    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).2.2 x
+      vecDiv (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t) x = 0 :=
+    (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).2.2 x
   have hpoint (x : Vec 2) : vecDiv W x =
       vecDiv (fun y => d t y + e t y) x +
-        ∑ k ∈ U, I.xiMK m k.1 t *
-          vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) := by
+        ∑ k ∈ U, I.xiMK m k.val t *
+          vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ ↑k t x) := by
     rw [vecDiv_add_of_hasFDerivAt (hbaseDer x) (hsumDer x)]
-    rw [vecDiv_finite_weighted_sum U (fun k => I.xiMK m k.1 t) H x
+    rw [vecDiv_finite_weighted_sum U (fun k => I.xiMK m k.val t) H x
       (fun k hk => hHder k hk x)]
     apply congrArg (fun r : ℝ => vecDiv (fun y => d t y + e t y) x + r)
     apply Finset.sum_congr rfl
     intro k hk
     have hdiv : vecDiv (H k) x =
-        vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t x) := by
-      change vecDiv (fun y => Q y • BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.1 t y) x
+        vecDot (spaceGrad Q x) (BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t x) := by
+      change vecDiv (fun y => Q y • BigBoundRegularityMeans.chiPushforwardFlux I hΦ m κ k.val t y) x
           = _
       rw [BigBoundRegularityMeans.vecDiv_scalar_mul hQsm
-          (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.1 t).1,
+          (BigBoundRegularityMeans.chiPushforwardFlux_regular I hΦ m κ k.val t).1,
         hPdiv k hk x]
       simp
     rw [hdiv]

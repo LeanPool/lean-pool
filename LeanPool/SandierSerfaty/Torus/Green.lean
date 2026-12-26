@@ -83,7 +83,7 @@ theorem integrableOn_torusDomain_of_locallyIntegrable {f : ℂ → ℝ}
     (hloc.integrableOn_isCompact hbd.isCompact_closure).mono_set subset_closure
   have hper' : ∀ (g : Γ) (x : ℂ), f (g +ᵥ x) = f x := fun g x => by
     have : g +ᵥ x = (g : ℂ) + x := rfl
-    rw [this, add_comm]; exact hper g g.2 x
+    rw [this, add_comm]; exact hper g g.property x
   exact (hfdD.integrableOn_iff (torusDomain_spec Γ).1 hper').1 hDint
 
 /-- A periodic function that is continuous off `Γ` and has a log singularity with continuous regular

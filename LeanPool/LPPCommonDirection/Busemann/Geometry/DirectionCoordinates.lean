@@ -27,37 +27,37 @@ namespace LPP.Busemann
 segment, as used in eq:face-ends of the no-three-geodesics argument. -/
 noncomputable def directionCoordinateHomeomorph :
     InteriorDirection ≃ₜ Set.Ioo (0 : ℝ) 1 where
-  toFun ξ := ⟨(ξ.1.1 : ℝ), by
+  toFun ξ := ⟨(ξ.val.1 : ℝ), by
     constructor
-    · exact_mod_cast ξ.2.1
-    · have hp : 0 < (ξ.1.2 : ℝ) := by exact_mod_cast ξ.2.2.1
-      linarith only [ξ.2.2.2, hp]⟩
-  invFun t := ⟨(Real.toNNReal t.1, Real.toNNReal (1 - t.1)), by
+    · exact_mod_cast ξ.property.1
+    · have hp : 0 < (ξ.val.2 : ℝ) := by exact_mod_cast ξ.property.2.1
+      linarith only [ξ.property.2.2, hp]⟩
+  invFun t := ⟨(Real.toNNReal t.val, Real.toNNReal (1 - t.val)), by
     constructor
-    · exact Real.toNNReal_pos.mpr t.2.1
+    · exact Real.toNNReal_pos.mpr t.property.1
     constructor
-    · exact Real.toNNReal_pos.mpr (sub_pos.mpr t.2.2)
-    · rw [Real.coe_toNNReal _ t.2.1.le,
-        Real.coe_toNNReal _ (sub_nonneg.mpr t.2.2.le)]
+    · exact Real.toNNReal_pos.mpr (sub_pos.mpr t.property.2)
+    · rw [Real.coe_toNNReal _ t.property.1.le,
+        Real.coe_toNNReal _ (sub_nonneg.mpr t.property.2.le)]
       ring⟩
   left_inv ξ := by
     apply Subtype.ext
     apply Prod.ext
     · exact Real.toNNReal_coe
-    · have heq : 1 - (ξ.1.1 : ℝ) = (ξ.1.2 : ℝ) := by
-        linarith only [ξ.2.2.2]
-      change Real.toNNReal (1 - (ξ.1.1 : ℝ)) = ξ.1.2
+    · have heq : 1 - (ξ.val.1 : ℝ) = (ξ.val.2 : ℝ) := by
+        linarith only [ξ.property.2.2]
+      change Real.toNNReal (1 - (ξ.val.1 : ℝ)) = ξ.val.2
       rw [heq, Real.toNNReal_coe]
   right_inv t := by
     apply Subtype.ext
-    exact Real.coe_toNNReal _ t.2.1.le
+    exact Real.coe_toNNReal _ t.property.1.le
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
 /-- The first real coordinate uniquely determines an interior direction,
 as used in the direction ordering of eq:face-ends. -/
 theorem interiorDirection_eq_of_first_coordinate {ξ ζ : InteriorDirection}
-    (h : (ξ.1.1 : ℝ) = (ζ.1.1 : ℝ)) : ξ = ζ := by
+    (h : (ξ.val.1 : ℝ) = (ζ.val.1 : ℝ)) : ξ = ζ := by
   apply directionCoordinateHomeomorph.injective
   exact Subtype.ext h
 

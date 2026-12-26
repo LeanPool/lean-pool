@@ -53,7 +53,7 @@ theorem mem_range_mulLeft_iff_cols
     rcases (LinearMap.mem_range).1 hM with ⟨X, rfl⟩
     refine (LinearMap.mem_range).2 ?_
     refine ⟨X.col j, ?_⟩
-    simp [LinearMap.mulLeft_apply, Matrix.toLin'_apply, col_mul_eq_mulVec_col]
+    simp [LinearMap.mulLeft_apply, Matrix.mulVecLin_apply, col_mul_eq_mulVec_col]
   · intro hcols
     have hcols' : ∀ j : Fin D, ∃ x : Fin D → ℂ, (Matrix.toLin' P) x = M.col j :=
       fun j => (LinearMap.mem_range).1 (hcols j)
@@ -68,7 +68,7 @@ theorem mem_range_mulLeft_iff_cols
     apply Matrix.ext_col
     intro j
     have hx' : P *ᵥ (x j) = M.col j := by
-      simpa [Matrix.toLin'_apply] using hx j
+      simpa [Matrix.mulVecLin_apply] using hx j
     calc
       (P * X).col j = P *ᵥ (X.col j) := col_mul_eq_mulVec_col
       _ = P *ᵥ (x j) := by simp [hXcol]
@@ -94,17 +94,17 @@ theorem mem_colRangeSubmodule
 noncomputable def colRangeSubmoduleEquiv (P : Matrix (Fin D) (Fin D) ℂ) :
     colRangeSubmodule (D := D) P ≃ₗ[ℂ]
       (Fin D → LinearMap.range (Matrix.toLin' P)) where
-  toFun M j := ⟨M.1.col j, M.2 j (Set.mem_univ j)⟩
+  toFun M j := ⟨M.val.col j, M.property j (Set.mem_univ j)⟩
   invFun f :=
-    ⟨fun i j => (f j).1 i, by
+    ⟨fun i j => (f j).val i, by
       intro j _
-      change Matrix.col (fun i k => (f k).1 i : Matrix (Fin D) (Fin D) ℂ) j ∈
+      change Matrix.col (fun i k => (f k).val i : Matrix (Fin D) (Fin D) ℂ) j ∈
         LinearMap.range (Matrix.toLin' P)
       have hcol :
-          Matrix.col (fun i k => (f k).1 i : Matrix (Fin D) (Fin D) ℂ) j = (f j).1 := by
+          Matrix.col (fun i k => (f k).val i : Matrix (Fin D) (Fin D) ℂ) j = (f j).val := by
         ext i
         rfl
-      exact hcol.symm ▸ (f j).2⟩
+      exact hcol.symm ▸ (f j).property⟩
   left_inv M := by
     ext i j
     rfl
@@ -164,7 +164,7 @@ theorem vecMulVec_mem_range_mulLeft_mulRight
   rcases (LinearMap.mem_range).1 hφ with ⟨y, hy⟩
   rcases (LinearMap.mem_range).1 hψ with ⟨z, hz⟩
   have hy' : P *ᵥ y = φ := by
-    simpa [Matrix.toLin'_apply] using hy
+    simpa [Matrix.mulVecLin_apply] using hy
   have hz' : z ᵥ* Q = ψ := by
     simpa [Matrix.vecMulLinear_apply] using hz
   simpa [LinearMap.comp_apply, Matrix.vecMulVec_mul, Matrix.mul_vecMulVec, hy', hz'] using

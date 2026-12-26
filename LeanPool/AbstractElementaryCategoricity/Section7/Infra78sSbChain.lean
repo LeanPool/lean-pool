@@ -87,15 +87,15 @@ theorem infra_78s_sb_chain {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   let A0 : ∀ α : (Order.succ θ).ord.ToType,
       (∀ β, β < α → General.SbPair78 W hμ (M.j i) (M.R i) (M.Sb i)) →
         Set (Occurrence K S (W.asSystem hκ (M.Xs i))) := fun α IH =>
-    anc ∪ ⋃ β : {β // β < α}, Set.range (IH β.1 β.2).fa.mapOcc
+    anc ∪ ⋃ β : {β // β < α}, Set.range (IH β.val β.property).fa.mapOcc
   let B0 : ∀ α : (Order.succ θ).ord.ToType,
       (∀ β, β < α → General.SbPair78 W hμ (M.j i) (M.R i) (M.Sb i)) →
         Set (Occurrence K S (W.asSystem hκ (M.Ys i))) := fun α IH =>
-    bset ∪ ⋃ β : {β // β < α}, Set.range (IH β.1 β.2).fv.mapOcc
+    bset ∪ ⋃ β : {β // β < α}, Set.range (IH β.val β.property).fv.mapOcc
   have hA0 : ∀ α IH, A0 α IH ⊆ M.R i := fun α IH =>
-    Set.union_subset hancR (Set.iUnion_subset fun β => (IH β.1 β.2).rA)
+    Set.union_subset hancR (Set.iUnion_subset fun β => (IH β.val β.property).rA)
   have hB0 : ∀ α IH, B0 α IH ⊆ M.Sb i := fun α IH =>
-    Set.union_subset hbS (Set.iUnion_subset fun β => (IH β.1 β.2).rV)
+    Set.union_subset hbS (Set.iUnion_subset fun β => (IH β.val β.property).rV)
   have hcA0 : ∀ α IH, #(A0 α IH) ≤ μ := fun α IH => by
     refine (Cardinal.mk_union_le _ _).trans ((add_le_add hanc ?_).trans (add_eq_self hμ0).le)
     refine (Cardinal.mk_iUnion_le _).trans ((mul_le_mul' ((mk_subtype_le _).trans hιμ)

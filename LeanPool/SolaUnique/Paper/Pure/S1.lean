@@ -127,7 +127,7 @@ structure IsAdaptedSequence {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n) (P : 
         (if hx : x ∈ closure (Ω : Set (Fin n → ℝ)) then φ ⟨x, hx⟩ else 0) *
           (separationSign i * f j x))
       atTop
-      (𝓝 (∫ y, φ ⟨y, carrier_subset_closure P Ω y.2⟩ ∂(lam i : Measure ↥(P.carrier Ω))))
+      (𝓝 (∫ y, φ ⟨y, carrier_subset_closure P Ω y.property⟩ ∂(lam i : Measure ↥(P.carrier Ω))))
 
 end PLaplace.Paper
 

@@ -27,7 +27,7 @@ theorem sc2 {V E : Type*} [Finite V] [Fintype E]
       (fun phi pi :
           { psi : PartialEdgeColoring E k //
             IsProperEdgeColoring G psi ∧ IsOneEdgeUncolored psi e0 } =>
-        StableColoring T C phi.1 pi.1) := by
+        StableColoring T C phi.val pi.val) := by
   classical
   let _ := Fintype.ofFinite V
   constructor
@@ -40,10 +40,10 @@ theorem sc2 {V E : Type*} [Finite V] [Fintype E]
       rfl
   · intro a b hab
     have hmiss : ∀ v, v ∈ TreeSequenceVertexSet T →
-        MissingColors G b.1 v = MissingColors G a.1 v := by
+        MissingColors G b.val v = MissingColors G a.val v := by
       intro v hv
       exact hab.2 v hv
-    have htree : TreeMissingColors b.1 T = TreeMissingColors a.1 T := by
+    have htree : TreeMissingColors b.val T = TreeMissingColors a.val T := by
       ext c
       unfold TreeMissingColors
       simp only [Finset.mem_biUnion]
@@ -52,19 +52,19 @@ theorem sc2 {V E : Type*} [Finite V] [Fintype E]
         exact ⟨v, hv, by rw [← hmiss v hv]; exact hc⟩
       · rintro ⟨v, hv, hc⟩
         exact ⟨v, hv, by rw [hmiss v hv]; exact hc⟩
-    apply (sc1 G e0 T C b.1 a.1 b.2.1 b.2.2 a.2.1 a.2.2).2
+    apply (sc1 G e0 T C b.val a.val b.property.1 b.property.2 a.property.1 a.property.2).2
     intro f hf h
-    have hcrit := (sc1 G e0 T C a.1 b.1 a.2.1 a.2.2 b.2.1 b.2.2).mp hab
+    have hcrit := (sc1 G e0 T C a.val b.val a.property.1 a.property.2 b.property.1 b.property.2).mp hab
     rw [htree] at h
     rcases h with hb | ha
     · exact (hcrit f hf (Or.inr hb)).symm
     · exact (hcrit f hf (Or.inl ha)).symm
   · intro a b c hab hbc
     have hmissAB : ∀ v, v ∈ TreeSequenceVertexSet T →
-        MissingColors G b.1 v = MissingColors G a.1 v := by
+        MissingColors G b.val v = MissingColors G a.val v := by
       intro v hv
       exact hab.2 v hv
-    have htreeAB : TreeMissingColors b.1 T = TreeMissingColors a.1 T := by
+    have htreeAB : TreeMissingColors b.val T = TreeMissingColors a.val T := by
       ext x
       unfold TreeMissingColors
       simp only [Finset.mem_biUnion]
@@ -73,16 +73,16 @@ theorem sc2 {V E : Type*} [Finite V] [Fintype E]
         exact ⟨v, hv, by rw [← hmissAB v hv]; exact hx⟩
       · rintro ⟨v, hv, hx⟩
         exact ⟨v, hv, by rw [hmissAB v hv]; exact hx⟩
-    apply (sc1 G e0 T C a.1 c.1 a.2.1 a.2.2 c.2.1 c.2.2).2
-    have hcritAB := (sc1 G e0 T C a.1 b.1 a.2.1 a.2.2 b.2.1 b.2.2).mp hab
-    have hcritBC := (sc1 G e0 T C b.1 c.1 b.2.1 b.2.2 c.2.1 c.2.2).mp hbc
+    apply (sc1 G e0 T C a.val c.val a.property.1 a.property.2 c.property.1 c.property.2).2
+    have hcritAB := (sc1 G e0 T C a.val b.val a.property.1 a.property.2 b.property.1 b.property.2).mp hab
+    have hcritBC := (sc1 G e0 T C b.val c.val b.property.1 b.property.2 c.property.1 c.property.2).mp hbc
     intro f hf h
     rcases h with ha | hc
-    · have habf : b.1 f = a.1 f := by
+    · have habf : b.val f = a.val f := by
         apply hcritAB f hf
         left
         exact ha
-      have hbcf : c.1 f = b.1 f := by
+      have hbcf : c.val f = b.val f := by
         apply hcritBC f hf
         left
         rcases ha with ⟨color, hcolor, haf⟩
@@ -92,13 +92,13 @@ theorem sc2 {V E : Type*} [Finite V] [Fintype E]
         · rw [habf]
           exact haf
       exact hbcf.trans habf
-    · have hbcf : c.1 f = b.1 f := by
+    · have hbcf : c.val f = b.val f := by
         apply hcritBC f hf
         right
         have hcB := hc
         rw [← htreeAB] at hcB
         exact hcB
-      have habf : b.1 f = a.1 f := by
+      have habf : b.val f = a.val f := by
         apply hcritAB f hf
         right
         rcases hc with ⟨color, hcolor, hcf⟩

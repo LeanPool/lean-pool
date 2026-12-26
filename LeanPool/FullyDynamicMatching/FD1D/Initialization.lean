@@ -55,7 +55,7 @@ def assignmentState {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ℕ}
 @[simp]
 theorem assignmentState_count {ι : Type*} [Fintype ι]
     [DecidableEq ι] {m : ℕ} (ω : Assignment ι m) (i : ι) :
-    (assignmentState ω).1 i = assignmentCount ω i :=
+    (assignmentState ω).val i = assignmentCount ω i :=
   rfl
 
 /-- Postcompose every assignment with a location permutation. -/
@@ -73,17 +73,17 @@ theorem assignmentPerm_apply {ι : Type*} {m : ℕ}
 def inventoryStatePerm {ι : Type*} [Fintype ι] {m : ℕ}
     (e : Equiv.Perm ι) : Equiv.Perm (InventoryState ι m) where
   toFun x :=
-    ⟨fun i => x.1 (e.symm i), by
+    ⟨fun i => x.val (e.symm i), by
       calc
-        ∑ i, x.1 (e.symm i) = ∑ i, x.1 i :=
-          Equiv.sum_comp e.symm x.1
-        _ = m := x.2⟩
+        ∑ i, x.val (e.symm i) = ∑ i, x.val i :=
+          Equiv.sum_comp e.symm x.val
+        _ = m := x.property⟩
   invFun x :=
-    ⟨fun i => x.1 (e i), by
+    ⟨fun i => x.val (e i), by
       calc
-        ∑ i, x.1 (e i) = ∑ i, x.1 i :=
-          Equiv.sum_comp e x.1
-        _ = m := x.2⟩
+        ∑ i, x.val (e i) = ∑ i, x.val i :=
+          Equiv.sum_comp e x.val
+        _ = m := x.property⟩
   left_inv x := by
     apply Subtype.ext
     funext i
@@ -96,12 +96,12 @@ def inventoryStatePerm {ι : Type*} [Fintype ι] {m : ℕ}
 @[simp]
 theorem inventoryStatePerm_count {ι : Type*} [Fintype ι]
     {m : ℕ} (e : Equiv.Perm ι) (x : InventoryState ι m) (i : ι) :
-    (inventoryStatePerm e x).1 i = x.1 (e.symm i) :=
+    (inventoryStatePerm e x).val i = x.val (e.symm i) :=
   rfl
 
 theorem inventoryStatePerm_image_count {ι : Type*} [Fintype ι]
     {m : ℕ} (e : Equiv.Perm ι) (x : InventoryState ι m) (i : ι) :
-    (inventoryStatePerm e x).1 (e i) = x.1 i := by
+    (inventoryStatePerm e x).val (e i) = x.val i := by
   simp
 
 /-- Relabeling an assignment relabels its fiber-count state. -/

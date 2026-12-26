@@ -202,7 +202,7 @@ private theorem roundAdmissible_of_ambient {M : ℝ} {W : ℝ × ℝ × ℝ → 
     (hW : ContDiff ℝ ∞ W) (hRange : ∀ y : UnitSphere, 2 ≤ W y.val ∧ W y.val ≤ M) :
     RoundAdmissible M (fun y => W y.val) := by
   have hc : Continuous (fun y : UnitSphere => W y.val) :=
-    hW.continuous.comp continuous_subtype_val
+    hW.continuous.comp continuous_subtypeVal
   have hi : Integrable (fun y : UnitSphere => W y.val) roundArea := by
     apply Integrable.of_bound hc.aestronglyMeasurable M
     exact ae_of_all _ fun y => by

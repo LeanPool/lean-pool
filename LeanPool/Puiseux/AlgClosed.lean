@@ -407,7 +407,7 @@ instance isAlgClosed (K : Type*) [Field K] [IsAlgClosed K] [CharZero K] :
       (fun x hx => by
         obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hx
         rw [Polynomial.coeff_map]
-        exact (r.coeff i).2)
+        exact (r.coeff i).property)
   have hrange : ∀ i, (r.map ι).coeff i ∈ Set.range (LaurentSeries.toHahn K N) := by
     intro i
     by_cases hi : i ≤ r.natDegree

@@ -34,14 +34,14 @@ theorem psiTilde_eq_selected_mode
       I.hatZetaML m (lIdx β I.Λ m l) t * I.zetaMK m l t *
           psi β I.Λ m l
             (I.xFlowInv hΦ m (lIdx β I.Λ m l) t x) = 0 := by
-    have hne : l.1 ≠ k := by
+    have hne : l.val ≠ k := by
       intro heq
       apply hl
       exact Subtype.ext heq
-    have hz : I.zetaMK m l.1 t = 0 := by
+    have hz : I.zetaMK m l.val t = 0 := by
       by_contra hzk
       have hzero := Infra.Section3.xiMK_eq_zero_of_zetaMK_ne_zero_of_odd_ne
-        I hm (k := l.1) (l := k) l.property hk (Ne.symm hne) t hzk
+        I hm (k := l.val) (l := k) l.property hk (Ne.symm hne) t hzk
       exact hxi hzero
     simp [hz]
   unfold psiTilde

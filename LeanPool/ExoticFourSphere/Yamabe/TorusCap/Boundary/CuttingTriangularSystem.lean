@@ -308,7 +308,7 @@ lemma Correction.normalize {p : X →ᴬ[ℝ] ∀ i, T i} {vel : X → L →L[�
   obtain ⟨c, c0, cc, hc⟩ := flow g ξ
   refine ⟨c 1, hg.trans ?_, ?_, fun j hj => ?_⟩
   · rw [← c0]
-    exact ⟨⟨⟨_, cc.comp continuous_subtype_val⟩, rfl, rfl⟩⟩
+    exact ⟨⟨⟨_, cc.comp continuous_subtypeVal⟩, rfl, rfl⟩⟩
   · have h := shift_along_curve hc i _ (fun s => (hξ (f (c s))).1)
     rwa [Function.comp_apply, Function.comp_apply, c0, sub_add_cancel] at h
   · have h := shift_along_curve hc j 0 (fun s => (hξ (f (c s))).2 j hj)

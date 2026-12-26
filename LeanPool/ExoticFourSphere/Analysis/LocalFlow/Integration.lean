@@ -71,7 +71,7 @@ lemma continuous_primitive (P : Curve E) : Continuous (primitive P) :=
 /-- The integration continuous linear map of type `Curve E →L[ℝ] Curve E`. -/
 def integration : Curve E →L[ℝ] Curve E :=
   let v : Curve E →ₗ[ℝ] Curve E := {
-    toFun P := ⟨fun x => primitive P x, continuous_primitive P |>.comp continuous_subtype_val⟩
+    toFun P := ⟨fun x => primitive P x, continuous_primitive P |>.comp continuous_subtypeVal⟩
     map_add' P Q := ContinuousMap.ext fun x => intervalIntegral.integral_add
       ((continuous_extendCurve P).intervalIntegrable 0 x.val)
       ((continuous_extendCurve Q).intervalIntegrable 0 x.val)

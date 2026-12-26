@@ -180,7 +180,7 @@ theorem hasGoodReduction_comap (R : Type*) [CommRing R] [IsDomain R]
   have hMin : WeierstrassCurve.IsMinimal S (W.baseChange L) := by
     refine ⟨⟨by simpa using hInt, ?_⟩⟩
     intro C hC _
-    have hle := (valuation_Δ_aux S (C • (W.baseChange L))).2
+    have hle := (valuation_Δ_aux S (C • (W.baseChange L))).property
     have heq : ((valuation_Δ_aux S ((1 : VariableChange L) • (W.baseChange L))) :
         WithZero (Multiplicative ℤ)) = 1 := by
       rw [one_smul, valuation_Δ_aux_eq_of_isIntegral S (W.baseChange L)]

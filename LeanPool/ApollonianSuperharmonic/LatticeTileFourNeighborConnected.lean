@@ -70,7 +70,7 @@ private theorem realizationConnected :
   intro T this
   have imageConnected :=
     isConnected_univ.image (fun z : (TileRealization T) => (z : Real × Real))
-      continuous_subtype_val.continuousOn
+      continuous_subtypeVal.continuousOn
   have imageIsRange : IsConnected
       (Set.range (fun z : (TileRealization T) => (z : Real × Real))) := by
     convert imageConnected using 1; ext p; simp

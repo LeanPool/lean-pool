@@ -7,7 +7,6 @@ module
 
 public import LeanPool.EventStructures.Log
 public import Mathlib.Order.SetNotation
-import Mathlib.Data.Finset.Attr
 
 /-!
 # Replay

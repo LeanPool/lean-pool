@@ -57,7 +57,7 @@ private def observedWindow (a T : ℝ) (f : Film) : Icc 0 T → Bool :=
   readWindow id a T f.val
 
 private theorem observedWindow_meas (a T : ℝ) : Measurable (observedWindow a T) :=
-  (readWindow_meas ..).comp measurable_subtype_coe
+  (readWindow_meas ..).comp measurable_subtypeVal
 
 private def extendShift (a b : ℝ) (h : a ≤ b) (f : Icc 0 (b - a) → Bool) : ℝ→Bool :=
   translatePath (-a) (U12B213.extendWindow (b-a) (sub_nonneg.mpr h) f)
@@ -82,7 +82,7 @@ private theorem clamped_tv (P Q : Measure Film) (a b : ℝ) (h : a ≤ b)
   have same (M : Measure Film) :
       M.map (U12B321.physicalClamp a b h) (Subtype.val ⁻¹' E') =
         M.map (observedWindow a (b-a)) (extendShift a b h ⁻¹' E') := by
-    rw [Measure.map_apply (U12B321.physical_clamp_meas a b h) (measurable_subtype_coe mE'),
+    rw [Measure.map_apply (U12B321.physical_clamp_meas a b h) (measurable_subtypeVal mE'),
       Measure.map_apply (observedWindow_meas ..) mS]
     congr 1
   rw [same P,same Q]
@@ -216,7 +216,7 @@ theorem native_tier_window_tv_to_canonical (k : ℕ) (c : ℝ) (hc : Real.log (3
   have eq : (U12B303.idealPath k c hc).map (observedWindow a W) =
       (A62U12.Ideal.idealFilm k c hc).map (readWindow id a W) := by
     change (U12B303.idealPath k c hc).map (readWindow id a W ∘ Subtype.val) = _
-    rw [←Measure.map_map (readWindow_meas ..) measurable_subtype_coe,U12B303.idealPath_coordinate]
+    rw [←Measure.map_map (readWindow_meas ..) measurable_subtypeVal,U12B303.idealPath_coordinate]
   have eq' (j : ℕ) :
       ((H j).map (U12B213.colorFilm (T j).color)).map (observedWindow a W) =
       (H j).map (readWindow (T j).color a W ∘ Subtype.val) := by

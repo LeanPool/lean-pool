@@ -93,7 +93,7 @@ theorem norm_vertical_energy_eq_sum_integral_fiber
         Integrable (fun p : X × Y ↦ ‖v (e.symm p)‖ ^ 2) (volume.prod volume) :=
       by
         exact he'.symm.integrable_comp_of_integrable
-          (g := fun z : Z ↦ ‖v z‖ ^ 2) ((v.memLp 2).integrable_norm_pow (by norm_num))
+          (g := fun z : Z ↦ ‖v z‖ ^ 2) ((v.memLp 2 (by norm_num)).integrable_norm_pow (by norm_num))
     have hFubini (v : 𝓢(Z, W)) :
         (∫ x : X, ∫ y : Y, ‖v (e.symm (x, y))‖ ^ 2) = ‖v.toLp 2‖ ^ 2 := by
       rw [← integral_prod _ (hInt v), hL2]
@@ -173,7 +173,7 @@ theorem norm_vertical_energy_eq_sum_integral_fiber
     rw [hL2]
     simp_rw [hpoint]
     rw [integral_finsetSum Finset.univ (fun i _ ↦
-      ((rows u i).memLp 2).integrable_norm_pow (by norm_num))]
+      ((rows u i).memLp 2 (by norm_num)).integrable_norm_pow (by norm_num))]
     exact Finset.sum_congr rfl (fun i _ ↦ (hL2 (rows u i)).symm)
   have hderiv (u : 𝓢(Z, V)) (i : Fin a) (z : Z) :
       LineDeriv.lineDerivOp z (rows u i) = rows (LineDeriv.lineDerivOp z u) i := by

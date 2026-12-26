@@ -144,18 +144,18 @@ theorem successor_full_lift_bound (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
@@ -225,41 +225,42 @@ theorem successor_frontier_bounds (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
     ∀ k ≤ Kres,
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk k (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk k (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) -
-        1) (hr u.1.root)),
+        1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) k tp tf Y0
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
-    ∀ yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root),
-      (∀ v u (γ : G'.fam.Γ v u) (hu : IsRetained m H J u.1),
+    ∀ yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) - 1)
+      (hr u.val.root),
+      (∀ v u (γ : G'.fam.Γ v u) (hu : IsRetained m H J u.val),
         ∀ᵐ s ∂(volume.restrict (Set.Icc tp tf)),
           (yom v u γ s).val (valueIndex2 (k + succSchedD D₀ N p (H + 1) - 1)) =
             G'.sysS (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀ hφ₀ v u γ s
-              ((Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ s).val (valueIndex2 (k + 1)))) →
+              ((Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ s).val (valueIndex2 (k + 1)))) →
     ∀ (sel : Comp → Prop) (expo : ℝ),
       ((sel = fun c => compGrade c = H + 1) ∧ expo = (succEta0 α q s) / 8 * succSigmaH q H) ∨
         ((sel = fun c => compGrade c ≤ H ∧ (compWord m c).length = J + 1) ∧
           expo = succTheta1 α q s σ₀ (succDstar D₀ N p H) +
             J * succTheta2 α q s σ₀ (succDstar D₀ N p H)) →
-    ∃ RF : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)),
+    ∃ RF : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)),
       (∀ v, ∀ t ∈ Set.Icc tp tf,
         (RF v t).toFunction.jet (valueIndex2 k) =ᵐ[volume.restrict AVenhance.unitCube]
           readoutFlux m (D.eps (m - 1)) (succEta0 α q s) sel
             (omittedFlux G' k (IsRetained m H J) yom) v t) ∧
       (D.κ (m - 1))⁻¹ * ∫ t in Set.Icc tp tf,
-          massNormSq (E := fun v : CompIn G.comps => PiLp 2 (fun _ : Fin 2 => hr v.1.root))
+          massNormSq (E := fun v : CompIn G.comps => PiLp 2 (fun _ : Fin 2 => hr v.val.root))
             (K := fun _ => k) (rhoEnh D kI.cr m) (G.mass law) (fun v => (RF v t).val)
         ≤ (C * D.eps (m - 1) ^ expo *
             weightedNorm (rhoEnh D kI.cr m) ((G'.retained m H J).mass law) ((G'.retained m H
@@ -342,38 +343,38 @@ theorem successor_residual_identities (α s : ℝ) (hα₀ : 0 < α) (hα₁ : �
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root)),
       IsLiftedField G (G'.retained m H J) m p Naux N (succSchedR r₀ J H) sX sZ (succEta0 α q s) tp
         tf Y CcT PZ aRep û →
-    ∀ (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.1.root),
+    ∀ (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep
         (succReadout m (D.eps (m - 1)) (succEta0 α q s) Naux (fun v' => Y v' t) v) (fun x => aZ t x
           v) Naux) →
       (∀ v', ∀ t ∈ Set.Icc tp tf, IsClassicalRep (Y v' t) (fun x => aY t x v') Naux) →
-    ∃ dRep dUh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root,
+    ∃ dRep dUh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root,
       IsTimeDerivRep (Set.Icc tp tf) aRep dRep ∧
       IsTimeDerivRep (Set.Icc tp tf) (liftedRep G m N (succSchedR r₀ J H) CcT aRep) dUh ∧
-    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc tp tf, ∀ φ : Vec 2 → hr v.1.root,
+    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc tp tf, ∀ φ : Vec 2 → hr v.val.root,
       ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
       CoupledWeakIdentity (volume.restrict AVenhance.unitCube) (D.κ (m - 1)) tp t
           (streamVel (D.Φ (m - 1))) (fun x => aZ t x v) (fun x => aZ tp x v) φ

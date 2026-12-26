@@ -150,7 +150,7 @@ theorem choosable_k2n :
               _ ≤ (s.biUnion L).card := Finset.card_le_card (Finset.subset_biUnion_of_mem L hw)
           · have hex_both : ∃ i : Fin (n + 1), (i, 0) ∈ s ∧ (i, 1) ∈ s := by
               by_contra hnb
-              have hinj : Function.Injective (fun u : s ↦ u.1.1) := by
+              have hinj : Function.Injective (fun u : s ↦ u.val.1) := by
                 rintro ⟨⟨i₁, b₁⟩, h₁⟩ ⟨⟨i₂, b₂⟩, h₂⟩ heq
                 dsimp only at heq
                 subst heq
@@ -404,11 +404,11 @@ private lemma card_le_of_incomplete_three_parts {m d : ℕ} {A : Type*} [Fintype
     (missing : Fin d → Fin 3) (omitted : ∀ part, .inr (part, missing part) ∉ s) :
     s.card ≤ Fintype.card A + 2 * d := by
   let encode : s → A ⊕ (Fin d × Fin 2) := fun vertex ↦
-    match selected : vertex.1 with
+    match selected : vertex.val with
     | .inl pair => .inl (encodeLeft pair)
     | .inr (part, index) =>
       .inr (part, (finSuccAboveEquiv (missing part)).symm
-        ⟨index, fun equal ↦ omitted part (equal ▸ selected ▸ vertex.2)⟩)
+        ⟨index, fun equal ↦ omitted part (equal ▸ selected ▸ vertex.property)⟩)
   have injective : Function.Injective encode := by
     rintro ⟨first, firstMem⟩ ⟨second, secondMem⟩ equal
     rcases first with first | ⟨firstPart, firstIndex⟩ <;>
@@ -542,7 +542,7 @@ private lemma hall_of_sparse_two_parts
       exact (hs'_le_m2d.trans hu_ge).trans (Finset.card_le_card hsub_u)
   · -- Subcases 5 & 6: at most 1 element per part across all m' + d' parts
     have hs'_le_md : s'.card ≤ m' + d' := by
-      have hinj_part : Function.Injective (fun u : s' ↦ gmdPart u.1) := by
+      have hinj_part : Function.Injective (fun u : s' ↦ gmdPart u.val) := by
         rintro ⟨v₁, hv₁⟩ ⟨v₂, hv₂⟩ heq
         rcases v₁ with ⟨i₁, b₁⟩ | ⟨j₁, b₁⟩ <;> rcases v₂ with ⟨i₂, b₂⟩ | ⟨j₂, b₂⟩
         · dsimp only [gmdPart] at heq
@@ -586,7 +586,7 @@ private lemma hall_of_sparse_two_parts
               exact hnot (hL' (.inr (j, b)))
       choose jOf hj_merged hj_eq using hall_merged
       have hs'_le_d : s'.card ≤ d' := by
-        have hinj_d : Function.Injective (fun u : s' ↦ jOf u.1 u.2) := by
+        have hinj_d : Function.Injective (fun u : s' ↦ jOf u.val u.property) := by
           rintro ⟨v₁, hv₁⟩ ⟨v₂, hv₂⟩ heq
           dsimp only at heq
           have e1 := hj_eq v₁ hv₁
@@ -621,11 +621,11 @@ private lemma hall_for_merged_lists {M : ℕ}
         (L' (.inr (j, 0))).card + (L' (.inr (j, 1))).card + (L' (.inr (j, 2))).card)
     (hdisj2' : ∀ i : Fin m', Disjoint (L' (.inl (i, 0))) (L' (.inl (i, 1))))
     (s : Finset {v : GmdVert m' d' // active isMerged v = true}) :
-    s.card ≤ (s.biUnion fun w ↦ mergedList isMerged L' w.1).card := by
+    s.card ≤ (s.biUnion fun w ↦ mergedList isMerged L' w.val).card := by
   classical
   let VStar := {v : GmdVert m' d' // active isMerged v = true}
   let LStarRaw := mergedList isMerged L'
-  let LStar : VStar → Finset ℕ := fun w ↦ LStarRaw w.1
+  let LStar : VStar → Finset ℕ := fun w ↦ LStarRaw w.val
   change s.card ≤ (s.biUnion LStar).card
   let s' : Finset (GmdVert m' d') := s.image Subtype.val
   have hs'_card : s'.card = s.card := Finset.card_image_of_injective s Subtype.val_injective
@@ -634,7 +634,7 @@ private lemma hall_for_merged_lists {M : ℕ}
   have hs'_act : ∀ v ∈ s', active isMerged v = true := by
     intro v hv
     obtain ⟨w, _, rfl⟩ := Finset.mem_image.mp hv
-    exact w.2
+    exact w.property
   rw [← hs'_card, hs'_biUnion]
   by_cases hs0 : s'.card = 0
   · omega
@@ -812,7 +812,7 @@ lemma phase3_case2 {M m' d' : ℕ} (h10 : 10 * d' ≤ M + 16)
     · exfalso; exact hab rfl
   let LStarRaw := mergedList isMerged L'
   let VStar := {v : GmdVert m' d' // active isMerged v = true}
-  let LStar : VStar → Finset ℕ := fun w ↦ LStarRaw w.1
+  let LStar : VStar → Finset ℕ := fun w ↦ LStarRaw w.val
   have hHall : ∀ s : Finset VStar, s.card ≤ (s.biUnion LStar).card :=
     hall_for_merged_lists hL' hdisj3' hmerged_ge hunmerged_lt h10 hm' hsum3' hdisj2'
   obtain ⟨f, hfinj, hfmem⟩ :=
@@ -833,18 +833,18 @@ lemma phase3_case2 {M m' d' : ℕ} (h10 : 10 * d' ≤ M + 16)
             · rfl
             · have hne1 : b ≠ 1 := fun he1 ↦ hb ⟨hm, he1⟩
               simp [hne1]⟩
-  have hrep_part : ∀ v : GmdVert m' d', gmdPart (rep v).1 = gmdPart v := by
+  have hrep_part : ∀ v : GmdVert m' d', gmdPart (rep v).val = gmdPart v := by
     rintro (⟨i, b⟩ | ⟨j, b⟩)
     · rfl
     · dsimp only [rep]
       split_ifs <;> rfl
   refine ⟨fun v ↦ f (rep v), fun v ↦ ?_, fun u v huv ↦ ?_⟩
   · change f (rep v) ∈ L' v
-    have hmem : f (rep v) ∈ LStarRaw (rep v).1 := hfmem (rep v)
+    have hmem : f (rep v) ∈ LStarRaw (rep v).val := hfmem (rep v)
     rcases v with ⟨i, b⟩ | ⟨j, b⟩
     · exact hmem
     · by_cases hb1 : isMerged j = true ∧ b = 1
-      · have hrep1 : (rep (.inr (j, b))).1 = .inr (j, 0) := by
+      · have hrep1 : (rep (.inr (j, b))).val = .inr (j, 0) := by
           dsimp only [rep]
           split_ifs
           rfl
@@ -856,7 +856,7 @@ lemma phase3_case2 {M m' d' : ℕ} (h10 : 10 * d' ≤ M + 16)
         rw [h00] at hmem
         simp only [↓reduceIte] at hmem
         exact (Finset.mem_inter.mp hmem).2
-      · have hrep1 : (rep (.inr (j, b))).1 = .inr (j, b) := by
+      · have hrep1 : (rep (.inr (j, b))).val = .inr (j, b) := by
           dsimp only [rep]
           split_ifs
           rfl
@@ -874,7 +874,7 @@ lemma phase3_case2 {M m' d' : ℕ} (h10 : 10 * d' ≤ M + 16)
           exact hmem
   · apply hfinj.ne
     intro heq
-    have hp := congrArg (fun w : VStar ↦ gmdPart w.1) heq
+    have hp := congrArg (fun w : VStar ↦ gmdPart w.val) heq
     rw [hrep_part u, hrep_part v] at hp
     exact huv hp
 

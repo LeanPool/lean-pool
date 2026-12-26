@@ -99,13 +99,13 @@ lemma exists_code_vectors {n : Type*} [Fintype n] {P : Matrix n n ℂ}
   have hfin : 1 < Module.finrank ℂ R := hdim
   obtain ⟨x, hx⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (by omega : 0 < Module.finrank ℂ R)
   obtain ⟨y, hxy⟩ := exists_linearIndependent_pair_of_one_lt_finrank hfin hx
-  set a : n → ℂ := x.1
-  set b : n → ℂ := y.1
+  set a : n → ℂ := x.val
+  set b : n → ℂ := y.val
   have ha : a ≠ 0 := fun h => hx (Subtype.ext h)
   set s := star a ⬝ᵥ a
   have hs0 : s ≠ 0 := star_dotProduct_self_ne_zero ha
-  refine ⟨a, s • b - (star a ⬝ᵥ b) • a, hR a x.2,
-    hR _ (R.sub_mem (R.smul_mem s y.2) (R.smul_mem _ x.2)), ha, ?_, ?_⟩
+  refine ⟨a, s • b - (star a ⬝ᵥ b) • a, hR a x.property,
+    hR _ (R.sub_mem (R.smul_mem s y.property) (R.smul_mem _ x.property)), ha, ?_, ?_⟩
   · intro h0
     have h' : (-(star a ⬝ᵥ b)) • x + s • y = 0 := by
       apply Subtype.ext
@@ -148,7 +148,7 @@ theorem eastin_knill (P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ) (hP 
     rw [show star (t j) = (starRingEnd ℂ) (t j) from rfl, Complex.conj_mul', h1]
     simp
   have htinj : Function.Injective t := fun j₁ j₂ h =>
-    Fin.ext (hζ.pow_inj j₁.2 j₂.2 h)
+    Fin.ext (hζ.pow_inj j₁.isLt j₂.isLt h)
   set M : Gates X → Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ := fun k => transversal k * P
   -- two rotations on the same line `{c • M k}` are equal
   have hline : ∀ k j₁ j₂ (c₁ c₂ : ℂ), rotation a (t j₁) * P = c₁ • M k →

@@ -95,7 +95,7 @@ theorem inv_mem_fracSubring {x : L} (hx : x ∈ fracSubring S) : x⁻¹ ∈ frac
 theorem dvd_residueSubring_iff {x y : residueSubring π S} :
     x ∣ y ↔ ∃ z : A, π z ∈ S ∧ (y : A) = x * z := by
   constructor
-  · rintro ⟨z, rfl⟩; exact ⟨z, z.2, rfl⟩
+  · rintro ⟨z, rfl⟩; exact ⟨z, z.property, rfl⟩
   · rintro ⟨z, hz, h⟩; exact ⟨⟨z, hz⟩, Subtype.ext h⟩
 
 /-! ### Normalising a factor so that its residue is `0` or `1` -/
@@ -140,7 +140,7 @@ theorem nrm_mul_scale (π : A →ₐ[L] L) (c : A) :
 
 /-- `π` restricted to `π ⁻¹ S`, as a ring map onto `S`. -/
 def residueHom (π : A →ₐ[L] L) (S : Subring L) : residueSubring π S →+* S where
-  toFun x := ⟨π x, x.2⟩
+  toFun x := ⟨π x, x.property⟩
   map_one' := Subtype.ext (map_one π)
   map_mul' _ _ := Subtype.ext (map_mul π _ _)
   map_zero' := Subtype.ext (map_zero π)
@@ -222,8 +222,8 @@ theorem fracSubring_eq_top_of_isPrimal_of_residue_eq_zero
       exact mul_ne_zero (inv_ne_zero hx) hp₁res
     have hratio : x = π (p₁ : A) * (π (q : A))⁻¹ := by rw [← hres]; field_simp
     rw [hratio]
-    exact (fracSubring S).mul_mem (le_fracSubring p₁.2)
-      (inv_mem_fracSubring (le_fracSubring q.2))
+    exact (fracSubring S).mul_mem (le_fracSubring p₁.property)
+      (inv_mem_fracSubring (le_fracSubring q.property))
   · obtain ⟨q, hq⟩ := hp₁
     have hCA : algebraMap L A x * p = (p₁ : A) * q := congrArg Subtype.val hq
     have hcancel : p * (algebraMap L A x * (p₂ : A)) = p * (q : A) := by
@@ -238,8 +238,8 @@ theorem fracSubring_eq_top_of_isPrimal_of_residue_eq_zero
       simpa using congrArg π hscalar
     have hratio : x = π (q : A) * (π (p₂ : A))⁻¹ := by rw [← hres]; field_simp
     rw [hratio]
-    exact (fracSubring S).mul_mem (le_fracSubring q.2)
-      (inv_mem_fracSubring (le_fracSubring p₂.2))
+    exact (fracSubring S).mul_mem (le_fracSubring q.property)
+      (inv_mem_fracSubring (le_fracSubring p₂.property))
 
 /-- Suppose `p` maps to an irreducible element under `φ`, and every element whose image under
 `φ` is a unit has nonzero image under `π`. If `p` has image zero under `π` and is primal in
@@ -371,8 +371,8 @@ theorem isPrimal_residueSubring_of_isPrimal {b : A} (hb : π b ∈ S) (hb0 : π 
   have hb₁0 : π b₁ ≠ 0 := fun h ↦ hb0 (by rw [hpb, h, zero_mul])
   have hb₂0 : π b₂ ≠ 0 := fun h ↦ hb0 (by rw [hpb, h, mul_zero])
   -- factor the residue in `S`
-  have hdvdS : (⟨π b, hb⟩ : S) ∣ (⟨π c, c.2⟩ : S) * ⟨π d, d.2⟩ := by
-    refine ⟨⟨π e, e.2⟩, Subtype.ext ?_⟩
+  have hdvdS : (⟨π b, hb⟩ : S) ∣ (⟨π c, c.property⟩ : S) * ⟨π d, d.property⟩ := by
+    refine ⟨⟨π e, e.property⟩, Subtype.ext ?_⟩
     change π c * π d = π b * π e
     rw [← map_mul, ← map_mul, hcd]
   obtain ⟨⟨b₁', hb₁'⟩, ⟨b₂', hb₂'⟩, ⟨⟨s, hs⟩, hsc⟩, ⟨⟨u, hu⟩, huc⟩, hprod'⟩ := hS hdvdS
@@ -454,8 +454,8 @@ theorem isPrimal_fracSubring_of_isPrimal_residueSubring {b : A} (hb : π b ∈ S
   set w : A := (e : A) * algebraMap L A σ⁻¹ with hw
   have hwF : π w ∈ fracSubring S := by
     rw [hw, map_mul, AlgHom.commutes]
-    exact (fracSubring S).mul_mem e.2
-      (inv_mem_fracSubring (mul_mem (mem_scale_frac π c.2) (mem_scale_frac π d.2)))
+    exact (fracSubring S).mul_mem e.property
+      (inv_mem_fracSubring (mul_mem (mem_scale_frac π c.property) (mem_scale_frac π d.property)))
   obtain ⟨s, hs, hs0, hsw⟩ := exists_den hwF
   have hmemc : π (nrm π (c : A) * algebraMap L A s) ∈ S := by
     rw [map_mul, AlgHom.commutes]
@@ -474,12 +474,12 @@ theorem isPrimal_fracSubring_of_isPrimal_residueSubring {b : A} (hb : π b ∈ S
   obtain ⟨b₁, b₂, ⟨v, hv⟩, ⟨u, hu⟩, hprod⟩ := h key
   have hv' : nrm π (c : A) * algebraMap L A s = (b₁ : A) * v := congrArg Subtype.val hv
   have hu' : nrm π (d : A) = (b₂ : A) * u := congrArg Subtype.val hu
-  refine ⟨⟨(b₁ : A), le_fracSubring b₁.2⟩, ⟨(b₂ : A), le_fracSubring b₂.2⟩, ?_, ?_, ?_⟩
+  refine ⟨⟨(b₁ : A), le_fracSubring b₁.property⟩, ⟨(b₂ : A), le_fracSubring b₂.property⟩, ?_, ?_, ?_⟩
   · refine ⟨⟨(v : A) * algebraMap L A (s⁻¹ * scale π (c : A)), ?_⟩, Subtype.ext ?_⟩
     · rw [mem_residueSubring, map_mul, AlgHom.commutes]
-      exact (fracSubring S).mul_mem (le_fracSubring v.2)
+      exact (fracSubring S).mul_mem (le_fracSubring v.property)
         ((fracSubring S).mul_mem
-          (inv_mem_fracSubring (le_fracSubring hs)) (mem_scale_frac π c.2))
+          (inv_mem_fracSubring (le_fracSubring hs)) (mem_scale_frac π c.property))
     · change (c : A) = (b₁ : A) * ((v : A) * algebraMap L A (s⁻¹ * scale π (c : A)))
       have hs' : algebraMap L A s * algebraMap L A s⁻¹ = 1 := by
         rw [← map_mul, mul_inv_cancel₀ hs0, map_one]
@@ -494,7 +494,7 @@ theorem isPrimal_fracSubring_of_isPrimal_residueSubring {b : A} (hb : π b ∈ S
             rw [hv', map_mul]; ac_rfl
   · refine ⟨⟨(u : A) * algebraMap L A (scale π (d : A)), ?_⟩, Subtype.ext ?_⟩
     · rw [mem_residueSubring, map_mul, AlgHom.commutes]
-      exact (fracSubring S).mul_mem (le_fracSubring u.2) (mem_scale_frac π d.2)
+      exact (fracSubring S).mul_mem (le_fracSubring u.property) (mem_scale_frac π d.property)
     · change (d : A) = (b₂ : A) * ((u : A) * algebraMap L A (scale π (d : A)))
       calc (d : A) = nrm π (d : A) * algebraMap L A (scale π (d : A)) := hd.symm
         _ = (b₂ : A) * ((u : A) * algebraMap L A (scale π (d : A))) := by rw [hu']; ac_rfl
@@ -558,8 +558,8 @@ theorem isPrimal_residueSubring_of_isPrimal_pre_fracSubring {b : A} (hb : π b �
   rintro c d ⟨e, hcde⟩
   have hcd : (c : A) * d = b * e := congrArg Subtype.val hcde
   have hdvdF : (⟨b, le_fracSubring hb⟩ : residueSubring π (fracSubring S))
-      ∣ ⟨(c : A), le_fracSubring c.2⟩ * ⟨(d : A), le_fracSubring d.2⟩ :=
-    ⟨⟨(e : A), le_fracSubring e.2⟩, Subtype.ext hcd⟩
+      ∣ ⟨(c : A), le_fracSubring c.property⟩ * ⟨(d : A), le_fracSubring d.property⟩ :=
+    ⟨⟨(e : A), le_fracSubring e.property⟩, Subtype.ext hcd⟩
   obtain ⟨b₁, b₂, ⟨f, hf⟩, ⟨g, hg⟩, hprod⟩ := h hdvdF
   have hprod' : b = (b₁ : A) * b₂ := congrArg Subtype.val hprod
   have hcf : (c : A) = (b₁ : A) * f := congrArg Subtype.val hf
@@ -570,9 +570,9 @@ theorem isPrimal_residueSubring_of_isPrimal_pre_fracSubring {b : A} (hb : π b �
   have hzero : π (b₁ : A) = 0 ∨ π (b₂ : A) = 0 :=
     mul_eq_zero.mp (by rw [← map_mul, ← hprod']; exact hb0)
   rcases hzero with h1 | h2
-  · exact eta_rescale hb c.2 d.2 e.2 b₂.2 f.2 hprod' hcf hdg hefg h1
+  · exact eta_rescale hb c.property d.property e.property b₂.property f.property hprod' hcf hdg hefg h1
   · obtain ⟨B₁, B₂, hd1, hd2, hp⟩ :=
-      eta_rescale hb d.2 c.2 e.2 b₁.2 g.2 (by rw [hprod']; ac_rfl) hdg hcf
+      eta_rescale hb d.property c.property e.property b₁.property g.property (by rw [hprod']; ac_rfl) hdg hcf
         (by rw [hefg]; ac_rfl) h2
     exact ⟨B₂, B₁, hd2, hd1, by rw [hp]; ac_rfl⟩
 
@@ -601,7 +601,7 @@ rescaled into the residue subring, provided that residue is primal. Only this on
 refinement and this one primal residue are required. -/
 theorem exists_refinement_residueSubring_of_ambient_of_residue_ne_zero
     {a b c d : residueSubring π S}
-    (haS : IsPrimal (⟨π (a : A), a.2⟩ : S)) (haπ : π (a : A) ≠ 0)
+    (haS : IsPrimal (⟨π (a : A), a.property⟩ : S)) (haπ : π (a : A) ≠ 0)
     (habcd : a * b = c * d)
     {e f g h : A}
     (ha : (a : A) = e * f) (hb : (b : A) = g * h)
@@ -609,13 +609,13 @@ theorem exists_refinement_residueSubring_of_ambient_of_residue_ne_zero
     ∃ E F G H : residueSubring π S,
       a = E * F ∧ b = G * H ∧ c = E * G ∧ d = F * H := by
   have habcdS :
-      (⟨π (a : A), a.2⟩ : S) * ⟨π (b : A), b.2⟩ =
-        ⟨π (c : A), c.2⟩ * ⟨π (d : A), d.2⟩ := by
+      (⟨π (a : A), a.property⟩ : S) * ⟨π (b : A), b.property⟩ =
+        ⟨π (c : A), c.property⟩ * ⟨π (d : A), d.property⟩ := by
     apply Subtype.ext
     change π (a : A) * π (b : A) = π (c : A) * π (d : A)
     rw [← map_mul, ← map_mul]
     exact congrArg π (congrArg Subtype.val habcd)
-  have haS0 : (⟨π (a : A), a.2⟩ : S) ≠ 0 := by
+  have haS0 : (⟨π (a : A), a.property⟩ : S) ≠ 0 := by
     intro hzero
     apply haπ
     exact congrArg Subtype.val hzero
@@ -672,10 +672,10 @@ theorem exists_refinement_residueSubring_of_ambient_of_residue_ne_zero
       _ = π f * π h := by field_simp
       _ = π (d : A) := hdh.symm
       _ = (f₀ : L) * h₀ := hd₀'
-  refine ⟨⟨e * algebraMap L A η⁻¹, mem_residueSubring.mpr (by rw [hE]; exact e₀.2)⟩,
-    ⟨f * algebraMap L A η, mem_residueSubring.mpr (by rw [hF]; exact f₀.2)⟩,
-    ⟨g * algebraMap L A η, mem_residueSubring.mpr (by rw [hG]; exact g₀.2)⟩,
-    ⟨h * algebraMap L A η⁻¹, mem_residueSubring.mpr (by rw [hH]; exact h₀.2)⟩,
+  refine ⟨⟨e * algebraMap L A η⁻¹, mem_residueSubring.mpr (by rw [hE]; exact e₀.property)⟩,
+    ⟨f * algebraMap L A η, mem_residueSubring.mpr (by rw [hF]; exact f₀.property)⟩,
+    ⟨g * algebraMap L A η, mem_residueSubring.mpr (by rw [hG]; exact g₀.property)⟩,
+    ⟨h * algebraMap L A η⁻¹, mem_residueSubring.mpr (by rw [hH]; exact h₀.property)⟩,
     ?_, ?_, ?_, ?_⟩
   all_goals
     apply Subtype.ext
@@ -703,7 +703,7 @@ equation-local form needed after an exact germ refinement; no global refinement 
 residue ring is assumed. -/
 theorem exists_refinement_residueSubring_of_ambient
     {a b c d : residueSubring π S}
-    (haS : IsPrimal (⟨π (a : A), a.2⟩ : S)) (hfrac : fracSubring S = ⊤)
+    (haS : IsPrimal (⟨π (a : A), a.property⟩ : S)) (hfrac : fracSubring S = ⊤)
     (ha0 : a ≠ 0) (habcd : a * b = c * d)
     {e f g h : A}
     (ha : (a : A) = e * f) (hb : (b : A) = g * h)
@@ -717,7 +717,7 @@ theorem exists_refinement_residueSubring_of_ambient
       rw [← map_mul, ← ha]
       exact haπ
     rcases hef0 with he0 | hf0
-    · obtain ⟨E, F, hEc, hFd, haEF⟩ := eta_rescale a.2 c.2 d.2 b.2
+    · obtain ⟨E, F, hEc, hFd, haEF⟩ := eta_rescale a.property c.property d.property b.property
           (by rw [hfrac]; exact Subring.mem_top _)
           (by rw [hfrac]; exact Subring.mem_top _)
           ha hc hd hb he0
@@ -734,7 +734,7 @@ theorem exists_refinement_residueSubring_of_ambient
       simp only [Subring.coe_mul] at habcd' hcEG' hdFH' haEF'
       rw [habcd', hcEG', hdFH', haEF']
       ac_rfl
-    · obtain ⟨F, E, hFd, hEc, haFE⟩ := eta_rescale a.2 d.2 c.2 b.2
+    · obtain ⟨F, E, hFd, hEc, haFE⟩ := eta_rescale a.property d.property c.property b.property
           (by rw [hfrac]; exact Subring.mem_top _)
           (by rw [hfrac]; exact Subring.mem_top _)
           (by rw [ha]; ac_rfl) hd hc (by rw [hb]; ac_rfl) hf0
@@ -760,7 +760,7 @@ subring generates the whole coefficient field, and the element is primal in the 
 This equation-local form avoids assuming refinement for every ambient element. -/
 theorem isPrimal_residueSubring_of_isPrimal_ambient
     {b : residueSubring π S} (hb0 : b ≠ 0)
-    (hbS : IsPrimal (⟨π (b : A), b.2⟩ : S)) (hfrac : fracSubring S = ⊤)
+    (hbS : IsPrimal (⟨π (b : A), b.property⟩ : S)) (hfrac : fracSubring S = ⊤)
     (hbA : IsPrimal (b : A)) : IsPrimal b := by
   intro c d hdvd
   obtain ⟨q, hq⟩ := hdvd
@@ -781,11 +781,11 @@ theorem hasFourFactorRefinement_residueSubring
     HasFourFactorRefinement (residueSubring π S) := by
   rw [hasFourFactorRefinement_iff_forall_isPrimal]
   intro b
-  rw [isPrimal_residueSubring_iff b.2]
+  rw [isPrimal_residueSubring_iff b.property]
   by_cases hb : π b = 0
   · right
     refine ⟨hb, ?_⟩
-    let b' : residueSubring π (fracSubring S) := ⟨b, le_fracSubring b.2⟩
+    let b' : residueSubring π (fracSubring S) := ⟨b, le_fracSubring b.property⟩
     let e : residueSubring π (fracSubring S) ≃+* A := {
       toFun x := x
       invFun x := ⟨x, by rw [mem_residueSubring, hfrac]; exact Subring.mem_top _⟩

@@ -475,7 +475,7 @@ transposed letter (`letterTranspose_duality`; no weight on the chain). -/
 theorem weakCont_transpose_at_time (π : ι → ℝ) (hπ : ∀ x, 0 < π x)
     (letters : Fin N → CycleLetter ι h D) (X₀ : Vec 2) (δ : ℝ) (κ : Fin (N + 1) → ι → ℕ)
     (j : Fin N) (m d : ℕ) (hd : 1 ≤ d)
-    (hempty : ∀ x u (o : Finset.Icc 2 D), d < o.1 → (letters j).edge x u o = [])
+    (hempty : ∀ x u (o : Finset.Icc 2 D), d < o.val → (letters j).edge x u o = [])
     (r : ℝ) (Uj : ∀ u, PlaneHk Set.univ (κ j.castSucc u) (h u))
     (Uwj : ∀ u, PlaneHk Set.univ (κ j.castSucc u + 1) (h u))
     (htr : ∀ u, truncatePlaneHk (Nat.le_succ _) (Uwj u) = Uj u)
@@ -530,7 +530,7 @@ theorem weakCont_step_of_components (π : ι → ℝ) (hπ : ∀ x, 0 < π x)
       (fun j x => U (j, x)) (fun j x => Uw (j, x)))
     (j : Fin N) {n : ι → Type*} [∀ x, Fintype (n x)]
     (B : ∀ x, OrthonormalBasis (n x) ℝ (h x)) (m d : ℕ) (hd : 1 ≤ d)
-    (hempty : ∀ x u (o : Finset.Icc 2 D), d < o.1 → (letters j).edge x u o = [])
+    (hempty : ∀ x u (o : Finset.Icc 2 D), d < o.val → (letters j).edge x u o = [])
     (Φ : ∀ x, PlaneHk Set.univ (m + d) (h x))
     (ψ : ∀ x, n x → ∀ (_ : Fin 1) (_ : Unit), ℝ → PlaneHk Set.univ (m + d) ℝ)
     (hreg : ∀ᵐ r ∂volume.restrict (Icc a b),

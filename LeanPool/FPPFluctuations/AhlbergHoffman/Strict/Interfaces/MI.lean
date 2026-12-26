@@ -71,7 +71,7 @@ def meanPassageTime (P : Measure Config) (z : ℤ × ℤ) : ℝ :=
 
 /-- `μ_max = max(μ(e₁), μ(e₂))`. -/
 def muMax (μ : PlaneNorm) : ℝ :=
-  max (μ.1 (toPlane (1, 0))) (μ.1 (toPlane (0, 1)))
+  max (μ.val (toPlane (1, 0))) (μ.val (toPlane (0, 1)))
 
 /-- The geometric realization of the nearest-neighbour square lattice.
 The subtype identifies all descriptions of a vertex. -/
@@ -135,14 +135,14 @@ def MetricGraphPairs (n : ℕ) (b C₀ : ℝ) : Type :=
 Written as a supremum of the values on the closed pair domain. -/
 def allPairsLowerDeficit (μ : PlaneNorm) (ω : Config) (n : ℕ) (b C₀ : ℝ) : ℝ :=
   ⨆ xy : MetricGraphPairs n b C₀,
-    max (μ.1 (xy.val.2.val - xy.val.1.val) -
+    max (μ.val (xy.val.2.val - xy.val.1.val) -
       (metricGraphPassageTime ω xy.val.1 xy.val.2 : ℝ)) 0
 
 /-- The maximum deviation over lattice vertices of a closed square.
 The boundary-mean statement uses vertices, not fractional points. -/
 def boundaryDeviation (μ : PlaneNorm) (ω : Config) (L : ℝ≥0) : ℝ :=
   ⨆ y : {z : ℤ × ℤ // ∀ i : Fin 2, |toPlane z i| ≤ (L : ℝ)},
-    |(passageTime ω 0 y.val : ℝ) - μ.1 (toPlane y.val)|
+    |(passageTime ω 0 y.val : ℝ) - μ.val (toPlane y.val)|
 
 /-! ## The fixed selected geodesic and its clipping levels -/
 
@@ -177,9 +177,9 @@ displacements. -/
 def MISinglePair (P : Measure Config) (μ : PlaneNorm) (p : ℝ) : Prop :=
   ∀ α : ℝ, chi p < α → α < 1 →
     ∃ C c Cα : ℝ, 0 < C ∧ 0 < c ∧ 0 < Cα ∧ ∀ z : ℤ × ℤ, z ≠ 0 →
-      P {ω | (passageTime ω 0 z : ℝ) < μ.1 (toPlane z) - latticeL1 z ^ α} ≤
+      P {ω | (passageTime ω 0 z : ℝ) < μ.val (toPlane z) - latticeL1 z ^ α} ≤
         ENNReal.ofReal (C * Real.exp (-c * latticeL1 z ^ (1 / 4 : ℝ))) ∧
-      P {ω | (passageTime ω 0 z : ℝ) > μ.1 (toPlane z) + latticeL1 z ^ α} ≤
+      P {ω | (passageTime ω 0 z : ℝ) > μ.val (toPlane z) + latticeL1 z ^ α} ≤
         ENNReal.ofReal (Cα * latticeL1 z ^ (-(p - 1) / 8))
 
 /-- **All-pairs lower deficit.** One event controls all metric-graph pairs simultaneously at each
@@ -190,7 +190,7 @@ def MIAllPairsLower (P : Measure Config) (μ : PlaneNorm) (p : ℝ) : Prop :=
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
       P {ω | ∃ xy : MetricGraphPairs n b C₀,
         (metricGraphPassageTime ω xy.val.1 xy.val.2 : ℝ) <
-          μ.1 (xy.val.2.val - xy.val.1.val) - (n : ℝ) ^ α - 2 * muMax μ} ≤
+          μ.val (xy.val.2.val - xy.val.1.val) - (n : ℝ) ^ α - 2 * muMax μ} ≤
         ENNReal.ofReal
           (C * (n : ℝ) ^ (4 * b + 4) * Real.exp (-c * (n : ℝ) ^ (α / 8))) ∧
       Integrable (fun ω => allPairsLowerDeficit μ ω n b C₀) P ∧
@@ -199,8 +199,8 @@ def MIAllPairsLower (P : Measure Config) (μ : PlaneNorm) (p : ℝ) : Prop :=
 /-- **Mean passage time.** The same constant works for all lattice vectors, including zero. -/
 def MIMean (P : Measure Config) (μ : PlaneNorm) (p : ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ z : ℤ × ℤ,
-    0 ≤ meanPassageTime P z - μ.1 (toPlane z) ∧
-    meanPassageTime P z - μ.1 (toPlane z) ≤ C * (1 + latticeL1 z) ^ chi p
+    0 ≤ meanPassageTime P z - μ.val (toPlane z) ∧
+    meanPassageTime P z - μ.val (toPlane z) ≤ C * (1 + latticeL1 z) ^ chi p
 
 /-- **Length of selected geodesics.**
 The output contains a measurable version of the selected geodesics, not a premise
@@ -229,7 +229,7 @@ def MILength (P : Measure Config) (F : Measure ℝ≥0) (μ : PlaneNorm) (p : �
         -- For each fixed direction, an almost-sure eventual bound: 108.
         (∀ z : ℤ × ℤ, z ≠ 0 → ∀ᵐ ω ∂P, ∀ᶠ N : ℕ in atTop,
           ((γ ⟨⊤, le_top⟩ (N • z) ω).length : ℝ) ≤
-            (2 * μ.1 (toPlane z) / ε₀) * N) ∧
+            (2 * μ.val (toPlane z) / ε₀) * N) ∧
         -- Uniform cheap-path estimate, including every finite V and M = ∞: 82–83.
         ∀ (V : Finset (ℤ × ℤ)) (m : ℕ), 1 ≤ m → ∀ M : ClippingLevel M₀,
           P {ω | ∃ x ∈ V, ∃ y : ℤ × ℤ, ∃ path : grid.Walk x y,

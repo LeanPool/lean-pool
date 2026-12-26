@@ -103,7 +103,7 @@ theorem tateRoot_pow_div {n m : ℕ} [NeZero n] (h : m ∣ n) :
     tateRoot n ^ (n / m) = tateRoot m := by
   apply Subtype.ext
   change (tateRoot n : ℂ) ^ (n / m) = _
-  rw [coe_tateRoot, coe_tateRoot, ← Complex.exp_nat_mul, Nat.cast_div h]
+  rw [coe_tateRoot, coe_tateRoot, ← Complex.exp_natCast_mul, Nat.cast_div h]
   · have hn : (n : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne n
     congr 1
     field_simp

@@ -112,14 +112,14 @@ theorem timeShift_add (a b : ℝ) (f : RegularPath X) :
     timeShift b (timeShift a f)=timeShift (a+b) f := by
   apply Subtype.ext
   funext t
-  change f.1 (t+b+a)=f.1 (t+(a+b))
+  change f.val (t+b+a)=f.val (t+(a+b))
   exact congrArg f.val (by ring)
 
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem timeShift_zero (f : RegularPath X) : timeShift 0 f=f := by
   apply Subtype.ext
   funext t
-  change f.1 (t+0)=f.1 t
+  change f.val (t+0)=f.val t
   rw [add_zero]
 
 /-- Translate a time-and-path mark, compensating by the opposite shift of the path. -/

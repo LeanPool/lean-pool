@@ -162,7 +162,7 @@ private def cotangentOpenInclusionHomeomorph (W : Opens M) :
     apply (isOpenEmbedding_cotangentOpenInclusion W).isEmbedding.continuous_iff.mpr
     change Continuous (Subtype.val :
       {z : CotangentTotalSpace (n := n) (M := M) // z.proj ∈ W} → CotangentTotalSpace)
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 omit [Group G] [TopologicalSpace G] [IsTopologicalGroup G] in
 private theorem equivariant_into_subtype {X Y : Type*} [SMul G X] [SMul G Y]
@@ -242,7 +242,7 @@ private theorem bijective_clopenPullback_of_homeomorphs
     (he : ∀ i (g : G) (y : Y i), (e i (g • y)).val = g • (e i y).val)
     (T : EquivariantSupportTripleKZero G X → ∀ i, EquivariantSupportTripleKZero G (Y i))
     (hT : ∀ x i, T x i = equivariantSupportTripleKZeroPullback
-      ⟨fun y ↦ (e i y).val, continuous_subtype_val.comp (e i).continuous⟩
+      ⟨fun y ↦ (e i y).val, continuous_subtypeVal.comp (e i).continuous⟩
       (he i) ((hclosed i).isProperMap_subtypeVal.comp (e i).isProperMap) x) :
     Function.Bijective T := by
   let action (i : J) : MulAction G (P i) :=
@@ -251,12 +251,12 @@ private theorem bijective_clopenPullback_of_homeomorphs
       mul_smul g h z := Subtype.ext (mul_smul g h z.val) }
   let _ : ∀ i, MulAction G (P i) := action
   let : ∀ i, ContinuousSMul G (P i) := fun _ ↦
-    ⟨(continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
+    ⟨(continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
   have hsub (i : J) (g : G) (z : P i) : (g • z : P i).val = g • z.val := rfl
   have hequiv (i : J) := equivariant_into_subtype (e i) (he i) (hsub i)
   refine bijective_of_equivariant_clopen_factorization P hclosed hsub hdisjoint hcover e hequiv T ?_
   intro x i
-  let inclusion : C(P i, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inclusion : C(P i, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let component : C(Y i, P i) := ⟨e i, (e i).continuous⟩
   have hcomp := equivariantSupportTripleKZeroPullback_comp inclusion component
     (hsub i) (hequiv i) (hclosed i).isProperMap_subtypeVal (e i).isProperMap

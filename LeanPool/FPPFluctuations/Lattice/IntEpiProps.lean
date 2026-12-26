@@ -127,7 +127,7 @@ theorem int_isClosed_zeroProjection (K : intEpiSpace) (Y : Set ℝ) (hY : IsComp
   let f : ℝ × Y → OnePoint (ℝ × ℝ × ℝ) := fun p =>
     ↑((p.1, (p.2 : ℝ), γ * ((p.2 : ℝ) - p.1)) : ℝ × ℝ × ℝ)
   have hy : Continuous (fun p : ℝ × Y => (p.2 : ℝ)) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   have hf : Continuous f := OnePoint.continuous_coe.comp
     (continuous_fst.prodMk (hy.prodMk (continuous_const.mul (hy.sub continuous_fst))))
   have heq : intZeroProjection K Y γ = Prod.fst '' (f ⁻¹' (K : Set _)) := by

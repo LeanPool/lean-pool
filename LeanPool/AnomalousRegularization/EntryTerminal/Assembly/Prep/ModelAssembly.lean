@@ -86,9 +86,9 @@ structure JointPremisesAbs (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (g₀ : �
     (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) r
     Cm Jm (fun v u => Real.sqrt (π u / π v) * A v u)
   htrans : F.IsTransverseOnPulses
-    (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-      (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
-    (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1)
+    (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+      (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
+    (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1)
   hquiet : F.IsFastIndependentOn
     (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
   hTcons : T.IsConsecutiveClosed (Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
@@ -296,21 +296,21 @@ def PrepModelAtM {X : TermConstruction} (PA : PrepArgs X) (Kout Kw Lt : ℕ) (nW
     tp ≤ aM + C₁ * D.termH M → 0 ≤ w →
     Set.Icc (tp - w) (tp + w) ⊆ ocQuietTimes D.α D.q D.Λ D.ζ M → tp + w ≤ a + PA.T₀ →
     tp = prepEndpoint (ocTauPP X.α X.q PA.Λ M) aM →
-  ∃ Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+  ∃ Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
       (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * PA.k₀ + 2) (PA.NT + 2 * PA.pT + PA.k₀ +
-        2))) (ScalarH v.1.root)),
-    (∀ (cv : CompIn Gw.comps → ℝ) (X' : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)),
+        2))) (ScalarH v.val.root)),
+    (∀ (cv : CompIn Gw.comps → ℝ) (X' : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)),
       (∀ v, (X' v).toFunction.jet (valueIndex2 Kw) =ᵐ[volume.restrict AVenhance.unitCube]
         fun _ => cv v) →
       ∀ v, (Pterm X' v).toFunction.jet (valueIndex2 (max Kout (max (2 * PA.k₀ + 2) (PA.NT + 2 *
         PA.pT + PA.k₀ + 2)))) =ᵐ[volume.restrict AVenhance.unitCube]
         fun _ => cv v) ∧
     ∀ (f : Vec 2 → ℝ)
-      (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-      (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-      (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+      (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+      (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+      (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar PA.NT PA.pT PA.DW PA.dW) - 1)
-        (ScalarH u.1.root)),
+        (ScalarH u.val.root)),
       IsWeakPaired PW PA.φ₀ PA.hφ₀ lawW M Kw Lt nW a PA.T₀ PA.σw PA.χw cK CK f Gw aM U₀ U V Uw Vw Uk
         Vk →
       weightedNorm (D.termRho cr M) (Gw.mass lawW) (fun _ => 1) (Pterm fun v => V v aM) ≤
@@ -331,16 +331,16 @@ def PrepInterpAtM {X : TermConstruction} (PA : PrepArgs X) (Kout Kw Lt : ℕ) (n
     (Gw : GenStage D ScalarH (termD0bar PA.NT PA.pT PA.DW PA.dW) PA.bw j₀) (aM : ℝ),
     IsWeakStage lawW PW PA.φ₀ PA.hφ₀ M (M + PA.Jw) PA.Jw PA.dW PA.DW nW kW a PA.T₀ PA.σw CL Cχ PA.χw
       Gw aM →
-  ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+  ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
       (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * PA.k₀ + 2) (PA.NT + 2 * PA.pT + PA.k₀ +
-        2))) (ScalarH v.1.root))),
+        2))) (ScalarH v.val.root))),
     aM ≤ tp → tp ≤ a + PA.T₀ →
   ∀ (f : Vec 2 → ℝ)
-    (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-    (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-    (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+    (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+    (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+    (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
     (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar PA.NT PA.pT PA.DW PA.dW) - 1)
-      (ScalarH u.1.root)),
+      (ScalarH u.val.root)),
     IsWeakPaired PW PA.φ₀ PA.hφ₀ lawW M Kw Lt nW a PA.T₀ PA.σw PA.χw cK CK f Gw aM U₀ U V Uw Vw Uk
       Vk →
     weightedNorm (D.termRho cr M) (Gw.mass lawW) (fun _ => 1) (Pterm fun v => V v aM) ≤
@@ -400,17 +400,17 @@ def PrepGoalAtM {X : TermConstruction} (PA : PrepArgs X) (Kout : ℕ) (Kw : ℕ)
     (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ),
     IsWeakStage lawW PW PA.φ₀ PA.hφ₀ M (M + PA.Jw) PA.Jw PA.dW PA.DW nW kW a PA.T₀ PA.σw CL Cχ
       PA.χw Gw aM →
-  ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+  ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
       (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * PA.k₀ + 2) (PA.NT + 2 * PA.pT + PA.k₀ +
-        2))) (ScalarH v.1.root))),
+        2))) (ScalarH v.val.root))),
     IsTerminalPrepMap M Kw (max Kout (max (2 * PA.k₀ + 2) (PA.NT + 2 * PA.pT + PA.k₀ + 2))) c C Gw
       aM tp Pterm ∧
     ∀ (f : Vec 2 → ℝ)
-      (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-      (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-      (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+      (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+      (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+      (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar PA.NT PA.pT PA.DW PA.dW) - 1)
-        (ScalarH u.1.root)),
+        (ScalarH u.val.root)),
       IsWeakPaired PW PA.φ₀ PA.hφ₀ lawW M Kw Lt nW a PA.T₀ PA.σw PA.χw cK CK f Gw aM U₀ U V Uw Vw
         Uk Vk →
       IsTerminalPrepBounds lawW M Kw (max Kout (max (2 * PA.k₀ + 2) (PA.NT + 2 * PA.pT + PA.k₀ +
@@ -651,9 +651,9 @@ structure PrepFamilyPremises {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (α 
     (D.κ M) (ocEpsilon q Λ M) (ocEpsilon q Λ (M - 1)) ϱ
     Cm Jm (fun v u => Real.sqrt (Gw.mass law u / Gw.mass law v) * A v u)
   htrans : Gw.actualFamily.IsTransverseOnPulses
-    (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ M)
-      (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ M) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ M))
-    (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1)
+    (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ M)
+      (((k.val : ℝ) + 3 / 4) * ocTau α q Λ M) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ M))
+    (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1)
   hquiet : Gw.actualFamily.IsFastIndependentOn
     (ocTrimmedQuietTimes α q Λ ζ M ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ M))
   hTcons : T.IsConsecutiveClosed (Set.Icc tS (tS + 2 * ocTauPP α q Λ M))
@@ -681,10 +681,10 @@ mass-weighted `L²` norm. -/
 def PrepCoreClause {X : TermConstruction} (PA : PrepArgs X) (Kw Lt : ℕ) {D : OCData} {j₀ : ℕ}
     (M : ℕ) (lawW : BirthLaw) (Gw : GenStage D ScalarH (termD0bar PA.NT PA.pT PA.DW PA.dW) PA.bw j₀)
     (aM : ℝ) (K : CompIn Gw.comps → ℕ) (hK : ∀ v, K v ≤ Kw)
-    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root)) (f : Vec 2 → ℝ)
+    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root)) (f : Vec 2 → ℝ)
     (Ccore : ℝ) : Prop :=
-  ∃ (u : ∀ v : CompIn Gw.comps, ℝ → TorusHk (K v) (ScalarH v.1.root))
-    (w : ∀ v : CompIn Gw.comps, ℝ → TorusHk (K v + 1) (ScalarH v.1.root)),
+  ∃ (u : ∀ v : CompIn Gw.comps, ℝ → TorusHk (K v) (ScalarH v.val.root))
+    (w : ∀ v : CompIn Gw.comps, ℝ → TorusHk (K v + 1) (ScalarH v.val.root)),
     IsCoupledWeakSolutionTorus (D.κ M) aM
       (((prepBlock (ocTauPP X.α X.q PA.Λ M) aM : ℝ) + 3 / 2) * ocTauPP X.α X.q PA.Λ M)
       (streamVel (D.Φ M)) (termD0bar PA.NT PA.pT PA.DW PA.dW) K
@@ -708,11 +708,11 @@ def PrepCoreAtM {X : TermConstruction} (PA : PrepArgs X) (Kw Lt : ℕ) (nW : ℕ
       Gw aM →
   ∀ (K : CompIn Gw.comps → ℕ) (hK : ∀ v, K v ≤ Kw), Gw.fam.IsDescending K →
   ∀ (f : Vec 2 → ℝ)
-    (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-    (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-    (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+    (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+    (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+    (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
     (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar PA.NT PA.pT PA.DW PA.dW) - 1)
-      (ScalarH u.1.root)),
+      (ScalarH u.val.root)),
     IsWeakPaired PW PA.φ₀ PA.hφ₀ lawW M Kw Lt nW a PA.T₀ PA.σw PA.χw cK CK f Gw aM U₀ U V Uw Vw Uk
       Vk →
     PrepCoreClause PA Kw Lt M lawW Gw aM K hK V f Ccore
@@ -736,21 +736,21 @@ def PrepNormAtM {X : TermConstruction} (PA : PrepArgs X) (Kout Kw Lt : ℕ) (nW 
       (max Kout (max (2 * PA.k₀ + 2) (PA.NT + 2 * PA.pT + PA.k₀ + 2)))
       (termD0bar PA.NT PA.pT PA.DW PA.dW) CR CP cR (Gw.mass lawW) K D.Φ M (D.κ M) (D.κ (M - 1)) aM
       (prepBlock (ocTauPP X.α X.q PA.Λ M) aM) Gw.actualFamily (fun _ => ()) ϱ ϱ →
-  ∃ Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+  ∃ Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
       (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * PA.k₀ + 2) (PA.NT + 2 * PA.pT + PA.k₀ +
-        2))) (ScalarH v.1.root)),
-    (∀ (cv : CompIn Gw.comps → ℝ) (X' : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)),
+        2))) (ScalarH v.val.root)),
+    (∀ (cv : CompIn Gw.comps → ℝ) (X' : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)),
       (∀ v, (X' v).toFunction.jet (valueIndex2 Kw) =ᵐ[volume.restrict AVenhance.unitCube]
         fun _ => cv v) →
       ∀ v, (Pterm X' v).toFunction.jet (valueIndex2 (max Kout (max (2 * PA.k₀ + 2) (PA.NT + 2 *
         PA.pT + PA.k₀ + 2)))) =ᵐ[volume.restrict AVenhance.unitCube]
         fun _ => cv v) ∧
     ∀ (f : Vec 2 → ℝ)
-      (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-      (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-      (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+      (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+      (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+      (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar PA.NT PA.pT PA.DW PA.dW) - 1)
-        (ScalarH u.1.root)),
+        (ScalarH u.val.root)),
       IsWeakPaired PW PA.φ₀ PA.hφ₀ lawW M Kw Lt nW a PA.T₀ PA.σw PA.χw cK CK f Gw aM U₀ U V Uw Vw Uk
         Vk →
       PrepCoreClause PA Kw Lt M lawW Gw aM K hK V f Ccore →

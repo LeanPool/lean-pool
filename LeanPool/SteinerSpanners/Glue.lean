@@ -429,7 +429,7 @@ theorem thm_1_3_from_modules
                   IsNonMetricSteinerSpanner p P C H w →
                   c₀ C₁ * (nSeq j : ℝ) ^ (1 + c C₁) ≤ (Nat.card H.edgeSet : ℝ) := by
   obtain ⟨M_L, hML_pos, h23_C1⟩ := h23
-  choose L_f q_f K_f R0_f mu_f h_spec using fun (C₁ : {x : ℕ // 3 ≤ x}) => h23_C1 C₁.1 C₁.2
+  choose L_f q_f K_f R0_f mu_f h_spec using fun (C₁ : {x : ℕ // 3 ≤ x}) => h23_C1 C₁.val C₁.property
   let M : ℝ := 2 * M_L + 5
   let c_fn (C₁ : ℕ) : ℝ :=
     if h : 3 ≤ C₁ then (2 : ℝ) ^ (-((2 * L_f ⟨C₁, h⟩ + 5 : ℕ) : ℝ)) else 1
@@ -550,7 +550,7 @@ theorem thm_1_3_from_modules
       let P : Fin (X_seq j).card → (Fin d → ℝ) := fun i => oneHotEmbed (e i).val
       have hrStar1 : 1 ≤ rStar := by
         have := hr_ge j
-        have : 3 ≤ (⟨C₁, hC₁⟩ : {x : ℕ // 3 ≤ x}).1 := hC₁
+        have : 3 ≤ (⟨C₁, hC₁⟩ : {x : ℕ // 3 ≤ x}).val := hC₁
         omega
       have hN2 : 2 ≤ N := by
         dsimp [N]

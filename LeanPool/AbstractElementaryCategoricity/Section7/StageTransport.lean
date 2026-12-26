@@ -93,7 +93,7 @@ theorem infra_78_tiedFreeMixed_forward {P : SingleModelData K} {ν κ : Cardinal
       concat_bounded := seq.concat_bounded
       few_exceptions := fun {β} W hW => by
         refine le_trans ?_ (seq.few_exceptions W (hW.trans hιτ))
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext

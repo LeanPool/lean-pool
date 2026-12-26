@@ -120,12 +120,12 @@ structure ResidualPointwiseData
   hCorrectorFlux : ∀ q ∈
       (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
       ∀ i j, HasFDerivAt
-        (fun y => correctorFlux I hΦ m κm q.1 t y i j)
-        (fderiv ℝ (fun y => correctorFlux I hΦ m κm q.1 t y i j) x) x
+        (fun y => correctorFlux I hΦ m κm q.val t y i j)
+        (fderiv ℝ (fun y => correctorFlux I hΦ m κm q.val t y i j) x) x
   hGodd : ∀ q : {k : ℤ // Odd k}, HasFDerivAt
-    (fun y => G I hΦ m (T (Nstar β)) (lIdx β I.Λ m q.1) t y)
+    (fun y => G I hΦ m (T (Nstar β)) (lIdx β I.Λ m q.val) t y)
     (fderiv ℝ (fun y => G I hΦ m (T (Nstar β))
-      (lIdx β I.Λ m q.1) t y) x) x
+      (lIdx β I.Λ m q.val) t y) x) x
   /-- Spatial differential of the diffusion-weighted gradient mismatch. -/
   LM : Vec 2 →L[ℝ] Vec 2
   /-- Spatial differential of the cutoff-weighted corrector gradient flux. -/
@@ -136,13 +136,13 @@ structure ResidualPointwiseData
     (diffusionMatrix I hΦ m κm t y).mulVec
       (spaceGrad (T (Nstar β) t) y -
         ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-          I.xiMK m q.1 t •
-            G I hΦ m (T (Nstar β)) (lIdx β I.Λ m q.1) t y)) LM x
+          I.xiMK m q.val t •
+            G I hΦ m (T (Nstar β)) (lIdx β I.Λ m q.val) t y)) LM x
   hChiFlux : HasFDerivAt (fun y =>
     ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-      I.xiMK m q.1 t •
+      I.xiMK m q.val t •
         (diffusionMatrix I hΦ m κm t y).mulVec
-          (chiGradG I hΦ m κm (T (Nstar β)) q.1 t y)) LC x
+          (chiGradG I hΦ m κm (T (Nstar β)) q.val t y)) LC x
   hHmFlux : HasFDerivAt (fun y =>
     (diffusionMatrix I hΦ m κm t y).mulVec
       (spaceGrad (I.Hm hΦ m κm (T (Nstar β)) t) y)) LHflux x
@@ -183,7 +183,7 @@ theorem variantA_source_residual_identity_sel
   classical
   let Tlast : ℝ → Vec 2 → ℝ := T (Nstar β)
   let S := (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset
-  have hpartition : ∑ q ∈ S, I.xiMK m q.1 t = 1 :=
+  have hpartition : ∑ q ∈ S, I.xiMK m q.val t = 1 :=
     sum_xiMK_odd_support I m hm t
   have hT1 : ContDiff ℝ 1 (Tlast t) := R.hSmooth.of_le (by exact_mod_cast le_top)
   have hTglobal : ∀ y, HasFDerivAt (Tlast t) (fderiv ℝ (Tlast t) y) y := fun y =>
@@ -207,19 +207,19 @@ theorem variantA_source_residual_identity_sel
   have hdiffusion' :
       vecDiv (fun y => (diffusionMatrix I hΦ m κm t y).mulVec
           (spaceGrad (I.ansatz hΦ m κm Tlast t) y)) x =
-        (∑ q ∈ S, I.xiMK m q.1 t *
-          vecDot (matDiv (correctorDefectMatrix I hΦ m q.1 t κm) x)
-            (G I hΦ m Tlast (lIdx β I.Λ m q.1) t x)) +
-        (∑ q ∈ S, I.xiMK m q.1 t *
-          vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.1 t κm) x)
-            (G I hΦ m Tlast (lIdx β I.Λ m q.1) t x)) +
-        (∑ q ∈ S, I.xiMK m q.1 t *
-          frob (correctorFlux I hΦ m κm q.1 t x)
-            (gradG I hΦ m Tlast (lIdx β I.Λ m q.1) t x)) +
-        (∑ q ∈ S, I.xiMK m q.1 t *
-          vecDot (fun j => deriv (fun s => I.chiMK κm m q.1 s
-            (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-            (G I hΦ m Tlast (lIdx β I.Λ m q.1) t x)) -
+        (∑ q ∈ S, I.xiMK m q.val t *
+          vecDot (matDiv (correctorDefectMatrix I hΦ m q.val t κm) x)
+            (G I hΦ m Tlast (lIdx β I.Λ m q.val) t x)) +
+        (∑ q ∈ S, I.xiMK m q.val t *
+          vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.val t κm) x)
+            (G I hΦ m Tlast (lIdx β I.Λ m q.val) t x)) +
+        (∑ q ∈ S, I.xiMK m q.val t *
+          frob (correctorFlux I hΦ m κm q.val t x)
+            (gradG I hΦ m Tlast (lIdx β I.Λ m q.val) t x)) +
+        (∑ q ∈ S, I.xiMK m q.val t *
+          vecDot (fun j => deriv (fun s => I.chiMK κm m q.val s
+            (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+            (G I hΦ m Tlast (lIdx β I.Λ m q.val) t x)) -
         twistie3 I hΦ m κm Tlast t x - normie1 I hΦ m κm Tlast t x -
           normie2 I hΦ m κm Tlast t x := by
     simpa [mul_add, Finset.sum_add_distrib, gradG, AVenhance.gradMatrix] using

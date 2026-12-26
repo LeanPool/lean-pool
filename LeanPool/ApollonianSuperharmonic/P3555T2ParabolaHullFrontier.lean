@@ -1044,24 +1044,13 @@ theorem P3555T2ParabolaHullFrontier {n : Nat}
   classical
   obtain ⟨hinjective, hnondegenerate, hsupport⟩ :=
     P3555T2ParabolaSupporting q hq
-  have seg_rep (a b x : Real × Real) (hx : x ∈ segment Real a b) :
-      ∃ t : Real, t ∈ Set.Icc 0 1 ∧ x = (1-t) • a + t • b := ParabolaHullConstruction.seg_rep a b
-          x hx
-  have det_affine (i : Fin (n + 3)) (a b : Real × Real) (t : Real) :
-      P3381T1TriangleDeterminant ![q i, q (i+1), (1-t) • a + t • b] =
-        (1-t) * P3381T1TriangleDeterminant ![q i, q (i+1), a] +
-          t * P3381T1TriangleDeterminant ![q i, q (i+1), b] :=
-              ParabolaHullConstruction.det_affine n q i a b t
-  have det_zero_left (i : Fin (n + 3)) :
-      P3381T1TriangleDeterminant ![q i, q (i+1), q i] = 0 :=
-          ParabolaHullConstruction.det_zero_left n q i
-  have det_zero_right (i : Fin (n + 3)) :
-      P3381T1TriangleDeterminant ![q i, q (i+1), q (i+1)] = 0 :=
-          ParabolaHullConstruction.det_zero_right n q i
-  have endpoint_det_nonneg (i k : Fin (n + 3)) :
-      0 ≤ P3381T1TriangleDeterminant ![q i, q (i+1), q k] :=
-          ParabolaHullConstruction.endpoint_det_nonneg n q hsupport det_zero_left det_zero_right i k
-  have no_two_cycle (i : Fin (n + 3)) : i + 1 + 1 ≠ i := ParabolaHullConstruction.no_two_cycle n i
+  have seg_rep := ParabolaHullConstruction.seg_rep
+  have det_affine := ParabolaHullConstruction.det_affine n q
+  have det_zero_left := ParabolaHullConstruction.det_zero_left n q
+  have det_zero_right := ParabolaHullConstruction.det_zero_right n q
+  have endpoint_det_nonneg :=
+    ParabolaHullConstruction.endpoint_det_nonneg n q hsupport det_zero_left det_zero_right
+  have no_two_cycle := ParabolaHullConstruction.no_two_cycle n
   let M : Real := (n+2 : Nat)
   let kmax : Fin (n+3) := Fin.last (n+2)
   have hqzero : q (0 : Fin (n+3)) = (0,0) := ParabolaHullConstruction.hqzero n q hq

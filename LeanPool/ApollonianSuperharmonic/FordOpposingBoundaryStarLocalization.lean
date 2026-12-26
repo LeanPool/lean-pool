@@ -67,9 +67,10 @@ private theorem smaller :
       exact
         ∀ (P : FordFareyParameter), (ProperBandQuadruple (FordRecursiveQuadruple P)) → (∀ (C0 :
             BandCircle), ∀ (Ci : BandCircle), ∀ (i : Fin 3), (FordRecursiveQuadruple P (0 : Fin
-            (4 : ℕ)) = C0.1.1) → ((FordRecursiveQuadruple P i.succ = Ci.1.1) → (∀ (T0 :
+            (4 : ℕ)) = C0.val.val) → ((FordRecursiveQuadruple P i.succ = Ci.val.val) → (∀ (T0 :
             ProtoTile), ∀ (T0' : ProtoTile), ∀ (h0 : PartialOdometer), ∀ (h0' : PartialOdometer),
-            (TileOdometer C0.1.1 T0 h0) → ((TileOdometer C0.1.1 T0' h0') → (((1 : ℤ) < Ci.1.1.1)
+            (TileOdometer C0.val.val T0 h0) → ((TileOdometer C0.val.val T0' h0')
+              → (((1 : ℤ) < Ci.val.val.1)
             → (∀ (p0 : Real × Real), ∀ (p0' : Real × Real), (PartialOdometerSlope h0 = some p0) →
             ((PartialOdometerSlope h0' = some p0') → ((TileCentroid T0' - TileCentroid T0 =
             GaussianRealPoint (BandVectors.1 (FordRecursiveQuadruple P i.succ)
@@ -85,8 +86,10 @@ private theorem smaller :
             ∧ (x - u).im ≤ (↑P.q : ℤ)) → (((x - u).re = if i = (0 : Fin (3 : ℕ)) then (↑P.q : ℤ)
             else (0 : ℤ)) → (((if i = (0 : Fin (3 : ℕ)) then (↑P.q₁ : ℤ) else (↑P.q₂ : ℤ)) ≤ (x -
             u).im) → (((x - u).im ≤ (↑P.q : ℤ)) → (((i = 0 ∧ P.q₁ < P.q₂) ∨ (i = 1 ∧ P.q₂ <
-            P.q₁)) → (∃ (U V : ProtoTile) (g k : PartialOdometer), AncestorOdometer Ci.1.1 C0.1.1
-            U T0 g h0 ∧ AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧ LeftLatticeAdjacent Ci U V g
+            P.q₁)) → (∃ (U V : ProtoTile) (g k : PartialOdometer), AncestorOdometer
+              Ci.val.val C0.val.val
+            U T0 g h0 ∧ AncestorOdometer Ci.val.val C0.val.val V T0' k h0'
+              ∧ LeftLatticeAdjacent Ci U V g
             k ∧ ((x ∈ U.cells ∧ x - 1 - ⟨0, 1⟩ ∈ V.cells) ∨ (x - 1 ∈ U.cells ∧ x - ⟨0, 1⟩ ∈
             V.cells) ∨ (x - 1 - ⟨0, 1⟩ ∈ U.cells ∧ x ∈ V.cells) ∨ (x - ⟨0, 1⟩ ∈ U.cells ∧ x - 1 ∈
             V.cells))))))))))))))))))))) ) := by
@@ -98,7 +101,7 @@ private theorem smaller :
     hboundary, _, _, _, _, hf, hr, hh, _, _, hh', hOm, hOp,
     _, _, _, _, _, _, _, hanc, hanc'⟩ :=
     OpposingBoundaryOdometerStrings (FordRecursiveQuadruple P) hq C0 Ci i
-      hC0 hCi T0 T0' h0 h0' hO0 hO0' Ci.2 p0 p0' hs0 hs0'
+      hC0 hCi T0 T0' h0 h0' hO0 hO0' Ci.property p0 p0' hs0 hs0'
       hcentroid hslope
   obtain ⟨q', _, hq'0, hq'i, _, _, _, hcm, hcp⟩ := hboundary
   have hcm' : TileCentroid Rminus - TileCentroid T0 = (1 / 2 : Real) •
@@ -201,12 +204,13 @@ private theorem hleftAt319 :
       exact
         ∀ (P : FordFareyParameter), ∀ (Ci : BandCircle), (P.q₂ < P.q₁) → (∀ (U : ProtoTile), ∀ (V
             : ProtoTile), ∀ (g : PartialOdometer), ∀ (k : PartialOdometer), ∀ (s : ℝ × ℝ), ∀ (t :
-            ℝ × ℝ), ∀ (Q : FordFareyParameter), (TileOdometer Ci.1.1 U g) → ((TileOdometer Ci.1.1
+            ℝ × ℝ), ∀ (Q : FordFareyParameter), (TileOdometer Ci.val.val U g)
+              → ((TileOdometer Ci.val.val
             V k) → ((PartialOdometerSlope g = some s) → ((PartialOdometerSlope k = some t) →
             ((TileCentroid V - TileCentroid U = GaussianRealPoint (⟨(↑P.q₁ : ℤ), (↑P.q₁ : ℤ) -
             (↑P.q₂ : ℤ)⟩ : GaussianInt)) → ((t - s = GaussianRealPoint (⟨P.p₁ - P.p₂, P.p₁⟩ :
             GaussianInt)) → ((Q.q = P.q₁) → ((Q.q₁ = P.q₁ - P.q₂) → ((Q.p = P.p₁) → ((Q.p₁ = P.p₁
-            - P.p₂) → ((FordRecursiveQuadruple Q (0 : Fin (4 : ℕ)) = Ci.1.1) →
+            - P.p₂) → ((FordRecursiveQuadruple Q (0 : Fin (4 : ℕ)) = Ci.val.val) →
             ((ProperBandQuadruple (FordRecursiveQuadruple Q) ∧ BandVectors.1
             (FordRecursiveQuadruple Q (1 : Fin (4 : ℕ))) (FordRecursiveQuadruple Q (0 : Fin (4 :
             ℕ))) = (⟨(↑Q.q : ℤ), (↑Q.q₁ : ℤ)⟩ : GaussianInt) ∧ BandVectors.1
@@ -239,12 +243,13 @@ private theorem hleftAt345 :
       exact
         ∀ (P : FordFareyParameter), ∀ (Ci : BandCircle), (P.q₁ < P.q₂) → (∀ (U : ProtoTile), ∀ (V
             : ProtoTile), ∀ (g : PartialOdometer), ∀ (k : PartialOdometer), ∀ (s : ℝ × ℝ), ∀ (t :
-            ℝ × ℝ), ∀ (Q : FordFareyParameter), (TileOdometer Ci.1.1 U g) → ((TileOdometer Ci.1.1
+            ℝ × ℝ), ∀ (Q : FordFareyParameter), (TileOdometer Ci.val.val U g)
+              → ((TileOdometer Ci.val.val
             V k) → ((PartialOdometerSlope g = some s) → ((PartialOdometerSlope k = some t) →
             ((TileCentroid V - TileCentroid U = GaussianRealPoint (⟨-(↑P.q₂ : ℤ), (↑P.q₂ : ℤ) -
             (↑P.q₁ : ℤ)⟩ : GaussianInt)) → ((t - s = GaussianRealPoint (⟨P.p₂ - P.p₁, -P.p₂⟩ :
             GaussianInt)) → ((Q.q = P.q₂) → ((Q.q₂ = P.q₂ - P.q₁) → ((Q.p = P.p₂) → ((Q.p₂ = P.p₂
-            - P.p₁) → ((FordRecursiveQuadruple Q (0 : Fin (4 : ℕ)) = Ci.1.1) →
+            - P.p₁) → ((FordRecursiveQuadruple Q (0 : Fin (4 : ℕ)) = Ci.val.val) →
             ((ProperBandQuadruple (FordRecursiveQuadruple Q) ∧ BandVectors.1
             (FordRecursiveQuadruple Q (1 : Fin (4 : ℕ))) (FordRecursiveQuadruple Q (0 : Fin (4 :
             ℕ))) = (⟨(↑Q.q : ℤ), (↑Q.q₁ : ℤ)⟩ : GaussianInt) ∧ BandVectors.1
@@ -375,12 +380,12 @@ theorem FordOpposingBoundaryStarLocalization
     (P : FordFareyParameter)
     (hq : ProperBandQuadruple (FordRecursiveQuadruple P))
     (C0 Ci : BandCircle) (i : Fin 3)
-    (hC0 : (FordRecursiveQuadruple P) 0 = C0.1.1)
-    (hCi : (FordRecursiveQuadruple P) i.succ = Ci.1.1)
+    (hC0 : (FordRecursiveQuadruple P) 0 = C0.val.val)
+    (hCi : (FordRecursiveQuadruple P) i.succ = Ci.val.val)
     (T0 T0' : ProtoTile) (h0 h0' : PartialOdometer)
-    (hO0 : TileOdometer C0.1.1 T0 h0)
-    (hO0' : TileOdometer C0.1.1 T0' h0')
-    (hlarge : 1 < Ci.1.1.1)
+    (hO0 : TileOdometer C0.val.val T0 h0)
+    (hO0' : TileOdometer C0.val.val T0' h0')
+    (hlarge : 1 < Ci.val.val.1)
     (p0 p0' : Real × Real)
     (hs0 : PartialOdometerSlope h0 = some p0)
     (hs0' : PartialOdometerSlope h0' = some p0')
@@ -397,8 +402,8 @@ theorem FordOpposingBoundaryStarLocalization
         y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ →
       y ∈ h0.domain ∨ y ∈ h0'.domain) :
     ∃ (U V : ProtoTile) (g k : PartialOdometer),
-      AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧
-      AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧
+      AncestorOdometer Ci.val.val C0.val.val U T0 g h0 ∧
+      AncestorOdometer Ci.val.val C0.val.val V T0' k h0' ∧
       LeftLatticeAdjacent Ci U V g k ∧
       x ∈ g.domain ∧ x ∈ k.domain ∧
       ∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨
@@ -409,8 +414,8 @@ theorem FordOpposingBoundaryStarLocalization
   obtain ⟨hi2, hroot, hrpos, hne, u, hc, hc', hdis, hsegment⟩ :=
     P4158T1MatchedFordPair P C0 Ci i hC0 hCi T0 T0' h0 h0' hO0 hO0'
       hlarge hcentroid
-  have hdom0 := PositiveCurvatureTileOdometerDomain C0.1.1 T0 h0 C0.2 hO0
-  have hdom0' := PositiveCurvatureTileOdometerDomain C0.1.1 T0' h0' C0.2 hO0'
+  have hdom0 := PositiveCurvatureTileOdometerDomain C0.val.val T0 h0 C0.property hO0
+  have hdom0' := PositiveCurvatureTileOdometerDomain C0.val.val T0' h0' C0.property hO0'
   have hxfoot := FordStarGeometry.hxfoot T0 T0' h0 h0' x hx0 hx0' hdom0 hdom0'
   obtain ⟨hxr, hxl, hxu⟩ := (hsegment x).mp hxfoot
   have squareCell (n : Nat) (v z : GaussianInt) :
@@ -419,8 +424,8 @@ theorem FordOpposingBoundaryStarLocalization
         0 ≤ (z - v).im ∧ (z - v).im < (n : Int) := FordStarGeometry.squareCell n v z
   have hsum : (P.q : Int) = (P.q₁ : Int) + P.q₂ := by exact_mod_cast P.sum_q
   have hchosen : ∃ (U V : ProtoTile) (g k : PartialOdometer),
-      AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧
-      AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧
+      AncestorOdometer Ci.val.val C0.val.val U T0 g h0 ∧
+      AncestorOdometer Ci.val.val C0.val.val V T0' k h0' ∧
       LeftLatticeAdjacent Ci U V g k ∧
       ((x ∈ U.cells ∧ x - 1 - ⟨0, 1⟩ ∈ V.cells) ∨
        (x - 1 ∈ U.cells ∧ x - ⟨0, 1⟩ ∈ V.cells) ∨
@@ -470,8 +475,8 @@ theorem FordOpposingBoundaryStarLocalization
       · exact smaller (Or.inr ⟨rfl, by omega⟩)
     · exact (hi2 rfl).elim
   obtain ⟨U, V, g, k, hAg, hAk, hleft, hdiag⟩ := hchosen
-  have hdomU := PositiveCurvatureTileOdometerDomain Ci.1.1 U g Ci.2 hleft.1
-  have hdomV := PositiveCurvatureTileOdometerDomain Ci.1.1 V k Ci.2 hleft.2.1
+  have hdomU := PositiveCurvatureTileOdometerDomain Ci.val.val U g Ci.property hleft.1
+  have hdomV := PositiveCurvatureTileOdometerDomain Ci.val.val V k Ci.property hleft.2.1
   have hfootcover : x ∈ FootprintVertices U ∧ x ∈ FootprintVertices V ∧
       ∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨ y = x + ⟨0, 1⟩ ∨
         y = x - ⟨0, 1⟩ → y ∈ FootprintVertices U ∨ y ∈ FootprintVertices V :=

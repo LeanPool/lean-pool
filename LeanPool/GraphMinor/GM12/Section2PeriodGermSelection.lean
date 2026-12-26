@@ -40,7 +40,7 @@ theorem exists_period_parameter_in_closure_preimage
   let A := Icc a b
   let : CompactSpace A := isCompact_iff_compactSpace.mp isCompact_Icc
   let g : A → S := fun t => f t.val
-  have hg : Continuous g := hf.comp continuous_subtype_val
+  have hg : Continuous g := hf.comp continuous_subtypeVal
   have hgrange : range g = f '' Icc a b := by
     ext z
     constructor
@@ -51,7 +51,7 @@ theorem exists_period_parameter_in_closure_preimage
   obtain ⟨s, hgs, hscl⟩ := exists_fibre_point_in_closure_preimage hg (hgrange.symm ▸ hv)
   refine ⟨s.val, s.property, hgs, ?_⟩
   have hval := image_closure_subset_closure_image
-    (f := (Subtype.val : A → ℝ)) continuous_subtype_val ⟨s, hscl, rfl⟩
+    (f := (Subtype.val : A → ℝ)) continuous_subtypeVal ⟨s, hscl, rfl⟩
   apply closure_mono (t := Icc a b ∩ f ⁻¹' B) _ hval
   rintro z ⟨t, ht, rfl⟩
   exact ⟨t.property, ht⟩

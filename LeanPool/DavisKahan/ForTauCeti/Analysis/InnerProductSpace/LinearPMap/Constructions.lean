@@ -172,16 +172,16 @@ variable {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace 𝕜 H']
 noncomputable def unitaryConj (U : H ≃ₗᵢ[𝕜] H') (A : H →ₗ.[𝕜] H) : H' →ₗ.[𝕜] H' where
   domain := A.domain.comap (U.symm.toLinearEquiv : H' →ₗ[𝕜] H)
   toFun :=
-    { toFun := fun x => U (A ⟨U.symm (x : H'), x.2⟩)
+    { toFun := fun x => U (A ⟨U.symm (x : H'), x.property⟩)
       map_add' := fun x y => by
-        have hsub : (⟨U.symm ((x : H') + (y : H')), (x + y).2⟩ : A.domain)
-            = ⟨U.symm (x : H'), x.2⟩ + ⟨U.symm (y : H'), y.2⟩ :=
+        have hsub : (⟨U.symm ((x : H') + (y : H')), (x + y).property⟩ : A.domain)
+            = ⟨U.symm (x : H'), x.property⟩ + ⟨U.symm (y : H'), y.property⟩ :=
           Subtype.ext (by simp)
         simp only [Submodule.coe_add]
         rw [hsub, A.map_add, map_add]
       map_smul' := fun c x => by
-        have hsub : (⟨U.symm (c • (x : H')), (c • x).2⟩ : A.domain)
-            = c • ⟨U.symm (x : H'), x.2⟩ :=
+        have hsub : (⟨U.symm (c • (x : H')), (c • x).property⟩ : A.domain)
+            = c • ⟨U.symm (x : H'), x.property⟩ :=
           Subtype.ext (by
             -- states the goal with the definition unfolded, in the shape the next step needs;
             -- there is no `_apply` lemma to rewrite with here.
@@ -203,14 +203,14 @@ apply `A`, push forward by `U`. -/
 @[simp]
 theorem unitaryConj_apply (U : H ≃ₗᵢ[𝕜] H') (A : H →ₗ.[𝕜] H)
     (x : (unitaryConj U A).domain) :
-    unitaryConj U A x = U (A ⟨U.symm (x : H'), x.2⟩) := (rfl)
+    unitaryConj U A x = U (A ⟨U.symm (x : H'), x.property⟩) := (rfl)
 /-- `U` carries `A.domain` into the conjugated domain.  This is the membership
 witness needed to state `unitaryConj_apply_map`, which is the form of the
 conjugation law that is usable from the *original* domain. -/
 theorem map_mem_unitaryConj_domain (U : H ≃ₗᵢ[𝕜] H') (A : H →ₗ.[𝕜] H) (y : A.domain) :
     U (y : H) ∈ (unitaryConj U A).domain := by
   rw [mem_unitaryConj_domain_iff, U.symm_apply_apply]
-  exact y.2
+  exact y.property
 
 /-- **The intertwining law**, in the form consumers want: conjugation composed
 with `U` is `U` composed with `A`, indexed by the *original* domain rather than
@@ -248,8 +248,8 @@ theorem isSelfAdjoint_unitaryConj {U : H ≃ₗᵢ[𝕜] H'} {A : H →ₗ.[𝕜
   -- symmetry of `B`
   have hsymB : B.IsFormalAdjoint B := by
     intro x y
-    have hx : U.symm (x : H') ∈ A.domain := x.2
-    have hy : U.symm (y : H') ∈ A.domain := y.2
+    have hx : U.symm (x : H') ∈ A.domain := x.property
+    have hy : U.symm (y : H') ∈ A.domain := y.property
     calc ⟪B x, (y : H')⟫_𝕜
         = ⟪U (A ⟨U.symm (x : H'), hx⟩), U (U.symm (y : H'))⟫_𝕜 := by
           rw [U.apply_symm_apply]; rfl

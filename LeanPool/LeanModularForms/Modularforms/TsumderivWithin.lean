@@ -72,7 +72,7 @@ theorem der_iter_eq_der_aux2 (k n : ℕ) (r : ℍ') :
   · exact DifferentiableOn.congr (by fun_prop) (fun x hx => exp_iter_deriv_within k n hx)
   exact IsOpen.mem_nhds (isOpen_lt (by
     exact continuous_const) (by
-    exact continuous_im)) r.2
+    exact continuous_im)) r.property
 
 theorem der_iter_eq_der2 (k n : ℕ) (r : ℍ') :
     deriv (iteratedDerivWithin k (fun s : ℂ => Complex.exp (2 * ↑π * Complex.I * n * s)) ℍ') ↑r =
@@ -83,7 +83,7 @@ theorem der_iter_eq_der2 (k n : ℕ) (r : ℍ') :
   apply DifferentiableAt.derivWithin
   · apply der_iter_eq_der_aux2
   apply IsOpen.uniqueDiffOn upper_half_plane_isOpen
-  apply r.2
+  apply r.property
 
 theorem der_iter_eq_der2' (k n : ℕ) (r : ℍ') :
     derivWithin (iteratedDerivWithin k (fun s : ℂ => Complex.exp (2 * ↑π * Complex.I * n * s)) ℍ')
@@ -132,18 +132,18 @@ theorem iter_deriv_comp_bound2 (K : Set ℂ) (hK1 : K ⊆ ℍ') (hK2 : IsCompact
     rw [BoundedContinuousFunction.norm_lt_iff_of_compact]
     · intro x; rw [BoundedContinuousFunction.mkOfCompact_apply]; simp_rw [ctsExpTwoPiN]
       simp only [ContinuousMap.coe_mk]
-      apply exp_upperHalfPlane_lt_one ⟨x.1, hK1 x.2⟩
+      apply exp_upperHalfPlane_lt_one ⟨x.val, hK1 x.property⟩
     linarith only []
   have hr2 : 0 ≤ r := by apply norm_nonneg _
   have hu : Summable fun n : ℕ => ‖((2 * ↑π * Complex.I * n) ^ (k + 1) * r ^ n)‖ :=
     summable_two_pi_pow_geometric r (by rwa [Real.norm_of_nonneg hr2]) (k + 1)
   · use fun n : ℕ => ‖((2 * ↑π * Complex.I * n) ^ (k + 1) * r ^ n)‖, hu
     intro n t
-    have go := der_iter_eq_der2' k n ⟨t.1, hK1 t.2⟩
+    have go := der_iter_eq_der2' k n ⟨t.val, hK1 t.property⟩
     simp only [Complex.norm_mul, norm_pow, norm_ofNat, norm_real, Real.norm_eq_abs, norm_I, mul_one,
       RCLike.norm_natCast, ge_iff_le] at *
     simp_rw [go]
-    have h1 := exp_iter_deriv_within (k + 1) n (hK1 t.2)
+    have h1 := exp_iter_deriv_within (k + 1) n (hK1 t.property)
     norm_cast at *
     simp only [ofReal_mul, ofReal_ofNat, ge_iff_le] at *
     rw [h1]
@@ -219,7 +219,7 @@ theorem iter_deriv_comp_bound3 (K : Set ℂ) (hK1 : K ⊆ ℍ') (hK2 : IsCompact
     rw [BoundedContinuousFunction.norm_lt_iff_of_compact]
     · intro x; rw [BoundedContinuousFunction.mkOfCompact_apply]; simp_rw [ctsExpTwoPiN]
       simp only [ContinuousMap.coe_mk]
-      apply exp_upperHalfPlane_lt_one ⟨x.1, hK1 x.2⟩
+      apply exp_upperHalfPlane_lt_one ⟨x.val, hK1 x.property⟩
     linarith
   have hr2 : 0 ≤ r := by apply norm_nonneg _
   have hu : Summable fun n : ℕ => ‖((2 * ↑π * Complex.I * n) ^ (k) * r ^ n)‖ :=

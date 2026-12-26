@@ -75,9 +75,9 @@ open scoped Classical in
 omit [DecidableEq X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem readHalf_native (x : X) (f : RegularPath X) {t : ℝ} (t0 : 0 ≤ t) :
-    readHalf x (t,wholeMovie f)=f.1 t := by
+    readHalf x (t,wholeMovie f)=f.val t := by
   apply readHalf_correct
-  obtain ⟨b,tb,stay⟩:=(f.2 t).1
+  obtain ⟨b,tb,stay⟩:=(f.property t).1
   obtain ⟨r,tr,rb⟩:=exists_rat_btwn tb
   refine ⟨r,tr,fun q tq qr=>?_⟩
   have qb := (show (q:ℝ)<(r:ℝ) by exact_mod_cast qr).trans rb
@@ -101,7 +101,7 @@ omit [MeasurableSpace X] in
 theorem moveRay_native (x : X) (f : RegularPath X) {t : ℝ} (t0 : 0 ≤ t) :
     moveRay x (t,wholeMovie f)=wholeAfter t f := by
   funext u
-  change readHalf x (t+u.val,wholeMovie f)=f.1 (u.val+t)
+  change readHalf x (t+u.val,wholeMovie f)=f.val (u.val+t)
   rw [readHalf_native x f (add_nonneg t0 u.property),add_comm]
 
 open scoped Classical in

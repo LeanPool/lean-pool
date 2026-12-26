@@ -98,7 +98,9 @@ theorem native_stopped_L1_and_mass [IsProbabilityMeasure P]
       (fun k ↦ (ht k).monotone) (fun k ↦ by simp [h0 k]) hend hδ hm hlim
   obtain ⟨hr2, hL1⟩ := vitali_L1_of_L2 hf hb he2 htm
   have hfi (k) : Integrable (f k) P := by
-    have hMem : MemLp (f k) 2 P := (he2 k).trans_lt hb
+    have hMem : MemLp (f k) 2 P := by
+      rw [memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)]
+      exact (he2 k).trans_lt hb
     exact memLp_one_iff_integrable.mp (hMem.mono_exponent (by norm_num))
   have hri : Integrable r P := memLp_one_iff_integrable.mp (hr2.mono_exponent (by norm_num))
   have hmass (k) : P.withDensity (q k) univ = 1 :=

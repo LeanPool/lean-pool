@@ -143,7 +143,7 @@ theorem of_image_le [TopologicalSpace α] [TopologicalSpace β]
   intro t ht
   have hm : MeasurableSet (s ∩ f ⁻¹' t) := by
     rw [← Subtype.image_preimage_coe]
-    exact (MeasurableEmbedding.subtype_coe hs).measurableSet_image.mpr
+    exact (MeasurableEmbedding.subtypeVal hs).measurableSet_image.mpr
       (ht.preimage hf.domRestrict.measurable)
   rw [map_apply_of_aemeasurable (hf.aemeasurable hs) ht, restrict_apply' hs, inter_comm]
   refine (hle _ inter_subset_left hm).trans (measure_mono ?_)

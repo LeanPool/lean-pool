@@ -86,9 +86,9 @@ theorem markov_past {μ : Measure (ℝ → S)} [IsProbabilityMeasure μ] (law : 
         have hh : t∈I := by simpa [tlist] using ht
         simpa [value,hh,pastPath] using congrFun he ⟨t,hh⟩
       · intro he;funext t
-        simpa [value,t.2,pastPath] using he t.1 (by simp [tlist])
+        simpa [value,t.property,pastPath] using he t.val (by simp [tlist])
     have srt : weakFrames l := (I.pairwise_sort (·≤·)).map _ (fun _ _ h => h)
-    have pb (r) (hr : r∈l) : r.1≤a := by obtain ⟨t,_,rfl⟩ := List.mem_map.mp hr;exact t.2
+    have pb (r) (hr : r∈l) : r.1≤a := by obtain ⟨t,_,rfl⟩ := List.mem_map.mp hr;exact t.property
     have obs (u : ℝ) (au : a≤u) (s : Set S) : pull u s T=traceMass K none (l++[(u,s)]) := by
       rw [val u s T mt,e]
       have z : traceEvent l ∩ {f : ℝ→S | f u∈s}=traceEvent (l++[(u,s)]) := by

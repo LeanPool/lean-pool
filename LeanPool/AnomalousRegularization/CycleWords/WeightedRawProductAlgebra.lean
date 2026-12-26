@@ -133,10 +133,10 @@ theorem planeFrequencyCell_translated_indicator_fibre
   have hm : Memℓp (fun n : Fin 2 → ℤ => (planeFrequencyCell a P).indicator g
       (planeLatticeEmbedding P n + θ - planeLatticeEmbedding P m)) 2 := by
     rw [he]
-    exact (lp.single (E := fun _ : Fin 2 → ℤ => E) 2 m (g θ)).property
+    exact (lp.single (E := fun _ : Fin 2 → ℤ => E) 2 m (g θ)).memℓp
   unfold planeFrequencyFibre
   rw [dite_eq_left hm]
-  apply Subtype.ext
+  apply lp.ext
   exact he
 
 end AVRegularity.CycleWords
@@ -467,7 +467,7 @@ theorem original_order_reindex (F : ChartedFamily ι h D P Ctx) (K : ι → ℕ)
     (hdesc : F.IsDescending K) (v u : ι) {M : Type*} [AddCommMonoid M]
     (f : F.Γ v u → ℕ → M) :
     (∑ d : admissibleOrders K D v u, ∑ γ : F.Γ v u,
-      if d.1 ≤ (F.identity v u γ).maxOrder then f γ d.1 else 0) =
+      if d.val ≤ (F.identity v u γ).maxOrder then f γ d.val else 0) =
       ∑ γ : F.Γ v u, ∑ d ∈ Finset.Icc 2 (F.identity v u γ).maxOrder, f γ d := by
   classical
   rw [Finset.sum_comm]
@@ -792,7 +792,7 @@ theorem planeFrequencyFibre_complex_smul_ae (a : Vec 2) (P : ℝ) (hP : 0 < P)
   have hθsmul : Memℓp (fun n : Fin 2 → ℤ => c • f (planeLatticeEmbedding P n + θ)) 2 :=
     Memℓp.const_smul (f := fun n : Fin 2 → ℤ => f (planeLatticeEmbedding P n + θ)) hθf c
   simp only [planeFrequencyFibre, dite_eq_left hθsmul, dite_eq_left hθf]
-  apply Subtype.ext
+  apply lp.ext
   rfl
 
 

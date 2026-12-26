@@ -30,7 +30,7 @@ namespace BoundaryComponentCycle
 private noncomputable def BV (T : ProtoTile) := {v : GaussianInt // v ∈ BoundaryFootprintVertices T}
 
 private noncomputable def G (T : ProtoTile) : SimpleGraph (BV T) := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ BoundaryFootprintEdges T
+    ({a.val, b.val} : Finset GaussianInt) ∈ BoundaryFootprintEdges T
 
 private theorem boundary_edge_card_two (T : ProtoTile) (e : Finset GaussianInt)
       (he : e ∈ BoundaryFootprintEdges T) : e.card = 2 := by
@@ -41,13 +41,13 @@ private theorem boundary_edge_card_two (T : ProtoTile) (e : Finset GaussianInt)
 
 private theorem graph_adj_iff (T : ProtoTile) (a b : (BV T)) :
       (G T).Adj a b ↔
-        a ≠ b ∧ ({a.1, b.1} : Finset GaussianInt) ∈ BoundaryFootprintEdges T := by
+        a ≠ b ∧ ({a.val, b.val} : Finset GaussianInt) ∈ BoundaryFootprintEdges T := by
   classical
   let BV := {v : GaussianInt // v ∈ BoundaryFootprintVertices T}
   let G : SimpleGraph BV := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ BoundaryFootprintEdges T
+    ({a.val, b.val} : Finset GaussianInt) ∈ BoundaryFootprintEdges T
   change (G.Adj a b ↔
-        a ≠ b ∧ ({a.1, b.1} : Finset GaussianInt) ∈ BoundaryFootprintEdges T)
+        a ≠ b ∧ ({a.val, b.val} : Finset GaussianInt) ∈ BoundaryFootprintEdges T)
   simp only [G]
   constructor
   · rintro ⟨hne, hab | hba⟩
@@ -64,20 +64,21 @@ private theorem graph_isCycles (T : ProtoTile) (cells_nonempty : T.cells.Nonempt
   classical
   let BV := {v : GaussianInt // v ∈ BoundaryFootprintVertices T}
   let G : SimpleGraph BV := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ BoundaryFootprintEdges T
+    ({a.val, b.val} : Finset GaussianInt) ∈ BoundaryFootprintEdges T
   have boundary_edge_card_two (e : Finset GaussianInt)
       (he : e ∈ BoundaryFootprintEdges T) : e.card = 2 := boundary_edge_card_two T e he
   have graph_adj_iff (a b : BV) :
       G.Adj a b ↔
-        a ≠ b ∧ ({a.1, b.1} : Finset GaussianInt) ∈ BoundaryFootprintEdges T := graph_adj_iff T a b
+        a ≠ b ∧ ({a.val, b.val} : Finset GaussianInt) ∈ BoundaryFootprintEdges T :=
+    graph_adj_iff T a b
   change (G.IsCycles)
   intro v hn
   calc
     (G.neighborSet v).ncard =
         {e : Finset GaussianInt |
-          e ∈ BoundaryFootprintEdges T ∧ v.1 ∈ e}.ncard := by
+          e ∈ BoundaryFootprintEdges T ∧ v.val ∈ e}.ncard := by
       apply Set.ncard_congr
-          (fun w (_ : w ∈ G.neighborSet v) => ({v.1, w.1} : Finset GaussianInt))
+          (fun w (_ : w ∈ G.neighborSet v) => ({v.val, w.val} : Finset GaussianInt))
       · intro w hw
         rw [SimpleGraph.mem_neighborSet] at hw
         have hadj := hw
@@ -86,7 +87,7 @@ private theorem graph_isCycles (T : ProtoTile) (cells_nonempty : T.cells.Nonempt
         rw [SimpleGraph.mem_neighborSet] at ha
         have hadja := (graph_adj_iff v a).mp ha
         apply Subtype.ext
-        have hmem : a.1 ∈ ({v.1, b.1} : Finset GaussianInt) := by
+        have hmem : a.val ∈ ({v.val, b.val} : Finset GaussianInt) := by
           rw [← hab]
           simp
         simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
@@ -100,7 +101,7 @@ private theorem graph_isCycles (T : ProtoTile) (cells_nonempty : T.cells.Nonempt
         rcases hve with rfl | rfl
         · have hbV : b ∈ BoundaryFootprintVertices T := by
             rw [BoundaryFootprintVertices, ite_eq_left cells_nonempty]
-            exact ⟨{v.1, b}, heE, by simp⟩
+            exact ⟨{v.val, b}, heE, by simp⟩
           let w : BV := ⟨b, hbV⟩
           have hvw : v ≠ w := by
             intro h
@@ -111,7 +112,7 @@ private theorem graph_isCycles (T : ProtoTile) (cells_nonempty : T.cells.Nonempt
           · rfl
         · have haV : a ∈ BoundaryFootprintVertices T := by
             rw [BoundaryFootprintVertices, ite_eq_left cells_nonempty]
-            exact ⟨{a, v.1}, heE, by simp⟩
+            exact ⟨{a, v.val}, heE, by simp⟩
           let w : BV := ⟨a, haV⟩
           have hvw : v ≠ w := by
             intro h
@@ -123,7 +124,7 @@ private theorem graph_isCycles (T : ProtoTile) (cells_nonempty : T.cells.Nonempt
             rw [Finset.pair_comm]
             exact heE
           · simp [w, Finset.pair_comm]
-    _ = 2 := boundary_degree_two v.1 v.2
+    _ = 2 := boundary_degree_two v.val v.property
 
 end BoundaryComponentCycle
 
@@ -159,6 +160,20 @@ private theorem boundaryEdgeFourNeighbor (T : ProtoTile) (a b : GaussianInt)
       · simp [FourNeighborAdjacent, Zsqrtd.ext_iff]
       · exact (habne rfl).elim
 
+private theorem chain_rel_of_mem_zip_tail {α : Type} {R : α → α → Prop}
+    {l : List α} (chain : l.IsChain R) {a b : α} (hab : (a, b) ∈ l.zip l.tail) :
+    R a b := by
+  rw [List.mem_iff_getElem] at hab
+  obtain ⟨i, hi, hab⟩ := hab
+  have hi' : i < l.tail.length := by simpa [List.length_zip] using hi
+  have hip : i + 1 < l.length := by
+    simp only [List.length_tail] at hi'
+    omega
+  rw [List.getElem_zip, List.getElem_tail] at hab
+  injection hab with ha hb
+  rw [List.isChain_iff_getElem] at chain
+  simpa [ha, hb] using chain i hip
+
 theorem P5620T1BoundaryComponentCycle (T : ProtoTile)
     (cells_nonempty : T.cells.Nonempty)
     (boundary_degree_two :
@@ -186,21 +201,14 @@ theorem P5620T1BoundaryComponentCycle (T : ProtoTile)
         (z + 1 + ⟨0, 1⟩, z + 1) ∈ cyclicEdges) := by
 -- BODY
   classical
-  have boundary_vertices_finite : (BoundaryFootprintVertices T).Finite :=
-      BoundaryFootprintVertices.finite T
+  have boundary_vertices_finite := BoundaryFootprintVertices.finite T
   let BV := {v : GaussianInt // v ∈ BoundaryFootprintVertices T}
   let : Fintype BV := boundary_vertices_finite.fintype
   let G : SimpleGraph BV := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ BoundaryFootprintEdges T
-  have boundary_edge_card_two (e : Finset GaussianInt)
-      (he : e ∈ BoundaryFootprintEdges T) : e.card = 2 :=
-          BoundaryComponentCycle.boundary_edge_card_two T e he
-  have graph_adj_iff (a b : BV) :
-      G.Adj a b ↔
-        a ≠ b ∧ ({a.1, b.1} : Finset GaussianInt) ∈ BoundaryFootprintEdges T :=
-            BoundaryComponentCycle.graph_adj_iff T a b
-  have graph_isCycles : G.IsCycles := BoundaryComponentCycle.graph_isCycles T cells_nonempty
-      boundary_degree_two
+    ({a.val, b.val} : Finset GaussianInt) ∈ BoundaryFootprintEdges T
+  have boundary_edge_card_two := BoundaryComponentCycle.boundary_edge_card_two T
+  have graph_adj_iff := BoundaryComponentCycle.graph_adj_iff T
+  have graph_isCycles := BoundaryComponentCycle.graph_isCycles T cells_nonempty boundary_degree_two
   obtain ⟨z, hz, hmax⟩ := T.cells.exists_max_image (fun q => q.re) cells_nonempty
   have hzout : z + 1 ∉ T.cells := by
     intro hz1
@@ -222,7 +230,7 @@ theorem P5620T1BoundaryComponentCycle (T : ProtoTile)
     apply (graph_adj_iff v0 v1).mpr
     refine ⟨?_, hrightEdge⟩
     intro h
-    have hi := congrArg (fun q : BV => q.1.im) h
+    have hi := congrArg (fun q : BV => q.val.im) h
     simp [v0, v1] at hi
   let component := G.connectedComponentMk v0
   have hv0component : v0 ∈ component.supp := rfl
@@ -234,9 +242,9 @@ theorem P5620T1BoundaryComponentCycle (T : ProtoTile)
   let gridPath : List GaussianInt := p.map Subtype.val
   have gridPath_nodup : gridPath.Nodup := hpNodup.map Subtype.val_injective
   have gridPath_length : 3 ≤ gridPath.length := by simpa [gridPath] using hpLength
-  have gridPath_head : gridPath.head? = some x.1 := by
+  have gridPath_head : gridPath.head? = some x.val := by
     simp only [gridPath, List.head?_map, hpHead, Option.map_some]
-  have gridPath_last : gridPath.getLast? = some y.1 := by
+  have gridPath_last : gridPath.getLast? = some y.val := by
     simp only [gridPath, List.getLast?_map, hpLast, Option.map_some]
   have gridPath_chain : List.IsChain (fun a b =>
       ({a, b} : Finset GaussianInt) ∈ BoundaryFootprintEdges T) gridPath := by
@@ -245,7 +253,7 @@ theorem P5620T1BoundaryComponentCycle (T : ProtoTile)
     rw [List.isChain_map]
     exact hpChain.imp fun a b hab => ((graph_adj_iff a b).mp hab).2
   have gridPath_close :
-      ({y.1, x.1} : Finset GaussianInt) ∈ BoundaryFootprintEdges T :=
+      ({y.val, x.val} : Finset GaussianInt) ∈ BoundaryFootprintEdges T :=
     ((graph_adj_iff y x).mp hyx).2
   have boundary_edge_fourNeighbor (a b : GaussianInt)
       (hab : ({a, b} : Finset GaussianInt) ∈ BoundaryFootprintEdges T) :
@@ -253,48 +261,24 @@ theorem P5620T1BoundaryComponentCycle (T : ProtoTile)
     boundaryEdgeFourNeighbor T a b hab
   have gridPath_fourNeighbor : List.IsChain FourNeighborAdjacent gridPath :=
     gridPath_chain.imp fun a b hab => boundary_edge_fourNeighbor a b hab
-  have gridPath_close_fourNeighbor : FourNeighborAdjacent y.1 x.1 :=
-    boundary_edge_fourNeighbor y.1 x.1 gridPath_close
-  have gridPath_zip_fourNeighbor :
-      ∀ a b, (a, b) ∈ gridPath.zip gridPath.tail → FourNeighborAdjacent a b := by
-    intro a b hab
-    rw [List.mem_iff_getElem] at hab
-    rcases hab with ⟨i, hi, hab⟩
-    have hi' : i < gridPath.tail.length := by
-      simpa [List.length_zip] using hi
-    have hip : i + 1 < gridPath.length := by
-      simp only [List.length_tail] at hi'
-      omega
-    rw [List.getElem_zip, List.getElem_tail] at hab
-    injection hab with ha hb
-    rw [List.isChain_iff_getElem] at gridPath_fourNeighbor
-    simpa [ha, hb] using gridPath_fourNeighbor i hip
-  let cyclicEdges := (gridPath.zip gridPath.tail) ++ [(y.1, x.1)]
-  have gridPath_zip_boundary :
-      ∀ a b, (a, b) ∈ gridPath.zip gridPath.tail →
-        ({a, b} : Finset GaussianInt) ∈ BoundaryFootprintEdges T := by
-    intro a b hab
-    rw [List.mem_iff_getElem] at hab
-    rcases hab with ⟨i, hi, hab⟩
-    have hi' : i < gridPath.tail.length := by
-      simpa [List.length_zip] using hi
-    have hip : i + 1 < gridPath.length := by
-      simp only [List.length_tail] at hi'
-      omega
-    rw [List.getElem_zip, List.getElem_tail] at hab
-    injection hab with ha hb
-    rw [List.isChain_iff_getElem] at gridPath_chain
-    simpa [ha, hb] using gridPath_chain i hip
+  have gridPath_close_fourNeighbor : FourNeighborAdjacent y.val x.val :=
+    boundary_edge_fourNeighbor y.val x.val gridPath_close
+  have gridPath_zip_fourNeighbor (a b : GaussianInt) (hab : (a, b) ∈ gridPath.zip gridPath.tail) :
+      FourNeighborAdjacent a b := chain_rel_of_mem_zip_tail gridPath_fourNeighbor hab
+  let cyclicEdges := (gridPath.zip gridPath.tail) ++ [(y.val, x.val)]
+  have gridPath_zip_boundary (a b : GaussianInt) (hab : (a, b) ∈ gridPath.zip gridPath.tail) :
+      ({a, b} : Finset GaussianInt) ∈ BoundaryFootprintEdges T :=
+    chain_rel_of_mem_zip_tail gridPath_chain hab
   have cyclic_edge_boundary (a b : GaussianInt) (hab : (a, b) ∈ cyclicEdges) :
       ({a, b} : Finset GaussianInt) ∈ BoundaryFootprintEdges T := by
     simp only [cyclicEdges, List.mem_append, List.mem_singleton] at hab
     rcases hab with hab | hab
     · exact gridPath_zip_boundary a b hab
-    · have hab' : a = y.1 ∧ b = x.1 := Prod.mk.inj hab
+    · have hab' : a = y.val ∧ b = x.val := Prod.mk.inj hab
       simpa [hab'.1, hab'.2] using gridPath_close
   have component_graph_edge_cyclic (a b : BV) (ha : a ∈ component.supp)
       (hab : G.Adj a b) :
-      (a.1, b.1) ∈ cyclicEdges ∨ (b.1, a.1) ∈ cyclicEdges := by
+      (a.val, b.val) ∈ cyclicEdges ∨ (b.val, a.val) ∈ cyclicEdges := by
     rcases (hpEdges a b ha).mp hab with hclose | hopen
     · rcases Sym2.eq_iff.mp hclose with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · exact Or.inl (by simp [cyclicEdges])
@@ -307,7 +291,7 @@ theorem P5620T1BoundaryComponentCycle (T : ProtoTile)
         simp only [List.length_tail] at hi'
         omega
       rw [List.getElem_zipWith, List.getElem_tail] at hopen
-      have hpPair : (p[i].1, p[i + 1].1) ∈ gridPath.zip gridPath.tail := by
+      have hpPair : (p[i].val, p[i + 1].val) ∈ gridPath.zip gridPath.tail := by
         rw [List.mem_iff_getElem]
         refine ⟨i, ?_, ?_⟩
         · simpa [gridPath, List.length_zip, List.length_zipWith] using hi
@@ -331,10 +315,10 @@ theorem P5620T1BoundaryComponentCycle (T : ProtoTile)
     have hbc : FourNeighborAdjacent b c := by
       rw [hpath] at gridPath_fourNeighbor
       simpa using gridPath_fourNeighbor.tail.rel
-    have hxa : x.1 = a := by
+    have hxa : x.val = a := by
       rw [hpath] at gridPath_head
       exact (Option.some.inj gridPath_head).symm
-    have hyc : y.1 = c := by
+    have hyc : y.val = c := by
       rw [hpath] at gridPath_last
       exact (Option.some.inj gridPath_last).symm
     have hca : FourNeighborAdjacent c a := by
@@ -357,18 +341,18 @@ theorem P5620T1BoundaryComponentCycle (T : ProtoTile)
     rcases List.mem_map.mp ha with ⟨v, hv, rfl⟩
     have hb : b ∈ BoundaryFootprintVertices T := by
       rw [BoundaryFootprintVertices, ite_eq_left cells_nonempty]
-      exact ⟨{v.1, b}, hab, by simp⟩
+      exact ⟨{v.val, b}, hab, by simp⟩
     let w : BV := ⟨b, hb⟩
     have hvw : v ≠ w := by
       intro heq
-      have hval : v.1 = b := congrArg Subtype.val heq
-      have hc := boundary_edge_card_two {v.1, b} hab
+      have hval : v.val = b := congrArg Subtype.val heq
+      have hc := boundary_edge_card_two {v.val, b} hab
       simp [hval] at hc
     apply component_graph_edge_cyclic v w ?_
       ((graph_adj_iff v w).mpr ⟨hvw, hab⟩)
     rw [← hpVerts, Finset.mem_coe, List.mem_toFinset]
     exact hv
-  refine ⟨gridPath, x.1, y.1, z, gridPath_nodup, gridPath_length_four,
+  refine ⟨gridPath, x.val, y.val, z, gridPath_nodup, gridPath_length_four,
     gridPath_head, gridPath_last, gridPath_chain, gridPath_close,
     gridPath_fourNeighbor, gridPath_close_fourNeighbor, gridPath_zip_fourNeighbor,
     gridPath_mem_boundary, hz, hmax, hzout, cyclic_edge_boundary, ?_,

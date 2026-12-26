@@ -50,7 +50,7 @@ theorem scaled_geometric_mem (k : ℕ) :
   refine ⟨m - 1, ?_⟩
   have he : ((m - 1 : ℕ) : ℝ) + 1 = (k + 1 : ℝ) * 2 ^ i := by
     simp [Nat.cast_sub hm, m]
-  simp [geometric, lp.coeFn_smul, he, one_div, inv_pow, mul_comm]
+  simp [geometric, FunLike.coe_smul, he, one_div, inv_pow, mul_comm]
 
 /-- Fill only the zero coordinates with a small positive geometric sequence. -/
 def positiveApproximation (x : CompleteErdos) (k : ℕ) : Ambient :=
@@ -79,7 +79,7 @@ theorem norm_positiveApproximation_sub_le (x : CompleteErdos) (k : ℕ) :
   intro i
   by_cases hi : x.val i = 0
   · simp [positiveApproximation, hi]
-  · simp only [positiveApproximation, lp.coeFn_add, lp.coeFn_sub, Pi.add_apply,
+  · simp only [positiveApproximation, FunLike.coe_add, FunLike.coe_sub, Pi.add_apply,
       Pi.sub_apply, ite_eq_right hi, add_zero, sub_self, norm_zero]
     exact norm_nonneg _
 

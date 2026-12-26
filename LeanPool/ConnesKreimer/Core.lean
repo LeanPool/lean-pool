@@ -295,7 +295,7 @@ theorem _root_.CK.elem_lemma (pr : Forest × Forest) :
   apply List.map_congr_left
   intro ab _
   obtain ⟨a, b⟩ := ab
-  simp only [Function.comp_def, Ψ, e2, e3, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simp only [Function.comp_def, Ψ, e2, e3, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     TensorProduct.mk_apply, LinearMap.flip_apply, TensorProduct.assoc_tmul]
 
 /-- Right-leg analogue: `lTensor Δ` on `e2 (p,r)` equals `E3` of the right-leg refinement.

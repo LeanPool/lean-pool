@@ -294,7 +294,7 @@ theorem indiscreteTopology_of_stronglyConnectedSpace_of_completelyRegularSpace
     obtain ⟨f, hf, hx, hy⟩ :=
       CompletelyRegularSpace.completely_regular x _ isClosed_closure h
     have := StronglyConnectedSpace.apply_eq_apply
-      ⟨fun z ↦ (f z : ℝ), continuous_subtype_val.comp hf⟩ x y
+      ⟨fun z ↦ (f z : ℝ), continuous_subtypeVal.comp hf⟩ x y
     simp only [ContinuousMap.coe_mk, hx, hy (subset_closure rfl)] at this
     norm_num at this
   exact IndiscreteTopology.of_forall_inseparable fun x y ↦

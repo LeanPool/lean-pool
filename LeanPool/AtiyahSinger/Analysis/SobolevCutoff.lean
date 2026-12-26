@@ -66,7 +66,7 @@ theorem isPseudodifferentialOperator_smoothSectionMul
       (hf.contMDiffOn.prodMk_space hcolumn)).congr
     intro x hx
     change (g ⟨x, f x • e.symmL ℂ x (EuclideanSpace.single j 1)⟩).2 = _
-    rw [(g.linear ℂ hx.2).2]
+    rw [(g.linear ℂ hx.2).map_smul]
     congr 1
     change (g ⟨x, e.symmL ℂ x (EuclideanSpace.single j 1)⟩).2 =
       e.coordChangeL ℂ g x (EuclideanSpace.single j 1)
@@ -188,7 +188,7 @@ theorem SmoothBundlePresentation.exists_sobolev_lift_of_cutoff
         change (A.cutoff j ((A.chart j).symm z) : ℂ) •
           (A.frame j ⟨(A.chart j).symm z,
             (ψ ((A.chart j).symm z) : ℂ) • v.val ((A.chart j).symm z)⟩).2 = _
-        rw [((A.frame j).linear ℂ (A.support_subset j hx).2).2, hθz]
+        rw [((A.frame j).linear ℂ (A.support_subset j hx).2).map_smul, hθz]
         exact smul_comm _ _ _
     · simp [SmoothBundlePresentation.localize, SmoothBundlePresentation.localizedFunction, hz]
   have hdist : A.localDistribution s j (T u) =
@@ -196,7 +196,7 @@ theorem SmoothBundlePresentation.exists_sobolev_lift_of_cutoff
         (A.localDistribution s j u) := by
     have hcont : Continuous (A.localDistribution s j) :=
       (besselRealization n r s).continuous.comp
-        ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtype_val)
+        ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtypeVal)
     refine (A.denseRange_smoothToSobolev s).induction_on u
       (isClosed_eq (hcont.comp T.continuous)
         ((TemperedDistribution.smulLeftCLM V _).continuous.comp hcont)) ?_

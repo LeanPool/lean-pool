@@ -71,7 +71,7 @@ theorem measurePreserving_shiftInput {P : Measure Config} [IsProbabilityMeasure 
 
 /-- The walk point at occurrence coordinate `i + 1/2` is the midpoint of the `i`-th edge. -/
 theorem walkPoint_intCast_add_half (p : ParametrizedWalk) (i : ℤ) :
-    walkPoint p ((i : ℝ) + 1 / 2) = midpoint ℝ (toPlane (p.1.1 i)) (toPlane (p.1.1 (i + 1))) := by
+    walkPoint p ((i : ℝ) + 1 / 2) = midpoint ℝ (toPlane (p.val.1 i)) (toPlane (p.val.1 (i + 1))) := by
   have hfl : ⌊(i : ℝ) + 1 / 2⌋ = i := by
     rw [Int.floor_eq_iff]
     constructor <;> norm_num
@@ -87,7 +87,7 @@ theorem latticeConstant_nonneg {μ : PlaneNorm} {f : FlatFace μ} (g : RoadGeome
 nominal line
 lies in the strip of the translated line. -/
 theorem mem_stripEdges_of_tracking {μ : PlaneNorm} {f : FlatFace μ} (g : RoadGeometry f) (n : ℕ+)
-    (d : Plane) (z : ℤ × ℤ) (a b : ℤ × ℤ) (e : Edge) (he : e.1 = s(a + z, b + z)) (t : ℝ)
+    (d : Plane) (z : ℤ × ℤ) (a b : ℤ × ℤ) (e : Edge) (he : e.val = s(a + z, b + z)) (t : ℝ)
     (ht : ‖g.frame ((1 / (n : ℝ)) • midpoint ℝ (toPlane a) (toPlane b) - t • d)‖ ≤
       (g.s : ℝ) / 1000) :
     e ∈ stripEdges g n d z := by

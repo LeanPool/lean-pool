@@ -35,7 +35,7 @@ theorem exists_separated_lattice_subset (S : Finset Lattice) (k : ℕ) :
     · intro x hx
       simp at hx
     · simp
-  · obtain ⟨v, hvS⟩ := Finset.nonempty_iff_ne_empty.mpr hSempty
+  · obtain ⟨v, hvS⟩ := Finset.ne_empty_iff_nonempty.mpr hSempty
     let Q : Finset Lattice :=
       Finset.Icc (v.1 - (k : ℤ)) (v.1 + (k : ℤ)) ×ˢ
         Finset.Icc (v.2 - (k : ℤ)) (v.2 + (k : ℤ))

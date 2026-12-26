@@ -128,12 +128,12 @@ theorem apply_eq_of_eq_or_eq_neg {γ δ : SL(2, ℤ)} (hγ : γ ∈ Γ) (hδ : �
     have hprod : (⟨-δ, hγ⟩ : Γ) = ⟨-1, hm⟩ * ⟨δ, hδ⟩ := Subtype.ext (by simp)
     rw [hprod, ofMul_mul, map_add, apply_neg_one ψ hψ hm, zero_add]
 
-noncomputable def rep (g : pm Γ) : SL(2, ℤ) := (exists_of_mem_pm Γ g.2).choose
+noncomputable def rep (g : pm Γ) : SL(2, ℤ) := (exists_of_mem_pm Γ g.property).choose
 
-theorem rep_mem (g : pm Γ) : rep g ∈ Γ := (exists_of_mem_pm Γ g.2).choose_spec.1
+theorem rep_mem (g : pm Γ) : rep g ∈ Γ := (exists_of_mem_pm Γ g.property).choose_spec.1
 
 theorem eq_or_eq_neg_rep (g : pm Γ) : (g : SL(2, ℤ)) = rep g ∨ (g : SL(2, ℤ)) = -rep g :=
-  (exists_of_mem_pm Γ g.2).choose_spec.2
+  (exists_of_mem_pm Γ g.property).choose_spec.2
 
 noncomputable def extFun (g : pm Γ) : A := ψ (Additive.ofMul ⟨rep g, rep_mem g⟩)
 
@@ -176,8 +176,8 @@ private noncomputable def _root_.ParabolicPlusMinus.ext : Additive (pm Γ) →+ 
 
 p2m_export "ParabolicPlusMinus" "ext"
 theorem ext_apply_of_mem (γ : Γ) :
-    ext ψ hψ (Additive.ofMul ⟨(γ : SL(2, ℤ)), mem_pm_of_mem Γ γ.2⟩) = ψ (Additive.ofMul γ) :=
-  extFun_eq ψ hψ _ γ.2 (Or.inl rfl)
+    ext ψ hψ (Additive.ofMul ⟨(γ : SL(2, ℤ)), mem_pm_of_mem Γ γ.property⟩) = ψ (Additive.ofMul γ) :=
+  extFun_eq ψ hψ _ γ.property (Or.inl rfl)
 
 theorem isParabolicHom_ext : IsParabolicHom (pm Γ) (ext ψ hψ) := by
   intro g hg
@@ -192,7 +192,7 @@ theorem isParabolicHom_ext : IsParabolicHom (pm Γ) (ext ψ hψ) := by
     rw [← this]; exact hg
 
 theorem unique_ext (φ : Additive (pm Γ) →+ A) (hφ : IsParabolicHom (pm Γ) φ)
-    (hφψ : ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), mem_pm_of_mem Γ γ.2⟩) = ψ (Additive.ofMul γ))
+    (hφψ : ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), mem_pm_of_mem Γ γ.property⟩) = ψ (Additive.ofMul γ))
       :
     φ = ext ψ hψ := by
   ext x
@@ -225,7 +225,7 @@ theorem solution
     (ψ : Additive Γ →+ A) (hψ : ModularCurve.Period.IsParabolicHom Γ ψ) :
     ∃! φ : Additive ↥(Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) →+ A,
       ModularCurve.Period.IsParabolicHom (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) φ ∧
-        ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.2⟩) = ψ (Additive.ofMul
+        ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.property⟩) = ψ (Additive.ofMul
           γ) := by
   refine ⟨ParabolicPlusMinus.ext ψ hψ, ⟨ParabolicPlusMinus.isParabolicHom_ext ψ hψ,
     ParabolicPlusMinus.ext_apply_of_mem ψ hψ⟩, ?_⟩
@@ -248,7 +248,7 @@ theorem ModularCurve.Period.existsUnique_isParabolicHom_sup_zpowers_neg_one_appl
     (ψ : Additive Γ →+ A) (hψ : ModularCurve.Period.IsParabolicHom Γ ψ) :
     ∃! φ : Additive ↥(Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) →+ A,
       ModularCurve.Period.IsParabolicHom (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) φ ∧
-        ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.2⟩) = ψ (Additive.ofMul
+        ∀ γ : Γ, φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.property⟩) = ψ (Additive.ofMul
           γ) :=
   solution Γ A ψ hψ
 

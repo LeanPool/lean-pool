@@ -34,7 +34,7 @@ theorem homogeneousIntegralAtoms_actual_time_transfer_of_restricted (K : ι → 
     (hvm : Measurable (Function.uncurry v))
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ S, ∀ x, ‖v t x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hc : ∀ i' d t, t ∈ S → Continuous (A i i' d t))
     (hj : ∀ i' d, Measurable (fun p : S × Vec 2 => A i i' d p.1 p.2))
@@ -340,7 +340,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 variable (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (hD : 2 ≤ D)
   (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
   {A' : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
   {f : ∀ i, PlaneHk Set.univ (K i) (h i)}
   {F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
   {u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i)}
@@ -1045,7 +1045,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeRetained_endpoint_trace_identification
     (ν a b ϖ ρ : ℝ) (hab : a < b) (v : ℝ → Vec 2 → Vec 2) (D : ℕ) (K : ι → ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (ferr FT : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -1094,7 +1094,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCouplingFluxRow_weighted_gradient_time_schur_budget
     (a b : ℝ) (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i u, (d : admissibleOrders K D i u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i u d, coefficientSeminorm ρ (K i) a b (A i u d) ≠ ⊤)
     (hc : ∀ i u d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i u d t))

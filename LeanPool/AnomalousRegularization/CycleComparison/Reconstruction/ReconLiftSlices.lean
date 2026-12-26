@@ -98,9 +98,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}
@@ -362,9 +362,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}
@@ -621,7 +621,7 @@ theorem setting_labelSrc_slice_aemeasurable {D H N K kl L qs qf : ℕ}
   have hf : ∀ t, ContDiff ℝ (J : ℕ∞) (labelSrc N hh ℓ ρ e εc Cc A (θ t)) := fun t =>
     labelSrc_contDiff hseq hhh hJX hJZ ℓ ρ e εc A hA (by
       rw [hθc t]
-      exact (Set.projIcc (M₁ / ℓ ^ 2) (M₂ / ℓ ^ 2) P.window _).2)
+      exact (Set.projIcc (M₁ / ℓ ^ 2) (M₂ / ℓ ^ 2) P.window _).property)
   -- the slice norm at the clamped time is measurable
   have hM : Measurable fun t => scalInt π' (fun y => rs ^ i • orderedDerivative β
       (labelSrc N hh ℓ ρ e εc Cc A (θ t)) y) :=
@@ -651,9 +651,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}
@@ -687,7 +687,7 @@ theorem ReconWindowAt.labelSrc_slice_aemeasurable
   have hc0 : 0 < ocEll q Λ m ν ^ 2 := lt_of_le_of_ne (sq_nonneg _) (pow_ne_zero 2 hℓ).symm
   have hcm' : ∀ r', Measurable fun s : Set.Icc tp (tp + Tobs) => coarseCoeff n W r' s :=
     fun r' => by
-      have h1 := (hcm r').comp (measurable_subtype_coe (p := fun s => s ∈ Set.Icc tp (tp + Tobs)))
+      have h1 := (hcm r').comp (measurable_subtypeVal (p := fun s => s ∈ Set.Icc tp (tp + Tobs)))
       simpa only [Function.comp_def, Set.projIcc_val] using h1
   have hA : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (fun y' => coarseTraj n W t
       (ocChart α q Λ m (Φ (m - 1)) hφ (ocPulseChartIndex α q Λ m k) t y')) := fun t =>
@@ -767,9 +767,9 @@ variable {P' : Type*} {Ctx : P' → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}

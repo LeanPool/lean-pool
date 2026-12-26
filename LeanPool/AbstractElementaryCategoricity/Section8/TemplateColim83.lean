@@ -70,7 +70,7 @@ instance instNeColH : Nonempty (ColH h hcomp I) :=
 include fs in
 /-- Points of `F(J_I)` come from one finite level (finite support and `exists_common`). -/
 theorem template_cover (x : ((F.present (ColH h hcomp I)).obj v).carrier) :
-    ∃ (s : Idx I) (y : ((F.present (H s.1.card.pred)).obj v).carrier),
+    ∃ (s : Idx I) (y : ((F.present (H s.val.card.pred)).obj v).carrier),
       (F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex v y = x := by
   obtain ⟨t, rfl⟩ := fs.realize_surjective v x
   obtain ⟨s, p, hp⟩ := exists_common (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) t.pos
@@ -83,8 +83,8 @@ theorem template_cover (x : ((F.present (ColH h hcomp I)).obj v).carrier) :
   exact SupportTerm.ext rfl (heq_of_eq (funext fun a => hp a))
 
 /-- Moving a finite-level point to a bigger support. -/
-theorem template_lift {s t : Idx I} (hst : s.1 ⊆ t.1)
-    (y : ((F.present (H s.1.card.pred)).obj v).carrier) :
+theorem template_lift {s t : Idx I} (hst : s.val ⊆ t.val)
+    (y : ((F.present (H s.val.card.pred)).obj v).carrier) :
     (F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) t)).onVertex v
         ((F.onOrder (phiH h I hst)).onVertex v y) =
       (F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex v y := by
@@ -93,15 +93,15 @@ theorem template_lift {s t : Idx I} (hst : s.1 ⊆ t.1)
 include fs in
 /-- Finitely many points of `F(J_I)` come from one finite level. -/
 theorem template_common {n : ℕ} (x : Fin n → ((F.present (ColH h hcomp I)).obj v).carrier) :
-    ∃ (U : Idx I) (y : Fin n → ((F.present (H U.1.card.pred)).obj v).carrier),
+    ∃ (U : Idx I) (y : Fin n → ((F.present (H U.val.card.pred)).obj v).carrier),
       ∀ i, (F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) U)).onVertex v
         (y i) = x i := by
   classical
   choose s y hy using fun i => template_cover F fs h hid hcomp I v (x i)
-  let U : Idx I := ⟨insert (Classical.arbitrary I) (Finset.univ.sup fun i => (s i).1),
+  let U : Idx I := ⟨insert (Classical.arbitrary I) (Finset.univ.sup fun i => (s i).val),
     Finset.insert_nonempty _ _⟩
-  have hsub : ∀ i, (s i).1 ⊆ U.1 := fun i =>
-    (Finset.le_sup (f := fun i => (s i).1) (Finset.mem_univ i)).trans (Finset.subset_insert _ _)
+  have hsub : ∀ i, (s i).val ⊆ U.val := fun i =>
+    (Finset.le_sup (f := fun i => (s i).val) (Finset.mem_univ i)).trans (Finset.subset_insert _ _)
   exact ⟨U, fun i => (F.onOrder (phiH h I (hsub i))).onVertex v (y i), fun i => by
     rw [template_lift F h hid hcomp I v (hsub i), hy]⟩
 
@@ -109,8 +109,8 @@ include fs in
 /-- **Maps out of `F` of a chart colimit** (model-independent): a family of maps on the finite
 levels, compatible along inclusions of supports, descends to `F(J_I)`. -/
 theorem template_desc {X : Type*}
-    (f : ∀ s : Idx I, ((F.present (H s.1.card.pred)).obj v).carrier → X)
-    (hf : ∀ {s t : Idx I} (hst : s.1 ⊆ t.1) y,
+    (f : ∀ s : Idx I, ((F.present (H s.val.card.pred)).obj v).carrier → X)
+    (hf : ∀ {s t : Idx I} (hst : s.val ⊆ t.val) y,
       f t ((F.onOrder (phiH h I hst)).onVertex v y) = f s y) :
     ∃ g : ((F.present (ColH h hcomp I)).obj v).carrier → X, ∀ (s : Idx I) y,
       g ((F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex v y) =
@@ -121,8 +121,8 @@ theorem template_desc {X : Type*}
   refine ⟨fun x => f (sx x) (yx x), fun s y => ?_⟩
   let x := (io s).onVertex v y
   let U : Idx I := up s (sx x)
-  have h1 : s.1 ⊆ U.1 := Finset.subset_union_left
-  have h2 : (sx x).1 ⊆ U.1 := Finset.subset_union_right
+  have h1 : s.val ⊆ U.val := Finset.subset_union_left
+  have h2 : (sx x).val ⊆ U.val := Finset.subset_union_right
   have e : (F.onOrder (phiH h I h1)).onVertex v y = (F.onOrder (phiH h I h2)).onVertex v (yx x)
     := by
     apply ((io U).onVertex v).injective
@@ -134,8 +134,9 @@ theorem template_desc {X : Type*}
 variable {H' : ℕ → Type u} [∀ k, LinearOrder (H' k)] [∀ k, Nonempty (H' k)]
   (h' : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → H' k ↪o H' l)
   (T : Type u) [LinearOrder T] [Nonempty T]
-  (κ : ∀ s : Idx I, H' s.1.card.pred ↪o T)
-  (hκ : ∀ {s t : Idx I} (hst : s.1 ⊆ t.1), (h' (placeSucc hst s.2 t.2)).trans (κ t) = κ s)
+  (κ : ∀ s : Idx I, H' s.val.card.pred ↪o T)
+  (hκ : ∀ {s t : Idx I} (hst : s.val ⊆ t.val),
+    (h' (placeSucc hst s.property t.property)).trans (κ t) = κ s)
   (θ : ∀ k, ((F.present (H k)).obj v).carrier ↪[K.τ] ((F.present (H' k)).obj v).carrier)
   (hθ : ∀ {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) x,
     θ l ((F.onOrder (h e)).onVertex v x) = (F.onOrder (h' e)).onVertex v (θ k x))
@@ -153,19 +154,19 @@ theorem template_glue :
   let f0 : ((F.present (ColH h hcomp I)).obj v).carrier → ((F.present T).obj v).carrier :=
     fun x => (F.onOrder (κ (sx x))).onVertex v (θ _ (yx x))
   -- moving the right-hand side to a bigger support
-  have hR : ∀ {s t : Idx I} (hst : s.1 ⊆ t.1) y,
+  have hR : ∀ {s t : Idx I} (hst : s.val ⊆ t.val) y,
       (F.onOrder (κ t)).onVertex v (θ _ ((F.onOrder (phiH h I hst)).onVertex v y)) =
         (F.onOrder (κ s)).onVertex v (θ _ y) := by
     intro s t hst y
-    change (F.onOrder (κ t)).onVertex v (θ _ ((F.onOrder (h (placeSucc hst s.2 t.2))).onVertex v
-      y)) = _
+    change (F.onOrder (κ t)).onVertex v
+        (θ _ ((F.onOrder (h (placeSucc hst s.property t.property))).onVertex v y)) = _
     rw [hθ, ← F.onOrder_comp, hκ]
   have key : ∀ (s : Idx I) y, f0 ((io s).onVertex v y) = (F.onOrder (κ s)).onVertex v (θ _ y) := by
     intro s y
     let x := (io s).onVertex v y
     let U : Idx I := up s (sx x)
-    have h1 : s.1 ⊆ U.1 := Finset.subset_union_left
-    have h2 : (sx x).1 ⊆ U.1 := Finset.subset_union_right
+    have h1 : s.val ⊆ U.val := Finset.subset_union_left
+    have h2 : (sx x).val ⊆ U.val := Finset.subset_union_right
     have e : (F.onOrder (phiH h I h1)).onVertex v y = (F.onOrder (phiH h I h2)).onVertex v (yx x)
       := by
       apply ((io U).onVertex v).injective
@@ -202,7 +203,7 @@ theorem template_glue :
     change Language.Structure.RelMap r (fun i => f0 ((io U).onVertex v (y i))) ↔ _
     simp only [key]
     have e1 := ((F.onOrder (κ U)).onVertex v).map_rel r (fun i => θ _ (y i))
-    have e2 := (θ U.1.card.pred).map_rel r y
+    have e2 := (θ U.val.card.pred).map_rel r y
     have e3 := ((io U).onVertex v).map_rel r y
     exact e1.trans (e2.trans e3.symm)
 
@@ -211,17 +212,17 @@ theorem template_glue :
 noncomputable abbrev levelSys : DirectedSystem K.τ :=
   { ι := Idx I
     nonempty := ⟨⟨{Classical.arbitrary I}, Finset.singleton_nonempty _⟩⟩
-    rel := fun s t => s.1 ⊆ t.1
+    rel := fun s t => s.val ⊆ t.val
     refl := fun s => Finset.Subset.refl _
     trans := fun h1 h2 => h1.trans h2
     directed := fun s t => ⟨up s t, Finset.subset_union_left, Finset.subset_union_right⟩
-    obj := fun s => (F.present (H s.1.card.pred)).obj v
+    obj := fun s => (F.present (H s.val.card.pred)).obj v
     map := fun {s t} hst => (F.onOrder (phiH h I hst)).onVertex v
     map_refl := fun s => by
       ext x
-      have e : phiH h I (Finset.Subset.refl s.1) = (OrderIso.refl _).toOrderEmbedding :=
+      have e : phiH h I (Finset.Subset.refl s.val) = (OrderIso.refl _).toOrderEmbedding :=
         RelEmbedding.ext fun y => phiH_id h hid I s y
-      change (F.onOrder (phiH h I (Finset.Subset.refl s.1))).onVertex v x = x
+      change (F.onOrder (phiH h I (Finset.Subset.refl s.val))).onVertex v x = x
       rw [e]
       exact F.onOrder_id v x
     map_trans := fun {s t u} h1 h2 => by

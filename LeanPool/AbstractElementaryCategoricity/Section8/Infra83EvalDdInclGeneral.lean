@@ -62,9 +62,9 @@ theorem ι_fixed (I : Type u) [LinearOrder I] [Nonempty I] (j : SL.ft.ι) :
   classical
   obtain ⟨i0⟩ := ‹Nonempty I›
   let u : OCol83.Idx I := ⟨{i0}, Finset.singleton_nonempty _⟩
-  let g : Fin (SL.fs.arity _ (SL.ft.lab0 j)) → G Hc 0 u.1.card.pred :=
+  let g : Fin (SL.fs.arity _ (SL.ft.lab0 j)) → G Hc 0 u.val.card.pred :=
     fun a => (Fin.cast (SL.ft.arity0 j) a).elim0
-  let g' : Fin (SL.fs.arity _ (SL.ft.lab0 j)) → G Hc 1 u.1.card.pred :=
+  let g' : Fin (SL.fs.arity _ (SL.ft.lab0 j)) → G Hc 1 u.val.card.pred :=
     fun a => (Fin.cast (SL.ft.arity0 j) a).elim0
   have hg : StrictMono g := fun a => (Fin.cast (SL.ft.arity0 j) a).elim0
   have hg' : StrictMono g' := fun a => (Fin.cast (SL.ft.arity0 j) a).elim0
@@ -75,7 +75,7 @@ theorem ι_fixed (I : Type u) [LinearOrder I] [Nonempty I] (j : SL.ft.ι) :
   have e0 : (fun a => hv Hc (g a)) = fun a => (Fin.cast (SL.ft.arity0 j) a).elim0 :=
     funext fun a => (Fin.cast (SL.ft.arity0 j) a).elim0
   rw [e1, e0]
-  exact (SL.dd_eval _ (wit Hc u.1.card.pred).mem j).symm
+  exact (SL.dd_eval _ (wit Hc u.val.card.pred).mem j).symm
 
 /-- `λ` fixes the fixed terms (`ι_fixed` and `λ ∘ ι = F(J ↪ J + W)`). -/
 theorem lam_fixed (I : Type u) [LinearOrder I] [Nonempty I] (j : SL.ft.ι) :

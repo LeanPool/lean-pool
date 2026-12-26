@@ -63,42 +63,42 @@ theorem harmonic_graph_native_conditional_kernel [IsProbabilityMeasure P]
   have hHp : 0 < (H : ℝ) := NNReal.coe_pos.2 hH
   have hPos := harmonicGraphMatrix_posDef G hα hκ
   have hBind : ∀ᵐ w ∂P, ∀ j : Tag,
-      native j w = Call27.linearMode (form j) (path.state (date j).1 w) := by
+      native j w = Call27.linearMode (form j) (path.state (date j).val w) := by
     filter_upwards [path.stateSegment_ae_extend hHp] with w hw
-    have he (s : Horizon (H : ℝ)) : X w s = path.state s.1 w := by
-      have he' := hw s.1 s.2
-      rwa [Pathwise.extendPath, projIcc_of_mem hHp.le s.2] at he'
+    have he (s : Horizon (H : ℝ)) : X w s = path.state s.val w := by
+      have he' := hw s.val s.property
+      rwa [Pathwise.extendPath, projIcc_of_mem hHp.le s.property] at he'
     intro j
     cases j with
     | inl t =>
-      change (∑ i, X w t i) = Call27.linearMode 1 (path.state t.1 w)
+      change (∑ i, X w t i) = Call27.linearMode 1 (path.state t.val w)
       simp only [he, Call27.linearMode, Pi.one_apply, one_mul]
     | inr k =>
       change X w k.1 k.2 - (∑ i, X w k.1 i) / (Fintype.card ι : ℝ) =
-        Call27.linearMode (harmonicDarkForm k.2) (path.state k.1.1 w)
+        Call27.linearMode (harmonicDarkForm k.2) (path.state k.1.val w)
       rw [he, harmonicDarkForm_apply_state]
   have hG : IsGaussianProcess native P := by
     constructor
     intro I
     have hF := native_harmonic_linear_block K hPos hT path hind hH
-      (fun j : I ↦ form j.1) (fun j : I ↦ (date j.1).1) (fun j : I ↦ (date j.1).2)
+      (fun j : I ↦ form j.val) (fun j : I ↦ (date j.val).val) (fun j : I ↦ (date j.val).property)
     refine hF.congr ?_
     filter_upwards [hBind] with w hw
     ext j
-    exact (hw j.1).symm
+    exact (hw j.val).symm
   have hOne : K *ᵥ (1 : ι → ℝ) = α • 1 := by
     ext i
     simpa [K, mulVec, dotProduct] using harmonicGraphMatrix_row G α κ i
   have hC (s t : Horizon (H : ℝ)) (i : ι) :
       cov[fun w ↦ Y w s, fun w ↦ Z w t i; P] = 0 := by
-    let U := fun w ↦ Call27.linearMode 1 (path.state s.1 w)
-    let V := fun w ↦ Call27.linearMode (harmonicDarkForm i) (path.state t.1 w)
+    let U := fun w ↦ Call27.linearMode 1 (path.state s.val w)
+    let V := fun w ↦ Call27.linearMode (harmonicDarkForm i) (path.state t.val w)
     have hU : (fun w ↦ Y w s) =ᵐ[P] U := by
       filter_upwards [hBind] with w hw using hw (Sum.inl s)
     have hV : (fun w ↦ Z w t i) =ᵐ[P] V := by
       filter_upwards [hBind] with w hw using hw (Sum.inr (t,i))
     have h := native_harmonic_eigen_linear_covariance K hPos hT path hind hH
-      (1 : ι → ℝ) (harmonicDarkForm i) hα hOne s.2 t.2
+      (1 : ι → ℝ) (harmonicDarkForm i) hα hOne s.property t.property
     rw [harmonicDarkForm_zero_sum, mul_zero] at h
     change cov[U, V; P] = 0 at h
     calc

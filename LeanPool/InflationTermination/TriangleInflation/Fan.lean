@@ -659,7 +659,7 @@ private lemma obs_one_read (ω : Assign 1) (v : Obs 1) :
 
 private lemma restrict_one (S : Finset (Obs 1)) (ω : Assign 1) :
     restrictAssign S ω = partyRead S (assignOneEquiv ω) :=
-  funext fun v => (obs_one_read ω v.1).symm
+  funext fun v => (obs_one_read ω v.val).symm
 
 private lemma pushforward_equiv {α β γ : Type*} [Fintype α] [Fintype β] [DecidableEq γ]
     (e : α ≃ β) (P : β → ℝ) (G : β → γ) :
@@ -714,7 +714,7 @@ theorem aiFeasible_one {P : ThreeBit → ℝ} (hP : IsLaw P) : AIFeasible 1 P :=
   have hempty : ∀ (s : Finset (Obs 1)), s = ∅ → ∀ f g : (↥s → Bool), f = g := by
     rintro s rfl f g
     funext x
-    exact absurd x.2 (Finset.notMem_empty _)
+    exact absurd x.property (Finset.notMem_empty _)
   have hIM : InjectableMarginals 1 (fun ω => P (assignOneEquiv ω)) P := by
     intro S _
     rw [show restrictAssign S = fun ω => partyRead S (assignOneEquiv ω) from
@@ -751,7 +751,7 @@ theorem aiFeasible_one {P : ThreeBit → ℝ} (hP : IsLaw P) : AIFeasible 1 P :=
   · push Not at hall
     obtain ⟨m₀, hm₀⟩ := hall
     have hother : ∀ m, m ≠ m₀ → S m = ∅ := fun m hm =>
-      (hshare m m₀ hm).resolve_right (Finset.nonempty_iff_ne_empty.mp hm₀)
+      (hshare m m₀ hm).resolve_right (Finset.ne_empty_iff_nonempty.mp hm₀)
     have hcond : ∀ ω : Assign 1,
         ((fun m => restrictAssign (S m) ω) = φ) ↔ (restrictAssign (S m₀) ω = φ m₀) := by
       intro ω

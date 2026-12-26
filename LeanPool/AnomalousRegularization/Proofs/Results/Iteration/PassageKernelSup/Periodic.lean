@@ -130,7 +130,7 @@ theorem hasFDerivAt_shift [SecondCountableTopology E] [IsFiniteMeasureOnCompacts
   · exact ((hK.smooth.continuous.comp (continuous_id.add continuous_const)).smul
       (hW.comp (continuous_const.sub M.continuous))).aestronglyMeasurable
   · simpa using integrable_op hK M hW hB x
-  · exact ((ContinuousLinearMap.smulRightL ℝ E H).continuous₂.comp
+  · exact ((StrongDual.smulRightL ℝ E H).continuous₂.comp
       ((hdK.comp (continuous_id.add continuous_const)).prodMk
         (hW.comp (continuous_const.sub M.continuous)))).aestronglyMeasurable
   · refine Eventually.of_forall fun ζ c hc => ?_
@@ -190,7 +190,7 @@ theorem fderiv_op_kernel [SecondCountableTopology E] [IsFiniteMeasureOnCompacts 
     have hdK : Continuous (fderiv ℝ K) := hK1.continuous_fderiv (by norm_num)
     refine Integrable.mono' ((hdK.norm.integrable_of_hasCompactSupport (hK.cpt.fderiv (𝕜 :=
       ℝ)).norm).mul_const B)
-      ((ContinuousLinearMap.smulRightL ℝ E H).continuous₂.comp
+      ((StrongDual.smulRightL ℝ E H).continuous₂.comp
         (hdK.prodMk (hW.comp (continuous_const.sub M.continuous)))).aestronglyMeasurable ?_
     exact Eventually.of_forall fun ζ => by
       rw [ContinuousLinearMap.norm_smulRight_apply]

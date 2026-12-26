@@ -72,8 +72,8 @@ variable {E T : Type*} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGr
 omit [IsTopologicalAddGroup E] in
 theorem continuous_basedRealPath_eval {X : Type*} [TopologicalSpace X]
     {g : X → BasedRealPath E} {r : X → I} (hg : Continuous g) (hr : Continuous r) :
-    Continuous fun x => (g x).1 (r x) :=
-  continuous_eval.comp ((continuous_subtype_val.comp hg).prodMk hr)
+    Continuous fun x => (g x).val (r x) :=
+  continuous_eval.comp ((continuous_subtypeVal.comp hg).prodMk hr)
 
 end PathCoordinates
 
@@ -84,22 +84,22 @@ def midpointTime : I :=
 /-- Runs from the midpoint back to time zero as the parameter increases. -/
 def midpointPastTime (r : I) : I :=
   ⟨(1 - (r : ℝ)) / 2, by
-    have hr₀ := r.2.1
-    have hr₁ := r.2.2
+    have hr₀ := r.property.1
+    have hr₁ := r.property.2
     constructor <;> linarith⟩
 
 /-- Runs from the midpoint to time one as the parameter increases. -/
 def midpointFutureTime (r : I) : I :=
   ⟨(1 + (r : ℝ)) / 2, by
-    have hr₀ := r.2.1
-    have hr₁ := r.2.2
+    have hr₀ := r.property.1
+    have hr₁ := r.property.2
     constructor <;> linarith⟩
 
 theorem continuous_midpointPastTime : Continuous midpointPastTime :=
-  (continuous_const.sub continuous_subtype_val |>.div_const 2).subtype_mk _
+  (continuous_const.sub continuous_subtypeVal |>.div_const 2).subtype_mk _
 
 theorem continuous_midpointFutureTime : Continuous midpointFutureTime :=
-  (continuous_const.add continuous_subtype_val |>.div_const 2).subtype_mk _
+  (continuous_const.add continuous_subtypeVal |>.div_const 2).subtype_mk _
 
 @[simp]
 theorem midpointPastTime_zero : midpointPastTime 0 = midpointTime :=
@@ -116,9 +116,9 @@ variable {E T : Type*} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGr
 /-- Reparametrizes a path along a time map and subtracts its midpoint value. -/
 def midpointLeg (t : C(I, I)) (ht₀ : t 0 = midpointTime) (g : BasedRealPath E) :
     BasedRealPath E :=
-  ⟨⟨fun r => g.1 (t r) - g.1 midpointTime,
-      (g.1.continuous.comp t.continuous).sub continuous_const⟩,
-    by change g.1 (t 0) - g.1 midpointTime = 0; rw [ht₀, sub_self]⟩
+  ⟨⟨fun r => g.val (t r) - g.val midpointTime,
+      (g.val.continuous.comp t.continuous).sub continuous_const⟩,
+    by change g.val (t 0) - g.val midpointTime = 0; rw [ht₀, sub_self]⟩
 
 /-- Reads the first half backward as increments from the midpoint. -/
 def midpointPast (g : BasedRealPath E) : BasedRealPath E :=
@@ -130,10 +130,10 @@ def midpointFuture (g : BasedRealPath E) : BasedRealPath E :=
 
 /-- Moves the starting point to the endpoint and reverses the lifted increments. -/
 def reverseLiftedPath (q : E →+ T) (p : T × BasedRealPath E) : T × BasedRealPath E :=
-  (p.1 + q (p.2.1 1),
-    ⟨⟨fun r => p.2.1 (unitInterval.symm r) - p.2.1 1,
-        (p.2.1.continuous.comp unitInterval.continuous_symm).sub continuous_const⟩,
-      by change p.2.1 (unitInterval.symm 0) - p.2.1 1 = 0; simp⟩)
+  (p.1 + q (p.2.val 1),
+    ⟨⟨fun r => p.2.val (unitInterval.symm r) - p.2.val 1,
+        (p.2.val.continuous.comp unitInterval.continuous_symm).sub continuous_const⟩,
+      by change p.2.val (unitInterval.symm 0) - p.2.val 1 = 0; simp⟩)
 
 end MidpointLegs
 
@@ -179,7 +179,7 @@ variable {d : ℕ} (period : Fin d → ℝ)
 
 /-- The physical center of the original full path. -/
 def torusPathCenter (p : TorusLiftedPath period) : LiftedPathTorus period :=
-  p.1 + liftedPathTorusQuotient period (p.2.1 midpointTime)
+  p.1 + liftedPathTorusQuotient period (p.2.val midpointTime)
 
 /-- The complete reversed past measured in real increments from the center. -/
 def torusPathPast (p : TorusLiftedPath period) : BasedRealPath (Fin d → ℝ) :=
@@ -204,7 +204,7 @@ theorem measurable_reverseTorusLiftedPath : Measurable (reverseTorusLiftedPath p
     apply ContinuousMap.continuous_of_continuous_uncurry
     change
       Continuous fun p : TorusLiftedPath period × I =>
-        p.1.2.1 (unitInterval.symm p.2) - p.1.2.1 1
+        p.1.2.val (unitInterval.symm p.2) - p.1.2.val 1
     exact
       (continuous_basedRealPath_eval (continuous_snd.comp continuous_fst)
             (unitInterval.continuous_symm.comp continuous_snd)).sub
@@ -250,12 +250,12 @@ variable {d : ℕ} (period : Fin d → ℝ)
 /-- Adds the projected increment at the chosen time to the initial torus point. -/
 def torusTrajectoryPosition (a : ℝ≥0) (p : TorusLiftedTrajectory period) :
     LiftedPathTorus period :=
-  p.1 + liftedPathTorusQuotient period (p.2.1 a)
+  p.1 + liftedPathTorusQuotient period (p.2.val a)
 
 theorem continuous_trajectoryIncrementEval {X : Type*} [TopologicalSpace X]
     {p : X → TorusLiftedTrajectory period} {time : X → ℝ≥0} (hp : Continuous p)
-    (htime : Continuous time) : Continuous fun x => (p x).2.1 (time x) :=
-  continuous_eval.comp ((continuous_subtype_val.comp (continuous_snd.comp hp)).prodMk htime)
+    (htime : Continuous time) : Continuous fun x => (p x).2.val (time x) :=
+  continuous_eval.comp ((continuous_subtypeVal.comp (continuous_snd.comp hp)).prodMk htime)
 
 theorem continuous_torusTrajectoryPositionEval :
     Continuous
@@ -269,20 +269,20 @@ theorem continuous_torusTrajectoryPositionEval :
 def torusTrajectoryShift (a : ℝ≥0) (p : TorusLiftedTrajectory period) :
     TorusLiftedTrajectory period :=
   (torusTrajectoryPosition period a p,
-    ⟨⟨fun t => p.2.1 (a + t) - p.2.1 a,
-        (p.2.1.continuous.comp (continuous_const.add continuous_id)).sub continuous_const⟩,
-      by change p.2.1 (a + 0) - p.2.1 a = 0; simp⟩)
+    ⟨⟨fun t => p.2.val (a + t) - p.2.val a,
+        (p.2.val.continuous.comp (continuous_const.add continuous_id)).sub continuous_const⟩,
+      by change p.2.val (a + 0) - p.2.val a = 0; simp⟩)
 
 /-- Extracts a window of given start and duration and rescales it to the unit interval. -/
 def torusTrajectoryWindow (a h : ℝ≥0) (p : TorusLiftedTrajectory period) :
     TorusLiftedPath period :=
   (torusTrajectoryPosition period a p,
-    ⟨⟨fun r => p.2.1 (a + h * unitInterval.toNNReal r) - p.2.1 a,
-        (p.2.1.continuous.comp
+    ⟨⟨fun r => p.2.val (a + h * unitInterval.toNNReal r) - p.2.val a,
+        (p.2.val.continuous.comp
               (continuous_const.add
                 (continuous_const.mul unitInterval.toNNReal_continuous))).sub
           continuous_const⟩,
-      by change p.2.1 (a + h * unitInterval.toNNReal 0) - p.2.1 a = 0; simp⟩)
+      by change p.2.val (a + h * unitInterval.toNNReal 0) - p.2.val a = 0; simp⟩)
 
 /-- Pushes the trajectory measure to the lifted window starting at time zero. -/
 def torusDurationLaw (P : Measure (TorusLiftedTrajectory period)) (h : ℝ≥0) :
@@ -310,7 +310,7 @@ theorem continuous_torusTrajectoryWindow_duration :
     apply ContinuousMap.continuous_of_continuous_uncurry
     change
       Continuous fun p : (ℝ × TorusLiftedTrajectory period) × I =>
-        p.1.2.2.1 (0 + p.1.1.toNNReal * unitInterval.toNNReal p.2) - p.1.2.2.1 0
+        p.1.2.2.val (0 + p.1.1.toNNReal * unitInterval.toNNReal p.2) - p.1.2.2.val 0
     have hp : Continuous (fun p : (ℝ × TorusLiftedTrajectory period) × I => p.1.2) :=
       continuous_snd.comp continuous_fst
     have ht :
@@ -393,7 +393,7 @@ variable {d : ℕ} (period : Fin d → ℝ) (vis : Fin d)
 
 /-- Reads the visible component of the total real displacement. -/
 def torusVisibleDisplacement (p : TorusLiftedPath period) : ℝ :=
-  p.2.1 1 vis
+  p.2.val 1 vis
 
 /-- Averages squared visible displacement weighted by the likelihood under the path mixture. -/
 def torusPathWeightedMoment (P : Measure (TorusLiftedPath period)) : ℝ :=
@@ -449,12 +449,12 @@ def nativePolygonalPhysicalClock {a b : ℝ} (ab : a ≤ b) : C(NativePolygonalC
     t :=
     ⟨a + (b - a) * (t : ℝ), by
       have hab : 0 ≤ b - a := sub_nonneg.mpr ab
-      have h0 := mul_nonneg hab t.2.1
-      have h1 := mul_le_mul_of_nonneg_left t.2.2 hab
+      have h0 := mul_nonneg hab t.property.1
+      have h1 := mul_le_mul_of_nonneg_left t.property.2 hab
       constructor <;> linarith⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_const.add (continuous_const.mul continuous_subtype_val)
+    exact continuous_const.add (continuous_const.mul continuous_subtypeVal)
 
 /-- Reads a rescaled sample as a continuous path and uses zero for discontinuous samples. -/
 def nativePolygonalLimitPath {Ω d : Type*} {a b : ℝ} (ab : a ≤ b)
@@ -570,7 +570,7 @@ def NativeWeakTrajectoryWindowBinding (μ : Measure Ω) (ξ : Ω → TorusLifted
     (h : ℝ≥0) (X : Icc (0 : ℝ) (h : ℝ) → Ω → Fin d → ℝ) : Prop :=
   ∀ᵐ ω ∂μ,
     liftedPathTorusQuotient period (X ⟨0, left_mem_Icc.2 (NNReal.coe_nonneg h)⟩ ω) = (ξ ω).1 ∧
-      ∀ t, X t ω - X ⟨0, left_mem_Icc.2 (NNReal.coe_nonneg h)⟩ ω = (ξ ω).2.1 (t : ℝ).toNNReal
+      ∀ t, X t ω - X ⟨0, left_mem_Icc.2 (NNReal.coe_nonneg h)⟩ ω = (ξ ω).2.val (t : ℝ).toNNReal
 
 end WindowBinding
 

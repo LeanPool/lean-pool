@@ -469,6 +469,48 @@ private theorem transportedAdjacency :
   have hv := (hvec i).1
   have hvr := congrArg (fun z : GaussianInt => (z.re : ℝ)) hv
   have hvi := congrArg (fun z : GaussianInt => (z.im : ℝ)) hv
+  have hsSigned :
+      (BandPackingSymmetrySlopeAction g T' p').1 - (BandPackingSymmetrySlopeAction g T p).1 =
+        (if e = true then (1 : ℝ) else -1) *
+          (BandPackingSymmetryAffineVectorAction g
+            (BandVectors.1 (q 0) (q i.succ), BandVectors.2 (q 0) (q i.succ))).2.re ∧
+      (BandPackingSymmetrySlopeAction g T' p').2 - (BandPackingSymmetrySlopeAction g T p).2 =
+        (if e = true then (1 : ℝ) else -1) *
+          (BandPackingSymmetryAffineVectorAction g
+            (BandVectors.1 (q 0) (q i.succ), BandVectors.2 (q 0) (q i.succ))).2.im := by
+    by_cases he : e = true
+    · have hc := RightLatticeTransportGeometry.hcAt631 q i e T T' hcent he
+      have hs := slope_transport g T T' p' p
+        (BandVectors.1 (q 0) (q i.succ)) (BandVectors.2 (q 0) (q i.succ)) hc
+        (by simpa [he] using hslopeRe) (by simpa [he] using hslopeIm)
+      simpa [he] using hs
+    · have hc := RightLatticeTransportGeometry.hcAt637 q i e T T' hcent he
+      have hs := slope_transport g T T' p' p
+        (-(BandVectors.1 (q 0) (q i.succ))) (-(BandVectors.2 (q 0) (q i.succ))) hc
+        (by simpa [he, GaussianRealPoint] using hslopeRe)
+        (by simpa [he, GaussianRealPoint] using hslopeIm)
+      rw [affine_neg] at hs
+      simpa [he] using hs
+  rw [oldPair] at hsSigned
+  have hslopes :
+      let q' := BandPackingSymmetryQuadrupleAction g q
+      let sigma : Fin 3 → Fin 3 := fun j =>
+        if BandPackingSymmetryReversesOrientation g then -j else j
+      let sign : ℝ :=
+        if xor (xor e negative) (BandPackingSymmetryReversesOrientation g) = true then 1 else -1
+      (BandPackingSymmetrySlopeAction g T' p').1 - (BandPackingSymmetrySlopeAction g T p).1 =
+        sign * (BandVectors.2 (q' 0) (q' (sigma i).succ)).re ∧
+      (BandPackingSymmetrySlopeAction g T' p').2 - (BandPackingSymmetrySlopeAction g T p).2 =
+        sign * (BandVectors.2 (q' 0) (q' (sigma i).succ)).im := by
+    dsimp only
+    by_cases he : e = true <;> by_cases hn : negative <;>
+      by_cases hr : BandPackingSymmetryReversesOrientation g = true
+    all_goals
+      simp [he, hn, hr, newIndex_eq, GaussianQuarterTurn, real_coord, imag_coord,
+        -GaussianInt.intCast_re, -GaussianInt.intCast_im, -Int.cast_inj]
+        at hsSigned hvr hvi newFlipRe newFlipIm affineRightRe affineRightIm ⊢
+      constructor <;> linarith only
+        [hsSigned.1, hsSigned.2, hvr, hvi, newFlipRe, newFlipIm, affineRightRe, affineRightIm]
   refine ⟨negative, BandPackingSymmetrySlopeAction g T p,
     BandPackingSymmetrySlopeAction g T' p', ?_⟩
   refine ⟨hphase, ?_, ?_, hsr, hsr', ?_, ?_, ?_, ?_⟩
@@ -490,171 +532,8 @@ private theorem transportedAdjacency :
       by_cases hn : negative <;>
         by_cases hr : BandPackingSymmetryReversesOrientation g = true
       all_goals simpa [he, hn, hr, GaussianRealPoint] using hh
-  · by_cases he : e = true
-    · have hc : TileCentroid T' - TileCentroid T =
-          GaussianRealPoint (BandVectors.1 (q 0) (q i.succ)) :=
-              RightLatticeTransportGeometry.hcAt631 q i e T T' hcent he
-      have hs := slope_transport g T T' p' p
-        (BandVectors.1 (q 0) (q i.succ))
-        (BandVectors.2 (q 0) (q i.succ)) hc
-        (by simpa [he] using hslopeRe) (by simpa [he] using hslopeIm)
-      rw [oldPair] at hs
-      by_cases hn : negative <;>
-        by_cases hr : BandPackingSymmetryReversesOrientation g = true
-      all_goals simp only [he, hn, Bool.bne_false, hr, bne_self_eq_false, Bool.false_eq_true,
-          ↓reduceIte, Int.reduceNeg, Fin.isValue, GaussianInt.intCast_re, neg_mul, one_mul,
-          Bool.bne_true, Bool.not_false] at ⊢
-      all_goals simp only [Int.reduceNeg, Fin.isValue, newIndex_eq, hr, Bool.false_eq_true,
-          ↓reduceIte, GaussianInt.intCast_re, GaussianInt.intCast_im] at newFlipRe newFlipIm
-      all_goals rw [real_coord] at newFlipRe
-      all_goals rw [imag_coord] at newFlipIm
-      all_goals simp only [hn, hr] at hvr hvi
-      all_goals norm_num at hvr hvi
-      all_goals rw [← GaussianInt.intCast_re] at hvr ⊢
-      all_goals rw [← GaussianInt.intCast_im] at hvi
-      all_goals simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_re, hr,
-          Bool.false_eq_true, ↓reduceIte, map_neg, Complex.neg_re, GaussianInt.re_toComplex,
-          Int.cast_neg, GaussianInt.intCast_im, neg_neg, Complex.neg_im,
-          GaussianInt.im_toComplex] at affineRightRe affineRightIm
-      all_goals rw [← GaussianInt.intCast_re] at affineRightRe
-      all_goals rw [← GaussianInt.intCast_im] at affineRightIm
-      all_goals rw [real_coord] at hvr affineRightIm
-      all_goals rw [imag_coord] at hvi affineRightRe
-      all_goals simp only [Int.reduceNeg, GaussianQuarterTurn, Fin.isValue,
-          GaussianInt.intCast_re, GaussianInt.intCast_im] at hs
-      all_goals rw [real_coord] at hs
-      all_goals rw [imag_coord] at hs
-      all_goals ring_nf at hs ⊢
-      all_goals simp only [real_coord, imag_coord] at newFlipRe newFlipIm
-      all_goals linarith only [hs.1, hvr, hvi, newFlipRe, newFlipIm,
-          affineRightRe,
-        affineRightIm]
-    · have hc : TileCentroid T' - TileCentroid T =
-          GaussianRealPoint (-(BandVectors.1 (q 0) (q i.succ))) :=
-              RightLatticeTransportGeometry.hcAt637 q i e T T' hcent he
-      have hs := slope_transport g T T' p' p
-        (-(BandVectors.1 (q 0) (q i.succ)))
-        (-(BandVectors.2 (q 0) (q i.succ))) hc
-        (by simpa [he, GaussianRealPoint] using hslopeRe)
-        (by simpa [he, GaussianRealPoint] using hslopeIm)
-      rw [affine_neg] at hs
-      rw [oldPair] at hs
-      norm_num at hs
-      by_cases hn : negative <;>
-        by_cases hr : BandPackingSymmetryReversesOrientation g = true
-      all_goals simp only [he, hn, Bool.bne_true, Bool.not_false, hr, Bool.bne_false,
-          ↓reduceIte, Int.reduceNeg, Fin.isValue, Bool.false_eq_true, GaussianInt.intCast_re,
-          one_mul, bne_self_eq_false, neg_mul] at ⊢
-      all_goals simp only [Int.reduceNeg, Fin.isValue, newIndex_eq, hr, Bool.false_eq_true,
-          ↓reduceIte, GaussianInt.intCast_re, GaussianInt.intCast_im] at newFlipRe newFlipIm
-      all_goals rw [real_coord] at newFlipRe
-      all_goals rw [imag_coord] at newFlipIm
-      all_goals simp only [hn, hr] at hvr hvi
-      all_goals norm_num at hvr hvi
-      all_goals rw [← GaussianInt.intCast_re] at hvr ⊢
-      all_goals rw [← GaussianInt.intCast_im] at hvi
-      all_goals simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_re, hr,
-          Bool.false_eq_true, ↓reduceIte, map_neg, Complex.neg_re, GaussianInt.re_toComplex,
-          Int.cast_neg, GaussianInt.intCast_im, neg_neg, Complex.neg_im,
-          GaussianInt.im_toComplex] at affineRightRe affineRightIm
-      all_goals rw [← GaussianInt.intCast_re] at affineRightRe
-      all_goals rw [← GaussianInt.intCast_im] at affineRightIm
-      all_goals rw [real_coord] at hvr affineRightIm
-      all_goals rw [imag_coord] at hvi affineRightRe
-      all_goals simp only [GaussianQuarterTurn, Int.reduceNeg, Fin.isValue] at hs
-      all_goals rw [real_coord] at hs
-      all_goals rw [imag_coord] at hs
-      all_goals ring_nf at hs ⊢
-      all_goals simp only [real_coord, imag_coord] at newFlipRe newFlipIm
-      all_goals linarith only [hs.1, hvr, hvi, newFlipRe, newFlipIm,
-          affineRightRe,
-        affineRightIm]
-  · by_cases he : e = true
-    · have hc : TileCentroid T' - TileCentroid T =
-          GaussianRealPoint (BandVectors.1 (q 0) (q i.succ)) :=
-              RightLatticeTransportGeometry.hcAt631 q i e T T' hcent he
-      have hs := slope_transport g T T' p' p
-        (BandVectors.1 (q 0) (q i.succ)) (BandVectors.2 (q 0) (q i.succ)) hc
-        (by simpa [he] using hslopeRe) (by simpa [he] using hslopeIm)
-      rw [oldPair] at hs
-      by_cases hn : negative <;>
-        by_cases hr : BandPackingSymmetryReversesOrientation g = true
-      all_goals simp only [he, hn, Bool.bne_false, hr, bne_self_eq_false, Bool.false_eq_true,
-          ↓reduceIte, Int.reduceNeg, Fin.isValue, GaussianInt.intCast_im, neg_mul, one_mul,
-          Bool.bne_true, Bool.not_false] at ⊢
-      all_goals simp only [Int.reduceNeg, Fin.isValue, newIndex_eq, hr, Bool.false_eq_true,
-          ↓reduceIte, GaussianInt.intCast_re, GaussianInt.intCast_im] at newFlipRe newFlipIm
-      all_goals rw [real_coord] at newFlipRe
-      all_goals rw [imag_coord] at newFlipIm
-      all_goals simp only [hn, hr] at hvi
-      all_goals simp only [hn, hr] at hvr
-      all_goals norm_num at hvi
-      all_goals norm_num at hvr
-      all_goals rw [← GaussianInt.intCast_im] at ⊢
-      all_goals rw [← GaussianInt.intCast_im] at hvi
-      all_goals rw [← GaussianInt.intCast_re] at hvr
-      all_goals simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_re, hr,
-          Bool.false_eq_true, ↓reduceIte, map_neg, Complex.neg_re, GaussianInt.re_toComplex,
-          Int.cast_neg, GaussianInt.intCast_im, neg_neg, Complex.neg_im,
-          GaussianInt.im_toComplex] at affineRightRe affineRightIm
-      all_goals rw [← GaussianInt.intCast_re] at affineRightRe
-      all_goals rw [← GaussianInt.intCast_im] at affineRightIm
-      all_goals rw [imag_coord] at hvi affineRightRe
-      all_goals rw [real_coord] at hvr
-      all_goals rw [real_coord] at affineRightIm
-      all_goals simp only [Int.reduceNeg, GaussianQuarterTurn, Fin.isValue,
-          GaussianInt.intCast_re, GaussianInt.intCast_im] at hs
-      all_goals rw [real_coord] at hs
-      all_goals rw [imag_coord] at hs
-      all_goals ring_nf at hs ⊢
-      all_goals simp only [real_coord, imag_coord] at newFlipRe newFlipIm
-      all_goals linarith only [hs.2, hvi, hvr, newFlipRe, newFlipIm,
-          affineRightRe,
-        affineRightIm]
-    · have hc : TileCentroid T' - TileCentroid T =
-          GaussianRealPoint (-(BandVectors.1 (q 0) (q i.succ))) :=
-              RightLatticeTransportGeometry.hcAt637 q i e T T' hcent he
-      have hs := slope_transport g T T' p' p
-        (-(BandVectors.1 (q 0) (q i.succ)))
-        (-(BandVectors.2 (q 0) (q i.succ))) hc
-        (by simpa [he, GaussianRealPoint] using hslopeRe)
-        (by simpa [he, GaussianRealPoint] using hslopeIm)
-      rw [affine_neg] at hs
-      rw [oldPair] at hs
-      norm_num at hs
-      by_cases hn : negative <;>
-        by_cases hr : BandPackingSymmetryReversesOrientation g = true
-      all_goals simp only [he, hn, Bool.bne_true, Bool.not_false, hr, Bool.bne_false,
-          ↓reduceIte, Int.reduceNeg, Fin.isValue, Bool.false_eq_true, GaussianInt.intCast_im,
-          one_mul, bne_self_eq_false, neg_mul] at ⊢
-      all_goals simp only [Int.reduceNeg, Fin.isValue, newIndex_eq, hr, Bool.false_eq_true,
-          ↓reduceIte, GaussianInt.intCast_re, GaussianInt.intCast_im] at newFlipRe newFlipIm
-      all_goals rw [real_coord] at newFlipRe
-      all_goals rw [imag_coord] at newFlipIm
-      all_goals simp only [hn, hr] at hvi
-      all_goals simp only [hn, hr] at hvr
-      all_goals norm_num at hvi
-      all_goals norm_num at hvr
-      all_goals rw [← GaussianInt.intCast_im] at ⊢
-      all_goals rw [← GaussianInt.intCast_im] at hvi
-      all_goals rw [← GaussianInt.intCast_re] at hvr
-      all_goals simp only [Int.reduceNeg, Fin.isValue, GaussianInt.intCast_re, hr,
-          Bool.false_eq_true, ↓reduceIte, map_neg, Complex.neg_re, GaussianInt.re_toComplex,
-          Int.cast_neg, GaussianInt.intCast_im, neg_neg, Complex.neg_im,
-          GaussianInt.im_toComplex] at affineRightRe affineRightIm
-      all_goals rw [← GaussianInt.intCast_re] at affineRightRe
-      all_goals rw [← GaussianInt.intCast_im] at affineRightIm
-      all_goals rw [imag_coord] at hvi affineRightRe
-      all_goals rw [real_coord] at hvr
-      all_goals rw [real_coord] at affineRightIm
-      all_goals simp only [GaussianQuarterTurn, Int.reduceNeg, Fin.isValue] at hs
-      all_goals rw [real_coord] at hs
-      all_goals rw [imag_coord] at hs
-      all_goals ring_nf at hs ⊢
-      all_goals simp only [real_coord, imag_coord] at newFlipRe newFlipIm
-      all_goals linarith only [hs.2, hvi, hvr, newFlipRe, newFlipIm,
-          affineRightRe,
-        affineRightIm]
+  · exact hslopes.1
+  · exact hslopes.2
   · exact (BandPackingSymmetryPartialOdometerActionFormulas g h h').2.2.2.2.2.2.1
 
 end RightAdjacencyAssembly

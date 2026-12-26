@@ -43,7 +43,7 @@ variable {μ : PlaneNorm} {f : FlatFace μ}
 vertex.
 -/
 theorem strip_walkPoint (T : Plane ≃L[ℝ] (Fin 2 → ℝ)) (p : ParametrizedWalk) (t : Fin 2) (w ρ : ℝ)
-    (h : ∀ i : ℤ, |T (toPlane (p.1.1 i)) t - w| ≤ ρ) (u : ℝ) :
+    (h : ∀ i : ℤ, |T (toPlane (p.val.1 i)) t - w| ≤ ρ) (u : ℝ) :
     |T (walkPoint p u) t - w| ≤ ρ := by
   have h1 := h ⌊u⌋
   have h2 := h (⌊u⌋ + 1)
@@ -54,7 +54,7 @@ theorem strip_walkPoint (T : Plane ≃L[ℝ] (Fin 2 → ℝ)) (p : ParametrizedW
   constructor <;> nlinarith [mul_nonneg hθ0 (sub_nonneg.2 hθ1), h1.1, h1.2, h2.1, h2.2]
 
 theorem walkPoint_intCast (p : ParametrizedWalk) (i : ℤ) :
-    walkPoint p (i : ℝ) = toPlane (p.1.1 i) := by
+    walkPoint p (i : ℝ) = toPlane (p.val.1 i) := by
   simp [walkPoint]
 
 /-! ### Planar separation for a tracked wall -/
@@ -71,15 +71,15 @@ theorem uy_one (g : RoadGeometry f) (n : ℕ+) (v : ℤ × ℤ) :
 ends to its right
 has a vertex on the wall. -/
 theorem meets_wall (g : RoadGeometry f) (n : ℕ+) (ρ : ℝ) (p : ParametrizedWalk) (j : ℤ)
-    (hs : ∀ u : ℤ, |abPos g n (p.1.1 u) 0 - (j : ℝ)| ≤ ρ ∧
-      |abPos g n (p.1.1 u) 1 - p.1.2 (u : ℝ)| ≤ ρ)
+    (hs : ∀ u : ℤ, |abPos g n (p.val.1 u) 0 - (j : ℝ)| ≤ ρ ∧
+      |abPos g n (p.val.1 u) 1 - p.val.2 (u : ℝ)| ≤ ρ)
     {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) {i k : ℕ} (hik : i ≤ k) (hk : k < γ.support.length)
     (yc b : ℝ) (hb : 0 < b)
     (hband : ∀ m, i ≤ m → m ≤ k →
       |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD m 0)) 1 - yc| ≤ b / 2)
     (hleft : abPos g n (γ.support.getD i 0) 0 < (j : ℝ) - ρ)
     (hright : (j : ℝ) + ρ < abPos g n (γ.support.getD k 0) 0) :
-    ∃ m, i ≤ m ∧ m ≤ k ∧ ∃ u : ℤ, p.1.1 u = γ.support.getD m 0 := by
+    ∃ m, i ≤ m ∧ m ≤ k ∧ ∃ u : ℤ, p.val.1 u = γ.support.getD m 0 := by
   obtain ⟨γ', hγ'⟩ := exists_slice γ hik hk
   have hT0 : ∀ v : ℤ × ℤ, tEquiv g n (toPlane v) 0 = abPos g n v 0 := fun v =>
     tEquiv_apply_zero g n _
@@ -90,10 +90,10 @@ theorem meets_wall (g : RoadGeometry f) (n : ℕ+) (ρ : ℝ) (p : ParametrizedW
   have hs0 := s_pos' g
   have hspan : ∃ uLo uHi : ℝ, tEquiv g n (walkPoint p uLo) 1 ≤ yc - b ∧
       yc + b ≤ tEquiv g n (walkPoint p uHi) 1 := by
-    obtain ⟨-, -, hbot, htop, -⟩ := p.2
-    have hup : Tendsto (fun i : ℤ => p.1.2 (i : ℝ)) atTop atTop :=
+    obtain ⟨-, -, hbot, htop, -⟩ := p.property
+    have hup : Tendsto (fun i : ℤ => p.val.2 (i : ℝ)) atTop atTop :=
       htop.comp tendsto_intCast_atTop_atTop
-    have hdown : Tendsto (fun i : ℤ => p.1.2 (i : ℝ)) atBot atBot :=
+    have hdown : Tendsto (fun i : ℤ => p.val.2 (i : ℝ)) atBot atBot :=
       hbot.comp (tendsto_intCast_atBot_iff.2 tendsto_id)
     obtain ⟨iHi, hiHi⟩ := (hup.eventually_ge_atTop
       (yc + b + ρ - (g.s : ℝ) * ((j : ℝ) - ρ))).exists
@@ -128,18 +128,18 @@ tracking strips `ρ = 2r + ε` of all walls, where `ρ + 4 d ϱ < b_back`. -/
 theorem core (g : RoadGeometry f) (n : ℕ+) (ϱ ε : ℝ) (hϱ : 0 < ϱ) (hε : 0 < ε)
     (hback : 2 * ((g.s : ℝ) / 1000) + ε + 4 * (1 - (g.s : ℝ) ^ 2) * ϱ < backAllowance g)
     (W : ℤ → ParametrizedWalk)
-    (hs : ∀ j u : ℤ, |abPos g n ((W j).1.1 u) 0 - (j : ℝ)| ≤ 2 * ((g.s : ℝ) / 1000) + ε ∧
-      |abPos g n ((W j).1.1 u) 1 - (W j).1.2 (u : ℝ)| ≤ 2 * ((g.s : ℝ) / 1000) + ε)
+    (hs : ∀ j u : ℤ, |abPos g n ((W j).val.1 u) 0 - (j : ℝ)| ≤ 2 * ((g.s : ℝ) / 1000) + ε ∧
+      |abPos g n ((W j).val.1 u) 1 - (W j).val.2 (u : ℝ)| ≤ 2 * ((g.s : ℝ) / 1000) + ε)
     {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (i₀ c' : ℕ) (w w' a₀ a' kk : ℤ) (hic : i₀ < c')
     (hc : c' < γ.support.length)
-    (ha₀ : (W w).1.1 a₀ = γ.support.getD i₀ 0) (ha' : (W w').1.1 a' = γ.support.getD c' 0)
+    (ha₀ : (W w).val.1 a₀ = γ.support.getD i₀ 0) (ha' : (W w').val.1 a' = γ.support.getD c' 0)
     (hw : w + 2 ≤ w')
     (hband : ∀ k, i₀ ≤ k → k ≤ c' →
       |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤
         bandWidth g / 2)
     (hdraw : ∀ k k', i₀ ≤ k → k ≤ k' → k' ≤ c' →
       abPos g n (γ.support.getD k 0) 0 - 4 * ϱ ≤ abPos g n (γ.support.getD k' 0) 0) :
-    ∃ (j₁ : ℕ) (b : ℤ), i₀ < j₁ ∧ j₁ < c' ∧ (W (w + 1)).1.1 b = γ.support.getD j₁ 0 ∧
+    ∃ (j₁ : ℕ) (b : ℤ), i₀ < j₁ ∧ j₁ < c' ∧ (W (w + 1)).val.1 b = γ.support.getD j₁ 0 ∧
       (∀ k, i₀ ≤ k → k ≤ j₁ →
         |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤
             bandWidth g ∧
@@ -165,8 +165,8 @@ theorem core (g : RoadGeometry f) (n : ℕ+) (ϱ ε : ℝ) (hϱ : 0 < ϱ) (hε :
   have hρ2 : ρ < 1 / 2 := by nlinarith
   have hbandpos : 0 < bandWidth g := by rw [hbw]; positivity
   -- the coordinates of the vertices of the walks
-  have hξ₀ : ∀ j : ℤ, ∀ u : ℤ, (j : ℝ) - ρ ≤ abPos g n ((W j).1.1 u) 0 ∧
-      abPos g n ((W j).1.1 u) 0 ≤ (j : ℝ) + ρ := fun j u => by
+  have hξ₀ : ∀ j : ℤ, ∀ u : ℤ, (j : ℝ) - ρ ≤ abPos g n ((W j).val.1 u) 0 ∧
+      abPos g n ((W j).val.1 u) 0 ≤ (j : ℝ) + ρ := fun j u => by
     have := abs_le.1 (hs j u).1
     constructor <;> linarith [this.1, this.2]
   have hi₀ := hξ₀ w a₀
@@ -175,14 +175,14 @@ theorem core (g : RoadGeometry f) (n : ℕ+) (ϱ ε : ℝ) (hϱ : 0 < ϱ) (hε :
   rw [ha'] at hc₀
   have hw' : ((w : ℝ) + 2) ≤ (w' : ℝ) := by exact_mod_cast hw
   -- the first meeting
-  have hexists : ∃ k, i₀ ≤ k ∧ k ≤ c' ∧ ∃ b : ℤ, (W (w + 1)).1.1 b = γ.support.getD k 0 := by
+  have hexists : ∃ k, i₀ ≤ k ∧ k ≤ c' ∧ ∃ b : ℤ, (W (w + 1)).val.1 b = γ.support.getD k 0 := by
     have := meets_wall g n ρ (W (w + 1)) (w + 1) (hs (w + 1)) γ hic.le hc
       (rowHeight g kk) (bandWidth g) hbandpos (fun m hm1 hm2 => hband m hm1 hm2)
       (by push_cast; linarith [hi₀.2]) (by push_cast; linarith [hc₀.1])
     exact this
   obtain ⟨j₁, ⟨hj1, hj2, b, hb⟩, hmin⟩ : ∃ j₁ : ℕ,
-      (i₀ ≤ j₁ ∧ j₁ ≤ c' ∧ ∃ b : ℤ, (W (w + 1)).1.1 b = γ.support.getD j₁ 0) ∧
-      ∀ m, m < j₁ → ¬ (i₀ ≤ m ∧ m ≤ c' ∧ ∃ b : ℤ, (W (w + 1)).1.1 b = γ.support.getD m 0) :=
+      (i₀ ≤ j₁ ∧ j₁ ≤ c' ∧ ∃ b : ℤ, (W (w + 1)).val.1 b = γ.support.getD j₁ 0) ∧
+      ∀ m, m < j₁ → ¬ (i₀ ≤ m ∧ m ≤ c' ∧ ∃ b : ℤ, (W (w + 1)).val.1 b = γ.support.getD m 0) :=
     ⟨Nat.find hexists, Nat.find_spec hexists, fun m hm => Nat.find_min hexists hm⟩
   have hb₀ := hξ₀ (w + 1) b
   rw [hb] at hb₀

@@ -67,13 +67,13 @@ theorem incidentColor_eq_halfEdgeColor
     (x : T.eulerWord.Pos → Color) {v : V}
     (os : T.eulerWord.Occurrence v × Fin 2) :
     T.eulerWord.incidentColor x os.1 os.2 =
-      x (T.edge.symm ((T.wordOccurrenceSideEquivHalfEdgesAt v os).1.1)) := by
+      x (T.edge.symm ((T.wordOccurrenceSideEquivHalfEdgesAt v os).val.1)) := by
   rcases os with ⟨o, s⟩
   fin_cases s
-  · change x (T.prev o.1) = x (T.edge.symm (T.edge (T.prev o.1)))
+  · change x (T.prev o.val) = x (T.edge.symm (T.edge (T.prev o.val)))
     simp
-  · change x o.1 = x (T.edge.symm (T.edge o.1))
-    exact (congrArg x (T.edge.symm_apply_apply (show T.Pos from o.1))).symm
+  · change x o.val = x (T.edge.symm (T.edge o.val))
+    exact (congrArg x (T.edge.symm_apply_apply (show T.Pos from o.val))).symm
 
 /-- The coloured occurrence sides of the word and the correspondingly coloured half-edges at a
 vertex are equinumerous. -/
@@ -81,7 +81,7 @@ def coloredOccurrenceSideEquivColoredHalfEdgesAt
     (C : T.eulerWord.Coloring) (v : V) (z : Color) :
     {os : T.eulerWord.Occurrence v × Fin 2 //
       T.eulerWord.incidentColor C.color os.1 os.2 = z} ≃
-    {h : G.halfEdgesAt v // C.color (T.edge.symm h.1.1) = z} :=
+    {h : G.halfEdgesAt v // C.color (T.edge.symm h.val.1) = z} :=
   (T.wordOccurrenceSideEquivHalfEdgesAt v).subtypeEquiv fun os ↦ by
     rw [T.incidentColor_eq_halfEdgeColor C.color os]
 
@@ -89,9 +89,9 @@ omit [DecidableEq E] in
 private theorem sum_support_edgeIncidence_eq_sum_halfEdgesAt
     (color : E → Color) (z : Color) (v : V) :
     (∑ e ∈ (Finset.univ.filter fun e ↦ color e = z), G.edgeIncidence v e) =
-      ∑ h : G.halfEdgesAt v, if color h.1.1 = z then 1 else 0 := by
+      ∑ h : G.halfEdgesAt v, if color h.val.1 = z then 1 else 0 := by
   change (∑ e ∈ (Finset.univ.filter fun e ↦ color e = z), G.edgeIncidence v e) =
-    ∑ h : {h : HalfEdge E // G.vertex h = v}, if color h.1.1 = z then 1 else 0
+    ∑ h : {h : HalfEdge E // G.vertex h = v}, if color h.val.1 = z then 1 else 0
   rw [← Finset.sum_subtype (Finset.univ.filter fun h : HalfEdge E ↦ G.vertex h = v)
     (by simp) (fun h : HalfEdge E ↦ if color h.1 = z then (1 : F₂) else 0)]
   rw [Finset.sum_filter]
@@ -106,7 +106,7 @@ omit [DecidableEq E] in
 private theorem isEvenEdgeSet_of_coloredHalfEdgesAt_even
     (color : E → Color)
     (heven : ∀ (v : V) (z : Color),
-      Even (Fintype.card {h : G.halfEdgesAt v // color h.1.1 = z})) (z : Color) :
+      Even (Fintype.card {h : G.halfEdgesAt v // color h.val.1 = z})) (z : Color) :
     G.IsEvenEdgeSet (Finset.univ.filter fun e ↦ color e = z) := by
   intro v
   rw [sum_support_edgeIncidence_eq_sum_halfEdgesAt color z v]

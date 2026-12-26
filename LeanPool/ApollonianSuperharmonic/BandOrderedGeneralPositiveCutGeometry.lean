@@ -1504,18 +1504,10 @@ theorem BandOrderedGeneralPositiveCutGeometry
     cert.exceptionalSegments.a).mpr rfl
   have hcutB := (cert.exceptionalSegments.second_cut_unique
     cert.exceptionalSegments.b).mpr rfl
-  have hQ2occ : ∃ j : Fin 4,
-      LatticeVertexIncidentCell cert.exceptionalSegments.a j ∈ (cert.Q 1 true).cells :=
-    boundary_incident _ _ hQ2ne hcutA.1
-  have hS3occ : ∃ j : Fin 4,
-      LatticeVertexIncidentCell cert.exceptionalSegments.a j ∈ (cert.S 2 false).cells :=
-    boundary_incident _ _ hS3ne hcutA.2.1
-  have hQ3occ : ∃ j : Fin 4,
-      LatticeVertexIncidentCell cert.exceptionalSegments.b j ∈ (cert.Q 2 true).cells :=
-    boundary_incident _ _ hQ3ne hcutB.1
-  have hS2occ : ∃ j : Fin 4,
-      LatticeVertexIncidentCell cert.exceptionalSegments.b j ∈ (cert.S 1 false).cells :=
-    boundary_incident _ _ hS2ne hcutB.2.1
+  have hQ2occ := boundary_incident (cert.Q 1 true) cert.exceptionalSegments.a hQ2ne hcutA.1
+  have hS3occ := boundary_incident (cert.S 2 false) cert.exceptionalSegments.a hS3ne hcutA.2.1
+  have hQ3occ := boundary_incident (cert.Q 2 true) cert.exceptionalSegments.b hQ3ne hcutB.1
+  have hS2occ := boundary_incident (cert.S 1 false) cert.exceptionalSegments.b hS2ne hcutB.2.1
   have hAowners := PositiveCutGeometry.hAowners q cfg C₀ T cert hO sector haLeft
   have hBowners := PositiveCutGeometry.hBowners q cfg C₀ T cert hO sector hbRight
   have hOoccA := sector.positive_first_cut_precursor hO

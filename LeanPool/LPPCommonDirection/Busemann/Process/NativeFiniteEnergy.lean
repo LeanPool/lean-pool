@@ -28,24 +28,24 @@ private theorem indepFun_site_other_southwest
     [IsProbabilityMeasure P] (site : Lattice)
     (hMarginal : P.map processEnvironment = environmentLaw μ) :
     IndepFun (fun s => processEnvironment s site)
-      (fun s (x : {x : Lattice // x ≤ site ∧ x ≠ site}) => processEnvironment s x.1) P := by
+      (fun s (x : {x : Lattice // x ≤ site ∧ x ≠ site}) => processEnvironment s x.val) P := by
   classical
   let pastOther : Type := {x : Lattice // x ≤ site ∧ x ≠ site}
   let X : ProcessSample → ℝ := fun s => processEnvironment s site
-  let S : ProcessSample → (pastOther → ℝ) := fun s x => processEnvironment s x.1
+  let S : ProcessSample → (pastOther → ℝ) := fun s x => processEnvironment s x.val
   let XS : ProcessSample → ℝ × (pastOther → ℝ) := fun s => (X s, S s)
   have hXMeas : Measurable X := (measurable_environment_eval site).comp measurable_fst
   have hSMeas : Measurable S := by
-    exact measurable_pi_iff.mpr fun x => (measurable_environment_eval x.1).comp measurable_fst
+    exact measurable_pi_iff.mpr fun x => (measurable_environment_eval x.val).comp measurable_fst
   -- The iid marginal makes the site independent of the other southwest weights.
   let siteSet : Set Lattice := {site}
   let siteIndex : Type := {x : Lattice // x ∈ siteSet}
   let siteEval : (siteIndex → ℝ) → ℝ :=
     fun a => a ⟨site, by simp [siteSet]⟩
   let siteArray : Environment → (siteIndex → ℝ) :=
-    fun ω x => ω x.1
+    fun ω x => ω x.val
   let XEnv : Environment → ℝ := siteEval ∘ siteArray
-  let SEnv : Environment → (pastOther → ℝ) := fun ω x => ω x.1
+  let SEnv : Environment → (pastOther → ℝ) := fun ω x => ω x.val
   let envPair : Environment → ℝ × (pastOther → ℝ) :=
     fun ω => (XEnv ω, SEnv ω)
   have hDisjoint : Disjoint siteSet {x : Lattice | x ≤ site ∧ x ≠ site} := by
@@ -54,8 +54,8 @@ private theorem indepFun_site_other_southwest
     apply hxOther.2
     simpa [siteSet] using hxSite
   have hEnvArrays : IndepFun
-      (fun ω (x : siteIndex) => ω x.1)
-      (fun ω (x : pastOther) => ω x.1) (environmentLaw μ) :=
+      (fun ω (x : siteIndex) => ω x.val)
+      (fun ω (x : pastOther) => ω x.val) (environmentLaw μ) :=
     ProbabilityBasics.indepFun_restrict_of_iIndepFun
       (environmentLaw μ) (fun x ω => ω x)
       (iIndepFun_environment_eval μ)
@@ -66,16 +66,16 @@ private theorem indepFun_site_other_southwest
   have hSiteArrayMeas : Measurable siteArray := by
     apply measurable_pi_iff.mpr
     intro x
-    exact measurable_environment_eval x.1
+    exact measurable_environment_eval x.val
   have hXEnvMeas : Measurable XEnv := hSiteEvalMeas.comp hSiteArrayMeas
   have hSEnvMeas : Measurable SEnv := by
     apply measurable_pi_iff.mpr
     intro x
-    exact measurable_environment_eval x.1
+    exact measurable_environment_eval x.val
   have hEnvIndep : IndepFun XEnv SEnv (environmentLaw μ) := by
     change IndepFun
-      (siteEval ∘ (fun ω (x : siteIndex) => ω x.1))
-      (fun ω (x : pastOther) => ω x.1) (environmentLaw μ)
+      (siteEval ∘ (fun ω (x : siteIndex) => ω x.val))
+      (fun ω (x : pastOther) => ω x.val) (environmentLaw μ)
     exact hEnvArrays.comp hSiteEvalMeas measurable_id
   have hEnvPairMeas : Measurable envPair := hXEnvMeas.prodMk hSEnvMeas
   have hXComp : X = XEnv ∘ processEnvironment := by
@@ -159,15 +159,15 @@ theorem ae_singleton_outside_condExp_pos_native_family_of_backward_independence
   have hPastSite : ∀ z ∈ I, ¬ z ≤ site := by
     intro z hz
     exact hz
-  have hPastOtherIndex (x : pastOther) : ∀ z ∈ I, ¬ z ≤ x.1 := by
+  have hPastOtherIndex (x : pastOther) : ∀ z ∈ I, ¬ z ≤ x.val := by
     intro z hz hzx
-    exact hz (hzx.trans x.2.1)
+    exact hz (hzx.trans x.property.1)
   let pastSite : pastIndex := ⟨site, hPastSite⟩
   let pastToPair : (pastIndex → ℝ) → ℝ × (pastOther → ℝ) :=
-    fun a => (a pastSite, fun x => a ⟨x.1, hPastOtherIndex x⟩)
+    fun a => (a pastSite, fun x => a ⟨x.val, hPastOtherIndex x⟩)
   let X : ProcessSample → ℝ := fun s => processEnvironment s site
   let S : ProcessSample → (pastOther → ℝ) :=
-    fun s x => processEnvironment s x.1
+    fun s x => processEnvironment s x.val
   let U : ProcessSample → (futureIndex → ℝ) :=
     futureVariables g I Bminus Bplus
   let XS : ProcessSample → ℝ × (pastOther → ℝ) :=
@@ -175,14 +175,14 @@ theorem ae_singleton_outside_condExp_pos_native_family_of_backward_independence
   -- The past index is exactly the southwest quadrant.
   have hPastToPairMeas : Measurable pastToPair := by
     change Measurable (fun a : pastIndex → ℝ =>
-      (a pastSite, fun x => a ⟨x.1, hPastOtherIndex x⟩))
+      (a pastSite, fun x => a ⟨x.val, hPastOtherIndex x⟩))
     have hFirst : Measurable (fun a : pastIndex → ℝ => a pastSite) :=
       measurable_pi_apply pastSite
     have hSecond : Measurable
-        (fun a : pastIndex → ℝ => fun x => a ⟨x.1, hPastOtherIndex x⟩) := by
+        (fun a : pastIndex → ℝ => fun x => a ⟨x.val, hPastOtherIndex x⟩) := by
       apply measurable_pi_iff.mpr
       intro x
-      exact measurable_pi_apply (⟨x.1, hPastOtherIndex x⟩ : pastIndex)
+      exact measurable_pi_apply (⟨x.val, hPastOtherIndex x⟩ : pastIndex)
     exact hFirst.prodMk hSecond
   have hPastPair : XS = pastToPair ∘ pastVariables I := by
     funext s
@@ -220,25 +220,25 @@ theorem ae_singleton_outside_condExp_pos_native_family_of_backward_independence
   have hSMeas : Measurable S := by
     apply measurable_pi_iff.mpr
     intro x
-    change Measurable (fun s : ProcessSample => processEnvironment s x.1)
+    change Measurable (fun s : ProcessSample => processEnvironment s x.val)
     have hEq :
-        ((fun ω : Environment => ω x.1) ∘ (fun s : ProcessSample => s.1)) =
-          (fun s : ProcessSample => processEnvironment s x.1) := by
+        ((fun ω : Environment => ω x.val) ∘ (fun s : ProcessSample => s.1)) =
+          (fun s : ProcessSample => processEnvironment s x.val) := by
       funext s
       rfl
-    exact hEq ▸ (measurable_environment_eval x.1).comp measurable_fst
+    exact hEq ▸ (measurable_environment_eval x.val).comp measurable_fst
   have hUMeas : Measurable U := by
     apply measurable_pi_iff.mpr
     intro j
     cases j with
     | inl x =>
-        change Measurable (fun s : ProcessSample => processEnvironment s x.1)
+        change Measurable (fun s : ProcessSample => processEnvironment s x.val)
         have hEq :
-            ((fun ω : Environment => ω x.1) ∘ (fun s : ProcessSample => s.1)) =
-              (fun s : ProcessSample => processEnvironment s x.1) := by
+            ((fun ω : Environment => ω x.val) ∘ (fun s : ProcessSample => s.1)) =
+              (fun s : ProcessSample => processEnvironment s x.val) := by
           funext s
           rfl
-        exact hEq ▸ (measurable_environment_eval x.1).comp measurable_fst
+        exact hEq ▸ (measurable_environment_eval x.val).comp measurable_fst
     | inr q =>
         by_cases hright : q.right
         · simpa [U, futureVariables, hright] using
@@ -279,43 +279,43 @@ theorem ae_singleton_outside_condExp_pos_native_family_of_backward_independence
         (OutsideIndex ({site} : Finset Lattice) → ℝ) :=
     fun p j => match j with
       | .inl x =>
-          if hx : x.1 ≤ site then
-            p.1 ⟨x.1, hx, by
+          if hx : x.val ≤ site then
+            p.1 ⟨x.val, hx, by
               intro hxsite
-              apply x.2
+              apply x.property
               simp [hxsite]⟩
           else
-            p.2 (Sum.inl ⟨x.1, by simpa [I] using hx⟩)
+            p.2 (Sum.inl ⟨x.val, by simpa [I] using hx⟩)
       | .inr yi =>
-          p.2 (Sum.inr (unitIndex h right yi.1.1 yi.1.2 yi.2))
+          p.2 (Sum.inr (unitIndex h right yi.1.val yi.1.property yi.2))
   have hFactorMeas (h : SupportTilt g) (right : Bool) :
       Measurable (outsideFromBlocks h right) := by
     apply measurable_pi_iff.mpr
     intro j
     cases j with
     | inl x =>
-        by_cases hx : x.1 ≤ site
-        · have hxne : x.1 ≠ site := by
+        by_cases hx : x.val ≤ site
+        · have hxne : x.val ≠ site := by
             intro hxsite
-            apply x.2
+            apply x.property
             simp [hxsite]
           simp only [outsideFromBlocks, dite_eq_left hx]
-          exact (measurable_pi_apply (⟨x.1, hx, hxne⟩ : pastOther)).comp measurable_fst
+          exact (measurable_pi_apply (⟨x.val, hx, hxne⟩ : pastOther)).comp measurable_fst
         · simp only [outsideFromBlocks, dite_eq_right hx]
           exact (measurable_pi_apply
-            (Sum.inl ⟨x.1, by simpa [I] using hx⟩ : futureIndex)).comp measurable_snd
+            (Sum.inl ⟨x.val, by simpa [I] using hx⟩ : futureIndex)).comp measurable_snd
     | inr yi =>
         change Measurable (fun p : (pastOther → ℝ) × (futureIndex → ℝ) =>
-          p.2 (Sum.inr (unitIndex h right yi.1.1 yi.1.2 yi.2)))
+          p.2 (Sum.inr (unitIndex h right yi.1.val yi.1.property yi.2)))
         exact (measurable_pi_apply
-          (Sum.inr (unitIndex h right yi.1.1 yi.1.2 yi.2))).comp measurable_snd
+          (Sum.inr (unitIndex h right yi.1.val yi.1.property yi.2))).comp measurable_snd
   have hOutsideFactor (h : SupportTilt g) (right : Bool) :
       outsideArray right h = outsideFromBlocks h right ∘ (fun s => (S s, U s)) := by
     funext s
     funext j
     cases j with
     | inl x =>
-        by_cases hx : x.1 ≤ site
+        by_cases hx : x.val ≤ site
         · simp [outsideArray, outsideWeightsAndCocycleIncrements,
             outsideFromBlocks, S, processEnvironment, hx]
         · simp [outsideArray, outsideWeightsAndCocycleIncrements,

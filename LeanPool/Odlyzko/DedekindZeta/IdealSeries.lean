@@ -96,7 +96,7 @@ lemma hasSum_idealInverseNormPower_fiber (s : ℂ) (n : ℕ) :
     apply Finset.sum_eq_zero
     intro I _
     rw [show (I : Ideal (𝓞 K)) = 0 from
-      Ideal.absNorm_eq_zero_iff.mp I.2,
+      Ideal.absNorm_eq_zero_iff.mp I.property,
       idealInverseNormPower_zero]
   · simp only [dedekindZetaSummand, LSeries.term_of_ne_zero hn,
       idealNormCount]
@@ -106,7 +106,7 @@ lemma hasSum_idealInverseNormPower_fiber (s : ℂ) (n : ℕ) :
         fun _ ↦ inverseNormPower n s := by
       funext I
       rw [idealInverseNormPower_of_ne_zero K s]
-      · rw [I.2]
+      · rw [I.property]
         rfl
       · grind
     rw [hconst, Finset.sum_const, nsmul_eq_mul, inverseNormPower,

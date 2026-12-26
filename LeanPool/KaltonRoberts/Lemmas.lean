@@ -134,7 +134,7 @@ lemma booleanSubalgebra_closure_finite_of_finite {α : Type*} [BooleanAlgebra α
   let β := L0
   have : Fintype β := hL0fin.fintype
   have : DecidableEq β := Classical.decEq β
-  let rep : Finset (β × β) → α := fun t => t.sup fun x => (x.1.1 \ x.2.1)
+  let rep : Finset (β × β) → α := fun t => t.sup fun x => (x.1.val \ x.2.val)
   refine Set.Finite.subset (Set.finite_range rep) ?_
   intro x hx
   obtain ⟨t, rfl⟩ := (BooleanSubalgebra.mem_closure_iff_sup_sdiff
@@ -156,8 +156,8 @@ def AddIdx (α : Type*) [BooleanAlgebra α] :=
 /-- Closed additivity condition `ν(A ⊔ B) = ν(A) + ν(B)` inside the interval product. -/
 def addCondition {α : Type*} [BooleanAlgebra α] (f : α → ℝ) (C : ℝ)
     (i : AddIdx α) : Set (ApproxProduct f C) :=
-  {x | ((x (i.1.1 ⊔ i.1.2) : ApproxCoord f C (i.1.1 ⊔ i.1.2)) : ℝ) =
-      (x i.1.1 : ℝ) + (x i.1.2 : ℝ)}
+  {x | ((x (i.val.1 ⊔ i.val.2) : ApproxCoord f C (i.val.1 ⊔ i.val.2)) : ℝ) =
+      (x i.val.1 : ℝ) + (x i.val.2 : ℝ)}
 
 /-- Compactness/FIP step in the Kalton--Roberts finite reduction.
 
@@ -176,14 +176,14 @@ theorem compact_reduction_from_local {α : Type*} [BooleanAlgebra α]
     intro i
     unfold addCondition
     exact isClosed_eq
-      ((continuous_apply (i.1.1 ⊔ i.1.2)).subtype_val)
-      (((continuous_apply i.1.1).subtype_val).add
-        ((continuous_apply i.1.2).subtype_val))
+      ((continuous_apply (i.val.1 ⊔ i.val.2)).subtype_val)
+      (((continuous_apply i.val.1).subtype_val).add
+        ((continuous_apply i.val.2).subtype_val))
   have hfip : ∀ s : Finset (AddIdx α), (⋂ i ∈ s, addCondition f C i).Nonempty := by
     intro s
     let T : Finset α :=
-      (s.image fun i => i.1.1) ∪ (s.image fun i => i.1.2) ∪
-        (s.image fun i => i.1.1 ⊔ i.1.2)
+      (s.image fun i => i.val.1) ∪ (s.image fun i => i.val.2) ∪
+        (s.image fun i => i.val.1 ⊔ i.val.2)
     obtain ⟨ν, hνclose, hνadd⟩ := hlocal T
     let x : ApproxProduct f C := fun A =>
       if hA : A ∈ T then
@@ -195,16 +195,16 @@ theorem compact_reduction_from_local {α : Type*} [BooleanAlgebra α]
     refine ⟨x, ?_⟩
     simp only [Set.mem_iInter]
     intro i hi
-    have hA : i.1.1 ∈ T := by
+    have hA : i.val.1 ∈ T := by
       simp only [T, Finset.mem_union, Finset.mem_image]
       exact Or.inl (Or.inl ⟨i, hi, rfl⟩)
-    have hB : i.1.2 ∈ T := by
+    have hB : i.val.2 ∈ T := by
       simp only [T, Finset.mem_union, Finset.mem_image]
       exact Or.inl (Or.inr ⟨i, hi, rfl⟩)
-    have hU : i.1.1 ⊔ i.1.2 ∈ T := by
+    have hU : i.val.1 ⊔ i.val.2 ∈ T := by
       simp only [T, Finset.mem_union, Finset.mem_image]
       exact Or.inr ⟨i, hi, rfl⟩
-    have hadd := hνadd (i.1.1) hA (i.1.2) hB i.2 hU
+    have hadd := hνadd (i.val.1) hA (i.val.2) hB i.property hU
     simp [addCondition, x, hA, hB, hU, hadd]
   have : ∀ A : α, CompactSpace (ApproxCoord f C A) := fun A => by
     exact isCompact_iff_compactSpace.mp isCompact_Icc
@@ -223,7 +223,7 @@ theorem compact_reduction_from_local {α : Type*} [BooleanAlgebra α]
       have h := Set.mem_iInter.mp hx ⟨(A, B), hAB⟩
       simpa [addCondition, μ, add_comm] using h
   · intro A
-    have hxA := (x A).2
+    have hxA := (x A).property
     dsimp [ApproxCoord] at hxA
     rw [abs_sub_comm]
     exact abs_le.mpr ⟨by linarith [hxA.1], by linarith [hxA.2]⟩

@@ -93,38 +93,38 @@ theorem morreyNorm_one_sided_indicator_le_of_carrier_cells
   have hrepr := cylinderPowerIntegral_indicator_inter hPpos hS g
   unfold morreyNorm
   refine iSup_le fun z => iSup_le fun r => ?_
-  change morreyCell P τ (S.indicator g) z r.1 ≤ oneSidedMorreyBound P τ ρ₀ A B
-  by_cases hsmallr : r.1 ≤ ρ₀ / 2
-  · have hI : cylinderPowerIntegral P (S.indicator g) z r.1 ≤
+  change morreyCell P τ (S.indicator g) z r.val ≤ oneSidedMorreyBound P τ ρ₀ A B
+  by_cases hsmallr : r.val ≤ ρ₀ / 2
+  · have hI : cylinderPowerIntegral P (S.indicator g) z r.val ≤
         (A * ENNReal.ofReal ((2 : ℝ) ^ (5 * (1 - P / τ)))) *
-          ENNReal.ofReal (r.1 ^ (5 * (1 - P / τ))) := by
+          ENNReal.ofReal (r.val ^ (5 * (1 - P / τ))) := by
       rw [hrepr]
-      by_cases hmeet : (parabolicCylinder z.1 z.2 r.1 ∩ S).Nonempty
+      by_cases hmeet : (parabolicCylinder z.1 z.2 r.val ∩ S).Nonempty
       · obtain ⟨c, hcenter, hcover⟩ :=
           exists_one_sided_covering_cylinder_on_carrier hmeet
-        have hsub : parabolicCylinder z.1 z.2 r.1 ∩ S ⊆
-            parabolicCylinder c.1 c.2 (2 * r.1) := by
+        have hsub : parabolicCylinder z.1 z.2 r.val ∩ S ⊆
+            parabolicCylinder c.1 c.2 (2 * r.val) := by
           intro w hw
           exact hcover ⟨hw.1, hw.2.2.2⟩
         calc
-          _ ≤ cylinderPowerIntegral P g c (2 * r.1) := lintegral_mono_set hsub
-          _ ≤ A * ENNReal.ofReal ((2 * r.1) ^ (5 * (1 - P / τ))) :=
-            hsmall c hcenter _ (mul_pos (by norm_num) r.2)
+          _ ≤ cylinderPowerIntegral P g c (2 * r.val) := lintegral_mono_set hsub
+          _ ≤ A * ENNReal.ofReal ((2 * r.val) ^ (5 * (1 - P / τ))) :=
+            hsmall c hcenter _ (mul_pos (by norm_num) r.property)
               (by linarith only [hsmallr])
           _ = _ := by
-            rw [Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 2) r.2.le,
+            rw [Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 2) r.property.le,
               ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _), mul_assoc]
       · rw [Set.not_nonempty_iff_eq_empty.mp hmeet, Measure.restrict_empty,
           lintegral_zero_measure]
         exact bot_le
-    exact (cylinder_morrey_cell_le' hPpos r.2 hI).trans
+    exact (cylinder_morrey_cell_le' hPpos r.property hI).trans
       (le_add_right le_rfl)
-  · have hI : cylinderPowerIntegral P (S.indicator g) z r.1 ≤ B := by
+  · have hI : cylinderPowerIntegral P (S.indicator g) z r.val ≤ B := by
       rw [hrepr]
       exact (lintegral_mono_set inter_subset_right).trans hglobal
-    have hscale : (ENNReal.ofReal r.1) ^ (-(5 * (1 - P / τ) / P)) ≤
+    have hscale : (ENNReal.ofReal r.val) ^ (-(5 * (1 - P / τ) / P)) ≤
         ENNReal.ofReal ((ρ₀ / 2) ^ (-(5 * (1 - P / τ) / P))) := by
-      rw [ENNReal.ofReal_rpow_of_pos r.2]
+      rw [ENNReal.ofReal_rpow_of_pos r.property]
       exact ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow_of_nonpos
         (by positivity : 0 < ρ₀ / 2) (le_of_not_ge hsmallr)
         (neg_nonpos.mpr (div_nonneg hexponent hPpos.le)))

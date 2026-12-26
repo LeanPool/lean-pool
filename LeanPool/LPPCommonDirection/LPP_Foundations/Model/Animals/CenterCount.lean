@@ -51,8 +51,8 @@ def centerSequenceIncrements (r : ℕ) (u : centerSequenceFamily r) :
     let hstep := u.property.2 i
     let hx := abs_le.mp hstep.1
     let hy := abs_le.mp hstep.2
-    (⟨(u.1 i.succ).1 - (u.1 i.castSucc).1, hx.1, hx.2⟩,
-      ⟨(u.1 i.succ).2 - (u.1 i.castSucc).2, hy.1, hy.2⟩)
+    (⟨(u.val i.succ).1 - (u.val i.castSucc).1, hx.1, hx.2⟩,
+      ⟨(u.val i.succ).2 - (u.val i.castSucc).2, hy.1, hy.2⟩)
 
 /-- Equal increment records determine the center sequence, starting from its
 fixed initial value. -/
@@ -68,12 +68,12 @@ theorem centerSequenceIncrements_injective (r : ℕ) :
       have hcode := congrFun huv j
       dsimp [centerSequenceIncrements] at hcode
       have hx :
-          (u.1 j.succ).1 - (u.1 j.castSucc).1 =
-            (v.1 j.succ).1 - (v.1 j.castSucc).1 :=
+          (u.val j.succ).1 - (u.val j.castSucc).1 =
+            (v.val j.succ).1 - (v.val j.castSucc).1 :=
         congrArg Subtype.val (congrArg Prod.fst hcode)
       have hy :
-          (u.1 j.succ).2 - (u.1 j.castSucc).2 =
-            (v.1 j.succ).2 - (v.1 j.castSucc).2 :=
+          (u.val j.succ).2 - (u.val j.castSucc).2 =
+            (v.val j.succ).2 - (v.val j.castSucc).2 :=
         congrArg Subtype.val (congrArg Prod.snd hcode)
       apply Prod.ext
       · have hprev := congrArg Prod.fst ih

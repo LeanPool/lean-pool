@@ -58,7 +58,7 @@ omit [Fintype M] [MeasurableSpace M] [MeasurableSingletonClass M] in
 theorem origin_credit (a W : ℝ) (ha : 0 < a) (_hW : 0 ≤ W) (color : M → Bool)
     (r : Marked M × Fraction) :
     credit W (origin color r).1 a ≤ ENNReal.ofReal (2 + 4 * W / a) := by
-  have h : 0 ≤ (origin color r).1 := mul_nonneg (sub_nonneg.mpr r.2.2.2) r.1.2.2
+  have h : 0 ≤ (origin color r).1 := mul_nonneg (sub_nonneg.mpr r.2.property.2) r.1.2.val_nonneg
   unfold credit; split
   · apply ENNReal.ofReal_le_ofReal;
     exact

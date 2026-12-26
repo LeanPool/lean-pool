@@ -115,7 +115,7 @@ theorem smoothToSobolev_injective (s : ℝ) :
     have hdist := congrArg (besselRealization n (A.rank (L.frameIndex j)) s) hcoord
     rw [besselRealization_schwartzSobolevCoordinate,
       besselRealization_schwartzSobolevCoordinate] at hdist
-    apply (SchwartzMap.injective_toLp 2 volume)
+    apply (SchwartzMap.injective_toLp (p := 2) (by norm_num) volume)
     apply (LinearMap.ker_eq_bot.mp Lp.ker_toTemperedDistributionCLM_eq_bot)
     change ((L.localize j u).toLp 2 volume :
         𝓢'(EuclideanSpace ℝ (Fin n), EuclideanSpace ℂ (Fin (A.rank (L.frameIndex j))))) =
@@ -155,7 +155,7 @@ theorem smoothToSobolev_injective (s : ℝ) :
         ((A.chart (L.frameIndex j)).mem_source.mpr hframe)
         ((A.chart (L.frameIndex j)).mem_source.mpr hframe)
         (Prod.ext (by simp [hframe]) hfiber)
-      exact eq_of_heq (congr_arg_heq (fun z : TotalSpace Unit E ↦ z.2) htotal)
+      exact eq_of_heq (congr_arg_heq (fun z : TotalSpace Unit E ↦ z.snd) htotal)
     · simp [image_eq_zero_of_notMem_tsupport hx]
   -- The given finite partition reconstructs exactly the same original fiber values.
   have hsum : ∑ j, (L.cutoff j x : ℂ) = 1 := by exact_mod_cast L.sum_cutoff x
@@ -291,7 +291,7 @@ theorem isSupportedIn_localDistribution (s : ℝ) (j : Fin L.size)
     (PointwiseConvergenceCLM.evalCLM (RingHom.id ℂ) _ φ).comp
       ((besselRealization n (A.rank (L.frameIndex j)) s).comp (PiLp.proj 2 _ j))
   have heval : Continuous (fun w : L.SobolevSpace s ↦ L.localDistribution s j w φ) :=
-    T.continuous.comp continuous_subtype_val
+    T.continuous.comp continuous_subtypeVal
   refine (L.denseRange_smoothToSobolev s).induction_on u
     (isClosed_eq heval continuous_const)
     ?_

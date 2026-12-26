@@ -122,7 +122,7 @@ theorem stabilizerSum_conjTranspose {S : Subgroup (PauliGroup n)} [Fintype S] :
 theorem stabilizerSum_mul_self {S : Subgroup (PauliGroup n)} [Fintype S] :
     stabilizerSum S * stabilizerSum S = (Fintype.card S : ℂ) • stabilizerSum S := by
   nth_rewrite 1 [stabilizerSum_eq]
-  rw [Matrix.sum_mul, Finset.sum_congr rfl (fun (s : S) _ => toMat_mul_stabilizerSum s.2),
+  rw [Matrix.sum_mul, Finset.sum_congr rfl (fun (s : S) _ => toMat_mul_stabilizerSum s.property),
     Finset.sum_const, Finset.card_univ, Nat.cast_smul_eq_nsmul]
 
 /-! ### The code projector is a self-adjoint idempotent onto `C(S)` -/
@@ -168,7 +168,7 @@ theorem codeProjector_mulVec_self_iff {S : Subgroup (PauliGroup n)} [Fintype S]
   · intro hv
     have hQ : (stabilizerSum S).mulVec v = (Fintype.card S : ℂ) • v := by
       rw [stabilizerSum_eq, Matrix.sum_mulVec,
-        Finset.sum_congr rfl (fun (s : S) _ => hv (↑s) s.2),
+        Finset.sum_congr rfl (fun (s : S) _ => hv (↑s) s.property),
         Finset.sum_const, Finset.card_univ, Nat.cast_smul_eq_nsmul]
     rw [codeProjector, Matrix.smul_mulVec, hQ, smul_smul,
       inv_mul_cancel₀ (card_stabilizer_ne_zero S), one_smul]

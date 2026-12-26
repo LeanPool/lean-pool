@@ -111,7 +111,8 @@ theorem drivenCoreAction_supportedThrough (G : SimpleGraph (Option V)) (J U : �
     exact driveOnHalf_supportedThrough k β _ hx hs
   intro a ha
   change embedCore (coreHamiltonian G J U ψ + rootDriveCore β ψ) a = 0
-  simp only [map_add, lp.coeFn_add, Pi.add_apply, hHs a (by omega : k < total a), hD a ha, add_zero]
+  simp only [map_add, FunLike.coe_add, Pi.add_apply, hHs a (by omega : k < total a),
+    hD a ha, add_zero]
 
 /-- The capped finite-core action also raises the support ceiling by at most one. -/
 theorem cappedCoreAction_supportedThrough (G : SimpleGraph (Option V)) (J U : ℝ)
@@ -123,7 +124,7 @@ theorem cappedCoreAction_supportedThrough (G : SimpleGraph (Option V)) (J U : �
   rw [← cappedHamiltonian_embedCore]
   change supportedThrough (k + 1) (occupationHamiltonian G J U x + cappedDrive Q β (embedCore ψ))
   intro a ha
-  simp only [lp.coeFn_add, Pi.add_apply, hH a (by omega : k < total a), hD a ha, add_zero]
+  simp only [FunLike.coe_add, Pi.add_apply, hH a (by omega : k < total a), hD a ha, add_zero]
 
 theorem cappedCoreAction_eq_drivenCoreAction (G : SimpleGraph (Option V))
     (J U : ℝ) (hJ : 0 ≤ J) (hU : 0 < U) (Q k : ℕ) (hQ : k + 1 ≤ Q) (β : ℂ)

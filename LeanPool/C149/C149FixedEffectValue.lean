@@ -34,7 +34,7 @@ theorem fixedValue_eq_of_max (tau G0 G1 B0 B1 E : Matrix H H ℂ) (xi : ℝ)
     refine ⟨⟨E,⟨hE,hXE⟩,rfl⟩,?_⟩
     rintro y ⟨F,hF,rfl⟩
     exact hm F hF.1 hF.2
-  exact hg.isLUB.csSup_eq ⟨Y tau B0 B1 E,hg.1⟩
+  exact hg.isLUB.sSup_eq
 
 theorem exists_fixedValue_maximizer (tau G0 G1 B0 B1 : Matrix H H ℂ) (xi : ℝ)
     (htau : 0 ≤ tau) (hG0 : 0 ≤ G0) (hG1 : 0 ≤ G1) (hcomp : G0 * tau * G1 = 0) (hxi : 0 ≤ xi) :

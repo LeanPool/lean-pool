@@ -256,8 +256,8 @@ theorem exists_sorted_enum (T : Finset ℂ) (key : ℂ → ℝ) (hinj : Set.InjO
       rw [range_orderEmbOfFin]
       exact mem_coe.2 (mem_image_of_mem _ hp)
     obtain ⟨i, hi⟩ := hk
-    refine ⟨i, i.2, ?_⟩
-    simp only [i.2, ↓reduceDIte]
+    refine ⟨i, i.isLt, ?_⟩
+    simp only [i.isLt, ↓reduceDIte]
     exact hinj (hgT _) hp ((hgkey _).trans hi)
   · intro i j hij hj
     have hi : i < #T := hij.trans hj
@@ -388,6 +388,6 @@ theorem outer_eq_chains (A : Finset ℂ) (j : ℕ) :
   · rintro (h | ⟨a, i, hi, hxi⟩)
     · exact absurd h (notMem_empty p)
     · have hp := (hXmem _ _ p).2 ⟨i, hi, hxi⟩
-      exact ⟨(a : ℕ) / 6, Nat.div_lt_of_lt_mul a.2, (mem_filter.1 hp).1⟩
+      exact ⟨(a : ℕ) / 6, Nat.div_lt_of_lt_mul a.isLt, (mem_filter.1 hp).1⟩
 
 end RareDistances.ChainCover

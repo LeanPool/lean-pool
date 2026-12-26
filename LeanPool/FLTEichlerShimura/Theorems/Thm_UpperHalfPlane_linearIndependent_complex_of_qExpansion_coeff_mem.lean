@@ -191,7 +191,7 @@ private lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   field_simp
 
@@ -399,8 +399,8 @@ private theorem linearIndependent_pi_algebraMap_of_field {k K σ ι : Type*}
     have h1 := congrArg b.repr (key n)
     rw [map_sum, map_zero] at h1
     have h2 := congrFun (congrArg DFunLike.coe h1) α
-    simpa only [Finsupp.coe_finsetSum, Finset.sum_apply, map_smul, Finsupp.smul_apply,
-      smul_eq_mul, Finsupp.coe_zero, Pi.zero_apply] using h2
+    simpa only [FunLike.coe_sum, Finset.sum_apply, map_smul, smul_apply,
+      smul_eq_mul, FunLike.coe_zero, Pi.zero_apply] using h2
   have key3 : ∀ (α : β) (j : ι), j ∈ s → b.repr (c j) α = 0 := by
     intro α
     refine hv s (fun j ↦ b.repr (c j) α) ?_
@@ -549,16 +549,16 @@ private theorem linearIndependent_complex_of_kPole [NeZero N] (K : IntermediateF
     KPoleAt.pad (hKP j).1 (Finset.le_sup hj) (hKP j).2.choose_spec
   have hhol : ∀ (j : s), MDiff (f j) := fun j ↦ (hKP j).1
   have hper : ∀ (j : s), Periodic ((f j * ⇑CuspForm.discriminant ^ M) ∘ ofComplex) N :=
-    fun j ↦ (hKPM j j.2).1
+    fun j ↦ (hKPM j j.property).1
   have hbd : ∀ (j : s), IsBoundedAtImInfty (f j * ⇑CuspForm.discriminant ^ M) :=
-    fun j ↦ (hKPM j j.2).2.1
+    fun j ↦ (hKPM j j.property).2.1
   have hiff : ∀ (t : Finset s) (c' : s → ℂ),
       (∑ j ∈ t, c' j • f j = 0)
         ↔ ∀ n, ∑ j ∈ t, c' j * (qExpansion N (f j * ⇑CuspForm.discriminant ^ M)).coeff n = 0 :=
     fun t c' ↦ finsetSum_smul_eq_zero_iff_qCoeff t c' M (fun j _ ↦ hhol j)
       (fun j _ ↦ hper j) (fun j _ ↦ hbd j)
   set vK : s → ℕ → ↥K := fun j n ↦
-    ⟨(qExpansion N (f j * ⇑CuspForm.discriminant ^ M)).coeff n, (hKPM j j.2).2.2 n⟩ with hvK_def
+    ⟨(qExpansion N (f j * ⇑CuspForm.discriminant ^ M)).coeff n, (hKPM j j.property).2.2 n⟩ with hvK_def
   have halg : ∀ x : ↥K, (x : ℂ) = algebraMap ↥K ℂ x := fun _ ↦ rfl
   have hvKcoe : ∀ (j : s) n, algebraMap ↥K ℂ (vK j n)
       = (qExpansion N (f j * ⇑CuspForm.discriminant ^ M)).coeff n := fun _ _ ↦ rfl
@@ -588,12 +588,12 @@ private theorem linearIndependent_complex_of_kPole [NeZero N] (K : IntermediateF
     have := (hiff Finset.univ (fun j' ↦ c j')).mp ?_ n
     · exact this
     · rw [Finset.sum_coe_sort s (fun j' ↦ c j' • f j')]; exact hc
-  have hsum0 : ∑ j' ∈ (Finset.univ : Finset s), (fun j'' : s ↦ c j''.1) j'
+  have hsum0 : ∑ j' ∈ (Finset.univ : Finset s), (fun j'' : s ↦ c j''.val) j'
       • (fun n ↦ (algebraMap ↥K ℂ) (vK j' n)) = 0 := by
     funext n
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, hvKcoe]
     exact hcoeff' n
-  exact linearIndependent_iff'.mp hvCli Finset.univ (fun j'' ↦ c j''.1) hsum0 ⟨i, hi⟩
+  exact linearIndependent_iff'.mp hvCli Finset.univ (fun j'' ↦ c j''.val) hsum0 ⟨i, hi⟩
     (Finset.mem_univ _)
 
 end BEightStageTwo

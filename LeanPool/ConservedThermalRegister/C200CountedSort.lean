@@ -56,8 +56,8 @@ def sortMeter (le : α → α → Bool) (xs : List α) : List α × ℕ :=
   | [x] => ([x], 0)
   | a :: b :: l =>
     let lr := List.MergeSort.Internal.splitInTwo ⟨a :: b :: l, rfl⟩
-    have _leftLength : lr.1.val.length = (l.length + 3) / 2 := lr.1.2
-    have _rightLength : lr.2.val.length = (l.length + 2) / 2 := lr.2.2
+    have _leftLength : lr.1.val.length = (l.length + 3) / 2 := lr.1.property
+    have _rightLength : lr.2.val.length = (l.length + 2) / 2 := lr.2.property
     let s := sortMeter le lr.1
     let t := sortMeter le lr.2
     let v := mergeMeter le s.1 t.1
@@ -75,8 +75,8 @@ theorem sortMeter_spec (le : α → α → Bool) (xs : List α) :
   |
   a :: b :: xs =>
     let lr := List.MergeSort.Internal.splitInTwo ⟨a :: b :: xs, rfl⟩
-    have hl : lr.1.val.length = ((xs.length + 2) + 1) / 2 := lr.1.2
-    have hr : lr.2.val.length = (xs.length + 2) / 2 := lr.2.2
+    have hl : lr.1.val.length = ((xs.length + 2) + 1) / 2 := lr.1.property
+    have hr : lr.2.val.length = (xs.length + 2) / 2 := lr.2.property
     have ln : lr.1.val.length + lr.2.val.length = (a :: b :: xs).length := by simp; omega
     have lp : 0 < lr.1.val.length := by omega
     have rp : 0 < lr.2.val.length := by omega

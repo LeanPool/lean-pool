@@ -49,11 +49,11 @@ lemma Matrix.mem_center_iff (R : Type*) [Ring R] (n : ℕ) (M) :
 base ring. -/
 def Matrix.centerEquivBase (n : ℕ) (hn : 0 < n) (R : Type*) [Ring R] :
     Subring.center (M[Fin n, R]) ≃+* (Subring.center R) where
-  toFun A := ⟨(A.1 ⟨0, by omega⟩ ⟨0, by omega⟩), by
-    obtain ⟨a, ha⟩ := (Matrix.mem_center_iff R n A.1).1 A.2
+  toFun A := ⟨(A.val ⟨0, by omega⟩ ⟨0, by omega⟩), by
+    obtain ⟨a, ha⟩ := (Matrix.mem_center_iff R n A.val).1 A.property
     rw [ha, Matrix.smul_apply, one_apply_eq]
     change (a : R) * (1 : R) ∈ Subring.center R
-    exact Subring.mul_mem _ a.2 (Subring.one_mem _)⟩
+    exact Subring.mul_mem _ a.property (Subring.one_mem _)⟩
   invFun a := ⟨a • 1, Subring.mem_center_iff.2 fun A ↦ Matrix.ext <| by simp⟩
   left_inv := by
     if hn : n = 0
@@ -84,11 +84,10 @@ variable (R A : Type u) [CommSemiring R] [Ring A] [Algebra R A]
 
 /-- The center of a nonempty matrix algebra is algebra-equivalent to the center of the algebra. -/
 def Matrix.centerAlgEquiv (n : ℕ) (hn : 0 < n) :
-    Subalgebra.center R M[Fin n, A] ≃ₐ[R] Subalgebra.center R A := {
-  __ := Matrix.centerEquivBase n hn A
-  commutes' := by
-    intro r
+    Subalgebra.center R M[Fin n, A] ≃ₐ[R] Subalgebra.center R A :=
+  AlgEquiv.ofCommutes (Matrix.centerEquivBase n hn A) fun r ↦ by
     apply Subtype.ext
-    simp [Matrix.centerEquivBase, Matrix.algebraMap_matrix_apply] }
+    change (algebraMap R (Matrix (Fin n) (Fin n) A) r) ⟨0, hn⟩ ⟨0, hn⟩ = algebraMap R A r
+    simp [Matrix.algebraMap_matrix_apply]
 
 end AlgEquiv

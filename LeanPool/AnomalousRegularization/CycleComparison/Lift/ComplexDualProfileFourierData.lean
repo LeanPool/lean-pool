@@ -488,12 +488,12 @@ theorem parameterizedProfileResponse_reserve (p : ℕ)
   refine ⟨?_, ?_, ?_⟩
   · intro z
     change ContDiff ℝ (p : ℕ∞)
-      (fun X => ∑' m : ℤ, fourier m (z : AddCircle (1 : ℝ)) * F m X)
+      (fun X => ∑' m : ℤ, AddCircle.fourier m (z : AddCircle (1 : ℝ)) * F m X)
     refine contDiff_tsum (fun m => unit_complex_mul_contDiff p _ (hmode m) _)
       (fun q hq => hsum q (by exact_mod_cast hq)) ?_
     intro q m X hq
     exact (norm_iteratedFDeriv_unit_complex_mul_le p q (by exact_mod_cast hq)
-      _ (hmode m) _ (by simp only [fourier_apply, Circle.norm_coe]) X).trans
+      _ (hmode m) _ (by simp only [AddCircle.fourier_apply, Circle.norm_coe]) X).trans
       (hbound q (by exact_mod_cast hq) m X)
   · intro q hq
     exact fourier_parameter_jet_continuous p q hq F hmode V hsum hbound
@@ -831,15 +831,15 @@ theorem setting_ambient_first_cross_test_measurable
       (liftApply n c (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ)
         (Set.projIcc a b P.window t)) X z v)) := by
   have hproj : Measurable (fun t : ℝ => (Set.projIcc a b P.window t : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   have hm := cellB1_parameter_measurable Q.η (fun t : ℝ => (Set.projIcc a b P.window t : ℝ)) Q.G Q.v
     (fun t => liftApply n c (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ)
       (Set.projIcc a b P.window t)) (data.raw_test_measurable A u ξ)
-    (fun t => (data.raw_test_box A u ξ _ ((Set.projIcc a b P.window t).2)).mono hp hq)
+    (fun t => (data.raw_test_box A u ξ _ ((Set.projIcc a b P.window t).property)).mono hp hq)
     (fun Y i j => (P.G_meas Y i j).comp hproj)
     (by
       intro t i j
-      exact (P.G_smooth _ (Set.projIcc a b P.window t).2 i j).of_le
+      exact (P.G_smooth _ (Set.projIcc a b P.window t).property i j).of_le
         (by exact_mod_cast hqs))
     (fun y k => ((continuous_apply k).measurable.comp (P.v_meas y)).comp
       hproj) X z
@@ -857,15 +857,16 @@ theorem setting_ambient_second_cross_test_measurable
       (liftApply n c (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ)
         (Set.projIcc a b P.window t)) X z v)) := by
   have hproj : Measurable (fun t : ℝ => (Set.projIcc a b P.window t : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   have hm := cellB2_parameter_measurable Q.η (fun t : ℝ => (Set.projIcc a b P.window t : ℝ)) Q.G
     (fun t => liftApply n c (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ)
       (Set.projIcc a b P.window t)) (data.raw_test_measurable A u ξ)
-    (fun t => (data.raw_test_box A u ξ _ ((Set.projIcc a b P.window t).2)).mono hp (Nat.zero_le q))
+    (fun t => (data.raw_test_box A u ξ _ ((Set.projIcc a b P.window t).property)).mono hp
+      (Nat.zero_le q))
     (fun Y i j => (P.G_meas Y i j).comp hproj)
     (by
       intro t i j
-      exact (P.G_smooth _ (Set.projIcc a b P.window t).2 i j).of_le
+      exact (P.G_smooth _ (Set.projIcc a b P.window t).property i j).of_le
         (by exact_mod_cast hqs)) X z
   exact l.continuous.measurable.comp
     (((continuous_apply v).measurable.comp hm).const_smul _)

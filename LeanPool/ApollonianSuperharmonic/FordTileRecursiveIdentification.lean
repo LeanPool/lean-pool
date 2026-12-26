@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Init
 
+import LeanPool.ApollonianSuperharmonic.P5130T5ParentArithmetic
+
 public import LeanPool.ApollonianSuperharmonic.BandPrototileTranslation
 public import LeanPool.ApollonianSuperharmonic.BandSubtileOccurrence
 public import LeanPool.ApollonianSuperharmonic.FordCoordinateConfiguration
@@ -89,14 +91,7 @@ theorem FordTileRecursiveIdentification (P : FordFareyParameter) :
       · intro hgt
         omega
     have hgt : 1 < P.q := by have := P.q_pos; omega
-    have q1pos : 0 < P.q₁ := by
-      by_contra h
-      have hz : P.q₁ = 0 := by omega
-      have hd := P.det₁
-      simp [hz] at hd
-      have hdv : (P.q : Int) ∣ 1 := ⟨P.p₁, by simpa [mul_comm] using hd.symm⟩
-      have hqone : (P.q : Int) = 1 := Int.eq_one_of_dvd_one (by omega) hdv
-      omega
+    have q1pos := (P5130T5ParentArithmetic P hgt).1
     have q2lt : P.q₂ < P.q := by have := P.sum_q; omega
     have cross : P.p₁ * (P.q₂ : Int) - (P.q₁ : Int) * P.p₂ = 1 := by
       have h1 : P.p₁ * ((P.q₁ + P.q₂ : Nat) : Int) -

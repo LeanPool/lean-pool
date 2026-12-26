@@ -34,19 +34,19 @@ def vertexWedgeAssocVertexEquiv
       (vertexWedge G (vertexWedge H K z t) x (Sum.inl y)).V where
   toFun
     | Sum.inl (Sum.inl a) => Sum.inl a
-    | Sum.inl (Sum.inr b) => Sum.inr ⟨Sum.inl b.1, by
+    | Sum.inl (Sum.inr b) => Sum.inr ⟨Sum.inl b.val, by
         intro h
-        exact b.2 (Sum.inl.inj h)⟩
-    | Sum.inr c => Sum.inr ⟨Sum.inr ⟨c.1, c.2⟩, by simp⟩
+        exact b.property (Sum.inl.inj h)⟩
+    | Sum.inr c => Sum.inr ⟨Sum.inr ⟨c.val, c.property⟩, by simp⟩
   invFun
     | Sum.inl a => Sum.inl (Sum.inl a)
     | Sum.inr b =>
-        match hb : b.1 with
+        match hb : b.val with
         | Sum.inl q => Sum.inl (Sum.inr ⟨q, by
             intro h
-            apply b.2
+            apply b.property
             exact hb.trans (congrArg Sum.inl h)⟩)
-        | Sum.inr q => Sum.inr ⟨q.1, q.2⟩
+        | Sum.inr q => Sum.inr ⟨q.val, q.property⟩
   left_inv := by
     rintro (a | c)
     · rcases a with a | b
@@ -70,24 +70,24 @@ def vertexWedgeAssocMiddleVertex
     (H : CFGraph.{v}) (K : CFGraph.{w}) (y z : H.V) (t : K.V)
     (b : { b : H.V // b ≠ y }) :
     { q : (vertexWedge H K z t).V // q ≠ Sum.inl y } :=
-  ⟨Sum.inl b.1, fun h => b.2 (Sum.inl.inj h)⟩
+  ⟨Sum.inl b.val, fun h => b.property (Sum.inl.inj h)⟩
 /-- The unglued last-factor vertex viewed in the right-associated outer
 wedge's unmarked right subtype. -/
 def vertexWedgeAssocLastVertex
     (H : CFGraph.{v}) (K : CFGraph.{w}) (y z : H.V) (t : K.V)
     (c : { c : K.V // c ≠ t }) :
     { q : (vertexWedge H K z t).V // q ≠ Sum.inl y } :=
-  ⟨Sum.inr ⟨c.1, c.2⟩, by simp⟩
+  ⟨Sum.inr ⟨c.val, c.property⟩, by simp⟩
 
 @[simp] theorem vertexWedgeAssocMiddleVertex_val
     (H : CFGraph.{v}) (K : CFGraph.{w}) (y z : H.V) (t : K.V)
     (b : { b : H.V // b ≠ y }) :
-    (vertexWedgeAssocMiddleVertex H K y z t b).1 = Sum.inl b.1 := rfl
+    (vertexWedgeAssocMiddleVertex H K y z t b).val = Sum.inl b.val := rfl
 
 @[simp] theorem vertexWedgeAssocLastVertex_val
     (H : CFGraph.{v}) (K : CFGraph.{w}) (y z : H.V) (t : K.V)
     (c : { c : K.V // c ≠ t }) :
-    (vertexWedgeAssocLastVertex H K y z t c).1 = Sum.inr c := rfl
+    (vertexWedgeAssocLastVertex H K y z t c).val = Sum.inr c := rfl
 
 @[simp] theorem vertexWedgeAssocVertexEquiv_apply_middle
     (G : CFGraph.{u}) (H : CFGraph.{v}) (K : CFGraph.{w})
@@ -108,7 +108,7 @@ def vertexWedgeAssocLastVertex
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (b : { b : H.V // b ≠ y }) (a : G.V) :
     numEdges (vertexWedge G H x y) (Sum.inr b) (Sum.inl a) =
-      if a = x then numEdges H y b.1 else 0 := by
+      if a = x then numEdges H y b.val else 0 := by
   rw [num_edges_symmetric]
   exact num_edges_vertexWedge_left_right G H x y a b
 
@@ -122,10 +122,10 @@ def vertexWedgeAssocLastVertex
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (q : { q : H.V // q ≠ y }) (b : H.V) :
     (Sum.inr q : (vertexWedge G H x y).V) = wedgeRightVertex G H x y b ↔
-      q.1 = b := by
+      q.val = b := by
   by_cases hb : b = y
   · subst b
-    simp [q.2]
+    simp [q.property]
   · rw [wedgeRightVertex_unmarked G H x y b hb]
     simp [Subtype.ext_iff]
 /-- Vertex-wedge associativity as an isomorphism of chip-firing graphs.
@@ -209,13 +209,13 @@ def vertexWedgeAssoc
             vertexWedgeAssocVertexEquiv_apply_last]
           simp only [hRightTarget, hCrossSource]
           rw [vertexWedgeAssocMiddleVertex_val, vertexWedgeAssocLastVertex_val]
-          rw [hCrossSecond q.1 d]
+          rw [hCrossSecond q.val d]
           by_cases hzy : z = y
           · subst z
             rw [wedgeRightVertex_marked G H x y]
-            simp [q.2]
+            simp [q.property]
           · rw [wedgeRightVertex_unmarked G H x y z hzy]
-            by_cases hqz : q.1 = z
+            by_cases hqz : q.val = z
             · have hsum : (Sum.inr q : (vertexWedge G H x y).V) =
                   Sum.inr ⟨z, hzy⟩ := congrArg Sum.inr (Subtype.ext hqz)
               simp [hqz, hsum]
@@ -250,13 +250,13 @@ def vertexWedgeAssoc
             vertexWedgeAssocVertexEquiv_apply_middle]
           simp only [hRightTarget, hReverseSource]
           rw [vertexWedgeAssocLastVertex_val, vertexWedgeAssocMiddleVertex_val]
-          rw [num_edges_vertexWedge_right_left H K z t c r.1]
+          rw [num_edges_vertexWedge_right_left H K z t c r.val]
           by_cases hzy : z = y
           · subst z
             rw [wedgeRightVertex_marked G H x y]
-            simp [r.2]
+            simp [r.property]
           · rw [wedgeRightVertex_unmarked G H x y z hzy]
-            by_cases hrz : r.1 = z
+            by_cases hrz : r.val = z
             · have hsum : (Sum.inr r : (vertexWedge G H x y).V) =
                   Sum.inr ⟨z, hzy⟩ := congrArg Sum.inr (Subtype.ext hrz)
               simp [hrz, hsum]

@@ -64,8 +64,8 @@ theorem pieceCost_telescope
     (μ : PlaneNorm) (_hμ : IsShapeNorm P μ)
     (f : FlatFace μ) (g : RoadGeometry f) (n : ℕ+) (π : RoadPair P g n) (φ : ℝ) (k j₀ : ℤ) (q : ℕ)
     (hq : 1 ≤ q) (x : World π.U (Bool × ℤ)) (a a' : ℕ → ℤ)
-    (γ : ∀ ν : ℕ, grid.Walk ((copyWalk π (gridRoad g n φ (true, j₀ + (ν : ℤ))) x).1.1 (a ν))
-      ((copyWalk π (gridRoad g n φ (true, j₀ + (ν : ℤ) + 1)) x).1.1 (a' ν)))
+    (γ : ∀ ν : ℕ, grid.Walk ((copyWalk π (gridRoad g n φ (true, j₀ + (ν : ℤ))) x).val.1 (a ν))
+      ((copyWalk π (gridRoad g n φ (true, j₀ + (ν : ℤ) + 1)) x).val.1 (a' ν)))
     (hjoin : ∀ ν, ν + 1 < q → a (ν + 1) = a' ν) :
     (∑ ν ∈ Finset.range q, linkCost π φ (j₀ + (ν : ℤ)) k x (a ν) (a' ν) (γ ν) =
       correctedCost π (gridRoad g n φ (true, j₀)) x (wallCenter π φ j₀ k x) (a 0 : ℝ) +

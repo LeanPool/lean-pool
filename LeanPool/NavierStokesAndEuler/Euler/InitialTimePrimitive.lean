@@ -81,7 +81,7 @@ theorem initialRealPrimitive_norm_le (T : ℝ) (u : TimeLp T E) (t : ℝ)
 (initialRealPrimitive_continuous T u).comp continuous_subtype_val⟩`. -/
 def initialPath (T : ℝ) (u : TimeLp T E) : C(Icc (0 : ℝ) T, E) :=
   ⟨fun t => initialRealPrimitive T u t,
-    (initialRealPrimitive_continuous T u).comp continuous_subtype_val⟩
+    (initialRealPrimitive_continuous T u).comp continuous_subtypeVal⟩
 
 theorem initialPath_add (T : ℝ) (hT : 0 ≤ T) (u v : TimeLp T E) :
     initialPath T (u + v) = initialPath T u + initialPath T v := by
@@ -90,7 +90,7 @@ theorem initialPath_add (T : ℝ) (hT : 0 ≤ T) (u v : TimeLp T E) :
     (primitivePath T u t - primitivePath T u ⟨0, le_rfl, hT⟩) +
       (primitivePath T v t - primitivePath T v ⟨0, le_rfl, hT⟩)
   rw [primitivePath_add]
-  simp only [ContinuousMap.add_apply]
+  simp only [add_apply]
   abel
 
 theorem initialPath_smul (T : ℝ) (hT : 0 ≤ T) (a : ℝ) (u : TimeLp T E) :
@@ -99,7 +99,7 @@ theorem initialPath_smul (T : ℝ) (hT : 0 ≤ T) (a : ℝ) (u : TimeLp T E) :
   change primitivePath T (a • u) t - primitivePath T (a • u) ⟨0, le_rfl, hT⟩ =
     a • (primitivePath T u t - primitivePath T u ⟨0, le_rfl, hT⟩)
   rw [primitivePath_smul]
-  simp only [ContinuousMap.smul_apply, smul_sub]
+  simp only [smul_apply, smul_sub]
 
 theorem initialPath_norm_le (T : ℝ) (_hT : 0 ≤ T) (u : TimeLp T E) :
     ‖initialPath T u‖ ≤ Real.sqrt T * ‖u‖ := by

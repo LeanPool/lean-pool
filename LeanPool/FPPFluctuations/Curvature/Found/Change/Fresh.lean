@@ -100,15 +100,15 @@ private theorem found_measurable_freshIndex (k : ℕ) [NeZero k] :
     Measurable (freshIndex k) := by
   let truncate (n : ℕ) : Fin k := ⟨min n (k - 1), by have := NeZero.pos k; omega⟩
   exact (measurable_of_countable truncate).comp
-    ((measurable_subtype_coe.mul_const (k : ℝ)).nat_floor)
+    ((measurable_subtypeVal.mul_const (k : ℝ)).nat_floor)
 
 private theorem found_freshIndex_eq_iff (k : ℕ) [NeZero k] (j : Fin k)
     (s : unitInterval) (hs : s ≠ 1) :
     freshIndex k s = j ↔ (j : ℝ) / k ≤ (s : ℝ) ∧ (s : ℝ) < ((j : ℝ) + 1) / k := by
   have hk : (0 : ℝ) < k := by exact_mod_cast NeZero.pos k
   have hs' : (s : ℝ) < 1 :=
-    lt_of_le_of_ne s.2.2 (fun h => hs (Subtype.ext h))
-  have hs0 : 0 ≤ (s : ℝ) * k := mul_nonneg s.2.1 hk.le
+    lt_of_le_of_ne s.property.2 (fun h => hs (Subtype.ext h))
+  have hs0 : 0 ≤ (s : ℝ) * k := mul_nonneg s.property.1 hk.le
   have hfloor : ⌊(s : ℝ) * k⌋₊ < k :=
     (Nat.floor_lt hs0).2 (by simpa only [one_mul] using mul_lt_mul_of_pos_right hs' hk)
   rw [← Fin.val_inj]

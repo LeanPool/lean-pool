@@ -217,7 +217,7 @@ theorem mem_resolventSet_of_im_ne_zero {A : E →ₗ.[ℂ] E} (hA : IsSelfAdjoin
     rw [inv_mul_eq_div, le_div_iff₀ habs, mul_comm]
     exact h
   refine mem_resolventSet_iff.mpr
-    ⟨Rlin.mkContinuous (|z.im|⁻¹) hbound, fun φ => (e.symm φ).2, fun φ => ?_, fun ψ => ?_⟩
+    ⟨Rlin.mkContinuous (|z.im|⁻¹) hbound, fun φ => (e.symm φ).property, fun φ => ?_, fun ψ => ?_⟩
   · -- right inverse: `(z • I - A) (R φ) = φ`, which is `sm (e.symm φ) = φ`
     have h := hesymm φ
     rw [hsmapp] at h

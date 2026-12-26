@@ -43,8 +43,8 @@ structure P4458T1BoundaryPlacement
   /-- The literal joining tile shared by the two boundary sides. -/
   join : ProtoTile
   cells : join.cells = (D.tiles F.slot false).cells
-  odometer : TileOdometer C.1.1 join (D.functions F.slot false)
-  ancestor : AncestorOdometer C.1.1 F.outer.1.1
+  odometer : TileOdometer C.val.val join (D.functions F.slot false)
+  ancestor : AncestorOdometer C.val.val F.outer.val.val
     join F.tile (D.functions F.slot false) F.odometer
   occurrence : BandSubtileOccurrence F.q F.tile F.slot false join
   /-- The direct or recursive side from the initial endpoint to the joining tile. -/

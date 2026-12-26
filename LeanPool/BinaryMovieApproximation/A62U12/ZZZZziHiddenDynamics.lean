@@ -24,7 +24,7 @@ theorem eval_joint_meas [Finite S] : Measurable (fun z : ℝ × RegularPath S =>
   classical
   apply measurable_to_countable'; intro y
   have germ (f : RegularPath S) (a : ℝ) : rightGerm f.val a (f.val a) := by
-    obtain ⟨b, ab, h⟩ := (f.2 a).1
+    obtain ⟨b, ab, h⟩ := (f.property a).1
     obtain ⟨q, aq, qb⟩ := exists_rat_btwn ab
     exact ⟨q, aq, fun r ar rq => h r ar.le (lt_trans (by exact_mod_cast rq) qb)⟩
   have e :
@@ -40,7 +40,7 @@ theorem eval_joint_meas [Finite S] : Measurable (fun z : ℝ × RegularPath S =>
   apply (ltq b).and; apply Measurable.forall; intro q
   have ev : Measurable (fun z : ℝ × RegularPath S => z.2.val (q : ℝ)) :=
     ((measurable_pi_apply (X := fun _ : ℝ => S) (q : ℝ)).comp
-          (measurable_subtype_coe (p := stepRegular))).comp
+          (measurable_subtypeVal (p := stepRegular))).comp
       measurable_snd
   exact (ltq q).imp (measurable_const.imp (ev.eq_const y))
 omit [Fintype S] in
@@ -71,7 +71,7 @@ theorem cadlag_markov_past (nm : (∑ x,
     B).measurableSet
   have e2 (x : Site A) : MeasurableSet {f :
     ℝ→Site A | f a=x} := measurableSet_eq_fun (measurable_pi_apply a) measurable_const
-  rw [Measure.map_apply (μ:=P) measurable_subtype_coe (m.inter e1)] at h
-  simp_rw [fun x => Measure.map_apply (μ:=P) measurable_subtype_coe (m.inter (e2 x))] at h
+  rw [Measure.map_apply (μ:=P) measurable_subtypeVal (m.inter e1)] at h
+  simp_rw [fun x => Measure.map_apply (μ:=P) measurable_subtypeVal (m.inter (e2 x))] at h
   exact h
 end A62U12.Path

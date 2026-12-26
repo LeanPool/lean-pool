@@ -42,7 +42,7 @@ def RelaxedContractionBound (C : X → X) : Prop :=
 /-- Recovery sequences at transformed concrete tests imply the relaxed contraction bound. -/
 theorem relaxedContractionBound_of_recovery_sequences {C : X → X}
     (h : ∀ f : P.Test, ∃ approximation : P.ApproximatingSequence (C (P.toAmbient f)),
-      Tendsto (fun n ↦ (P.energy (approximation.1 n) : ENNReal)) atTop
+      Tendsto (fun n ↦ (P.energy (approximation.val n) : ENNReal)) atTop
         (𝓝 (P.energy f : ENNReal))) :
     P.RelaxedContractionBound C := by
   intro f

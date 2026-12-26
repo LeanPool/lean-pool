@@ -214,13 +214,13 @@ theorem trace_rpow_mul_rpow_mul_le {A Δ : Matrix n n ℝ} (hA : A.PosDef) (hΔ 
   have hUU : U * Uᵀ = 1 := by
     have h :=
       Unitary.mul_star_self_of_mem (U := U) (by
-        exact u.2)
+        exact u.property)
     rw [hstar] at h
     exact h
   have hUtU : Uᵀ * U = 1 := by
     have h :=
       Unitary.star_mul_self_of_mem (U := U) (by
-        exact u.2)
+        exact u.property)
     rw [hstar] at h
     exact h
   have hB : B.IsSymm := by

@@ -41,9 +41,9 @@ noncomputable def integerLatticeAddEquiv :
     funext i
     exact_mod_cast congrFun h' i
   · intro x
-    have hx' : ∀ i, ∃ n : ℤ, x.1 i = (n : ℝ) := by
+    have hx' : ∀ i, ∃ n : ℤ, x.val i = (n : ℝ) := by
       have hmem := (Pi.basisFun ℝ (Fin 3)).mem_span_iff_repr_mem ℤ (x : Fin 3 → ℝ)
-        |>.mp x.2
+        |>.mp x.property
       simp only [algebraMap_int_eq, Int.coe_castRingHom, Pi.basisFun_repr, mem_range] at hmem
       intro i
       rcases hmem i with ⟨n, hn⟩
@@ -56,7 +56,7 @@ noncomputable def integerLatticeAddEquiv :
     exact (hk i).symm
 
 theorem integerLatticeAddEquiv_apply (k : Fin 3 → ℤ) (i : Fin 3) :
-    (integerLatticeAddEquiv k).1 i = (k i : ℝ) := by
+    (integerLatticeAddEquiv k).val i = (k i : ℝ) := by
   rfl
 
 noncomputable instance integerLatticeCountable :

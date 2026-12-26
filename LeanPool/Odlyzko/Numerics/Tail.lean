@@ -58,7 +58,7 @@ theorem one_div_sinh_le_sixty_four_thirty_one_exp {x : ℝ} (hx : 2 ≤ x) :
     have hpow : Real.exp (-2) = Real.exp (-1) ^ 2 := by
       calc
         Real.exp (-2) = Real.exp ((2 : ℕ) * (-1 : ℝ)) := by norm_num
-        _ = Real.exp (-1) ^ 2 := Real.exp_nat_mul (-1) 2
+        _ = Real.exp (-1) ^ 2 := Real.exp_natCast_mul (-1) 2
     rw [hpow] at hmono
     have he := Real.exp_neg_one_lt_d9
     have he0 := Real.exp_pos (-1)
@@ -83,7 +83,7 @@ theorem one_div_sinh_le_exp_tail_four {x : ℝ} (hx : 4 ≤ x) :
     have hpow : Real.exp (-4) = Real.exp (-1) ^ 4 := by
       calc
         Real.exp (-4) = Real.exp ((4 : ℕ) * (-1 : ℝ)) := by norm_num
-        _ = Real.exp (-1) ^ 4 := Real.exp_nat_mul (-1) 4
+        _ = Real.exp (-1) ^ 4 := Real.exp_natCast_mul (-1) 4
     rw [hpow] at hmono
     have he := Real.exp_neg_one_lt_half
     nlinarith [sq_nonneg (Real.exp (-1)), mul_self_lt_mul_self (by positivity) he]

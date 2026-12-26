@@ -46,9 +46,9 @@ theorem pointwiseJetSupOn_inactiveTimeZero_le (W S : Set ℝ) (active : ℝ → 
         ((fun Y z => if active t then f t Y z else 0) Y') z) =
         (fun _ : Vec 2 => (0 : ContinuousMultilinearMap ℝ (fun _ : Fin q => Vec 2) (Vec 2))) := by
       funext Y'
-      simp only [ht, ite_false, iteratedFDeriv_fun_zero, Pi.zero_apply]
+      simp only [ht, ite_false, iteratedFDeriv_fun_zero]
     rw [hz]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply]
+    simp only [iteratedFDeriv_fun_zero]
     rw [eNorm_eq_nnNorm, nnNorm_zero, ENNReal.coe_zero]
     exact zero_le
 
@@ -673,14 +673,14 @@ variable {ι : Type*}
 
 theorem admissibleDerivativeWord_card_le (K : ι → ℕ) (D : ℕ) (i u : ι)
     (d : admissibleOrders K D i u) :
-    Fintype.card (DerivativeWord2 (d.1 - 1)) ≤ 2 ^ D := by
-  have hd : d.1 ≤ D := (Finset.mem_Icc.mp (Finset.mem_filter.mp d.property).1).2
+    Fintype.card (DerivativeWord2 (d.val - 1)) ≤ 2 ^ D := by
+  have hd : d.val ≤ D := (Finset.mem_Icc.mp (Finset.mem_filter.mp d.property).1).2
   simp only [DerivativeWord2, DerivativeWord, Fintype.card_fun, Fintype.card_fin]
-  exact Nat.pow_le_pow_right (by decide : 1 ≤ 2) ((Nat.sub_le d.1 1).trans hd)
+  exact Nat.pow_le_pow_right (by decide : 1 ≤ 2) ((Nat.sub_le d.val 1).trans hd)
 
 theorem admissibleDerivativeWord_sqrt_card_le (K : ι → ℕ) (D : ℕ) (i u : ι)
     (d : admissibleOrders K D i u) :
-    Real.sqrt (Fintype.card (DerivativeWord2 (d.1 - 1)) : ℝ) ≤ Real.sqrt ((2 : ℝ) ^ D) := by
+    Real.sqrt (Fintype.card (DerivativeWord2 (d.val - 1)) : ℝ) ≤ Real.sqrt ((2 : ℝ) ^ D) := by
   apply Real.sqrt_le_sqrt
   exact_mod_cast admissibleDerivativeWord_card_le K D i u d
 

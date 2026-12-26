@@ -67,7 +67,7 @@ theorem stabilizer_eq_bot_of_comm (hf : Faithful G Ω) {N : Subgroup G} [IsPretr
   intro a
   obtain ⟨m, rfl⟩ := exists_smul_eq N x a
   change (n : G) • (m : G) • x = (m : G) • x
-  rw [← mul_smul, hc n n.2 m m.2, mul_smul]
+  rw [← mul_smul, hc n n.property m m.property, mul_smul]
   exact congrArg _ hn
 
 /-- A regular action: `|N| = |Ω|`. -/
@@ -103,7 +103,7 @@ theorem conj_injective (hf : Faithful G Ω) {N : Subgroup G} [IsPretransitive N 
   have hk1 : k = 1 := hf k fun a => by
     obtain ⟨n, rfl⟩ := exists_smul_eq N x a
     change k • (n : G) • x = (n : G) • x
-    rw [← mul_smul, hk n n.2, mul_smul, hkx]
+    rw [← mul_smul, hk n n.property, mul_smul, hkx]
   rw [← mul_inv_cancel_left g' g]
   change g' * k = g'
   rw [hk1, mul_one]
@@ -130,7 +130,7 @@ theorem card_le_of_comm [Finite G] [Finite Ω] [IsPreprimitive G Ω] (hf : Faith
   have hF : Function.Injective F := by
     intro g g' he
     apply Subtype.ext
-    apply conj_injective hf x hl' g.2 g'.2
+    apply conj_injective hf x hl' g.property g'.property
     intro a ha
     obtain ⟨b, hb, rfl⟩ := List.mem_map.mp ha
     obtain ⟨i, rfl⟩ := List.get_of_mem hb
@@ -167,7 +167,7 @@ theorem compA_subset_of_noncomm [Finite G] [IsPreprimitive G Ω] (hf : Faithful 
     exact hn.symm
   · change (((n : G)⁻¹ * g : G) : G ⧸ N) = (g : G ⧸ N)
     rw [QuotientGroup.eq]
-    have h := (inferInstance : N.Normal).conj_mem _ n.2 g⁻¹
+    have h := (inferInstance : N.Normal).conj_mem _ n.property g⁻¹
     rwa [show ((n : G)⁻¹ * g)⁻¹ * g = g⁻¹ * n * g⁻¹⁻¹ by group]
 
 /-- The dichotomy used in the Lean adaptation of Pyber's primitive reduction. For a nontrivial

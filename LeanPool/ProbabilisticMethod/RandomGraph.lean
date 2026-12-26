@@ -201,7 +201,7 @@ theorem exists_large_cliqueFree_of_deletion (h0 : 0 ≤ p) (h1 : p ≤ 1) {k l :
     intro s hs
     rcases mem_union.mp hs with hs | hs <;> rw [mem_filter, mem_powersetCard] at hs <;>
       exact card_pos.mp (by omega)
-  let H : Finset V := B.attach.image fun s => (hne s.1 s.2).choose
+  let H : Finset V := B.attach.image fun s => (hne s.val s.property).choose
   refine ⟨G, univ \ H, ?_, ?_, ?_⟩
   · have hH : (#H : ℝ) ≤ #B := by exact_mod_cast card_image_le.trans (card_attach).le
     have hB : (#B : ℝ) ≤ (#{s ∈ (univ : Finset V).powersetCard k | s.pairs ⊆ A} : ℝ) +

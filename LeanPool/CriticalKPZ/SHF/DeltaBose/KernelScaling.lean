@@ -132,7 +132,7 @@ theorem diagramKernel_scale {n : ℕ} (w : List (CollisionPair n)) (θ : ℝ)
         _ = _ := by simp_rw [lintegral_const_mul' J _ ENNReal.ofReal_ne_top,
           lintegral_const_mul' (C ^ 3) _ (by simp [C, kernelScaleFactor])]
     rw [he]
-    have hn : 1 ≤ n := by have ht := α.1.1.isLt; omega
+    have hn : 1 ≤ n := by have ht := α.val.1.isLt; omega
     have hc := kernelScaleFactor_cancel ha hn
     change A * (A * (J * (J * (C ^ 3 * _)))) = C * _
     calc _ = (A * A * J * J * C ^ 3) *

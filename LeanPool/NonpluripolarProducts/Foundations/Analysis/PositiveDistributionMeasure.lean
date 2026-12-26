@@ -44,7 +44,7 @@ compactly supported functions on the open domain itself. -/
 def testFunctionToCompactlySupportedLM (Ω : Opens E) :
     𝓓(Ω, ℝ) →ₗ[ℝ] C_c(Ω, ℝ) where
   toFun φ :=
-    ⟨⟨fun x => φ x, φ.continuous.comp continuous_subtype_val⟩, by
+    ⟨⟨fun x => φ x, φ.continuous.comp continuous_subtypeVal⟩, by
       have hK : IsCompact ((Subtype.val : Ω → E) ⁻¹' tsupport φ) :=
         Topology.IsEmbedding.subtypeVal.isInducing.isCompact_preimage'
           φ.hasCompactSupport (by
@@ -52,7 +52,7 @@ def testFunctionToCompactlySupportedLM (Ω : Opens E) :
             exact ⟨⟨x, φ.tsupport_subset hx⟩, rfl⟩)
       exact hK.of_isClosed_subset isClosed_closure
         (closure_minimal (fun x hx => subset_tsupport φ hx)
-          (isClosed_closure.preimage continuous_subtype_val))⟩
+          (isClosed_closure.preimage continuous_subtypeVal))⟩
   map_add' φ ψ := by ext x; rfl
   map_smul' c φ := by ext x; rfl
 
@@ -106,7 +106,7 @@ nonnegative smooth test function dominating its absolute value. -/
 theorem exists_nonneg_testFunction_abs_le (f : C_c(Ω, ℝ)) :
     ∃ φ : 𝓓(Ω, ℝ), (∀ x, 0 ≤ φ x) ∧ ∀ x : Ω, |f x| ≤ φ x := by
   let K : Set E := Subtype.val '' tsupport f
-  have hK : IsCompact K := f.hasCompactSupport.image continuous_subtype_val
+  have hK : IsCompact K := f.hasCompactSupport.image continuous_subtypeVal
   have hKΩ : K ⊆ Ω := by rintro x ⟨y, _, rfl⟩; exact y.property
   obtain ⟨χ, hχn, hχK⟩ := exists_nonneg_testFunction_one_le_on_compact hK hKΩ
   let M : ℝ := ‖f.toBoundedContinuousFunction‖

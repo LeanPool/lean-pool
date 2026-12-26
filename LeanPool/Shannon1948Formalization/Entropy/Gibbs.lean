@@ -81,7 +81,7 @@ theorem entropyNat_nonneg {α : Type} [Fintype α] (p : ProbDist α) :
 /-- Entropy of the uniform distribution on `n` outcomes equals `log n`. -/
 theorem entropyNat_uniformPNat (n : ℕ+) :
     entropyNat (uniformPNat n) = Real.log n := by
-  have hn_ne : (n : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt n.2
+  have hn_ne : (n : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt n.property
   rw [entropyNat_eq_sum_negMulLog]
   simp_rw [show ∀ a : Fin n, (uniformPNat n : Fin n → ℝ) a = 1 / (n : ℝ) from fun _ => rfl,
     Real.negMulLog, Finset.sum_const, Finset.card_univ, Fintype.card_fin,

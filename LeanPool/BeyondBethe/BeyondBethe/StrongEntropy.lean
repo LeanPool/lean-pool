@@ -7,8 +7,9 @@ module
 
 
 public import LeanPool.BeyondBethe.BeyondBethe.NumericalNearby
-public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Convert -- shake: keep
 import Mathlib.Tactic.Ext -- shake: keep
 import Mathlib.Tactic.Linarith -- shake: keep

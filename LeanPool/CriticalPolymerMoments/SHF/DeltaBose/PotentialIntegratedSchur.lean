@@ -94,14 +94,14 @@ theorem lintegral_integratedSwappingKernel_sourceWeight_le {n : ℕ}
     (α β : CollisionPair n) (hne : α ≠ β) (z : FusedConfiguration α) :
     (∫⁻ w : FusedConfiguration β,
       integratedSwappingKernel α β z w *
-        heatPotential ((collisionEmbedding β w) α.1.1 -
-          (collisionEmbedding β w) α.1.2)) ≤
+        heatPotential ((collisionEmbedding β w) α.val.1 -
+          (collisionEmbedding β w) α.val.2)) ≤
       integratedPotentialRowConstant *
-        heatPotential ((collisionEmbedding α z) β.1.2 -
-          (collisionEmbedding α z) β.1.1) := by
+        heatPotential ((collisionEmbedding α z) β.val.2 -
+          (collisionEmbedding α z) β.val.1) := by
   let W : FusedConfiguration β → ℝ≥0∞ := fun w =>
-    heatPotential ((collisionEmbedding β w) α.1.1 -
-      (collisionEmbedding β w) α.1.2)
+    heatPotential ((collisionEmbedding β w) α.val.1 -
+      (collisionEmbedding β w) α.val.2)
   let T : ℝ → FusedConfiguration β → ℝ≥0∞ := fun t w =>
     ENNReal.ofReal (swappingKernel α β t z w)
   have hfinite := heatPotential_swappingWeight_ne_top_ae α β hne
@@ -115,13 +115,13 @@ theorem lintegral_integratedSwappingKernel_sourceWeight_le {n : ℕ}
       have he : Measurable (fun w : FusedConfiguration β => collisionEmbedding β w) :=
         measurable_collisionEmbedding β
       exact measurable_heatPotential.comp
-        (((measurable_pi_apply α.1.1).comp he).sub
-          ((measurable_pi_apply α.1.2).comp he))
+        (((measurable_pi_apply α.val.1).comp he).sub
+          ((measurable_pi_apply α.val.2).comp he))
     exact hK.mul (hW.comp measurable_fst)
   calc (∫⁻ w : FusedConfiguration β,
         integratedSwappingKernel α β z w *
-          heatPotential ((collisionEmbedding β w) α.1.1 -
-            (collisionEmbedding β w) α.1.2))
+          heatPotential ((collisionEmbedding β w) α.val.1 -
+            (collisionEmbedding β w) α.val.2))
       = ∫⁻ w : FusedConfiguration β, ∫⁻ t in Ioi (0 : ℝ), T t w * W w := by
           apply lintegral_congr_ae
           filter_upwards [hfinite] with w hw
@@ -130,13 +130,13 @@ theorem lintegral_integratedSwappingKernel_sourceWeight_le {n : ℕ}
           lintegral_lintegral_swap hjoint.aemeasurable
     _ ≤ ∫⁻ t in Ioi (0 : ℝ), heatPotentialRowBound t *
           ENNReal.ofReal (heatKernel (2 * t)
-            ((collisionEmbedding α z) β.1.2 - (collisionEmbedding α z) β.1.1)) := by
+            ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1)) := by
           apply lintegral_mono_ae
           filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
           exact lintegral_swappingPotential_row_le α β hne ht z
     _ = integratedPotentialRowConstant *
-          heatPotential ((collisionEmbedding α z) β.1.2 -
-            (collisionEmbedding α z) β.1.1) :=
+          heatPotential ((collisionEmbedding α z) β.val.2 -
+            (collisionEmbedding α z) β.val.1) :=
           lintegral_heatPotentialRowBound_mul_heatKernel_eq_constant _
 
 /-- The time-integrated distinct-pair swapping operator is bounded on ordinary
@@ -151,20 +151,20 @@ theorem integratedSwappingKernel_l2_sq_le {n : ℕ} (α β : CollisionPair n)
   let K : FusedConfiguration α → FusedConfiguration β → ℝ≥0∞ :=
     integratedSwappingKernel α β
   let v : FusedConfiguration α → ℝ≥0∞ := fun z =>
-    heatPotential ((collisionEmbedding α z) β.1.2 - (collisionEmbedding α z) β.1.1)
+    heatPotential ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1)
   let w : FusedConfiguration β → ℝ≥0∞ := fun z =>
-    heatPotential ((collisionEmbedding β z) α.1.1 - (collisionEmbedding β z) α.1.2)
+    heatPotential ((collisionEmbedding β z) α.val.1 - (collisionEmbedding β z) α.val.2)
   have hK : Measurable (Function.uncurry K) := measurable_integratedSwappingKernel α β
   have hv : Measurable v := by
     dsimp [v]
     have he := measurable_collisionEmbedding α
     exact measurable_heatPotential.comp
-      (((measurable_pi_apply β.1.2).comp he).sub ((measurable_pi_apply β.1.1).comp he))
+      (((measurable_pi_apply β.val.2).comp he).sub ((measurable_pi_apply β.val.1).comp he))
   have hw : Measurable w := by
     dsimp [w]
     have he := measurable_collisionEmbedding β
     exact measurable_heatPotential.comp
-      (((measurable_pi_apply α.1.1).comp he).sub ((measurable_pi_apply α.1.2).comp he))
+      (((measurable_pi_apply α.val.1).comp he).sub ((measurable_pi_apply α.val.2).comp he))
   have hwfinite : ∀ᵐ y : FusedConfiguration β, w y ≠ 0 ∧ w y ≠ ⊤ := by
     filter_upwards [heatPotential_swappingWeight_ne_top_ae α β hne] with y hy
     exact ⟨ne_of_gt (heatPotential_pos _), hy⟩
@@ -185,24 +185,24 @@ theorem integratedSwappingKernel_l2_sq_le {n : ℕ} (α β : CollisionPair n)
       exact congrArg ENNReal.ofReal (swappingKernel_symm α β t z y)
     have hrow' := lintegral_integratedSwappingKernel_sourceWeight_le β α hne.symm y
     have hvEq (z : FusedConfiguration α) :
-        v z = heatPotential ((collisionEmbedding α z) β.1.1 -
-          (collisionEmbedding α z) β.1.2) := by
+        v z = heatPotential ((collisionEmbedding α z) β.val.1 -
+          (collisionEmbedding α z) β.val.2) := by
       exact heatPotential_sub_swap _ _
-    have hwEq : w y = heatPotential ((collisionEmbedding β y) α.1.2 -
-        (collisionEmbedding β y) α.1.1) := by
+    have hwEq : w y = heatPotential ((collisionEmbedding β y) α.val.2 -
+        (collisionEmbedding β y) α.val.1) := by
       exact heatPotential_sub_swap _ _
     calc (∫⁻ z : FusedConfiguration α, K z y * v z)
         = ∫⁻ z : FusedConfiguration α,
             integratedSwappingKernel β α y z *
-              heatPotential ((collisionEmbedding α z) β.1.1 -
-                (collisionEmbedding α z) β.1.2) := by
+              heatPotential ((collisionEmbedding α z) β.val.1 -
+                (collisionEmbedding α z) β.val.2) := by
               apply lintegral_congr
               intro z
               rw [hsymm z]
               rw [hvEq]
       _ ≤ integratedPotentialRowConstant *
-            heatPotential ((collisionEmbedding β y) α.1.2 -
-              (collisionEmbedding β y) α.1.1) := hrow'
+            heatPotential ((collisionEmbedding β y) α.val.2 -
+              (collisionEmbedding β y) α.val.1) := hrow'
       _ = integratedPotentialRowConstant * w y := by rw [hwEq]
   have hschur := lintegral_kernel_sq_le_weighted_schur volume volume hK hv hw hwfinite
     integratedPotentialRowConstant_ne_top integratedPotentialRowConstant_ne_top hrow hcol hf

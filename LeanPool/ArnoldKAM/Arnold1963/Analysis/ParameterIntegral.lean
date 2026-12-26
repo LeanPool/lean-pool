@@ -38,7 +38,7 @@ private theorem analytic_integral_local (hg : Continuous g) {x : X}
   intro s hs hsm
   let b : s →ᵇ (E × F) := BoundedContinuousFunction.ofNormedAddCommGroup
     (fun t => (0, g t - g x))
-    (continuous_const.prodMk ((hg.comp continuous_subtype_val).sub continuous_const))
+    (continuous_const.prodMk ((hg.comp continuous_subtypeVal).sub continuous_const))
     ((R : ℝ) / 4) (fun t => by simpa using (hs t.property).le)
   have hb : ‖b‖ ≤ (R : ℝ) / 4 :=
     (BoundedContinuousFunction.norm_le (by positivity)).mpr (fun t => by

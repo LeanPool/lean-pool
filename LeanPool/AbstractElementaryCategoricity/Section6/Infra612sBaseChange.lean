@@ -100,14 +100,14 @@ noncomputable def infra612sPushSeq
     obtain ⟨W0, hW0⟩ := infra_612s_move hW f hf b Wl (hWl.trans_lt hbν)
     have ht := hQ b Wl W0 hb hWl (hWl.trans_lt hbν) hW0
     refine le_trans ?_ (b.few_exceptions W0 hWl)
-    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
       (by
         intro j₁ j₂ hj
         apply Subtype.ext
         have := congrArg Subtype.val hj
         exact this)
     have e3 := W.diagram_trans _ _ _ _ _ _
-      (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ ht) hgood) (hW0 j.1)
+      (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ ht) hgood) (hW0 j.val)
     refine infra_79s_dEq_transport e3 (Equiv.sumCongr eQ.symm (Equiv.refl ι)) ?_ ?_
     · rintro (k | c)
       · simp [typeJoint, General.infra612Anchored]

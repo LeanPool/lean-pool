@@ -55,7 +55,7 @@ theorem computes_codeIfPos {n : ℕ} {df dg dh : Code n} {f g h : List.Vector �
   (computes_codeAdd (computes_codeMul (computes_codePos hf) hg)
         (computes_codeMul (computes_codeInv hf) hh)).of_eq
     (fun v => by
-      by_cases hz : f v = 0 <;> simp [hz, Nat.pos, Nat.inv, isLtNat, isEqNat, zero_lt_iff])
+      by_cases hz : f v = 0 <;> simp [hz, Nat.pos, Nat.inv, isLtNat, isEqNat, pos_iff_ne_zero])
 
 theorem computes_codeLe {n : ℕ} {d₀ d₁ : Code n} {g₀ g₁ : List.Vector ℕ n → ℕ}
     (h₀ : Computes d₀ g₀) (h₁ : Computes d₁ g₁) :

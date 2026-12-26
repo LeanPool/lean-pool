@@ -175,7 +175,7 @@ def monoidGauss : LogValuation (AddMonoidAlgebra A M) Γ where
   map_one' := by rw [one_def, weightedSup_single]; simp
   map_add' p q := by
     refine le_of_terms _ _ fun i => ?_
-    rw [coeff_add, Finsupp.add_apply]
+    rw [coeff_add, add_apply]
     refine (add_le_add_left (v.map_add _ _) _).trans ?_
     rw [← max_add_add_right]
     exact max_le_max (term_le ..) (term_le ..)

@@ -71,7 +71,7 @@ private def orderedSubsets (I : Type*) [Fintype I] (k : ℕ) :
 private def embeddingEquivInjective {k : ℕ} :
     (Fin k ↪ I) ≃ { f : Fin k → I // Injective f } where
   toFun u := ⟨u,u.injective⟩
-  invFun u := ⟨u.1,u.2⟩
+  invFun u := ⟨u.val,u.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

@@ -94,8 +94,8 @@ theorem two_rounded_norms_sub_tangent_le (μ : PtNorm 1) {m l t u v y z R : ℝ}
         ((m + l) * slopeCost μ t + deriv (slopeCost μ) t * (y + z - (m + l) * t)) ≤
       (m + l) * max (slopeCost μ u - slopeCost μ t - deriv (slopeCost μ) t * (u - t))
         (slopeCost μ v - slopeCost μ t - deriv (slopeCost μ) t * (v - t)) +
-        4 * μ.1 (pt2 0 1) * R := by
-  let M := μ.1 (pt2 0 1)
+        4 * μ.val (pt2 0 1) * R := by
+  let M := μ.val (pt2 0 1)
   let p := deriv (slopeCost μ) t
   let e (s : ℝ) := slopeCost μ s - slopeCost μ t - p * (s - t)
   have hM : 0 ≤ M := apply_nonneg _ _

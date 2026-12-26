@@ -32,12 +32,12 @@ theorem native_dimensional_flux_diagonal_bounds
     (hε : 0 < D.eps (G.level - 1))
     (dom : G.fam.Domain) (N : CompIn G.comps → ℕ)
     (hs : G.fam.IsSmoothOn dom (D.eps (G.level - 1)) N)
-    (p : OddSlot) (A : Set ℝ) (hAP : A ⊆ ocPulseWindow D.α D.q D.Λ G.level p.1)
+    (p : OddSlot) (A : Set ℝ) (hAP : A ⊆ ocPulseWindow D.α D.q D.Λ G.level p.val)
     (hdom : ∀ t ∈ A,
       ∀ Y : Vec 2, (t, Y) ∈ dom p (G.actual p))
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2)
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2)
     (ν e : ℝ) (n : ℕ) (hn : n ≤ N v) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
       ∀ t ∈ A, ∀ j ≤ n, ∀ Y : Vec 2,
@@ -73,7 +73,7 @@ theorem native_dimensional_flux_diagonal_bounds
       (fun ctx X z => he ctx t (hAP ht) X z) hε.ne' ν e X (e⁻¹ • X)
   rw [heq] at hreg ⊢
   by_cases ha : ν * e ^ (d - 2) = 0
-  · simp only [ha, zero_mul, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, le_refl]
+  · simp only [ha, zero_mul, iteratedFDeriv_fun_zero, norm_zero, le_refl]
   · have hsreg : ContDiff ℝ (n : ℕ∞) sf := by
       have hh := hreg.const_smul (ν * e ^ (d - 2))⁻¹
       simpa only [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ ha, one_mul] using hh
@@ -98,7 +98,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem native_material_eq_homeomorph {G : GenStage D hr Dm bw j₀} {M : ℕ}
     (hnat : G.IsNatural M) (p : OddSlot) (t : ℝ) :
     (G.fam.piece p).material t =
-      streamFlowHomeomorph (D.hΦ (G.level - 1)) t (D.slotAnchor G.level p.1) := by
+      streamFlowHomeomorph (D.hΦ (G.level - 1)) t (D.slotAnchor G.level p.val) := by
   apply Homeomorph.ext
   intro x
   exact congrFun ((hnat.1 p).2.2.2.2 t) x
@@ -107,14 +107,14 @@ theorem native_inverse_material_eq_flow {G : GenStage D hr Dm bw j₀} {M : ℕ}
     (hnat : G.IsNatural M) (p : OddSlot) (t : ℝ) :
     ⇑((G.fam.piece p).material t).symm =
       fun x => streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1))
-        (D.slotAnchor G.level p.1) x t := by
+        (D.slotAnchor G.level p.val) x t := by
   rw [native_material_eq_homeomorph hnat p t]
   rfl
 
 theorem native_inverse_jacobian_eq_natural {G : GenStage D hr Dm bw j₀} {M : ℕ}
     (hnat : G.IsNatural M) (p : OddSlot) (t : ℝ) :
     chartInvJacobian ⇑((G.fam.piece p).material t).symm =
-      naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) t := by
+      naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) t := by
   funext x
   rw [chartInvJacobian_homeomorph_symm ((G.fam.piece p).material t)
     (((G.fam.piece p).material_smooth t).differentiable (by simp))
@@ -143,12 +143,12 @@ theorem native_dimensional_flux_sampled_bounds
     (hε : 0 < D.eps (G.level - 1))
     (dom : G.fam.Domain) (N : CompIn G.comps → ℕ)
     (hs : G.fam.IsSmoothOn dom (D.eps (G.level - 1)) N)
-    (p : OddSlot) (A : Set ℝ) (hAP : A ⊆ ocPulseWindow D.α D.q D.Λ G.level p.1)
+    (p : OddSlot) (A : Set ℝ) (hAP : A ⊆ ocPulseWindow D.α D.q D.Λ G.level p.val)
     (hdom : ∀ t ∈ A,
       ∀ Y : Vec 2, (t, Y) ∈ dom p (G.actual p))
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (c : Fin 2)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2)
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2)
     (ν e : ℝ) (n : ℕ) (hn : n ≤ N v)
     (T : Set ℝ) (hT : IsCompact T)
     (hAT : A ⊆ T) :
@@ -158,13 +158,13 @@ theorem native_dimensional_flux_sampled_bounds
           G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p)
             v u γ d I t
             (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1))
-              (D.slotAnchor G.level p.1) X t)
+              (D.slotAnchor G.level p.val) X t)
             (e⁻¹ • streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1))
-              (D.slotAnchor G.level p.1) X t) c) Y‖ ≤ C j := by
+              (D.slotAnchor G.level p.val) X t) c) Y‖ ≤ C j := by
   obtain ⟨C, hC, hbnd⟩ := native_dimensional_flux_diagonal_bounds hG hpar hnat
     hi hj hb hε dom N hs p A hAP hdom v u γ d I c hm hm2 ν e n hn
   apply native_flow_pullback_jet_bounds (D.hΦ (G.level - 1))
-    (D.slotAnchor G.level p.1) T hT
+    (D.slotAnchor G.level p.val) T hT
     A hAT n
     (fun t X => G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p)
       v u γ d I t X (e⁻¹ • X) c) _ C hC hbnd
@@ -190,9 +190,9 @@ def nativeWeightedSampledFlux (G : GenStage D hr Dm bw j₀) (ν e : ℝ)
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (t : ℝ) (X : Vec 2) : Vec 2 :=
   G.fam.weight p t • G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p) v u γ d I t
-    (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) X t)
+    (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) X t)
     (e⁻¹ • streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1))
-      (D.slotAnchor G.level p.1) X t)
+      (D.slotAnchor G.level p.val) X t)
 
 theorem native_weighted_sampled_scalar_budgets
     {G : GenStage D hr Dm bw j₀} {k : InvConsts} {M : ℕ}
@@ -201,7 +201,7 @@ theorem native_weighted_sampled_scalar_budgets
     (hε : 0 < D.eps (G.level - 1)) (a b mres : ℝ) (N : CompIn G.comps → ℕ)
     (hs : G.fam.IsSmoothOn (G.innerDomain (Set.Icc a b) mres) (D.eps (G.level - 1)) N)
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2)
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2)
     (ν e ρ : ℝ) (hρ : 0 ≤ ρ) (n : ℕ) (hn : n ≤ N v) :
     ∃ MB : ∀ d : ℕ, DerivativeWord2 (d - 1) → ℝ,
       (∀ d I, 0 ≤ MB d I) ∧
@@ -211,12 +211,12 @@ theorem native_weighted_sampled_scalar_budgets
         ρ ^ j * ‖iteratedFDeriv ℝ j
           (fun Y => nativeWeightedSampledFlux G ν e p v u γ d I t Y c) X‖ ≤ MB d I := by
   let W := Set.Icc a b
-  let A := W ∩ ocPulseWindow D.α D.q D.Λ G.level p.1
+  let A := W ∩ ocPulseWindow D.α D.q D.Λ G.level p.val
   let raw := fun d (I : DerivativeWord2 (d - 1)) t X =>
     G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p) v u γ d I t
-      (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) X t)
+      (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) X t)
       (e⁻¹ • streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1))
-        (D.slotAnchor G.level p.1) X t)
+        (D.slotAnchor G.level p.val) X t)
   have hdom (t : ℝ) (ht : t ∈ A) (Y : Vec 2) :
       (t, Y) ∈ G.innerDomain W mres p (G.actual p) := by
     apply G.innerDomain_native W mres p (hnat.2.2.1 p) hi hj t _ Y
@@ -225,7 +225,7 @@ theorem native_weighted_sampled_scalar_budgets
       ContDiff ℝ (n : ℕ) (fun X => raw d I t X c) :=
     (dimensional_flux_flow_sample_contDiff G.fam (G.innerDomain W mres) ν e
       (D.eps (G.level - 1)) hε.ne' N hs p (G.actual p) t (hdom t ht) v u γ d I c
-      (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1)).of_le
+      (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val)).of_le
       (by exact_mod_cast hn)
   have hz (t : ℝ) (ht : t ∉ A) (hW : t ∈ W) : G.fam.weight p t = 0 := by
     apply G.fam.weight_zero p t
@@ -254,7 +254,7 @@ theorem native_weighted_sampled_scalar_budgets
         (by exact_mod_cast hjn)), norm_smul, Real.norm_eq_abs]
       exact (mul_le_mul_of_nonneg_right (family_weight_abs_le_one G.fam p t) (norm_nonneg _)).trans
         (by rw [one_mul]; exact hbound t h j hjn X)
-    · simp only [hz t h ht, zero_smul, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    · simp only [hz t h ht, zero_smul, iteratedFDeriv_fun_zero, norm_zero]
       exact hC j
   have hbudget (d : ℕ) (I : DerivativeWord2 (d - 1)) :=
     scalar_component_common_scaled_jet_budget W n ρ hρ
@@ -285,13 +285,13 @@ theorem native_weighted_sample_joint_measurable
     (I : DerivativeWord2 (d - 1)) :
     Measurable (fun z : Set.Icc tS tZ × Vec 2 => G.fam.weight p z.1 •
       G.fam.dimFlux ν e E p (G.actual p) v u γ d I z.1
-        (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) z.2 z.1)
-        (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) z.2 z.1)) := by
+        (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) z.2 z.1)
+        (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) z.2 z.1)) := by
   have hy : Continuous (fun z : Set.Icc tS tZ × Vec 2 =>
-      D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) z.2 z.1) := by
+      D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) z.2 z.1) := by
     exact (CycleReference.streamFlow_joint_smooth (D.hΦ (G.level - 1))).continuous.comp
       (continuous_const.prodMk (continuous_snd.prodMk
-        (continuous_subtype_val.comp continuous_fst)))
+        (continuous_subtypeVal.comp continuous_fst)))
   exact (native_weighted_dimFlux_joint_measurable hnat hcert hΛ hi hj ν e E tS tZ mres n hs
     p v u γ d I).comp
       (measurable_fst.prodMk (hy.measurable.prodMk (hy.const_smul (e⁻¹)).measurable))
@@ -318,18 +318,18 @@ theorem native_weighted_piece_array_joint_measurable
         (fun d I => G.fam.dimFlux ν e E p (G.actual p) v u γ d I z.1
           (((G.fam.piece p).material z.1).symm z.2)
           (e⁻¹ • ((G.fam.piece p).material z.1).symm z.2)) r A z.2 a) := by
-  let K := naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1)
+  let K := naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val)
   let B := fun d (I : DerivativeWord2 (d - 1)) (z : Set.Icc tS tZ × Vec 2) =>
     G.fam.weight p z.1 • G.fam.dimFlux ν e E p (G.actual p) v u γ d I z.1
-      (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) z.2 z.1)
-      (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) z.2 z.1)
+      (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) z.2 z.1)
+      (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) z.2 z.1)
   have hB : ∀ d I i, Measurable (fun z => B d I z i) := by
     intro d I i
     exact (measurable_pi_apply i).comp
       (native_weighted_sample_joint_measurable hnat hcert hΛ hi hj ν e E tS tZ mres n hs
         p v u γ d I)
   have hm := transportedCoeff_joint_measurable tS tZ K
-    (naturalPreparationJacobian_entry_smooth (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1))
+    (naturalPreparationJacobian_entry_smooth (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val))
     (G.fam.identity v u γ).maxOrder B hB r A a
   convert hm using 1
   funext z
@@ -734,7 +734,7 @@ theorem stream_kernel_drift_data {φ : ℝ → Vec 2 → ℝ}
       Infra.Flow.Liouville.flowBasis0, Infra.Flow.Liouville.flowBasis1, basisVec] using
       Velocity.Port.Section2FlowIdentities.streamVel_spatialDivergence_eq_zero hφ t x
   · exact hv.smooth.continuous.measurable.comp
-      ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd)
+      ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
 
 end AVRegularity.Construction.Preservation.Buffer
 end
@@ -825,7 +825,7 @@ theorem native_constituentPhysical_spatial_smooth
     by_cases hout : s ∈ (G.fam.piece p).output
     · have hm := natural_constituent_operator_smooth G.fam ν e E hE n
         (G.innerDomain (Set.Icc tS tZ) mres) hs p (G.actual p) v u γ (d - 1)
-        (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) s
+        (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) s
         (fun Y => G.innerDomain_native (Set.Icc tS tZ) mres p
           (hnat.2.2.1 p) hi hj s ⟨hout, hs'⟩ Y)
       convert hm.const_smul (G.fam.weight p s) using 1
@@ -882,7 +882,7 @@ theorem native_weighted_piece_spatial_smooth
   by_cases hout : t ∈ (G.fam.piece p).output
   · have hm := natural_constituent_operator_smooth G.fam ν e E hE N
       (G.innerDomain (Set.Icc a b) mres) hs p (G.actual p) v u γ r
-      (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) t
+      (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) t
       (fun Y => G.innerDomain_native (Set.Icc a b) mres p
         (hnat.2.2.1 p) hi hj t ⟨hout, ht⟩ Y)
     convert hm.const_smul (G.fam.weight p t) using 1

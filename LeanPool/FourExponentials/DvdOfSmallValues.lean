@@ -163,7 +163,7 @@ theorem dvd_of_small_values
   set v : degreeLT ℤ N := ⟨1, hv⟩ with hvdef
   set X := adjSylvester (m := d) (n := δ) P Q v with hXdef
   have hX : P * (X.2 : ℤ[X]) + Q * (X.1 : ℤ[X]) = C (P.resultant Q d δ) := by
-    have := congr(($(sylvesterMap_comp_adjSylvester P Q (le_refl d) (le_refl δ)) v).1)
+    have := congr(($(sylvesterMap_comp_adjSylvester P Q (le_refl d) (le_refl δ)) v).val)
     simpa [Algebra.smul_def, hvdef] using this
   set A := P.sylvester Q d δ with hAdef
   -- column bounds for the Sylvester matrix
@@ -223,7 +223,7 @@ theorem dvd_of_small_values
           Module.Basis.prod_repr_inl,
         degreeLT.basis_repr] at this
       rw [this]; exact hadj _ _
-    · have hdeg : (X.1 : ℤ[X]).degree < d := mem_degreeLT.mp X.1.2
+    · have hdeg : (X.1 : ℤ[X]).degree < d := mem_degreeLT.mp X.1.property
       rw [coeff_eq_zero_of_degree_lt (lt_of_lt_of_le hdeg (by exact_mod_cast not_lt.mp hk))]
       simpa using hB0
   have hX2 : ∀ k, |((X.2 : ℤ[X]).coeff k : ℝ)| ≤ B := by
@@ -234,7 +234,7 @@ theorem dvd_of_small_values
           Module.Basis.prod_repr_inr,
         degreeLT.basis_repr] at this
       rw [this]; exact hadj _ _
-    · have hdeg : (X.2 : ℤ[X]).degree < δ := mem_degreeLT.mp X.2.2
+    · have hdeg : (X.2 : ℤ[X]).degree < δ := mem_degreeLT.mp X.2.property
       rw [coeff_eq_zero_of_degree_lt (lt_of_lt_of_le hdeg (by exact_mod_cast not_lt.mp hk))]
       simpa using hB0
   -- a polynomial of degree below `n ≤ N` with coefficients at most `B` is small at `α`
@@ -257,8 +257,8 @@ theorem dvd_of_small_values
               (pow_le_pow_right₀ (by linarith) (Finset.mem_range.mp hi).le)
           exact mul_le_mul (hB i) h1 (by positivity) hB0
       _ = N * B * (1 + ‖α‖) ^ N := by simp [Finset.sum_const]; ring
-  have hA1 := heval (X.1 : ℤ[X]) d (by omega) (mem_degreeLT.mp X.1.2) hX1
-  have hA2 := heval (X.2 : ℤ[X]) δ (by omega) (mem_degreeLT.mp X.2.2) hX2
+  have hA1 := heval (X.1 : ℤ[X]) d (by omega) (mem_degreeLT.mp X.1.property) hX1
+  have hA2 := heval (X.2 : ℤ[X]) δ (by omega) (mem_degreeLT.mp X.2.property) hX2
   -- evaluate the identity at `α`
   have hev : ((P.resultant Q d δ : ℤ) : ℂ)
       = Polynomial.aeval α P * Polynomial.aeval α (X.2 : ℤ[X])

@@ -37,7 +37,7 @@ theorem ae_of_forall_ball {E : Type*} [PseudoMetricSpace E] [SecondCountableTopo
     (fun z : U ↦ ball (z : E) (r z)) (fun _ ↦ isOpen_ball)
   have hS : ∀ᵐ x ∂μ, ∀ z ∈ S,
       x ∈ ball ((z : U) : E) (r z) → Q x :=
-    (ae_ball_iff hSc).mpr fun z _ ↦ hQ z z.2
+    (ae_ball_iff hSc).mpr fun z _ ↦ hQ z z.property
   filter_upwards [hS] with x hx hxU
   have hx' : x ∈ ⋃ z : U, ball (z : E) (r z) :=
     mem_iUnion.mpr ⟨⟨x, hxU⟩, mem_ball_self (hr x hxU)⟩

@@ -121,9 +121,9 @@ theorem IsEllipticFullAtlasSymbol.tensorAtlasSymbol
       ((TensorProduct.mapL p t).comp e.symm.toContinuousLinearMap) :=
     tensorAtlasSymbolInChart_eq A B C a c i j (z, ξ) (hKU hz)
   -- Tensor the original symbol and the actual coefficient transition equivalences.
-  let pEquiv := ContinuousLinearEquiv.equivOfInverse' p p.inverse
+  let pEquiv := ContinuousLinearEquiv.ofContinuousLinearMap p p.inverse
     hinv.self_comp_inverse hinv.inverse_comp_self
-  let tEquiv := ContinuousLinearEquiv.equivOfInverse' t t' hleft hright
+  let tEquiv := ContinuousLinearEquiv.ofContinuousLinearMap t t' hleft hright
   let qEquiv := (e.symm.trans (TensorProduct.congrL pEquiv tEquiv)).trans f
   have hforward : q = qEquiv.toContinuousLinearMap := hq
   have hreverse : qEquiv.symm.toContinuousLinearMap = q' := rfl

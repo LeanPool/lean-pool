@@ -203,7 +203,7 @@ theorem thm_2_1a_proof :
   have hG_edge : ∀ a b : P, G_hat.Adj a b → 0 < dist a b ∧ dist a b ≤ C * r :=
     fun _ _ h => ⟨dist_pos.mpr h.1, h.2.1⟩
   have hG_card : Nat.card G_hat.edgeSet ≤ Nat.card H.edgeSet := by
-    have hex : ∀ e' : G_hat.edgeSet, ∃ e : H.edgeSet, Sym2.map π e.1 = e'.1 := by
+    have hex : ∀ e' : G_hat.edgeSet, ∃ e : H.edgeSet, Sym2.map π e.val = e'.val := by
       rintro ⟨s', hs'⟩
       revert hs'
       refine Sym2.ind (fun a b hs' => ?_) s'
@@ -212,7 +212,7 @@ theorem thm_2_1a_proof :
       refine ⟨⟨s(u, v), H.mem_edgeSet.mpr huv⟩, ?_⟩
       simpa only [Sym2.map_mk] using hs
     let f : G_hat.edgeSet → H.edgeSet := fun e' => Classical.choose (hex e')
-    have hf_spec : ∀ e' : G_hat.edgeSet, Sym2.map π (f e').1 = e'.1 :=
+    have hf_spec : ∀ e' : G_hat.edgeSet, Sym2.map π (f e').val = e'.val :=
       fun e' => Classical.choose_spec (hex e')
     have hf_inj : Function.Injective f := by
       intro e₁ e₂ heq
@@ -517,7 +517,7 @@ theorem thm_2_1b_proof :
       loopless := ⟨fun a h => G_fin.irrefl h⟩ }
   have hGhat_card : Nat.card G_hat.edgeSet ≤ Nat.card H.edgeSet := by
     let f_edge : G_hat.edgeSet → G_fin.edgeSet := fun s =>
-      ⟨Sym2.map e.symm s.1, by
+      ⟨Sym2.map e.symm s.val, by
         rcases s with ⟨s, hs⟩
         revert hs
         refine Sym2.ind (fun a b hs => ?_) s

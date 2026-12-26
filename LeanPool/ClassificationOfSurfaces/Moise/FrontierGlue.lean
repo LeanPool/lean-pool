@@ -51,7 +51,7 @@ theorem stronglyPositiveOn_frontierDistance {X : Type*} [PseudoMetricSpace X]
   intro C hC hCU
   by_cases hCempty : C = ∅
   · exact ⟨1, by norm_num, by simp [hCempty]⟩
-  · have hCne : C.Nonempty := Set.nonempty_iff_ne_empty.mpr hCempty
+  · have hCne : C.Nonempty := Set.ne_empty_iff_nonempty.mpr hCempty
     obtain ⟨x, hxC, hxMin⟩ := hC.exists_isMinOn hCne
       (Metric.continuous_infDist_pt Uᶜ).continuousOn
     refine ⟨frontierDistance U x, frontierDistance_pos hU hUc (hCU hxC), ?_⟩

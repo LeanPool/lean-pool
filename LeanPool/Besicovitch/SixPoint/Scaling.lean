@@ -70,9 +70,9 @@ theorem scaleRadii_virtualDiameter_le (packing : SixPointPacking configuration) 
   have hrj : q * (packing.radius j : ℝ) ≤ packing.radius j := by
     nlinarith [(packing.radius j).property.1]
   calc
-    dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           q * packing.radius i + q * packing.radius j ≤
-        dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+        dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           packing.radius i + packing.radius j := by gcongr
     _ ≤ packing.virtualDiameter := packing.pair_le_virtualDiameter i j
 

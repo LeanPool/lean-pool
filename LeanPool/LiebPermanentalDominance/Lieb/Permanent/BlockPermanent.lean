@@ -503,28 +503,28 @@ private lemma sum_symm_tensor_perm_nonneg {α β κ : Type*} [Fintype α] [Decid
   let B₂ := { j : β // ¬ Pβ j }
   let α_from_left : A₁ ⊕ B₁ ≃ α := preimageLeftEquiv σ
   let β_from_right : A₂ ⊕ B₂ ≃ β := preimageRightEquiv σ
-  have hα_inl : ∀ i₁ : A₁, σ (Sum.inl (α_from_left (Sum.inl i₁))) = Sum.inl i₁.1 := by
+  have hα_inl : ∀ i₁ : A₁, σ (Sum.inl (α_from_left (Sum.inl i₁))) = Sum.inl i₁.val := by
     rintro ⟨i, hi⟩
     dsimp only [α_from_left, preimageLeftEquiv, Equiv.coe_fn_mk]
     rw [sum_inl_sumToLeft, Equiv.apply_symm_apply]
-  have hα_inr : ∀ j₁ : B₁, σ (Sum.inl (α_from_left (Sum.inr j₁))) = Sum.inr j₁.1 := by
+  have hα_inr : ∀ j₁ : B₁, σ (Sum.inl (α_from_left (Sum.inr j₁))) = Sum.inr j₁.val := by
     rintro ⟨j, hj⟩
     dsimp only [α_from_left, preimageLeftEquiv, Equiv.coe_fn_mk]
     rw [sum_inl_sumToLeft, Equiv.apply_symm_apply]
-  have hβ_inl : ∀ i₂ : A₂, σ (Sum.inr (β_from_right (Sum.inl i₂))) = Sum.inl i₂.1 := by
+  have hβ_inl : ∀ i₂ : A₂, σ (Sum.inr (β_from_right (Sum.inl i₂))) = Sum.inl i₂.val := by
     rintro ⟨i, hi⟩
     dsimp only [β_from_right, preimageRightEquiv, Equiv.coe_fn_mk]
     rw [sum_inr_sumToRight, Equiv.apply_symm_apply]
-  have hβ_inr : ∀ j₂ : B₂, σ (Sum.inr (β_from_right (Sum.inr j₂))) = Sum.inr j₂.1 := by
+  have hβ_inr : ∀ j₂ : B₂, σ (Sum.inr (β_from_right (Sum.inr j₂))) = Sum.inr j₂.val := by
     rintro ⟨j, hj⟩
     dsimp only [β_from_right, preimageRightEquiv, Equiv.coe_fn_mk]
     rw [sum_inr_sumToRight, Equiv.apply_symm_apply]
   let eα : A₁ ⊕ A₂ ≃ α := Equiv.sumCompl Pα
   let eβ : B₁ ⊕ B₂ ≃ β := Equiv.sumCompl Pβ
-  have heα_inl : ∀ i₁ : A₁, eα (Sum.inl i₁) = i₁.1 := fun _ => rfl
-  have heα_inr : ∀ i₂ : A₂, eα (Sum.inr i₂) = i₂.1 := fun _ => rfl
-  have heβ_inl : ∀ j₁ : B₁, eβ (Sum.inl j₁) = j₁.1 := fun _ => rfl
-  have heβ_inr : ∀ j₂ : B₂, eβ (Sum.inr j₂) = j₂.1 := fun _ => rfl
+  have heα_inl : ∀ i₁ : A₁, eα (Sum.inl i₁) = i₁.val := fun _ => rfl
+  have heα_inr : ∀ i₂ : A₂, eα (Sum.inr i₂) = i₂.val := fun _ => rfl
+  have heβ_inl : ∀ j₁ : B₁, eβ (Sum.inl j₁) = j₁.val := fun _ => rfl
+  have heβ_inr : ∀ j₂ : B₂, eβ (Sum.inr j₂) = j₂.val := fun _ => rfl
   have hcard : Fintype.card A₂ = Fintype.card B₁ := by
     have h1 : Fintype.card A₁ + Fintype.card A₂ = Fintype.card α := by
       rw [← Fintype.card_sum, Fintype.card_congr eα]
@@ -541,10 +541,10 @@ private lemma sum_symm_tensor_perm_nonneg {α β κ : Type*} [Fintype α] [Decid
   let splitEquiv : ((A₁ → κ) × (B₂ → κ) × (A₂ → κ) × (A₂ → κ)) ≃ (α ⊕ β → κ) :=
     { toFun := fun ⟨f₁, g₂, f₂, h⟩ => Sum.elim (mkL f₁ f₂) (mkR h g₂)
       invFun := fun f =>
-        (fun i₁ => f (Sum.inl i₁.1),
-         fun j₂ => f (Sum.inr j₂.1),
-         fun i₂ => f (Sum.inl i₂.1),
-         fun i₂ => f (Sum.inr (φ i₂).1))
+        (fun i₁ => f (Sum.inl i₁.val),
+         fun j₂ => f (Sum.inr j₂.val),
+         fun i₂ => f (Sum.inl i₂.val),
+         fun i₂ => f (Sum.inr (φ i₂).val))
       left_inv := fun ⟨f₁, g₂, f₂, h⟩ => by
         refine Prod.ext (funext fun i₁ => ?_)
           (Prod.ext (funext fun j₂ => ?_) (Prod.ext (funext fun i₂ => ?_) (funext fun i₂ => ?_)))
@@ -560,22 +560,22 @@ private lemma sum_symm_tensor_perm_nonneg {α β κ : Type*} [Fintype α] [Decid
           dsimp only [Sum.elim_inl, mkL]
           cases hx : eα.symm i with
           | inl i₁ =>
-            have hEq : i₁.1 = i := by
+            have hEq : i₁.val = i := by
               rw [← heα_inl, ← hx, Equiv.apply_symm_apply]
             simp only [Sum.elim_inl, hEq]
           | inr i₂ =>
-            have hEq : i₂.1 = i := by
+            have hEq : i₂.val = i := by
               rw [← heα_inr, ← hx, Equiv.apply_symm_apply]
             simp only [Sum.elim_inr, hEq]
         | inr j =>
           dsimp only [Sum.elim_inr, mkR]
           cases hy : eβ.symm j with
           | inl j₁ =>
-            have hEq : (φ (φ.symm j₁)).1 = j := by
+            have hEq : (φ (φ.symm j₁)).val = j := by
               rw [Equiv.apply_symm_apply, ← heβ_inl, ← hy, Equiv.apply_symm_apply]
             simp only [Sum.elim_inl, Function.comp_apply, hEq]
           | inr j₂ =>
-            have hEq : j₂.1 = j := by
+            have hEq : j₂.val = j := by
               rw [← heβ_inr, ← hy, Equiv.apply_symm_apply]
             simp only [Sum.elim_inr, hEq] }
   have hcompL : ∀ (f₁ : A₁ → κ) (g₂ : B₂ → κ) (f₂ h : A₂ → κ),
@@ -587,13 +587,13 @@ private lemma sum_symm_tensor_perm_nonneg {α β κ : Type*} [Fintype α] [Decid
     | inl i₁ =>
       simp only [Equiv.sumCongr_apply, Sum.map_inl, Equiv.refl_apply, hα_inl,
         splitEquiv, Equiv.coe_fn_mk, Sum.elim_inl, mkL]
-      have : eα.symm i₁.1 = Sum.inl i₁ := eα.symm_apply_apply (Sum.inl i₁)
+      have : eα.symm i₁.val = Sum.inl i₁ := eα.symm_apply_apply (Sum.inl i₁)
       rw [this]
       rfl
     | inr i₂ =>
       simp only [Equiv.sumCongr_apply, Sum.map_inr, hα_inr,
         splitEquiv, Equiv.coe_fn_mk, Sum.elim_inr, mkR]
-      have : eβ.symm (φ i₂).1 = Sum.inl (φ i₂) := eβ.symm_apply_apply (Sum.inl (φ i₂))
+      have : eβ.symm (φ i₂).val = Sum.inl (φ i₂) := eβ.symm_apply_apply (Sum.inl (φ i₂))
       rw [this]
       simp
   have hcompR : ∀ (f₁ : A₁ → κ) (g₂ : B₂ → κ) (f₂ h : A₂ → κ),
@@ -605,14 +605,14 @@ private lemma sum_symm_tensor_perm_nonneg {α β κ : Type*} [Fintype α] [Decid
     | inl j₁ =>
       simp only [Equiv.sumCongr_apply, Sum.map_inl, hβ_inl,
         splitEquiv, Equiv.coe_fn_mk, Sum.elim_inl, mkL]
-      have : eα.symm (φ.symm j₁).1 = Sum.inr (φ.symm j₁) :=
+      have : eα.symm (φ.symm j₁).val = Sum.inr (φ.symm j₁) :=
         eα.symm_apply_apply (Sum.inr (φ.symm j₁))
       rw [this]
       rfl
     | inr j₂ =>
       simp only [Equiv.sumCongr_apply, Sum.map_inr, Equiv.refl_apply, hβ_inr,
         splitEquiv, Equiv.coe_fn_mk, Sum.elim_inr, mkR]
-      have : eβ.symm j₂.1 = Sum.inr j₂ := eβ.symm_apply_apply (Sum.inr j₂)
+      have : eβ.symm j₂.val = Sum.inr j₂ := eβ.symm_apply_apply (Sum.inr j₂)
       rw [this]
       rfl
   have hsum :
@@ -896,9 +896,9 @@ theorem permanent_block_le {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
         if h : i ∈ S then Sum.inl ⟨i, h⟩ else Sum.inr ⟨i, Finset.mem_compl.mpr h⟩
       left_inv := fun x => by
         cases x with
-        | inl i => simp [i.2]
+        | inl i => simp [i.property]
         | inr i =>
-          have hnot : i.1 ∉ S := Finset.mem_compl.mp i.2
+          have hnot : i.val ∉ S := Finset.mem_compl.mp i.property
           simp [hnot]
       right_inv := fun i => by
         by_cases h : i ∈ S <;> simp [h] }

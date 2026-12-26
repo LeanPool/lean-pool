@@ -24,12 +24,12 @@ namespace Critical2DKPZ.DeltaBose
 
 instance spectator_pairTwo_isEmpty : IsEmpty (Spectator pairTwo) := by
   refine ⟨fun i => ?_⟩
-  have hi := i.1.isLt
-  have h0 := i.2.1
-  have h1 := i.2.2
+  have hi := i.val.isLt
+  have h0 := i.property.1
+  have h1 := i.property.2
   simp only [pairTwo] at h0 h1
-  have h0' : i.1.val ≠ 0 := fun h => h0 (Fin.ext h)
-  have h1' : i.1.val ≠ 1 := fun h => h1 (Fin.ext h)
+  have h0' : i.val.val ≠ 0 := fun h => h0 (Fin.ext h)
+  have h1' : i.val.val ≠ 1 := fun h => h1 (Fin.ext h)
   omega
 
 /-- At two particles the collision embedding duplicates the sole center. -/

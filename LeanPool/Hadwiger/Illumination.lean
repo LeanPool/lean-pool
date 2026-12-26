@@ -160,7 +160,7 @@ private theorem fractionalIlluminationNumber_image_le {K L : ConvexBody E} (g : 
   have hLin (v : Metric.sphere (0 : E) 1) : g.linear (v : E) ≠ 0 := by
     intro hz
     have hv : (v : E) = 0 := g.linear.injective (hz.trans (map_zero _).symm)
-    have hs := v.2
+    have hs := v.property
     simp [hv] at hs
   let u (v : Metric.sphere (0 : E) 1) : Metric.sphere (0 : E) 1 :=
     ⟨NormedSpace.normalize (g.linear (v : E)), by

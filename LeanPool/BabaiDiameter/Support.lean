@@ -891,7 +891,7 @@ theorem sizes (n j : ℕ) (hn : 2 ≤ n) (hL : 100000000 ≤ Real.log n)
   have hN' : 0 < (N : ℝ) := by exact_mod_cast (show 0 < n-j by omega)
   have hNn : (N : ℝ) ≤ n := Nat.cast_le.mpr (Nat.sub_le _ _)
   have hM : (M : ℝ) = Real.exp ((t : ℝ) * Real.log 2) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
     unfold M
     push_cast
     rfl
@@ -3559,7 +3559,7 @@ theorem reduction_length (n : ℕ) (s : ℝ) (hL : 100000000 ≤ Real.log n)
     have hc : (q : ℝ) < (log n / 100) / (-log s) + 1 := Nat.ceil_lt_add_one hp.le
     linarith only [hc]
   have he : (n : ℝ) * s ^ q = exp (log n + (q : ℝ) * log s) := by
-    rw [exp_add, exp_nat_mul, exp_log hn, exp_log hs0]
+    rw [exp_add, exp_natCast_mul, exp_log hn, exp_log hs0]
   refine ⟨q, hq0,?_,?_,?_⟩
   · linarith only [hr, hhi, hL, mul_le_mul_of_nonneg_left hlo (Nat.cast_nonneg q)]
   · rw [he, rpow_def_of_pos hn, exp_le_exp]
@@ -3975,7 +3975,7 @@ theorem threshold (n : ℕ) (hL : 100000000 ≤ Real.log n) :
       _ ≤ exp (L / 120000) ^ 12 :=
         pow_le_pow_left₀ (by positivity)
           (by linarith only [add_one_le_exp (L / 120000)]) 12
-      _ = _ := by rw [← exp_nat_mul]; congr 1; push_cast; ring
+      _ = _ := by rw [← exp_natCast_mul]; congr 1; push_cast; ring
   · change 19 * log L ≤ 9 / 10 * L
     have hh := log_le_sub_one_of_pos (show 0 < L / 100 by positivity)
     rw [log_div hL0.ne' (by norm_num)] at hh
@@ -4096,7 +4096,7 @@ theorem first_sizes (n : ℕ) (T F : ℝ) (hL : 100000000 ≤ Real.log n)
         mul_le_mul_of_nonneg_right (by linarith only [hL]) (by positivity)
       _ = L ^ 5 := by ring
       _ = exp (5 * log L) := by
-        rw [show (5 : ℝ) = (↑(5 : ℕ) : ℝ) by norm_num, exp_nat_mul, exp_log hL0]
+        rw [show (5 : ℝ) = (↑(5 : ℕ) : ℝ) by norm_num, exp_natCast_mul, exp_log hL0]
       _ ≤ _ := by rw [rpow_def_of_pos hF0, exp_le_exp]; linarith only [hll, hlog]
   have hlk : L + 2 ≤ (k : ℝ) := by linarith only [hL, hT, hk]
   have hk2 : 2 ≤ k := by exact_mod_cast (show (2 : ℝ) ≤ k by linarith only [hlk, hL])
@@ -4312,7 +4312,7 @@ theorem start_size (n : ℕ) (H T : ℝ) (hn : 9 ≤ n)
     _ = (1000 : ℝ) ^ 10 := by norm_num
     _ ≤ Real.exp 10000 ^ 10 := pow_le_pow_left₀ (by norm_num)
       (le_trans (by norm_num) (Real.add_one_le_exp 10000)) 10
-    _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+    _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   exact ⟨by linarith only [hbig, hlogn],
     (Real.le_log_iff_exp_le (by linarith only [hlog])).mpr hlogn,
     by linarith only [hbig, Real.add_one_le_exp (Real.exp 100000), hH],
@@ -4342,7 +4342,7 @@ theorem constant_cost (W : ℕ) (hW : 1 ≤ W) :
     _ ≤ (11 : ℝ) ^ 10 := by norm_num
     _ ≤ Real.exp 10 ^ 10 := pow_le_pow_left₀ (by norm_num)
       (le_trans (by norm_num) (Real.add_one_le_exp 10)) 10
-    _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+    _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   have h := (Real.log_le_iff_le_exp (by norm_num : (0 : ℝ) < 4000000)).mpr hb
   rw [Nat.cast_mul, Nat.cast_ofNat, Real.log_mul (by norm_num) hw.ne', add_comm]
   exact add_le_add le_rfl h
@@ -4756,7 +4756,7 @@ theorem exp_room {L : ℝ} (hL : 100000000 ≤ L) :
     _ = (L / 30000) ^ 3 := by ring
     _ ≤ exp (L / 30000) ^ 3 :=
       pow_le_pow_left₀ (by linarith) (by linarith only [add_one_le_exp (L / 30000)]) 3
-    _ = _ := by rw [← exp_nat_mul]; congr 1; push_cast; ring
+    _ = _ := by rw [← exp_natCast_mul]; congr 1; push_cast; ring
 
 theorem jump (n N B : ℕ) (hL : 100000000 ≤ Real.log n) (hn : 9 ≤ N)
     (hN : 19 * Real.log (Real.log n) ≤ Real.log N) (hc : N.factorial ≤ 2 * B) :
@@ -4938,7 +4938,7 @@ theorem start_degree (n : ℕ) (hL : 100000000 ≤ Real.log n)
     _ ≤ (1000 : ℝ) ^ 10 := by norm_num
     _ ≤ exp 10000 ^ 10 := pow_le_pow_left₀ (by norm_num)
       (le_trans (by norm_num) (add_one_le_exp 10000)) _
-    _ = exp 100000 := by rw [← exp_nat_mul]; norm_num
+    _ = exp 100000 := by rw [← exp_natCast_mul]; norm_num
     _ ≤ L := (le_log_iff_exp_le hL0).mp hll
   have ha : (100 / alpha : ℝ) = 10 ^ 19 := by norm_num [alpha, eta]
   have hl : (100 / alpha) * L ≤ (D : ℝ) := Nat.le_ceil _

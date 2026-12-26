@@ -70,8 +70,8 @@ theorem infra_9_5_joint_above (K : AbstractElementaryClass.{u}) [CategoricalUnbo
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
         ∀ {α : Type u} (xs : α → BoundaryElt (C.faces _ J)), #α < μ →
           C.W.DiagramEq (X := J) (Y := Kf)
-            (fun i => C.boundaryOcc J (xs i).1.1 (xs i).2)
-            (fun i => C.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2)) := by
+            (fun i => C.boundaryOcc J (xs i).1.val (xs i).2)
+            (fun i => C.boundaryOcc Kf (xs i).1.val (h.onFace (xs i).1.property (xs i).2)) := by
   cases n with
   | zero =>
     refine ⟨C.W.eligible, ⟨fun _ h => h, hC.eligible.2.1⟩, ?_⟩

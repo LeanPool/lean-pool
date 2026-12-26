@@ -473,7 +473,7 @@ theorem goodRow_mem_alternating_support
     (hheavy : ∀ i j, j ∈ heavyCoordinates η (P i) →
       j = f i ∨ j = g i)
     {i : Fin n} (hgood : IsGoodRow η (P i)) :
-    i ∈ (alternatingRowPerm f g).support := by
+    i ∈ (alternatingRowPerm f g).supportFinset := by
   obtain ⟨a, b, hab, hdist⟩ := hgood
   have hcore := goodRow_witness_mem_heavyCoordinates
     (hP i).probability hab hdist
@@ -486,7 +486,7 @@ theorem goodRow_mem_alternating_support
     · exact hab (ha.trans (h.trans hb.symm))
     · exact hab (ha.trans (h.symm.trans hb.symm))
     · exact hab (ha.trans hb.symm)
-  rw [Equiv.Perm.mem_support]
+  rw [Equiv.Perm.mem_supportFinset_iff]
   intro hfix
   exact hfg ((alternatingRowPerm_fixed_iff f g i).1 hfix)
 
@@ -494,14 +494,14 @@ theorem goodRow_mem_alternating_support
 in the support of the ambient permutation. -/
 theorem sum_cycleSupport_inter_card
     {α : Type*} [Fintype α] [DecidableEq α]
-    (h : Equiv.Perm α) (S : Finset α) (hS : S ⊆ h.support) :
-    (∑ c : h.cycleFactorsFinset, ((c : Equiv.Perm α).support ∩ S).card) =
+    (h : Equiv.Perm α) (S : Finset α) (hS : S ⊆ h.supportFinset) :
+    (∑ c : h.cycleFactorsFinset, ((c : Equiv.Perm α).supportFinset ∩ S).card) =
       S.card := by
-  let t : Equiv.Perm α → Finset α := fun c ↦ c.support ∩ S
+  let t : Equiv.Perm α → Finset α := fun c ↦ c.supportFinset ∩ S
   have hpair : (↑h.cycleFactorsFinset : Set (Equiv.Perm α)).PairwiseDisjoint t := by
     intro c hc d hd hcd
     have hdisj := h.cycleFactorsFinset_pairwise_disjoint hc hd hcd
-    exact hdisj.disjoint_support.mono inf_le_left inf_le_left
+    exact hdisj.disjoint_supportFinset.mono inf_le_left inf_le_left
   have hunion : h.cycleFactorsFinset.biUnion t = S := by
     ext i
     constructor
@@ -511,11 +511,11 @@ theorem sum_cycleSupport_inter_card
     · intro hi
       have hisupp := hS hi
       obtain ⟨c, hc, hic⟩ :=
-        Equiv.Perm.mem_support_iff_mem_support_of_mem_cycleFactorsFinset.mp hisupp
+        Equiv.Perm.mem_supportFinset_iff_mem_supportFinset_of_mem_cycleFactorsFinset.mp hisupp
       exact Finset.mem_biUnion.mpr ⟨c, hc, Finset.mem_inter.mpr ⟨hic, hi⟩⟩
   calc
     (∑ c : h.cycleFactorsFinset,
-        ((c : Equiv.Perm α).support ∩ S).card) =
+        ((c : Equiv.Perm α).supportFinset ∩ S).card) =
         ∑ c ∈ h.cycleFactorsFinset, (t c).card := by
       simpa [t] using Finset.sum_coe_sort h.cycleFactorsFinset
         (fun c ↦ (t c).card)
@@ -526,13 +526,13 @@ theorem sum_cycleSupport_inter_card
 theorem sum_cycleSupport_inter_card_le
     {α : Type*} [Fintype α] [DecidableEq α]
     (h : Equiv.Perm α) (S : Finset α) :
-    (∑ c : h.cycleFactorsFinset, ((c : Equiv.Perm α).support ∩ S).card) ≤
+    (∑ c : h.cycleFactorsFinset, ((c : Equiv.Perm α).supportFinset ∩ S).card) ≤
       S.card := by
-  let t : Equiv.Perm α → Finset α := fun c ↦ c.support ∩ S
+  let t : Equiv.Perm α → Finset α := fun c ↦ c.supportFinset ∩ S
   have hpair : (↑h.cycleFactorsFinset : Set (Equiv.Perm α)).PairwiseDisjoint t := by
     intro c hc d hd hcd
     have hdisj := h.cycleFactorsFinset_pairwise_disjoint hc hd hcd
-    exact hdisj.disjoint_support.mono inf_le_left inf_le_left
+    exact hdisj.disjoint_supportFinset.mono inf_le_left inf_le_left
   have hsubset : h.cycleFactorsFinset.biUnion t ⊆ S := by
     intro i hi
     obtain ⟨c, _, hi⟩ := Finset.mem_biUnion.mp hi
@@ -541,7 +541,7 @@ theorem sum_cycleSupport_inter_card_le
   rw [Finset.card_biUnion hpair] at hcard
   calc
     (∑ c : h.cycleFactorsFinset,
-        ((c : Equiv.Perm α).support ∩ S).card) =
+        ((c : Equiv.Perm α).supportFinset ∩ S).card) =
         ∑ c ∈ h.cycleFactorsFinset, (t c).card := by
       simpa [t] using Finset.sum_coe_sort h.cycleFactorsFinset
         (fun c ↦ (t c).card)
@@ -551,20 +551,20 @@ theorem sum_cycleSupport_inter_card_le
 noncomputable def cycleGoodCount
     {n : ℕ} (η : ℝ) (P : Matrix (Fin n) (Fin n) ℝ)
     (h : Equiv.Perm (Fin n)) (c : h.cycleFactorsFinset) : ℕ :=
-  ((c : Equiv.Perm (Fin n)).support ∩ goodRows η P).card
+  ((c : Equiv.Perm (Fin n)).supportFinset ∩ goodRows η P).card
 
 /-- Counts the bad rows in a permutation cycle factor's support. -/
 noncomputable def cycleBadCount
     {n : ℕ} (η : ℝ) (P : Matrix (Fin n) (Fin n) ℝ)
     (h : Equiv.Perm (Fin n)) (c : h.cycleFactorsFinset) : ℕ :=
-  ((c : Equiv.Perm (Fin n)).support ∩ badRows η P).card
+  ((c : Equiv.Perm (Fin n)).supportFinset ∩ badRows η P).card
 
 /-- Sums the long-component good-row contribution over all cycle factors of the permutation. -/
 noncomputable def longCycleGoodRows
     {n : ℕ} (η : ℝ) (P : Matrix (Fin n) (Fin n) ℝ)
     (h : Equiv.Perm (Fin n)) : ℕ :=
   ∑ c : h.cycleFactorsFinset,
-    longComponentGoodRows (c : Equiv.Perm (Fin n)).support.card
+    longComponentGoodRows (c : Equiv.Perm (Fin n)).supportFinset.card
       (cycleGoodCount η P h c)
 
 /-- Indicator that a nontrivial alternating component has exactly two rows,
@@ -572,7 +572,7 @@ both of them good.  Such a component is one of the paper's clean pairs. -/
 noncomputable def cleanCycleIndicator
     {n : ℕ} (η : ℝ) (P : Matrix (Fin n) (Fin n) ℝ)
     (h : Equiv.Perm (Fin n)) (c : h.cycleFactorsFinset) : ℕ :=
-  if (c : Equiv.Perm (Fin n)).support.card = 2 ∧
+  if (c : Equiv.Perm (Fin n)).supportFinset.card = 2 ∧
       cycleGoodCount η P h c = 2 then 1 else 0
 
 /-- Sums clean-cycle indicators over the permutation's cycle factors. -/
@@ -585,10 +585,10 @@ theorem cycleGoodCount_add_cycleBadCount
     {n : ℕ} (η : ℝ) (P : Matrix (Fin n) (Fin n) ℝ)
     (h : Equiv.Perm (Fin n)) (c : h.cycleFactorsFinset) :
     cycleGoodCount η P h c + cycleBadCount η P h c =
-      (c : Equiv.Perm (Fin n)).support.card := by
+      (c : Equiv.Perm (Fin n)).supportFinset.card := by
   have hdisj : Disjoint
-      ((c : Equiv.Perm (Fin n)).support ∩ goodRows η P)
-      ((c : Equiv.Perm (Fin n)).support ∩ badRows η P) :=
+      ((c : Equiv.Perm (Fin n)).supportFinset ∩ goodRows η P)
+      ((c : Equiv.Perm (Fin n)).supportFinset ∩ badRows η P) :=
     (goodRows_disjoint_badRows η P).mono inf_le_right inf_le_right
   rw [cycleGoodCount, cycleBadCount,
     ← Finset.card_union_of_disjoint hdisj]
@@ -619,12 +619,12 @@ theorem alternating_component_accounting
         ((alternatingRowPerm f g).cycleFactorsFinset.card : ℝ) := by
   let h := alternatingRowPerm f g
   let k : h.cycleFactorsFinset → ℕ :=
-    fun c ↦ (c : Equiv.Perm (Fin n)).support.card
+    fun c ↦ (c : Equiv.Perm (Fin n)).supportFinset.card
   let gc : h.cycleFactorsFinset → ℕ := cycleGoodCount η P h
   let bc : h.cycleFactorsFinset → ℕ := cycleBadCount η P h
   have hk2 : ∀ c, 2 ≤ k c := by
     intro c
-    exact (Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.two_le_card_support
+    exact (Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.two_le_card_supportFinset
   have hpartition : ∀ c, gc c + bc c = k c := by
     intro c
     exact cycleGoodCount_add_cycleBadCount η P h c
@@ -633,7 +633,7 @@ theorem alternating_component_accounting
     (fun c hc ↦ False.elim (by
       have hc2 := hk2 c
       omega))
-  have hgoodSupport : goodRows η P ⊆ h.support := by
+  have hgoodSupport : goodRows η P ⊆ h.supportFinset := by
     intro i hi
     have hgood : IsGoodRow η (P i) := by simpa [goodRows] using hi
     exact goodRow_mem_alternating_support hP f g hheavy hgood
@@ -707,12 +707,12 @@ theorem alternating_cleanCycle_count
       2 * cleanCycleCount η P (alternatingRowPerm f g) := by
   let h := alternatingRowPerm f g
   let k : h.cycleFactorsFinset → ℕ :=
-    fun c ↦ (c : Equiv.Perm (Fin n)).support.card
+    fun c ↦ (c : Equiv.Perm (Fin n)).supportFinset.card
   let gc : h.cycleFactorsFinset → ℕ := cycleGoodCount η P h
   let bc : h.cycleFactorsFinset → ℕ := cycleBadCount η P h
   have hk2 : ∀ c, 2 ≤ k c := by
     intro c
-    exact (Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.two_le_card_support
+    exact (Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.two_le_card_supportFinset
   have hpoint : ∀ c, gc c ≤
       2 * cleanCycleIndicator η P h c + bc c +
         longComponentGoodRows (k c) (gc c) := by
@@ -725,14 +725,14 @@ theorem alternating_cleanCycle_count
       have hkEq : k c = 2 := by omega
       by_cases hg2 : gc c = 2
       · have hclean :
-            (c : Equiv.Perm (Fin n)).support.card = 2 ∧
+            (c : Equiv.Perm (Fin n)).supportFinset.card = 2 ∧
               cycleGoodCount η P h c = 2 := by
           simpa [k, gc] using And.intro hkEq hg2
         rw [cleanCycleIndicator, ite_eq_left hclean]
         simp only [ge_iff_le]
         omega
       · have hgb : gc c ≤ bc c := by omega
-        have hnotclean : ¬((c : Equiv.Perm (Fin n)).support.card = 2 ∧
+        have hnotclean : ¬((c : Equiv.Perm (Fin n)).supportFinset.card = 2 ∧
               cycleGoodCount η P h c = 2) := by
           intro hclean
           exact hg2 (by simpa [gc] using hclean.2)
@@ -747,7 +747,7 @@ theorem alternating_cleanCycle_count
         longCycleGoodRows η P h := by
     simpa [cleanCycleCount, longCycleGoodRows,
       Finset.sum_add_distrib, Finset.mul_sum] using hsum
-  have hgoodSupport : goodRows η P ⊆ h.support := by
+  have hgoodSupport : goodRows η P ⊆ h.supportFinset := by
     intro i hi
     have hgood : IsGoodRow η (P i) := by simpa [goodRows] using hi
     exact goodRow_mem_alternating_support hP f g hheavy hgood

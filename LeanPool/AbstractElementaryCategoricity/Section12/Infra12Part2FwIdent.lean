@@ -140,13 +140,13 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     intro ι q hq hquery
     -- each designated-part query term is the transport of a boundary occurrence
     have hocc : ∀ i : ι, ∃ o : Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-      (X.vertex s.1).carrier,
+      (X.vertex s.val).carrier,
         Tm.E.realize (SupportTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) (q i).2) =
-        pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)) := by
+        pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.val o.1.property o.2)) := by
       intro i
-      obtain ⟨s0, hs0, hA⟩ := hpart (q i).1.1 (q i).1.2
-      obtain ⟨x, hx⟩ := infra_12_2_id_query_in Tm d h pY φ s0 hs0 (q i).1.1 hA (q i).2
+      obtain ⟨s0, hs0, hA⟩ := hpart (q i).1.val (q i).1.property
+      obtain ⟨x, hx⟩ := infra_12_2_id_query_in Tm d h pY φ s0 hs0 (q i).1.val hA (q i).2
       exact ⟨⟨⟨s0, hs0⟩, x⟩, hx⟩
     choose occ' hocc' using hocc
     let rq' : ι → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ) := fun i =>
@@ -184,14 +184,15 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     exact N3 _ ((le_max_right _ _).trans (le_self_add.trans le_self_add)) hquery
   -- the query of the goal, represented in designated parts
   have hout : ∀ i : γ, ∃ q : Σ A : 𝒜, SupportTerm Tm.E.lab Tm.E.arity
-      ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A.1),
+      ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A.val),
       Tm.E.realize (SupportTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) q.2) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ _)
-          (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
+          (h.onFace (occ i).1.val (occ i).1.property (occ i).2)) := by
     intro i
-    obtain ⟨A, hA𝒜, hA⟩ := hface (occ i).1.1 (occ i).1.2
-    obtain ⟨r, hr⟩ := infra_12_2_id_query_out Tm d h pY φ (occ i).1.1 (occ i).1.2 A hA (occ i).2
+    obtain ⟨A, hA𝒜, hA⟩ := hface (occ i).1.val (occ i).1.property
+    obtain ⟨r, hr⟩ := infra_12_2_id_query_out Tm d h pY φ (occ i).1.val
+      (occ i).1.property A hA (occ i).2
     exact ⟨⟨⟨A, hA𝒜⟩, r⟩, hr⟩
   choose q hq using hout
   have hquery : #((β ⊕ α) ⊕ γ) ≤ σ + τ + #γ := by

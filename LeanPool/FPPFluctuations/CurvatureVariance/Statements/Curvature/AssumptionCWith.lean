@@ -46,6 +46,6 @@ def AssumptionCWith {m : ℕ} (μ : PtNorm m) (ξ : Pt m) (δ r M c : ℝ) : Pro
   ∃ ℓ : Module.Dual ℝ (Submodule.span ℝ {ξ})ᗮ, ∃ q : QuadraticForm ℝ (Submodule.span ℝ {ξ})ᗮ,
     (∀ h, c * ‖h‖ ^ 2 ≤ q h) ∧
       ∀ h : (Submodule.span ℝ {ξ})ᗮ, ‖h‖ ≤ r →
-        |μ.1 (ξ + h) - μ.1 ξ - ℓ h - q h| ≤ M * ‖h‖ ^ (2 + δ)
+        |μ.val (ξ + h) - μ.val ξ - ℓ h - q h| ≤ M * ‖h‖ ^ (2 + δ)
 
 end CurvatureVariance

@@ -56,7 +56,7 @@ theorem mem_dual_closure_iff_eval_le_iSup {E : Type*} [NormedAddCommGroup E] [No
     obtain ⟨Φ, u, hΦ, hu⟩ := geometric_hahn_banach_closed_point hC.closure isClosed_closure hL
     obtain ⟨v, rfl⟩ := hE Φ
     have hle : ⨆ F : C, ((F : StrongDual ℝ E) v : EReal) ≤ (u : EReal) :=
-      iSup_le fun F => EReal.coe_le_coe_iff.2 (hΦ F (subset_closure F.2)).le
+      iSup_le fun F => EReal.coe_le_coe_iff.2 (hΦ F (subset_closure F.property)).le
     have := EReal.coe_le_coe_iff.1 ((h v).trans hle)
     exact absurd hu (not_lt.2 this)
 

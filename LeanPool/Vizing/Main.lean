@@ -97,7 +97,7 @@ omit [Fintype V] [DecidableEq V] [Fintype C] [DecidableEq C] in
 /-- Totality supplies a colour on every actual edge, even for an empty palette. -/
 lemma edgeOption_ne_none (c : PEC G C)
     (htot : ∀ u v, G.Adj u v → c.col u v ≠ none) (e : G.edgeSet) :
-    c.edgeOption e.1 ≠ none := by
+    c.edgeOption e.val ≠ none := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.inductionOn with
   | hf u v =>
@@ -112,7 +112,7 @@ noncomputable def edgeColor (c : PEC G C)
 omit [Fintype V] [DecidableEq V] [Fintype C] [DecidableEq C] in
 lemma edgeOption_eq_some_edgeColor (c : PEC G C)
     (htot : ∀ u v, G.Adj u v → c.col u v ≠ none) (e : G.edgeSet) :
-    c.edgeOption e.1 = some (c.edgeColor htot e) :=
+    c.edgeOption e.val = some (c.edgeColor htot e) :=
   Classical.choose_spec (Option.ne_none_iff_exists'.mp (c.edgeOption_ne_none htot e))
 
 /-- A total proper partial colouring gives a colouring of the line graph. -/

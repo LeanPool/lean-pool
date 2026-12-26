@@ -76,9 +76,9 @@ private theorem scPair_record_factor_le {ρ L s n : ℝ} (hρ : 0 < ρ) (hρ' : 
 
 /-- A steep trial can be transferred back from the reciprocal slope and the longer length. -/
 theorem scPair_envelope_steep (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2) :
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1 / 2) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ (n s a t' : ℝ), 0 < n → 1 ≤ s → 0 < a →
       1 ≤ |t'| → |t'| ≤ 3 →
       envelopeB μ ρ (a * max 1 (((s * |t'|) / n) ^ ((1 - ρ) / 4))) (s * |t'|) (1 / |t'|) ≤

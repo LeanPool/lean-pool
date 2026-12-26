@@ -59,7 +59,7 @@ theorem isGδ_of_dense_of_completelyMetrizable {X : Type*} [TopologicalSpace X] 
           linarith
       obtain ⟨y, hy⟩ := cauchy_iff_exists_le_nhds.mp hc
       have he : (y : X) = x := tendsto_nhds_unique
-        (continuous_subtype_val.continuousAt.tendsto.mono_left hy) tendsto_comap
+        (continuous_subtypeVal.continuousAt.tendsto.mono_left hy) tendsto_comap
       exact he ▸ y.property
   rw [he]
   exact IsGδ.iInter_of_isOpen fun n ↦ isOpen_iUnion (hUopen n)

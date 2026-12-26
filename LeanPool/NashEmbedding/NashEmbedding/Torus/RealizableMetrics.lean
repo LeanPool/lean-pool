@@ -136,8 +136,8 @@ theorem realizable_translate {n : ℕ}
       obtain ⟨ N, u, hu, h ⟩ := hg;
       refine ⟨ N, fun x => u ( x - y ), ?_, ?_ ⟩;
       · constructor;
-        · exact hu.1.comp ( contDiff_id.sub contDiff_const );
-        · intro x k; have := hu.2 ( x - y ) k; simp_all +decide [ sub_eq_add_neg, add_assoc ] ;
+        · exact hu.smooth.comp ( contDiff_id.sub contDiff_const );
+        · intro x k; have := hu.periodic ( x - y ) k; simp_all +decide [ sub_eq_add_neg, add_assoc ] ;
           simpa only [ add_comm, add_left_comm, add_assoc ] using this;
       · intro x i j;
         change _ = g (x - y) i j
@@ -643,7 +643,7 @@ theorem posDefSmoothMetric_stability {n : ℕ}
               apply sub_le_iff_le_add'.2
               nlinarith [Int.lt_floor_add_one (x i / (2 * Real.pi)), Real.pi_pos,
                 mul_div_cancel₀ (x i) (by positivity : (2 * Real.pi) ≠ 0)]
-          · have := hg.smoothPeriodic.2; simp_all +decide only [IsPeriodic2Pi, ge_iff_le] ;
+          · have := hg.smoothPeriodic.periodic; simp_all +decide only [IsPeriodic2Pi, ge_iff_le] ;
             convert hK using 3;
             rw [ ← this ];
             swap;
@@ -669,7 +669,7 @@ theorem posDefSmoothMetric_stability {n : ℕ}
                   unfold matOpNorm
                   have := ContinuousLinearMap.le_opNorm ( h x |> Matrix.toLin' |>
                       LinearMap.toContinuousLinearMap ) v
-                  simpa [LinearMap.coe_toContinuousLinearMap', Matrix.toLin'_apply] using this
+                  simpa [LinearMap.coe_toContinuousLinearMap', Matrix.mulVecLin_apply] using this
                 exact le_trans ( norm_le_pi_norm ( h x *ᵥ v ) i ) h_pos;
               have h_pos : |dotProduct v (Matrix.mulVec (h x) v)| ≤ ∑ i : Fin n, |v i| * |(h
                   x).mulVec v i| := by

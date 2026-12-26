@@ -36,11 +36,12 @@ private theorem horientationExists :
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), (ProperBandQuadruple q) → (∀ (Cᵢ : BandCircle), ∀ (i
-            : Fin 3), (q i.succ = Cᵢ.1.1) → (∃ o : Bool, Cᵢ.1.1.1 = 1 → UnitOccurrenceOrientation
+            : Fin 3), (q i.succ = Cᵢ.val.val) → (∃ o : Bool, Cᵢ.val.val.1 = 1
+              → UnitOccurrenceOrientation
             q i o)) ) := by
   classical
   intro q hq Cᵢ i hCᵢ
-  by_cases hc : Cᵢ.1.1.1 = 1
+  by_cases hc : Cᵢ.val.val.1 = 1
   · obtain ⟨o, ho⟩ := (UnitOccurrenceOrientationUnique.1 q hq i
       (by simpa only [hCᵢ] using hc)).exists
     exact ⟨o, fun _ => ho⟩
@@ -64,15 +65,15 @@ private theorem hOminus :
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), ∀ (Cᵢ : BandCircle), ∀ (i : Fin 3), ∀ (Rminus :
-            ProtoTile), ∀ (hseed : PartialOdometer), (TileOdometer Cᵢ.1.1 Rminus hseed) → (
+            ProtoTile), ∀ (hseed : PartialOdometer), (TileOdometer Cᵢ.val.val Rminus hseed) → (
         let d : GaussianInt := -BandVectors.2 (q ((i + 1).succ)) (q i.succ)
         let hminus := PartialOdometerAffineTranslate hseed 0 d 0
-        (TileTranslation Rminus (0 : GaussianInt) = Rminus) → (TileOdometer Cᵢ.1.1 Rminus
+        (TileTranslation Rminus (0 : GaussianInt) = Rminus) → (TileOdometer Cᵢ.val.val Rminus
             hminus)) ) := by
   classical
   intro q Cᵢ i Rminus hseed hseedO d hminus htranslateZero
   rw [← htranslateZero]
-  exact TileOdometerAffineTranslation Cᵢ.1.1 Rminus hseed 0 d 0 hseedO
+  exact TileOdometerAffineTranslation Cᵢ.val.val Rminus hseed 0 d 0 hseedO
 
 private theorem hsminus :
     (by
@@ -100,8 +101,9 @@ private theorem hC₀positive :
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), (ProperBandQuadruple q) → (∀ (C₀ : BandCircle), ∀ (Cᵢ
-            : BandCircle), ∀ (i : Fin 3), (q (0 : Fin (4 : ℕ)) = C₀.1.1) → ((q i.succ = Cᵢ.1.1) →
-            (((0 : ℤ) < Cᵢ.1.1.1) → (0 < C₀.1.1.1)))) ) := by
+            : BandCircle), ∀ (i : Fin 3), (q (0 : Fin (4 : ℕ)) = C₀.val.val)
+              → ((q i.succ = Cᵢ.val.val) →
+            (((0 : ℤ) < Cᵢ.val.val.1) → (0 < C₀.val.val.1)))) ) := by
   classical
   intro q hq C₀ Cᵢ i hC₀ hCᵢ hpositive
   have hlt := hq.2 i
@@ -113,26 +115,27 @@ private theorem hbarO :
     (by
       classical
       exact
-        ∀ (C₀ : BandCircle), ∀ (T₀ : ProtoTile), ∀ (h₀ : PartialOdometer), (TileOdometer C₀.1.1
+        ∀ (C₀ : BandCircle), ∀ (T₀ : ProtoTile), ∀ (h₀ : PartialOdometer), (TileOdometer C₀.val.val
             T₀ h₀) → (∀ (centerShift : GaussianInt),
         let hbar := PartialOdometerAffineTranslate
           (PartialOdometerHalfTurn h₀) centerShift 0 0
         let Tbar := TileTranslation (TileHalfTurn T₀) centerShift
-        TileOdometer C₀.1.1 Tbar hbar) ) := by
+        TileOdometer C₀.val.val Tbar hbar) ) := by
   classical
   intro C₀ T₀ h₀ hO₀ centerShift hbar Tbar
-  exact TileOdometerAffineTranslation C₀.1.1 (TileHalfTurn T₀)
+  exact TileOdometerAffineTranslation C₀.val.val (TileHalfTurn T₀)
     (PartialOdometerHalfTurn h₀) centerShift 0 0
-    (TileOdometerCentralSymmetry C₀.1.1 T₀ h₀ hO₀).1
+    (TileOdometerCentralSymmetry C₀.val.val T₀ h₀ hO₀).1
 
 private theorem hsumCentroid :
     (by
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), ∀ (C₀ : BandCircle), ∀ (Cᵢ : BandCircle), ∀ (i : Fin
-            3), (q (0 : Fin (4 : ℕ)) = C₀.1.1) → ((q i.succ = Cᵢ.1.1) → (∀ (T₀ : ProtoTile), ∀
+            3), (q (0 : Fin (4 : ℕ)) = C₀.val.val) → ((q i.succ = Cᵢ.val.val)
+              → (∀ (T₀ : ProtoTile), ∀
             (Rminus : ProtoTile), ∀ (Rplus : ProtoTile), ∀ (q' : Fin (4 : ℕ) →
-            CircleCoordinates), (q' (0 : Fin (4 : ℕ)) = C₀.1.1) → ((q' i.succ = Cᵢ.1.1) →
+            CircleCoordinates), (q' (0 : Fin (4 : ℕ)) = C₀.val.val) → ((q' i.succ = Cᵢ.val.val) →
             ((TileCentroid Rminus - TileCentroid T₀ = (1 / 2 : ℝ) • GaussianRealPoint
             (BandVectors.1 (q' i.succ) (q' (0 : Fin (4 : ℕ))) - BandVectors.1 (q' (0 : Fin (4 :
             ℕ))) (q' i.succ))) → ((TileCentroid Rplus - TileCentroid T₀ = (1 / 2 : ℝ) •
@@ -413,18 +416,18 @@ private theorem hRplusBand :
         ∀ (Cᵢ : BandCircle)
           (base Rplus : ProtoTile),
           BandPrototile
-              Cᵢ.1.1
+              Cᵢ.val.val
               base →
             Rplus ∈
                 RegularTileFamily base
                   (TilingLattice Cᵢ) →
               BandPrototile
-                Cᵢ.1.1
+                Cᵢ.val.val
                 Rplus) := by
   classical
   intro Cᵢ base Rplus hbase hRplus
   rcases hRplus with ⟨w, hw, rfl⟩
-  exact BandPrototileTranslation Cᵢ.1.1 base w hbase
+  exact BandPrototileTranslation Cᵢ.val.val base w hbase
 
 private theorem hplusRawO :
     (by
@@ -434,16 +437,16 @@ private theorem hplusRawO :
             ProtoTile), ∀ (hseed : PartialOdometer), ∀ (centerShift : GaussianInt),
         let d : GaussianInt := -BandVectors.2 (q ((i + 1).succ)) (q i.succ)
         let hminus := PartialOdometerAffineTranslate hseed 0 d 0
-        (TileOdometer Cᵢ.1.1 Rminus hminus) → (∀ (couter : GaussianInt),
+        (TileOdometer Cᵢ.val.val Rminus hminus) → (∀ (couter : GaussianInt),
         let a : GaussianInt := -couter
         let hplus := PartialOdometerAffineTranslate
           (PartialOdometerHalfTurn hminus) centerShift a 0
-        TileOdometer Cᵢ.1.1 (TileTranslation (TileHalfTurn Rminus) centerShift) hplus) ) := by
+        TileOdometer Cᵢ.val.val (TileTranslation (TileHalfTurn Rminus) centerShift) hplus) ) := by
   classical
   intro q Cᵢ i Rminus hseed centerShift d hminus hOminus couter a hplus
-  exact TileOdometerAffineTranslation Cᵢ.1.1 (TileHalfTurn Rminus)
+  exact TileOdometerAffineTranslation Cᵢ.val.val (TileHalfTurn Rminus)
     (PartialOdometerHalfTurn hminus) centerShift a 0
-    (TileOdometerCentralSymmetry Cᵢ.1.1 Rminus hminus hOminus).1
+    (TileOdometerCentralSymmetry Cᵢ.val.val Rminus hminus hOminus).1
 
 private theorem hslopeDifferenceRe :
     (by
@@ -567,17 +570,17 @@ private theorem hbackRawO :
         let a : GaussianInt := -couter
         let hplus := PartialOdometerAffineTranslate
           (PartialOdometerHalfTurn hminus) centerShift a 0
-        (TileOdometer Cᵢ.1.1 Rplus hplus) → (
+        (TileOdometer Cᵢ.val.val Rplus hplus) → (
         let hback := PartialOdometerAffineTranslate
           (PartialOdometerHalfTurn hplus) centerShift a 0
-        TileOdometer Cᵢ.1.1 (TileTranslation (TileHalfTurn Rplus) centerShift) hback) ) := by
+        TileOdometer Cᵢ.val.val (TileTranslation (TileHalfTurn Rplus) centerShift) hback) ) := by
   classical
   intro q Cᵢ i Rplus hseed centerShift d hminus couter a hplus hOplus hback
-  change TileOdometer Cᵢ.1.1 (TileTranslation (TileHalfTurn Rplus) centerShift)
+  change TileOdometer Cᵢ.val.val (TileTranslation (TileHalfTurn Rplus) centerShift)
     (PartialOdometerAffineTranslate (PartialOdometerHalfTurn hplus) centerShift a 0)
-  exact TileOdometerAffineTranslation Cᵢ.1.1 (TileHalfTurn Rplus)
+  exact TileOdometerAffineTranslation Cᵢ.val.val (TileHalfTurn Rplus)
     (PartialOdometerHalfTurn hplus) centerShift a 0
-    (TileOdometerCentralSymmetry Cᵢ.1.1 Rplus hplus hOplus).1
+    (TileOdometerCentralSymmetry Cᵢ.val.val Rplus hplus hOplus).1
 
 private theorem haEndpoint :
     (by
@@ -940,8 +943,8 @@ private theorem hpositive' :
     (by
       classical
       exact
-        ∀ (Cᵢ : BandCircle), ∀ (i : Fin 3), ((0 : ℤ) < Cᵢ.1.1.1) → (∀ (q' : Fin (4 : ℕ) →
-            CircleCoordinates), (q' i.succ = Cᵢ.1.1) → (0 < (q' i.succ).1)) ) := by
+        ∀ (Cᵢ : BandCircle), ∀ (i : Fin 3), ((0 : ℤ) < Cᵢ.val.val.1) → (∀ (q' : Fin (4 : ℕ) →
+            CircleCoordinates), (q' i.succ = Cᵢ.val.val) → (0 < (q' i.succ).1)) ) := by
   classical
   intro Cᵢ i hpositive q' hqi
   rw [hqi]
@@ -990,7 +993,7 @@ private theorem htilesHead :
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), ∀ (Cᵢ : BandCircle), ∀ (i : Fin 3), ∀
-            (horientationExists : ∃ o : Bool, Cᵢ.1.1.1 = 1 → UnitOccurrenceOrientation q i o),
+            (horientationExists : ∃ o : Bool, Cᵢ.val.val.1 = 1 → UnitOccurrenceOrientation q i o),
         let orientation := Classical.choose horientationExists
         ∀ (base : ProtoTile), ∀ (Rminus : ProtoTile), ∀ (Rplus : ProtoTile), ∀ (tiles : List
             ProtoTile), (TileString Cᵢ orientation base Rminus Rplus tiles) → (tiles.head? = some
@@ -1006,7 +1009,7 @@ private theorem htilesLast :
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), ∀ (Cᵢ : BandCircle), ∀ (i : Fin 3), ∀
-            (horientationExists : ∃ o : Bool, Cᵢ.1.1.1 = 1 → UnitOccurrenceOrientation q i o),
+            (horientationExists : ∃ o : Bool, Cᵢ.val.val.1 = 1 → UnitOccurrenceOrientation q i o),
         let orientation := Classical.choose horientationExists
         ∀ (base : ProtoTile), ∀ (Rminus : ProtoTile), ∀ (Rplus : ProtoTile), ∀ (tiles : List
             ProtoTile), (TileString Cᵢ orientation base Rminus Rplus tiles) → (tiles.getLast? =
@@ -1624,7 +1627,7 @@ private theorem htilesPairwise :
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), ∀ (Cᵢ : BandCircle), ∀ (i : Fin 3), ∀
-            (horientationExists : ∃ o : Bool, Cᵢ.1.1.1 = 1 → UnitOccurrenceOrientation q i o),
+            (horientationExists : ∃ o : Bool, Cᵢ.val.val.1 = 1 → UnitOccurrenceOrientation q i o),
         let orientation := Classical.choose horientationExists
         ∀ (base : ProtoTile), ∀ (Rminus : ProtoTile), ∀ (Rplus : ProtoTile), ∀ (tiles : List
             ProtoTile), (TileString Cᵢ orientation base Rminus Rplus tiles) → (tiles.Pairwise
@@ -1682,7 +1685,7 @@ private theorem hTband :
           (Cᵢ : BandCircle) (i : Fin (3 : ℕ))
           (horientationExists :
             ∃ (o : Bool),
-              Cᵢ.1.1.1 =
+              Cᵢ.val.val.1 =
                   (1 : ℤ) →
                 UnitOccurrenceOrientation q i o),
           let orientation := Classical.choose horientationExists;
@@ -1694,7 +1697,7 @@ private theorem hTband :
                   (List.drop (1 : ℕ) xs).dropLast.Sublist xs) →
                 ∀ T ∈ (List.drop (1 : ℕ) reverseTiles).dropLast,
                   BandPrototile
-                    Cᵢ.1.1
+                    Cᵢ.val.val
                     T) := by
   classical
   intro q Cᵢ i horientationExists orientation base Rminus Rplus reverseTiles hreverse
@@ -1702,7 +1705,7 @@ private theorem hTband :
   rcases hreverse with ⟨hbaseR, _, _, _, hmemR, _, _⟩
   have hTmem : T ∈ reverseTiles := (trimSublist reverseTiles).subset hT
   rcases hmemR T hTmem with ⟨v, hv, rfl⟩
-  exact BandPrototileTranslation Cᵢ.1.1 base v hbaseR
+  exact BandPrototileTranslation Cᵢ.val.val base v hbaseR
 
 private theorem hcentralTarget :
     (by
@@ -1718,11 +1721,12 @@ private theorem hcentralTarget :
           (TileTranslation (TileHalfTurn T) centerShift).cells = U.cells
         ∀ (T : ProtoTile), ∀ (g : PartialOdometer), ∀ (U : ProtoTile), ∀ (h : PartialOdometer),
             (cellRelation (U, h).1 (T, g).1 ∧ (T, g).2 = PartialOdometerAffineTranslate
-            (PartialOdometerHalfTurn (U, h).2) centerShift a b) → ((AncestorOdometer Cᵢ.1.1
-            C₀.1.1 (TileTranslation (TileHalfTurn U) centerShift) (TileTranslation (TileHalfTurn
+            (PartialOdometerHalfTurn (U, h).2) centerShift a b) → ((AncestorOdometer Cᵢ.val.val
+            C₀.val.val (TileTranslation (TileHalfTurn U) centerShift) (TileTranslation (TileHalfTurn
             T₀) centerShift) (PartialOdometerAffineTranslate (PartialOdometerHalfTurn h)
             centerShift a b) (PartialOdometerAffineTranslate (PartialOdometerHalfTurn h₀)
-            centerShift a b)) → (AncestorOdometer Cᵢ.1.1 C₀.1.1 (TileTranslation (TileHalfTurn U)
+            centerShift a b)) → (AncestorOdometer Cᵢ.val.val C₀.val.val
+              (TileTranslation (TileHalfTurn U)
             centerShift) (TileTranslation (TileHalfTurn T₀) centerShift) g houterAffine)) ) := by
   classical
   intro C₀ Cᵢ T₀ h₀ centerShift couter eouter a b houterAffine cellRelation T g U h hpairedData
@@ -1737,15 +1741,17 @@ end OpposingBoundaryGeometry
 
 namespace OpposingBoundaryConclusion
 
-private theorem opposingBoundaryConclusion :
+private abbrev ReverseStringTransportInputs : Prop :=
     (by
       classical
       exact
         ∀ (q : Fin 4 -> CircleCoordinates), (ProperBandQuadruple q) → (∀ (C₀ : BandCircle), ∀ (Cᵢ
-            : BandCircle), ∀ (i : Fin 3), (q (0 : Fin (4 : ℕ)) = C₀.1.1) → ((q i.succ = Cᵢ.1.1) →
+            : BandCircle), ∀ (i : Fin 3), (q (0 : Fin (4 : ℕ)) = C₀.val.val)
+              → ((q i.succ = Cᵢ.val.val) →
             (∀ (T₀ : ProtoTile), ∀ (T₀' : ProtoTile), ∀ (h₀ : PartialOdometer), ∀ (h₀' :
-            PartialOdometer), ((0 : ℤ) < Cᵢ.1.1.1) → (∀ (p₀ : Real × Real), ∀ (horientationExists
-            : ∃ o : Bool, Cᵢ.1.1.1 = 1 → UnitOccurrenceOrientation q i o),
+            PartialOdometer), ((0 : ℤ) < Cᵢ.val.val.1) → (∀ (p₀ : Real × Real), ∀
+              (horientationExists
+            : ∃ o : Bool, Cᵢ.val.val.1 = 1 → UnitOccurrenceOrientation q i o),
         let orientation := Classical.choose horientationExists;
         ∀ (base : ProtoTile), ∀ (Rminus : ProtoTile), ∀ (Rplus : ProtoTile), ∀ (tiles : List
             ProtoTile), ∀ (hseed : PartialOdometer), (BoundaryString C₀ Cᵢ i orientation T₀ base
@@ -1763,10 +1769,10 @@ private theorem opposingBoundaryConclusion :
           (BandVectors.2 (q i.succ) (q 0) + BandVectors.2 (q 0) (q i.succ));
         let d : GaussianInt := -BandVectors.2 (q ((i + 1).succ)) (q i.succ);
         let hminus := PartialOdometerAffineTranslate hseed 0 d 0;
-        (TileOdometer Cᵢ.1.1 Rminus hminus) → ((PartialOdometerSlope hminus = some pminus) → ((0
-            < C₀.1.1.1) → (
+        (TileOdometer Cᵢ.val.val Rminus hminus) → ((PartialOdometerSlope hminus = some pminus) → ((0
+            < C₀.val.val.1) → (
         let Tbar := TileTranslation (TileHalfTurn T₀) centerShift;
-        (BandPrototile C₀.1.1 T₀') → ((Tbar.cells = T₀'.cells) → (
+        (BandPrototile C₀.val.val T₀') → ((Tbar.cells = T₀'.cells) → (
                                                                                   (∀ (couter :
             GaussianInt), ∀ (eouter : ℤ),
         let a : GaussianInt := -couter;
@@ -1776,7 +1782,7 @@ private theorem opposingBoundaryConclusion :
         (h₀' = houterAffine) → (
         let hplus := PartialOdometerAffineTranslate
           (PartialOdometerHalfTurn hminus) centerShift a 0;
-        (TileOdometer Cᵢ.1.1 Rplus hplus) → ((PartialOdometerSlope hplus = some pplus) → (∀
+        (TileOdometer Cᵢ.val.val Rplus hplus) → ((PartialOdometerSlope hplus = some pplus) → (∀
             (eback : ℤ),
         let bplus : Int := -eback;
         let hminusBack := PartialOdometerAffineTranslate
@@ -1785,7 +1791,8 @@ private theorem opposingBoundaryConclusion :
             ((2 ≤ tiles.length) → (∀ (hs : List PartialOdometer), (hs.head? = some hminus) →
             ((hs.getLast? = some hplus) → ((OdometerStringRespect Cᵢ orientation base Rminus
             Rplus tiles hs) → ((∀ T ∈ (List.drop (1 : ℕ) tiles).dropLast, ∃ (h :
-            PartialOdometer), (T, h) ∈ tiles.zip hs ∧ AncestorOdometer Cᵢ.1.1 C₀.1.1 T T₀ h h₀) →
+            PartialOdometer), (T, h) ∈ tiles.zip hs ∧ AncestorOdometer Cᵢ.val.val
+              C₀.val.val T T₀ h h₀) →
             ((hs.length = tiles.length) → (
                                                              (
         let constAt : Nat → Int := fun n =>
@@ -1806,8 +1813,8 @@ private theorem opposingBoundaryConclusion :
             Rplus Rminus reverseTiles /\ OdometerStringRespect Cᵢ orientation base Rminus Rplus
             tiles hs /\ OdometerStringRespect Cᵢ orientation base Rplus Rminus reverseTiles
             reverseHs /\ hs.head? = some hminus /\ hs.getLast? = some hplus /\ reverseHs.head? =
-            some hplus /\ reverseHs.getLast? = some hminus /\ TileOdometer Cᵢ.1.1 Rminus hminus
-            /\ TileOdometer Cᵢ.1.1 Rplus hplus /\ PartialOdometerSlope hminus = some pminus /\
+            some hplus /\ reverseHs.getLast? = some hminus /\ TileOdometer Cᵢ.val.val Rminus hminus
+            /\ TileOdometer Cᵢ.val.val Rplus hplus /\ PartialOdometerSlope hminus = some pminus /\
             PartialOdometerSlope hplus = some pplus /\ pminus - p₀ = (1 / 2 : Real) •
             GaussianRealPoint (BandVectors.2 (q i.succ) (q 0) - BandVectors.2 (q 0) (q i.succ))
             /\ pplus - p₀ = (1 / 2 : Real) • GaussianRealPoint (BandVectors.2 (q i.succ) (q 0) +
@@ -1816,9 +1823,11 @@ private theorem opposingBoundaryConclusion :
             PartialOdometerAffineTranslate (PartialOdometerHalfTurn hminus) centerShift a bminus
             /\ hminus = PartialOdometerAffineTranslate (PartialOdometerHalfTurn hplus)
             centerShift a bplus /\ (forall T, T ∈ (tiles.drop 1).dropLast -> exists h, (T, h) ∈
-            tiles.zip hs /\ AncestorOdometer Cᵢ.1.1 C₀.1.1 T T₀ h h₀) /\ forall T, T ∈
+            tiles.zip hs /\ AncestorOdometer Cᵢ.val.val C₀.val.val T T₀ h h₀) /\ forall T, T ∈
             (reverseTiles.drop 1).dropLast -> exists h, (T, h) ∈ reverseTiles.zip reverseHs /\
-            AncestorOdometer Cᵢ.1.1 C₀.1.1 T T₀' h h₀')))))))))))))))))))))))))))))))) ) := by
+            AncestorOdometer Cᵢ.val.val C₀.val.val T T₀' h h₀')))))))))))))))))))))))))))))))) )
+
+private theorem opposingBoundaryConclusion : ReverseStringTransportInputs := by
   classical
   intro q hq C₀ Cᵢ i hC₀ hCᵢ T₀ T₀' h₀ h₀' hpositive p₀ horientationExists orientation base
       Rminus Rplus tiles hseed hboundaryOriginal hstring centerShift reverseTiles hreverse
@@ -1912,7 +1921,7 @@ private theorem opposingBoundaryConclusion :
       (List.drop_sublist 1 (tiles.zip hs))
   have htilesPairwise := OpposingBoundaryGeometry.htilesPairwise q Cᵢ i horientationExists base
       Rminus Rplus tiles hstring
-  have hstrict : Cᵢ.1.1.1 < C₀.1.1.1 := by
+  have hstrict : Cᵢ.val.val.1 < C₀.val.val.1 := by
     simpa only [hCᵢ, hC₀] using hq.2 i
   refine ⟨orientation, centerShift, base, Rminus, Rplus, tiles, reverseTiles,
     hs, gs, hminus, hplus, pminus, pplus, a, b, (0 : Int), bplus, ?_⟩
@@ -1941,15 +1950,15 @@ private theorem opposingBoundaryConclusion :
   have hhh' : h = h' := zip_pair_unique htilesPairwise hUhFull' hUhFull
   subst h'
   have hcentral := AncestorOdometerCentralCovariance
-    Cᵢ.1.1 C₀.1.1 U T₀ h h₀ centerShift a b hancestor
+    Cᵢ.val.val C₀.val.val U T₀ h h₀ centerShift a b hancestor
   have hinner := AncestorOdometerInnerSupportNormalization
-    Cᵢ.1.1 C₀.1.1 (TileTranslation (TileHalfTurn U) centerShift)
+    Cᵢ.val.val C₀.val.val (TileTranslation (TileHalfTurn U) centerShift)
     T (TileTranslation (TileHalfTurn T₀) centerShift) g houterAffine
     hpositive hstrict (OpposingBoundaryGeometry.hcentralTarget C₀ Cᵢ T₀ h₀ centerShift couter
         eouter T g U h hpairedData hcentral) (OpposingBoundaryGeometry.hTband q Cᵢ i
         horientationExists base Rminus Rplus reverseTiles hreverse trimSublist T hT) hpairedData.1
   have houter := AncestorOdometerOuterSupportNormalization
-    Cᵢ.1.1 C₀.1.1 T (TileTranslation (TileHalfTurn T₀) centerShift)
+    Cᵢ.val.val C₀.val.val T (TileTranslation (TileHalfTurn T₀) centerShift)
     T₀' g houterAffine hC₀positive hstrict hinner hT₀'band houterCells
   refine ⟨g, hreverseZipTrim.subset hTgTrim, ?_⟩
   simpa [houterAffineEq] using houter
@@ -1959,11 +1968,11 @@ end OpposingBoundaryConclusion
 theorem OpposingBoundaryOdometerStrings
     (q : Fin 4 -> CircleCoordinates) (hq : ProperBandQuadruple q)
     (C₀ Cᵢ : BandCircle) (i : Fin 3)
-    (hC₀ : q 0 = C₀.1.1) (hCᵢ : q i.succ = Cᵢ.1.1)
+    (hC₀ : q 0 = C₀.val.val) (hCᵢ : q i.succ = Cᵢ.val.val)
     (T₀ T₀' : ProtoTile) (h₀ h₀' : PartialOdometer)
-    (hO₀ : TileOdometer C₀.1.1 T₀ h₀)
-    (hO₀' : TileOdometer C₀.1.1 T₀' h₀')
-    (hpositive : 0 < Cᵢ.1.1.1)
+    (hO₀ : TileOdometer C₀.val.val T₀ h₀)
+    (hO₀' : TileOdometer C₀.val.val T₀' h₀')
+    (hpositive : 0 < Cᵢ.val.val.1)
     (p₀ p₀' : Real × Real)
     (hs₀ : PartialOdometerSlope h₀ = some p₀)
     (hs₀' : PartialOdometerSlope h₀' = some p₀')
@@ -1992,8 +2001,8 @@ theorem OpposingBoundaryOdometerStrings
         reverseTiles reverseHs /\
       hs.head? = some hminus /\ hs.getLast? = some hplus /\
       reverseHs.head? = some hplus /\ reverseHs.getLast? = some hminus /\
-      TileOdometer Cᵢ.1.1 Rminus hminus /\
-      TileOdometer Cᵢ.1.1 Rplus hplus /\
+      TileOdometer Cᵢ.val.val Rminus hminus /\
+      TileOdometer Cᵢ.val.val Rplus hplus /\
       PartialOdometerSlope hminus = some pminus /\
       PartialOdometerSlope hplus = some pplus /\
       pminus - p₀ = (1 / 2 : Real) • GaussianRealPoint
@@ -2008,10 +2017,10 @@ theorem OpposingBoundaryOdometerStrings
         centerShift a bplus /\
       (forall T, T ∈ (tiles.drop 1).dropLast ->
         exists h, (T, h) ∈ tiles.zip hs /\
-          AncestorOdometer Cᵢ.1.1 C₀.1.1 T T₀ h h₀) /\
+          AncestorOdometer Cᵢ.val.val C₀.val.val T T₀ h h₀) /\
       forall T, T ∈ (reverseTiles.drop 1).dropLast ->
         exists h, (T, h) ∈ reverseTiles.zip reverseHs /\
-          AncestorOdometer Cᵢ.1.1 C₀.1.1 T T₀' h h₀' := by
+          AncestorOdometer Cᵢ.val.val C₀.val.val T T₀' h h₀' := by
 -- BODY
   classical
   have horientationExists := OpposingBoundaryGeometry.horientationExists q hq Cᵢ i hCᵢ
@@ -2042,53 +2051,27 @@ theorem OpposingBoundaryOdometerStrings
   have hsminus := OpposingBoundaryGeometry.hsminus q i p₀ hseed pseed hseedSlope hminusSlopeCalc
   have hC₀positive := OpposingBoundaryGeometry.hC₀positive q hq C₀ Cᵢ i hC₀ hCᵢ hpositive
   have positive_cells := BandPrototileNonempty.positive
-  let hbar := PartialOdometerAffineTranslate
-    (PartialOdometerHalfTurn h₀) centerShift 0 0
+  let hbar := PartialOdometerAffineTranslate (PartialOdometerHalfTurn h₀) centerShift 0 0
   let Tbar := TileTranslation (TileHalfTurn T₀) centerShift
   have hbarO := OpposingBoundaryGeometry.hbarO C₀ T₀ h₀ hO₀ centerShift
-  have hbarBand : BandPrototile C₀.1.1 Tbar :=
-    TileOdometerBandPrototile C₀.1.1 Tbar hbar hbarO
-  have hT₀'band : BandPrototile C₀.1.1 T₀' :=
-    TileOdometerBandPrototile C₀.1.1 T₀' h₀' hO₀'
+  have hbarBand := TileOdometerBandPrototile C₀.val.val Tbar hbar hbarO
+  have hT₀'band := TileOdometerBandPrototile C₀.val.val T₀' h₀' hO₀'
   have hsumCentroid := OpposingBoundaryGeometry.hsumCentroid q C₀ Cᵢ i hC₀ hCᵢ T₀ Rminus Rplus q'
       hq0 hqi hcentroidMinus hcentroidPlus
-  have houterCells := (BandPrototileCentroidUnique C₀.1.1 Tbar T₀'
+  have houterCells := (BandPrototileCentroidUnique C₀.val.val Tbar T₀'
     hbarBand hT₀'band (OpposingBoundaryGeometry.hcentbar q i T₀ T₀' hcentroid Rminus Rplus
         centerShift hcenters hsumCentroid)).1
-  have hbarO' : TileOdometer C₀.1.1 T₀' hbar :=
-    PositiveCurvatureTileOdometerSupportTransport C₀.1.1 Tbar T₀' hbar
+  have hbarO' : TileOdometer C₀.val.val T₀' hbar :=
+    PositiveCurvatureTileOdometerSupportTransport C₀.val.val Tbar T₀' hbar
       hC₀positive hbarO hT₀'band houterCells
-  have houterUnique := TileOdometerTranslationUniqueness C₀.1.1 T₀' T₀'
+  have houterUnique := TileOdometerTranslationUniqueness C₀.val.val T₀' T₀'
     hbar h₀' hC₀positive hbarO' hO₀'
   obtain ⟨touter, htouter⟩ := houterUnique.exists
   rcases htouter with ⟨hcellShift, hanchorShift, houterData⟩
   rcases houterData with ⟨couter, eouter, hdomainShift, hvalueShift⟩
-  have hT₀'cells : T₀'.cells.Nonempty :=
-    positive_cells C₀.1.1 T₀' hC₀positive hT₀'band
-  have htranslateInjective : Function.Injective (GaussianTranslation touter) :=
-      OpposingBoundaryGeometry.htranslateInjective touter
-  have hsumReShift := congrArg (fun s : Finset GaussianInt => ∑ z ∈ s, z.re) hcellShift
-  rw [(TileTranslationFormulas T₀' touter).1,
-    Finset.sum_image htranslateInjective.injOn] at hsumReShift
-  simp only [GaussianTranslation, Zsqrtd.re_add] at hsumReShift
-  rw [Finset.sum_add_distrib, Finset.sum_const] at hsumReShift
-  simp only [nsmul_eq_mul] at hsumReShift
-  have hcardCastNe : (T₀'.cells.card : Int) ≠ 0 := by
-    exact_mod_cast hT₀'cells.card_pos.ne'
-  have hmulRe : (T₀'.cells.card : Int) * touter.re = 0 := by
-    linarith
-  have htRe : touter.re = 0 := (mul_eq_zero.mp hmulRe).resolve_left hcardCastNe
-  have hsumImShift := congrArg (fun s : Finset GaussianInt => ∑ z ∈ s, z.im) hcellShift
-  rw [(TileTranslationFormulas T₀' touter).1,
-    Finset.sum_image htranslateInjective.injOn] at hsumImShift
-  simp only [GaussianTranslation, Zsqrtd.im_add] at hsumImShift
-  rw [Finset.sum_add_distrib, Finset.sum_const] at hsumImShift
-  simp only [nsmul_eq_mul] at hsumImShift
-  have hmulIm : (T₀'.cells.card : Int) * touter.im = 0 := by
-    linarith
-  have htIm : touter.im = 0 := (mul_eq_zero.mp hmulIm).resolve_left hcardCastNe
-  have htouterZero : touter = 0 := by
-    apply Zsqrtd.ext <;> assumption
+  have hT₀'cells := positive_cells C₀.val.val T₀' hC₀positive hT₀'band
+  have htouterZero := OpposingBoundaryGeometry.finiteTranslationFix T₀' touter
+    hT₀'cells hcellShift
   have hbarDomains := OpposingBoundaryGeometry.hbarDomains h₀ h₀' centerShift touter hdomainShift
       htouterZero
   let a : GaussianInt := -couter
@@ -2106,12 +2089,11 @@ theorem OpposingBoundaryOdometerStrings
         change PartialOdometerSlope houterAffine = some p₀'
         rw [← houterAffineEq]
         exact hs₀')))
-  let hplus := PartialOdometerAffineTranslate
-    (PartialOdometerHalfTurn hminus) centerShift a 0
+  let hplus := PartialOdometerAffineTranslate (PartialOdometerHalfTurn hminus) centerShift a 0
   have hplusRawO := OpposingBoundaryGeometry.hplusRawO q Cᵢ i Rminus hseed centerShift hOminus
       couter
-  have hOplus : TileOdometer Cᵢ.1.1 Rplus hplus :=
-    PositiveCurvatureTileOdometerSupportTransport Cᵢ.1.1
+  have hOplus : TileOdometer Cᵢ.val.val Rplus hplus :=
+    PositiveCurvatureTileOdometerSupportTransport Cᵢ.val.val
       (TileTranslation (TileHalfTurn Rminus) centerShift) Rplus hplus
       hpositive hplusRawO (OpposingBoundaryGeometry.hRplusBand Cᵢ
           base Rplus hbase hRplus)
@@ -2126,22 +2108,19 @@ theorem OpposingBoundaryOdometerStrings
   have hsplus := OpposingBoundaryGeometry.hsplus q i p₀ hseed centerShift hsminus couter
       hplusSlopeCalc
   have finiteTranslationFix := OpposingBoundaryGeometry.finiteTranslationFix
-  have hRminusBand := OpposingBoundaryGeometry.hRminusBand Cᵢ base
-      Rminus hbase hRminus
-  let hback := PartialOdometerAffineTranslate
-    (PartialOdometerHalfTurn hplus) centerShift a 0
-  have hbackO : TileOdometer Cᵢ.1.1 Rminus hback :=
-    PositiveCurvatureTileOdometerSupportTransport Cᵢ.1.1
+  have hRminusBand := OpposingBoundaryGeometry.hRminusBand Cᵢ base Rminus hbase hRminus
+  let hback := PartialOdometerAffineTranslate (PartialOdometerHalfTurn hplus) centerShift a 0
+  have hbackO : TileOdometer Cᵢ.val.val Rminus hback :=
+    PositiveCurvatureTileOdometerSupportTransport Cᵢ.val.val
       (TileTranslation (TileHalfTurn Rplus) centerShift) Rminus hback
       hpositive (OpposingBoundaryGeometry.hbackRawO q Cᵢ i Rplus hseed centerShift couter hOplus)
           hRminusBand hplusCells
-  have hbackUnique := TileOdometerTranslationUniqueness Cᵢ.1.1 Rminus Rminus
+  have hbackUnique := TileOdometerTranslationUniqueness Cᵢ.val.val Rminus Rminus
     hback hminus hpositive hbackO hOminus
   obtain ⟨tback, htback⟩ := hbackUnique.exists
   rcases htback with ⟨hbackCells, hbackAnchor, hbackData⟩
   rcases hbackData with ⟨cback, eback, hbackDomains, hbackValues⟩
-  have hRminusCells : Rminus.cells.Nonempty :=
-    positive_cells Cᵢ.1.1 Rminus hpositive hRminusBand
+  have hRminusCells := positive_cells Cᵢ.val.val Rminus hpositive hRminusBand
   have htbackZero := finiteTranslationFix Rminus tback hRminusCells hbackCells
   have hbackSameDomain := OpposingBoundaryGeometry.hbackSameDomain q i hseed centerShift couter
       tback hbackDomains htbackZero
@@ -2158,8 +2137,7 @@ theorem OpposingBoundaryOdometerStrings
       hseed centerShift couter cback eback hbackSameDomain))) hbackBackDomain
       (OpposingBoundaryGeometry.hminusBackDomain q i hseed centerShift couter eback
       hbackSameDomain hbackBackDomain)
-  have hindexNe : (0 : Fin 4) ≠ i.succ := by
-    fin_cases i <;> decide
+  have hindexNe : (0 : Fin 4) ≠ i.succ := by fin_cases i <;> decide
   have hvectorNe : BandVectors.1 (q' 0) (q' i.succ) ≠ 0 :=
     VectorNonvanishing q' hq'.1 0 i.succ hindexNe (Or.inr (OpposingBoundaryGeometry.hpositive' Cᵢ
         i hpositive q' hqi))

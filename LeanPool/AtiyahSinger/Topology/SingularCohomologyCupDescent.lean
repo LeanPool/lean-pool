@@ -81,7 +81,7 @@ private def cupDescentRestriction (A V : Set X) :
     relativeSingularCochains R A ⟶
       relativeSingularCochains R ((Subtype.val : V → X) ⁻¹' A) :=
   (singularCochainDualFunctor R).map (relativeSingularChainsMap R
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(V, X)) (fun _ hx ↦ hx)).op
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(V, X)) (fun _ hx ↦ hx)).op
 
 private def cupDescentForget (A : Set X) :
     relativeSingularCochains R A ⟶ singularCochains R X :=
@@ -167,7 +167,7 @@ private theorem cupDescentLocalMap_natural (A V W : Set X) (h : W ⊆ V)
   let e : (ComplexShape.up ℕ).Embedding (ComplexShape.up ℕ) :=
     ComplexShape.embeddingUp'Add (1 : ℕ) r
   let f : C(W, V) := ⟨fun x ↦ ⟨x.val, h x.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let P := (relativeSingularCochainsPresheaf R A).map (homOfLE h).op
   have hc : mapCochainCocycle R P r
       (mapCochainCocycle R (cupDescentRestriction R A V) r c) =
@@ -197,7 +197,7 @@ private theorem cupDescentLocalMap_bijective (A V : Set X) (r : ℕ)
     (hlocal : ∀ p, Function.Bijective (fun a : singularCohomology R V p ↦
       relativeSingularCohomologyAction R ((Subtype.val : V → X) ⁻¹' A) p r a
         (relativeSingularCohomologyPullback R
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(V, X)) (fun _ hx ↦ hx) r
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(V, X)) (fun _ hx ↦ hx) r
             (relativeSingularCocycleClass R A r c)))) (n : ℕ) :
     Function.Bijective (homologyMap (cupDescentLocalMap R A V r c) n) := by
   let e : (ComplexShape.up ℕ).Embedding (ComplexShape.up ℕ) :=
@@ -209,7 +209,7 @@ private theorem cupDescentLocalMap_bijective (A V : Set X) (r : ℕ)
     let J := (singularCochains R V).extendHomologyIso e (j := p) rfl
     have hc : relativeSingularCocycleClass R ((Subtype.val : V → X) ⁻¹' A) r cV =
         relativeSingularCohomologyPullback R
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(V, X)) (fun _ hx ↦ hx) r
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(V, X)) (fun _ hx ↦ hx) r
             (relativeSingularCocycleClass R A r c) :=
       (mapCochainCocycle_class R (cupDescentRestriction R A V) r c).symm
     have hF : Function.Bijective (homologyMap F (p + r)) := by
@@ -217,7 +217,7 @@ private theorem cupDescentLocalMap_bijective (A V : Set X) (r : ℕ)
       have hformula : homologyMap F (p + r) ∘ J.inv = (fun a ↦
           relativeSingularCohomologyAction R ((Subtype.val : V → X) ⁻¹' A) p r a
             (relativeSingularCohomologyPullback R
-              (⟨Subtype.val, continuous_subtype_val⟩ : C(V, X)) (fun _ hx ↦ hx) r
+              (⟨Subtype.val, continuous_subtypeVal⟩ : C(V, X)) (fun _ hx ↦ hx) r
                 (relativeSingularCocycleClass R A r c))) := by
         funext a
         exact (homologyMap_relativeSingularCochainCupMap R _ r cV p a).trans
@@ -390,7 +390,7 @@ private theorem cupDescentLocalMap_restriction (A V : Set X) (r : ℕ)
       extendMap (cupDescentForget R (∅ : Set X))
         (ComplexShape.embeddingUp'Add (1 : ℕ) r) ≫ relativeSingularCochainCupMap R A r c ≫
           cupDescentRestriction R A V := by
-  let f : C(V, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(V, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hf := cupDescentForget_natural R f
     ((Subtype.val : V → X) ⁻¹' (∅ : Set X)) (∅ : Set X) (fun _ hx ↦ hx)
   change cupDescentRestriction R (∅ : Set X) V ≫ cupDescentForget R _ = _ at hf
@@ -551,7 +551,7 @@ theorem relativeSingularCohomologyAction_bijective_of_openCover
         relativeSingularCohomologyAction R
           ((Subtype.val : singularCechIntersection U t → X) ⁻¹' A) p r a
           (relativeSingularCohomologyPullback R
-            (⟨Subtype.val, continuous_subtype_val⟩ : C(singularCechIntersection U t, X))
+            (⟨Subtype.val, continuous_subtypeVal⟩ : C(singularCechIntersection U t, X))
             (fun _ hx ↦ hx) r (relativeSingularCocycleClass R A r c)))) (p : ℕ) :
     Function.Bijective (fun a : singularCohomology R X p ↦
       relativeSingularCohomologyAction R A p r a (relativeSingularCocycleClass R A r c)) := by

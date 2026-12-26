@@ -139,7 +139,7 @@ def extTF (T : StrictTree K D SD L Q μ ℓ β X PX f) (top : T.TopData) (i : Or
 /-- Read the testing points in a child of a split in the extended tree. -/
 def extTest (T : StrictTree K D SD L Q μ ℓ β X PX f) (top : T.TopData) (i : Ordinal.{u})
     (c : PSum (Order.succ i < ℓ) (Order.succ i = ℓ)) (η : Set.Iio i → Bool) (cc : Bool) (j : β) :
-    ((extC T top (Order.succ i) c (branchSnoc η cc)).vertex (extTF T top i c η j).1).carrier :=
+    ((extC T top (Order.succ i) c (branchSnoc η cc)).vertex (extTF T top i c η j).val).carrier :=
   match c with
   | .inl h => T.test i h η cc j
   | .inr h => top.test i h η cc j

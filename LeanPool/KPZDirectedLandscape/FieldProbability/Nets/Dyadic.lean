@@ -68,7 +68,7 @@ private theorem field_projection_nndist_le {S : Type*}
       have hstep : nndist (g x) (g (parent n x)) ≤
           (E n).sup (fun e => nndist (g e.1) (g e.2)) :=
         Finset.le_sup (f := fun e => nndist (g e.1) (g e.2)) (hE n x hx)
-      exact (nndist_triangle _ (g (parent n x)) _).trans
+      exact (nnDist_triangle _ (g (parent n x)) _).trans
         (by rw [add_comm]; exact add_le_add (ih _ (hparent n x)) hstep)
 
 /-- Internal dyadic nets with one parent edge per finer net point. -/

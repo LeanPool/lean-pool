@@ -233,7 +233,7 @@ theorem exists_small_cdisagreement (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ)
       ¬ N.AgreeOnTerms ({ J := L, f := e, z := z } : Placement lab arity I α)
         { J := L, f := e, z := z' } {t | Designated 𝒜 κ t ∧ termSupport t ⊆ X} := by
   obtain ⟨F₀, ιT, ε, hbase, hzF, hzF'⟩ := exists_frozenData hσinf hα e z z'
-  let col : ↥F₀.base → Fin m := fun t => κ (Classical.choose ((hbase t.1).mpr t.2))
+  let col : ↥F₀.base → Fin m := fun t => κ (Classical.choose ((hbase t.val).mpr t.property))
   let F : CFrozen lab arity σ m := ⟨F₀, col⟩
   have hcol : ∀ (i : I) (t : ↥F₀.T) (ht : t ∈ F₀.base), e i = ιT t → κ i = col ⟨t, ht⟩ := by
     intro i t ht h
@@ -319,9 +319,9 @@ theorem exists_designatedTester :
   have hY : #{t : SupportTerm lab arity I | Designated 𝒜 κ t ∧ termSupport t ⊆ X} ≤
       N.cTestBound 𝒜 σ := by
     let f : ↥{t : SupportTerm lab arity I | Designated 𝒜 κ t ∧ termSupport t ⊆ X} →
-        {t : SupportTerm lab arity I // termSupport t ⊆ X} := fun t => ⟨t.1, t.2.2⟩
+        {t : SupportTerm lab arity I // termSupport t ⊆ X} := fun t => ⟨t.val, t.property.2⟩
     have hf : Function.Injective f := fun a b h => by
-      have h1 : (f a).1 = (f b).1 := congrArg (fun x => x.1) h
+      have h1 : (f a).val = (f b).val := congrArg (fun x => x.val) h
       exact Subtype.ext h1
     refine (Cardinal.mk_le_of_injective hf).trans ?_
     refine (mk_terms_le X).trans ?_

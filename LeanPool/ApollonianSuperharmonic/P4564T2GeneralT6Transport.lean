@@ -419,37 +419,19 @@ theorem P4564T2GeneralT6Transport (q : Fin 4 → CircleCoordinates) (hq : Proper
   -- Strict normalized curvature order fixes the cyclic and orientation choices.
   have curvature := (BandPackingSymmetryCovariance g).1
   have normalized12 := cfg.order12
-  have normalized23 :
-      ((BandPackingSymmetryQuadrupleAction g
-        ![q 0, q a.succ, q (a + 1).succ, q (a + 2).succ]) 3).1 <
-      ((BandPackingSymmetryQuadrupleAction g
-        ![q 0, q a.succ, q (a + 1).succ, q (a + 2).succ]) 2).1 := GeneralT6Geometry.normalized23
-            q a g cfg
+  have normalized23 := GeneralT6Geometry.normalized23 q a g cfg
   have order_forces : a = 0 ∧ BandPackingSymmetryReversesOrientation g = false :=
       GeneralT6Geometry.order_forces q a g h12 h23 curvature
       normalized12 normalized23
   obtain ⟨rfl, hg⟩ := order_forces
-  have hrotate :
-      (![q 0, q (0 : Fin 3).succ, q (0 + 1 : Fin 3).succ,
-        q (0 + 2 : Fin 3).succ] : Fin 4 → CircleCoordinates) = q := GeneralT6Geometry.hrotate q
+  have hrotate := GeneralT6Geometry.hrotate q
   rw [hrotate] at hphase hpredecessor normalized23
   revert cert cfg
   rw [hrotate]
   intro cfg cert
-  have action (p : Fin 4 → CircleCoordinates) (i : Fin 4) :
-      BandPackingSymmetryQuadrupleAction g p i =
-        BandPackingSymmetryCircleAction g (p i) := GeneralT6Geometry.action g hg p i
+  have action := GeneralT6Geometry.action g hg
   -- The supplied phase fixes signs independently of orientation parity.
-  have transport (p : Fin 4 → CircleCoordinates) (X : ProtoTile)
-      (F : Fin 3 → Bool → ProtoTile) (hp : ProperBandQuadruple p)
-      (hX : BandPrototile (p 0) X)
-      (hF : ∀ i s, BandSubtileOccurrence p X i s (F i s))
-      (hFu : ∀ x, x ∈ X.cells ↔ ∃ i s, x ∈ (F i s).cells)
-      (hph : BandPackingSymmetryScopedPhase g p false) :
-      ∀ i s, BandSubtileOccurrence (BandPackingSymmetryQuadrupleAction g p)
-        (BandPackingSymmetryTileAction g X) i s
-        (BandPackingSymmetryTileAction g (F i s)) := GeneralT6Geometry.transport g hg p X F hp hX
-            hF hFu hph
+  have transport := GeneralT6Geometry.transport g hg
   let P' : Fin 3 → Bool → ProtoTile := fun i s => BandPackingSymmetryTileAction g (P i s)
   let Q' : Fin 3 → Bool → ProtoTile := fun i s => BandPackingSymmetryTileAction g (Q i s)
   let S' : Fin 3 → Bool → ProtoTile := fun i s => BandPackingSymmetryTileAction g (S i s)
@@ -461,35 +443,18 @@ theorem P4564T2GeneralT6Transport (q : Fin 4 → CircleCoordinates) (hq : Proper
   have hS' := transport r (P 0 false) S hr (by simpa [hr0] using (hP 0 false).1)
     hS hSu hrphase
   -- Strict order excludes the two nontrivial predecessor rotations.
-  have predecessor : BandPackingSymmetryQuadrupleAction g r = cfg.firstPredecessor :=
-      GeneralT6Geometry.predecessor q g r hr hr0 hr2 hr3 normalized23 cfg action
+  have predecessor := GeneralT6Geometry.predecessor q g r hr hr0 hr2 hr3 normalized23 cfg action
   rw [predecessor] at hQ' hS'
   -- Compare observables without asserting equality of nonempty records.
-  have compare (p : Fin 4 → CircleCoordinates) (X Y U V : ProtoTile)
-      (i : Fin 3) (s : Bool)
-      (hU : BandSubtileOccurrence p X i s U)
-      (hV : BandSubtileOccurrence p Y i s V)
-      (hXY : TileCentroid X = TileCentroid Y) :
-      U.cells = V.cells ∧ (U.cells = ∅ → U.anchor = V.anchor) ∧
-        FootprintVertices U = FootprintVertices V ∧ TileCentroid U = TileCentroid V :=
-            GeneralT6Geometry.compare p X Y U V i s hU hV hXY
+  have compare := GeneralT6Geometry.compare
   have sameP (i : Fin 3) (s : Bool) :=
     compare _ _ _ _ _ i s (hP' i s) (cert.outer_occurrence i s) rfl
   have sameQ (i : Fin 3) (s : Bool) :=
     compare _ _ _ _ _ i s (hQ' i s) (cert.plus_occurrence i s) (sameP 0 true).2.2.2
   have sameS (i : Fin 3) (s : Bool) :=
     compare _ _ _ _ _ i s (hS' i s) (cert.minus_occurrence i s) (sameP 0 false).2.2.2
-  have translated (X Y : ProtoTile) (w : GaussianInt)
-      (hc : X.cells = Y.cells) (hv : FootprintVertices X = FootprintVertices Y) :
-      FootprintVertices (TileTranslation X w) = FootprintVertices (TileTranslation Y w) ∧
-      FootprintEdges (TileTranslation X w) = FootprintEdges (TileTranslation Y w) :=
-          GeneralT6Geometry.translated X Y w hc hv
-  have samePeriodic (o : PeriodicSubtileIndex) :
-      FootprintVertices (SubtileOccurrenceInterpretation P' cert.u cert.v o) =
-        FootprintVertices (SubtileOccurrenceInterpretation cert.P cert.u cert.v o) ∧
-      FootprintEdges (SubtileOccurrenceInterpretation P' cert.u cert.v o) =
-        FootprintEdges (SubtileOccurrenceInterpretation cert.P cert.u cert.v o) :=
-            GeneralT6Geometry.samePeriodic q T g C P cfg cert sameP translated o
+  have translated := GeneralT6Geometry.translated
+  have samePeriodic := GeneralT6Geometry.samePeriodic q T g C P cfg cert sameP translated
   -- Original periodic classification and raw support are separate inputs.
   have classification := BandOriginalOccurrenceIntersectionClassification _ cfg C _ cert
   have raw := BandOrderedGeneralRawSupport _ cfg C _ cert
@@ -515,10 +480,8 @@ theorem P4564T2GeneralT6Transport (q : Fin 4 → CircleCoordinates) (hq : Proper
       (sameS _ _).2.2.1] using raw
   -- Use the same false phase for the ordered periods before pulling back.
   let L := BandPackingSymmetryVectorAction g
-  have period_u : cert.u = L (BandVectors.1 (q 0) (q 1)) := GeneralT6Geometry.period_u q T g C hg
-      hphase cfg cert
-  have period_v : cert.v = L (BandVectors.1 (q 0) (q 2)) := GeneralT6Geometry.period_v q T g C hg
-      hphase cfg cert
+  have period_u := GeneralT6Geometry.period_u q T g C hg hphase cfg cert
+  have period_v := GeneralT6Geometry.period_v q T g C hg hphase cfg cert
   obtain ⟨_, _, _, _, _, _, _, vertices_image, edges_image, subsingleton_transport,
     occurrence_transport⟩ := BandPackingSymmetryTilingTransport g
   have occurrence_image (o : PeriodicSubtileIndex) :
@@ -529,9 +492,7 @@ theorem P4564T2GeneralT6Transport (q : Fin 4 → CircleCoordinates) (hq : Proper
           T g C P cfg cert period_u period_v occurrence_transport o
   obtain ⟨f, hf, _, _⟩ := P4055T1PackingGridEquivalence g
   have linj : Function.Injective L := GeneralT6Geometry.linj g f hf
-  have mem_vertices (X : ProtoTile) (x : GaussianInt) :
-      L x ∈ FootprintVertices (BandPackingSymmetryTileAction g X) ↔
-        x ∈ FootprintVertices X := GeneralT6Geometry.mem_vertices g vertices_image linj X x
+  have mem_vertices := GeneralT6Geometry.mem_vertices g vertices_image linj
   dsimp only
   refine ⟨?_, ?_, ?_⟩
   · intro o p hop

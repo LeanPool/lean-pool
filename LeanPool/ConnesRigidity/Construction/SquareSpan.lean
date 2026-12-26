@@ -52,7 +52,7 @@ theorem swapIndex_involutive (p : OrderedTensorIndex) :
 
 /-- Coordinate extraction in the ordered tensor basis. Paper: §2. -/
 def coeffMap (i j : OrderedBasisIndex) : TensorAA →ₗ[k] k :=
-  (Finsupp.lapply (toLex (i, j))).comp (orderedTensorBasis.repr :
+  (FunLike.evalLinearMap (toLex (i, j))).comp (orderedTensorBasis.repr :
     TensorAA →ₗ[k] (OrderedTensorIndex →₀ k))
 
 /-- Flip exchanges the two ordered tensor coordinates. Paper: §2. -/

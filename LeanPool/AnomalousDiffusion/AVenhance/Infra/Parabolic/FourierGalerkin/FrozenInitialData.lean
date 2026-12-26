@@ -57,8 +57,8 @@ theorem frozenInitialData_memLp_torus {θ₀ : Vec 2 → ℝ}
     change MeasurePreserving Subtype.val
       ((volume : Measure (Vec 2)).comap (Subtype.val : cellSubtype → Vec 2))
       ((volume : Measure (Vec 2)).restrict cell)
-    exact ⟨measurable_subtype_coe, map_comap_subtype_coe hcellMeas volume⟩
-  have hθsubtype : MemLp (fun x : cellSubtype => θ₀ x.1) 2 cellMeasure := by
+    exact ⟨measurable_subtypeVal, map_comap_subtypeVal hcellMeas volume⟩
+  have hθsubtype : MemLp (fun x : cellSubtype => θ₀ x.val) 2 cellMeasure := by
     simpa [cellMeasure, Function.comp_def] using hθcell.comp_measurePreserving hmeasureCell
   let equiv := UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ))
   have hmeasureTorus : MeasurePreserving equiv (volume : Measure Torus) cellMeasure := by
@@ -67,7 +67,7 @@ theorem frozenInitialData_memLp_torus {θ₀ : Vec 2 → ℝ}
     simpa [equiv, cell, AVenhance.Infra.Torus.unitCell, AVenhance.Infra.Torus.unitCellAt] using
       UnitAddTorus.measurePreserving_equivPiIoc (a := fun _ : Fin 2 => (0 : ℝ))
   have hcomp := hθsubtype.comp_measurePreserving hmeasureTorus
-  have hfun : (fun x : Torus => θ₀ (equiv x).1) =
+  have hfun : (fun x : Torus => θ₀ (equiv x).val) =
       AVenhance.Infra.Torus.periodicToTorus θ₀ := by
     funext x
     rfl

@@ -89,6 +89,13 @@ theorem continuous_schwartzModulation_toLp (u : 𝓢(X, V)) :
       𝓕⁻ (Lp.compMeasurePreserving (c ξ) (hm ξ) ((𝓕 u).toLp 2)) := by
     rw [schwartzModulation, ← SchwartzMap.toLp_fourierInv_eq]
     congr 1
+    apply Lp.ext
+    filter_upwards [((SchwartzMap.compSubConstCLM ℂ ξ) (𝓕 u)).coeFn_toLp
+        (p := 2) (by norm_num) volume,
+      Lp.coeFn_compMeasurePreserving ((𝓕 u).toLp 2) (hm ξ),
+      (hm ξ).quasiMeasurePreserving.ae_eq_comp ((𝓕 u).coeFn_toLp (p := 2) (by norm_num) volume)]
+      with y h₁ h₂ h₃
+    exact h₁.trans (h₃.symm.trans h₂.symm)
   simp_rw [heq]
   exact continuous_fourierInv.comp ht
 
@@ -133,7 +140,7 @@ theorem continuous_schwartzModulation_h1Graph (u : 𝓢(X, V)) :
         change ((2 * Real.pi)⁻¹ : ℂ) •
           (LineDeriv.lineDerivOp d (schwartzModulation ξ u)).toLp 2 volume = _
         rw [lineDerivOp_schwartzModulation]
-        congr 1
+        simp only [← SchwartzMap.toLpCLM_apply (𝕜 := ℂ), map_add, map_smul]
       simp_rw [heq]
       exact ((continuous_schwartzModulation_toLp (LineDeriv.lineDerivOp d u)).fun_add
         ((show Continuous (fun ξ : X ↦ (2 * Real.pi * Complex.I * (inner ℝ ξ d : ℂ))) by

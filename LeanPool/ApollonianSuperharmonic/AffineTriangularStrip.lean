@@ -74,7 +74,7 @@ private theorem normOrder :
     ∀ (A : Int), ∀ (B : Int), (0 < A) → ((0 ≤ B) → ((B ≤ A) → (∃ e : Int ≃
         {z : (Int × Int) // 0 ≤ A * z.2 - B * z.1 ∧ A * z.2 - B * z.1 < A},
         ∀ m n : Int,
-          TriangularLatticeAdjacent (e m).1 (e n).1 ↔ n = m + 1 ∨ m = n + 1))) := by
+          TriangularLatticeAdjacent (e m).val (e n).val ↔ n = m + 1 ∨ m = n + 1))) := by
   classical
   intro A B hA hB hBA
   let c : Int → Int := fun r => (B * r + A - 1) / A
@@ -91,13 +91,13 @@ private theorem normOrder :
     omega
   let e : Int ≃ {z : (Int × Int) // 0 ≤ A * z.2 - B * z.1 ∧ A * z.2 - B * z.1 < A} :=
     { toFun := fun r => ⟨(r, c r), hc r⟩
-      invFun := fun z => z.1.1
+      invFun := fun z => z.val.1
       left_inv := fun _ => rfl
       right_inv := fun z => by
         apply Subtype.ext
         apply Prod.ext
         · rfl
-        · exact (hu _ _ z.2).symm }
+        · exact (hu _ _ z.property).symm }
   refine ⟨e, ?_⟩
   intro m n
   change TriangularLatticeAdjacent (m, c m) (n, c n) ↔ _
@@ -407,7 +407,7 @@ private theorem normalizeStrip :
 private theorem stripOrder :
     (∀ (A : Int), ∀ (B : Int), (0 < A) → ((0 ≤ B) → ((B ≤ A) → (∃ e : Int ≃
         {z : (Int × Int) // 0 ≤ A * z.2 - B * z.1 ∧ A * z.2 - B * z.1 < A}, ∀ m n : Int,
-        TriangularLatticeAdjacent (e m).1 (e n).1 ↔ n = m + 1 ∨ m = n + 1)))) → ((∀ (x : (Int ×
+        TriangularLatticeAdjacent (e m).val (e n).val ↔ n = m + 1 ∨ m = n + 1)))) → ((∀ (x : (Int ×
         Int)), ∀ (y : (Int × Int)), (x ≠ y) → (∃ e : (Int × Int) ≃ (Int × Int), e x = (0, 0) ∧ 0
         < (e y).1 ∧ 0 ≤ (e y).2 ∧ (e y).2 ≤ (e y).1 ∧ (∀ z, TriangularSignedHeight (e x) (e y) (e
         z) = TriangularSignedHeight x y z) ∧ TriangularMaxIncrement (e x) (e y) =
@@ -416,7 +416,7 @@ private theorem stripOrder :
         (0 < TriangularMaxIncrement x y ∧
         ∃ order : Int ≃ {z : (Int × Int) // TriangularBoundaryStrip x y z},
           ∀ m n : Int,
-            TriangularLatticeAdjacent (order m).1 (order n).1 ↔ n = m + 1 ∨ m = n + 1))) := by
+            TriangularLatticeAdjacent (order m).val (order n).val ↔ n = m + 1 ∨ m = n + 1))) := by
   classical
   intro normOrder normalizeStrip x y hxy
   obtain ⟨e, he0, hA, hB, hBA, heH, heM, heAdj⟩ := normalizeStrip x y hxy
@@ -437,13 +437,13 @@ private theorem stripOrder :
   obtain ⟨f, hf⟩ := normOrder A B hA hB hBA
   let t : {z : (Int × Int) // TriangularBoundaryStrip x y z} ≃
       {z : (Int × Int) // 0 ≤ A * z.2 - B * z.1 ∧ A * z.2 - B * z.1 < A} :=
-    { toFun := fun z => ⟨e z.1, (hstrip z.1).mp z.2⟩
-      invFun := fun z => ⟨e.symm z.1, (hstrip (e.symm z.1)).mpr (by simpa using z.2)⟩
+    { toFun := fun z => ⟨e z.val, (hstrip z.val).mp z.property⟩
+      invFun := fun z => ⟨e.symm z.val, (hstrip (e.symm z.val)).mpr (by simpa using z.property)⟩
       left_inv := fun z => by apply Subtype.ext; simp
       right_inv := fun z => by apply Subtype.ext; simp }
   refine ⟨by simpa [hM] using hA, f.trans t.symm, ?_⟩
   intro m n
-  change TriangularLatticeAdjacent (e.symm (f m).1) (e.symm (f n).1) ↔ _
+  change TriangularLatticeAdjacent (e.symm (f m).val) (e.symm (f n).val) ↔ _
   rw [← heAdj]
   simpa using hf m n
 
@@ -518,7 +518,7 @@ private theorem stripSegment :
         l.Nodup ∧ l.IsChain (fun a b => b = a + 1 ∨ a = b + 1)) → ((∀ (x : (Int × Int)), ∀ (y :
         (Int × Int)), (x ≠ y) → (0 < TriangularMaxIncrement x y ∧ ∃ order : Int ≃
         {z : (Int × Int) // TriangularBoundaryStrip x y z}, ∀ m n : Int,
-        TriangularLatticeAdjacent (order m).1 (order n).1 ↔ n = m + 1 ∨ m = n + 1)) → (∀ (x :
+        TriangularLatticeAdjacent (order m).val (order n).val ↔ n = m + 1 ∨ m = n + 1)) → (∀ (x :
         (Int × Int)), ∀ (y : (Int × Int)), ∃! path : List (Int × Int), TriangularStripSegment x y
         path))) := by
   classical
@@ -528,7 +528,7 @@ private theorem stripSegment :
   · exact ⟨[x], by simp [TriangularStripSegment, hxy],
       by intro path h; simpa [TriangularStripSegment, hxy] using h⟩
   obtain ⟨hM, order, hadj⟩ := stripOrder x y hxy
-  let f : Int → (Int × Int) := fun n => (order n).1
+  let f : Int → (Int × Int) := fun n => (order n).val
   let g : (Int × Int) → Int := fun z => if hz : TriangularBoundaryStrip x y z then order.symm ⟨z,
       hz⟩ else 0
   have hx : TriangularBoundaryStrip x y x := by
@@ -538,12 +538,12 @@ private theorem stripSegment :
   have hfg (z : (Int × Int)) (hz : TriangularBoundaryStrip x y z) : f (g z) = z := by
     simp [f, g, hz]
   have hgf (n : Int) : g (f n) = n := by
-    have hn : TriangularBoundaryStrip x y (f n) := (order n).2
+    have hn : TriangularBoundaryStrip x y (f n) := (order n).property
     simp [g, hn, f]
   have hfi : Function.Injective f := fun m n h => by
     have := congrArg g h
     simpa only [hgf] using this
-  have hfstrip (n : Int) : TriangularBoundaryStrip x y (f n) := (order n).2
+  have hfstrip (n : Int) : TriangularBoundaryStrip x y (f n) := (order n).property
   have hrecover (path : List (Int × Int)) (hs : ∀ z ∈ path, TriangularBoundaryStrip x y z) :
       (path.map g).map f = path := by
     rw [List.map_map]
@@ -597,7 +597,7 @@ theorem AffineTriangularStrip :
         TriangularBoundaryStrip x y z) ∧
       ∃ order : Int ≃ {z : Int × Int // TriangularBoundaryStrip x y z},
         ∀ m n : Int,
-          TriangularLatticeAdjacent (order m).1 (order n).1 ↔
+          TriangularLatticeAdjacent (order m).val (order n).val ↔
             n = m + 1 ∨ m = n + 1 := by
 -- BODY
   classical
@@ -618,7 +618,7 @@ theorem AffineTriangularStrip :
   have normOrder (A B : Int) (hA : 0 < A) (hB : 0 ≤ B) (hBA : B ≤ A) :
       ∃ e : Int ≃ {z : (Int × Int) // 0 ≤ A * z.2 - B * z.1 ∧ A * z.2 - B * z.1 < A},
         ∀ m n : Int,
-          TriangularLatticeAdjacent (e m).1 (e n).1 ↔ n = m + 1 ∨ m = n + 1 :=
+          TriangularLatticeAdjacent (e m).val (e n).val ↔ n = m + 1 ∨ m = n + 1 :=
               TriangularStripProof.normOrder A B hA hB hBA
   have monotoneChain (l : List Int) (hn : l.Nodup)
       (hc : l.IsChain (fun a b => b = a + 1 ∨ a = b + 1)) :
@@ -658,7 +658,7 @@ theorem AffineTriangularStrip :
       0 < TriangularMaxIncrement x y ∧
         ∃ order : Int ≃ {z : (Int × Int) // TriangularBoundaryStrip x y z},
           ∀ m n : Int,
-            TriangularLatticeAdjacent (order m).1 (order n).1 ↔ n = m + 1 ∨ m = n + 1 :=
+            TriangularLatticeAdjacent (order m).val (order n).val ↔ n = m + 1 ∨ m = n + 1 :=
                 TriangularStripProof.stripOrder normOrder normalizeStrip x y hxy
   have crossing (x y z : (Int × Int)) :
       (0 ≤ TriangularSignedHeight x y z ∧

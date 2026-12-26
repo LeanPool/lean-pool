@@ -87,11 +87,11 @@ private theorem mom_right_inv {m : ℝ} (hm : 0 < m) (z : Phase 2) : momL m (mom
   simp only [momInvL_apply, momL_apply, smul_smul, inv_mul_cancel₀ hm.ne', one_smul]
 
 private def scaleE {m κ : ℝ} (hm : 0 < m) (hκ : 0 < κ) : Phase 2 ≃L[ℝ] Phase 2 :=
-  ContinuousLinearEquiv.equivOfInverse (scaleL m κ) (scaleInvL m κ)
+  ContinuousLinearEquiv.ofContinuousLinearMap (scaleL m κ) (scaleInvL m κ)
     (fun z => scale_left_inv hm hκ z) (fun z => scale_right_inv hm hκ z)
 
 private def momE {m : ℝ} (hm : 0 < m) : Phase 2 ≃L[ℝ] Phase 2 :=
-  ContinuousLinearEquiv.equivOfInverse (momL m) (momInvL m)
+  ContinuousLinearEquiv.ofContinuousLinearMap (momL m) (momInvL m)
     (fun z => mom_left_inv hm z) (fun z => mom_right_inv hm z)
 
 /-- The momentum rescaling preserves `deDom`. -/

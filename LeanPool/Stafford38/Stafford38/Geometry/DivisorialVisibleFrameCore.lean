@@ -258,7 +258,7 @@ theorem stage1_exists_valuationSubring_of_transcendental
       have := congrArg Subtype.val hg
       simpa using this
     obtain ⟨q, hq⟩ : ∃ q : Polynomial k, Polynomial.aeval x q = (g : K) := by
-      have hmem : (g : K) ∈ Algebra.adjoin k ({x} : Set K) := g.2
+      have hmem : (g : K) ∈ Algebra.adjoin k ({x} : Set K) := g.property
       rw [Algebra.adjoin_singleton_eq_range_aeval] at hmem
       exact (AlgHom.mem_range _).1 hmem
     apply hx
@@ -297,8 +297,8 @@ theorem stage3_exists_height_one_prime_valuation
     isDiscreteValuationRing_of_isLocalization_atPrime p hp1 S
   intro z
   rcases ValuationRing.isInteger_or_isInteger S z with ⟨s, hs⟩ | ⟨s, hs⟩
-  · left; rw [← hs]; exact s.2
-  · right; rw [← hs]; exact s.2
+  · left; rw [← hs]; exact s.property
+  · right; rw [← hs]; exact s.property
 
 theorem stage6_transcendental_of_mem_maximalIdeal
     {k K : Type*} [Field k] [Field K] [Algebra k K]

@@ -242,7 +242,7 @@ theorem rawRatWidth_logIntegerLower_le (q : ℚ) (N : ℕ) :
     rawRatWidth (RawRat.logIntegerLower q N) ≤
       2 * rawRatWidth (rawRatOfRat q) + 2 +
         rawLogUnitUpperWidthBudget 2 N := by
-  rw [RawRat.logIntegerLower, binaryRationalBinaryExponent_eq]
+  simp only [RawRat.logIntegerLower, binaryRationalBinaryExponent_eq]
   have hk := rationalBinaryExponent_natAbs_size_le q
   have hint := rawRatWidth_ofInt_le (rationalBinaryExponent q)
   have htwo : rawRatWidth (RawRat.ofNat 2) = 2 := by
@@ -271,7 +271,7 @@ theorem rawRatWidth_logIntegerUpper_le (q : ℚ) (N : ℕ) :
     rawRatWidth (RawRat.logIntegerUpper q N) ≤
       2 * rawRatWidth (rawRatOfRat q) + 2 +
         rawLogUnitUpperWidthBudget 2 N := by
-  rw [RawRat.logIntegerUpper, binaryRationalBinaryExponent_eq]
+  simp only [RawRat.logIntegerUpper, binaryRationalBinaryExponent_eq]
   have hk := rationalBinaryExponent_natAbs_size_le q
   have hint := rawRatWidth_ofInt_le (rationalBinaryExponent q)
   have htwo : rawRatWidth (RawRat.ofNat 2) = 2 := by

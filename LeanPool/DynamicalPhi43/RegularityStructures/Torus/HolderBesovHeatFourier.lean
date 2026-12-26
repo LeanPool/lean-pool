@@ -32,12 +32,12 @@ theorem torus_mFourierCoeff_eq_volume_integral (g : Torus3 → ℂ) (k : Fin 3 �
 
 private theorem character_space_add (k : Fin 3 → ℤ) (x y : Torus3) :
     mFourier k (x + y) = mFourier k x * mFourier k y := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, fourier_apply,
+  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, AddCircle.fourier_apply,
     zsmul_add, AddCircle.toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib]
 
 private theorem character_point_norm (k : Fin 3 → ℤ) (x : Torus3) :
     ‖mFourier k x‖ = 1 := by
-  simp only [mFourier, ContinuousMap.coe_mk, norm_prod, fourier_apply,
+  simp only [mFourier, ContinuousMap.coe_mk, norm_prod, AddCircle.fourier_apply,
     Circle.norm_coe, Finset.prod_const_one]
 
 theorem torus_mFourierCoeff_translate (f : C(Torus3, ℝ)) (k : Fin 3 → ℤ) (a : Torus3) :

@@ -39,7 +39,7 @@ variable {tree}
 
 /-- The `i`-th child (`0, 1, 2` = left, mid, right) of a branching node. -/
 def GBranch.child (b : GBranch tree) (i : Fin 3) : GNode tree :=
-  ⟨(b.1.1, b.1.2 ++ [i]), by
+  ⟨(b.val.1, b.val.2 ++ [i]), by
     have cons_mem : ∀ (i j : Fin 3) (S : Finset TTree.Path) (q : TTree.Path),
         j :: q ∈ TTree.pre i S ↔ i = j ∧ q ∈ S := by
       intro i j S q
@@ -69,7 +69,7 @@ def GBranch.child (b : GBranch tree) (i : Fin 3) : GNode tree :=
           · exact Or.inl (Or.inl ⟨rfl, ihl p h i⟩)
           · exact Or.inl (Or.inr ⟨rfl, ihm p h i⟩)
           · exact Or.inr ⟨rfl, ihr p h i⟩
-    exact key _ _ b.2 i⟩
+    exact key _ _ b.property i⟩
 
 end Forest
 end WaveTurbulence

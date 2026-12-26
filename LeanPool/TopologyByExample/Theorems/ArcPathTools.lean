@@ -151,7 +151,7 @@ theorem arcConnectedSpace_image {X Y : Type*} [TopologicalSpace X] [TopologicalS
     (s : Set X) [ArcConnectedSpace s] : ArcConnectedSpace (f '' s) := by
   let g : s → f '' s := fun x ↦ ⟨f x, mem_image_of_mem f x.property⟩
   apply arcConnectedSpace_of_continuous_bijective (f := g)
-    ((hf.comp continuous_subtype_val).subtype_mk _)
+    ((hf.comp continuous_subtypeVal).subtype_mk _)
   · intro x y h
     exact Subtype.ext (hinj (congrArg Subtype.val h))
   · rintro ⟨y, x, hx, rfl⟩
@@ -189,12 +189,12 @@ theorem locallyArcConnectedSpace_open {X : Type*} [TopologicalSpace X]
   have hVs : V ⊆ s := hVU.trans (by rintro _ ⟨y, _, rfl⟩; exact y.property)
   let f : V → (Subtype.val ⁻¹' V : Set s) := fun y ↦ ⟨⟨y, hVs y.property⟩, y.property⟩
   let : ArcConnectedSpace V := hVa
-  refine ⟨Subtype.val ⁻¹' V, hVo.preimage continuous_subtype_val, hxV, ?_, ?_⟩
+  refine ⟨Subtype.val ⁻¹' V, hVo.preimage continuous_subtypeVal, hxV, ?_, ?_⟩
   · intro y hy
     obtain ⟨z, hz, he⟩ := hVU hy
     exact (Subtype.ext he : z = y) ▸ hz
   · apply arcConnectedSpace_of_continuous_bijective (f := f)
-      ((continuous_subtype_val.subtype_mk _).subtype_mk _)
+      ((continuous_subtypeVal.subtype_mk _).subtype_mk _)
     · intro y z h
       exact Subtype.ext (congrArg (fun w ↦ (w.val : X)) h)
     · intro y

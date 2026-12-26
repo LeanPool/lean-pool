@@ -38,7 +38,7 @@ namespace OAI.NumberTheory.Transcendence.Arith
 @[expose] public section
 
 -- Kept local; one may re-enable in client code.
-lemma primes_fact (p : Nat.Primes) : Fact p.val.Prime := ⟨p.2⟩
+lemma primes_fact (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
 attribute [local instance] primes_fact
 
 /-- Algebraic closure of the corresponding completion of ℚ.

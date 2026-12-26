@@ -158,10 +158,10 @@ theorem AtlasPseudodifferentialPiece.contMDiffOn_apply_parameter {m : ℝ}
       change (B.chart j ⟨w.2, cast (congrArg F
         ((B.chart L.output.frameIndex).proj_symm_apply' hwi))
           ((B.chart L.output.frameIndex).toOpenPartialHomeomorph.symm
-            (w.2, Pi.single i 1)).2⟩).2 = _
+            (w.2, Pi.single i 1)).snd⟩).2 = _
       have hpoint := TotalSpace.mk_cast (F := Unit) (E := F)
         ((B.chart L.output.frameIndex).proj_symm_apply' (x := Pi.single i 1) hwi)
-        ((B.chart L.output.frameIndex).toOpenPartialHomeomorph.symm (w.2, Pi.single i 1)).2
+        ((B.chart L.output.frameIndex).toOpenPartialHomeomorph.symm (w.2, Pi.single i 1)).snd
       exact congrArg (fun v : TotalSpace Unit F ↦ (B.chart j v).2) hpoint
     simp only [hcolumn] at hexpand
     change (B.frameLinearEquiv j w.2 hwj)

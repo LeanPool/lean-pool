@@ -273,7 +273,7 @@ theorem Test.toL2_mem_closure_domain (f : Test ν) :
   have hz1' : (z : Lp ℝ 2 (ν : Measure V)) = f.toL2 := hz1
   have hz2' : (lipschitzOperator ν m D).closure z =
       (Test.memLp_gradient ν f).toLp (gradient f.toFun) := hz2
-  have hdom : f.toL2 ∈ (lipschitzOperator ν m D).closure.domain := hz1' ▸ z.2
+  have hdom : f.toL2 ∈ (lipschitzOperator ν m D).closure.domain := hz1' ▸ z.property
   refine ⟨hdom, ?_⟩
   have hz : z = ⟨f.toL2, hdom⟩ := Subtype.ext hz1'
   rw [← hz]

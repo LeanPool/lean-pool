@@ -630,8 +630,8 @@ lemma exists_out_toUnitTorus_eq (x : Fin n → ℝ) :
 /-- `mFourier` at `toUnitTorus ((2π)⁻¹ • θ)` is `fourierExp n m θ`. -/
 lemma mFourier_toUnitTorus (m : Fin n → ℤ) (θ : Fin n → ℝ) :
     UnitAddTorus.mFourier m (toUnitTorus n ((2 * π)⁻¹ • θ)) = fourierExp n m θ := by
-  change ∏ i, fourier (m i) (((((2 * π)⁻¹ • θ) i : ℝ)) : AddCircle (1:ℝ)) = _
-  simp only [fourier_coe_apply, Pi.smul_apply, smul_eq_mul]
+  change ∏ i, AddCircle.fourier (m i) (((((2 * π)⁻¹ • θ) i : ℝ)) : AddCircle (1:ℝ)) = _
+  simp only [AddCircle.fourier_coe_apply, Pi.smul_apply, smul_eq_mul]
   rw [← Complex.exp_sum]
   unfold fourierExp
   congr 1

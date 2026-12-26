@@ -58,14 +58,14 @@ theorem iSup_covBound_le {H : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {tp tf L : ℝ
   rcases isEmpty_or_nonempty (Set.Icc tp tf) with hE | hN
   · rw [Real.iSup_of_isEmpty]
     exact hL
-  · exact ciSup_le fun t => hb t.1 t.2
+  · exact ciSup_le fun t => hb t.val t.property
 
 /-- Each matrix is bounded by the supremum over the window. -/
 theorem le_iSup_covBound {H : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {tp tf L : ℝ}
     (hb : ∀ t ∈ Set.Icc tp tf, covBound (H t) ≤ L) {t : ℝ} (ht : t ∈ Set.Icc tp tf) :
     covBound (H t) ≤ ⨆ t : Set.Icc tp tf, ∑ a : Fin 2, ∑ a' : Fin 2, |H t a a'| := by
   have hbdd : BddAbove (Set.range fun t : Set.Icc tp tf => ∑ a : Fin 2, ∑ a' : Fin 2, |H t a a'|) :=
-    ⟨L, by rintro _ ⟨s, rfl⟩; exact hb s.1 s.2⟩
+    ⟨L, by rintro _ ⟨s, rfl⟩; exact hb s.val s.property⟩
   exact le_ciSup hbdd (⟨t, ht⟩ : Set.Icc tp tf)
 
 /-- The supremum is nonnegative. -/
@@ -201,24 +201,24 @@ theorem readoutFlux_add_sel {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r
     [∀ r, InnerProductSpace ℝ (hr r)]
     {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ) (sel sel₁ sel₂ : Comp → Prop)
     (hsel : ∀ c ∈ S', sel c ↔ sel₁ c ∨ sel₂ c) (hdisj : ∀ c ∈ S', ¬ (sel₁ c ∧ sel₂ c))
-    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
+    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
     (v : CompIn S) (t : ℝ) (x : Vec 2) :
     readoutFlux (hr := hr) m E η₀ sel F v t x =
       readoutFlux m E η₀ sel₁ F v t x + readoutFlux m E η₀ sel₂ F v t x := by
   unfold readoutFlux
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  have hs := hsel v'.1 v'.2
-  have hd := hdisj v'.1 v'.2
-  by_cases hp : compParent m v'.1 = v.1
-  · by_cases h1 : sel₁ v'.1
-    · have h2 : ¬ sel₂ v'.1 := fun h2 => hd ⟨h1, h2⟩
-      have h3 : sel v'.1 := hs.2 (Or.inl h1)
+  have hs := hsel v'.val v'.property
+  have hd := hdisj v'.val v'.property
+  by_cases hp : compParent m v'.val = v.val
+  · by_cases h1 : sel₁ v'.val
+    · have h2 : ¬ sel₂ v'.val := fun h2 => hd ⟨h1, h2⟩
+      have h3 : sel v'.val := hs.2 (Or.inl h1)
       simp only [hp, h1, h2, h3, and_self, dite_true, and_false, dite_false, add_zero]
-    · by_cases h2 : sel₂ v'.1
-      · have h3 : sel v'.1 := hs.2 (Or.inr h2)
+    · by_cases h2 : sel₂ v'.val
+      · have h3 : sel v'.val := hs.2 (Or.inr h2)
         simp only [hp, h1, h2, h3, and_self, dite_true, and_false, dite_false, zero_add]
-      · have h3 : ¬ sel v'.1 := fun h3 => (hs.1 h3).elim h1 h2
+      · have h3 : ¬ sel v'.val := fun h3 => (hs.1 h3).elim h1 h2
         simp only [hp, h1, h2, h3, and_false, dite_false, add_zero]
   · simp only [hp, false_and, dite_false, add_zero]
 
@@ -410,12 +410,12 @@ def LiftSource (F : Frame D hr Dm b j₀) (law : BirthLaw) (K : ℕ) : Prop :=
 
 /-- **The lift step of the fine tail at a frame.** -/
 def FineLiftAt' (F : Frame D hr Dm b j₀) (law : BirthLaw) (c₀ cr Ck Ain : ℝ)
-    (Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)) (K : ℕ) : Prop :=
+    (Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)) (K : ℕ) : Prop :=
   ∀ (hk : K + 1 + F.N + 2 * F.p ≤ F.Naux),
     F.Mn.lenFactor = 1 → F.Mn.anchor = 0 → F.G.level = F.m →
     0 ≤ Ain → (∀ v, 0 < F.G.mass law v) → 0 < rhoStar D c₀ F.m → 0 < D.κ F.m →
     (∀ v : CompIn F.G.comps, Measurable
-      (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc F.tp F.tf} => F.uh z.1.1 z.1.2 v)) →
+      (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc F.tp F.tf} => F.uh z.val.1 z.val.2 v)) →
     AVRegularity.Construction.Preservation.Assembly.RetainedHigherValuesStatement
       F.Gr F.Naux F.tp F.tf F.Y →
     LiftSource F law K →
@@ -554,21 +554,21 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The truncation of the readout `Z = RY` to the order `K ≤ N_aux`. -/
 def ReadoutZ (F : Frame D hr Dm b j₀) {K : ℕ} (hK : K ≤ F.Naux) :
-    ∀ v : CompIn F.G.comps, ℝ → TorusHk K (hr v.1.root) :=
+    ∀ v : CompIn F.G.comps, ℝ → TorusHk K (hr v.val.root) :=
   fun v t => truncateTorusHk hK
     (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v)
 
 /-- The truncation of the gradient carrier of the readout, of the order `K + 1`. -/
 def ReadoutZw (F : Frame D hr Dm b j₀) (Yw : ∀ v : CompIn F.Gr.comps, ℝ →
-    TorusHk (F.Naux + 1) (hr v.1.root)) {K : ℕ} (hK : K ≤ F.Naux) :
-    ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 1) (hr v.1.root) :=
+    TorusHk (F.Naux + 1) (hr v.val.root)) {K : ℕ} (hK : K ≤ F.Naux) :
+    ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 1) (hr v.val.root) :=
   fun v t => truncateTorusHk (Nat.succ_le_succ hK)
     (succReadout F.m (D.eps (F.m - 1)) F.η₀ (F.Naux + 1) (fun v' => Yw v' t) v)
 
 /-- The retained pair `(Y, Y_w)`: `Y_w ∈ L²(I)` and `truncate Y_w = Y` almost everywhere on the
 window (conjuncts 2 and 3 of `IsKernelWeakSolutionTorus`). -/
 def RetainedPair (F : Frame D hr Dm b j₀) (Yw : ∀ v : CompIn F.Gr.comps, ℝ →
-    TorusHk (F.Naux + 1) (hr v.1.root)) : Prop :=
+    TorusHk (F.Naux + 1) (hr v.val.root)) : Prop :=
   (∀ v, MemLp (Yw v) 2 (volume.restrict (Set.Icc F.tp F.tf))) ∧
   ∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc F.tp F.tf)),
     truncateTorusHk (Nat.le_succ F.Naux) (Yw v t) = F.Y v t
@@ -577,11 +577,11 @@ def RetainedPair (F : Frame D hr Dm b j₀) (Yw : ∀ v : CompIn F.Gr.comps, ℝ
 theorem retainedPair_of_isRegSolution (F : Frame D hr Dm b j₀)
     {P : ProvParams} {seedK freshK : ℕ → KernelSpec} {φ₀ : Vec 2 → ℝ} {hφ₀ : Integrable φ₀}
     {ν : ℝ} {bv : ℝ → Vec 2 → Vec 2}
-    {Y0 : ∀ v : CompIn F.Gr.comps, TorusHk F.Naux (hr v.1.root)}
-    {g₁ : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.Naux (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
-    {g₂ : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.Naux (hr v.1.root)}
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
-    {Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.Naux + Dm - 1) (hr u.1.root)}
+    {Y0 : ∀ v : CompIn F.Gr.comps, TorusHk F.Naux (hr v.val.root)}
+    {g₁ : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.Naux (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
+    {g₂ : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.Naux (hr v.val.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
+    {Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.Naux + Dm - 1) (hr u.val.root)}
     (h : F.Gr.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv F.Naux F.tp F.tf Y0 g₁ g₂ F.Y Yw Yk) :
     RetainedPair F Yw :=
   ⟨h.2.1, h.2.2.1⟩
@@ -593,7 +593,7 @@ c_r m`,
 for `w = 1` and `w = marker`, from `FullLiftClauses`. -/
 theorem readoutEnergy_le (F : Frame D hr Dm b j₀) (law : BirthLaw) {k : ℕ}
     (hk : k + F.N + 2 * F.p ≤ F.Naux) {c₀ cr Ck Ain : ℝ}
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (cl : FullLiftClauses law F.G F.Gr F.m F.p F.Naux F.N F.depth F.sX F.sZ k hk F.η₀ c₀ cr
       F.tp F.tf Ck Ain F.Y Yw)
     {w : CompIn F.G.comps → ℝ} (hw : w = (fun _ => 1) ∨ w = F.G.marker law) :
@@ -607,7 +607,7 @@ theorem readoutEnergy_le (F : Frame D hr Dm b j₀) (law : BirthLaw) {k : ℕ}
 at the order `L = k + N + 2p`. -/
 theorem Z_strongEnergy_le (F : Frame D hr Dm b j₀) (law : BirthLaw) {k : ℕ}
     (hk : k + F.N + 2 * F.p ≤ F.Naux) {c₀ cr Ck Ain : ℝ}
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (cl : FullLiftClauses law F.G F.Gr F.m F.p F.Naux F.N F.depth F.sX F.sZ k hk F.η₀ c₀ cr
       F.tp F.tf Ck Ain F.Y Yw) :
     strongEnergy (rhoEnh D cr F.m) (D.κ (F.m - 1)) (F.G.mass law) F.tp F.tf
@@ -625,7 +625,7 @@ theorem Z_strongEnergy_le (F : Frame D hr Dm b j₀) (law : BirthLaw) {k : ℕ}
 
 /-- The gradient carrier of the readout is square integrable in time. -/
 theorem ReadoutZw_memLp (F : Frame D hr Dm b j₀)
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (hp : RetainedPair F Yw) {K : ℕ} (hK : K ≤ F.Naux) (v : CompIn F.G.comps) :
     MemLp (ReadoutZw F Yw hK v) 2 (volume.restrict (Set.Icc F.tp F.tf)) := by
   have h1 := AVRegularity.Construction.Preservation.FullLift.memLp_succReadout (S := F.G.comps) (S'
@@ -642,7 +642,7 @@ theorem trunc_trunc_swap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
 
 /-- The truncation of the gradient carrier of the readout is the readout, almost everywhere. -/
 theorem ReadoutZw_ae (F : Frame D hr Dm b j₀)
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (hp : RetainedPair F Yw) {K : ℕ} (hK : K ≤ F.Naux) (v : CompIn F.G.comps) :
     ∀ᵐ t ∂(volume.restrict (Set.Icc F.tp F.tf)),
       truncateTorusHk (Nat.le_succ K) (ReadoutZw F Yw hK v t) = ReadoutZ F hK v t := by
@@ -673,7 +673,7 @@ factor of the
 change of radius is `c_r^{-L}`, `L = k + N + 2p`. -/
 theorem Z_strongEnergy_liftLength_le (F : Frame D hr Dm b j₀) (law : BirthLaw) {k : ℕ}
     (hk : k + F.N + 2 * F.p ≤ F.Naux) {c₀ cr Ck Ain : ℝ}
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (cl : FullLiftClauses law F.G F.Gr F.m F.p F.Naux F.N F.depth F.sX F.sZ k hk F.η₀ c₀ cr
       F.tp F.tf Ck Ain F.Y Yw)
     (hp : RetainedPair F Yw) (hcr : 0 < cr) (hcr1 : cr ≤ 1)
@@ -772,10 +772,10 @@ variable {α s q : ℝ} {ζ : ℝ → ℝ} {Λ : ℕ} {φ₀ : Vec 2 → ℝ} {h
 /-- The conclusion of `successor_initial_value` at the context, for a regularized solution `U` of
 the incoming system from `s₀` and a lifted field `û` (with `CcT`, `PZ`, `aRep`). -/
 def InitialValueConclusion
-    (U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root)) : Prop :=
-  ∃ Qh : ∀ v : CompIn c.G.comps, TorusHk Naux (hr v.1.root),
+    (U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root)) : Prop :=
+  ∃ Qh : ∀ v : CompIn c.G.comps, TorusHk Naux (hr v.val.root),
     (∀ v, IsCovImage (covPolyQ (covPrimitive c.D c.m c.tp) p) (c.Preg c.f v) (Qh v)) ∧
     (∀ v, IsCovImage (covPolyP (covPrimitive c.D c.m c.tp) p) (Qh v) (PZ v c.tp)) ∧
     ∀ v, U v c.tp - û v c.tp =
@@ -787,8 +787,8 @@ def InitialValueConclusion
 /-- The covariance-filter estimate `‖P_p Q_p h - h‖_{L²_π} ≤ C_fil ω^{p+1} ‖h‖_{ρ_enh}` for
 `h = P_reg f` (`Q_p h = Qh`, `P_p Q_p h = P Z(t_p)`), with the filter scale `ω`. -/
 def FilterEstimate (Cfil ω : ℝ)
-    (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root)) : Prop :=
-  ∀ Qh : ∀ v : CompIn c.G.comps, TorusHk Naux (hr v.1.root),
+    (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root)) : Prop :=
+  ∀ Qh : ∀ v : CompIn c.G.comps, TorusHk Naux (hr v.val.root),
     (∀ v, IsCovImage (covPolyQ (covPrimitive c.D c.m c.tp) p) (c.Preg c.f v) (Qh v)) →
     (∀ v, IsCovImage (covPolyP (covPrimitive c.D c.m c.tp) p) (Qh v) (PZ v c.tp)) →
     weightedNorm 1 (c.G.mass c.law) (fun _ => 1)
@@ -801,7 +801,7 @@ def FilterEstimate (Cfil ω : ℝ)
 time of `t_p` (the conclusion of `qz_cc_vanish` at the context: the quiet
 entrance, for `t_p` inside the quiet margin). -/
 def CellVanish
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root)) : Prop :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root)) : Prop :=
   ∀ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ c.m c.tp c.tp,
     ocCutoff c.D.α c.D.q c.D.Λ c.m k c.tp ≠ 0 →
     c.tp / c.D.cellScaleSq c.m ∈ Set.Icc (c.D.slotStart c.m k / c.D.cellScaleSq c.m)
@@ -824,17 +824,17 @@ covariance-filter estimate as hypotheses:
 `‖U(t_p) - û(t_p)‖_{L²_π} ≤ (C_Q E^Q + C_fil C_Q ω^{p+1}) ‖f‖_{L²_π}`. -/
 def InitialErrorStatement (Cfil ω : ℝ) : Prop :=
   QuietScale c → 0 ≤ Cfil → 0 ≤ ω →
-  ∀ (U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (Uw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.1.root))
+  ∀ (U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (Uw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.val.root))
     (Uk : ∀ v u (_ : c.G.fam.Γ v u), ℝ →
-      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
     c.G.IsRegSolution (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK c.freshK φ₀
       hφ₀ (c.D.κ c.m) (streamVel (c.D.Φ c.m)) 0 c.s₀ c.tf c.f (fun _ _ => 0) (fun _ _ => 0)
       U Uw Uk →
-  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-    (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+    (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root)),
     IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
       (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û →
     CellVanish c CcT →
@@ -853,7 +853,7 @@ def ErrConst : ℝ := 2 * (3 + 8 * AVRegularity.EntryTerminal.ForcedEnergy.wordC
 `min (rhoStar) (1/2048)`). Each is a smallness or positivity statement at the level `m`; they hold
 from a level `m_*` on. -/
 structure StageScale : Prop where
-  hres0 : ∀ v : CompIn c.G.comps, 0 ≤ compReserve kI v.1
+  hres0 : ∀ v : CompIn c.G.comps, 0 ≤ compReserve kI v.val
   hq : 1 < c.D.q
   hΛ : 128 ≤ c.D.Λ
   hi : 1 ≤ c.G.level
@@ -873,19 +873,19 @@ with residual norm at most `resBound` and initial error at most `E₀`, the last
 `ComparisonClauses`: `obsErrorNorm ≤ 2 (3 + 8 W₀) (E₀ + max 0 resBound)`. -/
 def ErrorEnergyStatement' : Prop :=
   StageScale c →
-  ∀ (U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (Uw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.1.root))
+  ∀ (U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (Uw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.val.root))
     (Uk : ∀ v u (_ : c.G.fam.Γ v u), ℝ →
-      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
     c.G.IsRegSolution (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK c.freshK φ₀
       hφ₀ (c.D.κ c.m) (streamVel (c.D.Φ c.m)) 0 c.s₀ c.tf c.f (fun _ _ => 0) (fun _ _ => 0)
       U Uw Uk →
-  ∀ (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (wHat : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.1.root))
+  ∀ (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (wHat : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.val.root))
     (yHat : ∀ v u (_ : c.G.fam.Γ v u), ℝ →
-      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root))
-    (Rres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root))
+    (Rres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root)),
     c.G.IsRegSolution (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK c.freshK φ₀
       hφ₀ (c.D.κ c.m) (streamVel (c.D.Φ c.m)) 0 c.tp c.tf (fun v => û v c.tp) Rres qres û wHat yHat
         →
@@ -942,12 +942,12 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 the first step of the covariance gradient form (`covGrad_hasFluxBound_of_strongEnergy`). -/
 theorem gradZ_hasFluxBound (F : Frame D hr Dm b j₀) (law : BirthLaw) {k kc : ℕ}
     (hk : k + F.N + 2 * F.p ≤ F.Naux) (hkc : kc + 1 ≤ k + F.N) {c₀ cr Ck Ain : ℝ}
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (cl : FullLiftClauses law F.G F.Gr F.m F.p F.Naux F.N F.depth F.sX F.sZ k hk F.η₀ c₀ cr
       F.tp F.tf Ck Ain F.Y Yw)
     (hp : RetainedPair F Yw) (hν : 0 < D.κ (F.m - 1)) (hE : 0 ≤ Ck * Ain)
     (hπ : ∀ v, 0 < F.G.mass law v) :
-    HasFluxBound (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) (kc + 2 * F.p)
+    HasFluxBound (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) (kc + 2 * F.p)
       (Set.Icc F.tp F.tf) (D.κ (F.m - 1)) (rhoEnh D cr F.m) (F.G.mass law)
       (fun v t x => toFluxL (gradE (fun z => F.aZ t z v) x)) (Ck * Ain / D.κ (F.m - 1)) := by
   have hK1 : kc + 2 * F.p + 1 ≤ k + F.N + 2 * F.p := by omega
@@ -962,7 +962,7 @@ theorem gradZ_hasFluxBound (F : Frame D hr Dm b j₀) (law : BirthLaw) {k kc : �
 /-- **The covariance gradient form at a frame, from the energy, the size form and the ledger.** -/
 theorem covGradForm_of_energy (F : Frame D hr Dm b j₀) (law : BirthLaw) {k kc : ℕ}
     (hk : k + F.N + 2 * F.p ≤ F.Naux) (hkc : kc + 1 ≤ k + F.N) {c₀ cr Ck Ain Cn ω : ℝ}
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (cl : FullLiftClauses law F.G F.Gr F.m F.p F.Naux F.N F.depth F.sX F.sZ k hk F.η₀ c₀ cr
       F.tp F.tf Ck Ain F.Y Yw)
     (hp : RetainedPair F Yw) (hν : 0 < D.κ (F.m - 1)) (hρ : 0 < rhoEnh D cr F.m)
@@ -983,7 +983,7 @@ theorem covGradForm_of_energy (F : Frame D hr Dm b j₀) (law : BirthLaw) {k kc 
     exact ⟨h1.2.1.of_le (by exact_mod_cast (by omega : kc + 2 * F.p + 1 ≤ F.Naux)), h1.2.2.1⟩
   have haN : 0 ≤ Cn * D.κ (F.m - 1) := mul_nonneg hCn hν.le
   have hflux := EntryTerminal.CovGrad.covGrad_flux (ι := CompIn F.G.comps)
-    (h := fun v => hr v.1.root) kc F.p (I := Set.Icc F.tp F.tf) measurableSet_Icc
+    (h := fun v => hr v.val.root) kc F.p (I := Set.Icc F.tp F.tf) measurableSet_Icc
     (D.κ (F.m - 1)) (rhoEnh D cr F.m) (F.G.mass law) hν hρ hπ
     (fun t => menuCovPrimitive D F.Mn F.m t) (covGradN D F.m) ω (Cn * D.κ (F.m - 1))
     hS.2.2.2 hNc.continuousOn hS.2.1 (fun t ht => hS.1 t ht) (fun t _ => hN t) haN
@@ -1084,7 +1084,7 @@ theorem covGradForm_at_frame {α s q : ℝ} (hα0 : 0 < α) (hα1 : α < 1 / 3) 
         ∀ (F : Frame D hr Dm b j₀), F.Mn.anchor = 0 → mStar ≤ F.m → F.m ≤ M →
         ∀ (law : BirthLaw), (∀ v, 0 < F.G.mass law v) →
         ∀ {k kc : ℕ} (hk : k + F.N + 2 * F.p ≤ F.Naux), kc + 1 ≤ k + F.N →
-        ∀ {c₀ Ck Ain : ℝ} {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)},
+        ∀ {c₀ Ck Ain : ℝ} {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)},
           FullLiftClauses law F.G F.Gr F.m F.p F.Naux F.N F.depth F.sX F.sZ k hk F.η₀ c₀ cr
             F.tp F.tf Ck Ain F.Y Yw →
           RetainedPair F Yw → 0 ≤ Ck → 0 ≤ Ain →

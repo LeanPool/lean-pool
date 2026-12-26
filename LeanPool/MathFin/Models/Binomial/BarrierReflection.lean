@@ -81,28 +81,28 @@ theorem barrierDigital_knockIn_reflection (a b : ℤ) (ha : 0 < a) (hb : b ≤ a
 noncomputable def reflectHitLtGt (a : ℤ) :
     {ω : Fin n → Bool // HitsLevel a ω ∧ walkPos ω n < a} ≃
     {ω : Fin n → Bool // HitsLevel a ω ∧ a < walkPos ω n} where
-  toFun ω := ⟨reflectAtFirstHit a ω.1, by
+  toFun ω := ⟨reflectAtFirstHit a ω.val, by
     refine ⟨?_, ?_⟩
-    · rw [reflectAtFirstHit, dite_eq_left ω.2.1]
-      exact HitsLevel.reflectAfter_firstHit ω.1 a ω.2.1
-    · have h := walkPos_reflectAtFirstHit_endpoint ω.1 a (walkPos ω.1 n) ω.2.1 rfl
-      have := ω.2.2; rw [h]; linarith⟩
-  invFun ω := ⟨reflectAtFirstHit a ω.1, by
+    · rw [reflectAtFirstHit, dite_eq_left ω.property.1]
+      exact HitsLevel.reflectAfter_firstHit ω.val a ω.property.1
+    · have h := walkPos_reflectAtFirstHit_endpoint ω.val a (walkPos ω.val n) ω.property.1 rfl
+      have := ω.property.2; rw [h]; linarith⟩
+  invFun ω := ⟨reflectAtFirstHit a ω.val, by
     refine ⟨?_, ?_⟩
-    · rw [reflectAtFirstHit, dite_eq_left ω.2.1]
-      exact HitsLevel.reflectAfter_firstHit ω.1 a ω.2.1
-    · have h := walkPos_reflectAtFirstHit_endpoint ω.1 a (walkPos ω.1 n) ω.2.1 rfl
-      have := ω.2.2; rw [h]; linarith⟩
-  left_inv ω := Subtype.ext (reflectAtFirstHit_involutive a ω.1)
-  right_inv ω := Subtype.ext (reflectAtFirstHit_involutive a ω.1)
+    · rw [reflectAtFirstHit, dite_eq_left ω.property.1]
+      exact HitsLevel.reflectAfter_firstHit ω.val a ω.property.1
+    · have h := walkPos_reflectAtFirstHit_endpoint ω.val a (walkPos ω.val n) ω.property.1 rfl
+      have := ω.property.2; rw [h]; linarith⟩
+  left_inv ω := Subtype.ext (reflectAtFirstHit_involutive a ω.val)
+  right_inv ω := Subtype.ext (reflectAtFirstHit_involutive a ω.val)
 
 /-- Above a positive barrier the hit condition is automatic (discrete IVT):
 `{hit a, end > a} ≃ {end > a}`. -/
 noncomputable def hitAboveEquiv (a : ℤ) (ha : 0 < a) :
     {ω : Fin n → Bool // HitsLevel a ω ∧ a < walkPos ω n} ≃
     {ω : Fin n → Bool // a < walkPos ω n} where
-  toFun ω := ⟨ω.1, ω.2.2⟩
-  invFun ω := ⟨ω.1, HitsLevel_of_endpoint_gt (le_of_lt ha) ω.2, ω.2⟩
+  toFun ω := ⟨ω.val, ω.property.2⟩
+  invFun ω := ⟨ω.val, HitsLevel_of_endpoint_gt (le_of_lt ha) ω.property, ω.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -110,8 +110,8 @@ noncomputable def hitAboveEquiv (a : ℤ) (ha : 0 < a) :
 noncomputable def hitAtEquiv (a : ℤ) (ha : 0 < a) :
     {ω : Fin n → Bool // HitsLevel a ω ∧ walkPos ω n = a} ≃
     {ω : Fin n → Bool // walkPos ω n = a} where
-  toFun ω := ⟨ω.1, ω.2.2⟩
-  invFun ω := ⟨ω.1, HitsLevel_of_walkPos_endpoint_ge ω.1 a (le_of_lt ha) ω.2.ge, ω.2⟩
+  toFun ω := ⟨ω.val, ω.property.2⟩
+  invFun ω := ⟨ω.val, HitsLevel_of_walkPos_endpoint_ge ω.val a (le_of_lt ha) ω.property.ge, ω.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

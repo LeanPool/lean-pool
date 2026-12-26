@@ -349,7 +349,7 @@ lemma integrable_comp_mulVec {M : Matrix (Fin n) (Fin n) ℝ} (hdet : |M.det| = 
     rw [hmap]; exact hGi.smul_measure (by simp)
   have h3 := (integrable_map_measure hG.aestronglyMeasurable
     (Matrix.toLin' M).continuous_of_finiteDimensional.aemeasurable).mp h2
-  simpa [Function.comp_def, Matrix.toLin'_apply] using h3
+  simpa [Function.comp_def, Matrix.mulVecLin_apply] using h3
 
 lemma integral_comp_mulVec {M : Matrix (Fin n) (Fin n) ℝ} (hdet : |M.det| = 1)
     {G : (Fin n → ℝ) → ℝ} (hG : Continuous G) :
@@ -358,7 +358,7 @@ lemma integral_comp_mulVec {M : Matrix (Fin n) (Fin n) ℝ} (hdet : |M.det| = 1)
   have h1 : ∫ y, G y ∂(Measure.map (Matrix.toLin' M) volume) = ∫ x, G (M.mulVec x) := by
     rw [integral_map (Matrix.toLin' M).continuous_of_finiteDimensional.aemeasurable
       hG.aestronglyMeasurable]
-    simp [Matrix.toLin'_apply]
+    simp [Matrix.mulVecLin_apply]
   rw [← h1, hmap, integral_smul_measure]
   have : |M.det⁻¹| = 1 := by rw [abs_inv, hdet, inv_one]
   rw [this]; simp
@@ -484,7 +484,7 @@ theorem exists_bump_gram_approx {B : Matrix (Fin n) (Fin n) ℝ} (hB : B.PosSemi
   classical
   set hH := hB.isHermitian with hHdef
   set U : Matrix (Fin n) (Fin n) ℝ := (hH.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ) with hUdef
-  have hU : U ∈ Matrix.unitaryGroup (Fin n) ℝ := hH.eigenvectorUnitary.2
+  have hU : U ∈ Matrix.unitaryGroup (Fin n) ℝ := hH.eigenvectorUnitary.property
   set lam : Fin n → ℝ := hH.eigenvalues with hlam
   have hlam_nn : ∀ k, 0 ≤ lam k := fun k => hB.eigenvalues_nonneg k
   -- spectral decomposition entrywise

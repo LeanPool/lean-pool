@@ -307,7 +307,7 @@ theorem rawError_datum (π : ι → ℝ) (K : ι → ℕ) {Kw Kh : ℕ} (hK : �
     (Tm : (∀ u, TorusHk 0 (h u)) →ₗ[ℝ] (∀ v, TorusHk (max Kh (K v)) (h v))) {D : ℕ}
     {ν tS tp ρs ρold E Pacc CP : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (herr : IsRawMassError π K Kh D ν tS tp ρs ρold E Pacc CP b A Tm)
     (X : ∀ v, TorusHk Kw (h v)) (u : ∀ v, ℝ → TorusHk (K v) (h v))
     (w : ∀ v, ℝ → TorusHk (K v + 1) (h v))
@@ -328,7 +328,7 @@ theorem rawError_constant (π : ι → ℝ) (K : ι → ℕ) {Kw Kh : ℕ} (hK :
     (Tm : (∀ u, TorusHk 0 (h u)) →ₗ[ℝ] (∀ v, TorusHk (max Kh (K v)) (h v))) {D : ℕ}
     {ν tS tp ρs ρold E Pacc CP : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (herr : IsRawMassError π K Kh D ν tS tp ρs ρold E Pacc CP b A Tm)
     (X : ∀ v, TorusHk Kw (h v)) :
     Real.sqrt (massNormSq (E := h) (K := K) ρs π
@@ -356,7 +356,7 @@ theorem normOp_error_bound (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι →
     (Tm : (∀ u, TorusHk 0 (h u)) →ₗ[ℝ] (∀ v, TorusHk (max Kh (K v)) (h v))) {D : ℕ}
     {ν tS tp ρs ρold E Pacc CP : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (herr : IsRawMassError π K Kh D ν tS tp ρs ρold E Pacc CP b A Tm)
     (X : ∀ v, TorusHk Kw (h v)) (u : ∀ v, ℝ → TorusHk (K v) (h v))
     (w : ∀ v, ℝ → TorusHk (K v + 1) (h v))
@@ -680,7 +680,7 @@ theorem normOp_error_total (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι →
     (Tm : (∀ u, TorusHk 0 (h u)) →ₗ[ℝ] (∀ v, TorusHk (max Kh (K v)) (h v))) {D : ℕ}
     {ν tS tp ρs ρold E Pacc CP : ℝ} {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (herr : IsRawMassError π K Kh D ν tS tp ρs ρold E Pacc CP b A Tm)
     (hCP : 0 ≤ CP) (hE : 0 ≤ E ^ Pacc) {ρ' : ℝ} (hρ0 : 0 ≤ ρold) (hρ' : ρold ≤ ρ')
     (X : ∀ v, TorusHk Kw (h v)) (u : ∀ v, ℝ → TorusHk (K v) (h v))
@@ -791,9 +791,9 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 /-- The weighted norm with unit weights is the square root of the mass norm. -/
 theorem weightedNorm_one_eq {S : Finset Comp} {k : ℕ} (ρ : ℝ) (π : CompIn S → ℝ)
-    (X : ∀ v : CompIn S, TorusHk k (hr v.1.root)) :
+    (X : ∀ v : CompIn S, TorusHk k (hr v.val.root)) :
     weightedNorm ρ π (fun _ => 1) X = Real.sqrt (massNormSq
-      (E := fun v : CompIn S => hr v.1.root) (K := fun _ => k) ρ π (fun v => (X v).val)) := by
+      (E := fun v : CompIn S => hr v.val.root) (K := fun _ => k) ρ π (fun v => (X v).val)) := by
   unfold weightedNorm
   simp only [one_pow, div_one]
 
@@ -814,7 +814,7 @@ theorem prepNorm_pair_gen (π : ι → ℝ) (hπ : ∀ v, 0 < π v) (K : ι → 
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     {ν aM tp tp' ϱ ρm ρ ρ' E E' x QT CP CR A CK' Cc F q e e0 : ℝ}
     {Acoef : ∀ (i i' : ι) (d : admissibleOrders K D' i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     (hmod : IsRawMassModel π K Kh ρm CR Tm)
     (herr : IsRawMassError π K Kh D' ν aM tp ϱ ϱ E QT CP (streamVel φ) Acoef Tm)
     (X Y : ∀ v, TorusHk Kw (h v))
@@ -857,11 +857,11 @@ end GenericFamily
 theorem prepNorm_datum {X : TermConstruction} {PA : PrepArgs X} {M Kw Lt : ℕ} {nW : ℕ+}
     {D : OCData} {j₀ : ℕ} {lawW : BirthLaw} {PW : ProvParams}
     {Gw : GenStage D ScalarH (termD0bar PA.NT PA.pT PA.DW PA.dW) PA.bw j₀} {a aM cK CK : ℝ}
-    {f : Vec 2 → ℝ} {U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)}
-    {U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root)}
-    {Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root)}
+    {f : Vec 2 → ℝ} {U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)}
+    {U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root)}
+    {Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root)}
     {Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar PA.NT PA.pT PA.DW PA.dW) - 1)
-      (ScalarH u.1.root)}
+      (ScalarH u.val.root)}
     (hπ : ∀ v, 0 < Gw.mass lawW v) (haT : aM ≤ a + PA.T₀)
     (hpair : IsWeakPaired PW PA.φ₀ PA.hφ₀ lawW M Kw Lt nW a PA.T₀ PA.σw PA.χw cK CK f Gw aM U₀ U V
       Uw Vw Uk Vk) :
@@ -921,11 +921,11 @@ end IPForm
 for `ℝ`) is the coupled system of the conclusion of the family model bound (the one of the inner
 product). -/
 theorem prepNorm_ip_bridge {S : Finset Comp} {D' : ℕ} {P : Type*} {Ctx : P → Type*}
-    (F : ChartedFamily (CompIn S) (fun v => ScalarH v.1.root) D' P Ctx) (ν e E : ℝ)
+    (F : ChartedFamily (CompIn S) (fun v => ScalarH v.val.root) D' P Ctx) (ν e E : ℝ)
     (actual : ∀ p, Ctx p) (K : CompIn S → ℕ) {t₀ t₁ : ℝ} {b : ℝ → Vec 2 → Vec 2}
-    {f : ∀ v : CompIn S, TorusHk (K v) (ScalarH v.1.root)}
-    {u : ∀ v : CompIn S, ℝ → TorusHk (K v) (ScalarH v.1.root)}
-    {w : ∀ v : CompIn S, ℝ → TorusHk (K v + 1) (ScalarH v.1.root)}
+    {f : ∀ v : CompIn S, TorusHk (K v) (ScalarH v.val.root)}
+    {u : ∀ v : CompIn S, ℝ → TorusHk (K v) (ScalarH v.val.root)}
+    {w : ∀ v : CompIn S, ℝ → TorusHk (K v + 1) (ScalarH v.val.root)}
     (hu : IsCoupledWeakSolutionTorus ν t₀ t₁ b D' K (edgeCoefficient F ν e E actual K) f
       (fun _ _ => 0) (fun _ _ => 0) u w) :
     IsCoupledWeakSolutionTorus ν t₀ t₁ b D' K (edgeCoefficientIP F ν e E actual K) f
@@ -937,13 +937,13 @@ a family `F` on `CompIn S`, the solution `u` of the core clause, the datum bound
 -/
 theorem prepNorm_S {S : Finset Comp} (π : CompIn S → ℝ) (hπ : ∀ v, 0 < π v) (K : CompIn S → ℕ)
     {Kw Kh D' : ℕ} (hK : ∀ v, K v ≤ Kw) {P' : Type*} {Ctx : P' → Type*}
-    (F : ChartedFamily (CompIn S) (fun c => ScalarH c.1.root) D' P' Ctx) (actual : ∀ p, Ctx p)
+    (F : ChartedFamily (CompIn S) (fun c => ScalarH c.val.root) D' P' Ctx) (actual : ∀ p, Ctx p)
     (α q : ℝ) (Λ m : ℕ) (Φ : ℕ → ℝ → Vec 2 → ℝ) (hφ : IsAdmissibleStream (Φ m)) (ν B aM : ℝ)
     (l₀ : ℤ) {QT CR CP cR ϱ ρ ρ' A CK' Cc F0 x e e0 E' tp' : ℝ}
     (hraw : RawJointAbsConclusion α q Λ QT Kh D' CR CP cR π K Φ m ν B aM l₀ F actual ϱ ϱ)
-    (V : ∀ v : CompIn S, ℝ → TorusHk Kw (ScalarH v.1.root))
-    (u : ∀ v : CompIn S, ℝ → TorusHk (K v) (ScalarH v.1.root))
-    (w : ∀ v : CompIn S, ℝ → TorusHk (K v + 1) (ScalarH v.1.root))
+    (V : ∀ v : CompIn S, ℝ → TorusHk Kw (ScalarH v.val.root))
+    (u : ∀ v : CompIn S, ℝ → TorusHk (K v) (ScalarH v.val.root))
+    (w : ∀ v : CompIn S, ℝ → TorusHk (K v + 1) (ScalarH v.val.root))
     (hu : IsCoupledWeakSolutionTorus ν aM (((l₀ : ℝ) + 3 / 2) * ocTauPP α q Λ m) (streamVel (Φ m))
       D' K (edgeCoefficient F ν (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) actual K)
       (fun v => truncateTorusHk (hK v) (V v aM)) (fun _ _ => 0) (fun _ _ => 0) u w)
@@ -962,7 +962,7 @@ theorem prepNorm_S {S : Finset Comp} (π : CompIn S → ℝ) (hπ : ∀ v, 0 < �
           truncateTorusHk (Nat.zero_le Kh) (normOp Kw Kh K hK (Classical.choose hraw)
             (fun v => V v aM) v)) ≤
         ((1 + 4 * (A ^ Kh * CR)) * CK' + (max Cc 0 * 2 ^ e0 + 4 * CP * CK')) * E' ^ QT * F0 := by
-  have hp := prepNorm_pair_gen (h := fun c => ScalarH c.1.root) π hπ K hK (Classical.choose hraw)
+  have hp := prepNorm_pair_gen (h := fun c => ScalarH c.val.root) π hπ K hK (Classical.choose hraw)
     hφ (Classical.choose_spec hraw).1 (Classical.choose_spec hraw).2.2 (fun v => V v aM)
     (fun v => V v tp') u w
     (prepNorm_ip_bridge F ν (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) actual K hu) haE htp hEE
@@ -988,9 +988,9 @@ theorem prepNorm_clauses2 {X : TermConstruction} (PA : PrepArgs X) (hΛ : 128 �
       (termD0bar PA.NT PA.pT PA.DW PA.dW) CR CP cR (Gw.mass lawW) K D.Φ M (D.κ M) (D.κ (M - 1)) aM
       (prepBlock (ocTauPP X.α X.q PA.Λ M) aM) Gw.actualFamily (fun _ => ()) ϱ ϱ)
     (hπ : ∀ v, 0 < Gw.mass lawW v) (f : Vec 2 → ℝ)
-    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-    (u : ∀ v : CompIn Gw.comps, ℝ → TorusHk (K v) (ScalarH v.1.root))
-    (w : ∀ v : CompIn Gw.comps, ℝ → TorusHk (K v + 1) (ScalarH v.1.root))
+    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+    (u : ∀ v : CompIn Gw.comps, ℝ → TorusHk (K v) (ScalarH v.val.root))
+    (w : ∀ v : CompIn Gw.comps, ℝ → TorusHk (K v + 1) (ScalarH v.val.root))
     (hu : IsCoupledWeakSolutionTorus (D.κ M) aM
       (((prepBlock (ocTauPP X.α X.q PA.Λ M) aM : ℝ) + 3 / 2) * ocTauPP X.α X.q PA.Λ M)
       (streamVel (D.Φ M)) (termD0bar PA.NT PA.pT PA.DW PA.dW) K
@@ -1066,11 +1066,11 @@ theorem prepNorm_clauses {X : TermConstruction} (PA : PrepArgs X) (hΛ : 128 ≤
       (termD0bar PA.NT PA.pT PA.DW PA.dW) CR CP cR (Gw.mass lawW) K D.Φ M (D.κ M) (D.κ (M - 1)) aM
       (prepBlock (ocTauPP X.α X.q PA.Λ M) aM) Gw.actualFamily (fun _ => ()) ϱ ϱ) :
     ∀ (f : Vec 2 → ℝ)
-      (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-      (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-      (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+      (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+      (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+      (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar PA.NT PA.pT PA.DW PA.dW) - 1)
-        (ScalarH u.1.root)),
+        (ScalarH u.val.root)),
       IsWeakPaired PW PA.φ₀ PA.hφ₀ lawW M Kw Lt nW a PA.T₀ PA.σw PA.χw cK CK f Gw aM U₀ U V Uw Vw Uk
         Vk →
       PrepCoreClause PA Kw Lt M lawW Gw aM K hK V f Ccore →
@@ -1093,7 +1093,7 @@ theorem prepNorm_clauses {X : TermConstruction} (PA : PrepArgs X) (hΛ : 128 ≤
   have hq1 : 1 < X.q := X.hq.1
   have hΛ1 : 1 ≤ PA.Λ := le_trans (by norm_num) hΛ
   have hπ : ∀ v, 0 < Gw.mass lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos (hDq ▸ hq1) (hDΛ ▸ hΛ) lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos (hDq ▸ hq1) (hDΛ ▸ hΛ) lawW v.val
   have hh : 0 < ocTauPP X.α X.q PA.Λ M := Construction.Stream.ocTauPP_pos hΛ1
   have haM2 : aM ≤ a + 6 * PA.Jw * ocTauPP X.α X.q PA.Λ (M + 1) := by
     have h := hW.2.1

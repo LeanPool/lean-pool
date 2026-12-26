@@ -30,7 +30,7 @@ private theorem heatStirling_factorial (n : ℕ) (hn : 0 < n) :
       Stirling.stirlingSeq n * Real.sqrt (2 * n) *
         Real.exp ((n : ℝ) * (Real.log n - 1)) := by
   have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
-  rw [Real.exp_nat_mul, Real.exp_sub, Real.exp_log hn', Stirling.stirlingSeq]
+  rw [Real.exp_natCast_mul, Real.exp_sub, Real.exp_log hn', Stirling.stirlingSeq]
   have hs : Real.sqrt (2 * (n : ℝ)) * ((n : ℝ) / Real.exp 1) ^ n ≠ 0 := by positivity
   rw [div_mul_eq_mul_div, div_mul_eq_mul_div, mul_assoc, mul_div_cancel_right₀ _ hs]
 
@@ -93,7 +93,7 @@ theorem heatStirling_binomial_eq (d : ℝ) (hd : 0 < d) (a b : ℕ)
     Real.exp (-(a : ℝ) * Real.log (1 - x) - (b : ℝ) * Real.log (1 + x))
   rw [hChoose, heatStirling_factorial m hm, heatStirling_factorial a ha,
     heatStirling_factorial b hb, hexp, Real.exp_sub, Real.exp_sub, Real.exp_sub,
-    Real.exp_nat_mul (Real.log 2) m, Real.exp_log (by norm_num : (0 : ℝ) < 2),
+    Real.exp_natCast_mul (Real.log 2) m, Real.exp_log (by norm_num : (0 : ℝ) < 2),
     zpow_neg, zpow_natCast,
     heatStirling_scaled_sqrt d m hd, heatStirling_scaled_sqrt d a hd,
     heatStirling_scaled_sqrt d b hd]

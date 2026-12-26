@@ -104,7 +104,7 @@ theorem expFreq_add (ξ η : ℝ) : expFreq (ξ + η) = expFreq ξ * expFreq η 
 
 /-- `(e^(-2πiξ))^k = e^(-2πikξ)` for every `k ∈ ℕ`. -/
 theorem expFreq_pow (ξ : ℝ) (k : ℕ) : expFreq ξ ^ k = expFreq (k * ξ) := by
-  rw [expFreq, expFreq, ← Complex.exp_nat_mul]
+  rw [expFreq, expFreq, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

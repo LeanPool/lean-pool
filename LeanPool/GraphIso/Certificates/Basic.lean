@@ -48,7 +48,7 @@ def psiA (A : Finset Γ) : stabA φ A →* Perm A where
     have key (f : Perm Γ) (hf : f • A = A) : f • a ∈ A ↔ a ∈ A := by
       conv_lhs => rw [← hf]
       exact Finset.smul_mem_smul_finset_iff f
-    exact key _ g.2)
+    exact key _ g.property)
   map_one' := by ext; simp
   map_mul' g h := by ext; simp; rfl
 

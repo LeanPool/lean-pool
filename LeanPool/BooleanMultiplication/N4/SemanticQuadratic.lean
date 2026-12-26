@@ -137,7 +137,7 @@ theorem lowReconstruct_eq {p : ANF 8} (hp : DegreeLE 2 p) :
     lowReconstruct p = p := by
   apply MonoidAlgebra.coeff_injective
   ext t
-  simp only [lowReconstruct, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  simp only [lowReconstruct, MonoidAlgebra.coeff_sum, sum_apply]
   rw [Finset.sum_eq_single t]
   · by_cases ht : t.vars.card ≤ 2
     · have hself : (monomial t.vars : ANF 8).coeff t = 1 := by
@@ -267,7 +267,8 @@ theorem subset_pair_polar_identity (s : Finset (Fin 8)) (i j : Fin 8)
         intro h
         have hjmem : j ∈ ({i} : Finset (Fin 8)) := by rw [h]; simp
         exact hij (Finset.mem_singleton.mp hjmem).symm
-      simp only [Finset.subset_empty, Finset.singleton_ne_empty, ↓reduceIte, Std.le_refl,
+      simp only [Finset.subset_empty, fun a : Fin 8 => (Finset.singleton_nonempty a).ne_empty,
+        ↓reduceIte, Std.le_refl,
         zero_add, Finset.subset_singleton_iff, Finset.singleton_inj, hij, or_self, add_zero,
         Finset.singleton_subset_iff, Finset.mem_insert, Finset.mem_singleton, or_false, hne]
       exact CharTwo.add_self_eq_zero 1
@@ -289,7 +290,8 @@ theorem subset_pair_polar_identity (s : Finset (Fin 8)) (i j : Fin 8)
         intro h
         have himem : i ∈ ({j} : Finset (Fin 8)) := by rw [h]; simp
         exact hij (Finset.mem_singleton.mp himem)
-      simp only [Finset.subset_empty, Finset.singleton_ne_empty, ↓reduceIte,
+      simp only [Finset.subset_empty, fun a : Fin 8 => (Finset.singleton_nonempty a).ne_empty,
+        ↓reduceIte,
         Finset.subset_singleton_iff, Finset.singleton_inj, hji, or_self, add_zero,
         Std.le_refl, zero_add, Finset.subset_insert, hne]
       exact CharTwo.add_self_eq_zero 1
@@ -350,7 +352,8 @@ theorem pairPolarMap_eq_pairCoeffMap (i j : Fin 8) (hij : i ≠ j) :
       c * (if s.vars ⊆ {j} then 1 else 0) +
       c * (if s.vars ⊆ {i, j} then 1 else 0) =
         (MonoidAlgebra.single s c : ANF 8).coeff ⟨{i, j}⟩
-  rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
+  simp only [MonoidAlgebra.coeff_single, Finsupp.single_apply,
+    eq_comm (a := Monomial.mk {i, j}) (b := s)]
   have hid := subset_pair_polar_identity s.vars i j hij
   have heq : s = ⟨{i, j}⟩ ↔ s.vars = {i, j} := by
     constructor

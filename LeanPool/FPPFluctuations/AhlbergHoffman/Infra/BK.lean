@@ -200,8 +200,8 @@ lemma bernoulliPi_apply (p : ι → I) (A : Set (ι → Bool)) :
   have hA : A = ↑(Finset.univ.filter (· ∈ A)) := by ext; simp
   have hnn : ∀ i (b : Bool), 0 ≤ (if b then (p i : ℝ) else 1 - p i) := by
     intro i b; cases b
-    · simpa using (p i).2.2
-    · simpa using (p i).2.1
+    · simpa using (p i).property.2
+    · simpa using (p i).property.1
   conv_lhs => rw [hA, ← sum_measure_singleton]
   simp only [bernoulliPi, Measure.pi_singleton, bernoulli_singleton]
   have hw : ∀ ω, 0 ≤ weight (fun i => (p i : ℝ)) ω := fun ω =>
@@ -225,7 +225,7 @@ theorem measure_disjointOcc_le (p : ι → I) {A B : Set (ι → Bool)} (hA : Is
     (hB : IsUpperSet B) :
     bernoulliPi p (disjointOcc A B) ≤ bernoulliPi p A * bernoulliPi p B := by
   classical
-  have hp : ∀ i, 0 ≤ (p i : ℝ) ∧ (p i : ℝ) ≤ 1 := fun i => ⟨(p i).2.1, (p i).2.2⟩
+  have hp : ∀ i, 0 ≤ (p i : ℝ) ∧ (p i : ℝ) ≤ 1 := fun i => ⟨(p i).property.1, (p i).property.2⟩
   rw [bernoulliPi_apply, bernoulliPi_apply, bernoulliPi_apply,
     ← ENNReal.ofReal_mul (prob_nonneg hp A)]
   exact ENNReal.ofReal_le_ofReal (prob_disjointOcc_le hp hA hB)
@@ -236,7 +236,7 @@ theorem measure_disjointOcc_le_of_isLowerSet (p : ι → I) {A B : Set (ι → B
     (hA : IsLowerSet A) (hB : IsLowerSet B) :
     bernoulliPi p (disjointOcc A B) ≤ bernoulliPi p A * bernoulliPi p B := by
   classical
-  have hp : ∀ i, 0 ≤ (p i : ℝ) ∧ (p i : ℝ) ≤ 1 := fun i => ⟨(p i).2.1, (p i).2.2⟩
+  have hp : ∀ i, 0 ≤ (p i : ℝ) ∧ (p i : ℝ) ≤ 1 := fun i => ⟨(p i).property.1, (p i).property.2⟩
   rw [bernoulliPi_apply, bernoulliPi_apply, bernoulliPi_apply,
     ← ENNReal.ofReal_mul (prob_nonneg hp A)]
   exact ENNReal.ofReal_le_ofReal (prob_disjointOcc_le_of_isLowerSet hp hA hB)
@@ -248,7 +248,7 @@ theorem measure_disjointOccFamily_le (p : ι → I) {q : ℕ} (A : Fin q → Set
     (hA : ∀ r, IsUpperSet (A r)) :
     bernoulliPi p (disjointOccFamily A) ≤ ∏ r, bernoulliPi p (A r) := by
   classical
-  have hp : ∀ i, 0 ≤ (p i : ℝ) ∧ (p i : ℝ) ≤ 1 := fun i => ⟨(p i).2.1, (p i).2.2⟩
+  have hp : ∀ i, 0 ≤ (p i : ℝ) ∧ (p i : ℝ) ≤ 1 := fun i => ⟨(p i).property.1, (p i).property.2⟩
   simp_rw [bernoulliPi_apply]
   rw [← ENNReal.ofReal_prod_of_nonneg fun r _ => prob_nonneg hp (A r)]
   exact ENNReal.ofReal_le_ofReal (prob_disjointOccFamily_le hp A hA)
@@ -260,7 +260,7 @@ theorem measure_disjointOccFamily_le_of_isLowerSet (p : ι → I) {q : ℕ}
     (A : Fin q → Set (ι → Bool)) (hA : ∀ r, IsLowerSet (A r)) :
     bernoulliPi p (disjointOccFamily A) ≤ ∏ r, bernoulliPi p (A r) := by
   classical
-  have hp : ∀ i, 0 ≤ (p i : ℝ) ∧ (p i : ℝ) ≤ 1 := fun i => ⟨(p i).2.1, (p i).2.2⟩
+  have hp : ∀ i, 0 ≤ (p i : ℝ) ∧ (p i : ℝ) ≤ 1 := fun i => ⟨(p i).property.1, (p i).property.2⟩
   simp_rw [bernoulliPi_apply]
   rw [← ENNReal.ofReal_prod_of_nonneg fun r _ => prob_nonneg hp (A r)]
   exact ENNReal.ofReal_le_ofReal (prob_disjointOccFamily_le_of_isLowerSet hp A hA)

@@ -114,8 +114,9 @@ theorem intervalIntegral_weakDerivative_eq_sub
       intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ ↦ hd t) (hgm.intervalIntegrable a b)
   -- the mollified `g` converge to `g` in `L¹(ℝ^1)`, hence in `L¹(ℝ)`
   have hgmLp (m : ℕ) : MemLp (gm m) 1 (volume : Measure (ℝ^1)) :=
-    lt_of_le_of_lt (Approximation.MollifyLp.eLpNorm_mollify_le (n := 1) (p := (1 : ℝ≥0∞))
-      (μ := μ) (ε := ε m) (hεpos m) (by norm_num) hg) hg
+    (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2
+      ((Approximation.MollifyLp.eLpNorm_mollify_le μ (hεpos m) (by norm_num) hg).trans_lt
+        hg.eLpNorm_lt_top)
   have hconv : Tendsto (fun m ↦ eLpNorm ((fun t ↦ gm m (e t)) - fun t ↦ g (e t)) 1
       (volume : Measure ℝ)) atTop (𝓝 0) :=
     (Approximation.mollify_converges_Lp μ 1 (by norm_num) ε hεpos hε0 hg).congr fun m ↦

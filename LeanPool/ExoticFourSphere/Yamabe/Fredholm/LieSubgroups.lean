@@ -88,7 +88,7 @@ abbrev lGroupOfLeftInverse (pr : Lie G →L[ℝ] L) (left : Function.LeftInverse
         with x hx
       exact (congrArg pr hx).trans (left x)
     exp_log_eventually := by
-      have h : Tendsto ((↑) : H → G) (𝓝 1) (𝓝 1) := continuous_subtype_val.tendsto 1
+      have h : Tendsto ((↑) : H → G) (𝓝 1) (𝓝 1) := continuous_subtypeVal.tendsto 1
       have hlog : Tendsto (Lie.log G) (𝓝 1) (𝓝 0) := by
         simpa only [Lie.log_one] using (Lie.smoothAt_log G).continuousAt.tendsto
       filter_upwards [h.eventually (Lie.exp_log_ee G), h.eventually (hlog.eventually compat)]

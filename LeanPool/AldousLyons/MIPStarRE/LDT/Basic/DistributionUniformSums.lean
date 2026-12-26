@@ -379,11 +379,11 @@ theorem uniformOnFinset_sum_smul_eq_subtype {α M : Type*}
     ∑ a ∈ (Distribution.uniformOnFinset s).support,
         (Distribution.uniformOnFinset s).weight a • f a =
       ∑ a ∈ (uniformDistribution {a : α // a ∈ s}).support,
-        (uniformDistribution {a : α // a ∈ s}).weight a • f a.1 := by
+        (uniformDistribution {a : α // a ∈ s}).weight a • f a.val := by
   classical
   have hs : s.Nonempty := by
     rcases (inferInstance : Nonempty {a : α // a ∈ s}) with ⟨a⟩
-    exact ⟨a.1, a.2⟩
+    exact ⟨a.val, a.property⟩
   have hcard : (s.card : Error) = (Fintype.card {a : α // a ∈ s} : Error) := by
     rw [Fintype.card_coe s]
   rw [uniformOnFinset_sum_smul_eq_pmf_sum s hs, uniformDistribution_sum_smul_eq_pmf_sum]
@@ -396,9 +396,9 @@ theorem uniformOnFinset_sum_smul_eq_subtype {α M : Type*}
           intro x hx
           simp [PMF.uniformMassOn_apply, hx, ENNReal.toReal_inv,
             ENNReal.toReal_natCast]
-    _ = ∑ x ∈ s.attach, (s.card : Error)⁻¹ • f x.1 := by
+    _ = ∑ x ∈ s.attach, (s.card : Error)⁻¹ • f x.val := by
           exact (Finset.sum_attach s (fun x : α => (s.card : Error)⁻¹ • f x)).symm
-    _ = ∑ x : {x : α // x ∈ s}, (s.card : Error)⁻¹ • f x.1 := by
+    _ = ∑ x : {x : α // x ∈ s}, (s.card : Error)⁻¹ • f x.val := by
           rw [Finset.attach_eq_univ]
 
 /-- A finite-support uniform module-valued average may be reindexed by any
@@ -410,7 +410,7 @@ theorem uniformOnFinset_sum_smul_equiv {α β M : Type*}
     ∑ a ∈ (Distribution.uniformOnFinset s).support,
         (Distribution.uniformOnFinset s).weight a • f a =
       ∑ b ∈ (uniformDistribution β).support,
-        (uniformDistribution β).weight b • f (e b).1 := by
+        (uniformDistribution β).weight b • f (e b).val := by
   classical
   have : Nonempty {a : α // a ∈ s} :=
     ⟨e (Classical.choice (inferInstance : Nonempty β))⟩
@@ -418,13 +418,13 @@ theorem uniformOnFinset_sum_smul_equiv {α β M : Type*}
     ∑ a ∈ (Distribution.uniformOnFinset s).support,
         (Distribution.uniformOnFinset s).weight a • f a =
         ∑ a ∈ (uniformDistribution {a : α // a ∈ s}).support,
-          (uniformDistribution {a : α // a ∈ s}).weight a • f a.1 := by
+          (uniformDistribution {a : α // a ∈ s}).weight a • f a.val := by
           exact uniformOnFinset_sum_smul_eq_subtype s f
     _ = ∑ b ∈ (uniformDistribution β).support,
-          (uniformDistribution β).weight b • f (e b).1 := by
+          (uniformDistribution β).weight b • f (e b).val := by
           simpa using
             (uniformDistribution_sum_smul_equiv (e := e.symm)
-              (f := fun a : {a : α // a ∈ s} => f a.1))
+              (f := fun a : {a : α // a ∈ s} => f a.val))
 
 /-- A uniform module-valued average over a filtered finite support is the uniform
 average over the finite subtype satisfying the predicate. -/
@@ -435,18 +435,18 @@ theorem uniformOnFinset_filter_sum_smul_eq_subtype {α M : Type*}
     ∑ a ∈ (Distribution.uniformOnFinset (Finset.univ.filter p)).support,
         (Distribution.uniformOnFinset (Finset.univ.filter p)).weight a • f a =
       ∑ a ∈ (uniformDistribution {a : α // p a}).support,
-        (uniformDistribution {a : α // p a}).weight a • f a.1 := by
+        (uniformDistribution {a : α // p a}).weight a • f a.val := by
   classical
   let support : Finset α := Finset.univ.filter p
   let e : {a : α // a ∈ support} ≃ {a : α // p a} :=
-    { toFun := fun a => ⟨a.1, (Finset.mem_filter.mp a.2).2⟩
+    { toFun := fun a => ⟨a.val, (Finset.mem_filter.mp a.property).2⟩
       invFun := fun a =>
-        ⟨a.1, Finset.mem_filter.mpr ⟨Finset.mem_univ a.1, a.2⟩⟩
+        ⟨a.val, Finset.mem_filter.mpr ⟨Finset.mem_univ a.val, a.property⟩⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
   have : Nonempty {a : α // a ∈ support} := by
     rcases (inferInstance : Nonempty {a : α // p a}) with ⟨a⟩
-    exact ⟨⟨a.1, Finset.mem_filter.mpr ⟨Finset.mem_univ a.1, a.2⟩⟩⟩
+    exact ⟨⟨a.val, Finset.mem_filter.mpr ⟨Finset.mem_univ a.val, a.property⟩⟩⟩
   calc
     ∑ a ∈ (Distribution.uniformOnFinset (Finset.univ.filter p)).support,
         (Distribution.uniformOnFinset (Finset.univ.filter p)).weight a • f a =
@@ -454,13 +454,13 @@ theorem uniformOnFinset_filter_sum_smul_eq_subtype {α M : Type*}
           (Distribution.uniformOnFinset support).weight a • f a := by
           rfl
     _ = ∑ a ∈ (uniformDistribution {a : α // a ∈ support}).support,
-          (uniformDistribution {a : α // a ∈ support}).weight a • f a.1 := by
+          (uniformDistribution {a : α // a ∈ support}).weight a • f a.val := by
           exact uniformOnFinset_sum_smul_eq_subtype support f
     _ = ∑ a ∈ (uniformDistribution {a : α // p a}).support,
-          (uniformDistribution {a : α // p a}).weight a • f a.1 := by
+          (uniformDistribution {a : α // p a}).weight a • f a.val := by
           simpa [e] using
             (uniformDistribution_sum_smul_equiv (e := e)
-              (f := fun a : {a : α // a ∈ support} => f a.1))
+              (f := fun a : {a : α // a ∈ support} => f a.val))
 
 /-- A uniform module-valued average over a filtered finite type may be reindexed
 by any finite seed type equivalent to the predicate subtype. -/
@@ -472,7 +472,7 @@ theorem uniformOnFinset_filter_sum_smul_equiv {α β M : Type*}
     ∑ a ∈ (Distribution.uniformOnFinset (Finset.univ.filter p)).support,
         (Distribution.uniformOnFinset (Finset.univ.filter p)).weight a • f a =
       ∑ b ∈ (uniformDistribution β).support,
-        (uniformDistribution β).weight b • f (e b).1 := by
+        (uniformDistribution β).weight b • f (e b).val := by
   classical
   have : Nonempty {a : α // p a} :=
     ⟨e (Classical.choice (inferInstance : Nonempty β))⟩
@@ -480,12 +480,12 @@ theorem uniformOnFinset_filter_sum_smul_equiv {α β M : Type*}
     ∑ a ∈ (Distribution.uniformOnFinset (Finset.univ.filter p)).support,
         (Distribution.uniformOnFinset (Finset.univ.filter p)).weight a • f a =
         ∑ a ∈ (uniformDistribution {a : α // p a}).support,
-          (uniformDistribution {a : α // p a}).weight a • f a.1 := by
+          (uniformDistribution {a : α // p a}).weight a • f a.val := by
           exact uniformOnFinset_filter_sum_smul_eq_subtype p f
     _ = ∑ b ∈ (uniformDistribution β).support,
-          (uniformDistribution β).weight b • f (e b).1 := by
+          (uniformDistribution β).weight b • f (e b).val := by
           simpa using
             (uniformDistribution_sum_smul_equiv (e := e.symm)
-              (f := fun a : {a : α // p a} => f a.1))
+              (f := fun a : {a : α // p a} => f a.val))
 
 end MIPStarRE.LDT

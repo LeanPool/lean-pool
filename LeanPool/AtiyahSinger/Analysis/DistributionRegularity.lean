@@ -149,14 +149,14 @@ theorem isSmoothDistributionOn_iff_disjoint_singularSupport
   have local_representative (x : U) :
       ∃ V : Set (EuclideanSpace ℝ (Fin n)),
         ∃ f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℂ (Fin r),
-          IsOpen V ∧ x.1 ∈ V ∧ V ⊆ U ∧ ContDiffOn ℝ ∞ f V ∧
+          IsOpen V ∧ x.val ∈ V ∧ V ⊆ U ∧ ContDiffOn ℝ ∞ f V ∧
             ∀ φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ),
               HasCompactSupport φ → tsupport φ ⊆ V → u φ = ∫ y, φ y • f y := by
-    have hx : x.1 ∉ singularSupport u := fun hs ↦
-      Set.disjoint_left.mp hdisjoint x.2 hs
-    change ¬ ¬ ∃ V, IsOpen V ∧ x.1 ∈ V ∧ IsSmoothDistributionOn u V at hx
+    have hx : x.val ∉ singularSupport u := fun hs ↦
+      Set.disjoint_left.mp hdisjoint x.property hs
+    change ¬ ¬ ∃ V, IsOpen V ∧ x.val ∈ V ∧ IsSmoothDistributionOn u V at hx
     obtain ⟨V, hV, hxV, f, hf, hrepr⟩ := not_not.mp hx
-    refine ⟨V ∩ U, f, hV.inter hU, ⟨hxV, x.2⟩, Set.inter_subset_right,
+    refine ⟨V ∩ U, f, hV.inter hU, ⟨hxV, x.property⟩, Set.inter_subset_right,
       hf.mono Set.inter_subset_left, ?_⟩
     intro φ hφ hφV
     exact hrepr φ hφ (hφV.trans Set.inter_subset_left)

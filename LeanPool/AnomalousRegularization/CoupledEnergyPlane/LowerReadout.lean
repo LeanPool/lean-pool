@@ -532,7 +532,7 @@ def fixedBandPrimitive {a b : ℝ} (hab : a ≤ b) (N : ℕ) (ν : ℝ)
     (g : ℝ → Lp E 2 (volume : Measure (Vec 2)))
     (hg : Integrable g (volume.restrict (Set.Icc a b))) :
     C(Set.Icc a b, Lp E 2 (volume : Measure (Vec 2))) :=
-  ⟨fun t => hilbertProjection N f + ∫ s in a..t.1, fixedBandRhs N ν V D F g s, by
+  ⟨fun t => hilbertProjection N f + ∫ s in a..t.val, fixedBandRhs N ν V D F g s, by
     change Continuous (Set.domRestrict (Set.Icc a b) (fun t : ℝ =>
       hilbertProjection (E := E) N f + ∫ s in a..t, fixedBandRhs (E := E) N ν V D F g s))
     apply continuousOn_iff_continuous_domRestrict.mp
@@ -565,12 +565,12 @@ theorem fixedBandPrimitive_test {a b : ℝ} (hab : a ≤ b) (N : ℕ) (ν : ℝ)
     (hg : Integrable g (volume.restrict (Set.Icc a b))) (t : Set.Icc a b)
     (ell : Lp E 2 (volume : Measure (Vec 2)) →L[ℝ] ℝ) :
     ell (fixedBandPrimitive hab N ν f V D F g hg t) =
-      ell (hilbertProjection N f) + ∫ s in a..t.1, ell (fixedBandRhs N ν V D F g s) := by
-  have hsub : Set.uIcc a t.1 ⊆ Set.uIcc a b := by
+      ell (hilbertProjection N f) + ∫ s in a..t.val, ell (fixedBandRhs N ν V D F g s) := by
+  have hsub : Set.uIcc a t.val ⊆ Set.uIcc a b := by
     rw [Set.uIcc_of_le t.property.1, Set.uIcc_of_le hab]
     exact Set.Icc_subset_Icc le_rfl t.property.2
   have hi := (fixedBandRhs_intervalIntegrable hab N ν V D F g hg).mono_set hsub
-  change ell (hilbertProjection N f + ∫ s in a..t.1, fixedBandRhs N ν V D F g s) = _
+  change ell (hilbertProjection N f + ∫ s in a..t.val, fixedBandRhs N ν V D F g s) = _
   rw [map_add, ← ell.intervalIntegral_comp_comm hi]
 end
 
@@ -623,7 +623,7 @@ structure ProjectedCoefficients (T : Type*) (K : ι → ℕ) (D : ℕ) where
   drift_le : ∀ i t x, ‖drift i t x‖ ≤ driftBound i
   /-- The admissible edge map from a source derivative tensor to a target flux. -/
   coupling : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j,
-    T → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+    T → Vec 2 → (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h i))
   coupling_continuous : ∀ i j d t, Continuous (coupling i j d t)
   /-- The uniform bound on each coupling coefficient through its admitted derivative order. -/
@@ -654,7 +654,7 @@ def projectedEdgeRow {T : Type*} {K : ι → ℕ} {D : ℕ}
   ((bandDivergenceOperator (E := h i) N).comp
     ((planeCoefficientOperator (C.coupling i j d t) (C.coupling_continuous i j d t)
       (C.coupling_bound_nonneg i j d) (C.coupling_le i j d t)).comp
-        (bandTensorOperator (E := h j) N (d.1 - 1)))).comp
+        (bandTensorOperator (E := h j) N (d.val - 1)))).comp
           (PiLp.proj (𝕜 := ℝ) 2 (fun j => Lp (h j) 2 (volume : Measure (Vec 2))) j)
 
 /-- One row of the original projected coupled PDE, including every admissible edge. -/
@@ -683,7 +683,7 @@ theorem projectedOperator_component {T : Type*} {K : ι → ℕ} {D : ℕ}
       ∑ j : ι, ∑ d : AVRegularity.admissibleOrders K D i j,
         bandDivergenceOperator (E := h i) N (planeCoefficientOperator (C.coupling i j d t)
           (C.coupling_continuous i j d t) (C.coupling_bound_nonneg i j d)
-          (C.coupling_le i j d t) (bandTensorOperator (E := h j) N (d.1 - 1) (u j))) := by
+          (C.coupling_le i j d t) (bandTensorOperator (E := h j) N (d.val - 1) (u j))) := by
   change projectedRow C N ν t i u = _
   simp only [projectedRow, projectedDriftRow, projectedDiffusionRow, projectedEdgeRow,
     ContinuousLinearMap.comp_apply, PiLp.proj_apply,
@@ -738,7 +738,7 @@ def projectedEdgeBound {T : Type*} {K : ι → ℕ} {D : ℕ}
     (C : ProjectedCoefficients (h := h) T K D) (N : ℕ) (i j : ι)
     (d : AVRegularity.admissibleOrders K D i j) : ℝ :=
   ‖bandDivergenceOperator (E := h i) N‖ *
-    (C.couplingBound i j d * ‖bandTensorOperator (E := h j) N (d.1 - 1)‖) *
+    (C.couplingBound i j d * ‖bandTensorOperator (E := h j) N (d.val - 1)‖) *
       ‖PiLp.proj (𝕜 := ℝ) 2 (fun j => Lp (h j) 2 (volume : Measure (Vec 2))) j‖
 
 omit [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
@@ -865,7 +865,7 @@ theorem projectedOperator_stronglyMeasurable {T : Type*} [MeasurableSpace T]
           bandDivergenceOperator (E := h i) N
             (planeCoefficientOperator (C.coupling i j d t) (C.coupling_continuous i j d t)
               (C.coupling_bound_nonneg i j d) (C.coupling_le i j d t)
-              (bandTensorOperator (E := h j) N (d.1 - 1) (u j)))) := by
+              (bandTensorOperator (E := h j) N (d.val - 1) (u j)))) := by
       apply Finset.stronglyMeasurable_fun_sum
       intro j _
       apply Finset.stronglyMeasurable_fun_sum
@@ -873,7 +873,7 @@ theorem projectedOperator_stronglyMeasurable {T : Type*} [MeasurableSpace T]
       exact (bandDivergenceOperator (E := h i) N).continuous.comp_stronglyMeasurable
         (planeCoefficientOperator_stronglyMeasurable (C.coupling i j d)
           (C.coupling_continuous i j d) (hCa i j d) (C.coupling_bound_nonneg i j d)
-          (C.coupling_le i j d) (bandTensorOperator (E := h j) N (d.1 - 1) (u j)))
+          (C.coupling_le i j d) (bandTensorOperator (E := h j) N (d.val - 1) (u j)))
     convert (hd.neg.add (stronglyMeasurable_const
       (b := ν • bandLaplacianOperator (E := h i) N (u i)))).add ha using 1
     funext t

@@ -231,11 +231,11 @@ theorem Phi_E₂_at_delta : Phi 4 (4/7) (1/100 : ℝ) < -(1 : ℝ)/1000 := by
       have := Real.exp_one_gt_d9.le;
       norm_num at *;
       rw [show Real.exp 11 = (Real.exp 1) ^ 11 by
-        rw [← Real.exp_nat_mul]; norm_num];
+        rw [← Real.exp_natCast_mul]; norm_num];
       exact lt_of_lt_of_le (by norm_num)
         (pow_le_pow_left₀ (by positivity) this _);
     contrapose! h_exp;
-    exact le_trans (by norm_num [← Real.exp_nat_mul])
+    exact le_trans (by norm_num [← Real.exp_natCast_mul])
       (pow_le_pow_left₀ (by positivity) h_exp 10)
   have h_log_11 : Real.log 11 < 2.4 := by
     norm_num [ Real.log_lt_iff_lt_exp ] at *;
@@ -244,11 +244,11 @@ theorem Phi_E₂_at_delta : Phi 4 (4/7) (1/100 : ℝ) < -(1 : ℝ)/1000 := by
       have := Real.exp_one_gt_d9.le;
       norm_num at *;
       rw [show Real.exp 12 = (Real.exp 1) ^ 12 by
-        rw [← Real.exp_nat_mul]; norm_num];
+        rw [← Real.exp_natCast_mul]; norm_num];
       exact lt_of_lt_of_le (by norm_num)
         (pow_le_pow_left₀ (by positivity) this _);
     contrapose! h_exp;
-    exact le_trans (by norm_num [← Real.exp_nat_mul])
+    exact le_trans (by norm_num [← Real.exp_natCast_mul])
       (pow_le_pow_left₀ (by positivity) h_exp 5)
   have h_log_7 : Real.log 7 < 2 := by
     rw [ Real.log_lt_iff_lt_exp ] <;> norm_num;
@@ -262,7 +262,7 @@ theorem Phi_E₂_at_delta : Phi 4 (4/7) (1/100 : ℝ) < -(1 : ℝ)/1000 := by
     have := Real.exp_one_lt_d9.le;
     norm_num1 at *;
     rw [show Real.exp 11 = (Real.exp 1) ^ 11 by
-      rw [← Real.exp_nat_mul]; norm_num];
+      rw [← Real.exp_natCast_mul]; norm_num];
     exact lt_of_le_of_lt (pow_le_pow_left₀ (by positivity) this _) (by norm_num);
   have := Real.log_two_gt_d9; norm_num at *; linarith
 
@@ -320,7 +320,7 @@ theorem Phi_E₃_at_delta : Phi 4 (2/7) (1/100 : ℝ) < -(1 : ℝ)/1000 := by
         exact lt_trans h_exp_bound hnum
       contrapose! h_exp;
       exact le_trans (pow_le_pow_left₀ (by norm_num) h_exp 50)
-        (by norm_num [← Real.exp_nat_mul]);
+        (by norm_num [← Real.exp_natCast_mul]);
   rw [show (5 : ℝ) = 2 ^ 2 * 1.25 by norm_num, Real.log_mul,
     Real.log_pow] <;> norm_num at *;
   rw [show (7 : ℝ) = 2 ^ 2 * 1.75 by norm_num, Real.log_mul,
@@ -373,11 +373,11 @@ theorem Phi_E₄_at_delta : Phi 5 (5/11) (1/100 : ℝ) < -(1 : ℝ)/1000 := by
       suffices h_exp : (3 : ℝ) ^ 10 < Real.exp 11 by
         contrapose! h_exp;
         convert pow_le_pow_left₀ (by positivity) h_exp 10 using 1;
-        norm_num [← Real.exp_nat_mul];
+        norm_num [← Real.exp_natCast_mul];
       have := Real.exp_one_gt_d9.le;
       norm_num at *;
       rw [show Real.exp 11 = (Real.exp 1) ^ 11 by
-        rw [← Real.exp_nat_mul]; norm_num];
+        rw [← Real.exp_natCast_mul]; norm_num];
       exact lt_of_lt_of_le (by norm_num)
         (pow_le_pow_left₀ (by positivity) this _);
     · -- We can raise both sides to the power of 5 to get $e^8 < 5^5$.
@@ -385,29 +385,29 @@ theorem Phi_E₄_at_delta : Phi 5 (5/11) (1/100 : ℝ) < -(1 : ℝ)/1000 := by
         have := Real.exp_one_lt_d9.le;
         norm_num at *;
         rw [show Real.exp 8 = (Real.exp 1) ^ 8 by
-          rw [← Real.exp_nat_mul]; norm_num];
+          rw [← Real.exp_natCast_mul]; norm_num];
         exact lt_of_le_of_lt (pow_le_pow_left₀ (by positivity) this _)
           (by norm_num);
       contrapose! h_exp_8;
       exact le_trans (pow_le_pow_left₀ (by norm_num) h_exp_8 5)
-        (by norm_num [← Real.exp_nat_mul]);
+        (by norm_num [← Real.exp_natCast_mul]);
     · -- We can raise both sides to the power of 5 to get $11^5 < e^{12}$.
       have h_exp : (11 : ℝ)^5 < Real.exp 12 := by
         have := Real.exp_one_gt_d9.le;
         norm_num at *;
         rw [show Real.exp 12 = (Real.exp 1) ^ 12 by
-          rw [← Real.exp_nat_mul]; norm_num];
+          rw [← Real.exp_natCast_mul]; norm_num];
         exact lt_of_lt_of_le (by norm_num)
           (pow_le_pow_left₀ (by positivity) this _);
       contrapose! h_exp;
-      exact le_trans ( by norm_num [ ← Real.exp_nat_mul ] ) ( pow_le_pow_left₀ ( by positivity )
+      exact le_trans ( by norm_num [ ← Real.exp_natCast_mul ] ) ( pow_le_pow_left₀ ( by positivity )
         h_exp 5 );
     · rw [ ← Real.log_lt_log_iff ( by positivity ) ( by positivity ), Real.log_exp ];
       rw [ div_lt_iff₀' ] <;> norm_num [ ← Real.log_rpow, Real.lt_log_iff_exp_lt ];
       have := Real.exp_one_lt_d9.le;
       norm_num1 at *;
       rw [show Real.exp 6 = (Real.exp 1) ^ 6 by
-        rw [← Real.exp_nat_mul]; norm_num];
+        rw [← Real.exp_natCast_mul]; norm_num];
       exact lt_of_le_of_lt (pow_le_pow_left₀ (by positivity) this _) (by norm_num);
   have := Real.log_two_gt_d9; norm_num at *; linarith
 

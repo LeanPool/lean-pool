@@ -104,10 +104,10 @@ theorem restRay_native (f : RegularPath X) (h : fullReady (wholeMovie f)) (n : �
 omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem atState_native (f : RegularPath X) (h : fullReady (wholeMovie f)) (n : ℕ) :
-    atState n (wholeMovie f)=f.1 (clockTime (wholeMovie f) n) := by
+    atState n (wholeMovie f)=f.val (clockTime (wholeMovie f) n) := by
   unfold atState
   rw [restRay_native f h n]
-  change f.1 (0+clockTime (wholeMovie f) n)=_
+  change f.val (0+clockTime (wholeMovie f) n)=_
   rw [zero_add]
 
 omit [MeasurableSingletonClass X] in
@@ -115,7 +115,7 @@ omit [MeasurableSpace X] in
 theorem step_native_clock (f : RegularPath X) (h : fullReady (wholeMovie f)) (n : ℕ) :
     let a := clockTime (wholeMovie f) n
     let b := clockTime (wholeMovie f) (n+1)
-    First f a (b+1) (f.1 a) (f.1 b) b := by
+    First f a (b+1) (f.val a) (f.val b) b := by
   let a := clockTime (wholeMovie f) n
   have hrest : restRay n (wholeMovie f)=wholeMovie (timeShift a f) := restRay_native f h n
   have p : 0<(step (wholeMovie (timeShift a f))).1 := by
@@ -124,12 +124,12 @@ theorem step_native_clock (f : RegularPath X) (h : fullReady (wholeMovie f)) (n 
   obtain ⟨t,e,g,v⟩:=step_native_of_pos (timeShift a f) p
   have eq : nextGap n (wholeMovie f)=t := by unfold nextGap;rw [hrest];exact congrArg Prod.fst v
   have r := first_shift.mp g
-  have ea : f.1 (0+a)=f.1 a := by rw [zero_add]
-  have eb : f.1 (a+t)=e := by
+  have ea : f.val (0+a)=f.val a := by rw [zero_add]
+  have eb : f.val (a+t)=e := by
     simpa [timeShift,translatePath,add_comm] using g.2.2.2.1
-  change First f a (clockTime (wholeMovie f) (n+1)+1) (f.1 a) _ _
+  change First f a (clockTime (wholeMovie f) (n+1)+1) (f.val a) _ _
   rw [clockTime,eq]
-  change First f a (a+t+1) (f.1 a) (f.1 (a+t)) (a+t)
+  change First f a (a+t+1) (f.val a) (f.val (a+t)) (a+t)
   rw [eb,add_assoc]
   simpa [timeShift,translatePath] using r
 

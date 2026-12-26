@@ -38,9 +38,10 @@ def P3832T1ConeCollapse :
 -- BODY
   fun z =>
     ⟨⟨z.1, ⟨(z.1 : ℝ) * z.2,
-      mul_nonneg z.1.2.1 z.2.2.1,
-      (mul_le_mul_of_nonneg_left z.2.2.2 z.1.2.1).trans (by simpa using z.1.2.2)⟩⟩,
-      by simpa using mul_le_mul_of_nonneg_left z.2.2.2 z.1.2.1⟩
+      mul_nonneg z.1.property.1 z.2.property.1,
+      (mul_le_mul_of_nonneg_left z.2.property.2 z.1.property.1).trans
+        (by simpa using z.1.property.2)⟩⟩,
+      by simpa using mul_le_mul_of_nonneg_left z.2.property.2 z.1.property.1⟩
 
 end ApollonianSuperharmonic
 

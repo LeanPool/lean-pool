@@ -247,7 +247,9 @@ theorem MemLp.norm_rpow_sub_one {u : α → E} (hu : MemLp u p μ)
       div_eq_mul_inv, ENNReal.HolderConjugate.sub_one_mul_inv p q hp_top]
   simpa only [hdiv,
     ENNReal.toReal_sub_of_le (ENNReal.HolderConjugate.one_le p q) hp_top,
-    ENNReal.toReal_one] using hu.norm_rpow_div (p - 1)
+    ENNReal.toReal_one] using hu.norm_rpow_div (q := p - 1)
+      (Or.inl (ENNReal.HolderConjugate.ne_zero p q))
+      (lt_of_le_of_lt tsub_le_self hp_top.lt_top).ne
 
 /-- Hölder makes the power-growth bound on an `Lᵖ` line integrable. This common
 majorant controls differentiation under the integral and weak flux hemicontinuity.

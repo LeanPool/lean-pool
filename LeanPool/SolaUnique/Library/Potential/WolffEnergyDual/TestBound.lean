@@ -1052,7 +1052,7 @@ theorem abs_integral_le_wolffEnergy_rpow_mul_norm {n : ℕ} (p : ℝ) [Fact (1 �
     calc ENNReal.ofReal |∫ y, φ y ∂σ| = ‖∫ y, φ y ∂σ‖ₑ := (Real.eNorm_eq_ofReal_abs _).symm
       _ ≤ ∫⁻ y, ‖φ y‖ₑ ∂σ := eNorm_integral_le_lintegral_eNorm _
       _ = ∫⁻ y, ENNReal.ofReal |φ y| ∂σ := by simp_rw [Real.eNorm_eq_ofReal_abs]
-      _ = ∫⁻ x, ENNReal.ofReal |φ x| ∂μ := (lintegral_map hφm measurable_subtype_coe).symm
+      _ = ∫⁻ x, ENNReal.ofReal |φ x| ∂μ := (lintegral_map hφm measurable_subtypeVal).symm
   have h2 := F3a_rep μ hφ1
   have h3 : ∫⁻ y, ENNReal.ofReal (f3aG φ y) * f3aPot μ y ≤
       (∫⁻ y, ENNReal.ofReal (f3aG φ y) ^ p) ^ (1 / p) *

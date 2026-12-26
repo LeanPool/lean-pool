@@ -26,7 +26,7 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 walk
 `W = W^ν_{0,0}`. Closing time. Values in `ℝ≥0∞`; the infimum over the empty set is `∞`. -/
 @[expose] noncomputable def cycTreg (ν : MeasureTheory.Measure (RingSpace d β)) : ℝ≥0∞ :=
-  ⨅ k : {k : ℕ // 1 ≤ k ∧ cycWalk ν 0 0 ((k : ℝ) * β) = 0}, ENNReal.ofReal ((k.1 : ℝ) * β)
+  ⨅ k : {k : ℕ // 1 ≤ k ∧ cycWalk ν 0 0 ((k : ℝ) * β) = 0}, ENNReal.ofReal ((k.val : ℝ) * β)
 
 end ElboimSly
 

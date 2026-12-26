@@ -72,12 +72,12 @@ theorem Kext_eq_extensionKloostermanAB_one
   simp only [ite_eq_left, zero_add]
   have hsub :
       (∑ x : {x : GaloisField p n // x ≠ 0},
-        if x.1 = 0 then (0 : ℂ)
+        if x.val = 0 then (0 : ℂ)
         else psiExt p n
-          (x.1 + algebraMap (ZMod p) (GaloisField p n) t * x.1⁻¹)) =
+          (x.val + algebraMap (ZMod p) (GaloisField p n) t * x.val⁻¹)) =
       ∑ x : {x : GaloisField p n // x ≠ 0},
         psiExt p n
-          (x.1 + algebraMap (ZMod p) (GaloisField p n) t * x.1⁻¹) := by
+          (x.val + algebraMap (ZMod p) (GaloisField p n) t * x.val⁻¹) := by
     apply Finset.sum_congr rfl
     intro x hx
     rw [ite_eq_right x.property]
@@ -85,7 +85,7 @@ theorem Kext_eq_extensionKloostermanAB_one
   refine Fintype.sum_equiv unitsEquivNeZero.symm
     (fun x : {x : GaloisField p n // x ≠ 0} =>
       psiExt p n
-        (x.1 + algebraMap (ZMod p) (GaloisField p n) t * x.1⁻¹))
+        (x.val + algebraMap (ZMod p) (GaloisField p n) t * x.val⁻¹))
     (fun u : (GaloisField p n)ˣ =>
       psiExt p n
         (1 * (u : GaloisField p n) +
@@ -135,10 +135,10 @@ theorem extensionKloostermanAB_eq_AB0
   simp only [ite_eq_left, zero_add]
   have hsub :
       (∑ x : {x : GaloisField p n // x ≠ 0},
-        if x.1 = 0 then (0 : ℂ)
-        else psiExt p n (A * x.1 + B * x.1⁻¹)) =
+        if x.val = 0 then (0 : ℂ)
+        else psiExt p n (A * x.val + B * x.val⁻¹)) =
       ∑ x : {x : GaloisField p n // x ≠ 0},
-        psiExt p n (A * x.1 + B * x.1⁻¹) := by
+        psiExt p n (A * x.val + B * x.val⁻¹) := by
     apply Finset.sum_congr rfl
     intro x hx
     rw [ite_eq_right x.property]
@@ -148,7 +148,7 @@ theorem extensionKloostermanAB_eq_AB0
       psiExt p n
         (A * (u : GaloisField p n) + B * (u : GaloisField p n)⁻¹))
     (fun x : {x : GaloisField p n // x ≠ 0} =>
-      psiExt p n (A * x.1 + B * x.1⁻¹))
+      psiExt p n (A * x.val + B * x.val⁻¹))
     (fun _ => rfl)
 
 theorem Kext_eq_AB0_one

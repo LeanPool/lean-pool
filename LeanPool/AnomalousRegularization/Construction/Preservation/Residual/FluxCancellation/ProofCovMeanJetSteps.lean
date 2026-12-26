@@ -50,10 +50,10 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
   [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- The scalar field of the path `π`: `ℓ ∘ C_π ∘ g_{src π}`. -/
-def rightField {G : GenStage D hr Dm b j₀} (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) {h : ℕ} (π : StagePath G h)
+def rightField {G : GenStage D hr Dm b j₀} (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) {h : ℕ} (π : StagePath G h)
     (hπ : π.src ∈ G.comps) : Vec 2 → ℝ :=
-  fun y => ℓ (rootPathMap hr π.src.root π.mapList v.1.root (g y ⟨π.src, hπ⟩))
+  fun y => ℓ (rootPathMap hr π.src.root π.mapList v.val.root (g y ⟨π.src, hπ⟩))
 
 /-- The path mean of the pulse `k` pushed to the Eulerian variables by the natural chart. -/
 def pathJ (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) {h : ℕ} (π : StagePath G h)
@@ -71,11 +71,11 @@ def RightPulseReadStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT → ∀ (W : SplitWitness P Mn G G')
-      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v)) →
-    ∀ (v : CompIn G.comps) (t : ℝ) (ℓ : hr v.1.root →L[ℝ] ℝ) (j : Fin 2)
+    ∀ (v : CompIn G.comps) (t : ℝ) (ℓ : hr v.val.root →L[ℝ] ℝ) (j : Fin 2)
       (k : ℤ) (hk : Odd k), ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
     ∀ r ∈ Finset.Icc 1 depth, ∀ n ∈ Finset.Icc 2 (Mn.N + Dm), ∀ y : Vec 2,
       ℓ (pulseMeanFluxEuler (D.cellScaleSq G.level) (Mn.lenFactor * liftLength D G.level)
@@ -86,9 +86,9 @@ def RightPulseReadStatement : Prop :=
         (fun s' y => D.flowOf (G.level - 1) s' y (D.slotAnchor G.level k))
         (fun s' y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y s')
         (menuCovPRep Mn D G.level Mn.p (fun _ => g)) t y v j) =
-      ∑ᶠ π : StagePath G r, if hπ : π.tgt = v.1 ∧ π.src ∈ G.comps then
+      ∑ᶠ π : StagePath G r, if hπ : π.tgt = v.val ∧ π.src ∈ G.comps then
         pathJ Mn G π (W.Cc (SuccSource.copyQuad [] r π)) n k t
-          (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+          (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.val.root
             (menuCovPRep Mn D G.level Mn.p (fun _ => g) t z ⟨π.src, hπ.2⟩))) y j
       else 0
 
@@ -99,7 +99,7 @@ def RightPathRegStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT → ∀ (W : SplitWitness P Mn G G') (t : ℝ)
       (k : ℤ), Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
     ∀ r ∈ Finset.Icc 1 depth, ∀ n ∈ Finset.Icc 2 (Mn.N + Dm), ∀ π : StagePath G r,
@@ -116,7 +116,7 @@ def RightPathLinearStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT → ∀ (W : SplitWitness P Mn G G') (t : ℝ)
       (k : ℤ), Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
     ∀ r ∈ Finset.Icc 1 depth, ∀ n ∈ Finset.Icc 2 (Mn.N + Dm), ∀ π : StagePath G r,
@@ -148,9 +148,9 @@ theorem rsb_oldSrc_mem {G : GenStage D hr Dm b j₀} {A : Finset WordLetter} {J 
     (s : SuccSource G) (hs : s.Valid A J) : s.oldSrc ∈ G.comps := by
   have h3 := hs.2.2
   cases s with
-  | copyDir t v u γ => exact u.2
+  | copyDir t v u γ => exact u.property
   | copyQuad t h π => exact Providers.CascadeInvariants.stagePath_src_mem π h3
-  | letterDiag t u => exact u.2
+  | letterDiag t u => exact u.property
   | letterMean t n h π => exact Providers.CascadeInvariants.stagePath_src_mem π h3
   | letterCov t n h a a' π => exact Providers.CascadeInvariants.stagePath_src_mem π h3
 
@@ -159,9 +159,9 @@ theorem rsb_oldTgt_mem {G : GenStage D hr Dm b j₀} {A : Finset WordLetter} {J 
     (s : SuccSource G) (hs : s.Valid A J) : s.oldTgt ∈ G.comps := by
   have h3 := hs.2.2
   cases s with
-  | copyDir t v u γ => exact v.2
+  | copyDir t v u γ => exact v.property
   | copyQuad t h π => exact Providers.CascadeInvariants.stagePath_tgt_mem π h3
-  | letterDiag t u => exact u.2
+  | letterDiag t u => exact u.property
   | letterMean t n h π => exact Providers.CascadeInvariants.stagePath_tgt_mem π h3
   | letterCov t n h a a' π => exact Providers.CascadeInvariants.stagePath_tgt_mem π h3
 
@@ -206,16 +206,17 @@ theorem rootSourceBookkeeping : RootSourceBookkeepingStatement := by
     have h := InitialValue.compParent_eq_self hm (hold c hc)
     exact ⟨by rw [hcomps]; exact Finset.mem_union_left _ hc, h.1, h.2⟩
   · intro v' u' γ' hu
-    obtain ⟨hval, hsrc, htgt⟩ := (W.e v' u' γ').2
-    have hw : (W.e v' u' γ').1.word = [] := rsb_word_nil hm _ (hold _ hu) hsrc
-    have hsrc' : (W.e v' u' γ').1.oldSrc = u'.1 := by
-      have h : succComp G.level (W.e v' u' γ').1.oldSrc (W.e v' u' γ').1.word = u'.1 := hsrc
+    obtain ⟨hval, hsrc, htgt⟩ := (W.e v' u' γ').property
+    have hw : (W.e v' u' γ').val.word = [] := rsb_word_nil hm _ (hold _ hu) hsrc
+    have hsrc' : (W.e v' u' γ').val.oldSrc = u'.val := by
+      have h : succComp G.level (W.e v' u' γ').val.oldSrc (W.e v' u' γ').val.word = u'.val := hsrc
       rw [hw] at h
       simpa [succComp] using h
     have hT := rsb_oldTgt_mem _ hval
-    have hpw := Preservation.FullLift.parent_word_succComp hm (W.e v' u' γ').1.oldTgt
-      (hold _ hT) (W.e v' u' γ').1.newWord
-    have ht' : succComp G.level (W.e v' u' γ').1.oldTgt (W.e v' u' γ').1.newWord = v'.1 := htgt
+    have hpw := Preservation.FullLift.parent_word_succComp hm (W.e v' u' γ').val.oldTgt
+      (hold _ hT) (W.e v' u' γ').val.newWord
+    have ht' :
+        succComp G.level (W.e v' u' γ').val.oldTgt (W.e v' u' γ').val.newWord = v'.val := htgt
     rw [ht'] at hpw
     refine ⟨hw, hsrc', hT, hpw.1, hpw.2, ?_, ?_⟩
     · rw [hpw.2]
@@ -328,7 +329,8 @@ theorem hilbertLiftGradeZero : HilbertLiftGradeZeroStatement := by
       edge t i j
   have hvs : ∀ t c, ContDiff ℝ (⊤ : ℕ∞) (fun z => Q.v t z c) := fun t c =>
     hl_familyLiftData_drift_smooth D G.level k (nativeChain G.level k) ρ edge t c
-  have hCd := hlDiag_isLiftSequence (hs := fun v : CompIn G.comps => hr v.1.root) C0 Q Q0 hη hG hv'
+  have hCd := hlDiag_isLiftSequence (hs := fun v : CompIn G.comps
+    => hr v.val.root) C0 Q Q0 hη hG hv'
     hC0
     hab (by omega) (by omega) (by omega) hGs hvs
   have hH := hl_isLiftSequence_grade_zero hlift
@@ -346,20 +348,20 @@ theorem hilbertLiftGradeZero : HilbertLiftGradeZeroStatement := by
         X' 0 1)
       hlo he (fun t _ z => hMv t z)⟩
   have huniq := AVRegularity.Uniqueness.lift_sequence_unique_window Q _ _ hab hW Mn.sX Mn.sZ Mn.N 0
-    (CcT k) (hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) C0) hH hCd
+    (CcT k) (hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) C0) hH hCd
   have hF : ∀ n', liftApply n' (CcT k 0 n') a τ =
-      liftApply n' (hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) C0 0 n') a τ := by
+      liftApply n' (hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) C0 0 n') a τ := by
     intro n'
     refine AVRegularity.Uniqueness.liftApply_congr (fun m _ α => ?_) rfl
     funext X' z' v' u'
     exact huniq 0 le_rfl n' m α τ hτ X' z' v' u'
   have hflux : liftFluxX Q (CcT k) a 0 n τ =
-      liftFluxX Q (hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) C0) a 0 n τ := by
+      liftFluxX Q (hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) C0) a 0 n τ := by
     funext X' z' k'
     rw [liftFluxX_zero_formula, liftFluxX_zero_formula, hF (n - 1), hF (n - 2)]
   have hbox := fun n' m α v' u' => (hCd.2.2.2.2.2.1 0 le_rfl n' m α v' u' τ hτ).1
   have hbox0 := fun n' m α v' u' => (hC0.2.2.2.2.2.1 0 le_rfl n' m α v' u' τ hτ).1
-  have := hl_fluxMean_transfer (hs := fun v : CompIn G.comps => hr v.1.root) C0 Q Q0 hη hG hv' ℓ
+  have := hl_fluxMean_transfer (hs := fun v : CompIn G.comps => hr v.val.root) C0 Q Q0 hη hG hv' ℓ
     a n τ X j (fun i i' => (hGs τ i i').of_le (by exact_mod_cast le_top))
     (fun c => (hvs τ c).of_le (by exact_mod_cast le_top))
     ((ha τ).of_le (by exact_mod_cast le_top))
@@ -456,19 +458,19 @@ theorem fiber_edge_boxSmooth (G : GenStage D hr Dm b j₀) (hE : ActualFluxJoint
     obtain ⟨γ₁, _, hγ₁⟩ := hγ
     split_ifs at hγ₁ with hd
     cases hγ₁
-    exact hE ⟨k, hk⟩ v u γ₁ d.1 α t' ht _
+    exact hE ⟨k, hk⟩ v u γ₁ d.val α t' ht _
 
 omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), FiniteDimensional ℝ (hr
   r)] in
 /-- **The glued mean flux is `C^s` in space.** -/
 theorem menuGluedMeanFlux_contDiff {minimumDegree : ℕ} (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SourceInput minimumDegree P Mn G G' depth CcT) (s : ℕ)
     (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ)
     (rs ns : Finset ℕ) (hrs : ∀ r ∈ rs, r ≤ depth)
     (hE : (∃ r ∈ rs, r ≠ 0) → ActualFluxJointSmooth G)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (ha : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a t)) (v : CompIn G.comps) :
     ContDiff ℝ (s : ℕ∞) (fun x => menuGluedMeanFlux Mn G G.level rs ns CcT a t x v) := by
   have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hin.stage.base hin.stage.profile
@@ -592,7 +594,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
 /-- The floors of `SourceInput.range` give the orders needed at `s = 2p`. -/
 theorem floors' {minimumDegree : ℕ} (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SourceInput minimumDegree P Mn G G' depth CcT) :
     2 * Mn.p + Dm ≤ Mn.sX ∧ 2 * Mn.p + Dm ≤ Mn.sZ := by
   obtain ⟨Dord, nMax, hMax, npad, _, _, _, _, _, h1, h2⟩ := hin.range
@@ -603,10 +605,10 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
   r)] in
 /-- **Clause 2: the mean flux of `P_p g` is `C^{2p}`.** -/
 theorem menuMeanFluxE_contDiff (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
-    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SplitInput P Mn G G' depth CcT)
     (hE : (∃ r ∈ Finset.Icc 1 depth, r ≠ 0) → ActualFluxJointSmooth G) (K : ℕ)
-    (hK : Mn.N + Dm + 4 * Mn.p ≤ K) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (hK : Mn.N + Dm + 4 * Mn.p ≤ K) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (hg : ∀ v, ContDiff ℝ (K : ℕ∞) (fun x => g t x v)) (v : CompIn G.comps) :
     ContDiff ℝ ((2 * Mn.p : ℕ) : ℕ∞) (fun y => menuMeanFluxE Mn G G.level Mn.N depth CcT
       (menuCovPRep Mn D G.level Mn.p g) t y v) := by
@@ -623,9 +625,9 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **Clause 1: the temporal flux is `C^{2p}`.** -/
 theorem menuTemporalFlux_contDiff {minimumDegree : ℕ} (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SourceInput minimumDegree P Mn G G' depth CcT) (K : ℕ) (hK : Mn.N + Dm + 4 * Mn.p ≤ K)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (hg : ∀ v, ContDiff ℝ (K : ℕ∞) (fun x => g t x v)) (v : CompIn G.comps) :
     ContDiff ℝ ((2 * Mn.p : ℕ) : ℕ∞) (fun y => menuTemporalFlux Mn G G.level Mn.N Mn.p CcT g t v y)
       := by
@@ -847,7 +849,7 @@ theorem reindex_flux_withWord (P : ProvParams) (Mn : SuccMenu) {G' : GenStage D 
     (hΦ : ∀ (A : RealChain) (t : ℝ), ContinuousAt (A.famMapInv D t) 0 ∧ A.famMapInv D t 0 = 0)
     (W : SplitWitness P Mn G G') (v' u' v'' u'' : CompIn G'.comps) (γ : G'.fam.Γ v' u')
     (γ'' : G'.fam.Γ v'' u'') (w : List WordLetter)
-    (hs : (W.e v' u' γ).1 = reindexWithWord w (W.e v'' u'' γ'').1) (p : OddSlot)
+    (hs : (W.e v' u' γ).val = reindexWithWord w (W.e v'' u'' γ'').val) (p : OddSlot)
     (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2) :
     G'.fam.flux p c v' u' γ d I t X z = G'.fam.flux p c v'' u'' γ'' d I t X z := by
   by_cases hd : 2 ≤ d
@@ -857,14 +859,14 @@ theorem reindex_flux_withWord (P : ProvParams) (Mn : SuccMenu) {G' : GenStage D 
     rw [h1, h2]
   obtain ⟨hp1, hmap1, hf1, hf1'⟩ := W.spec v' u' γ
   obtain ⟨hp2, hmap2, hf2, hf2'⟩ := W.spec v'' u'' γ''
-  have hdg : (W.e v' u' γ).1.IsDiag ↔ (W.e v'' u'' γ'').1.IsDiag := by
+  have hdg : (W.e v' u' γ).val.IsDiag ↔ (W.e v'' u'' γ'').val.IsDiag := by
     rw [hs, reindexWithWord_isDiag]
-  by_cases hD : (W.e v'' u'' γ'').1.IsDiag
+  by_cases hD : (W.e v'' u'' γ'').val.IsDiag
   · rw [hf1' (hdg.2 hD) p c d I t X z hd, hf2' hD p c d I t X z hd, hs, reindexWithWord_lam]
   · rw [hf1 (fun h => hD (hdg.1 h)) p c d I t X z hd, hf2 hD p c d I t X z hd, hs,
       reindexWithWord_lam, reindexWithWord_prov]
-    by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.1
-        (c.1.recenter D (D.eps (G'.level - 1) • X))
+    by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.val
+        (c.val.recenter D (D.eps (G'.level - 1) • X))
     · simp only [hadm, ↓reduceIte]
       refine Uniqueness.transferAt_congr_coeff D G.level p _ _ _ _ t _ z d I (fun k hk A d' I' =>
         ?_)
@@ -961,7 +963,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
 /-- The joint smoothness of the flux coefficients of the actual contexts of `G`. -/
 theorem actualFluxJointSmooth (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SplitInput P Mn G G' depth CcT) :
     ActualFluxJointSmooth G := by
   obtain ⟨k, hG, hpar, hres⟩ := hin.edge
@@ -1049,10 +1051,10 @@ def MenuMeanFluxJetStatement : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (s : ℕ), Mn.N + Dm + 2 * Mn.p ≤ s →
-    ∀ (t : ℝ) (x : Vec 2) (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (t : ℝ) (x : Vec 2) (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (↑s : ℕ∞) (fun y => a₁ t y v)) →
       (∀ v, ContDiff ℝ (↑s : ℕ∞) (fun y => a₂ t y v)) →
       (∀ v, SameJetAt s x (fun y => a₁ t y v) (fun y => a₂ t y v)) →
@@ -1073,7 +1075,7 @@ theorem covMeanJet_of_steps (hP : CovPolyPJetStatement) (hQ : CovPolyQJetStateme
         (covPolyP (menuCovPrimitive D Mn G.level t) Mn.p (fun y => g₁ t y w))
         (covPolyP (menuCovPrimitive D Mn G.level t) Mn.p (fun y => g₂ t y w)) := by
     intro w
-    have := @hP (hr w.1.root) _ _ (menuCovPrimitive D Mn G.level t) Mn.p (K - 2 * Mn.p) x
+    have := @hP (hr w.val.root) _ _ (menuCovPrimitive D Mn G.level t) Mn.p (K - 2 * Mn.p) x
       (fun y => g₁ t y w) (fun y => g₂ t y w)
     rw [← hKe] at this
     exact this (h₁ w) (h₂ w) (fun r I hr' => hj w r I hr')

@@ -116,7 +116,7 @@ private theorem halfTurnBoundary :
       (TileQuarterTurn (TileQuarterTurn U)).cells :=
     (TileHalfTurnFormulas U).2.2.2.2.1
   have hhalfne : (TileHalfTurn U).cells.Nonempty := by
-    apply Finset.nonempty_iff_ne_empty.mpr
+    apply Finset.ne_empty_iff_nonempty.symm.mpr
     intro he
     exact hne.ne_empty ((TileHalfTurnFormulas U).2.2.1.mp he)
   have hhalfBound : BoundaryFootprintVertices (TileHalfTurn U) =
@@ -1045,7 +1045,7 @@ private theorem hprotoC :
             cfg C T), ∀ (hprepos : 0 < (cfg.firstPredecessor 2).1),
         let C2 : BandCircle := ⟨⟨cfg.firstPredecessor 2,
           ⟨Or.inl hprepos, cfg.firstPredecessor, cfg.firstProper.1, 2, rfl⟩⟩, hprepos⟩
-        BandPrototile C2.1.1 (cert.P 1 true) ) := by
+        BandPrototile C2.val.val (cert.P 1 true) ) := by
   classical
   intro q cfg C T cert hprepos C2
   change BandPrototile (cfg.firstPredecessor 2) (cert.P 1 true)
@@ -1775,7 +1775,7 @@ end RightInteriorGeometry
 
 namespace RightInteriorConclusion
 
-private theorem positiveCase :
+private abbrev PositiveInteriorInputs : Prop :=
     (by
       classical
       exact
@@ -1910,7 +1910,9 @@ private theorem positiveCase :
                                 z = point - 1 ∨
                                 z = point - ⟨0, 1⟩ ∨ z = point - 1 - ⟨0, 1⟩ →
                                 z ∈ (cert.Q 1 true).cells ∨ z ∈ (cert.P 1 true).cells
-    ) := by
+    )
+
+private theorem positiveCase : PositiveInteriorInputs := by
   classical
   intro q cfg C T cert twoPathEdges touching_disjoint edgeEndpoint threeBoundaries
       threeOwnersContradict threeOwnersAFContradict interfaceConclusion raw_support point hk hA
@@ -2012,7 +2014,7 @@ private theorem positiveCase :
   have hprepos := RightInteriorGeometry.hprepos q cfg
   let C2 : BandCircle := ⟨⟨cfg.firstPredecessor 2,
     ⟨Or.inl hprepos, cfg.firstPredecessor, cfg.firstProper.1, 2, rfl⟩⟩, hprepos⟩
-  have hprotoQ : BandPrototile C2.1.1 (cert.Q 1 true) :=
+  have hprotoQ : BandPrototile C2.val.val (cert.Q 1 true) :=
     (cert.plus_occurrence 1 true).1
   have regQ := (LatticeEdgeRegularity C2 (cert.Q 1 true) hprotoQ hQ).2.1
   have regC := (LatticeEdgeRegularity C2 (cert.P 1 true) (RightInteriorGeometry.hprotoC q cfg C

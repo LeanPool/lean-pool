@@ -50,7 +50,7 @@ theorem exists_threshold_sq_le_exp {a : ℝ} (ha : 0 < a) {k : ℕ} (hk : 0 < k)
     have h2 : (b * n) ^ 3 ≤ (Real.exp (b * (n : ℝ))) ^ 3 :=
       pow_le_pow_left₀ (by positivity) h1 3
     have h3 : (Real.exp (b * (n : ℝ))) ^ 3 = Real.exp (a * (n : ℝ) / k) := by
-      rw [← Real.exp_nat_mul, hb]
+      rw [← Real.exp_natCast_mul, hb]
       congr 1
       push_cast
       field_simp
@@ -114,7 +114,7 @@ theorem pot_empty_lt_of_hyps {V : Type} [DecidableEq V] {ρ t q : ℝ} {k s : �
     have h1 : (1 + q) ^ degTo H y U ≤ (Real.exp q) ^ degTo H y U :=
       pow_le_pow_left₀ (add_nonneg zero_le_one hqpos.le) hle _
     have h2 : (Real.exp q) ^ degTo H y U = Real.exp (q * (degTo H y U : ℝ)) := by
-      rw [← Real.exp_nat_mul, mul_comm]
+      rw [← Real.exp_natCast_mul, mul_comm]
     have h3 : q * (degTo H y U : ℝ) ≤ 4 * (t * (W.card : ℝ)) / 9 := by
       have hyW : y ∈ W := nbhdIn_subset H x W hy
       have hqe : q * (2 * (k : ℝ) * ρ * (W.card : ℝ)) = 4 * (t * (W.card : ℝ)) / 9 := by
@@ -149,7 +149,7 @@ theorem pot_empty_lt_of_hyps {V : Type} [DecidableEq V] {ρ t q : ℝ} {k s : �
     rw [hs]
     exact_mod_cast Nat.lt_floor_add_one (9 * (k : ℝ) * t * (W.card : ℝ))
   have h2s : (2 : ℝ) ^ (s + 1) = Real.exp (((s : ℝ) + 1) * Real.log 2) := by
-    rw [show ((s : ℝ) + 1) = ((s + 1 : ℕ) : ℝ) by push_cast; ring, Real.exp_nat_mul,
+    rw [show ((s : ℝ) + 1) = ((s + 1 : ℕ) : ℝ) by push_cast; ring, Real.exp_natCast_mul,
       Real.exp_log (by norm_num : (0 : ℝ) < 2)]
   have hkey : 1.5 * (t * (W.card : ℝ)) < ((s : ℝ) + 1) * Real.log 2 := by
     have hA : 9 * (k : ℝ) * t * (W.card : ℝ) * Real.log 2 <

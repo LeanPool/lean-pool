@@ -65,12 +65,12 @@ theorem isDifferentialOperator_smoothSectionMap (a : ∀ x, E x →ₗ[ℂ] F x)
       (e.baseSet ∩ f.baseSet) := by
     have hsum : ContMDiffOn 𝓘(ℝ, H) 𝓘(ℝ, V →L[ℂ] W) ∞
         (fun y ↦ ∑ j : Fin r,
-          ContinuousLinearMap.smulRightL ℂ V W (EuclideanSpace.proj j)
+          ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W (EuclideanSpace.proj j)
             ((f ⟨y, a y (e.symmL ℂ y (EuclideanSpace.single j 1))⟩).2))
         (e.baseSet ∩ f.baseSet) := by
       apply contMDiffOn_finsetSum
       intro j _
-      exact ((ContinuousLinearMap.smulRightL ℂ V W
+      exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V W
         (EuclideanSpace.proj j)).restrictScalars ℝ).contMDiff.comp_contMDiffOn (ha e f j)
     apply hsum.congr
     intro y hy

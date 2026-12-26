@@ -93,7 +93,7 @@ theorem integral_posPart_sub_mono_of_martingale {Ω ι : Type*} [Preorder ι] {m
   have hJ := hcvx.map_condExp_le (ℱ.le s) (hφc.lowerSemicontinuous.lowerSemicontinuousOn univ)
     (by simp) isClosed_univ (hint t) (hφint t)
   have heq : φ ∘ X s =ᵐ[μ] φ ∘ μ[X t | ℱ s] := by
-    filter_upwards [hX.2 s t hst] with ω hω
+    filter_upwards [hX.condExp_ae_eq s t hst] with ω hω
     simp [Function.comp, hω]
   calc ∫ ω, (X s ω - L)⁺ ∂μ = ∫ ω, (φ ∘ X s) ω ∂μ := rfl
     _ = ∫ ω, (φ ∘ μ[X t | ℱ s]) ω ∂μ := integral_congr_ae heq

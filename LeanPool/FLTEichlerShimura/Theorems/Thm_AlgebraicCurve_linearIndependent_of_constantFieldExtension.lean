@@ -102,7 +102,7 @@ theorem genericPoly_coeff_eq (g : R[X][X]) (hg : g.Monic) (N : ℕ)
       (∑ n : Fin N, C ((g.coeff j).coeff n) * X ^ (n : ℕ)) = g.coeff j := by
     intro j
     rw [Fin.sum_univ_eq_sum_range (fun n => C ((g.coeff (j : ℕ)).coeff n) * X ^ n) N]
-    exact (as_sum_range_C_mul_X_pow' _ (hN j j.2)).symm
+    exact (as_sum_range_C_mul_X_pow' _ (hN j j.isLt)).symm
   unfold genericPoly
   simp_rw [inner]
   rw [Fin.sum_univ_eq_sum_range (fun j => C (g.coeff j) * X ^ j) g.natDegree]
@@ -389,7 +389,7 @@ variable {K F K' F' : Type*} [Field K] [Field F] [Field K'] [Field F'] [Algebra 
 theorem algebraMap_mem_adjoin (x : F) (z : K⟮x⟯) :
     algebraMap F F' (z : F) ∈ K'⟮algebraMap F F' x⟯ := by
   let ιFa : F →ₐ[K] F' := IsScalarTower.toAlgHom K F F'
-  have h1 : algebraMap F F' (z : F) ∈ (K⟮x⟯).map ιFa := ⟨z, z.2, rfl⟩
+  have h1 : algebraMap F F' (z : F) ∈ (K⟮x⟯).map ιFa := ⟨z, z.property, rfl⟩
   rw [adjoin_map, Set.image_singleton] at h1
   have h2 : K⟮ιFa x⟯ ≤ (K'⟮algebraMap F F' x⟯).restrictScalars K :=
     adjoin_simple_le_iff.mpr (mem_adjoin_simple_self K' _)
@@ -629,7 +629,7 @@ theorem solution (K F K' F' : Type*)
   have := hfin
   have hx₁ : Transcendental K' (algebraMap F F' x) :=
     transcendental_algebraMap (K := K) (x := x) hfg' hgen
-  rw [linearIndependent_iff_finset_linearIndependent]
+  rw [linearIndependent_iff_linearIndepOn_finset]
   intro s
   exact linearIndependent_algebraMap_of_fintype hx hx₁ (hb.comp ((↑) : s → ι) Subtype.val_injective)
 

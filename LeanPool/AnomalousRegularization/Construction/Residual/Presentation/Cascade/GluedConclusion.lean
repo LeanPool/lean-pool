@@ -96,7 +96,7 @@ theorem step_pointwise {α s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
            inner_le := ?_
            reserve_le := ?_
            reserve_upper := fun v =>
-             (AVRegularity.Construction.Preservation.Buffer.compReserve_le_one kI v.1).trans
+             (AVRegularity.Construction.Preservation.Buffer.compReserve_le_one kI v.val).trans
                (by norm_num)
            slot_order := hKs
            slow_order := hKan
@@ -108,9 +108,9 @@ theorem step_pointwise {α s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
     rw [← hHprod]
     exact henvlt.le
   · intro v
-    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.1
+    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.val
     rw [← hHprod]
-    exact retained_compReserve_ge hprod (Finset.mem_filter.mp v.2).2.1
+    exact retained_compReserve_ge hprod (Finset.mem_filter.mp v.property).2.1
 
 end AVRegularity.Construction.Residual.Presentation.Cascade
 end
@@ -447,11 +447,11 @@ theorem rhoEnh_eq (cr : ℝ) : rhoEnh D cr F.m = cr * fRho F := rfl
 theorem flux_sub {kc : ℕ} {cr σ₀ : ℝ} {Lc : ℕ} {θ₁ θ₂ Ain Cfl : ℝ}
     (hκ : 0 < D.κ (F.m - 1)) (hπ : ∀ v, 0 < F.G.mass law v)
     {F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ →
-      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
+      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
     (h1 : FrameCovTruncReal F law kc cr Ain Cfl F1)
     (h2 : FrameFrontierReal F law kc cr θ₁ θ₂ Ain Cfl F2)
     (h3 : FrameFilterReal F law kc cr σ₀ Lc Ain Cfl F3) :
-    FluxMassLe (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) (K := fun _ => kc)
+    FluxMassLe (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) (K := fun _ => kc)
       (D.κ (F.m - 1)) (rhoEnh D cr F.m) (F.G.mass law) (Set.Icc F.tp F.tf)
       (frameReconFc F F1 F2 F3)
       (Cfl * fTT F cr σ₀ Lc θ₁ θ₂ * Ain) := by
@@ -502,11 +502,11 @@ theorem flux_slow' {kc : ℕ} {cr σ₀ : ℝ} {Lc : ℕ} {θ₁ θ₂ Ain Cfl C
     (hcr : 0 < cr) (hκ : 0 < D.κ (F.m - 1)) (hπ : ∀ v, 0 < F.G.mass law v)
     (hAt : 0 ≤ Ain * fTT F cr σ₀ Lc θ₁ θ₂) (hCfs : radiusChangeFactor cr⁻¹ kc * Cfl ≤ Cfs)
     {F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ →
-      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
+      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
     (h1 : FrameCovTruncReal F law kc cr Ain Cfl F1)
     (h2 : FrameFrontierReal F law kc cr θ₁ θ₂ Ain Cfl F2)
     (h3 : FrameFilterReal F law kc cr σ₀ Lc Ain Cfl F3) :
-    FluxMassLe (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) (K := fun _ => kc)
+    FluxMassLe (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) (K := fun _ => kc)
       (D.κ (F.m - 1)) (fRho F) (F.G.mass law) (Set.Icc F.tp F.tf)
       (frameReconFc F F1 F2 F3) (Cfs * Ain * fTT F cr σ₀ Lc θ₁ θ₂) := by
   have hsub := flux_sub F law hκ hπ h1 h2 h3
@@ -566,8 +566,8 @@ abbrev label''' (k : ℤ) : ℝ → Vec 2 → Vec 2 :=
   fun s' y => D.flowOf (F.m - 1) (D.slotAnchor F.m k) y s'
 
 /-- The pulse term of the menu's glued mean flux of grade `r` (without its weight). -/
-def gluedPulseFlux (r : ℕ) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) (k : ℤ) (t : ℝ)
-    (z : Vec 2) (v : CompIn F.G.comps) : Fin 2 → hr v.1.root :=
+def gluedPulseFlux (r : ℕ) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) (k : ℤ) (t : ℝ)
+    (z : Vec 2) (v : CompIn F.G.comps) : Fin 2 → hr v.val.root :=
   ∑ n ∈ Finset.Icc 2 (F.N + Dm),
     if hk : Odd k then
       pulseMeanFluxEuler (D.cellScaleSq F.m) (liftLength D F.m)
@@ -582,7 +582,7 @@ theorem pulse_PF_eq' (h : GluedIncomingFacts F)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn F.G.comps → CompIn F.G.comps → ℝ)
     (hbody : FrameReconSettingBody F law Acl ℓ CGl Cw' Ca Sb Cg qs qf par V bM) (hseq :
       FrameReconSeqAt F Acl ℓ)
-    (r : ℕ) (hrH : r ≤ F.depth) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root)
+    (r : ℕ) (hrH : r ≤ F.depth) (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root)
     (ha : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) {t : ℝ} (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F))
     {k : ℤ} (hk : k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
     (hw : ocCutoff D.α D.q D.Λ F.m k t ≠ 0) (v : CompIn F.G.comps) (y : Vec 2) (j : Fin 2) :
@@ -642,7 +642,7 @@ theorem pulse_PF_eq' (h : GluedIncomingFacts F)
         (D.slotAnchor F.m k)).comp (contDiff_const_smul (liftLength D F.m)))) l _ hmem _ v'
 
 theorem gluedMeanFlux_eq' (h : GluedIncomingFacts F) (r : ℕ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root) {t : ℝ}
+    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root) {t : ℝ}
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (z : Vec 2) (v : CompIn F.G.comps) :
     gluedMeanFlux F.G F.m {r} (Finset.Icc 2 (F.N + Dm)) F.CcT a t z v =
       ∑ k ∈ ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F),
@@ -692,7 +692,7 @@ theorem gradeZeroTail (h : GluedIncomingFacts F) (Acl ℓ : ℕ)
     (CGl Cw' : ℕ → ℝ) (Ca Sb Cg : ℝ)
     (hseq : FrameReconSeqAt F Acl ℓ)
     (hset : ∃ qs qf par V bM, FrameReconSettingBody F law Acl ℓ CGl Cw' Ca Sb Cg qs qf par V bM)
-    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root)
     (ha : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) {t : ℝ}
     (ht : t ∈ Set.Icc F.tp (F.tp + fTobs F)) (z : Vec 2) (v : CompIn F.G.comps) :
     menuGluedMeanFlux F.Mn F.G F.m {0} (Finset.Icc 2 (F.N + Dm)) F.CcT a t z v =
@@ -743,7 +743,7 @@ theorem gluedMeanCore (h : GluedIncomingFacts F) (Acl ℓ : ℕ)
     (hseq : FrameReconSeqAt F Acl ℓ)
     (hset : ∃ qs qf par V bM, FrameReconSettingBody F law Acl ℓ CGl Cw' Ca Sb Cg qs qf par V bM)
     (r : ℕ) (hrH : r ≤ F.depth) :
-    ∀ a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root,
+    ∀ a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root,
       (∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) → (∀ t, IsZ2Periodic (a t)) →
       ∀ t ∈ Set.Icc F.tp (F.tp + fTobs F), ∀ (y : Vec 2) (v : CompIn F.G.comps),
         gluedMean (ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
@@ -876,7 +876,7 @@ theorem frameReconDefectConvAt_of_native_glued_mean (Acl kc ℓ : ℕ)
     (hcert : F.G'.IsContextCertified kI) (hST : F.G'.IsSlotTransverse)
     (hnat : F.G'.IsNatural M) (hSH : F.G'.IsShiftInvariant)
     (hlev : 1 ≤ F.G'.level) (hj : j₀ ≤ F.G'.level) (hb : 0 < b)
-    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.1)
+    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.val)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) F.φ₀)
     (hφsupp : Function.support F.φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     (hK : 2 * F.p + Dm ≤ F.Naux)
@@ -905,7 +905,7 @@ theorem frameReconDefectConvAt (Acl kc ℓ : ℕ)
     (hcert : F.G'.IsContextCertified kI) (hST : F.G'.IsSlotTransverse)
     (hnat : F.G'.IsNatural M) (hSH : F.G'.IsShiftInvariant)
     (hlev : 1 ≤ F.G'.level) (hj : j₀ ≤ F.G'.level) (hb : 0 < b)
-    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.1)
+    (hε : 0 < D.eps (F.G'.level - 1)) (hres : ∀ v : CompIn F.G'.comps, 0 ≤ compReserve kI v.val)
     (hφs : ContDiff ℝ (⊤ : ℕ∞) F.φ₀)
     (hφsupp : Function.support F.φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     (hK : 2 * F.p + Dm ≤ F.Naux)

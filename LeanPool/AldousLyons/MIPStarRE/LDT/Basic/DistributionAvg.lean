@@ -475,7 +475,7 @@ over the corresponding finite subtype. -/
 theorem avgOver_uniformOnFinset_eq_subtype {α : Type*}
     (s : Finset α) [Nonempty {a : α // a ∈ s}] (f : α → Error) :
     avgOver (Distribution.uniformOnFinset s) f =
-      avgOver (uniformDistribution {a : α // a ∈ s}) (fun a => f a.1) := by
+      avgOver (uniformDistribution {a : α // a ∈ s}) (fun a => f a.val) := by
   classical
   simpa [avgOver, smul_eq_mul] using
     uniformOnFinset_sum_smul_eq_subtype (s := s) f
@@ -529,7 +529,7 @@ theorem averageOperatorOverDistribution_uniformOnFinset_eq_subtype
     (f : α → MIPStarRE.Quantum.Op ι) :
     averageOperatorOverDistribution (Distribution.uniformOnFinset s) f =
       averageOperatorOverDistribution (uniformDistribution {a : α // a ∈ s})
-        (fun a => f a.1) := by
+        (fun a => f a.val) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   simpa [averageOperatorOverDistribution] using
@@ -544,7 +544,7 @@ theorem averageOperatorOverDistribution_uniformOnFinset_equiv
     {ι : Type*} [Finite ι]
     (f : α → MIPStarRE.Quantum.Op ι) :
     averageOperatorOverDistribution (Distribution.uniformOnFinset s) f =
-      averageOperatorOverDistribution (uniformDistribution β) (fun b => f (e b).1) := by
+      averageOperatorOverDistribution (uniformDistribution β) (fun b => f (e b).val) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   simpa [averageOperatorOverDistribution] using
@@ -560,7 +560,7 @@ theorem averageOperatorOverDistribution_uniformOnFinset_filter_eq_subtype
     averageOperatorOverDistribution
         (Distribution.uniformOnFinset (Finset.univ.filter p)) f =
       averageOperatorOverDistribution (uniformDistribution {a : α // p a})
-        (fun a => f a.1) := by
+        (fun a => f a.val) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   simpa [averageOperatorOverDistribution] using
@@ -577,7 +577,7 @@ theorem averageOperatorOverDistribution_uniformOnFinset_filter_equiv
     (f : α → MIPStarRE.Quantum.Op ι) :
     averageOperatorOverDistribution
         (Distribution.uniformOnFinset (Finset.univ.filter p)) f =
-      averageOperatorOverDistribution (uniformDistribution β) (fun b => f (e b).1) := by
+      averageOperatorOverDistribution (uniformDistribution β) (fun b => f (e b).val) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   simpa [averageOperatorOverDistribution] using
@@ -630,7 +630,7 @@ theorem avgOver_uniformOnFinset_equiv {α β : Type*}
     [Fintype β] [Nonempty β]
     (s : Finset α) (e : β ≃ {a : α // a ∈ s}) (f : α → Error) :
     avgOver (Distribution.uniformOnFinset s) f =
-      avgOver (uniformDistribution β) (fun b => f (e b).1) := by
+      avgOver (uniformDistribution β) (fun b => f (e b).val) := by
   classical
   simpa [avgOver, smul_eq_mul] using
     uniformOnFinset_sum_smul_equiv (s := s) (e := e) f
@@ -641,7 +641,7 @@ theorem avgOver_uniformOnFinset_filter_eq_subtype {α : Type*}
     [Fintype α] (p : α → Prop) [DecidablePred p]
     [Nonempty {a : α // p a}] (f : α → Error) :
     avgOver (Distribution.uniformOnFinset (Finset.univ.filter p)) f =
-      avgOver (uniformDistribution {a : α // p a}) (fun a => f a.1) := by
+      avgOver (uniformDistribution {a : α // p a}) (fun a => f a.val) := by
   classical
   simpa [avgOver, smul_eq_mul] using
     uniformOnFinset_filter_sum_smul_eq_subtype (p := p) f
@@ -653,7 +653,7 @@ theorem avgOver_uniformOnFinset_filter_equiv {α β : Type*}
     [Fintype β] [Nonempty β]
     (e : β ≃ {a : α // p a}) (f : α → Error) :
     avgOver (Distribution.uniformOnFinset (Finset.univ.filter p)) f =
-      avgOver (uniformDistribution β) (fun b => f (e b).1) := by
+      avgOver (uniformDistribution β) (fun b => f (e b).val) := by
   classical
   simpa [avgOver, smul_eq_mul] using
     uniformOnFinset_filter_sum_smul_equiv (p := p) (e := e) f

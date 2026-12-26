@@ -107,7 +107,7 @@ theorem exists_isPathFrom_of_isLatticePath {k N : ℕ} {x : ℕ → Site d}
     simp only [List.mem_toFinset, List.mem_ofFn, mem_pathSites, hf]
     constructor
     · rintro ⟨i, rfl⟩
-      exact ⟨i.1, by omega, rfl⟩
+      exact ⟨i.val, by omega, rfl⟩
     · rintro ⟨i, hi, rfl⟩
       exact ⟨⟨i, by omega⟩, rfl⟩
   obtain ⟨Delta, hDelta, hDeltaFinset⟩ :=

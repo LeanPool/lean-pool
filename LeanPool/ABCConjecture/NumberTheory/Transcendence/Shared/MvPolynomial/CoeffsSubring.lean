@@ -96,7 +96,7 @@ lemma eval₂Hom_mem_of_coeffsSubring {φ : R →+* S} {x : σ → S}
 
 lemma bind₁_mem_coeffsSubring {x : σ → MvPolynomial τ R}
     (hp : p ∈ coeffsSubring σ s) (hx : ∀ i, x i ∈ coeffsSubring τ s) :
-    bind₁ x p ∈ coeffsSubring τ s :=
+    aeval x p ∈ coeffsSubring τ s :=
   eval₂Hom_mem_of_coeffsSubring (φ := C) hp (fun _ => C_mem_coeffsSubring.mpr) hx
 
 end MvPolynomial

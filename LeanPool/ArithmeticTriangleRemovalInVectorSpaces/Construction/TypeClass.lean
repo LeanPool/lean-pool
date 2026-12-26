@@ -118,7 +118,7 @@ private lemma log_card_typeClass (a : Fin n → ℕ) (ha : ∀ r, a r ≤ N) :
     log #(typeClass a) =
       log n.factorial - ∑ k ∈ range (N + 1), log (#{r | a r = k}).factorial := by
   rw [eq_sub_iff_add_eq, ← log_prod fun k _ ↦ by positivity,
-    ← log_mul (by simpa using (typeClass_nonempty a).ne_empty) (by positivity),
+    ← log_mul (by simp) (by positivity),
     ← card_typeClass_mul_prod_factorial a ha]
   push_cast
   rfl

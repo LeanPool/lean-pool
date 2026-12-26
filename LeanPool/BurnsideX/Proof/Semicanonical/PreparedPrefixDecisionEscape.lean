@@ -788,8 +788,9 @@ theorem exists_prepared_matching_right_admissible_value_or_essential_scan_escape
     exact Or.inl ⟨pick, hPick, (hFlat l own pick).trans ((hFlat l own bit).symm.trans (hRow l own
         bit))⟩
 
-include hRun hOtherRun in
-theorem exists_rank_prepared_essential_scan_escape_of_distinct_prefix_winner_values
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -811,7 +812,11 @@ theorem exists_rank_prepared_essential_scan_escape_of_distinct_prefix_winner_val
     (hNewWord : (otherWords {Fin.castLE hKM j}).toWord = common ++ tailNew)
     (hInside : (signedOcc {Fin.castLE hKN j} (Fin.castLE hKN j)).1.length +
       (signedOcc {Fin.castLE hKN j} (Fin.castLE hKN j)).2.1.length < common.length)
-    (hDistinct : choice j.val ≠ otherChoice j.val) :
+    (hDistinct : choice j.val ≠ otherChoice j.val)
+
+include hRun hOtherRun hm hn hbound hr hprev hKN hKM hRows j hNext hLeft hBase common tailOld
+    tailNew hOldWord hNewWord hInside hDistinct in
+theorem exists_rank_prepared_essential_scan_escape_of_distinct_prefix_winner_values :
     (∃ (own : Bool) (ha : j.val + 1 < N) (t : ℕ) (g : ℕ → Bool)
       (mask : Finset (Fin N)) (W : FreeGroup (Fin m)),
       ∃ hScan : RankCertificationScanWordHypotheses m n (r + 1) N lengths words signedOcc
@@ -997,6 +1002,8 @@ theorem exists_rank_prepared_essential_scan_escape_of_distinct_prefix_winner_val
     (fun own => cost oldJ (minimum oldJ own).1 own (minimum oldJ own).2)
     (fun own => otherCost newJ (otherMinimum newJ own).1 own (otherMinimum newJ own).2)
     (choice j.val) (otherChoice j.val) hValue (hRun.winner oldJ) (hOtherRun.winner newJ) hTie)
+
+end
 
 include hRun hOtherRun in
 /-- The actual initial matches construct the earlier cube, both left-policy

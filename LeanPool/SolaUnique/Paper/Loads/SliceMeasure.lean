@@ -66,7 +66,7 @@ theorem slice_span_mass {n : ℕ} [NeZero n] (P : Problem)
         (hΩφ : tsupport φ ⊆ (Ω : Set (Fin n → ℝ))), σ = sliceMeasure P Ω t φ hφ hc hΩφ}) :
     γ Set.univ = γ {x | (x : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ))} := by
   let A : Set ↥(P.carrier Ω) := {x | (x : Fin n → ℝ) ∈ (Ω : Set (Fin n → ℝ))}
-  have hA : MeasurableSet A := measurable_subtype_coe Ω.isOpen.measurableSet
+  have hA : MeasurableSet A := measurable_subtypeVal Ω.isOpen.measurableSet
   have hz : γ Aᶜ = 0 := by
     induction hγ using Submodule.span_induction with
     | mem σ hσ =>
@@ -78,7 +78,7 @@ theorem slice_span_mass {n : ℕ} [NeZero n] (P : Problem)
         (s := Aᶜ)
       rw [Measure.toENNRealVectorMeasure_apply_measurable hA.compl]
       have hC := P.measurableSet_carrier Ω
-      let e := MeasurableEmbedding.subtype_coe hC
+      let e := MeasurableEmbedding.subtypeVal hC
       change ((Measure.hausdorffMeasure ((n : ℝ) - 1)).restrict
         ((Ω : Set (Fin n → ℝ)) ∩ {x : Fin n → ℝ | x 0 = t})).comap Subtype.val Aᶜ = 0
       rw [e.comap_apply, Measure.restrict_apply

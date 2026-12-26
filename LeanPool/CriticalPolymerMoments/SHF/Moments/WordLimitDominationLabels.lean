@@ -26,13 +26,13 @@ namespace Critical2DKPZ.SHF.Moments
 colliding pair. -/
 theorem collisionPair_free_endpoint_of_le_four {h : ℕ} (hh : h ≤ 4)
     (α β : CollisionPair h) (hαβ : α ≠ β) :
-    ∃ i : Fin h, (i = β.1.1 ∨ i = β.1.2) ∧ i ≠ α.1.1 ∧ i ≠ α.1.2 := by
+    ∃ i : Fin h, (i = β.val.1 ∨ i = β.val.2) ∧ i ≠ α.val.1 ∧ i ≠ α.val.2 := by
   interval_cases h
   · exact False.elim (collisionPair_impossible (by omega) α)
   · exact False.elim (collisionPair_impossible (by omega) α)
   · exact False.elim (hαβ (Subsingleton.elim α β))
   · have hthree : ∀ a b : CollisionPair 3, a ≠ b →
-        ∃ i : Fin 3, (i = b.1.1 ∨ i = b.1.2) ∧ i ≠ a.1.1 ∧ i ≠ a.1.2 := by decide
+        ∃ i : Fin 3, (i = b.val.1 ∨ i = b.val.2) ∧ i ≠ a.val.1 ∧ i ≠ a.val.2 := by decide
     exact hthree α β hαβ
   · exact Tsai.exists_beta_endpoint_outside_alpha α β hαβ
 

@@ -39,7 +39,7 @@ theorem level_occ (k : ℕ) :
     ∃ oc : ∀ v, ((W.template.present (G Hc 1 k)).obj v).carrier → HullK Hc k,
       (∀ v l' (g' : Fin (SL.fs.arity v l') → G Hc 1 k) (hg' : StrictMono g'),
         oc v (SL.fs.realize v ⟨l', g', hg'⟩) =
-          Language.Structure.funMap (SL.evalFn 1 v l') (fun a => (g' a).1)) ∧
+          Language.Structure.funMap (SL.evalFn 1 v l') (fun a => (g' a).val)) ∧
       (∀ v w a b, oc v a = oc w b →
         (⟨v, a⟩ : Σ v, ((W.template.present (G Hc 1 k)).obj v).carrier) = ⟨w, b⟩) ∧
       (∀ v {n} (fn : K.τ.Functions n) (xs : Fin n →
@@ -53,7 +53,7 @@ theorem level_occ (k : ℕ) :
   classical
   obtain ⟨μ, -, Sm, occ, hocc, hF, hR, -, -, -, -, ⟨cJ, cZ, cL, iJ, iZ, iL, hLJ, c0, c1, c2, l0, l1,
     l2, ev0, ev1, -, -, rZ, rL⟩, -⟩ := SL.expands _ (wit Hc k).mem
-  have hz : ∀ g : G Hc 1 k, ∃ z, cZ z = hv Hc g := fun g => (c1 _).1 g.2.1
+  have hz : ∀ g : G Hc 1 k, ∃ z, cZ z = hv Hc g := fun g => (c1 _).1 g.property.1
   choose z hz using hz
   let e1 : G Hc 1 k ↪o Sm.Z.α := OrderEmbedding.ofStrictMono z (fun a b hab => (l1 _ _).1 (by
     rw [hz, hz]; exact hab))
@@ -61,18 +61,19 @@ theorem level_occ (k : ℕ) :
   let ψ := fun v => ((Sm.eZ v).toEmbedding.comp ((F.onOrder e1).onVertex v) :
       ((F.present (G Hc 1 k)).obj v).carrier ↪[K.τ] ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier)
   have F1 : ∀ v l (g : Fin (SL.fs.arity v l) → G Hc 1 k) (hg : StrictMono g),
-      Hull83.hullVal (wit Hc k).v (Language.Structure.funMap (SL.evalFn 1 v l) (fun a => (g a).1)) =
+      Hull83.hullVal (wit Hc k).v
+          (Language.Structure.funMap (SL.evalFn 1 v l) (fun a => (g a).val)) =
         occ ⟨v, ψ v (SL.fs.realize v ⟨l, g, hg⟩)⟩ := by
     intro v l g hg
     rw [← Hull83.hullEmb_apply, (Hull83.hullEmb (wit Hc k).v).map_fun]
-    have e : (Hull83.hullEmb (wit Hc k).v) ∘ (fun a => (g a).1) = cZ ∘ (e1 ∘ g) :=
+    have e : (Hull83.hullEmb (wit Hc k).v) ∘ (fun a => (g a).val) = cZ ∘ (e1 ∘ g) :=
       funext fun a => (hz (g a)).symm
     rw [e, ev1 v l _ (e1.strictMono.comp hg)]
     change _ = occ ⟨v, Sm.eZ v ((F.onOrder e1).onVertex v _)⟩
     rw [SL.fs.realize_map]
   let oc : ∀ v, ((F.present (G Hc 1 k)).obj v).carrier → HullK Hc k := fun v ρ =>
     Language.Structure.funMap (SL.evalFn 1 v (SL.fs.realize_surjective v ρ).choose.label)
-      (fun a => ((SL.fs.realize_surjective v ρ).choose.pos a).1)
+      (fun a => ((SL.fs.realize_surjective v ρ).choose.pos a).val)
   have hval : ∀ v ρ, Hull83.hullVal (wit Hc k).v (oc v ρ) = occ ⟨v, ψ v ρ⟩ := by
     intro v ρ
     have := F1 v _ _ (SL.fs.realize_surjective v ρ).choose.increasing
@@ -108,7 +109,7 @@ noncomputable def ocL (k : ℕ) : ∀ v, ((W.template.present (G Hc 1 k)).obj v)
 theorem ocL_spec (k : ℕ) :
       (∀ v l' (g' : Fin (SL.fs.arity v l') → G Hc 1 k) (hg' : StrictMono g'),
         ocL Hc k v (SL.fs.realize v ⟨l', g', hg'⟩) =
-          Language.Structure.funMap (SL.evalFn 1 v l') (fun a => (g' a).1)) ∧
+          Language.Structure.funMap (SL.evalFn 1 v l') (fun a => (g' a).val)) ∧
       (∀ v w a b, ocL Hc k v a = ocL Hc k w b →
         (⟨v, a⟩ : Σ v, ((W.template.present (G Hc 1 k)).obj v).carrier) = ⟨w, b⟩) ∧
       (∀ v {n} (fn : K.τ.Functions n) (xs : Fin n →
@@ -131,32 +132,32 @@ theorem ocL_map {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (v : S.Vertex) ρ
   rfl
 
 theorem card_succ_pred {I : Type u} (s : OCol83.Idx I) :
-    s.1.card = s.1.card.pred + 1 :=
-  (Nat.succ_pred_eq_of_pos (Finset.card_pos.mpr s.2)).symm
+    s.val.card = s.val.card.pred + 1 :=
+  (Nat.succ_pred_eq_of_pos (Finset.card_pos.mpr s.property)).symm
 
 variable (A : EvalCol83G SL Hc)
 
 theorem tpE (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
     (s : OCol83.Idx I) :
-    Hull83.tpCode (L := SL.L) (wit Hc s.1.card.pred).v =
+    Hull83.tpCode (L := SL.L) (wit Hc s.val.card.pred).v =
       @Hull83.tpCode SL.L _ (A.lstr I hI) _
-        (Hull83.bundleOf (A.seq I hI) s.1 (card_succ_pred s) ∘ id) :=
-  (wit Hc _).tp.trans (A.evaluates I hI _ (Nat.succ_pos _) s.1 (card_succ_pred s)).symm
+        (Hull83.bundleOf (A.seq I hI) s.val (card_succ_pred s) ∘ id) :=
+  (wit Hc _).tp.trans (A.evaluates I hI _ (Nat.succ_pos _) s.val (card_succ_pred s)).symm
 
 /-- **The hull of a finite support in the evaluation** (3363 "evaluate the extracted term data on
 H"): the hull of the witness bundle of size `|s|` embeds in `EH` sending its generators to the
 bundle of the distinguished sequence on `s` (both bundles have the colour `Hc.c |s|`). -/
 noncomputable def Es (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
     (s : OCol83.Idx I) :
-    @Language.Embedding SL.L (HullK Hc s.1.card.pred) (A.EH I hI) _ (A.lstr I hI) :=
+    @Language.Embedding SL.L (HullK Hc s.val.card.pred) (A.EH I hI) _ (A.lstr I hI) :=
   letI := A.lstr I hI
-  (Hull83.hullEmb (Hull83.bundleOf (A.seq I hI) s.1 (card_succ_pred s))).comp
+  (Hull83.hullEmb (Hull83.bundleOf (A.seq I hI) s.val (card_succ_pred s))).comp
     (Hull83.hullMapEmb id (tpE Hc A I hI s))
 
 theorem Es_apply (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
-    (s : OCol83.Idx I) (x : HullK Hc s.1.card.pred) :
+    (s : OCol83.Idx I) (x : HullK Hc s.val.card.pred) :
     Es Hc A I hI s x = @Language.Term.realize SL.L _ (A.lstr I hI) _
-      (Hull83.bundleOf (A.seq I hI) s.1 (card_succ_pred s)) x.out := by
+      (Hull83.bundleOf (A.seq I hI) s.val (card_succ_pred s)) x.out := by
   let _i : SL.L.Structure (A.EH I hI) := A.lstr I hI
   change Hull83.hullVal _ (Hull83.hullMap id (tpE Hc A I hI s) x) = _
   rw [Hull83.hullVal_hullMap]
@@ -165,20 +166,20 @@ theorem Es_apply (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI
 /-- The support embeddings are compatible along inclusions of supports
 (`infra_83_bundleOf_placeSucc`). -/
 theorem Es_compat (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
-    {s t : OCol83.Idx I} (hst : s.1 ⊆ t.1) (x : HullK Hc s.1.card.pred) :
-    Es Hc A I hI t (Hull83.hullMap (Prod.map (placeSucc hst s.2 t.2) id)
-      (tp Hc _ _ (placeSucc hst s.2 t.2)) x) = Es Hc A I hI s x := by
+    {s t : OCol83.Idx I} (hst : s.val ⊆ t.val) (x : HullK Hc s.val.card.pred) :
+    Es Hc A I hI t (Hull83.hullMap (Prod.map (placeSucc hst s.property t.property) id)
+      (tp Hc _ _ (placeSucc hst s.property t.property)) x) = Es Hc A I hI s x := by
   let _i : SL.L.Structure (A.EH I hI) := A.lstr I hI
-  have hb : Hull83.bundleOf (A.seq I hI) t.1 (card_succ_pred t) ∘ (id ∘ Prod.map (placeSucc hst
-    s.2 t.2) id) =
-      Hull83.bundleOf (A.seq I hI) s.1 (card_succ_pred s) ∘ id :=
-    funext fun p => infra_83_bundleOf_placeSucc (A.seq I hI) hst s.2 t.2 _ _ p
-  have h'' : Hull83.tpCode (L := SL.L) (wit Hc s.1.card.pred).v =
-      Hull83.tpCode (Hull83.bundleOf (A.seq I hI) t.1 (card_succ_pred t) ∘
-        (id ∘ Prod.map (placeSucc hst s.2 t.2) id)) := by
+  have hb : Hull83.bundleOf (A.seq I hI) t.val (card_succ_pred t) ∘ (id ∘ Prod.map (placeSucc hst
+    s.property t.property) id) =
+      Hull83.bundleOf (A.seq I hI) s.val (card_succ_pred s) ∘ id :=
+    funext fun p => infra_83_bundleOf_placeSucc (A.seq I hI) hst s.property t.property _ _ p
+  have h'' : Hull83.tpCode (L := SL.L) (wit Hc s.val.card.pred).v =
+      Hull83.tpCode (Hull83.bundleOf (A.seq I hI) t.val (card_succ_pred t) ∘
+        (id ∘ Prod.map (placeSucc hst s.property t.property) id)) := by
     rw [hb]; exact tpE Hc A I hI s
   change Hull83.hullVal _ (Hull83.hullMap id (tpE Hc A I hI t)
-    (Hull83.hullMap _ (tp Hc _ _ (placeSucc hst s.2 t.2)) x)) =
+    (Hull83.hullMap _ (tp Hc _ _ (placeSucc hst s.property t.property)) x)) =
     Hull83.hullVal _ (Hull83.hullMap id (tpE Hc A I hI s) x)
   rw [Hull83.hullMap_comp _ _ _ _ h'', Hull83.hullVal_hullMap, Hull83.hullVal_hullMap, hb]
 
@@ -191,8 +192,8 @@ theorem occ_desc (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI
       g ((W.template.onOrder (chι Hc 1 I s)).onVertex v y) = Es Hc A I hI s (ocL Hc _ v y) :=
   OCol83.template_desc W.template SL.fs (hG Hc 1) (hG_id Hc 1) (hG_comp Hc 1) I v
     (fun s y => Es Hc A I hI s (ocL Hc _ v y)) (fun {s t} hst y => by
-      change Es Hc A I hI t (ocL Hc _ v ((W.template.onOrder (hG Hc 1 (placeSucc hst s.2
-        t.2))).onVertex v y)) = _
+      change Es Hc A I hI t (ocL Hc _ v ((W.template.onOrder (hG Hc 1 (placeSucc hst s.property
+        t.property))).onVertex v y)) = _
       rw [ocL_map, Es_compat])
 
 /-- **The occurrences of `Y_I` in the evaluation `EH`** (3346, 3364): an occurrence `⟨v, y⟩`,
@@ -203,7 +204,7 @@ noncomputable def occo (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty 
   fun y => (occ_desc Hc A I hI y.1).choose ((eYo Hc A N I hI y.1).symm y.2)
 
 theorem occo_spec (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
-    (v : S.Vertex) (s : OCol83.Idx I) (ρ : ((W.template.present (G Hc 1 s.1.card.pred)).obj
+    (v : S.Vertex) (s : OCol83.Idx I) (ρ : ((W.template.present (G Hc 1 s.val.card.pred)).obj
       v).carrier)
     (y : ((W.asSystem (A.hT.1 hI) (Yo Hc A N I hI)).obj v).carrier)
     (hy : (eYo Hc A N I hI v).symm y = (W.template.onOrder (chι Hc 1 I s)).onVertex v ρ) :
@@ -250,8 +251,8 @@ theorem infra_83_eval_occ_general :
     obtain ⟨s, ρ, hρ⟩ := cov I v ((eYo Hc A N I hI v).symm y)
     obtain ⟨s', ρ', hρ'⟩ := cov I w ((eYo Hc A N I hI w).symm y')
     let U := OCol83.up s s'
-    have h1 : s.1 ⊆ U.1 := Finset.subset_union_left
-    have h2 : s'.1 ⊆ U.1 := Finset.subset_union_right
+    have h1 : s.val ⊆ U.val := Finset.subset_union_left
+    have h2 : s'.val ⊆ U.val := Finset.subset_union_right
     have e1 := (OCol83.template_lift F (hG Hc 1) (hG_id Hc 1) (hG_comp Hc 1) I v h1 ρ).trans hρ
     have e2 := (OCol83.template_lift F (hG Hc 1) (hG_id Hc 1) (hG_comp Hc 1) I w h2 ρ').trans hρ'
     rw [occo_spec Hc A N I hI v U _ y e1.symm, occo_spec Hc A N I hI w U _ y' e2.symm] at hyy

@@ -44,7 +44,7 @@ def boundaryCylinderClosedTubeHomeomorph (A : Set X) :
     (A × ℝ≥0) ≃ₜ ((boundaryCylinderBaseOpen A)ᶜ : Set (BoundaryCylinder A)) where
   toFun p :=
     ⟨⟨(p.1.val, (p.2 : ℝ) / (1 + (p.2 : ℝ))),
-      div_nonneg p.2.property (by positivity),
+      div_nonneg p.2.val_nonneg (by positivity),
       (div_lt_one (by positivity)).mpr (by linarith), Or.inr p.1.property⟩,
         by simp [boundaryCylinderBaseOpen, p.1.property]⟩
   invFun z :=
@@ -75,16 +75,16 @@ def boundaryCylinderClosedTubeHomeomorph (A : Set X) :
   continuous_toFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
-    refine (continuous_subtype_val.comp continuous_fst).prodMk ?_
+    refine (continuous_subtypeVal.comp continuous_fst).prodMk ?_
     exact (NNReal.continuous_coe.comp continuous_snd).div
       (continuous_const.add (NNReal.continuous_coe.comp continuous_snd))
       (fun p ↦ by positivity)
   continuous_invFun := by
     apply Continuous.prodMk
     · fun_prop
-    · apply Continuous.subtype_mk
-      exact (continuous_subtype_val.comp continuous_subtype_val).snd.div
-        (continuous_const.sub (continuous_subtype_val.comp continuous_subtype_val).snd)
+    · apply NNReal.isEmbedding_coe.continuous_iff.mpr
+      exact (continuous_subtypeVal.comp continuous_subtypeVal).snd.div
+        (continuous_const.sub (continuous_subtypeVal.comp continuous_subtypeVal).snd)
         (fun z ↦ ne_of_gt (sub_pos.mpr z.val.property.2.1))
 
 /-- The suspended closed complement keeps every old real coordinate and moves the ray last. -/

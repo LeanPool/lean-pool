@@ -252,7 +252,7 @@ lemma apply_one_one_ne_zero (g : SL(2, ℤ)) (hc : (g 1 0 : ZMod 3) = 0) :
     (g 1 1 : ZMod 3) ≠ 0 := by
   intro hd
   have hdet : (g 0 0 : ℤ) * g 1 1 - g 0 1 * g 1 0 = 1 := by
-    have h2 := g.2
+    have h2 := g.property
     rw [Matrix.det_fin_two] at h2
     exact h2
   have hcast : (g 0 0 : ZMod 3) * (g 1 1 : ZMod 3)
@@ -790,7 +790,7 @@ theorem qExpansion_coeff_thetaForm (n : ℕ) :
   rw [coe_thetaForm, hexThetaH_apply]
   convert h using 1
   funext m
-  rw [smul_eq_mul, Function.Periodic.qParam, ← Complex.exp_nat_mul]
+  rw [smul_eq_mul, Function.Periodic.qParam, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring_nf

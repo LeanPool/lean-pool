@@ -73,12 +73,12 @@ theorem obs_info {I : Set ℝ} (J : Finset I) (v : J → S) :
       v,o.1∈I) ∧ ray I ⁻¹' atom J v=traceEvent (observations J v) := by
   classical
   refine ⟨(J.pairwise_sort (·≤·)).map _ (fun _ _ h => h),?_,?_⟩
-  · intro q h;obtain ⟨t,_,rfl⟩ := List.mem_map.mp h;exact t.2
+  · intro q h;obtain ⟨t,_,rfl⟩ := List.mem_map.mp h;exact t.property
   · ext f;change J.restrict (ray I f)=v ↔ ∀ q∈observations J v,f q.1∈q.2
     simp only [observations,List.forall_mem_map];constructor
     · intro h t ht;have mem : t∈J := by simpa using ht
       simpa [mem,ray] using congrFun h ⟨t,mem⟩
-    · intro h;funext t;simpa [t.2,ray] using h t.1 (by simp)
+    · intro h;funext t;simpa [t.property,ray] using h t.val (by simp)
 variable (K : Skeleton S)
 omit [MeasurableSpace S] [MeasurableSingletonClass S] in
 theorem pinned_trace (t : ℝ) (x : S) (p : Option (ℝ × S)) (l r : List (Obs S)) :

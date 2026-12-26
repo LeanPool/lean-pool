@@ -300,7 +300,7 @@ theorem continuous_frequencyScaleSymbolSpace (hU : IsOpen U)
   obtain ⟨C, hC, hbound⟩ := a.property.exists_frequencyScale_sub_derivative_bound hU δ hδ
     J.compactSet J.subset_domain J.isCompact J.spatialOrder J.frequencyOrder
   have hcont : Continuous (fun t : ↥(Set.Icc δ 1) ↦ C * |t.val - s.val|) :=
-    continuous_const.mul ((continuous_subtype_val.sub continuous_const).abs)
+    continuous_const.mul ((continuous_subtypeVal.sub continuous_const).abs)
   have hevent : ∀ᶠ t : ↥(Set.Icc δ 1) in 𝓝 s, C * |t.val - s.val| < ε :=
     (isOpen_lt hcont continuous_const).mem_nhds (by
       change C * |s.val - s.val| < ε

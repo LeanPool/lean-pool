@@ -36,11 +36,11 @@ theorem P4458T1ThirdNewerRows :
         (ProperBandQuadruple p) → ((![F.q 0, F.q a.succ, F.q (a + 1).succ, F.q (a + 2).succ] =
       ![(2 * (p 0).1 + 2 * (p 2).1 + 2 * (p 3).1 - (p 1).1,
           2 * (p 0).2 + 2 * (p 2).2 + 2 * (p 3).2 - (p 1).2),
-        p 0, p 2, p 3]) → ((F.slot = a + 1 → C.1.1.1 = 1 →
-      UnitOccurrenceOrientation p 1 orientation) → ((F.slot = a + 2 → C.1.1.1 = 1 →
+        p 0, p 2, p 3]) → ((F.slot = a + 1 → C.val.val.1 = 1 →
+      UnitOccurrenceOrientation p 1 orientation) → ((F.slot = a + 2 → C.val.val.1 = 1 →
       UnitOccurrenceOrientation p 2 orientation) → ((F.slot ≠ a) → (∀ (t : Fin 4 →
           CircleCoordinates), (ProperBandQuadruple t) → ((t 0 = p 3) → ((t 1 = p 2) → (((p 2).1 <
-          (p 3).1) → ((F.slot = a + 1 → C.1.1.1 = 1 →
+          (p 3).1) → ((F.slot = a + 1 → C.val.val.1 = 1 →
       UnitOccurrenceOrientation t 0 orientation) → (Nonempty (P4458T1BoundaryPlacement F
           D))))))))))) := by
   intro C orientation base Rminus Rplus hminus hplus F D a p hp hstep hB hD selected t ht ht0 ht1
@@ -71,13 +71,13 @@ theorem P4458T1ThirdNewerRows :
     have hposE : 0 < (F.q (a + 2).succ).1 := by
       rw [hqE, ← ht0]
       exact (ProperBandCurvatureStructure t ht).1
-    have hancestorG : AncestorOdometer G.outer.1.1 F.outer.1.1
+    have hancestorG : AncestorOdometer G.outer.val.val F.outer.val.val
         G.tile F.tile G.odometer F.odometer := by
       rw [houter, htile, hfunction]
       exact D.ancestors (a + 2) true hposE
     obtain ⟨H, _, _, houterH, htileH, hfunctionH⟩ :=
       P4536T1AFrameB F D a p hp hstep hslot (hB hslot) J hfamily hodo hcent
-    have hancestorH : AncestorOdometer H.outer.1.1 F.outer.1.1
+    have hancestorH : AncestorOdometer H.outer.val.val F.outer.val.val
         H.tile F.tile H.odometer F.odometer := by
       rw [houterH, htileH, hfunctionH]
       exact hancA
@@ -86,13 +86,13 @@ theorem P4458T1ThirdNewerRows :
       .recursive H a houterH hancestorH⟩⟩
   · obtain ⟨G, _, _, houter, htile, hfunction⟩ :=
       P4536T1AFrameD F D a p hp hstep hslot (hD hslot) J hfamily hodo hcent
-    have hancestor : AncestorOdometer G.outer.1.1 F.outer.1.1
+    have hancestor : AncestorOdometer G.outer.val.val F.outer.val.val
         G.tile F.tile G.odometer F.odometer := by
       rw [houter, htile, hfunction]
       exact hancA
     have hqB : F.q (a + 1).succ = p 2 := by simpa using congrFun hstep 2
     have hqE : F.q (a + 2).succ = p 3 := by simpa using congrFun hstep 3
-    have htC : t 0 = C.1.1 := by
+    have htC : t 0 = C.val.val := by
       rw [ht0, ← hqE, ← hslot]
       exact F.parent
     have idx : a + 2 + 2 = a + 1 := by fin_cases a <;> rfl

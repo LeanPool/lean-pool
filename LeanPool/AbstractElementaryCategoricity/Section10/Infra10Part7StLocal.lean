@@ -57,12 +57,12 @@ theorem IsProductOverModel.map {K : AbstractElementaryClass.{u}} {D : MinimalDat
     exact (D.realizes_strong hD (e.comp fa) ψ hQ hN' (K.strong_trans _ _ hfa he) hψ y).mpr
       (hw.1 y hy)
   · intro i
-    have hi : i.val < w.length := i.2.trans_eq (List.length_map _)
+    have hi : i.val < w.length := i.isLt.trans_eq (List.length_map _)
     obtain ⟨M', k, b, hM', hk, hb, hMc, hkb, hprev, hout⟩ := hw.2 ⟨i.val, hi⟩
     refine ⟨M', ψ.comp k, b, hM', K.strong_trans _ _ hk hψ, hb, hMc,
       fun z => congrArg ψ (hkb z), ?_, ?_⟩
     · intro j hj
-      have hjw : j.val < w.length := j.2.trans_eq (List.length_map _)
+      have hjw : j.val < w.length := j.isLt.trans_eq (List.length_map _)
       obtain ⟨y, hy⟩ := hprev ⟨j.val, hjw⟩ (Fin.mk_lt_mk.mpr (Fin.lt_def.mp hj))
       refine ⟨y, ?_⟩
       change ψ (k y) = (w.map ψ).get j
@@ -89,8 +89,8 @@ private theorem belowTop_cofinality {θ : Cardinal.{u}} (hθ : θ.IsRegular) {n 
   rw [Ordinal.cof_type]
   rw [Order.le_cof_iff]
   intro S hS
-  have hsel : ∀ y : S, ∃ p : stIdx θ n, (p : WithTop (stIdx θ n)) = y.1.1 := fun y =>
-    WithTop.ne_top_iff_exists.mp y.1.2.ne
+  have hsel : ∀ y : S, ∃ p : stIdx θ n, (p : WithTop (stIdx θ n)) = y.val.val := fun y =>
+    WithTop.ne_top_iff_exists.mp y.val.property.ne
   choose F hF using hsel
   have hcofin : IsCofinal (Set.range fun y : S => (ofLex (F y : stIdx θ n)).1) := by
     intro a
@@ -100,7 +100,7 @@ private theorem belowTop_cofinality {θ : Cardinal.{u}} (hθ : θ.IsRegular) {n 
     obtain ⟨y, hyS, hle⟩ := hS ea
     refine ⟨_, ⟨⟨y, hyS⟩, rfl⟩, ?_⟩
     have h1 : (qa : WithTop (stIdx θ n)) ≤ (F ⟨y, hyS⟩ : WithTop (stIdx θ n)) :=
-      le_of_le_of_eq (show (qa : WithTop (stIdx θ n)) ≤ y.1 from hle) (hF ⟨y, hyS⟩).symm
+      le_of_le_of_eq (show (qa : WithTop (stIdx θ n)) ≤ y.val from hle) (hF ⟨y, hyS⟩).symm
     have h2 : qa ≤ F ⟨y, hyS⟩ := WithTop.coe_le_coe.mp h1
     rcases Prod.Lex.le_iff.mp h2 with h3 | h3
     · exact h3.le
@@ -164,8 +164,7 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     ∃ j, HasProductWithOverM0 D B (Language.Embedding.refl K.τ B.M.carrier) (x j) Z := by
   classical
   let P := singleModelDataOfCategorical K
-  have hμ : D.lam0 ∈ P.eligible := hD0.2.1
-  have h0 : ℵ₀ < D.lam0 := hD0.1
+  have hμ : D.lam0 ∈ P.eligible := hD0.2.1; have h0 : ℵ₀ < D.lam0 := hD0.1
   have hθinf : ℵ₀ ≤ θ := hθ.aleph0_le
   have hne : Nonempty θ.ord.ToType := by
     rw [← Cardinal.mk_ne_zero_iff, Cardinal.mk_ord_toType]
@@ -173,12 +172,10 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have hnomax : NoMaxOrder θ.ord.ToType := Cardinal.noMaxOrder hθinf
   rcases Nat.eq_zero_or_pos n with hn | hn
   · -- no points: the section itself is the base
-    obtain ⟨j⟩ := hne
-    have hxj : x j = [] := List.length_eq_zero_iff.mp ((hlen j).trans hn)
+    obtain ⟨j⟩ := hne; have hxj : x j = [] := List.length_eq_zero_iff.mp ((hlen j).trans hn)
     refine ⟨j, B.M, Language.Embedding.refl K.τ B.M.carrier, Ns, fs, s, hB,
       K.strong_refl _ hB, hNs, hfs, hs, hNsc, fun m => hsc m, fun z => hsZ z, ?_⟩
-    rw [hxj]
-    exact ⟨fun y hy => (List.not_mem_nil hy).elim, fun i => i.elim0⟩
+    rw [hxj]; exact ⟨fun y hy => (List.not_mem_nil hy).elim, fun i => i.elim0⟩
   -- the chain data
   let L := ptList K D hD0 Ns hNs hNsc fs hfs (stIdx θ n) (stPt xN d)
   let eN := SMObject.ofModelEquiv Ns hNs hNsc
@@ -188,8 +185,7 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (C.listToTop.onVertex PUnit.unit).comp eN.toEmbedding
   have hgT : K.Strong gT := K.strong_trans _ _ heN (C.listToTop.onVertex_strong PUnit.unit)
   have hlenN : ∀ i, (xN i).length = n := fun i => by
-    have := congrArg List.length (hxN i)
-    rw [List.length_map] at this
+    have := congrArg List.length (hxN i); rw [List.length_map] at this
     exact this.trans (hlen i)
   have hrealN : ∀ p : stIdx θ n, D.realizes Ns fs (stPt xN d p) := fun p =>
     (D.singleton Ns fs _).mp (by
@@ -212,14 +208,12 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   -- marks are the points
   have hmarkTop : ∀ p : L.δ,
       C.toTop.onVertex PUnit.unit (C.mark p ⊤ (WithTop.coe_lt_top p) PUnit.unit).2 = PT p := by
-    intro p
-    have h := C.mark_spec p PUnit.unit
+    intro p; have h := C.mark_spec p PUnit.unit
     exact congrArg (fun o : Occurrence K oneVertexShape (P.scheme.asSystem hμ T) => o.2) h
   have hmark : ∀ (p : L.δ) (t : WithTop L.δ) (h : (p : WithTop L.δ) < t),
       C.toTop.onVertex PUnit.unit ((C.step (le_top : t ≤ ⊤)).onVertex PUnit.unit
         (C.mark p t h PUnit.unit).2) = PT p := by
-    intro p t h
-    have h1 := C.mark_step p h (le_top : t ≤ ⊤) PUnit.unit
+    intro p t h; have h1 := C.mark_step p h (le_top : t ≤ ⊤) PUnit.unit
     have h2 : (C.step (le_top : t ≤ ⊤)).onVertex PUnit.unit (C.mark p t h PUnit.unit).2 =
         (C.mark p ⊤ (WithTop.coe_lt_top p) PUnit.unit).2 :=
       congrArg (fun o : Occurrence K oneVertexShape (P.scheme.asSystem hμ (C.stage ⊤)) => o.2) h1
@@ -237,12 +231,10 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     have hfreeM : General.IsTiedFreeMixed (C.into (p : WithTop L.δ)) pR pT (Equiv.refl _) :=
       fun seq {ι} Z Z0 h1 h2 h3 h4 => C.free p seq Z Z0 h1 h2 h3 h4
     have hpidx : #pR.idx ≤ ℵ₀ := by
-      change #(PUnit.{u + 1}) ≤ ℵ₀
-      exact Cardinal.mk_le_aleph0
+      change #(PUnit.{u + 1}) ≤ ℵ₀; exact Cardinal.mk_le_aleph0
     have hpn : ∀ (i : pR.idx) (y : ((P.scheme.asSystem hμ (M0obj K D)).obj (pR.val i).1).carrier),
         pR.incl.onVertex (pR.val i).1 y ≠ (pR.val i).2 := by
-      intro i y hy
-      obtain ⟨m, rfl⟩ := (M0equiv K D).surjective y
+      intro i y hy; obtain ⟨m, rfl⟩ := (M0equiv K D).surjective y
       have h1 : C.toTop.onVertex PUnit.unit
           ((C.step (le_top : (p : WithTop L.δ) ≤ ⊤)).onVertex PUnit.unit
             ((C.into (p : WithTop L.δ)).onVertex PUnit.unit (M0equiv K D m))) =
@@ -266,22 +258,19 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   let zT : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤) :=
     ⟨D.lam0, hμ, T, C.toTop, trivial, β, fun t => T.occ (gT (zN t))⟩
   let σ : Cardinal.{u} := max ℵ₀ #β
-  have hσ : ℵ₀ ≤ σ := le_max_left _ _
-  have hβl : #β < D.lam0 := hZ.trans hθ0
+  have hσ : ℵ₀ ≤ σ := le_max_left _ _; have hβl : #β < D.lam0 := hZ.trans hθ0
   have hσl : σ < D.lam0 := max_lt h0 hβl
   have hcof : #zT.idx < CC.δ.cof := hZ.trans_le (belowTop_cofinality hθ hn)
   obtain ⟨i, hi, hfreeZ⟩ := infra_78_tied_local P σ hσ hμ (lamClosed_rec K D hD0 hσ hσl)
     (Order.succ_le_of_lt hσl) CC zT rfl (le_max_right _ _) hcof
   let ei := Ordinal.enum (α := {i : WithTop L.δ // i < ⊤}) (· < ·) ⟨i, hi⟩
-  let s0 : WithTop L.δ := ei.1
-  have hs0 : s0 < ⊤ := ei.2
+  let s0 : WithTop L.δ := ei.val
+  have hs0 : s0 < ⊤ := ei.property
   obtain ⟨p0, hp0⟩ := WithTop.ne_top_iff_exists.mp hs0.ne
   obtain ⟨j, hj⟩ := exists_gt (ofLex (p0 : stIdx θ n)).1
   let qk : Fin n → L.δ := fun k => (toLex (j, k) : stIdx θ n)
   have hs0q : ∀ k, s0 < ((qk k : L.δ) : WithTop L.δ) := by
-    intro k
-    rw [← hp0]
-    exact WithTop.coe_lt_coe.mpr (Prod.Lex.lt_iff.mpr (Or.inl hj))
+    intro k; rw [← hp0]; exact WithTop.coe_lt_coe.mpr (Prod.Lex.lt_iff.mpr (Or.inl hj))
   -- the data of `infra_10_7_local_product`
   let inclT : SystemArrow K oneVertexShape (P.scheme.asSystem hμ (C.stage s0))
       (P.scheme.asSystem hμ T) := SystemArrow.comp (C.step hs0.le) C.toTop
@@ -291,13 +280,10 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     K.strong_trans _ _ (M0equiv_strong K D) ((C.into s0).onVertex_strong PUnit.unit)
   have hinclc0 : ∀ m, inclT.onVertex PUnit.unit (c0 m) = gT (fs m) := fun m => hinto s0 m
   have hcT : (inclT.onVertex PUnit.unit).comp c0 = gT.comp fs := by
-    ext m
-    exact hinclc0 m
+    ext m; exact hinclc0 m
   let pt : ℕ → T.model.carrier := fun k => gT ((xN j).getD k d)
   have hreal : ∀ k, k < n → D.realizes T.model ((inclT.onVertex PUnit.unit).comp c0) (pt k) := by
-    intro k hk
-    rw [hcT]
-    exact hrealT (qk ⟨k, hk⟩)
+    intro k hk; rw [hcT]; exact hrealT (qk ⟨k, hk⟩)
   have hstage : ∀ k, k < n → ∃ (Sk : SMObject K D.lam0)
       (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ (C.stage s0))
         (P.scheme.asSystem hμ Sk))
@@ -365,8 +351,7 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         change r1 ((x j)[k]) = r0 (g2 (w[k]))
         exact (congrArg r1 hxk).trans ((hr _).symm.trans
           (congrArg r0 ((congrArg g1 hptk.symm).trans (I3 k h2))))
-    rw [hmap]
-    have hw' : IsProductOverModel D (gT.comp fs) e w := hcT ▸ hw
+    rw [hmap]; have hw' : IsProductOverModel D (gT.comp fs) e w := hcT ▸ hw
     exact hw'.map hD ψ hψ hQ hPm hfa he
 
 end

@@ -68,7 +68,7 @@ theorem line_of_dependence (P Q : K[X]) (nq : 0 < Q.natDegree)
   let f := (algebraMap G E).comp (algebraMap K G)
   have tower : (algebraMap E F).comp f=algebraMap K F := by
     ext b; rfl
-  have base (b : K) : algebraMap K F b∈E := (f b).2
+  have base (b : K) : algebraMap K F b∈E := (f b).property
   have inside (i : I) (ne : i≠j) : x i∈G :=
     subset_adjoin K _ ⟨i,by simpa using ne,rfl⟩
   let t (i : I) := (u i:F)*x i+(v i:F)*y i

@@ -76,7 +76,7 @@ theorem IsSmoothOffZeroAtlasSymbol.atlasSymbolComp
     (hb c hc j k).mono (Set.prod_mono Set.inter_subset_right subset_rfl)
   let L := (ContinuousLinearMap.compL ℂ (EuclideanSpace ℂ (Fin (A.rank i)))
     (EuclideanSpace ℂ (Fin (B.rank j)))
-    (EuclideanSpace ℂ (Fin (C.rank k)))).bilinearRestrictScalars ℝ
+    (EuclideanSpace ℂ (Fin (C.rank k)))).bilinearRestrictScalars ℝ ℝ
   have hs : ContDiffOn ℝ ∞
       (fun p ↦ (atlasGlobalSymbolInChart B C b c j k p.1 p.2).comp
         (atlasGlobalSymbolInChart A B a c i j p.1 p.2)) (U ×ˢ {ξ | ξ ≠ 0}) :=

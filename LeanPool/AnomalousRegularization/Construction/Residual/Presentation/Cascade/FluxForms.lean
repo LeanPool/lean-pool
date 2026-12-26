@@ -134,9 +134,9 @@ def NativeStageSetting {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, InnerProductSpace ℝ (hr r)] {D : OCData}
     {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} (G : GenStage D hr Dm bw j₀) (law : BirthLaw) (m : ℕ)
     (H N K k L : ℕ) (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ) (S : ℝ) (slot : OddSlot) : Prop :=
-  let a := D.slotStart m slot.1 / D.cellScaleSq m
-  let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m
-  let Q := familyLiftData D m slot.1 (nativeChain m slot.1) (liftLength D m)
+  let a := D.slotStart m slot.val / D.cellScaleSq m
+  let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m
+  let Q := familyLiftData D m slot.val (nativeChain m slot.val) (liftLength D m)
     (G.fam.fiber slot (G.actual slot))
   IsLiftSetting (restrictLiftData Dm le_rfl {Q with edge := windowEdges a b Q.edge})
     (G.mass law) a b (D.eps m) (D.kap m) (D.kap (m - 1))
@@ -144,8 +144,8 @@ def NativeStageSetting {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     (D.eps (m - 1)) (D.eps m / Real.sqrt (D.kap m))
     (ocDStar D.q D.Λ m (D.kap m) (D.kap (m - 1)))
     (ocDStar D.q D.Λ m (D.kap m) (D.kap (m - 1)) / liftLength D m)
-    (liftLength D m / D.eps (m - 1)) (pulseParallel slot.1)
-    (pulseShearProfile D.α D.q D.Λ m D.ζ (D.kap m) slot.1)
+    (liftLength D m / D.eps (m - 1)) (pulseParallel slot.val)
+    (pulseShearProfile D.α D.q D.Λ m D.ζ (D.kap m) slot.val)
     H N K k L (K + 4 * (H + 1) * (N + Dm) ^ 2)
     (max k (L + 2) + H * Dm + 2 * N + 2 * Dm) CG Cw Cj (recordMajorant (G.mass law) G.fam) S
 
@@ -168,8 +168,8 @@ theorem native_stage_setting {α s q : ℝ}
       (M : ℕ) (kI : InvConsts) (tA tB S θK : ℝ),
     IsStageInvariant law P seedK freshK φ₀ hφ₀ M kI tA tB S θK G →
     m₀ ≤ G.level → G.level < D.term → j₀ ≤ G.level → G.fam.HasDepthAtMost H →
-    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
       (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
     ∀ slot : OddSlot, ∀ m : ℕ, G.level = m →
@@ -199,17 +199,17 @@ theorem native_stage_setting {α s q : ℝ}
   have ⟨hnat, _, _, _, hpar, hcert, _, _⟩ := hG
   have ⟨hρ, hcell, hlam⟩ := hscale D hDα hDq hDΛ hDζ hband G.level (by omega) (by omega)
   let ρ := liftLength D G.level
-  let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-  let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-  let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+  let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+  let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+  let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
     (G.fam.fiber slot (G.actual slot))
-  have hA := hanalytic (CompIn G.comps) (fun v => hr v.1.root) Dm D
-    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.1 slot.2 ρ hρ.le
+  have hA := hanalytic (CompIn G.comps) (fun v => hr v.val.root) Dm D
+    hDα hDq hDΛ hDζ hseq hband G.level (by omega) hmM slot.val slot.property ρ hρ.le
     (G.fam.fiber slot (G.actual slot))
   have hKD : Dm ≤ Dm := le_rfl
-  have hz' : ∀ v u d, Dm < d.1 → Q.edge v u d = [] := by
+  have hz' : ∀ v u d, Dm < d.val → Q.edge v u d = [] := by
     intro v u d hd
-    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
+    exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
   have hres := effective_lift_reserves_le K k L H N Dm Dm hKD
   have hsource' := hsource hr D Dm j₀ G law P seedK freshK φ₀ hφ₀ M kI tA tB S θK
     hG hi hj hE hqD hΛ128 hζD hband hreserve hreserve2 hlength slot
@@ -219,7 +219,7 @@ theorem native_stage_setting {α s q : ℝ}
     simpa only [Q, familyLiftData, a, b, Cj, one_pow, div_one] using hsource'
   exact native_lift_setting_of_certificates G kI M hcert hpar hnat hi hj hb
     hΛ1 hζD hband hreserve hreserve2 slot ρ hρ hcell hlam (G.mass law)
-    (fun v => Buffer.birth_compMass_pos hqD hΛ128 law v.1) H N K k L Dm hN hDm hKD
+    (fun v => Buffer.birth_compMass_pos hqD hΛ128 law v.val) H N K k L Dm hN hDm hKD
     CG Cw Cj (recordMajorant (G.mass law) G.fam) S hdepth hz' hA.2.1
     (fun r hr => hA.1 r (hr.trans hres.1)) (fun r _ => hA.2.2 r)
     (scaledEnvelope_order_mono hres.1 hres.2 hsourceQ)
@@ -316,7 +316,7 @@ gradient carrier and any forcing. -/
 theorem coupledWeakSolutionTorus_point (ν t : ℝ) (v : ℝ → Vec 2 → Vec 2) (D : ℕ)
     (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (f : ∀ i, TorusHk (K i) (h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -335,7 +335,7 @@ end Point
 /-- **The reconstruction bound on a degenerate window.** -/
 theorem reconBound_degenerate (F : Frame D hr Dm b j₀) (law : BirthLaw)
     (htt : F.tf = F.tp) (K : CompIn F.G.comps → ℕ) (hdesc : F.G.fam.IsDescending K)
-    (U₀ : ∀ v : CompIn F.G.comps, TorusHk (K v) (hr v.1.root))
+    (U₀ : ∀ v : CompIn F.G.comps, TorusHk (K v) (hr v.val.root))
     (hU : ∀ v, (U₀ v).toFunction.jet (valueIndex2 (K v)) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT F.aRep F.tp x v)
     (ρ X : ℝ) (hX : 0 ≤ X) :
@@ -359,7 +359,7 @@ theorem reconBound_degenerate (F : Frame D hr Dm b j₀) (law : BirthLaw)
 /-- **The reconstruction bound at a frame with a degenerate window.** -/
 theorem frameReconAt_degenerate (F : Frame D hr Dm b j₀) (law : BirthLaw)
     (htt : F.tf = F.tp) (K : CompIn F.G.comps → ℕ) (hdesc : F.G.fam.IsDescending K)
-    (U₀ : ∀ v : CompIn F.G.comps, TorusHk (K v) (hr v.1.root))
+    (U₀ : ∀ v : CompIn F.G.comps, TorusHk (K v) (hr v.val.root))
     (hU : ∀ v, (U₀ v).toFunction.jet (valueIndex2 (K v)) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT F.aRep F.tp x v)
     (kc : ℕ) (c₀ cr c σ₀ : ℝ) (Lc Acl : ℕ) (θ₁ θ₂ Ain Cfl C : ℝ)
@@ -397,9 +397,9 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 /-- The classical representatives of the retained solution and of its readout. -/
 def FrameRepsClauses (G Gr : GenStage D hr Dm bw j₀) (m Naux : ℕ) (η₀ tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)) : Prop :=
-  ∃ (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root),
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)) : Prop :=
+  ∃ (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root),
     (∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep
       (succReadout m (D.eps (m - 1)) η₀ Naux (fun v' => Y v' t) v) (fun x => aZ t x v) Naux) ∧
     (∀ v', ∀ t ∈ Set.Icc tp tf, IsClassicalRep (Y v' t) (fun x => aY t x v') Naux)
@@ -408,9 +408,9 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 /-- The retained solution at the order `Naux + 3`, with `Y` its truncation on the window,
 and the classical representatives at the order `Naux`. -/
 theorem retained_high_and_reps (G Gr : GenStage D hr Dm bw j₀) (m Naux : ℕ)
-    (η₀ tp tf : ℝ) (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
+    (η₀ tp tf : ℝ) (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
     (hhigher : RetainedHigherValuesStatement Gr Naux tp tf Y) :
-    ∃ Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.1.root),
+    ∃ Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc tp tf,
         Y v t = truncateTorusHk (by omega : Naux ≤ Naux + 3) (Yhi v t)) ∧
       FrameRepsClauses G Gr m Naux η₀ tp tf Y := by
@@ -418,10 +418,10 @@ theorem retained_high_and_reps (G Gr : GenStage D hr Dm bw j₀) (m Naux : ℕ)
   obtain ⟨Yhi, heq⟩ := hhigher
   refine ⟨Yhi, heq, ?_⟩
   have hY (v' : CompIn Gr.comps) (t : ℝ) :
-      ∃ a : Vec 2 → hr v'.1.root, IsClassicalRep (Yhi v' t) a Naux :=
+      ∃ a : Vec 2 → hr v'.val.root, IsClassicalRep (Yhi v' t) a Naux :=
     hilbert_classicalRep_exists (Naux + 3) Naux (by omega) (Yhi v' t)
   have hZ (v : CompIn G.comps) (t : ℝ) :
-      ∃ a : Vec 2 → hr v.1.root, IsClassicalRep
+      ∃ a : Vec 2 → hr v.val.root, IsClassicalRep
         (succReadout m (D.eps (m - 1)) η₀ (Naux + 3) (fun v' => Yhi v' t) v) a Naux :=
     hilbert_classicalRep_exists (Naux + 3) Naux (by omega) _
   choose aY haY using hY
@@ -472,11 +472,11 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 /-- The prepared classical representative of a frame is `C^{K+2+N}` on the window. -/
 theorem aRep_contDiff_high {Gr : GenStage D hr Dm bw j₀} (p Naux K : ℕ)
     (hk : K + 1 + N + 2 * p ≤ Naux) (η tp tf : ℝ) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
     (hhigh : AVRegularity.Construction.Preservation.Assembly.RetainedHigherValuesStatement
       Gr Naux tp tf Y)
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hprep : ∀ v, ∀ t ∈ Set.Icc tp tf,
       IsCovImage (covPolyP (covPrimitive D G.level t) p)
         (succReadout G.level (D.eps (G.level - 1)) η Naux (fun v' => Y v' t) v) (PZ v t) ∧
@@ -503,9 +503,9 @@ theorem aRep_contDiff_high {Gr : GenStage D hr Dm bw j₀} (p Naux K : ℕ)
 
 /-- The glued Eulerian lift of the prepared field `a` with the lift coefficients `Cc`. -/
 def Glued (G : GenStage D hr Dm bw j₀) (N H : ℕ)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) :
-    Vec 2 → ∀ v : CompIn G.comps, hr v.1.root :=
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) :
+    Vec 2 → ∀ v : CompIn G.comps, hr v.val.root :=
   gluedLift (ocObsPulses D.α D.q D.Λ G.level t t)
     (fun j => ocCutoff D.α D.q D.Λ G.level j) (D.cellScaleSq G.level) (liftLength D G.level)
     (D.eps G.level) (ocDStar D.q D.Λ G.level (D.κ G.level) (D.κ (G.level - 1)) /
@@ -520,14 +520,14 @@ theorem Glued_eq_native
     (slotLifts : ∀ slot : OddSlot, NativeSlotLift G slot π H N Kp kp Lp CG Cw Cj S)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hseq : ∀ (k : ℤ) (hk : Odd k),
       IsLiftSequence (familyLiftData D G.level k (nativeChain G.level k) (liftLength D G.level)
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) sX sZ
         (D.slotStart G.level k / D.cellScaleSq G.level)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
         N H (CcT k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) :
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) :
     Glued G N H CcT a t = Glued G N H (nativeStageLiftFamily slotLifts) a t := by
   classical
   funext x
@@ -558,12 +558,12 @@ theorem lift_at_order {Gr : GenStage D hr Dm bw j₀}
       Kp + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (hrQ : K + 2 ≤ max kp (Lp + 2))
     (p Naux sX sZ : ℕ) (hk : K + 1 + N + 2 * p ≤ Naux) (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
     (hhigh : AVRegularity.Construction.Preservation.Assembly.RetainedHigherValuesStatement
       Gr Naux tp tf Y)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hseq : ∀ (k : ℤ) (hk : Odd k),
       IsLiftSequence (familyLiftData D m k (nativeChain m k) (liftLength D m)
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) sX sZ
@@ -574,8 +574,8 @@ theorem lift_at_order {Gr : GenStage D hr Dm bw j₀}
       IsCovImage (covPolyP (covPrimitive D m t) p)
         (succReadout m (D.eps (m - 1)) η Naux (fun v' => Y v' t) v) (PZ v t) ∧
       IsClassicalRep (PZ v t) (fun x => aRep t x v) (Naux - 2 * p)) :
-    ∃ (u : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.1.root))
-      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1 + 1) (hr v.1.root)),
+    ∃ (u : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.val.root))
+      (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1 + 1) (hr v.val.root)),
       IsLiftedFieldW G Gr m p Naux N H sX sZ η tp tf Y CcT PZ aRep u w ∧
       (∀ v, ∀ t ∈ Set.Icc tp tf,
         IsClassicalRep (u v t) (fun x => Glued G N H CcT aRep t x v) (K + 1)) ∧
@@ -667,21 +667,21 @@ def CovSizeForm (Mn : SuccMenu) (D : OCData) (m : ℕ) (tp tf ρ ω : ℝ) : Pro
 /-- **Form of the pre-truncation flux**: `G = menuGFlux` is `C^{k_c+4p}`, `ℤ²`-periodic, and
 has a realization of order `k_c + 4p` on the window with `B^{-1/2}‖G‖ ≤ Y`. -/
 def CovGForm (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth kc : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (tp tf ρ Y : ℝ) : Prop :=
   (∀ v, ∀ t ∈ Set.Icc tp tf,
     ContDiff ℝ ((kc + 4 * p : ℕ) : ℕ∞) (fun y => menuGFlux Mn G m N p depth CcT aZ v t y) ∧
       IsZ2Periodic (fun y => menuGFlux Mn G m N p depth CcT aZ v t y)) ∧
-  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.1.root) (kc + 4 * p) (Set.Icc tp tf)
+  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.val.root) (kc + 4 * p) (Set.Icc tp tf)
     (D.κ (m - 1)) ρ π (fun v t y => toFluxL (menuGFlux Mn G m N p depth CcT aZ v t y)) Y
 
 /-- **Form of the gradient term**: `T = (J_m - BI)∇(𝒞^p/p!)Z` has a realization of order
 `k_c` on the window with `B^{-1/2}‖T‖ ≤ Y`. -/
 def CovGradForm (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m p kc : ℕ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (tp tf ρ Y : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.1.root) kc (Set.Icc tp tf)
+  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.val.root) kc (Set.Icc tp tf)
     (D.κ (m - 1)) ρ π (fun v t y => toFluxL (covTruncGrad Mn G m p aZ v t y)) Y
 
 /-- **Form of the inner flux of the response boundary bound**: the readout of the omitted flux on
@@ -690,13 +690,13 @@ classical representative `aY` of the retained solution, is `C^{k_c+2p}`, periodi
 realization of order `k_c + 2p` with `B^{-1/2}‖·‖ ≤ Y`. -/
 def FrontierInnerForm (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' Gr : GenStage D hr Dm b j₀) (m p H J kc : ℕ) (E η₀ : ℝ)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (tp tf ρ Y : ℝ) : Prop :=
   (∀ v, ∀ t ∈ Set.Icc tp tf,
     ContDiff ℝ ((kc + 2 * p : ℕ) : ℕ∞)
         (fun y => frontierReadout P seedK freshK φ₀ G G' Gr m H J E η₀ aY v t y) ∧
       IsZ2Periodic (fun y => frontierReadout P seedK freshK φ₀ G G' Gr m H J E η₀ aY v t y)) ∧
-  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.1.root) (kc + 2 * p) (Set.Icc tp tf)
+  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.val.root) (kc + 2 * p) (Set.Icc tp tf)
     (D.κ (m - 1)) ρ π
     (fun v t y => toFluxL (frontierReadout P seedK freshK φ₀ G G' Gr m H J E η₀ aY v t y)) Y
 
@@ -706,13 +706,13 @@ classical representative `aZ` of the readout, is `C^{k_c+2p}`, periodic, and has
 order `k_c + 2p` with `B^{-1/2}‖·‖ ≤ Y`. -/
 def FilterDefectForm (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' : GenStage D hr Dm b j₀) (m p kc : ℕ) (E η₀ : ℝ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (tp tf ρ Y : ℝ) : Prop :=
   (∀ v, ∀ t ∈ Set.Icc tp tf,
     ContDiff ℝ ((kc + 2 * p : ℕ) : ℕ∞)
         (fun y => filterReadoutDefect P seedK freshK φ₀ G G' m E η₀ aZ v t y) ∧
       IsZ2Periodic (fun y => filterReadoutDefect P seedK freshK φ₀ G G' m E η₀ aZ v t y)) ∧
-  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.1.root) (kc + 2 * p) (Set.Icc tp tf)
+  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.val.root) (kc + 2 * p) (Set.Icc tp tf)
     (D.κ (m - 1)) ρ π
     (fun v t y => toFluxL (filterReadoutDefect P seedK freshK φ₀ G G' m E η₀ aZ v t y)) Y
 
@@ -722,8 +722,8 @@ order `K + 1` of the classical field `uh` on the window: square integrable in ti
 of the window its value jet is `uh` almost everywhere on the cell, and `uh` is `C^{K+1}` and
 periodic there. -/
 def FieldRealForm (G : GenStage D hr Dm b j₀) (K : ℕ) (tp tf : ℝ)
-    (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (Û : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.1.root)) : Prop :=
+    (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (Û : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.val.root)) : Prop :=
   (∀ v, MemLp (Û v) 2 (volume.restrict (Set.Icc tp tf))) ∧
   (∀ v, ∀ t ∈ Set.Icc tp tf,
     (Û v t).toFunction.jet (valueIndex2 (K + 1)) =ᵐ[volume.restrict unitCube]
@@ -736,11 +736,11 @@ on the window
 and `(ν ∫_I |∇Û|²_{ρ,K;π})^{1/2} ≤ E`. -/
 def FieldGradEnergyForm (G : GenStage D hr Dm b j₀) (K : ℕ) (ν ρ : ℝ)
     (π : CompIn G.comps → ℝ) (tp tf : ℝ)
-    (Û : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.1.root)) (E : ℝ) : Prop :=
-  Integrable (fun s => massGradNormSq (E := fun v : CompIn G.comps => hr v.1.root)
+    (Û : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.val.root)) (E : ℝ) : Prop :=
+  Integrable (fun s => massGradNormSq (E := fun v : CompIn G.comps => hr v.val.root)
       (K := fun _ => K) ρ π (fun v => (Û v s).val)) (volume.restrict (Set.Icc tp tf)) ∧
   Real.sqrt (ν * ∫ s in Set.Icc tp tf,
-    massGradNormSq (E := fun v : CompIn G.comps => hr v.1.root) (K := fun _ => K) ρ π
+    massGradNormSq (E := fun v : CompIn G.comps => hr v.val.root) (K := fun _ => K) ρ π
       (fun v => (Û v s).val)) ≤ E
 
 /-- **Form of the defect step of the fine tail bound** (the generic restatement of
@@ -752,10 +752,10 @@ invariant has the Schur bound `θ_K` and whose kernels have `L_f` vanishing mome
 most `ε_f r_s`; the order is `K ≥ k + (D_m - 2) + L_f`. -/
 def StageFineDefectForm (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G : GenStage D hr Dm b j₀) (m k K : ℕ) (π : CompIn G.comps → ℝ) (tp tf rs Y : ℝ) : Prop :=
-  ∀ (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (Û : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.1.root)) (E : ℝ),
+  ∀ (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (Û : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.val.root)) (E : ℝ),
     FieldRealForm G K tp tf uh Û → FieldGradEnergyForm G K (D.κ m) rs π tp tf Û E →
-    HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.1.root) k (Set.Icc tp tf) (D.κ m) rs π
+    HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.val.root) k (Set.Icc tp tf) (D.κ m) rs π
       (fineFluxF P seedK freshK φ₀ G uh) (Y * E)
 
 /-! ### The generic assemblies -/
@@ -782,8 +782,8 @@ theorem covTruncBound_of_forms (hOp : CovTruncOpStatement) (hSub : CovTruncSubSt
       [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
       [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
       (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
       (tp tf ρ ω YG YT : ℝ), 0 < D.κ (m - 1) → 0 < ρ → (∀ v, 0 < π v) →
       CovSizeForm Mn D m tp tf ρ ω → CovGForm Mn G m N p depth kc CcT aZ π tp tf ρ YG →
       CovGradForm Mn G m p kc aZ π tp tf ρ YT →
@@ -793,7 +793,7 @@ theorem covTruncBound_of_forms (hOp : CovTruncOpStatement) (hSub : CovTruncSubSt
   intro hr _ _ _ _ _ _ D Dm b j₀ Mn G m N depth CcT aZ π tp tf ρ ω YG YT hν hρ hπ hS hG hT
   obtain ⟨hsz, hω0, hω1, hcont⟩ := hS
   obtain ⟨hGreg, hG'⟩ := hG
-  have hop := hOp' (ι := CompIn G.comps) (h := fun v => hr v.1.root)
+  have hop := hOp' (ι := CompIn G.comps) (h := fun v => hr v.val.root)
     (Set.Icc tp tf) measurableSet_Icc (D.κ (m - 1)) ρ π hν hρ hπ
     (fun t => menuCovPrimitive D Mn m t) ω hcont hω0 hω1 hsz
     (fun v t y => menuGFlux Mn G m N p depth CcT aZ v t y) YG hGreg hG'
@@ -822,7 +822,7 @@ theorem frontierBound_of_forms (hP : FilterPOpStatement) (kc p : ℕ) : ∃ Cp :
       [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
       (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
       (G G' Gr : GenStage D hr Dm b j₀) (m H J : ℕ) (E η₀ : ℝ)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
       (tp tf ρ ω Y : ℝ), 0 < D.κ (m - 1) → 0 < ρ → (∀ v, 0 < π v) →
       CovSizeForm Mn D m tp tf ρ ω →
       FrontierInnerForm P seedK freshK φ₀ G G' Gr m p H J kc E η₀ aY π tp tf ρ Y →
@@ -833,7 +833,7 @@ theorem frontierBound_of_forms (hP : FilterPOpStatement) (kc p : ℕ) : ∃ Cp :
     hS hF
   obtain ⟨hsz, hω0, hω1, hcont⟩ := hS
   obtain ⟨hreg, hF'⟩ := hF
-  exact hP' (ι := CompIn G.comps) (h := fun v => hr v.1.root)
+  exact hP' (ι := CompIn G.comps) (h := fun v => hr v.val.root)
     (Set.Icc tp tf) measurableSet_Icc (D.κ (m - 1)) ρ π hν hρ hπ
     (fun t => menuCovPrimitive D Mn m t) ω hcont hω0 hω1 hsz
     (fun v t y => frontierReadout P seedK freshK φ₀ G G' Gr m H J E η₀ aY v t y) Y hreg hF'
@@ -847,7 +847,7 @@ theorem filterBound_of_forms (hP : FilterPOpStatement) (kc p : ℕ) : ∃ Cp : �
       [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
       (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
       (G G' : GenStage D hr Dm b j₀) (m : ℕ) (E η₀ : ℝ)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
       (tp tf ρ ω Y : ℝ), 0 < D.κ (m - 1) → 0 < ρ → (∀ v, 0 < π v) →
       CovSizeForm Mn D m tp tf ρ ω →
       FilterDefectForm P seedK freshK φ₀ G G' m p kc E η₀ aZ π tp tf ρ Y →
@@ -857,7 +857,7 @@ theorem filterBound_of_forms (hP : FilterPOpStatement) (kc p : ℕ) : ∃ Cp : �
   intro hr _ _ _ _ _ _ D Dm b j₀ Mn P seedK freshK φ₀ G G' m E η₀ aZ π tp tf ρ ω Y hν hρ hπ hS hF
   obtain ⟨hsz, hω0, hω1, hcont⟩ := hS
   obtain ⟨hreg, hF'⟩ := hF
-  exact hP' (ι := CompIn G.comps) (h := fun v => hr v.1.root)
+  exact hP' (ι := CompIn G.comps) (h := fun v => hr v.val.root)
     (Set.Icc tp tf) measurableSet_Icc (D.κ (m - 1)) ρ π hν hρ hπ
     (fun t => menuCovPrimitive D Mn m t) ω hcont hω0 hω1 hsz
     (fun v t y => filterReadoutDefect P seedK freshK φ₀ G G' m E η₀ aZ v t y) Y hreg hF'
@@ -882,7 +882,7 @@ theorem succCovPrice_eq (cr : ℝ) :
 `successor_full_lift_bound` at the order `K + 1`): the lifted field has a representative of order
 `K + 1` with the gradient energy `≤ C·A_in` at the radius `ρ_⋆`. -/
 def FrameFineLiftAt (c₀ : ℝ) (K : ℕ) (Ain C : ℝ) : Prop :=
-  ∃ Û : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 1) (hr v.1.root),
+  ∃ Û : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 1) (hr v.val.root),
     FieldRealForm F.G K F.tp F.tf (menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT F.aRep) Û ∧
     FieldGradEnergyForm F.G K (D.κ F.m) (rhoStar D c₀ F.m) (F.G.mass law) F.tp F.tf Û (C * Ain)
 

@@ -66,7 +66,7 @@ theorem infra_12_2_fw_pad (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
         ∀ rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
           (∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) →
         (∀ {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-          (X.vertex s.1).carrier), #((α ⊕ β) ⊕ γ) < μ →
+          (X.vertex s.val).carrier), #((α ⊕ β) ⊕ γ) < μ →
           ∃ c : β → (Y.vertex Finset.univ).carrier,
             ∀ (σ : Cardinal.{u}) (hσ : #((α ⊕ β) ⊕ γ) ≤ σ) (_hσinf : aleph0 ≤ σ)
               (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
@@ -74,7 +74,8 @@ theorem infra_12_2_fw_pad (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
               SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
                 (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
                 (Sum.elim (Sum.elim b c) (fun i =>
-                  Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))) →
+                  Y.le (Finset.subset_univ _)
+                    (h.onFace (occ i).1.val (occ i).1.property (occ i).2)))) →
         ∀ κ < μ, ∃ (Jstar : Type u) (_ : LinearOrder Jstar) (_ : Nonempty Jstar)
             (incl : d.Vertex Finset.univ ↪o Jstar)
             (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
@@ -89,11 +90,11 @@ theorem infra_12_2_fw_pad (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
   choose repX hrepX using fun x : (X.vertex Finset.univ).carrier =>
     Tm.E.realize_surjective (pX.iso Finset.univ x)
   choose repB hrepB using fun o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-    (X.vertex s.1).carrier) =>
+    (X.vertex s.val).carrier) =>
     Tm.E.realize_surjective (pY.iso Finset.univ (Y.le (Finset.subset_univ _)
-      (h.onFace o.1.1 o.1.2 o.2)))
+      (h.onFace o.1.val o.1.property o.2)))
   let rep := Sum.elim repB rb
-  let src : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α →
+  let src : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier) ⊕ α →
       (X.vertex Finset.univ).carrier := Sum.elim (fun o => X.le (Finset.subset_univ _) o.2) a
   have hζμ : #(α ⊕ β) < μ := by
     rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le ha hv
@@ -124,7 +125,7 @@ theorem infra_12_2_fw_pad (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
     := by
     intro i
     have H := hP hακ' (Sum.inr : α → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-      (X.vertex s.1).carrier) ⊕ α)
+      (X.vertex s.val).carrier) ⊕ α)
     exact OrderPresentation.NatDiagAll.realize_eq H (c₁ := Sum.inl (Sum.inl i)) (c₂ :=
       Sum.inr i) rfl
   let zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity P.J :=
@@ -133,7 +134,7 @@ theorem infra_12_2_fw_pad (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
   refine infra_12_2_pad_match K D SD Tm d X Y PX PY h pX pY a v repX hrepX rep (fun o => hrepB o)
     μ P.f zStar κ ?_
   intro γ occ hγ hγμ
-  let p : γ ⊕ α → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α :=
+  let p : γ ⊕ α → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier) ⊕ α :=
     Sum.elim (fun j => Sum.inl (occ j)) Sum.inr
   have hp : #(γ ⊕ α) ≤ κ' := by
     rw [mk_sum, lift_id, lift_id]

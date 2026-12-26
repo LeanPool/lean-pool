@@ -54,7 +54,7 @@ omit [Fintype ι] [DecidableEq ι] in
 /-- For `Dm < 2` there is no edge. -/
 theorem hl_edge_nil (hDm : Dm < 2) (Q : LiftOperatorData ι hs Dm) (v u : ι)
     (d : Finset.Icc 2 Dm) : Q.edge v u d = [] :=
-  absurd (Finset.mem_Icc.mp d.2) (by omega)
+  absurd (Finset.mem_Icc.mp d.property) (by omega)
 
 omit [DecidableEq ι] in
 /-- With no edge, the cell source of a positive grade of arrays vanishing at the positive grades
@@ -409,10 +409,10 @@ theorem fluxContR_production {α s q : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1 /
     hterm Mnat hMnat law hlaw seedK freshK hfresh seed n tS tf hseed m (by omega) hn hnM
     tA htA G G' hcascade hlevel hG hactual
   obtain ⟨_hc0I, _hcrI, hprod⟩ := Buffer.invariantAdmissible_molecular_parameters hkI
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcGr kI hprod v).le
-  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hi : 1 ≤ Gr.level := by rw [hlev]; omega
   have hj : j₀ ≤ Gr.level := by rw [hlev]; omega
   have hε : 0 < D.eps (Gr.level - 1) :=
@@ -463,10 +463,10 @@ theorem fluxContE_production {α s q : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1 /
   have hnat : G'.IsNatural Mnat := hactual.2.2.2.1
   have hgr := Providers.CascadeInvariants.grade_le_of_succ
     (Providers.CascadeInvariants.grade_le_of_cascade hseed.2.1 hcascade) hactual
-  have hmG v : 0 ≤ compReserve kI (v : CompIn G'.comps).1 :=
+  have hmG v : 0 ≤ compReserve kI (v : CompIn G'.comps).val :=
     Providers.CascadeInvariants.compReserve_nonneg_of_succ kI (H := H) hprod (hgr v)
-  have hm2G v : compReserve kI (v : CompIn G'.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2G v : compReserve kI (v : CompIn G'.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hi : 1 ≤ G'.level := by rw [hlev]; omega
   have hj : j₀ ≤ G'.level := by rw [hlev]; omega
   have hε : 0 < D.eps (G'.level - 1) :=

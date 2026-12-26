@@ -183,12 +183,12 @@ theorem exists_systemChain_union (hu : Lemma115Union D n L μ) (hM : M.UniformAt
   have hI : #I ≤ μ := by
     rw [mk_toType]
     exact hδμ
-  let o : I → Ordinal.{u} := fun i => (Ordinal.ToType.mk.symm i : Set.Iio δ).1
-  have ho_lt : ∀ i, o i < δ := fun i => (Ordinal.ToType.mk.symm i : Set.Iio δ).2
+  let o : I → Ordinal.{u} := fun i => (Ordinal.ToType.mk.symm i : Set.Iio δ).val
+  have ho_lt : ∀ i, o i < δ := fun i => (Ordinal.ToType.mk.symm i : Set.Iio δ).property
   have ho_mono : ∀ {i j : I}, i < j → o i < o j := fun {i j} h =>
     Subtype.coe_lt_coe.mpr (Ordinal.ToType.mk.symm.lt_iff_lt.mpr h)
   have ho_mk : ∀ β (hβ : β < δ), o (Ordinal.ToType.mk ⟨β, hβ⟩) = β := fun β hβ => by
-    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk ⟨β, hβ⟩) : Set.Iio δ).1 = β
+    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk ⟨β, hβ⟩) : Set.Iio δ).val = β
     rw [OrderIso.symm_apply_apply]
   let F : I → I → PointedSystemMap PM PM := fun i j =>
     if i = j then PointedSystemMap.refl PM else e (o j) (o i)
@@ -373,7 +373,7 @@ theorem exists_small_dead_systemMap (C : CommonProfile N T σ θ a μ)
       _ = Cardinal.lift.{u} #(Finset (Fin n)) * a := by
           rw [Cardinal.sum_const, Cardinal.lift_uzero]
       _ ≤ ℵ₀ * a :=
-          mul_le_mul' (Cardinal.lift_lt_aleph0.mpr (Cardinal.lt_aleph0_of_finite _)).le le_rfl
+          mul_le_mul' (Cardinal.lift_lt_aleph0.mpr (Cardinal.mk_lt_aleph0 _)).le le_rfl
       _ = a := Cardinal.aleph0_mul_eq hainf
   have hTup : #(ι → Σ t : Finset (Fin n), (A.vertex t).carrier) ≤ μ := by
     rw [← Cardinal.power_def]

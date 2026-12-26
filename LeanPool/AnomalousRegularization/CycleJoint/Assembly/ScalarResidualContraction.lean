@@ -295,7 +295,7 @@ theorem raw_error_clause (hB3 : PeriodizedRadialSumStatement.{v}) {ζ : ℝ → 
       ∑' p : (Fin 2 → Fin N) × (Fin 2 → ℤ), latticeCountWeight R⁻¹ n z (y' p.1) p.2 ≤ Cc)
     (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (Mj : (Fin 2 → Fin N) → (∀ i, TorusHk 0 (h i)) →ₗ[ℝ] (∀ i, PlaneHk Set.univ (max Mout (K i)) (h
       i)))
@@ -383,7 +383,7 @@ theorem raw_l2_clause (hB3 : PeriodizedRadialSumStatement.{v}) {ζ : ℝ → ℝ
       ∑' p : (Fin 2 → Fin N) × (Fin 2 → ℤ), latticeCountWeight R⁻¹ n z (y' p.1) p.2 ≤ Cc)
     (b : ℝ → Vec 2 → Vec 2)
     (A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (Mj : (Fin 2 → Fin N) → (∀ i, TorusHk 0 (h i)) →ₗ[ℝ] (∀ i, PlaneHk Set.univ (max Mout (K i)) (h
       i)))
@@ -521,10 +521,10 @@ structure PatchSum {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) (Mout D : ℕ) (C
     (π : ι → ℝ) (K : ι → ℕ) (ν tS tp ρs ρold R : ℝ)
     (y : ∀ N : ℕ, (Fin 2 → Fin N) → Vec 2) (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (edgeFree : Prop) where
   /-- Number of spatial mesh intervals per coordinate in the patch sum. -/
@@ -557,10 +557,10 @@ theorem nonempty_patchSum {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) {Mout D : 
     {π : ι → ℝ} {K : ι → ℕ} {ν tS tp ρs ρold R : ℝ} {y : ∀ N : ℕ, (Fin 2 → Fin N) → Vec 2}
     {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {edgeFree : Prop} (hR : 0 < R) (hR1 : R ≤ 1)
     (hB1G : PatchModelsGen hζ Mout D C c ε n π K ν tS tp ρs ρold R y b A A0 edgeFree) :
@@ -585,10 +585,10 @@ variable {ζ : ℝ → ℝ} {hζ : IsFastProfile ζ} {Mout D : ℕ} {C c ε E Pa
     {π : ι → ℝ} {K : ι → ℕ} {ν tS tp ρs ρold R : ℝ} {y : ∀ N : ℕ, (Fin 2 → Fin N) → Vec 2}
     {b : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {edgeFree : Prop}
 
@@ -653,10 +653,10 @@ theorem rawJoint_family_step (hB3 : PeriodizedRadialSumStatement.{v}) {ζ : ℝ 
     (hCc : 0 < Cc) (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι → ℕ) (hK : ∀ i, K i ≤ Kmax)
     (y : ∀ N : ℕ, (Fin 2 → Fin N) → Vec 2) (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (edgeFree : Prop) (hR : 0 < R) (hR1 : R ≤ 1) (hn : 2 ≤ n) (hc : 0 < c) (hρs : 0 < ρs)
     (hρ0 : 0 < ρold) (hL : 1 ≤ L)
@@ -1029,7 +1029,7 @@ theorem scalarDriftWindow_of_stream (φ : ℝ → Vec 2 → ℝ)
   obtain ⟨V, hV, hb⟩ := AVenhance.Infra.Classical.streamVel_global_derivative_bound φ hφ 0
   refine ⟨⟨V, hV, ?_, ?_, ?_, ?_, ?_⟩⟩
   · exact hs.smooth.continuous.measurable.comp
-      ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd)
+      ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
   · intro t _
     exact hs.smooth.comp (contDiff_const.prodMk contDiff_id)
   · intro t _ k x
@@ -1182,7 +1182,7 @@ theorem scalar_endpoint_mass_contraction (ν a b : ℝ) (hab : a ≤ b) (hν : 0
   classical
   let K : ι → ℕ := fun _ => 0
   let A : ∀ i i', (d : admissibleOrders K 0 i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i) :=
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i) :=
     fun _ _ _ _ _ => 0
   have hA : ∀ i i' d, coefficientSeminorm 1 (K i) a b (A i i' d) ≠ ⊤ :=
     fun _ _ d => isEmptyElim d

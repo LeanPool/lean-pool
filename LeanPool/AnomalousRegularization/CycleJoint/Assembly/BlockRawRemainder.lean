@@ -331,7 +331,7 @@ def BlockCellSolutions {ι : Type*} [Fintype ι] {h : ι → Type*}
     {X : Type*} [AddCommGroup X] [Module ℝ X] (D : ℕ) (K : ι → ℕ) (a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2) (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (V₀ : X →ₗ[ℝ] (∀ i, PlaneHk Set.univ (K i) (h i)))
     (uH : X → ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (wH : X → ∀ i, ℝ → PlaneHk Set.univ (K i + 1) (h i)) : Prop :=
@@ -346,7 +346,7 @@ def PhysicalSolutions {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)] {D : ℕ} {X : Type*} (K : ι → ℕ)
     (ν t₀ t₁ : ℝ) (vel : ℝ → Vec 2 → Vec 2)
     (Aphys : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (loc : X → ∀ i, PlaneHk Set.univ (K i) (h i))
     (uphys : X → ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (wphys : X → ∀ i, ℝ → PlaneHk Set.univ (K i + 1) (h i)) : Prop :=
@@ -501,7 +501,7 @@ def TwoBlockWordConclusion {ι : Type*} [Fintype ι] {h : ι → Type*}
     {X : Type*} [AddCommGroup X] [Module ℝ X] (K : ι → ℕ) (ν t₀ t₁ : ℝ)
     (vel : ℝ → Vec 2 → Vec 2)
     (Aphys : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (loc : X → ∀ i, PlaneHk Set.univ (K i) (h i)) (Jpre Jpost H : ℕ)
     (Gfpre Gfpost : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (Mpre Spre Mpost Spost : CycleLetter ι h D)
     (X₀pre X₀post : Vec 2) (δ a b dpost : ℝ) (vpre vpost : ℝ → Vec 2 → Vec 2)
@@ -716,7 +716,7 @@ theorem twoBlockWordGeometry_finish {ι : Type*} [Fintype ι] {h : ι → Type*}
     {X : Type*} [AddCommGroup X] [Module ℝ X] (K : ι → ℕ) (ν t₀ t₁ : ℝ)
     (vel : ℝ → Vec 2 → Vec 2)
     (Aphys : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (loc : X → ∀ i, PlaneHk Set.univ (K i) (h i)) (Jpre Jpost H : ℕ)
     (Gfpre Gfpost : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (Mpre Spre Mpost Spost : CycleLetter ι h D)
     (X₀pre X₀post : Vec 2) (δ a b dpost : ℝ) (hab : a ≤ b) (vpre vpost : ℝ → Vec 2 → Vec 2)
@@ -875,7 +875,7 @@ theorem coupled_following_windowCover {Y : Type*} (α q : ℝ) (Λ m : ℕ) (ζf
     (φ : ℝ → Vec 2 → ℝ) (hφ : IsAdmissibleStream φ) (l₀ : ℤ) (P : ℕ) (hP : 1 ≤ P) (ν : ℝ)
     (y₀ : Vec 2) (D : ℕ) (K : ι → ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (V : Y → ∀ i, PlaneHk Set.univ (K i) (h i)) (uH : Y → ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (wH : Y → ∀ i, ℝ → PlaneHk Set.univ (K i + 1) (h i))
     (hs : ∀ η, IsCoupledWeakSolutionPlane 1 a b
@@ -901,7 +901,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem blockCellSolutions_of {X : Type*} [AddCommGroup X] [Module ℝ X] (D : ℕ) (K : ι → ℕ)
     (a b : ℝ) (v : ℝ → Vec 2 → Vec 2) (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
     (V₀ : X →ₗ[ℝ] (∀ i, PlaneHk Set.univ (K i) (h i)))
     (uH : X → ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (wH : X → ∀ i, ℝ → PlaneHk Set.univ (K i + 1) (h i))
@@ -914,7 +914,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 /-- A cell solution from equal data. -/
 theorem coupled_datum_congr {ν a b : ℝ} {v : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι → ℕ}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i))}
     {f f' : ∀ i, PlaneHk Set.univ (K i) (h i)}
     {Fo : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
     {g u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i)} {w : ∀ i, ℝ → PlaneHk Set.univ (K i + 1) (h i)}

@@ -160,7 +160,7 @@ theorem norm_pow_corner_step_le {P : 𝔸} (hP : IsIdempotentElem P) (A : 𝔸) 
     calc (1 + z * p) ^ (k + 1) ≤ Real.exp (z * p) ^ (k + 1) := by
           gcongr
           linarith [Real.add_one_le_exp (z * p)]
-      _ = Real.exp ((k + 1 : ℕ) * (z * p)) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp ((k + 1 : ℕ) * (z * p)) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (n * ((n : ℝ)⁻¹ * (a * (a * Real.exp a + 1)) * p)) := by
           refine Real.exp_le_exp.mpr ?_
           have hk' : ((k + 1 : ℕ) : ℝ) ≤ n := by exact_mod_cast hk
@@ -282,7 +282,7 @@ theorem norm_zeno_sub_le (P A : 𝔸) (hP : IsIdempotentElem P) (hP1 : ‖P‖ �
       _ ≤ a ^ 2 / n ^ 2 * C + a ^ 2 / n ^ 2 * C := add_le_add (hrem A le_rfl) (hrem B hBa)
       _ = 2 * (a ^ 2 / n ^ 2 * C) := by ring
   have hCn : C ^ n = Real.exp a := by
-    rw [hC, ← Real.exp_nat_mul]
+    rw [hC, ← Real.exp_natCast_mul]
     congr 1
     field_simp
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn

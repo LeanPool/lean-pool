@@ -41,12 +41,12 @@ theorem finrank_sup_le {M : Type*} [AddCommGroup M] [Module ℂ M] (p q : Submod
   classical
   let f : (p × q) →ₗ[ℂ] (p ⊔ q : Submodule ℂ M) :=
     { toFun := fun x => ⟨(x.1 : M) + (x.2 : M),
-        Submodule.add_mem_sup x.1.2 x.2.2⟩
+        Submodule.add_mem_sup x.1.property x.2.property⟩
       map_add' := by intro x y; ext; simp; abel
       map_smul' := by intro c x; ext; simp [smul_add] }
   have hsurj : Function.Surjective f := by
     intro y
-    obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp y.2
+    obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp y.property
     exact ⟨(⟨a, ha⟩, ⟨b, hb⟩), Subtype.ext (by simpa [f] using hab)⟩
   have := LinearMap.finrank_le_finrank_of_surjective (f := f) hsurj
   simpa [Module.finrank_prod] using this

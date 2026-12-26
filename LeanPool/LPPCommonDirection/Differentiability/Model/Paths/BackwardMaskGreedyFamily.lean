@@ -86,7 +86,7 @@ theorem exists_backward_finite_mask_greedy_family
       simpa only [neg_neg] using hw
     · intro hz
       exact Finset.mem_image.mpr ⟨-z, hz, neg_neg z⟩
-  let bits := fun (a : R → Bool) (z : S) => a ⟨-z.1, (hS z.1).mp z.2⟩
+  let bits := fun (a : R → Bool) (z : S) => a ⟨-z.val, (hS z.val).mp z.property⟩
   let W := fun a : S → Bool => {z : Lattice | ∃ hz : z ∈ S, a ⟨z, hz⟩ = true}
   have hbad (a : R → Bool) (z : Lattice) : z ∈ W (bits a) ↔ -z ∈ V a := by
     constructor

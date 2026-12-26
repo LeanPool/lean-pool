@@ -90,7 +90,7 @@ omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem front_tag_literal (seed : X) (d : X → Bool) (k n : ℕ) (f : RegularPath X)
     (h : wholeMovie f ∈ observedStop d k n univ) :
-    frontLabel (taggedRead seed d k (wholeMovie f))=f.1 0 := by
+    frontLabel (taggedRead seed d k (wholeMovie f))=f.val 0 := by
   rw [tagged_at seed d k n _ h]
   rfl
 
@@ -102,21 +102,21 @@ theorem last_tag_literal (seed : X) (d : X → Bool) (k n : ℕ) (f : RegularPat
     lastLabel (taggedRead seed d k (wholeMovie f))=x↔
       f∈rerootEvent (toCentral d (2*k-1)) (departMark d x) := by
   let c := clockTime (wholeMovie f)
-  have jump : Jump f (f.1 (c n)) (f.1 (c (n+1))) (c (n+1)) :=
+  have jump : Jump f (f.val (c n)) (f.val (c (n+1))) (c (n+1)) :=
     first_is_jump (step_native_clock f hr n)
   have endEq := terminal_matches_rank d f hr a b root hk h
-  have hB : (opp d) (f.1 (c (n+1)))=true := by
+  have hB : (opp d) (f.val (c (n+1)))=true := by
     rw [←atState_native f hr (n+1)]
     simp [opp,((stop_iff_rank d k n (wholeMovie f)).mp h).2.2]
   rw [tagged_at seed d k n _ h]
   change ((readPrefix (n+1) (wholeMovie f)).1 (Fin.last n)).1=x↔_
   rw [prefix_coord,Fin.val_last,atState_native f hr n]
-  change f.1 (c n)=x↔timeShift (toCentral d (2*k-1) (0,f)) f∈departMark d x
+  change f.val (c n)=x↔timeShift (toCentral d (2*k-1) (0,f)) f∈departMark d x
   rw [←endEq]
   constructor
   · rintro rfl
     apply mem_iUnion.mpr
-    exact ⟨⟨f.1 (c (n+1)),hB⟩,(jump_shift (f:=f) (a:=c (n+1)) (t:=0)).mpr (by simpa using jump)⟩
+    exact ⟨⟨f.val (c (n+1)),hB⟩,(jump_shift (f:=f) (a:=c (n+1)) (t:=0)).mpr (by simpa using jump)⟩
   · intro j
     obtain ⟨e,je⟩:=mem_iUnion.mp j
     have h' : Jump (timeShift (c (n+1)) f) x (e:X) 0 := je
@@ -204,7 +204,7 @@ theorem held_front_marginal (seed : X) (d : X → Bool) (k : ℕ) (hk : 0 < k) (
   obtain ⟨ready,a,_,p0⟩:=good t tw ig
   obtain ⟨n,hit⟩:=physical_stopping_exists d (timeShift t f) a p0 ready k hk
   change frontLabel (taggedRead seed d k (wholeMovie
-    (timeShift t f)))=(x:X)↔(timeShift t f).1 0=(x:X)
+    (timeShift t f)))=(x:X)↔(timeShift t f).val 0=(x:X)
   rw [front_tag_literal seed d k n _ hit]
 
 include law in

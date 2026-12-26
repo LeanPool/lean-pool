@@ -78,7 +78,7 @@ theorem variableRankFlagProjection_cohomology_injective (R : Type) [CommRing R] 
   have hcomp : singularCohomologyPullback R (variableRankFlagProjection E h) k ≫
       singularCohomologyPullback R (rankFlagInclusion E h r) k =
     singularCohomologyPullback R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum E r, X)) k ≫
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum E r, X)) k ≫
         singularCohomologyPullback R (rankFlagProjection E h r) k := by
     simp only [singularCohomologyPullback, ← Functor.map_comp]
     rfl
@@ -94,10 +94,10 @@ theorem cohomology_eq_iff_rankFlag_pullbacks_eq (R : Type) [CommRing R] (k : ℕ
     (a b : singularCohomology R X k) :
     a = b ↔ ∀ r : ℕ,
       singularCohomologyPullback R
-          ((⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum E r, X)).comp
+          ((⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum E r, X)).comp
             (rankFlagProjection E h r)) k a =
         singularCohomologyPullback R
-          ((⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum E r, X)).comp
+          ((⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum E r, X)).comp
             (rankFlagProjection E h r)) k b := by
   /- Stage 1: equality is preserved by each displayed original pullback.
   Conversely, fixed-rank flag injectivity makes the restrictions of a and b
@@ -126,13 +126,13 @@ theorem cohomology_eq_iff_rankFlag_pullbacks_eq (R : Type) [CommRing R] (k : ℕ
     apply hflag
     have hr := hab r
     have hcomp : singularCohomologyPullback R
-        ((⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum E r, X)).comp
+        ((⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum E r, X)).comp
           (rankFlagProjection E h r)) k =
       singularCohomologyPullback R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum E r, X)) k ≫
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum E r, X)) k ≫
           singularCohomologyPullback R (rankFlagProjection E h r) k :=
       (singularCohomologyFunctor R k).map_comp
-        (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum E r, X))).op
+        (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum E r, X))).op
         (TopCat.ofHom (rankFlagProjection E h r)).op
     rw [hcomp] at hr
     exact hr

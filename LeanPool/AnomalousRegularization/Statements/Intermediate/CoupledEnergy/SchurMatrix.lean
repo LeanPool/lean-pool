@@ -27,11 +27,11 @@ def schurMatrix {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)
     [∀ i, InnerProductSpace ℝ (h i)] (ν ρ : ℝ) (π : ι → ℝ) (K : ι → ℕ) (D : ℕ)
     (t₀ t₁ : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (i i' : ι) : ℝ :=
   Real.sqrt (π i' / π i) * ∑ d : admissibleOrders K D i i',
-    ((coefficientSeminorm ρ (K i) t₀ t₁ (A i i' d)).toReal / (ν * ρ ^ (d.1 - 2))) *
-      (((K i + d.1 - 2).factorial : ℝ) / ((K i).factorial : ℝ))
+    ((coefficientSeminorm ρ (K i) t₀ t₁ (A i i' d)).toReal / (ν * ρ ^ (d.val - 2))) *
+      (((K i + d.val - 2).factorial : ℝ) / ((K i).factorial : ℝ))
 
 end AVRegularity

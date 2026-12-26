@@ -396,7 +396,7 @@ theorem logSumTerm_pos_zero {a : NNReal} (ha : a ≠ 0) :
     logSumTerm a 0 = ⊤ := by
   have ha' : (a : ENNReal) ≠ 0 := ENNReal.coe_ne_zero.mpr ha
   have hdiv : (a : ENNReal) / (0 : ENNReal) = ⊤ :=
-    ENNReal.div_eq_top.2 (Or.inl ⟨ha', rfl⟩)
+    ENNReal.div_eq_top_iff.2 (Or.inl ⟨ha', rfl⟩)
   rw [logSumTerm]
   simp only [ENNReal.coe_zero]
   rw [hdiv, ENNReal.log_top]

@@ -139,7 +139,7 @@ public theorem log_one_add_I_div_two :
       ((-(Real.log 2 / 2) : ℝ) : ℂ) + ((π / 4 : ℝ) : ℂ) * Complex.I := by
   have harg : Complex.arg ((1 - Complex.I) / 2) ≠ π := by
     rw [show (1 - Complex.I) / 2 = ((1 / 2 : ℝ) : ℂ) * (1 - Complex.I) by push_cast; ring,
-      Complex.arg_real_mul _ (by norm_num), Dilog.arg_one_sub_I]
+      Complex.arg_ofReal_mul _ (by norm_num), Dilog.arg_one_sub_I]
     linarith [pi_pos]
   have h : (1 + Complex.I) / 2 = conj ((1 - Complex.I) / 2) := by
     simp only [map_div₀, map_sub, map_one, Complex.conj_I, map_ofNat, sub_neg_eq_add]

@@ -43,7 +43,7 @@ def quotientFiltrationMap (ν : MaxAddDegree R M) (I : Ideal R)
     rw [(ν.quotient I hν).mem_filtrationLE_iff]
     rw [ν.quotient_apply I hν]
     exact (ν.quotientValue_mk_le I hν x).trans
-      ((ν.mem_filtrationLE_iff m x).mp x.2)⟩
+      ((ν.mem_filtrationLE_iff m x).mp x.property)⟩
   map_zero' := by ext; exact (Ideal.Quotient.mk I).map_zero
   map_add' x y := by ext; exact (Ideal.Quotient.mk I).map_add x y
 
@@ -105,7 +105,7 @@ theorem quotientComponentMap_surjective (ν : MaxAddDegree R M) (I : Ideal R)
           fun hlt ↦ hz (((ν.quotient I hν).componentMk_eq_zero_iff m z).mpr hlt)
         have hzdegree : (ν.quotient I hν) z = (m : WithBot M) :=
           le_antisymm
-            (((ν.quotient I hν).mem_filtrationLE_iff m z).mp z.2)
+            (((ν.quotient I hν).mem_filtrationLE_iff m z).mp z.property)
             (le_of_not_gt hznotlt)
         have hznonzero : (z : R ⧸ I) ≠ 0 := by
           intro hzero
@@ -156,7 +156,7 @@ theorem quotientComponentMap_eq_zero_iff (ν : MaxAddDegree R M) (I : Ideal R)
             (Ideal.Quotient.mk_eq_mk_iff_sub_mem (I := I) (x : R) y).mp hyx.symm
           have hile : ν ((x : R) - y) ≤ (m : WithBot M) :=
             (ν.map_sub_le_max (x : R) y).trans
-              (max_le ((ν.mem_filtrationLE_iff m x).mp x.2) hylt.le)
+              (max_le ((ν.mem_filtrationLE_iff m x).mp x.property) hylt.le)
           let i : ν.filtrationLE m :=
             ⟨(x : R) - y, (ν.mem_filtrationLE_iff m _).mpr hile⟩
           refine ⟨i, hi, ?_⟩

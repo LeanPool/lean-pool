@@ -76,7 +76,7 @@ theorem exists_localStableSet_map_eq_image {U : Set E} (hU : U ∈ 𝓝 0)
   have hon (ξ : A.stableSubspace) : S.proj ((ξ : E) + F.graph ξ) = ξ ∧
       (1 - S.proj) ((ξ : E) + F.graph ξ) = F.graph ((ξ : E) + F.graph ξ) := by
     have hP : S.proj ((ξ : E) + F.graph ξ) = ξ := by
-      rw [map_add, S.proj_apply_eq_self_iff.2 ξ.2, F.proj_graph, add_zero]
+      rw [map_add, S.proj_apply_eq_self_iff.2 ξ.property, F.proj_graph, add_zero]
     refine ⟨hP, ?_⟩
     rw [← F.graph_proj ((ξ : E) + F.graph ξ), hP, sub_apply, one_apply_eq_self, hP]
     abel

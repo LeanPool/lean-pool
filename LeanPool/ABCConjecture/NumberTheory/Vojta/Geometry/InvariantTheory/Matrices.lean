@@ -283,7 +283,7 @@ lemma atWeight_mul {w : Fin n → ℕ} {g : Gn n R}
   symm
   apply Fintype.sum_of_injective Subtype.val Subtype.val_injective
   · intro l hl
-    have h : w i ≠ w l := fun he => hl ⟨⟨l, he.symm.trans i.2⟩, rfl⟩
+    have h : w i ≠ w l := fun he => hl ⟨⟨l, he.symm.trans i.property⟩, rfl⟩
     rw [mem_levi.mp hg h, zero_mul]
   · intro
     rfl
@@ -307,7 +307,7 @@ lemma charOne_of_upper (w : Fin n → ℕ) {A : Mat n n R}
   have h' : (atWeight w A k).BlockTriangular id := fun _ _ hij => h hij
   rw [det_of_isUpperTriangular h', ← Finset.prod_pow,
     Finset.prod_subtype _ (p := fun i => w i = k) (by simp)]
-  exact Finset.prod_congr rfl fun i _ => congrArg (fun e : ℕ => (A i i) ^ e) i.2.symm
+  exact Finset.prod_congr rfl fun i _ => congrArg (fun e : ℕ => (A i i) ^ e) i.property.symm
 
 lemma charOne_one (w : Fin n → ℕ) : charOne w (1 : Mat n n R) = 1 := by
   simp [charOne_of_upper w blockTriangular_one]

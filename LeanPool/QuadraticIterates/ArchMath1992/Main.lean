@@ -167,7 +167,7 @@ theorem section1_b_iff_c (ha : ¬IsSquare (-a : ℚ)) (n : ℕ) :
         = Submodule.span (ZMod 2)
             (Set.range fun i : Fin n ↦ sqClass (bSeq a ((i : ℕ) + 1) : ℚ)) := by
     have hdvd {i : Fin n} {d : ℕ} (hd : d ∣ (i : ℕ) + 1) : 1 ≤ d ∧ d ≤ n :=
-      ⟨Nat.pos_of_dvd_of_pos hd (by lia), (Nat.le_of_dvd (by lia) hd).trans (by have := i.2; lia)⟩
+      ⟨Nat.pos_of_dvd_of_pos hd (by lia), (Nat.le_of_dvd (by lia) hd).trans (by have := i.isLt; lia)⟩
     apply le_antisymm
     · rw [Submodule.span_le, Set.range_subset_iff]
       intro i
@@ -216,7 +216,7 @@ theorem section1_squarefree (ha : ¬IsSquare (-a : ℚ)) (n : ℕ)
   obtain ⟨i0, hi0⟩ := hS
   by_cases hexists : ∃ j ∈ S, 1 ≤ (j : ℕ)
   · obtain ⟨j, hjS, hj1⟩ := hexists
-    exact h ((j : ℕ) + 1) (by lia) (by have := j.2; lia) (heach j hjS)
+    exact h ((j : ℕ) + 1) (by lia) (by have := j.isLt; lia) (heach j hjS)
   · push Not at hexists
     have hi0z : (i0 : ℕ) = 0 := by have := hexists i0 hi0; lia
     have hSeq : S = {i0} := Finset.eq_singleton_iff_nonempty_unique_mem.mpr

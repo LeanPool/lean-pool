@@ -54,7 +54,7 @@ theorem exists_momentKernel_two_weighted_l2_bound (B a T : ℝ) (ha : 0 ≤ a) :
         W ^ 2 * ∫⁻ y : Configuration 2, f y ^ 2 := by
     have h := freeKernel_weighted_l2_sq_le 2 ha hv hf
     have hcoef : ENNReal.ofReal (weightGrowth 2 a v) ^ 2 ≤ W ^ 2 :=
-      pow_le_pow_left' (ENNReal.ofReal_le_ofReal (weightGrowth_mono 2 a hvT)) 2
+      pow_le_pow_left (ENNReal.ofReal_le_ofReal (weightGrowth_mono 2 a hvT)) 2
     have h' := h.trans (mul_le_mul' hcoef le_rfl)
     simpa only [A, expConjugate_ofReal, ← mul_sub] using h'
   have hsum := kernelSum_l2_sq_le volume volume (measurable_expConjugate hA hA hFree)

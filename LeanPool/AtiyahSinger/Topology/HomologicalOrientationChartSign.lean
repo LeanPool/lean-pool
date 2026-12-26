@@ -156,7 +156,7 @@ theorem relativeSingularHomologyMap_chart_eq_sign_smul
     (f : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (U : Set M) (hU : IsOpen U) (hUe : U ⊆ e.source) (hUf : U ⊆ f.source) (x : U) :
     relativeSingularHomologyMap ℤ
-        (⟨fun y : U ↦ f y.val, f.continuousOn.comp_continuous continuous_subtype_val
+        (⟨fun y : U ↦ f y.val, f.continuousOn.comp_continuous continuous_subtypeVal
           (fun y ↦ hUf y.property)⟩ : C(U, EuclideanSpace ℝ (Fin n)))
         (A := ({x}ᶜ : Set U)) (B := ({f x.val}ᶜ : Set (EuclideanSpace ℝ (Fin n))))
         (fun y hy heq ↦ hy (Subtype.ext (f.injOn (hUf y.property) (hUf x.property) heq))) n =
@@ -165,20 +165,20 @@ theorem relativeSingularHomologyMap_chart_eq_sign_smul
         relativeSingularHomologyMap ℤ
           (⟨fun y : U ↦ f x.val + (e y.val - e x.val),
             continuous_const.add
-              ((e.continuousOn.comp_continuous continuous_subtype_val
+              ((e.continuousOn.comp_continuous continuous_subtypeVal
                 (fun y ↦ hUe y.property)).sub continuous_const)⟩ :
             C(U, EuclideanSpace ℝ (Fin n)))
           (A := ({x}ᶜ : Set U)) (B := ({f x.val}ᶜ : Set (EuclideanSpace ℝ (Fin n))))
           (fun y hy heq ↦ hy (Subtype.ext (e.injOn (hUe y.property) (hUe x.property)
             (sub_eq_zero.mp (add_left_cancel (heq.trans (add_zero _).symm)))))) n := by
   let V := EuclideanSpace ℝ (Fin n)
-  let j : C(U, M) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(U, M) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hj : Set.MapsTo j ({x}ᶜ : Set U) ({x.val}ᶜ : Set M) :=
     fun y hy heq ↦ hy (Subtype.ext heq)
   let P : C(U, V) := ⟨fun y ↦ f y.val, f.continuousOn.comp_continuous
-    continuous_subtype_val (fun y ↦ hUf y.property)⟩
+    continuous_subtypeVal (fun y ↦ hUf y.property)⟩
   let Q : C(U, V) := ⟨fun y ↦ e y.val, e.continuousOn.comp_continuous
-    continuous_subtype_val (fun y ↦ hUe y.property)⟩
+    continuous_subtypeVal (fun y ↦ hUe y.property)⟩
   have hP : Set.MapsTo P ({x}ᶜ : Set U) ({f x.val}ᶜ : Set V) :=
     fun y hy heq ↦ hy (Subtype.ext (f.injOn (hUf y.property) (hUf x.property) heq))
   have hQ : Set.MapsTo Q ({x}ᶜ : Set U) ({e x.val}ᶜ : Set V) :=

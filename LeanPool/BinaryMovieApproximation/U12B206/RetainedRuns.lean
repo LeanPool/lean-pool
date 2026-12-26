@@ -92,7 +92,7 @@ theorem actual_adjacent_run (f : Film) {t u : ℝ} {x e y z : Bool} (tu : t < u)
   · simpa only [changes,hu.1,hu.2] using ju.1
   · intro j lj ju' hh
     have jj : gridTime n (j-1)<gridTime n j := gridTime_strict n (by omega)
-    change f.1 (gridTime n (j-1))≠f.1 (gridTime n j) at hh
+    change f.val (gridTime n (j-1))≠f.val (gridTime n j) at hh
     obtain ⟨v,hv,jv⟩:=first_change_Ioc (f:=f) jj hh.symm
     have tv : t<v := (round_cell n t).2.1.trans_lt
       (((gridTime_strict n).monotone (show gridIndex n t≤j-1 by omega)).trans_lt hv.1)

@@ -781,16 +781,16 @@ theorem not_three_components (harc : ∀ A : Set Plane, IsArc A → IsConnected 
     rintro i j k l hne z ⟨hz1, hz2⟩
     have hRRne : ∀ c e d g : Fin 3, d ≠ g → f (t c d) ∈ f '' uIcc (t e g) (t 1 g) → False :=
       fun c e d g hdg hmem =>
-        absurd (hRRdisj c d e g hdg) (Set.nonempty_iff_ne_empty.1 ⟨f (t c d), hpR c d, hmem⟩)
+        absurd (hRRdisj c d e g hdg) (Set.ne_empty_iff_nonempty.1 ⟨f (t c d), hpR c d, hmem⟩)
     rcases eq_or_ne i k with rfl | hik
     · have hjl : j ≠ l := fun h => hne (by rw [h])
       rcases hz1 with hz1 | hz1 <;> rcases hz2 with hz2 | hz2
       · exact Or.inl (hTTmeet i j l hjl ⟨hz1, hz2⟩)
       · exact absurd ((hTR i j i l z hz1 hz2).2) (fun h => hRRne i i j l hjl h)
       · exact absurd ((hTR i l i j z hz2 hz1).2) (fun h => hRRne i i l j (Ne.symm hjl) h)
-      · exact absurd (hRRdisj i j i l hjl) (Set.nonempty_iff_ne_empty.1 ⟨z, hz1, hz2⟩)
+      · exact absurd (hRRdisj i j i l hjl) (Set.ne_empty_iff_nonempty.1 ⟨z, hz1, hz2⟩)
     · rcases hz1 with hz1 | hz1 <;> rcases hz2 with hz2 | hz2
-      · exact absurd (hTTdisj i j k l hik) (Set.nonempty_iff_ne_empty.1 ⟨z, hz1, hz2⟩)
+      · exact absurd (hTTdisj i j k l hik) (Set.ne_empty_iff_nonempty.1 ⟨z, hz1, hz2⟩)
       · obtain ⟨hzp, hmem⟩ := hTR i j k l z hz1 hz2
         rcases eq_or_ne j l with rfl | hjl
         · exact Or.inr (by rw [hzp]; exact hRRmeet i j k hik ⟨hpR i j, hmem⟩)
@@ -801,7 +801,7 @@ theorem not_three_components (harc : ∀ A : Set Plane, IsArc A → IsConnected 
         · exact absurd hmem (fun h => hRRne k i l j (Ne.symm hjl) h)
       · rcases eq_or_ne j l with rfl | hjl
         · exact Or.inr (hRRmeet i j k hik ⟨hz1, hz2⟩)
-        · exact absurd (hRRdisj i j k l hjl) (Set.nonempty_iff_ne_empty.1 ⟨z, hz1, hz2⟩)
+        · exact absurd (hRRdisj i j k l hjl) (Set.ne_empty_iff_nonempty.1 ⟨z, hz1, hz2⟩)
   exact
     { arc := harcP
       x_injective := by

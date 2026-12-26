@@ -54,8 +54,8 @@ theorem idealSet_normCount_eq_lattice (J : (Ideal (𝓞 K))⁰) (x : ℝ) :
         (a : mixedSpace K) ∈ fundamentalCone K ∧ mixedEmbedding.norm (a : mixedSpace K) ≤ x} := by
   apply Nat.card_congr
   exact
-    { toFun := fun a => ⟨⟨a.1.1, a.1.2.2⟩, a.1.2.1, a.2⟩
-      invFun := fun a => ⟨⟨a.1.1, a.2.1, a.1.2⟩, a.2.2⟩
+    { toFun := fun a => ⟨⟨a.val.val, a.val.property.2⟩, a.val.property.1, a.property⟩
+      invFun := fun a => ⟨⟨a.val.val, a.property.1, a.val.property⟩, a.property.2⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
 

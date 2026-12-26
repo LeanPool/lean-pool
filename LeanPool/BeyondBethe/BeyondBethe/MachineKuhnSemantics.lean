@@ -213,10 +213,10 @@ open Complexity
         [decide (col ∈ seen)] := by
   rw [machineKuhnSeenBit, machineKuhnCurrentColumn_encode,
     machineKuhnSeen_encode_call, finUnaryCode,
-    machineBoolVectorEntryAtUnary_encode (seenBoolList seen) col.1
+    machineBoolVectorEntryAtUnary_encode (seenBoolList seen) col.val
       (by simp)]
   congr 2
-  exact seenBoolList_getElem seen col.1 (by simp)
+  exact seenBoolList_getElem seen col.val (by simp)
 
 @[simp] theorem machineKuhnSupportBit_encode {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℚ) (fuel : ℕ) (col : Fin n)
@@ -239,7 +239,7 @@ open Complexity
         boolVectorCode (seenBoolList (insert col seen)) := by
   rw [machineKuhnSeenUpdated, machineKuhnCurrentColumn_encode,
     machineKuhnSeen_encode_call, finUnaryCode,
-    machineBoolVectorUpdateAtUnary_encode (seenBoolList seen) col.1 true
+    machineBoolVectorUpdateAtUnary_encode (seenBoolList seen) col.val true
       (by simp), ← seenBoolList_insert]
 
 @[simp] theorem machineKuhnMateValue_encode {n : ℕ}
@@ -251,9 +251,9 @@ open Complexity
         mateValueCode ((mate col).map Fin.val) := by
   rw [machineKuhnMateValue, machineKuhnCurrentColumn_encode,
     machineKuhnMate_encode_call, finUnaryCode,
-    machineMateVectorGetAtUnary_encode (columnMateList mate) col.1 (by simp)]
+    machineMateVectorGetAtUnary_encode (columnMateList mate) col.val (by simp)]
   congr 1
-  exact columnMateList_getElem mate col.1 (by simp)
+  exact columnMateList_getElem mate col.val (by simp)
 
 @[simp] theorem machineKuhnMateSetCurrent_encode {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℚ) (fuel : ℕ) (col : Fin n)
@@ -268,11 +268,11 @@ open Complexity
     machineKuhnMate_encode_call]
   simp only [finUnaryCode]
   change machineMateVectorUpdateAtUnary
-      (pair (List.replicate col.1 true)
-        (pair (mateValueCode (some row.1))
+      (pair (List.replicate col.val true)
+        (pair (mateValueCode (some row.val))
           (mateVectorCode (columnMateList mate)))) = _
-  rw [machineMateVectorUpdateAtUnary_encode (columnMateList mate) col.1
-    (some row.1) (by simp), columnMateList_update]
+  rw [machineMateVectorUpdateAtUnary_encode (columnMateList mate) col.val
+    (some row.val) (by simp), columnMateList_update]
   simp
 
 @[simp] theorem machineKuhnMateClearCurrent_encode {n : ℕ}
@@ -286,9 +286,9 @@ open Complexity
     machineKuhnMate_encode_call]
   simp only [finUnaryCode]
   change machineMateVectorUpdateAtUnary
-      (pair (List.replicate col.1 true)
+      (pair (List.replicate col.val true)
         (pair (mateValueCode none) (mateVectorCode (columnMateList mate)))) = _
-  rw [machineMateVectorUpdateAtUnary_encode (columnMateList mate) col.1 none
+  rw [machineMateVectorUpdateAtUnary_encode (columnMateList mate) col.val none
     (by simp), columnMateList_update]
   simp
 

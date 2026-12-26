@@ -184,7 +184,8 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     rw [hfr n]
     refine G.adm_mono ↥(∅ ∪ V n) ↥(V n) (hVadm n ∅ (by
       rw [← hJ]; simpa using pos_iff_ne_zero.mpr (Cardinal.mk_ne_zero J))) ?_ ?_
-    · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.1, by simpa using x.2⟩) (fun _ _ h => h)
+    · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.val, by simpa using x.property⟩)
+        (fun _ _ h => h)
     · simp
   have : Fact (Adm Jplus) := ⟨G.adm_mono J Jplus Fact.out Tw.emb (hJplus.trans hJ.symm)⟩
   exact General.general_615_tower_exhaust hW.core C (hTC hμ) (hTg μ hμ).1 hlab
@@ -234,7 +235,7 @@ theorem retWell_strips {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (i : lvlOrder �
     · exact Or.inl ⟨⟨_, h⟩, rfl⟩
   · apply Set.disjoint_left.mpr
     rintro _ ⟨x, rfl⟩ ⟨z, _, hz⟩
-    exact x.2 (congrArg blockOf hz).symm
+    exact x.property (congrArg blockOf hz).symm
 
 theorem ret_padded (J : Type u) [LinearOrder J] [WellFoundedLT J] : IsPadded J :=
   ⟨⟨Set.univ, mk_univ, subtype_wf_of_isWF (Set.isWF_univ_iff.2 wellFounded_lt)⟩⟩
@@ -463,10 +464,10 @@ theorem general_lemma_6_17_at {K : AbstractElementaryClass.{u}} {S : SystemShape
     let F := {k : κ // (r (e k)).onVertex (Y b).1 (incl.onVertex (Y b).1 (Y b).2) ≠ (Y b).2}
     have := halmost (Y b)
     have : Finite F := Finite.of_injective
-      (fun k : F => (⟨e k.1, k.2⟩ : {j : ι // (r j).onVertex (Y b).1
+      (fun k : F => (⟨e k.val, k.property⟩ : {j : ι // (r j).onVertex (Y b).1
         (incl.onVertex (Y b).1 (Y b).2) ≠ (Y b).2}))
       (fun _ _ h => Subtype.ext (e.injective (congrArg Subtype.val h)))
-    exact (lt_aleph0_of_finite F).le
+    exact (mk_lt_aleph0 F).le
   obtain ⟨k, hk, hk1⟩ := infra_78_exists_outside_two (bad Z) (bad (toA.mapOcc ∘ Z1))
     hχ0 (hbad _) (hbad _) (hκ ▸ Order.lt_succ χ)
   have fix {Y : β → Occurrence K S (W.asSystem _ A)} (hy : k ∉ bad Y) (b : β) :
@@ -910,7 +911,7 @@ theorem general_theorem_7_9 {W : WorkingScheme K oneVertexShape} (hW : IsWorking
   all_goals
     intro Y f hf b hAll hpg ν hν N g hg b' _hμν hN
     have hidx : #p.idx < μ := by
-      first | assumption | exact (lt_aleph0_of_finite p.idx).trans (P.aleph0_lt h78.1)
+      first | assumption | exact (mk_lt_aleph0 p.idx).trans (P.aleph0_lt h78.1)
     obtain ⟨h, hh, hcomp, hb⟩ := infra_79_primeness_mixed_bounded P h78.1 X p
       (max #p.idx ℵ₀) (le_max_right ..) (max_lt hidx (P.aleph0_lt h78.1)) (le_max_left ..)
       Y f hf b hAll hpg ν hν N g hg b' hN

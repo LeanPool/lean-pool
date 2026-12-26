@@ -75,10 +75,10 @@ theorem exists_frameSphere_tubular_diffeomorph
     toEquiv := Equiv.refl W
     contMDiff_toFun := by
       apply (ContMDiff.subtypeVal_comp_iff W _).mp
-      exact b.contMDiff.comp contMDiff_subtype_val
+      exact b.contMDiff.comp contMDiff_subtypeVal
     contMDiff_invFun := by
       apply (ContMDiff.subtypeVal_comp_iff W _).mp
-      exact b.symm.contMDiff.comp contMDiff_subtype_val }
+      exact b.symm.contMDiff.comp contMDiff_subtypeVal }
   -- Composition uses the same whole-bundle point, before and after both open inclusions.
   refine ⟨d.symm.trans (a.trans c), ?_⟩
   intro v

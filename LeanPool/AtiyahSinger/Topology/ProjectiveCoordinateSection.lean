@@ -48,7 +48,7 @@ theorem continuous_projectedSection (w : V) :
     Continuous (fun P ↦ (⟨P, projectedSection V w P⟩ :
       TotalSpace Unit (TautologicalLine V))) := by
   apply continuous_induced_rng.mpr
-  exact continuous_id.prodMk (continuous_subtype_val.clm_apply continuous_const)
+  exact continuous_id.prodMk (continuous_subtypeVal.clm_apply continuous_const)
 
 /-- The specified affine frame sends a scalar to that scalar times the original vector e + v. -/
 def tautologicalChartTotalMap (e : V) (he : ‖e‖ = 1) :
@@ -72,7 +72,7 @@ def tautologicalChartTotalMap (e : V) (he : ‖e‖ = 1) :
   · apply continuous_induced_rng.mpr
     exact ((chartEmbedding e he).continuous.comp continuous_fst).prodMk
       ((continuous_uliftDown.comp continuous_snd).smul
-        (continuous_const.add (continuous_subtype_val.comp continuous_fst)))
+        (continuous_const.add (continuous_subtypeVal.comp continuous_fst)))
 
 /-- The affine frame retains exactly the nonzero scalar locus. -/
 theorem tautologicalChartTotalMap_nonzero_iff (e : V) (he : ‖e‖ = 1)

@@ -59,7 +59,8 @@ theorem infra_12_3_vertex_card (K : AbstractElementaryClass.{u}) [CategoricalUnb
     exact ⟨∅, hL0, Finset.empty_subset t, z, hz, rfl⟩
   have hle : #B ≤ μ := by
     let ι := {s : Finset (Fin n) // s ∈ L ∧ s ⊆ t}
-    let g : (Σ p : ι, Y.piece p.1 p.2.1) → (Y.vertex t).carrier := fun x => Y.le x.1.2.2 x.2.1
+    let g : (Σ p : ι, Y.piece p.val p.property.1) → (Y.vertex t).carrier :=
+      fun x => Y.le x.1.property.2 x.2.val
     have hBg : B ⊆ Set.range g := by
       rintro _ ⟨s, hs, hst, z, hz, rfl⟩
       exact ⟨⟨⟨s, hs, hst⟩, ⟨z, hz⟩⟩, rfl⟩

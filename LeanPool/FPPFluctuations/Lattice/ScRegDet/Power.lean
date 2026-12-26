@@ -87,7 +87,7 @@ theorem secondDiff_le_rpow_of_scaleR_ge_rpow (μ : PtNorm 1) {β c : ℝ} (hβ :
     ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ u : ℝ, 0 < u → u ≤ 1 →
       secondDiff μ t u ≤ C * u ^ ((1 - β) / (1 - 2 * β)) := by
   obtain ⟨a, s₀, ha, hs₀, hscale⟩ := scaleR_ge_rpow_of_nat μ hβ hc n₀ hR
-  let L : ℝ := max 1 (μ.1 (pt2 0 1))
+  let L : ℝ := max 1 (μ.val (pt2 0 1))
   have hL : 0 < L := zero_lt_one.trans_le (le_max_left _ _)
   let u₁ : ℝ := 1 / (L ^ 2 * s₀)
   have hu₁ : 0 < u₁ := div_pos zero_lt_one (mul_pos (sq_pos_of_pos hL) (zero_lt_one.trans_le hs₀))
@@ -103,7 +103,7 @@ theorem secondDiff_le_rpow_of_scaleR_ge_rpow (μ : PtNorm 1) {β c : ℝ} (hβ :
   have hpow : 0 ≤ u ^ e := Real.rpow_nonneg hu.le _
   have hLip : secondDiff μ t u ≤ L * u := by
     simpa only [abs_of_pos hu] using (secondDiff_le_mul_abs μ t u).trans
-      (mul_le_mul_of_nonneg_right (le_max_right 1 (μ.1 (pt2 0 1))) (abs_nonneg u))
+      (mul_le_mul_of_nonneg_right (le_max_right 1 (μ.val (pt2 0 1))) (abs_nonneg u))
   rcases (secondDiff_nonneg μ t u).eq_or_lt with hz | hd
   · rw [← hz]
     exact mul_nonneg (hA.le.trans (le_max_left _ _)) hpow

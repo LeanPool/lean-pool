@@ -625,7 +625,7 @@ theorem W_zero (c ϖ : ℝ) {θ : Vec 2} (hθ : 81 < vecDot θ θ) : gaussianBum
 
 theorem W_cube (c ϖ : ℝ) {θ : Vec 2} (hθ : θ ∈ freqCube) :
     gaussianBumpWeight c ϖ θ = Real.exp (-c * (vecDot θ θ / ϖ ^ 2)) ^ 2 := by
-  rw [gaussianBumpWeight, Rho_one hθ, mul_one, ← Real.exp_nat_mul]
+  rw [gaussianBumpWeight, Rho_one hθ, mul_one, ← Real.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -844,8 +844,7 @@ theorem trans_dual (π : ι → ℝ) (hπ : ∀ x, 0 < π x) {c : ℝ} (hc : 0 <
     refine (setLIntegral_congr_fun measurableSet_freqCube (fun θ hθ => ?_)).trans_le
       (setLIntegral_le_lintegral _ _)
     rw [hWd, W_cube c ϖ hθ, mul_pow, ENNReal.ofReal_pow (Real.exp_pos _).le]
-  have hJfin : J < ⊤ :=
-    weightedPhasePairIntegral_lt_top cc (fun _ => ENNReal.ofReal_lt_top) H hH
+  have hJfin : J < ⊤ := weightedPhasePairIntegral_lt_top cc (fun _ => ENNReal.ofReal_lt_top) H hH
       (hWc.integrable_of_hasCompactSupport (W_hasCompactSupport c ϖ))
   -- the amplitudes and the test
   set A : ∀ x, Vec 2 → h x := fun x θ => W θ • phaseTransform Real.cos (H x) θ with hAd
@@ -991,8 +990,7 @@ theorem trans_dual (π : ι → ℝ) (hπ : ∀ x, 0 < π x) {c : ℝ} (hc : 0 <
   -- conclusion
   by_cases hJ0 : J = 0
   · exact hb.trans (by rw [hJ0]; exact zero_le)
-  have hJh : J ^ (1 / 2 : ℝ) ≠ 0 :=
-    (ENNReal.rpow_pos (pos_iff_ne_zero.2 hJ0) hJfin.ne).ne'
+  have hJh : J ^ (1 / 2 : ℝ) ≠ 0 := (ENNReal.rpow_pos (pos_iff_ne_zero.2 hJ0) hJfin.ne).ne'
   have hJh' : J ^ (1 / 2 : ℝ) ≠ ⊤ := ENNReal.rpow_ne_top_of_nonneg (by norm_num) hJfin.ne
   obtain ⟨T, hTd⟩ : ∃ T : ℝ, T = (TC + 1) * (J ^ (1 / 2 : ℝ)).toReal := ⟨_, rfl⟩
   have hTC1 : (0 : ℝ) ≤ TC + 1 := by linarith

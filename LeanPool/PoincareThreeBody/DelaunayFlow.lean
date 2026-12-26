@@ -495,25 +495,25 @@ lemma liftedDelaunayPhasePoint_collisionFree_mass_zero
 
 /-- Positive first actions whose Kepler ellipses stay strictly inside the unit primary orbit. -/
 abbrev InteriorPositiveAction (eccentricity : ℝ) :=
-  {action : PositiveAction // action.1 ^ 2 * (1 + eccentricity) < 1}
+  {action : PositiveAction // action.val ^ 2 * (1 + eccentricity) < 1}
 
 /-- The interior actions with irrational Kepler frequency. -/
 def irrationalFrequencyInteriorPositiveActions (eccentricity : ℝ) :
     Set (InteriorPositiveAction eccentricity) :=
-  {action | Irrational (1 / action.1.1 ^ 3)}
+  {action | Irrational (1 / action.val.val ^ 3)}
 
 /-- Irrational Kepler tori are dense among the ellipses staying inside the primary orbit. -/
 theorem irrationalFrequencyInteriorPositiveActions_dense
     (eccentricity : ℝ) :
     Dense (irrationalFrequencyInteriorPositiveActions eccentricity) := by
   refine (Subtype.dense_iff
-    (s := {candidate : PositiveAction | candidate.1 ^ 2 * (1 + eccentricity) < 1})
+    (s := {candidate : PositiveAction | candidate.val ^ 2 * (1 + eccentricity) < 1})
     (t := irrationalFrequencyInteriorPositiveActions eccentricity)).mpr ?_
   intro action haction
   have hopen : IsOpen
       {candidate : PositiveAction |
-        candidate.1 ^ 2 * (1 + eccentricity) < 1} := by
-    exact isOpen_lt ((continuous_subtype_val.pow 2).mul continuous_const)
+        candidate.val ^ 2 * (1 + eccentricity) < 1} := by
+    exact isOpen_lt ((continuous_subtypeVal.pow 2).mul continuous_const)
       continuous_const
   have hclosure :=
     irrationalFrequencyPositiveActions_dense.open_subset_closure_inter hopen haction
@@ -521,12 +521,12 @@ theorem irrationalFrequencyInteriorPositiveActions_dense
       ((↑) : InteriorPositiveAction eccentricity → PositiveAction) ''
           irrationalFrequencyInteriorPositiveActions eccentricity =
         {candidate : PositiveAction |
-            candidate.1 ^ 2 * (1 + eccentricity) < 1} ∩
+            candidate.val ^ 2 * (1 + eccentricity) < 1} ∩
           irrationalFrequencyPositiveActions := by
     ext candidate
     constructor
     · rintro ⟨interiorAction, hirrational, rfl⟩
-      exact ⟨interiorAction.2, hirrational⟩
+      exact ⟨interiorAction.property, hirrational⟩
     · rintro ⟨hinterior, hirrational⟩
       exact ⟨⟨candidate, hinterior⟩, hirrational, rfl⟩
   have hclosures := congrArg closure himage
@@ -652,22 +652,22 @@ theorem IsFirstIntegralFamily.mass_zero_liftedDelaunayPhasePoint_eq
         firstAction eccentricity secondAngles.1 secondAngles.2) := by
   let left : InteriorPositiveAction eccentricity → ℝ := fun action ↦
     F 0 (liftedDelaunayPhasePoint
-      action.1.1 eccentricity firstAngles.1 firstAngles.2)
+      action.val.val eccentricity firstAngles.1 firstAngles.2)
   let right : InteriorPositiveAction eccentricity → ℝ := fun action ↦
     F 0 (liftedDelaunayPhasePoint
-      action.1.1 eccentricity secondAngles.1 secondAngles.2)
+      action.val.val eccentricity secondAngles.1 secondAngles.2)
   have hcontinuous : ∀ angles : ℝ × ℝ, Continuous
       (fun action : InteriorPositiveAction eccentricity ↦
         F 0 (liftedDelaunayPhasePoint
-          action.1.1 eccentricity angles.1 angles.2)) := by
+          action.val.val eccentricity angles.1 angles.2)) := by
     intro angles
     rw [continuous_iff_continuousAt]
     intro action
     let state := liftedDelaunayPhasePoint
-      action.1.1 eccentricity angles.1 angles.2
+      action.val.val eccentricity angles.1 angles.2
     have hcollision : (0, state) ∈ collisionFree :=
-      liftedDelaunayPhasePoint_collisionFree_mass_zero action.1.2.ne'
-        heccentricity heccentricityOne action.2
+      liftedDelaunayPhasePoint_collisionFree_mass_zero action.val.property.ne'
+        heccentricity heccentricityOne action.property
     have hdomain : (0, state) ∈ parameterDomain δ :=
       ⟨by simpa using hδ, hcollision⟩
     have hcandidate : ContinuousAt (F 0) state := by
@@ -677,14 +677,14 @@ theorem IsFirstIntegralFamily.mass_zero_liftedDelaunayPhasePoint_eq
         analyticAt_const.prod analyticAt_id
       exact (hjoint.comp hembedding).continuousAt
     have haction : ContinuousAt
-        (fun candidate : InteriorPositiveAction eccentricity ↦ candidate.1.1)
+        (fun candidate : InteriorPositiveAction eccentricity ↦ candidate.val.val)
         action := by
       fun_prop
     have hchart : ContinuousAt
         (fun candidate : InteriorPositiveAction eccentricity ↦
           liftedDelaunayPhasePoint
-            candidate.1.1 eccentricity angles.1 angles.2) action :=
-      (continuousAt_liftedDelaunayPhasePoint_firstAction action.1.2.ne').comp_of_eq haction rfl
+            candidate.val.val eccentricity angles.1 angles.2) action :=
+      (continuousAt_liftedDelaunayPhasePoint_firstAction action.val.property.ne').comp_of_eq haction rfl
     exact hcandidate.comp hchart
   have hleft : Continuous left := hcontinuous firstAngles
   have hright : Continuous right := hcontinuous secondAngles
@@ -693,8 +693,8 @@ theorem IsFirstIntegralFamily.mass_zero_liftedDelaunayPhasePoint_eq
       (irrationalFrequencyInteriorPositiveActions_dense eccentricity) hright
     intro action hirrational
     exact IsFirstIntegralFamily.mass_zero_liftedDelaunayPhasePoint_eq_of_irrational
-      hδ hanalytic hfirstIntegral action.1.2.ne' heccentricity
-      heccentricityOne action.2 hirrational firstAngles secondAngles
+      hδ hanalytic hfirstIntegral action.val.property.ne' heccentricity
+      heccentricityOne action.property hirrational firstAngles secondAngles
   let action : InteriorPositiveAction eccentricity :=
     ⟨⟨firstAction, hfirstAction⟩, hapoapsis⟩
   simpa [left, right, action] using congrFun heq action

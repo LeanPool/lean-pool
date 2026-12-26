@@ -105,7 +105,7 @@ theorem reduced_interval_nonseparable (c d : L.Reduced) (hcd : c < d) :
   have hs : IsSeparable (Ioo c d : Set L.Reduced) := IsSeparable.of_subtype _
   have him : IsSeparable (Ioo c.val d.val : Set L.Carrier) := by
     rw [← image_subtype_val_Ioo c d]
-    exact hs.image continuous_subtype_val
+    exact hs.image continuous_subtypeVal
   apply L.interval_nonseparable c.val d.val hcd
     (fun x hx ↦ ⟨c.property.1.trans hx.1, hx.2.trans d.property.2⟩)
   exact separableSpace_of_isOpen_isSeparable isOpen_Ioo him

@@ -39,14 +39,14 @@ private theorem hgeneral :
       exact
         ∀ (C₀ : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (¬((∃ (g : BandPackingSymmetry)
             (P : FordFareyParameter), BandPackingSymmetryCircleAction g (FordCircleCoordinate P.p
-            P.q) = C₀.1.1) ∨ ∃ (g : BandPackingSymmetry) (K : DiamondParameter),
+            P.q) = C₀.val.val) ∨ ∃ (g : BandPackingSymmetry) (K : DiamondParameter),
             BandPackingSymmetryCircleAction g (DiamondRecursiveQuadruple K (0 : Fin (4 : ℕ))) =
-            C₀.1.1)) → ((q (0 : Fin (4 : ℕ)) = C₀.1.1) → ( ∀ (r : Fin (3 : ℕ)), ∀ (g :
+            C₀.val.val)) → ((q (0 : Fin (4 : ℕ)) = C₀.val.val) → ( ∀ (r : Fin (3 : ℕ)), ∀ (g :
                 BandPackingSymmetry), (
         let q' := BandPackingSymmetryQuadrupleAction g ![q (0 : Fin (4 : ℕ)), q r.succ, q (r + (1
             : Fin (3 : ℕ))).succ, q (r + (2 : Fin (3 : ℕ))).succ]; Xor (∃ (P :
             FordFareyParameter), (1 : ℕ) < P.q ∧ q' = FordRecursiveQuadruple P) (Xor (∃ (K :
-            DiamondParameter), (1 : ℕ) < K.1 ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
+            DiamondParameter), (1 : ℕ) < K.val ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
             (BandOrderedGeneralConfiguration q')))) → (
         let qrot : Fin 4 → CircleCoordinates :=
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
@@ -66,12 +66,12 @@ private theorem hgeneral :
     calc
       BandPackingSymmetryCircleAction ginv (FordCircleCoordinate P.p P.q) =
           BandPackingSymmetryCircleAction ginv
-            (BandPackingSymmetryCircleAction g C₀.1.1) := by
+            (BandPackingSymmetryCircleAction g C₀.val.val) := by
               have h0 := congrFun heq 0
               simpa [BandPackingSymmetryQuadrupleAction,
                 FordRecursiveQuadruple, hq₀] using congrArg
                   (BandPackingSymmetryCircleAction ginv) h0.symm
-      _ = C₀.1.1 := hinv _
+      _ = C₀.val.val := hinv _
   · rcases hrest.1 with hdiamond | hgeneral
     · exfalso
       rcases hdiamond.1 with ⟨K, _, heq⟩
@@ -84,11 +84,11 @@ private theorem hgeneral :
         BandPackingSymmetryCircleAction ginv
             (DiamondRecursiveQuadruple K 0) =
             BandPackingSymmetryCircleAction ginv
-              (BandPackingSymmetryCircleAction g C₀.1.1) := by
+              (BandPackingSymmetryCircleAction g C₀.val.val) := by
                 have h0 := congrFun heq 0
                 simpa [BandPackingSymmetryQuadrupleAction, hq₀] using congrArg
                   (BandPackingSymmetryCircleAction ginv) h0.symm
-        _ = C₀.1.1 := hinv _
+        _ = C₀.val.val := hinv _
     · exact hgeneral.1
 
 private theorem hO₀rot :
@@ -96,10 +96,10 @@ private theorem hO₀rot :
       classical
       exact
         ∀ (C₀ : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), ∀ (T₀ : ProtoTile), ∀ (h₀ :
-            PartialOdometer), (TileOdometer C₀.1.1 T₀ h₀) → (∀ (r : Fin (3 : ℕ)),
+            PartialOdometer), (TileOdometer C₀.val.val T₀ h₀) → (∀ (r : Fin (3 : ℕ)),
         let qrot : Fin 4 → CircleCoordinates :=
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
-        (qrot 0 = C₀.1.1) → (TileOdometer (qrot 0) T₀ h₀)) ) := by
+        (qrot 0 = C₀.val.val) → (TileOdometer (qrot 0) T₀ h₀)) ) := by
   classical
   intro C₀ q T₀ h₀ hO₀ r qrot hqrot₀
   rw [hqrot₀]
@@ -110,7 +110,8 @@ private theorem hOᵢrot :
       classical
       exact
         ∀ (Cᵢ : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), ∀ (i : Fin 3), ∀ (Tᵢ :
-            ProtoTile), ∀ (hᵢ : PartialOdometer), (q i.succ = Cᵢ.1.1) → ((TileOdometer Cᵢ.1.1 Tᵢ
+            ProtoTile), ∀ (hᵢ : PartialOdometer), (q i.succ = Cᵢ.val.val)
+              → ((TileOdometer Cᵢ.val.val Tᵢ
             hᵢ) → (∀ (r : Fin (3 : ℕ)),
         let qrot : Fin 4 → CircleCoordinates :=
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
@@ -181,7 +182,7 @@ private theorem hqbarᵢ :
       classical
       exact
         ∀ (Cᵢ : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), ∀ (i : Fin 3), (q i.succ =
-            Cᵢ.1.1) → (∀ (r : Fin (3 : ℕ)), ∀ (g : BandPackingSymmetry),
+            Cᵢ.val.val) → (∀ (r : Fin (3 : ℕ)), ∀ (g : BandPackingSymmetry),
         let qrot : Fin 4 → CircleCoordinates :=
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
         let irot : Fin 3 := i - r
@@ -189,7 +190,7 @@ private theorem hqbarᵢ :
         let qbar := BandPackingSymmetryQuadrupleAction g qrot
         let reverse := BandPackingSymmetryReversesOrientation g
         let ibar : Fin 3 := if reverse then -irot else irot
-        qbar ibar.succ = BandPackingSymmetryCircleAction g Cᵢ.1.1)) ) := by
+        qbar ibar.succ = BandPackingSymmetryCircleAction g Cᵢ.val.val)) ) := by
   classical
   intro Cᵢ q i hqᵢ r g qrot irot hrotParent qbar reverse ibar
   have hact := congrArg (BandPackingSymmetryCircleAction g)
@@ -610,14 +611,14 @@ end SubtileNormalizationGeometry
 
 namespace SubtileNormalizationConclusion
 
-private theorem subtileNormalizationCertificate :
+private abbrev SubtileNormalizationInputs : Prop :=
     (by
       classical
       exact
         ∀ (C₀ : BandCircle), ∀ (Cᵢ : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), ∀ (i : Fin
             3), ∀ (T₀ : ProtoTile), ∀ (Tᵢ : ProtoTile), ∀ (h₀ : PartialOdometer), ∀ (hᵢ :
             PartialOdometer), ∀ (x : GaussianInt), (ProperBandQuadruple q) → ((q (0 : Fin (4 :
-            ℕ)) = C₀.1.1) → ((q i.succ = Cᵢ.1.1) → (∀ (r : Fin (3 : ℕ)), ∀ (g :
+            ℕ)) = C₀.val.val) → ((q i.succ = Cᵢ.val.val) → (∀ (r : Fin (3 : ℕ)), ∀ (g :
             BandPackingSymmetry),
         let qrot : Fin 4 → CircleCoordinates :=
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
@@ -662,7 +663,7 @@ private theorem subtileNormalizationCertificate :
         let h₀bar := BandPackingSymmetryPartialOdometerAction g h₀
         let hᵢbar := BandPackingSymmetryPartialOdometerAction g hᵢ
         let xbar := BandPackingSymmetryVectorAction g x
-        (qbar ibar.succ = BandPackingSymmetryCircleAction g Cᵢ.1.1) → (∀ (hqbar₀Pos : 0 < (qbar
+        (qbar ibar.succ = BandPackingSymmetryCircleAction g Cᵢ.val.val) → (∀ (hqbar₀Pos : 0 < (qbar
             0).1), ∀ (hqbarᵢPos : 0 < (qbar ibar.succ).1),
         let C₀bar : BandCircle :=
           ⟨⟨qbar 0, ⟨Or.inl hqbar₀Pos, ⟨qbar, hqbar.1, ⟨0, rfl⟩⟩⟩⟩, hqbar₀Pos⟩
@@ -717,7 +718,9 @@ private theorem subtileNormalizationCertificate :
             (SubtileOccurrenceInterpretation layout.P layout.u layout.v (pieceIndex j e))) →
             ((QuarterTurnSymmetric T₀bar) → (Nonempty
             (BandOrderedGeneralSubtileNormalizationCertificate C₀ Cᵢ q i T₀ Tᵢ h₀ hᵢ
-            x))))))))))))))))))))))))))))) ) := by
+            x))))))))))))))))))))))))))))) )
+
+private theorem subtileNormalizationCertificate : SubtileNormalizationInputs := by
   classical
   intro C₀ Cᵢ q i T₀ Tᵢ h₀ hᵢ x hq hq₀ hqᵢ r g qrot irot qbar hqbar cfg p₀bar pᵢbar sbar hO₀bar
       hOᵢbar hp₀bar hpᵢbar hcentroidBar hslopexBar hslopeyBar reverse ibar T₀bar Tᵢbar h₀bar
@@ -862,12 +865,12 @@ theorem BandOrderedGeneralSubtileNormalizationCertificateExists
     (horbit :
       ¬ ((∃ (g : BandPackingSymmetry) (P : FordFareyParameter),
               BandPackingSymmetryCircleAction g
-                (FordCircleCoordinate P.p P.q) = C₀.1.1) ∨
+                (FordCircleCoordinate P.p P.q) = C₀.val.val) ∨
             (∃ (g : BandPackingSymmetry) (K : DiamondParameter),
               BandPackingSymmetryCircleAction g
-                (DiamondRecursiveQuadruple K 0) = C₀.1.1)))
-    (hq : ProperBandQuadruple q) (hq₀ : q 0 = C₀.1.1)
-    (hqᵢ : q i.succ = Cᵢ.1.1)
+                (DiamondRecursiveQuadruple K 0) = C₀.val.val)))
+    (hq : ProperBandQuadruple q) (hq₀ : q 0 = C₀.val.val)
+    (hqᵢ : q i.succ = Cᵢ.val.val)
     (hslope₀ : PartialOdometerSlope h₀ = some p₀)
     (hslopeᵢ : PartialOdometerSlope hᵢ = some pᵢ)
     (hcentroid : TileCentroid Tᵢ - TileCentroid T₀ =
@@ -903,33 +906,17 @@ theorem BandOrderedGeneralSubtileNormalizationCertificateExists
   let irot : Fin 3 := i - r
   have hrotParent : qrot irot.succ = q i.succ := by
     fin_cases r <;> fin_cases i <;> simp [qrot, irot]
-  have hqrot₀ : qrot 0 = C₀.1.1 := by simpa [qrot] using hq₀
+  have hqrot₀ : qrot 0 = C₀.val.val := by simpa [qrot] using hq₀
   let qbar := BandPackingSymmetryQuadrupleAction g qrot
   have hqbar : ProperBandQuadruple qbar :=
     BandPackingSymmetryProperCovariance g qrot hqrot
-  have hgeneral : Nonempty (BandOrderedGeneralConfiguration qbar) :=
-      SubtileNormalizationGeometry.hgeneral C₀ q horbit hq₀ r g hregime
+  have hgeneral := SubtileNormalizationGeometry.hgeneral C₀ q horbit hq₀ r g hregime
   obtain ⟨cfg⟩ := hgeneral
-  have hO₀rot : TileOdometer (qrot 0) T₀ h₀ := SubtileNormalizationGeometry.hO₀rot C₀ q T₀ h₀ hO₀
-      r hqrot₀
-  have hOᵢrot : TileOdometer (qrot irot.succ) Tᵢ hᵢ := SubtileNormalizationGeometry.hOᵢrot Cᵢ q i
-      Tᵢ hᵢ hqᵢ hOᵢ r hrotParent
-  have hcentroidRot : TileCentroid Tᵢ - TileCentroid T₀ =
-      (1 / 2 : ℝ) • GaussianRealPoint
-        ((⟨0, 1⟩ : GaussianInt) ^ s.val *
-          (BandVectors.1 (qrot irot.succ) (qrot 0) +
-           BandVectors.1 (qrot 0) (qrot irot.succ))) := SubtileNormalizationGeometry.hcentroidRot
-               q i s T₀ Tᵢ hcentroid r hrotParent
-  have hslopexRot : pᵢ.1 - p₀.1 = ((1 / 2 : ℝ) • GaussianRealPoint
-      ((-⟨0, 1⟩ : GaussianInt) ^ s.val *
-        (BandVectors.2 (qrot irot.succ) (qrot 0) +
-         BandVectors.2 (qrot 0) (qrot irot.succ)))).1 := SubtileNormalizationGeometry.hslopexRot
-             q i s p₀ pᵢ hslopex r hrotParent
-  have hslopeyRot : pᵢ.2 - p₀.2 = ((1 / 2 : ℝ) • GaussianRealPoint
-      ((-⟨0, 1⟩ : GaussianInt) ^ s.val *
-        (BandVectors.2 (qrot irot.succ) (qrot 0) +
-         BandVectors.2 (qrot 0) (qrot irot.succ)))).2 := SubtileNormalizationGeometry.hslopeyRot
-             q i s p₀ pᵢ hslopey r hrotParent
+  have hO₀rot := SubtileNormalizationGeometry.hO₀rot C₀ q T₀ h₀ hO₀ r hqrot₀
+  have hOᵢrot := SubtileNormalizationGeometry.hOᵢrot Cᵢ q i Tᵢ hᵢ hqᵢ hOᵢ r hrotParent
+  have hcentroidRot := SubtileNormalizationGeometry.hcentroidRot q i s T₀ Tᵢ hcentroid r hrotParent
+  have hslopexRot := SubtileNormalizationGeometry.hslopexRot q i s p₀ pᵢ hslopex r hrotParent
+  have hslopeyRot := SubtileNormalizationGeometry.hslopeyRot q i s p₀ pᵢ hslopey r hrotParent
   obtain ⟨negative, p₀bar, pᵢbar, sbar, hphase, hsbar,
       hO₀bar, hOᵢbar, hp₀bar, hpᵢbar, hcentroidBar,
       hslopexBar, hslopeyBar, hcompatBar⟩ :=
@@ -943,13 +930,10 @@ theorem BandOrderedGeneralSubtileNormalizationCertificateExists
   let h₀bar := BandPackingSymmetryPartialOdometerAction g h₀
   let hᵢbar := BandPackingSymmetryPartialOdometerAction g hᵢ
   let xbar := BandPackingSymmetryVectorAction g x
-  have hqbarᵢ : qbar ibar.succ =
-      BandPackingSymmetryCircleAction g Cᵢ.1.1 := SubtileNormalizationGeometry.hqbarᵢ Cᵢ q i hqᵢ
-          r g hrotParent
+  have hqbarᵢ := SubtileNormalizationGeometry.hqbarᵢ Cᵢ q i hqᵢ r g hrotParent
   have hqbar₀Pos : 0 < (qbar 0).1 :=
     (ProperBandCurvatureStructure qbar hqbar).1
-  have hqbarᵢPos : 0 < (qbar ibar.succ).1 := SubtileNormalizationGeometry.hqbarᵢPos q i r g
-      hqbar cfg
+  have hqbarᵢPos := SubtileNormalizationGeometry.hqbarᵢPos q i r g hqbar cfg
   let C₀bar : BandCircle :=
     ⟨⟨qbar 0, ⟨Or.inl hqbar₀Pos, ⟨qbar, hqbar.1, ⟨0, rfl⟩⟩⟩⟩, hqbar₀Pos⟩
   let Cᵢbar : BandCircle :=
@@ -1038,13 +1022,8 @@ theorem BandOrderedGeneralSubtileNormalizationCertificateExists
     | 2, true => .E | 2, false => .F
   let pieceIndex : Fin 3 → Bool → PeriodicSubtileIndex := fun j e =>
     ⟨labelOf j e, 0, 0⟩
-  have hpieceIndexCentral (j : Fin 3) (e : Bool) :
-      pieceIndex j e = ⟨.A, 0, 0⟩ ∨ pieceIndex j e = ⟨.B, 0, 0⟩ ∨
-      pieceIndex j e = ⟨.C, 0, 0⟩ ∨ pieceIndex j e = ⟨.D, 0, 0⟩ ∨
-      pieceIndex j e = ⟨.E, 0, 0⟩ ∨ pieceIndex j e = ⟨.F, 0, 0⟩ :=
-          SubtileNormalizationGeometry.hpieceIndexCentral j e
-  have translation_zero (U : ProtoTile) : TileTranslation U 0 = U :=
-      TileTranslationProperties.zero U
+  have hpieceIndexCentral := SubtileNormalizationGeometry.hpieceIndexCentral
+  have translation_zero := TileTranslationProperties.zero
   have centralOccurrence (j : Fin 3) (e : Bool) :
       SubtileOccurrenceInterpretation layout.P layout.u layout.v
         (pieceIndex j e) = layout.P j e := SubtileNormalizationGeometry.centralOccurrence q T₀ r

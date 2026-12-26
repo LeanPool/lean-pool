@@ -56,8 +56,8 @@ theorem eq_chord (ha : dist z a ≤ t * dist a b)
   refine le_of_sq_le_sq ((cn _ _ _ _).trans ?_) le_rfl
   have ha' := pow_le_pow_left₀ dist_nonneg ha 2
   have hb' := pow_le_pow_left₀ dist_nonneg hb 2
-  have h0 : 0 ≤ (t : ℝ) := t.2.1
-  have h1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.2.2
+  have h0 : 0 ≤ (t : ℝ) := t.property.1
+  have h1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.property.2
   linear_combination (1 - (t : ℝ)) * ha' + (t : ℝ) * hb'
 
 @[simp] theorem chord_zero (a b : X) : chord a b 0 = a := by
@@ -75,8 +75,8 @@ theorem eq_chord (ha : dist z a ≤ t * dist a b)
 private theorem chord_endpoints (a b : X) (t : I) :
     dist (chord a b t) a = t * dist a b ∧
     dist (chord a b t) b = (1 - (t : ℝ)) * dist a b := by
-  have h0 : 0 ≤ (t : ℝ) := t.2.1
-  have h1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.2.2
+  have h0 : 0 ≤ (t : ℝ) := t.property.1
+  have h1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.property.2
   have ha : dist (chord a b t) a ≤ t * dist a b := by
     rw [dist_comm]
     refine le_of_sq_le_sq ((cn _ _ _ _).trans ?_) (by positivity)
@@ -120,8 +120,8 @@ theorem map_chord {f : X → Y} (hf : Isometry f) (a b : X) (t : I) :
 
 theorem dist_chord_tip (a b c : X) (t : I) :
     dist (chord a b t) (chord a c t) ≤ t * dist b c := by
-  have h0 : 0 ≤ (t : ℝ) := t.2.1
-  have h1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.2.2
+  have h0 : 0 ≤ (t : ℝ) := t.property.1
+  have h1 : 0 ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.property.2
   refine le_of_sq_le_sq ((cn _ _ _ _).trans ?_) (by positivity)
   rw [dist_chord_left, dist_comm _ c]
   have h := cn a b t c
@@ -164,7 +164,7 @@ theorem tendsto_chord {α : Type*} {l : Filter α}
   have h :
       Tendsto (fun i => ((1 - (r i : ℝ)) * dist (f i) a + r i * dist (g i) b) +
         dist (r i) t * dist a b) l (𝓝 0) := by
-    have hr' := (continuous_subtype_val.tendsto t).comp hr
+    have hr' := (continuous_subtypeVal.tendsto t).comp hr
     simpa using (((tendsto_const_nhds (x := (1:ℝ))).sub hr').mul
       (tendsto_iff_dist_tendsto_zero.mp hf) |>.add
       (hr'.mul (tendsto_iff_dist_tendsto_zero.mp hg))).add
@@ -225,7 +225,7 @@ theorem of_range {Z : Type*} [MetricSpace Z] {f : Z → X}
     simpa only [← hc, hf.dist_eq] using cn (f a) (f b) t (f z)
 
 theorem space (hs : Geoconvex s) : Space s :=
-  of_range (by simpa) isometry_subtype_coe
+  of_range (by simpa) isometry_subtypeVal
 
 theorem range_iso {f : Y → X} (hf : Isometry f) :
     Geoconvex (Set.range f) := by
@@ -261,7 +261,7 @@ end Geoconvex
 
 theorem val_chord {s : Set X} [Space s] (a b : s) (t : I) :
     ((chord a b t : s) : X) = chord (a : X) b t :=
-  map_chord isometry_subtype_coe a b t
+  map_chord isometry_subtypeVal a b t
 
 /-- Polarization on two directed chords. -/
 def cross (a b c d : X) : ℝ :=

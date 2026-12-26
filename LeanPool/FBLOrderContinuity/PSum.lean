@@ -34,28 +34,28 @@ namespace Exponent
 def infinity : Exponent := ⟨⊤, le_top⟩
 /-- Every convexity exponent is bounded by the infinity endpoint. -/
 theorem le_infinity (p : Exponent) : p ≤ infinity :=
-  (show p.1 ≤ (⊤ : ℝ≥0∞) from le_top)
+  (show p.val ≤ (⊤ : ℝ≥0∞) from le_top)
 /-- The exponent 2, used for Euclidean admissibility and the Hilbert comparison. -/
 def two : Exponent := ⟨2, by norm_num⟩
 /-- The condition that a convexity exponent is strictly below ∞. Together with membership
 in `Exponent`, it ensures that `p.1.toReal` is a real number at least one. -/
-def IsFinite (p : Exponent) : Prop := p.1 < ⊤
-instance (p : Exponent) : Fact (1 ≤ p.1) := ⟨p.2⟩
+def IsFinite (p : Exponent) : Prop := p.val < ⊤
+instance (p : Exponent) : Fact (1 ≤ p.val) := ⟨p.property⟩
 end Exponent
 
 /-- The scalar finite p-sum; at infinity it is the finite maximum, with empty value zero. -/
 def scalarPSum (p : Exponent) {n : ℕ} (a : Fin n → ℝ) : ℝ :=
-  if p.1 = ⊤ then (Finset.univ.sup fun i => (⟨|a i|, abs_nonneg _⟩ : ℝ≥0) : ℝ≥0)
-  else (∑ i, |a i| ^ p.1.toReal) ^ (1 / p.1.toReal)
+  if p.val = ⊤ then (Finset.univ.sup fun i => (⟨|a i|, abs_nonneg _⟩ : ℝ≥0) : ℝ≥0)
+  else (∑ i, |a i| ^ p.val.toReal) ^ (1 / p.val.toReal)
 
 /-- The scalar formula is Mathlib's finite `ℓᵖ` norm. -/
 theorem scalarPSum_eq_piLp_norm (p : Exponent) {n : ℕ} (a : Fin n → ℝ) :
-    scalarPSum p a = ‖WithLp.toLp p.1 a‖ := by
-  by_cases h : p.1 = ⊤
+    scalarPSum p a = ‖WithLp.toLp p.val a‖ := by
+  by_cases h : p.val = ⊤
   · rw [scalarPSum, ite_eq_left h, h]
     exact congrArg (fun r : ℝ≥0 => (r : ℝ)) (PiLp.nnNorm_toLp a).symm
-  · have hp : 0 < p.1.toReal := ENNReal.toReal_pos_iff.mpr
-      ⟨lt_of_lt_of_le zero_lt_one p.2, lt_top_iff_ne_top.mpr h⟩
+  · have hp : 0 < p.val.toReal := ENNReal.toReal_pos_iff.mpr
+      ⟨lt_of_lt_of_le zero_lt_one p.property, lt_top_iff_ne_top.mpr h⟩
     simp [scalarPSum, h, PiLp.norm_eq_sum hp]
 
 /-- A finite scalar p-sum is nonnegative, including the empty family and p = ∞. -/
@@ -68,18 +68,18 @@ theorem scalarPSum_nonneg (p : Exponent) {n : ℕ} (a : Fin n → ℝ) :
 theorem scalarPSum_add_le (p : Exponent) {n : ℕ} (a b : Fin n → ℝ) :
     scalarPSum p (fun i => a i + b i) ≤ scalarPSum p a + scalarPSum p b := by
   simp only [scalarPSum_eq_piLp_norm]
-  exact norm_add_le (WithLp.toLp p.1 a) (WithLp.toLp p.1 b)
+  exact norm_add_le (WithLp.toLp p.val a) (WithLp.toLp p.val b)
 
 /-- Scaling a finite scalar family multiplies its p-sum by the absolute value of the scalar. -/
 theorem scalarPSum_smul (p : Exponent) {n : ℕ} (c : ℝ) (a : Fin n → ℝ) :
     scalarPSum p (fun i => c * a i) = |c| * scalarPSum p a := by
   simp only [scalarPSum_eq_piLp_norm]
-  exact norm_smul c (WithLp.toLp p.1 a)
+  exact norm_smul c (WithLp.toLp p.val a)
 
 /-- Coordinatewise domination in absolute value implies domination of scalar p-sums. -/
 theorem scalarPSum_mono_abs (p : Exponent) {n : ℕ} (a b : Fin n → ℝ)
     (h : ∀ i, |a i| ≤ |b i|) : scalarPSum p a ≤ scalarPSum p b := by
-  by_cases htop : p.1 = ⊤
+  by_cases htop : p.val = ⊤
   · simp only [scalarPSum, htop, ↓reduceIte]
     exact NNReal.coe_le_coe.mpr (Finset.sup_mono_fun (fun i _ => h i))
   · simp only [scalarPSum, htop, ↓reduceIte]
@@ -93,14 +93,14 @@ theorem scalarPSum_mono_abs (p : Exponent) {n : ℕ} (a b : Fin n → ℝ)
 /-- Taking coordinatewise absolute values leaves the scalar p-sum unchanged. -/
 theorem scalarPSum_abs (p : Exponent) {n : ℕ} (a : Fin n → ℝ) :
     scalarPSum p (fun i => |a i|) = scalarPSum p a := by
-  by_cases htop : p.1 = ⊤ <;> simp [scalarPSum, htop]
+  by_cases htop : p.val = ⊤ <;> simp [scalarPSum, htop]
 
 /-- The scalar p-sum is continuous on a fixed finite product of real lines. This
 provides the continuity needed for the homogeneous functional calculus. -/
 theorem continuous_scalarPSum (p : Exponent) {n : ℕ} :
     Continuous (scalarPSum p : (Fin n → ℝ) → ℝ) := by
   convert (continuous_norm.comp
-    (PiLp.continuous_toLp p.1 (fun _ : Fin n => ℝ))) using 1
+    (PiLp.continuous_toLp p.val (fun _ : Fin n => ℝ))) using 1
   ext a
   exact scalarPSum_eq_piLp_norm p a
 
@@ -185,7 +185,7 @@ theorem holderTriple_of_lt {p q : ℝ} (hp : 0 < p) (hpq : p < q) :
 theorem scalarPSum_swap (p : Exponent) {n m : ℕ} (a : Fin n → Fin m → ℝ) :
     scalarPSum p (fun i => scalarPSum p (a i)) =
       scalarPSum p (fun j => scalarPSum p (fun i => a i j)) := by
-  by_cases htop : p.1 = ⊤
+  by_cases htop : p.val = ⊤
   · have hsup {k l : ℕ} (b : Fin k → Fin l → ℝ) :
         scalarPSum p (fun i => scalarPSum p (b i)) =
           ↑(Finset.univ.sup fun i => Finset.univ.sup fun j => (⟨|b i j|, abs_nonneg _⟩ : ℝ≥0)) := by
@@ -197,16 +197,16 @@ theorem scalarPSum_swap (p : Exponent) {n m : ℕ} (a : Fin n → Fin m → ℝ)
     rw [hsup a, hsup (fun j i => a i j)]
     exact congrArg (fun x : ℝ≥0 => (x : ℝ))
       (Finset.sup_comm Finset.univ Finset.univ fun i j => (⟨|a i j|, abs_nonneg _⟩ : ℝ≥0))
-  · have hp : 0 < p.1.toReal := ENNReal.toReal_pos_iff.mpr
-      ⟨lt_of_lt_of_le zero_lt_one p.2, lt_top_iff_ne_top.mpr htop⟩
+  · have hp : 0 < p.val.toReal := ENNReal.toReal_pos_iff.mpr
+      ⟨lt_of_lt_of_le zero_lt_one p.property, lt_top_iff_ne_top.mpr htop⟩
     have hsum {k l : ℕ} (b : Fin k → Fin l → ℝ) :
         scalarPSum p (fun i => scalarPSum p (b i)) =
-          (∑ i, ∑ j, |b i j| ^ p.1.toReal) ^ (1 / p.1.toReal) := by
+          (∑ i, ∑ j, |b i j| ^ p.val.toReal) ^ (1 / p.val.toReal) := by
       simp only [scalarPSum, ite_eq_right htop]
       congr 1
       apply Finset.sum_congr rfl
       intro i _
-      have hnonneg : 0 ≤ ∑ j, |b i j| ^ p.1.toReal :=
+      have hnonneg : 0 ≤ ∑ j, |b i j| ^ p.val.toReal :=
         Finset.sum_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg (b i j)) _
       rw [abs_of_nonneg (Real.rpow_nonneg hnonneg _), one_div,
         Real.rpow_inv_rpow hnonneg hp.ne']
@@ -302,22 +302,22 @@ theorem scalarPSum_mono_exponent {p q : Exponent} (hpq : p ≤ q) {n : ℕ}
   · subst n
     have hzero (r : Exponent) : scalarPSum r a = 0 := by
       rw [scalarPSum_eq_piLp_norm]
-      have hz : (WithLp.toLp r.1 a : PiLp r.1 (fun _ : Fin 0 => ℝ)) = 0 :=
+      have hz : (WithLp.toLp r.val a : PiLp r.val (fun _ : Fin 0 => ℝ)) = 0 :=
         Subsingleton.elim _ _
       rw [hz, norm_zero]
     rw [hzero p, hzero q]
   have : Nonempty (Fin n) := ⟨⟨0, Nat.pos_of_ne_zero hn⟩⟩
-  by_cases hq : q.1 = ⊤
+  by_cases hq : q.val = ⊤
   · rw [scalarPSum_eq_piLp_norm, scalarPSum_eq_piLp_norm, hq, PiLp.norm_eq_ciSup]
     refine ciSup_le fun i => ?_
-    simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le (WithLp.toLp p.1 a) i
-  · have hp : p.1 ≠ ⊤ := by
+    simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le (WithLp.toLp p.val a) i
+  · have hp : p.val ≠ ⊤ := by
       intro h
-      have h' : q.1 = ⊤ := top_le_iff.mp (h ▸ hpq)
+      have h' : q.val = ⊤ := top_le_iff.mp (h ▸ hpq)
       exact hq h'
-    have hpReal : 0 < p.1.toReal := ENNReal.toReal_pos_iff.mpr
-      ⟨lt_of_lt_of_le zero_lt_one p.2, lt_top_iff_ne_top.mpr hp⟩
-    have hpqReal : p.1.toReal ≤ q.1.toReal := ENNReal.toReal_mono hq hpq
+    have hpReal : 0 < p.val.toReal := ENNReal.toReal_pos_iff.mpr
+      ⟨lt_of_lt_of_le zero_lt_one p.property, lt_top_iff_ne_top.mpr hp⟩
+    have hpqReal : p.val.toReal ≤ q.val.toReal := ENNReal.toReal_mono hq hpq
     simpa [scalarPSum, hp, hq] using ScalarPSum.realPSum_mono hpReal hpqReal a
 
 /-- Mixed finite p-sums satisfy the Minkowski interchange inequality. -/
@@ -326,9 +326,9 @@ theorem scalarPSum_mixed_le_finite {p q : Exponent} (hpq : p ≤ q)
     scalarPSum q (fun j => scalarPSum p (fun i => a i j)) ≤
       scalarPSum p (fun i => scalarPSum q (fun j => a i j)) := by
   have hp : p.IsFinite := lt_of_le_of_lt hpq hq
-  have hpReal : 0 < p.1.toReal := ENNReal.toReal_pos_iff.mpr
-    ⟨lt_of_lt_of_le zero_lt_one p.2, hp⟩
-  have hpqReal : p.1.toReal ≤ q.1.toReal :=
+  have hpReal : 0 < p.val.toReal := ENNReal.toReal_pos_iff.mpr
+    ⟨lt_of_lt_of_le zero_lt_one p.property, hp⟩
+  have hpqReal : p.val.toReal ≤ q.val.toReal :=
     ENNReal.toReal_mono (ne_of_lt hq) hpq
   have h := ScalarPSum.realMixedPSum_mono hpReal hpqReal a
   simpa [scalarPSum, ne_of_lt hp, ne_of_lt hq,
@@ -348,7 +348,7 @@ theorem scalarPSum_add_const_le (p : Exponent) {n : ℕ}
       scalarPSum_add_le p a (fun _ => ε)
     _ ≤ scalarPSum p a + scalarPSum one (fun _ : Fin n => ε) := by
       gcongr
-      exact scalarPSum_mono_exponent p.2 (fun _ : Fin n => ε)
+      exact scalarPSum_mono_exponent p.property (fun _ : Fin n => ε)
     _ = scalarPSum p a + n * |ε| := by
       simp [scalarPSum, one]
 

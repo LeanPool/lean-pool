@@ -324,7 +324,7 @@ theorem Answer.IsCorrect.eq_none_iff (ha : Answer.IsCorrect a W σ G x y) :
   · simpa using ha.symm
   · simp only [reduceCtorEq, false_iff]
     rw [← ha, Answer.denote_some]
-    exact Set.nonempty_iff_ne_empty.1 ⟨τ, self_mem_leftCoset τ H⟩
+    exact Set.ne_empty_iff_nonempty.1 ⟨τ, self_mem_leftCoset τ H⟩
 
 /-- A successful correct answer carries a solution and exactly the automorphism subgroup. -/
 theorem Answer.IsCorrect.of_some (hW : IsInvariant G W)

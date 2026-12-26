@@ -271,8 +271,8 @@ theorem le_mul_exp_of_le_add_integral {φ : ℝ → ℝ} {a b C L : ℝ} (hL : 0
   have ha : a ∈ Icc a b := ⟨le_rfl, hab⟩
   set φ' : ℝ → ℝ := fun r ↦ φ (projIcc a b hab r) with hφ'_def
   have hφ'c : Continuous φ' :=
-    hφ.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
-      fun r ↦ (projIcc a b hab r).2
+    hφ.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
+      fun r ↦ (projIcc a b hab r).property
   have hφ'eq : ∀ r ∈ Icc a b, φ' r = φ r := fun r hr ↦ by simp [φ', projIcc_of_mem hab hr]
   have hint : ∀ r ∈ Icc a b, ∫ q in a..r, φ' q = ∫ q in a..r, φ q := fun r hr ↦
     intervalIntegral.integral_congr fun q hq ↦ hφ'eq q (uIcc_subset_Icc ha hr hq)
@@ -359,7 +359,7 @@ theorem flow_self (f : E → V → E) (u : ℝ → V) (s : ℝ) (x : E) : flow f
 omit [FiniteDimensional ℝ E] in
 private lemma isControlOn_mono {c d : ℝ} (hu : IsControlOn u U a b) (h : Icc c d ⊆ Icc a b) :
     IsControlOn u U c d :=
-  ⟨hu.1.mono_set h, fun t ht ↦ hu.2 t (h ht)⟩
+  ⟨hu.aestronglyMeasurable.mono_set h, fun t ht ↦ hu.mem t (h ht)⟩
 
 omit [FiniteDimensional ℝ E] [NormedAddCommGroup V] in
 private lemma isSolution_mono {s : ℝ} {x : E} {y : ℝ → E} {c d : ℝ}
@@ -451,13 +451,13 @@ theorem exists_isSolution (hf : IsLipschitzSystem f U L) (hu : IsControlOn u U a
     simpa [uIcc_of_le hab] using intervalIntegral.continuousOn_primitive_interval' (hint z) hsab
   let Q : C(Icc a b, E) → C(Icc a b, E) := fun z ↦
     ⟨fun t ↦ (ρ t)⁻¹ • (x + ∫ r in s..t, f (ext z r) (u r)),
-      ((hρc.comp continuous_subtype_val).inv₀ fun t : Icc a b ↦ (hρ0 t.1).ne').smul
+      ((hρc.comp continuous_subtypeVal).inv₀ fun t : Icc a b ↦ (hρ0 t.val).ne').smul
         (continuous_const.add (hprim z).domRestrict)⟩
   have hQ : ContractingWith (1 / 2 : ℝ≥0) Q := by
     refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun z z' ↦ ?_⟩
     rw [ContinuousMap.dist_le (by positivity)]
     intro t
-    have ht : (t : ℝ) ∈ Icc a b := t.2
+    have ht : (t : ℝ) ∈ Icc a b := t.property
     have hst : [[s, (t : ℝ)]] ⊆ [[a, b]] := by
       rw [uIcc_of_le hab]; exact uIcc_subset_Icc hs ht
     set d := dist z z'
@@ -527,7 +527,7 @@ private lemma norm_sub_le_of_isSolution (hf : IsLipschitzSystem f U L)
   set φ : ℝ → ℝ := fun r ↦ ‖y r - z r‖ with hφ_def
   have hφc : ContinuousOn φ (Icc a b) := (hyc.sub hzc).norm
   have key := le_mul_exp_abs_of_le_add_abs_integral (c := s ⊓ t) (d := s ⊔ t) (s := s)
-    (C := ‖x - x'‖ + |∫ r in s..t, g r|) L.2 left_mem_uIcc (hφc.mono hsub)
+    (C := ‖x - x'‖ + |∫ r in s..t, g r|) L.val_nonneg left_mem_uIcc (hφc.mono hsub)
     (fun _ _ ↦ norm_nonneg _) ?_ t right_mem_uIcc
   · simpa [mul_comm] using key
   intro τ hτ

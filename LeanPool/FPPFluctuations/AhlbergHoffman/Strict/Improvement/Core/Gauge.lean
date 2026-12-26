@@ -86,7 +86,7 @@ noncomputable def periodSlope (π : RoadPair P g n) (c : RoadCopy Λ) (x : World
 with nominal
 level `t` and `i = ⌊t⌋` (Part V, (4.7)). -/
 noncomputable def gaugeAt (π : RoadPair P g n) (c : RoadCopy Λ) (x : World π.U Λ) (u : ℝ) : ℝ :=
-  let t := (copyWalk π c x).1.2 u
+  let t := (copyWalk π c x).val.2 u
   markedGauge π c x ⌊t⌋ +
     forwardExcess f.h n x.1 (copyWalk π c x) (copyCut π c x ⌊t⌋) u -
     (t - ⌊t⌋) * periodSlope π c x ⌊t⌋

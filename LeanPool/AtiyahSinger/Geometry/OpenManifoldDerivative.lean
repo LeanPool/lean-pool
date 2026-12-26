@@ -34,7 +34,7 @@ theorem mfderiv_openSubtype_val (U : Opens M) (y : U) :
     mfderiv (𝓡 n) (𝓡 n) (Subtype.val : U → M) y =
       ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
   have hι : MDifferentiableAt (𝓡 n) (𝓡 n) (Subtype.val : U → M) y :=
-    (contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp)
+    (contMDiff_subtypeVal (n := ∞)).mdifferentiableAt (by simp)
   have hrep : writtenInExtChartAt (𝓡 n) (𝓡 n) y (Subtype.val : U → M) =ᶠ[
       𝓝 ((extChartAt (𝓡 n) y) y)]
       writtenInExtChartAt (𝓡 n) (𝓡 n) (y : M) (id : M → M) := by
@@ -44,7 +44,7 @@ theorem mfderiv_openSubtype_val (U : Opens M) (y : U) :
       (fun v ↦ (chartAt (EuclideanSpace ℝ (Fin n)) (y : M))
         ((chartAt (EuclideanSpace ℝ (Fin n)) (y : M)).symm v))
     exact
-      (U.chartAt_subtype_val_symm_eventuallyEq (x := y)).symm.fun_comp
+      (U.chartAt_subtypeVal_symm_eventuallyEq (x := y)).symm.fun_comp
         (chartAt (EuclideanSpace ℝ (Fin n)) (y : M))
   have hD := hrep.fderivWithin_eq_of_nhds (𝕜 := ℝ) (s := Set.range (𝓡 n))
   have hid := mfderiv_id (I := 𝓡 n) (x := (y : M))
@@ -63,7 +63,7 @@ theorem mfderiv_comp_openSubtype_val {m : ℕ} {N : Type*} [TopologicalSpace N]
     (hf : MDifferentiableAt (𝓡 n) (𝓡 m) f y.val) :
     mfderiv (𝓡 n) (𝓡 m) (f ∘ (Subtype.val : U → M)) y = mfderiv (𝓡 n) (𝓡 m) f y.val := by
   have hι : MDifferentiableAt (𝓡 n) (𝓡 n) (Subtype.val : U → M) y :=
-    (contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp)
+    (contMDiff_subtypeVal (n := ∞)).mdifferentiableAt (by simp)
   have h := mfderiv_comp y hf hι
   rw [mfderiv_openSubtype_val U y] at h
   exact h.trans (ContinuousLinearMap.comp_id _)

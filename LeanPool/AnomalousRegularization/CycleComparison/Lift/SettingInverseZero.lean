@@ -831,7 +831,7 @@ theorem localCellFieldInverse_zero (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
   exact cellFieldInverse_zero G' v' sZ a b hab
     (localCellMetric_admissible a b hab G hmG hsG heG)
     (localCellDrift_measurable a b hab v hcv hmv) V
-    (fun t x => hV _ (Set.projIcc a b hab t).2 x) c hc'
+    (fun t x => hV _ (Set.projIcc a b hab t).property x) c hc'
 
 omit [FiniteDimensional ℝ E] in
 theorem cellFieldInverse_source_congr_on (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)

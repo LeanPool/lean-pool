@@ -80,7 +80,7 @@ theorem law_integral (f : G × Y → ℂ) (hf : Continuous f) :
   have hwi (z : Y) : Integrable
       (fun g => ((w z g : ℝ) : ℂ) * f (g,z)) ν := by
     apply integrable_of_compact_continuous ν
-    exact (Complex.continuous_ofReal.comp (continuous_subtype_val.comp (hwc z))).mul
+    exact (Complex.continuous_ofReal.comp (continuous_subtypeVal.comp (hwc z))).mul
       (hf.comp (continuous_id.prodMk continuous_const))
   rw [law, integral_finsetSum_measure (fun z _ => hi z)]
   calc

@@ -97,21 +97,22 @@ theorem infra_12_5_slot {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m 
       OrderAmalgam.cut ιT (e (TiledTesting.fib i h 0)) = c}
     obtain ⟨φ⟩ := nonempty_orderIso_toType Sc
     refine ⟨Ordinal.type (α := Sc) (· < ·), ⟨?_⟩⟩
-    have hmem : ∀ (h : Sc) (q : ℚ), e (TiledTesting.fib i h.1 q) ∉ Set.range ιT ∧
-        OrderAmalgam.cut ιT (e (TiledTesting.fib i h.1 q)) = c ∧
-        TiledTesting.tileCol (TiledTesting.fib (J₀ := J₀) i h.1 q) = i.succ := by
+    have hmem : ∀ (h : Sc) (q : ℚ), e (TiledTesting.fib i h.val q) ∉ Set.range ιT ∧
+        OrderAmalgam.cut ιT (e (TiledTesting.fib i h.val q)) = c ∧
+        TiledTesting.tileCol (TiledTesting.fib (J₀ := J₀) i h.val q) = i.succ := by
       intro h q
-      refine ⟨fun hx => h.2.1 ((hfr _).mp hx _ rfl), (hcut i h.1 h.2.1 q 0).trans h.2.2, rfl⟩
+      refine ⟨fun hx => h.property.1 ((hfr _).mp hx _ rfl),
+        (hcut i h.val h.property.1 q 0).trans h.property.2, rfl⟩
     let g : Lex ((Ordinal.type (α := Sc) (· < ·)).ToType × ULift.{u} ℚ) →
         {x : TiledOrder J₀ H // e x ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e x) = c ∧
           TiledTesting.tileCol x = i.succ} :=
-      fun a => ⟨TiledTesting.fib i (φ.symm (ofLex a).1).1 (ofLex a).2.down,
+      fun a => ⟨TiledTesting.fib i (φ.symm (ofLex a).1).val (ofLex a).2.down,
         hmem (φ.symm (ofLex a).1) (ofLex a).2.down⟩
     have hg : StrictMono g := by
       intro a b hab
       refine Subtype.coe_lt_coe.mp ?_
-      change TiledTesting.fib i (φ.symm (ofLex a).1).1 (ofLex a).2.down <
-        TiledTesting.fib i (φ.symm (ofLex b).1).1 (ofLex b).2.down
+      change TiledTesting.fib i (φ.symm (ofLex a).1).val (ofLex a).2.down <
+        TiledTesting.fib i (φ.symm (ofLex b).1).val (ofLex b).2.down
       rcases Prod.Lex.lt_iff.mp hab with h1 | ⟨h1, h2⟩
       · exact lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, (φ.symm.lt_iff_lt.mpr h1)⟩)
       · rw [h1]
@@ -139,7 +140,7 @@ theorem infra_12_5_slot {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m 
             TiledTesting.fib (J₀ := J₀) i' h q := rfl
         refine ⟨toLex (φ ⟨h, hE, (hcut i' h hE 0 q).trans (hx ▸ hx2)⟩, ULift.up q), ?_⟩
         apply Subtype.ext
-        change TiledTesting.fib i' (φ.symm (φ _)).1 q = _
+        change TiledTesting.fib i' (φ.symm (φ _)).val q = _
         rw [OrderIso.symm_apply_apply]
         rfl
     exact (StrictMono.orderIsoOfSurjective g hg hgs).symm

@@ -1788,8 +1788,8 @@ lemma operator_repr (rho theta : ℝ) (v : ZMod n → ℂ) (k : ZMod n) :
       (energy n rho theta k:ℂ) * (twistedBasis n theta).repr v k := by
   classical
   conv_lhs => rw [← (twistedBasis n theta).sum_repr v]
-  simp only [map_sum, map_smul, operator_basis, Finset.sum_apply',
-    Finsupp.smul_apply, smul_eq_mul, Basis.repr_self_apply, mul_ite, mul_one, mul_zero]
+  simp only [map_sum, map_smul, operator_basis, sum_apply,
+    smul_apply, smul_eq_mul, Basis.repr_self_apply, mul_ite, mul_one, mul_zero]
   simp [Finset.sum_ite_eq', mul_comm]
 
 /-- The list of energies is exactly the actual spectrum of the finite matrix operator. -/
@@ -1806,11 +1806,11 @@ lemma operator_spectrum (rho theta : ℝ) (lambda : ℂ) :
       apply hv.2
       apply (twistedBasis n theta).repr.injective
       ext k
-      simp only [map_zero, Finsupp.zero_apply]
+      simp only [map_zero, zero_apply]
       exact not_exists_not.mp h k
     have he := congrArg (fun w => (twistedBasis n theta).repr w k) hv.apply_eq_smul
     rw [operator_repr] at he
-    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul] at he
+    simp only [map_smul, smul_apply, smul_eq_mul] at he
     exact ⟨k, (mul_right_cancel₀ hk he).symm⟩
   · rintro ⟨k, rfl⟩
     apply Module.End.hasEigenvalue_of_hasEigenvector
@@ -2925,14 +2925,14 @@ def nonanchorEnum (k : ℕ) : NonanchorId k ≃ UpperPair (Fin k) :=
   (Fintype.equivFinOfCardEq (by simpa only [Fintype.card_fin] using upperPair_card (Fin k))).symm
 
 /-- Smaller physical endpoint of the enumerated nonanchor edge. -/
-def edgeL {k : ℕ} (i : NonanchorId k) : Fin (k+1) := ((nonanchorEnum k i).1.1).succ
+def edgeL {k : ℕ} (i : NonanchorId k) : Fin (k+1) := ((nonanchorEnum k i).val.1).succ
 /-- Larger physical endpoint of the enumerated nonanchor edge. -/
-def edgeR {k : ℕ} (i : NonanchorId k) : Fin (k+1) := ((nonanchorEnum k i).1.2).succ
+def edgeR {k : ℕ} (i : NonanchorId k) : Fin (k+1) := ((nonanchorEnum k i).val.2).succ
 
 theorem edgeL_ne_zero {k : ℕ} (i : NonanchorId k) : edgeL i ≠ 0 := Fin.succ_ne_zero _
 theorem edgeR_ne_zero {k : ℕ} (i : NonanchorId k) : edgeR i ≠ 0 := Fin.succ_ne_zero _
 theorem edgeL_lt_edgeR {k : ℕ} (i : NonanchorId k) : edgeL i < edgeR i :=
-  Fin.succ_lt_succ_iff.mpr (nonanchorEnum k i).2
+  Fin.succ_lt_succ_iff.mpr (nonanchorEnum k i).property
 theorem edgeL_ne_edgeR {k : ℕ} (i : NonanchorId k) : edgeL i ≠ edgeR i := (edgeL_lt_edgeR i).ne
 
 theorem edge_endpoints_injective {k : ℕ} :
@@ -3057,7 +3057,7 @@ theorem triWord_injective {k : ℕ} : Function.Injective (@triWord k) := by
   exact Prod.ext (congrFun h 1) (congrFun h 2)
 
 theorem indexed_dotWord_injective {k : ℕ} :
-    Function.Injective (fun z : UpperPair (NonanchorId k) => dotWord z.1.1 z.1.2) := by
+    Function.Injective (fun z : UpperPair (NonanchorId k) => dotWord z.val.1 z.val.2) := by
   intro i j h
   apply Subtype.ext
   exact Prod.ext (edge_endpoints_injective (Prod.ext (congrFun h 1) (congrFun h 2)))
@@ -3195,7 +3195,7 @@ theorem edgeUnitary (S : NativeMenu k p) (i j : Fin (k + 1)) : S.U i j ∈ unita
 structure SharedRadii (S : NativeMenu k p) where
   /-- Recorded raw pair reading for each increasing pair of distinct labels. -/
   y : UpperPair (Fin (k+1)) → ℝ
-  valid : ∀ e, |y e-sourcePairMinimum S.H S.hHerm e.1.1 e.1.2 S.h| ≤ S.η+S.h*S.β
+  valid : ∀ e, |y e-sourcePairMinimum S.H S.hHerm e.val.1 e.val.2 S.h| ≤ S.η+S.h*S.β
 
 namespace SharedRadii
 
@@ -3786,11 +3786,11 @@ def radius (P : S.SharedRadii) (e : UpperPair (Fin (k + 1))) : ℝ :=
     of whether or how often that edge occurs in the base words. -/
 theorem radius_error (P : S.SharedRadii) (e : UpperPair (Fin (k + 1))) :
     S.rho ≤ P.radius e ∧ P.radius e ≤ 1 ∧
-      |P.radius e-S.r e.1.1 e.1.2| ≤ errorBudget S.h S.Δ S.η S.β := by
-  let a := e.1.1
-  let b := e.1.2
+      |P.radius e-S.r e.val.1 e.val.2| ≤ errorBudget S.h S.Δ S.η S.β := by
+  let a := e.val.1
+  let b := e.val.2
   let v := sourcePairRoute a b
-  have hab : a ≠ b := e.2.ne
+  have hab : a ≠ b := e.property.ne
   have hU := S.edgeUnitary a b
   have h01 : (1 : Pair) ≠ 0 := by decide
   have ho : ((S.Q ∘ v) 0)ᴴ * (S.Q ∘ v) 1 = (S.r a b : ℂ) • S.U a b := by
@@ -3815,7 +3815,7 @@ structure BaseTranscript (S : NativeMenu k p) where
   triangle : ∀ i : NonanchorId k, radii.WordRead (triWord i) (triWord_legal i)
   /-- Measured calibrated six-slot word for each increasing pair of nonanchor edges. -/
   dot : ∀ e : UpperPair (NonanchorId k),
-      radii.WordRead (dotWord e.1.1 e.1.2) (dotWord_legal e.1.1 e.1.2)
+      radii.WordRead (dotWord e.val.1 e.val.2) (dotWord_legal e.val.1 e.val.2)
 
 namespace BaseTranscript
 
@@ -3962,7 +3962,7 @@ theorem controller_base_norms (R : S.BaseTranscript) :
     ‖pairController‖ = 1 ∧
     (∀ i, ‖R.radii.calibratedWord (triWord i) (triWord_legal i)‖ ≤ 1) ∧
     ∀ e : UpperPair (NonanchorId k),
-      ‖R.radii.calibratedWord (dotWord e.1.1 e.1.2) (dotWord_legal e.1.1 e.1.2)‖ ≤ 1 :=
+      ‖R.radii.calibratedWord (dotWord e.val.1 e.val.2) (dotWord_legal e.val.1 e.val.2)‖ ≤ 1 :=
   ⟨pairController_norm,fun i => ((R.triangle i).error (by norm_num) (by norm_num)).1,
     fun e => ((R.dot e).error (by norm_num) (by norm_num)).1⟩
 
@@ -5653,7 +5653,7 @@ theorem rank_le_two_of_maximumVolume_zero (V : Matrix (Fin 3) ι ℝ)
   by_contra! hgt
   have hrank : V.rank = 3 := by omega
   have hspanrank : Module.finrank ℝ (Submodule.span ℝ (Set.range V.col)) = 3 := by
-    rwa [← Matrix.rank_eq_finrank_span_cols]
+    rwa [← Matrix.finrank_span_range_col]
   have hex := Submodule.exists_fun_fin_finrank_span_eq ℝ (Set.range V.col)
   rw [hspanrank] at hex
   obtain ⟨f, hf, _, hli⟩ := hex

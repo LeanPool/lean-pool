@@ -342,7 +342,7 @@ theorem quietAbsorbAssembly : QuietAbsorbAssembly.{u, v} := by
   have hP2 : 1 + (t₁ - F.a) ≤ P := by rw [hP, ht₁]; linarith
   have hP0 : 0 ≤ 1 + (t₁ - F.a) := by rw [ht₁]; linarith
   have hexp : Real.exp (-(y0 / 4) * Dq) ^ 2 = Real.exp (-(y0 / 2) * Dq) := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have hreal : K1 * (Cc * peFactor F.η ^ Qc * (1 + (t₁ - F.a)) ^ Qc) ^ 2 ≤
       (Real.sqrt K0 * Cc * peFactor F.η ^ (Mst + Qc) * P ^ (Mst + Qc) *
         Real.exp (-(y0 / 4) * Dq)) ^ 2 := by

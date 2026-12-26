@@ -28,7 +28,7 @@ def remainderTwo (j : ℤ) (f : Mass) : Mass :=
 private theorem change_succ (j : ℤ) (f : Mass) :
     changeTwo (j + 1) f = changeTwo j f + shift (2 * j) (diffTwo (diffTwo f)) := by
   ext x
-  simp only [changeTwo, diffTwo, lp.coeFn_sub, lp.coeFn_add,
+  simp only [changeTwo, diffTwo, FunLike.coe_sub, FunLike.coe_add,
     Pi.sub_apply, Pi.add_apply, shift_apply]
   rw [show x - 2 * (j + 1) = x - 2 * j - 2 by omega]
   ring
@@ -36,7 +36,7 @@ private theorem change_succ (j : ℤ) (f : Mass) :
 private theorem remainder_succ (j : ℤ) (f : Mass) :
     remainderTwo (j + 1) f = remainderTwo j f + changeTwo j f := by
   ext x
-  simp only [remainderTwo, changeTwo, diffTwo, lp.coeFn_sub, lp.coeFn_add, lp.coeFn_smul,
+  simp only [remainderTwo, changeTwo, diffTwo, FunLike.coe_sub, FunLike.coe_add, FunLike.coe_smul,
     Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, shift_apply, Int.cast_add, Int.cast_one]
   rw [show x - 2 * (j + 1) = x - 2 * j - 2 by omega]
   ring

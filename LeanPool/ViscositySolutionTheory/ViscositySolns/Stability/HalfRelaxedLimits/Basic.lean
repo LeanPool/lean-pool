@@ -281,13 +281,13 @@ theorem eventually_forall_lt_of_isCompact_upperHalfRelaxedLimit_lt
     intro x hx
     exact mem_of_superset (nhdsWithin_mono x hEC (hV x hx)) fun y hy => hy
   rcases hEcompact.elim_nhdsWithin_subcover' V hVE with ⟨t, hcover⟩
-  have hAfin : (⋂ x ∈ t, A x x.2) ∈ l :=
-    (Filter.biInter_finset_mem t).2 fun x _ => hA x x.2
+  have hAfin : (⋂ x ∈ t, A x x.property) ∈ l :=
+    (Filter.biInter_finset_mem t).2 fun x _ => hA x x.property
   filter_upwards [hAfin] with i hi y hyE
   rcases Set.mem_iUnion₂.1 (hcover hyE) with ⟨x, hxt, hyV⟩
-  have hp : (i, y) ∈ A x x.2 ×ˢ V x x.2 :=
+  have hp : (i, y) ∈ A x x.property ×ˢ V x x.property :=
     ⟨Set.mem_iInter₂.1 hi x hxt, hyV⟩
-  exact hsub x x.2 hp
+  exact hsub x x.property hp
 
 /--
 Compact lower bound from strict lower half-relaxed bounds.
@@ -317,13 +317,13 @@ theorem eventually_forall_lt_of_lt_isCompact_lowerHalfRelaxedLimit
     intro x hx
     exact mem_of_superset (nhdsWithin_mono x hEC (hV x hx)) fun y hy => hy
   rcases hEcompact.elim_nhdsWithin_subcover' V hVE with ⟨t, hcover⟩
-  have hAfin : (⋂ x ∈ t, A x x.2) ∈ l :=
-    (Filter.biInter_finset_mem t).2 fun x _ => hA x x.2
+  have hAfin : (⋂ x ∈ t, A x x.property) ∈ l :=
+    (Filter.biInter_finset_mem t).2 fun x _ => hA x x.property
   filter_upwards [hAfin] with i hi y hyE
   rcases Set.mem_iUnion₂.1 (hcover hyE) with ⟨x, hxt, hyV⟩
-  have hp : (i, y) ∈ A x x.2 ×ˢ V x x.2 :=
+  have hp : (i, y) ∈ A x x.property ×ˢ V x x.property :=
     ⟨Set.mem_iInter₂.1 hi x hxt, hyV⟩
-  exact hsub x x.2 hp
+  exact hsub x x.property hp
 
 /--
 If the upper half-relaxed limit satisfies
@@ -415,13 +415,13 @@ theorem eventually_forall_sub_test_lt_of_isCompact_upperHalfRelaxedLimit_sub_tes
     intro x hx
     exact mem_of_superset (nhdsWithin_mono x hEC (hV x hx)) fun y hy => hy
   rcases hEcompact.elim_nhdsWithin_subcover' V hVE with ⟨t, hcover⟩
-  have hAfin : (⋂ x ∈ t, A x x.2) ∈ l :=
-    (Filter.biInter_finset_mem t).2 fun x _ => hA x x.2
+  have hAfin : (⋂ x ∈ t, A x x.property) ∈ l :=
+    (Filter.biInter_finset_mem t).2 fun x _ => hA x x.property
   filter_upwards [hAfin] with i hi y hyE
   rcases Set.mem_iUnion₂.1 (hcover hyE) with ⟨x, hxt, hyV⟩
-  have hp : (i, y) ∈ A x x.2 ×ˢ V x x.2 :=
+  have hp : (i, y) ∈ A x x.property ×ˢ V x x.property :=
     ⟨Set.mem_iInter₂.1 hi x hxt, hyV⟩
-  exact hsub x x.2 hp
+  exact hsub x x.property hp
 
 /--
 Compact lower bound for `uᵢ - φ` from strict lower half-relaxed test bounds.
@@ -451,13 +451,13 @@ theorem eventually_forall_lt_sub_test_of_lt_isCompact_lowerHalfRelaxedLimit_sub_
     intro x hx
     exact mem_of_superset (nhdsWithin_mono x hEC (hV x hx)) fun y hy => hy
   rcases hEcompact.elim_nhdsWithin_subcover' V hVE with ⟨t, hcover⟩
-  have hAfin : (⋂ x ∈ t, A x x.2) ∈ l :=
-    (Filter.biInter_finset_mem t).2 fun x _ => hA x x.2
+  have hAfin : (⋂ x ∈ t, A x x.property) ∈ l :=
+    (Filter.biInter_finset_mem t).2 fun x _ => hA x x.property
   filter_upwards [hAfin] with i hi y hyE
   rcases Set.mem_iUnion₂.1 (hcover hyE) with ⟨x, hxt, hyV⟩
-  have hp : (i, y) ∈ A x x.2 ×ˢ V x x.2 :=
+  have hp : (i, y) ∈ A x x.property ×ˢ V x x.property :=
     ⟨Set.mem_iInter₂.1 hi x hxt, hyV⟩
-  exact hsub x x.2 hp
+  exact hsub x x.property hp
 
 /--
 If `a < upperHalfRelaxedLimit uᵢ l C x`, then every member of

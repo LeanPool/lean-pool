@@ -309,7 +309,7 @@ theorem sub_affineMinimizerMap_apply_mem (K : ClosedSubmodule ℝ V)
   have h_eq : affineMinimizerMap K B hB x - x = (correctionMap K B hB x : V) := by
     simp [affineMinimizerMap]
   rw [h_eq]
-  exact (correctionMap K B hB x).2
+  exact (correctionMap K B hB x).property
 
 theorem affineMinimizerMap_firstVariation (K : ClosedSubmodule ℝ V)
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : IsCoercive B) (x : V) (w : K.toSubmodule) :

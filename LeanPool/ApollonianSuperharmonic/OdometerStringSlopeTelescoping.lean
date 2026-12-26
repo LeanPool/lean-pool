@@ -41,9 +41,9 @@ theorem odometerStringSlopeTelescoping
         CircleMatrix C 0 1 * ((TileCentroid V).2 - (TileCentroid U).2) ∧
       t.2 - s.2 = CircleMatrix C 1 0 * ((TileCentroid V).1 - (TileCentroid U).1) +
         CircleMatrix C 1 1 * ((TileCentroid V).2 - (TileCentroid U).2) := by
-  obtain ⟨s, _, hsg, _⟩ := P4250T1DefinedHalfIntegralSlope C.1.1 U g C.2
+  obtain ⟨s, _, hsg, _⟩ := P4250T1DefinedHalfIntegralSlope C.val.val U g C.property
     (List.forall₂_zip hf.2.1 hU)
-  obtain ⟨t, _, htk, _⟩ := P4250T1DefinedHalfIntegralSlope C.1.1 V k C.2
+  obtain ⟨t, _, htk, _⟩ := P4250T1DefinedHalfIntegralSlope C.val.val V k C.property
     (List.forall₂_zip hr.2.1 hV)
   let invariant := fun X : ProtoTile × PartialOdometer =>
     let p := (PartialOdometerSlope X.2).getD (0, 0)

@@ -88,8 +88,8 @@ theorem P3723T1GridDiskBoundaryStars {ι : Type}
   have hgcont : ∀ i, Continuous (g i) := by
     intro i
     have hRcont : Continuous (R i) :=
-      Continuous.subtype_mk (continuous_subtype_val.comp (r i).continuous) _
-    exact continuous_subtype_val.comp (h.symm.continuous.comp hRcont)
+      Continuous.subtype_mk (continuous_subtypeVal.comp (r i).continuous) _
+    exact continuous_subtypeVal.comp (h.symm.continuous.comp hRcont)
   have hginj : ∀ i, Function.Injective (g i) := by
     intro i s t hst
     apply (r i).injective

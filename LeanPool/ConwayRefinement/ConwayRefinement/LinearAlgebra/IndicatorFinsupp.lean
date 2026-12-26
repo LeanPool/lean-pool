@@ -42,7 +42,7 @@ theorem indicatorFinsupp_apply_of_mem (L : Set M) {y : M} (h : y ∈ L) (z : L) 
 
 theorem indicatorFinsupp_apply_of_notMem (L : Set M) {y : M} (h : y ∉ L) (z : L) :
     L.indicatorFinsupp R y z = 0 := by
-  rw [indicatorFinsupp, dite_eq_right h, Finsupp.zero_apply]
+  rw [indicatorFinsupp, dite_eq_right h, zero_apply]
 
 /-- The indicator of `y` evaluated at the basis vector of `y` itself is `1`. -/
 theorem indicatorFinsupp_apply_self (L : Set M) {y : M} (h : y ∈ L) :

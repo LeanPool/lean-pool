@@ -144,7 +144,7 @@ theorem dense_isOpen_analyticAt_of_separately_analytic_fin_two
     (hf : ∀ z ∈ U, ∀ i, AnalyticAt ℂ (fun w => f (update z i w)) (z i)) :
     Dense {z : U | AnalyticAt ℂ f z} ∧ IsOpen {z : U | AnalyticAt ℂ f z} := by
   refine ⟨dense_iff_inter_open.mpr ?_,
-    (isOpen_analyticAt ℂ f).preimage continuous_subtype_val⟩
+    (isOpen_analyticAt ℂ f).preimage continuous_subtypeVal⟩
   intro V hV hne
   have hVU : Subtype.val '' V ⊆ U := by rintro _ ⟨z, _, rfl⟩; exact z.property
   obtain ⟨z, ⟨w, hw, rfl⟩, ha⟩ := exists_analyticAt_of_separately_analytic_fin_two

@@ -90,7 +90,7 @@ private lemma bf_forth_back
   obtain ⟨s₁, h₁, h₂, hg₁, h₃⟩ := hforth s g
   obtain ⟨s₂, h₄, h₅, hh₂, h₆⟩ := hback s₁ h
   exact ⟨s₂, h₁.trans h₄, h₂.trans h₅, h₄ hg₁, hh₂,
-         fun a ↦ by simpa [h₃ a] using h₆ ⟨a, h₁ a.2⟩⟩
+         fun a ↦ by simpa [h₃ a] using h₆ ⟨a, h₁ a.property⟩⟩
 
 /-- The ℕ-indexed chain of `BFIsoStep`s, covering one element of G and H at each stage. -/
 private noncomputable def bf_chain
@@ -144,7 +144,7 @@ private lemma bf_chain_compat
   | refl => rfl
   | @step n hmn ih =>
     obtain ⟨hle, _, _, _, h⟩ := bf_chain_step_props p hforth hback enumG enumH n
-    exact h ⟨a, bf_chain_A_le p hforth hback enumG enumH hmn a.2⟩ ▸ ih
+    exact h ⟨a, bf_chain_A_le p hforth hback enumG enumH hmn a.property⟩ ▸ ih
 
 omit hp in
 /-- The B-subgroups of the chain are monotone. -/

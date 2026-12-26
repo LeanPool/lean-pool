@@ -165,21 +165,21 @@ private lemma det_vanishing_of_all_ge {t : ℕ → ℂ} {a b : ℕ}
     have hS_card : S.card = a + 1 :=
       (Finset.card_image_of_injective _ hInj).trans (Finset.card_fin _)
     set e := S.orderIsoOfFin hS_card
-    set ρ : Fin (a + 1) → ℤ := fun i => (e (Fin.rev i)).1
+    set ρ : Fin (a + 1) → ℤ := fun i => (e (Fin.rev i)).val
     have hρ_anti : StrictAnti ρ := fun i j hij =>
       Subtype.coe_lt_coe.mpr (e.strictMono (Fin.rev_lt_rev.mpr hij))
     have hρ_lb : (b : ℤ) - a ≤ ρ (Fin.last a) := by
-      change (b : ℤ) - a ≤ (e (Fin.rev (Fin.last a))).1
+      change (b : ℤ) - a ≤ (e (Fin.rev (Fin.last a))).val
       have hrev : Fin.rev ((Fin.last a) : Fin (a + 1)) =
           ⟨0, by omega⟩ := Fin.ext (by simp [Fin.rev])
       rw [hrev]
-      obtain ⟨k, _, hk⟩ := Finset.mem_image.mp (e ⟨0, by omega⟩).2
+      obtain ⟨k, _, hk⟩ := Finset.mem_image.mp (e ⟨0, by omega⟩).property
       rw [← hk]; exact hg k
     have h_det_zero := det_vanishing_of_strictAnti hvan hρ_anti hρ_lb
     -- Build a permutation σ where g (σ_fun i) = ρ i
     have hρ_range : ∀ i, ∃ k, g k = ρ i := by
       intro i
-      obtain ⟨k, _, hk⟩ := Finset.mem_image.mp (e (Fin.rev i)).2
+      obtain ⟨k, _, hk⟩ := Finset.mem_image.mp (e (Fin.rev i)).property
       exact ⟨k, hk⟩
     choose σ_fun hσ using hρ_range
     have hσ_inj : Function.Injective σ_fun := fun i j hij =>
@@ -247,7 +247,7 @@ theorem exists_recurrence_of_schurDet_vanishing {t : ℕ → ℂ} {a b : ℕ}
       hLI.comp _ eB.injective
     -- Each basis element is v(ρ_i) for some ρ_i ≥ b-a
     have hg_mem : ∀ i, (eB i).val ∈ v '' {ρ | (b : ℤ) - a ≤ ρ} :=
-      fun i => hBS (eB i).2
+      fun i => hBS (eB i).property
     choose ρ_vals hρ_ge hρ_eq using
       (fun i => (Set.mem_image _ _ _).mp (hg_mem i))
     -- The matrix M has det = 0 by Stage 2, but LI implies det ≠ 0

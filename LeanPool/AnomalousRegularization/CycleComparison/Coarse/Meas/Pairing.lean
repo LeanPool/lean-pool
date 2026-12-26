@@ -68,7 +68,7 @@ theorem compactTestPeriodization_eq_of_tsupport {φ : Vec 2 → ℝ}
     by_contra hne
     have hmem : x + (z : Vec 2) ∈ AVenhance.unitCube :=
       hφ (subset_tsupport φ (Function.mem_support.mpr hne))
-    have hz' : (z : Vec 2) ∈ WeakGradientPeriodization.PeriodLattice := z.2
+    have hz' : (z : Vec 2) ∈ WeakGradientPeriodization.PeriodLattice := z.property
     have hint : ∀ i, ∃ m : ℤ, (z : Vec 2) i = m := by
       have h := ((Pi.basisFun ℝ (Fin 2)).mem_span_iff_repr_mem ℤ (z : Vec 2)).mp hz'
       intro i
@@ -355,7 +355,7 @@ theorem mulVec {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} (hJ : ∀ i j, Measurab
   refine measurable_pi_iff.mpr fun i => ?_
   simp only [Matrix.mulVec, dotProduct]
   refine Finset.measurable_sum _ fun j _ => ?_
-  exact ((hJ i j).comp (measurable_subtype_coe.comp measurable_fst)).mul
+  exact ((hJ i j).comp (measurable_subtypeVal.comp measurable_fst)).mul
     ((measurable_pi_apply j).comp hΨ)
 
 end Basic
@@ -409,7 +409,7 @@ theorem fderiv_apply {Ψ : ℝ → Vec 2 → F} (hΨ : JointlyMeas t₀ t₁ Ψ)
       measurable_fst.prodMk (measurable_snd.add_const _)
     exact ((hΨ.comp hm).sub hΨ).const_smul _
   · refine tendsto_pi_nhds.2 fun q => ?_
-    have hq := (hd q.1 q.1.2) q.2
+    have hq := (hd q.1 q.1.property) q.2
     have h1 : HasDerivAt (fun r : ℝ => q.2 + r • v) v 0 := by
       simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add q.2
     have h2 : HasDerivAt (fun r : ℝ => Ψ q.1 (q.2 + r • v)) (fderiv ℝ (Ψ q.1) q.2 v) 0 := by
@@ -495,7 +495,7 @@ def tvalL2 {K : ℕ} (U : TorusHk K F) : Lp F 2 (volume.restrict AVenhance.unitC
 
 omit [BorelSpace F] [MeasurableSpace F] in
 theorem continuous_tvalL2 {K : ℕ} : Continuous (tvalL2 (K := K) (F := F)) :=
-  (PiLp.continuous_apply 2 _ (valueIndex2 K)).comp continuous_subtype_val
+  (PiLp.continuous_apply 2 _ (valueIndex2 K)).comp continuous_subtypeVal
 
 omit [BorelSpace F] [MeasurableSpace F] in
 theorem tvalL2_ae {K : ℕ} (U : TorusHk K F) :

@@ -99,6 +99,7 @@ def ConcaveAt (q r : ℝ) : Prop :=
       t • TensorProduct.mapL (A₁ ^ q) (B₁ ^ r) + s • TensorProduct.mapL (A₂ ^ q) (B₂ ^ r) ≤
         TensorProduct.mapL ((t • A₁ + s • A₂) ^ q) ((t • B₁ + s • B₂) ^ r)
 
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
 /-- Base case `(0, 0)`: both sides equal `mapL 1 1`. -/
 theorem concaveAt_zero_zero : ConcaveAt (E := E) (F := F) 0 0 := by
   intro A₁ A₂ hA₁ hA₂ B₁ B₂ hB₁ hB₂ t s ht hs hts
@@ -108,6 +109,7 @@ theorem concaveAt_zero_zero : ConcaveAt (E := E) (F := F) 0 0 := by
     CFC.rpow_zero _ (convex_isStrictlyPositive hB₁ hB₂ ht hs hts).nonneg,
     ← add_smul, hts, one_smul]
 
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
 /-- Base case `(1, 0)`: both sides equal `mapL (t•A₁ + s•A₂) 1` by `mapL`-bilinearity in the
 first argument. The `change` bridges ℝ-smul on the ℂ-CLM to ℂ-smul (defeq via the algebra
 tower, but `IsScalarTower ℝ ℂ (E →L[ℂ] E)` isn't auto-synthesized for `mapL_smul_left` to fire
@@ -124,6 +126,7 @@ theorem concaveAt_one_zero : ConcaveAt (E := E) (F := F) 1 0 := by
   rw [TensorProduct.mapL_add_left, TensorProduct.mapL_smul_left,
     TensorProduct.mapL_smul_left]
 
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
 /-- Base case `(0, 1)`: both sides equal `mapL 1 (t•B₁ + s•B₂)` by `mapL`-bilinearity in the
 second argument. Mirror of `concaveAt_one_zero`. -/
 theorem concaveAt_zero_one : ConcaveAt (E := E) (F := F) 0 1 := by
@@ -181,8 +184,11 @@ theorem concaveAt_midpoint {q₁ r₁ q₂ r₂ : ℝ}
     · -- RHS-arg-1 strict-pos via `mapL_isStrictlyPositive` on the combined base.
       exact hmapL htA htB q₁ r₁
     · -- LHS-arg-2 nonneg via add+smul of `(q₂, r₂)`-strict.nonneg.
-      exact add_nonneg (smul_nonneg ht (hmapL hA₁ hB₁ q₂ r₂).nonneg)
-        (smul_nonneg hs (hmapL hA₂ hB₂ q₂ r₂).nonneg)
+      exact add_nonneg
+        (nonneg_iff_isPositive.mpr
+          ((nonneg_iff_isPositive.mp (hmapL hA₁ hB₁ q₂ r₂).nonneg).smul_real_of_nonneg ht))
+        (nonneg_iff_isPositive.mpr
+          ((nonneg_iff_isPositive.mp (hmapL hA₂ hB₂ q₂ r₂).nonneg).smul_real_of_nonneg hs))
     · -- RHS-arg-2 nonneg.
       exact (hmapL htA htB q₂ r₂).nonneg
     · -- Arg-1 inequality: invoke `(q₁, r₁)` concavity.
@@ -299,6 +305,7 @@ generic Hilbert-space level), which is real-linear (inner-product distributivity
 Loewner-monotone (`IsPositive.re_inner_nonneg_right`). The bundle matches Mathlib's
 `LinearMap.tracePositiveLinearMap` precedent for trace-as-PSD-monotone. -/
 
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
 /-- **Abstract `ConcaveAt`-via-PSD-functional**: a `PositiveLinearMap` `Φ` over `ℝ` (i.e.
 real-linear + Loewner-monotone) carries the operator-concavity inequality of `ConcaveAt q r`
 through to a real-concavity inequality on the values `Φ (mapL (Aᵢ^q) (Bᵢ^r))`.

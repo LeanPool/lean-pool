@@ -139,7 +139,7 @@ def _root_.BruhatTits.Lattice.quotientRestrictScalarsEquiv (L : Lattice R) :
   invFun M := {
       toAddSubmonoid := M.toAddSubmonoid
       smul_mem' := fun r _ hx ↦
-        Quotient.inductionOn' r (fun r ↦ Submodule.smul_mem _ r hx)
+        Quotient.inductionOn r (fun r ↦ Submodule.smul_mem _ r hx)
     }
   left_inv _ := rfl
   right_inv _ := rfl

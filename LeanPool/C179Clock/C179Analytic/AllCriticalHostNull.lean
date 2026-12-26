@@ -71,7 +71,7 @@ theorem analytic_critical_values_haar_null (m n : ℕ) {W : Set (Coord m)} (hW :
         exact htr y hy hc.2
       obtain ⟨T,hTc,hTF,he⟩ := TopologicalSpace.isOpen_sUnion_countable Fam (fun _ h => h.1)
       let : Countable T := hTc.to_subtype
-      have hT : μ (⋃ i : T, F '' (i.val ∩ C)) = 0 := measure_iUnion_null (fun i => (hTF i.2).2)
+      have hT : μ (⋃ i : T, F '' (i.val ∩ C)) = 0 := measure_iUnion_null (fun i => (hTF i.property).2)
       apply measure_mono_null _ (measure_union_null hZ hT)
       rintro _ ⟨x,hx,rfl⟩
       by_cases hz : fderiv ℝ F x = 0

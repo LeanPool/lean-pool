@@ -243,8 +243,8 @@ theorem stripModel (a b c : ℝ) (r : ℝ → ℝ) (hab : a < b)
       (hr.comp continuous_fst.continuousOn (fun _ hp ↦ ⟨hp.1.le, hp.2.le⟩) :
         ContinuousOn (fun p : ℝ × ℝ ↦ r p.1) S).domRestrict
     have hopen : IsOpen {p : S | c < p.val.2 ∧ p.val.2 < r p.val.1} :=
-      (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).inter
-        (isOpen_lt (continuous_snd.comp continuous_subtype_val) hroofS)
+      (isOpen_lt continuous_const (continuous_snd.comp continuous_subtypeVal)).inter
+        (isOpen_lt (continuous_snd.comp continuous_subtypeVal) hroofS)
     have heq : (Subtype.val : S → ℝ × ℝ) ''
         {p : S | c < p.val.2 ∧ p.val.2 < r p.val.1} = U := by
       ext p

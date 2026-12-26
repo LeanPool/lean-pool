@@ -182,9 +182,9 @@ non-degenerate sub-family. A thin specialisation of the lemma `Finset.sum_congr_
 support set `{i | w i ≠ 0}`. -/
 private theorem sum_eq_sum_subtype_ne_zero {α M : Type*} [Fintype α] [AddCommMonoid M]
     (w : α → ℝ) (g : α → M) (hg : ∀ i, w i = 0 → g i = 0) :
-    ∑ i, g i = ∑ i : {i : α // w i ≠ 0}, g i.1 := by
+    ∑ i, g i = ∑ i : {i : α // w i ≠ 0}, g i.val := by
   classical
-  exact Finset.sum_congr_set {i | w i ≠ 0} g (fun i => g i.1) (fun _ _ => rfl)
+  exact Finset.sum_congr_set {i | w i ≠ 0} g (fun i => g i.val) (fun _ _ => rfl)
     (fun x hx => hg x (not_not.mp hx))
 
 /-- **Entropy from a rank-one family orthonormal on its support** (the degenerate-weight
@@ -200,13 +200,13 @@ whose full index family is orthonormal only on the support (the non-zero eigenva
 because distinct summands have orthogonal supports. -/
 theorem State.vonNeumannEntropy_eq_entropy_of_rankOne_sum_orthonormal_on_ne_zero
     (ρ : State S) {e : ι → S.space} (w : ι → ℝ)
-    (he : Orthonormal ℂ (fun i : {i : ι // w i ≠ 0} => e i.1))
+    (he : Orthonormal ℂ (fun i : {i : ι // w i ≠ 0} => e i.val))
     (hop : ρ.op = ∑ i, (w i : ℂ) • (InnerProductSpace.rankOne ℂ (e i)) (e i)) :
     ρ.vonNeumannEntropy = Real.entropy w := by
   have hop' : ρ.op = ∑ i : {i : ι // w i ≠ 0},
-      (w i.1 : ℂ) • (InnerProductSpace.rankOne ℂ (e i.1)) (e i.1) := by
+      (w i.val : ℂ) • (InnerProductSpace.rankOne ℂ (e i.val)) (e i.val) := by
     rw [hop]; exact sum_eq_sum_subtype_ne_zero w _ (fun i hi => by simp [hi])
-  rw [ρ.vonNeumannEntropy_eq_entropy_of_orthonormal_rankOne_sum he (fun i => w i.1) hop',
+  rw [ρ.vonNeumannEntropy_eq_entropy_of_orthonormal_rankOne_sum he (fun i => w i.val) hop',
     Real.entropy_eq, Real.entropy_eq]
   exact (sum_eq_sum_subtype_ne_zero w (fun i => (w i).negMulLog)
     (fun i hi => by simp [hi, Real.negMulLog_zero])).symm

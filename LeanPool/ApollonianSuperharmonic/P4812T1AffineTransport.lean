@@ -22,6 +22,29 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem face_enumeration_bijective {L : AddSubgroup GaussianInt}
+    (k : (Int × Int) ≃+ L) {F : Type*} (up down : (Int × Int) → F)
+    (hu : Function.Injective up) (hd : Function.Injective down)
+    (hud : ∀ x y, up x ≠ down y) (hall : ∀ f, (∃ x, f = up x) ∨ ∃ x, f = down x) :
+    Function.Bijective (Sum.elim (fun x => up (k.symm x)) (fun x => down (k.symm x))) := by
+  let ev : Sum L L → F := Sum.elim (fun x => up (k.symm x)) (fun x => down (k.symm x))
+  change Function.Bijective ev
+  constructor
+  · intro f g h
+    cases f with
+    | inl x =>
+      cases g with
+      | inl y => exact congrArg Sum.inl (k.symm.injective (hu h))
+      | inr y => exact (hud _ _ h).elim
+    | inr x =>
+      cases g with
+      | inl y => exact (hud _ _ h.symm).elim
+      | inr y => exact congrArg Sum.inr (k.symm.injective (hd h))
+  · intro f
+    rcases hall f with ⟨x, rfl⟩ | ⟨x, rfl⟩
+    · exact ⟨.inl (k x), by simp [ev]⟩
+    · exact ⟨.inr (k x), by simp [ev]⟩
+
 theorem P4812T1AffineTransport
     (L : AddSubgroup GaussianInt) (k : (Int × Int) ≃+ L)
     (P : PlaneTriangulation (Int × Int))
@@ -57,22 +80,7 @@ theorem P4812T1AffineTransport
   classical
   let ev : Sum L L → P.Face := Sum.elim (fun x => up (k.symm x))
     (fun x => down (k.symm x))
-  have hev : Function.Bijective ev := by
-    constructor
-    · intro f g h
-      cases f with
-      | inl x =>
-        cases g with
-        | inl y => exact congrArg Sum.inl (k.symm.injective (hu h))
-        | inr y => exact (hud _ _ h).elim
-      | inr x =>
-        cases g with
-        | inl y => exact (hud _ _ h.symm).elim
-        | inr y => exact congrArg Sum.inr (k.symm.injective (hd h))
-    · intro f
-      rcases hall f with ⟨x, rfl⟩ | ⟨x, rfl⟩
-      · exact ⟨.inl (k x), by simp [ev]⟩
-      · exact ⟨.inr (k x), by simp [ev]⟩
+  have hev : Function.Bijective ev := face_enumeration_bijective k up down hu hd hud hall
   let faces := Equiv.ofBijective ev hev
   let Q : PlaneTriangulation L := {
     adjacent := fun x y => P.adjacent (k.symm x) (k.symm y)

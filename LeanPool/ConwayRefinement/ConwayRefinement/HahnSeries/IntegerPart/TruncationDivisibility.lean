@@ -64,7 +64,7 @@ private theorem support_embeddedClosedBallInverse_add_tail_subset_Iio
   obtain ⟨y, hy, z, hz, rfl⟩ := HahnSeries.support_mul_subset hg
   obtain ⟨y', _, hy'⟩ := HahnSeries.support_embDomain_subset hy
   subst y
-  have hyClosed : (y' : G) ∈ closedBall K c := y'.2
+  have hyClosed : (y' : G) ∈ closedBall K c := y'.property
   have hzTail : z ∉ closedBall K c := by
     intro hzClosed
     have hdisjoint := support_sub_T_disjoint_closedBall (K := K) c x

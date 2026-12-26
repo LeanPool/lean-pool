@@ -52,7 +52,7 @@ theorem ae_double_tail {α : Type*} [MeasurableSpace α] (ν : Measure α)
         change ENNReal.ofReal (Real.exp (-2 * (k + 1 : ℝ) * (M + 1 : ℝ))) ≤ r ^ k * r ^ M
         rw [← pow_add]
         dsimp [r]
-        rw [← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul]
+        rw [← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul]
         apply ENNReal.ofReal_le_ofReal
         apply Real.exp_le_exp.mpr
         push_cast

@@ -414,23 +414,23 @@ end Lemmas
 
 /-- The map `J φ = g (φ, ∇φ)`. -/
 def Jmap (a b : ℝ) (B : Set (Vec 2)) : testSub b →ₗ[ℝ] Tri (mu a b B) where
-  toFun φ := toX (wjet b φ.1) (memLp_wjet φ.2)
+  toFun φ := toX (wjet b φ.val) (memLp_wjet φ.property)
   map_add' φ ψ :=
-    toX_add _ _ _ _ (memLp_wjet φ.2) (memLp_wjet ψ.2) (fun p c => by
-      rw [Submodule.coe_add, wjet_add φ.2 ψ.2]; rfl)
+    toX_add _ _ _ _ (memLp_wjet φ.property) (memLp_wjet ψ.property) (fun p c => by
+      rw [Submodule.coe_add, wjet_add φ.property ψ.property]; rfl)
   map_smul' r φ :=
-    toX_smul r _ _ _ (memLp_wjet φ.2) (fun p c => by
-      rw [Submodule.coe_smul, wjet_smul r φ.2]; rfl)
+    toX_smul r _ _ _ (memLp_wjet φ.property) (fun p c => by
+      rw [Submodule.coe_smul, wjet_smul r φ.property]; rfl)
 
 /-- The map `T φ = (-∂τφ, ∇φ)`. -/
 def Tmap (a b : ℝ) (B : Set (Vec 2)) : testSub b →ₗ[ℝ] Tri (mu a b B) where
-  toFun φ := toX (tjet φ.1) (memLp_tjet φ.2)
+  toFun φ := toX (tjet φ.val) (memLp_tjet φ.property)
   map_add' φ ψ :=
-    toX_add _ _ _ _ (memLp_tjet φ.2) (memLp_tjet ψ.2) (fun p c => by
-      rw [Submodule.coe_add, tjet_add φ.2 ψ.2]; rfl)
+    toX_add _ _ _ _ (memLp_tjet φ.property) (memLp_tjet ψ.property) (fun p c => by
+      rw [Submodule.coe_add, tjet_add φ.property ψ.property]; rfl)
   map_smul' r φ :=
-    toX_smul r _ _ _ (memLp_tjet φ.2) (fun p c => by
-      rw [Submodule.coe_smul, tjet_smul r φ.2]; rfl)
+    toX_smul r _ _ _ (memLp_tjet φ.property) (fun p c => by
+      rw [Submodule.coe_smul, tjet_smul r φ.property]; rfl)
 
 end AVRegularity.Applications.HeatReplacement
 end
@@ -553,26 +553,29 @@ theorem pair_sub_half_nrm {φ : ℝ × Vec 2 → ℝ} {p : ℝ × Vec 2} (hp : p
 
 theorem coercive {φ : testSub b} (hab : a < b) (hB : MeasurableSet B) :
     (1 / 2 : ℝ) * ‖Jmap a b B φ‖ ^ 2 ≤ ⟪Jmap a b B φ, Tmap a b B φ⟫_ℝ := by
-  have hJ := memLp_wjet (a := a) (B := B) φ.2
-  have hT := memLp_tjet (a := a) (B := B) φ.2
-  have e1 : ‖Jmap a b B φ‖ ^ 2 = ∫ p in Om a b B, ∑ c, wjet b φ.1 p c * wjet b φ.1 p c :=
+  have hJ := memLp_wjet (a := a) (B := B) φ.property
+  have hT := memLp_tjet (a := a) (B := B) φ.property
+  have e1 : ‖Jmap a b B φ‖ ^ 2 = ∫ p in Om a b B, ∑ c, wjet b φ.val p c * wjet b φ.val p c :=
     norm_sq_toX _ hJ
-  have e2 : ⟪Jmap a b B φ, Tmap a b B φ⟫_ℝ = ∫ p in Om a b B, ∑ c, wjet b φ.1 p c * tjet φ.1 p c :=
+  have e2 : ⟪Jmap a b B φ, Tmap a b B φ⟫_ℝ =
+      ∫ p in Om a b B, ∑ c, wjet b φ.val p c * tjet φ.val p c :=
     inner_toX _ _ hJ hT
   rw [e1, e2]
   have iN := integrable_sum_mul hJ hJ
   have iP := integrable_sum_mul hJ hT
-  have iK := integrable_timeTerm a b B φ.2
-  have hmono : ∫ p in Om a b B, (1 / 2 * (∑ c, wjet b φ.1 p c * wjet b φ.1 p c) + timeTerm b φ.1 p)
-      ≤ ∫ p in Om a b B, ∑ c, wjet b φ.1 p c * tjet φ.1 p c := by
+  have iK := integrable_timeTerm a b B φ.property
+  have hmono : ∫ p in Om a b B,
+      (1 / 2 * (∑ c, wjet b φ.val p c * wjet b φ.val p c) + timeTerm b φ.val p)
+      ≤ ∫ p in Om a b B, ∑ c, wjet b φ.val p c * tjet φ.val p c := by
     refine setIntegral_mono_on ((iN.const_mul _).add iK) iP (measurableSet_Ioo.prod hB) ?_
     intro p hp
     exact pair_sub_half_nrm hp.1.2
-  have hsplit : ∫ p in Om a b B, (1 / 2 * (∑ c, wjet b φ.1 p c * wjet b φ.1 p c) + timeTerm b φ.1 p)
-      = 1 / 2 * (∫ p in Om a b B, ∑ c, wjet b φ.1 p c * wjet b φ.1 p c)
-        + ∫ p in Om a b B, timeTerm b φ.1 p := by
+  have hsplit : ∫ p in Om a b B,
+      (1 / 2 * (∑ c, wjet b φ.val p c * wjet b φ.val p c) + timeTerm b φ.val p)
+      = 1 / 2 * (∫ p in Om a b B, ∑ c, wjet b φ.val p c * wjet b φ.val p c)
+        + ∫ p in Om a b B, timeTerm b φ.val p := by
     rw [integral_add (iN.const_mul _) iK, integral_const_mul]
-  have hK := integral_timeTerm_nonneg (B := B) hab φ.2
+  have hK := integral_timeTerm_nonneg (B := B) hab φ.property
   linarith
 
 end AVRegularity.Applications.HeatReplacement
@@ -651,7 +654,7 @@ variable {a b : ℝ} {B : Set (Vec 2)}
 differences go to zero. -/
 theorem tendsto_sq_diff (z : Tri (mu a b B)) (φ : ℕ → testSub b)
     (hφ : Tendsto (fun n => Jmap a b B (φ n)) atTop (𝓝 z)) (c : Fin 3) :
-    Tendsto (fun n => ∫ p, (wjet b (φ n).1 p c - (z c : ℝ × Vec 2 → ℝ) p) ^ 2 ∂(mu a b B))
+    Tendsto (fun n => ∫ p, (wjet b (φ n).val p c - (z c : ℝ × Vec 2 → ℝ) p) ^ 2 ∂(mu a b B))
       atTop (𝓝 0) := by
   have h1 : Tendsto (fun n => ‖Jmap a b B (φ n) - z‖) atTop (𝓝 0) :=
     tendsto_iff_norm_sub_tendsto_zero.1 hφ
@@ -663,9 +666,10 @@ theorem tendsto_sq_diff (z : Tri (mu a b B)) (φ : ℕ → testSub b)
   rw [← real_inner_self_eq_norm_sq, inner_Lp_real]
   refine integral_congr_ae ?_
   have e1 : ((Jmap a b B (φ n) - z) c : ℝ × Vec 2 → ℝ)
-      =ᵐ[mu a b B] fun p => wjet b (φ n).1 p c - (z c : ℝ × Vec 2 → ℝ) p := by
+      =ᵐ[mu a b B] fun p => wjet b (φ n).val p c - (z c : ℝ × Vec 2 → ℝ) p := by
     have := Lp.coeFn_sub (Jmap a b B (φ n) c) (z c)
-    filter_upwards [this, toX_coeFn (wjet b (φ n).1) (memLp_wjet (a := a) (B := B) (φ n).2) c]
+    filter_upwards [this, toX_coeFn (wjet b (φ n).val)
+      (memLp_wjet (a := a) (B := B) (φ n).property) c]
       with p hp hq
     rw [PiLp.sub_apply, hp, Pi.sub_apply]
     exact congrArg (· - (z c : ℝ × Vec 2 → ℝ) p) hq
@@ -688,9 +692,9 @@ theorem slice_weak_gradient (z : Tri (mu a b B))
     refine hxlim.congr fun n => ?_
     exact (hφx n).symm
   set W : Fin 3 → ℝ × Vec 2 → ℝ := fun c => (z c : ℝ × Vec 2 → ℝ) with hW
-  set G : ℕ → Fin 3 → ℝ × Vec 2 → ℝ := fun n c p => wjet b (φ n).1 p c - W c p with hG
+  set G : ℕ → Fin 3 → ℝ × Vec 2 → ℝ := fun n c p => wjet b (φ n).val p c - W c p with hG
   have hGmem : ∀ n c, MemLp (G n c) 2 (mu a b B) := fun n c =>
-    (memLp_wjet (a := a) (B := B) (φ n).2 c).sub (Lp.memLp (z c))
+    (memLp_wjet (a := a) (B := B) (φ n).property c).sub (Lp.memLp (z c))
   have hGint : ∀ n c, Integrable (fun p => G n c p ^ 2) (mu a b B) := fun n c =>
     (hGmem n c).integrable_sq
   have hprod : mu a b B = (volume.restrict (Set.Ioo a b)).prod (volume.restrict B) :=
@@ -738,13 +742,13 @@ theorem slice_weak_gradient (z : Tri (mu a b B))
     squeeze_zero (fun k => integral_nonneg fun y => sq_nonneg _) (fun k => hle (s k) c) hτ
   refine hasWeakPartialDerivOn_of_L2_limit (U := B) i
     (u := fun y => W 0 (τ, y)) (d := fun y => W i.succ (τ, y))
-    (un := fun k y => wjet b (φ (s k)).1 (τ, y) 0)
-    (dn := fun k y => wjet b (φ (s k)).1 (τ, y) i.succ) ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    (un := fun k y => wjet b (φ (s k)).val (τ, y) 0)
+    (dn := fun k y => wjet b (φ (s k)).val (τ, y) i.succ) ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro k
     simp only [wjet_zero, wjet_succ]
-    exact slice_hasWeakPartial (φ (s k)).2 τ i B
-  · exact fun k => continuous_slice_wjet_zero (φ (s k)).2 τ
-  · exact fun k => continuous_slice_wjet_succ (φ (s k)).2 τ i
+    exact slice_hasWeakPartial (φ (s k)).property τ i B
+  · exact fun k => continuous_slice_wjet_zero (φ (s k)).property τ
+  · exact fun k => continuous_slice_wjet_succ (φ (s k)).property τ i
   · exact fun k => hmem (s k) 0
   · exact fun k => hmem (s k) i.succ
   · exact hzero 0
@@ -817,7 +821,7 @@ theorem sum_forceTri_sq {p : ℝ × Vec 2} (hp : p.1 ∈ Set.Ioo a b) (F : ℝ �
     ∑ c, forceTri b F p c * forceTri b F p c ≤ Real.exp (2 * (b - a)) * vecNormSq (F p) := by
   have h1 := exp_le_of_mem hp.1 b
   have h2 : Real.exp (b - p.1) ^ 2 ≤ Real.exp (2 * (b - a)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     exact Real.exp_le_exp.2 (by push_cast; nlinarith [hp.1, hp.2])
   simp only [Fin.sum_univ_three, forceTri, vecNormSq, vecDot, Fin.sum_univ_two,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,

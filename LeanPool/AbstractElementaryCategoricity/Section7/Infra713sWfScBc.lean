@@ -87,7 +87,7 @@ theorem infra_713s_wf_sc_bc (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   subst hxν
   have hfinx : Finite idx := hfin
   have hlt' : ∀ (α : Type u), Finite α → #α < ν := fun α _ =>
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite _ hμ)
   set x : TupleOver K S W hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩
     with hxdef
   let ix1 : Fin 1 → L.δ := fun _ => i0

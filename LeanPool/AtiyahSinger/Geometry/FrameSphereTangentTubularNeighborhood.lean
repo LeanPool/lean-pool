@@ -178,7 +178,7 @@ private def tubularNeighborhood_of_radialDerivative
   let c := b.continuousLinearEquivAt ℝ x (mem_baseSet_trivializationAt V B x)
   let d : V → N := fun u ↦ D ⟨x, c.symm u⟩
   have hd : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, F) ∞ d := by
-    apply (contMDiff_subtype_val.comp D.contMDiff_toFun).comp
+    apply (contMDiff_subtypeVal.comp D.contMDiff_toFun).comp
     intro u
     apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiffAt_const, ?_⟩

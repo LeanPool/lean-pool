@@ -57,17 +57,17 @@ def JointSample (n : ℕ) (d : (m : ℕ) → m ≤ n → 0 < m → FamilyCode K 
 theorem tupleCode_subtype {α : Type u} [LinearOrder α] {M : Model K.τ} (hM : K.Mem M)
     (base : α → M.carrier) (hbase : Function.Injective base) {H : Set α} {m : ℕ}
     (s : Finset (↥H)) (hs : s.card = m) :
-    tupleCode hM (fun x : ↥H => base x.1) (fun x y hxy => Subtype.ext (hbase hxy)) s hs =
+    tupleCode hM (fun x : ↥H => base x.val) (fun x y hxy => Subtype.ext (hbase hxy)) s hs =
       tupleCode hM base hbase (s.map (Function.Embedding.subtype (· ∈ H)))
         (by rw [Finset.card_map, hs]) := by
   let sα : Finset α := s.map (Function.Embedding.subtype (· ∈ H))
   have hsα : sα.card = m := by rw [Finset.card_map, hs]
-  have henum : (fun i => (s.orderEmbOfFin hs i).1) = ⇑(sα.orderEmbOfFin hsα) :=
+  have henum : (fun i => (s.orderEmbOfFin hs i).val) = ⇑(sα.orderEmbOfFin hsα) :=
     Finset.orderEmbOfFin_unique hsα
       (fun i => Finset.mem_map.mpr
         ⟨s.orderEmbOfFin hs i, Finset.orderEmbOfFin_mem s hs i, rfl⟩)
       (fun i j hij => Subtype.coe_lt_coe.mpr ((s.orderEmbOfFin hs).strictMono hij))
-  have hbase' : (fun i => base (s.orderEmbOfFin hs i).1) =
+  have hbase' : (fun i => base (s.orderEmbOfFin hs i).val) =
       fun i => base (sα.orderEmbOfFin hsα i) := by
     funext i
     exact congrArg base (congrFun henum i)
@@ -130,7 +130,7 @@ theorem exists_extend {n : ℕ} (T : Tower K n) :
   obtain ⟨α, _, M, hM, base, hbase, hαbig, hhom⟩ := T.joint (max R ν) htarget
   have hαR : R ≤ #α := (le_max_left R ν).trans hαbig
   let color : {s : Finset α // s.card = N} → FamilyCode K N ⊕ Enum K :=
-    fun s => Sum.inl (tupleCode hM base hbase s.1 s.2)
+    fun s => Sum.inl (tupleCode hM base hbase s.val s.property)
   obtain ⟨H, hH, paint, hpaint⟩ := erdos_color hξ hν hN hαR rfl color
   have hHinf : H.Infinite := aleph0_le_mk_set.mp (hν.trans hH)
   obtain ⟨t0, ht0sub, ht0card⟩ := Set.Infinite.exists_subset_card_eq (s := H) hHinf N
@@ -146,7 +146,7 @@ theorem exists_extend {n : ℕ} (T : Tower K n) :
       have hbigH : κc c ≤ #H :=
         (le_sum_apply κc c).trans (Order.le_succ _) |>.trans hH
       have hmono : JointSample N (extendColor T.color c) (κc c) := by
-        refine ⟨↥H, inferInstance, M, hM, fun x => base x.1,
+        refine ⟨↥H, inferInstance, M, hM, fun x => base x.val,
           fun x y hxy => Subtype.ext (hbase hxy), ?_, ?_⟩
         · simpa using hbigH
         · intro m hm hm0 s hs
@@ -164,7 +164,7 @@ theorem exists_extend {n : ℕ} (T : Tower K n) :
               intro x hx
               obtain ⟨y, _, hy⟩ := Finset.mem_map.mp hx
               rw [← hy]
-              exact y.2
+              exact y.property
             have hpaint' := hpaint sα hsα hsub
             have hc : tupleCode hM base hbase sα hsα = c := by
               have : color ⟨sα, hsα⟩ = Sum.inl c := hpaint'

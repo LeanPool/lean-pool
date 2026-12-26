@@ -179,7 +179,7 @@ public theorem exists_measure {S : Set Y} (hs : IsClosed S)
       filter_upwards [m] with i h
       rwa [map_sub, (A i).const, sub_nonneg, ← not_lt]
     have e := p _ h
-    simp only [ContinuousMap.sub_apply, ContinuousMap.const_apply,
+    simp only [sub_apply, ContinuousMap.const_apply,
       integral_sub (int f μ) (integrable_const b), integral_const,
       probReal_univ, one_smul, sub_nonneg] at e
     exact hb.not_ge e

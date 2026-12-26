@@ -397,7 +397,7 @@ private theorem metric_core_descent (i : ZMod 2) :
   change inner ℂ (C x (associatedVectorFiberMk hP ρ p hp u))
       (C x (associatedVectorFiberMk hP ρ p hp v)) = _
   rw [hcoord u, hcoord v]
-  simp only [C, L, e₀, LinearMap.comp_apply, LinearEquiv.coe_coe, Submodule.subtype_apply,
+  simp only [C, L, e₀, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Submodule.subtype_apply,
     LinearEquiv.apply_symm_apply]
   rw [← hQ]
   exact fock_spin_invariant m g u.val v.val

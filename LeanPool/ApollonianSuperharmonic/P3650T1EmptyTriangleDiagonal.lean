@@ -1396,9 +1396,9 @@ private theorem hconstOn :
   have hf : IsLocallyConstant f := by
     rw [IsLocallyConstant.iff_exists_open]
     intro z
-    obtain ⟨ρ, hρ, hstable⟩ := hlocal z.1 (hSC z.1 z.2)
-    let U : Set S := Subtype.val ⁻¹' Metric.ball z.1 ρ
-    refine ⟨U, Metric.isOpen_ball.preimage continuous_subtype_val, ?_, ?_⟩
+    obtain ⟨ρ, hρ, hstable⟩ := hlocal z.val (hSC z.val z.property)
+    let U : Set S := Subtype.val ⁻¹' Metric.ball z.val ρ
+    refine ⟨U, Metric.isOpen_ball.preimage continuous_subtypeVal, ?_, ?_⟩
     · exact Metric.mem_ball_self hρ
     · intro z' hz'
       have hsame := hstable z' hz'
@@ -1726,24 +1726,20 @@ private theorem hbaseAvoid :
       (TriangleDiagonalGeometry.hnotLeft n p E hempty hind hspan hcoordA hcoordB hcoordC x j
           hxb hxT hja hjb t hqt) (TriangleDiagonalGeometry.hnotRight n p
           E hempty hind hspan hcoordA hcoordB hcoordC x j hxb hxT)
-  have hzero := TriangleDiagonalGeometry.hzero n p E hind hspan x
-          j hxb t hqtq hline
+  have hzero := TriangleDiagonalGeometry.hzero n p E hind hspan x j hxb t hqtq hline
+  have hqt0 : 0 < A.coord 0 (q t) := TriangleDiagonalGeometry.hqt0At504 n p E hind hspan x j
+    hxb t hqtq
+  have hqt2 := TriangleDiagonalGeometry.hqt2At507 n p E hind hspan x j hxb t hqtq
+  have hn : (fun s => A.coord 0 (q s)) ⁻¹' Set.Ioi (0 : Real) ∈ nhds t :=
+    (hfc 0).continuousAt.preimage_mem_nhds
+      (isOpen_Ioi.mem_nhds hqt0)
+  have hn' : (fun s => A.coord 2 (q s)) ⁻¹' Set.Ioi (0 : Real) ∈ nhds t :=
+    (hfc 2).continuousAt.preimage_mem_nhds
+      (isOpen_Ioi.mem_nhds hqt2)
+  have hn'' := Filter.inter_mem hn hn'
+  obtain ⟨u, v, huv, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp hn''
   by_cases hposj : 0 < A.coord 1 (p.vertex j)
-  · have hqt0 : 0 < A.coord 0 (q t) := TriangleDiagonalGeometry.hqt0At504 n p E hind hspan x j
-      hxb t hqtq
-    have hqt2 := TriangleDiagonalGeometry.hqt2At507 n p E hind hspan x j
-        hxb t hqtq
-    have hn : (fun s => A.coord 0 (q s)) ⁻¹' Set.Ioi (0 : Real) ∈ nhds t :=
-      (hfc 0).continuousAt.preimage_mem_nhds
-        (isOpen_Ioi.mem_nhds hqt0)
-    have hn' : (fun s => A.coord 2 (q s)) ⁻¹' Set.Ioi (0 : Real) ∈ nhds t :=
-      (hfc 2).continuousAt.preimage_mem_nhds
-        (isOpen_Ioi.mem_nhds hqt2)
-    have hn'' : (fun s => A.coord 0 (q s)) ⁻¹' Set.Ioi (0 : Real) ∩
-        (fun s => A.coord 2 (q s)) ⁻¹' Set.Ioi (0 : Real) ∈ nhds t :=
-      Filter.inter_mem hn hn'
-    obtain ⟨u, v, huv, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp hn''
-    have hlow : max u 0 < t := max_lt_iff.mpr ⟨huv.1, ht'.1⟩
+  · have hlow : max u 0 < t := max_lt_iff.mpr ⟨huv.1, ht'.1⟩
     obtain ⟨s, hus, hst⟩ := exists_between hlow
     have hs01 : s ∈ Set.Ioo (0 : Real) 1 := ⟨lt_of_le_of_lt (le_max_right _ _) hus,
       hst.trans ht'.2⟩
@@ -1761,25 +1757,10 @@ private theorem hbaseAvoid :
       · exact hq1
       · exact hq2)
     have hqseg := TriangleDiagonalGeometry.hqsegAt546 n p j s hs01
-    have hfalse : q s ∈ (∅ : Set (Real × Real)) := TriangleDiagonalGeometry.hfalseAt549 n p E
-        hintAvoid j s hqint hqseg
+    have hfalse := TriangleDiagonalGeometry.hfalseAt549 n p E hintAvoid j s hqint hqseg
     simp at hfalse
   · by_cases hposnext : 0 < A.coord 1 (p.vertex (j + 1))
-    · have hqt0 := TriangleDiagonalGeometry.hqt0At504 n p E hind hspan x
-          j hxb t hqtq
-      have hqt2 := TriangleDiagonalGeometry.hqt2At507 n p E hind hspan x
-          j hxb t hqtq
-      have hn : (fun s => A.coord 0 (q s)) ⁻¹' Set.Ioi (0 : Real) ∈ nhds t :=
-        (hfc 0).continuousAt.preimage_mem_nhds
-          (isOpen_Ioi.mem_nhds hqt0)
-      have hn' : (fun s => A.coord 2 (q s)) ⁻¹' Set.Ioi (0 : Real) ∈ nhds t :=
-        (hfc 2).continuousAt.preimage_mem_nhds
-          (isOpen_Ioi.mem_nhds hqt2)
-      have hn'' : (fun s => A.coord 0 (q s)) ⁻¹' Set.Ioi (0 : Real) ∩
-          (fun s => A.coord 2 (q s)) ⁻¹' Set.Ioi (0 : Real) ∈ nhds t :=
-        Filter.inter_mem hn hn'
-      obtain ⟨u, v, huv, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp hn''
-      have hhigh : t < min v 1 := lt_min huv.2 ht'.2
+    · have hhigh : t < min v 1 := lt_min huv.2 ht'.2
       obtain ⟨s, hts, hsv⟩ := exists_between hhigh
       have hs01 : s ∈ Set.Ioo (0 : Real) 1 := ⟨ht'.1.trans hts,
         lt_of_lt_of_le hsv (min_le_right _ _)⟩
@@ -1797,8 +1778,7 @@ private theorem hbaseAvoid :
         · exact hq1
         · exact hq2)
       have hqseg := TriangleDiagonalGeometry.hqsegAt546 n p j s hs01
-      have hfalse : q s ∈ (∅ : Set (Real × Real)) := TriangleDiagonalGeometry.hfalseAt549 n p E
-          hintAvoid j s hqint hqseg
+      have hfalse := TriangleDiagonalGeometry.hfalseAt549 n p E hintAvoid j s hqint hqseg
       simp at hfalse
     · have hαnonpos : A.coord 1 (p.vertex j) ≤ 0 := le_of_not_gt hposj
       have hβnonpos : A.coord 1 (p.vertex (j + 1)) ≤ 0 := le_of_not_gt hposnext
@@ -1806,18 +1786,14 @@ private theorem hbaseAvoid :
         mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr ht'.2.le) hαnonpos
       have hrightTerm : t * A.coord 1 (p.vertex (j + 1)) ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos ht'.1.le hβnonpos
-      have hα0 := TriangleDiagonalGeometry.hα0 n p E hind hspan j
-          t ht' hzero hleftTerm hrightTerm
-      have hβ0 := TriangleDiagonalGeometry.hβ0 n p E hind
-          hspan j t ht' hzero hleftTerm hrightTerm
-      have hline1 (s : Real) := TriangleDiagonalGeometry.hline1 n p E
-          hind hspan j hline hα0 hβ0 s
+      have hα0 := TriangleDiagonalGeometry.hα0 n p E hind hspan j t ht' hzero hleftTerm hrightTerm
+      have hβ0 := TriangleDiagonalGeometry.hβ0 n p E hind hspan j t ht' hzero hleftTerm hrightTerm
+      have hline1 := TriangleDiagonalGeometry.hline1 n p E hind hspan j hline hα0 hβ0
       let z0 := A.coord 2 (p.vertex j)
       let z1 := A.coord 2 (p.vertex (j + 1))
       have hline2 (s : Real) : A.coord 2 (q s) = (1 - s) * z0 + s * z1 := by
         simpa [z0, z1] using hline 2 s
-      have hzt : (1 - t) * z0 + t * z1 = A.coord 2 x := TriangleDiagonalGeometry.hzt n p E hind
-          hspan x j t hqtq hline2
+      have hzt := TriangleDiagonalGeometry.hzt n p E hind hspan x j t hqtq hline2
       have hxsum : A.coord 0 x + A.coord 1 x + A.coord 2 x = 1 := by
         simpa only [Fin.sum_univ_three] using A.sum_coord_apply_eq_one x
       have hstraddle := TriangleDiagonalGeometry.hstraddle n p E hind hspan x j hxb t ht' hzt

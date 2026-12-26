@@ -45,7 +45,7 @@ structure ScheideStructuralReorderingData {V E : Type*} [Fintype V] [Fintype E] 
             have hd := D.count_eq
             rw [length_eq]
             omega⟩ =
-        C.blockVertex (D.absorbedEquiv h).1 j
+        C.blockVertex (D.absorbedEquiv h).val j
   retained_vertex_position :
     ∀ (t : Fin D.retainedCount) (j : Fin 2),
       T'.vertex
@@ -79,7 +79,7 @@ structure ScheideStructuralReorderingData {V E : Type*} [Fintype V] [Fintype E] 
             have hd := D.count_eq
             rw [length_eq]
             omega⟩ =
-        C.blockEdge (D.absorbedEquiv h).1 j
+        C.blockEdge (D.absorbedEquiv h).val j
   retained_edge_position :
     ∀ (t : Fin D.retainedCount) (j : Fin 2),
       T'.edge
@@ -139,15 +139,15 @@ theorem ScheideStructuralReorderingData.initialNonfirstAvoidsRetainedColor.{u_1,
       dsimp [h, j, paired, Fin.divNat, Fin.modNat]
       omega
     have hedge := Q.absorbed_edge_position h j
-    have hblock : phi (C.blockEdge (D.absorbedEquiv h).1 j) = some d := by
+    have hblock : phi (C.blockEdge (D.absorbedEquiv h).val j) = some d := by
       rw [← hedge]
       simpa [huv, Nat.add_assoc] using hdedge
-    have hcolor := C.block_color (D.absorbedEquiv h).1 j
-    have heq : d = C.gamma (D.absorbedEquiv h).1 := by
+    have hcolor := C.block_color (D.absorbedEquiv h).val j
+    have heq : d = C.gamma (D.absorbedEquiv h).val := by
       rw [hcolor] at hblock
       simpa using hblock.symm
     intro hbad
-    apply (D.absorbedEquiv h).2
+    apply (D.absorbedEquiv h).property
     refine ⟨rr, ?_⟩
     apply C.gamma_injective
     rw [← heq, hbad]

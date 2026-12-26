@@ -68,7 +68,7 @@ lemma acContinuous {f : ℝ → ℝ} (hf : AbsolutelyContinuousOnInterval f 0 1)
 
 lemma ac_deriv_ae {f : ℝ → ℝ} (hf : AbsolutelyContinuousOnInterval f 0 1) :
     ∀ᵐ (x : X) ∂volume, DifferentiableAt ℝ f (x:ℝ) := by
-  apply unitInterval.measurePreserving_coe.quasiMeasurePreserving.ae
+  apply unitInterval.measurePreserving_subtypeVal.quasiMeasurePreserving.ae
     (p := fun x => DifferentiableAt ℝ f x)
   rw [ae_restrict_iff' measurableSet_Icc]
   simpa only [uIcc_of_le zero_le_one] using hf.ae_differentiableAt
@@ -79,8 +79,8 @@ theorem primitive (w : H) : ∃ p : ℝ → ℝ, AbsolutelyContinuousOnInterval 
   have eg (x : X) : g x = w x := by unfold g; rw [projIcc_of_mem _ x.property]
   have hi : IntervalIntegrable g volume 0 1 := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le zero_le_one]
-    apply (unitInterval.measurePreserving_coe.integrable_comp_emb
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc)).mp
+    apply (unitInterval.measurePreserving_subtypeVal.integrable_comp_emb
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc)).mp
     exact ((Lp.memLp (w)).integrable (by norm_num)).congr (ae_of_all _ fun x => (eg x).symm)
   let p := fun t => ∫ x in (0:ℝ)..t, g x
   have hp : AbsolutelyContinuousOnInterval p 0 1 :=
@@ -90,7 +90,7 @@ theorem primitive (w : H) : ∃ p : ℝ → ℝ, AbsolutelyContinuousOnInterval 
       rw [ae_restrict_iff' measurableSet_Icc]
       filter_upwards [hi.ae_hasDerivAt_integral] with x hx hx'
       exact hx (by rwa [uIcc_of_le zero_le_one]) 0 (by simp)
-    filter_upwards [unitInterval.measurePreserving_coe.quasiMeasurePreserving.ae hd] with x hx
+    filter_upwards [unitInterval.measurePreserving_subtypeVal.quasiMeasurePreserving.ae hd] with x hx
     exact hx.congr_deriv (eg x)
   · unfold p
     rw [← integral_interval g]

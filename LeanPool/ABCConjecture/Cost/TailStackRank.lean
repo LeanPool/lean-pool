@@ -94,7 +94,7 @@ private theorem rank_prod [Finite Y] {r d : ℝ} (hd : d ≤ 0)
     · rw [one_mul]; exact LowRank.width _
   apply (LowRank.piKronecker ha).mono
   rw [prod_mul_distrib, prod_ite_mem, univ_inter, prod_const, prod_const, card_univ,
-    Fintype.card_fin, ← Real.exp_nat_mul]
+    Fintype.card_fin, ← Real.exp_natCast_mul]
   exact mul_le_mul_of_nonneg_right
     (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_right hJ hd)) (by positivity)
 
@@ -204,7 +204,7 @@ public theorem HasSplit.rank_stack_tail [Finite Y] {β lam κ B : ℝ} (P Q : I 
   · positivity
   · rw [← mul_assoc, ← mul_assoc, Real.exp_add]
     have h2 : (2 : ℝ)^n ≤ exp n := by
-      simpa [← Real.exp_nat_mul] using
+      simpa [← Real.exp_natCast_mul] using
         (pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2)
           (by linarith only [Real.add_one_le_exp 1] : (2 : ℝ) ≤ exp 1) n)
     rw [two_mul (n : ℝ), Real.exp_add]

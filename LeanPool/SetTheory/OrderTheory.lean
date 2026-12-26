@@ -56,7 +56,7 @@ instance : ContinuousOrderMap (toDual ∘ f ∘ ofDual) where
 variable {ι} [Nonempty ι] {s : Set α} {g : ι → α}
 
 lemma map_sInf' (hne : s.Nonempty) (hbdd : BddBelow s) : f (sInf s) = sInf (f '' s) := by
-  refine (IsGLB.csInf_eq ?_ (by simpa)).symm
+  refine (IsGLB.sInf_eq ?_ (by simpa)).symm
   simpa only [
     IsGLB, IsGreatest, lowerBounds, mem_image, forall_exists_index, and_imp,
     forall_apply_eq_imp_iff₂, mem_ofPred_eq, upperBounds

@@ -82,7 +82,7 @@ theorem strike_mass (k c hc) {I : Set ℝ} {E : Set ℝ≥0} (mI : MeasurableSet
 theorem tile_sum (I : Set ℝ) (mI : MeasurableSet I) (s : Lengths) :
     (∑' j : ℤ,volume (tile I j s))≤volume I := by
   have mono : Monotone (edge s) := monotone_int_of_le_succ (fun n
-    => by rw [edge_next];exact le_add_of_nonneg_right (s n).2)
+    => by rw [edge_next];exact le_add_of_nonneg_right (s n).val_nonneg)
   have dis : Pairwise (fun i j => Disjoint (tile I i s) (tile I j s)) := by
     intro i j ne;apply disjoint_left.mpr;intro t hi hj
     obtain l|r := lt_or_gt_of_ne ne

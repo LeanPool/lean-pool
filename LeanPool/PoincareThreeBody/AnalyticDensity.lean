@@ -29,7 +29,7 @@ theorem dense_nonzero_of_analyticOnNhd
     (hUopen : IsOpen U) (hUconnected : IsConnected U)
     (hf : AnalyticOnNhd ℝ f U) {witness : ℝ}
     (hwitness : witness ∈ U) (hfwitness : f witness ≠ 0) :
-    Dense {x : U | f x.1 ≠ 0} := by
+    Dense {x : U | f x.val ≠ 0} := by
   have hcodiscrete : f ⁻¹' {0}ᶜ ∈ codiscreteWithin U :=
     hf.preimage_zero_mem_codiscreteWithin hfwitness hwitness hUconnected
   apply Subtype.dense_iff.mpr
@@ -42,7 +42,7 @@ theorem dense_nonzero_of_analyticOnNhd
     simpa only [union_inter_distrib_right, compl_inter_self, union_empty] using
       inter_mem hpunctured hdomain
   rw [mem_closure_iff_nhdsWithin_neBot]
-  have himage : ((↑) '' {x : U | f x.1 ≠ 0}) = f ⁻¹' {0}ᶜ ∩ U := by
+  have himage : ((↑) '' {x : U | f x.val ≠ 0}) = f ⁻¹' {0}ᶜ ∩ U := by
     ext y
     simp only [mem_image, mem_ofPred_eq, Subtype.exists, exists_and_right,
       exists_eq_right, mem_inter_iff, mem_preimage, mem_compl_iff, mem_singleton_iff]

@@ -102,11 +102,11 @@ theorem restrictClock {q : ℝ → ℝ} (qm : StrictMono q) (qc : Continuous q) 
     (ab : a ≤ b) (a0 : q a = a) (b0 : q b = b) :
     ∃ c : Icc a b ≃o Icc a b, ∀ t : Icc a b,(c t:ℝ)=q t := by
   let F (t : Icc a b) : Icc a b :=
-    ⟨q t,(a0.ge.trans (qm.monotone t.2.1)),(qm.monotone t.2.2).trans b0.le⟩
+    ⟨q t,(a0.ge.trans (qm.monotone t.property.1)),(qm.monotone t.property.2).trans b0.le⟩
   have m : StrictMono F := fun _ _ h=>qm h
   have s : Function.Surjective F := by
     intro y
-    have h : y.1∈Icc (q a) (q b) := by simpa only [a0,b0] using y.2
+    have h : y.val∈Icc (q a) (q b) := by simpa only [a0,b0] using y.property
     obtain ⟨t,ht,e⟩:=intermediate_value_Icc ab qc.continuousOn h
     exact ⟨⟨t,ht⟩,Subtype.ext e⟩
   exact ⟨StrictMono.orderIsoOfSurjective F m s,fun _=>rfl⟩
@@ -117,13 +117,13 @@ theorem extendClock {a b : ℝ} (ab : a ≤ b) (c : Icc a b ≃o Icc a b) :
   let F (t : Icc a b) : ℝ := c t
   have ca : F ⟨a,left_mem_Icc.mpr ab⟩=a := by
     obtain ⟨t,e⟩ := c.surjective ⟨a,left_mem_Icc.mpr ab⟩
-    have le : (⟨a,left_mem_Icc.mpr ab⟩ : Icc a b)≤t := t.2.1
+    have le : (⟨a,left_mem_Icc.mpr ab⟩ : Icc a b)≤t := t.property.1
     exact le_antisymm ((c.monotone le : (c ⟨a,left_mem_Icc.mpr ab⟩ : ℝ)≤c t).trans
-      (congrArg Subtype.val e).le) (c ⟨a,left_mem_Icc.mpr ab⟩).2.1
+      (congrArg Subtype.val e).le) (c ⟨a,left_mem_Icc.mpr ab⟩).property.1
   have cb : F ⟨b,right_mem_Icc.mpr ab⟩=b := by
     obtain ⟨t,e⟩ := c.surjective ⟨b,right_mem_Icc.mpr ab⟩
-    have le : t≤(⟨b,right_mem_Icc.mpr ab⟩ : Icc a b) := t.2.2
-    exact le_antisymm (c ⟨b,right_mem_Icc.mpr ab⟩).2.2 ((congrArg Subtype.val e).ge.trans
+    have le : t≤(⟨b,right_mem_Icc.mpr ab⟩ : Icc a b) := t.property.2
+    exact le_antisymm (c ⟨b,right_mem_Icc.mpr ab⟩).property.2 ((congrArg Subtype.val e).ge.trans
       (c.monotone le : (c t : ℝ)≤c ⟨b,right_mem_Icc.mpr ab⟩))
   let C := splice ab F 1 1
   have m : StrictMono C := splice_strict ab c.strictMono zero_lt_one zero_lt_one
@@ -138,9 +138,9 @@ theorem extendClock {a b : ℝ} (ab : a ≤ b) (c : Icc a b ≃o Icc a b) :
     intro t
     by_cases ht : t∈Icc a b
     · obtain ⟨u,h⟩:=c.surjective ⟨t,ht⟩
-      exact ⟨u,(splice_inside ab F 1 1 u.2).trans (congrArg Subtype.val h)⟩
+      exact ⟨u,(splice_inside ab F 1 1 u.property).trans (congrArg Subtype.val h)⟩
     · exact ⟨t,cz t ht⟩
-  exact ⟨StrictMono.orderIsoOfSurjective C m s,fun t=>splice_inside ab F 1 1 t.2,cz⟩
+  exact ⟨StrictMono.orderIsoOfSurjective C m s,fun t=>splice_inside ab F 1 1 t.property,cz⟩
 
 end
 end U12B229

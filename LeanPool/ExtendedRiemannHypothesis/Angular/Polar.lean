@@ -35,7 +35,7 @@ lemma lintegral_polar {f : Plane → ℝ≥0∞} (hf : Measurable f) :
   rw [lintegral_subtype_comap (measurableSet_singleton _).compl f, restrict_compl_singleton]
     at H
   rw [H, lintegral_prod _ hF.aemeasurable, angular_def, lintegral_smul_measure,
-    lintegral_map (by fun_prop) measurable_subtype_coe, smul_eq_mul,
+    lintegral_map (by fun_prop) measurable_subtypeVal, smul_eq_mul,
     ← lintegral_const_mul' _ _ (by simp)]
   refine lintegral_congr fun θ => ?_
   change ∫⁻ r : Set.Ioi (0 : ℝ), f (r.val • θ.val) ∂Measure.volumeIoiPow 1 = _

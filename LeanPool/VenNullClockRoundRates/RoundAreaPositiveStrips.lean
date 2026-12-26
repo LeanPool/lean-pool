@@ -128,7 +128,7 @@ theorem integral_ambientStripCutoff
         Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg hv hz.le)]
     _ = ∫ q in upperHemisphere, f (graphProjection q) ∂roundArea := by
       apply setIntegral_congr_fun
-      · have h : Continuous (fun q : VenMask.UnitSphere ↦ q.val) := continuous_subtype_val
+      · have h : Continuous (fun q : VenMask.UnitSphere ↦ q.val) := continuous_subtypeVal
         exact (isOpen_lt continuous_const h.snd.snd).measurableSet
       · intro q hq
         have hq' : lift (graphProjection q) = q.val := by
@@ -189,7 +189,7 @@ theorem exists_smooth_strip_cutoffs {θ b : ℝ}
   have bound {f : ℝ × ℝ × ℝ → ℝ} (hf : Continuous f) (hn : 0 ≤ f) :
       ∃ A : ℝ, 0 ≤ A ∧ ∀ y : VenMask.UnitSphere, f y.val ∈ Icc 0 A := by
     have hc : Continuous (fun y : VenMask.UnitSphere ↦ f y.val) :=
-      hf.comp continuous_subtype_val
+      hf.comp continuous_subtypeVal
     let y₀ : VenMask.UnitSphere := ⟨(1, 0, 0), by norm_num⟩
     obtain ⟨a, _, ha⟩ := isCompact_univ.exists_isMaxOn
       (show (univ : Set VenMask.UnitSphere).Nonempty from ⟨y₀, mem_univ _⟩) hc.continuousOn

@@ -175,7 +175,7 @@ public theorem native_B1_fin13_private_root_circle_signs
   have hHsq (θ : ℝ) : H θ ^ 2 = z θ - w := by
     rw [show z θ = circleMap w r θ from rfl, circleMap_sub_center, circleMap_zero]
     unfold H
-    rw [mul_pow, ← ofReal_pow, Real.sq_sqrt hr.le, ← Complex.exp_nat_mul]
+    rw [mul_pow, ← ofReal_pow, Real.sq_sqrt hr.le, ← Complex.exp_natCast_mul]
     have he : ((2 : ℕ) : ℂ) * (((θ : ℂ) / 2) * Complex.I) = (θ : ℂ) * Complex.I := by
       push_cast
       ring

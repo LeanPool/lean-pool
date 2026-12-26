@@ -60,7 +60,7 @@ theorem sourceTotalSuccMap_naturality (r : ℕ) :
       intro z
       rw [K.sourceSuccMap_mk, P.sourceMap_mk]
       simp only [sourceSuccEquivKerDrop, sourceSuccKernelMap, sourceSuccMap, LinearMap.coe_comp,
-        Submodule.coe_subtype, LinearEquiv.coe_coe, Function.comp_apply,
+        Submodule.coe_subtype, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearEquiv.ofBijective_apply, LinearMap.codRestrict_apply, Submodule.mapQ_apply,
         sourceMap_mk]
       apply (Submodule.Quotient.eq _).2

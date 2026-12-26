@@ -69,14 +69,15 @@ theorem ctxAlgQ_sumEvalChild (hX : X.Ok) (S Kg Kd : ℝ≥0) (T : Finset ℤ)
     {Wc : ℝ≥0} (hW : ∀ L, L ≤ X.L₀ → wsum X.a L X.κ.child ≤ Wc) (r : ℕ)
     {G : ℤ → ℝ → RealChain → ℝ} {C : ℝ≥0}
     (hG : ∀ k ∈ T, famAlgQ D bw j₀ 𝒮 (i + 1) k (childW D i k P) (X.toG S Kg Kd)
-      (fun q => G k q.1.1 q.1.2) r C) :
+      (fun q => G k q.val.1 q.val.2) r C) :
     ctxAlgQ D bw j₀ 𝒮 i pc P X (fun l => ∑ k ∈ T,
-      ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 * G k l.1.1 (l.1.2.1.appendChild D k l.1.1 l.1.2.2))
+      ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 * G k l.val.1
+        (l.val.2.1.appendChild D k l.val.1 l.val.2.2))
       r (Wc * C) := by
   classical
   have hc : ∀ k, ∃ c : Gen .fam (i + 1) k, k ∈ T → Gen.IsScheduled D c ∧ Gen.FromSeed 𝒮 c ∧
       (∃ fc : GenSort.Sem .fam, Gen.Denotes D bw j₀ c fc ∧
-        ∀ q : childW D i k P, G k q.1.1 q.1.2 = fc q.1.1 q.1.2) ∧
+        ∀ q : childW D i k P, G k q.val.1 q.val.2 = fc q.val.1 q.val.2) ∧
       Gen.SolvedFree X.leaf c ∧ ∀ (t mres : ℝ), mres + r * X.Δ ≤ X.μ₀ →
         genNorm D X.κ X.Δ X.a₀ X.leaf c X.a₀ mres 0 t ≤ C := by
     intro k
@@ -112,15 +113,15 @@ theorem ctxAlgQ_sumEvalChild (hX : X.Ok) (S Kg Kd : ℝ≥0) (T : Finset ℤ)
 
 /-- The sums of evaluations at the appended children are as smooth as the family functions. -/
 theorem contDiff_sumEvalChild (T : Finset ℤ) {n : ℕ} {G : ℤ → ℝ → RealChain → Vec 2 → ℝ}
-    (hGs : ∀ k ∈ T, ∀ q : childW D i k P, ContDiff ℝ n (G k q.1.1 q.1.2)) (l : CtxIdx P) :
-    ContDiff ℝ n (fun x => ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 *
-      G k l.1.1 (l.1.2.1.appendChild D k l.1.1 l.1.2.2) x) := by
+    (hGs : ∀ k ∈ T, ∀ q : childW D i k P, ContDiff ℝ n (G k q.val.1 q.val.2)) (l : CtxIdx P) :
+    ContDiff ℝ n (fun x => ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 *
+      G k l.val.1 (l.val.2.1.appendChild D k l.val.1 l.val.2.2) x) := by
   refine ContDiff.sum fun k hk => ?_
-  by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 = 0
+  by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 = 0
   · simp only [h0, zero_mul]
     exact contDiff_const
-  · exact contDiff_const.mul (hGs k hk ⟨(l.1.1, l.1.2.1.appendChild D k l.1.1 l.1.2.2),
-      ⟨l.1.1, l.1.2.1, l.1.2.2, l.2, h0, rfl⟩⟩)
+  · exact contDiff_const.mul (hGs k hk ⟨(l.val.1, l.val.2.1.appendChild D k l.val.1 l.val.2.2),
+      ⟨l.val.1, l.val.2.1, l.val.2.2, l.property, h0, rfl⟩⟩)
 
 /-- **Sized jets of sums of evaluations at the appended children.** -/
 theorem jetRepGQ_sumEvalChildQ (hX : X.Ok) (S Kg Kd : ℝ≥0) (T : Finset ℤ)
@@ -128,10 +129,11 @@ theorem jetRepGQ_sumEvalChildQ (hX : X.Ok) (S Kg Kd : ℝ≥0) (T : Finset ℤ)
     {Wc : ℝ≥0} (hW : ∀ L, L ≤ X.L₀ → wsum X.a L X.κ.child ≤ Wc) :
     ∀ (n r : ℕ) {G : ℤ → ℝ → RealChain → Vec 2 → ℝ} {C : ℝ≥0},
       (∀ k ∈ T, JetRepGQ (famAlgQ D bw j₀ 𝒮 (i + 1) k (childW D i k P) (X.toG S Kg Kd)) σ n
-        (fun q y => G k q.1.1 q.1.2 y) r C) →
-      (∀ k ∈ T, ∀ q : childW D i k P, ContDiff ℝ n (G k q.1.1 q.1.2)) →
+        (fun q y => G k q.val.1 q.val.2 y) r C) →
+      (∀ k ∈ T, ∀ q : childW D i k P, ContDiff ℝ n (G k q.val.1 q.val.2)) →
       JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ n (fun l x => ∑ k ∈ T,
-        ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 * G k l.1.1 (l.1.2.1.appendChild D k l.1.1 l.1.2.2) x)
+        ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 * G k l.val.1
+          (l.val.2.1.appendChild D k l.val.1 l.val.2.2) x)
         r (Wc * C) := by
   intro n
   induction n with
@@ -148,14 +150,15 @@ theorem jetRepGQ_sumEvalChildQ (hX : X.Ok) (S Kg Kd : ℝ≥0) (T : Finset ℤ)
     rw [mul_left_comm]
     refine h.congr_germ fun l => Filter.Eventually.of_forall fun x => ?_
     simp only [dLabelG]
-    have hd : ∀ k ∈ T, DifferentiableAt ℝ (fun x => ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 *
-        G k l.1.1 (l.1.2.1.appendChild D k l.1.1 l.1.2.2) x) x := by
+    have hd : ∀ k ∈ T, DifferentiableAt ℝ (fun x => ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 *
+        G k l.val.1 (l.val.2.1.appendChild D k l.val.1 l.val.2.2) x) x := by
       intro k hk
-      by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 = 0
+      by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 = 0
       · simp only [h0, zero_mul]
         exact differentiableAt_const _
-      · exact ((hGs k hk ⟨(l.1.1, l.1.2.1.appendChild D k l.1.1 l.1.2.2),
-          ⟨l.1.1, l.1.2.1, l.1.2.2, l.2, h0, rfl⟩⟩).differentiable (by simp) x).const_mul _
+      · exact ((hGs k hk ⟨(l.val.1, l.val.2.1.appendChild D k l.val.1 l.val.2.2),
+          ⟨l.val.1, l.val.2.1, l.val.2.2, l.property, h0, rfl⟩⟩).differentiable
+            (by simp) x).const_mul _
     rw [fderiv_fun_sum hd, _root_.sum_apply]
     exact Finset.sum_congr rfl fun k _ => (fderiv_const_mul_apply' _ _ _ _).symm
 
@@ -184,14 +187,14 @@ theorem arrJetGQ_diagChildQ {m : ℕ} {k : ℤ} {𝒜 : Set RealChain} {ρ : ℝ
     (hσw : σ * Real.toNNReal ρ ≤ s) (hD0 : 0 ≤ ocDStar D.q D.Λ m (D.kap m) (D.kap (m - 1)))
     {W' : Set (ℝ × RealChain)} (hW' : W' ⊆ liftFamW D m 𝒜 t₀ t₁) (c : Fin 2) :
     ArrJetGQ (famAlgQ D bw j₀ 𝒮 m k W' X') σ (Real.toNNReal ρ) r'
-      (fun q => diagChildArr D Dm m ρ Cc0 k n q.1.1 q.1.2 c) (n - 1 + n)
+      (fun q => diagChildArr D Dm m ρ Cc0 k n q.val.1 q.val.2 c) (n - 1 + n)
       (childK D X' Dm m ρ n r' s) := by
   set W := liftFamW D m 𝒜 t₀ t₁ with hWdef
   have hR := repAlgQ_famAlgQ (D := D) (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) (i := m) (p := k) (W := W)
     hX'
   have hWS : ∀ q ∈ W, q.2.WellSlotted := fun q hq => (hS.hA q.2 hq.1).1
   have hw : Real.toNNReal ρ ≠ 0 := (Real.toNNReal_pos.mpr hρ).ne'
-  have hed : ∀ (v u : Fin 1) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2),
+  have hed : ∀ (v u : Fin 1) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (c : Fin 2),
       (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 (fun _ => Set.univ) t₀ t₁).IsURepP X' (fun l Y z =>
         (((familyLiftData D m k l.1 ρ
           ((fun _ => (fun _ _ _ => [] : ConstituentEdges Dm (fun _ : Fin 1 => ℝ))) l.1)).edge
@@ -199,7 +202,7 @@ theorem arrJetGQ_diagChildQ {m : ℕ} {k : ℤ} {𝒜 : Set RealChain} {ρ : ℝ
         ((0 : Fin 1 → Fin 1 → ℝ≥0) v u) := fun v u d α c =>
     (UEnv.isURepP_zero hX' _ 0 0).congr fun l _ Y _ z => by simp [familyLiftData, liftEdges]
   have hP : ∀ κ, ArrJetGQ (famAlgQ D bw j₀ 𝒮 m k W X') σ (Real.toNNReal ρ) r' (fun q : W =>
-      pmArr D m ρ (diagQ D Dm m k q.1.2 ρ) (Cc0 k q.1.2) n q.1.1 κ) (n - 1)
+      pmArr D m ρ (diagQ D Dm m k q.val.2 ρ) (Cc0 k q.val.2) n q.val.1 κ) (n - 1)
       (Real.toNNReal (LiftGenSetup.pmC D m ρ n) * UEnv.fluxXc X' Dm (liftB X' Dm) 0 n) := by
     intro κ
     have h := hS.arrJetGQ_pmArr hX' hSl hη0 hη1 hed hL₀ (fun _ _ => Set.mem_univ _) le_rfl hn1
@@ -207,16 +210,17 @@ theorem arrJetGQ_diagChildQ {m : ℕ} {k : ℤ} {𝒜 : Set RealChain} {ρ : ℝ
       (fun A hA τ hτ => (hreg A hA τ hτ).mono le_rfl le_rfl (by omega)) κ
     simpa only [pathW_zero, Fin.last_zero, ite_true, mul_one] using h
   have hΨ : ∀ b j, JetRepGQ (famAlgQ D bw j₀ 𝒮 m k W X') σ (r' + n)
-      (dLabelG j (fun (q : W) y => q.1.2.famMap D q.1.1 y b)) (n - 1) X'.Kg := fun b j =>
+      (dLabelG j (fun (q : W) y => q.val.2.famMap D q.val.1 y b)) (n - 1) X'.Kg := fun b j =>
     (jetRepGQ_dLabel_famMap hX' hS.hζ hσ hWS (r' + n) b j).mono hR le_rfl (Nat.zero_le _) le_rfl
   have hI : ∀ b j, JetRepGQ (famAlgQ D bw j₀ 𝒮 m k W X') σ r'
-      (dLabelG j (fun (q : W) x => q.1.2.famMapInv D q.1.1 x b)) (n - 1) (invP X'.Kg r') :=
+      (dLabelG j (fun (q : W) x => q.val.2.famMapInv D q.val.1 x b)) (n - 1) (invP X'.Kg r') :=
     fun b j => (jetRepGQ_dLabel_famMapInv hX' hS.hζ hσ hWS r' b j).mono hR le_rfl
       (Nat.zero_le _) le_rfl
-  have hB := arrJetGQ_push hR hw hσw (fun q : W => contDiff_famMap q.1.2 q.1.1) hΨ le_rfl
-    (fun q : W => contDiff_famMapInv q.1.2 q.1.1) (fun q : W => famMapInv_zero hS.hζ q.1.2 q.1.1)
+  have hB := arrJetGQ_push hR hw hσw (fun q : W => contDiff_famMap q.val.2 q.val.1) hΨ le_rfl
+    (fun q : W => contDiff_famMapInv q.val.2 q.val.1)
+      (fun q : W => famMapInv_zero hS.hζ q.val.2 q.val.1)
     hI hP c
-  exact ArrJetGQ.comap (fun q' : W' => (⟨q'.1, hW' q'.2⟩ : W))
+  exact ArrJetGQ.comap (fun q' : W' => (⟨q'.val, hW' q'.property⟩ : W))
     (fun F r C hF => famAlgQ_restrict hW' hF) hB
 
 /-! ### The assembled mean arrays -/
@@ -225,24 +229,25 @@ theorem arrJetGQ_diagChildQ {m : ℕ} {k : ℤ} {𝒜 : Set RealChain} {ρ : ℝ
 theorem arrJetGQ_dmArrQ (hX : X.Ok) (S Kg Kd : ℝ≥0) (T : Finset ℤ)
     (hT : ∀ k ∈ T, Odd k ∧ IsScheduledIn D i k pc) (hτ : 0 < ocTau D.α D.q D.Λ (i + 1))
     {Wc : ℝ≥0} (hW : ∀ L, L ≤ X.L₀ → wsum X.a L X.κ.child ≤ Wc)
-    (hadm : ∀ l : CtxIdx P, ∀ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-      IsAdmissibleChain D bw j₀ (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2))
+    (hadm : ∀ l : CtxIdx P, ∀ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+      IsAdmissibleChain D bw j₀ (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2))
     {Dm : ℕ} {ρ : ℝ} {Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)}
     (n nj rc : ℕ) (c : Fin 2) {w cC : ℝ≥0}
     (hchild : ∀ k ∈ T, ArrJetGQ (famAlgQ D bw j₀ 𝒮 (i + 1) k (childW D i k P) (X.toG S Kg Kd))
-      σ w nj (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k n q.1.1 q.1.2 c) rc cC) :
+      σ w nj (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k n q.val.1 q.val.2 c) rc cC) :
     ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ w nj
-      (fun l => dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 n c) rc (Wc * cC) := by
+      (fun l => dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 n c) rc (Wc * cC) := by
   classical
-  have e : ∀ l : CtxIdx P, dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 n c =
-      ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 •
-        diagChildArr D Dm (i + 1) ρ Cc0 k n l.1.1 (l.1.2.1.appendChild D k l.1.1 l.1.2.2) c := by
+  have e : ∀ l : CtxIdx P, dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 n c =
+      ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 •
+        diagChildArr D Dm (i + 1) ρ Cc0 k n l.val.1
+          (l.val.2.1.appendChild D k l.val.1 l.val.2.2) c := by
     intro l
     unfold dmArr
     refine Finset.sum_congr rfl fun k hkT => ?_
     split_ifs with h
     · rfl
-    · by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 = 0
+    · by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 = 0
       · rw [h0, zero_smul]
       · exact absurd (hadm l k hkT h0) h
   intro m α
@@ -357,13 +362,13 @@ structure BridgeCtx (D : OCData) (bw : ℝ) (j₀ : ℕ) (𝒮 : SeedExports) (i
   hζ : IsFastProfile D.ζ
   hτ : 0 < ocTau D.α D.q D.Λ (i + 1)
   hT : ∀ k, k ∈ T ↔ Odd k ∧ IsScheduledIn D i k pc
-  hPw : ∀ l : CtxIdx P, l.1.1 ∈ ocPulseWindow D.α D.q D.Λ i pc
-  hadm : ∀ l : CtxIdx P, ∀ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-    IsAdmissibleChain D bw j₀ (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2)
+  hPw : ∀ l : CtxIdx P, l.val.1 ∈ ocPulseWindow D.α D.q D.Λ i pc
+  hadm : ∀ l : CtxIdx P, ∀ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+    IsAdmissibleChain D bw j₀ (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2)
   L : ∀ k ∈ T, ChildLift D bw j₀ 𝒮 Dm (i + 1) k (𝒜 k) ρ sX sZ (t₀ k) (t₁ k) N Cc0
-  hgood : ∀ l : CtxIdx P, ∀ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-    (D.cellScaleSq (i + 1))⁻¹ * l.1.1 ∈ Icc (t₀ k) (t₁ k) ∧
-      l.1.2.1.appendChild D k l.1.1 l.1.2.2 ∈ 𝒜 k
+  hgood : ∀ l : CtxIdx P, ∀ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+    (D.cellScaleSq (i + 1))⁻¹ * l.val.1 ∈ Icc (t₀ k) (t₁ k) ∧
+      l.val.2.1.appendChild D k l.val.1 l.val.2.2 ∈ 𝒜 k
 
 namespace BridgeCtx
 
@@ -373,25 +378,25 @@ include B
 
 /-- The bridge arrays at a context are the cutoff-weighted bridge arrays of the children. -/
 theorem bridge_eq (l : CtxIdx P) (c : Fin 2) :
-    dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c =
-      ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 •
-        bridgeChild D Dm (i + 1) ρ Cc0 k l.1.1 (l.1.2.1.appendChild D k l.1.1 l.1.2.2) c :=
-  bridgeArr_eq B.hζ B.hτ T (fun k hk => ((B.hT k).1 hk).1) l.1.1 l.1.2.1 l.1.2.2
-    (fun k hk hcut => (B.hT k).2 ⟨hk, ⟨l.1.1, Function.mem_support.mpr hcut, B.hPw l⟩⟩)
+    dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c =
+      ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 •
+        bridgeChild D Dm (i + 1) ρ Cc0 k l.val.1 (l.val.2.1.appendChild D k l.val.1 l.val.2.2) c :=
+  bridgeArr_eq B.hζ B.hτ T (fun k hk => ((B.hT k).1 hk).1) l.val.1 l.val.2.1 l.val.2.2
+    (fun k hk hcut => (B.hT k).2 ⟨hk, ⟨l.val.1, Function.mem_support.mpr hcut, B.hPw l⟩⟩)
     (B.hadm l) c
 
 /-- The entries of order one of the bridge arrays at a context. -/
 theorem entry_one (l : CtxIdx P) (c : Fin 2) (γ : DerivativeWord2 1) (y : Vec 2) :
-    (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c) 1 γ y 0 =
-      ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 *
-        hSem D (i + 1) k c (γ 0) l.1.1 ((l.1.2.1.appendChild D k l.1.1 l.1.2.2).recenter D
-          ((l.1.2.1.appendChild D k l.1.1 l.1.2.2).famMapInv D l.1.1 y)) := by
+    (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c) 1 γ y 0 =
+      ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 *
+        hSem D (i + 1) k c (γ 0) l.val.1 ((l.val.2.1.appendChild D k l.val.1 l.val.2.2).recenter D
+          ((l.val.2.1.appendChild D k l.val.1 l.val.2.2).famMapInv D l.val.1 y)) := by
   rw [B.bridge_eq l c]
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   refine Finset.sum_congr rfl fun k hk => ?_
-  by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 = 0
+  by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 = 0
   · rw [h0, zero_mul, zero_mul]
   · obtain ⟨ht, hA⟩ := B.hgood l k hk h0
     rw [(B.L k hk).bridgeChild_eq_hSem hA ht c γ y]
@@ -399,13 +404,13 @@ theorem entry_one (l : CtxIdx P) (c : Fin 2) (γ : DerivativeWord2 1) (y : Vec 2
 /-- The entries of an order other than one of the bridge arrays at a context vanish. -/
 theorem entry_ne_one (l : CtxIdx P) (c : Fin 2) {m' : ℕ} (hm : m' ≠ 1) (γ : DerivativeWord2 m')
     (y : Vec 2) :
-    (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c) m' γ y 0 =
+    (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c) m' γ y 0 =
       0 := by
   rw [B.bridge_eq l c]
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   refine Finset.sum_eq_zero fun k hk => ?_
-  by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 = 0
+  by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 = 0
   · rw [h0, zero_mul]
   · obtain ⟨ht, hA⟩ := B.hgood l k hk h0
     rw [(B.L k hk).bridgeChild_ne_one hA ht c hm γ y, mul_zero]
@@ -413,10 +418,10 @@ theorem entry_ne_one (l : CtxIdx P) (c : Fin 2) {m' : ℕ} (hm : m' ≠ 1) (γ :
 /-- The weighted push-forward tensors are of the class of the lifts. -/
 theorem contDiff_term (l : CtxIdx P) (c g : Fin 2) {r : ℕ} (hRX : r + Dm + 2 ≤ sX)
     (hRZ : r + Dm + 2 ≤ sZ) (k : ℤ) (hk : k ∈ T) :
-    ContDiff ℝ r (fun y => ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 *
-      hSem D (i + 1) k c g l.1.1 ((l.1.2.1.appendChild D k l.1.1 l.1.2.2).recenter D
-        ((l.1.2.1.appendChild D k l.1.1 l.1.2.2).famMapInv D l.1.1 y))) := by
-  by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 = 0
+    ContDiff ℝ r (fun y => ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 *
+      hSem D (i + 1) k c g l.val.1 ((l.val.2.1.appendChild D k l.val.1 l.val.2.2).recenter D
+        ((l.val.2.1.appendChild D k l.val.1 l.val.2.2).famMapInv D l.val.1 y))) := by
+  by_cases h0 : ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 = 0
   · simp only [h0, zero_mul]
     exact contDiff_const
   · obtain ⟨ht, hA⟩ := B.hgood l k hk h0
@@ -428,14 +433,15 @@ bridge leaves.** -/
 theorem orderedDerivative_entry (l : CtxIdx P) (c : Fin 2) (γ : DerivativeWord2 1) {r : ℕ}
     (hRX : r + Dm + 2 ≤ sX) (hRZ : r + Dm + 2 ≤ sZ) (β : DerivativeWord2 r) :
     AVRegularity.orderedDerivative β (fun y =>
-      (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c) 1 γ y 0) 0 =
-      leafSem D i T c (γ 0) β l.1.1 l.1.2.1 l.1.2.2 := by
-  have e : (fun y => (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c) 1 γ y 0) =
-      fun y => ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 *
-        hSem D (i + 1) k c (γ 0) l.1.1 ((l.1.2.1.appendChild D k l.1.1 l.1.2.2).recenter D
-          ((l.1.2.1.appendChild D k l.1.1 l.1.2.2).famMapInv D l.1.1 y)) :=
+      (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ
+          (i + 1)) l.val.1) c) 1 γ y 0) 0 =
+      leafSem D i T c (γ 0) β l.val.1 l.val.2.1 l.val.2.2 := by
+  have e : (fun y => (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c) 1 γ y 0) =
+      fun y => ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 *
+        hSem D (i + 1) k c (γ 0) l.val.1 ((l.val.2.1.appendChild D k l.val.1 l.val.2.2).recenter D
+          ((l.val.2.1.appendChild D k l.val.1 l.val.2.2).famMapInv D l.val.1 y)) :=
     funext fun y => B.entry_one l c γ y
   rw [e, orderedDerivative_finsetSum' T β _ fun k hk => B.contDiff_term l c (γ 0) hRX hRZ k hk]
   simp only [orderedDerivative_const_mul']
@@ -456,23 +462,23 @@ theorem arrJetGQ_bridgeQ (hX : X.Ok) {T : Finset ℤ} {𝒜 : ℤ → Set RealCh
       ∃ (e : Gen .ctx i pc) (code : ℤ), CtxRep D bw j₀ 𝒮 P (leafSem D i T c g β) e ∧
         X.leaf (markE code e) = some (leafProf bw X.Δ X.μ₀ r (σ ^ r * KB))) :
     ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ w nJ
-      (fun l => dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c) 0 cB := by
+      (fun l => dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+        matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c) 0 cB := by
   have hR := repAlgQ_ctxAlgQ (D := D) (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) (i := i) (pc := pc)
     (P := P) hX
   have hzero : ∀ {m' : ℕ} (hm : m' ≠ 1) (γ : DerivativeWord2 m'),
       JetRepGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ nJ (fun l y =>
-        (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-          matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c)
+        (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+          matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c)
           m' γ y 0) 0 (cB * w ^ m') ∧
       ∀ l : CtxIdx P, ContDiff ℝ nJ (fun y =>
-        (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-          matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c)
+        (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+          matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c)
           m' γ y 0) := by
     intro m' hm γ
     have e : ∀ l : CtxIdx P, (fun y =>
-        (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-          matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c)
+        (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+          matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c)
           m' γ y 0) = fun _ => 0 := fun l => funext fun y => B.entry_ne_one l c hm γ y
     refine ⟨((jetRepGQ_zero hR nJ 0).mono hR le_rfl le_rfl zero_le).congr_germ fun l =>
       Filter.Eventually.of_forall fun y => (congrFun (e l) y).symm, fun l => ?_⟩
@@ -501,18 +507,19 @@ theorem arrJetGQ_bridgeQ (hX : X.Ok) {T : Finset ℤ} {𝒜 : ℤ → Set RealCh
                 rw [pow_one]
                 exact_mod_cast mul_le_mul' le_rfl hcB
       have ef : (fun l : CtxIdx P => AVRegularity.orderedDerivative β (fun y =>
-          (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-            matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c)
-            1 γ y 0) 0) = fun l => leafSem D i T c (γ 0) β l.1.1 l.1.2.1 l.1.2.2 :=
+          (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+            matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c)
+            1 γ y 0) 0) = fun l => leafSem D i T c (γ 0) β l.val.1 l.val.2.1 l.val.2.2 :=
         funext fun l => B.orderedDerivative_entry l c γ (by omega) (by omega) β
       rw [ef]
       exact hR.mono h (by omega) le_rfl
-    · have e : (fun y => (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.1.1 l.1.2.1 l.1.2.2 2 c -
-          matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.1.1) c)
+    · have e : (fun y => (dmArr D bw j₀ Dm (i + 1) ρ Cc0 T l.val.1 l.val.2.1 l.val.2.2 2 c -
+          matGradArr (fun _ => ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) l.val.1) c)
             1 γ y 0) =
-          fun y => ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 *
-            hSem D (i + 1) k c (γ 0) l.1.1 ((l.1.2.1.appendChild D k l.1.1 l.1.2.2).recenter D
-              ((l.1.2.1.appendChild D k l.1.1 l.1.2.2).famMapInv D l.1.1 y)) :=
+          fun y => ∑ k ∈ T, ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 *
+            hSem D (i + 1) k c (γ 0) l.val.1 ((l.val.2.1.appendChild D k l.val.1
+              l.val.2.2).recenter D
+              ((l.val.2.1.appendChild D k l.val.1 l.val.2.2).famMapInv D l.val.1 y)) :=
         funext fun y => B.entry_one l c γ y
       rw [e]
       exact ContDiff.sum fun k hk => B.contDiff_term l c (γ 0) hRX hRZ k hk
@@ -533,9 +540,9 @@ theorem arrJetGQ_dfArrQ (hX : X.Ok) {T : Finset ℤ} {𝒜 : ℤ → Set RealCha
     (cC : ℕ → ℝ≥0)
     (hchild : ∀ n, 3 ≤ n → n ≤ N + 1 → ∀ k ∈ T,
       ArrJetGQ (famAlgQ D bw j₀ 𝒮 (i + 1) k (childW D i k P) (X.toG S Kg Kd)) σ w nJ
-        (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k n q.1.1 q.1.2 c) (n - 1 + n) (cC n)) :
+        (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k n q.val.1 q.val.2 c) (n - 1 + n) (cC n)) :
     ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc P X) σ w nJ
-      (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.1.1 l.1.2.1 l.1.2.2 c) (2 * N + 1)
+      (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.val.1 l.val.2.1 l.val.2.2 c) (2 * N + 1)
       (cB + ∑ n ∈ Finset.Icc 3 (N + 1), Wc * cC n) := by
   have hR := repAlgQ_ctxAlgQ (D := D) (bw := bw) (j₀ := j₀) (𝒮 := 𝒮) (i := i) (pc := pc)
     (P := P) hX
@@ -618,15 +625,15 @@ theorem bridgeCtx_of (pc : ℤ) :
   have hc : 0 < D.cellScaleSq (i + 1) := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκ _
   have hT := mem_schedSlots (D := D) (pc := pc) hτ
   have hadm : ∀ l : CtxIdx (slotCtx D bw j₀ i pc), ∀ k ∈ schedSlots D i pc,
-      ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-      IsAdmissibleChain D bw j₀ (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) :=
-    fun l k hk hcut => appendChild_admissible D hΛ hζ hb hstart i pc l.1.2.1 l.2.1 k
-      ((hT k).1 hk).1 ((hT k).1 hk).2 l.1.1 hcut l.1.2.2
+      ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+      IsAdmissibleChain D bw j₀ (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) :=
+    fun l k hk hcut => appendChild_admissible D hΛ hζ hb hstart i pc l.val.2.1 l.property.1 k
+      ((hT k).1 hk).1 ((hT k).1 hk).2 l.val.1 hcut l.val.2.2
   exact
     { hζ := hζ
       hτ := hτ
       hT := hT
-      hPw := fun l => l.2.2
+      hPw := fun l => l.property.2
       hadm := hadm
       L := fun k hk =>
         { hS := diagLiftGenSetup D hΛ hζ hκ bw j₀ 𝒮 (i + 1) k ((hT k).1 hk).1 ρ hρ (Cc0 k) hRX hRZ
@@ -654,7 +661,7 @@ theorem exists_leafRep (hκm : D.kap (i + 1) = D.κ (i + 1)) (pc : ℤ) (c g : F
   have hk : ∀ k ∈ schedSlots D i pc, Odd k ∧ IsScheduledIn D i k pc := fun k hk => (B.hT k).1 hk
   have hchild : ∀ k ∈ schedSlots D i pc,
       ArrJetG (famAlg D bw j₀ 𝒮 (i + 1) k (childW D i k (slotCtx D bw j₀ i pc))) r
-        (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k 2 q.1.1 q.1.2 c) := by
+        (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k 2 q.val.1 q.val.2 c) := by
     intro k hkT
     have hkodd := (hk k hkT).1
     refine (B.L k hkT).hS.arrJetG_diagChild (fun _ _ => trivial) (by norm_num : 1 ≤ 2) r
@@ -667,7 +674,7 @@ theorem exists_leafRep (hκm : D.kap (i + 1) = D.κ (i + 1)) (pc : ℤ) (c g : F
     exact ⟨(B.hgood ⟨(t, ch, z), hPz⟩ k hkT hcut).2, (B.hgood ⟨(t, ch, z), hPz⟩ k hkT hcut).1⟩
   have hB := ArrJetG.sub hR (arrJetG_dmArr (schedSlots D i pc) hk B.hadm 2 r c hchild)
     (arrJetG_matGradArr hR (M := fun l (_ : Vec 2) =>
-        ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) (l : CtxIdx (slotCtx D bw j₀ i pc)).1.1)
+        ocRefFlux D.α D.q D.Λ D.ζ (i + 1) (D.κ (i + 1)) (l : CtxIdx (slotCtx D bw j₀ i pc)).val.1)
       (fun a b => jetRepG_labelConst hR (ctxAlg_refFlux hκm a b) r)
       (fun _ _ _ => contDiff_const) c)
   obtain ⟨φ, hφ, e, he⟩ := JetRepG.orderedDerivative (hB 1 (fun _ => g)).1 (m := r) le_rfl β
@@ -683,24 +690,24 @@ end Facts
 /-- The index of the bridge leaves: the slot, the entry `(c, g)` and a jet word of length at most
 `n_J`. -/
 abbrev BLeafIdx (nJ : ℕ) : Type := OddSlot × Fin 2 × Fin 2 × (Σ r : Fin (nJ + 1), DerivativeWord2
-  r.1)
+  r.val)
 
 /-- The length of the jet word of a bridge leaf. -/
-def BLeafIdx.len {nJ : ℕ} (x : BLeafIdx nJ) : ℕ := x.2.2.2.1.1
+def BLeafIdx.len {nJ : ℕ} (x : BLeafIdx nJ) : ℕ := x.2.2.2.1.val
 
 open scoped Classical in
 /-- The expression of a bridge leaf (a representation `CtxRep`, `0` if there is none). -/
 def bleafExpr (D : OCData) (bw : ℝ) (j₀ : ℕ) (𝒮 : SeedExports) (i nJ : ℕ) (x : BLeafIdx nJ) :
-    Gen .ctx i x.1.1 :=
-  if h : ∃ e : Gen .ctx i x.1.1, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i x.1.1)
-      (leafSem D i (schedSlots D i x.1.1) x.2.1 x.2.2.1 x.2.2.2.2) e then Classical.choose h
+    Gen .ctx i x.1.val :=
+  if h : ∃ e : Gen .ctx i x.1.val, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i x.1.val)
+      (leafSem D i (schedSlots D i x.1.val) x.2.1 x.2.2.1 x.2.2.2.2) e then Classical.choose h
   else Gen.time (.const 0)
 
 theorem bleafExpr_spec {𝒮 : SeedExports} {nJ : ℕ} (x : BLeafIdx nJ)
-    (h : ∃ e : Gen .ctx i x.1.1, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i x.1.1)
-      (leafSem D i (schedSlots D i x.1.1) x.2.1 x.2.2.1 x.2.2.2.2) e) :
-    CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i x.1.1)
-      (leafSem D i (schedSlots D i x.1.1) x.2.1 x.2.2.1 x.2.2.2.2) (bleafExpr D bw j₀ 𝒮 i nJ x) :=
+    (h : ∃ e : Gen .ctx i x.1.val, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i x.1.val)
+      (leafSem D i (schedSlots D i x.1.val) x.2.1 x.2.2.1 x.2.2.2.2) e) :
+    CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i x.1.val)
+      (leafSem D i (schedSlots D i x.1.val) x.2.1 x.2.2.1 x.2.2.2.2) (bleafExpr D bw j₀ 𝒮 i nJ x) :=
         by
   classical
   unfold bleafExpr
@@ -718,7 +725,7 @@ theorem bleafCode_injective (nJ : ℕ) : Function.Injective (bleafCode nJ) := fu
 /-- **The leaf map of the bridge leaves.** -/
 def bleaf (D : OCData) (bw : ℝ) (j₀ : ℕ) (𝒮 : SeedExports) (i nJ : ℕ) (Δ μ₀ : ℝ) (σ KB : ℝ≥0) :
     ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞) :=
-  markLeaf i (fun x : BLeafIdx nJ => x.1.1) (bleafCode nJ) (bleafExpr D bw j₀ 𝒮 i nJ)
+  markLeaf i (fun x : BLeafIdx nJ => x.1.val) (bleafCode nJ) (bleafExpr D bw j₀ 𝒮 i nJ)
     (fun x => leafProf bw Δ μ₀ x.len (σ ^ x.len * KB))
 
 variable {𝒮 : SeedExports} {nJ : ℕ} {Δ μ₀ : ℝ} {σ KB : ℝ≥0}
@@ -734,11 +741,11 @@ theorem bleaf_ctx (s : GenSort) (i' : ℕ) (p : ℤ) (e : Gen s i' p) (hs : s �
 /-- **The leaves of a slot**, in the form of the sized bridge arrays. -/
 theorem bleaf_leaf (pc : OddSlot) (c : Fin 2)
     (hex : ∀ (g : Fin 2) (r : ℕ) (β : DerivativeWord2 r), r ≤ nJ →
-      ∃ e : Gen .ctx i pc.1, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i pc.1)
-        (leafSem D i (schedSlots D i pc.1) c g β) e)
+      ∃ e : Gen .ctx i pc.val, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i pc.val)
+        (leafSem D i (schedSlots D i pc.val) c g β) e)
     (g : Fin 2) (r : ℕ) (β : DerivativeWord2 r) (hr : r ≤ nJ) :
-    ∃ (e : Gen .ctx i pc.1) (code : ℤ), CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i pc.1)
-        (leafSem D i (schedSlots D i pc.1) c g β) e ∧
+    ∃ (e : Gen .ctx i pc.val) (code : ℤ), CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i pc.val)
+        (leafSem D i (schedSlots D i pc.val) c g β) e ∧
       bleaf D bw j₀ 𝒮 i nJ Δ μ₀ σ KB (markE code e) = some (leafProf bw Δ μ₀ r (σ ^ r * KB)) := by
   set x : BLeafIdx nJ := (pc, c, g, ⟨⟨r, Nat.lt_succ_of_le hr⟩, β⟩) with hx
   exact ⟨bleafExpr D bw j₀ 𝒮 i nJ x, bleafCode nJ x, bleafExpr_spec x (hex g r β hr),
@@ -756,10 +763,10 @@ theorem leavesCertified_bleaf {CH Υ : ℝ} (env : ChainEnv D bw CH Υ j₀) (hi
     {Dm sX sZ N : ℕ} {ρ : ℝ} {Cc0 : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)}
     (hRX : nJ + Dm + 2 ≤ sX) (hRZ : nJ + Dm + 2 ≤ sZ)
     (𝒜 : ℤ → Set RealChain) (t₀ t₁ : ℤ → ℝ)
-    (B : ∀ pc : OddSlot, BridgeCtx D bw j₀ 𝒮 i pc.1 (slotCtx D bw j₀ i pc.1) Dm ρ sX sZ N Cc0
-      (schedSlots D i pc.1) 𝒜 t₀ t₁)
-    (hex : ∀ x : BLeafIdx nJ, ∃ e : Gen .ctx i x.1.1, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i x.1.1)
-      (leafSem D i (schedSlots D i x.1.1) x.2.1 x.2.2.1 x.2.2.2.2) e) :
+    (B : ∀ pc : OddSlot, BridgeCtx D bw j₀ 𝒮 i pc.val (slotCtx D bw j₀ i pc.val) Dm ρ sX sZ N Cc0
+      (schedSlots D i pc.val) 𝒜 t₀ t₁)
+    (hex : ∀ x : BLeafIdx nJ, ∃ e : Gen .ctx i x.1.val, CtxRep D bw j₀ 𝒮 (slotCtx D bw j₀ i x.1.val)
+      (leafSem D i (schedSlots D i x.1.val) x.2.1 x.2.2.1 x.2.2.2.2) e) :
     LeavesCertified D bw j₀
       (bleaf D bw j₀ 𝒮 i nJ Δ μ₀ σ (compC (invP 2 nJ) nJ * (16 * sizeS D (i + 1) Cd))) := by
   refine ⟨fun s i' p e hs => bleaf_ctx s i' p e hs, fun i' p e Bx hB f hf => ?_⟩
@@ -768,9 +775,9 @@ theorem leavesCertified_bleaf {CH Υ : ℝ} (env : ChainEnv D bw CH Υ j₀) (hi
   obtain ⟨hs, hfs, f₀, hd₀, hv₀⟩ := bleafExpr_spec x (hex x)
   have Bx := B x.1
   obtain ⟨F, hF, hmode⟩ := leafSem_cert env hij hm hCd hc hκm hκle hΔ hμ hσ hRX hRZ 𝒜 t₀ t₁
-    (schedSlots D i x.1.1) (fun k hk => (Bx.hT k).1 hk) Bx.L
+    (schedSlots D i x.1.val) (fun k hk => (Bx.hT k).1 hk) Bx.L
     (fun k hk t ht ch hch ζ hcut => Bx.hgood ⟨(t, ch, ζ), ⟨hch, ht⟩⟩ k hk hcut)
-    x.2.1 x.2.2.1 (Nat.lt_succ_iff.mp x.2.2.2.1.2) x.2.2.2.2
+    x.2.1 x.2.2.1 (Nat.lt_succ_iff.mp x.2.2.2.1.isLt) x.2.2.2.2
   refine ⟨F, ⟨hF.1, hF.2.1, fun ch t ht ζ hA => ?_⟩, hmode⟩
   unfold markE at hf
   cases hf with
@@ -785,7 +792,7 @@ theorem leavesCertified_bleaf {CH Υ : ℝ} (env : ChainEnv D bw CH Υ j₀) (hi
         have hag := denotes_agreeOn_of_exports env.hΛ1 env.hζ env.hb0
           (startBound_of_carrierStart env.hΛ1 env.hCH env.hΥ env.hcs) hexpU hd' hfs hs hd₀
         rw [hF.2.2 ch t ht ζ hA]
-        change ((leafSem D i (schedSlots D i x.1.1) x.2.1 x.2.2.1 x.2.2.2.2 t ch ζ : ℝ) : ℂ) =
+        change ((leafSem D i (schedSlots D i x.1.val) x.2.1 x.2.2.1 x.2.2.2.2 t ch ζ : ℝ) : ℂ) =
           ((1 * fb t ch ζ + 0 * _ : ℝ) : ℂ)
         rw [one_mul, zero_mul, add_zero, hag t ht ch hA ζ, hv₀ t ch ζ ⟨hA, ht⟩]
 end
@@ -852,9 +859,10 @@ theorem slot_firstSource_ctxAlgQ {CH Υ : ℝ} (env : ChainEnv D bw CH Υ j₀)
     {cH : ℝ≥0} (hcov : ∀ t a b, |covMat D (i + 1) 0 t a b| ≤ ((cH * Real.toNNReal ρ ^ 2 : ℝ≥0) : ℝ))
     {Cd : ℝ} {cB : ℝ≥0} (hcB : Wl * bleafK D i p Cd ≤ cB * Real.toNNReal ρ)
     (pc : OddSlot) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2) :
-    ctxAlgQ D bw j₀ 𝒮 i pc.1 (slotCtx D bw j₀ i pc.1)
+    ctxAlgQ D bw j₀ 𝒮 i pc.val (slotCtx D bw j₀ i pc.val)
       (diagX D bw j₀ 𝒮 i (2 * p) κc Δ a a₀ L₀ σ (bleafK D i p Cd))
-      (fun l => fluxCoeff (firstSourceFlux D bw j₀ Dm (i + 1) ρ N p 0 Cc0 l.1.1 l.1.2.1 l.1.2.2)
+      (fun l => fluxCoeff (firstSourceFlux D bw j₀ Dm
+        (i + 1) ρ N p 0 Cc0 l.val.1 l.val.2.1 l.val.2.2)
         d I 0 c)
       (fsR N p (2 * N + 1))
       (fsK N p s Wg cH (jhK (4 * p) Wg (Real.toNNReal (ocA D.α D.q D.Λ i)) cH (Real.toNNReal ρ))
@@ -862,35 +870,38 @@ theorem slot_firstSource_ctxAlgQ {CH Υ : ℝ} (env : ChainEnv D bw CH Υ j₀)
           N p s cB Wc) * Real.toNNReal ρ ^ (d - 1)) := by
   set X := diagX D bw j₀ 𝒮 i (2 * p) κc Δ a a₀ L₀ σ (bleafK D i p Cd) with hXdef
   have hX : X.Ok := diagX_ok hΔ.le
-  set P := slotCtx D bw j₀ i pc.1 with hPdef
-  set T := schedSlots D i pc.1 with hTdef
+  set P := slotCtx D bw j₀ i pc.val with hPdef
+  set T := schedSlots D i pc.val with hTdef
   have hΛ := env.hΛ1
   have hτ : 0 < ocTau D.α D.q D.Λ (i + 1) := Construction.Stream.ocTau_pos hΛ
   have hc : 0 < D.cellScaleSq (i + 1) := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ env.hζ hκ _
   have hkap : ∀ k, 0 < D.kap k := EntryWeakProofs.weakData_kap_pos D hΛ env.hζ hκ
   have hstart := startBound_of_carrierStart env.hΛ1 env.hCH env.hΥ env.hcs
   have hNR : N + Dm + 2 ≤ R := by omega
-  have B := bridgeCtx_of hΛ env.hζ hκ env.hb0 hstart 𝒮 hρ.ne' hN hRX hRZ hNR hDst Cc0 hDL pc.1
-  have hP : ∀ l : CtxIdx P, l.1.2.1.WellSlotted ∧ l.1.2.1.ctxLevel = i ∧ l.1.2.1.slot = pc.1 :=
-    fun l => ⟨l.2.1.2.2.1, l.2.1.1, l.2.1.2.2.2.1⟩
-  obtain ⟨p', hp'⟩ := exists_isScheduledIn hΛ i pc.1
+  have B := bridgeCtx_of hΛ env.hζ hκ env.hb0 hstart 𝒮 hρ.ne' hN hRX hRZ hNR hDst Cc0 hDL pc.val
+  have hP : ∀ l : CtxIdx P, l.val.2.1.WellSlotted ∧ l.val.2.1.ctxLevel = i ∧ l.val.2.1.slot
+    = pc.val :=
+    fun l => ⟨l.property.1.2.2.1, l.property.1.1, l.property.1.2.2.2.1⟩
+  obtain ⟨p', hp'⟩ := exists_isScheduledIn hΛ i pc.val
   -- the strain field and the lifts
   have htop : ∀ r : ℕ, ((r : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := fun r => by
     exact_mod_cast le_top
   have hSreg : ∀ l : CtxIdx P, ∀ a c, ContDiff ℝ ((4 * p : ℕ) : WithTop ℕ∞) (fun y =>
-      contextStrain D i pc.1 l.1.1 (l.1.2.1.recenter D y) (l.1.2.2 + (D.eps i)⁻¹ • y) a c) :=
-    fun l a c => (contDiff_contextStrain_recenter D env.hζ i pc.1 l.1.1 l.1.2.1 (hP l).1 l.1.2.2 a
+      contextStrain D i pc.val l.val.1 (l.val.2.1.recenter D y) (l.val.2.2 +
+        (D.eps i)⁻¹ • y) a c) :=
+    fun l a c => (contDiff_contextStrain_recenter D env.hζ i pc.val l.val.1 l.val.2.1
+      (hP l).1 l.val.2.2 a
       c).of_le (htop (4 * p))
   have hreg : ∀ l : CtxIdx P, ∀ n, 2 ≤ n → n ≤ N + 1 → ∀ k ∈ T,
-      IsAdmissibleChain D bw j₀ (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) →
-      ocCutoff D.α D.q D.Λ (i + 1) k l.1.1 ≠ 0 →
-      LiftRegular (diagQ D Dm (i + 1) k (l.1.2.1.appendChild D k l.1.1 l.1.2.2) ρ)
-        (Cc0 k (l.1.2.1.appendChild D k l.1.1 l.1.2.2)) (0 : Fin 1)
-        ((D.cellScaleSq (i + 1))⁻¹ * l.1.1) 0 n (2 * p + Dm + 2) :=
+      IsAdmissibleChain D bw j₀ (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) →
+      ocCutoff D.α D.q D.Λ (i + 1) k l.val.1 ≠ 0 →
+      LiftRegular (diagQ D Dm (i + 1) k (l.val.2.1.appendChild D k l.val.1 l.val.2.2) ρ)
+        (Cc0 k (l.val.2.1.appendChild D k l.val.1 l.val.2.2)) (0 : Fin 1)
+        ((D.cellScaleSq (i + 1))⁻¹ * l.val.1) 0 n (2 * p + Dm + 2) :=
     fun l n _ _ k hk hA hcut => liftRegular_of_isLiftSequence D (i + 1) k hA.2.2.1 ρ
       (hDL k _ ((B.hT k).1 hk).1 hA) (R := 2 * p + Dm + 2) (by omega) (by omega) 0 le_rfl n _
       (B.hgood l k hk hcut).1 0
-  have hH : ∀ a b, ctxAlgQ D bw j₀ 𝒮 i pc.1 P X (fun l => covMat D (i + 1) 0 l.1.1 a b) 0
+  have hH : ∀ a b, ctxAlgQ D bw j₀ 𝒮 i pc.val P X (fun l => covMat D (i + 1) 0 l.val.1 a b) 0
       (cH * Real.toNNReal ρ ^ 2) :=
     ctxAlgQ_covMat hX hκm hκi fun t _ a b => hcov t a b
   -- the family calculus of the appended children
@@ -903,7 +914,7 @@ theorem slot_firstSource_ctxAlgQ {CH Υ : ℝ} (env : ChainEnv D bw CH Υ j₀)
     mul_nonneg (Construction.Stream.ocEpsilon_pos hΛ).le (Real.sqrt_nonneg _)
   have hchild : ∀ c', ∀ n, 3 ≤ n → n ≤ N + 1 → ∀ k ∈ T,
       ArrJetGQ (famAlgQ D bw j₀ 𝒮 (i + 1) k (childW D i k P) (X.toG S Kg Kd)) σ (Real.toNNReal ρ)
-        (2 * p) (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k n q.1.1 q.1.2 c') (n - 1 + n)
+        (2 * p) (fun q => diagChildArr D Dm (i + 1) ρ Cc0 k n q.val.1 q.val.2 c') (n - 1 + n)
         (childK D (X.toG S Kg Kd) Dm (i + 1) ρ n (2 * p) s) := by
     intro c' n h3 hn k hk
     have hkodd := ((B.hT k).1 hk).1
@@ -918,12 +929,12 @@ theorem slot_firstSource_ctxAlgQ {CH Υ : ℝ} (env : ChainEnv D bw CH Υ j₀)
     obtain ⟨rfl, rfl⟩ := heq
     exact ⟨(B.hgood ⟨(t, ch, z), hPz⟩ k hk hcut).2, (B.hgood ⟨(t, ch, z), hPz⟩ k hk hcut).1⟩
   -- the assembled mean arrays
-  have hdf : ∀ c', ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc.1 P X) σ (Real.toNNReal ρ) (2 * p)
-      (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.1.1 l.1.2.1 l.1.2.2 c') (2 * N + 1)
+  have hdf : ∀ c', ArrJetGQ (ctxAlgQ D bw j₀ 𝒮 i pc.val P X) σ (Real.toNNReal ρ) (2 * p)
+      (fun l => dfArr D bw j₀ Dm (i + 1) ρ N Cc0 T l.val.1 l.val.2.1 l.val.2.2 c') (2 * N + 1)
       (dfK D (X.toG S Kg Kd) Dm i ρ N p s cB Wc) := fun c' =>
     arrJetGQ_dfArrQ hX B (2 * p) (by omega) (by omega) hWl hcB c'
       (bleaf_leaf pc c' fun g r β hr => exists_leafRep hΛ env.hζ hκ env.hb0 hstart 𝒮 hρ.ne' hN
-        hRX hRZ hNR hDst Cc0 hDL hκm pc.1 c' g (by omega) (by omega) β) S Kg Kd hWc _
+        hRX hRZ hNR hDst Cc0 hDL hκm pc.val c' g (by omega) (by omega) β) S Kg Kd hWc _
       (hchild c')
   exact firstSource_ctxAlgQ hX env.hζ hσc hWg hΛ hρ hσw hN T B.hT hp' hP hSreg hreg hH hdf d I c
 end

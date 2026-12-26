@@ -275,14 +275,14 @@ theorem succ_wf' : @WellFounded ZFSet (fun x y => insert x x = y) := by
   · exact mem_wf
 
 open Function in
-theorem mem_wf' : @WellFounded ZFNat (·.1 ∈ ·.1) := by
-  have : (fun x y : ZFNat => x.1 ∈ y.1) = ((fun x y : ZFSet => x ∈ y) on Subtype.val) := rfl
+theorem mem_wf' : @WellFounded ZFNat (·.val ∈ ·.val) := by
+  have : (fun x y : ZFNat => x.val ∈ y.val) = ((fun x y : ZFSet => x ∈ y) on Subtype.val) := rfl
   rw [this]
   apply WellFounded.onFun
   exact mem_wf
 
 /-- The relation built over the successor function is a subrelation of the membership relation. -/
-theorem succ_subrelation_mem : Subrelation (succ · = ·) (·.1 ∈ ·.1) := by
+theorem succ_subrelation_mem : Subrelation (succ · = ·) (·.val ∈ ·.val) := by
   intro _ _ _
   simp only [succ] at *
   subst_eqs
@@ -349,7 +349,7 @@ theorem lt_succ {n : ZFNat} : n < succ n := mem_insert _ _
 theorem le_succ {n : ZFNat} : n ≤ succ n := Or.inl lt_succ
 
 theorem lt_trans {x y z : ZFNat} : x < y → y < z → x < z :=
-  fun _ _ => every_nat_transitive z.2 _ ‹_› ‹_›
+  fun _ _ => every_nat_transitive z.property _ ‹_› ‹_›
 
 theorem lt_irrefl {n : ZFNat} : ¬ n < n := fun _ => mem_irrefl _ ‹_›
 theorem lt_imp_ne {n m : ZFNat} : n < m → n ≠ m := fun _ _ => by
@@ -590,7 +590,7 @@ def rec' {motive : ZFSet → Sort u} (n : ZFSet) (h : n ∈ Nat)
   · subst x_eq_0
     exact zero
   · specialize ih _ (succ_pred x_eq_0)
-    specialize succ (pred x) (pred x).2 ih
+    specialize succ (pred x) (pred x).property ih
     conv at succ =>
       arg 1
       rw [← private_decl% succ_lift_eq, succ_pred x_eq_0]

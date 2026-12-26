@@ -170,7 +170,7 @@ omit [Fintype V] in
 /-- A finite distance to a region is attained at a site of the region. -/
 theorem exists_mem_edist_eq_setEdist (hx : setEdist G S x ≠ ⊤) :
     ∃ y ∈ S, G.edist x y = setEdist G S x := by
-  have hne : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr fun h ↦ hx (by simp [h])
+  have hne : S.Nonempty := Finset.ne_empty_iff_nonempty.mpr fun h ↦ hx (by simp [h])
   obtain ⟨y, hy, he⟩ := Finset.exists_mem_eq_inf S hne fun y ↦ G.edist x y
   exact ⟨y, hy, he.symm⟩
 

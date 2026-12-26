@@ -139,11 +139,11 @@ theorem exists_mask (f : Profile) :
     ∃ (ι : Type) (_ : Finite ι) (_ : Nonempty ι) (s : ι → Finset Plane), mask s = f := by
   obtain ⟨t, ht, eq⟩ := f.homog.exists_cell_inf' f.nonneg
   have : Nonempty t := ht.coe_sort
-  refine ⟨t, inferInstance, inferInstance, fun K => K.1.vertices, eq_of_forall_le_iff ?_⟩
+  refine ⟨t, inferInstance, inferInstance, fun K => K.val.vertices, eq_of_forall_le_iff ?_⟩
   intro g
   rw [le_mask]
   simp_rw [span_vertices]
-  change (∀ K : t, g.toPL ≤ K.1.support) ↔ g.toPL ≤ f.toPL
+  change (∀ K : t, g.toPL ≤ K.val.support) ↔ g.toPL ≤ f.toPL
   rw [eq]
   simp
 

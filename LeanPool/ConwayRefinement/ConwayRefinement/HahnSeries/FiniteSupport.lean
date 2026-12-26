@@ -44,7 +44,7 @@ theorem mem_finiteSupportSubring_iff (b : K⟦G⟧) :
     b ∈ (finiteSupportSubring : Subring K⟦G⟧) ↔ b.support.Finite := by
   let : Fact (Cardinal.aleph0.{u} ≤ Cardinal.aleph0.{u}) := ⟨le_rfl⟩
   rw [finiteSupportSubring, HahnSeries.mem_cardSuppLTSubring, HahnSeries.cardSupp]
-  exact Cardinal.lt_aleph0_iff_set_finite
+  exact Cardinal.mk_set_lt_aleph0_iff
 
 end HahnSeries
 
@@ -61,7 +61,7 @@ abbrev exponentMonoid (G : Type u) [PartialOrder G] [AddCommGroup G]
 instance exponentMonoidOrderTop (G : Type u) [PartialOrder G] [AddCommGroup G]
     [IsOrderedAddMonoid G] : OrderTop (exponentMonoid G) where
   top := 0
-  le_top g := g.2
+  le_top g := g.property
 
 @[simp]
 theorem exponentMonoid_top_eq_zero (G : Type u) [PartialOrder G] [AddCommGroup G]
@@ -166,7 +166,7 @@ def finiteSupportCoefficients :
           ((b : Nonpositive G K) : K⟦G⟧).coeff g) =
           ((b : Nonpositive G K) : K⟦G⟧).support.preimage Subtype.val from rfl]
       apply Set.Finite.preimage Subtype.val_injective.injOn
-      exact (mem_finiteSupportSubring_iff (b : Nonpositive G K)).mp b.2)
+      exact (mem_finiteSupportSubring_iff (b : Nonpositive G K)).mp b.property)
   map_add' b c := by
     ext g
     simp only [Finsupp.ofSupportFinite_coe]
@@ -225,7 +225,7 @@ private theorem finiteSupportCoefficients_surjective :
       by_contra hgrange
       exact hgf' (Finsupp.embDomain_of_notMem_range e f g hgrange)
     obtain ⟨x, rfl⟩ := hgrange
-    exact x.2
+    exact x.property
   let b : Nonpositive G K :=
     ⟨bHahn, (mem_nonpositiveSubring (x := bHahn)).mpr hbSupport⟩
   have hbFinite : ((b : Nonpositive G K) : K⟦G⟧).support.Finite := by
@@ -258,7 +258,7 @@ theorem finiteSupportFinsuppEquiv_apply
 /-- The finite-support monomial `t^g`, for a nonpositive exponent `g`. -/
 def finiteSupportMonomial (g : exponentMonoid G) :
     (finiteSupportSubring : Subring (Nonpositive G K)) :=
-  ⟨single (g : G) (1 : K) (show (g : G) ≤ 0 from g.2), by
+  ⟨single (g : G) (1 : K) (show (g : G) ≤ 0 from g.property), by
     rw [mem_finiteSupportSubring_iff, coe_single]
     exact Set.Finite.subset (Set.finite_singleton (g : G))
       (HahnSeries.support_single_subset (a := (g : G)) (r := (1 : K)))⟩
@@ -269,20 +269,20 @@ theorem coe_finiteSupportMonomial (g : exponentMonoid G) :
     (((finiteSupportMonomial (K := K) g :
         (finiteSupportSubring : Subring (Nonpositive G K))) :
           Nonpositive G K) : K⟦G⟧) = HahnSeries.single (g : G) (1 : K) :=
-  coe_single (g : G) (1 : K) g.2
+  coe_single (g : G) (1 : K) g.property
 
 /-- Multiplication of finite-support monomials adds their exponents. -/
 @[simp]
 theorem finiteSupportMonomial_mul (g h : exponentMonoid G) :
     finiteSupportMonomial (K := K) g * finiteSupportMonomial (K := K) h =
       finiteSupportMonomial (K := K)
-        ⟨(g : G) + (h : G), add_nonpos g.2 h.2⟩ := by
+        ⟨(g : G) + (h : G), add_nonpos g.property h.property⟩ := by
   apply Subtype.ext
   change
     (finiteSupportMonomial (K := K) g : Nonpositive G K) *
         (finiteSupportMonomial (K := K) h : Nonpositive G K) =
       (finiteSupportMonomial (K := K)
-        ⟨(g : G) + (h : G), add_nonpos g.2 h.2⟩ : Nonpositive G K)
+        ⟨(g : G) + (h : G), add_nonpos g.property h.property⟩ : Nonpositive G K)
   apply Subtype.ext
   change
     (((finiteSupportMonomial (K := K) g : Nonpositive G K) : K⟦G⟧) *

@@ -168,7 +168,7 @@ theorem expReconstruction_correct : ExpReconstructionSpec := by
     have hvalue := hi.2.2.2 _ hY.2.2
     have hexp : Real.exp ((x : ℝ) / ((scale : ℝ) * (2 : ℝ) ^ r)) ^ (2 ^ r : ℕ) =
         Real.exp ((x : ℝ) / (scale : ℝ)) := by
-      rw [← Real.exp_nat_mul, Nat.cast_pow, Nat.cast_ofNat]
+      rw [← Real.exp_natCast_mul, Nat.cast_pow, Nat.cast_ofNat]
       congr 1
       field_simp
     rw [hexp] at hvalue

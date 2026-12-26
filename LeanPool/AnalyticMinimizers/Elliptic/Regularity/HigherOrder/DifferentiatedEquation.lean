@@ -108,30 +108,31 @@ theorem IsWeakDivergenceSolution.coordinateDerivative
         ∫ x, (a i j : ℝ^n → ℝ) x *
           (((w : WkpAmbientOn n 1 2 Ω) (singleDerivIndex n j) :
             DerivLp n 2 Ω) : ℝ^n → ℝ) x *
-          (∂[i] φ.1.toFun) x
+          (∂[i] φ.val.toFun) x
         ∂domainMeasure n Ω) =
-      ∫ x, (g : ℝ^n → ℝ) x * φ.1.toFun x
+      ∫ x, (g : ℝ^n → ℝ) x * φ.val.toFun x
         ∂domainMeasure n Ω := by
   classical
   intro φ
   let ψ (i : Fin n) : 𝓓((⊤ : Opens (ℝ^n)), ℝ) :=
-    _root_.TestFunction.lineDerivCLM ℝ (EuclideanSpace.single i (1 : ℝ)) φ.1
-  have hψ (i : Fin n) : (ψ i).toFun = fun x ↦ (∂[i] φ.1.toFun) x := by
+    _root_.TestFunction.lineDerivCLM ℝ (EuclideanSpace.single i (1 : ℝ)) φ.val
+  have hψ (i : Fin n) : (ψ i).toFun = fun x ↦ (∂[i] φ.val.toFun) x := by
     funext x
     change ψ i x = _
     rw [_root_.TestFunction.lineDerivCLM_apply_of_le (by simp),
-      (φ.1.contDiff.differentiable (by simp)).differentiableAt.lineDeriv_eq_fderiv]
+      (φ.val.contDiff.differentiable (by simp)).differentiableAt.lineDeriv_eq_fderiv]
     rfl
   have hψΩ (i : Fin n) : tsupport (ψ i).toFun ⊆ Ω := by
     rw [hψ]
-    simpa only [partialDeriv] using (tsupport_fderiv_apply_subset ℝ (f := φ.1.toFun) _).trans φ.2
-  have hφLp : MemLp φ.1.toFun 2 (domainMeasure n Ω) :=
-    φ.1.contDiff.continuous.memLp_of_hasCompactSupport φ.1.hasCompactSupport
+    simpa only [partialDeriv] using
+      (tsupport_fderiv_apply_subset ℝ (f := φ.val.toFun) _).trans φ.property
+  have hφLp : MemLp φ.val.toFun 2 (domainMeasure n Ω) :=
+    φ.val.contDiff.continuous.memLp_of_hasCompactSupport φ.val.hasCompactSupport
   have hint (h : DerivLp n 2 Ω) :
-      Integrable (fun x ↦ (h : ℝ^n → ℝ) x * φ.1.toFun x) (domainMeasure n Ω) :=
+      Integrable (fun x ↦ (h : ℝ^n → ℝ) x * φ.val.toFun x) (domainMeasure n Ω) :=
     memLp_one_iff_integrable.mp ((Lp.memLp h).fun_mul hφLp)
   have hint' (c : DerivLp n ∞ Ω) (v : DerivLp n 2 Ω) (i : Fin n) :
-      Integrable (fun x ↦ (c : ℝ^n → ℝ) x * (v : ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x)
+      Integrable (fun x ↦ (c : ℝ^n → ℝ) x * (v : ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x)
         (domainMeasure n Ω) := by
     refine memLp_one_iff_integrable.mp
       (((Lp.memLp c).fun_mul (r := 2) (Lp.memLp v)).fun_mul (q := 2) ?_)
@@ -140,25 +141,25 @@ theorem IsWeakDivergenceSolution.coordinateDerivative
     rwa [show ⇑(ψ i) = _ from hψ i] at h
   have hij (i j : Fin n) :
       ∫ x, (a i j : ℝ^n → ℝ) x * (derivCoordCLM (n := n) (Ω := Ω) j u : ℝ^n → ℝ) x *
-          (∂[i] fun y ↦ (∂[k] φ.1.toFun) y) x ∂domainMeasure n Ω =
+          (∂[i] fun y ↦ (∂[k] φ.val.toFun) y) x ∂domainMeasure n Ω =
         -(∫ x, (a i j : ℝ^n → ℝ) x * (((w : WkpAmbientOn n 1 2 Ω) (singleDerivIndex n j) :
-          DerivLp n 2 Ω) : ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) +
-        ∫ x, (dq i j : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω := by
+          DerivLp n 2 Ω) : ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) +
+        ∫ x, (dq i j : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω := by
     have h1 := hflux i j (ψ i) (hψΩ i)
-    have h2 := hcomm i j φ.1 φ.2
+    have h2 := hcomm i j φ.val φ.property
     simp only [iteratedPartialDeriv, List.length_singleton, pow_one, neg_one_mul, add_mul,
       hψ] at h1 h2
     rw [integral_add (hint' _ _ i) (hint' _ _ i), h2] at h1
-    simp only [PDE.partialDeriv_partialDeriv_comm (f := φ.1.toFun) i k
-      (φ.1.contDiff.of_le (by simp))]
+    simp only [PDE.partialDeriv_partialDeriv_comm (f := φ.val.toFun) i k
+      (φ.val.contDiff.of_le (by simp))]
     rw [h1]
     ring
-  have hforcing : ∫ x, (g : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω =
-      ∫ x, (df : ℝ^n → ℝ) x * φ.1.toFun x +
-        ∑ i, ∑ j, (dq i j : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω :=
+  have hforcing : ∫ x, (g : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω =
+      ∫ x, (df : ℝ^n → ℝ) x * φ.val.toFun x +
+        ∑ i, ∑ j, (dq i j : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω :=
     integral_congr_ae (hg.mono fun x hx ↦ by simp only [hx, add_mul, Finset.sum_mul])
   have hdqInt (i : Fin n) : ∀ j ∈ Finset.univ, Integrable
-      (fun x ↦ (dq i j : ℝ^n → ℝ) x * φ.1.toFun x) (domainMeasure n Ω) := fun j _ ↦ hint _
+      (fun x ↦ (dq i j : ℝ^n → ℝ) x * φ.val.toFun x) (domainMeasure n Ω) := fun j _ ↦ hint _
   have huk := hu ⟨ψ k, hψΩ k⟩
   simp only [hψ] at huk
   simp only [hij, Finset.sum_add_distrib, Finset.sum_neg_distrib] at huk
@@ -166,9 +167,9 @@ theorem IsWeakDivergenceSolution.coordinateDerivative
       integrable_finsetSum _ (hdqInt i)), integral_finsetSum _ fun i _ ↦
       integrable_finsetSum _ (hdqInt i)]
   simp only [integral_finsetSum _ (hdqInt _)]
-  have hfk : ∫ x, (f : ℝ^n → ℝ) x * (∂[k] φ.1.toFun) x ∂domainMeasure n Ω =
-      -∫ x, (df : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω := by
-    simpa [iteratedPartialDeriv] using hf φ.1 φ.2
+  have hfk : ∫ x, (f : ℝ^n → ℝ) x * (∂[k] φ.val.toFun) x ∂domainMeasure n Ω =
+      -∫ x, (df : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω := by
+    simpa [iteratedPartialDeriv] using hf φ.val φ.property
   linarith only [huk, hfk]
 
 /--
@@ -212,9 +213,9 @@ theorem exists_coordinateDerivative_l2_weakEquation_identity
               [k] (by simp) U : W^{1,2}(Ω)) :
                 WkpAmbientOn n 1 2 Ω) (singleDerivIndex n j) :
                   DerivLp n 2 Ω) : ℝ^n → ℝ) x *
-          (∂[i] φ.1.toFun) x
+          (∂[i] φ.val.toFun) x
         ∂domainMeasure n Ω) =
-      ∫ x, (g : ℝ^n → ℝ) x * φ.1.toFun x
+      ∫ x, (g : ℝ^n → ℝ) x * φ.val.toFun x
         ∂domainMeasure n Ω := by
   classical
   let u : H¹₀(Ω) :=

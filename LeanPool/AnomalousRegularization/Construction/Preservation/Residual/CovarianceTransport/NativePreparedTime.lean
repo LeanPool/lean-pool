@@ -81,16 +81,16 @@ theorem native_input_coefficient_prepared_term_time (hi : NativeInput F) (p : Od
     (hlabel : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry label)) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
     let c := D.cellScaleSq F.m
-    let W := Icc F.tp F.tf ∩ Icc (D.slotStart F.m p.1)
-      (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
+    let W := Icc F.tp F.tf ∩ Icc (D.slotStart F.m p.val)
+      (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
     ∀ᵐ t ∂volume.restrict W, ∀ x,
       DifferentiableAt ℝ (fun s =>
-        F.CcT p.1 g n m α (c⁻¹ * s) (ρ⁻¹ • label s x) ((D.eps F.m)⁻¹ • label s x) v u
+        F.CcT p.val g n m α (c⁻¹ * s) (ρ⁻¹ • label s x) ((D.eps F.m)⁻¹ • label s x) v u
           (orderedDerivative α (fun Y => F.aRep s (chart s (ρ • Y)) u) (ρ⁻¹ • label s x))) t := by
   classical
   let ρ := F.Mn.lenFactor * liftLength D F.m
-  let a := D.slotStart F.m p.1
-  let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
+  let a := D.slotStart F.m p.val
+  let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
   let W := Icc F.tp F.tf ∩ Icc a b
   let Φ := fun t Y => chart t (ρ • Y)
   have hΦ : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry Φ) :=
@@ -101,7 +101,7 @@ theorem native_input_coefficient_prepared_term_time (hi : NativeInput F) (p : Od
   obtain ⟨_dc, _hdata, _hc, hdt⟩ := native_input_coefficient_mixed_time hi p g n m hg hn hm α v u
   have hdc : ∀ᵐ t ∂volume.restrict (Icc a b), ∀ γ : ℝ → Vec 2 × Vec 2,
       ∀ V : Vec 2 × Vec 2, HasDerivAt γ V t →
-        DifferentiableAt ℝ (fun s => F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * s)
+        DifferentiableAt ℝ (fun s => F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * s)
           (γ s).2 (γ s).1 v u) t := by
     filter_upwards [hdt] with t ht
     intro γ V hγ
@@ -130,18 +130,18 @@ theorem native_input_weighted_prepared_term_ac (hi : NativeInput F) (p : OddSlot
     (hchart : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry chart))
     (hlabel : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry label)) (x : Vec 2) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    AbsolutelyContinuousOnInterval (fun t => ocCutoff D.α D.q D.Λ F.m p.1 t •
-      F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+    AbsolutelyContinuousOnInterval (fun t => ocCutoff D.α D.q D.Λ F.m p.val t •
+      F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
         (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
         (orderedDerivative α (fun Y => F.aRep t (chart t (ρ • Y)) u)
           (ρ⁻¹ • label t x))) F.tp F.tf := by
   classical
   let ρ := F.Mn.lenFactor * liftLength D F.m
-  let a := D.slotStart F.m p.1
-  let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
+  let a := D.slotStart F.m p.val
+  let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
   have hab : a ≤ b := by
     have hw := EntryWeakProofs.weakData_lift_window_strict
-      D hi.stage.base hi.stage.profile hi.stage.band F.m p.1
+      D hi.stage.base hi.stage.profile hi.stage.band F.m p.val
     have hc := EntryWeakProofs.weakData_cellScaleSq_pos
       D hi.stage.base hi.stage.profile hi.stage.band F.m
     exact (div_le_div_iff_of_pos_right hc).mp hw.le
@@ -160,14 +160,14 @@ theorem native_input_weighted_prepared_term_ac (hi : NativeInput F) (p : OddSlot
   have hword := native_classical_curve_pullback_word_smooth_label_ac F Q hi.window
     (show m + 4 ≤ F.Naux - 2 * F.p by have := hi.auxiliary; omega) u Φ hΦ
     (fun t => ρ⁻¹ • label t x) ((contDiff_const (c := ρ⁻¹)).smul hl) α
-  have hproduct := native_bilinear_time_ac ((ContinuousLinearMap.apply ℝ (hr v.1.root)).flip)
+  have hproduct := native_bilinear_time_ac ((ContinuousLinearMap.apply ℝ (hr v.val.root)).flip)
     hcoef hword
-  have hcut : AbsolutelyContinuousOnInterval (ocCutoff D.α D.q D.Λ F.m p.1) F.tp F.tf :=
-    ((CycleReference.ocCutoff_contDiff hi.stage.base p.1).of_le
+  have hcut : AbsolutelyContinuousOnInterval (ocCutoff D.α D.q D.Λ F.m p.val) F.tp F.tf :=
+    ((CycleReference.ocCutoff_contDiff hi.stage.base p.val).of_le
       (by simp)).contDiffOn.absolutelyContinuousOnInterval
   apply (hcut.fun_smul hproduct).congr
   intro t _ht
-  by_cases ht : ocCutoff D.α D.q D.Λ F.m p.1 t = 0
+  by_cases ht : ocCutoff D.α D.q D.Λ F.m p.val t = 0
   · simp only [ht, zero_smul]
   · have hw : t ∈ Icc a b := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero
       (Construction.Stream.ocTau_pos hi.stage.base) ht
@@ -188,18 +188,18 @@ theorem native_input_weighted_prepared_term_jet_bound (hi : NativeInput F) (p : 
     (hlabel : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry label))
     (X : Set (Vec 2)) (hX : IsCompact X) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    NativeCompactSpatialBudget F.tp F.tf R X (fun t y => ocCutoff D.α D.q D.Λ F.m p.1 t •
-        F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+    NativeCompactSpatialBudget F.tp F.tf R X (fun t y => ocCutoff D.α D.q D.Λ F.m p.val t •
+        F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
           (ρ⁻¹ • label t y) ((D.eps F.m)⁻¹ • label t y) v u
           (orderedDerivative α (fun Y => F.aRep t (chart t (ρ • Y)) u)
             (ρ⁻¹ • label t y))) := by
   classical
   let ρ := F.Mn.lenFactor * liftLength D F.m
-  let a := D.slotStart F.m p.1
-  let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
+  let a := D.slotStart F.m p.val
+  let b := (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
   have hab : a ≤ b := by
     have hw := EntryWeakProofs.weakData_lift_window_strict
-      D hi.stage.base hi.stage.profile hi.stage.band F.m p.1
+      D hi.stage.base hi.stage.profile hi.stage.band F.m p.val
     have hc := EntryWeakProofs.weakData_cellScaleSq_pos
       D hi.stage.base hi.stage.profile hi.stage.band F.m
     exact (div_le_div_iff_of_pos_right hc).mp hw.le
@@ -208,7 +208,7 @@ theorem native_input_weighted_prepared_term_jet_bound (hi : NativeInput F) (p : 
   have hΓ : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry Γ) :=
     ((contDiff_const (c := (D.eps F.m)⁻¹)).smul hlabel).prodMk
       ((contDiff_const (c := ρ⁻¹)).smul hlabel)
-  let C := fun t y => F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * projIcc a b hab t)
+  let C := fun t y => F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * projIcc a b hab t)
     (Γ t y).2 (Γ t y).1 v u
   have hC (t : ℝ) (ht : t ∈ Icc F.tp F.tf) : ContDiff ℝ (R : ℕ∞) (C t) := by
     obtain ⟨hs, _⟩ := native_local_reserve_joint_data (Ω := univ) R _
@@ -241,16 +241,16 @@ theorem native_input_weighted_prepared_term_jet_bound (hi : NativeInput F) (p : 
     native_classical_curve_pullback_word_compact_jet_bound F Q u α k (by omega)
       Φ Ψ hΦ hΨ X hX
   obtain ⟨B, hB, hb⟩ := native_uniform_bilinear_jet_bound
-    ((ContinuousLinearMap.apply ℝ (hr v.1.root)).flip) R X C W hC hW hCb hWb
+    ((ContinuousLinearMap.apply ℝ (hr v.val.root)).flip) R X C W hC hW hCb hWb
   obtain ⟨Bc, hbc⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    (CycleReference.ocCutoff_contDiff hi.stage.base p.1).continuous.continuousOn
-  have he (t : ℝ) (ht : t ∈ Icc F.tp F.tf) : (fun y => ocCutoff D.α D.q D.Λ F.m p.1 t •
-      F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+    (CycleReference.ocCutoff_contDiff hi.stage.base p.val).continuous.continuousOn
+  have he (t : ℝ) (ht : t ∈ Icc F.tp F.tf) : (fun y => ocCutoff D.α D.q D.Λ F.m p.val t •
+      F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
         (ρ⁻¹ • label t y) ((D.eps F.m)⁻¹ • label t y) v u
         (orderedDerivative α (fun Y => F.aRep t (chart t (ρ • Y)) u) (ρ⁻¹ • label t y))) =
-      fun y => ocCutoff D.α D.q D.Λ F.m p.1 t • C t y (W t y) := by
+      fun y => ocCutoff D.α D.q D.Λ F.m p.val t • C t y (W t y) := by
     funext y
-    by_cases hz : ocCutoff D.α D.q D.Λ F.m p.1 t = 0
+    by_cases hz : ocCutoff D.α D.q D.Λ F.m p.val t = 0
     · simp only [hz, zero_smul]
     · have hw : t ∈ Icc a b := Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero
         (Construction.Stream.ocTau_pos hi.stage.base) hz
@@ -262,7 +262,7 @@ theorem native_input_weighted_prepared_term_jet_bound (hi : NativeInput F) (p : 
     exact ((hC t ht).clm_apply (hW t ht)).const_smul _
   intro t ht x hx
   have hprod : ContDiff ℝ (R : ℕ∞) (fun y => C t y (W t y)) := (hC t ht).clm_apply (hW t ht)
-  rw [he t ht, iteratedFDeriv_const_smul_apply' (a := ocCutoff D.α D.q D.Λ F.m p.1 t)
+  rw [he t ht, iteratedFDeriv_const_smul_apply' (a := ocCutoff D.α D.q D.Λ F.m p.val t)
     hprod.contDiffAt, norm_smul]
   exact mul_le_mul ((hbc t ht).trans (le_max_left _ _)) (hb t ht x hx)
     (norm_nonneg _) (le_max_right _ _)
@@ -276,19 +276,19 @@ theorem native_input_pulse_time_differentiable (hi : NativeInput F) (p : OddSlot
     (hchart : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry chart))
     (hlabel : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry label)) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    let W := Icc F.tp F.tf ∩ Icc (D.slotStart F.m p.1)
-      (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
+    let W := Icc F.tp F.tf ∩ Icc (D.slotStart F.m p.val)
+      (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
     ∀ᵐ t ∂volume.restrict W, ∀ x v,
       DifferentiableAt ℝ (fun s => pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m)
         (ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ) F.N F.depth
-        (F.CcT p.1) chart label F.aRep s x v) t := by
+        (F.CcT p.val) chart label F.aRep s x v) t := by
   classical
   let ρ := F.Mn.lenFactor * liftLength D F.m
   let ε := ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ
-  let W := Icc F.tp F.tf ∩ Icc (D.slotStart F.m p.1)
-    (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
+  let W := Icc F.tp F.tf ∩ Icc (D.slotStart F.m p.val)
+    (((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
   let T := fun g n m (α : DerivativeWord2 m) (v u : CompIn F.G.comps) s x =>
-    F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * s)
+    F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * s)
       (ρ⁻¹ • label s x) ((D.eps F.m)⁻¹ • label s x) v u
       (orderedDerivative α (fun Y => F.aRep s (chart s (ρ • Y)) u) (ρ⁻¹ • label s x))
   have hterms : ∀ᵐ t ∂volume.restrict W, ∀ g, g ≤ F.depth → ∀ n, n ≤ F.N →
@@ -343,7 +343,7 @@ theorem native_input_pulse_time_differentiable (hi : NativeInput F) (p : OddSlot
   apply hsum.congr_of_eventuallyEq
   filter_upwards [isOpen_Ioo.mem_nhds hti] with s hs
   exact native_classical_pulse_expansion F Q (D.cellScaleSq F.m) ρ (D.eps F.m) ε hc
-    F.N F.depth (by have := hi.auxiliary; omega) (F.CcT p.1) chart label s
+    F.N F.depth (by have := hi.auxiliary; omega) (F.CcT p.val) chart label s
     (Ioo_subset_Icc_self hs) ((hchart.comp (contDiff_const.prodMk contDiff_id)).of_le
       (by simp)) x v
 
@@ -355,16 +355,16 @@ theorem native_input_weighted_pulse_ac (hi : NativeInput F) (p : OddSlot)
     (hchart : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry chart))
     (hlabel : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry label)) (x : Vec 2) (v : CompIn F.G.comps) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    AbsolutelyContinuousOnInterval (fun t => ocCutoff D.α D.q D.Λ F.m p.1 t •
+    AbsolutelyContinuousOnInterval (fun t => ocCutoff D.α D.q D.Λ F.m p.val t •
       pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m)
         (ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ) F.N F.depth
-        (F.CcT p.1) chart label F.aRep t x v) F.tp F.tf := by
+        (F.CcT p.val) chart label F.aRep t x v) F.tp F.tf := by
   classical
   let ρ := F.Mn.lenFactor * liftLength D F.m
   let ε := ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ
   let T := fun g n m (α : DerivativeWord2 m) (u : CompIn F.G.comps) t =>
-    ocCutoff D.α D.q D.Λ F.m p.1 t •
-      F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+    ocCutoff D.α D.q D.Λ F.m p.val t •
+      F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
         (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
         (orderedDerivative α (fun Y => F.aRep t (chart t (ρ • Y)) u) (ρ⁻¹ • label t x))
   have hsum : AbsolutelyContinuousOnInterval (fun t =>
@@ -391,13 +391,13 @@ theorem native_input_weighted_pulse_ac (hi : NativeInput F) (p : OddSlot)
   intro t ht
   rw [uIcc_of_le hi.window] at ht
   dsimp only
-  change _ = ocCutoff D.α D.q D.Λ F.m p.1 t •
+  change _ = ocCutoff D.α D.q D.Λ F.m p.val t •
     pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m) ε F.N F.depth
-      (F.CcT p.1) chart label F.aRep t x v
+      (F.CcT p.val) chart label F.aRep t x v
   rw [native_classical_pulse_expansion F Q (D.cellScaleSq F.m) ρ (D.eps F.m) ε
     (EntryWeakProofs.weakData_cellScaleSq_pos D hi.stage.base hi.stage.profile hi.stage.band
       F.m).ne'
-    F.N F.depth (by have := hi.auxiliary; omega) (F.CcT p.1) chart label t ht
+    F.N F.depth (by have := hi.auxiliary; omega) (F.CcT p.val) chart label t ht
     ((hchart.comp (contDiff_const.prodMk contDiff_id)).of_le (by simp)) x v]
   dsimp only [T]
   rw [Finset.smul_sum]
@@ -406,8 +406,8 @@ theorem native_input_weighted_pulse_ac (hi : NativeInput F) (p : OddSlot)
   rw [Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro n _
-  rw [smul_comm (ocCutoff D.α D.q D.Λ F.m p.1 t) (ε ^ n)]
-  apply congrArg (fun y : hr v.1.root => ε ^ n • y)
+  rw [smul_comm (ocCutoff D.α D.q D.Λ F.m p.val t) (ε ^ n)]
+  apply congrArg (fun y : hr v.val.root => ε ^ n • y)
   simp only [Finset.smul_sum]
 
 /-- The literal complete lift is absolutely continuous at every spatial point.
@@ -458,16 +458,16 @@ theorem native_input_weighted_pulse_jet_bound (hi : NativeInput F) (p : OddSlot)
     (R : ℕ) (hR : R + F.N + 2 ≤ F.Naux - 2 * F.p)
     (X : Set (Vec 2)) (hX : IsCompact X) (v : CompIn F.G.comps) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    NativeCompactSpatialBudget F.tp F.tf R X (fun t x => ocCutoff D.α D.q D.Λ F.m p.1 t •
+    NativeCompactSpatialBudget F.tp F.tf R X (fun t x => ocCutoff D.α D.q D.Λ F.m p.val t •
       pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m)
         (ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ) F.N F.depth
-        (F.CcT p.1) chart label F.aRep t x v) := by
+        (F.CcT p.val) chart label F.aRep t x v) := by
   classical
   let ρ := F.Mn.lenFactor * liftLength D F.m
   let ε := ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ
   let T := fun g n m (α : DerivativeWord2 m) (u : CompIn F.G.comps) t x =>
-    ocCutoff D.α D.q D.Λ F.m p.1 t •
-      F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+    ocCutoff D.α D.q D.Λ F.m p.val t •
+      F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
         (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
         (orderedDerivative α (fun Y => F.aRep t (chart t (ρ • Y)) u) (ρ⁻¹ • label t x))
   have hsum : NativeCompactSpatialBudget F.tp F.tf R X (fun t x =>
@@ -493,13 +493,13 @@ theorem native_input_weighted_pulse_jet_bound (hi : NativeInput F) (p : OddSlot)
   apply hsum.congr_window
   intro t ht x
   dsimp only
-  change _ = ocCutoff D.α D.q D.Λ F.m p.1 t •
+  change _ = ocCutoff D.α D.q D.Λ F.m p.val t •
     pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m) ε F.N F.depth
-      (F.CcT p.1) chart label F.aRep t x v
+      (F.CcT p.val) chart label F.aRep t x v
   rw [native_classical_pulse_expansion F Q (D.cellScaleSq F.m) ρ (D.eps F.m) ε
     (EntryWeakProofs.weakData_cellScaleSq_pos D hi.stage.base hi.stage.profile hi.stage.band
       F.m).ne'
-    F.N F.depth (by have := hi.auxiliary; omega) (F.CcT p.1) chart label t ht
+    F.N F.depth (by have := hi.auxiliary; omega) (F.CcT p.val) chart label t ht
     ((hchart.comp (contDiff_const.prodMk contDiff_id)).of_le (by simp)) x v]
   dsimp only [T]
   rw [Finset.smul_sum]
@@ -508,8 +508,8 @@ theorem native_input_weighted_pulse_jet_bound (hi : NativeInput F) (p : OddSlot)
   rw [Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro n _
-  rw [smul_comm (ocCutoff D.α D.q D.Λ F.m p.1 t) (ε ^ n)]
-  apply congrArg (fun y : hr v.1.root => ε ^ n • y)
+  rw [smul_comm (ocCutoff D.α D.q D.Λ F.m p.val t) (ε ^ n)]
+  apply congrArg (fun y : hr v.val.root => ε ^ n • y)
   simp only [Finset.smul_sum]
 
 /-- The complete literal lift has finite uniform spatial jet budgets on every
@@ -632,26 +632,26 @@ theorem native_input_glued_time_rep (hi : NativeInput F) (dT : ℤ → F.Field)
     exact ⟨((hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq hgerm).deriv,
       WeakEntryProofs.ocCutoff_zero_off_output D.α D.q D.Λ F.m hτ j t ht⟩
   have hpulse (p : OddSlot) : ∀ᵐ t ∂volume.restrict (Icc F.tp F.tf), ∀ x v,
-      HasDerivAt (fun s => c p.1 s • P p.1 s x v) (R p.1 t x v) t := by
+      HasDerivAt (fun s => c p.val s • P p.val s x v) (R p.val t x v) t := by
     have hraw : ∀ᵐ t ∂volume.restrict (Icc F.tp F.tf),
-        t ∈ ocPulseWindow D.α D.q D.Λ F.m p.1 → ∀ x,
-          HasDerivAt (fun s => P p.1 s x) (dT p.1 t x) t := by
+        t ∈ ocPulseWindow D.α D.q D.Λ F.m p.val → ∀ x,
+          HasDerivAt (fun s => P p.val s x) (dT p.val t x) t := by
       apply (ae_restrict_iff' measurableSet_Icc).mp
       simpa only [IsTimeDerivRep, Measure.restrict_restrict measurableSet_Icc,
-        inter_comm, ocPulseWindow, P] using hT p.1 p.2
+        inter_comm, ocPulseWindow, P] using hT p.val p.property
     filter_upwards [hraw] with t ht
     intro x v
-    by_cases hw : t ∈ ocPulseWindow D.α D.q D.Λ F.m p.1
+    by_cases hw : t ∈ ocPulseWindow D.α D.q D.Λ F.m p.val
     · simpa only [R, c, Pi.smul_apply, add_comm] using
-        ((CycleReference.ocCutoff_contDiff hi.stage.base p.1).differentiable
+        ((CycleReference.ocCutoff_contDiff hi.stage.base p.val).differentiable
           (by simp) t).hasDerivAt.fun_smul ((hasDerivAt_pi.mp (ht hw x)) v)
-    · have hz := hzero p.1 t hw
-      have hgerm : (fun s => c p.1 s • P p.1 s x v) =ᶠ[𝓝 t] fun _ => 0 := by
+    · have hz := hzero p.val t hw
+      have hgerm : (fun s => c p.val s • P p.val s x v) =ᶠ[𝓝 t] fun _ => 0 := by
         filter_upwards [isClosed_Icc.isOpen_compl.mem_nhds hw] with s hs
-        rw [show c p.1 s = 0 from WeakEntryProofs.ocCutoff_zero_off_output
-          D.α D.q D.Λ F.m hτ p.1 s hs, zero_smul]
+        rw [show c p.val s = 0 from WeakEntryProofs.ocCutoff_zero_off_output
+          D.α D.q D.Λ F.m hτ p.val s hs, zero_smul]
       simpa only [R, hz.1, hz.2, zero_smul, add_zero] using
-        (hasDerivAt_const t (0 : hr v.1.root)).congr_of_eventuallyEq hgerm
+        (hasDerivAt_const t (0 : hr v.val.root)).congr_of_eventuallyEq hgerm
   have hpulses := ae_all_iff.mpr hpulse
   have hinside : ∀ᵐ t ∂volume.restrict (Icc F.tp F.tf), t ∈ Ioo F.tp F.tf := by
     rw [← Measure.restrict_congr_set (Ioo_ae_eq_Icc (μ := volume))]
@@ -787,8 +787,8 @@ theorem native_input_weighted_prepared_term_derivative (hi : NativeInput F) (p :
     (R : ℕ) (hR : R + F.N + 4 ≤ F.Naux - 2 * F.p) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
     ∃ df, NativeTimeDerivativeBudget F.tp F.tf R
-      (fun t x => ocCutoff D.α D.q D.Λ F.m p.1 t •
-        F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+      (fun t x => ocCutoff D.α D.q D.Λ F.m p.val t •
+        F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
           (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
           (orderedDerivative α (fun Y => F.aRep t (chart t (ρ • Y)) u) (ρ⁻¹ • label t x))) df := by
   classical
@@ -798,8 +798,8 @@ theorem native_input_weighted_prepared_term_derivative (hi : NativeInput F) (p :
     (mul_pos hi.stage.length_factor (Real.sqrt_pos.mpr
       (mul_pos (CycleReference.bandChain_pos hi.stage.base hi.stage.profile hi.stage.band htop)
         (Construction.Stream.ocTauPP_pos hi.stage.base)))).ne'
-  let T := fun (c : OrderedFinpartition m) t x => ocCutoff D.α D.q D.Λ F.m p.1 t •
-    F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+  let T := fun (c : OrderedFinpartition m) t x => ocCutoff D.α D.q D.Λ F.m p.val t •
+    F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
       (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
       ((c.compAlongOrderedFinpartition (iteratedFDeriv ℝ c.length (fun y => F.aRep t y u) x)
         (fun i => iteratedFDeriv ℝ (c.partSize i) (fun Y => chart t (ρ • Y))
@@ -821,8 +821,8 @@ theorem native_input_weighted_prepared_term_derivative (hi : NativeInput F) (p :
   have hΦ : ContDiff ℝ (m : ℕ∞) (fun Y => chart t (ρ • Y)) :=
     ((hchart.comp (contDiff_const.prodMk contDiff_id)).comp
       ((contDiff_const (c := ρ)).smul contDiff_id)).of_le (by simp)
-  change ∑ c, T c t x = ocCutoff D.α D.q D.Λ F.m p.1 t •
-    F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+  change ∑ c, T c t x = ocCutoff D.α D.q D.Λ F.m p.val t •
+    F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
       (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
       (orderedDerivative α ((fun y => F.aRep t y u) ∘ (fun Y => chart t (ρ • Y)))
         (ρ⁻¹ • label t x))
@@ -841,16 +841,16 @@ theorem native_input_weighted_pulse_derivative (hi : NativeInput F) (p : OddSlot
     (hinv : ∀ t x, chart t (label t x) = x)
     (R : ℕ) (hR : R + F.N + 4 ≤ F.Naux - 2 * F.p) (v : CompIn F.G.comps) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    ∃ df, NativeTimeDerivativeBudget F.tp F.tf R (fun t x => ocCutoff D.α D.q D.Λ F.m p.1 t •
+    ∃ df, NativeTimeDerivativeBudget F.tp F.tf R (fun t x => ocCutoff D.α D.q D.Λ F.m p.val t •
       pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m)
         (ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ) F.N F.depth
-        (F.CcT p.1) chart label F.aRep t x v) df := by
+        (F.CcT p.val) chart label F.aRep t x v) df := by
   classical
   let ρ := F.Mn.lenFactor * liftLength D F.m
   let ε := ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ
   let T := fun g n m (α : DerivativeWord2 m) (u : CompIn F.G.comps) t x =>
-    ocCutoff D.α D.q D.Λ F.m p.1 t •
-      F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t)
+    ocCutoff D.α D.q D.Λ F.m p.val t •
+      F.CcT p.val g n m α ((D.cellScaleSq F.m)⁻¹ * t)
         (ρ⁻¹ • label t x) ((D.eps F.m)⁻¹ • label t x) v u
         (orderedDerivative α (fun Y => F.aRep t (chart t (ρ • Y)) u) (ρ⁻¹ • label t x))
   have hsum : ∃ df, NativeTimeDerivativeBudget F.tp F.tf R (fun t x =>
@@ -880,13 +880,13 @@ theorem native_input_weighted_pulse_derivative (hi : NativeInput F) (p : OddSlot
   obtain ⟨df, hdf⟩ := hsum
   refine ⟨df, hdf.congr_window ?_⟩
   intro t ht x
-  change _ = ocCutoff D.α D.q D.Λ F.m p.1 t •
+  change _ = ocCutoff D.α D.q D.Λ F.m p.val t •
     pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m) ε F.N F.depth
-      (F.CcT p.1) chart label F.aRep t x v
+      (F.CcT p.val) chart label F.aRep t x v
   rw [native_classical_pulse_expansion F Q (D.cellScaleSq F.m) ρ (D.eps F.m) ε
     (EntryWeakProofs.weakData_cellScaleSq_pos D hi.stage.base hi.stage.profile hi.stage.band
       F.m).ne'
-    F.N F.depth (by have := hi.auxiliary; omega) (F.CcT p.1) chart label t ht
+    F.N F.depth (by have := hi.auxiliary; omega) (F.CcT p.val) chart label t ht
     ((hchart.comp (contDiff_const.prodMk contDiff_id)).of_le (by simp)) x v]
   dsimp only [T]
   rw [Finset.smul_sum]
@@ -895,8 +895,8 @@ theorem native_input_weighted_pulse_derivative (hi : NativeInput F) (p : OddSlot
   rw [Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro n _
-  rw [smul_comm (ocCutoff D.α D.q D.Λ F.m p.1 t) (ε ^ n)]
-  apply congrArg (fun y : hr v.1.root => ε ^ n • y)
+  rw [smul_comm (ocCutoff D.α D.q D.Λ F.m p.val t) (ε ^ n)]
+  apply congrArg (fun y : hr v.val.root => ε ^ n • y)
   simp only [Finset.smul_sum]
 
 /-- All observed cutoff pulses assemble before choosing a spatial point, giving

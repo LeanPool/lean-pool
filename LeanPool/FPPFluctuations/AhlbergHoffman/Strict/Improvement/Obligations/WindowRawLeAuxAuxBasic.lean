@@ -41,18 +41,18 @@ occurrence weights. -/
 theorem occCost_eq_sub (ω : Config) (p : ParametrizedWalk) {a b : ℝ} (hab : a ≤ b) :
     fractionalOccurrenceCost ω p a b =
       Roads.interpolateSequence
-          (Roads.integerPrimitive fun k => (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) b -
+          (Roads.integerPrimitive fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) b -
         Roads.interpolateSequence
-          (Roads.integerPrimitive fun k => (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) a := by
+          (Roads.integerPrimitive fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) a := by
   have he (k : ℤ) :
-      Roads.integerPrimitive (fun k => (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) (k + 1) -
-        Roads.integerPrimitive (fun k => (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) k =
-        (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ) := by
+      Roads.integerPrimitive (fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) (k + 1) -
+        Roads.integerPrimitive (fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) k =
+        (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ) := by
     rw [Roads.integerPrimitive_add_one]
     ring
   unfold fractionalOccurrenceCost
   simpa only [he] using Roads.sum_occurrenceOverlap_sub
-    (Roads.integerPrimitive fun k => (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ)) hab
+    (Roads.integerPrimitive fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ)) hab
 
 /-- Additivity of the raw occurrence cost over consecutive intervals. -/
 theorem occCost_add (ω : Config) (p : ParametrizedWalk) {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c) :

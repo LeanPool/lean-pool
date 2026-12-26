@@ -65,9 +65,9 @@ theorem piece_bins {α : Type*} (S : Finset α) (u : α → ℝ) (hu : ∀ E ∈
     intro j
     have h1 : Real.exp (β * ((j : ℝ) + 1)) * Real.exp (-(ρ * j)) =
         Real.exp β * (Real.exp (β - ρ)) ^ j := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]; ring_nf
+      rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]; ring_nf
     have h2 : Real.exp (-(ρ * j)) = (Real.exp (-ρ)) ^ j := by
-      rw [← Real.exp_nat_mul]; ring_nf
+      rw [← Real.exp_natCast_mul]; ring_nf
     calc (A * Real.exp (β * ((j : ℝ) + 1)) + B) * Real.exp (-(ρ * j))
         = A * (Real.exp (β * ((j : ℝ) + 1)) * Real.exp (-(ρ * j)))
           + B * Real.exp (-(ρ * j)) := by ring

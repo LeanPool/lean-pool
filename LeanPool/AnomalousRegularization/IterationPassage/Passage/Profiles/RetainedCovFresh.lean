@@ -62,11 +62,11 @@ def DiscMomentStatement : Prop :=
     ∀ (Sr : KernelSpec) (t ρ : ℝ), Sr.order = n → Sr.IsAdmissible Γ L → 0 < Sr.width →
       Sr.width ≤ ρ →
     ∀ (M : ℕ), k + L + 2 ≤ M →
-    ∀ (Yn : ∀ v : CompIn S', TorusHk M (ScalarH v.1.root))
-      (a : Vec 2 → ∀ v : CompIn S', ScalarH v.1.root), Continuous a → IsZ2Periodic a →
+    ∀ (Yn : ∀ v : CompIn S', TorusHk M (ScalarH v.val.root))
+      (a : Vec 2 → ∀ v : CompIn S', ScalarH v.val.root), Continuous a → IsZ2Periodic a →
       (∀ v, (Yn v).toFunction.jet (valueIndex2 M) =ᵐ[volume.restrict AVenhance.unitCube]
         fun x => a x v) →
-    ∃ W : ∀ v : CompIn S', TorusHk k (ScalarH v.1.root),
+    ∃ W : ∀ v : CompIn S', TorusHk k (ScalarH v.val.root),
       (∀ v, IsClassicalRep (W v) (fun x => (a x - Sr.applyClassical φ₀ t a x) v) k) ∧
       weightedNorm ρ π' (fun _ => 1) W ≤
         C * (Sr.width / ρ) ^ L * weightedNorm ρ π' (fun _ => 1) Yn
@@ -81,8 +81,8 @@ def DiscDEStatement : Prop :=
       ‖readoutCLM m E η₀ π π'‖ ≤ Cn →
       (∀ i j, covPrimitive D m t i j = covPrimitive D m t j i) →
       CycleComparison.Coarse.fbCovConst ρ (covPrimitive D m t) (K + 2 + 2 * p) ≤ μ → μ ≤ 1 →
-    ∀ (w : ∀ v : CompIn S', TorusHk (K + 2 + 2 * p) (ScalarH v.1.root))
-      (f : Vec 2 → ∀ v : CompIn S', ScalarH v.1.root),
+    ∀ (w : ∀ v : CompIn S', TorusHk (K + 2 + 2 * p) (ScalarH v.val.root))
+      (f : Vec 2 → ∀ v : CompIn S', ScalarH v.val.root),
       (∀ v, IsClassicalRep (w v) (fun x => f x v) (K + 2 + 2 * p)) →
       profileNorm E K s (compField π (fieldReadout (S := S) m E η₀
           (fun _ x => covPolyP (covPrimitive D m t) p f x - f x) t)) ≤
@@ -252,13 +252,14 @@ def DiscDeData (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 → �
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
     ‖readoutCLM m (D.eps (m - 1)) (succEta0 α q s) (G.mass law) ((G'.retained m H J).mass law)‖ ≤
       Cn →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
       IsPassageLift G m N (succSchedR r₀ J H) sX sZ CcT →
-    ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, ScalarH v.1.root) (t : ℝ),
+    ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, ScalarH v.val.root) (t : ℝ),
       s₀ ≤ t → t ≤ tf →
       ContDiff ℝ (K + N + 2 * p + 2 : ℕ) (aY t) → IsZ2Periodic (aY t) →
-    ∀ (w : ∀ v : CompIn (G'.retained m H J).comps, TorusHk (K + N + 2 + 2 * p) (ScalarH v.1.root)),
+    ∀ (w : ∀ v : CompIn (G'.retained m H J).comps, TorusHk (K + N + 2 + 2 * p)
+      (ScalarH v.val.root)),
       (∀ v, IsClassicalRep (w v)
         (fun x => (aY t x - fieldKernel φ₀ (freshK (m - 1)) aY t x) v) (K + N + 2 + 2 * p)) →
       profileNorm (D.eps m) K s (((passageProfiles D law G (G'.retained m H J) m p N (succSchedR r₀
@@ -369,7 +370,7 @@ theorem passageErrorProfile (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
     intro v
     unfold GenStage.mass
     exact Construction.Preservation.Buffer.birth_compMass_pos (by rw [hDq]; exact hq1)
-      (by rw [hDΛ]; exact hΛ128) law v.1
+      (by rw [hDΛ]; exact hΛ128) law v.val
   have hprof := hSob (G.mass law) hmass (rhoStar D kI.c₀ m) (D.eps m) s hρ0 hρ1 he0 En g hFC hFP
     hjet
   have hT := errorProfile_scale_sum_le (e := D.eps m) (E := D.eps (m - 1))
@@ -529,7 +530,7 @@ theorem nativeStageLiftFamily_positive_glued_word_bound
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -611,7 +612,7 @@ namespace AVRegularity.IterationPassage.Passage
 section Normalized
 
 theorem regularCompField_contDiff {S : Finset Comp} (π : CompIn S → ℝ)
-    {b : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root} {n : ℕ} (hb : ContDiff ℝ (n : ℕ∞) b) :
+    {b : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root} {n : ℕ} (hb : ContDiff ℝ (n : ℕ∞) b) :
     ContDiff ℝ (n : ℕ∞) (compField π b) := by
   have h : compField π b = (PiLp.continuousLinearEquiv 2 ℝ (fun _ : CompIn S => ℝ)).symm ∘
       (fun x v => (Real.sqrt (π v))⁻¹ * b x v) := rfl
@@ -620,7 +621,7 @@ theorem regularCompField_contDiff {S : Finset Comp} (π : CompIn S → ℝ)
     (contDiff_pi.mpr fun v => contDiff_const.mul (contDiff_pi.mp hb v))
 
 theorem regularCompField_periodic {S : Finset Comp} (π : CompIn S → ℝ)
-    {b : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root} (hb : IsZ2Periodic b) :
+    {b : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root} (hb : IsZ2Periodic b) :
     IsZ2Periodic (compField π b) := by
   intro n x
   simp only [compField, hb n x]
@@ -638,7 +639,7 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- `R (P_p X - X)` is `C^K` and periodic for a `C^{K+N+2p+2}` periodic slice. -/
 theorem regularFields_RPX (D : OCData) (m p K N : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (X : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ)
+    (X : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ)
     (hX : ContDiff ℝ ((K + N + 2 * p + 2 : ℕ) : ℕ∞) (X t)) (hp : IsZ2Periodic (X t)) :
     ContDiff ℝ (K : ℕ∞) (fieldReadout (S := S) m E η₀ (fieldCov D m p X - X) t) ∧
       IsZ2Periodic (fieldReadout (S := S) m E η₀ (fieldCov D m p X - X) t) := by
@@ -655,7 +656,7 @@ theorem regularFields_RPX (D : OCData) (m p K N : ℕ) (E η₀ : ℝ) {S S' : F
 
 /-- The slice `P_p R X` is `C^{K+2+N}` and periodic. -/
 theorem regularFields_PRX (D : OCData) (m p K N : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (X : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ)
+    (X : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ)
     (hX : ContDiff ℝ ((K + N + 2 * p + 2 : ℕ) : ℕ∞) (X t)) (hp : IsZ2Periodic (X t)) :
     ContDiff ℝ ((K + 2 + N : ℕ) : ℕ∞) (fieldCov D m p (fieldReadout (S := S) m E η₀ X) t) ∧
       IsZ2Periodic (fieldCov D m p (fieldReadout (S := S) m E η₀ X) t) := by
@@ -670,20 +671,20 @@ theorem regularFields_PRX (D : OCData) (m p K N : ℕ) (E η₀ : ℝ) {S S' : F
 
 /-- `T P_p R X - P_p R X` is `C^K` and periodic, given the regularity of the lift. -/
 theorem regularFields_TPRX (D : OCData) (m p K N depth : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn S) (fun v => ScalarH v.1.root))
-    (X : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn S) (fun v => ScalarH v.val.root))
+    (X : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ)
     (hX : ContDiff ℝ ((K + N + 2 * p + 2 : ℕ) : ℕ∞) (X t)) (hp : IsZ2Periodic (X t))
-    (hT : ∀ a : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.1.root,
+    (hT : ∀ a : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.val.root,
       ContDiff ℝ ((K + 2 + N : ℕ) : ℕ∞) (a t) → IsZ2Periodic (a t) →
       ContDiff ℝ (K : ℕ∞) (passageLift D m N depth CcT a t) ∧
         IsZ2Periodic (passageLift D m N depth CcT a t)) :
     ContDiff ℝ (K : ℕ∞) (((passageLift D m N depth CcT
         (fieldCov D m p (fieldReadout (S := S) m E η₀ X)) : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH
-          v.1.root) -
+          v.val.root) -
         fieldCov D m p (fieldReadout (S := S) m E η₀ X)) t) ∧
       IsZ2Periodic (((passageLift D m N depth CcT
         (fieldCov D m p (fieldReadout (S := S) m E η₀ X)) : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH
-          v.1.root) -
+          v.val.root) -
         fieldCov D m p (fieldReadout (S := S) m E η₀ X)) t) := by
   obtain ⟨hP, hPp⟩ := regularFields_PRX D m p K N E η₀ X t hX hp
   obtain ⟨h1, h2⟩ := hT _ hP hPp
@@ -692,12 +693,12 @@ theorem regularFields_TPRX (D : OCData) (m p K N depth : ℕ) (E η₀ : ℝ) {S
 
 /-- `U - T P_p R X` is `C^K` and periodic. -/
 theorem regularFields_UTPRX (D : OCData) (m p K N depth : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn S) (fun v => ScalarH v.1.root))
-    (U : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.1.root)
-    (X : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn S) (fun v => ScalarH v.val.root))
+    (U : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.val.root)
+    (X : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ)
     (hU : ContDiff ℝ ((K + N + 2 * p + 2 : ℕ) : ℕ∞) (U t)) (hUp : IsZ2Periodic (U t))
     (hX : ContDiff ℝ ((K + N + 2 * p + 2 : ℕ) : ℕ∞) (X t)) (hp : IsZ2Periodic (X t))
-    (hT : ∀ a : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.1.root,
+    (hT : ∀ a : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.val.root,
       ContDiff ℝ ((K + 2 + N : ℕ) : ℕ∞) (a t) → IsZ2Periodic (a t) →
       ContDiff ℝ (K : ℕ∞) (passageLift D m N depth CcT a t) ∧
         IsZ2Periodic (passageLift D m N depth CcT a t)) :
@@ -714,12 +715,12 @@ theorem regularFields_UTPRX (D : OCData) (m p K N depth : ℕ) (E η₀ : ℝ) {
 theorem regularProfiles_regular {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth K : ℕ) (η₀ : ℝ)
-    (Sr : KernelSpec) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ)
+    (Sr : KernelSpec) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ)
     (haU : ContDiff ℝ ((K + N + 2 * p + 2 : ℕ) : ℕ∞) (aU t)) (haUp : IsZ2Periodic (aU t))
     (haY : ContDiff ℝ ((K + N + 2 * p + 2 : ℕ) : ℕ∞) (aY t)) (haYp : IsZ2Periodic (aY t))
-    (hT : ∀ a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root,
+    (hT : ∀ a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root,
       ContDiff ℝ ((K + 2 + N : ℕ) : ℕ∞) (a t) → IsZ2Periodic (a t) →
       ContDiff ℝ (K : ℕ∞) (passageLift D m N depth CcT a t) ∧
         IsZ2Periodic (passageLift D m N depth CcT a t)) :
@@ -752,9 +753,9 @@ theorem regularProfiles_regular {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (�
 /-- **The exact split**: the five profiles sum to `F(aU) - RF'(aY)`. -/
 theorem regularProfiles_split {φ₀ : Vec 2 → ℝ}
     (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth : ℕ) (η₀ : ℝ)
-    (Sr : KernelSpec) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ)
+    (Sr : KernelSpec) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ)
     (hc : D.cellScaleSq m ≠ 0) (hπ' : ∀ v, 0 < Gr.mass law v)
     (haY : ContDiff ℝ ((N + 2 * p : ℕ) : ℕ∞) (aY t))
     (hS : ContDiff ℝ ((N + 2 * p : ℕ) : ℕ∞) (fieldKernel φ₀ Sr aY t)) :
@@ -867,8 +868,8 @@ theorem discCoarse_carrier {ρ μ : ℝ} {p K : ℕ} (hρ : 0 < ρ) (Hc : Matrix
 
 theorem discCoarse_weightedNorm_le_of_sqrt {S : Finset Comp} (π : CompIn S → ℝ)
     (hπ : ∀ v, 0 < π v) (ρ c : ℝ) (hc : 0 ≤ c) {k l : ℕ}
-    (X : ∀ v : CompIn S, TorusHk k (ScalarH v.1.root))
-    (Z : ∀ v : CompIn S, TorusHk l (ScalarH v.1.root))
+    (X : ∀ v : CompIn S, TorusHk k (ScalarH v.val.root))
+    (Z : ∀ v : CompIn S, TorusHk l (ScalarH v.val.root))
     (h : ∀ v, Real.sqrt (factorialNormSq ρ (X v).val) ≤ c * Real.sqrt (factorialNormSq ρ (Z
       v).val)) :
     weightedNorm ρ π (fun _ => 1) X ≤ c * weightedNorm ρ π (fun _ => 1) Z := by
@@ -886,13 +887,13 @@ theorem discCoarse_weightedNorm_le_of_sqrt {S : Finset Comp} (π : CompIn S → 
   exact (sq_le_sq₀ (Real.sqrt_nonneg _) (mul_nonneg hc (Real.sqrt_nonneg _))).1 key
 
 theorem discCoarse_field_eq {S S' : Finset Comp} (Hc : Matrix (Fin 2) (Fin 2) ℝ) (m p : ℕ)
-    (E η₀ t : ℝ) (f : Vec 2 → ∀ v : CompIn S', ScalarH v.1.root)
+    (E η₀ t : ℝ) (f : Vec 2 → ∀ v : CompIn S', ScalarH v.val.root)
     (hf : ContDiff ℝ ((2 * p : ℕ) : ℕ∞) f) (x : Vec 2) (v : CompIn S) :
     fieldReadout (S := S) m E η₀ (fun _ x => covPolyP Hc p f x - f x) t x v =
       covPolyP Hc p (fun y => regularReadoutFull (S := S) m E η₀ (f y) v) x -
         regularReadoutFull (S := S) m E η₀ (f x) v := by
   rw [fieldReadout_eq_full]
-  let Ψ : (∀ v' : CompIn S', ScalarH v'.1.root) →L[ℝ] ℝ :=
+  let Ψ : (∀ v' : CompIn S', ScalarH v'.val.root) →L[ℝ] ℝ :=
     (ContinuousLinearMap.proj v).comp (regularReadoutFull (S := S) m E η₀)
   have h := ErrorJets.liftId_covPolyP_clm Hc Ψ p f hf x
   change (regularReadoutFull (S := S) m E η₀ (covPolyP Hc p f x - f x)) v = _
@@ -900,8 +901,8 @@ theorem discCoarse_field_eq {S S' : Finset Comp} (Hc : Matrix (Fin 2) (Fin 2) �
   exact congrArg₂ (· - ·) h rfl
 
 theorem discCoarse_compField_facts {S : Finset Comp} (π : CompIn S → ℝ) {K : ℕ}
-    (X : ∀ v : CompIn S, TorusHk (K + 2) (ScalarH v.1.root))
-    (g : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root)
+    (X : ∀ v : CompIn S, TorusHk (K + 2) (ScalarH v.val.root))
+    (g : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root)
     (hX : ∀ v, IsClassicalRep (X v) (fun x => g x v) (K + 2)) :
     ContDiff ℝ (K : ℕ∞) (compField π g) ∧ IsZ2Periodic (compField π g) ∧
       ∀ v, (X v).toFunction.jet (valueIndex2 (K + 2)) =ᵐ[volume.restrict unitCube]
@@ -915,7 +916,7 @@ theorem discCoarse_compField_facts {S : Finset Comp} (π : CompIn S → ℝ) {K 
   simp only [compField, this]
 
 theorem discCoarse_g_eq {S S' : Finset Comp} (Hc : Matrix (Fin 2) (Fin 2) ℝ) (m p : ℕ)
-    (E η₀ t : ℝ) (f : Vec 2 → ∀ v : CompIn S', ScalarH v.1.root)
+    (E η₀ t : ℝ) (f : Vec 2 → ∀ v : CompIn S', ScalarH v.val.root)
     (hf : ContDiff ℝ ((2 * p : ℕ) : ℕ∞) f) :
     fieldReadout (S := S) m E η₀ (fun _ x => covPolyP Hc p f x - f x) t =
       fun x v => covPolyP Hc p (fun y => regularReadoutFull (S := S) m E η₀ (f y) v) x -
@@ -924,7 +925,7 @@ theorem discCoarse_g_eq {S S' : Finset Comp} (Hc : Matrix (Fin 2) (Fin 2) ℝ) (
   exact discCoarse_field_eq Hc m p E η₀ t f hf x v
 
 theorem discCoarse_weightedNorm_nonneg {S : Finset Comp} (π : CompIn S → ℝ) (ρ : ℝ) {k : ℕ}
-    (X : ∀ v : CompIn S, TorusHk k (ScalarH v.1.root)) : 0 ≤ weightedNorm ρ π (fun _ => 1) X :=
+    (X : ∀ v : CompIn S, TorusHk k (ScalarH v.val.root)) : 0 ≤ weightedNorm ρ π (fun _ => 1) X :=
   Real.sqrt_nonneg _
 
 theorem discCoarse_final_arith {CK T a b c p μ : ℝ} (hCK : 0 ≤ CK) (hT : 0 ≤ T)
@@ -939,10 +940,10 @@ theorem discCoarse_family {S S' : Finset Comp} (D : OCData) (m : ℕ) (K p : ℕ
     (hsym : ∀ i j, covPrimitive D m t i j = covPrimitive D m t j i)
     (hM : CycleComparison.Coarse.fbCovConst ρ (covPrimitive D m t) (K + 2 + 2 * p) ≤ μ)
     (hμ1 : μ ≤ 1)
-    (w : ∀ v : CompIn S', TorusHk (K + 2 + 2 * p) (ScalarH v.1.root))
-    (f : Vec 2 → ∀ v : CompIn S', ScalarH v.1.root)
+    (w : ∀ v : CompIn S', TorusHk (K + 2 + 2 * p) (ScalarH v.val.root))
+    (f : Vec 2 → ∀ v : CompIn S', ScalarH v.val.root)
     (hw : ∀ v, IsClassicalRep (w v) (fun x => f x v) (K + 2 + 2 * p)) :
-    ∃ X : ∀ v : CompIn S, TorusHk (K + 2) (ScalarH v.1.root),
+    ∃ X : ∀ v : CompIn S, TorusHk (K + 2) (ScalarH v.val.root),
       (∀ v, IsClassicalRep (X v) (fun x => covPolyP (covPrimitive D m t) p
           (fun y => regularReadoutFull (S := S) m E η₀ (f y) v) x -
             regularReadoutFull (S := S) m E η₀ (f x) v) (K + 2)) ∧
@@ -1070,7 +1071,7 @@ theorem retCov_kernel_clm_comm {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (⊤
 
 /-- The normalization `toCompSpace` as a continuous linear map. -/
 def retCovNormCLM {S : Finset Comp} (π : CompIn S → ℝ) :
-    (∀ v : CompIn S, ScalarH v.1.root) →L[ℝ] CompSpace S :=
+    (∀ v : CompIn S, ScalarH v.val.root) →L[ℝ] CompSpace S :=
   LinearMap.toContinuousLinearMap
     { toFun := toCompSpace π
       map_add' := fun z w => toCompSpace_add π z w
@@ -1079,7 +1080,7 @@ def retCovNormCLM {S : Finset Comp} (π : CompIn S → ℝ) :
 /-- **(c)** The kernel average commutes with the normalization into `CompSpace`. -/
 theorem retCov_compField_kernel {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ closedEuclideanUnitBall) (Sr : KernelSpec) (t : ℝ)
-    {S : Finset Comp} (π : CompIn S → ℝ) {a : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root}
+    {S : Finset Comp} (π : CompIn S → ℝ) {a : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root}
     (ha : Continuous a) (hp : IsZ2Periodic a) :
     compField π (Sr.applyClassical φ₀ t a) =
       Sr.applyClassical φ₀ t (compField π a) := by
@@ -1090,7 +1091,7 @@ theorem retCov_compField_kernel {φ₀ : Vec 2 → ℝ} (hφs : ContDiff ℝ (�
 /-- **(c)** The readout in normalized coordinates is the matrix `readoutCLM`. -/
 theorem retCov_compField_readout (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ' : ∀ v', 0 < π' v')
-    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.1.root) (t : ℝ) (x : Vec 2) :
+    (a : ℝ → Vec 2 → ∀ v' : CompIn S', ScalarH v'.val.root) (t : ℝ) (x : Vec 2) :
     compField π (fieldReadout (S := S) m E η₀ a t) x =
       readoutCLM m E η₀ π π' (compField π' (a t) x) := by
   rw [fieldReadout_eq_full_slice]
@@ -1098,7 +1099,7 @@ theorem retCov_compField_readout (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp}
 
 /-- **(c)** The covariance polynomial commutes with the normalization. -/
 theorem retCov_compField_cov (D : OCData) (m p : ℕ) {S : Finset Comp} (π : CompIn S → ℝ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) (t : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) (t : ℝ)
     (ha : ContDiff ℝ ((2 * p : ℕ) : ℕ∞) (a t)) :
     compField π (fieldCov D m p a t) = covPolyP (covPrimitive D m t) p (compField π (a t)) := by
   funext x

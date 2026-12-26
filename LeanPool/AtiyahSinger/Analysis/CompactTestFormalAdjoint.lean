@@ -328,7 +328,7 @@ theorem apply_scalar_pow {d : ℕ}
   have heq := htest.trans
     (congrArg (((-Complex.I) ^ d * (d.factorial : ℂ)) • ·) hsymbol.symm)
   simpa only [f.linearMapAt_def_of_mem hf, map_smul, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, ξ] using heq
+    LinearEquiv.coe_toLinearMap, ξ] using heq
 
 end DifferentialOperator
 
@@ -924,10 +924,8 @@ private theorem pairing_of_chart_adjoint_action
       k.sectionPairing μ (P.toLinearMap u.val) v = h.sectionPairing μ u.val (R v) := by
   classical
   intro K hK hKV u v
-  let T := TModel
   have hUsource : U ⊆ c.source := fun y hy ↦ (hD.1 hy).1.1
   have hDU := c.isOpen_image_of_subset_source hU hUsource
-  have hUc : c '' U ⊆ c.target := fun _ ⟨y, hy, hzy⟩ ↦ hzy ▸ c.map_source (hUsource hy)
   have hUe : c '' U ⊆ c.target ∩ c.symm ⁻¹' e.baseSet := by
     rintro _ ⟨y, hy, rfl⟩
     exact ⟨c.map_source (hUsource hy), by simpa [c.left_inv (hUsource hy)] using (hD.1 hy).1.2⟩
@@ -939,14 +937,13 @@ private theorem pairing_of_chart_adjoint_action
   let z := B.localize hc v
   have hKU : K ⊆ U := hKV.trans Set.inter_subset_left
   have hKsource : K ⊆ c.source := hKU.trans hUsource
-  have hKc : IsCompact (c '' K) := hK.image_of_continuousOn (c.continuousOn.mono hKsource)
   have hPu (y : M) (hy : y ∉ K) : (P.toLinearMap u.val).val y = 0 := by
     have hgerm : ∀ᶠ t in 𝓝 y, u.val.val t = (0 : E t) := by
       filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hy] with t ht
       exact u.property t ht
     simpa using P.apply_eq_of_eventually_eq u.val 0 y hgerm
   have hasupp : tsupport a ⊆ c '' K := by
-    apply closure_minimal ?_ hKc.isClosed
+    apply closure_minimal ?_ (hK.image_of_continuousOn (c.continuousOn.mono hKsource)).isClosed
     intro t ht
     have htb : t ∈ tsupport b := A.tsupport_localizedFunction_subset u.val
       (subset_tsupport _ ht)
@@ -959,7 +956,7 @@ private theorem pairing_of_chart_adjoint_action
       (e ⟨c.symm t, u.val.val (c.symm t)⟩).2 else 0) = 0
     rw [ite_eq_left htt, u.property _ htk, ← e.continuousLinearMapAt_apply_of_mem ℂ hte,
       map_zero, smul_zero]
-  have ha (t : T) (ht : t ∈ c '' U) : a t = sectionInChart E c e u.val.val t := by
+  have ha (t : TModel) (ht : t ∈ c '' U) : a t = sectionInChart E c e u.val.val t := by
     obtain ⟨y, hy, rfl⟩ := ht
     have hyc := hUsource hy
     have hye := (hD.1 hy).1.2
@@ -967,7 +964,7 @@ private theorem pairing_of_chart_adjoint_action
       sectionInChart E c e u.val.val (c y) else 0) = _
     rw [ite_eq_left (c.map_source hyc)]
     by_cases hyK : y ∈ K
-    · have hby : b (c y) = 1 := interior_subset (s := {z : T | b z = 1}) (hKV hyK).2
+    · have hby : b (c y) = 1 := interior_subset (s := {z : TModel | b z = 1}) (hKV hyK).2
       rw [hby, Complex.ofReal_one, one_smul]
     · have hzero : sectionInChart E c e u.val.val (c y) = 0 := by
         unfold sectionInChart
@@ -990,15 +987,20 @@ private theorem pairing_of_chart_adjoint_action
     (A.hasCompactSupport_localizedFunction u.val)
     (hasupp.trans (Set.image_mono hKU))
   have hDaK : tsupport (D.apply a) ⊆ c '' K := hDa.2.2.trans hasupp
-  have hleft (t : T) (ht : t ∈ c.target) :
+  have hnot (t : TModel) (ht : c.symm t ∉ K) : t ∉ c '' K := by
+    rintro ⟨y, hy, rfl⟩
+    exact ht (by rwa [c.left_inv (hKsource hy)])
+  have hb_one (t : TModel) (ht : t ∈ c.target) (hyK : c.symm t ∈ K) : b t = 1 := by
+    rw [← c.right_inv ht]
+    exact interior_subset (s := {z : TModel | b z = 1}) (hKV hyK).2
+  have hleft (t : TModel) (ht : t ∈ c.target) :
       k.pairing (c.symm t) ((P.toLinearMap u.val).val (c.symm t)) (v.val (c.symm t)) =
         inner ℂ (D.apply a t) (H t (z t)) := by
     by_cases hyK : c.symm t ∈ K
     · have hyU := hKU hyK
       have htf := (hD.1 hyU).2
       have htu : t ∈ c '' U := ⟨c.symm t, hyU, c.right_inv ht⟩
-      have hbt : b t = 1 := by simpa [c.right_inv ht] using
-        (show b (c (c.symm t)) = 1 from interior_subset (s := {z : T | b z = 1}) (hKV hyK).2)
+      have hbt := hb_one t ht hyK
       have hz : z t = (f ⟨c.symm t, v.val (c.symm t)⟩).2 := by
         change (if t ∈ c.target then (b t : ℂ) •
           (f ⟨c.symm t, v.val (c.symm t)⟩).2 else 0) = _
@@ -1009,36 +1011,25 @@ private theorem pairing_of_chart_adjoint_action
       rw [f.symmL_continuousLinearMapAt htf, f.symmL_continuousLinearMapAt htf] at hp
       rw [hp, hz, f.continuousLinearMapAt_apply_of_mem ℂ htf,
         f.continuousLinearMapAt_apply_of_mem ℂ htf, hDP _ hyU, c.right_inv ht]
-    · have hnot : t ∉ c '' K := by
-        rintro ⟨y, hy, hyt⟩
-        apply hyK
-        rw [← hyt, c.left_inv (hKsource hy)]
-        exact hy
-      have hzero := image_eq_zero_of_notMem_tsupport (fun h ↦ hnot (hDaK h))
+    · have hzero := image_eq_zero_of_notMem_tsupport (fun h ↦ hnot t hyK (hDaK h))
       rw [hPu _ hyK, hzero, inner_zero_left]
       let : InnerProductSpace.Core ℂ (F (c.symm t)) := k.toCore _
       exact InnerProductSpace.Core.inner_zero_left _
-  have hright (t : T) (ht : t ∈ c.target) :
+  have hright (t : TModel) (ht : t ∈ c.target) :
       h.pairing (c.symm t) (u.val.val (c.symm t)) ((R v).val (c.symm t)) =
         inner ℂ (a t) (G t (Q.apply z t)) := by
     by_cases hyK : c.symm t ∈ K
     · have hyU := hKU hyK
       have hte := (hD.1 hyU).1.2
       have htu : t ∈ c '' U := ⟨c.symm t, hyU, c.right_inv ht⟩
-      have hbt : b t = 1 := by simpa [c.right_inv ht] using
-        (show b (c (c.symm t)) = 1 from interior_subset (s := {z : T | b z = 1}) (hKV hyK).2)
+      have hbt := hb_one t ht hyK
       have hRval := hR_on v t ht hbt
       have hp := hGpair t (hUe htu)
         (e.continuousLinearMapAt ℂ (c.symm t) (u.val.val (c.symm t))) (Q.apply z t)
       rw [e.symmL_continuousLinearMapAt hte] at hp
       rw [hRval, hp, e.continuousLinearMapAt_apply_of_mem ℂ hte, ha t htu]
       rfl
-    · have hnot : t ∉ c '' K := by
-        rintro ⟨y, hy, hyt⟩
-        apply hyK
-        rw [← hyt, c.left_inv (hKsource hy)]
-        exact hy
-      have hzero := image_eq_zero_of_notMem_tsupport (fun h ↦ hnot (hasupp h))
+    · have hzero := image_eq_zero_of_notMem_tsupport (fun h ↦ hnot t hyK (hasupp h))
       rw [u.property _ hyK, hzero, inner_zero_left]
       let : InnerProductSpace.Core ℂ (E (c.symm t)) := h.toCore _
       exact InnerProductSpace.Core.inner_zero_left _
@@ -1063,7 +1054,7 @@ private theorem pairing_of_chart_adjoint_action
       _ = _ := setIntegral_eq_integral_of_forall_compl_eq_zero (by
         intro t ht
         have hzero := image_eq_zero_of_notMem_tsupport
-          (fun h ↦ ht (hUc ((Set.image_mono hKU) (hDaK h))))
+          (fun h ↦ ht ((hUe (Set.image_mono hKU (hDaK h))).1))
         rw [hzero, inner_zero_left, smul_zero])
   have htransportRight : h.sectionPairing μ u.val (R v) =
       ∫ t, w t • inner ℂ (a t) (G t (Q.apply z t)) := by
@@ -1086,7 +1077,7 @@ private theorem pairing_of_chart_adjoint_action
       _ = _ := setIntegral_eq_integral_of_forall_compl_eq_zero (by
         intro t ht
         have hzero := image_eq_zero_of_notMem_tsupport
-          (fun h ↦ ht (hUc ((Set.image_mono hKU) (hasupp h))))
+          (fun h ↦ ht ((hUe (Set.image_mono hKU (hasupp h))).1))
         rw [hzero, inner_zero_left, smul_zero])
   rw [htransportLeft, htransportRight]
   exact hQ a z (A.hasCompactSupport_localizedFunction u.val)

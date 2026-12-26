@@ -63,7 +63,7 @@ public theorem lift {f : UnitAddCircle × UnitAddCircle → H} (cf : Continuous 
       (h : liftedEndpoint p (fun t => f (q ((t : ℝ) • v))) = 1) :
       Function.Periodic g v := by
     have c : Continuous (fun t : I => g ((t : ℝ) • v)) :=
-      cg.comp (continuous_subtype_val.smul continuous_const)
+      cg.comp (continuous_subtypeVal.smul continuous_const)
     rw [hp.wind_of_lift c (fun t => eq _)] at h
     have e : g (0 + v) = g 0 := by simpa using (inv_mul_eq_one.mp h).symm
     have c' : Continuous (fun x => g (x + v)) := cg.comp (continuous_id'.add continuous_const)
@@ -97,7 +97,7 @@ public theorem null_iff
   constructor
   · intro hn
     have c : Continuous (fun t : I => ((t : ℝ) : UnitAddCircle)) :=
-      (AddCircle.continuous_mk' _).comp continuous_subtype_val
+      (AddCircle.continuous_mk' _).comp continuous_subtypeVal
     have ends : ((↑(0 : I) : ℝ) : UnitAddCircle) = ((↑(1 : I) : ℝ) : UnitAddCircle) := by
       simpa only [Set.Icc.coe_zero, QuotientAddGroup.mk_zero, Set.Icc.coe_one] using
         (AddCircle.coe_period (1 : ℝ)).symm

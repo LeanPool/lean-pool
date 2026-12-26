@@ -26,7 +26,7 @@ supergradient of the shape at an interior direction. -/
 def SupportsAt (g : Quadrant → ℝ) (ξ : InteriorDirection)
     (h : ℝ × ℝ) : Prop :=
   ∀ z : Quadrant,
-    (-h.1) * ((ξ.1.1 : ℝ) - (z.1 : ℝ)) +
-      (-h.2) * ((ξ.1.2 : ℝ) - (z.2 : ℝ)) ≤ g ξ.1 - g z
+    (-h.1) * ((ξ.val.1 : ℝ) - (z.1 : ℝ)) +
+      (-h.2) * ((ξ.val.2 : ℝ) - (z.2 : ℝ)) ≤ g ξ.val - g z
 
 end LPP.Busemann

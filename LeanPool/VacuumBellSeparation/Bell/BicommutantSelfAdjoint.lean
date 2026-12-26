@@ -36,7 +36,7 @@ theorem tendsto_toWeakSpace_of_inner {α : Type*} {l : Filter α} {xs : α → H
     apply ext_inner_left ℂ
     intro y
     exact congrArg (fun f => f (InnerProductSpace.toDual ℂ H y)) huv
-  apply (WeakBilin.tendsto_iff_forall_eval_tendsto (topDualPairing ℂ H).flip hinj).mpr
+  apply (LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto (topDualPairing ℂ H).flip hinj).mpr
   intro f
   change Tendsto (fun i => f (xs i)) l (𝓝 (f x))
   simpa only [InnerProductSpace.toDual_symm_apply] using h ((InnerProductSpace.toDual ℂ H).symm f)

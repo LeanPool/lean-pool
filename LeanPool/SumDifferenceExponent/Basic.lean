@@ -184,7 +184,7 @@ theorem exists_minimal_growth_subset
       (fun V => ((V + A).card : ℚ≥0) / V.card)
       ⟨-A, hneg_mem⟩
   rw [Finset.mem_erase, Finset.mem_powerset,
-    ← Finset.nonempty_iff_ne_empty] at hU
+    ← Finset.ne_empty_iff_nonempty] at hU
   refine ⟨U, hU.1, hU.2, ?_, ?_⟩
   · intro U' hU'U
     obtain rfl | hU' := U'.eq_empty_or_nonempty

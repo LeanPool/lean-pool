@@ -49,7 +49,7 @@ theorem infra_83_strip_family_order {κ μ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
   obtain ⟨J₀, _, hJ₀, hcard₀⟩ := OrderSat83.exists_orderSaturated hκ
   have hμ0 : ℵ₀ ≤ μ := hμ.aleph0_le
   have hsucc : Order.succ κ < μ := hμ.isSuccLimit.succ_lt hκμ
-  have hsmall : #J₀ < μ := hcard₀ ▸ hμ.2 hsucc
+  have hsmall : #J₀ < μ := hcard₀ ▸ hμ.isStrongPrelimit hsucc
   have hne₀ : Nonempty J₀ := by
     rw [← Cardinal.mk_ne_zero_iff, hcard₀]
     exact (power_ne_zero _ two_ne_zero)

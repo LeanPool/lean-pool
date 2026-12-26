@@ -108,8 +108,8 @@ def holderBesovSeminorm (η : NegExponent) : AddGroupSeminorm C(Torus3, ℝ) whe
   toFun f := (holderBesovENorm η f).toReal
   map_zero' := by simp [holderBesovENorm_zero]
   add_le' f g := by
-    have hf := holderBesovENorm_lt_top η.2.le f
-    have hg := holderBesovENorm_lt_top η.2.le g
+    have hf := holderBesovENorm_lt_top η.property.le f
+    have hg := holderBesovENorm_lt_top η.property.le g
     rw [← ENNReal.toReal_add hf.ne hg.ne]
     exact ENNReal.toReal_mono (ENNReal.add_lt_top.2 ⟨hf, hg⟩).ne (holderBesovENorm_add_le η f g)
   neg' f := by simp [holderBesovENorm_neg]

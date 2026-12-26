@@ -37,6 +37,7 @@ def labelReindex : Matrix (Q k) (Q k) ℂ ≃⋆ₐ[ℂ] Matrix (Fin 2 × k) (Fi
     map_smul' := by intros; rfl
     map_star' := by intro A; rfl }
 
+omit [DecidableEq k] in
 lemma labelReindex_trace (A : Matrix (Q k) (Q k) ℂ) :
     Matrix.trace (labelReindex A) = Matrix.trace A := by
   change (∑ i, A (labelCoordinates.symm i) (labelCoordinates.symm i)) = ∑ i, A i i

@@ -36,7 +36,7 @@ namespace KPZIdentification.StationaryHorizon
 theorem futureDecay_iff (g : C(ℝ, ℝ)) :
     FutureDecay g ↔ PathLaws.DL.FutureAdmissible (-g) := by
   unfold FutureDecay PathLaws.DL.FutureAdmissible
-  rw [ContinuousMap.coe_neg]
+  rw [FunLike.coe_neg]
   exact tendsto_neg_atTop_iff.symm
 
 /-- The future supremum path `t ↦ sup_{s ≥ t} g s`, with junk value `0` when `g` does not
@@ -60,7 +60,7 @@ theorem fsup_apply (hg : FutureDecay g) (t : ℝ) : fsup g t = sSup (g '' Ici t)
   change -sInf (((-g : C(ℝ, ℝ)) : ℝ → ℝ) '' Ici t) = _
   have himg : ((-g : C(ℝ, ℝ)) : ℝ → ℝ) '' Ici t = -(g '' Ici t) := by
     ext y
-    simp only [mem_image, mem_Ici, ContinuousMap.neg_apply, Set.mem_neg]
+    simp only [mem_image, mem_Ici, neg_apply, Set.mem_neg]
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact ⟨x, hx, by ring⟩
@@ -128,7 +128,7 @@ section Algebra
 theorem futureDecay_add_const {g : C(ℝ, ℝ)} (c : ℝ) :
     FutureDecay (g + ContinuousMap.const ℝ c) ↔ FutureDecay g := by
   unfold FutureDecay
-  simp only [ContinuousMap.coe_add, ContinuousMap.coe_const]
+  simp only [FunLike.coe_add, ContinuousMap.coe_const]
   constructor
   · intro h
     have := tendsto_atBot_add_const_right atTop (-c) h
@@ -140,16 +140,16 @@ theorem fsup_add_const {g : C(ℝ, ℝ)} (hg : FutureDecay g) (c : ℝ) :
   have hg' := (futureDecay_add_const c).2 hg
   ext t
   obtain ⟨s, hts, hs⟩ := exists_fsup_eq hg t
-  simp only [ContinuousMap.add_apply, ContinuousMap.const_apply]
+  simp only [add_apply, ContinuousMap.const_apply]
   refine fsup_eq_of hg' (fun x hx => ?_) s hts ?_
-  · simp only [ContinuousMap.add_apply, ContinuousMap.const_apply]
+  · simp only [add_apply, ContinuousMap.const_apply]
     linarith [le_fsup hg hx]
-  · simp only [ContinuousMap.add_apply, ContinuousMap.const_apply, hs]
+  · simp only [add_apply, ContinuousMap.const_apply, hs]
 
 theorem futureDecay_smul {g : C(ℝ, ℝ)} {c : ℝ} (hc : 0 < c) :
     FutureDecay (c • g) ↔ FutureDecay g := by
   unfold FutureDecay
-  simp only [ContinuousMap.coe_smul]
+  simp only [FunLike.coe_smul]
   change Tendsto (fun t => c * g t) atTop atBot ↔ _
   exact tendsto_const_mul_atBot_of_pos hc
 
@@ -158,11 +158,11 @@ theorem fsup_smul {g : C(ℝ, ℝ)} (hg : FutureDecay g) {c : ℝ} (hc : 0 < c) 
   have hg' := (futureDecay_smul hc).2 hg
   ext t
   obtain ⟨s, hts, hs⟩ := exists_fsup_eq hg t
-  simp only [ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [smul_apply, smul_eq_mul]
   refine fsup_eq_of hg' (fun x hx => ?_) s hts ?_
-  · simp only [ContinuousMap.smul_apply, smul_eq_mul]
+  · simp only [smul_apply, smul_eq_mul]
     exact mul_le_mul_of_nonneg_left (le_fsup hg hx) hc.le
-  · simp only [ContinuousMap.smul_apply, smul_eq_mul, hs]
+  · simp only [smul_apply, smul_eq_mul, hs]
 
 end Algebra
 
@@ -178,10 +178,10 @@ private theorem measurableSet_futureDecay : MeasurableSet {g : C(ℝ, ℝ) | Fut
 theorem measurable_fsup : Measurable fsup := by
   classical
   have hneg : Measurable (fun g : {g : C(ℝ, ℝ) // FutureDecay g} =>
-      (⟨-g.1, (futureDecay_iff g.1).1 g.2⟩ : {f : C(ℝ, ℝ) // PathLaws.DL.FutureAdmissible f})) :=
-    (continuous_neg.measurable.comp measurable_subtype_coe).subtype_mk
+      (⟨-g.val, (futureDecay_iff g.val).1 g.property⟩ : {f : C(ℝ, ℝ) // PathLaws.DL.FutureAdmissible f})) :=
+    (continuous_neg.measurable.comp measurable_subtypeVal).subtype_mk
   have hpath : Measurable (fun g : {g : C(ℝ, ℝ) // FutureDecay g} =>
-      (⟨fun t => -PathLaws.DL.futureMin ⟨-g.1, (futureDecay_iff g.1).1 g.2⟩ t,
+      (⟨fun t => -PathLaws.DL.futureMin ⟨-g.val, (futureDecay_iff g.val).1 g.property⟩ t,
         (PathLaws.DL.continuous_futureMin _).neg⟩ : C(ℝ, ℝ))) := by
     refine ContinuousMap.measurable_iff_eval.2 fun t => ?_
     exact ((PathLaws.DL.measurable_futureMin t).comp hneg).neg

@@ -136,7 +136,7 @@ noncomputable def segmentTimeEmbedding (H : ℝ≥0) : BrownianTimes H ↪ ℝ�
 /-- Restrict the coordinates of the ambient finite Brownian law to the segment times. -/
 noncomputable def segmentTimeProjection {H : ℝ≥0} (J : Finset (BrownianTimes H))
     (x : J.map (segmentTimeEmbedding H) → ℝ) : J → ℝ :=
-  fun t => x ⟨t.1.1, Finset.mem_map.mpr ⟨t.1, t.2, rfl⟩⟩
+  fun t => x ⟨t.val.val, Finset.mem_map.mpr ⟨t.val, t.property, rfl⟩⟩
 
 /-- The exact finite-time law of a segment is the restriction of the pinned Brownian family. -/
 theorem hasLaw_brownianSegment_finset {μ : Measure Ω} {H : ℝ≥0} {W : ℝ≥0 → Ω → ℝ}
@@ -153,7 +153,7 @@ theorem hasLaw_brownianSegment_finset {μ : Measure Ω} {H : ℝ≥0} {W : ℝ�
   refine (hp.comp (hW.hasLaw _)).congr ?_
   filter_upwards [brownianSegment_ae_eval hc] with w hw
   funext t
-  exact hw t.1
+  exact hw t.val
 
 /-- Any two Brownian segments have identical laws as continuous maps, even on different
 underlying probability spaces. The finite-dimensional law fixes this law. -/
@@ -202,7 +202,7 @@ private def segmentRestrict (H : ℝ≥0) (w : ι → ℝ≥0 → ℝ) (i : ι) 
 
 private theorem segmentRestrict_measurable (H : ℝ≥0) :
     Measurable (segmentRestrict H (ι := ι)) := Measurable.of_eval
-  (fun i => Measurable.of_eval (fun t => (measurable_pi_apply t.1).comp (measurable_pi_apply i)))
+  (fun i => Measurable.of_eval (fun t => (measurable_pi_apply t.val).comp (measurable_pi_apply i)))
 
 /-- Selecting continuous segments preserves independence of the Brownian coordinates. -/
 theorem brownianSegment_coordinate_independence {μ : Measure Ω} {H : ℝ≥0}
@@ -211,8 +211,8 @@ theorem brownianSegment_coordinate_independence {μ : Measure Ω} {H : ℝ≥0}
     (hInd : iIndepFun (fun i w t => W i t w) μ) :
     iIndepFun (fun i => brownianSegment H (W i)) μ := by
   have hr : iIndepFun (fun i w (t : BrownianTimes H) => W i t w) μ :=
-    hInd.comp (fun _ (f : ℝ≥0 → ℝ) (t : BrownianTimes H) => f t.1)
-      (fun _ => Measurable.of_eval (fun (t : BrownianTimes H) => measurable_pi_apply t.1))
+    hInd.comp (fun _ (f : ℝ≥0 → ℝ) (t : BrownianTimes H) => f t.val)
+      (fun _ => Measurable.of_eval (fun (t : BrownianTimes H) => measurable_pi_apply t.val))
   have hEval : iIndepFun (fun i w (t : BrownianTimes H) => brownianSegment H (W i) w t) μ := by
     apply hr.congr
     intro i

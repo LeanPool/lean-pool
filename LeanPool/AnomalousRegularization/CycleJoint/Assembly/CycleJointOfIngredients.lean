@@ -83,7 +83,7 @@ def metricConstituent (H : Type*) [NormedAddCommGroup H] [NormedSpace ℝ H]
 def metricEdges [DecidableEq ι] (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ) (X₀ : Vec 2)
     (δ : ℝ) : ConstituentEdges D h :=
   fun v u d =>
-    if hvu : v = u ∧ d.1 = 2 then by
+    if hvu : v = u ∧ d.val = 2 then by
       obtain ⟨rfl, hd⟩ := hvu
       rw [hd]
       exact [metricConstituent (h v) G X₀ δ]
@@ -158,8 +158,8 @@ def blockSourceEdges (F : ChartedFamily ι h D P Ctx) (S : Finset P) (actual : �
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ) (W : Set ℝ) (l : ℤ) (σ : ℝ) (yc : Vec 2)
     (e E ℓ2 : ℝ) : ConstituentEdges D h :=
   fun v u d => (Finset.univ.toList : List (F.Γ v u)).filterMap fun γ =>
-    if hd : d.1 ≤ (F.identity v u γ).maxOrder then
-      some (sourceConstituent F S actual hφ v u γ d.1 hd W l σ yc e E ℓ2)
+    if hd : d.val ≤ (F.identity v u γ).maxOrder then
+      some (sourceConstituent F S actual hφ v u γ d.val hd W l σ yc e E ℓ2)
     else none
 
 /-- **The source letter of a block of label `l`.** -/
@@ -183,7 +183,7 @@ def blockWords (J H : ℕ) : Finset (List Bool) :=
 insertion. -/
 def blockWordLetters (M S : CycleLetter ι h D) (w : List Bool) :
     Fin w.length → CycleLetter ι h D :=
-  fun i => if w.reverse[i.1]'(by rw [List.length_reverse]; exact i.2) then S else M
+  fun i => if w.reverse[i.val]'(by rw [List.length_reverse]; exact i.isLt) then S else M
 
 end AVRegularity.CycleJointProofs.Assembly
 end
@@ -251,7 +251,7 @@ def SeamPairBody (K : ScalarConstants) (g₁ : ℝ) (D H Kmax pout k Nm Np : ℕ
     ∀ (κF : Fin (Np + 1) → ι → ℕ) (Kout : ι → ℕ) (_hKout : ∀ x, Kout x ≤ Kmax)
       (_hκFf : ∀ x, Kout x ≤ κF (Fin.last Np) x)
       (_hκF : ∀ (j : Fin Np) x y (o : Finset.Icc 2 D), (lettersF j).edge x y o ≠ [] →
-        κF j.succ x + o.1 ≤ κF j.castSucc y + 2)
+        κF j.succ x + o.val ≤ κF j.castSucc y + 2)
       (lettersO : Fin Nm → CycleLetter ι h D)
       (_hlO : ∀ i, (lettersO i).order = dO i ∧ (lettersO i).slow = KsO i ∧
         (lettersO i).positive = posO i)
@@ -282,7 +282,7 @@ def SeamPairBody (K : ScalarConstants) (g₁ : ℝ) (D H Kmax pout k Nm Np : ℕ
         Measurable fun t => γ.coeff α t X z)
       (X₀O : Vec 2) (κO : Fin (Nm + 1) → ι → ℕ)
       (_hκO : ∀ (j : Fin Nm) x y (o : Finset.Icc 2 D), (lettersO j).edge x y o ≠ [] →
-        κO j.succ x + o.1 ≤ κO j.castSucc y + 2)
+        κO j.succ x + o.val ≤ κO j.castSucc y + 2)
       (_hκmatch : ∀ x, κF 0 x ≤ κO (Fin.last Nm) x)
       (f : ∀ x, PlaneHk Set.univ (κO 0 x) (h x))
       (_hfsupp : ∀ x, ∀ᵐ z : Vec 2 ∂volume, (Cs / ϖ) ^ 2 < z 0 ^ 2 + z 1 ^ 2 →
@@ -369,11 +369,11 @@ theorem blockWordLetters_forall {M S : CycleLetter ι h D} (Pr : CycleLetter ι 
 
 /-- The orders of the letters of a word: `D` for a source insertion, `2` for a metric one. -/
 def wordOrders (D : ℕ) (w : List Bool) : Fin w.length → ℕ :=
-  fun i => if w.reverse[i.1]'(by rw [List.length_reverse]; exact i.2) then D else 2
+  fun i => if w.reverse[i.val]'(by rw [List.length_reverse]; exact i.isLt) then D else 2
 
 /-- The positivity of the letters of a word (the metric insertions). -/
 def wordPositive (w : List Bool) : Fin w.length → Bool :=
-  fun i => if w.reverse[i.1]'(by rw [List.length_reverse]; exact i.2) then false else true
+  fun i => if w.reverse[i.val]'(by rw [List.length_reverse]; exact i.isLt) then false else true
 
 /-- The slow orders of the letters of a word. -/
 def wordSlow (Ks : ℕ) (w : List Bool) : Fin w.length → ℕ := fun _ => Ks
@@ -409,7 +409,7 @@ variable {ι : Type*} [DecidableEq ι] {h : ι → Type*} [∀ i, NormedAddCommG
 /-- The metric edges are diagonal of order `2`: constant slots descend along them. -/
 theorem metricEdges_slots (K : ι → ℕ) (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ) (X₀ : Vec 2)
     (δ : ℝ) (x y : ι) (o : Finset.Icc 2 D) (hne : metricEdges (D := D) (h := h) G X₀ δ x y o ≠ []) :
-    K x + o.1 ≤ K y + 2 := by
+    K x + o.val ≤ K y + 2 := by
   unfold metricEdges at hne
   split_ifs at hne with hvu
   · obtain ⟨rfl, ho⟩ := hvu
@@ -424,7 +424,7 @@ theorem blockSourceEdges_slots {P : Type*} {Ctx : P → Type*} (F : ChartedFamil
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ) (W : Set ℝ) (l : ℤ) (σ : ℝ) (yc : Vec 2)
     (e E ℓ2 : ℝ) (x y : ι) (o : Finset.Icc 2 D)
     (hne : blockSourceEdges F S actual hφ W l σ yc e E ℓ2 x y o ≠ []) :
-    K x + o.1 ≤ K y + 2 := by
+    K x + o.val ≤ K y + 2 := by
   unfold blockSourceEdges at hne
   obtain ⟨c, hc⟩ := List.exists_mem_of_ne_nil _ hne
   obtain ⟨γ, -, hγ⟩ := List.mem_filterMap.1 hc
@@ -593,7 +593,7 @@ def IsRawMassL2 (π : ι → ℝ) (K : ι → ℕ) (Mout : ℕ) (δ : ℝ)
 def IsRawMassError (π : ι → ℝ) (K : ι → ℕ) (Mout D : ℕ) (ν tS tp ρs ρold E Pacc CP : ℝ)
     (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (Tm : (∀ u, TorusHk 0 (h u)) →ₗ[ℝ] (∀ v, TorusHk (max Mout (K v)) (h v))) : Prop :=
   ∀ (f : ∀ v, TorusHk (K v) (h v)) (Fv : ι → ℝ),
@@ -643,9 +643,9 @@ def CycleJointStatement : Prop :=
         (_hmeas : F.IsTimeMeasurable)
         (A : Matrix ι ι ℝ) (Θ : ℝ) (_hΘ₀ : 0 ≤ Θ) (_hΘ₁ : Θ ≤ 1)
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m)))
         (T : F.Atlas)
@@ -725,9 +725,9 @@ def RawJointStatement : Prop :=
           (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) (ocRhoMol α q Λ m cMol ν)
           Cm Jm (fun v u => Real.sqrt (π u / π v) * A v u))
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m)))
         (T : F.Atlas)
@@ -795,9 +795,9 @@ def RawJointGenStatement : Prop :=
           (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) r
           Cm Jm (fun v u => Real.sqrt (π u / π v) * A v u))
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m)))
         (T : F.Atlas)
@@ -852,9 +852,9 @@ def TriangularRawStatement : Prop :=
         (_hmeas : F.IsTimeMeasurable)
         (A : Matrix ι ι ℝ) (Θ : ℝ) (_hΘ₀ : 0 ≤ Θ) (_hΘ₁ : Θ ≤ 1)
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + CH * ocTauPP α q Λ m)))
         (T : F.Atlas)
@@ -908,7 +908,7 @@ def MeanConservationStatement : Prop :=
     [∀ i, CompleteSpace (h i)]
     (φ : ℝ → Vec 2 → ℝ) (_hφ : IsAdmissibleStream φ) (ν t₀ t₁ : ℝ) (D : ℕ) (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (f : ∀ i, TorusHk (K i) (h i))
     (u : ∀ i, ℝ → TorusHk (K i) (h i)) (w : ∀ i, ℝ → TorusHk (K i + 1) (h i)),
@@ -930,7 +930,7 @@ def NormalizationStatement : Prop :=
     (_hΘ₀ : 0 ≤ Θ) (_hΘ₁ : Θ ≤ 1)
     (ν tS tp ρs ρold : ℝ) (b : ℝ → Vec 2 → Vec 2)
     (Acoef : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (Pd : ∀ v, TorusHk 0 (h v) →ₗ[ℝ] TorusHk (max Mout (K v)) (h v))
     (Pg : ℕ → ∀ v u, TorusHk 0 (h u) →ₗ[ℝ] TorusHk (max Mout (K v)) (h v)),

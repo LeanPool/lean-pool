@@ -25,28 +25,28 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 
 omit [Fact (0 < β)] in
 theorem measurable_reflectGood :
-    Measurable (fun ν : GoodSet d β => (⟨reflectMeasure β ν.1, good_reflectMeasure ν.2⟩ :
+    Measurable (fun ν : GoodSet d β => (⟨reflectMeasure β ν.val, good_reflectMeasure ν.property⟩ :
       GoodSet d β)) :=
-  Measurable.subtype_mk (measurable_reflectMeasure.comp measurable_subtype_coe)
+  Measurable.subtype_mk (measurable_reflectMeasure.comp measurable_subtypeVal)
 
 theorem measurable_bstepT (z : Fin d → ℤ) :
-    Measurable (fun p : GoodSet d β × ℝ => bstepT p.1.1 z p.2) :=
+    Measurable (fun p : GoodSet d β × ℝ => bstepT p.1.val z p.2) :=
   ((measurable_stepT z).comp
     ((measurable_reflectGood.comp measurable_fst).prodMk measurable_snd.neg)).neg
 
 theorem measurable_bstepW (z : Fin d → ℤ) :
-    Measurable (fun p : GoodSet d β × ℝ => bstepW p.1.1 z p.2) :=
+    Measurable (fun p : GoodSet d β × ℝ => bstepW p.1.val z p.2) :=
   (measurable_stepW z).comp
     ((measurable_reflectGood.comp measurable_fst).prodMk measurable_snd.neg)
 
 theorem measurable_bstart (y : Fin d → ℤ) :
-    Measurable (fun p : GoodSet d β × ℝ => bstart p.1.1 y p.2) :=
+    Measurable (fun p : GoodSet d β × ℝ => bstart p.1.val y p.2) :=
   (measurable_stepT y).min (measurable_snd.add measurable_const)
 
 theorem measurable_bseq (y : Fin d → ℤ) (k : ℕ) :
-    Measurable (fun p : GoodSet d β × ℝ => bseq p.1.1 y p.2 k) := by
+    Measurable (fun p : GoodSet d β × ℝ => bseq p.1.val y p.2 k) := by
   have hG : Measurable (fun s : (GoodSet d β × ℝ) × (Fin d → ℤ) =>
-      ((bstepT s.1.1.1 s.2 s.1.2, bstepW s.1.1.1 s.2 s.1.2) : ℝ × (Fin d → ℤ))) :=
+      ((bstepT s.1.1.val s.2 s.1.2, bstepW s.1.1.val s.2 s.1.2) : ℝ × (Fin d → ℤ))) :=
     measurable_from_prod_countable_left fun z => (measurable_bstepT z).prodMk (measurable_bstepW z)
   induction k with
   | zero => exact (measurable_bstart y).prodMk measurable_const
@@ -54,16 +54,16 @@ theorem measurable_bseq (y : Fin d → ℤ) (k : ℕ) :
 
 /-- `(ν, b, r) ↦ η^ν_{y,b}(r)` is measurable on the good configurations. -/
 theorem measurable_bwdTraj (y : Fin d → ℤ) :
-    Measurable (fun q : GoodSet d β × ℝ × ℝ => bwdTraj q.1.2 y q.2.1 q.2.2) := by
+    Measurable (fun q : GoodSet d β × ℝ × ℝ => bwdTraj q.1.property y q.2.1 q.2.2) := by
   refine measurable_to_countable' fun y' => ?_
-  have hF : ∀ k, Measurable (fun q : GoodSet d β × ℝ × ℝ => bseq q.1.1 y q.2.1 k) := fun k =>
+  have hF : ∀ k, Measurable (fun q : GoodSet d β × ℝ × ℝ => bseq q.1.val y q.2.1 k) := fun k =>
     (measurable_bseq y k).comp (measurable_fst.prodMk (measurable_fst.comp measurable_snd))
   have hM : Measurable (fun q : GoodSet d β × ℝ × ℝ => min q.2.2 q.2.1) :=
     (measurable_snd.comp measurable_snd).min (measurable_fst.comp measurable_snd)
-  have : (fun q : GoodSet d β × ℝ × ℝ => bwdTraj q.1.2 y q.2.1 q.2.2) ⁻¹' {y'} =
-      ⋃ k : ℕ, ({q | (bseq q.1.1 y q.2.1 (k + 1)).1 ≤ min q.2.2 q.2.1} ∩
-        {q | min q.2.2 q.2.1 < (bseq q.1.1 y q.2.1 k).1} ∩
-        {q | (bseq q.1.1 y q.2.1 k).2 = y'}) := by
+  have : (fun q : GoodSet d β × ℝ × ℝ => bwdTraj q.1.property y q.2.1 q.2.2) ⁻¹' {y'} =
+      ⋃ k : ℕ, ({q | (bseq q.1.val y q.2.1 (k + 1)).1 ≤ min q.2.2 q.2.1} ∩
+        {q | min q.2.2 q.2.1 < (bseq q.1.val y q.2.1 k).1} ∩
+        {q | (bseq q.1.val y q.2.1 k).2 = y'}) := by
     ext ⟨⟨ν, hν⟩, b, r⟩
     simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_inter_iff,
       Set.mem_ofPred_eq]

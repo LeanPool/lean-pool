@@ -82,7 +82,7 @@ theorem planeMeasure_eq {H : AffineSubspace ℝ Position} [Nonempty H]
   let e := F.trans G.symm
   have he := (measurePreserving_planar_affineIsometry e).map_eq
   have hG : Measurable (Subtype.val ∘ G) :=
-    continuous_subtype_val.measurable.comp G.continuous.measurable
+    continuous_subtypeVal.measurable.comp G.continuous.measurable
   have hcomp : (Subtype.val ∘ G) ∘ e = Subtype.val ∘ F := by
     funext q
     exact congrArg Subtype.val (G.apply_symm_apply (F q))
@@ -93,7 +93,7 @@ theorem planeMeasure_eq {H : AffineSubspace ℝ Position} [Nonempty H]
 theorem lintegral_planeMeasure {H : AffineSubspace ℝ Position} [Nonempty H]
     (F : PlaneFrame H) (h : Position → ℝ≥0∞) (hh : Measurable h) :
     ∫⁻ x, h x ∂planeMeasure F = ∫⁻ q, h (F q : Position) := by
-  exact lintegral_map hh (continuous_subtype_val.measurable.comp F.continuous.measurable)
+  exact lintegral_map hh (continuous_subtypeVal.measurable.comp F.continuous.measurable)
 
 end LiebThirring
 

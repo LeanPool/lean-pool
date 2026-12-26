@@ -33,13 +33,13 @@ variable {μ : PlaneNorm} {f : FlatFace μ}
 
 /-- The supporting form is `1` at the endpoint `a` of the flat face. -/
 theorem flat_h_a (μ : PlaneNorm) (f : FlatFace μ) : f.h f.a = 1 := by
-  have : f.a ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  have : f.a ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
     rw [f.contact_eq]; exact left_mem_segment ℝ _ _
   exact this.2
 
 /-- The supporting form is `1` at the endpoint `b` of the flat face. -/
 theorem flat_h_b (μ : PlaneNorm) (f : FlatFace μ) : f.h f.b = 1 := by
-  have : f.b ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  have : f.b ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
     rw [f.contact_eq]; exact right_mem_segment ℝ _ _
   exact this.2
 

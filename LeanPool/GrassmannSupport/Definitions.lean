@@ -63,7 +63,7 @@ subspace `A ≤ V(n, q)` (Filmus–Ihringer, Section 1.2 & Section 2.2;
 called a `d`-pencil when `dim(A) = d` in Kiermaier–Mannaert–Wassermann, Section 4). -/
 noncomputable def pencil (K : Type) [Field K] (n k : ℕ) (A : Submodule K (Fin n → K)) :
     SubspaceOfDim K n k → ℝ :=
-  Set.indicator { X : SubspaceOfDim K n k | A ≤ X.1 } (fun _ => (1 : ℝ))
+  Set.indicator { X : SubspaceOfDim K n k | A ≤ X.val } (fun _ => (1 : ℝ))
 
 /-- The characteristic (Boolean `{0, 1}`-valued) function `χ_F : Ω_k^n → ℝ` of a finite
 family `F ⊆ Ω_k^n` of `k`-subspaces of `V(n, q)` (Filmus–Ihringer, Section 1.1). -/
@@ -77,7 +77,7 @@ noncomputable def charFun (K : Type) [Field K] (n k : ℕ)
 (Filmus–Ihringer, Section 2.2; Kiermaier–Mannaert–Wassermann, Section 4). -/
 def HasDegreeLe (K : Type) [Field K] (n k d : ℕ) (f : SubspaceOfDim K n k → ℝ) : Prop :=
   f ∈ Submodule.span ℝ {g : SubspaceOfDim K n k → ℝ |
-    ∃ A : SubspaceOfDim K n d, g = pencil K n k A.1}
+    ∃ A : SubspaceOfDim K n d, g = pencil K n k A.val}
 
 /-- The minimum cardinality `m_q(n, k, d)` of a nonempty family `F ⊆ Ω_k^n` of `k`-subspaces
 of `V(n, q)` whose characteristic function has degree at most `d`

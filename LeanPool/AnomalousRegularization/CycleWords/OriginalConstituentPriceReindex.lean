@@ -555,12 +555,12 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
 /-- An original edge together with its admitted degree and derivative word. -/
 abbrev OriginalSourceIndex (F : ChartedFamily ι h D P Ctx) (v u : ι) :=
   Σ γ : F.Γ v u, Σ d : Finset.Icc 2 (F.identity v u γ).maxOrder,
-    DerivativeWord2 (d.1 - 1) × Fin 2
+    DerivativeWord2 (d.val - 1) × Fin 2
 
 instance originalSourceIndexFintype (F : ChartedFamily ι h D P Ctx) (v u : ι) : Fintype
   (OriginalSourceIndex F v u) :=
   inferInstanceAs (Fintype (Σ γ : F.Γ v u, Σ d : Finset.Icc 2 (F.identity v u γ).maxOrder,
-    DerivativeWord2 (d.1 - 1) × Fin 2))
+    DerivativeWord2 (d.val - 1) × Fin 2))
 
 /-- The native source bound of an original constituent with its chart and derivative reserves. -/
 def originalSourcePrice (F : ChartedFamily ι h D P Ctx) (K : ι → ℕ)
@@ -568,9 +568,9 @@ def originalSourcePrice (F : ChartedFamily ι h D P Ctx) (K : ι → ℕ)
     (α : OriginalSourceIndex F v u) : ℝ :=
   Real.sqrt (multiplicationDensityBudget (K v)) *
     ((4 : ℝ) ^ Kmax * (Kmax.factorial : ℝ) ^ 2 *
-      molecularRealPrice ν ρ (K v) (α.2.1.1 - 2)
+      molecularRealPrice ν ρ (K v) (α.2.1.val - 2)
         (molecularJet ρ e (K v) 0 (fun x : F.Index => dom x.1 x.2)
-          (fun x => F.dimFlux ν e E x.1 x.2 v u α.1 α.2.1.1 α.2.2.1)) *
+          (fun x => F.dimFlux ν e E x.1 x.2 v u α.1 α.2.1.val α.2.2.1)) *
             ‖(F.identity v u α.1).map‖)
 
 theorem originalSourcePrice_nonneg (F : ChartedFamily ι h D P Ctx) (K : ι → ℕ)
@@ -602,7 +602,7 @@ def analyticOriginalSourcePriceENN (F : ChartedFamily ι h D P Ctx) (dom : F.Dom
   ENNReal.ofReal ‖(F.identity v u α.1).map‖ *
     ∑ r ∈ Finset.range (Ks + 1), ∑ q ∈ Finset.range (J + 1),
       jetSupFam (fun x : F.Index => dom x.1 x.2) r q
-        (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.1 α.2.2.1)
+        (fun x => F.slowFlux 1 x.1 x.2 v u α.1 α.2.1.val α.2.2.1)
 
 /-- The analytic source bound tied to an individual original constituent. -/
 def analyticOriginalSourcePrice (F : ChartedFamily ι h D P Ctx) (dom : F.Domain)
@@ -672,7 +672,7 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
 theorem originalConstituent_price_sum_eq (F : ChartedFamily ι h D P Ctx) (v u : ι)
     (q : ∀ _γ : F.Γ v u, ∀ d : ℕ, DerivativeWord2 (d - 1) → ℝ) (A : ℝ) :
     (∑ α : OriginalSourceIndex F v u,
-      A * q α.1 α.2.1.1 α.2.2.1 * ‖(F.identity v u α.1).map‖) =
+      A * q α.1 α.2.1.val α.2.2.1 * ‖(F.identity v u α.1).map‖) =
       (2 * A) * ∑ γ : F.Γ v u, ‖(F.identity v u γ).map‖ *
         ∑ d ∈ Finset.Icc 2 (F.identity v u γ).maxOrder, ∑ I : DerivativeWord2 (d - 1), q γ d I := by
   classical

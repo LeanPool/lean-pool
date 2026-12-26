@@ -177,7 +177,7 @@ noncomputable def exactCircDepthAverage {d : ℕ} (Q : TriadicCube d) (p : ℝ)
     (f : Vec d → ℝ) (hf : ExactCircIntegrable Q f) (j : ℕ) : ℝ≥0∞ :=
   let D := descendantsAtDepth Q j
   (D.card : ℝ≥0∞)⁻¹ * D.attach.sum fun R =>
-    (ENNReal.ofReal |exactCircBlockMean R.1 f (hf.block j R.1 R.2)|) ^ p
+    (ENNReal.ofReal |exactCircBlockMean R.val f (hf.block j R.val R.property)|) ^ p
 
 /-- The weighted source depth term of the concrete circ seminorm. -/
 @[expose]
@@ -229,8 +229,8 @@ theorem exactCircDepthAverage_congr_ae {d : ℕ} (Q : TriadicCube d) (p : ℝ)
   congr 1
   apply Finset.sum_congr rfl
   intro R _
-  rw [exactCircBlockMean_congr_ae R.1 (hf.block j R.1 R.2)
-    (hg.block j R.1 R.2) (hfg j R.1 R.2)]
+  rw [exactCircBlockMean_congr_ae R.val (hf.block j R.val R.property)
+    (hg.block j R.val R.property) (hfg j R.val R.property)]
 
 /-- A weighted circ depth term depends only on the a.e. representatives on
 each ordinary descendant block. -/
@@ -321,7 +321,7 @@ theorem exactCircDepthAverage_eq {d : ℕ} (Q : TriadicCube d) (p : ℝ)
     exactCircDepthAverage Q p f hf j =
       ((descendantsAtDepth Q j).card : ℝ≥0∞)⁻¹ *
         (descendantsAtDepth Q j).attach.sum fun R =>
-          (ENNReal.ofReal |exactCircBlockMean R.1 f (hf.block j R.1 R.2)|) ^ p :=
+          (ENNReal.ofReal |exactCircBlockMean R.val f (hf.block j R.val R.property)|) ^ p :=
   rfl
 
 /-- Evaluation of the weighted concrete circ depth term. -/

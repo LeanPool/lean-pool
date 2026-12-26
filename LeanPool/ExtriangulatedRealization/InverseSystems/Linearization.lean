@@ -39,7 +39,7 @@ lemma Monotone.exists_eventually_const
     (hI : ∀ T : Set I, T.Countable → BddAbove T) {g : I → ℕ} (hg : Monotone g) :
     ∃ m, ∀ j, m ≤ j → g j = g m := by
   classical
-  let c : {n : ℕ // ∃ i, n ≤ g i} → I := fun n => n.2.choose
+  let c : {n : ℕ // ∃ i, n ≤ g i} → I := fun n => n.property.choose
   obtain ⟨m, hm⟩ := hI (Set.range c) (Set.countable_range c)
   refine ⟨m, fun j hj => le_antisymm ?_ (hg hj)⟩
   by_contra hlt

@@ -34,17 +34,17 @@ theorem sampled_floor_ray_same_horizon_and_approaches
     (hsize : Tendsto (fun n => (v n).1 + (v n).2) atTop atTop) :
     let m : ℕ → ℕ := fun n => (v n).1 + (v n).2
     let w : ℕ → ℕ × ℕ := fun n =>
-      (⌊((m n : ℕ) : ℝ) * (q.1.1 : ℝ)⌋₊,
-        m n - ⌊((m n : ℕ) : ℝ) * (q.1.1 : ℝ)⌋₊)
+      (⌊((m n : ℕ) : ℝ) * (q.val.1 : ℝ)⌋₊,
+        m n - ⌊((m n : ℕ) : ℝ) * (q.val.1 : ℝ)⌋₊)
     (∀ n, (w n).1 + (w n).2 = m n) ∧ approachesFaceInterval w q q := by
   dsimp only
   let m : ℕ → ℕ := fun n => (v n).1 + (v n).2
-  let k : ℕ → ℕ := fun n => ⌊((m n : ℕ) : ℝ) * (q.1.1 : ℝ)⌋₊
+  let k : ℕ → ℕ := fun n => ⌊((m n : ℕ) : ℝ) * (q.val.1 : ℝ)⌋₊
   let w : ℕ → ℕ × ℕ := fun n => (k n, m n - k n)
-  have hq0 : 0 ≤ (q.1.1 : ℝ) := NNReal.coe_nonneg q.1.1
-  have hqle : (q.1.1 : ℝ) ≤ 1 := by
-    have hsum := q.2.2.2
-    have hsecond : 0 ≤ (q.1.2 : ℝ) := NNReal.coe_nonneg q.1.2
+  have hq0 : 0 ≤ (q.val.1 : ℝ) := NNReal.coe_nonneg q.val.1
+  have hqle : (q.val.1 : ℝ) ≤ 1 := by
+    have hsum := q.property.2.2
+    have hsecond : 0 ≤ (q.val.2 : ℝ) := NNReal.coe_nonneg q.val.2
     linarith only [hsum, hsecond]
   have hkle (n : ℕ) : k n ≤ m n := by
     dsimp only [k]
@@ -55,19 +55,19 @@ theorem sampled_floor_ray_same_horizon_and_approaches
     exact Nat.add_sub_of_le (hkle n)
   have hm : Tendsto m atTop atTop := hsize
   have hfloor : Tendsto (fun n => (k n : ℝ) / (m n : ℝ)) atTop
-      (𝓝 (q.1.1 : ℝ)) := by
+      (𝓝 (q.val.1 : ℝ)) := by
     simpa only [k, m, Function.comp_def] using
       (LPPDifferentiability.tendsto_nat_floor_mul_div_nat
-        (q.1.1 : ℝ) hq0).comp hm
+        (q.val.1 : ℝ) hq0).comp hm
   have hratio : Tendsto (fun n => ((w n).1 : ℝ) /
-      (((w n).1 + (w n).2 : ℕ) : ℝ)) atTop (𝓝 (q.1.1 : ℝ)) := by
+      (((w n).1 + (w n).2 : ℕ) : ℝ)) atTop (𝓝 (q.val.1 : ℝ)) := by
     simpa only [hsum] using hfloor
   refine ⟨hsum, ?_⟩
   change Tendsto (fun n => (w n).1 + (w n).2) atTop atTop ∧
-    (q.1.1 : ℝ) ≤ liminf (fun n => ((w n).1 : ℝ) /
+    (q.val.1 : ℝ) ≤ liminf (fun n => ((w n).1 : ℝ) /
       (((w n).1 + (w n).2 : ℕ) : ℝ)) atTop ∧
     limsup (fun n => ((w n).1 : ℝ) /
-      (((w n).1 + (w n).2 : ℕ) : ℝ)) atTop ≤ (q.1.1 : ℝ)
+      (((w n).1 + (w n).2 : ℕ) : ℝ)) atTop ≤ (q.val.1 : ℝ)
   refine ⟨by simpa only [hsum] using hm, ?_, ?_⟩
   · rw [hratio.liminf_eq]
   · rw [hratio.limsup_eq]
@@ -101,23 +101,23 @@ retaining the original total horizon. -/
 theorem eventually_first_le_sampled_right_ray
     (v : ℕ → ℕ × ℕ) (left right q : InteriorDirection)
     (hv : approachesFaceInterval v left right)
-    (hside : (right.1.1 : ℝ) < (q.1.1 : ℝ)) :
+    (hside : (right.val.1 : ℝ) < (q.val.1 : ℝ)) :
     ∀ᶠ n in atTop, (v n).1 ≤
-      ⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * (q.1.1 : ℝ))⌋₊ := by
+      ⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * (q.val.1 : ℝ))⌋₊ := by
   let m : ℕ → ℕ := fun n => (v n).1 + (v n).2
   let ρ : ℕ → ℝ := fun n => ((v n).1 : ℝ) / (m n : ℝ)
-  let k : ℕ → ℕ := fun n => ⌊(m n : ℝ) * (q.1.1 : ℝ)⌋₊
-  let τ : ℝ := ((right.1.1 : ℝ) + (q.1.1 : ℝ)) / 2
-  have hrightτ : (right.1.1 : ℝ) < τ := by dsimp [τ]; linarith only [hside]
-  have hτq : τ < (q.1.1 : ℝ) := by dsimp [τ]; linarith only [hside]
+  let k : ℕ → ℕ := fun n => ⌊(m n : ℝ) * (q.val.1 : ℝ)⌋₊
+  let τ : ℝ := ((right.val.1 : ℝ) + (q.val.1 : ℝ)) / 2
+  have hrightτ : (right.val.1 : ℝ) < τ := by dsimp [τ]; linarith only [hside]
+  have hτq : τ < (q.val.1 : ℝ) := by dsimp [τ]; linarith only [hside]
   have hbounded := (sampled_floor_ray_ratio_bounds v).2
   have hρ : ∀ᶠ n in atTop, ρ n < τ :=
     eventually_lt_of_limsup_lt (lt_of_le_of_lt hv.2.2 hrightτ) hbounded
   have hk : Tendsto (fun n => (k n : ℝ) / (m n : ℝ)) atTop
-      (𝓝 (q.1.1 : ℝ)) := by
+      (𝓝 (q.val.1 : ℝ)) := by
     simpa only [k, m, Function.comp_def] using
       (LPPDifferentiability.tendsto_nat_floor_mul_div_nat
-        (q.1.1 : ℝ) (NNReal.coe_nonneg q.1.1)).comp hv.1
+        (q.val.1 : ℝ) (NNReal.coe_nonneg q.val.1)).comp hv.1
   have hτk : ∀ᶠ n in atTop, τ < (k n : ℝ) / (m n : ℝ) :=
     hk.eventually (Ioi_mem_nhds hτq)
   have hmpos : ∀ᶠ n in atTop, 1 ≤ m n := hv.1.eventually (eventually_ge_atTop 1)
@@ -135,23 +135,23 @@ sequence has its first terminal coordinate to the left eventually. -/
 theorem eventually_sampled_left_ray_first_le
     (v : ℕ → ℕ × ℕ) (left right q : InteriorDirection)
     (hv : approachesFaceInterval v left right)
-    (hside : (q.1.1 : ℝ) < (left.1.1 : ℝ)) :
+    (hside : (q.val.1 : ℝ) < (left.val.1 : ℝ)) :
     ∀ᶠ n in atTop,
-      ⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * (q.1.1 : ℝ))⌋₊ ≤ (v n).1 := by
+      ⌊((((v n).1 + (v n).2 : ℕ) : ℝ) * (q.val.1 : ℝ))⌋₊ ≤ (v n).1 := by
   let m : ℕ → ℕ := fun n => (v n).1 + (v n).2
   let ρ : ℕ → ℝ := fun n => ((v n).1 : ℝ) / (m n : ℝ)
-  let k : ℕ → ℕ := fun n => ⌊(m n : ℝ) * (q.1.1 : ℝ)⌋₊
-  let τ : ℝ := ((q.1.1 : ℝ) + (left.1.1 : ℝ)) / 2
-  have hqτ : (q.1.1 : ℝ) < τ := by dsimp [τ]; linarith only [hside]
-  have hτleft : τ < (left.1.1 : ℝ) := by dsimp [τ]; linarith only [hside]
+  let k : ℕ → ℕ := fun n => ⌊(m n : ℝ) * (q.val.1 : ℝ)⌋₊
+  let τ : ℝ := ((q.val.1 : ℝ) + (left.val.1 : ℝ)) / 2
+  have hqτ : (q.val.1 : ℝ) < τ := by dsimp [τ]; linarith only [hside]
+  have hτleft : τ < (left.val.1 : ℝ) := by dsimp [τ]; linarith only [hside]
   have hbounded := (sampled_floor_ray_ratio_bounds v).1
   have hρ : ∀ᶠ n in atTop, τ < ρ n :=
     eventually_lt_of_lt_liminf (lt_of_lt_of_le hτleft hv.2.1) hbounded
   have hk : Tendsto (fun n => (k n : ℝ) / (m n : ℝ)) atTop
-      (𝓝 (q.1.1 : ℝ)) := by
+      (𝓝 (q.val.1 : ℝ)) := by
     simpa only [k, m, Function.comp_def] using
       (LPPDifferentiability.tendsto_nat_floor_mul_div_nat
-        (q.1.1 : ℝ) (NNReal.coe_nonneg q.1.1)).comp hv.1
+        (q.val.1 : ℝ) (NNReal.coe_nonneg q.val.1)).comp hv.1
   have hkτ : ∀ᶠ n in atTop, (k n : ℝ) / (m n : ℝ) < τ :=
     hk.eventually (Iio_mem_nhds hqτ)
   have hmpos : ∀ᶠ n in atTop, 1 ≤ m n := hv.1.eventually (eventually_ge_atTop 1)

@@ -46,7 +46,7 @@ open FirstOrder Cardinal
 
 /-- Reindex a node along an equality of lengths. -/
 def nodeCast {a b : Ordinal.{u}} (h : a = b) (η : Set.Iio a → Bool) : Set.Iio b → Bool :=
-  fun x => η ⟨x.1, lt_of_lt_of_eq x.2 h.symm⟩
+  fun x => η ⟨x.val, lt_of_lt_of_eq x.property h.symm⟩
 
 /-- **A coherent stage of strict height ℓ** of the tree of branch worlds and the reference chain
 (aec.tex 4698–4716): all levels `i < ℓ`. -/
@@ -108,10 +108,10 @@ structure StrictTree (K : AbstractElementaryClass.{u}) (D : MinimalData K) (SD :
     {s : Finset (Fin n) // s ≠ Finset.univ}
   /-- The points in the two children used to test the split at its designated faces. -/
   test : ∀ (i : Ordinal.{u}) (hi : Order.succ i < ℓ) (η : Set.Iio i → Bool) (c : Bool) (j : β),
-    ((C (Order.succ i) hi (branchSnoc η c)).vertex (testFace i hi η j).1).carrier
+    ((C (Order.succ i) hi (branchSnoc η c)).vertex (testFace i hi η j).val).carrier
   test_same : ∀ (i : Ordinal.{u}) (hi : Order.succ i < ℓ) (η : Set.Iio i → Bool) (j : β),
-    (b _ hi (branchSnoc η false)).onFace _ (testFace i hi η j).2 (test i hi η false j) =
-      (b _ hi (branchSnoc η true)).onFace _ (testFace i hi η j).2 (test i hi η true j)
+    (b _ hi (branchSnoc η false)).onFace _ (testFace i hi η j).property (test i hi η false j) =
+      (b _ hi (branchSnoc η true)).onFace _ (testFace i hi η j).property (test i hi η true j)
   splits : ∀ (i : Ordinal.{u}) (hi : Order.succ i < ℓ) (η : Set.Iio i → Bool),
     TopListsDiffer SD (C _ hi (branchSnoc η false)) (C _ hi (branchSnoc η true))
       (topTestList _ (copyF _ hi (branchSnoc η false)) (testFace i hi η) (test i hi η false))
@@ -252,10 +252,11 @@ structure StrictTree.TopData {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ �
     {s : Finset (Fin n) // s ≠ Finset.univ}
   /-- The testing points on the children of a split reaching the added level. -/
   test : ∀ (i : Ordinal.{u}) (h : Order.succ i = ℓ) (η : Set.Iio i → Bool) (c : Bool) (j : β),
-    ((C (nodeCast h (branchSnoc η c))).vertex (testFace i h η j).1).carrier
+    ((C (nodeCast h (branchSnoc η c))).vertex (testFace i h η j).val).carrier
   test_same : ∀ (i : Ordinal.{u}) (h : Order.succ i = ℓ) (η : Set.Iio i → Bool) (j : β),
-    (b (nodeCast h (branchSnoc η false))).onFace _ (testFace i h η j).2 (test i h η false j) =
-      (b (nodeCast h (branchSnoc η true))).onFace _ (testFace i h η j).2 (test i h η true j)
+    (b (nodeCast h (branchSnoc η false))).onFace _ (testFace i h η j).property
+      (test i h η false j) =
+      (b (nodeCast h (branchSnoc η true))).onFace _ (testFace i h η j).property (test i h η true j)
   splits : ∀ (i : Ordinal.{u}) (h : Order.succ i = ℓ) (η : Set.Iio i → Bool),
     TopListsDiffer SD (C (nodeCast h (branchSnoc η false))) (C (nodeCast h (branchSnoc η true)))
       (topTestList _ (copyF (nodeCast h (branchSnoc η false))) (testFace i h η) (test i h η false))
@@ -268,10 +269,10 @@ isomorphic to `Set.Iio ℓ`), so that the chain-union property applies. -/
 
 /-- The level `i < ℓ` named by an element of `ℓ.ToType`. -/
 noncomputable def limIdx {ℓ : Ordinal.{u}} (k : ℓ.ToType) : Ordinal.{u} :=
-  (Ordinal.ToType.mk.symm k).1
+  (Ordinal.ToType.mk.symm k).val
 
 theorem limIdx_lt {ℓ : Ordinal.{u}} (k : ℓ.ToType) : limIdx k < ℓ :=
-  (Ordinal.ToType.mk.symm k).2
+  (Ordinal.ToType.mk.symm k).property
 
 theorem limIdx_le {ℓ : Ordinal.{u}} {k k' : ℓ.ToType} (h : k ≤ k') : limIdx k ≤ limIdx k' :=
   Ordinal.ToType.mk.symm.monotone h

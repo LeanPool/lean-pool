@@ -73,14 +73,14 @@ def ReconCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 → �
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr), mStar ≤ c.m → c.tp < c.tf →
     Set.Icc (c.tp - ocTauP α q Λ c.m) (c.tp + ocTauP α q Λ c.m) ⊆ ocQuietTimes α q Λ ζ c.m →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
       (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
         (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
       (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
         (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
         (fun x => aZ t x v) Naux)
@@ -230,28 +230,28 @@ theorem kernelSchur_filt_le (G' : GenStage D hr Dm bw j₀)
     (k : ℕ) (a b : ℝ) (c c' : ℕ → ℝ) (r : ∀ v u : CompIn G'.comps, G'.fam.Γ v u → ℝ)
     (hν : 0 < ν) (hrpos : ∀ v u γ, 0 < r v u γ) (hc : ∀ j, j + 2 ≤ Dm → 0 ≤ c j ∧ c j ≤ c' j)
     (θ : ℝ)
-    (h : SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c' r
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
-      (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.1))) :
-    SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c r
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root)) (filtCoeff G' pm)) := by
-  have he : ∀ i j, kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c r
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root)) (filtCoeff G' pm) i j ≤
-      kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c' r
-        (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
-        (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.1) i j := by
+    (h : SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm a b c' r
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
+      (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.val))) :
+    SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm a b c r
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root)) (filtCoeff G' pm)) := by
+  have he : ∀ i j, kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm a b c r
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root)) (filtCoeff G' pm) i j ≤
+      kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm a b c' r
+        (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
+        (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.val) i j := by
     intro i j
     unfold kernelSchurMatrix
     refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun α _ => ?_) (Real.sqrt_nonneg _)
     refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun d _ => ?_) (norm_nonneg _)
-    have hd : d.1 - 2 + 2 ≤ Dm := by
-      have := Finset.mem_Icc.1 d.2
+    have hd : d.val - 2 + 2 ≤ Dm := by
+      have := Finset.mem_Icc.1 d.property
       omega
     obtain ⟨hc0, hcc⟩ := hc _ hd
-    have hden : 0 < ν * r i j α ^ (d.1 - 2) := mul_pos hν (pow_pos (hrpos i j α) _)
+    have hden : 0 < ν * r i j α ^ (d.val - 2) := mul_pos hν (pow_pos (hrpos i j α) _)
     refine div_le_div_of_nonneg_right ?_ hden.le
     have hsn : (coefficientSeminorm ρ k a b (filtCoeff G' pm i j α d)).toReal ≤
-        (coefficientSeminorm ρ k a b (G'.physCoeff i j α d.1)).toReal := by
+        (coefficientSeminorm ρ k a b (G'.physCoeff i j α d.val)).toReal := by
       unfold filtCoeff
       split_ifs
       · exact le_rfl
@@ -263,9 +263,9 @@ theorem kernelSchur_filt_le (G' : GenStage D hr Dm bw j₀)
 
 /-- **A kernel operator on the physical coefficients of a stage gives their regularity.** -/
 theorem coeffReg_of_operator (G' : GenStage D hr Dm bw j₀) {a b ρ ν : ℝ} {n : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G'.comps => hr v.1.root)
-      (Γ := G'.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν n Dm)
-    (hB : R.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.1) :
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G'.comps => hr v.val.root)
+      (Γ := G'.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν n Dm)
+    (hB : R.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.val) :
     CoeffReg G' a b ρ n := by
   intro i j α d
   have h1 := R.hB_meas i j α d
@@ -307,13 +307,13 @@ theorem filterSchur_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
     (habs : ∀ m, ma ≤ m → A * (CI * ocEpsilon q Λ (m - 1) ^ min (ocDelta α q / 4) τe) < 1 / 8)
     (hm : max mc (max mr (max (mo + 3) (max ma (j₀ + 3)))) ≤ c.m) :
     CoeffReg c.G' c.tp c.tf (rhoEnh c.D kI.cr c.m) n ∧
-    SchurBound (1 / 8) (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) (c.D.κ (c.m - 1))
+    SchurBound (1 / 8) (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) (c.D.κ (c.m - 1))
       (rhoEnh c.D kI.cr c.m) (c.G'.mass c.law) n (succSchedD D₀ N p (H + 1)) c.tp c.tf
       (fun _ => 1)
       (fun v u γ => (c.G'.kernelOf (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
         c.seedK c.freshK v u γ).width)
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
-      (filtCoeff c.G' (fun _ u _ => u.1 ∈ c.G.comps))) := by
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
+      (filtCoeff c.G' (fun _ u _ => u.val ∈ c.G.comps))) := by
   classical
   have hmc : mc ≤ c.m := by omega
   have hmr' : mr ≤ c.m := by omega
@@ -333,13 +333,13 @@ theorem filterSchur_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
     c.hlaw c.seedK c.freshK c.hfresh c.seed c.n c.tS c.tf c.hseed c.m hmc c.hmn c.hnM c.tA
     c.htA c.G c.G' c.hcascade c.hlevel c.hinv c.hactual
   obtain ⟨hnat, hshift, hslot, hctx, hled, hker⟩ := hGrI
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn c.G'.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn c.G'.comps).val :=
     AVRegularity.Providers.CascadeInvariants.compReserve_nonneg_of_succ kI (H := H) hprod
       (AVRegularity.Providers.CascadeInvariants.grade_le_of_succ
         (AVRegularity.Providers.CascadeInvariants.grade_le_of_cascade c.hseed.2.1 c.hcascade)
           c.hactual v)
-  have hm2Gr v : compReserve kI (v : CompIn c.G'.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2Gr v : compReserve kI (v : CompIn c.G'.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := c.hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : c.seed.fam.Γ v u), 1 ≤ (c.seed.fam.identity v u γ).record.birthExcess →
       (c.seed.fam.identity v u γ).record.length ≤ c.D.eps c.seed.level := by
@@ -414,8 +414,8 @@ theorem filterSchur_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
     (fun v u γ => (hker v u γ).1) φ₀ hφ₀ c.tp c.tf
     (rhoEnh c.D kI.cr c.m) (CI * c.D.eps (c.m - 1) ^ min (ocDelta α q / 4) τe)
     (c.G'.mass c.law) (c.G'.marker c.law) htptf hρpos hρE hρe hlengthop
-    (fun v => Buffer.birth_compMass_pos hqD hΛD c.law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD c.law v.1) hled hsmall.le hSzero
+    (fun v => Buffer.birth_compMass_pos hqD hΛD c.law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD c.law v.val) hled hsmall.le hSzero
   obtain ⟨R, hB, hC, -, hπ, hRr, hRc, hθ⟩ := hop' (fun _ => 1) (Or.inl rfl)
   refine ⟨coeffReg_of_operator c.G' R hB, ?_⟩
   have hs := R.hschur
@@ -424,7 +424,7 @@ theorem filterSchur_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
     funext v
     simp only [one_pow, div_one]
   rw [hB, hC, hπ', hRr, hRc, hθ, hkap] at hs
-  have hf := kernelSchur_filt_le c.G' (fun _ u _ => u.1 ∈ c.G.comps) (c.D.κ (c.m - 1))
+  have hf := kernelSchur_filt_le c.G' (fun _ u _ => u.val ∈ c.G.comps) (c.D.κ (c.m - 1))
     (rhoEnh c.D kI.cr c.m) (c.G'.mass c.law) n c.tp c.tf (fun _ => 1)
     (fun j => max 1 (kI.cker j))
     (fun v u γ => (c.G'.kernelOf (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
@@ -600,8 +600,8 @@ theorem pulseInput {α s q : ℝ}
     IsStageInvariant law F.P F.seedK F.freshK F.φ₀ hφ₀ Mnat kI tA tB S θK F.G →
     F.depth = H → F.N = N → F.G.level = F.m → m₁ ≤ F.m → F.m < D.term → j₀ ≤ F.m →
     F.G.fam.HasDepthAtMost H →
-    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn F.G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn F.G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (F.G.fam.identity v u γ).record.birthExcess →
       (F.G.fam.identity v u γ).record.length ≤ D.eps F.G.level) →
     F.Mn.lenFactor = 1 →
@@ -679,8 +679,8 @@ theorem frameReconLetters {α s q : ℝ}
     IsStageInvariant law F.P F.seedK F.freshK F.φ₀ hφ₀ Mnat kI tA tB S θK F.G →
     F.depth = H → F.N = N → F.G.level = F.m → m₁ ≤ F.m → F.m < D.term → j₀ ≤ F.m →
     F.G.fam.HasDepthAtMost H →
-    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn F.G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn F.G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (F.G.fam.identity v u γ).record.birthExcess →
       (F.G.fam.identity v u γ).record.length ≤ D.eps F.G.level) →
     F.Mn.lenFactor = 1 →
@@ -768,7 +768,7 @@ theorem frame_actualFluxJointSmooth (F : Frame D hr Dm b j₀) (hi : NativeInput
   intro p v u γ d I t ht n
   exact Construction.Preservation.FullLift.native_actual_flux_joint_contDiff hcertG hslotG
     hi.stage.natural (by omega) (by omega) hb hε p v u γ d I (hresG v)
-    (GenStage.compReserve_le_two kG v.1) n t ht
+    (GenStage.compReserve_le_two kG v.val) n t ht
 
 /-- **The reconstruction defect at a frame from a native input**, for every order and every
 constant. -/
@@ -875,14 +875,14 @@ def FineTailCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
     [∀ r, CompleteSpace (hr r)] [∀ r, Nontrivial (hr r)]
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr), mStar ≤ c.m →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
       (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
         (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
       (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
         (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
         (fun x => aZ t x v) Naux)
@@ -890,7 +890,7 @@ def FineTailCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
         IsClassicalRep (c.Y v' t) (fun x => aY t x v') Naux),
       (∀ v : CompIn c.G.comps, Measurable
         (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc c.tp c.tf} =>
-          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.1.1 z.1.2 v)) →
+          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.val.1 z.val.2 v)) →
       FrameFineTailAt (c.frame CcT PZ aRep û hlift aZ aY hZ hY) c.law kI.c₀ Lf c.Ain C
 
 /-- **The fine tail bound in the common prefix form**; the constants are `(C, m_*)`. -/

@@ -73,7 +73,7 @@ theorem native_uniform_window_left_freezing_energy {Ω S ι : Type*} [M : Measur
   let t := nativeUniformWindowTime ab n
   let dW k j ω := W (t (k + 1)) ω j - W (t k) ω j
   let A k j ω := σ (X (t k) ω) j - σ (X s ω) j
-  have st (k : ℕ) : s ≤ t k := (t k).2.1
+  have st (k : ℕ) : s ≤ t k := (t k).property.1
   have am (k : ℕ) (j : ι) : @Measurable Ω ℝ (F (t k)) _ (A k j) :=
     (Cm (t k) j).sub ((Cm s j).mono (D.pastMono (st k)) le_rfl)
   have cap (k : ℕ) (j : ι) (ω : Ω) : ‖A k j ω‖ ≤ C + C :=

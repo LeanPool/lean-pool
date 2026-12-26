@@ -176,7 +176,7 @@ theorem lattice_tail (hn : 0 < n) {tau : ℝ} (ht : (n : ℝ) < tau) :
     have := tail_finset_le hn ht hm (F.map (Function.Embedding.subtype _))
       (fun k hk => by
         obtain ⟨x, _, rfl⟩ := Finset.mem_map.mp hk
-        exact x.2)
+        exact x.property)
     rw [Finset.sum_map] at this
     refine le_trans (le_of_eq ?_) this
     refine Finset.sum_congr rfl fun x _ => ?_

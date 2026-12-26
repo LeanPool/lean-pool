@@ -51,7 +51,8 @@ noncomputable def replaceMap (b : Fin N → ℝ) (i : Fin N) : (Fin N → ℝ) �
 /-- The determinant of the vertex-replacement map is `bᵢ` (Cramer's rule on the identity). -/
 lemma replaceMap_det (b : Fin N → ℝ) (i : Fin N) :
     LinearMap.det (replaceMap b i) = b i := by
-  rw [replaceMap, LinearMap.det_toLin', ← Matrix.cramer_apply, Matrix.cramer_one]
+  rw [replaceMap, Matrix.toLin'_apply', Matrix.det_mulVecLin, ← Matrix.cramer_apply,
+    Matrix.cramer_one]
   rfl
 
 /-- **The vertex-replacement map scales Lebesgue measure by `bᵢ`** (`bᵢ ≥ 0`), for every set

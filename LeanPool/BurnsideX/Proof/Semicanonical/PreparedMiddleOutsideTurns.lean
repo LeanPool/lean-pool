@@ -168,7 +168,7 @@ theorem rank_prepared_factor_held_boundary_alternative
       · exact False.elim (hRight ⟨k, Finset.mem_filter.mpr ⟨hk, hright⟩⟩)
   · apply Or.inr ∘ Or.inl
     have hRight : rightLabels.Nonempty := by
-      obtain ⟨k, hk⟩ := Finset.nonempty_iff_ne_empty.mpr hEmpty
+      obtain ⟨k, hk⟩ := Finset.ne_empty_iff_nonempty.mp hEmpty
       rcases hClass k hk with hleft | hright
       · exact False.elim (hLeft ⟨k, Finset.mem_filter.mpr ⟨hk, hleft⟩⟩)
       · exact ⟨k, Finset.mem_filter.mpr ⟨hk, hright⟩⟩

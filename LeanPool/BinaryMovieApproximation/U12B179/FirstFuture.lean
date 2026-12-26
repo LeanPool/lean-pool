@@ -99,7 +99,7 @@ open scoped Classical in
 omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem futureTest_splice {T h L s : ℝ} (ss : s ∈ Ioo 0 T) (room : h + L < T) {x j e : X}
-    (ne : j ≠ x) (f : RegularPath X) (pin : f.1 s = j) (E : Set ℝ) (B : Set (Icc 0 L → X)) :
+    (ne : j ≠ x) (f : RegularPath X) (pin : f.val s = j) (E : Set ℝ) (B : Set (Icc 0 L → X)) :
     spliceMovie T x s f ∈ futureTest T h L x e E B ↔
       (s ∈ E ∩ Ioo 0 h ∧ j = e) ∧ afterRay L s f ∈ B := by
   have dj : atMicro x j = false := by simp [atMicro, ne]
@@ -143,7 +143,7 @@ theorem pinned_time_shift (s : ℝ) (e : X) :
 open scoped Classical in
 omit [DecidableEq X] [IsProbabilityMeasure P] [MeasurableSingletonClass X] in
 theorem pinned_agree (s : ℝ) (e : X) {A B : Set (RegularPath X)} (mA : MeasurableSet A)
-    (mB : MeasurableSet B) (eq : ∀ f, f.1 s = e → (f ∈ A ↔ f ∈ B)) :
+    (mB : MeasurableSet B) (eq : ∀ f, f.val s = e → (f ∈ A ↔ f ∈ B)) :
     pinned C P s e A = pinned C P s e B := by
   rw [pinned, _root_.smul_apply, _root_.smul_apply, Measure.restrict_apply mA,
     Measure.restrict_apply mB]

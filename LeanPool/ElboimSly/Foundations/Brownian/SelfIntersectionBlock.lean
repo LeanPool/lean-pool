@@ -46,7 +46,7 @@ def blockEvent (B : ℝ≥0 → Ω → R5) (a b : ℝ≥0) (I : Finset ℕ) (ρ 
 omit mΩ in
 lemma hitEvent_eq {ω : Ω} (hc : Continuous fun u => B u ω) (a : ℝ≥0) (I : Finset ℕ) (c : ℝ) :
     ω ∈ hitEvent B a I c ↔ ∃ i ∈ I, ∀ n : ℕ, ∃ q : RatLe a,
-      ‖B (i : ℝ≥0) ω - B q.1 ω‖ < c + 1 / ((n : ℝ) + 1) := by
+      ‖B (i : ℝ≥0) ω - B q.val ω‖ < c + 1 / ((n : ℝ) + 1) := by
   simp only [hitEvent, Set.mem_ofPred_eq]
   refine exists_congr fun i => and_congr_right fun _ => ?_
   rw [exists_le_iff_rat hc (B (i : ℝ≥0) ω) a c]
@@ -63,14 +63,14 @@ lemma measurableSet_hitEvent {m : MeasurableSpace Ω} {a b : ℝ≥0} (hab : a �
     (hm : ∀ u ≤ b, Measurable[m] (B u)) (c : ℝ) :
     MeasurableSet[m] (hitEvent B a I c) := by
   have e : hitEvent B a I c = ⋃ i ∈ I, ⋂ n : ℕ, ⋃ q : RatLe a,
-      {ω | ‖B (i : ℝ≥0) ω - B q.1 ω‖ < c + 1 / ((n : ℝ) + 1)} := by
+      {ω | ‖B (i : ℝ≥0) ω - B q.val ω‖ < c + 1 / ((n : ℝ) + 1)} := by
     ext ω
     rw [hitEvent_eq (hc ω)]
     simp only [Set.mem_iUnion, Set.mem_iInter, Set.mem_ofPred_eq, exists_prop]
   rw [e]
   refine Finset.measurableSet_biUnion _ fun i hi => ?_
   refine MeasurableSet.iInter fun n => MeasurableSet.iUnion fun q => ?_
-  exact measurableSet_lt ((hm _ (hI i hi)).sub (hm _ (q.2.2.trans hab))).norm measurable_const
+  exact measurableSet_lt ((hm _ (hI i hi)).sub (hm _ (q.property.2.trans hab))).norm measurable_const
 
 omit mΩ in
 lemma measurableSet_oscBad {m : MeasurableSpace Ω} {a b : ℝ≥0}

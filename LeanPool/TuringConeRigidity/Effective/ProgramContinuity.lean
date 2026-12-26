@@ -39,7 +39,7 @@ theorem value_continuousOn (p : OracleCode) (P : Oracle) (S : Set Oracle)
     dsimp only [join]
     split
     · exact continuous_const
-    · exact (continuous_apply _).comp continuous_subtype_val
+    · exact (continuous_apply _).comp continuous_subtypeVal
   have hf (b : Bool) : IsOpen {A : S | value p P A.val n = b} := by
     have he : {A : S | value p P A.val n = b} =
         (fun A : S => join A.val P) ⁻¹'

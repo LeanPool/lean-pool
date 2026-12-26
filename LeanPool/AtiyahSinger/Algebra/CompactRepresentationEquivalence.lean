@@ -124,10 +124,10 @@ theorem nonempty_equiv_of_character_eq (ρ : ContRepresentation ℂ G E)
         exact add_left_cancel h₄
       have hρK : Continuous (fun p : G × K ↦ ρK p.1 p.2) :=
         (hρ.comp (continuous_fst.prodMk
-          (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+          (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
       have hσD : Continuous (fun p : G × D ↦ σD p.1 p.2) :=
         (hσ.comp (continuous_fst.prodMk
-          (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+          (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
       have hless : Module.finrank ℂ K < d := by
         rw [← hd]
         apply Submodule.finrank_lt

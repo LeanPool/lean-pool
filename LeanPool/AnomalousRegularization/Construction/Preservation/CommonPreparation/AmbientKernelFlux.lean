@@ -98,8 +98,8 @@ theorem edgeCoefficient_contDiff_of_sampled {ι : Type*} {h : ι → Type*}
     (d : admissibleOrders K D v u) (t : ℝ) (ht : t ∈ Set.Icc a b) :
     ContDiff ℝ (K v : ℕ) (edgeCoefficient F ν e E actual K v u d t) := by
   change ContDiff ℝ (K v : ℕ)
-    (fun x => ∑ γ : F.Γ v u, constituentPhysical F ν e E actual v u γ d.1 t x)
-  exact ContDiff.sum fun γ _ => hsamp.1 v u γ d.1 t ht
+    (fun x => ∑ γ : F.Γ v u, constituentPhysical F ν e E actual v u γ d.val t x)
+  exact ContDiff.sum fun γ _ => hsamp.1 v u γ d.val t ht
 
 /-- **`LocalPreparationCoefficientDataStatement` from the sampled envelope.** -/
 theorem localPreparationCoefficientData_of_sampled
@@ -179,7 +179,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
   [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
   {K : ι → ℕ} {D : ℕ} {ν a b : ℝ} {v : ℝ → Vec 2 → Vec 2}
   {A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i)}
 
 omit [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
   (h i)] in

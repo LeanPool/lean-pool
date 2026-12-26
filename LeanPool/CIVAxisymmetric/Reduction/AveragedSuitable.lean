@@ -65,7 +65,7 @@ theorem measurePreserving_rotZ (φ : ℝ) : MeasurePreserving (rotZ φ) volume v
   simp only [abs_one, inv_one, ENNReal.ofReal_one, one_smul] at hmap
   have hfun : (Matrix.toLin' (rotZMatrix φ) : Vec3 → Vec3) = rotZ φ := by
     funext x
-    rw [Matrix.toLin'_apply]
+    rw [Matrix.mulVecLin_apply]
     exact rotZMatrix_mulVec φ x
   rw [hfun] at hmap
   exact ⟨(continuous_rotZ φ).measurable, hmap⟩

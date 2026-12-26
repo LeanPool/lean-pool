@@ -84,7 +84,7 @@ def paperCommutator (u v : Word n) : Word n :=
 generators from Gordon's presentation. -/
 def encodedGenerator (data : TorsionData P) (i : Fin n) : Word 2 :=
   Word.product
-    [Word.pow aWord (data.degree i), rightConjugateWord (i.1 + 1),
+    [Word.pow aWord (data.degree i), rightConjugateWord (i.val + 1),
       Word.inverse (Word.pow alphaWord (data.degree i))]
 
 /-- Substitute the encoded two-generator words for a word in the old

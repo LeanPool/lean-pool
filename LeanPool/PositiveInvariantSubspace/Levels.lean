@@ -546,10 +546,10 @@ theorem cells_spec (n : ℕ) :
     apply Set.disjoint_left.mpr
     intro x hxi hxj
     have hc : (x:ℝ) < cut n := hxi.2.trans_le (hb i).2.2
-    exact hij ((hu x x.2.1 hc).unique hxi hxj)
+    exact hij ((hu x x.property.1 hc).unique hxi hxj)
   · ext x
     simp only [Set.mem_iUnion, Set.mem_preimage, Set.mem_Ico]
-    exact ⟨fun ⟨i, hi⟩ => ⟨x.2.1, hi.2.trans_le (hb i).2.2⟩,
+    exact ⟨fun ⟨i, hi⟩ => ⟨x.property.1, hi.2.trans_le (hb i).2.2⟩,
       fun h => (hu x h.1 h.2).exists⟩
   · intro i
     exact ⟨by simpa only [slot_minus, Sum.elim_inl] using cell_slot n (.inl (i,false)),
@@ -558,19 +558,19 @@ theorem cells_spec (n : ℕ) :
 /-- §3. The increasing supports exhaust the unit interval up to a null set. -/
 theorem cells_full_measure : ∀ᵐ x ∂lebesgue, ∃ n i, x ∈ (cell n i).carrier := by
   filter_upwards [lebesgue.ae_ne (1 : unitInterval)] with x hx
-  have hx' : (x : ℝ) < 1 := lt_of_le_of_ne x.2.2 (fun h => hx (Subtype.ext h))
+  have hx' : (x : ℝ) < 1 := lt_of_le_of_ne x.property.2 (fun h => hx (Subtype.ext h))
   obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (sub_pos.mpr hx') (by norm_num : (2⁻¹ : ℝ) < 1)
   have hpow : (2⁻¹ : ℝ) ^ (k+1) ≤ (2⁻¹ : ℝ)^k := by
     rw [pow_succ]
     nlinarith [pow_nonneg (by norm_num : 0 ≤ (2⁻¹ : ℝ)) k]
   have h : x ∈ ⋃ i, (cell k i).carrier := by
     rw [(cells_spec k).2.2.1]
-    exact ⟨x.2.1, by dsimp [dyadic]; linarith⟩
+    exact ⟨x.property.1, by dsimp [dyadic]; linarith⟩
   exact ⟨k, Set.mem_iUnion.mp h⟩
 
 /-- §3. The normalized complex indicator, given as an actual L² equivalence class. -/
 def Cell.indicator (c : Cell) : H :=
-  indicatorConstLp 2 (measurableSet_Ico.preimage measurable_subtype_coe)
+  indicatorConstLp 2 (measurableSet_Ico.preimage measurable_subtypeVal)
     (measure_ne_top lebesgue c.carrier) (((Real.sqrt c.length)⁻¹ : ℝ) : ℂ)
 
 /-- §3. The coordinate synthesis map into the Lebesgue space and its orthogonal projection. -/
@@ -683,7 +683,7 @@ private theorem adjoint_coordinate (n : ℕ) (f : H) (i : Fin (dim n)) :
   rw [h]
   simpa +instances [Cell.indicator, Cell.carrier, RCLike.inner_apply, mul_comm] using
     (L2.inner_indicatorConstLp_eq_inner_setIntegral ℂ
-      (s := (cell n i).carrier) (measurableSet_Ico.preimage measurable_subtype_coe)
+      (s := (cell n i).carrier) (measurableSet_Ico.preimage measurable_subtypeVal)
       (measure_ne_top lebesgue _) (((Real.sqrt (cell n i).length)⁻¹ : ℝ) : ℂ) f)
 
 /-- §3. Indicator normalization, bisection and consistency of the nested realizations. -/
@@ -814,14 +814,14 @@ theorem levels_dense : Dense (⋃ n, Set.range (realize n)) := by
       ContinuousMap.coeFn_toLp (𝕜 := ℂ) (p := 2) lebesgue f] with x hx hx₁ hF
     change F x = f x at hF
     rw [hF]
-    have hlt : (x : ℝ) < 1 := lt_of_le_of_ne x.2.2 (fun h => hx₁ (Subtype.ext h))
+    have hlt : (x : ℝ) < 1 := lt_of_le_of_ne x.property.2 (fun h => hx₁ (Subtype.ext h))
     apply Metric.tendsto_nhds.mpr
     intro ε hε
     obtain ⟨δ, hδ, hcont⟩ := Metric.continuousAt_iff.mp f.continuous.continuousAt ε hε
     filter_upwards [decay.eventually_lt_const hδ, shifted.eventually_lt_const (sub_pos.mpr hlt)]
       with n hmesh hsupport
     have hmem : x ∈ ⋃ i, (cell n i).carrier := by
-      rw [(cells_spec n).2.2.1]; exact ⟨x.2.1, by linarith⟩
+      rw [(cells_spec n).2.2.1]; exact ⟨x.property.1, by linarith⟩
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hmem
     rw [(hx n).1 i hi]
     apply hcont
@@ -855,7 +855,7 @@ theorem projection_average (n : ℕ) (f : H) :
   constructor
   · intro i
     apply (ae_restrict_iff' (s := (cell n i).carrier)
-      (measurableSet_Ico.preimage measurable_subtype_coe)).2
+      (measurableSet_Ico.preimage measurable_subtypeVal)).2
     filter_upwards [h] with x hx
     intro hi
     change realize n ((realize n).adjoint f) x = _

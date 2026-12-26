@@ -80,7 +80,7 @@ instance orthogonalComplexification_continuousSMul (r : ℕ) :
     ContinuousSMul (Matrix.orthogonalGroup (Fin r) ℝ) (EuclideanSpace ℂ (Fin r)) where
   continuous_smul := by
     have hval : Continuous (fun A : Matrix.orthogonalGroup (Fin r) ℝ ↦
-        (A.val : Matrix (Fin r) (Fin r) ℝ)) := continuous_subtype_val
+        (A.val : Matrix (Fin r) (Fin r) ℝ)) := continuous_subtypeVal
     have hf : Continuous (fun p : Matrix.orthogonalGroup (Fin r) ℝ ×
         EuclideanSpace ℂ (Fin r) ↦ p.1.val) := hval.comp continuous_fst
     have hm : Continuous (fun p : Matrix.orthogonalGroup (Fin r) ℝ ×

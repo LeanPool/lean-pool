@@ -69,10 +69,10 @@ instance instContinuousSMul_projectivization :
     refine (PiLp.continuous_toLp _ _).comp ?_
     refine Continuous.matrix_mulVec ?_ ?_
     · -- Continuous (fun Uv => Uv.1.val) — subtype_val ∘ fst
-      exact continuous_subtype_val.comp continuous_fst
+      exact continuous_subtypeVal.comp continuous_fst
     · -- Continuous (fun Uv => Uv.2.val.ofLp) — ofLp ∘ subtype_val ∘ snd
       exact (PiLp.continuous_ofLp _ _).comp
-              (continuous_subtype_val.comp continuous_snd)
+              (continuous_subtypeVal.comp continuous_snd)
 
 /-! ## Right-invariance of `unitaryHaarProb`
 

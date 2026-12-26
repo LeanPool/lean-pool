@@ -43,7 +43,7 @@ theorem continuousSMul_invariantOpen [ContinuousSMul G M] (U : Opens M)
     letI := invariantOpenMulAction U hU
     ContinuousSMul G U := by
   let := invariantOpenMulAction U hU
-  exact ⟨(continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
+  exact ⟨(continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
 
 variable {VG HG : Type*} [NormedAddCommGroup VG] [NormedSpace ℝ VG]
   [TopologicalSpace HG] (IG : ModelWithCorners ℝ VG HG) [ChartedSpace HG G]
@@ -60,6 +60,6 @@ theorem contMDiffSMul_invariantOpen
   apply (ContMDiff.subtypeVal_comp_iff U (fun p : G × U ↦ p.1 • p.2)).mp
   change ContMDiff (IG.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
     𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (fun p : G × U ↦ p.1 • p.2.val)
-  exact contMDiff_fst.smul ((contMDiff_subtype_val (U := U)).comp contMDiff_snd)
+  exact contMDiff_fst.smul ((contMDiff_subtypeVal (U := U)).comp contMDiff_snd)
 
 end AtiyahSinger

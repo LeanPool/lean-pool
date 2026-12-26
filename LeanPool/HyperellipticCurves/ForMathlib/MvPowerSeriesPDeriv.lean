@@ -231,9 +231,9 @@ theorem pderiv_comm (s t : σ) (h : MvPowerSeries σ R) :
   rcases eq_or_ne s t with rfl | hst
   · ring
   · have h1 : (d + Finsupp.single s 1 : σ →₀ ℕ) t = d t := by
-      rw [Finsupp.add_apply, Finsupp.single_eq_of_ne (Ne.symm hst), add_zero]
+      rw [add_apply, Finsupp.single_eq_of_ne (Ne.symm hst), add_zero]
     have h2 : (d + Finsupp.single t 1 : σ →₀ ℕ) s = d s := by
-      rw [Finsupp.add_apply, Finsupp.single_eq_of_ne hst, add_zero]
+      rw [add_apply, Finsupp.single_eq_of_ne hst, add_zero]
     rw [h1, h2]
     ring
 

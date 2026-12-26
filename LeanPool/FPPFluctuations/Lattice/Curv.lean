@@ -29,7 +29,7 @@ open scoped Topology
 
 /-- Homogeneity in the slope chart: `μ(n, y) = n g(y/n)`. -/
 theorem norm_point_vtx_eq_mul_slopeCost (μ : PtNorm 1) (n : ℕ) (hn : 1 ≤ n) (y : ℤ) :
-    μ.1 (point (vtx n y)) = n * slopeCost μ ((y : ℝ) / n) := by
+    μ.val (point (vtx n y)) = n * slopeCost μ ((y : ℝ) / n) := by
   have hn' : 0 < (n : ℝ) := Nat.cast_pos.mpr (Nat.succ_le_iff.mp hn)
   have hpoint : point (vtx n y) = (n : ℝ) • pt2 1 ((y : ℝ) / n) := by
     apply WithLp.ofLp_injective
@@ -79,9 +79,9 @@ private theorem slopeCost_convexOn_univ (μ : PtNorm 1) :
       simpa only [mul_one] using hab.symm
     · apply WithLp.ofLp_injective
       rfl
-  change μ.1 (pt2 1 (a • x + b • y)) ≤ a • μ.1 (pt2 1 x) + b • μ.1 (pt2 1 y)
+  change μ.val (pt2 1 (a • x + b • y)) ≤ a • μ.val (pt2 1 x) + b • μ.val (pt2 1 y)
   rw [hchart]
-  exact μ.1.convexOn.2 (mem_univ _) (mem_univ _) ha hb hab
+  exact μ.val.convexOn.2 (mem_univ _) (mem_univ _) ha hb hab
 
 /-- Use the right derivative as a supporting slope. On the left, the left derivative
 is already an upper bound for the secant slopes. -/

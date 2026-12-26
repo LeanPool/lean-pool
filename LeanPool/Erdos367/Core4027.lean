@@ -87,7 +87,7 @@ theorem pow_dvd_rFullPart (M d : ℕ) (hM : 0 < M) (hd : d ^ 3 ∣ M) :
   have hq := Finsupp.le_def.mp hd q
   rw [rFullPart_factorization]
   rw [Nat.factorization_pow] at hq ⊢
-  simp only [Finsupp.smul_apply, smul_eq_mul] at hq ⊢
+  simp only [smul_apply, smul_eq_mul] at hq ⊢
   split_ifs with h <;> omega
 
 /-! ## The key algebraic identity -/
@@ -230,7 +230,7 @@ theorem t_big : 1676 ≤ t := by
     le_add_of_nonneg_of_le (Nat.zero_le _) (by
       exact le_trans (by decide)
         (Nat.mul_le_mul_left _
-          (pow_le_pow_left' (show s ≥ 5 by
+          (pow_le_pow_left (show s ≥ 5 by
             contrapose! hs6
             interval_cases s <;> trivial) 3)))
 

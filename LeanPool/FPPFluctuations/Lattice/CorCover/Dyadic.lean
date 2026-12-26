@@ -40,7 +40,7 @@ noncomputable def corScalarMidpoint (f : ℝ → ℝ) (a s : ℝ) : ℝ :=
 
 /-- The normalized largest scalar deviation from a chord. -/
 noncomputable def corScalarError (f : ℝ → ℝ) (a s : ℝ) : ℝ :=
-  ⨆ t : Set.Icc (0 : ℝ) 1, |f (a + t.1 * s) - corScalarChord f a s t.1| / s
+  ⨆ t : Set.Icc (0 : ℝ) 1, |f (a + t.val * s) - corScalarChord f a s t.val| / s
 
 /-- Mean of the first `2^j` values of the function. -/
 noncomputable def corDyadicAverage (j : ℕ) (f : ℕ → ℝ) : ℝ :=

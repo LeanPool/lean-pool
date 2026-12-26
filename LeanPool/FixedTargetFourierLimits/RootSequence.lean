@@ -32,7 +32,7 @@ theorem rootZ_norm (n : ℕ) : ‖rootZ n‖ = 1 := by
 
 theorem rootZ_order (n : ℕ) : rootZ n ^ (n + 3) = 1 := by
   unfold rootZ
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   have hden : ((n : ℝ) + 3) ≠ 0 := by positivity
   have hdenC : ((n : ℂ) + 3) ≠ 0 := by exact_mod_cast hden
   have harg :

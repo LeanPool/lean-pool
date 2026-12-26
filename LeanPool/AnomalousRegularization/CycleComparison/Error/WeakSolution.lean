@@ -78,7 +78,7 @@ theorem schurMatrix_rankScaledMass_le {ι : Type*} {h : ι → Type*}
     (ν ρ : ℝ) (hν : 0 < ν) (hρ : 0 < ρ) (π : ι → ℝ) (hπ : ∀ v, 0 < π v)
     (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (_hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (r : ι → ℕ) (hr : ∀ v u, ¬ r u < r v → ∀ d, A v u d = 0) (L : ℝ) (hL : 1 ≤ L)
@@ -112,7 +112,7 @@ theorem schurCondition_rankScaledMass {ι : Type*} [Fintype ι] {h : ι → Type
     (ν ρ : ℝ) (hν : 0 < ν) (hρ : 0 < ρ) (π : ι → ℝ) (hπ : ∀ v, 0 < π v)
     (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (r : ι → ℕ) (hr : ∀ v u, ¬ r u < r v → ∀ d, A v u d = 0) (L : ℝ) (hL : 1 ≤ L)
@@ -301,37 +301,37 @@ theorem sampled_edgeCoefficient_schur {ι : Type*} {h : ι → Type*}
   have hedge : ∀ d : admissibleOrders K D v u,
       coefficientSeminorm ρ (K v) t₀ t₁ (edgeCoefficient F ν e E actual K v u d) ≤
         ∑ γ : F.Γ v u,
-          coefficientSeminorm ρ (K v) t₀ t₁ (constituentPhysical F ν e E actual v u γ d.1) :=
+          coefficientSeminorm ρ (K v) t₀ t₁ (constituentPhysical F ν e E actual v u γ d.val) :=
     fun d => coefficientSeminorm_finset_sum_le Finset.univ ρ hρ.le (K v) t₀ t₁
-      (fun γ => constituentPhysical F ν e E actual v u γ d.1)
-      (fun γ _ s hs => hfwd.1 v u γ d.1 s hs)
+      (fun γ => constituentPhysical F ν e E actual v u γ d.val)
+      (fun γ _ s hs => hfwd.1 v u γ d.val s hs)
   refine ⟨fun d => ?_, ?_⟩
-  · have hd1 : d.1 ∈ Finset.Icc 2 D := (Finset.mem_filter.1 d.2).1
-    exact ne_top_of_le_ne_top (ENNReal.sum_ne_top.2 fun γ _ => hfin_c γ d.1 hd1) (hedge d)
+  · have hd1 : d.val ∈ Finset.Icc 2 D := (Finset.mem_filter.1 d.property).1
+    exact ne_top_of_le_ne_top (ENNReal.sum_ne_top.2 fun γ _ => hfin_c γ d.val hd1) (hedge d)
   -- the real budget
   have hterm : ∀ d : admissibleOrders K D v u,
       (coefficientSeminorm ρ (K v) t₀ t₁ (edgeCoefficient F ν e E actual K v u d)).toReal /
-          (ν * ρ ^ (d.1 - 2)) * (((K v + d.1 - 2).factorial : ℝ) / ((K v).factorial : ℝ)) ≤
-        sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u d.1 := by
+          (ν * ρ ^ (d.val - 2)) * (((K v + d.val - 2).factorial : ℝ) / ((K v).factorial : ℝ)) ≤
+        sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u d.val := by
     intro d
-    have hd1 : d.1 ∈ Finset.Icc 2 D := (Finset.mem_filter.1 d.2).1
+    have hd1 : d.val ∈ Finset.Icc 2 D := (Finset.mem_filter.1 d.property).1
     have hfinS : ∑ γ : F.Γ v u, coefficientSeminorm ρ (K v) t₀ t₁
-        (constituentPhysical F ν e E actual v u γ d.1) ≠ ⊤ :=
-      ENNReal.sum_ne_top.2 fun γ _ => hfin_c γ d.1 hd1
+        (constituentPhysical F ν e E actual v u γ d.val) ≠ ⊤ :=
+      ENNReal.sum_ne_top.2 fun γ _ => hfin_c γ d.val hd1
     have hreal : (coefficientSeminorm ρ (K v) t₀ t₁
           (edgeCoefficient F ν e E actual K v u d)).toReal ≤
         ∑ γ : F.Γ v u, (coefficientSeminorm ρ (K v) t₀ t₁
-          (constituentPhysical F ν e E actual v u γ d.1)).toReal :=
+          (constituentPhysical F ν e E actual v u γ d.val)).toReal :=
       (ENNReal.toReal_mono hfinS (hedge d)).trans_eq
-        (ENNReal.toReal_sum fun γ _ => hfin_c γ d.1 hd1)
+        (ENNReal.toReal_sum fun γ _ => hfin_c γ d.val hd1)
     unfold sampledOrderTerm
-    exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hreal (hden d.1).le)
-      (hfact d.1).le
+    exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hreal (hden d.val).le)
+      (hfact d.val).le
   have hG : ∀ n : ℕ, 0 ≤ sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u n := fun n => by
     unfold sampledOrderTerm
     exact mul_nonneg (div_nonneg (Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg)
       (hden n).le) (hfact n).le
-  have hsub : ∑ d : admissibleOrders K D v u, sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u d.1 ≤
+  have hsub : ∑ d : admissibleOrders K D v u, sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u d.val ≤
       ∑ n ∈ Finset.Icc 2 D, sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u n :=
     (Finset.sum_coe_sort (s := admissibleOrders K D v u)
       (f := fun n => sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u n)).trans_le
@@ -359,10 +359,10 @@ theorem sampled_edgeCoefficient_schur {ι : Type*} {h : ι → Type*}
   calc schurMatrix ν ρ π K D t₀ t₁ (edgeCoefficient F ν e E actual K) v u
       = Real.sqrt (π u / π v) * ∑ d : admissibleOrders K D v u,
           (coefficientSeminorm ρ (K v) t₀ t₁ (edgeCoefficient F ν e E actual K v u d)).toReal /
-            (ν * ρ ^ (d.1 - 2)) *
-            (((K v + d.1 - 2).factorial : ℝ) / ((K v).factorial : ℝ)) := rfl
+            (ν * ρ ^ (d.val - 2)) *
+            (((K v + d.val - 2).factorial : ℝ) / ((K v).factorial : ℝ)) := rfl
     _ ≤ Real.sqrt (π u / π v) * ∑ d : admissibleOrders K D v u,
-          sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u d.1 :=
+          sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u d.val :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun d _ => hterm d) (Real.sqrt_nonneg _)
     _ ≤ Real.sqrt (π u / π v) *
           ∑ n ∈ Finset.Icc 2 D, sampledOrderTerm F ν e E actual K ρ t₀ t₁ v u n :=
@@ -415,7 +415,7 @@ theorem weighted_dimFlux_window_measurable (F : ChartedFamily ι h D P Ctx)
     change Measurable (fun t : Set.Icc tA tZ => F.weight p t •
       ((ν * e ^ (d - 2)) • F.flux p c v u γ d I t (E⁻¹ • yz.1) yz.2))
     exact hw.smul
-      (((hmeas p c v u γ d I (E⁻¹ • yz.1) yz.2).comp measurable_subtype_coe).const_smul
+      (((hmeas p c v u γ d I (E⁻¹ • yz.1) yz.2).comp measurable_subtypeVal).const_smul
         (ν * e ^ (d - 2)))
   exact (measurable_uncurry_of_continuous_of_measurable hc hm).comp measurable_swap
 
@@ -457,7 +457,7 @@ theorem weighted_piece_array_window_measurable (α q : ℝ) (Λ m : ℕ) (φ : �
       (ocChartInv α q Λ m φ hφ l z.1 z.2) (e⁻¹ • ocChartInv α q Λ m φ hφ l z.1 z.2)
   have hy : Continuous (fun z : Set.Icc tA tZ × Vec 2 => ocChartInv α q Λ m φ hφ l z.1 z.2) :=
     (Charts.contDiff_ocChartInv_joint hφ α q Λ m l).continuous.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
   have hB : ∀ d I i, Measurable (fun z => B d I z i) := by
     intro d I i
     exact (measurable_pi_apply i).comp
@@ -511,7 +511,7 @@ theorem physicalCoefficient_window_measurable (α q : ℝ) (Λ m : ℕ) (φ : �
       rw [he]
       exact measurable_const
     · have hw : Measurable (fun t : Set.Icc tA tZ => F.weight p t) :=
-        hcont.measurable.comp measurable_subtype_coe
+        hcont.measurable.comp measurable_subtypeVal
       have hm := CycleJointProofs.nativeArrayAssembly_measurable (d - 1)
         (F.identity v u γ).map (fun z k A => F.weight p z.1 * b p z k A)
         (fun k A => weighted_piece_array_window_measurable α q Λ m φ hφ F ν e E tA tZ n hs
@@ -600,7 +600,7 @@ theorem actual_drift_fields (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
       AVRegularity.Applications.streamVel_norm_le α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ Λ h128 Φ hΦ
         m t x⟩,
     hadm.vel_continuous.measurable.comp
-      ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd),
+      ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd),
     fun t _ => hvs t, fun t _ x => ?_,
     fun t _ => AVRegularity.Velocity.streamSeq_velocity_spatial_periodic hζ h128 hΦ m t⟩
   have h := AVRegularity.Applications.streamVel_classical_div hsl t x
@@ -676,9 +676,9 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 /-- The coupling flux of a difference of jets is the difference of the coupling fluxes. -/
 theorem flux_sum_sub_of_jets {D : ℕ} {K : ι → ℕ} (i : ι)
     (A : ∀ (i' : ι) (d : admissibleOrders K D i i'),
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
-    (J J₁ J₂ : ∀ (i' : ι) (d : admissibleOrders K D i i'), DerivativeWord2 (d.1 - 1) → h i')
+    (J J₁ J₂ : ∀ (i' : ι) (d : admissibleOrders K D i i'), DerivativeWord2 (d.val - 1) → h i')
     (hJ : ∀ i' d word, J i' d word = J₁ i' d word - J₂ i' d word) :
     ∑ i' : ι, ∑ d : admissibleOrders K D i i', A i' d (WithLp.toLp 2 (J i' d)) =
       (∑ i' : ι, ∑ d : admissibleOrders K D i i', A i' d (WithLp.toLp 2 (J₁ i' d))) -
@@ -699,7 +699,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
   [∀ i, CompleteSpace (h i)]
   {ν : ℝ} {v : ℝ → Vec 2 → Vec 2} {D : ℕ} {K : ι → ℕ}
   {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h i))}
 
 omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) →

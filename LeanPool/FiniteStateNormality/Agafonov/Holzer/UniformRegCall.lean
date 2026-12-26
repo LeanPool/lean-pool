@@ -152,7 +152,7 @@ theorem rCopyArgs_run {C : ℕ} (tgt srcs : Fin r → Fin M)
     (fun t s' => (∀ i : Fin r, i.val < t → s' (tgt i) = s (srcs i)) ∧
       ∀ j, (∀ i, tgt i ≠ j) → s' j = s j) r _ step s
     ⟨fun i hi => absurd hi (Nat.not_lt_zero _), fun _ _ => rfl⟩
-  exact ⟨s', h, fun i => hinv.1 i i.2, hinv.2⟩
+  exact ⟨s', h, fun i => hinv.1 i i.isLt, hinv.2⟩
 
 /-- The command calling a register program on source registers. -/
 def RProg.call {g : (Fin r → ℕ) → ℕ} (P : RProg r g) (ρ : Fin P.m → Fin M)

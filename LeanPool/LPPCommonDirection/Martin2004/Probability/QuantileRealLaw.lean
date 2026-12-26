@@ -29,12 +29,12 @@ retaining the specified endpoint values. -/
 theorem map_source_quantile_real (μ : Measure ℝ) [IsProbabilityMeasure μ] :
     (volume.restrict (Ioo (0 : ℝ) 1)).map
       (fun y : ℝ => sInf {r : ℝ | y ≤ μ.real (Iic r)}) = μ := by
-  rw [← map_comap_subtype_coe measurableSet_Ioo]
+  rw [← map_comap_subtypeVal measurableSet_Ioo]
   rw [(show AEMeasurable (fun y : ℝ => sInf {r : ℝ | y ≤ μ.real (Iic r)})
     ((Measure.comap (Subtype.val : Ioo (0 : ℝ) 1 → ℝ) volume).map Subtype.val) by
-      rw [map_comap_subtype_coe measurableSet_Ioo]
+      rw [map_comap_subtypeVal measurableSet_Ioo]
       exact aemeasurable_source_quantile_real μ).map_map_of_aemeasurable
-        measurable_subtype_coe.aemeasurable]
+        measurable_subtypeVal.aemeasurable]
   exact map_source_quantile μ
 
 /-- Coordinatewise literal quantiles carry finite uniform products to product mu.

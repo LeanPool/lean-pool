@@ -79,11 +79,11 @@ theorem wbound_iff {D : Set (Fin m → ℂ)} {r s : ℝ} {u : (Fin n → ℂ) ×
     WBound D r s u M ↔ HasFiniteWNorm D r s u ∧ wnorm D r s u ≤ M := by
   constructor
   · intro h
-    exact ⟨⟨M, h⟩, Real.iSup_le (fun I => (h I.1 I.2).2) hM⟩
+    exact ⟨⟨M, h⟩, Real.iSup_le (fun I => (h I.val I.property).2) hM⟩
   · rintro ⟨⟨M₀, h₀⟩, hle⟩ I hI
     refine ⟨(h₀ I hI).1, ?_⟩
     have hbdd : BddAbove (Set.range fun J : polyNbhd D r => wsum u s J) :=
-      ⟨M₀, by rintro _ ⟨J, rfl⟩; exact (h₀ J.1 J.2).2⟩
+      ⟨M₀, by rintro _ ⟨J, rfl⟩; exact (h₀ J.val J.property).2⟩
     exact (le_ciSup hbdd ⟨I, hI⟩).trans hle
 
 theorem modeWeight_mono {s s' : ℝ} (hs : s' ≤ s) (k : Fin n → ℤ) :

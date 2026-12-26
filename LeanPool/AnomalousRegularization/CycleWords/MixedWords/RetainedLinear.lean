@@ -170,8 +170,8 @@ theorem tendsto_ampFun {r : ℝ} {A B : ℕ → Vec 2 → E} {A₀ B₀ : Vec 2 
         (eLpNorm (B k - B₀) 1 (volume.restrict {θ : Vec 2 | vecDot θ θ ≤ r ^ 2})).toReal := by
       rw [eLpNorm_one_eq_lintegral_eNorm, integral_norm_eq_lintegral_eNorm]
       all_goals exact hiB.1
-    rw [i1, i2, ← ENNReal.toReal_add (ne_of_lt (memLp_one_iff_integrable.2 hiA))
-      (ne_of_lt (memLp_one_iff_integrable.2 hiB))]
+    rw [i1, i2, ← ENNReal.toReal_add (memLp_one_iff_integrable.2 hiA).eLpNorm_ne_top
+      (memLp_one_iff_integrable.2 hiB).eLpNorm_ne_top]
     refine ENNReal.toReal_mono (hbfin k) ?_
     simp only [hb, add_mul]
     exact add_le_add e1 e2
@@ -635,7 +635,8 @@ theorem momentNorm_lt_top_of_compact (π : ι → ℝ) (n : ℕ) (s : ℝ) {φ :
       (hφ x).1.continuous
   have hs : HasCompactSupport fun z : Vec 2 => ((s * z 0) ^ β.1 * (s * z 1) ^ β.2) • φ x z :=
     (hφ x).2.smul_left
-  exact ENNReal.pow_lt_top (hc.memLp_of_hasCompactSupport hs)
+  exact ENNReal.pow_lt_top
+    ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).1 (hc.memLp_of_hasCompactSupport hs))
 
 end Submodules
 end

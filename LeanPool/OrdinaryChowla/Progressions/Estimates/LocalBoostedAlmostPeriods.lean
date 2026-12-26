@@ -216,7 +216,7 @@ theorem convolution_moment_to_pointwise (M L : Finset (ZMod N)) {delta z : ℝ}
   let m := convolutionMomentOrder M L
   have hm : 0 < m := convolutionMomentOrder_pos M L
   have hexp : Real.exp (2 * (m : ℝ)) = Real.exp 1 ^ (2 * m) := by
-    simpa only [Nat.cast_mul, Nat.cast_ofNat, mul_one] using Real.exp_nat_mul 1 (2 * m)
+    simpa only [Nat.cast_mul, Nat.cast_ofNat, mul_one] using Real.exp_natCast_mul 1 (2 * m)
   apply le_of_pow_le_pow_left₀ (show 2 * m ≠ 0 by omega) hdelta.le
   calc
     _ ≤ (delta / Real.exp 1) ^ (2 * m) * ((M.card : ℝ) / L.card) := hz

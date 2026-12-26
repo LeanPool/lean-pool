@@ -505,7 +505,7 @@ theorem exists_weak_limit_of_bounded {x : ℕ → EucL2 d} {M : ℝ} (hx : ∀ m
   · rw [(InnerProductSpace.toDual ℝ (EucL2 d)).symm.norm_map]
     simpa only [Set.mem_preimage, Metric.mem_closedBall, dist_zero_right] using hLmem
   · intro y
-    have heval := (tendsto_iff_forall_eval_tendsto_topDualPairing.mp hLtend) y
+    have heval := (WeakDual.tendsto_iff_forall_eval_tendsto.mp hLtend) y
     have hL1 : ∀ m, topDualPairing ℝ (EucL2 d) (F (σ m)) y = ⟪x (σ m), y⟫ := by
       intro m
       change (F (σ m)) y = ⟪x (σ m), y⟫

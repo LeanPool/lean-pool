@@ -34,7 +34,7 @@ private theorem crowd_geometric_bound {u : ℝ} (hu : 0 < u) (n : ℕ) :
   have hs : Summable (fun j : ℕ => r ^ j) := summable_geometric_of_lt_one hpos.le hr
   have he : ∀ i : Fin n, Real.exp (-u * ((i : ℕ) + 1)) = r ^ ((i : ℕ) + 1) := by
     intro i
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     push_cast
     ring_nf
   simp_rw [he, pow_succ']
@@ -78,7 +78,7 @@ private theorem crowd_log_partition :
     have hpos : 0 < (j : ℝ) + 1 := by positivity
     have he (i : Fin n) : x i ^ (j + 1) =
         Real.exp (-(u * ((j : ℝ) + 1)) * ((i : ℕ) + 1)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring
@@ -227,7 +227,7 @@ theorem crowd_weighted_columns :
             simp only [hweight]
             rw [Real.exp_neg, Real.exp_log (sub_pos.mpr hr), ← tsum_geometric_of_lt_one hr' hr]
             have H (v : Fin (k + 1)) : Real.exp (-u * ((i : ℕ) + 1) * (v : ℕ)) = r ^ (v : ℕ) := by
-              rw [← Real.exp_nat_mul]
+              rw [← Real.exp_natCast_mul]
               exact congrArg Real.exp (mul_comm _ _)
             simp_rw [H]
             rw [Fin.sum_univ_eq_sum_range]

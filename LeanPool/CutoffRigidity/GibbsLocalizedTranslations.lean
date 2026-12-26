@@ -84,7 +84,7 @@ theorem cutoff_gradient_density_bound
     Real.exp (V x) * ‖gradient (fun y => χ y * f y) x‖ ^ 2 ≤
       2 * A ^ 2 * ‖gradient f x‖ ^ 2 + 2 * B ^ 2 * f x ^ 2 := by
   have he : Real.exp (V x / 2) ^ 2 = Real.exp (V x) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   have hg : Real.exp (V x / 2) • gradient (fun y => χ y * f y) x =

@@ -107,8 +107,8 @@ theorem kp_family_canonical {K V X : Type*} [DivisionRing K] [AddCommGroup V] [M
   have hr' : ∀ x y, AlmostInvariant.d (A x) (A y) ≤ r := fun x y =>
     (KPFull.PartB.d_le_iff_rank _ _ r).mpr (hr x y)
   obtain ⟨W, hW, hb, s, wt, t, τ, hw0, hw1, -, ht, htτ, h1⟩ :=
-    KPFamilies.kp_family_export (permGroup A).subtype A (fun g x => (mem_permGroup.mp g.2).1 x)
-        r hr'
+    KPFamilies.kp_family_export (permGroup A).subtype A
+      (fun g x => (mem_permGroup.mp g.property).1 x) r hr'
   exact KPFull.PartB.kp_family_canonical_of_W A r hr W
     (fun φ hφ1 hφ2 => hW ⟨φ, mem_permGroup.mpr ⟨hφ1, hφ2⟩⟩) hb s wt t τ hw0 hw1 ht htτ h1
 

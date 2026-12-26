@@ -41,7 +41,7 @@ theorem coupled_energy_torus (t₀ t₁ : ℝ) (ht : t₀ ≤ t₁) (ρ : ℝ) (
     [∀ i, CompleteSpace (h i)]
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι → ℕ) (hK : ∀ i, K i ≤ Kmax)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hA_meas : ∀ i i' d, Measurable fun p : Set.Icc t₀ t₁ × Vec 2 => A i i' d p.1 p.2)
     (hA_smooth : ∀ i i' d, ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (K i : ℕ) (A i i' d t))

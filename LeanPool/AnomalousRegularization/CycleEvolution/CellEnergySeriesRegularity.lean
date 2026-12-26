@@ -475,7 +475,9 @@ theorem cellSolutionSeries_rhs_L1 {J : Type*}
   have hf := cellUlSeries_interval_eLpNorm_tsum_lt_top F hFm hFs a b
   have hflux (k : Fin 2) : (∑' j, eLpNorm (fun p : ℝ × Vec 2 => F j p.1 p.2 k) 2 μ) < ⊤ := by
     apply (tsum_le_tsum (fun j => ?_)).trans_lt hf
-    have hm : MemLp (Function.uncurry (F j)) 2 μ := (le_tsum _ j).trans_lt hf
+    have hm : MemLp (Function.uncurry (F j)) 2 μ :=
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+        ((le_tsum _ j).trans_lt hf)
     have hp := (PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin 2 => ℂ) k).comp_memLp' hm
     apply eLpNorm_mono_ae hp.aestronglyMeasurable
     exact Filter.Eventually.of_forall (fun p => PiLp.norm_apply_le (F j p.1 p.2) k)
@@ -543,7 +545,8 @@ theorem cellMeanMultiplier_ul_bound
         exact cellValue_cellL2Norm_le_energy D t)
   have hf (t : ℝ) : MemLp (fun x => b t x * cellValue D t x) 2
       (volume.restrict AVenhance.unitCube) :=
-    (hp t).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hD.2.2)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((hp t).trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hD.2.2))
   have hmean (t : ℝ) : ‖cellMean (fun y => b t y * cellValue D t y)‖ₑ ≤
       ENNReal.ofReal B * cellEnergyNorm univ D :=
     (cellMean_enorm_le_cellL2Norm _ (hf t)).trans (hp t)

@@ -699,7 +699,7 @@ theorem raw_peak_inverse_square (C : StationaryRates X) (b : X → Bool) (P : Me
       exact lH l h F
     have close := window_tv (base C) δ d.le P₀ H₀ l₀ rawH b₀ (-L) W W0
     rw [base_observed_eq C P₀ P eq b (-L) W,
-      Measure.map_map (readWindow_meas ..) measurable_subtype_coe] at close
+      Measure.map_map (readWindow_meas ..) measurable_subtypeVal] at close
     have tv' := eventTV_extend I B (H.map (readWindow b₀ (-L) W ∘ Subtype.val)) tv close
     rw [← ENNReal.ofReal_add he.le (mul_nonneg d.le W0)] at tv'
     have e0 : 0 < ε + δ * W := by linarith [mul_nonneg d.le W0]

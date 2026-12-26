@@ -259,7 +259,7 @@ theorem norm_trotter_sub_le (A B : 𝔸) (n : ℕ) (hn : 1 ≤ n) :
           have : ‖A + B‖ ≤ s := norm_add_le _ _
           exact mul_le_mul_of_nonneg_left this hninv
   have hCn : C ^ n ≤ Real.exp s := by
-    rw [hC, ← Real.exp_nat_mul]
+    rw [hC, ← Real.exp_natCast_mul]
     refine Real.exp_le_exp.mpr ?_
     rw [show (n : ℝ) * ((n : ℝ)⁻¹ * s) = ((n : ℝ) * (n : ℝ)⁻¹) * s from by
       ring, mul_inv_cancel₀ (ne_of_gt hnpos), one_mul]

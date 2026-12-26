@@ -82,7 +82,7 @@ private theorem apply_eq_pow_of_pow_eq_one_of_not_dvd
       rw [← h2]
       exact pow_mem h (n - 1)
   have hu : σ ζ ∈ A :=
-    ((⟨σ, hσ.mem_decompositionSubgroup⟩ : A.decompositionSubgroup ℚ) • (⟨ζ, hζA⟩ : A)).2
+    ((⟨σ, hσ.mem_decompositionSubgroup⟩ : A.decompositionSubgroup ℚ) • (⟨ζ, hζA⟩ : A)).property
   have hw : ζ ^ q ∈ A := pow_mem hζA q
   have hap : (⟨σ ζ, hu⟩ : A) ^ n = 1 := by
     have h1 : (σ ζ) ^ n = 1 := by rw [← map_pow, hζ, map_one]

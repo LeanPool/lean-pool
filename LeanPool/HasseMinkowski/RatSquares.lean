@@ -59,7 +59,7 @@ lemma isSquare_nat_iff_even_factorization {n : ℕ} :
         Nat.factorization_eq_one_of_squarefree ha hp hpd
       have hfac : n.factorization p = 2 * b.factorization p + 1 := by
         rw [← hab, Nat.factorization_mul (pow_ne_zero 2 hb0) ha0, Nat.factorization_pow]
-        simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+        simp only [add_apply, smul_apply, smul_eq_mul]
         rw [hfac1]
       obtain ⟨c, hc⟩ := h p hp
       rw [hfac] at hc

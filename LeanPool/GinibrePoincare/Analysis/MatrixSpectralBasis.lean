@@ -66,7 +66,7 @@ theorem matrixSimpleSpectrum_exists_eigenbasis (n : ℕ) (G : Matrix (Fin n) (Fi
   have hinj : Function.Injective eig := Subtype.val_injective.comp e.injective
   have heigen (i : Fin n) : Module.End.HasEigenvalue G.toLin' (eig i) := by
     apply Module.End.hasEigenvalue_iff_mem_spectrum.mpr
-    rw [Matrix.spectrum_toLin', Matrix.mem_spectrum_iff_isRoot_charpoly]
+    rw [Matrix.spectrum_mulVecLin, Matrix.mem_spectrum_iff_isRoot_charpoly]
     exact (Polynomial.mem_roots G.charpoly_monic.ne_zero).mp
       (Multiset.mem_toFinset.mp (e i).property)
   choose r hr using fun i => (heigen i).exists_hasEigenvector
@@ -76,7 +76,7 @@ theorem matrixSimpleSpectrum_exists_eigenbasis (n : ℕ) (G : Matrix (Fin n) (Fi
   refine ⟨eig, b, hinj, fun i => ?_⟩
   have hb : ⇑b = r := coe_basisOfLinearIndependentOfCardEqFinrank' r hli _
   rw [congr_fun hb i]
-  simpa only [Matrix.toLin'_apply] using (hr i).apply_eq_smul
+  simpa only [Matrix.mulVecLin_apply] using (hr i).apply_eq_smul
 
 theorem matrixGaussian_exists_eigenbasis_ae (n : ℕ) :
     ∀ᵐ G ∂matrixGaussianMeasure n,
@@ -112,14 +112,14 @@ theorem matrixBasisLeftVector_left_eigenvector {n : ℕ}
   have hc : (b.coord j).comp G.toLin' = eig j • b.coord j := by
     apply b.ext
     intro k
-    simp only [LinearMap.comp_apply, Matrix.toLin'_apply, hG, map_smul,
+    simp only [LinearMap.comp_apply, Matrix.mulVecLin_apply, hG, map_smul,
       LinearMap.smul_apply, smul_eq_mul]
     by_cases h : j = k
     · subst k; simp [Module.Basis.coord_apply]
     · simp [Module.Basis.coord_apply, h]
   ext k
   have he := congrArg (fun f : (Fin n → ℂ) →ₗ[ℂ] ℂ => f (Pi.single k 1)) hc
-  simp only [LinearMap.comp_apply, Matrix.toLin'_apply, LinearMap.smul_apply,
+  simp only [LinearMap.comp_apply, Matrix.mulVecLin_apply, LinearMap.smul_apply,
     smul_eq_mul, ← matrixBasisLeftVector_dot] at he
   simpa [Matrix.dotProduct_mulVec, Matrix.vecMul, dotProduct, Pi.single_apply] using he
 

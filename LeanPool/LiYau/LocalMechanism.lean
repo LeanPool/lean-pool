@@ -66,7 +66,7 @@ lemma ae_ball_cover (μ : Measure X) {x0 : X} {ρ ε : ℝ} (hε : 0 < ε) {P : 
     (fun z : ball x0 ρ => ball (z : X) ε) (fun z => isOpen_ball)
   have : Countable T := hT.to_subtype
   have hall : ∀ᵐ y ∂μ, ∀ z : T, y ∈ ball ((z : ball x0 ρ) : X) ε → P y :=
-    ae_all_iff.mpr fun z => (ae_restrict_iff' measurableSet_ball).mp (h z z.1.2)
+    ae_all_iff.mpr fun z => (ae_restrict_iff' measurableSet_ball).mp (h z z.val.property)
   rw [ae_restrict_iff' measurableSet_ball]
   filter_upwards [hall] with y hy hyB
   have : y ∈ ⋃ i ∈ T, ball (i : X) ε := by

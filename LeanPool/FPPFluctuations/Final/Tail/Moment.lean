@@ -174,7 +174,7 @@ theorem measure_gt_le_of_moment_steps : ∀ θ C₀ C₂ K L₀ : ℝ, 0 < θ �
         _ = |C₀| ^ k := abs_pow _ _
         _ ≤ B ^ k := pow_le_pow_left₀ (abs_nonneg _) (le_max_left _ _) _
     _ = ENNReal.ofReal (Real.exp ((k : ℝ) * Real.log B - t)) := by
-      rw [← ENNReal.ofReal_div_of_pos (Real.exp_pos _), Real.exp_sub, Real.exp_nat_mul,
+      rw [← ENNReal.ofReal_div_of_pos (Real.exp_pos _), Real.exp_sub, Real.exp_natCast_mul,
         Real.exp_log (zero_lt_one.trans_le hB)]
     _ ≤ _ := ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr hdecay)
 

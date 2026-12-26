@@ -41,14 +41,14 @@ variable {G : Subgroup (Perm Ω)} (φ : G →* Perm Γ) {L : Type*}
 omit [Fintype Ω] [DecidableEq Ω] [Fintype Γ] in
 theorem conj_mem_stabA (σ : G) {A : Finset Γ} (g : stabA φ A) :
     MulAut.conj σ (g : G) ∈ stabA φ (φ σ • A) := by
-  have h : φ g • A = A := g.2
+  have h : φ g • A = A := g.property
   change φ (σ * g * σ⁻¹) • φ σ • A = φ σ • A
   rw [map_mul, map_mul, mul_smul, mul_smul, map_inv, inv_smul_smul, h]
 
 omit [Fintype Ω] [DecidableEq Ω] [Fintype Γ] in
 theorem conj_inv_mem_stabA (σ : G) {A : Finset Γ} (g : stabA φ (φ σ • A)) :
     MulAut.conj σ⁻¹ (g : G) ∈ stabA φ A := by
-  have h : φ g • φ σ • A = φ σ • A := g.2
+  have h : φ g • φ σ • A = φ σ • A := g.property
   change φ (σ⁻¹ * g * σ⁻¹⁻¹) • A = A
   rw [inv_inv, map_mul, map_mul, mul_smul, mul_smul, h, map_inv, inv_smul_smul]
 

@@ -135,7 +135,7 @@ noncomputable def ofSphere (x : S²) : RealProjectivePlane :=
 
 /-- The map from the sphere is continuous. -/
 theorem continuous_ofSphere : Continuous ofSphere :=
-  Projectivization.continuous_mk continuous_subtype_val sphere_ne_zero
+  Projectivization.continuous_mk continuous_subtypeVal sphere_ne_zero
 
 /-- Every line through the origin meets the sphere. -/
 theorem surjective_ofSphere : Function.Surjective ofSphere := by

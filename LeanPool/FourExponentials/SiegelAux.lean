@@ -186,7 +186,7 @@ theorem siegel_aux
     have h3 : 3 * κ₁ * Real.log W ≤ Real.log (N : ℝ) := by
       have := Real.log_le_log (Real.rpow_pos_of_pos (by linarith) _) hT3
       rwa [Real.log_rpow (by linarith)] at this
-    rw [← Real.exp_log (by linarith : (0 : ℝ) < W), ← Real.exp_nat_mul]
+    rw [← Real.exp_log (by linarith : (0 : ℝ) < W), ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.2
     have hMs : (M : ℝ) * Real.sqrt (Real.log (N : ℝ)) ≤ κ₁ * (N : ℝ) ^ 2 := by
       have := mul_le_mul_of_nonneg_right hMle (Real.sqrt_nonneg (Real.log (N : ℝ)))
@@ -207,7 +207,7 @@ theorem siegel_aux
         _ = A / 3 * Real.log (N : ℝ) := by rw [hA]
     exact le_of_mul_le_mul_right key (by linarith)
   have hW₁d : W₁ ^ Q.natDegree ≤ Real.exp (A / 3) := by
-    rw [← Real.exp_log (by linarith : (0 : ℝ) < W₁), ← Real.exp_nat_mul]
+    rw [← Real.exp_log (by linarith : (0 : ℝ) < W₁), ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.2
     linarith
   -- Siegel
@@ -250,10 +250,10 @@ theorem siegel_aux
       intro μ ν
       rw [norm_mul, norm_mul, norm_pow, norm_pow, Complex.norm_intCast]
       have hω : ‖ω‖ ^ (μ : ℕ) ≤ W ^ M :=
-        (pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) _).trans (pow_le_pow_right₀ hW1 μ.2.le)
+        (pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) _).trans (pow_le_pow_right₀ hW1 μ.isLt.le)
       have hω₁ : ‖ω₁‖ ^ (ν : ℕ) ≤ W₁ ^ Q.natDegree :=
         (pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) _).trans (pow_le_pow_right₀ hW₁1
-            ν.2.le)
+            ν.isLt.le)
       calc |((t (i, j, k', μ, ν) : ℤ) : ℝ)| * ‖ω‖ ^ (μ : ℕ) * ‖ω₁‖ ^ (ν : ℕ)
           ≤ (Real.exp (A / 3) * K) * W ^ M * W₁ ^ Q.natDegree := by gcongr; exact hqb _
         _ = Real.exp (A / 3) * K * (W ^ M * W₁ ^ Q.natDegree) := by ring

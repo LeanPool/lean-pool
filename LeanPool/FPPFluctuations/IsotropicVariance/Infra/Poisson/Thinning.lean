@@ -91,7 +91,7 @@ theorem hasLaw_cloudCount {X : Type*} [MeasurableSpace X] (ν : Measure X)
   have heq (w : CloudSample X) :
       Complex.exp ((t : ℂ) * ((cloudCount B w : ℝ) : ℂ) * I) =
         Complex.exp ((t : ℂ) * I) ^ cloudCount B w := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring

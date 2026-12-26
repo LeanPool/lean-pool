@@ -86,7 +86,7 @@ theorem factorialNormSq_scale_le {E : Type*} [NormedAddCommGroup E]
     rw [← pow_mul, mul_comm K 2]
     calc s ^ (2 * j.val) ≤ max 1 s ^ (2 * j.val) := pow_le_pow_left₀ hs (le_max_right _ _) _
       _ ≤ max 1 s ^ (2 * K) :=
-        pow_le_pow_right₀ (le_max_left _ _) (by have := j.2; omega)
+        pow_le_pow_right₀ (le_max_left _ _) (by have := j.isLt; omega)
   rw [hw, mul_assoc]
   exact mul_le_mul_of_nonneg_right hs1
     (mul_nonneg (factorialWeight_nonneg ρ _) (derivativeNormSq_nonneg D j))
@@ -238,17 +238,17 @@ def WeakFrontierFluxStatement (plan : WeakPassagePlan)
     ∀ (i : ℕ) (_hi : c.M < i) (_hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i)
       (v₀ : CompIn (c.stage i).comps)
       (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
     -- the truncation clause exported by `WeakCoarseHighEnergyAt`
     (∀ v : CompIn (c.stage (i - 1)).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
         r.Ur (i - 1) v t) →
     CdFcRealizes c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi
       (cdAD c Dc i v₀) Fc →
     AVRegularity.Construction.Residual.Presentation.FluxMassLe (ι := CompIn (c.stage i).comps) (h
-      := fun v => ScalarH v.1.root)
+      := fun v => ScalarH v.val.root)
       (K := fun _ => k) (c.D.κ c.M) (plan.radius R * c.D.eps (i - 1))
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (Set.Icc (r.tq i) (r.a + A.T₀)) Fc
       (weakFrontierFluxConst (plan.radius R) R *
         c.D.eps c.M ^ (2 * weakAStar B.α B.q * (A.Rw + 1)) * h.Φ)
@@ -274,17 +274,17 @@ def WeakFrontierFluxFinalStatement (plan : WeakPassagePlan)
     ∀ (i : ℕ) (_hi : c.M < i) (_hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i)
       (v₀ : CompIn (c.stage i).comps)
       (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
     -- the truncation clause exported by `WeakCoarseHighEnergyAt`
     (∀ v : CompIn (c.stage (i - 1)).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
         r.Ur (i - 1) v t) →
     CdFcRealizes c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi
       (cdAD c Dc i v₀) Fc →
     AVRegularity.Construction.Residual.Presentation.FluxMassLe (ι := CompIn (c.stage i).comps) (h
-      := fun v => ScalarH v.1.root)
+      := fun v => ScalarH v.val.root)
       (K := fun _ => k) (c.D.κ c.M) (c.D.eps (i - 1))
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (Set.Icc (r.tq i) (r.a + A.T₀)) Fc
       (max 1 (plan.radius R)⁻¹ ^ k * (weakFrontierFluxConst (plan.radius R) R *
         c.D.eps c.M ^ (2 * weakAStar B.α B.q * (A.Rw + 1)) * h.Φ))
@@ -325,7 +325,7 @@ def frontierLetterTotal {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B
     (Dc k i : ℕ) (v₀ : CompIn (c.stage i).comps) (ρ : ℝ) : ℝ :=
   ∑ d : Finset.Icc 2 Dc,
     (coefficientSeminorm ρ k (r.tq i) (r.a + A.T₀) (cdAD c Dc i v₀ d)).toReal *
-      derivativeReserveFactor ρ k (d.1 - 2)
+      derivativeReserveFactor ρ k (d.val - 2)
 
 /-- Regularity of the letter coefficient: finite seminorm, smooth and periodic on the window. -/
 def FrontierLetterReg {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B}
@@ -347,7 +347,7 @@ def FrontierJetsStep (plan : WeakPassagePlan)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (i : ℕ) (_hi : c.M < i) (_hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i),
     (∀ v : CompIn (c.stage (i - 1)).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
         r.Ur (i - 1) v t) →
     ∀ v : CompIn (c.stage i).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       ∀ j ≤ Dc, ∀ w : DerivativeWord2 j,
@@ -371,7 +371,7 @@ def FrontierLetterStep (plan : WeakPassagePlan) : Prop :=
 def frontierDissipation {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} (c : WeakPassageInstance plan R) (r : WeakPassageRun c)
     (i kk : ℕ) (h : WeakComparisonInput r i) (ρ : ℝ) : ℝ≥0∞ :=
-  ∑ v : CompIn (c.stage i).comps, ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+  ∑ v : CompIn (c.stage i).comps, ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
     ∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀), classicalGradFactorialSq ρ kk
       (fun x => weakFrontierField i A.Rw A.η₀ (c.stage i) (c.stage (i - 1)) (h.aU t) v x)
 
@@ -386,7 +386,7 @@ def FrontierFluxEnergyStep (plan : WeakPassagePlan)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (i : ℕ) (h : WeakComparisonInput r i) (v₀ : CompIn (c.stage i).comps)
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
     FrontierLetterReg c r Dc k i v₀ (plan.radius R * c.D.eps (i - 1)) →
     (∀ v : CompIn (c.stage i).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       ∀ j ≤ Dc, ∀ w : DerivativeWord2 j,
@@ -398,15 +398,15 @@ def FrontierFluxEnergyStep (plan : WeakPassagePlan)
       (cdAD c Dc i v₀) Fc →
     (∀ v, MemLp (Fc v) 2 (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
     IntegrableOn (fun s => massNormSq (E := fun v : CompIn (c.stage i).comps => PiLp 2 (fun _ : Fin
-      2 => ScalarH v.1.root))
+      2 => ScalarH v.val.root))
           (K := fun _ => k) (plan.radius R * c.D.eps (i - 1))
-          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun v => (Fc v s).val)) (Set.Icc (r.tq i) (r.a + A.T₀)) ∧
     ENNReal.ofReal (∫ s in Set.Icc (r.tq i) (r.a + A.T₀),
         massNormSq (E := fun v : CompIn (c.stage i).comps => PiLp 2 (fun _ : Fin 2 => ScalarH
-          v.1.root))
+          v.val.root))
           (K := fun _ => k) (plan.radius R * c.D.eps (i - 1))
-          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun v => (Fc v s).val)) ≤
       ENNReal.ofReal (frontierLetterTotal c r Dc k i v₀ (plan.radius R * c.D.eps (i - 1)) ^ 2) *
         frontierDissipation c r i (kOf R) h (plan.radius R * c.D.eps (i - 1))
@@ -417,7 +417,7 @@ theorem frontierDissipation_le_energy {B : WeakCoefficientBase} {A : WeakCoeffic
     (i kk : ℕ) (h : WeakComparisonInput r i) (ρ : ℝ) :
     ENNReal.ofReal (c.D.κ c.M) * frontierDissipation c r i kk h ρ ≤
       classicalStrongEnergy ρ (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (Set.Icc (r.tq i) (r.a + A.T₀)) kk
         (fun t x v => weakFrontierField i A.Rw A.η₀ (c.stage i) (c.stage (i - 1)) (h.aU t) v x) ^ 2
           := by
@@ -504,9 +504,9 @@ theorem weakFrontierFlux_of_steps (hcommon : WeakPassageCommonOK plan)
   set Λ := frontierLetterTotal c r Dc k i v₀ (plan.radius R * c.D.eps (i - 1))
   have h1 : ENNReal.ofReal (c.D.κ c.M) * ENNReal.ofReal (∫ s in Set.Icc (r.tq i) (r.a + A.T₀),
         massNormSq (E := fun v : CompIn (c.stage i).comps => PiLp 2 (fun _ : Fin 2 => ScalarH
-          v.1.root))
+          v.val.root))
           (K := fun _ => k) (plan.radius R * c.D.eps (i - 1))
-          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun v => (Fc v s).val)) ≤ ENNReal.ofReal (Λ ^ 2) * ENNReal.ofReal (Y0 ^ 2) := by
     calc _ ≤ ENNReal.ofReal (c.D.κ c.M) * (ENNReal.ofReal (Λ ^ 2) *
           frontierDissipation c r i (kOf R) h (plan.radius R * c.D.eps (i - 1))) :=
@@ -518,7 +518,7 @@ theorem weakFrontierFlux_of_steps (hcommon : WeakPassageCommonOK plan)
           refine mul_le_mul' le_rfl ?_
           refine (frontierDissipation_le_energy c r i (kOf R) h _).trans ?_
           rw [ENNReal.ofReal_pow hY0]
-          exact pow_le_pow_left' hEn 2
+          exact pow_le_pow_left hEn 2
   rw [← ENNReal.ofReal_mul hκ.le, ← ENNReal.ofReal_mul (sq_nonneg _),
     ENNReal.ofReal_le_ofReal_iff (mul_nonneg (sq_nonneg _) (sq_nonneg _))] at h1
   refine ⟨hmem, frontierFlux_real_step hκ hΛ0 hY0 h1 hLt ?_⟩
@@ -530,25 +530,25 @@ open AVRegularity.Construction.Residual.Presentation in
 theorem frontierFlux_radius_change {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i k : ℕ)
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) (Y : ℝ)
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) (Y : ℝ)
     (hint : IntegrableOn (fun s => massNormSq
-      (E := fun v : CompIn (c.stage i).comps => PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+      (E := fun v : CompIn (c.stage i).comps => PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
       (K := fun _ => k) (plan.radius R * c.D.eps (i - 1))
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (fun v => (Fc v s).val)) (Set.Icc (r.tq i) (r.a + A.T₀)))
-    (hbase : FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
+    (hbase : FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => k) (c.D.κ c.M) (plan.radius R * c.D.eps (i - 1))
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (Set.Icc (r.tq i) (r.a + A.T₀)) Fc Y) :
-    FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
+    FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => k) (c.D.κ c.M) (c.D.eps (i - 1))
-      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (Set.Icc (r.tq i) (r.a + A.T₀)) Fc (radiusChangeFactor (plan.radius R)⁻¹ k * Y) := by
   have hκ : 0 < c.D.κ c.M := (weakPassageRawSetting c).kappa_pos
   have hs : 0 < (plan.radius R)⁻¹ := inv_pos.2 (plan.radius_pos R)
   have hmain := fluxMassLe_scale (ι := CompIn (c.stage i).comps)
-    (h := fun v => ScalarH v.1.root) (K := fun _ => k) (plan.radius R)⁻¹ hκ hs.le
-    (fun v => (weakPassageRawSetting c).mass_pos v.1) k (fun _ => le_rfl) hint hbase
+    (h := fun v => ScalarH v.val.root) (K := fun _ => k) (plan.radius R)⁻¹ hκ hs.le
+    (fun v => (weakPassageRawSetting c).mass_pos v.val) k (fun _ => le_rfl) hint hbase
   have hrad : (plan.radius R)⁻¹ * (plan.radius R * c.D.eps (i - 1)) = c.D.eps (i - 1) := by
     have := (plan.radius_pos R).ne'
     field_simp
@@ -623,29 +623,29 @@ theorem frontierJetsStep (plan : WeakPassagePlan)
   have hrep := weakCoarseFamilyRep plan kOf R m hm hkOf3' c r Uhi i hi hit h htrunc
   have hDc : Dc ≤ kOf R + 1 := by omega
   let cw : CompIn (c.stage (i - 1)).comps → ℝ := fun v' =>
-    if compParent i v'.1 = v.1 ∧ (compWord i v'.1).length = A.Rw
+    if compParent i v'.val = v.val ∧ (compWord i v'.val).length = A.Rw
     then (c.D.eps (i - 1) ^ A.η₀) ^ A.Rw else 0
   have hH : cdFrontier c m (k + 1 + Dc) (fun w => hk.trans (weakReductionReserve_kw R m w)) i
       Uhi v t = ∑ v' : CompIn (c.stage (i - 1)).comps, cw v' •
-        truncateTorusHk ((fun w => hk.trans (weakReductionReserve_kw R m w)) v'.1)
+        truncateTorusHk ((fun w => hk.trans (weakReductionReserve_kw R m w)) v'.val)
           (Uhi (i - 1) v' t) := by
     unfold cdFrontier cdReadout
     refine Finset.sum_congr rfl fun v' _ => ?_
-    by_cases h1 : compParent i v'.1 = v.1 ∧ (compWord i v'.1).length = A.Rw
+    by_cases h1 : compParent i v'.val = v.val ∧ (compWord i v'.val).length = A.Rw
     · simp only [cw, h1, and_self, ite_true, cdWeight]
     · simp only [cw, h1, ite_false, zero_smul]
   rw [hH]
   have step1 := torusJetOrder_wsum_ae Finset.univ cw
-    (fun v' => truncateTorusHk ((fun w => hk.trans (weakReductionReserve_kw R m w)) v'.1)
+    (fun v' => truncateTorusHk ((fun w => hk.trans (weakReductionReserve_kw R m w)) v'.val)
       (Uhi (i - 1) v' t)) (hj.trans (by omega)) w
   have step2 : ∀ v' : CompIn (c.stage (i - 1)).comps,
-      torusJetOrder (truncateTorusHk ((fun w => hk.trans (weakReductionReserve_kw R m w)) v'.1)
+      torusJetOrder (truncateTorusHk ((fun w => hk.trans (weakReductionReserve_kw R m w)) v'.val)
         (Uhi (i - 1) v' t)) j w =ᵐ[volume.restrict unitCube]
         orderedDerivative w (h.aU t v') := by
     intro v'
     have hr := hrep v' t ht
-    have hKv : k + 1 + Dc ≤ weakReductionReserve R m v'.1 := hk.trans (weakReductionReserve_kw R m
-      v'.1)
+    have hKv : k + 1 + Dc ≤ weakReductionReserve R m v'.val := hk.trans (weakReductionReserve_kw R m
+      v'.val)
     have hr' : IsClassicalRep (Uhi (i - 1) v' t) (h.aU t v') Dc :=
       ⟨by omega, hr.2.1.of_le (by exact_mod_cast hDc), hr.2.2.1,
         fun m' hm' w' => hr.2.2.2 m' (hm'.trans hDc) w'⟩
@@ -663,7 +663,7 @@ theorem frontierJetsStep (plan : WeakPassagePlan)
       funext x
       unfold weakFrontierField
       refine Finset.sum_congr rfl fun v' _ => ?_
-      by_cases h1 : compParent i v'.1 = v.1 ∧ (compWord i v'.1).length = A.Rw
+      by_cases h1 : compParent i v'.val = v.val ∧ (compWord i v'.val).length = A.Rw
       · simp only [cw, h1, and_self, ite_true]
       · simp only [cw, h1, ite_false, zero_mul]
     rw [hf]

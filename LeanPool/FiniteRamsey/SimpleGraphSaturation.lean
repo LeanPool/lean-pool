@@ -99,8 +99,8 @@ theorem not_cliqueFree_sup_edge_iff_not_cliqueFreeOn_commonNeighbors
     have ht' : (G ⊔ edge w v).IsNClique (n + 2) t := edge_comm v w ▸ ht
     have hvt := hG.mem_of_sup_edge_isNClique ht
     have hwt := hG.mem_of_sup_edge_isNClique ht'
-    have hv := ht.1.sdiff_of_sup_edge
-    have hw := ht'.1.sdiff_of_sup_edge
+    have hv := ht.isClique.sdiff_of_sup_edge
+    have hw := ht'.isClique.sdiff_of_sup_edge
     refine hcf (t := (t.erase v).erase w) (fun x hx => ?_) ⟨hv.subset fun x hx => ?_, ?_⟩
     · simp only [Finset.coe_erase, Set.mem_sdiff, Finset.mem_coe, Set.mem_singleton_iff] at hx
       exact ⟨hw ⟨hvt, hne⟩ ⟨hx.1.1, hx.2⟩ (Ne.symm hx.1.2), hv ⟨hwt, hne.symm⟩ hx.1 (Ne.symm hx.2)⟩

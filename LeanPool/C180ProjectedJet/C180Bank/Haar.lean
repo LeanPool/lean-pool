@@ -25,7 +25,7 @@ namespace C180.Bank
 local instance : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
 
 theorem one_coordinate_integral (k : ℤ) :
-    (∫ x : AddCircle (1 : ℝ), fourier k x ∂AddCircle.haarAddCircle) = if k = 0 then 1 else 0 := by
+    (∫ x : AddCircle (1 : ℝ), AddCircle.fourier k x ∂AddCircle.haarAddCircle) = if k = 0 then 1 else 0 := by
   split_ifs with h
   · simp [h]
   · exact integral_eq_zero_of_add_right_eq_neg (μ := AddCircle.haarAddCircle)
@@ -34,7 +34,7 @@ theorem one_coordinate_integral (k : ℤ) :
 theorem monomial_integral {ι : Type*} [Fintype ι] (k : Lattice ι) :
     (∫ x, monomial k x ∂haar ι) = if k = 0 then 1 else 0 := by
   classical
-  change (∫ x : Torus ι, ∏ j, fourier (k j) (x j) ∂haar ι) = _
+  change (∫ x : Torus ι, ∏ j, AddCircle.fourier (k j) (x j) ∂haar ι) = _
   rw [haar, integral_fintype_prod_eq_prod]
   simp_rw [one_coordinate_integral]
   split_ifs with h

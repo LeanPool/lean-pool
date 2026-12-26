@@ -120,8 +120,8 @@ private def spinChartHomeomorph (S : TopologicalSpinStructure m E o hm hP)
     apply continuous_pi
     intro j
     have hbase : Continuous (fun z : D ↦ (⟨z.val.proj, z.property⟩ : C)) :=
-      (p.continuous.comp continuous_subtype_val).subtype_mk _
-    have hpair := ((hcolumn j).comp hbase).inner_bundle continuous_subtype_val
+      (p.continuous.comp continuous_subtypeVal).subtype_mk _
+    have hpair := ((hcolumn j).comp hbase).inner_bundle continuous_subtypeVal
     apply hpair.congr
     intro z
     let x : C := ⟨z.val.proj, z.property⟩
@@ -139,7 +139,7 @@ private def spinChartHomeomorph (S : TopologicalSpinStructure m E o hm hP)
     have ht₀ : z₀.1.val ∈ t.baseSet := mem_baseSet_trivializationAt R E z₀.1.val
     let U : Set (C × V) := {z | z.1.val ∈ t.baseSet}
     have hU : IsOpen U := t.open_baseSet.preimage
-      (continuous_subtype_val.comp continuous_fst)
+      (continuous_subtypeVal.comp continuous_fst)
     have hcoord (j : Fin (2 * m)) :
         ContinuousOn (fun z : C × V ↦ (t ⟨z.1.val, f z.1 (b j)⟩).2) U :=
       (t.continuousOn.comp ((hcolumn j).comp continuous_fst).continuousOn
@@ -162,7 +162,7 @@ private def spinChartHomeomorph (S : TopologicalSpinStructure m E o hm hP)
       rw [he, map_sum]
       simp only [map_smul]
     apply (FiberBundle.continuousAt_totalSpace R _).mpr
-    refine ⟨(continuous_subtype_val.comp continuous_fst).continuousAt, ?_⟩
+    refine ⟨(continuous_subtypeVal.comp continuous_fst).continuousAt, ?_⟩
     exact (hsum.congr (fun z hz ↦ hformula z hz)).continuousAt (hU.mem_nhds ht₀)
   exact
     { toFun z := ⟨⟨z.1.val, f z.1 (c.symm z.2)⟩, z.1.property⟩
@@ -177,7 +177,7 @@ private def spinChartHomeomorph (S : TopologicalSpinStructure m E o hm hP)
         rfl
       continuous_toFun := hforward.subtype_mk _
       continuous_invFun :=
-        ((p.continuous.comp continuous_subtype_val).subtype_mk _).prodMk hinverse }
+        ((p.continuous.comp continuous_subtypeVal).subtype_mk _).prodMk hinverse }
 
 private def spinChartSuspensionHomeomorph (A B : Type*) [TopologicalSpace A] [TopologicalSpace B]
     (k : ℕ) : (A × B) × (Fin k → ℝ) ≃ₜ (A × (Fin k → ℝ)) × B :=
@@ -242,7 +242,7 @@ private theorem spinorThomClass_chart_pullback
     letI := hC.locallyCompactSpace
     letI := (hC.preimage p.continuous).locallyCompactSpace
     let e := spinChartHomeomorph S C s hs
-    let i : C(D, TotalSpace RealModel E) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C(D, TotalSpace RealModel E) := ⟨Subtype.val, continuous_subtypeVal⟩
     let η : C(C × V, D) := ⟨e, e.continuous⟩
     let q : C(C × V, V) := ContinuousMap.snd
     compactSupportKZeroPullback (i.comp η)
@@ -261,7 +261,7 @@ private theorem spinorThomClass_chart_pullback
   let c := realSpinorCoordinateIsometry m
   let e := spinChartHomeomorph S C s hs
   let η : C(C × V, D) := ⟨e, e.continuous⟩
-  let i : C(D, Z) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(D, Z) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hi : IsProperMap i := hD.isProperMap_subtypeVal
   let μ := i.comp η
   have hμ : IsProperMap μ := hi.comp e.isProperMap
@@ -343,7 +343,7 @@ private theorem spinorThomClass_closedChart_orientation
     letI := hC.locallyCompactSpace
     letI := (hC.preimage p.continuous).locallyCompactSpace
     Function.Bijective ((compactSupportKAction k (preimageSubspaceMap C p)).flip
-      (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+      (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
         (hC.preimage p.continuous).isProperMap_subtypeVal S.spinorThomClass)) := by
   let R := RealModel
   let V := EuclideanSpace ℂ (Fin m)
@@ -356,7 +356,7 @@ private theorem spinorThomClass_closedChart_orientation
   let := hD.locallyCompactSpace
   let e := spinChartHomeomorph S C s hs
   let η : C(C × V, D) := ⟨e, e.continuous⟩
-  let i : C(D, Z) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(D, Z) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hi : IsProperMap i := hD.isProperMap_subtypeVal
   let μ := i.comp η
   have hμ : IsProperMap μ := hi.comp e.isProperMap
@@ -481,7 +481,7 @@ theorem TopologicalSpinStructure.spinorThomClass_isKOrientation
       ∀ k : ℕ, Function.Bijective
         (compactSupportKLerayHirschMap k (preimageSubspaceMap C p)
           (fun _ : Fin 1 ↦ compactSupportKZeroPullback
-            ⟨Subtype.val, continuous_subtype_val⟩
+            ⟨Subtype.val, continuous_subtypeVal⟩
             (hC.preimage p.continuous).isProperMap_subtypeVal S.spinorThomClass)) := by
     let := hC.locallyCompactSpace
     let := (hC.preimage p.continuous).locallyCompactSpace
@@ -490,7 +490,7 @@ theorem TopologicalSpinStructure.spinorThomClass_isKOrientation
     let s : C(C, P) :=
       ⟨fun x ↦ chart.toOpenPartialHomeomorph.symm (x.val, 1),
         chart.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-          (continuous_subtype_val.prodMk continuous_const)
+          (continuous_subtypeVal.prodMk continuous_const)
           (fun x ↦ chart.mem_target.mpr (hchart x))⟩
     have hs (x : C) : projection (s x) = x.val := chart.proj_symm_apply' (hchart x)
     intro k

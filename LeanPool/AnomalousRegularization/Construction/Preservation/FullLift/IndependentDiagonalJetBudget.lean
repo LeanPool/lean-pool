@@ -51,14 +51,14 @@ theorem kernelSpan_first_column (S : KernelSpec) (t : ℝ)
     matrixContinuousLinearEquiv (S.span t) hS (basisVec 0) = S.H₁ t (basisVec 0) := by
   rw [matrixContinuousLinearEquiv_apply]
   ext a
-  simp [Matrix.toLin'_apply, Matrix.mulVec, KernelSpec.span, basisVec]
+  simp [Matrix.mulVec, KernelSpec.span, basisVec]
 
 theorem kernelSpan_second_column (S : KernelSpec) (t : ℝ)
     (hS : IsUnit (S.span t).det) :
     matrixContinuousLinearEquiv (S.span t) hS (basisVec 1) = S.H₂ t (basisVec 1) := by
   rw [matrixContinuousLinearEquiv_apply]
   ext a
-  simp [Matrix.toLin'_apply, Matrix.mulVec, KernelSpec.span, basisVec]
+  simp [Matrix.mulVec, KernelSpec.span, basisVec]
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -80,15 +80,15 @@ theorem native_kernel_schur_entry_le_of_priced_identity_prices
     (hc : ∀ j, j + 2 ≤ Dm → 0 ≤ c j)
     (hprice : ∀ v u γ,
       (∑ d : ↥(Finset.Icc 2 Dm),
-        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.1)).toReal * c (d.1 - 2)) /
-          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.1 - 2))) ≤
+        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.val)).toReal * c (d.val - 2)) /
+          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.val - 2))) ≤
         A * (‖(G.fam.identity v u γ).map‖ * (G.fam.identity v u γ).record.size *
           constituentPrice (G.fam.identity v u γ).record))
     (v u : CompIn G.comps) :
     kernelSchurMatrix ν ρ π n Dm a b c
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1) v u ≤
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val) v u ≤
         A * pricedRecordMajorant π (fun _ => 1) G.fam v u := by
   classical
   unfold kernelSchurMatrix pricedRecordMajorant
@@ -99,8 +99,8 @@ theorem native_kernel_schur_entry_le_of_priced_identity_prices
   apply Finset.sum_le_sum
   intro γ _
   have hn : 0 ≤ ∑ d : ↥(Finset.Icc 2 Dm),
-      ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.1)).toReal * c (d.1 - 2)) /
-        (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.1 - 2)) := by
+      ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.val)).toReal * c (d.val - 2)) /
+        (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.val - 2)) := by
     apply Finset.sum_nonneg
     intro d _
     exact div_nonneg (mul_nonneg ENNReal.toReal_nonneg
@@ -126,10 +126,10 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 theorem native_reg_solution_truncate (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     (ν a b : ℝ) (bv : ℝ → Vec 2 → Vec 2) (k l : ℕ) (hkl : k ≤ l)
-    (f : ∀ v : CompIn G.comps, TorusHk l (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk l (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (l + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (l + Dm - 1) (hr u.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk l (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk l (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (l + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (l + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv l a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
     G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k a b
@@ -138,8 +138,8 @@ theorem native_reg_solution_truncate (P : ProvParams) (seedK freshK : ℕ → Ke
       (fun v t => truncateTorusHk (Nat.succ_le_succ hkl) (W v t))
       (fun v u γ t => truncateTorusHk (by omega : k + Dm - 1 ≤ l + Dm - 1) (Y v u γ t)) := by
   have h := Providers.kernel_solution_truncate_torus a b ν bv k l Dm hkl
-    (fun v u γ d => G.physCoeff v u γ d.1)
-    (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+    (fun v u γ d => G.physCoeff v u γ d.val)
+    (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
     (G.sysS P seedK freshK φ₀ hφ₀) f (fun _ _ => 0) (fun _ _ => 0) U W Y hsol
   simpa only [GenStage.IsRegSolution, map_zero] using h
 
@@ -156,12 +156,12 @@ namespace AVRegularity.Construction.Preservation.FullLift
 theorem kernelSpan_toLin_first_column (S : KernelSpec) (t : ℝ) :
     Matrix.toLin' (S.span t) (basisVec 0) = S.H₁ t (basisVec 0) := by
   ext a
-  simp [Matrix.toLin'_apply, Matrix.mulVec, KernelSpec.span, basisVec]
+  simp [Matrix.mulVec, KernelSpec.span, basisVec]
 
 theorem kernelSpan_toLin_second_column (S : KernelSpec) (t : ℝ) :
     Matrix.toLin' (S.span t) (basisVec 1) = S.H₂ t (basisVec 1) := by
   ext a
-  simp [Matrix.toLin'_apply, Matrix.mulVec, KernelSpec.span, basisVec]
+  simp [Matrix.mulVec, KernelSpec.span, basisVec]
 
 theorem linear_map_basis_deviation_le (H : Vec 2 →L[ℝ] Vec 2) {η : ℝ}
     (hH : ‖H - 1‖ ≤ η) (i : Fin 2) : ‖H (basisVec i) - basisVec i‖ ≤ η := by
@@ -195,7 +195,7 @@ theorem matrix_isUnit_and_inverse_norm_le_of_control (A : Matrix (Fin 2) (Fin 2)
   have hunit : IsUnit (Matrix.toLin' A) := (Module.End.isUnit_iff _).mpr
     ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
   have hu : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp
-    (Matrix.isUnit_toLin'_iff.mp hunit)
+    (Matrix.isUnit_mulVecLin_iff.mp hunit)
   refine ⟨hu, ?_⟩
   rw [← matrixContinuousLinearEquiv_symm_map A hu]
   apply ContinuousLinearMap.opNorm_le_bound _ hC
@@ -225,16 +225,16 @@ theorem native_kernel_schur_bound_of_priced_identity_prices
     (hc : ∀ j, j + 2 ≤ Dm → 0 ≤ c j)
     (hprice : ∀ v u γ,
       (∑ d : ↥(Finset.Icc 2 Dm),
-        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.1)).toReal * c (d.1 - 2)) /
-          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.1 - 2))) ≤
+        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.val)).toReal * c (d.val - 2)) /
+          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.val - 2))) ≤
         A * (‖(G.fam.identity v u γ).map‖ * (G.fam.identity v u γ).record.size *
           constituentPrice (G.fam.identity v u γ).record))
     (hA : 0 ≤ A) (hrecord : SchurBound Sbound (pricedRecordMajorant π (fun _ => 1) G.fam)) :
     SchurBound (A * Sbound)
       (kernelSchurMatrix ν ρ π n Dm a b c
         (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-        (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-        (fun v u γ d => G.physCoeff v u γ d.1)) := by
+        (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+        (fun v u γ d => G.physCoeff v u γ d.val)) := by
   have he := native_kernel_schur_entry_le_of_priced_identity_prices G P seedK freshK
     ν ρ a b A π n c hν hwidth hc hprice
   constructor
@@ -624,15 +624,15 @@ theorem native_constituentPhysical_positive_jet_budget
     (ν e E : ℝ) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
     (d n : ℕ) (ρ B : ℝ) (hρ : 0 ≤ ρ) (hB : 0 ≤ B) (t : Set.Icc a b)
     (g : OddSlot → Vec 2 →
-      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root))))
+      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root))))
     (hg : ∀ p y, g p y = nativeArrayAssembly (d - 1) (G.fam.identity v u γ).map
       (fun a A => transportedCoeff (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor
-        G.level p.1) t)
+        G.level p.val) t)
         (G.fam.identity v u γ).maxOrder
         (fun d' I => G.fam.dimFlux ν e E p (G.actual p) v u γ d' I t
-          (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) y t)
-          (e⁻¹ • streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) y
+          (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) y t)
+          (e⁻¹ • streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) y
             t)) (d - 1) A y a))
     (hgs : ∀ p, (t : ℝ) ∈ (G.fam.piece p).output → ContDiff ℝ (n : ℕ) (g p))
     (hjet : ∀ p, (t : ℝ) ∈ (G.fam.piece p).output → ∀ y,
@@ -640,11 +640,11 @@ theorem native_constituentPhysical_positive_jet_budget
     ρ ^ n * ‖iteratedFDeriv ℝ n
       (constituentPhysical G.fam ν e E G.actual v u γ d t) x‖ ≤ B := by
   let outputNormedGroup : NormedAddCommGroup
-      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) := inferInstance
+      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) := inferInstance
   let outputNormedSpace : NormedSpace ℝ
-      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) := inferInstance
+      ((PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) := inferInstance
   let f := fun p y => G.fam.weight p t • g p y
   have he : constituentPhysical G.fam ν e E G.actual v u γ d t = fun y => ∑ᶠ p, f p y := by
     funext y
@@ -679,7 +679,7 @@ theorem native_constituentPhysical_positive_jet_budget
       have hh := mul_le_mul_of_nonneg_left (hjet p hout y) (G.fam.weight_nonneg p t)
       convert hh using 1; ring
     · rw [hz p hout, iteratedFDeriv_fun_zero, G.fam.weight_zero p t hout]
-      simp only [Pi.zero_apply, norm_zero, mul_zero, zero_mul, le_refl]
+      simp only [norm_zero, mul_zero, zero_mul, le_refl]
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -882,19 +882,19 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 theorem native_lift_fiber_transverse (G : GenStage D hr Dm bw j₀)
     (hpar : G.IsSlotTransverse) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (p : OddSlot) (ρ : ℝ) :
-    ∀ v u d, ∀ γ ∈ (familyLiftData D G.level p.1 (nativeChain G.level p.1) ρ
+    ∀ v u d, ∀ γ ∈ (familyLiftData D G.level p.val (nativeChain G.level p.val) ρ
       (G.fam.fiber p (G.actual p))).edge v u d, ∀ α,
-      IsTransverseOn (slotParallel p.1)
-        (Set.Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-          ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+      IsTransverseOn (slotParallel p.val)
+        (Set.Icc (D.slotStart G.level p.val / D.cellScaleSq G.level)
+          ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
         (γ.coeff α) := by
   apply liftEdges_transverse
   · intro t ht
-    exact EntryWeakProofs.weak_lift_clock_in_pulse_window D hΛ hζ hband G.level p.1 t ht
+    exact EntryWeakProofs.weak_lift_clock_in_pulse_window D hΛ hζ hband G.level p.val t ht
   · intro v u d γ hγ α t ht X z r
     obtain ⟨δ, _hd, he⟩ := fiber_coefficient_identity G.fam p (G.actual p) v u d γ hγ
     rw [he]
-    exact hpar p (G.actual p) v u δ d.1 α t ht X z r
+    exact hpar p (G.actual p) v u δ d.val α t ht X z r
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -914,10 +914,10 @@ theorem native_lift_fiber_measurable (G : GenStage D hr Dm bw j₀)
     (k : InvConsts) (hcert : G.IsContextCertified k) (p : OddSlot) (ρ : ℝ)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) :
-    ∀ v u d, ∀ γ ∈ (familyLiftData D G.level p.1 (nativeChain G.level p.1) ρ
+    ∀ v u d, ∀ γ ∈ (familyLiftData D G.level p.val (nativeChain G.level p.val) ρ
       (G.fam.fiber p (G.actual p))).edge v u d, ∀ α X z,
-      Measurable (fun t : Set.Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) =>
+      Measurable (fun t : Set.Icc (D.slotStart G.level p.val / D.cellScaleSq G.level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) =>
           γ.coeff α t X z) := by
   intro v u d γ hγ α X z
   obtain ⟨δ', hδ', rfl⟩ := List.mem_map.mp hγ
@@ -925,13 +925,13 @@ theorem native_lift_fiber_measurable (G : GenStage D hr Dm bw j₀)
   dsimp only
   rw [he]
   have hm := Buffer.contextCertified_flux_time_measurable_vec hcert p (G.actual p)
-    v u δ d.1 α ((ρ / D.eps (G.level - 1)) • X) z
-  let clock : Set.Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-      ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) →
-      ocPulseWindow D.α D.q D.Λ G.level p.1 := fun t =>
-    ⟨D.cellScaleSq G.level * t.1,
-      EntryWeakProofs.weak_lift_clock_in_pulse_window D hΛ hζ hband G.level p.1 t.1 t.2⟩
-  exact hm.comp ((measurable_const.mul measurable_subtype_coe).subtype_mk : Measurable clock)
+    v u δ d.val α ((ρ / D.eps (G.level - 1)) • X) z
+  let clock : Set.Icc (D.slotStart G.level p.val / D.cellScaleSq G.level)
+      ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) →
+      ocPulseWindow D.α D.q D.Λ G.level p.val := fun t =>
+    ⟨D.cellScaleSq G.level * t.val,
+      EntryWeakProofs.weak_lift_clock_in_pulse_window D hΛ hζ hband G.level p.val t.val t.property⟩
+  exact hm.comp ((measurable_const.mul measurable_subtypeVal).subtype_mk : Measurable clock)
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -1017,10 +1017,10 @@ theorem native_familyLiftData_edge_coeff_shift (G : GenStage D hr Dm bw j₀)
     (htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)))
     (slot : OddSlot) {ρ : ℝ} (hρ : ρ ≠ 0) (p : Fin 2 → ℤ)
     (v u : CompIn G.comps) (d : Finset.Icc 2 Dm)
-    (γ : Constituent d.1 (hr u.1.root) (hr v.1.root))
-    (hγ : γ ∈ (familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+    (γ : Constituent d.val (hr u.val.root) (hr v.val.root))
+    (hγ : γ ∈ (familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
       (G.fam.fiber slot (G.actual slot))).edge v u d)
-    (α : AVRegularity.Sobolev.DerivativeWord2 (d.1 - 1)) (t : ℝ) (X z : Vec 2) :
+    (α : AVRegularity.Sobolev.DerivativeWord2 (d.val - 1)) (t : ℝ) (X z : Vec 2) :
     γ.coeff α t (X + ρ⁻¹ • latticeShift p) z = γ.coeff α t X z := by
   exact CycleComparison.Assembly.liftEdges_fiber_coeff_shift hρ htorus
     (D.cellScaleSq G.level) slot p hγ α t X z

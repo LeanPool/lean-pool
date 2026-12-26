@@ -52,14 +52,14 @@ private theorem primitive_deriv (z : E) (t : ℝ) :
 
 private def weightedPicard (z : E) : C(Icc (0 : ℝ) L, E)
     where
-  toFun t := Real.exp (-(rate * t.1)) • primitive hL F rate g z t
+  toFun t := Real.exp (-(rate * t.val)) • primitive hL F rate g z t
   continuous_toFun := by
     have hp : Continuous (primitive hL F rate g z) :=
       continuous_iff_continuousAt.mpr
         (fun t ↦ (primitive_deriv hL F hF rate g z t).continuousAt)
     exact
-      (Real.continuous_exp.comp (continuous_const.mul continuous_subtype_val).neg).smul
-        (hp.comp continuous_subtype_val)
+      (Real.continuous_exp.comp (continuous_const.mul continuous_subtypeVal).neg).smul
+        (hp.comp continuous_subtypeVal)
 
 private theorem weighted_mass_bound {rate : ℝ} (hRate : 0 < rate) (t D : ℝ) (hD : 0 ≤ D) :
     Real.exp (-(rate * t)) * (∫ s in 0..t, Real.exp (rate * s) * D) ≤ rate⁻¹ * D := by
@@ -85,8 +85,8 @@ private theorem weightedPicard_dist (K : ℝ≥0) (hRate : 0 < rate)
   let H₂ := integrand hL F rate g₂
   have c₁ : Continuous H₁ := integrand_continuous hL F hF rate g₁
   have c₂ : Continuous H₂ := integrand_continuous hL F hF rate g₂
-  change dist (Real.exp (-(rate * t.1)) • (z + ∫ s in 0..t.1, H₁ s))
-    (Real.exp (-(rate * t.1)) • (z + ∫ s in 0..t.1, H₂ s)) ≤ _
+  change dist (Real.exp (-(rate * t.val)) • (z + ∫ s in 0..t.val, H₁ s))
+    (Real.exp (-(rate * t.val)) • (z + ∫ s in 0..t.val, H₂ s)) ≤ _
   rw [dist_eq_norm, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _),
     add_sub_add_left_eq_sub, ← intervalIntegral.integral_sub (c₁.intervalIntegrable _ _)
       (c₂.intervalIntegrable _ _)]
@@ -98,11 +98,11 @@ private theorem weightedPicard_dist (K : ℝ≥0) (hRate : 0 < rate)
     rw [dist_eq_norm, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _),
       ← dist_eq_norm, mul_left_comm]
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-      (ContinuousMap.dist_apply_le_dist (f := g₁) (g := g₂) p) K.2) (Real.exp_pos _).le
-  have hI : ‖∫ s in 0..t.1, H₁ s - H₂ s‖ ≤
-      ∫ s in 0..t.1, Real.exp (rate*s) * ((K : ℝ) * dist g₁ g₂) := by
-    apply (intervalIntegral.norm_integral_le_integral_norm t.2.1).trans
-    apply intervalIntegral.integral_mono_on t.2.1 ((c₁.sub c₂).norm.intervalIntegrable _ _)
+      (ContinuousMap.dist_apply_le_dist (f := g₁) (g := g₂) p) K.val_nonneg) (Real.exp_pos _).le
+  have hI : ‖∫ s in 0..t.val, H₁ s - H₂ s‖ ≤
+      ∫ s in 0..t.val, Real.exp (rate*s) * ((K : ℝ) * dist g₁ g₂) := by
+    apply (intervalIntegral.norm_integral_le_integral_norm t.property.1).trans
+    apply intervalIntegral.integral_mono_on t.property.1 ((c₁.sub c₂).norm.intervalIntegrable _ _)
       ((show Continuous (fun s : ℝ ↦ Real.exp (rate*s) * ((K : ℝ) * dist g₁ g₂)) by
         fun_prop).intervalIntegrable _ _)
     exact fun s _ ↦ hpoint s

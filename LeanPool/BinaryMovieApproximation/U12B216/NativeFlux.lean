@@ -44,9 +44,9 @@ theorem proxyRate_flow (C : Rival X) (d : X → Bool) {h : ℝ} (h0 : 0 < h) :
   intro e _
   have ne : (i:X)≠(e:X) := by
     intro eq
-    have p := i.2
+    have p := i.property
     rw [eq] at p
-    simp [opp,e.2] at p
+    simp [opp,e.property] at p
   change C.π i*retimedRate C h i e=_
   rw [retimedRate,ite_eq_right ne,mul_div_assoc]
 
@@ -125,7 +125,7 @@ theorem color_ingress_lift (d : X → Bool) (f : RegularPath X) (t : ℝ) :
       ∃ (x : Inside (opp d)) (e : Inside d),Jump f x e t := by
   constructor
   · rintro ⟨_,after,l,lt,pre⟩
-    obtain ⟨_,a,at',z,left⟩:=f.2 t
+    obtain ⟨_,a,at',z,left⟩:=f.property t
     let s := (max l a+t)/2
     have m : max l a<t := max_lt lt at'
     have ms : max l a<s := by dsimp [s];linarith
@@ -134,14 +134,14 @@ theorem color_ingress_lift (d : X → Bool) (f : RegularPath X) (t : ℝ) :
       (congrArg d (left s ((le_max_right l a).trans_lt ms) st)).symm.trans
         (pre s ((le_max_left l a).trans_lt ms) st)
     have bef : opp d z=true := by simp [opp,col]
-    have aft : d (f.1 t)=true := after
-    refine ⟨⟨z,bef⟩,⟨f.1 t,aft⟩,?_⟩
+    have aft : d (f.val t)=true := after
+    refine ⟨⟨z,bef⟩,⟨f.val t,aft⟩,?_⟩
     exact ⟨fun e=>Bool.false_ne_true (col.symm.trans ((congrArg d e).trans aft)),
       rfl,a,at',left⟩
   · rintro ⟨x,e,j⟩
-    have b : d x=false := by have v:=x.2;simpa [opp] using v
+    have b : d x=false := by have v:=x.property;simpa [opp] using v
     obtain ⟨_,eq,a,at',pre⟩:=j
-    exact ⟨Bool.false_ne_true,(congrArg d eq).trans e.2,a,at',
+    exact ⟨Bool.false_ne_true,(congrArg d eq).trans e.property,a,at',
       fun s as' st=>(congrArg d (pre s as' st)).trans b⟩
 
 open scoped Classical in

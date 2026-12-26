@@ -281,22 +281,23 @@ private theorem indexed_edge_witnesses :
             : GaussianInt), ∀ (b : GaussianInt), ∀ (l : List GaussianInt), ∀ (r : List
             GaussianInt), path = l ++ a :: b :: r → (∃ (U : ProtoTile) (g : PartialOdometer), U ∈
             (List.drop (1 : ℕ) tiles).dropLast ∧ (U, g) ∈ tiles.zip hs ∧ {a, b} ∈ FootprintEdges
-            U ∧ AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0) ∧ ∃ (V : ProtoTile) (k :
+            U ∧ AncestorOdometer Ci.val.val C0.val.val U T0 g h0) ∧ ∃ (V : ProtoTile) (k :
             PartialOdometer), V ∈ (List.drop (1 : ℕ) reverseTiles).dropLast ∧ (V, k) ∈
-            reverseTiles.zip reverseHs ∧ {a, b} ∈ FootprintEdges V ∧ AncestorOdometer Ci.1.1
-            C0.1.1 V T0' k h0') → (∀ (P : PeriodicTileComplex ↥(TilingLattice Ci)), (∀ (a :
+            reverseTiles.zip reverseHs ∧ {a, b} ∈ FootprintEdges V ∧ AncestorOdometer Ci.val.val
+            C0.val.val V T0' k h0') → (∀ (P : PeriodicTileComplex ↥(TilingLattice Ci)), (∀ (a :
             TilingLattice Ci), LatticeTile (P.tile a)) → ((∀ (U : ProtoTile), ∀ (g :
             PartialOdometer), ((U, g) ∈ tiles.zip hs) → (∃ a : TilingLattice Ci, P.tile a = U)) →
             ((∀ (V : ProtoTile), ∀ (k : PartialOdometer), ((V, k) ∈ reverseTiles.zip reverseHs) →
             (∃ a : TilingLattice Ci, P.tile a = V)) → ((∀ (U : ProtoTile), ∀ (T : ProtoTile), ∀
-            (g : PartialOdometer), ∀ (h : PartialOdometer), (AncestorOdometer Ci.1.1 C0.1.1 U T g
+            (g : PartialOdometer), ∀ (h : PartialOdometer), (AncestorOdometer
+              Ci.val.val C0.val.val U T g
             h) → (U.cells ⊆ T.cells)) → (∀ (a : GaussianInt), ∀ (b : GaussianInt), ∀ (l : List
             GaussianInt), ∀ (r : List GaussianInt), (path = l ++ a :: b :: r) → (∃ U V :
             ProtoTile, ∃ g k : PartialOdometer, ∃ ia ib : TilingLattice Ci, U ∈ (tiles.drop
             1).dropLast ∧ (U, g) ∈ tiles.zip hs ∧ {a, b} ∈ FootprintEdges U ∧ AncestorOdometer
-            Ci.1.1 C0.1.1 U T0 g h0 ∧ V ∈ (reverseTiles.drop 1).dropLast ∧ (V, k) ∈
-            reverseTiles.zip reverseHs ∧ {a, b} ∈ FootprintEdges V ∧ AncestorOdometer Ci.1.1
-            C0.1.1 V T0' k h0' ∧ P.tile ia = U ∧ P.tile ib = V ∧ ia ≠ ib))))))) ) := by
+            Ci.val.val C0.val.val U T0 g h0 ∧ V ∈ (reverseTiles.drop 1).dropLast ∧ (V, k) ∈
+            reverseTiles.zip reverseHs ∧ {a, b} ∈ FootprintEdges V ∧ AncestorOdometer Ci.val.val
+            C0.val.val V T0' k h0' ∧ P.tile ia = U ∧ P.tile ib = V ∧ ia ≠ ib))))))) ) := by
   classical
   intro C0 Ci T0 T0' h0 h0' tiles reverseTiles hs reverseHs hdis path hedges P htiles_lattice
       forward_index reverse_index ancestor_cells a b l r hpathEdge
@@ -329,22 +330,25 @@ private theorem indexed_transition :
             (reverseTiles : List ProtoTile), ∀ (hs : List PartialOdometer), ∀ (reverseHs : List
             PartialOdometer), (Disjoint T0.cells T0'.cells) → (∀ (path : List GaussianInt), ∀ (P
             : PeriodicTileComplex ↥(TilingLattice Ci)), (∀ (U : ProtoTile), ∀ (T : ProtoTile), ∀
-            (g : PartialOdometer), ∀ (h : PartialOdometer), (AncestorOdometer Ci.1.1 C0.1.1 U T g
+            (g : PartialOdometer), ∀ (h : PartialOdometer), (AncestorOdometer
+              Ci.val.val C0.val.val U T g
             h) → (U.cells ⊆ T.cells)) → ((∀ (a : GaussianInt), ∀ (b : GaussianInt), ∀ (l : List
             GaussianInt), ∀ (r : List GaussianInt), (path = l ++ a :: b :: r) → (∃ U V :
             ProtoTile, ∃ g k : PartialOdometer, ∃ ia ib : TilingLattice Ci, U ∈ (tiles.drop
             1).dropLast ∧ (U, g) ∈ tiles.zip hs ∧ {a, b} ∈ FootprintEdges U ∧ AncestorOdometer
-            Ci.1.1 C0.1.1 U T0 g h0 ∧ V ∈ (reverseTiles.drop 1).dropLast ∧ (V, k) ∈
-            reverseTiles.zip reverseHs ∧ {a, b} ∈ FootprintEdges V ∧ AncestorOdometer Ci.1.1
-            C0.1.1 V T0' k h0' ∧ P.tile ia = U ∧ P.tile ib = V ∧ ia ≠ ib)) → (∀ (a :
+            Ci.val.val C0.val.val U T0 g h0 ∧ V ∈ (reverseTiles.drop 1).dropLast ∧ (V, k) ∈
+            reverseTiles.zip reverseHs ∧ {a, b} ∈ FootprintEdges V ∧ AncestorOdometer Ci.val.val
+            C0.val.val V T0' k h0' ∧ P.tile ia = U ∧ P.tile ib = V ∧ ia ≠ ib)) → (∀ (a :
             GaussianInt), ∀ (b : GaussianInt), ∀ (x : GaussianInt), ∀ (l : List GaussianInt), ∀
             (r : List GaussianInt), (path = l ++ a :: b :: r) → ((x = a ∨ x = b) → (∃ U V :
             ProtoTile, ∃ g k : PartialOdometer, ∃ ia ib : TilingLattice Ci, ∃ j : Fin 4, ({a, b}
             : Finset GaussianInt) = ![{x, x + ⟨0, 1⟩}, {x - 1, x}, {x - ⟨0, 1⟩, x}, {x, x + 1}] j
             ∧ U ∈ (tiles.drop 1).dropLast ∧ (U, g) ∈ tiles.zip hs ∧ {a, b} ∈ FootprintEdges U ∧
-            AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧ V ∈ (reverseTiles.drop 1).dropLast ∧ (V,
-            k) ∈ reverseTiles.zip reverseHs ∧ {a, b} ∈ FootprintEdges V ∧ AncestorOdometer Ci.1.1
-            C0.1.1 V T0' k h0' ∧ P.tile ia = U ∧ P.tile ib = V ∧ ia ≠ ib ∧
+            AncestorOdometer Ci.val.val C0.val.val U T0 g h0 ∧ V ∈ (reverseTiles.drop
+              1).dropLast ∧ (V,
+            k) ∈ reverseTiles.zip reverseHs ∧ {a, b} ∈ FootprintEdges V
+              ∧ AncestorOdometer Ci.val.val
+            C0.val.val V T0' k h0' ∧ P.tile ia = U ∧ P.tile ib = V ∧ ia ≠ ib ∧
             (LatticeVertexIncidentCell x j ∈ (P.tile ia).cells ∧ LatticeVertexIncidentCell x (j +
             1) ∈ (P.tile ib).cells ∨ LatticeVertexIncidentCell x j ∈ (P.tile ib).cells ∧
             LatticeVertexIncidentCell x (j + 1) ∈ (P.tile ia).cells)))))) ) := by
@@ -1182,7 +1186,8 @@ private theorem initialSector :
             GaussianInt), (path.head? = some EM.point) → (∀ (P : PeriodicTileComplex
             ↥(TilingLattice Ci)), ∀ (minusIndex : ↥(TilingLattice Ci)), (P.tile minusIndex =
             Rminus) → ((∀ (U : ProtoTile), ∀ (T : ProtoTile), ∀ (g : PartialOdometer), ∀ (h :
-            PartialOdometer), (AncestorOdometer Ci.1.1 C0.1.1 U T g h) → (U.cells ⊆ T.cells)) → (
+            PartialOdometer), (AncestorOdometer Ci.val.val C0.val.val U T g h)
+              → (U.cells ⊆ T.cells)) → (
         let owner : GaussianInt → TilingLattice Ci := fun c =>
           Classical.choose (PeriodicTileIndexedMultiplicityOne P c)
         (∀ (a : TilingLattice Ci), ∀ (b : TilingLattice Ci), (P.tile a = P.tile b) → (a = b)) →
@@ -1198,9 +1203,10 @@ private theorem initialSector :
             :: r) → ((x = a ∨ x = b) → (∃ U V : ProtoTile, ∃ g k : PartialOdometer, ∃ ia ib :
             TilingLattice Ci, ∃ j : Fin 4, ({a, b} : Finset GaussianInt) = ![{x, x + ⟨0, 1⟩},
             {x - 1, x}, {x - ⟨0, 1⟩, x}, {x, x + 1}] j ∧ U ∈ (tiles.drop 1).dropLast ∧ (U, g) ∈
-            tiles.zip hs ∧ {a, b} ∈ FootprintEdges U ∧ AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧
+            tiles.zip hs ∧ {a, b} ∈ FootprintEdges U ∧ AncestorOdometer Ci.val.val
+              C0.val.val U T0 g h0 ∧
             V ∈ (reverseTiles.drop 1).dropLast ∧ (V, k) ∈ reverseTiles.zip reverseHs ∧ {a, b} ∈
-            FootprintEdges V ∧ AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧ P.tile ia = U ∧
+            FootprintEdges V ∧ AncestorOdometer Ci.val.val C0.val.val V T0' k h0' ∧ P.tile ia = U ∧
             P.tile ib = V ∧ ia ≠ ib ∧ (LatticeVertexIncidentCell x j ∈ (P.tile ia).cells ∧
             LatticeVertexIncidentCell x (j + 1) ∈ (P.tile ib).cells ∨ LatticeVertexIncidentCell x
             j ∈ (P.tile ib).cells ∧ LatticeVertexIncidentCell x (j + 1) ∈ (P.tile ia).cells)))) →
@@ -1218,8 +1224,10 @@ private theorem initialSector :
             : PartialOdometer, ((∃ l r : List GaussianInt, path = l ++ x :: y :: r) ∨ (∃ l r :
             List GaussianInt, path = l ++ y :: x :: r)) ∧ U ≠ V ∧ {x, y} ∈ FootprintEdges U ∩
             FootprintEdges V ∧ U ∈ (tiles.drop 1).dropLast ∧ (U, g) ∈ tiles.zip hs ∧
-            AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧ V ∈ (reverseTiles.drop 1).dropLast ∧ (V,
-            k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧ ((x ∈
+            AncestorOdometer Ci.val.val C0.val.val U T0 g h0 ∧ V ∈ (reverseTiles.drop
+              1).dropLast ∧ (V,
+            k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.val.val C0.val.val
+              V T0' k h0' ∧ ((x ∈
             U.cells ∧ x - 1 - ⟨0, 1⟩ ∈ V.cells) ∨ (x ∈ V.cells ∧ x - 1 - ⟨0, 1⟩ ∈ U.cells) ∨ (x -
             1 ∈ U.cells ∧ x - ⟨0, 1⟩ ∈ V.cells) ∨ (x - 1 ∈ V.cells ∧ x - ⟨0, 1⟩ ∈
             U.cells)))))))))))))))))))))))) ) := by
@@ -1268,7 +1276,8 @@ private theorem terminalSector :
             GaussianInt), (path.getLast? = some EP.point) → (∀ (P : PeriodicTileComplex
             ↥(TilingLattice Ci)), ∀ (plusIndex : ↥(TilingLattice Ci)), (P.tile plusIndex = Rplus)
             → ((∀ (U : ProtoTile), ∀ (T : ProtoTile), ∀ (g : PartialOdometer), ∀ (h :
-            PartialOdometer), (AncestorOdometer Ci.1.1 C0.1.1 U T g h) → (U.cells ⊆ T.cells)) → (
+            PartialOdometer), (AncestorOdometer Ci.val.val C0.val.val U T g h)
+              → (U.cells ⊆ T.cells)) → (
         let owner : GaussianInt → TilingLattice Ci := fun c =>
           Classical.choose (PeriodicTileIndexedMultiplicityOne P c)
         (∀ (a : TilingLattice Ci), ∀ (b : TilingLattice Ci), (P.tile a = P.tile b) → (a = b)) →
@@ -1284,9 +1293,10 @@ private theorem terminalSector :
             :: r) → ((x = a ∨ x = b) → (∃ U V : ProtoTile, ∃ g k : PartialOdometer, ∃ ia ib :
             TilingLattice Ci, ∃ j : Fin 4, ({a, b} : Finset GaussianInt) = ![{x, x + ⟨0, 1⟩},
             {x - 1, x}, {x - ⟨0, 1⟩, x}, {x, x + 1}] j ∧ U ∈ (tiles.drop 1).dropLast ∧ (U, g) ∈
-            tiles.zip hs ∧ {a, b} ∈ FootprintEdges U ∧ AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧
+            tiles.zip hs ∧ {a, b} ∈ FootprintEdges U ∧ AncestorOdometer Ci.val.val
+              C0.val.val U T0 g h0 ∧
             V ∈ (reverseTiles.drop 1).dropLast ∧ (V, k) ∈ reverseTiles.zip reverseHs ∧ {a, b} ∈
-            FootprintEdges V ∧ AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧ P.tile ia = U ∧
+            FootprintEdges V ∧ AncestorOdometer Ci.val.val C0.val.val V T0' k h0' ∧ P.tile ia = U ∧
             P.tile ib = V ∧ ia ≠ ib ∧ (LatticeVertexIncidentCell x j ∈ (P.tile ia).cells ∧
             LatticeVertexIncidentCell x (j + 1) ∈ (P.tile ib).cells ∨ LatticeVertexIncidentCell x
             j ∈ (P.tile ib).cells ∧ LatticeVertexIncidentCell x (j + 1) ∈ (P.tile ia).cells)))) →
@@ -1303,8 +1313,10 @@ private theorem terminalSector :
             GaussianInt, ∃ U V : ProtoTile, ∃ g k : PartialOdometer, ((∃ l r : List GaussianInt,
             path = l ++ x :: y :: r) ∨ (∃ l r : List GaussianInt, path = l ++ y :: x :: r)) ∧ U ≠
             V ∧ {x, y} ∈ FootprintEdges U ∩ FootprintEdges V ∧ U ∈ (tiles.drop 1).dropLast ∧ (U,
-            g) ∈ tiles.zip hs ∧ AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧ V ∈ (reverseTiles.drop
-            1).dropLast ∧ (V, k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.1.1 C0.1.1 V
+            g) ∈ tiles.zip hs ∧ AncestorOdometer Ci.val.val C0.val.val U T0 g h0
+              ∧ V ∈ (reverseTiles.drop
+            1).dropLast ∧ (V, k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer
+              Ci.val.val C0.val.val V
             T0' k h0' ∧ ((x ∈ U.cells ∧ x - 1 - ⟨0, 1⟩ ∈ V.cells) ∨ (x ∈ V.cells ∧ x - 1 - ⟨0, 1⟩
             ∈ U.cells) ∨ (x - 1 ∈ U.cells ∧ x - ⟨0, 1⟩ ∈ V.cells) ∨ (x - 1 ∈ V.cells ∧ x - ⟨0, 1⟩
             ∈ U.cells))))))))))))))))))))))) ) := by
@@ -1370,7 +1382,7 @@ private theorem interiorSector :
             (outerLabel x j = 0)) → ((∀ (x : GaussianInt), ∀ (j : Fin 4),
             (LatticeVertexIncidentCell x j ∈ T0'.cells) → (outerLabel x j = 1)) → ((∀ (U :
             ProtoTile), ∀ (T : ProtoTile), ∀ (g : PartialOdometer), ∀ (h : PartialOdometer),
-            (AncestorOdometer Ci.1.1 C0.1.1 U T g h) → (U.cells ⊆ T.cells)) → (
+            (AncestorOdometer Ci.val.val C0.val.val U T g h) → (U.cells ⊆ T.cells)) → (
         let owner : GaussianInt → TilingLattice Ci := fun c =>
           Classical.choose (PeriodicTileIndexedMultiplicityOne P c);
         (∀ (c : GaussianInt), ∀ (a : TilingLattice Ci), (c ∈ (P.tile a).cells) → (owner c = a)) →
@@ -1392,9 +1404,11 @@ private theorem interiorSector :
             a :: b :: r) → ((x = a ∨ x = b) → (∃ U V : ProtoTile, ∃ g k : PartialOdometer, ∃ ia
             ib : TilingLattice Ci, ∃ j : Fin 4, ({a, b} : Finset GaussianInt) = ![{x, x + ⟨0,
             1⟩}, {x - 1, x}, {x - ⟨0, 1⟩, x}, {x, x + 1}] j ∧ U ∈ (tiles.drop 1).dropLast ∧ (U,
-            g) ∈ tiles.zip hs ∧ {a, b} ∈ FootprintEdges U ∧ AncestorOdometer Ci.1.1 C0.1.1 U T0 g
+            g) ∈ tiles.zip hs ∧ {a, b} ∈ FootprintEdges U ∧ AncestorOdometer
+              Ci.val.val C0.val.val U T0 g
             h0 ∧ V ∈ (reverseTiles.drop 1).dropLast ∧ (V, k) ∈ reverseTiles.zip reverseHs ∧ {a,
-            b} ∈ FootprintEdges V ∧ AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧ P.tile ia = U ∧
+            b} ∈ FootprintEdges V ∧ AncestorOdometer Ci.val.val C0.val.val V T0' k h0'
+              ∧ P.tile ia = U ∧
             P.tile ib = V ∧ ia ≠ ib ∧ (LatticeVertexIncidentCell x j ∈ (P.tile ia).cells ∧
             LatticeVertexIncidentCell x (j + 1) ∈ (P.tile ib).cells ∨ LatticeVertexIncidentCell x
             j ∈ (P.tile ib).cells ∧ LatticeVertexIncidentCell x (j + 1) ∈ (P.tile ia).cells)))) →
@@ -1410,8 +1424,10 @@ private theorem interiorSector :
             ∃ g k : PartialOdometer, ((∃ l r : List GaussianInt, path = l ++ x :: y :: r) ∨ (∃ l
             r : List GaussianInt, path = l ++ y :: x :: r)) ∧ U ≠ V ∧ {x, y} ∈ FootprintEdges U ∩
             FootprintEdges V ∧ U ∈ (tiles.drop 1).dropLast ∧ (U, g) ∈ tiles.zip hs ∧
-            AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧ V ∈ (reverseTiles.drop 1).dropLast ∧ (V,
-            k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧ ((x ∈
+            AncestorOdometer Ci.val.val C0.val.val U T0 g h0 ∧ V ∈ (reverseTiles.drop
+              1).dropLast ∧ (V,
+            k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.val.val C0.val.val
+              V T0' k h0' ∧ ((x ∈
             U.cells ∧ x - 1 - ⟨0, 1⟩ ∈ V.cells) ∨ (x ∈ V.cells ∧ x - 1 - ⟨0, 1⟩ ∈ U.cells) ∨ (x -
             1 ∈ U.cells ∧ x - ⟨0, 1⟩ ∈ V.cells) ∨ (x - 1 ∈ V.cells ∧ x - ⟨0, 1⟩ ∈
             U.cells))))))))))))))))))))))) ) := by
@@ -1530,7 +1546,7 @@ private theorem interiorSector :
 end LocalSectorConclusions
 
 theorem P4366T2LocalSectors
-    (C0 Ci : BandCircle) (hlarge : 1 < Ci.1.1.1)
+    (C0 Ci : BandCircle) (hlarge : 1 < Ci.val.val.1)
     (T0 T0' : ProtoTile) (h0 h0' : PartialOdometer)
     (orientation : Bool) (base Rminus Rplus : ProtoTile)
     (tiles reverseTiles : List ProtoTile) (hs reverseHs : List PartialOdometer)
@@ -1562,10 +1578,10 @@ theorem P4366T2LocalSectors
       path = l ++ a :: b :: r →
       (∃ U g, U ∈ (tiles.drop 1).dropLast ∧ (U, g) ∈ tiles.zip hs ∧
         {a, b} ∈ FootprintEdges U ∧
-        AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0) ∧
+        AncestorOdometer Ci.val.val C0.val.val U T0 g h0) ∧
       (∃ V k, V ∈ (reverseTiles.drop 1).dropLast ∧
         (V, k) ∈ reverseTiles.zip reverseHs ∧ {a, b} ∈ FootprintEdges V ∧
-        AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0')) :
+        AncestorOdometer Ci.val.val C0.val.val V T0' k h0')) :
     ∀ x, x ∈ path →
       (∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨
           y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ →
@@ -1575,10 +1591,10 @@ theorem P4366T2LocalSectors
           (∃ l r : List GaussianInt, path = l ++ y :: x :: r)) ∧
         U ≠ V ∧ {x, y} ∈ FootprintEdges U ∩ FootprintEdges V ∧
         U ∈ (tiles.drop 1).dropLast ∧ (U, g) ∈ tiles.zip hs ∧
-        AncestorOdometer Ci.1.1 C0.1.1 U T0 g h0 ∧
+        AncestorOdometer Ci.val.val C0.val.val U T0 g h0 ∧
         V ∈ (reverseTiles.drop 1).dropLast ∧
         (V, k) ∈ reverseTiles.zip reverseHs ∧
-        AncestorOdometer Ci.1.1 C0.1.1 V T0' k h0' ∧
+        AncestorOdometer Ci.val.val C0.val.val V T0' k h0' ∧
         ((x ∈ U.cells ∧ x - 1 - ⟨0, 1⟩ ∈ V.cells) ∨
           (x ∈ V.cells ∧ x - 1 - ⟨0, 1⟩ ∈ U.cells) ∨
           (x - 1 ∈ U.cells ∧ x - ⟨0, 1⟩ ∈ V.cells) ∨
@@ -1618,9 +1634,9 @@ theorem P4366T2LocalSectors
     obtain ⟨plusIndex, hplusIndex⟩ := regular_index Rplus
       (hfamily Rplus (List.mem_of_getLast? hlast))
     have ancestor_cells (U T : ProtoTile) (g h : PartialOdometer)
-        (hanc : AncestorOdometer Ci.1.1 C0.1.1 U T g h) :
+        (hanc : AncestorOdometer Ci.val.val C0.val.val U T g h) :
         U.cells ⊆ T.cells :=
-      P4158T1AncestorCells Ci.1.1 C0.1.1 U T hanc.2.1
+      P4158T1AncestorCells Ci.val.val C0.val.val U T hanc.2.1
     let owner : GaussianInt → TilingLattice Ci := fun c =>
       Classical.choose (PeriodicTileIndexedMultiplicityOne P c)
     have owner_cell (c : GaussianInt) : c ∈ (P.tile (owner c)).cells :=

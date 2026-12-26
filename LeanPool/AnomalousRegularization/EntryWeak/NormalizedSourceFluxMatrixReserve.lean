@@ -296,10 +296,10 @@ theorem weakPassage_output_order_bound (P : ProvParams) (Mn : WeakMenu)
   have ho := (ht v u γ).2
   rw [(he v u γ).1] at ho
   change (G'.fam.identity v u γ).maxOrder =
-    ((e v u γ).1.weakTag P G.level rW Mn.η0).maxOrder at ho
+    ((e v u γ).val.weakTag P G.level rW Mn.η0).maxOrder at ho
   rw [weakSource_tag_order] at ho
   rw [ho]
-  exact weakSource_degree_le (e v u γ).1 Mn.N Mn.R Din hDin (e v u γ).2.1
+  exact weakSource_degree_le (e v u γ).val Mn.N Mn.R Din hDin (e v u γ).property.1
 
 end AVRegularity.EntryWeakProofs
 end
@@ -424,13 +424,13 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSp
   {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 theorem stagePath_rank_span (G : GenStage D hr Dm b j₀)
-    (he : ∀ (v u : CompIn G.comps), G.fam.Γ v u → weakComponentRank u.1 < weakComponentRank v.1)
+    (he : ∀ (v u : CompIn G.comps), G.fam.Γ v u → weakComponentRank u.val < weakComponentRank v.val)
     (h : ℕ) (hh : 1 ≤ h) (π : StagePath G h) :
     weakComponentRank π.src + h ≤ weakComponentRank π.tgt := by
   have hp : 0 < h := by omega
   have main : ∀ j (hj : j < h),
-      weakComponentRank (π.step ⟨0, hp⟩).2.1.1 + j + 1 ≤
-        weakComponentRank (π.step ⟨j, hj⟩).1.1 := by
+      weakComponentRank (π.step ⟨0, hp⟩).2.1.val + j + 1 ≤
+        weakComponentRank (π.step ⟨j, hj⟩).1.val := by
     intro j
     induction j with
     | zero =>
@@ -441,14 +441,14 @@ theorem stagePath_rank_span (G : GenStage D hr Dm b j₀)
         have hj' : j < h := by omega
         have hi := ih hj'
         have hb := he _ _ (π.step ⟨j + 1, hj⟩).2.2
-        have hjn := congrArg (fun c : CompIn G.comps => weakComponentRank c.1) (π.joined j hj)
+        have hjn := congrArg (fun c : CompIn G.comps => weakComponentRank c.val) (π.joined j hj)
         omega
   have hx := main (h - 1) (by omega)
   simpa only [StagePath.src, StagePath.tgt, dite_eq_left hp,
     Nat.add_assoc, Nat.sub_add_cancel hh] using hx
 
 theorem stagePath_length_le_rank_bound (G : GenStage D hr Dm b j₀)
-    (he : ∀ (v u : CompIn G.comps), G.fam.Γ v u → weakComponentRank u.1 < weakComponentRank v.1)
+    (he : ∀ (v u : CompIn G.comps), G.fam.Γ v u → weakComponentRank u.val < weakComponentRank v.val)
     (B : ℕ) (hB : ∀ c ∈ G.comps, weakComponentRank c ≤ B)
     (h : ℕ) (π : StagePath G h) : h ≤ B := by
   by_cases hh : h = 0
@@ -456,13 +456,13 @@ theorem stagePath_length_le_rank_bound (G : GenStage D hr Dm b j₀)
     exact Nat.zero_le _
   · have hp : 0 < h := Nat.pos_of_ne_zero hh
     have ht : π.tgt ∈ G.comps := by
-      simpa only [StagePath.tgt, dite_eq_left hp] using (π.step ⟨h - 1, by omega⟩).1.2
+      simpa only [StagePath.tgt, dite_eq_left hp] using (π.step ⟨h - 1, by omega⟩).1.property
     have hs := stagePath_rank_span G he h (by omega) π
     have hb := hB π.tgt ht
     omega
 
 theorem weakSource_strict_rank (G : GenStage D hr Dm b j₀)
-    (he : ∀ (v u : CompIn G.comps), G.fam.Γ v u → weakComponentRank u.1 < weakComponentRank v.1)
+    (he : ∀ (v u : CompIn G.comps), G.fam.Γ v u → weakComponentRank u.val < weakComponentRank v.val)
     (N R Din : ℕ) (s : WeakSource G) (hs : s.Valid N R Din) :
     weakComponentRank (s.srcComp G.level) < weakComponentRank (s.tgtComp G.level) := by
   cases s with
@@ -478,12 +478,14 @@ theorem weakSource_strict_rank (G : GenStage D hr Dm b j₀)
 
 theorem weakPassage_strict_rank (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din : ℕ)
     (G G' : GenStage D hr Dm b j₀) (hp : IsWeakPassage D P Mn rW Din G G')
-    (he : ∀ (v u : CompIn G.comps), G.fam.Γ v u → weakComponentRank u.1 < weakComponentRank v.1) :
-    ∀ (v u : CompIn G'.comps), G'.fam.Γ v u → weakComponentRank u.1 < weakComponentRank v.1 := by
+    (he : ∀ (v u : CompIn G.comps), G.fam.Γ v u → weakComponentRank u.val < weakComponentRank
+      v.val) :
+    ∀ (v u : CompIn G'.comps), G'.fam.Γ v u → weakComponentRank u.val < weakComponentRank v.val
+      := by
   obtain ⟨_, _, _, _, _, e, _, _, _, _, _, _, _⟩ := hp
   intro v u γ
-  have hs := (e v u γ).2
-  have hh := weakSource_strict_rank G he Mn.N Mn.R Din (e v u γ).1 hs.1
+  have hs := (e v u γ).property
+  have hh := weakSource_strict_rank G he Mn.N Mn.R Din (e v u γ).val hs.1
   rw [hs.2.1, hs.2.2] at hh
   exact hh
 
@@ -769,11 +771,11 @@ theorem weakConstruction_rank_bounds (P : ProvParams) (Mn : WeakMenu)
     (i : ℕ) (hi : M ≤ i) (hit : i ≤ M + J) :
     (∀ c ∈ (stage i).comps, weakComponentRank c ≤ (M + J - i) * Mn.R) ∧
     (∀ (v u : CompIn (stage i).comps), (stage i).fam.Γ v u →
-      weakComponentRank u.1 < weakComponentRank v.1) := by
+      weakComponentRank u.val < weakComponentRank v.val) := by
   have main : ∀ n, n ≤ J →
       (∀ c ∈ (stage (M + J - n)).comps, weakComponentRank c ≤ n * Mn.R) ∧
       (∀ (v u : CompIn (stage (M + J - n)).comps), (stage (M + J - n)).fam.Γ v u →
-        weakComponentRank u.1 < weakComponentRank v.1) := by
+        weakComponentRank u.val < weakComponentRank v.val) := by
     intro n
     induction n with
     | zero =>
@@ -805,14 +807,14 @@ theorem weakConstruction_rank_bounds (P : ProvParams) (Mn : WeakMenu)
             (1 + (M + J - (M + J - n)) * Mn.N)
             (stage (M + J - n)) (stage (M + J - n - 1)) hp he
           exact Eq.mp (congrArg (fun l => ∀ (v u : CompIn (stage l).comps),
-            (stage l).fam.Γ v u → weakComponentRank u.1 < weakComponentRank v.1) heq) hs
+            (stage l).fam.Γ v u → weakComponentRank u.val < weakComponentRank v.val) heq) hs
   have hn : M + J - i ≤ J := by omega
   have heq : M + J - (M + J - i) = i := by omega
   obtain ⟨hb, he⟩ := main (M + J - i) hn
   refine ⟨?_, ?_⟩
   · simpa only [heq] using hb
   · exact Eq.mp (congrArg (fun l => ∀ (v u : CompIn (stage l).comps),
-      (stage l).fam.Γ v u → weakComponentRank u.1 < weakComponentRank v.1) heq) he
+      (stage l).fam.Γ v u → weakComponentRank u.val < weakComponentRank v.val) heq) he
 
 theorem weakConstruction_path_length_bound (P : ProvParams) (Mn : WeakMenu)
     (M J r : ℕ) (rW : ℝ) (stage : ℕ → GenStage D hr Dm b j₀)
@@ -942,7 +944,7 @@ theorem weakFamilyPathEdges_nil_above_stage_order (G : GenStage D hr Dm bw j₀)
     (hK : G.maxOrderBound K) {h : ℕ} (π : StagePath G h)
     (p : OddSlot) (c : StageCtx D bw j₀ G.level p) (ρ : ℝ)
     (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (hd : K < d.val) :
-    (familyLiftData D G.level p.1 c.1 ρ (pathEdges G π p c)).edge v u d = [] := by
+    (familyLiftData D G.level p.val c.val ρ (pathEdges G π p c)).edge v u d = [] := by
   change (pathEdges G π p c v u d).map _ = []
   rw [pathEdges_nil_above_stage_order G K hK π p c v u d hd]
   rfl

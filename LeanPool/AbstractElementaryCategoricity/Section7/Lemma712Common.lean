@@ -144,23 +144,23 @@ theorem infra_712u_packed_limit (E : WithTop L.δ ≃o WithTop L'.δ) (k : WithT
     (hs : ∀ i, ¬ i ⋖ k) (hne : ∃ i, i < k) (hcard : #(WithTop L.δ) ≤ μ)
     (N : Set.Iio k → P.scheme.Object μ hμ) (G G' : Set.Iio k → μ.ord.ToType → μ.ord.ToType)
     (n : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType)
-    (hG : ∀ i, Infra712uIsArr (C.stage i.1) (N i) (G i))
-    (hG' : ∀ i, Infra712uIsArr (C'.stage (E i.1)) (N i) (G' i))
+    (hG : ∀ i, Infra712uIsArr (C.stage i.val) (N i) (G i))
+    (hG' : ∀ i, Infra712uIsArr (C'.stage (E i.val)) (N i) (G' i))
     (hn : ∀ i j, i ≤ j → Infra712uIsArr (N i) (N j) (n i j))
     (hnid : ∀ i x, n i i x = x)
     (hntr : ∀ i j l, i ≤ j → j ≤ l → ∀ x, n i l x = n j l (n i j x))
     (hnG : ∀ i j (h : i ≤ j) x,
-      n i j (G i x) = G j ((C.step (show i.1 ≤ j.1 from h)).onVertex PUnit.unit x))
+      n i j (G i x) = G j ((C.step (show i.val ≤ j.val from h)).onVertex PUnit.unit x))
     (hnG' : ∀ i j (h : i ≤ j) x,
-      n i j (G' i x) = G' j ((C'.step (E.monotone (show i.1 ≤ j.1 from h))).onVertex PUnit.unit
+      n i j (G' i x) = G' j ((C'.step (E.monotone (show i.val ≤ j.val from h))).onVertex PUnit.unit
         x)) :
     ∃ (U : P.scheme.Object μ hμ) (Gk Gk' : μ.ord.ToType → μ.ord.ToType)
       (l : Set.Iio k → μ.ord.ToType → μ.ord.ToType),
       Infra712uIsArr (C.stage k) U Gk ∧ Infra712uIsArr (C'.stage (E k)) U Gk' ∧
       (∀ i, Infra712uIsArr (N i) U (l i)) ∧
       (∀ i j, i ≤ j → ∀ x, l j (n i j x) = l i x) ∧
-      (∀ i x, Gk ((C.step (le_of_lt i.2)).onVertex PUnit.unit x) = l i (G i x)) ∧
-      (∀ i x, Gk' ((C'.step (E.monotone (le_of_lt i.2))).onVertex PUnit.unit x) =
+      (∀ i x, Gk ((C.step (le_of_lt i.property)).onVertex PUnit.unit x) = l i (G i x)) ∧
+      (∀ i x, Gk' ((C'.step (E.monotone (le_of_lt i.property))).onVertex PUnit.unit x) =
         l i (G' i x)) := by
   classical
   obtain ⟨i0, hi0⟩ := hne
@@ -186,10 +186,11 @@ theorem infra_712u_packed_limit (E : WithTop L.δ ≃o WithTop L'.δ) (k : WithT
     intro a b h x
     rw [← hst h x]
     exact DFunLike.congr_fun (congrArg (fun f => f.onVertex PUnit.unit) (hleg h)) x
-  obtain ⟨f, hf⟩ := infra_712u_factor_continuous hμ hι (fun a : Set.Iio k => C.stage a.1)
-    (fun {a b} h => C.step h) (fun a => infra_712u_step_refl C a.1)
-    (fun h₁ h₂ => infra_712u_step_trans C h₁ h₂) (C.stage k) (fun a => C.step (le_of_lt a.2))
-    (fun {a b} h => (infra_712u_step_trans C (a := a.1) (b := b.1) h (le_of_lt b.2)).symm)
+  obtain ⟨f, hf⟩ := infra_712u_factor_continuous hμ hι (fun a : Set.Iio k => C.stage a.val)
+    (fun {a b} h => C.step h) (fun a => infra_712u_step_refl C a.val)
+    (fun h₁ h₂ => infra_712u_step_trans C h₁ h₂) (C.stage k) (fun a => C.step (le_of_lt a.property))
+    (fun {a b} h => (infra_712u_step_trans C (a := a.val) (b := b.val) h
+      (le_of_lt b.property)).symm)
     (fun x => by
       obtain ⟨i, h, y, hy⟩ := C.continuous k hs ⟨i0, hi0⟩ PUnit.unit x
       exact ⟨⟨i, h⟩, y, hy⟩)
@@ -203,11 +204,12 @@ theorem infra_712u_packed_limit (E : WithTop L.δ ≃o WithTop L'.δ) (k : WithT
   have hs' : ∀ i', ¬ i' ⋖ E k := fun i' hc => by
     obtain ⟨i, rfl⟩ := E.surjective i'
     exact hs i ((apply_covBy_apply_iff E).1 hc)
-  obtain ⟨f', hf'⟩ := infra_712u_factor_continuous hμ hι (fun a : Set.Iio k => C'.stage (E a.1))
-    (fun {a b} h => C'.step (E.monotone h)) (fun a => infra_712u_step_refl C' (E a.1))
+  obtain ⟨f', hf'⟩ := infra_712u_factor_continuous hμ hι (fun a : Set.Iio k => C'.stage (E a.val))
+    (fun {a b} h => C'.step (E.monotone h)) (fun a => infra_712u_step_refl C' (E a.val))
     (fun h₁ h₂ => infra_712u_step_trans C' _ _) (C'.stage (E k))
-    (fun a => C'.step (E.monotone (le_of_lt a.2)))
-    (fun {a b} h => (infra_712u_step_trans C' (E.monotone h) (E.monotone (le_of_lt b.2))).symm)
+    (fun a => C'.step (E.monotone (le_of_lt a.property)))
+    (fun {a b} h => (infra_712u_step_trans C' (E.monotone h)
+      (E.monotone (le_of_lt b.property))).symm)
     (fun x => by
       obtain ⟨i', h, y, hy⟩ := C'.continuous (E k) hs' ⟨E i0, E.strictMono hi0⟩ PUnit.unit x
       obtain ⟨i, rfl⟩ := E.surjective i'
@@ -239,122 +241,133 @@ theorem infra_712u_packed_limit_cofinal (E : WithTop L.δ ≃o WithTop L'.δ) (k
     (hne : ∃ i, i < k)
     (N : Set.Iio k → P.scheme.Object μ hμ) (G G' : Set.Iio k → μ.ord.ToType → μ.ord.ToType)
     (n : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType)
-    (hG : ∀ i, Infra712uIsArr (C.stage i.1) (N i) (G i))
-    (hG' : ∀ i, Infra712uIsArr (C'.stage (E i.1)) (N i) (G' i))
+    (hG : ∀ i, Infra712uIsArr (C.stage i.val) (N i) (G i))
+    (hG' : ∀ i, Infra712uIsArr (C'.stage (E i.val)) (N i) (G' i))
     (hn : ∀ i j, i ≤ j → Infra712uIsArr (N i) (N j) (n i j))
     (hnid : ∀ i x, n i i x = x)
     (hntr : ∀ i j l, i ≤ j → j ≤ l → ∀ x, n i l x = n j l (n i j x))
     (hnG : ∀ i j (h : i ≤ j) x,
-      n i j (G i x) = G j ((C.step (show i.1 ≤ j.1 from h)).onVertex PUnit.unit x))
+      n i j (G i x) = G j ((C.step (show i.val ≤ j.val from h)).onVertex PUnit.unit x))
     (hnG' : ∀ i j (h : i ≤ j) x,
-      n i j (G' i x) = G' j ((C'.step (E.monotone (show i.1 ≤ j.1 from h))).onVertex PUnit.unit
+      n i j (G' i x) = G' j ((C'.step (E.monotone (show i.val ≤ j.val from h))).onVertex PUnit.unit
         x)) :
     ∃ (U : P.scheme.Object μ hμ) (Gk Gk' : μ.ord.ToType → μ.ord.ToType)
       (l : Set.Iio k → μ.ord.ToType → μ.ord.ToType),
       Infra712uIsArr (C.stage k) U Gk ∧ Infra712uIsArr (C'.stage (E k)) U Gk' ∧
       (∀ i, Infra712uIsArr (N i) U (l i)) ∧
       (∀ i j, i ≤ j → ∀ x, l j (n i j x) = l i x) ∧
-      (∀ i x, Gk ((C.step (le_of_lt i.2)).onVertex PUnit.unit x) = l i (G i x)) ∧
-      (∀ i x, Gk' ((C'.step (E.monotone (le_of_lt i.2))).onVertex PUnit.unit x) =
+      (∀ i x, Gk ((C.step (le_of_lt i.property)).onVertex PUnit.unit x) = l i (G i x)) ∧
+      (∀ i x, Gk' ((C'.step (E.monotone (le_of_lt i.property))).onVertex PUnit.unit x) =
         l i (G' i x)) := by
   classical
   obtain ⟨i0, hi0⟩ := hne
   obtain ⟨d0, hd0, -⟩ := hcof ⟨i0, hi0⟩
   have : Nonempty D := ⟨⟨d0, hd0⟩⟩
   let st : ∀ {a b : D}, a ≤ b →
-      SystemArrow K oneVertexShape (P.scheme.asSystem hμ (N a.1)) (P.scheme.asSystem hμ (N b.1)) :=
-    fun {a b} h => (hn a.1 b.1 h).arr
-  have hst : ∀ {a b : D} (h : a ≤ b) x, (st h).onVertex PUnit.unit x = n a.1 b.1 x :=
-    fun {a b} h x => (hn a.1 b.1 h).arr_apply x
+      SystemArrow K oneVertexShape (P.scheme.asSystem hμ (N a.val))
+        (P.scheme.asSystem hμ (N b.val)) :=
+    fun {a b} h => (hn a.val b.val h).arr
+  have hst : ∀ {a b : D} (h : a ≤ b) x, (st h).onVertex PUnit.unit x = n a.val b.val x :=
+    fun {a b} h x => (hn a.val b.val h).arr_apply x
   have hrefl : ∀ a, st (le_refl a) = SystemArrow.refl _ := fun a =>
-    infra_712u_arrow_ext fun x => (hst (le_refl a) x).trans (hnid a.1 x)
+    infra_712u_arrow_ext fun x => (hst (le_refl a) x).trans (hnid a.val x)
   have htrans : ∀ {a b c : D} (h₁ : a ≤ b) (h₂ : b ≤ c),
       st (h₁.trans h₂) = SystemArrow.comp (st h₁) (st h₂) := fun {a b c} h₁ h₂ =>
     infra_712u_arrow_ext fun x => by
       change (st (h₁.trans h₂)).onVertex PUnit.unit x =
         (st h₂).onVertex PUnit.unit ((st h₁).onVertex PUnit.unit x)
       rw [hst (h₁.trans h₂), hst h₂, hst h₁]
-      exact hntr a.1 b.1 c.1 h₁ h₂ x
+      exact hntr a.val b.val c.val h₁ h₂ x
   obtain ⟨U, leg, -, hleg, -, -, -⟩ :=
-    infra_78_chain_union_kappa hμ hD (fun a : D => N a.1) st hrefl htrans
+    infra_78_chain_union_kappa hμ hD (fun a : D => N a.val) st hrefl htrans
   have hlegp : ∀ {a b : D} (h : a ≤ b) x,
-      (leg b).onVertex PUnit.unit (n a.1 b.1 x) = (leg a).onVertex PUnit.unit x := by
+      (leg b).onVertex PUnit.unit (n a.val b.val x) = (leg a).onVertex PUnit.unit x := by
     intro a b h x
     rw [← hst h x]
     exact DFunLike.congr_fun (congrArg (fun f => f.onVertex PUnit.unit) (hleg h)) x
   -- the entry of an arbitrary earlier stage, through a cofinal index above it
   let dOf : Set.Iio k → D := fun i => ⟨(hcof i).choose, (hcof i).choose_spec.1⟩
-  have hdOf : ∀ i, i ≤ (dOf i).1 := fun i => (hcof i).choose_spec.2
+  have hdOf : ∀ i, i ≤ (dOf i).val := fun i => (hcof i).choose_spec.2
   let l : Set.Iio k → μ.ord.ToType → μ.ord.ToType :=
-    fun i x => (leg (dOf i)).onVertex PUnit.unit (n i (dOf i).1 x)
-  have hl_any : ∀ i (d : D), i ≤ d.1 → ∀ x, l i x = (leg d).onVertex PUnit.unit (n i d.1 x) := by
+    fun i x => (leg (dOf i)).onVertex PUnit.unit (n i (dOf i).val x)
+  have hl_any : ∀ i (d : D), i ≤ d.val → ∀ x,
+      l i x = (leg d).onVertex PUnit.unit (n i d.val x) := by
     intro i d hid x
     rcases le_total (dOf i) d with h | h
-    · change (leg (dOf i)).onVertex PUnit.unit (n i (dOf i).1 x) = _
-      rw [← hlegp h, ← hntr i (dOf i).1 d.1 (hdOf i) h x]
-    · change (leg (dOf i)).onVertex PUnit.unit (n i (dOf i).1 x) = _
-      rw [← hlegp h, ← hntr i d.1 (dOf i).1 hid h x]
-  obtain ⟨f, hf⟩ := infra_712u_factor_continuous hμ hD (fun a : D => C.stage a.1.1)
-    (fun {a b} h => C.step h) (fun a => infra_712u_step_refl C a.1.1)
-    (fun h₁ h₂ => infra_712u_step_trans C h₁ h₂) (C.stage k) (fun a => C.step (le_of_lt a.1.2))
-    (fun {a b} h => (infra_712u_step_trans C (a := a.1.1) (b := b.1.1) h (le_of_lt b.1.2)).symm)
+    · change (leg (dOf i)).onVertex PUnit.unit (n i (dOf i).val x) = _
+      rw [← hlegp h, ← hntr i (dOf i).val d.val (hdOf i) h x]
+    · change (leg (dOf i)).onVertex PUnit.unit (n i (dOf i).val x) = _
+      rw [← hlegp h, ← hntr i d.val (dOf i).val hid h x]
+  obtain ⟨f, hf⟩ := infra_712u_factor_continuous hμ hD (fun a : D => C.stage a.val.val)
+    (fun {a b} h => C.step h) (fun a => infra_712u_step_refl C a.val.val)
+    (fun h₁ h₂ => infra_712u_step_trans C h₁ h₂) (C.stage k)
+      (fun a => C.step (le_of_lt a.val.property))
+    (fun {a b} h =>
+      (infra_712u_step_trans C (a := a.val.val) (b := b.val.val) h
+        (le_of_lt b.val.property)).symm)
     (fun x => by
       obtain ⟨i, h, y, hy⟩ := C.continuous k hs ⟨i0, hi0⟩ PUnit.unit x
       obtain ⟨d, hd, hid⟩ := hcof ⟨i, h⟩
-      refine ⟨⟨d, hd⟩, (C.step (show i ≤ d.1 from hid)).onVertex PUnit.unit y, ?_⟩
+      refine ⟨⟨d, hd⟩, (C.step (show i ≤ d.val from hid)).onVertex PUnit.unit y, ?_⟩
       rw [← hy]
-      exact DFunLike.congr_fun (C.step_comp (show i ≤ d.1 from hid) (le_of_lt d.2) PUnit.unit) y)
-    (fun a => SystemArrow.comp (hG a.1).arr (leg a))
+      exact DFunLike.congr_fun
+        (C.step_comp (show i ≤ d.val from hid) (le_of_lt d.property) PUnit.unit) y)
+    (fun a => SystemArrow.comp (hG a.val).arr (leg a))
     (fun {a b} h => infra_712u_arrow_ext fun x => by
-      change (leg b).onVertex PUnit.unit ((hG b.1).arr.onVertex PUnit.unit
+      change (leg b).onVertex PUnit.unit ((hG b.val).arr.onVertex PUnit.unit
         ((C.step h).onVertex PUnit.unit x)) =
-        (leg a).onVertex PUnit.unit ((hG a.1).arr.onVertex PUnit.unit x)
-      rw [(hG b.1).arr_apply, (hG a.1).arr_apply, ← hnG a.1 b.1 h x]
+        (leg a).onVertex PUnit.unit ((hG a.val).arr.onVertex PUnit.unit x)
+      rw [(hG b.val).arr_apply, (hG a.val).arr_apply, ← hnG a.val b.val h x]
       exact hlegp h _)
   have hs' : ∀ i', ¬ i' ⋖ E k := fun i' hc => by
     obtain ⟨i, rfl⟩ := E.surjective i'
     exact hs i ((apply_covBy_apply_iff E).1 hc)
-  obtain ⟨f', hf'⟩ := infra_712u_factor_continuous hμ hD (fun a : D => C'.stage (E a.1.1))
-    (fun {a b} h => C'.step (E.monotone h)) (fun a => infra_712u_step_refl C' (E a.1.1))
+  obtain ⟨f', hf'⟩ := infra_712u_factor_continuous hμ hD (fun a : D => C'.stage (E a.val.val))
+    (fun {a b} h => C'.step (E.monotone h)) (fun a => infra_712u_step_refl C' (E a.val.val))
     (fun h₁ h₂ => infra_712u_step_trans C' _ _) (C'.stage (E k))
-    (fun a => C'.step (E.monotone (le_of_lt a.1.2)))
-    (fun {a b} h => (infra_712u_step_trans C' (E.monotone h) (E.monotone (le_of_lt b.1.2))).symm)
+    (fun a => C'.step (E.monotone (le_of_lt a.val.property)))
+    (fun {a b} h =>
+      (infra_712u_step_trans C' (E.monotone h)
+        (E.monotone (le_of_lt b.val.property))).symm)
     (fun x => by
       obtain ⟨i', h, y, hy⟩ := C'.continuous (E k) hs' ⟨E i0, E.strictMono hi0⟩ PUnit.unit x
       obtain ⟨i, rfl⟩ := E.surjective i'
       obtain ⟨d, hd, hid⟩ := hcof ⟨i, E.lt_iff_lt.1 h⟩
-      refine ⟨⟨d, hd⟩, (C'.step (E.monotone (show i ≤ d.1 from hid))).onVertex PUnit.unit y, ?_⟩
+      refine ⟨⟨d, hd⟩, (C'.step (E.monotone (show i ≤ d.val from hid))).onVertex PUnit.unit y, ?_⟩
       rw [← hy]
-      exact DFunLike.congr_fun (C'.step_comp (E.monotone (show i ≤ d.1 from hid))
-        (E.monotone (le_of_lt d.2)) PUnit.unit) y)
-    (fun a => SystemArrow.comp (hG' a.1).arr (leg a))
+      exact DFunLike.congr_fun (C'.step_comp (E.monotone (show i ≤ d.val from hid))
+        (E.monotone (le_of_lt d.property)) PUnit.unit) y)
+    (fun a => SystemArrow.comp (hG' a.val).arr (leg a))
     (fun {a b} h => infra_712u_arrow_ext fun x => by
-      change (leg b).onVertex PUnit.unit ((hG' b.1).arr.onVertex PUnit.unit
+      change (leg b).onVertex PUnit.unit ((hG' b.val).arr.onVertex PUnit.unit
         ((C'.step (E.monotone h)).onVertex PUnit.unit x)) =
-        (leg a).onVertex PUnit.unit ((hG' a.1).arr.onVertex PUnit.unit x)
-      rw [(hG' b.1).arr_apply, (hG' a.1).arr_apply, ← hnG' a.1 b.1 h x]
+        (leg a).onVertex PUnit.unit ((hG' a.val).arr.onVertex PUnit.unit x)
+      rw [(hG' b.val).arr_apply, (hG' a.val).arr_apply, ← hnG' a.val b.val h x]
       exact hlegp h _)
   refine ⟨U, fun x => f.onVertex PUnit.unit x, fun x => f'.onVertex PUnit.unit x, l,
     Infra712uIsArr.of_arrow f, Infra712uIsArr.of_arrow f', fun i => ?_,
     fun i j hij x => ?_, fun i x => ?_, fun i x => ?_⟩
-  · have := (hn i (dOf i).1 (hdOf i)).comp (Infra712uIsArr.of_arrow (leg (dOf i)))
+  · have := (hn i (dOf i).val (hdOf i)).comp (Infra712uIsArr.of_arrow (leg (dOf i)))
     exact this
   · rw [hl_any j (dOf j) (hdOf j), hl_any i (dOf j) (hij.trans (hdOf j)),
-      hntr i j (dOf j).1 hij (hdOf j)]
+      hntr i j (dOf j).val hij (hdOf j)]
   · -- `M_i → M_d → M_k`
-    have e1 := DFunLike.congr_fun (C.step_comp (show i.1 ≤ (dOf i).1.1 from hdOf i)
-      (le_of_lt (dOf i).1.2) PUnit.unit) x
-    change f.onVertex PUnit.unit ((C.step (le_of_lt i.2)).onVertex PUnit.unit x) = l i (G i x)
+    have e1 := DFunLike.congr_fun (C.step_comp (show i.val ≤ (dOf i).val.val from hdOf i)
+      (le_of_lt (dOf i).val.property) PUnit.unit) x
+    change f.onVertex PUnit.unit ((C.step (le_of_lt i.property)).onVertex PUnit.unit x) =
+      l i (G i x)
     exact (congrArg (f.onVertex PUnit.unit) e1.symm).trans ((hf (dOf i) _).trans
-      ((congrArg ((leg (dOf i)).onVertex PUnit.unit) ((hG (dOf i).1).arr_apply _)).trans
-        (congrArg ((leg (dOf i)).onVertex PUnit.unit) (hnG i (dOf i).1 (hdOf i) x).symm)))
-  · have e1 := DFunLike.congr_fun (C'.step_comp (E.monotone (show i.1 ≤ (dOf i).1.1 from hdOf i))
-      (E.monotone (le_of_lt (dOf i).1.2)) PUnit.unit) x
-    change f'.onVertex PUnit.unit ((C'.step (E.monotone (le_of_lt i.2))).onVertex PUnit.unit x) =
+      ((congrArg ((leg (dOf i)).onVertex PUnit.unit) ((hG (dOf i).val).arr_apply _)).trans
+        (congrArg ((leg (dOf i)).onVertex PUnit.unit) (hnG i (dOf i).val (hdOf i) x).symm)))
+  · have e1 := DFunLike.congr_fun
+      (C'.step_comp (E.monotone (show i.val ≤ (dOf i).val.val from hdOf i))
+      (E.monotone (le_of_lt (dOf i).val.property)) PUnit.unit) x
+    change f'.onVertex PUnit.unit
+        ((C'.step (E.monotone (le_of_lt i.property))).onVertex PUnit.unit x) =
       l i (G' i x)
     exact (congrArg (f'.onVertex PUnit.unit) e1.symm).trans ((hf' (dOf i) _).trans
-      ((congrArg ((leg (dOf i)).onVertex PUnit.unit) ((hG' (dOf i).1).arr_apply _)).trans
-        (congrArg ((leg (dOf i)).onVertex PUnit.unit) (hnG' i (dOf i).1 (hdOf i) x).symm)))
+      ((congrArg ((leg (dOf i)).onVertex PUnit.unit) ((hG' (dOf i).val).arr_apply _)).trans
+        (congrArg ((leg (dOf i)).onVertex PUnit.unit) (hnG' i (dOf i).val (hdOf i) x).symm)))
 
 /-- **Few non-surjective successor steps (proved, cycle 89).** In a witnessing chain at level
 `μ`, at most `μ` successor steps `M_β → M_{β+1}` fail to be onto: each such `β` yields an element
@@ -366,27 +379,29 @@ theorem infra_712u_nontrivial_card {L₀ : TupleList P.scheme hμ A} [LinearOrde
   classical
   let F : {β : WithTop L₀.δ // ∃ k, ∃ h : β ⋖ k,
       ¬ Function.Surjective ((D.step h.le).onVertex PUnit.unit)} → μ.ord.ToType := fun b =>
-    (D.step (le_top : b.2.choose ≤ ⊤)).onVertex PUnit.unit
-      (not_forall.1 b.2.choose_spec.choose_spec).choose
+    (D.step (le_top : b.property.choose ≤ ⊤)).onVertex PUnit.unit
+      (not_forall.1 b.property.choose_spec.choose_spec).choose
   have key : ∀ b1 b2 : {β : WithTop L₀.δ // ∃ k, ∃ h : β ⋖ k,
-      ¬ Function.Surjective ((D.step h.le).onVertex PUnit.unit)}, b1.1 < b2.1 → F b1 ≠ F b2 := by
+      ¬ Function.Surjective ((D.step h.le).onVertex PUnit.unit)},
+    b1.val < b2.val → F b1 ≠ F b2 := by
     intro b1 b2 hlt heq
-    have h1 := b1.2.choose_spec.choose
-    have h2 := b2.2.choose_spec.choose
-    have hk1 : b1.2.choose ≤ b2.1 := le_of_not_gt fun h => h1.2 hlt h
-    have hy2 := (not_forall.1 b2.2.choose_spec.choose_spec).choose_spec
+    have h1 := b1.property.choose_spec.choose
+    have h2 := b2.property.choose_spec.choose
+    have hk1 : b1.property.choose ≤ b2.val := le_of_not_gt fun h => h1.2 hlt h
+    have hy2 := (not_forall.1 b2.property.choose_spec.choose_spec).choose_spec
     apply hy2
-    refine ⟨(D.step hk1).onVertex PUnit.unit (not_forall.1 b1.2.choose_spec.choose_spec).choose, ?_⟩
+    refine ⟨(D.step hk1).onVertex PUnit.unit
+      (not_forall.1 b1.property.choose_spec.choose_spec).choose, ?_⟩
     have e1 := DFunLike.congr_fun (D.step_comp hk1 h2.le PUnit.unit)
-      (not_forall.1 b1.2.choose_spec.choose_spec).choose
-    have e2 := DFunLike.congr_fun (D.step_comp (hk1.trans h2.le) (le_top : b2.2.choose ≤ ⊤)
-      PUnit.unit) (not_forall.1 b1.2.choose_spec.choose_spec).choose
-    apply (D.step (le_top : b2.2.choose ≤ ⊤)).onVertex PUnit.unit |>.injective
+      (not_forall.1 b1.property.choose_spec.choose_spec).choose
+    have e2 := DFunLike.congr_fun (D.step_comp (hk1.trans h2.le) (le_top : b2.property.choose ≤ ⊤)
+      PUnit.unit) (not_forall.1 b1.property.choose_spec.choose_spec).choose
+    apply (D.step (le_top : b2.property.choose ≤ ⊤)).onVertex PUnit.unit |>.injective
     refine (congrArg _ e1).trans (e2.trans ?_)
     exact heq
   refine (Cardinal.mk_le_of_injective (f := F) ?_).trans (Cardinal.mk_ord_toType μ).le
   intro b1 b2 h
-  rcases lt_trichotomy b1.1 b2.1 with hl | he | hg
+  rcases lt_trichotomy b1.val b2.val with hl | he | hg
   · exact absurd h (key b1 b2 hl)
   · exact Subtype.ext he
   · exact absurd h.symm (key b2 b1 hg)
@@ -397,33 +412,34 @@ theorem infra_712u_stable_side {L₀ : TupleList P.scheme hμ A} [LinearOrder L�
     (b : Set.Iio k) (Nb : P.scheme.Object μ hμ)
     (G : Set.Iio k → μ.ord.ToType → μ.ord.ToType)
     (n : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType)
-    (hGb : Infra712uIsArr (D.stage b.1) Nb (G b))
+    (hGb : Infra712uIsArr (D.stage b.val) Nb (G b))
     (hnb : ∀ i, b ≤ i → ∀ x, n b i x = x)
-    (hsb : ∀ i (h : b ≤ i), Function.Surjective ((D.step (show b.1 ≤ i.1 from h)).onVertex
+    (hsb : ∀ i (h : b ≤ i), Function.Surjective ((D.step (show b.val ≤ i.val from h)).onVertex
       PUnit.unit))
     (hnG : ∀ i j (h : i ≤ j) x,
-      n i j (G i x) = G j ((D.step (show i.1 ≤ j.1 from h)).onVertex PUnit.unit x)) :
+      n i j (G i x) = G j ((D.step (show i.val ≤ j.val from h)).onVertex PUnit.unit x)) :
     ∃ Gk : μ.ord.ToType → μ.ord.ToType, Infra712uIsArr (D.stage k) Nb Gk ∧
-      ∀ m, b ≤ m → ∀ w, Gk ((D.step (le_of_lt m.2)).onVertex PUnit.unit w) = G m w := by
-  have hsurj : Function.Surjective ((D.step (le_of_lt b.2)).onVertex PUnit.unit) := by
+      ∀ m, b ≤ m → ∀ w, Gk ((D.step (le_of_lt m.property)).onVertex PUnit.unit w) = G m w := by
+  have hsurj : Function.Surjective ((D.step (le_of_lt b.property)).onVertex PUnit.unit) := by
     intro x
-    obtain ⟨i, h, y, rfl⟩ := D.continuous k hs ⟨b.1, b.2⟩ PUnit.unit x
-    let m : Set.Iio k := ⟨max i b.1, show max i b.1 < k from max_lt h b.2⟩
-    have him : i ≤ m.1 := le_max_left _ _
-    have hbm : b ≤ m := (le_max_right i b.1 : b.1 ≤ max i b.1)
+    obtain ⟨i, h, y, rfl⟩ := D.continuous k hs ⟨b.val, b.property⟩ PUnit.unit x
+    let m : Set.Iio k := ⟨max i b.val, show max i b.val < k from max_lt h b.property⟩
+    have him : i ≤ m.val := le_max_left _ _
+    have hbm : b ≤ m := (le_max_right i b.val : b.val ≤ max i b.val)
     obtain ⟨z, hz⟩ := hsb m hbm ((D.step him).onVertex PUnit.unit y)
     refine ⟨z, ?_⟩
-    have e1 := DFunLike.congr_fun (D.step_comp (show b.1 ≤ m.1 from hbm)
-      (le_of_lt m.2) PUnit.unit) z
-    have e2 := DFunLike.congr_fun (D.step_comp him (le_of_lt m.2) PUnit.unit) y
+    have e1 := DFunLike.congr_fun (D.step_comp (show b.val ≤ m.val from hbm)
+      (le_of_lt m.property) PUnit.unit) z
+    have e2 := DFunLike.congr_fun (D.step_comp him (le_of_lt m.property) PUnit.unit) y
     exact e1.symm.trans ((congrArg _ hz).trans e2)
-  obtain ⟨ψ, -, hψ⟩ := infra_78_struct_inverse (D.step (le_of_lt b.2)) (fun v => by
+  obtain ⟨ψ, -, hψ⟩ := infra_78_struct_inverse (D.step (le_of_lt b.property)) (fun v => by
     obtain rfl : v = PUnit.unit := Subsingleton.elim _ _
-    exact ⟨((D.step (le_of_lt b.2)).onVertex PUnit.unit).injective, hsurj⟩)
+    exact ⟨((D.step (le_of_lt b.property)).onVertex PUnit.unit).injective, hsurj⟩)
   refine ⟨fun x => G b (ψ.onVertex PUnit.unit x), (Infra712uIsArr.of_arrow ψ).comp hGb,
     fun m hbm w => ?_⟩
   obtain ⟨z, rfl⟩ := hsb m hbm w
-  have e1 := DFunLike.congr_fun (D.step_comp (show b.1 ≤ m.1 from hbm) (le_of_lt m.2) PUnit.unit) z
+  have e1 := DFunLike.congr_fun
+    (D.step_comp (show b.val ≤ m.val from hbm) (le_of_lt m.property) PUnit.unit) z
   exact (congrArg (fun y => G b (ψ.onVertex PUnit.unit y)) e1).trans
     ((congrArg (G b) (hψ z)).trans ((hnb m hbm (G b z)).symm.trans (hnG b m hbm z)))
 
@@ -436,27 +452,27 @@ theorem infra_712u_packed_limit_stable (E : WithTop L.δ ≃o WithTop L'.δ) (k 
     (hs : ∀ i, ¬ i ⋖ k) (b : Set.Iio k)
     (N : Set.Iio k → P.scheme.Object μ hμ) (G G' : Set.Iio k → μ.ord.ToType → μ.ord.ToType)
     (n : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType)
-    (hG : Infra712uIsArr (C.stage b.1) (N b) (G b))
-    (hG' : Infra712uIsArr (C'.stage (E b.1)) (N b) (G' b))
+    (hG : Infra712uIsArr (C.stage b.val) (N b) (G b))
+    (hG' : Infra712uIsArr (C'.stage (E b.val)) (N b) (G' b))
     (hn : ∀ i j, i ≤ j → Infra712uIsArr (N i) (N j) (n i j))
     (hntr : ∀ i j l, i ≤ j → j ≤ l → ∀ x, n i l x = n j l (n i j x))
     (hNb : ∀ i, b ≤ i → N i = N b) (hnb : ∀ i, b ≤ i → ∀ x, n b i x = x)
-    (hsb : ∀ i (h : b ≤ i), Function.Surjective ((C.step (show b.1 ≤ i.1 from h)).onVertex
+    (hsb : ∀ i (h : b ≤ i), Function.Surjective ((C.step (show b.val ≤ i.val from h)).onVertex
       PUnit.unit))
     (hsb' : ∀ i (h : b ≤ i), Function.Surjective
-      ((C'.step (E.monotone (show b.1 ≤ i.1 from h))).onVertex PUnit.unit))
+      ((C'.step (E.monotone (show b.val ≤ i.val from h))).onVertex PUnit.unit))
     (hnG : ∀ i j (h : i ≤ j) x,
-      n i j (G i x) = G j ((C.step (show i.1 ≤ j.1 from h)).onVertex PUnit.unit x))
+      n i j (G i x) = G j ((C.step (show i.val ≤ j.val from h)).onVertex PUnit.unit x))
     (hnG' : ∀ i j (h : i ≤ j) x,
-      n i j (G' i x) = G' j ((C'.step (E.monotone (show i.1 ≤ j.1 from h))).onVertex PUnit.unit
+      n i j (G' i x) = G' j ((C'.step (E.monotone (show i.val ≤ j.val from h))).onVertex PUnit.unit
         x)) :
     ∃ (Gk Gk' : μ.ord.ToType → μ.ord.ToType)
       (l : Set.Iio k → μ.ord.ToType → μ.ord.ToType),
       Infra712uIsArr (C.stage k) (N b) Gk ∧ Infra712uIsArr (C'.stage (E k)) (N b) Gk' ∧
       (∀ i, Infra712uIsArr (N i) (N b) (l i)) ∧
       (∀ i j, i ≤ j → ∀ x, l j (n i j x) = l i x) ∧
-      (∀ i x, Gk ((C.step (le_of_lt i.2)).onVertex PUnit.unit x) = l i (G i x)) ∧
-      (∀ i x, Gk' ((C'.step (E.monotone (le_of_lt i.2))).onVertex PUnit.unit x) =
+      (∀ i x, Gk ((C.step (le_of_lt i.property)).onVertex PUnit.unit x) = l i (G i x)) ∧
+      (∀ i x, Gk' ((C'.step (E.monotone (le_of_lt i.property))).onVertex PUnit.unit x) =
         l i (G' i x)) ∧
       (∀ i, b ≤ i → ∀ x, l i x = x) := by
   obtain ⟨Gk, hGk, HGk⟩ := infra_712u_stable_side C k hs b (N b) G n hG hnb hsb hnG
@@ -465,9 +481,9 @@ theorem infra_712u_packed_limit_stable (E : WithTop L.δ ≃o WithTop L'.δ) (k 
     exact hs i ((apply_covBy_apply_iff E).1 hc)
   -- transport the index set along `E` for the primed side
   let mx : Set.Iio k → Set.Iio k := fun i =>
-    ⟨max i.1 b.1, show max i.1 b.1 < k from max_lt i.2 b.2⟩
-  have hmx1 : ∀ i, i ≤ mx i := fun i => (le_max_left i.1 b.1 : i.1 ≤ max i.1 b.1)
-  have hmx2 : ∀ i, b ≤ mx i := fun i => (le_max_right i.1 b.1 : b.1 ≤ max i.1 b.1)
+    ⟨max i.val b.val, show max i.val b.val < k from max_lt i.property b.property⟩
+  have hmx1 : ∀ i, i ≤ mx i := fun i => (le_max_left i.val b.val : i.val ≤ max i.val b.val)
+  have hmx2 : ∀ i, b ≤ mx i := fun i => (le_max_right i.val b.val : b.val ≤ max i.val b.val)
   have hid : ∀ i j, b ≤ i → i ≤ j → ∀ x, n i j x = x := fun i j hbi hij x => by
     have := hntr b i j hbi hij x
     rw [hnb i hbi, hnb j (hbi.trans hij)] at this
@@ -482,43 +498,48 @@ theorem infra_712u_packed_limit_stable (E : WithTop L.δ ≃o WithTop L'.δ) (k 
     · change n i (mx i) x = n i m x
       rw [hntr i m (mx i) him h x, hid m (mx i) hbm h]
   -- the `C'` side via a shifted chain index is not available; argue directly
-  have hsurj' : Function.Surjective ((C'.step (E.monotone (le_of_lt b.2))).onVertex PUnit.unit)
+  have hsurj' : Function.Surjective
+    ((C'.step (E.monotone (le_of_lt b.property))).onVertex PUnit.unit)
     := by
     intro x
-    obtain ⟨i', h, y, rfl⟩ := C'.continuous (E k) hs' ⟨E b.1, E.strictMono b.2⟩ PUnit.unit x
+    obtain ⟨i', h, y, rfl⟩ :=
+      C'.continuous (E k) hs' ⟨E b.val, E.strictMono b.property⟩ PUnit.unit x
     obtain ⟨i, rfl⟩ := E.surjective i'
-    let m : Set.Iio k := ⟨max i b.1, show max i b.1 < k from max_lt (E.lt_iff_lt.1 h) b.2⟩
-    have him : i ≤ m.1 := le_max_left _ _
-    have hbm : b ≤ m := (le_max_right i b.1 : b.1 ≤ max i b.1)
+    let m : Set.Iio k :=
+      ⟨max i b.val, show max i b.val < k from max_lt (E.lt_iff_lt.1 h) b.property⟩
+    have him : i ≤ m.val := le_max_left _ _
+    have hbm : b ≤ m := (le_max_right i b.val : b.val ≤ max i b.val)
     obtain ⟨z, hz⟩ := hsb' m hbm ((C'.step (E.monotone him)).onVertex PUnit.unit y)
     refine ⟨z, ?_⟩
-    have e1 := DFunLike.congr_fun (C'.step_comp (E.monotone (show b.1 ≤ m.1 from hbm))
-      (E.monotone (le_of_lt m.2)) PUnit.unit) z
-    have e2 := DFunLike.congr_fun (C'.step_comp (E.monotone him) (E.monotone (le_of_lt m.2))
+    have e1 := DFunLike.congr_fun (C'.step_comp (E.monotone (show b.val ≤ m.val from hbm))
+      (E.monotone (le_of_lt m.property)) PUnit.unit) z
+    have e2 := DFunLike.congr_fun (C'.step_comp (E.monotone him) (E.monotone (le_of_lt m.property))
       PUnit.unit) y
     exact e1.symm.trans ((congrArg _ hz).trans e2)
-  obtain ⟨ψ', -, hψ'⟩ := infra_78_struct_inverse (C'.step (E.monotone (le_of_lt b.2))) (fun v => by
+  obtain ⟨ψ', -, hψ'⟩ :=
+    infra_78_struct_inverse (C'.step (E.monotone (le_of_lt b.property))) (fun v => by
     obtain rfl : v = PUnit.unit := Subsingleton.elim _ _
-    exact ⟨((C'.step (E.monotone (le_of_lt b.2))).onVertex PUnit.unit).injective, hsurj'⟩)
+    exact ⟨((C'.step (E.monotone (le_of_lt b.property))).onVertex PUnit.unit).injective, hsurj'⟩)
   have HGk' : ∀ m, b ≤ m → ∀ w,
-      G' b (ψ'.onVertex PUnit.unit ((C'.step (E.monotone (le_of_lt m.2))).onVertex PUnit.unit w)) =
+      G' b (ψ'.onVertex PUnit.unit
+        ((C'.step (E.monotone (le_of_lt m.property))).onVertex PUnit.unit w)) =
         G' m w := by
     intro m hbm w
     obtain ⟨z, rfl⟩ := hsb' m hbm w
-    have e1 := DFunLike.congr_fun (C'.step_comp (E.monotone (show b.1 ≤ m.1 from hbm))
-      (E.monotone (le_of_lt m.2)) PUnit.unit) z
+    have e1 := DFunLike.congr_fun (C'.step_comp (E.monotone (show b.val ≤ m.val from hbm))
+      (E.monotone (le_of_lt m.property)) PUnit.unit) z
     exact (congrArg (fun y => G' b (ψ'.onVertex PUnit.unit y)) e1).trans
       ((congrArg (G' b) (hψ' z)).trans ((hnb m hbm (G' b z)).symm.trans (hnG' b m hbm z)))
   refine ⟨Gk, fun x => G' b (ψ'.onVertex PUnit.unit x), l, hGk,
     (Infra712uIsArr.of_arrow ψ').comp hG', hl, fun i j hij x => ?_, fun i x => ?_,
     fun i x => ?_, fun i hbi x => hid i (mx i) hbi (hmx1 i) x⟩
   · rw [hl_up i (mx j) (hij.trans (hmx1 j)) (hmx2 j), hntr i j (mx j) hij (hmx1 j) x]
-  · have e1 := DFunLike.congr_fun (C.step_comp (show i.1 ≤ (mx i).1 from hmx1 i)
-      (le_of_lt (mx i).2) PUnit.unit) x
+  · have e1 := DFunLike.congr_fun (C.step_comp (show i.val ≤ (mx i).val from hmx1 i)
+      (le_of_lt (mx i).property) PUnit.unit) x
     rw [← e1]
     exact (HGk (mx i) (hmx2 i) _).trans (hnG i (mx i) (hmx1 i) x).symm
-  · have e1 := DFunLike.congr_fun (C'.step_comp (E.monotone (show i.1 ≤ (mx i).1 from hmx1 i))
-      (E.monotone (le_of_lt (mx i).2)) PUnit.unit) x
+  · have e1 := DFunLike.congr_fun (C'.step_comp (E.monotone (show i.val ≤ (mx i).val from hmx1 i))
+      (E.monotone (le_of_lt (mx i).property)) PUnit.unit) x
     change G' b (ψ'.onVertex PUnit.unit _) = _
     rw [← e1]
     exact (HGk' (mx i) (hmx2 i) _).trans (hnG' i (mx i) (hmx1 i) x).symm
@@ -654,16 +675,18 @@ theorem infra_712u_nontriv_card (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt
       · exact Or.inr ⟨k, h, h3⟩
   have h1 : #S1 ≤ μ := by
     refine (Cardinal.mk_le_of_injective (f := fun b : S1 =>
-      (⟨b.2.choose, Classical.choice b.2.choose_spec.2⟩ : Σ i, L.indexAt i)) ?_).trans hsig
+      (⟨b.property.choose, Classical.choice b.property.choose_spec.2⟩ : Σ i, L.indexAt i))
+      ?_).trans hsig
     intro b1 b2 h
     have := congrArg Sigma.fst h
-    exact Subtype.ext (b1.2.choose_spec.1.trans ((congrArg _ this).trans b2.2.choose_spec.1.symm))
+    exact Subtype.ext
+      (b1.property.choose_spec.1.trans ((congrArg _ this).trans b2.property.choose_spec.1.symm))
   have h2 : #S2 ≤ μ := infra_712u_nontrivial_card C
   have h3 : #S3 ≤ μ := by
     refine (Cardinal.mk_le_of_injective (f := fun b : S3 =>
-      (⟨e.withTopCongr b.1, e.withTopCongr b.2.choose,
-        (apply_covBy_apply_iff e.withTopCongr).2 b.2.choose_spec.choose,
-        b.2.choose_spec.choose_spec⟩ : {β' : WithTop L'.δ // ∃ k, ∃ h : β' ⋖ k,
+      (⟨e.withTopCongr b.val, e.withTopCongr b.property.choose,
+        (apply_covBy_apply_iff e.withTopCongr).2 b.property.choose_spec.choose,
+        b.property.choose_spec.choose_spec⟩ : {β' : WithTop L'.δ // ∃ k, ∃ h : β' ⋖ k,
           ¬ Function.Surjective ((C'.step h.le).onVertex PUnit.unit)})) ?_).trans
       (infra_712u_nontrivial_card C')
     intro b1 b2 h
@@ -680,12 +703,13 @@ receives the earlier valid states coherently with the chain steps (`infra_712u_p
 from an earlier stage. -/
 theorem infra_712u_limit_finish (k : WithTop L.δ) (hs : ∀ i, ¬ i ⋖ k) (hne : ∃ i, i < k)
     (cf : Set.Iio k → infra712uState P μ hμ)
-    (hok : ∀ i : Set.Iio k, infra712uStateOK C C' e ei i.1 (cf i))
+    (hok : ∀ i : Set.Iio k, infra712uStateOK C C' e ei i.val (cf i))
     (R : infra712uState P μ hμ) (l : Set.Iio k → μ.ord.ToType → μ.ord.ToType)
     (HG : Infra712uIsArr (C.stage k) R.1 R.2.1)
     (HG' : Infra712uIsArr (C'.stage (e.withTopCongr k)) R.1 R.2.2)
-    (H1 : ∀ i x, R.2.1 ((C.step (le_of_lt i.2)).onVertex PUnit.unit x) = l i ((cf i).2.1 x))
-    (H2 : ∀ i x, R.2.2 ((C'.step (e.withTopCongr.monotone (le_of_lt i.2))).onVertex PUnit.unit x) =
+    (H1 : ∀ i x, R.2.1 ((C.step (le_of_lt i.property)).onVertex PUnit.unit x) = l i ((cf i).2.1 x))
+    (H2 : ∀ i x,
+      R.2.2 ((C'.step (e.withTopCongr.monotone (le_of_lt i.property))).onVertex PUnit.unit x) =
       l i ((cf i).2.2 x)) :
     infra712uStateOK C C' e ei k R := by
   obtain ⟨i0, hi0⟩ := hne
@@ -744,14 +768,16 @@ theorem infra_712u_base_R (k : WithTop L.δ) (hk : IsMin k) :
 /-- Limit hypotheses on the earlier states and maps. -/
 def infra712uLimHyp (k : WithTop L.δ) (cf : Set.Iio k → infra712uState P μ hμ)
     (mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType) : Prop :=
-  (∀ i, ¬ i ⋖ k) ∧ (∃ i, i < k) ∧ (∀ i : Set.Iio k, infra712uStateOK C C' e ei i.1 (cf i)) ∧
+  (∀ i, ¬ i ⋖ k) ∧ (∃ i, i < k) ∧ (∀ i : Set.Iio k, infra712uStateOK C C' e ei i.val (cf i)) ∧
   (∀ i j, i ≤ j → Infra712uIsArr (cf i).1 (cf j).1 (mf i j)) ∧
   (∀ i x, mf i i x = x) ∧
   (∀ i j l, i ≤ j → j ≤ l → ∀ x, mf i l x = mf j l (mf i j x)) ∧
   (∀ i j (h : i ≤ j) x,
-    mf i j ((cf i).2.1 x) = (cf j).2.1 ((C.step (show i.1 ≤ j.1 from h)).onVertex PUnit.unit x)) ∧
+    mf i j ((cf i).2.1 x) =
+      (cf j).2.1 ((C.step (show i.val ≤ j.val from h)).onVertex PUnit.unit x)) ∧
   (∀ i j (h : i ≤ j) x, mf i j ((cf i).2.2 x) =
-    (cf j).2.2 ((C'.step (e.withTopCongr.monotone (show i.1 ≤ j.1 from h))).onVertex PUnit.unit x))
+    (cf j).2.2
+      ((C'.step (e.withTopCongr.monotone (show i.val ≤ j.val from h))).onVertex PUnit.unit x))
 
 /-- Limit specification. -/
 def infra712uLimSpec (k : WithTop L.δ) (cf : Set.Iio k → infra712uState P μ hμ)
@@ -759,8 +785,9 @@ def infra712uLimSpec (k : WithTop L.δ) (cf : Set.Iio k → infra712uState P μ 
     (R : infra712uState P μ hμ × (Set.Iio k → μ.ord.ToType → μ.ord.ToType)) : Prop :=
   infra712uStateOK C C' e ei k R.1 ∧ (∀ i, Infra712uIsArr (cf i).1 R.1.1 (R.2 i)) ∧
   (∀ i j, i ≤ j → ∀ x, R.2 j (mf i j x) = R.2 i x) ∧
-  (∀ i x, R.1.2.1 ((C.step (le_of_lt i.2)).onVertex PUnit.unit x) = R.2 i ((cf i).2.1 x)) ∧
-  (∀ i x, R.1.2.2 ((C'.step (e.withTopCongr.monotone (le_of_lt i.2))).onVertex PUnit.unit x) =
+  (∀ i x, R.1.2.1 ((C.step (le_of_lt i.property)).onVertex PUnit.unit x) = R.2 i ((cf i).2.1 x)) ∧
+  (∀ i x,
+    R.1.2.2 ((C'.step (e.withTopCongr.monotone (le_of_lt i.property))).onVertex PUnit.unit x) =
     R.2 i ((cf i).2.2 x))
 
 theorem infra_712u_lim_R (hcard : #(WithTop L.δ) ≤ μ) (k : WithTop L.δ)
@@ -959,12 +986,14 @@ theorem infra_712u_good (k : WithTop L.δ) : infra712uGood C C' e ei h0 h1 hm hc
   have hne : ∃ i, i < k := by
     rw [not_isMin_iff] at hk
     exact hk
-  let cf : Set.Iio k → infra712uState P μ hμ := fun j => O j.1
-  let mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType := fun i j => Mp i.1 j.1
+  let cf : Set.Iio k → infra712uState P μ hμ := fun j => O j.val
+  let mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType := fun i j => Mp i.val j.val
   have HL : infra712uLimHyp C C' e ei k cf mf :=
-    ⟨hs', hne, fun i => (IH i.1 i.2).1, fun i j h => ((IH j.1 j.2).2.1 i.1 h).1,
-      fun i x => hself i.1 x, fun i j l hij hjl x => (IH l.1 l.2).2.2.2 i.1 j.1 hij hjl x,
-      fun i j h x => ((IH j.1 j.2).2.1 i.1 h).2.1 x, fun i j h x => ((IH j.1 j.2).2.1 i.1 h).2.2 x⟩
+    ⟨hs', hne, fun i => (IH i.val i.property).1, fun i j h => ((IH j.val j.property).2.1 i.val h).1,
+      fun i x => hself i.val x,
+      fun i j l hij hjl x => (IH l.val l.property).2.2.2 i.val j.val hij hjl x,
+      fun i j h x => ((IH j.val j.property).2.1 i.val h).2.1 x,
+      fun i j h x => ((IH j.val j.property).2.1 i.val h).2.2 x⟩
   have hlop : infra712uLop C C' e ei hcard k cf mf =
       Classical.choose (infra_712u_lim_R C C' e ei hcard k cf mf HL) := dite_eq_left HL
   have spec := Classical.choose_spec (infra_712u_lim_R C C' e ei hcard k cf mf HL)
@@ -1055,9 +1084,10 @@ theorem infra_712u_sop2_spec {β k : WithTop L.δ} (hβ : β ⋖ k) (s : infra71
 def infra712uStableAt (k : WithTop L.δ) (cf : Set.Iio k → infra712uState P μ hμ)
     (mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType) (b : Set.Iio k) : Prop :=
   (∀ i, b ≤ i → (cf i).1 = (cf b).1) ∧ (∀ i, b ≤ i → ∀ x, mf b i x = x) ∧
-  (∀ i (h : b ≤ i), Function.Surjective ((C.step (show b.1 ≤ i.1 from h)).onVertex PUnit.unit)) ∧
+  (∀ i (h : b ≤ i),
+    Function.Surjective ((C.step (show b.val ≤ i.val from h)).onVertex PUnit.unit)) ∧
   (∀ i (h : b ≤ i), Function.Surjective
-    ((C'.step (e.withTopCongr.monotone (show b.1 ≤ i.1 from h))).onVertex PUnit.unit))
+    ((C'.step (e.withTopCongr.monotone (show b.val ≤ i.val from h))).onVertex PUnit.unit))
 
 theorem infra_712u_stable_R (k : WithTop L.δ) (cf : Set.Iio k → infra712uState P μ hμ)
     (mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType)
@@ -1144,9 +1174,9 @@ private theorem long_recursion_limit_spec
     (k : WithTop L.δ) (hk : ¬ IsMin k) (hs : ¬ ∃ β, β ⋖ k)
     (IH : ∀ j < k, infra712uGood2 C C' e ei h0 h1 hm j) :
     let cf : Set.Iio k → infra712uState P μ hμ := fun j =>
-      infra712uO2 C C' e ei h0 h1 hm j.1
+      infra712uO2 C C' e ei h0 h1 hm j.val
     let mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType := fun i j =>
-      infra712uMp2 C C' e ei h0 h1 hm i.1 j.1
+      infra712uMp2 C C' e ei h0 h1 hm i.val j.val
     infra712uLimSpec C C' e ei k cf mf (infra712uLop2 C C' e ei k cf mf) := by
   classical
   set O := infra712uO2 C C' e ei h0 h1 hm with hOdef
@@ -1157,12 +1187,14 @@ private theorem long_recursion_limit_spec
   have hne : ∃ i, i < k := by
     rw [not_isMin_iff] at hk
     exact hk
-  let cf : Set.Iio k → infra712uState P μ hμ := fun j => O j.1
-  let mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType := fun i j => Mp i.1 j.1
+  let cf : Set.Iio k → infra712uState P μ hμ := fun j => O j.val
+  let mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType := fun i j => Mp i.val j.val
   have HL : infra712uLimHyp C C' e ei k cf mf :=
-    ⟨hs', hne, fun i => (IH i.1 i.2).1, fun i j h => ((IH j.1 j.2).2.1 i.1 h).1,
-      fun i x => hself i.1 x, fun i j l hij hjl x => (IH l.1 l.2).2.2.2 i.1 j.1 hij hjl x,
-      fun i j h x => ((IH j.1 j.2).2.1 i.1 h).2.1 x, fun i j h x => ((IH j.1 j.2).2.1 i.1 h).2.2 x⟩
+    ⟨hs', hne, fun i => (IH i.val i.property).1, fun i j h => ((IH j.val j.property).2.1 i.val h).1,
+      fun i x => hself i.val x,
+      fun i j l hij hjl x => (IH l.val l.property).2.2.2 i.val j.val hij hjl x,
+      fun i j h x => ((IH j.val j.property).2.1 i.val h).2.1 x,
+      fun i j h x => ((IH j.val j.property).2.1 i.val h).2.2 x⟩
   change infra712uLimSpec C C' e ei k cf mf (infra712uLop2 C C' e ei k cf mf)
   by_cases HS : ∃ b, infra712uStableAt C C' e k cf mf b
   · have hdef : infra712uLop2 C C' e ei k cf mf =
@@ -1173,24 +1205,24 @@ private theorem long_recursion_limit_spec
     exact (Classical.choose_spec (infra_712u_stable_R C C' e ei k cf mf HL HS)).1
   · -- the nontrivial indices below `k` are cofinal
     have HC : ∃ D : Set (Set.Iio k), #D ≤ μ ∧ ∀ i, ∃ d ∈ D, i ≤ d := by
-      refine ⟨{i | ¬ infra712uTriv C C' e i.1}, ?_, ?_⟩
+      refine ⟨{i | ¬ infra712uTriv C C' e i.val}, ?_, ?_⟩
       · refine (Cardinal.mk_le_of_injective (f := fun d : {i : Set.Iio k |
-            ¬ infra712uTriv C C' e i.1} => (⟨d.1.1, d.2⟩ :
+            ¬ infra712uTriv C C' e i.val} => (⟨d.val.val, d.property⟩ :
             {β : WithTop L.δ // ¬ infra712uTriv C C' e β})) ?_).trans
           (infra_712u_nontriv_card C C' e hμ0 hsig)
         intro d1 d2 h
         apply Subtype.ext; apply Subtype.ext
-        exact congrArg (fun z : {β : WithTop L.δ // ¬ infra712uTriv C C' e β} => z.1) h
+        exact congrArg (fun z : {β : WithTop L.δ // ¬ infra712uTriv C C' e β} => z.val) h
       · by_contra hcon
         push Not at hcon
         obtain ⟨i0, hi0⟩ := hcon
-        have hT : ∀ β, i0.1 ≤ β → (hβk : β < k) → infra712uTriv C C' e β := by
+        have hT : ∀ β, i0.val ≤ β → (hβk : β < k) → infra712uTriv C C' e β := by
           intro β hb hβk
           by_contra hn
           exact absurd (hi0 ⟨β, hβk⟩ hn) (not_lt.2 hb)
         -- inner induction: the system is constant from `i0` on
-        have inner : ∀ j (hij : i0.1 ≤ j), j < k → (O j).1 = (O i0.1).1 ∧
-            (∀ x, Mp i0.1 j x = x) ∧
+        have inner : ∀ j (hij : i0.val ≤ j), j < k → (O j).1 = (O i0.val).1 ∧
+            (∀ x, Mp i0.val j x = x) ∧
             Function.Surjective ((C.step hij).onVertex PUnit.unit) ∧
             Function.Surjective ((C'.step (e.withTopCongr.monotone hij)).onVertex PUnit.unit)
               := by
@@ -1201,26 +1233,26 @@ private theorem long_recursion_limit_spec
           rcases hij.lt_or_eq with hlt | heq
           · by_cases hsj : ∃ β, β ⋖ j
             · obtain ⟨β, hβ⟩ := hsj
-              have hiβ : i0.1 ≤ β := le_of_not_gt fun h => hβ.2 h hlt
+              have hiβ : i0.val ≤ β := le_of_not_gt fun h => hβ.2 h hlt
               have hβk : β < k := hβ.lt.trans hjk
               obtain ⟨n1, n2, n3, n4⟩ := IHj β hβ.lt hiβ hβk
               have sp := infra_712u_sop2_spec C C' e ei h0 h1 hm hβ (O β) (IH β hβk).1
               obtain ⟨t1, t2⟩ := sp.2 (hT β hiβ hβk)
               have hOj : O j = (infra712uSop2 C C' e ei h0 h1 hm β (O β)).1 :=
                 (infra_78_engine_succ_eq _ _ _ _ _ hβ).1
-              have hMj : Mp i0.1 j =
-                  (infra712uSop2 C C' e ei h0 h1 hm β (O β)).2 ∘ Mp i0.1 β := by
+              have hMj : Mp i0.val j =
+                  (infra712uSop2 C C' e ei h0 h1 hm β (O β)).2 ∘ Mp i0.val β := by
                 have := (infra_78_engine_succ_eq (infra712uS0 C C' e ei) id
                   (fun f g => g ∘ f) (infra712uSop2 C C' e ei h0 h1 hm)
-                  (infra712uLop2 C C' e ei) hβ).2 i0.1
+                  (infra712uLop2 C C' e ei) hβ).2 i0.val
                 rw [ite_eq_left hlt] at this
                 exact this
               obtain ⟨-, s2⟩ := (hT β hiβ hβk).2 j hβ
               obtain ⟨s1, -⟩ := (hT β hiβ hβk).2 j hβ
               refine ⟨by rw [hOj, t1, n1], fun x => ?_, ?_, ?_⟩
-              · show Mp i0.1 j x = x
+              · show Mp i0.val j x = x
                 rw [hMj]
-                change (infra712uSop2 C C' e ei h0 h1 hm β (O β)).2 (Mp i0.1 β x) = x
+                change (infra712uSop2 C C' e ei h0 h1 hm β (O β)).2 (Mp i0.val β x) = x
                 rw [t2]
                 exact n2 x
               · intro y
@@ -1245,24 +1277,25 @@ private theorem long_recursion_limit_spec
             · -- `j` is a limit above `i0`
               have hjmin : ¬ IsMin j := fun h => absurd (h hlt.le) (not_le.2 hlt)
               have hsj' : ∀ i, ¬ i ⋖ j := fun i h => hsj ⟨i, h⟩
-              let cfj : Set.Iio j → infra712uState P μ hμ := fun i => O i.1
+              let cfj : Set.Iio j → infra712uState P μ hμ := fun i => O i.val
               let mfj : Set.Iio j → Set.Iio j → μ.ord.ToType → μ.ord.ToType :=
-                fun a b => Mp a.1 b.1
+                fun a b => Mp a.val b.val
               have HLj : infra712uLimHyp C C' e ei j cfj mfj :=
-                ⟨hsj', ⟨i0.1, hlt⟩, fun i => (IH i.1 (i.2.trans hjk)).1,
-                  fun i i' h => ((IH i'.1 (i'.2.trans hjk)).2.1 i.1 h).1,
-                  fun i x => hself i.1 x,
-                  fun i i' l hii hil x => (IH l.1 (l.2.trans hjk)).2.2.2 i.1 i'.1 hii hil x,
-                  fun i i' h x => ((IH i'.1 (i'.2.trans hjk)).2.1 i.1 h).2.1 x,
-                  fun i i' h x => ((IH i'.1 (i'.2.trans hjk)).2.1 i.1 h).2.2 x⟩
-              have hb0 : ∀ i : Set.Iio j, ∀ (h : i0.1 ≤ i.1), (O i.1).1 = (O i0.1).1 ∧
-                  (∀ x, Mp i0.1 i.1 x = x) ∧
+                ⟨hsj', ⟨i0.val, hlt⟩, fun i => (IH i.val (i.property.trans hjk)).1,
+                  fun i i' h => ((IH i'.val (i'.property.trans hjk)).2.1 i.val h).1,
+                  fun i x => hself i.val x,
+                  fun i i' l hii hil x =>
+                    (IH l.val (l.property.trans hjk)).2.2.2 i.val i'.val hii hil x,
+                  fun i i' h x => ((IH i'.val (i'.property.trans hjk)).2.1 i.val h).2.1 x,
+                  fun i i' h x => ((IH i'.val (i'.property.trans hjk)).2.1 i.val h).2.2 x⟩
+              have hb0 : ∀ i : Set.Iio j, ∀ (h : i0.val ≤ i.val), (O i.val).1 = (O i0.val).1 ∧
+                  (∀ x, Mp i0.val i.val x = x) ∧
                   Function.Surjective ((C.step h).onVertex PUnit.unit) ∧
                   Function.Surjective ((C'.step (e.withTopCongr.monotone h)).onVertex
                     PUnit.unit) :=
-                fun i h => IHj i.1 i.2 h (i.2.trans hjk)
+                fun i h => IHj i.val i.property h (i.property.trans hjk)
               have HSj : ∃ b, infra712uStableAt C C' e j cfj mfj b :=
-                ⟨⟨i0.1, hlt⟩, fun i h => (hb0 i h).1, fun i h x => (hb0 i h).2.1 x,
+                ⟨⟨i0.val, hlt⟩, fun i h => (hb0 i h).1, fun i h x => (hb0 i h).2.1 x,
                   fun i h => (hb0 i h).2.2.1, fun i h => (hb0 i h).2.2.2⟩
               have hdef : infra712uLop2 C C' e ei j cfj mfj =
                   Classical.choose (infra_712u_stable_R C C' e ei j cfj mfj HLj HSj) := by
@@ -1273,30 +1306,30 @@ private theorem long_recursion_limit_spec
               rw [← hdef] at hLS hU hid
               have hOj : O j = (infra712uLop2 C C' e ei j cfj mfj).1 :=
                 (infra_78_engine_lim_eq _ _ _ _ _ hjmin hsj).1
-              have hMj : Mp i0.1 j = (infra712uLop2 C C' e ei j cfj mfj).2 ⟨i0.1, hlt⟩ := by
+              have hMj : Mp i0.val j = (infra712uLop2 C C' e ei j cfj mfj).2 ⟨i0.val, hlt⟩ := by
                 have := (infra_78_engine_lim_eq (infra712uS0 C C' e ei) id
                   (fun f g => g ∘ f) (infra712uSop2 C C' e ei h0 h1 hm)
-                  (infra712uLop2 C C' e ei) hjmin hsj).2 i0.1
+                  (infra712uLop2 C C' e ei) hjmin hsj).2 i0.val
                 rw [dite_eq_left hlt] at this
                 exact this
               refine ⟨?_, fun x => ?_, ?_, ?_⟩
               · rw [hOj, hU]
-                rcases le_total i0.1 b'.1 with h | h
+                rcases le_total i0.val b'.val with h | h
                 · exact (hb0 b' h).1
-                · exact (hb'st.1 ⟨i0.1, hlt⟩ h).symm
-              · show Mp i0.1 j x = x
+                · exact (hb'st.1 ⟨i0.val, hlt⟩ h).symm
+              · show Mp i0.val j x = x
                 rw [hMj]
-                rcases le_total b' ⟨i0.1, hlt⟩ with h | h
+                rcases le_total b' ⟨i0.val, hlt⟩ with h | h
                 · exact hid _ h x
-                · rw [← hLS.2.2.1 ⟨i0.1, hlt⟩ b' h x]
+                · rw [← hLS.2.2.1 ⟨i0.val, hlt⟩ b' h x]
                   rw [hid b' le_rfl]
                   exact (hb0 b' h).2.1 x
-              · exact infra_712u_surj_limit C j hsj' i0.1 hlt
+              · exact infra_712u_surj_limit C j hsj' i0.val hlt
                   (fun i h hij' => (hb0 ⟨i, hij'⟩ h).2.2.1)
               · have hsjE : ∀ i', ¬ i' ⋖ e.withTopCongr j := fun i' hc => by
                   obtain ⟨i, rfl⟩ := e.withTopCongr.surjective i'
                   exact hsj' i ((apply_covBy_apply_iff e.withTopCongr).1 hc)
-                refine infra_712u_surj_limit C' (e.withTopCongr j) hsjE (e.withTopCongr i0.1)
+                refine infra_712u_surj_limit C' (e.withTopCongr j) hsjE (e.withTopCongr i0.val)
                   (e.withTopCongr.strictMono hlt) (fun i' h hij' => ?_)
                 obtain ⟨i, rfl⟩ := e.withTopCongr.surjective i'
                 exact (hb0 ⟨i, e.withTopCongr.lt_iff_lt.1 hij'⟩
@@ -1305,8 +1338,9 @@ private theorem long_recursion_limit_spec
             refine ⟨rfl, hself _, fun y => ⟨y, infra_712u_step_self _ _ y⟩,
               fun y => ⟨y, infra_712u_step_self _ _ y⟩⟩
         apply HS
-        refine ⟨i0, fun i h => (inner i.1 h i.2).1, fun i h x => (inner i.1 h i.2).2.1 x,
-          fun i h => (inner i.1 h i.2).2.2.1, fun i h => (inner i.1 h i.2).2.2.2⟩
+        refine ⟨i0, fun i h => (inner i.val h i.property).1,
+          fun i h x => (inner i.val h i.property).2.1 x,
+          fun i h => (inner i.val h i.property).2.2.1, fun i h => (inner i.val h i.property).2.2.2⟩
     have hdef : infra712uLop2 C C' e ei k cf mf =
         Classical.choose (infra_712u_cof_R C C' e ei k cf mf HL HC) := by
       unfold infra712uLop2
@@ -1387,8 +1421,8 @@ theorem infra_712u_good2 (hμ0 : ℵ₀ ≤ μ) (hsig : #(Σ i, L.indexAt i) ≤
       obtain rfl := hieq i (hij.trans hjk)
       rw [hself, hself]
   -- limit stage
-  let cf : Set.Iio k → infra712uState P μ hμ := fun j => O j.1
-  let mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType := fun i j => Mp i.1 j.1
+  let cf : Set.Iio k → infra712uState P μ hμ := fun j => O j.val
+  let mf : Set.Iio k → Set.Iio k → μ.ord.ToType → μ.ord.ToType := fun i j => Mp i.val j.val
   have hO : O k = (infra712uLop2 C C' e ei k cf mf).1 :=
     (infra_78_engine_lim_eq _ _ _ _ _ hk hs).1
   have hM : ∀ i (hi : i < k), Mp i k = (infra712uLop2 C C' e ei k cf mf).2 ⟨i, hi⟩ :=

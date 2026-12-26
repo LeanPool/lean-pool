@@ -389,10 +389,10 @@ noncomputable def intervalHomeomorph (weights : List ℕ) (h : Positive weights)
     exact stretch_unstretch h y.property.1 (by simpa using y.property.2)
   continuous_toFun := by
     apply continuous_induced_rng.2
-    exact (continuous_stretch weights).comp continuous_subtype_val
+    exact (continuous_stretch weights).comp continuous_subtypeVal
   continuous_invFun := by
     apply continuous_induced_rng.2
-    exact (continuous_unstretch weights h).comp continuous_subtype_val
+    exact (continuous_unstretch weights h).comp continuous_subtypeVal
 
 @[simp]
 theorem intervalHomeomorph_apply_val (weights : List ℕ) (h : Positive weights)

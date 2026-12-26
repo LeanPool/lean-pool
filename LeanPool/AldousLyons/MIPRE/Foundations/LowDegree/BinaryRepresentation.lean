@@ -43,7 +43,7 @@ theorem coeff_polyOfBits (l : BitStr) (i : ℕ) :
     (polyOfBits l).coeff i = ofBool (l.getD i false) := by
   simp only [polyOfBits, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial,
     Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   by_cases hi : i < l.length
   · simp [hi, ofBool]
   · simp [hi, ofBool, List.getD_eq_getElem?_getD]

@@ -131,13 +131,13 @@ theorem summable_latticeWeight_tail {n : ℕ} (hn : 0 < n) {tau : ℝ} (ht : (n 
     Summable (fun k : {k : Fin n → ℤ // m < ∑ i, |(k i : ℝ)|} => latticeWeight (tau + 1) k.val)
         := by
   have hs := (lattice_tail hn (tau := tau + 1) ht).1
-  have hne : ∀ k : {k : Fin n → ℤ // m < ∑ i, |(k i : ℝ)|}, k.1 ≠ 0 := by
+  have hne : ∀ k : {k : Fin n → ℤ // m < ∑ i, |(k i : ℝ)|}, k.val ≠ 0 := by
     intro k h
-    have h2 : m < ∑ i, |((k.1 i : ℤ) : ℝ)| := k.2
-    have h3 : ∑ i, |((k.1 i : ℤ) : ℝ)| = 0 := by simp [h]
+    have h2 : m < ∑ i, |((k.val i : ℤ) : ℝ)| := k.property
+    have h3 : ∑ i, |((k.val i : ℤ) : ℝ)| = 0 := by simp [h]
     linarith
   have hinj : Function.Injective
-      (fun k : {k : Fin n → ℤ // m < ∑ i, |(k i : ℝ)|} => (⟨k.1, hne k⟩ : {k : Fin n → ℤ // k ≠
+      (fun k : {k : Fin n → ℤ // m < ∑ i, |(k i : ℝ)|} => (⟨k.val, hne k⟩ : {k : Fin n → ℤ // k ≠
           0})) :=
     fun x y h => Subtype.ext (Subtype.mk.inj h)
   have h2 := Summable.comp_injective hs hinj
@@ -166,9 +166,9 @@ theorem large_modes_measure_le (d : MeasureData a b) {mu : ℝ} (hmu : mu ∈ Io
     have := d.htau; push_cast at this ⊢; linarith) hm1
   have hcover : (⋃ k ∈ largeModes a b mu d.LN d.Lg,
       resonanceSet d mu Q k (alpha1 / l1 k ^ d.tau)) ⊆
-      ⋃ k : {k : Fin (a + b) → ℤ // m < ∑ i, |(k i : ℝ)|}, ⋃ (_ : k.1 ∈ largeModes a b mu d.LN
+      ⋃ k : {k : Fin (a + b) → ℤ // m < ∑ i, |(k i : ℝ)|}, ⋃ (_ : k.val ∈ largeModes a b mu d.LN
         d.Lg),
-        resonanceSet d mu Q k.1 (alpha1 / l1 k.1 ^ d.tau) := by
+        resonanceSet d mu Q k.val (alpha1 / l1 k.val ^ d.tau) := by
     intro z hz
     simp only [mem_iUnion] at hz ⊢
     obtain ⟨k, hk, hz⟩ := hz
@@ -180,16 +180,16 @@ theorem large_modes_measure_le (d : MeasureData a b) {mu : ℝ} (hmu : mu ∈ Io
     nlinarith
   refine (measure_mono hcover).trans ((measure_iUnion_le _).trans ?_)
   have hterm : ∀ k : {k : Fin (a + b) → ℤ // m < ∑ i, |(k i : ℝ)|},
-      volume (⋃ (_ : k.1 ∈ largeModes a b mu d.LN d.Lg),
-        resonanceSet d mu Q k.1 (alpha1 / l1 k.1 ^ d.tau)) ≤
-      ENNReal.ofReal (c * latticeWeight (d.tau + 1) k.1) := by
+      volume (⋃ (_ : k.val ∈ largeModes a b mu d.LN d.Lg),
+        resonanceSet d mu Q k.val (alpha1 / l1 k.val ^ d.tau)) ≤
+      ENNReal.ofReal (c * latticeWeight (d.tau + 1) k.val) := by
     intro k
-    by_cases hk : k.1 ∈ largeModes a b mu d.LN d.Lg
+    by_cases hk : k.val ∈ largeModes a b mu d.LN d.Lg
     · simpa [hk] using volume_resonanceSet_large_le d hmu hl hl0 hQm hQsub hk ha
     · simp [hk]
   refine (tsum_le_tsum hterm).trans ?_
   have hw : ∀ k : {k : Fin (a + b) → ℤ // m < ∑ i, |(k i : ℝ)|}, 0 ≤ latticeWeight (d.tau + 1)
-    k.1 :=
+    k.val :=
     fun k => Real.rpow_nonneg (Finset.sum_nonneg fun _ _ => abs_nonneg _) _
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun k => mul_nonneg hc0 (hw k)) (hsumm.mul_left c),
     tsum_mul_left]

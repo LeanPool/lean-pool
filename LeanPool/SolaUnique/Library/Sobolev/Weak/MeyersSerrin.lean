@@ -161,10 +161,10 @@ theorem W2_exists_exhaustion (Ω : TopologicalSpace.Opens (Fin n → ℝ)) :
       (∀ m, K m ⊆ interior (K (m + 1))) ∧ ∀ x ∈ (Ω : Set (Fin n → ℝ)), ∃ m, x ∈ K m := by
   have : LocallyCompactSpace Ω := Ω.isOpen.locallyCompactSpace
   let C := CompactExhaustion.choice Ω
-  refine ⟨fun m => Subtype.val '' C m, fun m => (C.isCompact m).image continuous_subtype_val,
+  refine ⟨fun m => Subtype.val '' C m, fun m => (C.isCompact m).image continuous_subtypeVal,
     fun m => ?_, fun m => ?_, fun x hx => ?_⟩
   · rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   · have hopen : IsOpen (Subtype.val '' interior (C (m + 1)) : Set (Fin n → ℝ)) :=
       Ω.isOpen.isOpenMap_subtype_val _ isOpen_interior
     rintro _ ⟨y, hy, rfl⟩
@@ -436,7 +436,7 @@ theorem W2_main (Ω : TopologicalSpace.Opens (Fin n → ℝ)) (r : ℝ) [Fact (1
   have hU : MemLp U (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) := Lp.memLp _
   have hG : ∀ i, MemLp (G i) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     fun i => (EuclideanSpace.proj (𝕜 := ℝ) i).comp_memLp' (Lp.memLp u.grad)
-  have hw : HasWeakGradient Ω U (fun x i => G i x) := u.2
+  have hw : HasWeakGradient Ω U (fun x i => G i x) := u.property
   have happ : ∀ j : ℕ, ∃ f : (Fin n → ℝ) → ℝ, ContDiffOn ℝ ∞ f (Ω : Set (Fin n → ℝ)) ∧
       eLpNorm (fun x => f x - U x) (ENNReal.ofReal r) (volume.restrict (Ω : Set (Fin n → ℝ)))
         ≤ ENNReal.ofReal (1 / ((j : ℝ) + 1)) ∧

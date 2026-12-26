@@ -150,7 +150,7 @@ theorem binaryFreeProductEquiv_inl {α β : Type u} (x : FreeGroup α) :
   exact congrArg (fun f : FreeGroup α →* FreeGroup (α ⊕ β) => f x) hmap
 
 /-- The image of a free-group element in the free abelian group on its generators. -/
-def abelianizedValue {α : Type u} (x : FreeGroup α) : FreeAbelianGroup α :=
+def abelianizedValue {α : Type u} (x : FreeGroup α) : FreeAddCommGroup α :=
   Additive.ofMul (Group.Abelianization.of x)
 
 @[simp]
@@ -175,7 +175,7 @@ theorem abelianizedValue_inv {α : Type u} (x : FreeGroup α) :
 
 @[simp]
 theorem abelianizedValue_of {α : Type u} (a : α) :
-    abelianizedValue (FreeGroup.of a) = FreeAbelianGroup.of a := rfl
+    abelianizedValue (FreeGroup.of a) = FreeAddCommGroup.of a := rfl
 
 theorem rank_freeGroup_finite (α : Type u) [Fintype α] :
     Group.rank (FreeGroup α) = Fintype.card α := by
@@ -190,46 +190,46 @@ theorem rank_freeGroup_finite (α : Type u) [Fintype α] :
       simp [S₀, Finset.card_image_of_injective _ FreeGroup.of_injective]]
     simp
   obtain ⟨S, hcard, hS⟩ := Group.rank_spec (FreeGroup α)
-  let T : Finset (FreeAbelianGroup α) := S.image abelianizedValue
-  have hspan : Submodule.span ℤ (T : Set (FreeAbelianGroup α)) = ⊤ := by
+  let T : Finset (FreeAddCommGroup α) := S.image abelianizedValue
+  have hspan : Submodule.span ℤ (T : Set (FreeAddCommGroup α)) = ⊤ := by
     apply top_unique
     intro x hx
     clear hx
-    induction x using FreeAbelianGroup.induction_on with
+    induction x using FreeAddCommGroup.induction_on with
     | zero =>
         rw [← abelianizedValue_one]
-        exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).zero_mem
+        exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).zero_mem
     | of a =>
         have ha : FreeGroup.of a ∈ Subgroup.closure (S : Set (FreeGroup α)) := by
           rw [hS]
           trivial
         have hp : abelianizedValue (FreeGroup.of a) ∈
-            Submodule.span ℤ (T : Set (FreeAbelianGroup α)) := by
+            Submodule.span ℤ (T : Set (FreeAddCommGroup α)) := by
           refine Subgroup.closure_induction (p := fun y _ =>
-            abelianizedValue y ∈ Submodule.span ℤ (T : Set (FreeAbelianGroup α))) ?_ ?_ ?_ ?_ ha
+            abelianizedValue y ∈ Submodule.span ℤ (T : Set (FreeAddCommGroup α))) ?_ ?_ ?_ ?_ ha
           · intro y hy
             exact Submodule.subset_span (Finset.mem_image.mpr ⟨y, hy, rfl⟩)
           · rw [abelianizedValue_one]
-            exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).zero_mem
+            exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).zero_mem
           · intro y z _ _ hy hz
             rw [abelianizedValue_mul]
-            exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).add_mem hy hz
+            exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).add_mem hy hz
           · intro y _ hy
             rw [abelianizedValue_inv]
-            exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).neg_mem hy
+            exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).neg_mem hy
         simpa only [abelianizedValue_of] using hp
     | neg x ih =>
-        exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).neg_mem ih
+        exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).neg_mem ih
     | add x y ihx ihy =>
-        exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).add_mem ihx ihy
+        exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).add_mem ihx ihy
   have hlow : Fintype.card α ≤ S.card := by
     have hfin := finrank_span_finset_le_card (R := ℤ)
-      (M := FreeAbelianGroup α) T
-    have hfin' : Module.finrank ℤ (FreeAbelianGroup α) ≤ T.card := by
-      change Module.finrank ℤ (Submodule.span ℤ (T : Set (FreeAbelianGroup α))) ≤ T.card at hfin
+      (M := FreeAddCommGroup α) T
+    have hfin' : Module.finrank ℤ (FreeAddCommGroup α) ≤ T.card := by
+      change Module.finrank ℤ (Submodule.span ℤ (T : Set (FreeAddCommGroup α))) ≤ T.card at hfin
       rw [hspan] at hfin
       simpa only [finrank_top] using hfin
-    rw [Module.finrank_eq_card_basis (FreeAbelianGroup.basis α)] at hfin'
+    rw [Module.finrank_eq_card_basis (FreeAddCommGroup.basis α)] at hfin'
     have hT : T.card ≤ S.card := by
       simpa only [T] using
         (Finset.card_image_le : (S.image abelianizedValue).card ≤ S.card)

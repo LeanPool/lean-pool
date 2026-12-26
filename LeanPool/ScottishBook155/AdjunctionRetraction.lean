@@ -204,7 +204,7 @@ theorem adjunctionRetraction_dist_le
     (hgap : dist y (V a) ≤ H - L) (p q : AdjunctionSpace V a y H hattach) :
     dist (adjunctionRetraction V a y L H hattach hLH hL hV hgap p)
         (adjunctionRetraction V a y L H hattach hLH hL hV hgap q) ≤ dist p q := by
-  refine Quotient.inductionOn₂' p q ?_
+  refine Quotient.inductionOn₂ p q ?_
   intro z w
   exact adjunctionRetractionPre_dist_le hLH hL hV hgap z w
 

@@ -248,13 +248,14 @@ theorem readout_component_inverse_mass_le {S S' : Finset Comp} {K : ℕ}
     (m : ℕ) (E η ρ C : ℝ) (hE : 0 ≤ E) (hC : 0 ≤ C)
     (π : CompIn S → ℝ) (σ : CompIn S' → ℝ)
     (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c) (v : CompIn S)
-    (hentry : ∀ c : CompIn S', compParent m c.1 = v.1 →
+    (hentry : ∀ c : CompIn S', compParent m c.val = v.val →
       (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ *
-        E ^ (η * (compWord m c.1).length) ≤ 1)
-    (hfiber : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v.1).card ≤ C)
-    (X : ∀ c : CompIn S', TorusHk K (hr c.1.root)) :
+        E ^ (η * (compWord m c.val).length) ≤ 1)
+    (hfiber : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val
+      = v.val).card ≤ C)
+    (X : ∀ c : CompIn S', TorusHk K (hr c.val.root)) :
     (ENNReal.ofReal (π v))⁻¹ * ENNReal.ofReal (factorialNormSq ρ (succReadout m E η K X v).val) ≤
-      ENNReal.ofReal C * ∑ c : CompIn S', if compParent m c.1 = v.1 then
+      ENNReal.ofReal C * ∑ c : CompIn S', if compParent m c.val = v.val then
         (ENNReal.ofReal (σ c))⁻¹ * ENNReal.ofReal (factorialNormSq ρ (X c).val) else 0 := by
   have hs := readout_component_factorial_square_le m E η ρ C (Real.sqrt (π v))⁻¹ hE
     (inv_nonneg.mpr (Real.sqrt_nonneg _)) (fun c => (Real.sqrt (σ c))⁻¹)
@@ -263,7 +264,7 @@ theorem readout_component_inverse_mass_le {S S' : Finset Comp} {K : ℕ}
   simp only [inv_pow] at hs
   rw [Real.sq_sqrt (hπ v).le] at hs
   simp_rw [hσsqrt] at hs
-  exact inverse_mass_parent_bound (fun c : CompIn S' => compParent m c.1) v.1 C (π v)
+  exact inverse_mass_parent_bound (fun c : CompIn S' => compParent m c.val) v.val C (π v)
     (factorialNormSq ρ (succReadout m E η K X v).val) σ
     (fun c => factorialNormSq ρ (X c).val) hC (hπ v) hσ
     (fun c => factorialNormSq_nonneg ρ (X c).val) hs
@@ -276,14 +277,15 @@ theorem readout_component_inverse_mass_gradient_le {S S' : Finset Comp} {K : ℕ
     (m : ℕ) (E η ρ C : ℝ) (hE : 0 ≤ E) (hC : 0 ≤ C)
     (π : CompIn S → ℝ) (σ : CompIn S' → ℝ)
     (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c) (v : CompIn S)
-    (hentry : ∀ c : CompIn S', compParent m c.1 = v.1 →
+    (hentry : ∀ c : CompIn S', compParent m c.val = v.val →
       (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ *
-        E ^ (η * (compWord m c.1).length) ≤ 1)
-    (hfiber : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v.1).card ≤ C)
-    (X : ∀ c : CompIn S', TorusHk (K + 1) (hr c.1.root)) :
+        E ^ (η * (compWord m c.val).length) ≤ 1)
+    (hfiber : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val
+      = v.val).card ≤ C)
+    (X : ∀ c : CompIn S', TorusHk (K + 1) (hr c.val.root)) :
     (ENNReal.ofReal (π v))⁻¹ * ENNReal.ofReal (gradFactorialNormSq ρ (succReadout m E η (K + 1) X
       v).val) ≤
-      ENNReal.ofReal C * ∑ c : CompIn S', if compParent m c.1 = v.1 then
+      ENNReal.ofReal C * ∑ c : CompIn S', if compParent m c.val = v.val then
         (ENNReal.ofReal (σ c))⁻¹ * ENNReal.ofReal (gradFactorialNormSq ρ (X c).val) else 0 := by
   have hs := readout_component_inverse_mass_le (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r))
     m E η ρ C hE hC π σ hπ hσ v hentry hfiber (fun c => torusGradientTensor (X c))
@@ -345,7 +347,7 @@ theorem actual_successor_kernel_key_property (P : ProvParams) (Mn : SuccMenu)
   obtain ⟨_, _, _, _, _, _, e, _Cc, _Cc0, _, _, hall⟩ := hactual
   intro v u γ
   rw [(hall v u γ).1]
-  exact succSource_kernel_property G P Q hold hfresh (e v u γ).1
+  exact succSource_kernel_property G P Q hold hfresh (e v u γ).val
 
 theorem cascade_kernel_key_property (P : ProvParams) (Mn : SuccMenu)
     (seed G : GenStage D hr Dm bw j₀) (hc : IsCascadeStage D P Mn seed G)
@@ -366,7 +368,8 @@ theorem cascade_kernel_key_property (P : ProvParams) (Mn : SuccMenu)
       omega)
     have hnext := actual_successor_kernel_key_property P Mn G G' hactual Q hOld hFresh
     intro v u γ
-    exact hnext ⟨v.1, Finset.mem_of_mem_filter _ v.2⟩ ⟨u.1, Finset.mem_of_mem_filter _ u.2⟩ γ
+    exact hnext ⟨v.val, Finset.mem_of_mem_filter _ v.property⟩
+      ⟨u.val, Finset.mem_of_mem_filter _ u.property⟩ γ
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -683,20 +686,20 @@ theorem readout_strongEnergy_of_diagonal_entries {S S' : Finset Comp} {K : ℕ}
     (m : ℕ) (E η ρ ν a b C : ℝ) (hE : 0 ≤ E) (hC : 0 ≤ C)
     (π : CompIn S → ℝ) (σ : CompIn S' → ℝ)
     (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c)
-    (hparent : ∀ c : CompIn S', compParent m c.1 ∈ S)
-    (hentry : ∀ v : CompIn S, ∀ c : CompIn S', compParent m c.1 = v.1 →
+    (hparent : ∀ c : CompIn S', compParent m c.val ∈ S)
+    (hentry : ∀ v : CompIn S, ∀ c : CompIn S', compParent m c.val = v.val →
       (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ *
-        E ^ (η * (compWord m c.1).length) ≤ 1)
+        E ^ (η * (compWord m c.val).length) ≤ 1)
     (hfiber : ∀ v : CompIn S,
-      ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v.1).card ≤ C)
-    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.1.root))
-    (w : ∀ c : CompIn S', ℝ → TorusHk (K + 1) (hr c.1.root))
+      ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val = v.val).card ≤ C)
+    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.val.root))
+    (w : ∀ c : CompIn S', ℝ → TorusHk (K + 1) (hr c.val.root))
     (hw : ∀ c, MemLp (w c) 2 (volume.restrict (Set.Icc a b))) :
     strongEnergy ρ ν π a b
       (fun v t => succReadout m E η K (fun c => u c t) v)
       (fun v t => succReadout m E η (K + 1) (fun c => w c t) v) ≤
         ENNReal.ofReal (Real.sqrt C) * strongEnergy ρ ν σ a b u w := by
-  let p : CompIn S' → CompIn S := fun c => ⟨compParent m c.1, hparent c⟩
+  let p : CompIn S' → CompIn S := fun c => ⟨compParent m c.val, hparent c⟩
   let F : CompIn S → ℝ → ℝ≥0∞ := fun v t =>
     (ENNReal.ofReal (π v))⁻¹ * ENNReal.ofReal (factorialNormSq ρ (succReadout m E η K (fun c => u c
       t) v).val)
@@ -916,24 +919,24 @@ theorem birth_readout_strongEnergy {q : ℝ} {Λ m : ℕ} (hq : 1 < q) (hΛ : 12
     (hη0 : 0 ≤ law.eta0) {A : Finset WordLetter} {J : ℕ} {S S' : Finset Comp}
     (hold : ∀ v ∈ S, ∀ e ∈ v.births, m ≤ e.scale) (hsub : S' ⊆ succExtComps m A J S)
     {K : ℕ} (ρ ν a b : ℝ)
-    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.1.root))
-    (w : ∀ c : CompIn S', ℝ → TorusHk (K + 1) (hr c.1.root))
+    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.val.root))
+    (w : ∀ c : CompIn S', ℝ → TorusHk (K + 1) (hr c.val.root))
     (hw : ∀ c, MemLp (w c) 2 (volume.restrict (Set.Icc a b))) :
-    strongEnergy ρ ν (fun v : CompIn S => compMass q Λ law v.1) a b
+    strongEnergy ρ ν (fun v : CompIn S => compMass q Λ law v.val) a b
       (fun v t => succReadout m (ocEpsilon q Λ (m - 1)) law.eta0 K (fun c => u c t) v)
       (fun v t => succReadout m (ocEpsilon q Λ (m - 1)) law.eta0 (K + 1) (fun c => w c t) v) ≤
         ENNReal.ofReal (Real.sqrt ((wordsUpTo A (J + 1)).card + 1)) *
-          strongEnergy ρ ν (fun c : CompIn S' => compMass q Λ law c.1) a b u w := by
+          strongEnergy ρ ν (fun c : CompIn S' => compMass q Λ law c.val) a b u w := by
   apply readout_strongEnergy_of_diagonal_entries m (ocEpsilon q Λ (m - 1)) law.eta0 ρ ν a b
     ((wordsUpTo A (J + 1)).card + 1) (Scales.epsilon_basic hq hΛ).1.le
-    (by positivity) _ _ (fun v => Buffer.birth_compMass_pos hq hΛ law v.1)
-    (fun c => Buffer.birth_compMass_pos hq hΛ law c.1)
-    (fun c => readout_parent_mem hm hold (hsub c.2)) _ _ u w hw
+    (by positivity) _ _ (fun v => Buffer.birth_compMass_pos hq hΛ law v.val)
+    (fun c => Buffer.birth_compMass_pos hq hΛ law c.val)
+    (fun c => readout_parent_mem hm hold (hsub c.property)) _ _ u w hw
   · intro v c hpar
     rw [← hpar]
-    exact readout_ordinary_entry_le_one hq hΛ law hcH hηB hη0 m c.1
+    exact readout_ordinary_entry_le_one hq hΛ law hcH hηB hη0 m c.val
   · intro v
-    exact_mod_cast readout_indexed_fiber_card_le hm hold hsub v.1
+    exact_mod_cast readout_indexed_fiber_card_le hm hold hsub v.val
 end
 
 /-! Qualitative extra smoothness supplies a compatible covariance gradient carrier without extra
@@ -980,13 +983,13 @@ theorem liftedField_classical_input_higher_regularity
     (G Gr : GenStage D hr Dm bw j₀) (m p Naux N H sX sZ s R : ℕ)
     (hNR : Naux ≤ R) (hreserve : max (Naux - 2 * p) s + 2 * p + 2 ≤ R)
     (η tp tf : ℝ) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk R (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk R (hr v.val.root))
     (heq : ∀ v, ∀ t ∈ Set.Icc tp tf, Y v t = truncateTorusHk hNR (Yhi v t))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    {k : ℕ} (u : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    {k : ℕ} (u : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
     (hfield : IsLiftedField G Gr m p Naux N H sX sZ η tp tf Y CcT PZ a u) :
     ∀ t ∈ Set.Icc tp tf, ContDiff ℝ (s : ℕ∞) (a t) := by
   intro t ht
@@ -1038,28 +1041,29 @@ theorem birth_marked_readout_strongEnergy {q : ℝ} {Λ m : ℕ} (hq : 1 < q) (h
     {A : Finset WordLetter} {J : ℕ} {S S' : Finset Comp}
     (hold : ∀ v ∈ S, ∀ e ∈ v.births, m ≤ e.scale) (hsub : S' ⊆ succExtComps m A J S)
     {K : ℕ} (ρ ν a b : ℝ)
-    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.1.root))
-    (w : ∀ c : CompIn S', ℝ → TorusHk (K + 1) (hr c.1.root))
+    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.val.root))
+    (w : ∀ c : CompIn S', ℝ → TorusHk (K + 1) (hr c.val.root))
     (hw : ∀ c, MemLp (w c) 2 (volume.restrict (Set.Icc a b))) :
-    strongEnergy ρ ν (fun v : CompIn S => compMass q Λ law v.1 / compMarker q Λ law v.1 ^ 2) a b
+    strongEnergy ρ ν (fun v : CompIn S => compMass q Λ law v.val / compMarker q Λ law v.val ^ 2) a b
       (fun v t => succReadout m (ocEpsilon q Λ (m - 1)) law.eta0 K (fun c => u c t) v)
       (fun v t => succReadout m (ocEpsilon q Λ (m - 1)) law.eta0 (K + 1) (fun c => w c t) v) ≤
         ENNReal.ofReal (Real.sqrt ((wordsUpTo A (J + 1)).card + 1)) *
-          strongEnergy ρ ν (fun c : CompIn S' => compMass q Λ law c.1 / compMarker q Λ law c.1 ^ 2)
+          strongEnergy ρ ν (fun c : CompIn S' => compMass q Λ law c.val / compMarker q Λ law
+            c.val ^ 2)
             a b u w := by
   have hmass (c : Comp) := Buffer.birth_compMass_pos hq hΛ law c
   have hmarker (c : Comp) := Buffer.birth_compMarker_pos hq hΛ law c
   apply readout_strongEnergy_of_diagonal_entries m (ocEpsilon q Λ (m - 1)) law.eta0 ρ ν a b
     ((wordsUpTo A (J + 1)).card + 1) (Scales.epsilon_basic hq hΛ).1.le (by positivity)
-    _ _ (fun v => div_pos (hmass v.1) (pow_pos (hmarker v.1) 2))
-    (fun c => div_pos (hmass c.1) (pow_pos (hmarker c.1) 2))
-    (fun c => readout_parent_mem hm hold (hsub c.2)) _ _ u w hw
+    _ _ (fun v => div_pos (hmass v.val) (pow_pos (hmarker v.val) 2))
+    (fun c => div_pos (hmass c.val) (pow_pos (hmarker c.val) 2))
+    (fun c => readout_parent_mem hm hold (hsub c.property)) _ _ u w hw
   · intro v c hpar
-    rw [inverse_sqrt_effective_mass (hmass v.1).le (hmarker v.1).le,
-      inverse_sqrt_effective_mass (hmass c.1).le (hmarker c.1).le, ← hpar]
-    exact readout_marked_entry_le_one hq hΛ hm law hcH hηB hiota hη0 hold (hsub c.2)
+    rw [inverse_sqrt_effective_mass (hmass v.val).le (hmarker v.val).le,
+      inverse_sqrt_effective_mass (hmass c.val).le (hmarker c.val).le, ← hpar]
+    exact readout_marked_entry_le_one hq hΛ hm law hcH hηB hiota hη0 hold (hsub c.property)
   · intro v
-    exact_mod_cast readout_indexed_fiber_card_le hm hold hsub v.1
+    exact_mod_cast readout_indexed_fiber_card_le hm hold hsub v.val
 end
 
 /-! The seed invariant's kernel bounds persist through every retained cascade stage.
@@ -1111,7 +1115,7 @@ theorem cascade_kernel_regularizers_of_seed_invariant
     exact kernel_regularizer_of_scalar φ₀ hφ₀ (freshK l) (hfresh l hl hs ρ hρ k hk)
   have hkeys := cascade_kernel_key_property P Mn seed G hc Q hseedQ m₀ hfreshQ hlevel
   intro v u γ ρ hρ k hk
-  exact hkeys v u γ u.1.root ρ hρ k hk
+  exact hkeys v u γ u.val.root ρ hρ k hk
 end
 
 /-! Strong ordinary and marked readout bounds for the actual retained successor. -/
@@ -1131,8 +1135,8 @@ theorem actual_retained_readout_strongEnergy {P : ProvParams} {Mn : SuccMenu}
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (law : BirthLaw)
     (hcH : law.cH ≤ 1) (hηB : 0 ≤ law.etaB) (hη0 : 0 ≤ law.eta0)
     {K : ℕ} (ρ ν a t : ℝ)
-    (u : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk K (hr c.1.root))
-    (w : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk (K + 1) (hr c.1.root))
+    (u : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk K (hr c.val.root))
+    (w : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk (K + 1) (hr c.val.root))
     (hw : ∀ c, MemLp (w c) 2 (volume.restrict (Set.Icc a t))) :
     strongEnergy ρ ν (G.mass law) a t
       (fun v s => succReadout m (D.eps (m - 1)) law.eta0 K (fun c => u c s) v)
@@ -1151,8 +1155,8 @@ theorem actual_retained_marked_readout_strongEnergy {P : ProvParams} {Mn : SuccM
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (law : BirthLaw)
     (hcH : law.cH ≤ 1) (hηB : 0 ≤ law.etaB) (hη0 : 0 ≤ law.eta0) (hiota : 0 ≤ law.iota)
     {K : ℕ} (ρ ν a t : ℝ)
-    (u : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk K (hr c.1.root))
-    (w : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk (K + 1) (hr c.1.root))
+    (u : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk K (hr c.val.root))
+    (w : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk (K + 1) (hr c.val.root))
     (hw : ∀ c, MemLp (w c) 2 (volume.restrict (Set.Icc a t))) :
     strongEnergy ρ ν (fun v => G.mass law v / G.marker law v ^ 2) a t
       (fun v s => succReadout m (D.eps (m - 1)) law.eta0 K (fun c => u c s) v)

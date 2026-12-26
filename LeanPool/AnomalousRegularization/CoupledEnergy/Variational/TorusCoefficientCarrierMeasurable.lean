@@ -30,7 +30,7 @@ omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
 /-- Pairing one actual coupling flux with the target gradient costs exactly its reserve budget. -/
 theorem torusCoupledFluxTerm_pairing_abs_le (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -39,7 +39,7 @@ theorem torusCoupledFluxTerm_pairing_abs_le (ρ : ℝ) (hρ : 0 < ρ) (K : ι �
     |inner ℝ
       (factorialWeightedJet ρ (torusCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC hp wj).val)
       (factorialWeightedJet ρ (torusGradientTensor wi).val)| ≤
-    ((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+    ((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.val - 2)) *
       Real.sqrt (gradFactorialNormSq ρ wj.val) * Real.sqrt (gradFactorialNormSq ρ wi.val) := by
   have hc := abs_real_inner_le_norm
     (factorialWeightedJet ρ (torusCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC hp wj).val)
@@ -54,7 +54,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem torusCoupledFlux_schurEnergy_abs_sum_le (ν ρ : ℝ) (hν : 0 < ν) (hρ : 0 < ρ)
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b)

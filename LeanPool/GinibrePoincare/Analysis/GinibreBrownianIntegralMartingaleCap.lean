@@ -57,16 +57,16 @@ theorem realMartingaleHorizonCap_martingale
     Martingale (realMartingaleHorizonCap M T) F P := by
   constructor
   · intro t
-    exact (hM.1 (min t T)).mono (F.mono (min_le_left _ _))
+    exact (hM.stronglyAdapted (min t T)).mono (F.mono (min_le_left _ _))
   · intro s t hst
     by_cases hs : s ≤ T
-    · have hh := hM.2 s (min t T) (le_min hst hs)
+    · have hh := hM.condExp_ae_eq s (min t T) (le_min hst hs)
       simpa only [realMartingaleHorizonCap, min_eq_left hs] using hh
     · have hTs : T ≤ s := (not_le.mp hs).le
       have hTt : T ≤ t := hTs.trans hst
       simp only [realMartingaleHorizonCap, min_eq_right hTs, min_eq_right hTt]
       rw [condExp_of_stronglyMeasurable (F.le s)
-        ((hM.1 T).mono (F.mono hTs)) ((hML T).integrable (by norm_num))]
+        ((hM.stronglyAdapted T).mono (F.mono hTs)) ((hML T).integrable (by norm_num))]
 
 theorem realMartingaleHorizonCap_continuous
     {Ω : Type*} (M : ℝ≥0 → Ω → ℝ) (hMC : ∀ ω, Continuous (fun t => M t ω)) (T : ℝ≥0) :

@@ -32,7 +32,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 carrier. -/
 def planeCoupledFluxCarrierOperator (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -42,13 +42,13 @@ def planeCoupledFluxCarrierOperator (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (
   (productPlaneHkOperator (A t) hC
     (fun l x => AVRegularity.CoupledEnergy.Galerkin.coefficientOrderSup_derivative_bound
       ρ hρ (K i) a b A hA l.val (Nat.le_of_lt_succ l.isLt) t ht x)).comp
-    (planePositiveDerivativeTensorOperator (E := h i') (d.1 - 1)
+    (planePositiveDerivativeTensorOperator (E := h i') (d.val - 1)
       (admissibleOrders_reserve K D i i' d).1 (admissibleOrders_reserve K D i i' d).2)
 
 omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFluxCarrierOperator_apply (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))

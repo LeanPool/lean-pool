@@ -68,7 +68,7 @@ theorem exists_scalarSourceProjectedEvolution_with_highTimeBound (ρ : ℝ) (hρ
     (hAm : ∀ i j d, Measurable (fun p : Set.Icc a b × Vec 2 =>
       planeChainCoefficient (geometryScalarData (h := h) 2 G) κ i j d p.1 p.2)) :
     ∃ u : C(Set.Icc a b, ProjectedFamily (fun p : Fin 1 × ι => h p.2)),
-      (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+      (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
         projectedOperator
           ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv (fun p : Fin 1 × ι => κ p.1 p.2) 2
             (planeChainCoefficient (geometryScalarData (h := h) 2 G) κ) hC hA).reindex
@@ -198,7 +198,7 @@ theorem exists_scalarSourcePlaneGalerkin_weakSubsequence (ρ : ℝ) (hρ : 0 < �
     ∃ (u : ℕ → C(Set.Icc a b, ProjectedFamily (fun p : Fin 1 × ι => h p.2)))
       (W : PlaneHighTime (h := fun p : Fin 1 × ι => h p.2) K a b) (φ : ℕ → ℕ), StrictMono φ ∧
       (∃ R : ℝ, ∀ N, ‖higherBandBochner N K a b hab (u N)‖ ≤ R) ∧
-      (∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+      (∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
         projectedOperator
           ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hC hA).reindex
             (clampPoint a b hab)) N 1 s (extendCurve hab (u N) s) + projectedSource N F q s) ∧
@@ -217,7 +217,7 @@ theorem exists_scalarSourcePlaneGalerkin_weakSubsequence (ρ : ℝ) (hρ : 0 < �
   let D := 2
   let A := planeChainCoefficient (geometryScalarData (h := h) 2 G) κ
   let P (N : ℕ) (u : C(Set.Icc a b, ProjectedFamily (fun p : Fin 1 × ι => h p.2))) :=
-    (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+    (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hC hA).reindex
           (clampPoint a b hab)) N 1 s (extendCurve hab u s) + projectedSource N F q s) ∧

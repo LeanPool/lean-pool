@@ -458,10 +458,10 @@ theorem sourceCons_iff {srcCons : BitStr → BitStr → BitStr → BitStr → Li
     {D : (Fin Q → 𝔽₂) → (Fin Q → 𝔽₂) → Verifier.Answers R → Verifier.Answers R → Bool}
     (hD : ∀ ya yb : BitStr, ya.length = Q → yb.length = Q → ∀ α β : Verifier.Answers R,
       D (ofBits Q ya) (ofBits Q yb) α β = true ↔
-        α.1.length = sR (.introspect, false) ya + sL (.introspect, false) ya ∧
-        β.1.length = sR (.introspect, true) yb + sL (.introspect, true) yb ∧
-        ∀ c ∈ srcCons ya yb (α.1.take (sR (.introspect, false) ya))
-          (β.1.take (sR (.introspect, true) yb)), Satisfies c (α.1 ++ β.1 ++ [true]))
+        α.val.length = sR (.introspect, false) ya + sL (.introspect, false) ya ∧
+        β.val.length = sR (.introspect, true) yb + sL (.introspect, true) yb ∧
+        ∀ c ∈ srcCons ya yb (α.val.take (sR (.introspect, false) ya))
+          (β.val.take (sR (.introspect, true) yb)), Satisfies c (α.val ++ β.val ++ [true]))
     {a b : BitStr} (ha : a.length = auxLen Q R .introspect)
     (hb : b.length = auxLen Q R .introspect)
     (hfa : srcFits R sR sL (.introspect, false) (win a 0 Q))
@@ -569,10 +569,10 @@ theorem dirAux_iff {P PA : Type*} (X Z : P) (project : PA → Fin Q → 𝔽₂)
     {D : (Fin Q → 𝔽₂) → (Fin Q → 𝔽₂) → Verifier.Answers R → Verifier.Answers R → Bool}
     (hD : ∀ ya yb : BitStr, ya.length = Q → yb.length = Q → ∀ α β : Verifier.Answers R,
       D (ofBits Q ya) (ofBits Q yb) α β = true ↔
-        α.1.length = sR (.introspect, false) ya + sL (.introspect, false) ya ∧
-        β.1.length = sR (.introspect, true) yb + sL (.introspect, true) yb ∧
-        ∀ c ∈ srcCons ya yb (α.1.take (sR (.introspect, false) ya))
-          (β.1.take (sR (.introspect, true) yb)), Satisfies c (α.1 ++ β.1 ++ [true]))
+        α.val.length = sR (.introspect, false) ya + sL (.introspect, false) ya ∧
+        β.val.length = sR (.introspect, true) yb + sL (.introspect, true) yb ∧
+        ∀ c ∈ srcCons ya yb (α.val.take (sR (.introspect, false) ya))
+          (β.val.take (sR (.introspect, true) yb)), Satisfies c (α.val ++ β.val ++ [true]))
     (hS : ∀ (w : Bool) (y z : BitStr), ofBits Q y = (L w).eval (ofBits Q z) →
       sR (.introspect, w) y = sR (.sample, w) z ∧ sL (.introspect, w) y = sL (.sample, w) z)
     (hRd : ∀ (w : Bool) (y : BitStr), sR (.introspect, w) y = sR (.read, w) y ∧
@@ -656,10 +656,10 @@ theorem auxPair_iff {P PA : Type*} (X Z : P) (project : PA → Fin Q → 𝔽₂
     {D : (Fin Q → 𝔽₂) → (Fin Q → 𝔽₂) → Verifier.Answers R → Verifier.Answers R → Bool}
     (hD : ∀ ya yb : BitStr, ya.length = Q → yb.length = Q → ∀ α β : Verifier.Answers R,
       D (ofBits Q ya) (ofBits Q yb) α β = true ↔
-        α.1.length = sR (.introspect, false) ya + sL (.introspect, false) ya ∧
-        β.1.length = sR (.introspect, true) yb + sL (.introspect, true) yb ∧
-        ∀ c ∈ srcCons ya yb (α.1.take (sR (.introspect, false) ya))
-          (β.1.take (sR (.introspect, true) yb)), Satisfies c (α.1 ++ β.1 ++ [true]))
+        α.val.length = sR (.introspect, false) ya + sL (.introspect, false) ya ∧
+        β.val.length = sR (.introspect, true) yb + sL (.introspect, true) yb ∧
+        ∀ c ∈ srcCons ya yb (α.val.take (sR (.introspect, false) ya))
+          (β.val.take (sR (.introspect, true) yb)), Satisfies c (α.val ++ β.val ++ [true]))
     (hS : ∀ (w : Bool) (y z : BitStr), ofBits Q y = (L w).eval (ofBits Q z) →
       sR (.introspect, w) y = sR (.sample, w) z ∧ sL (.introspect, w) y = sL (.sample, w) z)
     (hRd : ∀ (w : Bool) (y : BitStr), sR (.introspect, w) y = sR (.read, w) y ∧

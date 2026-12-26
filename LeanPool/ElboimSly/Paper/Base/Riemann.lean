@@ -51,7 +51,7 @@ theorem const_on_good_cell {g : ℝ≥0 → V} (hg : IsStepPath g) {T : ℝ≥0}
     calc ((l : ℝ) + 1) * ((T : ℝ) / 2 ^ m) ≤ 2 ^ m * ((T : ℝ) / 2 ^ m) := by
           gcongr
       _ = T := by field_simp
-  have hx0 : 0 ≤ x := le_trans (by rw [← coe_meshPt]; exact (meshPt T m l).2) hx.1
+  have hx0 : 0 ≤ x := le_trans (by rw [← coe_meshPt]; exact (meshPt T m l).val_nonneg) hx.1
   have hsu : meshPt T m l ≤ x.toNNReal := by
     rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ hx0, coe_meshPt]; exact hx.1
   refine const_of_no_disc hg.rc hsu (fun r hr hd => hgood ⟨r, ⟨hd, ?_⟩, ?_, ?_⟩) _
@@ -205,7 +205,7 @@ theorem riemann_error [MeasurableSpace V] [Countable V] [MeasurableSingletonClas
           _ = T := hNh
       have hmem : ∀ x ∈ meshCell h l, 0 ≤ x ∧ x ≤ T := by
         intro x hx
-        refine ⟨le_trans (by rw [← coe_meshPt]; exact (meshPt T m l).2) hx.1, hx.2.le.trans hTle⟩
+        refine ⟨le_trans (by rw [← coe_meshPt]; exact (meshPt T m l).val_nonneg) hx.1, hx.2.le.trans hTle⟩
       by_cases hB : g (meshPt T m l) ∈ B
       · have : E ∩ meshCell h l = meshCell h l := by
           ext x

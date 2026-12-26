@@ -58,7 +58,7 @@ theorem weak_quiet_backward_pair_continuous_left (x : WeakQuietExpansionCase pla
   have hc := weak_quiet_backward_continuous_left x hd H 0 (Nat.zero_le x.cap)
     b b.property φ
   have hm : Continuous (fun a : Set.Icc x.left x.right => min a.val b.val) :=
-    continuous_subtype_val.min continuous_const
+    continuous_subtypeVal.min continuous_const
   have hh := hc.comp_continuous hm (fun a =>
     ⟨le_min a.property.1 b.property.1, min_le_right _ _⟩)
   exact hh.inner continuous_const
@@ -75,7 +75,7 @@ theorem weak_quiet_backward_pair_continuous_right (x : WeakQuietExpansionCase pl
   obtain ⟨u, w, hu, _⟩ := weak_scalar_torus_forward_native hd (Nat.zero_le x.cap)
     a x.right a.property.1 a.property.2 le_rfl ψ
   have hmax : Continuous (fun b : Set.Icc x.left x.right => max a.val b.val) :=
-    continuous_const.max continuous_subtype_val
+    continuous_const.max continuous_subtypeVal
   have hc := (hu.1 0).comp_continuous hmax (fun b =>
     ⟨le_max_left _ _, max_le a.property.2 b.property.2⟩)
   have he : (fun b : Set.Icc x.left x.right =>
@@ -286,7 +286,7 @@ theorem mass_pos (x : WeakQuietExpansionCase plan prices) (v : x.Vertex) :
     rw [x.c.base_eq]
     exact (by norm_num : 1 ≤ 128).trans ((plan.base_ge x.B).trans x.c.base_ge)
   exact weakMass_pos x.c.D _ _ _ x.A.Nw_pos x.A.Jw_pos
-    (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.1
+    (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.val
 
 /-- The aggregate b budget makes every actual constituent coefficient budget
 finite. Positivity of the masses is essential when extracting a summand. -/
@@ -361,13 +361,13 @@ formal divergence source. This identity retains the supplied high jets. -/
 theorem physical_flux_orders (x : WeakQuietExpansionCase plan prices)
     (v u : x.Vertex) (γ : (x.c.stage x.i).fam.Γ v u)
     (t : ℝ) (Y : TorusHk (x.R.Kw + x.c.Dm - 1) ℝ) (y : Vec 2) :
-    (∑ d : ↥(Finset.Icc 2 x.c.Dm), (x.c.stage x.i).physCoeff v u γ d.1 t y
-      (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        Y.toFunction.jet ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, word⟩ y)) =
-    ∑ d : ↥(Finset.Icc 2 x.order), (x.c.stage x.i).physCoeff v u γ d.1 t y
-      (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        Y.toFunction.jet ⟨⟨d.1 - 1, by
-          have hh := (Finset.mem_Icc.mp d.2).2.trans x.c.order_ge; omega⟩, word⟩ y) := by
+    (∑ d : ↥(Finset.Icc 2 x.c.Dm), (x.c.stage x.i).physCoeff v u γ d.val t y
+      (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        Y.toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩, word⟩ y)) =
+    ∑ d : ↥(Finset.Icc 2 x.order), (x.c.stage x.i).physCoeff v u γ d.val t y
+      (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        Y.toFunction.jet ⟨⟨d.val - 1, by
+          have hh := (Finset.mem_Icc.mp d.property).2.trans x.c.order_ge; omega⟩, word⟩ y) := by
   classical
   let F (d : ℕ) : PiLp 2 (fun _ : Fin 2 => ℝ) :=
     if hd : d - 1 ≤ x.R.Kw + x.c.Dm - 1 then
@@ -376,28 +376,28 @@ theorem physical_flux_orders (x : WeakQuietExpansionCase plan prices)
           Y.toFunction.jet ⟨⟨d - 1, by omega⟩, word⟩ y)
     else 0
   have hfull : (∑ d : ↥(Finset.Icc 2 x.c.Dm),
-      (x.c.stage x.i).physCoeff v u γ d.1 t y
-        (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          Y.toFunction.jet ⟨⟨d.1 - 1, by have := Finset.mem_Icc.mp d.2; omega⟩, word⟩ y)) =
+      (x.c.stage x.i).physCoeff v u γ d.val t y
+        (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          Y.toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.mp d.property; omega⟩, word⟩ y)) =
       ∑ d ∈ Finset.Icc 2 x.c.Dm, F d := by
     conv_rhs => rw [← Finset.sum_coe_sort]
     apply Finset.sum_congr rfl
     intro d _
-    have hd : d.1 - 1 ≤ x.R.Kw + x.c.Dm - 1 := by
-      have hh := Finset.mem_Icc.mp d.2
+    have hd : d.val - 1 ≤ x.R.Kw + x.c.Dm - 1 := by
+      have hh := Finset.mem_Icc.mp d.property
       omega
     simp only [F, dite_eq_left hd]
   have hlow : (∑ d : ↥(Finset.Icc 2 x.order),
-      (x.c.stage x.i).physCoeff v u γ d.1 t y
-        (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          Y.toFunction.jet ⟨⟨d.1 - 1, by
-            have hh := (Finset.mem_Icc.mp d.2).2.trans x.c.order_ge; omega⟩, word⟩ y)) =
+      (x.c.stage x.i).physCoeff v u γ d.val t y
+        (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          Y.toFunction.jet ⟨⟨d.val - 1, by
+            have hh := (Finset.mem_Icc.mp d.property).2.trans x.c.order_ge; omega⟩, word⟩ y)) =
       ∑ d ∈ Finset.Icc 2 x.order, F d := by
     conv_rhs => rw [← Finset.sum_coe_sort]
     apply Finset.sum_congr rfl
     intro d _
-    have hd : d.1 - 1 ≤ x.R.Kw + x.c.Dm - 1 := by
-      have hh := (Finset.mem_Icc.mp d.2).2.trans x.c.order_ge
+    have hd : d.val - 1 ≤ x.R.Kw + x.c.Dm - 1 := by
+      have hh := (Finset.mem_Icc.mp d.property).2.trans x.c.order_ge
       omega
     simp only [F, dite_eq_left hd]
   rw [hfull, hlow]
@@ -469,9 +469,9 @@ def weakQuietKernelRawFlux {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ K : ℕ}
     (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (K + Dm - 1) ℝ)
     (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => ℝ) :=
   ∑ u, ∑ γ : G.fam.Γ v u, ∑ d : ↥(Finset.Icc 2 Dm),
-    G.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-      (Y v u γ t).toFunction.jet ⟨⟨d.1 - 1, by
-        have := Finset.mem_Icc.1 d.2
+    G.physCoeff v u γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+      (Y v u γ t).toFunction.jet ⟨⟨d.val - 1, by
+        have := Finset.mem_Icc.1 d.property
         omega⟩, word⟩ x)
 
 /-- Each incoming physical flux has a genuine L² native carrier.
@@ -483,27 +483,27 @@ theorem weak_quiet_kernel_incoming_flux_exists {D : OCData} {Dm : ℕ} {bw : ℝ
     (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (K + Dm - 1) ℝ)
     (hY : ∀ v u γ, MemLp (Y v u γ) 2 (volume.restrict (Set.Icc a b)))
     (hfin : ∀ v u γ (d : ↥(Finset.Icc 2 Dm)),
-      coefficientSeminorm ε J a b (G.physCoeff v u γ d.1) ≠ ⊤)
+      coefficientSeminorm ε J a b (G.physCoeff v u γ d.val) ≠ ⊤)
     (hm : ∀ v u γ (d : ↥(Finset.Icc 2 Dm)),
-      Measurable (fun p : Set.Icc a b × Vec 2 => G.physCoeff v u γ d.1 p.1 p.2))
+      Measurable (fun p : Set.Icc a b × Vec 2 => G.physCoeff v u γ d.val p.1 p.2))
     (hc : ∀ v u γ (d : ↥(Finset.Icc 2 Dm)) t, t ∈ Set.Icc a b →
-      ContDiff ℝ (0 : ℕ) (G.physCoeff v u γ d.1 t))
+      ContDiff ℝ (0 : ℕ) (G.physCoeff v u γ d.val t))
     (hp : ∀ v u γ (d : ↥(Finset.Icc 2 Dm)) t, t ∈ Set.Icc a b →
-      AVenhance.IsZ2Periodic (G.physCoeff v u γ d.1 t)) :
+      AVenhance.IsZ2Periodic (G.physCoeff v u γ d.val t)) :
     ∃ Q : CompIn G.comps → CompIn G.comps → ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ℝ)),
       (∀ v u, MemLp (Q v u) 2 (volume.restrict (Set.Icc a b))) ∧
       ∀ v u t, t ∈ Set.Icc a b →
         (Q v u t).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube]
           fun x => ∑ γ : G.fam.Γ v u, ∑ d : ↥(Finset.Icc 2 Dm),
-            G.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-              (Y v u γ t).toFunction.jet ⟨⟨d.1 - 1, by
-                have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
+            G.physCoeff v u γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+              (Y v u γ t).toFunction.jet ⟨⟨d.val - 1, by
+                have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
   classical
-  let low (d : ↥(Finset.Icc 2 Dm)) : 0 + (d.1 - 1) ≤ K + Dm - 1 := by
-    have := Finset.mem_Icc.1 d.2
+  let low (d : ↥(Finset.Icc 2 Dm)) : 0 + (d.val - 1) ≤ K + Dm - 1 := by
+    have := Finset.mem_Icc.1 d.property
     omega
   let term (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ↥(Finset.Icc 2 Dm)) :=
-    weakQuietSourceFluxCurve (Nat.zero_le J) hε (G.physCoeff v u γ d.1)
+    weakQuietSourceFluxCurve (Nat.zero_le J) hε (G.physCoeff v u γ d.val)
       (hfin v u γ d) (hc v u γ d) (hp v u γ d)
       (fun t => truncateTorusHk (low d) (Y v u γ t))
   refine ⟨fun v u t => ∑ γ : G.fam.Γ v u, ∑ d : ↥(Finset.Icc 2 Dm),
@@ -514,7 +514,7 @@ theorem weak_quiet_kernel_incoming_flux_exists {D : OCData} {Dm : ℕ} {bw : ℝ
           (volume.restrict (Set.Icc a b)) :=
       memLp_finsetSum Finset.univ (f := fun d => term v u γ d) (fun d _ =>
         weak_quiet_source_flux_curve_memLp (Nat.zero_le J) hε
-          (G.physCoeff v u γ d.1) (hfin v u γ d) (hc v u γ d) (hp v u γ d)
+          (G.physCoeff v u γ d.val) (hfin v u γ d) (hc v u γ d) (hp v u γ d)
           (hm v u γ d) _ ((truncateTorusHk (low d)).comp_memLp' (hY v u γ)))
     exact memLp_finsetSum Finset.univ
       (f := fun γ t => ∑ d : ↥(Finset.Icc 2 Dm), term v u γ d t)
@@ -525,17 +525,17 @@ theorem weak_quiet_kernel_incoming_flux_exists {D : OCData} {Dm : ℕ} {bw : ℝ
     apply KernelEnergy.torusJet_sum_ae_of_eq
     intro d
     have hb := weak_quiet_source_flux_curve_value_ae (Nat.zero_le J) hε
-      (G.physCoeff v u γ d.1) (hfin v u γ d) (hc v u γ d) (hp v u γ d)
+      (G.physCoeff v u γ d.val) (hfin v u γ d) (hc v u γ d) (hp v u γ d)
       (fun t => truncateTorusHk (low d) (Y v u γ t)) t ht
-    have hj : ∀ᵐ x ∂volume.restrict unitCube, ∀ word : DerivativeWord2 (d.1 - 1),
+    have hj : ∀ᵐ x ∂volume.restrict unitCube, ∀ word : DerivativeWord2 (d.val - 1),
         (truncateTorusHk (low d) (Y v u γ t)).toFunction.jet
-          ⟨⟨d.1 - 1, by omega⟩, word⟩ x =
+          ⟨⟨d.val - 1, by omega⟩, word⟩ x =
         (Y v u γ t).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x :=
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x :=
       ae_all_iff.mpr fun word => KernelEnergy.truncateTorusHk_toFunction_jet_ae
         (low d) (Y v u γ t) _
     filter_upwards [hb, hj] with x hx hjx
-    exact hx.trans (congrArg (G.physCoeff v u γ d.1 t x) (PiLp.ext fun word => hjx word))
+    exact hx.trans (congrArg (G.physCoeff v u γ d.val t x) (PiLp.ext fun word => hjx word))
 
 private theorem weakQuietKernelIdentity_lower {K : ℕ} {ν a b t : ℝ}
     {v : ℝ → Vec 2 → Vec 2} (ht : t ∈ Set.Icc a b)

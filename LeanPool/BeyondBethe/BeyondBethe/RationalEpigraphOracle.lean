@@ -134,7 +134,7 @@ theorem directedEpigraphOracle_cut_ne_zero {d : ℕ}
     {a : Fin (d + 1) → ℚ}
     (hresponse : directedEpigraphOracle data e Dmax E = .cut a) :
     a ≠ 0 := by
-  rw [directedEpigraphOracle] at hresponse
+  dsimp only [directedEpigraphOracle] at hresponse
   split at hresponse
   · cases hresponse
     exact epigraphNormal_ne_zero _
@@ -161,7 +161,7 @@ theorem directedEpigraphOracle_cut_valid {d : ℕ}
     (hepigraph : fZ ≤ epigraphHeight z) :
     a ≠ 0 ∧ finiteDot (fun i ↦ (a i : ℝ))
       (fun i ↦ z i - rationalCenterReal E i) < 0 := by
-  rw [directedEpigraphOracle] at hresponse
+  dsimp only [directedEpigraphOracle] at hresponse
   split at hresponse <;> rename_i hviolation
   · cases hresponse
     refine ⟨epigraphNormal_ne_zero _, ?_⟩

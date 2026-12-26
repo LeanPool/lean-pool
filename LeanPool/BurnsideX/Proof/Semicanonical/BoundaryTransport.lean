@@ -137,33 +137,18 @@ theorem exists_boundary_transport_budget (m n : ℕ)
   have hcharges : ∀ p ∈ fresh, cx p < 78 ∧ cz p < 78 ∧
       cx p ≤ leftMeasure p ∧ cz p ≤ rightMeasure p := by
     intro p hp
-    have hden : (0 : ℚ) < p.2.toWord.length := Nat.cast_pos.mpr (periodPos p hp)
-    have hl0 : 0 ≤ leftMeasure p := div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    have hr0 : 0 ≤ rightMeasure p := div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    have hl : cx p < 78 ∧ cx p ≤ leftMeasure p := by
-      by_cases h : useLeft p
-      · simpa only [cx, ite_eq_left h] using And.intro (by norm_num : (0 : ℚ) < 78) hl0
-      · have hshort : P.length - p.1.1.length < 78 * p.2.toWord.length := by
-          dsimp only [useLeft] at h
-          have hpos := periodPos p hp
-          omega
-        have hlt : leftMeasure p < 78 := by
-          apply (div_lt_iff₀ hden).mpr
-          exact_mod_cast hshort
-        simpa only [cx, ite_eq_right h] using And.intro hlt (le_refl (leftMeasure p))
-    have hr' : cz p < 78 ∧ cz p ≤ rightMeasure p := by
-      by_cases h : useRight p
-      · simpa only [cz, ite_eq_left h] using And.intro (by norm_num : (0 : ℚ) < 78) hr0
-      · have hshort : p.1.1.length + p.1.2.1.length - (P.length + Q.length) <
-            78 * p.2.toWord.length := by
-          dsimp only [useRight] at h
-          have hpos := periodPos p hp
-          omega
-        have hlt : rightMeasure p < 78 := by
-          apply (div_lt_iff₀ hden).mpr
-          exact_mod_cast hshort
-        simpa only [cz, ite_eq_right h] using And.intro hlt (le_refl (rightMeasure p))
-    exact ⟨hl.1, hr'.1, hl.2, hr'.2⟩
+    have hpos := periodPos p hp
+    have hl := boundary_residual_charge (P.length - p.1.1.length) hpos
+      (bound := 78) (by decide) (useLeft p) (by
+        intro h
+        dsimp only [useLeft] at h
+        omega)
+    have hr := boundary_residual_charge (p.1.1.length + p.1.2.1.length - (P.length + Q.length))
+      hpos (bound := 78) (by decide) (useRight p) (by
+        intro h
+        dsimp only [useRight] at h
+        omega)
+    exact ⟨hl.1, hr.1, hl.2, hr.2⟩
   have hbudget : fresh.sum weight + weight turned ≤ old.sum weight + fresh.sum surcharge := by
     apply cost_budget_of_two_partial_credit_maps old fresh turned hturnedOld left right
       useLeft useRight weight weight surcharge

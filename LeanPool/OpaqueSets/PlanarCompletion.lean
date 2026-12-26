@@ -162,7 +162,7 @@ theorem frontier_contraction {d : ℕ} {K L : Set (Space d)}
       have heq : dist (ray t) (P y) = R + 1 := by
         change dist (P y + (t : ℝ) • (y - P y)) (P y) = R + 1
         rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs]
-        have ht0 : 0 ≤ (t : ℝ) := t.2
+        have ht0 : 0 ≤ (t : ℝ) := t.val_nonneg
         rw [abs_of_nonneg ht0]
         exact div_mul_cancel₀ _ hdir.ne'
       linarith
@@ -171,7 +171,7 @@ theorem frontier_contraction {d : ℕ} {K L : Set (Space d)}
     have hnormalt : ⟪ray t - P y, P (ray t) - P y⟫_ℝ ≤ 0 := by
       dsimp [ray]
       rw [add_sub_cancel_left, real_inner_smul_left]
-      exact mul_nonpos_of_nonneg_of_nonpos t.2 (hnrm y _ (hmem _))
+      exact mul_nonpos_of_nonneg_of_nonpos t.val_nonneg (hnrm y _ (hmem _))
     have htfix := nearest_nonexpansive (ray t) (ray t) (P (ray t)) (P y)
       (hnrm _ _ (hmem y)) hnormalt
     exact ⟨ray t, hcont.frontier_preimage_subset L ht, dist_le_zero.mp (by simpa only [dist_self]

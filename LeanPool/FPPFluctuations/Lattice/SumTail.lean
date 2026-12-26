@@ -74,7 +74,7 @@ private theorem shortfall_tsum_exp (m : ℕ) :
       ENNReal.ofReal (Real.exp (-(∑ i, (v i : ℝ)) / 2)) =
         ENNReal.ofReal r ^ (∑ i, v i) := by
     rw [← ENNReal.ofReal_pow hr.le, show r = Real.exp (-(1 : ℝ) / 2) from rfl,
-      ← Real.exp_nat_mul, Nat.cast_sum]
+      ← Real.exp_natCast_mul, Nat.cast_sum]
     congr 2
     ring
   simp_rw [hpow]
@@ -140,7 +140,7 @@ theorem exists_measure_sum_gt_le :
       congr 1
       dsimp only [A, G]
       rw [show -(b / a - (m : ℝ)) / 2 = (m : ℝ) * (1 / 2) + -((1 / 2) * b / a) by ring,
-        Real.exp_add, Real.exp_nat_mul, mul_pow, mul_pow]
+        Real.exp_add, Real.exp_natCast_mul, mul_pow, mul_pow]
       ring
 
 /-- On the positive grid, the convex part and the linear part both dominate the

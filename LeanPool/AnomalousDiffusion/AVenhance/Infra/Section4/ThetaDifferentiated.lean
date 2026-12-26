@@ -235,8 +235,8 @@ theorem thetaJointWordDerivative_timePartial
             (t, x) ThetaDifferentiated.thetaTimeDir
       rw [fderiv_clm_apply hGDiff (differentiableAt_const ThetaDifferentiated.thetaTimeDir)]
       rw [fderiv_clm_apply hGDiff (differentiableAt_const (ThetaDifferentiated.thetaSpaceDir i))]
-      simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
-    ContinuousLinearMap.flip_apply]
+      simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
+        ContinuousLinearMap.flip_apply]
       exact hcomm
 
 /-- The ordinary time derivative commutes with any ordered spatial word for

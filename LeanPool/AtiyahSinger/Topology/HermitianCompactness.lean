@@ -52,7 +52,7 @@ theorem compactSpace_hermitianProjectiveSpace :
     rw [hz, norm_zero] at hv
     exact zero_ne_one hv
   let g : C(S, {v : V // v ≠ 0}) :=
-    ⟨fun v ↦ ⟨v.val, hne v⟩, continuous_subtype_val.subtype_mk hne⟩
+    ⟨fun v ↦ ⟨v.val, hne v⟩, continuous_subtypeVal.subtype_mk hne⟩
   let a : C({v : V // v ≠ 0}, HermitianProjectiveSpace V InnerProductSpace.toCore) :=
     ⟨fun v ↦ HermitianProjectiveSpace.ofVector v.val v.property,
       HermitianProjectiveSpace.continuous_ofVector⟩
@@ -114,7 +114,7 @@ theorem hermitianProjectiveProjection_isProperMap :
     apply hU.isClosedMap_iff_restrictPreimage.mpr
     intro x
     let H := (e x).preimageHomeomorph (Set.Subset.rfl : (e x).baseSet ⊆ (e x).baseSet)
-    have hp : (U x).1.restrictPreimage p = Prod.fst ∘ H := by
+    have hp : (U x).carrier.restrictPreimage p = Prod.fst ∘ H := by
       funext z
       simp only [H, Function.comp_apply, Trivialization.preimageHomeomorph_apply]
       rfl

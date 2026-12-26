@@ -82,7 +82,7 @@ theorem close_up_principal
       apply hP_assoc.annihilator_le
       rw [Submodule.mem_annihilator]
       intro m _
-      induction m using Quotient.inductionOn' with
+      induction m using Quotient.inductionOn with
       | h a =>
         change Ideal.Quotient.mk _ (x * a) = 0
         exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mul_mem_right a _ hx)

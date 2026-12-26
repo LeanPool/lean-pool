@@ -21,7 +21,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P4261T2UnitStringTelescoping
-    (C : BandCircle) (_hunit : C.1.1.1 = 1)
+    (C : BandCircle) (_hunit : C.val.val.1 = 1)
     (orientation : Bool) (base R S : ProtoTile)
     (tiles reverseTiles : List ProtoTile) (hs reverseHs : List PartialOdometer)
     (hf : OdometerStringRespect C orientation base R S tiles hs)

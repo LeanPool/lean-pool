@@ -213,7 +213,7 @@ theorem exists_smooth_homogeneous_triple_relative
       change ξ = 0 at hz
       simp only [cotangentZeroSection, hz]
   let U : Opens X := ⟨Subtype.val ⁻¹' (W : Set CT),
-    W.isOpen.preimage continuous_subtype_val⟩
+    W.isOpen.preimage continuous_subtypeVal⟩
   let V : Opens X := ⟨(p.comp iX) ⁻¹' Lᶜ,
     hL.isClosed.isOpen_compl.preimage (p.comp iX).continuous⟩
   have hcover : (U : Set X) ∪ (V : Set X) = Set.univ := by
@@ -228,7 +228,7 @@ theorem exists_smooth_homogeneous_triple_relative
     · exact Or.inl hz
   let iU : C(U, X) := ContinuousMap.subtypeVal (U : Set X)
   let j : C(U, W) := ⟨fun z ↦ ⟨z.val.val, z.property⟩,
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
   -- Both restriction routes preserve the same original fiber vector.
   have hroute : iX.comp iU = iW.comp j := ContinuousMap.ext fun _ ↦ rfl
   let compareE := exists_pullbackIso_of_same_composition (A := E') iX iU iW j hroute

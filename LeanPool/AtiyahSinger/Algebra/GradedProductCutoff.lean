@@ -336,7 +336,7 @@ theorem productCutoffHomotopyWeight_properties
   · intro t r s hr hs hsr
     rw [productCutoffHomotopyWeight, hlarger r s hr hs hsr]
     ring
-  · exact (continuous_const.sub continuous_fst.subtype_val).add
-      (continuous_fst.subtype_val.mul (hcutoff.comp continuous_snd))
+  · exact (continuous_const.sub continuous_fst.subtypeVal).add
+      (continuous_fst.subtypeVal.mul (hcutoff.comp continuous_snd))
 
 end AtiyahSinger

@@ -154,6 +154,18 @@ open CoarseFluxBound
 
 universe u v
 
+private theorem cutoff_scale_le_spatial_scale {e ν B ℓ ρ εc : ℝ} (hν : 0 < ν) (hℓ : 0 < ℓ)
+    (hρ : 0 < ρ) (hηB : ν ≤ B) (hℓeq : ℓ = e / Real.sqrt ν)
+    (hε : εc = ℓ * Real.sqrt B / ρ) (hε1 : εc ≤ 1) : e ≤ ρ := by
+  have h1 : ℓ * Real.sqrt B = ρ * εc := by rw [hε]; field_simp
+  have h2 : e = ℓ * Real.sqrt ν := by rw [hℓeq]; field_simp
+  have h3 : Real.sqrt ν ≤ Real.sqrt B := Real.sqrt_le_sqrt hηB
+  calc e = ℓ * Real.sqrt ν := h2
+    _ ≤ ℓ * Real.sqrt B := by gcongr
+    _ = ρ * εc := h1
+    _ ≤ ρ * 1 := by gcongr
+    _ = ρ := mul_one ρ
+
 theorem cycle_residual_coarse_flux_of_lift (Acl N D H kl Ll : ℕ) (hA : 1 ≤ Acl)
     (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ)
     (hgrad : CycleLiftGradingStatement.{u, v} N (Acl + 2) kl Ll D H CG Cw Cj)
@@ -214,16 +226,7 @@ theorem cycle_residual_coarse_flux_of_lift (Acl N D H kl Ll : ℕ) (hA : 1 ≤ A
     have := hset.η_le
     rw [hset.η_eq, div_le_one hB] at this
     exact this
-  have heρ : e ≤ ρ := by
-    have h1 : ℓ * Real.sqrt B = ρ * εc := by rw [hε]; field_simp
-    have h2 : e = ℓ * Real.sqrt ν := by
-      rw [hset.ℓ_eq]; field_simp
-    have h3 : Real.sqrt ν ≤ Real.sqrt B := Real.sqrt_le_sqrt hηB
-    calc e = ℓ * Real.sqrt ν := h2
-      _ ≤ ℓ * Real.sqrt B := by gcongr
-      _ = ρ * εc := h1
-      _ ≤ ρ * 1 := by gcongr
-      _ = ρ := mul_one ρ
+  have heρ := cutoff_scale_le_spatial_scale hν hℓ hρ hηB hset.ℓ_eq hε hε1
   have hlam0 : 0 ≤ lam := by rw [hset.lam_eq]; exact div_nonneg hρ.le hset.E_pos.le
   have hlam1 := hset.lam_le
   obtain ⟨θ, hθdef⟩ : ∃ θ : ℝ, θ = max (C₀ * Θ ^ hh) 0 := ⟨_, rfl⟩

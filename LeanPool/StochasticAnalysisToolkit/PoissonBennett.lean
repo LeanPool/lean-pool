@@ -297,7 +297,7 @@ theorem integral_exp_mul_poissonMeasure_le_of_bounded (r : ℝ≥0) {g : ℕ →
   have hrn : (r : ℝ) / n ≤ 1 := by
     rw [div_le_one hn0']
     exact (Nat.le_ceil _).trans (by exact_mod_cast hn)
-  have h := binomSum_exp_le (div_nonneg r.2 hn0'.le) hrn ht n g hg
+  have h := binomSum_exp_le (div_nonneg r.val_nonneg hn0'.le) hrn ht n g hg
   rwa [mul_div_cancel₀ _ hn0'.ne'] at h
 
 /-- A function `g : ℕ → ℝ` with increments at most `1` grows at most linearly. -/

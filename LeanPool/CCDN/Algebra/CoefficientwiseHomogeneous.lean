@@ -36,7 +36,7 @@ variable {R σ τ : Type*} [CommRing R]
 /-- The zero polynomial is coefficientwise homogeneous of every degree. -/
 lemma zero (d : ℕ) : CoefficientwiseHomogeneous (0 : MvPolynomial σ (MvPolynomial τ R)) d := by
   intro m
-  simpa only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] using isHomogeneous_zero τ R d
+  simpa only [AddMonoidAlgebra.coeff_zero, zero_apply] using isHomogeneous_zero τ R d
 
 /-- A sum of two coefficientwise homogeneous polynomials of degree `d` is coefficientwise
 homogeneous of degree `d`. -/
@@ -44,7 +44,7 @@ lemma add {f g : MvPolynomial σ (MvPolynomial τ R)} {d : ℕ}
     (hf : CoefficientwiseHomogeneous f d) (hg : CoefficientwiseHomogeneous g d) :
     CoefficientwiseHomogeneous (f + g) d := by
   intro m
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  rw [AddMonoidAlgebra.coeff_add, add_apply]
   exact (hf m).add (hg m)
 
 /-- The negation of a coefficientwise homogeneous polynomial of degree `d` is coefficientwise

@@ -155,7 +155,7 @@ theorem infra_713s_finite_to_level {K : AbstractElementaryClass.{u}} {S : System
         exact inferInstance
       exact Finite.of_equiv _ El
     obtain ⟨left', eL, rL, hν, hrL, hRL⟩ := infra_713s_level_copy hW left
-      ((Cardinal.lt_aleph0_of_finite _).le.trans (W.eligible_infinite _ hμ))
+      ((Cardinal.mk_lt_aleph0 _).le.trans (W.eligible_infinite _ hμ))
     have hIH : General.IsFiniteProductTiedLevel n (fun i => b i.castSucc) left'
         (El.trans eL.symm) :=
       infra_713s_finite_to_level hW n (fun i => b i.castSucc) (fun i => hb _) left El hL left'

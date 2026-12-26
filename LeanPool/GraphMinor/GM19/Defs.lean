@@ -40,7 +40,7 @@ variable {S : Type u} [TopologicalSpace S]
 
 /-- The point of angle `t` under a parametrization `f` of an `O`-arc `Θ` by the circle. -/
 noncomputable def cuffPoint {Θ : Set S} (f : Circle ≃ₜ Θ) (t : ℝ) : S :=
-  (f (Circle.exp t)).1
+  (f (Circle.exp t)).val
 
 /-- `n₁, n₂, n₃, n₄` occur in order on the `O`-arc `Θ` (Graph Minors XVII, Section 2, page 166:
 "here and later in the paper, refers to the order of occurrence around the cuff"): for

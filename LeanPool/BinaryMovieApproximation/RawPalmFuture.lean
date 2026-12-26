@@ -27,7 +27,7 @@ variable {X : Type*} [Fintype X] [DecidableEq X] [MeasurableSpace X] [Measurable
 
 /-- All listed future offsets from `t` satisfy their assigned state constraints. -/
 def futureMatch (f : RegularPath X) (t : ℝ) (l : List ℝ) (F : ℝ → Set X) : Prop :=
-  ∀ u∈l, f.1 (u+t) ∈ F u
+  ∀ u∈l, f.val (u+t) ∈ F u
 
 /-- Paths satisfying the indicated finite set of future observation constraints. -/
 def futureCoords (t : ℝ) (l : List ℝ) (F : ℝ → Set X) : Set (RegularPath X) :=
@@ -44,7 +44,7 @@ theorem futureCoords_meas [Finite X] (t : ℝ) (l : List ℝ) (F : ℝ → Set X
     ext f
     simp [futureCoords,futureMatch,coordEvent]
   rw [eq]
-  exact (coordEvent_meas _ _).preimage measurable_subtype_coe
+  exact (coordEvent_meas _ _).preimage measurable_subtypeVal
 
 /-- Exact cylinder mass at the right endpoint of an earlier deterministic
 edge sample. Future test times are nonzero, strictly ordered and measured
@@ -68,7 +68,7 @@ theorem pair_future_cylinder (C : StationaryRates X) (P : Measure (RegularPath X
     · exact ab
     · exact ab.trans (ha t ht)
   have h := law (a::b::l.map (·+b)) hs G
-  rw [Measure.map_apply measurable_subtype_coe (coordEvent_meas _ _)] at h
+  rw [Measure.map_apply measurable_subtypeVal (coordEvent_meas _ _)] at h
   have dx (s : ℝ) (h : s∈l) :
       G (s+b) = F s := by
     have q := pos s h
@@ -84,12 +84,12 @@ theorem pair_future_cylinder (C : StationaryRates X) (P : Measure (RegularPath X
       refine ⟨⟨fa,fb⟩,?_⟩
       intro t ht
       have v := h (t+b) ⟨t,ht,rfl⟩
-      change f.1 (t+b) ∈ G (t+b) at v
+      change f.val (t+b) ∈ G (t+b) at v
       rwa [dx t ht] at v
     · rintro ⟨⟨fa,fb⟩,hb⟩
       refine ⟨fa,fb,?_⟩
       rintro _ ⟨t,ht,rfl⟩
-      change f.1 (t+b) ∈ G (t+b)
+      change f.val (t+b) ∈ G (t+b)
       rw [dx t ht]
       exact hb t ht
   have tail (l' : List ℝ) (h' : ∀ t∈l', G t=F (t-b)) (p : Option (ℝ×X)) :
@@ -175,7 +175,7 @@ theorem eventually_same_future (f : RegularPath X) (x e : X) (l : List ℝ)
       First f (beginning n i.val) (ending n i.val) x e t →
       (futureMatch f t l F ↔ futureMatch f (ending n i.val) l F) := by
   classical
-  choose r up stable using fun t u : ℝ => (f.2 (u+t)).1
+  choose r up stable using fun t u : ℝ => (f.property (u+t)).1
   have fin : ({u : ℝ | u∈l} : Set ℝ).Finite := by
     classical
     convert l.toFinset.finite_toSet using 1
@@ -192,7 +192,7 @@ theorem eventually_same_future (f : RegularPath X) (x e : X) (l : List ℝ)
   have j : t∈jumpSet f x e :=
     ⟨⟨(cell_start_nonneg n i.val).trans_lt ft.1.1,
          ft.1.2.trans_le (cell_end_le_one n i)⟩,first_is_jump ft⟩
-  have eq (u : ℝ) (hu : u∈l) : f.1 (u+ending n i.val)=f.1 (u+t) := by
+  have eq (u : ℝ) (hu : u∈l) : f.val (u+ending n i.val)=f.val (u+t) := by
     apply stable t u _ (by linarith [ft.1.2])
     have b := mp t j u hu
     unfold ending
@@ -330,7 +330,7 @@ abbrev FutureRay (X : Type*) := Ioi (0:ℝ) → X
 
 /-- The path strictly after `t`, re-indexed by positive offsets. -/
 def postRay (t : ℝ) (f : RegularPath X) : FutureRay X :=
-  fun u => f.1 ((u:ℝ)+t)
+  fun u => f.val ((u:ℝ)+t)
 
 omit [DecidableEq X] in
 omit [Fintype X] in
@@ -409,7 +409,7 @@ theorem raw_pin_future_mass (C : StationaryRates X) (P : Measure (RegularPath X)
   classical
   let G (t : ℝ) := if t = 0 then ({ e } : Set X) else F t
   have h := law (0 :: l) (List.pairwise_cons.mpr ⟨pos, ord⟩) G
-  rw [Measure.map_apply measurable_subtype_coe (coordEvent_meas _ _)] at h
+  rw [Measure.map_apply measurable_subtypeVal (coordEvent_meas _ _)] at h
   have eq : Subtype.val ⁻¹' coordEvent G (0 :: l) = futureCoords 0 l F ∩ regPin 0 e := by
     ext f
     simp only [mem_preimage, coordEvent, mem_ofPred_eq, List.mem_cons, forall_eq_or_imp,
@@ -484,19 +484,19 @@ theorem raw_future_intensity_eq_pin (C : StationaryRates X) (P : Measure (Regula
     obtain ⟨u,_,rfl⟩:=List.mem_map.mp h
     exact u.property
   have read (p : RegularPath X) (t : ℝ) : postRay t p∈atom J v ↔ futureMatch p t l F := by
-    change J.restrict (postRay t p)=v ↔ ∀ u∈l,p.1 (u+t)∈F u
+    change J.restrict (postRay t p)=v ↔ ∀ u∈l,p.val (u+t)∈F u
     constructor
     · intro h u um
       obtain ⟨a,ha,rfl⟩:=List.mem_map.mp um
       have ja := (Finset.mem_sort (·≤·)).mp ha
       have obs := congrFun h (⟨a,ja⟩ : J)
-      change p.1 ((a:ℝ)+t)=v ⟨a,ja⟩ at obs
+      change p.val ((a:ℝ)+t)=v ⟨a,ja⟩ at obs
       simpa only [F,dite_eq_left a.property,dite_eq_left ja,mem_singleton_iff] using obs
     · intro z
       funext a
       have ha : (a.val:ℝ) ∈ l := List.mem_map.mpr ⟨a.val,(Finset.mem_sort (·≤·)).mpr a.property,rfl⟩
       have h := z _ ha
-      change p.1 ((a.val:ℝ)+t)=v a
+      change p.val ((a.val:ℝ)+t)=v a
       simpa only [F,dite_eq_left a.val.property,dite_eq_left a.property,mem_singleton_iff] using h
   have dim : Measurable (postRay 0 : RegularPath X→FutureRay X) :=
     postRay_joint_meas.comp (measurable_const.prodMk measurable_id)
@@ -542,15 +542,15 @@ theorem extendZero_meas (x : X) : Measurable (extendZero x) := by
 
 omit [DecidableEq X] in
 theorem rawPin_start (C : StationaryRates X) (P : Measure (RegularPath X)) (e : X) :
-    ∀ᵐ f ∂rawPin C P e,f.1 0=e := by
+    ∀ᵐ f ∂rawPin C P e,f.val 0=e := by
   unfold rawPin
   exact Measure.ae_smul_measure (ae_restrict_mem (regPin_meas 0 e)) _
 
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
-theorem extendZero_agrees {f : RegularPath X} {e : X} (pin : f.1 0 = e) :
+theorem extendZero_agrees {f : RegularPath X} {e : X} (pin : f.val 0 = e) :
     extendZero e (postRay 0 f) = U12B179.wholeMovie f := by
   funext t
-  change (if ht' : 0<t.val then f.1 (t.val+0) else e) = f.1 t.val
+  change (if ht' : 0<t.val then f.val (t.val+0) else e) = f.val t.val
   by_cases ht : 0<t.val
   · rw [dite_eq_left ht,add_zero]
   · have t0 : t.val=0 := le_antisymm (not_lt.mp ht) t.property
@@ -637,7 +637,7 @@ theorem ownState_grid_mass (C : StationaryRates X) (x : X) (d : ℝ) (n : ℕ) (
 
 /-- Paths remaining in state `x` at every time in `(0,T]`. -/
 def holdThrough (T : ℝ) (x : X) : Set (RegularPath X) :=
-  {f | ∀ t∈Ioc 0 T, f.1 t=x}
+  {f | ∀ t∈Ioc 0 T, f.val t=x}
 
 /-- Length of each of `n+1` equal time increments spanning the horizon. -/
 def smallHold (T : ℝ) (n : ℕ) := T/((n:ℝ)+1)
@@ -660,7 +660,7 @@ theorem smallHold_test_tendsto (f : RegularPath X) (x : X) {T : ℝ} (T0 : 0 < T
   · exact Filter.Eventually.of_forall (fun n=>iff_of_true (by
       intro t ht
       obtain ⟨i,rfl⟩ := List.mem_ofFn.mp ht
-      change f.1 ((0+((i.val:ℝ)+1)*smallHold T n)+0)=x
+      change f.val ((0+((i.val:ℝ)+1)*smallHold T n)+0)=x
       simp only [zero_add,add_zero]
       apply h
       refine ⟨by positivity [smallHold_pos T0 n],?_⟩
@@ -669,7 +669,7 @@ theorem smallHold_test_tendsto (f : RegularPath X) (x : X) {T : ℝ} (T0 : 0 < T
       calc
         _ ≤ ((n:ℝ)+1)*smallHold T n := mul_le_mul_of_nonneg_right le (smallHold_pos T0 n).le
         _ = T := by unfold smallHold; field_simp) h)
-  change ¬∀ t∈Ioc (0:ℝ) T,f.1 t=x at h
+  change ¬∀ t∈Ioc (0:ℝ) T,f.val t=x at h
   push Not at h
   obtain ⟨t,ht,htx⟩ := h
   have notHold : f∉holdThrough T x := fun h => htx (h t ht)
@@ -682,7 +682,7 @@ theorem smallHold_test_tendsto (f : RegularPath X) (x : X) {T : ℝ} (T0 : 0 < T
         simp only [Fin.val_last,zero_add,smallHold]
         field_simp
       simpa [mem_singleton_iff] using h T mt)) notHold
-  obtain ⟨v,tv,stay⟩ := (f.2 t).1
+  obtain ⟨v,tv,stay⟩ := (f.property t).1
   filter_upwards [(smallHold_lim T).eventually (Iio_mem_nhds
       (lt_min (sub_pos.mpr (lt_of_le_of_ne ht.2 htT)) (sub_pos.mpr tv)))] with n bn
   apply iff_of_false _ notHold
@@ -703,7 +703,7 @@ theorem smallHold_test_tendsto (f : RegularPath X) (x : X) {T : ℝ} (T0 : 0 < T
     apply List.mem_ofFn.mpr
     exact ⟨⟨j,jb⟩,zero_add _⟩
   have ok := h _ mem
-  change f.1 (((j:ℝ)+1)*d+0)=x at ok
+  change f.val (((j:ℝ)+1)*d+0)=x at ok
   rw [add_zero,stay _ lo.le (by linarith [(lt_min_iff.mp bn).2])] at ok
   exact htx ok
 
@@ -766,7 +766,7 @@ theorem stayGrid_probability_limit (C : StationaryRates X) (x : X) {T : ℝ} (T0
     Real.log (p (smallHold T n)) / smallHold T n * T =
       ((n : ℝ) + 1) * Real.log (p (smallHold T n)) :=
     by unfold smallHold; field_simp
-  rw [h, ← Nat.cast_one (R := ℝ), ← Nat.cast_add, Real.exp_nat_mul, Real.exp_log hp,
+  rw [h, ← Nat.cast_one (R := ℝ), ← Nat.cast_add, Real.exp_natCast_mul, Real.exp_log hp,
     ENNReal.ofReal_pow hp.le]
 
 /-- A complete continuous, not sampled, initial-hold survival test on the

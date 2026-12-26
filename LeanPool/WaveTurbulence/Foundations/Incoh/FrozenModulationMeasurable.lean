@@ -40,7 +40,7 @@ theorem stronglyMeasurable_frozenModulation {r : ℕ} {χ : ℝ → ℝ} (hχ : 
     intro i _
     exact ((measurable_pi_apply i).comp measurable_fst).mul
       (((measurable_pi_apply i).comp (measurable_eraseTimeFrequency j)).comp measurable_snd)
-  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
+  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtypeVal
   have hp : Measurable (fun z : (Fin r → ℝ) × (Fin r → ℝ) =>
       (Real.fourierChar (Fourier.timePairing r z.1 (eraseTimeFrequency j z.2)) : ℂ)) :=
     hcoe.measurable.comp (Real.continuous_fourierChar.measurable.comp hs)

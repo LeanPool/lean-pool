@@ -161,7 +161,7 @@ theorem compactMixture_continuous : Continuous compactMixture := by
 theorem compactMixture_mass (η : FiniteMeasure ℝ≥0∞) :
     (compactMixture η : Measure ℝ≥0∞) Set.univ=(η : Measure ℝ≥0∞) Set.univ := by
   rw [compactMixture_apply η MeasurableSet.univ]
-  simp only [(compactExp_probability _).1,lintegral_one]
+  simp only [(compactExp_probability _).measure_univ,lintegral_one]
 
 end
 end U12B223

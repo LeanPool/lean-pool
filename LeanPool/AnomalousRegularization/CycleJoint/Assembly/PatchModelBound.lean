@@ -57,7 +57,7 @@ def SeamLetterOK {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddC
       reg.orient ∧
     IsQuietOn L.edge vd (reg.quiet ∩ Qt) ∧
     (∀ x y o, ∀ γ ∈ L.edge x y o, ∀ β X z, Measurable fun t => γ.coeff β t X z) ∧
-    ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K x + o.1 ≤ K y + 2
+    ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K x + o.val ≤ K y + 2
 
 /-- The seam's input from an old endpoint `U`: the cutoff at frequency `√η` composed with `Υ`. -/
 def seamInput {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
@@ -92,6 +92,74 @@ variable {α q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ} {g₀ : ℝ} {H D Kmax Ks Ls
   {hφ : IsAdmissibleStream (Φ (m - 1))} {tS g a B₀ lam : ℝ} {l₀ : ℤ} {P : ℕ} {y₀ : Vec 2}
   {P' : Type w} {Ctx : P' → Type x} {F : ChartedFamily ι h D P' Ctx} {actual : ∀ p, Ctx p}
   {A : Matrix ι ι ℝ} {Θ : ℝ} {T : F.Atlas} {r ρold : ℝ}
+
+/-- The seam estimate for one allocation of the two blocks. -/
+abbrev SeamPairEstimate
+    (hp : JointPremisesGen α q Λ ζ g₀ H D Kmax Ks Ls Jm qJ Jchart Ca Cth Cb COld Crat
+      Cm CG Cchart Cpad Cage Npad mStar π K Φ M' κ m ν B hφ tS g a B₀ lam l₀ P y₀ F actual
+      A Θ T r ρold) (pout Q Mb Ns : ℕ) (Cs c : ℝ) (χm : Vec 2 → ℝ) (Υ : Vec 2 → Vec 2)
+    (CM CN : ℕ → ℝ) (wo wf : List Bool) (regF : BlockRegions)
+    (MO SO MF SF : CycleLetter ι h D) : Prop :=
+    ∃ Kp : (∀ x, Vec 2 → h x) →ₗ[ℝ] (∀ x, Vec 2 → h x),
+    ∀ (K' : ι → ℕ) (_hK' : ∀ x, K' x ≤ Kmax)
+      (_hdMO : ∀ x y (o : Finset.Icc 2 D), MO.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
+      (_hdSO : ∀ x y (o : Finset.Icc 2 D), SO.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
+      (_hdMF : ∀ x y (o : Finset.Icc 2 D), MF.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
+      (_hdSF : ∀ x y (o : Finset.Icc 2 D), SF.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
+      (V₀ : (∀ i, TorusHk (K' i) (h i)) → ∀ i, PlaneHk Set.univ (K' i) (h i))
+      (_hsupp : ∀ (ξ : ∀ i, TorusHk (K' i) (h i)) i, ∀ᵐ z : Vec 2 ∂volume,
+        (Cs * (Real.sqrt (B * ocTauPP α q Λ m) / ocEpsilon q Λ m)) ^ 2 < z 0 ^ 2 + z 1 ^ 2 →
+        planeValue (V₀ ξ i) z = 0)
+      (transit : ∀ x, PlaneHk Set.univ (K' x) (h x) →L[ℝ] PlaneHk Set.univ (K' x) (h x))
+      (_hΥt : ∀ (U : ∀ x, PlaneHk Set.univ (K' x) (h x)) x,
+        planeValue (transit x (U x)) =ᵐ[volume] fun z => planeValue (U x) (Υ z))
+      (uO : (∀ i, TorusHk (K' i) (h i)) → ∀ (_ : Fin (wo.length + 1)) (x : ι),
+        ℝ → PlaneHk Set.univ (K' x) (h x))
+      (wO : (∀ i, TorusHk (K' i) (h i)) → ∀ (_ : Fin (wo.length + 1)) (x : ι),
+        ℝ → PlaneHk Set.univ (K' x + 1) (h x))
+      (uF : (∀ i, TorusHk (K' i) (h i)) → ∀ (_ : Fin (wf.length + 1)) (x : ι),
+        ℝ → PlaneHk Set.univ (K' x) (h x))
+      (wF : (∀ i, TorusHk (K' i) (h i)) → ∀ (_ : Fin (wf.length + 1)) (x : ι),
+        ℝ → PlaneHk Set.univ (K' x + 1) (h x))
+      (_hchO : ∀ ξ, IsPlaneChain (wordChainData (fun t => twoGpre hp t 0)
+        (blockWordLetters MO SO wo) ((ocEpsilon q Λ (m - 1))⁻¹ • twoYc hp)
+        (ocEpsilon q Λ m / ocEpsilon q Λ (m - 1)))
+        (fun _ x => K' x) (cellTime q Λ m ν tS) (cellTime q Λ m ν (twoSeam α q Λ m l₀))
+        (ocCellDrift α q Λ ζ m ν (twoYc hp)) (V₀ ξ) (fun _ _ _ => 0) (uO ξ) (wO ξ))
+      (_hchF : ∀ ξ, IsPlaneChain (wordChainData (fun t => twoGpost hp t 0)
+        (blockWordLetters MF SF wf) ((ocEpsilon q Λ (m - 1))⁻¹ • twoYcPost hp)
+        (ocEpsilon q Λ m / ocEpsilon q Λ (m - 1)))
+        (fun _ x => K' x) (cellTime q Λ m ν (twoSeam α q Λ m l₀))
+        (cellTime q Λ m ν (twoTp α q Λ m l₀)) (ocCellDrift α q Λ ζ m ν (twoYcPost hp))
+        (fun x => transit x (uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀))))
+        (fun _ _ _ => 0) (uF ξ) (wF ξ)) (ξ : ∀ i, TorusHk (K' i) (h i)),
+      (∀ x (M : ℕ), ContDiff ℝ M (Kp (seamInput χm (ν / B) Υ
+        (fun x => uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀)))) x)) ∧
+      (∀ M ≤ Mb,
+        weightedJetNorm π (pout : ℝ) M (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))
+            (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))⁻¹
+            (fun x _ wd z => orderedDerivative wd (Kp (seamInput χm (ν / B) Υ
+              (fun x => uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀)))) x) z) ≤
+          ENNReal.ofReal (CM M * (wordTheta (seamEtaG α q Λ m B) (blockWordLetters MO SO wo) *
+            wordTheta (seamEtaG α q Λ m B) (blockWordLetters MF SF wf))) *
+            momentNorm π 0 (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))
+              (fun x => planeValue (V₀ ξ x))) ∧
+      weightedJetNorm π (pout : ℝ) Kmax (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))
+          (r / ocEpsilon q Λ m)
+          (fun x a' wd z => if a' ≤ K' x then
+            planeJetOrder (uF ξ (Fin.last _) x (cellTime q Λ m ν (twoTp α q Λ m l₀))) a' wd z -
+              orderedDerivative wd (Kp (seamInput χm (ν / B) Υ
+                (fun x => uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀)))) x) z
+            else 0) ≤
+        ENNReal.ofReal (CN Ns * (wordTheta (seamEtaG α q Λ m B) (blockWordLetters MO SO wo) *
+            wordTheta (seamEtaG α q Λ m B) (blockWordLetters MF SF wf)) *
+            peFactor (ν / B) ^ Q * (1 + ocTauPP α q Λ m / ocEll q Λ m ν ^ 2) ^ Q *
+            (Real.exp (-c * (ocTauPP α q Λ m / ocEll q Λ m ν ^ 2)) +
+              (1 + regF.joins) * Real.exp (-c * regF.buffer) +
+              Real.exp (-c * ((ocTauP α q Λ m - ocTau α q Λ m / 24) / ocEll q Λ m ν ^ 2)) +
+              (ocTauPP α q Λ m / ocEll q Λ m ν ^ 2) ^ (-(Ns : ℝ) / 2))) *
+          momentNorm π 0 (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))
+            (fun x => planeValue (V₀ ξ x))
 
 /-- **The seam on one allocation `(wo, wf)` of the two blocks.** -/
 theorem seamPair_apply (hcongr : PlaneChainMetricCongrStatement.{u, v})
@@ -187,66 +255,7 @@ theorem seamPair_apply (hcongr : PlaneChainMetricCongrStatement.{u, v})
       (seamReserve D Kmax pout Ks wo wf) H regF (ocCellDrift α q Λ ζ m ν (twoYcPost hp))
       (Set.Icc (cellTime q Λ m ν (twoSeam α q Λ m l₀))
         (cellTime q Λ m ν (twoSeam α q Λ m l₀) + ocTauPP α q Λ m / ocEll q Λ m ν ^ 2))) :
-    ∃ Kp : (∀ x, Vec 2 → h x) →ₗ[ℝ] (∀ x, Vec 2 → h x),
-    ∀ (K' : ι → ℕ) (_hK' : ∀ x, K' x ≤ Kmax)
-      (_hdMO : ∀ x y (o : Finset.Icc 2 D), MO.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
-      (_hdSO : ∀ x y (o : Finset.Icc 2 D), SO.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
-      (_hdMF : ∀ x y (o : Finset.Icc 2 D), MF.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
-      (_hdSF : ∀ x y (o : Finset.Icc 2 D), SF.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
-      (V₀ : (∀ i, TorusHk (K' i) (h i)) → ∀ i, PlaneHk Set.univ (K' i) (h i))
-      (_hsupp : ∀ (ξ : ∀ i, TorusHk (K' i) (h i)) i, ∀ᵐ z : Vec 2 ∂volume,
-        (Cs * (Real.sqrt (B * ocTauPP α q Λ m) / ocEpsilon q Λ m)) ^ 2 < z 0 ^ 2 + z 1 ^ 2 →
-        planeValue (V₀ ξ i) z = 0)
-      (transit : ∀ x, PlaneHk Set.univ (K' x) (h x) →L[ℝ] PlaneHk Set.univ (K' x) (h x))
-      (_hΥt : ∀ (U : ∀ x, PlaneHk Set.univ (K' x) (h x)) x,
-        planeValue (transit x (U x)) =ᵐ[volume] fun z => planeValue (U x) (Υ z))
-      (uO : (∀ i, TorusHk (K' i) (h i)) → ∀ (_ : Fin (wo.length + 1)) (x : ι),
-        ℝ → PlaneHk Set.univ (K' x) (h x))
-      (wO : (∀ i, TorusHk (K' i) (h i)) → ∀ (_ : Fin (wo.length + 1)) (x : ι),
-        ℝ → PlaneHk Set.univ (K' x + 1) (h x))
-      (uF : (∀ i, TorusHk (K' i) (h i)) → ∀ (_ : Fin (wf.length + 1)) (x : ι),
-        ℝ → PlaneHk Set.univ (K' x) (h x))
-      (wF : (∀ i, TorusHk (K' i) (h i)) → ∀ (_ : Fin (wf.length + 1)) (x : ι),
-        ℝ → PlaneHk Set.univ (K' x + 1) (h x))
-      (_hchO : ∀ ξ, IsPlaneChain (wordChainData (fun t => twoGpre hp t 0)
-        (blockWordLetters MO SO wo) ((ocEpsilon q Λ (m - 1))⁻¹ • twoYc hp)
-        (ocEpsilon q Λ m / ocEpsilon q Λ (m - 1)))
-        (fun _ x => K' x) (cellTime q Λ m ν tS) (cellTime q Λ m ν (twoSeam α q Λ m l₀))
-        (ocCellDrift α q Λ ζ m ν (twoYc hp)) (V₀ ξ) (fun _ _ _ => 0) (uO ξ) (wO ξ))
-      (_hchF : ∀ ξ, IsPlaneChain (wordChainData (fun t => twoGpost hp t 0)
-        (blockWordLetters MF SF wf) ((ocEpsilon q Λ (m - 1))⁻¹ • twoYcPost hp)
-        (ocEpsilon q Λ m / ocEpsilon q Λ (m - 1)))
-        (fun _ x => K' x) (cellTime q Λ m ν (twoSeam α q Λ m l₀))
-        (cellTime q Λ m ν (twoTp α q Λ m l₀)) (ocCellDrift α q Λ ζ m ν (twoYcPost hp))
-        (fun x => transit x (uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀))))
-        (fun _ _ _ => 0) (uF ξ) (wF ξ)) (ξ : ∀ i, TorusHk (K' i) (h i)),
-      (∀ x (M : ℕ), ContDiff ℝ M (Kp (seamInput χm (ν / B) Υ
-        (fun x => uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀)))) x)) ∧
-      (∀ M ≤ Mb,
-        weightedJetNorm π (pout : ℝ) M (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))
-            (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))⁻¹
-            (fun x _ wd z => orderedDerivative wd (Kp (seamInput χm (ν / B) Υ
-              (fun x => uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀)))) x) z) ≤
-          ENNReal.ofReal (CM M * (wordTheta (seamEtaG α q Λ m B) (blockWordLetters MO SO wo) *
-            wordTheta (seamEtaG α q Λ m B) (blockWordLetters MF SF wf))) *
-            momentNorm π 0 (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))
-              (fun x => planeValue (V₀ ξ x))) ∧
-      weightedJetNorm π (pout : ℝ) Kmax (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))
-          (r / ocEpsilon q Λ m)
-          (fun x a' wd z => if a' ≤ K' x then
-            planeJetOrder (uF ξ (Fin.last _) x (cellTime q Λ m ν (twoTp α q Λ m l₀))) a' wd z -
-              orderedDerivative wd (Kp (seamInput χm (ν / B) Υ
-                (fun x => uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀)))) x) z
-            else 0) ≤
-        ENNReal.ofReal (CN Ns * (wordTheta (seamEtaG α q Λ m B) (blockWordLetters MO SO wo) *
-            wordTheta (seamEtaG α q Λ m B) (blockWordLetters MF SF wf)) *
-            peFactor (ν / B) ^ Q * (1 + ocTauPP α q Λ m / ocEll q Λ m ν ^ 2) ^ Q *
-            (Real.exp (-c * (ocTauPP α q Λ m / ocEll q Λ m ν ^ 2)) +
-              (1 + regF.joins) * Real.exp (-c * regF.buffer) +
-              Real.exp (-c * ((ocTauP α q Λ m - ocTau α q Λ m / 24) / ocEll q Λ m ν ^ 2)) +
-              (ocTauPP α q Λ m / ocEll q Λ m ν ^ 2) ^ (-(Ns : ℝ) / 2))) *
-          momentNorm π 0 (ocEpsilon q Λ m / Real.sqrt (B * ocTauPP α q Λ m))
-            (fun x => planeValue (V₀ ξ x)) := by
+    SeamPairEstimate hp pout Q Mb Ns Cs c χm Υ CM CN wo wf regF MO SO MF SF := by
   have hε := Construction.Stream.ocEpsilon_pos (q := q) (n := m) hΛ
   have hl := ocEll_sq_pos_of (q := q) (m := m) hΛ hν
   have hwin := hp.windows hΛ
@@ -298,7 +307,7 @@ theorem seamPair_apply (hcongr : PlaneChainMetricCongrStatement.{u, v})
     (fun s hs => (hGF s hs).symm) (hchF ξ))
   obtain ⟨h1, h2, h3⟩ := hKp (fun _ x => K' x) K' hK' (fun _ => le_rfl)
     (fun j x y o hne => blockWordLetters_forall
-      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
+      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
       hdMF hdSF wf j x y o hne)
     (blockWordLetters MO SO wo) (blockWordLetters_shape hMOs hSOs wo)
     Υ Υinv (g + ocA α q Λ (m - 1) * ocTauPP α q Λ m) (ocEpsilon q Λ m / ocEpsilon q Λ (m - 1))
@@ -311,7 +320,7 @@ theorem seamPair_apply (hcongr : PlaneChainMetricCongrStatement.{u, v})
     (fun i => (hLO i).1) (fun i => (hLO i).2.1) (fun i => (hLO i).2.2.1)
     (fun i => (hLO i).2.2.2.1) ((ocEpsilon q Λ (m - 1))⁻¹ • twoYc hp) (fun _ x => K' x)
     (fun j x y o hne => blockWordLetters_forall
-      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K' x + o.1 ≤ K' y + 2)
+      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → K' x + o.val ≤ K' y + 2)
       hdMO hdSO wo j x y o hne) (fun _ => le_rfl)
     (V₀ ξ) hsupp' (uO ξ) (wO ξ) hchO'
     (fun x => transit x (uO ξ (Fin.last _) x (cellTime q Λ m ν (twoSeam α q Λ m l₀))))
@@ -683,7 +692,7 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)] [∀ 
 /-- The metric letter's edges have order `2`. -/
 theorem metricEdges_order [DecidableEq ι] (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (X₀ : Vec 2) (δ : ℝ) (x y : ι) (o : Finset.Icc 2 D)
-    (hne : metricEdges (D := D) (h := h) G X₀ δ x y o ≠ []) : o.1 = 2 := by
+    (hne : metricEdges (D := D) (h := h) G X₀ δ x y o ≠ []) : o.val = 2 := by
   unfold metricEdges at hne
   by_contra hc
   exact hne (dite_eq_right_iff.2 fun hv => absurd hv.2 hc)
@@ -692,7 +701,7 @@ theorem metricEdges_order [DecidableEq ι] (G : ℝ → Vec 2 → Matrix (Fin 2)
 theorem blockMetricLetter_slotZero [DecidableEq ι] (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
     (X₀ : Vec 2) (δ : ℝ) (Ks : ℕ) (θ : ℝ) (b : ι → ι → ℝ) (x y : ι) (o : Finset.Icc 2 D)
     (hne : (blockMetricLetter (D := D) (h := h) G X₀ δ Ks θ b).edge x y o ≠ []) :
-    0 + o.1 ≤ 0 + 2 := by
+    0 + o.val ≤ 0 + 2 := by
   rw [metricEdges_order G X₀ δ x y o hne]
 
 /-- The source letter of a family without edges descends at slot `0` (it has no edges). -/
@@ -701,7 +710,7 @@ theorem blockSourceLetter_slotZero {P : Type*} {Ctx : P → Type*} (F : ChartedF
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ) (W : Set ℝ) (l : ℤ) (σ : ℝ) (yc : Vec 2)
     (e E ℓ2 : ℝ) (Ks : ℕ) (θ : ℝ) (b : ι → ι → ℝ) (x y : ι) (o : Finset.Icc 2 D)
     (hne : (blockSourceLetter F S actual hφ W l σ yc e E ℓ2 Ks θ b).edge x y o ≠ []) :
-    0 + o.1 ≤ 0 + 2 :=
+    0 + o.val ≤ 0 + 2 :=
   absurd (blockSourceEdges_eq_nil F S actual hφ W l σ yc e E ℓ2 x y (hedge x y) o) hne
 
 end Letters
@@ -733,9 +742,9 @@ theorem isPlaneChain_truncate (hD : 2 ≤ D) (G : ℝ → Matrix (Fin 2) (Fin 2)
     (letters : Fin N → CycleLetter ι h D) (κ κ' : Fin (N + 1) → ι → ℕ)
     (hκ : ∀ j x, κ' j x ≤ κ j x)
     (hc : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (hc' : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ' j.succ x + o.1 ≤ κ' j.castSucc y + 2)
+      κ' j.succ x + o.val ≤ κ' j.castSucc y + 2)
     (X₀ : Vec 2) (δ a b : ℝ) (vd : ℝ → Vec 2 → Vec 2) (f : ∀ x, PlaneHk Set.univ (κ 0 x) (h x))
     (u : ∀ j x, ℝ → PlaneHk Set.univ (κ j x) (h x))
     (w : ∀ j x, ℝ → PlaneHk Set.univ (κ j x + 1) (h x))
@@ -888,10 +897,10 @@ theorem oldChain_slotZero_eq (hU : WordChainUniqueStatement.{u, v})
     (hS : IsCycleLetter π SO (Set.Icc a b ×ˢ Set.univ) J H)
     (hMm : ∀ x y o, ∀ γ ∈ MO.edge x y o, ∀ β X z, Measurable fun t => γ.coeff β t X z)
     (hSm : ∀ x y o, ∀ γ ∈ SO.edge x y o, ∀ β X z, Measurable fun t => γ.coeff β t X z)
-    (hMK : ∀ x y (o : Finset.Icc 2 D), MO.edge x y o ≠ [] → Kv x + o.1 ≤ Kv y + 2)
-    (hSK : ∀ x y (o : Finset.Icc 2 D), SO.edge x y o ≠ [] → Kv x + o.1 ≤ Kv y + 2)
-    (hM0 : ∀ x y (o : Finset.Icc 2 D), MO.edge x y o ≠ [] → 0 + o.1 ≤ 0 + 2)
-    (hS0 : ∀ x y (o : Finset.Icc 2 D), SO.edge x y o ≠ [] → 0 + o.1 ≤ 0 + 2)
+    (hMK : ∀ x y (o : Finset.Icc 2 D), MO.edge x y o ≠ [] → Kv x + o.val ≤ Kv y + 2)
+    (hSK : ∀ x y (o : Finset.Icc 2 D), SO.edge x y o ≠ [] → Kv x + o.val ≤ Kv y + 2)
+    (hM0 : ∀ x y (o : Finset.Icc 2 D), MO.edge x y o ≠ [] → 0 + o.val ≤ 0 + 2)
+    (hS0 : ∀ x y (o : Finset.Icc 2 D), SO.edge x y o ≠ [] → 0 + o.val ≤ 0 + 2)
     (wo : List Bool) (X₀ : Vec 2) (δ : ℝ)
     (f : ∀ x, PlaneHk Set.univ (Kv x) (h x)) (f0 : ∀ x, PlaneHk Set.univ 0 (h x))
     (hf : ∀ x, f0 x = truncatePlaneHk (Nat.zero_le (Kv x)) (f x))
@@ -916,10 +925,10 @@ theorem oldChain_slotZero_eq (hU : WordChainUniqueStatement.{u, v})
   have hcB := isPlaneChain_truncate hD GO (blockWordLetters MO SO wo) (fun _ x => Kv x)
     (fun _ _ => 0) (fun _ x => Nat.zero_le (Kv x))
     (fun j x y o hne => blockWordLetters_forall
-      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → Kv x + o.1 ≤ Kv y + 2)
+      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → Kv x + o.val ≤ Kv y + 2)
       hMK hSK wo j x y o hne)
     (fun j x y o hne => blockWordLetters_forall
-      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → 0 + o.1 ≤ 0 + 2)
+      (fun L => ∀ x y (o : Finset.Icc 2 D), L.edge x y o ≠ [] → 0 + o.val ≤ 0 + 2)
       hM0 hS0 wo j x y o hne) X₀ δ a b vd f uO wO hcK
   have hf' : (fun x => truncatePlaneHk (Nat.zero_le (Kv x)) (f x)) = f0 :=
     funext fun x => (hf x).symm

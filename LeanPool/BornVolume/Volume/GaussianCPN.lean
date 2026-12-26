@@ -99,11 +99,12 @@ noncomputable def gaussianProjN (p₀ : CPN N) (v : EuclideanSpace ℂ (Fin N)) 
 lemma measurable_gaussianProjN (p₀ : CPN N) : Measurable (gaussianProjN p₀) := by
   refine measurable_of_measurable_on_compl_singleton 0 ?_
   have hrestr : {v : EuclideanSpace ℂ (Fin N) | v ≠ 0}.domRestrict (gaussianProjN p₀)
-      = fun v => Projectivization.mk' ℂ ⟨v.1, v.2⟩ := by
+      = fun v => Projectivization.mk' ℂ ⟨v.val, v.property⟩ := by
     funext v
-    simp only [Set.domRestrict_apply, gaussianProjN, dite_eq_right v.2, Projectivization.mk'_eq_mk]
+    simp only [Set.domRestrict_apply, gaussianProjN, dite_eq_right v.property,
+      Projectivization.mk'_eq_mk]
   rw [hrestr]
-  exact Projectivization.measurable_mk'.comp (measurable_subtype_coe.subtype_mk)
+  exact Projectivization.measurable_mk'.comp (measurable_subtypeVal.subtype_mk)
 
 /-- The projectivised Gaussian on `ℂℙ^{N-1}`. -/
 noncomputable def gaussianCPN (p₀ : CPN N) : Measure (CPN N) :=
@@ -123,14 +124,14 @@ lemma measurable_toEuclideanLinN (U : Matrix.unitaryGroup (Fin N) ℂ) :
 /-- `Uᴴ * U = 1` for a unitary matrix. -/
 lemma unitary_conjTranspose_mulN (U : Matrix.unitaryGroup (Fin N) ℂ) :
     U.valᴴ * U.val = 1 := by
-  have h := U.2
+  have h := U.property
   rw [Matrix.mem_unitaryGroup_iff'] at h
   rwa [Matrix.star_eq_conjTranspose] at h
 
 /-- `U * Uᴴ = 1` for a unitary matrix. -/
 lemma unitary_mul_conjTransposeN (U : Matrix.unitaryGroup (Fin N) ℂ) :
     U.val * U.valᴴ = 1 := by
-  have h := U.2
+  have h := U.property
   rw [Matrix.mem_unitaryGroup_iff] at h
   rwa [Matrix.star_eq_conjTranspose] at h
 
@@ -139,7 +140,7 @@ lemma toEuclideanLinN_real_smul (U : Matrix.unitaryGroup (Fin N) ℂ)
     (c : ℝ) (w : EuclideanSpace ℂ (Fin N)) :
     (Matrix.toEuclideanLin U.val) (c • w) = c • (Matrix.toEuclideanLin U.val) w := by
   apply (WithLp.equiv 2 (Fin N → ℂ)).injective
-  simp only [WithLp.equiv_apply, Matrix.ofLp_toLpLin, Matrix.toLin'_apply, WithLp.ofLp_smul]
+  simp only [WithLp.equiv_apply, Matrix.ofLp_toLpLin, WithLp.ofLp_smul]
   exact Matrix.mulVec_smul _ _ _
 
 /-- The real conjugate isometry `conjRN U : ℝ^{N×2} ≃ₗᵢ[ℝ] ℝ^{N×2}`, conjugating
@@ -159,7 +160,7 @@ noncomputable def conjRN (U : Matrix.unitaryGroup (Fin N) ℂ) :
     apply congrArg coordsN.symm
     apply (WithLp.equiv 2 (Fin N → ℂ)).injective
     simp only [WithLp.equiv_apply, LinearIsometryEquiv.apply_symm_apply,
-      Matrix.ofLp_toLpLin, Matrix.toLin'_apply]
+      Matrix.ofLp_toLpLin]
     rw [Matrix.mulVec_mulVec, unitary_conjTranspose_mulN, Matrix.one_mulVec]
   right_inv z := by
     change coordsN.symm ((Matrix.toEuclideanLin U.val)
@@ -169,7 +170,7 @@ noncomputable def conjRN (U : Matrix.unitaryGroup (Fin N) ℂ) :
     apply congrArg coordsN.symm
     apply (WithLp.equiv 2 (Fin N → ℂ)).injective
     simp only [WithLp.equiv_apply, LinearIsometryEquiv.apply_symm_apply,
-      Matrix.ofLp_toLpLin, Matrix.toLin'_apply]
+      Matrix.ofLp_toLpLin]
     rw [Matrix.mulVec_mulVec, unitary_mul_conjTransposeN, Matrix.one_mulVec]
   norm_map' y := by
     change ‖coordsN.symm ((Matrix.toEuclideanLin U.val) (coordsN y))‖ = ‖y‖

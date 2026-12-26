@@ -49,7 +49,7 @@ noncomputable def intervalMap (U V : Set (WithBot I)) [U.OrdConnected] [V.OrdCon
     change (if ht : t ∈ U then (if hs : s ∈ U then f ⟨(), hs⟩ else 0) else 0) =
       (if hs : s ∈ V then (if hs' : s ∈ U then f ⟨(), hs'⟩ else 0) else 0)
     by_cases hs : s ∈ U
-    · have key := h (leOfHom hst) x.2 hs
+    · have key := h (leOfHom hst) x.property hs
       by_cases ht : t ∈ U
       · simp [hs, ht, key.mp ht]
       · simp [ht, mt key.mpr ht]
@@ -122,7 +122,7 @@ lemma intervalMap_comp (U V W : Set (WithBot I)) [U.OrdConnected] [V.OrdConnecte
   change (if htV : t ∈ V then (if htU : t ∈ U then f ⟨(), htU⟩ else 0) else 0) =
     (if htU : t ∈ U then f ⟨(), htU⟩ else 0)
   by_cases htU : t ∈ U
-  · simp [htU, h t x.2 htU]
+  · simp [htU, h t x.property htU]
   · simp [htU]
 
 lemma compatible_AP {i j : I} (hij : i ≤ j) : IntervalCompatible (A j).support (P i).support := by
@@ -153,7 +153,7 @@ lemma bMap_comp_cMap (i : I) : bMap (k := k) i ≫ cMap i = 0 := by
   funext x
   change (if ht : t ∈ (P i).support then
     (if ht' : t ∈ (A i).support then f ⟨(), ht'⟩ else 0) else 0) = 0
-  have : t ∉ (A i).support := fun h => (lt_irrefl _) (lt_of_lt_of_le h.1 (le_of_eq (mem_Y.mp x.2)))
+  have : t ∉ (A i).support := fun h => (lt_irrefl _) (lt_of_lt_of_le h.1 (le_of_eq (mem_Y.mp x.property)))
   simp [this]
 
 open Classical in

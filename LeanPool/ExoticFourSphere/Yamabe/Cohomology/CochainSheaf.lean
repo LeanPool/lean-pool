@@ -75,7 +75,7 @@ theorem patch [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i, I
     (a : ι → cochainComplex X) (h : ∀ i j x, x ∈ U i → x ∈ U j → GermEq x (a i) (a j)) :
     ∃ b : cochainComplex X, ∀ i x, x ∈ U i → GermEq x b (a i) := by
   let Y := ⋃ i, U i
-  let f : C(Y,X) := ⟨_,continuous_subtype_val⟩
+  let f : C(Y,X) := ⟨_,continuous_subtypeVal⟩
   have hf : IsOpenMap f := (isOpen_iUnion ho).isOpenMap_subtype_val
   obtain ⟨c,hc⟩ := patch_global (fun i => f ⁻¹' U i) (fun i => (ho i).preimage f.continuous)
     (fun x => show ∃ i, x.val ∈ U i from mem_iUnion.mp x.property) (fun i => pull f (a i))
@@ -97,7 +97,7 @@ theorem patch_is [MetrizableSpace X] {ι : Type*} (U : ι → Set X) (ho : ∀ i
   simpa only [(ha i).eq] using (hb i x hx).p n
 
 /-- Inc defined by `⟨_,continuous_subtype_val⟩`. -/
-@[expose] def inc (U : Opens X) : C(U,X) := ⟨_,continuous_subtype_val⟩
+@[expose] def inc (U : Opens X) : C(U,X) := ⟨_,continuous_subtypeVal⟩
 
 /-- The incl continuous map of type `C(V,U)`. -/
 @[expose] def incl {U V : Opens X} (e : V ≤ U) : C(V,U) :=

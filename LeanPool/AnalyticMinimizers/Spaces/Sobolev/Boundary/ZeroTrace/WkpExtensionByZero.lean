@@ -78,7 +78,7 @@ theorem zeroExtendAmbient_testFunction_eq
     zeroExtendAmbient hΩ
         (testFunctionToWkp (k := k) (p := p) φ : WkpAmbientOn n k p Ω) =
       (testFunctionToWkp (k := k) (p := p)
-        (⟨φ.1, subset_univ _⟩ : TestFunctionOn n Set.univ) :
+        (⟨φ.val, subset_univ _⟩ : TestFunctionOn n Set.univ) :
           WkpAmbientOn n k p Set.univ) := by
   classical
   apply PiLp.ext
@@ -86,7 +86,7 @@ theorem zeroExtendAmbient_testFunction_eq
   apply MeasureTheory.Lp.ext
   have hlocal := testFunctionToWkp_coordinate_ae (k := k) (p := p) φ a
   have hglobal := testFunctionToWkp_coordinate_ae (k := k) (p := p)
-    (⟨φ.1, subset_univ _⟩ : TestFunctionOn n Set.univ) a
+    (⟨φ.val, subset_univ _⟩ : TestFunctionOn n Set.univ) a
   have hzero := Extension.Lp.zeroExtendLp_apply_ae hΩ
     ((testFunctionToWkp (k := k) (p := p) φ : WkpAmbientOn n k p Ω) a)
   change _ =ᵐ[volume.restrict Ω] _ at hlocal
@@ -101,8 +101,8 @@ theorem zeroExtendAmbient_testFunction_eq
   · rw [Extension.Lp.extensionByZero, indicator_of_notMem hxΩ]
     symm
     by_contra hne
-    exact hxΩ (φ.2 (tsupport_iteratedPartialDeriv_subset_tsupport
-      (n := n) a.toList φ.1.toFun (subset_tsupport _ hne)))
+    exact hxΩ (φ.property (tsupport_iteratedPartialDeriv_subset_tsupport
+      (n := n) a.toList φ.val.toFun (subset_tsupport _ hne)))
 
 /-- The global weak derivative identities pass from supported smooth
 functions to their closure through the continuous coordinate extension. -/
@@ -125,7 +125,7 @@ theorem zeroExtendAmbient_mem_globalWkp
     wkpSubmoduleOn n k p (Set.univ : Set (ℝ^n))
   rw [zeroExtendAmbient_testFunction_eq]
   exact (testFunctionToWkp (k := k) (p := p)
-    (⟨φ.1, subset_univ _⟩ : TestFunctionOn n Set.univ)).property
+    (⟨φ.val, subset_univ _⟩ : TestFunctionOn n Set.univ)).property
 
 /-- Zero extension from the supported-core Sobolev space to the whole-space
 Sobolev space. All global weak derivatives are constructed by closure. -/
@@ -144,7 +144,7 @@ def zeroExtendWkp0 (hΩ : MeasurableSet Ω) :
     (φ : TestFunctionOn n Ω) :
     zeroExtendWkp0 hΩ (testFunctionToWkp0 (k := k) (p := p) φ) =
       testFunctionToWkp (k := k) (p := p)
-        (⟨φ.1, subset_univ _⟩ : TestFunctionOn n univ) := by
+        (⟨φ.val, subset_univ _⟩ : TestFunctionOn n univ) := by
   apply Subtype.ext
   exact zeroExtendAmbient_testFunction_eq hΩ φ
 

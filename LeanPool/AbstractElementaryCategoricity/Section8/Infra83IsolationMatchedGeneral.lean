@@ -129,10 +129,10 @@ theorem general_tied_from_retractions_tuple83 {K : AbstractElementaryClass.{u}}
     let F := {k : κ // (r (e k)).onVertex (Y b).1 (incl.onVertex (Y b).1 (Y b).2) ≠ (Y b).2}
     have := halmost (Y b)
     have : Finite F := Finite.of_injective
-      (fun k : F => (⟨e k.1, k.2⟩ : {j : ι // (r j).onVertex (Y b).1
+      (fun k : F => (⟨e k.val, k.property⟩ : {j : ι // (r j).onVertex (Y b).1
         (incl.onVertex (Y b).1 (Y b).2) ≠ (Y b).2}))
       (fun _ _ h => Subtype.ext (e.injective (congrArg Subtype.val h)))
-    exact (lt_aleph0_of_finite F).le
+    exact (mk_lt_aleph0 F).le
   obtain ⟨k, hk, hk1⟩ := infra_78_exists_outside_two (bad Z) (bad (toA.mapOcc ∘ Z1))
     hχ0 (hbad _) (hbad _) (hκ ▸ Order.lt_succ χ)
   have fix {Y : β → Occurrence K S (W.asSystem _ A)} (hy : k ∉ bad Y) (b : β) :

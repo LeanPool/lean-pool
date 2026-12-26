@@ -29,12 +29,12 @@ variable {n : ℕ}
 /-- Average conjugation by the X Weyl operators indexed by a submodule. -/
 def twirlX (K : Submodule F (Fin n → F)) (M : Matrix (Fin n → F) (Fin n → F) ℂ) :
     Matrix (Fin n → F) (Fin n → F) ℂ :=
-  open scoped Classical in (Fintype.card K : ℂ)⁻¹ • ∑ v : K, wX v.1 * M * wX v.1
+  open scoped Classical in (Fintype.card K : ℂ)⁻¹ • ∑ v : K, wX v.val * M * wX v.val
 
 /-- Average conjugation by the Z Weyl operators indexed by a submodule. -/
 def twirlZ (K : Submodule F (Fin n → F)) (M : Matrix (Fin n → F) (Fin n → F) ℂ) :
     Matrix (Fin n → F) (Fin n → F) ℂ :=
-  open scoped Classical in (Fintype.card K : ℂ)⁻¹ • ∑ v : K, wZ v.1 * M * wZ v.1
+  open scoped Classical in (Fintype.card K : ℂ)⁻¹ • ∑ v : K, wZ v.val * M * wZ v.val
 
 theorem conjugate_wZ_by_wX (v u : Fin n → F) :
     wX v * wZ u * wX v = sgn (trDot v u) • wZ u := by

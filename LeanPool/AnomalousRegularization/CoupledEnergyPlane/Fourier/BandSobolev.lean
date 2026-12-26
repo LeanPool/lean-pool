@@ -129,11 +129,12 @@ theorem reflectL2_toLp (f : 𝓢(V, F)) : reflectL2 (f.toLp 2 (volume : Measure 
     (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ (LinearIsometryEquiv.neg ℝ (E := V)) f).toLp 2
       (volume : Measure V) := by
   apply Lp.ext
+  have htwo : (2 : ENNReal) ≠ 0 := by norm_num
   have h := (Measure.measurePreserving_neg (volume : Measure V)).quasiMeasurePreserving.ae
-    (f.coeFn_toLp 2 (volume : Measure V))
+    (f.coeFn_toLp htwo (volume : Measure V))
   filter_upwards [reflectL2_ae (f.toLp 2 (volume : Measure V)), h,
     (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ (LinearIsometryEquiv.neg ℝ (E := V))
-      f).coeFn_toLp 2 (volume : Measure V)]
+      f).coeFn_toLp htwo (volume : Measure V)]
     with x h₁ h₂ h₃
   rw [h₁, h₂, h₃]
   rfl

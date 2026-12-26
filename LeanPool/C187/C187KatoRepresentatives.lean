@@ -42,15 +42,15 @@ private theorem pairPotential_configFreeLaw_congr {L : ℕ} {w v : KatoPlane →
     pairPotential w =ᵐ[configFreeLaw a s.toNNReal] pairPotential v := by
   have hpairs : ∀ᵐ x ∂configFreeLaw a s.toNNReal,
       ∀ p : {p : Fin L × Fin L // p ∈ labeledPairs L},
-        w (x p.1.1 - x p.1.2) = v (x p.1.1 - x p.1.2) := by
+        w (x p.val.1 - x p.val.2) = v (x p.val.1 - x p.val.2) := by
     rw [ae_all_iff]
     intro p
-    have hdiff : Measurable (fun x : KatoConfiguration L => x p.1.1 - x p.1.2) :=
-      (measurable_pi_apply p.1.1).sub (measurable_pi_apply p.1.2)
-    have habs : (configFreeLaw a s.toNNReal).map (fun x => x p.1.1 - x p.1.2) ≪
+    have hdiff : Measurable (fun x : KatoConfiguration L => x p.val.1 - x p.val.2) :=
+      (measurable_pi_apply p.val.1).sub (measurable_pi_apply p.val.2)
+    have habs : (configFreeLaw a s.toNNReal).map (fun x => x p.val.1 - x p.val.2) ≪
         (volume : Measure KatoPlane) := by
       rw [configFreeLaw_map_difference a _
-        (ne_of_lt (Finset.mem_filter.mp p.2).2), planeGaussian_relativeHeat _ hs]
+        (ne_of_lt (Finset.mem_filter.mp p.property).2), planeGaussian_relativeHeat _ hs]
       exact withDensity_absolutelyContinuous _ _
     exact ae_of_ae_map hdiff.aemeasurable (habs.ae_le heq)
   filter_upwards [hpairs] with x hx

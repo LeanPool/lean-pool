@@ -67,7 +67,7 @@ private theorem sparse_measure_dyadic_bad {Ω : Type*} [MeasurableSpace Ω] (P :
     _ ≤ Real.exp (-(b / 2 * v ^ θ)) ^ l :=
       pow_le_pow_left₀ (by positivity) habsorb _
     _ = Real.exp (-(b / 2 * ((l : ℝ) * v ^ θ))) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
 

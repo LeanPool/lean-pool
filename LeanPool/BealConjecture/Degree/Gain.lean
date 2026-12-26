@@ -69,7 +69,7 @@ theorem load_net [Fintype I] (M : Leg L X) (z : I → X → L.K)
   have h : L.av (L.scl (net s g j k)) =
       L.av (L.scl (-g j k) * ∏ i, L.scl (s i j) ^ k i) := by
     simp [net, sub_eq_add_neg, neg_add_rev, ← Finset.sum_neg_distrib, exp_add, exp_sum,
-      ← exp_nat_mul]
+      ← exp_natCast_mul]
   exact ⟨L.shrink h.ge, L.shrink h.le⟩
 
 theorem tap_pi (L : PriceModel) {Y : I → Type} [Fintype I] [∀ i, Finite (Y i)] (d : Plane) :

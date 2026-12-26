@@ -71,7 +71,7 @@ theorem infra_10_7_st_uniq_fresh (K : AbstractElementaryClass.{u}) [CategoricalU
           rw [List.getElem_append_left (by simpa using hi), List.getElem_map] at hy
           exact g.injective hy
       · have hi' : (i : ℕ) = w.length := by
-          have := i.2; simp at this; omega
+          have := i.isLt; simp at this; omega
         refine ⟨Q, g, e, hQ, hg, he, hQc, fun z => rfl, ?_, ?_⟩
         · intro j hj
           have hjw : (j : ℕ) < w.length := by have := Fin.lt_def.mp hj; omega

@@ -33,9 +33,9 @@ namespace AhlbergHoffman.Strict.Improvement.OfferDecompositionAux
 clock of `q` at
 `v` is within `3/2` of `e`, then the clock of `p` at `v - sh` is in the window. -/
 theorem clock_window (p q : ParametrizedWalk) (sh e v : ℝ)
-    (hag : ∀ u : ℝ, e - 2 ≤ p.1.2 u → p.1.2 u ≤ e + 2 → q.1.2 (u + sh) = p.1.2 u)
-    (h1 : e - 3 / 2 ≤ q.1.2 v) (h2 : q.1.2 v ≤ e + 3 / 2) :
-    e - 2 ≤ p.1.2 (v - sh) ∧ p.1.2 (v - sh) ≤ e + 2 := by
+    (hag : ∀ u : ℝ, e - 2 ≤ p.val.2 u → p.val.2 u ≤ e + 2 → q.val.2 (u + sh) = p.val.2 u)
+    (h1 : e - 3 / 2 ≤ q.val.2 v) (h2 : q.val.2 v ≤ e + 3 / 2) :
+    e - 2 ≤ p.val.2 (v - sh) ∧ p.val.2 (v - sh) ≤ e + 2 := by
   constructor
   · by_contra hlt
     have hlt := not_le.1 hlt
@@ -46,7 +46,7 @@ theorem clock_window (p q : ParametrizedWalk) (sh e v : ℝ)
     have hc := Roads.clock_cutParameter p (e - 2)
     have h3 := hag (cutParameter p (e - 2)) (by rw [hc]) (by rw [hc]; linarith)
     rw [hc] at h3
-    have hm := q.2.2.1 (show v ≤ cutParameter p (e - 2) + sh by linarith)
+    have hm := q.property.2.1 (show v ≤ cutParameter p (e - 2) + sh by linarith)
     linarith
   · by_contra hlt
     have hlt := not_le.1 hlt
@@ -55,7 +55,7 @@ theorem clock_window (p q : ParametrizedWalk) (sh e v : ℝ)
     have hc := Roads.clock_cutParameter p (e + 2)
     have h3 := hag (cutParameter p (e + 2)) (by rw [hc]; linarith) (by rw [hc])
     rw [hc] at h3
-    have hm := q.2.2.1 (show cutParameter p (e + 2) + sh ≤ v by linarith)
+    have hm := q.property.2.1 (show cutParameter p (e + 2) + sh ≤ v by linarith)
     linarith
 
 /-- A finite sum of `EReal` values with no infinite term is the cast of the sum of the real values.

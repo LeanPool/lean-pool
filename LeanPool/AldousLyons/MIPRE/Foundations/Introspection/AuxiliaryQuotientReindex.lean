@@ -46,7 +46,7 @@ theorem stageDual_reindex_eq_iff (e : ι ≃ κ) (P : CLFun F ι ℓ)
   simp only [stageDual, registerDual_eq_iff_dot]
   simp only [← CL.RegLinear.toLinearMap_apply, stageLinear_toLinearMap,
     CLFun.mapOfPrefix_reindex, CLFun.factorOfPrefix_reindex, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, ← map_sub, ← reindexEquiv_proj]
+    LinearEquiv.coe_toLinearMap, ← map_sub, ← reindexEquiv_proj]
   constructor
   · intro h v hv
     have hh := h (reindexEquiv e v) (by simp only [LinearEquiv.symm_apply_apply, hv, map_zero])

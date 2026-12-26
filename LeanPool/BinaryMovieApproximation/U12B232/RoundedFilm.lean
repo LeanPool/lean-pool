@@ -68,7 +68,7 @@ def limitIndex (n : ℕ) (i : ℤ) : GridIndex n :=
     Finset.mem_Icc.mpr ⟨le_max_left ..,max_le (ticks_ordered n) (min_le_left ..)⟩⟩
 
 /-- Read the Boolean film at the grid time for a site of the finite window. -/
-def fixedWord (n : ℕ) (f : Film) (i : GridIndex n) : Bool := f.1 (mesh n*(i:ℤ))
+def fixedWord (n : ℕ) (f : Film) (i : GridIndex n) : Bool := f.val (mesh n*(i:ℤ))
 
 /-- Decode finite samples by holding each grid value until the next tick and clamping outside
 the window. -/
@@ -80,25 +80,25 @@ each value. -/
 def rounded (n : ℕ) (f : Film) : Film := gridDecode n (fixedWord n f)
 
 theorem rounded_read (n : ℕ) (f : Film) {t : ℝ} (l : -width n ≤ t) (u : t ≤ width n) :
-    (rounded n f).1 t=f.1 (readTick (mesh n) t) := by
+    (rounded n f).val t=f.val (readTick (mesh n) t) := by
   have a : tickLo n≤⌊t/mesh n⌋ := Int.floor_mono ((div_le_div_iff_of_pos_right (mesh_pos n)).mpr l)
   have b : ⌊t/mesh n⌋≤tickHi n := Int.floor_mono ((div_le_div_iff_of_pos_right (mesh_pos n)).mpr u)
-  change f.1 (mesh n*((max (tickLo n) (min (tickHi n) ⌊t/mesh n⌋):ℤ):ℝ))=
-    f.1 (mesh n*((⌊t/mesh n⌋:ℤ):ℝ))
+  change f.val (mesh n*((max (tickLo n) (min (tickHi n) ⌊t/mesh n⌋):ℤ):ℝ))=
+    f.val (mesh n*((⌊t/mesh n⌋:ℤ):ℝ))
   rw [min_eq_right b,max_eq_right a]
 
 theorem rounded_borel (n : ℕ) : @Measurable Film Film inferInstance (borel Film) (rounded n) := by
   have w : Measurable (fixedWord n) :=
-    Measurable.of_eval fun i=>(measurable_pi_apply (mesh n*(i:ℤ))).comp measurable_subtype_coe
+    Measurable.of_eval fun i=>(measurable_pi_apply (mesh n*(i:ℤ))).comp measurable_subtypeVal
   let : MeasurableSpace Film := borel Film
   have d : Measurable (gridDecode n) := measurable_of_countable _
   exact d.comp w
 
 theorem same_read_between {f : Film} {a b s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
     (eq : ∀ u ∈ allJumps f a b, u ≤ s ↔ u ≤ t) :
-    f.1 t=f.1 s := by
+    f.val t=f.val s := by
   by_contra h
-  have ne : s≠t := fun e=>h (congrArg f.1 e.symm)
+  have ne : s≠t := fun e=>h (congrArg f.val e.symm)
   rcases lt_or_gt_of_ne ne with lt|gt
   · obtain ⟨u,hu,j⟩:=first_change_Ioc (f:=f) lt h
     have m : u∈allJumps f a b := ⟨⟨hs.1.trans_lt hu.1,hu.2.trans ht.2⟩,_,_,j⟩
@@ -126,11 +126,11 @@ theorem rounded_window (f : Film) {a b ε : ℝ} (ab : a < b) (ep : 0 < ε)
   obtain ⟨c,ca,cb,close,all⟩:=clock (mesh n) hp ((lt_min_iff.mp hn).1)
   obtain ⟨r,hr⟩:=restrictClock c.strictMono c.continuous ab.le ca cb
   refine ⟨r,fun s=>⟨by simpa only [hr] using close s,?_⟩⟩
-  have av : a≤c s := ca.ge.trans (c.monotone s.2.1)
-  have vb : c s≤b := (c.monotone s.2.2).trans cb.le
+  have av : a≤c s := ca.ge.trans (c.monotone s.property.1)
+  have vb : c s≤b := (c.monotone s.property.2).trans cb.le
   rw [hr s,rounded_read n f (hspan.1.trans av) (vb.trans hspan.2)]
   have bd := readTick_bounds hp (c s)
-  refine same_read_between (a:=a-1) (b:=b+1) ⟨by linarith [s.2.1],by linarith [s.2.2]⟩
+  refine same_read_between (a:=a-1) (b:=b+1) ⟨by linarith [s.property.1],by linarith [s.property.2]⟩
     ⟨by linarith [(lt_min_iff.mp hn).2,bd.1],by linarith [bd.2]⟩ (fun t tm=>?_)
   rw [readTick_iff hp (c s),←all t ((mem t).mpr tm),c.le_iff_le]
 

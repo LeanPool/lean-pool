@@ -354,6 +354,27 @@ private theorem section2MaterialJacobian_weight_le {β K : ℝ} (hK : 0 ≤ K) {
   exact mul_le_mul (mul_le_mul_of_nonneg_right hn' hspatialConstant) hell'
     (by positivity) (by positivity)
 
+private theorem amnrMixedWord_eq_material_iterate_spatial_word
+    {b : ℝ → Vec 2 → Vec 2} (hb : ContDiff ℝ (⊤ : ℕ∞) (constructionJointVector b))
+    {f : AmnrSpace → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (ell : ℕ) (α : List (Fin 2)) (t : ℝ) (x : Vec 2) :
+    amnrWord (constructionJointVector b) (amnrMixedWord α ell) f (t, x) =
+      amnrSpaceWord α (constructionMaterialIterate b ell (fun r y => f (r, y)) t) x := by
+  have hfJoint : ContDiff ℝ (⊤ : ℕ∞) (constructionJointScalar (fun r y => f (r, y))) := hf
+  have hfEq : f = constructionJointScalar (fun r y => f (r, y)) := by
+    funext z
+    rfl
+  have hpure := MaterialJacobianFromP.materialPureWord_eq_iterate hb hfJoint ell
+  have hpure' : amnrWord (constructionJointVector b) (List.replicate ell none) f =
+      constructionJointScalar (constructionMaterialIterate b ell (fun r y => f (r, y))) := by
+    rw [← hfEq] at hpure
+    exact hpure
+  simp only [amnrMixedWord]
+  rw [amnrWord_append, hpure']
+  have hslice := amnrWord_spatial_slice
+    (constructionMaterialIterate_joint_contDiff hb hfJoint ell) (constructionJointVector b) α
+  simpa [constructionJointScalar] using congrFun hslice (t, x)
+
 /-- The material-Jacobian display follows from the all-order weighted
 material gradient jets and the source spatial flow displays. -/
 theorem section2_material_jacobian_of_material_levels
@@ -509,27 +530,6 @@ theorem section2_material_jacobian_of_material_levels
         (constructionJointScalar
           (constructionMaterialIterate bshift r (fun q y => G p (q, y)))) :=
     constructionMaterialIterate_joint_contDiff hbshift (hGjoint p) r
-  have htargetWord (p : Fin 2) (α : List (Fin 2)) :
-      amnrWord bAmnr (amnrMixedWord α ell) (G p) (t, x) =
-        amnrSpaceWord α
-          (fun y => constructionMaterialIterate bshift ell
-            (fun q z => G p (q, z)) t y) x := by
-    rw [hbshiftEq]
-    simp only [amnrMixedWord]
-    have hpure := MaterialJacobianFromP.materialPureWord_eq_iterate hbshift (hGjoint p) ell
-    have hGpeq : G p = constructionJointScalar (fun q y => G p (q, y)) := by
-      funext z
-      rfl
-    have hpure' : amnrWord (constructionJointVector bshift)
-        (List.replicate ell none) (G p) =
-        constructionJointScalar
-          (constructionMaterialIterate bshift ell (fun q y => G p (q, y))) := by
-      rw [← hGpeq] at hpure
-      exact hpure
-    rw [amnrWord_append, hpure']
-    have hslice := amnrWord_spatial_slice (hIterSmooth p ell)
-      (constructionJointVector bshift) α
-    simpa [constructionJointScalar] using congrFun hslice (t, x)
   have hWbound := amnr_flow_mixed_abs_le_of_primitive_jets
     hbAmnr G hG htransport hS hH (le_trans (by norm_num) hCflow) hK0
     (t, x) hGb hBb
@@ -550,7 +550,11 @@ theorem section2_material_jacobian_of_material_levels
       _ ≤ Cmat * (S ^ (List.ofFn J).length * H ^ ell) :=
         mul_le_mul_of_nonneg_right hconst (by positivity)
       _ = Cmat * S ^ n * H ^ ell := by simp [List.length_ofFn]; ring
-  have htarget := htargetWord i (List.ofFn J)
+  have htarget : amnrWord bAmnr (amnrMixedWord (List.ofFn J) ell) (G i) (t, x) =
+      amnrSpaceWord (List.ofFn J)
+        (constructionMaterialIterate bshift ell (fun r y => G i (r, y)) t) x := by
+    rw [hbshiftEq]
+    exact amnrMixedWord_eq_material_iterate_spatial_word hbshift (hG i) ell (List.ofFn J) t x
   have hslice : ContDiff ℝ (⊤ : ℕ∞)
       (fun y => constructionMaterialIterate bshift ell
         (fun q z => G i (q, z)) t y) := by

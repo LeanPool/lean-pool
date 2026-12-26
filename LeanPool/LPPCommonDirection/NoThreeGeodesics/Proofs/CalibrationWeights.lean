@@ -32,15 +32,15 @@ edge is calibrated (`eq:calibration`). -/
 theorem pathWeight_le_and_eq_iff_calibrated
     (ω : WeightEnvironment) (B : RecoveringCocycle ω)
     (x : Lattice) (d : ℕ × ℕ) (p : LPPDifferentiability.Path x d) :
-    pathWeight ω p ≤ B.1 x (x + ((d.1 : ℤ), (d.2 : ℤ))) ∧
-      (pathWeight ω p = B.1 x (x + ((d.1 : ℤ), (d.2 : ℤ))) ↔
+    pathWeight ω p ≤ B.val x (x + ((d.1 : ℤ), (d.2 : ℤ))) ∧
+      (pathWeight ω p = B.val x (x + ((d.1 : ℤ), (d.2 : ℤ))) ↔
         ∀ i : Fin (d.1 + d.2),
-          B.1 (p.vertex i.castSucc) (p.vertex i.succ) =
+          B.val (p.vertex i.castSucc) (p.vertex i.succ) =
             ω (p.vertex i.castSucc)) := by
   -- Recovery bounds each collected weight by the increment on the chosen edge.
   have hEdge (i : Fin (d.1 + d.2)) :
-      ω (p.vertex i.castSucc) ≤ B.1 (p.vertex i.castSucc) (p.vertex i.succ) := by
-    rw [← B.2.2 (p.vertex i.castSucc)]
+      ω (p.vertex i.castSucc) ≤ B.val (p.vertex i.castSucc) (p.vertex i.succ) := by
+    rw [← B.property.2 (p.vertex i.castSucc)]
     rcases p.step i with hEast | hNorth
     · rw [hEast]
       exact min_le_left _ _
@@ -48,11 +48,11 @@ theorem pathWeight_le_and_eq_iff_calibrated
       exact min_le_right _ _
   -- Additivity telescopes the finite sum, including the empty path.
   have hTelescope :
-      (∑ i : Fin (d.1 + d.2), B.1 (p.vertex i.castSucc) (p.vertex i.succ)) =
-        B.1 x (x + ((d.1 : ℤ), (d.2 : ℤ))) := by
-    rw [LPP.finite_edge_potential_telescope (d.1 + d.2) B.1 B.2.1 p.vertex,
+      (∑ i : Fin (d.1 + d.2), B.val (p.vertex i.castSucc) (p.vertex i.succ)) =
+        B.val x (x + ((d.1 : ℤ), (d.2 : ℤ))) := by
+    rw [LPP.finite_edge_potential_telescope (d.1 + d.2) B.val B.property.1 p.vertex,
       p.start, p.finish]
-  have hBound : pathWeight ω p ≤ B.1 x (x + ((d.1 : ℤ), (d.2 : ℤ))) := by
+  have hBound : pathWeight ω p ≤ B.val x (x + ((d.1 : ℤ), (d.2 : ℤ))) := by
     rw [← hTelescope]
     exact Finset.sum_le_sum fun i _ => hEdge i
   refine ⟨hBound, ?_⟩
@@ -61,10 +61,10 @@ theorem pathWeight_le_and_eq_iff_calibrated
   · intro hWeight
     have hDefectSum :
         (∑ i : Fin (d.1 + d.2),
-          (B.1 (p.vertex i.castSucc) (p.vertex i.succ) -
+          (B.val (p.vertex i.castSucc) (p.vertex i.succ) -
             ω (p.vertex i.castSucc))) = 0 := by
       rw [Finset.sum_sub_distrib, hTelescope]
-      change B.1 x (x + ((d.1 : ℤ), (d.2 : ℤ))) - pathWeight ω p = 0
+      change B.val x (x + ((d.1 : ℤ), (d.2 : ℤ))) - pathWeight ω p = 0
       rw [hWeight, sub_self]
     have hZero := (Finset.sum_eq_zero_iff_of_nonneg
       (fun i _ => sub_nonneg.mpr (hEdge i))).mp hDefectSum
@@ -79,16 +79,16 @@ endpoints is calibrated (`eq:calibration`). -/
 theorem lastPassage_le_and_eq_iff_calibrated
     (ω : WeightEnvironment) (B : RecoveringCocycle ω)
     (x : Lattice) (d : ℕ × ℕ) :
-    lastPassage ω x d ≤ B.1 x (x + ((d.1 : ℤ), (d.2 : ℤ))) ∧
-      (lastPassage ω x d = B.1 x (x + ((d.1 : ℤ), (d.2 : ℤ))) ↔
+    lastPassage ω x d ≤ B.val x (x + ((d.1 : ℤ), (d.2 : ℤ))) ∧
+      (lastPassage ω x d = B.val x (x + ((d.1 : ℤ), (d.2 : ℤ))) ↔
         ∃ p : LPPDifferentiability.Path x d,
           ∀ i : Fin (d.1 + d.2),
-            B.1 (p.vertex i.castSucc) (p.vertex i.succ) =
+            B.val (p.vertex i.castSucc) (p.vertex i.succ) =
               ω (p.vertex i.castSucc)) := by
   -- Apply the finite weight bound to a maximizing path.
   obtain ⟨p, hp⟩ := exists_pathWeight_eq_lastPassage ω x d
   have hPath := pathWeight_le_and_eq_iff_calibrated ω B x d p
-  have hBound : lastPassage ω x d ≤ B.1 x (x + ((d.1 : ℤ), (d.2 : ℤ))) := by
+  have hBound : lastPassage ω x d ≤ B.val x (x + ((d.1 : ℤ), (d.2 : ℤ))) := by
     rw [← hp]
     exact hPath.1
   refine ⟨hBound, ?_⟩

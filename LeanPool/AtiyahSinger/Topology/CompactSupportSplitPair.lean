@@ -37,7 +37,7 @@ theorem compactSupportKZeroOpenExtension_injective_of_retraction
     Function.Injective (compactSupportKZeroOpenExtension Aᶜ hA.isOpen_compl) := by
   let := hA.locallyCompactSpace
   let := hA.isOpen_compl.locallyCompactSpace
-  let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hi : IsProperMap i := hA.isClosedEmbedding_subtypeVal.isProperMap
   -- The same retraction provides a right inverse to restriction in supported K-minus-one.
   have hsurj : Function.Surjective (compactSupportBundleKMinusOneClosedRestriction A hA) := by
@@ -97,7 +97,7 @@ theorem mem_range_compactSupportKZeroOpenPushforward_iff
     letI := hA.locallyCompactSpace
     a ∈ (compactSupportKZeroOpenPushforward f hf).range ↔
       compactSupportKZeroPullback
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(↥((Set.range f)ᶜ), X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥((Set.range f)ᶜ), X))
         hA.isClosedEmbedding_subtypeVal.isProperMap a = 0 := by
   let := hf.isOpen_range.locallyCompactSpace
   have hA : IsClosed (Set.range f)ᶜ := hf.isOpen_range.isClosed_compl
@@ -105,7 +105,7 @@ theorem mem_range_compactSupportKZeroOpenPushforward_iff
   have hexact := range_compactSupportKZeroOpenExtension (Set.range f)ᶜ hA
   have hU : (compactSupportKZeroOpenExtension (Set.range f) hf.isOpen_range).range =
       (compactSupportKZeroPullback
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(↥((Set.range f)ᶜ), X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥((Set.range f)ᶜ), X))
         hA.isClosedEmbedding_subtypeVal.isProperMap).ker := by
     have transport (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (h : U = V) :
         (letI := hU.locallyCompactSpace;

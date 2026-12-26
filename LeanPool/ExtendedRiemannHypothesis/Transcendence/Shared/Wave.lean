@@ -42,7 +42,7 @@ theorem gaussian_decay {a : ℝ} (ha : 0 < a) (n : ℕ) :
       gcongr
       simpa [add_comm] using Real.add_one_le_exp r
     _ ≤ _ := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp,
+      rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp,
         le_div_iff₀ (by positivity)]
       nlinarith [sq_nonneg ((n:ℝ)-2*a*r)]
 

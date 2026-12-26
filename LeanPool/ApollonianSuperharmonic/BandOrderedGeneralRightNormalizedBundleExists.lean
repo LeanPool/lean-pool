@@ -31,10 +31,10 @@ theorem BandOrderedGeneralRightNormalizedBundleExists
     (horbit :
       ¬ ((exists (g : BandPackingSymmetry) (P : FordFareyParameter),
               BandPackingSymmetryCircleAction g
-                (FordCircleCoordinate P.p P.q) = C.1.1) \/
+                (FordCircleCoordinate P.p P.q) = C.val.val) \/
             (exists (g : BandPackingSymmetry) (K : DiamondParameter),
               BandPackingSymmetryCircleAction g
-                (DiamondRecursiveQuadruple K 0) = C.1.1)))
+                (DiamondRecursiveQuadruple K 0) = C.val.val)))
     (hadj : RightLatticeAdjacent C T N h k)
     (hxT : x ∈ h.domain) (hxN : x ∈ k.domain)
     (hstar : forall y,

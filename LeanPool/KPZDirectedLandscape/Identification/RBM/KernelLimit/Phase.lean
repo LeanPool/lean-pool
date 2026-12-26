@@ -164,7 +164,7 @@ theorem tendsto_klPhase {t x u : ℝ} {n : α → ℕ} {w : α → ℝ} (hδ : T
     norm_num at hs
   have hpow : (1 + (δ a : ℂ) * ζ a) ^ n a =
       Complex.exp ((n a : ℂ) * Complex.log (1 + δ a * ζ a)) := by
-    rw [Complex.exp_nat_mul, Complex.exp_log hz]
+    rw [Complex.exp_natCast_mul, Complex.exp_log hz]
   simp only [Function.comp_apply, klPhase]
   rw [hpow, ← Complex.exp_add]
   congr 1

@@ -170,7 +170,7 @@ theorem original_uncapped_W_lower (k c hc u v z) (hu : 0 < u) (hv : u < v)
   have pstat : ∀ d,P.map (timeShift d)=P := by rw [uniq P pl];exact stat
   have tvG := original_W_projects_grid b P pstat k c hc L W0 hh tv
   let _ : IsProbabilityMeasure (P.map Subtype.val) :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr pprob
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr pprob
   have clock := sixth_grid_budget T0 slack ε0 ε1 eClock
   have contrast : 16*(ε+2*(ε/2))≤signal k u v z c*s := by
     change _≤G*(32*ε/G)
@@ -182,8 +182,7 @@ theorem original_uncapped_W_lower (k c hc u v z) (hu : 0 < u) (hv : u < v)
   have term : (hi c)^2*perGuard k u v z c/(2*s)=A/ε := by
     unfold s A inverseNumerator
     change _= (hi c)^2*perGuard k u v z c*G/64/ε
-    field_simp
-    ; ring
+    field_simp; ring
   rw [term] at bound
   have p := (sixth_grid_loss hu ε0 ε1).trans (log_loss_absorb D0 A0 ε0 eLoss)
   change (2/u)*(1+Real.log (1/h))+3≤(A/2)/ε at p

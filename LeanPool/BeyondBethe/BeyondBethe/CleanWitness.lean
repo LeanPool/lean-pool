@@ -36,13 +36,13 @@ abbrev OutsideColumn
 
 theorem OutsideColumn.ne_a
     {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {a b : ι} (l : OutsideColumn a b) : l.1 ≠ a := by
-  exact (Finset.mem_erase.mp (Finset.mem_erase.mp l.2).2).1
+    {a b : ι} (l : OutsideColumn a b) : l.val ≠ a := by
+  exact (Finset.mem_erase.mp (Finset.mem_erase.mp l.property).2).1
 
 theorem OutsideColumn.ne_b
     {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {a b : ι} (l : OutsideColumn a b) : l.1 ≠ b := by
-  exact (Finset.mem_erase.mp l.2).1
+    {a b : ι} (l : OutsideColumn a b) : l.val ≠ b := by
+  exact (Finset.mem_erase.mp l.property).1
 
 theorem two_lt_card_of_outsideMassTwo_pos
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -59,7 +59,7 @@ theorem two_lt_card_of_outsideMassTwo_pos
   obtain ⟨l, hl⟩ := houtside
   let lo : OutsideColumn a b := ⟨l, hl⟩
   exact Fintype.two_lt_card_iff.mpr
-    ⟨a, b, lo.1, hab, Ne.symm lo.ne_a, Ne.symm lo.ne_b⟩
+    ⟨a, b, lo.val, hab, Ne.symm lo.ne_a, Ne.symm lo.ne_b⟩
 
 theorem pairAlpha_coreDeficit_pos
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -79,16 +79,16 @@ noncomputable def cleanWitnessExponent
     {ι : Type*} [Fintype ι] [DecidableEq ι] (a b : ι) :
     CapacityWitnessEdge (OutsideColumn a b) → ι → ℕ
   | Sum.inl _, j => if j = a ∨ j = b then 1 else 0
-  | Sum.inr (Sum.inl l), j => if j = a ∨ j = l.1 then 1 else 0
-  | Sum.inr (Sum.inr l), j => if j = b ∨ j = l.1 then 1 else 0
+  | Sum.inr (Sum.inl l), j => if j = a ∨ j = l.val then 1 else 0
+  | Sum.inr (Sum.inr l), j => if j = b ∨ j = l.val then 1 else 0
 
 /-- The unordered pair of columns represented by a clean-witness atom. -/
 noncomputable def cleanWitnessEndpoints
     {ι : Type*} [Fintype ι] [DecidableEq ι] (a b : ι) :
     CapacityWitnessEdge (OutsideColumn a b) → ι × ι
   | Sum.inl _ => (a, b)
-  | Sum.inr (Sum.inl l) => (a, l.1)
-  | Sum.inr (Sum.inr l) => (b, l.1)
+  | Sum.inr (Sum.inl l) => (a, l.val)
+  | Sum.inr (Sum.inr l) => (b, l.val)
 
 /-- Give a witness edge either of its two ordered orientations. -/
 noncomputable def cleanWitnessOrientedPair
@@ -299,11 +299,11 @@ theorem cleanWitnessCoefficient_left_lower
     (hua : w ≤ u a) (hva : w ≤ v a)
     (hu : ∀ j, 0 ≤ u j) (hv : ∀ j, 0 ≤ v j)
     (l : OutsideColumn a b) :
-    w * (u l.1 + v l.1) ≤
+    w * (u l.val + v l.val) ≤
       cleanWitnessCoefficient u v a b (Sum.inr (Sum.inl l)) := by
   simp only [cleanWitnessCoefficient, cleanWitnessEndpoints]
-  have h₁ := mul_le_mul_of_nonneg_right hua (hv l.1)
-  have h₂ := mul_le_mul_of_nonneg_right hva (hu l.1)
+  have h₁ := mul_le_mul_of_nonneg_right hua (hv l.val)
+  have h₂ := mul_le_mul_of_nonneg_right hva (hu l.val)
   nlinarith
 
 theorem cleanWitnessCoefficient_right_lower
@@ -312,11 +312,11 @@ theorem cleanWitnessCoefficient_right_lower
     (hub : w ≤ u b) (hvb : w ≤ v b)
     (hu : ∀ j, 0 ≤ u j) (hv : ∀ j, 0 ≤ v j)
     (l : OutsideColumn a b) :
-    w * (u l.1 + v l.1) ≤
+    w * (u l.val + v l.val) ≤
       cleanWitnessCoefficient u v a b (Sum.inr (Sum.inr l)) := by
   simp only [cleanWitnessCoefficient, cleanWitnessEndpoints]
-  have h₁ := mul_le_mul_of_nonneg_right hub (hv l.1)
-  have h₂ := mul_le_mul_of_nonneg_right hvb (hu l.1)
+  have h₁ := mul_le_mul_of_nonneg_right hub (hv l.val)
+  have h₂ := mul_le_mul_of_nonneg_right hvb (hu l.val)
   nlinarith
 
 /-- The expected log coefficient of the clean witness.  The
@@ -335,11 +335,11 @@ theorem cleanWitness_expectedLogCoefficient_lower
     (hua : w ≤ u a) (hub : w ≤ u b)
     (hva : w ≤ v a) (hvb : w ≤ v b) :
     (1 - ρ) * Real.log (2 * w ^ 2) + ρ * Real.log w +
-        ∑ l, α l * Real.log (u l.1 + v l.1) ≤
+        ∑ l, α l * Real.log (u l.val + v l.val) ≤
       expectedLogCoefficient (capacityWitnessMass ρ δa δb α)
         (cleanWitnessCoefficient u v a b) := by
-  let V : OutsideColumn a b → ℝ := fun l ↦ u l.1 + v l.1
-  have hV : ∀ l, 0 < V l := fun l ↦ add_pos (hu l.1) (hv l.1)
+  let V : OutsideColumn a b → ℝ := fun l ↦ u l.val + v l.val
+  have hV : ∀ l, 0 < V l := fun l ↦ add_pos (hu l.val) (hv l.val)
   have hcoreLower := cleanWitnessCoefficient_core_lower hw.le
     hua hub hva hvb
   have hcoreBase : 0 < 2 * w ^ 2 := mul_pos (by norm_num) (sq_pos_of_pos hw)
@@ -507,24 +507,24 @@ theorem sum_alpha_log_pairTransfer_lower
     {a b : ι} {τ ρ : ℝ} (hτ : 0 ≤ τ)
     {p q : ι → ℝ} (hp : IsInteriorProbabilityVector p)
     (hq : IsInteriorProbabilityVector q)
-    (hρ : ∑ l : OutsideColumn a b, (p l.1 + q l.1) = ρ) :
+    (hρ : ∑ l : OutsideColumn a b, (p l.val + q l.val) = ρ) :
     -τ * ρ * Real.log 2 +
         (1 + τ) *
           (∑ l : OutsideColumn a b,
-            (p l.1 + q l.1) * Real.log (p l.1 + q l.1)) ≤
+            (p l.val + q l.val) * Real.log (p l.val + q l.val)) ≤
       ∑ l : OutsideColumn a b,
-        (p l.1 + q l.1) *
-          Real.log (transferU τ p l.1 + transferU τ q l.1) := by
-  have hα : ∀ l : OutsideColumn a b, 0 < p l.1 + q l.1 :=
-    fun l ↦ add_pos (hp.2 l.1).1 (hq.2 l.1).1
+        (p l.val + q l.val) *
+          Real.log (transferU τ p l.val + transferU τ q l.val) := by
+  have hα : ∀ l : OutsideColumn a b, 0 < p l.val + q l.val :=
+    fun l ↦ add_pos (hp.2 l.val).1 (hq.2 l.val).1
   have htwo : (0 : ℝ) < 2 := by norm_num
   have hterm : ∀ l : OutsideColumn a b,
-      -τ * Real.log 2 + (1 + τ) * Real.log (p l.1 + q l.1) ≤
-        Real.log (transferU τ p l.1 + transferU τ q l.1) := by
+      -τ * Real.log 2 + (1 + τ) * Real.log (p l.val + q l.val) ≤
+        Real.log (transferU τ p l.val + transferU τ q l.val) := by
     intro l
-    have hlower := pairTransferSum_lower hτ hp hq l.1
+    have hlower := pairTransferSum_lower hτ hp hq l.val
     have hlowerPos : 0 < (2 : ℝ) ^ (-τ) *
-        (p l.1 + q l.1) ^ (1 + τ) :=
+        (p l.val + q l.val) ^ (1 + τ) :=
       mul_pos (Real.rpow_pos_of_pos htwo _) (Real.rpow_pos_of_pos (hα l) _)
     have hlog := Real.log_le_log hlowerPos hlower
     rw [Real.log_mul (Real.rpow_pos_of_pos htwo _).ne'
@@ -534,17 +534,17 @@ theorem sum_alpha_log_pairTransfer_lower
   calc
     -τ * ρ * Real.log 2 + (1 + τ) *
           (∑ l : OutsideColumn a b,
-            (p l.1 + q l.1) * Real.log (p l.1 + q l.1)) =
-        ∑ l : OutsideColumn a b, (p l.1 + q l.1) *
+            (p l.val + q l.val) * Real.log (p l.val + q l.val)) =
+        ∑ l : OutsideColumn a b, (p l.val + q l.val) *
           (-τ * Real.log 2 +
-            (1 + τ) * Real.log (p l.1 + q l.1)) := by
-      rw [show (∑ l : OutsideColumn a b, (p l.1 + q l.1) *
+            (1 + τ) * Real.log (p l.val + q l.val)) := by
+      rw [show (∑ l : OutsideColumn a b, (p l.val + q l.val) *
           (-τ * Real.log 2 +
-            (1 + τ) * Real.log (p l.1 + q l.1))) =
-          (∑ l : OutsideColumn a b, (p l.1 + q l.1)) *
+            (1 + τ) * Real.log (p l.val + q l.val))) =
+          (∑ l : OutsideColumn a b, (p l.val + q l.val)) *
               (-τ * Real.log 2) +
             (1 + τ) * ∑ l : OutsideColumn a b,
-              (p l.1 + q l.1) * Real.log (p l.1 + q l.1) by
+              (p l.val + q l.val) * Real.log (p l.val + q l.val) by
         simp_rw [mul_add]
         rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.mul_sum]
         apply congrArg₂ (· + ·) rfl
@@ -554,8 +554,8 @@ theorem sum_alpha_log_pairTransfer_lower
       rw [hρ]
       ring
     _ ≤ ∑ l : OutsideColumn a b,
-        (p l.1 + q l.1) *
-          Real.log (transferU τ p l.1 + transferU τ q l.1) := by
+        (p l.val + q l.val) *
+          Real.log (transferU τ p l.val + transferU τ q l.val) := by
       apply Finset.sum_le_sum
       intro l _
       exact mul_le_mul_of_nonneg_left (hterm l) (hα l).le
@@ -579,7 +579,7 @@ theorem cleanWitness_capacity_theta_lower
     (houtside :
       -τ * ρ * Real.log 2 +
           (1 + τ) * (∑ l, α l * Real.log (α l)) ≤
-        ∑ l, α l * Real.log (u l.1 + v l.1)) :
+        ∑ l, α l * Real.log (u l.val + v l.val)) :
     (1 - ρ) * Real.log ((2 * w ^ 2) / (1 - ρ)) +
         ρ * Real.log w - τ * ρ * Real.log 2 +
         τ * (∑ l, α l * Real.log (α l)) -
@@ -640,7 +640,7 @@ theorem cleanWitness_capacity_theta_bound_of_certificate
     (houtside :
       -τ * ρ * Real.log 2 +
           (1 + τ) * (∑ l, α l * Real.log (α l)) ≤
-        ∑ l, α l * Real.log (u l.1 + v l.1)) :
+        ∑ l, α l * Real.log (u l.val + v l.val)) :
     (1 - ρ) * Real.log ((2 * w ^ 2) / (1 - ρ)) +
         ρ * Real.log w - τ * ρ * Real.log 2 +
         τ * (∑ l, α l * Real.log (α l)) -
@@ -707,7 +707,7 @@ theorem cleanWitness_capacity_theta_bound
     (houtside :
       -τ * ρ * Real.log 2 +
           (1 + τ) * (∑ l, α l * Real.log (α l)) ≤
-        ∑ l, α l * Real.log (u l.1 + v l.1)) :
+        ∑ l, α l * Real.log (u l.val + v l.val)) :
     (1 - ρ) * Real.log ((2 * w ^ 2) / (1 - ρ)) +
         ρ * Real.log w - τ * ρ * Real.log 2 +
         τ * (∑ l, α l * Real.log (α l)) -
@@ -742,7 +742,7 @@ theorem cleanWitness_coreA_moment
   simp only [Fintype.sum_sum_type, Fintype.sum_unique,
     cleanWitnessExponent]
   have hright : ∀ l : OutsideColumn a b,
-      ((if a = b ∨ a = l.1 then 1 else 0 : ℕ) : ℝ) = 0 := by
+      ((if a = b ∨ a = l.val then 1 else 0 : ℕ) : ℝ) = 0 := by
     intro l
     simp [hab, l.ne_a.symm]
   simp_rw [hright, mul_zero, Finset.sum_const_zero, add_zero]
@@ -761,7 +761,7 @@ theorem cleanWitness_coreB_moment
   simp only [Fintype.sum_sum_type, Fintype.sum_unique,
     cleanWitnessExponent]
   have hleft : ∀ l : OutsideColumn a b,
-      ((if b = a ∨ b = l.1 then 1 else 0 : ℕ) : ℝ) = 0 := by
+      ((if b = a ∨ b = l.val then 1 else 0 : ℕ) : ℝ) = 0 := by
     intro l
     simp [hab.symm, l.ne_b.symm]
   simp_rw [hleft, mul_zero, Finset.sum_const_zero, zero_add]
@@ -774,28 +774,28 @@ theorem cleanWitness_outside_moment
     (hρ : 0 < ρ) (hδsum : δa + δb = ρ)
     (l : OutsideColumn a b) :
     exponentMoment (capacityWitnessMass ρ δa δb α)
-      (cleanWitnessExponent a b) l.1 = α l := by
+      (cleanWitnessExponent a b) l.val = α l := by
   rw [exponentMoment]
   simp only [Fintype.sum_sum_type, Fintype.sum_unique,
     cleanWitnessExponent]
-  have hcore : ¬(l.1 = a ∨ l.1 = b) := by
+  have hcore : ¬(l.val = a ∨ l.val = b) := by
     exact fun h ↦ h.elim l.ne_a l.ne_b
   rw [ite_eq_right hcore, Nat.cast_zero, mul_zero, zero_add]
   have hleft :
       (∑ x : OutsideColumn a b,
         capacityWitnessMass ρ δa δb α (Sum.inr (Sum.inl x)) *
-          ((if l.1 = a ∨ l.1 = x.1 then 1 else 0 : ℕ) : ℝ)) =
+          ((if l.val = a ∨ l.val = x.val then 1 else 0 : ℕ) : ℝ)) =
         capacityWitnessMass ρ δa δb α (Sum.inr (Sum.inl l)) := by
     let f : OutsideColumn a b → ℝ := fun x ↦
       capacityWitnessMass ρ δa δb α (Sum.inr (Sum.inl x)) *
-        ((if l.1 = a ∨ l.1 = x.1 then 1 else 0 : ℕ) : ℝ)
+        ((if l.val = a ∨ l.val = x.val then 1 else 0 : ℕ) : ℝ)
     have hsingle : (∑ x, f x) = f l := Fintype.sum_eq_single l (by
       intro x hxl
-      have hne : l.1 ≠ x.1 := by
+      have hne : l.val ≠ x.val := by
         intro heq
         apply hxl
         exact Subtype.ext heq.symm
-      have hcond : ¬(l.1 = a ∨ l.1 = x.1) :=
+      have hcond : ¬(l.val = a ∨ l.val = x.val) :=
         fun h ↦ h.elim l.ne_a hne
       have hlx : l ≠ x := Ne.symm hxl
       simp [f, l.ne_a, hlx])
@@ -803,18 +803,18 @@ theorem cleanWitness_outside_moment
   have hright :
       (∑ x : OutsideColumn a b,
         capacityWitnessMass ρ δa δb α (Sum.inr (Sum.inr x)) *
-          ((if l.1 = b ∨ l.1 = x.1 then 1 else 0 : ℕ) : ℝ)) =
+          ((if l.val = b ∨ l.val = x.val then 1 else 0 : ℕ) : ℝ)) =
         capacityWitnessMass ρ δa δb α (Sum.inr (Sum.inr l)) := by
     let f : OutsideColumn a b → ℝ := fun x ↦
       capacityWitnessMass ρ δa δb α (Sum.inr (Sum.inr x)) *
-        ((if l.1 = b ∨ l.1 = x.1 then 1 else 0 : ℕ) : ℝ)
+        ((if l.val = b ∨ l.val = x.val then 1 else 0 : ℕ) : ℝ)
     have hsingle : (∑ x, f x) = f l := Fintype.sum_eq_single l (by
       intro x hxl
-      have hne : l.1 ≠ x.1 := by
+      have hne : l.val ≠ x.val := by
         intro heq
         apply hxl
         exact Subtype.ext heq.symm
-      have hcond : ¬(l.1 = b ∨ l.1 = x.1) :=
+      have hcond : ¬(l.val = b ∨ l.val = x.val) :=
         fun h ↦ h.elim l.ne_b hne
       have hlx : l ≠ x := Ne.symm hxl
       simp [f, l.ne_b, hlx])
@@ -828,12 +828,12 @@ theorem cleanWitness_moment
     {a b : ι} (hab : a ≠ b)
     {ρ δa δb : ℝ} {α : ι → ℝ}
     (hρ : 0 < ρ)
-    (hαsum : ∑ l : OutsideColumn a b, α l.1 = ρ)
+    (hαsum : ∑ l : OutsideColumn a b, α l.val = ρ)
     (hδa : δa + α a = 1) (hδb : δb + α b = 1)
     (hδsum : δa + δb = ρ) :
     ∀ j,
       exponentMoment
-        (capacityWitnessMass ρ δa δb (fun l ↦ α l.1))
+        (capacityWitnessMass ρ δa δb (fun l ↦ α l.val))
         (cleanWitnessExponent a b) j = α j := by
   intro j
   by_cases hja : j = a
@@ -845,13 +845,13 @@ theorem cleanWitness_moment
   · let l : OutsideColumn a b := ⟨j, by
       simp [outsideColumnFinset, hja, hjb]⟩
     simpa [l] using cleanWitness_outside_moment
-      (α := fun l : OutsideColumn a b ↦ α l.1) hρ hδsum l
+      (α := fun l : OutsideColumn a b ↦ α l.val) hρ hδsum l
 
 theorem sum_outsideColumn_eq_outsideMassTwo
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (p : ι → ℝ) (a b : ι) :
-    (∑ l : OutsideColumn a b, p l.1) = outsideMassTwo p a b := by
-  change (∑ l : ↥(outsideColumnFinset a b), p l.1) =
+    (∑ l : OutsideColumn a b, p l.val) = outsideMassTwo p a b := by
+  change (∑ l : ↥(outsideColumnFinset a b), p l.val) =
     ∑ j ∈ outsideColumnFinset a b, p j
   exact Finset.sum_coe_sort (outsideColumnFinset a b) (fun j ↦ p j)
 
@@ -869,7 +869,7 @@ theorem cleanWitness_pairAlpha_moment
     ∀ j,
       exponentMoment
         (capacityWitnessMass ρ δa δb
-          (fun l : OutsideColumn a b ↦ α l.1))
+          (fun l : OutsideColumn a b ↦ α l.val))
         (cleanWitnessExponent a b) j = α j := by
   dsimp only
   apply cleanWitness_moment hab hρ
@@ -895,14 +895,14 @@ theorem cleanWitness_pairAlpha_isProbabilityVector
     let δb := 1 - α b
     IsProbabilityVector
       (capacityWitnessMass ρ δa δb
-        (fun l : OutsideColumn a b ↦ α l.1)) := by
+        (fun l : OutsideColumn a b ↦ α l.val)) := by
   dsimp only
   have hδa : 0 ≤ 1 - pairAlpha X r s a :=
     sub_nonneg.mpr (pairAlpha_le_one hX hrs a)
   have hδb : 0 ≤ 1 - pairAlpha X r s b :=
     sub_nonneg.mpr (pairAlpha_le_one hX hrs b)
-  have hα : ∀ l : OutsideColumn a b, 0 ≤ pairAlpha X r s l.1 :=
-    fun l ↦ pairAlpha_nonneg hX r s l.1
+  have hα : ∀ l : OutsideColumn a b, 0 ≤ pairAlpha X r s l.val :=
+    fun l ↦ pairAlpha_nonneg hX r s l.val
   have hsplit := twoCore_add_outsideMassTwo_eq_sum
     (pairAlpha X r s) hab
   rw [sum_pairAlpha hX r s] at hsplit
@@ -934,7 +934,7 @@ theorem pairTransfer_capacity_theta_bound
     let Us := fun j ↦ transferU τ (X s) j
     (1 - ρ) * Real.log ((2 * (Real.exp (-κ)) ^ 2) / (1 - ρ)) +
         ρ * Real.log (Real.exp (-κ)) - τ * ρ * Real.log 2 +
-        τ * (∑ l : OutsideColumn a b, α l.1 * Real.log (α l.1)) -
+        τ * (∑ l : OutsideColumn a b, α l.val * Real.log (α l.val)) -
         δa * Real.log (δa / ρ) - δb * Real.log (δb / ρ) ≤
       Real.log (polynomialCapacity α (pairPolynomial Ur Us)) := by
   dsimp only
@@ -946,10 +946,10 @@ theorem pairTransfer_capacity_theta_bound
   let Us : ι → ℝ := fun j ↦ transferU τ (X s) j
   have hcore := fourCoreTransfer_lower hτ hXint hcost
   have hδpos := pairAlpha_coreDeficit_pos hX hXint hrs hab hρ
-  have hαpos : ∀ l : OutsideColumn a b, 0 < α l.1 := by
+  have hαpos : ∀ l : OutsideColumn a b, 0 < α l.val := by
     intro l
-    exact add_pos ((hXint r).2 l.1).1 ((hXint s).2 l.1).1
-  have hαsum : ∑ l : OutsideColumn a b, α l.1 = ρ :=
+    exact add_pos ((hXint r).2 l.val).1 ((hXint s).2 l.val).1
+  have hαsum : ∑ l : OutsideColumn a b, α l.val = ρ :=
     sum_outsideColumn_eq_outsideMassTwo α a b
   have hδsum : δa + δb = ρ := by
     have hsplit := twoCore_add_outsideMassTwo_eq_sum α hab
@@ -960,7 +960,7 @@ theorem pairTransfer_capacity_theta_bound
   have hmoment : ∀ j,
       exponentMoment
         (capacityWitnessMass ρ δa δb
-          (fun l : OutsideColumn a b ↦ α l.1))
+          (fun l : OutsideColumn a b ↦ α l.val))
         (cleanWitnessExponent a b) j = α j := by
     simpa only [α, ρ, δa, δb] using
       cleanWitness_pairAlpha_moment hX hab hρ
@@ -968,9 +968,9 @@ theorem pairTransfer_capacity_theta_bound
       -τ * ρ * Real.log 2 +
           (1 + τ) *
             (∑ l : OutsideColumn a b,
-              α l.1 * Real.log (α l.1)) ≤
+              α l.val * Real.log (α l.val)) ≤
         ∑ l : OutsideColumn a b,
-          α l.1 * Real.log (Ur l.1 + Us l.1) := by
+          α l.val * Real.log (Ur l.val + Us l.val) := by
     exact sum_alpha_log_pairTransfer_lower (a := a) (b := b)
       hτ (hXint r) (hXint s) (by simpa only [α, ρ, pairAlpha] using hαsum)
   have hUr : ∀ j, 0 < Ur j := fun j ↦ transferU_pos (hXint r) j

@@ -216,7 +216,7 @@ theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
               (∀ t, Function.Bijective (f.onVertex t)) ∧
               (∀ x, f.onVertex ∅ x = e0 x) ∧
               ∀ s (hs : s ∈ L) (hs0 : s ≠ ∅) (x : X.piece s hs),
-                f.onVertex s x.1 = (e s hs hs0 x).1) ∧
+                f.onVertex s x.val = (e s hs hs0 x).val) ∧
       (∀ (X Y Z : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
           (PZ : Z.IsPointed D), X.UniformAt μ → Y.UniformAt μ → Z.UniformAt μ →
         ∀ (fY : GeometricArrow K X Y) (fZ : GeometricArrow K X Z),
@@ -228,7 +228,7 @@ theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
               ∃ g : GeometricArrow K Y Z, g.IsPointed PY PZ ∧
                 (∀ t, Function.Bijective (g.onVertex t)) ∧
                 (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
-                ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1) := by
+                ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.val = (e s hs y).val) := by
   exact infra_11_9_remaining K D hD hD0 hls0 hL
 /-- **Theorem 11.9** (Classification with prescribed basis maps). For each finite admissible
 shape `L`, at all sufficiently closed uniform levels `μ`: (1) for `X, Y ∈ G_L`, an isomorphism
@@ -266,7 +266,7 @@ theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
               (∀ t, Function.Bijective (f.onVertex t)) ∧
               (∀ x, f.onVertex ∅ x = e0 x) ∧
               ∀ s (hs : s ∈ L) (hs0 : s ≠ ∅) (x : X.piece s hs),
-                f.onVertex s x.1 = (e s hs hs0 x).1) ∧
+                f.onVertex s x.val = (e s hs hs0 x).val) ∧
       (∀ (X Y Z : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
           (PZ : Z.IsPointed D), X.UniformAt μ → Y.UniformAt μ → Z.UniformAt μ →
         ∀ (fY : GeometricArrow K X Y) (fZ : GeometricArrow K X Z),
@@ -278,7 +278,7 @@ theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
               ∃ g : GeometricArrow K Y Z, g.IsPointed PY PZ ∧
                 (∀ t, Function.Bijective (g.onVertex t)) ∧
                 (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
-                ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1) :=
+                ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.val = (e s hs y).val) :=
   infra_11_9_assemble K D hD hD0 hls0 hL
 theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)

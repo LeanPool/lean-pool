@@ -257,7 +257,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem letterBloch_slow_coefficient_contDiff
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁)
     (j : Fin Nw) (x x' : ι) (o : Finset.Icc 2 D)
-    (q : Fin ((F.letters j).edge x x' o).length) (α : DerivativeWord2 (o.1 - 1))
+    (q : Fin ((F.letters j).edge x x' o).length) (α : DerivativeWord2 (o.val - 1))
     (r : ℝ) (hr : r ∈ Icc F.a F.b) (s : ℕ) (hs : s ≤ (F.letters j).slow)
     (ω : DerivativeWord2 s) (k : Fin 2) :
     ContDiff ℝ (F.J : ℕ) (fun y => iteratedFDeriv ℝ s
@@ -366,10 +366,10 @@ theorem letterBloch_taylor_term
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁)
     (horder : ∀ i, (F.letters i).order ≤ F.J) (θ : Vec 2) (r : ℝ) (hr : LetterBlochGood F r)
     (j : Fin Nw) (x x' : ι) (e : h x) (β : ℕ × ℕ) (k : Fin 2)
-    (o : Finset.Icc 2 D) (ho : o.1 ∈ admissibleOrders
+    (o : Finset.Icc 2 D) (ho : o.val ∈ admissibleOrders
       (fun p : Fin (Nw + 1) × ι => F.κ p.1 p.2) D (j.succ, x) (j.castSucc, x'))
-    (γ : Constituent o.1 (h x') (h x)) (hγ : γ ∈ (F.letters j).edge x x' o)
-    (α : DerivativeWord2 (o.1 - 1)) (s : ℕ) (hs : s ≤ (F.letters j).slow)
+    (γ : Constituent o.val (h x') (h x)) (hγ : γ ∈ (F.letters j).edge x x' o)
+    (α : DerivativeWord2 (o.val - 1)) (s : ℕ) (hs : s ≤ (F.letters j).slow)
     (ω : DerivativeWord2 s) (ψ : Vec 2 → ℂ)
     (hψ : ContDiff ℝ (Finset.univ.sup fun l => (F.letters l).order) ψ)
     (hψp : AVenhance.IsZ2Periodic ψ) :
@@ -377,29 +377,29 @@ theorem letterBloch_taylor_term
     let B := (β.1 + (wordCount ω).1, β.2 + (wordCount ω).2)
     let A := (F.ϖ * F.ηg) ^ s / (s.factorial : ℝ)
     Integrable (fun y => momentWeight β y * (A * momentWeight (wordCount ω) y * c y *
-      inner ℝ (ContinuousLinearMap.adjoint γ.map e) (planeJetOrder (F.w j.castSucc x' r) (o.1 - 1)
+      inner ℝ (ContinuousLinearMap.adjoint γ.map e) (planeJetOrder (F.w j.castSucc x' r) (o.val - 1)
         α y))) ∧
     (∫ z in AVenhance.unitCube, planeBlochC θ (fun y => momentWeight β y *
       (A * momentWeight (wordCount ω) y * c y * inner ℝ (ContinuousLinearMap.adjoint γ.map e)
-        (planeJetOrder (F.w j.castSucc x' r) (o.1 - 1) α y))) z * ψ z) =
+        (planeJetOrder (F.w j.castSucc x' r) (o.val - 1) α y))) z * ψ z) =
       (A : ℂ) * b1wJetPair θ B (ContinuousLinearMap.adjoint γ.map e)
         (planeValue (F.u j.castSucc x' r)) c α ψ := by
   classical
   dsimp only
-  have hod : o.1 ≤ (F.letters j).order := by
+  have hod : o.val ≤ (F.letters j).order := by
     by_contra hh
     have hempty := (F.piece.hlet j).edge_order x x' o (Nat.lt_of_not_ge hh)
     rw [hempty] at hγ
     exact List.not_mem_nil hγ
-  have hnJ : o.1 - 1 ≤ F.J := (Nat.sub_le _ _).trans (hod.trans (horder j))
-  have hnd : o.1 - 1 ≤ F.κ j.castSucc x' + 1 := by
+  have hnJ : o.val - 1 ≤ F.J := (Nat.sub_le _ _).trans (hod.trans (horder j))
+  have hnd : o.val - 1 ≤ F.κ j.castSucc x' + 1 := by
     have h := (Finset.mem_filter.mp ho).2
     dsimp only at h
     omega
-  have hmax : ((o.1 - 1 : ℕ) : WithTop ℕ∞) ≤
+  have hmax : ((o.val - 1 : ℕ) : WithTop ℕ∞) ≤
       Finset.univ.sup (fun l => ((F.letters l).order : WithTop ℕ∞)) :=
-    (show ((o.1 - 1 : ℕ) : WithTop ℕ∞) ≤ ((F.letters j).order : WithTop ℕ∞) by
-      exact_mod_cast (Nat.sub_le o.1 1).trans hod).trans
+    (show ((o.val - 1 : ℕ) : WithTop ℕ∞) ≤ ((F.letters j).order : WithTop ℕ∞) by
+      exact_mod_cast (Nat.sub_le o.val 1).trans hod).trans
         (Finset.le_sup (f := fun l => ((F.letters l).order : WithTop ℕ∞)) (Finset.mem_univ j))
   obtain ⟨q, hq⟩ := List.mem_iff_get.mp hγ
   subst γ
@@ -409,29 +409,29 @@ theorem letterBloch_taylor_term
   let A := (F.ϖ * F.ηg) ^ s / (s.factorial : ℝ)
   let e' := ContinuousLinearMap.adjoint (((F.letters j).edge x x' o).get q).map e
   let W := F.w j.castSucc x' r
-  have hc : ContDiff ℝ (o.1 - 1 : ℕ) c :=
+  have hc : ContDiff ℝ (o.val - 1 : ℕ) c :=
     (letterBloch_slow_coefficient_contDiff F j x x' o q α r hr.1 s hs ω k).of_le (by exact_mod_cast
       hnJ)
   have hcp : AVenhance.IsZ2Periodic c := letterBloch_slow_coefficient_periodic _ α r F.X₀ ω k
-  have hi : Integrable (fun y => momentWeight B y * inner ℝ e' (planeJetOrder W (o.1 - 1) α y)) :=
+  have hi : Integrable (fun y => momentWeight B y * inner ℝ e' (planeJetOrder W (o.val - 1) α y)) :=
     by
     simpa only [innerSL_apply_apply, inner_smul_right] using
-      (innerSL ℝ e').integrable_comp ((hr.2 j.castSucc x').2.2.2 B (o.1 - 1) α)
+      (innerSL ℝ e').integrable_comp ((hr.2 j.castSucc x').2.2.2 B (o.val - 1) α)
   have hit := integrable_periodic_mul hc.continuous hcp hi
   have heq : (fun y => momentWeight β y * (A * momentWeight (wordCount ω) y * c y *
-      inner ℝ e' (planeJetOrder W (o.1 - 1) α y))) =
-      (fun y => A * (c y * (momentWeight B y * inner ℝ e' (planeJetOrder W (o.1 - 1) α y)))) := by
+      inner ℝ e' (planeJetOrder W (o.val - 1) α y))) =
+      (fun y => A * (c y * (momentWeight B y * inner ℝ e' (planeJetOrder W (o.val - 1) α y)))) := by
     funext y
     dsimp only [B, momentWeight]
     simp only [pow_add]
     ring
   change Integrable (fun y => momentWeight β y * (A * momentWeight (wordCount ω) y * c y *
-    inner ℝ e' (planeJetOrder W (o.1 - 1) α y))) ∧ _
+    inner ℝ e' (planeJetOrder W (o.val - 1) α y))) ∧ _
   rw [heq]
   refine ⟨hit.const_mul A, ?_⟩
   rw [cell_pair_const_mul θ A hψ.continuous hψp hit,
     cell_pair_periodic_mul θ hc.continuous hcp hi hψ.continuous hψp,
-    weakJetToValue (h x') θ (F.κ j.castSucc x' + 1) (o.1 - 1) hnd α B W e'
+    weakJetToValue (h x') θ (F.κ j.castSucc x' + 1) (o.val - 1) hnd α B W e'
       ((hr.2 j.castSucc x').2.2.2) c ψ hc hcp (hψ.of_le hmax) hψp]
   rw [letterBloch_jetPair_congr θ B e' ((hr.2 j.castSucc x').1.symm) c α ψ]
 
@@ -866,7 +866,7 @@ theorem stageExp_letter_key {m : ℕ} {Ks : Fin Nw → ℕ}
     b1wLetterExpansion F θ l x e β₀ k r ψ =
       ∑ x' : ι, ∑ β' : {β' // β' ∈ momentIndices (b1wLevelMoments m Ks l.castSucc)},
         ∑ b' : Fin (Module.finrank ℝ (h x')),
-          stagePair θ (fun y => momentWeight β'.1 y *
+          stagePair θ (fun y => momentWeight β'.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h x') b') (planeValue (F.u l.castSucc x' r) y))
             (b1wLetterPart F θ l x e β₀ k r ψ (⟨l.castSucc, x', β', b'⟩ : B1WIndex ι h Nw m Ks)) :=
               by
@@ -882,7 +882,7 @@ theorem stageExp_letter_key {m : ℕ} {Ks : Fin Nw → ℕ}
       ∀ γ ∈ (F.letters l).edge x x' ⟨d, hd⟩, ∀ α : DerivativeWord2 (d - 1),
       ∀ s ∈ Finset.Icc (if (F.letters l).positive then 1 else 0) (F.letters l).slow,
       ∀ ω : DerivativeWord2 s,
-        (fun z => stageLetterR F θ l x e β₀ k r ψ x' β'.1 b' d hd γ α s ω z) ∈ stageTests := by
+        (fun z => stageLetterR F θ l x e β₀ k r ψ x' β'.val b' d hd γ α s ω z) ∈ stageTests := by
     intro β' b' d _ hd γ hγ α s hs ω
     refine stageTests_const_mul_mem _ (stageTests_const_mul_mem _ (stageTests_sum_mem _ _
       fun a ha => stageTests_ite_mem _ ?_))
@@ -893,21 +893,21 @@ theorem stageExp_letter_key {m : ℕ} {Ks : Fin Nw → ℕ}
     omega
   have step1 : ∀ (β' : {β' // β' ∈ momentIndices (b1wLevelMoments m Ks l.castSucc)})
       (b' : Fin (Module.finrank ℝ (h x'))),
-      stagePair θ (fun y => momentWeight β'.1 y *
+      stagePair θ (fun y => momentWeight β'.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h x') b') (planeValue (F.u l.castSucc x' r) y))
           (b1wLetterPart F θ l x e β₀ k r ψ (⟨l.castSucc, x', β', b'⟩ : B1WIndex ι h Nw m Ks)) =
-        letterBig F l x x' (fun d hd γ α s ω => stagePair θ (fun y => momentWeight β'.1 y *
+        letterBig F l x x' (fun d hd γ α s ω => stagePair θ (fun y => momentWeight β'.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h x') b') (planeValue (F.u l.castSucc x' r) y))
-          (stageLetterR F θ l x e β₀ k r ψ x' β'.1 b' d hd γ α s ω)) := fun β' b' =>
-    (letterBig_pair F l x x' θ (hG _ _) (stageLetterR F θ l x e β₀ k r ψ x' β'.1 b')
+          (stageLetterR F θ l x e β₀ k r ψ x' β'.val b' d hd γ α s ω)) := fun β' b' =>
+    (letterBig_pair F l x x' θ (hG _ _) (stageLetterR F θ l x e β₀ k r ψ x' β'.val b')
       (hR β' b')).2
   rw [Finset.sum_congr rfl fun β' _ => Finset.sum_congr rfl fun b' _ => step1 β' b']
   have key : letterBig F l x x' (stageLetterL F θ l x e β₀ k r ψ x') =
       letterBig F l x x' (fun d hd γ α s ω =>
         ∑ β' : {β' // β' ∈ momentIndices (b1wLevelMoments m Ks l.castSucc)},
-          ∑ b' : Fin (Module.finrank ℝ (h x')), stagePair θ (fun y => momentWeight β'.1 y *
+          ∑ b' : Fin (Module.finrank ℝ (h x')), stagePair θ (fun y => momentWeight β'.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h x') b') (planeValue (F.u l.castSucc x' r) y))
-          (stageLetterR F θ l x e β₀ k r ψ x' β'.1 b' d hd γ α s ω)) := by
+          (stageLetterR F θ l x e β₀ k r ψ x' β'.val b' d hd γ α s ω)) := by
     refine letterBig_congr F l x x' _ _ fun d hdm hd γ hγ α s hs ω => ?_
     have hs' := (Finset.mem_Icc.1 hs).2
     have hw := wordCount_sum ω
@@ -934,7 +934,7 @@ theorem stageExp_letterPart_mem {m : ℕ} {Ks : Fin Nw → ℕ}
     (hψp : AVenhance.IsZ2Periodic ψ) (i' : B1WIndex ι h Nw m Ks) :
     b1wLetterPart F θ l x e β₀ k r ψ i' ∈ stageTests := by
   have := (letterBig_pair F l x i'.2.1 θ (G := fun _ => (0 : ℝ)) (integrable_zero _ _ _)
-    (stageLetterR F θ l x e β₀ k r ψ i'.2.1 i'.2.2.1.1 i'.2.2.2) (by
+    (stageLetterR F θ l x e β₀ k r ψ i'.2.1 i'.2.2.1.val i'.2.2.2) (by
       intro d _ hd γ hγ α s hs ω
       refine stageTests_const_mul_mem _ (stageTests_const_mul_mem _ (stageTests_sum_mem _ _
         fun a ha => stageTests_ite_mem _ ?_))

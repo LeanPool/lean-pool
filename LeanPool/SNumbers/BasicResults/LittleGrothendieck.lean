@@ -173,7 +173,7 @@ lemma signedSum_single_coord (S J : Finset ι) (i : ι) :
     by_cases hj : j ∈ S <;>
       by_cases hij : i = j <;>
         simp [hj, hij, lp.single_apply]
-  rw [signedSum, lp.coeFn_sum, Finset.sum_apply]
+  rw [signedSum, FunLike.coe_sum, Finset.sum_apply]
   rw [Finset.sum_congr rfl fun j _ => hterm j]
   simp
 

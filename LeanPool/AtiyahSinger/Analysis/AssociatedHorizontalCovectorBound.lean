@@ -40,6 +40,31 @@ variable {n r : ℕ} {P B : Type*} [TopologicalSpace P] [TopologicalSpace B]
   {projection : P → B} (S : SmoothOrthogonalPrincipalAtlas r (𝓡 n) projection)
 
 
+private def horizontalCovectorChartLinear {n d : ℕ} {B Z : Type*}
+    [TopologicalSpace B] [TopologicalSpace Z]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) B] [ChartedSpace (EuclideanSpace ℝ (Fin d)) Z]
+    (c : OpenPartialHomeomorph B (EuclideanSpace ℝ (Fin n)))
+    (CP : OpenPartialHomeomorph Z (EuclideanSpace ℝ (Fin d))) (base : Z → B)
+    (lift : Z → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin d))
+    (z : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) := by
+  let coord (z w : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin n) :=
+    covectorInChart c (base (CP.symm z))
+      ((covectorFromChart CP (CP.symm z) w).comp (lift (CP.symm z)))
+  exact {
+    toFun := coord z
+    map_add' := by
+      intro u v
+      ext i
+      change coord z (u + v) i = coord z u i + coord z v i
+      simp [coord, covectorFromChart, covectorInChart]
+      rfl
+    map_smul' := by
+      intro a v
+      ext i
+      change coord z (a • v) i = a * coord z v i
+      simp [coord, covectorFromChart, covectorInChart]
+      rfl }
+
 /-- The given horizontal lift has a uniform transverse coordinate bound on each compact window. -/
 theorem exists_associatedSphere_horizontalCovector_bound
     (H : letI := associatedSphereChartedSpace S
@@ -113,20 +138,7 @@ theorem exists_associatedSphere_horizontalCovector_bound
   let coord (z : XY) (w : XY) : X :=
     covectorInChart c (base (CP.symm z))
       ((covectorFromChart CP (CP.symm z) w).comp (lift (CP.symm z)))
-  let L (z : XY) : XY →ₗ[ℝ] X := {
-    toFun := coord z
-    map_add' := by
-      intro u v
-      ext i
-      change coord z (u + v) i = coord z u i + coord z v i
-      simp [coord, covectorFromChart, covectorInChart]
-      rfl
-    map_smul' := by
-      intro a v
-      ext i
-      change coord z (a • v) i = a * coord z v i
-      simp [coord, covectorFromChart, covectorInChart]
-      rfl }
+  let L := horizontalCovectorChartLinear c CP base lift
   let M (z : XY) : Y →L[ℝ] X :=
     (L z).toContinuousLinearMap.comp
       (split.symm.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ X Y))

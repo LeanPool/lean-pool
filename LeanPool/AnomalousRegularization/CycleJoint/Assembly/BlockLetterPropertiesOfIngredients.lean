@@ -694,7 +694,7 @@ theorem blockEdge_aligned_taylor (Ks : ℕ) (F : ChartedFamily ι h D P Ctx)
   · simp only [ite_eq_left hord, blockLetterCoefficient, ite_eq_left hl, hfast, hslow]
   · have hf : F.flux p c v u γ (r + 1) I = 0 := F.flux_zero p c v u γ (r + 1) I (by omega)
     simp only [ite_eq_right hord, Pi.zero_apply, blockLetterCoefficient, ite_eq_left hl, hf]
-    simp only [taylorSlow, Pi.zero_apply, iteratedFDeriv_fun_zero, zero_apply, mul_zero,
+    simp only [taylorSlow, iteratedFDeriv_fun_zero, zero_apply, mul_zero,
       Finset.sum_const_zero]
 
 /-- The natural Taylor and remainder arrays sum to the complete pulled-back array. -/
@@ -978,9 +978,9 @@ def BlockLettersStatement : Prop :=
         (fun v u => Real.sqrt (π u / π v) * A v u) (Cth * Θ) Ca Ks Ls Cm Jm →
       F.HasDepthAtMost H →
       F.IsTransverseOnPulses
-        (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-          (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS tZ)
-        (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1) →
+        (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+          (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS tZ)
+        (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1) →
       ∀ S : Set ℝ, F.IsFastIndependentOn (S ∩ Set.Icc tS tZ) →
       ∀ (ic : Fin (P + 2)) (a b : ℝ), a ≤ b →
       Set.Icc a b ⊆ windowCoverChartWindow α q Λ m ν tS tZ l₀ P ic →
@@ -1032,7 +1032,7 @@ structure BlockLetterSkeleton {ι : Type*} [Fintype ι] {h : ι → Type*}
     (L : CycleLetter ι h D) (H : ℕ) : Prop where
   order_ge : 2 ≤ L.order
   order_le : L.order ≤ D
-  edge_order : ∀ v u (o : Finset.Icc 2 D), L.order < o.1 → L.edge v u o = []
+  edge_order : ∀ v u (o : Finset.Icc 2 D), L.order < o.val → L.edge v u o = []
   theta_nonneg : 0 ≤ L.theta
   nonneg : ∀ v u, 0 ≤ L.majorant v u
   row_sum : ∀ v, ∑ u, L.majorant v u ≤ L.theta
@@ -1078,9 +1078,9 @@ def BlockLettersAnalyticStatement : Prop :=
         (fun v u => Real.sqrt (π u / π v) * A v u) (Cth * Θ) Ca Ks Ls Cm Jm →
       F.HasDepthAtMost H →
       F.IsTransverseOnPulses
-        (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-          (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS tZ)
-        (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1) →
+        (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+          (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS tZ)
+        (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1) →
       ∀ S : Set ℝ, F.IsFastIndependentOn (S ∩ Set.Icc tS tZ) →
       ∀ (ic : Fin (P + 2)) (a b : ℝ), a ≤ b →
       Set.Icc a b ⊆ windowCoverChartWindow α q Λ m ν tS tZ l₀ P ic →
@@ -1131,9 +1131,9 @@ def BlockLettersStructuralStatement : Prop :=
         (fun v u => Real.sqrt (π u / π v) * A v u) (Cth * Θ) Ca Ks Ls Cm Jm →
       F.HasDepthAtMost H →
       F.IsTransverseOnPulses
-        (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-          (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS tZ)
-        (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1) →
+        (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+          (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS tZ)
+        (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1) →
       ∀ S : Set ℝ, F.IsFastIndependentOn (S ∩ Set.Icc tS tZ) →
       ∀ (ic : Fin (P + 2)) (a b : ℝ), a ≤ b →
       Set.Icc a b ⊆ windowCoverChartWindow α q Λ m ν tS tZ l₀ P ic →

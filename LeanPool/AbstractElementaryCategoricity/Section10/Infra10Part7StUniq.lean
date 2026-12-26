@@ -65,12 +65,12 @@ theorem infra_10_7_st_uniq (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   have hZc : #(Set.range Z) ≤ D.lam0 := by
     rw [← hAc]
     refine Cardinal.mk_le_of_injective
-      (f := fun t : Set.range Z => Classical.choose (hAZ (Classical.choose t.2))) ?_
+      (f := fun t : Set.range Z => Classical.choose (hAZ (Classical.choose t.property))) ?_
     intro t t' htt
-    have e1 := Classical.choose_spec (hAZ (Classical.choose t.2))
-    have e2 := Classical.choose_spec (hAZ (Classical.choose t'.2))
-    have z1 := Classical.choose_spec t.2
-    have z2 := Classical.choose_spec t'.2
+    have e1 := Classical.choose_spec (hAZ (Classical.choose t.property))
+    have e2 := Classical.choose_spec (hAZ (Classical.choose t'.property))
+    have z1 := Classical.choose_spec t.property
+    have z2 := Classical.choose_spec t'.property
     apply Subtype.ext
     rw [← z1, ← z2]
     apply g.injective; apply h.injective

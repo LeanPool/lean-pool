@@ -64,29 +64,34 @@ theorem indexed_restriction (k : ℕ) (c : ℝ) (hc : Real.log (3 / 2) ≤ c) (U
   classical
   apply Measure.eq_infinitePi;intro s t ht
   let I := s.map (Function.Embedding.subtype (· ∈ U))
-  let E i := if hi : i∈U then t ⟨i,hi⟩ else univ
-  have e (i : U) : E i.val=t i := by simp [E,i.property]
+  let E i := if hi : i ∈ U then if (⟨i, hi⟩ : U) ∈ s then t ⟨i, hi⟩ else univ else univ
+  have e (i : U) (hi : i ∈ s) : E i.val = t i := by simp [E, i.property, hi]
   have eq : U.domRestrict ⁻¹' ((s:Set U).pi t)=(I:Set Ix).pi E := by
     ext v;constructor
     · intro h i hi;obtain ⟨j,hj,rfl⟩ := Finset.mem_map.mp hi
-      exact (e j).symm ▸ h j hj
+      exact (e j hj).symm ▸ h j hj
     · intro h j hj
-      rw [←e j];exact h j.val (Finset.mem_map.mpr ⟨j,hj,rfl⟩)
+      rw [← e j hj]; exact h j.val (Finset.mem_map.mpr ⟨j,hj,rfl⟩)
   have mE (i) : MeasurableSet (E i) := by
-    unfold E;split <;> first | apply ht | exact MeasurableSet.univ
+    unfold E
+    split
+    · split
+      · exact ht _ ‹_ ∈ s›
+      · exact MeasurableSet.univ
+    · exact MeasurableSet.univ
   have md : Measurable (U.domRestrict : Holds → U→ℝ≥0) := Measurable.of_eval (fun j :
     U => measurable_pi_apply j.val)
-  rw [Measure.map_apply md (.pi s.countable_toSet (fun i _ => ht i)),eq,
+  rw [Measure.map_apply md (.pi s.countable_toSet ht),eq,
     low_order_rectangle k c hc I (low I (by
       intro i hi
       obtain ⟨j, _, rfl⟩ := Finset.mem_map.mp hi
       exact j.property)) E mE, Finset.prod_map]
-  exact Finset.prod_congr rfl (fun j _ => congrArg expLaw (e j))
+  exact Finset.prod_congr rfl (fun j hj => congrArg expLaw (e j hj))
 theorem order_bound (k : ℕ) (I : Finset Ix) (h : I.card ≤ 2 * (k + 1)) :
     colorSites true I = ∅ ∨ (colorSites false I).card < 2 * (k + 1) := by
   by_cases e : colorSites true I = ∅
   · exact Or.inl e
-  · right; obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr e
+  · right; obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mp e
     obtain ⟨p, hp, _⟩ := Finset.mem_image.mp hi
     have pt := Finset.mem_filter.mp hp
     have strict : I.filter (fun q => q.1 = false) ⊂ I :=

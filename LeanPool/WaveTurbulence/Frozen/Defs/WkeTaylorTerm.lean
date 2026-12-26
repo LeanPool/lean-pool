@@ -32,14 +32,14 @@ noncomputable def wkeTaylorTerm {d : ℕ} (φp : Mom d → ℝ) (δ : ℝ) (p : 
   | 0 => fun _ => φp
   | n + 1 => fun t k => δ * ∑ x ∈ (Finset.Nat.antidiagonalTuple 3 n).attach,
       ∫ t' in p..t, collisionOp
-        (wkeTaylorTerm φp δ p (x.1 0) t')
-        (wkeTaylorTerm φp δ p (x.1 1) t')
-        (wkeTaylorTerm φp δ p (x.1 2) t') k
+        (wkeTaylorTerm φp δ p (x.val 0) t')
+        (wkeTaylorTerm φp δ p (x.val 1) t')
+        (wkeTaylorTerm φp δ p (x.val 2) t') k
   decreasing_by
     all_goals
-      have h := (Finset.Nat.mem_antidiagonalTuple.1 x.2)
-      have h2 : ∀ i, x.1 i ≤ n := fun i => by
-        have := Finset.single_le_sum (f := x.1) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+      have h := (Finset.Nat.mem_antidiagonalTuple.1 x.property)
+      have h2 : ∀ i, x.val i ≤ n := fun i => by
+        have := Finset.single_le_sum (f := x.val) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
         rw [h] at this
         exact this
       exact Nat.lt_succ_of_le (h2 _)

@@ -98,14 +98,14 @@ def NextFamilyClauses (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → 
     (tp tf : ℝ) : Prop :=
   Gr.IsGenerated ∧
     (∀ kk ≤ Kres, ∀ w : CompIn Gr.comps → ℝ, (w = fun _ => 1) ∨ w = Gr.marker law →
-      SchurBound (1 / 8) (kernelSchurMatrix (ι := CompIn Gr.comps) (h := fun v => hr v.1.root)
-        (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.1.root) (D.κ (m - 1)) (rhoEnh D k.cr m)
+      SchurBound (1 / 8) (kernelSchurMatrix (ι := CompIn Gr.comps) (h := fun v => hr v.val.root)
+        (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.val.root) (D.κ (m - 1)) (rhoEnh D k.cr m)
         (fun v => Gr.mass law v / w v ^ 2) kk Dm tp tf k.cker
         (fun v u γ => (Gr.kernelOf P seedK freshK v u γ).width)
-        (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-        (fun v u γ d => Gr.physCoeff v u γ d.1))) ∧
+        (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+        (fun v u γ d => Gr.physCoeff v u γ d.val))) ∧
     ∑ v, Gr.mass law v ≤ 2 * ∑ v, seed.mass law v ∧
-    ∀ (kk : ℕ) (X : ∀ v' : CompIn Gr.comps, TorusHk kk (hr v'.1.root)),
+    ∀ (kk : ℕ) (X : ∀ v' : CompIn Gr.comps, TorusHk kk (hr v'.val.root)),
       weightedNorm (rhoEnh D k.cr m) (G.mass law) (fun _ => 1)
           (succReadout m (D.eps (m - 1)) η₀ kk X) ≤
         (1 + Real.sqrt (Tw : ℝ) * D.eps (m - 1) ^ (η₀ + η₀ / 4)) *
@@ -113,25 +113,25 @@ def NextFamilyClauses (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → 
 
 /-- The trace of the retained system: `Q_p(t_p)h` on the incoming components, zero on new words. -/
 def IsRetainedTrace (G Gr : GenStage D hr Dm b j₀) (m p : ℕ) (tp : ℝ) {Nh k : ℕ}
-    (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.1.root))
-    (Y0 : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.1.root)) : Prop :=
-  (∀ v' (hv : v'.1 ∈ G.comps), IsCovImage (covPolyQ (covPrimitive D m tp) p) (h ⟨v'.1, hv⟩) (Y0
+    (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.val.root))
+    (Y0 : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.val.root)) : Prop :=
+  (∀ v' (hv : v'.val ∈ G.comps), IsCovImage (covPolyQ (covPrimitive D m tp) p) (h ⟨v'.val, hv⟩) (Y0
     v')) ∧
-    ∀ v', v'.1 ∉ G.comps → Y0 v' = 0
+    ∀ v', v'.val ∉ G.comps → Y0 v' = 0
 
 /-- The retained system at the order `k`: existence, uniqueness, energy contraction in both
 weights, and the marked `L²` bound. -/
 def RetainedSolutionClauses (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (Gr : GenStage D hr Dm b j₀) (m k : ℕ)
-    (cr C Q Ain tp tf : ℝ) (Y0 : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.1.root)) : Prop :=
-  (∃ (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk k (hr v.1.root))
-      (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-      (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)),
+    (cr C Q Ain tp tf : ℝ) (Y0 : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.val.root)) : Prop :=
+  (∃ (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk k (hr v.val.root))
+      (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+      (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)),
     Gr.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) k tp tf Y0
       (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk) ∧
-  ∀ (Y Y' : ∀ v : CompIn Gr.comps, ℝ → TorusHk k (hr v.1.root))
-    (Yw Yw' : ∀ v : CompIn Gr.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Yk Yk' : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)),
+  ∀ (Y Y' : ∀ v : CompIn Gr.comps, ℝ → TorusHk k (hr v.val.root))
+    (Yw Yw' : ∀ v : CompIn Gr.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Yk Yk' : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)),
     Gr.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) k tp tf Y0
       (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
     Gr.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) k tp tf Y0
@@ -141,7 +141,7 @@ def RetainedSolutionClauses (law : BirthLaw) (P : ProvParams) (seedK freshK : �
       ∀ t ∈ Set.Icc tp tf,
         weightedNorm (rhoEnh D cr m) (Gr.mass law) w (fun v => Y v t) ^ 2
             + 5 * D.κ (m - 1) / 4 * ∫ τ' in Set.Icc tp t,
-              massGradNormSq (E := fun v : CompIn Gr.comps => hr v.1.root) (K := fun _ => k)
+              massGradNormSq (E := fun v : CompIn Gr.comps => hr v.val.root) (K := fun _ => k)
                 (rhoEnh D cr m) (fun v => Gr.mass law v / w v ^ 2) (fun v => (Yw v τ').val)
           ≤ weightedNorm (rhoEnh D cr m) (Gr.mass law) w Y0 ^ 2 ∧
         weightedNorm (rhoEnh D cr m) (Gr.mass law) w Y0 ≤ C * Ain ∧
@@ -156,11 +156,11 @@ coefficients `CcT` of the actual pulse-local lift of the incoming family (the re
 `inf J_k`), the duality image `PZ = P_pZ` with its classical representative `aRep`, and
 `û` whose value is the glued Eulerian lift of `aRep` on the window. -/
 def IsLiftedField (G Gr : GenStage D hr Dm b j₀) (m p Naux N depth sX sZ : ℕ) (η₀ tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)) {K : ℕ}
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (û : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.1.root)) : Prop :=
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)) {K : ℕ}
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (û : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.val.root)) : Prop :=
   (∀ (k : ℤ) (hk : Odd k),
     IsLiftSequence (familyLiftData D m k (nativeChain m k) (liftLength D m)
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
@@ -186,27 +186,27 @@ error bound. -/
 def ComparisonClauses (law : BirthLaw) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G Gr : GenStage D hr Dm b j₀) (m p Naux N depth sX sZ :
       ℕ)
-    (η₀ s₀ tp tf resBound errBound : ℝ) (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)) : Prop :=
-  (∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+    (η₀ s₀ tp tf resBound errBound : ℝ) (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)) : Prop :=
+  (∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root)),
     IsLiftedField G Gr m p Naux N depth sX sZ η₀ tp tf Y CcT PZ aRep û) ∧
-  ∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+  ∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
     G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ m) (streamVel (D.Φ m)) 0 s₀ tf f
       (fun _ _ => 0) (fun _ _ => 0) U Uw Uk →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root)),
       IsLiftedField G Gr m p Naux N depth sX sZ η₀ tp tf Y CcT PZ aRep û →
-      ∃ (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-        (yHat : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root))
-        (Rres : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-        (qres : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+      ∃ (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+        (yHat : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root))
+        (Rres : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+        (qres : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root)),
         G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ m) (streamVel (D.Φ m)) 0 tp tf
           (fun v => û v tp) Rres qres û wHat yHat ∧
         residualNorm (D.κ m) (G.mass law) (Set.Icc tp tf)
@@ -244,25 +244,25 @@ open scoped Classical in
 /-- The flux `(I - Π)A^S Y` into the component `v` of the extended family `G'`, from the retained
 components, with the kernel-lifted inputs `yom` at the common order `k`. -/
 def omittedFlux (G' : GenStage D hr Dm b j₀) (k : ℕ) (isRet : Comp → Prop)
-    (yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
-    (v : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
-  ∑ u : CompIn G'.comps, if isRet u.1 then
+    (yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
+    (v : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
+  ∑ u : CompIn G'.comps, if isRet u.val then
     ∑ γ : G'.fam.Γ v u, ∑ d : Finset.Icc 2 Dm,
-      G'.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      G'.physCoeff v u γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (yom v u γ t).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x)
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x)
     else 0
 
 open scoped Classical in
 /-- The readout `(RF)_v = ∑ E^{η₀|𝔱|} F_{(v,𝔱)}` of the selected rows of a flux on the components
 `S'` to the incoming components `S`. -/
 def readoutFlux (m : ℕ) (E η₀ : ℝ) {S S' : Finset Comp} (sel : Comp → Prop)
-    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root)) :
-    ∀ v : CompIn S, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
-  fun v t x => ∑ v' : CompIn S', if h : compParent m v'.1 = v.1 ∧ sel v'.1 then
-    (E ^ (η₀ * ((compWord m v'.1).length : ℝ))) •
+    (F : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root)) :
+    ∀ v : CompIn S, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
+  fun v t x => ∑ v' : CompIn S', if h : compParent m v'.val = v.val ∧ sel v'.val then
+    (E ^ (η₀ * ((compWord m v'.val).length : ℝ))) •
       cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
-        ((compParent_root m v'.1).symm.trans (congrArg Comp.root h.1))) (F v' t x)
+        ((compParent_root m v'.val).symm.trans (congrArg Comp.root h.1))) (F v' t x)
     else 0
 
 /-- The bill of the successor at the passage `m`, for the incoming stage `G`, the
@@ -307,8 +307,8 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- `𝓔^B_{ρ,K;π}(wZ;W)`, `Z = RY` truncated to the order `K ≤ N_aux`. -/
 def readoutEnergy (law : BirthLaw) (G Gr : GenStage D hr Dm b j₀) (m : ℕ) (η₀ ρ : ℝ) {Naux K : ℕ}
     (hK : K ≤ Naux) (w : CompIn G.comps → ℝ) (tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root)) : ENNReal :=
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)) : ENNReal :=
   strongEnergy ρ (D.κ (m - 1)) (fun v => G.mass law v / w v ^ 2) tp tf
     (fun v t => truncateTorusHk hK (succReadout m (D.eps (m - 1)) η₀ Naux (fun v' => Y v' t) v))
     (fun v t => truncateTorusHk (Nat.succ_le_succ hK)
@@ -316,31 +316,31 @@ def readoutEnergy (law : BirthLaw) (G Gr : GenStage D hr Dm b j₀) (m : ℕ) (�
 
 /-- The lifted field `û` of order `k` with gradient representative `wHat`. -/
 def IsLiftedFieldW (G Gr : GenStage D hr Dm b j₀) (m p Naux N depth sX sZ : ℕ) (η₀ tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)) {k : ℕ}
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root)) : Prop :=
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)) {k : ℕ}
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root)) : Prop :=
   IsLiftedField G Gr m p Naux N depth sX sZ η₀ tp tf Y CcT PZ aRep û ∧
     ∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc tp tf)), truncateTorusHk (Nat.le_succ k) (wHat v t) = û v t
 
 /-- The clauses of the full-lift bound at the order `k`. -/
 def FullLiftClauses (law : BirthLaw) (G Gr : GenStage D hr Dm b j₀) (m p Naux N depth sX sZ k : ℕ)
     (hk : k + N + 2 * p ≤ Naux) (η₀ c₀ cr tp tf Ck Ain : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root)) : Prop :=
-  (∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-      (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root)),
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)) : Prop :=
+  (∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+      (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root)),
     IsLiftedFieldW G Gr m p Naux N depth sX sZ η₀ tp tf Y CcT PZ aRep û wHat) ∧
-  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root)),
+  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (wHat : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root)),
     IsLiftedFieldW G Gr m p Naux N depth sX sZ η₀ tp tf Y CcT PZ aRep û wHat →
     ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = G.marker law →
       strongEnergy (rhoStar D c₀ m) (D.κ m) (fun v => G.mass law v / w v ^ 2) tp tf û wHat ≤
@@ -402,9 +402,9 @@ def pulseMeanFluxEuler {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, Norm
 /-- The glued Eulerian mean flux of the grades `r ∈ rs` and degrees `n ∈ ns` of the incoming family
 `G` at level `m`, from the pulse lifts `CcT`. -/
 def gluedMeanFlux (G : GenStage D hr Dm b j₀) (m : ℕ) (rs ns : Finset ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
-    (v : CompIn G.comps) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
+    (v : CompIn G.comps) : Fin 2 → hr v.val.root :=
   ∑ k ∈ ocObsPulses D.α D.q D.Λ m t t, ∑ r ∈ rs, ∑ n ∈ ns,
     if hk : Odd k then
       ocCutoff D.α D.q D.Λ m k t • pulseMeanFluxEuler (D.cellScaleSq m) (liftLength D m)
@@ -417,9 +417,9 @@ def gluedMeanFlux (G : GenStage D hr Dm b j₀) (m : ℕ) (rs ns : Finset ℕ)
 
 /-- The inherited-source mean flux `𝐄^flux` (grades `1..depth`, degrees `2..N+Dm`). -/
 def meanFluxE (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
-    (v : CompIn G.comps) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
+    (v : CompIn G.comps) : Fin 2 → hr v.val.root :=
   gluedMeanFlux G m (Finset.Icc 1 depth) (Finset.Icc 2 (N + Dm)) CcT a t x v
 
 /-- The gradient of a classical field, as a flux. -/
@@ -434,9 +434,9 @@ def divE {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (F : Vec 2 → F
 
 /-- The physical diagonal flux `𝓕_A g = (K_2 g - J_m∇g) + ∑_{n=3}^{N+1} K_n g`. -/
 def diagFluxPhys (G : GenStage D hr Dm b j₀) (m N : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
-    (v : CompIn G.comps) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
+    (v : CompIn G.comps) : Fin 2 → hr v.val.root :=
   gluedMeanFlux G m {0} (Finset.Icc 2 (N + 1)) CcT a t x v -
     fun j => ∑ l : Fin 2, ocRefFlux D.α D.q D.Λ D.ζ m (D.κ m) t j l •
       gradE (fun y => a t y v) x l
@@ -450,9 +450,9 @@ def commFluxE {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (bv : Vec 2
 /-- The temporal flux `𝒟 = ∑_{l=1}^p (1/l!) ∑_{a<l} 𝒞^a𝒥_H𝒞^{l-1-a} - 𝓕_A P_p` applied to
 the classical field `a` at time `t`, component `v`. -/
 def temporalFlux (G : GenStage D hr Dm b j₀) (m N p : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (v : CompIn G.comps) :
-    Vec 2 → Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (v : CompIn G.comps) :
+    Vec 2 → Fin 2 → hr v.val.root :=
   fun x => (∑ l ∈ Finset.Icc 1 p, ((l.factorial : ℝ)⁻¹) • ∑ a' ∈ Finset.range l,
       (covOperator (covPrimitive D m t))^[a'] (commFluxE (streamVel (D.Φ (m - 1)) t)
         (covPrimitive D m t) ((covOperator (covPrimitive D m t))^[l - 1 - a'] (fun y => a t y v)))
@@ -465,13 +465,13 @@ open scoped Classical in
 the incoming components (the roots `(u, ∅)`) into `v'`, on a classical representative `aZ` of `Z`.
 -/
 def rootFluxDefect (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
-    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v'.1.root) :=
-  ∑ u' : CompIn G'.comps, if hu : u'.1 ∈ G.comps then
+    (G G' : GenStage D hr Dm b j₀) (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v'.val.root) :=
+  ∑ u' : CompIn G'.comps, if hu : u'.val ∈ G.comps then
     ∑ γ : G'.fam.Γ v' u', ∑ d : Finset.Icc 2 Dm,
-      G'.physCoeff v' u' γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        orderedDerivative word (fun y => aZ t y ⟨u'.1, hu⟩ -
-          (G'.kernelOf P seedK freshK v' u' γ).applyClassical φ₀ t (fun y' => aZ t y' ⟨u'.1, hu⟩)
+      G'.physCoeff v' u' γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        orderedDerivative word (fun y => aZ t y ⟨u'.val, hu⟩ -
+          (G'.kernelOf P seedK freshK v' u' γ).applyClassical φ₀ t (fun y' => aZ t y' ⟨u'.val, hu⟩)
             y) x)
     else 0
 
@@ -479,13 +479,13 @@ open scoped Classical in
 /-- The omitted flux `(I - Π)A^SY` into `v` from the retained components, on a classical
 representative `aY` of `Y` (extended by zero). -/
 def omittedFluxClassical (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
-    (G' Gr : GenStage D hr Dm b j₀) (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root)
-    (v : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
-  ∑ u : CompIn G'.comps, if hu : u.1 ∈ Gr.comps then
+    (G' Gr : GenStage D hr Dm b j₀) (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root)
+    (v : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
+  ∑ u : CompIn G'.comps, if hu : u.val ∈ Gr.comps then
     ∑ γ : G'.fam.Γ v u, ∑ d : Finset.Icc 2 Dm,
-      G'.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      G'.physCoeff v u γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word ((G'.kernelOf P seedK freshK v u γ).applyClassical φ₀ t
-          (fun y => aY t y ⟨u.1, hu⟩)) x)
+          (fun y => aY t y ⟨u.val, hu⟩)) x)
     else 0
 end
 
@@ -517,9 +517,9 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- `T g` for a classical field `g` on the incoming components: the glued Eulerian lift. -/
 def liftedRep (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr
-      v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr
+      v.val.root :=
   fun t x => gluedLift (ocObsPulses D.α D.q D.Λ m t t) (fun k => ocCutoff D.α D.q D.Λ m k)
     (D.cellScaleSq m) (liftLength D m) (D.eps m)
     (ocDStar D.q D.Λ m (D.κ m) (D.κ (m - 1)) / liftLength D m) N depth CcT
@@ -527,8 +527,9 @@ def liftedRep (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
     (fun k s' y => D.flowOf (m - 1) (D.slotAnchor m k) y s') g t x
 
 /-- `P_p(t)` on a classical field (original covariance anchor). -/
-def covPRep (D : OCData) (m p : ℕ) {S : Finset Comp} (g : ℝ → Vec 2 → ∀ v : CompIn S, hr v.1.root) :
-    ℝ → Vec 2 → ∀ v : CompIn S, hr v.1.root :=
+def covPRep (D : OCData) (m p : ℕ) {S : Finset Comp}
+    (g : ℝ → Vec 2 → ∀ v : CompIn S, hr v.val.root) :
+    ℝ → Vec 2 → ∀ v : CompIn S, hr v.val.root :=
   fun t y v => covPolyP (covPrimitive D m t) p (fun y' => g t y' v) y
 
 /-- A classical flux as a `PiLp` field. -/
@@ -537,9 +538,9 @@ def toFluxL {E : Type*} (F : Fin 2 → E) : PiLp 2 (fun _ : Fin 2 => E) := WithL
 /-- `Υ` on the incoming components. -/
 def upsilonFlux (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' Gr : GenStage D hr Dm b j₀) (m H J : ℕ) (E η₀ : ℝ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   readoutFlux m E η₀ (fun _ => True)
       (fun v' s y => rootFluxDefect P seedK freshK φ₀ G G' aZ v' s y) v t x +
     readoutFlux m E η₀ (fun c => ¬ IsRetained m H J c)
@@ -547,17 +548,17 @@ def upsilonFlux (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Ve
 
 /-- `G = (𝒟 - 𝐄^flux P_p)Z`. -/
 def gFlux (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   temporalFlux G m N p CcT aZ t v x - meanFluxE G m N depth CcT (covPRep D m p aZ) t x v
 
 /-- `F_mean = (I - P_pQ_p)G - P_pΥ - (J - BI)∇(𝒞^p/p!)Z`, with `Υ` given. -/
 def meanFluxF (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (Υ : ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root))
-    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (Υ : ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root))
+    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : Fin 2 → hr v.val.root :=
   (gFlux G m N p depth CcT aZ v t x -
       covPolyP (covPrimitive D m t) p
         (covPolyQ (covPrimitive D m t) p (fun y => gFlux G m N p depth CcT aZ v t y)) x) -
@@ -572,10 +573,11 @@ inductive KerMode | plain | kernel | defect
 /-- The flux `∑_{u,γ,d} A_{v u γ d}(t,x)∇^{d-1}(K_γ g_u)` of the incoming family on a classical
 field `g`, with `K_γ = I`, `S_γ` or `I - S_γ` according to the mode. -/
 def coeffFluxOn (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
-    (G : GenStage D hr Dm b j₀) (mode : KerMode) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (G : GenStage D hr Dm b j₀) (mode : KerMode) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps,
+      hr v.val.root)
+    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   ∑ u : CompIn G.comps, ∑ γ : G.fam.Γ v u, ∑ d : Finset.Icc 2 Dm,
-    G.physCoeff v u γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    G.physCoeff v u γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       orderedDerivative word (fun y =>
         match mode with
         | .plain => g t y u
@@ -585,16 +587,16 @@ def coeffFluxOn (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Ve
 
 /-- `F_fine = ∑ A_{m,γ}(I - S_γ)(TP_pZ)`. -/
 def fineFluxF (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
-    (G : GenStage D hr Dm b j₀) (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (G : GenStage D hr Dm b j₀) (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   coeffFluxOn P seedK freshK φ₀ G .defect uh v t x
 
 /-- The flux of `MI - 𝐄` beyond `B∇g`, in the form used by the weak identity with diffusivity
 `B = κ_{m-1}`: `(J - BI)∇g + 𝓕_A g + 𝐄^flux g`, where `𝓕_A = (K_2 - J∇) + ∑_{n≥3} K_n`. -/
 def macroFlux (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   (fun j => ∑ l : Fin 2, (ocRefFlux D.α D.q D.Λ D.ζ m (D.κ m) t - D.κ (m - 1) • 1) j l •
       gradE (fun y => g t y v) x l) +
     diagFluxPhys G m N CcT g t x v + meanFluxE G m N depth CcT g t x v
@@ -602,16 +604,17 @@ def macroFlux (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
 /-- `dg` is an a.e.-in-time derivative representative of `g` on the window `W`: for a.e. `t ∈ W`
 and every `x`, `s ↦ g s x` has derivative `dg t x` at `t` (the residual is
 used only under the time integral, so any such representative gives the same identity). -/
-def IsTimeDerivRep {S : Finset Comp} (W : Set ℝ) (g dg : ℝ → Vec 2 → ∀ v : CompIn S, hr v.1.root) :
+def IsTimeDerivRep {S : Finset Comp} (W : Set ℝ) (g dg : ℝ → Vec 2 → ∀ v : CompIn S,
+  hr v.val.root) :
     Prop :=
   ∀ᵐ t ∂(volume.restrict W), ∀ x, HasDerivAt (fun s => g s x) (dg t x) t
 
 /-- `(MI - 𝐄)g = ∂_t g + 𝐛_{m-1}·∇g - div(B∇g + macroFlux g)` on a classical field, with the
 time-derivative representative `dg`. -/
 def macroRes (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g dg : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2) :
-    ∀ v : CompIn G.comps, hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g dg : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2) :
+    ∀ v : CompIn G.comps, hr v.val.root :=
   fun v => dg t x v +
     ∑ j : Fin 2, streamVel (D.Φ (m - 1)) t x j • gradE (fun y => g t y v) x j -
     divE (fun y => D.κ (m - 1) • gradE (fun y' => g t y' v) y +
@@ -622,9 +625,9 @@ def macroRes (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
 representatives `dRep` of `P_pZ` and `dUh` of `TP_pZ` (`IsTimeDerivRep`). -/
 def physRes (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aRep dRep dUh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aRep dRep dUh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : hr v.val.root :=
   let uh := liftedRep G m N depth CcT aRep
   (dUh t x v +
       ∑ j : Fin 2, streamVel (D.Φ m) t x j • gradE (fun y => uh t y v) x j -

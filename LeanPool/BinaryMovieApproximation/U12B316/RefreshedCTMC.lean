@@ -43,7 +43,7 @@ theorem ideal_zero_half (k c hc) (b : Bool) :
     idealPath k c hc {f | f.val 0=b}=(2:ℝ≥0∞)⁻¹ := by
   let E : Set U12B206.Film := {f | f.val 0=b}
   have mE : MeasurableSet E :=
-    measurableSet_eq_fun ((measurable_pi_apply 0).comp measurable_subtype_coe) measurable_const
+    measurableSet_eq_fun ((measurable_pi_apply 0).comp measurable_subtypeVal) measurable_const
   have q (d : Bool) : ((ordinary k c hc d).map (filmOf d)) E=if d=b then 1 else 0 := by
     rw [Measure.map_apply (filmOf_meas d) mE]
     have e : (filmOf d) ⁻¹' E=ᵐ[ordinary k c hc d] {p : OriginSpace | d=b} := by

@@ -49,17 +49,17 @@ variable {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
 
 /-- The vertex `t` lies on an open fermion line: `Ψ_t` is in the `σ`-cycle of an external field. -/
 def OnOpen (C : Contraction nf nA κ) (t : Wick.FermionVertex κ) : Prop :=
-  ∃ i : Fin nf, Equiv.Perm.SameCycle C.1.1 (.inr t) (.inl i)
+  ∃ i : Fin nf, Equiv.Perm.SameCycle C.val.1 (.inr t) (.inl i)
 
 /-- The fermion field `a` lies on an open line. -/
 def FieldOnOpen (C : Contraction nf nA κ) (a : Fin nf ⊕ Wick.FermionVertex κ) : Prop :=
-  ∃ i : Fin nf, Equiv.Perm.SameCycle C.1.1 a (.inl i)
+  ∃ i : Fin nf, Equiv.Perm.SameCycle C.val.1 a (.inl i)
 
 /-- **Simple contractions**: every vertex off the open lines is a gauge vertex, and all such
 vertices lie in one `σ`-cycle (at most one closed loop). -/
 def IsSimple (C : Contraction nf nA κ) : Prop :=
-  (∀ t, ¬ OnOpen C t → κ t.1 = .gauge) ∧
-    ∀ t s, ¬ OnOpen C t → ¬ OnOpen C s → Equiv.Perm.SameCycle C.1.1 (.inr t) (.inr s)
+  (∀ t, ¬ OnOpen C t → κ t.val = .gauge) ∧
+    ∀ t s, ¬ OnOpen C t → ¬ OnOpen C s → Equiv.Perm.SameCycle C.val.1 (.inr t) (.inr s)
 
 /-- The contraction has a closed fermion loop. -/
 def HasLoop (C : Contraction nf nA κ) : Prop :=
@@ -69,7 +69,7 @@ theorem fieldOnOpen_inl (C : Contraction nf nA κ) (i : Fin nf) : FieldOnOpen C 
   ⟨i, Equiv.Perm.SameCycle.refl _ _⟩
 
 theorem fieldOnOpen_apply (C : Contraction nf nA κ) (a : Fin nf ⊕ Wick.FermionVertex κ) :
-    FieldOnOpen C (C.1.1 a) ↔ FieldOnOpen C a := by
+    FieldOnOpen C (C.val.1 a) ↔ FieldOnOpen C a := by
   simp only [FieldOnOpen, Equiv.Perm.sameCycle_apply_left]
 
 variable {F : Type} (Φ : Flavors F)
@@ -77,11 +77,11 @@ variable {F : Type} (Φ : Flavors F)
 /-- A preserved flavouring is constant on `σ`-cycles. -/
 theorem fermionFlavor_eq_of_sameCycle {C : Contraction nf nA κ} {φ : Flavoring Φ κ}
     (hφ : Preserves Φ C φ) {a b : Fin nf ⊕ Wick.FermionVertex κ}
-    (h : Equiv.Perm.SameCycle C.1.1 a b) :
+    (h : Equiv.Perm.SameCycle C.val.1 a b) :
     fermionFlavor Φ φ a = fermionFlavor Φ φ b := by
-  have h1 : ∀ x, fermionFlavor Φ φ (C.1.1 x) = fermionFlavor Φ φ x := hφ
-  have h2 : ∀ x, fermionFlavor Φ φ (C.1.1⁻¹ x) = fermionFlavor Φ φ x := fun x => by
-    rw [← h1 (C.1.1⁻¹ x)]
+  have h1 : ∀ x, fermionFlavor Φ φ (C.val.1 x) = fermionFlavor Φ φ x := hφ
+  have h2 : ∀ x, fermionFlavor Φ φ (C.val.1⁻¹ x) = fermionFlavor Φ φ x := fun x => by
+    rw [← h1 (C.val.1⁻¹ x)]
     simp
   obtain ⟨n, rfl⟩ := h
   induction n using Int.induction_on generalizing a with
@@ -91,7 +91,7 @@ theorem fermionFlavor_eq_of_sameCycle {C : Contraction nf nA κ} {φ : Flavoring
 
 /-- A preserved flavouring has the open-line flavour on the open lines. -/
 theorem flavor_eq_openLine {C : Contraction nf nA κ} {φ : Flavoring Φ κ} (hφ : Preserves Φ C φ)
-    {t : Wick.FermionVertex κ} (ht : OnOpen C t) : φ.1 t = Φ.openLine := by
+    {t : Wick.FermionVertex κ} (ht : OnOpen C t) : φ.val t = Φ.openLine := by
   obtain ⟨i, hi⟩ := ht
   exact fermionFlavor_eq_of_sameCycle Φ hφ hi
 
@@ -109,7 +109,7 @@ noncomputable def loopFlavoring {C : Contraction nf nA κ} (hS : IsSimple C) (f 
 open scoped Classical in
 theorem loopFlavoring_apply {C : Contraction nf nA κ} (hS : IsSimple C) (f : F)
     (t : Wick.FermionVertex κ) :
-    (loopFlavoring Φ hS f).1 t = if OnOpen C t then Φ.openLine else f :=
+    (loopFlavoring Φ hS f).val t = if OnOpen C t then Φ.openLine else f :=
   rfl
 
 open scoped Classical in
@@ -131,7 +131,7 @@ theorem preserves_loopFlavoring {C : Contraction nf nA κ} (hS : IsSimple C) (f 
 /-- With a loop vertex `t₀`, a flavouring is preserved iff it is `loopFlavoring (φ t₀)`. -/
 theorem eq_loopFlavoring {C : Contraction nf nA κ} (hS : IsSimple C) {φ : Flavoring Φ κ}
     (hφ : Preserves Φ C φ) {t₀ : Wick.FermionVertex κ} (h₀ : ¬ OnOpen C t₀) :
-    φ = loopFlavoring Φ hS (φ.1 t₀) := by
+    φ = loopFlavoring Φ hS (φ.val t₀) := by
   refine Subtype.ext (funext fun t => ?_)
   rw [loopFlavoring_apply]
   by_cases ht : OnOpen C t
@@ -153,21 +153,21 @@ theorem loopFlavoring_injective {C : Contraction nf nA κ} (hS : IsSimple C) (hL
     Function.Injective (loopFlavoring Φ hS) := by
   obtain ⟨t₀, h₀⟩ := hL
   intro f g hfg
-  have := congrArg (fun φ : Flavoring Φ κ => φ.1 t₀) hfg
+  have := congrArg (fun φ : Flavoring Φ κ => φ.val t₀) hfg
   simpa only [loopFlavoring_apply, h₀, ↓reduceIte] using this
 
 /-! ### The closed loops and the weight -/
 
 /-- The representative of a closed loop is a vertex field off the open lines. -/
 theorem closedLoop_out {C : Contraction nf nA κ} (q : ClosedLoop C) :
-    ¬ FieldOnOpen C q.1.out := by
+    ¬ FieldOnOpen C q.val.out := by
   rintro ⟨i, hi⟩
-  apply q.2 i
-  rw [← Quotient.out_eq q.1]
+  apply q.property i
+  rw [← Quotient.out_eq q.val]
   exact (Quotient.sound hi).symm
 
 theorem fermionFlavor_closedLoop {C : Contraction nf nA κ} (hS : IsSimple C) (f : F)
-    (q : ClosedLoop C) : fermionFlavor Φ (loopFlavoring Φ hS f) q.1.out = f := by
+    (q : ClosedLoop C) : fermionFlavor Φ (loopFlavoring Φ hS f) q.val.out = f := by
   simp only [fermionFlavor_loopFlavoring, closedLoop_out q, ↓reduceIte]
 
 theorem closedLoop_subsingleton {C : Contraction nf nA κ} (hS : IsSimple C) :
@@ -175,11 +175,11 @@ theorem closedLoop_subsingleton {C : Contraction nf nA κ} (hS : IsSimple C) :
   refine ⟨fun q q' => Subtype.ext ?_⟩
   have h1 := closedLoop_out q
   have h2 := closedLoop_out q'
-  rw [← Quotient.out_eq q.1, ← Quotient.out_eq q'.1]
+  rw [← Quotient.out_eq q.val, ← Quotient.out_eq q'.val]
   refine Quotient.sound ?_
-  rcases hq : q.1.out with i | t
+  rcases hq : q.val.out with i | t
   · exact absurd (hq ▸ fieldOnOpen_inl C i) h1
-  rcases hq' : q'.1.out with i' | t'
+  rcases hq' : q'.val.out with i' | t'
   · exact absurd (hq' ▸ fieldOnOpen_inl C i') h2
   rw [hq] at h1
   rw [hq'] at h2
@@ -189,7 +189,7 @@ theorem closedLoop_isEmpty {C : Contraction nf nA κ} (hL : ¬ HasLoop C) :
     IsEmpty (ClosedLoop C) := by
   refine ⟨fun q => ?_⟩
   have h1 := closedLoop_out q
-  rcases hq : q.1.out with i | t
+  rcases hq : q.val.out with i | t
   · exact absurd (hq ▸ fieldOnOpen_inl C i) h1
   · rw [hq] at h1
     exact hL ⟨t, fun ⟨i, hi⟩ => h1 ⟨i, hi⟩⟩
@@ -223,7 +223,7 @@ theorem loopWeight_loopFlavoring_of_not_hasLoop {C : Contraction nf nA κ} (hS :
 internal fermion lines. -/
 theorem contractionAmplitude₂_congr {F' : Type} (Ψ : Flavors F') (P : Params)
     (C : Contraction nf nA κ) (φ : Flavoring Φ κ) (ψ : Flavoring Ψ κ)
-    (h : ∀ f : FermionLine C, Φ.mass (φ.1 f.1) = Ψ.mass (ψ.1 f.1))
+    (h : ∀ f : FermionLine C, Φ.mass (φ.val f.val) = Ψ.mass (ψ.val f.val))
     (pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (k : QED.WickModel.Line C → Fin 4 → ℝ)
     (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) :
     contractionAmplitude₂ P Φ C φ pIn kIn k αOut βIn μ =
@@ -251,7 +251,7 @@ theorem contractionAmplitude₂_loopFlavoring (P : Params) {C : Contraction nf n
       loopAmp P hS (Φ.mass Φ.openLine) (Φ.mass f) pIn kIn k αOut βIn μ := by
   refine contractionAmplitude₂_congr Φ _ P C _ _ (fun l => ?_) pIn kIn k αOut βIn μ
   rw [loopFlavoring_apply, loopFlavoring_apply]
-  by_cases h : OnOpen C l.1
+  by_cases h : OnOpen C l.val
   · simp [h, biFlavors]
   · simp [h, biFlavors]
 
@@ -271,7 +271,7 @@ theorem regulatedAmplitude₂_of_hasLoop [Fintype F] [DecidableEq F] (P : Params
       Finset.univ.image (loopFlavoring Φ hS) := by
     ext φ
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
-    refine ⟨fun hφ => ⟨φ.1 t₀, (eq_loopFlavoring Φ hS hφ h₀).symm⟩, ?_⟩
+    refine ⟨fun hφ => ⟨φ.val t₀, (eq_loopFlavoring Φ hS hφ h₀).symm⟩, ?_⟩
     rintro ⟨f, rfl⟩
     exact preserves_loopFlavoring Φ hS f
   rw [hfil, Finset.sum_image fun f _ g _ h => loopFlavoring_injective Φ hS ⟨t₀, h₀⟩ h]

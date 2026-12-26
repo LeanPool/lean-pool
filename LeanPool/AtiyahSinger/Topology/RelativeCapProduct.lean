@@ -55,7 +55,7 @@ theorem singularCochainCap_comp_subspace_eq_zero (A : Set X) (p q : ℕ)
   The output is zero before any quotient in the target. -/
   -- Restriction evaluates on the included simplex, and its front face still lies in A.
   let f := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))
   let P := (singularCochainDualFunctor R).map (singularSubspaceChains R A).op
   have heval (k : ℕ) (χ : (singularCochains R X).X k)
       (σ : (TopCat.toSSet.obj (TopCat.of A)).obj (op ⦋k⦌)) :

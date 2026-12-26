@@ -56,7 +56,7 @@ theorem fourth_order_initial_projection {Q : Measure Ω}
     (hInitial : Tendsto (fun g : ℝ ↦ (g ^ 4)⁻¹ • initialContrast g) (𝓝[>] 0) (𝓝 qInitial)) :
     (condExpL2 (μ := Q) ℝ ℝ hm qPath : Lp ℝ 2 Q) = qInitial ∧ ‖qInitial‖ ≤ ‖qPath‖ := by
   have hc : Continuous (fun f : Lp ℝ 2 Q ↦ (condExpL2 (μ := Q) ℝ ℝ hm f : Lp ℝ 2 Q)) :=
-    continuous_subtype_val.comp (condExpL2 (μ := Q) ℝ ℝ hm).continuous
+    continuous_subtypeVal.comp (condExpL2 (μ := Q) ℝ ℝ hm).continuous
   have h := hc.continuousAt.tendsto.comp hPath
   have hEq : (condExpL2 (μ := Q) ℝ ℝ hm qPath : Lp ℝ 2 Q) = qInitial := by
     apply tendsto_nhds_unique (h.congr' ?_) hInitial

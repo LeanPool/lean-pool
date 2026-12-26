@@ -48,7 +48,7 @@ theorem exists_cylinderTransport :
   let H : ContinuousMap.Homotopy r (ContinuousMap.id (ℝ × X)) := {
     toFun p := ((p.1 : ℝ) * p.2.1, p.2.2)
     continuous_toFun :=
-      ((continuous_subtype_val.comp continuous_fst).mul continuous_snd.fst).prodMk
+      ((continuous_subtypeVal.comp continuous_fst).mul continuous_snd.fst).prodMk
         continuous_snd.snd
     map_zero_left := by intro p; simp [r]
     map_one_left := by intro p; simp }

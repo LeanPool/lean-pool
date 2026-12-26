@@ -80,8 +80,9 @@ def euclideanTupleEquiv :
   let P (i : Fin n) : ℝ^n →L[ℝ] ℝ := EuclideanSpace.proj i
   let C : Lp (ℝ^n) p μ →L[ℝ] (Fin n → Lp ℝ p μ) :=
     ContinuousLinearMap.pi fun i ↦ (P i).compLpL p μ
-  refine ContinuousLinearEquiv.equivOfInverse euclideanTuple C ?_ euclideanTuple_coordinates
-  intro f
+  refine ContinuousLinearEquiv.ofContinuousLinearMap euclideanTuple C
+    (ContinuousLinearMap.ext euclideanTuple_coordinates) ?_
+  refine ContinuousLinearMap.ext fun f ↦ ?_
   funext i
   apply Lp.ext
   filter_upwards [(P i).coeFn_compLpL (euclideanTuple f),

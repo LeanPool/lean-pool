@@ -188,15 +188,15 @@ theorem infra_12_2_id_bridge {J₀ : Type u} [LinearOrder J₀] {n : ℕ} {L : S
   let Ψ : TiledOrder J₀ H ≃o d.Pos := OrderIso.sumLexCongr (OrderIso.refl J₀) S
   let V : d.Pos ≃o d.Vertex Finset.univ :=
     IdBridge.isoOf (fun p => (⟨p, fun i _ => Finset.subset_univ _⟩ : d.Vertex _))
-      (fun a b h => h) (fun q => ⟨q.1, rfl⟩)
+      (fun a b h => h) (fun q => ⟨q.val, rfl⟩)
   let φ : d.Vertex Finset.univ ≃o TiledOrder J₀ H := (Ψ.trans V).symm
-  have hφs : ∀ x, ((φ.symm x : d.Vertex Finset.univ)).1 = Ψ x := fun x => rfl
+  have hφs : ∀ x, ((φ.symm x : d.Vertex Finset.univ)).val = Ψ x := fun x => rfl
   have htile0 : ∀ j0 : J₀, d.tileOf (Ψ (toLex (Sum.inl j0))) = none := fun j0 => rfl
   have htile1 : ∀ w : Σₗ j : Fin m, H j ×ₗ ULift.{u} ℚ, d.tileOf (Ψ (toLex (Sum.inr w))) =
       if (ofLex (idx (ofLex w).1)).2 then some (ofLex (idx (ofLex w).1)).1 else none := fun w =>
     IdBridge.tileOf_slotAux d eB eT (ofLex (idx (ofLex w).1)) (ofLex w).2
   let A : Finset (Fin n) → Finset (Fin m) := fun s =>
-    Finset.univ.filter (fun j : Fin m => (ofLex (idx j)).2 = true → (ofLex (idx j)).1.1 ⊆ s)
+    Finset.univ.filter (fun j : Fin m => (ofLex (idx j)).2 = true → (ofLex (idx j)).1.val ⊆ s)
   have hR : ∀ s x, d.Retained s (Ψ x) ↔ x ∈ TiledOrder.part (J₀ := J₀) (H := H) (A s) := by
     intro s x
     unfold TiledOrders.Retained TiledOrder.part
@@ -228,10 +228,10 @@ theorem infra_12_2_id_bridge {J₀ : Type u} [LinearOrder J₀] {n : ℕ} {L : S
     ?_, ?_⟩
   · intro s hs
     refine ⟨A s, Finset.mem_image_of_mem _ (by simpa using hs), fun p => ?_⟩
-    have e : Ψ (φ (d.incl (Finset.subset_univ s) p)) = p.1 := by
+    have e : Ψ (φ (d.incl (Finset.subset_univ s) p)) = p.val := by
       rw [← hφs, OrderIso.symm_apply_apply]
       rfl
-    exact (hR s _).1 (e ▸ p.2)
+    exact (hR s _).1 (e ▸ p.property)
   · intro A' hA'
     obtain ⟨s, hs, rfl⟩ := Finset.mem_image.1 hA'
     refine ⟨s, by simpa using hs, fun x hx => ⟨⟨Ψ x, (hR s x).2 hx⟩, ?_⟩⟩

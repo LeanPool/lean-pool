@@ -86,7 +86,7 @@ theorem fourierCoeff_circleSmoothToFourierL2_of_periodization
     (f : 𝓢(ℝ, ℂ)) (u : smoothSections (n := 1) (r := 1) FourierCircleLine)
     (hperiod : ∀ x : ℝ, u.val (Circle.exp (2 * Real.pi * x)) 0 =
       ∑' k : ℤ, f (x + (k : ℝ))) (n : ℤ) :
-    fourierCoeff (circleSmoothToFourierL2 u) n = (𝓕 f) (n : ℝ) := by
+    AddCircle.fourierCoeff (circleSmoothToFourierL2 u) n = (𝓕 f) (n : ℝ) := by
   classical
   -- Schwartz decay gives one summable coefficient sequence in the original period-2π basis.
   have hcoeffsum : Summable (fun j : ℤ ↦ (𝓕 f) (j : ℝ)) :=
@@ -98,11 +98,11 @@ theorem fourierCoeff_circleSmoothToFourierL2_of_periodization
         AddCircle.homeomorphCircle'.continuous⟩
   let a (j : ℤ) : ℂ := (𝓕 f) (j : ℝ)
   have hseries : Summable (fun j : ℤ ↦ a j •
-      (fourier j : C(AddCircle (2 * Real.pi), ℂ))) := by
+      (AddCircle.fourier j : C(AddCircle (2 * Real.pi), ℂ))) := by
     apply Summable.of_norm
-    simpa only [norm_smul, fourier_norm, mul_one] using hcoeffsum.norm
-  let G : C(AddCircle (2 * Real.pi), ℂ) := ∑' j : ℤ, a j • fourier j
-  have hG (z : AddCircle (2 * Real.pi)) : G z = ∑' j : ℤ, a j * fourier j z :=
+    simpa only [norm_smul, AddCircle.fourier_norm, mul_one] using hcoeffsum.norm
+  let G : C(AddCircle (2 * Real.pi), ℂ) := ∑' j : ℤ, a j • AddCircle.fourier j
+  have hG (z : AddCircle (2 * Real.pi)) : G z = ∑' j : ℤ, a j * AddCircle.fourier j z :=
     (ContinuousMap.evalCLM ℂ z).map_tsum hseries
   have hsame : F = G := by
     apply ContinuousMap.ext
@@ -112,9 +112,9 @@ theorem fourierCoeff_circleSmoothToFourierL2_of_periodization
       have hperiodne : 2 * Real.pi ≠ 0 := by positivity
       have hcover : 2 * Real.pi * (t / (2 * Real.pi)) = t :=
         mul_div_cancel₀ _ hperiodne
-      have hchar (j : ℤ) : fourier j (t : AddCircle (2 * Real.pi)) =
-          fourier j ((t / (2 * Real.pi) : ℝ) : UnitAddCircle) := by
-        rw [fourier_coe_apply, fourier_coe_apply]
+      have hchar (j : ℤ) : AddCircle.fourier j (t : AddCircle (2 * Real.pi)) =
+          AddCircle.fourier j ((t / (2 * Real.pi) : ℝ) : UnitAddCircle) := by
+        rw [AddCircle.fourier_coe_apply, AddCircle.fourier_coe_apply]
         push_cast
         congr 1
         ring
@@ -122,30 +122,30 @@ theorem fourierCoeff_circleSmoothToFourierL2_of_periodization
       rw [← hcover, hperiod, f.tsum_eq_tsum_fourier, hG]
       apply tsum_congr
       intro j
-      change (𝓕 f) (j : ℝ) * fourier j _ = a j * fourier j _
+      change (𝓕 f) (j : ℝ) * AddCircle.fourier j _ = a j * AddCircle.fourier j _
       rw [hcover, hchar]
   -- The original Fourier basis functionals compute coefficients of the same uniform sum.
+  let coefficients := (AddCircle.fourierBasis (T := 2 * Real.pi)).repr.toContinuousLinearEquiv
   let L : C(AddCircle (2 * Real.pi), ℂ) →L[ℂ] ℂ :=
     (lp.evalCLM ℂ (fun _ : ℤ ↦ ℂ) 2 n).comp
-      ((fourierBasis (T := 2 * Real.pi)).repr.toContinuousLinearEquiv.toContinuousLinearMap.comp
-        (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ))
-  have hL (H : C(AddCircle (2 * Real.pi), ℂ)) : L H = fourierCoeff H n := by
-    change (fourierBasis (T := 2 * Real.pi)).repr
+      (coefficients.toContinuousLinearMap.comp (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ))
+  have hL (H : C(AddCircle (2 * Real.pi), ℂ)) : L H = AddCircle.fourierCoeff H n := by
+    change (AddCircle.fourierBasis (T := 2 * Real.pi)).repr
       (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ H) n = _
-    rw [fourierBasis_repr, fourierCoeff_toLp]
-  have hLc (j : ℤ) : L (a j • fourier j) = if j = n then a j else 0 := by
+    rw [AddCircle.fourierBasis_repr, AddCircle.fourierCoeff_toLp]
+  have hLc (j : ℤ) : L (a j • AddCircle.fourier j) = if j = n then a j else 0 := by
     rw [hL]
-    change fourierCoeff (a j • (fourier j : AddCircle (2 * Real.pi) → ℂ)) n = _
-    rw [fourierCoeff.const_smul, fourierCoeff_fourier]
+    change AddCircle.fourierCoeff (a j • (AddCircle.fourier j : AddCircle (2 * Real.pi) → ℂ)) n = _
+    rw [AddCircle.fourierCoeff_const_smul, AddCircle.fourierCoeff_fourier]
     simp only [Pi.single_apply]
     by_cases h : j = n
     · simp [h]
     · simp [h, Ne.symm h]
-  have hresult : fourierCoeff G n = a n := by
-    rw [← hL, show G = ∑' j : ℤ, a j • fourier j from rfl, L.map_tsum hseries]
+  have hresult : AddCircle.fourierCoeff G n = a n := by
+    rw [← hL, show G = ∑' j : ℤ, a j • AddCircle.fourier j from rfl, L.map_tsum hseries]
     simp only [hLc, tsum_ite_eq]
-  change fourierCoeff (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ F) n = _
-  rw [fourierCoeff_toLp, hsame, hresult]
+  change AddCircle.fourierCoeff (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ F) n = _
+  rw [AddCircle.fourierCoeff_toLp, hsame, hresult]
 
 /-- A specified smooth output of the original Hilbert projection has the positive Fourier series. -/
 theorem circleFourierProjection_eq_tsum_of_periodization
@@ -162,29 +162,29 @@ theorem circleFourierProjection_eq_tsum_of_periodization
     ⟨fun z ↦ v.val (AddCircle.homeomorphCircle' z) 0,
       (contMDiff_fourierCircleSectionCoordinate v).continuous.comp
         AddCircle.homeomorphCircle'.continuous⟩
-  have hvcoeff (n : ℤ) : fourierCoeff V n =
+  have hvcoeff (n : ℤ) : AddCircle.fourierCoeff V n =
       if 0 ≤ n then (𝓕 f) (n : ℝ) else 0 := by
-    have hvc : fourierCoeff (circleSmoothToFourierL2 v) n = fourierCoeff V n :=
-      fourierCoeff_toLp V n
+    have hvc : AddCircle.fourierCoeff (circleSmoothToFourierL2 v) n = AddCircle.fourierCoeff V n :=
+      AddCircle.fourierCoeff_toLp V n
     rw [← hvc, hprojection, circleNonnegativeFourierProjection_fourierCoeff,
       fourierCoeff_circleSmoothToFourierL2_of_periodization f u hperiod n]
   -- Schwartz decay makes the projected Fourier series absolutely summable.
   have hcoeffsum : Summable (fun n : ℤ ↦ (𝓕 f) (n : ℝ)) :=
     summable_of_isBigO (Real.summable_abs_int_rpow one_lt_two)
       (((𝓕 f).isBigO_cocompact_rpow (-2)).comp_tendsto Int.tendsto_coe_cofinite)
-  have hvsum : Summable (fourierCoeff V) := by
+  have hvsum : Summable (AddCircle.fourierCoeff V) := by
     apply Summable.of_norm_bounded hcoeffsum.norm
     intro n
     rw [hvcoeff]
     split_ifs
     · exact le_rfl
     · simpa only [norm_zero] using norm_nonneg ((𝓕 f) (n : ℝ))
-  let term (n : ℤ) : ℂ := fourierCoeff V n *
-    fourier n ((2 * Real.pi * x : ℝ) : AddCircle (2 * Real.pi))
+  let term (n : ℤ) : ℂ := AddCircle.fourierCoeff V n *
+    AddCircle.fourier n ((2 * Real.pi * x : ℝ) : AddCircle (2 * Real.pi))
   have hterms : Summable term := by
     apply Summable.of_norm_bounded hvsum.norm
     intro n
-    simp only [term, norm_mul, fourier_apply, Circle.norm_coe, mul_one, le_refl]
+    simp only [term, norm_mul, AddCircle.fourier_apply, Circle.norm_coe, mul_one, le_refl]
   -- Reconstruction is pointwise, and the negative modes vanish in the same series.
   have hneg (n : ℕ) : term (-((n : ℤ) + 1)) = 0 := by
     dsimp only [term]
@@ -193,15 +193,15 @@ theorem circleFourierProjection_eq_tsum_of_periodization
     rw [tsum_of_nat_of_neg_add_one (hterms.comp_injective Nat.cast_injective)
       (by simpa only [hneg] using (summable_zero : Summable (fun _ : ℕ ↦ (0 : ℂ))))]
     simp only [hneg, tsum_zero, add_zero]
-  have hseries := (has_pointwise_sum_fourier_series_of_summable hvsum
+  have hseries := (AddCircle.hasSum_fourier_series_apply_of_summable hvsum
     ((2 * Real.pi * x : ℝ) : AddCircle (2 * Real.pi))).tsum_eq.symm
   change v.val (Circle.exp (2 * Real.pi * x)) 0 = ∑' n : ℤ, term n at hseries
   rw [hsplit] at hseries
   -- Convert the original angular basis to the character of the positive period-one cover.
   refine hseries.trans (tsum_congr fun n ↦ ?_)
-  have hchar : fourier (n : ℤ) ((2 * Real.pi * x : ℝ) : AddCircle (2 * Real.pi)) =
+  have hchar : AddCircle.fourier (n : ℤ) ((2 * Real.pi * x : ℝ) : AddCircle (2 * Real.pi)) =
       (Real.fourierChar (x * (n : ℝ)) : ℂ) := by
-    rw [fourier_coe_apply, Real.fourierChar_apply]
+    rw [AddCircle.fourier_coe_apply, Real.fourierChar_apply]
     push_cast
     congr 1
     field_simp

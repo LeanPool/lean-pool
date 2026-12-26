@@ -138,17 +138,17 @@ private lemma tsum_transitionKernel_eq {x Y m : ℕ} (hm : x ≤ m) :
   · have hmpos : 0 < m := Nat.pos_of_ne_zero hm0
     let e : ℕ ≃ {n : ℕ // m ∣ n} :=
       { toFun := fun q => ⟨m * q, dvd_mul_right m q⟩
-        invFun := fun n => n.1 / m
+        invFun := fun n => n.val / m
         left_inv := by
           intro q
           simpa [Nat.mul_comm] using Nat.mul_div_left q hmpos
         right_inv := by
           intro n
           apply Subtype.ext
-          simpa [Nat.mul_comm] using Nat.div_mul_cancel n.2 }
+          simpa [Nat.mul_comm] using Nat.div_mul_cancel n.property }
     calc
       (∑' n : ℕ, transitionKernel x Y m n)
-        = ∑' n : {n : ℕ // m ∣ n}, ENNReal.ofReal (transitionWeight Y m (n.1 / m)) := by
+        = ∑' n : {n : ℕ // m ∣ n}, ENNReal.ofReal (transitionWeight Y m (n.val / m)) := by
             rw [show (fun n => transitionKernel x Y m n) =
               Set.indicator {n : ℕ | m ∣ n}
                 (fun n => ENNReal.ofReal (transitionWeight Y m (n / m))) by
@@ -156,9 +156,9 @@ private lemma tsum_transitionKernel_eq {x Y m : ℕ} (hm : x ≤ m) :
                   exact transitionKernel_eq_indicator (x := x) (Y := Y) (m := m) hm]
             exact (tsum_subtype {n : ℕ | m ∣ n}
               (fun n => ENNReal.ofReal (transitionWeight Y m (n / m)))).symm
-      _ = ∑' q : ℕ, ENNReal.ofReal (transitionWeight Y m ((e q).1 / m)) := by
+      _ = ∑' q : ℕ, ENNReal.ofReal (transitionWeight Y m ((e q).val / m)) := by
             simpa [e] using (Equiv.tsum_eq e
-              (fun n : {n : ℕ // m ∣ n} => ENNReal.ofReal (transitionWeight Y m (n.1 / m)))).symm
+              (fun n : {n : ℕ // m ∣ n} => ENNReal.ofReal (transitionWeight Y m (n.val / m)))).symm
       _ = ∑' q : ℕ, ENNReal.ofReal (transitionWeight Y m q) := by
             grind only [= Equiv.coe_fn_mk]
 

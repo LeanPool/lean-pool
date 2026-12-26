@@ -101,7 +101,7 @@ theorem TopologicalSpinStructure.exists_local_frame {hm : 0 < m}
   let sectionMap : C(e.baseSet, P) :=
     ⟨fun x ↦ e.toOpenPartialHomeomorph.symm (x.val, 1),
       e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-        (continuous_subtype_val.prodMk continuous_const)
+        (continuous_subtypeVal.prodMk continuous_const)
         (fun x ↦ e.mem_target.mpr x.property)⟩
   -- Compose the same principal section with the specified positive-frame lift.
   refine ⟨e.baseSet, e.open_baseSet, hb, S.frameMap.comp sectionMap, ?_⟩

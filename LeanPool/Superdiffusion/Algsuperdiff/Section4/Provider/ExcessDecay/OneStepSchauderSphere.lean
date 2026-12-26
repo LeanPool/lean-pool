@@ -123,7 +123,7 @@ theorem continuousAt_sphereAverage {u : EuclideanSpace ℝ (Fin d) → ℝ}
       exact hc.aestronglyMeasurable
     · filter_upwards [Metric.ball_mem_nhds r₀ one_pos] with r hr
       refine Filter.Eventually.of_forall fun ω => ?_
-      have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.2
+      have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.property
       have hrle : |r| ≤ |r₀| + 1 := by
         have hlt : |r - r₀| < 1 := by
           have := Metric.mem_ball.mp hr; rwa [Real.dist_eq] at this
@@ -196,7 +196,7 @@ theorem hasDerivAt_sphereAverage {u : EuclideanSpace ℝ (Fin d) → ℝ}
   have hmem : ∀ r ∈ ball r₀ 1, ∀ ω : sphere (0 : EuclideanSpace ℝ (Fin d)) 1,
       x + r • (ω : EuclideanSpace ℝ (Fin d)) ∈ closedBall x (|r₀| + 1) := by
     intro r hr ω
-    have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.2
+    have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.property
     have hrle : |r| ≤ |r₀| + 1 := by
       have hlt : |r - r₀| < 1 := by
         have := Metric.mem_ball.mp hr; rwa [Real.dist_eq] at this
@@ -225,7 +225,7 @@ theorem hasDerivAt_sphereAverage {u : EuclideanSpace ℝ (Fin d) → ℝ}
     exact hc.aestronglyMeasurable
   have h_bound : ∀ᵐ ω ∂μ, ∀ r ∈ ball r₀ 1, ‖F' r ω‖ ≤ M := by
     refine Filter.Eventually.of_forall fun ω r hr => ?_
-    have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.2
+    have hω : ‖(ω : EuclideanSpace ℝ (Fin d))‖ = 1 := mem_sphere_zero_iff_norm.mp ω.property
     calc ‖F' r ω‖
         ≤ ‖fderiv ℝ u (x + r • (ω : EuclideanSpace ℝ (Fin d)))‖
             * ‖(ω : EuclideanSpace ℝ (Fin d))‖ := ContinuousLinearMap.le_opNorm _ _

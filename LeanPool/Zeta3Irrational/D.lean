@@ -77,7 +77,7 @@ private lemma Nat_lcm_pow_n (n a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
   rw [Nat.factorization_pow, Nat.factorization_lcm ha hb,
     Nat.factorization_lcm (pow_ne_zero n ha) (pow_ne_zero n hb), Nat.factorization_pow,
     Nat.factorization_pow]
-  simp only [Finsupp.smul_apply, Finsupp.sup_apply, nsmul_eq_mul, Nat.mul_max_mul_left]
+  simp only [smul_apply, Finsupp.sup_apply, nsmul_eq_mul, Nat.mul_max_mul_left]
 
 theorem Nat_lcm_pow_two (a b : ℕ) : (Nat.lcm a b) ^ 2 = Nat.lcm (a ^ 2) (b ^ 2) := by
   by_cases ha : a = 0
@@ -135,7 +135,7 @@ theorem d_factorization (s : Finset ℕ) (hs : s.Nonempty) (p : ℕ) (hs₁ : 0 
       else
       simp only [Finset.not_nonempty_iff_eq_empty] at hs
       subst hs
-      simp only [d_empty, Nat.factorization_one, Finsupp.coe_zero, Pi.zero_apply, zero_le,
+      simp only [d_empty, Nat.factorization_one, FunLike.coe_zero, Pi.zero_apply, zero_le,
         max_eq_left, insert_empty_eq, Finset.image_singleton, Finset.max'_singleton]
     · aesop
     · apply d_ne_zero
@@ -214,7 +214,7 @@ theorem d_factorization_eq_div_log' (n p : ℕ) (hp : Nat.Prime p) :
               exact Finset.le_max' _ _ hy1
             simp only [Finset.mem_image, Finset.mem_Icc, not_exists, not_and, and_imp] at h2
             norm_cast at h
-            specialize h2 (p ^ (y + 1)) (by exact one_le_pow_of_one_le' (Nat.Prime.one_le hp) _) h
+            specialize h2 (p ^ (y + 1)) (by exact one_le_pow_of_one_le (Nat.Prime.one_le hp) _) h
             aesop
           · norm_cast
             exact Nat.Prime.one_lt hp
@@ -230,7 +230,7 @@ theorem d_factorization_eq_div_log (n p : ℕ) (hp : Nat.Prime p) :
     ⌊Real.log n / Real.log p⌋₊ := by
   cases n
   · simp only [zero_lt_one, Finset.Icc_eq_empty_of_lt, d_empty, Nat.factorization_one,
-    Finsupp.coe_zero, Pi.zero_apply, CharP.cast_eq_zero, Real.log_zero, zero_div, Nat.floor_zero]
+    FunLike.coe_zero, Pi.zero_apply, CharP.cast_eq_zero, Real.log_zero, zero_div, Nat.floor_zero]
   · rw [d_factorization_eq_div_log' (hp := hp)]
     simp
 

@@ -91,7 +91,7 @@ theorem continuous_extend (hU : IsOpen U) {g : U → U} (hg : Continuous g)
       rw [continuousOn_iff_continuous_domRestrict]
       change Continuous (fun x : U ↦ extend g x)
       simp_rw [extend_apply_mem]
-      exact continuous_subtype_val.comp hg
+      exact continuous_subtypeVal.comp hg
     exact (hc x hx).continuousAt (hU.mem_nhds hx)
   · obtain ⟨W, hW, hfixed⟩ := hfix x hx
     apply continuousAt_id.congr_of_eventuallyEq
@@ -106,7 +106,7 @@ theorem isOpenMap_extend (hU : IsOpen U) {g : U → U} (hg : IsOpenMap g)
   rintro _ ⟨x, hxV, rfl⟩
   by_cases hxU : x ∈ U
   · let W : Set U := Subtype.val ⁻¹' V
-    have hW : IsOpen W := hV.preimage continuous_subtype_val
+    have hW : IsOpen W := hV.preimage continuous_subtypeVal
     refine ⟨Subtype.val '' (g '' W), ?_, hU.isOpenMap_subtype_val _ (hg _ hW), ?_⟩
     · rintro _ ⟨_, ⟨p, hp, rfl⟩, rfl⟩
       exact ⟨p.val, hp, extend_apply_mem g p⟩

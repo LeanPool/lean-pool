@@ -84,7 +84,7 @@ theorem not_inClassB_of_inClassA (ω : ValueModel) {n T : ℕ} (h : V.InClassA n
 value-`1` PCC strategy: the players always answer `a₀`. No synchronicity is asked of the
 decider: `HasPerfectPCC` lives on the doubled game, where the diagonal carries no weight. -/
 theorem hasPerfectPCC_of_accepts_diagonal {n T : ℕ} (a₀ : Answers T)
-    (hacc : ∀ x y : V.Questions n, V.decider.Accepts n (CL.toBits x) (CL.toBits y) a₀.1 a₀.1) :
+    (hacc : ∀ x y : V.Questions n, V.decider.Accepts n (CL.toBits x) (CL.toBits y) a₀.val a₀.val) :
     V.HasPerfectPCC n T := by
   classical
   refine ⟨SyncStrategy.const (V.doubledGame n T) a₀, SyncStrategy.isPCC_const _ _, ?_⟩
@@ -119,7 +119,7 @@ theorem inClassB_of_rejects_all (ω : ValueModel) {n T : ℕ} (hb : V.IsBounded 
 everywhere is in the class `A`. -/
 theorem inClassA_of_accepts_diagonal {n T : ℕ} (hb : V.IsBounded n) (hrej : V.RejectsLong n T)
     (a₀ : Answers T)
-    (hacc : ∀ x y : V.Questions n, V.decider.Accepts n (CL.toBits x) (CL.toBits y) a₀.1 a₀.1) :
+    (hacc : ∀ x y : V.Questions n, V.decider.Accepts n (CL.toBits x) (CL.toBits y) a₀.val a₀.val) :
     V.InClassA n T :=
   ⟨hb, hrej, V.hasPerfectPCC_of_accepts_diagonal a₀ hacc⟩
 

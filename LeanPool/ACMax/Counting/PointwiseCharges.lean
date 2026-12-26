@@ -5,8 +5,8 @@ Authors: Zeru Zhu, Jinzheng Li, Yuanjie Ren, OpenAI
 -/
 module
 
+public meta import Aesop.Frontend
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Finset.Attr
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Tactic.Linarith.Frontend

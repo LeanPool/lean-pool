@@ -32,7 +32,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 /-- Restrict a continuous map to the inverse image of an open-subspace carrier. -/
 def preimageSubspaceMap (U : Set Y) (f : C(X, Y)) : C(f ⁻¹' U, U) :=
   ⟨fun x ↦ ⟨f x, x.property⟩,
-    (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 /-- Restriction over a subspace preserves properness. -/
 theorem isProperMap_preimageSubspaceMap (U : Set Y) (f : C(X, Y)) (hf : IsProperMap f) :

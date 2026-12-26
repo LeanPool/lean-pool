@@ -546,12 +546,12 @@ namespace AVRegularity.CycleComparison.Coarse
 /-- The factorial-norm constant of the diagonal flux adjoint. -/
 def fbDiagConst (ρ : ℝ) (D Kc : ℕ) (BA : ℕ → ℕ → ℝ) : ℝ :=
   ∑ d : Finset.Icc 2 D,
-    fbWordConst ρ Kc (d.1 - 1) * fbMulConst ρ (tensorBound (d.1 - 1) (BA d.1)) Kc
+    fbWordConst ρ Kc (d.val - 1) * fbMulConst ρ (tensorBound (d.val - 1) (BA d.val)) Kc
 
 /-- The factorial-norm constant of the edge flux block. -/
 def fbEdgeConst (ρ : ℝ) (D H Kc : ℕ) (BE : ℕ → ℕ → ℕ → ℝ) : ℝ :=
   ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-    fbWordConst ρ Kc (d.1 - 1) * fbMulConst ρ (BE r d.1) Kc
+    fbWordConst ρ Kc (d.val - 1) * fbMulConst ρ (BE r d.val) Kc
 
 /-- The factorial-norm constant of the commutator flux adjoint. -/
 def fbCommConst (ρ M : ℝ) (Kc : ℕ) (Bb : ℕ → ℝ) : ℝ :=
@@ -566,14 +566,14 @@ def fbEdgePairConst (ρ : ℝ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) (Kc p : ℕ) (e
   edgeFluxPairConst (fbCovConst ρ Hc Kc) p ec
 
 theorem fbDiagConst_nonneg {ρ : ℝ} (hρ : 0 < ρ) {D Kc : ℕ} {BA : ℕ → ℕ → ℝ}
-    (hB : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BA d.1 l) : 0 ≤ fbDiagConst ρ D Kc BA :=
+    (hB : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BA d.val l) : 0 ≤ fbDiagConst ρ D Kc BA :=
   Finset.sum_nonneg fun d _ => mul_nonneg (fbWordConst_nonneg hρ _ _)
     (fbMulConst_nonneg hρ.le fun l hl => by
       have := hB d l hl
       unfold tensorBound; positivity)
 
 theorem fbEdgeConst_nonneg {ρ : ℝ} (hρ : 0 < ρ) {D H Kc : ℕ} {BE : ℕ → ℕ → ℕ → ℝ}
-    (hB : ∀ r, ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BE r d.1 l) : 0 ≤ fbEdgeConst ρ D H Kc BE :=
+    (hB : ∀ r, ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, 0 ≤ BE r d.val l) : 0 ≤ fbEdgeConst ρ D H Kc BE :=
   Finset.sum_nonneg fun r _ => Finset.sum_nonneg fun d _ => mul_nonneg (fbWordConst_nonneg hρ _ _)
     (fbMulConst_nonneg hρ.le (hB r d))
 
@@ -596,12 +596,12 @@ omit [BorelSpace E] [MeasurableSpace E] in
 /-- The diagonal flux adjoint. -/
 theorem diagFlux (hρ : 0 < ρ) (D : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (R Kc Q : ℕ) (hQR : R + D ≤ Q) (hQK : Kc ≤ Q)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     (TorusAdj.diagFlux (E := E) D AD s R Kc Q hQR hQK hA hp BA hBA).FBound ρ
       (fbDiagConst ρ D Kc BA) := by
   unfold TorusAdj.diagFlux
@@ -619,12 +619,12 @@ theorem edgeFluxBlock (hρ : 0 < ρ) {X Y : Type*} [NormedAddCommGroup X] [Inner
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
     [CompleteSpace Y] [FiniteDimensional ℝ Y] (D H : ℕ)
     (C : ℕ → ∀ d : Finset.Icc 2 D, Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => Y)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => X)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => Y)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => X)))
     (R Kc Q : ℕ) (hQR : R + D ≤ Q) (hQK : Kc ≤ Q)
     (hC : ∀ r d, ContDiff ℝ (Q : ℕ) (C r d)) (hp : ∀ r d, AVenhance.IsZ2Periodic (C r d))
     (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (C r d) l x‖ ≤ BE r d.1 l) :
+      ‖coefficientDerivativeArray (C r d) l x‖ ≤ BE r d.val l) :
     (TorusAdj.edgeFluxBlock D H C R Kc Q hQR hQK hC hp BE hBE).FBound ρ
       (fbEdgeConst ρ D H Kc BE) := by
   unfold TorusAdj.edgeFluxBlock
@@ -675,11 +675,11 @@ namespace AVRegularity.CycleComparison.Coarse
 
 /-- The constant of the divergence-form diagonal flux. -/
 def diagDivConst (D Kc : ℕ) (BA : ℕ → ℕ → ℝ) : ℝ :=
-  ∑ d : Finset.Icc 2 D, wordDivConst (d.1 - 1) Kc * tensorConst (d.1 - 1) Kc (BA d.1)
+  ∑ d : Finset.Icc 2 D, wordDivConst (d.val - 1) Kc * tensorConst (d.val - 1) Kc (BA d.val)
 
 /-- The constant of the divergence-form edge flux. -/
 def edgeDivConst (D H Kc : ℕ) (BE : ℕ → ℕ → ℕ → ℝ) : ℝ :=
-  ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordDivConst (d.1 - 1) Kc * mulConst (BE r d.1) Kc
+  ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordDivConst (d.val - 1) Kc * mulConst (BE r d.val) Kc
 
 /-- The constant of the inner flux `Sⱼ` of the coarse flux operator. -/
 def coarseFluxDivConst (M cc dgd : ℝ) (p : ℕ) : ℝ :=
@@ -745,48 +745,48 @@ def TorusAdj.commStep (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound
 /-- The divergence-form diagonal flux: `φ ↦ ∑_d W_{d-1,j}(A_d ⊗ id φ)`, of order `D - 2`. -/
 def TorusAdj.diagFluxDiv (D : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (j : Fin 2) (R Kc Q : ℕ) (hQR : R + D ≤ Q) (hQK : Kc ≤ Q)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     TorusAdj (fun (φ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) (x : Vec 2) =>
-      ∑ d : Finset.Icc 2 D, wordDivTerm (d.1 - 1) j
+      ∑ d : Finset.Icc 2 D, wordDivTerm (d.val - 1) j
         (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (φ y)) x) (D - 2) R Kc
       (diagDivConst D Kc BA) :=
   (TorusAdj.sum (Finset.univ : Finset (Finset.Icc 2 D)) (fun d =>
-    ((TorusAdj.wordDiv (E := E) (d.1 - 1) j R Kc).comp
-      (TorusAdj.tensorFlux (E := E) (AD d s) (R + (d.1 - 1)) Kc
-        ((hA d).of_le (by have := Finset.mem_Icc.mp d.2; exact_mod_cast (by omega)))
-        ((hA d).of_le (by exact_mod_cast hQK)) (hp d) (BA d.1) (hBA d)) le_rfl
+    ((TorusAdj.wordDiv (E := E) (d.val - 1) j R Kc).comp
+      (TorusAdj.tensorFlux (E := E) (AD d s) (R + (d.val - 1)) Kc
+        ((hA d).of_le (by have := Finset.mem_Icc.mp d.property; exact_mod_cast (by omega)))
+        ((hA d).of_le (by exact_mod_cast hQK)) (hp d) (BA d.val) (hBA d)) le_rfl
       (by omega)).liftOrder
-      (by have := Finset.mem_Icc.mp d.2; omega : d.1 - 1 - 1 + 0 ≤ D - 2))).ofOp
+      (by have := Finset.mem_Icc.mp d.property; omega : d.val - 1 - 1 + 0 ≤ D - 2))).ofOp
     (by funext φ x; rfl)
 
 /-- The operator `Sⱼ` of the divergence form of the coarse flux, before composing with `Q_p`. -/
 def coarseFluxDivOp (D : ℕ) (b : ℝ → Vec 2 → Vec 2)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (Hc : Matrix (Fin 2) (Fin 2) ℝ) (p : ℕ) (s : ℝ) (j : Fin 2)
     (φ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) : Vec 2 → E :=
   fun x => (∑ l ∈ Finset.Icc 1 p, ((l.factorial : ℝ)⁻¹) • ∑ a ∈ Finset.range l,
       commStepOp b s Hc j (l - 1 - a) a φ x) -
-    AVRegularity.covPolyP Hc p (fun x => ∑ d : Finset.Icc 2 D, wordDivTerm (d.1 - 1) j
+    AVRegularity.covPolyP Hc p (fun x => ∑ d : Finset.Icc 2 D, wordDivTerm (d.val - 1) j
       (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (φ y)) x) x
 
 /-- The inner flux `Sⱼ` of the coarse flux operator, before composing with `Q_p`. -/
 def TorusAdj.fluxDiv (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M)
     (b : ℝ → Vec 2 → Vec 2) (D p : ℕ) (hD : 1 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (j : Fin 2) (R Kc Q : ℕ) (hQR : R + 2 * p + D + 2 ≤ Q) (hQK : Kc + 1 ≤ Q)
     (hb : ContDiff ℝ (Q : ℕ) (b s)) (hbp : AVenhance.IsZ2Periodic (b s)) (Bb : ℕ → ℝ)
     (hBb : ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hAp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     TorusAdj (coarseFluxDivOp (E := E) D b AD Hc p s j) (2 * p + D - 1) R Kc
       (fluxConstA M (mulConst (commBound M Bb) Kc) p +
         covPolyConst M p * diagDivConst D Kc BA) :=
@@ -809,14 +809,14 @@ def TorusAdj.fluxDiv (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound 
 def TorusAdj.coarseFluxDiv (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M)
     (b : ℝ → Vec 2 → Vec 2) (D p : ℕ) (hD : 1 ≤ D)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (j : Fin 2) (R Kc Q : ℕ) (hQR : R + 2 * p + D + 2 ≤ Q) (hQK : Kc + 1 ≤ Q)
     (hb : ContDiff ℝ (Q : ℕ) (b s)) (hbp : AVenhance.IsZ2Periodic (b s)) (Bb : ℕ → ℝ)
     (hBb : ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hAp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     TorusAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E) =>
       fun x => -(coarseFluxDivOp (E := E) D b AD Hc p s j (AVRegularity.covPolyQ Hc p ψ) x))
       (4 * p + D - 1) R Kc
@@ -834,24 +834,24 @@ def TorusAdj.edgeFluxBlockDiv {X Y : Type*} [NormedAddCommGroup X] [InnerProduct
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
     [CompleteSpace Y] [FiniteDimensional ℝ Y] (D H : ℕ)
     (C : ℕ → ∀ d : Finset.Icc 2 D, Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => Y)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => X)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => Y)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => X)))
     (j : Fin 2) (R Kc Q : ℕ) (hQR : R + D ≤ Q) (hQK : Kc ≤ Q)
     (hC : ∀ r d, ContDiff ℝ (Q : ℕ) (C r d)) (hp : ∀ r d, AVenhance.IsZ2Periodic (C r d))
     (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (C r d) l x‖ ≤ BE r d.1 l) :
+      ‖coefficientDerivativeArray (C r d) l x‖ ≤ BE r d.val l) :
     TorusAdj (fun (ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => X)) (x : Vec 2) =>
-      ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordDivTerm (d.1 - 1) j
+      ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordDivTerm (d.val - 1) j
         (fun y => ContinuousLinearMap.adjoint (C r d y) (ψ y)) x) (D - 2) R Kc
       (edgeDivConst D H Kc BE) :=
   TorusAdj.sumMem (Finset.Icc 1 H) fun r _ =>
     (TorusAdj.sum (Finset.univ : Finset (Finset.Icc 2 D)) (fun d =>
-      ((TorusAdj.wordDiv (E := Y) (d.1 - 1) j R Kc).comp
-        (TorusAdj.adjointCoeffOp (C r d) (R + (d.1 - 1)) Kc
-          ((hC r d).of_le (by have := Finset.mem_Icc.mp d.2; exact_mod_cast (by omega)))
-          ((hC r d).of_le (by exact_mod_cast hQK)) (hp r d) (BE r d.1) (hBE r d))
+      ((TorusAdj.wordDiv (E := Y) (d.val - 1) j R Kc).comp
+        (TorusAdj.adjointCoeffOp (C r d) (R + (d.val - 1)) Kc
+          ((hC r d).of_le (by have := Finset.mem_Icc.mp d.property; exact_mod_cast (by omega)))
+          ((hC r d).of_le (by exact_mod_cast hQK)) (hp r d) (BE r d.val) (hBE r d))
         le_rfl (by omega)).liftOrder
-        (by have := Finset.mem_Icc.mp d.2; omega : d.1 - 1 - 1 + 0 ≤ D - 2)))
+        (by have := Finset.mem_Icc.mp d.property; omega : d.val - 1 - 1 + 0 ≤ D - 2)))
 
 /-- The inner flux `Sⱼ` of the `(v,u)` block of the edge flux operator
 `ψ ↦ P_p (F_E^* Q_p ψ)_u`: order `4p + D - 1`. -/
@@ -860,16 +860,16 @@ def TorusAdj.edgeFluxPairDiv {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCo
     [∀ i, CompleteSpace (h i)]
     (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M) (D H p : ℕ) (hD : 1 ≤ D)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (v u : ι) (s : ℝ) (j : Fin 2) (R Kc Q : ℕ) (hQR : R + 2 * p + D ≤ Q) (hQK : Kc ≤ Q)
     (hC : ∀ r d, ContDiff ℝ (Q : ℕ) (CE r v u d s))
     (hp : ∀ r d, AVenhance.IsZ2Periodic (CE r v u d s)) (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.1 l) :
+      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.val l) :
     TorusAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v) =>
       AVRegularity.covPolyP Hc p (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-        wordDivTerm (d.1 - 1) j
+        wordDivTerm (d.val - 1) j
           (fun y => ContinuousLinearMap.adjoint (CE r v u d s y)
             (AVRegularity.covPolyQ Hc p ψ y)) x)) (4 * p + D - 1) R Kc
       (edgeFluxPairConst M p (edgeDivConst D H Kc BE)) :=
@@ -956,12 +956,12 @@ omit [BorelSpace E] [MeasurableSpace E] in
 theorem coarseDiagPart (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M)
   (D p : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (R Kc Q : ℕ) (hQR : R + 2 * p + D + 2 ≤ Q) (hQK : Kc + 1 ≤ Q)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hAp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     ((TorusAdj.covPolyP (E := E) Hc hM p R Kc).comp
       (TorusAdj.diagFlux (E := E) D AD s (R + 2 * p) Kc Q (by omega) (by omega) hA hAp BA hBA)
       le_rfl le_rfl).liftOrder (by omega : 2 * p + (D - 1) ≤ 2 * p + D) |>.FBound ρ
@@ -978,14 +978,14 @@ omit [BorelSpace E] [MeasurableSpace E] in
 theorem coarseFlux (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M)
     (b : ℝ → Vec 2 → Vec 2) (D p : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (R Kc Q : ℕ) (hQR : R + 2 * p + D + 2 ≤ Q) (hQK : Kc + 1 ≤ Q)
     (hb : ContDiff ℝ (Q : ℕ) (b s)) (hbp : AVenhance.IsZ2Periodic (b s)) (Bb : ℕ → ℝ)
     (hBb : ∀ l ≤ Kc, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s)) (hAp : ∀ d, AVenhance.IsZ2Periodic (AD d s))
     (BA : ℕ → ℕ → ℝ)
     (hBA : ∀ d : Finset.Icc 2 D, ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     (TorusAdj.coarseFlux (E := E) Hc hM b D p AD s R Kc Q hQR hQK hb hbp Bb hBb hA hAp BA
       hBA).FBound ρ
       (fbCoarseConst ρ Hc Kc p (fbCommConst ρ M Kc Bb) (fbDiagConst ρ D Kc BA)) := by
@@ -1005,13 +1005,13 @@ theorem edgeFluxPair {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup 
     [∀ i, CompleteSpace (h i)]
     (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound Hc ≤ M) (D H p : ℕ)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (v u : ι) (s : ℝ) (R Kc Q : ℕ) (hQR : R + 2 * p + D ≤ Q) (hQK : Kc ≤ Q)
     (hC : ∀ r d, ContDiff ℝ (Q : ℕ) (CE r v u d s))
     (hp : ∀ r d, AVenhance.IsZ2Periodic (CE r v u d s)) (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l ≤ Kc, ∀ x,
-      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.1 l) :
+      ‖coefficientDerivativeArray (CE r v u d s) l x‖ ≤ BE r d.val l) :
     (TorusAdj.edgeFluxPair Hc hM D H p CE v u s R Kc Q hQR hQK hC hp BE hBE).FBound ρ
       (fbEdgePairConst ρ Hc Kc p (fbEdgeConst ρ D H Kc BE)) := by
   have hec : 0 ≤ fbEdgeConst ρ D H Kc BE :=
@@ -1076,30 +1076,31 @@ theorem commStep_divRep (Hc : Matrix (Fin 2) (Fin 2) ℝ) (b : ℝ → Vec 2 →
 /-- The diagonal flux in divergence form. -/
 theorem diagFlux_divRep (Hc : Matrix (Fin 2) (Fin 2) ℝ) (D p : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (Q : ℕ) (hQ : 2 * p + D + 1 ≤ Q) (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s))
     (φ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) (hφ : ∀ r : ℕ, ContDiff ℝ (r : WithTop ℕ∞) φ) :
     DivRep (AVRegularity.covPolyP Hc p (AVRegularity.diagonalFluxAdjoint D AD s φ))
       (fun j => AVRegularity.covPolyP Hc p (fun x => ∑ d : Finset.Icc 2 D,
-        wordDivTerm (d.1 - 1) j (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (φ y)) x)) := by
+        wordDivTerm (d.val - 1) j
+          (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (φ y)) x)) := by
   have hG : ∀ (d : Finset.Icc 2 D) (k : ℕ), k ≤ Q → ContDiff ℝ (k : WithTop ℕ∞)
       (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (φ y)) := fun d k hk =>
-    (contDiff_clm_comp (tensorFluxAdjointMap E (d.1 - 1))
+    (contDiff_clm_comp (tensorFluxAdjointMap E (d.val - 1))
       ((hA d).of_le (by exact_mod_cast hk))).clm_apply (hφ k)
   have hin : DivRep (AVRegularity.diagonalFluxAdjoint D AD s φ)
-      (fun j x => ∑ d : Finset.Icc 2 D, wordDivTerm (d.1 - 1) j
+      (fun j x => ∑ d : Finset.Icc 2 D, wordDivTerm (d.val - 1) j
         (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (φ y)) x) :=
     DivRep.sum (Finset.univ : Finset (Finset.Icc 2 D)) (fun d _ => by
-      have hd := Finset.mem_Icc.mp d.2
+      have hd := Finset.mem_Icc.mp d.property
       exact wordAdjoint_divRep (by omega) _ (hG d _ (by omega)))
   refine DivRep.constCoef (ConstCoefOp.covPolyP (E := E) Hc p) hin fun j => ?_
   refine ContDiff.sum fun d _ => ?_
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   exact contDiff_wordDivTerm (by omega) j (r := 2 * p + 1) (hG d _ (by omega))
 
 theorem coarseFluxAdjoint_eq (Hc : Matrix (Fin 2) (Fin 2) ℝ) (b : ℝ → Vec 2 → Vec 2) (D p : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (φ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) :
     AVRegularity.coarseFluxAdjoint D b AD Hc p s φ =
       fun x => (∑ l ∈ Finset.Icc 1 p, ((l.factorial : ℝ)⁻¹) • ∑ a ∈ Finset.range l,
@@ -1112,7 +1113,7 @@ theorem coarseFluxAdjoint_eq (Hc : Matrix (Fin 2) (Fin 2) ℝ) (b : ℝ → Vec 
 /-- The coarse flux operator in divergence form, on a smooth field. -/
 theorem coarseFlux_divRep (Hc : Matrix (Fin 2) (Fin 2) ℝ) (b : ℝ → Vec 2 → Vec 2) (D p : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (s : ℝ) (Q : ℕ) (hQ : 2 * p + D + 2 ≤ Q) (hb : ContDiff ℝ (Q : ℕ) (b s))
     (hA : ∀ d, ContDiff ℝ (Q : ℕ) (AD d s))
     (φ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) (hφ : ∀ r : ℕ, ContDiff ℝ (r : WithTop ℕ∞) φ) :
@@ -1141,33 +1142,33 @@ variable {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
 /-- The edge flux operator in divergence form, on a smooth field. -/
 theorem edgeFlux_divRep (Hc : Matrix (Fin 2) (Fin 2) ℝ) (D H p : ℕ)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (v u : ι) (s : ℝ) (Q : ℕ) (hQ : 2 * p + D + 1 ≤ Q)
     (hC : ∀ r d, ContDiff ℝ (Q : ℕ) (CE r v u d s))
     (φ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v)) (hφ : ∀ r : ℕ, ContDiff ℝ (r : WithTop ℕ∞) φ) :
     DivRep (AVRegularity.covPolyP Hc p (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-        AVRegularity.wordAdjoint (d.1 - 1)
+        AVRegularity.wordAdjoint (d.val - 1)
           (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (φ y)) x))
       (fun j => AVRegularity.covPolyP Hc p (fun x => ∑ r ∈ Finset.Icc 1 H,
-        ∑ d : Finset.Icc 2 D, wordDivTerm (d.1 - 1) j
+        ∑ d : Finset.Icc 2 D, wordDivTerm (d.val - 1) j
           (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (φ y)) x)) := by
   have hG : ∀ (r : ℕ) (d : Finset.Icc 2 D) (k : ℕ), k ≤ Q → ContDiff ℝ (k : WithTop ℕ∞)
       (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (φ y)) := fun r d k hk =>
-    (contDiff_clm_comp (adjointCLM (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u))
+    (contDiff_clm_comp (adjointCLM (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u))
       (PiLp 2 (fun _ : Fin 2 => h v))) ((hC r d).of_le (by exact_mod_cast hk))).clm_apply (hφ k)
   have hin : DivRep (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-        AVRegularity.wordAdjoint (d.1 - 1)
+        AVRegularity.wordAdjoint (d.val - 1)
           (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (φ y)) x)
-      (fun j x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordDivTerm (d.1 - 1) j
+      (fun j x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordDivTerm (d.val - 1) j
           (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (φ y)) x) :=
     DivRep.sum (Finset.Icc 1 H) fun r _ =>
       DivRep.sum (Finset.univ : Finset (Finset.Icc 2 D)) (fun d _ => by
-        have hd := Finset.mem_Icc.mp d.2
+        have hd := Finset.mem_Icc.mp d.property
         exact wordAdjoint_divRep (by omega) _ (hG r d _ (by omega)))
   refine DivRep.constCoef (ConstCoefOp.covPolyP (E := h u) Hc p) hin fun j => ?_
   refine ContDiff.sum fun r _ => ContDiff.sum fun d _ => ?_
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   exact contDiff_wordDivTerm (by omega) j (r := 2 * p + 1) (hG r d _ (by omega))
 
 end Edge

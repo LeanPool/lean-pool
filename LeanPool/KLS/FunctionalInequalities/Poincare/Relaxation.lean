@@ -48,14 +48,14 @@ theorem holds_ofPreEnergy_iff (C : NNReal) :
     (ofPreEnergy μ P).Holds C ↔ L2Energy.Holds μ P.sequentialRelaxation C := by
   constructor
   · intro h f
-    obtain ⟨s, hs⟩ := P.hasRecoverySequenceAt_sequentialRelaxation_of_finiteAt f.2
-    have henergy : Tendsto (fun n ↦ P.energy (s.1 n)) atTop
+    obtain ⟨s, hs⟩ := P.hasRecoverySequenceAt_sequentialRelaxation_of_finiteAt f.property
+    have henergy : Tendsto (fun n ↦ P.energy (s.val n)) atTop
         (𝓝 (P.sequentialRelaxation.finiteValue f)) := by
       simpa only [Function.comp_def, ENNReal.toNNReal_coe, Energy.Functional.finiteValue]
-        using (ENNReal.tendsto_toNNReal f.2).comp hs
+        using (ENNReal.tendsto_toNNReal f.property).comp hs
     exact le_of_tendsto_of_tendsto
-      ((L2.continuous_variance μ).tendsto f.1 |>.comp s.2)
-      (tendsto_const_nhds.mul henergy) (Eventually.of_forall fun n ↦ h (s.1 n))
+      ((L2.continuous_variance μ).tendsto f.val |>.comp s.property)
+      (tendsto_const_nhds.mul henergy) (Eventually.of_forall fun n ↦ h (s.val n))
   · intro h f
     let x : P.sequentialRelaxation.domain :=
       ⟨P.toAmbient f, P.sequentialRelaxation_finiteAt_toAmbient f⟩

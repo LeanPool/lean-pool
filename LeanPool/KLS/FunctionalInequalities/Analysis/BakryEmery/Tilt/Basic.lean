@@ -404,7 +404,7 @@ theorem contDiff_integral_exp_inner_smul (μ : Measure E)
         · positivity
         · positivity
       _ = |M| * Real.exp ((k : ℝ) * ‖x‖) := by
-        rw [Real.exp_nat_mul]
+        rw [Real.exp_natCast_mul]
   have hgl : AEStronglyMeasurable (fun x => L.symm (g x)) μ :=
     L.symm.toContinuousLinearEquiv.toContinuousLinearMap.continuous.comp_aestronglyMeasurable hg
   have hbl : ∀ x,

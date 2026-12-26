@@ -151,7 +151,7 @@ theorem exists_eq_valuationSubring_of_X_mem_aux [IsDedekindDomain W.CoordinateRi
       rw [MulMemClass.coe_mul, OneMemClass.coe_one] at this
       exact this
     rw [← eq_inv_of_mul_eq_one_right hc']
-    exact c.2
+    exact c.property
   let 𝔭 : Ideal W.CoordinateRing := (IsLocalRing.maximalIdeal O).comap φ
   have hmem : ∀ f : W.CoordinateRing, f ∉ 𝔭 ↔ IsUnit (φ f) := fun f =>
     IsLocalRing.notMem_maximalIdeal

@@ -28,7 +28,7 @@ theorem IncidentCoreTreeTransport {V E : Type*} [Finite V] [Fintype E]
       ∃ Tc : TreeSequence (IncidentCore G) e0,
         ∃ hlen : Tc.length = T.length,
           (∀ i : Fin (Tc.length + 1),
-            (Tc.vertex i).1 = T.vertex (Fin.cast
+            (Tc.vertex i).val = T.vertex (Fin.cast
               (congrArg (fun n => n + 1) hlen) i)) ∧
           (∀ j : Fin Tc.length,
             Tc.edge j = T.edge (Fin.cast hlen j)) ∧
@@ -41,7 +41,7 @@ theorem IncidentCoreTreeTransport {V E : Type*} [Finite V] [Fintype E]
         ∃ hlen : T.length = Tc.length,
           (∀ i : Fin (T.length + 1),
             T.vertex i = (Tc.vertex (Fin.cast
-              (congrArg (fun n => n + 1) hlen) i)).1) ∧
+              (congrArg (fun n => n + 1) hlen) i)).val) ∧
           (∀ j : Fin T.length,
             T.edge j = Tc.edge (Fin.cast hlen j)) ∧
           (TreeSequenceVertexSet Tc).card = (TreeSequenceVertexSet T).card ∧
@@ -70,7 +70,7 @@ theorem IncidentCoreTreeTransport {V E : Type*} [Finite V] [Fintype E]
       fun i => ⟨Classical.choose (incidentAt i), Classical.choose_spec (incidentAt i)⟩
     let lifted : Fin (T.length + 1) → IncidentVertex G :=
       fun i => ⟨T.vertex i, ⟨(witness i).val, (witness i).property⟩⟩
-    have lifted_coe : ∀ i, (lifted i).1 = T.vertex i := by
+    have lifted_coe : ∀ i, (lifted i).val = T.vertex i := by
       intro i
       rfl
     have lifted_injective : Function.Injective lifted := by
@@ -89,7 +89,7 @@ theorem IncidentCoreTreeTransport {V E : Type*} [Finite V] [Fintype E]
           intro j
           obtain ⟨i, hi⟩ := T.attaches j
           refine ⟨i, ?_⟩
-          apply (Sym2.map.injective (f := fun x : IncidentVertex G => x.1)
+          apply (Sym2.map.injective (f := fun x : IncidentVertex G => x.val)
             Subtype.coe_injective)
           rw [IncidentCoreEndpoints G (T.edge j)]
           simpa only [Sym2.map_mk, lifted_coe] using hi }
@@ -110,7 +110,7 @@ theorem IncidentCoreTreeTransport {V E : Type*} [Finite V] [Fintype E]
         refine ⟨i, c, hc, ?_⟩
         have colorTransport := IncidentCoreMissingColors G k phi (Tc.vertex ii)
         have bridge : c ∈ MissingColors G phi
-            (Tc.vertex (Fin.castLT i (Nat.lt_trans i.isLt (Nat.succ_lt_succ j.isLt)))).1 := by
+            (Tc.vertex (Fin.castLT i (Nat.lt_trans i.isLt (Nat.succ_lt_succ j.isLt)))).val := by
           rw [← colorTransport.2]
           exact hm
         simpa [Tc, lifted, ii] using bridge
@@ -129,7 +129,7 @@ theorem IncidentCoreTreeTransport {V E : Type*} [Finite V] [Fintype E]
     let T : TreeSequence G e0 :=
       { length := Tc.length
         positive := Tc.positive
-        vertex := fun i => (Tc.vertex i).1
+        vertex := fun i => (Tc.vertex i).val
         edge := Tc.edge
         vertex_injective := by
           intro i j h
@@ -141,7 +141,7 @@ theorem IncidentCoreTreeTransport {V E : Type*} [Finite V] [Fintype E]
           intro j
           obtain ⟨i, hi⟩ := Tc.attaches j
           refine ⟨i, ?_⟩
-          have hm := congrArg (Sym2.map (fun x : IncidentVertex G => x.1)) hi
+          have hm := congrArg (Sym2.map (fun x : IncidentVertex G => x.val)) hi
           simpa [IncidentCoreEndpoints] using hm }
     refine ⟨T, rfl, ?_, ?_, ?_, ?_⟩
     · intro i
@@ -150,7 +150,7 @@ theorem IncidentCoreTreeTransport {V E : Type*} [Finite V] [Fintype E]
       rfl
     · simp only [TreeSequenceVertexSet, T]
       rw [Finset.card_image_of_injective _ Tc.vertex_injective]
-      have underlying_injective : Function.Injective (fun i => (Tc.vertex i).1) := by
+      have underlying_injective : Function.Injective (fun i => (Tc.vertex i).val) := by
         intro i j h
         apply Tc.vertex_injective
         exact Subtype.ext h
@@ -175,7 +175,7 @@ theorem IncidentCoreTreeTransport {V E : Type*} [Finite V] [Fintype E]
         refine ⟨i, c, hc, ?_⟩
         have colorTransport := IncidentCoreMissingColors G k phi (Tc.vertex ii)
         have bridge : c ∈ MissingColors G phi
-            (Tc.vertex (Fin.castLT i (Nat.lt_trans i.isLt (Nat.succ_lt_succ j.isLt)))).1 := by
+            (Tc.vertex (Fin.castLT i (Nat.lt_trans i.isLt (Nat.succ_lt_succ j.isLt)))).val := by
           rw [← colorTransport.2]
           exact hm
         simpa [T, ii] using bridge

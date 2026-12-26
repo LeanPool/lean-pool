@@ -1107,8 +1107,8 @@ lemma mem_sub_finset {AP} [DecidableEq AP] {q f : NNF AP} : q ≤ f → q ∈ su
 -- By GPT-5.2
 lemma sub_finite {AP} (f : NNF AP) : Finite { q // q ≤ f } := by
   classical
-  refine Finite.of_injective (fun q => (⟨q.1, ?_⟩ : { r // r ∈ subFinset f })) ?_
-  · exact mem_sub_finset q.2
+  refine Finite.of_injective (fun q => (⟨q.val, ?_⟩ : { r // r ∈ subFinset f })) ?_
+  · exact mem_sub_finset q.property
   · intro a b h; grind
 
 end sub

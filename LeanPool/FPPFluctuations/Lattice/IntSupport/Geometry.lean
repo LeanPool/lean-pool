@@ -83,7 +83,7 @@ theorem int_support_reduced_chord_le (μ : PtNorm 1) {n q w t : ℝ}
     exact hq
   have hred := int_reduced_norm μ hn hq hw hr t d heq
   rw [hnr, hwd, add_sub_cancel] at hred
-  have hpt : μ.1 (pt2 m (k : ℝ)) = (m : ℝ) * slopeCost μ ((k : ℝ) / m) := by
+  have hpt : μ.val (pt2 m (k : ℝ)) = (m : ℝ) * slopeCost μ ((k : ℝ) / m) := by
     have e : (m : ℝ) • pt2 1 ((k : ℝ) / m) = pt2 m (k : ℝ) := by
       rw [apGeom_pt2_smul, mul_one, mul_div_cancel₀ _ hm.ne']
     rw [← e, map_smul_eq_mul, Real.norm_of_nonneg hm.le]

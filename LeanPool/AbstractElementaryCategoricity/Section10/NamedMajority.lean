@@ -314,7 +314,7 @@ theorem exists_result (hW : IsWorkingPackage C.W) (hD0 : D.LamClosed) (hbase : D
   · intro μ ν hμ hν X Y f hf
     refine ⟨along X Y f hf, ?_⟩
     exact tied_of_along PUnit.unit hW.2.1 (Equiv.refl Idx) (a := a hμ X) (b := a hν Y) rfl rfl
-      ((Cardinal.lt_aleph0_of_finite Idx).trans_le (C.W.eligible_infinite μ hμ)) (along X Y) f
+      ((Cardinal.mk_lt_aleph0 Idx).trans_le (C.W.eligible_infinite μ hμ)) (along X Y) f
   · intro μ hμ X
     refine ⟨⟨0⟩, ?_⟩
     rintro ⟨x, hx⟩

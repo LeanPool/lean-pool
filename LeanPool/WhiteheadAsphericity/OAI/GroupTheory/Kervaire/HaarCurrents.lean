@@ -229,7 +229,7 @@ lemma integral_unitary_fderiv_mul_eq_zero {g : B → ℝ} (hg : ContDiff ℝ ∞
     (∫ x : unitary B, fderiv ℝ g (x : B) ((x : B) * a) ∂μ) = 0 := by
   let h : ℝ → unitary B → B := fun t x ↦ (x : B) * exp (t • (a : B))
   have hh : Continuous (Function.uncurry h) := by
-    exact (continuous_subtype_val.comp continuous_snd).mul
+    exact (continuous_subtypeVal.comp continuous_snd).mul
       ((exp_continuous).comp (continuous_fst.smul continuous_const))
   have hf : Continuous (Function.uncurry fun t x ↦ g (h t x)) := hg.continuous.comp hh
   have hd : Continuous (Function.uncurry fun t x ↦ fderiv ℝ g (h t x) (h t x * a)) :=

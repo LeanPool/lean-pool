@@ -79,25 +79,25 @@ theorem gaussian_ordered_drift_limit {n : ℕ} (x a : Fin n → ℝ) (ha : Stric
   classical
   let P := {p : Fin n × Fin n // p.1 < p.2}
   let μ := fun (t : ℝ≥0) => Measure.pi (fun i => gaussianReal (x i + a i * (t : ℝ)) t)
-  let bad := fun (p : P) => {y : Fin n → ℝ | y p.1.2 ≤ y p.1.1}
+  let bad := fun (p : P) => {y : Fin n → ℝ | y p.val.2 ≤ y p.val.1}
   -- Each reversed pair is controlled by the two scalar deviation probabilities.
   have hpair (p : P) : Tendsto (fun t => μ t (bad p)) atTop (𝓝 0) := by
-    let ε : ℝ := (a p.1.2 - a p.1.1) / 4
-    have hε : 0 < ε := by dsimp [ε]; linarith [ha p.2]
+    let ε : ℝ := (a p.val.2 - a p.val.1) / 4
+    have hε : 0 < ε := by dsimp [ε]; linarith [ha p.property]
     let err := fun (i : Fin n) (t : ℝ≥0) =>
       {z : ℝ | ε * (t : ℝ) ≤ |z - (x i + a i * (t : ℝ))|}
     have herr (i : Fin n) : Tendsto (fun (t : ℝ≥0) => gaussianReal (x i + a i * (t : ℝ)) t (err i
       t))
         atTop (𝓝 0) := gaussian_linear_separation (x i) (a i) hε
-    have hsum := (herr p.1.1).add (herr p.1.2)
+    have hsum := (herr p.val.1).add (herr p.val.2)
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
-      (show Tendsto (fun (t : ℝ≥0) => gaussianReal (x p.1.1 + a p.1.1 * (t : ℝ)) t (err p.1.1 t) +
-        gaussianReal (x p.1.2 + a p.1.2 * (t : ℝ)) t (err p.1.2 t)) atTop (𝓝 0) by simpa using hsum)
+      (show Tendsto (fun (t : ℝ≥0) => gaussianReal (x p.val.1 + a p.val.1 * (t : ℝ)) t (err p.val.1 t) +
+        gaussianReal (x p.val.2 + a p.val.2 * (t : ℝ)) t (err p.val.2 t)) atTop (𝓝 0) by simpa using hsum)
     · exact Filter.Eventually.of_forall fun _ => zero_le
-    · filter_upwards [eventually_order_of_linear_deviations (x p.1.1) (x p.1.2)
-          (a p.1.1) (a p.1.2) (ha p.2)] with t ht
-      have hsub : bad p ⊆ (Function.eval p.1.1 ⁻¹' err p.1.1 t) ∪
-          (Function.eval p.1.2 ⁻¹' err p.1.2 t) := by
+    · filter_upwards [eventually_order_of_linear_deviations (x p.val.1) (x p.val.2)
+          (a p.val.1) (a p.val.2) (ha p.property)] with t ht
+      have hsub : bad p ⊆ (Function.eval p.val.1 ⁻¹' err p.val.1 t) ∪
+          (Function.eval p.val.2 ⁻¹' err p.val.2 t) := by
         intro y hy
         simp only [mem_union, mem_preimage, err, mem_ofPred_eq]
         by_contra h
@@ -108,10 +108,10 @@ theorem gaussian_ordered_drift_limit {n : ℕ} (x a : Fin n → ℝ) (ha : Stric
         exact measurableSet_le measurable_const ((continuous_abs.comp (continuous_id.sub
           continuous_const)).measurable)
       calc
-        μ t (bad p) ≤ μ t ((Function.eval p.1.1 ⁻¹' err p.1.1 t) ∪
-            (Function.eval p.1.2 ⁻¹' err p.1.2 t)) := measure_mono hsub
-        _ ≤ μ t (Function.eval p.1.1 ⁻¹' err p.1.1 t) +
-            μ t (Function.eval p.1.2 ⁻¹' err p.1.2 t) := measure_union_le _ _
+        μ t (bad p) ≤ μ t ((Function.eval p.val.1 ⁻¹' err p.val.1 t) ∪
+            (Function.eval p.val.2 ⁻¹' err p.val.2 t)) := measure_mono hsub
+        _ ≤ μ t (Function.eval p.val.1 ⁻¹' err p.val.1 t) +
+            μ t (Function.eval p.val.2 ⁻¹' err p.val.2 t) := measure_union_le _ _
         _ = _ := by
           -- Coordinate evaluation sends each preimage mass to the scalar
           -- Gaussian deviation probability.

@@ -119,7 +119,7 @@ theorem solution {k G : Type u} [Field k] [Group G] (S : Subgroup G) [S.FiniteIn
         funext g
         change N.ρ ⟨g * (rep g)⁻¹, rep_spec g⟩ ((f : G → N) (Quotient.mk (QuotientGroup.rightRel S)
           g).out) = (f : G → N) g
-        have := f.2 ⟨g * (rep g)⁻¹, rep_spec g⟩ (rep g)
+        have := f.property ⟨g * (rep g)⁻¹, rep_spec g⟩ (rep g)
         rw [← this]
         change (f : G → N) (g * (rep g)⁻¹ * rep g) = (f : G → N) g
         rw [inv_mul_cancel_right]

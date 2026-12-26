@@ -61,14 +61,14 @@ theorem CriticalCoreExists {V E : Type*} [Finite V] [Fintype E] [DecidableEq E]
     simpa [candidates] using hF
   refine ⟨F, hFeq, ?_⟩
   intro e
-  have hle := ChromaticIndexRestrict G (F.erase e.1)
-  have hstrict : ChromaticIndex (RestrictEdges G (F.erase e.1)) <
+  have hle := ChromaticIndexRestrict G (F.erase e.val)
+  have hstrict : ChromaticIndex (RestrictEdges G (F.erase e.val)) <
       ChromaticIndex (RestrictEdges G F) := by
     apply lt_of_le_of_ne
     · simpa [hFeq] using hle
     · intro heq
-      have smaller : (F.erase e.1).card < F.card := Finset.card_erase_lt_of_mem e.property
-      have member : F.erase e.1 ∈ candidates := by
+      have smaller : (F.erase e.val).card < F.card := Finset.card_erase_lt_of_mem e.property
+      have member : F.erase e.val ∈ candidates := by
         apply Finset.mem_filter.mpr
         constructor
         · apply Finset.mem_powerset.mpr
@@ -77,30 +77,30 @@ theorem CriticalCoreExists {V E : Type*} [Finite V] [Fintype E] [DecidableEq E]
       exact (Nat.not_lt_of_ge (hmin _ member)) smaller
   have indexMatch :
       ChromaticIndex (RestrictEdges (RestrictEdges G F) (F.attach.erase e)) =
-        ChromaticIndex (RestrictEdges G (F.erase e.1)) := by
-    let mapDirect : {x // x ∈ F.erase e.1} →
+        ChromaticIndex (RestrictEdges G (F.erase e.val)) := by
+    let mapDirect : {x // x ∈ F.erase e.val} →
         {x // x ∈ F.attach.erase e} := fun x =>
-      ⟨⟨x.1, Finset.mem_of_mem_erase x.2⟩, by
+      ⟨⟨x.val, Finset.mem_of_mem_erase x.property⟩, by
         apply Finset.mem_erase.mpr
         constructor
         · intro h
-          apply (Finset.mem_erase.mp x.2).1
+          apply (Finset.mem_erase.mp x.property).1
           exact congrArg Subtype.val h
         · exact Finset.mem_attach _ _⟩
     let mapNested : {x // x ∈ F.attach.erase e} →
-        {x // x ∈ F.erase e.1} := fun x =>
-      ⟨x.1.1, by
+        {x // x ∈ F.erase e.val} := fun x =>
+      ⟨x.val.val, by
         apply Finset.mem_erase.mpr
         constructor
         · intro h
-          apply (Finset.mem_erase.mp x.2).1
+          apply (Finset.mem_erase.mp x.property).1
           exact Subtype.ext h
-        · exact x.1.2⟩
+        · exact x.val.property⟩
     apply le_antisymm
     · obtain ⟨φ, hφ, hfull⟩ :=
-        (ChromaticIndexSpec (RestrictEdges G (F.erase e.1))).1
+        (ChromaticIndexSpec (RestrictEdges G (F.erase e.val))).1
       apply (ChromaticIndexSpec (RestrictEdges (RestrictEdges G F) (F.attach.erase e))).2
-        (ChromaticIndex (RestrictEdges G (F.erase e.1)))
+        (ChromaticIndex (RestrictEdges G (F.erase e.val)))
       refine ⟨(fun x => φ (mapNested x)), ?_, ?_⟩
       · intro x y c hne hadj hx hy
         apply hφ (e := mapNested x) (f := mapNested y) ?_ ?_ hx hy
@@ -108,20 +108,20 @@ theorem CriticalCoreExists {V E : Type*} [Finite V] [Fintype E] [DecidableEq E]
           apply hne
           apply Subtype.ext
           apply Subtype.ext
-          exact congrArg (fun z => z.1) h
+          exact congrArg (fun z => z.val) h
         · simpa [mapNested, AdjacentEdges, Incident, RestrictEdges] using hadj
       · intro x
         exact hfull (mapNested x)
     · obtain ⟨φ, hφ, hfull⟩ :=
         (ChromaticIndexSpec (RestrictEdges (RestrictEdges G F) (F.attach.erase e))).1
-      apply (ChromaticIndexSpec (RestrictEdges G (F.erase e.1))).2
+      apply (ChromaticIndexSpec (RestrictEdges G (F.erase e.val))).2
         (ChromaticIndex (RestrictEdges (RestrictEdges G F) (F.attach.erase e)))
       refine ⟨(fun x => φ (mapDirect x)), ?_, ?_⟩
       · intro x y c hne hadj hx hy
         apply hφ (e := mapDirect x) (f := mapDirect y) ?_ ?_ hx hy
         · intro h
           apply hne
-          exact Subtype.ext (congrArg (fun z => z.1.1) h)
+          exact Subtype.ext (congrArg (fun z => z.val.val) h)
         · simpa [mapDirect, AdjacentEdges, Incident, RestrictEdges] using hadj
       · intro x
         exact hfull (mapDirect x)

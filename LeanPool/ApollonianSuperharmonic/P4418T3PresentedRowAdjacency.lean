@@ -441,9 +441,10 @@ private theorem fixed_slope :
             BandOrderedGeneralSelectedContactRow bundle.normalizedPresentation
             bundle.configuration bundle.normalizedCircle bundle.normalizedRoot placement.layout
             placement.exteriorIndex placement.centralIndex), ∀ (r : Fin 4 → CircleCoordinates), ∀
-            (i : Fin 3), ∀ (s : Fin 4), (r (0 : Fin (4 : ℕ)) = bundle.normalizedCircle.1.1) → ((r
+            (i : Fin 3), ∀ (s : Fin 4), (r (0 : Fin (4 : ℕ)) =
+              bundle.normalizedCircle.val.val) → ((r
                 i.succ =
-            bundle.normalizedFixedCircle.1.1) →
+            bundle.normalizedFixedCircle.val.val) →
             ((bundle.normalizedFixedSlope.1 - bundle.normalizedRootSlope.1 = ((1 / 2 : ℝ) •
             GaussianRealPoint ((-(⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt)) ^ (↑s : ℕ) * (BandVectors.2
             (r i.succ) (r (0 : Fin (4 : ℕ))) + BandVectors.2 (r (0 : Fin (4 : ℕ))) (r
@@ -456,7 +457,7 @@ private theorem fixed_slope :
           | .A | .B => 0
           | .C | .D => 1
           | .E | .F => 2
-        (bundle.normalizedFixedCircle.1.1 =
+        (bundle.normalizedFixedCircle.val.val =
             bundle.normalizedPresentation ((match placement.exteriorIndex.label with
               | SixSubtileLabel.A => (1 : Fin (4 : ℕ))
               | SixSubtileLabel.B => (1 : Fin (4 : ℕ))
@@ -495,7 +496,7 @@ private theorem fixed_slope :
               | SixSubtileLabel.E => (0 : ℤ√(-1 : ℤ))
               | SixSubtileLabel.F => (0 : ℤ√(-1 : ℤ))
               )) →
-            ((bundle.normalizedFixedCircle.1.1 = q (slot placement.exteriorIndex.label).succ) →
+            ((bundle.normalizedFixedCircle.val.val = q (slot placement.exteriorIndex.label).succ) →
             ((∀ (j : Fin 3), BandVectors.2 (q j.succ) (q 0) = (⟨0, 1⟩ : GaussianInt) *
             BandVectors.2 (q 0) (q j.succ)) → (bundle.normalizedFixedSlope -
             bundle.normalizedRootSlope = (1 / 2 : ℝ) • GaussianRealPoint ((-⟨0, 1⟩ : GaussianInt)
@@ -528,8 +529,8 @@ private theorem selected_odometer :
         ∀ (C : BandCircle), ∀ (D : BandCircle), ∀ (T : ProtoTile), ∀ (N : ProtoTile), ∀ (h :
             PartialOdometer), ∀ (k : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
             BandOrderedGeneralNormalizedOccurrenceBundle C D T N h k x), ∀ (C' : BandCircle),
-            (C'.1.1 = bundle.normalizedPresentation bundle.selectedSlot.succ) → (TileOdometer
-            C'.1.1 (bundle.pieces bundle.selectedSlot bundle.selectedSign) (bundle.functions
+            (C'.val.val = bundle.normalizedPresentation bundle.selectedSlot.succ) → (TileOdometer
+            C'.val.val (bundle.pieces bundle.selectedSlot bundle.selectedSign) (bundle.functions
             bundle.selectedSlot bundle.selectedSign)) ) := by
   classical
   intro C D T N h k x bundle C' hC'
@@ -586,10 +587,11 @@ private theorem sub :
       exact
         ∀ (z : P3996T1SRowParameters), ∀ (A : BandCircle), ∀ (B : BandCircle), ∀ (V :
             ProtoTile), ∀ (W : ProtoTile), ∀ (f : PartialOdometer), ∀ (g : PartialOdometer), ∀
-            (pV : ℝ × ℝ), ∀ (pW : ℝ × ℝ), (TileOdometer A.1.1 V f) → ((TileOdometer B.1.1 W g) →
+            (pV : ℝ × ℝ), ∀ (pW : ℝ × ℝ), (TileOdometer A.val.val V f)
+              → ((TileOdometer B.val.val W g) →
             ((PartialOdometerSlope f = some pV) → ((PartialOdometerSlope g = some pW) →
-            ((ProperBandQuadruple z.predecessor) → ((z.predecessor 0 = A.1.1) → ((z.predecessor
-            z.parentSlot.succ = B.1.1) → ((TileCentroid W - TileCentroid V =
+            ((ProperBandQuadruple z.predecessor) → ((z.predecessor 0 = A.val.val) → ((z.predecessor
+            z.parentSlot.succ = B.val.val) → ((TileCentroid W - TileCentroid V =
             (1 / 2 : ℝ) • GaussianRealPoint
               ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *
                 (BandVectors.1 (z.predecessor z.parentSlot.succ) (z.predecessor 0) +
@@ -598,8 +600,8 @@ private theorem sub :
             ((-⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *
               (BandVectors.2 (z.predecessor z.parentSlot.succ) (z.predecessor 0) +
                 BandVectors.2 (z.predecessor 0) (z.predecessor z.parentSlot.succ)))) →
-                    (ProperBandQuadruple z.predecessor ∧ z.predecessor 0 = A.1.1 ∧ z.predecessor
-                    z.parentSlot.succ = B.1.1 ∧ TileCentroid W - TileCentroid V = (1 / 2 : ℝ) •
+                    (ProperBandQuadruple z.predecessor ∧ z.predecessor 0 = A.val.val ∧ z.predecessor
+                    z.parentSlot.succ = B.val.val ∧ TileCentroid W - TileCentroid V = (1 / 2 : ℝ) •
                     GaussianRealPoint ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val * (BandVectors.1
                     (z.predecessor z.parentSlot.succ) (z.predecessor 0) + BandVectors.1
                     (z.predecessor 0) (z.predecessor z.parentSlot.succ))) ∧ pW - pV = (1 / 2 : ℝ)
@@ -621,11 +623,11 @@ private theorem left :
             PartialOdometer), ∀ (k : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
             BandOrderedGeneralNormalizedOccurrenceBundle C D T N h k x), ∀ (C' : BandCircle), ∀
             (p : ℝ × ℝ), (PartialOdometerSlope (bundle.functions bundle.selectedSlot
-            bundle.selectedSign) = some p) → ((TileOdometer C'.1.1 (bundle.pieces
+            bundle.selectedSign) = some p) → ((TileOdometer C'.val.val (bundle.pieces
             bundle.selectedSlot bundle.selectedSign) (bundle.functions bundle.selectedSlot
             bundle.selectedSign)) → (∀ (r' : Fin 4 → CircleCoordinates), ∀ (j : Fin 3), ∀ (e :
-            Bool), (ProperBandQuadruple r') → ((r' 0 = bundle.normalizedFixedCircle.1.1) →
-            ((C'.1.1 = bundle.normalizedFixedCircle.1.1) → ((TileCentroid (bundle.pieces
+            Bool), (ProperBandQuadruple r') → ((r' 0 = bundle.normalizedFixedCircle.val.val) →
+            ((C'.val.val = bundle.normalizedFixedCircle.val.val) → ((TileCentroid (bundle.pieces
             bundle.selectedSlot bundle.selectedSign) -
               TileCentroid bundle.normalizedFixed =
             (if e = true then (1 : ℝ) else -1) •
@@ -650,8 +652,7 @@ end PresentedRowAdjacencyGeometry
 
 namespace PresentedAdjacencyConclusion
 
-private theorem presentedAdjacency :
-    (by
+private abbrev PresentedAdjacencyType : Prop := by
       classical
       exact
         ∀ (C : BandCircle), ∀ (D : BandCircle), ∀ (T : ProtoTile), ∀ (N : ProtoTile), ∀ (h :
@@ -679,16 +680,12 @@ private theorem presentedAdjacency :
         let sign : SixSubtileLabel → Bool := fun l => match l with
           | .A | .C | .E => true
           | .B | .D | .F => false
-        (bundle.normalizedFixedCircle.1.1 =
+        (bundle.normalizedFixedCircle.val.val =
             bundle.normalizedPresentation ((match placement.exteriorIndex.label with
-              | SixSubtileLabel.A => (1 : Fin (4 : ℕ))
-              | SixSubtileLabel.B => (1 : Fin (4 : ℕ))
-              | SixSubtileLabel.C => (2 : Fin (4 : ℕ))
-              | SixSubtileLabel.D => (2 : Fin (4 : ℕ))
-              | SixSubtileLabel.E => (3 : Fin (4 : ℕ))
-              | SixSubtileLabel.F => (3 : Fin (4 : ℕ))
-              )) ∧
-            ((↑s : ℕ) = (match placement.exteriorIndex.label with
+              | SixSubtileLabel.A | SixSubtileLabel.B => (1 : Fin (4 : ℕ))
+              | SixSubtileLabel.C | SixSubtileLabel.D => (2 : Fin (4 : ℕ))
+              | SixSubtileLabel.E | SixSubtileLabel.F => (3 : Fin (4 : ℕ))
+              )) ∧ ((↑s : ℕ) = (match placement.exteriorIndex.label with
               | SixSubtileLabel.A => if placement.exteriorIndex.first = (-1 : ℤ) then (3 : ℕ)
                   else (0 : ℕ)
               | SixSubtileLabel.B => if placement.exteriorIndex.first = (1 : ℤ) then (1 : ℕ) else
@@ -707,23 +704,21 @@ private theorem presentedAdjacency :
             bundle.normalizedPresentation bundle.configuration bundle.normalizedCircle
             bundle.normalizedRoot placement.layout row with
             | some z => z.oldShift
-            | none =>
-              (match placement.exteriorIndex.label with
+            | none => (match placement.exteriorIndex.label with
               | SixSubtileLabel.A => if placement.exteriorIndex.first = (-1 : ℤ) then
                   -placement.layout.u else placement.layout.u
               | SixSubtileLabel.B => if placement.exteriorIndex.first = (1 : ℤ) then
                   placement.layout.u else -placement.layout.u
               | SixSubtileLabel.C => -placement.layout.v
               | SixSubtileLabel.D => placement.layout.v
-              | SixSubtileLabel.E => (0 : ℤ√(-1 : ℤ))
-              | SixSubtileLabel.F => (0 : ℤ√(-1 : ℤ))
+              | SixSubtileLabel.E | SixSubtileLabel.F => (0 : ℤ√(-1 : ℤ))
               )) → ((TileCentroid
             (bundle.pieces bundle.selectedSlot bundle.selectedSign) = TileCentroid (occurrence
             placement.centralIndex)) → ((TileCentroid bundle.normalizedFixed = TileCentroid
             (occurrence placement.exteriorIndex)) → ((TileCentroid (occurrence
             placement.centralIndex) = TileCentroid (cert.P (slot placement.centralIndex.label)
-            (sign placement.centralIndex.label))) → ((C'.1.1 = q (slot
-            placement.centralIndex.label).succ) → ((bundle.normalizedFixedCircle.1.1 =
+            (sign placement.centralIndex.label))) → ((C'.val.val = q (slot
+            placement.centralIndex.label).succ) → ((bundle.normalizedFixedCircle.val.val =
                 bundle.normalizedPresentation (slot placement.exteriorIndex.label).succ) → ((p -
             bundle.normalizedRootSlope = (if sign placement.centralIndex.label = true then (1 :
             ℝ) else -1) • ((1 / 2 : ℝ) • GaussianRealPoint ((1 + (⟨0, 1⟩ : GaussianInt)) *
@@ -739,7 +734,7 @@ private theorem presentedAdjacency :
               | .F => if placement.exteriorIndex.first = 0 then 1 else 2
               ) )) * ((⟨0, 1⟩ : GaussianInt) *
             BandVectors.2 (q 0) (q (slot placement.exteriorIndex.label).succ) + BandVectors.2 (q
-            0) (q (slot placement.exteriorIndex.label).succ)))) → ((TileOdometer C'.1.1
+            0) (q (slot placement.exteriorIndex.label).succ)))) → ((TileOdometer C'.val.val
             (bundle.pieces bundle.selectedSlot bundle.selectedSign) (bundle.functions
             bundle.selectedSlot bundle.selectedSign)) → ((∀ (a : PeriodicSubtileIndex), ∀ (b :
             PeriodicSubtileIndex), ∀ (row' : BandOrderedGeneralSelectedContactRow q cfg
@@ -756,17 +751,17 @@ private theorem presentedAdjacency :
             BandVectors.1 (z.predecessor 0) (z.predecessor z.parentSlot.succ))))))) → ((∀ (z :
             P3996T1SRowParameters), ∀ (A : BandCircle), ∀ (B : BandCircle), ∀ (V : ProtoTile),
             ∀ (W : ProtoTile), ∀ (f : PartialOdometer), ∀ (g : PartialOdometer), ∀ (pV : ℝ × ℝ),
-            ∀ (pW : ℝ × ℝ), (TileOdometer A.1.1 V f) → ((TileOdometer B.1.1 W g) →
+            ∀ (pW : ℝ × ℝ), (TileOdometer A.val.val V f) → ((TileOdometer B.val.val W g) →
             ((PartialOdometerSlope f = some pV) → ((PartialOdometerSlope g = some pW) →
-            ((ProperBandQuadruple z.predecessor) → ((z.predecessor 0 = A.1.1) → ((z.predecessor
-            z.parentSlot.succ = B.1.1) → ((TileCentroid W - TileCentroid V = (1 / 2 : ℝ) •
+            ((ProperBandQuadruple z.predecessor) → ((z.predecessor 0 = A.val.val) → ((z.predecessor
+            z.parentSlot.succ = B.val.val) → ((TileCentroid W - TileCentroid V = (1 / 2 : ℝ) •
             GaussianRealPoint ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val * (BandVectors.1
             (z.predecessor z.parentSlot.succ) (z.predecessor 0) + BandVectors.1 (z.predecessor 0)
             (z.predecessor z.parentSlot.succ)))) → ((pW - pV = (1 / 2 : ℝ) • GaussianRealPoint
             ((-⟨0, 1⟩ : GaussianInt) ^ z.rotation.val * (BandVectors.2 (z.predecessor
             z.parentSlot.succ) (z.predecessor 0) + BandVectors.2 (z.predecessor 0) (z.predecessor
-            z.parentSlot.succ)))) → (ProperBandQuadruple z.predecessor ∧ z.predecessor 0 = A.1.1
-            ∧ z.predecessor z.parentSlot.succ = B.1.1 ∧ TileCentroid W - TileCentroid V = (1 / 2
+            z.parentSlot.succ)))) → (ProperBandQuadruple z.predecessor ∧ z.predecessor 0 = A.val.val
+            ∧ z.predecessor z.parentSlot.succ = B.val.val ∧ TileCentroid W - TileCentroid V = (1 / 2
             : ℝ) • GaussianRealPoint ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val * (BandVectors.1
             (z.predecessor z.parentSlot.succ) (z.predecessor 0) + BandVectors.1 (z.predecessor 0)
             (z.predecessor z.parentSlot.succ))) ∧ pW - pV = (1 / 2 : ℝ) • GaussianRealPoint
@@ -774,7 +769,8 @@ private theorem presentedAdjacency :
             z.parentSlot.succ) (z.predecessor 0) + BandVectors.2 (z.predecessor 0) (z.predecessor
             z.parentSlot.succ))) ∧ SubtileLatticeAdjacent A B V W f g)))))))))) → ((∀ (r' : Fin 4
             → CircleCoordinates), ∀ (j : Fin 3), ∀ (e : Bool), (ProperBandQuadruple r') → ((r' 0
-            = bundle.normalizedFixedCircle.1.1) → ((C'.1.1 = bundle.normalizedFixedCircle.1.1) →
+            = bundle.normalizedFixedCircle.val.val) → ((C'.val.val =
+              bundle.normalizedFixedCircle.val.val) →
             ((TileCentroid (bundle.pieces bundle.selectedSlot bundle.selectedSign) - TileCentroid
             bundle.normalizedFixed = (if e = true then (1 : ℝ) else -1) • GaussianRealPoint
             (BandVectors.1 (r' j.succ) (r' 0))) → ((p - bundle.normalizedFixedSlope = (if e =
@@ -831,8 +827,8 @@ private theorem presentedAdjacency :
             (A B : BandCircle) (V W : ProtoTile) (f g : PartialOdometer)
             (pV pW : ℝ × ℝ) =>
           ProperBandQuadruple z.predecessor ∧
-          z.predecessor 0 = A.1.1 ∧
-          z.predecessor z.parentSlot.succ = B.1.1 ∧
+          z.predecessor 0 = A.val.val ∧
+          z.predecessor z.parentSlot.succ = B.val.val ∧
           TileCentroid W - TileCentroid V =
             (1 / 2 : ℝ) • GaussianRealPoint
               ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *
@@ -855,7 +851,9 @@ private theorem presentedAdjacency :
             else
               directed z C' bundle.normalizedFixedCircle S bundle.normalizedFixed
                 f bundle.normalizedFixedFunction p
-                    bundle.normalizedFixedSlope))))))))))))))))))))) ) := by
+                    bundle.normalizedFixedSlope)))))))))))))))))))))
+
+private theorem presentedAdjacency : PresentedAdjacencyType := by
   classical
   intro C D T N h k x bundle placement row r i s C' p hp q cfg cert occurrence slot sign outer
       selected_centroid fixed_centroid central_centroid selected_circle fixed_circle
@@ -1051,8 +1049,10 @@ theorem P4418T3PresentedRowAdjacency :
       bundle.normalizedPresentation bundle.configuration
       bundle.normalizedCircle bundle.normalizedRoot placement.layout
       placement.exteriorIndex placement.centralIndex), ∀ (r : Fin 4 → CircleCoordinates), ∀ (i :
-          Fin 3), ∀ (s : Fin 4), (ProperBandQuadruple r) → ((r 0 = bundle.normalizedCircle.1.1) →
-          ((r i.succ = bundle.normalizedFixedCircle.1.1) → ((TileCentroid bundle.normalizedFixed -
+          Fin 3), ∀ (s : Fin 4), (ProperBandQuadruple r) → ((r 0 =
+            bundle.normalizedCircle.val.val) →
+          ((r i.succ = bundle.normalizedFixedCircle.val.val) → ((TileCentroid
+            bundle.normalizedFixed -
         TileCentroid bundle.normalizedRoot =
       (1 / 2 : ℝ) • GaussianRealPoint
         ((⟨0, 1⟩ : GaussianInt) ^ s.val *
@@ -1067,10 +1067,10 @@ theorem P4418T3PresentedRowAdjacency :
       ((1 / 2 : ℝ) • GaussianRealPoint
         ((-⟨0, 1⟩ : GaussianInt) ^ s.val *
           (BandVectors.2 (r i.succ) (r 0) +
-           BandVectors.2 (r 0) (r i.succ)))).2) → (∀ (C' : BandCircle), ∀ (p : ℝ × ℝ), (C'.1.1 =
+           BandVectors.2 (r 0) (r i.succ)))).2) → (∀ (C' : BandCircle), ∀ (p : ℝ × ℝ), (C'.val.val =
                bundle.normalizedPresentation bundle.selectedSlot.succ) → ((PartialOdometerSlope
       (bundle.functions bundle.selectedSlot bundle.selectedSign) = some p) → ((TileSubodometer
-          bundle.normalizedCircle.1.1 C'.1.1
+          bundle.normalizedCircle.val.val C'.val.val
       bundle.normalizedRoot (bundle.pieces bundle.selectedSlot bundle.selectedSign)
       bundle.normalizedRootFunction
       (bundle.functions bundle.selectedSlot bundle.selectedSign)) → (
@@ -1080,8 +1080,8 @@ theorem P4418T3PresentedRowAdjacency :
         (A B : BandCircle) (V W : ProtoTile) (f g : PartialOdometer)
         (pV pW : ℝ × ℝ) =>
       ProperBandQuadruple z.predecessor ∧
-      z.predecessor 0 = A.1.1 ∧
-      z.predecessor z.parentSlot.succ = B.1.1 ∧
+      z.predecessor 0 = A.val.val ∧
+      z.predecessor z.parentSlot.succ = B.val.val ∧
       TileCentroid W - TileCentroid V =
         (1 / 2 : ℝ) • GaussianRealPoint
           ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *
@@ -1121,8 +1121,7 @@ theorem P4418T3PresentedRowAdjacency :
     | .B | .D | .F => false
   have outer := P4418T3OuterCompanionAlignment C D T N h k x
     bundle placement row r i s hr hr0 hri hcentroid hslopex hslopey
-  have selected_cells := PresentedRowAdjacencyGeometry.selected_cells
-            C D T N h k x bundle placement
+  have selected_cells := PresentedRowAdjacencyGeometry.selected_cells C D T N h k x bundle placement
   have selected_centroid :
       TileCentroid (bundle.pieces bundle.selectedSlot bundle.selectedSign) =
         TileCentroid (occurrence placement.centralIndex) :=
@@ -1147,9 +1146,9 @@ theorem P4418T3PresentedRowAdjacency :
       placement selected_cells
       positive_parent (PresentedRowAdjacencyGeometry.occurrence_area C D T N h k x bundle
           placement positive_parent area_of_band) selected_area
-  have selected_circle : C'.1.1 = q (slot placement.centralIndex.label).succ := by
+  have selected_circle : C'.val.val = q (slot placement.centralIndex.label).succ := by
     exact hC'.trans (congrArg (fun j : Fin 3 => q j.succ) selected_slot)
-  have fixed_circle : bundle.normalizedFixedCircle.1.1 =
+  have fixed_circle : bundle.normalizedFixedCircle.val.val =
       q (slot placement.exteriorIndex.label).succ :=
     outer.1.trans (congrArg q (PresentedRowAdjacencyGeometry.exteriorSlot
       placement.exteriorIndex.label))
@@ -1184,77 +1183,9 @@ theorem P4418T3PresentedRowAdjacency :
                     (PresentedRowAdjacencyGeometry.affine_incoming C D T N h k x bundle)
   have selected_odometer := PresentedRowAdjacencyGeometry.selected_odometer C D T N h k x bundle
       C' hC'
-  have row_geometry (a b : PeriodicSubtileIndex)
-      (row' : BandOrderedGeneralSelectedContactRow q cfg bundle.normalizedCircle
-        bundle.normalizedRoot cert a b)
-      (hfixed : TileCentroid bundle.normalizedFixed = TileCentroid (occurrence a))
-      (hselected : TileCentroid (bundle.pieces bundle.selectedSlot bundle.selectedSign) =
-        TileCentroid (occurrence b))
-      (z : P3996T1SRowParameters)
-      (hz : P3996T1SRowTable q cfg bundle.normalizedCircle
-        bundle.normalizedRoot cert row' = some z) :
-      ProperBandQuadruple z.predecessor ∧
-        (if z.childIsExterior then
-          TileCentroid (bundle.pieces bundle.selectedSlot bundle.selectedSign) -
-            TileCentroid bundle.normalizedFixed
-        else TileCentroid bundle.normalizedFixed -
-          TileCentroid (bundle.pieces bundle.selectedSlot bundle.selectedSign)) =
-        (1 / 2 : ℝ) • GaussianRealPoint
-          ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *
-            (BandVectors.1 (z.predecessor z.parentSlot.succ) (z.predecessor 0) +
-              BandVectors.1 (z.predecessor 0) (z.predecessor z.parentSlot.succ))) :=
-                  PresentedRowAdjacencyGeometry.row_geometry C D T N h k x bundle placement a b
-                  row' hfixed hselected z hz
-  have sub (z : P3996T1SRowParameters)
-      (A B : BandCircle) (V W : ProtoTile) (f g : PartialOdometer)
-      (pV pW : ℝ × ℝ)
-      (hV : TileOdometer A.1.1 V f) (hW : TileOdometer B.1.1 W g)
-      (hf : PartialOdometerSlope f = some pV)
-      (hg : PartialOdometerSlope g = some pW)
-      (hr : ProperBandQuadruple z.predecessor)
-      (h0 : z.predecessor 0 = A.1.1)
-      (hj : z.predecessor z.parentSlot.succ = B.1.1)
-      (hc : TileCentroid W - TileCentroid V =
-        (1 / 2 : ℝ) • GaussianRealPoint
-          ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *
-            (BandVectors.1 (z.predecessor z.parentSlot.succ) (z.predecessor 0) +
-              BandVectors.1 (z.predecessor 0) (z.predecessor z.parentSlot.succ))))
-      (hs : pW - pV = (1 / 2 : ℝ) • GaussianRealPoint
-        ((-⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *
-          (BandVectors.2 (z.predecessor z.parentSlot.succ) (z.predecessor 0) +
-            BandVectors.2 (z.predecessor 0) (z.predecessor z.parentSlot.succ)))) :
-      ProperBandQuadruple z.predecessor ∧
-        z.predecessor 0 = A.1.1 ∧
-        z.predecessor z.parentSlot.succ = B.1.1 ∧
-        TileCentroid W - TileCentroid V =
-          (1 / 2 : ℝ) • GaussianRealPoint
-            ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *
-              (BandVectors.1 (z.predecessor z.parentSlot.succ) (z.predecessor 0) +
-                BandVectors.1 (z.predecessor 0) (z.predecessor z.parentSlot.succ))) ∧
-        pW - pV = (1 / 2 : ℝ) • GaussianRealPoint
-          ((-⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *
-            (BandVectors.2 (z.predecessor z.parentSlot.succ) (z.predecessor 0) +
-              BandVectors.2 (z.predecessor 0) (z.predecessor z.parentSlot.succ))) ∧
-        SubtileLatticeAdjacent A B V W f g := PresentedRowAdjacencyGeometry.sub z A B V W f g pV
-            pW hV hW hf hg hr h0 hj hc hs
-  have left (r' : Fin 4 → CircleCoordinates) (j : Fin 3) (e : Bool)
-      (hr' : ProperBandQuadruple r')
-      (h0 : r' 0 = bundle.normalizedFixedCircle.1.1)
-      (heq : C'.1.1 = bundle.normalizedFixedCircle.1.1)
-      (hc : TileCentroid (bundle.pieces bundle.selectedSlot bundle.selectedSign) -
-          TileCentroid bundle.normalizedFixed =
-        (if e = true then (1 : ℝ) else -1) •
-          GaussianRealPoint (BandVectors.1 (r' j.succ) (r' 0)))
-      (hs : p - bundle.normalizedFixedSlope =
-        (if e = true then (1 : ℝ) else -1) •
-          GaussianRealPoint (BandVectors.2 (r' j.succ) (r' 0))) :
-      C' = bundle.normalizedFixedCircle ∧
-        LeftLatticeAdjacent bundle.normalizedFixedCircle bundle.normalizedFixed
-          (bundle.pieces bundle.selectedSlot bundle.selectedSign)
-          bundle.normalizedFixedFunction
-          (bundle.functions bundle.selectedSlot bundle.selectedSign) :=
-              PresentedRowAdjacencyGeometry.left C D T N h k x bundle C' p hp selected_odometer
-              r' j e hr' h0 heq hc hs
+  have row_geometry := PresentedRowAdjacencyGeometry.row_geometry C D T N h k x bundle placement
+  have sub := PresentedRowAdjacencyGeometry.sub
+  have left := PresentedRowAdjacencyGeometry.left C D T N h k x bundle C' p hp selected_odometer
   obtain ⟨a13, a12, a31, a23, a01, a02, a03, sum12, sum13, sum23⟩ :=
     P4387T1ParentSlopeNormalForms q cfg
   simp only [q] at a13 a12 a31 a23 a01 a02 a03 sum12 sum13 sum23
@@ -1266,8 +1197,8 @@ theorem P4418T3PresentedRowAdjacency :
         (A B : BandCircle) (V W : ProtoTile) (f g : PartialOdometer)
         (pV pW : ℝ × ℝ) =>
       ProperBandQuadruple z.predecessor ∧
-      z.predecessor 0 = A.1.1 ∧
-      z.predecessor z.parentSlot.succ = B.1.1 ∧
+      z.predecessor 0 = A.val.val ∧
+      z.predecessor z.parentSlot.succ = B.val.val ∧
       TileCentroid W - TileCentroid V =
         (1 / 2 : ℝ) • GaussianRealPoint
           ((⟨0, 1⟩ : GaussianInt) ^ z.rotation.val *

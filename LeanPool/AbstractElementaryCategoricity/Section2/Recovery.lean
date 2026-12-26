@@ -34,13 +34,13 @@ def ValidOrdCode (lam : Cardinal.{u}) : Type u :=
 /-- The replacement bound on all valid ordinal codes (Proposition 2.3). -/
 noncomputable def canBound (lam : Cardinal.{u}) : Cardinal.{u} :=
   Cardinal.sum (fun (c : ValidOrdCode lam) =>
-    spectrumBound (Classical.choose c.2.decodes))
+    spectrumBound (Classical.choose c.property.decodes))
 
 theorem spectrumBound_le_canBound {lam : Cardinal.{u}}
     (c : OrdCode lam) [hc : IsValidCode lam c.2] :
     spectrumBound (Classical.choose hc.decodes) ≤ canBound lam :=
   le_sum (fun (c : ValidOrdCode lam) =>
-    spectrumBound (Classical.choose c.2.decodes)) ⟨c, hc⟩
+    spectrumBound (Classical.choose c.property.decodes)) ⟨c, hc⟩
 
 /-- The canonical small code of an AEC at Löwenheim–Skolem bound `lam`. -/
 def aecCode (K : AbstractElementaryClass.{u}) (lam : Cardinal.{u}) : SmallCode K.τ lam where

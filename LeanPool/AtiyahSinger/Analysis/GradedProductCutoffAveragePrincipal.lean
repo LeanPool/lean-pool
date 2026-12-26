@@ -70,6 +70,21 @@ variable [T2Space G] [T2Space H]
   {μ : Measure M} [IsSmoothPositiveMeasure (n := n) μ]
   {ν : Measure N} [IsSmoothPositiveMeasure (n := m) ν]
 
+omit [T2Space M] [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
+private theorem bijective_of_elliptic_tail
+    {E F : M → Type*} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℂ (E x)]
+    [∀ x, NormedAddCommGroup (F x)] [∀ x, NormedSpace ℂ (F x)]
+    (g : SmoothCotangentMetric (n := n) (M := M)) (p a : GlobalSymbolFunction (n := n) E F)
+    (ha : IsEllipticGlobalSymbol E F a) (R : ℝ) (hR : 0 < R)
+    (htail : ∀ x ξ, R ≤ g.length x ξ → p x ξ = a x ξ) :
+    ∀ x ξ, R ≤ g.length x ξ → Function.Bijective (p x ξ) := by
+  intro x ξ hξ
+  rw [htail x ξ hξ]
+  apply ha x ξ
+  intro hz
+  have hzero := (g.length_eq_zero_iff x ξ).mpr hz
+  linarith
+
 -- The extended limit accommodates the actual averaged homogeneous elliptic cutoff principal data.
 /-- The specified cutoff PDO has actual homogeneous elliptic principal data after averaging. -/
 theorem exists_gradedProductCutoff_ellipticHomogeneous_average
@@ -202,14 +217,6 @@ theorem exists_gradedProductCutoff_ellipticHomogeneous_average
   let := modelTopology (EuclideanSpace ℂ (Fin E₁.rank)) E₁.Fiber
   let := modelTopology (EuclideanSpace ℂ (Fin F₀.rank)) F₀.Fiber
   let := modelTopology (EuclideanSpace ℂ (Fin F₁.rank)) F₁.Fiber
-  let i₀ (g : G × H) (x : M × N) :=
-    LinearEquiv.ofBijective (σ₀.linearMap g.1 x.1) (σ₀.linearMap_bijective g.1 x.1)
-  let i₁ (g : G × H) (x : M × N) :=
-    LinearEquiv.ofBijective (σ₁.linearMap g.1 x.1) (σ₁.linearMap_bijective g.1 x.1)
-  let j₀ (g : G × H) (x : M × N) :=
-    LinearEquiv.ofBijective (τ₀.linearMap g.2 x.2) (τ₀.linearMap_bijective g.2 x.2)
-  let j₁ (g : G × H) (x : M × N) :=
-    LinearEquiv.ofBijective (τ₁.linearMap g.2 x.2) (τ₁.linearMap_bijective g.2 x.2)
   let : ChartedSpace (VG × VH) (G × H) := prodChartedSpace VG G VH H
   let : MulAction (G × H) M :=
     MulAction.compHom M (ContinuousMonoidHom.fst G H).toMonoidHom
@@ -224,36 +231,15 @@ theorem exists_gradedProductCutoff_ellipticHomogeneous_average
   let := contMDiffSMul_euclideanProduct (n := n) (m := m)
     (VG := VG) (VH := VH) (G := G) (H := H) M N
   let := isSmoothPositiveMeasure_prod (n := n) (m := m) μ ν
-  let pa := h₀.symbolSpaceAdjoint h₁ p
-  let qa := k₀.symbolSpaceAdjoint k₁ q
-  let c := EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := n) (m := m)
-  let l (ξ : EuclideanSpace ℝ (Fin (n + m)) →L[ℝ] ℝ) :=
-    (ξ.comp c.symm.toContinuousLinearMap).comp
-      (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin m)))
-  let r (ξ : EuclideanSpace ℝ (Fin (n + m)) →L[ℝ] ℝ) :=
-    (ξ.comp c.symm.toContinuousLinearMap).comp
-      (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin m)))
   let : IsManifold 𝓘(ℝ, VG × VH) ∞ (G × H) := by
     rw [modelWithCornersSelf_prod]
     exact IsManifold.prod G H
+  intro i₀ i₁ j₀ j₁ pa qa c l r S T σ τ e f he hf hσ hτ
   dsimp only
-  intro S T σ τ e f he hf hσ hτ
   let ρ := Measure.haarMeasure (⊤ : TopologicalSpace.PositiveCompacts (G × H))
   let : IsProbabilityMeasure ρ := ⟨Measure.haarMeasure_self⟩
-  have hpBij (x : M) (ξ : CotangentFiber (n := n) x) (hξ : R₁ ≤ g.length x ξ) :
-      Function.Bijective (p.val x ξ) := by
-    rw [hpTail x ξ hξ]
-    apply ha₀ x ξ
-    intro hz
-    have hzero := (g.length_eq_zero_iff x ξ).mpr hz
-    linarith
-  have hqBij (y : N) (ξ : CotangentFiber (n := m) y) (hξ : R₂ ≤ k.length y ξ) :
-      Function.Bijective (q.val y ξ) := by
-    rw [hqTail y ξ hξ]
-    apply hb₀ y ξ
-    intro hz
-    have hzero := (k.length_eq_zero_iff y ξ).mpr hz
-    linarith
+  have hpBij := bijective_of_elliptic_tail g p.val a₀.val ha₀ R₁ hR₁ hpTail
+  have hqBij := bijective_of_elliptic_tail k q.val b₀.val hb₀ R₂ hR₂ hqTail
   obtain ⟨δ, hδ, hδone, Rb, hRb, hbij⟩ :=
     exists_productCutoff_average_bijective_at_infinity E₀ E₁ F₀ F₁ σ₀ σ₁ τ₀ τ₁
       p.val pa.val q.val qa.val hp hpi hq hqi C D g k gInv kInv h₀ h₁ k₀ k₁

@@ -13,6 +13,8 @@ public import LeanPool.AtiyahSinger.Geometry.CotangentMetric
 import LeanPool.AtiyahSinger.Analysis.CosphereRegularity
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
+import LeanPool.AtiyahSinger.Analysis.AtlasGlobalSymbolTopology
+
 /-!
 # Homogeneous principal data on locally finite-rank smooth bundles
 
@@ -363,15 +365,8 @@ theorem atlasRegularizedSymbol_principalClass_eq_iff
   The argument compares the same original bundles. When n=0 both sides
   are vacuous or zero, without identifying different source/target bundles. -/
   classical
-  have hopen (c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
-      (i : A.Index) (j : B.Index) : IsOpen (atlasSymbolChartDomain A B c i j) := by
-    simpa only [atlasSymbolChartDomain, Set.preimage_inter, Set.inter_assoc] using
-      c.continuousOn_symm.isOpen_inter_preimage c.open_target
-        ((A.chart i).open_baseSet.inter (B.chart j).open_baseSet)
   have hrestrict {U V : Set (EuclideanSpace ℝ (Fin n))} {r q : ℕ} {l : ℝ}
-      {p : SymbolFunction n r q} (hp : IsSymbol U l p) (hVU : V ⊆ U) : IsSymbol V l p :=
-    ⟨hp.1.mono (Set.prod_mono hVU subset_rfl),
-      fun K hK hc i j ↦ hp.2 K (hK.trans hVU) hc i j⟩
+      {p : SymbolFunction n r q} (hp : IsSymbol U l p) (hVU : V ⊆ U) := hp.restrict hVU
   have hcov_ne (c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
       (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) M)
       (z : EuclideanSpace ℝ (Fin n)) (hz : z ∈ c.target)
@@ -451,7 +446,7 @@ theorem atlasRegularizedSymbol_principalClass_eq_iff
     have hz : c x ∈ V :=
       ⟨⟨c.map_source hx, by simpa only [Set.mem_preimage, c.left_inv hx] using hi⟩,
         by simpa only [Set.mem_preimage, c.left_inv hx] using hj⟩
-    obtain ⟨K, hK, hzK, hKV⟩ := exists_compact_subset (hopen c i j) hz
+    obtain ⟨K, hK, hzK, hKV⟩ := exists_compact_subset (isOpen_atlasSymbolChartDomain A B c i j) hz
     have hint : interior K ⊆ V := interior_subset.trans hKV
     obtain ⟨Rg, hRg, hag⟩ := hrecovery g a c hc i j K hK hKV
     obtain ⟨Rk, hRk, hbk⟩ := hrecovery k b c hc i j K hK hKV
@@ -541,7 +536,8 @@ theorem atlasRegularizedSymbol_principalClass_eq_iff
     refine ⟨hd, ?_⟩
     intro K hKV hK α β
     -- Both metric cutoffs agree on one enlarged base neighborhood above a common radius.
-    obtain ⟨K', hK', hKK', hK'V⟩ := exists_compact_between hK (hopen c i j) hKV
+    obtain ⟨K', hK', hKK', hK'V⟩ :=
+      exists_compact_between hK (isOpen_atlasSymbolChartDomain A B c i j) hKV
     obtain ⟨Rg, hRg, hag⟩ := hrecovery g a c hc i j K' hK' hK'V
     obtain ⟨Rk, hRk, hbk⟩ := hrecovery k b c hc i j K' hK' hK'V
     let R := max Rg Rk

@@ -24,6 +24,6 @@ namespace LPP.NoThreeGeodesics
 
 /-- `∇g(ξ)`, equation `eq:face`: the ambient differential representing the gradient. -/
 noncomputable def shapeGradient (g : DifferentiableShape) (ξ : Direction) :=
-  fderiv ℝ (quadrantExtension g.1) (quadrantInclusion ξ.1)
+  fderiv ℝ (quadrantExtension g.val) (quadrantInclusion ξ.val)
 
 end LPP.NoThreeGeodesics

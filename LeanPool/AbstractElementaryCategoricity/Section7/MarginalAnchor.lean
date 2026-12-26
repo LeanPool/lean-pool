@@ -199,7 +199,7 @@ theorem infra_78_tiedFreeMixed_trans
         obtain ⟨W0, hW0⟩ := infra_78_move_query_mixed g hg hνμ seq W (hW.trans_lt hιν)
         have ht := hXA seq W W0 hκ hWτ (hW.trans_lt hιν) hW0
         refine le_trans ?_ (seq.few_exceptions W0 hWτ)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext
@@ -207,7 +207,7 @@ theorem infra_78_tiedFreeMixed_trans
             exact this)
         have e1 := P.scheme.diagram_symm _ _ _ _ ht
         have e2 := P.scheme.diagram_trans _ _ _ _ _ _ e1 hgood
-        have e3 := P.scheme.diagram_trans _ _ _ _ _ _ e2 (hW0 j.1)
+        have e3 := P.scheme.diagram_trans _ _ _ _ _ _ e2 (hW0 j.val)
         erw [infra_78_anchored_refl (q.restrict f hf) W] at e3
         exact e3 }
   have hκb : b.τ + ℵ₀ < #b.κIndex := (add_le_add hι le_rfl).trans_lt hκ

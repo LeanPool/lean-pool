@@ -97,7 +97,7 @@ theorem infra_82_reflect_small_type {K : AbstractElementaryClass.{u}}
   have hinfM : ℵ₀ ≤ M₁.μ := W.eligible_infinite M₁.μ M₁.hμ
   have hlt2 : M₂.μ < N₂.μ := hMeq ▸ hNeq ▸ hlt
   have hfin : Finite M₁.bIdx := Finite.of_equiv _ (M₁.realEq.trans (P.arity M₁.hμ M₁.X)).symm
-  have hb : #M₁.bIdx < M₁.μ := (Cardinal.lt_aleph0_of_finite _).trans_le hinfM
+  have hb : #M₁.bIdx < M₁.μ := (Cardinal.mk_lt_aleph0 _).trans_le hinfM
   have hγ : #γ < M₁.μ := hZ.1
   have hγ₂ : #γ₂ < M₁.μ := by rw [hMeq]; exact hZ₂.1
   have hb1 : #((M₁.bIdx ⊕ ι) ⊕ γ) < M₁.μ := by

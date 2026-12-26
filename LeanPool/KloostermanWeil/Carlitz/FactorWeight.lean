@@ -48,38 +48,38 @@ theorem etaPoly_multiset_prod_of_monic
 noncomputable def factorWeight
     (p : ℕ) [Fact p.Prime] (t : ZMod p) {n : ℕ}
     (s : FactorData p n) : ℂ :=
-  (s.1.map (etaPoly p t)).prod
+  (s.val.map (etaPoly p t)).prod
 
 theorem etaPoly_eq_factorWeight
     (p n : ℕ) [Fact p.Prime] (t : ZMod p)
     (f : MonicDeg p n) :
-    etaPoly p t f.1 =
+    etaPoly p t f.val =
       factorWeight p t (factorDataOf p n f) := by
-  let s := UniqueFactorizationMonoid.normalizedFactors f.1
+  let s := UniqueFactorizationMonoid.normalizedFactors f.val
   have hmonic : ∀ q ∈ s, q.Monic := by
     intro q hq
     have hnorm := UniqueFactorizationMonoid.normalize_normalized_factor q hq
     exact (normalize_eq_self_iff_monic
       (UniqueFactorizationMonoid.ne_zero_of_mem_normalizedFactors hq)).mp hnorm
-  have hprod : s.prod = f.1 := by
+  have hprod : s.prod = f.val := by
     dsimp [s]
-    rw [UniqueFactorizationMonoid.prod_normalizedFactors_eq f.2.1.ne_zero,
-      f.2.1.normalize_eq_self]
+    rw [UniqueFactorizationMonoid.prod_normalizedFactors_eq f.property.1.ne_zero,
+      f.property.1.normalize_eq_self]
   unfold factorWeight
   have hval :
-      (factorDataOf p n f).1 =
-        UniqueFactorizationMonoid.normalizedFactors f.1 := by
+      (factorDataOf p n f).val =
+        UniqueFactorizationMonoid.normalizedFactors f.val := by
     rfl
   rw [hval]
-  change etaPoly p t f.1 =
-    ((UniqueFactorizationMonoid.normalizedFactors f.1).map
+  change etaPoly p t f.val =
+    ((UniqueFactorizationMonoid.normalizedFactors f.val).map
       (etaPoly p t)).prod
   calc
-    etaPoly p t f.1 = etaPoly p t s.prod := by
+    etaPoly p t f.val = etaPoly p t s.prod := by
       exact congrArg (etaPoly p t) hprod.symm
     _ = (s.map (etaPoly p t)).prod :=
       etaPoly_multiset_prod_of_monic p t s hmonic
-    _ = ((UniqueFactorizationMonoid.normalizedFactors f.1).map
+    _ = ((UniqueFactorizationMonoid.normalizedFactors f.val).map
           (etaPoly p t)).prod := by
       rfl
 

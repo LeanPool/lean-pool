@@ -165,9 +165,9 @@ theorem sq_eq_on_preconnected_eq {X : Type*} [TopologicalSpace X] {s : Set X}
     ∀ x ∈ s, f x = g x := by
   have hpc : PreconnectedSpace s := isPreconnected_iff_preconnectedSpace.mp hs
   have hfc : Continuous fun x : s => f x :=
-    hf.comp_continuous continuous_subtype_val fun x => x.2
+    hf.comp_continuous continuous_subtypeVal fun x => x.property
   have hgc : Continuous fun x : s => g x :=
-    hg.comp_continuous continuous_subtype_val fun x => x.2
+    hg.comp_continuous continuous_subtypeVal fun x => x.property
   -- The "equal" set `A` and the "opposite" set `B` inside the subtype `s`.
   set A : Set s := {x | f x = g x} with hA
   set B : Set s := {x | f x = -g x} with hB
@@ -181,7 +181,7 @@ theorem sq_eq_on_preconnected_eq {X : Type*} [TopologicalSpace X] {s : Set X}
     ext x
     simp only [Set.mem_union, hA, hB, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
     have hprod : (f x - g x) * (f x + g x) = 0 := by
-      have h := hfg x x.2; linear_combination h
+      have h := hfg x x.property; linear_combination h
     rcases mul_eq_zero.mp hprod with h | h
     · exact Or.inl (sub_eq_zero.mp h)
     · exact Or.inr (eq_neg_of_add_eq_zero_left h)
@@ -190,7 +190,7 @@ theorem sq_eq_on_preconnected_eq {X : Type*} [TopologicalSpace X] {s : Set X}
     rw [Set.disjoint_iff]
     rintro x ⟨hxA, hxB⟩
     simp only [hA, hB, Set.mem_ofPred_eq] at hxA hxB
-    exact absurd (by linear_combination (hxB - hxA) / (2 : ℂ)) (hg0 x x.2)
+    exact absurd (by linear_combination (hxB - hxA) / (2 : ℂ)) (hg0 x x.property)
   -- Hence `Aᶜ = B`, so `A` is clopen; being nonempty (`x₀`) it is everything.
   have hAc : Aᶜ = B := by
     ext x

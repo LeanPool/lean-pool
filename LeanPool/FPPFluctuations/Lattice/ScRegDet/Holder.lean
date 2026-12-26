@@ -96,7 +96,7 @@ theorem differentiableAt_slopeCost_of_secondDiff_le_rpow (μ : PtNorm 1) {e C T 
     _ = _ := by rw [Real.rpow_sub_one hu.ne', ← mul_div_assoc, mul_assoc]
 
 private theorem scRegDet_abs_deriv_le (μ : PtNorm 1) (t : ℝ) :
-    |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) := by
+    |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) := by
   rw [← Real.norm_eq_abs]
   apply norm_deriv_le_of_lip' (apply_nonneg _ _)
   filter_upwards with s
@@ -108,7 +108,7 @@ theorem abs_deriv_slopeCost_sub_le_of_secondDiff_le_rpow (μ : PtNorm 1) {e C : 
     (h : ∀ t : ℝ, |t| ≤ 2 → ∀ u : ℝ, 0 < u → u ≤ 1 → secondDiff μ t u ≤ C * u ^ e) :
     ∃ C' : ℝ, 0 < C' ∧ ∀ s ∈ Icc (-2 : ℝ) 2, ∀ t ∈ Icc (-2 : ℝ) 2,
       |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C' * |s - t| ^ (e - 1) := by
-  let L : ℝ := μ.1 (pt2 0 1)
+  let L : ℝ := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   let M : ℝ := max (4 * C) (2 * L + 1)
   have hM : 0 < M := (by linarith only [hL] : 0 < 2 * L + 1).trans_le (le_max_right _ _)
@@ -152,8 +152,8 @@ theorem abs_deriv_slopeCost_sub_le_of_secondDiff_le_rpow (μ : PtNorm 1) {e C : 
 
 /-- Restrict the slope estimates to the charts used to cover the Euclidean circle. -/
 theorem isC1HolderOnCircle_of_secondDiff_le_rpow (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) {e C : ℝ} (he : 1 < e) (he' : e ≤ 2)
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) {e C : ℝ} (he : 1 < e) (he' : e ≤ 2)
     (h : ∀ t : ℝ, |t| ≤ 2 → ∀ u : ℝ, 0 < u → u ≤ 1 → secondDiff μ t u ≤ C * u ^ e) :
     IsC1HolderOnCircle μ (e - 1) := by
   have hsub : Icc (-1 : ℝ) 1 ⊆ Icc (-2 : ℝ) 2 :=

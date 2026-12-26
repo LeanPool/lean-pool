@@ -44,7 +44,7 @@ private theorem parametric_prim {p : P} {x : ℝ} {g : P → ℝ → E} (hg : Pa
     exact ((show Parametric n g z.1 (ρ z.2) from huv (show (z.1, (ρ z.2 : ℝ)) ∈ _ from
       ⟨hz.1, hsv (ρ z.2).property⟩)).continuousAt.comp
       (f := fun z : P × ℝ => (z.1, (ρ z.2 : ℝ)))
-      (continuousAt_fst.prodMk (((continuous_subtype_val.comp continuous_projIcc).comp
+      (continuousAt_fst.prodMk (((continuous_subtypeVal.comp continuous_projIcc).comp
         continuous_snd).continuousAt))).continuousWithinAt
   let H q (t : ℝ) := ∫ r in x..t, G q r
   -- G is the clipped-in-time version. Its primitive H is continuous,
@@ -53,9 +53,9 @@ private theorem parametric_prim {p : P} {x : ℝ} {g : P → ℝ → E} (hg : Pa
     refine continuousOn_iff_continuous_domRestrict.mpr
       (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
         (f := fun z : D => G z.val.1) ?_
-        (continuous_snd.comp continuous_subtype_val))
+        (continuous_snd.comp continuous_subtypeVal))
     exact hc.comp_continuous
-      ((continuous_fst.comp (continuous_subtype_val.comp continuous_fst)).prodMk continuous_snd)
+      ((continuous_fst.comp (continuous_subtypeVal.comp continuous_fst)).prodMk continuous_snd)
       (fun z => ⟨z.1.property.1, trivial⟩)
   have hpc : Parametric (n + 1) H p x := by
     let L := ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)

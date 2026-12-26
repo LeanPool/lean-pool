@@ -314,7 +314,7 @@ theorem firstCoordinateCoefficientEval_injective
     Function.Injective (firstCoordinateCoefficientEval f) := by
   let : IsDomain (PlaneCurveCoordinateRing f) := planeCurveCoordinateRing_isDomain hf
   let remaining := {i : Fin 2 // i ≠ 1}
-  have remaining_value_zero (i : remaining) : i.1 = 0 := by
+  have remaining_value_zero (i : remaining) : i.val = 0 := by
     omega
   let : Subsingleton remaining :=
     ⟨fun i j ↦ Subtype.ext ((remaining_value_zero i).trans (remaining_value_zero j).symm)⟩

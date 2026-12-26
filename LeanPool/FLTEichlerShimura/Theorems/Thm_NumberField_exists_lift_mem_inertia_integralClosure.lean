@@ -171,7 +171,7 @@ theorem solution
       exact congrArg (fun z : 𝔅 => (z : ℚ̄)) (hb g)
     obtain ⟨y, hy⟩ := hb'
     have hyint : IsIntegral ℤ y := by
-      obtain ⟨p, hp, hp0⟩ := (b.2 : IsIntegral ℤ (b : ℚ̄))
+      obtain ⟨p, hp, hp0⟩ := (b.property : IsIntegral ℤ (b : ℚ̄))
       refine ⟨p, hp, (algebraMap L ℚ̄).injective ?_⟩
       rw [Polynomial.hom_eval₂, map_zero, hy]
       convert hp0 using 2
@@ -213,7 +213,7 @@ theorem solution
     rw [Ideal.Quotient.eq, hres, hσ₁L, ← map_sub, hmemQ]
     exact hτ' x
   let φ : (𝔅 ⧸ 𝔔) ≃ₐ[𝓞 L ⧸ Q] (𝔅 ⧸ 𝔔) :=
-    AlgEquiv.ofRingEquiv (f := (φ₀ : (𝔅 ⧸ 𝔔) ≃+* (𝔅 ⧸ 𝔔))) (by
+    AlgEquiv.ofCommutes (f := (φ₀ : (𝔅 ⧸ 𝔔) ≃+* (𝔅 ⧸ 𝔔))) (by
       intro a
       obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
       rw [Ideal.Quotient.algebraMap_mk_of_liesOver]

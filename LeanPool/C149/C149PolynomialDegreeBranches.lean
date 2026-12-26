@@ -30,8 +30,22 @@ def trunc (p : R[X]) (d : ℕ) : R[X] :=
 
 @[simp] theorem coeff_trunc (p : R[X]) (d i : ℕ) :
     (trunc p d).coeff i = if i ≤ d then p.coeff i else 0 := by
-  simp only [trunc, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq',
-    Finset.mem_range, Nat.lt_succ_iff]
+  classical
+  simp only [trunc, finsetSum_coeff, coeff_monomial, Finsupp.single_apply]
+  by_cases hi : i ≤ d
+  · rw [ite_eq_left hi]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro j hj hji
+      simp only [ite_eq_right (Ne.symm hji)]
+    · simp [hi]
+  · rw [ite_eq_right hi]
+    apply Finset.sum_eq_zero
+    intro j hj
+    simp only [ite_eq_right_iff]
+    intro hji
+    subst j
+    exact (hi (by simpa using (Finset.mem_range.mp hj))).elim
 
 theorem natDegree_trunc_le (p : R[X]) (d : ℕ) :
     (trunc p d).natDegree ≤ d := by

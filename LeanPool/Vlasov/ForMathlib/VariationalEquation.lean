@@ -159,8 +159,8 @@ lemma picardSum_continuous_param_Icc_joint
     ContinuousOn (fun p : Z × ℝ => ∑' n, picardIter (𝒜 p.1) x₀ n p.2)
       (Set.univ ×ˢ Set.Icc (0 : ℝ) T) := by
   set cl : ℝ → ℝ := fun s => ↑(Set.projIcc 0 T hT s) with hcl
-  have hcl_cont : Continuous cl := continuous_subtype_val.comp continuous_projIcc
-  have hcl_mem : ∀ s, cl s ∈ Set.Icc (0 : ℝ) T := fun s => (Set.projIcc 0 T hT s).2
+  have hcl_cont : Continuous cl := continuous_subtypeVal.comp continuous_projIcc
+  have hcl_mem : ∀ s, cl s ∈ Set.Icc (0 : ℝ) T := fun s => (Set.projIcc 0 T hT s).property
   have hcl_eq : ∀ s ∈ Set.Icc (0 : ℝ) T, cl s = s := by
     intro s hs; change (↑(Set.projIcc 0 T hT s) : ℝ) = s; rw [Set.projIcc_of_mem hT hs]
   set 𝒜c : Z → ℝ → (E →L[ℝ] E) := fun z s => 𝒜 z (cl s) with h𝒜c

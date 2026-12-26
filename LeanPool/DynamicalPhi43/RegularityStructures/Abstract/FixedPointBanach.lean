@@ -200,8 +200,8 @@ theorem exists_unique_fixedPoint_of_ball [CompleteSpace X] (𝒦 : 𝓚) {c L R 
   have hK : (0 : ℝ) ≤ c * L := mul_nonneg hc hL
   have hcontr : ContractingWith ⟨c * L, hK⟩ (hmaps.restrict f s s) := by
     refine ⟨by exact_mod_cast hcL, LipschitzWith.of_dist_le_mul fun a b => ?_⟩
-    have ha : ‖(a : X)‖ ≤ R := mem_closedBall_zero_iff.1 a.2
-    have hb : ‖(b : X)‖ ≤ R := mem_closedBall_zero_iff.1 b.2
+    have ha : ‖(a : X)‖ ≤ R := mem_closedBall_zero_iff.1 a.property
+    have hb : ‖(b : X)‖ ≤ R := mem_closedBall_zero_iff.1 b.property
     rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm]
     exact norm_sub_le_of_lipschitz_ball 𝒦 hc h𝒦 hF v ha hb
   have h0s : (0 : X) ∈ s := mem_closedBall_self hR0

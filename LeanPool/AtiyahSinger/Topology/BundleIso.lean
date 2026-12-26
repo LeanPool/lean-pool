@@ -236,7 +236,7 @@ theorem Hom.continuous_inverse (f : Hom E F)
     have heinv : Continuous (fun y : U ↦
         (⟨y.val, (eLin y.val y.property.1).symm v⟩ : TotalSpace Unit E)) := by
       have hc := e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-        (continuous_subtype_val.prodMk (continuous_const (y := v)))
+        (continuous_subtypeVal.prodMk (continuous_const (y := v)))
         (fun y : U ↦ e.mem_target.mpr y.property.1)
       apply hc.congr
       intro y
@@ -267,14 +267,14 @@ theorem Hom.continuous_inverse (f : Hom E F)
     rw [continuousOn_iff_continuous_domRestrict]
     let base : W → U := fun z ↦ ⟨z.val.proj, z.property⟩
     have hbase : Continuous base :=
-      ((continuous_proj (E := F)).comp continuous_subtype_val).subtype_mk _
+      ((continuous_proj (E := F)).comp continuous_subtypeVal).subtype_mk _
     have hcoords : Continuous (fun z : W ↦ (d z.val).2) :=
       continuous_snd.comp (d.toOpenPartialHomeomorph.continuousOn.comp_continuous
-        continuous_subtype_val (fun z : W ↦ d.mem_source.mpr z.property.2))
+        continuous_subtypeVal (fun z : W ↦ d.mem_source.mpr z.property.2))
     have hvalues : Continuous (fun z : W ↦ (A (base z)).symm (d z.val).2) :=
       (hB.comp hbase).clm_apply hcoords
     have hc := e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-      (((continuous_proj (E := F)).comp continuous_subtype_val).prodMk hvalues)
+      (((continuous_proj (E := F)).comp continuous_subtypeVal).prodMk hvalues)
       (fun z : W ↦ e.mem_target.mpr z.property.1)
     apply hc.congr
     intro z

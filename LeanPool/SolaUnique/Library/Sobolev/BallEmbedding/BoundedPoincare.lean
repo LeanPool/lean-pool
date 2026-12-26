@@ -262,9 +262,9 @@ theorem E5_bound {n : ℕ} (i : Fin n) {D : TopologicalSpace.Opens (Fin n → �
       ENNReal.ofReal (2 * R + 2) *
         eLpNorm (⇑w.grad) (ENNReal.ofReal r) (volume.restrict (D : Set (Fin n → ℝ))) := by
   have hv : Continuous fun w : SobolevSpace D r => w.value :=
-    continuous_fst.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtype_val)
+    continuous_fst.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtypeVal)
   have hg : Continuous fun w : SobolevSpace D r => w.grad :=
-    continuous_snd.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtype_val)
+    continuous_snd.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtypeVal)
   have hT : IsClosed {w : SobolevSpace D r | ‖w.value‖ₑ ≤ ENNReal.ofReal (2 * R + 2) * ‖w.grad‖ₑ} :=
     isClosed_le (continuous_eNorm.comp hv)
       ((ENNReal.continuous_const_mul ENNReal.ofReal_ne_top).comp (continuous_eNorm.comp hg))
@@ -297,7 +297,7 @@ theorem norm_le_grad_of_memW10_boundedOpen {n : ℕ} (hn : 1 ≤ n) (r : ℝ) [F
           (volume.restrict (D : Set (Fin n → ℝ))) := by
   obtain ⟨R, hR, hDR⟩ := hD.subset_closedBall_lt 0 0
   refine ⟨Real.toNNReal (2 * R + 2), fun w => ?_⟩
-  refine E5_bound ⟨0, hn⟩ hR.le (fun x hx => ?_) w.2
+  refine E5_bound ⟨0, hn⟩ hR.le (fun x hx => ?_) w.property
   have hx' := mem_closedBall_zero_iff.1 (hDR hx)
   exact (Real.norm_eq_abs (x ⟨0, hn⟩) ▸ norm_le_pi_norm x ⟨0, hn⟩).trans hx'
 

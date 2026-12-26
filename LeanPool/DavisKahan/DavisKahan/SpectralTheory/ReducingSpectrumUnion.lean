@@ -223,7 +223,7 @@ theorem reducesSubspace_of_isSelfAdjoint_of_invariant
     have h : Uᗮ.starProjection (x : E) = (x : E) - U.starProjection (x : E) :=
       Submodule.starProjection_orthogonal_apply U (x : E)
     rw [h]
-    exact A.domain.sub_mem x.2 (hproj x)
+    exact A.domain.sub_mem x.property (hproj x)
   exact TauCeti.LinearPMap.ReducesSubspace.of_components hproj hperp hinv
     (invariantSubspace_orthogonal_of_isSelfAdjoint hA hproj hinv)
 

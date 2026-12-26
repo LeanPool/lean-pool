@@ -1010,7 +1010,7 @@ theorem exists_projection {Y : Type u} [NormedAddCommGroup Y] [NormedSpace 𝕜 
       ContinuousLinearMap.smulRight_apply, smul_smul]
   have hPmem : ∀ y, P y ∈ V := fun y => by
     rw [hPapply]
-    exact V.sum_mem fun i _ => V.smul_mem _ (M (u i)).2
+    exact V.sum_mem fun i _ => V.smul_mem _ (M (u i)).property
   -- `P` is the identity on `V`.
   have hPV : ∀ w : V, P (w : Y) = (w : Y) := fun w => by
     rw [hPapply]

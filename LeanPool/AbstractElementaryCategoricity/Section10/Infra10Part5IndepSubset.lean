@@ -77,7 +77,7 @@ theorem infra_10_5_indep_subset (K : AbstractElementaryClass.{u})
           _ = Model.card N := by simp [Model.card]
           _ = D.lam0 := hcardN
       have hyscard : #({z : M.carrier | z ∈ ys} : Set _) ≤ ℵ₀ :=
-        le_of_lt (Set.Finite.lt_aleph0 (List.finite_toSet ys))
+        le_of_lt (Set.Finite.mk_lt_aleph0 (List.finite_toSet ys))
       have hcovle : #covered ≤ D.lam0 := by
         refine (Cardinal.mk_union_le _ _).trans ?_
         exact Cardinal.add_le_of_le hinf hrange (hyscard.trans hinf)

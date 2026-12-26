@@ -336,7 +336,7 @@ step to a lower moment gains one order, a letter step to the previous level gain
 (level `0`, moment `0`) is `K_f + ∑d_i + m + ∑K_i ≤ K_*`. -/
 def b1wPosLadder (Kf : ℕ) (d : Fin Nw → ℕ) (i : B1WIndex ι h Nw m Ks) : ℕ :=
   Kf + (∑ l : Fin Nw, if i.1.val ≤ l.val then d l else 0) +
-    (b1wLevelMoments m Ks i.1 - (i.2.2.1.1.1 + i.2.2.1.1.2))
+    (b1wLevelMoments m Ks i.1 - (i.2.2.1.val.1 + i.2.2.1.val.2))
 
 end PositiveLadder
 

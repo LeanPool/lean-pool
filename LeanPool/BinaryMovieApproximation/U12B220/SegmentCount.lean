@@ -113,20 +113,20 @@ theorem eventual_whole_packet_card (f : Film) (l r : ℕ) (G : Set (Fin (l + r) 
         (Finset.mem_range.mp (Finset.mem_filter.mp hi).1) eq
     exact e ▸ p
   let g (i : L) : S :=
-    ⟨physicalAt a b i f, physical_center_up f a b l r (Finset.mem_filter.mp i.2).1,
-      (good _ (Finset.mem_filter.mp i.2).1).mp (Finset.mem_filter.mp i.2).2⟩
+    ⟨physicalAt a b i f, physical_center_up f a b l r (Finset.mem_filter.mp i.property).1,
+      (good _ (Finset.mem_filter.mp i.property).1).mp (Finset.mem_filter.mp i.property).2⟩
   have inj : Function.Injective g := by
     intro i j h
     apply Subtype.ext
     exact
       physicalAt_inj f a b
-        (Finset.mem_range.mp (Finset.mem_filter.mp (Finset.mem_filter.mp i.2).1).1)
-        (Finset.mem_range.mp (Finset.mem_filter.mp (Finset.mem_filter.mp j.2).1).1)
+        (Finset.mem_range.mp (Finset.mem_filter.mp (Finset.mem_filter.mp i.property).1).1)
+        (Finset.mem_range.mp (Finset.mem_filter.mp (Finset.mem_filter.mp j.property).1).1)
         (congrArg Subtype.val h)
   have surj : Function.Surjective g := by
     intro t
-    obtain ⟨i, im, eq, p⟩ := E _ t.2.1
-    exact ⟨⟨i, Finset.mem_filter.mpr ⟨im, p.mpr t.2.2⟩⟩, Subtype.ext eq⟩
+    obtain ⟨i, im, eq, p⟩ := E _ t.property.1
+    exact ⟨⟨i, Finset.mem_filter.mpr ⟨im, p.mpr t.property.2⟩⟩, Subtype.ext eq⟩
   let _ : Fintype S := sf.fintype
   have h := Fintype.card_congr (Equiv.ofBijective g ⟨inj, surj⟩)
   rw [Fintype.card_coe, ← Set.Finite.card_toFinset sf, ← Set.ncard_eq_toFinset_card _ sf] at h

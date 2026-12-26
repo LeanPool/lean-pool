@@ -196,7 +196,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     (hdata f hf).2.1
   have hPbd : ∀ f ∈ s, IsBoundedAtImInfty (P f) := fun f hf => (hdata f hf).2.2.1
   set vec : ↥(↑s : Set (ℍ → ℂ)) → ℕ → ↥K := fun w n =>
-    ⟨(qExpansion N (P (w : ℍ → ℂ))).coeff n, (hdata _ w.2).2.2.2 n⟩ with hvec_def
+    ⟨(qExpansion N (P (w : ℍ → ℂ))).coeff n, (hdata _ w.property).2.2.2 n⟩ with hvec_def
   have hpad : ∀ (g : ↥(↑s : Set (ℍ → ℂ)) → ℂ),
       (∑ w : ↥(↑s : Set (ℍ → ℂ)), g w • P (w : ℍ → ℂ)) =
         (∑ w : ↥(↑s : Set (ℍ → ℂ)), g w • (w : ℍ → ℂ)) * ModularForm.discriminant ^ m := by
@@ -214,7 +214,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     have hq0 : qExpansion N (∑ w : ↥(↑s : Set (ℍ → ℂ)), g w • P (w : ℍ → ℂ)) = 0 := by
       rw [hsum0, qExpansion_zero_fn]
     rw [qExpansion_finsetSum Finset.univ g (fun w => P (w : ℍ → ℂ))
-      (fun w _ => hPhol _ w.2) (fun w _ => hPper _ w.2) (fun w _ => hPbd _ w.2)] at hq0
+      (fun w _ => hPhol _ w.property) (fun w _ => hPper _ w.property) (fun w _ => hPbd _ w.property)] at hq0
     have h2 := congrArg (fun S => PowerSeries.coeff n S) hq0
     simpa [PowerSeries.coeff_smul, smul_eq_mul] using h2
   have hlift : ∀ (a : ↥(↑s : Set (ℍ → ℂ)) → ↥K),
@@ -222,7 +222,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     intro a ha
     have hq0 : qExpansion N (∑ w : ↥(↑s : Set (ℍ → ℂ)), ((a w : ℂ)) • P (w : ℍ → ℂ)) = 0 := by
       rw [qExpansion_finsetSum Finset.univ (fun w => ((a w : ℂ))) (fun w => P (w : ℍ → ℂ))
-        (fun w _ => hPhol _ w.2) (fun w _ => hPper _ w.2) (fun w _ => hPbd _ w.2)]
+        (fun w _ => hPhol _ w.property) (fun w _ => hPper _ w.property) (fun w _ => hPbd _ w.property)]
       ext n
       simp only [map_sum, PowerSeries.coeff_smul, smul_eq_mul, map_zero]
       have h1 := congrArg (fun x : ↥K => (x : ℂ)) (ha n)
@@ -231,9 +231,9 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
       rfl
     have hfun0 : (∑ w : ↥(↑s : Set (ℍ → ℂ)), ((a w : ℂ)) • P (w : ℍ → ℂ)) = 0 := by
       rw [qExpansion_eq_zero_iff hN'
-        (periodic_finsetSum _ _ _ (fun w _ => hPper _ w.2))
-        (mdiff_finsetSum _ _ _ (fun w _ => hPhol _ w.2))
-        (bounded_finsetSum _ _ _ (fun w _ => hPbd _ w.2))] at hq0
+        (periodic_finsetSum _ _ _ (fun w _ => hPper _ w.property))
+        (mdiff_finsetSum _ _ _ (fun w _ => hPhol _ w.property))
+        (bounded_finsetSum _ _ _ (fun w _ => hPbd _ w.property))] at hq0
       exact hq0
     rw [hpad (fun w => ((a w : ℂ)))] at hfun0
     have hΔne : ∀ τ : ℍ, ((ModularForm.discriminant : ℍ → ℂ) ^ m) τ ≠ 0 := fun τ => by
@@ -267,14 +267,14 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
       obtain ⟨T, hTsub, hxT⟩ := Submodule.mem_span_finite_of_mem_span hxs
       have hTchoice : ∀ t ∈ T, ∃ n : ℕ, row n = t := fun t ht => hTsub ht
       choose idx hidx using hTchoice
-      refine ⟨T.attach.image fun t => idx t.1 t.2, Submodule.span_mono ?_ hxT⟩
+      refine ⟨T.attach.image fun t => idx t.val t.property, Submodule.span_mono ?_ hxT⟩
       intro t ht
       have ht' : t ∈ T := ht
       refine ⟨idx t ht', ?_, hidx t ht'⟩
       simp only [Finset.coe_image, Set.mem_image]
       exact ⟨⟨t, ht'⟩, by simp, rfl⟩
     choose Dfn hDfn using hchoice
-    refine ⟨F.attach.biUnion fun x => Dfn x.1 x.2, fun n => ?_⟩
+    refine ⟨F.attach.biUnion fun x => Dfn x.val x.property, fun n => ?_⟩
     have h1 : row n ∈ Submodule.span ↥K (F : Set (↥(↑s : Set (ℍ → ℂ)) → ↥K)) := by
       rw [hF]
       exact Submodule.subset_span ⟨n, rfl⟩

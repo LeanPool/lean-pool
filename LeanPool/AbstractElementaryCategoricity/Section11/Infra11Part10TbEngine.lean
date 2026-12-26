@@ -95,9 +95,9 @@ theorem infra_11_10_tb_engine (Arr : S → S → M → Prop)
     obtain ⟨hck, hmk⟩ := infra_78_engine_lim_eq s0 idM compM sop lop hmin hs
     simp only [← hc, ← hm] at hck hmk
     have hkk : m k k = idM := by rw [hmk]; simp
-    obtain ⟨hA, hC⟩ := hlop k hmin hs (fun j => c j.1) (fun i j => m i.1 j.1)
-      (fun i j hij => (IH j.1 j.2).1 i.1 hij) (fun i => (IH i.1 i.2).2.1)
-      (fun i j l hij hjl => (IH l.1 l.2).2.2 i.1 j.1 hij hjl)
+    obtain ⟨hA, hC⟩ := hlop k hmin hs (fun j => c j.val) (fun i j => m i.val j.val)
+      (fun i j hij => (IH j.val j.property).1 i.val hij) (fun i => (IH i.val i.property).2.1)
+      (fun i j l hij hjl => (IH l.val l.property).2.2 i.val j.val hij hjl)
     refine ⟨fun i hi => ?_, hkk, fun i j hij hjk => ?_⟩
     · rcases hi.lt_or_eq with hi | rfl
       · rw [hmk, dite_eq_left hi, hck]; exact hA ⟨i, hi⟩

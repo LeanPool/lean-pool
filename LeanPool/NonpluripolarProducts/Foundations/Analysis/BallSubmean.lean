@@ -46,7 +46,7 @@ theorem measurable_indicator_deficit_of_upperSemicontinuousOn {u : E → EReal} 
     Measurable (s.indicator (fun x => ((C : EReal) - u x).toENNReal)) := by
   classical
   have hsc : UpperSemicontinuousOn (fun x : s => u x) univ :=
-    hu.comp continuous_subtype_val.continuousOn
+    hu.comp continuous_subtypeVal.continuousOn
       (fun x _ => hsU x.property)
   have hm : Measurable (fun x : s => ((C : EReal) - u x).toENNReal) :=
     (continuous_finiteDeficit C).measurable.comp

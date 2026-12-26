@@ -870,7 +870,7 @@ def unaryMatrixRows {m : ℕ}
 def unaryMatrixCurrent {m : ℕ}
     (f : Fin m → Fin m → ℚ) (state : UnaryGridSemanticState m) : List ℚ :=
   if state.done then []
-  else (List.ofFn (f state.row)).take state.column.1 |>.reverse
+  else (List.ofFn (f state.row)).take state.column.val |>.reverse
 
 /-- Returns all completed rows in reverse order, using the whole matrix when the scan is
 complete. -/
@@ -878,7 +878,7 @@ def unaryMatrixCompletedRows {m : ℕ}
     (f : Fin m → Fin m → ℚ) (state : UnaryGridSemanticState m) :
     List (List ℚ) :=
   if state.done then (unaryMatrixRows f).reverse
-  else ((unaryMatrixRows f).take state.row.1).reverse
+  else ((unaryMatrixRows f).take state.row.val).reverse
 
 /-- Encodes the semantic grid position together with its reversed current-row prefix and
 reversed completed rows. -/
@@ -886,8 +886,8 @@ def machineUnaryMatrixGeneratorSemanticCode {m : ℕ}
     (f : Fin m → Fin m → ℚ) (bound payload : List Bool)
     (state : UnaryGridSemanticState m) : List Bool :=
   machineUnaryMatrixGeneratorPack
-    (List.replicate state.row.1 true)
-    (List.replicate state.column.1 true)
+    (List.replicate state.row.val true)
+    (List.replicate state.column.val true)
     (binaryListCode rationalEntryBinaryCode (unaryMatrixCurrent f state))
     (binaryListCode (binaryListCode rationalEntryBinaryCode)
       (unaryMatrixCompletedRows f state))
@@ -899,8 +899,8 @@ def machineUnaryMatrixGeneratorSemanticCode {m : ℕ}
     (state : UnaryGridSemanticState m) :
     machineUnaryMatrixGeneratorEntryInput
         (machineUnaryMatrixGeneratorSemanticCode f bound payload state) =
-      pair (List.replicate state.row.1 true)
-        (pair (List.replicate state.column.1 true) payload) := by
+      pair (List.replicate state.row.val true)
+        (pair (List.replicate state.column.val true) payload) := by
   simp [machineUnaryMatrixGeneratorEntryInput,
     machineUnaryMatrixGeneratorSemanticCode]
 
@@ -909,10 +909,10 @@ def machineUnaryMatrixGeneratorSemanticCode {m : ℕ}
     (state : UnaryGridSemanticState m) :
     machineUnaryMatrixGeneratorNextRow
         (machineUnaryMatrixGeneratorSemanticCode f bound payload state) =
-      List.replicate (state.row.1 + 1) true := by
-  have hlength : state.row.1 + 1 ≤
+      List.replicate (state.row.val + 1) true := by
+  have hlength : state.row.val + 1 ≤
       (machineUnaryMatrixGeneratorCanonicalWord m bound payload).length := by
-    have hrow : state.row.1 + 1 ≤ m := by omega
+    have hrow : state.row.val + 1 ≤ m := by omega
     have hm : m ≤
         (machineUnaryMatrixGeneratorCanonicalWord m bound payload).length := by
       simp only [machineUnaryMatrixGeneratorCanonicalWord, pair_length,
@@ -923,8 +923,8 @@ def machineUnaryMatrixGeneratorSemanticCode {m : ℕ}
   simp only [machineUnaryMatrixGeneratorSemanticCode,
     machineUnaryMatrixGeneratorRow_pack,
     machineUnaryMatrixGeneratorPayload_pack]
-  have happend : List.replicate state.row.1 true ++ [true] =
-      List.replicate (state.row.1 + 1) true := by
+  have happend : List.replicate state.row.val true ++ [true] =
+      List.replicate (state.row.val + 1) true := by
     rw [show ([true] : List Bool) = List.replicate 1 true by rfl,
       List.replicate_append_replicate]
   rw [happend, List.take_of_length_le (by simpa using! hlength)]
@@ -934,10 +934,10 @@ def machineUnaryMatrixGeneratorSemanticCode {m : ℕ}
     (state : UnaryGridSemanticState m) :
     machineUnaryMatrixGeneratorNextColumn
         (machineUnaryMatrixGeneratorSemanticCode f bound payload state) =
-      List.replicate (state.column.1 + 1) true := by
-  have hlength : state.column.1 + 1 ≤
+      List.replicate (state.column.val + 1) true := by
+  have hlength : state.column.val + 1 ≤
       (machineUnaryMatrixGeneratorCanonicalWord m bound payload).length := by
-    have hcolumn : state.column.1 + 1 ≤ m := by omega
+    have hcolumn : state.column.val + 1 ≤ m := by omega
     have hm : m ≤
         (machineUnaryMatrixGeneratorCanonicalWord m bound payload).length := by
       simp only [machineUnaryMatrixGeneratorCanonicalWord, pair_length,
@@ -948,8 +948,8 @@ def machineUnaryMatrixGeneratorSemanticCode {m : ℕ}
   simp only [machineUnaryMatrixGeneratorSemanticCode,
     machineUnaryMatrixGeneratorColumn_pack,
     machineUnaryMatrixGeneratorPayload_pack]
-  have happend : List.replicate state.column.1 true ++ [true] =
-      List.replicate (state.column.1 + 1) true := by
+  have happend : List.replicate state.column.val true ++ [true] =
+      List.replicate (state.column.val + 1) true := by
     rw [show ([true] : List Bool) = List.replicate 1 true by rfl,
       List.replicate_append_replicate]
   rw [happend, List.take_of_length_le (by simpa using! hlength)]
@@ -959,7 +959,7 @@ def machineUnaryMatrixGeneratorSemanticCode {m : ℕ}
     (state : UnaryGridSemanticState m) :
     machineUnaryMatrixGeneratorColumnCompletesBit
         (machineUnaryMatrixGeneratorSemanticCode f bound payload state) =
-      [decide (state.column.1 + 1 = m)] := by
+      [decide (state.column.val + 1 = m)] := by
   rw [machineUnaryMatrixGeneratorColumnCompletesBit,
     machineUnaryMatrixGeneratorNextColumn_semanticCode,
     machineUnaryMatrixGeneratorStateDimension]
@@ -973,7 +973,7 @@ def machineUnaryMatrixGeneratorSemanticCode {m : ℕ}
     (state : UnaryGridSemanticState m) :
     machineUnaryMatrixGeneratorRowCompletesBit
         (machineUnaryMatrixGeneratorSemanticCode f bound payload state) =
-      [decide (state.row.1 + 1 = m)] := by
+      [decide (state.row.val + 1 = m)] := by
   rw [machineUnaryMatrixGeneratorRowCompletesBit,
     machineUnaryMatrixGeneratorNextRow_semanticCode,
     machineUnaryMatrixGeneratorStateDimension]
@@ -986,60 +986,60 @@ theorem unaryMatrixCurrent_active {m : ℕ}
     (f : Fin m → Fin m → ℚ) (state : UnaryGridSemanticState m)
     (hdone : state.done = false) :
     unaryMatrixCurrent f state =
-      ((List.ofFn (f state.row)).take state.column.1).reverse := by
+      ((List.ofFn (f state.row)).take state.column.val).reverse := by
   simp [unaryMatrixCurrent, hdone]
 
 theorem unaryMatrixCompletedRows_active {m : ℕ}
     (f : Fin m → Fin m → ℚ) (state : UnaryGridSemanticState m)
     (hdone : state.done = false) :
     unaryMatrixCompletedRows f state =
-      ((unaryMatrixRows f).take state.row.1).reverse := by
+      ((unaryMatrixRows f).take state.row.val).reverse := by
   simp [unaryMatrixCompletedRows, hdone]
 
 theorem unaryMatrixCurrentCandidate_eq {m : ℕ}
     (f : Fin m → Fin m → ℚ) (state : UnaryGridSemanticState m)
     (hdone : state.done = false) :
     f state.row state.column :: unaryMatrixCurrent f state =
-      ((List.ofFn (f state.row)).take (state.column.1 + 1)).reverse := by
+      ((List.ofFn (f state.row)).take (state.column.val + 1)).reverse := by
   rw [unaryMatrixCurrent_active f state hdone]
-  have hcolumn : state.column.1 < (List.ofFn (f state.row)).length := by
+  have hcolumn : state.column.val < (List.ofFn (f state.row)).length := by
     simp
   have htake := List.take_concat_get hcolumn
-  have hget : (List.ofFn (f state.row))[state.column.1] =
+  have hget : (List.ofFn (f state.row))[state.column.val] =
       f state.row state.column := by simp
   rw [hget] at htake
   rw [← htake]
   simpa only [List.concat_eq_append] using!
     (List.reverse_concat
-      (l := (List.ofFn (f state.row)).take state.column.1)
+      (l := (List.ofFn (f state.row)).take state.column.val)
       (a := f state.row state.column)).symm
 
 theorem unaryMatrixRowsCandidate_eq {m : ℕ}
     (f : Fin m → Fin m → ℚ) (state : UnaryGridSemanticState m)
     (hdone : state.done = false)
-    (hcolumn : state.column.1 + 1 = m) :
+    (hcolumn : state.column.val + 1 = m) :
     (f state.row state.column :: unaryMatrixCurrent f state).reverse ::
         unaryMatrixCompletedRows f state =
-      ((unaryMatrixRows f).take (state.row.1 + 1)).reverse := by
+      ((unaryMatrixRows f).take (state.row.val + 1)).reverse := by
   rw [unaryMatrixCurrentCandidate_eq f state hdone,
     unaryMatrixCompletedRows_active f state hdone,
     List.reverse_reverse]
   have hfull :
-      (List.ofFn (f state.row)).take (state.column.1 + 1) =
+      (List.ofFn (f state.row)).take (state.column.val + 1) =
         List.ofFn (f state.row) := by
     rw [hcolumn]
     exact List.take_of_length_le (by simp)
   rw [hfull]
-  have hrow : state.row.1 < (unaryMatrixRows f).length := by simp
+  have hrow : state.row.val < (unaryMatrixRows f).length := by simp
   have htake := List.take_concat_get hrow
-  have hget : (unaryMatrixRows f)[state.row.1] =
+  have hget : (unaryMatrixRows f)[state.row.val] =
       List.ofFn (f state.row) := by
     simp [unaryMatrixRows]
   rw [← hget, ← htake]
   simpa only [List.concat_eq_append] using!
     (List.reverse_concat
-      (l := (unaryMatrixRows f).take state.row.1)
-      (a := (unaryMatrixRows f)[state.row.1])).symm
+      (l := (unaryMatrixRows f).take state.row.val)
+      (a := (unaryMatrixRows f)[state.row.val])).symm
 
 theorem unaryMatrixCurrentCandidate_code_length_le {m : ℕ}
     (f : Fin m → Fin m → ℚ) (state : UnaryGridSemanticState m)
@@ -1051,7 +1051,7 @@ theorem unaryMatrixCurrentCandidate_code_length_le {m : ℕ}
   rw [unaryMatrixCurrentCandidate_eq f state hdone]
   have hprefix := binaryListCode_take_reverse_length_le
     rationalEntryBinaryCode (List.ofFn (f state.row))
-      (state.column.1 + 1)
+      (state.column.val + 1)
   have hmem : List.ofFn (f state.row) ∈ unaryMatrixRows f := by
     rw [unaryMatrixRows]
     exact List.mem_ofFn.mpr ⟨state.row, rfl⟩
@@ -1061,7 +1061,7 @@ theorem unaryMatrixCurrentCandidate_code_length_le {m : ℕ}
 theorem unaryMatrixRowsCandidate_code_length_le {m : ℕ}
     (f : Fin m → Fin m → ℚ) (state : UnaryGridSemanticState m)
     (hdone : state.done = false)
-    (hcolumn : state.column.1 + 1 = m) :
+    (hcolumn : state.column.val + 1 = m) :
     (binaryListCode (binaryListCode rationalEntryBinaryCode)
       ((f state.row state.column :: unaryMatrixCurrent f state).reverse ::
         unaryMatrixCompletedRows f state)).length ≤
@@ -1070,14 +1070,14 @@ theorem unaryMatrixRowsCandidate_code_length_le {m : ℕ}
   rw [unaryMatrixRowsCandidate_eq f state hdone hcolumn]
   exact binaryListCode_take_reverse_length_le
     (binaryListCode rationalEntryBinaryCode) (unaryMatrixRows f)
-      (state.row.1 + 1)
+      (state.row.val + 1)
 
 theorem machineUnaryMatrixGeneratorStep_semanticCode {m : ℕ}
     (entry : List Bool → List Bool) (f : Fin m → Fin m → ℚ)
     (bound payload : List Bool) (state : UnaryGridSemanticState m)
     (hentry : ∀ i j,
-      entry (pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true) payload)) =
+      entry (pair (List.replicate i.val true)
+        (pair (List.replicate j.val true) payload)) =
         rationalEntryBinaryCode (f i j))
     (hbound :
       (binaryListCode (binaryListCode rationalEntryBinaryCode)
@@ -1129,7 +1129,7 @@ theorem machineUnaryMatrixGeneratorStep_semanticCode {m : ℕ}
     have hcurrentEq := unaryMatrixCurrentCandidate_eq f
       ⟨row, column, accumulator, false⟩ rfl
     rw [hcurrentEq] at hnextCurrent
-    by_cases hcolumn : column.1 + 1 = m
+    by_cases hcolumn : column.val + 1 = m
     · have hrowsCandidate :
           machineUnaryMatrixGeneratorRowsCandidate entry
               (machineUnaryMatrixGeneratorSemanticCode f bound payload
@@ -1168,7 +1168,7 @@ theorem machineUnaryMatrixGeneratorStep_semanticCode {m : ℕ}
       have hrowsEq := unaryMatrixRowsCandidate_eq f
         ⟨row, column, accumulator, false⟩ rfl hcolumn
       rw [hrowsEq] at hnextRows
-      by_cases hrow : row.1 + 1 = m
+      by_cases hrow : row.val + 1 = m
       · have htakeAll : (unaryMatrixRows f).take m = unaryMatrixRows f := by
           exact List.take_of_length_le (by simp)
         have hdoneFalse :
@@ -1237,8 +1237,8 @@ theorem machineUnaryMatrixGeneratorIterate_semanticCode {m : ℕ}
     (hm : 0 < m) (entry : List Bool → List Bool)
     (f : Fin m → Fin m → ℚ) (bound payload : List Bool)
     (hentry : ∀ i j,
-      entry (pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true) payload)) =
+      entry (pair (List.replicate i.val true)
+        (pair (List.replicate j.val true) payload)) =
         rationalEntryBinaryCode (f i j))
     (hbound :
       (binaryListCode (binaryListCode rationalEntryBinaryCode)
@@ -1275,8 +1275,8 @@ theorem machineUnaryMatrixGeneratorReversedRowsCode_encode_of_bound {m : ℕ}
     (entry : List Bool → List Bool) (f : Fin m → Fin m → ℚ)
     (bound payload : List Bool)
     (hentry : ∀ i j,
-      entry (pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true) payload)) =
+      entry (pair (List.replicate i.val true)
+        (pair (List.replicate j.val true) payload)) =
         rationalEntryBinaryCode (f i j))
     (hbound :
       (binaryListCode (binaryListCode rationalEntryBinaryCode)
@@ -1310,8 +1310,8 @@ theorem machineUnaryMatrixGeneratorRowsCode_encode_of_bound {m : ℕ}
     (entry : List Bool → List Bool) (f : Fin m → Fin m → ℚ)
     (bound payload : List Bool)
     (hentry : ∀ i j,
-      entry (pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true) payload)) =
+      entry (pair (List.replicate i.val true)
+        (pair (List.replicate j.val true) payload)) =
         rationalEntryBinaryCode (f i j))
     (hbound :
       (binaryListCode (binaryListCode rationalEntryBinaryCode)

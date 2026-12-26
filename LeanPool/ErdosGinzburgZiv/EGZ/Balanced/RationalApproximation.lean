@@ -40,7 +40,7 @@ theorem exists_matrix_generalized_inverse {I J : Type*} [Fintype I] [Fintype J]
     have h₂' := congrArg Subtype.val h₂
     exact (congrArg f h₁).trans h₂'
   refine ⟨LinearMap.toMatrix' g, ?_⟩
-  simpa only [LinearMap.toMatrix'_comp, LinearMap.toMatrix'_toLin', f] using
+  simpa only [LinearMap.toMatrix'_comp, Matrix.toMatrix'_mulVecLin, f] using
     congrArg LinearMap.toMatrix' hfgf
 
 /-- Rational solutions of a rational linear system are dense in its real

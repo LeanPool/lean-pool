@@ -37,7 +37,7 @@ structure MatchingDecomposition (G : SimpleGraph V) (C : Type*) where
   /-- Each colour class is a matching with no isolated vertices. -/
   isMatching : ∀ c, (matching c).IsMatching
   /-- Every actual edge has a unique colour class. -/
-  partition : ∀ e : G.edgeSet, ∃! c, e.1 ∈ (matching c).edgeSet
+  partition : ∀ e : G.edgeSet, ∃! c, e.val ∈ (matching c).edgeSet
 
 namespace Coloring
 
@@ -55,7 +55,7 @@ def edgeMatching (K : G.lineGraph.Coloring C) (c : C) : G.Subgraph where
 /-- Membership in a matching class is exactly equality of the edge's colour. -/
 @[simp]
 theorem mem_edgeMatching_edgeSet (K : G.lineGraph.Coloring C) (c : C)
-    (e : G.edgeSet) : e.1 ∈ (K.edgeMatching c).edgeSet ↔ K e = c := by
+    (e : G.edgeSet) : e.val ∈ (K.edgeMatching c).edgeSet ↔ K e = c := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.inductionOn with
   | hf v w =>
@@ -95,12 +95,12 @@ noncomputable def edgeColour (D : MatchingDecomposition G C) (e : G.edgeSet) : C
 
 /-- The chosen colour class contains the edge. -/
 theorem mem_edgeColour_matching (D : MatchingDecomposition G C) (e : G.edgeSet) :
-    e.1 ∈ (D.matching (D.edgeColour e)).edgeSet :=
+    e.val ∈ (D.matching (D.edgeColour e)).edgeSet :=
   (Classical.choose_spec (D.partition e)).1
 
 /-- The edge belongs to a specified class precisely when it has that colour. -/
 theorem mem_matching_iff (D : MatchingDecomposition G C) (e : G.edgeSet) (c : C) :
-    e.1 ∈ (D.matching c).edgeSet ↔ D.edgeColour e = c := by
+    e.val ∈ (D.matching c).edgeSet ↔ D.edgeColour e = c := by
   constructor
   · intro hc
     exact ((Classical.choose_spec (D.partition e)).2 c hc).symm
@@ -110,8 +110,8 @@ theorem mem_matching_iff (D : MatchingDecomposition G C) (e : G.edgeSet) (c : C)
 /-- Each original edge is equivalent to its colour and its edge in that matching. -/
 noncomputable def edgeEquivSigma (D : MatchingDecomposition G C) :
     G.edgeSet ≃ Σ c, (D.matching c).edgeSet where
-  toFun e := ⟨D.edgeColour e, ⟨e.1, D.mem_edgeColour_matching e⟩⟩
-  invFun e := ⟨e.2.1, (D.matching e.1).edgeSet_subset e.2.2⟩
+  toFun e := ⟨D.edgeColour e, ⟨e.val, D.mem_edgeColour_matching e⟩⟩
+  invFun e := ⟨e.2.val, (D.matching e.1).edgeSet_subset e.2.property⟩
   left_inv _ := rfl
   right_inv := by
     rintro ⟨c, e, he⟩

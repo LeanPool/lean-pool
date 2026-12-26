@@ -83,7 +83,7 @@ namespace PartialFlag
 noncomputable def map {parity : ℕ} (e : V ≃ₗ[K] V)
     (P : PartialFlag (K := K) (V := V) (n := n) parity) :
     PartialFlag (K := K) (V := V) (n := n) parity := by
-  refine ⟨fun i ↦ (Submodule.orderIsoMapComap e) (P.1 i), ?_⟩
+  refine ⟨fun i ↦ (Submodule.orderIsoMapComap e) (P.val i), ?_⟩
   obtain ⟨F, hF⟩ := P.property
   refine ⟨F.map e, ?_⟩
   funext i
@@ -95,7 +95,7 @@ noncomputable def map {parity : ℕ} (e : V ≃ₗ[K] V)
 @[simp]
 theorem map_val {parity : ℕ} (e : V ≃ₗ[K] V)
     (P : PartialFlag (K := K) (V := V) (n := n) parity) (i : Fin (n + 1)) :
-    (P.map e).1 i = (Submodule.orderIsoMapComap e) (P.1 i) := rfl
+    (P.map e).val i = (Submodule.orderIsoMapComap e) (P.val i) := rfl
 
 @[simp]
 theorem map_symm_map {parity : ℕ} (e : V ≃ₗ[K] V)
@@ -103,7 +103,7 @@ theorem map_symm_map {parity : ℕ} (e : V ≃ₗ[K] V)
     (P.map e).map e.symm = P := by
   apply PartialFlag.ext
   intro i
-  exact submodule_map_symm_map e (P.1 i)
+  exact submodule_map_symm_map e (P.val i)
 
 @[simp]
 theorem map_map_symm {parity : ℕ} (e : V ≃ₗ[K] V)

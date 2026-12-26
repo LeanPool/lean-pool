@@ -54,17 +54,17 @@ variable {ℓ : ℕ} (V : Verifier ℓ)
 
 /-- The embedding of the answers of length at most `T` into those of length at most `T'`. -/
 def Answers.castLE {T T' : ℕ} (h : T ≤ T') : Answers T ↪ Answers T' :=
-  ⟨fun a => ⟨a.1, a.2.trans h⟩,
+  ⟨fun a => ⟨a.val, a.property.trans h⟩,
     fun a b hab => Subtype.ext (by simpa using congrArg Subtype.val hab)⟩
 
 @[simp] theorem Answers.castLE_val {T T' : ℕ} (h : T ≤ T') (a : Answers T) :
-    (Answers.castLE h a).1 = a.1 := rfl
+    (Answers.castLE h a).val = a.val := rfl
 
 instance (T : ℕ) : Nonempty (Answers T) := ⟨⟨[], Nat.zero_le T⟩⟩
 
 theorem game_D (n T : ℕ) (x y : V.Questions n) (a b : Answers T) :
     ((V.game n T).D x y a b = true) ↔
-      V.decider.Accepts n (CL.toBits x) (CL.toBits y) a.1 b.1 := by
+      V.decider.Accepts n (CL.toBits x) (CL.toBits y) a.val b.val := by
   classical
   exact decide_eq_true_iff
 
@@ -165,10 +165,10 @@ theorem val_eq_of_rejects (ω : ValueModel) {n T T' : ℕ} (hT : T ≤ T') (hrej
     (fun _ _ => rfl) (fun _ _ _ _ => rfl) ?_
   intro x y a' b' h
   rw [game_D] at h
-  by_cases hlen : T < a'.1.length ∨ T < b'.1.length
+  by_cases hlen : T < a'.val.length ∨ T < b'.val.length
   · exact absurd h (hrej _ _ _ _ hlen)
   · rw [not_or, not_lt, not_lt] at hlen
-    exact ⟨⟨⟨a'.1, hlen.1⟩, Subtype.ext rfl⟩, ⟨⟨b'.1, hlen.2⟩, Subtype.ext rfl⟩⟩
+    exact ⟨⟨⟨a'.val, hlen.1⟩, Subtype.ext rfl⟩, ⟨⟨b'.val, hlen.2⟩, Subtype.ext rfl⟩⟩
 
 theorem valStar_eq_of_rejects {n T T' : ℕ} (hT : T ≤ T') (hrej : V.RejectsLong n T) :
     V.valStar n T' = V.valStar n T :=

@@ -63,12 +63,12 @@ theorem contractionAmplitude_eq_zero (P : Params) {F : Type} (Φ : Lepton.Flavor
   unfold contractionAmplitude
   refine Finset.sum_eq_zero fun α _ => Finset.sum_eq_zero fun β _ =>
     Finset.sum_eq_zero fun lor _ => ?_
-  rw [Finset.prod_eq_zero (Finset.mem_univ t.1), zero_mul, zero_mul, mul_zero]
-  have h' : ∀ f, D.d₁ f (g ⟨t.1, t.2⟩) = 0 ∧ D.d₂ f (g ⟨t.1, t.2⟩) = 0 ∧
-      D.dm f (g ⟨t.1, t.2⟩) = 0 := h
+  rw [Finset.prod_eq_zero (Finset.mem_univ t.val), zero_mul, zero_mul, mul_zero]
+  have h' : ∀ f, D.d₁ f (g ⟨t.val, t.property⟩) = 0 ∧ D.d₂ f (g ⟨t.val, t.property⟩) = 0 ∧
+      D.dm f (g ⟨t.val, t.property⟩) = 0 := h
   dsimp only
-  simp only [t.2, ↓reduceDIte, (h' _).1, (h' _).2.1, (h' _).2.2, h₃, mul_zero]
-  exact vertexFactor_zero _ _ _ _ _ _ _ _ t.2
+  simp only [t.property, ↓reduceDIte, (h' _).1, (h' _).2.1, (h' _).2.2, h₃, mul_zero]
+  exact vertexFactor_zero _ _ _ _ _ _ _ _ t.property
 
 /-- **With no data at the levels `≥ 1`, a term with a nonzero grading vanishes.** -/
 theorem contractionValue_eq_zero_of_level (P : Params) {F : Type} [Fintype F] [DecidableEq F]

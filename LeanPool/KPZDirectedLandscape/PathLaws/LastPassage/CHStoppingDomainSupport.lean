@@ -33,14 +33,14 @@ theorem exists_extreme_max (hab : a ≤ b) (f : C(Icc a b, ℝ)) (c : ℝ) :
   -- Attain the tilted maximum on the nonempty compact interval.
   let : Nonempty (Icc a b) := ⟨⟨a, le_rfl, hab⟩⟩
   let F : Icc a b → ℝ := fun t => f t + c * (t : ℝ)
-  have hF : Continuous F := f.continuous.add (continuous_const.mul continuous_subtype_val)
+  have hF : Continuous F := f.continuous.add (continuous_const.mul continuous_subtypeVal)
   obtain ⟨x, _, hx⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty hF.continuousOn
   -- The maximum set is compact; minimize and maximize the coordinate on it.
   let S : Set (Icc a b) := {t | F t = F x}
   have hc : IsCompact S := (isClosed_eq hF continuous_const).isCompact
   have hn : S.Nonempty := ⟨x, rfl⟩
-  obtain ⟨l, hl, hmin⟩ := hc.exists_isMinOn hn continuous_subtype_val.continuousOn
-  obtain ⟨r, hr, hmax⟩ := hc.exists_isMaxOn hn continuous_subtype_val.continuousOn
+  obtain ⟨l, hl, hmin⟩ := hc.exists_isMinOn hn continuous_subtypeVal.continuousOn
+  obtain ⟨r, hr, hmax⟩ := hc.exists_isMaxOn hn continuous_subtypeVal.continuousOn
   -- The extremal points inherit maximality and order every other maximizer.
   have htop (t) : F t ≤ F x := hx (mem_univ t)
   refine ⟨l, r, ?_, ?_, ?_⟩
@@ -147,7 +147,7 @@ theorem isClosed_support_maximizerGraph (c : ℝ) :
   intro t
   exact isClosed_le (((continuous_eval_const t).comp continuous_fst).add continuous_const)
     ((continuous_fst.eval continuous_snd).add
-      (continuous_const.mul (continuous_subtype_val.comp continuous_snd)))
+      (continuous_const.mul (continuous_subtypeVal.comp continuous_snd)))
 
 /-- The earliest support point is Borel in the boundary (Corwin–Hammond Definition 5.4). -/
 theorem measurable_leftSupport (K : ℝ) :
@@ -159,7 +159,7 @@ theorem measurable_leftSupport (K : ℝ) :
   have hc : IsClosed {p : C(Icc a b, ℝ) × Icc a b |
       (∀ t, p.1 t + (-K) * (t : ℝ) ≤ p.1 p.2 + (-K) * (p.2 : ℝ)) ∧
         (p.2 : ℝ) ≤ q} := (isClosed_support_maximizerGraph (-K)).inter
-    (isClosed_le (continuous_subtype_val.comp continuous_snd) continuous_const)
+    (isClosed_le (continuous_subtypeVal.comp continuous_snd) continuous_const)
   have hp := isClosedMap_fst_of_compactSpace _ hc
   apply IsClosed.measurableSet
   convert hp using 1
@@ -185,7 +185,7 @@ theorem measurable_rightSupport (K : ℝ) :
   have hc : IsClosed {p : C(Icc a b, ℝ) × Icc a b |
       (∀ t, p.1 t + K * (t : ℝ) ≤ p.1 p.2 + K * (p.2 : ℝ)) ∧
         q ≤ (p.2 : ℝ)} := (isClosed_support_maximizerGraph K).inter
-    (isClosed_le continuous_const (continuous_subtype_val.comp continuous_snd))
+    (isClosed_le continuous_const (continuous_subtypeVal.comp continuous_snd))
   have hp := isClosedMap_fst_of_compactSpace _ hc
   apply IsClosed.measurableSet
   convert hp using 1

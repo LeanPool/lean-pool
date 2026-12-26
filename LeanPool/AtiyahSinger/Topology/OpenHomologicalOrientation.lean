@@ -55,7 +55,7 @@ theorem relativeSingularHomologyMap_openEmbedding_bijective [T2Space Y]
   Relative functoriality identifies their composite with the exact map
   displayed here. This works in degree zero and for every positive degree. -/
   let e := hf.isEmbedding.toHomeomorph
-  let i : C(Set.range f, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(Set.range f, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   have he := relativeSingularHomologyMap_homeomorph_bijective e x n
   have hi := relativeSingularHomologyMap_openInclusion_bijective
     (Set.range f) hf.isOpen_range (e x) n

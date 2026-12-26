@@ -949,7 +949,7 @@ theorem CoordinateRing.evalAt_XYIdeal {a b : K} (h : (W⁄K).Equation a b) :
   intro g hg
   rw [← RingHom.mem_ker]
   revert hg g
-  rw [← IsConcreteLE.le_iff, CoordinateRing.XYIdeal, Ideal.span_le]
+  rw [← IsMemLE.le_iff_mem_imp_mem, CoordinateRing.XYIdeal, Ideal.span_le]
   rintro g (rfl | rfl)
   · rw [SetLike.mem_coe, RingHom.mem_ker, CoordinateRing.XClass, CoordinateRing.evalAt_mk,
       evalEval_C, eval_sub, eval_X, eval_C, sub_self]
@@ -1046,7 +1046,7 @@ theorem Cong.pow {a a' : L} (h : v.Cong a a') (ha' : v a' ≤ 1) (n : ℕ) :
   | zero => simp only [pow_zero]; exact Cong.rfl
   | succ n ih =>
     rw [pow_succ, pow_succ]
-    exact ih.mul h (by rw [Valuation.map_pow]; exact pow_le_one' ha' n) ha'
+    exact ih.mul h (by rw [Valuation.map_pow]; exact pow_le_one ha' n) ha'
 
 theorem Cong.eq_of_eq_one {a a' : L} (h : v.Cong a a') (ha' : v a' = 1) : v a = 1 := by
   have : a = a' + (a - a') := by ring
@@ -1103,9 +1103,9 @@ theorem Cong.eval₂ (hf : ∀ c, v (f c) ≤ 1) {a a' : L} (h : v.Cong a a') (h
     exact ⟨hp.1.add hq.1, (v.map_add _ _).trans (max_le hp.2 hq.2)⟩
   | monomial n c =>
     rw [eval₂_monomial, eval₂_monomial]
-    have hpow : v (a' ^ n) ≤ 1 := by rw [Valuation.map_pow]; exact pow_le_one' ha' n
+    have hpow : v (a' ^ n) ≤ 1 := by rw [Valuation.map_pow]; exact pow_le_one ha' n
     exact ⟨(Cong.refl (f c)).mul (h.pow ha' n) (hf c) hpow,
-      by rw [Valuation.map_mul]; exact mul_le_one' (hf c) hpow⟩
+      by rw [Valuation.map_mul]; exact mul_le_one (hf c) hpow⟩
 
 theorem Cong.eval₂_eval₂ (hf : ∀ c, v (f c) ≤ 1) {a a' b b' : L} (ha : v.Cong a a') (ha' : v a' ≤ 1)
     (hb : v.Cong b b') (hb' : v b' ≤ 1) (p : K[X][X]) :
@@ -1118,9 +1118,9 @@ theorem Cong.eval₂_eval₂ (hf : ∀ c, v (f c) ≤ 1) {a a' b b' : L} (ha : v
   | monomial n q =>
     rw [eval₂_monomial, eval₂_monomial, coe_eval₂RingHom, coe_eval₂RingHom]
     have hq := Cong.eval₂ f hf ha ha' q
-    have hpow : v (b' ^ n) ≤ 1 := by rw [Valuation.map_pow]; exact pow_le_one' hb' n
+    have hpow : v (b' ^ n) ≤ 1 := by rw [Valuation.map_pow]; exact pow_le_one hb' n
     exact ⟨hq.1.mul (hb.pow hb' n) hq.2 hpow, by
-      rw [Valuation.map_mul]; exact mul_le_one' hq.2 hpow⟩
+      rw [Valuation.map_mul]; exact mul_le_one hq.2 hpow⟩
 
 end Eval
 
@@ -1170,7 +1170,7 @@ theorem valuation_map_le_of_valuation_le (ψ : K →+* K') (w : HeightOneSpectru
   have hx1 : w.valuation K x ≤ 1 :=
     hx.trans (by rw [← exp_zero, exp_le_exp, neg_nonpos]; exact Nat.cast_nonneg k)
   obtain ⟨n, d, hnd⟩ := exists_primeCompl_mul_eq_of_integer (v := w) x hx1
-  have hd : (d : R) ∉ w.asIdeal := d.2
+  have hd : (d : R) ∉ w.asIdeal := d.property
   have hwn : w.valuation K (algebraMap R K n) ≤ exp (-(k : ℤ)) := by
     rw [← hnd, map_mul, (valuation_eq_one_iff_notMem (K := K) w).mpr hd, mul_one]
     exact hx

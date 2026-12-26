@@ -86,7 +86,7 @@ lemma transfer_one : transfer r hD 1 = 1 := by
     rw [← constantCoeff_eq, ← (wlower p).pair_one,
       pair_transfer r hD _ (Deg.one (Nat.cast_nonneg D)), r.one, Action.pair_one]
     simp
-  rw [coeff_one, ite_eq_right (Ne.symm hm)]
+  rw [coeff_one, ite_eq_right hm]
   by_contra h
   obtain ⟨n, hn, e⟩ := support_transfer r hD 1 (mem_support_iff.mpr h)
   simp only [support_one, Finset.mem_singleton] at hn

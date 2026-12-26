@@ -27,11 +27,11 @@ theorem measurableSet_augmentedParamNonnegative :
   constructor
   · simp
   · change MeasurableSet {q : TwoPointParams |
-      0 ≤ q.1.1 ∧ 1 < q.1.2}
+      0 ≤ q.val.1 ∧ 1 < q.val.2}
     exact (measurableSet_le measurable_const
-      (measurable_fst.comp measurable_subtype_coe)).inter
+      (measurable_fst.comp measurable_subtypeVal)).inter
       (measurableSet_lt measurable_const
-        (measurable_snd.comp measurable_subtype_coe))
+        (measurable_snd.comp measurable_subtypeVal))
 
 theorem measurableSet_augmentedParamsNonnegative (n : ℕ) :
     MeasurableSet {p : Fin n → AugmentedTwoPointParams |
@@ -73,14 +73,14 @@ theorem ae_latentParams_nonnegative
     {μ : Measure ℝ} [SFinite μ] (hsupport : μ (Iio 0) = 0)
     (M : ℝ) :
     ∀ᵐ q ∂latentParamsMeasure μ M,
-      0 ≤ q.1.1 ∧ 1 < q.1.2 := by
+      0 ≤ q.val.1 ∧ 1 < q.val.2 := by
   unfold latentParamsMeasure
   rw [ae_map_iff measurable_pairToParams.aemeasurable
     (by
       exact (measurableSet_le measurable_const
-        (measurable_fst.comp measurable_subtype_coe)).inter
+        (measurable_fst.comp measurable_subtypeVal)).inter
         (measurableSet_lt measurable_const
-          (measurable_snd.comp measurable_subtype_coe)))]
+          (measurable_snd.comp measurable_subtypeVal)))]
   filter_upwards
     [ae_latentPair_first_nonnegative hsupport M,
       (show ∀ᵐ p ∂latentPairMeasure μ M,

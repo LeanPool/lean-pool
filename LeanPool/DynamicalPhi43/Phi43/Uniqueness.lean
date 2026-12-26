@@ -76,7 +76,7 @@ theorem IsPhi43Limit.measure_exceptionalSet [MeasurableSpace Ω] {P : Measure Ω
   η u₀ u τ v)
     (h' : IsPhi43Limit P η u₀ u τ' v') : P (exceptionalSet τ τ' v v') = 0 := by
   refine measure_iUnion_null fun q => measure_iUnion_null fun n => ?_
-  exact h.measure_disagreementSet h' (by exact_mod_cast q.2) Nat.one_div_pos_of_nat
+  exact h.measure_disagreementSet h' (by exact_mod_cast q.property) Nat.one_div_pos_of_nat
 
 /-- Off the exceptional set, the paths agree wherever both limits exist. -/
 theorem eq_of_notMem_exceptionalSet {ω : Ω} (hω : ω ∉ exceptionalSet τ τ' v v') {t : ℝ}

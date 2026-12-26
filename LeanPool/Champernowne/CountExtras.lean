@@ -341,17 +341,17 @@ def digitEquiv {b : ℕ} (hb : 1 < b) (m : ℕ) (hm : 0 < m) :
     Finset.Ico (b ^ (m - 1)) (b ^ m) ≃
     {l : List ℕ // l.length = m ∧ (∀ d ∈ l, d < b) ∧ l.head? ≠ some 0} where
   toFun n :=
-    have hn := Finset.mem_Ico.mp n.2
+    have hn := Finset.mem_Ico.mp n.property
     ⟨bigDigits b n, length_bigDigits_eq hb hn.1 hn.2,
       fun _ hd => lt_of_mem_bigDigits hb hd,
       head_bigDigits_ne_zero (by
         have hP : 0 < b ^ (m - 1) := pow_pos (by omega) _
         have h1 := hn.1
         omega)⟩
-  invFun l := ⟨Nat.ofDigits b l.1.reverse,
-    ofDigits_reverse_mem_Ico hb hm l.2.1 l.2.2.1 l.2.2.2⟩
+  invFun l := ⟨Nat.ofDigits b l.val.reverse,
+    ofDigits_reverse_mem_Ico hb hm l.property.1 l.property.2.1 l.property.2.2⟩
   left_inv n := Subtype.ext (ofDigits_reverse_bigDigits b n)
-  right_inv l := Subtype.ext (bigDigits_ofDigits_reverse hb l.2.2.1 l.2.2.2)
+  right_inv l := Subtype.ext (bigDigits_ofDigits_reverse hb l.property.2.1 l.property.2.2)
 
 /-- Interior positions: block `w` occurs at position `0 < j` in exactly
 `(b-1)·b^(m - w.length - 1)` of the `m`-digit numbers, independently of

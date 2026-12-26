@@ -35,14 +35,14 @@ theorem probability_coordinate {d : ℕ} (X : Matrix (Fin d) (Fin d) ℂ) (i : F
 theorem probability_phase {d : ℕ} (X : Matrix (Fin d) (Fin d) ℂ)
     (hX : X.IsHermitian) (q : Pair d) (imag minus : Bool) :
     probability X (pairOutcome q imag minus) = (2*c d)⁻¹ *
-      ((X q.1.1 q.1.1).re + (X q.1.2 q.1.2).re +
-        if imag then (if minus then 2*(X q.1.1 q.1.2).im
-          else -2*(X q.1.1 q.1.2).im)
-        else (if minus then -2*(X q.1.1 q.1.2).re
-          else 2*(X q.1.1 q.1.2).re)) := by
+      ((X q.val.1 q.val.1).re + (X q.val.2 q.val.2).re +
+        if imag then (if minus then 2*(X q.val.1 q.val.2).im
+          else -2*(X q.val.1 q.val.2).im)
+        else (if minus then -2*(X q.val.1 q.val.2).re
+          else 2*(X q.val.1 q.val.2).re)) := by
   change (pair (((2*c d)⁻¹ : ℝ) • outer
-    (ray q.1.1 q.1.2 (phase (imag,minus)))) X).re = _
-  rw [pair_real_smul, pair_ray _ _ (ne_of_lt q.2), ← hX.apply q.1.2 q.1.1]
+    (ray q.val.1 q.val.2 (phase (imag,minus)))) X).re = _
+  rw [pair_real_smul, pair_ray _ _ (ne_of_lt q.property), ← hX.apply q.val.2 q.val.1]
   cases imag <;> cases minus <;>
     simp [phase, Complex.mul_re, Complex.mul_im] <;> ring_nf <;> simp
 
@@ -50,7 +50,7 @@ theorem probability_real_difference {d : ℕ} (X : Matrix (Fin d) (Fin d) ℂ)
     (hX : X.IsHermitian) (q : Pair d) :
     probability X (pairOutcome q false false) -
       probability X (pairOutcome q false true) =
-        (2*c d)⁻¹ * (4*(X q.1.1 q.1.2).re) := by
+        (2*c d)⁻¹ * (4*(X q.val.1 q.val.2).re) := by
   rw [probability_phase X hX q false false, probability_phase X hX q false true]
   simp; ring
 
@@ -59,7 +59,7 @@ theorem probability_imag_difference {d : ℕ} (X : Matrix (Fin d) (Fin d) ℂ)
     (hX : X.IsHermitian) (q : Pair d) :
     probability X (pairOutcome q true true) -
       probability X (pairOutcome q true false) =
-        (2*c d)⁻¹ * (4*(X q.1.1 q.1.2).im) := by
+        (2*c d)⁻¹ * (4*(X q.val.1 q.val.2).im) := by
   rw [probability_phase X hX q true true, probability_phase X hX q true false]
   simp; ring
 
@@ -73,8 +73,8 @@ theorem hermitian_diagonal_real {d : ℕ} (X : Matrix (Fin d) (Fin d) ℂ)
     linarith
 
 theorem reconstruct_lower {d : ℕ} (f : Outcome d → ℝ) (q : Pair d) :
-    reconstruct f q.1.2 q.1.1 = star (reconstruct f q.1.1 q.1.2) := by
-  simp [reconstruct, q.2, not_lt_of_ge q.2.le]
+    reconstruct f q.val.2 q.val.1 = star (reconstruct f q.val.1 q.val.2) := by
+  simp [reconstruct, q.property, not_lt_of_ge q.property.le]
 
 theorem reconstruct_isHermitian {d : ℕ} (f : Outcome d → ℝ) :
     (reconstruct f).IsHermitian := by
@@ -88,7 +88,7 @@ theorem reconstruct_isHermitian {d : ℕ} (f : Outcome d → ℝ) :
 
 theorem reconstruct_probability_upper {d : ℕ} (hd : 0 < d)
     (X : Matrix (Fin d) (Fin d) ℂ) (hX : X.IsHermitian) (q : Pair d) :
-    reconstruct (probability X) q.1.1 q.1.2 = X q.1.1 q.1.2 := by
+    reconstruct (probability X) q.val.1 q.val.2 = X q.val.1 q.val.2 := by
   have hc : c d ≠ 0 := ne_of_gt (c_pos hd)
   rw [reconstruct_upper, probability_real_difference X hX q,
     probability_imag_difference X hX q]
@@ -143,7 +143,7 @@ theorem complex_four_bound (a b s t : ℝ) :
     _ ≤ |a|+|b|+|s|+|t| := by linarith
 
 theorem reconstruct_upper_difference {d : ℕ} (f g : Outcome d → ℝ) (q : Pair d) :
-    reconstruct f q.1.1 q.1.2 - reconstruct g q.1.1 q.1.2 = (c d / 2 : ℝ) •
+    reconstruct f q.val.1 q.val.2 - reconstruct g q.val.1 q.val.2 = (c d / 2 : ℝ) •
       (((((f-g) (pairOutcome q false false) -
           (f-g) (pairOutcome q false true)) : ℝ) : ℂ) +
        Complex.I * (((((f-g) (pairOutcome q true true) -
@@ -160,15 +160,15 @@ theorem diagonal_norm_difference {d : ℕ} (hd : 0 < d)
     abs_of_nonneg (c_pos hd).le]
 
 theorem lower_norm_difference {d : ℕ} (f g : Outcome d → ℝ) (q : Pair d) :
-    ‖reconstruct f q.1.2 q.1.1 - reconstruct g q.1.2 q.1.1‖ =
-      ‖reconstruct f q.1.1 q.1.2 - reconstruct g q.1.1 q.1.2‖ := by
+    ‖reconstruct f q.val.2 q.val.1 - reconstruct g q.val.2 q.val.1‖ =
+      ‖reconstruct f q.val.1 q.val.2 - reconstruct g q.val.1 q.val.2‖ := by
   rw [reconstruct_lower, reconstruct_lower, ← star_sub, norm_star]
 
 /-- Two ordered entries from one upper pair are paid for by its FOUR
 actual phase outcomes, with coefficient c, not 2c. -/
 theorem upper_two_norm_bound {d : ℕ} (hd : 0 < d)
     (f g : Outcome d → ℝ) (q : Pair d) :
-    2 * ‖reconstruct f q.1.1 q.1.2 - reconstruct g q.1.1 q.1.2‖ ≤
+    2 * ‖reconstruct f q.val.1 q.val.2 - reconstruct g q.val.1 q.val.2‖ ≤
       c d * ∑ s : Phase, |f (.inr (q,s))-g (.inr (q,s))| := by
   let u : Outcome d → ℝ := f-g
   let S : ℝ := |u (pairOutcome q false false)| + |u (pairOutcome q false true)| +
@@ -197,8 +197,8 @@ theorem reconstruct_lipschitz {d : ℕ} (hd : 0 < d) (f g : Outcome d → ℝ) :
     simp_rw [diagonal_norm_difference hd]
     rw [Finset.mul_sum]
   have hpairs : (∑ q : Pair d,
-      (‖reconstruct f q.1.1 q.1.2-reconstruct g q.1.1 q.1.2‖ +
-       ‖reconstruct f q.1.2 q.1.1-reconstruct g q.1.2 q.1.1‖)) ≤
+      (‖reconstruct f q.val.1 q.val.2-reconstruct g q.val.1 q.val.2‖ +
+       ‖reconstruct f q.val.2 q.val.1-reconstruct g q.val.2 q.val.1‖)) ≤
       c d * ∑ q : Pair d, ∑ s : Phase, |f (.inr (q,s))-g (.inr (q,s))| := by
     rw [Finset.mul_sum]
     apply Finset.sum_le_sum
@@ -208,8 +208,8 @@ theorem reconstruct_lipschitz {d : ℕ} (hd : 0 < d) (f g : Outcome d → ℝ) :
   calc
     (∑ i, ∑ j, ‖reconstruct f i j-reconstruct g i j‖) =
         (∑ i, ‖reconstruct f i i-reconstruct g i i‖) +
-        ∑ q : Pair d, (‖reconstruct f q.1.1 q.1.2-reconstruct g q.1.1 q.1.2‖ +
-          ‖reconstruct f q.1.2 q.1.1-reconstruct g q.1.2 q.1.1‖) :=
+        ∑ q : Pair d, (‖reconstruct f q.val.1 q.val.2-reconstruct g q.val.1 q.val.2‖ +
+          ‖reconstruct f q.val.2 q.val.1-reconstruct g q.val.2 q.val.1‖) :=
       entry_partition _
     _ ≤ c d * (∑ i : Fin d, |f (.inl i)-g (.inl i)|) +
         c d * (∑ q : Pair d, ∑ s : Phase, |f (.inr (q,s))-g (.inr (q,s))|) :=

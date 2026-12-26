@@ -628,6 +628,44 @@ private lemma evaluatedSlice_leftSandwich_fst
             (evaluatedPointFamily params family)
             pointMeas u)))).trans_le h
 
+private lemma evaluatedSlice_leftSandwich_snd
+    (params : Parameters) [FieldModel params.q] (strategy : SymStrat params.next ι)
+    (family : IdxPolyFamily params ι) (zeta : Error)
+    (_hcons : family.ConsistentWithPoints strategy zeta) :
+    let pointMeas : IdxMeas (Point params.next) (Fq params) ι :=
+      fun u => by
+        simpa [Parameters.next] using (strategy.pointMeasurement u).toMeasurement;
+    SDDRel strategy.state
+        (uniformDistribution (EvaluatedSliceQuestion params))
+        (fun q => evaluatedPointFamilyLeft params family q.2)
+        (fun q =>
+          (MIPStarRE.LDT.Preliminaries.totalSandwichFamily
+            (evaluatedPointFamily params family)
+            pointMeas q.2))
+        (4 * zeta) := by
+  intro pointMeas
+  have hcons_swapped :=
+    evaluatedPointFamily_pointConsistency_swapped params strategy family zeta _hcons
+  have hconsSub :=
+    MIPStarRE.LDT.Preliminaries.consSubMeas
+      strategy.state
+      (uniformDistribution (Point params.next))
+      (evaluatedPointFamily params family)
+      pointMeas
+      zeta
+      hcons_swapped
+  rcases hconsSub.combinedControl with ⟨h⟩
+  constructor
+  simpa [sddError, qSDD, evaluatedPointFamilyLeft, IdxSubMeas.liftLeft,
+    leftPlacedSubMeas] using
+    (avgOver_uniform_snd (α := Point params.next) (β := Point params.next)
+      (f := fun u =>
+        qSDD strategy.state
+          ((IdxSubMeas.liftLeft (evaluatedPointFamily params family)) u)
+          ((MIPStarRE.LDT.Preliminaries.totalSandwichFamily
+            (evaluatedPointFamily params family)
+            pointMeas u)))).trans_le h
+
 private lemma evaluatedSlice_complete_error_bound (params : Parameters)
     (gamma zeta : Error) (hgamma_nonneg : 0 ≤ gamma) :
     24 * Real.sqrt zeta + 24 * Real.sqrt (gamma * (((params.m + 1 : ℕ)) : Error)) ≤
@@ -741,39 +779,8 @@ lemma evaluatedSlice_scalar_chain_bound
   let avgBAB : EvaluatedSliceQuestion params → Error := fun q =>
     ∑ ab : EvaluatedSliceOutcome params,
       evaluatedSliceBABTerm params strategy family q ab
-  let pointMeas : IdxMeas (Point params.next) (Fq params) ι :=
-    fun u => by
-      simpa [Parameters.next] using (strategy.pointMeasurement u).toMeasurement
-  have hcons_swapped :=
-    evaluatedPointFamily_pointConsistency_swapped params strategy family zeta _hcons
-  have hconsSub :=
-    MIPStarRE.LDT.Preliminaries.consSubMeas
-      strategy.state
-      (uniformDistribution (Point params.next))
-      (evaluatedPointFamily params family)
-      pointMeas
-      zeta
-      hcons_swapped
-  have hcombined_snd :
-      SDDRel strategy.state
-        (uniformDistribution (EvaluatedSliceQuestion params))
-        (fun q => evaluatedPointFamilyLeft params family q.2)
-        (fun q =>
-          (MIPStarRE.LDT.Preliminaries.totalSandwichFamily
-            (evaluatedPointFamily params family)
-            pointMeas q.2))
-        (4 * zeta) := by
-    rcases hconsSub.combinedControl with ⟨h⟩
-    constructor
-    simpa [sddError, qSDD, evaluatedPointFamilyLeft, IdxSubMeas.liftLeft,
-      leftPlacedSubMeas] using
-      (avgOver_uniform_snd (α := Point params.next) (β := Point params.next)
-        (f := fun u =>
-          qSDD strategy.state
-            ((IdxSubMeas.liftLeft (evaluatedPointFamily params family)) u)
-            ((MIPStarRE.LDT.Preliminaries.totalSandwichFamily
-              (evaluatedPointFamily params family)
-              pointMeas u)))).trans_le h
+  have hcombined_snd :=
+    evaluatedSlice_leftSandwich_snd params strategy family zeta _hcons
   have hcombined_fst := evaluatedSlice_leftSandwich_fst params strategy family zeta _hcons
   let phase1Inserted : EvaluatedSliceQuestion params → Error := fun q =>
     ∑ b : Fq params, ∑ a : Fq params,

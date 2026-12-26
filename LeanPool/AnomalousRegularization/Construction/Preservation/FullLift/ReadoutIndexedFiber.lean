@@ -810,10 +810,10 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 theorem native_reg_solution_initial_congr (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     (ν a b : ℝ) (bv : ℝ → Vec 2 → Vec 2) (k : ℕ)
-    (f g : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (f g : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hfg : ∀ v, f v = g v)
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
@@ -847,32 +847,32 @@ theorem memLp_rootCast {r r' K : ℕ} (heq : r = r') {μ : Measure ℝ} {p : ℝ
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem memLp_succReadout {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η : ℝ)
     {μ : Measure ℝ} {p : ℝ≥0∞}
-    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.1.root))
+    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.val.root))
     (hu : ∀ c, MemLp (u c) p μ) (v : CompIn S) :
     MemLp (fun t => succReadout m E η K (fun c => u c t) v) p μ := by
   classical
-  let : NormedAddCommGroup (TorusHk K (hr v.1.root)) := inferInstance
-  let : ESeminormedAddMonoid (TorusHk K (hr v.1.root)) := inferInstance
-  let f : CompIn S' → ℝ → TorusHk K (hr v.1.root) := fun c t =>
-    if heq : compParent m c.1 = v.1 then
-      E ^ (η * (compWord m c.1).length) •
+  let : NormedAddCommGroup (TorusHk K (hr v.val.root)) := inferInstance
+  let : ESeminormedAddMonoid (TorusHk K (hr v.val.root)) := inferInstance
+  let f : CompIn S' → ℝ → TorusHk K (hr v.val.root) := fun c t =>
+    if heq : compParent m c.val = v.val then
+      E ^ (η * (compWord m c.val).length) •
         cast (congrArg (fun r => TorusHk K (hr r))
-          ((compParent_root m c.1).symm.trans (congrArg Comp.root heq))) (u c t)
+          ((compParent_root m c.val).symm.trans (congrArg Comp.root heq))) (u c t)
     else 0
   change MemLp (fun t => ∑ c, f c t) p μ
   refine memLp_finsetSum Finset.univ (f := f) ?_
   intro c _
-  by_cases h : compParent m c.1 = v.1
+  by_cases h : compParent m c.val = v.val
   · simp only [f, h, ↓reduceDIte]
-    exact (memLp_rootCast ((compParent_root m c.1).symm.trans (congrArg Comp.root h))
-      (u c) (hu c)).const_smul (E ^ (η * (compWord m c.1).length) : ℝ)
+    exact (memLp_rootCast ((compParent_root m c.val).symm.trans (congrArg Comp.root h))
+      (u c) (hu c)).const_smul (E ^ (η * (compWord m c.val).length) : ℝ)
   · simp only [f, h, ↓reduceDIte]
-    exact (MemLp.zero' : MemLp (fun _ : ℝ => (0 : TorusHk K (hr v.1.root))) p μ)
+    exact (MemLp.zero' : MemLp (fun _ : ℝ => (0 : TorusHk K (hr v.val.root))) p μ)
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem memLp_truncated_succReadout {S S' : Finset Comp} {K L : ℕ}
     (hKL : K ≤ L) (m : ℕ) (E η : ℝ) {μ : Measure ℝ} {p : ℝ≥0∞}
-    (u : ∀ c : CompIn S', ℝ → TorusHk L (hr c.1.root))
+    (u : ∀ c : CompIn S', ℝ → TorusHk L (hr c.val.root))
     (hu : ∀ c, MemLp (u c) p μ) (v : CompIn S) :
     MemLp (fun t => truncateTorusHk hKL (succReadout m E η L (fun c => u c t) v)) p μ :=
   (truncateTorusHk hKL).comp_memLp' (memLp_succReadout m E η u hu v)
@@ -902,7 +902,7 @@ theorem truncate_rootCast {r r' K L : ℕ} (hKL : K ≤ L) (h : r = r')
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem truncate_succReadout {S S' : Finset Comp} {K L : ℕ} (hKL : K ≤ L)
-    (m : ℕ) (E η : ℝ) (X : ∀ c : CompIn S', TorusHk L (hr c.1.root)) (v : CompIn S) :
+    (m : ℕ) (E η : ℝ) (X : ∀ c : CompIn S', TorusHk L (hr c.val.root)) (v : CompIn S) :
     truncateTorusHk hKL (succReadout m E η L X v) =
       succReadout m E η K (fun c => truncateTorusHk hKL (X c)) v := by
   classical
@@ -911,7 +911,7 @@ theorem truncate_succReadout {S S' : Finset Comp} {K L : ℕ} (hKL : K ≤ L)
   refine Finset.sum_congr rfl fun c _ => ?_
   split_ifs with h
   · rw [map_smul, truncate_rootCast hKL
-      ((compParent_root m c.1).symm.trans (congrArg Comp.root h))]
+      ((compParent_root m c.val).symm.trans (congrArg Comp.root h))]
   · exact map_zero _
 end
 
@@ -934,8 +934,8 @@ theorem truncateTorusHk_comp_apply {r K L M : ℕ} (hKL : K ≤ L) (hLM : L ≤ 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem readout_gradient_compatible_ae {S S' : Finset Comp} {K L : ℕ}
     (hKL : K ≤ L) (m : ℕ) (E η : ℝ) (μ : Measure ℝ)
-    (u : ∀ c : CompIn S', ℝ → TorusHk L (hr c.1.root))
-    (w : ∀ c : CompIn S', ℝ → TorusHk (L + 1) (hr c.1.root))
+    (u : ∀ c : CompIn S', ℝ → TorusHk L (hr c.val.root))
+    (w : ∀ c : CompIn S', ℝ → TorusHk (L + 1) (hr c.val.root))
     (hw : ∀ c, ∀ᵐ t ∂μ, truncateTorusHk (Nat.le_succ L) (w c t) = u c t)
     (v : CompIn S) :
     ∀ᵐ t ∂μ,
@@ -1057,7 +1057,7 @@ theorem incoming_mem_retained {P : ProvParams} {Mn : SuccMenu}
 
 theorem incoming_mem_retained_of_cascade {P : ProvParams} {Mn : SuccMenu}
     {seed G G' : GenStage D hr Dm b j₀}
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = [])
     (hG : IsCascadeStage D P Mn seed G) (hactual : IsActualSuccessor D P Mn G G')
     {m : ℕ} (hlevel : G.level = m) :
     G.comps ⊆ (G'.retained m Mn.H Mn.J).comps := by
@@ -1109,23 +1109,23 @@ theorem readout_word_mem {m : ℕ} (hm : 1 ≤ m) {A : Finset WordLetter}
 theorem readout_indexed_fiber_card_le {m : ℕ} (hm : 1 ≤ m) {A : Finset WordLetter}
     {J : ℕ} {S S' : Finset Comp} (hold : ∀ v ∈ S, ∀ e ∈ v.births, m ≤ e.scale)
     (hsub : S' ⊆ succExtComps m A J S) (v : Comp) :
-    ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v).card ≤
+    ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val = v).card ≤
       (wordsUpTo A (J + 1)).card + 1 := by
-  have hcard : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v).card ≤
+  have hcard : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val = v).card ≤
       (insert [] (wordsUpTo A (J + 1))).card := by
-    apply Finset.card_le_card_of_injOn (fun c : CompIn S' => compWord m c.1)
+    apply Finset.card_le_card_of_injOn (fun c : CompIn S' => compWord m c.val)
     · intro c _hc
-      exact readout_word_mem hm hold (hsub c.2)
+      exact readout_word_mem hm hold (hsub c.property)
     · intro c hc d hd hword
-      change compWord m c.1 = compWord m d.1 at hword
+      change compWord m c.val = compWord m d.val at hword
       apply Subtype.ext
       have hcp := (Finset.mem_filter.mp hc).2
       have hdp := (Finset.mem_filter.mp hd).2
       calc
-        c.1 = succComp m v (compWord m c.1) := by
-          rw [← hcp]; exact (succComp_parent_word m c.1).symm
-        _ = succComp m v (compWord m d.1) := by rw [hword]
-        _ = d.1 := by rw [← hdp]; exact succComp_parent_word m d.1
+        c.val = succComp m v (compWord m c.val) := by
+          rw [← hcp]; exact (succComp_parent_word m c.val).symm
+        _ = succComp m v (compWord m d.val) := by rw [hword]
+        _ = d.val := by rw [← hdp]; exact succComp_parent_word m d.val
   exact hcard.trans (Finset.card_insert_le _ _)
 
 end AVRegularity.Construction.Preservation.FullLift

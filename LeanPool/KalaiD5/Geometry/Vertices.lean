@@ -151,7 +151,7 @@ theorem extremePoints_eq (hF : IsFaceOf F P) :
 /-- A face of `P` contained in a face `F` of `P` is a face of `F`. -/
 theorem of_subset (hG : IsFaceOf G P) (hF : IsFaceOf F P) (h : G ⊆ F) : IsFaceOf G F :=
   ⟨hG.convex, ⟨h, fun _ hx _ hy _ hz hzs ↦
-    hG.isExtreme.2 (hF.isExtreme.1 hx) (hF.isExtreme.1 hy) hz hzs⟩⟩
+    hG.isExtreme.left_mem_of_mem_openSegment (hF.isExtreme.subset hx) (hF.isExtreme.subset hy) hz hzs⟩⟩
 
 end IsFaceOf
 

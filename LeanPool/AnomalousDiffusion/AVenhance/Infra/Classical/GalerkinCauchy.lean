@@ -1057,21 +1057,8 @@ theorem classicalGalerkinScalarPath_nested_difference_norm_le
       fun s => yN s - L (yM s) := by
     funext s
     rfl
-  have hDiffIntegral' := hextDiff ▸ hDiffIntegral
-  have hDdiffSolution : Ddiff.ode.IsSolution v := by
-    apply (Ddiff.ode.isSolution_iff_integralSolution v).2
-    have hDiffIntegral'' : AVenhance.Infra.ODE.IsLinearIntegralSolution
-        DN.weak.coefficient (fun s => DN.forcing s - g s)
-        (DN.initial - L DM.initial) 0 1
-        (AVenhance.Infra.ODE.extendCurve (by norm_num) v) := by
-      change AVenhance.Infra.ODE.IsLinearIntegralSolution DN.weak.coefficient
-        (fun s => DN.forcing s - g s) (DN.initial - L DM.initial) 0 1
-        (AVenhance.Infra.ODE.extendCurve (by norm_num) v) at hDiffIntegral'
-      exact hDiffIntegral'
-    change AVenhance.Infra.ODE.IsLinearIntegralSolution
-      Ddiff.weak.coefficient Ddiff.forcing Ddiff.initial 0 1
-      (AVenhance.Infra.ODE.extendCurve (by norm_num) v)
-    exact hDiffIntegral''
+  have hDdiffSolution : Ddiff.ode.IsSolution v :=
+    (Ddiff.ode.isSolution_iff_integralSolution v).2 (hextDiff ▸ hDiffIntegral)
   let scale : ℝ := (4 * Real.pi ^ 2 * ((M + 1 : ℕ) : ℝ) ^ 2)⁻¹
   let ε : ℝ := Real.sqrt (scale * E_F) + Real.sqrt (scale * E_T)
   let δ : ℝ := Real.sqrt (scale * AVenhance.gradNormSq (AVenhance.spaceGrad θ₀))

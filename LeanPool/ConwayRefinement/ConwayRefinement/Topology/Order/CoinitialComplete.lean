@@ -234,5 +234,5 @@ theorem completeSpace_of_fillsCuts_pos (hpos : ∃ c : G, 0 < c)
     (hcut : FillsCuts {x : G // 0 < x} G) : CompleteSpace G := by
   obtain ⟨c₀, hc₀⟩ := hpos
   have : Nonempty {x : G // 0 < x} := ⟨⟨c₀, hc₀⟩⟩
-  exact completeSpace_of_coinitial_of_exists_half Subtype.val (fun i ↦ i.2)
+  exact completeSpace_of_coinitial_of_exists_half Subtype.val (fun i ↦ i.property)
     (fun c hc ↦ ⟨⟨c, hc⟩, le_rfl⟩) hhalf hcut

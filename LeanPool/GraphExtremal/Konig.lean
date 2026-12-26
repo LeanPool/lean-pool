@@ -148,15 +148,15 @@ back-neighbours from `S` would strictly increase the deficiency, contradicting m
 private theorem hall_nbr {S : Finset L}
     (hSmax : ∀ T : Finset L, deficiency Adj T ≤ deficiency Adj S)
     (A : Finset {y : R // y ∈ nbr Adj S}) :
-    A.card ≤ (Finset.univ.filter (fun l : {x : L // x ∈ S} => ∃ y ∈ A, Adj l.1 y.1)).card := by
+    A.card ≤ (Finset.univ.filter (fun l : {x : L // x ∈ S} => ∃ y ∈ A, Adj l.val y.val)).card := by
   classical
-  rw [univ_eq_attach, filter_attach (fun l ↦ ∃ y ∈ A, Adj l y.1), card_map, card_attach]
-  set P := S.filter fun l ↦ ∃ y ∈ A, Adj l y.1
+  rw [univ_eq_attach, filter_attach (fun l ↦ ∃ y ∈ A, Adj l y.val), card_map, card_attach]
+  set P := S.filter fun l ↦ ∃ y ∈ A, Adj l y.val
   set A' := A.map (Embedding.subtype _)
   have hPS : P ⊆ S := filter_subset _ _
   have hA : A' ⊆ nbr Adj S := fun y hy ↦ by
     obtain ⟨y, -, rfl⟩ := mem_map.1 hy
-    exact y.2
+    exact y.property
   -- the neighbourhood of `S \ P` misses `A'`
   have hN : nbr Adj (S \ P) ⊆ nbr Adj S \ A' := fun y hy ↦ by
     obtain ⟨x, hx, hxy⟩ := (mem_nbr Adj).1 hy
@@ -181,11 +181,11 @@ private theorem hall_compl {S : Finset L}
     (hSmax : ∀ T : Finset L, deficiency Adj T ≤ deficiency Adj S)
     (A : Finset {x : L // x ∉ S}) :
     A.card ≤ (Finset.univ.filter
-      (fun y : {y : R // y ∉ nbr Adj S} => ∃ a ∈ A, Adj a.1 y.1)).card := by
+      (fun y : {y : R // y ∉ nbr Adj S} => ∃ a ∈ A, Adj a.val y.val)).card := by
   classical
   set A' := A.map (Embedding.subtype _)
   have hval : (Finset.univ.filter
-      (fun y : {y : R // y ∉ nbr Adj S} => ∃ a ∈ A, Adj a.1 y.1)).card =
+      (fun y : {y : R // y ∉ nbr Adj S} => ∃ a ∈ A, Adj a.val y.val)).card =
         #(nbr Adj A' \ nbr Adj S) := by
     rw [← card_map (Embedding.subtype _)]
     congr 1
@@ -193,7 +193,7 @@ private theorem hall_compl {S : Finset L}
     simp [A', mem_nbr, and_comm]
   have hdisj : Disjoint S A' := Finset.disjoint_left.2 fun x hxS hxA ↦ by
     obtain ⟨a, -, rfl⟩ := mem_map.1 hxA
-    exact a.2 hxS
+    exact a.property hxS
   have h := hSmax (S ∪ A')
   unfold deficiency at h
   rw [card_union_of_disjoint hdisj, nbr_union, union_comm, ← card_sdiff_add_card,
@@ -217,29 +217,29 @@ theorem IsBipartiteWith.exists_isMatching_isVertexCover (h : G.IsBipartiteWith s
   have hSmax : ∀ T, deficiency r T ≤ deficiency r S := fun T ↦ hS T (mem_univ T)
   -- Hall's theorem twice: `N(S)` into `S`, and `L \ S` into `R \ N(S)`
   obtain ⟨g, hginj, hgadj⟩ := (Fintype.all_card_le_filter_rel_iff_exists_injective
-    (fun (y : {y : t // y ∈ nbr r S}) (x : {x : s // x ∈ S}) ↦ r x.1 y.1)).1 (hall_nbr r hSmax)
+    (fun (y : {y : t // y ∈ nbr r S}) (x : {x : s // x ∈ S}) ↦ r x.val y.val)).1 (hall_nbr r hSmax)
   obtain ⟨f, hfinj, hfadj⟩ := (Fintype.all_card_le_filter_rel_iff_exists_injective
-    (fun (x : {x : s // x ∉ S}) (y : {y : t // y ∉ nbr r S}) ↦ r x.1 y.1)).1 (hall_compl r hSmax)
+    (fun (x : {x : s // x ∉ S}) (y : {y : t // y ∉ nbr r S}) ↦ r x.val y.val)).1 (hall_compl r hSmax)
   -- the two matchings, as one family of edges `s(a i, b i)` with `a i ∈ s` and `b i ∈ t`
   let a : {y : t // y ∈ nbr r S} ⊕ {x : s // x ∉ S} → V :=
-    Sum.elim (fun y ↦ ((g y).1 : V)) (fun x ↦ (x.1 : V))
+    Sum.elim (fun y ↦ ((g y).val : V)) (fun x ↦ (x.val : V))
   let b : {y : t // y ∈ nbr r S} ⊕ {x : s // x ∉ S} → V :=
-    Sum.elim (fun y ↦ (y.1 : V)) (fun x ↦ ((f x).1 : V))
+    Sum.elim (fun y ↦ (y.val : V)) (fun x ↦ ((f x).val : V))
   have hab : ∀ i, G.Adj (a i) (b i) := by rintro (y | x); exacts [hgadj y, hfadj x]
-  have has : ∀ i, a i ∈ s := by rintro (y | x); exacts [(g y).1.2, x.1.2]
-  have hbt : ∀ i, b i ∈ t := by rintro (y | x); exacts [y.1.2, (f x).1.2]
+  have has : ∀ i, a i ∈ s := by rintro (y | x); exacts [(g y).val.property, x.val.property]
+  have hbt : ∀ i, b i ∈ t := by rintro (y | x); exacts [y.val.property, (f x).val.property]
   have hd : ∀ i j, a i ≠ b j := fun i j ↦ h.disjoint.ne_of_mem (has i) (hbt j)
   have ha : Injective a := by
     rintro (y | x) (y' | x') hyy'
     · exact congrArg Sum.inl (hginj (Subtype.ext (Subtype.ext hyy')))
-    · exact absurd ((Subtype.ext hyy' : (g y).1 = x'.1) ▸ (g y).2) x'.2
-    · exact absurd ((Subtype.ext hyy' : x.1 = (g y').1) ▸ (g y').2) x.2
+    · exact absurd ((Subtype.ext hyy' : (g y).val = x'.val) ▸ (g y).property) x'.property
+    · exact absurd ((Subtype.ext hyy' : x.val = (g y').val) ▸ (g y').property) x.property
     · exact congrArg Sum.inr (Subtype.ext (Subtype.ext hyy'))
   have hb : Injective b := by
     rintro (y | x) (y' | x') hyy'
     · exact congrArg Sum.inl (Subtype.ext (Subtype.ext hyy'))
-    · exact absurd ((Subtype.ext hyy' : y.1 = (f x').1) ▸ y.2) (f x').2
-    · exact absurd ((Subtype.ext hyy' : (f x).1 = y'.1) ▸ y'.2) (f x).2
+    · exact absurd ((Subtype.ext hyy' : y.val = (f x').val) ▸ y.property) (f x').property
+    · exact absurd ((Subtype.ext hyy' : (f x).val = y'.val) ▸ y'.property) (f x).property
     · exact congrArg Sum.inr (hfinj (Subtype.ext (Subtype.ext hyy')))
   -- the vertex cover `(L \ S) ∪ N(S)`
   let C : Set V := (fun x : s ↦ (x : V)) '' {x | x ∉ S} ∪ (fun y : t ↦ (y : V)) '' {y | y ∈ nbr r S}
@@ -257,7 +257,7 @@ theorem IsBipartiteWith.exists_isMatching_isVertexCover (h : G.IsBipartiteWith s
       ((fun y : t ↦ (y : V)) '' {y | y ∈ nbr r S}) := by
     rw [Set.disjoint_left]
     rintro _ ⟨x, -, rfl⟩ ⟨y, -, hxy⟩
-    exact h.disjoint.ne_of_mem x.2 y.2 hxy.symm
+    exact h.disjoint.ne_of_mem x.property y.property hxy.symm
   rw [ncard_pairSubgraph_edgeSet hab ha hd, Set.ncard_union_eq hdisj,
     Set.ncard_image_of_injective _ Subtype.val_injective,
     Set.ncard_image_of_injective _ Subtype.val_injective, Nat.card_sum, add_comm]

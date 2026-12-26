@@ -32,7 +32,7 @@ variable (X : Type u) (Y : Type v) (G : Type w) [enum : FinEnum X]
 /-- Given a bijection `enum.equiv : X → Fin enum.card` and a group action of `G` on `X`, construct
     a group action of `G` on `Fin enum.card` with `g • i ↦ enum.equiv (g • (enum.equiv⁻¹ i))`. -/
 instance MulActionFin [Monoid G] [MulAction G X] : MulAction G (Fin (enum.card)) where
-  smul := fun g i ↦ enum.equiv.1 (g • (enum.equiv.2 i))
+  smul := fun g i ↦ enum.equiv.toFun (g • (enum.equiv.invFun i))
   one_smul := by
     intro b
     change enum.equiv ((1 : G) • (enum.equiv.symm b)) = b

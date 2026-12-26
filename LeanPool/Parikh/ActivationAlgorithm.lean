@@ -154,7 +154,7 @@ theorem activationRounds_correct (required : C → N) (added : C → Finset N)
         change (if enabled = ∅ then false else _) = true ↔ _
         simp [hE, hnot]
       · have hprogress : 0 < enabled.card := Finset.card_pos.mpr
-          (Finset.nonempty_iff_ne_empty.mpr hE)
+          (Finset.ne_empty_iff_nonempty.mpr hE)
         have hcard := Finset.card_sdiff_of_subset hsub
         -- A nonempty batch removes at least one operation, preserving the fuel invariant.
         have hremaining : (D \ enabled).card ≤ fuel := by omega

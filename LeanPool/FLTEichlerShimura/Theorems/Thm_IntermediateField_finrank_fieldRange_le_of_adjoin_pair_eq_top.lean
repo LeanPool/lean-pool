@@ -155,7 +155,7 @@ theorem finrank_fieldRange_le (X Y : L) (hgen : adjoin K {X, Y} = ⊤) (A B : L)
     have hmin2 : 2 ≤ (minpoly N Y).natDegree := by
       rw [minpoly.two_le_natDegree_iff hYint]
       rintro ⟨z, hz⟩
-      exact hYN (hz ▸ z.2)
+      exact hYN (hz ▸ z.property)
     have hmin : minpoly N Y = q := by
       symm
       apply Polynomial.eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hYint) hqm

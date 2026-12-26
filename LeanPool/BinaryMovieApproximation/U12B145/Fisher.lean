@@ -85,7 +85,7 @@ theorem guarded_native_grid_price (C : Rival X) (b : X → Bool) (P : Measure (�
   obtain ⟨Q,qprob,ql,qstat,_⟩ := rival_cadlag_law C' o
   let _ : IsProbabilityMeasure Q := qprob
   let _ : IsProbabilityMeasure (Q.map Subtype.val) :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr qprob
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr qprob
   let m := perGuard k u v z c
   let g := u*m*s
   have m0 : 0<m := perGuard_pos k hu hv hz

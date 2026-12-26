@@ -551,6 +551,35 @@ theorem s3b_fourierCutoff_sub {E : Type*} [NormedAddCommGroup E] [InnerProductSp
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp only [smul_sub]
 
+private theorem le_of_approximation_liminf {jets moment error : ℕ → ℝ≥0∞}
+    {bound limit upper X₁ X₂ Ea input : ℝ≥0∞} {C₁ C₅' : ℝ}
+    (hX₁ : X₁ ≠ ⊤) (hX₂ : X₂ ≠ ⊤) (hEa : Ea ≠ ⊤) (hbound : bound ≤ liminf jets atTop)
+    (hstep : ∀ j, jets j ≤ X₁ * moment j +
+      X₂ * (Ea * (input + ENNReal.ofReal C₁ * moment j) +
+        ENNReal.ofReal C₅' * (ENNReal.ofReal C₁ * error j)))
+    (hmoment : Tendsto moment atTop (𝓝 limit)) (herror : Tendsto error atTop (𝓝 0))
+    (hupper : limit ≤ upper) :
+    bound ≤ X₁ * upper + X₂ * (Ea * (input + ENNReal.ofReal C₁ * upper)) := by
+  have hweights : Tendsto (fun j => X₁ * moment j +
+      X₂ * (Ea * (input + ENNReal.ofReal C₁ * moment j) +
+        ENNReal.ofReal C₅' * (ENNReal.ofReal C₁ * error j))) atTop
+      (𝓝 (X₁ * limit + X₂ * (Ea * (input + ENNReal.ofReal C₁ * limit) +
+        ENNReal.ofReal C₅' * (ENNReal.ofReal C₁ * 0)))) := by
+    refine (ENNReal.Tendsto.const_mul hmoment (Or.inr hX₁)).add
+      (ENNReal.Tendsto.const_mul ?_ (Or.inr hX₂))
+    refine (ENNReal.Tendsto.const_mul (tendsto_const_nhds.add
+      (ENNReal.Tendsto.const_mul hmoment (Or.inr ENNReal.ofReal_ne_top))) (Or.inr hEa)).add ?_
+    exact ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul herror
+      (Or.inr ENNReal.ofReal_ne_top)) (Or.inr ENNReal.ofReal_ne_top)
+  calc
+    _ ≤ _ := hbound
+    _ ≤ _ := liminf_le_liminf (Filter.Eventually.of_forall hstep)
+    _ = _ := hweights.liminf_eq
+    _ ≤ _ := by
+      simp only [mul_zero, add_zero]
+      exact add_le_add (mul_le_mul_right hupper _) (mul_le_mul_right (mul_le_mul_right
+        (add_le_add le_rfl (mul_le_mul_right hupper _)) _) _)
+
 /-- **The core**: the fast remainder of a chain from compactly supported data. -/
 theorem s3b_compact_core {K : ScalarConstants}
     {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
@@ -747,31 +776,8 @@ theorem s3b_compact_core {K : ScalarConstants}
     (fun x a wd => (planeJetOrder_aestronglyMeasurable _ a wd).sub
       (orderedDerivative_continuous wd ((hR.band _ x).1 a)).aestronglyMeasurable)
     (fun x a wd z => tendsto_const_nhds.sub (hRlim x a wd z))
-  -- the limit of the bounds
   have hmφ := momentNorm_tendsto π n ϖ μF φs hμFfin hconvN
-  have hW : Tendsto (fun j => X₁ * momentNorm π n ϖ (φs j) +
-      X₂ * (Ea * (NN + ENNReal.ofReal C₁ * momentNorm π n ϖ (φs j)) +
-        ENNReal.ofReal C₅' * (ENNReal.ofReal C₁ *
-          momentNorm π n ϖ (fun x z => μF x z - φs j x z)))) atTop
-      (𝓝 (X₁ * momentNorm π n ϖ μF + X₂ * (Ea * (NN + ENNReal.ofReal C₁ * momentNorm π n ϖ μF) +
-        ENNReal.ofReal C₅' * (ENNReal.ofReal C₁ * 0)))) := by
-    refine (ENNReal.Tendsto.const_mul hmφ (Or.inr hX₁)).add
-      (ENNReal.Tendsto.const_mul ?_ (Or.inr hX₂))
-    refine (ENNReal.Tendsto.const_mul (tendsto_const_nhds.add
-      (ENNReal.Tendsto.const_mul hmφ (Or.inr ENNReal.ofReal_ne_top))) (Or.inr hEa)).add ?_
-    exact ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul hconvN
-      (Or.inr ENNReal.ofReal_ne_top)) (Or.inr ENNReal.ofReal_ne_top)
-  calc _ ≤ _ := hfatou
-    _ ≤ liminf (fun j => X₁ * momentNorm π n ϖ (φs j) +
-          X₂ * (Ea * (NN + ENNReal.ofReal C₁ * momentNorm π n ϖ (φs j)) +
-            ENNReal.ofReal C₅' * (ENNReal.ofReal C₁ *
-              momentNorm π n ϖ (fun x z => μF x z - φs j x z)))) atTop :=
-        liminf_le_liminf (Filter.Eventually.of_forall hstep)
-    _ = _ := hW.liminf_eq
-    _ ≤ _ := by
-        simp only [mul_zero, add_zero]
-        exact add_le_add (mul_le_mul_right hμFm _) (mul_le_mul_right (mul_le_mul_right
-          (add_le_add le_rfl (mul_le_mul_right hμFm _)) _) _)
+  exact le_of_approximation_liminf hX₁ hX₂ hEa hfatou hstep hmφ hconvN hμFm
 
 end AVRegularity.CycleWords.Seam
 end

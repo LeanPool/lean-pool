@@ -232,7 +232,7 @@ theorem represents_aeval_weightedHomogeneousComponent {ν : MaxAddDegree R M} {�
       Finsupp.weight wt d < m := by
     intro d hd
     have hne := MvPolynomial.mem_support_iff.mp hd
-    rw [MvPolynomial.coeff_sub, coeff_weightedHomogeneousComponent] at hne
+    rw [AddMonoidAlgebra.coeff_sub, coeff_weightedHomogeneousComponent] at hne
     by_cases hdw : Finsupp.weight wt d = m
     · rw [ite_eq_left hdw, sub_self] at hne
       exact absurd rfl hne

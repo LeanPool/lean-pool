@@ -66,7 +66,7 @@ theorem P3_grad_ae_eq_zero {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
   let Ω' : TopologicalSpace.Opens (Fin n → ℝ) :=
     ⟨(Ω : Set (Fin n → ℝ)) ∩ Kᶜ, Ω.isOpen.inter hK.isOpen_compl⟩
   have hΩ' : (Ω' : Set (Fin n → ℝ)) = (Ω : Set (Fin n → ℝ)) ∩ Kᶜ := rfl
-  have hW : HasWeakGradient Ω (⇑w.value) (fun x i => WithLp.ofLp (w.grad x) i) := w.2
+  have hW : HasWeakGradient Ω (⇑w.value) (fun x i => WithLp.ofLp (w.grad x) i) := w.property
   have hloc : ∀ i, LocallyIntegrableOn (fun x => WithLp.ofLp (w.grad x) i)
       (Ω' : Set (Fin n → ℝ)) volume := by
     intro i
@@ -126,7 +126,7 @@ theorem P3_fderiv_mollify {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)
         (Pi.single i 1) =
       WithLp.ofLp ((ρ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume]
         K.indicator ⇑w.grad) x) i := by
-  have hW : HasWeakGradient Ω (⇑w.value) (fun x i => WithLp.ofLp (w.grad x) i) := w.2
+  have hW : HasWeakGradient Ω (⇑w.value) (fun x i => WithLp.ofLp (w.grad x) i) := w.property
   have hρs : ContDiff ℝ ∞ (ρ.normed volume) := ρ.contDiff_normed (n := ⊤)
   -- the reflected kernel `ψ s = ρ (x - s)` is a test function in `Ω`
   have hψs : ContDiff ℝ ∞ fun s => ρ.normed volume (x - s) :=

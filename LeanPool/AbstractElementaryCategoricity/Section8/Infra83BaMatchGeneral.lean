@@ -140,14 +140,14 @@ theorem infra_83_ba_match_general {K : AbstractElementaryClass.{u}}
     fun a => ?_, seqJoint (fun k => E.Sm.M.b (σ k)) (fun k => ⟨(c k).1, ys k⟩), ?_, ?_, ?_, ?_⟩
   · have := E.AR.almost_id a
     exact Finite.of_injective
-      (fun i => (⟨jdx i.1, i.2⟩ : {j : E.AR.index //
+      (fun i => (⟨jdx i.val, i.property⟩ : {j : E.AR.index //
         (E.AR.retr j).onVertex a.1 (E.Sm.M.incl.onVertex a.1 a.2) ≠ a.2}))
       (fun x y h => Subtype.ext (hjinj (congrArg Subtype.val h)))
   · rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     refine Cardinal.add_lt_of_lt hℵ.le ?_ hc
     obtain ⟨e, -⟩ := D.hmarkC I hI
     have : Finite (D.bIdx I hI) := Finite.of_equiv _ e.symm
-    exact (Cardinal.lt_aleph0_of_finite _).trans hℵ
+    exact (Cardinal.mk_lt_aleph0 _).trans hℵ
   · rintro i (k | k)
     · obtain ⟨y, he, -, himg⟩ := hbm k
       change ∃ x, toA.onVertex (E.Sm.M.b (σ k)).1 x =

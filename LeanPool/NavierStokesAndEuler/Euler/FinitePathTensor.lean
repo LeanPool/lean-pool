@@ -97,7 +97,7 @@ def tensorPathLinear (n : ℕ) :
     intro t
     apply ContinuousMultilinearMap.ext
     intro v
-    simp only [tensorPath_apply, add_apply, ContinuousMap.add_apply]
+    simp only [tensorPath_apply, add_apply, add_apply]
   map_smul' c A := by
     apply ContinuousMap.ext
     intro t

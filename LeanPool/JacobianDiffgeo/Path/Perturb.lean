@@ -161,17 +161,17 @@ private theorem homotopic_truncateOfLE_trans {Y : Type*} [TopologicalSpace Y] {x
         ∈ (unitInterval : Set ℝ) := by
     intro u
     split_ifs with h
-    · exact ⟨le_min (mul_nonneg zero_le_two u.2.1) h0d, (min_le_right _ _).trans hd1⟩
-    · exact ⟨h0d.trans (le_max_right _ _), max_le (by linarith [u.2.2]) hd1⟩
+    · exact ⟨le_min (mul_nonneg zero_le_two u.property.1) h0d, (min_le_right _ _).trans hd1⟩
+    · exact ⟨h0d.trans (le_max_right _ _), max_le (by linarith [u.property.2]) hd1⟩
   set ρ : ↥unitInterval → ↥unitInterval := fun u =>
     ⟨if (u : ℝ) ≤ 1 / 2 then min (2 * (u : ℝ)) d else max (2 * (u : ℝ) - 1) d, hmem u⟩
     with hρ_def
   have hρcont : Continuous ρ := by
     rw [hρ_def]
     refine Continuous.subtype_mk ?_ _
-    refine Continuous.if_le ?_ ?_ continuous_subtype_val continuous_const ?_
-    · exact (continuous_const.mul continuous_subtype_val).min continuous_const
-    · exact ((continuous_const.mul continuous_subtype_val).sub continuous_const).max
+    refine Continuous.if_le ?_ ?_ continuous_subtypeVal continuous_const ?_
+    · exact (continuous_const.mul continuous_subtypeVal).min continuous_const
+    · exact ((continuous_const.mul continuous_subtypeVal).sub continuous_const).max
         continuous_const
     · intro u hu
       rw [hu]
@@ -409,7 +409,7 @@ theorem exists_homotopic_avoiding {a b : X} (γ : Path a b) {S : Set X} (hS : S.
       · change γ.extend (min (max (2 * (u : ℝ) - 1) (C.t 0)) 1) = _
         have h0' : (0 : ℝ) ≤ 2 * (u : ℝ) - 1 := by
           have := not_le.mp h; linarith
-        have h1' : 2 * (u : ℝ) - 1 ≤ 1 := by linarith [u.2.2]
+        have h1' : 2 * (u : ℝ) - 1 ≤ 1 := by linarith [u.property.2]
         rw [C.ht0, max_eq_left h0', min_eq_left h1', γ.extend_apply ⟨h0', h1'⟩]
     rw [heq] at hcast
     exact (Path.Homotopic.refl_trans γ).symm.trans hcast

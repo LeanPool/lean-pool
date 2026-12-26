@@ -66,7 +66,7 @@ lemma Near.chord (hx : Near U x o) (hy : Near U y o) (t : ι → I) :
   refine Near.trans ?_ hx
   obtain ⟨C, hC⟩ := hx.trans hy.symm
   exact ⟨C, hC.mono fun i h => (dist_chord_left _ _ (t i)).le.trans
-    ((mul_le_of_le_one_left dist_nonneg (t i).2.2).trans h)⟩
+    ((mul_le_of_le_one_left dist_nonneg (t i).property.2).trans h)⟩
 
 instance : Space (UL U o) where
   segment a b t := by
@@ -84,7 +84,7 @@ lemma Lim.chord (hx : Lim x a) (hy : Lim y b)
     {s : ι → I} {t : I} (ht : Tendsto s U (𝓝 t)) :
     Lim (fun i => chord (x i) (y i) (s i)) (chord a b t) := by
   obtain ⟨c, hc⟩ := (hx.bounded.chord hy.bounded s).lim
-  have h := (continuous_subtype_val.tendsto t).comp ht
+  have h := (continuous_subtypeVal.tendsto t).comp ht
   refine (eq_chord (a := a) (b := b) (t := t) (z := c) ?_ ?_) ▸ hc
   · exact le_of_tendsto_of_tendsto' (hc.dist hx) (h.mul (hx.dist hy))
       (fun _ => (dist_chord_left ..).le)

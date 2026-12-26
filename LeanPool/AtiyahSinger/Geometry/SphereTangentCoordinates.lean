@@ -219,7 +219,7 @@ theorem continuousSMul_orthogonalSphereTangent (r : ℕ) :
     continuous_sphereTangentFamily (r := r) (G := G) (Mat := Fin r → Fin r → ℝ)
       (sphereAction := (orthogonalSphereMulAction r).toSMul)
       (sphereContinuity := continuousSMul_orthogonalSphere r)
-      (fun g ↦ g.val) continuous_subtype_val s (fun g ↦ g.property) D F
+      (fun g ↦ g.val) continuous_subtypeVal s (fun g ↦ g.property) D F
       (fun _ _ ↦ rfl) hslice (contMDiffOn_orthogonalSphereMatrixExtension r)
   exact ⟨hcontinuous⟩
 

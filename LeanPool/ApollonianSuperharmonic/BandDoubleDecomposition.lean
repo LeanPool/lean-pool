@@ -550,6 +550,195 @@ private theorem cross4 :
       · linarith only [m1y, p2y]
   exact ((TouchingTriplePermutations _ _ _).mp h).2.1
 
+private theorem touching_precursors :
+    ∀ (q r : Fin 4 → CircleCoordinates), ProperBandQuadruple q → ProperBandQuadruple r →
+    r 0 = q 1 → r 2 = q 2 → (q 2).1 < (q 1).1 → 4 ≤ (q 2).1 →
+    ∀ (x : ℝ × ℝ) (P Q S : Fin 3 → Bool → ProtoTile),
+    (∀ i s, BandPrototile (r i.succ) (Q i s)) →
+    (∀ i s, BandPrototile (r i.succ) (S i s)) →
+    (∀ (p : Fin 4 → CircleCoordinates), ProperBandQuadruple p →
+      Int.toNat (p 0).1 < Int.toNat (q 0).1 → ∀ (n : Nat) (T U V : ProtoTile),
+      BandPrototile (p 0) T → BandPrototile (p 2) U → BandPrototile (p 3) V →
+      TileCentroid U - TileCentroid T = (1 / 2 : ℝ) •
+        (GaussianRealPoint (GaussianQuarterTurn^[n] (BandVectors.1 (p 2) (p 0))) +
+          GaussianRealPoint (GaussianQuarterTurn^[n] (BandVectors.1 (p 0) (p 2)))) →
+      TileCentroid V - TileCentroid T = (1 / 2 : ℝ) •
+        (GaussianRealPoint (GaussianQuarterTurn^[n] (BandVectors.1 (p 3) (p 0))) -
+          GaussianRealPoint (GaussianQuarterTurn^[n] (BandVectors.1 (p 0) (p 3)))) →
+      TouchingTriple T U V) →
+    let I : GaussianInt := ⟨0, 1⟩
+    let a := BandVectors.1 (q 3) (q 2)
+    let b := BandVectors.1 (q 1) (q 3)
+    let c := BandVectors.1 (q 2) (q 1)
+    let d := BandVectors.1 (r 1) (r 3)
+    let e := BandVectors.1 (r 2) (r 1)
+    c = -a - b → BandVectors.1 (r 3) (r 2) = a → e = c + I * a → d = b - I * a →
+    (∀ z w : GaussianInt, z = I * w → w = -I * z) →
+    let aPoint := GaussianInt.toComplex a
+    let bPoint := GaussianInt.toComplex b
+    (TileCentroid (P 0 true)).1 - x.1 = (2 : ℝ)⁻¹ * (aPoint.re + aPoint.im) →
+    (TileCentroid (P 0 true)).2 - x.2 = (2 : ℝ)⁻¹ * (aPoint.im - aPoint.re) →
+    (TileCentroid (P 0 false)).1 - x.1 = -((2 : ℝ)⁻¹ * (aPoint.re + aPoint.im)) →
+    (TileCentroid (P 0 false)).2 - x.2 = -((2 : ℝ)⁻¹ * (aPoint.im - aPoint.re)) →
+    (TileCentroid (Q 0 false)).1 - (TileCentroid (P 0 true)).1 = -((2 : ℝ)⁻¹ * (aPoint.re +
+      aPoint.im)) →
+    (TileCentroid (Q 0 false)).2 - (TileCentroid (P 0 true)).2 = -((2 : ℝ)⁻¹ * (aPoint.im -
+      aPoint.re)) →
+    (TileCentroid (Q 1 true)).1 - (TileCentroid (P 0 true)).1 = (2 : ℝ)⁻¹ * (bPoint.re +
+      aPoint.im - (aPoint.re - bPoint.im)) →
+    (TileCentroid (Q 1 true)).2 - (TileCentroid (P 0 true)).2 = (2 : ℝ)⁻¹ * (bPoint.im -
+      aPoint.re - (bPoint.re + aPoint.im)) →
+    (TileCentroid (Q 2 true)).1 - (TileCentroid (P 0 true)).1 = (2 : ℝ)⁻¹ * (-aPoint.re -
+      bPoint.re + -aPoint.im - (-aPoint.re + (bPoint.im + aPoint.im))) →
+    (TileCentroid (Q 2 true)).2 - (TileCentroid (P 0 true)).2 = (2 : ℝ)⁻¹ * (-aPoint.im -
+      bPoint.im + aPoint.re - (-aPoint.re - bPoint.re + -aPoint.im)) →
+    (TileCentroid (S 1 false)).1 - (TileCentroid (P 0 false)).1 = -((2 : ℝ)⁻¹ * (bPoint.re +
+      aPoint.im - (aPoint.re - bPoint.im))) →
+    (TileCentroid (S 1 false)).2 - (TileCentroid (P 0 false)).2 = -((2 : ℝ)⁻¹ * (bPoint.im -
+      aPoint.re - (bPoint.re + aPoint.im))) →
+    (TileCentroid (S 2 false)).1 - (TileCentroid (P 0 false)).1 = -((2 : ℝ)⁻¹ * (-aPoint.re -
+      bPoint.re + -aPoint.im - (-aPoint.re + (bPoint.im + aPoint.im)))) →
+    (TileCentroid (S 2 false)).2 - (TileCentroid (P 0 false)).2 = -((2 : ℝ)⁻¹ * (-aPoint.im -
+      bPoint.im + aPoint.re - (-aPoint.re - bPoint.re + -aPoint.im))) →
+    TouchingTriple (Q 1 true) (S 2 false) (Q 0 false) ∧ TouchingTriple (Q 2 true) (S 1 false) (Q
+      0 false) := by
+  classical
+  intro q r hq hr hr0 hr2 h12 h2four x P Q S hQ hS rotatedT5 I a b c d e hc hr32 he hd inverse
+    aPoint bPoint
+      p0x p0y m0x m0y q0x q0y q1x q1y q2x q2y s1x s1y s2x s2y
+  dsimp only [aPoint, bPoint] at p0x p0y m0x m0y q0x q0y q1x q1y q2x q2y s1x s1y s2x s2y
+  have forward (p : Fin 4 → CircleCoordinates) (hp : ProperBandQuadruple p) :
+      BandVectors.1 (p 0) (p 2) = I * BandVectors.1 (p 2) (p 0) :=
+    ((VectorRecursionLaws p hp.1).2.2.2.2 hp 1).1
+  have reverse (p : Fin 4 → CircleCoordinates) (hp : ProperBandQuadruple p) :
+      BandVectors.1 (p 0) (p 3) = I * BandVectors.1 (p 3) (p 0) :=
+    ((VectorRecursionLaws p hp.1).2.2.2.2 hp 2).1
+  have rsmall (j : Fin 3) : Int.toNat (r j.succ).1 < Int.toNat (q 0).1 := by
+    have hl := hr.2 j
+    have hq1 := hq.2 0
+    change (q 1).1 < (q 0).1 at hq1
+    rw [hr0] at hl
+    omega
+  rcases BandParentBoundaryGenealogy r hr with roots | first | second | third
+  · rcases roots with ⟨_, hz, _⟩ | ⟨_, hz, _⟩ | ⟨_, hz, _⟩ <;>
+      rw [hr2] at hz <;> omega
+  · obtain ⟨p, hp, _, hp0, hp2, hp3, _, _⟩ := first
+    have small : Int.toNat (p 0).1 < Int.toNat (q 0).1 := by
+      simpa [hp0] using rsmall 0
+    have v20 : BandVectors.1 (p 2) (p 0) = e := by rw [hp2, hp0]
+    have v02 : BandVectors.1 (p 0) (p 2) = I * e := by
+      simpa only [v20] using forward p hp
+    have v03 : BandVectors.1 (p 0) (p 3) = d := by rw [hp0, hp3]
+    have v30 : BandVectors.1 (p 3) (p 0) = -I * d :=
+      inverse _ _ (v03.symm.trans (reverse p hp))
+    have h0 : BandPrototile (p 0) (Q 0 false) := by
+      simpa [hp0] using hQ 0 false
+    have h2q : BandPrototile (p 2) (Q 1 true) := by
+      simpa [hp2] using hQ 1 true
+    have h2s : BandPrototile (p 2) (S 1 false) := by
+      simpa [hp2] using hS 1 false
+    have h3q : BandPrototile (p 3) (Q 2 true) := by
+      simpa [hp3] using hQ 2 true
+    have h3s : BandPrototile (p 3) (S 2 false) := by
+      simpa [hp3] using hS 2 false
+    have one : TouchingTriple (Q 0 false) (Q 1 true) (S 2 false) := by
+      apply rotatedT5 p hp small 1 _ _ _ h0 h2q h3s
+      · apply Prod.ext <;>
+          simp [v20, v02, he, hc, I, GaussianRealPoint, GaussianQuarterTurn] <;>
+          linarith only [p0x, q0x, q1x, p0y, q0y, q1y]
+      · apply Prod.ext <;>
+          simp [v30, v03, hd, I, GaussianRealPoint, GaussianQuarterTurn] <;>
+          linarith only [p0x, m0x, q0x, s2x, p0y, m0y, q0y, s2y]
+    have three : TouchingTriple (Q 0 false) (S 1 false) (Q 2 true) := by
+      apply rotatedT5 p hp small 3 _ _ _ h0 h2s h3q
+      · apply Prod.ext <;>
+          simp [v20, v02, he, hc, I, GaussianRealPoint, GaussianQuarterTurn,
+            Function.iterate_succ_apply] <;>
+          linarith only [p0x, m0x, q0x, s1x, p0y, m0y, q0y, s1y]
+      · apply Prod.ext <;>
+          simp [v30, v03, hd, I, GaussianRealPoint, GaussianQuarterTurn,
+            Function.iterate_succ_apply] <;>
+          linarith only [p0x, q0x, q2x, p0y, q0y, q2y]
+    exact ⟨((TouchingTriplePermutations _ _ _).mp one).2.2.1,
+      ((TouchingTriplePermutations _ _ _).mp three).2.2.2.2⟩
+  · obtain ⟨p, hp, _, hp0, hp2, hp3, _, _⟩ := second
+    have small : Int.toNat (p 0).1 < Int.toNat (q 0).1 := by
+      simpa [hp0] using rsmall 1
+    have v20 : BandVectors.1 (p 2) (p 0) = a := by rw [hp2, hp0, hr32]
+    have v02 : BandVectors.1 (p 0) (p 2) = I * a := by
+      simpa only [v20] using forward p hp
+    have v03 : BandVectors.1 (p 0) (p 3) = e := by rw [hp0, hp3]
+    have v30 : BandVectors.1 (p 3) (p 0) = -I * e :=
+      inverse _ _ (v03.symm.trans (reverse p hp))
+    have h0q : BandPrototile (p 0) (Q 1 true) := by
+      simpa [hp0] using hQ 1 true
+    have h0s : BandPrototile (p 0) (S 1 false) := by
+      simpa [hp0] using hS 1 false
+    have h2s : BandPrototile (p 2) (S 2 false) := by
+      simpa [hp2] using hS 2 false
+    have h2q : BandPrototile (p 2) (Q 2 true) := by
+      simpa [hp2] using hQ 2 true
+    have h3 : BandPrototile (p 3) (Q 0 false) := by
+      simpa [hp3] using hQ 0 false
+    have one : TouchingTriple (Q 1 true) (S 2 false) (Q 0 false) := by
+      apply rotatedT5 p hp small 1 _ _ _ h0q h2s h3
+      · apply Prod.ext <;>
+          simp [v20, v02, I, GaussianRealPoint, GaussianQuarterTurn] <;>
+          linarith only [p0x, m0x, q1x, s2x, p0y, m0y, q1y, s2y]
+      · apply Prod.ext <;>
+          simp [v30, v03, he, hc, I, GaussianRealPoint, GaussianQuarterTurn] <;>
+          linarith only [q0x, q1x, q0y, q1y]
+    have three : TouchingTriple (S 1 false) (Q 2 true) (Q 0 false) := by
+      apply rotatedT5 p hp small 3 _ _ _ h0s h2q h3
+      · apply Prod.ext <;>
+          simp [v20, v02, I, GaussianRealPoint, GaussianQuarterTurn,
+            Function.iterate_succ_apply] <;>
+          linarith only [p0x, m0x, s1x, q2x, p0y, m0y, s1y, q2y]
+      · apply Prod.ext <;>
+          simp [v30, v03, he, hc, I, GaussianRealPoint, GaussianQuarterTurn,
+            Function.iterate_succ_apply] <;>
+          linarith only [p0x, m0x, q0x, s1x, p0y, m0y, q0y, s1y]
+    exact ⟨one, ((TouchingTriplePermutations _ _ _).mp three).2.1⟩
+  · obtain ⟨p, hp, _, hp0, hp2, hp3, _, _⟩ := third
+    have small : Int.toNat (p 0).1 < Int.toNat (q 0).1 := by
+      simpa [hp0] using rsmall 2
+    have v20 : BandVectors.1 (p 2) (p 0) = d := by rw [hp2, hp0]
+    have v02 : BandVectors.1 (p 0) (p 2) = I * d := by
+      simpa only [v20] using forward p hp
+    have v03 : BandVectors.1 (p 0) (p 3) = a := by rw [hp0, hp3, hr32]
+    have v30 : BandVectors.1 (p 3) (p 0) = -I * a :=
+      inverse _ _ (v03.symm.trans (reverse p hp))
+    have h0s : BandPrototile (p 0) (S 2 false) := by
+      simpa [hp0] using hS 2 false
+    have h0q : BandPrototile (p 0) (Q 2 true) := by
+      simpa [hp0] using hQ 2 true
+    have h2 : BandPrototile (p 2) (Q 0 false) := by
+      simpa [hp2] using hQ 0 false
+    have h3q : BandPrototile (p 3) (Q 1 true) := by
+      simpa [hp3] using hQ 1 true
+    have h3s : BandPrototile (p 3) (S 1 false) := by
+      simpa [hp3] using hS 1 false
+    have one : TouchingTriple (S 2 false) (Q 0 false) (Q 1 true) := by
+      apply rotatedT5 p hp small 1 _ _ _ h0s h2 h3q
+      · apply Prod.ext <;>
+          simp [v20, v02, hd, I, GaussianRealPoint, GaussianQuarterTurn] <;>
+          linarith only [p0x, m0x, q0x, s2x, p0y, m0y, q0y, s2y]
+      · apply Prod.ext <;>
+          simp [v30, v03, I, GaussianRealPoint, GaussianQuarterTurn] <;>
+          linarith only [p0x, m0x, q1x, s2x, p0y, m0y, q1y, s2y]
+    have three : TouchingTriple (Q 2 true) (Q 0 false) (S 1 false) := by
+      apply rotatedT5 p hp small 3 _ _ _ h0q h2 h3s
+      · apply Prod.ext <;>
+          simp [v20, v02, hd, I, GaussianRealPoint, GaussianQuarterTurn,
+            Function.iterate_succ_apply] <;>
+          linarith only [q0x, q2x, q0y, q2y]
+      · apply Prod.ext <;>
+          simp [v30, v03, I, GaussianRealPoint, GaussianQuarterTurn,
+            Function.iterate_succ_apply] <;>
+          linarith only [p0x, m0x, q2x, s1x, p0y, m0y, q2y, s1y]
+    exact ⟨((TouchingTriplePermutations _ _ _).mp one).2.2.2.1,
+      ((TouchingTriplePermutations _ _ _).mp three).1⟩
+
 private theorem precursors :
     (by
       classical
@@ -698,164 +887,7 @@ private theorem precursors :
                                 TouchingTriple (Q 1 true) (S 2 false) (Q 0 false) ∧
                                 TouchingTriple (Q 2 true) (S 1 false) (Q 0 false)
     ) := by
-  classical
-  intro q r hq hr hr0 hr2 h12 h2four x P Q S hQ hS rotatedT5 I a b c d e hc hr32 he hd inverse
-      p0x p0y m0x m0y q0x q0y q1x q1y q2x q2y s1x s1y s2x s2y
-  have rsmall (j : Fin 3) : Int.toNat (r j.succ).1 < Int.toNat (q 0).1 := by
-    have hl := hr.2 j
-    have hq1 := hq.2 0
-    change (q 1).1 < (q 0).1 at hq1
-    rw [hr0] at hl
-    omega
-  rcases BandParentBoundaryGenealogy r hr with roots | first | second | third
-  · rcases roots with ⟨_, hz, _⟩ | ⟨_, hz, _⟩ | ⟨_, hz, _⟩ <;>
-      rw [hr2] at hz <;> omega
-  · obtain ⟨p, hp, _, hp0, hp2, hp3, _, _⟩ := first
-    have small : Int.toNat (p 0).1 < Int.toNat (q 0).1 := by
-      simpa [hp0] using rsmall 0
-    have v20 : BandVectors.1 (p 2) (p 0) = e := by rw [hp2, hp0]
-    have v02 : BandVectors.1 (p 0) (p 2) = I * e := by
-      have h := ((VectorRecursionLaws p hp.1).2.2.2.2 hp 1).1
-      change BandVectors.1 (p 0) (p 2) = I * BandVectors.1 (p 2) (p 0) at h
-      simpa only [v20] using h
-    have v03 : BandVectors.1 (p 0) (p 3) = d := by rw [hp0, hp3]
-    have v30 : BandVectors.1 (p 3) (p 0) = -I * d := by
-      have h := ((VectorRecursionLaws p hp.1).2.2.2.2 hp 2).1
-      change BandVectors.1 (p 0) (p 3) = I * BandVectors.1 (p 3) (p 0) at h
-      exact inverse _ _ (v03.symm.trans h)
-    have h0 : BandPrototile (p 0) (Q 0 false) := by
-      simpa [hp0] using hQ 0 false
-    have h2q : BandPrototile (p 2) (Q 1 true) := by
-      simpa [hp2] using hQ 1 true
-    have h2s : BandPrototile (p 2) (S 1 false) := by
-      simpa [hp2] using hS 1 false
-    have h3q : BandPrototile (p 3) (Q 2 true) := by
-      simpa [hp3] using hQ 2 true
-    have h3s : BandPrototile (p 3) (S 2 false) := by
-      simpa [hp3] using hS 2 false
-    have one : TouchingTriple (Q 0 false) (Q 1 true) (S 2 false) := by
-      apply rotatedT5 p hp small 1 _ _ _ h0 h2q h3s
-      · apply Prod.ext <;>
-          simp [v20, v02, he, hc, I, GaussianRealPoint, GaussianQuarterTurn,
-            ]
-        · linarith only [p0x, q0x, q1x]
-        · linarith only [p0y, q0y, q1y]
-      · apply Prod.ext <;>
-          simp [v30, v03, hd, I, GaussianRealPoint, GaussianQuarterTurn,
-            ]
-        · linarith only [p0x, m0x, q0x, s2x]
-        · linarith only [p0y, m0y, q0y, s2y]
-    have three : TouchingTriple (Q 0 false) (S 1 false) (Q 2 true) := by
-      apply rotatedT5 p hp small 3 _ _ _ h0 h2s h3q
-      · apply Prod.ext <;>
-          simp [v20, v02, he, hc, I, GaussianRealPoint, GaussianQuarterTurn,
-            Function.iterate_succ_apply]
-        · linarith only [p0x, m0x, q0x, s1x]
-        · linarith only [p0y, m0y, q0y, s1y]
-      · apply Prod.ext <;>
-          simp [v30, v03, hd, I, GaussianRealPoint, GaussianQuarterTurn,
-            Function.iterate_succ_apply]
-        · linarith only [p0x, q0x, q2x]
-        · linarith only [p0y, q0y, q2y]
-    exact ⟨((TouchingTriplePermutations _ _ _).mp one).2.2.1,
-      ((TouchingTriplePermutations _ _ _).mp three).2.2.2.2⟩
-  · obtain ⟨p, hp, _, hp0, hp2, hp3, _, _⟩ := second
-    have small : Int.toNat (p 0).1 < Int.toNat (q 0).1 := by
-      simpa [hp0] using rsmall 1
-    have v20 : BandVectors.1 (p 2) (p 0) = a := by rw [hp2, hp0, hr32]
-    have v02 : BandVectors.1 (p 0) (p 2) = I * a := by
-      have h := ((VectorRecursionLaws p hp.1).2.2.2.2 hp 1).1
-      change BandVectors.1 (p 0) (p 2) = I * BandVectors.1 (p 2) (p 0) at h
-      simpa only [v20] using h
-    have v03 : BandVectors.1 (p 0) (p 3) = e := by rw [hp0, hp3]
-    have v30 : BandVectors.1 (p 3) (p 0) = -I * e := by
-      have h := ((VectorRecursionLaws p hp.1).2.2.2.2 hp 2).1
-      change BandVectors.1 (p 0) (p 3) = I * BandVectors.1 (p 3) (p 0) at h
-      exact inverse _ _ (v03.symm.trans h)
-    have h0q : BandPrototile (p 0) (Q 1 true) := by
-      simpa [hp0] using hQ 1 true
-    have h0s : BandPrototile (p 0) (S 1 false) := by
-      simpa [hp0] using hS 1 false
-    have h2s : BandPrototile (p 2) (S 2 false) := by
-      simpa [hp2] using hS 2 false
-    have h2q : BandPrototile (p 2) (Q 2 true) := by
-      simpa [hp2] using hQ 2 true
-    have h3 : BandPrototile (p 3) (Q 0 false) := by
-      simpa [hp3] using hQ 0 false
-    have one : TouchingTriple (Q 1 true) (S 2 false) (Q 0 false) := by
-      apply rotatedT5 p hp small 1 _ _ _ h0q h2s h3
-      · apply Prod.ext <;>
-          simp [v20, v02, I, GaussianRealPoint, GaussianQuarterTurn,
-            ]
-        · linarith only [p0x, m0x, q1x, s2x]
-        · linarith only [p0y, m0y, q1y, s2y]
-      · apply Prod.ext <;>
-          simp [v30, v03, he, hc, I, GaussianRealPoint, GaussianQuarterTurn,
-            ]
-        · linarith only [q0x, q1x]
-        · linarith only [q0y, q1y]
-    have three : TouchingTriple (S 1 false) (Q 2 true) (Q 0 false) := by
-      apply rotatedT5 p hp small 3 _ _ _ h0s h2q h3
-      · apply Prod.ext <;>
-          simp [v20, v02, I, GaussianRealPoint, GaussianQuarterTurn,
-            Function.iterate_succ_apply]
-        · linarith only [p0x, m0x, s1x, q2x]
-        · linarith only [p0y, m0y, s1y, q2y]
-      · apply Prod.ext <;>
-          simp [v30, v03, he, hc, I, GaussianRealPoint, GaussianQuarterTurn,
-            Function.iterate_succ_apply]
-        · linarith only [p0x, m0x, q0x, s1x]
-        · linarith only [p0y, m0y, q0y, s1y]
-    exact ⟨one, ((TouchingTriplePermutations _ _ _).mp three).2.1⟩
-  · obtain ⟨p, hp, _, hp0, hp2, hp3, _, _⟩ := third
-    have small : Int.toNat (p 0).1 < Int.toNat (q 0).1 := by
-      simpa [hp0] using rsmall 2
-    have v20 : BandVectors.1 (p 2) (p 0) = d := by rw [hp2, hp0]
-    have v02 : BandVectors.1 (p 0) (p 2) = I * d := by
-      have h := ((VectorRecursionLaws p hp.1).2.2.2.2 hp 1).1
-      change BandVectors.1 (p 0) (p 2) = I * BandVectors.1 (p 2) (p 0) at h
-      simpa only [v20] using h
-    have v03 : BandVectors.1 (p 0) (p 3) = a := by rw [hp0, hp3, hr32]
-    have v30 : BandVectors.1 (p 3) (p 0) = -I * a := by
-      have h := ((VectorRecursionLaws p hp.1).2.2.2.2 hp 2).1
-      change BandVectors.1 (p 0) (p 3) = I * BandVectors.1 (p 3) (p 0) at h
-      exact inverse _ _ (v03.symm.trans h)
-    have h0s : BandPrototile (p 0) (S 2 false) := by
-      simpa [hp0] using hS 2 false
-    have h0q : BandPrototile (p 0) (Q 2 true) := by
-      simpa [hp0] using hQ 2 true
-    have h2 : BandPrototile (p 2) (Q 0 false) := by
-      simpa [hp2] using hQ 0 false
-    have h3q : BandPrototile (p 3) (Q 1 true) := by
-      simpa [hp3] using hQ 1 true
-    have h3s : BandPrototile (p 3) (S 1 false) := by
-      simpa [hp3] using hS 1 false
-    have one : TouchingTriple (S 2 false) (Q 0 false) (Q 1 true) := by
-      apply rotatedT5 p hp small 1 _ _ _ h0s h2 h3q
-      · apply Prod.ext <;>
-          simp [v20, v02, hd, I, GaussianRealPoint, GaussianQuarterTurn,
-            ]
-        · linarith only [p0x, m0x, q0x, s2x]
-        · linarith only [p0y, m0y, q0y, s2y]
-      · apply Prod.ext <;>
-          simp [v30, v03, I, GaussianRealPoint, GaussianQuarterTurn,
-            ]
-        · linarith only [p0x, m0x, q1x, s2x]
-        · linarith only [p0y, m0y, q1y, s2y]
-    have three : TouchingTriple (Q 2 true) (Q 0 false) (S 1 false) := by
-      apply rotatedT5 p hp small 3 _ _ _ h0q h2 h3s
-      · apply Prod.ext <;>
-          simp [v20, v02, hd, I, GaussianRealPoint, GaussianQuarterTurn,
-            Function.iterate_succ_apply]
-        · linarith only [q0x, q2x]
-        · linarith only [q0y, q2y]
-      · apply Prod.ext <;>
-          simp [v30, v03, I, GaussianRealPoint, GaussianQuarterTurn,
-            Function.iterate_succ_apply]
-        · linarith only [p0x, m0x, q2x, s1x]
-        · linarith only [p0y, m0y, q2y, s1y]
-    exact ⟨((TouchingTriplePermutations _ _ _).mp one).2.2.2.1,
-      ((TouchingTriplePermutations _ _ _).mp three).1⟩
+  exact touching_precursors
 
 end DoubleDecompositionProof
 
@@ -938,34 +970,9 @@ theorem BandDoubleDecomposition :
   intro q r t hq hr ht hr0 hr2 hr3 ht0 ht1 h12 h2four h23 htlt hT2 hT5 hT4t x P Q S hP hQ hS
       hPcent hQcent hScent
 -- BODY
-  have observable (T U X Y : ProtoTile) (he : T.cells = U.cells)
-      (ha : T.cells = ∅ → T.anchor = U.anchor) :
-      TouchingTriple X T Y ↔ TouchingTriple X U Y := DoubleDecompositionProof.observable T U X Y
-          he ha
-  have preimage (C : CircleCoordinates) (W : ProtoTile)
-      (hW : BandPrototile C W) (hs : QuarterTurnSymmetric W) :
-      ∃ W' : ProtoTile, BandPrototile C W' ∧
-        (TileQuarterTurn W').cells = W.cells ∧
-        ((TileQuarterTurn W').cells = ∅ →
-          (TileQuarterTurn W').anchor = W.anchor) ∧
-        TileCentroid (TileQuarterTurn W') = TileCentroid W := DoubleDecompositionProof.preimage C
-            W hW hs
-  -- Smaller T5 is transported through translated quarter-turn preimages.
-  have rotatedT5 (p : Fin 4 → CircleCoordinates) (hp : ProperBandQuadruple p)
-      (hsmall : Int.toNat (p 0).1 < Int.toNat (q 0).1) :
-      ∀ (n : Nat) (T U V : ProtoTile), BandPrototile (p 0) T →
-        BandPrototile (p 2) U → BandPrototile (p 3) V →
-        TileCentroid U - TileCentroid T = (1 / 2 : Real) •
-          (GaussianRealPoint ((GaussianQuarterTurn^[n])
-              (BandVectors.1 (p 2) (p 0))) +
-            GaussianRealPoint ((GaussianQuarterTurn^[n])
-              (BandVectors.1 (p 0) (p 2)))) →
-        TileCentroid V - TileCentroid T = (1 / 2 : Real) •
-          (GaussianRealPoint ((GaussianQuarterTurn^[n])
-              (BandVectors.1 (p 3) (p 0))) -
-            GaussianRealPoint ((GaussianQuarterTurn^[n])
-              (BandVectors.1 (p 0) (p 3)))) → TouchingTriple T U V :=
-                  DoubleDecompositionProof.rotatedT5 q hT2 hT5 observable preimage p hp hsmall
+  have observable := DoubleDecompositionProof.observable
+  have rotatedT5 := DoubleDecompositionProof.rotatedT5 q hT2 hT5
+    observable DoubleDecompositionProof.preimage
   let I : GaussianInt := ⟨0, 1⟩
   let a := BandVectors.1 (q 3) (q 2)
   let b := BandVectors.1 (q 1) (q 3)
@@ -995,83 +1002,39 @@ theorem BandDoubleDecomposition :
   have inverse (z w : GaussianInt) (h : z = I * w) : w = -I * z := by
     rw [h]
     ext <;> simp [I]
-  have cp0 := hPcent 0 true
-  have cm0 := hPcent 0 false
-  have cp1 := hPcent 1 true
-  have cm1 := hPcent 1 false
-  have cp2 := hPcent 2 true
-  have cm2 := hPcent 2 false
-  have cq0 := hQcent 0 false
-  have cs0 := hScent 0 true
-  have cq1 := hQcent 1 true
-  have cq2 := hQcent 2 true
-  have cs1 := hScent 1 false
-  have cs2 := hScent 2 false
-  change TileCentroid (P 0 true) - x = (1 : Real) • ((1 / 2 : Real) •
-    (GaussianRealPoint a - (-(GaussianRealPoint a).2, (GaussianRealPoint a).1))) at cp0
-  change TileCentroid (P 0 false) - x = (-1 : Real) • ((1 / 2 : Real) •
-    (GaussianRealPoint a - (-(GaussianRealPoint a).2, (GaussianRealPoint a).1))) at cm0
-  change TileCentroid (P 1 true) - x = (1 : Real) • ((1 / 2 : Real) •
-    (GaussianRealPoint b - (-(GaussianRealPoint b).2, (GaussianRealPoint b).1))) at cp1
-  change TileCentroid (P 1 false) - x = (-1 : Real) • ((1 / 2 : Real) •
-    (GaussianRealPoint b - (-(GaussianRealPoint b).2, (GaussianRealPoint b).1))) at cm1
-  change TileCentroid (P 2 true) - x = (1 : Real) • ((1 / 2 : Real) •
-    (GaussianRealPoint c - (-(GaussianRealPoint c).2, (GaussianRealPoint c).1))) at cp2
-  change TileCentroid (P 2 false) - x = (-1 : Real) • ((1 / 2 : Real) •
-    (GaussianRealPoint c - (-(GaussianRealPoint c).2, (GaussianRealPoint c).1))) at cm2
-  change TileCentroid (Q 0 false) - TileCentroid (P 0 true) =
-    (-1 : Real) • ((1 / 2 : Real) •
-      (GaussianRealPoint (BandVectors.1 (r 3) (r 2)) -
-        (-(GaussianRealPoint (BandVectors.1 (r 3) (r 2))).2,
-          (GaussianRealPoint (BandVectors.1 (r 3) (r 2))).1))) at cq0
-  change TileCentroid (S 0 true) - TileCentroid (P 0 false) =
-    (1 : Real) • ((1 / 2 : Real) •
-      (GaussianRealPoint (BandVectors.1 (r 3) (r 2)) -
-        (-(GaussianRealPoint (BandVectors.1 (r 3) (r 2))).2,
-          (GaussianRealPoint (BandVectors.1 (r 3) (r 2))).1))) at cs0
-  rw [hr32] at cq0 cs0
-  change TileCentroid (Q 0 false) - TileCentroid (P 0 true) =
-    (-1 : Real) • ((1 / 2 : Real) •
-      (GaussianRealPoint a - (-(GaussianRealPoint a).2, (GaussianRealPoint a).1))) at cq0
-  change TileCentroid (S 0 true) - TileCentroid (P 0 false) =
-    (1 : Real) • ((1 / 2 : Real) •
-      (GaussianRealPoint a - (-(GaussianRealPoint a).2, (GaussianRealPoint a).1))) at cs0
-  change TileCentroid (Q 1 true) - TileCentroid (P 0 true) =
-    (1 : Real) • ((1 / 2 : Real) •
-      (GaussianRealPoint d - (-(GaussianRealPoint d).2, (GaussianRealPoint d).1))) at cq1
-  change TileCentroid (Q 2 true) - TileCentroid (P 0 true) =
-    (1 : Real) • ((1 / 2 : Real) •
-      (GaussianRealPoint e - (-(GaussianRealPoint e).2, (GaussianRealPoint e).1))) at cq2
-  change TileCentroid (S 1 false) - TileCentroid (P 0 false) =
-    (-1 : Real) • ((1 / 2 : Real) •
-      (GaussianRealPoint d - (-(GaussianRealPoint d).2, (GaussianRealPoint d).1))) at cs1
-  change TileCentroid (S 2 false) - TileCentroid (P 0 false) =
-    (-1 : Real) • ((1 / 2 : Real) •
-      (GaussianRealPoint e - (-(GaussianRealPoint e).2, (GaussianRealPoint e).1))) at cs2
-  have p0x := congrArg Prod.fst cp0
-  have p0y := congrArg Prod.snd cp0
-  have m0x := congrArg Prod.fst cm0
-  have m0y := congrArg Prod.snd cm0
-  have p1x := congrArg Prod.fst cp1
-  have p1y := congrArg Prod.snd cp1
-  have m1x := congrArg Prod.fst cm1
-  have m1y := congrArg Prod.snd cm1
-  have p2x := congrArg Prod.fst cp2
-  have p2y := congrArg Prod.snd cp2
-  have m2x := congrArg Prod.fst cm2
-  have m2y := congrArg Prod.snd cm2
-  have q0x := congrArg Prod.fst cq0
-  have q0y := congrArg Prod.snd cq0
-  have s0x := congrArg Prod.fst cs0
-  have s0y := congrArg Prod.snd cs0
-  have q1x := congrArg Prod.fst cq1
-  have q1y := congrArg Prod.snd cq1
-  have q2x := congrArg Prod.fst cq2
-  have q2y := congrArg Prod.snd cq2
-  have s1x := congrArg Prod.fst cs1
-  have s1y := congrArg Prod.snd cs1
-  have s2x := congrArg Prod.fst cs2
-  have s2y := congrArg Prod.snd cs2
+  let centeredDisplacement (z : GaussianInt) : ℝ × ℝ :=
+    (1 / 2 : ℝ) • (GaussianRealPoint z - (-(GaussianRealPoint z).2, (GaussianRealPoint z).1))
+  have cp0 : TileCentroid (P 0 true) - x = (1 : ℝ) • centeredDisplacement a := hPcent 0 true
+  have cm0 : TileCentroid (P 0 false) - x = (-1 : ℝ) • centeredDisplacement a := hPcent 0 false
+  have cp1 : TileCentroid (P 1 true) - x = (1 : ℝ) • centeredDisplacement b := hPcent 1 true
+  have cm1 : TileCentroid (P 1 false) - x = (-1 : ℝ) • centeredDisplacement b := hPcent 1 false
+  have cp2 : TileCentroid (P 2 true) - x = (1 : ℝ) • centeredDisplacement c := hPcent 2 true
+  have cm2 : TileCentroid (P 2 false) - x = (-1 : ℝ) • centeredDisplacement c := hPcent 2 false
+  have cq0 : TileCentroid (Q 0 false) - TileCentroid (P 0 true) =
+      (-1 : ℝ) • centeredDisplacement a := hr32 ▸ hQcent 0 false
+  have cs0 : TileCentroid (S 0 true) - TileCentroid (P 0 false) =
+      (1 : ℝ) • centeredDisplacement a := hr32 ▸ hScent 0 true
+  have cq1 : TileCentroid (Q 1 true) - TileCentroid (P 0 true) =
+      (1 : ℝ) • centeredDisplacement d := hQcent 1 true
+  have cq2 : TileCentroid (Q 2 true) - TileCentroid (P 0 true) =
+      (1 : ℝ) • centeredDisplacement e := hQcent 2 true
+  have cs1 : TileCentroid (S 1 false) - TileCentroid (P 0 false) =
+      (-1 : ℝ) • centeredDisplacement d := hScent 1 false
+  have cs2 : TileCentroid (S 2 false) - TileCentroid (P 0 false) =
+      (-1 : ℝ) • centeredDisplacement e := hScent 2 false
+  dsimp only [centeredDisplacement] at cp0 cm0 cp1 cm1 cp2 cm2 cq0 cs0 cq1 cq2 cs1 cs2
+  obtain ⟨p0x, p0y⟩ := Prod.ext_iff.mp cp0
+  obtain ⟨m0x, m0y⟩ := Prod.ext_iff.mp cm0
+  obtain ⟨p1x, p1y⟩ := Prod.ext_iff.mp cp1
+  obtain ⟨m1x, m1y⟩ := Prod.ext_iff.mp cm1
+  obtain ⟨p2x, p2y⟩ := Prod.ext_iff.mp cp2
+  obtain ⟨m2x, m2y⟩ := Prod.ext_iff.mp cm2
+  obtain ⟨q0x, q0y⟩ := Prod.ext_iff.mp cq0
+  obtain ⟨s0x, s0y⟩ := Prod.ext_iff.mp cs0
+  obtain ⟨q1x, q1y⟩ := Prod.ext_iff.mp cq1
+  obtain ⟨q2x, q2y⟩ := Prod.ext_iff.mp cq2
+  obtain ⟨s1x, s1y⟩ := Prod.ext_iff.mp cs1
+  obtain ⟨s2x, s2y⟩ := Prod.ext_iff.mp cs2
   simp only [Fin.isValue, Prod.fst_sub, one_div, GaussianRealPoint, Int.reduceNeg,
       GaussianInt.intCast_re, GaussianInt.intCast_im, Prod.mk_sub_mk, sub_neg_eq_add,
       Prod.smul_mk, smul_eq_mul, one_smul, Prod.snd_sub, neg_smul, Prod.neg_mk]

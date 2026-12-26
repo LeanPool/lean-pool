@@ -106,12 +106,12 @@ theorem lintegral_eq_lintegral_sphere {E : Type*} [NormedAddCommGroup E] [Normed
     ∫⁻ x, f x ∂μ =
       ∫⁻ p : sphere (0 : E) 1 × Ioi (0 : ℝ), f ((p.2 : ℝ) • (p.1 : E))
         ∂(μ.toSphere.prod (Measure.volumeIoiPow (Module.finrank ℝ E - 1))) := by
-  have h1 : ∫⁻ x, f x ∂μ = ∫⁻ x : ({(0 : E)}ᶜ : Set E), f x.1 ∂(μ.comap (↑)) := by
+  have h1 : ∫⁻ x, f x ∂μ = ∫⁻ x : ({(0 : E)}ᶜ : Set E), f x.val ∂(μ.comap (↑)) := by
     rw [lintegral_subtype_comap (measurableSet_singleton _).compl, restrict_compl_singleton]
   rw [h1, ← (μ.measurePreserving_homeomorphUnitSphereProd).lintegral_comp_emb
       (Homeomorph.measurableEmbedding _) (fun p => f ((p.2 : ℝ) • (p.1 : E)))]
   refine lintegral_congr fun x => ?_
-  have hx : (x : E) ≠ 0 := x.2
+  have hx : (x : E) ≠ 0 := x.property
   have hn : (0 : ℝ) < ‖(x : E)‖ := by simpa using hx
   rw [homeomorphUnitSphereProd_apply_snd_coe, homeomorphUnitSphereProd_apply_fst_coe, smul_smul,
     mul_inv_cancel₀ hn.ne', one_smul]

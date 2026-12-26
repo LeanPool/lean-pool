@@ -147,7 +147,7 @@ theorem map_planar_affineEquiv_volume (e : Planar ≃ᵃ[ℝ] Planar) :
     continuous_id.add continuous_const |>.measurable
   have hlin : Measure.map (e.linear : Planar → Planar) volume =
       ENNReal.ofReal |(LinearMap.det (e.linear : Planar →ₗ[ℝ] Planar))⁻¹| • volume := by
-    simpa only [LinearEquiv.coe_coe] using
+    simpa only [LinearEquiv.coe_toLinearMap] using
       (Measure.map_linearMap_addHaar_eq_smul_addHaar volume e.linear.isUnit_det'.ne_zero)
   rw [← hfun, ← Measure.map_map ht hl, hlin,
     Measure.map_smul _ ht.aemeasurable,

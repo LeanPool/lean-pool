@@ -115,6 +115,42 @@ def cotangentProductModelEquiv :
           simp }
 
 include hM hN in
+private theorem continuousAt_productCovectorCoordinates :
+    letI : ChartedSpace (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) (M × N) :=
+      prodChartedSpace (EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin m)) N
+    letI : IsManifold
+        𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) ∞ (M × N) := by
+      rw [modelWithCornersSelf_prod]
+      exact IsManifold.prod (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
+        (I' := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) M N
+    ∀ (z₀ : TotalSpace ((EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) →L[ℝ] ℝ)
+      (fun p : M × N ↦ TangentSpace
+        𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) p →L[ℝ] ℝ)),
+    ContinuousAt (fun z ↦ z.snd.comp
+      ((trivializationAt (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m))
+        (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)))
+        z₀.proj).symmL ℝ z.proj)) z₀ := by
+  intro z₀
+  let E := EuclideanSpace ℝ (Fin n)
+  let F := EuclideanSpace ℝ (Fin m)
+  let P := 𝓘(ℝ, E × F)
+  let : ChartedSpace (E × F) (M × N) := prodChartedSpace E M F N
+  let : IsManifold 𝓘(ℝ, E × F) ∞ (M × N) := by
+    rw [modelWithCornersSelf_prod]
+    exact IsManifold.prod M N
+  let source := TotalSpace ((E × F) →L[ℝ] ℝ)
+    (fun p : M × N ↦ TangentSpace P p →L[ℝ] ℝ)
+  let a := trivializationAt (E × F) (TangentSpace P) z₀.proj
+  have hz := (continuousAt_hom_bundle (RingHom.id ℝ)
+    (fun z : source ↦ z) (x₀ := z₀)).mp continuousAt_id
+  have h := hz.2
+  change ContinuousAt (fun z : source ↦
+    ((Bundle.Trivial.trivialization (M × N) ℝ).continuousLinearMapAt ℝ z.proj).comp
+      (z.snd.comp (a.symmL ℝ z.proj))) z₀ at h
+  simpa only [Bundle.Trivial.continuousLinearMapAt_trivialization,
+    ContinuousLinearMap.id_comp] using h
+
+include hM hN in
 /-- Restriction and addition of covectors are continuous in the original bundle topologies. -/
 theorem continuous_cotangentProductModelEquiv :
     letI : ChartedSpace
@@ -147,13 +183,7 @@ theorem continuous_cotangentProductModelEquiv :
       let b := trivializationAt E (TangentSpace I) z₀.proj.1
       have hz := (continuousAt_hom_bundle (RingHom.id ℝ)
         (fun z : source ↦ z) (x₀ := z₀)).mp continuousAt_id
-      have hξ : ContinuousAt (fun z : source ↦ z.snd.comp (a.symmL ℝ z.proj)) z₀ := by
-        have h := hz.2
-        change ContinuousAt (fun z : source ↦
-          ((Bundle.Trivial.trivialization (M × N) ℝ).continuousLinearMapAt ℝ z.proj).comp
-            (z.snd.comp (a.symmL ℝ z.proj))) z₀ at h
-        simpa only [Bundle.Trivial.continuousLinearMapAt_trivialization,
-          ContinuousLinearMap.id_comp] using h
+      have hξ := continuousAt_productCovectorCoordinates M N z₀
       -- Differentiate the first-factor insertion while retaining the other base point.
       have hf : ContMDiffAt (P.prod I) P ∞
           (fun q : (M × N) × M ↦ (q.2, q.1.2)) (z₀.proj, z₀.proj.1) :=
@@ -199,13 +229,7 @@ theorem continuous_cotangentProductModelEquiv :
       let b := trivializationAt F (TangentSpace J) z₀.proj.2
       have hz := (continuousAt_hom_bundle (RingHom.id ℝ)
         (fun z : source ↦ z) (x₀ := z₀)).mp continuousAt_id
-      have hξ : ContinuousAt (fun z : source ↦ z.snd.comp (a.symmL ℝ z.proj)) z₀ := by
-        have h := hz.2
-        change ContinuousAt (fun z : source ↦
-          ((Bundle.Trivial.trivialization (M × N) ℝ).continuousLinearMapAt ℝ z.proj).comp
-            (z.snd.comp (a.symmL ℝ z.proj))) z₀ at h
-        simpa only [Bundle.Trivial.continuousLinearMapAt_trivialization,
-          ContinuousLinearMap.id_comp] using h
+      have hξ := continuousAt_productCovectorCoordinates M N z₀
       -- Differentiate the second-factor insertion while retaining the other base point.
       have hf : ContMDiffAt (P.prod J) P ∞
           (fun q : (M × N) × N ↦ (q.1.1, q.2)) (z₀.proj, z₀.proj.2) :=

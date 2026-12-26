@@ -99,7 +99,7 @@ theorem cellWeakHilbertCurve_exists_energyCarrier (a b : ℝ)
       (∀ᵐ t ∂(volume : Measure (CellCompactTime a b)),
         cellComplexH1RealEquiv (z.val.2 t) = slice t.val) := by
   have hmp : MeasurePreserving ((↑) : CellCompactTime a b → ℝ) volume (volume.restrict (Icc a b)) :=
-    measurePreserving_subtype_coe measurableSet_Icc
+    measurePreserving_subtypeVal measurableSet_Icc
   let tr : C(CellCompactTime a b, ComplexCellL2) :=
     ⟨fun t => u t.val, continuousOn_iff_continuous_domRestrict.mp hw.trace⟩
   let st : CellCompactTime a b → CellComplexH1 := fun t => cellComplexH1RealEquiv.symm (slice t.val)

@@ -123,7 +123,7 @@ theorem exists_measurable_row_observable (ρ : ℝ) (M n : ℕ) :
       (measurable_stationaryHorizontalIncrement ρ i n).comp hext
   · intro ω
     funext i
-    refine stationaryHorizontalIncrement_eq_of_eqOn i.2 fun z h0 h1 => ?_
+    refine stationaryHorizontalIncrement_eq_of_eqOn i.isLt fun z h0 h1 => ?_
     have hz : z ∈ S := Finset.mem_Icc.2 ⟨h0, h1⟩
     simp [ext, hz]
 

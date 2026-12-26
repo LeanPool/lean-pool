@@ -89,8 +89,8 @@ def puncturedHomotopyEquiv (e : V) (he : e ≠ 0) :
         ((orthogonalProjectionOnto_comp_eq_zero_iff e he P.val).mpr hz)⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
-      continuous_toFun := continuous_subtype_val.subtype_mk _
-      continuous_invFun := continuous_subtype_val.subtype_mk _ }
+      continuous_toFun := continuous_subtypeVal.subtype_mk _
+      continuous_invFun := continuous_subtypeVal.subtype_mk _ }
   let h : SubspaceDomain K ≃ₕ HermitianProjectiveSpace K InnerProductSpace.toCore :=
     { toFun := subspaceRetraction K
       invFun := subspaceSection K

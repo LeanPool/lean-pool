@@ -360,8 +360,8 @@ theorem planePositiveDerivativeTensor_factorialNorm_le {K L : ℕ}
 tensor extraction. -/
 theorem admissibleOrders_reserve {ι : Type*} (K : ι → ℕ) (D : ℕ)
     (i i' : ι) (d : admissibleOrders K D i i') :
-    1 ≤ d.1 - 1 ∧ K i + ((d.1 - 1) - 1) ≤ K i' := by
-  have hd := Finset.mem_filter.mp d.2
+    1 ≤ d.val - 1 ∧ K i + ((d.val - 1) - 1) ≤ K i' := by
+  have hd := Finset.mem_filter.mp d.property
   have hb := Finset.mem_Icc.mp hd.1
   exact ⟨by omega, by omega⟩
 

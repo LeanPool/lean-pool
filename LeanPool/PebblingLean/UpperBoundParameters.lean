@@ -3379,7 +3379,7 @@ theorem leftChernoffTerm_le_exp_of_log_le {A K : ℝ} {lam : ℕ → ℝ}
       b ^ splitA K n = (Real.exp (Real.log b)) ^ splitA K n := by
         rw [Real.exp_log hb_pos]
       _ = Real.exp ((splitA K n : ℝ) * Real.log b) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
   calc
     leftChernoffTerm A K lam n =
         Real.exp (lam n * (rIn A K n : ℝ) +
@@ -3408,7 +3408,7 @@ theorem rightChernoffTerm_le_exp_of_log_le {A K : ℝ} {lam : ℕ → ℝ}
       b ^ splitA K n = (Real.exp (Real.log b)) ^ splitA K n := by
         rw [Real.exp_log hb_pos]
       _ = Real.exp ((splitA K n : ℝ) * Real.log b) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
   calc
     rightChernoffTerm A K lam n =
         Real.exp (-(lam n * (rOut A K n : ℝ)) +

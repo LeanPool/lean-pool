@@ -656,8 +656,8 @@ theorem preparation_physical_route_realized (F : Request hr D Dm bw j₀)
     (M : PreparationBufferedMaps H V F.s F.tf F.bufferEnd)
     (E : PreparationPostPlainMaps H V F.Hpr F.bufferEnd F.tf)
     (hNative : ∀ f : F.Data 0,
-      ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.1.root))
-        (Y : ∀ v u (_γ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+      ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.val.root))
+        (Y : ∀ v u (_γ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
         let P := T.operators (fun _ => 1) (Or.inl rfl) ⟨0, Nat.succ_pos _⟩
         IsKernelWeakSolutionTorus (D.κ F.G.level) F.s F.tf (streamVel (D.Φ F.G.level))
           0 Dm P.B P.C P.S f (fun _ _ => 0) (fun _ _ => 0)
@@ -673,8 +673,8 @@ theorem preparation_physical_route_realized (F : Request hr D Dm bw j₀)
   dsimp only at hs
   rw [T.coefficient, T.inclusion, T.kernel] at hs
   change IsKernelWeakSolutionTorus (D.κ F.G.level) F.s F.tf (streamVel (D.Φ F.G.level))
-    0 Dm (fun v u γ d => F.G.physCoeff v u γ d.1)
-    (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+    0 Dm (fun v u γ d => F.G.physCoeff v u γ d.val)
+    (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
     (F.G.sysS F.P F.seedK F.freshK F.φ₀ F.hφ₀)
     f (fun _ _ => 0) (fun _ _ => 0)
     (fun v t => e.symm ((M.full (e f)).1 (Set.projIcc F.s F.tf (hac.trans hcb) t)) v) W Y
@@ -721,7 +721,7 @@ theorem nativeConstantTrace :
   have hu := preparation_kernel_order_zero_unique P hφ f (fun i _ => f i)
     (fun i s => (L f).1 (Set.projIcc a b P.htime s) i) _ w _ y hc hs
   funext i
-  have := hu i t t.2
+  have := hu i t t.property
   rw [Set.projIcc_val] at this
   exact this.symm
 end

@@ -157,17 +157,17 @@ $S' \mapsto \sigma_{S'}$, to the shift-$0$ ASP permutations below $\sigma_S$ in 
 order. -/
 noncomputable def lelEquiv (S : SkewShape) :
     {S' : SkewShape // S' ≤L S} ≃ {τ : AspPerm // τ.χ = 0 ∧ τ ≤L S.σ} :=
-  Equiv.ofBijective (fun S' => ⟨S'.1.σ, S'.1.σ_shift, S'.2.σ_lel⟩)
-    ⟨fun S' S'' h => Subtype.ext (S'.2.eq_of_σ_eq S''.2 (congrArg Subtype.val h)),
+  Equiv.ofBijective (fun S' => ⟨S'.val.σ, S'.val.σ_shift, S'.property.σ_lel⟩)
+    ⟨fun S' S'' h => Subtype.ext (S'.property.eq_of_σ_eq S''.property (congrArg Subtype.val h)),
       fun τ =>
-        let ⟨S', h, hσ⟩ := exists_lel_of_lel τ.2.1 τ.2.2
+        let ⟨S', h, hσ⟩ := exists_lel_of_lel τ.property.1 τ.property.2
         ⟨⟨S', h⟩, Subtype.ext hσ⟩⟩
 
 @[simp] lemma lelEquiv_apply (S' : {S' : SkewShape // S' ≤L S}) :
-    (lelEquiv S S' : AspPerm) = S'.1.σ := rfl
+    (lelEquiv S S' : AspPerm) = S'.val.σ := rfl
 
 lemma lelEquiv_symm_σ (h : S' ≤L S) (h' : S'.σ.χ = 0 ∧ S'.σ ≤L S.σ) :
-    ((lelEquiv S).symm ⟨S'.σ, h'⟩).1 = S' := by
+    ((lelEquiv S).symm ⟨S'.σ, h'⟩).val = S' := by
   have : (lelEquiv S).symm ⟨S'.σ, h'⟩ = ⟨S', h⟩ :=
     (lelEquiv S).symm_apply_eq.mpr (Subtype.ext (lelEquiv_apply ⟨S', h⟩).symm)
   rw [this]
@@ -259,10 +259,10 @@ lemma ler.sr_image (h : S' ≤R S) :
 reflection of $S$ in left weak order. -/
 def lerEquivFlip (S : SkewShape) :
     {S' : SkewShape // S' ≤R S} ≃ {S'' : SkewShape // S'' ≤L S.flip} where
-  toFun S' := ⟨S'.1.flip, S'.2.flip_lel⟩
-  invFun S'' := ⟨S''.1.flip, by have := S''.2.flip_ler; rwa [S.flip_flip] at this⟩
-  left_inv S' := Subtype.ext S'.1.flip_flip
-  right_inv S'' := Subtype.ext S''.1.flip_flip
+  toFun S' := ⟨S'.val.flip, S'.property.flip_lel⟩
+  invFun S'' := ⟨S''.val.flip, by have := S''.property.flip_ler; rwa [S.flip_flip] at this⟩
+  left_inv S' := Subtype.ext S'.val.flip_flip
+  right_inv S'' := Subtype.ext S''.val.flip_flip
 
 /-- The skew shapes below $S$ in right weak order correspond bijectively, via
 $S' \mapsto \sigma_{S'}$, to the shift-$0$ ASP permutations below $\sigma_S$ in right weak
@@ -275,12 +275,12 @@ noncomputable def lerEquiv (S : SkewShape) :
       exact and_congr_right' (by rw [show τ⁻¹ ≤R S.σ ↔ τ⁻¹⁻¹ ≤L S.σ⁻¹ from Iff.rfl, inv_inv])
 
 @[simp] lemma lerEquiv_apply (S' : {S' : SkewShape // S' ≤R S}) :
-    (lerEquiv S S' : AspPerm) = S'.1.σ := by
-  change (S'.1.flip.σ)⁻¹ = S'.1.σ
+    (lerEquiv S S' : AspPerm) = S'.val.σ := by
+  change (S'.val.flip.σ)⁻¹ = S'.val.σ
   rw [SkewShape.flip_σ, inv_inv]
 
 lemma lerEquiv_symm_σ (h : S' ≤R S) (h' : S'.σ.χ = 0 ∧ S'.σ ≤R S.σ) :
-    ((lerEquiv S).symm ⟨S'.σ, h'⟩).1 = S' := by
+    ((lerEquiv S).symm ⟨S'.σ, h'⟩).val = S' := by
   have : (lerEquiv S).symm ⟨S'.σ, h'⟩ = ⟨S', h⟩ :=
     (lerEquiv S).symm_apply_eq.mpr (Subtype.ext (lerEquiv_apply ⟨S', h⟩).symm)
   rw [this]
@@ -398,27 +398,27 @@ abbrev DemazureFactorization (S : SkewShape) : Type :=
 are the shapes whose permutations are the two factors. -/
 noncomputable def ShapeFactorization.ofDprod (p : DemazureFactorization S) :
     ShapeFactorization S :=
-  have hα : p.1.1 ≤R S.σ := by
-    have := Submodular.ler_of_dprod p.1.1 p.1.2
-    rwa [p.2.2.2] at this
-  have hβ : p.1.2 ≤L S.σ := by
-    have := Submodular.lel_of_dprod p.1.1 p.1.2
-    rwa [p.2.2.2] at this
-  let A := (lerEquiv S).symm ⟨p.1.1, p.2.1, hα⟩
-  let B := (lelEquiv S).symm ⟨p.1.2, p.2.2.1, hβ⟩
-  have hdprod : A.1.σ ⋆ B.1.σ = S.σ := by
+  have hα : p.val.1 ≤R S.σ := by
+    have := Submodular.ler_of_dprod p.val.1 p.val.2
+    rwa [p.property.2.2] at this
+  have hβ : p.val.2 ≤L S.σ := by
+    have := Submodular.lel_of_dprod p.val.1 p.val.2
+    rwa [p.property.2.2] at this
+  let A := (lerEquiv S).symm ⟨p.val.1, p.property.1, hα⟩
+  let B := (lelEquiv S).symm ⟨p.val.2, p.property.2.1, hβ⟩
+  have hdprod : A.val.σ ⋆ B.val.σ = S.σ := by
     rw [← lerEquiv_apply A, ← lelEquiv_apply B, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
-    exact p.2.2.2
-  ⟨A.1, B.1, A.2, B.2, ((dprod_iff A.2 B.2).mp hdprod).1, ((dprod_iff A.2 B.2).mp hdprod).2⟩
+    exact p.property.2.2
+  ⟨A.val, B.val, A.property, B.property, ((dprod_iff A.property B.property).mp hdprod).1, ((dprod_iff A.property B.property).mp hdprod).2⟩
 
 lemma ShapeFactorization.ofDprod_A_σ (p : DemazureFactorization S) :
-    (ofDprod p).A.σ = p.1.1 := by
-  change ((lerEquiv S).symm ⟨p.1.1, _⟩).1.σ = p.1.1
+    (ofDprod p).A.σ = p.val.1 := by
+  change ((lerEquiv S).symm ⟨p.val.1, _⟩).val.σ = p.val.1
   rw [← lerEquiv_apply, Equiv.apply_symm_apply]
 
 lemma ShapeFactorization.ofDprod_B_σ (p : DemazureFactorization S) :
-    (ofDprod p).B.σ = p.1.2 := by
-  change ((lelEquiv S).symm ⟨p.1.2, _⟩).1.σ = p.1.2
+    (ofDprod p).B.σ = p.val.2 := by
+  change ((lelEquiv S).symm ⟨p.val.2, _⟩).val.σ = p.val.2
   rw [← lelEquiv_apply, Equiv.apply_symm_apply]
 
 /-- Factorizations of the skew shape $S$ correspond bijectively, via

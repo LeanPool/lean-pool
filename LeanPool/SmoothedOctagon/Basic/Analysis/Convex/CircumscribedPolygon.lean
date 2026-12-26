@@ -855,7 +855,7 @@ theorem volume_image_motion {A : Matrix (Fin 2) (Fin 2) ℝ}
     rw [image_image]
     rfl
   rw [this, image_add_right, measure_preimage_add_right, Measure.addHaar_image_linearMap,
-    LinearMap.det_toLin', abs_det_orthogonal hA, ENNReal.ofReal_one, one_mul]
+    Matrix.det_mulVecLin, abs_det_orthogonal hA, ENNReal.ofReal_one, one_mul]
 
 theorem image_motion_halfPlanesInter {A : Matrix (Fin 2) (Fin 2) ℝ}
     (hA : A ∈ Matrix.orthogonalGroup (Fin 2) ℝ) (b : Fin 2 → ℝ) {ι : Type*}

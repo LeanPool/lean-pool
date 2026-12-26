@@ -91,6 +91,6 @@ theorem exp_expExponent_mul_latticeSum (x : Fin d → ℂ) (y : Fin l → ℂ)
   rw [hsum, Complex.exp_sum]
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [Complex.exp_sum]
-  exact Finset.prod_congr rfl fun j _ => Complex.exp_nat_mul _ _
+  exact Finset.prod_congr rfl fun j _ => Complex.exp_natCast_mul _ _
 
 end SixExponentials.SX

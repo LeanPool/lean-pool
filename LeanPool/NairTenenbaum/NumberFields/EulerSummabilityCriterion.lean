@@ -39,16 +39,16 @@ theorem summable_multiplicative_of_local_tails {f : ℕ → ℝ}
     hf1 hmul (fun {p} hp => by
       simpa only [Real.norm_eq_abs, abs_of_nonneg (hf _)] using hlocal p hp) S
   have hSsum' : Summable (fun n : Nat.factoredNumbers S => f n) := hSsum.of_norm
-  let e : U → Nat.factoredNumbers S := fun n => ⟨n.1 + 1, Nat.mem_factoredNumbers.mpr
+  let e : U → Nat.factoredNumbers S := fun n => ⟨n.val + 1, Nat.mem_factoredNumbers.mpr
     ⟨Nat.succ_ne_zero _, fun p hp => mem_biUnion.mpr
-      ⟨n.1, n.2, by simpa only [Nat.primeFactors, List.mem_toFinset] using hp⟩⟩⟩
+      ⟨n.val, n.property, by simpa only [Nat.primeFactors, List.mem_toFinset] using hp⟩⟩⟩
   have he : Function.Injective e := by
     intro a b hab
     apply Subtype.ext
-    have H : a.1 + 1 = b.1 + 1 := congrArg Subtype.val hab
+    have H : a.val + 1 = b.val + 1 := congrArg Subtype.val hab
     omega
   have HU : (∑ n ∈ U, f (n + 1)) ≤ ∑' n : Nat.factoredNumbers S, f n := by
-    have H := (hasSum_fintype (fun n : U => f (n.1 + 1))).summable.tsum_le_tsum_of_inj e he
+    have H := (hasSum_fintype (fun n : U => f (n.val + 1))).summable.tsum_le_tsum_of_inj e he
       (fun n _ => hf n) (fun _ => le_rfl) hSsum'
     simp only [e, tsum_fintype] at H
     rw [sum_coe_sort U (fun n => f (n + 1))] at H

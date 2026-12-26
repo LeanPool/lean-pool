@@ -39,19 +39,19 @@ abbrev Skel (C : Set X) {D : Set X} [RelCWComplex C D] (n : ℕ) :=
 
 /-- The inclusion of one skeleton into the next. -/
 def skelIncl (n : ℕ) : C(Skel C n,Skel C (n+1)) :=
-  ⟨fun x => ⟨x,RelCWComplex.skeletonLT_mono (by exact_mod_cast Nat.le_succ n) x.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x,RelCWComplex.skeletonLT_mono (by exact_mod_cast Nat.le_succ n) x.property⟩,
+    continuous_subtypeVal.subtype_mk _⟩
 
 /-- The characteristic map of a cell with its image restricted to the next skeleton. -/
 def charSkel (n : ℕ) (i : RelCWComplex.cell C n) : C(Disk n,Skel C (n+1)) :=
   ⟨fun v => ⟨RelCWComplex.map n i v,
-      RelCWComplex.closedCell_subset_skeletonLT n i ⟨v,v.2,rfl⟩⟩,
+      RelCWComplex.closedCell_subset_skeletonLT n i ⟨v,v.property,rfl⟩⟩,
     (continuousOn_iff_continuous_domRestrict.mp (RelCWComplex.continuousOn n i)).subtype_mk _⟩
 
 /-- The attaching map on the boundary sphere, with values in the preceding skeleton. -/
 def boundarySkel (n : ℕ) (i : RelCWComplex.cell C n) : C(Boundary n,Skel C n) :=
   ⟨fun v => ⟨RelCWComplex.map n i v,
-      RelCWComplex.cellFrontier_subset_skeletonLT n i ⟨v,v.2,rfl⟩⟩,
+      RelCWComplex.cellFrontier_subset_skeletonLT n i ⟨v,v.property,rfl⟩⟩,
     (continuousOn_iff_continuous_domRestrict.mp
       ((RelCWComplex.continuousOn n i).mono sphere_subset_closedBall)).subtype_mk _⟩
 
@@ -63,7 +63,7 @@ def stageQuot (n : ℕ) : C(Skel C n ⊕ (Σ _i : RelCWComplex.cell C n, Disk n)
 
 theorem stageQuot_surjective (n : ℕ) : Function.Surjective (stageQuot (C := C) n) := by
   intro x
-  have hx := x.2
+  have hx := x.property
   change (x : X) ∈ (RelCWComplex.skeletonLT C ((n:ℕ∞)+1) : Set X) at hx
   rw [← RelCWComplex.skeletonLT_union_iUnion_closedCell_eq_skeletonLT_succ] at hx
   rcases hx with hx | hx
@@ -88,7 +88,7 @@ theorem boundary_of_mem_skel (n : ℕ) (i : RelCWComplex.cell C n) (v : Disk n)
     exact (RelCWComplex.disjoint_skeletonLT_openCell (C := C) (j := i) le_rfl).notMem_of_mem_left hv
       ⟨v,hb,rfl⟩
   rw [mem_sphere]
-  exact le_antisymm v.2 (le_of_not_gt hn)
+  exact le_antisymm v.property (le_of_not_gt hn)
 
 /-- Combine the map on the preceding skeleton with the maps on the attaching disks. -/
 def stageData (n : ℕ) (f : C(Skel C n, Y))
@@ -100,7 +100,7 @@ def stageData (n : ℕ) (f : C(Skel C n, Y))
 omit [CompactSpace X] [RelCWComplex.FiniteType C] in
 theorem stageData_factors (n : ℕ) (f : C(Skel C n, Y))
     (g : ∀ _ : RelCWComplex.cell C n, C(Disk n,Y))
-    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.2⟩ = f (boundarySkel n i v)) :
+    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.property⟩ = f (boundarySkel n i v)) :
     Function.FactorsThrough (stageData n f g) (stageQuot n) := by
   intro a b hab
   have eqval := congrArg Subtype.val hab
@@ -112,14 +112,14 @@ theorem stageData_factors (n : ℕ) (f : C(Skel C n, Y))
     | inr b =>
       change (a : X) = RelCWComplex.map n b.1 b.2 at eqval
       have hv : (b.2 : Fin n → ℝ) ∈ sphere 0 1 :=
-        boundary_of_mem_skel n b.1 b.2 (eqval ▸ a.2)
+        boundary_of_mem_skel n b.1 b.2 (eqval ▸ a.property)
       exact (congrArg f (Subtype.ext eqval)).trans (hg b.1 ⟨b.2,hv⟩).symm
   | inr a =>
     cases b with
     | inl b =>
       change RelCWComplex.map n a.1 a.2 = (b : X) at eqval
       have hv : (a.2 : Fin n → ℝ) ∈ sphere 0 1 :=
-        boundary_of_mem_skel n a.1 a.2 (eqval.symm ▸ b.2)
+        boundary_of_mem_skel n a.1 a.2 (eqval.symm ▸ b.property)
       exact (hg a.1 ⟨a.2,hv⟩).trans (congrArg f (Subtype.ext eqval))
     | inr b =>
       change RelCWComplex.map n a.1 a.2 = RelCWComplex.map n b.1 b.2 at eqval
@@ -129,12 +129,12 @@ theorem stageData_factors (n : ℕ) (f : C(Skel C n, Y))
             RelCWComplex.cellFrontier_subset_skeletonLT n a.1 ⟨a.2,ha,rfl⟩)
         exact (hg a.1 ⟨a.2,ha⟩).trans
           ((congrArg f (Subtype.ext eqval)).trans (hg b.1 ⟨b.2,hb⟩).symm)
-      · have ha' : (a.2 : Fin n → ℝ) ∈ ball 0 1 := lt_of_le_of_ne a.2.2 ha
+      · have ha' : (a.2 : Fin n → ℝ) ∈ ball 0 1 := lt_of_le_of_ne a.2.property ha
         have hb : (b.2 : Fin n → ℝ) ∉ sphere 0 1 := by
           intro hb
           exact ha (boundary_of_mem_skel n a.1 a.2 (eqval.symm ▸
             RelCWComplex.cellFrontier_subset_skeletonLT n b.1 ⟨b.2,hb,rfl⟩))
-        have hb' : (b.2 : Fin n → ℝ) ∈ ball 0 1 := lt_of_le_of_ne b.2.2 hb
+        have hb' : (b.2 : Fin n → ℝ) ∈ ball 0 1 := lt_of_le_of_ne b.2.property hb
         have hi : a.1 = b.1 := by
           by_contra hi
           exact (RelCWComplex.disjoint_openCell_of_ne (C := C) (by simp [hi] :
@@ -152,13 +152,13 @@ theorem stageData_factors (n : ℕ) (f : C(Skel C n, Y))
 /-- Extend a map to the next skeleton when the maps on the disks agree on their boundaries. -/
 def extendSkel (n : ℕ) (f : C(Skel C n, Y))
     (g : ∀ _ : RelCWComplex.cell C n, C(Disk n,Y))
-    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.2⟩ = f (boundarySkel n i v)) :
+    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.property⟩ = f (boundarySkel n i v)) :
     C(Skel C (n+1),Y) :=
   (stageQuot_isQuotientMap n).lift (stageData n f g) (stageData_factors n f g hg)
 
 theorem extendSkel_prior (n : ℕ) (f : C(Skel C n, Y))
     (g : ∀ _ : RelCWComplex.cell C n, C(Disk n,Y))
-    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.2⟩ = f (boundarySkel n i v))
+    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.property⟩ = f (boundarySkel n i v))
     (x : Skel C n) :
     (extendSkel n f g hg : C(↥(RelCWComplex.skeletonLT C (n + 1 : ℕ)), Y)) (skelIncl n x) = f x :=
   DFunLike.congr_fun ((stageQuot_isQuotientMap n).lift_comp (stageData n f g) (stageData_factors
@@ -166,7 +166,7 @@ theorem extendSkel_prior (n : ℕ) (f : C(Skel C n, Y))
 
 theorem extendSkel_disk (n : ℕ) (f : C(Skel C n, Y))
     (g : ∀ _ : RelCWComplex.cell C n, C(Disk n,Y))
-    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.2⟩ = f (boundarySkel n i v))
+    (hg : ∀ i (v : Boundary n),g i ⟨v,sphere_subset_closedBall v.property⟩ = f (boundarySkel n i v))
     (i : RelCWComplex.cell C n) (v : Disk n) :
     (extendSkel n f g hg : C(↥(RelCWComplex.skeletonLT C (n + 1 : ℕ)), Y)) (charSkel n i v) = g
       i v :=

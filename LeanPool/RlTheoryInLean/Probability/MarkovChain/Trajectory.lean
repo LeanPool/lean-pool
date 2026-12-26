@@ -69,8 +69,8 @@ noncomputable def trajProb
   let κ := traj (X := fun _ : ℕ => S) (expandKernel M) 0
   let f : S → (Iic 0 → S) := fun s => (fun _ : Iic 0 => s)
   let init := M.init.map f
-  haveI : IsProbabilityMeasure init.1 := init.2
-  let prob := init.1.bind κ
+  haveI : IsProbabilityMeasure init.val := init.property
+  let prob := init.val.bind κ
   exact ⟨prob, inferInstance⟩
 
 end MarkovChain

@@ -628,7 +628,7 @@ private theorem step_estimate {x : A → Y} {o : Y} (ho : Bary x o) (n : ℕ) (y
     ((n : ℝ) + 2) ^ 2 * (𝔼 i, dist (C.seg (weight n) y (x i)) o ^ 2) ≤
       ((n : ℝ) + 1) ^ 2 * dist y o ^ 2 + (𝔼 i, dist o (x i) ^ 2) := by
   let t := (weight n).val
-  have ht : 0 ≤ t * (1 - t) := mul_nonneg (weight n).2.1 (sub_nonneg.mpr (weight n).2.2)
+  have ht : 0 ≤ t * (1 - t) := mul_nonneg (weight n).property.1 (sub_nonneg.mpr (weight n).property.2)
   have h (i : A) : dist (C.seg (weight n) y (x i)) o ^ 2 ≤
       (1 - t) * dist y o ^ 2 + t * dist o (x i) ^ 2 - t * (1 - t) * dist y (x i) ^ 2 := by
     rw [dist_comm o]

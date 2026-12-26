@@ -562,22 +562,7 @@ theorem FrozenDriftProblem.synchronized_limit_fourierCutoff_cell_identity
               (spaceGrad (θN p.1) p.2)) := by
     rw [integral_add hABcellInt hCscaledInt,
       integral_add hAnegativeCellInt hBcellInt]
-    have hAnegativeIntegral :
-        (∫ p in AVenhance.timeCube,
-          (-(synchronizedScalarRepresentative Uprod u S p.1 p.2)) *
-            deriv (fun s => θN s p.2) p.1) =
-          -(∫ p in AVenhance.timeCube,
-            synchronizedScalarRepresentative Uprod u S p.1 p.2 *
-              deriv (fun s => θN s p.2) p.1) := by
-      have heq : (fun p : ℝ × Vec 2 =>
-          (-(synchronizedScalarRepresentative Uprod u S p.1 p.2)) *
-            deriv (fun s => θN s p.2) p.1) =
-          fun p => -(synchronizedScalarRepresentative Uprod u S p.1 p.2 *
-            deriv (fun s => θN s p.2) p.1) := by
-        funext p
-        ring
-      rw [heq, integral_neg]
-    rw [hAnegativeIntegral, integral_const_mul]
+    simp only [neg_mul, integral_neg, integral_const_mul]
   change -(∫ q, qA q ∂LimitWeakEquation.limitWeakEquationProductMeasure) +
       (∫ q, qB q ∂LimitWeakEquation.limitWeakEquationProductMeasure) +
       P.κ * (∫ q, qC q ∂LimitWeakEquation.limitWeakEquationProductMeasure) = _ at hFourierProduct

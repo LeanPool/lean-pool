@@ -31,10 +31,10 @@ def rescale (γ : PiecewiseC1Curve) : I → Icc γ.a γ.b :=
 
 private theorem rescale_continuous (γ : PiecewiseC1Curve) :
     Continuous (Subtype.val ∘ γ.rescale) :=
-  continuous_subtype_val.comp (iccHomeoI γ.a γ.b γ.hab).symm.continuous
+  continuous_subtypeVal.comp (iccHomeoI γ.a γ.b γ.hab).symm.continuous
 
 private theorem rescale_mem_Icc (γ : PiecewiseC1Curve) (t : I) :
-    (γ.rescale t : ℝ) ∈ Icc γ.a γ.b := (γ.rescale t).2
+    (γ.rescale t : ℝ) ∈ Icc γ.a γ.b := (γ.rescale t).property
 
 private theorem rescale_zero (γ : PiecewiseC1Curve) :
     (γ.rescale ⟨0, left_mem_Icc.mpr zero_le_one⟩ : ℝ) = γ.a := by

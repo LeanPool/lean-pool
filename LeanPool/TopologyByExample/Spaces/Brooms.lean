@@ -224,13 +224,13 @@ theorem not_locallyConnectedSpace_of_subset {X : Set (ℝ × ℝ)} (hb : bristle
   intro h
   set e : X := ⟨(1, 0), h1⟩
   have hU : {p : X | 1 / 2 < (p : ℝ × ℝ).1} ∈ 𝓝 e :=
-    (isOpen_lt continuous_const (continuous_fst.comp continuous_subtype_val)).mem_nhds
+    (isOpen_lt continuous_const (continuous_fst.comp continuous_subtypeVal)).mem_nhds
       (by norm_num [e])
   obtain ⟨V, hV, hVc, hVU⟩ := locallyConnectedSpace_iff_connected_subsets.1 h e _ hU
   have hq : Tendsto (fun n : ℕ ↦ (⟨_, hb (tip_mem_bristles n)⟩ : X)) atTop (𝓝 e) :=
     tendsto_subtype_rng.2 tendsto_tips
   obtain ⟨n, hn⟩ := (hq.eventually hV).exists
-  have := slope_eq_of_isPreconnected (hVc.image _ continuous_subtype_val.continuousOn)
+  have := slope_eq_of_isPreconnected (hVc.image _ continuous_subtypeVal.continuousOn)
     ((image_subset_iff.2 fun p _ ↦ p.property).trans hX)
     (by rintro _ ⟨p, hp, rfl⟩; exact one_half_pos.trans (hVU hp))
     (mem_image_of_mem _ hn) (mem_image_of_mem _ (mem_of_mem_nhds hV))
@@ -340,7 +340,7 @@ keeps its slope `0`. -/
 theorem not_joined_one_origin : ¬Joined one origin := by
   rintro ⟨γ⟩
   set g : ℝ → ℝ × ℝ := fun t ↦ (γ.extend t : ℝ × ℝ) with hg_def
-  have hg : Continuous g := continuous_subtype_val.comp γ.continuous_extend
+  have hg : Continuous g := continuous_subtypeVal.comp γ.continuous_extend
   have hmem : ∀ t, g t ∈ infiniteBroom := fun t ↦ (γ.extend t).property
   have hclosed : IsClosed {t | (g t).2 = 0 ∧ 1 / 2 ≤ (g t).1} :=
     (isClosed_eq (continuous_snd.comp hg) continuous_const).inter
@@ -405,7 +405,7 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace InfiniteBroo
   have hxε : x < ε := (min_le_left _ _).trans_lt (half_lt_self hε)
   have hx4 : x ≤ 1 / 4 := min_le_right _ _
   have hK' : IsClosed (((↑) : InfiniteBroom → ℝ × ℝ) '' K) :=
-    (hK.image continuous_subtype_val).isClosed
+    (hK.image continuous_subtypeVal).isClosed
   have hpt : ∀ n : ℕ, (x, x * (1 / ((n : ℝ) + 1))) ∈ infiniteBroom := fun n ↦
     Or.inl (mem_bristles.2 ⟨n, ⟨hx0.le, by linarith⟩, rfl⟩)
   have hin : ∀ n : ℕ, (x, x * (1 / ((n : ℝ) + 1))) ∈ ((↑) : InfiniteBroom → ℝ × ℝ) '' K := by

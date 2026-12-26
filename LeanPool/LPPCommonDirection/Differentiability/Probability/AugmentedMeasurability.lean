@@ -120,7 +120,7 @@ theorem le_maxFirst_iff (R : Set Lattice) (j : ℤ) :
       by_cases hb : BddAbove (Prod.fst '' R)
       · have hR : R = ∅ := by
           by_contra hR
-          exact h ⟨Set.nonempty_iff_ne_empty.2 hR, hb⟩
+          exact h ⟨Set.ne_empty_iff_nonempty.2 hR, hb⟩
         rw [hR, Set.image_empty]
         exact Int.csSup_empty
       · exact Int.csSup_of_not_bddAbove hb

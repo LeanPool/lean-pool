@@ -38,8 +38,8 @@ def interiors {U : Type} (G : SimpleGraph U) (k : ℕ) (u v : U) :=
 
 private def interiorsZeroEquiv {U : Type} (G : SimpleGraph U) (u v : U) :
     interiors G 0 u v ≃ Subtype (fun _ : Unit ↦ G.Adj u v) where
-  toFun z := ⟨(),z.2.1 rfl⟩
-  invFun z := ⟨Fin.elim0, fun _ ↦ z.2, by omega,
+  toFun z := ⟨(),z.property.1 rfl⟩
+  invFun z := ⟨Fin.elim0, fun _ ↦ z.property, by omega,
     fun i h ↦ by omega, fun i _ h ↦ by omega⟩
   left_inv z := Subtype.ext (funext fun i ↦ Fin.elim0 i)
   right_inv z := Subtype.ext (Subsingleton.elim _ _)
@@ -47,33 +47,33 @@ private def interiorsZeroEquiv {U : Type} (G : SimpleGraph U) (u v : U) :
 private def interiorsSuccEquiv {U : Type} (G : SimpleGraph U) (k : ℕ) (u v : U) :
     interiors G (k+1) u v ≃ Σ z : {x : U // G.Adj u x}, interiors G k z v where
   toFun z := by
-    refine ⟨⟨z.1 0,z.2.2.1 (Nat.zero_lt_succ k)⟩, ⟨Fin.tail z.1, ?_⟩⟩
+    refine ⟨⟨z.val 0,z.property.2.1 (Nat.zero_lt_succ k)⟩, ⟨Fin.tail z.val, ?_⟩⟩
     refine ⟨?_,?_,?_,?_⟩
     · intro h
       subst k
-      exact z.2.2.2.2 0 (by simp) (by simp)
+      exact z.property.2.2.2 0 (by simp) (by simp)
     · intro h
-      exact z.2.2.2.1 0 (by omega)
+      exact z.property.2.2.1 0 (by omega)
     · intro i hi
-      exact z.2.2.2.1 (i+1) (by omega)
+      exact z.property.2.2.1 (i+1) (by omega)
     · intro i hi h
-      exact z.2.2.2.2 (i+1) (by omega) (by omega)
+      exact z.property.2.2.2 (i+1) (by omega) (by omega)
   invFun z := by
-    refine ⟨Fin.cons z.1.1 z.2.1, ?_⟩
+    refine ⟨Fin.cons z.1.val z.2.val, ?_⟩
     refine ⟨by omega,?_,?_,?_⟩
     · intro _
-      exact z.1.2
+      exact z.1.property
     · intro i h
       cases i with
-      | zero => exact z.2.2.2.1 (by omega)
-      | succ i => exact z.2.2.2.2.1 i (by omega)
+      | zero => exact z.2.property.2.1 (by omega)
+      | succ i => exact z.2.property.2.2.1 i (by omega)
     · intro i hi h
       cases i with
-      | zero => exact z.2.2.1 (by omega)
-      | succ i => exact z.2.2.2.2.2 i (by omega) (by omega)
+      | zero => exact z.2.property.1 (by omega)
+      | succ i => exact z.2.property.2.2.2 i (by omega) (by omega)
   left_inv z := by
     apply Subtype.ext
-    exact Fin.cons_self_tail z.1
+    exact Fin.cons_self_tail z.val
   right_inv z := by
     obtain ⟨z,h⟩ := z
     congr 1
@@ -96,7 +96,7 @@ theorem armCard_zero {U : Type} [Fintype U] (G : SimpleGraph U) [DecidableRel G.
   · have he : Subtype (fun _ : Unit ↦ G.Adj u v) ≃ Unit :=
       ⟨Subtype.val, (fun x ↦ ⟨x,h⟩), (fun _ ↦ rfl), (fun _ ↦ rfl)⟩
     simpa using Fintype.card_congr he
-  · have he : IsEmpty (Subtype (fun _ : Unit ↦ G.Adj u v)) := ⟨fun z ↦ h z.2⟩
+  · have he : IsEmpty (Subtype (fun _ : Unit ↦ G.Adj u v)) := ⟨fun z ↦ h z.property⟩
     exact @Fintype.card_of_isEmpty _ _ he
 
 /-- Adding the first interior chooses the next site, with no injectivity or
@@ -130,7 +130,7 @@ private def walkAssignmentEquiv {U : Type} {c p : ℕ}
     WalkAssignment D G.Adj ≃
       Σ site : Fin c → U, (e : Fin p) → interiors G (D.k e) (site (D.src e)) (site (D.dst e)) where
   toFun a := ⟨a.orig, fun e ↦ ⟨a.inside e,a.ok e⟩⟩
-  invFun a := ⟨a.1, fun e ↦ (a.2 e).1, fun e ↦ (a.2 e).2⟩
+  invFun a := ⟨a.1, fun e ↦ (a.2 e).val, fun e ↦ (a.2 e).property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

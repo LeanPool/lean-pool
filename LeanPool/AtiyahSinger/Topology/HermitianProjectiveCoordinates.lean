@@ -109,12 +109,12 @@ theorem ofVector_eq (P : HermitianProjectiveSpace V InnerProductSpace.toCore)
 theorem continuous_ofVector :
     Continuous (fun v : {v : V // v ≠ 0} ↦ ofVector v.val v.property) := by
   have hw : Continuous (fun v : {v : V // v ≠ 0} ↦ ‖v.val‖⁻¹ • v.val) :=
-    (continuous_subtype_val.norm.inv₀ (fun v ↦ norm_ne_zero_iff.mpr v.property)).smul
-      continuous_subtype_val
+    (continuous_subtypeVal.norm.inv₀ (fun v ↦ norm_ne_zero_iff.mpr v.property)).smul
+      continuous_subtypeVal
   apply Continuous.subtype_mk
   change Continuous (fun v : {v : V // v ≠ 0} ↦
     (innerSL ℂ (‖v.val‖⁻¹ • v.val)).smulRight (‖v.val‖⁻¹ • v.val))
-  exact ((ContinuousLinearMap.smulRightL ℂ V V).continuous.comp
+  exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V V).continuous.comp
     ((innerSL ℂ).continuous.comp hw)).clm_apply hw
 
 /-- The affine chart normalizes the actual projection of its reference vector.
@@ -171,7 +171,7 @@ def affineChart (e : V) :
     rw [hcoeff, ← hav, smul_smul, inv_mul_cancel₀ hane, one_smul]
   -- Continuity is checked on the same nonzero projected vector, without choosing its phase.
   have hPe : Continuous (fun P : D ↦ P.val.val e) :=
-    (continuous_subtype_val.comp continuous_subtype_val).clm_apply continuous_const
+    (continuous_subtypeVal.comp continuous_subtypeVal).clm_apply continuous_const
   have hφ : Continuous φ := by
     apply Continuous.subtype_mk
     exact ((continuous_const.inner hPe).inv₀ hden).smul hPe
@@ -180,11 +180,11 @@ def affineChart (e : V) :
     change Continuous (fun v : A ↦ ofVector v.val (hne v))
     apply Continuous.subtype_mk
     have hw : Continuous (fun v : A ↦ ‖v.val‖⁻¹ • v.val) :=
-      (continuous_subtype_val.norm.inv₀ (fun v ↦ norm_ne_zero_iff.mpr (hne v))).smul
-        continuous_subtype_val
+      (continuous_subtypeVal.norm.inv₀ (fun v ↦ norm_ne_zero_iff.mpr (hne v))).smul
+        continuous_subtypeVal
     change Continuous (fun v : A ↦
       (innerSL ℂ (‖v.val‖⁻¹ • v.val)).smulRight (‖v.val‖⁻¹ • v.val))
-    exact ((ContinuousLinearMap.smulRightL ℂ V V).continuous.comp
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ V V).continuous.comp
       ((innerSL ℂ).continuous.comp hw)).clm_apply hw
   exact
     { toEquiv := { toFun := φ, invFun := ψ, left_inv := hleft, right_inv := hright }
@@ -194,7 +194,7 @@ def affineChart (e : V) :
 /-- The domain of the affine chart is open in the original projector subspace topology. -/
 theorem isOpen_affineChart_source (e : V) :
     IsOpen {P : HermitianProjectiveSpace V InnerProductSpace.toCore | P.val e ≠ 0} :=
-  isOpen_ne_fun (continuous_subtype_val.clm_apply continuous_const) continuous_const
+  isOpen_ne_fun (continuous_subtypeVal.clm_apply continuous_const) continuous_const
 
 /-- Translation by a unit reference vector identifies the affine chart with its orthogonal space. -/
 def affineHyperplaneHomeomorph (e : V) (he : ‖e‖ = 1) :
@@ -210,10 +210,10 @@ def affineHyperplaneHomeomorph (e : V) (he : ‖e‖ = 1) :
       right_inv := ?_
       continuous_toFun := by
         apply Continuous.subtype_mk
-        exact continuous_const.add continuous_subtype_val
+        exact continuous_const.add continuous_subtypeVal
       continuous_invFun := by
         apply Continuous.subtype_mk
-        exact continuous_subtype_val.sub continuous_const }
+        exact continuous_subtypeVal.sub continuous_const }
   · intro w
     apply Subtype.ext
     simp

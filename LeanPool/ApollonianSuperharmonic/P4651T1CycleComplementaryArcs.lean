@@ -140,7 +140,7 @@ private theorem noThree :
             let GEdges : Set (Finset GaussianInt) := Fplus ∪ Fminus;
             ∀ [Finite (↑X : Type)],
               let G : SimpleGraph X :=
-                SimpleGraph.fromRel fun u v => ({ u.1, v.1 } : Finset GaussianInt) ∈ GEdges;
+                SimpleGraph.fromRel fun u v => ({ u.val, v.val } : Finset GaussianInt) ∈ GEdges;
               (∀ v : X, Set.ncard (G.neighborSet v) ≤ 2) →
                 ∀ (u : GaussianInt),
                   ∀ (v : GaussianInt),
@@ -212,7 +212,7 @@ private theorem shared_no_interior_plus :
     let X : Set GaussianInt := Kplus ∪ Kminus
     let GEdges : Set (Finset GaussianInt) := Fplus ∪ Fminus
     let G : SimpleGraph X := SimpleGraph.fromRel fun u v =>
-      ({u.1, v.1} : Finset GaussianInt) ∈ GEdges
+      ({u.val, v.val} : Finset GaussianInt) ∈ GEdges
     (∀ (u : GaussianInt), ∀ (v : GaussianInt), ∀ (hu : u ∈ X), ∀ (hv : v ∈ X), u ≠ v → ({u, v} :
         Finset GaussianInt) ∈ GEdges → G.Adj ⟨u, hu⟩ ⟨v, hv⟩) → ((∀ (u : GaussianInt), ∀ (v :
             GaussianInt), ∀ (w : GaussianInt), ∀ (z : GaussianInt), ∀ (hu : u ∈ X), ∀ (hv : v ∈
@@ -317,7 +317,7 @@ private theorem shared_no_interior_minus :
     let X : Set GaussianInt := Kplus ∪ Kminus
     let GEdges : Set (Finset GaussianInt) := Fplus ∪ Fminus
     let G : SimpleGraph X := SimpleGraph.fromRel fun u v =>
-      ({u.1, v.1} : Finset GaussianInt) ∈ GEdges
+      ({u.val, v.val} : Finset GaussianInt) ∈ GEdges
     (∀ (u : GaussianInt), ∀ (v : GaussianInt), ∀ (hu : u ∈ X), ∀ (hv : v ∈ X), u ≠ v → ({u, v} :
         Finset GaussianInt) ∈ GEdges → G.Adj ⟨u, hu⟩ ⟨v, hv⟩) → ((∀ (u : GaussianInt), ∀ (v :
             GaussianInt), ∀ (w : GaussianInt), ∀ (z : GaussianInt), ∀ (hu : u ∈ X), ∀ (hv : v ∈
@@ -653,7 +653,7 @@ private theorem noThreeE :
       let U : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e};
       ∀ [Finite (↑U : Type)],
         let C : SimpleGraph U :=
-          SimpleGraph.fromRel fun u v => ({ u.1, v.1 } : Finset GaussianInt) ∈ E;
+          SimpleGraph.fromRel fun u v => ({ u.val, v.val } : Finset GaussianInt) ∈ E;
         (∀ v : U, Set.ncard (C.neighborSet v) ≤ 2) →
           ∀ (u : GaussianInt),
             ∀ (v : GaussianInt),
@@ -695,7 +695,7 @@ private theorem edgeCovered :
             x, ∀ y, ({x, y} : Finset GaussianInt) ∈ E → x ≠ y) → (
     let U : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
     let C : SimpleGraph U := SimpleGraph.fromRel fun u v =>
-      ({u.1, v.1} : Finset GaussianInt) ∈ E
+      ({u.val, v.val} : Finset GaussianInt) ∈ E
     (∀ (u : GaussianInt), ∀ (v : GaussianInt), ∀ (hu : u ∈ U), ∀ (hv : v ∈ U), u ≠ v → ({u, v} :
         Finset GaussianInt) ∈ E → C.Adj ⟨u, hu⟩ ⟨v, hv⟩) → ((∀ (u : GaussianInt), ∀ (v :
             GaussianInt), ∀ (w : GaussianInt), ∀ (z : GaussianInt), ∀ (hu : u ∈ U), ∀ (hv : v ∈
@@ -995,7 +995,7 @@ private theorem edgeAdj :
     let X : Set GaussianInt := Kplus ∪ Kminus
     let GEdges : Set (Finset GaussianInt) := Fplus ∪ Fminus
     let G : SimpleGraph X := SimpleGraph.fromRel fun u v =>
-      ({u.1, v.1} : Finset GaussianInt) ∈ GEdges
+      ({u.val, v.val} : Finset GaussianInt) ∈ GEdges
     ∀ (u : GaussianInt), ∀ (v : GaussianInt), ∀ (hu : u ∈ X), ∀ (hv : v ∈ X), u ≠ v → ({u, v} :
         Finset GaussianInt) ∈ GEdges → G.Adj ⟨u, hu⟩ ⟨v, hv⟩ := by
   classical
@@ -1030,7 +1030,7 @@ private theorem pEndpoint :
     let X : Set GaussianInt := Kplus ∪ Kminus
     let GEdges : Set (Finset GaussianInt) := Fplus ∪ Fminus
     let G : SimpleGraph X := SimpleGraph.fromRel fun u v =>
-      ({u.1, v.1} : Finset GaussianInt) ∈ GEdges
+      ({u.val, v.val} : Finset GaussianInt) ∈ GEdges
     (∀ (u : GaussianInt), ∀ (v : GaussianInt), ∀ (hu : u ∈ X), ∀ (hv : v ∈ X), u ≠ v → ({u, v} :
         Finset GaussianInt) ∈ GEdges → G.Adj ⟨u, hu⟩ ⟨v, hv⟩) → ((∀ (u : GaussianInt), ∀ (v :
         GaussianInt), ∀ (w : GaussianInt), ∀ (z : GaussianInt), ∀ (hu : u ∈ X), ∀ (hv : v ∈ X), ∀
@@ -1066,7 +1066,7 @@ private theorem qEndpoint :
     let X : Set GaussianInt := Kplus ∪ Kminus
     let GEdges : Set (Finset GaussianInt) := Fplus ∪ Fminus
     let G : SimpleGraph X := SimpleGraph.fromRel fun u v =>
-      ({u.1, v.1} : Finset GaussianInt) ∈ GEdges
+      ({u.val, v.val} : Finset GaussianInt) ∈ GEdges
     (∀ (u : GaussianInt), ∀ (v : GaussianInt), ∀ (hu : u ∈ X), ∀ (hv : v ∈ X), u ≠ v → ({u, v} :
         Finset GaussianInt) ∈ GEdges → G.Adj ⟨u, hu⟩ ⟨v, hv⟩) → ((∀ (u : GaussianInt), ∀ (v :
         GaussianInt), ∀ (w : GaussianInt), ∀ (z : GaussianInt), ∀ (hu : u ∈ X), ∀ (hv : v ∈ X), ∀
@@ -1136,7 +1136,7 @@ private theorem edgeAdjE :
     ∀ (E : Set (Finset GaussianInt)),
     let U : Set GaussianInt := {x | ∃ e ∈ E, x ∈ e}
     let C : SimpleGraph U := SimpleGraph.fromRel fun u v =>
-      ({u.1, v.1} : Finset GaussianInt) ∈ E
+      ({u.val, v.val} : Finset GaussianInt) ∈ E
     ∀ (u : GaussianInt), ∀ (v : GaussianInt), ∀ (hu : u ∈ U), ∀ (hv : v ∈ U), u ≠ v → ({u, v} :
         Finset GaussianInt) ∈ E → C.Adj ⟨u, hu⟩ ⟨v, hv⟩ := by
   classical
@@ -1368,7 +1368,7 @@ theorem P4651T1CycleComplementaryArcs :
     ⟨c, cx, cy, hcN, hcLen, hcHead, hcLast, hVcyc, hclose, hcStep, hcEdges⟩
     hXV hGE
   let G : SimpleGraph X := SimpleGraph.fromRel fun u v =>
-    ({u.1, v.1} : Finset GaussianInt) ∈ GEdges
+    ({u.val, v.val} : Finset GaussianInt) ∈ GEdges
   have hdeg' : ∀ v : X, Set.ncard (G.neighborSet v) ≤ 2 := by
     simpa [G, X, GEdges] using hdeg
   have edgeAdj : ∀ (u v : GaussianInt) (hu : u ∈ X) (hv : v ∈ X),
@@ -1422,7 +1422,7 @@ theorem P4651T1CycleComplementaryArcs :
     ⟨c, cx, cy, hcN, hcLen, hcHead, hcLast, hVcyc, hclose, hcStep, hcEdges⟩
     hUV (Set.Subset.rfl)
   let C : SimpleGraph U := SimpleGraph.fromRel fun u v =>
-    ({u.1, v.1} : Finset GaussianInt) ∈ E
+    ({u.val, v.val} : Finset GaussianInt) ∈ E
   have hdegE' : ∀ v : U, Set.ncard (C.neighborSet v) ≤ 2 := by
     simpa [C, U] using hdegE
   have edgeAdjE : ∀ (u v : GaussianInt) (hu : u ∈ U) (hv : v ∈ U),

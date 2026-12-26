@@ -176,6 +176,25 @@ private theorem flowHalfBinomialCoeff_radius_bound {n : ℕ} (hn : 2 ≤ n)
       (pow_le_pow_left₀ (by norm_num) (by linarith only [hnR] : (3 : ℝ) ≤ n + 1) 2)
   linarith only [hCflowRflow, hden]
 
+private theorem jetSize_mul_abs_time_le {α s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
+    (D : JetRecursionData α s q Λ ζ) (m : ℕ) {t : ℝ}
+    (ht : |t| ≤ 2 ^ (-25 : ℤ) * (D.velocityAmplitude m)⁻¹) :
+    D.jetSize m * |t| ≤ 1 / 64 := by
+  have hM := Section2Scales.section2_amplitude_pos D m
+  have hMbound := AVRegularity.Velocity.Port.Scalars.full_amplitude_recurrence_bound D m
+  have ha : 0 < D.velocityAmplitude m := by
+    rw [D.velocityAmplitude_eq]
+    exact Real.rpow_pos_of_pos (D.epsilon_pos m) _
+  have hma : D.jetSize m * (D.velocityAmplitude m)⁻¹ ≤ 2 ^ 19 := by
+    rw [← div_eq_mul_inv]
+    exact (div_le_iff₀ ha).2 hMbound
+  calc
+    D.jetSize m * |t| ≤ D.jetSize m * (2 ^ (-25 : ℤ) * (D.velocityAmplitude m)⁻¹) :=
+      mul_le_mul_of_nonneg_left ht hM.le
+    _ = 2 ^ (-25 : ℤ) * (D.jetSize m * (D.velocityAmplitude m)⁻¹) := by ring
+    _ ≤ 2 ^ (-25 : ℤ) * 2 ^ 19 := mul_le_mul_of_nonneg_left hma (by positivity)
+    _ = 1 / 64 := by norm_num
+
 theorem section2_flow_higher_derivative_from_current_induction
     {α s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
     (D : JetRecursionData α s q Λ ζ) {Φ : ℕ → ℝ → Vec 2 → ℝ}
@@ -201,25 +220,7 @@ theorem section2_flow_higher_derivative_from_current_induction
   have hMm : 0 < Mm := by dsimp [Mm]; exact Section2Scales.section2_amplitude_pos D m
   have he : 0 < D.epsilon m := D.epsilon_pos m
   have hCf : 0 < Cf := by dsimp [Cf]; positivity
-  have hMbound : Mm ≤ 2 ^ 19 * D.velocityAmplitude m := by
-    dsimp [Mm]
-    exact AVRegularity.Velocity.Port.Scalars.full_amplitude_recurrence_bound D m
-  have ha : 0 < D.velocityAmplitude m := by
-    rw [D.velocityAmplitude_eq]
-    exact Real.rpow_pos_of_pos he _
-  have hma : Mm * (D.velocityAmplitude m)⁻¹ ≤ 2 ^ 19 := by
-    rw [← div_eq_mul_inv]
-    apply (div_le_iff₀ ha).2
-    dsimp [Mm] at hMbound
-    linarith only [hMbound]
-  have hMtime : Mm * |t| ≤ 1 / 64 := by
-    calc
-      Mm * |t| ≤ Mm * (2 ^ (-25 : ℤ) * (D.velocityAmplitude m)⁻¹) :=
-        mul_le_mul_of_nonneg_left ht hMm.le
-      _ = 2 ^ (-25 : ℤ) * (Mm * (D.velocityAmplitude m)⁻¹) := by ring
-      _ ≤ 2 ^ (-25 : ℤ) * 2 ^ 19 :=
-        mul_le_mul_of_nonneg_left hma (by positivity)
-      _ = 1 / 64 := by norm_num
+  have hMtime : Mm * |t| ≤ 1 / 64 := jetSize_mul_abs_time_le D m ht
   have hCfRm : Cf * Rm = Mm := by
     dsimp [Cf, Rm, Mm]
     exact div_mul_cancel₀ _ (ne_of_gt hRm)
@@ -751,19 +752,7 @@ theorem inverseFlowJacobian_snorm_from_transport
   have hMbound : Mm ≤ 2 ^ 19 * D.velocityAmplitude m := by
     dsimp [Mm]
     exact AVRegularity.Velocity.Port.Scalars.full_amplitude_recurrence_bound D m
-  have hma : Mm * (D.velocityAmplitude m)⁻¹ ≤ 2 ^ 19 := by
-    rw [← div_eq_mul_inv]
-    apply (div_le_iff₀ ha).2
-    dsimp [Mm] at hMbound
-    linarith only [hMbound]
-  have hMtime : Mm * |t| ≤ 1 / 64 := by
-    calc
-      Mm * |t| ≤ Mm * (2 ^ (-25 : ℤ) * (D.velocityAmplitude m)⁻¹) :=
-        mul_le_mul_of_nonneg_left ht hMm.le
-      _ = 2 ^ (-25 : ℤ) * (Mm * (D.velocityAmplitude m)⁻¹) := by ring
-      _ ≤ 2 ^ (-25 : ℤ) * 2 ^ 19 :=
-        mul_le_mul_of_nonneg_left hma (by positivity)
-      _ = 1 / 64 := by norm_num
+  have hMtime : Mm * |t| ≤ 1 / 64 := jetSize_mul_abs_time_le D m ht
   have hpaperTime : |t| ≤ 1 / (8 * Cf * Rm) := by
     apply (le_div_iff₀ (by positivity)).2
     calc

@@ -33,7 +33,7 @@ def sectorCore (m : ℕ) : SectorHilbert V m →ₗ[ℂ] Core V where
 @[simp] theorem sectorCore_same {m : ℕ} (x : SectorHilbert V m) (n : Sector V m) :
     sectorCore m x n.val = x n := by
   change (∑ k : Sector V m, Finsupp.single k.val (x k)) n.val = x n
-  rw [Finsupp.finsetSum_apply, Finset.sum_eq_single n]
+  rw [sum_apply, Finset.sum_eq_single n]
   · simp
   · intro k hk hkn
     have hval : k.val ≠ n.val := fun h => hkn (Subtype.ext h)
@@ -45,7 +45,7 @@ def sectorCore (m : ℕ) : SectorHilbert V m →ₗ[ℂ] Core V where
   have hnot (k : Sector V m) : k.val ≠ n := by
     intro h
     exact hn (h ▸ k.property)
-  simp [sectorCore, Finsupp.finsetSum_apply, hnot]
+  simp [sectorCore, sum_apply, hnot]
 
 /-- The inclusion is exactly extension along the injective occupation labels. -/
 theorem sectorCore_eq_embDomain {m : ℕ} (x : SectorHilbert V m) :

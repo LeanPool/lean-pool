@@ -46,7 +46,7 @@ theorem ContDiffAt.contDiffMoreiraHolderAt {n : WithTop ℕ∞} {k : ℕ} {f : E
     (iteratedFDeriv ℝ k f · - iteratedFDeriv ℝ k f a) =O[𝓝 a] (· - a) :=
       (h.differentiableAt_iteratedFDeriv hk).isBigO_sub
     _ =O[𝓝 a] (‖· - a‖ ^ (α : ℝ)) :=
-      .of_norm_left <| .comp_tendsto (.id_rpow_of_le_one α.2.2) <| tendsto_norm_sub_self_nhdsGE a
+      .of_norm_left <| .comp_tendsto (.id_rpow_of_le_one α.property.2) <| tendsto_norm_sub_self_nhdsGE a
 
 namespace ContDiffMoreiraHolderAt
 
@@ -78,7 +78,7 @@ theorem of_exponent_le {k : ℕ} {f : E → F} {a : E} {α β : I}
   contDiffAt := hf.contDiffAt
   isBigO := hf.isBigO.trans <| by
     refine .comp_tendsto (.rpow_rpow_nhdsGE_zero_of_le_of_imp hle fun hα ↦ ?_) ?_
-    · exact le_antisymm (le_trans (mod_cast hle) hα.le) β.2.1
+    · exact le_antisymm (le_trans (mod_cast hle) hα.le) β.property.1
     · exact tendsto_norm_sub_self_nhdsGE a
 
 theorem of_lt {k l : ℕ} {f : E → F} {a : E} {α β : I} (hf : ContDiffMoreiraHolderAt k α f a)
@@ -95,7 +95,7 @@ theorem of_le {k l : ℕ} {f : E → F} {a : E} {α : I} (hf : ContDiffMoreiraHo
 
 theorem of_contDiffOn_holderWith {f : E → F} {s : Set E} {k : ℕ} {α : I} {a : E} {C : ℝ≥0}
     (hf : ContDiffOn ℝ k f s) (hs : s ∈ 𝓝 a)
-    (hd : HolderOnWith C ⟨α, α.2.1⟩ (iteratedFDeriv ℝ k f) s) :
+    (hd : HolderOnWith C ⟨α, α.property.1⟩ (iteratedFDeriv ℝ k f) s) :
     ContDiffMoreiraHolderAt k α f a where
   contDiffAt := hf.contDiffAt hs
   isBigO := .of_bound C <| mem_of_superset hs fun x hx ↦ by
@@ -150,7 +150,7 @@ theorem comp' {g : F → G} {f : E → F} {a : E} {k : ℕ} {α : I}
       · intro i hi
         by_cases hfd : DifferentiableAt ℝ f a
         · refine ((hg.of_le hi).isBigO.comp_tendsto hf.continuousAt).trans ?_
-          exact .rpow α.2.1 (.of_forall fun _ ↦ norm_nonneg _) <| .norm_norm hfd.isBigO_sub
+          exact .rpow α.property.1 (.of_forall fun _ ↦ norm_nonneg _) <| .norm_norm hfd.isBigO_sub
         · obtain rfl : k = 0 := by
             contrapose! hfd
             exact hf.differentiableAt hfd
@@ -250,7 +250,7 @@ theorem OpenPartialHomeomorph.contDiffMoreiraHolderAt_symm [CompleteSpace E] {k 
   contDiffAt := contDiffAt_symm' f ha hf' hf.contDiffAt
   isBigO := by
     have hrpow : (‖· - a‖) =O[𝓝 a] (‖· - a‖ ^ (α : ℝ)) :=
-      (IsBigO.id_rpow_of_le_one α.2.2).comp_tendsto <| tendsto_norm_sub_self_nhdsGE _
+      (IsBigO.id_rpow_of_le_one α.property.2).comp_tendsto <| tendsto_norm_sub_self_nhdsGE _
     rcases eq_or_ne k 0 with rfl | hk₀
     · calc
         _ =O[𝓝 a] fun x ↦ f.symm x - f.symm a := by
@@ -288,7 +288,7 @@ theorem OpenPartialHomeomorph.contDiffMoreiraHolderAt_symm [CompleteSpace E] {k 
       have hsymm_isBigO : (f.symm · - f.symm a) =O[𝓝 a] (· - a) := by
         simpa using f.hasFDerivAt_symm ha hf'.hasFDerivAt |>.isBigO_sub
       have hsymm_rpow_isBigO : (‖f.symm · - f.symm a‖ ^ (α : ℝ)) =O[𝓝 a] (‖· - a‖ ^ (α : ℝ)) :=
-        hsymm_isBigO.norm_norm.rpow α.2.1 (by simp [EventuallyLE])
+        hsymm_isBigO.norm_norm.rpow α.property.1 (by simp [EventuallyLE])
       obtain rfl | hk₁ : k = 1 ∨ 1 < k := by grind
       · calc
           _ =O[𝓝 a] fun x ↦ fderiv ℝ f.symm x - fderiv ℝ f.symm a :=

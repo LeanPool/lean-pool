@@ -38,7 +38,7 @@ variable {L : Language.{0, 0}}
 /-- A symbol-generated sublanguage of a relational language is relational. -/
 instance symbSublang_isRelational [h : L.IsRelational] (F : Set (Σ n, L.Functions n))
     (R : Set (Σ n, L.Relations n)) : (symbSublang (L := L) F R).IsRelational :=
-  fun n => ⟨fun f => (h n).false f.1⟩
+  fun n => ⟨fun f => (h n).false f.val⟩
 
 /-- **Base expansion of a two-sorted sublanguage structure.** Function/relation symbols in the
 generating sets are interpreted by the sublanguage structure; the rest are filled in arbitrarily
@@ -69,16 +69,16 @@ theorem reduct_expandSymbStructureBase
   apply Structure.ext
   · funext m f xs
     change (expandSymbStructureBase F R).funMap ((symbSublangIncl F R).onFunction f) xs = _
-    change (if h : (⟨m, f.1⟩ : Σ n, L.Functions n) ∈ F then
-        Structure.funMap (L := symbSublang (L := L) F R) (⟨f.1, h⟩ : _) xs
+    change (if h : (⟨m, f.val⟩ : Σ n, L.Functions n) ∈ F then
+        Structure.funMap (L := symbSublang (L := L) F R) (⟨f.val, h⟩ : _) xs
       else Classical.arbitrary M) = Structure.funMap f xs
-    exact dite_eq_left f.2
+    exact dite_eq_left f.property
   · funext m r xs
     change (expandSymbStructureBase F R).RelMap ((symbSublangIncl F R).onRelation r) xs = _
-    change (if h : (⟨m, r.1⟩ : Σ n, L.Relations n) ∈ R then
-        Structure.RelMap (L := symbSublang (L := L) F R) (⟨r.1, h⟩ : _) xs
+    change (if h : (⟨m, r.val⟩ : Σ n, L.Relations n) ∈ R then
+        Structure.RelMap (L := symbSublang (L := L) F R) (⟨r.val, h⟩ : _) xs
       else False) = Structure.RelMap r xs
-    exact dite_eq_left r.2
+    exact dite_eq_left r.property
 
 /-- **Realization transport**: realizing `φ.restrictSymbols` in the sublanguage structure is
 realizing `φ` in the base expansion. -/
@@ -95,15 +95,15 @@ theorem realize_restrictSymbols_expandSymbStructureBase
   have : (symbSublangIncl F R).IsExpansionOn M := by
     constructor
     · intro m f xs
-      change (if h : (⟨m, f.1⟩ : Σ n, L.Functions n) ∈ F then
-          Structure.funMap (L := symbSublang (L := L) F R) (⟨f.1, h⟩ : _) xs
+      change (if h : (⟨m, f.val⟩ : Σ n, L.Functions n) ∈ F then
+          Structure.funMap (L := symbSublang (L := L) F R) (⟨f.val, h⟩ : _) xs
         else Classical.arbitrary M) = _
-      exact dite_eq_left f.2
+      exact dite_eq_left f.property
     · intro m r xs
-      change (if h : (⟨m, r.1⟩ : Σ n, L.Relations n) ∈ R then
-          Structure.RelMap (L := symbSublang (L := L) F R) (⟨r.1, h⟩ : _) xs
+      change (if h : (⟨m, r.val⟩ : Σ n, L.Relations n) ∈ R then
+          Structure.RelMap (L := symbSublang (L := L) F R) (⟨r.val, h⟩ : _) xs
         else False) = _
-      exact dite_eq_left r.2
+      exact dite_eq_left r.property
   have h := BoundedFormulaω.realize_mapLanguage (M := M) (symbSublangIncl F R)
     (φ.restrictSymbols hF hR) v xs
   rw [BoundedFormulaω.mapLanguage_restrictSymbols] at h

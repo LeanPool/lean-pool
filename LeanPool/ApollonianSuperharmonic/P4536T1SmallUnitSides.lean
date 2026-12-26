@@ -40,7 +40,7 @@ theorem P4536T1SmallUnitSides
     (small : ((p 2).1 = 0 ∨ (p 2).1 = 1) ∧
       ((p 3).1 = 0 ∨ (p 3).1 = 1))
     (J : ProtoTile) (hfamily : J ∈ RegularTileFamily base (TilingLattice C))
-    (hodo : TileOdometer C.1.1 J (D.functions F.slot false))
+    (hodo : TileOdometer C.val.val J (D.functions F.slot false))
     (hcent : TileCentroid J = TileCentroid (D.tiles F.slot false)) :
     (F.slot = a + 1 →
       TileString C orientation base Rminus J [Rminus, J] ∧
@@ -87,8 +87,8 @@ theorem P4536T1SmallUnitSides
   obtain ⟨s, hs, cvL, cvR, caL, caR⟩ := P4536T1EndpointDifferences F D
   rw [← hcent] at cvL cvR
   have unit_side (U V : ProtoTile) (g h : PartialOdometer) (r t : ℝ × ℝ)
-      (v b : GaussianInt) (hu : C.1.1.1 = 1)
-      (hU : TileOdometer C.1.1 U g) (hV : TileOdometer C.1.1 V h)
+      (v b : GaussianInt) (hu : C.val.val.1 = 1)
+      (hU : TileOdometer C.val.val U g) (hV : TileOdometer C.val.val V h)
       (hUf : U ∈ RegularTileFamily base (TilingLattice C))
       (hVf : V ∈ RegularTileFamily base (TilingLattice C))
       (hr : PartialOdometerSlope g = some r) (ht : PartialOdometerSlope h = some t)
@@ -135,10 +135,10 @@ theorem P4536T1SmallUnitSides
       · exact (congrArg Prod.snd hb).trans hm.2
   constructor
   · intro hslot
-    have hc : p 2 = C.1.1 := by rw [← hqB, ← hslot]; exact F.parent
-    have hu : C.1.1.1 = 1 := by
+    have hc : p 2 = C.val.val := by rw [← hqB, ← hslot]; exact F.parent
+    have hu : C.val.val.1 = 1 := by
       have he := congrArg Prod.fst hc
-      have hp := C.2
+      have hp := C.property
       rcases small.1 with h | h <;> omega
     have chart : UnitOccurrenceOrientation q 1 orientation := by
       have h := F.chart hu
@@ -156,10 +156,10 @@ theorem P4536T1SmallUnitSides
       F.minus_family hfamily F.slope_minus hs (steps.1 orientation chart) cvL caL
       (P4536T1TangentPairMatrix C p hp.1 3 2 (by decide) hc)
   · intro hslot
-    have hc : p 3 = C.1.1 := by rw [← hqD, ← hslot]; exact F.parent
-    have hu : C.1.1.1 = 1 := by
+    have hc : p 3 = C.val.val := by rw [← hqD, ← hslot]; exact F.parent
+    have hu : C.val.val.1 = 1 := by
       have he := congrArg Prod.fst hc
-      have hp := C.2
+      have hp := C.property
       rcases small.2 with h | h <;> omega
     have chart : UnitOccurrenceOrientation q 2 orientation := by
       have h := F.chart hu

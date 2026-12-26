@@ -67,14 +67,14 @@ theorem measurable_coordinateJammed {m : ℕ} (δ : ℝ) :
 the sorted
 coordinates of each stratum (Dauvergne–Virág Lemma 5.5). -/
 theorem measurable_configurationJammed {a b : ℝ} (δ : ℝ) :
-    Measurable (fun c : IntervalConfiguration a b => coordinateJammed c.2.1 δ) := by
+    Measurable (fun c : IntervalConfiguration a b => coordinateJammed c.2.val δ) := by
   -- Test measurability separately on every size stratum.
   unfold IntervalConfiguration
   intro s hs
   change MeasurableSet[⨅ m, MeasurableSpace.map (Sigma.mk m) _] _
   rw [MeasurableSpace.measurableSet_iInf]
   intro m
-  exact ((measurable_coordinateJammed δ).comp measurable_subtype_coe) hs
+  exact ((measurable_coordinateJammed δ).comp measurable_subtypeVal) hs
 
 /-- The indicator sum counts the corresponding subtype of embeddings
 (Dauvergne–Virág Lemma 5.5). -/
@@ -124,8 +124,8 @@ theorem coordinateJammed_eq_finset_card {m : ℕ} (x : Fin m → ℝ)
   let E := coordinateEquiv x hx
   let F : {y : ↥(Finset.univ.image x) // (y : ℝ) ∈ jammedPoints (Finset.univ.image x) δ} ≃
       ↥(jammedPoints (Finset.univ.image x) δ) :=
-    ⟨fun y => ⟨y.1, y.2⟩,
-      fun y => ⟨⟨y.1, (Finset.mem_filter.mp y.2).1⟩, y.2⟩,
+    ⟨fun y => ⟨y.val, y.property⟩,
+      fun y => ⟨⟨y.val, (Finset.mem_filter.mp y.property).1⟩, y.property⟩,
       by intro y; rfl, by intro y; rfl⟩
   apply Fintype.card_congr ((Equiv.subtypeEquiv E ?_).trans F)
   intro i
@@ -207,7 +207,7 @@ Dauvergne–Virág Proposition 5.4 has a measurable coordinate representation fo
 test. -/
 theorem measurable_coordinateFactorialSum {a c : ℝ} {n : ℕ}
     {f : (Fin 2 × Fin n → ℝ) → ℝ≥0∞} (hf : Measurable f) :
-    Measurable (fun s : IntervalConfiguration a c => coordinateFactorialSum s.2.1 f) := by
+    Measurable (fun s : IntervalConfiguration a c => coordinateFactorialSum s.2.val f) := by
   classical
   -- On each size stratum, sum the test over the finitely many coordinate selections.
   unfold IntervalConfiguration
@@ -220,7 +220,7 @@ theorem measurable_coordinateFactorialSum {a c : ℝ} {n : ℕ}
     apply Finset.measurable_sum
     intro e _
     exact hf.comp (Measurable.of_eval fun i => measurable_pi_apply (e i))
-  exact (hm.comp measurable_subtype_coe) ht
+  exact (hm.comp measurable_subtypeVal) ht
 
 /-- Lebesgue measure on ordered pairs in the interval, in the paired coordinates
 of Dauvergne–Virág Proposition 5.4. -/
@@ -241,7 +241,7 @@ def HasDeterminantalFactorialCorrelation {a c : ℝ}
       (pairedKernelMatrix (fun j => (p j).1) (fun j => (p j).2) K).det
     AEMeasurable D ν ∧ (0 ≤ᵐ[ν] D) ∧
       ∀ f : (Fin 2 × Fin n → ℝ) → ℝ≥0∞, Measurable f →
-        (∫⁻ s, coordinateFactorialSum s.2.1 f ∂μ) =
+        (∫⁻ s, coordinateFactorialSum s.2.val f ∂μ) =
           ∫⁻ p, f (fun i => if i.1 = 0 then (p i.2).1 else (p i.2).2) *
             ENNReal.ofReal (D p) ∂ν
 
@@ -262,8 +262,8 @@ theorem close_gap_factorial_moment {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
     (hb₁ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁ u v| ≤ b ^ 2)
     (hb₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₂ u v| ≤ b ^ 2)
     (hb₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁₂ u v| ≤ b ^ 3) :
-    Integrable (fun s => (((coordinateJammed s.2.1 δ / 3).choose n * n.factorial : ℕ) : ℝ)) μ ∧
-      (∫ s, (((coordinateJammed s.2.1 δ / 3).choose n * n.factorial : ℕ) : ℝ) ∂μ) ≤
+    Integrable (fun s => (((coordinateJammed s.2.val δ / 3).choose n * n.factorial : ℕ) : ℝ)) μ ∧
+      (∫ s, (((coordinateJammed s.2.val δ / 3).choose n * n.factorial : ℕ) : ℝ) ∂μ) ≤
         (2 * n * b^4 * δ^3 * (c - a)) ^ n := by
   classical
   let ρ : Measure (Fin n → ℝ × ℝ) :=
@@ -277,9 +277,9 @@ theorem close_gap_factorial_moment {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
     fun p i => if i.1 = 0 then (p i.2).1 else (p i.2).2
   let D : (Fin n → ℝ × ℝ) → ℝ := fun p =>
     (pairedKernelMatrix (fun j => (p j).1) (fun j => (p j).2) K).det
-  let orderedCount : IntervalConfiguration a c → ℕ := fun s => coordinateClosePairs s.2.1 δ n
+  let orderedCount : IntervalConfiguration a c → ℕ := fun s => coordinateClosePairs s.2.val δ n
   let F : IntervalConfiguration a c → ℕ :=
-    fun s => (coordinateJammed s.2.1 δ / 3).choose n * n.factorial
+    fun s => (coordinateJammed s.2.val δ / 3).choose n * n.factorial
   -- Use the literal region indicator in the factorial correlation identity.
   have hflatRegion : MeasurableSet flatRegion := measurableSet_coordinateClosePairRegion n a c δ
   have hq : Measurable q := by
@@ -296,7 +296,7 @@ theorem close_gap_factorial_moment {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
   have hS : MeasurableSet S := hpre ▸ hq hflatRegion
   have hSI : S ⊆ I := fun _ hp j => ⟨(hp j).1, (hp j).2.1⟩
   have htest : (fun s : IntervalConfiguration a c =>
-      coordinateFactorialSum s.2.1 (flatRegion.indicator fun _ => (1 : ℝ≥0∞))) =
+      coordinateFactorialSum s.2.val (flatRegion.indicator fun _ => (1 : ℝ≥0∞))) =
       fun s => (orderedCount s : ℝ≥0∞) := by
     funext s
     rw [show flatRegion.indicator (fun _ => (1 : ℝ≥0∞)) = (fun z => if z ∈ flatRegion then 1 else 0)
@@ -304,7 +304,7 @@ theorem close_gap_factorial_moment {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
       funext z
       by_cases hz : z ∈ flatRegion <;> simp [hz]]
     simpa only [flatRegion, Set.mem_ofPred_eq, orderedCount] using
-      (coordinateFactorialSum_closePairs (n := n) (δ := δ) s.2.1 s.2.2.2)
+      (coordinateFactorialSum_closePairs (n := n) (δ := δ) s.2.val s.2.property.2)
   have hright : (fun p => flatRegion.indicator (fun _ => (1 : ℝ≥0∞)) (q p) *
       ENNReal.ofReal (D p)) = S.indicator (fun p => ENNReal.ofReal (D p)) := by
     funext p
@@ -315,7 +315,7 @@ theorem close_gap_factorial_moment {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
       ∫⁻ p in S, ENNReal.ofReal (D p) ∂ρ := by
     have h := (hcorr n).2.2 (flatRegion.indicator fun _ => (1 : ℝ≥0∞))
       (measurable_const.indicator hflatRegion)
-    change (∫⁻ s, coordinateFactorialSum s.2.1
+    change (∫⁻ s, coordinateFactorialSum s.2.val
       (flatRegion.indicator fun _ => (1 : ℝ≥0∞)) ∂μ) =
       ∫⁻ p, flatRegion.indicator (fun _ => (1 : ℝ≥0∞)) (q p) *
         ENNReal.ofReal (D p) ∂ρ.restrict I at h
@@ -356,7 +356,7 @@ theorem close_gap_factorial_moment {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
     exact (lintegral_mono fun p => ENNReal.ofReal_le_ofReal (le_abs_self _)).trans habs
   -- Integrate the finite matching lower bound.
   have hFN (s : IntervalConfiguration a c) : F s * 2 ^ n ≤ orderedCount s :=
-    coordinateClosePairs_card_ge _ s.2.2.1.injective δ n
+    coordinateClosePairs_card_ge _ s.2.property.1.injective δ n
   have hscale : (2 : ℝ≥0∞) ^ n * (∫⁻ s, (F s : ℝ≥0∞) ∂μ) ≤
       (2 : ℝ≥0∞) ^ n * ENNReal.ofReal B := by
     have hpow : ENNReal.ofReal ((2 : ℝ) ^ n) = (2 : ℝ≥0∞) ^ n := by

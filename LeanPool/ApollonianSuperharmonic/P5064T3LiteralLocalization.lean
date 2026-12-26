@@ -55,8 +55,8 @@ theorem P5064T3LiteralLocalization (P : FordFareyParameter) (hq : 1 < P.q)
     change 0 ∈ ((Finset.range n).product (Finset.range n)).image
       (fun a => (⟨(a.1 : Int), (a.2 : Int)⟩ : GaussianInt))
     exact Finset.mem_image.mpr ⟨(0, 0), by simp [hn], rfl⟩
-  have n1 := Finset.nonempty_iff_ne_empty.mp (ne P.q₁ q1pos)
-  have n2 := Finset.nonempty_iff_ne_empty.mp (ne P.q₂ P.q₂_pos)
+  have n1 := Finset.ne_empty_iff_nonempty.symm.mp (ne P.q₁ q1pos)
+  have n2 := Finset.ne_empty_iff_nonempty.symm.mp (ne P.q₂ P.q₂_pos)
   have cells (i : Fin 3) (b : Bool) :
       (W i b).cells = (P5064T3Rectangles P.q₁ P.q₂ i b).cells := by
     fin_cases i <;> cases b <;>

@@ -49,7 +49,7 @@ private theorem runFrom_congr_local {b l : ℕ} (M : Transducer b l)
             change (runFrom M x z t).bind (M.next x) = some c at hc
             rw [hd] at hc
             exact hc
-          cases hs : M.step d.state (fun i => x i.1 (d.pos i.1)) with
+          cases hs : M.step d.state (fun i => x i.val (d.pos i.val)) with
           | none =>
               simp [Transducer.next, hs] at hn
           | some r =>
@@ -72,11 +72,11 @@ private theorem runFrom_congr_local {b l : ℕ} (M : Transducer b l)
               have hd' : runFrom M x' z t = some d :=
                 ih d hd (fun j i hi => hagree j i (hi.trans_le (hmono j)))
               have hletters :
-                  (fun i : ↥(M.mask d.state) => x' i.1 (d.pos i.1)) =
-                    fun i => x i.1 (d.pos i.1) := by
+                  (fun i : ↥(M.mask d.state) => x' i.val (d.pos i.val)) =
+                    fun i => x i.val (d.pos i.val) := by
                 funext i
                 symm
-                apply hagree i.1 (d.pos i.1)
+                apply hagree i.val (d.pos i.val)
                 rw [hpos, ite_eq_left i.property]
                 omega
               have hn' : M.next x' d = M.next x d := by
@@ -94,7 +94,7 @@ private theorem next_pos {b l : ℕ} (M : Transducer b l)
     (x : Fin l → ℕ → Fin b) (c d : Config M)
     (h : M.next x c = some d) (j : Fin l) :
     d.pos j = if j ∈ M.mask c.state then c.pos j + 1 else c.pos j := by
-  cases hs : M.step c.state (fun i => x i.1 (c.pos i.1)) with
+  cases hs : M.step c.state (fun i => x i.val (c.pos i.val)) with
   | none =>
       simp [Transducer.next, hs] at h
   | some r =>
@@ -169,15 +169,15 @@ private theorem runFrom_oracle_pos_of_primary_frozen {b : ℕ}
             have hp := next_pos M x e d hn (0 : Fin 2)
             rw [ite_eq_left hm] at hp
             omega
-          cases hs : M.step e.state (fun i => x i.1 (e.pos i.1)) with
+          cases hs : M.step e.state (fun i => x i.val (e.pos i.val)) with
           | none =>
               simp [Transducer.next, hs] at hn
           | some r =>
               have hstep :
-                  (M.step e.state (fun i => x i.1 (e.pos i.1))).isSome := by
+                  (M.step e.state (fun i => x i.val (e.pos i.val))).isSome := by
                 simp [hs]
               obtain ⟨j, hj⟩ :=
-                M.mask_nonempty e.state (fun i => x i.1 (e.pos i.1)) hstep
+                M.mask_nonempty e.state (fun i => x i.val (e.pos i.val)) hstep
               have hj0 : j ≠ (0 : Fin 2) := by
                 intro hz
                 apply hnot
@@ -240,18 +240,18 @@ private theorem next_shift_control {b : ℕ} (M : Transducer b 2)
       e.pos 0 = P + f.pos 0 ∧
       e.pos 1 = O + f.pos 1 := by
   have hletters :
-      (fun i : ↥(M.mask d.state) => input2 x y i.1 (c.pos i.1)) =
+      (fun i : ↥(M.mask d.state) => input2 x y i.val (c.pos i.val)) =
         fun i => input2 (fun i => x (P + i)) (fun i => y (O + i))
-          i.1 (d.pos i.1) := by
+          i.val (d.pos i.val) := by
     funext i
-    by_cases hzero : i.1 = 0
+    by_cases hzero : i.val = 0
     · rw [hzero]
       change x (c.pos 0) = x (P + d.pos 0)
       exact congrArg x hpos0
-    · have hone : i.1 = 1 := by
+    · have hone : i.val = 1 := by
         apply Fin.ext
-        have hlt := i.1.isLt
-        have hne : i.1.val ≠ 0 := by
+        have hlt := i.val.isLt
+        have hne : i.val.val ≠ 0 := by
           intro hz
           apply hzero
           exact Fin.ext hz
@@ -260,20 +260,20 @@ private theorem next_shift_control {b : ℕ} (M : Transducer b 2)
       change y (c.pos 1) = y (O + d.pos 1)
       exact congrArg y hpos1
   have hstepEq :
-      M.step c.state (fun i => input2 x y i.1 (c.pos i.1)) =
+      M.step c.state (fun i => input2 x y i.val (c.pos i.val)) =
         M.step d.state
           (fun i => input2 (fun i => x (P + i)) (fun i => y (O + i))
-            i.1 (d.pos i.1)) := by
+            i.val (d.pos i.val)) := by
     rw [hstate]
     exact congrArg (M.step d.state) hletters
-  cases hstep : M.step c.state (fun i => input2 x y i.1 (c.pos i.1)) with
+  cases hstep : M.step c.state (fun i => input2 x y i.val (c.pos i.val)) with
   | none =>
       simp [Transducer.next, hstep] at he
   | some r =>
       have hstep' :
           M.step d.state
             (fun i => input2 (fun i => x (P + i)) (fun i => y (O + i))
-              i.1 (d.pos i.1)) = some r := by
+              i.val (d.pos i.val)) = some r := by
         rw [← hstepEq]
         exact hstep
       have heq :
@@ -616,16 +616,16 @@ theorem maximality_excludes_oracle_only_block {b : ℕ}
         C.next (input2 xshift yshift) w₀ := by
     have hletters :
         (fun i : ↥(C.mask w₀.state) =>
-          input2 xshift (forwardWordStream a₀ v') i.1 (w₀.pos i.1)) =
-        fun i => input2 xshift yshift i.1 (w₀.pos i.1) := by
+          input2 xshift (forwardWordStream a₀ v') i.val (w₀.pos i.val)) =
+        fun i => input2 xshift yshift i.val (w₀.pos i.val) := by
       funext i
-      by_cases hzero : i.1 = 0
+      by_cases hzero : i.val = 0
       · rw [hzero]
         simp [input2]
-      · have hone : i.1 = 1 := by
+      · have hone : i.val = 1 := by
           apply Fin.ext
-          have hlt := i.1.isLt
-          have hne : i.1.val ≠ 0 := by
+          have hlt := i.val.isLt
+          have hne : i.val.val ≠ 0 := by
             intro hz
             apply hzero
             exact Fin.ext hz
@@ -675,12 +675,12 @@ private theorem card_le_filter_of_injective {α : Type*}
   classical
   let T := (Finset.range n).filter P
   let g : {a // a ∈ s} → {k // k ∈ T} := fun a =>
-    ⟨f a.1, Finset.mem_filter.mpr
-      ⟨Finset.mem_range.mpr (hbound a.1 a.2), hpred a.1 a.2⟩⟩
+    ⟨f a.val, Finset.mem_filter.mpr
+      ⟨Finset.mem_range.mpr (hbound a.val a.property), hpred a.val a.property⟩⟩
   have hg : Function.Injective g := by
     intro a b hab
     apply Subtype.ext
-    exact hinj a.1 a.2 b.1 b.2 (congrArg Subtype.val hab)
+    exact hinj a.val a.property b.val b.property (congrArg Subtype.val hab)
   have hc := Fintype.card_le_of_injective g hg
   simpa [T] using hc
 

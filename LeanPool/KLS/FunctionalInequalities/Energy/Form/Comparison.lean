@@ -43,18 +43,18 @@ theorem PointwiseLE.antisymm {left right : Functional X}
 /-- A point with finite upper energy also has finite lower energy. -/
 def domainMap {lower upper : Functional X} (h : lower.PointwiseLE upper) :
     upper.domain → lower.domain :=
-  fun x ↦ ⟨x.1, ne_top_of_le_ne_top x.2 (h x.1)⟩
+  fun x ↦ ⟨x.val, ne_top_of_le_ne_top x.property (h x.val)⟩
 
 /-- The domain map does not change the ambient point. -/
 @[simp]
 theorem coe_domainMap {lower upper : Functional X} (h : lower.PointwiseLE upper)
-    (x : upper.domain) : (domainMap h x : X) = x.1 :=
+    (x : upper.domain) : (domainMap h x : X) = x.val :=
   rfl
 
 /-- Pointwise comparison descends to the certified finite values. -/
 theorem finiteValue_domainMap_le {lower upper : Functional X}
     (h : lower.PointwiseLE upper) (x : upper.domain) :
     lower.finiteValue (domainMap h x) ≤ upper.finiteValue x := by
-  exact ENNReal.coe_le_coe.mp (by simpa using h x.1)
+  exact ENNReal.coe_le_coe.mp (by simpa using h x.val)
 
 end FunctionalInequalities.Energy.Functional

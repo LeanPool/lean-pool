@@ -34,7 +34,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_add_ae_linear_data (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     {E : Type*} [AddCommGroup E] [Module ℝ E]
     (lf : E →ₗ[ℝ] (∀ i, PlaneHk Set.univ (K i) (h i)))
     (lF : E → ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -80,7 +80,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
   {K : ι → ℕ} {D : ℕ}
   {G G' : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ}
   {A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i)}
 
 omit [Fintype ι] [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [∀ (i :
@@ -153,7 +153,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_smul (K : ι → ℕ) (D : ℕ) (c ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
@@ -391,15 +391,16 @@ theorem naturalSlowRemainderTimeCoefficient_measurable (K : ℕ)
     Measurable (fun t => naturalSlowRemainderTimeCoefficient K f a b hφ r τ e E yc t z) := by
   let Y := fun t : Set.Icc a b => streamFlow φ hφ r (yc + e • z) (τ t)
   let Yc := fun t : Set.Icc a b => streamFlow φ hφ r yc (τ t)
-  have htime : Measurable (fun t : Set.Icc a b => τ t) := hτ.comp measurable_subtype_coe
+  have htime : Measurable (fun t : Set.Icc a b => τ t) := hτ.comp measurable_subtypeVal
   have hY : Measurable Y := (streamFlow_joint_smooth hφ).continuous.measurable.comp
     (measurable_const.prodMk (measurable_const.prodMk htime))
   have hYc : Measurable Yc := (streamFlow_joint_smooth hφ).continuous.measurable.comp
     (measurable_const.prodMk (measurable_const.prodMk htime))
   have hfm (X z : Vec 2) : Measurable (fun t : Set.Icc a b => f t X z) :=
-    (hm X z).comp measurable_subtype_coe
+    (hm X z).comp measurable_subtypeVal
   have hfs (t : Set.Icc a b) : ContDiff ℝ (K : ℕ) (Function.uncurry (f t)) := hf t t.property
-  have hfj : Measurable (fun p : Set.Icc a b × (Vec 2 × Vec 2) => f p.1 p.2.1 p.2.2) :=
+  have hfj : Measurable (fun p : Set.Icc a b × (Vec 2 × Vec 2)
+    => f p.1 p.2.1 p.2.2) :=
     (measurable_uncurry_of_continuous_of_measurable (fun t => (hfs t).continuous)
       (fun w => hfm w.1 w.2)).comp measurable_swap
   have hraw : Measurable (fun t : Set.Icc a b => f t (E⁻¹ • Y t) (e⁻¹ • Y t)) :=
@@ -511,7 +512,7 @@ theorem planeRawCouplingFlux_family_constituents
     planeRawCouplingFlux K D t (edgeCoefficient F ν e E actual K) U v x =
       ∑ u, ∑ γ : F.Γ v u, ∑ d : admissibleOrders K D v u,
         constituentPhysical F ν e E actual v u γ d t x
-          (WithLp.toLp 2 (planeNativeJetExtension (U u) x (d.1 - 1))) := by
+          (WithLp.toLp 2 (planeNativeJetExtension (U u) x (d.val - 1))) := by
   classical
   unfold planeRawCouplingFlux edgeCoefficient physicalCoefficient
   apply Finset.sum_congr rfl
@@ -525,7 +526,7 @@ theorem planeRawCouplingFlux_family_constituents
   congr 1
   congr 1
   funext I
-  have hr : d.1 - 1 ≤ K u + 1 := by
+  have hr : d.val - 1 ≤ K u + 1 := by
     have hh := admissibleOrders_reserve K D v u d
     omega
   simp only [planeNativeJetExtension, dite_eq_left hr]
@@ -1020,7 +1021,7 @@ variable {ι : Type*} {h : ι → Type*}
   {K : ι → ℕ} {D : ℕ}
   {G G' : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ}
   {A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i)}
 
 omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [∀ (i : ι),

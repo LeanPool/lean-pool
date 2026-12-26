@@ -156,17 +156,17 @@ private theorem exists_finite_dual_frame :
       E x ≃ₗ[ℂ] (Fin (r i.val) → ℂ) :=
     { toFun := fun v ↦ ((e i.val) ⟨x, v⟩).2
       invFun := fun w ↦ cast (congrArg E ((e i.val).proj_symm_apply' hx))
-        ((e i.val).toOpenPartialHomeomorph.symm (x, w)).2
+        ((e i.val).toOpenPartialHomeomorph.symm (x, w)).snd
       left_inv := by
         intro v
         rw [cast_eq_iff_heq]
-        exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.2)
+        exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.snd)
           ((e i.val).symm_apply_mk_proj (x := ⟨x, v⟩) ((e i.val).mem_source.mpr hx))
       right_inv := by
         intro w
         have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
           ((e i.val).proj_symm_apply' (x := w) hx)
-          ((e i.val).toOpenPartialHomeomorph.symm (x, w)).2
+          ((e i.val).toOpenPartialHomeomorph.symm (x, w)).snd
         exact (congrArg (fun z : TotalSpace Unit E ↦ ((e i.val) z).2) hpoint).trans
           (congrArg Prod.snd ((e i.val).apply_symm_apply' hx))
       map_add' := (hlinear i.val x hx).map_add
@@ -224,7 +224,7 @@ private theorem exists_finite_dual_frame :
         ((e a.1.val).open_baseSet.mem_nhds hz)] with y hy
       change y.proj ∈ (e a.1.val).baseSet at hy
       simp only [l, dite_eq_left hy, LinearMap.smul_apply, LinearMap.comp_apply,
-        LinearEquiv.coe_coe, LinearMap.proj_apply, smul_eq_mul]
+        LinearEquiv.coe_toLinearMap, LinearMap.proj_apply, smul_eq_mul]
       rfl
     · have hzs : z.proj ∉ tsupport (ρ a.1) := fun h ↦ hz (hρ a.1 h)
       apply (continuousAt_const (y := (0 : ℂ))).congr_of_eventuallyEq
@@ -250,7 +250,7 @@ private theorem exists_finite_dual_frame :
             apply Finset.sum_congr rfl
             intro j _
             simp only [l, s, sval, dite_eq_left hx, LinearMap.smul_apply,
-              LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.proj_apply,
+              LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.proj_apply,
               map_smul, smul_smul, smul_eq_mul]
             congr 1
             ring
@@ -475,7 +475,7 @@ theorem isFiniteRank_fiber : ComplexBundle.IsFiniteRank (fun x ↦ p.fiber x) :=
     obtain ⟨u, hu⟩ := hunit x.val x.property
     have hinverse := NormedRing.inverse_continuousAt u
     rw [hu] at hinverse
-    exact hinverse.comp_of_eq ((hT.comp continuous_subtype_val).continuousAt) rfl
+    exact hinverse.comp_of_eq ((hT.comp continuous_subtypeVal).continuousAt) rfl
   -- Use the fixed image as an intermediate model, keeping every actual fiber as a subtype.
   let back (x : X) : (Fin p.size → ℂ) →ₗ[ℂ] p.fiber x₀ :=
     (A x₀).mulVecLin.rangeRestrict.comp (L x).mulVecLin
@@ -534,18 +534,18 @@ theorem isFiniteRank_fiber : ComplexBundle.IsFiniteRank (fun x ↦ p.fiber x) :=
         rw [continuousOn_iff_continuous_domRestrict]
         let base : (π Unit (fun x ↦ p.fiber x) ⁻¹' U) → U :=
           fun z ↦ ⟨z.val.proj, z.property⟩
-        have hbaseU : Continuous base := (hbase.comp continuous_subtype_val).subtype_mk _
-        apply (hbase.comp continuous_subtype_val).prodMk
+        have hbaseU : Continuous base := (hbase.comp continuous_subtypeVal).subtype_mk _
+        apply (hbase.comp continuous_subtypeVal).prodMk
         apply Continuous.subtype_mk
         exact continuous_const.matrix_mulVec
-          ((hL.comp hbaseU).matrix_mulVec (hvec.comp continuous_subtype_val))
+          ((hL.comp hbaseU).matrix_mulVec (hvec.comp continuous_subtypeVal))
       continuousOn_invFun := by
         apply Continuous.continuousOn
         apply continuous_induced_rng.mpr
         exact continuous_fst.prodMk
           ((hA.comp continuous_fst).matrix_mulVec
             ((hT.comp continuous_fst).matrix_mulVec
-              (continuous_subtype_val.comp continuous_snd))) }
+              (continuous_subtypeVal.comp continuous_snd))) }
   -- Finite coordinates only re-express the fixed image model, with no global rank choice.
   let c : p.fiber x₀ ≃L[ℂ] (Fin (Module.finrank ℂ (p.fiber x₀)) → ℂ) :=
     (Module.finBasis ℂ (p.fiber x₀)).equivFun.toContinuousLinearEquiv

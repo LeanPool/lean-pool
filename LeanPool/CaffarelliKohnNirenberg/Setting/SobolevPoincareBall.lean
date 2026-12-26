@@ -247,7 +247,7 @@ private theorem seeleyCutoffExtension_value_energy_ball_two_le
     have habs : |η x * e x| ≤ |e x| := by
       rw [abs_mul, abs_of_nonneg (hη0 x)]
       exact mul_le_of_le_one_left (abs_nonneg (e x)) (hη1 x)
-    exact pow_le_pow_left' (ENNReal.ofReal_le_ofReal habs) 2
+    exact pow_le_pow_left (ENNReal.ofReal_le_ofReal habs) 2
   have hraw :
       ∫⁻ x in euclideanBall (0 : Vec 3) 2,
           ENNReal.ofReal |e x| ^ 2 ∂volume ≤

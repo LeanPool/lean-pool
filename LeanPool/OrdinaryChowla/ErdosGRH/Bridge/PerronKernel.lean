@@ -155,7 +155,7 @@ theorem perron_kernel_scaled {y v σ : ℝ} (hy : 0 < y) (hv : 0 < v) (hσ : 0 <
     have hv' : (v : ℂ) = ((v / y : ℝ) : ℂ) * (y : ℂ) := by
       push_cast
       field_simp
-    rw [hv', Complex.mul_cpow_ofReal_nonneg (div_nonneg hv.le hy.le) hy.le]
+    rw [hv', Complex.ofReal_mul_cpow (div_nonneg hv.le hy.le) hy.le]
     have hAC : (y : ℂ) ^ ((σ : ℂ) + t * I + 1) * (y : ℂ) ^ (-((σ : ℂ) + t * I)) = y := by
       rw [← Complex.cpow_add _ _ hy0]
       have : (σ : ℂ) + t * I + 1 + -((σ : ℂ) + t * I) = 1 := by ring

@@ -6092,7 +6092,7 @@ theorem exp_bound_by_pow3 {r : ℚ} (_hr : 0 ≤ r) {ξ : ℝ} (hξ : |ξ| ≤ r
   calc Real.exp ξ ≤ Real.exp |ξ| := Real.exp_le_exp.mpr (le_abs_self ξ)
     _ ≤ Real.exp r := Real.exp_le_exp.mpr hξ
     _ ≤ Real.exp (Nat.ceil r) := Real.exp_le_exp.mpr hceil
-    _ = Real.exp 1 ^ (Nat.ceil r) := by rw [← Real.exp_nat_mul]; ring_nf
+    _ = Real.exp 1 ^ (Nat.ceil r) := by rw [← Real.exp_natCast_mul]; ring_nf
     _ ≤ 3 ^ (Nat.ceil r) := by
         rcases Nat.eq_zero_or_pos (Nat.ceil r) with hr0 | hrpos
         · simp [hr0]
@@ -6608,7 +6608,7 @@ theorem mem_expPointComputable (q : ℚ) (n : ℕ) :
       Real.exp q = Real.exp ((m:ℝ) * (q' : ℝ)) := by simp [hq]
       _ = (Real.exp (q' : ℝ)) ^ m := by
             -- exp (m * q') = (exp q')^m
-            simpa [mul_comm] using (Real.exp_nat_mul (q' : ℝ) m)
+            simpa [mul_comm] using (Real.exp_natCast_mul (q' : ℝ) m)
   -- rewrite and apply membership
   simpa [hexp]
 

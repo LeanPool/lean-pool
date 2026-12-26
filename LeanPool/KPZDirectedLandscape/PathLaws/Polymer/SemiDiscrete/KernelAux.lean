@@ -69,17 +69,17 @@ namespace PathLaws.Polymer.SemiDiscrete
 /-- H `OCYpart`, equal levels: the kernel is the exponential of one path increment. -/
 theorem zSd_same_level_provider (B : Environment) (β : InverseTemperature) (m : ℤ)
     (xy : OrderedEndpoints) :
-    (zSd B β ⟨(m, m), le_rfl⟩ xy).1 =
-      Real.exp (β.1 * (B m xy.1.2 - B m xy.1.1)) := by
+    (zSd B β ⟨(m, m), le_rfl⟩ xy).val =
+      Real.exp (β.val * (B m xy.val.2 - B m xy.val.1)) := by
   -- In dimension zero the simplex is the singleton empty tuple, of mass one.
-  have hs : simplex 0 xy.1.1 xy.1.2 = Set.univ := by
+  have hs : simplex 0 xy.val.1 xy.val.2 = Set.univ := by
     ext w
     simp only [simplex, Set.mem_inter_iff, Set.mem_Icc, Set.mem_ofPred_eq,
       Set.mem_univ, iff_true]
     exact ⟨⟨fun i => Fin.elim0 i, fun i => Fin.elim0 i⟩,
       fun i => Fin.elim0 i⟩
-  change (∫ w in simplex (m - m).toNat xy.1.1 xy.1.2,
-    simplexWeight B β m (m - m).toNat xy.1.1 xy.1.2 w) = _
+  change (∫ w in simplex (m - m).toNat xy.val.1 xy.val.2,
+    simplexWeight B β m (m - m).toNat xy.val.1 xy.val.2 w) = _
   have hd : (m - m).toNat = 0 := by omega
   rw [hd, hs]
   simp [simplexWeight, Fin.snoc, MeasureTheory.measureReal_def, volume_pi, Measure.pi_empty_univ]
@@ -87,7 +87,7 @@ theorem zSd_same_level_provider (B : Environment) (β : InverseTemperature) (m :
 /-- H `OCYpart`, several levels and zero horizontal length: the simplex has zero volume. -/
 theorem zSd_same_endpoint_provider (B : Environment) (β : InverseTemperature)
     (m n : ℤ) (hmn : m < n) (x : ℝ) :
-    (zSd B β ⟨(m, n), hmn.le⟩ ⟨(x, x), le_rfl⟩).1 = 0 := by
+    (zSd B β ⟨(m, n), hmn.le⟩ ⟨(x, x), le_rfl⟩).val = 0 := by
   -- A positive-dimensional simplex with equal endpoints is a null singleton.
   have hd : 0 < (n - m).toNat := by omega
   have : Nonempty (Fin (n - m).toNat) := ⟨⟨0, hd⟩⟩
@@ -100,7 +100,7 @@ theorem zSd_same_endpoint_provider (B : Environment) (β : InverseTemperature)
 
 /-- H `OCYpart`: every valid finite-layer partition function is nonnegative. -/
 theorem zSd_nonneg_provider (B : Environment) (β : InverseTemperature) (mn : LevelInterval)
-    (xy : OrderedEndpoints) : 0 ≤ (zSd B β mn xy).1 := by
+    (xy : OrderedEndpoints) : 0 ≤ (zSd B β mn xy).val := by
   -- Integrate the pointwise positive exponential weight.
   exact integral_nonneg (fun _ => (Real.exp_pos _).le)
 
@@ -141,38 +141,38 @@ theorem volume_simplex_pos (d : ℕ) (x y : ℝ) (hxy : x < y) :
 /-- H `OCYpart`: strict positivity holds exactly for equal levels or positive horizontal length. -/
 theorem zSd_pos_iff_provider (B : Environment) (β : InverseTemperature) (mn : LevelInterval)
     (xy : OrderedEndpoints) :
-    0 < (zSd B β mn xy).1 ↔ mn.1.1 = mn.1.2 ∨ xy.1.1 < xy.1.2 := by
+    0 < (zSd B β mn xy).val ↔ mn.val.1 = mn.val.2 ∨ xy.val.1 < xy.val.2 := by
   constructor
   · intro hp
     by_contra h
-    have hmn : mn.1.1 < mn.1.2 := lt_of_le_of_ne mn.2 (fun he => h (Or.inl he))
-    have he : xy.1.1 = xy.1.2 := le_antisymm xy.2 (not_lt.mp (fun he => h (Or.inr he)))
-    have hz := zSd_same_endpoint_provider B β mn.1.1 mn.1.2 hmn xy.1.1
-    have hexy : xy = ⟨(xy.1.1, xy.1.1), le_rfl⟩ := by
+    have hmn : mn.val.1 < mn.val.2 := lt_of_le_of_ne mn.property (fun he => h (Or.inl he))
+    have he : xy.val.1 = xy.val.2 := le_antisymm xy.property (not_lt.mp (fun he => h (Or.inr he)))
+    have hz := zSd_same_endpoint_provider B β mn.val.1 mn.val.2 hmn xy.val.1
+    have hexy : xy = ⟨(xy.val.1, xy.val.1), le_rfl⟩ := by
       apply Subtype.ext
       exact Prod.ext rfl he.symm
     rw [hexy] at hp
     exact (ne_of_gt hp) hz
   · rintro (hmn | hxy)
-    · have hemn : mn = ⟨(mn.1.1, mn.1.1), le_rfl⟩ := by
+    · have hemn : mn = ⟨(mn.val.1, mn.val.1), le_rfl⟩ := by
         apply Subtype.ext
         exact Prod.ext rfl hmn.symm
       rw [hemn, zSd_same_level_provider]
       exact Real.exp_pos _
-    · have hv := volume_simplex_pos (mn.1.2 - mn.1.1).toNat xy.1.1 xy.1.2 hxy
-      have : NeZero (volume.restrict (simplex (mn.1.2 - mn.1.1).toNat xy.1.1 xy.1.2)) :=
+    · have hv := volume_simplex_pos (mn.val.2 - mn.val.1).toNat xy.val.1 xy.val.2 hxy
+      have : NeZero (volume.restrict (simplex (mn.val.2 - mn.val.1).toNat xy.val.1 xy.val.2)) :=
         ⟨fun he => hv.ne' (by simpa [he] using
           (Measure.restrict_apply_univ (μ := volume)
-            (s := simplex (mn.1.2 - mn.1.1).toNat xy.1.1 xy.1.2)).symm)⟩
+            (s := simplex (mn.val.2 - mn.val.1).toNat xy.val.1 xy.val.2)).symm)⟩
       exact integral_exp_pos (integrableOn_simplexWeight B β _ _ _ _)
 
 /-- Joint continuity of the exponential integrand of H `OCYpart`. -/
 theorem continuous_simplexWeight_joint (m : ℤ) (d : ℕ) :
     Continuous (fun q : (Environment × InverseTemperature × OrderedEndpoints) × (Fin d → ℝ) =>
-      simplexWeight q.1.1 q.1.2.1 m d q.1.2.2.1.1 q.1.2.2.1.2 q.2) := by
+      simplexWeight q.1.1 q.1.2.1 m d q.1.2.2.val.1 q.1.2.2.val.2 q.2) := by
   exact (continuous_simplexWeight_joint_real m d).comp
     (show Continuous (fun q : (Environment × InverseTemperature × OrderedEndpoints) ×
-      (Fin d → ℝ) => ((q.1.1, (q.1.2.1, q.1.2.2.1)), q.2)) from by fun_prop)
+      (Fin d → ℝ) => ((q.1.1, (q.1.2.1, q.1.2.2.val)), q.2)) from by fun_prop)
 
 /-- Fixed-simplex change of variables for H `OCYpart`. -/
 theorem integral_simplex_affine (d : ℕ) (x y : ℝ) (hxy : x < y)
@@ -298,36 +298,36 @@ theorem integral_simplex_affine_of_le (d : ℕ) (x y : ℝ) (hxy : x ≤ y)
 /-- H `OCYpart`: joint continuity in the continuous environment, temperature and endpoints. -/
 theorem continuous_zSd_joint (mn : LevelInterval) :
     Continuous (fun q : Environment × InverseTemperature × OrderedEndpoints =>
-      (zSd q.1 q.2.1 mn q.2.2).1) := by
+      (zSd q.1 q.2.1 mn q.2.2).val) := by
   -- Rescale the ordered integration region to the fixed unit simplex.
-  let d := (mn.1.2 - mn.1.1).toNat
+  let d := (mn.val.2 - mn.val.1).toNat
   have hc : Continuous (fun p : (Environment × InverseTemperature × OrderedEndpoints) ×
-      (Fin d → ℝ) => simplexWeight p.1.1 p.1.2.1 mn.1.1 d p.1.2.2.1.1 p.1.2.2.1.2
-        (fun i => p.1.2.2.1.1 + (p.1.2.2.1.2 - p.1.2.2.1.1) * p.2 i)) := by
+      (Fin d → ℝ) => simplexWeight p.1.1 p.1.2.1 mn.val.1 d p.1.2.2.val.1 p.1.2.2.val.2
+        (fun i => p.1.2.2.val.1 + (p.1.2.2.val.2 - p.1.2.2.val.1) * p.2 i)) := by
     have ht : Continuous (fun p : (Environment × InverseTemperature × OrderedEndpoints) ×
         (Fin d → ℝ) => (p.1, fun i =>
-          p.1.2.2.1.1 + (p.1.2.2.1.2 - p.1.2.2.1.1) * p.2 i)) := by fun_prop
-    exact (continuous_simplexWeight_joint mn.1.1 d).comp ht
+          p.1.2.2.val.1 + (p.1.2.2.val.2 - p.1.2.2.val.1) * p.2 i)) := by fun_prop
+    exact (continuous_simplexWeight_joint mn.val.1 d).comp ht
   have hi := continuous_integral_compact d _ hc (simplex d 0 1) (isCompact_simplex d 0 1)
   have hp : Continuous (fun q : Environment × InverseTemperature × OrderedEndpoints =>
-      (q.2.2.1.2 - q.2.2.1.1) ^ d) := by fun_prop
+      (q.2.2.val.2 - q.2.2.val.1) ^ d) := by fun_prop
   convert hp.mul hi.2 using 1
   funext q
-  exact (integral_simplex_affine_of_le d q.2.2.1.1 q.2.2.1.2 q.2.2.2
-    (simplexWeight q.1 q.2.1 mn.1.1 d q.2.2.1.1 q.2.2.1.2)
+  exact (integral_simplex_affine_of_le d q.2.2.val.1 q.2.2.val.2 q.2.2.property
+    (simplexWeight q.1 q.2.1 mn.val.1 d q.2.2.val.1 q.2.2.val.2)
     (continuous_simplexWeight q.1 q.2.1 _ _ _ _)).2.2
 
 /-- H `OCYpart`: joint Borel measurability needed for random continuous environments. -/
 theorem measurable_zSd_provider (mn : LevelInterval) :
     Measurable (fun q : Environment × InverseTemperature × OrderedEndpoints =>
-      (zSd q.1 q.2.1 mn q.2.2).1) :=
+      (zSd q.1 q.2.1 mn q.2.2).val) :=
   (continuous_zSd_joint mn).measurable
 
 /-- Changing only the terminal endpoint in the weight of H `OCYpart`. -/
 theorem simplexWeight_change_right (B : Environment) (β : InverseTemperature)
     (m : ℤ) (d : ℕ) (x y R : ℝ) (w : Fin d → ℝ) :
     simplexWeight B β m d x y w =
-      Real.exp (β.1 * (B (m + (d : ℤ)) y - B (m + (d : ℤ)) R)) *
+      Real.exp (β.val * (B (m + (d : ℤ)) y - B (m + (d : ℤ)) R)) *
         simplexWeight B β m d x R w := by
   unfold simplexWeight
   rw [← Real.exp_add]
@@ -339,19 +339,19 @@ theorem simplexWeight_change_right (B : Environment) (β : InverseTemperature)
 /-- Endpoint domination for H `OCYpart`, used to dominate boundary integrals. -/
 theorem zSd_le_right (B : Environment) (β : InverseTemperature) (mn : LevelInterval)
     (x y R : ℝ) (hxy : x ≤ y) (hyR : y ≤ R) :
-    (zSd B β mn ⟨(x, y), hxy⟩).1 ≤
-      Real.exp (β.1 * (B mn.1.2 y - B mn.1.2 R)) *
-        (zSd B β mn ⟨(x, R), hxy.trans hyR⟩).1 := by
-  let d := (mn.1.2 - mn.1.1).toNat
-  have hlevel : mn.1.1 + (d : ℤ) = mn.1.2 := by
+    (zSd B β mn ⟨(x, y), hxy⟩).val ≤
+      Real.exp (β.val * (B mn.val.2 y - B mn.val.2 R)) *
+        (zSd B β mn ⟨(x, R), hxy.trans hyR⟩).val := by
+  let d := (mn.val.2 - mn.val.1).toNat
+  have hlevel : mn.val.1 + (d : ℤ) = mn.val.2 := by
     dsimp [d]
     omega
   have hs : simplex d x y ⊆ simplex d x R := by
     intro w hw
     exact ⟨⟨hw.1.1, fun i => (hw.1.2 i).trans hyR⟩, hw.2⟩
-  change (∫ w in simplex d x y, simplexWeight B β mn.1.1 d x y w) ≤
-    _ * ∫ w in simplex d x R, simplexWeight B β mn.1.1 d x R w
-  simp_rw [simplexWeight_change_right B β mn.1.1 d x y R, hlevel]
+  change (∫ w in simplex d x y, simplexWeight B β mn.val.1 d x y w) ≤
+    _ * ∫ w in simplex d x R, simplexWeight B β mn.val.1 d x R w
+  simp_rw [simplexWeight_change_right B β mn.val.1 d x y R, hlevel]
   rw [integral_const_mul]
   apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
   exact setIntegral_mono_set (integrableOn_simplexWeight B β _ _ _ _)
@@ -361,7 +361,7 @@ theorem zSd_le_right (B : Environment) (β : InverseTemperature) (mn : LevelInte
 theorem simplexWeight_cons (B : Environment) (β : InverseTemperature) (m : ℤ)
     (d : ℕ) (x y w : ℝ) (u : Fin d → ℝ) :
     simplexWeight B β m (d + 1) x y (Fin.cons w u) =
-      Real.exp (β.1 * (B m w - B m x)) * simplexWeight B β (m + 1) d w y u := by
+      Real.exp (β.val * (B m w - B m x)) * simplexWeight B β (m + 1) d w y u := by
   unfold simplexWeight
   rw [← Real.exp_add]
   congr 1

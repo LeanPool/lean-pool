@@ -26,7 +26,7 @@ variable {X : Type*} [Fintype X] [DecidableEq X] [MeasurableSpace X] [Measurable
 
 /-- Paths with prescribed states at both specified observation times. -/
 def pairEvent (a b : ℝ) (x e : X) : Set (RegularPath X) :=
-  {f | f.1 a = x ∧ f.1 b = e}
+  {f | f.val a = x ∧ f.val b = e}
 
 omit [DecidableEq X] in
 omit [Fintype X] in
@@ -52,7 +52,7 @@ theorem raw_pair_mass {a b : ℝ} (hab : a < b) (x e : X) :
       ENNReal.ofReal (C.π x * propM (rawGenerator C) (b-a) x e) := by
   let F (t : ℝ) : Set X := if t=a then {x} else {e}
   have h := law [a,b] (by simpa using hab) F
-  rw [Measure.map_apply measurable_subtype_coe (coordEvent_meas F [a,b])] at h
+  rw [Measure.map_apply measurable_subtypeVal (coordEvent_meas F [a,b])] at h
   have read : Subtype.val ⁻¹' coordEvent F [a,b] = pairEvent a b x e := by
     ext f
     simp [coordEvent,F,hab.ne',pairEvent]
@@ -199,25 +199,25 @@ omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 omit [DecidableEq X] in
 theorem end_difference_gives_first [Finite X] (f : RegularPath X) (good : ∀ x e, Good f x e)
-    (n : ℕ) (i : Fin (2 ^ n)) (x : X) (hx : f.1 (beginning n i.val) = x)
-    (neq : f.1 (ending n i.val) ≠ x) :
+    (n : ℕ) (i : Fin (2 ^ n)) (x : X) (hx : f.val (beginning n i.val) = x)
+    (neq : f.val (ending n i.val) ≠ x) :
     ∃ t j, First f (beginning n i.val) (ending n i.val) x j t := by
   classical
   let : Fintype X := Fintype.ofFinite X
   let a := beginning n i.val
   let b := ending n i.val
   have ab : a < b := by dsimp [a,b,ending]; linarith [mesh_pos n]
-  obtain ⟨_,l,lh,y,germ⟩ := f.2 b
-  have yb : y = f.1 b := by
+  obtain ⟨_,l,lh,y,germ⟩ := f.property b
+  have yb : y = f.val b := by
     by_contra h
-    apply good y (f.1 b) n (i.val+1)
+    apply good y (f.val b) n (i.val+1)
     rw [←ending_next]
     exact ⟨h,rfl,l,lh,germ⟩
   have m : max a l < b := max_lt ab lh
   let s := (max a l+b)/2
   have ls : max a l < s := by dsimp [s]; linarith
   have sb : s < b := by dsimp [s]; linarith
-  have h : f.1 s ≠ x :=
+  have h : f.val s ≠ x :=
     (germ s ((le_max_right ..).trans_lt ls) sb).trans yb ▸ neq
   exact first_exists_mismatch hx ⟨s,⟨(le_max_left ..).trans_lt ls,sb⟩,h⟩
 
@@ -230,11 +230,11 @@ actual jumps in the finite compact movie, not arbitrary clock ticks. -/
 theorem eventually_first_ends [Finite X] (f : RegularPath X) :
     ∀ᶠ n : ℕ in atTop, ∀ (i : Fin (2^n)) x e t,
       First f (beginning n i.val) (ending n i.val) x e t →
-        f.1 (ending n i.val) = e := by
+        f.val (ending n i.val) = e := by
   classical
   let := Fintype.ofFinite X
   have J := allJumpSet_finite f
-  choose r hp hr using fun t : ℝ => (f.2 t).1
+  choose r hp hr using fun t : ℝ => (f.property t).1
   have ready : ∀ᶠ n in atTop, ∀ t ∈ allJumpSet f, mesh n < r t - t := by
     apply (eventually_all_finite J).2
     intro t _
@@ -389,9 +389,9 @@ theorem expected_directed_count_unit_of_pairs (x e : X) :
 
 /-- Read a regular path after the increasing affine time change `t ↦ a + W t`. -/
 def affinePath (a W : ℝ) (hW : 0 < W) (f : RegularPath X) : RegularPath X := by
-  refine ⟨fun t => f.1 (a+W*t),?_⟩
+  refine ⟨fun t => f.val (a+W*t),?_⟩
   intro t
-  obtain ⟨⟨b,tb,right⟩,l,lt,y,left⟩ := f.2 (a+W*t)
+  obtain ⟨⟨b,tb,right⟩,l,lt,y,left⟩ := f.property (a+W*t)
   refine ⟨⟨(b-a)/W,(lt_div_iff₀ hW).2 (by linarith),?_⟩,
     (l-a)/W,(div_lt_iff₀ hW).2 (by linarith),y,?_⟩
   · intro s ts sb
@@ -404,7 +404,7 @@ def affinePath (a W : ℝ) (hW : 0 < W) (f : RegularPath X) : RegularPath X := b
 omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in
 theorem affinePath_meas (a W : ℝ) (hW : 0 < W) : Measurable (affinePath (X:=X) a W hW) := by
   refine Measurable.subtype_mk ?_
-  exact Measurable.of_eval (fun t => (measurable_pi_apply (a+W*t)).comp measurable_subtype_coe)
+  exact Measurable.of_eval (fun t => (measurable_pi_apply (a+W*t)).comp measurable_subtypeVal)
 
 /-- Speed up all rates by the same nonnegative factor without changing stationary weights. -/
 def scaledRates (C : StationaryRates X) (W : ℝ) (hW : 0 ≤ W) : StationaryRates X where
@@ -453,7 +453,7 @@ theorem jump_affine_iff (f : RegularPath X) (a W : ℝ) (hW : 0 < W)
     have h₁ : l < (s-a)/W := (lt_div_iff₀ hW).2 (by linarith)
     have h₂ : (s-a)/W < t := (div_lt_iff₀ hW).2 (by linarith)
     have o := before _ h₁ h₂
-    change f.1 (a+W*((s-a)/W)) = x at o
+    change f.val (a+W*((s-a)/W)) = x at o
     have eq : a+W*((s-a)/W) = s := by field_simp; ring
     rwa [eq] at o
   · rintro ⟨ne,fe,l,lt,before⟩

@@ -112,12 +112,12 @@ open scoped BigOperators
 
 theorem oddCutoff_finsum_between (k : ℤ) (hk : Odd k) (x : ℝ)
     (hl : (k : ℝ) ≤ x) (hr : x ≤ (k : ℝ) + 2) :
-    ∑ᶠ j : OddSlot, Real.smoothTransition (5 / 2 - 2 * |x - j.1|) = 1 := by
+    ∑ᶠ j : OddSlot, Real.smoothTransition (5 / 2 - 2 * |x - j.val|) = 1 := by
   classical
   have hk' : Odd (k + 2) := by obtain ⟨n, hn⟩ := hk; exact ⟨n + 1, by omega⟩
   let p : OddSlot := ⟨k, hk⟩
   let q : OddSlot := ⟨k + 2, hk'⟩
-  let f : OddSlot → ℝ := fun j => Real.smoothTransition (5 / 2 - 2 * |x - j.1|)
+  let f : OddSlot → ℝ := fun j => Real.smoothTransition (5 / 2 - 2 * |x - j.val|)
   have hpq : p ≠ q := by intro h; have := congrArg Subtype.val h; dsimp [p, q] at this; omega
   have hs : Function.support f ⊆ (↑({p, q} : Finset OddSlot) : Set OddSlot) := by
     intro j hj
@@ -127,13 +127,13 @@ theorem oddCutoff_finsum_between (k : ℤ) (hk : Odd k) (x : ℝ)
     · simp only [hjq, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton, or_true]
     exfalso
     apply hj
-    exact oddCutoff_off_pair k j.1 hk j.2 (fun h => hjp (Subtype.ext h))
+    exact oddCutoff_off_pair k j.val hk j.property (fun h => hjp (Subtype.ext h))
       (fun h => hjq (Subtype.ext h)) x hl hr
   rw [finsum_eq_sum_of_support_subset f hs, Finset.sum_pair hpq]
   exact oddCutoff_pair_sum k x hl hr
 
 theorem oddCutoff_finsum (x : ℝ) :
-    ∑ᶠ j : OddSlot, Real.smoothTransition (5 / 2 - 2 * |x - j.1|) = 1 := by
+    ∑ᶠ j : OddSlot, Real.smoothTransition (5 / 2 - 2 * |x - j.val|) = 1 := by
   let n : ℤ := ⌊(x - 1) / 2⌋
   have hlo : (n : ℝ) ≤ (x - 1) / 2 := Int.floor_le _
   have hhi : (x - 1) / 2 < (n : ℝ) + 1 := Int.lt_floor_add_one _
@@ -168,7 +168,7 @@ theorem ocCutoff_normalized (α q : ℝ) (Λ m : ℕ) (hτ : 0 < ocTau α q Λ m
   rw [mul_div_assoc, ha]
 
 theorem ocCutoff_finsum_one (α q : ℝ) (Λ m : ℕ) (hτ : 0 < ocTau α q Λ m) (t : ℝ) :
-    ∑ᶠ p : OddSlot, ocCutoff α q Λ m p.1 t = 1 := by
+    ∑ᶠ p : OddSlot, ocCutoff α q Λ m p.val t = 1 := by
   simp_rw [ocCutoff_normalized α q Λ m hτ]
   exact oddCutoff_finsum _
 
@@ -207,23 +207,23 @@ namespace AVRegularity.WeakEntryProofs
 
 theorem weak_output_locally_finite (α q : ℝ) (Λ m : ℕ) (hτ : 0 < ocTau α q Λ m)
     (a b : ℝ) :
-    Set.Finite {p : OddSlot | (ocPulseWindow α q Λ m p.1 ∩ Set.Icc a b).Nonempty} := by
+    Set.Finite {p : OddSlot | (ocPulseWindow α q Λ m p.val ∩ Set.Icc a b).Nonempty} := by
   let lo : ℝ := a / ocTau α q Λ m - 61 / 48
   let hi : ℝ := b / ocTau α q Λ m + 61 / 48
   let S : Set ℤ := Set.Icc (Int.ceil lo) (Int.ceil hi)
   have hf : S.Finite := Set.finite_Icc _ _
-  have hp : Set.Finite ((fun p : OddSlot => p.1) ⁻¹' S) :=
+  have hp : Set.Finite ((fun p : OddSlot => p.val) ⁻¹' S) :=
     hf.preimage (fun _ _ _ _ h => Subtype.ext h)
   apply hp.subset
   intro p hmem
   obtain ⟨t, ht, hab⟩ := hmem
-  have hl : lo ≤ (p.1 : ℝ) := by
-    have hh : a ≤ ((p.1 : ℝ) + 61 / 48) * ocTau α q Λ m := hab.1.trans ht.2
+  have hl : lo ≤ (p.val : ℝ) := by
+    have hh : a ≤ ((p.val : ℝ) + 61 / 48) * ocTau α q Λ m := hab.1.trans ht.2
     have hh' := (div_le_iff₀ hτ).mpr hh
     dsimp [lo]
     linarith only [hh']
-  have hr : (p.1 : ℝ) ≤ hi := by
-    have hh : ((p.1 : ℝ) - 61 / 48) * ocTau α q Λ m ≤ b := ht.1.trans hab.2
+  have hr : (p.val : ℝ) ≤ hi := by
+    have hh : ((p.val : ℝ) - 61 / 48) * ocTau α q Λ m ≤ b := ht.1.trans hab.2
     have hh' := (le_div_iff₀ hτ).mpr hh
     dsimp [hi]
     linarith only [hh']

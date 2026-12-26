@@ -270,7 +270,7 @@ public theorem native_B1_fin13_based_zero_period
   have backward : JoinedIn cset (b, q, bend) (t₀, s, term) := (stems D hDexp).symm
   have arc : JoinedIn cset (b, q, fun j => Lstem j 1) (b, q, bend) := by
     let θ (t : I) := 2 * Real.pi * (t : ℝ)
-    have hθ : Continuous θ := continuous_const.mul continuous_subtype_val
+    have hθ : Continuous θ := continuous_const.mul continuous_subtypeVal
     have hθ₀ : θ 0 = 0 := by simp [θ]
     have hθ₁ : θ 1 = 2 * Real.pi := by simp [θ]
     let f (t : I) := (z (θ t), (fun j => Wc j (θ t)), fun j => Lfix j (θ t))

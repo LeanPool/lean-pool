@@ -75,7 +75,7 @@ theorem ennreal_sq_sum_le_card_mul_sum_sq {ι : Type*} (s : Finset ι) (f : ι �
     obtain ⟨i, hi, hfi⟩ := h
     have hcard : (#s : ℝ≥0∞) ≠ 0 := by
       simp only [ne_eq, Nat.cast_eq_zero, Finset.card_eq_zero]
-      exact Finset.nonempty_iff_ne_empty.1 ⟨i, hi⟩
+      exact Finset.ne_empty_iff_nonempty.2 ⟨i, hi⟩
     have htop : ∑ i ∈ s, f i ^ 2 = ⊤ :=
       ENNReal.sum_eq_top.2 ⟨i, hi, by simp [hfi]⟩
     rw [htop, ENNReal.mul_top hcard]
@@ -449,7 +449,7 @@ theorem mono {sX' sZ' : ℕ} (hX : sX' ≤ sX) (hZ : sZ' ≤ sZ) (hf : IsBoxSmoo
 theorem zero : IsBoxSmooth sX sZ (fun (_ _ : Vec 2) => (0 : E)) := by
   refine ⟨fun _ => contDiff_const, fun b _ z => ?_, fun a b _ _ => ?_⟩
   · simp only [iteratedFDeriv_fun_zero]; exact contDiff_const
-  · simp only [iteratedFDeriv_fun_zero, Pi.zero_apply]
+  · simp only [iteratedFDeriv_fun_zero]
     exact continuous_const
 
 theorem map_clm {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (hf : IsBoxSmooth sX sZ f)

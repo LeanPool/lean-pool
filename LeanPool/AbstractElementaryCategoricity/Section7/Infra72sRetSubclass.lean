@@ -89,7 +89,7 @@ theorem infra_72s_ret_subclass {K : AbstractElementaryClass.{u}} {S : SystemShap
     have hfresh : ∀ n, IsPadded ↥(Tw.X (n + 1) \ Tw.X n) := fun n => by
       rw [hfr n]
       refine G.adm_mono ↥(∅ ∪ V n) ↥(V n) (ret_padded _) ?_ ?_
-      · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.1, by simpa using x.2⟩)
+      · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.val, by simpa using x.property⟩)
           (fun _ _ h => h)
       · simp
     obtain ⟨g0, hg0, hcomm⟩ := General.general_615_tower_exhaust hW.core C (hT0C hμT0)

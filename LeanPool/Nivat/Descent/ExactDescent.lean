@@ -73,7 +73,7 @@ private theorem dotProduct_patternAt (R : Finset Lattice) (b : R → ℚ)
     dotProductEquiv ℚ R b (patternAt c R u) = act (windowPolynomial R b) c u := by
   classical
   rw [act_windowPolynomial]
-  change (∑ z : R, b z * c (z.1 + u)) = ∑ z : R, b z * c (u + z.1)
+  change (∑ z : R, b z * c (z.val + u)) = ∑ z : R, b z * c (u + z.val)
   simp only [add_comm u]
 
 
@@ -90,8 +90,8 @@ theorem dotProduct_mem_dualAnnihilator_iff (d : Configuration ℚ) (R : Finset L
     have h := (Submodule.mem_dualAnnihilator _).mp hb (patternAt d R u)
       (Submodule.subset_span ⟨u, rfl⟩)
     rw [act_windowPolynomial]
-    change (∑ z : R, b z * d (u + z.1)) = 0
-    change (∑ z : R, b z * d (z.1 + u)) = 0 at h
+    change (∑ z : R, b z * d (u + z.val)) = 0
+    change (∑ z : R, b z * d (z.val + u)) = 0 at h
     simpa only [add_comm u] using h
   · intro hann
     apply (Submodule.mem_dualAnnihilator _).mpr
@@ -100,7 +100,7 @@ theorem dotProduct_mem_dualAnnihilator_iff (d : Configuration ℚ) (R : Finset L
       rintro p ⟨u, rfl⟩
       have h := congrFun hann u
       rw [act_windowPolynomial] at h
-      change (∑ z : R, b z * d (z.1 + u)) = 0
+      change (∑ z : R, b z * d (z.val + u)) = 0
       simpa only [add_comm u, Pi.zero_apply] using h
     intro p hp
     exact hle hp
@@ -108,7 +108,7 @@ theorem dotProduct_mem_dualAnnihilator_iff (d : Configuration ℚ) (R : Finset L
 /-- Restrict Laurent coefficients to a finite window.
 This implements the identification with `ℚ^R` at the start of Section 2. -/
 def coefficientRestriction (R : Finset Lattice) : Laurent →ₗ[ℚ] (R → ℚ) where
-  toFun f z := f.coeff z.1
+  toFun f z := f.coeff z.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -120,7 +120,7 @@ noncomputable def multiplierMap (Φ : Laurent) (R S : Finset Lattice) :
 
 /-- The coefficient formula for multiplication in Lemma 2.1 (`lem:supported`). -/
 theorem multiplierMap_apply (Φ : Laurent) (R S : Finset Lattice) (b : S → ℚ) (z : R) :
-    multiplierMap Φ R S b z = (Φ * windowPolynomial S b).coeff z.1 := rfl
+    multiplierMap Φ R S b z = (Φ * windowPolynomial S b).coeff z.val := rfl
 
 /-- Support containment makes coefficient restriction lossless.
 This is the identification of supported multiples in Lemma 2.1 (`lem:supported`). -/
@@ -160,8 +160,8 @@ theorem dualAnnihilator_eq_multiplier_range (d : Configuration ℚ) (Φ : Lauren
     have hgs : g.coeff.support ⊆ S := (hfit g).mp (by
       rw [← hg]
       exact windowPolynomial_support R b)
-    refine ⟨fun z : S => g.coeff z.1, ?_⟩
-    change dotProductEquiv ℚ R (multiplierMap Φ R S (fun z => g.coeff z.1)) = ℓ
+    refine ⟨fun z : S => g.coeff z.val, ?_⟩
+    change dotProductEquiv ℚ R (multiplierMap Φ R S (fun z => g.coeff z.val)) = ℓ
     rw [← hb]
     congr 1
     apply windowPolynomial_injective R
@@ -196,7 +196,7 @@ theorem translatedSpan_finrank_add (d : Configuration ℚ) (Φ : Laurent) (hΦ :
 Defined in Theorem 2.2 (`thm:descent`); `hS` ensures every sampled input lies in `R`. -/
 noncomputable def localFilter (Φ : Laurent) (R S : Finset Lattice)
     (hS : ∀ z ∈ S, ∀ a ∈ Φ.coeff.support, z + a ∈ R) : (R → ℚ) →ₗ[ℚ] (S → ℚ) where
-  toFun p z := ∑ a : Φ.coeff.support, Φ.coeff a * p ⟨z.1 + a.1, hS z.1 z.2 a.1 a.2⟩
+  toFun p z := ∑ a : Φ.coeff.support, Φ.coeff a * p ⟨z.val + a.val, hS z.val z.property a.val a.property⟩
   map_add' p q := by
     classical
     funext z
@@ -215,10 +215,10 @@ theorem localFilter_patternAt (Φ : Laurent) (R S : Finset Lattice)
   classical
   funext z
   simp only [localFilter, LinearMap.coe_mk, AddHom.coe_mk, patternAt, act_apply, Finsupp.sum]
-  rw [← Finset.sum_attach Φ.coeff.support (fun a => Φ.coeff a * c (z.1 + u + a))]
+  rw [← Finset.sum_attach Φ.coeff.support (fun a => Φ.coeff a * c (z.val + u + a))]
   apply Finset.sum_congr rfl
   intro a _
-  rw [show z.1 + a.1 + u = z.1 + u + a.1 by abel]
+  rw [show z.val + a.val + u = z.val + u + a.val by abel]
 
 /-- The image of all occurring input patterns is exactly the output pattern set.
 This is `F(Pat_c(R)) = Pat_{Φ(T)c}(S)` in Theorem 2.2 (`thm:descent`). -/
@@ -248,7 +248,7 @@ theorem localFilter_transpose (Φ : Laurent) (R S : Finset Lattice)
   let c : Configuration ℚ := fun z => if hz : z ∈ R then p ⟨z, hz⟩ else 0
   have hp : patternAt c R 0 = p := by
     funext z
-    simp [patternAt, c, z.2]
+    simp [patternAt, c, z.property]
   change dotProductEquiv ℚ S b (localFilter Φ R S hS p) =
     dotProductEquiv ℚ R (multiplierMap Φ R S b) p
   rw [← hp, localFilter_patternAt, dotProduct_patternAt, dotProduct_patternAt,

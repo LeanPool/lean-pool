@@ -138,7 +138,7 @@ lemma pairing_smul_real (ω : FieldConfiguration) (s : ℝ) (a : OSforGFF.TestFu
     rfl
   cont := by
     -- The evaluation map is continuous by definition of WeakDual topology
-    exact WeakDual.eval_continuous a
+    exact WeakDual.continuous_eval a
 
 lemma distributionPairingCLM_apply (a : OSforGFF.TestFunction) (ω : FieldConfiguration) :
     distributionPairingCLM a ω = distributionPairing ω a := rfl

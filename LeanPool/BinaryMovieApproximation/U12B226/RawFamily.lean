@@ -83,7 +83,7 @@ theorem raw_family_overlap_liminf {S : ℕ → Type*}
   let _ (n : ℕ) : IsProbabilityMeasure (H n) := hprob n
   let p (n : ℕ) := (H n).map Subtype.val
   let _ (n : ℕ) : IsProbabilityMeasure (p n) :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr inferInstance
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr inferInstance
   have S (n : ℕ) : Nonempty (X n) := by
     by_contra e'
     let _ : IsEmpty (X n) := not_nonempty_iff.mp e'

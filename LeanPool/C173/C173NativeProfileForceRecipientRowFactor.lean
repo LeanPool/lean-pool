@@ -88,16 +88,16 @@ theorem nativeProfile_force_recipient_row_factor
     (ρ : NativeProfileForceRecipients) (μ : Fin 4 × Bool → ℝ)
     (C : Color → (Fin 4 × Bool) → (Fin 4 × Bool) → ℝ)
     (hSymm : ∀ x y, C .adjacency x y = C .adjacency y x) :
-    rowValue μ C (nativeProfileForceTaggedRow (nativeProfileForceRecipientEquiv ρ).1) =
+    rowValue μ C (nativeProfileForceTaggedRow (nativeProfileForceRecipientEquiv ρ).val) =
       (∏ i : Fin 4, μ (nativeProfileRecipientTag ρ i i)) *
       ∏ e : Fin 6, C .adjacency (nativeProfileRecipientTag ρ (edgeStart e) (edgeEnd e))
         (nativeProfileRecipientTag ρ (edgeEnd e) (edgeStart e)) := by
   let s := nativeProfileForceRecipientEquiv ρ
-  let r := s.1
+  let r := s.val
   let M (i : Fin 4) := μ (nativeProfileRecipientTag ρ i i)
   let E (e : Fin 4 × Fin 4) := C .adjacency (nativeProfileRecipientTag ρ e.1 e.2)
     (nativeProfileRecipientTag ρ e.2 e.1)
-  have hND := (coloredRows_preserve_occurrences s.2.1).nodup_iff.mpr
+  have hND := (coloredRows_preserve_occurrences s.property.1).nodup_iff.mpr
     nativeProfile_force_occurrence_nodup
   have hAgree : nativeProfileRowPartner r = nativeProfileRecipientPartner ρ :=
     nativeProfile_force_recipient_equiv_partner ρ
@@ -114,7 +114,7 @@ theorem nativeProfile_force_recipient_row_factor
   have hp (k x y) (h : Atom.pair k x y ∈ r) : k = .adjacency ∧
       C k (nativeProfileForceOccurrenceTag x) (nativeProfileForceOccurrenceTag y) =
         E (if x.1 < y.1 then (x.1, y.1) else (y.1, x.1)) := by
-    obtain rfl := s.2.2.2.2 k x y h
+    obtain rfl := s.property.2.2.2 k x y h
     have hP := nativeProfile_row_partner_atom_readback r hND _ h
     rw [hAgree] at hP
     refine ⟨rfl, ?_⟩
@@ -126,7 +126,7 @@ theorem nativeProfile_force_recipient_row_factor
           (nativeProfileRecipientTag ρ y.1 x.1)
   have hR := recipient_row_factor_induction μ C M E r hm hp
   have hMent (i) : i ∈ (nativeProfileRowMeans r).map Prod.fst :=
-    (force_center_mean_mem r i).mp (s.2.2.2.1 i)
+    (force_center_mean_mem r i).mp (s.property.2.2.1 i)
   have hMS : List.finRange 4 ⊆ (nativeProfileRowMeans r).map Prod.fst := fun i _ ↦ hMent i
   have hMlen : 4 ≤ (nativeProfileRowMeans r).length := by
     simpa only [List.length_map, List.length_finRange] using
@@ -135,7 +135,7 @@ theorem nativeProfile_force_recipient_row_factor
       (tupleLegs (fun _ : Fin 4 ↦ VertexKind.force)).length (tupleLegs (fun _ : Fin 4 ↦
         VertexKind.force)) := by
     rw [nativeProfile_force_coloredRows_lift]
-    exact List.mem_map.mpr ⟨r, s.2.1, rfl⟩
+    exact List.mem_map.mpr ⟨r, s.property.1, rfl⟩
   have hCenters : (nativeProfileForceTaggedRow r).map nativeProfileCenterAtom = r.map
     nativeProfileForceCenterAtom := by
     rw [nativeProfileForceTaggedRow, List.map_map]
@@ -143,7 +143,8 @@ theorem nativeProfile_force_recipient_row_factor
     intro a _
     cases a <;> rfl
   have hCap := nativeProfile_tagged_K4_probe_capacity (nativeProfileForceTaggedRow r)
-    (tupleLegs (fun _ : Fin 4 ↦ VertexKind.force)) hTagged (hCenters.symm ▸ s.2.2.1) (by decide)
+    (tupleLegs (fun _ : Fin 4 ↦ VertexKind.force)) hTagged
+    (hCenters.symm ▸ s.property.2.1) (by decide)
     (by simpa only [force_row_mean_projection, List.length_map] using hMlen)
   have hMP : ((nativeProfileRowMeans r).map Prod.fst).Perm (List.finRange 4) :=
     ((List.subperm_of_subset (List.nodup_finRange 4) hMS).perm_of_length_le (by

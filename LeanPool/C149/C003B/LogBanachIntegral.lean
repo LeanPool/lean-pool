@@ -30,7 +30,7 @@ attribute [local instance] Measure.Subtype.measureSpace
 instance : IsFiniteMeasure (volume : Measure UnitInterval) := by
   constructor
   change (Measure.comap Subtype.val (volume : Measure ℝ)) Set.univ < ⊤
-  rw [(MeasurableEmbedding.subtype_coe measurableSet_Icc).comap_apply]
+  rw [(MeasurableEmbedding.subtypeVal measurableSet_Icc).comap_apply]
   have hs : Subtype.val '' (Set.univ : Set UnitInterval) = Set.Icc (0 : ℝ) 1 := by
     ext x
     simp [UnitInterval]
@@ -114,7 +114,7 @@ lemma hasFDerivAt_compactLog (A : Matrix n n ℂ) (hA : A.PosDef) :
   have hi' : Ring.inverse (pencilCM A) t =
       1 - (t : ℝ) • ((A - 1) * Ring.inverse (pencilCM A) t) := by
     have ht := congrArg (fun f : C(UnitInterval, Matrix n n ℂ) => f t) hright
-    simp only [ContinuousMap.mul_apply, ContinuousMap.one_apply, pencilCM_apply, pencil] at ht
+    simp only [mul_apply, one_apply, pencilCM_apply, pencil] at ht
     rw [add_mul, one_mul, smul_mul_assoc] at ht
     exact eq_sub_iff_add_eq.mpr ht
   rw [← Ring.inverse_unit u, hu]
@@ -133,10 +133,12 @@ lemma hasFDerivAt_compactLog (A : Matrix n n ℂ) (hA : A.PosDef) :
 lemma inverse_pencilCM_apply (A : Matrix n n ℂ) (hA : A.PosDef) (t : UnitInterval) :
     Ring.inverse (pencilCM A) t = Ring.inverse (pencil A t) := by
   let ev : C(UnitInterval, Matrix n n ℂ) →* Matrix n n ℂ :=
-    (Pi.evalMonoidHom _ t).comp ContinuousMap.coeFnMonoidHom
+    (Pi.evalMonoidHom (fun _ : UnitInterval => Matrix n n ℂ) t).comp
+      (FunLike.coeMonoidHom C(UnitInterval, Matrix n n ℂ) UnitInterval
+        (fun _ => Matrix n n ℂ))
   have h := (pencilCM_isUnit A hA).map_ringInverse ev
   simpa only [ev, MonoidHom.comp_apply, Pi.evalMonoidHom_apply,
-    ContinuousMap.coeFnMonoidHom_apply, pencilCM_apply] using h
+    FunLike.coeMonoidHom_apply, pencilCM_apply] using h
 
 lemma compactLog_eq_matrixLog (A : Matrix n n ℂ) (hA : A.PosDef) :
     compactLog A = matrixLog A := by

@@ -34,21 +34,21 @@ variable {X : Type*} [TopologicalSpace X]
 
 
 /-- The explicit defining relations of the geometric triple group. -/
-def tripleKZeroRelations (A : Set X) : AddSubgroup (FreeAbelianGroup (BundleTriple A)) :=
+def tripleKZeroRelations (A : Set X) : AddSubgroup (FreeAddCommGroup (BundleTriple A)) :=
   AddSubgroup.closure
     ({z | ∃ a b : BundleTriple A, a.IsIsomorphic b ∧
-      z = FreeAbelianGroup.of a - FreeAbelianGroup.of b} ∪
+      z = FreeAddCommGroup.of a - FreeAddCommGroup.of b} ∪
     {z | ∃ a b : BundleTriple A,
-      z = FreeAbelianGroup.of (a.sum b) - FreeAbelianGroup.of a - FreeAbelianGroup.of b} ∪
-    {z | ∃ E : FiniteBundle X, z = FreeAbelianGroup.of (BundleTriple.identity A E)})
+      z = FreeAddCommGroup.of (a.sum b) - FreeAddCommGroup.of a - FreeAddCommGroup.of b} ∪
+    {z | ∃ E : FiniteBundle X, z = FreeAddCommGroup.of (BundleTriple.identity A E)})
 
 /-- The group given by the ordinary isomorphism, sum and identity triple relations. -/
 abbrev TripleKZero (A : Set X) : Type _ :=
-  FreeAbelianGroup (BundleTriple A) ⧸ tripleKZeroRelations A
+  FreeAddCommGroup (BundleTriple A) ⧸ tripleKZeroRelations A
 
 /-- The actual quotient class of a triple generator. -/
 def BundleTriple.kZeroClass {A : Set X} (a : BundleTriple A) : TripleKZero A :=
-  QuotientAddGroup.mk' (tripleKZeroRelations A) (FreeAbelianGroup.of a)
+  QuotientAddGroup.mk' (tripleKZeroRelations A) (FreeAddCommGroup.of a)
 
 /-- Isomorphic triples represent the same class. -/
 theorem BundleTriple.kZeroClass_eq_of_isIsomorphic {A : Set X} (a b : BundleTriple A)
@@ -102,7 +102,7 @@ theorem tripleKZero_universal_property (A : Set X) {G : Type*} [AddCommGroup G]
   /- Extend v to the free abelian group. Each of the three assumptions kills
   the corresponding relation generators, hence their generated subgroup. Descend
   through the quotient; uniqueness holds because the triple classes generate it. -/
-  let f : FreeAbelianGroup (BundleTriple A) →+ G := FreeAbelianGroup.lift v
+  let f : FreeAddCommGroup (BundleTriple A) →+ G := FreeAddCommGroup.lift v
   have hrelations : tripleKZeroRelations A ≤ f.ker := by
     apply (AddSubgroup.closure_le _).mpr
     rintro x ((⟨a, b, hab, rfl⟩ | ⟨a, b, rfl⟩) | ⟨E, rfl⟩)
@@ -110,17 +110,17 @@ theorem tripleKZero_universal_property (A : Set X) {G : Type*} [AddCommGroup G]
       simp [f, hi a b hab]
     · change f (_ - _ - _) = 0
       simp [f, hs a b]
-    · change f (FreeAbelianGroup.of (BundleTriple.identity A E)) = 0
-      exact (FreeAbelianGroup.lift_apply_of v _).trans (hz E)
+    · change f (FreeAddCommGroup.of (BundleTriple.identity A E)) = 0
+      exact (FreeAddCommGroup.lift_apply_of v _).trans (hz E)
   let φ : TripleKZero A →+ G := QuotientAddGroup.lift (tripleKZeroRelations A) f hrelations
   have hφ (a : BundleTriple A) : φ a.kZeroClass = v a :=
-    FreeAbelianGroup.lift_apply_of v a
+    FreeAddCommGroup.lift_apply_of v a
   refine ⟨φ, hφ, ?_⟩
   intro ψ hψ
   -- Equality on the original generators determines the map out of the same quotient.
   have hcomp : ψ.comp (QuotientAddGroup.mk' (tripleKZeroRelations A)) =
       φ.comp (QuotientAddGroup.mk' (tripleKZeroRelations A)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     exact (hψ a).trans (hφ a).symm
   apply AddMonoidHom.ext
@@ -215,7 +215,7 @@ theorem bundleTriple_kZeroClass_surjective (A : Set X) (hA : IsClosed A) :
   sums. The empty expression is represented by the zero-rank identity triple. -/
   intro z
   obtain ⟨w, rfl⟩ := QuotientAddGroup.mk'_surjective (tripleKZeroRelations A) z
-  induction w using FreeAbelianGroup.induction_on with
+  induction w using FreeAddCommGroup.induction_on with
   | zero =>
       refine ⟨BundleTriple.identity A (FiniteBundle.trivial X 0), ?_⟩
       exact (BundleTriple.kZeroClass_identity _ _).trans (map_zero _).symm

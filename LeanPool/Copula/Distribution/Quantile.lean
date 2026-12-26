@@ -56,7 +56,7 @@ theorem unitQuantile_le_iff (μ : Measure I) [IsProbabilityMeasure μ] (t x : I)
         ext z
         simp
       simp_rw [he]
-      exact h.comp (continuous_subtype_val.continuousWithinAt) (fun y hy => hy)
+      exact h.comp (continuous_subtypeVal.continuousWithinAt) (fun y hy => hy)
     refine le_of_tendsto_of_tendsto (b := 𝓝[>] x) continuousWithinAt_const hc ?_
     apply eventually_nhdsWithin_of_forall
     intro y hy

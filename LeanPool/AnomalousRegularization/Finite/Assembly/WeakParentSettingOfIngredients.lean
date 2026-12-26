@@ -399,8 +399,8 @@ private def FiniteReadyFromMenusStatement : Prop :=
       (aM : ℝ),
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw (Jw * Rw) (1 + Jw * Nw) nW kW a T₀ σw CL Cχ
         (weakChi α q η₀) Gw aM →
-    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.1.root))),
+    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.val.root))),
       IsTerminalPrepMap M Kw Kp c C Gw aM tp Pterm →
     ∀ (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀),
       IsTerminalLaw lawW lawT cH η₀ (wordsUpTo (termAlphabet NT pT (1 + Jw * Nw) (Jw * Rw))
@@ -408,11 +408,11 @@ private def FiniteReadyFromMenusStatement : Prop :=
       IsActualSuccessor D (termProvParams D Cw cr tT η₀ NT pT M)
         (termMenu (M + Jw) (termAlphabet NT pT (1 + Jw * Nw) (Jw * Rw)) RT NT pT sXT sZT η₀ tp cr)
         Gw Gt' →
-    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.1.root))
-      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.1.root)),
+    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.val.root))
+      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.val.root)),
       IsTerminalLiftedField Gw (Gt'.retained M 1 RT) M pT Kz NT (Jw * Rw) sXT sZT η₀ tp (a + T₀) cr
         Z CcT PZ aRep û →
     ∀ t ∈ Set.Icc tp (a + T₀),
@@ -440,19 +440,19 @@ private def FiniteReadyFromMenusStatement : Prop :=
     ∀ (PW : ProvParams) (Dm : ℕ) (stage : ℕ → GenStage D ScalarH Dm bw j₀)
       (Gw : GenStage D ScalarH Dm bw j₀) (lawW : BirthLaw) (ιw : CompIn (stage M).comps ≃ CompIn
         Gw.comps)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨Nw, Rw, sX, sZ, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0
         stage →
       IsWeakEncoding Nw Jw η₀ lawW.rootMass lawW.rootReadout (stage M) Gw ιw →
       (∀ i, M < i → i ≤ M + Jw → IsWeakReadoutLifts i Nw (Jw * Rw) sX sZ (stage i) (CcR i)) →
       IsWeakReadoutChain M Jw Nw 0 η₀ (fun _ => Jw * Rw) stage CcR W →
-    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
+    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
       (rT : Representation (CompSpace Gw.comps)),
       IsRepresentationAt (D.eps M) ((Jw * Nw) + 3) rT → rT.value = compField (Gw.mass lawW) g →
     ∃ rW : Representation (CompSpace (stage (M + Jw)).comps),
       IsRepresentationAt (D.eps (M + Jw)) 3 rW ∧
-      (∀ y, compReadoutCLM (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1) (rW.value y) =
+      (∀ y, compReadoutCLM (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1) (rW.value y) =
         W M t (fun v y' => g y' (ιw v)) y) ∧
       representedSize s 3 (D.eps (M + Jw)) rW ≤
         ENNReal.ofReal Cw * representedSize s ((Jw * Nw) + 3) (D.eps M) rT) → ∀ (Q : ℝ) (H J N p nk
@@ -481,7 +481,7 @@ private def FiniteReadyFromMenusStatement : Prop :=
     ∃ (stage : ℕ → GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀) (Gw :
       GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀) (lawW : BirthLaw)
       (ιw : CompIn (stage M).comps ≃ CompIn Gw.comps) (aM : ℝ)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨Nw, Rw, sXT, sZT, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0
         stage ∧
@@ -490,9 +490,9 @@ private def FiniteReadyFromMenusStatement : Prop :=
       IsWeakReadoutChain M Jw Nw 0 η₀ (fun _ => (Jw * Rw)) stage CcR W ∧
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw (Jw * Rw) (1 + Jw * Nw) nW kW a T₀ σw CL Cχ (weakChi
         α q η₀) Gw aM ∧
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max Kstrong (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2)))
-          (ScalarH v.1.root)))
+          (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀)
       (seed : GenStage D ScalarH (succSchedD (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) N p (H + 1))
         bw j₀)
@@ -515,15 +515,15 @@ private def FiniteReadyFromMenusStatement : Prop :=
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
         IsWeakSolutionOn (streamVel (D.Φ (M + Jw))) (D.κ M) a (a + T₀) f θ →
       ∃ (tq : ℕ → ℝ)
-        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ →
-          TorusHk (Kw + (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) - 1) (ScalarH u.1.root))
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+          TorusHk (Kw + (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) - 1) (ScalarH u.val.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar NT pT (1 + Jw * Nw) (Jw *
-          Rw)) - 1) (ScalarH u.1.root)),
+          Rw)) - 1) (ScalarH u.val.root)),
         IsWeakReduction PW φ₀ hφ₀ nW M Jw Kw 0 a (a + T₀) θ stage tq Ur Urw Urk ∧
         tq (M + 1) = aM ∧ (U₀ = fun v => rerootFamily ιw (Ur M) v aM) ∧ U = rerootFamily ιw (Ur M) ∧
         IsWeakPaired PW φ₀ hφ₀ lawW M Kw Lt nW a T₀ σw (weakChi α q η₀) cK CK f Gw aM U₀ U V Uw Vw
@@ -534,7 +534,7 @@ private def FiniteReadyFromMenusStatement : Prop :=
           hk₀w (le_trans (by omega : k₀ ≤ 2 * k₀ + 2) (le_trans (le_max_left _ _) (le_max_right
           Kstrong _))) cr cK C QT f Gw aM tp Pterm V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk (max Kstrong (max (2 * k₀ + 2)
-          (NT + 2 * pT + k₀ + 2))) (ScalarH v.1.root),
+          (NT + 2 * pT + k₀ + 2))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D Cw cr tT η₀ NT pT M)
             (fun _ => isoPairedKernel (D.termRW σw M) nW)
             (fun _ => isoPairedKernel (D.termRNew cr tT M) nT) φ₀ hφ₀ lawW lawT rootM M (max
@@ -768,7 +768,7 @@ theorem oc_finite_of_ready
           (l2NormSq f)) := by
     filter_upwards [hae] with t ht
     obtain ⟨S, hS, r, hr, hsize, Θ, hΘp, hΘae, herr⟩ := ht
-    let R := compReadoutCLM (fun v : CompIn S => weakMass D cfg.Nw cfg.Jw cfg.η₀ v.1) (fun _ => 1)
+    let R := compReadoutCLM (fun v : CompIn S => weakMass D cfg.Nw cfg.Jw cfg.η₀ v.val) (fun _ => 1)
     have hmodel := scalar_rep_readout cfg.s hs₀ hs1 (D.eps (M + cfg.Jw))
       ((CwLift * CT) * cfg.Ccas * |cfg.Centry| * Real.sqrt (l2NormSq f)) (by positivity)
       r hr R (weak_root_readout_norm D cfg.Nw cfg.Jw cfg.η₀ S hS) hsize
@@ -859,7 +859,7 @@ def WeakPlateauParentSettingStatement : Prop :=
     ∀ i, M < i → i ≤ M + Jw →
       WeakPositiveGeometry P i (stage i) ∧
       Nonempty (∀ slot : OddSlot, WeakPositiveSlot P i (stage i)
-        (fun v => weakMass D Nw Jw η₀ v.1) slot)
+        (fun v => weakMass D Nw Jw η₀ v.val) slot)
 
 open scoped Classical in
 /-- The scalar-power recurrence supplies the actual mixed
@@ -878,9 +878,9 @@ def WeakPositiveSupportIdentificationStatement : Prop :=
   ∀ (N H U : ℕ) (P : WeakPositiveParameters N H U),
   ∀ (D : OCData) (Dm j₀ : ℕ) (bw : ℝ) (i : ℕ) (G : GenStage D ScalarH Dm bw j₀)
     (π : CompIn G.comps → ℝ) (slot : OddSlot) (ρ : ℝ) (A : WeakPositiveSlot P i G π slot ρ)
-    (sX sZ : ℕ) (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+    (sX sZ : ℕ) (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
     IsLiftSequence (weakPositiveNativeData i G slot ρ) sX sZ
-      (weakSlotLeft D i slot.1) (weakSlotRight D i slot.1) N H Cc →
+      (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H Cc →
     WeakPositiveIdentified A Cc
 
 open scoped Classical in
@@ -903,9 +903,9 @@ def WeakPositiveDerivativeChartStatement : Prop :=
   ∀ (D : OCData) (Dm j₀ : ℕ) (bw : ℝ) (i : ℕ) (G : GenStage D ScalarH Dm bw j₀)
     (π : CompIn G.comps → ℝ), (∀ v, 0 < π v) → WeakPositiveGeometry P i G →
   ∀ (A : ∀ slot : OddSlot, WeakPositiveSlot P i G π slot)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
     (∀ slot : OddSlot, WeakPositiveGraded (A slot)) →
-    (∀ slot : OddSlot, WeakPositiveIdentified (A slot) (Cc slot.1)) →
+    (∀ slot : OddSlot, WeakPositiveIdentified (A slot) (Cc slot.val)) →
   ∀ Cpath : ℝ, 0 ≤ Cpath →
     (∀ slot : OddSlot, HasRealSchurBudget (massConjugatedMatrix π (fun v u =>
       ∑ hh ∈ Finset.range (H + 1), weakPositiveMatrix (A slot) hh v u)) Cpath) →
@@ -959,9 +959,9 @@ theorem weak_positive_response_jet_of_ingredients
     i hi hit K hK t g r hin hvalue
   obtain ⟨hgeo, ⟨A⟩⟩ := hMf M (by omega) D hDα hDq hDΛ hDζ hstream hband hterm
     PW Dm stage hc i hi hit
-  let π : CompIn (stage i).comps → ℝ := fun v => weakMass D N J η v.1
+  let π : CompIn (stage i).comps → ℝ := fun v => weakMass D N J η v.val
   let Rout := readoutCLM i (D.eps (i - 1)) η π
-    (fun v : CompIn (stage (i - 1)).comps => weakMass D N J η v.1)
+    (fun v : CompIn (stage (i - 1)).comps => weakMass D N J η v.val)
   let f := weakReadoutStep i η (stage i) (stage (i - 1)) g
   have hR : ‖Rout‖ ≤ Cr := hMr M (by omega) D hDα hDq hDΛ hDζ hstream hband hterm
     PW Dm stage CcR hc hl i hi hit
@@ -977,7 +977,7 @@ theorem weak_positive_response_jet_of_ingredients
       (i - 1)) (A slot))
     (fun slot => hidentify N (J * R) (Lr + 3) P D Dm j₀ bw i (stage i) π slot (D.eps (i - 1)) (A
       slot)
-      sX sZ (CcR i slot.1) (hl i hi hit slot.1 slot.2)) (weakPositivePathCost P) hpath
+      sX sZ (CcR i slot.val) (hl i hi hit slot.val slot.property)) (weakPositivePathCost P) hpath
     (fun slot => hpaths N (J * R) (Lr + 3) P D Dm j₀ bw i (stage i) π slot (D.eps (i - 1)) (A slot))
     K hK t f (r.map Rout) hmapped hmv
   have hsize : representedSize s (K + N) (D.eps (i - 1)) (r.map Rout) ≤
@@ -1121,7 +1121,7 @@ def weakParentParameters {B : WeakParentBase} (R : WeakParentMenu B)
 /-- The weight of each component in the selected weak stage. -/
 abbrev weakParentMass {B : WeakParentBase} {R : WeakParentMenu B} {sX sZ : ℕ}
     (C : WeakParentCase R sX sZ) : CompIn C.G.comps → ℝ :=
-  fun v => weakMass C.D R.N R.J R.η v.1
+  fun v => weakMass C.D R.N R.J R.η v.val
 
 /-- The matrix majorant obtained by pricing the records with the weak component weights. -/
 abbrev weakParentPrice {B : WeakParentBase} {R : WeakParentMenu B} {sX sZ : ℕ}
@@ -1135,26 +1135,26 @@ structure WeakParentNativeFacts {B : WeakParentBase} {R : WeakParentMenu B} {sX 
   empty_zero : R.R = 0 → ∀ v u, IsEmpty (C.G.fam.Γ v u)
   mass_pos : ∀ v, 0 < weakParentMass C v
   depth : C.G.fam.HasDepthAtMost (R.J * R.R)
-  cap : ∀ slot v u d, weakParentCap R < d.1 →
+  cap : ∀ slot v u d, weakParentCap R < d.val →
     (weakPositiveNativeData C.i C.G slot).edge v u d = []
-  transverse : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.1)
-      (weakSlotRight C.D C.i slot.1) (weakPositiveNativeData C.i C.G slot).edge v u d,
-    ∀ α, IsTransverseOn (pulseParallel slot.1)
-      (Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1)) (γ.coeff α)
-  measurable : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.1)
-      (weakSlotRight C.D C.i slot.1) (weakPositiveNativeData C.i C.G slot).edge v u d,
+  transverse : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.val)
+      (weakSlotRight C.D C.i slot.val) (weakPositiveNativeData C.i C.G slot).edge v u d,
+    ∀ α, IsTransverseOn (pulseParallel slot.val)
+      (Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val)) (γ.coeff α)
+  measurable : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.val)
+      (weakSlotRight C.D C.i slot.val) (weakPositiveNativeData C.i C.G slot).edge v u d,
     ∀ α X z, Measurable fun t => γ.coeff α t X z
-  smooth : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.1)
-      (weakSlotRight C.D C.i slot.1) (weakPositiveNativeData C.i C.G slot).edge v u d,
-    ∀ α, ∀ t ∈ Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1),
+  smooth : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.val)
+      (weakSlotRight C.D C.i slot.val) (weakPositiveNativeData C.i C.G slot).edge v u d,
+    ∀ α, ∀ t ∈ Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val),
       IsBoxSmooth (weakParentSlow R + 4 * (R.J * R.R + 1) * (R.N + weakParentCap R) ^ 2)
         (max (weakParentFast R) (weakParentFast R + 2) + R.J * R.R * weakParentCap R +
           2 * R.N + 2 * weakParentCap R) (γ.coeff α t)
   source : ∀ S : ℝ, HasRealSchurBudget (weakParentPrice C) S → ∀ slot,
     IsScaledJetEnvelope (weakParentMass C)
-      (windowEdges (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1)
+      (windowEdges (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val)
         (weakPositiveNativeData C.i C.G slot).edge)
-      (Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1)) 1 Cj
+      (Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val)) 1 Cj
       (weakParentSlow R + 4 * (R.J * R.R + 1) * (R.N + weakParentCap R) ^ 2)
       (max (weakParentFast R) (weakParentFast R + 2) + R.J * R.R * weakParentCap R +
         2 * R.N + 2 * weakParentCap R) (weakParentPrice C) S
@@ -1175,7 +1175,7 @@ def WeakParentUniformFactStatement
 def WeakParentGeometryStatement (scope : ℕ → Prop := fun _ => True) : Prop :=
   WeakParentUniformFactStatement (fun {_B} _R => {c : ℝ // 1 ≤ c})
     (fun {_B} R c {_sX _sZ} C => WeakPositiveGeometry
-      (weakParentParameters R 0 0 0 0 c.1 le_rfl c.2) C.i C.G) scope
+      (weakParentParameters R 0 0 0 0 c.val le_rfl c.property) C.i C.G) scope
 
 /-- Time measurability, box smoothness, transversality,
 positive masses, capped orders and source jets of the actual context. -/
@@ -1186,16 +1186,16 @@ def WeakParentNativeFactsStatement (scope : ℕ → Prop := fun _ => True) : Pro
 /-- Both record-majorant sums at every weak stage. -/
 def WeakParentMassSumsStatement (scope : ℕ → Prop := fun _ => True) : Prop :=
   WeakParentUniformFactStatement (fun {_B} _R => {S : ℝ // 0 ≤ S})
-    (fun {_B} _R S {_sX _sZ} C => HasRealSchurBudget (weakParentPrice C) S.1) scope
+    (fun {_B} _R S {_sX _sZ} C => HasRealSchurBudget (weakParentPrice C) S.val) scope
 
 /-- Metric and drift constants and the capped original-window
 setting plus both recurrences, from the three separate certificates. -/
 def WeakParentSettingAssemblyStatement (scope : ℕ → Prop := fun _ => True) : Prop :=
   WeakParentUniformFactStatement (fun {_B} _R => (ℕ → ℝ) × (ℕ → ℝ))
     (fun {_B} R g {_sX _sZ} C => ∀ (c : {c : ℝ // 1 ≤ c}) (Cj : ℕ → ℕ → ℝ) (S : {S : ℝ // 0 ≤ S}),
-      let P := weakParentParameters R g.1 g.2 Cj S.1 c.1 S.2 c.2
+      let P := weakParentParameters R g.1 g.2 Cj S.val c.val S.property c.property
       WeakPositiveGeometry P C.i C.G → WeakParentNativeFacts C Cj →
-      HasRealSchurBudget (weakParentPrice C) S.1 →
+      HasRealSchurBudget (weakParentPrice C) S.val →
       Nonempty (∀ slot, WeakPositiveSlot P C.i C.G (weakParentMass C) slot)) scope
 
 /-- The factory on a specified number of weak passages. Scope `J=1` is the root stage alone;
@@ -1221,7 +1221,7 @@ def WeakParentSettingStatementOn (scope : ℕ → Prop) : Prop :=
     ∀ i, M < i → i ≤ M + Jw →
       WeakPositiveGeometry P i (stage i) ∧
       Nonempty (∀ slot : OddSlot, WeakPositiveSlot P i (stage i)
-        (fun v => weakMass D Nw Jw η₀ v.1) slot)
+        (fun v => weakMass D Nw Jw η₀ v.val) slot)
 
 /-- The exact factory from four bounded analytic and geometric ingredients. -/
 theorem weak_parent_setting_on_of_ingredients (scope : ℕ → Prop)
@@ -1248,7 +1248,7 @@ theorem weak_parent_setting_on_of_ingredients (scope : ℕ → Prop)
   obtain ⟨Cj, hn⟩ := hn sX sZ (by omega) (by omega)
   obtain ⟨S, hm⟩ := hm sX sZ (by omega) (by omega)
   obtain ⟨g, ha⟩ := ha sX sZ (by omega) (by omega)
-  let P := weakParentParameters R g.1 g.2 Cj S.1 c.1 S.2 c.2
+  let P := weakParentParameters R g.1 g.2 Cj S.val c.val S.property c.property
   refine ⟨P, 1, 400, le_rfl, by norm_num, ?_⟩
   intro j₀ hcarrier
   obtain ⟨Mg, hg⟩ := hg j₀

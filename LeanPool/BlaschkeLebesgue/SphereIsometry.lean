@@ -28,8 +28,8 @@ namespace BlaschkeLebesgue
     simp only [mem_sphere, dist_zero_right, e.symm.norm_map, u.norm_eq_one]⟩
   left_inv u := by apply Subtype.ext; exact e.symm_apply_apply (u : Space)
   right_inv u := by apply Subtype.ext; exact e.apply_symm_apply (u : Space)
-  continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (e.continuous.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (e.symm.continuous.comp continuous_subtypeVal).subtype_mk _
 
 theorem sphereIsometry_val (e : Space ≃ₗᵢ[ℝ] Space) (u : UnitSphere) :
     (sphereIsometry e u : Space) = e (u : Space) := rfl

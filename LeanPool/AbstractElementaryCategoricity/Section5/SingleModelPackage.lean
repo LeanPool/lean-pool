@@ -291,7 +291,7 @@ theorem exists_directed_union_cover (_hμ : μ ∈ P.eligible) (S : DirectedSyst
   have hge : μ ≤ Model.card L.obj :=
     (hcard i₀).symm.le.trans (Cardinal.mk_le_of_injective (L.canon i₀).injective)
   have hle : Model.card L.obj ≤ μ := by
-    have hsurj : Function.Surjective (fun p : A => L.canon p.1.1 p.1.2) := by
+    have hsurj : Function.Surjective (fun p : A => L.canon p.val.1 p.val.2) := by
       intro x
       obtain ⟨i, y, rfl⟩ := L.joint x
       obtain ⟨p, hp, k, hik, hpk, h⟩ := hcovA i y

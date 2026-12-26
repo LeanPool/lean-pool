@@ -293,11 +293,11 @@ omit [BorelSpace E] [BorelSpace F] [MeasurableSpace E] [MeasurableSpace F] in
 theorem sumMem {ι : Type*} (s : Finset ι) {T : ι → (Vec 2 → F) → (Vec 2 → E)} {C Cf : ι → ℝ}
     {A : ∀ i ∈ s, TorusAdj (T i) m R Kc (C i)} (hA : ∀ i (hi : i ∈ s), (A i hi).FBound ρ (Cf i)) :
     (TorusAdj.sumMem s A).FBound ρ (∑ i ∈ s, Cf i) := by
-  have h := FBound.sum (Finset.univ : Finset s) (T := fun i : s => T i.1)
-    (C := fun i : s => C i.1) (Cf := fun i : s => Cf i.1) (A := fun i => A i.1 i.2)
-    (fun i => hA i.1 i.2)
+  have h := FBound.sum (Finset.univ : Finset s) (T := fun i : s => T i.val)
+    (C := fun i : s => C i.val) (Cf := fun i : s => Cf i.val) (A := fun i => A i.val i.property)
+    (fun i => hA i.val i.property)
   have h2 := (h.mono le_rfl le_rfl (le_of_eq (by rw [Finset.sum_coe_sort s C]) :
-    (∑ i : s, C i.1) ≤ ∑ i ∈ s, C i)).mono_const (le_of_eq (Finset.sum_coe_sort s Cf))
+    (∑ i : s, C i.val) ≤ ∑ i ∈ s, C i)).mono_const (le_of_eq (Finset.sum_coe_sort s Cf))
   unfold TorusAdj.sumMem
   exact ofOp _ h2
 

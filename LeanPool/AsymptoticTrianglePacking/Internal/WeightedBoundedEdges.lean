@@ -151,7 +151,7 @@ theorem exists_kernel_vector {F : Finset (Finset V)} {k : ℕ} (hk : ∀ t ∈ F
     push Not at hcon
     apply hu0
     funext t
-    have := hcon t.1 t.2
+    have := hcon t.val t.property
     simpa using this
   · intro x hx
     have hker0 := congrFun huker ⟨x, hx⟩
@@ -162,7 +162,7 @@ theorem exists_kernel_vector {F : Finset (Finset V)} {k : ℕ} (hk : ∀ t ∈ F
           rw [Finset.sum_filter, ← Finset.sum_coe_sort F
             (fun s => if x ∈ s then (if h : s ∈ F then u ⟨s, h⟩ else 0) else 0)]
           refine Finset.sum_congr rfl fun t _ => ?_
-          by_cases h : (x : V) ∈ (t : Finset V) <;> simp [h, t.2]
+          by_cases h : (x : V) ∈ (t : Finset V) <;> simp [h, t.property]
       _ = 0 := hker0
 
 /-- **One rounding step.**  Given a fractional selection with a nonempty floating set, there is
@@ -477,7 +477,7 @@ theorem card_pairClosure_le (T : Finset V) : (pairClosure T).card ≤ 1 + T.card
     · exact Finset.mem_insert_self _ _
     refine Finset.mem_insert_of_mem ?_
     interval_cases h : s.card
-    · exact absurd (Finset.card_eq_zero.mp h) (Finset.nonempty_iff_ne_empty.mp ⟨a, ha⟩)
+    · exact absurd (Finset.card_eq_zero.mp h) (Finset.ne_empty_of_mem ha)
     · obtain ⟨b, hb⟩ := Finset.card_eq_one.mp h
       subst hb
       refine Finset.mem_image.mpr ⟨(b, b), Finset.mem_product.mpr

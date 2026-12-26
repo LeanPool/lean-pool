@@ -43,10 +43,10 @@ theorem meanReduction_pointwise (F : Frame D hr Dm bw j₀) {dZ dRep dUh : F.Fie
       divE (fun y => menuGFlux F.Mn F.G F.m F.N F.p F.depth F.CcT F.aZ v t y) x -
       divE (fun y => WithLp.ofLp (F.lastFlux v t y)) x = F.meanDiv t x v := by
   set Hc := menuCovPrimitive D F.Mn F.m t with hHc
-  set g : Fin 2 → Vec 2 → hr v.1.root := fun j y =>
+  set g : Fin 2 → Vec 2 → hr v.val.root := fun j y =>
     menuGFlux F.Mn F.G F.m F.N F.p F.depth F.CcT F.aZ v t y j with hg_def
-  set u : Fin 2 → Vec 2 → hr v.1.root := fun j y => WithLp.ofLp (F.upsilon v t y) j with hu_def
-  set l : Fin 2 → Vec 2 → hr v.1.root := fun j y => WithLp.ofLp (F.lastFlux v t y) j with hl_def
+  set u : Fin 2 → Vec 2 → hr v.val.root := fun j y => WithLp.ofLp (F.upsilon v t y) j with hu_def
+  set l : Fin 2 → Vec 2 → hr v.val.root := fun j y => WithLp.ofLp (F.lastFlux v t y) j with hl_def
   have hg : ∀ j, ContDiff ℝ ((4 * F.p + 2 : ℕ) : WithTop ℕ∞) (g j) := fun j =>
     meanReduction_component ((hR.readoutFluxRegularity v).smooth t ht) j
   have hu : ∀ j, ContDiff ℝ ((2 * F.p + 2 : ℕ) : WithTop ℕ∞) (u j) := fun j =>
@@ -56,7 +56,7 @@ theorem meanReduction_pointwise (F : Frame D hr Dm bw j₀) {dZ dRep dUh : F.Fie
       ((hR.fluxes F.lastFlux (by simp) v).smooth t ht) j
     simpa [hl_def] using this
   have hQg : ∀ j, ContDiff ℝ ((2 * F.p + 2 : ℕ) : WithTop ℕ∞) (covPolyQ Hc F.p (g j)) := fun j =>
-    (AVRegularity.CycleComparison.Coarse.ConstCoefOp.covPolyQ (E := hr v.1.root) Hc F.p).reg
+    (AVRegularity.CycleComparison.Coarse.ConstCoefOp.covPolyQ (E := hr v.val.root) Hc F.p).reg
       (2 * F.p + 2) (g j) (by
         have : 2 * F.p + 2 + 2 * F.p = 4 * F.p + 2 := by omega
         rw [this]; exact hg j)
@@ -66,7 +66,7 @@ theorem meanReduction_pointwise (F : Frame D hr Dm bw j₀) {dZ dRep dUh : F.Fie
     contDiff_pi.mpr fun j => (hg j).of_le (Nat.cast_le.mpr (by omega))
   have hQcomp : ∀ y j, covPolyQ Hc F.p (fun z => menuGFlux F.Mn F.G F.m F.N F.p F.depth F.CcT
       F.aZ v t z) y j = covPolyQ Hc F.p (g j) y := fun y j =>
-    covProj_covPolyQ Hc (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => hr v.1.root) j)
+    covProj_covPolyQ Hc (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => hr v.val.root) j)
       F.p hGpi y
   have hQpi : ContDiff ℝ ((2 * F.p : ℕ) : WithTop ℕ∞)
       (covPolyQ Hc F.p (fun z => menuGFlux F.Mn F.G F.m F.N F.p F.depth F.CcT F.aZ v t z)) :=
@@ -82,14 +82,14 @@ theorem meanReduction_pointwise (F : Frame D hr Dm bw j₀) {dZ dRep dUh : F.Fie
   have hPQ : ∀ z j, covPolyP Hc F.p (covPolyQ Hc F.p (fun y => menuGFlux F.Mn F.G F.m F.N F.p
       F.depth F.CcT F.aZ v t y)) z j = covPolyP Hc F.p (covPolyQ Hc F.p (g j)) z := fun z j => by
     have := covProj_covPolyP Hc
-      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => hr v.1.root) j) F.p hQpi z
+      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => hr v.val.root) j) F.p hQpi z
     have e : (fun y => covPolyQ Hc F.p (fun z => menuGFlux F.Mn F.G F.m F.N F.p F.depth F.CcT
           F.aZ v t z) y j) = covPolyQ Hc F.p (g j) := funext fun y => hQcomp y j
     simpa [e] using this
   have hPU : ∀ z j, covPolyP Hc F.p (fun y => WithLp.ofLp (F.upsilon v t y)) z j =
       covPolyP Hc F.p (u j) z := fun z j =>
     covProj_covPolyP Hc
-      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => hr v.1.root) j) F.p hUpi z
+      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => hr v.val.root) j) F.p hUpi z
   have hmean : ∀ z j, WithLp.ofLp (F.mean v t z) j = g j z -
       covPolyP Hc F.p (covPolyQ Hc F.p (g j)) z - covPolyP Hc F.p (u j) z - l j z := fun z j => by
     simp only [Frame.mean, toFluxL, menuMeanFluxF, Pi.sub_apply, ← hHc, hPQ, hPU, hl_def,
@@ -229,11 +229,11 @@ theorem macroWeakFromStrong : MacroWeakFromStrongStatement := by
     meanReduction_component (K := 1) (hMB.smooth s hs) k
   have hAp : ∀ s ∈ Set.Icc F.tp F.tf, ∀ k, IsZ2Periodic
       (fun y => WithLp.ofLp (F.macroFluxField w s y) k) := fun s hs k n x =>
-    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.1.root) => WithLp.ofLp z k) (hMA.periodic s hs
+    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.val.root) => WithLp.ofLp z k) (hMA.periodic s hs
       n x)
   have hBp : ∀ s ∈ Set.Icc F.tp F.tf, ∀ k, IsZ2Periodic
       (fun y => WithLp.ofLp (F.mean w s y) k) := fun s hs k n x =>
-    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.1.root) => WithLp.ofLp z k) (hMB.periodic s hs
+    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.val.root) => WithLp.ofLp z k) (hMB.periodic s hs
       n x)
   have hcont : ∀ s ∈ Set.Icc F.tp F.tf, Continuous (fun x =>
       -(∑ k : Fin 2, streamVel (D.Φ (F.m - 1)) s x k *
@@ -241,7 +241,7 @@ theorem macroWeakFromStrong : MacroWeakFromStrongStatement := by
         - D.κ (F.m - 1) * ∑ k : Fin 2, inner ℝ (gradE (fun y => F.aRep s y w) x k)
           (gradE φ x k)
         - ∑ k : Fin 2, inner ℝ (WithLp.ofLp (F.macroFluxField w s x) k +
-          WithLp.ofLp (F.mean w s x) k) (gradE φ x k) + inner ℝ (0 : hr w.1.root) (φ x)) :=
+          WithLp.ofLp (F.mean w s x) k) (gradE φ x k) + inner ℝ (0 : hr w.val.root) (φ x)) :=
     fun s hs => macroWeak_spatial_continuous _ _ _ _ _ _ ((hA2 s hs).of_le (by norm_num))
       (hbC s hs) (fun k => (hA1 s hs k).continuous) (fun k => (hB1 s hs k).continuous) hφ1
   have hspatial : ∀ᵐ s ∂(volume.restrict (Set.Ioc F.tp t)),
@@ -251,7 +251,7 @@ theorem macroWeakFromStrong : MacroWeakFromStrongStatement := by
         - D.κ (F.m - 1) * ∑ k : Fin 2, inner ℝ (gradE (fun y => F.aRep s y w) x k)
           (gradE φ x k)
         - ∑ k : Fin 2, inner ℝ (WithLp.ofLp (F.macroFluxField w s x) k +
-          WithLp.ofLp (F.mean w s x) k) (gradE φ x k) + inner ℝ (0 : hr w.1.root) (φ x))) =
+          WithLp.ofLp (F.mean w s x) k) (gradE φ x k) + inner ℝ (0 : hr w.val.root) (φ x))) =
       ∫ x in AVenhance.unitCube, inner ℝ (dRep s x w) (φ x) := by
     have h1 : ∀ᵐ s ∂(volume.restrict (Set.Ioc F.tp t)),
         ∀ x v, F.macroResidual dRep s x v = F.meanDiv s x v :=
@@ -395,7 +395,7 @@ theorem liftResidualWeak_nondeg : LiftResidualWeakStatementNondeg := by
     meanReduction_component (K := 1) (hMA.smooth s hs) k
   have hAp : ∀ s ∈ Set.Icc F.tp F.tf, ∀ k, IsZ2Periodic
       (fun y => WithLp.ofLp (F.plain w s y) k) := fun s hs k n x =>
-    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.1.root) => WithLp.ofLp z k) (hMA.periodic s hs
+    congrArg (fun z : PiLp 2 (fun _ : Fin 2 => hr w.val.root) => WithLp.ofLp z k) (hMA.periodic s hs
       n x)
   have hspatial : ∀ᵐ s ∂(volume.restrict (Set.Ioc F.tp t)),
       (∫ x in AVenhance.unitCube,
@@ -470,7 +470,7 @@ theorem roStr_component (F : Frame D hr Dm bw j₀) (dZ dRep dUh : F.Field)
     ∀ᵐ t ∂(volume.restrict (Set.Icc F.tp F.tf)), ∀ x,
       F.coarseRes dZ t x v = divE (fun y => WithLp.ofLp (F.readFlux v t y)) x := by
   have hData := roStr_frame_data F dZ dRep dUh hReg v
-  have hweak : ∀ t ∈ Set.Icc F.tp F.tf, ∀ φ : Vec 2 → hr v.1.root, ContDiff ℝ (⊤ : ℕ∞) φ →
+  have hweak : ∀ t ∈ Set.Icc F.tp F.tf, ∀ φ : Vec 2 → hr v.val.root, ContDiff ℝ (⊤ : ℕ∞) φ →
       AVenhance.IsZ2Periodic φ →
       CoupledWeakIdentity (volume.restrict AVenhance.unitCube) (D.κ (F.m - 1)) F.tp t
         (streamVel (D.Φ (F.m - 1))) (fun x => F.aZ t x v) (fun x => F.aZ F.tp x v) φ
@@ -704,7 +704,7 @@ structure NativeUniformCoeff {V W : Type*} [NormedAddCommGroup V] [NormedSpace �
     (a b : ℝ) (K : ℕ) (A : ℝ → Vec 2 → V →L[ℝ] W) : Prop where
   smooth : ∀ t ∈ Icc a b, ContDiff ℝ (K : ℕ) (A t)
   periodic : ∀ t ∈ Icc a b, IsZ2Periodic (A t)
-  measurable : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => A z.1.1 z.1.2)
+  measurable : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => A z.val.1 z.val.2)
   bound : ∀ n ≤ K, ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x, ‖iteratedFDeriv ℝ n (A t) x‖ ≤ C
 
 /-- An ordered derivative word is bounded by the norm of the iterated derivative. -/

@@ -41,10 +41,10 @@ theorem exists_glued_window_modification
     ∀ (X : ↥I → Ω → S), (∀ u, Measurable (X u)) →
     ∀ (Y : ∀ n : ℕ, Ω → C(↥{u : ↥I | abs (u : ℝ) ≤ (n : ℝ) + 1}, S)),
     (∀ n, Measurable (Y n)) →
-    (∀ n u, ∀ᵐ ω ∂μ, Y n ω u = X u.1 ω) →
+    (∀ n u, ∀ᵐ ω ∂μ, Y n ω u = X u.val ω) →
     ∃ (E : Set Ω), MeasurableSet E ∧ μ E = 1 ∧
       ∃ H : E → C(↥I, S), Measurable H ∧
-        ∀ u, ∀ᵐ ω ∂(μ.comap (Subtype.val : E → Ω)), H ω u = X u ω.1 := by
+        ∀ u, ∀ᵐ ω ∂(μ.comap (Subtype.val : E → Ω)), H ω u = X u ω.val := by
   classical
   intro I hI X _hX Y hY hmod
   let : LocallyCompactSpace ↥I := hI.locallyCompactSpace
@@ -58,18 +58,18 @@ theorem exists_glued_window_modification
   choose D hDc hDd using fun n => TopologicalSpace.exists_countable_dense ↥(K n)
   let : ∀ n, Countable ↥(D n) := fun n => (hDc n).to_subtype
   let E : Set Ω := {ω | ∀ n, ∀ q : D n,
-    Y n ω q.1 = Y (n + 1) ω ⟨q.1.1, hK (Nat.le_succ n) q.1.2⟩}
+    Y n ω q.val = Y (n + 1) ω ⟨q.val.val, hK (Nat.le_succ n) q.val.property⟩}
   -- Intersect the countably many measurable dense-point agreement events.
   have hEm : MeasurableSet E := by
     simp only [E, ofPred_forall]
     refine MeasurableSet.iInter fun n => MeasurableSet.iInter fun q => ?_
     exact measurableSet_eq_fun
-      ((ContinuousMap.measurable_eval q.1).comp (hY n))
+      ((ContinuousMap.measurable_eval q.val).comp (hY n))
       ((ContinuousMap.measurable_eval _).comp (hY (n + 1)))
   have hEae : ∀ᵐ ω ∂μ, ω ∈ E := by
     refine ae_all_iff.2 fun n => ae_all_iff.2 fun q => ?_
-    filter_upwards [hmod n q.1,
-      hmod (n + 1) ⟨q.1.1, hK (Nat.le_succ n) q.1.2⟩] with ω hn hnext
+    filter_upwards [hmod n q.val,
+      hmod (n + 1) ⟨q.val.val, hK (Nat.le_succ n) q.val.property⟩] with ω hn hnext
     exact hn.trans hnext.symm
   have hEone : μ E = 1 := (prob_compl_eq_zero_iff hEm).1 (mem_ae_iff.1 hEae)
   -- Continuity extends adjacent-window agreement from the dense sets.
@@ -77,8 +77,8 @@ theorem exists_glued_window_modification
       Y n ω ⟨q, hq⟩ = Y (n + 1) ω ⟨q, hK (Nat.le_succ n) hq⟩ := by
     intro ω hω n
     have hnext : Continuous fun q : K n =>
-        Y (n + 1) ω ⟨q.1, hK (Nat.le_succ n) q.2⟩ :=
-      (Y (n + 1) ω).continuous.comp (continuous_subtype_val.subtype_mk _)
+        Y (n + 1) ω ⟨q.val, hK (Nat.le_succ n) q.property⟩ :=
+      (Y (n + 1) ω).continuous.comp (continuous_subtypeVal.subtype_mk _)
     have heq := (hDd n).denseRange_val.equalizer (Y n ω).continuous hnext
       (funext fun q => hω n q)
     intro q hq
@@ -107,11 +107,11 @@ theorem exists_glued_window_modification
     obtain ⟨n, hn⟩ := exists_nat_gt (abs (q : ℝ))
     have hlt : abs (q : ℝ) < (n : ℝ) + 1 := hn.trans (lt_add_one _)
     refine ⟨n, mem_of_superset
-      ((isOpen_lt continuous_subtype_val.abs continuous_const).mem_nhds hlt) ?_⟩
+      ((isOpen_lt continuous_subtypeVal.abs continuous_const).mem_nhds hlt) ?_⟩
     exact fun u hu => le_of_lt hu
   let H : E → C(↥I, S) := fun ω =>
-    ContinuousMap.liftCover K (fun n => Y n ω.1) (hcompat ω.1 ω.2) hnhds
-  have hH : ∀ (ω : E) n (q : K n), H ω q.1 = Y n ω.1 q := by
+    ContinuousMap.liftCover K (fun n => Y n ω.val) (hcompat ω.val ω.property) hnhds
+  have hH : ∀ (ω : E) n (q : K n), H ω q.val = Y n ω.val q := by
     intro ω n q
     exact ContinuousMap.liftCover_coe q
   refine ⟨E, hEm, hEone, H, ?_, ?_⟩
@@ -119,10 +119,10 @@ theorem exists_glued_window_modification
   · refine ContinuousMap.measurable_iff_eval.2 fun q => ?_
     obtain ⟨n, hn⟩ := hnhds q
     have hq : q ∈ K n := mem_of_mem_nhds hn
-    have heval : (fun ω : E => H ω q) = fun ω => Y n ω.1 ⟨q, hq⟩ :=
+    have heval : (fun ω : E => H ω q) = fun ω => Y n ω.val ⟨q, hq⟩ :=
       funext fun ω => hH ω n ⟨q, hq⟩
     rw [heval]
-    exact ((ContinuousMap.measurable_eval _).comp (hY n)).comp measurable_subtype_coe
+    exact ((ContinuousMap.measurable_eval _).comp (hY n)).comp measurable_subtypeVal
   -- Pull the original modification equality back to the full-measure subtype.
   · intro u
     obtain ⟨n, hn⟩ := hnhds u

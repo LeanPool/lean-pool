@@ -124,7 +124,7 @@ theorem contractibleSpace_bundleInfinityNeighborhood (a : ℝ) (ha : 0 < a) :
       obtain ⟨b, hb, hKb⟩ := hbound K hK.2
       have hδ : 0 < a / (b + 1) := div_pos ha (by linarith)
       have hevent : ∀ᶠ p : I × N in 𝓝 (1, x), 1 - (p.1 : ℝ) < a / (b + 1) :=
-        (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).continuousAt
+        (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).continuousAt
           (isOpen_Iio.mem_nhds (by simpa using hδ))
       filter_upwards [hevent] with p hp
       by_cases hpt : p.1 = 1
@@ -154,7 +154,7 @@ theorem contractibleSpace_bundleInfinityNeighborhood (a : ℝ) (ha : 0 < a) :
           OnePoint.isOpen_compl_image_coe.mpr ⟨(hdisk b).isClosed, hdisk b⟩
         have hevent : ∀ᶠ p : I × N in 𝓝 (t, x),
             p.2.val ∉ (((↑) : V → OnePoint V) '' {v : V | ‖v.snd‖ ≤ b}) :=
-          (continuous_subtype_val.comp continuous_snd).continuousAt
+          (continuous_subtypeVal.comp continuous_snd).continuousAt
             (hopen.mem_nhds (by
               change x.val ∈ _
               rw [hx]
@@ -185,10 +185,10 @@ theorem contractibleSpace_bundleInfinityNeighborhood (a : ℝ) (ha : 0 < a) :
         rw [← hjv]
         apply (hprod.continuousAt_iff (g := H) (x := (t, vp))).mp
         have hscalar : ContinuousAt (fun p : I × U ↦ (1 - (p.1 : ℝ))⁻¹) (t, vp) :=
-          (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).continuousAt.inv₀
+          (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).continuousAt.inv₀
             (ne_of_gt (hden t ht))
         have hscaled := (continuous_bundleFiberScale F E).continuousAt.comp
-          (hscalar.prodMk (continuous_subtype_val.comp continuous_snd).continuousAt)
+          (hscalar.prodMk (continuous_subtypeVal.comp continuous_snd).continuousAt)
         apply (OnePoint.continuous_coe.continuousAt.comp hscaled).congr_of_eventuallyEq
         have hne : {s : I | s ≠ 1} ∈ 𝓝 t := isOpen_ne.mem_nhds ht
         have hevent : ∀ᶠ p : I × U in 𝓝 (t, vp), p.1 ≠ 1 :=

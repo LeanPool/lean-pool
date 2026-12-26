@@ -163,9 +163,9 @@ theorem grad_zero_on_null_preimage {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n
   obtain ⟨T, hT, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable
     (fun p : {p : (Fin n → ℝ) × (Fin n → ℝ) // (∀ i, p.1 i < p.2 i) ∧
         closure (openBox p.1 p.2 : Set (Fin n → ℝ)) ⊆ Ω} =>
-      (openBox p.1.1 p.1.2 : Set (Fin n → ℝ)))
-    (fun p => (openBox p.1.1 p.1.2).isOpen)
-  have hcov : (Ω : Set (Fin n → ℝ)) ⊆ ⋃ p ∈ T, (openBox p.1.1 p.1.2 : Set (Fin n → ℝ)) := by
+      (openBox p.val.1 p.val.2 : Set (Fin n → ℝ)))
+    (fun p => (openBox p.val.1 p.val.2).isOpen)
+  have hcov : (Ω : Set (Fin n → ℝ)) ⊆ ⋃ p ∈ T, (openBox p.val.1 p.val.2 : Set (Fin n → ℝ)) := by
     rw [hTU]
     intro x hx
     obtain ⟨a, b, hab, hcl, hxB⟩ := exists_openBox_closure_subset hx

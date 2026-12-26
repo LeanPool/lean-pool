@@ -100,9 +100,9 @@ theorem chPullRealize_surjectiveT (fs : W.template.FiniteSupport)
     (OCol83.phiH (hG Hc kd) I)
     (OCol83.phiH_comp (hG Hc kd) (hG_comp Hc kd) I)
     (OCol83.phiH_id (hG Hc kd) (hG_id Hc kd) I) t.pos
-  let k := U.1.card.pred
-  have hcard : U.1.card = k + 1 := chCardSuccPred U
-  let q := U.1.orderEmbOfFin hcard
+  let k := U.val.card.pred
+  have hcard : U.val.card = k + 1 := chCardSuccPred U
+  let q := U.val.orderEmbOfFin hcard
   have hq : StrictMono q := q.strictMono
   have hmono : StrictMono y := by
     intro a b hab
@@ -122,9 +122,9 @@ theorem chPullRealize_surjectiveT (fs : W.template.FiniteSupport)
   dsimp [label]
   apply SupportTerm.ext_of_label_eq (by rfl)
   intro a
-  change chPoint Hc kd U.1.card.pred (y a)
-    (U.1.orderEmbOfFin (chCardSuccPred U))
-    (U.1.orderEmbOfFin (chCardSuccPred U)).strictMono = t.pos a
+  change chPoint Hc kd U.val.card.pred (y a)
+    (U.val.orderEmbOfFin (chCardSuccPred U))
+    (U.val.orderEmbOfFin (chCardSuccPred U)).strictMono = t.pos a
   rw [chPoint_orderEmb Hc kd U (y a), hy a]
 
 /-- Substitution in the pulled-back realization is induced by `chMap`. -/
@@ -657,9 +657,9 @@ noncomputable def chPullNaturalPresentationT
     let tgt (z : β) : CJ :=
       (chPullTermT Hc kd fs (v z.1) (moved z.1)).pos z.2
     let Uc : Set CI := Set.range src
-    let choose (x : Uc) : β := Classical.choose (Set.mem_range.mp x.2)
-    have hchoose (x : Uc) : src (choose x) = x.1 :=
-      Classical.choose_spec (Set.mem_range.mp x.2)
+    let choose (x : Uc) : β := Classical.choose (Set.mem_range.mp x.property)
+    have hchoose (x : Uc) : src (choose x) = x.val :=
+      Classical.choose_spec (Set.mem_range.mp x.property)
     have hpatEq (z w : β) : src z = src w ↔ tgt z = tgt w := by
       rcases z with ⟨i, a⟩
       rcases w with ⟨j, b⟩

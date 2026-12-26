@@ -37,7 +37,7 @@ theorem one_sub_pow_le_exp_neg {r : ℝ} (_hr0 : 0 ≤ r) (hr1 : r ≤ 1) (n : �
   calc (1 - r) ^ n
       ≤ (Real.exp (-r)) ^ n :=
         pow_le_pow_left₀ h1r (Real.one_sub_le_exp_neg r) n
-    _ = Real.exp (↑n * (-r)) := (Real.exp_nat_mul (-r) n).symm
+    _ = Real.exp (↑n * (-r)) := (Real.exp_natCast_mul (-r) n).symm
     _ = Real.exp (-(↑n * r)) := by ring_nf
 
 /-! ## Product bounds for jump factors -/
@@ -113,6 +113,6 @@ theorem hasAcceleratedRate_of_geometric_decay
         apply mul_le_mul_of_nonneg_left _ (le_of_lt hL₀)
         exact pow_le_pow_left₀ (le_of_lt hr) hrate k
     _ = L₀ * Real.exp (-(↑k / Real.sqrt (L / μ))) := by
-        rw [← Real.exp_nat_mul]; congr 1; ring_nf
+        rw [← Real.exp_natCast_mul]; congr 1; ring_nf
 
 end PLAcceleratedNesterovLean

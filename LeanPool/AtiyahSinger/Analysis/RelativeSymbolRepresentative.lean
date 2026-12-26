@@ -346,9 +346,9 @@ private theorem exists_smooth_relative_cotangent_representative_of_noncompact
       VectorBundle.pullback ℂ (F := EuclideanSpace ℂ (Fin F.rank)) (E := F.Fiber) iU
     let := targetVectorBundle
     let sourceSmooth : IsSmoothComplexBundle (n := n) (r := E.rank) EU :=
-      isSmoothComplexBundle_pullback E.Fiber iU contMDiff_subtype_val
+      isSmoothComplexBundle_pullback E.Fiber iU contMDiff_subtypeVal
     let targetSmooth : IsSmoothComplexBundle (n := n) (r := F.rank) FU :=
-      isSmoothComplexBundle_pullback F.Fiber iU contMDiff_subtype_val
+      isSmoothComplexBundle_pullback F.Fiber iU contMDiff_subtypeVal
     let trivialSmooth : IsSmoothComplexBundle (n := n) (r := E.rank) TU := by
       constructor
       intro d f hd hf

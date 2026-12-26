@@ -21,7 +21,7 @@ namespace AVRegularity.CoupledEnergyPlane
 /-- An admissible coupling order fits inside the source component's reserved derivatives. -/
 theorem admissibleOrder_le_highReserve {index : Type*}
     (K : index → ℕ) (D : ℕ) (i j : index) (d : admissibleOrders K D i j) :
-    d.1 - 1 ≤ K j + 1 := by
+    d.val - 1 ≤ K j + 1 := by
   have hreserve := Variational.admissibleOrders_reserve K D i j d
   omega
 
@@ -60,9 +60,9 @@ theorem limitEdgeField_ae {K : ι → ℕ} {D : ℕ} {a b : ℝ} (hab : a ≤ b)
       planeCoefficientOperator (C.coupling i j d (clampPoint a b hab t))
         (C.coupling_continuous i j d _) (C.coupling_bound_nonneg i j d)
         (C.coupling_le i j d _)
-        (highTensorReadout (h := h) K j (d.1 - 1)
+        (highTensorReadout (h := h) K j (d.val - 1)
           (admissibleOrder_le_highReserve K D i j d) (W t)) := by
-  let T := highTensorReadout (h := h) K j (d.1 - 1)
+  let T := highTensorReadout (h := h) K j (d.val - 1)
     (admissibleOrder_le_highReserve K D i j d)
   have hp := coefficientTimeCLM_ae (volume.restrict (Set.Icc a b))
     ((C.reindex (clampPoint a b hab)).coupling i j d)
@@ -145,7 +145,7 @@ theorem limitFluxField_test_integral {K : ι → ℕ} {D : ℕ} {a b t : ℝ}
     (∫ s in a..t, inner ℝ (limitFluxField hab C hc W i F s) z) =
       (∑ j, ∑ d : admissibleOrders K D i j, ∫ s in a..t, ∫ x, inner ℝ
         (C.coupling i j d (clampPoint a b hab s) x
-          (((highTensorReadout (h := h) K j (d.1 - 1)
+          (((highTensorReadout (h := h) K j (d.val - 1)
             (admissibleOrder_le_highReserve K D i j d)).compLpL 2
               (volume.restrict (Set.Icc a b)) W) s x)) (z x)) +
       ∫ s in a..t, inner ℝ (F s) z := by
@@ -419,20 +419,20 @@ theorem fixedBandSobolevPrimitive_eq_sourcePrimitive_of_rhs {a b : ℝ} (hab : a
       (fixedBandPrimitive hab N ν (planeHkValueOperator K f) V D F g hg t) =
       planeBandSobolevPrimitive hab N K f S hS H hH t := by
   let P := hilbertBandHkOperator (E := E) N K
-  have hs : Set.uIcc a t.1 ⊆ Set.uIcc a b := by
+  have hs : Set.uIcc a t.val ⊆ Set.uIcc a b := by
     rw [Set.uIcc_of_le t.property.1, Set.uIcc_of_le hab]
     exact Set.Icc_subset_Icc le_rfl t.property.2
   have hi := (fixedBandRhs_intervalIntegrable hab N ν V D F g hg).mono_set hs
   change P (hilbertProjection N (planeHkValueOperator K f) +
-    ∫ s in a..t.1, fixedBandRhs N ν V D F g s) =
-      planeHkCutoff N K f + ∫ s in a..t.1, planeBandSobolevRhs N K S H s
+    ∫ s in a..t.val, fixedBandRhs N ν V D F g s) =
+      planeHkCutoff N K f + ∫ s in a..t.val, planeBandSobolevRhs N K S H s
   rw [map_add, ← P.intervalIntegral_comp_comm hi]
   have hf : P (hilbertProjection N (planeHkValueOperator K f)) = planeHkCutoff N K f :=
     hilbertBandHk_projection N K (planeHkValueOperator K f)
   rw [hf]
   congr 1
   apply intervalIntegral.integral_congr_ae_restrict
-  have hs' : Set.uIoc a t.1 ⊆ Set.Icc a b := by
+  have hs' : Set.uIoc a t.val ⊆ Set.Icc a b := by
     rw [Set.uIoc_of_le t.property.1]
     exact Set.Ioc_subset_Icc_self.trans (Set.Icc_subset_Icc le_rfl t.property.2)
   exact ae_restrict_of_ae_restrict_of_subset hs' hrhs
@@ -457,7 +457,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem coupling_projected_test_weak_limit {a b t : ℝ} (hab : a ≤ b) (ht : t ∈ Set.Icc a b)
     (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ) (i j : ι)
     (d : admissibleOrders K D i j)
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hAm : Measurable (fun p : Set.Icc a b × Vec 2 => A p.1 p.2))
@@ -469,20 +469,20 @@ theorem coupling_projected_test_weak_limit {a b t : ℝ} (hab : a ≤ b) (ht : t
       Tendsto (fun n => ell (higherBandBochner (φ n) K a b hab (u (φ n))))
         atTop (𝓝 (ell W))) (ψ : PlaneHk Set.univ 1 (h i)) :
     Tendsto (fun n => ∫ q in a..t, ∫ x, inner ℝ
-      (A q x (bandTensorOperator (E := h j) (φ n) (d.1 - 1)
+      (A q x (bandTensorOperator (E := h j) (φ n) (d.val - 1)
         (extendCurve hab (u (φ n)) q j) x))
       (bandGradientOperator (E := h i) (φ n) (planeHkValueOperator 1 ψ) x)) atTop
       (𝓝 (∫ q in a..t, ∫ x, inner ℝ
-        (A q x (((highTensorReadout (h := h) K j (d.1 - 1)
+        (A q x (((highTensorReadout (h := h) K j (d.val - 1)
           (admissibleOrder_le_highReserve K D i j d)).compLpL 2
             (volume.restrict (Set.Icc a b)) W) q x))
         (planeHkValueOperator 0 (planeGradientTensor ψ) x))) := by
-  have hr : d.1 - 1 ≤ K j + 1 := by
+  have hr : d.val - 1 ≤ K j + 1 := by
     have hh := AVRegularity.CoupledEnergyPlane.Variational.admissibleOrders_reserve K D i j d
     omega
   have hz := (tendsto_bandGradient_planeH1_value ψ).comp hφ.tendsto_atTop
   exact bandTensor_coefficient_integral_weak_limit hab
-    (show a ∈ Set.Icc a b from ⟨le_rfl, hab⟩) ht ht.1 K j (d.1 - 1) hr A hAm
+    (show a ∈ Set.Icc a b from ⟨le_rfl, hab⟩) ht ht.1 K j (d.val - 1) hr A hAm
     (fun q hq => (hAc q hq).continuous) (coefficientSeminorm ρ (K i) a b A).toReal
     ENNReal.toReal_nonneg (fun q hq x => sourceCoefficient_norm_le ρ hρ (K i) a b A hA q hq x)
     u φ W R hu hw (fun n => bandGradientOperator (E := h i) (φ n) (planeHkValueOperator 1 ψ))
@@ -561,7 +561,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem coupling_clampedOperator_test_weak_limit {a b t : ℝ} (hab : a ≤ b) (ht : t ∈ Set.Icc a b)
     (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ) (i j : ι)
     (d : admissibleOrders K D i j)
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hAm : Measurable (fun p : Set.Icc a b × Vec 2 => A p.1 p.2))
@@ -578,11 +578,11 @@ theorem coupling_clampedOperator_test_weak_limit {a b t : ℝ} (hab : a ≤ b) (
         (ENNReal.toReal_nonneg : 0 ≤ (coefficientSeminorm ρ (K i) a b A).toReal)
         (fun x => sourceCoefficient_norm_le ρ hρ (K i) a b A hA
           _ (clampPoint a b hab q).property x)
-        (bandTensorOperator (E := h j) (φ n) (d.1 - 1)
+        (bandTensorOperator (E := h j) (φ n) (d.val - 1)
           (extendCurve hab (u (φ n)) q j)))
       (bandGradientOperator (E := h i) (φ n) (planeHkValueOperator 1 ψ))) atTop
       (𝓝 (∫ q in a..t, ∫ x, inner ℝ
-        (A q x (((highTensorReadout (h := h) K j (d.1 - 1)
+        (A q x (((highTensorReadout (h := h) K j (d.val - 1)
           (admissibleOrder_le_highReserve K D i j d)).compLpL 2
             (volume.restrict (Set.Icc a b)) W) q x))
         (planeHkValueOperator 0 (planeGradientTensor ψ) x))) := by
@@ -592,7 +592,7 @@ theorem coupling_clampedOperator_test_weak_limit {a b t : ℝ} (hab : a ≤ b) (
     (fun q hq => (hAc q hq).continuous)
     (ENNReal.toReal_nonneg : 0 ≤ (coefficientSeminorm ρ (K i) a b A).toReal)
     (fun q hq x => sourceCoefficient_norm_le ρ hρ (K i) a b A hA q hq x)
-    (fun q => bandTensorOperator (E := h j) (φ n) (d.1 - 1)
+    (fun q => bandTensorOperator (E := h j) (φ n) (d.val - 1)
       (extendCurve hab (u (φ n)) q j))
     (bandGradientOperator (E := h i) (φ n) (planeHkValueOperator 1 ψ))
   simp_rw [hi]
@@ -705,7 +705,7 @@ def coefficientWeakTestValue {K : ι → ℕ} {D : ℕ} {a b : ℝ} (hab : a ≤
       (planeHkValueOperator 0 (planeGradientTensor ψ) x)) -
     (∑ j, ∑ d : admissibleOrders K D i j, ∫ s in a..t, ∫ x, inner ℝ
       (C.coupling i j d (clampPoint a b hab s) x
-        (((highTensorReadout (h := h) K j (d.1 - 1)
+        (((highTensorReadout (h := h) K j (d.val - 1)
           (admissibleOrder_le_highReserve K D i j d)).compLpL 2
             (volume.restrict (Set.Icc a b)) W) s x))
       (planeHkValueOperator 0 (planeGradientTensor ψ) x)) -
@@ -818,7 +818,7 @@ forcing. -/
 def sourceWeakTestValue (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i j, ∀ d : admissibleOrders K D i j, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (ν : ℝ) (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -835,7 +835,7 @@ def sourceWeakTestValue (K : ι → ℕ) (D : ℕ) (a b : ℝ)
         (volume.restrict (Set.Icc a b)) W) q x)
       (planeHkValueOperator 0 (planeGradientTensor ψ) x)) -
     (∑ j, ∑ d : admissibleOrders K D i j, ∫ q in a..t, ∫ x, inner ℝ
-      (A i j d q x (((highTensorReadout (h := h) K j (d.1 - 1)
+      (A i j d q x (((highTensorReadout (h := h) K j (d.val - 1)
         (admissibleOrder_le_highReserve K D i j d)).compLpL 2
           (volume.restrict (Set.Icc a b)) W) q x))
       (planeHkValueOperator 0 (planeGradientTensor ψ) x)) -
@@ -852,7 +852,7 @@ theorem sourceProjectedCurve_test_tendsto {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -864,7 +864,7 @@ theorem sourceProjectedCurve_test_tendsto {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -912,7 +912,7 @@ theorem sourceProjectedCurve_test_converges {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -924,7 +924,7 @@ theorem sourceProjectedCurve_test_converges {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -956,7 +956,7 @@ theorem sourceProjectedCurve_scalarTrace {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -968,7 +968,7 @@ theorem sourceProjectedCurve_scalarTrace {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -1051,7 +1051,7 @@ local instance sourceFluxTimeModule (i : ι) (k : ℕ) (a b : ℝ) :
 def sourceSobolevFlux {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : admissibleOrders K D i j, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)

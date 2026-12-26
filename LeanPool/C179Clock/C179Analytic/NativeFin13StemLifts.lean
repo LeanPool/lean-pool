@@ -143,7 +143,7 @@ public theorem native_B1_fin13_forbidden_and_stem_lifts
   let d (j : Fin 13) : C(I, N) :=
     ⟨fun t => ⟨R j (P t), hRnz j t⟩, (hcont j).subtype_mk _⟩
   let e (j : Fin 13) : N := ⟨s j, hsnz j⟩
-  let f (z : N) : N := ⟨z.val ^ 2, pow_ne_zero 2 z.2⟩
+  let f (z : N) : N := ⟨z.val ^ 2, pow_ne_zero 2 z.property⟩
   have hcov : IsCoveringMap f := isCoveringMap_npow 2 (by norm_num : (2 : ℂ) ≠ 0)
   have hfit (j : Fin 13) : d j 0 = f (e j) := by
     apply Subtype.ext
@@ -151,12 +151,12 @@ public theorem native_B1_fin13_forbidden_and_stem_lifts
     rw [P.source, hs]
   choose l hLift hAt using fun j => StemReplay.exists_path_lifts hcov (d j) (e j) (hfit j)
   let W (j : Fin 13) : C(I, ℂ) :=
-    ⟨fun t => (l j t).val, continuous_subtype_val.comp (l j).continuous⟩
+    ⟨fun t => (l j t).val, continuous_subtypeVal.comp (l j).continuous⟩
   refine ⟨W, ?_, ?_⟩
   · intro j
     exact congrArg Subtype.val (hAt j)
   · intro j t
-    refine ⟨(l j t).2, ?_⟩
+    refine ⟨(l j t).property, ?_⟩
     exact congrArg Subtype.val (congrFun (hLift j) t)
 
 end C179Analytic

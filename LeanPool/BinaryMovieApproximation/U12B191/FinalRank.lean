@@ -30,7 +30,7 @@ theorem ingress_clock_iff (d : X → Bool) (f : RegularPath X) (h : fullReady (w
       d (atState n (wholeMovie f))=false ∧ d (atState (n+1) (wholeMovie f))=true := by
   let a := clockTime (wholeMovie f) n
   let b := clockTime (wholeMovie f) (n+1)
-  have j : Jump f (f.1 a) (f.1 b) b := first_is_jump (step_native_clock f h n)
+  have j : Jump f (f.val a) (f.val b) b := first_is_jump (step_native_clock f h n)
   rw [atState_native f h n,atState_native f h (n+1)]
   constructor
   · rintro ⟨x,e,hx,he,ja⟩
@@ -85,7 +85,7 @@ omit [MeasurableSpace X] in
 /-- Exact count of physical A→B ingresses and all color changes
 at every chronological microscopic prefix. -/
 theorem opposite_rank_clock (d : X → Bool) (f : RegularPath X) (h : fullReady (wholeMovie f))
-    (start : d (f.1 0) = true) (n : ℕ) :
+    (start : d (f.val 0) = true) (n : ℕ) :
     2 * (intervalIngress (opp d) f 0 (clockTime (wholeMovie f) n)).ncard +
         (d (atState n (wholeMovie f))).toNat =
       switches d (wholeMovie f) n + 1 := by

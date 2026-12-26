@@ -161,7 +161,7 @@ theorem planeRetained_literal_constructed_error_endpoint_price
         (_W : ChartWeights G v tw S ϖ (0 : Vec 2) n Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -649,7 +649,7 @@ theorem actualPreparation_torusWeakSolution_subwindow_unique (K : ι → ℕ) (K
     intro t _
     exact hvfull.smooth.comp (contDiff_const.prodMk contDiff_id)
   have hvm : Measurable (fun p : Set.Icc a b × Vec 2 => AVenhance.streamVel (Φ m) p.1 p.2) :=
-    hvfull.smooth.continuous.measurable.comp (measurable_subtype_coe.prodMap measurable_id)
+    hvfull.smooth.continuous.measurable.comp (measurable_subtypeVal.prodMap measurable_id)
   have hdiv : ∀ t ∈ Set.Icc a b, ∀ x, ∑ k : Fin 2,
       fderiv ℝ (AVenhance.streamVel (Φ m) t) x (basisVec k) k = 0 := by
     intro t _ x

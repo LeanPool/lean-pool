@@ -158,7 +158,7 @@ theorem uniformIntegrable_of_eventually_eq (hm : ∀ n, StronglyMeasurable[ℱ n
   refine ((integrable_of_localDensity hm hnn hρ K).uniformIntegrable_condExp ℱ.le).ae_eq
     fun n ↦ ?_
   rcases le_total n K with h | h
-  · exact hmart.2 n K h
+  · exact hmart.condExp_ae_eq n K h
   · rw [hK n h, condExp_of_stronglyMeasurable (ℱ.le n) ((hm K).mono (ℱ.mono h))
       (integrable_of_localDensity hm hnn hρ K)]
 

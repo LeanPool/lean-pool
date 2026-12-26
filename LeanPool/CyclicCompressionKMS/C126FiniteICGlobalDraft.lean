@@ -28,8 +28,8 @@ Diagonal entries are represented once, and every upper pair twice. -/
 def entryEquiv (d : ℕ) : Fin d ⊕ (Pair d × Bool) ≃ Fin d × Fin d where
   toFun
     | .inl i => (i,i)
-    | .inr (q,false) => (q.1.1,q.1.2)
-    | .inr (q,true) => (q.1.2,q.1.1)
+    | .inr (q,false) => (q.val.1,q.val.2)
+    | .inr (q,true) => (q.val.2,q.val.1)
   invFun ij := if hij : ij.1 < ij.2 then .inr (⟨ij,hij⟩,false)
     else if hji : ij.2 < ij.1 then .inr (⟨(ij.2,ij.1),hji⟩,true)
     else .inl ij.1
@@ -54,7 +54,7 @@ def entryEquiv (d : ℕ) : Fin d ⊕ (Pair d × Bool) ≃ Fin d × Fin d where
 theorem entry_partition {d : ℕ} {M : Type*} [AddCommMonoid M]
     (g : Fin d → Fin d → M) :
     (∑ i, ∑ j, g i j) = (∑ i, g i i) +
-      ∑ q : Pair d, (g q.1.1 q.1.2 + g q.1.2 q.1.1) := by
+      ∑ q : Pair d, (g q.val.1 q.val.2 + g q.val.2 q.val.1) := by
   have h := (entryEquiv d).sum_comp (fun ij : Fin d × Fin d => g ij.1 ij.2)
   simpa [entryEquiv, Fintype.sum_sum_type, Fintype.sum_prod_type,
     Fintype.sum_bool, add_comm] using h.symm
@@ -90,26 +90,26 @@ theorem outcome_card_real {d : ℕ} (hd : 0 < d) :
 /-- Every coordinate has exactly d-1 upper-pair endpoint incidences.
 This follows from the actual entry partition, without dimension enumeration. -/
 theorem incidence_count {d : ℕ} (i : Fin d) :
-    (∑ q : Pair d, ((if q.1.1 = i then 1 else 0) +
-      (if q.1.2 = i then 1 else 0) : ℕ)) = d-1 := by
+    (∑ q : Pair d, ((if q.val.1 = i then 1 else 0) +
+      (if q.val.2 = i then 1 else 0) : ℕ)) = d-1 := by
   have h := entry_partition (M := ℕ) (fun k (_ : Fin d) => if k = i then 1 else 0)
   have he : d = 1 + (∑ q : Pair d,
-      ((if q.1.1 = i then 1 else 0) + (if q.1.2 = i then 1 else 0) : ℕ)) := by
+      ((if q.val.1 = i then 1 else 0) + (if q.val.2 = i then 1 else 0) : ℕ)) := by
     simpa [mul_ite, nsmul_eq_mul] using h
   omega
 
 /-- Equivalent literal cardinal statement: each pair is incident at most once. -/
 theorem incident_pair_card {d : ℕ} (i : Fin d) :
-    Fintype.card {q : Pair d // q.1.1 = i ∨ q.1.2 = i} = d-1 := by
+    Fintype.card {q : Pair d // q.val.1 = i ∨ q.val.2 = i} = d-1 := by
   have hb (q : Pair d) :
-      (if q.1.1 = i ∨ q.1.2 = i then 1 else 0 : ℕ) =
-        (if q.1.1 = i then 1 else 0) + (if q.1.2 = i then 1 else 0) := by
-    by_cases ha : q.1.1 = i
-    · have hc : q.1.2 ≠ i := by
+      (if q.val.1 = i ∨ q.val.2 = i then 1 else 0 : ℕ) =
+        (if q.val.1 = i then 1 else 0) + (if q.val.2 = i then 1 else 0) := by
+    by_cases ha : q.val.1 = i
+    · have hc : q.val.2 ≠ i := by
         intro hc
-        exact (ne_of_lt q.2) (ha.trans hc.symm)
+        exact (ne_of_lt q.property) (ha.trans hc.symm)
       simp [ha,hc]
-    · by_cases hc : q.1.2 = i <;> simp [ha,hc]
+    · by_cases hc : q.val.2 = i <;> simp [ha,hc]
   rw [Fintype.card_subtype, Finset.card_eq_sum_ones]
   simp_rw [Finset.sum_filter, hb]
   exact incidence_count i
@@ -138,13 +138,13 @@ theorem unit_projector_sum (d : ℕ) :
 
 /-- Actual weighted incidence matrix identity, not an assumed normalization. -/
 theorem pair_projector_sum (d : ℕ) :
-    (∑ q : Pair d, (outer (unit q.1.1) + outer (unit q.1.2))) =
+    (∑ q : Pair d, (outer (unit q.val.1) + outer (unit q.val.2))) =
       ((d-1 : ℕ) : ℝ) • (1 : Matrix (Fin d) (Fin d) ℂ) := by
   ext k l
   by_cases hkl : k = l
   · subst l
-    have hi : (∑ q : Pair d, ((if q.1.1 = k then 1 else 0) +
-        (if q.1.2 = k then 1 else 0) : ℂ)) = ((d-1 : ℕ) : ℂ) := by
+    have hi : (∑ q : Pair d, ((if q.val.1 = k then 1 else 0) +
+        (if q.val.2 = k then 1 else 0) : ℂ)) = ((d-1 : ℕ) : ℂ) := by
       exact_mod_cast incidence_count k
     simpa [Matrix.sum_apply, Matrix.add_apply, unit_outer_diag,
       Matrix.smul_apply, Complex.real_smul, eq_comm] using hi
@@ -153,9 +153,9 @@ theorem pair_projector_sum (d : ℕ) :
 
 theorem four_effects {d : ℕ} (hd : 0 < d) (q : Pair d) :
     (∑ s : Phase, effect d (.inr (q,s))) = (2 / c d : ℝ) •
-      (outer (unit q.1.1) + outer (unit q.1.2)) := by
+      (outer (unit q.val.1) + outer (unit q.val.2)) := by
   change (∑ s : Phase, ((2*c d)⁻¹ : ℝ) •
-    outer (ray q.1.1 q.1.2 (phase s))) = _
+    outer (ray q.val.1 q.val.2 (phase s))) = _
   rw [← Finset.smul_sum, four_rays, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul]
   have hc : c d ≠ 0 := ne_of_gt (c_pos hd)
   have hs : (2*c d)⁻¹ * (4 : ℝ) = 2 / c d := by field_simp [hc]; ring
@@ -176,7 +176,7 @@ theorem effect_complete {d : ℕ} (hd : 0 < d) :
     (∑ y : Outcome d, effect d y) =
         (c d)⁻¹ • (∑ i : Fin d, outer (unit i)) +
         (2 / c d : ℝ) • (∑ q : Pair d,
-          (outer (unit q.1.1) + outer (unit q.1.2))) := by
+          (outer (unit q.val.1) + outer (unit q.val.2))) := by
       rw [Fintype.sum_sum_type, Fintype.sum_prod_type]
       simp_rw [four_effects hd]
       change (∑ i : Fin d, (c d)⁻¹ • outer (unit i)) + _ = _

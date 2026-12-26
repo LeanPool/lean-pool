@@ -90,7 +90,7 @@ theorem sa_diffusion_entry_le (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m) 
 
 /-- A cutoff is nonzero for some odd index at every time. -/
 theorem sa_exists_xi_ne_zero {m : ℕ} (hm : 1 ≤ m) (t : ℝ) :
-    ∃ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 := by
+    ∃ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 := by
   by_contra hcon
   push Not at hcon
   have h := Infra.Section3.xiMK_odd_partition_finset I hm t
@@ -99,24 +99,24 @@ theorem sa_exists_xi_ne_zero {m : ℕ} (hm : 1 ≤ m) (t : ℝ) :
 
 /-- **Convex-combination bound.** -/
 theorem sa_tsum_abs_le {m : ℕ} (hm : 1 ≤ m) (t : ℝ) (w : {k : ℤ // Odd k} → Vec 2) (W : ℝ)
-    (hw : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 → ∀ i, |w k i| ≤ W) (i : Fin 2) :
-    |(∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t • w k) i| ≤ W := by
+    (hw : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 → ∀ i, |w k i| ≤ W) (i : Fin 2) :
+    |(∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t • w k) i| ≤ W := by
   classical
   set U := (Infra.Section3.xiMK_odd_support_finite I hm t).toFinset with hU
-  have hzero : ∀ k ∉ U, I.xiMK m k.1 t • w k = 0 := by
+  have hzero : ∀ k ∉ U, I.xiMK m k.val t • w k = 0 := by
     intro k hk
-    have : I.xiMK m k.1 t = 0 := by
+    have : I.xiMK m k.val t = 0 := by
       by_contra hne
       exact hk (by simpa [hU] using hne)
     simp [this]
   rw [tsum_eq_sum (L := SummationFilter.unconditional {k : ℤ // Odd k}) (s := U) hzero]
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  have hterm : ∀ k ∈ U, |I.xiMK m k.1 t * w k i| ≤ I.xiMK m k.1 t * W := by
+  have hterm : ∀ k ∈ U, |I.xiMK m k.val t * w k i| ≤ I.xiMK m k.val t * W := by
     intro k hk
-    have hk' : I.xiMK m k.1 t ≠ 0 := by simpa [hU] using hk
-    rw [abs_mul, abs_of_nonneg (xiMK_nonneg' I m k.1 t)]
-    exact mul_le_mul_of_nonneg_left (hw k hk' i) (xiMK_nonneg' I m k.1 t)
+    have hk' : I.xiMK m k.val t ≠ 0 := by simpa [hU] using hk
+    rw [abs_mul, abs_of_nonneg (xiMK_nonneg' I m k.val t)]
+    exact mul_le_mul_of_nonneg_left (hw k hk' i) (xiMK_nonneg' I m k.val t)
   refine (Finset.sum_le_sum hterm).trans_eq ?_
   rw [← Finset.sum_mul, Infra.Section3.xiMK_odd_partition_finset I hm t, one_mul]
 
@@ -154,10 +154,10 @@ theorem sa_twistie3Flux_vecNormSq_le (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 
     unfold twistie3Flux
     refine (sa_tsum_abs_le I (by omega) t _ _ ?_ i).trans_eq rfl
     intro k hk j
-    have hk' := k.2
+    have hk' := k.property
     have hD := abs_mulVec_le (M := diffusionMatrix I hΦ m κm t x) (μ := μ)
       (fun u v => sa_diffusion_entry_le I hΦ (by omega) hκ hk' hk x u v)
-      (fun p => sa_gradT_sub_G_abs_le I hΦ hm hTt k.1 hk x hg p) j
+      (fun p => sa_gradT_sub_G_abs_le I hΦ hm hTt k.val hk x hg p) j
     refine hD.trans_eq ?_
     ring
   have h2 := sa_vecNormSq_le hcomp
@@ -180,7 +180,7 @@ theorem sa_normie2Flux_vecNormSq_le (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 �
   obtain ⟨k, hk⟩ := sa_exists_xi_ne_zero I (by omega : 1 ≤ m) t
   have hcomp : ∀ i, |normie2Flux I hΦ m κm T t x i| ≤ 2 * μ * gT := fun i =>
     abs_mulVec_le (M := diffusionMatrix I hΦ m κm t x) (μ := μ)
-      (fun u v => sa_diffusion_entry_le I hΦ (by omega) hκ k.2 hk x u v) hgb i
+      (fun u v => sa_diffusion_entry_le I hΦ (by omega) hκ k.property hk x u v) hgb i
   have h2 := sa_vecNormSq_le hcomp
   refine h2.trans ?_
   rw [← hsq]
@@ -282,10 +282,10 @@ theorem sa_normie1Flux_vecNormSq_le (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 �
     unfold normie1Flux
     refine (sa_tsum_abs_le I (by omega) t _ _ ?_ i).trans_eq rfl
     intro k hk j
-    have hk' := k.2
+    have hk' := k.property
     have hD := abs_mulVec_le (M := diffusionMatrix I hΦ m κm t x) (μ := μ)
       (fun u v => sa_diffusion_entry_le I hΦ (by omega) hκ hk' hk x u v)
-      (fun p => sa_chiGradG_abs_le I hΦ hm hκ hTt k.1 hk x hg hhh p) j
+      (fun p => sa_chiGradG_abs_le I hΦ hm hκ hTt k.val hk x hg hhh p) j
     refine hD.trans_eq ?_
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [hu]

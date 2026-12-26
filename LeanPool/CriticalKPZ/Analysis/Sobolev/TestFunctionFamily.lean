@@ -55,9 +55,9 @@ theorem continuous_bounded_family_of_support {P G : Type*} [PseudoMetricSpace P]
     (hf : Continuous (fun p : P × Plane => f p.1 p.2))
     (hz : ∀ p x, x ∉ K → f p x = 0) : Continuous f := by
   let r (p : P) : C(K, G) := ⟨fun x => f p x.val,
-    (f p).continuous.comp continuous_subtype_val⟩
+    (f p).continuous.comp continuous_subtypeVal⟩
   have hr : Continuous r := ContinuousMap.continuous_of_continuous_uncurry r
-    (hf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))
+    (hf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)))
   apply continuous_iff_continuousAt.mpr
   intro p
   apply Metric.continuousAt_iff.mpr

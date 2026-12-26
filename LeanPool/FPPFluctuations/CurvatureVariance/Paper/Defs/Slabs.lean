@@ -116,6 +116,6 @@ def hitPoint {u v : Vertex m} (γ : (latticeGraph m).Walk u v) (n K : ℕ) (i : 
 
 /-- `p` is a subgradient of the norm `μ` at `x`: `p · x = μ(x)` and `μ(z) ≥ p · z` for all `z`. -/
 def IsSubgradient (μ : PtNorm m) (x p : Pt m) : Prop :=
-  inner ℝ p x = μ.1 x ∧ ∀ z, inner ℝ p z ≤ μ.1 z
+  inner ℝ p x = μ.val x ∧ ∀ z, inner ℝ p z ≤ μ.val z
 
 end CurvatureVariance.Paper

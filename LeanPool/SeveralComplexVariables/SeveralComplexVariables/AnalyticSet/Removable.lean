@@ -73,7 +73,7 @@ theorem IsAnalyticSet.eq_domain_of_interior_nonempty {U A : Set E}
 theorem IsAnalyticSet.interior_eq_empty {U A : Set E} (hA : IsAnalyticSet U A)
     (hc : IsPreconnected U) (hp : A ≠ U) : interior A = ∅ := by
   by_contra hn
-  exact hp (hA.eq_domain_of_interior_nonempty hc (Set.nonempty_iff_ne_empty.mpr hn))
+  exact hp (hA.eq_domain_of_interior_nonempty hc (Set.ne_empty_iff_nonempty.mpr hn))
 
 /-- An analytic subset with empty interior is locally contained in a proper scalar zero set. -/
 theorem IsAnalyticSet.locallyContainedInAnalyticZeroSet {U A : Set E}

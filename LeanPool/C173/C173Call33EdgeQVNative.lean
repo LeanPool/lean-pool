@@ -39,9 +39,9 @@ private theorem edgeScale_sq_mul_two : 2*edgeScale^2=1 := by rw [edgeScale_sq]; 
 def edgeProjection (i l : ι) (x : ι → ℝ) : ℝ := edgeScale*(x i-x l)
 
 private theorem real_nndist_sub {s t : ℝ≥0} (hst : s ≤ t) :
-    nndist (t : ℝ) (s : ℝ) = t-s := by
+    nnDist (t : ℝ) (s : ℝ) = t-s := by
   apply NNReal.eq
-  rw [coe_nndist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (show (s : ℝ) ≤ t from hst)),
+  rw [coe_nnDist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (show (s : ℝ) ≤ t from hst)),
     NNReal.coe_sub hst]
 
 /-- The genuine native edge difference has the unit increment law only
@@ -131,7 +131,13 @@ theorem exists_filtered_edge (path : GibbsQuarticPath P K g h T)
         simpa [IndepFun_iff_Indep] using hv
       have hp := ho.congr Filter.EventuallyEq.rfl (hinc s t)
       simpa [IndepFun_iff_Indep] using hp.symm
-  exact ⟨W, had.isFilteredPreBrownianReal hzero hLaw hInd, hversions⟩
+  have hLaw0 : ∀ t, HasLaw (W t) (gaussianReal 0 t) P := by
+    intro t
+    have hEq : (fun w ↦ edgeProjection i l (Call01.rawIncrement path 0 t w)) =ᵐ[P] W t := by
+      filter_upwards [hinc 0 t, hzero] with w hw hzero_w
+      simpa [hzero_w] using hw
+    simpa using (edge_increment_law path hil (s := 0) (t := t) (by simp)).congr hEq.symm
+  exact ⟨W, had.isFilteredPreBrownianReal hLaw0 hInd, hversions⟩
 
 /-- A predictable weighted centered-square term for the **unscaled**
 edge increments. The subtraction uses twice the elapsed time. -/

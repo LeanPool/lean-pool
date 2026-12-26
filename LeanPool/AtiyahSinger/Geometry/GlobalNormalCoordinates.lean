@@ -295,7 +295,7 @@ theorem exists_global_normal_tube
       left_inv := hleft
       right_inv := fun y ↦ Subtype.ext (hright y.val)
       contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff U _).mp hτ
-      contMDiff_invFun := hι.comp (contMDiff_subtype_val (U := U)) }
+      contMDiff_invFun := hι.comp (contMDiff_subtypeVal (U := U)) }
   have hzero (x : M) : (D ⟨x, 0⟩ : N) = f x := by
     change b.symm (c.symm (a x, e x 0)) = f x
     rw [(e x).map_zero, ← hstraight, b.symm_apply_apply]

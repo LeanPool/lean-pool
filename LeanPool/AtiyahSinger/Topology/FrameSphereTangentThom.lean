@@ -160,7 +160,7 @@ def FrameSphereTangentThomComparison
         a.open_source.preimage (FiberBundle.continuous_proj (EB × R) (TangentSpace J))⟩
     let jF : C(TotalSpace Unit C, TangentBundle J Z) :=
       ⟨fun z ↦ (F (eDouble z) : TangentBundle J Z),
-        continuous_subtype_val.comp (F.contMDiff.continuous.comp eDouble.continuous)⟩
+        continuous_subtypeVal.comp (F.contMDiff.continuous.comp eDouble.continuous)⟩
     let hjF := U.isOpen.isOpenEmbedding_subtypeVal.comp
       (F.toHomeomorph.isOpenEmbedding.comp eDouble.isOpenEmbedding)
     (∀ x : B, H'.lift (j x) = mfderiv I J j x) →
@@ -231,7 +231,7 @@ theorem exists_frameSphere_tangentThom_comparison
       a.open_source.preimage (FiberBundle.continuous_proj (EB × R) (TangentSpace J))⟩
   let jF : C(TotalSpace Unit C, TangentBundle J Z) :=
     ⟨fun z ↦ (F (eDouble z) : TangentBundle J Z),
-      continuous_subtype_val.comp (F.contMDiff.continuous.comp eDouble.continuous)⟩
+      continuous_subtypeVal.comp (F.contMDiff.continuous.comp eDouble.continuous)⟩
   let hjF := U.isOpen.isOpenEmbedding_subtypeVal.comp
     (F.toHomeomorph.isOpenEmbedding.comp eDouble.isOpenEmbedding)
   dsimp only

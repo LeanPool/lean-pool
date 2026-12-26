@@ -56,13 +56,13 @@ theorem errorAggregate_eq_Kext_sum
       -1 +
       ∑ m : {m : ZMod p // m ≠ 0},
         (letI : NeZero n := ⟨hn⟩
-         Kext p n (m.1 ^ 2 * c)) := by
+         Kext p n (m.val ^ 2 * c)) := by
   classical
   unfold errorAggregate
   apply congrArg (fun z : ℂ => -1 + z)
   apply Finset.sum_congr rfl
   intro m hm
-  exact Kseq_eq_Kext_of_ne_zero p n (m.1 ^ 2 * c) hn
+  exact Kseq_eq_Kext_of_ne_zero p n (m.val ^ 2 * c) hn
 
 /-- Exact point-count bridge:
 the specialized affine curve defect is literally the finite aggregate consumed
@@ -97,7 +97,7 @@ theorem pointCountError_eq_errorAggregate
             (algebraMap (ZMod p) (GaloisField p n) c) m) =
         ((p ^ n - 1 : ℕ) : ℂ) +
         ∑ m : {m : ZMod p // m ≠ 0},
-          Kext p n (m.1 ^ 2 * c) := by
+          Kext p n (m.val ^ 2 * c) := by
     rw [Fintype.sum_eq_add_sum_subtype_ne
       (fun m : ZMod p =>
         extensionKloostermanScalarSum p n
@@ -106,13 +106,13 @@ theorem pointCountError_eq_errorAggregate
     apply congrArg (fun z : ℂ => ((p ^ n - 1 : ℕ) : ℂ) + z)
     apply Finset.sum_congr rfl
     intro m hm
-    exact scalarTraceSum_eq_Kext_sq p n c m.1 m.2
+    exact scalarTraceSum_eq_Kext_sq p n c m.val m.property
   have hcurveC :
       (((hyperellipticAffinePointFinset
           (kloostermanCurvePolynomial p n c)).card : ℕ) : ℂ) =
         ((p ^ n - 1 : ℕ) : ℂ) +
         ∑ m : {m : ZMod p // m ≠ 0},
-          Kext p n (m.1 ^ 2 * c) := by
+          Kext p n (m.val ^ 2 * c) := by
     rw [← hsplit]
     rw [← hcurve]
     exact_mod_cast hcard.symm
@@ -124,9 +124,9 @@ theorem pointCountError_eq_errorAggregate
   rw [Nat.cast_sub hp1]
   have hsum :
       (∑ m : {m : ZMod p // m ≠ 0},
-          Kext p n (m.1 ^ 2 * c)) =
+          Kext p n (m.val ^ 2 * c)) =
         ∑ m : {m : ZMod p // m ≠ 0},
-          Kext p n (c * m.1 ^ 2) := by
+          Kext p n (c * m.val ^ 2) := by
     apply Finset.sum_congr rfl
     intro m hm
     rw [mul_comm]

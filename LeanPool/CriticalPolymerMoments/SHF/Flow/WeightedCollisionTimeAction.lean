@@ -89,7 +89,7 @@ theorem exists_weightedCollisionTimeAction_l2_log_bound (n : ℕ) (B a T : ℝ) 
       _ = _ := by
         rw [div_eq_mul_one_div, ENNReal.ofReal_mul hK.le]
         simp only [W, mul_assoc]
-  exact h.trans (mul_le_mul' (pow_le_pow_left' hcoef 2) le_rfl)
+  exact h.trans (mul_le_mul' (pow_le_pow_left hcoef 2) le_rfl)
 
 end Critical2DKPZ.SHF.Flow
 

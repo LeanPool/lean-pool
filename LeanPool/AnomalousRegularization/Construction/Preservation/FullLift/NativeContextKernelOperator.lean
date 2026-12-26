@@ -29,19 +29,19 @@ theorem native_physical_kernel_price_of_raw_prices
     (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level) (hb : 0 < bw)
     (hε : 0 < D.eps (G.level - 1)) (hν : 0 < D.kap G.level) (a b : ℝ)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2)
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2)
     (n d : ℕ) (ρ r P : ℝ) (hρ : 0 < ρ) (hrpos : 0 < r) (hP : 0 ≤ P)
     (hraw : ∀ t ∈ Set.Icc a b, ∀ p : OddSlot, t ∈ (G.fam.piece p).output →
       ∀ j, j ≤ n → ∀ y,
       (ρ ^ j * ‖iteratedFDeriv ℝ j (fun x => nativeArrayAssembly (d - 1)
         (G.fam.identity v u γ).map
         (fun a A => transportedCoeff
-          (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) t)
+          (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) t)
           (G.fam.identity v u γ).maxOrder
           (fun d' I => G.fam.dimFlux (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1))
             p (G.actual p) v u γ d' I t
-            (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) x t)
-            ((D.eps G.level)⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) x t))
+            (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) x t)
+            ((D.eps G.level)⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) x t))
           (d - 1) A x a)) y‖) / (D.kap G.level * r ^ (d - 2)) ≤ P) :
     (coefficientSeminorm ρ n a b (G.physCoeff v u γ d)).toReal /
       (D.kap G.level * r ^ (d - 2)) ≤
@@ -51,12 +51,12 @@ theorem native_physical_kernel_price_of_raw_prices
   let g := fun (t : ℝ) (p : OddSlot) (y : Vec 2) => nativeArrayAssembly (d - 1)
     (G.fam.identity v u γ).map
     (fun a A => transportedCoeff
-      (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) t)
+      (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) t)
       (G.fam.identity v u γ).maxOrder
       (fun d' I => G.fam.dimFlux (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1))
         p (G.actual p) v u γ d' I t
-        (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) y t)
-        ((D.eps G.level)⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) y t))
+        (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) y t)
+        ((D.eps G.level)⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) y t))
       (d - 1) A y a)
   have hs := native_physCoeff_seminorm_le_of_piece_jets hG hpar hnat hi hj hb hε a b v u γ
     hm hm2 n d ρ hρ (fun _ => P * den) (fun _ => mul_nonneg hP hden.le) g
@@ -100,8 +100,8 @@ def nativeContextKernelOperator
     (hshift : G.IsShiftInvariant) (hΛ : 1 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level) (hb : 0 <
       bw)
     (hε : 0 < D.eps (G.level - 1))
-    (hm : ∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1)
-    (hm2 : ∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2)
+    (hm : ∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val)
+    (hm2 : ∀ v : CompIn G.comps, compReserve kI v.val ≤ 2)
     (a b ρ ν : ℝ) (n : ℕ) (hab : a ≤ b) (hρ : 0 < ρ)
     (hρε : ρ ≤ D.eps (G.level - 1)) (hν : 0 < ν) (hD : 2 ≤ Dm)
     (π : CompIn G.comps → ℝ) (hπ : ∀ v, 0 < π v)
@@ -112,25 +112,25 @@ def nativeContextKernelOperator
     (θ : ℝ) (hθ : θ ≤ 1 / 8)
     (hschur : SchurBound θ (kernelSchurMatrix ν ρ π n Dm a b c
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1))) :
-    KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν n Dm where
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val))) :
+    KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν n Dm where
   htime := hab
   radius_pos := hρ
   diffusivity_pos := hν
   order_ge_two := hD
   π := π
   hπ := hπ
-  B := fun v u γ d => G.physCoeff v u γ d.1
+  B := fun v u γ d => G.physCoeff v u γ d.val
   hB_meas := fun v u γ d => native_physCoeff_joint_measurable_of_context hG hpar hnat
-    hΛ hi hj hb hε a b hm hm2 v u γ d.1
+    hΛ hi hj hb hε a b hm hm2 v u γ d.val
   hB_smooth := fun v u γ d t ht => native_physCoeff_all_order_smooth hG hpar hnat
-    hi hj hb hε a b v u γ (hm v) (hm2 v) n d.1 t ht
-  hB_per := fun v u γ d t _ => native_physCoeff_periodic hnat hshift v u γ d.1 t
+    hi hj hb hε a b v u γ (hm v) (hm2 v) n d.val t ht
+  hB_per := fun v u γ d t _ => native_physCoeff_periodic hnat hshift v u γ d.val t
   hB_fin := fun v u γ d => native_physCoeff_all_order_seminorm_finite hG hpar hnat
-    hi hj hb hε a b v u γ (hm v) (hm2 v) ρ hρ hρε n d.1
-  C := fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root)
+    hi hj hb hε a b v u γ (hm v) (hm2 v) ρ hρ hρε n d.val
+  C := fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root)
   S := G.sysS P seedK freshK φ₀ hφ₀
   c := c
   r := fun v u γ => (G.kernelOf P seedK freshK v u γ).width

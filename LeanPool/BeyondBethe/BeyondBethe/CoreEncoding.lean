@@ -199,13 +199,13 @@ theorem disagreement_pow
 noncomputable def cycleRepresentative
     (h : Equiv.Perm α) (c : h.cycleFactorsFinset) : α :=
   Classical.choose
-    ((Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.nonempty_support)
+    ((Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.nonempty_supportFinset)
 
 theorem cycleRepresentative_mem
     (h : Equiv.Perm α) (c : h.cycleFactorsFinset) :
-    cycleRepresentative h c ∈ (c : Equiv.Perm α).support :=
+    cycleRepresentative h c ∈ (c : Equiv.Perm α).supportFinset :=
   Classical.choose_spec
-    ((Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.nonempty_support)
+    ((Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.nonempty_supportFinset)
 
 /-- One Boolean choice for every nontrivial alternating cycle. -/
 noncomputable def cycleSignature
@@ -224,8 +224,8 @@ theorem cycleSignature_injective_on_encoding_fiber
   ext i
   by_contra hne
   let h := alternatingRowPerm f g
-  have hsupport : i ∈ h.support := by
-    rw [Equiv.Perm.mem_support]
+  have hsupport : i ∈ h.supportFinset := by
+    rw [Equiv.Perm.mem_supportFinset_iff]
     intro hfix
     have hfg : f i = g i :=
       (alternatingRowPerm_fixed_iff f g i).1 hfix
@@ -239,8 +239,8 @@ theorem cycleSignature_injective_on_encoding_fiber
   let c : h.cycleFactorsFinset :=
     ⟨h.cycleOf i, Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr hsupport⟩
   have hirep : h.SameCycle i (cycleRepresentative h c) := by
-    apply (Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_support hsupport
-      (Equiv.Perm.mem_cycleFactorsFinset_support_le c.property
+    apply (Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_supportFinset hsupport
+      (Equiv.Perm.mem_cycleFactorsFinset_supportFinset_le c.property
         (cycleRepresentative_mem h c))).2
     simpa [c] using
       (Equiv.Perm.cycle_is_cycleOf (cycleRepresentative_mem h c) c.property)
@@ -279,15 +279,15 @@ theorem twoMatchingEncoding_fiber_card_le
   let S := Finset.univ.filter fun σ : Equiv.Perm α ↦
     twoMatchingEncoding f g σ = y
   let sigType := (alternatingRowPerm f g).cycleFactorsFinset → Bool
-  let encode : ↥S → sigType := fun σ ↦ cycleSignature f g σ.1
+  let encode : ↥S → sigType := fun σ ↦ cycleSignature f g σ.val
   have hinj : Function.Injective encode := by
     intro σ τ h
     apply Subtype.ext
-    have hσ : twoMatchingEncoding f g σ.1 = y := by
+    have hσ : twoMatchingEncoding f g σ.val = y := by
       have hp := σ.property
       dsimp only [S] at hp
       exact (Finset.mem_filter.mp hp).2
-    have hτ : twoMatchingEncoding f g τ.1 = y := by
+    have hτ : twoMatchingEncoding f g τ.val = y := by
       have hp := τ.property
       dsimp only [S] at hp
       exact (Finset.mem_filter.mp hp).2

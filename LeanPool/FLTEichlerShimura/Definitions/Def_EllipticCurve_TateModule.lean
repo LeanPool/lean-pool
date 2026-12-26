@@ -98,10 +98,10 @@ namespace TateModule
 
 variable {p : ℕ} {M : Type} [AddCommGroup M]
 
-theorem torsion (x : TateModule p M) (n : ℕ) : ((p ^ n : ℕ) : ℤ) • (x : ℕ → M) n = 0 := (x.2 n).1
+theorem torsion (x : TateModule p M) (n : ℕ) : ((p ^ n : ℕ) : ℤ) • (x : ℕ → M) n = 0 := (x.property n).1
 
 theorem compat (x : TateModule p M) (n : ℕ) : ((p : ℕ) : ℤ) • (x : ℕ → M) (n + 1) = (x : ℕ → M) n :=
-  (x.2 n).2
+  (x.property n).2
 
 theorem compat_pow (x : TateModule p M) (n k : ℕ) :
     ((p ^ k : ℕ) : ℤ) • (x : ℕ → M) (n + k) = (x : ℕ → M) n := by
@@ -409,20 +409,20 @@ variable (p M) in
 /-- The transition homomorphism from `p^(n + 1)`-torsion to `p^n`-torsion given by multiplication
 by `p`. -/
 def mulP (n : ℕ) : torsionBy ℤ M ((p ^ (n + 1) : ℕ) : ℤ) →+ torsionBy ℤ M ((p ^ n : ℕ) : ℤ) where
-  toFun m := ⟨((p : ℕ) : ℤ) • (m : M), smul_mem_torsionBy_of_mem_succ m.2⟩
+  toFun m := ⟨((p : ℕ) : ℤ) • (m : M), smul_mem_torsionBy_of_mem_succ m.property⟩
   map_zero' := Subtype.ext (smul_zero _)
   map_add' _ _ := Subtype.ext (smul_add _ _ _)
 
 variable (p M) in
 /-- Identify the kernel of the torsion transition map with the `p`-torsion subgroup. -/
 def kerMulPEquiv (n : ℕ) : (mulP p M n).ker ≃ torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ) where
-  toFun m := ⟨(m.1 : M), mem_torsionBy_one_of_smul_eq_zero (by
-    have h := m.2; rw [AddMonoidHom.mem_ker] at h; exact congrArg Subtype.val h)⟩
+  toFun m := ⟨(m.val : M), mem_torsionBy_one_of_smul_eq_zero (by
+    have h := m.property; rw [AddMonoidHom.mem_ker] at h; exact congrArg Subtype.val h)⟩
   invFun m := ⟨⟨(m : M), by
       rw [mem_torsionBy_iff, pow_succ, Nat.cast_mul, mul_smul, smul_eq_zero_of_mem_torsionBy_one
-        m.2,
+        m.property,
         smul_zero]⟩,
-    by rw [AddMonoidHom.mem_ker]; exact Subtype.ext (smul_eq_zero_of_mem_torsionBy_one m.2)⟩
+    by rw [AddMonoidHom.mem_ker]; exact Subtype.ext (smul_eq_zero_of_mem_torsionBy_one m.property)⟩
   left_inv m := rfl
   right_inv m := rfl
 
@@ -448,7 +448,7 @@ theorem exists_smul_eq_of_mem_torsionBy
     (hm : m ∈ torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) :
     ∃ m' ∈ torsionBy ℤ M ((p ^ (n + 1) : ℕ) : ℤ), ((p : ℕ) : ℤ) • m' = m := by
   obtain ⟨m', hm'⟩ := mulP_surjective hcard n ⟨m, hm⟩
-  exact ⟨m', m'.2, congrArg Subtype.val hm'⟩
+  exact ⟨m', m'.property, congrArg Subtype.val hm'⟩
 
 /-- Iterate the supplied choices of lifts through successive torsion levels. -/
 noncomputable def liftAux
@@ -480,7 +480,7 @@ theorem coe_liftAux_congr {next} {n : ℕ} {m : torsionBy ℤ M ((p ^ n : ℕ) :
 omit [Fact p.Prime] in
 theorem pow_smul_coe_liftAux {next} {n : ℕ} {m : torsionBy ℤ M ((p ^ n : ℕ) : ℤ)} (j : ℕ) {e : ℕ}
     (he : e = n + j) : ((p ^ e : ℕ) : ℤ) • (liftAux next n m j : M) = 0 := by
-  subst he; exact (mem_torsionBy_iff _ _).mp (liftAux next n m j).2
+  subst he; exact (mem_torsionBy_iff _ _).mp (liftAux next n m j).property
 
 omit [Fact p.Prime] in
 theorem liftFun_mem
@@ -493,7 +493,7 @@ theorem liftFun_mem
     · rw [liftFun_of_le hk]
       exact pow_smul_coe_liftAux (k - n) (by omega)
     · rw [liftFun_of_lt (not_le.mp hk)]
-      exact (mem_torsionBy_iff _ _).mp (pow_smul_mem_torsionBy (not_le.mp hk).le m.2)
+      exact (mem_torsionBy_iff _ _).mp (pow_smul_mem_torsionBy (not_le.mp hk).le m.property)
   · by_cases hk : n ≤ k
     · rw [liftFun_of_le hk, liftFun_of_le (by omega : n ≤ k + 1),
         coe_liftAux_congr (by omega : k + 1 - n = (k - n) + 1)]
@@ -556,11 +556,11 @@ theorem exists_indep_pair_torsionBy_one
   have hmod : ∀ m : torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ), p • m = 0 := fun m =>
     Subtype.ext (by
       rw [coe_smul_of_tower, ← Nat.cast_smul_eq_nsmul ℤ, Submodule.coe_zero]
-      exact smul_eq_zero_of_mem_torsionBy_one m.2)
+      exact smul_eq_zero_of_mem_torsionBy_one m.property)
   let : Module (ZMod p) (torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ)) := AddCommGroup.zmodModule hmod
   have h1 : Nat.card (torsionBy ℤ M ((p ^ 1 : ℕ) : ℤ)) = p ^ 2 := by rw [hcard 1, pow_one]
   obtain ⟨v, w, h⟩ := exists_pair_of_card_eq_sq (p := p) h1
-  refine ⟨v, v.2, w, w.2, fun a b hab => h a b (Subtype.ext ?_)⟩
+  refine ⟨v, v.property, w, w.property, fun a b hab => h a b (Subtype.ext ?_)⟩
   rw [Submodule.coe_add, coe_smul_of_tower, coe_smul_of_tower, Submodule.coe_zero]
   exact hab
 

@@ -111,7 +111,7 @@ abbrev Nat' : Type _ := {m : M // m ∈ nats zero succ}
 def subZero : Nat' zero succ := ⟨zero, zero_mem_nats zero succ⟩
 
 /-- The successor of the subtype (well-defined by closure `succ_mem_nats`). -/
-def subSucc (n : Nat' zero succ) : Nat' zero succ := ⟨succ n.1, succ_mem_nats zero succ n.2⟩
+def subSucc (n : Nat' zero succ) : Nat' zero succ := ⟨succ n.val, succ_mem_nats zero succ n.property⟩
 
 /-- **Exercise 4.22 (Scott 1981, PRG-19).** The carved-out subset `N ⊆ N*`, with
 the inherited
@@ -123,7 +123,7 @@ def peanoSub (hzero : ∀ n, zero ≠ succ n) (hinj : Function.Injective succ) :
     PeanoModel (Nat' zero succ) where
   zero := subZero zero succ
   succ := subSucc zero succ
-  zero_ne_succ n h := hzero n.1 (Subtype.ext_iff.mp h)
+  zero_ne_succ n h := hzero n.val (Subtype.ext_iff.mp h)
   succ_injective a b h := Subtype.ext (hinj (Subtype.ext_iff.mp h))
   induction s h0 hstep := by
     -- pull `s` back to a subset of `N*`, show it is closed under `0`/`⁺`, apply
@@ -135,7 +135,7 @@ def peanoSub (hzero : ∀ n, zero ≠ succ n) (hinj : Function.Injective succ) :
       · exact ⟨zero_mem_nats zero succ, h0⟩
       · rintro m ⟨hmnat, hms⟩
         exact ⟨succ_mem_nats zero succ hmnat, hstep ⟨m, hmnat⟩ hms⟩
-    obtain ⟨_, hns⟩ := hsub n.2
+    obtain ⟨_, hns⟩ := hsub n.property
     exact hns
 
 /-- **Exercise 4.22 (Scott 1981, PRG-19).** *Yes:* whenever `N*` satisfies (i) and

@@ -141,7 +141,7 @@ theorem raw_entropy_lower_at_zero (k c hc u v z) (hu : 0 < u) (hv : u < v)
         (H.map (readWindow (d∘forget C) (-L) W ∘ Subtype.val))≤ENNReal.ofReal ε := by
       rw [lift_window C d H P' e,translated_ideal,←translated_ideal k c hc 0 W]
       dsimp only [P']
-      rw [Measure.map_map (readWindow_meas ..) measurable_subtype_coe,
+      rw [Measure.map_map (readWindow_meas ..) measurable_subtypeVal,
         translated_native P (fun t=>(raw_stationary C P law t).map_eq) d (-L) W]
       exact tv
     have lower' := lower ε pe se (liftRival C rec) (d∘forget C) H hL ((paperWidth_eq k u v z c) ▸
@@ -513,7 +513,7 @@ theorem same_one_window_telegraph {k : ℕ} {c : ℝ} {hc : Real.log (3 / 2) ≤
   have both := eventTV_crop mid (targetMovie k c hc W) (rawMovie H T.color W) (ENNReal.ofReal ε) tv
   unfold targetMovie rawMovie at both
   rw [Measure.map_map (cropMovie_meas mid) (readWindow_meas ..),
-    Measure.map_map (cropMovie_meas mid) ((readWindow_meas ..).comp measurable_subtype_coe)] at both
+    Measure.map_map (cropMovie_meas mid) ((readWindow_meas ..).comp measurable_subtypeVal)] at both
   change eventTV (targetMovie k c hc T0) (rawMovie H T.color T0)≤ENNReal.ofReal ε at both
   rw [targetMovie,translated_ideal,native_short_window_telegraph k c hc T0 p0 d0] at both
   exact both
@@ -587,10 +587,10 @@ theorem raw_rate_core (k c hc u v z) (hu : 0 < u) (hv : u < v)
     let _ := M.prob
     obtain ⟨s, j, x, _, p⟩ := low ε pe se M.rates M.path M.law M.label tv
     refine ⟨s, ENNReal.ofReal_le_ofReal j, ?_⟩
-    have selected : ENNReal.ofReal (∑ i, M.rates.rate x.1 i) ≤ M.peak := by
+    have selected : ENNReal.ofReal (∑ i, M.rates.rate x.val i) ≤ M.peak := by
       unfold Competitor.peak
       dsimp only
-      exact le_iSup (fun y : Support M.rates => ENNReal.ofReal (∑ i, M.rates.rate y.1 i)) x
+      exact le_iSup (fun y : Support M.rates => ENNReal.ofReal (∑ i, M.rates.rate y.val i)) x
     exact (ENNReal.ofReal_le_ofReal p).trans selected
   obtain ⟨T, H, pH, law, _, _, tv, sd, kd, ld, rev⟩ := same ε pe (se.trans sδ)
   let M := exactNativeModel T H pH law

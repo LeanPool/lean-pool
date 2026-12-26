@@ -111,8 +111,8 @@ theorem rival_cadlag_law (seed : X) : ∃ P : Measure (RegularPath X),IsProbabil
   have eq : P.map Subtype.val=μ:=modification_law seed (∑ x,exits C x) (Finset.sum_nonneg fun x _ =>
     (C.live x).le) (native_mismatch C law)
   refine ⟨P,(inferInstance : IsProbabilityMeasure (μ.map _)),eq ▸ law,?_,?_⟩
-  · intro t;apply regular_law_ext;rw [Measure.map_map measurable_subtype_coe (timeShift_meas t),eq]
+  · intro t;apply regular_law_ext;rw [Measure.map_map measurable_subtypeVal (timeShift_meas t),eq]
     change P.map (translatePath t ∘ Subtype.val)=μ
-    rw [←Measure.map_map (translate_meas t) measurable_subtype_coe,eq,stat]
+    rw [←Measure.map_map (translate_meas t) measurable_subtypeVal,eq,stat]
   · intro Q h;apply regular_law_ext;rw [eq];exact uniq _ h
 end A62U12.Ideal

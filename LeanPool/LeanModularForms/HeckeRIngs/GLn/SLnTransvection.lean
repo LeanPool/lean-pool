@@ -42,9 +42,9 @@ private lemma slTransvecG_zero {m : ℕ} (i j : Fin m) (hij : i ≠ j) :
 
 private lemma slTransvecG_mul_entry {m : ℕ} (i j : Fin m) (hij : i ≠ j) (c : ℤ)
     (σ : Matrix.SpecialLinearGroup (Fin m) ℤ) (a b : Fin m) :
-    (slTransvecG i j hij c * σ).1 a b =
-    if a = i then σ.1 i b + c * σ.1 j b else σ.1 a b := by
-  have hcoe : (slTransvecG i j hij c * σ).1 = Matrix.transvection i j c * σ.1 := by
+    (slTransvecG i j hij c * σ).val a b =
+    if a = i then σ.val i b + c * σ.val j b else σ.val a b := by
+  have hcoe : (slTransvecG i j hij c * σ).val = Matrix.transvection i j c * σ.val := by
     exact (Matrix.SpecialLinearGroup.coe_mul (slTransvecG i j hij c) σ).trans rfl
   rw [hcoe]
   split_ifs with hai
@@ -55,9 +55,9 @@ private lemma slTransvecG_mul_entry {m : ℕ} (i j : Fin m) (hij : i ≠ j) (c :
 
 private lemma slTransvecG_mul_right_entry {m : ℕ}
      (i j : Fin m) (hij : i ≠ j) (c : ℤ) (σ : Matrix.SpecialLinearGroup (Fin m) ℤ)
-    (a b : Fin m) : (σ * slTransvecG i j hij c).1 a b =
-    if b = j then σ.1 a j + c * σ.1 a i else σ.1 a b := by
-  have hcoe : (σ * slTransvecG i j hij c).1 = σ.1 * Matrix.transvection i j c := by
+    (a b : Fin m) : (σ * slTransvecG i j hij c).val a b =
+    if b = j then σ.val a j + c * σ.val a i else σ.val a b := by
+  have hcoe : (σ * slTransvecG i j hij c).val = σ.val * Matrix.transvection i j c := by
     exact (Matrix.SpecialLinearGroup.coe_mul σ (slTransvecG i j hij c)).trans rfl
   rw [hcoe]
   split_ifs with hbj
@@ -72,13 +72,13 @@ private lemma isTransvec_append {m : ℕ} (L₁ L₂ : List (Matrix.SpecialLinea
   fun E hE => (List.mem_append.mp hE).elim (h₁ E) (h₂ E)
 
 private def col0Sum {m : ℕ} (σ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ) : ℕ :=
-  ∑ i : Fin (m+1), (σ.1 i 0).natAbs
+  ∑ i : Fin (m+1), (σ.val i 0).natAbs
 
 private lemma slTransvecG_col0 {m : ℕ} (i j : Fin (m + 1)) (hij : i ≠ j) (c : ℤ)
     (σ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ) (a : Fin (m + 1)) :
-    (slTransvecG i j hij c * σ).1 a 0 =
-    if a = i then σ.1 i 0 + c * σ.1 j 0 else σ.1 a 0 := by
-  have : (slTransvecG i j hij c * σ).1 = Matrix.transvection i j c * σ.1 := by
+    (slTransvecG i j hij c * σ).val a 0 =
+    if a = i then σ.val i 0 + c * σ.val j 0 else σ.val a 0 := by
+  have : (slTransvecG i j hij c * σ).val = Matrix.transvection i j c * σ.val := by
     exact (Matrix.SpecialLinearGroup.coe_mul (slTransvecG i j hij c) σ).trans rfl
   rw [this]; split_ifs with hai
   · subst hai; simp only [Matrix.transvection, Matrix.add_mul, one_mul, Matrix.add_apply,
@@ -87,18 +87,18 @@ private lemma slTransvecG_col0 {m : ℕ} (i j : Fin (m + 1)) (hij : i ≠ j) (c 
     not_false_eq_true, Matrix.single_mul_apply_of_ne, add_zero]
 
 private lemma col0_ne_zero {m : ℕ} (σ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ) :
-    ∃ i, σ.1 i 0 ≠ 0 := by
+    ∃ i, σ.val i 0 ≠ 0 := by
   by_contra h; push Not at h
-  linarith only [h, σ.2, Matrix.det_eq_zero_of_column_eq_zero 0 (fun i => h i)]
+  linarith only [h, σ.property, Matrix.det_eq_zero_of_column_eq_zero 0 (fun i => h i)]
 
 private def nzCount {m : ℕ} (σ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ) : ℕ :=
-  (Finset.univ.filter fun i : Fin (m+1) => σ.1 i 0 ≠ 0).card
+  (Finset.univ.filter fun i : Fin (m+1) => σ.val i 0 ≠ 0).card
 
 private lemma exists_two_nz {m : ℕ} (σ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
     (h : 2 ≤ nzCount σ) :
-    ∃ (i j : Fin (m+1)), i ≠ j ∧ σ.1 i 0 ≠ 0 ∧ σ.1 j 0 ≠ 0 := by
+    ∃ (i j : Fin (m+1)), i ≠ j ∧ σ.val i 0 ≠ 0 ∧ σ.val j 0 ≠ 0 := by
   simp only [nzCount] at h
-  have h1 : 1 < (Finset.univ.filter fun i : Fin (m+1) => σ.1 i 0 ≠ 0).card := by omega
+  have h1 : 1 < (Finset.univ.filter fun i : Fin (m+1) => σ.val i 0 ≠ 0).card := by omega
   obtain ⟨i, hi, j, hj, hij⟩ := Finset.one_lt_card.mp h1
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi hj
   exact ⟨i, j, hij, hi, hj⟩
@@ -108,51 +108,51 @@ private lemma col0_euclidean_step {m : ℕ} (σ : Matrix.SpecialLinearGroup (Fin
     ∃ (i j : Fin (m+1)) (hij : i ≠ j) (c : ℤ),
       col0Sum (slTransvecG i j hij c * σ) < col0Sum σ := by
   obtain ⟨i₀, j₀, hij₀, hi₀, hj₀⟩ := exists_two_nz σ h
-  by_cases hge : (σ.1 j₀ 0).natAbs ≤ (σ.1 i₀ 0).natAbs
-  · refine ⟨i₀, j₀, hij₀, -(σ.1 i₀ 0 / σ.1 j₀ 0), ?_⟩
-    set q := σ.1 i₀ 0 / σ.1 j₀ 0
-    have h_new : (slTransvecG i₀ j₀ hij₀ (-q) * σ).1 i₀ 0 = σ.1 i₀ 0 % σ.1 j₀ 0 := by
+  by_cases hge : (σ.val j₀ 0).natAbs ≤ (σ.val i₀ 0).natAbs
+  · refine ⟨i₀, j₀, hij₀, -(σ.val i₀ 0 / σ.val j₀ 0), ?_⟩
+    set q := σ.val i₀ 0 / σ.val j₀ 0
+    have h_new : (slTransvecG i₀ j₀ hij₀ (-q) * σ).val i₀ 0 = σ.val i₀ 0 % σ.val j₀ 0 := by
       rw [slTransvecG_col0]; simp only [ite_true]
-      linarith only [(Int.mul_ediv_add_emod (σ.1 i₀ 0) (σ.1 j₀ 0)).symm]
-    have h_oth : ∀ a, a ≠ i₀ → (slTransvecG i₀ j₀ hij₀ (-q) * σ).1 a 0 = σ.1 a 0 :=
+      linarith only [(Int.mul_ediv_add_emod (σ.val i₀ 0) (σ.val j₀ 0)).symm]
+    have h_oth : ∀ a, a ≠ i₀ → (slTransvecG i₀ j₀ hij₀ (-q) * σ).val a 0 = σ.val a 0 :=
       fun a ha => by rw [slTransvecG_col0]; simp [ha]
-    have h_rem : (σ.1 i₀ 0 % σ.1 j₀ 0).natAbs < (σ.1 j₀ 0).natAbs := by
-      have h1 := Int.emod_nonneg (σ.1 i₀ 0) hj₀
-      have h2 : σ.1 i₀ 0 % σ.1 j₀ 0 < |σ.1 j₀ 0| := by
+    have h_rem : (σ.val i₀ 0 % σ.val j₀ 0).natAbs < (σ.val j₀ 0).natAbs := by
+      have h1 := Int.emod_nonneg (σ.val i₀ 0) hj₀
+      have h2 : σ.val i₀ 0 % σ.val j₀ 0 < |σ.val j₀ 0| := by
         rw [← Int.emod_abs]; exact Int.emod_lt_of_pos _ (abs_pos.mpr hj₀)
-      exact_mod_cast show ((σ.1 i₀ 0 % σ.1 j₀ 0).natAbs : ℤ) < (σ.1 j₀ 0).natAbs from by
+      exact_mod_cast show ((σ.val i₀ 0 % σ.val j₀ 0).natAbs : ℤ) < (σ.val j₀ 0).natAbs from by
         rw [Int.natAbs_of_nonneg h1, Int.natCast_natAbs]; exact h2
     simp only [col0Sum]
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀),
         ← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
     have h_rest : ∑ k ∈ Finset.univ.erase i₀,
-        ((slTransvecG i₀ j₀ hij₀ (-q) * σ).1 k 0).natAbs =
-        ∑ k ∈ Finset.univ.erase i₀, (σ.1 k 0).natAbs :=
+        ((slTransvecG i₀ j₀ hij₀ (-q) * σ).val k 0).natAbs =
+        ∑ k ∈ Finset.univ.erase i₀, (σ.val k 0).natAbs :=
       Finset.sum_congr rfl fun k hk => by rw [h_oth k (Finset.mem_erase.mp hk).1]
     rw [h_rest, h_new]; linarith only [hge, h_rem, Nat.lt_of_lt_of_le h_rem hge]
   · push Not at hge
-    refine ⟨j₀, i₀, Ne.symm hij₀, -(σ.1 j₀ 0 / σ.1 i₀ 0), ?_⟩
-    set q := σ.1 j₀ 0 / σ.1 i₀ 0
-    have h_new : (slTransvecG j₀ i₀ (Ne.symm hij₀) (-q) * σ).1 j₀ 0 =
-        σ.1 j₀ 0 % σ.1 i₀ 0 := by
+    refine ⟨j₀, i₀, Ne.symm hij₀, -(σ.val j₀ 0 / σ.val i₀ 0), ?_⟩
+    set q := σ.val j₀ 0 / σ.val i₀ 0
+    have h_new : (slTransvecG j₀ i₀ (Ne.symm hij₀) (-q) * σ).val j₀ 0 =
+        σ.val j₀ 0 % σ.val i₀ 0 := by
       rw [slTransvecG_col0]; simp only [ite_true]
-      linarith only [(Int.mul_ediv_add_emod (σ.1 j₀ 0) (σ.1 i₀ 0)).symm]
+      linarith only [(Int.mul_ediv_add_emod (σ.val j₀ 0) (σ.val i₀ 0)).symm]
     have h_oth : ∀ a, a ≠ j₀ →
-        (slTransvecG j₀ i₀ (Ne.symm hij₀) (-q) * σ).1 a 0 =
-        σ.1 a 0 :=
+        (slTransvecG j₀ i₀ (Ne.symm hij₀) (-q) * σ).val a 0 =
+        σ.val a 0 :=
       fun a ha => by rw [slTransvecG_col0]; simp [ha]
-    have h_rem : (σ.1 j₀ 0 % σ.1 i₀ 0).natAbs < (σ.1 i₀ 0).natAbs := by
-      have h1 := Int.emod_nonneg (σ.1 j₀ 0) hi₀
-      have h2 : σ.1 j₀ 0 % σ.1 i₀ 0 < |σ.1 i₀ 0| := by
+    have h_rem : (σ.val j₀ 0 % σ.val i₀ 0).natAbs < (σ.val i₀ 0).natAbs := by
+      have h1 := Int.emod_nonneg (σ.val j₀ 0) hi₀
+      have h2 : σ.val j₀ 0 % σ.val i₀ 0 < |σ.val i₀ 0| := by
         rw [← Int.emod_abs]; exact Int.emod_lt_of_pos _ (abs_pos.mpr hi₀)
-      exact_mod_cast show ((σ.1 j₀ 0 % σ.1 i₀ 0).natAbs : ℤ) < (σ.1 i₀ 0).natAbs from by
+      exact_mod_cast show ((σ.val j₀ 0 % σ.val i₀ 0).natAbs : ℤ) < (σ.val i₀ 0).natAbs from by
         rw [Int.natAbs_of_nonneg h1, Int.natCast_natAbs]; exact h2
     simp only [col0Sum]
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j₀),
         ← Finset.add_sum_erase _ _ (Finset.mem_univ j₀)]
     have h_rest : ∑ k ∈ Finset.univ.erase j₀,
-        ((slTransvecG j₀ i₀ (Ne.symm hij₀) (-q) * σ).1 k 0).natAbs =
-        ∑ k ∈ Finset.univ.erase j₀, (σ.1 k 0).natAbs :=
+        ((slTransvecG j₀ i₀ (Ne.symm hij₀) (-q) * σ).val k 0).natAbs =
+        ∑ k ∈ Finset.univ.erase j₀, (σ.val k 0).natAbs :=
       Finset.sum_congr rfl fun k hk => by rw [h_oth k (Finset.mem_erase.mp hk).1]
     rw [h_rest, h_new]; linarith only [hge, h_rem, Nat.lt_of_lt_of_le h_rem (Nat.le_of_lt hge)]
 
@@ -206,46 +206,46 @@ private lemma blockLift_isTransvec {m : ℕ} (i j : Fin m) (hij : i ≠ j) (c : 
 
 private lemma blockLift_entry {m : ℕ} (i j : Fin m) (hij : i ≠ j) (c : ℤ)
     (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ) (a b : Fin (m + 1)) :
-    (blockLift i j hij c * τ).1 a b =
-    if a = i.succ then τ.1 i.succ b + c * τ.1 j.succ b else τ.1 a b := by
+    (blockLift i j hij c * τ).val a b =
+    if a = i.succ then τ.val i.succ b + c * τ.val j.succ b else τ.val a b := by
   unfold blockLift; exact slTransvecG_mul_entry i.succ j.succ _ c τ a b
 
 private lemma blockLift_row0 {m : ℕ} (i j : Fin m) (hij : i ≠ j) (c : ℤ)
     (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ) (b : Fin (m + 1)) :
-    (blockLift i j hij c * τ).1 0 b = τ.1 0 b := by
+    (blockLift i j hij c * τ).val 0 b = τ.val 0 b := by
   rw [blockLift_entry]; split_ifs with h
   · exact absurd h.symm (Fin.succ_ne_zero i)
   · rfl
 
 private lemma blockLift_col0 {m : ℕ} (i j : Fin m) (hij : i ≠ j) (c : ℤ)
     (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
-    (hcol : ∀ k : Fin (m + 1), k ≠ 0 → τ.1 k 0 = 0) (a : Fin (m + 1)) :
-    (blockLift i j hij c * τ).1 a 0 = τ.1 a 0 := by
+    (hcol : ∀ k : Fin (m + 1), k ≠ 0 → τ.val k 0 = 0) (a : Fin (m + 1)) :
+    (blockLift i j hij c * τ).val a 0 = τ.val a 0 := by
   rw [blockLift_entry]; simp_all only [ne_eq, Fin.succ_ne_zero, not_false_eq_true, mul_zero,
     add_zero, ite_eq_right_iff, implies_true]
 
 private lemma det_lowerRight {m : ℕ} (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
-    (h00 : τ.1 0 0 = 1) (h0j : ∀ j : Fin (m + 1), j ≠ 0 → τ.1 0 j = 0) :
-    (Matrix.of fun (i : Fin m) (j : Fin m) => τ.1 i.succ j.succ).det = 1 := by
-  suffices h : (τ.1.submatrix Fin.succ Fin.succ).det = 1 by
-    rwa [show (Matrix.of fun i j => τ.1 i.succ j.succ) = τ.1.submatrix Fin.succ Fin.succ from
+    (h00 : τ.val 0 0 = 1) (h0j : ∀ j : Fin (m + 1), j ≠ 0 → τ.val 0 j = 0) :
+    (Matrix.of fun (i : Fin m) (j : Fin m) => τ.val i.succ j.succ).det = 1 := by
+  suffices h : (τ.val.submatrix Fin.succ Fin.succ).det = 1 by
+    rwa [show (Matrix.of fun i j => τ.val i.succ j.succ) = τ.val.submatrix Fin.succ Fin.succ from
       by ext i j; rfl]
-  have hdet : τ.1.det = 1 := τ.2
+  have hdet : τ.val.det = 1 := τ.property
   rw [Matrix.det_succ_row_zero, Finset.sum_eq_single (0 : Fin (m + 1))
     (fun j _ hj => by simp only [Int.reduceNeg, Nat.succ_eq_add_one, h0j j hj, mul_zero,
       zero_mul]) (fun h => absurd (Finset.mem_univ _) h)] at hdet
   simpa [Fin.succAbove_zero, h00] using hdet
 
 private def extractBlock {m : ℕ} (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
-    (h00 : τ.1 0 0 = 1) (h0j : ∀ j : Fin (m + 1), j ≠ 0 → τ.1 0 j = 0)
-    (_hi0 : ∀ i : Fin (m + 1), i ≠ 0 → τ.1 i 0 = 0) :
+    (h00 : τ.val 0 0 = 1) (h0j : ∀ j : Fin (m + 1), j ≠ 0 → τ.val 0 j = 0)
+    (_hi0 : ∀ i : Fin (m + 1), i ≠ 0 → τ.val i 0 = 0) :
     Matrix.SpecialLinearGroup (Fin m) ℤ :=
-  ⟨Matrix.of fun i j => τ.1 i.succ j.succ, det_lowerRight τ h00 h0j⟩
+  ⟨Matrix.of fun i j => τ.val i.succ j.succ, det_lowerRight τ h00 h0j⟩
 
 private lemma extractBlock_blockLift {m : ℕ} (i j : Fin m) (hij : i ≠ j) (c : ℤ)
     (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
-    (h00 : τ.1 0 0 = 1) (h0j : ∀ j, j ≠ 0 → τ.1 0 j = 0)
-    (hi0 : ∀ i, i ≠ 0 → τ.1 i 0 = 0) :
+    (h00 : τ.val 0 0 = 1) (h0j : ∀ j, j ≠ 0 → τ.val 0 j = 0)
+    (hi0 : ∀ i, i ≠ 0 → τ.val i 0 = 0) :
     extractBlock (blockLift i j hij c * τ)
       (by rw [blockLift_row0]; exact h00)
       (by intro k hk; rw [blockLift_row0]; exact h0j k hk)
@@ -253,29 +253,29 @@ private lemma extractBlock_blockLift {m : ℕ} (i j : Fin m) (hij : i ≠ j) (c 
     slTransvecG i j hij c * extractBlock τ h00 h0j hi0 := by
   have : NeZero m := ⟨by rintro rfl; exact i.elim0⟩
   apply Subtype.ext; ext a b
-  change (blockLift i j hij c * τ).1 a.succ b.succ =
-    (slTransvecG i j hij c * extractBlock τ h00 h0j hi0).1 a b
+  change (blockLift i j hij c * τ).val a.succ b.succ =
+    (slTransvecG i j hij c * extractBlock τ h00 h0j hi0).val a b
   rw [blockLift_entry i j hij c τ a.succ b.succ,
       slTransvecG_mul_entry i j hij c (extractBlock τ h00 h0j hi0) a b]
   simp only [Fin.succ_inj, extractBlock, Matrix.of_apply]
 
 private def row0Sum {m : ℕ} (σ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ) : ℕ :=
-  ∑ j : Fin (m+1), if (j : ℕ) = 0 then 0 else (σ.1 0 j).natAbs
+  ∑ j : Fin (m+1), if (j : ℕ) = 0 then 0 else (σ.val 0 j).natAbs
 
 private lemma row0_clear {m : ℕ} (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
-    (h00 : τ.1 0 0 = 1) (hi0 : ∀ i : Fin (m+1), i ≠ 0 → τ.1 i 0 = 0) :
+    (h00 : τ.val 0 0 = 1) (hi0 : ∀ i : Fin (m+1), i ≠ 0 → τ.val i 0 = 0) :
     ∃ (L : List (Matrix.SpecialLinearGroup (Fin (m+1)) ℤ)),
       (∀ E ∈ L, IsTransvec E) ∧
-      (τ * L.prod).1 0 0 = 1 ∧
-      (∀ j : Fin (m+1), j ≠ 0 → (τ * L.prod).1 0 j = 0) ∧
-      (∀ i : Fin (m+1), i ≠ 0 → (τ * L.prod).1 i 0 = 0) := by
+      (τ * L.prod).val 0 0 = 1 ∧
+      (∀ j : Fin (m+1), j ≠ 0 → (τ * L.prod).val 0 j = 0) ∧
+      (∀ i : Fin (m+1), i ≠ 0 → (τ * L.prod).val i 0 = 0) := by
   suffices key : ∀ (k : ℕ) (σ : Matrix.SpecialLinearGroup (Fin (m+1)) ℤ),
-      σ.1 0 0 = 1 → (∀ i, i ≠ 0 → σ.1 i 0 = 0) → row0Sum σ ≤ k →
+      σ.val 0 0 = 1 → (∀ i, i ≠ 0 → σ.val i 0 = 0) → row0Sum σ ≤ k →
       ∃ (L : List (Matrix.SpecialLinearGroup (Fin (m+1)) ℤ)),
         (∀ E ∈ L, IsTransvec E) ∧
-        (σ * L.prod).1 0 0 = 1 ∧
-        (∀ j, j ≠ 0 → (σ * L.prod).1 0 j = 0) ∧
-        (∀ i, i ≠ 0 → (σ * L.prod).1 i 0 = 0) from
+        (σ * L.prod).val 0 0 = 1 ∧
+        (∀ j, j ≠ 0 → (σ * L.prod).val 0 j = 0) ∧
+        (∀ i, i ≠ 0 → (σ * L.prod).val i 0 = 0) from
     key (row0Sum τ) τ h00 hi0 le_rfl
   intro k; induction k using Nat.strongRecOn with
   | _ k ihk =>
@@ -284,46 +284,46 @@ private lemma row0_clear {m : ℕ} (τ : Matrix.SpecialLinearGroup (Fin (m + 1))
   · refine ⟨[], fun _ h => absurd h (by simp), by simp [hσ00], fun j hj => ?_,
       fun i hi => by simp [hσi0 i hi]⟩
     simp only [List.prod_nil, mul_one]
-    have h_le : (if (j : ℕ) = 0 then 0 else (σ.1 0 j).natAbs) ≤ row0Sum σ :=
+    have h_le : (if (j : ℕ) = 0 then 0 else (σ.val 0 j).natAbs) ≤ row0Sum σ :=
       Finset.single_le_sum
         (f := fun (j : Fin (m + 1)) =>
-          if (j : ℕ) = 0 then 0 else (σ.1 0 j).natAbs)
+          if (j : ℕ) = 0 then 0 else (σ.val 0 j).natAbs)
         (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)
     simp_all
   · have hpos : 0 < row0Sum σ := by omega
     have ⟨j₀, hj₀_nz⟩ : ∃ j : Fin (m + 1),
-        (if (j : ℕ) = 0 then 0 else (σ.1 0 j).natAbs) ≠ 0 := by
+        (if (j : ℕ) = 0 then 0 else (σ.val 0 j).natAbs) ≠ 0 := by
       by_contra h; push Not at h
       exact hzero (Finset.sum_eq_zero (fun j _ => h j))
     have hj₀ : j₀ ≠ 0 := by intro h; subst h; simp at hj₀_nz
-    have hj₀_entry : σ.1 0 j₀ ≠ 0 := by
+    have hj₀_entry : σ.val 0 j₀ ≠ 0 := by
       intro h; simp [h, show ¬(j₀ : ℕ) = 0 from fun h₀ => hj₀ (Fin.ext h₀)] at hj₀_nz
-    set E := slTransvecG (0 : Fin (m+1)) j₀ (Ne.symm hj₀) (-σ.1 0 j₀)
+    set E := slTransvecG (0 : Fin (m+1)) j₀ (Ne.symm hj₀) (-σ.val 0 j₀)
     set σ' := σ * E with hσ'_def
     have : NeZero (m + 1) := ⟨Nat.succ_ne_zero m⟩
-    have hσ'00 : σ'.1 0 0 = 1 := by
-      rw [hσ'_def]; change (σ * slTransvecG 0 j₀ (Ne.symm hj₀) (-σ.1 0 j₀)).1 0 0 = 1
+    have hσ'00 : σ'.val 0 0 = 1 := by
+      rw [hσ'_def]; change (σ * slTransvecG 0 j₀ (Ne.symm hj₀) (-σ.val 0 j₀)).val 0 0 = 1
       rw [slTransvecG_mul_right_entry]; simp [hj₀.symm, hσ00]
-    have hσ'i0 : ∀ i, i ≠ 0 → σ'.1 i 0 = 0 := fun i hi => by
-      rw [hσ'_def]; change (σ * slTransvecG 0 j₀ (Ne.symm hj₀) (-σ.1 0 j₀)).1 i 0 = 0
+    have hσ'i0 : ∀ i, i ≠ 0 → σ'.val i 0 = 0 := fun i hi => by
+      rw [hσ'_def]; change (σ * slTransvecG 0 j₀ (Ne.symm hj₀) (-σ.val 0 j₀)).val i 0 = 0
       rw [slTransvecG_mul_right_entry]; simp [hj₀.symm, hσi0 i hi]
-    have hσ'_clear : σ'.1 0 j₀ = 0 := by
-      rw [hσ'_def]; change (σ * slTransvecG 0 j₀ (Ne.symm hj₀) (-σ.1 0 j₀)).1 0 j₀ = 0
+    have hσ'_clear : σ'.val 0 j₀ = 0 := by
+      rw [hσ'_def]; change (σ * slTransvecG 0 j₀ (Ne.symm hj₀) (-σ.val 0 j₀)).val 0 j₀ = 0
       rw [slTransvecG_mul_right_entry]; simp [hσ00]
-    have hσ'_other : ∀ k, k ≠ j₀ → σ'.1 0 k = σ.1 0 k := fun k hk => by
-      rw [hσ'_def]; change (σ * slTransvecG 0 j₀ (Ne.symm hj₀) (-σ.1 0 j₀)).1 0 k = σ.1 0 k
+    have hσ'_other : ∀ k, k ≠ j₀ → σ'.val 0 k = σ.val 0 k := fun k hk => by
+      rw [hσ'_def]; change (σ * slTransvecG 0 j₀ (Ne.symm hj₀) (-σ.val 0 j₀)).val 0 k = σ.val 0 k
       rw [slTransvecG_mul_right_entry]; simp [hk]
     have hlt : row0Sum σ' < row0Sum σ := by
       simp only [row0Sum]
-      have h_eq : ∀ j, j ≠ j₀ → (if (j : ℕ) = 0 then 0 else (σ'.1 0 j).natAbs) =
-          (if (j : ℕ) = 0 then 0 else (σ.1 0 j).natAbs) := by
+      have h_eq : ∀ j, j ≠ j₀ → (if (j : ℕ) = 0 then 0 else (σ'.val 0 j).natAbs) =
+          (if (j : ℕ) = 0 then 0 else (σ.val 0 j).natAbs) := by
         intro j hj; by_cases h0 : (j : ℕ) = 0 <;> simp [h0, hσ'_other j hj]
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j₀),
           ← Finset.add_sum_erase _ _ (Finset.mem_univ j₀)]
       have h_rest : ∑ k ∈ Finset.univ.erase j₀,
-          (if (k : ℕ) = 0 then 0 else (σ'.1 0 k).natAbs) =
+          (if (k : ℕ) = 0 then 0 else (σ'.val 0 k).natAbs) =
           ∑ k ∈ Finset.univ.erase j₀,
-          (if (k : ℕ) = 0 then 0 else (σ.1 0 k).natAbs) :=
+          (if (k : ℕ) = 0 then 0 else (σ.val 0 k).natAbs) :=
         Finset.sum_congr rfl fun k hk => h_eq k (Finset.mem_erase.mp hk).1
       simp_all
     obtain ⟨L', hL'_tv, hL'_00, hL'_0j, hL'_i0⟩ :=
@@ -337,13 +337,13 @@ private lemma row0_clear {m : ℕ} (τ : Matrix.SpecialLinearGroup (Fin (m + 1))
 
 private lemma nzCount_le_one_unique_nonzero {m : ℕ}
     (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
-    (i₀ : Fin (m + 1)) (hi₀ : τ.1 i₀ 0 ≠ 0) (h_nz : nzCount τ ≤ 1) :
-    ∀ k, k ≠ i₀ → τ.1 k 0 = 0 := by
+    (i₀ : Fin (m + 1)) (hi₀ : τ.val i₀ 0 ≠ 0) (h_nz : nzCount τ ≤ 1) :
+    ∀ k, k ≠ i₀ → τ.val k 0 = 0 := by
   intro k hk; by_contra hne
   have : 2 ≤ nzCount τ := by
     simp only [nzCount]
     calc 2 = ({i₀, k} : Finset _).card := (Finset.card_pair hk.symm).symm
-      _ ≤ (Finset.univ.filter fun i => τ.1 i 0 ≠ 0).card :=
+      _ ≤ (Finset.univ.filter fun i => τ.val i 0 ≠ 0).card :=
           Finset.card_le_card fun x hx => by
             simp only [Finset.mem_insert, Finset.mem_singleton] at hx
             simp only [Finset.mem_filter, Finset.mem_univ, true_and]
@@ -351,10 +351,10 @@ private lemma nzCount_le_one_unique_nonzero {m : ℕ}
   linarith only [h_nz, this]
 
 private lemma sole_nonzero_col0_is_unit {m : ℕ} (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
-    (i₀ : Fin (m + 1)) (h_others : ∀ k, k ≠ i₀ → τ.1 k 0 = 0) :
-    τ.1 i₀ 0 = 1 ∨ τ.1 i₀ 0 = -1 := by
-  set M := τ.1 with hM_def
-  rw [← Int.isUnit_iff]; apply isUnit_of_dvd_one; rw [← τ.2, Matrix.det_apply]
+    (i₀ : Fin (m + 1)) (h_others : ∀ k, k ≠ i₀ → τ.val k 0 = 0) :
+    τ.val i₀ 0 = 1 ∨ τ.val i₀ 0 = -1 := by
+  set M := τ.val with hM_def
+  rw [← Int.isUnit_iff]; apply isUnit_of_dvd_one; rw [← τ.property, Matrix.det_apply]
   apply Finset.dvd_sum; intro σ _
   change M i₀ 0 ∣ (↑(Equiv.Perm.sign σ) : ℤ) * ∏ i, M (σ i) i
   by_cases hσ : σ 0 = i₀
@@ -363,8 +363,8 @@ private lemma sole_nonzero_col0_is_unit {m : ℕ} (τ : Matrix.SpecialLinearGrou
     exact dvd_zero _
 
 private lemma block_form_transvec_lift {m : ℕ} (M : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
-    (H00 : M.1 0 0 = 1) (H0j : ∀ j, j ≠ 0 → M.1 0 j = 0)
-    (Hi0 : ∀ i, i ≠ 0 → M.1 i 0 = 0)
+    (H00 : M.val 0 0 = 1) (H0j : ∀ j, j ≠ 0 → M.val 0 j = 0)
+    (Hi0 : ∀ i, i ≠ 0 → M.val i 0 = 0)
     (L : List (Matrix.SpecialLinearGroup (Fin m) ℤ)) (hL : ∀ E ∈ L, IsTransvec E)
     (hL_eq : extractBlock M H00 H0j Hi0 = L.prod) :
     ∃ (L' : List (Matrix.SpecialLinearGroup (Fin (m+1)) ℤ)),
@@ -390,10 +390,10 @@ private lemma block_form_transvec_lift {m : ℕ} (M : Matrix.SpecialLinearGroup 
   | cons E L' ihL' =>
     simp only [List.prod_cons] at hL_eq
     obtain ⟨i, j, hij, c, rfl⟩ := hL E (List.mem_cons.mpr (Or.inl rfl))
-    have H00' : (blockLift i j hij (-c) * M).1 0 0 = 1 := by rw [blockLift_row0]; exact H00
-    have H0j' : ∀ k, k ≠ 0 → (blockLift i j hij (-c) * M).1 0 k = 0 := by
+    have H00' : (blockLift i j hij (-c) * M).val 0 0 = 1 := by rw [blockLift_row0]; exact H00
+    have H0j' : ∀ k, k ≠ 0 → (blockLift i j hij (-c) * M).val 0 k = 0 := by
       intro k hk; rw [blockLift_row0]; exact H0j k hk
-    have Hi0' : ∀ k, k ≠ 0 → (blockLift i j hij (-c) * M).1 k 0 = 0 := by
+    have Hi0' : ∀ k, k ≠ 0 → (blockLift i j hij (-c) * M).val k 0 = 0 := by
       intro k hk; rw [blockLift_col0 _ _ _ _ _ Hi0]; exact Hi0 k hk
     have hext' : extractBlock (blockLift i j hij (-c) * M) H00' H0j' Hi0' = L'.prod :=
       (extractBlock_blockLift i j hij (-c) M H00 H0j Hi0).trans
@@ -408,18 +408,18 @@ private lemma block_form_transvec_lift {m : ℕ} (M : Matrix.SpecialLinearGroup 
     unfold blockLift; rw [slTransvecG_mul, add_neg_cancel, slTransvecG_zero, one_mul]
 
 private lemma to_block_form {m : ℕ} (τ : Matrix.SpecialLinearGroup (Fin (m + 1)) ℤ)
-    (i₀ : Fin (m + 1)) (hi₀ : τ.1 i₀ 0 ≠ 0) (h_others : ∀ k, k ≠ i₀ → τ.1 k 0 = 0)
-    (h_unit : τ.1 i₀ 0 = 1 ∨ τ.1 i₀ 0 = -1) :
+    (i₀ : Fin (m + 1)) (hi₀ : τ.val i₀ 0 ≠ 0) (h_others : ∀ k, k ≠ i₀ → τ.val k 0 = 0)
+    (h_unit : τ.val i₀ 0 = 1 ∨ τ.val i₀ 0 = -1) :
     ∃ (L_left L_right : List (Matrix.SpecialLinearGroup (Fin (m+1)) ℤ)),
       (∀ E ∈ L_left, IsTransvec E) ∧ (∀ E ∈ L_right, IsTransvec E) ∧
-      (L_left.prod * τ * L_right.prod).1 0 0 = 1 ∧
-      (∀ j : Fin (m+1), j ≠ 0 → (L_left.prod * τ * L_right.prod).1 0 j = 0) ∧
-      (∀ i : Fin (m+1), i ≠ 0 → (L_left.prod * τ * L_right.prod).1 i 0 = 0) := by
+      (L_left.prod * τ * L_right.prod).val 0 0 = 1 ∧
+      (∀ j : Fin (m+1), j ≠ 0 → (L_left.prod * τ * L_right.prod).val 0 j = 0) ∧
+      (∀ i : Fin (m+1), i ≠ 0 → (L_left.prod * τ * L_right.prod).val i 0 = 0) := by
   have : NeZero (m + 1) := ⟨Nat.succ_ne_zero m⟩
   suffices h_col : ∃ (L₁ : List (Matrix.SpecialLinearGroup (Fin (m+1)) ℤ)),
       (∀ E ∈ L₁, IsTransvec E) ∧
-      (L₁.prod * τ).1 0 0 = 1 ∧
-      (∀ i, i ≠ 0 → (L₁.prod * τ).1 i 0 = 0) by
+      (L₁.prod * τ).val 0 0 = 1 ∧
+      (∀ i, i ≠ 0 → (L₁.prod * τ).val i 0 = 0) by
     obtain ⟨L₁, hL₁, h₁_00, h₁_i0⟩ := h_col
     obtain ⟨L₂, hL₂, h₂_00, h₂_0j, h₂_i0⟩ :=
       row0_clear (L₁.prod * τ) h₁_00 h₁_i0
@@ -432,37 +432,37 @@ private lemma to_block_form {m : ℕ} (τ : Matrix.SpecialLinearGroup (Fin (m + 
     · exact ⟨[], fun _ h => absurd h (by simp), by simp [h1],
         fun i hi => by simp [h_others i hi]⟩
     · rcases m with _ | m'
-      · exact absurd (show τ.1.det = -1 by simp [Matrix.det_unique, h_neg1])
-          (by rw [τ.2]; norm_num)
+      · exact absurd (show τ.val.det = -1 by simp [Matrix.det_unique, h_neg1])
+          (by rw [τ.property]; norm_num)
       · have h10 : (1 : Fin (m' + 2)) ≠ 0 := by simp
         have h01 : (0 : Fin (m' + 2)) ≠ 1 := h10.symm
         set σ₁ := slTransvecG (1 : Fin (m' + 2)) 0 h10 1 * τ
-        have hσ₁_00 : σ₁.1 0 0 = -1 := by
-          change (slTransvecG 1 0 h10 1 * τ).1 0 0 = -1
+        have hσ₁_00 : σ₁.val 0 0 = -1 := by
+          change (slTransvecG 1 0 h10 1 * τ).val 0 0 = -1
           rw [slTransvecG_mul_entry]; simp [h01, h_neg1]
-        have hσ₁_10 : σ₁.1 1 0 = -1 := by
-          change (slTransvecG 1 0 h10 1 * τ).1 1 0 = -1
+        have hσ₁_10 : σ₁.val 1 0 = -1 := by
+          change (slTransvecG 1 0 h10 1 * τ).val 1 0 = -1
           rw [slTransvecG_mul_entry]; simp [h_neg1, h_others 1 h10]
-        have hσ₁_i0 : ∀ i, i ≠ 0 → i ≠ 1 → σ₁.1 i 0 = 0 := fun i hi0 hi1 => by
-          change (slTransvecG 1 0 h10 1 * τ).1 i 0 = 0
+        have hσ₁_i0 : ∀ i, i ≠ 0 → i ≠ 1 → σ₁.val i 0 = 0 := fun i hi0 hi1 => by
+          change (slTransvecG 1 0 h10 1 * τ).val i 0 = 0
           rw [slTransvecG_mul_entry]; simp [hi1, h_others i hi0]
         set σ₂ := slTransvecG (0 : Fin (m' + 2)) 1 h01 (-2) * σ₁
-        have hσ₂_00 : σ₂.1 0 0 = 1 := by
-          change (slTransvecG 0 1 h01 (-2) * σ₁).1 0 0 = 1
+        have hσ₂_00 : σ₂.val 0 0 = 1 := by
+          change (slTransvecG 0 1 h01 (-2) * σ₁).val 0 0 = 1
           rw [slTransvecG_mul_entry]; simp [hσ₁_00, hσ₁_10]
-        have hσ₂_10 : σ₂.1 1 0 = -1 := by
-          change (slTransvecG 0 1 h01 (-2) * σ₁).1 1 0 = -1
+        have hσ₂_10 : σ₂.val 1 0 = -1 := by
+          change (slTransvecG 0 1 h01 (-2) * σ₁).val 1 0 = -1
           rw [slTransvecG_mul_entry]; simp [h10, hσ₁_10]
-        have hσ₂_i0 : ∀ i, i ≠ 0 → i ≠ 1 → σ₂.1 i 0 = 0 := fun i hi0 hi1 => by
-          change (slTransvecG 0 1 h01 (-2) * σ₁).1 i 0 = 0
+        have hσ₂_i0 : ∀ i, i ≠ 0 → i ≠ 1 → σ₂.val i 0 = 0 := fun i hi0 hi1 => by
+          change (slTransvecG 0 1 h01 (-2) * σ₁).val i 0 = 0
           rw [slTransvecG_mul_entry]; simp [hi0, hσ₁_i0 i hi0 hi1]
         set σ₃ := slTransvecG (1 : Fin (m' + 2)) 0 h10 1 * σ₂
-        have hσ₃_00 : σ₃.1 0 0 = 1 := by
-          change (slTransvecG 1 0 h10 1 * σ₂).1 0 0 = 1
+        have hσ₃_00 : σ₃.val 0 0 = 1 := by
+          change (slTransvecG 1 0 h10 1 * σ₂).val 0 0 = 1
           rw [slTransvecG_mul_entry]; simp [h01, hσ₂_00]
-        have hσ₃_i0 : ∀ i, i ≠ 0 → σ₃.1 i 0 = 0 := by
+        have hσ₃_i0 : ∀ i, i ≠ 0 → σ₃.val i 0 = 0 := by
           intro i hi
-          change (slTransvecG 1 0 h10 1 * σ₂).1 i 0 = 0
+          change (slTransvecG 1 0 h10 1 * σ₂).val i 0 = 0
           rw [slTransvecG_mul_entry]
           simp_all
         have hprod : [slTransvecG 1 0 h10 1, slTransvecG 0 1 h01 (-2),
@@ -475,26 +475,26 @@ private lemma to_block_form {m : ℕ} (τ : Matrix.SpecialLinearGroup (Fin (m + 
           by rw [hprod]; exact hσ₃_00,
           fun i hi => by rw [hprod]; exact hσ₃_i0 i hi⟩
   · have hi₀0 : (0 : Fin (m+1)) ≠ i₀ := fun h => hi₀_zero h.symm
-    set v := τ.1 i₀ 0 with hv_def
+    set v := τ.val i₀ 0 with hv_def
     have hv2 : v * v = 1 := by rcases h_unit with h | h <;> simp [v, h]
     set σ₁ := slTransvecG (0 : Fin (m+1)) i₀ hi₀0 v * τ
-    have hσ₁_00 : σ₁.1 0 0 = 1 := by
-      change (slTransvecG 0 i₀ hi₀0 v * τ).1 0 0 = 1
+    have hσ₁_00 : σ₁.val 0 0 = 1 := by
+      change (slTransvecG 0 i₀ hi₀0 v * τ).val 0 0 = 1
       rw [slTransvecG_mul_entry]; simp [h_others 0 hi₀0, ← hv_def, hv2]
-    have hσ₁_i₀0 : σ₁.1 i₀ 0 = v := by
-      change (slTransvecG 0 i₀ hi₀0 v * τ).1 i₀ 0 = v
+    have hσ₁_i₀0 : σ₁.val i₀ 0 = v := by
+      change (slTransvecG 0 i₀ hi₀0 v * τ).val i₀ 0 = v
       rw [slTransvecG_mul_entry]; simp [hi₀_zero, ← hv_def]
-    have hσ₁_other : ∀ k, k ≠ 0 → k ≠ i₀ → σ₁.1 k 0 = 0 := by
+    have hσ₁_other : ∀ k, k ≠ 0 → k ≠ i₀ → σ₁.val k 0 = 0 := by
       intro k hk0 hki₀
-      change (slTransvecG 0 i₀ hi₀0 v * τ).1 k 0 = 0
+      change (slTransvecG 0 i₀ hi₀0 v * τ).val k 0 = 0
       rw [slTransvecG_mul_entry]; simp [hk0, h_others k hki₀]
     set σ₂ := slTransvecG i₀ (0 : Fin (m+1)) hi₀_zero (-v) * σ₁
-    have hσ₂_00 : σ₂.1 0 0 = 1 := by
-      change (slTransvecG i₀ 0 hi₀_zero (-v) * σ₁).1 0 0 = 1
+    have hσ₂_00 : σ₂.val 0 0 = 1 := by
+      change (slTransvecG i₀ 0 hi₀_zero (-v) * σ₁).val 0 0 = 1
       rw [slTransvecG_mul_entry]; simp [hi₀0, hσ₁_00]
-    have hσ₂_i0 : ∀ i, i ≠ 0 → σ₂.1 i 0 = 0 := by
+    have hσ₂_i0 : ∀ i, i ≠ 0 → σ₂.val i 0 = 0 := by
       intro i hi
-      change (slTransvecG i₀ 0 hi₀_zero (-v) * σ₁).1 i 0 = 0
+      change (slTransvecG i₀ 0 hi₀_zero (-v) * σ₁).val i 0 = 0
       rw [slTransvecG_mul_entry]
       simp_all
     have hprod : [slTransvecG i₀ 0 hi₀_zero (-v),

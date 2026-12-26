@@ -380,8 +380,8 @@ theorem edgeTriangleDegree_pair (G : SimpleGraph V) [DecidableRel G.Adj] {x y : 
       obtain ⟨hzt, hznot⟩ := hzmem
       simp only [Finset.mem_insert, Finset.mem_singleton] at hznot
       push Not at hznot
-      have hxz : G.Adj x z := hcl.1 hx hzt (Ne.symm hznot.1)
-      have hyz : G.Adj y z := hcl.1 hy hzt (Ne.symm hznot.2)
+      have hxz : G.Adj x z := hcl.isClique hx hzt (Ne.symm hznot.1)
+      have hyz : G.Adj y z := hcl.isClique hy hzt (Ne.symm hznot.2)
       refine ⟨z, (hmemZ z).mpr ⟨hxz, hyz⟩, ?_⟩
       have hsub3 : ({x, y, z} : Finset V) ⊆ t := by
         intro w hw

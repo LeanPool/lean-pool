@@ -88,7 +88,7 @@ instance finite_bfsCode (d n : ℕ) : Finite (BFSCode d n) := by
 /-- Exact-length breadth-first routes.  Unlike graph walks, these permit stationary moves. -/
 def BFSRouteCode {V : Type u} (G : SimpleGraph V) : V → ℕ → Type u
   | _, 0 => PUnit
-  | x, n + 1 => Σ y : ClosedNeighbor G x, BFSRouteCode G y.1 n
+  | x, n + 1 => Σ y : ClosedNeighbor G x, BFSRouteCode G y.val n
 
 /-- The endpoint of a breadth-first route code. -/
 def BFSRouteCode.endpoint {V : Type u} (G : SimpleGraph V) :
@@ -129,7 +129,7 @@ noncomputable def encodeBFSRoute {V : Type u} [Finite V] {G : SimpleGraph V} {d 
     (n : ℕ) → (x : V) → BFSRouteCode G x n → BFSCode d n
   | 0, _, _ => PUnit.unit
   | n + 1, x, c =>
-      (closedNeighborEmbedding hdegree x c.1, encodeBFSRoute hdegree n c.1.1 c.2)
+      (closedNeighborEmbedding hdegree x c.1, encodeBFSRoute hdegree n c.1.val c.2)
 
 lemma encodeBFSRoute_injective {V : Type u} [Finite V] {G : SimpleGraph V} {d : ℕ}
     (hdegree : MaxDegreeLE G d) (n : ℕ) (x : V) :
@@ -145,9 +145,9 @@ lemma encodeBFSRoute_injective {V : Type u} [Finite V] {G : SimpleGraph V} {d : 
       have hyz : y = z := (closedNeighborEmbedding hdegree x).injective
         (congrArg Prod.fst h)
       subst z
-      have htail : encodeBFSRoute hdegree n y.1 c = encodeBFSRoute hdegree n y.1 c' := by
+      have htail : encodeBFSRoute hdegree n y.val c = encodeBFSRoute hdegree n y.val c' := by
         simpa [encodeBFSRoute] using congrArg Prod.snd h
-      have hcc' : c = c' := ih y.1 htail
+      have hcc' : c = c' := ih y.val htail
       subst c'
       rfl
 
@@ -194,35 +194,35 @@ noncomputable def lineGraphSharedVertex {V : Type u} {G : SimpleGraph V}
   Classical.choose (SimpleGraph.lineGraph_adj_iff_exists.mp f.property).2
 
 lemma lineGraphSharedVertex_mem_left {V : Type u} {G : SimpleGraph V}
-    (e : G.edgeSet) (f : G.lineGraph.neighborSet e) : lineGraphSharedVertex e f ∈ e.1 :=
+    (e : G.edgeSet) (f : G.lineGraph.neighborSet e) : lineGraphSharedVertex e f ∈ e.val :=
   (Classical.choose_spec (SimpleGraph.lineGraph_adj_iff_exists.mp f.property).2).1
 
 lemma lineGraphSharedVertex_mem_right {V : Type u} {G : SimpleGraph V}
-    (e : G.edgeSet) (f : G.lineGraph.neighborSet e) : lineGraphSharedVertex e f ∈ f.1.1 :=
+    (e : G.edgeSet) (f : G.lineGraph.neighborSet e) : lineGraphSharedVertex e f ∈ f.val.val :=
   (Classical.choose_spec (SimpleGraph.lineGraph_adj_iff_exists.mp f.property).2).2
 
 /-- Encode an edge neighboring `e` in the line graph by a shared endpoint of `e` and the other
 endpoint of the neighboring edge. -/
 noncomputable def lineGraphNeighborCode {V : Type u} {G : SimpleGraph V} (e : G.edgeSet) :
-    G.lineGraph.neighborSet e → Σ v : {v : V // v ∈ e.1}, G.neighborSet v.1 :=
+    G.lineGraph.neighborSet e → Σ v : {v : V // v ∈ e.val}, G.neighborSet v.val :=
   fun f ↦
     let v := lineGraphSharedVertex e f
-    let hvf : v ∈ f.1.1 := lineGraphSharedVertex_mem_right e f
+    let hvf : v ∈ f.val.val := lineGraphSharedVertex_mem_right e f
     ⟨⟨v, lineGraphSharedVertex_mem_left e f⟩,
       ⟨Sym2.Mem.other hvf, by
         have hedge : s(v, Sym2.Mem.other hvf) ∈ G.edgeSet := by
           rw [Sym2.other_spec hvf]
-          exact f.1.2
+          exact f.val.property
         exact G.mem_edgeSet.mp hedge⟩⟩
 
 /-- Recover the encoded neighboring edge. -/
 def edgeOfLineGraphNeighborCode {V : Type u} {G : SimpleGraph V} {e : G.edgeSet}
-    (c : Σ v : {v : V // v ∈ e.1}, G.neighborSet v.1) : G.edgeSet :=
-  ⟨s(c.1.1, c.2.1), G.mem_edgeSet.mpr c.2.2⟩
+    (c : Σ v : {v : V // v ∈ e.val}, G.neighborSet v.val) : G.edgeSet :=
+  ⟨s(c.1.val, c.2.val), G.mem_edgeSet.mpr c.2.property⟩
 
 lemma edgeOfLineGraphNeighborCode_code {V : Type u} {G : SimpleGraph V}
     (e : G.edgeSet) (f : G.lineGraph.neighborSet e) :
-    edgeOfLineGraphNeighborCode (lineGraphNeighborCode e f) = f.1 := by
+    edgeOfLineGraphNeighborCode (lineGraphNeighborCode e f) = f.val := by
   apply Subtype.ext
   exact Sym2.other_spec (lineGraphSharedVertex_mem_right e f)
 
@@ -234,15 +234,15 @@ lemma lineGraphNeighborCode_injective {V : Type u} {G : SimpleGraph V} (e : G.ed
     hfg]
 
 lemma natCard_endpoints_eq_two {V : Type u} {G : SimpleGraph V} (e : G.edgeSet) :
-    Nat.card {v : V // v ∈ e.1} = 2 := by
-  change (e.1 : Set V).ncard = 2
-  let a := e.1.out.1
-  let b := e.1.out.2
-  have heq : s(a, b) = e.1 := e.1.out_eq
+    Nat.card {v : V // v ∈ e.val} = 2 := by
+  change (e.val : Set V).ncard = 2
+  let a := e.val.out.1
+  let b := e.val.out.2
+  have heq : s(a, b) = e.val := e.val.out_eq
   have hab : a ≠ b := by
     have hadj : G.Adj a b := by
       rw [← G.mem_edgeSet, heq]
-      exact e.2
+      exact e.property
     exact hadj.ne
   rw [← heq, Sym2.coe_mk, Set.ncard_pair hab]
 
@@ -255,20 +255,20 @@ lemma maxDegreeLE_lineGraph {V : Type u} [Finite V] {G : SimpleGraph V} {d : ℕ
   let : Fintype V := Fintype.ofFinite V
   let : DecidableRel G.Adj := Classical.decRel G.Adj
   have hcode : Nat.card (G.lineGraph.neighborSet e) ≤
-      Nat.card (Σ v : {v : V // v ∈ e.1}, G.neighborSet v.1) :=
+      Nat.card (Σ v : {v : V // v ∈ e.val}, G.neighborSet v.val) :=
     Nat.card_le_card_of_injective (lineGraphNeighborCode e) (lineGraphNeighborCode_injective e)
   calc
     (G.lineGraph.neighborSet e).ncard = Nat.card (G.lineGraph.neighborSet e) :=
       (Nat.card_coe_set_eq _).symm
-    _ ≤ Nat.card (Σ v : {v : V // v ∈ e.1}, G.neighborSet v.1) := hcode
-    _ = ∑ v : {v : V // v ∈ e.1}, Nat.card (G.neighborSet v.1) := by
+    _ ≤ Nat.card (Σ v : {v : V // v ∈ e.val}, G.neighborSet v.val) := hcode
+    _ = ∑ v : {v : V // v ∈ e.val}, Nat.card (G.neighborSet v.val) := by
       rw [Nat.card_sigma]
-    _ ≤ ∑ _v : {v : V // v ∈ e.1}, d := by
+    _ ≤ ∑ _v : {v : V // v ∈ e.val}, d := by
       apply Finset.sum_le_sum
       intro v _hv
       rw [Nat.card_coe_set_eq]
-      exact hdegree v.1
-    _ = Nat.card {v : V // v ∈ e.1} * d := by simp
+      exact hdegree v.val
+    _ = Nat.card {v : V // v ∈ e.val} * d := by simp
     _ = 2 * d := by rw [natCard_endpoints_eq_two]
 
 /-- A finite simple graph of order `n`, maximum degree at most `d`, and diameter at most `k`.

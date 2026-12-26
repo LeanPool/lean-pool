@@ -687,23 +687,10 @@ private lemma gCommStabilityTwo_raw_scalar_pointwise_bound
         = ev strategy.state
             (leftTensor (ι₂ := ι) ((G x).total) *
               rightTensor (ι₁ := ι) (1 : MIPStarRE.Quantum.Op ι)) := by
-            calc
-              avgOver 𝒟V (fun vy => ∑ gb : Polynomial params × Fq params, xDiag vy gb)
-                = avgOver 𝒟V (fun _ : Point params.next =>
-                    ev strategy.state
-                      (leftTensor (ι₂ := ι) ((G x).total) *
-                        rightTensor (ι₁ := ι) (1 : MIPStarRE.Quantum.Op ι))) := by
-                    apply congrArg (avgOver 𝒟V)
-                    funext vy
-                    exact hfirst_point vy
-              _ = ev strategy.state
-                    (leftTensor (ι₂ := ι) ((G x).total) *
-                      rightTensor (ι₁ := ι) (1 : MIPStarRE.Quantum.Op ι)) := by
-                    simpa [𝒟V] using
-                      (avgOver_uniform_const (α := Point params.next)
-                        (ev strategy.state
-                          (leftTensor (ι₂ := ι) ((G x).total) *
-                            rightTensor (ι₁ := ι) (1 : MIPStarRE.Quantum.Op ι))))
+            rw [show (fun vy => ∑ gb, xDiag vy gb) = fun _ =>
+              ev strategy.state (leftTensor (ι₂ := ι) ((G x).total) *
+                rightTensor (ι₁ := ι) (1 : MIPStarRE.Quantum.Op ι)) from funext hfirst_point]
+            exact avgOver_uniform_const (α := Point params.next) _
       _ ≤ ev strategy.state (1 : MIPStarRE.Quantum.Op (ι × ι)) := by
             exact ev_mono strategy.state _ _ <| by
               rw [rightTensor_one (ι₁ := ι) (ι₂ := ι), mul_one]

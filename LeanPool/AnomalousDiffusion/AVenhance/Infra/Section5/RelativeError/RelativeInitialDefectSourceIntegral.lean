@@ -42,25 +42,25 @@ theorem relative_initial_source_norm_continuous_pos {f : ℝ → Vec 2 → ℝ}
       (Set.Ioi (0 : ℝ) ×ˢ Set.univ)) {a b : ℝ} (ha : 0 < a) :
     ContinuousOn (fun t => Real.sqrt (l2NormSq (f t))) (Set.Icc a b) := by
   let K := Set.Icc a b
-  have hjoint : Continuous (fun p : K × Vec 2 => f p.1.1 p.2) := by
-    have hmap : Continuous (fun p : K × Vec 2 => (p.1.1, p.2)) := by fun_prop
+  have hjoint : Continuous (fun p : K × Vec 2 => f p.1.val p.2) := by
+    have hmap : Continuous (fun p : K × Vec 2 => (p.1.val, p.2)) := by fun_prop
     exact hf.comp_continuous hmap
-      (fun p => ⟨ha.trans_le p.1.2.1, Set.mem_univ _⟩)
+      (fun p => ⟨ha.trans_le p.1.property.1, Set.mem_univ _⟩)
   have hparam : Continuous (fun t : K => ∫ x in
-      RelativeInitialDefectSourceIntegral.sourceClosedCube, f t.1 x ^ 2) :=
+      RelativeInitialDefectSourceIntegral.sourceClosedCube, f t.val x ^ 2) :=
     continuous_parametric_integral_of_continuous
-      (f := fun (t : K) (x : Vec 2) => f t.1 x ^ 2) (by
-        change Continuous (fun p : K × Vec 2 => f p.1.1 p.2 ^ 2)
+      (f := fun (t : K) (x : Vec 2) => f t.val x ^ 2) (by
+        change Continuous (fun p : K × Vec 2 => f p.1.val p.2 ^ 2)
         exact hjoint.pow 2) RelativeInitialDefectSourceIntegral.sourceClosedCube_compact
-  have heq (t : K) : (∫ x in RelativeInitialDefectSourceIntegral.sourceClosedCube, f t.1 x ^ 2) =
-      l2NormSq (f t.1) :=
+  have heq (t : K) : (∫ x in RelativeInitialDefectSourceIntegral.sourceClosedCube, f t.val x ^ 2) =
+      l2NormSq (f t.val) :=
     setIntegral_congr_set RelativeInitialDefectSourceIntegral.sourceCube_ae_eq.symm
   have henergy : ContinuousOn (fun t => l2NormSq (f t)) K := by
     rw [continuousOn_iff_continuous_domRestrict]
-    change Continuous (fun t : K => l2NormSq (f t.1))
-    have hfun : (fun t : K => ∫ x in RelativeInitialDefectSourceIntegral.sourceClosedCube, f t.1 x
+    change Continuous (fun t : K => l2NormSq (f t.val))
+    have hfun : (fun t : K => ∫ x in RelativeInitialDefectSourceIntegral.sourceClosedCube, f t.val x
         ^ 2) =
-        fun t => l2NormSq (f t.1) := funext heq
+        fun t => l2NormSq (f t.val) := funext heq
     rw [← hfun]
     exact hparam
   exact henergy.sqrt
@@ -87,7 +87,8 @@ theorem relative_initial_source_integral_of_eLpNorm {f : ℝ → Vec 2 → ℝ}
     (hf.aestronglyMeasurable (isOpen_Ioi.prod isOpen_univ).measurableSet
       (μ := volume)).mono_ac hμ
   have hmem : MemLp (fun z : ℝ × Vec 2 => f z.1 z.2) 2 (volume.restrict timeCube) :=
-    hbound.trans_lt (by finiteness)
+    (memLp_iff_eLpNorm_of_pos (by norm_num : 0 < (2 : ENNReal))).mpr
+      (hbound.trans_lt (by finiteness))
   have hsq : IntegrableOn (fun z : ℝ × Vec 2 => f z.1 z.2 ^ 2) timeCube := hmem.integrable_sq
   have hquad := amnr_scalar_square_le_of_eLpNorm_two hmeas hB hbound
   have hwin := hsq.mono_set hsub

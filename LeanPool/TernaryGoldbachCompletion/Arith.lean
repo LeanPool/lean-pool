@@ -174,7 +174,7 @@ theorem theorem34_J2 (N L M T : ℝ) (hN : 0 < N) (hL : 0 < L)
 /-- `ln (10^20) ≥ 46`, from `e < 2.7182818286`. -/
 theorem log_1e20_ge : (46 : ℝ) ≤ Real.log (10 ^ 20) := by
   rw [Real.le_log_iff_exp_le (by norm_num)]
-  have h : exp 46 = exp 1 ^ 46 := by rw [← Real.exp_nat_mul]; norm_num
+  have h : exp 46 = exp 1 ^ 46 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [h]
   calc exp 1 ^ 46 ≤ (2.7182818286 : ℝ) ^ 46 :=
         pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_d9.le 46
@@ -242,16 +242,16 @@ theorem log_ten_bounds : 2.25 < Real.log 10 ∧ Real.log 10 < 2.35 := by
   constructor
   · rw [Real.lt_log_iff_exp_lt (by norm_num)]
     have h : exp 2.25 ^ 4 < 10 ^ 4 := by
-      rw [← Real.exp_nat_mul, show ((4 : ℕ) : ℝ) * 2.25 = ((9 : ℕ) : ℝ) * 1 by norm_num,
-        Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul, show ((4 : ℕ) : ℝ) * 2.25 = ((9 : ℕ) : ℝ) * 1 by norm_num,
+        Real.exp_natCast_mul]
       calc exp 1 ^ 9 < 2.7182818286 ^ 9 :=
             pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le (by norm_num)
         _ < 10 ^ 4 := by norm_num
     exact lt_of_pow_lt_pow_left₀ 4 (by norm_num) h
   · rw [Real.log_lt_iff_lt_exp (by norm_num)]
     have h : (10 : ℝ) ^ 20 < exp 2.35 ^ 20 := by
-      rw [← Real.exp_nat_mul, show ((20 : ℕ) : ℝ) * 2.35 = ((47 : ℕ) : ℝ) * 1 by norm_num,
-        Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul, show ((20 : ℕ) : ℝ) * 2.35 = ((47 : ℕ) : ℝ) * 1 by norm_num,
+        Real.exp_natCast_mul]
       calc (10 : ℝ) ^ 20 < 2.7182818283 ^ 47 := by norm_num
         _ < exp 1 ^ 47 := pow_lt_pow_left₀ Real.exp_one_gt_d9 (by norm_num) (by norm_num)
     exact lt_of_pow_lt_pow_left₀ 20 (Real.exp_pos _).le h

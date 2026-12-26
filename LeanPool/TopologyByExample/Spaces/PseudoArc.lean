@@ -316,7 +316,7 @@ theorem rectangleChain_common_link (N : ℕ) (hN : 0 < N) {η : ℝ} (hη : 0 < 
 def ChartChain.intervalMap (S : ChartChain) : C(Space, unitInterval) where
   toFun x := projIcc 0 1 (by norm_num) (S.chart.symm x.val).1
   continuous_toFun := (LipschitzWith.projIcc (by norm_num : (0 : ℝ) ≤ 1)).continuous.comp
-    (continuous_fst.comp (S.chart.symm.continuous.comp continuous_subtype_val))
+    (continuous_fst.comp (S.chart.symm.continuous.comp continuous_subtypeVal))
 
 /-- The clamped coordinate has value zero at the retained left endpoint. -/
 theorem ChartChain.intervalMap_zero (S : ChartChain) :
@@ -338,7 +338,7 @@ theorem ChartChain.intervalMap_one (S : ChartChain) :
 theorem ChartChain.surjective_intervalMap (S : ChartChain) :
     Function.Surjective S.intervalMap := by
   let f : Space → ℝ := fun x ↦ (S.intervalMap x : ℝ)
-  have hf : Continuous f := continuous_subtype_val.comp S.intervalMap.continuous
+  have hf : Continuous f := continuous_subtypeVal.comp S.intervalMap.continuous
   have hconn := isPreconnected_range hf
   have h₀ : (0 : ℝ) ∈ range f :=
     ⟨⟨(0, 0), zero_mem_carrier⟩, by simp [f, S.intervalMap_zero]⟩
@@ -405,8 +405,8 @@ theorem hasNestedSubcontinua : HasNestedSubcontinua Space := by
   obtain ⟨x, hxA, hxB⟩ := hAB
   have h := PseudoArcChains.nested_subcontinua_of_metricCrooked
     (fun n ↦ (stage n).chain) (fun n ↦ iInter_subset _ n) (fun _ ↦ exists_metricCrooked)
-    (hAc.image continuous_subtype_val) (hA.image f continuous_subtype_val.continuousOn)
-    (hBc.image continuous_subtype_val) (hB.image f continuous_subtype_val.continuousOn)
+    (hAc.image continuous_subtypeVal) (hA.image f continuous_subtypeVal.continuousOn)
+    (hBc.image continuous_subtypeVal) (hB.image f continuous_subtypeVal.continuousOn)
     (by rintro _ ⟨y, _, rfl⟩; exact y.property)
     (by rintro _ ⟨y, _, rfl⟩; exact y.property)
     ⟨f x, mem_image_of_mem f hxA, mem_image_of_mem f hxB⟩

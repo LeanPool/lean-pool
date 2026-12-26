@@ -90,7 +90,7 @@ structure IsAExtension (R S : NSubring T) : Prop where
   /-- Prime elements of R remain prime in S.
   Expressed via the canonical embedding: if r ∈ R is prime, then its image in S is prime. -/
   primes_preserved : ∀ (r : R.carrier), Prime r →
-    Prime (⟨r.1, le r.2⟩ : S.carrier)
+    Prime (⟨r.val, le r.property⟩ : S.carrier)
   /-- |S| ≤ max(ℵ₀, |R|) -/
   card_le : Cardinal.mk S.carrier ≤ max Cardinal.aleph0 (Cardinal.mk R.carrier)
 
@@ -155,7 +155,7 @@ theorem initial_NSubring
       rw [IsLocalRing.mem_maximalIdeal]
       intro hux
       apply hx
-      obtain ⟨y, hy⟩ := x.2
+      obtain ⟨y, hy⟩ := x.property
       obtain ⟨a, ⟨s, hs⟩, rfl⟩ := IsLocalization.exists_mk'_eq p.primeCompl y
       have ha : a ∈ p.primeCompl := by
         intro ha

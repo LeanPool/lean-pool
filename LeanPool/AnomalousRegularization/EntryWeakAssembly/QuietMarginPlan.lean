@@ -164,8 +164,8 @@ theorem weak_quiet_native_jets (plan : WeakPassagePlan) :
         positivity), ← Finset.mul_sum]
     have hp : ((cap + 1 : ℕ) : ℝ) * C * weakQuietCertificatePrice R ≤ max 0 (price R) :=
       (le_max_left _ _).trans (le_max_right _ _)
-    have hmass : 0 ≤ Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.1 /
-        weakMass c.D A.Nw A.Jw A.η₀ v.1) := Real.sqrt_nonneg _
+    have hmass : 0 ≤ Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.val /
+        weakMass c.D A.Nw A.Jw A.η₀ v.val) := Real.sqrt_nonneg _
     apply (mul_le_mul_of_nonneg_left hsumγ zero_le).trans
     rw [← ENNReal.ofReal_mul hmass]
     apply ENNReal.ofReal_le_ofReal

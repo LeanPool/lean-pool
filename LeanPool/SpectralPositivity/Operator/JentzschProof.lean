@@ -839,13 +839,13 @@ theorem exists_pos_eigenvalue {Ω : Type*} [MeasureSpace Ω]
   have h_ae := (integral_eq_zero_iff_of_nonneg_ae h_nn h_int).mp h_eq
   -- |bj| = 0 a.e. from product = 0 a.e. and T|bj| > 0 a.e.
   have h_abs_ae : ∀ᵐ x ∂(volume : Measure (Ω)),
-      (|b j| : Lp ℝ 2 (volume : Measure (Ω))).1 x = 0 := by
+      (|b j| : Lp ℝ 2 (volume : Measure (Ω))).val x = 0 := by
     filter_upwards [h_ae, hT_pos] with x hp hTp
     simp only [Pi.zero_apply] at hp
     exact (mul_eq_zero.mp hp).resolve_left (ne_of_gt hTp)
   -- |bj| = 0 in Lp: f =ᵐ 0 → eLpNorm = 0 → ‖f‖ = 0 → f = 0
   have h_snorm : MeasureTheory.eLpNorm
-      ((|b j| : Lp ℝ 2 (volume : Measure (Ω))).1) 2 volume = 0 := by
+      ((|b j| : Lp ℝ 2 (volume : Measure (Ω))).val) 2 volume = 0 := by
     rw [(eLpNorm_eq_zero_iff (by norm_num : (2 : ENNReal) ≠ 0)).mpr h_abs_ae]
   have h_norm_zero : ‖(|b j| : Lp ℝ 2 (volume : Measure (Ω)))‖ = 0 := by
     simp [Lp.norm_def, h_snorm]
@@ -902,10 +902,10 @@ theorem jentzsch_theorem_proved {Ω : Type*} [MeasureSpace Ω] [(ae (volume : Me
     rw [Set.not_finite] at h_inf
     -- Extract an injective sequence from the infinite set
     set emb := h_inf.natEmbedding {i : ι | ε < |eigenval i|}
-    let s : ℕ → ι := fun k => (emb k).1
+    let s : ℕ → ι := fun k => (emb k).val
     have hs_inj : Function.Injective s := by
       intro a b h; exact emb.injective (Subtype.val_injective h)
-    have hs_mem : ∀ k, ε < |eigenval (s k)| := fun k => (emb k).2
+    have hs_mem : ∀ k, ε < |eigenval (s k)| := fun k => (emb k).property
     -- The sequence T(b(s n)) lies in the compact set closure(T(closedBall 0 1))
     have h_in_ball : ∀ k, b (s k) ∈ Metric.closedBall (0 : Lp ℝ 2 _) 1 := by
       intro k; rw [Metric.mem_closedBall, dist_zero_right, h_norm_one]

@@ -42,21 +42,21 @@ variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 def addApproximatingSequence (h : P.Quadratic) {x y : X}
     (f : P.ApproximatingSequence x) (g : P.ApproximatingSequence y) :
     P.ApproximatingSequence (x + y) where
-  val n := f.1 n + g.1 n
+  val n := f.val n + g.val n
   property := by
-    convert f.2.add g.2 using 1
+    convert f.property.add g.property using 1
     funext n
-    exact h.map_add (f.1 n) (g.1 n)
+    exact h.map_add (f.val n) (g.val n)
 
 /-- Subtraction of approximating sequences is compatible with a linear realization. -/
 def subApproximatingSequence (h : P.Quadratic) {x y : X}
     (f : P.ApproximatingSequence x) (g : P.ApproximatingSequence y) :
     P.ApproximatingSequence (x - y) where
-  val n := f.1 n - g.1 n
+  val n := f.val n - g.val n
   property := by
-    convert f.2.sub g.2 using 1
+    convert f.property.sub g.property using 1
     funext n
-    exact h.map_sub (f.1 n) (g.1 n)
+    exact h.map_sub (f.val n) (g.val n)
 
 /-- For extended nonnegative sequences, the sum of the two `liminf`s is bounded by the
 `liminf` of the pointwise sum.
@@ -86,23 +86,23 @@ private theorem liminf_add_le_liminf_add (a b : ℕ → ENNReal) :
 /-- Scale every concrete test in an approximating sequence. -/
 def smulApproximatingSequence (h : P.Quadratic) (c : ℝ) {x : X}
     (f : P.ApproximatingSequence x) : P.ApproximatingSequence (c • x) where
-  val n := c • f.1 n
+  val n := c • f.val n
   property := by
-    convert f.2.const_smul c using 1
+    convert f.property.const_smul c using 1
     funext n
-    exact h.map_smul c (f.1 n)
+    exact h.map_smul c (f.val n)
 
 /-- The scaled sequence has the expected scaled `liminf` energy. -/
 theorem sequenceEnergy_smul (h : P.Quadratic) (c : ℝ) {x : X}
     (f : P.ApproximatingSequence x) :
     P.sequenceEnergy (h.smulApproximatingSequence c f) =
       (‖c‖₊ ^ 2 : ENNReal) * P.sequenceEnergy f := by
-  change liminf (fun n ↦ (P.energy (c • f.1 n) : ENNReal)) atTop =
-    (‖c‖₊ ^ 2 : ENNReal) * liminf (fun n ↦ (P.energy (f.1 n) : ENNReal)) atTop
-  have hpoint : (fun n ↦ (P.energy (c • f.1 n) : ENNReal)) =
-      fun n ↦ (‖c‖₊ ^ 2 : ENNReal) * (P.energy (f.1 n) : ENNReal) := by
+  change liminf (fun n ↦ (P.energy (c • f.val n) : ENNReal)) atTop =
+    (‖c‖₊ ^ 2 : ENNReal) * liminf (fun n ↦ (P.energy (f.val n) : ENNReal)) atTop
+  have hpoint : (fun n ↦ (P.energy (c • f.val n) : ENNReal)) =
+      fun n ↦ (‖c‖₊ ^ 2 : ENNReal) * (P.energy (f.val n) : ENNReal) := by
     funext n
-    exact congrArg ((↑) : NNReal → ENNReal) (h.energy_smul c (f.1 n))
+    exact congrArg ((↑) : NNReal → ENNReal) (h.energy_smul c (f.val n))
   rw [hpoint]
   exact ENNReal.liminf_const_mul_of_ne_top ENNReal.coe_ne_top
 
@@ -162,17 +162,17 @@ private theorem sequentialRelaxation_parallelogram_le_of_finiteAt (h : P.Quadrat
   let plus := h.addApproximatingSequence f g
   let minus := h.subApproximatingSequence f g
   have htwo_f :
-      Tendsto (fun n ↦ 2 * (P.energy (f.1 n) : ENNReal)) atTop
+      Tendsto (fun n ↦ 2 * (P.energy (f.val n) : ENNReal)) atTop
         (𝓝 (2 * P.sequentialRelaxation x)) :=
     ENNReal.Tendsto.const_mul hf (Or.inr (by norm_num))
   have htwo_g :
-      Tendsto (fun n ↦ 2 * (P.energy (g.1 n) : ENNReal)) atTop
+      Tendsto (fun n ↦ 2 * (P.energy (g.val n) : ENNReal)) atTop
         (𝓝 (2 * P.sequentialRelaxation y)) :=
     ENNReal.Tendsto.const_mul hg (Or.inr (by norm_num))
   have hsum :
       Tendsto
-        (fun n ↦ 2 * (P.energy (f.1 n) : ENNReal) +
-          2 * (P.energy (g.1 n) : ENNReal)) atTop
+        (fun n ↦ 2 * (P.energy (f.val n) : ENNReal) +
+          2 * (P.energy (g.val n) : ENNReal)) atTop
         (𝓝 (2 * P.sequentialRelaxation x + 2 * P.sequentialRelaxation y)) :=
     htwo_f.add htwo_g
   calc
@@ -182,16 +182,16 @@ private theorem sequentialRelaxation_parallelogram_le_of_finiteAt (h : P.Quadrat
         (P.sequentialRelaxation_le_sequenceEnergy plus)
         (P.sequentialRelaxation_le_sequenceEnergy minus)
     _ ≤ liminf
-        (fun n ↦ (P.energy (f.1 n + g.1 n) : ENNReal) +
-          (P.energy (f.1 n - g.1 n) : ENNReal)) atTop := by
+        (fun n ↦ (P.energy (f.val n + g.val n) : ENNReal) +
+          (P.energy (f.val n - g.val n) : ENNReal)) atTop := by
       exact liminf_add_le_liminf_add _ _
     _ = liminf
-        (fun n ↦ 2 * (P.energy (f.1 n) : ENNReal) +
-          2 * (P.energy (g.1 n) : ENNReal)) atTop := by
+        (fun n ↦ 2 * (P.energy (f.val n) : ENNReal) +
+          2 * (P.energy (g.val n) : ENNReal)) atTop := by
       apply liminf_congr
       exact Eventually.of_forall fun n ↦ by
         simpa using congrArg ((↑) : NNReal → ENNReal)
-          (h.parallelogram (f.1 n) (g.1 n))
+          (h.parallelogram (f.val n) (g.val n))
     _ = 2 * P.sequentialRelaxation x + 2 * P.sequentialRelaxation y :=
       hsum.liminf_eq
 

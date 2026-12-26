@@ -122,7 +122,7 @@ theorem plateau_suppression (d : TailData) :
       simp only [TailData.longHold, one_div, Real.log_inv]
       ring
     _ = (Real.exp (Real.log d.h)) ^ 8 := by
-      simpa using Real.exp_nat_mul (Real.log d.h) 8
+      simpa using Real.exp_natCast_mul (Real.log d.h) 8
     _ = _ := by rw [he]
 
 theorem h_secondRampStart_le (d : TailData) : d.h * d.secondRampStart ≤ 4 := by

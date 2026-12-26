@@ -126,7 +126,7 @@ theorem W5_reflexive_of_isClosed_submodule
       refine ContinuousLinearMap.ext fun b => ?_
       by_contra hne'
       have hne : f b ≠ 0 := by simpa using hne'
-      have hb := hfS (((u - 1) / f b) • (b : X)) (S.smul_mem _ b.2)
+      have hb := hfS (((u - 1) / f b) • (b : X)) (S.smul_mem _ b.property)
       rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hne] at hb
       linarith
     have h0 := hfS 0 S.zero_mem

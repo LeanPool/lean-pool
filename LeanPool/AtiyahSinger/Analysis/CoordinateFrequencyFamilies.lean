@@ -86,8 +86,8 @@ theorem continuousOn_iteratedFDeriv_coordinateFrequencyChange
     convert h using 1
     funext z
     dsimp only [f, J, averagedFDeriv]
-    have he := unitInterval.measurePreserving_coe.integral_comp
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+    have he := unitInterval.measurePreserving_subtypeVal.integral_comp
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc)
       (fun s ↦ fderiv ℝ (e t).symm (s • z.1 + (1 - s) • z.2))
     rw [integral_Icc_eq_integral_Ioc] at he
     rw [intervalIntegral.integral_of_le zero_le_one]

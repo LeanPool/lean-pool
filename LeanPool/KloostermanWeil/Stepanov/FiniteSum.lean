@@ -33,7 +33,7 @@ noncomputable def errorAggregate
   classical
   exact -1 +
     ∑ m : {m : ZMod p // m ≠ 0},
-      Kseq p (m.1 ^ 2 * c) n
+      Kseq p (m.val ^ 2 * c) n
 
 
 end KloostermanWeil.Stepanov

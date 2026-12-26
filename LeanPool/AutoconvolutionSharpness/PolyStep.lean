@@ -36,6 +36,7 @@ theorem convCoeff_eq_ofFn_sq (d : ℕ) (p : Fin (d + 1) → ℝ) (k : ℕ) :
   intro j _
   norm_cast
   rw [Nat.add_comm i.val j.val, mul_comm (p i) (p j)]
+  simp only [eq_comm (a := j.val + i.val) (b := k)]
 
 theorem convCoeff_eq_poly_sq (F : Polynomial ℝ) (k : ℕ) :
     convCoeff F.natDegree (Polynomial.toFn (F.natDegree + 1) F) (k : ℤ) = (F ^ 2).coeff k := by

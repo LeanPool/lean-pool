@@ -96,9 +96,9 @@ theorem exists_local_perturbation {U A B : Set X} (w : CanDisplace U) (a : A.Cou
   let L := ⋂ x ∈ A ∩ U, S x (closure B)ᶜ
   let R := ⋂ x ∈ B ∩ U, K x (closure A)ᶜ
   have L' {x V} (t : IsOpen V) : IsOpen (S x V) :=
-    t.preimage ((continuous_fst.comp continuous_subtype_val).eval continuous_const)
+    t.preimage ((continuous_fst.comp continuous_subtypeVal).eval continuous_const)
   have R' {x V} (t : IsOpen V) : IsOpen (K x V) :=
-    t.preimage ((continuous_snd.comp continuous_subtype_val).eval continuous_const)
+    t.preimage ((continuous_snd.comp continuous_subtypeVal).eval continuous_const)
   have lS : A ∩ U |>.Countable := a.mono inter_subset_left
   have rS : B ∩ U |>.Countable := b.mono inter_subset_left
   have l : L ∈ residual ↥(SupportedHomeomorphisms U) := (countable_bInter_mem lS).2 (fun x k =>

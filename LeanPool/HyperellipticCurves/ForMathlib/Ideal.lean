@@ -84,7 +84,7 @@ theorem Ideal.exists_span_singleton_eq_mul_of_ne_bot [IsDedekindDomain R] (P : I
     [P.IsMaximal] (hP : P ≠ ⊥) :
     ∃ (ϖ : R) (C : Ideal R), Ideal.span {ϖ} = P * C ∧ ¬ C ≤ P := by
   obtain ⟨ϖ, hϖ, hϖ2⟩ :=
-    IsConcreteLE.exists_of_lt (Ideal.pow_lt_self P hP (Ideal.IsMaximal.ne_top ‹_›) 2 le_rfl)
+    exists_mem_notMem_of_lt (Ideal.pow_lt_self P hP (Ideal.IsMaximal.ne_top ‹_›) 2 le_rfl)
   obtain ⟨C, hC⟩ : P ∣ Ideal.span {ϖ} :=
     Ideal.dvd_iff_le.mpr (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hϖ))
   refine ⟨ϖ, C, hC, fun hle ↦ hϖ2 ?_⟩

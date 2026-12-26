@@ -45,25 +45,25 @@ noncomputable instance (n : Nat) : Fintype (G n) := Fintype.ofFinite (G n)
 
 instance (n : Nat) : MulAction (G n) (Vertex n) where
   smul σ v :=
-    ⟨fun i => σ (v.1 i), by
+    ⟨fun i => σ (v.val i), by
       intro i j hij
-      exact v.2 (σ.injective hij)⟩
+      exact v.property (σ.injective hij)⟩
   one_smul v := by exact Subtype.ext rfl
   mul_smul σ τ v := by exact Subtype.ext rfl
 
 @[simp] lemma vertex_smul_apply {n : Nat} (σ : G n) (v : Vertex n) (i : Fin 3) :
-    (σ • v).1 i = σ (v.1 i) := rfl
+    (σ • v).val i = σ (v.val i) := rfl
 
 instance (n : Nat) : MulAction (G n) (Edge n) where
   smul σ e :=
-    ⟨fun i => σ (e.1 i), by
+    ⟨fun i => σ (e.val i), by
       intro i j hij
-      exact e.2 (σ.injective hij)⟩
+      exact e.property (σ.injective hij)⟩
   one_smul e := by exact Subtype.ext rfl
   mul_smul σ τ e := by exact Subtype.ext rfl
 
 @[simp] lemma edge_smul_apply {n : Nat} (σ : G n) (e : Edge n) (i : Fin 4) :
-    (σ • e).1 i = σ (e.1 i) := rfl
+    (σ • e).val i = σ (e.val i) := rfl
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def spin (b : Bool) : Q :=

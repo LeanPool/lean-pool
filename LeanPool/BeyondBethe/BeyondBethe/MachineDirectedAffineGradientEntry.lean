@@ -221,8 +221,8 @@ data. -/
 def machineDirectedAffineGradientEntryCanonicalWord {m : ℕ}
     (tau : ℚ) (A : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ)
     (y : Fin (m * m) → ℚ) (p : ℕ) (a b : Fin m) : List Bool :=
-  pair (List.replicate a.1 true)
-    (pair (List.replicate b.1 true)
+  pair (List.replicate a.val true)
+    (pair (List.replicate b.val true)
       (machineDirectedObjectiveSumCanonicalWord tau A y p))
 
 /-- Forms the raw affine-gradient entry `G(a,b) - G(a,m) - G(m,b) + G(m,m)`. -/

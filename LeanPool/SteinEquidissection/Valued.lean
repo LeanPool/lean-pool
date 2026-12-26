@@ -247,13 +247,13 @@ theorem lvlVec_compl {a : K × K} (ha : PrimVec val π a) : LvlVec val π 0 (com
 /-- Two primitive vectors are equivalent if `ω(a, a') ∈ π ^ m 𝒪`, that is, if they span the same
 lattice `𝒪 a + π ^ m 𝒪²`. -/
 def primSetoid (h : IsDiscreteAt val π) (m : ℤ) : Setoid {a : K × K // PrimVec val π a} where
-  r a a' := areaForm a.1 a'.1 ∈ lvl val π m
+  r a a' := areaForm a.val a'.val ∈ lvl val π m
   iseqv :=
     { refl := fun a => by rw [areaForm_self]; exact (lvl val π m).zero_mem
       symm := fun {a a'} haa' => by
         rw [areaForm_swap]; exact (lvl val π m).neg_mem haa'
       trans := fun {a a' a''} h1 h2 =>
-        h.areaForm_mem_lvl_trans a'.2 a.2.1 a''.2.1 h1 h2 }
+        h.areaForm_mem_lvl_trans a'.property a.property.1 a''.property.1 h1 h2 }
 
 /-- A representative of the class of the primitive vector `a`, depending only on the class. -/
 noncomputable def primRep (h : IsDiscreteAt val π) (m : ℤ) (a : {a : K × K // PrimVec val π a}) :
@@ -261,11 +261,11 @@ noncomputable def primRep (h : IsDiscreteAt val π) (m : ℤ) (a : {a : K × K /
   (Quotient.mk (primSetoid h m) a).out
 
 theorem primRep_rel (h : IsDiscreteAt val π) (m : ℤ) (a : {a : K × K // PrimVec val π a}) :
-    areaForm (primRep h m a).1 a.1 ∈ lvl val π m :=
+    areaForm (primRep h m a).val a.val ∈ lvl val π m :=
   Quotient.exact (s := primSetoid h m) (Quotient.out_eq _)
 
 theorem primRep_eq (h : IsDiscreteAt val π) (m : ℤ) {a a' : {a : K × K // PrimVec val π a}}
-    (haa' : areaForm a.1 a'.1 ∈ lvl val π m) : primRep h m a = primRep h m a' := by
+    (haa' : areaForm a.val a'.val ∈ lvl val π m) : primRep h m a = primRep h m a' := by
   unfold primRep
   rw [Quotient.sound (s := primSetoid h m) haa']
 

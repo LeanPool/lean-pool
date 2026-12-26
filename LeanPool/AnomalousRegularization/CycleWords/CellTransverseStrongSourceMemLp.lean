@@ -297,9 +297,9 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem wordChainPreviousFlux_truncate (letters : Fin N → CycleLetter ι h D)
     (κ κ' : Fin (N + 1) → ι → ℕ) (hκ : ∀ j x, κ' j x ≤ κ j x)
     (hc : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (hc' : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ' j.succ x + o.1 ≤ κ' j.castSucc y + 2)
+      κ' j.succ x + o.val ≤ κ' j.castSucc y + 2)
     (X0 : Vec 2) (δ : ℝ)
     (W : ∀ p : Fin (N + 1) × ι, PlaneHk Set.univ (κ p.1 p.2 + 1) (h p.2))
     (i : Fin (N + 1) × ι) (t : ℝ) (z : Vec 2) :
@@ -321,9 +321,9 @@ theorem wordChainRawFlux_truncate (hD : 2 ≤ D)
     (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (letters : Fin N → CycleLetter ι h D)
     (κ κ' : Fin (N + 1) → ι → ℕ) (hκ : ∀ j x, κ' j x ≤ κ j x)
     (hc : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (hc' : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ' j.succ x + o.1 ≤ κ' j.castSucc y + 2)
+      κ' j.succ x + o.val ≤ κ' j.castSucc y + 2)
     (X0 : Vec 2) (δ : ℝ)
     (W : ∀ p : Fin (N + 1) × ι, PlaneHk Set.univ (κ p.1 p.2 + 1) (h p.2))
     (i : Fin (N + 1) × ι) (t : ℝ) (z : Vec 2) :
@@ -502,9 +502,9 @@ theorem wordChainFrom_truncate (hD : 2 ≤ D)
     (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (letters : Fin N → CycleLetter ι h D)
     (κ κ' : Fin (N + 1) → ι → ℕ) (hκ : ∀ j x, κ' j x ≤ κ j x)
     (hc : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+      κ j.succ x + o.val ≤ κ j.castSucc y + 2)
     (hc' : ∀ j x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-      κ' j.succ x + o.1 ≤ κ' j.castSucc y + 2)
+      κ' j.succ x + o.val ≤ κ' j.castSucc y + 2)
     (X0 : Vec 2) (δ a b : ℝ) (v : ℝ → Vec 2 → Vec 2)
     (f : ∀ j x, PlaneHk Set.univ (κ j x) (h x))
     (F : ∀ j x, ℝ → PlaneHk Set.univ (κ j x) (PiLp 2 (fun _ : Fin 2 => h x)))

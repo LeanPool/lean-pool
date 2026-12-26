@@ -56,7 +56,7 @@ def stE1 (k : ℕ) : ULift.{u} (Fin k) ⊕ PUnit.{u + 1} ≃ ULift.{u} (Fin (k +
       apply ULift.ext
       apply Fin.ext
       change k = i.down.val
-      have := i.down.2
+      have := i.down.isLt
       omega
 
 /-- Appending one coordinate to `k` coordinates followed by a test. -/
@@ -123,7 +123,7 @@ private theorem fresh_prefix_product {K : AbstractElementaryClass.{u}} [Categori
   choose ysel hysel using hsel
   let x : TupleOver K oneVertexShape P.scheme hμ S0 :=
     ⟨D.lam0, hμ, Mo, aSM, trivial, ULift.{u} (Fin k) ⊕ β,
-      Sum.elim (fun i => Mo.occ (eM (ysel i.down.val i.down.2)))
+      Sum.elim (fun i => Mo.occ (eM (ysel i.down.val i.down.isLt)))
         (fun t => Mo.occ (eM (b (zt t))))⟩
   let y : TupleOver K oneVertexShape P.scheme hμ Mo := pointOver K D hD0 aMQ (eQ (wk k))
   have hcomm : ∀ u : S0.model.carrier, inclQ.onVertex PUnit.unit u =
@@ -141,7 +141,7 @@ private theorem fresh_prefix_product {K : AbstractElementaryClass.{u}} [Categori
     · intro i
       rcases i with i | t
       · refine Sigma.ext rfl (heq_of_eq ?_)
-        change eQ (wk i.down.val) = aMQ.onVertex PUnit.unit (eM (ysel i.down.val i.down.2))
+        change eQ (wk i.down.val) = aMQ.onVertex PUnit.unit (eM (ysel i.down.val i.down.isLt))
         rw [haMQ, hysel]
       · refine Sigma.ext rfl (heq_of_eq ?_)
         change eQ (e (zt t)) = aMQ.onVertex PUnit.unit (eM (b (zt t)))
@@ -174,7 +174,7 @@ private theorem fresh_prefix_product {K : AbstractElementaryClass.{u}} [Categori
   · intro i
     rcases i with (i | t) | i
     · refine Sigma.ext rfl (heq_of_eq ?_)
-      change eQ (wk i.down.val) = aMQ.onVertex PUnit.unit (eM (ysel i.down.val i.down.2))
+      change eQ (wk i.down.val) = aMQ.onVertex PUnit.unit (eM (ysel i.down.val i.down.isLt))
       rw [haMQ, hysel]
     · refine Sigma.ext rfl (heq_of_eq ?_)
       change eQ (e (zt t)) = aMQ.onVertex PUnit.unit (eM (b (zt t)))
@@ -238,8 +238,8 @@ theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalU
   have hσμ : Order.succ σ ≤ D.lam0 := Order.succ_le_of_lt hσl
   have h0rec : D.lam0 ∈ recursionClosedLevels P ℵ₀ := lamClosed_rec0 K D hD0
   have hfinσ : ∀ k : ℕ, #(ULift.{u} (Fin k)) ≤ σ := fun k =>
-    (Cardinal.lt_aleph0_of_finite _).le.trans hσ
-  have hunitσ : #(PUnit.{u + 1}) ≤ σ := (Cardinal.lt_aleph0_of_finite _).le.trans hσ
+    (Cardinal.mk_lt_aleph0 _).le.trans hσ
+  have hunitσ : #(PUnit.{u + 1}) ≤ σ := (Cardinal.mk_lt_aleph0 _).le.trans hσ
   have hβσ : #β ≤ σ := le_max_right _ _
   have hsumσ : ∀ k : ℕ, #(ULift.{u} (Fin k) ⊕ β) ≤ σ := fun k => by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
@@ -270,17 +270,14 @@ theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalU
     choose sel hsel using hin
     let x : TupleOver K oneVertexShape P.scheme hμ S0 :=
       ⟨D.lam0, hμ, Sk, f, trivial, ULift.{u} (Fin k),
-        fun i => Sk.occ (sel i.down.val i.down.2)⟩
+        fun i => Sk.occ (sel i.down.val i.down.isLt)⟩
     let y : TupleOver K oneVertexShape P.scheme hμ Sk := pointOver K D hD0 g (pt k)
     have hSx : SameGaloisType (aK k) x (Equiv.refl _) (Equiv.refl _) := by
       refine ⟨D.lam0, hμ, T, SystemArrow.refl _, g, trivial, trivial, ?_, ?_⟩
-      · intro v
-        cases v
-        ext w
-        exact (hgf w).symm
+      · intro v; cases v; ext w; exact (hgf w).symm
       · intro i
         refine Sigma.ext rfl (heq_of_eq ?_)
-        exact (hsel i.down.val i.down.2).symm
+        exact (hsel i.down.val i.down.isLt).symm
     have hfree : IsTiedFree f (pK k) y (Equiv.refl _) := by
       refine infra_10_7_free_point K D hD hD0 S0 Sk f c0 hc0 T inclT (pt k) (hreal k hk)
         (hptout k hk) T g (pt k) ?_ hout
@@ -291,37 +288,28 @@ theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalU
     refine ⟨x, Equiv.refl _, hSx, y, Equiv.refl _,
       fun seq {ι} Z Z0 h1 h2 h3 h4 => hfree seq Z Z0 h1 h2 h3 h4, ?_⟩
     refine ⟨D.lam0, hμ, T, SystemArrow.refl _, SystemArrow.refl _, trivial, trivial, ?_, ?_⟩
-    · intro v
-      cases v
-      ext w
-      exact (hgf w).symm
+    · intro v; cases v; ext w; exact (hgf w).symm
     · intro i
       rcases i with i | i
       · refine Sigma.ext rfl (heq_of_eq ?_)
-        exact (hsel i.down.val i.down.2).symm
+        exact (hsel i.down.val i.down.isLt).symm
       · rfl
   have P2 : ∀ k, k ≤ n → IsProductTied (aK k) zS (azK k) (Equiv.refl _) := by
     intro k hk
     choose selU hselU using hUpt
     let x : TupleOver K oneVertexShape P.scheme hμ S0 :=
       ⟨D.lam0, hμ, U, fU, trivial, ULift.{u} (Fin k),
-        fun i => U.occ (selU i.down.val (lt_of_lt_of_le i.down.2 hk))⟩
+        fun i => U.occ (selU i.down.val (lt_of_lt_of_le i.down.isLt hk))⟩
     have hSx : SameGaloisType (aK k) x (Equiv.refl _) (Equiv.refl _) := by
       refine ⟨D.lam0, hμ, T, SystemArrow.refl _, gU, trivial, trivial, ?_, ?_⟩
-      · intro v
-        cases v
-        ext w
-        exact (hU w).symm
+      · intro v; cases v; ext w; exact (hU w).symm
       · intro i
         refine Sigma.ext rfl (heq_of_eq ?_)
         exact (hselU i.down.val _).symm
     refine ⟨x, Equiv.refl _, hSx, zU, Equiv.refl _,
       fun seq {ι} Z Z0 h1 h2 h3 h4 => hZfree seq Z Z0 h1 h2 h3 h4, ?_⟩
     refine ⟨D.lam0, hμ, T, SystemArrow.refl _, SystemArrow.refl _, trivial, trivial, ?_, ?_⟩
-    · intro v
-      cases v
-      ext w
-      exact (hU w).symm
+    · intro v; cases v; ext w; exact (hU w).symm
     · intro i
       rcases i with i | i
       · refine Sigma.ext rfl (heq_of_eq ?_)

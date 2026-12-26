@@ -162,7 +162,7 @@ theorem periodizedHomogeneous_torus_weakIdentity (K : ι → ℕ) (D : ℕ)
     (hv : ∀ s ∈ Set.Icc a b, Continuous (v s)) (hvm : Measurable (Function.uncurry v))
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ s ∈ Set.Icc a b, ∀ x, ‖v s x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hAp : ∀ i i' d s, AVenhance.IsZ2Periodic (A i i' d s))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
@@ -665,7 +665,7 @@ theorem periodizedHomogeneous_torus_solution (K : ι → ℕ) (D : ℕ)
     (hv : ∀ s ∈ Set.Icc a b, Continuous (v s)) (hvm : Measurable (Function.uncurry v))
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ s ∈ Set.Icc a b, ∀ x, ‖v s x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hAp : ∀ i i' d s, AVenhance.IsZ2Periodic (A i i' d s))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
@@ -706,7 +706,7 @@ theorem exists_periodizedHomogeneous_torus_solution (K : ι → ℕ) (D : ℕ)
     (hv : ∀ s ∈ Set.Icc a b, Continuous (v s)) (hvm : Measurable (Function.uncurry v))
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ s ∈ Set.Icc a b, ∀ x, ‖v s x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hAp : ∀ i i' d s, AVenhance.IsZ2Periodic (A i i' d s))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
@@ -947,7 +947,7 @@ theorem frozenWindow_homogeneous_family_gradient_energy (n Kmax : ℕ) (Cw : ℕ
     (fun _ _ _ _ => contDiff_const) _
     a (b - a) ϖ 0 le_rfl (by rw [add_sub_cancel])
     (chartWeightsMetricClamp W) f π u w Z hsc hZ rfl
-  · exact hMc.comp measurable_fst.subtype_val
+  · exact hMc.comp measurable_fst.subtypeVal
   · intro t ht z j hj hjmax k l
     rw [iteratedFDeriv_const_of_ne (by omega : j ≠ 0)]
     simp only [Pi.zero_apply, norm_zero, zero_mul, le_refl]

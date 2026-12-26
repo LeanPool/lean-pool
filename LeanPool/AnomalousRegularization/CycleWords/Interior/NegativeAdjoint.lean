@@ -989,9 +989,9 @@ theorem cellNegativeAdjoint : Assembly.CellNegativeAdjointStatement := by
   have hdiv : ∀ τ ∈ Icc (-t) (-s), ∀ x, ∑ k : Fin 2, fderiv ℝ (vr τ) x (basisVec k) k = 0 :=
     fun τ _ x => cellDrift_classical_divergence_zero hvrD hvrs τ x
   have hvm : Measurable (fun q : Icc (-t) (-s) × Vec 2 => vr q.1 q.2) :=
-    hvrD.1.comp (measurable_subtype_coe.prodMap measurable_id)
+    hvrD.1.comp (measurable_subtypeVal.prodMap measurable_id)
   have hGm : Measurable (fun q : Icc (-t) (-s) × Vec 2 => (fun τ (_ : Vec 2) => G (-τ)) q.1 q.2) :=
-    hGr.1.comp (measurable_subtype_coe.prodMap measurable_id)
+    hGr.1.comp (measurable_subtypeVal.prodMap measurable_id)
   have hGb : ∀ (i : Fin 1 × Unit), ∀ τ ∈ Icc (-t) (-s), ∀ (l : Fin (k + 1)) (x : Vec 2) (a b : Fin
     2),
       ‖iteratedFDeriv ℝ l.val (fun _ : Vec 2 => G (-τ) a b) x‖ ≤ 2 := by

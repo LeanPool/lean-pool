@@ -132,10 +132,10 @@ private lemma binomial_centered_mgf_le
     have hfirst :
         Real.exp (((k : Error) - r) * (t * p)) = Real.exp (t * p) ^ (k - r) := by
       rw [← Nat.cast_sub hrle]
-      simpa using (Real.exp_nat_mul (t * p) (k - r))
+      exact Real.exp_natCast_mul (k - r) (t * p)
     have hsecond :
-        Real.exp ((r : Error) * (t * (p - 1))) = Real.exp (t * (p - 1)) ^ r := by
-      simpa using (Real.exp_nat_mul (t * (p - 1)) r)
+        Real.exp ((r : Error) * (t * (p - 1))) = Real.exp (t * (p - 1)) ^ r :=
+      Real.exp_natCast_mul r (t * (p - 1))
     rw [hexp, hfirst, hsecond]
     calc
       (Nat.choose k r : Error) * (p ^ r * (1 - p) ^ (k - r)) *
@@ -176,9 +176,8 @@ private lemma binomial_centered_mgf_le
             linarith
           apply pow_le_pow_left₀ hab_nonneg
           simpa [a, b, add_comm] using bernoulli_centered_mgf_le hp0 hp1
-    _ = Real.exp ((k : Error) * (t ^ (2 : ℕ) / 8)) := by
-          symm
-          simpa [mul_comm] using (Real.exp_nat_mul (t ^ (2 : ℕ) / 8) k)
+    _ = Real.exp ((k : Error) * (t ^ (2 : ℕ) / 8)) :=
+          (Real.exp_natCast_mul k (t ^ (2 : ℕ) / 8)).symm
     _ = Real.exp ((k : Error) * t ^ (2 : ℕ) / 8) := by
           congr 1
           ring

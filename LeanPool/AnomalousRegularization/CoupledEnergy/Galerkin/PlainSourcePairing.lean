@@ -118,7 +118,7 @@ theorem plainDriftIntegrand_measurable (N : ℕ) (v : T → Vec 2 → Vec 2)
 omit [∀ i, CompleteSpace (h i)] in
 theorem plainCouplingIntegrand_measurable (N D : ℕ) (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), T → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, Measurable (Function.uncurry (A i i' d)))
     (r c : CoupledFourierModeIndex (h := h) N) :
@@ -135,10 +135,10 @@ theorem plainCouplingIntegrand_measurable (N D : ℕ) (K : ι → ℕ)
   apply Finset.measurable_sum
   intro k _
   have htensor : Measurable (fun p : T × Vec 2 =>
-      coupledModeTensor N c i' (d.1 - 1) p.2) :=
-    (coupledModeTensor_continuous N c i' (d.1 - 1)).measurable.comp measurable_snd
+      coupledModeTensor N c i' (d.val - 1) p.2) :=
+    (coupledModeTensor_continuous N c i' (d.val - 1)).measurable.comp measurable_snd
   have heval : Measurable (fun p : T × Vec 2 =>
-      A i i' d p.1 p.2 (coupledModeTensor N c i' (d.1 - 1) p.2)) :=
+      A i i' d p.1 p.2 (coupledModeTensor N c i' (d.val - 1) p.2)) :=
     (continuous_fst.clm_apply continuous_snd).measurable.comp
       ((hA i i' d).prodMk htensor)
   have hout := (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 => h i) k).continuous.measurable.comp heval
@@ -149,7 +149,7 @@ omit [∀ i, CompleteSpace (h i)] in
 theorem plainFourierMatrix_stronglyMeasurable (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : T → Vec 2 → Vec 2) (hv : Measurable (Function.uncurry v))
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), T → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, Measurable (Function.uncurry (A i i' d)))
     (r c : CoupledFourierModeIndex (h := h) N) :
@@ -273,13 +273,13 @@ theorem plainDrift_row_synthesis (N : ℕ) (v : Vec 2 → Vec 2)
 /-- Coupling entries give the prescribed operator applied to the reconstructed derivative tensor. -/
 theorem plainCoupling_row_synthesis (N D : ℕ) (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (r : CoupledFourierModeIndex (h := h) N) (c : CoupledPlainCoefficients (h := h) N)
     (x : Vec 2) :
     (∑ a, c a * plainCouplingIntegrand N D K A r a x) =
       -∑ i, ∑ i', ∑ d : admissibleOrders K D i i', ∑ k : Fin 2,
-        inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.1 - 1) x) k)
+        inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.val - 1) x) k)
           (coupledModeJet N r i 1 (fun _ => k) x) := by
   simp only [plainCouplingIntegrand, coupledPlainRawTensor_eq_sum, map_sum, map_smul,
     WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply, sum_inner,
@@ -482,12 +482,12 @@ def plainCouplingFactor (N D : ℕ) (K : ι → ℕ)
     (B : ∀ i i', admissibleOrders K D i i' → ℝ)
     (r c : CoupledFourierModeIndex (h := h) N) : ℝ :=
   ∑ i, ∑ i', ∑ d : admissibleOrders K D i i', ∑ k : Fin 2,
-    (B i i' d * plainTensorBound N c i' (d.1 - 1)) *
+    (B i i' d * plainTensorBound N c i' (d.val - 1)) *
       plainJetBound N r i 1 (fun _ => k)
 
 theorem plainCouplingIntegrand_norm_le (N D : ℕ) (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (B : ∀ i i', admissibleOrders K D i i' → ℝ)
     (hB : ∀ i i' d, 0 ≤ B i i' d)
@@ -508,14 +508,14 @@ theorem plainCouplingIntegrand_norm_le (N D : ℕ) (K : ι → ℕ)
   apply (norm_sum_le _ _).trans
   apply Finset.sum_le_sum
   intro k _
-  have heval : ‖A i i' d x (coupledModeTensor N c i' (d.1 - 1) x) k‖ ≤
-      B i i' d * plainTensorBound N c i' (d.1 - 1) :=
+  have heval : ‖A i i' d x (coupledModeTensor N c i' (d.val - 1) x) k‖ ≤
+      B i i' d * plainTensorBound N c i' (d.val - 1) :=
     (PiLp.norm_apply_le _ k).trans (((A i i' d x).le_opNorm _).trans
-      (mul_le_mul (hA i i' d x) (plainTensorBound_le N c i' (d.1 - 1) x hx)
+      (mul_le_mul (hA i i' d x) (plainTensorBound_le N c i' (d.val - 1) x hx)
         (norm_nonneg _) (hB i i' d)))
   exact (norm_inner_le_norm (𝕜 := ℝ) _ _).trans
     (mul_le_mul heval (plainJetBound_le N r i 1 (fun _ => k) x hx) (norm_nonneg _)
-      (mul_nonneg (hB i i' d) (plainTensorBound_nonneg N c i' (d.1 - 1))))
+      (mul_nonneg (hB i i' d) (plainTensorBound_nonneg N c i' (d.val - 1))))
 end
 
 /-! The concrete weak operator and source for the coupled PDE. -/
@@ -617,7 +617,7 @@ theorem plainFourierEntryBound_nonneg (N D : ℕ) (ν V : ℝ) (hV : 0 ≤ V) (K
   have ha : 0 ≤ plainCouplingFactor N D K B r c :=
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun i' _ =>
       Finset.sum_nonneg fun d _ => Finset.sum_nonneg fun k _ =>
-        mul_nonneg (mul_nonneg (hB i i' d) (plainTensorBound_nonneg N c i' (d.1 - 1)))
+        mul_nonneg (mul_nonneg (hB i i' d) (plainTensorBound_nonneg N c i' (d.val - 1)))
           (plainJetBound_nonneg N r i 1 (fun _ => k))
   unfold plainFourierEntryBound
   positivity
@@ -625,7 +625,7 @@ theorem plainFourierEntryBound_nonneg (N D : ℕ) (ν V : ℝ) (hV : 0 ≤ V) (K
 theorem plainFourierMatrix_entry_bound (N D : ℕ) (ν V : ℝ) (hV : 0 ≤ V) (K : ι → ℕ)
     (v : ℝ → Vec 2 → Vec 2) (hv : ∀ t x, ‖v t x‖ ≤ V)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (B : ∀ i i', admissibleOrders K D i i' → ℝ)
     (hB : ∀ i i' d, 0 ≤ B i i' d) (hA : ∀ i i' d t x, ‖A i i' d t x‖ ≤ B i i' d)
@@ -675,7 +675,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 def plainSpatialRowIntegrand (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (r : CoupledFourierModeIndex (h := h) N) (c : CoupledPlainCoefficients (h := h) N)
     (x : Vec 2) : ℝ :=
@@ -684,14 +684,14 @@ def plainSpatialRowIntegrand (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
   (-∑ i, ∑ k : Fin 2, v x k * inner ℝ (coupledPlainRawJet N c i 1 (fun _ => k) x)
       (coupledModeJet N r i 0 Fin.elim0 x)) +
   (-∑ i, ∑ i', ∑ d : admissibleOrders K D i i', ∑ k : Fin 2,
-    inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.1 - 1) x) k)
+    inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.val - 1) x) k)
       (coupledModeJet N r i 1 (fun _ => k) x))
 
 /-- Pointwise reconstruction of the full Fourier differential row. -/
 theorem plainSpatialRowIntegrand_eq_sum (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (r : CoupledFourierModeIndex (h := h) N) (c : CoupledPlainCoefficients (h := h) N)
     (x : Vec 2) :
@@ -705,7 +705,7 @@ theorem plainSpatialRowIntegrand_eq_sum (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
 theorem plainFourierIntegrand_integrable (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : Vec 2 → Vec 2) (hv : Continuous v)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, Continuous (A i i' d))
     (r c : CoupledFourierModeIndex (h := h) N) :
@@ -725,7 +725,7 @@ theorem plainFourierIntegrand_integrable (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
 theorem plainFourierMatrix_action_eq_spatial_integral (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (t : ℝ) (hv : Continuous (v t)) (hA : ∀ i i' d, Continuous (A i i' d t))
     (r : CoupledFourierModeIndex (h := h) N) (c : CoupledPlainCoefficients (h := h) N) :

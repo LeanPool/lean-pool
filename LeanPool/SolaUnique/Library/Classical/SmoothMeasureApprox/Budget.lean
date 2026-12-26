@@ -275,7 +275,7 @@ theorem iSup_smooth_budget_eq {n : ℕ}
     {p : ℝ} (hp : 1 < p) [Fact (1 ≤ p)] (v : zeroTraceSubspace Ω p) (M : NNReal) (hM : 0 < M) :
     (⨆ f : {f : (Fin n → ℝ) → ℝ // Problem.dirichlet.IsSmoothTest Ω f ∧
         ∫ x in (Ω : Set (Fin n → ℝ)), |f x| ≤ (M : ℝ)},
-      ((∫ x in (Ω : Set (Fin n → ℝ)), f.1 x * (v : SobolevSpace Ω p).value x : ℝ) : EReal)) =
+      ((∫ x in (Ω : Set (Fin n → ℝ)), f.val x * (v : SobolevSpace Ω p).value x : ℝ) : EReal)) =
       (((M : ℝ≥0∞) * essSup (fun x => ENNReal.ofReal |(v : SobolevSpace Ω p).value x|)
         (volume.restrict (Ω : Set (Fin n → ℝ))) : ℝ≥0∞) : EReal) := by
   set u : (Fin n → ℝ) → ℝ := ⇑(v : SobolevSpace Ω p).value with hu_def
@@ -285,14 +285,14 @@ theorem iSup_smooth_budget_eq {n : ℕ}
   have hum : Measurable u := (Lp.stronglyMeasurable _).measurable
   have hui : Integrable u (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     (Lp.memLp (v : SobolevSpace Ω p).value).integrable (ENNReal.one_le_ofReal.2 hp.le)
-  refine le_antisymm (iSup_le fun f => Y2_integral_mul_le Ω u M hM f.1 f.2.1 f.2.2) ?_
+  refine le_antisymm (iSup_le fun f => Y2_integral_mul_le Ω u M hM f.val f.property.1 f.property.2) ?_
   set e := essSup (fun x => ENNReal.ofReal |u x|) (volume.restrict (Ω : Set (Fin n → ℝ)))
     with he_def
   refine le_of_forall_lt fun c hc => ?_
   rw [lt_iSup_iff]
   have hzero : ∀ c : EReal, c < 0 → ∃ f : {f : (Fin n → ℝ) → ℝ //
       Problem.dirichlet.IsSmoothTest Ω f ∧ ∫ x in (Ω : Set (Fin n → ℝ)), |f x| ≤ (M : ℝ)},
-      c < ((∫ x in (Ω : Set (Fin n → ℝ)), f.1 x * u x : ℝ) : EReal) := fun c hc =>
+      c < ((∫ x in (Ω : Set (Fin n → ℝ)), f.val x * u x : ℝ) : EReal) := fun c hc =>
     ⟨⟨0, isSmoothTest_zero Problem.dirichlet Ω, by simp⟩, by simpa using hc⟩
   induction c using EReal.rec with
   | bot => exact hzero ⊥ (EReal.bot_lt_zero)

@@ -49,7 +49,7 @@ theorem to1_zip_co (j k : Fin 4) (x : E) :
 theorem omega_apply (v : Fin 2 → E) :
     omega θ v = θ (v 0) 0 * θ (v 1) 1 - θ (v 1) 0 * θ (v 0) 1 +
       (θ (v 0) 2 * θ (v 1) 3 - θ (v 1) 2 * θ (v 0) 3) := by
-  simp only [omega, ContinuousAlternatingMap.add_apply, Alternating.scalarWedge_one_one, to1_co,
+  simp only [omega, add_apply, Alternating.scalarWedge_one_one, to1_co,
     smul_eq_mul]
 
 theorem beta_apply (v : Fin 2 → E) :

@@ -110,12 +110,12 @@ theorem apply_rightSingularBasis_eq_smul_leftSingularVector
 theorem orthonormal_leftSingularVector_subtype (A : E →ₗ[𝕜] F) :
     Orthonormal 𝕜
       (fun i : {j : Fin (finrank 𝕜 E) // A.singularValues j ≠ 0} =>
-        leftSingularVector A i.1) := by
+        leftSingularVector A i.val) := by
   classical
   rw [orthonormal_iff_ite]
   intro i j
-  have hconj : (starRingEnd 𝕜) (((A.singularValues i.1 : ℝ) : 𝕜)⁻¹) =
-      ((A.singularValues i.1 : ℝ) : 𝕜)⁻¹ := by
+  have hconj : (starRingEnd 𝕜) (((A.singularValues i.val : ℝ) : 𝕜)⁻¹) =
+      ((A.singularValues i.val : ℝ) : 𝕜)⁻¹ := by
     rw [map_inv₀, RCLike.conj_ofReal]
   simp only [leftSingularVector, inner_smul_left, inner_smul_right, hconj,
     ← LinearMap.adjoint_inner_right, ← LinearMap.comp_apply,
@@ -124,10 +124,10 @@ theorem orthonormal_leftSingularVector_subtype (A : E →ₗ[𝕜] F) :
   rcases eq_or_ne i j with h | h
   · subst h
     rw [ite_eq_left rfl, ite_eq_left rfl]
-    have hσ : ((A.singularValues i.1 : ℝ) : 𝕜) ≠ 0 := RCLike.ofReal_ne_zero.mpr i.2
+    have hσ : ((A.singularValues i.val : ℝ) : 𝕜) ≠ 0 := RCLike.ofReal_ne_zero.mpr i.property
     rw [mul_one, RCLike.ofReal_pow]
     field_simp
-  · rw [ite_eq_right (fun hc : (i.1 : Fin (finrank 𝕜 E)) = j.1 => h (Subtype.ext hc)),
+  · rw [ite_eq_right (fun hc : (i.val : Fin (finrank 𝕜 E)) = j.val => h (Subtype.ext hc)),
       ite_eq_right h]
     ring
 
@@ -207,12 +207,12 @@ theorem exists_orthonormalBasis_extending_leftSingularVector
     ∃ b : OrthonormalBasis (Fin (finrank 𝕜 F)) 𝕜 F,
       Set.range
           (fun i : {j : Fin (finrank 𝕜 E) // A.singularValues j ≠ 0} =>
-            leftSingularVector A i.1) ⊆ Set.range b := by
+            leftSingularVector A i.val) ⊆ Set.range b := by
   classical
   have hon := orthonormal_leftSingularVector_subtype A
   have hsub : Orthonormal 𝕜 ((↑) : Set.range
       (fun i : {j : Fin (finrank 𝕜 E) // A.singularValues j ≠ 0} =>
-        leftSingularVector A i.1) → F) := hon.toSubtypeRange
+        leftSingularVector A i.val) → F) := hon.toSubtypeRange
   obtain ⟨u, b, hvu, hb⟩ := hsub.exists_orthonormalBasis_extension
   have hcard : Fintype.card u = finrank 𝕜 F := by
     rw [Fintype.card_coe]

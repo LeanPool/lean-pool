@@ -32,7 +32,7 @@ private theorem hcoords :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), (ProperBandQuadruple q) →
-            ((q (0 : Fin (4 : ℕ)) = C.1.1) → (∀ w : TilingLattice C, ∃ mn : Int × Int, (mn.1 :
+            ((q (0 : Fin (4 : ℕ)) = C.val.val) → (∀ w : TilingLattice C, ∃ mn : Int × Int, (mn.1 :
             GaussianInt) * BandVectors.1 (q 1) (q 0) + (mn.2 : GaussianInt) * BandVectors.1 (q 2)
             (q 0) = (w : GaussianInt))) ) := by
   classical
@@ -44,7 +44,7 @@ private theorem hfamily :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin (4 : ℕ) → CircleCoordinates), ∀ (T : ProtoTile),
-            (ProperBandQuadruple q) → ((q (0 : Fin (4 : ℕ)) = C.1.1) → ((ExactTileTiling
+            (ProperBandQuadruple q) → ((q (0 : Fin (4 : ℕ)) = C.val.val) → ((ExactTileTiling
             (RegularTileFamily T (TilingLattice C))) → (∀ kl : Int × Int, LatticeTile
             (TileTranslation T ((kl.1 : GaussianInt) * BandVectors.1 (q 1) (q 0) + (kl.2 :
             GaussianInt) * BandVectors.1 (q 2) (q 0)))))) ) := by
@@ -69,7 +69,7 @@ private theorem hglobal :
             ℕ)));
         let a := (↑kl.1 : GaussianInt) * BandVectors.2 (q (1 : Fin (4 : ℕ))) (q (0 : Fin (4 :
             ℕ))) + (↑kl.2 : GaussianInt) * BandVectors.2 (q (2 : Fin (4 : ℕ))) (q (0 : Fin (4 :
-            ℕ))); TileOdometer C.1.1 (TileTranslation T w) (H kl) ∧ (∀ (x : GaussianInt), x ∈ (H
+            ℕ))); TileOdometer C.val.val (TileTranslation T w) (H kl) ∧ (∀ (x : GaussianInt), x ∈ (H
             kl).domain ↔ x - w ∈ h.domain) ∧ ∀ x ∈ (H kl).domain, (H kl).value x = h.value (x -
             w) + a.re * x.re + a.im * x.im) → ((∀ (kl : ℤ × ℤ), ∀ (mn : ℤ × ℤ),
             OdometerCompatibility (H kl) (H mn)) → ((∀ (c : CircleCoordinates), ∀ (U :
@@ -149,7 +149,7 @@ private theorem shift_cocycle :
             ℕ)));
         let a := (↑kl.1 : GaussianInt) * BandVectors.2 (q (1 : Fin (4 : ℕ))) (q (0 : Fin (4 :
             ℕ))) + (↑kl.2 : GaussianInt) * BandVectors.2 (q (2 : Fin (4 : ℕ))) (q (0 : Fin (4 :
-            ℕ))); TileOdometer C.1.1 (TileTranslation T w) (H kl) ∧ (∀ (x : GaussianInt), x ∈ (H
+            ℕ))); TileOdometer C.val.val (TileTranslation T w) (H kl) ∧ (∀ (x : GaussianInt), x ∈ (H
             kl).domain ↔ x - w ∈ h.domain) ∧ ∀ x ∈ (H kl).domain, (H kl).value x = h.value (x -
             w) + a.re * x.re + a.im * x.im) → (∀ (g : IntegerLatticeFunction), (∀ (i : ℤ × ℤ), ∃
             (c : ℤ), ∀ x ∈ (H i).domain, g x - (H i).value x = c) → ((∀ (g' :
@@ -293,11 +293,11 @@ private theorem heqAt404 :
 end GeneratorCocycleGeometry
 
 theorem PositiveCurvatureGeneratorCocycles (C : BandCircle)
-    (hc : 1 < C.1.1.1) :
+    (hc : 1 < C.val.val.1) :
     ∃ (q : Fin 4 → CircleCoordinates) (T : ProtoTile) (h : PartialOdometer)
         (g : IntegerLatticeFunction),
-      ProperBandQuadruple q ∧ q 0 = C.1.1 ∧
-      BandPrototile C.1.1 T ∧ TileOdometer C.1.1 T h ∧
+      ProperBandQuadruple q ∧ q 0 = C.val.val ∧
+      BandPrototile C.val.val T ∧ TileOdometer C.val.val T h ∧
       GlobalOdometerExtends g h ∧ g 0 = 0 ∧
       ∀ j : Fin 3, ∀ x,
         g (x + BandVectors.1 (q j.succ) (q 0)) = g x +

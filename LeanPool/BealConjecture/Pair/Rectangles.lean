@@ -67,7 +67,7 @@ private theorem batches_get {runRow : ℕ → ℕ → Bool} {ks : List ℕ} {lim
       (split_get (n := (z-1)%(2^b)) h (Nat.zero_le _)
         (by rw [zero_add]; exact Nat.mod_lt _ (Nat.two_pow_pos b))) k hk
   have hz' : z < 2^15 :=
-    lt_of_pow_lt_pow_left' k (lt_of_lt_of_le hlt (Nat.le_of_ble_eq_true hbound))
+    lt_of_pow_lt_pow_left k (lt_of_lt_of_le hlt (Nat.le_of_ble_eq_true hbound))
   apply scan_get hscan hlt ((z-1)/2^b)
   · exact lt_of_le_of_lt (Nat.div_le_self ..) (by omega)
   · have := Nat.mod_add_div (z-1) (2^b)
@@ -97,7 +97,7 @@ private theorem job_rect {ks : List ℕ} {yLimit zLimit : ℕ}
   let r := bisect j yLimit 20 0
   let b := if j == 4 then 0 else r
   have hbound : yLimit ≤ (r+1)^j := Nat.le_of_ble_eq_true h.1
-  have hy : y.natAbs < r+1 := lt_of_pow_lt_pow_left' j (lt_of_lt_of_le hylt hbound)
+  have hy : y.natAbs < r+1 := lt_of_pow_lt_pow_left j (lt_of_lt_of_le hylt hbound)
   have hy' : 0 ≤ y+b := by
     by_cases hj : j = 4
     · have := hsg hj
@@ -128,7 +128,7 @@ theorem rectFiveLarge (hk : k ∈ exps 7 103) :
   intro y z hz _ _ hylt hzlt pt
   have h : Wheel.check (z^k) := batches_get verified.2.2.2 hk hz hzlt
   have hy : y.natAbs < Wheel.M*3755 :=
-    lt_of_pow_lt_pow_left' 5 (lt_of_lt_of_le hylt (by decide))
+    lt_of_pow_lt_pow_left 5 (lt_of_lt_of_le hylt (by decide))
   exact Wheel.check_ok h pt hy.le
 
 end OAI.NumberTheory.Beal.Pair.Ranges

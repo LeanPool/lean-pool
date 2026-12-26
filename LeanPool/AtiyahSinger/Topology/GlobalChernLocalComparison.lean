@@ -63,7 +63,7 @@ theorem globalChernClass_pullback_eq_chernClass (k : ℕ) :
       ((e.linearEquiv y).finrank_eq.symm.trans (hVrank y))
   let S := rankStratum M r
   let g : C(Y, S) := ⟨fun y ↦ ⟨f y, hr y⟩, f.continuous.subtype_mk _⟩
-  let i : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let A := Restrict M S
   let := isFiniteRank_restrict (E := M) (S : Set X)
   let hA := rankHermitianMetric M (cohomologyModelMetric E hE) r
@@ -124,7 +124,7 @@ theorem globalChernCharacterComponent_pullback_eq_chernCharacterComponent (k : �
       ((e.linearEquiv y).finrank_eq.symm.trans (hVrank y))
   let S := rankStratum M r
   let g : C(Y, S) := ⟨fun y ↦ ⟨f y, hr y⟩, f.continuous.subtype_mk _⟩
-  let i : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let A := Restrict M S
   let := isFiniteRank_restrict (E := M) (S : Set X)
   let hA := rankHermitianMetric M (cohomologyModelMetric E hE) r

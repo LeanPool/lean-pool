@@ -36,7 +36,7 @@ structure Cover (u v : Set X) : Prop where
   union : u ∪ v = univ
 
 /-- Incl defined by `⟨_, continuous_subtype_val⟩`. -/
-def incl (u : Set X) : C(u, X) := ⟨_, continuous_subtype_val⟩
+def incl (u : Set X) : C(u, X) := ⟨_, continuous_subtypeVal⟩
 
 variable (u v : Set X)
 

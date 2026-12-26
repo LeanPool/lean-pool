@@ -70,10 +70,10 @@ lemma summable_smul {u : ℕ → X} {C : ℝ} (hu : ∀ i, ‖u i‖ ≤ C) (x :
 noncomputable def l1LiftLinear (u : ℕ → X) (C : ℝ) (hu : ∀ i, ‖u i‖ ≤ C) : L1 →ₗ[ℂ] X where
   toFun x := ∑' i, x i • u i
   map_add' x y := by
-    simp only [lp.coeFn_add, Pi.add_apply, add_smul]
+    simp only [FunLike.coe_add, Pi.add_apply, add_smul]
     exact (summable_smul hu x).tsum_add (summable_smul hu y)
   map_smul' c x := by
-    simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, mul_smul, RingHom.id_apply]
+    simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_smul, RingHom.id_apply]
     exact (summable_smul hu x).tsum_const_smul c
 
 /-- The bound: `‖∑ xᵢ uᵢ‖ ≤ ∑ ‖xᵢ‖ C = C ‖x‖`. -/

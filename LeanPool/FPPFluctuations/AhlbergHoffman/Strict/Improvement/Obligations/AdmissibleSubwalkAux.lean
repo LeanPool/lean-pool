@@ -157,10 +157,10 @@ theorem isAdmissibleCrossing_of_support {μ : PlaneNorm} {f : FlatFace μ} (g : 
   refine ⟨fun v hv => ?_, fun i₁ i₂ h12 => ?_⟩
   · obtain ⟨k, hk1, hk2, rfl⟩ := mem_of_support_eq γ γ' i i' hii hi' hs v hv
     exact hband k hk1 hk2
-  · obtain ⟨a1, e1⟩ := getElem_of_support_eq γ γ' i i' hii hi' hs i₁.1 i₁.2
-    obtain ⟨a2, e2⟩ := getElem_of_support_eq γ γ' i i' hii hi' hs i₂.1 i₂.2
-    have h12' : i₁.1 ≤ i₂.1 := h12
+  · obtain ⟨a1, e1⟩ := getElem_of_support_eq γ γ' i i' hii hi' hs i₁.val i₁.isLt
+    obtain ⟨a2, e2⟩ := getElem_of_support_eq γ γ' i i' hii hi' hs i₂.val i₂.isLt
+    have h12' : i₁.val ≤ i₂.val := h12
     rw [Fin.getElem_fin, Fin.getElem_fin, e1, e2]
-    exact hdraw (i + i₁.1) (i + i₂.1) (by omega) (by omega) a2
+    exact hdraw (i + i₁.val) (i + i₂.val) (by omega) (by omega) a2
 
 end AhlbergHoffman.Strict.Improvement.AdmissibleSubwalkAux

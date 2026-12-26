@@ -44,7 +44,7 @@ noncomputable def bind
       val := μ.toMeasure.bind fun x ↦ (f x).toMeasure,
       property := by
         apply isProbabilityMeasure_bind_measurable
-        apply Measurable.subtype_val
+        apply Measurable.subtypeVal
         exact h
     }
   else
@@ -74,7 +74,7 @@ lemma measurable_bind
   simp only [bind, hf, ↓reduceDIte]
   apply Measurable.subtype_mk
   apply Measurable.fun_comp (MeasureTheory.Measure.measurable_bind' ?_)
-  · apply Measurable.subtype_val
+  · apply Measurable.subtypeVal
     apply measurable_id'
   · apply hf.subtype_val
 

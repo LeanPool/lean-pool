@@ -67,15 +67,15 @@ theorem measurableSet_setOf_exists_mem_eq_zero {C : Set V} (hC : IsCompact C) {g
         (1 / ((j : ℝ) + 1)) (by positivity)
       obtain ⟨i, hy⟩ := hd.exists_dist_lt ⟨w, hwC⟩ hδ
       refine ⟨i, ?_⟩
-      have := hball (d i).2 (by rw [dist_comm]; exact hy)
+      have := hball (d i).property (by rw [dist_comm]; exact hy)
       rwa [hw, dist_zero_right] at this
     · intro h
       choose i hi using h
-      obtain ⟨w, hwC, φ, hφ, hlim⟩ := hC.tendsto_subseq (fun j ↦ (d (i j)).2)
+      obtain ⟨w, hwC, φ, hφ, hlim⟩ := hC.tendsto_subseq (fun j ↦ (d (i j)).property)
       refine ⟨w, hwC, ?_⟩
       have h1 : Tendsto (fun j ↦ g t (d (i (φ j)))) atTop (𝓝 (g t w)) :=
         (hcont t w hwC).tendsto.comp
-          (tendsto_nhdsWithin_iff.2 ⟨hlim, Eventually.of_forall fun j ↦ (d _).2⟩)
+          (tendsto_nhdsWithin_iff.2 ⟨hlim, Eventually.of_forall fun j ↦ (d _).property⟩)
       have h2 : Tendsto (fun j ↦ g t (d (i (φ j)))) atTop (𝓝 0) := by
         rw [tendsto_zero_iff_norm_tendsto_zero]
         refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun j ↦ (hi (φ j)).le) ?_
@@ -83,7 +83,7 @@ theorem measurableSet_setOf_exists_mem_eq_zero {C : Set V} (hC : IsCompact C) {g
       exact tendsto_nhds_unique h1 h2
   rw [key]
   refine MeasurableSet.iInter fun j ↦ MeasurableSet.iUnion fun i ↦ ?_
-  exact measurableSet_lt (hmeas _ (d i).2).norm measurable_const
+  exact measurableSet_lt (hmeas _ (d i).property).norm measurable_const
 
 /-- For a Carathéodory function `g` on a compact set `U`, the set of parameters `t` for which
 `g t` has a zero in `U` within distance `r` of `c` is measurable. -/
@@ -231,7 +231,7 @@ theorem exists_measurable_forall_mem_and_eq_zero {U : Set V} (hU : IsCompact U) 
   have : SeparableSpace U := hU.isSeparable.separableSpace
   obtain ⟨d₀, hd₀⟩ := exists_dense_seq U
   set d : ℕ → V := fun i ↦ (d₀ i : V) with hd_def
-  have hdU : ∀ i, d i ∈ U := fun i ↦ (d₀ i).2
+  have hdU : ∀ i, d i ∈ U := fun i ↦ (d₀ i).property
   have hd : ∀ w ∈ U, ∀ ε > 0, ∃ i, dist (d i) w < ε := by
     intro w hw ε hε
     obtain ⟨i, hy⟩ := hd₀.exists_dist_lt ⟨w, hw⟩ hε

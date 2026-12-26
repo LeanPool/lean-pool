@@ -158,12 +158,12 @@ theorem int_pin_eventually_chart (μ : PtNorm 1) {n N : ℕ → ℕ} (hn : Tends
     (hdiff : ∀ t : ℝ, |t| ≤ 2 → DifferentiableAt ℝ (slopeCost μ) t)
     (hholder : ∀ s ∈ Icc (-2 : ℝ) 2, ∀ t ∈ Icc (-2 : ℝ) 2,
       |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ A * |s - t| ^ (1 / 4 : ℝ))
-    (hgap : ∀ t : ℝ, |t| ≤ 1 → |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 5 * κ) :
+    (hgap : ∀ t : ℝ, |t| ≤ 1 → |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 5 * κ) :
     ∀ᶠ j in atTop,
       let q := scaleR μ (n j) (t j)
       let u := q ^ 2 / (n j : ℝ)
       let p := symmSecant μ (t j) u + γ / q
-      K * u ≤ 1 / 2 ∧ |p| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+      K * u ≤ 1 / 2 ∧ |p| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         ∀ z : ℝ, |z - t j| ≤ K * u →
           |deriv (slopeCost μ) z - p| ≤ (Real.log (N j)) ^ (-50 : ℝ) := by
   let d := min (1 / 10 : ℝ) (ξ / 2)

@@ -50,7 +50,7 @@ theorem compactZeroExtend_apply_of_mem (f : K →ᵇ ℝ) {x : X} (hx : x ∈ K)
 
 theorem compactZeroExtend_stronglyMeasurable (hK : MeasurableSet K) (f : K →ᵇ ℝ) :
     StronglyMeasurable (compactZeroExtend f) :=
-  (MeasurableEmbedding.subtype_coe hK).stronglyMeasurable_extend
+  (MeasurableEmbedding.subtypeVal hK).stronglyMeasurable_extend
     f.continuous.measurable.stronglyMeasurable stronglyMeasurable_const
 
 theorem compactZeroExtend_memLp (hK : MeasurableSet K) (hfin : μ K ≠ ⊤) (f : K →ᵇ ℝ) :
@@ -143,7 +143,7 @@ theorem isCompact_closure_zeroExtendLp (hK : IsCompact K) (hfin : μ K ≠ ⊤)
 @[expose] noncomputable def restrictCompactFunction (hK : IsCompact K)
     (f : X → ℝ) (hf : Continuous f) : K →ᵇ ℝ := by
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  exact BoundedContinuousFunction.mkOfCompact ⟨fun x => f x, hf.comp continuous_subtype_val⟩
+  exact BoundedContinuousFunction.mkOfCompact ⟨fun x => f x, hf.comp continuous_subtypeVal⟩
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem compactZeroExtend_restrict_eq (hK : IsCompact K) (f : X → ℝ) (hf : Continuous f)
@@ -178,7 +178,7 @@ theorem isCompact_closure_commonSupport_L2_family {ι : Type*}
   have hl : ∀ f ∈ A, LipschitzWith L f := by
     rintro f ⟨i, rfl⟩
     change LipschitzWith L (fun x : K => F i x)
-    simpa only [mul_one, Function.comp_def] using (hLip i).comp (LipschitzWith.subtype_val K)
+    simpa only [mul_one, Function.comp_def] using (hLip i).comp (LipschitzWith.subtypeVal K)
   have hc := isCompact_closure_zeroExtendLp μ hK hfin A B L hb hl
   have heq : (compactZeroExtendLp μ hK.isClosed.measurableSet hfin) '' A =
       Set.range (fun i =>

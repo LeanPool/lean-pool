@@ -1030,7 +1030,7 @@ A finite-dimensional Caratheodory-sized union of barycentric images.
 -/
 def finiteBarycentricHull {E : Type*} [AddCommGroup E] [Module ℝ E]
     (s : Set E) : Set E :=
-  ⋃ k : Fin (Module.finrank ℝ E + 2), barycentricImageSet s k.1
+  ⋃ k : Fin (Module.finrank ℝ E + 2), barycentricImageSet s k.val
 
 /-- Barycentric images of compact sets are compact. -/
 theorem isCompact_barycentricImageSet
@@ -1134,7 +1134,7 @@ theorem isCompact_convexHull_of_isCompact
     IsCompact (convexHull ℝ s) := by
   rw [convexHull_eq_finiteBarycentricHull]
   rw [finiteBarycentricHull]
-  exact isCompact_iUnion fun k => isCompact_barycentricImageSet hs k.1
+  exact isCompact_iUnion fun k => isCompact_barycentricImageSet hs k.val
 
 /-- The convex hull of a compact set in finite-dimensional real space is closed. -/
 theorem isClosed_convexHull_of_isCompact

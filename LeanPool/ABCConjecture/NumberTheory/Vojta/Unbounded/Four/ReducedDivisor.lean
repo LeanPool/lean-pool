@@ -32,7 +32,7 @@ open Classical in
 lemma reduced_apply (P) : reduced s P = if P ∈ s then 1 else 0 := rfl
 
 lemma reduced_nonneg : 0 ≤ reduced s := fun P => by
-  rw [Finsupp.coe_zero, Pi.zero_apply, reduced_apply]
+  rw [FunLike.coe_zero, Pi.zero_apply, reduced_apply]
   split <;> simp
 
 @[simp] lemma deg_reduced : deg (reduced s) = s.card := by

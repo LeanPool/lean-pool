@@ -157,31 +157,31 @@ def TerminalLevelLiftStatement : Prop :=
       0 < bw → G.IsContextCertified kI → G.IsSlotTransverse → G.IsNatural Mnat →
       m₀ ≤ G.level → D.term ≤ G.level → j₀ ≤ G.level →
       G.fam.HasDepthAtMost H →
-      (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) →
-      (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) →
+      (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) →
+      (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) →
       ∀ (slot : OddSlot) (ρ : ℝ), 0 < ρ →
       ocDStar D.q D.Λ G.level (D.kap G.level) (D.kap (G.level - 1)) / ρ ≤ 1 →
       ρ / D.eps (G.level - 1) ≤ 1 →
       ∀ (π : CompIn G.comps → ℝ), (∀ v, 0 < π v) →
       ∀ (hKD : Ksrc ≤ Dm) (Cj : ℕ → ℕ → ℝ)
         (price : CompIn G.comps → CompIn G.comps → ℝ) (Θ : ℝ),
-      let a := D.slotStart G.level slot.1 / D.cellScaleSq G.level
-      let b := (((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
-      let Q := familyLiftData D G.level slot.1 (nativeChain G.level slot.1) ρ
+      let a := D.slotStart G.level slot.val / D.cellScaleSq G.level
+      let b := (((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
+      let Q := familyLiftData D G.level slot.val (nativeChain G.level slot.val) ρ
         (G.fam.fiber slot (G.actual slot))
       let qs := K + 4 * (H + 1) * (N + Ksrc) ^ 2
       let qf := max k (L + 2) + H * Ksrc + 2 * N + 2 * Ksrc
-      (∀ v u d, Ksrc < d.1 → Q.edge v u d = []) →
+      (∀ v u d, Ksrc < d.val → Q.edge v u d = []) →
       IsScaledJetEnvelope π Q.edge (Set.Icc a b) (ρ / D.eps (G.level - 1)) Cj qs qf price Θ →
       IsLiftSetting (restrictLiftData Ksrc hKD {Q with edge := FullLift.windowEdges a b Q.edge})
         π a b (D.eps G.level) (D.kap G.level) (D.kap (G.level - 1)) ρ
         (D.eps (G.level - 1)) (D.eps G.level / Real.sqrt (D.kap G.level))
         (ocDStar D.q D.Λ G.level (D.kap G.level) (D.kap (G.level - 1)))
         (ocDStar D.q D.Λ G.level (D.kap G.level) (D.kap (G.level - 1)) / ρ)
-        (ρ / D.eps (G.level - 1)) (pulseParallel slot.1)
-        (pulseShearProfile D.α D.q D.Λ G.level D.ζ (D.kap G.level) slot.1)
+        (ρ / D.eps (G.level - 1)) (pulseParallel slot.val)
+        (pulseShearProfile D.α D.q D.Λ G.level D.ζ (D.kap G.level) slot.val)
         H N K k L qs qf CG Cw Cj price Θ ∧
-      ∃ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root),
+      ∃ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root),
         IsLiftSequence (restrictLiftData Ksrc hKD {Q with edge := FullLift.windowEdges a b Q.edge})
           (K + Ksrc + 2) (max (k + 1) (L + 2)) a b N H Cc ∧
         IsLiftSequence Q (K + Ksrc + 2) (max (k + 1) (L + 2)) a b N H Cc
@@ -257,14 +257,14 @@ theorem terminal_level_lift : TerminalLevelLiftStatement := by
   have hΛD : 1 ≤ D.Λ := by rw [hDΛ]; omega
   have hζD : IsFastProfile D.ζ := hDζ.symm ▸ hζ
   have hi : 1 ≤ G.level := by omega
-  have hgeometry := hmetric (CompIn G.comps) (fun v => hr v.1.root) Dm D
-    hDα hDq hDΛ hDζ hseq hband G.level hm slot.1 slot.2 ρ hρ.le
+  have hgeometry := hmetric (CompIn G.comps) (fun v => hr v.val.root) Dm D
+    hDα hDq hDΛ hDζ hseq hband G.level hm slot.val slot.property ρ hρ.le
     (G.fam.fiber slot (G.actual slot))
-  have hrawSup := native_lift_balanced_drift_sup_of_bound D G.level slot.1
-    (nativeChain G.level slot.1) ρ (G.fam.fiber slot (G.actual slot)) a b qf Cw
+  have hrawSup := native_lift_balanced_drift_sup_of_bound D G.level slot.val
+    (nativeChain G.level slot.val) ρ (G.fam.fiber slot (G.actual slot)) a b qf Cw
     (fun n _hn t _ht z => terminal_plateau_balanced_drift_bound
       hα₀ hα₁ hs₀ hs₁ hq Λ hΛ ζ hζ D hDα hDq hDΛ hDζ hband G.level
-      hterminal hi slot.1 slot.2 n t z)
+      hterminal hi slot.val slot.property n t z)
   have hsetting := native_lift_setting_of_certificates G kI Mnat hcert hpar hnat hi hj hbw
     hΛD hζD hband hreserve hreserve2 slot ρ hρ hcell hlam π hπ
     H N K k L Ksrc hN hKsrc hKD CG Cw Cj price Θ hdepth hz

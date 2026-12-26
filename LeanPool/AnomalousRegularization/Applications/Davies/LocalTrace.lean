@@ -414,7 +414,7 @@ theorem davies_chart {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ) 
     refine hτ.trans ?_
     have hE : Real.exp (-(ca ^ 2 / 360) * R ^ 2 / (κ * T)) ^ 2 =
         Real.exp (-(ca ^ 2 / 180 * (R ^ 2 / (κ * T)))) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

@@ -245,12 +245,12 @@ private theorem kZeroClass_cylinder_endpoints
     exact ⟨(t, x), hx, rfl⟩
   have hhom : (b 0).EquivariantlyHomotopic (b 1) ρE ρF := by
     let S := (Kᶜ : Set X)
-    let v : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let v : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     let q : C(I × S, S) := ⟨Prod.snd, continuous_snd⟩
     let r : C(I × S, C) :=
       ⟨fun z ↦ (z.1, z.2.val), continuous_fst.prodMk (v.continuous.comp continuous_snd)⟩
     let w : C((a.1.datum.controlᶜ : Set C), C) :=
-      ⟨Subtype.val, continuous_subtype_val⟩
+      ⟨Subtype.val, continuous_subtypeVal⟩
     let l : C(I × S, (a.1.datum.controlᶜ : Set C)) :=
       ⟨fun z ↦ ⟨r z, fun hz ↦ z.2.property ⟨r z, hz, rfl⟩⟩,
         r.continuous.subtype_mk _⟩

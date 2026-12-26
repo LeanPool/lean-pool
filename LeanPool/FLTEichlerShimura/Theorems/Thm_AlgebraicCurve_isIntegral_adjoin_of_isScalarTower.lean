@@ -64,7 +64,7 @@ theorem solution {K L F : Type*} [CommRing K] [CommRing L] [CommRing F]
     Algebra.adjoin_le (Set.singleton_subset_iff.mpr
       ((Subalgebra.mem_restrictScalars K).mpr (Algebra.subset_adjoin rfl)))
   let φ' : ↥(Algebra.adjoin K {j}) →+* ↥(Algebra.adjoin L {j}) :=
-    { toFun := fun a => ⟨(a : F), (Subalgebra.mem_restrictScalars K).mp (hsub a.2)⟩
+    { toFun := fun a => ⟨(a : F), (Subalgebra.mem_restrictScalars K).mp (hsub a.property)⟩
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl

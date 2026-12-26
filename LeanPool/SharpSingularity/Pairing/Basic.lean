@@ -175,18 +175,18 @@ variable {G}
 /-- The stub map of a labelling: stub `(v, i)` goes to the neighbour `w = φ v i`, at the
 stub of `w` that is labelled by `v`. -/
 def labFun (φ : StubLabelling G d) (x : Fin n × Fin d) : Fin n × Fin d :=
-  ((φ x.1 x.2).1, (φ (φ x.1 x.2).1).symm ⟨x.1, (φ x.1 x.2).2.symm⟩)
+  ((φ x.1 x.2).val, (φ (φ x.1 x.2).val).symm ⟨x.1, (φ x.1 x.2).property.symm⟩)
 
 theorem lab_symm_eq (φ : StubLabelling G d) {w v : Fin n} (h : v ∈ G.neighborSet w)
-    {i : Fin d} (hi : (φ w i).1 = v) : (φ w).symm ⟨v, h⟩ = i :=
+    {i : Fin d} (hi : (φ w i).val = v) : (φ w).symm ⟨v, h⟩ = i :=
   (Equiv.symm_apply_eq _).mpr (Subtype.ext hi.symm)
 
 theorem labFun_involutive (φ : StubLabelling G d) : Function.Involutive (labFun φ) := by
   rintro ⟨v, i⟩
-  set w := (φ v i).1 with hw
-  set j := (φ w).symm ⟨v, (φ v i).2.symm⟩ with hj
-  have h1 : (φ w j).1 = v := by simp [hj]
-  change ((φ w j).1, (φ (φ w j).1).symm ⟨w, (φ w j).2.symm⟩) = (v, i)
+  set w := (φ v i).val with hw
+  set j := (φ w).symm ⟨v, (φ v i).property.symm⟩ with hj
+  have h1 : (φ w j).val = v := by simp [hj]
+  change ((φ w j).val, (φ (φ w j).val).symm ⟨w, (φ w j).property.symm⟩) = (v, i)
   refine Prod.ext h1 ?_
   exact lab_symm_eq φ _ (by rw [h1])
 
@@ -195,13 +195,13 @@ def labPerm (φ : StubLabelling G d) : Equiv.Perm (Fin n × Fin d) :=
   (labFun_involutive φ).toPerm
 
 theorem labPerm_apply_fst (φ : StubLabelling G d) (v : Fin n) (i : Fin d) :
-    (labPerm φ (v, i)).1 = (φ v i).1 := rfl
+    (labPerm φ (v, i)).1 = (φ v i).val := rfl
 
 theorem labPerm_isPairing (φ : StubLabelling G d) : IsPairing (labPerm φ) := by
   intro x
   refine ⟨labFun_involutive φ x, fun h => ?_⟩
-  have h1 : (φ x.1 x.2).1 = x.1 := congrArg Prod.fst h
-  have hadj : G.Adj x.1 (φ x.1 x.2).1 := (φ x.1 x.2).2
+  have h1 : (φ x.1 x.2).val = x.1 := congrArg Prod.fst h
+  have hadj : G.Adj x.1 (φ x.1 x.2).val := (φ x.1 x.2).property
   rw [h1] at hadj
   exact G.ne_of_adj hadj rfl
 
@@ -211,8 +211,8 @@ theorem labPerm_isSimple (φ : StubLabelling G d) : IsSimplePairing (labPerm φ)
   · unfold pairAdj
     rw [card_eq_zero, filter_eq_empty_iff]
     rintro ⟨i, j⟩ - h
-    have h1 : (φ u i).1 = u := congrArg Prod.fst h
-    have hadj : G.Adj u (φ u i).1 := (φ u i).2
+    have h1 : (φ u i).val = u := congrArg Prod.fst h
+    have hadj : G.Adj u (φ u i).val := (φ u i).property
     rw [h1] at hadj
     exact G.ne_of_adj hadj rfl
   · unfold pairAdj
@@ -234,7 +234,7 @@ theorem pairGraph_labPerm (φ : StubLabelling G d) : pairGraph (labPerm φ) = G 
   constructor
   · rintro ⟨i, hi⟩
     rw [labPerm_apply_fst] at hi
-    exact hi ▸ (φ u i).2
+    exact hi ▸ (φ u i).property
   · intro h
     exact ⟨(φ u).symm ⟨v, h⟩, by rw [labPerm_apply_fst]; simp⟩
 
@@ -251,7 +251,7 @@ theorem exists_labPerm_eq {σ : Equiv.Perm (Fin n × Fin d)} (hp : IsPairing σ)
     (hs : IsSimplePairing σ) (hG : pairGraph σ = G) : ∃ φ : StubLabelling G d, labPerm φ = σ := by
   subst hG
   let φ : StubLabelling (pairGraph σ) d := fun v => Equiv.ofBijective _ (stub_bijective hp hs v)
-  have hφ : ∀ v i, (φ v i).1 = (σ (v, i)).1 := fun _ _ => rfl
+  have hφ : ∀ v i, (φ v i).val = (σ (v, i)).1 := fun _ _ => rfl
   refine ⟨φ, Equiv.ext fun ⟨v, i⟩ => Prod.ext rfl ?_⟩
   · change (labPerm φ (v, i)).2 = (σ (v, i)).2
     refine lab_symm_eq φ _ ?_

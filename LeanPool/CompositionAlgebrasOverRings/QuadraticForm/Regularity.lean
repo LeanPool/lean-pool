@@ -288,7 +288,7 @@ theorem QuadraticForm.isGPRRegular_iff_isPerfPair {Q : QuadraticForm R M} :
     Q.IsGPRRegular ↔ (QuadraticMap.polarBilin Q).IsPerfPair := by
   have hflip : (QuadraticMap.polarBilin Q).flip = QuadraticMap.polarBilin Q :=
     LinearMap.ext₂ fun x y ↦ QuadraticMap.polar_comm Q y x
-  refine ⟨fun h ↦ ⟨h, by rw [hflip]; exact h⟩, fun h ↦ h.1⟩
+  refine ⟨fun h ↦ ⟨h, by rw [hflip]; exact h⟩, fun h ↦ h.bijective_left⟩
 
 /-- A regular quadratic form is non-degenerate in `GPR`'s sense: its radical lies in the kernel
 of the polar map, and that kernel vanishes because the polar map is injective. -/
@@ -447,7 +447,7 @@ theorem LinearMap.BilinForm.baseChange_eq_comp_dualBaseChange [Module.Projective
   ext a m
   simp only [TensorProduct.AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
     LinearMap.coe_restrictScalars, LinearMap.BilinForm.baseChange_tmul, mul_one,
-    LinearMap.restrictScalars_comp, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    LinearMap.restrictScalars_comp, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.baseChange_tmul]
   have hkey := TauCeti.Module.Dual.baseChangeEvaluation_tmul (R := R) (A := A) 1 1 (B a) m
   simp only [one_mul] at hkey
@@ -933,7 +933,7 @@ theorem QuadraticForm.baseChangeOfProjective_prod {A : Type*} [CommRing A] [Alge
         (TensorProduct.prodRight R A A M₁ M₂).toLinearMap := by
   refine baseChange_ext fun m ↦ ?_
   simp only [QuadraticForm.baseChangeOfProjective_tmul, QuadraticMap.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.prodRight_tmul, QuadraticMap.prod_apply]
+    LinearEquiv.coe_toLinearMap, TensorProduct.prodRight_tmul, QuadraticMap.prod_apply]
   rw [add_smul]
 
 end OrthogonalSum

@@ -29,7 +29,7 @@ abbrev Configuration (n : ℕ) := Fin n → Plane
 
 /-- A label unaffected by a specified collision. -/
 abbrev Spectator {n : ℕ} (α : CollisionPair n) :=
-  {i : Fin n // i ≠ α.1.1 ∧ i ≠ α.1.2}
+  {i : Fin n // i ≠ α.val.1 ∧ i ≠ α.val.2}
 
 /-- Free coordinates on the collision space: a center and the spectators. -/
 abbrev FusedConfiguration {n : ℕ} (α : CollisionPair n) := Plane × (Spectator α → Plane)
@@ -37,7 +37,7 @@ abbrev FusedConfiguration {n : ℕ} (α : CollisionPair n) := Plane × (Spectato
 /-- Embed the collision space by duplicating its center at the two colliding labels. -/
 def collisionEmbedding {n : ℕ} (α : CollisionPair n) (y : FusedConfiguration α) :
     Configuration n := fun i =>
-  if h : i = α.1.1 ∨ i = α.1.2 then y.1 else y.2 ⟨i, not_or.mp h⟩
+  if h : i = α.val.1 ∨ i = α.val.2 then y.1 else y.2 ⟨i, not_or.mp h⟩
 
 /-- The collision embedding is measurable in the free collision coordinates. -/
 theorem measurable_collisionEmbedding {n : ℕ} (α : CollisionPair n) :

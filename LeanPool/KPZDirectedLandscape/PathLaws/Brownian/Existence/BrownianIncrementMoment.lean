@@ -40,7 +40,7 @@ theorem brownian_projectiveFamily_fourth_moment_le :
       C * dist u v ^ (2 : ℕ) := by
     simpa only [show (4 : ℝ) / 2 = 2 by norm_num, Real.rpow_ofNat,
       abs_zero, zero_pow (by decide : (4 : ℕ) ≠ 0), add_zero,
-      coe_nndist] using (hmom 0 (nndist u v)).2
+      coe_nnDist] using (hmom 0 (nndist u v)).2
   -- Transfer the increment through its Gaussian pushforward, including equal times.
   have hmap := BrownianReal.measurePreserving_eval_sub_eval_projectiveFamily
     ({u,v} : Finset ℝ≥0) ⟨u, by simp⟩ ⟨v, by simp⟩

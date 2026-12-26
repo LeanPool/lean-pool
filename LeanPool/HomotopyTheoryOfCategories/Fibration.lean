@@ -69,8 +69,8 @@ lemma nonempty_hom_of_zigzag_fiber {S : B} {y z : p.Fiber S} (h : Zigzag y z) :
     obtain ⟨f⟩ := ih
     rcases hz with ⟨⟨g⟩⟩ | ⟨⟨g⟩⟩
     · exact ⟨f ≫ g⟩
-    · have : p.IsHomLift (𝟙 S) g.1 := g.2
-      exact ⟨f ≫ ⟨inv g.1, inferInstance⟩⟩
+    · have : p.IsHomLift (𝟙 S) g.val := g.property
+      exact ⟨f ≫ ⟨inv g.val, inferInstance⟩⟩
 
 /-- **Layer 1.4.** Exactness at `Aut_E(x)` of the sequence of a fibration: the automorphisms of
 `x` in the fibre `F` over `p x` are those sent to `𝟙` by `p`. This holds for every functor of
@@ -81,9 +81,9 @@ theorem range_mapAut_fiberInclusion (p : E ⥤ B) (x : E) :
   ext σ
   constructor
   · rintro ⟨τ, rfl⟩
-    have : p.IsHomLift (𝟙 (p.obj x)) τ.asIso.hom.1 := τ.asIso.hom.2
+    have : p.IsHomLift (𝟙 (p.obj x)) τ.asIso.hom.val := τ.asIso.hom.property
     refine Aut.ext' ?_
-    exact (isHomLift_iff (𝟙 (p.obj x)) τ.asIso.hom.1).1 this
+    exact (isHomLift_iff (𝟙 (p.obj x)) τ.asIso.hom.val).1 this
   · intro hσ
     have h : p.map σ.asIso.hom = 𝟙 _ :=
       congrArg (fun e : Aut (p.obj x) ↦ e.asIso.hom) hσ
@@ -98,7 +98,7 @@ theorem range_mapAut_fiberInclusion (p : E ⥤ B) (x : E) :
 /-- **Layer 1.4.** Exactness at `Aut_B(p x)`: `g` lifts to an automorphism of `x` iff every lift
 of `g` out of `x` ends in the component of `x` in the fibre over `p x`. -/
 theorem mem_range_mapAut_iff (hp : IsGroupoidFibration p) (x : E) (g : Aut (p.obj x)) :
-    g ∈ (p.mapAut x).range ↔ ∀ (y : p.Fiber (p.obj x)) (φ : x ⟶ y.1), p.IsHomLift g.asIso.hom φ →
+    g ∈ (p.mapAut x).range ↔ ∀ (y : p.Fiber (p.obj x)) (φ : x ⟶ y.val), p.IsHomLift g.asIso.hom φ →
       (Quotient.mk'' y : ConnectedComponents (p.Fiber (p.obj x))) = Quotient.mk'' ⟨x, rfl⟩ := by
   constructor
   · rintro ⟨σ, rfl⟩ y φ hφ
@@ -112,9 +112,9 @@ theorem mem_range_mapAut_iff (hp : IsGroupoidFibration p) (x : E) (g : Aut (p.ob
     obtain ⟨y, φ, hφ⟩ := hp x (p.obj x) g.asIso.hom
     let y' : p.Fiber (p.obj x) := ⟨y, IsHomLift.codomain_eq p g.asIso.hom φ⟩
     obtain ⟨m⟩ := nonempty_hom_of_zigzag_fiber (Quotient.exact' (h y' φ hφ)).symm
-    have : p.IsHomLift (𝟙 (p.obj x)) m.1 := m.2
-    have hσ : p.IsHomLift g.asIso.hom (φ ≫ inv m.1) := inferInstance
-    refine ⟨.of (asIso (φ ≫ inv m.1)), Aut.ext' ?_⟩
+    have : p.IsHomLift (𝟙 (p.obj x)) m.val := m.property
+    have hσ : p.IsHomLift g.asIso.hom (φ ≫ inv m.val) := inferInstance
+    refine ⟨.of (asIso (φ ≫ inv m.val)), Aut.ext' ?_⟩
     exact (isHomLift_iff _ _).1 hσ
 
 /-- **Layer 1.4.** Exactness at `π₀ F`: two objects of the fibre over `p x` lie in one component
@@ -126,16 +126,16 @@ theorem mapConnectedComponents_eq_iff (p : E ⥤ B) (x : E)
     (y y' : p.Fiber (p.obj x)) :
     Functor.Fiber.fiberInclusion.mapConnectedComponents (Quotient.mk'' y) =
         Functor.Fiber.fiberInclusion.mapConnectedComponents (Quotient.mk'' y') ↔
-      ∃ (g : p.obj x ⟶ p.obj x) (z : p.Fiber (p.obj x)) (φ : y.1 ⟶ z.1),
+      ∃ (g : p.obj x ⟶ p.obj x) (z : p.Fiber (p.obj x)) (φ : y.val ⟶ z.val),
         p.IsHomLift g φ ∧
           (Quotient.mk'' z : ConnectedComponents (p.Fiber (p.obj x))) = Quotient.mk'' y' := by
   constructor
   · intro h
-    obtain ⟨ψ⟩ : Nonempty (y.1 ⟶ y'.1) := Groupoid.nonempty_hom_of_zigzag (Quotient.exact' h)
-    refine ⟨eqToHom y.2.symm ≫ p.map ψ ≫ eqToHom y'.2, y', ψ, ?_, rfl⟩
-    exact IsHomLift.of_fac' p _ ψ y.2 y'.2 (by simp)
+    obtain ⟨ψ⟩ : Nonempty (y.val ⟶ y'.val) := Groupoid.nonempty_hom_of_zigzag (Quotient.exact' h)
+    refine ⟨eqToHom y.property.symm ≫ p.map ψ ≫ eqToHom y'.property, y', ψ, ?_, rfl⟩
+    exact IsHomLift.of_fac' p _ ψ y.property y'.property (by simp)
   · rintro ⟨g, z, φ, -, hz⟩
-    have hz' : Zigzag z.1 y'.1 :=
+    have hz' : Zigzag z.val y'.val :=
       zigzag_obj_of_zigzag Functor.Fiber.fiberInclusion (Quotient.exact' hz)
     exact Quotient.sound ((Zigzag.of_hom φ).trans hz')
 
@@ -155,8 +155,8 @@ theorem mapConnectedComponents_eq_mk_iff (hp : IsGroupoidFibration p) (x : E)
     exact Quotient.sound (Zigzag.of_inv φ)
   · rintro ⟨⟨y⟩, hy⟩
     rw [← hy]
-    change Quotient.mk'' (p.obj y.1) = Quotient.mk'' (p.obj x)
-    rw [y.2]
+    change Quotient.mk'' (p.obj y.val) = Quotient.mk'' (p.obj x)
+    rw [y.property]
 
 end IsGroupoidFibration
 

@@ -29,14 +29,14 @@ abbrev CollisionWord (n m : ℕ) :=
 
 /-- There are no collision pairs for fewer than two particles. -/
 theorem collisionPair_impossible {n : ℕ} (hn : n ≤ 1) (α : CollisionPair n) : False := by
-  have hlt := α.2
-  have hi := α.1.1.isLt
-  have hj := α.1.2.isLt
+  have hlt := α.property
+  have hi := α.val.1.isLt
+  have hj := α.val.2.isLt
   omega
 
 /-- A single particle has no nonempty collision diagram. -/
 instance collisionWord_one_isEmpty (m : ℕ) : IsEmpty (CollisionWord 1 (m + 1)) :=
-  ⟨fun w => collisionPair_impossible le_rfl (w.1 0)⟩
+  ⟨fun w => collisionPair_impossible le_rfl (w.val 0)⟩
 
 /-- The only possible collision pair of two particles. -/
 def pairTwo : CollisionPair 2 := ⟨(0, 1), by decide⟩
@@ -46,18 +46,18 @@ instance collisionPair_two_subsingleton : Subsingleton (CollisionPair 2) := by
   apply Subtype.ext
   apply Prod.ext <;> apply Fin.ext
   all_goals
-    have ha := a.2
-    have hb := b.2
-    have hai := a.1.1.isLt
-    have haj := a.1.2.isLt
-    have hbi := b.1.1.isLt
-    have hbj := b.1.2.isLt
+    have ha := a.property
+    have hb := b.property
+    have hai := a.val.1.isLt
+    have haj := a.val.2.isLt
+    have hbi := b.val.1.isLt
+    have hbj := b.val.2.isLt
     omega
 
 /-- Length-one words are exactly collision pairs. -/
 def pairEquivWordOne (n : ℕ) : CollisionPair n ≃ CollisionWord n 1 where
   toFun α := ⟨fun _ => α, by intro i j hij; have hi := i.isLt; have hj := j.isLt; omega⟩
-  invFun w := w.1 0
+  invFun w := w.val 0
   left_inv _ := rfl
   right_inv w := by
     apply Subtype.ext
@@ -68,14 +68,14 @@ def pairEquivWordOne (n : ℕ) : CollisionPair n ≃ CollisionWord n 1 where
 /-- A two-particle diagram cannot have two or more blocks. -/
 instance collisionWord_two_succ_succ_isEmpty (m : ℕ) : IsEmpty (CollisionWord 2 (m + 2)) := by
   refine ⟨fun w => ?_⟩
-  have h := w.2 ⟨0, by omega⟩ ⟨1, by omega⟩ (by rfl)
+  have h := w.property ⟨0, by omega⟩ ⟨1, by omega⟩ (by rfl)
   exact h (Subsingleton.elim _ _)
 
 /-- Reversal preserves the condition of no adjacent repeated pair. -/
 def CollisionWord.reverse {n m : ℕ} (w : CollisionWord n m) : CollisionWord n m :=
-  ⟨fun i => w.1 i.rev, by
+  ⟨fun i => w.val i.rev, by
     intro i j hij heq
-    apply w.2 j.rev i.rev ?_ heq.symm
+    apply w.property j.rev i.rev ?_ heq.symm
     simp only [Fin.val_rev]
     omega⟩
 

@@ -45,7 +45,7 @@ theorem arcConnectedSpace_of_regular_pathPreconnected_locallyArcConnected
     have hyV : y ∈ V := (hinsep.mem_open_iff hV).mp hxV
     obtain ⟨p, hp⟩ := hArc.exists_injective_path ⟨x, hxV⟩ ⟨y, hyV⟩
       (fun h ↦ hxy (congrArg Subtype.val h))
-    exact ⟨p.map continuous_subtype_val, Subtype.val_injective.comp hp⟩
+    exact ⟨p.map continuous_subtypeVal, Subtype.val_injective.comp hp⟩
   · have : PathPreconnectedSpace (SeparationQuotient X) := by
       refine ⟨fun a b ↦ ?_⟩
       obtain ⟨xa, rfl⟩ := SeparationQuotient.surjective_mk a
@@ -99,6 +99,6 @@ theorem arcConnectedSpace_of_ultraconnected_locallyArcConnected
     rwa [mem_singleton_iff.mp hwy] at hwV
   obtain ⟨p, hp⟩ := hArc.exists_injective_path ⟨x, hxV⟩ ⟨y, hyV⟩
     (fun h ↦ hxy (congrArg Subtype.val h))
-  exact ⟨p.map continuous_subtype_val, Subtype.val_injective.comp hp⟩
+  exact ⟨p.map continuous_subtypeVal, Subtype.val_injective.comp hp⟩
 
 end TopologyByExample

@@ -88,7 +88,7 @@ theorem isOpenEmbedding_cotangentOpenInclusion (U : Opens M) :
     rw [continuousAt_hom_bundle, continuousAt_hom_bundle]
     constructor
     · rintro ⟨hb, hc⟩
-      refine ⟨continuous_subtype_val.continuousAt.comp hb, ?_⟩
+      refine ⟨continuous_subtypeVal.continuousAt.comp hb, ?_⟩
       apply hc.congr_of_eventuallyEq
       filter_upwards [hb ((chartAt H (f z).proj).open_source.mem_nhds
         (mem_chart_source H (f z).proj))] with w hw
@@ -117,7 +117,7 @@ theorem isOpenEmbedding_cotangentOpenInclusion (U : Opens M) :
         apply continuous_iff_continuousAt.mpr
         intro z
         apply (hcont _ (fun w ↦ ⟨⟨w.val.proj, w.property⟩, w.val.snd⟩) z).mpr
-        exact continuous_subtype_val.continuousAt }
+        exact continuous_subtypeVal.continuousAt }
   have hopen : IsOpen {z : CotangentTotalSpace (n := n) (M := M) | z.proj ∈ U} :=
     U.isOpen.preimage cotangentProjection.continuous
   change IsOpenEmbedding (Subtype.val ∘ h)

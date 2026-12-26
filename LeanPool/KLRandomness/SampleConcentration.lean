@@ -80,7 +80,7 @@ theorem probability_count_gt_le (A : Set Ω) (J : ℕ) (b : ℝ) (hb : 1 < b)
         apply pow_le_pow_left₀ (by positivity)
         simpa only [add_comm] using Real.add_one_le_exp ((b - 1) * probability A)
       _ = Real.exp ((b - 1) * probability A * J) := by
-        rw [← Real.exp_nat_mul, mul_comm]
+        rw [← Real.exp_natCast_mul, mul_comm]
   calc
     probability {z : Fin J → Ω | t < (count A z : ℝ)} ≤
         probability {z : Fin J → Ω |
@@ -92,7 +92,7 @@ theorem probability_count_gt_le (A : Set Ω) (J : ℕ) (b : ℝ) (hb : 1 < b)
         Real.exp (Real.log b * t) ≤ Real.exp ((count A z : ℝ) * Real.log b) := by
           apply Real.exp_le_exp.mpr
           nlinarith [show t < (count A z : ℝ) from hz]
-        _ = b ^ count A z := by rw [Real.exp_nat_mul, Real.exp_log hb0]
+        _ = b ^ count A z := by rw [Real.exp_natCast_mul, Real.exp_log hb0]
     _ ≤ average (fun z : Fin J → Ω => b ^ count A z) /
         Real.exp (Real.log b * t) :=
       probability_le_average_div _ (fun _ => pow_nonneg (le_of_lt hb0) _)

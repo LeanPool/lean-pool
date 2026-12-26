@@ -71,7 +71,7 @@ instance dualEvaluation_weakTower (P : Submodule ℂ (StrongDual ℂ E)) :
 an original unit-ball preimage. The only pairing hypothesis is its formula. -/
 theorem exists_unitBall_preimage_of_isCompact_evaluation
     (P : Submodule ℂ (StrongDual ℂ E)) (J : E →ₗ[ℂ] StrongDual ℂ P)
-    (hJ : ∀ (x : E) (p : P), J x p = p.1 x)
+    (hJ : ∀ (x : E) (p : P), J x p = p.val x)
     (hc : IsCompact ((fun x : E => StrongDual.toWeakDual (J x)) ''
       Metric.closedBall (0 : E) 1))
     (F : StrongDual ℂ P) (hF : ‖F‖ ≤ 1) :
@@ -88,7 +88,7 @@ theorem exists_unitBall_preimage_of_isCompact_evaluation
     by_contra hn
     obtain ⟨ell, u, hs, ht⟩ := RCLike.geometric_hahn_banach_closed_point
       (𝕜 := ℂ) (E := WeakDual ℂ P) hconv hc'.isClosed hn
-    obtain ⟨p, hp⟩ := LinearMap.dualEmbedding_surjective (topDualPairing ℂ P) ell
+    obtain ⟨p, hp⟩ := LinearMap.IsCompatibleDual.toStrongDual_surjective (topDualPairing ℂ P) ell
     have he (z : WeakDual ℂ P) : ell z = z p := by
       rw [← hp]
       rfl
@@ -96,7 +96,7 @@ theorem exists_unitBall_preimage_of_isCompact_evaluation
       have hz := hs (W 0) ⟨0, by simp, rfl⟩
       simpa only [map_zero, Complex.zero_re] using hz.le
     have hpbound : ‖(p : StrongDual ℂ E)‖ ≤ u := by
-      apply dual_norm_le_of_re_le_unitBall p.1 u hu
+      apply dual_norm_le_of_re_le_unitBall p.val u hu
       intro x hx
       have h := hs (W x) ⟨x, mem_closedBall_zero_iff.mpr hx, rfl⟩
       rw [he] at h
@@ -120,7 +120,7 @@ theorem exists_unitBall_preimage_of_isCompact_evaluation
 Zero functionals are handled directly, without a nontrivial-space premise. -/
 theorem surjective_of_isCompact_evaluation
     (P : Submodule ℂ (StrongDual ℂ E)) (J : E →ₗ[ℂ] StrongDual ℂ P)
-    (hJ : ∀ (x : E) (p : P), J x p = p.1 x)
+    (hJ : ∀ (x : E) (p : P), J x p = p.val x)
     (hc : IsCompact ((fun x : E => StrongDual.toWeakDual (J x)) ''
       Metric.closedBall (0 : E) 1)) : Function.Surjective J := by
   intro F

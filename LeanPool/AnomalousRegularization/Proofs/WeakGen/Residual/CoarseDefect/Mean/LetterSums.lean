@@ -29,7 +29,7 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 
 /-- Every component in the downward weak construction has the original scalar root. -/
 theorem Case.componentRoot (x : Case plan R) (j : ℕ) (hj : x.c.M ≤ j)
-    (hjt : j ≤ x.c.M + A.Jw) (v : CompIn (x.c.stage j).comps) : v.1.root = 0 := by
+    (hjt : j ≤ x.c.M + A.Jw) (v : CompIn (x.c.stage j).comps) : v.val.root = 0 := by
   classical
   have hroot : ∀ k, k ≤ A.Jw → ∀ u ∈ (x.c.stage (x.c.M + A.Jw - k)).comps,
       u.root = 0 := by
@@ -55,7 +55,7 @@ theorem Case.componentRoot (x : Case plan R) (j : ℕ) (hj : x.c.M ≤ j)
   have he : x.c.M + A.Jw - (x.c.M + A.Jw - j) = j := by omega
   have h := hroot (x.c.M + A.Jw - j) (by omega)
   rw [he] at h
-  exact h v.1 v.2
+  exact h v.val v.property
 
 /-- The incoming weak edge maps are scalar identities, including the empty root graph. -/
 theorem Case.incomingEdgeMap (x : Case plan R) (v u : CompIn (x.c.stage x.i).comps)
@@ -91,7 +91,7 @@ theorem Case.pathMap (x : Case plan R) {g : ℕ}
     rootPathMap ScalarH π.src.root π.mapList π.tgt.root = ContinuousLinearMap.id ℝ ℝ := by
   classical
   have hstep : ∀ j : Fin g,
-      (⟨(π.step j).2.1.1.root, (π.step j).1.1.root,
+      (⟨(π.step j).2.1.val.root, (π.step j).1.val.root,
         ((weakWindowStage x.c x.i x.lower x.upper).fam.identity _ _ (π.step j).2.2).map⟩ :
           Σ (a b : ℕ), ScalarH a →L[ℝ] ScalarH b) =
       ⟨0, 0, ContinuousLinearMap.id ℝ ℝ⟩ := by
@@ -131,7 +131,7 @@ theorem Case.selectedPathSequence (x : Case plan R) {g : ℕ}
     rw [(cd_stage_inv x.c x.i x.lower x.upper).1]
   rw [heps] at hl
   have hΩ : ladderOmega x.c.D A.bw x.c.j₀ (x.c.stage x.i).level k
-      (x.native k hk hj).1 x.length = Set.univ := x.nativeLadder_univ k hk hj
+      (x.native k hk hj).val x.length = Set.univ := x.nativeLadder_univ k hk hj
   rw [hΩ] at hl
   have h := liftSequence_of_on_univ _ _ _ _ _ _ _ _ hl
   have hlevel := (cd_stage_inv x.c x.i x.lower x.upper).1
@@ -170,64 +170,65 @@ theorem Case.pathMeanChoice (hcommon : WeakPassageCommonOK plan) (x : Case plan 
 /-- An incoming component, retained without a word in the output stage. -/
 def Case.retained (x : Case plan R) (v : CompIn (x.c.stage x.i).comps) :
     CompIn (x.c.stage (x.i - 1)).comps :=
-  ⟨v.1, by rw [cd_comps_eq x.c x.i x.lower x.upper]; exact Finset.mem_union_left _ v.2⟩
+  ⟨v.val, by rw [cd_comps_eq x.c x.i x.lower x.upper]; exact Finset.mem_union_left _ v.property⟩
 
 /-- The finite degrees and paths of one inherited grade between retained components. -/
 abbrev Case.inheritedIndex (x : Case plan R) (g : ℕ)
     (u v : CompIn (x.c.stage x.i).comps) :=
   Finset.Icc 2 (A.Nw + x.incomingOrder) ×
-    {π : StagePath (x.c.stage x.i) g // π.src = u.1 ∧ π.tgt = v.1}
+    {π : StagePath (x.c.stage x.i) g // π.src = u.val ∧ π.tgt = v.val}
 
 /-- The actual valid source corresponding to a degree and path at the empty word. -/
 def Case.inheritedSource (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
     (u v : CompIn (x.c.stage x.i).comps) (a : x.inheritedIndex g u v) :
     {s : WeakSource (x.c.stage x.i) // s.Valid A.Nw A.Rw x.incomingOrder ∧
-      s.srcComp (x.c.stage x.i).level = (x.retained u).1 ∧
-      s.tgtComp (x.c.stage x.i).level = (x.retained v).1} :=
-  ⟨.inherited [] g a.2.1 a.1.1,
-    ⟨⟨Or.inl rfl, hg, (Finset.mem_Icc.mp a.1.2).1, (Finset.mem_Icc.mp a.1.2).2⟩,
-      by simp only [WeakSource.srcComp, succComp, dite_true, a.2.2.1, Case.retained],
-      by simp only [WeakSource.tgtComp, succComp, dite_true, a.2.2.2, Case.retained]⟩⟩
+      s.srcComp (x.c.stage x.i).level = (x.retained u).val ∧
+      s.tgtComp (x.c.stage x.i).level = (x.retained v).val} :=
+  ⟨.inherited [] g a.2.val a.1.val,
+    ⟨⟨Or.inl rfl, hg, (Finset.mem_Icc.mp a.1.property).1, (Finset.mem_Icc.mp a.1.property).2⟩,
+      by simp only [WeakSource.srcComp, succComp, dite_true, a.2.property.1, Case.retained],
+      by simp only [WeakSource.tgtComp, succComp, dite_true, a.2.property.2, Case.retained]⟩⟩
 
 /-- The stored inherited edges of a fixed grade are exactly its paths and retained degrees. -/
 def Case.inheritedRegistryEquiv (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
     (u v : CompIn (x.c.stage x.i).comps) :
     x.inheritedIndex g u v ≃
       {γ : (x.c.stage (x.i - 1)).fam.Γ (x.retained v) (x.retained u) //
-        cdIsGrade g (x.witness.e (x.retained v) (x.retained u) γ).1} := by
+        cdIsGrade g (x.witness.e (x.retained v) (x.retained u) γ).val} := by
   classical
   let e := x.witness.e (x.retained v) (x.retained u)
   let f : x.inheritedIndex g u v →
       {γ : (x.c.stage (x.i - 1)).fam.Γ (x.retained v) (x.retained u) //
-        cdIsGrade g (e γ).1} := fun a =>
+        cdIsGrade g (e γ).val} := fun a =>
     ⟨e.symm (x.inheritedSource hg u v a), by rw [e.apply_symm_apply]; exact rfl⟩
   refine Equiv.ofBijective f ⟨?_, ?_⟩
   · intro a b hab
-    have he := congrArg (fun γ => (e γ).1) (congrArg Subtype.val hab)
-    change (e (e.symm (x.inheritedSource hg u v a))).1 =
-      (e (e.symm (x.inheritedSource hg u v b))).1 at he
+    have he := congrArg (fun γ => (e γ).val) (congrArg Subtype.val hab)
+    change (e (e.symm (x.inheritedSource hg u v a))).val =
+      (e (e.symm (x.inheritedSource hg u v b))).val at he
     rw [e.apply_symm_apply, e.apply_symm_apply] at he
-    have hi : a.2.1 = b.2.1 ∧ a.1.1 = b.1.1 := by
-      change WeakSource.inherited [] g a.2.1 a.1.1 = WeakSource.inherited [] g b.2.1 b.1.1 at he
+    have hi : a.2.val = b.2.val ∧ a.1.val = b.1.val := by
+      change WeakSource.inherited [] g a.2.val a.1.val =
+        WeakSource.inherited [] g b.2.val b.1.val at he
       simpa using (WeakSource.inherited.inj he)
     exact Prod.ext (Subtype.ext hi.2) (Subtype.ext hi.1)
   · intro γ
-    have hsrc := (e γ.1).2
-    have hsrc' : (e γ.1).1.Valid A.Nw A.Rw x.incomingOrder ∧
-        (e γ.1).1.srcComp (x.c.stage x.i).level = succComp x.i u.1 [] ∧
-        (e γ.1).1.tgtComp (x.c.stage x.i).level = succComp x.i v.1 [] := by
+    have hsrc := (e γ.val).property
+    have hsrc' : (e γ.val).val.Valid A.Nw A.Rw x.incomingOrder ∧
+        (e γ.val).val.srcComp (x.c.stage x.i).level = succComp x.i u.val [] ∧
+        (e γ.val).val.tgtComp (x.c.stage x.i).level = succComp x.i v.val [] := by
       simpa only [succComp, dite_true, Case.retained] using hsrc
     obtain ⟨h, π, n, hs, hπs, hπt, _, hh, hn, hn'⟩ :=
-      cd_inh_shape x.c x.i x.lower x.upper u v [] (e γ.1).1 hsrc'
+      cd_inh_shape x.c x.i x.lower x.upper u v [] (e γ.val).val hsrc'
     have heq : h = g := by
-      have hgrade : cdIsGrade g (e γ.1).1 := γ.2
+      have hgrade : cdIsGrade g (e γ.val).val := γ.property
       rw [hs] at hgrade
       exact hgrade
     subst h
     let a : x.inheritedIndex g u v := ⟨⟨n, Finset.mem_Icc.mpr ⟨hn, hn'⟩⟩, ⟨π, hπs, hπt⟩⟩
     refine ⟨a, Subtype.ext ?_⟩
     apply e.injective
-    change e (e.symm (x.inheritedSource hg u v a)) = e γ.1
+    change e (e.symm (x.inheritedSource hg u v a)) = e γ.val
     rw [e.apply_symm_apply]
     apply Subtype.ext
     exact hs.symm
@@ -236,10 +237,10 @@ def Case.inheritedRegistryEquiv (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
 theorem Case.inheritedRegistryEquiv_source (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
     (u v : CompIn (x.c.stage x.i).comps) (a : x.inheritedIndex g u v) :
     (x.witness.e (x.retained v) (x.retained u)
-      ((x.inheritedRegistryEquiv hg u v) a).1).1 =
-        WeakSource.inherited [] g a.2.1 a.1.1 := by
+      ((x.inheritedRegistryEquiv hg u v) a).val).val =
+        WeakSource.inherited [] g a.2.val a.1.val := by
   change ((x.witness.e (x.retained v) (x.retained u))
-    ((x.witness.e (x.retained v) (x.retained u)).symm (x.inheritedSource hg u v a))).1 = _
+    ((x.witness.e (x.retained v) (x.retained u)).symm (x.inheritedSource hg u v a))).val = _
   rw [Equiv.apply_symm_apply]
   rfl
 
@@ -249,18 +250,18 @@ theorem Case.inheritedRegistrySum (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
     (u v : CompIn (x.c.stage x.i).comps) {E : Type*} [AddCommMonoid E]
     (F : WeakSource (x.c.stage x.i) → E) :
     (∑ γ : (x.c.stage (x.i - 1)).fam.Γ (x.retained v) (x.retained u),
-      if cdIsGrade g (x.witness.e (x.retained v) (x.retained u) γ).1 then
-        F (x.witness.e (x.retained v) (x.retained u) γ).1 else 0) =
-      ∑ᶠ a : x.inheritedIndex g u v, F (.inherited [] g a.2.1 a.1.1) := by
+      if cdIsGrade g (x.witness.e (x.retained v) (x.retained u) γ).val then
+        F (x.witness.e (x.retained v) (x.retained u) γ).val else 0) =
+      ∑ᶠ a : x.inheritedIndex g u v, F (.inherited [] g a.2.val a.1.val) := by
   classical
   let : Fintype (x.inheritedIndex g u v) := Fintype.ofFinite _
   let e := x.witness.e (x.retained v) (x.retained u)
   let p := fun γ : (x.c.stage (x.i - 1)).fam.Γ (x.retained v) (x.retained u) =>
-    cdIsGrade g (e γ).1
+    cdIsGrade g (e γ).val
   rw [finsum_eq_sum_of_fintype, ← Finset.sum_filter]
   rw [Finset.sum_subtype (p := p) (Finset.univ.filter p) (fun γ => by simp only [Finset.mem_filter,
-      Finset.mem_univ, true_and]) (fun γ => F (e γ).1)]
-  rw [← (x.inheritedRegistryEquiv hg u v).sum_comp (fun γ => F (e γ.1).1)]
+      Finset.mem_univ, true_and]) (fun γ => F (e γ).val)]
+  rw [← (x.inheritedRegistryEquiv hg u v).sum_comp (fun γ => F (e γ.val).val)]
   exact Finset.sum_congr rfl fun a _ => congrArg F (x.inheritedRegistryEquiv_source hg u v a)
 
 /-- The outgoing weak edge maps also have the original scalar identity. -/
@@ -279,13 +280,13 @@ theorem Case.edgePhysicalAction (hcommon : WeakPassageCommonOK plan) (x : Case p
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (v u : CompIn (x.c.stage (x.i - 1)).comps)
     (γ : (x.c.stage (x.i - 1)).fam.Γ v u) (t : ℝ) (Dc : ℕ)
-    (hDc : (x.witness.e v u γ).1.degree ≤ Dc)
+    (hDc : (x.witness.e v u γ).val.degree ≤ Dc)
     (f : Vec 2 → ℝ) (hf : ContDiff ℝ (⊤ : ℕ∞) f) (y : Vec 2) (j : Fin 2) :
     (∑ d ∈ Finset.Icc 2 Dc, (x.c.stage (x.i - 1)).physCoeff v u γ d t y
       (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j) =
-      (x.witness.e v u γ).1.lam (x.c.stage x.i).level A.η₀ * x.sourceEuler γ t f y j := by
+      (x.witness.e v u γ).val.lam (x.c.stage x.i).level A.η₀ * x.sourceEuler γ t f y j := by
   rw [x.edgePhysicalFlux hcommon hX hZ v u γ t Dc f hf y j, x.outgoingEdgeMap v u γ]
-  change (x.witness.e v u γ).1.lam (x.c.stage x.i).level A.η₀ *
+  change (x.witness.e v u γ).val.lam (x.c.stage x.i).level A.η₀ *
       (∑ d ∈ Finset.Icc 2 Dc, ∑ I : DerivativeWord2 (d - 1),
         fluxCoeff (x.sourceEuler γ t) d I y j * orderedDerivative I f y) = _
   rw [← x.sourceEulerExpansion hcommon hX hZ γ t Dc hDc f hf y j]
@@ -305,30 +306,30 @@ theorem Case.cePhysicalAction (hcommon : WeakPassageCommonOK plan) (x : Case pla
     (∑ d : Finset.Icc 2 Dc, cdCE x.c Dc x.i x.lower x.upper g v u d t y
       (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j) =
       ∑ᶠ a : x.inheritedIndex g u v,
-        x.sourceEulerOf (.inherited [] g a.2.1 a.1.1) t f y j := by
+        x.sourceEulerOf (.inherited [] g a.2.val a.1.val) t f y j := by
   classical
   let e := x.witness.e (x.retained v) (x.retained u)
   let F := fun s : WeakSource (x.c.stage x.i) =>
     s.lam (x.c.stage x.i).level A.η₀ * x.sourceEulerOf s t f y j
-  have hmem : v.1 ∈ (x.c.stage (x.i - 1)).comps ∧ u.1 ∈ (x.c.stage (x.i - 1)).comps :=
-    ⟨(x.retained v).2, (x.retained u).2⟩
+  have hmem : v.val ∈ (x.c.stage (x.i - 1)).comps ∧ u.val ∈ (x.c.stage (x.i - 1)).comps :=
+    ⟨(x.retained v).property, (x.retained u).property⟩
   have heq (d : Finset.Icc 2 Dc) :
       cdCE x.c Dc x.i x.lower x.upper g v u d t y
         (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j =
       ∑ γ : (x.c.stage (x.i - 1)).fam.Γ (x.retained v) (x.retained u),
-        if cdIsGrade g (e γ).1 then
-          (x.c.stage (x.i - 1)).physCoeff (x.retained v) (x.retained u) γ d.1 t y
+        if cdIsGrade g (e γ).val then
+          (x.c.stage (x.i - 1)).physCoeff (x.retained v) (x.retained u) γ d.val t y
             (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j else 0 := by
     have hcoef : cdCE x.c Dc x.i x.lower x.upper g v u d t y =
         ∑ γ : (x.c.stage (x.i - 1)).fam.Γ (x.retained v) (x.retained u),
-          if cdIsGrade g (e γ).1 then
-            (x.c.stage (x.i - 1)).physCoeff (x.retained v) (x.retained u) γ d.1 t y else 0 := by
+          if cdIsGrade g (e γ).val then
+            (x.c.stage (x.i - 1)).physCoeff (x.retained v) (x.retained u) γ d.val t y else 0 := by
       unfold cdCE
       rw [dite_eq_left hmem]
       change (∑ γ : (x.c.stage (x.i - 1)).fam.Γ (x.retained v) (x.retained u),
         if cdIsGrade g (cdEdgeSource x.c x.i x.lower x.upper
-          (x.retained v) (x.retained u) γ).1 then
-          (x.c.stage (x.i - 1)).physCoeff (x.retained v) (x.retained u) γ d.1 t y else 0) = _
+          (x.retained v) (x.retained u) γ).val then
+          (x.c.stage (x.i - 1)).physCoeff (x.retained v) (x.retained u) γ d.val t y else 0) = _
       rw [← x.witness_edge (x.retained v) (x.retained u)]
     rw [hcoef]
     simp only [_root_.sum_apply, WithLp.ofLp_sum, Finset.sum_apply]
@@ -336,17 +337,17 @@ theorem Case.cePhysicalAction (hcommon : WeakPassageCommonOK plan) (x : Case pla
   simp_rw [heq]
   rw [Finset.sum_comm]
   have hterm (γ : (x.c.stage (x.i - 1)).fam.Γ (x.retained v) (x.retained u)) :
-      (∑ d : Finset.Icc 2 Dc, if cdIsGrade g (e γ).1 then
-        (x.c.stage (x.i - 1)).physCoeff (x.retained v) (x.retained u) γ d.1 t y
+      (∑ d : Finset.Icc 2 Dc, if cdIsGrade g (e γ).val then
+        (x.c.stage (x.i - 1)).physCoeff (x.retained v) (x.retained u) γ d.val t y
           (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j else 0) =
-        if cdIsGrade g (e γ).1 then F (e γ).1 else 0 := by
-    by_cases hγ : cdIsGrade g (e γ).1
+        if cdIsGrade g (e γ).val then F (e γ).val else 0 := by
+    by_cases hγ : cdIsGrade g (e γ).val
     · simp only [hγ, ite_true]
       rw [Finset.sum_coe_sort (Finset.Icc 2 Dc) (fun d : ℕ =>
         (x.c.stage (x.i - 1)).physCoeff (x.retained v) (x.retained u) γ d t y
           (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j)]
       exact x.edgePhysicalAction hcommon hX hZ (x.retained v) (x.retained u) γ t Dc
-        ((x.validDegree (e γ).1 (e γ).2.1).2.trans hDc) f hf y j
+        ((x.validDegree (e γ).val (e γ).property.1).2.trans hDc) f hf y j
     · simp only [hγ, ite_false, Finset.sum_const_zero]
   rw [Finset.sum_congr rfl fun γ _ => hterm γ, x.inheritedRegistrySum hg u v F]
   exact finsum_congr fun a => by simp only [F, WeakSource.lam, one_mul]
@@ -364,9 +365,9 @@ theorem Case.adPhysicalAction (hcommon : WeakPassageCommonOK plan) (x : Case pla
   have hRw : 0 < A.Rw := x.response
   have hlevel := (cd_stage_inv x.c x.i x.lower x.upper).1
   have hmem (n : ℕ) (hn : n ∈ Finset.Icc 2 (A.Nw + 1)) :
-      x.v₀.1 ∈ (x.c.stage (x.i - 1)).comps ∧
-        succComp x.i x.v₀.1 [WordLetter.eddy n] ∈ (x.c.stage (x.i - 1)).comps := by
-    refine ⟨(x.retained x.v₀).2, ?_⟩
+      x.v₀.val ∈ (x.c.stage (x.i - 1)).comps ∧
+        succComp x.i x.v₀.val [WordLetter.eddy n] ∈ (x.c.stage (x.i - 1)).comps := by
+    refine ⟨(x.retained x.v₀).property, ?_⟩
     exact cd_succComp_mem x.c x.i x.lower x.upper x.v₀ [WordLetter.eddy n]
       (Or.inr (cd_append_mem A.Nw A.Rw [] n (Or.inl rfl) hRw
         (Finset.mem_Icc.mp hn).1 (Finset.mem_Icc.mp hn).2))
@@ -377,48 +378,48 @@ theorem Case.adPhysicalAction (hcommon : WeakPassageCommonOK plan) (x : Case pla
   have hmn := hmem n hn
   simp only [dite_eq_left hmn]
   let v' : CompIn (x.c.stage (x.i - 1)).comps :=
-    ⟨succComp x.i x.v₀.1 [WordLetter.eddy n], hmn.2⟩
-  let u' : CompIn (x.c.stage (x.i - 1)).comps := ⟨x.v₀.1, hmn.1⟩
+    ⟨succComp x.i x.v₀.val [WordLetter.eddy n], hmn.2⟩
+  let u' : CompIn (x.c.stage (x.i - 1)).comps := ⟨x.v₀.val, hmn.1⟩
   obtain ⟨γ, hγ⟩ := cd_eddy_edge_exists x.c x.i x.lower x.upper v' u' x.v₀ [] n
     (Or.inl rfl) hRw (Finset.mem_Icc.mp hn).1 (Finset.mem_Icc.mp hn).2
     (by simp only [succComp, dite_true, u']) rfl
-  have hsource : (x.witness.e v' u' γ).1 = .eddy x.v₀ [] n := by
+  have hsource : (x.witness.e v' u' γ).val = .eddy x.v₀ [] n := by
     rw [x.witness_edge v' u']; exact hγ
   have hb := (cd_stage_inv x.c x.i x.lower x.upper).2
   have hword := Construction.Preservation.FullLift.parent_word_succComp
-    (m := x.i) (by have := x.lower; omega) x.v₀.1 (hb _ x.v₀.2) [WordLetter.eddy n]
+    (m := x.i) (by have := x.lower; omega) x.v₀.val (hb _ x.v₀.property) [WordLetter.eddy n]
   have hroot := InitialValue.compParent_eq_self (m := x.i)
-    (by have := x.lower; omega) (hb _ x.v₀.2)
-  have hne : compWord x.i v'.1 ≠ compWord x.i u'.1 := by
-    rw [show v'.1 = succComp x.i x.v₀.1 [WordLetter.eddy n] from rfl, hword.2,
-      show u'.1 = x.v₀.1 from rfl, hroot.2]
+    (by have := x.lower; omega) (hb _ x.v₀.property)
+  have hne : compWord x.i v'.val ≠ compWord x.i u'.val := by
+    rw [show v'.val = succComp x.i x.v₀.val [WordLetter.eddy n] from rfl, hword.2,
+      show u'.val = x.v₀.val from rfl, hroot.2]
     intro he
     have hl := congrArg List.length he
     norm_num at hl
   have hsum (d : Finset.Icc 2 Dc) :
       (∑ γ' : (x.c.stage (x.i - 1)).fam.Γ v' u',
         ((x.c.D.eps (x.i - 1) ^ A.η₀) •
-          (x.c.stage (x.i - 1)).physCoeff v' u' γ' d.1 t y)
+          (x.c.stage (x.i - 1)).physCoeff v' u' γ' d.val t y)
             (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j) =
       x.c.D.eps (x.i - 1) ^ A.η₀ *
-        (x.c.stage (x.i - 1)).physCoeff v' u' γ d.1 t y
+        (x.c.stage (x.i - 1)).physCoeff v' u' γ d.val t y
           (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j := by
     rw [cd_eddy_sum_all x.c x.i x.lower x.upper hne γ hγ]
     rfl
   simp only [_root_.sum_apply, WithLp.ofLp_sum, Finset.sum_apply]
   change (∑ d : Finset.Icc 2 Dc, ∑ γ' : (x.c.stage (x.i - 1)).fam.Γ v' u',
     ((x.c.D.eps (x.i - 1) ^ A.η₀) •
-      (x.c.stage (x.i - 1)).physCoeff v' u' γ' d.1 t y)
+      (x.c.stage (x.i - 1)).physCoeff v' u' γ' d.val t y)
         (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j) = _
   rw [Finset.sum_congr rfl fun d _ => hsum d, ← Finset.mul_sum]
   rw [Finset.sum_coe_sort (Finset.Icc 2 Dc) (fun d : ℕ =>
     (x.c.stage (x.i - 1)).physCoeff v' u' γ d t y
       (WithLp.toLp 2 (fun I => orderedDerivative I f y)) j)]
   rw [x.edgePhysicalAction hcommon hX hZ v' u' γ t Dc
-    ((x.validDegree _ (x.witness.e v' u' γ).2.1).2.trans hDc) f hf y j]
+    ((x.validDegree _ (x.witness.e v' u' γ).property.1).2.trans hDc) f hf y j]
   change x.c.D.eps (x.i - 1) ^ A.η₀ *
-    ((x.witness.e v' u' γ).1.lam (x.c.stage x.i).level A.η₀ *
-      x.sourceEulerOf (x.witness.e v' u' γ).1 t f y j) = _
+    ((x.witness.e v' u' γ).val.lam (x.c.stage x.i).level A.η₀ *
+      x.sourceEulerOf (x.witness.e v' u' γ).val t f y j) = _
   rw [hsource, WeakSource.lam, hlevel, Real.rpow_neg (x.scales hcommon).2.le,
     ← mul_assoc, mul_inv_cancel₀ (Real.rpow_pos_of_pos (x.scales hcommon).2 A.η₀).ne', one_mul]
 
@@ -427,25 +428,25 @@ theorem Case.inheritedComponentsSum (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
     (v : CompIn (x.c.stage x.i).comps) {E : Type*} [AddCommMonoid E]
     (F : StagePath (x.c.stage x.i) g → ℕ → E) :
     (∑ u : CompIn (x.c.stage x.i).comps,
-      ∑ᶠ a : x.inheritedIndex g u v, F a.2.1 a.1.1) =
+      ∑ᶠ a : x.inheritedIndex g u v, F a.2.val a.1.val) =
       ∑ n ∈ Finset.Icc 2 (A.Nw + x.incomingOrder),
-        ∑ᶠ π : StagePath (x.c.stage x.i) g, if π.tgt = v.1 then F π n else 0 := by
+        ∑ᶠ π : StagePath (x.c.stage x.i) g, if π.tgt = v.val then F π n else 0 := by
   classical
   let : Fintype (StagePath (x.c.stage x.i) g) := Fintype.ofFinite _
   simp only [finsum_eq_sum_of_fintype, Fintype.sum_prod_type]
   rw [Finset.sum_comm]
   rw [Finset.sum_coe_sort (Finset.Icc 2 (A.Nw + x.incomingOrder))
     (fun n : ℕ => ∑ u : CompIn (x.c.stage x.i).comps,
-      ∑ π : {π : StagePath (x.c.stage x.i) g // π.src = u.1 ∧ π.tgt = v.1}, F π.1 n)]
+      ∑ π : {π : StagePath (x.c.stage x.i) g // π.src = u.val ∧ π.tgt = v.val}, F π.val n)]
   refine Finset.sum_congr rfl fun n _ => ?_
   have hterm (u : CompIn (x.c.stage x.i).comps) :
-      (∑ π : {π : StagePath (x.c.stage x.i) g // π.src = u.1 ∧ π.tgt = v.1}, F π.1 n) =
+      (∑ π : {π : StagePath (x.c.stage x.i) g // π.src = u.val ∧ π.tgt = v.val}, F π.val n) =
         ∑ π : StagePath (x.c.stage x.i) g,
-          if π.src = u.1 ∧ π.tgt = v.1 then F π n else 0 := by
+          if π.src = u.val ∧ π.tgt = v.val then F π n else 0 := by
     rw [← Finset.sum_filter]
     exact (Finset.sum_subtype (p := fun π : StagePath (x.c.stage x.i) g =>
-      π.src = u.1 ∧ π.tgt = v.1)
-      (Finset.univ.filter (fun π => π.src = u.1 ∧ π.tgt = v.1))
+      π.src = u.val ∧ π.tgt = v.val)
+      (Finset.univ.filter (fun π => π.src = u.val ∧ π.tgt = v.val))
       (fun _ => by simp only [Finset.mem_filter, Finset.mem_univ, true_and])
       (fun π => F π n)).symm
   simp_rw [hterm]
@@ -455,7 +456,7 @@ theorem Case.inheritedComponentsSum (x : Case plan R) {g : ℕ} (hg : 1 ≤ g)
   rw [Finset.sum_eq_single u₀]
   · simp only [u₀, eq_self, true_and]
   · intro u _ hne
-    have hsrc : π.src ≠ u.1 := fun he => hne (Subtype.ext he.symm)
+    have hsrc : π.src ≠ u.val := fun he => hne (Subtype.ext he.symm)
     simp only [hsrc, false_and, ite_false]
   · exact fun h => (h (Finset.mem_univ _)).elim
 
@@ -467,7 +468,7 @@ theorem Case.pulseWeight (x : Case plan R) (k : ℤ) (hk : Odd k) (t : ℝ) :
 
 /-- The native weights on the fixed observation window sum to one at every window time. -/
 theorem Case.pulseWeights (x : Case plan R) (t : ℝ) (ht : t ∈ x.interval) :
-    (∑ k : x.pulses, x.weight k.1 t) = 1 := by
+    (∑ k : x.pulses, x.weight k.val t) = 1 := by
   classical
   have hΛ : 1 ≤ x.c.D.Λ := by
     have := (Comparison.weakPassageInstance_base x.c).1; omega
@@ -551,13 +552,13 @@ theorem Case.cePathAction (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     {g : ℕ} (hg : 1 ≤ g) (v : CompIn (x.c.stage x.i).comps)
     (Dc : ℕ) (hDc : x.cap ≤ Dc)
-    (a : Vec 2 → ∀ u : CompIn (x.c.stage x.i).comps, ScalarH u.1.root)
+    (a : Vec 2 → ∀ u : CompIn (x.c.stage x.i).comps, ScalarH u.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) a) (t : ℝ) (y : Vec 2) (j : Fin 2) :
     (∑ u : CompIn (x.c.stage x.i).comps, ∑ d : Finset.Icc 2 Dc,
       cdCE x.c Dc x.i x.lower x.upper g v u d t y
         (WithLp.toLp 2 (fun I => orderedDerivative I (fun z => a z u) y)) j) =
       ∑ n ∈ Finset.Icc 2 (A.Nw + x.incomingOrder),
-        ∑ᶠ π : StagePath (x.c.stage x.i) g, if π.tgt = v.1 then
+        ∑ᶠ π : StagePath (x.c.stage x.i) g, if π.tgt = v.val then
           x.sourceEulerOf (.inherited [] g π n) t
             (fun z => a z ⟨π.src, (cd_stagePath_mem x.c x.i π hg).1⟩) y j else 0 := by
   classical
@@ -569,11 +570,11 @@ theorem Case.cePathAction (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
       (contDiff_pi.mp ha u) t y j]
   have hterm (u : CompIn (x.c.stage x.i).comps) :
       (∑ᶠ b : x.inheritedIndex g u v,
-        x.sourceEulerOf (.inherited [] g b.2.1 b.1.1) t (fun z => a z u) y j) =
-      ∑ᶠ b : x.inheritedIndex g u v, F b.2.1 b.1.1 := by
+        x.sourceEulerOf (.inherited [] g b.2.val b.1.val) t (fun z => a z u) y j) =
+      ∑ᶠ b : x.inheritedIndex g u v, F b.2.val b.1.val := by
     refine finsum_congr fun b => ?_
-    have he : (⟨b.2.1.src, (cd_stagePath_mem x.c x.i b.2.1 hg).1⟩ :
-        CompIn (x.c.stage x.i).comps) = u := Subtype.ext b.2.2.1
+    have he : (⟨b.2.val.src, (cd_stagePath_mem x.c x.i b.2.val hg).1⟩ :
+        CompIn (x.c.stage x.i).comps) = u := Subtype.ext b.2.property.1
     dsimp only [F]
     rw [he]
   rw [Finset.sum_congr rfl fun u _ => hterm u, x.inheritedComponentsSum hg v F]

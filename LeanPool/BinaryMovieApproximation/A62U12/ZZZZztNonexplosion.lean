@@ -22,7 +22,7 @@ theorem short_half : expLaw (Iio (1/2:ℝ≥0)) ≤ (2:ℝ≥0∞)⁻¹ := by
   calc
     _ ≤ ∫⁻ _ in Iio (1/2:ℝ≥0),(1:ℝ≥0∞) ∂clockVol := by
       apply lintegral_mono;intro t;unfold lift age
-      exact ENNReal.ofReal_le_one.mpr (Real.exp_le_one_iff.mpr (neg_nonpos.mpr t.2))
+      exact ENNReal.ofReal_le_one.mpr (Real.exp_le_one_iff.mpr (neg_nonpos.mpr t.val_nonneg))
     _ = _ := by
       simp only [lintegral_const,Measure.restrict_apply_univ,one_mul]
       have h := time_interval (1/2) (by norm_num)
@@ -67,7 +67,7 @@ theorem cofinal_of_long (b : Bool) (v : Holds)
     ∀ B : ℝ,∃ n : ℕ,B<edge (center b v) n := by
   intro B;by_contra! bounded
   have summ := summable_of_sum_range_le (f:=fun n : ℕ => (center b v n:ℝ))
-    (fun n => (center b v n).2) (fun n => (bounded n : edge (center b v) n≤B))
+    (fun n => (center b v n).val_nonneg) (fun n => (bounded n : edge (center b v) n≤B))
   obtain ⟨N,hN⟩ := eventually_atTop.mp (summ.tendsto_atTop_zero.eventually_lt_const
     (by norm_num : (0:ℝ)<1/2))
   obtain ⟨n,hn,big⟩ := long (N+1)

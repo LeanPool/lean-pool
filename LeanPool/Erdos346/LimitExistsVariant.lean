@@ -5900,7 +5900,7 @@ lemma propagatedGap_invariants {a : ℕ → ℕ} {N : ℕ}
         by_cases hF : F = ∅
         · simp [hF] at hsum
           omega
-        · obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hF
+        · obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mpr hF
           have hNi : N ≤ i := hFI hi
           have hAi : a N ≤ a i := hmono.monotone hNi
           have hai_sum : a i ≤ ∑ j ∈ F, a j :=

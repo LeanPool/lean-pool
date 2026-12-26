@@ -127,7 +127,7 @@ lemma accurate_power (hn : 0 < (n : ℝ)) (hL : 1 ≤ log n) (hk : 1 ≤ k) :
       (add_one_le_exp k)) (exp_pos _).le
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) he _)
     (by positivity : 0 ≤ (n : ℝ) ^ k)).trans ?_
-  rw [← exp_nat_mul, ← Real.rpow_natCast, rpow_def_of_pos hn, rpow_def_of_pos hn,
+  rw [← exp_natCast_mul, ← Real.rpow_natCast, rpow_def_of_pos hn, rpow_def_of_pos hn,
     ← exp_add, exp_le_exp]
   have hc := mul_le_mul_of_nonneg_right (Nat.le_ceil (20 * log n)) (Nat.cast_nonneg (α:=ℝ) k)
   linarith only [hc, mul_nonneg (show 0 ≤ log n by linarith only [hL]) (Nat.cast_nonneg (α:=ℝ) k)]
@@ -444,7 +444,7 @@ theorem rad_small (h : Frame S) (hw : 1 ≤ W) (hs : Small S W) :
   apply Covers.mono (proposition_three h.symm h.nine h.degree W hw g hg he hf)
   apply Nat.le_floor
   rw [Nat.cast_mul, Nat.cast_pow]
-  have heq := Real.exp_nat_mul (log (Fintype.card V)) 400
+  have heq := Real.exp_natCast_mul 400 (log (Fintype.card V))
   rw [exp_log hp] at heq
   norm_num at heq
   rw [heq]

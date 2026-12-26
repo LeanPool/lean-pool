@@ -67,14 +67,14 @@ theorem leadingMatrix_eq_finset (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m
     (x : Vec 2) :
     leadingMatrix I hΦ m κm t x =
       1 + ∑ k ∈ (xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m k.1 t •
-          gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) := by
+        I.xiMK m k.val t •
+          gradMatrix (I.chiMK κm m k.val t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) := by
   classical
   set S := (xiMK_odd_support_finite I hm t).toFinset with hS
-  have hzero : ∀ k ∉ S, I.xiMK m k.1 t •
-      (1 + gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)) = 0 := by
+  have hzero : ∀ k ∉ S, I.xiMK m k.val t •
+      (1 + gradMatrix (I.chiMK κm m k.val t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)) = 0 := by
     intro k hk
-    have : I.xiMK m k.1 t = 0 := by
+    have : I.xiMK m k.val t = 0 := by
       by_contra hne
       exact hk (by simpa [hS] using hne)
     simp [this]
@@ -89,21 +89,21 @@ theorem leadingMatrix_transpose_mul (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 �
     (x : Vec 2) :
     (leadingMatrix I hΦ m κm t x).transpose * leadingMatrix I hΦ m κm t x =
       1 + ∑ k ∈ (xiMK_odd_support_finite I hm t).toFinset,
-        (I.xiMK m k.1 t •
-            ((gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)).transpose +
-              gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)) +
-          I.xiMK m k.1 t ^ 2 •
-            ((gradMatrix (I.chiMK κm m k.1 t)
-                (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)).transpose *
-              gradMatrix (I.chiMK κm m k.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x))) := by
+        (I.xiMK m k.val t •
+            ((gradMatrix (I.chiMK κm m ↑k t) (I.xFlowInv hΦ m (lIdx β I.Λ m ↑k) t x)).transpose +
+              gradMatrix (I.chiMK κm m k.val t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)) +
+          I.xiMK m k.val t ^ 2 •
+            ((gradMatrix (I.chiMK κm m k.val t)
+                (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)).transpose *
+              gradMatrix (I.chiMK κm m k.val t) (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x))) := by
   classical
   rw [leadingMatrix_eq_finset I hΦ hm κm t x]
   apply gram_expansion_of_cross_eq_zero
   intro k hk l hl hkl
-  have hne : k.1 ≠ l.1 := fun h => hkl (Subtype.ext h)
-  have hk' : I.xiMK m k.1 t ≠ 0 := by simpa using hk
-  have hl' : I.xiMK m l.1 t ≠ 0 := by simpa using hl
-  exact chiMK_grad_cross_eq_zero_of_odd_overlap I κm k.2 l.2 hne t hk' hl' _ _
+  have hne : k.val ≠ l.val := fun h => hkl (Subtype.ext h)
+  have hk' : I.xiMK m k.val t ≠ 0 := by simpa using hk
+  have hl' : I.xiMK m l.val t ≠ 0 := by simpa using hl
+  exact chiMK_grad_cross_eq_zero_of_odd_overlap I κm k.property l.property hne t hk' hl' _ _
 
 theorem vecNormSq_mulVec (A : Matrix (Fin 2) (Fin 2) ℝ) (v : Vec 2) :
     vecNormSq (A.mulVec v) = vecDot v ((A.transpose * A).mulVec v) := by

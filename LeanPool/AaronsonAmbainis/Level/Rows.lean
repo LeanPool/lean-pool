@@ -64,7 +64,7 @@ theorem isRow_levRow {f : Cube ι → ℝ} {a : Cube ι → ι → ℝ} (ha : �
     · exact div_nonneg (ha x j) (abs_nonneg _)
   · by_cases hx : f x = t
     · have hne : S.Nonempty := by
-        rw [Finset.nonempty_iff_ne_empty]
+        rw [← Finset.ne_empty_iff_nonempty]
         rintro rfl
         rw [flipSet_empty] at hS
         exact hS rfl

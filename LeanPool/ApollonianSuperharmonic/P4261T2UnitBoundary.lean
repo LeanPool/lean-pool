@@ -539,9 +539,9 @@ private theorem hzz :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.1.1 = ((1 : ℤ), (1 : GaussianInt) + (2 :
+        ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.val.val = ((1 : ℤ), (1 : GaussianInt) + (2 :
             GaussianInt) * z)) → (∀ (z' :
-            GaussianInt), (C.1.1 = ((1 : ℤ), (1 :
+            GaussianInt), (C.val.val = ((1 : ℤ), (1 :
             GaussianInt) + (2 : GaussianInt) * z')) → (z = z')) ) := by
   classical
   intro C z hCz z' hCz'
@@ -587,11 +587,11 @@ private theorem hmatrix :
     (by
       classical
       exact
-        ∀ (C : BandCircle), (C.1.1.1 = (1 : ℤ)) →
+        ∀ (C : BandCircle), (C.val.val.1 = (1 : ℤ)) →
             (CircleMatrix C =
-          let c : ℝ := C.1.1.1
-          let x : ℝ := C.1.1.2.re
-          let y : ℝ := C.1.1.2.im
+          let c : ℝ := C.val.val.1
+          let x : ℝ := C.val.val.2.re
+          let y : ℝ := C.val.val.2.im
           (2 * c)⁻¹ • ![![1 + x, y], ![y, 1 - x]]) ) := by
   classical
   intro C hc
@@ -604,9 +604,9 @@ private theorem hRe :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.1.1 = ((1 : ℤ), (1 : GaussianInt) + (2 :
+        ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.val.val = ((1 : ℤ), (1 : GaussianInt) + (2 :
             GaussianInt) * z)) →
-            ((C.1.1.2.re : ℝ) = 1 + 2 * (z.re : ℝ)) ) := by
+            ((C.val.val.2.re : ℝ) = 1 + 2 * (z.re : ℝ)) ) := by
   classical
   intro C z hCz
   have he := congrArg (fun q : CircleCoordinates => q.2.re) hCz
@@ -618,9 +618,9 @@ private theorem hIm :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.1.1 = ((1 : ℤ), (1 : GaussianInt) + (2 :
+        ∀ (C : BandCircle), ∀ (z : GaussianInt), (C.val.val = ((1 : ℤ), (1 : GaussianInt) + (2 :
             GaussianInt) * z)) →
-            ((C.1.1.2.im : ℝ) = 2 * (z.im : ℝ)) ) := by
+            ((C.val.val.2.im : ℝ) = 2 * (z.im : ℝ)) ) := by
   classical
   intro C z hCz
   have he := congrArg (fun q : CircleCoordinates => q.2.im) hCz
@@ -632,13 +632,13 @@ private theorem hmatrixUnit :
     (by
       classical
       exact
-        ∀ (C : BandCircle), (C.1.1.1 = (1 : ℤ)) → (∀
+        ∀ (C : BandCircle), (C.val.val.1 = (1 : ℤ)) → (∀
             (z : GaussianInt), (CircleMatrix C =
-          let c : ℝ := C.1.1.1
-          let x : ℝ := C.1.1.2.re
-          let y : ℝ := C.1.1.2.im
-          (2 * c)⁻¹ • ![![1 + x, y], ![y, 1 - x]]) → (((C.1.1.2.re : ℝ) = 1 + 2 * (z.re : ℝ)) →
-              (((C.1.1.2.im : ℝ) = 2 * (z.im : ℝ)) → (CircleMatrix C = ![![1 + (z.re : ℝ), (z.im
+          let c : ℝ := C.val.val.1
+          let x : ℝ := C.val.val.2.re
+          let y : ℝ := C.val.val.2.im
+          (2 * c)⁻¹ • ![![1 + x, y], ![y, 1 - x]]) → (((C.val.val.2.re : ℝ) = 1 + 2 * (z.re : ℝ)) →
+              (((C.val.val.2.im : ℝ) = 2 * (z.im : ℝ)) → (CircleMatrix C = ![![1 + (z.re : ℝ), (z.im
               : ℝ)], ![(z.im : ℝ), -(z.re : ℝ)]])))) ) := by
   classical
   intro C hc z hmatrix hRe hIm
@@ -830,9 +830,9 @@ private theorem hcoefAt842 :
 end UnitBoundaryDetails
 
 theorem P4261T2UnitBoundary
-    (C : BandCircle) (hc : C.1.1.1 = 1)
+    (C : BandCircle) (hc : C.val.val.1 = 1)
     (T U : ProtoTile) (h k : PartialOdometer)
-    (hh : TileOdometer C.1.1 T h) (hk : TileOdometer C.1.1 U k)
+    (hh : TileOdometer C.val.val T h) (hk : TileOdometer C.val.val U k)
     (p r : Real × Real)
     (hp : PartialOdometerSlope h = some p) (hr : PartialOdometerSlope k = some r)
     (h0 : r.1 - p.1 = CircleMatrix C 0 0 * ((TileCentroid U).1 - (TileCentroid T).1) +
@@ -842,15 +842,11 @@ theorem P4261T2UnitBoundary
     OdometerCompatibility h k := by
 -- BODY
   classical
-  have unitForm : ∀ (c : CircleCoordinates) (hc : c.1 = 1)
-      (T : ProtoTile) (h : PartialOdometer), TileOdometer c T h →
-      ∃ z x, c = (1, 1 + 2 * z) ∧ T.cells = {x} ∧
-        (h.domain : Set GaussianInt) = FootprintVertices T ∧
-        OdometerTranslation h (CurvatureOneOdometer z) := UnitBoundaryProof.unitForm
+  have unitForm := UnitBoundaryProof.unitForm
   obtain ⟨z, u, hCz, hTu, hdu, hth⟩ :=
-    unitForm C.1.1 hc T h hh
+    unitForm C.val.val hc T h hh
   obtain ⟨z', v, hCz', hUv, hdu', hku⟩ :=
-    unitForm C.1.1 hc U k hk
+    unitForm C.val.val hc U k hk
   have hzz : z = z' := UnitBoundaryDetails.hzz C z hCz z' hCz'
   subst z'
   obtain ⟨⟨a, b, hheq⟩, ⟨a', b', hkeq⟩⟩ :
@@ -859,71 +855,39 @@ theorem P4261T2UnitBoundary
       (∃ a : GaussianInt, ∃ b : ℤ,
         k = PartialOdometerAffineTranslate (CurvatureOneOdometer z) v a b) := by
     -- The translation is anchored by the least vertex of the four-corner domain.
-    have unitData : ∀ (x : GaussianInt) (T : ProtoTile) (h : PartialOdometer),
-        T.cells = {x} → (h.domain : Set GaussianInt) = FootprintVertices T →
-        OdometerTranslation h (CurvatureOneOdometer z) →
-        ∃ a : GaussianInt, ∃ b : ℤ,
-          h = PartialOdometerAffineTranslate (CurvatureOneOdometer z) x a b :=
-              UnitBoundaryProof.unitData z
+    have unitData := UnitBoundaryProof.unitData z
     exact ⟨unitData u T h hTu hdu hth,
       unitData v U k hUv hdu' hku⟩
-  have canonicalSlope (w : GaussianInt) :
-      PartialOdometerSlope (CurvatureOneOdometer w) =
-        some (((w.im : ℝ) / 2), ((w.im : ℝ) / 2)) := UnitBoundaryDetails.canonicalSlope w
-  have hpform : PartialOdometerSlope h =
-      some ((z.im : ℝ) / 2 + a.re, (z.im : ℝ) / 2 + a.im) := UnitBoundaryDetails.hpform h z u a b
-          hheq canonicalSlope
-  have hrform : PartialOdometerSlope k =
-      some ((z.im : ℝ) / 2 + a'.re, (z.im : ℝ) / 2 + a'.im) := UnitBoundaryDetails.hrform k z v
-          a' b' hkeq canonicalSlope
+  have canonicalSlope := UnitBoundaryDetails.canonicalSlope
+  have hpform := UnitBoundaryDetails.hpform h z u a b hheq canonicalSlope
+  have hrform := UnitBoundaryDetails.hrform k z v a' b' hkeq canonicalSlope
   have hp' : p = ((z.im : ℝ) / 2 + a.re, (z.im : ℝ) / 2 + a.im) :=
     Option.some.inj (hp.symm.trans hpform)
   have hr' : r = ((z.im : ℝ) / 2 + a'.re, (z.im : ℝ) / 2 + a'.im) :=
     Option.some.inj (hr.symm.trans hrform)
   have hmatrix : CircleMatrix C =
-      let c : ℝ := C.1.1.1
-      let x : ℝ := C.1.1.2.re
-      let y : ℝ := C.1.1.2.im
+      let c : ℝ := C.val.val.1
+      let x : ℝ := C.val.val.2.re
+      let y : ℝ := C.val.val.2.im
       (2 * c)⁻¹ • ![![1 + x, y], ![y, 1 - x]] := UnitBoundaryDetails.hmatrix C hc
-  have hRe : (C.1.1.2.re : ℝ) = 1 + 2 * (z.re : ℝ) := UnitBoundaryDetails.hRe C z hCz
-  have hIm : (C.1.1.2.im : ℝ) = 2 * (z.im : ℝ) := UnitBoundaryDetails.hIm C z hCz
-  have hmatrixUnit : CircleMatrix C =
-      ![![1 + (z.re : ℝ), (z.im : ℝ)],
-        ![(z.im : ℝ), -(z.re : ℝ)]] := UnitBoundaryDetails.hmatrixUnit C hc z hmatrix hRe hIm
-  have hcent (x : GaussianInt) (V : ProtoTile) (hV : V.cells = {x}) :
-      TileCentroid V = (((x.re : ℝ) + 1 / 2), ((x.im : ℝ) + 1 / 2)) := UnitBoundaryDetails.hcent
-          x V hV
+  have hRe : (C.val.val.2.re : ℝ) = 1 + 2 * (z.re : ℝ) := UnitBoundaryDetails.hRe C z hCz
+  have hIm : (C.val.val.2.im : ℝ) = 2 * (z.im : ℝ) := UnitBoundaryDetails.hIm C z hCz
+  have hmatrixUnit := UnitBoundaryDetails.hmatrixUnit C hc z hmatrix hRe hIm
+  have hcent := UnitBoundaryDetails.hcent
   rw [hp', hr', hmatrixUnit,
     hcent u T hTu, hcent v U hUv] at h0 h1
-  have h0Real : (a'.re : ℝ) - a.re =
-      (1 + (z.re : ℝ)) * ((v.re : ℝ) - u.re) +
-        (z.im : ℝ) * ((v.im : ℝ) - u.im) := UnitBoundaryDetails.h0Real z u v a a' h0
-  have h1Real : (a'.im : ℝ) - a.im =
-      (z.im : ℝ) * ((v.re : ℝ) - u.re) -
-        (z.re : ℝ) * ((v.im : ℝ) - u.im) := UnitBoundaryDetails.h1Real z u v a a' h1
-  have h0Int : a'.re - a.re =
-      (1 + z.re) * (v.re - u.re) + z.im * (v.im - u.im) := UnitBoundaryDetails.h0Int z u v a a'
-          h0Real
-  have h1Int : a'.im - a.im =
-      z.im * (v.re - u.re) - z.re * (v.im - u.im) := UnitBoundaryDetails.h1Int z u v a a' h1Real
-  have hdomSq : (h.domain : Set GaussianInt) =
-      {u, u + 1, u + ⟨0, 1⟩, u + 1 + ⟨0, 1⟩} := UnitBoundaryDetails.hdomSq T h u hTu hdu
-  have kdomSq : (k.domain : Set GaussianInt) =
-      {v, v + 1, v + ⟨0, 1⟩, v + 1 + ⟨0, 1⟩} := UnitBoundaryDetails.kdomSq U k v hUv hdu'
-  have hval (y : GaussianInt) (hy : y ∈ h.domain) :
-      h.value y = (CurvatureOneOdometer z).value (y - u) +
-        a.re * y.re + a.im * y.im + b := UnitBoundaryDetails.hval h z u a b hheq y hy
-  have kval (y : GaussianInt) (hy : y ∈ k.domain) :
-      k.value y = (CurvatureOneOdometer z).value (y - v) +
-        a'.re * y.re + a'.im * y.im + b' := UnitBoundaryDetails.kval k z v a' b' hkeq y hy
-  have hReMem (y : GaussianInt) (hy : y ∈ h.domain) :
-      y.re = u.re ∨ y.re = u.re + 1 := UnitBoundaryProof.hReMem h u hdomSq y hy
-  have hImMem (y : GaussianInt) (hy : y ∈ h.domain) :
-      y.im = u.im ∨ y.im = u.im + 1 := UnitBoundaryProof.hImMem h u hdomSq y hy
-  have kReMem (y : GaussianInt) (hy : y ∈ k.domain) :
-      y.re = v.re ∨ y.re = v.re + 1 := UnitBoundaryProof.kReMem k v kdomSq y hy
-  have kImMem (y : GaussianInt) (hy : y ∈ k.domain) :
-      y.im = v.im ∨ y.im = v.im + 1 := UnitBoundaryProof.kImMem k v kdomSq y hy
+  have h0Real := UnitBoundaryDetails.h0Real z u v a a' h0
+  have h1Real := UnitBoundaryDetails.h1Real z u v a a' h1
+  have h0Int := UnitBoundaryDetails.h0Int z u v a a' h0Real
+  have h1Int := UnitBoundaryDetails.h1Int z u v a a' h1Real
+  have hdomSq := UnitBoundaryDetails.hdomSq T h u hTu hdu
+  have kdomSq := UnitBoundaryDetails.kdomSq U k v hUv hdu'
+  have hval := UnitBoundaryDetails.hval h z u a b hheq
+  have kval := UnitBoundaryDetails.kval k z v a' b' hkeq
+  have hReMem := UnitBoundaryProof.hReMem h u hdomSq
+  have hImMem := UnitBoundaryProof.hImMem h u hdomSq
+  have kReMem := UnitBoundaryProof.kReMem k v kdomSq
+  have kImMem := UnitBoundaryProof.kImMem k v kdomSq
   have overlapBounds (y : GaussianInt) (hy : y ∈ h.domain) (ky : y ∈ k.domain) :
       -1 ≤ v.re - u.re ∧ v.re - u.re ≤ 1 ∧
       -1 ≤ v.im - u.im ∧ v.im - u.im ≤ 1 := (show
@@ -935,45 +899,15 @@ theorem P4261T2UnitBoundary
           rcases hReMem y hy with h0 | h1 <;> rcases kReMem y ky with k0 | k1 <;>
             rcases hImMem y hy with hi0 | hi1 <;> rcases kImMem y ky with ki0 | ki1 <;>
             omega) y hy ky
-  have horizontalPositive (f g : PartialOdometer) (x y α β : GaussianInt)
-      (B D : ℤ)
-      (df : (f.domain : Set GaussianInt) =
-        {x, x + 1, x + ⟨0, 1⟩, x + 1 + ⟨0, 1⟩})
-      (dg : (g.domain : Set GaussianInt) =
-        {y, y + 1, y + ⟨0, 1⟩, y + 1 + ⟨0, 1⟩})
-      (vf : ∀ t, t ∈ f.domain → f.value t =
-        (CurvatureOneOdometer z).value (t - x) +
-          α.re * t.re + α.im * t.im + B)
-      (vg : ∀ t, t ∈ g.domain → g.value t =
-        (CurvatureOneOdometer z).value (t - y) +
-          β.re * t.re + β.im * t.im + D)
-      (hstep : y = x + 1) (hcoef : β.im - α.im = z.im) :
-      OdometerCompatibility f g := UnitBoundaryProof.horizontalPositive z f g x y α β
-          B D df dg vf vg hstep hcoef
-  have verticalPositive (f g : PartialOdometer) (x y α β : GaussianInt)
-      (B D : ℤ)
-      (df : (f.domain : Set GaussianInt) =
-        {x, x + 1, x + ⟨0, 1⟩, x + 1 + ⟨0, 1⟩})
-      (dg : (g.domain : Set GaussianInt) =
-        {y, y + 1, y + ⟨0, 1⟩, y + 1 + ⟨0, 1⟩})
-      (vf : ∀ t, t ∈ f.domain → f.value t =
-        (CurvatureOneOdometer z).value (t - x) +
-          α.re * t.re + α.im * t.im + B)
-      (vg : ∀ t, t ∈ g.domain → g.value t =
-        (CurvatureOneOdometer z).value (t - y) +
-          β.re * t.re + β.im * t.im + D)
-      (hstep : y = x + ⟨0, 1⟩) (hcoef : β.re - α.re = z.im) :
-      OdometerCompatibility f g := UnitBoundaryProof.verticalPositive z f g x y α β B
-          D df dg vf vg hstep hcoef
+  have horizontalPositive := UnitBoundaryProof.horizontalPositive z
+  have verticalPositive := UnitBoundaryProof.verticalPositive z
   have diagonalUnique
       (hx : v.re - u.re = -1 ∨ v.re - u.re = 1)
       (hy : v.im - u.im = -1 ∨ v.im - u.im = 1)
       (s t : GaussianInt) (hs : s ∈ h.domain) (ks : s ∈ k.domain)
       (ht : t ∈ h.domain) (kt : t ∈ k.domain) : s = t := UnitBoundaryProof.diagonalUnique h k
           u v hReMem hImMem kReMem kImMem hx hy s t hs ks ht kt
-  have compatibilitySymm (f g : PartialOdometer) :
-      OdometerCompatibility f g → OdometerCompatibility g f :=
-          UnitBoundaryProof.compatibilitySymm f g
+  have compatibilitySymm := UnitBoundaryProof.compatibilitySymm
   by_cases hoverlap : ∃ y, y ∈ h.domain ∧ y ∈ k.domain
   · obtain ⟨w, wh, wk⟩ := hoverlap
     have bounds := overlapBounds w wh wk

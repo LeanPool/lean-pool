@@ -131,7 +131,7 @@ theorem integral_apply_eq_of_finite_range (hM : Martingale M ℱ mu)
     obtain ⟨omega, rfl⟩ := hfin.mem_toFinset.mp hv
     exact hu omega
   rw [← setIntegral_condExp (ℱ.le v) (hMint u) (hmeas v)]
-  exact (setIntegral_congr_ae (hmeas' v) ((hM.2 v u hle).mono fun _ hx _ ↦ hx)).symm
+  exact (setIntegral_congr_ae (hmeas' v) ((hM.condExp_ae_eq v u hle).mono fun _ hx _ ↦ hx)).symm
 
 end FiniteRange
 
@@ -162,9 +162,9 @@ private theorem isStoppingTime_dyadicCeilingIndex {T : Omega → NNReal}
 /-- Sampling a supermartingale at dyadic grid points gives a discrete supermartingale. -/
 private theorem dyadicSample_supermartingale (hM : Supermartingale M ℱ mu) (n : ℕ) :
     Supermartingale (fun k ↦ M (dyadicGrid n k)) (dyadicFiltration n ℱ) mu := by
-  refine ⟨fun k ↦ hM.1 (dyadicGrid n k), ?_, fun k ↦ hM.2.2 (dyadicGrid n k)⟩
+  refine ⟨fun k ↦ hM.stronglyAdapted (dyadicGrid n k), ?_, fun k ↦ hM.condExp_ae_le.2 (dyadicGrid n k)⟩
   intro k l hkl
-  exact hM.2.1 _ _ (monotone_dyadicGrid n hkl)
+  exact hM.condExp_ae_le.1 _ _ (monotone_dyadicGrid n hkl)
 
 /-- One dyadic grid step is at most one. -/
 private theorem inv_two_pow_le_one (n : ℕ) : ((2 : NNReal) ^ n)⁻¹ ≤ 1 := by
@@ -255,7 +255,7 @@ theorem integral_stoppedValue_le_of_locallyBounded (hM : Supermartingale M ℱ m
   have hlim := tendsto_integral_of_dominated_convergence (μ := mu) (fun _ ↦ C)
     (F := fun n omega ↦ M (dyadicCeiling n (T omega)) omega)
     (f := fun omega ↦ M (T omega) omega)
-    (fun n ↦ (stronglyMeasurable_apply_of_finite_range hM.1
+    (fun n ↦ (stronglyMeasurable_apply_of_finite_range hM.stronglyAdapted
       (isStoppingTime_dyadicCeiling hT n) (hstopfin n)).aestronglyMeasurable)
     (integrable_const C)
     (fun n ↦ Eventually.of_forall fun omega ↦

@@ -101,7 +101,7 @@ lemma one_add_pow_le_two {k : ℕ} (hk : 1 ≤ k) {ρ : ℝ}
   calc
     (1 + ρ) ^ k ≤ (Real.exp ρ) ^ k :=
       pow_le_pow_left₀ hbase (by simpa only [add_comm] using Real.add_one_le_exp ρ) k
-    _ = Real.exp (k * ρ) := (Real.exp_nat_mul ρ k).symm
+    _ = Real.exp (k * ρ) := (Real.exp_natCast_mul ρ k).symm
     _ ≤ Real.exp (1 / 2) := Real.exp_le_exp.mpr hproduct
     _ ≤ 2 := by
       apply (Real.log_le_log_iff (by positivity) (by norm_num)).mp

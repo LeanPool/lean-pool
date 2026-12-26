@@ -77,7 +77,7 @@ abbrev commonTail (T : Set (FiniteArchimedeanClass G)) : Submodule ℚ G :=
 /-- An exponent belongs to the common tail exactly when its Archimedean magnitude lies beyond
 every class in `T`. -/
 theorem mem_commonTail_iff {T : Set (FiniteArchimedeanClass G)} {x : G} :
-    x ∈ commonTail T ↔ ∀ c : T, c.1.1 ≤ ArchimedeanClass.mk x := by
+    x ∈ commonTail T ↔ ∀ c : T, c.val.val ≤ ArchimedeanClass.mk x := by
   rw [FiniteArchimedeanClass.mem_tailSubmodule_iff,
     FiniteArchimedeanClass.mem_tailKernel_iff]
 

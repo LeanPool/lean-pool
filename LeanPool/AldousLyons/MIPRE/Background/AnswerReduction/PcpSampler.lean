@@ -78,9 +78,10 @@ theorem toBits_mapOfPrefix_pcpCl (t : PcpTy) (j : ℕ) (u y : Coord P → Fq P h
       (ofBits _ (flatBits P hk y))) =
       flatBits P hk ((Pcp.pres P S S' t).mapOfPrefix j u y) := by
   rw [ofBits_flatBits, ofBits_flatBits, pcpCl, mapOfPrefix_reindex, pcpBin,
-    LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
-    LinearEquiv.symm_apply_apply, mapOfPrefix_downsize, LinearMap.comp_apply,
-    LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+    LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, mapOfPrefix_downsize,
+    LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
     LinearMap.restrictScalars_apply, toBits_pcp]
 
 theorem indicatorBits_factorOfPrefix_pcpCl (t : PcpTy) (j : ℕ) (u : Coord P → Fq P hk) :

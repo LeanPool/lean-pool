@@ -158,13 +158,13 @@ theorem differentialFormInner_alternatizeUncurryFin
     rw [← Finset.mul_sum]
     apply congrArg (conj (α (fun k ↦ e (I k))) * ·)
     have hv := congrArg (fun w : V ↦ (β.curryLeft w) (fun k ↦ e (I k))) (hspan v)
-    simp only [map_sum, map_smul, ContinuousAlternatingMap.sum_apply,
-      ContinuousAlternatingMap.smul_apply, ContinuousAlternatingMap.curryLeft_apply_apply] at hv
+    simp only [map_sum, map_smul, sum_apply,
+      smul_apply, ContinuousAlternatingMap.curryLeft_apply_apply] at hv
     exact hv
   have hsum : (∑ I : Fin (p + 1) → Fin n,
       conj (Wα (fun k ↦ e (I k))) * β (fun k ↦ e (I k))) = (p + 1 : ℂ) * T := by
     simp only [Wα, ContinuousAlternatingMap.alternatizeUncurryFin_apply,
-      ContinuousLinearMap.smulRight_apply, ContinuousAlternatingMap.smul_apply,
+      ContinuousLinearMap.smulRight_apply, smul_apply,
       map_sum, Finset.sum_mul]
     rw [Finset.sum_comm]
     change (∑ j : Fin (p + 1), ∑ I : Fin (p + 1) → Fin n,

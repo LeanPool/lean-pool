@@ -381,7 +381,7 @@ theorem natDiag_pattern {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I�
     N.NatDiag t t' := by
   classical
   have hex : ∀ x : ↥(tupleSupport t), ∃ c, ∃ k : Fin (sigArity fs (t c).label),
-      (t c).pos k = x.1 := by
+      (t c).pos k = x.val := by
     rintro ⟨x, hx⟩
     obtain ⟨c, k, hk⟩ := Set.mem_iUnion.mp hx
     exact ⟨c, k, hk⟩
@@ -513,7 +513,7 @@ theorem natDiag_param_count_wo {W' : Type u} [LinearOrder W'] [WellFoundedLT W']
   set S : Set W' := tupleSupport P with hSdef
   have hS : #S ≤ χ := by
     refine mk_iUnion_le_sum_mk.trans ?_
-    refine (sum_le_sum _ (fun _ => ℵ₀) fun i => (Set.finite_range _).lt_aleph0.le).trans ?_
+    refine (sum_le_sum _ (fun _ => ℵ₀) fun i => (Set.finite_range _).mk_lt_aleph0.le).trans ?_
     rw [sum_const']
     exact (mul_le_mul' hι hχinf).trans (mul_eq_self hχinf).le
   have harrow : ∀ {β γ : Type u}, #β ≤ σ → #γ ≤ χ → #(β → γ) ≤ χ := by
@@ -1056,7 +1056,7 @@ theorem NaturalPresentation.exists_adm_hull (N : NaturalPresentation W fs Adm) {
     have h1 : #(Set.range fP) ≤ μ := mk_range_le.trans hI.le
     have h2 : #(tupleSupport z) ≤ μ := by
       refine mk_iUnion_le_sum_mk.trans ?_
-      refine (sum_le_sum _ (fun _ => ℵ₀) fun a => (Set.finite_range _).lt_aleph0.le).trans ?_
+      refine (sum_le_sum _ (fun _ => ℵ₀) fun a => (Set.finite_range _).mk_lt_aleph0.le).trans ?_
       rw [sum_const']
       exact (mul_le_mul' hα.le hμinf).trans (mul_eq_self hμinf).le
     exact (add_le_add h1 h2).trans (add_eq_self hμinf).le
@@ -1138,7 +1138,7 @@ theorem general_64_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.
     rw [mk_sigma]
     refine (sum_le_sum _ (fun _ => χ) fun v => (hb v).le).trans ?_
     rw [sum_const']
-    exact (mul_le_mul' ((lt_aleph0_of_finite S.Vertex).le.trans hχinf) le_rfl).trans
+    exact (mul_le_mul' ((mk_lt_aleph0 S.Vertex).le.trans hχinf) le_rfl).trans
       (mul_eq_self hχinf).le
   -- term representatives of the occurrences of `G(I)`
   choose rep hrep using N.exists_termRep hμ I hI
@@ -1314,7 +1314,7 @@ theorem general_64_padded (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     rw [mk_sigma]
     refine (sum_le_sum _ (fun _ => κ) fun v => hlabκ v).trans ?_
     rw [sum_const']
-    exact (mul_le_mul' ((lt_aleph0_of_finite S.Vertex).le.trans hκinf) le_rfl).trans
+    exact (mul_le_mul' ((mk_lt_aleph0 S.Vertex).le.trans hκinf) le_rfl).trans
       (mul_eq_self hκinf).le
   have hG : ∀ {β : Type u}, #β ≤ (infra69PadRecursion σ b κ (Order.succ σ).ord) → #β < μ :=
     fun hβ => hβ.trans_lt hγμ
@@ -1471,7 +1471,7 @@ theorem general_65_testing_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set C
     rw [mk_sigma]
     refine (sum_le_sum _ (fun _ => Gσ) fun v => (hlabv v).trans hLG).trans ?_
     rw [sum_const']
-    exact (mul_le_mul' ((lt_aleph0_of_finite S.Vertex).le.trans hGinf) le_rfl).trans
+    exact (mul_le_mul' ((mk_lt_aleph0 S.Vertex).le.trans hGinf) le_rfl).trans
       (mul_eq_self hGinf).le
   -- the test cardinal `χ = 2 ^ (|c| + g σ + σ + b)`
   have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
@@ -1553,7 +1553,7 @@ theorem general_65_testing_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set C
     intro X hX
     let T : Type u := Σ l : SigLab fs, {pos : Fin (sigArity fs l) → ↥X // StrictMono pos}
     let tm : T → SupportTerm (SigLab fs) (sigArity fs) I := fun t =>
-      ⟨t.1, fun k => (t.2.1 k).1, fun _ _ h => t.2.2 h⟩
+      ⟨t.1, fun k => (t.2.val k).val, fun _ _ h => t.2.property h⟩
     have hT : #T ≤ Gσ := by
       rw [mk_sigma]
       refine (sum_le_sum _ (fun _ => Gσ) fun l => ?_).trans ?_
@@ -1755,9 +1755,9 @@ theorem general_64_frozen_local (G : PresentationData W fs μ hμ Adm) {I Kp : T
       (fun i => Sum.elim (fun c => G.pushOcc s hI hK c) prev (p i)) := by
   classical
   let δ : Type u := {q : γ × Occurrence K S (W.asSystem hμ (G.pres I hI)) // p q.1 = Sum.inl q.2}
-  let c : δ → Occurrence K S (W.asSystem hμ (G.pres I hI)) := fun q => q.1.2
+  let c : δ → Occurrence K S (W.asSystem hμ (G.pres I hI)) := fun q => q.val.2
   have hδ : #δ < μ := by
-    refine lt_of_le_of_lt (mk_le_of_injective (f := fun q : δ => q.1.1) ?_) hγ
+    refine lt_of_le_of_lt (mk_le_of_injective (f := fun q : δ => q.val.1) ?_) hγ
     rintro ⟨⟨i, x⟩, hx⟩ ⟨⟨i', x'⟩, hx'⟩ (h : i = i')
     subst h
     have : x = x' := Sum.inl_injective (hx.symm.trans hx')
@@ -1857,7 +1857,7 @@ theorem general_64_frozen (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     rw [mk_sigma]
     refine (sum_le_sum _ (fun _ => κ) fun v => (hb v).trans hbκ').trans ?_
     rw [sum_const']
-    exact (mul_le_mul' ((lt_aleph0_of_finite S.Vertex).le.trans hκinf) le_rfl).trans
+    exact (mul_le_mul' ((mk_lt_aleph0 S.Vertex).le.trans hκinf) le_rfl).trans
       (mul_eq_self hκinf).le
   -- parameters: `G(I)` and the frozen entries
   let A : Type u := Occurrence K S (W.asSystem hμ (G.pres I hI)) ⊕ β
@@ -2304,7 +2304,7 @@ theorem general_615_realize_over_S (hW : IsWorkingPackageCore W) {T5 : Set Cardi
   let incl : ↥SU ↪o Jt := OrderEmbedding.subtype (· ∈ SU)
   let incl2 : ↥SU ↪o Js := incl.trans ι
   let inc : ↥Sc ↪o ↥SU :=
-    OrderEmbedding.ofStrictMono (fun x => ⟨x.1, hSsub x.2⟩) (fun a b h => h)
+    OrderEmbedding.ofStrictMono (fun x => ⟨x.val, hSsub x.property⟩) (fun a b h => h)
   obtain ⟨a₁, ha₁, hs₁⟩ := G.arrow ↥SU Jt incl hU hJt
   obtain ⟨a₂, ha₂, hs₂⟩ := G.arrow ↥SU Js incl2 hU hJs
   obtain ⟨b, hbμ, hb⟩ : ∃ b : Cardinal.{u}, b < μ ∧ ∀ v, #(fs.Lab v) ≤ b := by
@@ -2335,7 +2335,7 @@ theorem general_615_realize_over_S (hW : IsWorkingPackageCore W) {T5 : Set Cardi
       rw [mk_sigma]
       refine (sum_le_sum _ (fun _ => b * max ℵ₀ #↥Sc) hterm).trans ?_
       rw [sum_const']
-    exact h1.trans_lt (mul_lt_of_lt hμ0.le ((lt_aleph0_of_finite _).trans_le hμ0.le)
+    exact h1.trans_lt (mul_lt_of_lt hμ0.le ((mk_lt_aleph0 _).trans_le hμ0.le)
       (mul_lt_of_lt hμ0.le hbμ (max_lt hμ0 hS)))
   have hsumα : ∀ {Γ : Type u}, #Γ < μ → #(Γ ⊕ α) < μ := fun {Γ} hΓ => by
     rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le hΓ hα
@@ -2350,7 +2350,7 @@ theorem general_615_realize_over_S (hW : IsWorkingPackageCore W) {T5 : Set Cardi
   refine ⟨fun i => occMap a₁ (zs' (Sum.inr i)), ⟨incl '' TU,
     fun i => ⟨(tU i).label, fun a => incl ((tU i).pos a), incl.strictMono.comp (tU i).increasing⟩,
     mk_image_le.trans hTUc, ?_, ?_, ?_⟩, ?_⟩
-  · rintro _ ⟨x, -, rfl⟩; exact x.2
+  · rintro _ ⟨x, -, rfl⟩; exact x.property
   · intro i a; exact ⟨_, hTUpos i a, rfl⟩
   · intro i
     change _ = a₁.onVertex _ (zs' (Sum.inr i)).2
@@ -2405,8 +2405,8 @@ theorem orderEmb_of_same {ι A B : Type u} [LinearOrder A] [LinearOrder B] (xs :
     (h : SameOrderDiagram xs ys) :
     ∃ ρ : ↥(Set.range xs) ↪o B, ∀ k, ρ ⟨xs k, k, rfl⟩ = ys k := by
   classical
-  let rep : ↥(Set.range xs) → ι := fun x => x.2.choose
-  have hrep : ∀ x : ↥(Set.range xs), xs (rep x) = x.1 := fun x => x.2.choose_spec
+  let rep : ↥(Set.range xs) → ι := fun x => x.property.choose
+  have hrep : ∀ x : ↥(Set.range xs), xs (rep x) = x.val := fun x => x.property.choose_spec
   refine ⟨OrderEmbedding.ofStrictMono (fun x => ys (rep x)) (fun x y hxy => ?_), fun k => ?_⟩
   · exact (h.2 (rep x) (rep y)).1 (by rw [hrep, hrep]; exact hxy)
   · exact (h.1 _ _).1 (hrep ⟨xs k, k, rfl⟩)
@@ -2470,44 +2470,40 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
           (Sum.elim (fun i => G.pushOcc slot hI hJt (c i)) z)
           (Sum.elim (fun i => G.pushOcc (slot.trans ι) hI hJs (c i)) zs) := by
   classical
-  have hμpos : 0 < μ := aleph0_pos.trans hμ0
-  have hχμ' : χ < μ := (cantor χ).trans hχμ
+  have hμpos : 0 < μ := aleph0_pos.trans hμ0; have hχμ' : χ < μ := (cantor χ).trans hχμ
   have hmaxχ : max #α ℵ₀ ≤ χ := max_le hα hχ
   -- the supports `T*` of `z*`
   obtain ⟨Tst, tst, hTst, hTstpos, hTstreal⟩ := general_615_supports G hJs zs
   -- support closure
   obtain ⟨S₀, hS₀c, hS₀T, hmain⟩ := general_615_move_tests ι Vs χ hχ (τ := ↥Tst)
-    (fun x => x.1) (hTst.trans hmaxχ)
+    (fun x => x.val) (hTst.trans hmaxχ)
   let Sc : Set Jt := ι ⁻¹' S₀
-  have hScS : #Sc ≤ #S₀ := mk_le_of_injective (f := fun x : Sc => (⟨ι x.1, x.2⟩ : S₀))
+  have hScS : #Sc ≤ #S₀ := mk_le_of_injective (f := fun x : Sc => (⟨ι x.val, x.property⟩ : S₀))
     (fun a b h => Subtype.ext (ι.injective (congrArg Subtype.val h)))
-  have hSc : #Sc < μ := hScS.trans_lt (hS₀c.trans_lt hχμ)
-  let SU : Set Jt := Sc ∪ Vs
+  have hSc : #Sc < μ := hScS.trans_lt (hS₀c.trans_lt hχμ); let SU : Set Jt := Sc ∪ Vs
   have hSU : #SU = μ := by
     refine le_antisymm ?_ (hVs ▸ mk_le_mk_of_subset Set.subset_union_right)
     refine (mk_union_le _ _).trans ?_
     rw [hVs]; exact (add_eq_right hμ0.le hSc.le).le
   -- `G(S ∪ V)` is an object (aec.tex 4828): `S ∪ V` contains `V` and has its cardinality
   have : Fact (Adm ↥SU) := ⟨G.adm_mono ↥Vs ↥SU hVadm
-    (OrderEmbedding.ofStrictMono (fun x => ⟨x.1, Set.subset_union_right x.2⟩) (fun _ _ h => h))
+    (OrderEmbedding.ofStrictMono (fun x => ⟨x.val, Set.subset_union_right x.property⟩)
+      (fun _ _ h => h))
     (hSU.trans hVs.symm)⟩
   obtain ⟨z, ⟨T, tz, hTc, hTSU, hTpos, hTreal⟩, hz⟩ := general_615_realize_over_S hW C hμC hμ0
     hlab G hJt hJs ι SU hSU Sc hSc Set.subset_union_left (α := α) (hα.trans_lt hχμ') zs
-  refine ⟨z, fun {β} c hβ => ?_⟩
-  have hsum : #(β ⊕ α) < μ := by
+  refine ⟨z, fun {β} c hβ => ?_⟩; have hsum : #(β ⊕ α) < μ := by
     rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le (hβ.trans_lt hχμ') (hα.trans_lt hχμ')
   -- supports of the test `c`
   obtain ⟨Q, tc, hQc, hQpos, hQreal⟩ := general_615_supports G hI c
-  have hQχ : #↥Q ≤ χ := hQc.trans (max_le hβ hχ)
-  let q : ↥Q → Jt := fun x => slot x.1
-  let R : Set Jt := T ∩ Sc
-  let p : ↥R → Js := fun x => ι x.1
+  have hQχ : #↥Q ≤ χ := hQc.trans (max_le hβ hχ); let q : ↥Q → Jt := fun x => slot x.val
+  let R : Set Jt := T ∩ Sc; let p : ↥R → Js := fun x => ι x.val
   have hRχ : #↥R ≤ χ :=
     (mk_le_mk_of_subset Set.inter_subset_left).trans (hTc.trans hmaxχ)
-  obtain ⟨q', hq'S, hq'ord, hq'side⟩ := hmain hRχ p (fun x => x.2.2) hQχ q
+  obtain ⟨q', hq'S, hq'ord, hq'side⟩ := hmain hRχ p (fun x => x.property.2) hQχ q
   -- the order pattern of `(T, Q)` agrees with that of `(T, Q')` in `Jt`
-  have hTQ : ∀ x ∈ T, ∀ i : ↥Q, (x = slot i.1 ↔ x = q' i) ∧ (x < slot i.1 ↔ x < q' i) ∧
-      (slot i.1 < x ↔ q' i < x) := by
+  have hTQ : ∀ x ∈ T, ∀ i : ↥Q, (x = slot i.val ↔ x = q' i) ∧ (x < slot i.val ↔ x < q' i) ∧
+      (slot i.val < x ↔ q' i < x) := by
     intro x hx i
     rcases hTSU hx with hxSc | hxV
     · have hxR : x ∈ R := ⟨hx, hxSc⟩
@@ -2517,7 +2513,7 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
       simp only [Sum.elim_inl, Sum.elim_inr, p, q, ι.injective.eq_iff, ι.lt_iff_lt] at e1 e2 e3
       exact ⟨e1, e2, e3⟩
     · obtain ⟨hs1, hs2⟩ := hq'side i
-      rcases hside i.1 with h | h
+      rcases hside i.val with h | h
       · have h' := hs1.1 h
         refine ⟨?_, ?_, ?_⟩
         · exact ⟨fun e => absurd (h x hxV) (by rw [← e]; exact lt_irrefl _),
@@ -2530,11 +2526,10 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
             fun e => absurd (h' x hxV) (by rw [← e]; exact lt_irrefl _)⟩
         · exact ⟨fun _ => h' x hxV, fun _ => h x hxV⟩
         · exact ⟨fun e => absurd e (lt_asymm (h x hxV)), fun e => absurd e (lt_asymm (h' x hxV))⟩
-  have hQQ : ∀ i j : ↥Q, (slot i.1 = slot j.1 ↔ q' i = q' j) ∧ (slot i.1 < slot j.1 ↔
+  have hQQ : ∀ i j : ↥Q, (slot i.val = slot j.val ↔ q' i = q' j) ∧ (slot i.val < slot j.val ↔
     q' i < q' j) := by
     intro i j
-    have e1 := hq'ord.1 (Sum.inr i) (Sum.inr j)
-    have e2 := hq'ord.2 (Sum.inr i) (Sum.inr j)
+    have e1 := hq'ord.1 (Sum.inr i) (Sum.inr j); have e2 := hq'ord.2 (Sum.inr i) (Sum.inr j)
     simp only [Sum.elim_inr, q, ι.injective.eq_iff, ι.lt_iff_lt] at e1 e2
     exact ⟨e1, e2⟩
   -- the moved terms of `c`
@@ -2562,19 +2557,19 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
     let t' : ∀ k, SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Jt := fun k =>
       Sum.rec (motive := fun k => SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Jt)
         (fun i => tc' i) (fun i => tz i) k
-    let A : ↥T ⊕ ↥Q → Jt := Sum.elim (fun x => x.1) q
-    let B : ↥T ⊕ ↥Q → Jt := Sum.elim (fun x => x.1) q'
+    let A : ↥T ⊕ ↥Q → Jt := Sum.elim (fun x => x.val) q
+    let B : ↥T ⊕ ↥Q → Jt := Sum.elim (fun x => x.val) q'
     have hAB : SameOrderDiagram A B := by
       refine ⟨?_, ?_⟩
       · rintro (x | i) (y | j)
         · exact Iff.rfl
-        · exact (hTQ x.1 x.2 j).1
-        · exact eq_comm.trans ((hTQ y.1 y.2 i).1.trans eq_comm)
+        · exact (hTQ x.val x.property j).1
+        · exact eq_comm.trans ((hTQ y.val y.property i).1.trans eq_comm)
         · exact (hQQ i j).1
       · rintro (x | i) (y | j)
         · exact Iff.rfl
-        · exact (hTQ x.1 x.2 j).2.1
-        · exact (hTQ y.1 y.2 i).2.2
+        · exact (hTQ x.val x.property j).2.1
+        · exact (hTQ y.val y.property i).2.2
         · exact (hQQ i j).2
     obtain ⟨ρ, hρ⟩ := orderEmb_of_same A B hAB
     have hU : ∀ k a, (t k).pos a ∈ Set.range A := by
@@ -2593,9 +2588,8 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
       funext k
       cases k with
       | inl i =>
-        have h := G.pushOcc_term slot hI hJt (c i).1 (tc i)
-        rw [← hc i] at h
-        exact h.symm
+          have h := G.pushOcc_term slot hI hJt (c i).1 (tc i)
+          rw [← hc i] at h; exact h.symm
       | inr i => exact (hzo i).symm
     have e2 : (fun k => (⟨v k, G.e Jt hJt (v k) (fs.realize (v k) (t' k))⟩ :
         Occurrence K S (W.asSystem hμ (G.pres Jt hJt)))) =
@@ -2605,8 +2599,7 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
       cases k with
       | inl i => rfl
       | inr i => exact (hzo i).symm
-    rw [e1, e2] at key
-    exact key
+    rw [e1, e2] at key; exact key
   -- (b) the diagram chosen in `E(S ∪ V)`
   have stepB := hz (Λ := β) (hβ.trans_lt hχμ') (fun i => (c i).1) tc' (fun i a => hq'S _)
   -- (c) `D(z*, q') = D(z*, q)` in `G(Js)`, by naturality
@@ -2623,8 +2616,8 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
       Sum.rec (motive := fun k => SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Js)
         (fun i => ⟨(tc i).label, fun a => ι (q' ⟨(tc i).pos a, hQpos i a⟩),
           ι.strictMono.comp (fun a b hab => hmono i a b hab)⟩) (fun i => tst i) k
-    let A : ↥Tst ⊕ ↥Q → Js := Sum.elim (fun x => x.1) (fun x => ι (slot x.1))
-    let B : ↥Tst ⊕ ↥Q → Js := Sum.elim (fun x => x.1) (fun x => ι (q' x))
+    let A : ↥Tst ⊕ ↥Q → Js := Sum.elim (fun x => x.val) (fun x => ι (slot x.val))
+    let B : ↥Tst ⊕ ↥Q → Js := Sum.elim (fun x => x.val) (fun x => ι (q' x))
     have hAB : SameOrderDiagram A B := by
       refine ⟨?_, ?_⟩
       · rintro (x | i) (y | j)
@@ -2654,9 +2647,9 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
       funext k
       cases k with
       | inl i =>
-        have h := G.pushOcc_term (slot.trans ι) hI hJs (c i).1 (tc i)
-        rw [← hc i] at h
-        exact h.symm
+          have h := G.pushOcc_term (slot.trans ι) hI hJs (c i).1 (tc i)
+          rw [← hc i] at h
+          exact h.symm
       | inr i => exact (hzso i).symm
     have e2 : (fun k => (⟨v k, G.e Js hJs (v k) (fs.realize (v k) (t' k))⟩ :
         Occurrence K S (W.asSystem hμ (G.pres Js hJs)))) =
@@ -2708,8 +2701,7 @@ theorem general_615_shift_to_substrip (hW : IsWorkingPackageCore W) {T5 : Set Ca
     ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)),
       G.Same slot' slot hI hJ' hJt z' z := by
   classical
-  have hσ : ℵ₀ ≤ max #α ℵ₀ := le_max_right _ _
-  have hσμ : max #α ℵ₀ < μ := max_lt hα hμ0
+  have hσ : ℵ₀ ≤ max #α ℵ₀ := le_max_right _ _; have hσμ : max #α ℵ₀ < μ := max_lt hα hμ0
   have hgσ : g (max #α ℵ₀) < μ := hclosed _ hσ hσμ
   have hgle : max #α ℵ₀ ≤ g (max #α ℵ₀) := hg.2.1 _
   have hχ : ℵ₀ ≤ g (max #α ℵ₀) := hσ.trans hgle
@@ -2829,7 +2821,7 @@ theorem general_615_tower_step (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.
   -- the fresh substrip is admissible
   have hVadm : Adm ↥(T.fresh n) := by
     let e : ↥(T.X (n + 1) \ T.X n) ↪o ↥(T.fresh n) :=
-      OrderEmbedding.ofStrictMono (fun a => ⟨⟨a.1, a.2.1⟩, a.2.2⟩) (fun _ _ h => h)
+      OrderEmbedding.ofStrictMono (fun a => ⟨⟨a.val, a.property.1⟩, a.property.2⟩) (fun _ _ h => h)
     exact G.adm_mono _ _ (hfresh n) e ((T.fresh_card n).trans (T.fresh_cardX n).symm)
   -- Lemma 12.6: move `z'` into the fresh substrip of stage `n + 1` (aec.tex 4905)
   obtain ⟨z, hz⟩ := general_615_shift_to_substrip hW C hμC hμ0 hlab G hg hclosed (T.card n)
@@ -2881,7 +2873,7 @@ theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
   have := S.vertexFinite
   -- Start each vertex tower with precisely the part of the prescribed tuple at that vertex.
   let atV (v : S.Vertex) (i : {i : δ // (d i).1 = v}) :
-      ((W.asSystem hμ B).obj v).carrier := i.2 ▸ (d i.1).2
+      ((W.asSystem hμ B).obj v).carrier := i.property ▸ (d i.val).2
   have htw : ∀ v : S.Vertex,
       ∃ (M : ℕ → Model K.τ) (j : ∀ n, Language.Embedding K.τ (M n).carrier
           ((W.asSystem hμ B).obj v).carrier),
@@ -2900,7 +2892,7 @@ theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
     let κ : Cardinal.{u} := ⨆ v : S.Vertex, #(M v n).carrier
     have hsup : κ < μ := by
       rcases isEmpty_or_nonempty S.Vertex with hv | hv
-      · simpa [κ, ciSup_of_empty, hv] using (aleph0_pos.trans hμ0)
+      · simpa [κ, iSup_of_empty, hv] using (aleph0_pos.trans hμ0)
       · obtain ⟨v0, hv0⟩ := exists_eq_ciSup_of_finite (f := fun v : S.Vertex => #(M v n).carrier)
         exact (show κ = #(M v0 n).carrier from hv0.symm) ▸ hMc v0 n
     have hsum : #(Σ v : S.Vertex, (M v n).carrier) ≤ #S.Vertex * κ := by
@@ -2909,7 +2901,7 @@ theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
           (fun v => le_ciSup (f := fun w : S.Vertex => #(M w n).carrier)
             (Set.finite_range _).bddAbove v)).trans ?_
       exact (sum_const' (ι := S.Vertex) κ).le
-    exact hsum.trans_lt (mul_lt_of_lt hμinf ((lt_aleph0_of_finite _).trans_le hμinf) hsup)
+    exact hsum.trans_lt (mul_lt_of_lt hμinf ((mk_lt_aleph0 _).trans_le hμinf) hsup)
 
 omit [Nonempty Γ] [Fact (Adm Γ)] in
 /-- **`infra_615_scheme_stage_lifts`.** Covering lists from `infra_615_scheme_vertex_tower`,
@@ -2979,11 +2971,11 @@ theorem infra_615_scheme_stage_lifts (hW : IsWorkingPackageCore W) {T5 : Set Car
           G.Lifts (T.bse (n + 1)) T.card_base (T.card (n + 1)) f (xs n) z})
       ⟨z0, hz0⟩
       (fun n P =>
-        let st := hstep n P.1 P.2
+        let st := hstep n P.val P.property
         ⟨Classical.choose st, (Classical.choose_spec st).1⟩) n
-  refine ⟨M, j, ι, fun n => (S n).1, hj, hMc, hι, hcov, hα, fun n p =>
-    (Classical.choose_spec (hstep n (S n).1 (S n).2)).2 p,
-    fun i => ⟨pos i, hpos i, hmark i⟩, fun n => (S n).2⟩
+  refine ⟨M, j, ι, fun n => (S n).val, hj, hMc, hι, hcov, hα, fun n p =>
+    (Classical.choose_spec (hstep n (S n).val (S n).property)).2 p,
+    fun i => ⟨pos i, hpos i, hmark i⟩, fun n => (S n).property⟩
 
 /-- Diagram equality of a lift with its list, by restricting `Lifts` to the empty parameter list. -/
 theorem lifts_diagramEq (G : PresentationData W fs μ hμ Adm) {I Jt : Type u}
@@ -3341,7 +3333,7 @@ theorem general_615_first_lift (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.
     ∃ z, (N.atLevel hμ).Lifts (T.bse 1) T.card_base (T.card 1) f d z := by
   have hV : Adm ↥(T.fresh 0) := by
     let e : ↥(T.X 1 \ T.X 0) ↪o ↥(T.fresh 0) :=
-      OrderEmbedding.ofStrictMono (fun a => ⟨⟨a.1, a.2.1⟩, a.2.2⟩) (fun _ _ h => h)
+      OrderEmbedding.ofStrictMono (fun a => ⟨⟨a.val, a.property.1⟩, a.property.2⟩) (fun _ _ h => h)
     exact (N.atLevel hμ).adm_mono _ _ (hfresh 0) e ((T.fresh_card 0).trans (T.fresh_cardX 0).symm)
   exact general_615_realize_in_substrip hW C hμC hμ0 hlab N hg hclosed
     T.card_base (T.card 1) (T.bse 1) (T.fresh 0) (T.fresh_card 0) hV

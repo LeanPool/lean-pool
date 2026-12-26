@@ -254,7 +254,7 @@ theorem exists_int_norm (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ)) (hQm 
       (fun n => (∑ i ∈ (Pol.coeff n).support, ((Pol.coeff n).coeff i).natAbs) * C)
       fun n hn => sz1_mul (sz1_mono (sz1_self _) le_rfl (he n)) (hC (n + k, j) ?_)) ?_ le_rfl
     · have := le_natDegree_of_mem_supp n hn
-      exact Finset.mem_product.2 ⟨Finset.mem_range.2 (by omega), Finset.mem_range.2 j.2⟩
+      exact Finset.mem_product.2 ⟨Finset.mem_range.2 (by omega), Finset.mem_range.2 j.isLt⟩
     · rw [← Finset.sum_mul]
       exact Nat.mul_le_mul hlen le_rfl
   -- the determinant: length and degree
@@ -297,7 +297,7 @@ theorem exists_int_norm (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ)) (hQm 
     rw [h1, dotProduct_zero, hvec, smul_dotProduct, smul_eq_mul] at h2
     have hU : eval₂ ψ ω₁ (Polynomial.ofFn d u) = dotProduct v (ψ ∘ u) := by
       rw [eval₂_eq_sum_fin ψ ω₁ (ofFn_natDegree_lt hd0 u), dotProduct]
-      exact Finset.sum_congr rfl fun j _ => by rw [ofFn_coeff_eq_val_of_lt u j.2, mul_comm]; rfl
+      exact Finset.sum_congr rfl fun j _ => by rw [ofFn_coeff_eq_val_of_lt u j.isLt, mul_comm]; rfl
     rw [← hU] at h2
     have hU0 := hQmin _ (ofFn_natDegree_lt hd0 u) ((mul_eq_zero.1 h2.symm).resolve_left hPol)
     exact hu (injective_ofFn d (hU0.trans (map_zero _).symm))
@@ -338,7 +338,7 @@ theorem exists_int_norm (ω ω₁ : ℂ) (Q : Polynomial (Polynomial ℤ)) (hQm 
             change ‖ω₁ ^ (j : ℕ)‖ ≤ _
             rw [norm_pow]
             exact (pow_le_pow_left₀ (norm_nonneg _) (le_max_right _ _) _).trans
-              (pow_le_pow_right₀ (le_max_left _ _) j.2.le)
+              (pow_le_pow_right₀ (le_max_left _ _) j.isLt.le)
         _ = _ := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     rw [show aeval ω M.det = (M.map ψ).det from RingHom.map_det ψ M,
       det_factor hd0 _ v _ hvec (pow_zero ω₁), norm_mul]

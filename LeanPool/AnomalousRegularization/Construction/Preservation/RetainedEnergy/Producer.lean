@@ -68,12 +68,12 @@ theorem prepared_retained_trace_budget
       Cp * D.eps (m - 1) ^ ocDelta D.α D.q)
     (hsmall : Cp * D.eps (m - 1) ^ ocDelta D.α D.q ≤ 1)
     (horder : k + 2 * p ≤ Nout)
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ Cpr p Nout Naux s tf tp Preg)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ)
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ)
     (hf : weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain) :
-    ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.1.root),
+    ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.val.root),
       IsRetainedTrace G Gr m p tp (Preg f) Y0 ∧
       (∀ w : CompIn Gr.comps → ℝ, (w = fun _ => 1) ∨ w = Gr.marker law →
         weightedNorm (rhoEnh D cr m) (Gr.mass law) w Y0 ≤ ((p : ℝ) + 1) * |CQ| * Ain) ∧
@@ -97,7 +97,7 @@ theorem prepared_retained_trace_budget
   · intro w hw
     rcases hw with rfl | rfl
     · have hweight : ∀ v : CompIn G.comps, 0 < G.mass law v / (1 : ℝ) ^ 2 := by
-        intro v; simpa only [one_pow, div_one, GenStage.mass] using hpos v.1
+        intro v; simpa only [one_pow, div_one, GenStage.mass] using hpos v.val
       have hpre := (hprep.2.2.2.2 _ (Or.inl rfl) f).2.2.1
       rw [hlevel] at hpre
       have hfi := ordinary_input_from_marked G hq hΛ law hiota 1 f hf
@@ -107,8 +107,8 @@ theorem prepared_retained_trace_budget
       exact (hb (fun _ => 1) hweight).trans
         ((mul_le_mul_of_nonneg_left hn (by positivity)).trans_eq (by ring))
     · have hweight : ∀ v : CompIn G.comps, 0 < G.mass law v /
-          compMarker D.q D.Λ law v.1 ^ 2 :=
-        fun v => div_pos (hpos v.1) (sq_pos_of_pos (hdpos v.1))
+          compMarker D.q D.Λ law v.val ^ 2 :=
+        fun v => div_pos (hpos v.val) (sq_pos_of_pos (hdpos v.val))
       have hn : weightedNorm (rhoEnh D cr m) (G.mass law) (G.marker law) (Preg f) ≤ |CQ| * Ain :=
         hnorm.trans ((mul_le_mul_of_nonneg_right (le_abs_self CQ) (Real.sqrt_nonneg _)).trans
           (mul_le_mul_of_nonneg_left hf (abs_nonneg CQ)))
@@ -124,7 +124,7 @@ theorem prepared_retained_trace_budget
         rw [htrace.2 v hv, map_zero]
     have hnear := IterationPassage.Amplitude.amplitude_retained_trace_near_identity law G Gr hST
       p Nout m tp hρ (by omega) hM hsmall (compMarker D.q D.Λ law)
-      (fun v => div_pos (hpos v.1) (sq_pos_of_pos (hdpos v.1))) (Preg f) _ htrace0
+      (fun v => div_pos (hpos v.val) (sq_pos_of_pos (hdpos v.val))) (Preg f) _ htrace0
     have hpM : 0 ≤ (p : ℝ) * (Cp * D.eps (m - 1) ^ ocDelta D.α D.q) := by positivity
     have hh := hnear.trans (add_le_add hzero (mul_le_mul_of_nonneg_left hnorm hpM))
     exact hh.trans (trace_budget_algebra (Real.rpow_nonneg he.le _) (Real.rpow_nonneg he.le _)
@@ -169,13 +169,13 @@ theorem prepared_retained_energy_at_stage
     (hSzero : ∀ v u γ, IsSpatialRegularizerTorus (rhoEnh D kI.cr m) 0 Dm a b kI.cker
       (Gr.kernelOf P seedK freshK v u γ).width (Gr.sysS P seedK freshK φ₀ hφ₀ v u γ))
     (hop : ∀ w : CompIn Gr.comps → ℝ, (w = fun _ => 1) ∨ w = Gr.marker law →
-      ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.1.root)
-          (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.1.root) a b (rhoEnh D kI.cr m)
+      ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.val.root)
+          (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.val.root) a b (rhoEnh D kI.cr m)
           (D.κ (m - 1)) Kres Dm,
         R.B = (fun (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v u)
-          (d : ↥(Finset.Icc 2 Dm)) => Gr.physCoeff v u γ d.1) ∧
+          (d : ↥(Finset.Icc 2 Dm)) => Gr.physCoeff v u γ d.val) ∧
         R.C = (fun (v u : CompIn Gr.comps) (_ : Gr.fam.Γ v u) =>
-          ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
+          ContinuousLinearMap.id ℝ (hr u.val.root)) ∧
         R.S = Gr.sysS P seedK freshK φ₀ hφ₀ ∧
         R.π = (fun v => Gr.mass law v / w v ^ 2) ∧
         R.r = (fun v u γ => (Gr.kernelOf P seedK freshK v u γ).width) ∧
@@ -187,16 +187,16 @@ theorem prepared_retained_energy_at_stage
     (hjets : ∀ t ∈ Set.Icc a b, ∀ l, 1 ≤ l → l ≤ Kres → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel (D.Φ (m - 1)) t)) l x‖ ≤
         αv * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G kI.cr Q CQ Cpr Mn.p Nout Naux s b a
       Preg) :
     let C := ((Mn.p : ℝ) + 1) * |CQ| + (|CQ| + Mn.p * Cp * |CQ|)
     NextFamilyClauses law P seedK freshK kI seed G Gr m law.eta0 Kres
       (wordsUpTo Mn.A (Mn.J + 1)).card a b ∧
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-      ∀ k ≤ Kres, ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.1.root),
+      ∀ k ≤ Kres, ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.val.root),
         IsRetainedTrace G Gr m Mn.p a (Preg f) Y0 ∧
         RetainedSolutionClauses law P seedK freshK φ₀ hφ₀ Gr m k kI.cr C Q Ain a b Y0 := by
   classical
@@ -319,10 +319,10 @@ theorem prepared_retained_energy_at_data {α s q : ℝ}
   have hcGr : IsCascadeStage D P Mn seed Gr := by
     simpa only [hlevel, succMenu, Mn, Gr, P] using IsCascadeStage.step hcascade hactual
   have hprod' : kI.Hprod = kI.G0 + Mn.H + 1 := hprod
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcGr kI hprod' v).le
-  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -379,8 +379,8 @@ theorem prepared_retained_energy_at_data {α s q : ℝ}
     hslot hmGr hm2Gr P seedK freshK (fun v u γ => (hker v u γ).1) φ₀ hφ₀ tp tf
     (rhoEnh D kI.cr m) (CI * D.eps (m - 1) ^ min (ocDelta α q / 4) τe)
     (Gr.mass law) (Gr.marker law) htptf hρpos hρE hρe hlengthop
-    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.1) hled hsmall.le hSzero
+    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.val) hled hsmall.le hSzero
   rw [hkap] at hop'
   have hφ : IsAdmissibleStream (D.Φ (m - 1)) := (hseq.2 m hm1).choose
   let αv := Buffer.actualDriftJetConstant * ocA α q Λ (m - 1)

@@ -85,7 +85,7 @@ noncomputable def eigenvector (i : T.eigenIndex) : E := (T.eigenspaceBasis i.1 i
 /-- The eigenvector with index `⟨μ, j⟩` lies in the eigenspace of `μ`. -/
 theorem eigenvector_mem (i : T.eigenIndex) :
     T.eigenvector i ∈ eigenspace (T : Module.End 𝕜 E) i.1 :=
-  (T.eigenspaceBasis i.1 i.2).2
+  (T.eigenspaceBasis i.1 i.2).property
 
 /-- `T e_{⟨μ, j⟩} = μ e_{⟨μ, j⟩}`. -/
 theorem apply_eigenvector (i : T.eigenIndex) : T (T.eigenvector i) = i.1 • T.eigenvector i :=
@@ -110,7 +110,7 @@ is the kernel, which is `{0}`, while the members of a Hilbert basis are unit vec
 theorem isEmpty_hilbertBasis_eigenspace_zero (hker : LinearMap.ker (T : E →ₗ[𝕜] E) = ⊥)
     {ι : Type*} (b : HilbertBasis ι 𝕜 (eigenspace (T : Module.End 𝕜 E) 0)) : IsEmpty ι := by
   refine ⟨fun j => ?_⟩
-  have h0 : T (b j : E) = 0 := by simpa using mem_eigenspace_iff.1 (b j).2
+  have h0 : T (b j : E) = 0 := by simpa using mem_eigenspace_iff.1 (b j).property
   have hmem : (b j : E) ∈ LinearMap.ker (T : E →ₗ[𝕜] E) := h0
   rw [hker, Submodule.mem_bot] at hmem
   have h1 : ‖(b j : E)‖ = 1 := b.orthonormal.1 j
@@ -175,7 +175,7 @@ theorem apply_hilbertBasisOfEigenspaces (hT : (T : E →ₗ[𝕜] E).IsSymmetric
     (hspan : (⨆ μ, eigenspace (T : Module.End 𝕜 E) μ)ᗮ = ⊥) (i : Σ μ, w μ) :
     T (hilbertBasisOfEigenspaces hT b hspan i) = i.1 • hilbertBasisOfEigenspaces hT b hspan i := by
   rw [coe_hilbertBasisOfEigenspaces]
-  exact mem_eigenspace_iff.1 (b i.1 i.2).2
+  exact mem_eigenspace_iff.1 (b i.1 i.2).property
 
 /-! ### The chosen Hilbert bases of the eigenspaces -/
 

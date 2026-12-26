@@ -37,7 +37,7 @@ variable {n m : ℕ}
 /-- **A permutation for any set.** Every set `U` of `m` qubits is the set of qubits that some
 permutation `π` sends to the first `m` positions. -/
 lemma exists_perm_mem_iff (U : Finset (Fin n)) (hU : U.card = m) :
-    ∃ π : Equiv.Perm (Fin n), ∀ i, i ∈ U ↔ (π i).1 < m := by
+    ∃ π : Equiv.Perm (Fin n), ∀ i, i ∈ U ↔ (π i).val < m := by
   have hm : m ≤ n := by simpa [hU] using U.card_le_univ
   have e₁ : {i // i ∈ U} ≃ Fin m := Fintype.equivFinOfCardEq (by simp [hU])
   have e₂ : {i // i ∉ U} ≃ Fin (n - m) := Fintype.equivFinOfCardEq (by
@@ -67,10 +67,10 @@ def splitEquiv (π : Equiv.Perm (Fin n)) (hm : m ≤ n) :
     ext k <;> simp [firstPart, restPart, permuteConfig]
   right_inv x := by
     funext i
-    by_cases h : (π i).1 < m
-    · have : leftIndex hm ⟨(π i).1, h⟩ = π i := Fin.ext rfl
+    by_cases h : (π i).val < m
+    · have : leftIndex hm ⟨(π i).val, h⟩ = π i := Fin.ext rfl
       simp [permuteConfig, combineFirst, firstPart, h, this]
-    · have : rightIndex hm ⟨(π i).1 - m, by omega⟩ = π i := Fin.ext (by simp [rightIndex]; omega)
+    · have : rightIndex hm ⟨(π i).val - m, by omega⟩ = π i := Fin.ext (by simp [rightIndex]; omega)
       simp [permuteConfig, combineFirst, restPart, h, this]
 
 /-- The kernel product is the indicator of its qubit-by-qubit conditions. -/
@@ -89,7 +89,7 @@ lemma kernProd_eq (U : Finset (Fin n)) (x x' p q : Config n 2) :
 /-- Through `π`, the kernel conditions say: same first block as `x` and `x'`, same rest as each
 other, and `x`, `x'` agree on the rest. -/
 lemma kern_conditions_iff {U : Finset (Fin n)} {π : Equiv.Perm (Fin n)} (hm : m ≤ n)
-    (hπ : ∀ i, i ∈ U ↔ (π i).1 < m) (b b' : Config m 2) (z z' : Config (n - m) 2)
+    (hπ : ∀ i, i ∈ U ↔ (π i).val < m) (b b' : Config m 2) (z z' : Config (n - m) 2)
     (x x' : Config n 2) :
     (∀ i, if i ∈ U then splitEquiv π hm (b, z) i = x i ∧ splitEquiv π hm (b', z') i = x' i
       else x i = x' i ∧ splitEquiv π hm (b, z) i = splitEquiv π hm (b', z') i) ↔
@@ -116,20 +116,20 @@ lemma kern_conditions_iff {U : Finset (Fin n)} {π : Equiv.Perm (Fin n)} (hm : m
     by_cases hi : i ∈ U
     · rw [ite_eq_left hi]
       have h := (hπ i).1 hi
-      have : leftIndex hm ⟨(π i).1, h⟩ = π i := Fin.ext rfl
+      have : leftIndex hm ⟨(π i).val, h⟩ = π i := Fin.ext rfl
       simp [splitEquiv, permuteConfig, combineFirst, firstPart, h, this]
     · rw [ite_eq_right hi]
-      have h : ¬ (π i).1 < m := fun h ↦ hi ((hπ i).2 h)
+      have h : ¬ (π i).val < m := fun h ↦ hi ((hπ i).2 h)
       refine ⟨?_, by simp [splitEquiv, permuteConfig, combineFirst, h]⟩
-      have : rightIndex hm ⟨(π i).1 - m, by omega⟩ = π i := Fin.ext (by simp [rightIndex]; omega)
-      have hk := congrFun hx ⟨(π i).1 - m, by omega⟩
+      have : rightIndex hm ⟨(π i).val - m, by omega⟩ = π i := Fin.ext (by simp [rightIndex]; omega)
+      have hk := congrFun hx ⟨(π i).val - m, by omega⟩
       simpa [restPart, this] using hk
 
 /-- **`ρ_U ⊗ 1` through Formal Conjectures' reduction.** If `π` sends `U` to the first `m`
 positions, the entry of `ρ_U ⊗ 1` at `(x, x')` is `δ` of the rests times Formal Conjectures'
 `reducedDensityFirst m` of the permuted state at the first blocks. -/
 theorem red_eq_reducedDensityFirst {U : Finset (Fin n)} {π : Equiv.Perm (Fin n)} (hm : m ≤ n)
-    (hπ : ∀ i, i ∈ U ↔ (π i).1 < m) (ψ : StateVector n 2) (x x' : Config n 2) :
+    (hπ : ∀ i, i ∈ U ↔ (π i).val < m) (ψ : StateVector n 2) (x x' : Config n 2) :
     red U (proj ψ) x x' = (if restPart π hm x = restPart π hm x' then 1 else 0) *
       reducedDensityFirst m hm (permuteState π ψ) (firstPart π hm x) (firstPart π hm x') := by
   have hR : reducedDensityFirst m hm (permuteState π ψ) (firstPart π hm x) (firstPart π hm x') =

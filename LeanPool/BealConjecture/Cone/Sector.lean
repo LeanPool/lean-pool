@@ -44,7 +44,7 @@ theorem mem_iff {s : ℝ} : s ∈ I ↔ I.lo ≤ s ∧ s ≤ I.hi := Iff.rfl
 
 instance : PartialOrder Sector := PartialOrder.lift _ SetLike.coe_injective
 
-instance : IsConcreteLE Sector ℝ := ⟨Iff.rfl⟩
+instance instIsConcreteLEReal : IsMemLE Sector ℝ := ⟨Iff.rfl⟩
 
 theorem le_iff : I ≤ J ↔ J.lo ≤ I.lo ∧ I.hi ≤ J.hi := Set.Icc_subset_Icc_iff I.lt.le
 

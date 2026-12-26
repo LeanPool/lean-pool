@@ -293,9 +293,9 @@ theorem passageLift_active_time (hc : 0 < D.cellScaleSq G.level)
 /-- The passage lift minus its input is the glued lift of the positive coefficients. -/
 theorem passageLift_positive_difference (hc : 0 < D.cellScaleSq G.level)
     (hτ : 0 < ocTau D.α D.q D.Λ G.level) (hρ : liftLength D G.level ≠ 0) (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G G.level N H sX sZ CcT)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) (t : ℝ) (x : Vec 2)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) (t : ℝ) (x : Vec 2)
     (v : CompIn G.comps) :
     passageLift D G.level N H CcT a t x v - a t x v =
       passageLift D G.level N H (positiveLiftCoefficients CcT) a t x v := by
@@ -322,9 +322,9 @@ theorem passageLift_positive_difference (hc : 0 < D.cellScaleSq G.level)
 theorem passageLift_positive_eq_native
     (slotLifts : ∀ slot : OddSlot, NativeSlotLift G slot π H N K k L CG Cw Cj S)
     (hc : 0 < D.cellScaleSq G.level) (hτ : 0 < ocTau D.α D.q D.Λ G.level) (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G G.level N H sX sZ CcT)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) (t : ℝ) (x : Vec 2) :
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) (t : ℝ) (x : Vec 2) :
     passageLift D G.level N H (positiveLiftCoefficients CcT) a t x = gluedLift
       (ocObsPulses D.α D.q D.Λ G.level t t) (fun j => ocCutoff D.α D.q D.Λ G.level j)
       (D.cellScaleSq G.level) (liftLength D G.level) (D.eps G.level)
@@ -358,9 +358,9 @@ theorem passageLift_positive_word_bound
       ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y t)
         (P₀ + N) C (liftLength D G.level))
     (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G G.level N H sX sZ CcT)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a t)) (hp : IsZ2Periodic (a t))
     (β : DerivativeWord2 r) (x : Vec 2) :
     D.eps G.level ^ r * ‖orderedDerivative β (compField π
@@ -494,9 +494,9 @@ theorem passageLift_positive_partial_bound
       ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y t)
         (P₀ + N) C (liftLength D G.level))
     (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G G.level N H sX sZ CcT)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a t)) (hp : IsZ2Periodic (a t))
     (β : Fin 2 → ℕ) (hβ : β 0 + β 1 ≤ P₀) (x : Vec 2) :
     D.eps G.level ^ (β 0 + β 1) * ‖partialDerivative β (compField π
@@ -1146,9 +1146,9 @@ theorem retainedLift_at_stage
       ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y t)
         (K + N) Cχ (liftLength D G.level))
     (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G G.level N H sX sZ CcT)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
     (hg : ContDiff ℝ ((K + N : ℕ) : ℕ∞) (g t)) (hgp : IsZ2Periodic (g t))
     {s μ Cin Csc : ℝ} (hCin : 0 ≤ Cin) (P : ℝ≥0∞)
     (hKS : ∀ x, ENNReal.ofReal (∑ γ ∈ multiIndicesBetween 1 (K + N),

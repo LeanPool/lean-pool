@@ -219,7 +219,7 @@ theorem game_adj_iff_fill (hr : Function.Injective r) {k : ℕ} {u w : V}
 /-- For the natural order on `Fin n`, the final graph of the elimination game is `fill`. -/
 theorem game_eq_fill {n : ℕ} (G : SimpleGraph (Fin n)) : game G Fin.val n = fill G Fin.val := by
   ext u w
-  exact game_adj_iff_fill Fin.val_injective (by have := u.2; omega)
+  exact game_adj_iff_fill Fin.val_injective (by have := u.isLt; omega)
 
 /-! ### Relabeling -/
 

@@ -78,7 +78,7 @@ theorem P4250T2PrecursorRootSeparation
       simpa only [hxa] using ha
     · intro a ha b hb V E _ _
       exact realPoint_injective ((hcount a ha).2.trans (hcount b hb).2.symm)
-  · have hnonempty : cert.O.cells.Nonempty := Finset.nonempty_iff_ne_empty.mpr hO
+  · have hnonempty : cert.O.cells.Nonempty := Finset.ne_empty_iff_nonempty.symm.mpr hO
     obtain ⟨hRW, hroots, hcount⟩ :=
       P4339T1PositivePrecursorRoots C q cfg T cert hlat D P hD hP hnonempty
     refine ⟨hRW, hroots, ?_, ?_, ?_⟩

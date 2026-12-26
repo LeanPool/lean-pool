@@ -120,7 +120,7 @@ private lemma map_intPoly_eq_nat_smul_of_coeff {n : ℕ}
 private lemma eval_bind1_affine_int {n : ℕ}
     (P : MvPolynomial (Fin n) ℤ) (D : ℕ) (r y : Fin n → ℤ) :
     MvPolynomial.eval y
-      (MvPolynomial.bind₁ (fun j : Fin n =>
+      (MvPolynomial.aeval (fun j : Fin n =>
         MvPolynomial.C (D : ℤ) * MvPolynomial.X j + MvPolynomial.C (r j)) P) =
     MvPolynomial.eval (fun j : Fin n => (D : ℤ) * y j + r j) P := by
   induction P using MvPolynomial.induction_on with
@@ -370,12 +370,12 @@ theorem integerValued_polynomial_ring_not_uniqueFactorization :
       simp_all
   have hnotdivx : ¬ (2 : IntegerValuedPoly 1) ∣ x := by
     rintro ⟨q, hq⟩
-    obtain ⟨z, hz⟩ := q.2 (fun _ : Fin 1 => (1 : ℤ))
+    obtain ⟨z, hz⟩ := q.property (fun _ : Fin 1 => (1 : ℤ))
     have h :=
       congrArg
         (fun p : RatPoly 1 => eval (fun _ : Fin 1 => (1 : ℚ)) p)
         (congrArg Subtype.val hq)
-    have hz' : eval (fun _ : Fin 1 => (1 : ℚ)) q.1 = (z : ℚ) := hz
+    have hz' : eval (fun _ : Fin 1 => (1 : ℚ)) q.val = (z : ℚ) := hz
     have hrat :
         (1 : ℚ) =
           (eval (fun _ : Fin 1 => (1 : ℚ))
@@ -392,13 +392,13 @@ theorem integerValued_polynomial_ring_not_uniqueFactorization :
     omega
   have hnotdivxm1 : ¬ (2 : IntegerValuedPoly 1) ∣ x - 1 := by
     rintro ⟨q, hq⟩
-    obtain ⟨z, hz⟩ := q.2 (fun _ : Fin 1 => (0 : ℤ))
+    obtain ⟨z, hz⟩ := q.property (fun _ : Fin 1 => (0 : ℤ))
     have h :=
       congrArg
         (fun p : RatPoly 1 => eval (fun _ : Fin 1 => (0 : ℚ)) p)
         (congrArg Subtype.val hq)
-    have hz' : eval (fun _ : Fin 1 => (0 : ℚ)) q.1 = (z : ℚ) := hz
-    have hz0 : constantCoeff (q.1 : RatPoly 1) = (z : ℚ) := by
+    have hz' : eval (fun _ : Fin 1 => (0 : ℚ)) q.val = (z : ℚ) := hz
+    have hz0 : constantCoeff (q.val : RatPoly 1) = (z : ℚ) := by
       simpa using hz'
     have hrat :
         (-1 : ℚ) =
@@ -417,14 +417,14 @@ theorem integerValued_polynomial_ring_not_uniqueFactorization :
     exact (hp.not_dvd_mul hnotdivx hnotdivxm1) hdivprod
   have isUnit_of_val_C_int :
       ∀ (p : IntegerValuedPoly 1) (z : ℤ),
-        p.1 = (C (z : ℚ) : RatPoly 1) → IsUnit z → IsUnit p := by
+        p.val = (C (z : ℚ) : RatPoly 1) → IsUnit z → IsUnit p := by
     intro p z hp hzunit
     rw [isUnit_iff_dvd_one]
     obtain ⟨w, hw⟩ := (isUnit_iff_dvd_one.mp hzunit)
     refine ⟨⟨(C (w : ℚ) : RatPoly 1), ?_⟩, ?_⟩
     · simp_all
     · apply Subtype.ext
-      change (1 : RatPoly 1) = p.1 * C (w : ℚ)
+      change (1 : RatPoly 1) = p.val * C (w : ℚ)
       rw [hp]
       have hwq : (1 : ℚ) = (z : ℚ) * (w : ℚ) := by
         exact_mod_cast hw
@@ -439,56 +439,56 @@ theorem integerValued_polynomial_ring_not_uniqueFactorization :
     · intro hunit
       exact hnotdivx (hunit.dvd : (2 : IntegerValuedPoly 1) ∣ x)
     · intro a c hac
-      have hacv : (a.1 : RatPoly 1) * c.1 = (C (2 : ℚ) : RatPoly 1) := by
+      have hacv : (a.val : RatPoly 1) * c.val = (C (2 : ℚ) : RatPoly 1) := by
         have h := congrArg Subtype.val hac
         have htwo :
             (((2 : IntegerValuedPoly 1) : RatPoly 1)) = (C (2 : ℚ) : RatPoly 1) := by
           rfl
         simpa [htwo] using h.symm
-      have hprod_ne : (a.1 * c.1 : RatPoly 1) ≠ 0 := by
+      have hprod_ne : (a.val * c.val : RatPoly 1) ≠ 0 := by
         simp_all
-      have ha_ne : (a.1 : RatPoly 1) ≠ 0 := by
+      have ha_ne : (a.val : RatPoly 1) ≠ 0 := by
         intro ha
         exact hprod_ne (by simp [ha])
-      have hc_ne : (c.1 : RatPoly 1) ≠ 0 := by
+      have hc_ne : (c.val : RatPoly 1) ≠ 0 := by
         intro hc
         exact hprod_ne (by simp [hc])
       have htd :=
         MvPolynomial.totalDegree_mul_of_isDomain
-          (f := (a.1 : RatPoly 1)) (g := (c.1 : RatPoly 1)) ha_ne hc_ne
-      have hsum : (a.1 : RatPoly 1).totalDegree + (c.1 : RatPoly 1).totalDegree = 0 := by
+          (f := (a.val : RatPoly 1)) (g := (c.val : RatPoly 1)) ha_ne hc_ne
+      have hsum : (a.val : RatPoly 1).totalDegree + (c.val : RatPoly 1).totalDegree = 0 := by
         simp_all
-      have ha_td0 : (a.1 : RatPoly 1).totalDegree = 0 := by omega
-      have hc_td0 : (c.1 : RatPoly 1).totalDegree = 0 := by omega
-      have ha_const : (a.1 : RatPoly 1) = C (constantCoeff (a.1 : RatPoly 1)) := by
+      have ha_td0 : (a.val : RatPoly 1).totalDegree = 0 := by omega
+      have hc_td0 : (c.val : RatPoly 1).totalDegree = 0 := by omega
+      have ha_const : (a.val : RatPoly 1) = C (constantCoeff (a.val : RatPoly 1)) := by
         exact MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp ha_td0
-      have hc_const : (c.1 : RatPoly 1) = C (constantCoeff (c.1 : RatPoly 1)) := by
+      have hc_const : (c.val : RatPoly 1) = C (constantCoeff (c.val : RatPoly 1)) := by
         exact MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp hc_td0
-      obtain ⟨za, hza⟩ := a.2 (fun _ : Fin 1 => (0 : ℤ))
-      obtain ⟨zc, hzc⟩ := c.2 (fun _ : Fin 1 => (0 : ℤ))
-      have hza_eval : eval (fun _ : Fin 1 => (0 : ℚ)) (a.1 : RatPoly 1) = (za : ℚ) := hza
-      have hzc_eval : eval (fun _ : Fin 1 => (0 : ℚ)) (c.1 : RatPoly 1) = (zc : ℚ) := hzc
+      obtain ⟨za, hza⟩ := a.property (fun _ : Fin 1 => (0 : ℤ))
+      obtain ⟨zc, hzc⟩ := c.property (fun _ : Fin 1 => (0 : ℤ))
+      have hza_eval : eval (fun _ : Fin 1 => (0 : ℚ)) (a.val : RatPoly 1) = (za : ℚ) := hza
+      have hzc_eval : eval (fun _ : Fin 1 => (0 : ℚ)) (c.val : RatPoly 1) = (zc : ℚ) := hzc
       have hza_eval_const :
-          eval (fun _ : Fin 1 => (0 : ℚ)) (a.1 : RatPoly 1) =
-            constantCoeff (a.1 : RatPoly 1) := by
+          eval (fun _ : Fin 1 => (0 : ℚ)) (a.val : RatPoly 1) =
+            constantCoeff (a.val : RatPoly 1) := by
         rw [ha_const]
         simp
       have hzc_eval_const :
-          eval (fun _ : Fin 1 => (0 : ℚ)) (c.1 : RatPoly 1) =
-            constantCoeff (c.1 : RatPoly 1) := by
+          eval (fun _ : Fin 1 => (0 : ℚ)) (c.val : RatPoly 1) =
+            constantCoeff (c.val : RatPoly 1) := by
         rw [hc_const]
         simp
-      have hza_coeff : constantCoeff (a.1 : RatPoly 1) = (za : ℚ) := by
+      have hza_coeff : constantCoeff (a.val : RatPoly 1) = (za : ℚ) := by
         exact hza_eval_const.symm.trans hza_eval
-      have hzc_coeff : constantCoeff (c.1 : RatPoly 1) = (zc : ℚ) := by
+      have hzc_coeff : constantCoeff (c.val : RatPoly 1) = (zc : ℚ) := by
         exact hzc_eval_const.symm.trans hzc_eval
-      have ha_const_z : a.1 = (C (za : ℚ) : RatPoly 1) := by
+      have ha_const_z : a.val = (C (za : ℚ) : RatPoly 1) := by
         rw [ha_const, hza_coeff]
-      have hc_const_z : c.1 = (C (zc : ℚ) : RatPoly 1) := by
+      have hc_const_z : c.val = (C (zc : ℚ) : RatPoly 1) := by
         rw [hc_const, hzc_coeff]
       have hccprod := congrArg (fun p : RatPoly 1 => constantCoeff p) hacv
       have hratprod :
-          constantCoeff (a.1 : RatPoly 1) * constantCoeff (c.1 : RatPoly 1) =
+          constantCoeff (a.val : RatPoly 1) * constantCoeff (c.val : RatPoly 1) =
             (2 : ℚ) := by
         simpa using hccprod
       have hintprod : za * zc = (2 : ℤ) := by

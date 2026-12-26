@@ -43,7 +43,7 @@ theorem summable_ideal_absNorm_rpow {σ : ℝ} (hσ : 1 < σ) :
           (fun y : {I : Ideal (𝓞 K) // absNorm I = 0} ↦
             (absNorm (y : Ideal (𝓞 K)) : ℝ) ^ (-σ)) = 0 := by
         funext y
-        rw [y.2]
+        rw [y.property]
         simp [ne_of_gt (zero_lt_one.trans hσ)]
       rw [hzero]
       change (∑' _ : {I : Ideal (𝓞 K) // absNorm I = 0}, (0 : ℝ)) = 0

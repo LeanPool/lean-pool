@@ -51,7 +51,7 @@ omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X
 theorem wholeAfter_shift (a t : ℝ) (f : RegularPath X) :
     wholeAfter t (timeShift a f)=wholeAfter (a+t) f := by
   funext q
-  change f.1 (q.val+t+a)=f.1 (q.val+(a+t))
+  change f.val (q.val+t+a)=f.val (q.val+(a+t))
   exact congrArg f.val (by ring)
 
 /-- Times in the specified set from which the whole future belongs to the test event. -/

@@ -560,8 +560,8 @@ theorem sourceFluxComponentCoefficient_parameter_measurable (edge : ConstituentE
   intro u _
   apply Finset.measurable_sum
   intro d _
-  have hc (γ : Constituent d.1 (h u) (h v)) (hγ : γ ∈ edge v u d) :
-      Measurable (fun t => ∑ α : DerivativeWord2 (d.1 - 1),
+  have hc (γ : Constituent d.val (h u) (h v)) (hγ : γ ∈ edge v u d) :
+      Measurable (fun t => ∑ α : DerivativeWord2 (d.val - 1),
         γ.coeff α (τ t) X z k • γ.map
           (covariantListCoefficients η (List.ofFn α) (fun Y y => Φ t Y y u) j X z)) := by
     apply Finset.measurable_sum
@@ -571,15 +571,15 @@ theorem sourceFluxComponentCoefficient_parameter_measurable (edge : ConstituentE
       by_cases hj : j ≤ (List.ofFn α).length
       · refine covariantListCoefficient_parameter_measurable_reserve η (List.ofFn α)
           (fun t Y y => Φ t Y y u) (fun Y y => hm Y y u) j hj (fun t => ?_) X z
-        have hd := (Finset.mem_Icc.mp d.2).2
-        have hlen : (List.ofFn α).length = d.1 - 1 := List.length_ofFn
+        have hd := (Finset.mem_Icc.mp d.property).2
+        have hlen : (List.ofFn α).length = d.val - 1 := List.length_ofFn
         exact (hf t u).mono le_rfl (by omega)
       · simp only [covariantListCoefficients_above_degree η (List.ofFn α) _ j (by omega)]
         exact measurable_const
     exact ((measurable_pi_apply k).comp (hΓ v u d γ hγ α X z)).smul
       (γ.map.continuous.measurable.comp hw)
   have hl := List.measurable_fun_sum
-    ((edge v u d).map fun γ => fun t => ∑ α : DerivativeWord2 (d.1 - 1),
+    ((edge v u d).map fun γ => fun t => ∑ α : DerivativeWord2 (d.val - 1),
       γ.coeff α (τ t) X z k • γ.map
         (covariantListCoefficients η (List.ofFn α) (fun Y y => Φ t Y y u) j X z))
     (by intro f hf'; obtain ⟨γ, hγ, rfl⟩ := List.mem_map.mp hf'; exact hc γ hγ)

@@ -33,7 +33,7 @@ namespace QED.WickModel
 flavor, since the free propagator `⟨Ψ_f Ψ_bar_g⟩` vanishes unless `f = g` (decision D-22). -/
 def Preserves {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contraction nf nA κ)
     (φ : Flavoring κ) : Prop :=
-  ∀ a, fermionFlavor φ (C.1.1 a) = fermionFlavor φ a
+  ∀ a, fermionFlavor φ (C.val.1 a) = fermionFlavor φ a
 
 end QED.WickModel
 

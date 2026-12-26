@@ -206,7 +206,7 @@ private lemma det_block (d : Radial) (r) : (d.block r).det = d.det r := by
         ∘ₗ shear r := by
     apply LinearMap.ext
     intro v
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, split_shear,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, split_shear,
       ContinuousLinearMap.coe_coe, Radial.block_apply]
     rfl
   have hc := LinearMap.det_conj ((diag2 (d.d0 r) (d.d1 r)).prodMap d.d2.toLinearMap) split4.symm

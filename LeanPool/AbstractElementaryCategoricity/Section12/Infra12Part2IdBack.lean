@@ -50,10 +50,10 @@ theorem infra_12_2_id_back {K : AbstractElementaryClass.{u}}
     (z₂ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
     (h₂ : PlacedMatch SD h μ Tm.E incl₂ (pY.iso Finset.univ) x z₂ κ)
     (hXJ : Model.card (X.vertex Finset.univ) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ)))
-    {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
+    {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier)
     (rq : γ → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrq : ∀ i, Tm.E.realize (rq i) = pY.iso Finset.univ
-      (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
+      (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.val (occ i).1.property (occ i).2)))
     (hγ : #γ ≤ κ) (hlt : #(ζ ⊕ γ) < μ)
     (hN : Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)))
       (Sum.elim z₂ (fun i => SupportTerm.along incl₂ (rq i))))

@@ -202,10 +202,12 @@ theorem range_le_iff_exists_mul [CommSemiring K] [Fintype n] [Fintype p]
 
 section rank
 
-variable [Field K] [Fintype n] [Fintype p]
+variable [Field K] [Fintype p]
 
-theorem exists_factor_cols (g : p → n) (h : A.rank ≤ (A.submatrix id g).rank) :
+theorem exists_factor_cols [Finite n] (g : p → n) (h : A.rank ≤ (A.submatrix id g).rank) :
     ∃ Y : Matrix p n K, A.submatrix id g * Y = A := by
+  let := Fintype.ofFinite n
+  rw [← A.finrank_range_mulVecLin, ← (A.submatrix id g).finrank_range_mulVecLin] at h
   rw [← range_le_iff_exists_mul]
   refine ge_of_eq (Submodule.eq_of_le_of_finrank_le ?_ h)
   exact (range_le_iff_exists_mul ..).mpr ⟨_, mul_basisMap A g⟩
@@ -215,7 +217,7 @@ section
 variable [DecidableEq p]
 
 /-- The skeleton decomposition by a full-rank minor. -/
-theorem skeleton (hr : A.rank ≤ Fintype.card p) {f : p → m} {g : p → n}
+theorem skeleton [Finite n] (hr : A.rank ≤ Fintype.card p) {f : p → m} {g : p → n}
     (h : (A.submatrix f g).det ≠ 0) :
     A.submatrix id g * (A.submatrix f g)⁻¹ * A.submatrix f id = A := by
   obtain ⟨Y, hY⟩ := exists_factor_cols g
@@ -227,7 +229,7 @@ theorem skeleton (hr : A.rank ≤ Fintype.card p) {f : p → m} {g : p → n}
 
 variable [Fintype m]
 
-theorem le_rank_iff_op (A : Matrix m n K) :
+theorem le_rank_iff_op [Fintype n] (A : Matrix m n K) :
     Fintype.card p ≤ A.rank ↔
       ∃ L : Matrix p m K, ∃ R : Matrix n p K, L * A * R = 1 := by
   constructor
@@ -243,22 +245,20 @@ end
 
 variable [Fintype m]
 
-theorem op_to_rank (A : Matrix m n K) :
+theorem op_to_rank [Fintype n] (A : Matrix m n K) :
     ∃ L : Matrix (Fin A.rank) m K, ∃ R : Matrix n (Fin A.rank) K, L * A * R = 1 :=
   (le_rank_iff_op A).mp (Fintype.card_fin _).le
 
 omit [Fintype m] in
-theorem factor_rank [Finite m] (A : Matrix m n K) :
+theorem factor_rank [Finite m] [Finite n] (A : Matrix m n K) :
     ∃ X : Matrix m (Fin A.rank) K, ∃ Y : Matrix (Fin A.rank) n K, X * Y = A := by
-  let := Fintype.ofFinite m
   obtain ⟨f, g, h⟩ := (A.le_rank_iff_minor _).mp le_rfl
   exact ⟨_, _, skeleton (Fintype.card_fin _).ge h⟩
 
 omit [Fintype m] in
-theorem rank_le_iff_factor [Finite m] (A : Matrix m n K) :
+theorem rank_le_iff_factor [Finite m] [Finite n] (A : Matrix m n K) :
     A.rank ≤ Fintype.card p ↔
       ∃ X : Matrix m p K, ∃ Y : Matrix p n K, X * Y = A := by
-  let := Fintype.ofFinite m
   constructor
   · intro h
     obtain ⟨X, Y, e⟩ := factor_rank A
@@ -267,7 +267,7 @@ theorem rank_le_iff_factor [Finite m] (A : Matrix m n K) :
   · rintro ⟨X, Y, rfl⟩
     exact (X.rank_mul_le_left Y).trans X.rank_le_card_width
 
-variable {r : ℝ}
+variable [Fintype n] {r : ℝ}
 
 omit [Fintype m] in
 theorem LowRank.le_floor (h : LowRank r A) : A.rank ≤ ⌊r⌋₊ :=
@@ -360,9 +360,8 @@ theorem small_left (h : MaxMinor A f g) :
 
 end MaxMinor
 
-theorem exists_maxMinor [Finite m] [Fintype n] (hp : Fintype.card p ≤ A.rank) :
+theorem exists_maxMinor [Finite m] [Finite n] (hp : Fintype.card p ≤ A.rank) :
     ∃ f : p ↪ m, ∃ g : p ↪ n, MaxMinor A f g := by
-  let := Fintype.ofFinite m
   obtain ⟨u, v, h⟩ := A.exists_submatrix_det_ne_zero hp
   have : Nonempty ((p → m) × (p → n)) := ⟨(u, v)⟩
   obtain ⟨⟨f, g⟩, hfg⟩ := Finite.exists_max
@@ -375,29 +374,29 @@ end minor
 
 section
 
-variable [NormedField K] [Fintype m] [Fintype n] [Fintype p] {a r : ℝ}
+variable [NormedField K] [Fintype m] [Fintype p] {a r : ℝ}
 
 omit [Fintype m] in
 /-- Choose columns and a coefficient matrix with entries bounded by one.
 The coefficient matrix restricts to the identity on the chosen columns. -/
-theorem exists_interpolation [Finite m] [DecidableEq p] (hp : Fintype.card p = A.rank) :
+theorem exists_interpolation [Finite m] [Finite n] [DecidableEq p] (hp : Fintype.card p = A.rank) :
     ∃ g : p ↪ n, ∃ Y : Matrix p n K,
       A.submatrix id g * Y = A ∧ MatSmall 0 Y ∧ Y.submatrix id g = 1 := by
-  let := Fintype.ofFinite m
   obtain ⟨f, g, mm⟩ := exists_maxMinor hp.le
   refine ⟨g, _, ?_, mm.small_right, ?_⟩
   · rw [← Matrix.mul_assoc, skeleton hp.ge mm.ne_zero]
   · exact nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr mm.ne_zero)
 
 omit [Fintype m] in
-theorem factor_small [Finite m] (hs : MatSmall a A) (hp : A.rank ≤ Fintype.card p) :
+theorem factor_small [Finite m] [Finite n] (hs : MatSmall a A) (hp : A.rank ≤ Fintype.card p) :
     ∃ X : Matrix m p K, ∃ Y : Matrix p n K,
       X * Y = A ∧ MatSmall a X ∧ MatSmall 0 Y := by
-  let := Fintype.ofFinite m
   obtain ⟨g, Y, e, hY, _⟩ := exists_interpolation (A := A) (Fintype.card_fin _)
   obtain ⟨f⟩ := Function.Embedding.nonempty_of_card_le ((Fintype.card_fin _).trans_le hp)
   exact ⟨_, _, (extend_mul_extend f.injective _ _).trans e,
     (hs.submatrix _ _).extend_cols f.injective, hY.extend_rows f.injective⟩
+
+variable [Fintype n]
 
 omit [Fintype m] in
 theorem LowRank.factor_small [Finite m] (h : LowRank r A) (hs : MatSmall a A)
@@ -434,11 +433,12 @@ theorem MatSmall.blockDiagonal [NormedField K] (h : ∀ i, MatSmall a (P i)) :
   rw [← blockDiagonal'_submatrix_eq_blockDiagonal]
   exact (MatSmall.blockDiagonal' h).submatrix _ _
 
-variable [Fintype ι] [∀ i, Finite (μ i)] [∀ i, Fintype (ν i)] [Finite m] [Fintype n]
+variable [Fintype ι] [∀ i, Finite (μ i)] [Finite m]
 
-theorem rank_blockDiagonal' [Field K] (M : ∀ i, Matrix (μ i) (ν i) K) :
+theorem rank_blockDiagonal' [∀ i, Finite (ν i)] [Field K] (M : ∀ i, Matrix (μ i) (ν i) K) :
     (blockDiagonal' M).rank = ∑ i, (M i).rank := by
   let : ∀ i, Fintype (μ i) := fun i => Fintype.ofFinite (μ i)
+  let : ∀ i, Fintype (ν i) := fun i => Fintype.ofFinite (ν i)
   calc
     _ = Fintype.card (Σ i, Fin (M i).rank) := ?_
     _ = _ := by simp only [Fintype.card_sigma, Fintype.card_fin]
@@ -451,13 +451,14 @@ theorem rank_blockDiagonal' [Field K] (M : ∀ i, Matrix (μ i) (ν i) K) :
     rw [← blockDiagonal'_mul, ← blockDiagonal'_mul, ← blockDiagonal'_one]
     exact congrArg _ (funext e)
 
-theorem rank_blockDiagonal [Field K] (P : ι → Matrix m n K) :
+theorem rank_blockDiagonal [Finite n] [Field K] (P : ι → Matrix m n K) :
     (blockDiagonal P).rank = ∑ i, (P i).rank := by
-  let := Fintype.ofFinite m
   rw [← blockDiagonal'_submatrix_eq_blockDiagonal, ← rank_blockDiagonal' P]
   exact rank_submatrix _
     ((Equiv.prodComm m ι).trans (Equiv.sigmaEquivProd ι m).symm)
     ((Equiv.prodComm n ι).trans (Equiv.sigmaEquivProd ι n).symm)
+
+variable [∀ i, Fintype (ν i)] [Fintype n]
 
 theorem LowRank.blockDiagonal' [Field K] (h : ∀ i, LowRank (r i) (M i)) :
     LowRank (∑ i, r i) (blockDiagonal' M) := by

@@ -28,7 +28,7 @@ variable {X G ι : Type*} [TopologicalSpace X] [Group G]
 noncomputable section
 
 /-- Abbreviation for `⟨Subtype.val, continuous_subtype_val⟩`. -/
-abbrev subtypeMap (U : Set X) : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+abbrev subtypeMap (U : Set X) : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
 -- for overlaps
 /-- Abbreviation for `⟨Set.inclusion h, continuous_inclusion h⟩`. -/
 abbrev inclusion {U V : Set X} (h : U ⊆ V) : C(U, V) := ⟨Set.inclusion h, continuous_inclusion h⟩

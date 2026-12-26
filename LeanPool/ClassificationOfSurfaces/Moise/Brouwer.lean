@@ -152,19 +152,19 @@ private lemma fixedPointRayScale_eq_one_of_mem_sphere (p x : Plane) (hpx : p ≠
 private lemma continuous_fixedPointRayScale
     (f : Metric.closedBall (0 : Plane) 1 → Metric.closedBall (0 : Plane) 1)
     (hf : Continuous f) (hne : ∀ x, f x ≠ x) :
-    Continuous fun x ↦ fixedPointRayScale (f x).1 x.1 := by
-  have hfv : Continuous fun x ↦ (f x).1 := continuous_subtype_val.comp hf
-  have hxv : Continuous fun x : Metric.closedBall (0 : Plane) 1 ↦ x.1 :=
-    continuous_subtype_val
-  have hd : Continuous fun x ↦ x.1 - (f x).1 := hxv.sub hfv
-  have ha : Continuous fun x ↦ ⟪x.1 - (f x).1, x.1 - (f x).1⟫_ℝ := hd.inner hd
-  have hb : Continuous fun x ↦ ⟪(f x).1, x.1 - (f x).1⟫_ℝ := hfv.inner hd
-  have hc : Continuous fun x ↦ ⟪(f x).1, (f x).1⟫_ℝ := hfv.inner hfv
+    Continuous fun x ↦ fixedPointRayScale (f x).val x.val := by
+  have hfv : Continuous fun x ↦ (f x).val := continuous_subtypeVal.comp hf
+  have hxv : Continuous fun x : Metric.closedBall (0 : Plane) 1 ↦ x.val :=
+    continuous_subtypeVal
+  have hd : Continuous fun x ↦ x.val - (f x).val := hxv.sub hfv
+  have ha : Continuous fun x ↦ ⟪x.val - (f x).val, x.val - (f x).val⟫_ℝ := hd.inner hd
+  have hb : Continuous fun x ↦ ⟪(f x).val, x.val - (f x).val⟫_ℝ := hfv.inner hd
+  have hc : Continuous fun x ↦ ⟪(f x).val, (f x).val⟫_ℝ := hfv.inner hfv
   have hdisc : Continuous fun x ↦
-      ⟪(f x).1, x.1 - (f x).1⟫_ℝ ^ 2 +
-        ⟪x.1 - (f x).1, x.1 - (f x).1⟫_ℝ * (1 - ⟪(f x).1, (f x).1⟫_ℝ) :=
+      ⟪(f x).val, x.val - (f x).val⟫_ℝ ^ 2 +
+        ⟪x.val - (f x).val, x.val - (f x).val⟫_ℝ * (1 - ⟪(f x).val, (f x).val⟫_ℝ) :=
     hb.pow 2 |>.add (ha.mul (continuous_const.sub hc))
-  have hdenom : ∀ x, ⟪x.1 - (f x).1, x.1 - (f x).1⟫_ℝ ≠ 0 := by
+  have hdenom : ∀ x, ⟪x.val - (f x).val, x.val - (f x).val⟫_ℝ ≠ 0 := by
     intro x
     apply inner_self_ne_zero.mpr
     apply sub_ne_zero.mpr
@@ -172,15 +172,15 @@ private lemma continuous_fixedPointRayScale
     apply hne x
     exact Subtype.ext h.symm
   change Continuous fun x ↦
-    (-⟪(f x).1, x.1 - (f x).1⟫_ℝ +
-      Real.sqrt (⟪(f x).1, x.1 - (f x).1⟫_ℝ ^ 2 +
-        ⟪x.1 - (f x).1, x.1 - (f x).1⟫_ℝ *
-          (1 - ⟪(f x).1, (f x).1⟫_ℝ))) /
-      ⟪x.1 - (f x).1, x.1 - (f x).1⟫_ℝ
+    (-⟪(f x).val, x.val - (f x).val⟫_ℝ +
+      Real.sqrt (⟪(f x).val, x.val - (f x).val⟫_ℝ ^ 2 +
+        ⟪x.val - (f x).val, x.val - (f x).val⟫_ℝ *
+          (1 - ⟪(f x).val, (f x).val⟫_ℝ))) /
+      ⟪x.val - (f x).val, x.val - (f x).val⟫_ℝ
   have hsqrt : Continuous fun x ↦
-      Real.sqrt (⟪(f x).1, x.1 - (f x).1⟫_ℝ ^ 2 +
-        ⟪x.1 - (f x).1, x.1 - (f x).1⟫_ℝ *
-          (1 - ⟪(f x).1, (f x).1⟫_ℝ)) := by
+      Real.sqrt (⟪(f x).val, x.val - (f x).val⟫_ℝ ^ 2 +
+        ⟪x.val - (f x).val, x.val - (f x).val⟫_ℝ *
+          (1 - ⟪(f x).val, (f x).val⟫_ℝ)) := by
     exact Real.continuous_sqrt.comp hdisc
   exact (hb.neg.add hsqrt).div ha hdenom
 
@@ -194,37 +194,37 @@ theorem brouwer_fixed_point_planeClosedUnitBall
     intro x hx
     exact hfixed ⟨x, hx⟩
   let r : Metric.closedBall (0 : Plane) 1 → Metric.sphere (0 : Plane) 1 := fun x ↦
-    ⟨(f x).1 + fixedPointRayScale (f x).1 x.1 • (x.1 - (f x).1), by
+    ⟨(f x).val + fixedPointRayScale (f x).val x.val • (x.val - (f x).val), by
       apply fixedPointRayEndpoint_mem_sphere
       · intro heq
         apply hne x
         exact Subtype.ext heq
-      · have hp := (f x).2
+      · have hp := (f x).property
         rw [Metric.mem_closedBall, dist_zero_right] at hp
         exact hp⟩
   apply no_retraction_planeClosedUnitBall
   refine ⟨r, ?_, ?_⟩
   · apply Continuous.subtype_mk
-    have hfv : Continuous fun x ↦ (f x).1 := continuous_subtype_val.comp hf
-    have hxv : Continuous fun x : Metric.closedBall (0 : Plane) 1 ↦ x.1 :=
-      continuous_subtype_val
+    have hfv : Continuous fun x ↦ (f x).val := continuous_subtypeVal.comp hf
+    have hxv : Continuous fun x : Metric.closedBall (0 : Plane) 1 ↦ x.val :=
+      continuous_subtypeVal
     exact hfv.add ((continuous_fixedPointRayScale f hf hne).smul (hxv.sub hfv))
   · intro z
     apply Subtype.ext
     let x : Metric.closedBall (0 : Plane) 1 :=
-      ⟨z.1, Metric.mem_closedBall.mpr z.2.le⟩
-    have hpx : (f x).1 ≠ z.1 := by
+      ⟨z.val, Metric.mem_closedBall.mpr z.property.le⟩
+    have hpx : (f x).val ≠ z.val := by
       intro heq
       apply hne x
       exact Subtype.ext heq
-    have hp : ‖(f x).1‖ ≤ 1 := by
-      have hp := (f x).2
+    have hp : ‖(f x).val‖ ≤ 1 := by
+      have hp := (f x).property
       rw [Metric.mem_closedBall, dist_zero_right] at hp
       exact hp
-    have hz : ‖z.1‖ = 1 := by
-      exact mem_sphere_zero_iff_norm.mp z.2
-    have hscale := fixedPointRayScale_eq_one_of_mem_sphere (f x).1 z.1 hpx hp hz
-    change (f x).1 + fixedPointRayScale (f x).1 z.1 • (z.1 - (f x).1) = z.1
+    have hz : ‖z.val‖ = 1 := by
+      exact mem_sphere_zero_iff_norm.mp z.property
+    have hscale := fixedPointRayScale_eq_one_of_mem_sphere (f x).val z.val hpx hp hz
+    change (f x).val + fixedPointRayScale (f x).val z.val • (z.val - (f x).val) = z.val
     rw [hscale, one_smul]
     abel
 

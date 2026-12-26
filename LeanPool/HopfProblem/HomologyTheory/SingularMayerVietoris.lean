@@ -87,11 +87,11 @@ private theorem ext {s t : SimplexSet S ι} (h : (s : ι → S) = t) : s = t :=
 
 @[simp]
 private theorem zero_le (s : SimplexSet S ι) (x : ι) : 0 ≤ s x :=
-  s.2.1 x
+  s.property.1 x
 
 @[simp]
 private theorem sum_eq_one (s : SimplexSet S ι) : ∑ x, s x = 1 :=
-  s.2.2
+  s.property.2
 
 @[simp]
 private theorem add_eq_one (s : SimplexSet S (Fin 2)) : s 0 + s 1 = 1 := by
@@ -240,18 +240,18 @@ to `0` and the vertex at `1` to `1`. -/
 @[simps! -fullyApplied]
 private noncomputable def homeomorphUnitInterval : SimplexSet ℝ (Fin 2) ≃ₜ unitInterval where
   toFun f :=
-    ⟨f.1 1, f.2.1 _, f.2.2 ▸ Finset.single_le_sum (fun i _ => f.2.1 i) (Finset.mem_univ _)⟩
-  invFun x := ⟨![1 - x, x], Fin.forall_fin_two.2 ⟨sub_nonneg.2 x.2.2, x.2.1⟩, by simp⟩
+    ⟨f.val 1, f.property.1 _, f.property.2 ▸ Finset.single_le_sum (fun i _ => f.property.1 i) (Finset.mem_univ _)⟩
+  invFun x := ⟨![1 - x, x], Fin.forall_fin_two.2 ⟨sub_nonneg.2 x.property.2, x.property.1⟩, by simp⟩
   left_inv f :=
     Subtype.ext <| funext <| Fin.forall_fin_two.2 <| by
-      simp [← (show f.1 0 + f.1 1 = 1 by simpa using f.2.2)]
+      simp [← (show f.val 0 + f.val 1 = 1 by simpa using f.property.2)]
   right_inv x := Subtype.ext rfl
-  continuous_toFun := .subtype_mk ((continuous_apply 1).comp continuous_subtype_val) _
+  continuous_toFun := .subtype_mk ((continuous_apply 1).comp continuous_subtypeVal) _
   continuous_invFun := by
     apply Continuous.subtype_mk
     exact
       continuous_pi <|
-        Fin.forall_fin_two.2 ⟨continuous_const.sub continuous_subtype_val, continuous_subtype_val⟩
+        Fin.forall_fin_two.2 ⟨continuous_const.sub continuous_subtypeVal, continuous_subtypeVal⟩
 
 @[simp]
 private theorem homeomorphUnitInterval_zero :
@@ -283,7 +283,7 @@ private theorem FirstHurewicz.simplexFace_apply (n : ℕ) (i : Fin (n + 2)) (s :
 private def FirstHurewicz.simplexCoordinate (n : ℕ) (i : Fin (n + 1)) : C(Simplex n, unitInterval)
     where
   toFun s := ⟨s i, SimplexSet.zero_le s i, SimplexSet.le_one s i⟩
-  continuous_toFun := ((continuous_apply i).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((continuous_apply i).comp continuous_subtypeVal).subtype_mk _
 
 @[simp]
 private theorem FirstHurewicz.simplexFace_apply_self (n : ℕ) (i : Fin (n + 2)) (s : Simplex n) :
@@ -419,8 +419,8 @@ private def FirstHurewicz.concatTime : C(Simplex 2, unitInterval)
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact
-      ((continuous_apply (1 : Fin 3)).comp continuous_subtype_val).div_const 2 |>.add
-        ((continuous_apply (2 : Fin 3)).comp continuous_subtype_val)
+      ((continuous_apply (1 : Fin 3)).comp continuous_subtypeVal).div_const 2 |>.add
+        ((continuous_apply (2 : Fin 3)).comp continuous_subtypeVal)
 
 private def FirstHurewicz.concatSimplex {X : Type*} [TopologicalSpace X] {x y z : X} (p : Path x y)
     (q : Path y z) : C(Simplex 2, X) :=
@@ -506,12 +506,12 @@ private def FirstHurewicz.ofSimplex (n : ℕ) :
     C(Simplex n, Convexity.StdSimplex ℝ (Fin (n + 1))) where
   toFun s :=
     { weights := Finsupp.equivFunOnFinite.symm s.val
-      nonneg := fun i => by simpa using s.2.1 i
-      total := by simpa [Finsupp.sum_fintype] using s.2.2 }
+      nonneg := fun i => by simpa using s.property.1 i
+      total := by simpa [Finsupp.sum_fintype] using s.property.2 }
   continuous_toFun :=
     (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ (Fin (n + 1))).continuous_iff.mpr
       (by simpa only [Function.comp_def, Finsupp.coe_equivFunOnFinite_symm] using
-        continuous_subtype_val)
+        continuous_subtypeVal)
 
 private theorem FirstHurewicz.toSimplex_ofSimplex (n : ℕ) (s : Simplex n) :
     toSimplex n (ofSimplex n s) = s :=
@@ -533,7 +533,7 @@ private theorem FirstHurewicz.toSimplex_map {n m : ℕ} (f : Fin (n + 1) → Fin
   change (Convexity.StdSimplex.map f w).weights j =
     FunOnFinite.linearMap ℝ ℝ f (fun i => w.weights i) j
   rw [FunOnFinite.linearMap_apply_apply, Convexity.StdSimplex.weights_map,
-    Finsupp.mapDomain_fintype, Finsupp.coe_finsetSum, Finset.sum_apply, Finset.sum_filter]
+    Finsupp.mapDomain_fintype, FunLike.coe_sum, Finset.sum_apply, Finset.sum_filter]
   exact Finset.sum_congr rfl fun a _ => by simp only [Finsupp.single_apply]
 
 /-- Singular simplices, indexed as Mathlib's singular simplicial set indexes them. -/
@@ -694,7 +694,7 @@ private theorem FirstHurewicz.ChainHomology.shortCycleClass_surjective
 attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule in
 private theorem FirstHurewicz.ChainHomology.shortCycleClass_eq_zero_iff
     (S : CategoryTheory.ShortComplex (ModuleCat.{0} ℤ)) (c : ShortCycle S) :
-    shortCycleClass S c = 0 ↔ ∃ b : S.X₁, S.f b = c.1 := by
+    shortCycleClass S c = 0 ↔ ∃ b : S.X₁, S.f b = c.val := by
   have hinj : Function.Injective S.moduleCatHomologyIso.inv :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
   constructor
@@ -738,7 +738,7 @@ attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule
 private theorem FirstHurewicz.ChainHomology.shortHomologyToChainClass_cycleClass
     (S : CategoryTheory.ShortComplex (ModuleCat.{0} ℤ)) (c : ShortCycle S) :
     shortHomologyToChainClass S (shortCycleClass S c) =
-      (Submodule.Quotient.mk c.1 : ShortOpchains S) := by
+      (Submodule.Quotient.mk c.val : ShortOpchains S) := by
   have hcat :
     S.moduleCatLeftHomologyData.π ≫
         S.moduleCatHomologyIso.inv ≫ S.homologyι ≫ S.moduleCatOpcyclesIso.hom =
@@ -801,12 +801,12 @@ attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule
     FirstHurewicz.ChainHomology.shortOpchainsModule in
 private theorem
     FirstHurewicz.ChainHomology.cycleClass_eq_zero_iff (K : ChainComplex (ModuleCat.{0} ℤ) ℕ)
-    (c : Cycle1 K) : cycleClass K c = 0 ↔ ∃ b : K.X 2, (K.d 2 1).hom b = c.1 := by
+    (c : Cycle1 K) : cycleClass K c = 0 ↔ ∃ b : K.X 2, (K.d 2 1).hom b = c.val := by
   change shortCycleClass (K.sc 1) c = 0 ↔ _
   rw [shortCycleClass_eq_zero_iff]
   change
     (∃ b : K.X ((ComplexShape.down ℕ).prev 1),
-        (K.d ((ComplexShape.down ℕ).prev 1) 1).hom b = c.1) ↔
+        (K.d ((ComplexShape.down ℕ).prev 1) 1).hom b = c.val) ↔
       _
   have hp : (ComplexShape.down ℕ).prev 1 = 2 :=
     (ComplexShape.down ℕ).prev_eq' (by simp only [ComplexShape.down_Rel, Nat.reduceAdd])
@@ -904,7 +904,7 @@ attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule
     FirstHurewicz.ChainHomology.shortOpchainsModule FirstHurewicz.ChainHomology.opchainsModule in
 private theorem FirstHurewicz.ChainHomology.homologyToChainClass_cycleClass
     (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) (c : Cycle1 K) :
-    homologyToChainClass K (cycleClass K c) = chainClass K c.1 := by
+    homologyToChainClass K (cycleClass K c) = chainClass K c.val := by
   change opchainsEquiv K (shortHomologyToChainClass (K.sc 1) (shortCycleClass (K.sc 1) c)) = _
   rw [shortHomologyToChainClass_cycleClass]
   rfl
@@ -964,9 +964,9 @@ private def FirstHurewicz.mkCycle1 (X : Type) [TopologicalSpace X] (c : Chains X
   ChainHomology.mkCycle1 (singularComplex X) c hc
 
 private theorem FirstHurewicz.cycles1_boundary (X : Type) [TopologicalSpace X] (c : Cycles1 X) :
-    boundaryOne X c.1 = 0 := by
-  have hc := c.2
-  change ((singularComplex X).d 1 ((ComplexShape.down ℕ).next 1)).hom c.1 = 0 at hc
+    boundaryOne X c.val = 0 := by
+  have hc := c.property
+  change ((singularComplex X).d 1 ((ComplexShape.down ℕ).next 1)).hom c.val = 0 at hc
   have hn : (ComplexShape.down ℕ).next 1 = 0 :=
     (ComplexShape.down ℕ).next_eq' (by simp only [ComplexShape.down_Rel, zero_add])
   rw [hn] at hc
@@ -1013,7 +1013,7 @@ private theorem FirstHurewicz.homologyToChainClass_injective (X : Type) [Topolog
   ChainHomology.homologyToChainClass_injective (singularComplex X)
 
 private theorem FirstHurewicz.homologyToChainClass_cycleClass (X : Type) [TopologicalSpace X]
-    (c : Cycles1 X) : homologyToChainClass X (cycleClass X c) = chainClass X c.1 :=
+    (c : Cycles1 X) : homologyToChainClass X (cycleClass X c) = chainClass X c.val :=
   ChainHomology.homologyToChainClass_cycleClass (singularComplex X) c
 
 private def FirstHurewicz.homologyDesc (X : Type) [TopologicalSpace X] {M : Type*} [AddCommGroup M]
@@ -1037,7 +1037,7 @@ private theorem
     FirstHurewicz.homologyDescOfChain_cycleClass (X : Type) [TopologicalSpace X] {M : Type*}
     [AddCommGroup M] [Module ℤ M] (f : Chains X 1 →ₗ[ℤ] M)
     (hf : ∀ b : Chains X 2, f (boundaryTwo X b) = 0) (c : Cycles1 X) :
-    homologyDescOfChain X f hf (cycleClass X c) = f c.1 :=
+    homologyDescOfChain X f hf (cycleClass X c) = f c.val :=
   homologyDesc_cycleClass X (f.comp (cycleVal X)) hf c
 
 /-- The chain map on singular complexes induced by a continuous map. -/
@@ -1125,7 +1125,7 @@ private def
 attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule
     FirstHurewicz.ChainHomology.shortOpchainsModule FirstHurewicz.ChainHomology.opchainsModule in
 private theorem FirstHurewicz.ChainHomology.mapCycles_val {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ}
-    (F : K ⟶ L) (c : Cycle1 K) : (mapCycles F c).1 = (F.f 1).hom c.1 := by
+    (F : K ⟶ L) (c : Cycle1 K) : (mapCycles F c).val = (F.f 1).hom c.val := by
   have hcat :
     (K.sc 1).moduleCatCyclesIso.inv ≫
         CategoryTheory.ShortComplex.cyclesMap (shortMap F) ≫
@@ -1157,7 +1157,7 @@ private def FirstHurewicz.inducedCycles {X Y : Type} [TopologicalSpace X] [Topol
 
 private theorem
     FirstHurewicz.inducedCycles_val {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    (f : C(X, Y)) (c : Cycles1 X) : (inducedCycles f c).1 = inducedChain f 1 c.1 :=
+    (f : C(X, Y)) (c : Cycles1 X) : (inducedCycles f c).val = inducedChain f 1 c.val :=
   ChainHomology.mapCycles_val (singularChainMap f) c
 
 private theorem FirstHurewicz.inducedHomology_cycleClass {X Y : Type} [TopologicalSpace X]
@@ -1250,7 +1250,7 @@ private def SingularMayerVietoris.smallDifferential {X : Type} [TopologicalSpace
     (i j : ℕ) : smallChainSubmodule U V i →ₗ[ℤ] smallChainSubmodule U V j :=
   (((FirstHurewicz.singularComplex X).d i j).hom.comp
         (smallChainSubmodule U V i).subtype).codRestrict
-    _ (fun c => boundary_mem_small U V i j c.1 c.2)
+    _ (fun c => boundary_mem_small U V i j c.val c.property)
 
 private def SingularMayerVietoris.smallComplex {X : Type} [TopologicalSpace X] (U V : Set X) :
     ChainComplex (ModuleCat ℤ) ℕ
@@ -1264,7 +1264,7 @@ private def SingularMayerVietoris.smallComplex {X : Type} [TopologicalSpace X] (
     intro c
     apply Subtype.ext
     exact
-      congrArg (fun f : FirstHurewicz.Chains X i ⟶ FirstHurewicz.Chains X j => f.hom c.1)
+      congrArg (fun f : FirstHurewicz.Chains X i ⟶ FirstHurewicz.Chains X j => f.hom c.val)
         ((FirstHurewicz.singularComplex X).shape i j hij)
   d_comp_d' i j k hij
     hjk := by
@@ -1273,7 +1273,7 @@ private def SingularMayerVietoris.smallComplex {X : Type} [TopologicalSpace X] (
     intro c
     apply Subtype.ext
     exact
-      congrArg (fun f : FirstHurewicz.Chains X i ⟶ FirstHurewicz.Chains X k => f.hom c.1)
+      congrArg (fun f : FirstHurewicz.Chains X i ⟶ FirstHurewicz.Chains X k => f.hom c.val)
         ((FirstHurewicz.singularComplex X).d_comp_d i j k)
 
 private def SingularMayerVietoris.smallInclusion {X : Type} [TopologicalSpace X] (U V : Set X) :
@@ -1401,7 +1401,7 @@ private theorem FirstHurewicz.simplex_span_inter (X : Type) [TopologicalSpace X]
 
 private def SingularMayerVietoris.subtypeInclusion {X : Type} [TopologicalSpace X] (U : Set X) :
     C(U, X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def
     SingularMayerVietoris.restrictSimplex {X : Type} [TopologicalSpace X] (U : Set X) (n : ℕ)
@@ -1420,7 +1420,7 @@ private theorem SingularMayerVietoris.range_subtypeInclusion_comp {X : Type} [To
     (U : Set X) (n : ℕ) (σ : FirstHurewicz.SingularSimplex U n) :
     Set.range ((subtypeInclusion U).comp σ) ⊆ U := by
   rintro x ⟨p, rfl⟩
-  exact (σ p).2
+  exact (σ p).property
 
 @[simp]
 private theorem SingularMayerVietoris.restrictSimplex_inclusion {X : Type} [TopologicalSpace X]
@@ -1544,7 +1544,7 @@ private theorem SingularMayerVietoris.toSmall_jointly_surjective {X : Type} [Top
     ∃ x : FirstHurewicz.Chains U n,
       ∃ y : FirstHurewicz.Chains V n,
         ((toSmallLeft U V).f n).hom x + ((toSmallRight U V).f n).hom y = s := by
-  obtain ⟨c, hc, d, hd, hcd⟩ := Submodule.mem_sup.mp s.2
+  obtain ⟨c, hc, d, hd, hcd⟩ := Submodule.mem_sup.mp s.property
   rw [← subtypeInclusion_chain_range U n] at hc
   rw [← subtypeInclusion_chain_range V n] at hd
   obtain ⟨x, hx⟩ := hc
@@ -1554,7 +1554,7 @@ private theorem SingularMayerVietoris.toSmall_jointly_surjective {X : Type} [Top
   change
     FirstHurewicz.inducedChain (subtypeInclusion U) n x +
         FirstHurewicz.inducedChain (subtypeInclusion V) n y =
-      s.1
+      s.val
   rw [hx, hy]
   exact hcd
 
@@ -1636,7 +1636,7 @@ private theorem
   have hxy' :
     FirstHurewicz.inducedChain (subtypeInclusion U) n x =
       FirstHurewicz.inducedChain (subtypeInclusion V) n y :=
-    congrArg (fun s : (smallComplex U V).X n => s.1) hxy
+    congrArg (fun s : (smallComplex U V).X n => s.val) hxy
   have hy : FirstHurewicz.inducedChain (subtypeInclusion U) n x ∈ supportedChainSubmodule V n := by
     rw [hxy']
     exact subtypeInclusion_chain_mem V n y
@@ -2211,9 +2211,9 @@ private theorem SingularMayerVietoris.ModuleHomology.next_nat (n : ℕ) :
 attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule in
 private theorem SingularMayerVietoris.ModuleHomology.cycle_condition
     (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) (n : ℕ)
-    (c : SingularMayerVietoris.ModuleHomology.Cycle K n) : (K.d n (n - 1)).hom c.1 = 0 := by
+    (c : SingularMayerVietoris.ModuleHomology.Cycle K n) : (K.d n (n - 1)).hom c.val = 0 := by
   rw [← next_nat n]
-  exact c.2
+  exact c.property
 
 attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule in
 private def
@@ -2239,11 +2239,11 @@ attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule in
 private theorem SingularMayerVietoris.ModuleHomology.cycleClass_eq_zero_iff
     (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) (n : ℕ)
     (c : SingularMayerVietoris.ModuleHomology.Cycle K n) :
-    cycleClass K n c = 0 ↔ ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = c.1 := by
+    cycleClass K n c = 0 ↔ ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = c.val := by
   refine (FirstHurewicz.ChainHomology.shortCycleClass_eq_zero_iff (K.sc n) c).trans ?_
   change
     (∃ b : K.X ((ComplexShape.down ℕ).prev n),
-        (K.d ((ComplexShape.down ℕ).prev n) n).hom b = c.1) ↔
+        (K.d ((ComplexShape.down ℕ).prev n) n).hom b = c.val) ↔
       _
   rw [ChainComplex.prev]
 
@@ -2251,7 +2251,7 @@ attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule in
 private theorem SingularMayerVietoris.ModuleHomology.cycleClass_eq_iff
     (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) (n : ℕ)
     (c d : SingularMayerVietoris.ModuleHomology.Cycle K n) :
-    cycleClass K n c = cycleClass K n d ↔ ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = c.1 - d.1 := by
+    cycleClass K n c = cycleClass K n d ↔ ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = c.val - d.val := by
   simpa only [map_sub, sub_eq_zero, Submodule.coe_sub] using cycleClass_eq_zero_iff K n (c - d)
 
 attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule in
@@ -2280,7 +2280,7 @@ attribute [local instance] FirstHurewicz.ChainHomology.shortCycleModule in
 private theorem SingularMayerVietoris.ModuleHomology.mapCycles_val
     {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (f : L ⟶ K) (n : ℕ)
     (c : SingularMayerVietoris.ModuleHomology.Cycle L n) :
-    (mapCycles f n c).1 = (f.f n).hom c.1 := by
+    (mapCycles f n c).val = (f.f n).hom c.val := by
   have hcat :
     (L.sc n).moduleCatCyclesIso.inv ≫
         CategoryTheory.ShortComplex.cyclesMap (shortMap f n) ≫
@@ -2315,7 +2315,7 @@ private theorem SingularMayerVietoris.ModuleHomology.homologyMap_surjective_of_c
     (hlift :
       ∀ c : SingularMayerVietoris.ModuleHomology.Cycle K n,
         ∃ z : SingularMayerVietoris.ModuleHomology.Cycle L n,
-          ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = (c.1 : K.X n) - (f.f n).hom z.1) :
+          ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = (c.val : K.X n) - (f.f n).hom z.val) :
     Function.Surjective (HomologicalComplex.homologyMap f n).hom := by
   intro h
   obtain ⟨c, rfl⟩ := cycleClass_surjective K n h
@@ -2332,8 +2332,8 @@ private theorem SingularMayerVietoris.ModuleHomology.homologyMap_injective_of_bo
     (hlift :
       ∀ c : SingularMayerVietoris.ModuleHomology.Cycle L n,
         ∀ b : K.X (n + 1),
-          (K.d (n + 1) n).hom b = (f.f n).hom c.1 →
-            ∃ a : L.X (n + 1), (L.d (n + 1) n).hom a = c.1) :
+          (K.d (n + 1) n).hom b = (f.f n).hom c.val →
+            ∃ a : L.X (n + 1), (L.d (n + 1) n).hom a = c.val) :
     Function.Injective (HomologicalComplex.homologyMap f n).hom := by
   intro x y hxy
   obtain ⟨c, rfl⟩ := cycleClass_surjective L n x
@@ -2352,12 +2352,12 @@ private theorem SingularMayerVietoris.ModuleHomology.quasiIsoAt_of_cycle_boundar
     (hsurj :
       ∀ c : SingularMayerVietoris.ModuleHomology.Cycle K n,
         ∃ z : SingularMayerVietoris.ModuleHomology.Cycle L n,
-          ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = (c.1 : K.X n) - (f.f n).hom z.1)
+          ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = (c.val : K.X n) - (f.f n).hom z.val)
     (hinj :
       ∀ c : SingularMayerVietoris.ModuleHomology.Cycle L n,
         ∀ b : K.X (n + 1),
-          (K.d (n + 1) n).hom b = (f.f n).hom c.1 →
-            ∃ a : L.X (n + 1), (L.d (n + 1) n).hom a = c.1) :
+          (K.d (n + 1) n).hom b = (f.f n).hom c.val →
+            ∃ a : L.X (n + 1), (L.d (n + 1) n).hom a = c.val) :
     QuasiIsoAt f n := by
   rw [quasiIsoAt_iff_isIso_homologyMap]
   apply (CategoryTheory.ConcreteCategory.isIso_iff_bijective _).mpr
@@ -2372,13 +2372,13 @@ private theorem SingularMayerVietoris.ModuleHomology.quasiIso_of_cycle_boundary_
       ∀ n,
         ∀ c : SingularMayerVietoris.ModuleHomology.Cycle K n,
           ∃ z : SingularMayerVietoris.ModuleHomology.Cycle L n,
-            ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = (c.1 : K.X n) - (f.f n).hom z.1)
+            ∃ b : K.X (n + 1), (K.d (n + 1) n).hom b = (c.val : K.X n) - (f.f n).hom z.val)
     (hinj :
       ∀ n,
         ∀ c : SingularMayerVietoris.ModuleHomology.Cycle L n,
           ∀ b : K.X (n + 1),
-            (K.d (n + 1) n).hom b = (f.f n).hom c.1 →
-              ∃ a : L.X (n + 1), (L.d (n + 1) n).hom a = c.1) :
+            (K.d (n + 1) n).hom b = (f.f n).hom c.val →
+              ∃ a : L.X (n + 1), (L.d (n + 1) n).hom a = c.val) :
     QuasiIso f := by
   rw [quasiIso_iff]
   intro n
@@ -2418,11 +2418,11 @@ private theorem SingularMayerVietoris.ModuleHomology.quasiIso_of_injective_chain
     QuasiIso f := by
   apply quasiIso_of_cycle_boundary_lifting f
   · intro n c
-    obtain ⟨z, b, hb⟩ := hsurj n c.1 (cycle_condition K n c)
+    obtain ⟨z, b, hb⟩ := hsurj n c.val (cycle_condition K n c)
     refine ⟨mkCycle L n z ?_, b, hb⟩
-    exact cycle_of_boundary_relation f n (hf (n - 1)) c.1 (cycle_condition K n c) z b hb
+    exact cycle_of_boundary_relation f n (hf (n - 1)) c.val (cycle_condition K n c) z b hb
   · intro n c b hb
-    exact hinj n c.1 (cycle_condition L n c) b hb
+    exact hinj n c.val (cycle_condition L n c) b hb
 
 private def
     SingularMayerVietoris.affineSimplex {n p : ℕ} (v : Fin (n + 1) → FirstHurewicz.Simplex p) :
@@ -2437,7 +2437,7 @@ private def
     apply Continuous.subtype_mk
     exact
       continuous_finsetSum _
-        (fun i _ => ((continuous_apply i).comp continuous_subtype_val).smul continuous_const)
+        (fun i _ => ((continuous_apply i).comp continuous_subtypeVal).smul continuous_const)
 
 @[simp]
 private theorem SingularMayerVietoris.affineSimplex_coordinate {n p : ℕ}
@@ -3864,17 +3864,17 @@ private theorem SingularMayerVietoris.smallInclusion_quasiIso_of_deformation {X 
     obtain ⟨k, hk⟩ := heventually n c
     exact ⟨⟨s k n c, hk⟩, h k n c, hh k n c hc⟩
   · intro n c hc b hb
-    have hc' : ((FirstHurewicz.singularComplex X).d n (n - 1)).hom c.1 = 0 :=
-      congrArg (fun z : (smallComplex U V).X (n - 1) => z.1) hc
-    change ((FirstHurewicz.singularComplex X).d (n + 1) n).hom b = c.1 at hb
+    have hc' : ((FirstHurewicz.singularComplex X).d n (n - 1)).hom c.val = 0 :=
+      congrArg (fun z : (smallComplex U V).X (n - 1) => z.val) hc
+    change ((FirstHurewicz.singularComplex X).d (n + 1) n).hom b = c.val at hb
     obtain ⟨k, hk⟩ := heventually (n + 1) b
     refine
-      ⟨⟨s k (n + 1) b + h k n c.1,
-          (smallChainSubmodule U V (n + 1)).add_mem hk (hsmall k n c.1 c.2)⟩,
+      ⟨⟨s k (n + 1) b + h k n c.val,
+          (smallChainSubmodule U V (n + 1)).add_mem hk (hsmall k n c.val c.property)⟩,
         ?_⟩
     apply Subtype.ext
-    change ((FirstHurewicz.singularComplex X).d (n + 1) n).hom (s k (n + 1) b + h k n c.1) = c.1
-    rw [map_add, hs, hb, hh k n c.1 hc']
+    change ((FirstHurewicz.singularComplex X).d (n + 1) n).hom (s k (n + 1) b + h k n c.val) = c.val
+    rw [map_add, hs, hb, hh k n c.val hc']
     rw [← add_sub_assoc, add_comm, add_sub_cancel_right]
 
 private theorem SingularMayerVietoris.smallInclusion_quasiIso {X : Type} [TopologicalSpace X]

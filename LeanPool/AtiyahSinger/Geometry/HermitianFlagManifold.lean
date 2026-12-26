@@ -210,7 +210,7 @@ theorem hermitianFlagProjection_isProperMap :
     apply hU.isClosedMap_iff_restrictPreimage.mpr
     intro x
     let H := (e x).preimageHomeomorph (Set.Subset.rfl : (e x).baseSet ⊆ (e x).baseSet)
-    have hp : (U x).1.restrictPreimage p = Prod.fst ∘ H := by
+    have hp : (U x).carrier.restrictPreimage p = Prod.fst ∘ H := by
       funext z
       simp only [H, Function.comp_apply, Trivialization.preimageHomeomorph_apply]
       rfl

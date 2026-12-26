@@ -51,7 +51,7 @@ theorem continuous_weakRieszInverse [CompleteSpace V] :
   change Continuous (fun p : WeakDual ℝ V =>
     f ((InnerProductSpace.toDual ℝ V).symm (WeakDual.toStrongDual p)))
   rw [heq]
-  exact WeakDual.eval_continuous w
+  exact WeakDual.continuous_eval w
 
 /-- A norm-closed ball about zero is compact in the weak topology. -/
 theorem isCompact_weakImage_closedBall [CompleteSpace V] (r : ℝ) :

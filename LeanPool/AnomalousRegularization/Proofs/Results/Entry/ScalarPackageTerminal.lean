@@ -48,9 +48,9 @@ theorem covPolyP_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (p 
 
 theorem readout_terminal {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (Gw Gt : GenStage D ScalarH Dm b j₀) (M Kout : ℕ) (E η₀ : ℝ)
-    (hroot : ∀ v : CompIn Gw.comps, v.1.births = []) (hsub : Gw.comps ⊆ Gt.comps)
-    (g : ∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.1.root))
-    (Z₀ : ∀ v : CompIn Gt.comps, TorusHk Kout (ScalarH v.1.root))
+    (hroot : ∀ v : CompIn Gw.comps, v.val.births = []) (hsub : Gw.comps ⊆ Gt.comps)
+    (g : ∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.val.root))
+    (Z₀ : ∀ v : CompIn Gt.comps, TorusHk Kout (ScalarH v.val.root))
     (htr : IsTerminalTrace Gw Gt g Z₀) (v : CompIn Gw.comps) :
     succReadout (hr := ScalarH) M E η₀ Kout Z₀ v = g v := by
   have hpar : ∀ c : Comp, c.births = [] → compParent M c = c := by
@@ -58,19 +58,19 @@ theorem readout_terminal {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
   have hword : ∀ c : Comp, c.births = [] → compWord M c = [] := by
     intro c hc; unfold compWord; rw [hc]
   unfold succReadout
-  rw [Finset.sum_eq_single (⟨v.1, hsub v.2⟩ : CompIn Gt.comps)]
-  · rw [dite_eq_left_of_eq_true (eq_true (hpar v.1 (hroot v)))]
-    rw [hword v.1 (hroot v)]
+  rw [Finset.sum_eq_single (⟨v.val, hsub v.property⟩ : CompIn Gt.comps)]
+  · rw [dite_eq_left_of_eq_true (eq_true (hpar v.val (hroot v)))]
+    rw [hword v.val (hroot v)]
     simp only [List.length_nil, Nat.cast_zero, mul_zero, Real.rpow_zero, one_smul]
-    rw [htr.1 ⟨v.1, hsub v.2⟩ v.2]
+    rw [htr.1 ⟨v.val, hsub v.property⟩ v.property]
     rfl
   · intro v' _ hne
-    by_cases hv : v'.1 ∈ Gw.comps
-    · have hneq : ¬ compParent M v'.1 = v.1 := by
+    by_cases hv : v'.val ∈ Gw.comps
+    · have hneq : ¬ compParent M v'.val = v.val := by
         intro h
         apply hne
         apply Subtype.ext
-        rw [← h, hpar v'.1 (hroot ⟨v'.1, hv⟩)]
+        rw [← h, hpar v'.val (hroot ⟨v'.val, hv⟩)]
       rw [dite_eq_right_of_eq_false (eq_false hneq)]
     · rw [htr.2 v' hv]
       split_ifs <;> simp
@@ -91,23 +91,23 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- **The initial value of the terminal comparison**. -/
 theorem entry_terminal_initial_value (Gw Gt : GenStage D ScalarH Dm b j₀) (M p Kout N depth sX sZ :
   ℕ)
-    (η₀ tp tf cr : ℝ) (htp : tp ≤ tf) (hroot : ∀ v : CompIn Gw.comps, v.1.births = [])
+    (η₀ tp tf cr : ℝ) (htp : tp ≤ tf) (hroot : ∀ v : CompIn Gw.comps, v.val.births = [])
     (hsub : Gw.comps ⊆ Gt.comps)
-    (g : ∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.1.root))
-    (Z₀ : ∀ v : CompIn Gt.comps, TorusHk Kout (ScalarH v.1.root))
-    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.1.root))
+    (g : ∀ v : CompIn Gw.comps, TorusHk Kout (ScalarH v.val.root))
+    (Z₀ : ∀ v : CompIn Gt.comps, TorusHk Kout (ScalarH v.val.root))
+    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.val.root))
     (htr : IsTerminalTrace Gw Gt g Z₀) (hZ : ∀ v, Z v tp = Z₀ v)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * p) (ScalarH v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-    (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * p) (ScalarH v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+    (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (hlift : IsTerminalLiftedField Gw Gt M p Kout N depth sX sZ η₀ tp tf cr Z CcT PZ aRep û) :
     (∀ v, PZ v tp = truncateTorusHk (Nat.sub_le Kout (2 * p)) (g v)) ∧
     (∀ v, IsClassicalRep (truncateTorusHk (Nat.sub_le Kout (2 * p)) (g v)) (fun x => aRep tp x v)
       (Kout - 2 * p)) ∧
     (∀ v, (û v tp).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => termLiftedRep Gw M N depth cr CcT aRep tp x v) ∧
-    ∀ v (V₀ : TorusHk 0 (ScalarH v.1.root)),
+    ∀ v (V₀ : TorusHk 0 (ScalarH v.val.root)),
       V₀ - û v tp = (V₀ - truncateTorusHk (Nat.zero_le Kout) (g v)) -
         (û v tp - truncateTorusHk (Nat.zero_le Kout) (g v)) := by
   obtain ⟨-, hcov, hû⟩ := hlift

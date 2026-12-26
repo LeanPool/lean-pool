@@ -289,7 +289,7 @@ theorem tanTheta_spectrum_oneSided
     intro y hy
     have hone : ‖(1 : ↥Vᗮ →L[ℂ] ↥Vᗮ)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
     have habs : ‖y‖ ≤ ‖compressOperator Vᗮ T‖ * ‖(1 : ↥Vᗮ →L[ℂ] ↥Vᗮ)‖ :=
-      spectrum.norm_le_norm_mul_of_mem hy
+      spectrum.norm_le_norm_of_mem hy
     rw [Real.norm_eq_abs] at habs
     refine le_max_of_le_left ((le_abs_self y).trans (habs.trans ?_))
     calc ‖compressOperator Vᗮ T‖ * ‖(1 : ↥Vᗮ →L[ℂ] ↥Vᗮ)‖

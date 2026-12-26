@@ -46,9 +46,9 @@ theorem section_edge [Finite X] (x e : X) (f : RegularPath X) :
 
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem section_state (e : X) (f : RegularPath X) :
-    sectionMark (anchored (stateAtZero (e:X))) f={t | f.1 t=e} := by
+    sectionMark (anchored (stateAtZero (e:X))) f={t | f.val t=e} := by
   ext t
-  change f.1 (0+t)=e ↔ _
+  change f.val (0+t)=e ↔ _
   simp
 
 omit [Fintype X] in

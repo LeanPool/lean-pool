@@ -148,7 +148,7 @@ theorem questions_eq_of_samplerRuns {z : BitStr} (h : V.SamplerRuns z) {r : BitS
     (hr : r.length = V.B z) :
     ∃ (x y : BitStr) (t : ℕ), t ≤ V.bound.eval (z.length + r.length) ∧
       V.sampler.Runs (encode (z, r)) (encode (x, y)) t ∧
-      (V.questions z r).1.1 = x ∧ (V.questions z r).2.1 = y := by
+      (V.questions z r).1.val = x ∧ (V.questions z r).2.val = y := by
   obtain ⟨x, y, t, ht, hx, hy, hrun⟩ := h r hr
   refine ⟨x, y, t, ht, hrun, ?_⟩
   have hs : V.sample? z r = some (x, y) := (V.sample?_eq_some_iff z r (x, y)).2 ⟨t, hrun⟩
@@ -160,7 +160,7 @@ theorem questions_eq_of_efficient {z : BitStr} (h : V.Efficient z) {r : BitStr}
     (hr : r.length = V.B z) :
     ∃ (x y : BitStr) (t : ℕ), t ≤ V.bound.eval (z.length + r.length) ∧
       V.sampler.Runs (encode (z, r)) (encode (x, y)) t ∧
-      (V.questions z r).1.1 = x ∧ (V.questions z r).2.1 = y :=
+      (V.questions z r).1.val = x ∧ (V.questions z r).2.val = y :=
   V.questions_eq_of_samplerRuns h.sampler_runs hr
 
 /-! ## The game `G_z` -/
@@ -211,14 +211,14 @@ noncomputable def game (z : BitStr) :
     have := sum_length_filter_eq (fun r => V.questions z r) (Data.bitStrsOfLen (V.B z))
     rw [Data.length_bitStrsOfLen] at this
     exact_mod_cast this
-  D x y a b := decide (V.Accepts z x.1 y.1 a.1 b.1)
+  D x y a b := decide (V.Accepts z x.val y.val a.val b.val)
 
 theorem game_μ (z : BitStr) (x y : Answers (V.B z)) :
     (V.game z).μ x y = (V.seedCount z x y : ℝ) / 2 ^ V.B z := rfl
 
 open Classical in
 theorem game_D (z : BitStr) (x y a b : Answers (V.B z)) :
-    (V.game z).D x y a b = decide (V.Accepts z x.1 y.1 a.1 b.1) := rfl
+    (V.game z).D x y a b = decide (V.Accepts z x.val y.val a.val b.val) := rfl
 
 end PolyVerifier
 

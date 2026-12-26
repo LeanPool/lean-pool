@@ -150,7 +150,7 @@ theorem good_is_surviving {i} {g : Game} {p : g.Pos} :
   match W with | ⟨_, ⟨q, ⟨h, _⟩⟩⟩ => exact ⟨q,h⟩
 
 theorem good_or_other {g : Game} (p : g.Pos) : good (g.turn p) p ∨ good (other (g.turn p)) p := by
-  apply WellFounded.induction g.wf.2 p
+  apply WellFounded.induction g.wf.wf p
   intro r IH
   by_cases ∃ q ∈ r.moves, good (g.turn r) q
   case pos E =>
@@ -336,7 +336,7 @@ theorem winning_of_whatever_other_move {i g} {sI : Strategy g i}
     if same_p : npos = p then same_p ▸ m else  sJ _ npos_Bui_turn nonE
   specialize sI_wins_p sJ_m
   unfold winner at sI_wins_p
-  have : (Game.moves p).Nonempty := ⟨m.1,m.2⟩
+  have : (Game.moves p).Nonempty := ⟨m.val,m.property⟩
   have : ¬ Game.turn p = i := by aesop
   have sI_wins_p := by simpa [sJ_m, *] using sI_wins_p
   convert sI_wins_p using 1 -- because rw [← sI_wins_p] does not work
@@ -348,7 +348,7 @@ theorem winning_of_whatever_other_move {i g} {sI : Strategy g i}
     intro hyp
     subst hyp
     absurd r_in
-    exact not_in_cone_of_move m.2 sJ
+    exact not_in_cone_of_move m.property sJ
   aesop
 
 lemma winning_of_in_cone_winning {g : Game} {i : Player} {p q : g.Pos} {sI : Strategy g i}

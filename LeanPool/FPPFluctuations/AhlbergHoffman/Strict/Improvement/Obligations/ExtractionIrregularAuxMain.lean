@@ -146,7 +146,7 @@ theorem arith_var {A σ η ε Nn V Var : ℝ} {C : ℝ} (hσ : 0 < σ) (hη : 0 
 
 private theorem uyCoord_le_norm_multiple {μ : PlaneNorm} {f : FlatFace μ}
     (g : RoadGeometry f) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : Plane, |uyCoord g x 1| ≤ C * μ.1 x := by
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : Plane, |uyCoord g x 1| ≤ C * μ.val x := by
   have hs : (0 : ℝ) < g.s := by exact_mod_cast g.s_pos
   obtain ⟨Lc, hLc0, hLc⟩ := FineIncrementsAux.exists_abCoord_le_mu μ g
   obtain ⟨C, hCdef⟩ : ∃ C : ℝ, C = (1 + (g.s : ℝ)) * Lc := ⟨_, rfl⟩
@@ -162,8 +162,8 @@ private theorem uyCoord_le_norm_multiple {μ : PlaneNorm} {f : FlatFace μ}
     _ = |abCoord g x 1| + (g.s : ℝ) * |abCoord g x 0| := by rw [abs_mul, abs_of_pos hs]
     _ ≤ ‖abCoord g x‖ + (g.s : ℝ) * ‖abCoord g x‖ := by gcongr
     _ = (1 + (g.s : ℝ)) * ‖abCoord g x‖ := by ring
-    _ ≤ (1 + (g.s : ℝ)) * (Lc * μ.1 x) := by gcongr
-    _ = (1 + (g.s : ℝ)) * Lc * μ.1 x := by ring
+    _ ≤ (1 + (g.s : ℝ)) * (Lc * μ.val x) := by gcongr
+    _ = (1 + (g.s : ℝ)) * Lc * μ.val x := by ring
 
 private theorem coarse_mark_geometry {μ : PlaneNorm} {f : FlatFace μ} (g : RoadGeometry f)
     (n : ℕ+) {z : ℤ × ℤ} (γ : grid.Walk 0 z) {K Hw m' : ℕ} {t c ea : ℕ → ℕ}
@@ -426,12 +426,12 @@ theorem extraction_irregular_core (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGe
           (∀ i, incr i = (1 / (n : ℝ)) • (toPlane (if i < rf then γ.support.getD (mf (i + 1)) 0 else
           z) -
         toPlane (γ.support.getD (mf i) 0))) →
-          (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε₁ n * Nn ∧ ∑ i ∈ Bf, μ.1 (incr i) ≤ ε₁ n *
+          (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε₁ n * Nn ∧ ∑ i ∈ Bf, μ.val (incr i) ≤ ε₁ n *
           Nn ∧
-        ∑ i ∈ Finset.range (rf + 1), μ.1 (incr i) ≤ 2 * Nn ∧ 0 ≤ κ ∧ κ ≤ 1 / 2 ∧
+        ∑ i ∈ Finset.range (rf + 1), μ.val (incr i) ≤ 2 * Nn ∧ 0 ≤ κ ∧ κ ≤ 1 / 2 ∧
         ∀ i, i ≤ rf → i ∉ Bf → 0 ≤ abCoord g (incr i) 0 ∧ |abCoord g (incr i) 1| ≤ κ * abCoord g
         (incr i) 0 ∧
-          |uyCoord g (incr i) 1| ≤ (1 / 2) * η * rowSpacing g * μ.1 (incr i)) →
+          |uyCoord g (incr i) 1| ≤ (1 / 2) * η * rowSpacing g * μ.val (incr i)) →
           ∃ (Irr : Finset ℕ) (kf kk : ℕ → ℤ) (aa : ℕ → ℕ),
             Irr ⊆ Finset.range m' ∧
             (Irr.card : ℝ) ≤ (η / 8 + ε₂ n) * Nn ∧
@@ -542,7 +542,7 @@ theorem extraction_irregular_core (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGe
     fun a ha => Nat.le_of_lt_succ (Finset.mem_range.mp (hBsub ha))
   have hV : ∑ a ∈ Finset.range (rf + 1), |y (a + 1) - y a| ≤
       C * |ε₁ n| * Nn + η * rowSpacing g * Nn := by
-    refine fine_row_variation (fun a => |y (a + 1) - y a|) (fun a => μ.1 (incr a))
+    refine fine_row_variation (fun a => |y (a + 1) - y a|) (fun a => μ.val (incr a))
       hC0 hη hσpos (fun _ => apply_nonneg _ _) hBsub
       (hBsum.trans (mul_le_mul_of_nonneg_right (le_abs_self _) hNn0)) htot ?_ ?_
     · intro a ha

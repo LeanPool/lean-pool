@@ -97,7 +97,7 @@ theorem scannedTicks_complete (f : Film) (a b : ℤ) :
       (Set.InjOn (gridIndex n) (↑(trueTicks f a b):Set ℝ)) := by
   let F := (↑(trueTicks f a b):Set ℝ)
   have ev (t : ℝ) (ht : t∈F) : ∀ᶠ n in atTop,∀ l r : ℝ, l < t → t ≤ r → r-l ≤ mesh n →
-      f.1 l≠f.1 r ∧ ∀ s∈Ioc l r,∀ u v,Jump f u v s→s=t := by
+      f.val l≠f.val r ∧ ∀ s∈Ioc l r,∀ u v,Jump f u v s→s=t := by
     obtain ⟨_,x,e,j⟩:=(true_ticks_mem f a b t).mp ht
     exact (resolved_tick f j).mono (fun n hn l r lt le ln=>by
       obtain ⟨g,h,i⟩:=hn l r lt le ln

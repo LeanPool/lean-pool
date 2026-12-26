@@ -153,7 +153,7 @@ lemma exists_null_vector (A : Fin m → Fin N → ℤ) (F : Finset (Fin N)) (T :
   classical
   -- the linear map `ℚ^F → ℚ^T` given by the tight rows of `A`
   let L : ({i // i ∈ F} → ℚ) →ₗ[ℚ] ({j // j ∈ T} → ℚ) :=
-    { toFun := fun w j => ∑ i : {i // i ∈ F}, (A j.1 i.1 : ℚ) * w i
+    { toFun := fun w j => ∑ i : {i // i ∈ F}, (A j.val i.val : ℚ) * w i
       map_add' := by
         intro w1 w2; funext j
         simp only [Pi.add_apply, mul_add]
@@ -174,7 +174,7 @@ lemma exists_null_vector (A : Fin m → Fin N → ℤ) (F : Finset (Fin N)) (T :
   · intro i hi; simp [hi]
   · have hwne : w1 - w2 ≠ 0 := sub_ne_zero.mpr hne
     obtain ⟨i0, hi0⟩ := Function.ne_iff.mp hwne
-    exact ⟨i0.1, i0.2, by simpa using hi0⟩
+    exact ⟨i0.val, i0.property, by simpa using hi0⟩
   · intro j hj
     have hw0 : L (w1 - w2) = 0 := by rw [map_sub, hEq, sub_self]
     have hzero := congrFun hw0 ⟨j, hj⟩
@@ -182,10 +182,10 @@ lemma exists_null_vector (A : Fin m → Fin N → ℤ) (F : Finset (Fin N)) (T :
     calc ∑ i, (A j i : ℚ) * (if h : i ∈ F then (w1 - w2) ⟨i, h⟩ else 0)
         = ∑ i ∈ F, (A j i : ℚ) * (if h : i ∈ F then (w1 - w2) ⟨i, h⟩ else 0) :=
           (Finset.sum_subset (Finset.subset_univ F) (by intro i _ hi; simp [hi])).symm
-      _ = ∑ i ∈ F.attach, (A j i.1 : ℚ) * (w1 - w2) i := by
+      _ = ∑ i ∈ F.attach, (A j i.val : ℚ) * (w1 - w2) i := by
           rw [← Finset.sum_attach F
             (fun i => (A j i : ℚ) * (if h : i ∈ F then (w1 - w2) ⟨i, h⟩ else 0))]
-          exact Finset.sum_congr rfl (fun i _ => by simp [i.2])
+          exact Finset.sum_congr rfl (fun i _ => by simp [i.property])
       _ = 0 := hzero
 
 /-- Walking along a direction `v` supported on the floating set until a coordinate hits

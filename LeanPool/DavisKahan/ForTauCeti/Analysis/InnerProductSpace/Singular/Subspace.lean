@@ -389,7 +389,7 @@ omit [FiniteDimensional 𝕜 E] in
 theorem isSymmetric_conj_unitary {S : E →ₗ[𝕜] E} (hS : S.IsSymmetric) (U : E ≃ₗᵢ[𝕜] E) :
     (U.toLinearMap ∘ₗ S ∘ₗ U.symm.toLinearMap).IsSymmetric := by
   intro x y
-  simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap]
   calc ⟪U (S (U.symm x)), y⟫_𝕜
       = ⟪U (S (U.symm x)), U (U.symm y)⟫_𝕜 := by rw [LinearIsometryEquiv.apply_symm_apply]
     _ = ⟪S (U.symm x), U.symm y⟫_𝕜 := U.inner_map_map _ _
@@ -412,12 +412,12 @@ private theorem eigenvalues_conj_unitary_le {S : E →ₗ[𝕜] E} (hS : S.IsSym
   obtain ⟨y, hyV', hny, hup⟩ := LinearMap.IsSymmetric.exists_unit_vector_re_inner_le_eigenvalue
     (isSymmetric_conj_unitary hS U) hn k (V.map U.toLinearMap) hmapfin
   obtain ⟨x, hxV, hUxy⟩ := Submodule.mem_map.mp hyV'
-  simp only [LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe] at hUxy
+  simp only [LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap] at hUxy
   have hnx : ‖x‖ = 1 := by rw [← hny, ← hUxy, U.norm_map]
   have hyx : U.symm y = x := by rw [← hUxy, U.symm_apply_apply]
   have hray : RCLike.re ⟪(U.toLinearMap ∘ₗ S ∘ₗ U.symm.toLinearMap) y, y⟫_𝕜
       = RCLike.re ⟪S x, x⟫_𝕜 := by
-    simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap]
     rw [hyx, ← hUxy, U.inner_map_map]
   calc hS.eigenvalues hn k
       ≤ RCLike.re ⟪S x, x⟫_𝕜 := hVlow x hxV hnx
@@ -437,7 +437,7 @@ theorem eigenvalues_conj_unitary {S : E →ₗ[𝕜] E} (hS : S.IsSymmetric)
   have hback : U.symm.toLinearMap ∘ₗ (U.toLinearMap ∘ₗ S ∘ₗ U.symm.toLinearMap)
       ∘ₗ U.symm.symm.toLinearMap = S := by
     ext v
-    simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.symm_symm, LinearIsometryEquiv.symm_apply_apply]
   have hcong := eigenvalues_congr hback
     (isSymmetric_conj_unitary (isSymmetric_conj_unitary hS U) U.symm) hS hn

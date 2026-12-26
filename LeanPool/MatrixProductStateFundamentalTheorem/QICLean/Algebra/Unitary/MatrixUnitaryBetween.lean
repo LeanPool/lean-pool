@@ -632,8 +632,8 @@ theorem exists_unitary_trace_mul_eq_zero {A : Matrix n n ℂ} (hA : A.IsHermitia
   let e := Fintype.equivFin n
   let σ : Equiv.Perm n := (e.trans (finRotate (Fintype.card n))).trans e.symm
   have hσ (i : n) : σ i ≠ i := by
-    have h := Equiv.Perm.mem_support.mp (show e i ∈ (finRotate (Fintype.card n)).support by
-      rw [support_finRotate_of_le hn]
+    have h := Equiv.Perm.mem_supportFinset_iff.mp (show e i ∈ (finRotate (Fintype.card n)).support by
+      rw [supportFinset_finRotate_of_le hn]
       exact Finset.mem_univ _)
     simpa only [σ, Equiv.trans_apply, ne_eq, Equiv.symm_apply_eq] using h
   let P : Matrix.unitaryGroup n ℂ := ⟨σ.permMatrix ℂ, σ.permMatrix_mem_unitaryGroup⟩
@@ -662,12 +662,12 @@ variable {m n o m' n' : Type*} [Fintype m] [Fintype n] [DecidableEq m] [Decidabl
 /-- A member of the unitary group is unitary between its coordinate spaces. -/
 theorem isUnitaryBetween_coe_unitaryGroup (x : unitaryGroup m ℂ) :
     (x : Matrix m m ℂ).IsUnitaryBetween :=
-  (isUnitaryBetween_iff_mem_unitaryGroup _).mpr x.2
+  (isUnitaryBetween_iff_mem_unitaryGroup _).mpr x.property
 
 /-- The adjoint of a member of the unitary group is unitary between its coordinate spaces. -/
 theorem isUnitaryBetween_star_coe_unitaryGroup (x : unitaryGroup m ℂ) :
     (star (x : Matrix m m ℂ)).IsUnitaryBetween :=
-  (isUnitaryBetween_iff_mem_unitaryGroup _).mpr (Unitary.star_mem x.2)
+  (isUnitaryBetween_iff_mem_unitaryGroup _).mpr (Unitary.star_mem x.property)
 
 /-- Left multiplication by a unitary-between matrix preserves and reflects unitarity. -/
 theorem isUnitaryBetween_mul_iff_of_left [Fintype o] [DecidableEq o] {K : Matrix m n ℂ}

@@ -524,28 +524,28 @@ theorem infra_14_2_plus (K : AbstractElementaryClass.{u})
       rw [hHYtop hs]
       apply le_antisymm
       · have hsubT : I \ Ab ⊆ T := fun y hy => (hIb.subset hy.1).resolve_left hy.2
-        let F : (Σ r : ↥L, ↥(Y.piece r.1 r.2)) → (Y.vertex Finset.univ).carrier :=
-          fun p => Y.le (Finset.subset_univ p.1.1) p.2.1
+        let F : (Σ r : ↥L, ↥(Y.piece r.val r.property)) → (Y.vertex Finset.univ).carrier :=
+          fun p => Y.le (Finset.subset_univ p.1.val) p.2.val
         have hsub : T ⊆ Set.range F := by
           rintro y ⟨r, hr, z, hz, rfl⟩
           exact ⟨⟨⟨r, hr⟩, ⟨z, hz⟩⟩, rfl⟩
         have hinf : aleph0 ≤ A.kappa Finset.univ := hγ.trans (A.lower _ htop)
         calc #↥(I \ Ab) ≤ #T := Cardinal.mk_le_mk_of_subset hsubT
           _ ≤ #(Set.range F) := Cardinal.mk_le_mk_of_subset hsub
-          _ ≤ #(Σ r : ↥L, ↥(Y.piece r.1 r.2)) := Cardinal.mk_range_le
-          _ = Cardinal.sum (fun r : ↥L => #(Y.piece r.1 r.2)) := Cardinal.mk_sigma _
+          _ ≤ #(Σ r : ↥L, ↥(Y.piece r.val r.property)) := Cardinal.mk_range_le
+          _ = Cardinal.sum (fun r : ↥L => #(Y.piece r.val r.property)) := Cardinal.mk_sigma _
           _ ≤ Cardinal.sum (fun _ : ↥L => A.kappa Finset.univ) := by
               apply Cardinal.sum_le_sum
               intro r
               rw [hκY]
-              exact A.mono _ _ r.2 htop (Finset.subset_univ _)
+              exact A.mono _ _ r.property htop (Finset.subset_univ _)
           _ = Cardinal.lift.{u} #↥L * A.kappa Finset.univ := by
               rw [Cardinal.sum_const]; simp
           _ ≤ max (max (Cardinal.lift.{u} #↥L) (A.kappa Finset.univ)) aleph0 :=
               Cardinal.mul_le_max _ _
           _ = A.kappa Finset.univ := by
               have hL : Cardinal.lift.{u} #↥L ≤ A.kappa Finset.univ :=
-                ((Cardinal.lift_lt_aleph0.2 (Set.toFinite L).lt_aleph0).le).trans hinf
+                ((Cardinal.lift_lt_aleph0.2 (Set.toFinite L).mk_lt_aleph0).le).trans hinf
               rw [max_eq_right hL, max_eq_left hinf]
       · have hJ0 : J Finset.univ = Y.le (Finset.subset_univ _) '' Y.piece Finset.univ hs := by
           ext y; constructor

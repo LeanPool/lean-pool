@@ -61,7 +61,7 @@ theorem IsUnifLocDoublingMeasure.exists_closedBall_covering_tsum_measure_le_of_m
         gcongr with x
         apply measure_mul_le_scalingConstantOf_mul
         · simp
-        · exact hr₁ x (hts x.2)
+        · exact hr₁ x (hts x.property)
       _ = scalingConstantOf μ 4 * μ (⋃ x ∈ t, closedBall x (r x)) := by
         rw [measure_biUnion htc, ENNReal.tsum_mul_left]
         · exact ht_disj

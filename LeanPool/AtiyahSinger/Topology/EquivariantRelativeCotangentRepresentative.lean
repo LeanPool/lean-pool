@@ -119,10 +119,10 @@ private theorem exists_flattened_radial_cotangent_representative
             (H₁ : CompactSupportTriple.EquivariantHomotopy σE σF d b),
             (∀ z ∈ H₀.control, z.proj ∈ K) ∧ (∀ z ∈ H₁.control, z.proj ∈ K) := by
   intro _ _ _ Z p _ _ _ a ha K hK hKi hcontrol ψ hψzero hψone hψinv
-  let iC : C((a.controlᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iC : C((a.controlᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtypeVal⟩
   let zK : C((Kᶜ : Set M), (a.controlᶜ : Set Z)) :=
     ⟨fun x ↦ ⟨⟨x.val, 0⟩, fun hz ↦ x.property (hcontrol _ hz)⟩,
-      (continuous_cotangentZeroSection.comp continuous_subtype_val).subtype_mk _⟩
+      (continuous_cotangentZeroSection.comp continuous_subtypeVal).subtype_mk _⟩
   let boundary := exists_iteratedPullback_boundary p iC zK a.boundary
   let τ := boundary.choose
   have hτ := boundary.choose_spec

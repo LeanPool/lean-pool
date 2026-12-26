@@ -69,6 +69,7 @@ def homotopyFiberMap
   cases n with
   | zero =>
     apply (homotopyFiberSuccEquiv G 0).injective
+    symm
     change homotopyFiberSuccEquiv G 0
       ((HomologicalComplex.homotopyFiber G).d 0 1
         ((homotopyFiberZeroEquiv G).symm (a.f 0 (homotopyFiberZeroEquiv F x)))) = _
@@ -82,6 +83,7 @@ def homotopyFiberMap
     exact Prod.ext (hs 0 _) (ha 0 1 _)
   | succ n =>
     apply (homotopyFiberSuccEquiv G (n + 1)).injective
+    symm
     change homotopyFiberSuccEquiv G (n + 1)
       ((HomologicalComplex.homotopyFiber G).d (n + 1) (n + 2)
         ((homotopyFiberSuccEquiv G n).symm

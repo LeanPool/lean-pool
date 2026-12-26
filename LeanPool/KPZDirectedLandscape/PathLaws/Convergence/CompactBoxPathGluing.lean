@@ -45,13 +45,13 @@ variable (hcover : ∀ x : X, ∃ i, x ∈ interior (S i))
 
 /-- The continuous path obtained from compatible restrictions, as in DOV §11. -/
 noncomputable def glue (f : {f : ∀ i, C(S i, ℝ) // Compatible S f}) : C(X, ℝ) :=
-  ContinuousMap.liftCover S f.1 f.2 fun x => by
+  ContinuousMap.liftCover S f.val f.property fun x => by
     obtain ⟨i, hi⟩ := hcover x
     exact ⟨i, mem_of_superset (isOpen_interior.mem_nhds hi) interior_subset⟩
 
 /-- Gluing recovers each full restriction, including the boundary (DOV §11). -/
 theorem glue_restrict (f : {f : ∀ i, C(S i, ℝ) // Compatible S f}) (i : ι) :
-    (glue S hcover f).restrict (S i) = f.1 i := by
+    (glue S hcover f).restrict (S i) = f.val i := by
   -- Apply the restriction identity for the cover lift.
   exact ContinuousMap.liftCover_restrict
 
@@ -73,9 +73,9 @@ theorem continuous_glue (hcompact : ∀ i, IsCompact (S i)) :
       exact mem_iUnion.mpr ⟨i, hi⟩)
   -- Each coordinate converges uniformly on its entire compact domain.
   have hcoord (i : ι) : ∀ᶠ g in 𝓝 f, ∀ x : S i,
-      dist (f.1 i x) (g.1 i x) < ε := by
-    have hc : Tendsto (fun g : {f : ∀ i, C(S i, ℝ) // Compatible S f} => g.1 i)
-        (𝓝 f) (𝓝 (f.1 i)) := ((continuous_apply i).comp continuous_subtype_val).continuousAt
+      dist (f.val i x) (g.val i x) < ε := by
+    have hc : Tendsto (fun g : {f : ∀ i, C(S i, ℝ) // Compatible S f} => g.val i)
+        (𝓝 f) (𝓝 (f.val i)) := ((continuous_apply i).comp continuous_subtypeVal).continuousAt
     have hk : IsCompact (Set.univ : Set (S i)) := by
       let : CompactSpace (S i) := isCompact_iff_compactSpace.mp (hcompact i)
       exact isCompact_univ
@@ -89,8 +89,8 @@ theorem continuous_glue (hcompact : ∀ i, IsCompact (S i)) :
   have hxs : x ∈ S i := interior_subset hxi
   have hf := congrArg (fun p : C(S i, ℝ) => p ⟨x, hxs⟩) (glue_restrict S hcover f i)
   have hg' := congrArg (fun p : C(S i, ℝ) => p ⟨x, hxs⟩) (glue_restrict S hcover g i)
-  change glue S hcover f x = f.1 i ⟨x, hxs⟩ at hf
-  change glue S hcover g x = g.1 i ⟨x, hxs⟩ at hg'
+  change glue S hcover f x = f.val i ⟨x, hxs⟩ at hf
+  change glue S hcover g x = g.val i ⟨x, hxs⟩ at hg'
   rw [hf, hg']
   exact hg i hi ⟨x, hxs⟩
 

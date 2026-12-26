@@ -51,7 +51,7 @@ def NBContinuation {V : Type u} (G : SimpleGraph V) : V → V → ℕ → Type u
   | _, _, 0 => PUnit
   | previous, current, n + 1 =>
       Σ next : ForwardNeighbor G previous current,
-        NBContinuation G current next.1 n
+        NBContinuation G current next.val n
 
 instance finite_nbContinuation {V : Type u} [Finite V] (G : SimpleGraph V)
     (previous current : V) (n : ℕ) : Finite (NBContinuation G previous current n) := by
@@ -61,18 +61,18 @@ instance finite_nbContinuation {V : Type u} [Finite V] (G : SimpleGraph V)
   | succ n ih =>
       change Finite
         (Σ next : ForwardNeighbor G previous current,
-          NBContinuation G current next.1 n)
+          NBContinuation G current next.val n)
       let (next : ForwardNeighbor G previous current) :
-          Finite (NBContinuation G current next.1 n) := ih current next.1
+          Finite (NBContinuation G current next.val n) := ih current next.val
       let : Fintype (ForwardNeighbor G previous current) := Fintype.ofFinite _
       let (next : ForwardNeighbor G previous current) :
-          Fintype (NBContinuation G current next.1 n) := Fintype.ofFinite _
+          Fintype (NBContinuation G current next.val n) := Fintype.ofFinite _
       infer_instance
 
 /-- An exact-length nonbacktracking route beginning at `root`. -/
 def ExactNBRoute {V : Type u} (G : SimpleGraph V) (root : V) : ℕ → Type u
   | 0 => PUnit
-  | n + 1 => Σ first : G.neighborSet root, NBContinuation G root first.1 n
+  | n + 1 => Σ first : G.neighborSet root, NBContinuation G root first.val n
 
 instance finite_exactNBRoute {V : Type u} [Finite V] (G : SimpleGraph V)
     (root : V) (n : ℕ) : Finite (ExactNBRoute G root n) := by
@@ -80,12 +80,12 @@ instance finite_exactNBRoute {V : Type u} [Finite V] (G : SimpleGraph V)
   cases n with
   | zero => exact inferInstanceAs (Finite PUnit)
   | succ n =>
-      change Finite (Σ first : G.neighborSet root, NBContinuation G root first.1 n)
+      change Finite (Σ first : G.neighborSet root, NBContinuation G root first.val n)
       let (first : G.neighborSet root) :
-          Finite (NBContinuation G root first.1 n) := finite_nbContinuation G root first.1 n
+          Finite (NBContinuation G root first.val n) := finite_nbContinuation G root first.val n
       let : Fintype (G.neighborSet root) := Fintype.ofFinite _
       let (first : G.neighborSet root) :
-          Fintype (NBContinuation G root first.1 n) := Fintype.ofFinite _
+          Fintype (NBContinuation G root first.val n) := Fintype.ofFinite _
       infer_instance
 
 /-- The last vertex of a nonbacktracking continuation. -/
@@ -174,21 +174,21 @@ lemma natCard_nbContinuation_le {V : Type u} [Finite V] {G : SimpleGraph V}
   | succ n ih =>
       let : Fintype (ForwardNeighbor G previous current) := Fintype.ofFinite _
       let (next : ForwardNeighbor G previous current) :
-          Fintype (NBContinuation G current next.1 n) := Fintype.ofFinite _
+          Fintype (NBContinuation G current next.val n) := Fintype.ofFinite _
       rw [show Nat.card (NBContinuation G previous current (n + 1)) =
           ∑ next : ForwardNeighbor G previous current,
-            Nat.card (NBContinuation G current next.1 n) by
+            Nat.card (NBContinuation G current next.val n) by
         change Nat.card
             (Σ next : ForwardNeighbor G previous current,
-              NBContinuation G current next.1 n) = _
+              NBContinuation G current next.val n) = _
         rw [Nat.card_sigma]]
       calc
         ∑ next : ForwardNeighbor G previous current,
-            Nat.card (NBContinuation G current next.1 n)
+            Nat.card (NBContinuation G current next.val n)
             ≤ ∑ _next : ForwardNeighbor G previous current, (d - 1) ^ n := by
               apply Finset.sum_le_sum
               intro next _
-              exact ih next.2.1
+              exact ih next.property.1
         _ = Nat.card (ForwardNeighbor G previous current) * (d - 1) ^ n := by
               simp
         _ ≤ (d - 1) * (d - 1) ^ n :=
@@ -203,20 +203,20 @@ lemma natCard_exactNBRoute_succ_le {V : Type u} [Finite V] {G : SimpleGraph V}
   classical
   let : Fintype (G.neighborSet root) := Fintype.ofFinite _
   let (first : G.neighborSet root) :
-      Fintype (NBContinuation G root first.1 n) := Fintype.ofFinite _
+      Fintype (NBContinuation G root first.val n) := Fintype.ofFinite _
   rw [show Nat.card (ExactNBRoute G root (n + 1)) =
       ∑ first : G.neighborSet root,
-        Nat.card (NBContinuation G root first.1 n) by
+        Nat.card (NBContinuation G root first.val n) by
     change Nat.card
-        (Σ first : G.neighborSet root, NBContinuation G root first.1 n) = _
+        (Σ first : G.neighborSet root, NBContinuation G root first.val n) = _
     rw [Nat.card_sigma]]
   calc
     ∑ first : G.neighborSet root,
-        Nat.card (NBContinuation G root first.1 n)
+        Nat.card (NBContinuation G root first.val n)
         ≤ ∑ _first : G.neighborSet root, (d - 1) ^ n := by
           apply Finset.sum_le_sum
           intro first _
-          exact natCard_nbContinuation_le hdegree first.2 n
+          exact natCard_nbContinuation_le hdegree first.property n
     _ = Nat.card (G.neighborSet root) * (d - 1) ^ n := by simp
     _ ≤ d * (d - 1) ^ n := by
           apply Nat.mul_le_mul_right

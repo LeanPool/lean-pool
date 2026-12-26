@@ -276,8 +276,8 @@ private theorem commonEdgeTouch :
           · rfl
           · simp [e]
         exact ⟨e, boundaryEdgeFoot V e he.1, boundaryEdgeFoot W e he.2⟩
-  · exact (Finset.nonempty_iff_ne_empty.mp hneV h.1).elim
-  · exact (Finset.nonempty_iff_ne_empty.mp hneW h.1).elim
+  · exact (Finset.ne_empty_iff_nonempty.symm.mp hneV h.1).elim
+  · exact (Finset.ne_empty_iff_nonempty.symm.mp hneW h.1).elim
 private theorem rowEdge2 :
     (by
       classical
@@ -1778,9 +1778,9 @@ private theorem thirdBackward :
       (TileTranslation T ((w - b : L) : GaussianInt)) (rho fc) (rho gc)
       (p2.map (fun z => z + (w : GaussianInt))) := rowWalk2 w
   have hwxG : ((w + a : L) : GaussianInt) = (x : GaussianInt) :=
-    congrArg (fun z : L => z.1) hwx
+    congrArg (fun z : L => z.val) hwx
   have hwyG : ((w - b : L) : GaussianInt) = (y : GaussianInt) :=
-    congrArg (fun z : L => z.1) hwy
+    congrArg (fun z : L => z.val) hwy
   have hw' := transportContainedWalk _ _ _ _ _ _ _
     (congrArg (TileTranslation T) hwxG)
     (congrArg (TileTranslation T) hwyG) hw

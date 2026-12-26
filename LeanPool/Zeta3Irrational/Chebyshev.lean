@@ -376,7 +376,7 @@ theorem U_bound (x : ℝ) (hx : 30 ≤ x) : |U x - a * x| ≤ 5 * log x - 5 := b
       sum_insert (by decide : (2 : ℕ) ∉ ({3, 5, 30} : Finset ℕ)),
       sum_insert (by decide : (3 : ℕ) ∉ ({5, 30} : Finset ℕ)),
       sum_insert (by decide : (5 : ℕ) ∉ ({30} : Finset ℕ)), sum_singleton, ν,
-      Finsupp.sub_apply, Finsupp.add_apply, Finsupp.single_apply]
+      sub_apply, add_apply, Finsupp.single_apply]
     norm_num
     ring
   have habs : ν.sum (fun m w ↦ |w|) = 5 := by

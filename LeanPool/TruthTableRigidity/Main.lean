@@ -37,9 +37,9 @@ theorem prop_3_3 {π : TTDegree ≃o TTDegree} {F : Oracle → Oracle} (hF : Con
   let C (w : InverseWitness) : Set Oracle := {Z | w.valid F Z}
   have hclosed : ∀ t, IsClosed (C t) := by
     intro t
-    have c1 : Continuous fun Z => F (t.1.1 Z) := hF.comp t.1.2.continuous
-    exact (isClosed_eq (t.2.1.2.continuous.comp c1) continuous_id).inter
-      (isClosed_eq t.2.2.2.continuous c1)
+    have c1 : Continuous fun Z => F (t.1.val Z) := hF.comp t.1.property.continuous
+    exact (isClosed_eq (t.2.1.property.continuous.comp c1) continuous_id).inter
+      (isClosed_eq t.2.2.property.continuous c1)
   have hcover : ⋃ t, C t = Set.univ := by
     apply Set.eq_univ_of_forall
     intro Z
@@ -50,8 +50,8 @@ theorem prop_3_3 {π : TTDegree ≃o TTDegree} {F : Oracle → Oracle} (hF : Con
   set σ := pre Z₀ k
   have hσ : ∀ W, prep σ W ∈ C t := fun W =>
     interior_subset (hk (by rw [← Ncyl_pre]; exact prep_mem σ W))
-  refine ⟨fun Z => t.1.1 (prep σ Z), t.1.2.comp (isTTFunctional_prep σ), fun Z => ?_⟩
-  have e1 : ttDegree (F (t.1.1 (prep σ Z))) = ttDegree Z :=
+  refine ⟨fun Z => t.1.val (prep σ Z), t.1.property.comp (isTTFunctional_prep σ), fun Z => ?_⟩
+  have e1 : ttDegree (F (t.1.val (prep σ Z))) = ttDegree Z :=
     (InverseWitness.degree_eq (hσ Z)).trans (ttDegree_eq_iff.mpr (prep_ttEquiv σ Z))
   rw [hπ] at e1
   rw [← e1, OrderIso.symm_apply_apply]

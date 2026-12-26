@@ -442,7 +442,7 @@ lemma hostSet_eq_of_mem_eraseMin {P : Finset (Finset (ZMod (d * m)))} (hP : Port
 
 /-- **`P` is recovered as the image of its survivors' host sets.** -/
 lemma portrait_eq_image_hostSet {P : Finset (Finset (ZMod (d * m)))} (hP : Portrait d m P) :
-    P = (T P).attach.image (fun x => hostSet P x.1 x.2) := by
+    P = (T P).attach.image (fun x => hostSet P x.val x.property) := by
   apply Finset.ext
   intro S
   constructor
@@ -463,7 +463,7 @@ lemma portrait_eq_image_hostSet {P : Finset (Finset (ZMod (d * m)))} (hP : Portr
     rw [Finset.mem_image] at hS
     obtain ⟨x, _, hxeq⟩ := hS
     rw [← hxeq]
-    exact hostSet_mem x.2
+    exact hostSet_mem x.property
 
 /-! ### B1. Geometric TIGHTNESS and COLUMN-SEPARATION for the survivor family.
 

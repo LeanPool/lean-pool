@@ -40,7 +40,7 @@ variable {κ : Kappa} (Z : Model (phi43RegularityStructure κ) parabolicSemigrou
 theorem phi43_exists_gammaMap_eq_structureGroupElement (y x : ParabolicSpace) :
     ∃ g : G, Z.gammaMap y x =
       (phi43StructureGroupElement g : (Symbol → ℝ) →ₗ[ℝ] (Symbol → ℝ)) := by
-  obtain ⟨g, hg⟩ := (Z.gamma y x).2
+  obtain ⟨g, hg⟩ := (Z.gamma y x).property
   exact ⟨g, by rw [Model.gammaMap, ← hg]⟩
 
 private theorem gammaMap_single_eq (y x : ParabolicSpace) (g : G)

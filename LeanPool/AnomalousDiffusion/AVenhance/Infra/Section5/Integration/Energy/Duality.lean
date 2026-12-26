@@ -58,7 +58,7 @@ theorem scaled_pairing_le {h w : Vec 2 → ℝ} (hw : ContDiff ℝ (⊤ : ℕ∞
     exact hcG
   have hle : ENNReal.ofReal |∫ x in unitCube, h x * (c * w x)| ≤ hMinusOneNorm h :=
     le_iSup (fun φ : {φ : Vec 2 → ℝ // ContDiff ℝ (⊤ : ℕ∞) φ ∧ IsZ2Periodic φ ∧
-      gradNormSq (spaceGrad φ) ≤ 1} => ENNReal.ofReal |∫ x in unitCube, h x * φ.1 x|)
+      gradNormSq (spaceGrad φ) ≤ 1} => ENNReal.ofReal |∫ x in unitCube, h x * φ.val x|)
       ⟨fun y => c * w y, hadm⟩
   have h2 := (ENNReal.ofReal_le_iff_le_toReal hfin).1 hle
   have h3 : ∫ x in unitCube, h x * (c * w x) = c * ∫ x in unitCube, h x * w x := by

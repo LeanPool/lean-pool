@@ -26,10 +26,10 @@ theorem pull_pin (P : Measure (RegularPath X)) (a : ℝ) (x : X) {A : Set (ℝ �
     MeasurableSet A) :
     ((P.map Subtype.val).restrict (pinPath a x)) A =
     ENNReal.ofReal (C.π x)*pinned C P a x (Subtype.val ⁻¹' A) := by
-  rw [Measure.restrict_apply mA,Measure.map_apply measurable_subtype_coe (mA.inter
+  rw [Measure.restrict_apply mA,Measure.map_apply measurable_subtypeVal (mA.inter
     (pinPath_meas ..)),
     pinned,_root_.smul_apply,smul_eq_mul,Measure.restrict_apply (mA.preimage
-      measurable_subtype_coe),
+      measurable_subtypeVal),
     ←mul_assoc,ENNReal.mul_inv_cancel (ENNReal.ofReal_pos.mpr
       (C.positive x)).ne' ENNReal.ofReal_ne_top,one_mul]
   rfl
@@ -54,9 +54,9 @@ theorem word_cons_valid (q : Band) (l : List Band) (q0 : 0 ≤ q.1) (qm : Measur
   · exact hl _ h
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem left_reflected (f : RegularPath X) (T : ℝ) (hT : 0 ≤ T) (k : ℕ) (u v z : ℝ) (E : Set ℝ) :
-    reflection f.1∈ray (Iic 0) ⁻¹' leftOutcome b k u v z T univ E ↔
+    reflection f.val∈ray (Iic 0) ⁻¹' leftOutcome b k u v z T univ E ↔
       hits T (observeReg b f) 0 false ((v,E)::flankWord u v z k) := by
-  let g := backView b (ray (Iic 0) (reflection f.1))
+  let g := backView b (ray (Iic 0) (reflection f.val))
   let m := observeReg b f
   have loc (t : ℝ) (ht : 0≤t) : g t=m t := by
     simp [g,m,backView,ray,reflection,observeReg,min_eq_right (neg_nonpos.mpr ht)]
@@ -65,11 +65,11 @@ theorem left_reflected (f : RegularPath X) (T : ℝ) (hT : 0 ≤ T) (k : ℕ) (u
     (fun t ht _ => loc t ht),left_decode _ _ _ _ _ hT,left_word _ hT]
   tauto
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
-theorem right_actual (f : RegularPath X) (color : b (f.1 0) = false) (T : ℝ) (hT : 0 ≤ T)
+theorem right_actual (f : RegularPath X) (color : b (f.val 0) = false) (T : ℝ) (hT : 0 ≤ T)
     (k : ℕ) (u v z l r : ℝ) (E : Set ℝ) :
-    f.1∈ray (Ici 0) ⁻¹' rightOutcome b k u v z T (times l r) E ↔
+    f.val∈ray (Ici 0) ⁻¹' rightOutcome b k u v z T (times l r) E ↔
       hits T (observeReg b f) 0 false ((u,E)::spanBand l r::spanBand u v::flankWord u v z k) := by
-  let g := nextView b (ray (Ici 0) f.1)
+  let g := nextView b (ray (Ici 0) f.val)
   let m := observeReg b f
   have loc (t : ℝ) (ht : 0≤t) : g t=m t := by simp [g,m,nextView,ray,observeReg,max_eq_right ht]
   change (g∈rightRead k u v z T (times l r) ∧ layer T g 1∈E ∩ Icc 0 u) ↔ _

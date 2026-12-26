@@ -30,7 +30,7 @@ namespace ElboimSly.Cyclic
 variable {d : ℕ} {β : ℝ} [Fact (0 < β)] {ν : Measure (RingSpace d β)}
 
 /-- The edges `e` with `e = {a, b}` (at most one). -/
-def pathE (v : ℕ → Fin d → ℤ) (i : ℕ) : Set (Edge d) := {e | e.1 = s(v i, v (i + 1))}
+def pathE (v : ℕ → Fin d → ℤ) (i : ℕ) : Set (Edge d) := {e | e.val = s(v i, v (i + 1))}
 
 theorem pathE_finite (v : ℕ → Fin d → ℤ) (i : ℕ) : (pathE v i).Finite :=
   Set.Subsingleton.finite (fun _a ha _b hb => Subtype.ext (ha.trans hb.symm))

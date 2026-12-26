@@ -214,7 +214,7 @@ private theorem exists_tensor_connectionForm (covE : AtlasComplexConnection A)
       let μ : VE p.1 →L[ℂ] VF p.2 →L[ℂ] V p :=
         (ContinuousLinearMap.compL ℂ (VF p.2) (VE p.1 ⊗[ℂ] VF p.2) (V p)
           (e p).toContinuousLinearMap).comp (TensorProduct.mkL ℂ (VE p.1) (VF p.2))
-      let μR := μ.bilinearRestrictScalars ℝ
+      let μR := μ.bilinearRestrictScalars ℝ ℝ
       let Y := mfderiv I I c x X
       have hxE := ((hbase p) ▸ hx.2).1
       have hxF := ((hbase p) ▸ hx.2).2
@@ -315,7 +315,7 @@ theorem exists_atlasTensorConnection (covE : AtlasComplexConnection A)
         rfl
       change _ = _ + (CT p x hx.2) ((CT p x hx.2).symm _)
       rw [LinearEquiv.apply_symm_apply]
-      simp only [LinearMap.comp_apply, ContinuousLinearMap.coe_coe, LinearEquiv.coe_coe]
+      simp only [LinearMap.comp_apply, ContinuousLinearMap.coe_coe, LinearEquiv.coe_toLinearMap]
       rw [← hv, sub_apply]
       abel
     have hdelta_same (c d : OpenPartialHomeomorph M H) (hc : c ∈ atlas H M)

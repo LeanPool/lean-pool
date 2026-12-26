@@ -97,8 +97,8 @@ private theorem continuous_clopenExtension_proj (U : Set X) (E : U → Type)
     [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
     [TopologicalSpace (TotalSpace Unit E)] [IsFiniteRank E] :
     Continuous (π Unit (ClopenExtensionFiber U E)) := by
-  have h := ((continuous_subtype_val.comp (continuous_proj (E := E))).sumElim
-    continuous_subtype_val).comp (clopenExtensionTotalHomeomorph U E).continuous
+  have h := ((continuous_subtypeVal.comp (continuous_proj (E := E))).sumElim
+    continuous_subtypeVal).comp (clopenExtensionTotalHomeomorph U E).continuous
   apply h.congr
   intro z
   by_cases hU : z.proj ∈ U <;>
@@ -120,7 +120,7 @@ private theorem isFiniteRank_clopenExtension (U : Set X) (hU : IsClopen U) (E : 
       right_inv z := rfl
       continuous_toFun := by
         apply (Topology.IsEmbedding.inl (Y := (Uᶜ : Set X))).continuous_iff.mpr
-        apply ((clopenExtensionTotalHomeomorph U E).continuous.comp continuous_subtype_val).congr
+        apply ((clopenExtensionTotalHomeomorph U E).continuous.comp continuous_subtypeVal).congr
         intro z
         have hz : z.val.proj ∈ U := z.property
         simp [clopenExtensionTotalHomeomorph, clopenExtensionTotalEquiv, hz]
@@ -148,7 +148,7 @@ private theorem isFiniteRank_clopenExtension (U : Set X) (hU : IsClopen U) (E : 
           (⟨z.proj, v⟩ : TotalSpace Unit (Bundle.Trivial (Uᶜ : Set X) (Fin 0 → ℂ))))
         exact Subsingleton.elim _ _
       continuous_toFun := continuous_induced_rng.mpr
-        (((hp.comp continuous_subtype_val).subtype_mk _).prodMk continuous_const)
+        (((hp.comp continuous_subtypeVal).subtype_mk _).prodMk continuous_const)
       continuous_invFun := by
         apply Continuous.subtype_mk
         apply continuous_induced_rng.mpr
@@ -226,7 +226,7 @@ private def restrictionTotalHomeomorph {B : Type*} [TopologicalSpace B]
   continuous_invFun := by
     rw [(inducing_pullbackTotalSpaceEmbedding Unit E
       (Subtype.val : A → B)).continuous_iff]
-    exact ((hp.comp continuous_subtype_val).subtype_mk _).prodMk continuous_subtype_val
+    exact ((hp.comp continuous_subtypeVal).subtype_mk _).prodMk continuous_subtypeVal
 
 /-- Separate the original exterior and the complementary zero fibers without assuming closed
 control. -/
@@ -303,7 +303,7 @@ private def clopenExtensionExteriorHomeomorph (U : Set X) (E : U → Type)
     · rw [(inducing_pullbackTotalSpaceEmbedding Unit (ClopenExtensionFiber U E)
         (Subtype.val : ((Subtype.val '' C)ᶜ : Set X) → X)).continuous_iff]
       apply Continuous.prodMk
-      · exact (continuous_subtype_val.comp (continuous_subtype_val.comp
+      · exact (continuous_subtypeVal.comp (continuous_subtypeVal.comp
           (Pullback.continuous_proj Unit E (Subtype.val : (Cᶜ : Set U) → U)))).subtype_mk _
       · apply continuous_induced_rng.mpr
         apply (continuous_inl.comp
@@ -314,7 +314,7 @@ private def clopenExtensionExteriorHomeomorph (U : Set X) (E : U → Type)
     · rw [(inducing_pullbackTotalSpaceEmbedding Unit (ClopenExtensionFiber U E)
         (Subtype.val : ((Subtype.val '' C)ᶜ : Set X) → X)).continuous_iff]
       apply Continuous.prodMk
-      · exact continuous_subtype_val.subtype_mk _
+      · exact continuous_subtypeVal.subtype_mk _
       · apply continuous_induced_rng.mpr
         apply continuous_inr.congr
         intro x
@@ -370,7 +370,7 @@ private def clopenExtensionExteriorIso (U : Set X) (E F : FiniteBundle U)
     (E F : FiniteBundle U) (a : CompactSupportTriple E.Fiber F.Fiber) :
     CompactSupportTriple (ClopenExtensionFiber U E.Fiber) (ClopenExtensionFiber U F.Fiber) where
   control := Subtype.val '' a.control
-  isCompact_control := a.isCompact_control.image continuous_subtype_val
+  isCompact_control := a.isCompact_control.image continuous_subtypeVal
   boundary := clopenExtensionExteriorIso U E F a.control a.boundary
 
 /-- Extend an original continuous bundle map by the unique map on the complementary zero fibers. -/
@@ -556,7 +556,7 @@ private def clopenExtensionAction (U : Set X) [MulAction G U] [ContinuousSMul G 
       have hout : Continuous (fun p : G × (Uᶜ : Set X) ↦
           (⟨p.1 • p.2.val, fun hx ↦ p.2.property
             ((clopen_smul_mem_iff U heq p.1 p.2.val).mp hx)⟩ : (Uᶜ : Set X))) :=
-        (continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+        (continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
       have hc : Continuous (Sum.elim
           (fun p : G × TotalSpace Unit E.Fiber ↦
             (Sum.inl ⟨p.1 • p.2.proj, ρ.linearMap p.1 p.2.proj p.2.snd⟩ :
@@ -702,7 +702,7 @@ private theorem clopenExtension_relations (U : Set X) (hU : IsClopen U)
         rw [heq, hyx, inv_smul_smul]
       · rintro ⟨y, hy, rfl⟩
         exact ⟨g • y, (hInv g y).mpr hy, heq g y⟩
-    refine ⟨Subtype.val '' K, hK.image continuous_subtype_val, hInv',
+    refine ⟨Subtype.val '' K, hK.image continuous_subtypeVal, hInv',
       Set.image_mono ha, Set.image_mono hb, clopenExtensionIso U u, clopenExtensionIso U v,
       clopenExtensionIso_equivariant U heq a.1.source b.1.source
         a.2.sourceAction b.2.sourceAction u hu,
@@ -870,7 +870,7 @@ private def clopenExtensionDisjointIso (U : Set X) (hU : IsClopen U)
     apply continuous_induced_rng.mpr
     have hbase : Continuous (fun z : TotalSpace Unit (FiniteBundle.trivial V 0).Fiber ↦
         (⟨z.proj.val, fun h ↦ Set.disjoint_left.mp hUV h z.proj.property⟩ : (Uᶜ : Set X))) :=
-      (continuous_subtype_val.comp hp).subtype_mk _
+      (continuous_subtypeVal.comp hp).subtype_mk _
     apply (continuous_inr.comp hbase).congr
     intro z
     have hz : z.proj.val ∉ U := fun h ↦ Set.disjoint_left.mp hUV h z.proj.property
@@ -883,7 +883,7 @@ private theorem clopenExtensionRestrictIso_isEquivariant
     (E : FiniteBundle U) (ρ : EquivariantStructure G E.Fiber) :
     (clopenExtensionRestrictIso U hU E).IsEquivariant
       ((clopenExtensionAction U heq E ρ).pullback
-        ⟨Subtype.val, continuous_subtype_val⟩ heq) ρ := by
+        ⟨Subtype.val, continuous_subtypeVal⟩ heq) ρ := by
   intro g x v
   have htransport (p q : X) (hpq : p = q) (hp : p ∈ U) (hq : q ∈ U)
       (L : ClopenExtensionFiber U E.Fiber x.val →ₗ[ℂ] ClopenExtensionFiber U E.Fiber q) :
@@ -909,10 +909,10 @@ private theorem clopenExtension_same_isIsomorphic
     (heq : ∀ (g : G) (x : U), ((g • x : U) : X) = g • (x : X))
     (a : EquivariantSupportBundleTriple G U) :
     ((clopenExtensionEquivariantTriple U hU heq a).pullback
-      ⟨Subtype.val, continuous_subtype_val⟩ heq hU.isClosed.isProperMap_subtypeVal).IsIsomorphic
+      ⟨Subtype.val, continuous_subtypeVal⟩ heq hU.isClosed.isProperMap_subtypeVal).IsIsomorphic
       a := by
   let b := clopenExtensionEquivariantTriple U hU heq a
-  let f : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hcontrol : (b.pullback f heq hU.isClosed.isProperMap_subtypeVal).1.datum.control ⊆
       a.1.datum.control := by
     intro x hx
@@ -940,9 +940,9 @@ private theorem clopenExtension_disjoint_kZeroClass
     (heqV : ∀ (g : G) (x : V), ((g • x : V) : X) = g • (x : X))
     (hUV : Disjoint U V) :
     ((clopenExtensionEquivariantTriple U hU heq a).pullback
-      ⟨Subtype.val, continuous_subtype_val⟩ heqV hV.isProperMap_subtypeVal).kZeroClass = 0 := by
+      ⟨Subtype.val, continuous_subtypeVal⟩ heqV hV.isProperMap_subtypeVal).kZeroClass = 0 := by
   let c := (clopenExtensionEquivariantTriple U hU heq a).pullback
-    ⟨Subtype.val, continuous_subtype_val⟩ heqV hV.isProperMap_subtypeVal
+    ⟨Subtype.val, continuous_subtypeVal⟩ heqV hV.isProperMap_subtypeVal
   let z := EquivariantSupportBundleTriple.identity c.1.source c.2.sourceAction
   let v : Iso c.1.target.Fiber c.1.source.Fiber :=
     (clopenExtensionDisjointIso U hU a.1.target V hUV).trans
@@ -970,7 +970,7 @@ private theorem equivariantClopen_hom_ext {A : Type*} [AddCommGroup A]
     (h : ∀ a : EquivariantSupportBundleTriple G X, f a.kZeroClass = g a.kZeroClass) : f = g := by
   have hcomp : f.comp (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X)) =
       g.comp (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations G X)) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact h
   apply AddMonoidHom.ext
   intro x
@@ -1000,7 +1000,7 @@ private def clopenRestrictionCollapse (E : FiniteBundle X) (U : Set X) :
   continuous_total := by
     have hi := Pullback.continuous_lift Unit E.Fiber (Subtype.val : U → X)
     have ho := (continuous_zero_section E.Fiber).comp
-      (continuous_subtype_val : Continuous (Subtype.val : (Uᶜ : Set X) → X))
+      (continuous_subtypeVal : Continuous (Subtype.val : (Uᶜ : Set X) → X))
     have hc := (hi.sumElim ho).comp
       (clopenExtensionTotalHomeomorph U (Restrict E.Fiber U)).continuous
     apply hc.congr
@@ -1135,13 +1135,13 @@ private theorem clopenRestrictionCollapse_isEquivariant (E : FiniteBundle X)
     (heq : ∀ (g : G) (x : U), ((g • x : U) : X) = g • (x : X)) :
     (clopenRestrictionCollapse E U).IsEquivariant
       (clopenExtensionAction U heq (E.restrict U)
-        (ρ.pullback ⟨Subtype.val, continuous_subtype_val⟩ heq)) ρ := by
+        (ρ.pullback ⟨Subtype.val, continuous_subtypeVal⟩ heq)) ρ := by
   intro g x v
   by_cases hx : x ∈ U
   · have hgx := (clopen_smul_mem_iff U heq g x).mpr hx
     change (if h : g • x ∈ U then
         clopenExtensionActionLinearMap U heq (E.restrict U)
-          (ρ.pullback ⟨Subtype.val, continuous_subtype_val⟩ heq) g x v ⟨h⟩ else 0) =
+          (ρ.pullback ⟨Subtype.val, continuous_subtypeVal⟩ heq) g x v ⟨h⟩ else 0) =
       ρ.linearMap g x (if h : x ∈ U then v ⟨h⟩ else 0)
     erw [dite_eq_left hgx, dite_eq_left hx]
     let xu : U := ⟨x, hx⟩
@@ -1179,7 +1179,7 @@ private def clopenRestrictedFoldAction {ι : Type*} (E : FiniteBundle X)
             (hc.snd.comp continuous_snd)) }
   | i :: l =>
     (clopenExtensionAction (U i) (heq i) (E.restrict (U i))
-      (ρ.pullback ⟨Subtype.val, continuous_subtype_val⟩ (heq i))).sum
+      (ρ.pullback ⟨Subtype.val, continuous_subtypeVal⟩ (heq i))).sum
         (clopenRestrictedFoldAction E ρ U hU heq l)
 
 /-- The actual finite sum boundary, retaining the original restricted controls. -/
@@ -1192,7 +1192,7 @@ private def clopenRestrictedFoldDatum {ι : Type*}
   | [] => CompactSupportTriple.ofIso (Iso.refl (FiniteBundle.trivial X 0).Fiber)
   | i :: l =>
     (clopenExtensionEquivariantTriple (U i) (hU i) (heq i)
-      (a.pullback ⟨Subtype.val, continuous_subtype_val⟩ (heq i)
+      (a.pullback ⟨Subtype.val, continuous_subtypeVal⟩ (heq i)
         (hU i).isClosed.isProperMap_subtypeVal)).1.datum.sum
           (clopenRestrictedFoldDatum a U hU heq l)
 
@@ -1212,7 +1212,7 @@ private def clopenRestrictedFoldTriple {ι : Type*}
       | nil => exact ⟨fun _ _ ↦ Iff.rfl, fun _ _ _ ↦ rfl⟩
       | cons i l ih =>
         exact (clopenExtensionEquivariantTriple (U i) (hU i) (heq i)
-          (a.pullback ⟨Subtype.val, continuous_subtype_val⟩ (heq i)
+          (a.pullback ⟨Subtype.val, continuous_subtypeVal⟩ (heq i)
             (hU i).isClosed.isProperMap_subtypeVal)).2.isEquivariant.sum ih)
 
 /-- The finite assembly commutes with the original boundary on its original compact exterior. -/
@@ -1238,7 +1238,7 @@ private theorem clopenRestrictedFold_boundary {ι : Type*}
   | cons i l ih =>
     obtain ⟨hc, hsquare⟩ := ih
     let b := (clopenExtensionEquivariantTriple (U i) (hU i) (heq i)
-      (a.pullback ⟨Subtype.val, continuous_subtype_val⟩ (heq i)
+      (a.pullback ⟨Subtype.val, continuous_subtypeVal⟩ (heq i)
         (hU i).isClosed.isProperMap_subtypeVal)).1.datum
     let d := clopenRestrictedFoldDatum a U hU heq l
     have hb : b.control ⊆ a.1.datum.control := by
@@ -1289,7 +1289,7 @@ private theorem clopenRestrictedFold_boundary {ι : Type*}
       exact (congrArg (fun v ↦ v ⟨hx⟩)
         (b.enlarge_apply a.1.datum.control a.1.datum.isCompact_control hb x w.1)).trans
         (RelativeTriple.pullback_apply a.1.datum.boundary
-          ⟨Subtype.val, continuous_subtype_val⟩ ⟨⟨x.val, hx⟩, x.property⟩ (w.1 ⟨hx⟩))
+          ⟨Subtype.val, continuous_subtypeVal⟩ ⟨⟨x.val, hx⟩, x.property⟩ (w.1 ⟨hx⟩))
     · change (if h : x.val ∈ U i then _ else 0) =
         a.1.datum.boundary.linearEquiv x (if h : x.val ∈ U i then _ else 0)
       simp [hx]
@@ -1302,7 +1302,7 @@ private theorem clopenRestrictedFold_reconstruction_class {ι : Type*}
     (l : List ι) (hd : l.Pairwise (fun i j ↦ Disjoint (U i) (U j)))
     (hcover : ∀ x, ∃ i ∈ l, x ∈ U i) :
     (l.map fun i ↦ (clopenExtensionEquivariantTriple (U i) (hU i) (heq i)
-      (a.pullback ⟨Subtype.val, continuous_subtype_val⟩ (heq i)
+      (a.pullback ⟨Subtype.val, continuous_subtypeVal⟩ (heq i)
         (hU i).isClosed.isProperMap_subtypeVal)).kZeroClass).sum = a.kZeroClass := by
   -- Every summand's evaluation map intertwines the same original ambient action.
   have hequiv (E : FiniteBundle X) (ρ : EquivariantStructure G E.Fiber) :
@@ -1317,7 +1317,7 @@ private theorem clopenRestrictedFold_reconstruction_class {ι : Type*}
       intro g x v
       change (clopenRestrictionCollapse E (U i)).linearMap (g • x)
           ((clopenExtensionAction (U i) (heq i) (E.restrict (U i))
-            (ρ.pullback ⟨Subtype.val, continuous_subtype_val⟩ (heq i))).linearMap g x v.1) +
+            (ρ.pullback ⟨Subtype.val, continuous_subtypeVal⟩ (heq i))).linearMap g x v.1) +
         (clopenRestrictedFoldCollapse E U hU k).linearMap (g • x)
           ((clopenRestrictedFoldAction E ρ U hU heq k).linearMap g x v.2) =
         ρ.linearMap g x ((clopenRestrictionCollapse E (U i)).linearMap x v.1 +
@@ -1327,7 +1327,7 @@ private theorem clopenRestrictedFold_reconstruction_class {ι : Type*}
   -- The original direct-sum relation computes the class of the actual finite assembly.
   have hclass : ∀ k : List ι, (clopenRestrictedFoldTriple a U hU heq k).kZeroClass =
       (k.map fun i ↦ (clopenExtensionEquivariantTriple (U i) (hU i) (heq i)
-        (a.pullback ⟨Subtype.val, continuous_subtype_val⟩ (heq i)
+        (a.pullback ⟨Subtype.val, continuous_subtypeVal⟩ (heq i)
           (hU i).isClosed.isProperMap_subtypeVal)).kZeroClass).sum := by
     intro k
     induction k with
@@ -1338,7 +1338,7 @@ private theorem clopenRestrictedFold_reconstruction_class {ι : Type*}
     | cons i k ih =>
       have hcons : clopenRestrictedFoldTriple a U hU heq (i :: k) =
           (clopenExtensionEquivariantTriple (U i) (hU i) (heq i)
-            (a.pullback ⟨Subtype.val, continuous_subtype_val⟩ (heq i)
+            (a.pullback ⟨Subtype.val, continuous_subtypeVal⟩ (heq i)
               (hU i).isClosed.isProperMap_subtypeVal)).sum
                 (clopenRestrictedFoldTriple a U hU heq k) := rfl
       rw [hcons, (equivariantSupportTripleKZero_generator_relations (G := G) (X := X)).2.1,
@@ -1378,7 +1378,7 @@ def equivariantSupportTripleKZeroClopenRestrict :
       (∀ i : ι, EquivariantSupportTripleKZero G (U i)) :=
   AddMonoidHom.pi fun i ↦
     equivariantSupportTripleKZeroPullback
-      ⟨(Subtype.val : U i → X), continuous_subtype_val⟩
+      ⟨(Subtype.val : U i → X), continuous_subtypeVal⟩
       (heq i) (hclosed i).isProperMap_subtypeVal
 
 /-- A finite invariant clopen partition decomposes the original equivariant support group. -/
@@ -1434,7 +1434,7 @@ theorem equivariantSupportTripleKZeroClopenRestrict_bijective [Finite ι]
   have hrec (a : EquivariantSupportBundleTriple G X) :
       a.kZeroClass = ∑ i, (clopenExtensionEquivariantTriple (U i)
         ⟨hclosed i, (U i).isOpen⟩ (heq i)
-          (a.pullback ⟨Subtype.val, continuous_subtype_val⟩
+          (a.pullback ⟨Subtype.val, continuous_subtypeVal⟩
             (heq i) (hclosed i).isProperMap_subtypeVal)).kZeroClass := by
     have h := clopenRestrictedFold_reconstruction_class a (fun i ↦ (U i : Set X))
       (fun i ↦ ⟨hclosed i, (U i).isOpen⟩) heq l hd hc
@@ -1453,7 +1453,7 @@ theorem equivariantSupportTripleKZeroClopenRestrict_bijective [Finite ι]
   have hdiag (i : ι) (z : EquivariantSupportTripleKZero G (U i)) :
       R (F i z) i = z := by
     let ri := equivariantSupportTripleKZeroPullback
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X))
       (heq i) (hclosed i).isProperMap_subtypeVal
     have h : ri.comp (F i) = AddMonoidHom.id _ := by
       apply equivariantClopen_hom_ext
@@ -1462,7 +1462,7 @@ theorem equivariantSupportTripleKZeroClopenRestrict_bijective [Finite ι]
       exact (congrArg ri (clopenExtensionKZero_apply (G := G) (X := X) (U i : Set X)
         ⟨hclosed i, (U i).isOpen⟩ (heq i) a)).trans
           ((equivariantSupportTripleKZeroPullback_apply (G := G)
-            (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X))
+            (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X))
             (heq i) (hclosed i).isProperMap_subtypeVal _).trans
             ((equivariantSupportTripleKZero_generator_relations (G := G) (X := U i)).1 _ _
               (clopenExtension_same_isIsomorphic (G := G) (X := X) (U i : Set X)
@@ -1471,7 +1471,7 @@ theorem equivariantSupportTripleKZeroClopenRestrict_bijective [Finite ι]
   have hoff (i j : ι) (hij : i ≠ j) (z : EquivariantSupportTripleKZero G (U i)) :
       R (F i z) j = 0 := by
     let rj := equivariantSupportTripleKZeroPullback
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(U j, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(U j, X))
       (heq j) (hclosed j).isProperMap_subtypeVal
     have h : rj.comp (F i) = 0 := by
       apply equivariantClopen_hom_ext
@@ -1480,7 +1480,7 @@ theorem equivariantSupportTripleKZeroClopenRestrict_bijective [Finite ι]
       exact (congrArg rj (clopenExtensionKZero_apply (G := G) (X := X) (U i : Set X)
         ⟨hclosed i, (U i).isOpen⟩ (heq i) a)).trans
           ((equivariantSupportTripleKZeroPullback_apply (G := G)
-            (⟨Subtype.val, continuous_subtype_val⟩ : C(U j, X))
+            (⟨Subtype.val, continuous_subtypeVal⟩ : C(U j, X))
             (heq j) (hclosed j).isProperMap_subtypeVal _).trans
             (clopenExtension_disjoint_kZeroClass (G := G) (X := X) (U i : Set X)
               ⟨hclosed i, (U i).isOpen⟩ (heq i) a
@@ -1507,10 +1507,10 @@ theorem equivariantSupportTripleKZeroClopenRestrict_bijective [Finite ι]
     intro i _
     change clopenExtensionKZero (G := G) (X := X) (U i : Set X) ⟨hclosed i, (U i).isOpen⟩ (heq i)
       (equivariantSupportTripleKZeroPullback
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X))
         (heq i) (hclosed i).isProperMap_subtypeVal a.kZeroClass) = _
     exact (congrArg (F i) (equivariantSupportTripleKZeroPullback_apply (G := G)
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X))
       (heq i) (hclosed i).isProperMap_subtypeVal a)).trans
         (clopenExtensionKZero_apply (G := G) (X := X) (U i : Set X)
           ⟨hclosed i, (U i).isOpen⟩ (heq i) _)
@@ -1539,7 +1539,7 @@ theorem equivariantSupportTripleKZero_eq_sum_clopen_openPushforward
     (hcover : (⋃ i : ι, (U i : Set X)) = Set.univ)
     (a : EquivariantSupportTripleKZero G X) :
     a = ∑ i : ι, equivariantSupportTripleKZeroOpenPushforward
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X))
       (U i).isOpen.isOpenEmbedding_subtypeVal (heq i)
       (equivariantSupportTripleKZeroClopenRestrict U hclosed heq a i) := by
   classical
@@ -1548,11 +1548,11 @@ theorem equivariantSupportTripleKZero_eq_sum_clopen_openPushforward
       (clopenExtensionEquivariantTriple (U i) ⟨hclosed i, (U i).isOpen⟩
         (heq i) b).kZeroClass =
       equivariantSupportTripleKZeroOpenPushforward
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X))
         (U i).isOpen.isOpenEmbedding_subtypeVal (heq i) b.kZeroClass := by
     let c := clopenExtensionEquivariantTriple (G := G) (X := X)
       (U i : Set X) ⟨hclosed i, (U i).isOpen⟩ (heq i) b
-    let f : C(U i, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let f : C(U i, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hc : c.1.datum.control ⊆ Set.range f := by
       rintro x ⟨y, _, rfl⟩
       exact ⟨y, rfl⟩
@@ -1583,7 +1583,7 @@ theorem equivariantSupportTripleKZero_eq_sum_clopen_openPushforward
   rw [hext]
   congr 1
   exact (equivariantSupportTripleKZeroPullback_apply
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X))
     (heq i) (hclosed i).isProperMap_subtypeVal b).symm
 
 end AtiyahSinger.ComplexBundle

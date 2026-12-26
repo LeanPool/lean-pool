@@ -38,7 +38,7 @@ theorem assembly_isPhi43Limit_of_stoppedData
     (hmeas : ∀ n t, 0 ≤ t → Measurable (fun ω => x n ω t))
     (hwindow : ∀ ω T, 0 ≤ T → ENNReal.ofReal T < τ ω →
       CauchySeq (fun n =>
-        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.1)
+        ContinuousMap.mk (fun t : Icc (0 : ℝ) T => x n ω t.val)
           (continuousOn_iff_continuous_domRestrict.mp
             ((hcont n ω).mono Icc_subset_Ici_self))))
     (hτ : Measurable τ)

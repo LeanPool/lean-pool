@@ -52,7 +52,7 @@ path of a bounded number of edges, which has an exponential moment by (W). -/
 def BaseCaseStatement (m : ℕ) : Prop :=
   ∀ bd : Bounds m, bd.Valid → ∀ x : Vertex m, ∃ θ : ℝ, 0 < θ ∧
   ∀ M : Model m, M.Standing → M.Fits bd →
-    IsAbsOs M.P 1 θ (fun ω => passageTimeReal ω 0 x - M.μ.1 (point x))
+    IsAbsOs M.P 1 θ (fun ω => passageTimeReal ω 0 x - M.μ.val (point x))
 
 /-- **Equation `eq:premise` at every length** (the third sentence of the proof of Theorem `thm:main`
 given Proposition `prop:induction`: "By Proposition `prop:induction` and induction on `N`, it holds
@@ -81,7 +81,7 @@ def MainExpStatement (m : ℕ) : Prop :=
         (∃ β : ℝ, 0 ≤ β ∧ ‖point x - β • ξ‖ ≤ ‖point x‖ ^ (3 / 4 : ℝ)) →
           AEMeasurable (fun ω => (passageTime ω 0 x : ℝ)) P ∧
             ∫⁻ ω, ENNReal.ofReal (Real.exp
-                (|(passageTime ω 0 x : ℝ) - μ.1 (point x)| /
+                (|(passageTime ω 0 x : ℝ) - μ.val (point x)| /
                   (C * ‖point x‖ ^ ((1 - ε) / 2)))) ∂P ≤ 2
 
 /-- **The sentence after Theorem `thm:main`**: "Theorem `thm:main` implies that
@@ -97,7 +97,7 @@ def VarianceSentenceStatement (m : ℕ) : Prop :=
         (∃ β : ℝ, 0 ≤ β ∧ ‖point x - β • ξ‖ ≤ ‖point x‖ ^ (3 / 4 : ℝ)) →
           AEMeasurable (fun ω => (passageTime ω 0 x : ℝ)) P ∧
             ∫⁻ ω, ENNReal.ofReal (Real.exp
-                (|(passageTime ω 0 x : ℝ) - μ.1 (point x)| /
+                (|(passageTime ω 0 x : ℝ) - μ.val (point x)| /
                   (C * ‖point x‖ ^ ((1 - ε) / 2)))) ∂P ≤ 2 ∧
             evariance (fun ω => (passageTime ω 0 x : ℝ)) P ≤
               ENNReal.ofReal (2 * C ^ 2 * ‖point x‖ ^ (1 - ε))
@@ -150,7 +150,7 @@ def ReductionUniformStatement (m : ℕ) : Prop :=
   ∀ (_ : 1 ≤ m) (F : Measure ℝ≥0) [IsProbabilityMeasure F], AssumptionW m F →
   ∀ (P : Measure (Config m)) [IsProbabilityMeasure P], IsIIDWeights P F →
   ∀ μ : PtNorm m, IsTimeConstant P μ →
-  ∃ hi : ℝ, 0 < hi ∧ (∀ x : Pt m, μ.1 x ≤ hi * ‖x‖) ∧
+  ∃ hi : ℝ, 0 < hi ∧ (∀ x : Pt m, μ.val x ≤ hi * ‖x‖) ∧
   ∀ δ r M c : ℝ, 0 < δ → δ ≤ 1 → 0 < r → 0 ≤ M → 0 < c →
   ∃ law : Option (Fin m) × Bool → Law m, (∀ j, (law j).Valid ∧ (law j).δ = δ) ∧
   ∀ ξ : Pt m, ‖ξ‖ = 1 → AssumptionCWith μ ξ δ r M c →
@@ -159,7 +159,7 @@ def ReductionUniformStatement (m : ℕ) : Prop :=
       1 / Real.sqrt ((m : ℝ) + 1) ≤ a ∧ a ≤ 1 ∧
       (∀ x : Vertex m, Measure.map (fun ω => passageTimeReal ω 0 x) P =
         Measure.map (fun ω => passageTimeReal ω 0 (Φ x)) Md.P) ∧
-      (∀ x : Vertex m, Md.μ.1 (point (Φ x)) = μ.1 (point x)) ∧
+      (∀ x : Vertex m, Md.μ.val (point (Φ x)) = μ.val (point x)) ∧
       ∀ (x : Vertex m) (β : ℝ),
         ‖point (Φ x) - (β * a) • slopeVec Md.t₀‖ = ‖point x - β • ξ‖
 

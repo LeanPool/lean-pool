@@ -153,7 +153,7 @@ theorem sourceFlux_epsPoly {c : Prop} (edge : ConstituentEdges D h) (η t : ℝ)
   simp only [sourceFlux]
   refine EpsPoly.sum _ fun u _ => EpsPoly.sum _ fun d _ => EpsPoly.list_sum _ fun γ hγ =>
     EpsPoly.sum _ fun α _ => ?_
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   exact sourceTerm_epsPoly hd.1 hd.2 η t γ α (hquiet v u d γ hγ α) (hsm v u d γ hγ α) hΦ k
 
 

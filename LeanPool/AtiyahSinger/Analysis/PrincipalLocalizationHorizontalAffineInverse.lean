@@ -69,6 +69,35 @@ local notation "Z" => AssociatedBundle (Matrix.orthogonalGroup (Fin r) ℝ) P (O
 
 namespace PrincipalPseudodifferentialLocalization
 
+private theorem le_mul_of_sq_le {a b x y w : ℝ}
+    (h : w ^ 2 ≤ a * x ^ 2 * y ^ 2) (hab : a ≤ b ^ 2)
+    (hb : 0 ≤ b) (hx : 0 ≤ x) (hy : 0 ≤ y) (hw : 0 ≤ w) :
+    w ≤ b * x * y := by
+  apply (sq_le_sq₀ hw (by positivity)).mp
+  calc
+    w ^ 2 ≤ a * x ^ 2 * y ^ 2 := h
+    _ ≤ b ^ 2 * x ^ 2 * y ^ 2 := by gcongr
+    _ = _ := by ring
+
+private theorem norm_affine_sub_le {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (t : unitInterval) (v u a : W) {C : ℝ} (hv : ‖v - a‖ ≤ C) (hu : ‖u - a‖ ≤ C) :
+    ‖(1 - (t : ℂ)) • v + (t : ℂ) • u - a‖ ≤ C := by
+  have heq : (1 - (t : ℂ)) • v + (t : ℂ) • u - a =
+      (1 - (t : ℂ)) • (v - a) + (t : ℂ) • (u - a) := by module
+  have ht : ‖(t : ℂ)‖ = (t : ℝ) := by
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg t.property.1]
+  have hs : ‖1 - (t : ℂ)‖ = 1 - (t : ℝ) := by
+    rw [← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.norm_real,
+      Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr t.property.2)]
+  rw [heq]
+  calc
+    _ ≤ ‖(1 - (t : ℂ)) • (v - a)‖ + ‖(t : ℂ) • (u - a)‖ := norm_add_le _ _
+    _ = (1 - (t : ℝ)) * ‖v - a‖ + (t : ℝ) * ‖u - a‖ := by rw [norm_smul, norm_smul, hs, ht]
+    _ ≤ (1 - (t : ℝ)) * C + (t : ℝ) * C :=
+      add_le_add (mul_le_mul_of_nonneg_left hv (sub_nonneg.mpr t.property.2))
+        (mul_le_mul_of_nonneg_left hu t.property.1)
+    _ = C := by ring
+
 -- The exact native axis and transverse energies are compared in their original metric fibers.
 /-- The given lift and finite horizontal factor have a uniformly invertible affine path. -/
 theorem exists_horizontalAffineFullSymbol_conic_metric_inverse_bound
@@ -209,47 +238,16 @@ theorem exists_horizontalAffineFullSymbol_conic_metric_inverse_bound
         _ ≤ c ^ 2 / (1 + ‖ξ‖) ^ 2 * ‖A₀ u‖ ^ 2 := by gcongr
         _ = _ := by rw [mul_pow, div_pow]
     exact (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp hb'
-  have heUNorm (u : E (x z)) : ‖(U₀ - A₀) u‖ ≤ d * ‖η‖ * ‖u‖ := by
-    have hb := he u
-    rw [hi, hj] at hb
-    have hNd : N ≤ d ^ 2 := by dsimp [d]; nlinarith
-    apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
-    calc
-      ‖(U₀ - A₀) u‖ ^ 2 ≤ N * ‖η‖ ^ 2 * ‖u‖ ^ 2 := hb
-      _ ≤ d ^ 2 * ‖η‖ ^ 2 * ‖u‖ ^ 2 := by gcongr
-      _ = _ := by ring
-  have heVNorm (u : E (x z)) : ‖(V₀ - A₀) u‖ ≤ d * ‖η‖ * ‖u‖ := by
-    have hb := heV u
-    rw [hi, hj] at hb
-    have hNd : N₀ ≤ d ^ 2 := by dsimp [d]; nlinarith
-    apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
-    calc
-      ‖(V₀ - A₀) u‖ ^ 2 ≤ N₀ * ‖η‖ ^ 2 * ‖u‖ ^ 2 := hb
-      _ ≤ d ^ 2 * ‖η‖ ^ 2 * ‖u‖ ^ 2 := by gcongr
-      _ = _ := by ring
-  -- Convexity keeps both full endpoints within the same transverse error bound.
   have heNorm (u : E (x z)) : ‖(P₀ - A₀) u‖ ≤ d * ‖η‖ * ‖u‖ := by
-    have heq : (P₀ - A₀) u =
-        (1 - (t : ℂ)) • ((V₀ - A₀) u) +
-          (t : ℂ) • ((U₀ - A₀) u) := by
-      change ((1 - (t : ℂ)) • V₀ u + (t : ℂ) • U₀ u) - A₀ u = _
-      simp only [LinearMap.sub_apply]
-      module
-    have ht : ‖(t : ℂ)‖ = (t : ℝ) := by
-      rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg t.property.1]
-    have hs : ‖1 - (t : ℂ)‖ = 1 - (t : ℝ) := by
-      rw [← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.norm_real,
-        Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr t.property.2)]
-    rw [heq]
-    calc
-      _ ≤ ‖(1 - (t : ℂ)) • ((V₀ - A₀) u)‖ +
-          ‖(t : ℂ) • ((U₀ - A₀) u)‖ := norm_add_le _ _
-      _ = (1 - (t : ℝ)) * ‖(V₀ - A₀) u‖ +
-          (t : ℝ) * ‖(U₀ - A₀) u‖ := by rw [norm_smul, norm_smul, hs, ht]
-      _ ≤ (1 - (t : ℝ)) * (d * ‖η‖ * ‖u‖) + (t : ℝ) * (d * ‖η‖ * ‖u‖) :=
-        add_le_add (mul_le_mul_of_nonneg_left (heVNorm u) (sub_nonneg.mpr t.property.2))
-          (mul_le_mul_of_nonneg_left (heUNorm u) t.property.1)
-      _ = d * ‖η‖ * ‖u‖ := by ring
+    have hbU := he u
+    have hbV := heV u
+    rw [hi, hj] at hbU hbV
+    have hNd : N ≤ d ^ 2 := by dsimp [d]; nlinarith
+    have hN₀d : N₀ ≤ d ^ 2 := by dsimp [d]; nlinarith
+    change ‖(1 - (t : ℂ)) • V₀ u + (t : ℂ) • U₀ u - A₀ u‖ ≤ d * ‖η‖ * ‖u‖
+    exact norm_affine_sub_le t (V₀ u) (U₀ u) (A₀ u)
+      (le_mul_of_sq_le hbV hN₀d hd.le (norm_nonneg _) (norm_nonneg _) (norm_nonneg _))
+      (le_mul_of_sq_le hbU hNd hd.le (norm_nonneg _) (norm_nonneg _) (norm_nonneg _))
   -- A single cone makes the actual transverse error smaller than half the axis bound.
   have hsmall : c / (1 + ‖ξ‖) * (d * ‖η‖) ≤ 1 / 2 := by
     have hcancel : c * d * δ = 1 / 2 := by dsimp [δ]; field_simp

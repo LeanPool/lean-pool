@@ -75,7 +75,7 @@ theorem proper_unselected_count (f : Film) (l r : ℕ) (proper : properPackets f
   have all := (eventually_all_finite fin).mpr (fun t ht=>completed_capture f l r ht (proper t ht))
   obtain ⟨m,hm⟩:=all.exists
   let U := physicalCenters (boxLo m) (boxHi m) l r f
-  have H (t : J) := hm t t.2
+  have H (t : J) := hm t t.property
   let g (t : J) : U := ⟨Classical.choose (H t),(Classical.choose_spec (H t)).1⟩
   have in' : Function.Injective g := by
     intro t s e

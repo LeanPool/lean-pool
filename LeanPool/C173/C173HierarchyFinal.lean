@@ -39,11 +39,11 @@ private theorem real_rn_ae {Y : Type*} [MeasurableSpace Y] {Q M : Measure Y}
   exact ENNReal.toReal_ofReal (hn y)
 
 private theorem strong_to_real {Y : Type*} [MeasurableSpace Y] {Q : Measure Y}
-    {f : Y → ℝ} {p C : ℝ≥0∞} (hC : C < ⊤) {t : ℝ} (ht : 0 ≤ t)
+    {f : Y → ℝ} {p C : ℝ≥0∞} (hC : C < ⊤) {t : ℝ} (ht : 0 ≤ t) (hp : p ≠ 0)
     (h : eLpNorm f p Q ≤ ENNReal.ofReal t * C) :
     MemLp f p Q ∧ lpNorm f p Q ≤ t * C.toReal := by
   have hfin : ENNReal.ofReal t * C < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hC
-  refine ⟨memLp_iff.2 (h.trans_lt hfin), ?_⟩
+  refine ⟨(memLp_iff_eLpNorm_of_ne_zero hp).2 (h.trans_lt hfin), ?_⟩
   rw [← toReal_eLpNorm]
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal ht] using ENNReal.toReal_mono hfin.ne h
 
@@ -116,8 +116,8 @@ theorem native_regular_hierarchy_theorem4 {w : ℕ} (hw : 2 ≤ w)
     nlinarith only [huul, hu.le]
   have hRf : eLpNorm (f-1) p Q ≤ ENNReal.ofReal u * A := hnearR u hu.le hU₁
   have hSf : eLpNorm (g-1) p Q ≤ ENNReal.ofReal u * B := by rw [hQ]; exact hnearS u hu.le hU₁
-  obtain ⟨hfE, hfn⟩ := strong_to_real hA hu.le hRf
-  obtain ⟨hgE, hgn⟩ := strong_to_real hB hu.le hSf
+  obtain ⟨hfE, hfn⟩ := strong_to_real hA hu.le (by exact_mod_cast hp) hRf
+  obtain ⟨hgE, hgn⟩ := strong_to_real hB hu.le (by exact_mod_cast hp) hSf
   have hOne : MemLp (1 : Call34.BrightPath H → ℝ) p Q := memLp_const 1
   have hf : MemLp f p Q := by simpa only [sub_add_cancel] using hfE.add hOne
   have hg : MemLp g p Q := by simpa only [sub_add_cancel] using hgE.add hOne
@@ -145,7 +145,7 @@ theorem native_regular_hierarchy_theorem4 {w : ℕ} (hw : 2 ≤ w)
     rw [ha₀] at h
     linarith only [h, he, hcu]
   have hE : eLpNorm (f-g) 2 Q ≤ ENNReal.ofReal (u ^ (w + 2)) * D := hcontrast u hu.le hU₁
-  obtain ⟨_, hErr⟩ := strong_to_real hD (pow_nonneg hu.le (w + 2)) hE
+  obtain ⟨_, hErr⟩ := strong_to_real hD (pow_nonneg hu.le (w + 2)) (by norm_num) hE
   obtain ⟨hStrong, hNorm⟩ := normalize_quotient_contrast hf₂ hg₂ hF hG hgN hErr
   have hn : lpNorm (fun y ↦ r y-s y) 2 Q ≤ E * u ^ (w + 2) := by
     calc

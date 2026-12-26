@@ -80,16 +80,16 @@ theorem native_harmonic_conditional_legs_gaussian [Finite J] [IsProbabilityMeasu
     exact continuous_id.sub (hlift.comp hobs)
   have hD : IsGaussian (D.map L) := by
     have h0 := native_harmonic_linear_block K hK hT path hind hH a₀
-      (fun j ↦ (t j).1) (fun j ↦ (t j).2)
-    have he : (fun w j ↦ Call27.linearMode (a₀ j) (path.state (t j).1 w)) =ᵐ[P]
+      (fun j ↦ (t j).val) (fun j ↦ (t j).property)
+    have he : (fun w j ↦ Call27.linearMode (a₀ j) (path.state (t j).val w)) =ᵐ[P]
         L ∘ Call34.darkProject ∘ X := by
       filter_upwards [path.stateSegment_ae_extend hHp] with w hw
       ext j
-      have h := hw (t j).1 (t j).2
-      rw [Pathwise.extendPath, projIcc_of_mem hHp.le (t j).2] at h
-      change Call27.linearMode (a₀ j) (path.state (t j).1 w) =
+      have h := hw (t j).val (t j).property
+      rw [Pathwise.extendPath, projIcc_of_mem hHp.le (t j).property] at h
+      change Call27.linearMode (a₀ j) (path.state (t j).val w) =
         nativePathLegs a t (Call34.darkProject (X w)) j
-      rw [nativePathLegs_dark, show X w (t j) = path.state (t j).1 w from h]
+      rw [nativePathLegs_dark, show X w (t j) = path.state (t j).val w from h]
     have hGauss := h0.congr he
     have hMeas : AEMeasurable (Call34.darkProject ∘ X) P :=
       hProject.measurable.comp_aemeasurable (path.stateSegment_aemeasurable hHp)

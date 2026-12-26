@@ -36,8 +36,8 @@ A fermion line runs from the vertex of its `Ψ_bar` to the vertex of its `Ψ` (t
 smaller-key field to the other. -/
 def Line.ends {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction nf nA κ} :
     Line C → Fin N × Fin N
-  | .inl f => (f.tail.1, f.1.1)
-  | .inr g => (g.1.1, g.head.1)
+  | .inl f => (f.tail.val, f.val.val)
+  | .inr g => (g.val.1, g.head.1)
 
 end QED.WickModel
 

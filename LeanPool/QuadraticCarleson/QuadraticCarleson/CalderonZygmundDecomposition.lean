@@ -88,19 +88,19 @@ theorem czSet_pairwiseDisjoint {f : ℝ → ℂ} (hf : Integrable f) :
 
 theorem measurableSet_czSet {f : ℝ → ℂ} (hf : Integrable f) (i : czIndex hf) :
     MeasurableSet (czSet hf i) :=
-  (fine_badAverageSubfamily hf).measurableSet_u i.2
+  (fine_badAverageSubfamily hf).measurableSet_u i.property
 
 theorem one_lt_setAverage_norm_czSet {f : ℝ → ℂ} (hf : Integrable f)
     (i : czIndex hf) :
     1 < ⨍ y in czSet hf i, ‖f y‖ :=
-  (fine_badAverageSubfamily hf).covering_mem i.2
+  (fine_badAverageSubfamily hf).covering_mem i.property
 
 /-- Every selected set is a genuine positive-radius closed interval centered
 at its first coordinate. -/
 theorem exists_pos_radius_czSet {f : ℝ → ℂ} (hf : Integrable f)
     (i : czIndex hf) :
-    ∃ r : ℝ, 0 < r ∧ czSet hf i = closedBall i.1.1 r := by
-  have hmem := (fine_badAverageSubfamily hf).covering_mem_family i.2
+    ∃ r : ℝ, 0 < r ∧ czSet hf i = closedBall i.val.1 r := by
+  have hmem := (fine_badAverageSubfamily hf).covering_mem_family i.property
   rcases hmem with ⟨r, hr, hset⟩
   exact ⟨r, hr, hset.symm⟩
 
@@ -113,7 +113,7 @@ theorem czRadius_pos {f : ℝ → ℂ} (hf : Integrable f) (i : czIndex hf) :
   (exists_pos_radius_czSet hf i).choose_spec.1
 
 theorem czSet_eq_closedBall {f : ℝ → ℂ} (hf : Integrable f) (i : czIndex hf) :
-    czSet hf i = closedBall i.1.1 (czRadius hf i) :=
+    czSet hf i = closedBall i.val.1 (czRadius hf i) :=
   (exists_pos_radius_czSet hf i).choose_spec.2
 
 theorem volume_czSet_lt_top {f : ℝ → ℂ} (hf : Integrable f)
@@ -177,7 +177,7 @@ theorem tsum_czLength_le_lintegral_norm {f : ℝ → ℂ} (hf : Integrable f) :
 
 theorem centeredInterval_subset_czSet {f : ℝ → ℂ} (hf : Integrable f)
     (i : czIndex hf) :
-    centeredInterval i.1.1 (2 * czRadius hf i) ⊆ czSet hf i := by
+    centeredInterval i.val.1 (2 * czRadius hf i) ⊆ czSet hf i := by
   rw [czSet_eq_closedBall, Real.closedBall_eq_Icc]
   intro x hx
   simp only [centeredInterval, mem_Ico] at hx
@@ -186,7 +186,7 @@ theorem centeredInterval_subset_czSet {f : ℝ → ℂ} (hf : Integrable f)
 
 /-- The ordinary bad atom on a selected interval. -/
 def czBadAtom {f : ℝ → ℂ} (hf : Integrable f) (i : czIndex hf) : ℝ → ℂ :=
-  centeredAtom f i.1.1 (2 * czRadius hf i)
+  centeredAtom f i.val.1 (2 * czRadius hf i)
 
 theorem support_centeredAtom_subset (f : ℝ → ℂ) (z R : ℝ) :
     Function.support (centeredAtom f z R) ⊆ centeredInterval z R := by
@@ -210,16 +210,16 @@ theorem integrable_centeredAtom {f : ℝ → ℂ} (hf : Integrable f) (z R : ℝ
 
 theorem support_czBadAtom_subset {f : ℝ → ℂ} (hf : Integrable f)
     (i : czIndex hf) : Function.support (czBadAtom hf i) ⊆ czSet hf i := by
-  exact (support_centeredAtom_subset f i.1.1 (2 * czRadius hf i)).trans
+  exact (support_centeredAtom_subset f i.val.1 (2 * czRadius hf i)).trans
     (centeredInterval_subset_czSet hf i)
 
 theorem integral_czBadAtom_eq_zero {f : ℝ → ℂ} (hf : Integrable f)
     (i : czIndex hf) : ∫ x, czBadAtom hf i x = 0 :=
-  integral_centeredAtom_eq_zero f i.1.1 (2 * czRadius hf i)
+  integral_centeredAtom_eq_zero f i.val.1 (2 * czRadius hf i)
 
 theorem integrable_czBadAtom {f : ℝ → ℂ} (hf : Integrable f)
     (i : czIndex hf) : Integrable (czBadAtom hf i) :=
-  integrable_centeredAtom hf i.1.1 (2 * czRadius hf i)
+  integrable_centeredAtom hf i.val.1 (2 * czRadius hf i)
 
 theorem measurableSet_czBadUnion {f : ℝ → ℂ} (hf : Integrable f) :
     MeasurableSet (czBadUnion hf) := by

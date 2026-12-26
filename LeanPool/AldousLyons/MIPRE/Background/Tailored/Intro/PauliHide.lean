@@ -123,7 +123,7 @@ theorem pauliXProj_eq (W : Bas) {v : Fin N → ZMod 2} {o : ℕ} {a : BitStr} (h
   rw [hg] at hr ⊢
   rw [← hr] at h
   funext i
-  simp only [pauliXProj, LinearMap.pi_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [pauliXProj, LinearMap.pi_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.coe_proj, Function.eval, read_pauliAns h, DecisionKernel.Answer.pauliProject,
     PauliFullAnswerProgram.registerVector]
 

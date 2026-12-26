@@ -183,20 +183,20 @@ def transverseDerivatives (T : ℝ) (hT : 0 ≤ T) (m : Icc (0 : ℝ) T → E) :
     constructor
     · exact map_zero _
     · intro t
-      simp only [map_zero, ContinuousMap.zero_apply, inner_zero_right]
+      simp only [map_zero, zero_apply, inner_zero_right]
   add_mem' := by
     intro u v hu hv
     constructor
     · simp only [map_add, hu.1, hv.1, add_zero]
     · intro t
-      simp only [map_add, ContinuousMap.add_apply, inner_add_right, hu.2 t, hv.2 t,
+      simp only [map_add, add_apply, inner_add_right, hu.2 t, hv.2 t,
         add_zero]
   smul_mem' := by
     intro a u hu
     constructor
     · simp only [map_smul, hu.1, smul_zero]
     · intro t
-      simp only [map_smul, ContinuousMap.smul_apply, inner_smul_right, hu.2 t,
+      simp only [map_smul, smul_apply, inner_smul_right, hu.2 t,
         mul_zero]
 
 /-- The two endpoint and moving tangency conditions are closed constraints. -/

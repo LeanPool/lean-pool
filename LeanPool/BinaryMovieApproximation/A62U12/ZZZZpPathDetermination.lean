@@ -32,7 +32,7 @@ theorem encode_correct (T : ℝ) (v : Icc 0 T → Bool) (e : Bool) (a : ℝ) (aT
   induction ls generalizing a with
   | nil => simp [encode,meshStop,accepts,Real.coe_toNNReal _ (sub_nonneg.mpr aT)]
   | cons t ls ih =>
-    have h := ih (t:ℝ) t.2.2 sorted.of_cons ((List.pairwise_cons.mp sorted).1)
+    have h := ih (t:ℝ) t.property.2 sorted.of_cons ((List.pairwise_cons.mp sorted).1)
     have lt := lo t List.mem_cons_self
     simp [encode,meshStop,accepts,Real.coe_toNNReal _ (sub_nonneg.mpr lt),h.1,h.2,and_assoc]
 theorem window_ext {T : ℝ} (hT : 0 ≤ T) (P Q : Measure (Icc 0 T → Bool)) [IsFiniteMeasure P]
@@ -49,7 +49,7 @@ theorem window_ext {T : ℝ} (hT : 0 ≤ T) (P Q : Measure (Icc 0 T → Bool)) [
   let v (t : Icc 0 T) := if h : t∈I then f ⟨t,h⟩ else false
   let endpt : Icc 0 T := ⟨T,hT,le_rfl⟩
   let frac (e : Bool) := meshEvent T 0 (encode T v e 0 ls)
-  have c (e m) := encode_correct T v e 0 hT ls (I.pairwise_sort _) (fun t _ => t.2.1) m
+  have c (e m) := encode_correct T v e 0 hT ls (I.pairwise_sort _) (fun t _ => t.property.1) m
   have stop (e : Bool) := (c e (fun _ => false)).1
   have mem (e : Bool) (m : Icc 0 T→Bool) : m∈frac e ↔ I.restrict m=f ∧ m endpt=e := by
     change accepts 0 _ (extendMovie T m) ↔ _
@@ -58,7 +58,7 @@ theorem window_ext {T : ℝ} (hT : 0 ≤ T) (P Q : Measure (Icc 0 T → Bool)) [
     rw [vT];apply and_congr_left;intro _
     constructor
     · intro hh;funext t
-      have := hh t.1 (by simp [ls]);simpa [v,extendMovie,t.2] using this
+      have := hh t.val (by simp [ls]);simpa [v,extendMovie,t.property] using this
     · intro hh t ht
       have tt : t∈I := by simpa [ls] using ht
       simpa [v,extendMovie,tt] using congrFun hh ⟨t,tt⟩

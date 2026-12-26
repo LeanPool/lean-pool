@@ -186,10 +186,10 @@ private theorem tangentAnalyticIndex_eq_of_embedding {r : ℕ}
 /-- Atiyah–Singer: the original analytic and topological indices agree on all tangent K classes. -/
 theorem tangentAnalyticIndex_eq_topologicalIndex :
     tangentAnalyticIndex (n := n) μ = topologicalIndex (EuclideanSpace ℝ (Fin n)) M := by
-  let embedding := compactEuclideanEmbedding (EuclideanSpace ℝ (Fin n)) M
-  exact (tangentAnalyticIndex_eq_of_embedding μ embedding.2.1 embedding.2.2.1
-    embedding.2.2.2).trans
-    (topologicalIndex_eq_of_embedding embedding.2.1 embedding.2.2.1 embedding.2.2.2).symm
+  let embedding := (compactEuclideanEmbedding (EuclideanSpace ℝ (Fin n)) M).2
+  exact (tangentAnalyticIndex_eq_of_embedding μ embedding.val embedding.property.1
+    embedding.property.2).trans
+    (topologicalIndex_eq_of_embedding embedding.val embedding.property.1 embedding.property.2).symm
 
 -- Human-verified.
 -- - Evaluation on the original symbol and the topological index in T01. The review covers the

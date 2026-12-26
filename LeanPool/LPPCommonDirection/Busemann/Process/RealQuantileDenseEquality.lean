@@ -103,7 +103,7 @@ theorem real_quantile_paths_eq_of_dense_parameter_eq
     change IsClosed
       ((fun r : unitInterval => ENNReal.ofReal (r : ℝ)) ⁻¹' Set.Iic m)
     exact isClosed_Iic.preimage
-      (ENNReal.continuous_ofReal.comp continuous_subtype_val)
+      (ENNReal.continuous_ofReal.comp continuous_subtypeVal)
   have hOneClosure : (1 : unitInterval) ∈ closure D := by
     rw [hDense.closure_eq]
     simp

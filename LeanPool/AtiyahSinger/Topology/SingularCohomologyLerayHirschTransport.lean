@@ -75,14 +75,14 @@ theorem homologyMap_singularCohomologyLerayHirschMap_bijective_of_homeomorph
     (R : Type) [CommRing R] {X Y Y' : Type u}
     [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Y']
     {ι : Type u} [Fintype ι]
-    (π : C(Y, X)) (π' : C(Y', X)) (e : Y' ≃ₜ Y) (hπ : π.comp e = π')
+    (π : C(Y, X)) (π' : C(Y', X)) (e : Y' ≃ₜ Y) (hπ : π.comp e.toContinuousMap = π')
     (d : ι → ℕ) (c : ∀ i, singularCocycles R Y (d i))
     (c' : ∀ i, singularCocycles R Y' (d i))
-    (hc : ∀ i, singularCohomologyPullback R e (d i) (singularCocycleClass R Y (d i) (c i)) =
-      singularCocycleClass R Y' (d i) (c' i)) (n : ℕ)
+    (hc : ∀ i, singularCohomologyPullback R e.toContinuousMap (d i)
+      (singularCocycleClass R Y (d i) (c i)) = singularCocycleClass R Y' (d i) (c' i)) (n : ℕ)
     (hb : Function.Bijective (homologyMap (singularCohomologyLerayHirschMap R π' d c') n)) :
     Function.Bijective (homologyMap (singularCohomologyLerayHirschMap R π d c) n) := by
-  let f : C(Y', Y) := e
+  let f := e.toContinuousMap
   let eH : TopCat.of Y' ≅ TopCat.of Y := TopCat.isoOfHomeo e
   let : IsIso (TopCat.ofHom f) := by
     change IsIso eH.hom

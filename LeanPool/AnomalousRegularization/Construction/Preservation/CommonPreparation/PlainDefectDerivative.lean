@@ -132,10 +132,10 @@ theorem preparation_top_operators (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
       omega
     exact (hlens v u γ hb).trans
       (EntryScales.epsilon_antitone hqD (by omega) (Nat.sub_le _ _))
-  have hmreserve (v : CompIn F.G.comps) : 0 ≤ compReserve k v.1 :=
+  have hmreserve (v : CompIn F.G.comps) : 0 ≤ compReserve k v.val :=
     (Buffer.cascade_component_reserve_pos src.seed_empty src.cascade k src.product v).le
-  have hmreserve2 (v : CompIn F.G.comps) : compReserve k v.1 ≤ 2 :=
-    (Buffer.compReserve_le_one k v.1).trans (by norm_num)
+  have hmreserve2 (v : CompIn F.G.comps) : compReserve k v.val ≤ 2 :=
+    (Buffer.compReserve_le_one k v.val).trans (by norm_num)
   obtain ⟨hnat, _htags, _hgen, hshift, hpar, hcert, _henv, hledger, hkernel, _hrest⟩ :=
     src.invariant
   have hwidth : ∀ v u γ, (F.G.kernelOf F.P F.seedK F.freshK v u γ).width =
@@ -160,8 +160,8 @@ theorem preparation_top_operators (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
     F.P F.seedK F.freshK hwidth F.φ₀ F.hφ₀ F.s F.tf (rhoStar D F.c₀ F.G.level)
     (CI * D.eps F.G.level ^ τ) (F.G.mass F.law) (F.G.marker F.law)
     htf hρ hρE hρe hlen
-    (fun v => Buffer.birth_compMass_pos hqD hΛD F.law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD F.law v.1) hledger hsmall hSzero
+    (fun v => Buffer.birth_compMass_pos hqD hΛD F.law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD F.law v.val) hledger hsmall hSzero
   rw [hkap] at hop'
   let R := fun w hw => Classical.choose (hop' w hw)
   have hR := fun w hw => Classical.choose_spec (hop' w hw)
@@ -543,7 +543,7 @@ def RawCopiedPlainEnergyStatement : Prop :=
     Providers.WeakGen.Comparison.TorusDriftData ν ρ a b v Kmax →
   ∀ (π : ι → ℝ), (∀ i, 0 < π i) →
   ∀ A : ∀ x y : ι × Fin (H + 1), (d : admissibleOrders K D x y) → ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h y.1)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h y.1)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h x.1)),
     (∀ x y d, coefficientSeminorm ρ (K x) a b (A x y d) ≠ ⊤) →
     (∀ x y d, Measurable (fun p : Set.Icc a b × Vec 2 => A x y d p.1 p.2)) →
@@ -594,7 +594,7 @@ private theorem raw_copy_rank_schur
     (ν ρ a b : ℝ) (hν : 0 < ν) (hρ : 0 < ρ)
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (A : ∀ x y : ι × Fin (H + 1), (d : admissibleOrders K D x y) → ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h y.1)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h y.1)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h x.1)))
     (hfw : ∀ x y d, x.2.val ≠ y.2.val + 1 → ∀ t ∈ Set.Icc a b, A x y d t = 0)
     (S : ℝ) (hS : 0 ≤ S)
@@ -1081,7 +1081,7 @@ private theorem preparation_plain_derivative_energy_continuous {K : ℕ}
   intro w _
   exact (((PiLp.proj (𝕜 := ℝ) 2
     (fun _ : JetIndex2 K => Lp E 2 (volume.restrict unitCube)) ⟨j, w⟩).continuous.comp
-      continuous_subtype_val).norm.pow 2)
+      continuous_subtypeVal).norm.pow 2)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 private theorem preparation_plain_defect_derivative_continuous
@@ -1096,7 +1096,7 @@ private theorem preparation_plain_defect_derivative_continuous
   have hc : Continuous (fun u : TorusHk (k + L) E => u.val β) :=
     (PiLp.proj (𝕜 := ℝ) 2
       (fun _ : JetIndex2 (k + L) => Lp E 2 (volume.restrict unitCube)) β).continuous.comp
-        continuous_subtype_val
+        continuous_subtypeVal
   change Continuous (fun u : TorusHk (k + L) E =>
     ‖u.val β - S.op φ₀ hφ t (u.val β)‖ ^ 2)
   exact (hc.sub ((S.op φ₀ hφ t).continuous.comp hc)).norm.pow 2

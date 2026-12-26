@@ -294,7 +294,7 @@ lemma count_real_le {w q : ℝ} (hw : 1 ≤ w) (hq : 1 ≤ q) (a r : ℕ) (hwr :
     have h4 : q ^ (2 * m + 1) ≤ q ^ (2 * (m + 1)) := pow_le_pow_right₀ hq (by omega)
     gcongr
   have hexp : Real.exp (a * Real.sqrt m) = Real.exp (Real.sqrt m) ^ a := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
   have e : (Real.exp 1 * q) ^ a * (Real.exp (a * Real.sqrt m) * (16 * w * q) ^ (2 * m * a)) =
       (Real.exp 1 * q * (Real.exp (Real.sqrt m) * (16 * w * q) ^ (2 * m))) ^ a := by
     rw [hexp, pow_mul (16 * w * q) (2 * m) a, ← mul_pow, ← mul_pow]

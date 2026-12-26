@@ -331,10 +331,10 @@ theorem exists_radial_representative
     refine ⟨z.proj, hx, ?_⟩
     change (⟨z.proj, 0⟩ : Z) = z
     exact TotalSpace.ext rfl (heq_of_eq hv.symm)
-  let p₀ : C((K₀ᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtype_val⟩
+  let p₀ : C((K₀ᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtypeVal⟩
   let s (z : (K₀ᶜ : Set Z)) : ℝ := R / ν z.val
   have hs (z : (K₀ᶜ : Set Z)) (hx : z.val.proj ∈ K) : ContinuousAt s z :=
-    continuousAt_const.div (ν.continuous.comp continuous_subtype_val).continuousAt
+    continuousAt_const.div (ν.continuous.comp continuous_subtypeVal).continuousAt
       (ne_of_gt (hpos z.val z.property hx))
   have hsupport (z : (K₀ᶜ : Set Z)) :
       (⟨z.val.proj, s z • z.val.snd⟩ : Z) ∈ a.controlᶜ := by
@@ -391,7 +391,7 @@ theorem exists_radial_representative
       change ν ⟨x, 0⟩ ≤ R
       rw [(hzero x 0).mpr rfl]
       exact hR.le
-    let pD : C((Dᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtype_val⟩
+    let pD : C((Dᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtypeVal⟩
     let sndD : C(unitInterval × (Dᶜ : Set Z), (Dᶜ : Set Z)) := ⟨Prod.snd, continuous_snd⟩
     let p := pD.comp sndD
     let c (z : unitInterval × (Dᶜ : Set Z)) : ℝ :=
@@ -400,9 +400,9 @@ theorem exists_radial_representative
       lt_of_not_ge (fun h ↦ z.property ⟨hx, h⟩)
     have hc (z : unitInterval × (Dᶜ : Set Z)) (hx : (p z).proj ∈ K) : ContinuousAt c z :=
       ((continuousAt_const.sub
-        (continuous_subtype_val.comp continuous_fst).continuousAt).add
-        (((continuous_subtype_val.comp continuous_fst).continuousAt.mul continuousAt_const).div
-          ((ν.continuous.comp continuous_subtype_val).comp continuous_snd).continuousAt
+        (continuous_subtypeVal.comp continuous_fst).continuousAt).add
+        (((continuous_subtypeVal.comp continuous_fst).continuousAt.mul continuousAt_const).div
+          ((ν.continuous.comp continuous_subtypeVal).comp continuous_snd).continuousAt
           (ne_of_gt (hR.trans (hlarge z.2 hx)))))
     have hcSupport (z : unitInterval × (Dᶜ : Set Z)) :
         (⟨(p z).proj, c z • (p z).snd⟩ : Z) ∈ a.controlᶜ := by

@@ -197,11 +197,11 @@ private lemma exists_path_le_two {V : Type} (H : SimpleGraph V) (w : Sym2 V → 
 private lemma card_edgeSet_le_finset {V : Type} (H : SimpleGraph V) (E₀ : Finset (Sym2 V))
     (hsub : ∀ u v : V, H.Adj u v → s(u, v) ∈ E₀) :
     Nat.card H.edgeSet ≤ E₀.card := by
-  have hmem : ∀ e : H.edgeSet, e.1 ∈ E₀ := by
+  have hmem : ∀ e : H.edgeSet, e.val ∈ E₀ := by
     rintro ⟨e, he⟩
     refine Sym2.ind (fun u v huv => hsub u v ?_) e he
     exact H.mem_edgeSet.mp huv
-  let f : H.edgeSet → ↥E₀ := fun e => ⟨e.1, hmem e⟩
+  let f : H.edgeSet → ↥E₀ := fun e => ⟨e.val, hmem e⟩
   have hf_inj : Function.Injective f := fun e₁ e₂ h => Subtype.ext (Subtype.mk.inj h)
   calc
     Nat.card H.edgeSet ≤ Nat.card ↥E₀ := Nat.card_le_card_of_injective f hf_inj
@@ -618,8 +618,8 @@ private lemma two_mul_sym2_image_le {d : ℕ} (V_set C_sub : Finset (Fin d → B
     let pairs := (C_sub ×ˢ C_sub).filter
       (fun cc' => 1 ≤ hammingDist cc'.1 cc'.2 ∧ hammingDist cc'.1 cc'.2 ≤ k)
     let toSym2 : ↥pairs → Sym2 ↥V_set := fun p =>
-      s(⟨p.1.1, hCV (Finset.mem_product.mp (Finset.mem_filter.mp p.2).1).1⟩,
-        ⟨p.1.2, hCV (Finset.mem_product.mp (Finset.mem_filter.mp p.2).1).2⟩)
+      s(⟨p.val.1, hCV (Finset.mem_product.mp (Finset.mem_filter.mp p.property).1).1⟩,
+        ⟨p.val.2, hCV (Finset.mem_product.mp (Finset.mem_filter.mp p.property).1).2⟩)
     2 * (Finset.univ.image toSym2).card ≤ pairs.card := by
   intro pairs toSym2
   let E₂ := Finset.univ.image toSym2
@@ -702,7 +702,7 @@ private lemma hamming_hsum_choose (r d : ℕ) (hr : 4 ≤ r) :
     calc
       (α + 1) ^ d ≤ (Real.exp α) ^ d :=
         pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp α) d
-      _ = Real.exp ((d : ℝ) * α) := (Real.exp_nat_mul α d).symm
+      _ = Real.exp ((d : ℝ) * α) := (Real.exp_natCast_mul α d).symm
       _ = (Real.exp 1) ^ (α * (d : ℝ)) := by
         rw [Real.rpow_def_of_pos (Real.exp_pos 1), Real.log_exp, one_mul, mul_comm]
   have hdiv_αk : (∑ j ∈ Finset.Icc 1 k, (d.choose j : ℝ)) ≤
@@ -935,12 +935,12 @@ lemma lem_3_3_proof :
     refine ⟨?_, ?_, ?_⟩
     · -- Edge count bound `Nat.card H_r.edgeSet ≤ 2 * P.card`
       let E₁ : Finset (Sym2 ↥(P ∪ S_r)) :=
-        P.attach.image (fun x => s(⟨x.1, hP_sub x.2⟩, ⟨ψ_r x.1, hC_sub (blockDecode_mem r d x.1)⟩))
+        P.attach.image (fun x => s(⟨x.val, hP_sub x.property⟩, ⟨ψ_r x.val, hC_sub (blockDecode_mem r d x.val)⟩))
       let pairs_C := (C_r ×ˢ C_r).filter
         (fun cc' => 1 ≤ hammingDist cc'.1 cc'.2 ∧ hammingDist cc'.1 cc'.2 ≤ k)
       let toSym2 : ↥pairs_C → Sym2 ↥(P ∪ S_r) := fun p =>
-        s(⟨p.1.1, hC_sub (Finset.mem_product.mp (Finset.mem_filter.mp p.2).1).1⟩,
-          ⟨p.1.2, hC_sub (Finset.mem_product.mp (Finset.mem_filter.mp p.2).1).2⟩)
+        s(⟨p.val.1, hC_sub (Finset.mem_product.mp (Finset.mem_filter.mp p.property).1).1⟩,
+          ⟨p.val.2, hC_sub (Finset.mem_product.mp (Finset.mem_filter.mp p.property).1).2⟩)
       let E₂ : Finset (Sym2 ↥(P ∪ S_r)) := Finset.univ.image toSym2
       have h_edges_sub : ∀ u v : ↥(P ∪ S_r), H_r.Adj u v → s(u, v) ∈ E₁ ∪ E₂ := by
         intro u v huv
@@ -1118,7 +1118,7 @@ private lemma star_zero_hub {d : ℕ} {p : ℝ} (hp : 1 ≤ p) (P : Finset (Fin 
   set w := cubeSubgraphWeight p (P ∪ S)
   refine ⟨?_, ?_, ?_⟩
   · let E₀ : Finset (Sym2 ↥(P ∪ S)) :=
-      P.attach.image (fun x => s(⟨x.1, hP_sub x.2⟩, ⟨z₀, hz₀_mem⟩))
+      P.attach.image (fun x => s(⟨x.val, hP_sub x.property⟩, ⟨z₀, hz₀_mem⟩))
     have hsub : ∀ u v : ↥(P ∪ S), H.Adj u v → s(u, v) ∈ E₀ := by
       intro u v huv
       rcases huv.2 with ⟨huP, hvz⟩ | ⟨hvP, huz⟩
@@ -1334,7 +1334,7 @@ private lemma layerUnion_edges {α ι : Type} [DecidableEq α] [Fintype ι]
     ⟨fun u' => ⟨u'.val, hPr_sub r u'.prop⟩,
       fun {u' v'} hadj => Or.inr ⟨r, u', v', rfl, rfl, hadj⟩⟩
   let E_top : Finset (Sym2 ↥(P ∪ S)) :=
-    P.attach.image (fun x => s(⟨x.1, hP_sub x.2⟩, ⟨z₀, hz₀_mem⟩))
+    P.attach.image (fun x => s(⟨x.val, hP_sub x.property⟩, ⟨z₀, hz₀_mem⟩))
   let E_layer : ι → Finset (Sym2 ↥(P ∪ S)) := fun r =>
     (Set.toFinset (H_fn r).edgeSet).image (Sym2.map (emb_r r))
   let E_all : Finset (Sym2 ↥(P ∪ S)) :=
@@ -1504,8 +1504,8 @@ private lemma density_spanners {p : ℝ} (hp : 1 ≤ p) : ∀ ρ : ℝ, 0 < ρ �
       intro hmin_dist
       let I : Finset ℕ := Finset.Icc 4 r₀
       have h_layer_ex := fun r : ↥I =>
-        lem_3_3_proof r.1 d (Finset.mem_Icc.mp r.prop).1 hd p hp P hP2
-          (hrate_layer r.1 (Finset.mem_Icc.mp r.prop).1 (Finset.mem_Icc.mp r.prop).2)
+        lem_3_3_proof r.val d (Finset.mem_Icc.mp r.prop).1 hd p hp P hP2
+          (hrate_layer r.val (Finset.mem_Icc.mp r.prop).1 (Finset.mem_Icc.mp r.prop).2)
       let S_fn : ↥I → Finset (Fin d → Bool) := fun r => Classical.choose (h_layer_ex r)
       let H_fn : ∀ r : ↥I, SimpleGraph ↥(P ∪ S_fn r) :=
         fun r => Classical.choose (Classical.choose_spec (h_layer_ex r)).2
@@ -1782,7 +1782,7 @@ theorem prop_3_4_proof :
     refine ⟨?_, ?_, ?_⟩
     · have hcard_le : Nat.card H.edgeSet ≤ Nat.card H₀.edgeSet := by
         let f_edge : H.edgeSet → H₀.edgeSet := fun e =>
-          ⟨Sym2.map toSub e.1, by
+          ⟨Sym2.map toSub e.val, by
             rcases e with ⟨s, hs⟩
             refine Sym2.ind (fun x y hxy => ?_) s hs
             exact H₀.mem_edgeSet.mpr (H.mem_edgeSet.mp hxy)⟩

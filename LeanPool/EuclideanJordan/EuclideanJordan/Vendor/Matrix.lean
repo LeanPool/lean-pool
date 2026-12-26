@@ -363,7 +363,7 @@ theorem toLin_ker_eq_bot (hA : A.PosDef) : LinearMap.ker A.toLin' = ⊥ := by
   grind [mulVec_zero, dotProduct_zero, LinearMap.mem_ker, toLin'_apply, Submodule.mem_bot]
 
 theorem of_toLin_ker_eq_bot (hA : LinearMap.ker A.toLin' = ⊥) (hA₂ : A.PosSemidef) : A.PosDef := by
-  rwa [hA₂.posDef_iff_isUnit, ← Matrix.isUnit_toLin'_iff, LinearMap.isUnit_iff_ker_eq_bot]
+  rwa [hA₂.posDef_iff_isUnit, ← Matrix.isUnit_mulVecLin_iff, LinearMap.isUnit_iff_ker_eq_bot]
 
 theorem ker_range_antitone {d : Type*} [Fintype d] [DecidableEq d] {A B : Matrix d d ℂ}
   (hA : A.IsHermitian) (hB : B.IsHermitian) :
@@ -961,19 +961,19 @@ theorem cfc_diagonal (g : d → ℝ) (f : ℝ → ℝ) :
       mul_zero, one_apply_eq, zero_ne_one] at h
   let φ : C(spectrum ℝ (diagonal (fun x => (g x : 𝕜))), ℝ) →⋆ₐ[ℝ] Matrix d d 𝕜 := {
     toFun := fun h => diagonal fun x => RCLike.ofReal (h ⟨g x, hg x⟩)
-    map_zero' := by simp only [ContinuousMap.zero_apply, map_zero, diagonal_zero]
-    map_one' := by simp only [ContinuousMap.one_apply, map_one, diagonal_one]
+    map_zero' := by simp only [zero_apply, map_zero, diagonal_zero]
+    map_one' := by simp only [one_apply, map_one, diagonal_one]
     map_mul' := by
       intro h k
-      simp only [ContinuousMap.coe_mul, Pi.mul_apply, RCLike.ofReal_mul,
+      simp only [FunLike.coe_mul, Pi.mul_apply, RCLike.ofReal_mul,
         diagonal_mul_diagonal]
     map_add' := by
       intro h k
-      simp only [ContinuousMap.coe_add, Pi.add_apply, RCLike.ofReal_add, diagonal_add]
+      simp only [FunLike.coe_add, Pi.add_apply, RCLike.ofReal_add, diagonal_add]
     commutes' := by
       intro r
-      simp only [Algebra.algebraMap_eq_smul_one, ContinuousMap.smul_apply,
-        ContinuousMap.one_apply, smul_eq_mul, mul_one]
+      simp only [Algebra.algebraMap_eq_smul_one, smul_apply,
+        one_apply, smul_eq_mul, mul_one]
       exact (diagonal_smul r (1 : d → 𝕜)).trans
         (congrArg (fun M : Matrix d d 𝕜 => r • M) diagonal_one')
     map_star' := by

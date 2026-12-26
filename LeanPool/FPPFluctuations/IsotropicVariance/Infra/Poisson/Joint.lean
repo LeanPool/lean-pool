@@ -40,7 +40,7 @@ theorem integral_prod_pow_finiteCubeCount {d k : ℕ} (lam : ℝ≥0)
     apply Finset.measurable_prod
     intro i _
     exact Measurable.of_discrete.comp (measurable_cloudCount ((hB i).preimage
-      measurable_subtype_coe))
+      measurable_subtypeVal))
   have hind : iIndepFun (fun c (w : ProcessSample d) => f c (w c)) (processLaw d lam) :=
     iIndepFun_infinitePi hfm
   have hprod (w : ProcessSample d) :
@@ -66,7 +66,7 @@ theorem integral_prod_pow_finiteCubeCount {d k : ℕ} (lam : ℝ≥0)
   change (∫ v : CloudSample (cube c), ∏ i, z i ^ cloudCount (Subtype.val ⁻¹' B i) v ∂cloudLaw lam
     (cubeUniform c)) = _
   rw [integral_prod_pow_cloudCount (cubeUniform c) lam
-    (fun i => Subtype.val ⁻¹' B i) (fun i => (hB i).preimage measurable_subtype_coe)
+    (fun i => Subtype.val ⁻¹' B i) (fun i => (hB i).preimage measurable_subtypeVal)
     (fun i j hij => (hd hij).preimage Subtype.val) z hz]
   simp only [measureReal_def, cubeUniform_preimage c (hB _)]
 

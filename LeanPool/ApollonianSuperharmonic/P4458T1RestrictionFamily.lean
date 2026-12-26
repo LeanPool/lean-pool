@@ -54,7 +54,7 @@ structure P4458T1RestrictionFamily
   value_eq : ∀ j s x, x ∈ (functions j s).domain →
     (functions j s).value x = F.odometer.value x
   ancestors : ∀ j s, 0 < (F.q j.succ).1 →
-    AncestorOdometer (F.q j.succ) F.outer.1.1
+    AncestorOdometer (F.q j.succ) F.outer.val.val
       (tiles j s) F.tile (functions j s) F.odometer
   slopes : ∀ j s, (F.q j.succ).1 = 0 ∨
     ∃ p pj : ℝ × ℝ,

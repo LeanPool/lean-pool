@@ -115,10 +115,10 @@ variable {D p}
 /-- The function in a smooth test pair is integrable against every finite measure on `D`. -/
 theorem integrable_smoothTestPair (σ : Measure D) [IsFiniteMeasure σ] (x : smoothTestPairs D p) :
     Integrable (fun y : D => (x : ((Fin n → ℝ) → ℝ) × zeroTraceSubspace D p).1 y) σ := by
-  obtain ⟨hφ, hφc, -, -, -⟩ := (mem_smoothTestPairs D p).1 x.2
+  obtain ⟨hφ, hφc, -, -, -⟩ := (mem_smoothTestPairs D p).1 x.property
   obtain ⟨M, hM⟩ := hφc.exists_bound_of_continuous hφ.continuous
   refine Integrable.of_bound (C := M)
-    (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable ?_
+    (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable ?_
   exact Eventually.of_forall fun y => hM y
 
 variable (D p)
@@ -152,7 +152,7 @@ theorem smoothTestPairProj_apply (x : smoothTestPairs D p) :
 theorem representsOnTests_apply_smoothTestPairProj (σ : Measure D) [IsFiniteMeasure σ]
     (L' : zeroTraceSubspace D p →L[ℝ] ℝ) (hL' : RepresentsOnTests D p σ L')
     (x : smoothTestPairs D p) : L' (smoothTestPairProj D p x) = smoothTestPairIntegral D p σ x := by
-  obtain ⟨hφ, hφc, hφs, hφv, hφg⟩ := (mem_smoothTestPairs D p).1 x.2
+  obtain ⟨hφ, hφc, hφs, hφv, hφg⟩ := (mem_smoothTestPairs D p).1 x.property
   exact (congrArg L' (smoothTestPairProj_apply D p x)).trans <|
     (hL' _ _ hφ hφc hφs hφv hφg).trans (smoothTestPairIntegral_apply D p σ x).symm
 

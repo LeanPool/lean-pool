@@ -35,7 +35,7 @@ abbrev SupportedBounded (E F : Type*) [TopologicalSpace E] [MetricSpace F] [Zero
 /-- Restriction of a supported bounded continuous function to its compact carrier. -/
 def restrictSupported {E F : Type*} [TopologicalSpace E] [MetricSpace F] [Zero F]
     (K : Compacts E) (f : SupportedBounded E F K) : C(K, F) :=
-  ⟨fun x => f.val x.val, f.val.continuous.comp continuous_subtype_val⟩
+  ⟨fun x => f.val x.val, f.val.continuous.comp continuous_subtypeVal⟩
 
 /-- Compact restriction loses no supremum distance for functions zero outside the carrier. -/
 theorem isometry_restrictSupported {E F : Type*} [TopologicalSpace E] [MetricSpace F] [Zero F]

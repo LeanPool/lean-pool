@@ -155,7 +155,7 @@ theorem norm_tlW_sq_half (hζ : ∀ a, ‖ζ a‖ = 1) (hπ0 : ∀ a, 0 ≤ π a
     (hz : z.re = 1 / 2) (a : Γ) : ‖tlW π ζ z a‖ ^ 2 = π a := by
   rw [norm_tlW π ζ hζ, hz]
   split_ifs with h
-  · rw [← Real.exp_nat_mul]
+  · rw [← Real.exp_natCast_mul]
     push_cast
     rw [show (2 : ℝ) * (Real.log (π a) * (1 - 1 / 2)) = Real.log (π a) by ring, Real.exp_log h]
   · rw [le_antisymm (not_lt.mp h) (hπ0 a)]; simp

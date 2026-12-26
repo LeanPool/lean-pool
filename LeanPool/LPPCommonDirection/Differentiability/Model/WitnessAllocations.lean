@@ -42,13 +42,13 @@ theorem exists_finset_witness_allocations (N t : ℕ) :
         rw [hsize]
         exact (Nat.choose_symm_add (a := N) (b := t)).symm
   let s : Finset (Fin (N + 1) → ℕ) :=
-    Finset.univ.image (fun m : allocations => m.1)
+    Finset.univ.image (fun m : allocations => m.val)
   refine ⟨s, ?_, ?_⟩
   · intro m
     simp only [s, Finset.mem_image, Finset.mem_univ, true_and]
     constructor
     · rintro ⟨a, rfl⟩
-      exact a.2
+      exact a.property
     · intro hm
       exact ⟨⟨m, hm⟩, rfl⟩
   · calc

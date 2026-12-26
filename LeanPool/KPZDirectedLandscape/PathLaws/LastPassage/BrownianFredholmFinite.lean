@@ -96,11 +96,11 @@ theorem fredholm_inner_sum_eq_zero_of_card_lt {ι : Type*} [Fintype ι]
 private noncomputable def tupleFiberEquiv {ι : Type*} [DecidableEq ι]
     (m : ℕ) (s : Finset ι) :
     (Fin m ≃ s) ≃ {x : {x : Fin m → ι // Function.Injective x} //
-      Finset.univ.image x.1 = s} := by
+      Finset.univ.image x.val = s} := by
   classical
   -- Forget the codomain restriction; surjectivity identifies the image.
   let f : (Fin m ≃ s) → {x : {x : Fin m → ι // Function.Injective x} //
-      Finset.univ.image x.1 = s} := fun e =>
+      Finset.univ.image x.val = s} := fun e =>
     ⟨⟨fun i => e i, Subtype.val_injective.comp e.injective⟩, by
       ext a
       simp only [Finset.mem_image, Finset.mem_univ, true_and]
@@ -115,7 +115,7 @@ private noncomputable def tupleFiberEquiv {ι : Type*} [DecidableEq ι]
     apply Equiv.ext
     intro i
     apply Subtype.ext
-    exact congrFun (congrArg (fun x => x.1.1) he) i
+    exact congrFun (congrArg (fun x => x.val.val) he) i
   · rintro ⟨⟨x, hx⟩, hs⟩
     -- Conversely, corestrict an injective tuple to its image.
     have hmem : ∀ i, x i ∈ s := by
@@ -128,7 +128,7 @@ private noncomputable def tupleFiberEquiv {ι : Type*} [DecidableEq ι]
       · intro i j h
         exact hx (congrArg Subtype.val h)
       · intro a
-        have ha : a.1 ∈ Finset.univ.image x := hs ▸ a.2
+        have ha : a.val ∈ Finset.univ.image x := hs ▸ a.property
         obtain ⟨i, _, hi⟩ := Finset.mem_image.mp ha
         exact ⟨i, Subtype.ext hi⟩
     refine ⟨Equiv.ofBijective g hg, ?_⟩
@@ -169,25 +169,25 @@ private theorem fredholm_coefficient_by_image {ι : Type*} [Fintype ι] [Decidab
       simp only [Matrix.of_apply, hij]
     simp only [F, hd, zero_mul]
   have hrestrict : (∑ x : Fin m → ι, F x) =
-      ∑ x : {x : Fin m → ι // Function.Injective x}, F x.1 := by
+      ∑ x : {x : Fin m → ι // Function.Injective x}, F x.val := by
     have h := Fintype.sum_subtype_add_sum_subtype (fun x : Fin m → ι => Function.Injective x) F
-    have hz : (∑ x : {x : Fin m → ι // ¬ Function.Injective x}, F x.1) = 0 := by
+    have hz : (∑ x : {x : Fin m → ι // ¬ Function.Injective x}, F x.val) = 0 := by
       apply Finset.sum_eq_zero
       intro x _
-      exact hzero x.1 x.2
+      exact hzero x.val x.property
     rw [hz, add_zero] at h
     exact h.symm
   rw [show (∑ x : Fin m → ι, (Matrix.of (fun i j => K (x i) (x j))).det *
       ∏ i, w (x i)) = ∑ x, F x by rfl, hrestrict]
   rw [← Fintype.sum_fiberwise (fun x : {x : Fin m → ι // Function.Injective x} =>
-    Finset.univ.image x.1) (fun x => F x.1), Finset.mul_sum]
+    Finset.univ.image x.val) (fun x => F x.val), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro s _
   -- An image of the right size has a factorial-sized fiber; all others are empty.
   by_cases hs : s.card = m
   · let e : Fin m ≃ s := (Fintype.equivFinOfCardEq (by simpa using hs)).symm
     have hsum : (∑ x : {x : {x : Fin m → ι // Function.Injective x} //
-        Finset.univ.image x.1 = s}, F x.1.1) =
+        Finset.univ.image x.val = s}, F x.val.val) =
         ∑ e' : Fin m ≃ s, F (fun i => e' i) := by
       apply (Fintype.sum_equiv (tupleFiberEquiv m s) _ _ ?_).symm
       intro e'
@@ -205,7 +205,7 @@ private theorem fredholm_coefficient_by_image {ι : Type*} [Fintype ι] [Decidab
         have hc := Fintype.card_congr e
         simpa only [Fintype.card_fin, Fintype.card_coe] using hc.symm)⟩
     have hfiber : IsEmpty {x : {x : Fin m → ι // Function.Injective x} //
-        Finset.univ.image x.1 = s} := ⟨fun x => hempty.false ((tupleFiberEquiv m s).symm x)⟩
+        Finset.univ.image x.val = s} := ⟨fun x => hempty.false ((tupleFiberEquiv m s).symm x)⟩
     simp only [hs, ↓reduceIte, mul_zero]
     exact Finset.sum_eq_zero (fun x _ => (hfiber.false x).elim)
 

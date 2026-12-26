@@ -264,31 +264,31 @@ theorem mk_realizedCut_le {α : Type u} [LinearOrder α] [WellFoundedLT α] (S :
   classical
   let : WellFoundedLT ↥S := inferInstance
   let f : RealizedCut S → Option ↥S := fun C =>
-    let rest : Set ↥S := {s | s ∉ C.1}
+    let rest : Set ↥S := {s | s ∉ C.val}
     if h : rest.Nonempty then
       some (@WellFounded.min (↥S) (· < ·) wellFounded_lt rest h)
     else none
   have hinj : Function.Injective f := by
     intro C₁ C₂ hf
     apply Subtype.ext
-    obtain ⟨x₁, hx₁⟩ := C₁.2
-    obtain ⟨x₂, hx₂⟩ := C₂.2
+    obtain ⟨x₁, hx₁⟩ := C₁.property
+    obtain ⟨x₂, hx₂⟩ := C₂.property
     have princ (C : RealizedCut S) (x : α)
-        (hx : C.1 = {s : ↥S | (s : α) < x}) :
-        C.1 =
-          let rest : Set ↥S := {s | s ∉ C.1}
+        (hx : C.val = {s : ↥S | (s : α) < x}) :
+        C.val =
+          let rest : Set ↥S := {s | s ∉ C.val}
           if h : rest.Nonempty then
             {s : ↥S | (s : α) <
               (@WellFounded.min (↥S) (· < ·) wellFounded_lt rest h : α)}
           else univ := by
-      set rest : Set ↥S := {s | s ∉ C.1}
+      set rest : Set ↥S := {s | s ∉ C.val}
       by_cases h : rest.Nonempty
       · simp only [h, ↓reduceDIte]
         ext s
         have hall : ∀ t ∈ rest, x ≤ (t : α) := by
           intro t ht
           exact le_of_not_gt fun hlt =>
-            (show t ∉ C.1 from ht) (by simpa [hx] using hlt)
+            (show t ∉ C.val from ht) (by simpa [hx] using hlt)
         constructor
         · intro hs
           exact lt_of_lt_of_le (by simpa [hx] using hs)
@@ -304,8 +304,8 @@ theorem mk_realizedCut_le {α : Type u} [LinearOrder α] [WellFoundedLT α] (S :
     have p1 := princ C₁ x₁ hx₁
     have p2 := princ C₂ x₂ hx₂
     dsimp [f] at hf
-    set R₁ : Set ↥S := {s | s ∉ C₁.1}
-    set R₂ : Set ↥S := {s | s ∉ C₂.1}
+    set R₁ : Set ↥S := {s | s ∉ C₁.val}
+    set R₂ : Set ↥S := {s | s ∉ C₂.val}
     by_cases h1 : R₁.Nonempty
     · by_cases h2 : R₂.Nonempty
       · simp only [h1, h2, ↓reduceDIte] at hf
@@ -327,15 +327,15 @@ noncomputable def cutAt {α : Type u} [LinearOrder α] (S : Set α) (x : α) : R
 
 /-- Inclusion order on realized cuts (initial segments). -/
 instance {α : Type u} [LinearOrder α] {S : Set α} : PartialOrder (RealizedCut S) where
-  le C D := C.1 ⊆ D.1
+  le C D := C.val ⊆ D.val
   le_refl _ := Set.Subset.refl _
   le_trans _ _ _ := Set.Subset.trans
   le_antisymm _ _ h h' := Subtype.ext (Set.Subset.antisymm h h')
 
 lemma realizedCut_le_total {α : Type u} [LinearOrder α] {S : Set α}
     (C D : RealizedCut S) : C ≤ D ∨ D ≤ C := by
-  obtain ⟨x, hx⟩ := C.2
-  obtain ⟨y, hy⟩ := D.2
+  obtain ⟨x, hx⟩ := C.property
+  obtain ⟨y, hy⟩ := D.property
   rcases le_total x y with hxy | hyx
   · refine Or.inl ?_
     intro s hs
@@ -451,14 +451,14 @@ theorem cutAt_injOn_T {α : Type u} [LinearOrder α] (T : Set α) :
   intro x hx y hy hxy
   by_contra hne
   rcases lt_trichotomy x y with hlt | heq | hgt
-  · have mem : (⟨x, hx⟩ : ↥T) ∈ (cutAt T y).1 := hlt
-    have nmem : (⟨x, hx⟩ : ↥T) ∉ (cutAt T x).1 := lt_irrefl (x : α)
-    have hsets : (cutAt T x).1 = (cutAt T y).1 := congrArg Subtype.val hxy
+  · have mem : (⟨x, hx⟩ : ↥T) ∈ (cutAt T y).val := hlt
+    have nmem : (⟨x, hx⟩ : ↥T) ∉ (cutAt T x).val := lt_irrefl (x : α)
+    have hsets : (cutAt T x).val = (cutAt T y).val := congrArg Subtype.val hxy
     exact nmem (hsets ▸ mem)
   · exact hne heq
-  · have mem : (⟨y, hy⟩ : ↥T) ∈ (cutAt T x).1 := hgt
-    have nmem : (⟨y, hy⟩ : ↥T) ∉ (cutAt T y).1 := lt_irrefl (y : α)
-    have hsets : (cutAt T x).1 = (cutAt T y).1 := congrArg Subtype.val hxy
+  · have mem : (⟨y, hy⟩ : ↥T) ∈ (cutAt T x).val := hgt
+    have nmem : (⟨y, hy⟩ : ↥T) ∉ (cutAt T y).val := lt_irrefl (y : α)
+    have hsets : (cutAt T x).val = (cutAt T y).val := congrArg Subtype.val hxy
     exact nmem (hsets.symm ▸ mem)
 
 
@@ -537,12 +537,12 @@ theorem softKeyOf_strictMonoOn {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y 
           exact (hij.ne this).elim
         · -- i ∈ T, j ∉ T, same cut, i < j ⇒ ⟨i⟩ ∈ cutAt j, contradiction
           have mem : (⟨Ordinal.ToType.mk (asIio i), hiT⟩ : ↥T) ∈
-              (cutAt T (Ordinal.ToType.mk (asIio j))).1 := hmk
+              (cutAt T (Ordinal.ToType.mk (asIio j))).val := hmk
           have nmem : (⟨Ordinal.ToType.mk (asIio i), hiT⟩ : ↥T) ∉
-              (cutAt T (Ordinal.ToType.mk (asIio i))).1 := by
+              (cutAt T (Ordinal.ToType.mk (asIio i))).val := by
             simp [cutAt]
-          have : (cutAt T (Ordinal.ToType.mk (asIio i))).1 =
-              (cutAt T (Ordinal.ToType.mk (asIio j))).1 := congrArg Subtype.val hcut_eq
+          have : (cutAt T (Ordinal.ToType.mk (asIio i))).val =
+              (cutAt T (Ordinal.ToType.mk (asIio j))).val := congrArg Subtype.val hcut_eq
           exact (nmem (this ▸ mem)).elim
       · have hiY : i ∈ hSupport y := by
           have : Ordinal.ToType.mk (asIio i) ∈ T ∨ i ∈ hSupport y := by
@@ -827,9 +827,9 @@ theorem softHPush_eq_on_T_supported {δ : _root_.Ordinal.{u}} (T : Set δ.ToType
   let : DecidableEq (SoftKeyU T) := Classical.decEq _
   let : DecidableEq (SoftGamma T) := Classical.decEq _
   let : LinearOrder δ.ToType := inferInstance
-  refine congrArg toColex (mapDomain_congr ?_)
+  refine congrArg toColex (mapDomain_congr rfl ?_)
   intro g hg
-  refine congrArg toColex (mapDomain_congr ?_)
+  refine congrArg toColex (mapDomain_congr rfl ?_)
   intro i hi
   have hiT := hs i (support_subset_hSupport s hg hi)
   simp [softKeyUOf, softKeyOf_eq_on_mem_T T y₁ y₂ hiT]
@@ -858,7 +858,7 @@ theorem softHPush_eq_of_abstractifySoft {δ : _root_.Ordinal.{u}} (T : Set δ.To
     rw [hpack]
     dsimp only [softHPush, softKeyUOf]
     rw [ofColex_toColex]
-    refine mapDomain_congr (M := ℚ) (v := ofColex z) ?_
+    refine mapDomain_congr (M := ℚ) rfl ?_
     intro g hg
     congr 1
     exact mapDomain_comp (α := OrdIndex δ) (β := SoftKey T) (γ := SoftKeyU T) (M := ℤ)
@@ -872,7 +872,7 @@ theorem mapDomain_eq_mapDomain_subtype {α : Type*} {β : Type*} {M : Type*}
     (s : Finset α) (f : α → β) (v : α →₀ M) (hv : v.support ⊆ s) :
     v.mapDomain f =
       (comapDomain (Subtype.val : {x // x ∈ s} → α) v Subtype.val_injective.injOn).mapDomain
-        (fun i : {x // x ∈ s} => f i.1) := by
+        (fun i : {x // x ∈ s} => f i.val) := by
   classical
   have hv' :
       embDomain (Function.Embedding.subtype (· ∈ s))
@@ -891,7 +891,7 @@ theorem mapDomain_eq_mapDomain_subtype {α : Type*} {β : Type*} {M : Type*}
     _ = mapDomain (f ∘ ⇑(Function.Embedding.subtype (· ∈ s)))
           (comapDomain Subtype.val v Subtype.val_injective.injOn) := by
           rw [← mapDomain_comp]
-    _ = mapDomain (fun i : {x // x ∈ s} => f i.1)
+    _ = mapDomain (fun i : {x // x ∈ s} => f i.val)
           (comapDomain Subtype.val v Subtype.val_injective.injOn) := rfl
 
 /-- Colex comparison is preserved by SoftKeyU rename on a joint support. -/
@@ -915,7 +915,7 @@ theorem softHPush_lt_iff {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrd
     rcases Finset.mem_union.mp hi with hia | hib
     · exact ha hia
     · exact hb hib
-  have hmono : StrictMono (fun i : {i // i ∈ U} => softKeyUOf T y i.1) := by
+  have hmono : StrictMono (fun i : {i // i ∈ U} => softKeyUOf T y i.val) := by
     intro i j hij
     exact softKeyUOf_strictMonoOn T y (hU i.property) (hU j.property)
       (Subtype.coe_lt_coe.mpr hij)
@@ -935,7 +935,7 @@ theorem softHPush_lt_iff {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrd
     apply ofColex.injective
     unfold φΓ restG colexPush
     rw [OrderEmbedding.coe_ofStrictMono, ofColex_toColex, ofColex_toColex, ofColex_toColex]
-    have hφ : ⇑φ = fun i : {i // i ∈ U} => softKeyUOf T y i.1 := rfl
+    have hφ : ⇑φ = fun i : {i // i ∈ U} => softKeyUOf T y i.val := rfl
     rw [hφ]
     exact (mapDomain_eq_mapDomain_subtype U (softKeyUOf T y) (ofColex g) hg).symm
   have hγlt (g h : Gamma δ)
@@ -948,9 +948,9 @@ theorem softHPush_lt_iff {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrd
   have hbΓ : (ofColex b).support ⊆ sΓ := Finset.subset_union_right
   have hγU (g : Gamma δ) (hg : g ∈ sΓ) : (ofColex g).support ⊆ U :=
     hγsupp g (Finset.mem_union.mp hg)
-  have hmonoΓ : StrictMono (fun g : {g // g ∈ sΓ} => φΓ (restG g.1)) := by
+  have hmonoΓ : StrictMono (fun g : {g // g ∈ sΓ} => φΓ (restG g.val)) := by
     intro g h hgh
-    exact (hγlt g.1 h.1 (hγU g.1 g.property) (hγU h.1 h.property)).mp
+    exact (hγlt g.val h.val (hγU g.val g.property) (hγU h.val h.property)).mp
       (Subtype.coe_lt_coe.mpr hgh)
   let ψ : {g // g ∈ sΓ} ↪o SoftGamma T := OrderEmbedding.ofStrictMono _ hmonoΓ
   let ψH : Colex ({g // g ∈ sΓ} →₀ ℚ) ↪o SoftH T := colexPush (M := ℚ) ψ
@@ -962,17 +962,17 @@ theorem softHPush_lt_iff {δ : _root_.Ordinal.{u}} (T : Set δ.ToType) (y : HOrd
     apply ofColex.injective
     unfold ψH restH colexPush softHPush
     rw [OrderEmbedding.coe_ofStrictMono, ofColex_toColex, ofColex_toColex, ofColex_toColex]
-    have hψ : ⇑ψ = fun g : {g // g ∈ sΓ} => φΓ (restG g.1) := rfl
+    have hψ : ⇑ψ = fun g : {g // g ∈ sΓ} => φΓ (restG g.val) := rfl
     rw [hψ]
     have h1 :
-        mapDomain (fun g : {g // g ∈ sΓ} => φΓ (restG g.1))
+        mapDomain (fun g : {g // g ∈ sΓ} => φΓ (restG g.val))
             (comapDomain Subtype.val (ofColex z) Subtype.val_injective.injOn) =
           mapDomain (fun g : {g // g ∈ sΓ} =>
-              toColex ((ofColex g.1).mapDomain (softKeyUOf T y)))
+              toColex ((ofColex g.val).mapDomain (softKeyUOf T y)))
             (comapDomain Subtype.val (ofColex z) Subtype.val_injective.injOn) := by
-      refine mapDomain_congr ?_
+      refine mapDomain_congr rfl ?_
       intro g hg
-      exact hpushG_eq g.1 (hγU g.1 g.property)
+      exact hpushG_eq g.val (hγU g.val g.property)
     rw [h1]
     exact (mapDomain_eq_mapDomain_subtype sΓ
       (fun g => toColex ((ofColex g).mapDomain (softKeyUOf T y))) (ofColex z) hz).symm
@@ -1446,7 +1446,7 @@ private theorem same_slot_occupancy_from_relative
                 ¬∃ k, enumY k ∈ strictSlot (enumY '' lower) (enumY '' upper) :=
               fun h => hfillX (hfill.mpr h)
             have hneIn : (LNin ∪ UNin).Nonempty :=
-              Set.nonempty_iff_ne_empty.mpr hempty
+              Set.ne_empty_iff_nonempty.mp hempty
             have hmemLY : ∀ z ∈ LNin, z ∈ LN := fun z hz => hz.1
             have hmemUY : ∀ z ∈ UNin, z ∈ UN := fun z hz => hz.1
             have hinsideX : ∀ z ∈ LNin ∪ UNin,
@@ -1525,35 +1525,35 @@ theorem fingerprint_same_order_and_occupancy {K : AbstractElementaryClass.{u}}
         abstractify hχ T hT (eISO.symm (placeY b)) := by
     have hb := b.property
     have hx :
-        (relFingerprintOf E hχ hσ eISO T hT S hS hι xs).soft b.1 =
+        (relFingerprintOf E hχ hσ eISO T hT S hS hι xs).soft b.val =
           abstractify hχ T hT (eISO.symm (placeX b)) := by
       dsimp [relFingerprintOf, placeX, r]; simp []
     have hy :
-        (relFingerprintOf E hχ hσ eISO T hT S hS hι ys).soft b.1 =
+        (relFingerprintOf E hχ hσ eISO T hT S hS hι ys).soft b.val =
           abstractify hχ T hT (eISO.symm (placeY b)) := by
       dsimp [relFingerprintOf, placeY, canonicalPlaceEq]; simp [hrY, hb]
-    exact (hx.symm.trans (hsoft b.1)).trans hy
+    exact (hx.symm.trans (hsoft b.val)).trans hy
   have hplace_eq (b : ↥r.slt) (hs : placeX b ∈ S) : placeY b = placeX b := by
     have hb := b.property
     have hx :
-        (relFingerprintOf E hχ hσ eISO T hT S hS hι xs).eqOld b.1 =
+        (relFingerprintOf E hχ hσ eISO T hT S hS hι xs).eqOld b.val =
           some (embedBelow hS ⟨placeX b, hs⟩) := by
       simp [relFingerprintOf, placeX, r, hb, hs]
     have hmemY : placeY b ∈ S := by
       by_contra hne
       have hyNone :
-          (relFingerprintOf E hχ hσ eISO T hT S hS hι ys).eqOld b.1 = none := by
+          (relFingerprintOf E hχ hσ eISO T hT S hS hι ys).eqOld b.val = none := by
         simpa [relFingerprintOf, placeY, canonicalPlaceEq, hrY, hb] using hne
       have hnone : some (embedBelow hS ⟨placeX b, hs⟩) = (none : Option (Below χ)) :=
-        hx.symm.trans ((heqOld b.1).trans hyNone)
+        hx.symm.trans ((heqOld b.val).trans hyNone)
       cases hnone
     have hy :
-        (relFingerprintOf E hχ hσ eISO T hT S hS hι ys).eqOld b.1 =
+        (relFingerprintOf E hχ hσ eISO T hT S hS hι ys).eqOld b.val =
           some (embedBelow hS ⟨placeY b, hmemY⟩) := by
       simp only [relFingerprintOf, hrY, hb, ↓reduceDIte, canonicalPlaceEq, set_coe_cast,
         Option.dite_none_right_eq_some, exists_prop, and_true, placeY]
       exact (by simpa [placeY, canonicalPlaceEq, hrY] using hmemY)
-    have hsome := hx.symm.trans ((heqOld b.1).trans hy)
+    have hsome := hx.symm.trans ((heqOld b.val).trans hy)
     injection hsome with hEq
     exact (congrArg Subtype.val ((embedBelow hS).injective hEq)).symm
   have hplace_mem_iff (b : ↥r.slt) : placeX b ∈ S ↔ placeY b ∈ S := by
@@ -1562,16 +1562,16 @@ theorem fingerprint_same_order_and_occupancy {K : AbstractElementaryClass.{u}}
     · intro hsY
       have hb := b.property
       have hy :
-          (relFingerprintOf E hχ hσ eISO T hT S hS hι ys).eqOld b.1 =
+          (relFingerprintOf E hχ hσ eISO T hT S hS hι ys).eqOld b.val =
             some (embedBelow hS ⟨placeY b, hsY⟩) := by
         simpa [relFingerprintOf, placeY, canonicalPlaceEq, hrY, hb] using hsY
       by_cases hsX : placeX b ∈ S
       · exact hsX
       · have hxNone :
-            (relFingerprintOf E hχ hσ eISO T hT S hS hι xs).eqOld b.1 = none := by
+            (relFingerprintOf E hχ hσ eISO T hT S hS hι xs).eqOld b.val = none := by
           simp [relFingerprintOf, placeX, r, hb, hsX]
         have hnone : (none : Option (Below χ)) = some (embedBelow hS ⟨placeY b, hsY⟩) :=
-          hxNone.symm.trans ((heqOld b.1).trans hy)
+          hxNone.symm.trans ((heqOld b.val).trans hy)
         cases hnone
   have hcross_lt (s : ↥S) (b : ↥r.slt) :
       (s : I) < placeX b ↔ (s : I) < placeY b := by
@@ -1859,7 +1859,7 @@ theorem orbits_over_params_soft {K : AbstractElementaryClass.{u}} (E : OrderPres
   refine ⟨reps, (mk_range_le).trans hF, ?_⟩
   intro xs
   refine ⟨sec ⟨fpOf xs, ⟨xs, rfl⟩⟩, ⟨⟨fpOf xs, ⟨xs, rfl⟩⟩, rfl⟩, ?_⟩
-  let p : ↥P → (E.obj I).carrier := fun x => x.1
+  let p : ↥P → (E.obj I).carrier := fun x => x.val
   have hP' : #↥P ≤ χ := hP
   have hfp :
       (relCodeOf E hχinf hσ hσle eISO T hT S hS hP' hι hιχ p xs).fingerprint =

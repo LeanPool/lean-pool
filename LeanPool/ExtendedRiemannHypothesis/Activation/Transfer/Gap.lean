@@ -42,7 +42,7 @@ lemma compact_tag {p : ℕ} {D : Set Momentum} (hD : IsCompact D) {g : Momentum 
   refine (isCompact_univ.elim_directed_cover U ?_ ?_ ?_).elim fun f hf =>
     ⟨_, f.property, fun P hp => hf (mem_univ (⟨P, hp⟩ : D))⟩
   · exact fun f => isOpen_lt (continuous_coe_real_ereal.comp hg.domRestrict)
-      (f.val.continuous_eval.comp continuous_subtype_val)
+      (f.val.continuous_eval.comp continuous_subtypeVal)
   · intro P _
     obtain ⟨f, hf, hlt⟩ := h P.val P.property
     exact mem_iUnion.mpr ⟨⟨f, hf⟩, hlt⟩

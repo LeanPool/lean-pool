@@ -744,6 +744,45 @@ variable [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M]
   [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
   {μ : Measure M} [IsSmoothPositiveMeasure (n := n) μ]
 
+private def multiplyChartCutoff
+    (χ : ContMDiffMap 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ) M ℝ ∞)
+    {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+    (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) M)
+    (D : BundleChartCutoff (r := r) E c) : BundleChartCutoff (r := r) E c :=
+  { D with
+    cutoff := fun y ↦ D.cutoff y * χ (c.symm y)
+    smooth_cutoff := contDiff_mul_chartCutoff χ _ (subset_maximalAtlas (n := ∞) hc)
+      _ D.smooth_cutoff (fun _ hy ↦ (D.support_subset hy).1)
+    compact_support := D.compact_support.of_isClosed_subset isClosed_closure
+      tsupport_mul_subset_left
+    support_subset := tsupport_mul_subset_left.trans D.support_subset }
+
+omit [T2Space M] [IsSmoothComplexBundle (n := n) (r := r) E]
+  [SecondCountableTopology M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M] in
+private theorem localize_multiplyChartCutoff
+    (χ : ContMDiffMap 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ) M ℝ ∞)
+    {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+    (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) M)
+    (D : BundleChartCutoff (r := r) E c) (u : smoothSections (n := n) (r := r) E) :
+    (multiplyChartCutoff χ hc D).localize hc u =
+      D.localize hc (smoothSectionMul (n := n) (r := r) E (fun y ↦ (χ y : ℂ))
+        (Complex.ofRealCLM.contMDiff.comp χ.contMDiff) u) := by
+  classical
+  apply DFunLike.ext
+  intro y
+  by_cases hy : y ∈ tsupport D.cutoff
+  · obtain ⟨hyc, hyf⟩ := D.support_subset hy
+    let := D.frame_mem_atlas
+    change (multiplyChartCutoff χ hc D).localizedFunction u y = D.localizedFunction _ y
+    simp only [BundleChartCutoff.localizedFunction, hyc, ↓reduceIte]
+    dsimp only [multiplyChartCutoff]
+    change _ = (D.cutoff y : ℂ) • ((D.frame.linearEquivAt ℂ (c.symm y) hyf)
+      ((χ (c.symm y) : ℂ) • u.val (c.symm y)))
+    rw [map_smul, Complex.ofReal_mul, smul_smul]
+    rfl
+  · simp [BundleChartCutoff.localize, BundleChartCutoff.localizedFunction, multiplyChartCutoff,
+      image_eq_zero_of_notMem_tsupport hy]
+
 omit [MeasurableSpace M] [BorelSpace M] in
 /-- A common local normal form retains the cutoffs needed to reconstruct the same section maps.
 The common cutoff equals one near the specified point; the two chart cutoffs agree and
@@ -827,26 +866,8 @@ theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} [Finite 
   let Tout := smoothSectionMul (n := n) (r := q) F (fun y ↦ (χ y : ℂ))
     (Complex.ofRealCLM.contMDiff.comp χ.contMDiff)
   -- Absorb the same global cutoff into the existing input and output coordinate cutoffs.
-  let input (j : ι) : BundleChartCutoff (r := r) E (J j).chart :=
-    { (J j).input with
-      cutoff := fun y ↦ (J j).input.cutoff y * χ ((J j).chart.symm y)
-      smooth_cutoff := contDiff_mul_chartCutoff χ _
-        (subset_maximalAtlas (n := ∞) (J j).chart_mem_atlas)
-        _ (J j).input.smooth_cutoff
-        (fun y hy ↦ ((J j).input.support_subset hy).1)
-      compact_support := (J j).input.compact_support.of_isClosed_subset isClosed_closure
-        tsupport_mul_subset_left
-      support_subset := tsupport_mul_subset_left.trans (J j).input.support_subset }
-  let output (j : ι) : BundleChartCutoff (r := q) F (J j).chart :=
-    { (J j).output with
-      cutoff := fun y ↦ (J j).output.cutoff y * χ ((J j).chart.symm y)
-      smooth_cutoff := contDiff_mul_chartCutoff χ _
-        (subset_maximalAtlas (n := ∞) (J j).chart_mem_atlas)
-        _ (J j).output.smooth_cutoff
-        (fun y hy ↦ ((J j).output.support_subset hy).1)
-      compact_support := (J j).output.compact_support.of_isClosed_subset isClosed_closure
-        tsupport_mul_subset_left
-      support_subset := tsupport_mul_subset_left.trans (J j).output.support_subset }
+  let input (j : ι) := multiplyChartCutoff χ (J j).chart_mem_atlas (J j).input
+  let output (j : ι) := multiplyChartCutoff χ (J j).chart_mem_atlas (J j).output
   let R (j : ι) : PseudodifferentialPiece (n := n) (r := r) (q := q) E F m :=
     { J j with
       input := input j
@@ -855,25 +876,8 @@ theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} [Finite 
         tsupport_mul_subset_left.trans (J j).input_support_in_output_frame
       output_support_in_input_frame :=
         tsupport_mul_subset_left.trans (J j).output_support_in_input_frame }
-  have hinput (j : ι) (u : smoothSections (n := n) (r := r) E) :
-      (input j).localize (J j).chart_mem_atlas u =
-        (J j).input.localize (J j).chart_mem_atlas (Tin u) := by
-    apply DFunLike.ext
-    intro y
-    by_cases hy : y ∈ tsupport (J j).input.cutoff
-    · have hyc := ((J j).input.support_subset hy).1
-      have hyf := ((J j).input.support_subset hy).2
-      let := (J j).input.frame_mem_atlas
-      change (input j).localizedFunction u y = (J j).input.localizedFunction (Tin u) y
-      simp only [BundleChartCutoff.localizedFunction, hyc, ↓reduceIte]
-      dsimp only [input]
-      change _ = ((J j).input.cutoff y : ℂ) •
-        ((J j).input.frame.linearEquivAt ℂ ((J j).chart.symm y) hyf)
-          ((χ ((J j).chart.symm y) : ℂ) • u.val ((J j).chart.symm y))
-      rw [map_smul, Complex.ofReal_mul, smul_smul]
-      rfl
-    · simp [BundleChartCutoff.localize, BundleChartCutoff.localizedFunction,
-        input, image_eq_zero_of_notMem_tsupport hy]
+  have hinput (j : ι) (u : smoothSections (n := n) (r := r) E) :=
+    localize_multiplyChartCutoff χ (J j).chart_mem_atlas (J j).input u
   have houtput (j : ι) (v : 𝓢(X, EuclideanSpace ℂ (Fin q))) :
       (output j).extend (J j).chart_mem_atlas v =
         Tout ((J j).output.extend (J j).chart_mem_atlas v) := by
@@ -882,7 +886,7 @@ theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} [Finite 
     change (output j).extendedFunction v y = (χ y : ℂ) • (J j).output.extendedFunction v y
     by_cases hy : y ∈ (J j).chart.source
     · simp only [BundleChartCutoff.extendedFunction, hy, ↓reduceIte]
-      dsimp only [output]
+      dsimp only [output, multiplyChartCutoff]
       rw [(J j).chart.left_inv hy, Complex.ofReal_mul, smul_smul, mul_comm]
     · simp [BundleChartCutoff.extendedFunction, hy]
   have hpiece (j : ι) : (R j).toLinearMap = Tout.comp ((J j).toLinearMap.comp Tin) := by
@@ -903,11 +907,14 @@ theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} [Finite 
     let := (J j).input.frame_mem_atlas
     let := (J j).output.frame_mem_atlas
     unfold PseudodifferentialPiece.globalSymbolFunction
-    dsimp only [R, input, output]
-    split_ifs with hdomain
-    · rw [(J j).chart.left_inv hdomain.1.1, hy]
-      simp
-    · rfl
+    dsimp only [R, input, output, multiplyChartCutoff]
+    by_cases hdomain : y ∈ (J j).chart.source ∩ (J j).input.frame.baseSet ∩
+        (J j).output.frame.baseSet
+    · simp only [ite_eq_left hdomain, (J j).chart.left_inv hdomain.1.1, hy, mul_one]
+    · rw [ite_eq_right hdomain]
+      change (if y ∈ (J j).chart.source ∩ (J j).input.frame.baseSet ∩
+          (J j).output.frame.baseSet then _ else 0) = 0
+      exact ite_eq_right hdomain
   have hsymbols (j : ι) : ∃ p : SymbolFunction n r q, IsSymbol Set.univ m p ∧
       IsSymbol V (m - 1) (p - globalSymbolInChart E F (J j).globalSymbolFunction c e f) ∧
       ∀ (u : 𝓢(X, EuclideanSpace ℂ (Fin r))) y,
@@ -933,7 +940,7 @@ theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} [Finite 
     · have hzeroInput : (input j).cutoff = 0 := by
         funext y
         by_cases hy : (J j).input.cutoff y = 0
-        · simp [input, hy]
+        · simp [input, multiplyChartCutoff, hy]
         · have hyK : (J j).chart.symm y ∈ K j :=
             ⟨y, Or.inr (subset_tsupport _ hy), rfl⟩
           have hχy : χ ((J j).chart.symm y) = 0 :=
@@ -942,7 +949,7 @@ theorem exists_common_local_symbols_with_cutoffs {m : ℝ} {ι : Type*} [Finite 
               have hnot := mem_iInter.mp (hχW hyχ).2 j
               exact (show (J j).chart.symm y ∉ K j by
                 simpa only [W', ite_eq_right hj, mem_compl_iff] using hnot) hyK)
-          simp [input, hχy]
+          simp [input, multiplyChartCutoff, hχy]
       have hRzero : (R j).toLinearMap = 0 := by
         apply LinearMap.ext
         intro u

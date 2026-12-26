@@ -38,8 +38,8 @@ def WeakQuietNativeJetsStatement (plan : WeakPassagePlan) (price : WeakQuietPric
       ∀ t ∈ weakMiddleHalf c r i,
         ContDiff ℝ (plan.jetOrder R) ((c.stage i).physCoeff v u γ d t)) ∧
     ∀ v u,
-      ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.1 /
-        weakMass c.D A.Nw A.Jw A.η₀ v.1)) *
+      ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.val /
+        weakMass c.D A.Nw A.Jw A.η₀ v.val)) *
       ∑ γ : (c.stage i).fam.Γ v u, ∑ d ∈ Finset.Icc 2 c.Dm,
         coefficientSeminorm (c.D.eps (i - 1)) (plan.jetOrder R)
           (r.tq i - ocTauP c.D.α c.D.q c.D.Λ i / 2) (r.tq i)
@@ -202,7 +202,7 @@ theorem weak_quiet_stage_scalar_certificate {plan : WeakPassagePlan}
       ((hcommon.2 R c.j₀).trans c.level_ge) c.D c.alpha c.q_eq c.base_eq c.profile_eq
       c.streams c.band c.terminal c.Dm c.order_ge c.P c.stage c.construction
     ∀ k : InvConsts, k.Lstar = weakWeight x.inst i →
-      (∀ v : CompIn (c.stage i).comps, compReserve k v.1 ≤ 1) →
+      (∀ v : CompIn (c.stage i).comps, compReserve k v.val ≤ 1) →
       ∀ (v u : CompIn (c.stage i).comps) (γ : (c.stage i).fam.Γ v u)
         (d : ℕ) (I : DerivativeWord2 (d - 1)) (a : Fin 2),
       Nonempty (StageScalarCertificate (c.stage i) k v u γ d I a
@@ -264,7 +264,7 @@ theorem weak_middle_half_flux_phase {plan : WeakPassagePlan} {B : WeakCoefficien
     (hquiet : IsHistoryQuiet c.D (c.M + A.Jw) i (weakMiddleHalf c r i)) :
     ∀ p (ch : StageCtx c.D A.bw c.j₀ (c.stage i).level p) t,
       t ∈ weakMiddleHalf c r i →
-      t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.1 →
+      t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.val →
       ∀ v u (γ : (c.stage i).fam.Γ v u) d (I : DerivativeWord2 (d - 1)) (Y z z' : Vec 2),
         (c.stage i).fam.flux p ch v u γ d I t Y z =
           (c.stage i).fam.flux p ch v u γ d I t Y z' := by
@@ -351,10 +351,10 @@ theorem weak_quiet_exists_scalar_slow_jet_bounds (bw : ℝ) (hb : 0 < bw) (N : �
       (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (a : Fin 2) (θ CH Υ : ℝ),
       StageScalarCertificate G k v u γ d I a θ → ChainEnv D bw CH Υ j₀ →
-      (1 : ℝ) / 2 ≤ compReserve k v.1 → compReserve k v.1 ≤ 2 →
+      (1 : ℝ) / 2 ≤ compReserve k v.val → compReserve k v.val ≤ 2 →
       ∀ (p : OddSlot) (ch : StageCtx D bw j₀ G.level p) (t : ℝ) (Y z : Vec 2),
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
-      IsCarrierChain D bw j₀ G.level p.1 0 (ch.1.recenter D Y) →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
+      IsCarrierChain D bw j₀ G.level p.val 0 (ch.val.recenter D Y) →
       ContDiffAt ℝ (N : ℕ∞)
         (fun H => G.fam.slowFlux (D.eps (G.level - 1)) p ch v u γ d I t H z a) Y ∧
       ∀ n ≤ N, (D.eps (G.level - 1)) ^ n *
@@ -409,7 +409,7 @@ theorem weak_quiet_native_slow_jets {B : WeakCoefficientBase}
     c.M ≤ i → i ≤ c.M + A.Jw →
     ∀ (v u : CompIn (c.stage i).comps) (γ : (c.stage i).fam.Γ v u)
       (d : ℕ) (I : DerivativeWord2 (d - 1)) (p : OddSlot) (t : ℝ),
-    t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.1 →
+    t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.val →
     ContDiff ℝ (N : ℕ∞) (fun Y => (c.stage i).fam.slowFlux
       (c.D.eps (i - 1)) p ((c.stage i).actual p) v u γ d I t Y 0) ∧
     ∀ n ≤ N, ∀ Y : Vec 2, c.D.eps (i - 1) ^ n *
@@ -424,9 +424,9 @@ theorem weak_quiet_native_slow_jets {B : WeakCoefficientBase}
   let x := weakCommonCase R ((hcommon.1 B).trans c.base_ge) c.j₀ c.carrier c.M
     ((hcommon.2 R c.j₀).trans c.level_ge) c.D c.alpha c.q_eq c.base_eq c.profile_eq
     c.streams c.band c.terminal c.Dm c.order_ge c.P c.stage c.construction
-  let k := weakQuietRowConsts { R.kReq with Lstar := weakWeight x.inst i } v.1
+  let k := weakQuietRowConsts { R.kReq with Lstar := weakWeight x.inst i } v.val
   have hL : k.Lstar = weakWeight x.inst i := rfl
-  have hres (w : CompIn (c.stage i).comps) : compReserve k w.1 ≤ 1 :=
+  have hres (w : CompIn (c.stage i).comps) : compReserve k w.val ≤ 1 :=
     weak_quiet_row_reserve_upper _ _ _
   let θ := weakQuietCertificatePrice R * ((c.stage i).fam.identity v u γ).record.size *
     (((c.stage i).fam.identity v u γ).record.length / c.D.eps (c.stage i).level) ^
@@ -448,10 +448,10 @@ theorem weak_quiet_native_slow_jets {B : WeakCoefficientBase}
       exact c.construction.2.1.2.2.2
     · exact EntryWeakProofs.weakConstruction_output_natural _ _ _ _ _ _ _ c.construction
         i hi (by omega)
-  have hchain (Y : Vec 2) : IsCarrierChain c.D A.bw c.j₀ (c.stage i).level p.1 0
-      (((c.stage i).actual p).1.recenter c.D Y) := by
+  have hchain (Y : Vec 2) : IsCarrierChain c.D A.bw c.j₀ (c.stage i).level p.val 0
+      (((c.stage i).actual p).val.recenter c.D Y) := by
     rw [hnat.2.2.1 p, nativeChain_recenter]
-    exact nativeChain_isCarrier _ _ _ _ _ _ hi' hj' p.2 Y
+    exact nativeChain_isCarrier _ _ _ _ _ _ hi' hj' p.property Y
   have hscalar (a : Fin 2) (Y : Vec 2) := hbound ScalarH c.D c.Dm c.j₀ (c.stage i)
     k v u γ d I a θ _ _ (s a) env (weak_quiet_row_reserve_gap _ _)
     ((hres v).trans (by norm_num)) p ((c.stage i).actual p) t Y 0 ht (hchain Y)
@@ -518,7 +518,7 @@ theorem weak_quiet_native_diagonal_jets {B : WeakCoefficientBase}
     ∀ (v u : CompIn (c.stage i).comps) (γ : (c.stage i).fam.Γ v u)
       (d : ℕ) (I : DerivativeWord2 (d - 1)) (p : OddSlot) (t : ℝ),
     t ∈ weakMiddleHalf c r i →
-    t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.1 →
+    t ∈ ocPulseWindow c.D.α c.D.q c.D.Λ (c.stage i).level p.val →
     ContDiff ℝ (N : ℕ∞) (fun Y => (c.stage i).fam.slowFlux
       (c.D.eps (i - 1)) p ((c.stage i).actual p) v u γ d I t Y ((c.D.eps i)⁻¹ • Y)) ∧
     ∀ n ≤ N, ∀ Y : Vec 2, c.D.eps (i - 1) ^ n *

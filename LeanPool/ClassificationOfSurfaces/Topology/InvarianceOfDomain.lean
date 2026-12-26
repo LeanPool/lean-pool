@@ -102,7 +102,7 @@ theorem differentiable_approx_of_continuous {δ : ℝ} (hδ : 0 < δ) {U : Set E
       ext i
       exact (hequiv i)
     have hf_mem : coord i ∈ A := Algebra.subset_adjoin (Set.mem_range_self i)
-    exact ⟨coord i, Set.mem_image_of_mem (fun f ↦ f.1) hf_mem, hi⟩
+    exact ⟨coord i, Set.mem_image_of_mem (fun f ↦ f.toFun) hf_mem, hi⟩
   let G_i (i : Fin n) : C(E, ℝ) :=
     {toFun := fun y => basis.toBasis.equivFunL (G y) i, continuous_toFun := by fun_prop}
   let coordEquiv := basis.toBasis.equivFunL
@@ -226,7 +226,7 @@ theorem invariance_of_domain_interior (f : E → E)
     have H : (⟨f 0, ⟨0, by simp, rfl⟩⟩ : f '' closedBall 0 1) = FEquiv ⟨0, by simp⟩ :=
       Subtype.ext rfl
     simp [this, FInvCmap, fzero', H]
-  let G' : C(E, E) := ⟨fun x => (G x : E), continuous_subtype_val.comp (ContinuousMap.continuous G)⟩
+  let G' : C(E, E) := ⟨fun x => (G x : E), continuous_subtypeVal.comp (ContinuousMap.continuous G)⟩
   -- Prove that `G` restricted to the image equals `FInvCmap`
   have hG_eq : ∀ y (hy : y ∈ f '' closedBall 0 1), G y = FInvCmap ⟨y, hy⟩ := by
     intro y hy
@@ -246,7 +246,7 @@ theorem invariance_of_domain_interior (f : E → E)
   by_contra hnotinterior
   -- `G` is continuous at `f(0)`.
   have hG_cont_at_f0 : ContinuousAt (fun x => (G x : E)) (f 0) := Continuous.continuousAt
-    (continuous_subtype_val.comp (ContinuousMap.continuous G))
+    (continuous_subtypeVal.comp (ContinuousMap.continuous G))
   rw [continuousAt_iff] at hG_cont_at_f0
   -- `G` is continuous on the whole space, so by picking `ε > 0` small enough,
   -- we can ensure `‖G(y)‖ ≤ 0.1` whenever `y ∈ ℝ^n` and `‖y - f(0)‖ ≤ 2ε`.
@@ -306,7 +306,7 @@ theorem invariance_of_domain_interior (f : E → E)
     (ContinuousOn.sub (continuousOn_id' (f '' closedBall 0 1)) continuousOn_const))
     rw [continuousOn_iff_continuous_domRestrict]
     exact Continuous.max ((Continuous.div continuous_const (Continuous.norm
-    (Continuous.sub continuous_subtype_val continuous_const)))
+    (Continuous.sub continuous_subtypeVal continuous_const)))
     (fun y ↦ by
       change ‖(y : E) - c‖ ≠ 0
       rw [norm_ne_zero_iff, sub_ne_zero]
@@ -333,7 +333,7 @@ theorem invariance_of_domain_interior (f : E → E)
   let normG : E → ℝ := fun y => ‖(G y : E)‖
   have hGconton : ContinuousOn G (f '' closedBall 0 1) := (ContinuousMap.continuous G).continuousOn
   have hgnormconton1 : ContinuousOn normG sigma1 :=
-    ContinuousOn.norm (continuous_subtype_val.comp_continuousOn
+    ContinuousOn.norm (continuous_subtypeVal.comp_continuousOn
     (ContinuousOn.mono hGconton (Set.sep_subset (f '' closedBall 0 1) fun x ↦ ‖x - c‖ ≥ ε)))
   -- As `Σ₁` is compact, `G` is bounded below on `Σ₁` by some `δ > 0`.
   -- We can shrink `δ` to assume `δ < 0.1`.
@@ -645,7 +645,7 @@ theorem isOpen_range_of_isOpen_of_continuous_injective
   let c : PartialEquiv M E := extChartAt I (f u)
   let f₀ : E → M :=
     Function.extend ((↑) : U → E) f (fun _ ↦ f u)
-  have hf₀_eq (x : U) : f₀ x.1 = f x := by
+  have hf₀_eq (x : U) : f₀ x.val = f x := by
     exact Function.Injective.extend_apply Subtype.val_injective f
       (fun _ ↦ f u) x
   have hf₀_cont : ContinuousOn f₀ U := by
@@ -656,9 +656,9 @@ theorem isOpen_range_of_isOpen_of_continuous_injective
   let W : Set E := U ∩ f₀ ⁻¹' c.source
   have hWopen : IsOpen W :=
     hf₀_cont.isOpen_inter_preimage hU (isOpen_extChartAt_source (I := I) (f u))
-  have huW : u.1 ∈ W := by
-    refine ⟨u.2, ?_⟩
-    change f₀ u.1 ∈ c.source
+  have huW : u.val ∈ W := by
+    refine ⟨u.property, ?_⟩
+    change f₀ u.val ∈ c.source
     rw [hf₀_eq u]
     exact mem_extChartAt_source (I := I) (f u)
   let g : E → E := fun x ↦ c (f₀ x)
@@ -680,16 +680,16 @@ theorem isOpen_range_of_isOpen_of_continuous_injective
   have hφ_cont : ContinuousOn φ φ.source := by
     change ContinuousOn g W
     exact hg_cont
-  have hWnhds : W ∈ nhds u.1 :=
+  have hWnhds : W ∈ nhds u.val :=
     hWopen.mem_nhds huW
   have himage :
-      g '' W ∈ nhds (g u.1) := by
+      g '' W ∈ nhds (g u.val) := by
     have h :=
       maps_nhds_to_nhds E hφ_cont hWnhds
         (show W ⊆ φ.source by
           change W ⊆ W
           exact subset_rfl)
-    change g '' W ∈ nhds (g u.1) at h
+    change g '' W ∈ nhds (g u.val) at h
     exact h
   obtain ⟨O, hOsub, hOopen, hguO⟩ :=
     _root_.mem_nhds_iff.mp himage
@@ -756,12 +756,12 @@ theorem mem_interior_range_of_eq_of_mem_interior_range_of_isInteriorPoint
     change c.symm (c z) ∈ interior (Set.range f)
     rw [hcz]
     exact hx
-  have hcSymm : Continuous (fun w : W ↦ c.symm w.1) := by
+  have hcSymm : Continuous (fun w : W ↦ c.symm w.val) := by
     apply ContinuousOn.domRestrict
     exact (continuousOn_extChartAt_symm (I := I) z).mono fun w hw ↦
       interior_subset hw.1
   let toOldRange : W → Set.range f :=
-    fun w ↦ ⟨c.symm w.1, interior_subset w.2.2⟩
+    fun w ↦ ⟨c.symm w.val, interior_subset w.property.2⟩
   have htoOldRange : Continuous toOldRange :=
     Continuous.subtype_mk hcSymm _
   let source : W → X :=
@@ -772,10 +772,10 @@ theorem mem_interior_range_of_eq_of_mem_interior_range_of_isInteriorPoint
     intro u v huv
     have huvRange : toOldRange u = toOldRange v :=
       hf.toHomeomorph.symm.injective huv
-    have huvSurface : c.symm u.1 = c.symm v.1 :=
+    have huvSurface : c.symm u.val = c.symm v.val :=
       congrArg Subtype.val huvRange
     apply Subtype.ext
-    exact c.symm.injOn (interior_subset u.2.1) (interior_subset v.2.1)
+    exact c.symm.injOn (interior_subset u.property.1) (interior_subset v.property.1)
       huvSurface
   let localMap : W → M := fun w ↦ g (source w)
   have hlocalCont : Continuous localMap :=
@@ -788,7 +788,7 @@ theorem mem_interior_range_of_eq_of_mem_interior_range_of_isInteriorPoint
   let w₀ : W := ⟨c z, hczW⟩
   have hsourceW₀ : source w₀ = x := by
     apply hf.injective
-    change (hf.toHomeomorph (source w₀)).1 = f x
+    change (hf.toHomeomorph (source w₀)).val = f x
     rw [hf.toHomeomorph.apply_symm_apply]
     change c.symm (c z) = f x
     exact hcz

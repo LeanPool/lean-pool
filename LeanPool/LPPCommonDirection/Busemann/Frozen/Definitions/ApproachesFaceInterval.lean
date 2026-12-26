@@ -24,11 +24,11 @@ interval. Only finitely many early terms can have zero level. -/
 def approachesFaceInterval (v : ℕ → ℕ × ℕ)
     (left right : InteriorDirection) : Prop :=
   Tendsto (fun n => (v n).1 + (v n).2) atTop atTop ∧
-  (left.1.1 : ℝ) ≤
+  (left.val.1 : ℝ) ≤
     liminf (fun n : ℕ =>
       ((v n).1 : ℝ) / (((v n).1 + (v n).2 : ℕ) : ℝ)) atTop ∧
   limsup (fun n : ℕ =>
       ((v n).1 : ℝ) / (((v n).1 + (v n).2 : ℕ) : ℝ)) atTop ≤
-    (right.1.1 : ℝ)
+    (right.val.1 : ℝ)
 
 end LPP.Busemann

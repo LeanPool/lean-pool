@@ -557,10 +557,10 @@ theorem resp_weak_smooth {B t₀ t₁ : ℝ} {b : ℝ → Vec 2 → Vec 2} {K : 
           ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos K)⟩, fun _ => k⟩ x)
           ((smoothH1 ψ hψ hp).toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => k⟩ x)
         - ∑ k : Fin 2, inner ℝ ((∑ i' : ι, ∑ d : admissibleOrders (fun _ => K) 2 v i',
-            (0 : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+            (0 : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
               PiLp 2 (fun _ : Fin 2 => h v)) (WithLp.toLp 2 fun word =>
-              (Uw i' s).toFunction.jet ⟨⟨d.1 - 1, by
-                have h := Finset.mem_filter.1 d.2
+              (Uw i' s).toFunction.jet ⟨⟨d.val - 1, by
+                have h := Finset.mem_filter.1 d.property
                 have := Finset.mem_Icc.1 h.1
                 omega⟩, word⟩ x)) k + (G v s).toFunction.jet (valueIndex2 K) x k)
           ((smoothH1 ψ hψ hp).toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => k⟩ x)

@@ -54,7 +54,7 @@ theorem integral_scan_floor (n : ℕ) (s : ℕ → Bool) (q : ℕ) :
   apply le_add_of_nonneg_right
   cases s q
   · exact le_rfl
-  · exact Nat.cast_nonneg (α := ℚ) 31
+  · exact Nat.cast_nonneg' (α := ℚ) 31
 
 /-- Starting on the high bit pays for the rational-half floor used by
 the unchanged high-terminal domination argument. -/
@@ -96,7 +96,7 @@ theorem integral_scan_band {n : ℕ} (hn : 491 ≤ n) (s : ℕ → Bool) (q : �
     Nat.cast_le.mpr ((Nat.le_div_iff_mul_le (Nat.succ_pos 1)).mpr
       ((Nat.le_add_right 282 209).trans hn))
   have hfloor : (141 : ℚ) ≤ ((n / 2 : ℕ) : ℚ) + 46 :=
-    ht.trans (le_add_of_nonneg_right (Nat.cast_nonneg 46))
+    ht.trans (le_add_of_nonneg_right (Nat.cast_nonneg' 46))
   have hcap : ((n / 2 : ℕ) : ℚ) + 46 ≤ (n : ℚ) - 200 := by
     apply (le_sub_iff_add_le).mpr
     have hN := ordinary_scan_natural_half_ceiling hn
@@ -110,7 +110,7 @@ theorem integral_scan_band {n : ℕ} (hn : 491 ≤ n) (s : ℕ → Bool) (q : �
   have hstep : integralScanThreshold n s q ≤ ((n / 2 : ℕ) : ℚ) + 46 + 31 := by
     apply add_le_add le_rfl
     cases s q
-    · exact Nat.cast_nonneg 31
+    · exact Nat.cast_nonneg' 31
     · exact le_rfl
   exact ⟨⟨hfloor, hcap.trans (sub_le_sub_left
     (Nat.cast_le.mpr (Nat.le_add_right 171 29)) _)⟩,
@@ -157,7 +157,7 @@ theorem rank_ordinary_scan_band {n : ℕ} {low : ℚ}
   have hHalf : (141 : ℚ) ≤ (n : ℚ) / 2 :=
     scan_rat_half_compare.mpr ((Nat.le_add_right 282 210).trans hn)
   have h141 : (141 : ℚ) ≤ low :=
-    hHalf.trans ((le_add_of_nonneg_right (Nat.cast_nonneg (α := ℚ) 46)).trans hFloor)
+    hHalf.trans ((le_add_of_nonneg_right (Nat.cast_nonneg' (α := ℚ) 46)).trans hFloor)
   have h140 : (140 : ℚ) ≤ low := ((Nat.cast_le (α := ℚ)).mpr (Nat.le_succ 140)).trans h141
   have h169 : (169 : ℚ) ≤ 200 := (Nat.cast_le (α := ℚ)).mpr (Nat.le_add_right 169 31)
   have h171 : (171 : ℚ) ≤ 200 := (Nat.cast_le (α := ℚ)).mpr (Nat.le_add_right 171 29)
@@ -173,7 +173,7 @@ theorem rank_ordinary_scan_band {n : ℕ} {low : ℚ}
     simpa only [Bool.false_eq_true, ite_false, add_zero] using
       And.intro hFloor (And.intro h140 (hCeiling.trans (sub_le_sub_left h169 _)))
   | true =>
-    have hStep : low ≤ low + 31 := le_add_of_nonneg_right (Nat.cast_nonneg (α := ℚ) 31)
+    have hStep : low ≤ low + 31 := le_add_of_nonneg_right (Nat.cast_nonneg' (α := ℚ) 31)
     simpa only [ite_true] using And.intro (hFloor.trans hStep) (And.intro (h140.trans hStep) h31)
 
 /-- An affine low threshold using the upper edge of the admissible interval

@@ -124,7 +124,7 @@ lemma main (C : ℝ) (hC0 : 0 < C) (hC : PC C) (M : ℕ) :
     have h10 : 10 * u ≤ 9 * v := by omega
     have huv : u < v := by omega
     obtain ⟨ε', hε'1, hε'2⟩ :=
-      ih u huv ι' rfl (by omega) (fun i k => A i k.1) (fun i k => hA _ _)
+      ih u huv ι' rfl (by omega) (fun i k => A i k.val) (fun i k => hA _ _)
     let ε : ι → ℝ := fun j => if h : x j = 0 then ε' ⟨j, h⟩ else (x j : ℝ)
     refine ⟨ε, ?_, ?_⟩
     · intro j
@@ -138,7 +138,7 @@ lemma main (C : ℝ) (hC0 : 0 < C) (hC : PC C) (M : ℕ) :
         · right; rw [h']; norm_num
     · intro i
       have hdecomp : ∑ j, A i j * ε j =
-          ∑ j, A i j * (x j : ℝ) + ∑ k : ι', A i k.1 * ε' k := by
+          ∑ j, A i j * (x j : ℝ) + ∑ k : ι', A i k.val * ε' k := by
         have h1 : ∑ j, A i j * ε j =
             ∑ j, (A i j * (x j : ℝ) + if x j = 0 then A i j * ε j else 0) := by
           apply Finset.sum_congr rfl
@@ -146,11 +146,11 @@ lemma main (C : ℝ) (hC0 : 0 < C) (hC : PC C) (M : ℕ) :
           by_cases h : x j = 0
           · simp [h]
           · simp [h, ε]
-        have h2 : ∑ j, (if x j = 0 then A i j * ε j else 0) = ∑ k : ι', A i k.1 * ε' k := by
+        have h2 : ∑ j, (if x j = 0 then A i j * ε j else 0) = ∑ k : ι', A i k.val * ε' k := by
           rw [← Finset.sum_filter, Finset.sum_subtype (p := fun j => x j = 0) _ (by simp)]
           apply Finset.sum_congr rfl
           intro k _
-          simp only [ε, dite_eq_left k.2]
+          simp only [ε, dite_eq_left k.property]
         rw [h1, Finset.sum_add_distrib, h2]
       rw [hdecomp]
       have hL := log_nonneg' v M hv0 hvM
@@ -162,7 +162,7 @@ lemma main (C : ℝ) (hC0 : 0 < C) (hC : PC C) (M : ℕ) :
         apply mul_le_mul_of_nonneg_left _ hC0.le
         apply Real.sqrt_le_sqrt
         nlinarith
-      have b2 : |∑ k : ι', A i k.1 * ε' k| ≤
+      have b2 : |∑ k : ι', A i k.val * ε' k| ≤
           40 * C * ((39 / 40) * Real.sqrt (v * (Real.log (2 * M / v) + 20))) := by
         refine (hε'2 i).trans ?_
         apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -172,8 +172,8 @@ lemma main (C : ℝ) (hC0 : 0 < C) (hC : PC C) (M : ℕ) :
               Real.sqrt_le_sqrt hk
           _ = (39 / 40) * Real.sqrt (v * (Real.log (2 * M / v) + 20)) := by
             rw [Real.sqrt_mul' _ hY, Real.sqrt_sq (by norm_num)]
-      calc |∑ j, A i j * (x j : ℝ) + ∑ k : ι', A i k.1 * ε' k|
-          ≤ |∑ j, A i j * (x j : ℝ)| + |∑ k : ι', A i k.1 * ε' k| := abs_add_le _ _
+      calc |∑ j, A i j * (x j : ℝ) + ∑ k : ι', A i k.val * ε' k|
+          ≤ |∑ j, A i j * (x j : ℝ)| + |∑ k : ι', A i k.val * ε' k| := abs_add_le _ _
         _ ≤ C * Real.sqrt (v * (Real.log (2 * M / v) + 20)) +
             40 * C * ((39 / 40) * Real.sqrt (v * (Real.log (2 * M / v) + 20))) :=
               add_le_add b1 b2

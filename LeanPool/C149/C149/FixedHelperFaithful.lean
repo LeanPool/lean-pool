@@ -58,7 +58,7 @@ lemma physicalLabelBlock_sum (R : Matrix (Fin 2 × k) (Fin 2 × k) ℂ) :
   ext i j
   simp [physicalLabelBlock,TracialBinaryCQ.helperMarginal,Fin.sum_univ_two]
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 lemma physicalPinch_coordinates (R : Matrix (Fin 2 × k) (Fin 2 × k) ℂ) :
     labelReindex (reference (physicalLabelBlock R 0) (physicalLabelBlock R 1)) =
       TracialBinaryCQ.binaryPinch R := by

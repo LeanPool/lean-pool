@@ -106,7 +106,7 @@ theorem pStar_coe (hn : 0 < n) {p : NNReal} (hp : (p : ℝ) < (n : ℝ)) :
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   have hden : 0 < (n : ℝ) - p := sub_pos.2 hp
   have hnonneg : 0 ≤ (p : ℝ) * (n : ℝ) / ((n : ℝ) - p) := by
-    have hnum : 0 ≤ (p : ℝ) * (n : ℝ) := mul_nonneg p.2 hn0.le
+    have hnum : 0 ≤ (p : ℝ) * (n : ℝ) := mul_nonneg p.val_nonneg hn0.le
     exact div_nonneg hnum hden.le
   simpa [pStar] using
     (Real.coe_toNNReal ((p : ℝ) * (n : ℝ) / ((n : ℝ) - p)) hnonneg)
@@ -122,9 +122,9 @@ theorem inv_pStar_eq (hn : 0 < n) {p : NNReal} (hp0 : (0 : ℝ) < p) (hp : (p : 
 theorem le_pStar (hn : 0 < n) {p : NNReal} (hp : (p : ℝ) < (n : ℝ)) :
     p ≤ pStar n p := by
   have hden : 0 < (n : ℝ) - p := sub_pos.2 hp
-  have hnp : (n : ℝ) - p ≤ (n : ℝ) := sub_le_self _ (show 0 ≤ (p : ℝ) from p.2)
+  have hnp : (n : ℝ) - p ≤ (n : ℝ) := sub_le_self _ (show 0 ≤ (p : ℝ) from p.val_nonneg)
   have hmul : (p : ℝ) * ((n : ℝ) - p) ≤ (p : ℝ) * (n : ℝ) :=
-    mul_le_mul_of_nonneg_left hnp (show 0 ≤ (p : ℝ) from p.2)
+    mul_le_mul_of_nonneg_left hnp (show 0 ≤ (p : ℝ) from p.val_nonneg)
   have hreal : (p : ℝ) ≤ (p : ℝ) * (n : ℝ) / ((n : ℝ) - p) :=
     (le_div_iff₀ hden).2 (by simpa [mul_assoc] using hmul)
   have hpStarR :
@@ -576,6 +576,7 @@ convergent first-derivative norms. An almost-everywhere convergent subsequence
 and Fatou's lemma then give membership of the same base function. -/
 theorem memLp_pStar_of_sobolevSpace
     {p p' : NNReal} (hp : (1 : NNReal) ≤ p) (hn : 0 < n)
+    (hp_lt : (p : ℝ) < (n : ℝ))
     (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (n : ℝ)⁻¹)
     (u : _root_.SobolevSpace.GlobalSobolevSpace n 1 (p : ℝ≥0∞)) :
     MeasureTheory.MemLp u.toFun (p' : ℝ≥0∞) (MeasureTheory.volume : Measure (ℝ^n)) := by
@@ -598,7 +599,7 @@ theorem memLp_pStar_of_sobolevSpace
   let B : ℝ≥0∞ := SNormLESNormFDerivOfEqConst ℝ (volume : Measure (ℝ^n)) p *
     ∑ i : Fin n, (1 + eLpNorm (g i) p volume)
   have hB : B < ∞ := ENNReal.mul_lt_top (by simp)
-    (ENNReal.sum_lt_top.mpr fun i _ ↦ ENNReal.add_lt_top.mpr ⟨by simp, hg i⟩)
+    (ENNReal.sum_lt_top.mpr fun i _ ↦ ENNReal.add_lt_top.mpr ⟨by simp, (hg i).eLpNorm_lt_top⟩)
   have hbound : ∀ᶠ m in Filter.atTop, eLpNorm (f m) (p' : ℝ≥0∞) volume ≤ B := by
     filter_upwards [hsmall] with m hm
     refine (eLpNorm_le_sum_eLpNorm_partialDeriv_of_eq
@@ -613,6 +614,14 @@ theorem memLp_pStar_of_sobolevSpace
       _ ≤ _ := (eLpNorm_add_le hpE).trans (add_le_add_left (hm i) _)
   obtain ⟨φ, hφ, hφlim⟩ := (tendstoInMeasure_of_tendsto_eLpNorm
     (ne_of_gt (lt_of_lt_of_le (by simp) hpE)) hfbase).exists_seq_tendsto_ae
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast (zero_lt_one.trans_le hp)
+  have hp'inv : 0 < (p' : ℝ)⁻¹ := by
+    rw [hp']
+    simpa only [NNReal.coe_inv] using
+      (sub_pos.mpr (by simpa only [one_div] using one_div_lt_one_div_of_lt hp0 hp_lt))
+  have hp'pos : 0 < (p' : ℝ≥0∞) := by
+    exact_mod_cast (inv_pos.mp hp'inv)
+  rw [memLp_iff_eLpNorm_of_pos hp'pos]
   refine lt_of_le_of_lt ?_ hB
   exact Lp.eLpNorm_le_of_ae_tendsto (hφ.tendsto_atTop.eventually hbound)
     (fun m ↦ (hf (φ m)).continuous.aestronglyMeasurable)
@@ -648,7 +657,7 @@ theorem memLp_pStar_of_sobolevSpaceOn_of_extension
       MeasureTheory.MemLp (extend u).toFun (pStar n p : ℝ≥0∞)
         (MeasureTheory.volume : Measure (ℝ^n)) :=
     memLp_pStar_of_sobolevSpace
-      (n := n) (p := p) (p' := pStar n p) hp hn hpinv (extend u)
+      (n := n) (p := p) (p' := pStar n p) hp hn hp_lt hpinv (extend u)
   have hExtΩ :
       MeasureTheory.MemLp (extend u).toFun (pStar n p : ℝ≥0∞) (domainMeasure n Ω) := by
     simpa [domainMeasure] using (hExt.restrict Ω)

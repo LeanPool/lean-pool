@@ -110,7 +110,7 @@ def totalMap (T : TubularNeighborhood f hf) :
   letI := normalBundleFiberBundle f hf
   exact
     { toFun := fun z ↦ T.diffeomorph z
-      continuous_toFun := continuous_subtype_val.comp T.diffeomorph.continuous }
+      continuous_toFun := continuous_subtypeVal.comp T.diffeomorph.continuous }
 
 end TubularNeighborhood
 
@@ -206,6 +206,15 @@ private theorem mfderiv_normalChart_radial :
   exact mfderiv_comp_radial_at_zero (q ∘ incl) hqcurve.contDiffAt
     hqcurve_zero b (hb.mdifferentiableAt (by simp))
 
+/-- The unit disk in the rescaled squared norm is the disk of the given positive radius. -/
+theorem norm_lt_radius_of_inner_div_lt_one
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (v : V) {radius : ℝ} (hradius : 0 < radius)
+    (h : inner ℝ v v / radius ^ 2 < 1) : ‖v‖ < radius := by
+  have hsq := (div_lt_one (sq_pos_of_pos hradius)).mp h
+  rw [real_inner_self_eq_norm_sq] at hsq
+  exact (sq_lt_sq₀ (norm_nonneg v) hradius.le).mp hsq
+
 -- The final chain rule unfolds the selected quotient atlas and compatible metric instances.
 /-- A normalized tubular germ extends to the whole normal bundle by compression within each
 fiber. Every value of the resulting tube is a value of the given germ over the same base point. -/
@@ -243,6 +252,12 @@ theorem exists_tubularNeighborhood_of_normalTubeGerm :
   -- Choose a smooth metric compatible with the original normal topology and atlas.
   let m := smoothRiemannianMetric (EB := E) G V
   let : RiemannianBundle V := ⟨m.toRiemannianMetric⟩
+  let metric := m.toRiemannianMetric
+  let (x : M) : NormedAddCommGroup (V x) :=
+    (metric.toCore x).toNormedAddCommGroupOfTopology (metric.continuousAt x)
+      (metric.isVonNBounded x)
+  let (x : M) : InnerProductSpace ℝ (V x) :=
+    .ofCoreOfTopology (metric.toCore x) (metric.continuousAt x) (metric.isVonNBounded x)
   let : IsContinuousRiemannianBundle G V :=
     ⟨⟨m.inner, m.contMDiff.continuous, fun _ _ _ ↦ rfl⟩⟩
   let : IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ G V :=
@@ -253,18 +268,15 @@ theorem exists_tubularNeighborhood_of_normalTubeGerm :
   have hq : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, G)) 𝓘(ℝ) ∞ q := by
     have hinner : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, G)) 𝓘(ℝ) ∞
         (fun z : NB ↦ inner ℝ z.snd z.snd) := contMDiff_id.inner_bundle contMDiff_id
-    exact hinner.mul (((ε.contMDiff.comp (contMDiff_proj V)).pow 2).inv₀
-      (fun z ↦ pow_ne_zero 2 (hεpos z.proj).ne'))
+    exact hinner.div₀ ((ε.contMDiff.comp (contMDiff_proj V)).pow 2)
+      (fun z ↦ pow_ne_zero 2 (hεpos z.proj).ne')
   have hqnonneg (z : NB) : 0 ≤ q z := div_nonneg (real_inner_self_nonneg) (sq_nonneg _)
   have hqzero (x : M) : q (⟨x, 0⟩ : NB) = 0 := by simp [q]
   have hquad (a : ℝ) (z : NB) : q ⟨z.proj, a • z.snd⟩ = a ^ 2 * q z := by
     simp only [q, real_inner_smul_left, real_inner_smul_right]
     ring
-  have hqsub (z : NB) (hz : q z < 1) : z ∈ Ψ.source := by
-    apply hεsub z.proj z.snd
-    have h := (div_lt_one (sq_pos_of_pos (hεpos z.proj))).mp hz
-    rw [real_inner_self_eq_norm_sq] at h
-    exact (sq_lt_sq₀ (norm_nonneg z.snd) (hεpos z.proj).le).mp h
+  have hqsub (z : NB) (hz : q z < 1) : z ∈ Ψ.source :=
+    hεsub z.proj z.snd (norm_lt_radius_of_inner_div_lt_one z.snd (hεpos z.proj) hz)
   -- The time-one radial formula maps the whole normal bundle diffeomorphically to this disk.
   let C := bundleRadialCompressionCylinder q hq.continuous hquad
   have hsource (z : NB) : (1, z) ∈ C.source := by

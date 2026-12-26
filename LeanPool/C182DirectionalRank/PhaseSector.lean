@@ -31,7 +31,7 @@ theorem unitPhase_cubic_sector (z : ℂ) (hz : ‖z‖ = 1) :
         dsimp [θ]
         ring)
     have cube : Complex.exp ((θ : ℂ) * Complex.I) ^ 3 = -z := by
-      rw [← Complex.exp_nat_mul]
+      rw [← Complex.exp_natCast_mul]
       simpa only [Nat.cast_ofNat, ← mul_assoc, triple] using exp_arg
     rw [cube, neg_neg]
 

@@ -137,12 +137,12 @@ private theorem flattenCLM_core_mem_H10
   let q := SobolevSpace.Hardy.flattenedBoundaryPiece (hΩ := hΩ) i φ
   have hUbase :
       (((((U : WkpAmbientOn n 1 2 Ω) (baseIndex n 1) :
-          DerivLp n 2 Ω) : ℝ^n → ℝ)) =ᵐ[domainMeasure n Ω] φ.1.toFun) := by
+          DerivLp n 2 Ω) : ℝ^n → ℝ)) =ᵐ[domainMeasure n Ω] φ.val.toFun) := by
     simpa [U, testFunctionToH1, baseIndex_toList, iteratedPartialDeriv] using
       (mkWkpSpaceOnOfContDiff_apply_ae
         (n := n) (k := 1) (p := (2 : ℝ≥0∞)) (Ω := Ω)
-        (f := φ.1.toFun) φ.1.contDiff
-        φ.1.hasCompactSupport (baseIndex n 1))
+        (f := φ.val.toFun) φ.val.contDiff
+        φ.val.hasCompactSupport (baseIndex n 1))
   have hFbase :
       (((((F : WkpAmbientOn n 1 2 (HalfSpace.upper n)) (baseIndex n 1) :
           DerivLp n 2 (HalfSpace.upper n)) : ℝ^n → ℝ)) =ᵐ[
@@ -154,7 +154,7 @@ private theorem flattenCLM_core_mem_H10
               DerivLp n 2 (HalfSpace.upper n)) : ℝ^n → ℝ)) =ᵐ[
         domainMeasure n (HalfSpace.upper n)] q
     have hbase := flattenCLM_base_eq_classical_ae
-      (n := n) (p := (2 : ℝ≥0∞)) (Ω := Ω) i U φ.1.toFun hUbase
+      (n := n) (p := (2 : ℝ≥0∞)) (Ω := Ω) i U φ.val.toFun hUbase
     change
       (((((flattenCLM (n := n) (p := (2 : ℝ≥0∞)) (Ω := Ω) i U :
           W^{1,2}(HalfSpace.upper n)) :

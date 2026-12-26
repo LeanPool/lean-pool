@@ -174,8 +174,8 @@ theorem readoutNorm (Kres : ℕ) (C : ℝ) (hq : IsAdmissibleQ α s q) (hΛ : 12
     (1 + Real.sqrt ((wordsUpTo (succAlphabetOf r₀ D₀ H J N p npad) (J + 1)).card : ℝ) *
       c.D.eps (c.m - 1) ^ (succEta0 α q s + succEta0 α q s / 4))
     (c.G.mass c.law) ((c.G'.retained c.m H J).mass c.law)
-    (fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.1)
-    (fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.1)
+    (fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.val)
+    (fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.val)
     (add_nonneg zero_le_one (mul_nonneg (Real.sqrt_nonneg _) hpow))
     (fun X => hnext.2.2.2 0 X)
   have he : succEta0 α q s + succEta0 α q s / 4 = 5 * succEta0 α q s / 4 := by ring
@@ -272,8 +272,8 @@ theorem output (K Kres : ℕ) (Pacc Cs Cj C : ℝ) (mS mP mJ : ℕ) (hmS : mS �
     exact (Construction.Stream.ocEpsilon_pos (by omega)).le
   exact (c.toPair K Kres).passageOutput s (ocMuS α q s) (ocDelta α q - 2 * σ₀) Pacc
     (c.freshK (c.m - 1)) Cpr Cs Cpr Cj C hC0 hCp hCs hCp hCj hE hNK
-    (fun v => div_pos (Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.1)
-      (pow_pos (Construction.Preservation.Buffer.birth_compMarker_pos hqD hΛD c.law v.1) 2))
+    (fun v => div_pos (Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.val)
+      (pow_pos (Construction.Preservation.Buffer.birth_compMarker_pos hqD hΛD c.law v.val) 2))
     ((c.toPair K Kres).energyOut_of_rest Cpr hrest) (c.strongOut K Kres Cs mS hmS hse)
     ((c.toPair K Kres).cmpOut_of_rest Cpr hrest)
     (c.profOut K Kres Pacc C mP hmP hpoint hbuffer hprof)
@@ -370,8 +370,8 @@ theorem outputOfClauses (K Kres Jr : ℕ) (Pacc Cs Cj Cn Creg Cb C : ℝ) (mS mP
     exact (Construction.Stream.ocEpsilon_pos (by omega)).le
   have hπ : ∀ v, 0 < (c.toPair K Kres).Gr.mass (c.toPair K Kres).law v /
       (c.toPair K Kres).Gr.marker (c.toPair K Kres).law v ^ 2 := fun v =>
-    div_pos (Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.1)
-      (pow_pos (Construction.Preservation.Buffer.birth_compMarker_pos hqD hΛD c.law v.1) 2)
+    div_pos (Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD c.law v.val)
+      (pow_pos (Construction.Preservation.Buffer.birth_compMarker_pos hqD hΛD c.law v.val) 2)
   have henergy := (c.toPair K Kres).energyOut_of_rest Cpr hrest
   have hstrong := c.strongOut K Kres Cs mS hmS hse
   have hcmp := (c.toPair K Kres).cmpOut_of_rest Cpr hrest

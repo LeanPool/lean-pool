@@ -126,10 +126,10 @@ theorem exists_tangentNestedTube_factorization (y₀ : TN) :
   obtain ⟨A, hA, hAi, hformula, hzero⟩ := exists_bundleTransport_coefficients a b R hRn hRin e
   -- The smooth factor uses the same original second frame and the actual two tube maps.
   have hb : ContMDiff (𝓘(ℝ, E × E).prod 𝓘(ℝ, VTf)) 𝓘(ℝ, F × F) ∞ b :=
-    contMDiff_subtype_val.comp Tf.diffeomorph.contMDiff
+    contMDiff_subtypeVal.comp Tf.diffeomorph.contMDiff
   have hTg : ContMDiff (𝓘(ℝ, F × F).prod 𝓘(ℝ, VTg)) 𝓘(ℝ, G × G) ∞
       (Tg.totalMap (smoothTangentMap g) (isImmersion_smoothTangentMap g hg)) :=
-    contMDiff_subtype_val.comp Tg.diffeomorph.contMDiff
+    contMDiff_subtypeVal.comp Tg.diffeomorph.contMDiff
   have hframe := contMDiffOn_trivialization_symm_of_contMDiff (B := Dg) b hb e
   have hΨ : ContMDiffOn ((𝓘(ℝ, E × E).prod 𝓘(ℝ, VTf)).prod 𝓘(ℝ, Wg))
       𝓘(ℝ, G × G) ∞ Ψ ((b ⁻¹' e.baseSet) ×ˢ univ) :=

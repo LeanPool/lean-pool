@@ -194,9 +194,9 @@ include hρκ in
 /-- Limit stages: the set is the union of the images of the earlier sets along the legs. -/
 theorem infra_78_rc_limit {k : (Order.succ ρ).ord.ToType} (hk : Order.IsSuccLimit k) :
     (infra78RcObj Xb hℓel cand s0 e0 k).e.R =
-      ⋃ j : Set.Iio k, Sum.map (infra78RcMap Xb hℓel cand s0 e0 j.1 k).1
-        (infra78RcMap Xb hℓel cand s0 e0 j.1 k).2 '' (infra78RcObj Xb hℓel cand s0 e0
-          j.1).e.R := by
+      ⋃ j : Set.Iio k, Sum.map (infra78RcMap Xb hℓel cand s0 e0 j.val k).1
+        (infra78RcMap Xb hℓel cand s0 e0 j.val k).2 '' (infra78RcObj Xb hℓel cand s0 e0
+          j.val).e.R := by
   have hL := (infra_78_pairMatrix_limit hρκ s0 (infra78SuccOp Xb (infra78Rcl ρ hℓel) cand)
     (infra78LimMarkE e0) (infra_78_succOp_stageArr Xb (infra78Rcl ρ hℓel) cand) hk).2.2.1
   have hne : Nonempty (Set.Iio k) := by
@@ -234,13 +234,13 @@ theorem infra_78_rc_card (hρ : ℵ₀ ≤ ρ) (h0 : #s0.e.R ≤ ρ) (k : (Order
     · rw [hc]; exact IH β hβ.lt
   · rw [infra_78_rc_limit hρκ Xb hℓel cand s0 e0 hk]
     have hU := mk_iUnion_le (fun j : Set.Iio k =>
-      Sum.map (infra78RcMap Xb hℓel cand s0 e0 j.1 k).1 (infra78RcMap Xb hℓel cand s0 e0 j.1
+      Sum.map (infra78RcMap Xb hℓel cand s0 e0 j.val k).1 (infra78RcMap Xb hℓel cand s0 e0 j.val
         k).2 ''
-        (infra78RcObj Xb hℓel cand s0 e0 j.1).e.R)
-    have hS : (⨆ j : Set.Iio k, #(Sum.map (infra78RcMap Xb hℓel cand s0 e0 j.1 k).1
-        (infra78RcMap Xb hℓel cand s0 e0 j.1 k).2 ''
-        (infra78RcObj Xb hℓel cand s0 e0 j.1).e.R)) ≤ ρ :=
-      ciSup_le' fun j => Cardinal.mk_image_le.trans (IH j.1 j.2)
+        (infra78RcObj Xb hℓel cand s0 e0 j.val).e.R)
+    have hS : (⨆ j : Set.Iio k, #(Sum.map (infra78RcMap Xb hℓel cand s0 e0 j.val k).1
+        (infra78RcMap Xb hℓel cand s0 e0 j.val k).2 ''
+        (infra78RcObj Xb hℓel cand s0 e0 j.val).e.R)) ≤ ρ :=
+      ciSup_le' fun j => Cardinal.mk_image_le.trans (IH j.val j.property)
     exact hU.trans ((mul_le_mul' (infra_78_Iio_card_le k) hS).trans (mul_eq_self hρ).le)
 
 include hρκ in
@@ -316,12 +316,12 @@ theorem infra_78_rc_pair (hℓκ : ℓ ≤ κ) (hℓρ : ℓ < ρ) (hpow : ρ ^ 
   · rw [infra_78_rc_limit hρκ Xb hℓel cand s0 e0 hk] at hx ⊢
     obtain ⟨_, ⟨j, rfl⟩, z, hz, hzx⟩ := hx
     rcases z with x' | y'
-    · have hxx : (infra78RcMap Xb hℓel cand s0 e0 j.1 k).1 x' = x := Sum.inl_injective hzx
-      have hsq := congrFun (hA j.1 k j.2.le).2.2 x'
-      refine Set.mem_iUnion.2 ⟨j, Sum.inr ((infra78RcObj Xb hℓel cand s0 e0 j.1).p x'),
-        IH j.1 j.2 x' hz, ?_⟩
-      change Sum.inr ((infra78RcMap Xb hℓel cand s0 e0 j.1 k).2
-        ((infra78RcObj Xb hℓel cand s0 e0 j.1).p x')) = _
+    · have hxx : (infra78RcMap Xb hℓel cand s0 e0 j.val k).1 x' = x := Sum.inl_injective hzx
+      have hsq := congrFun (hA j.val k j.property.le).2.2 x'
+      refine Set.mem_iUnion.2 ⟨j, Sum.inr ((infra78RcObj Xb hℓel cand s0 e0 j.val).p x'),
+        IH j.val j.property x' hz, ?_⟩
+      change Sum.inr ((infra78RcMap Xb hℓel cand s0 e0 j.val k).2
+        ((infra78RcObj Xb hℓel cand s0 e0 j.val).p x')) = _
       rw [← hxx]
       exact congrArg Sum.inr hsq.symm
     · exact absurd hzx Sum.inr_ne_inl
@@ -378,11 +378,11 @@ theorem infra_78_rc_bkMono {j i : (Order.succ ρ).ord.ToType} (h : j < i) :
 /-- Continuity of the bookkeeping sets at limits, in `infra78BkStep` form. -/
 theorem infra_78_rc_bkLim (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSuccLimit i) :
     infra78RcSets hρκ Xb hℓel cand s0 e0 i =
-      ⋃ j : Set.Iio i, infra78BkStep (infra78RcMatrix hρκ Xb hℓel cand s0 e0) j.2 ''
-        infra78RcSets hρκ Xb hℓel cand s0 e0 j.1 := by
+      ⋃ j : Set.Iio i, infra78BkStep (infra78RcMatrix hρκ Xb hℓel cand s0 e0) j.property ''
+        infra78RcSets hρκ Xb hℓel cand s0 e0 j.val := by
   rw [infra78RcSets, infra_78_rc_limit hρκ Xb hℓel cand s0 e0 hi]
   exact Set.iUnion_congr fun j =>
-    (infra_78_rc_bkImage hρκ Xb hℓel cand s0 e0 (j.2 : j.1 < i)).symm
+    (infra_78_rc_bkImage hρκ Xb hℓel cand s0 e0 (j.property : j.val < i)).symm
 
 end RclMatrix
 
@@ -477,8 +477,8 @@ theorem infra_78_rnext_closure (hidx : #(uIdx ⊕ cIdx) ≤ σ)
     (∀ {j i} (h : j < i), infra78BkStep (infra78RcMatrix hρκ Xb hℓel cand s0 e0) h ''
         infra78RcSets hρκ Xb hℓel cand s0 e0 j ⊆ infra78RcSets hρκ Xb hℓel cand s0 e0 i) ∧
     (∀ i, Order.IsSuccLimit i → infra78RcSets hρκ Xb hℓel cand s0 e0 i =
-      ⋃ j : Set.Iio i, infra78BkStep (infra78RcMatrix hρκ Xb hℓel cand s0 e0) j.2 ''
-        infra78RcSets hρκ Xb hℓel cand s0 e0 j.1) ∧
+      ⋃ j : Set.Iio i, infra78BkStep (infra78RcMatrix hρκ Xb hℓel cand s0 e0) j.property ''
+        infra78RcSets hρκ Xb hℓel cand s0 e0 j.val) ∧
     (∀ i x, (Sum.inl x : infra78BkCarrier (infra78RcMatrix hρκ Xb hℓel cand s0 e0) i) ∈
         infra78RcSets hρκ Xb hℓel cand s0 e0 i →
       (Sum.inr (((infra78RcMatrix hρκ Xb hℓel cand s0 e0).pair i).onVertex PUnit.unit x) :

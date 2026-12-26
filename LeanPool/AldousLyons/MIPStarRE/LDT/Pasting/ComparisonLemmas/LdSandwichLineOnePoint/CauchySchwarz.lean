@@ -111,7 +111,7 @@ private lemma lineOnePoint_firstUnitBound
                   congr 1
                   have hsum :=
                     (gHatSandwichFamily params family (i + 1)
-                      (fun j => q.2 ⟨j.1, by omega⟩)).sum_eq_total
+                      (fun j => q.2 ⟨j.val, by omega⟩)).sum_eq_total
                   simpa [gHatSandwichFamily, ldSandwichLineOnePointCSOrderedHalf,
                     gHatHalfProductTotalOperator_eq_one] using hsum
             _ = 1 := by simp [leftTensor]
@@ -195,7 +195,7 @@ private lemma lineOnePoint_secondUnitBound
             _ = leftTensor (ι₂ := ι) (1 : MIPStarRE.Quantum.Op ι) := by
                   congr 1
                   let xs : PointTuple params (i + 1) :=
-                    (pointTupleLastFrontEquiv params i) (fun j => q.2 ⟨j.1, by omega⟩)
+                    (pointTupleLastFrontEquiv params i) (fun j => q.2 ⟨j.val, by omega⟩)
                   have hperm :
                       (∑ gs : GHatTupleOutcome params (i + 1),
                         ldSandwichLineOnePointCSRotatedHalf params family hi q gs *
@@ -371,7 +371,7 @@ private lemma lineOnePoint_moved_eq_secondTargetRaw
   let e : GHatTupleOutcome params (i + 1) ≃ GHatTupleOutcome params (i + 1) :=
     gHatTupleOutcomeLastFrontEquiv params i
   let xsMoved : PointTuple params (i + 1) :=
-    Fin.cons (q.2 ⟨i, hi⟩) (fun j => q.2 ⟨j.1, by omega⟩)
+    Fin.cons (q.2 ⟨i, hi⟩) (fun j => q.2 ⟨j.val, by omega⟩)
   let movedEval : GHatTupleOutcome params (i + 1) → Option (Fq params) := fun gs =>
     Option.map (fun g : Polynomial params => g q.1) (gs 0)
   let movedHalf : GHatTupleOutcome params (i + 1) → MIPStarRE.Quantum.Op ι := fun gs =>

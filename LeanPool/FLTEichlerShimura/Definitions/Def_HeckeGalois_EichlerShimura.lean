@@ -129,7 +129,7 @@ abbrev heckeTorsion (𝔪 : Ideal HeckeAlg) : Submodule HeckeAlg J :=
 lemma mem_heckeTorsion_iff (𝔪 : Ideal HeckeAlg) (x : J) :
     x ∈ heckeTorsion J 𝔪 ↔ ∀ t ∈ 𝔪, t • x = 0 := by
   rw [Submodule.mem_torsionBySet_iff]
-  exact ⟨fun h t ht => h ⟨t, ht⟩, fun h t => h t.1 t.2⟩
+  exact ⟨fun h t ht => h ⟨t, ht⟩, fun h t => h t.val t.property⟩
 
 theorem smul_mem_heckeTorsion {𝔪 : Ideal HeckeAlg} (g : G) {x : J}
     (hx : x ∈ heckeTorsion J 𝔪) : g • x ∈ heckeTorsion J 𝔪 := by
@@ -141,7 +141,7 @@ theorem smul_mem_heckeTorsion {𝔪 : Ideal HeckeAlg} (g : G) {x : J}
 def mTorsionGaloisRep (𝔪 : Ideal HeckeAlg) :
     G →* Module.End (HeckeAlg ⧸ 𝔪) (heckeTorsion J 𝔪) where
   toFun g :=
-    { toFun := fun x => ⟨g • (x : J), smul_mem_heckeTorsion J g x.2⟩
+    { toFun := fun x => ⟨g • (x : J), smul_mem_heckeTorsion J g x.property⟩
       map_add' := fun x y => by
         ext
         simp [smul_add]

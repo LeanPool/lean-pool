@@ -53,9 +53,9 @@ noncomputable def commuteGHalfSandwichMoveChainFamily
       (ι × ι)
   | 0, _ => commuteGHalfSandwichMoveSourceFamily params family 0
   | r + 1, i =>
-      if hi : i.1 < r + 1 then
+      if hi : i.val < r + 1 then
         commuteGHalfSandwichMoveChainLiftFamily params family r
-          (commuteGHalfSandwichMoveChainFamily params family r ⟨i.1, hi⟩)
+          (commuteGHalfSandwichMoveChainFamily params family r ⟨i.val, hi⟩)
       else
         commuteGHalfSandwichMoveFamily params family (r + 1)
 
@@ -105,16 +105,16 @@ lemma commuteGHalfSandwich_moveChain_step
         (gHatSelfConsistencyError zeta)
   | 0, i => Fin.elim0 i
   | r + 1, i => by
-      by_cases hi : i.1 < r
+      by_cases hi : i.val < r
       · have hsmall :=
-          commuteGHalfSandwich_moveChain_step params ψbi family zeta hsc r ⟨i.1, hi⟩
-        let j : Fin r := ⟨i.1, hi⟩
-        have hsrc : i.1 < r + 1 := Nat.lt_trans hi (Nat.lt_succ_self r)
+          commuteGHalfSandwich_moveChain_step params ψbi family zeta hsc r ⟨i.val, hi⟩
+        let j : Fin r := ⟨i.val, hi⟩
+        have hsrc : i.val < r + 1 := Nat.lt_trans hi (Nat.lt_succ_self r)
         have hj_cast : j.castSucc = i := by
           ext
           rfl
         have hj_succ :
-            j.succ = (⟨i.1 + 1, Nat.succ_lt_succ hi⟩ : Fin (r + 1)) := by
+            j.succ = (⟨i.val + 1, Nat.succ_lt_succ hi⟩ : Fin (r + 1)) := by
           ext
           rfl
         simpa [commuteGHalfSandwichMoveChainFamily, hi,
@@ -124,7 +124,7 @@ lemma commuteGHalfSandwich_moveChain_step
             ((commuteGHalfSandwichMoveChainFamily params family r) j.succ)
             (gHatSelfConsistencyError zeta)
             hsmall
-      · have hilast : i.1 = r := by omega
+      · have hilast : i.val = r := by omega
         have hi_last : i = Fin.last r := Fin.ext hilast
         cases hi_last
         have hlast := commuteGHalfSandwich_moveChainLift_moveFamily_last params ψbi family zeta

@@ -100,7 +100,7 @@ variable [NeZero P.m] {hm : P.m ∣ Fintype.card (Fq P hk)} {hm' : P.m' ∣ Fint
 /-- **The typed answer-reduced predicate** on bit-string answers of length at most `B`. -/
 def typedPred (B : ℕ) (p q : Detyping.Question ArTy (Fin (dim V n P)))
     (a b : Verifier.Answers B) : Bool :=
-  match parse (fld P hk) p.1.2 a.1, parse (fld P hk) q.1.2 b.1 with
+  match parse (fld P hk) p.1.2 a.val, parse (fld P hk) q.1.2 b.val with
   | some u, some v => accepts S S' check (decodeQ V n P hk p) (decodeQ V n P hk q) u v
   | _, _ => false
 
@@ -112,7 +112,7 @@ def typedGame (B : ℕ) :=
 /-- Acceptance of the bit-string predicate is acceptance of `accepts` after the parse. -/
 theorem accepts_of_typedPred {B : ℕ} {p q : Detyping.Question ArTy (Fin (dim V n P))}
     {a b : Verifier.Answers B} (h : typedPred V n P hk S S' check B p q a b = true) :
-    ∃ u v, parse (fld P hk) p.1.2 a.1 = some u ∧ parse (fld P hk) q.1.2 b.1 = some v ∧
+    ∃ u v, parse (fld P hk) p.1.2 a.val = some u ∧ parse (fld P hk) q.1.2 b.val = some v ∧
       accepts S S' check (decodeQ V n P hk p) (decodeQ V n P hk q) u v = true := by
   unfold typedPred at h
   split at h

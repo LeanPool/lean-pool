@@ -117,7 +117,7 @@ theorem measurable_equilibriumGinibreDensity (n : ℕ) :
 theorem measurable_recenteredEquilibriumDensity (n : ℕ) :
     Measurable (recenteredEquilibriumDensity n) :=
   ENNReal.measurable_ofReal.comp
-    ((measurable_equilibriumGinibreDensity n).comp measurable_subtype_coe)
+    ((measurable_equilibriumGinibreDensity n).comp measurable_subtypeVal)
 
 theorem standardComplexGaussianMeasure_eq_withDensity :
     standardComplexGaussianMeasure = (volume : Measure ℂ).withDensity
@@ -295,7 +295,7 @@ theorem coordinateSum_recentered_indepFun (n : ℕ) (hn : 0 < n) :
     IndepFun (coordinateSum : Configuration n → ℂ) (recenteredConfiguration n)
       (ginibreMeasure n) := by
   exact (coordinateSum_recenteredCoordinate_indepFun n hn).comp
-    measurable_id measurable_subtype_coe
+    measurable_id measurable_subtypeVal
 
 /-- The probabilistic equilibrium factorization: Gaussian center-of-mass law,
 independence, and the recentered marginal density. -/

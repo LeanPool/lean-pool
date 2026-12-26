@@ -219,14 +219,14 @@ private theorem anchoredTrace_window
       ((nondeterministicTableauDimensionPolynomial
         bound machine).eval x.length)) :
     AnchoredPhaseAllowed machine
-      (decodeCorrectedPhaseRow machine (trace window.1.1)
+      (decodeCorrectedPhaseRow machine (trace window.val.1)
           (leftPosition window),
-        decodeCorrectedPhaseRow machine (trace window.1.1)
-          window.1.2,
-        decodeCorrectedPhaseRow machine (trace window.1.1)
+        decodeCorrectedPhaseRow machine (trace window.val.1)
+          window.val.2,
+        decodeCorrectedPhaseRow machine (trace window.val.1)
           (rightPosition window),
         decodeCorrectedPhaseRow machine
-          (trace (nextTime window)) window.1.2) := by
+          (trace (nextTime window)) window.val.2) := by
   have htrace' := htrace
   simp only [ValidTrace, decide_eq_true_eq] at htrace'
   apply (anchoredPhaseAllowed_iff machine _).mp
@@ -1683,14 +1683,14 @@ theorem stackSoundValidTrace_window
       (stackSoundAnchoredPhaseSpecification bound machine x) trace)
     (window : Window (rowWidth bound machine x)) :
     StackSoundAnchoredPhaseAllowed machine
-      (decodeCorrectedPhaseRow machine (trace window.1.1)
+      (decodeCorrectedPhaseRow machine (trace window.val.1)
           (leftPosition window),
-        decodeCorrectedPhaseRow machine (trace window.1.1)
-          window.1.2,
-        decodeCorrectedPhaseRow machine (trace window.1.1)
+        decodeCorrectedPhaseRow machine (trace window.val.1)
+          window.val.2,
+        decodeCorrectedPhaseRow machine (trace window.val.1)
           (rightPosition window),
         decodeCorrectedPhaseRow machine
-          (trace (nextTime window)) window.1.2) := by
+          (trace (nextTime window)) window.val.2) := by
   have trace := htrace
   simp only [GapCVP.CL.ValidTrace, decide_eq_true_eq] at trace
   apply (stackSoundAnchoredPhaseAllowed_iff machine _).mp

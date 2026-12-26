@@ -569,7 +569,7 @@ theorem chkV_eq (t : ArTy) (z : Fin (dim V n ((F).par n)) → 𝔽₂) (s : BitS
 answer-reduced decider accepts exactly when the typed predicate does. -/
 theorem accepts_iff (u v : ArTy) (x y : Fin (dim V n ((F).par n)) → 𝔽₂) {B : ℕ}
     (a b : Verifier.Answers B) :
-    (typedDecider PD V lam mu sigma).Accepts n u (toBits x) v (toBits y) a.1 b.1 ↔
+    (typedDecider PD V lam mu sigma).Accepts n u (toBits x) v (toBits y) a.val b.val ↔
       typedPred V n ((F).par n) ((F).hk n) ((F).sel n) ((F).sel' n)
         (chk PD V lam mu sigma n) B (u, x) (v, y) a b = true := by
   set rxA := encode (toBits ((V.sampler.cl n .alice).eval (oraclePart V n ((F).par n) x)))
@@ -577,22 +577,22 @@ theorem accepts_iff (u v : ArTy) (x y : Fin (dim V n ((F).par n)) → 𝔽₂) {
   set ryA := encode (toBits ((V.sampler.cl n .alice).eval (oraclePart V n ((F).par n) y)))
   set ryB := encode (toBits ((V.sampler.cl n .bob).eval (oraclePart V n ((F).par n) y)))
   obtain ⟨t, hrun⟩ := core_runs PD ℓ V.sampler.prog V.decider.prog lam mu sigma n u v (toBits x)
-    (toBits y) a.1 b.1 rxA rxB ryA ryB (margQ_runs PD V lam mu sigma n .alice x)
+    (toBits y) a.val b.val rxA rxB ryA ryB (margQ_runs PD V lam mu sigma n .alice x)
     (margQ_runs PD V lam mu sigma n .bob x) (margQ_runs PD V lam mu sigma n .alice y)
     (margQ_runs PD V lam mu sigma n .bob y)
   have hverdict : verdictP (readV (ctx8 PD V.sampler.prog V.decider.prog lam mu sigma n u v
-      (toBits x) (toBits y) a.1 b.1 rxA rxB ryA ryB)) =
+      (toBits x) (toBits y) a.val b.val rxA rxB ryA ryB)) =
       typedPred V n ((F).par n) ((F).hk n) ((F).sel n) ((F).sel' n)
         (chk PD V lam mu sigma n) B (u, x) (v, y) a b := by
     rw [readV_ctx8, verdictP_apply, pBl_toBits, pBl_toBits]
     refine (verdictB_eq (F) n (chk PD V lam mu sigma n)
       (u, oraclePart V n ((F).par n) x, pcpPart V n ((F).par n) ((F).hk n) x)
-      (v, oraclePart V n ((F).par n) y, pcpPart V n ((F).par n) ((F).hk n) y) a.1 b.1 _ _
-      (fun u' hu' hp => chkV_eq PD V lam mu sigma n u x a.1 u' hu' hp)
-      (fun v' hv' hq => chkV_eq PD V lam mu sigma n v y b.1 v' hv' hq)).trans ?_
+      (v, oraclePart V n ((F).par n) y, pcpPart V n ((F).par n) ((F).hk n) y) a.val b.val _ _
+      (fun u' hu' hp => chkV_eq PD V lam mu sigma n u x a.val u' hu' hp)
+      (fun v' hv' hq => chkV_eq PD V lam mu sigma n v y b.val v' hv' hq)).trans ?_
     unfold typedPred
-    rcases parse (fld ((F).par n) ((F).hk n)) u.2 a.1 with _ | u' <;>
-      rcases parse (fld ((F).par n) ((F).hk n)) v.2 b.1 with _ | v' <;> rfl
+    rcases parse (fld ((F).par n) ((F).hk n)) u.2 a.val with _ | u' <;>
+      rcases parse (fld ((F).par n) ((F).hk n)) v.2 b.val with _ | v' <;> rfl
   rw [← hverdict]
   constructor
   · rintro ⟨time, hr⟩

@@ -27,7 +27,7 @@ def sourceFlux {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCom
     [∀ i, NormedSpace ℝ (h i)] {D : ℕ} (edge : ConstituentEdges D h) (η ε t : ℝ)
     (Φ : Vec 2 → Vec 2 → ∀ i, h i) (k : Fin 2) : Vec 2 → Vec 2 → ∀ i, h i :=
   fun X z v => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
       (γ.coeff α t X z k) • γ.map (dEpsWord η ε α Φ X z u)).sum
 
 end AVRegularity

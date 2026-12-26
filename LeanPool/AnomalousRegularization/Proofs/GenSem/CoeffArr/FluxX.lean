@@ -494,8 +494,8 @@ component arrays
 def fluxG (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (s t : ℝ) (k : Fin 2) (A : ι → CArr)
     (v : ι) : ℕ → CArr :=
   ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ((edge v u d).map fun γ =>
-    ∑ α : DerivativeWord2 (d.1 - 1),
-      wordG s (fun X z => γ.coeff α t X z k * γ.map 1) (d.1 - 1) α (A u)).sum
+    ∑ α : DerivativeWord2 (d.val - 1),
+      wordG s (fun X z => γ.coeff α t X z k * γ.map 1) (d.val - 1) α (A u)).sum
 
 theorem dEpsWord_component (η ε : ℝ) {K : ℕ} {A : ι → CArr} {a : Vec 2 → ℝ} {m : ℕ}
     (α : DerivativeWord2 m) (ha : ContDiff ℝ ((K + 1 + m : ℕ) : WithTop ℕ∞) a)
@@ -551,9 +551,9 @@ theorem sourceFlux_apply (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (η ε
   refine List.map_congr_left fun γ _ => ?_
   simp only [Function.comp_apply, map_sum]
   refine Finset.sum_congr rfl fun α _ => ?_
-  have hd := d.2
+  have hd := d.property
   rw [Finset.mem_Icc] at hd
-  have := word_term η ε (K := K) (A := A) (a := a) (m := d.1 - 1) (Dm := Dm) (by omega) α
+  have := word_term η ε (K := K) (A := A) (a := a) (m := d.val - 1) (Dm := Dm) (by omega) α
     (fun X z => γ.coeff α t X z k * γ.map 1) ha (fun v => (hA v).mono (by omega)) hs X z u
   rw [← this, smul_eq_mul]
   change γ.coeff α t X z k * γ.map _ = _
@@ -746,13 +746,13 @@ theorem fluxG_gSupp (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (s t : ℝ)
     (gSuppSub K Dm).list_sum_mem fun P hP => ?_
   obtain ⟨γ, _, rfl⟩ := List.mem_map.mp hP
   refine (gSuppSub K Dm).sum_mem fun α _ => ?_
-  have hd := d.2
+  have hd := d.property
   rw [Finset.mem_Icc] at hd
   exact (gSupp_wordG (hs u) s _ α).mono (by omega)
 
 theorem fluxG_gSmooth (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (s t : ℝ) (k : Fin 2)
     {r : ℕ} {A : ι → CArr} (hA : ∀ v, ArrSmooth (r + Dm) (A v))
-    (hE : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ), γ ∈ edge v u d →
+    (hE : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ), γ ∈ edge v u d →
       ∀ α, ContDiff ℝ (r : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => γ.coeff α t p.1 p.2 k)) (v : ι) :
     GSmooth r (fluxG edge s t k A v) := by
   unfold fluxG
@@ -760,7 +760,7 @@ theorem fluxG_gSmooth (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (s t : �
     (gSmoothSub r).list_sum_mem fun P hP => ?_
   obtain ⟨γ, hγ, rfl⟩ := List.mem_map.mp hP
   refine (gSmoothSub r).sum_mem fun α _ => ?_
-  have hd := d.2
+  have hd := d.property
   rw [Finset.mem_Icc] at hd
   exact gSmooth_wordG ((hA u).mono (by omega)) s ((hE v u d γ hγ α).mul contDiff_const) α
 
@@ -778,7 +778,7 @@ theorem sourceOp_apply (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (η ε t
     {K : ℕ} {A : ι → CArr} {a : Vec 2 → ℝ}
     (ha : ContDiff ℝ ((K + Dm + 1 : ℕ) : WithTop ℕ∞) a)
     (hA : ∀ v, ArrSmooth (1 + Dm) (A v)) (hs : ∀ v, ArrSupp K (A v))
-    (hE : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ), γ ∈ edge v u d →
+    (hE : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ), γ ∈ edge v u d →
       ∀ α k, ContDiff ℝ (1 : ℕ) (fun p : Vec 2 × Vec 2 => γ.coeff α t p.1 p.2 k))
     (X z : Vec 2) (v : ι) :
     sourceOp edge η ε t (fun X z v => applyArr K (A v) a X z) X z v =
@@ -831,7 +831,7 @@ theorem sourceCoeff_apply (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (η :
     (hj : j ≤ Dm) (t : ℝ) {K : ℕ} {A : ι → CArr} {a : Vec 2 → ℝ}
     (ha : ContDiff ℝ ((K + Dm + 1 : ℕ) : WithTop ℕ∞) a)
     (hA : ∀ v, ArrSmooth (1 + Dm) (A v)) (hs : ∀ v, ArrSupp K (A v))
-    (hE : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ), γ ∈ edge v u d →
+    (hE : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ), γ ∈ edge v u d →
       ∀ α k, ContDiff ℝ (1 : ℕ) (fun p : Vec 2 × Vec 2 => γ.coeff α t p.1 p.2 k))
     (X z : Vec 2) (v : ι) :
     sourceCoeff edge η j t (fun X z v => applyArr K (A v) a X z) X z v =
@@ -892,7 +892,7 @@ structure LiftRegular (Q : LiftOperatorData ι (fun _ => ℝ) Dm)
   /-- The drift. -/
   drift : ∀ k, ContDiff ℝ (R : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => Q.v t p.2 k)
   /-- The source-edge coefficients. -/
-  edge : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ), γ ∈ Q.edge v u d →
+  edge : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ), γ ∈ Q.edge v u d →
     ∀ α k, ContDiff ℝ (R : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => γ.coeff α t p.1 p.2 k)
 
 theorem LiftRegular.mono {Q : LiftOperatorData ι (fun _ => ℝ) Dm}

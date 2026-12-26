@@ -48,7 +48,7 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace OverlappingInterval 
   have hcoord (z : toReal '' U) : toReal (e.symm z).val = z.val := congrArg Subtype.val
     (e.apply_symm_apply z)
   have hcont : Continuous fun z : toReal '' U ↦ toReal (e.symm z).val := by
-    simpa only [hcoord] using (continuous_subtype_val : Continuous ((↑) : toReal '' U → ℝ))
+    simpa only [hcoord] using (continuous_subtypeVal : Continuous ((↑) : toReal '' U → ℝ))
   exact (continuous_ofIcc.comp (hcont.subtype_mk (fun _ ↦ toReal_mem _))).subtype_mk _
 
 end TopologyByExample.OverlappingInterval

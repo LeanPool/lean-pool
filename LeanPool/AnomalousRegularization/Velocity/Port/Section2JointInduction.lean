@@ -867,6 +867,17 @@ private theorem jetSize_le_at_step {α s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
       D.radius (m - 1) ^ 2 + 2 ^ 18 * D.velocityAmplitude m := by positivity
   linarith
 
+private theorem inverse_radius_sq_mul_ratio_pow {Rp Rm : ℝ} (hRp : 0 < Rp) (hRm : 0 < Rm)
+    {n : ℕ} (hn : 2 ≤ n) :
+    Rp⁻¹ ^ 2 * (Rp / Rm) ^ n = Rm⁻¹ ^ 2 * (Rp / Rm) ^ (n - 2) := by
+  have hqpow : (Rp / Rm) ^ n = (Rp / Rm) ^ (n - 2) * (Rp / Rm) ^ 2 := by
+    rw [← pow_add, Nat.sub_add_cancel hn]
+  rw [hqpow]
+  have hqsq : (Rp / Rm) ^ 2 = Rp ^ 2 * Rm⁻¹ ^ 2 := by
+    field_simp [hRm.ne']
+  rw [hqsq]
+  field_simp [hRp.ne', hRm.ne']
+
 /-- One induction step for `e.indyhyp`. The App. B.2 inverse estimate is
 applied only after the previous-scale hypothesis has been established. -/
 theorem section2_stream_induction_step {β s q : ℝ} {Λ : ℕ} {ζ : ℝ → ℝ}
@@ -958,19 +969,7 @@ theorem section2_stream_induction_step {β s q : ℝ} {Λ : ℕ} {ζ : ℝ → �
   have hqprev_pow : (Rp / Rm) ^ (n - 2) ≤ 1 := by
     have hq := hRprevRatio
     exact pow_le_one₀ hq.1 hq.2
-  have hqprev_id : Rp⁻¹ ^ 2 * (Rp / Rm) ^ n =
-      Rm⁻¹ ^ 2 * (Rp / Rm) ^ (n - 2) := by
-    have hnidx : n - 2 + 2 = n := by omega
-    have hqpow : (Rp / Rm) ^ n =
-        (Rp / Rm) ^ (n - 2) * (Rp / Rm) ^ 2 := by
-      calc
-        (Rp / Rm) ^ n = (Rp / Rm) ^ (n - 2 + 2) := by rw [hnidx]
-        _ = (Rp / Rm) ^ (n - 2) * (Rp / Rm) ^ 2 := by rw [pow_add]
-    rw [hqpow]
-    have hqsq : (Rp / Rm) ^ 2 = Rp ^ 2 * Rm⁻¹ ^ 2 := by
-      field_simp [hRm.ne']
-    rw [hqsq]
-    field_simp [hRp.ne', hRm.ne']
+  have hqprev_id := inverse_radius_sq_mul_ratio_pow hRp hRm hn
   have hprevReal : M (m - 1) * Rp⁻¹ ^ 2 * P * (Rp / Rm) ^ n ≤
       M (m - 1) * Rm⁻¹ ^ 2 * P := by
     have hcoef : 0 ≤ M (m - 1) * P * Rm⁻¹ ^ 2 := by positivity

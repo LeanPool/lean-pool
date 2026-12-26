@@ -79,19 +79,19 @@ instance {κ : Fin N → Wick.VertexKind} : DecidablePred (IsInvolK (κ := κ)) 
 /-- Equality of contractions is decidable. -/
 scoped instance instDecidableEqContraction {nf nA : ℕ} {κ : Fin N → Wick.VertexKind} :
     DecidableEq (Contraction nf nA κ) := fun a b =>
-  decidable_of_iff (a.1.1 = b.1.1 ∧ a.1.2 = b.1.2) (by rw [← Prod.ext_iff, Subtype.ext_iff])
+  decidable_of_iff (a.val.1 = b.val.1 ∧ a.val.2 = b.val.2) (by rw [← Prod.ext_iff, Subtype.ext_iff])
 
 /-- The contractions with fermion pairing `σ` and a photon pairing from the list `invs`. -/
 def withSigmaK {κ : Fin N → Wick.VertexKind} (invs : List (Equiv.Perm (Fin 1 ⊕ Wick.PhotonSlot κ)))
     (hinv : ∀ τ ∈ invs, IsInvolK τ) (σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex κ)) :
     List (Contraction 1 1 κ) :=
-  invs.attach.map fun τ => ⟨(σ, τ.1), fun b => hinv τ.1 τ.2 b⟩
+  invs.attach.map fun τ => ⟨(σ, τ.val), fun b => hinv τ.val τ.property b⟩
 
 theorem mem_withSigmaK {κ : Fin N → Wick.VertexKind}
     {invs : List (Equiv.Perm (Fin 1 ⊕ Wick.PhotonSlot κ))} (hinv : ∀ τ ∈ invs, IsInvolK τ)
     (hcomp : ∀ τ, IsInvolK τ → τ ∈ invs) (C : Contraction 1 1 κ) :
-    C ∈ withSigmaK invs hinv C.1.1 :=
-  List.mem_map.mpr ⟨⟨C.1.2, hcomp _ C.2⟩, List.mem_attach _ _, rfl⟩
+    C ∈ withSigmaK invs hinv C.val.1 :=
+  List.mem_map.mpr ⟨⟨C.val.2, hcomp _ C.property⟩, List.mem_attach _ _, rfl⟩
 
 /-- The signed sum over the 1PI contractions, given their list with signs `+1`. -/
 theorem sum_isOnePI_of_list {κ : Fin N → Wick.VertexKind} {s : Finset (Contraction 1 1 κ)}

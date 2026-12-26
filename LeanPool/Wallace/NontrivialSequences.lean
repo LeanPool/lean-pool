@@ -50,7 +50,7 @@ theorem SeparationPackage.hasNonzeroLimitProperty
   intro s hs
   let encoded : InjectiveSequence' (I →₀ ℤ) := ⟨s, hs⟩
   let c : C.Code := C.codeEquiv.symm encoded
-  have hcoded : (C.codeEquiv c).1 = s := by
+  have hcoded : (C.codeEquiv c).val = s := by
     exact congrArg Subtype.val (C.codeEquiv.apply_symm_apply encoded)
   refine ⟨C.subsequence c, Finsupp.single (C.codeIndex c) 1, C.ultrafilter c,
     C.subsequence_strictMono c, ?_, C.ultrafilter_free c, ?_⟩

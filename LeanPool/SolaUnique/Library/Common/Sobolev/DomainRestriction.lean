@@ -90,7 +90,7 @@ theorem exists_sobolev_restrict {n : ℕ} {U V : TopologicalSpace.Opens (Fin n �
     intro w
     change HasWeakGradient V (⇑(L₁ w.value)) (fun x i => (L₂ w.grad) x i)
     refine hasWeakGradient_restrict (u₀ := ⇑w.value) (G₀ := fun x i => w.grad x i)
-      hVU w.2 (hL₁ _) ?_
+      hVU w.property (hL₁ _) ?_
     filter_upwards [hL₂ w.grad] with x hx i
     rw [hx]
   exact ⟨(Φ ∘L (sobolevSubmodule U r).subtypeL).codRestrict _ hmem, fun w => hL₁ _⟩

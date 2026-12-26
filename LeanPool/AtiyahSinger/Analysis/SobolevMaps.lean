@@ -312,7 +312,7 @@ theorem localDistribution_sobolevInclusion (s t : ℝ) (hst : t ≤ s)
   -- Projection and inverse Bessel realization remain continuous at both real orders.
   have hcont (a : ℝ) : Continuous (A.localDistribution a j) :=
     (besselRealization n r a).continuous.comp
-      ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtype_val)
+      ((PiLp.proj (𝕜 := ℂ) 2 _ j).continuous.comp continuous_subtypeVal)
   refine (A.denseRange_smoothToSobolev s).induction_on u
     (isClosed_eq ((hcont t).comp (A.sobolevInclusion s t hst).continuous) (hcont s)) ?_
   intro v
@@ -622,9 +622,7 @@ theorem exists_sobolev_bound (s : ℝ) :
             sectionInChart, (c (index j)).left_inv hu.1.1]
           rw [(c (index j)).left_inv hu.1.1]
     · have hzero := image_eq_zero_of_notMem_tsupport hz
-      have ha0 : ∀ ξ, a j z ξ = 0 := by
-        intro ξ
-        simp [a, zeroExtendedSymbol, hzero]
+      have ha0 (ξ) : a j z ξ = 0 := by simp [a, zeroExtendedSymbol, hzero]
       have hleft : quantize (a j) ((C j).localize 0 u) z = 0 := by
         simp [quantize, ha0]
       rw [hleft]

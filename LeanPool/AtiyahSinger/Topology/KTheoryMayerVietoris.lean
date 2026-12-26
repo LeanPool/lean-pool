@@ -61,23 +61,23 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 /-- The overlap as a subspace of B, retaining the original point and both memberships. -/
 def mayerVietorisOverlapHomeomorph (A B : Set X) :
     (A ∩ B : Set X) ≃ₜ ((Subtype.val : B → X) ⁻¹' A) where
-  toFun x := ⟨⟨x.1, x.2.2⟩, x.2.1⟩
-  invFun x := ⟨x.1.1, x.2, x.1.2⟩
+  toFun x := ⟨⟨x.val, x.property.2⟩, x.property.1⟩
+  invFun x := ⟨x.val.val, x.property, x.val.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 /-- For a closed cover the complement in B is the same open complement in X. -/
 def mayerVietorisComplementHomeomorph (A B : Set X) (hcover : A ∪ B = Set.univ) :
     (((Subtype.val : B → X) ⁻¹' A)ᶜ : Set B) ≃ₜ (Aᶜ : Set X) where
-  toFun x := ⟨x.1.1, x.2⟩
-  invFun x := ⟨⟨x.1, (show x.1 ∈ A ∪ B from hcover ▸ Set.mem_univ x.1).resolve_left x.2⟩,
-    x.2⟩
+  toFun x := ⟨x.val.val, x.property⟩
+  invFun x := ⟨⟨x.val, (show x.val ∈ A ∪ B from
+    hcover ▸ Set.mem_univ x.val).resolve_left x.property⟩, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 variable [LocallyCompactSpace X] [T2Space X] [LocallyCompactSpace Y] [T2Space Y]
 
@@ -108,14 +108,14 @@ def compactSupportKMayerVietorisDifference (n : ℕ) (A B : Set X)
   letI := hB.locallyCompactSpace
   letI := (hA.inter hB).locallyCompactSpace
   let left : C((A ∩ B : Set X), A) :=
-    ⟨fun x ↦ ⟨x.1, x.2.1⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
   let right : C((A ∩ B : Set X), B) :=
-    ⟨fun x ↦ ⟨x.1, x.2.2⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
   (compactSupportKPullback n left
-    (isProperMap_of_comp_of_t2 left.continuous continuous_subtype_val
+    (isProperMap_of_comp_of_t2 left.continuous continuous_subtypeVal
       (hA.inter hB).isProperMap_subtypeVal)).comp (AddMonoidHom.fst _ _) -
     (compactSupportKPullback n right
-      (isProperMap_of_comp_of_t2 right.continuous continuous_subtype_val
+      (isProperMap_of_comp_of_t2 right.continuous continuous_subtypeVal
         (hA.inter hB).isProperMap_subtypeVal)).comp (AddMonoidHom.snd _ _)
 
 -- Human-verified.
@@ -130,7 +130,7 @@ def compactSupportKMayerVietorisBoundary (n : ℕ) (A B : Set X)
   letI := (hA.inter hB).locallyCompactSpace
   letI := hA.isOpen_compl.locallyCompactSpace
   let C : Set B := Subtype.val ⁻¹' A
-  let hC : IsClosed C := hA.preimage continuous_subtype_val
+  let hC : IsClosed C := hA.preimage continuous_subtypeVal
   letI := hC.locallyCompactSpace
   letI := hC.isOpen_compl.locallyCompactSpace
   (compactSupportKOpenExtension n Aᶜ hA.isOpen_compl).comp
@@ -166,10 +166,10 @@ theorem range_compactSupportKMayerVietorisDifference_eq_ker_boundary
   let := (hA.inter hB).locallyCompactSpace
   let := hA.isOpen_compl.locallyCompactSpace
   let C : Set B := Subtype.val ⁻¹' A
-  have hC : IsClosed C := hA.preimage continuous_subtype_val
+  have hC : IsClosed C := hA.preimage continuous_subtypeVal
   let := hC.locallyCompactSpace
   let := hC.isOpen_compl.locallyCompactSpace
-  let i : C(B, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(B, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hi : IsProperMap i := hB.isProperMap_subtypeVal
   let := (hA.isOpen_compl.preimage i.continuous).locallyCompactSpace
   let j : C((Cᶜ : Set B), (Aᶜ : Set X)) := preimageSubspaceMap Aᶜ i
@@ -186,13 +186,13 @@ theorem range_compactSupportKMayerVietorisDifference_eq_ker_boundary
   let deltaC := compactSupportKBoundary n C hC
   let RC := compactSupportKClosedRestriction (n + 1) C hC
   let rA : C((A ∩ B : Set X), A) :=
-    ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
   let rB : C((A ∩ B : Set X), B) :=
-    ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
   have hrA : IsProperMap rA := isProperMap_of_comp_of_t2 rA.continuous
-    continuous_subtype_val (hA.inter hB).isProperMap_subtypeVal
+    continuous_subtypeVal (hA.inter hB).isProperMap_subtypeVal
   have hrB : IsProperMap rB := isProperMap_of_comp_of_t2 rB.continuous
-    continuous_subtype_val (hA.inter hB).isProperMap_subtypeVal
+    continuous_subtypeVal (hA.inter hB).isProperMap_subtypeVal
   let L := compactSupportKPullback (n + 1) rA hrA
   let R := compactSupportKPullback (n + 1) rB hrB
   -- The proper closed inclusion lifts to the same literal cylinder, keeping height unchanged.
@@ -306,7 +306,7 @@ theorem range_compactSupportKMayerVietorisDifference_eq_ker_boundary
     change compactSupportKPullback (n + 1) oinv overlap.symm.isProperMap
       (compactSupportKPullback (n + 1) rB hrB b) =
         compactSupportKPullback (n + 1)
-          ⟨Subtype.val, continuous_subtype_val⟩ hC.isProperMap_subtypeVal b
+          ⟨Subtype.val, continuous_subtypeVal⟩ hC.isProperMap_subtypeVal b
     rw [← AddMonoidHom.comp_apply, ← compactSupportKPullback_comp]
     rfl
   have hcancel (a : CompactSupportK n (Aᶜ : Set X)) :
@@ -371,7 +371,7 @@ theorem range_compactSupportKMayerVietorisBoundary_eq_ker_restriction
   let := (hA.inter hB).locallyCompactSpace
   let := hA.isOpen_compl.locallyCompactSpace
   let C : Set B := Subtype.val ⁻¹' A
-  have hC : IsClosed C := hA.preimage continuous_subtype_val
+  have hC : IsClosed C := hA.preimage continuous_subtypeVal
   let := hC.locallyCompactSpace
   let := hC.isOpen_compl.locallyCompactSpace
   let eO := compactSupportKHomeomorphEquiv (n + 1) (mayerVietorisOverlapHomeomorph A B)
@@ -388,7 +388,7 @@ theorem range_compactSupportKMayerVietorisBoundary_eq_ker_restriction
     range_compactSupportKBoundary_eq_ker_openExtension n C hC
   -- Proper restriction of the ambient complement is the same point-preserving chart.
   have hres (c : CompactSupportK n (Cᶜ : Set B)) : RB (E (H c)) = F c := by
-    let i : C(B, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C(B, X) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hi : IsProperMap i := hB.isProperMap_subtypeVal
     let := (hA.isOpen_compl.preimage i.continuous).locallyCompactSpace
     let j : C((Cᶜ : Set B), (Aᶜ : Set X)) := preimageSubspaceMap Aᶜ i
@@ -714,16 +714,16 @@ theorem range_compactSupportKMayerVietorisRestriction_eq_ker_difference
   let ZA := OnePoint (A × V)
   let ZB := OnePoint (B × V)
   let ZO := OnePoint ((A ∩ B : Set X) × V)
-  let iA : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let iB : C(B, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iA : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let iB : C(B, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let oA : C((A ∩ B : Set X), A) :=
-    ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
   let oB : C((A ∩ B : Set X), B) :=
-    ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
   have hoA : IsProperMap oA := isProperMap_of_comp_of_t2 oA.continuous
-    continuous_subtype_val (hA.inter hB).isProperMap_subtypeVal
+    continuous_subtypeVal (hA.inter hB).isProperMap_subtypeVal
   have hoB : IsProperMap oB := isProperMap_of_comp_of_t2 oB.continuous
-    continuous_subtype_val (hA.inter hB).isProperMap_subtypeVal
+    continuous_subtypeVal (hA.inter hB).isProperMap_subtypeVal
   let jA : C(ZA, Z) := properOnePointMap (iA.prodMap (ContinuousMap.id V))
     (hA.isProperMap_subtypeVal.prodMap isProperMap_id)
   let jB : C(ZB, Z) := properOnePointMap (iB.prodMap (ContinuousMap.id V))
@@ -733,24 +733,13 @@ theorem range_compactSupportKMayerVietorisRestriction_eq_ker_difference
   let t : C(ZO, ZB) := properOnePointMap (oB.prodMap (ContinuousMap.id V))
     (hoB.prodMap isProperMap_id)
   -- These are the literal suspended closed inclusions, extended by the same infinity.
-  have hjAinj : Function.Injective jA := by
-    apply Option.map_injective
-    rintro ⟨x, v⟩ ⟨y, w⟩ h
-    change (x.val, v) = (y.val, w) at h
-    exact Prod.ext (Subtype.ext (congrArg Prod.fst h))
-      (congrArg (fun z : X × V ↦ z.2) h)
-  have hjBinj : Function.Injective jB := by
-    apply Option.map_injective
-    rintro ⟨x, v⟩ ⟨y, w⟩ h
-    change (x.val, v) = (y.val, w) at h
-    exact Prod.ext (Subtype.ext (congrArg Prod.fst h))
-      (congrArg (fun z : X × V ↦ z.2) h)
-  have hsinj : Function.Injective s := by
-    apply Option.map_injective
-    rintro ⟨x, v⟩ ⟨y, w⟩ h
-    apply Prod.ext
-    · exact Subtype.ext (congrArg (fun z : A × V ↦ z.1.val) h)
-    · exact congrArg (fun z : A × V ↦ z.2) h
+  have hjAinj : Function.Injective jA := Option.map_injective
+    ((Subtype.val_injective : Function.Injective (Subtype.val : A → X)).prodMap fun _ _ h ↦ h)
+  have hjBinj : Function.Injective jB := Option.map_injective
+    ((Subtype.val_injective : Function.Injective (Subtype.val : B → X)).prodMap fun _ _ h ↦ h)
+  have hsinj : Function.Injective s := Option.map_injective
+    ((show Function.Injective oA from
+      fun _ _ h ↦ Subtype.ext (congrArg (Subtype.val : A → X) h)).prodMap fun _ _ h ↦ h)
   have hs : IsClosedEmbedding s := s.continuous.isClosedEmbedding hsinj
   have hcomm : jA.comp s = jB.comp t := by
     ext z
@@ -1015,7 +1004,7 @@ private theorem cylinderGraph_proper {X : Type _} {Y : Type _}
     [TopologicalSpace X] [T2Space X] [TopologicalSpace Y] (A : Set X) (f : C(Y, X)) :
     IsProperMap (cylinderGraph A f) := by
   have hclosed : IsClosed (cylinderGraphImage A f) :=
-    isClosed_eq continuous_fst.subtype_val.fst (f.continuous.comp continuous_snd)
+    isClosed_eq continuous_fst.subtypeVal.fst (f.continuous.comp continuous_snd)
   exact hclosed.isProperMap_subtypeVal.comp (cylinderGraphHomeomorph A f).isProperMap
 
 private abbrev suspendedCylinderGraph {X : Type _} {Y : Type _}
@@ -1236,7 +1225,7 @@ private theorem subsetGraph_proper {X : Type _} {Y : Type _}
     [TopologicalSpace X] [T2Space X] [TopologicalSpace Y]
     (A : Set X) (f : C(Y, X)) : IsProperMap (subsetGraph A f) := by
   have hclosed : IsClosed (subsetGraphImage A f) :=
-    isClosed_eq continuous_fst.subtype_val (f.continuous.comp continuous_snd)
+    isClosed_eq continuous_fst.subtypeVal (f.continuous.comp continuous_snd)
   exact hclosed.isProperMap_subtypeVal.comp (subsetGraphHomeomorph A f).isProperMap
 
 private abbrev suspendedSubsetGraph {X : Type _} {Y : Type _}
@@ -1279,13 +1268,13 @@ private theorem closedAction_graph {X : Type _} {Y : Type _}
     compactSupportKZeroPullback (suspendedSubsetGraph n A f)
         (suspendedSubsetGraph_proper n A f) (compactSupportKZeroExternalProduct a u) =
       compactSupportKAction n (preimageSubspaceMap A f) a
-        (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+        (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
           (hA.preimage f.continuous).isProperMap_subtypeVal u) := by
   let := hA.locallyCompactSpace
   let := (hA.preimage f.continuous).locallyCompactSpace
   let T := Fin n → ℝ
   let C : Set Y := f ⁻¹' A
-  let i : C(C, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(C, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hi : IsProperMap i := (hA.preimage f.continuous).isProperMap_subtypeVal
   let F : C(C × T, (A × T) × C) :=
     ((preimageSubspaceMap A f).prodMap (ContinuousMap.id T)).prodMk ContinuousMap.fst
@@ -1424,7 +1413,7 @@ private theorem beta_action {X : Type _} {Y : Type _}
         (compactSupportKZeroExternalProduct (compactSupportKBoundaryTube n A hA a) u) =
       compactSupportKBoundaryTube n (f ⁻¹' A) (hA.preimage f.continuous)
         (compactSupportKAction (n + 1) (preimageSubspaceMap A f) a
-          (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+          (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
             (hA.preimage f.continuous).isProperMap_subtypeVal u)) := by
   let C : Set Y := f ⁻¹' A
   have hC : IsClosed C := hA.preimage f.continuous
@@ -1494,7 +1483,7 @@ private theorem boundary_action {X : Type _} {Y : Type _}
         (compactSupportKBoundary n A hA a) u =
       compactSupportKBoundary n (f ⁻¹' A) (hA.preimage f.continuous)
         (compactSupportKAction (n + 1) (preimageSubspaceMap A f) a
-          (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+          (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
             (hA.preimage f.continuous).isProperMap_subtypeVal u)) := by
   let C : Set Y := f ⁻¹' A
   have hC : IsClosed C := hA.preimage f.continuous
@@ -1532,7 +1521,7 @@ theorem compactSupportKAction_mayerVietorisBoundary
       compactSupportKAction n f (compactSupportKMayerVietorisBoundary n A B hA hB hcover a) u =
         compactSupportKMayerVietorisBoundary n (f ⁻¹' A) (f ⁻¹' B) hYA hYB hcoverY
           (compactSupportKAction (n + 1) (preimageSubspaceMap (A ∩ B) f) a
-            (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+            (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
               (hYA.inter hYB).isProperMap_subtypeVal u)) := by
   /- Stage 1: tensor the two cylinder extensions defining the pair boundary
   with the original degree-zero class, using base change of the full proper
@@ -1562,9 +1551,9 @@ theorem compactSupportKAction_mayerVietorisBoundary
   let := hYB.locallyCompactSpace
   let := (hYA.inter hYB).locallyCompactSpace
   let C : Set B := Subtype.val ⁻¹' A
-  have hC : IsClosed C := hA.preimage continuous_subtype_val
+  have hC : IsClosed C := hA.preimage continuous_subtypeVal
   let D : Set YB := Subtype.val ⁻¹' YA
-  have hD : IsClosed D := hYA.preimage continuous_subtype_val
+  have hD : IsClosed D := hYA.preimage continuous_subtypeVal
   let := hC.locallyCompactSpace
   let := hD.locallyCompactSpace
   let := hA.isOpen_compl.locallyCompactSpace
@@ -1582,9 +1571,9 @@ theorem compactSupportKAction_mayerVietorisBoundary
   let := (hC.isOpen_compl.preimage fB.continuous).locallyCompactSpace
   let := ((hA.inter hB).preimage f.continuous).locallyCompactSpace
   let := (hA.isOpen_compl.preimage f.continuous).locallyCompactSpace
-  let iB : C(YB, Y) := ⟨Subtype.val, continuous_subtype_val⟩
-  let iD : C(D, YB) := ⟨Subtype.val, continuous_subtype_val⟩
-  let iO : C((YA ∩ YB : Set Y), Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iB : C(YB, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let iD : C(D, YB) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let iO : C((YA ∩ YB : Set Y), Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hiB : IsProperMap iB := hYB.isProperMap_subtypeVal
   have hiD : IsProperMap iD := hD.isProperMap_subtypeVal
   have hiO : IsProperMap iO := (hYA.inter hYB).isProperMap_subtypeVal

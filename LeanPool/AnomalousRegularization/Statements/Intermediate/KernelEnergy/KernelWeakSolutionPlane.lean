@@ -37,7 +37,7 @@ def IsKernelWeakSolutionPlane {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i j α, CompleteSpace (G i j α)]
     (ν t₀ t₁ : ℝ) (v : ℝ → Vec 2 → Vec 2) (k D : ℕ)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α)
     (S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict (Set.univ : Set (Vec 2)))) →L[ℝ]
@@ -63,10 +63,10 @@ def IsKernelWeakSolutionPlane {ι : Type*} [Fintype ι] {h : ι → Type*}
       (fun m => φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => m⟩)
       (fun s m => (w i s).toFunction.jet ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos k)⟩, fun _ => m⟩)
       (fun s x => ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-        B i j α d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        B i j α d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (y i j α s).toFunction.jet
-            ⟨⟨d.1 - 1, by
-              have := Finset.mem_Icc.1 d.2
+            ⟨⟨d.val - 1, by
+              have := Finset.mem_Icc.1 d.property
               omega⟩, word⟩ x))
       (fun s => (F i s).toFunction.jet (valueIndex2 k))
       (fun s => (g i s).toFunction.jet (valueIndex2 k))

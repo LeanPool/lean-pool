@@ -64,7 +64,7 @@ theorem rank_foreign_power_after_all_original_ends_retained_at_actual_cut
     · simpa only [hFamily.source, hSplit, List.append_assoc] using hWord
     · intro j hj
       exact False.elim (Finset.notMem_empty j hj)
-  have hNonempty := Finset.nonempty_iff_ne_empty.mpr hEmpty
+  have hNonempty := Finset.ne_empty_iff_nonempty.mp hEmpty
   let i := base.max' hNonempty
   have hi : i ∈ base := Finset.max'_mem _ _
   let T := base.erase i
@@ -128,7 +128,7 @@ theorem rank_foreign_power_before_all_original_starts_retained_at_any_mask
   by_cases hEmpty : base = ∅
   · subst base
     exact hPowerPrefix.trans ⟨Q, by simpa only [hFamily.source] using hWord.symm⟩
-  have hNonempty := Finset.nonempty_iff_ne_empty.mpr hEmpty
+  have hNonempty := Finset.ne_empty_iff_nonempty.mp hEmpty
   let i := base.min' hNonempty
   have hi : i ∈ base := Finset.min'_mem _ _
   let T := base.erase i

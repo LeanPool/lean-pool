@@ -59,7 +59,7 @@ theorem physical_state_trace_one (C₀ C₁ τ : Matrix k k ℂ)
     rTr (reference C₀ C₁) = 1 ∧
       rTr (cqVectors c * reference C₀ C₁ * (cqVectors c)ᴴ) = 1 := by
   have ht : rTr (reference C₀ C₁) = 1 := by
-    simpa only [rTr, reference, trace_fromBlocks, ← Matrix.trace_add, hsum] using hTr
+    simpa only [rTr, reference, PhysicalHS.trace_fromBlocks, ← Matrix.trace_add, hsum] using hTr
   refine ⟨ht, ?_⟩
   unfold rTr
   rw [cq_pinched_trace C₀ C₁ hc.le hc1]

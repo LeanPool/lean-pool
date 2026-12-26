@@ -129,7 +129,7 @@ theorem P5332T1Parent2Rotation3Values (P A : FordFareyParameter) (hq : 1 < P.q)
         exact ⟨by omega, hn⟩
       have hzbd := hab hmem
       simp only [Int.reduceNeg, IntegerCeilDiv, Fin.isValue, mul_zero, neg_zero,
-          EuclideanDomain.zero_div] at hzbd
+          Int.zero_ediv] at hzbd
       exact hzbd
     rw [hz] at hh
     norm_num at hh ⊢

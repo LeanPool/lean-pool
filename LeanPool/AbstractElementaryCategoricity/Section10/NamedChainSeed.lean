@@ -96,7 +96,7 @@ theorem Seed.oneStep_levels (s : Seed L d) :
   let t := s.p.assign M.hμ M.X
   let q := t.reindex M.realEq
   have : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (s.p.arity _ M.X)).symm
-  have hidx := (Cardinal.lt_aleph0_of_finite M.bIdx).trans_le (s.C.W.eligible_infinite _ M.hμ)
+  have hidx := (Cardinal.mk_lt_aleph0 M.bIdx).trans_le (s.C.W.eligible_infinite _ M.hμ)
   have hs : SameGaloisType q (asTuple M.incl M.incl_arrow M.b) (Equiv.refl _) (Equiv.refl _) :=
     M.realizes.symm.unswap_refl
   have ht' : SameGaloisType q (asTuple g hg (b ∘ M.realEq)) (Equiv.refl _) (Equiv.refl _) := by
@@ -112,11 +112,11 @@ theorem Seed.oneStep_levels (s : Seed L d) :
 /-- One countable intersection per descriptor (7.5 and 9.8 at every depth), followed
 by the small intersection over descriptors. `Option` also covers an empty family. -/
 theorem uniform (L : Levels D)
-    (seed : ∀ d : {d : Descriptor D L.κ // Anchored L d}, Seed L d.1) :
+    (seed : ∀ d : {d : Descriptor D L.κ // Anchored L d}, Seed L d.val) :
     ∃ μ ∈ L.T, ∀ d, (∀ n, ∃ hμ : μ ∈ ((seed d).chain.C n).W.eligible,
           Exact ((seed d).chain.C n) μ hμ) ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier)
-        (a : B.M.carrier), Matches L d.1 A B f a → K.Strong f → f.comp A.copy = B.copy →
+        (a : B.M.carrier), Matches L d.val A B f a → K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = μ → Model.card B.M = μ →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         OneStep (seed d) μ := by

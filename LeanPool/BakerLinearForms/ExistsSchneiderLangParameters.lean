@@ -66,10 +66,10 @@ lemma par_p4 {d T : ℕ} {S₁ E ℓ K U cx cy : ℝ} (hS₁ : 1 ≤ S₁) (hT :
   have hlc0 : 0 ≤ lc := Real.log_nonneg (one_le_mul_of_one_le_of_one_le (by linarith) hS₁)
   have hlogR : Real.log R = ℓ + lc := by rw [hR, Real.log_mul hEpos.ne' (by positivity), hEℓ]
   have h1 : ((T : ℝ) + 1) ^ d ≤ Real.exp (d * T) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp (T : ℝ)]) _
   have h2 : R ^ T = Real.exp (T * Real.log R) := by
-    rw [← Real.exp_log hRpos, ← Real.exp_nat_mul, Real.log_exp]
+    rw [← Real.exp_log hRpos, ← Real.exp_natCast_mul, Real.log_exp]
   have hexp : d * T + T * Real.log R + cx * T * R ≤ U := by
     have hT1 : (1 : ℝ) ≤ T := by exact_mod_cast hT
     have e1 := mul_le_mul_of_nonneg_right hℓ0 (by positivity : (0 : ℝ) ≤ S₁ * E * T)

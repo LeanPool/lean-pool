@@ -65,13 +65,13 @@ theorem hasSum_occupationTorusL2 {m : ℕ} (x : MultiModeOscillatorSpace m) :
 
 /-- Torus coherent label given by `fun j => a j * fourier 1 (θ j)`. -/
 def torusCoherentLabel {m : ℕ} (a : Fin m → ℂ) (θ : UnitAddTorus (Fin m)) : Fin m → ℂ :=
-  fun j => a j * fourier 1 (θ j)
+  fun j => a j * AddCircle.fourier 1 (θ j)
 
 theorem fourier_natCast_eq_pow (n : ℕ) (θ : UnitAddCircle) :
-    fourier (n : ℤ) θ = fourier 1 θ ^ n := by
+    AddCircle.fourier (n : ℤ) θ = AddCircle.fourier 1 θ ^ n := by
   induction n with
-  | zero => simp only [Nat.cast_zero, fourier_zero, pow_zero]
-  | succ n ih => rw [Nat.cast_succ, fourier_add, ih, pow_succ]
+  | zero => simp only [Nat.cast_zero, AddCircle.fourier_zero, pow_zero]
+  | succ n ih => rw [Nat.cast_succ, AddCircle.fourier_add, ih, pow_succ]
 
 theorem multiCoherentCoefficient_torusLabel {m : ℕ}
     (a : Fin m → ℂ) (θ : UnitAddTorus (Fin m)) (k : Fin m → ℕ) :

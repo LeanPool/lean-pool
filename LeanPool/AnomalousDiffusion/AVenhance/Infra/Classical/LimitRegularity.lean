@@ -76,7 +76,7 @@ noncomputable def classicalGalerkinNestedTimeMap (T S : ℝ)
         _ = s := one_mul _
         _ ≤ 1 := s.property.2
   refine ⟨fun s => ⟨(T / S) * (s : ℝ), hmem s⟩, ?_⟩
-  exact Continuous.subtype_mk (continuous_const.mul continuous_subtype_val) hmem
+  exact Continuous.subtype_mk (continuous_const.mul continuous_subtypeVal) hmem
 
 /-- The nested unit-slab map preserves physical time. -/
 theorem classicalGalerkinNestedTimeMap_physicalTime (T S : ℝ)

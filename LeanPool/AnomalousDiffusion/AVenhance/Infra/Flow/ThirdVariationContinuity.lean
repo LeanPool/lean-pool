@@ -862,8 +862,7 @@ theorem exists_flow_thirdVariation_lipschitz_all_times_of_le
     flowThirdVariation_bound_all_times_of_le hb hX y s t hst hVy
       M C₂ C₃ hM₀ hM hC₂₀ hC₂ hC₃₀ hC₃
   let K₃ : ℝ := flowThirdVariationGrowthConstant M C₂ C₃ s t
-  have hK₃yEq : K₃y = K₃ := by simpa [K₃] using hK₃Eq
-  have hK₃₀ : 0 ≤ K₃ := by rw [← hK₃yEq]; exact hK₃y₀
+  have hK₃₀ : 0 ≤ K₃ := by rw [show K₃ = K₃y from hK₃Eq.symm]; exact hK₃y₀
   let C₂diff : ℝ := flowSecondVariationLipschitzConstant L M Cjac C₂ C₂lip s t
   let d : ℝ := t - s
   let Ftraj : ℝ := Real.exp (L * d)
@@ -884,7 +883,6 @@ theorem exists_flow_thirdVariation_lipschitz_all_times_of_le
   let K : ℝ := gronwallBound 0 M Cforce d
   have hd₀ : 0 ≤ d := by dsimp [d]; linarith
   have hFtraj₀ : 0 ≤ Ftraj := (Real.exp_pos _).le
-  have hE₀ : 0 ≤ E := (Real.exp_pos _).le
   have hCforce₀ : 0 ≤ Cforce := by
     exact @exists_flow_thirdVariation_lipschitz_all_times_of_le_Cforce₀5 L M Cjac C₂ C₂lip C₃ C₄
         hCjac₀ hC₂₀ hC₂lip₀ hC₃₀ hC₄₀ s t hKvarUniform₀ hK₂₀ hK₃₀ hC₂diff₀ hFtraj₀
@@ -894,8 +892,6 @@ theorem exists_flow_thirdVariation_lipschitz_all_times_of_le
     simpa [K, gronwallBound_x0] using hmono hd₀
   let Ax : ℝ → Vec 2 →L[ℝ] Vec 2 :=
     fun q => jointSpatialFDeriv b q (X q x s)
-  let Ay : ℝ → Vec 2 →L[ℝ] Vec 2 :=
-    fun q => jointSpatialFDeriv b q (X q y s)
   have hAxLip : ∀ q u v, ‖Ax q u - Ax q v‖ ≤ M * ‖u - v‖ := by
     intro q u v
     calc
@@ -914,18 +910,11 @@ theorem exists_flow_thirdVariation_lipschitz_all_times_of_le
       ‖X q y s - X q x s‖ ≤ Real.exp (L * (q - s)) * ‖y - x‖ := hgr
       _ = Real.exp (L * (q - s)) * ‖x - y‖ := by rw [norm_sub_rev]
       _ ≤ Ftraj * ‖x - y‖ := mul_le_mul_of_nonneg_right hexp (norm_nonneg _)
-  have hVxBound (v : Vec 2) (q : ℝ) (hq : q ∈ Ico s t) :
-      ‖Vx q v s‖ ≤ E * ‖v‖ := by
-    have h := ThirdVariationContinuity.thirdCont_linearFlow_norm_bound_on_Ico
-      (fun r => jointSpatialFDeriv b r (X r x s)) M hM₀
-      (fun r => hM r (X r x s)) hVx s t hst v q hq
-    simpa [E, d] using h
-  have hVyBound (v : Vec 2) (q : ℝ) (hq : q ∈ Ico s t) :
-      ‖Vy q v s‖ ≤ E * ‖v‖ := by
-    have h := ThirdVariationContinuity.thirdCont_linearFlow_norm_bound_on_Ico
-      (fun r => jointSpatialFDeriv b r (X r y s)) M hM₀
-      (fun r => hM r (X r y s)) hVy s t hst v q hq
-    simpa [E, d] using h
+  have hVBound {z V} (hV : IsFlow (linearizedFieldAlongFlow b X z s) V)
+      (v : Vec 2) (q : ℝ) (hq : q ∈ Ico s t) : ‖V q v s‖ ≤ E * ‖v‖ :=
+    ThirdVariationContinuity.thirdCont_linearFlow_norm_bound_on_Ico
+      (fun r => jointSpatialFDeriv b r (X r z s)) M hM₀
+      (fun r => hM r (X r z s)) hV s t hst v q hq
   have hVdiff' (q : ℝ) (hq : q ∈ Ico s t) (v : Vec 2) :
       ‖Vy q v s - Vx q v s‖ ≤ Kvar * ‖x - y‖ * ‖v‖ :=
     hVdiffCanon q ⟨hq.1, le_of_lt hq.2⟩ v
@@ -954,7 +943,8 @@ theorem exists_flow_thirdVariation_lipschitz_all_times_of_le
           (Vx q a s) (Vx q b s) (Vx q c s)‖ ≤
         CthirdForce * ‖x - y‖ * ‖a‖ * ‖b‖ * ‖c‖ := by
     exact @exists_flow_thirdVariation_lipschitz_all_times_of_le_D₃diff1 _ hb X hX L M Cjac C₃ C₄
-        hC₃₀ hC₄₀ hC₃ hC₄lip x y s t hKvarUniform₀ htraj hVxBound hVyBound hVdiff' q hq a b c
+        hC₃₀ hC₄₀ hC₃ hC₄lip x y s t hKvarUniform₀ htraj (hVBound hVx) (hVBound hVy)
+        hVdiff' q hq a b c
   have hD₂diff (q : ℝ) (hq : q ∈ Ico s t) (a b c : Vec 2) :
       ‖spatialSecondDerivativeEval field q (X q y s)
           (flowSecondVariation hb hX y s hVy a b q 0 s) (Vy q c s) -
@@ -962,14 +952,9 @@ theorem exists_flow_thirdVariation_lipschitz_all_times_of_le
           (flowSecondVariation hb hX x s hVx a b q 0 s) (Vx q c s)‖ ≤
         CsecondForce * ‖x - y‖ * ‖a‖ * ‖b‖ * ‖c‖ := by
     exact @exists_flow_thirdVariation_lipschitz_all_times_of_le_D₂diff2 _ hb X hX L M Cjac C₂
-        C₂lip hC₂₀ hC₂lip₀ hC₂ hC₂lip x y s t hVx hVy hK₂₀ hC₂diff₀ htraj hVyBound hVdiff'
+        C₂lip hC₂₀ hC₂lip₀ hC₂ hC₂lip x y s t hVx hVy hK₂₀ hC₂diff₀ htraj (hVBound hVy)
+        hVdiff'
         hW₂xBound hW₂yBound hW₂diff q hq a b c
-  let Wx : ℝ → Vec 2 → ℝ → Vec 2 :=
-    flowThirdVariation hb hX x s hVx h k l
-  let Wy : ℝ → Vec 2 → ℝ → Vec 2 :=
-    flowThirdVariation hb hX y s hVy h k l
-  have hWx := flowThirdVariation_isFlow hb hX x s hVx h k l
-  have hWy := flowThirdVariation_isFlow hb hX y s hVy h k l
   let Fx : ℝ → Vec 2 := fun q =>
     spatialThirdDerivativeEval b q (X q x s)
         (Vx q h s) (Vx q k s) (Vx q l s) +
@@ -988,7 +973,6 @@ theorem exists_flow_thirdVariation_lipschitz_all_times_of_le
         (flowSecondVariation hb hX y s hVy h l q 0 s) (Vy q k s) +
       spatialSecondDerivativeEval b q (X q y s)
         (flowSecondVariation hb hX y s hVy k l q 0 s) (Vy q h s)
-  let Cperturb : ℝ := CthirdForce + 3 * CsecondForce
   have hFsplit (q : ℝ) : Fy q - Fx q =
       (spatialThirdDerivativeEval b q (X q y s)
           (Vy q h s) (Vy q k s) (Vy q l s) -
@@ -1009,7 +993,7 @@ theorem exists_flow_thirdVariation_lipschitz_all_times_of_le
     dsimp [Fx, Fy]
     abel
   exact @third_variation_lipschitz_bound b hb X hX L M Cjac C₂ C₂lip C₃ C₄ hM₀ hCjac₀ hCjac x y s
-      t h k l hVx hVy K₃y hW₃y hK₃yEq hCforce₀ hK₀ hAxLip htraj hD₃diff hD₂diff hFsplit
+      t h k l hVx hVy K₃y hW₃y hK₃Eq hCforce₀ hK₀ hAxLip htraj hD₃diff hD₂diff hFsplit
 /-- On a forward compact target-time interval, a fixed third spatial
 variation is jointly continuous in target time and initial point. -/
 theorem flow_thirdVariation_jointContinuous_of_le

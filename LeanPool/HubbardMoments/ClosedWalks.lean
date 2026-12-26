@@ -102,7 +102,7 @@ theorem card_support_lt_of_closedWalk (hinj : Function.Injective (walk 0))
   set D := σ.support
   set T := moveTimes walk h
   have hD : ∀ p, p ∈ D ↔ walk h p ≠ walk 0 p := fun p => by
-    rw [Equiv.Perm.mem_support, hσ, hinj.ne_iff]
+    rw [Equiv.Perm.mem_supportFinset_iff, hσ, hinj.ne_iff]
   -- a moved particle moves at least once
   have hT : ∀ p ∈ D, (T p).Nonempty := by
     intro p hp
@@ -152,7 +152,7 @@ theorem card_support_lt_of_closedWalk (hinj : Function.Injective (walk 0))
   -- the particle that started on `p`'s target has left before `p` arrives
   have hdec : ∀ p ∈ D, t (σ p) < t p := by
     intro p hp
-    have hq : σ p ∈ D := Equiv.Perm.apply_mem_support.2 hp
+    have hq : σ p ∈ D := Equiv.Perm.apply_mem_supportFinset.2 hp
     obtain ⟨r, hr, huniq⟩ := (hw (t p) (ht_lt p hp)).exists_unique_moves
     have hmp : walk (t p + 1) p ≠ walk (t p) p := (mem_filter.1 (ht_mem p hp)).2
     have hrp : p = r := huniq p hmp
@@ -162,10 +162,10 @@ theorem card_support_lt_of_closedWalk (hinj : Function.Injective (walk 0))
     exact hr ⟨σ p, by rw [hstill, ← hσ, ht_after p hp]⟩
   -- summing `t (σ p) < t p` over the moved particles contradicts `∑ t ∘ σ = ∑ t`
   have hDne : D.Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, Equiv.Perm.support_eq_empty_iff]
+    rw [nonempty_iff_ne_empty, Ne, Equiv.Perm.supportFinset_eq_empty_iff]
     exact hne
   have hsumlt : ∑ p ∈ D, t (σ p) < ∑ p ∈ D, t p := sum_lt_sum_of_nonempty hDne hdec
-  rw [Equiv.Perm.sum_comp σ D t (fun a ha => Equiv.Perm.mem_support.2 ha)] at hsumlt
+  rw [Equiv.Perm.sum_comp σ D t (fun a ha => Equiv.Perm.mem_supportFinset_iff.2 ha)] at hsumlt
   exact lt_irrefl _ hsumlt
 
 omit [DecidableEq V] in
@@ -178,12 +178,12 @@ theorem closedWalk_four (hinj : Function.Injective (walk 0))
   · exact Or.inl hne
   have hlt := card_support_lt_of_closedWalk hinj hw hσ hne
   have h0 : σ.support.card ≠ 0 := by
-    rw [Ne, card_eq_zero, Equiv.Perm.support_eq_empty_iff]
+    rw [Ne, card_eq_zero, Equiv.Perm.supportFinset_eq_empty_iff]
     exact hne
   have h1 := σ.card_support_ne_one
   rcases (by omega : σ.support.card = 2 ∨ σ.support.card = 3) with hc | hc
-  · exact Or.inr (Or.inl (Equiv.Perm.card_support_eq_two.1 hc))
-  · exact Or.inr (Or.inr (card_support_eq_three_iff.1 hc))
+  · exact Or.inr (Or.inl (Equiv.Perm.card_supportFinset_eq_two.1 hc))
+  · exact Or.inr (Or.inr (card_supportFinset_eq_three_iff.1 hc))
 
 /-! ### Both nontrivial cases occur on the square lattice -/
 
@@ -243,7 +243,7 @@ theorem exists_closedWalk_threeCycle {L : ℕ} (hL : 3 ≤ L) :
     | 3 => ![(0, 1), (0, 0), (1, 0)]
     | _ => ![(1, 1), (0, 0), (1, 0)]
   let σ : Equiv.Perm (Fin 3) := ⟨![2, 0, 1], ![1, 2, 0], by decide, by decide⟩
-  refine ⟨walk, σ, ?_, ?_, ?_, card_support_eq_three_iff.1 (by decide)⟩
+  refine ⟨walk, σ, ?_, ?_, ?_, card_supportFinset_eq_three_iff.1 (by decide)⟩
   · intro p q hpq
     fin_cases p <;> fin_cases q <;> first | rfl | simp [walk] at hpq
   · intro i hi

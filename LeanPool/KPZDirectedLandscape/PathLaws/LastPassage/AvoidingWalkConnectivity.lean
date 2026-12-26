@@ -139,7 +139,7 @@ theorem finite_admissible {n m : ℕ} (S : Set (Fin (m + 2)))
   let f : {x : Heights n m // Admissible S b l r p x} →
       (∀ i : Fin n, ∀ t : Fin (m + 2),
         {z : ℤ // z ∈ Set.Icc (l i - (t.val : ℤ)) (l i + (t.val : ℤ))}) :=
-    fun x i t => ⟨x.1 i t, admissible_height_bounds x.2 i t⟩
+    fun x i t => ⟨x.val i t, admissible_height_bounds x.property i t⟩
   apply Finite.of_injective f
   intro x y h
   apply Subtype.ext

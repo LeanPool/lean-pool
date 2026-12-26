@@ -35,18 +35,18 @@ namespace Moise
 /-- Fold the open unit disk onto the open half-disk. -/
 def foldDiskToHalfDisk :
     ChartKind.disk.modelRegion → ChartKind.halfDisk.modelRegion :=
-  fun p => ⟨(foldPlaneToHalfSpace p).1, by
+  fun p => ⟨(foldPlaneToHalfSpace p).val, by
     constructor
     · have hp : (p : Plane) ∈ Metric.ball 0 1 := by
-        exact p.2
+        exact p.property
       simpa only [Metric.mem_ball, dist_zero_right, norm_foldPlaneToHalfSpace] using hp
-    · exact (foldPlaneToHalfSpace p).2⟩
+    · exact (foldPlaneToHalfSpace p).property⟩
 
 /-- Folding the disk onto the half-disk is continuous. -/
 theorem continuous_foldDiskToHalfDisk : Continuous foldDiskToHalfDisk := by
   apply Continuous.subtype_mk
-  exact continuous_subtype_val.comp
-    (continuous_foldPlaneToHalfSpace.comp continuous_subtype_val)
+  exact continuous_subtypeVal.comp
+    (continuous_foldPlaneToHalfSpace.comp continuous_subtypeVal)
 
 /-- The inverse image of a finite set under the disk fold is finite.  Each fiber is contained in
 the two-point set consisting of a point and its reflection across the boundary line. -/
@@ -55,7 +55,7 @@ theorem finite_preimage_foldDiskToHalfDisk
     (foldDiskToHalfDisk ⁻¹' s).Finite := by
   apply hs.preimage'
   intro q hq
-  let candidates : Set Plane := {q.1, reflectAcrossHalfPlaneBoundary q.1}
+  let candidates : Set Plane := {q.val, reflectAcrossHalfPlaneBoundary q.val}
   have hcandidates : candidates.Finite := by
     exact (Set.finite_singleton _).insert _
   have hpreCandidates :
@@ -64,13 +64,13 @@ theorem finite_preimage_foldDiskToHalfDisk
   apply hpreCandidates.subset
   intro p hp
   change foldDiskToHalfDisk p = q at hp
-  have hval : (foldPlaneToHalfSpace (p : Plane)).1 = (q : Plane) :=
+  have hval : (foldPlaneToHalfSpace (p : Plane)).val = (q : Plane) :=
     congrArg Subtype.val hp
   have h0 : |(p : Plane) 0| = (q : Plane) 0 := by
     simpa [foldPlaneToHalfSpace] using congrArg (fun z : Plane => z 0) hval
   have h1 : (p : Plane) 1 = (q : Plane) 1 := by
     simpa [foldPlaneToHalfSpace] using congrArg (fun z : Plane => z 1) hval
-  have hq0 : 0 ≤ (q : Plane) 0 := q.2.2
+  have hq0 : 0 ≤ (q : Plane) 0 := q.property.2
   rcases (abs_eq hq0).mp h0 with hpos | hneg
   · change (p : Plane) ∈ candidates
     exact Set.mem_insert_iff.mpr (Or.inl (plane_ext hpos h1))
@@ -86,13 +86,13 @@ theorem finite_preimage_foldDiskToHalfDisk
 theorem surjective_foldDiskToHalfDisk :
     Function.Surjective foldDiskToHalfDisk := by
   intro q
-  let p : ChartKind.disk.modelRegion := ⟨q.1, by
+  let p : ChartKind.disk.modelRegion := ⟨q.val, by
     simpa only [ChartKind.modelRegion, Fin.isValue, mem_ofPred_eq, Metric.mem_ball,
-      dist_zero_right] using q.2.1⟩
+      dist_zero_right] using q.property.1⟩
   refine ⟨p, Subtype.ext ?_⟩
   apply plane_ext
   · simp only [Fin.isValue, foldDiskToHalfDisk, foldPlaneToHalfSpace, ↓reduceIte,
-    abs_of_nonneg q.2.2, p]
+    abs_of_nonneg q.property.2, p]
   · simp only [Fin.isValue, foldDiskToHalfDisk, foldPlaneToHalfSpace, one_ne_zero, ↓reduceIte, p]
 
 /-- An open disk with finitely many points deleted is path-connected. -/
@@ -140,7 +140,7 @@ theorem ChartKind.isPathConnected_modelRegion_diff_finite
     Set.Finite.preimage Subtype.val_injective.injOn hs
   have hpath : IsPathConnected tᶜ :=
     k.isPathConnected_compl_finite t ht
-  have himage := hpath.image continuous_subtype_val
+  have himage := hpath.image continuous_subtypeVal
   convert himage using 1
   ext x
   simp [t]
@@ -177,7 +177,7 @@ theorem isPathConnected_domain_diff_finite
     Set.Finite.preimage Subtype.val_injective.injOn hs
   have hpath : IsPathConnected tᶜ :=
     c.isPathConnected_compl_finite_subtype t ht
-  have himage := hpath.image continuous_subtype_val
+  have himage := hpath.image continuous_subtypeVal
   convert himage using 1
   ext x
   simp [t]
@@ -201,7 +201,7 @@ theorem isConnected_compl_finite_of_locally_pathConnected
   · simpa [hFempty] using
       (isConnected_univ : IsConnected (Set.univ : Set S))
   have hcomplNonempty : Fᶜ.Nonempty := by
-    obtain ⟨p, hpF⟩ := Set.nonempty_iff_ne_empty.mpr hFempty
+    obtain ⟨p, hpF⟩ := Set.ne_empty_iff_nonempty.mpr hFempty
     obtain ⟨U, _hUopen, _hpU, hpath⟩ := hlocal p hpF
     obtain ⟨x, _hxU, hxF⟩ := hpath.nonempty
     exact ⟨x, hxF⟩
@@ -222,7 +222,7 @@ theorem isConnected_compl_finite_of_locally_pathConnected
     intro x hxA hxB
     exact hinter ⟨x, hxA.1, hxA.2, hxB.2⟩
   choose U hUopen hpU hUpath using
-    fun p : F ↦ hlocal p.1 p.2
+    fun p : F ↦ hlocal p.val p.property
   have hside (p : F) :
       U p \ F ⊆ A ∨ U p \ F ⊆ B := by
     obtain ⟨x, hx⟩ := (hUpath p).nonempty
@@ -239,21 +239,21 @@ theorem isConnected_compl_finite_of_locally_pathConnected
   have hright (p : F) (hp : ¬Left p) :
       U p \ F ⊆ B :=
     (hside p).resolve_left hp
-  let W (p : F) : Set S := U p \ (F \ {p.1})
+  let W (p : F) : Set S := U p \ (F \ {p.val})
   have hWopen (p : F) : IsOpen (W p) := by
     exact (hUopen p).inter (hF.sdiff |>.isClosed.isOpen_compl)
-  have hpW (p : F) : p.1 ∈ W p := by
+  have hpW (p : F) : p.val ∈ W p := by
     refine ⟨hpU p, ?_⟩
     rintro ⟨_, hpne⟩
     exact hpne rfl
   have eq_center_of_mem_W_of_mem_F (p : F) {x : S}
       (hxW : x ∈ W p) (hxF : x ∈ F) :
-      x = p.1 := by
+      x = p.val := by
     by_contra hxp
     apply hxW.2
     exact ⟨hxF, by simpa using hxp⟩
-  let L : Set S := {x | ∃ p : F, Left p ∧ x = p.1}
-  let R : Set S := {x | ∃ p : F, ¬Left p ∧ x = p.1}
+  let L : Set S := {x | ∃ p : F, Left p ∧ x = p.val}
+  let R : Set S := {x | ∃ p : F, ¬Left p ∧ x = p.val}
   let A' : Set S := A ∪ L
   let B' : Set S := B ∪ R
   have hA'open : IsOpen A' := by
@@ -286,9 +286,9 @@ theorem isConnected_compl_finite_of_locally_pathConnected
     rcases hxA' with hxA | ⟨p, hpLeft, hp⟩
     · rcases hxB' with hxB | ⟨q, _hqLeft, hq⟩
       · exact Set.disjoint_left.mp hABdisjoint hxA hxB
-      · exact hxA.1 (hq ▸ q.2)
+      · exact hxA.1 (hq ▸ q.property)
     · rcases hxB' with hxB | ⟨q, hqLeft, hq⟩
-      · exact hxB.1 (hp ▸ p.2)
+      · exact hxB.1 (hp ▸ p.property)
       · apply hqLeft
         have hpq : p = q := by
           apply Subtype.ext

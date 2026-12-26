@@ -38,7 +38,7 @@ quadratic modulation parameter. -/
 def paperLowBadAtomMaximal (B : ℕ) (f : ℝ → ℂ) (z R x : ℝ) : ℝ≥0∞ :=
   ⨆ lam : {lam : ℝ // lam ≠ 0},
     ENNReal.ofReal ‖∫ y in centeredInterval z R,
-      paperLowCZKernel lam.1 lam.2 B x y * f y‖
+      paperLowCZKernel lam.val lam.property B x y * f y‖
 
 /-- The sharp bad-atom majorant controls the genuine supremum over all
 nonzero real modulations pointwise off the triple interval. -/
@@ -49,7 +49,7 @@ theorem paperLowBadAtomMaximal_le_lowDecayMajorant
     (hf : IntegrableOn f (centeredInterval z R))
     (hKf : ∀ lam : {lam : ℝ // lam ≠ 0},
       IntegrableOn
-        (fun y ↦ paperLowCZKernel lam.1 lam.2 B x y * f y)
+        (fun y ↦ paperLowCZKernel lam.val lam.property B x y * f y)
         (centeredInterval z R))
     (hmean : ∫ y in centeredInterval z R, f y = 0) :
     paperLowBadAtomMaximal B f z R x ≤
@@ -61,7 +61,7 @@ theorem paperLowBadAtomMaximal_le_lowDecayMajorant
   intro lam
   exact ENNReal.ofReal_le_ofReal
     (norm_setIntegral_paperLowCZKernel_le_lowDecayMajorant
-      lam.2 B f hR hx hf (hKf lam) hmean)
+      lam.property B f hR hx hf (hKf lam) hmean)
 
 /-- Integrated `O(B + 1)` bound for the genuine real-modulation supremum of
 one cancellative bad atom. No measurability assumption on the supremum is
@@ -75,7 +75,7 @@ theorem lintegral_paperLowBadAtomMaximal_le_sharp
     (hKf : ∀ (lam : {lam : ℝ // lam ≠ 0})
         (x : ℝ), x ∉ tripleCenteredInterval z R →
       IntegrableOn
-        (fun y ↦ paperLowCZKernel lam.1 lam.2 B x y * f y)
+        (fun y ↦ paperLowCZKernel lam.val lam.property B x y * f y)
         (centeredInterval z R)) :
     (∫⁻ x in (tripleCenteredInterval z R)ᶜ,
         paperLowBadAtomMaximal B f z R x) ≤
@@ -167,7 +167,7 @@ theorem lintegral_paperLowBadAtomMaximal_levelAtom_le
     (LowKernelLevelSummation.setIntegral_levelAtom_eq_zero k z R)
     (fun lam x hx ↦
       LowKernelLevelSummation.integrableOn_paperLowCZKernel_mul_levelAtom
-        lam.2 B hf hAk hR hx)
+        lam.property B hf hAk hR hx)
   rw [LowKernelLevelSummation.setIntegral_norm_levelAtom_eq_integral k z R] at hmain
   calc
     (∫⁻ x in (tripleCenteredInterval z R)ᶜ,

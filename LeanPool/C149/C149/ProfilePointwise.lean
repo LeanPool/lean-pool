@@ -34,7 +34,7 @@ theorem threshold_exp_energy (L : ℝ) (hL : 0 < L) :
     _ = Real.exp (-L) * Real.exp (3 * Real.log L) := Real.exp_add _ _
     _ = Real.exp (-L) * L^3 := by
       rw [show (3 : ℝ) * Real.log L = (3 : ℕ) * Real.log L by norm_num,
-        Real.exp_nat_mul, Real.exp_log hL]
+        Real.exp_natCast_mul, Real.exp_log hL]
 
 /-- Equation (4.3) with both sides expressed as the actual output and
 input matrix spectral profiles at the source's moving thresholds. -/

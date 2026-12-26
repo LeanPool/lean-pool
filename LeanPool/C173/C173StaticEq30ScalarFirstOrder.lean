@@ -159,7 +159,10 @@ theorem normalized_scalar_quotient_first_order (G : PairGraph) {α κ T : ℝ}
         congr 1
         unfold C
         ring
-  exact ⟨memLp_iff.2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
+  have hErr : MemLp (fun y ↦ U y / D - 1) p O := by
+    rw [memLp_iff_eLpNorm_of_ne_zero hp₀]
+    exact hbound.trans_lt ENNReal.ofReal_lt_top
+  exact ⟨hErr, hbound⟩
 
 /-- A finite linear upper bound on a positive right chart forces the
 extended-real error itself to tend to zero along the right limit. -/

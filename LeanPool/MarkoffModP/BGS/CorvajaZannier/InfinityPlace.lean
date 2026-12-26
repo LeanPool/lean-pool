@@ -280,7 +280,7 @@ theorem count_spanSingleton_norm_at_infinity_eq_sum
           (Algebra.norm (FractionRing (RatFuncInfinityIntegers K)) x)) =
       ∑ P : (ratFuncInfinityPlace K).asIdeal.primesOver
           (RatFuncInfinityIntegralClosure K L),
-        (P.1.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
+        (P.val.inertiaDeg (RatFuncInfinityIntegers K) : ℤ) *
           FractionalIdeal.count
             (FractionRing (RatFuncInfinityIntegralClosure K L))
             (primeOverHeightOne (ratFuncInfinityPlace K) P)

@@ -256,7 +256,7 @@ attribute [local instance] rankFlagTopology
 theorem weightedChernComponent_rankFlag_pullback (series : PowerSeries ℚ)
     (hseries : series.constantCoeff = 1) (r k : ℕ) :
     singularCohomologyPullback ℚ
-        ((⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum V r, X)).comp
+        ((⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum V r, X)).comp
           (rankFlagProjection V hV r)) (2 * k)
         (singularCohomologyWeightedPolynomial X (fun i : Fin k ↦ i.val + 1)
           (fun i ↦ singularCohomologyRationalization X (2 * (i.val + 1))
@@ -270,7 +270,7 @@ theorem weightedChernComponent_rankFlag_pullback (series : PowerSeries ℚ)
         k := by
   classical
   let Q := RankFlagBundle V hV r
-  let ι : C(rankStratum V r, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let ι : C(rankStratum V r, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let p : C(Q, rankStratum V r) := rankFlagProjection V hV r
   let roots : Fin r → singularCohomology ℚ Q 2 := fun i ↦
     singularCohomologyRationalization Q 2 (rankFlagChernRoot V hV r i)
@@ -339,7 +339,7 @@ theorem weightedChernComponent_rankFlag_pullback (series : PowerSeries ℚ)
 /-- On each original rank flag, the Todd class is the product of the actual Todd root series. -/
 theorem toddClassComponent_rankFlag_pullback (r k : ℕ) :
     singularCohomologyPullback ℚ
-        ((⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum V r, X)).comp
+        ((⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum V r, X)).comp
           (rankFlagProjection V hV r)) (2 * k) (toddClassComponent V hV k) =
       singularCohomologyWeightedPolynomial (RankFlagBundle V hV r)
         (fun _ : Fin r ↦ 1)

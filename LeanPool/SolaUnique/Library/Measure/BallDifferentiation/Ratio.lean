@@ -64,7 +64,7 @@ theorem L3_measurableEmbedding {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → 
     MeasurableEmbedding
       (fun y : Q => (WithLp.toLp 2 (y : Fin n → ℝ) : EuclideanSpace ℝ (Fin n))) :=
   (MeasurableEquiv.toLp 2 (Fin n → ℝ)).measurableEmbedding.comp
-    (MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet)
+    (MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet)
 
 /-- The relative `len`-ball in `↥Q` is the preimage of the metric closed ball of Euclidean
 space. -/
@@ -182,7 +182,7 @@ theorem exists_density_ratio_of_le {n : ℕ} (Q : TopologicalSpace.Opens (Fin n 
     intro s hs
     have h := Measure.le_iff'.1 hle s
     rw [smul_apply, hs, smul_zero] at h
-    exact le_zero_iff.1 h
+    exact nonpos_iff_eq_zero.1 h
   have hbd : ∀ᵐ x ∂m, ν.rnDeriv m x ≤ (C : ENNReal) := by
     refine ae_le_of_forall_setLIntegral_le_of_sigmaFinite (g := fun _ => (C : ENNReal))
       (Measure.measurable_rnDeriv ν m) fun s _ _ => ?_

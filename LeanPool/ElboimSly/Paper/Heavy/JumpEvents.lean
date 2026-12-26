@@ -98,7 +98,7 @@ theorem jGE_of_le (hw : IsCyclicPath w) : ∀ (k : ℕ) (a b : ℝ), 0 ≤ a →
     have hfin : S.Finite := (hw.fin b).subset fun x hx => ⟨hx.1, hx.2.2⟩
     have hcard : k + 1 ≤ S.ncard := hk
     have hne : S.Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [Set.ne_empty_iff_nonempty]
       rintro h; rw [h] at hcard; simp at hcard
     obtain ⟨r1, hr1S, hr1min⟩ := Set.exists_min_image S id hfin hne
     have hr1min' : ∀ x ∈ S, r1 ≤ x := fun x hx => hr1min x hx

@@ -23,12 +23,12 @@ open scoped Classical in
 /-- Films matching the reference film on the interval after an order-preserving time change
 everywhere smaller than the tolerance. -/
 def windowMatch (f : Film) (a b ε : ℝ) : Set Film :=
-  {g | ∃ c : Icc a b ≃o Icc a b,∀ s : Icc a b, |(c s:ℝ)-(s:ℝ)|<ε ∧ g.1 (c s)=f.1 s}
+  {g | ∃ c : Icc a b ≃o Icc a b,∀ s : Icc a b, |(c s:ℝ)-(s:ℝ)|<ε ∧ g.val (c s)=f.val s}
 
 open scoped Classical in
 theorem clock_small_on_window {f : Film} {A B η : ℝ} (AB : A ≤ B) (ηp : 0 < η) :
     ∃ δ>0,∀ g c,clockSize f g c<δ→
-      ∀ t∈Icc A B, |c t-t|<η ∧ g.1 (c t)=f.1 t := by
+      ∀ t∈Icc A B, |c t-t|<η ∧ g.val (c t)=f.val t := by
   let F (x : ℝ) := min (weight x/2) (min (χ (x+η)-χ x) (χ x-χ (x-η)))
   have Fc : Continuous F := by
     unfold F weight
@@ -54,8 +54,8 @@ open scoped Classical in
 theorem endpoint_collars (f : Film) {a b ε : ℝ} (ab : a < b) (ep : 0 < ε)
     (ha : f ∉ breakAt a) (hb : f ∉ breakAt b) :
     ∃ η>0, 2*η<ε ∧ 2*η<b-a ∧
-      (∀ x∈Icc (a-η) (a+η),f.1 x=f.1 a) ∧
-      (∀ x∈Icc (b-η) (b+η),f.1 x=f.1 b) := by
+      (∀ x∈Icc (a-η) (a+η),f.val x=f.val a) ∧
+      (∀ x∈Icc (b-η) (b+η),f.val x=f.val b) := by
   obtain ⟨l,u,⟨la,au⟩,fa⟩:=const_at_without_break f a ha
   obtain ⟨v,w,⟨vb,bw⟩,fb⟩:=const_at_without_break f b hb
   let o := min (min (a-l) (u-a)) (min (b-v) (w-b))
@@ -109,7 +109,7 @@ theorem metric_to_window {f : Film} {a b ε : ℝ} (ab : a < b) (ep : 0 < ε)
   have Lp : 0<L := div_pos (sub_pos.mpr au') (sub_pos.mpr au)
   have Rp : 0<R := div_pos (sub_pos.mpr vb') (sub_pos.mpr vb)
   have qm : StrictMono q := splice_strict uv.le (fun _ _ h=>c.strictMono h) Lp Rp
-  have qC : Continuous q := splice_continuous uv.le (c.continuous.comp continuous_subtype_val) L R
+  have qC : Continuous q := splice_continuous uv.le (c.continuous.comp continuous_subtypeVal) L R
   have qa : q a=a := by
     rw [show q a=c u+L*(a-u) from splice_left uv.le F L R au.le]
     dsimp [L]
@@ -126,7 +126,7 @@ theorem metric_to_window {f : Film} {a b ε : ℝ} (ab : a < b) (ep : 0 < ε)
   refine ⟨d,fun s=>?_⟩
   rw [hd s]
   by_cases su : (s:ℝ)≤u
-  · have l : a≤q s := qa.ge.trans (qm.monotone s.2.1)
+  · have l : a≤q s := qa.ge.trans (qm.monotone s.property.1)
     have w : q s≤c u := (qm.monotone su).trans qu.le
     have act : c.symm (q s)∈Icc (a-η) (a+η) :=
       ⟨(c.le_symm_apply).mpr (ca.le.trans l),(c.symm_apply_le).mpr w⟩
@@ -134,30 +134,30 @@ theorem metric_to_window {f : Film} {a b ε : ℝ} (ab : a < b) (ep : 0 < ε)
     have hx := (Hc (c.symm (q s)) act').2
     rw [c.apply_symm_apply] at hx
     refine ⟨abs_lt.mpr ⟨?_,?_⟩,
-      (hx.trans (fa _ act)).trans (fa s ⟨by linarith [s.2.1],su⟩).symm⟩
+      (hx.trans (fa _ act)).trans (fa s ⟨by linarith [s.property.1],su⟩).symm⟩
     · dsimp [u] at su
       linarith
     · have Hcu := (abs_lt.mp (Hc u ⟨by dsimp [u];linarith,by dsimp [u];linarith⟩).1).2
       dsimp [u] at Hcu
-      linarith [s.2.1]
+      linarith [s.property.1]
   · by_cases vs : v≤(s:ℝ)
     · have w : c v≤q s := qv.ge.trans (qm.monotone vs)
-      have l : q s≤b := (qm.monotone s.2.2).trans qb.le
+      have l : q s≤b := (qm.monotone s.property.2).trans qb.le
       have act : c.symm (q s)∈Icc (b-η) (b+η) :=
         ⟨(c.le_symm_apply).mpr w,(c.symm_apply_le).mpr (l.trans cb.le)⟩
       have act' : c.symm (q s)∈Icc (a-η) (b+η) := ⟨(by linarith : a-η≤b-η).trans act.1,act.2⟩
       have hx := (Hc (c.symm (q s)) act').2
       rw [c.apply_symm_apply] at hx
       refine ⟨abs_lt.mpr ⟨?_,?_⟩,
-        (hx.trans (fb _ act)).trans (fb s ⟨vs,by linarith [s.2.2]⟩).symm⟩
+        (hx.trans (fb _ act)).trans (fb s ⟨vs,by linarith [s.property.2]⟩).symm⟩
       · have Hcv := (abs_lt.mp (Hc v ⟨by dsimp [v];linarith,by dsimp [v];linarith⟩).1).1
         dsimp [v] at Hcv
-        linarith [s.2.2]
+        linarith [s.property.2]
       · dsimp [v] at vs
         linarith
     · have M : (s:ℝ)∈Icc u v := ⟨le_of_not_ge su,le_of_not_ge vs⟩
       rw [show q s=c s from splice_inside uv.le F L R M]
-      obtain ⟨d,A⟩:=Hc s ⟨by linarith [s.2.1],by linarith [s.2.2]⟩
+      obtain ⟨d,A⟩:=Hc s ⟨by linarith [s.property.1],by linarith [s.property.2]⟩
       exact ⟨d.trans (by linarith),A⟩
 
 end

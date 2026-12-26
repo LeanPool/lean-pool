@@ -650,20 +650,7 @@ lemma addInU_selected_cs_chain_step2_abs_le_sqrt_two_delta
       leftTensor (ι₂ := ι)
           ((strategy.pointMeasurement uv.2).toSubMeas.outcome a) *
         opTensor ((M uv.1).outcome ah.1) (T.outcome ah.2)
-    have hfilter :
-        (∑ ah : Outcome × Polynomial params, if ah ∈ s then f ah else 0) =
-          ∑ ah ∈ s, f ah := by
-      calc
-        (∑ ah : Outcome × Polynomial params, if ah ∈ s then f ah else 0)
-            = ∑ ah ∈ s, if ah ∈ s then f ah else 0 := by
-                exact
-                  (Finset.sum_subset (Finset.subset_univ s)
-                    (fun ah _ hnot => by simp [hnot])).symm
-        _ = ∑ ah ∈ s, f ah := by
-              refine Finset.sum_congr rfl ?_
-              intro ah hah
-              simp [hah]
-    simpa [Cop, s, f] using hfilter
+    simpa [Cop, s, f] using Finset.sum_ite_mem_eq s f
   have hC : ∀ uv : Point params × Point params,
       (∑ a : Fq params,
           (∑ ah : Outcome × Polynomial params, Cop uv a ah) *
@@ -739,21 +726,7 @@ lemma addInU_selected_cs_chain_step2_abs_le_sqrt_two_delta
               refine Finset.sum_congr rfl ?_
               intro ah _
               exact hinner ah
-      _ = ∑ ah ∈ s, f ah := by
-            have hfilter :
-                (∑ ah : Outcome × Polynomial params, if ah ∈ s then f ah else 0) =
-                  ∑ ah ∈ s, f ah := by
-              calc
-                (∑ ah : Outcome × Polynomial params, if ah ∈ s then f ah else 0)
-                    = ∑ ah ∈ s, if ah ∈ s then f ah else 0 := by
-                        exact
-                          (Finset.sum_subset (Finset.subset_univ s)
-                            (fun ah _ hnot => by simp [hnot])).symm
-                _ = ∑ ah ∈ s, f ah := by
-                      refine Finset.sum_congr rfl ?_
-                      intro ah hah
-                      simp [hah]
-            exact hfilter
+      _ = ∑ ah ∈ s, f ah := Finset.sum_ite_mem_eq s f
   have hmatch_pointwise : ∀ uv : Point params × Point params,
       (∑ a : Fq params, ∑ ah : Outcome × Polynomial params,
           ev strategy.state (Cop uv a ah * Aop uv a)) -

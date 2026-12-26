@@ -231,7 +231,7 @@ theorem annularPeriodicCrossings
       ⟨Set.mem_univ _, (c t).2.property⟩
     have hg := HasFDerivAt.of_comp_of_leftInverse
       (f'symm := (A.symm : Hilbert16Target.Plane →L[ℝ] (ℝ × ℝ)))
-      (θ.continuous.prodMk (continuous_subtype_val.comp hc.snd)).continuousAt
+      (θ.continuous.prodMk (continuous_subtypeVal.comp hc.snd)).continuousAt
       hA (hβ_ode t).hasFDerivAt (Filter.Eventually.of_forall hθH)
       A.symm_apply_apply
     have hd := (ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt t hg.hasDerivAt

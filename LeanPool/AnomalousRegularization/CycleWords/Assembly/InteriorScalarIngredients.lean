@@ -202,7 +202,7 @@ variable {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGro
 def b1wVec (i : B1WIndex ι h Nw m Ks) : h i.2.1 := stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2
 
 /-- The moment of a stage. -/
-def b1wMom (i : B1WIndex ι h Nw m Ks) : ℕ × ℕ := i.2.2.1.1
+def b1wMom (i : B1WIndex ι h Nw m Ks) : ℕ × ℕ := i.2.2.1.val
 
 open Classical in
 /-- The vector of `i` seen in the component of `i'` (zero for another component). -/
@@ -371,7 +371,7 @@ def TerminalOutputStatement : Prop :=
     (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (Nw := Nw) K g₁) (m : ℕ)
     (Ks : Fin Nw → ℕ) (θ : Vec 2) (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ),
     (∀ i, cellValue (Dθ i) F.b =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 F.b) y))) →
     (∀ i, MemLp (cellValue (Dθ i) F.b) 2 (volume.restrict AVenhance.unitCube)) →
     AmplitudeIdMoments F →

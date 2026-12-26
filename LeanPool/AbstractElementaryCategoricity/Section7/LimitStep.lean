@@ -245,7 +245,7 @@ noncomputable def infra78PartialChain {δ : (Order.succ ρ).ord.ToType}
     (hl : ∀ {a b : Set.Iio δ} (h : a ≤ b), SystemArrow.comp (sX h) (l b) = l a)
     (hcov : ∀ x : U.model.carrier, ∃ j y, (l j).onVertex PUnit.unit y = x) :
     SameLevelChain P hκ where
-  δ := (Ordinal.ToType.toOrd δ).1
+  δ := (Ordinal.ToType.toOrd δ).val
   hlim := infra_78_stg_ord_limit δ hδ
   obj α hα := X ⟨infra78Stg δ α hα, infra_78_stg_lt δ α hα⟩
   le hα hβ h := sX (show (⟨_, infra_78_stg_lt δ _ hα⟩ : Set.Iio δ) ≤ ⟨_, infra_78_stg_lt δ _ hβ⟩

@@ -64,7 +64,7 @@ theorem infra_78s_sc_dich (W : WorkingScheme K S) (hW : IsWorkingPackage W) [Cat
   have hκ0 := W.eligible_infinite κ hκ
   have hpμ : #p.idx < μ := by
     rcases hp with hfin | ⟨hle, -⟩
-    · exact (Cardinal.lt_aleph0_of_finite p.idx).trans_le (hθ.trans hθμ.le)
+    · exact (Cardinal.mk_lt_aleph0 p.idx).trans_le (hθ.trans hθμ.le)
     · exact hle.trans_lt hθμ
   -- "At other stages use compatible extensions": no failing list, keep the stage
   by_cases hfail : ∃ (J : Type u) (d : J → Occurrence K S (W.asSystem hκ s.Yo)), #J ≤ μ ∧

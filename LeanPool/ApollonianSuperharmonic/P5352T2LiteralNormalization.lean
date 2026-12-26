@@ -25,7 +25,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
-theorem P5352T2LiteralNormalization (K : DiamondParameter) (hk : 1 < K.1)
+theorem P5352T2LiteralNormalization (K : DiamondParameter) (hk : 1 < K.val)
     (j : Fin 4) (T U : ProtoTile) (h l : PartialOdometer)
     (p r : ℝ × ℝ) (g : IntegerLatticeFunction)
     (hT : TileOdometer ((DiamondRecursiveQuadruple K) 0) T h)

@@ -419,7 +419,7 @@ theorem loom_val (hb : B.Bounded) (h : B.Correct) (x : s.Input) :
     B.loom.val x = ∑ c : s.Call,
       bundleValue (fun _ => B.kit) B.gate (s.query x c) (s.shift c.1) := by
   let g (t : {t : B.Deal x // B.Accepted t}) : B.loom.Config x :=
-    ⟨B.records t.1, (B.valid_iff hb h _).mpr t.2⟩
+    ⟨B.records t.val, (B.valid_iff hb h _).mpr t.property⟩
   have hg : Function.Bijective g := by
     constructor
     · exact fun _ _ e => Subtype.ext (B.records_inj x (congrArg Subtype.val e))

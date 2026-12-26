@@ -188,13 +188,14 @@ theorem claim_limit [WellFoundedLT L.δ] (hrec : μ ∈ recursionClosedLevels P 
   let D := infra711BelowChain C j hnc hex
   have hcard : #p.idx ≤ ℵ₀ := Cardinal.mk_le_aleph0
   have hcof : #p.idx < D.δ.cof :=
-    lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) D.cof_aleph0
+    lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) D.cof_aleph0
   have h0 := D.hlim.1
   let e0 := Ordinal.enum (α := {i : WithTop L.δ // i < j}) (· < ·) ⟨0, h0⟩
   have hres := infra_78_tied_continuity P ℵ₀ le_rfl hμ hrec hσμ D p hxν hcard hcof A
-    (C.into e0.1) (C.into_arrow _) (fun k hk => by
+    (C.into e0.val) (C.into_arrow _) (fun k hk => by
       let ek := Ordinal.enum (α := {i : WithTop L.δ // i < j}) (· < ·) ⟨k, hk⟩
-      have hc : C.freeAt x ek.1 := IH ek.1 ek.2 x hfin hxν (C.prodBelow_mono ek.2.le hprod)
+      have hc : C.freeAt x ek.val := IH ek.val ek.property x hfin hxν
+        (C.prodBelow_mono ek.property.le hprod)
       refine infra_711_tiedFree_transport ?_ ?_ (C.into_arrow _) _ hc
       · refine (infra_711_restrict_restrict x _ _ _ _ _ _ ?_).symm
         apply SystemArrow.ext; intro v; exact C.step_comp _ _ v

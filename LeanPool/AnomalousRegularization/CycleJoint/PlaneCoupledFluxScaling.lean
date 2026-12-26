@@ -191,8 +191,8 @@ theorem windowedPhysicalCoefficient_joint_measurable_of_restricted (S : Set X)
   · have hm : Measurable (fun z : B =>
         ((⟨z.val.1, z.property⟩ : S), z.val.2)) := by
       have hfst : Measurable (fun z : B => (⟨z.val.1, z.property⟩ : S)) :=
-        (measurable_fst.comp measurable_subtype_coe).subtype_mk
-      exact hfst.prodMk (measurable_snd.comp measurable_subtype_coe)
+        (measurable_fst.comp measurable_subtypeVal).subtype_mk
+      exact hfst.prodMk (measurable_snd.comp measurable_subtypeVal)
     have he : B.domRestrict (Function.uncurry (windowedPhysicalCoefficient S C)) =
         fun z : B => C z.val.1 z.val.2 := by
       funext z
@@ -464,7 +464,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable (K : ι → ℕ) (D : ℕ)
     (A B : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (t : ℝ) (w : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) (x : Vec 2)
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
@@ -540,7 +540,7 @@ theorem planeDiagonalGradientCoefficient_of_component_ne (K : ι → ℕ) (D : �
   apply PiLp.ext
   intro k
   change planeDiagonalGradientCoefficient K D G v u d t x (WithLp.toLp 2 q.ofLp) k = 0
-  by_cases hd : d.1 = 2
+  by_cases hd : d.val = 2
   · rw [planeDiagonalGradientCoefficient_apply_of_two K D G v u d t x hd q.ofLp k,
       familyDiagonalIdentity_of_ne v u huv]
     simp only [zero_apply, smul_zero, Finset.sum_const_zero]
@@ -566,7 +566,7 @@ theorem planeRawCouplingFlux_diagonal_gradient (K : ι → ℕ) (D : ℕ) (hD : 
       simp only [ContinuousLinearMap.id_apply]
       rfl
     · intro d hd hne
-      have horder : d.1 ≠ 2 := by
+      have horder : d.val ≠ 2 := by
         intro he
         exact hne (Subtype.ext he)
       rw [planeDiagonalGradientCoefficient_of_order_ne K D G i i d t x horder]
@@ -638,18 +638,18 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 coupling. -/
 def planeOneLevelCoefficient (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (p p' : Fin 1 × ι) (d : admissibleOrders (fun q : Fin 1 × ι => K q.2) D p p')
     (t : ℝ) (z : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h p'.2) →L[ℝ]
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h p'.2) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h p.2) := A p.2 p'.2 d t z
 
 omit [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
   (h i)] in
 theorem planeRawCouplingFlux_oneLevel (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (W : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (p : Fin 1 × ι) (t : ℝ) (z : Vec 2) :
     planeRawCouplingFlux (fun q : Fin 1 × ι => K q.2) D t
@@ -665,7 +665,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_oneLevel (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -709,7 +709,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeWeakSolution_of_oneLevel (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -752,7 +752,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeRawCouplingFlux_add_ae (K : ι → ℕ) (D : ℕ) (r : ℝ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (w w' : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) :
     planeRawCouplingFlux K D r A (w + w') i =ᵐ[volume]
       planeRawCouplingFlux K D r A w i + planeRawCouplingFlux K D r A w' i := by
@@ -789,7 +789,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeRawCouplingFlux_translate_ae (K : ι → ℕ) (D : ℕ) (r : ℝ) (z : Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (w : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) :
     planeRawCouplingFlux K D r (fun v u d s x => A v u d s (x + z))
       (fun u => planeCarrierTranslation (K u + 1) z (w u)) i =ᵐ[volume]
@@ -835,7 +835,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem planeHomogeneous_weak_test (K : ι → ℕ) (D : ℕ) (ν a b : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (f : ∀ i, PlaneHk Set.univ (K i) (h i))
     (u : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
@@ -884,7 +884,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeRawCouplingFlux_component_memLp (K : ι → ℕ) (D : ℕ) (s : ℝ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i)) (i : ι)
     (hc : ∀ i' d, Continuous (A i i' d s))
     (M : ∀ i', admissibleOrders K D i i' → ℝ)
@@ -894,8 +894,8 @@ theorem planeRawCouplingFlux_component_memLp (K : ι → ℕ) (D : ℕ) (s : ℝ
       (volume.restrict Set.univ) := by
   have hi (i' : ι) (d : admissibleOrders K D i i') :
       MemLp (fun x => A i i' d s x (WithLp.toLp 2
-        (fun word : DerivativeWord2 (d.1 - 1) => (w i').toFunction.jet
-          ⟨⟨d.1 - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩, word⟩ x)) k)
+        (fun word : DerivativeWord2 (d.val - 1) => (w i').toFunction.jet
+          ⟨⟨d.val - 1, by have hd := admissibleOrders_reserve K D i i' d; omega⟩, word⟩ x)) k)
         2 (volume.restrict Set.univ) := by
     apply couplingFlux_component_memLp i i' Set.univ (A i i' d s)
       (hc i' d) (M i' d) (hM i' d) (hb i' d)
@@ -1019,7 +1019,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeRawCouplingFlux_smul_ae (K : ι → ℕ) (D : ℕ) (c r : ℝ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (w : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) :
     planeRawCouplingFlux K D r A (fun u => c • w u) i =ᵐ[volume]
       fun x => c • planeRawCouplingFlux K D r A w i x := by

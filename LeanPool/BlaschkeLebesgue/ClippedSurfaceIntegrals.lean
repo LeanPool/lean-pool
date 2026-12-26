@@ -93,7 +93,7 @@ theorem integral_support_unitFace (i : Fin 4) :
       ∂sphereMeasure) = sphereMeasure.real (c.unitFaceNormals i) +
         ∫ u in c.unitFaceNormals i, ⟪c.point i, (u : Space)⟫_ℝ ∂sphereMeasure := by
   have hi : Integrable (fun u : UnitSphere ↦ ⟪c.point i, (u : Space)⟫_ℝ) sphereMeasure :=
-    (continuous_const.inner continuous_subtype_val).integrable_of_hasCompactSupport
+    (continuous_const.inner continuous_subtypeVal).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have he : (∫ u in c.unitFaceNormals i,
       support (clippedOuterBody c.radius (range c.point) hne) (u : Space) ∂sphereMeasure) =

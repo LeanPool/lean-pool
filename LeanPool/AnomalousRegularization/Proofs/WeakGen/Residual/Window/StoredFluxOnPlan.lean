@@ -104,7 +104,7 @@ theorem weakTop_coarse (hplan : WeakTopPlanOK plan)
         j)
     (hval : ∀ j, c.M < j → j ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (j - 1)).comps,
       ∀ t ∈ Set.Icc (r.tq j) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.1) (Uhi (j - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.val) (Uhi (j - 1) v t) =
           r.Ur (j - 1) v t)
     (v₀ : CompIn (c.stage i).comps)
     (hk : (weakTopKc A) + 1 + (A.Nw + weakDw A) ≤ R.Kw + (weakEntryMmax R)) (hN₀ : (weakTopKc A +
@@ -112,12 +112,12 @@ theorem weakTop_coarse (hplan : WeakTopPlanOK plan)
     ∃ (aC B₀C lamC : ℝ)
       (Aedge : Matrix (CompIn (c.stage i).comps) (CompIn (c.stage i).comps) ℝ) (Cstar Θc : ℝ)
       (Fc₀ : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk (weakTopKc A) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+        TorusHk (weakTopKc A) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
       IsCoarseSetting (r.tq i) (r.a + A.T₀) (wRhoC c i) (c.D.κ c.M) aC B₀C lamC
         (streamVel (c.D.Φ (i - 1))) (A.Nw + weakDw A) (weakH A) 1 0 (weakTopKc A) ((A.Nw + weakDw
           A) + 8 * 1 + 4) (weakTopKc A + (0 + weakH A + 3) * ((A.Nw + weakDw A) + 8 * 1 + 4)) (wJm
           c) (cdAD c (A.Nw + weakDw A) i v₀) (cdCE c (A.Nw + weakDw A) i hi hit)
-        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) Aedge Cstar Θc ∧
+        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) Aedge Cstar Θc ∧
       IsCoarseDefect (r.tq i) (r.a + A.T₀) (c.D.κ c.M) (streamVel (c.D.Φ (i - 1))) (A.Nw + weakDw A)
         (weakH A) (weakTopKc A) (weakTopKc A + (0 + weakH A + 3) * ((A.Nw + weakDw A) + 8 * 1 + 4))
           (cdAD c (A.Nw + weakDw A) i v₀) (cdCE c (A.Nw + weakDw A) i hi hit) (wJm c) (cdF c r
@@ -125,9 +125,9 @@ theorem weakTop_coarse (hplan : WeakTopPlanOK plan)
           (fun w => hN₀.trans (weakReductionReserve_kw R (weakEntryMmax R) w)) i Uhi) (fun v t =>
           cdW c (weakEntryMmax R) (weakTopKc A + 1 + (A.Nw + weakDw A)) (fun w => hk.trans
           (weakReductionReserve_kw R (weakEntryMmax R) w)) i Uhi v t) Fc₀ ∧
-      FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
+      FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
         (K := fun _ => (weakTopKc A)) (c.D.κ c.M) (ocEpsilon c.D.q c.D.Λ (i - 1))
-        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (Set.Icc (r.tq i) (r.a + A.T₀)) Fc₀
+        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (Set.Icc (r.tq i) (r.a + A.T₀)) Fc₀
         (max 1 (plan.radius R)⁻¹ ^ (weakTopKc A) * (weakFrontierFluxConst (plan.radius R) R *
           (c.D.eps c.M ^ (2 * weakAStar B.α B.q * (A.Rw + 1))) * h.Φ)) ∧
       (∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), ∀ v,
@@ -195,24 +195,25 @@ theorem weakTop_analytic (hplan : WeakTopPlanOK plan) (c : WeakPassageInstance p
         j)
     (hvr : ∀ v : CompIn (c.stage (c.M + A.Jw)).comps,
       ∀ t ∈ Set.Icc (r.tq (c.M + A.Jw + 1)) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.1) (Uhi (c.M + A.Jw) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.val) (Uhi (c.M
+        + A.Jw) v t) =
         r.Ur (c.M + A.Jw) v t)
     (hval : ∀ j, c.M < j → j ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (j - 1)).comps,
       ∀ t ∈ Set.Icc (r.tq j) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.1) (Uhi (j - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R (weakEntryMmax R) v.val) (Uhi (j - 1) v t) =
           r.Ur (j - 1) v t)
     (hk : (weakTopKc A) + 1 + (A.Nw + weakDw A) ≤ R.Kw + (weakEntryMmax R)) :
     0 ≤ h.Φ ∧
     Residual.WeakReconBoundsAt c r i (weakWindowSlots c i (weakTopK₀ A)) (weakReconDriftBound B A.Λ)
       (weakReconEdgeBound c r i) ∧
     strongEnergyUpTo (ocEpsilon c.D.q c.D.Λ (i - 1)) (c.D.κ c.M) (fun v : CompIn (c.stage i).comps
-      => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (r.tq i) (r.a + A.T₀) (weakReconPartitionOrder (weakTopOrders A)) (fun v t => cdW c
         (weakEntryMmax R) (weakTopKc A + 1 + (A.Nw + weakDw A)) (fun w => hk.trans
         (weakReductionReserve_kw R (weakEntryMmax R) w)) i Uhi v t) ≤
         ENNReal.ofReal (weakTopCs (plan.radius R) R * h.Φ) ∧
     strongEnergyUpTo (ocEpsilon c.D.q c.D.Λ (i - 1)) (c.D.κ c.M) (fun v : CompIn (c.stage i).comps
-      => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (r.tq i) (r.a + A.T₀) (weakMprime A (weakTopK₀ A)) (fun v t => cdW c (weakEntryMmax R)
         (weakTopKc A + 1 + (A.Nw + weakDw A)) (fun w => hk.trans (weakReductionReserve_kw R
         (weakEntryMmax R) w)) i Uhi v t) ≤
@@ -301,12 +302,12 @@ theorem weakLifted_top_window (hplan : WeakTopPlanOK plan)
     (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i) (hlt : r.tq i < r.a + A.T₀) :
     ∃ (F : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-      (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.1.root))
-      (uΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-      (wΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+        TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+      (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.val.root))
+      (uΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+      (wΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
       (YΛ : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ →
-        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.1.root)),
+        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.val.root)),
       (∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       (∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       (∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
@@ -340,9 +341,9 @@ theorem weakLifted_top_window (hplan : WeakTopPlanOK plan)
     (weakTopNhi A) hNhi c r
     Uhi hvr hval i hi hit hlt.le hN₀Nhi
   have hw := weakStage_weight c i hi.le hit
-  have hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1 := fun v =>
+  have hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.val := fun v =>
     weakMass_pos c.D A.Nw A.Jw A.η₀ A.Nw_pos A.Jw_pos
-      (fun n => Construction.Stream.ocEpsilon_pos hΛ) v.1
+      (fun n => Construction.Stream.ocEpsilon_pos hΛ) v.val
   obtain ⟨F, g, uΛ, wΛ, YΛ, h1, h2, h3, h4, h5, h6⟩ := weakLifted_core c r i hi hit h (weakTopK₀ A)
     (weakTopK₀_ge A) (hplan.forcing R) hΛ hπ hw hfam hset hseq hsc (weakSlotLiftUParams A
       (weakTopLr A) R.sX R.sZ).S_nonneg

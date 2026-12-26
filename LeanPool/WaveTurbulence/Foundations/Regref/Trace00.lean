@@ -75,7 +75,7 @@ theorem mixedFourierNorm00_cutoffTimeTrace_rep_le {V : Type*} {θ : ℝ} (hθ : 
   have hR (v : V) := rep_props hθ ((timeFourierNorm_slice_le_mixedFourierNorm00 θ F v).trans_lt hF)
   let A : V → (Fin r → ℝ) → ℂ := fun v ξ =>
     (Real.fourierChar (c * ξ j) : ℂ) * timeFourier (rep fun u => F u v) ξ
-  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
+  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtypeVal
   have hp : Continuous (fun ξ : Fin r → ℝ => (Real.fourierChar (c * ξ j) : ℂ)) :=
     hcoe.comp (Real.continuous_fourierChar.comp (by fun_prop))
   have hiA (v : V) : Integrable (A v) :=
@@ -166,9 +166,9 @@ theorem mixedRestrictionNorm00_trace_le {V : Type*} {θ : ℝ} (hθ : 0 ≤ θ)
   rcases T.eq_empty_or_nonempty with hTe | ⟨t₀, ht₀⟩
   · subst hTe
     have h0 : mixedRestrictionNorm00 θ (∅ : Set (Fin r → ℝ)) K
-        (fun t v => h (Function.update t.1 j c) v.1) ≤ 0 := by
+        (fun t v => h (Function.update t.val j c) v.val) ≤ 0 := by
       calc _ ≤ mixedFourierNorm00 θ (fun (_ : Fin r → ℝ) (_ : V) => (0 : ℂ)) :=
-            mixedRestrictionNorm00_le_extension _ (fun t => absurd t.2 (Set.notMem_empty _))
+            mixedRestrictionNorm00_le_extension _ (fun t => absurd t.property (Set.notMem_empty _))
         _ ≤ 0 := by simp
     exact h0.trans zero_le
   rw [mixedRestrictionNorm00_eq_agreement θ T K (fun t v => h (Function.update t j c) v),

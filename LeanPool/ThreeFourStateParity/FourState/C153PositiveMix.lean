@@ -88,7 +88,7 @@ theorem binomial_atoms_eq_stretch (n : ℕ) (p : ℝ) (c : ℤ) :
     (∑ k ∈ Finset.range (n + 1), binMass n p k • atom (c + 2 * (k : ℤ))) =
       stretch c (integerBinomial n p) := by
   ext x
-  simp only [lp.coeFn_sum, Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+  simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
     atom_apply, mul_ite, mul_one, mul_zero]
   change (∑ k ∈ Finset.range (n + 1), if x = c + 2 * (k : ℤ) then binMass n p k else 0) =
     stretchFun c (onInteger (binMass n p)) x

@@ -78,7 +78,7 @@ theorem eventual_exp_bound_of_negative_log_rate (G : PositiveGambler (Fin b) Q)
     have hl := (div_lt_iff₀ hnR).mp (hN n hnN)
     have he := Real.exp_lt_exp.mpr hl
     have hpow : Real.exp (-ρ * (n : ℝ)) = (Real.exp (-ρ)) ^ n := by
-      rw [mul_comm, Real.exp_nat_mul]
+      rw [mul_comm, Real.exp_natCast_mul]
     rw [Real.exp_log (G.capital_pos G.start _), hpow] at he
     exact le_of_lt he
 

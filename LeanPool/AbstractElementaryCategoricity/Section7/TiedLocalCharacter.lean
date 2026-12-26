@@ -206,7 +206,7 @@ theorem infra_78_tiedFree_base_mono
         obtain ⟨W0, hW0⟩ := infra_610_move_query g hg sX W hW (hW.trans_lt hτμ)
         have ht := hc sX W W0 hκX hW (hW.trans_lt hτμ) hW0
         refine le_trans ?_ (sX.few_exceptions W0 hW)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext
@@ -214,7 +214,7 @@ theorem infra_78_tiedFree_base_mono
             exact this)
         have e1 := P.scheme.diagram_symm _ _ _ _ ht
         have e2 := P.scheme.diagram_trans _ _ _ _ _ _ e1 hgood
-        have e3 := P.scheme.diagram_trans _ _ _ _ _ _ e2 (hW0 j.1)
+        have e3 := P.scheme.diagram_trans _ _ _ _ _ _ e2 (hW0 j.val)
         erw [infra_78_anchored_refl (q.restrict f hf) W] at e3
         exact e3 }
   have hιX : #ι ≤ sX.τ := hτlo
@@ -396,7 +396,7 @@ theorem infra_78_tied_local_bounded
   have hexc : #{s : seq'.κIndex // ¬ P.scheme.DiagramEq (X := p.host) (Y := C.unionObj)
       (typeJoint (p := p) Z) (seqJoint (seq.family (emb s)) Z)} ≤ #ι + ℵ₀ := by
     refine le_trans ?_ (seq.few_exceptions Z hιs)
-    refine Cardinal.mk_le_of_injective (f := fun s => ⟨emb s.1, s.2⟩) ?_
+    refine Cardinal.mk_le_of_injective (f := fun s => ⟨emb s.val, s.property⟩) ?_
     intro s₁ s₂ hs
     apply Subtype.ext
     have := congrArg Subtype.val hs
@@ -527,7 +527,7 @@ theorem infra_78_tiedFree_trans
         obtain ⟨W0, hW0⟩ := infra_610_move_query g hg seq W hWτ (hW.trans_lt hιμ)
         have ht := hXA seq W W0 hκ hWτ (hW.trans_lt hιμ) hW0
         refine le_trans ?_ (seq.few_exceptions W0 hWτ)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext
@@ -535,7 +535,7 @@ theorem infra_78_tiedFree_trans
             exact this)
         have e1 := P.scheme.diagram_symm _ _ _ _ ht
         have e2 := P.scheme.diagram_trans _ _ _ _ _ _ e1 hgood
-        have e3 := P.scheme.diagram_trans _ _ _ _ _ _ e2 (hW0 j.1)
+        have e3 := P.scheme.diagram_trans _ _ _ _ _ _ e2 (hW0 j.val)
         erw [infra_78_anchored_refl (q.restrict f hf) W] at e3
         exact e3 }
   have hκb : b.τ + ℵ₀ < #b.κIndex := (add_le_add hι le_rfl).trans_lt hκ
@@ -659,17 +659,17 @@ theorem infra_611_tied
         let fW : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B) :=
           fun b => pushOcc f (W b)
         refine le_trans ?_ (hmaj fW hW)
-        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+        refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
           (by
             intro j₁ j₂ hj
             apply Subtype.ext
             have := congrArg Subtype.val hj
             exact this)
-        have h2 := P.scheme.diagram_preserved A B f hf (seqJoint (I j.1) W) hsum hsum
-        have hpush : (fun t => (⟨(seqJoint (I j.1) W t).1,
-            f.onVertex (seqJoint (I j.1) W t).1 (seqJoint (I j.1) W t).2⟩ :
+        have h2 := P.scheme.diagram_preserved A B f hf (seqJoint (I j.val) W) hsum hsum
+        have hpush : (fun t => (⟨(seqJoint (I j.val) W t).1,
+            f.onVertex (seqJoint (I j.val) W t).1 (seqJoint (I j.val) W t).2⟩ :
               Occurrence K oneVertexShape (P.scheme.asSystem hμ B))) =
-            seqJoint (fun k => pushOcc f (I j.1 k)) fW := by
+            seqJoint (fun k => pushOcc f (I j.val k)) fW := by
           funext t
           cases t <;> rfl
         rw [hpush] at h2

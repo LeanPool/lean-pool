@@ -33,8 +33,8 @@ def unionHomeomorph {X : Type*} [TopologicalSpace X] (s t : Set X)
     (s ∪ t : Set X) ≃ₜ s ⊕ t := by
   classical
   exact ((Equiv.Set.union hd).symm.toHomeomorphOfContinuousOpen
-    (continuous_sum_dom.mpr ⟨continuous_subtype_val.subtype_mk _,
-      continuous_subtype_val.subtype_mk _⟩)
+    (continuous_sum_dom.mpr ⟨continuous_subtypeVal.subtype_mk _,
+      continuous_subtypeVal.subtype_mk _⟩)
     (isOpenMap_sum.mpr ⟨(Topology.IsOpenEmbedding.inclusion subset_union_left hs).isOpenMap,
       (Topology.IsOpenEmbedding.inclusion subset_union_right ht).isOpenMap⟩)).symm
 
@@ -48,12 +48,12 @@ def cutHomeomorph (s t : Set ℝ) (c : ℝ) (hs : s ⊆ Iio c) (ht : t ⊆ Ioi c
       ext x
       exact ⟨fun h ↦ hs h, fun h ↦ x.property.resolve_right (fun hx ↦ lt_asymm h (ht hx))⟩
     rw [he]
-    exact isOpen_Iio.preimage continuous_subtype_val
+    exact isOpen_Iio.preimage continuous_subtypeVal
   · have he : (Subtype.val ⁻¹' t : Set ↥(s ∪ t)) = Subtype.val ⁻¹' Ioi c := by
       ext x
       exact ⟨fun h ↦ ht h, fun h ↦ x.property.resolve_left (fun hx ↦ lt_asymm h (hs hx))⟩
     rw [he]
-    exact isOpen_Ioi.preimage continuous_subtype_val
+    exact isOpen_Ioi.preimage continuous_subtypeVal
 
 /-- Affine rescaling identifies any nonempty bounded open interval with `(-1,1)`. -/
 def intervalRescale (a b : ℝ) (h : a < b) : Ioo a b ≃ₜ Ioo (-1 : ℝ) 1 where

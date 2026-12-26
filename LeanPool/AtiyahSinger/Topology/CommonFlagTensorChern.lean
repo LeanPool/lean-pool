@@ -189,8 +189,6 @@ theorem exists_commonFlag_chernClass_tensor
     pulledAdd pulledModule _ _ _ _ (aFChart i)
   have aFContinuous (i : Fin s) := @Hom.continuous_total Q ((q : Q → P) *ᵖ FP) (LF i)
     pulledAdd pulledModule _ _ _ _ (aFChart i)
-  have hFInject (z : Q) : Function.Injective (fun v : FP (q z) ↦ fun i ↦ (aFLinear i z).toFun v) :=
-    @hermitianFlagCoordinates_injective s P _ FP _ _ _ flagFiberBundle flagVectorBundle hFP z
   let inclF (i : Fin s) : @Hom Q (LF i) ((q : Q → P) *ᵖ FP)
       _ _ pulledAdd pulledModule _ _ :=
     @Hom.mk Q (LF i) ((q : Q → P) *ᵖ FP) _ _ pulledAdd pulledModule _ _
@@ -212,23 +210,25 @@ theorem exists_commonFlag_chernClass_tensor
       (LF i) _ _ _ (aF₀ i) (pullbackCompIso (E := F) p q).symm.toHom
   have hcompE := pullbackCompIso_inverse_apply (E := E) p q
   have hcompF := pullbackCompIso_inverse_apply (E := F) p q
+  let incE (z : Q) (i : Fin r) : LE i z →ₗ[ℂ] E (f z) :=
+    (LinearMap.range ((q z).2.val i).toLinearMap).subtype
+  let incF (z : Q) (i : Fin s) : LF i z →ₗ[ℂ] F (f z) :=
+    (LinearMap.range (z.2.val i).toLinearMap).subtype
+  have hrecE (z : Q) (w : E (f z)) : ∑ i : Fin r, incE z i ((aE i).linearMap z w) = w := by
+    change (∑ i : Fin r, (q z).2.val i
+      ((pullbackCompIso (E := E) p q).symm.linearEquiv z w)) = w
+    rw [hcompE]
+    exact (hermitianFlagSplitting_properties r E h).2.1 (q z) w
+  have hrecF (z : Q) (w : F (f z)) : ∑ i : Fin s, incF z i ((aF i).linearMap z w) = w := by
+    change (∑ i : Fin s, z.2.val i
+      ((pullbackCompIso (E := F) p q).symm.linearEquiv z w)) = w
+    rw [hcompF]
+    exact (@hermitianFlagSplitting_properties s P _ FP _ _ _
+    hFP flagFiberBundle flagVectorBundle).2.1 z w
   have hdetectE (z : Q) (v : E (f z)) (hz : ∀ i, (aE i).linearMap z v = 0) : v = 0 := by
-    apply hermitianFlagCoordinates_injective r E h (q z)
-    funext i
-    have hi := hz i
-    change (hermitianFlagCoordinateHom r E h i).linearMap (q z)
-      ((pullbackCompIso (E := E) p q).symm.linearEquiv z v) = 0 at hi
-    rw [hcompE] at hi
-    exact hi.trans (map_zero ((hermitianFlagCoordinateHom r E h i).linearMap (q z))).symm
+    simpa only [hz, map_zero, Finset.sum_const_zero] using (hrecE z v).symm
   have hdetectF (z : Q) (v : F (f z)) (hz : ∀ i, (aF i).linearMap z v = 0) : v = 0 := by
-    apply hFInject z
-    funext i
-    have hi := hz i
-    change (aFLinear i z).toFun
-      ((pullbackCompIso (E := F) p q).symm.linearEquiv z v) = 0 at hi
-    rw [hcompF] at hi
-    exact hi.trans (@LinearMap.map_zero ℂ ℂ (((q : Q → P) *ᵖ FP) z) (LF i z) _ _
-      (pulledAdd z).toAddCommMonoid _ (pulledModule z) _ _ (aFLinear i z)).symm
+    simpa only [hz, map_zero, Finset.sum_const_zero] using (hrecF z v).symm
   have hLE (i : Fin r) (z : Q) : Module.finrank ℂ (LE i z) = 1 :=
     (q z).2.property.2.1 i
   have hLF (i : Fin s) (z : Q) : Module.finrank ℂ (LF i z) = 1 := z.2.property.2.1 i
@@ -261,21 +261,6 @@ theorem exists_commonFlag_chernClass_tensor
   let a (i : Fin (r * s)) : Hom ((f : Q → X) *ᵖ G) (L i) :=
     a₀ (finProdFinEquiv.symm i)
   have hdetect (z : Q) (v : G (f z)) (hz : ∀ i, (a i).linearMap z v = 0) : v = 0 := by
-    let incE (i : Fin r) : LE i z →ₗ[ℂ] E (f z) :=
-      (LinearMap.range ((q z).2.val i).toLinearMap).subtype
-    let incF (i : Fin s) : LF i z →ₗ[ℂ] F (f z) :=
-      (LinearMap.range (z.2.val i).toLinearMap).subtype
-    have hrecE (w : E (f z)) : ∑ i : Fin r, incE i ((aE i).linearMap z w) = w := by
-      change (∑ i : Fin r, (q z).2.val i
-        ((pullbackCompIso (E := E) p q).symm.linearEquiv z w)) = w
-      rw [hcompE]
-      exact (hermitianFlagSplitting_properties r E h).2.1 (q z) w
-    have hrecF (w : F (f z)) : ∑ i : Fin s, incF i ((aF i).linearMap z w) = w := by
-      change (∑ i : Fin s, z.2.val i
-        ((pullbackCompIso (E := F) p q).symm.linearEquiv z w)) = w
-      rw [hcompF]
-      exact (@hermitianFlagSplitting_properties s P _ FP _ _ _
-      hFP flagFiberBundle flagVectorBundle).2.1 z w
     have hcoords (i : Fin r) (j : Fin s) :
         TensorProduct.map ((aE i).linearMap z) ((aF j).linearMap z)
           (e.linearEquiv (f z) v) = 0 := by
@@ -284,8 +269,8 @@ theorem exists_commonFlag_chernClass_tensor
       rw [Equiv.symm_apply_apply] at hc
       exact hc
     apply (e.linearEquiv (f z)).injective
-    exact (eq_zero_of_tensorCoordinates (fun i ↦ LE i z) (fun i ↦ LF i z) incE incF
-      (fun i ↦ (aE i).linearMap z) (fun i ↦ (aF i).linearMap z) hrecE hrecF
+    exact (eq_zero_of_tensorCoordinates (fun i ↦ LE i z) (fun i ↦ LF i z) (incE z) (incF z)
+      (fun i ↦ (aE i).linearMap z) (fun i ↦ (aF i).linearMap z) (hrecE z) (hrecF z)
       (e.linearEquiv (f z) v) hcoords).trans (map_zero _).symm
   let x (i : Fin r) := @firstChernClass Q _ (LE i) _ _ _ (finiteLE i) (hLE i)
   let y (i : Fin s) := @firstChernClass Q _ (LF i) _ _ _ (finiteLF i) (hLF i)

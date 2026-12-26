@@ -170,7 +170,7 @@ theorem coarse_drift_small (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3) 
   · -- joint measurability
     intro _ _
     exact hadm.vel_continuous.measurable.comp
-      ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd)
+      ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
 
 end AVRegularity.CycleComparison.Assembly
 end
@@ -520,8 +520,8 @@ theorem pulseStreamVel_eq_of_isolated {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → �
     funext y'
     unfold ocPulseStream
     refine tsum_eq_single (⟨k, hk⟩ : {k : ℤ // Odd k}) fun b hb => ?_
-    have hbk : b.1 ≠ k := fun hb' => hb (Subtype.ext hb')
-    rw [hiso b.1 b.2 hbk, zero_mul]
+    have hbk : b.val ≠ k := fun hb' => hb (Subtype.ext hb')
+    rw [hiso b.val b.property hbk, zero_mul]
   simp only [ocShearVel, streamVel]
   rw [hstream]
   have hgrad : spaceGrad (fun y => ocPulse α q Λ ζ m k t * ocShear α q Λ m k y) y =

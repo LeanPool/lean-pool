@@ -29,7 +29,7 @@ theorem gammaWeightedBasis_bound (κ : Kappa) {d A α c : ℝ} (hd : 0 < d) (hA 
   by_cases h : τ = σ
   · subst σ
     simpa [basis] using hc
-  · simp only [basis, Finsupp.smul_apply, Finsupp.single_apply, h, ite_false,
+  · simp only [basis, smul_apply, Finsupp.single_apply, h, ite_false,
       smul_eq_mul, mul_zero, abs_zero]
     exact mul_nonneg hA (Real.rpow_nonneg hd.le _)
 
@@ -38,7 +38,7 @@ theorem gammaWeighted_add_bound (κ : Kappa) {d A B α : ℝ} {a b : T}
     (ha : ∀ σ, |a σ| ≤ A * d ^ (α - homogeneity κ σ))
     (hb : ∀ σ, |b σ| ≤ B * d ^ (α - homogeneity κ σ)) (σ : Symbol) :
     |(a + b) σ| ≤ (A + B) * d ^ (α - homogeneity κ σ) := by
-  rw [Finsupp.add_apply, add_mul]
+  rw [add_apply, add_mul]
   exact (abs_add_le _ _).trans (add_le_add (ha σ) (hb σ))
 
 /-- A finite sum of homogeneous coefficient bounds. -/
@@ -46,7 +46,7 @@ theorem gammaWeighted_sum_bound (κ : Kappa) {ι : Type*} (s : Finset ι)
     {d α : ℝ} (A : ι → ℝ) (v : ι → T)
     (hv : ∀ i ∈ s, ∀ σ, |v i σ| ≤ A i * d ^ (α - homogeneity κ σ)) (σ : Symbol) :
     |(∑ i ∈ s, v i) σ| ≤ (∑ i ∈ s, A i) * d ^ (α - homogeneity κ σ) := by
-  rw [Finsupp.finsetSum_apply, Finset.sum_mul]
+  rw [sum_apply, Finset.sum_mul]
   exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i hi => hv i hi σ)
 
 private theorem multiply_coord (a b : T) (σ : Symbol) :
@@ -62,7 +62,7 @@ private theorem multiply_coord (a b : T) (σ : Symbol) :
     Finsupp.sum_fintype _ _ (fun _ => by simp)
   rw [ha]
   simp_rw [hb]
-  simp only [Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul,
+  simp only [sum_apply, smul_apply, smul_eq_mul,
     Finset.mul_sum, mul_assoc]
 
 /-- The actual retained product preserves weighted coefficient bounds,
@@ -77,7 +77,7 @@ theorem gammaWeighted_multiply_bound (κ : Kappa) {d A B α β : ℝ} (hd : 0 < 
       (A * B) * d ^ (α + β - homogeneity κ σ) := by
     cases h : productSymbol τ υ with
     | none =>
-        simp only [basisProduct, h, Finsupp.zero_apply, mul_zero, abs_zero]
+        simp only [basisProduct, h, zero_apply, mul_zero, abs_zero]
         exact mul_nonneg (mul_nonneg hA hB) (Real.rpow_nonneg hd.le _)
     | some ρ =>
         by_cases hρ : ρ = σ

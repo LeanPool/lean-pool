@@ -193,6 +193,29 @@ theorem contDiff_finiteDifferentialForm_coordinates {ι : Type} [Finite ι]
   funext L
   exact (cols.symm_apply_apply (C L)).symm
 
+private def finiteDifferentialFormCoordinateChange {n R : ℕ} {ι : Type}
+    {degree : ι → ℕ}
+    (e : ((j : ι) → EuclideanSpace ℝ (Fin n) [⋀^Fin (degree j)]→L[ℝ] ℂ) ≃L[ℂ]
+      EuclideanSpace ℂ (Fin R))
+    (L : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) :
+    EuclideanSpace ℂ (Fin R) →L[ℂ] EuclideanSpace ℂ (Fin R) :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun a ↦ e (fun j ↦ (e.symm a j).compContinuousLinearMap L)
+      map_add' := by
+        intro a b
+        rw [e.symm.map_add, ← e.map_add]
+        apply congrArg e
+        funext j
+        ext v
+        rfl
+      map_smul' := by
+        intro c a
+        rw [e.symm.map_smul, RingHom.id_apply, ← e.map_smul]
+        apply congrArg e
+        funext j
+        ext v
+        rfl }
+
 -- Keep the actual finite family, inverse tangent coordinates and metric in one construction.
 /-- A finite family of actual differential forms admits a common native smooth bundle model. -/
 theorem exists_finiteDifferentialForm_bundleModel {ι : Type} [Fintype ι] (degree : ι → ℕ) :
@@ -230,24 +253,7 @@ theorem exists_finiteDifferentialForm_bundleModel {ι : Type} [Fintype ι] (degr
     (Module.finBasis ℂ W).equivFun.toContinuousLinearEquiv.trans
       (EuclideanSpace.equiv (Fin R) ℂ).symm
   let T := tangentBundleCore I₀ M
-  let C (L : V →L[ℝ] V) : (EuclideanSpace ℂ (Fin R)) →L[ℂ]
-      EuclideanSpace ℂ (Fin R) :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun a ↦ e (fun j ↦ (e.symm a j).compContinuousLinearMap L)
-        map_add' := by
-          intro a b
-          rw [e.symm.map_add, ← e.map_add]
-          apply congrArg e
-          funext j
-          ext v
-          rfl
-        map_smul' := by
-          intro c a
-          rw [e.symm.map_smul, RingHom.id_apply, ← e.map_smul]
-          apply congrArg e
-          funext j
-          ext v
-          rfl }
+  let C := finiteDifferentialFormCoordinateChange e
   have hCsmooth : ContDiff ℝ ∞ C :=
     contDiff_finiteDifferentialForm_coordinates degree e C (fun _ _ ↦ rfl)
   let Z : VectorBundleCore ℂ M (EuclideanSpace ℂ (Fin R)) (atlas V M) :=

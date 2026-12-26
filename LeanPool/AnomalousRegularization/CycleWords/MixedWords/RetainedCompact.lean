@@ -336,7 +336,7 @@ theorem memLp_bracket_of_momentNorm {π : ι → ℝ} {n : ℕ} {s : ℝ} {F : �
     simp [momentIndices]
   have hF0 : MemLp (F v) 2 volume := by
     have := momentNorm_term_lt_top hF h00 hv
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     simpa using this
   by_cases hs : s = 0
   · simp only [hs, ↓reduceIte, pow_zero, one_smul]
@@ -346,11 +346,11 @@ theorem memLp_bracket_of_momentNorm {π : ι → ℝ} {n : ℕ} {s : ℝ} {F : �
     have h0n : ((0 : ℕ), n) ∈ momentIndices n := by simp [momentIndices]
     have hX : MemLp (fun z => (s * z 0) ^ n • F v z) 2 volume := by
       have := momentNorm_term_lt_top hF hn0 hv
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
       simpa using this
     have hY : MemLp (fun z => (s * z 1) ^ n • F v z) 2 volume := by
       have := momentNorm_term_lt_top hF h0n hv
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
       simpa using this
     set c := |s|⁻¹ ^ n with hc
     have hmaj : MemLp (fun z => 3 ^ n * (‖F v z‖ + c * ‖(s * z 0) ^ n • F v z‖ +
@@ -629,7 +629,7 @@ theorem IsWordSlots.min {letters : Fin Nw → CycleLetter ι h D} {κ κ' : Fin 
   intro j x y o he
   have e₁ := h₁ j x y o he
   have e₂ := h₂ j x y o he
-  change Min.min (κ j.succ x) (κ' j.succ x) + o.1 ≤ Min.min (κ j.castSucc y) (κ' j.castSucc y) + 2
+  change Min.min (κ j.succ x) (κ' j.succ x) + o.val ≤ Min.min (κ j.castSucc y) (κ' j.castSucc y) + 2
   omega
 
 /-- **Linearity on compact chain data.** If the endpoints of compact chain data are integrable and
@@ -1006,7 +1006,8 @@ theorem eLpNorm_amplitude_le (hB0 : AmplitudePlancherelStatement.{v}) {E : Type 
   by_cases hfin : eLpNorm g 2 volume = ⊤
   · rw [hfin, ENNReal.mul_top (ENNReal.ofReal_pos.2 (by positivity)).ne']
     exact ⟨le_top, le_top⟩
-  have hmem : MemLp g 2 volume := Ne.lt_top hfin
+  have hmem : MemLp g 2 volume :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (Ne.lt_top hfin)
   have hAB := hiff.1 hmem
   have hg2 := heq hmem
   have h2π : ENNReal.ofReal (2 * Real.pi)⁻¹ * ENNReal.ofReal (2 * Real.pi) = 1 := by

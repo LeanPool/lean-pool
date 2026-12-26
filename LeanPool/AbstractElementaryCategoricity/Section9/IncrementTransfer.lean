@@ -147,43 +147,43 @@ theorem boundary_diagram_of_markedArrow {J Kf : D.W.Object μ hμ}
     {α : Type u} (xs : α → BoundaryElt (D.faces hμ J)) (hα : #α < μ)
     (a : MarkedArrow K _ C.W p (step.axis J).pair (step.axis Kf).pair)
     (ha : a.markMap = (p.arity _ (step.lower.obj J)).trans (p.arity _ (step.lower.obj Kf)).symm)
-    (hlow : ∀ i o, step.lower.pullOcc J o = D.boundaryOcc J (xs i).1.1 (xs i).2 →
+    (hlow : ∀ i o, step.lower.pullOcc J o = D.boundaryOcc J (xs i).1.val (xs i).2 →
       a.onX.mapOcc o = (Layer.lowerSystemArrow (L := step.lower) J Kf h).mapOcc o)
-    (hup : ∀ i o, step.upper.pullOcc J o = D.boundaryOcc J (xs i).1.1 (xs i).2 →
+    (hup : ∀ i o, step.upper.pullOcc J o = D.boundaryOcc J (xs i).1.val (xs i).2 →
       ∀ hs : IsProper o.1.down,
         a.onY.mapOcc o = ⟨o.1, (Layer.upperBoundaryMap (L := step.upper) J Kf h).onFace hs o.2⟩) :
     D.W.DiagramEq (X := J) (Y := Kf)
-      (fun i => D.boundaryOcc J (xs i).1.1 (xs i).2)
-      (fun i => D.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2)) := by
+      (fun i => D.boundaryOcc J (xs i).1.val (xs i).2)
+      (fun i => D.boundaryOcc Kf (xs i).1.val (h.onFace (xs i).1.property (xs i).2)) := by
   let g : step.LayerArrows J Kf := fun b => match b with | false => a.onX | true => a.onY
   have hv : step.VerticalComm g := step.verticalComm_of_markedArrow a
   let F := step.glue g hv
   have hF : D.W.permitted (X := J) (Y := Kf) F := step.glue_permitted a ha hv
   have hd := D.W.diagram_preserved J Kf F hF
-    (fun i => D.boundaryOcc J (xs i).1.1 (xs i).2) hα hα
+    (fun i => D.boundaryOcc J (xs i).1.val (xs i).2) hα hα
   refine (congrArg (D.W.DiagramEq (X := J) (Y := Kf)
-    (fun i => D.boundaryOcc J (xs i).1.1 (xs i).2)) (funext fun i => ?_)).mp hd
-  change F.mapOcc (D.boundaryOcc J (xs i).1.1 (xs i).2) = _
-  rcases step.pullOcc_cases J (D.boundaryOcc J (xs i).1.1 (xs i).2) with ⟨o, ho⟩ | ⟨o, ho⟩
+    (fun i => D.boundaryOcc J (xs i).1.val (xs i).2)) (funext fun i => ?_)).mp hd
+  change F.mapOcc (D.boundaryOcc J (xs i).1.val (xs i).2) = _
+  rcases step.pullOcc_cases J (D.boundaryOcc J (xs i).1.val (xs i).2) with ⟨o, ho⟩ | ⟨o, ho⟩
   · have hg : ∀ v x, a.onX.onVertex v (step.lower.iso J v x) =
         step.lower.iso Kf v (F.onVertex (step.lower.vmap v) x) :=
       fun v x => (step.glue_lower g hv v x).symm
     rw [← ho, step.lower.mapOcc_pullOcc F a.onX hg]
     exact (congrArg (step.lower.pullOcc Kf) (hlow i o ho)).trans
       (step.lower.boundaryOcc_pullOcc h o (step.lower.lower_vmap_proper _) _ ho.symm
-        (xs i).1.2).symm
+        (xs i).1.property).symm
   · have hg : ∀ v x, a.onY.onVertex v (step.upper.iso J v x) =
         step.upper.iso Kf v (F.onVertex (step.upper.vmap v) x) :=
       fun v x => (step.glue_upper g hv v x).symm
-    have hw : (step.upper.vmap ⟨o.1.down⟩).down = (xs i).1.1 :=
+    have hw : (step.upper.vmap ⟨o.1.down⟩).down = (xs i).1.val :=
       congrArg (fun w : Occurrence K (cubeShape.{u} (n + 1)) (D.W.asSystem hμ J) => w.1.down) ho
-    have hp' : IsProper (step.upper.vmap ⟨o.1.down⟩).down := hw ▸ (xs i).1.2
+    have hp' : IsProper (step.upper.vmap ⟨o.1.down⟩).down := hw ▸ (xs i).1.property
     have hs : IsProper o.1.down := by
       rw [step.upper.face] at hp'
       exact (layerFace_upper_proper_iff _).1 hp'
     rw [← ho, step.upper.mapOcc_pullOcc F a.onY hg]
     exact (congrArg (step.upper.pullOcc Kf) (hup i o ho hs)).trans
-      (step.upper.boundaryOcc_pullOcc h o hp' _ ho.symm (xs i).1.2).symm
+      (step.upper.boundaryOcc_pullOcc h o hp' _ ho.symm (xs i).1.property).symm
 
 end Increment
 

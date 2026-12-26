@@ -88,7 +88,7 @@ theorem initialForm_eq_homogeneousMk_of_componentMk_ne_zero
   have hnotlt : ¬ν x < m :=
     fun hlt ↦ hx ((ν.componentMk_eq_zero_iff m x).mpr hlt)
   have hdegree : ν x = (m : WithBot M) :=
-    le_antisymm ((ν.mem_filtrationLE_iff m x).mp x.2) (le_of_not_gt hnotlt)
+    le_antisymm ((ν.mem_filtrationLE_iff m x).mp x.property) (le_of_not_gt hnotlt)
   have hxbot : ν x ≠ ⊥ := by simp [hdegree]
   have hm : (ν x).unbot hxbot = m :=
     (WithBot.unbot_eq_iff hxbot).mpr hdegree

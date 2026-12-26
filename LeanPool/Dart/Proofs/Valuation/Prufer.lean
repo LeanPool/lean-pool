@@ -87,7 +87,7 @@ theorem Ideal.trace_eq_one_of_projective (I : Ideal R) [Module.Projective R I]
     have := congrArg (fun f => f i) hs
     simpa [Finsupp.linearCombination_apply, Finsupp.sum] using this
   -- the functional picking out the `j`-th dual-basis coefficient
-  set ψ : I → (I →ₗ[R] R) := fun j => (Finsupp.lapply j).comp s with hψ
+  set ψ : I → (I →ₗ[R] R) := fun j => (FunLike.evalLinearMap j).comp s with hψ
   have hψ_apply : ∀ j i : I, ψ j i = (s i) j := fun _ _ => rfl
   -- the finite "diagonal" sum
   set t : Finset I := (s x).support with ht
@@ -293,7 +293,7 @@ theorem projective_of_fg_of_localization_valuationRing
   have hmemI' : ∀ i ∈ s, algebraMap R K i ∈ I' := fun i hi => by
     rw [hspan]; exact Submodule.subset_span ⟨i, hi, rfl⟩
   have hsne : s.Nonempty := by
-    rw [← Finset.nonempty_iff_ne_empty.symm]
+    rw [← Finset.ne_empty_iff_nonempty.symm]
     rintro rfl
     exact hI0 (by simpa using hs.symm)
   -- The heart of the proof: `1 ∈ I' * (1 / I')`, checked maximal ideal by maximal ideal.
@@ -440,7 +440,7 @@ theorem exists_dual_ne_zero_of_finite_faithful (M : Type v) [AddCommGroup M] [Mo
   refine ⟨(LinearEquiv.ofInjective (Algebra.linearMap R K) hinj).symm.toLinearMap.comp
     (χ.codRestrict N hmem), m₀, ?_⟩
   intro hcon
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hcon
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hcon
   have h1 : (χ.codRestrict N hmem) m₀ = 0 := by
     have := congrArg (LinearEquiv.ofInjective (Algebra.linearMap R K) hinj) hcon
     simpa using this

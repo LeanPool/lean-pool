@@ -57,7 +57,7 @@ open scoped ContDiff
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl
     cont := (continuous_fst.comp (WithLp.prod_continuous_ofLp _ _ _)).comp
-      continuous_subtype_val }
+      continuous_subtypeVal }
 
 theorem H3_valueCLM_apply {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : h3ValueCLM Ω p w = w.value :=
@@ -170,7 +170,7 @@ theorem H3_eq_zero_of_annihilated {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
     w = 0 := by
   have hu := H3_value_ae_eq_zero hΩ w h
   have hP : (1 : ENNReal) ≤ ENNReal.ofReal p := Fact.out
-  have hw : HasWeakGradient Ω (⇑w.value) (fun x i => w.grad x i) := w.2
+  have hw : HasWeakGradient Ω (⇑w.value) (fun x i => w.grad x i) := w.property
   have hG : (fun x i => w.grad x i) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
       fun _ => (0 : Fin n → ℝ) := by
     refine weakGradient_ae_eq (fun i => ?_) (fun i => ?_) (fun i φ hφ hc hs => ?_)

@@ -94,10 +94,10 @@ theorem continuous_picardFun (ha : 0 ≤ a) (hF : ContinuousOn F (closedBall x�
     {y : PicardBase x₀ a r →ᵇ E} (hy : y ∈ PicardTrap x₀ a r ρ) :
     Continuous (picardFun F ha y) := by
   unfold picardFun
-  refine (continuous_subtype_val.comp continuous_snd).add ?_
+  refine (continuous_subtypeVal.comp continuous_snd).add ?_
   exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
     (f := fun (p : PicardBase x₀ a r) τ => picardIntegrand F ha y p.2 τ)
-    (continuous_picardIntegrand ha hF hy) (continuous_subtype_val.comp continuous_fst)
+    (continuous_picardIntegrand ha hF hy) (continuous_subtypeVal.comp continuous_fst)
 
 theorem norm_integral_picardIntegrand_le (h : PicardBounds F x₀ a r ρ L Λ)
     {y : PicardBase x₀ a r →ᵇ E} (hy : y ∈ PicardTrap x₀ a r ρ) (p : PicardBase x₀ a r) :
@@ -106,7 +106,7 @@ theorem norm_integral_picardIntegrand_le (h : PicardBounds F x₀ a r ρ L Λ)
       L * |(p.1 : ℝ) - 0| :=
     intervalIntegral.norm_integral_le_of_norm_le_const fun τ _ => h.bound _ (hy _)
   have h2 : |(p.1 : ℝ) - 0| ≤ a := by
-    rw [sub_zero, abs_le]; exact ⟨by linarith [p.1.2.1], p.1.2.2⟩
+    rw [sub_zero, abs_le]; exact ⟨by linarith [p.1.property.1], p.1.property.2⟩
   calc _ ≤ L * |(p.1 : ℝ) - 0| := h1
     _ ≤ L * a := mul_le_mul_of_nonneg_left h2 h.nonneg_bound
     _ = a * L := mul_comm _ _
@@ -116,7 +116,7 @@ theorem picardFun_mem (h : PicardBounds F x₀ a r ρ L Λ)
     picardFun F h.nonneg_time y p ∈ closedBall x₀ ρ := by
   rw [mem_closedBall, dist_eq_norm]
   have h1 : ‖(p.2 : E) - x₀‖ ≤ r := by
-    rw [← dist_eq_norm]; exact mem_closedBall.1 p.2.2
+    rw [← dist_eq_norm]; exact mem_closedBall.1 p.2.property
   have h2 := norm_integral_picardIntegrand_le h hy p
   have : picardFun F h.nonneg_time y p - x₀ =
       ((p.2 : E) - x₀) + ∫ τ in (0 : ℝ)..p.1, picardIntegrand F h.nonneg_time y p.2 τ := by
@@ -130,21 +130,21 @@ theorem picardFun_mem (h : PicardBounds F x₀ a r ρ L Λ)
 def picardMap (h : PicardBounds F x₀ a r ρ L Λ) (y : PicardSpace x₀ a r ρ) :
     PicardSpace x₀ a r ρ :=
   ⟨BoundedContinuousFunction.mkOfBound
-      ⟨picardFun F h.nonneg_time y.1,
-        continuous_picardFun h.nonneg_time h.lipschitz.continuousOn y.2⟩ (2 * ρ)
+      ⟨picardFun F h.nonneg_time y.val,
+        continuous_picardFun h.nonneg_time h.lipschitz.continuousOn y.property⟩ (2 * ρ)
       (fun p q => by
-        have h1 := picardFun_mem h y.2 p
-        have h2 := picardFun_mem h y.2 q
-        calc dist _ _ ≤ dist (picardFun F h.nonneg_time y.1 p) x₀ +
-              dist x₀ (picardFun F h.nonneg_time y.1 q) := dist_triangle _ _ _
+        have h1 := picardFun_mem h y.property p
+        have h2 := picardFun_mem h y.property q
+        calc dist _ _ ≤ dist (picardFun F h.nonneg_time y.val p) x₀ +
+              dist x₀ (picardFun F h.nonneg_time y.val q) := dist_triangle _ _ _
           _ ≤ ρ + ρ := add_le_add (mem_closedBall.1 h1)
               (by rw [dist_comm]; exact mem_closedBall.1 h2)
           _ = 2 * ρ := by ring),
-    fun p => picardFun_mem h y.2 p⟩
+    fun p => picardFun_mem h y.property p⟩
 
 theorem picardMap_apply (h : PicardBounds F x₀ a r ρ L Λ) (y : PicardSpace x₀ a r ρ)
     (p : PicardBase x₀ a r) :
-    (picardMap h y).1 p = picardFun F h.nonneg_time y.1 p := rfl
+    (picardMap h y).val p = picardFun F h.nonneg_time y.val p := rfl
 
 /-- `bpN:p12:ext-dep#complete-contraction`: the Picard operator is a contraction of the complete
 trap, with constant `a * Λ`. -/
@@ -159,42 +159,42 @@ theorem contractingWith_picardMap (h : PicardBounds F x₀ a r ρ L Λ) :
     rw [hK, Subtype.dist_eq, Subtype.dist_eq]
     refine (BoundedContinuousFunction.dist_le (by positivity [h.nonneg_time])).2 fun p => ?_
     have hint : ∀ w : PicardSpace x₀ a r ρ, IntervalIntegrable
-        (fun τ => picardIntegrand F h.nonneg_time w.1 p.2 τ) MeasureTheory.volume 0 p.1 :=
+        (fun τ => picardIntegrand F h.nonneg_time w.val p.2 τ) MeasureTheory.volume 0 p.1 :=
       fun w => Continuous.intervalIntegrable
-        ((continuous_picardIntegrand h.nonneg_time h.lipschitz.continuousOn w.2).comp
+        ((continuous_picardIntegrand h.nonneg_time h.lipschitz.continuousOn w.property).comp
           (continuous_const.prodMk continuous_id)) _ _
     rw [picardMap_apply, picardMap_apply, picardFun, picardFun, dist_eq_norm]
-    have : ((p.2 : E) + ∫ τ in (0 : ℝ)..p.1, picardIntegrand F h.nonneg_time y.1 p.2 τ) -
-        ((p.2 : E) + ∫ τ in (0 : ℝ)..p.1, picardIntegrand F h.nonneg_time z.1 p.2 τ) =
-        ∫ τ in (0 : ℝ)..p.1, (picardIntegrand F h.nonneg_time y.1 p.2 τ -
-          picardIntegrand F h.nonneg_time z.1 p.2 τ) := by
+    have : ((p.2 : E) + ∫ τ in (0 : ℝ)..p.1, picardIntegrand F h.nonneg_time y.val p.2 τ) -
+        ((p.2 : E) + ∫ τ in (0 : ℝ)..p.1, picardIntegrand F h.nonneg_time z.val p.2 τ) =
+        ∫ τ in (0 : ℝ)..p.1, (picardIntegrand F h.nonneg_time y.val p.2 τ -
+          picardIntegrand F h.nonneg_time z.val p.2 τ) := by
       rw [intervalIntegral.integral_sub (hint y) (hint z)]; abel
     rw [this]
-    have h1 : ‖∫ τ in (0 : ℝ)..p.1, (picardIntegrand F h.nonneg_time y.1 p.2 τ -
-          picardIntegrand F h.nonneg_time z.1 p.2 τ)‖ ≤ Λ * dist y.1 z.1 * |(p.1 : ℝ) - 0| := by
+    have h1 : ‖∫ τ in (0 : ℝ)..p.1, (picardIntegrand F h.nonneg_time y.val p.2 τ -
+          picardIntegrand F h.nonneg_time z.val p.2 τ)‖ ≤ Λ * dist y.val z.val * |(p.1 : ℝ) - 0| := by
       refine intervalIntegral.norm_integral_le_of_norm_le_const fun τ _ => ?_
       rw [← dist_eq_norm]
-      refine (h.lipschitz.dist_le_mul _ (y.2 _) _ (z.2 _)).trans ?_
+      refine (h.lipschitz.dist_le_mul _ (y.property _) _ (z.property _)).trans ?_
       gcongr
       exact BoundedContinuousFunction.dist_coe_le_dist _
     have h2 : |(p.1 : ℝ) - 0| ≤ a := by
-      rw [sub_zero, abs_le]; exact ⟨by linarith [p.1.2.1], p.1.2.2⟩
-    calc _ ≤ Λ * dist y.1 z.1 * |(p.1 : ℝ) - 0| := h1
-      _ ≤ Λ * dist y.1 z.1 * a := by gcongr
-      _ = a * Λ * dist y.1 z.1 := by ring
+      rw [sub_zero, abs_le]; exact ⟨by linarith [p.1.property.1], p.1.property.2⟩
+    calc _ ≤ Λ * dist y.val z.val * |(p.1 : ℝ) - 0| := h1
+      _ ≤ Λ * dist y.val z.val * a := by gcongr
+      _ = a * Λ * dist y.val z.val := by ring
 
 /-- The constant-in-time starting family `y₀ (t, x) = x`. -/
 def picardStart (h : PicardBounds F x₀ a r ρ L Λ) : PicardSpace x₀ a r ρ :=
   ⟨BoundedContinuousFunction.mkOfBound
-      ⟨fun p : PicardBase x₀ a r => (p.2 : E), continuous_subtype_val.comp continuous_snd⟩ (2 * r)
+      ⟨fun p : PicardBase x₀ a r => (p.2 : E), continuous_subtypeVal.comp continuous_snd⟩ (2 * r)
       (fun p q => by
-        have h1 := mem_closedBall.1 p.2.2
-        have h2 := mem_closedBall.1 q.2.2
+        have h1 := mem_closedBall.1 p.2.property
+        have h2 := mem_closedBall.1 q.2.property
         calc dist (p.2 : E) q.2 ≤ dist (p.2 : E) x₀ + dist x₀ q.2 := dist_triangle _ _ _
           _ ≤ r + r := add_le_add h1 (by rw [dist_comm]; exact h2)
           _ = 2 * r := by ring),
     fun p => by
-      have h1 := mem_closedBall.1 p.2.2
+      have h1 := mem_closedBall.1 p.2.property
       have : 0 ≤ a * L := mul_nonneg h.nonneg_time h.nonneg_bound
       change (p.2 : E) ∈ closedBall x₀ ρ
       exact mem_closedBall.2 (by linarith [h.radius])⟩
@@ -222,28 +222,28 @@ theorem continuousOn_picardExt (ha : 0 ≤ a) (y : PicardBase x₀ a r →ᵇ E)
     ContinuousOn (fun p : ℝ × E => picardExt ha y p.1 p.2) (Icc (-a) a ×ˢ closedBall x₀ r) := by
   rw [continuousOn_iff_continuous_domRestrict]
   have : Continuous fun q : ↥(Icc (-a) a ×ˢ closedBall x₀ r) =>
-      y (⟨q.1.1, (mem_prod.1 q.2).1⟩, ⟨q.1.2, (mem_prod.1 q.2).2⟩) := by
+      y (⟨q.val.1, (mem_prod.1 q.property).1⟩, ⟨q.val.2, (mem_prod.1 q.property).2⟩) := by
     refine y.continuous.comp (Continuous.prodMk ?_ ?_)
-    · exact (continuous_fst.comp continuous_subtype_val).subtype_mk _
-    · exact (continuous_snd.comp continuous_subtype_val).subtype_mk _
+    · exact (continuous_fst.comp continuous_subtypeVal).subtype_mk _
+    · exact (continuous_snd.comp continuous_subtypeVal).subtype_mk _
   refine this.congr fun q => ?_
   exact (picardExt_of_mem ha y _ _).symm
 
 theorem picardExt_picardMap (h : PicardBounds F x₀ a r ρ L Λ) (y : PicardSpace x₀ a r ρ)
     {t : ℝ} (ht : t ∈ Icc (-a) a) {x : E} (hx : x ∈ closedBall x₀ r) :
-    picardExt h.nonneg_time (picardMap h y).1 t x =
-      x + ∫ τ in (0 : ℝ)..t, F (picardExt h.nonneg_time y.1 τ x) := by
+    picardExt h.nonneg_time (picardMap h y).val t x =
+      x + ∫ τ in (0 : ℝ)..t, F (picardExt h.nonneg_time y.val τ x) := by
   rw [picardExt_of_mem _ _ ht hx, picardMap_apply, picardFun]
   simp only [picardIntegrand_eq]
 
 theorem dist_picardStart_le (h : PicardBounds F x₀ a r ρ L Λ) :
-    dist (picardStart h).1 (picardMap h (picardStart h)).1 ≤ a * L := by
+    dist (picardStart h).val (picardMap h (picardStart h)).val ≤ a * L := by
   refine (BoundedContinuousFunction.dist_le (mul_nonneg h.nonneg_time h.nonneg_bound)).2 fun p => ?_
   rw [picardMap_apply, picardFun, dist_eq_norm]
-  have := norm_integral_picardIntegrand_le h (picardStart h).2 p
-  have e : (picardStart h).1 p - ((p.2 : E) + ∫ τ in (0 : ℝ)..p.1,
-      picardIntegrand F h.nonneg_time (picardStart h).1 p.2 τ) =
-      -∫ τ in (0 : ℝ)..p.1, picardIntegrand F h.nonneg_time (picardStart h).1 p.2 τ := by
+  have := norm_integral_picardIntegrand_le h (picardStart h).property p
+  have e : (picardStart h).val p - ((p.2 : E) + ∫ τ in (0 : ℝ)..p.1,
+      picardIntegrand F h.nonneg_time (picardStart h).val p.2 τ) =
+      -∫ τ in (0 : ℝ)..p.1, picardIntegrand F h.nonneg_time (picardStart h).val p.2 τ := by
     change (p.2 : E) - _ = _; abel
   rw [e, norm_neg]; exact this
 
@@ -279,14 +279,14 @@ theorem picard_family (h : PicardBounds F x₀ a r ρ L Λ) :
   have hK : (((Real.toNNReal a * Λ : ℝ≥0)) : ℝ) = a * Λ := by
     simp [Real.coe_toNNReal _ ha]
   have hy_eq : ∀ x ∈ closedBall x₀ r, ∀ t ∈ Icc (-a) a,
-      picardExt ha ys.1 t x = x + ∫ τ in (0 : ℝ)..t, F (picardExt ha ys.1 τ x) := by
+      picardExt ha ys.val t x = x + ∫ τ in (0 : ℝ)..t, F (picardExt ha ys.val τ x) := by
     intro x hx t ht
     have := picardExt_picardMap h ys ht hx
     rwa [hfix] at this
-  have hycont := continuousOn_picardExt ha ys.1
+  have hycont := continuousOn_picardExt ha ys.val
   have hFc := h.lipschitz.continuousOn
-  refine ⟨fun m => picardExt ha ((picardMap h)^[m] (picardStart h)).1,
-    picardExt ha ys.1, ?_, fun m => continuousOn_picardExt ha _, ?_, ?_, hycont, ?_, hy_eq,
+  refine ⟨fun m => picardExt ha ((picardMap h)^[m] (picardStart h)).val,
+    picardExt ha ys.val, ?_, fun m => continuousOn_picardExt ha _, ?_, ?_, hycont, ?_, hy_eq,
     ?_, ?_⟩
   · intro t x
     by_cases hx : x ∈ closedBall x₀ r
@@ -294,18 +294,18 @@ theorem picard_family (h : PicardBounds F x₀ a r ρ L Λ) :
     · simp [picardExt, hx]
   · intro m t ht x hx
     beta_reduce
-    rw [picardExt_of_mem ha _ ht hx]; exact ((picardMap h)^[m] (picardStart h)).2 _
+    rw [picardExt_of_mem ha _ ht hx]; exact ((picardMap h)^[m] (picardStart h)).property _
   · intro m x hx t ht
     beta_reduce
     rw [Function.iterate_succ_apply']
     exact picardExt_picardMap h _ ht hx
   · intro t ht x hx
-    rw [picardExt_of_mem ha _ ht hx]; exact ys.2 _
+    rw [picardExt_of_mem ha _ ht hx]; exact ys.property _
   · intro m t ht x hx
     beta_reduce
     rw [picardExt_of_mem ha _ ht hx, picardExt_of_mem ha _ ht hx, ← dist_eq_norm]
     have h1 := hc.apriori_dist_iterate_fixedPoint_le (picardStart h) m
-    have h2 : dist ((picardMap h)^[m] (picardStart h)).1 ys.1 ≤
+    have h2 : dist ((picardMap h)^[m] (picardStart h)).val ys.val ≤
         a * L * (a * Λ) ^ m / (1 - a * Λ) := by
       rw [← Subtype.dist_eq]
       refine h1.trans ?_
@@ -316,20 +316,20 @@ theorem picard_family (h : PicardBounds F x₀ a r ρ L Λ) :
       gcongr
     exact (BoundedContinuousFunction.dist_coe_le_dist _).trans h2
   · intro x hx t ht
-    have hg : ContinuousOn (fun τ => F (picardExt ha ys.1 τ x)) (Icc (-a) a) := by
-      have hc1 : ContinuousOn (fun τ : ℝ => picardExt ha ys.1 τ x) (Icc (-a) a) :=
+    have hg : ContinuousOn (fun τ => F (picardExt ha ys.val τ x)) (Icc (-a) a) := by
+      have hc1 : ContinuousOn (fun τ : ℝ => picardExt ha ys.val τ x) (Icc (-a) a) :=
         hycont.comp (continuousOn_id.prodMk continuousOn_const)
           (fun τ hτ => ⟨hτ, hx⟩)
       exact hFc.comp hc1 fun τ hτ => by
-        rw [picardExt_of_mem ha _ hτ hx]; exact ys.2 _
+        rw [picardExt_of_mem ha _ hτ hx]; exact ys.property _
     have hnhds : Icc (-a) a ∈ 𝓝 t := Icc_mem_nhds ht.1 ht.2
     have hsub : ∀ s ∈ Icc (-a) a, uIcc 0 s ⊆ Icc (-a) a := fun s hs =>
       uIcc_subset_Icc ⟨by linarith [hs.1, hs.2, ht.1, ht.2],
           by linarith [hs.1, hs.2, ht.1, ht.2]⟩ hs
-    have hint : IntervalIntegrable (fun τ => F (picardExt ha ys.1 τ x)) MeasureTheory.volume 0 t :=
+    have hint : IntervalIntegrable (fun τ => F (picardExt ha ys.val τ x)) MeasureTheory.volume 0 t :=
       (hg.mono (hsub t (Ioo_subset_Icc_self ht))).intervalIntegrable
-    have hd : HasDerivAt (fun s => ∫ τ in (0 : ℝ)..s, F (picardExt ha ys.1 τ x))
-        (F (picardExt ha ys.1 t x)) t :=
+    have hd : HasDerivAt (fun s => ∫ τ in (0 : ℝ)..s, F (picardExt ha ys.val τ x))
+        (F (picardExt ha ys.val t x)) t :=
       intervalIntegral.integral_hasDerivAt_right hint
         ((hg.mono Ioo_subset_Icc_self).stronglyMeasurableAtFilter isOpen_Ioo t ht)
         ((hg.continuousAt hnhds))

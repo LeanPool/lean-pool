@@ -261,7 +261,7 @@ theorem P4_exists_isMulOf_le {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : 
       (fun x i => (hP.toLp _ + hQ.toLp _ : Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal r)
         (volume.restrict (Ω : Set (Fin n → ℝ)))) x i) := by
     refine hasWeakGradient_congr_of_aeEq
-      (P4_hasWeakGradient_mul hr (Lp.memLp w.value) hG w.2 hη hH hηH) ?_ ?_
+      (P4_hasWeakGradient_mul hr (Lp.memLp w.value) hG w.property hη hH hηH) ?_ ?_
     · filter_upwards [hV.coeFn_toLp] with x hx
       rw [hx]
       rfl

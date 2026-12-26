@@ -26,7 +26,7 @@ open Complexity
 
 /-- Encodes a finite index as a ruler containing that many true bits. -/
 def finUnaryCode {n : ℕ} (i : Fin n) : List Bool :=
-  List.replicate i.1 true
+  List.replicate i.val true
 
 /-- Encodes the complete range of finite indices using unary codes in increasing order. -/
 def finRangeUnaryCode (n : ℕ) : List Bool :=

@@ -48,9 +48,9 @@ theorem configurationOneNorm_collisionEmbedding {n : ℕ} (α : CollisionPair n)
       z := by
   classical
   have hsum : (∑ i : Fin n, planeOneNorm (collisionEmbedding α z i)) =
-      planeOneNorm (collisionEmbedding α z α.1.1) +
-      planeOneNorm (collisionEmbedding α z α.1.2) +
-      ∑ i : Spectator α, planeOneNorm (collisionEmbedding α z i.1) := by
+      planeOneNorm (collisionEmbedding α z α.val.1) +
+      planeOneNorm (collisionEmbedding α z α.val.2) +
+      ∑ i : Spectator α, planeOneNorm (collisionEmbedding α z i.val) := by
     exact sum_collision_labels α (fun i => planeOneNorm (collisionEmbedding α z i))
   rw [configurationOneNorm, hsum]
   simp only [collisionEmbedding, true_or, dite_true, or_true]
@@ -59,7 +59,7 @@ theorem configurationOneNorm_collisionEmbedding {n : ℕ} (α : CollisionPair n)
   congr 1
   apply Finset.sum_congr rfl
   intro i _
-  simp only [i.2.1, i.2.2, or_self, dite_false]
+  simp only [i.property.1, i.property.2, or_self, dite_false]
 
 /-- The difference of configuration ℓ¹ norms is bounded by the ℓ¹ norm of their displacement. -/
 theorem configurationOneNorm_sub_le {n : ℕ} (x y : Configuration n) :
@@ -86,7 +86,7 @@ theorem freeKernel_mul_exp_displacement_le (n : ℕ) (a : ℝ) {t : ℝ} (ht : 0
           (fun i _ => heatKernel_mul_exp_oneNorm_le a ht _)
     _ = 2 ^ n * Real.exp (2 * n * a ^ 2 * t) * freeKernel n (2 * t) x y := by
       rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
-        mul_pow, ← Real.exp_nat_mul]
+        mul_pow, ← Real.exp_natCast_mul]
       congr 2
       congr 1
       ring

@@ -89,7 +89,7 @@ private noncomputable def axisParallelLineQuestionParameterEquiv (params : Param
     AxisParallelLine params × Fq params ≃
       {qu : AxisParallelLineQuestion params // pointOnLine (params := params) qu} where
   toFun := fun ℓt => ⟨(ℓt.1, ℓt.1.pointAt ℓt.2), ⟨ℓt.2, rfl⟩⟩
-  invFun := fun qu => (qu.1.1, axisParallelLineQuestionParameter qu.1)
+  invFun := fun qu => (qu.val.1, axisParallelLineQuestionParameter qu.val)
   left_inv := fun
     | ⟨ℓ, t⟩ => by
         simp [axisParallelLineQuestionParameter_pointAt]

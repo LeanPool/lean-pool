@@ -37,12 +37,12 @@ theorem quadrantExtension_smul
     · change Real.toNNReal ((c : ℝ) * x.1) = c * Real.toNNReal x.1
       calc
         Real.toNNReal ((c : ℝ) * x.1) =
-            Real.toNNReal (c : ℝ) * Real.toNNReal x.1 := Real.toNNReal_mul c.2
+            Real.toNNReal (c : ℝ) * Real.toNNReal x.1 := Real.toNNReal_mul c.val_nonneg
         _ = c * Real.toNNReal x.1 := by rw [Real.toNNReal_coe]
     · change Real.toNNReal ((c : ℝ) * x.2) = c * Real.toNNReal x.2
       calc
         Real.toNNReal ((c : ℝ) * x.2) =
-            Real.toNNReal (c : ℝ) * Real.toNNReal x.2 := Real.toNNReal_mul c.2
+            Real.toNNReal (c : ℝ) * Real.toNNReal x.2 := Real.toNNReal_mul c.val_nonneg
         _ = c * Real.toNNReal x.2 := by rw [Real.toNNReal_coe]
   change g (toQuadrant (c • x)) = (c : ℝ) * g (toQuadrant x)
   rw [hcoords]

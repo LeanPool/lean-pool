@@ -46,7 +46,7 @@ theorem IsCompact.exists_pos_forall_uniformTranslate_subset_openCubeSet_originCu
     intro ε hε hεle
     simp [hKempty]
   · have hKne : K.Nonempty := by
-      exact Set.nonempty_iff_ne_empty.mpr hKempty
+      exact Set.ne_empty_iff_nonempty.mp hKempty
     let R : ℝ := (1 / 2 : ℝ) * (3 : ℝ) ^ n
     let coordImage : Fin d → Set ℝ := fun i => (fun x : Vec d => x i) '' K
     let m : Fin d → ℝ := fun i =>

@@ -237,7 +237,7 @@ theorem exp_neg_le_inv_two_pow_succ_of_log_le (n : ℕ) {exponent : ℝ}
           = (Real.exp ((((n + 1 : ℕ) : ℝ) * Real.log 2)))⁻¹ := by
             rw [Real.exp_neg]
       _ = ((2 : ℝ) ^ (n + 1))⁻¹ := by
-            rw [Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+            rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
       _ = (((1 : ℚ) / (2 ^ (n + 1) : ℚ) : ℚ) : ℝ) := by
             simp_all
   exact hfirst.trans_eq heq

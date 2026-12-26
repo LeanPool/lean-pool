@@ -158,7 +158,7 @@ theorem native_signed_euler_common_grid_l2 {Ω d m : Type*} [M : MeasurableSpace
         (r k) C C C0 C0 (node T tm t0 j) bm sm bb sb wm (wd.fresh s t st) (wd.axes s t st)
         (wd.oneInt s t st) (wd.mean s t st) (wd.twoInt s t st) (wd.second s t st)
     have h0 : 0 ≤ r k - T j := sub_nonneg.mpr left
-    have hH : r k - T j ≤ H := sub_le_sub (rb k kn) s.2.1
+    have hH : r k - T j ≤ H := sub_le_sub (rb k kn) s.property.1
     dsimp only at ans ⊢
     simp_rw [native_signed_lift_euler_path_on_cell sign β v σ T tm W Y N j jn (r k) left
         right]
@@ -204,7 +204,7 @@ theorem native_signed_euler_common_grid_l2 {Ω d m : Type*} [M : MeasurableSpace
       have stepMono : r k ≤ r (k + 1) := rm (Nat.le_succ k)
       have st : s ≤ t := stepMono
       have hp : 0 ≤ h := sub_nonneg.mpr stepMono
-      have hH : h ≤ H := sub_le_sub t.2.2 s.2.1
+      have hH : h ≤ H := sub_le_sub t.property.2 s.property.1
       have ax : @Measurable Ω (d → ℝ) (F (r k)) _ A := (node Tx Txm x0 _).mono (Fm xl) le_rfl
       have ay : @Measurable Ω (d → ℝ) (F (r k)) _ B := (node Ty Tym y0 _).mono (Fm yl) le_rfl
       have fx := lag Tx Txm x0 nx (lx k) k kn'.le jx xl (stepMono.trans xr) meshx xg

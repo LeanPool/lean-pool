@@ -97,7 +97,7 @@ local instance weakFluxTensorTopAdd (i : ι) (k : ℕ) (J : Type*) [Fintype J] :
 /-- The temporal L² operator giving the weak flux for one admitted coupling term. -/
 def weakCoupledFluxTimeCLM {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A t))
@@ -111,7 +111,7 @@ def weakCoupledFluxTimeCLM {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem weakCoupledFluxTimeCLM_ae {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A t))
@@ -164,7 +164,7 @@ local instance weakFluxValueTensorTopAdd (i : ι) (k : ℕ) (J : Type*) [Fintype
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem weakCoupledFluxTime_value_ae {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A t))
@@ -179,7 +179,7 @@ theorem weakCoupledFluxTime_value_ae {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ
         planeCoefficientOperator (A (clampPoint a b hab t))
           (hc _ (clampPoint a b hab t).property).continuous ENNReal.toReal_nonneg
           (sourceCoefficient_norm_le ρ hρ (K i) a b A hA _ (clampPoint a b hab t).property)
-          (highTensorReadout (h := h) K i' (d.1 - 1)
+          (highTensorReadout (h := h) K i' (d.val - 1)
             (by have hh := admissibleOrders_reserve K D i i' d; omega) (W t)) := by
   filter_upwards [ContinuousLinearMap.coeFn_compLpL
       (planeHkValueOperator (E := PiLp 2 (fun _ : Fin 2 => h i)) (K i))
@@ -218,7 +218,7 @@ local instance weakRawFluxValueTensorTopAdd (i : ι) (k : ℕ) (J : Type*) [Fint
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem weakCoupledFluxTime_raw_value_ae {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hc : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A t))
@@ -229,8 +229,8 @@ theorem weakCoupledFluxTime_raw_value_ae {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) 
         (volume.restrict (Set.Icc a b))
         (weakCoupledFluxTimeCLM hab ρ hρ K D i i' d A hA hc hAm W)) t =ᵐ[volume]
           fun x => A (clampPoint a b hab t) x (WithLp.toLp 2
-            (fun word : DerivativeWord2 (d.1 - 1) =>
-              (weakHighCarrier K a b W i' t).toFunction.jet ⟨⟨d.1 - 1, by
+            (fun word : DerivativeWord2 (d.val - 1) =>
+              (weakHighCarrier K a b W i' t).toFunction.jet ⟨⟨d.val - 1, by
                 have hh := admissibleOrders_reserve K D i i' d; omega⟩, word⟩ x)) := by
   have hp := timeReadout_compLp_ae (volume.restrict (Set.Icc a b))
     (planeHkValueOperator (E := PiLp 2 (fun _ : Fin 2 => h i)) (K i))
@@ -281,7 +281,7 @@ theorem sourceProjectedOperator_massEnergy_le (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -305,7 +305,7 @@ theorem sourceProjectedOperator_massEnergy_le (K : ι → ℕ) (Kmax : ℕ)
     (hilbertBandHk N (K i) (bandDivergenceOperator (E := h i) N
       (planeCoefficientOperator (C.coupling i j d t) (C.coupling_continuous i j d t)
         (C.coupling_bound_nonneg i j d) (C.coupling_le i j d t)
-        (bandTensorOperator (E := h j) N (d.1 - 1) (u j))))).val
+        (bandTensorOperator (E := h j) N (d.val - 1) (u j))))).val
     (hilbertBandHk N (K i) (u i)).val
   have hd : (∑ i, (π i)⁻¹ * |transport i|) ≤ (ν / 4) * R :=
     projectedDrift_massPairing_abs_sum_le K Kmax hK N (fun i => u i) ρ strain B lam ν
@@ -389,7 +389,7 @@ theorem sourceProjectedRhs_massEnergy_le (K : ι → ℕ) (Kmax : ℕ)
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -457,7 +457,7 @@ theorem sourceProjectedEnergy_deriv_le_of_hasDerivAt (K : ι → ℕ) (Kmax : �
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -516,7 +516,7 @@ theorem sourceProjectedEnergy_uniform_of_timeRegularity (K : ι → ℕ) (Kmax :
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -625,7 +625,7 @@ theorem exists_sourceProjectedEvolution_with_uniformEnergy (K : ι → ℕ) (Kma
         strain * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
     (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hC : ∀ i i' d, ∀ s ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i i' d s))
@@ -638,7 +638,7 @@ theorem exists_sourceProjectedEvolution_with_uniformEnergy (K : ι → ℕ) (Kma
     (hvm : Measurable (fun p : Set.Icc a b × Vec 2 => v p.1 p.2))
     (hAm : ∀ i j d, Measurable (fun p : Set.Icc a b × Vec 2 => A i j d p.1 p.2)) :
     ∃ u : C(Set.Icc a b, ProjectedFamily h),
-      (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+      (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
         projectedOperator
           ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hC hA).reindex
             (clampPoint a b hab)) N ν s (extendCurve hab u s) + projectedSource N F g s) ∧

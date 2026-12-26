@@ -46,7 +46,7 @@ theorem cycle_mixed_words_exists (K : ScalarConstants)
         Measurable fun t => γ.coeff α t X z)
       (X₀ : Vec 2) (κ : Fin (Nw + 1) → ι → ℕ) (_hκf : ∀ x, Kf ≤ κ (Fin.last Nw) x)
       (_hκ : ∀ (j : Fin Nw) x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-        κ j.succ x + o.1 ≤ κ j.castSucc y + 2)
+        κ j.succ x + o.val ≤ κ j.castSucc y + 2)
       (_hκJ : ∀ (j : Fin Nw) x, κ j.succ x ≤
         wordReserveJstar (wordReserveKstar Kf (wordReserveN m Ks) d) d)
       (f : ∀ x, PlaneHk Set.univ (κ 0 x) (h x))

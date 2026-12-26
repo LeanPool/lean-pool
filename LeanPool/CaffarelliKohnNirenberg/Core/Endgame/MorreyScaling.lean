@@ -31,14 +31,14 @@ theorem morreyNorm_const_mul_le {P τ : ℝ} (hP : 0 < P)
     (c : ℝ) (f : ParabolicPoint → ℝ) :
     morreyNorm P τ (fun z => c * f z) ≤ ENNReal.ofReal |c| * morreyNorm P τ f := by
   have hcell : ∀ z : ParabolicPoint, ∀ r : {r : ℝ // 0 < r},
-      morreyCell P τ (fun w => c * f w) z r.1 =
-        ENNReal.ofReal |c| * morreyCell P τ f z r.1 := by
+      morreyCell P τ (fun w => c * f w) z r.val =
+        ENNReal.ofReal |c| * morreyCell P τ f z r.val := by
     intro z r
-    have hI : cylinderPowerIntegral P (fun w => c * f w) z r.1 =
-        ENNReal.ofReal |c| ^ P * cylinderPowerIntegral P f z r.1 := by
+    have hI : cylinderPowerIntegral P (fun w => c * f w) z r.val =
+        ENNReal.ofReal |c| ^ P * cylinderPowerIntegral P f z r.val := by
       unfold cylinderPowerIntegral
       calc
-        _ = ∫⁻ w in parabolicCylinder z.1 z.2 r.1,
+        _ = ∫⁻ w in parabolicCylinder z.1 z.2 r.val,
             ENNReal.ofReal |c| ^ P * ENNReal.ofReal |f w| ^ P := by
           apply lintegral_congr
           intro w
@@ -47,8 +47,8 @@ theorem morreyNorm_const_mul_le {P τ : ℝ} (hP : 0 < P)
         _ = _ := lintegral_const_mul' _ _
           (ENNReal.rpow_ne_top_of_nonneg hP.le ENNReal.ofReal_ne_top)
     have hroot :
-        (ENNReal.ofReal |c| ^ P * cylinderPowerIntegral P f z r.1) ^ (1 / P : ℝ) =
-          ENNReal.ofReal |c| * (cylinderPowerIntegral P f z r.1) ^ (1 / P : ℝ) := by
+        (ENNReal.ofReal |c| ^ P * cylinderPowerIntegral P f z r.val) ^ (1 / P : ℝ) =
+          ENNReal.ofReal |c| * (cylinderPowerIntegral P f z r.val) ^ (1 / P : ℝ) := by
       rw [ENNReal.mul_rpow_of_nonneg _ _ (one_div_nonneg.mpr hP.le),
         ← ENNReal.rpow_mul, mul_one_div_cancel hP.ne', ENNReal.rpow_one]
     rw [morreyCell_eq, hI, hroot, morreyCell_eq]
@@ -58,6 +58,6 @@ theorem morreyNorm_const_mul_le {P τ : ℝ} (hP : 0 < P)
   rw [hcell]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   exact le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} =>
-    morreyCell P τ f z s.1) r)
+    morreyCell P τ f z s.val) r)
 
 end CKN.Core.Endgame

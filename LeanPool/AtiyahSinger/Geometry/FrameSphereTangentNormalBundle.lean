@@ -51,7 +51,7 @@ private theorem contMDiff_tangentOpenDiffeomorphValue
   intro _
   rw (occs := .pos [1]) [show 𝓘(ℝ, E × E) = (𝓘(ℝ, E)).tangent from modelWithCornersSelf_prod]
   rw (occs := .pos [1]) [show 𝓘(ℝ, F × F) = (𝓘(ℝ, F)).tangent from modelWithCornersSelf_prod]
-  exact contMDiff_subtype_val.comp e.contMDiff_toFun
+  exact contMDiff_subtypeVal.comp e.contMDiff_toFun
 
 private theorem contMDiff_double_pullbackBundleMap
     {E F H K B X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -300,13 +300,10 @@ theorem exists_frameSphere_tangentNormalSplitting
   let wFiber : FiberBundle (R × R) W :=
     inferInstanceAs (FiberBundle (R × R) (Vt ×ᵇ Vt))
   let := wFiber
-  let wVector : VectorBundle ℝ (R × R) W := by
-    change VectorBundle ℝ (R × R) (Vt ×ᵇ Vt)
-    infer_instance
+  let wVector : VectorBundle ℝ (R × R) W := inferInstanceAs (VectorBundle ℝ (R × R) (Vt ×ᵇ Vt))
   let := wVector
-  let wSmooth : ContMDiffVectorBundle ∞ (R × R) W IT := by
-    change ContMDiffVectorBundle ∞ (R × R) (Vt ×ᵇ Vt) IT
-    infer_instance
+  let wSmooth : ContMDiffVectorBundle ∞ (R × R) W IT :=
+    inferInstanceAs (ContMDiffVectorBundle ∞ (R × R) (Vt ×ᵇ Vt) IT)
   let := wSmooth
   let C := IT.prod 𝓘(ℝ, R × R)
   let fT := smoothTangentMap j
@@ -326,9 +323,7 @@ theorem exists_frameSphere_tangentNormalSplitting
   let := normalBundleContMDiffVectorBundle fT hfT
   let ν := NormalBundle I J j
   let νT := NormalBundle IT JT fT
-  let D := hDerivative.choose
-  have hD := hDerivative.choose_spec.1
-  have hDsmooth := hDerivative.choose_spec.2
+  obtain ⟨D, hD, hDsmooth⟩ := hDerivative
   let p := tangentNormalProjection j hj
   let i := tangentNormalVerticalMap j hj
   have hcurve (z : TangentBundle I B) (v : W z) :

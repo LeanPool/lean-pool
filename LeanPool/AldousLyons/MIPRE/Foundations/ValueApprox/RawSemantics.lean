@@ -56,7 +56,7 @@ theorem isHermRaw_iff (hk : k ≠ 0) : IsHermRaw M d ↔ (mat M d k)ᴴ = mat M 
   constructor
   · intro h
     ext i j
-    have := GInt.eq'_iff.mp (h i i.2 j j.2)
+    have := GInt.eq'_iff.mp (h i i.isLt j j.isLt)
     rw [conjTranspose_apply, mat, Matrix.of_apply, Matrix.of_apply, star_div₀, star_natCast,
       this, GInt.toC_conj]
   · intro h i hi j hj
@@ -96,7 +96,7 @@ theorem isIdemRaw_iff (hk : k ≠ 0) : IsIdemRaw M d k ↔ mat M d k * mat M d k
   constructor
   · intro h
     ext i j
-    exact (key i j).mp (h i i.2 j j.2)
+    exact (key i j).mp (h i i.isLt j j.isLt)
   · intro h i hi j hj
     exact (key ⟨i, hi⟩ ⟨j, hj⟩).mpr (congrFun (congrFun h _) _)
 
@@ -116,7 +116,7 @@ theorem isSumRaw_iff {Ms : List GMat} {nA : ℕ} (hk : k ≠ 0) :
   constructor
   · intro h
     ext i j
-    exact (key i j).mp (h i i.2 j j.2)
+    exact (key i j).mp (h i i.isLt j j.isLt)
   · intro h i hi j hj
     exact (key ⟨i, hi⟩ ⟨j, hj⟩).mpr (congrFun (congrFun h _) _)
 
@@ -124,7 +124,8 @@ theorem isPVMRaw_iff {Ms : List GMat} {nA : ℕ} (hk : k ≠ 0) :
     IsPVMRaw Ms nA d k ↔ IsPVM fun a : Fin (nA + 1) => mat (Ms.getD a []) d k := by
   constructor
   · rintro ⟨h₁, h₂⟩
-    exact ⟨fun a => (isHermRaw_iff hk).mp (h₁ a a.2).1, fun a => (isIdemRaw_iff hk).mp (h₁ a a.2).2,
+    exact ⟨fun a => (isHermRaw_iff hk).mp (h₁ a a.isLt).1,
+      fun a => (isIdemRaw_iff hk).mp (h₁ a a.isLt).2,
       (isSumRaw_iff hk).mp h₂⟩
   · intro h
     refine ⟨fun a ha => ⟨(isHermRaw_iff hk).mpr (h.conjTranspose_eq ⟨a, ha⟩),
@@ -147,7 +148,7 @@ theorem vec_ne_zero_iff (hk : k ≠ 0) :
     or_false, Prod.forall, not_forall]
   constructor
   · rintro ⟨i, j, h⟩
-    exact ⟨i, i.2, j, j.2, h⟩
+    exact ⟨i, i.isLt, j, j.isLt, h⟩
   · rintro ⟨i, hi, j, hj, h⟩
     exact ⟨⟨i, hi⟩, ⟨j, hj⟩, h⟩
 
@@ -349,7 +350,8 @@ theorem check_iff_interp (g : GameData) (p q : ℕ) (r : RawStrategy) :
   · rintro ⟨hk, hA, hB, hv, hval⟩
     have hk' : r.k ≠ 0 := hk.ne'
     have hu : vec r.dA r.dB r.v r.k ≠ 0 := (vec_ne_zero_iff _ _ _ hk').mpr hv
-    refine ⟨⟨fun x => (isPVMRaw_iff hk').mp (hA x x.2), fun y => (isPVMRaw_iff hk').mp (hB y y.2),
+    refine ⟨⟨fun x => (isPVMRaw_iff hk').mp (hA x x.isLt),
+      fun y => (isPVMRaw_iff hk').mp (hB y y.isLt),
       hu⟩, (valueTest_iff g p q r hk' hu).mp hval⟩
   · rintro ⟨hval, hlt⟩
     have hk' : r.k ≠ 0 := by

@@ -23,7 +23,7 @@ namespace LPP.Busemann
 
 /-- Terminal-excluded passage on its actual ordered-pair carrier. -/
 noncomputable def orderedPassage (ω : Environment) (p : OrderedPair) : ℝ :=
-  lastPassage ω p.1.1
-    ((p.1.2.1 - p.1.1.1).toNat, (p.1.2.2 - p.1.1.2).toNat)
+  lastPassage ω p.val.1
+    ((p.val.2.1 - p.val.1.1).toNat, (p.val.2.2 - p.val.1.2).toNat)
 
 end LPP.Busemann

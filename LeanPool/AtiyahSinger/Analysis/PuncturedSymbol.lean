@@ -73,7 +73,7 @@ theorem isContinuousOffZeroGlobalSymbol_zero :
   /- Compose the zero section of the original Hom vector bundle with the continuous punctured
   cotangent projection. That composite is the displayed total map. -/
   exact (Bundle.Trivialization.continuous_zeroSection ℂ).comp
-    ((FiberBundle.continuous_proj _ _).comp continuous_subtype_val)
+    ((FiberBundle.continuous_proj _ _).comp continuous_subtypeVal)
 
 /-- Addition is continuous in the original off-zero Hom bundle. -/
 theorem IsContinuousOffZeroGlobalSymbol.add {a b : GlobalSymbolFunction (n := n) E F}
@@ -99,7 +99,7 @@ theorem IsContinuousOffZeroGlobalSymbol.add {a b : GlobalSymbolFunction (n := n)
   apply (h₁.2.add h₂.2).congr_of_eventuallyEq
   filter_upwards [h₁.1.eventually (e.open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt H V p.val.proj))] with y hy
-  exact (e.linear ℂ hy).1 (a y.val.proj y.val.snd) (b y.val.proj y.val.snd)
+  exact (e.linear ℂ hy).map_add (a y.val.proj y.val.snd) (b y.val.proj y.val.snd)
 
 /-- Constant scalar multiplication preserves off-zero continuity. -/
 theorem IsContinuousOffZeroGlobalSymbol.smul {a : GlobalSymbolFunction (n := n) E F}
@@ -124,7 +124,7 @@ theorem IsContinuousOffZeroGlobalSymbol.smul {a : GlobalSymbolFunction (n := n) 
   apply ((continuousAt_const (y := c)).smul h₁.2).congr_of_eventuallyEq
   filter_upwards [h₁.1.eventually (e.open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt H V p.val.proj))] with y hy
-  exact (e.linear ℂ hy).2 c (a y.val.proj y.val.snd)
+  exact (e.linear ℂ hy).map_smul c (a y.val.proj y.val.snd)
 
 /-- Inversion of an elliptic off-zero Hom section is continuous. -/
 theorem IsContinuousOffZeroGlobalSymbol.inverse {a : GlobalSymbolFunction (n := n) E F}
@@ -201,7 +201,7 @@ theorem IsSmoothOffZeroGlobalSymbol.continuous
   have hx₀ : z₀.val.proj ∈ c.source := mem_chart_source _ _
   have hsource := (continuousAt_hom_bundle (RingHom.id ℝ)
     (fun z : PuncturedCotangentBundle (n := n) (M := M) ↦ z.val) (x₀ := z₀)).mp
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
   have hbase := hsource.1
   have hchart : ContinuousAt
       (fun z : PuncturedCotangentBundle (n := n) (M := M) ↦ c z.val.proj) z₀ :=
@@ -296,7 +296,7 @@ theorem isContinuousOffZeroGlobalSymbol_cosphereExtension (m : ℝ)
   have hweight : Continuous (fun p : PuncturedCotangentBundle (n := n) (M := M) ↦
       ((g.length p.val.proj p.val.snd ^ m : ℝ) : ℂ)) := by
     apply Complex.continuous_ofReal.comp
-    apply (g.continuous_length.comp continuous_subtype_val).rpow_const
+    apply (g.continuous_length.comp continuous_subtypeVal).rpow_const
     intro p
     exact Or.inl (g.length_pos _ _ p.property).ne'
   -- The scalar product is continuous in each native Hom trivialization.
@@ -316,7 +316,7 @@ theorem isContinuousOffZeroGlobalSymbol_cosphereExtension (m : ℝ)
     ((g.length y.val.proj y.val.snd ^ m : ℝ) : ℂ) •
       (e ⟨y.val.proj, a (g.radial y)⟩).2
   rw [cosphereExtension_of_ne_zero g m a _ _ y.property]
-  exact (e.linear ℂ hy).2 _ _
+  exact (e.linear ℂ hy).map_smul _ _
 
 /-- Joint continuity of off-zero symbols, with an arbitrary parameter space. -/
 def IsContinuousOffZeroSymbolFamily {Z : Type*} [TopologicalSpace Z]
@@ -369,7 +369,7 @@ theorem IsContinuousCosphereFamily.extension {Z : Type*} [TopologicalSpace Z]
   have hweight : Continuous (fun p : Z × PuncturedCotangentBundle (n := n) (M := M) ↦
       ((g.length p.2.val.proj p.2.val.snd ^ m : ℝ) : ℂ)) := by
     apply Complex.continuous_ofReal.comp
-    apply ((g.continuous_length.comp continuous_subtype_val).comp continuous_snd).rpow_const
+    apply ((g.continuous_length.comp continuous_subtypeVal).comp continuous_snd).rpow_const
     intro p
     exact Or.inl (g.length_pos _ _ p.2.property).ne'
   -- A single local Hom frame handles the jointly varying scalar and section.
@@ -389,7 +389,7 @@ theorem IsContinuousCosphereFamily.extension {Z : Type*} [TopologicalSpace Z]
     ((g.length y.2.val.proj y.2.val.snd ^ m : ℝ) : ℂ) •
       (e ⟨y.2.val.proj, a y.1 (g.radial y.2)⟩).2
   rw [cosphereExtension_of_ne_zero g m (a y.1) _ _ y.2.property]
-  exact (e.linear ℂ hy).2 _ _
+  exact (e.linear ℂ hy).map_smul _ _
 
 /-- Vary the homogeneous degree by a positive radial scalar. -/
 def cosphereDegreeFamily (m l : ℝ)
@@ -429,10 +429,10 @@ theorem isContinuousOffZeroSymbolFamily_degree (m l : ℝ)
       ((g.length p.2.val.proj p.2.val.snd ^ ((1 - (p.1 : ℝ)) * m + (p.1 : ℝ) * l) : ℝ) : ℂ)) := by
     apply Complex.continuous_ofReal.comp
     apply Continuous.rpow
-      ((g.continuous_length.comp continuous_subtype_val).comp continuous_snd)
-      (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+      ((g.continuous_length.comp continuous_subtypeVal).comp continuous_snd)
+      (((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
         continuous_const).add
-        ((continuous_subtype_val.comp continuous_fst).mul continuous_const))
+        ((continuous_subtypeVal.comp continuous_fst).mul continuous_const))
     intro p
     exact Or.inl (g.length_pos _ _ p.2.property).ne'
   -- A single local Hom frame handles the jointly varying scalar and section.
@@ -454,7 +454,7 @@ theorem isContinuousOffZeroSymbolFamily_degree (m l : ℝ)
     ((g.length y.2.val.proj y.2.val.snd ^ ((1 - (y.1 : ℝ)) * m + (y.1 : ℝ) * l) : ℝ) : ℂ) •
       (e ⟨y.2.val.proj, a (g.radial y.2)⟩).2
   rw [cosphereExtension_of_ne_zero g _ a _ _ y.2.property]
-  exact (e.linear ℂ hy).2 _ _
+  exact (e.linear ℂ hy).map_smul _ _
 
 /-- Every time of the degree family remains elliptic. -/
 theorem isEllipticGlobalSymbol_degree (m l : ℝ)

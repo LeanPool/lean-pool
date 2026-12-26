@@ -57,7 +57,7 @@ theorem seedSchurPart : SeedSchurPart := by
   have hh (kk : Fin (kS.Ks + 1)) :=
     Construction.Preservation.FullLift.uniform_native_kernel_schur_of_certificates
       X.α X.s X.q X.hα₀ X.hα₁ X.hs₀ X.hs₁ X.hq A.Λ h128 X.ζ X.hζ A.bw hb
-      kk.1 (kk.1 + A.Ds) A.Ds le_rfl kS.cker (fun j _ => hcker j)
+      kk.val (kk.val + A.Ds) A.Ds le_rfl kS.cker (fun j _ => hcker j)
   choose C hC m₀ hm₀ hprice using hh
   let CT : ℝ := 1 + ∑ kk, C kk
   have hCT : 0 < CT := by
@@ -117,11 +117,11 @@ theorem seedSchurPart : SeedSchurPart := by
       (mul_le_of_le_one_left (he _).le hc01)
   have hEE : D.eps seed.level ≤ D.eps (seed.level - 1) :=
     Providers.CascadeInvariants.eps_le_of_le hqD hΛD (Nat.sub_le _ _)
-  have hres (v : CompIn seed.comps) : 0 ≤ compReserve kS v.1 :=
+  have hres (v : CompIn seed.comps) : 0 ≤ compReserve kS v.val :=
     (by positivity : (0 : ℝ) ≤ 2 / ((kS.Hprod : ℝ) + 1)).trans
       (retained_compReserve_ge hHprod (by simp [compGrade, hbirths v]))
-  have hres2 (v : CompIn seed.comps) : compReserve kS v.1 ≤ 2 :=
-    (Construction.Preservation.Buffer.compReserve_le_one kS v.1).trans (by norm_num)
+  have hres2 (v : CompIn seed.comps) : compReserve kS v.val ≤ 2 :=
+    (Construction.Preservation.Buffer.compReserve_le_one kS v.val).trans (by norm_num)
   let ki : Fin (kS.Ks + 1) := ⟨kk, by omega⟩
   have hmki : m₀ ki ≤ ∑ kk, m₀ kk :=
     Finset.single_le_sum (fun kk _ => Nat.zero_le (m₀ kk)) (Finset.mem_univ ki)
@@ -134,8 +134,8 @@ theorem seedSchurPart : SeedSchurPart := by
     (tp + D.termH M) (a + A.T₀) (rhoStar D kS.c₀ seed.level)
     (Ce / B * D.eps (M - 1) ^ A.τe) (seed.mass law) (seed.marker law) hρ0 (hρe.trans hEE) hρe
     (fun v u γ h3 => ((hlength v u γ h3).trans hρe).trans hEE)
-    (fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD law v.1)
-    (fun v => Construction.Preservation.Buffer.birth_compMarker_pos hqD hΛD law v.1) hled w hw
+    (fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD law v.val)
+    (fun v => Construction.Preservation.Buffer.birth_compMarker_pos hqD hΛD law v.val) hled w hw
   have hstep : D.eps (M - 1) ≤ 2 * D.eps (M - 1 - 1) ^ D.q :=
     Scales.epsilon_q_step hqD (hDq ▸ X.hq.2.1) hΛD (by omega)
   have hdec := schur_decay (he (M - 1)).le (he (M - 1 - 1)).le hτ.le hstep

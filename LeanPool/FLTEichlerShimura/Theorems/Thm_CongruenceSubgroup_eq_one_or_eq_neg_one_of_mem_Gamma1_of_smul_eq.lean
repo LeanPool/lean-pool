@@ -84,7 +84,7 @@ theorem sq_trace_lt_four_or_eq_of_smul_eq (γ : SL(2, ℤ)) (τ : ℍ) (hτ : γ
   have hdet : g.val.det = 1 := by
     rw [Matrix.det_fin_two]
     simp only [hgij]
-    have h := γ.2
+    have h := γ.property
     rw [Matrix.det_fin_two] at h
     exact_mod_cast h
   have hdetpos : 0 < g.val.det := by rw [hdet]; exact one_pos
@@ -99,7 +99,7 @@ theorem sq_trace_lt_four_or_eq_of_smul_eq (γ : SL(2, ℤ)) (τ : ℍ) (hτ : γ
     have e01 : γ 0 1 = 0 := by exact_mod_cast h01
     have e10 : γ 1 0 = 0 := by exact_mod_cast h10
     have e0011 : γ 0 0 = γ 1 1 := by exact_mod_cast h00.trans h11.symm
-    have hd := γ.2
+    have hd := γ.property
     rw [Matrix.det_fin_two, e01, e10, ← e0011, mul_zero, sub_zero] at hd
     have hsq : γ 0 0 = 1 ∨ γ 0 0 = -1 := by
       rcases Int.eq_one_or_neg_one_of_mul_eq_one hd with h | h

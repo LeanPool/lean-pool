@@ -388,7 +388,7 @@ theorem exists_integral_norm_integral_piecewise_indicator_sub_le [DecidableEq ι
     by_cases hω : ω ∈ B <;> simp [hω]
   have hcs : DependsOn c ↑s := by
     intro x y hxy
-    have hr : s₀.restrict x = s₀.restrict y := funext fun j => hxy j (hs j.2)
+    have hr : s₀.restrict x = s₀.restrict y := funext fun j => hxy j (hs j.property)
     have hx : x ∈ cylinder s₀ S ↔ y ∈ cylinder s₀ S := by
       simp only [MeasureTheory.cylinder, Set.mem_preimage, hr]
     by_cases hxm : x ∈ cylinder s₀ S

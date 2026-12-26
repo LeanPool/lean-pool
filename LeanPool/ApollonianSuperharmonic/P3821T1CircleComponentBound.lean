@@ -158,7 +158,7 @@ private theorem impossible_pair :
     P3821T1ComponentContours K N hKcompact hNopen hKN p q hp hq hne hpBound
   obtain ⟨m, k, hkN, hkAvoid, hkq, hkp⟩ :=
     P3821T1ComponentContours K N hKcompact hNopen hKN q p hq hp hne.symm hqBound
-  let j : C(Circle, ℂ) := ⟨fun t => (t : ℂ), continuous_subtype_val⟩
+  let j : C(Circle, ℂ) := ⟨fun t => (t : ℂ), continuous_subtypeVal⟩
   rcases P3821T1LoopIndexLaws with ⟨_, hcomp, hhom⟩
   let alphaOf (f : C(Circle, ℂ)) (hfN : Set.range f ⊆ N) : C(Circle, Circle) :=
     phi.comp ⟨fun t => ⟨f t, hfN ⟨t, rfl⟩⟩,
@@ -188,11 +188,11 @@ private theorem impossible_pair :
         have hnorm : ‖H (s, t) - ec (alpha t)‖ < eps := by
           rw [hlinear, norm_mul]
           simp only [Complex.norm_real, Real.norm_eq_abs]
-          have hs : 0 ≤ 1 - (s : ℝ) := by linarith [s.2.2]
+          have hs : 0 ≤ 1 - (s : ℝ) := by linarith [s.property.2]
           rw [abs_of_nonneg hs]
           have herr : ‖f t - ec (alpha t)‖ < eps := by
             simpa [alpha, alphaOf, dist_eq_norm, norm_sub_rev] using happrox
-          have hcoeff : 1 - (s : ℝ) ≤ 1 := by linarith [s.2.1]
+          have hcoeff : 1 - (s : ℝ) ≤ 1 := by linarith [s.property.1]
           calc
             (1 - (s : ℝ)) * ‖f t - ec (alpha t)‖ ≤
                 1 * ‖f t - ec (alpha t)‖ := by gcongr

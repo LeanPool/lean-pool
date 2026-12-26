@@ -41,7 +41,7 @@ theorem exists_large_fixed_choices {G K P : Type*} [Fintype K] [Fintype P]
     rw [Set.ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fun, Nat.cast_pow]
     calc
       _ ≤ (Real.exp R) ^ Fintype.card K := pow_le_pow_left₀ (Nat.cast_nonneg _) hcount _
-      _ = _ := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; ring
   obtain ⟨q, _, S, hsub, hSn, hconst, hsize⟩ := exists_exponential_constant_fiber
     H hH code Set.univ Set.finite_univ (fun _ _ => Set.mem_univ _) hcodeCount
   refine ⟨q, S, hsub, hSn, ?_, ?_⟩
@@ -182,7 +182,7 @@ theorem exists_large_fixed_dependent_choices {G K : Type*} {P : K → Type*}
       _ ≤ ∏ _k : K, Real.exp R :=
         Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun k _ => hcount k)
       _ = (Real.exp R) ^ Fintype.card K := by simp
-      _ = _ := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; ring
   obtain ⟨q, _, S, hsub, hSn, hconst, hsize⟩ := exists_exponential_constant_fiber
     H hH code Set.univ Set.finite_univ (fun _ _ => Set.mem_univ _) hcodeCount
   refine ⟨q, S, hsub, hSn, ?_, ?_⟩

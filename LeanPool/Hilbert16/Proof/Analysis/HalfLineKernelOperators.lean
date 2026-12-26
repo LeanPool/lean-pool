@@ -260,16 +260,16 @@ theorem halfLineKernelOperators :
     filter_upwards [hne] with u hu
     have hc : Continuous (fun t : H ↦ k u * f (clamp ((t : ℝ) - u))) :=
       continuous_const.mul (f.continuous.comp
-        (hclamp.comp (continuous_subtype_val.sub continuous_const)))
+        (hclamp.comp (continuous_subtypeVal.sub continuous_const)))
     cases b
     · exact (continuous_const.mul (f.continuous.comp
-        (hclamp.comp (continuous_subtype_val.add continuous_const)))).continuousAt
+        (hclamp.comp (continuous_subtypeVal.add continuous_const)))).continuousAt
     · rcases lt_or_gt_of_ne hu with hlt | hgt
       · apply hc.continuousAt.congr_of_eventuallyEq
-        filter_upwards [continuous_subtype_val.continuousAt.eventually (lt_mem_nhds hlt)] with t ht
+        filter_upwards [continuous_subtypeVal.continuousAt.eventually (lt_mem_nhds hlt)] with t ht
         simp [F, W, Set.indicator_of_mem, ht.le]
       · apply (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
-        filter_upwards [continuous_subtype_val.continuousAt.eventually (gt_mem_nhds hgt)] with t ht
+        filter_upwards [continuous_subtypeVal.continuousAt.eventually (gt_mem_nhds hgt)] with t ht
         simp [F, W, Set.indicator_of_notMem, not_le.mpr ht]
   have hmass (k : ℝ → ℝ) : 0 ≤ M k := integral_nonneg (fun u ↦ abs_nonneg (k u))
   have hrawbound (b : Bool) (k : ℝ → ℝ) (hk : Integrable k μ) (f : X) (t : H) :

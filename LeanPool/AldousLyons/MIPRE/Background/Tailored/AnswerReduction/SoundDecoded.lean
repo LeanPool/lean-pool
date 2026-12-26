@@ -56,10 +56,10 @@ theorem vars_toMv_subset {F : Type*} [Field F] {n d : ℕ}
   rw [MvPolynomial.mem_support_iff, LowIndDegPoly.toMv, MvPolynomial.coeff_sum] at hm
   obtain ⟨e, -, he⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
   rw [MvPolynomial.coeff_monomial] at he
-  by_cases hem : expFinsupp e = m
+  by_cases hem : m = expFinsupp e
   · rw [ite_eq_left hem] at he
     by_contra hiS
-    rw [← hem, Finsupp.mem_support_iff, expFinsupp_apply] at him
+    rw [hem, Finsupp.mem_support_iff, expFinsupp_apply] at him
     exact him (h e he i hiS)
   · rw [ite_eq_right hem] at he
     exact absurd rfl he
@@ -155,14 +155,14 @@ theorem card_filter_comp_castLE {F : Type*} [Fintype F] [Nonempty F] {m M : ℕ}
   field_simp
 
 theorem decR_alice (x : V.Questions n) (f : PolyR t ht j d L .oracle) :
-    (decR L hLM V n .alice x (restr L .alice f)).1 =
+    (decR L hLM V n .alice x (restr L .alice f)).val =
       (resStr (slotOf (Fin.castLE hLM) (Fin.castLE_injective hLM) Slot.gA
         (f (ocs L .gA)).toMv)).take ((V.tgame n).lenR x) ++
       readBlock ((V.tgame n).lenL x) (resZ (slotOf (Fin.castLE hLM) (Fin.castLE_injective hLM)
         Slot.gLa (f (ocs L .gLa)).toMv)) := rfl
 
 theorem decR_bob (x : V.Questions n) (f : PolyR t ht j d L .oracle) :
-    (decR L hLM V n .bob x (restr L .bob f)).1 =
+    (decR L hLM V n .bob x (restr L .bob f)).val =
       (resStr (slotOf (Fin.castLE hLM) (Fin.castLE_injective hLM) Slot.gB
         (f (ocs L .gB)).toMv)).take ((V.tgame n).lenR x) ++
       readBlock ((V.tgame n).lenL x) (resZ (slotOf (Fin.castLE hLM) (Fin.castLE_injective hLM)
@@ -175,8 +175,8 @@ theorem accepts_decO {prm : PolyTimeFun ℕ (Unary × Unary)} {Cc : V.Questions 
     (y : V.Questions n) {f : PolyR t ht j d L .oracle} (hg : Good j L hLM f)
     (hdn : Dense L hLM (circOf L V n Cc hm y) f) :
     (V.tgame n).Accepts (qA V n y) (qB V n y)
-      (decR L hLM V n .alice (qA V n y) (restr L .alice f)).1
-      (decR L hLM V n .bob (qB V n y) (restr L .bob f)).1 := by
+      (decR L hLM V n .alice (qA V n y) (restr L .alice f)).val
+      (decR L hLM V n .bob (qB V n y) (restr L .bob f)).val := by
   classical
   have hloc : ∀ s, ↑((fun s => (f (ocs L s)).toMv) s).vars ⊆
       Set.range (Fin.castLE hLM ∘ s.emb) := good_vars hg

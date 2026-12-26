@@ -123,7 +123,7 @@ The underlying symmetric multi-index is unchanged; only its ambient order
 bound is enlarged.
 -/
 def castOrder (hkm : k ≤ m) (a : DerivIndex n k) : DerivIndex n m :=
-  ⟨⟨a.1.1, Nat.lt_succ_of_le ((Nat.lt_succ_iff.mp a.1.2).trans hkm)⟩, a.2⟩
+  ⟨⟨a.1.val, Nat.lt_succ_of_le ((Nat.lt_succ_iff.mp a.1.isLt).trans hkm)⟩, a.2⟩
 
 attribute [inherit_doc castOrder] castOrder.eq_1
 
@@ -187,7 +187,7 @@ theorem castOrder_injective (hkm : k ≤ m) :
   intro a b hab
   have hord : a.1 = b.1 := by
     apply Fin.ext
-    exact congrArg (fun c : DerivIndex n m ↦ c.1.1) hab
+    exact congrArg (fun c : DerivIndex n m ↦ c.1.val) hab
   apply Sigma.ext hord
   exact (Sigma.ext_iff.mp hab).2
 

@@ -42,7 +42,7 @@ theorem native_harmonic_observation_finite_law {J : Type*} [Fintype J] [Decidabl
     simpa [K, mulVec, dotProduct] using harmonicGraphMatrix_row G α κ i
   have h := native_harmonic_mode_law K (harmonicGraphMatrix_posDef G hα hκ) hT path hind hH
     (fun _ : J ↦ (1 : ι → ℝ)) (fun _ ↦ α) (fun j ↦ (d j : ℝ)) (fun _ ↦ hOne)
-    (fun _ ↦ hα) (fun j ↦ (d j).2)
+    (fun _ ↦ hα) (fun j ↦ (d j).property)
   have hc : harmonicModeCovariance T (fun _ : J ↦ (1 : ι → ℝ)) (fun _ ↦ α) (fun j ↦ (d j : ℝ)) =
       (Matrix.of fun i j ↦ (T/α) * (Fintype.card ι : ℝ) * Real.exp (-α * |(d j : ℝ) - (d i :
         ℝ)|)) := by
@@ -55,9 +55,9 @@ theorem native_harmonic_observation_finite_law {J : Type*} [Fintype J] [Decidabl
   filter_upwards [path.stateSegment_ae_extend hHp] with w hw
   congr 1
   funext j
-  have hj := hw (d j).1 (d j).2
-  simp only [extendPath, projIcc_of_mem hHp.le (d j).2] at hj
-  change (∑ i, path.stateSegment H w (d j) i) = Call27.linearMode 1 (path.state (d j).1 w)
+  have hj := hw (d j).val (d j).property
+  simp only [extendPath, projIcc_of_mem hHp.le (d j).property] at hj
+  change (∑ i, path.stateSegment H w (d j) i) = Call27.linearMode 1 (path.state (d j).val w)
   rw [hj]
   simp only [Call27.linearMode, Pi.one_apply, one_mul]
 
@@ -98,9 +98,9 @@ theorem native_harmonic_observation_law_eq {Ω' ι' : Type*} [MeasurableSpace Ω
     have hFinite (I : Finset (Horizon (H : ℝ))) :
         P.map (fun w ↦ I.restrict (fun s ↦ Y w s)) = P'.map (fun w ↦ I.restrict (fun s ↦ Y'
           w s)) := by
-      have hF := native_harmonic_observation_finite_law G hα hκ hT path hind hH (fun j : I ↦ j.1)
+      have hF := native_harmonic_observation_finite_law G hα hκ hT path hind hH (fun j : I ↦ j.val)
       have hF' := native_harmonic_observation_finite_law G' hα hκ' hT path' hind' hH (fun j
-        : I ↦ j.1)
+        : I ↦ j.val)
       rw [hN] at hF
       have h1 := (hasLaw_map (WithLp.measurable_ofLp 2 (I → ℝ)).aemeasurable).comp hF
       have h2 := (hasLaw_map (WithLp.measurable_ofLp 2 (I → ℝ)).aemeasurable).comp hF'

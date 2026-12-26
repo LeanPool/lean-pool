@@ -86,9 +86,9 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
     let f : ↥{y : SupportTerm E.lab E.arity (TiledOrder J₀ H) |
         Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y ∧ termSupport y ⊆ X} →
         {y : SupportTerm E.lab E.arity (TiledOrder J₀ H) // termSupport y ⊆ X} :=
-      fun y => ⟨y.1, y.2.2⟩
+      fun y => ⟨y.val, y.property.2⟩
     have hf : Function.Injective f := fun a b h => by
-      have h1 : (f a).1 = (f b).1 := congrArg (fun x => x.1) h
+      have h1 : (f a).val = (f b).val := congrArg (fun x => x.val) h
       exact Subtype.ext h1
     exact (Cardinal.mk_le_of_injective hf).trans
       ((mk_terms_le X).trans (max_le (max_le hXc (hGl _)) (hG0 _)))

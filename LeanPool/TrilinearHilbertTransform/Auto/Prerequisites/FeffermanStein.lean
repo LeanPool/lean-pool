@@ -731,9 +731,9 @@ theorem hlBallAverage_le_iSup_rat_gt (hfin : ∀ (x : X) (r : ℝ), μ (closedBa
       exact ⟨fun h => le_of_forall_lt_rat_imp_le fun q hq => h q hq,
         fun h q hq => h.trans (le_of_lt hq)⟩
     · intro q₁ q₂
-      refine ⟨⟨min q₁.1 q₂.1, ?_⟩, ?_, ?_⟩
+      refine ⟨⟨min q₁.val q₂.val, ?_⟩, ?_, ?_⟩
       · rw [Rat.cast_min]
-        exact lt_min q₁.2 q₂.2
+        exact lt_min q₁.property q₂.property
       · exact closedBall_subset_closedBall (by rw [Rat.cast_min]; exact min_le_left _ _)
       · exact closedBall_subset_closedBall (by rw [Rat.cast_min]; exact min_le_right _ _)
     · obtain ⟨q, hq⟩ := exists_rat_gt r
@@ -747,10 +747,10 @@ theorem hlBallAverage_le_iSup_rat_gt (hfin : ∀ (x : X) (r : ℝ), μ (closedBa
     _ ≤ ⨆ q : {q : ℚ // r < q}, (μ (closedBall x (q : ℝ)))⁻¹ *
           ∫⁻ y in closedBall x (q : ℝ), ‖f y‖ₑ ∂μ :=
         iSup_mono fun q => mul_le_mul_right
-          (lintegral_mono_set (closedBall_subset_closedBall (le_of_lt q.2))) _
+          (lintegral_mono_set (closedBall_subset_closedBall (le_of_lt q.property))) _
     _ ≤ ⨆ (q : ℚ) (_ : r < q), (μ (closedBall x (q : ℝ)))⁻¹ *
           ∫⁻ y in closedBall x (q : ℝ), ‖f y‖ₑ ∂μ :=
-        iSup_le fun q => le_iSup₂_of_le q.1 q.2 le_rfl
+        iSup_le fun q => le_iSup₂_of_le q.val q.property le_rfl
 
 /-- Rational radii suffice: `M f(x) = sup_{q ∈ ℚ} μ(B(x,q))⁻¹ ∫_{B(x,q)} ‖f‖` (if balls have
 finite measure). -/

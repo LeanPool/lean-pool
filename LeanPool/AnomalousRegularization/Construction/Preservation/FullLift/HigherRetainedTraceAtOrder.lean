@@ -185,19 +185,19 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem weightedNorm_own_components {S T : Finset Comp} (hST : S ⊆ T)
     (q ρ : ℝ) (Λ : ℕ) (law : BirthLaw) (w : Comp → ℝ) {K : ℕ}
-    (X : ∀ c : CompIn T, TorusHk K (hr c.1.root))
-    (hzero : ∀ c, c.1 ∉ S → X c = 0) :
-    weightedNorm ρ (fun c : CompIn T => compMass q Λ law c.1) (fun c => w c.1) X =
-      weightedNorm ρ (fun v : CompIn S => compMass q Λ law v.1) (fun v => w v.1)
-        (fun v => X ⟨v.1, hST v.2⟩) := by
+    (X : ∀ c : CompIn T, TorusHk K (hr c.val.root))
+    (hzero : ∀ c, c.val ∉ S → X c = 0) :
+    weightedNorm ρ (fun c : CompIn T => compMass q Λ law c.val) (fun c => w c.val) X =
+      weightedNorm ρ (fun v : CompIn S => compMass q Λ law v.val) (fun v => w v.val)
+        (fun v => X ⟨v.val, hST v.property⟩) := by
   unfold weightedNorm massNormSq
   congr 1
   apply finite_own_component_sum hST
   intro c hc
   dsimp only
   rw [hzero c hc]
-  change (compMass q Λ law c.1 / w c.1 ^ 2)⁻¹ *
-    factorialNormSq ρ (0 : JetL2 (volume.restrict AVenhance.unitCube) K (hr c.1.root)) = 0
+  change (compMass q Λ law c.val / w c.val ^ 2)⁻¹ *
+    factorialNormSq ρ (0 : JetL2 (volume.restrict AVenhance.unitCube) K (hr c.val.root)) = 0
   rw [← CycleComparison.Coarse.norm_fjet_sq, CycleComparison.Coarse.fjet_zero,
     norm_zero, zero_pow (by decide : 2 ≠ 0), mul_zero]
 
@@ -218,22 +218,23 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 theorem readout_component_factorial_square_le {S S' : Finset Comp} {K : ℕ}
     (m : ℕ) (E η ρ C w : ℝ) (hE : 0 ≤ E) (hw : 0 ≤ w)
     (z : CompIn S' → ℝ) (hz : ∀ c, 0 < z c) (v : CompIn S)
-    (hentry : ∀ c : CompIn S', compParent m c.1 = v.1 →
-      w / z c * E ^ (η * (compWord m c.1).length) ≤ 1)
-    (hfiber : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v.1).card ≤ C)
-    (X : ∀ c : CompIn S', TorusHk K (hr c.1.root)) :
+    (hentry : ∀ c : CompIn S', compParent m c.val = v.val →
+      w / z c * E ^ (η * (compWord m c.val).length) ≤ 1)
+    (hfiber : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val = v.val).card
+      ≤ C)
+    (X : ∀ c : CompIn S', TorusHk K (hr c.val.root)) :
     w ^ 2 * factorialNormSq ρ (succReadout m E η K X v).val ≤
-      C * ∑ c : CompIn S', if compParent m c.1 = v.1 then
+      C * ∑ c : CompIn S', if compParent m c.val = v.val then
         z c ^ 2 * factorialNormSq ρ (X c).val else 0 := by
-  have hs := weighted_parent_component_square_le (fun c : CompIn S' => compParent m c.1)
-    v.1 (fun c => E ^ (η * (compWord m c.1).length))
+  have hs := weighted_parent_component_square_le (fun c : CompIn S' => compParent m c.val)
+    v.val (fun c => E ^ (η * (compWord m c.val).length))
     (fun c => Real.sqrt (factorialNormSq ρ (X c).val))
     (Real.sqrt (factorialNormSq ρ (succReadout m E η K X v).val)) w C z
     (Real.sqrt_nonneg _) hw hz (fun _ => Real.sqrt_nonneg _)
     (readout_factorial_amplitude m E η ρ hE X v) hentry hfiber
-  have he : (∑ c : CompIn S', if compParent m c.1 = v.1 then
+  have he : (∑ c : CompIn S', if compParent m c.val = v.val then
       (z c * Real.sqrt (factorialNormSq ρ (X c).val)) ^ 2 else 0) =
-      ∑ c : CompIn S', if compParent m c.1 = v.1 then
+      ∑ c : CompIn S', if compParent m c.val = v.val then
         z c ^ 2 * factorialNormSq ρ (X c).val else 0 := by
     apply Finset.sum_congr rfl
     intro c _
@@ -425,22 +426,22 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem readout_classicalRep {S S' : Finset Comp} {K r : ℕ} (hrK : r ≤ K)
-    (m : ℕ) (E η : ℝ) (X : ∀ c : CompIn S', TorusHk K (hr c.1.root))
-    (a : ∀ c : CompIn S', Vec 2 → hr c.1.root)
+    (m : ℕ) (E η : ℝ) (X : ∀ c : CompIn S', TorusHk K (hr c.val.root))
+    (a : ∀ c : CompIn S', Vec 2 → hr c.val.root)
     (hrep : ∀ c, IsClassicalRep (X c) (a c) r) (v : CompIn S) :
     IsClassicalRep (succReadout m E η K X v)
-      (fun x => ∑ c : CompIn S', if h : compParent m c.1 = v.1 then
-        E ^ (η * (compWord m c.1).length) •
-          cast (congrArg hr ((compParent_root m c.1).symm.trans (congrArg Comp.root h))) (a c x)
+      (fun x => ∑ c : CompIn S', if h : compParent m c.val = v.val then
+        E ^ (η * (compWord m c.val).length) •
+          cast (congrArg hr ((compParent_root m c.val).symm.trans (congrArg Comp.root h))) (a c x)
         else 0) r := by
   classical
   unfold succReadout
   apply classicalRep_sum hrK
   intro c
-  by_cases h : compParent m c.1 = v.1
+  by_cases h : compParent m c.val = v.val
   · simp only [h, ↓reduceDIte]
     exact classicalRep_smul _ _
-      (classicalRep_rootCast ((compParent_root m c.1).symm.trans (congrArg Comp.root h))
+      (classicalRep_rootCast ((compParent_root m c.val).symm.trans (congrArg Comp.root h))
         (X c) (a c) (hrep c)) _
   · simp only [h, ↓reduceDIte]
     exact classicalRep_zero hrK
@@ -466,8 +467,8 @@ theorem native_kernel_schur_of_marked_ledger
     (hc : ∀ j, j + 2 ≤ Dm → 0 ≤ c j)
     (hprice : ∀ v u γ,
       (∑ d : ↥(Finset.Icc 2 Dm),
-        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.1)).toReal * c (d.1 - 2)) /
-          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.1 - 2))) ≤
+        ((coefficientSeminorm ρ n a b (G.physCoeff v u γ d.val)).toReal * c (d.val - 2)) /
+          (ν * (G.kernelOf P seedK freshK v u γ).width ^ (d.val - 2))) ≤
         A * (‖(G.fam.identity v u γ).map‖ * (G.fam.identity v u γ).record.size *
           constituentPrice (G.fam.identity v u γ).record))
     (hledger : markedLedger π marker G.fam ≤ Sbound) :
@@ -475,8 +476,8 @@ theorem native_kernel_schur_of_marked_ledger
       SchurBound (A * Sbound)
         (kernelSchurMatrix ν ρ (fun v => π v / w v ^ 2) n Dm a b c
           (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-          (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-          (fun v u γ d => G.physCoeff v u γ d.1)) := by
+          (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+          (fun v u γ d => G.physCoeff v u γ d.val)) := by
   have hpriced := priced_record_ledger_schur G.fam π marker hπ hmarker Sbound hledger
   intro w hw
   apply native_kernel_schur_bound_of_priced_identity_prices G P seedK freshK ν ρ a b A Sbound
@@ -502,17 +503,17 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem ordinary_input_from_marked (G : GenStage D hr Dm b j₀)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (law : BirthLaw) (hiota : 0 ≤ law.iota)
-    {K : ℕ} (ρ : ℝ) (f : ∀ v : CompIn G.comps, TorusHk K (hr v.1.root))
+    {K : ℕ} (ρ : ℝ) (f : ∀ v : CompIn G.comps, TorusHk K (hr v.val.root))
     {A : ℝ} (hf : weightedNorm ρ (G.mass law) (G.marker law) f ≤ A) :
     weightedNorm ρ (G.mass law) (fun _ => 1) f ≤ A := by
   apply le_trans _ hf
   apply weightedNorm_mono ρ (G.mass law) (fun _ => 1) (G.marker law)
   · intro v
-    exact Buffer.birth_compMass_pos hq hΛ law v.1
+    exact Buffer.birth_compMass_pos hq hΛ law v.val
   · intro _
     exact zero_le_one
   · intro v
-    exact compMarker_one_le hq hΛ law hiota v.1
+    exact compMarker_one_le hq hΛ law hiota v.val
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -652,7 +653,7 @@ theorem gradient_rootCast {r r' K : ℕ} (h : r = r') (X : TorusHk (K + 1) (hr r
 omit [∀ (r : ℕ), BorelSpace (hr r)] [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [(r : ℕ) →
   MeasurableSpace (hr r)] in
 theorem readout_gradient_tensor {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η : ℝ)
-    (X : ∀ c : CompIn S', TorusHk (K + 1) (hr c.1.root)) (v : CompIn S) :
+    (X : ∀ c : CompIn S', TorusHk (K + 1) (hr c.val.root)) (v : CompIn S) :
     torusGradientTensor (succReadout m E η (K + 1) X v) =
       succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) m E η K
         (fun c => torusGradientTensor (X c)) v := by
@@ -664,7 +665,7 @@ theorem readout_gradient_tensor {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η :
   intro c _
   split_ifs with h
   · rw [map_smul, torusGradientTensorCLM_apply,
-      gradient_rootCast ((compParent_root m c.1).symm.trans (congrArg Comp.root h))]
+      gradient_rootCast ((compParent_root m c.val).symm.trans (congrArg Comp.root h))]
   · exact map_zero _
 
 end AVRegularity.Construction.Preservation.FullLift
@@ -749,22 +750,22 @@ theorem common_preparation_retained_trace_norm {D : OCData} {Dm j₀ : ℕ} {b :
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G Gr : GenStage D hr Dm b j₀)
     {cr Q CQ C : ℝ} {p Nout Naux m : ℕ} {s tf tp : ℝ}
     (hlevel : G.level = m) (hST : G.comps ⊆ Gr.comps)
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ C p Nout Naux s tf tp Preg)
-    (w : Comp → ℝ) (hw : ((fun v : CompIn G.comps => w v.1) = fun _ => 1) ∨
-      (fun v : CompIn G.comps => w v.1) = G.marker law)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ)
-    (hf : weightedNorm 1 (G.mass law) (fun v => w v.1) f ≤ Ain)
-    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.1.root))
+    (w : Comp → ℝ) (hw : ((fun v : CompIn G.comps => w v.val) = fun _ => 1) ∨
+      (fun v : CompIn G.comps => w v.val) = G.marker law)
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ)
+    (hf : weightedNorm 1 (G.mass law) (fun v => w v.val) f ≤ Ain)
+    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.val.root))
     (htrace : IsRetainedTrace G Gr m p tp (Preg f) Y0) :
-    weightedNorm (rhoEnh D cr G.level) (Gr.mass law) (fun c => w c.1) Y0 ≤ C * Ain := by
-  let Qh : ∀ v : CompIn G.comps, TorusHk Naux (hr v.1.root) :=
-    fun v => Y0 ⟨v.1, hST v.2⟩
+    weightedNorm (rhoEnh D cr G.level) (Gr.mass law) (fun c => w c.val) Y0 ≤ C * Ain := by
+  let Qh : ∀ v : CompIn G.comps, TorusHk Naux (hr v.val.root) :=
+    fun v => Y0 ⟨v.val, hST v.property⟩
   have hQ : ∀ v, IsCovImage (covPolyQ (covPrimitive D G.level tp) p) (Preg f v) (Qh v) := by
     intro v
-    simpa only [hlevel, Qh] using htrace.1 ⟨v.1, hST v.2⟩ v.2
-  have hb := (hprep.2.2.2.2 (fun v => w v.1) hw f).2.2.2 Ain hf Qh hQ
+    simpa only [hlevel, Qh] using htrace.1 ⟨v.val, hST v.property⟩ v.property
+  have hb := (hprep.2.2.2.2 (fun v => w v.val) hw f).2.2.2 Ain hf Qh hQ
   have he := weightedNorm_own_components hST D.q (rhoEnh D cr G.level) D.Λ law w Y0 htrace.2
   exact he.trans_le hb
 end
@@ -811,11 +812,11 @@ theorem higher_readout_covariance_input_exists {S S' : Finset Comp}
     (D : OCData) (m p Naux R s : ℕ) (hNR : Naux ≤ R)
     (hreserve : max (Naux - 2 * p) s + 2 * p + 2 ≤ R)
     (η tp tf : ℝ) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
-    (Y : ∀ c : CompIn S', ℝ → TorusHk Naux (hr c.1.root))
-    (Yhi : ∀ c : CompIn S', ℝ → TorusHk R (hr c.1.root))
+    (Y : ∀ c : CompIn S', ℝ → TorusHk Naux (hr c.val.root))
+    (Yhi : ∀ c : CompIn S', ℝ → TorusHk R (hr c.val.root))
     (heq : ∀ c, ∀ t ∈ Set.Icc tp tf, Y c t = truncateTorusHk hNR (Yhi c t)) :
-    ∃ (PZ : ∀ v : CompIn S, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (a : ℝ → Vec 2 → ∀ v : CompIn S, hr v.1.root),
+    ∃ (PZ : ∀ v : CompIn S, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (a : ℝ → Vec 2 → ∀ v : CompIn S, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc tp tf,
         IsCovImage (covPolyP (covPrimitive D m t) p)
           (succReadout m (D.eps (m - 1)) η Naux (fun c => Y c t) v) (PZ v t) ∧
@@ -824,7 +825,7 @@ theorem higher_readout_covariance_input_exists {S S' : Finset Comp}
   classical
   let q := max (Naux - 2 * p) s
   have hex (v : CompIn S) (t : ℝ) :
-      ∃ (W : TorusHk q (hr v.1.root)) (a : Vec 2 → hr v.1.root),
+      ∃ (W : TorusHk q (hr v.val.root)) (a : Vec 2 → hr v.val.root),
         IsCovImage (covPolyP (covPrimitive D m t) p)
           (succReadout m (D.eps (m - 1)) η R (fun c => Yhi c t) v) W ∧
         IsClassicalRep W a q := by
@@ -911,18 +912,18 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 theorem retained_trace_higher_exists_at_order (G Gr : GenStage D hr Dm b j₀) (m p : ℕ) (tp : ℝ)
     {Naux Nout R : ℕ} (hNR : Naux ≤ R) (hreserve : R + 2 * p + 2 ≤ Nout)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
-    (h : ∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))
-    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.1.root))
+    (h : ∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))
+    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.val.root))
     (htrace : IsRetainedTrace G Gr m p tp h Y0) :
-    ∃ Yhi : ∀ c : CompIn Gr.comps, TorusHk R (hr c.1.root),
+    ∃ Yhi : ∀ c : CompIn Gr.comps, TorusHk R (hr c.val.root),
       IsRetainedTrace G Gr m p tp h Yhi ∧
       ∀ c, truncateTorusHk hNR (Yhi c) = Y0 c := by
   classical
-  let A (c : CompIn Gr.comps) (hc : c.1 ∈ G.comps) :=
+  let A (c : CompIn Gr.comps) (hc : c.val ∈ G.comps) :=
     higher_covariance_Q_trace_at_order p hNR hreserve (covPrimitive D m tp)
-      (native_covPrimitive_entry_symm D hΛ hζ m tp) (h ⟨c.1, hc⟩) (Y0 c) (htrace.1 c hc)
-  let Yhi (c : CompIn Gr.comps) : TorusHk R (hr c.1.root) :=
-    if hc : c.1 ∈ G.comps then Classical.choose (A c hc) else 0
+      (native_covPrimitive_entry_symm D hΛ hζ m tp) (h ⟨c.val, hc⟩) (Y0 c) (htrace.1 c hc)
+  let Yhi (c : CompIn Gr.comps) : TorusHk R (hr c.val.root) :=
+    if hc : c.val ∈ G.comps then Classical.choose (A c hc) else 0
   refine ⟨Yhi, ⟨?_, ?_⟩, ?_⟩
   · intro c hc
     dsimp only [Yhi]
@@ -932,7 +933,7 @@ theorem retained_trace_higher_exists_at_order (G Gr : GenStage D hr Dm b j₀) (
     dsimp only [Yhi]
     simp only [hc, ↓reduceDIte]
   · intro c
-    by_cases hc : c.1 ∈ G.comps
+    by_cases hc : c.val ∈ G.comps
     · dsimp only [Yhi]
       simp only [hc, ↓reduceDIte]
       exact (Classical.choose_spec (A c hc)).2

@@ -89,11 +89,14 @@ theorem schwartz_toLp_comp_measurePreserving
     (q : X ≃L[ℝ] Y) (hq : MeasurePreserving q μ ν) (v : 𝓢(Y, V)) (p : ℝ≥0∞) :
     (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ q v).toLp p μ =
       Lp.compMeasurePreserving q hq (v.toLp p ν) := by
+  by_cases hp : p = 0
+  · subst p
+    simp
   apply Lp.ext
-  filter_upwards [(SchwartzMap.compCLMOfContinuousLinearEquiv ℂ q v).coeFn_toLp p μ,
+  filter_upwards [(SchwartzMap.compCLMOfContinuousLinearEquiv ℂ q v).coeFn_toLp hp μ,
     Lp.coeFn_compMeasurePreserving (v.toLp p ν) hq,
-    hq.quasiMeasurePreserving.ae (v.coeFn_toLp p ν)] with x hx hp hv
-  exact hx.trans (hv.symm.trans hp.symm)
+    hq.quasiMeasurePreserving.ae (v.coeFn_toLp hp ν)] with x hx hcomp hv
+  exact hx.trans (hv.symm.trans hcomp.symm)
 
 /-- Applying a bounded linear map to a Schwartz function gives the same pointwise map on `Lp`. -/
 theorem schwartz_toLp_postcompCLM
@@ -104,10 +107,13 @@ theorem schwartz_toLp_postcompCLM
     {μ : Measure X} [μ.HasTemperateGrowth] (R : V →L[ℂ] W) (v : 𝓢(X, V))
     (p : ℝ≥0∞) :
     (SchwartzMap.postcompCLM R v).toLp p μ = R.compLp (v.toLp p μ) := by
+  by_cases hp : p = 0
+  · subst p
+    simp only [SchwartzMap.toLp_zero, ContinuousLinearMap.compLp, LipschitzWith.compLp_zero]
   apply Lp.ext
-  filter_upwards [(SchwartzMap.postcompCLM R v).coeFn_toLp p μ,
-    R.coeFn_compLp (v.toLp p μ), v.coeFn_toLp p μ] with x hx hp hv
-  exact hx.trans ((congrArg R hv.symm).trans hp.symm)
+  filter_upwards [(SchwartzMap.postcompCLM R v).coeFn_toLp hp μ,
+    R.coeFn_compLp (v.toLp p μ), v.coeFn_toLp hp μ] with x hx hcomp hv
+  exact hx.trans ((congrArg R hv.symm).trans hcomp.symm)
 
 /-- A finite reconstruction of a Schwartz function bounds its `Lp` norm. -/
 theorem schwartz_norm_toLp_le_sum_of_postcomp
@@ -307,7 +313,7 @@ theorem norm_sobolevZero_family_sq {m : ℕ}
   -- Joint Schwartz coordinates have integrable squared norms, so every finite sum is legitimate.
   have hInt (j : Fin L.size) :
       Integrable (fun p : X × Y ↦ ‖f j p‖ ^ 2) ((volume : Measure X).prod volume) := by
-    have h := ((f j).memLp 2 ((volume : Measure X).prod volume)).norm_rpow
+    have h := ((f j).memLp 2 (by norm_num) ((volume : Measure X).prod volume)).norm_rpow
       (by norm_num) (by norm_num)
     exact memLp_one_iff_integrable.mp (by simpa using h)
   have hIter (j : Fin L.size) : Integrable (fun x : X ↦ ∫ y : Y, ‖f j (x, y)‖ ^ 2) :=

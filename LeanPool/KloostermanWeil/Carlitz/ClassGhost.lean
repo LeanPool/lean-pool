@@ -33,12 +33,12 @@ lemma conjCarrier_card_eq_minpoly_natDegree
     [Fintype c.carrier] :
     Fintype.card c.carrier = c.minpoly.natDegree := by
   let e : c.carrier ≃ c.minpoly.rootSet (Ext p n) := {
-    toFun x := ⟨x.1, by
+    toFun x := ⟨x.val, by
       rw [c.rootSet_minpoly_eq_carrier]
-      exact x.2⟩
-    invFun x := ⟨x.1, by
+      exact x.property⟩
+    invFun x := ⟨x.val, by
       rw [← c.rootSet_minpoly_eq_carrier]
-      exact x.2⟩
+      exact x.property⟩
     left_inv x := by apply Subtype.ext; rfl
     right_inv x := by apply Subtype.ext; rfl
   }
@@ -56,7 +56,7 @@ lemma minpoly_eq_class_minpoly
     (y : c.carrier) :
     minpoly (Fp p) (y : Ext p n) = c.minpoly := by
   have hy : ConjRootClass.mk (Fp p) (y : Ext p n) = c :=
-    ConjRootClass.mem_carrier.mp y.2
+    ConjRootClass.mem_carrier.mp y.property
   calc
     minpoly (Fp p) (y : Ext p n) =
         (ConjRootClass.mk (Fp p) (y : Ext p n)).minpoly := by
@@ -139,7 +139,7 @@ theorem Kext_eq_classGhost
     apply Fintype.sum_eq_zero
     intro y
     have hy0 : (y : Ext p n) = 0 :=
-      (ConjRootClass.mk_eq_zero_iff (K := Fp p) (y : Ext p n)).mp y.2
+      (ConjRootClass.mk_eq_zero_iff (K := Fp p) (y : Ext p n)).mp y.property
     simp [hy0]
   · rw [ite_eq_right hc]
     calc
@@ -157,7 +157,7 @@ theorem Kext_eq_classGhost
             intro hy0
             have hyc :
                 ConjRootClass.mk (Fp p) (y : Ext p n) = c :=
-              ConjRootClass.mem_carrier.mp y.2
+              ConjRootClass.mem_carrier.mp y.property
             rw [hy0, ConjRootClass.mk_zero] at hyc
             exact hc hyc.symm
           rw [ite_eq_right hyne]

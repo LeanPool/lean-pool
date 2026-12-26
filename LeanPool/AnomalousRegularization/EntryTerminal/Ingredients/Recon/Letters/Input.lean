@@ -98,11 +98,11 @@ structure ReconMeanLetters
       cker j₀ M) (kc : ℕ) where
   /-- The Eulerian diagonal mean coefficients at the admissible derivative orders. -/
   AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
   /-- The Eulerian edge mean coefficients indexed by depth, components and derivative order. -/
   CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-      (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+      (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
   /-- The matrix of edge contribution bounds in the mean system. -/
   Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ
   /-- The common normalized constant of the mean coefficients. -/
@@ -129,7 +129,7 @@ structure ReconMeanLetters
     ENNReal.ofReal (Real.sqrt ((c.Gw.mass c.lawW) u / (c.Gw.mass c.lawW) v)) *
       ∑ d : Finset.Icc 2 (A.NT + A.Dt), coefficientSeminorm (rRho c) (rNc A kc) c.tp (c.tp + rTobs
         c) (CE r v u d) *
-        (ENNReal.ofReal ((c.D.κ (M - 1)) * (rRho c) ^ (d.1 - 2)))⁻¹
+        (ENNReal.ofReal ((c.D.κ (M - 1)) * (rRho c) ^ (d.val - 2)))⁻¹
       ≤ ENNReal.ofReal (Cstar ^ r * (Aedge ^ r) v u)
 
   presentation :
@@ -256,7 +256,7 @@ private theorem geometry_before_deadline :
     a := a, B₀ := B₀, lam := lam
     window := hdl.le, rho_pos := hrpos, B_pos := hB, D_ge := hDm
     mass_pos := fun v => Construction.Preservation.Buffer.birth_compMass_pos
-      (hq ▸ X.hq.1) (hΛD' ▸ h128) c.lawW v.1
+      (hq ▸ X.hq.1) (hΛD' ▸ h128) c.lawW v.val
     drift_bdd := hbdd c.tp (c.tp + rTobs c)
     drift_meas := hmeas c.tp (c.tp + rTobs c)
     drift_smooth := fun t _ => hsmooth t
@@ -312,13 +312,13 @@ structure ReconMeanBudget
       cker j₀ M) (kc : ℕ) where
   /-- The Eulerian diagonal mean coefficients at the admissible derivative orders. -/
   AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
   /-- The Eulerian edge mean coefficients indexed by depth, components and derivative order. -/
   CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-      (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+      (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
   /-- The cell mean lift coefficients indexed by pulse, depth and degree. -/
-  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.1.root)
+  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.val.root)
   /-- The price for the chart transfer of the mean lift. -/
   transferCost : ℝ
   /-- The physical masked edge majorant of the mean coefficients. -/
@@ -344,17 +344,17 @@ structure ReconMeanBudget
   diagonal_bound :
     ∑ d : Finset.Icc 2 (A.NT + A.Dt),
       coefficientSeminorm (rRho c) (rNc A kc) c.tp (c.tp + rTobs c) (AD d) *
-        (ENNReal.ofReal (c.D.κ (M - 1) * rRho c ^ (d.1 - 2)))⁻¹ ≤
+        (ENNReal.ofReal (c.D.κ (M - 1) * rRho c ^ (d.val - 2)))⁻¹ ≤
       ENNReal.ofReal diagonalCost
   edge_bound : ∀ r ∈ Finset.Icc 1 A.dW, ∀ v u,
     ENNReal.ofReal (Real.sqrt ((c.Gw.mass c.lawW) u / (c.Gw.mass c.lawW) v)) *
       ((∑ d : Finset.Icc 2 (A.NT + A.Dt),
         coefficientSeminorm (ocEpsilon c.D.q c.D.Λ (M - 1)) (rNc A kc)
           c.tp (c.tp + rTobs c) (CE r v u d) *
-          (ENNReal.ofReal (c.D.κ (M - 1) * ocEpsilon c.D.q c.D.Λ (M - 1) ^ (d.1 - 2)))⁻¹) +
+          (ENNReal.ofReal (c.D.κ (M - 1) * ocEpsilon c.D.q c.D.Λ (M - 1) ^ (d.val - 2)))⁻¹) +
       ∑ d : Finset.Icc 2 (A.NT + A.Dt),
         coefficientSeminorm (rRho c) (rNc A kc) c.tp (c.tp + rTobs c) (CE r v u d) *
-          (ENNReal.ofReal (c.D.κ (M - 1) * rRho c ^ (d.1 - 2)))⁻¹) ≤
+          (ENNReal.ofReal (c.D.κ (M - 1) * rRho c ^ (d.val - 2)))⁻¹) ≤
       ENNReal.ofReal (edgeCost *
         (Real.sqrt ((c.Gw.mass c.lawW) u / (c.Gw.mass c.lawW) v) *
           (CycleComparison.Coarse.maskedEdgeMatrix (familyAdj c.Gw.actualFamily) physicalEdge ^ r)
@@ -515,7 +515,7 @@ abbrev reconAD (Lsc : ℤ → (n d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 
     (rSeqStart c) (rSeqEnd c) Lsc (ocRefFlux c.D.α c.D.q c.D.Λ c.D.ζ M (c.D.κ M))
 
 /-- The explicit positive-grade letter of the reconstruction window. -/
-abbrev reconCE (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.1.root)) :=
+abbrev reconCE (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.val.root)) :=
   ceLetter (ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
     (fun k => c.Gw.actualFamily.weight (oddSlotOf k))
     (ocEll c.D.q c.D.Λ M (c.D.κ M) ^ 2) (rRho c)
@@ -534,7 +534,7 @@ structure ReconPulseModel (kc : ℕ) (p : ReconPulseInput c kc) where
   /-- The transfer constant in the actual mean representation. -/
   C₁ : ℝ
   /-- The pulse mean coefficients indexed by depth and degree. -/
-  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.1.root)
+  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.val.root)
   /-- The scalar reading of the diagonal cell means indexed by derivative words. -/
   Lsc : ℤ → (n d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 → ℝ → Vec 2 → ℝ
   pulse : ∀ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c),
@@ -597,8 +597,10 @@ theorem reconPulseModel_of_input
     simp only [rNc]
     omega
   obtain ⟨C₂, hC₂, hletters⟩ := exists_pulseLetters A.NT p.K p.L p.L A.Dt A.dW p.CG p.Cw p.Cj
+  have : Nonempty (ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.val.root)) :=
+    ⟨fun _ _ _ _ _ _ _ _ _ => 0⟩
   choose! Lb hLb using fun k (hk : k ∈ ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c)) =>
-    hletters (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+    hletters (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
       (rLiftData c k) (c.Gw.mass c.lawW) (rSeqStart c k) (rSeqEnd c k)
       (ocEpsilon c.D.q c.D.Λ M) (c.D.κ M) (c.D.κ (M - 1)) (rRho c)
       (ocEpsilon c.D.q c.D.Λ (M - 1)) (ocEll c.D.q c.D.Λ M (c.D.κ M))
@@ -618,7 +620,7 @@ theorem reconPulseModel_of_input
   have hreg : (((rNc A kc : ℕ) : ℕ∞) : WithTop ℕ∞) ≤ (((p.K + 1 : ℕ) : ℕ∞) : WithTop ℕ∞) := by
     exact_mod_cast p.order
   obtain ⟨Lsc, -, hscC, hread, hAM⟩ := hmeans (ι := CompIn c.Gw.comps)
-    (h := fun v => ScalarH v.1.root)
+    (h := fun v => ScalarH v.val.root)
     (ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
     (fun k => c.Gw.actualFamily.weight (oddSlotOf k)) c.tp (c.tp + rTobs c)
     (ocEll c.D.q c.D.Λ M (c.D.κ M) ^ 2) (rRho c)
@@ -761,10 +763,10 @@ theorem recon_positive_mean_budget (kc : ℕ) (p : ReconPulseInput c kc)
       ((∑ d : Finset.Icc 2 (A.NT + A.Dt),
         coefficientSeminorm (ocEpsilon c.D.q c.D.Λ (M - 1)) (rNc A kc)
           c.tp (c.tp + rTobs c) ((reconCE c m.Lb r v u d)) *
-          (ENNReal.ofReal (c.D.κ (M - 1) * ocEpsilon c.D.q c.D.Λ (M - 1) ^ (d.1 - 2)))⁻¹) +
+          (ENNReal.ofReal (c.D.κ (M - 1) * ocEpsilon c.D.q c.D.Λ (M - 1) ^ (d.val - 2)))⁻¹) +
       ∑ d : Finset.Icc 2 (A.NT + A.Dt),
         coefficientSeminorm (rRho c) (rNc A kc) c.tp (c.tp + rTobs c) ((reconCE c m.Lb r v u d)) *
-          (ENNReal.ofReal (c.D.κ (M - 1) * rRho c ^ (d.1 - 2)))⁻¹) ≤
+          (ENNReal.ofReal (c.D.κ (M - 1) * rRho c ^ (d.val - 2)))⁻¹) ≤
       ENNReal.ofReal (C *
         (Real.sqrt ((c.Gw.mass c.lawW) u / (c.Gw.mass c.lawW) v) *
           (CycleComparison.Coarse.maskedEdgeMatrix (familyAdj c.Gw.actualFamily) (reconPhysicalEdge
@@ -818,7 +820,7 @@ theorem recon_diagonal_mean_budget (kc : ℕ) (p : ReconPulseInput c kc)
     (hfamily : ReconFamilyAt c ℓfamily) :
     ∃ C : ℝ, ∑ d : Finset.Icc 2 (A.NT + A.Dt),
       coefficientSeminorm (rRho c) (rNc A kc) c.tp (c.tp + rTobs c) (reconAD c m.Lsc d) *
-        (ENNReal.ofReal (c.D.κ (M - 1) * rRho c ^ (d.1 - 2)))⁻¹ ≤ ENNReal.ofReal C := by
+        (ENNReal.ofReal (c.D.κ (M - 1) * rRho c ^ (d.val - 2)))⁻¹ ≤ ENNReal.ofReal C := by
   classical
   obtain ⟨hα, hq, hΛD, hζ, hseq, hband, -⟩ := c.data
   have hΛ1 : 1 ≤ c.D.Λ := hΛD ▸ (by omega : 1 ≤ A.Λ)
@@ -878,7 +880,7 @@ theorem recon_diagonal_mean_budget (kc : ℕ) (p : ReconPulseInput c kc)
         (hi.trans p.order) s hs Y
       simp only [pow_zero, Matrix.one_apply_eq, mul_one, Nat.sub_self, zero_add] at hb
       have hraw := CycleComparison.Diagonal.norm_iteratedFDeriv_smul_add_const_le i
-        (fun Y' => m.Lb k 0 2 2 α s Y' l v v) (ContinuousLinearMap.id ℝ (ScalarH v.1.root)) B 0
+        (fun Y' => m.Lb k 0 2 2 α s Y' l v v) (ContinuousLinearMap.id ℝ (ScalarH v.val.root)) B 0
         (ocRefFlux c.D.α c.D.q c.D.Λ c.D.ζ M (c.D.κ M)
           (ocEll c.D.q c.D.Λ M (c.D.κ M) ^ 2 * s) l (α 0)) g.B_pos.le
         (((m.pulse k hk).smooth 0 (Nat.zero_le _) 2 le_rfl g.D_ge 2 α l v v s hs).of_le (hreg i
@@ -1159,10 +1161,10 @@ private theorem pulseInput_before_entrance :
         Nat.min_eq_left hprev, OCData.eps, hDα, hDq, hDΛ, hDζ] using hscl.2
     rw [← hlev] at key
     obtain ⟨hρ, hcell, hlam⟩ := key
-    have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.1 :=
-      fun v => (qe_compReserve_bounds kW hG0 v.1 (hroot v)).1
-    have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.1 ≤ 2 :=
-      fun v => (qe_compReserve_bounds kW hG0 v.1 (hroot v)).2
+    have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.val :=
+      fun v => (qe_compReserve_bounds kW hG0 v.val (hroot v)).1
+    have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.val ≤ 2 :=
+      fun v => (qe_compReserve_bounds kW hG0 v.val (hroot v)).2
     have hlen : ∀ v u γ, 1 ≤ (Gw.fam.identity v u γ).record.birthExcess →
         (Gw.fam.identity v u γ).record.length ≤ D.eps Gw.level := by
       intro v u γ _
@@ -1179,7 +1181,7 @@ private theorem pulseInput_before_entrance :
     have hinv0 := hinv
     obtain ⟨hnat, -, -, -, hpar, hcert, -, -⟩ := hinv
     have hπ : ∀ v : CompIn Gw.comps, 0 < Gw.mass lawW v :=
-      fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.1
+      fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.val
     have hεpos : 0 ≤ D.eps (Gw.level - 1) :=
       le_of_lt (Construction.Stream.ocEpsilon_pos (q := D.q) (Λ := D.Λ) (by omega))
     have hsrc' := hsrc ScalarH D A.Dt j₀ Gw lawW PW _ _ A.φ₀ A.hφ₀ (M + A.Jw) kW aM (a + A.T₀) _ _
@@ -1188,11 +1190,11 @@ private theorem pulseInput_before_entrance :
       ((cr * liftLength D Gw.level) / D.eps (Gw.level - 1)) (div_nonneg hρ.le hεpos)
       (fun _ => 1) (Or.inl rfl)
     simp only [one_pow, div_one] at hsrc'
-    have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.1 →
+    have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.val →
         (familyLiftData D Gw.level k (nativeChain Gw.level k) (cr * liftLength D Gw.level)
           (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩))).edge v u d = [] := by
       intro v u d hd
-      exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
+      exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
     have hset := hmain ScalarH D hDα hDq hDΛ hDζ hseq
       (by rw [hDα, hDq, hDΛ, hDζ]; exact hbandD) A.Dt j₀ (M + A.Jw) A.bw Gw kW hbw hcert hpar hnat
       (by omega) (by omega) (by omega) hdepth hres hres2 ⟨k, hk⟩ (cr * liftLength D Gw.level) hρ

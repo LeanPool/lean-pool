@@ -80,7 +80,7 @@ lemma measure_le_mul_of_closedBall_le {μ₁ μ₂ : Measure (EuclideanSpace ℝ
           · exact Or.inl ⟨hy, hy'⟩
       _ = ∑' x : t, μ₁ (closedBall x (r x)) := by
           rw [hnull, zero_add, measure_biUnion htc hdisj fun _ _ ↦ measurableSet_closedBall]
-      _ ≤ ∑' x : t, K * μ₂ (closedBall x (r x)) := tsum_le_tsum fun x ↦ (hr x x.2).1
+      _ ≤ ∑' x : t, K * μ₂ (closedBall x (r x)) := tsum_le_tsum fun x ↦ (hr x x.property).1
       _ = K * μ₂ (⋃ x ∈ t, closedBall x (r x)) := by
           rw [ENNReal.tsum_mul_left, measure_biUnion htc hdisj fun _ _ ↦ measurableSet_closedBall]
       _ ≤ K * μ₂ U := by gcongr
@@ -631,7 +631,7 @@ lemma exists_isSUniform_of_hyperplane {s : ℝ} {ν : Measure (EuclideanSpace �
   set h : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + 1)) :=
     fun y ↦ (L.symm y : EuclideanSpace ℝ (Fin (n + 1))) with hh
   have hf_cont : Continuous f := L.continuous.comp (V.orthogonalProjectionOnto).continuous
-  have hh_iso : Isometry h := isometry_subtype_coe.comp L.symm.isometry
+  have hh_iso : Isometry h := isometry_subtypeVal.comp L.symm.isometry
   have hsptV : ∀ z ∈ ν.support, z ∈ V := fun z hz ↦ by
     rw [hVdef, Submodule.mem_orthogonal_singleton_iff_inner_right, real_inner_comm]
     exact hV hz

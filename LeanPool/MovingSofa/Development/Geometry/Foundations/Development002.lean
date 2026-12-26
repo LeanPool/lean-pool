@@ -523,9 +523,9 @@ private theorem stieltjesScalarExtension_eq_add_integral {a b : ℝ} (hab : a �
         ∫ x in Set.Ioc a (t : ℝ), r x := by
     rw [hmeasure]
   rw [stieltjesScalarExtension]
-  simp only [dite_eq_left t.2]
+  simp only [dite_eq_left t.property]
   change f.toFun t = _
-  rw [intervalIntegral.integral_of_le t.2.1]
+  rw [intervalIntegral.integral_of_le t.property.1]
   have hinc' := hinc.trans hrestrict
   linarith
 
@@ -599,7 +599,7 @@ private theorem intervalStieltjes_hasDensity_deriv {a b : ℝ} (hab : a ≤ b)
   refine ⟨hr, ?_⟩
   intro E hE
   have hpre : MeasurableSet {t : Icc a b | (t : ℝ) ∈ E} :=
-    hE.preimage measurable_subtype_coe
+    hE.preimage measurable_subtypeVal
   rw [hmeasure, withDensityᵥ_apply hri hpre,
     integral_subtype_preimage measurableSet_Icc hE]
 
@@ -888,7 +888,7 @@ theorem intervalStieltjesIntegral_eq_integral_mul_of_density
         (fun t : Icc a b ↦ r t) := by
     ext S hS
     have himage : MeasurableSet ((Subtype.val : Icc a b → ℝ) '' S) :=
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc).measurableSet_image' hS
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc).measurableSet_image' hS
     have hpre : {t : Icc a b | (t : ℝ) ∈ (Subtype.val : Icc a b → ℝ) '' S} = S :=
       Set.preimage_image_eq S Subtype.val_injective
     rw [withDensityᵥ_apply hri hS, ← hpre,
@@ -896,7 +896,7 @@ theorem intervalStieltjesIntegral_eq_integral_mul_of_density
     exact hr.2 _ himage
   let _ : IsFiniteMeasure (volume.comap (Subtype.val : Icc a b → ℝ)) :=
     ⟨by
-      rw [comap_subtype_coe_apply measurableSet_Icc]
+      rw [comap_subtypeVal_apply measurableSet_Icc]
       simp only [image_univ, Subtype.range_val]
       exact measure_Icc_lt_top⟩
   unfold intervalStieltjesIntegral
@@ -919,7 +919,7 @@ theorem intervalStieltjesIntegral_eq_integral_mul_of_density_bv
         (fun t : Icc a b ↦ r t) := by
     ext S hS
     have himage : MeasurableSet ((Subtype.val : Icc a b → ℝ) '' S) :=
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc).measurableSet_image' hS
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc).measurableSet_image' hS
     have hpre : {t : Icc a b | (t : ℝ) ∈ (Subtype.val : Icc a b → ℝ) '' S} = S :=
       Set.preimage_image_eq S Subtype.val_injective
     rw [withDensityᵥ_apply hri hS, ← hpre,
@@ -927,7 +927,7 @@ theorem intervalStieltjesIntegral_eq_integral_mul_of_density_bv
     exact hr.2 _ himage
   let _ : IsFiniteMeasure (volume.comap (Subtype.val : Icc a b → ℝ)) :=
     ⟨by
-      rw [comap_subtype_coe_apply measurableSet_Icc]
+      rw [comap_subtypeVal_apply measurableSet_Icc]
       simp only [image_univ, Subtype.range_val]
       exact measure_Icc_lt_top⟩
   let t₀ : Icc a b := ⟨a, le_rfl, hab⟩
@@ -951,12 +951,12 @@ theorem RightContinuousIntervalBV.integrableOn_Icc_of_eq
     (hq : ∀ t : Icc a b, q t = f.toFun t) : IntegrableOn q (Icc a b) := by
   have hfinite : IsFiniteMeasure (volume.comap (Subtype.val : Icc a b → ℝ)) :=
     ⟨by
-      rw [comap_subtype_coe_apply measurableSet_Icc]
+      rw [comap_subtypeVal_apply measurableSet_Icc]
       simp only [image_univ, Subtype.range_val]
       exact measure_Icc_lt_top⟩
   let _ := hfinite
-  rw [IntegrableOn, ← map_comap_subtype_coe measurableSet_Icc,
-    (MeasurableEmbedding.subtype_coe measurableSet_Icc).integrable_map_iff
+  rw [IntegrableOn, ← map_comap_subtypeVal measurableSet_Icc,
+    (MeasurableEmbedding.subtypeVal measurableSet_Icc).integrable_map_iff
       (μ := volume.comap (Subtype.val : Icc a b → ℝ))]
   convert f.boundedVariation.integrable
       (μ := volume.comap (Subtype.val : Icc a b → ℝ)) using 1
@@ -1151,7 +1151,7 @@ theorem exists_intervalBV_of_hasDerivAt {a b : ℝ} (hab : a ≤ b)
       boundedVariation := hBV
       right_continuous := fun t ↦
         (hderiv (t : ℝ)).continuousAt.comp_continuousWithinAt
-          continuous_subtype_val.continuousWithinAt }
+          continuous_subtypeVal.continuousWithinAt }
   have hφ'int : Integrable φ' (volume.restrict (Icc a b)) :=
     hφ'.continuousOn.integrableOn_compact isCompact_Icc
   have hsubtype : Integrable (fun t : Icc a b ↦ φ' t)
@@ -1162,7 +1162,7 @@ theorem exists_intervalBV_of_hasDerivAt {a b : ℝ} (hab : a ≤ b)
         (fun t : Icc a b ↦ φ' t) := by
     apply F.boundedVariation.vectorMeasure_eq_withDensity_of_integral_Icc
     · exact (continuous_iff_continuousAt.2 fun t ↦ (hderiv t).continuousAt).comp
-        continuous_subtype_val
+        continuous_subtypeVal
     · exact hsubtype
     · intro c d hcd
       have hftc : ∫ x in (c : ℝ)..(d : ℝ), φ' x = φ d - φ c :=
@@ -1177,7 +1177,7 @@ theorem exists_intervalBV_of_hasDerivAt {a b : ℝ} (hab : a ≤ b)
   refine ⟨F, fun _ ↦ rfl, hφ'int, ?_⟩
   intro E hE
   have hpre : MeasurableSet {t : Icc a b | (t : ℝ) ∈ E} :=
-    hE.preimage measurable_subtype_coe
+    hE.preimage measurable_subtypeVal
   rw [hmeasure, withDensityᵥ_apply hsubtype hpre,
     integral_subtype_preimage measurableSet_Icc hE]
 
@@ -1362,7 +1362,7 @@ theorem intervalStieltjesIntegral_Ioc_eq_inclusion
         { toFun := F.toFun ∘ ι
           boundedVariation := hfr
           right_continuous := fun _ ↦
-            (hFc.comp (continuous_subtype_val.subtype_mk _)).continuousAt.continuousWithinAt }
+            (hFc.comp (continuous_subtypeVal.subtype_mk _)).continuousAt.continuousWithinAt }
         (g ∘ ι) Set.univ := by
   dsimp only
   let ι : Set.Icc (l : ℝ) u → Set.Icc a b := fun x ↦
@@ -1374,7 +1374,7 @@ theorem intervalStieltjesIntegral_Ioc_eq_inclusion
     { toFun := F.toFun ∘ ι
       boundedVariation := hfr
       right_continuous := fun _ ↦
-        (hFc.comp (continuous_subtype_val.subtype_mk _)).continuousAt.continuousWithinAt }
+        (hFc.comp (continuous_subtypeVal.subtype_mk _)).continuousAt.continuousWithinAt }
   have hmap : (intervalStieltjesMeasure Fr).map ι =
       (intervalStieltjesMeasure F).restrict (Ioc l u) :=
     BoundedVariationOn.vectorMeasure_map_Icc_inclusion F.boundedVariation hFc l u hlu
@@ -1382,7 +1382,7 @@ theorem intervalStieltjesIntegral_Ioc_eq_inclusion
     change IsFiniteMeasure hfr.vectorMeasure.variation
     exact BoundedVariationOn.instIsFiniteMeasureVariationVectorMeasure hfr
   have hgint : (intervalStieltjesMeasure Fr).Integrable (g ∘ ι) :=
-    (hgc.comp (continuous_subtype_val.subtype_mk _)).integrable_of_hasCompactSupport
+    (hgc.comp (continuous_subtypeVal.subtype_mk _)).integrable_of_hasCompactSupport
       (isCompact_univ.of_isClosed_subset isClosed_closure (subset_univ _))
   have hgm : AEStronglyMeasurable g
       ((intervalStieltjesMeasure Fr).variation.map ι) :=
@@ -1390,7 +1390,7 @@ theorem intervalStieltjesIntegral_Ioc_eq_inclusion
   unfold intervalStieltjesIntegral
   simp only [VectorMeasure.restrict_univ]
   rw [← hmap, MeasureTheory.VectorMeasure.integral_map
-    (continuous_subtype_val.subtype_mk _).measurable hgm hgint]
+    (continuous_subtypeVal.subtype_mk _).measurable hgm hgint]
   rfl
 
 /-- A continuous Stieltjes integral splits over a finite monotone partition. -/
@@ -1658,11 +1658,11 @@ private def unitIntervalIdentity : RightContinuousIntervalBV 0 1 where
     intro t _
     rw [abs_of_nonneg t.property.1]
     exact t.property.2
-  right_continuous t := continuous_subtype_val.continuousAt.continuousWithinAt
+  right_continuous t := continuous_subtypeVal.continuousAt.continuousWithinAt
 
 private theorem continuous_unitIntervalIdentity :
     Continuous unitIntervalIdentity.toFun :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 /-- A continuous BV driver carries total Stieltjes mass equal to its increment. -/
 theorem intervalStieltjesMeasure_univ_of_continuous {a b : ℝ} (hab : a ≤ b)
@@ -2006,8 +2006,8 @@ theorem exists_intervalBV_shift_add {a b c : ℝ} (hab : a ≤ b)
     ⟨(t : ℝ) + c, by constructor <;> linarith [t.property.1, t.property.2]⟩
   let ψ : Icc (a + c) (b + c) → Icc a b := fun t ↦
     ⟨(t : ℝ) - c, by constructor <;> linarith [t.property.1, t.property.2]⟩
-  have hφc : Continuous φ := (continuous_subtype_val.add_const c).subtype_mk _
-  have hψc : Continuous ψ := (continuous_subtype_val.sub continuous_const).subtype_mk _
+  have hφc : Continuous φ := (continuous_subtypeVal.add_const c).subtype_mk _
+  have hψc : Continuous ψ := (continuous_subtypeVal.sub continuous_const).subtype_mk _
   have hφm : Monotone φ := fun x y hxy ↦ by
     change (x : ℝ) + c ≤ (y : ℝ) + c
     linarith [show (x : ℝ) ≤ (y : ℝ) from hxy]
@@ -2451,13 +2451,13 @@ theorem continuousOn_exteriorNormalAngle_regularBoundary (K : ConvexBody Point) 
       change exteriorNormalAngle K z.1 = z.2 at hz
       change IsExteriorNormal K z.1 z.2
       rw [← hz]
-      exact hnormal z.1 z.1.2
+      exact hnormal z.1 z.1.property
     · intro hz
       change exteriorNormalAngle K z.1 = z.2
-      exact (hunique z.1 z.1.2 z.2 hz).symm
+      exact (hunique z.1 z.1.property z.2 hz).symm
   rw [hgraph]
   exact (isClosed_isExteriorNormal K).preimage
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
 
 /-- The exterior normal is measurable for any measure restricted to the regular boundary. -/
 theorem aemeasurable_exteriorNormalAngle_restrict_regularBoundary
@@ -3670,7 +3670,7 @@ theorem curveArea_concatenation (Γ : RectifiablePathData) {n : ℕ}
         boundedVariation := hp
         right_continuous := fun _ ↦
           (((PiLp.continuous_apply 2 _ p).comp Γ.path.property.1).comp
-            (continuous_subtype_val.subtype_mk _)).continuousAt.continuousWithinAt }
+            (continuous_subtypeVal.subtype_mk _)).continuousAt.continuousWithinAt }
     rw [intervalStieltjesIntegral_Ioc_eq_inclusion
       (continuousBVCoordinate Γ.path p)
       ((PiLp.continuous_apply 2 _ p).comp Γ.path.property.1)
@@ -3684,10 +3684,10 @@ theorem curveArea_concatenation (Γ : RectifiablePathData) {n : ℕ}
     rw [intervalStieltjesIntegral_comp_monotone_surjective
       (show (l : ℝ) ≤ u from hcuts (Fin.castSucc_le_succ i)) (by norm_num) Fp
       (((PiLp.continuous_apply 2 _ p).comp Γ.path.property.1).comp
-        (continuous_subtype_val.subtype_mk _))
+        (continuous_subtypeVal.subtype_mk _))
       ((fun t ↦ Γ.path.val t q) ∘ ι)
       (((PiLp.continuous_apply 2 _ q).comp Γ.path.property.1).comp
-        (continuous_subtype_val.subtype_mk _))
+        (continuous_subtypeVal.subtype_mk _))
       φ hφc hφm hφs,
       intervalStieltjesIntegral_comp_monotone_surjective
         (pieces i).ordered (by norm_num) (continuousBVCoordinate (pieces i).path p)
@@ -3748,7 +3748,7 @@ def ContinuousBVPaths.restrict {a b : ℝ} (x : ContinuousBVPaths a b)
     (l u : Set.Icc a b) (_hlu : l ≤ u) : ContinuousBVPaths (l : ℝ) u :=
   let ι : Set.Icc (l : ℝ) u → Set.Icc a b := fun t ↦
     ⟨t, le_trans l.property.1 t.property.1, le_trans t.property.2 u.property.2⟩
-  ⟨x.val ∘ ι, x.property.1.comp (continuous_subtype_val.subtype_mk _), fun i ↦
+  ⟨x.val ∘ ι, x.property.1.comp (continuous_subtypeVal.subtype_mk _), fun i ↦
     ne_top_of_le_ne_top (x.property.2 i)
       (eVariationOn.comp_le_of_monotoneOn (fun t ↦ x.val t i) ι
         (fun _ _ _ _ h ↦ h) (mapsTo_univ ι _))⟩
@@ -3942,7 +3942,7 @@ private theorem isPathConcatenation_concatUnitPaths
         (cuts (Fin.succ 0) : ℝ) := fun t ↦ ⟨t, by simp [cuts]⟩
     let ψ : Set.Icc (0 : ℝ) 1 → Set.Icc (0 : ℝ) 1 := id
     refine ⟨φ, ψ, ?_, ?_, ?_, continuous_id, monotone_id, Function.surjective_id, ?_⟩
-    · exact Continuous.subtype_mk continuous_subtype_val _
+    · exact Continuous.subtype_mk continuous_subtypeVal _
     · intro x y hxy
       exact hxy
     · intro y
@@ -3956,7 +3956,7 @@ private theorem isPathConcatenation_concatUnitPaths
           constructor <;> linarith [t.property.1, t.property.2]⟩
     let ψ : Set.Icc (0 : ℝ) 1 → Set.Icc (0 : ℝ) 1 := id
     refine ⟨φ, ψ, ?_, ?_, ?_, continuous_id, monotone_id, Function.surjective_id, ?_⟩
-    · exact Continuous.subtype_mk (continuous_subtype_val.add continuous_const) _
+    · exact Continuous.subtype_mk (continuous_subtypeVal.add continuous_const) _
     · intro x y hxy
       change (x : ℝ) + 1 ≤ (y : ℝ) + 1
       linarith [show (x : ℝ) ≤ y from hxy]
@@ -4460,8 +4460,8 @@ def openIntervalToIntervalInterior {a b : ℝ} (_hab : a < b) :
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    (continuous_subtype_val.subtype_mk fun t ↦ ⟨t.property.1.le, t.property.2.le⟩).subtype_mk _
-  continuous_invFun := continuous_subtype_val.comp continuous_subtype_val |>.subtype_mk _
+    (continuous_subtypeVal.subtype_mk fun t ↦ ⟨t.property.1.le, t.property.2.le⟩).subtype_mk _
+  continuous_invFun := continuous_subtypeVal.comp continuous_subtypeVal |>.subtype_mk _
 
 /-- Regard a parametrized point as an element of the path’s range. -/
 def intervalToRange {a b : ℝ} (x : Set.Icc a b → Point) :
@@ -4581,9 +4581,9 @@ private def puncturedLoopRangeHomeomorphOfEq
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    (continuous_subtype_val.comp continuous_subtype_val |>.subtype_mk _).subtype_mk _
+    (continuous_subtypeVal.comp continuous_subtypeVal |>.subtype_mk _).subtype_mk _
   continuous_invFun :=
-    (continuous_subtype_val.comp continuous_subtype_val |>.subtype_mk _).subtype_mk _
+    (continuous_subtypeVal.comp continuous_subtypeVal |>.subtype_mk _).subtype_mk _
 
 /-- The transition between two endpoint-matched once-traversals, restricted to their open
 parameter intervals. -/
@@ -4641,7 +4641,7 @@ private theorem homeomorph_Ioo_strictMono_or_strictAnti
     Subtype.val_injective.extend_apply _ _ t
   have hfc : ContinuousOn f (Set.Ioo c d) := by
     rw [continuousOn_iff_continuous_domRestrict]
-    convert continuous_subtype_val.comp e.continuous using 1
+    convert continuous_subtypeVal.comp e.continuous using 1
     funext t
     exact hf_apply t
   have hfi : Set.InjOn f (Set.Ioo c d) := by
@@ -4672,9 +4672,9 @@ private def closedIntervalReverse {a b : ℝ} (_hab : a ≤ b) :
   left_inv t := by apply Subtype.ext; dsimp; ring
   right_inv t := by apply Subtype.ext; dsimp; ring
   continuous_toFun :=
-    (continuous_const.add continuous_const |>.sub continuous_subtype_val).subtype_mk _
+    (continuous_const.add continuous_const |>.sub continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    (continuous_const.add continuous_const |>.sub continuous_subtype_val).subtype_mk _
+    (continuous_const.add continuous_const |>.sub continuous_subtypeVal).subtype_mk _
 
 private theorem closedIntervalReverse_antitone {a b : ℝ} (_hab : a ≤ b) :
     Antitone (closedIntervalReverse _hab) := by
@@ -4702,9 +4702,9 @@ private def openIntervalReverse {a b : ℝ} (_hab : a < b) :
   left_inv t := by apply Subtype.ext; dsimp; ring
   right_inv t := by apply Subtype.ext; dsimp; ring
   continuous_toFun :=
-    (continuous_const.add continuous_const |>.sub continuous_subtype_val).subtype_mk _
+    (continuous_const.add continuous_const |>.sub continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    (continuous_const.add continuous_const |>.sub continuous_subtype_val).subtype_mk _
+    (continuous_const.add continuous_const |>.sub continuous_subtypeVal).subtype_mk _
 
 private theorem openIntervalReverse_strictAnti {a b : ℝ} (_hab : a < b) :
     StrictAnti (openIntervalReverse _hab) := by
@@ -4923,14 +4923,14 @@ private lemma continuous_circlePoint : Continuous circlePoint := by
   apply continuous_pi
   intro i
   fin_cases i
-  · exact Complex.continuous_re.comp continuous_subtype_val
-  · exact Complex.continuous_im.comp continuous_subtype_val
+  · exact Complex.continuous_re.comp continuous_subtypeVal
+  · exact Complex.continuous_im.comp continuous_subtypeVal
 
 /-- A planar set homeomorphic to the unit sphere is a Jordan curve. -/
 lemma isJordanCurve_of_unitSphere_homeomorph {Γ : Set Point}
     (e : {u : Point | ‖u‖ = 1} ≃ₜ ↥Γ) : IsJordanCurve Γ := by
   let f : Circle → {u : Point | ‖u‖ = 1} := fun z ↦ ⟨circlePoint z, norm_circlePoint z⟩
-  refine ⟨fun z ↦ (e (f z) : Point), continuous_subtype_val.comp
+  refine ⟨fun z ↦ (e (f z) : Point), continuous_subtypeVal.comp
     (e.continuous.comp (continuous_circlePoint.subtype_mk _)), ?_, ?_⟩
   · intro z w h
     have he := e.injective (Subtype.ext h)
@@ -5085,7 +5085,7 @@ lemma isCurveAngleLift_radial {a b : ℝ} (o : Point) (r : Set.Icc a b → ℝ)
     (hr : ∀ t, 0 < r t) :
     IsCurveAngleLift (fun t ↦ o + r t • normalVector ((t : ℝ) : Real.Angle)) o
       (fun t ↦ (t : ℝ)) := by
-  refine ⟨continuous_subtype_val, fun t ↦ ?_⟩
+  refine ⟨continuous_subtypeVal, fun t ↦ ?_⟩
   have hn : ‖r t • normalVector ((t : ℝ) : Real.Angle)‖ = r t := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hr t), norm_normalVector_real, mul_one]
   simp only [add_sub_cancel_left, hn]
@@ -5768,7 +5768,7 @@ theorem IsCurveAngleLift.sub_eq_arctan_of_dot_pos {a b : ℝ}
   have hsub : ∀ s : Set.Icc (t : ℝ) (u : ℝ), (s : ℝ) ∈ Set.Icc a b := fun s ↦
     ⟨le_trans t.property.1 s.property.1, le_trans s.property.2 u.property.2⟩
   let ι : Set.Icc (t : ℝ) (u : ℝ) → Set.Icc a b := fun s ↦ ⟨s.val, hsub s⟩
-  have hι : Continuous ι := continuous_subtype_val.subtype_mk _
+  have hι : Continuous ι := continuous_subtypeVal.subtype_mk _
   set y : Set.Icc (t : ℝ) (u : ℝ) → Point := x ∘ ι with hy
   have hycont : Continuous y := hx.comp hι
   have hιu : ι ⟨(u : ℝ), htu, le_rfl⟩ = u := Subtype.ext rfl
@@ -6011,7 +6011,7 @@ theorem curveWinding_eq_zero_of_unbounded_component
     have hzout : z.val ∉ Set.range x := connectedComponentIn_subset _ _ z.property
     obtain ⟨W, hWopen, hzW, hWeq⟩ :=
       curveWinding_locally_constant_off_range hab hx hclosed hzout
-    exact ⟨Subtype.val ⁻¹' W, hWopen.preimage continuous_subtype_val, hzW,
+    exact ⟨Subtype.val ⁻¹' W, hWopen.preimage continuous_subtypeVal, hzW,
       fun z' hz' ↦ hWeq z'.val hz'⟩
   have hrangeBounded : Bornology.IsBounded (Set.range x) := by
     simpa only [Set.image_univ] using (isCompact_univ.image hx).isBounded
@@ -6350,18 +6350,18 @@ path agrees with a continuously differentiable function. -/
 theorem boundedVariationOn_coord_Icc_of_contDiffOn {a b : ℝ} (g : Set.Icc a b → Point)
     {l r : ℝ} (hl : a ≤ l) (hlr : l ≤ r) (hr : r ≤ b) {F : ℝ → Point}
     (hF : ContDiffOn ℝ 1 F (Set.Icc l r))
-    (hgF : ∀ t : Set.Icc l r, g ⟨t.val, hl.trans t.2.1, t.2.2.trans hr⟩ = F t.val)
+    (hgF : ∀ t : Set.Icc l r, g ⟨t.val, hl.trans t.property.1, t.property.2.trans hr⟩ = F t.val)
     (i : Fin 2) :
     BoundedVariationOn (fun t : Set.Icc a b ↦ g t i)
       (Set.Icc ⟨l, hl, hlr.trans hr⟩ ⟨r, hl.trans hlr, hr⟩) := by
-  set ι : Set.Icc l r → Set.Icc a b := fun t ↦ ⟨t.val, hl.trans t.2.1, t.2.2.trans hr⟩
+  set ι : Set.Icc l r → Set.Icc a b := fun t ↦ ⟨t.val, hl.trans t.property.1, t.property.2.trans hr⟩
   have hmono : MonotoneOn ι Set.univ := fun _ _ _ _ h ↦ h
   have himg : ι '' Set.univ =
       Set.Icc (⟨l, hl, hlr.trans hr⟩ : Set.Icc a b) ⟨r, hl.trans hlr, hr⟩ := by
     ext x
     constructor
     · rintro ⟨t, -, rfl⟩
-      exact ⟨t.2.1, t.2.2⟩
+      exact ⟨t.property.1, t.property.2⟩
     · intro hx
       exact ⟨⟨x.val, hx.1, hx.2⟩, Set.mem_univ _, Subtype.ext rfl⟩
   change eVariationOn _ _ ≠ ⊤
@@ -6670,11 +6670,11 @@ private theorem monotoneRoofLoop_concatenation {a b : ℝ} (hab : a < b)
           by linarith only [mul_nonneg hba.le u.property.1],
           by linarith only [mul_le_mul_of_nonneg_left u.property.2 hba.le]⟩,
         ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · exact continuous_subtype_val.subtype_mk _
+      · exact continuous_subtypeVal.subtype_mk _
       · exact fun x y hxy ↦ hxy
       · exact fun z ↦ ⟨⟨(z : ℝ), z.property.1, z.property.2⟩, Subtype.ext rfl⟩
       · exact (continuous_const.add
-          (continuous_const.mul continuous_subtype_val)).subtype_mk _
+          (continuous_const.mul continuous_subtypeVal)).subtype_mk _
       · intro x y hxy
         have hxy' : (x : ℝ) ≤ (y : ℝ) := hxy
         change a + (b - a) * (x : ℝ) ≤ a + (b - a) * (y : ℝ)
@@ -6712,7 +6712,7 @@ private theorem monotoneRoofLoop_concatenation {a b : ℝ} (hab : a < b)
       refine ⟨fun u ↦ ⟨1 + (u : ℝ), by linarith [u.property.1], by
           linarith [u.property.2]⟩,
         fun u ↦ u, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · exact (continuous_const.add continuous_subtype_val).subtype_mk _
+      · exact (continuous_const.add continuous_subtypeVal).subtype_mk _
       · intro x y hxy
         have hxy' : (x : ℝ) ≤ (y : ℝ) := hxy
         change (1 : ℝ) + (x : ℝ) ≤ 1 + (y : ℝ)
@@ -8091,8 +8091,8 @@ theorem convexBody_area_superlevel (K L : ConvexBody Point)
   let b : ℝ := t
   let A : Set Point := a • (K : Set Point)
   let B : Set Point := b • (L : Set Point)
-  have ha : 0 ≤ a := by dsimp [a]; exact sub_nonneg.mpr t.2.2
-  have hb : 0 ≤ b := t.2.1
+  have ha : 0 ≤ a := by dsimp [a]; exact sub_nonneg.mpr t.property.2
+  have hb : 0 ≤ b := t.property.1
   have hab : a + b = 1 := by dsimp [a, b]; ring
   have hAcomp : IsCompact A := K.isCompact.smul a
   have hBcomp : IsCompact B := L.isCompact.smul b
@@ -8133,7 +8133,7 @@ theorem convexBody_area_superlevel (K L : ConvexBody Point)
     calc
       _ = (ENNReal.ofReal ((11 : ℝ) / 5) ^ (2 : ℝ)⁻¹) ^ (2 : ℕ) :=
         (ENNReal.rpow_inv_natCast_pow (by norm_num) _).symm
-      _ ≤ (volume (A + B) ^ (2 : ℝ)⁻¹) ^ (2 : ℕ) := pow_le_pow_left' hroot 2
+      _ ≤ (volume (A + B) ^ (2 : ℝ)⁻¹) ^ (2 : ℕ) := pow_le_pow_left hroot 2
       _ = _ := ENNReal.rpow_inv_natCast_pow (by norm_num) _
   have hcomb : (convexBodyCombination t K L : Set Point) = A + B := by
     rfl
@@ -9874,7 +9874,7 @@ theorem convexBody_radial_boundary (K : ConvexBody Point) (o : Point)
       exact fun h ↦ h.2 p.property
     obtain ⟨U, hU, hpU, hUeq⟩ :=
       curveWinding_locally_constant_off_range (by positivity) γ.property.1 hclosed hp
-    exact ⟨Subtype.val ⁻¹' U, hU.preimage continuous_subtype_val, hpU,
+    exact ⟨Subtype.val ⁻¹' U, hU.preimage continuous_subtypeVal, hpU,
       fun q hq ↦ hUeq q.val hq⟩
   refine ⟨ρ, e, C, γ, hρ, he, hC, hformula, ?_, hinter⟩
   refine ⟨by positivity, isJordanCurve_of_unitSphere_homeomorph e,

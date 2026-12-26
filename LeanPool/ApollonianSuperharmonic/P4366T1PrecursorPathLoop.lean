@@ -612,7 +612,7 @@ theorem P4366T1PrecursorPathLoop
     (show ∃ plusArc minusArc : List GaussianInt, _ from by
       rcases cert.precursorBoundary.branch with hp | hn
       · exact hp.2
-      · exact ((Finset.nonempty_iff_ne_empty.mp hO) hn.1).elim)
+      · exact ((Finset.ne_empty_iff_nonempty.symm.mp hO) hn.1).elim)
   have hreflectab := PrecursorLoopGeometry.hreflectab C q cfg T cert a b hab g hga hgb
       ordered hreflect
   have roots_ab (z : GaussianInt)

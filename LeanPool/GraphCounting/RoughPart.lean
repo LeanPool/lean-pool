@@ -59,7 +59,7 @@ theorem gcd_mul_le_of_factorization_lt {Y k₁ k₂ p : ℕ} (h1 : k₁ ≠ 0) (
     exact h1 (by simpa using ht)
   have hfac : k₁.factorization p = (Nat.gcd k₁ k₂).factorization p + t.factorization p := by
     conv_lhs => rw [ht]
-    rw [Nat.factorization_mul hg0 ht0, Finsupp.add_apply]
+    rw [Nat.factorization_mul hg0 ht0, add_apply]
   have hgp : (Nat.gcd k₁ k₂).factorization p = min (k₁.factorization p) (k₂.factorization p) := by
     rw [Nat.factorization_gcd h1 h2, Finsupp.inf_apply]
   rw [hgp, min_eq_right hlt.le] at hfac

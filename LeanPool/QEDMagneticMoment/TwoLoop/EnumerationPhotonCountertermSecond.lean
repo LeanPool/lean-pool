@@ -122,7 +122,7 @@ theorem classify_gpgg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsG
 
 /-- A contraction of `gpgg` is 1PI iff it is one of the 12 listed. -/
 theorem isOnePI_iff_gpgg (C : Contraction 1 1 kindsGpgg) : IsOnePI C ↔ C ∈ onePIGpgg :=
-  (classify_gpgg C.1.1 C (mem_withSigmaK _ invs_gpgg_complete C)).trans (by simp)
+  (classify_gpgg C.val.1 C (mem_withSigmaK _ invs_gpgg_complete C)).trans (by simp)
 
 /-- The signed sum over the 1PI contractions of `gpgg`, for any instances. -/
 theorem sum_isOnePI_gpgg {instF : Fintype (Contraction 1 1 kindsGpgg)}

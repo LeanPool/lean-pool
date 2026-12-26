@@ -194,8 +194,8 @@ lemma path_in_FL {𝕏 : Proof} {x y : 𝕏.X}
 @[simp] def αPoint (𝕐 : Proof) (x : 𝕐.X) :
     {y : 𝕐.X // Relation.ReflTransGen (edge 𝕐.α) x y} →
       T.obj {y : 𝕐.X // Relation.ReflTransGen (edge 𝕐.α) x y} :=
-  fun y ↦ ⟨(𝕐.α y.1).1,
-    List.pmap (fun x y ↦ ⟨x, y⟩) (𝕐.α y.1).2 (fun _ z_in ↦ Relation.ReflTransGen.tail y.2 z_in)⟩
+  fun y ↦ ⟨(𝕐.α y.val).1,
+    List.pmap (fun x y ↦ ⟨x, y⟩) (𝕐.α y.val).2 (fun _ z_in ↦ Relation.ReflTransGen.tail y.property z_in)⟩
 
 /-- Point Generated Proof. -/
 def pointGeneratedProof (𝕐 : Proof) (x : 𝕐.X) : Proof where
@@ -211,7 +211,7 @@ def pointGeneratedProof (𝕐 : Proof) (x : 𝕐.X) : Proof where
 lemma node_in_pg_sequent_in_FL (𝕏 : Proof) (x : 𝕏.X) :
   ∀ y : (pointGeneratedProof 𝕏 x).X, f (r (αPoint 𝕏 x) y) ⊆ Sequent.FL (f (r 𝕏.α x)) := by
   intro y
-  exact path_in_FL y.2
+  exact path_in_FL y.property
 
 /-! # Filtration of GL-Proofs -/
 

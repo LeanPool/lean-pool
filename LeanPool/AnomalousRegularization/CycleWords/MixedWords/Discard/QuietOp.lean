@@ -423,6 +423,63 @@ open AVRegularity.CycleWords.Assembly
 
 universe u v
 
+/-- The compact-datum bound used by the rough full-field estimate. -/
+abbrev RoughCompactBound
+    {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
+    [∀ i, InnerProductSpace ℝ (h i)] [∀ i, CompleteSpace (h i)]
+    {D Nw : ℕ} (Kf m : ℕ) (d Ks : Fin Nw → ℕ) (π : ι → ℝ)
+    (letters : Fin Nw → CycleLetter ι h D)
+    (S ηg t₀ ϖ : ℝ) (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (v : ℝ → Vec 2 → Vec 2)
+    (X₀ : Vec 2) (κ : Fin (Nw + 1) → ι → ℕ) (rstar : ℝ) (A : ℝ≥0∞) : Prop :=
+  ∀ (fk : ∀ x, PlaneHk Set.univ (cappedWordSlots κ Kf d 0 x) (h x))
+      (uk : ∀ (j : Fin (Nw + 1)) (x : ι), ℝ →
+        PlaneHk Set.univ (cappedWordSlots κ Kf d j x) (h x))
+      (wk : ∀ (j : Fin (Nw + 1)) (x : ι), ℝ →
+        PlaneHk Set.univ (cappedWordSlots κ Kf d j x + 1) (h x)),
+      IsCompactDatum fk →
+      IsPlaneChain (wordChainData G letters X₀ (ϖ * ηg)) (cappedWordSlots κ Kf d) t₀ (t₀ + S) v
+        fk (fun _ _ _ => 0) uk wk →
+      jetOutputNorm π m Kf ϖ rstar
+          (fun x a wd z => planeJetOrder (uk (Fin.last Nw) x (t₀ + S)) a wd z) ≤
+        A * momentNorm π (wordReserveN m Ks) ϖ (fun x => planeValue (fk x))
+
+/-- The weak continuity bound on capped slots used by the rough full-field estimate. -/
+abbrev RoughWeakContinuityBound
+    {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
+    [∀ i, InnerProductSpace ℝ (h i)] [∀ i, CompleteSpace (h i)]
+    {D Nw : ℕ} (Kf m : ℕ) (d Ks : Fin Nw → ℕ) (π : ι → ℝ)
+    (letters : Fin Nw → CycleLetter ι h D)
+    (S ηg t₀ ϖ : ℝ) (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (v : ℝ → Vec 2 → Vec 2)
+    (X₀ : Vec 2) (κ : Fin (Nw + 1) → ι → ℕ) : Prop :=
+  ∀ Φ : ∀ x, Vec 2 → h x,
+      (∀ x, ContDiff ℝ (⊤ : ℕ∞) (Φ x) ∧ HasCompactSupport (Φ x)) →
+      ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (f' : ∀ x, PlaneHk Set.univ (cappedWordSlots κ Kf d 0 x) (h x))
+        (u' : ∀ (j : Fin (Nw + 1)) (x : ι), ℝ →
+          PlaneHk Set.univ (cappedWordSlots κ Kf d j x) (h x))
+        (w' : ∀ (j : Fin (Nw + 1)) (x : ι), ℝ →
+          PlaneHk Set.univ (cappedWordSlots κ Kf d j x + 1) (h x)),
+        momentNorm π (wordReserveN m Ks) ϖ (fun x => planeValue (f' x)) < ⊤ →
+        IsPlaneChain (wordChainData G letters X₀ (ϖ * ηg)) (cappedWordSlots κ Kf d) t₀ (t₀ + S)
+          v f' (fun _ _ _ => 0) u' w' →
+        ENNReal.ofReal |∑ x, (π x)⁻¹ *
+            ∫ z, inner ℝ (planeValue (u' (Fin.last Nw) x (t₀ + S)) z) (Φ x z)| ≤
+          ENNReal.ofReal C * momentNorm π (wordReserveN m Ks) ϖ (fun x => planeValue (f' x))
+
+private theorem compact_single_test {ι : Type u} [DecidableEq ι] {h : ι → Type v}
+    [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
+    (x : ι) (Φ : Vec 2 → h x) (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦc : HasCompactSupport Φ) :
+    ∀ x',
+      ContDiff ℝ (⊤ : ℕ∞) (Pi.single (M := fun i => Vec 2 → h i) x Φ x') ∧
+      HasCompactSupport (Pi.single (M := fun i => Vec 2 → h i) x Φ x') := by
+  intro x'
+  by_cases hx : x' = x
+  · subst hx
+    simp only [Pi.single_eq_same]
+    exact ⟨hΦ, hΦc⟩
+  · simp only [Pi.single_eq_of_ne hx]
+    exact ⟨contDiff_zero_fun, HasCompactSupport.zero⟩
+
 /-- **The full-field bound on rough data**, with the compact bound `A` and weak continuity at the
 capped slots as hypotheses. -/
 theorem rff_core {K : ScalarConstants} {g₁ : ℝ} (hg₁ : g₁ ≤ 1 / 4)
@@ -446,31 +503,8 @@ theorem rff_core {K : ScalarConstants} {g₁ : ℝ} (hg₁ : g₁ ≤ 1 / 4)
     (hch : IsPlaneChain (wordChainData G letters X₀ (ϖ * ηg)) κ t₀ (t₀ + S) v f
       (fun _ _ _ => 0) u w)
     {A : ℝ≥0∞} (hAtop : A ≠ ⊤)
-    (hCb : ∀ (fk : ∀ x, PlaneHk Set.univ (cappedWordSlots κ Kf d 0 x) (h x))
-      (uk : ∀ (j : Fin (Nw + 1)) (x : ι), ℝ →
-        PlaneHk Set.univ (cappedWordSlots κ Kf d j x) (h x))
-      (wk : ∀ (j : Fin (Nw + 1)) (x : ι), ℝ →
-        PlaneHk Set.univ (cappedWordSlots κ Kf d j x + 1) (h x)),
-      IsCompactDatum fk →
-      IsPlaneChain (wordChainData G letters X₀ (ϖ * ηg)) (cappedWordSlots κ Kf d) t₀ (t₀ + S) v
-        fk (fun _ _ _ => 0) uk wk →
-      jetOutputNorm π m Kf ϖ rstar
-          (fun x a wd z => planeJetOrder (uk (Fin.last Nw) x (t₀ + S)) a wd z) ≤
-        A * momentNorm π (wordReserveN m Ks) ϖ (fun x => planeValue (fk x)))
-    (hWb : ∀ Φ : ∀ x, Vec 2 → h x,
-      (∀ x, ContDiff ℝ (⊤ : ℕ∞) (Φ x) ∧ HasCompactSupport (Φ x)) →
-      ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (f' : ∀ x, PlaneHk Set.univ (cappedWordSlots κ Kf d 0 x) (h x))
-        (u' : ∀ (j : Fin (Nw + 1)) (x : ι), ℝ →
-          PlaneHk Set.univ (cappedWordSlots κ Kf d j x) (h x))
-        (w' : ∀ (j : Fin (Nw + 1)) (x : ι), ℝ →
-          PlaneHk Set.univ (cappedWordSlots κ Kf d j x + 1) (h x)),
-        momentNorm π (wordReserveN m Ks) ϖ (fun x => planeValue (f' x)) < ⊤ →
-        IsPlaneChain (wordChainData G letters X₀ (ϖ * ηg)) (cappedWordSlots κ Kf d) t₀ (t₀ + S)
-          v f' (fun _ _ _ => 0) u' w' →
-        ENNReal.ofReal |∑ x, (π x)⁻¹ *
-            ∫ z, inner ℝ (planeValue (u' (Fin.last Nw) x (t₀ + S)) z) (Φ x z)| ≤
-          ENNReal.ofReal C * momentNorm π (wordReserveN m Ks) ϖ (fun x => planeValue (f' x))) :
+    (hCb : RoughCompactBound Kf m d Ks π letters S ηg t₀ ϖ G v X₀ κ rstar A)
+    (hWb : RoughWeakContinuityBound Kf m d Ks π letters S ηg t₀ ϖ G v X₀ κ) :
     jetOutputNorm π m Kf ϖ rstar
         (fun x a wd z => planeJetOrder (u (Fin.last Nw) x (t₀ + S)) a wd z) ≤
       A * momentNorm π (wordReserveN m Ks) ϖ (fun x => planeValue (f x)) := by
@@ -580,14 +614,7 @@ theorem rff_core {K : ScalarConstants} {g₁ : ℝ} (hg₁ : g₁ ≤ 1 / 4)
       Tendsto (fun k => ∫ z, inner ℝ (planeValue (V k x - T x) z) (Φ z)) atTop (𝓝 0) := by
     intro x Φ hΦ hΦc
     let Φ' : ∀ x', Vec 2 → h x' := Pi.single x Φ
-    have hΦ' : ∀ x', ContDiff ℝ (⊤ : ℕ∞) (Φ' x') ∧ HasCompactSupport (Φ' x') := by
-      intro x'
-      by_cases hx : x' = x
-      · subst hx
-        simp only [Φ', Pi.single_eq_same]
-        exact ⟨hΦ, hΦc⟩
-      · simp only [Φ', Pi.single_eq_of_ne hx]
-        exact ⟨contDiff_zero_fun, HasCompactSupport.zero⟩
+    have hΦ' := compact_single_test x Φ hΦ hΦc
     obtain ⟨CΦ, hCΦ, hWΦ⟩ := hWb Φ' hΦ'
     have hk : ∀ k, e k < ⊤ →
         |(π x)⁻¹ * ∫ z, inner ℝ (planeValue (V k x - T x) z) (Φ z)| ≤ CΦ * (e k).toReal := by

@@ -266,11 +266,11 @@ def principal : AddSubgroup (Divisor K F) where
   add_mem' := by
     rintro D E ⟨f, hf, hD⟩ ⟨g, hg, hE⟩
     exact ⟨f * g, mul_ne_zero hf hg, fun v => by
-      rw [Finsupp.add_apply, hD v, hE v, v.ord_mul hf hg]⟩
+      rw [add_apply, hD v, hE v, v.ord_mul hf hg]⟩
   neg_mem' := by
     rintro D ⟨f, hf, hD⟩
     exact ⟨f⁻¹, inv_ne_zero hf, fun v => by
-      rw [Finsupp.neg_apply, hD v, v.ord_inv]⟩
+      rw [neg_apply, hD v, v.ord_inv]⟩
 
 theorem mem_principal {D : Divisor K F} :
     D ∈ principal (K := K) (F := F) ↔ IsPrincipal D := Iff.rfl
@@ -331,10 +331,10 @@ variable (σ : F ≃ₐ[K] F)
 def smulRingEquiv (A : ValuationSubring F) : A ≃+* (σ • A : ValuationSubring F) where
   toFun x := ⟨σ x, by
     simpa [AlgEquiv.smul_def] using
-      ValuationSubring.smul_mem_pointwise_smul σ (x : F) A x.2⟩
+      ValuationSubring.smul_mem_pointwise_smul σ (x : F) A x.property⟩
   invFun y := ⟨σ.symm y, by
     have := (ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem (g := σ)
-      (S := A) (x := (y : F))).mp y.2
+      (S := A) (x := (y : F))).mp y.property
     simpa [AlgEquiv.smul_def, AlgEquiv.aut_inv] using this⟩
   left_inv x := by ext; simp
   right_inv y := by ext; simp
@@ -401,7 +401,7 @@ theorem ord_smul (f : F) : (σ • v).ord (σ f) = v.ord f := by
 
 /-- The residue field equivalence induced by an automorphism of the function field. -/
 def smulResidueAlgEquiv : v.ResidueField ≃ₐ[K] (σ • v).ResidueField :=
-  AlgEquiv.ofRingEquiv (f := IsLocalRing.ResidueField.mapEquiv
+  AlgEquiv.ofCommutes (f := IsLocalRing.ResidueField.mapEquiv
       (smulRingEquiv σ v.toValuationSubring)) <| fun a => by
     have h3 : (smulRingEquiv σ v.toValuationSubring) (algebraMap K v.toValuationSubring a)
         = algebraMap K (σ • v).toValuationSubring a := by
@@ -475,7 +475,7 @@ def degZeroSMulHom (σ : F ≃ₐ[K] F) :
     Divisor.degZero (K := K) (F := F) →+ Divisor.degZero (K := K) (F := F) :=
   ((DistribSMul.toAddMonoidHom (Divisor K F) σ).domRestrict
     (Divisor.degZero (K := K) (F := F))).codRestrict _
-    (fun D => Divisor.smul_mem_degZero σ D.2)
+    (fun D => Divisor.smul_mem_degZero σ D.property)
 
 @[simp]
 theorem coe_degZeroSMulHom (σ : F ≃ₐ[K] F) (D : Divisor.degZero (K := K) (F := F)) :

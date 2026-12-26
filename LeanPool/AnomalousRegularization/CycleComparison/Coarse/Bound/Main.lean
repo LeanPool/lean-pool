@@ -47,9 +47,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- The Schur constant of the retained edge part. -/
@@ -205,9 +205,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [Fintype ι] [DecidableEq ι] [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)]
@@ -353,9 +353,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 section
@@ -367,7 +367,7 @@ omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i,
 theorem letter0_nonneg :
     0 ≤ a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
       + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-          (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal := by
+          (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal := by
   have ha := P.a_nonneg
   have hB0 : 0 ≤ B₀ := zero_le_one.trans P.B₀_ge
   have hB := P.B_pos
@@ -384,7 +384,7 @@ theorem cell_energy_le (hC : 0 ≤ Cstar) (hΘ : 0 ≤ Θ) {f : ∀ v, TorusHk N
     {C : ℝ} (hCw : wordConst D H p J k ≤ C) {q₀ q₁ : ℝ}
     (hq₀ : q₀ = C * (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
       + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-          (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal))
+          (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal))
     (hq₁ : q₁ = C * (∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r)) {i j : ℕ} (hi : i ≤ J)
     (hj : j ≤ H) :
     AVRegularity.strongEnergy ρ B π t₀ t₁ (U i j) (Uw i j) ≤
@@ -400,13 +400,13 @@ theorem cell_energy_le (hC : 0 ≤ Cstar) (hΘ : 0 ≤ Θ) {f : ∀ v, TorusHk N
   have a0 : 0 ≤ 4 * (wordConst D H p J k * (a * B₀ *
       (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
       + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-          (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal)) := by positivity
+          (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal)) := by positivity
   have a1 : 0 ≤ 4 * (wordConst D H p J k * ∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r) := by
     positivity
   have l0 : 4 * (wordConst D H p J k * (a * B₀ *
       (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
       + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-          (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal)) ≤ 4 * q₀ := by
+          (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal)) ≤ 4 * q₀ := by
     rw [hq₀]
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hCw hs0) (by norm_num)
   have l1 : 4 * (wordConst D H p J k * ∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r) ≤ 4 * q₁ := by
@@ -427,7 +427,7 @@ theorem cell_grad_le (hC : 0 ≤ Cstar) (hΘ : 0 ≤ Θ) {f : ∀ v, TorusHk N (
     {C : ℝ} (hCw : wordConst D H p J k ≤ C) {q₀ q₁ : ℝ}
     (hq₀ : q₀ = C * (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
       + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-          (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal))
+          (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal))
     (hq₁ : q₁ = C * (∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r)) {ij : ℕ × ℕ}
     (hij : ij ∈ cellBox J H) :
     B * ∫ s in Set.Icc t₀ t₁, cellGrad ρ π Uw ij s ≤
@@ -506,9 +506,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 section
@@ -522,7 +522,7 @@ theorem cellCgD_div_le :
       t₀ t₁ AD / B ≤ 28 * gfbD (k + (6 * p + D)) D p *
         (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
           + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-              (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal) := by
+              (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal) := by
   have hσ : 0 ≤ (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal := ENNReal.toReal_nonneg
   have hKc : k + (6 * p + D) ≤ N := Nat.le_of_succ_le (fcKc_le P)
   have h1 := letterD_le P hσ hKc
@@ -536,6 +536,31 @@ theorem cellCgD_div_le :
     _ = Real.sqrt 48 * cellCgD ρ a B₀ (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal
         (k + (6 * p + D)) D p t₀ t₁ AD / B := (mul_div_assoc _ _ _).symm
     _ ≤ _ := h1
+
+omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+  [∀ i, CompleteSpace (h i)] in
+private theorem flux_first_coefficient_div_le {ω : ℝ} (hcr : covRatio t₀ t₁ ρ B Jm = ω) :
+    fcC1 ρ a B₀ t₀ t₁ B Jm k p D AD / B ≤
+      (cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p * 28 * gfbD (k + (6 * p + D)) D p) *
+        ω ^ (p + 1) * (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
+          + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
+              (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal) := by
+  have hω0 : 0 ≤ ω := hcr ▸ covRatio_nonneg t₀ t₁ ρ B Jm
+  have hκ : 0 ≤ cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p :=
+    cqpBig_nonneg (by positivity) p
+  have he : fcC1 ρ a B₀ t₀ t₁ B Jm k p D AD / B =
+      cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p * ω ^ (p + 1) *
+        (cellCgD ρ a B₀ (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal
+          (k + (6 * p + D)) D p t₀ t₁ AD / B) := by
+    unfold fcC1; rw [hcr]; ring
+  rw [he]
+  calc _ ≤ cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p * ω ^ (p + 1) *
+        (28 * gfbD (k + (6 * p + D)) D p *
+          (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
+            + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
+                (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal)) :=
+        mul_le_mul_of_nonneg_left (cellCgD_div_le P) (mul_nonneg hκ (pow_nonneg hω0 _))
+    _ = _ := by ring
 
 /-- **The defect bounds.** -/
 theorem coarse_defect_bound_main (hC : 0 ≤ Cstar) (hΘ : 0 ≤ Θ) {f : ∀ v, TorusHk N (h v)}
@@ -551,7 +576,7 @@ theorem coarse_defect_bound_main (hC : 0 ≤ Cstar) (hΘ : 0 ≤ Θ) {f : ∀ v,
     (hq₀ : q₀ = boundC D H p J k * (a * B₀ *
       (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
       + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-          (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal))
+          (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal))
     (hq₁ : q₁ = boundC D H p J k * (∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r))
     {Sig ω k₀ : ℝ}
     (hSig : Sig = ∑ i ∈ Finset.range (J + 1), ∑ j ∈ Finset.range (H + 1),
@@ -666,24 +691,7 @@ theorem coarse_defect_bound_main (hC : 0 ≤ Cstar) (hΘ : 0 ≤ Θ) {f : ∀ v,
       exact mul_nonneg (mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _))
         (pow_nonneg (mul_nonneg (by positivity) (covRatio_nonneg t₀ t₁ ρ B Jm)) p))
         (by positivity)
-    have hb1 : fcC1 ρ a B₀ t₀ t₁ B Jm k p D AD / B ≤
-        (cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p * 28 * gfbD (k + (6 * p + D)) D p) *
-          ω ^ (p + 1) * (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
-            + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-                (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal) := by
-      have e1 : fcC1 ρ a B₀ t₀ t₁ B Jm k p D AD / B =
-          cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p * ω ^ (p + 1) *
-            (cellCgD ρ a B₀ (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal
-              (k + (6 * p + D)) D p t₀ t₁ AD / B) := by
-        unfold fcC1; rw [hcr]; ring
-      rw [e1]
-      calc _ ≤ cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p * ω ^ (p + 1) *
-            (28 * gfbD (k + (6 * p + D)) D p *
-              (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
-                + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-                    (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal)) :=
-            mul_le_mul_of_nonneg_left (cellCgD_div_le P) (mul_nonneg hκ (pow_nonneg hω0 _))
-        _ = _ := by ring
+    have hb1 := flux_first_coefficient_div_le P hcr
     have hb2 : fcS ρ t₀ t₁ B Jm k p D H Cstar Θ / B ≤
         (cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p * gfbE (k + (6 * p + D)) D H p) *
           ω ^ (p + 1) * (∑ r ∈ Finset.Icc 1 H, (Cstar * Θ) ^ r) := by
@@ -695,7 +703,7 @@ theorem coarse_defect_bound_main (hC : 0 ≤ Cstar) (hΘ : 0 ≤ Θ) {f : ∀ v,
         (28 * gfbD (k + (6 * p + D)) D p) *
           (a * B₀ * (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal / B
             + (∑ d : Finset.Icc 2 D, coefficientSeminorm ρ N t₀ t₁ (AD d) *
-                (ENNReal.ofReal (B * ρ ^ (d.1 - 2)))⁻¹).toReal) := cellCgD_div_le P
+                (ENNReal.ofReal (B * ρ ^ (d.val - 2)))⁻¹).toReal) := cellCgD_div_le P
     have hb5 : fcC5 ρ t₀ t₁ B Jm k p D / B ≤
         (((p.factorial : ℝ)⁻¹) * (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) ^ p * 4) * k₀ *
           ω ^ p := by

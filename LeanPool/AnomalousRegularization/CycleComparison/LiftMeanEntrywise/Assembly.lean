@@ -31,7 +31,7 @@ theorem measurable_Icc_of_projIcc {F : Type*} [MeasurableSpace F] {a b : ℝ} (h
     funext t
     simp only [Function.comp_apply, Set.projIcc_val]
   rw [he]
-  exact hg.comp measurable_subtype_coe
+  exact hg.comp measurable_subtypeVal
 
 section Metric
 variable {ι : Type*} [DecidableEq ι] {h : ι → Type*}
@@ -105,7 +105,7 @@ theorem setting_weightedDrift_clamped_measurable (sX sZ : ℕ) (hsZ : 1 ≤ sZ)
       (fun t y => Real.sqrt Q.η * Q.v t y k₀) m α (Set.projIcc a b P.window s) X z v u) := by
   classical
   have hproj : Measurable (fun s : ℝ => (Set.projIcc a b P.window s : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   have state := setting_ambient_scalar_power_recurrence_data P sX sZ hsZ Cc hseq
     P₀ hreserve hh hhh q hqR
   change Measurable (fun s => fieldCellMean (fun y =>
@@ -116,9 +116,9 @@ theorem setting_weightedDrift_clamped_measurable (sX sZ : ℕ) (hsZ : 1 ≤ sZ)
     exact (measurable_const.mul (((measurable_pi_apply k₀).comp (P.v_meas y)).comp hproj)).smul
       (measurable_of_all_real_duals _ (fun l => state.coefficient.measurable m hm α v u l X y))
   · intro s
-    exact (setting_normalized_drift_contDiff_one P _ (Set.projIcc a b P.window s).2
+    exact (setting_normalized_drift_contDiff_one P _ (Set.projIcc a b P.window s).property
       k₀).continuous.smul
-      ((hseq.2.2.2.2.2.1 hh hhh q m α v u _ (Set.projIcc a b P.window s).2).1.1 X).continuous
+      ((hseq.2.2.2.2.2.1 hh hhh q m α v u _ (Set.projIcc a b P.window s).property).1.1 X).continuous
 
 include P in
 theorem setting_diagonalMeanFlux_clamped_measurable (sX sZ : ℕ) (hsZ : 1 ≤ sZ)
@@ -128,7 +128,7 @@ theorem setting_diagonalMeanFlux_clamped_measurable (sX sZ : ℕ) (hsZ : 1 ≤ s
     Measurable (fun s =>
       diagonalMeanFluxCoefficient Q Cc n k₀ m α (Set.projIcc a b P.window s) X 0 v u) := by
   have hproj : Measurable (fun s : ℝ => (Set.projIcc a b P.window s : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   have hw := setting_weightedDrift_clamped_measurable P sX sZ hsZ Cc hseq P₀ hreserve
     0 (Nat.zero_le H) (n - 1) (by omega) k₀ m hm α X 0 v u
   by_cases hn2 : n = 2
@@ -148,7 +148,7 @@ theorem setting_sourceFluxMeanLetterCoeff_test_measurable (sX sZ : ℕ) (hsZ : 1
     Measurable (fun s => liftApply (n - 1) (sourceFluxMeanLetterCoeff Q Cc hh n k₀)
       (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ) (Set.projIcc a b P.window s) X z v) := by
   have hproj : Measurable (fun s : ℝ => (Set.projIcc a b P.window s : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := P.window)).measurable.subtypeVal
   have hf : ContDiff ℝ (⊤ : ℕ∞) (fun Y => Real.exp ((lam • A) Y) • Pi.single u ξ) :=
     (Real.contDiff_exp.comp (lam • A).contDiff).smul contDiff_const
   have hcbox (τ : ℝ) (hτ : τ ∈ Set.Icc a b) : ∀ j ≤ min (D - 1) (n - 1), ∀ m ≤ n - 1 - j,
@@ -177,7 +177,8 @@ theorem setting_sourceFluxMeanLetterCoeff_test_measurable (sX sZ : ℕ) (hsZ : 1
     funext s
     rw [liftApply_sourceFluxMeanLetterCoeff]
     exact sourceFluxMeanCoefficient_apply Q.edge Q.η _ (n - 1) (Cc (hh - 1)) k₀
-      (hcbox _ (Set.projIcc a b P.window s).2) (hΓbox _ (Set.projIcc a b P.window s).2) _ hf
+      (hcbox _ (Set.projIcc a b P.window s).property)
+      (hΓbox _ (Set.projIcc a b P.window s).property) _ hf
       X z v
   rw [he]
   apply fieldCellMean_parameter_measurable
@@ -196,7 +197,7 @@ theorem setting_sourceFluxMeanLetterCoeff_test_measurable (sX sZ : ℕ) (hsZ : 1
       (fun X' z' w => (measurable_pi_apply w).comp
         (state.coefficient.raw_test_measurable A u ξ X' z'))
       (fun s w => ((state.coefficient.raw_test_box A u ξ _
-        (Set.projIcc a b P.window s).2).clm_comp (ContinuousLinearMap.proj w)).mono
+        (Set.projIcc a b P.window s).property).clm_comp (ContinuousLinearMap.proj w)).mono
           (by omega) (by omega))
       (fun v' u' d γ hγ α X' z' => (P.coeff_meas v' u' d γ hγ α X' z').comp hproj) k₀ v X y
   · intro s
@@ -213,9 +214,9 @@ theorem setting_sourceFluxMeanLetterCoeff_test_measurable (sX sZ : ℕ) (hsZ : 1
         (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ) (Set.projIcc a b P.window s))
       k₀ 0 0 j
       (fun v' u' d γ hγ α => (P.coeff_smooth v' u' d γ hγ α _
-        (Set.projIcc a b P.window s).2).mono (Nat.zero_le _) (Nat.zero_le _))
+        (Set.projIcc a b P.window s).property).mono (Nat.zero_le _) (Nat.zero_le _))
       (fun w => ((state.coefficient.raw_test_box A u ξ _
-        (Set.projIcc a b P.window s).2).clm_comp (ContinuousLinearMap.proj w)).mono
+        (Set.projIcc a b P.window s).property).clm_comp (ContinuousLinearMap.proj w)).mono
           (by omega) (by omega)) v
     exact (hb.1 X).continuous
 

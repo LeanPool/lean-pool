@@ -59,7 +59,7 @@ theorem infra_11_9_sc_union
     ∃ g : GeometricArrow K (Gd.G Y) (Gd.G Z), g.IsPointed (Gd.P Y) (Gd.P Z) ∧
       (∀ t, Function.Bijective (g.onVertex t)) ∧
       (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
-      ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1 := by
+      ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.val = (e s hs y).val := by
   classical
   have hLV : ∀ V : W.Object μ hμ, (Gd.G V).LargeVertices D := by
     intro V t
@@ -215,7 +215,7 @@ theorem infra_11_9_sc_union
     · exfalso
       have : y = fY.onVertex s x0 := by rw [← (A (kY s y)).geo_y, hx0e, hxY s y]
       exact Set.disjoint_left.mp (hCY s hs).1 ⟨x0, hx0, this.symm⟩ hy
-    · have key : ∀ p : y ∈ CY s hs, (e s hs ⟨y, p⟩).1 = gfun s y := by
+    · have key : ∀ p : y ∈ CY s hs, (e s hs ⟨y, p⟩).val = gfun s y := by
         intro p
         have h1 : (⟨y, p⟩ : ↥(CY s hs)) = ⟨(A (kY s y)).uy.onVertex s (xY s y),
             (A (kY s y)).C_y s hs _ hx⟩ := Subtype.ext (hxY s y).symm

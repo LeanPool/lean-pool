@@ -106,7 +106,7 @@ theorem degreeWithin_eq_degree_induce {S : Finset V} {v : V} (hv : v ∈ S) :
     G.degreeWithin S v = (G.induce (S : Set V)).degree ⟨v, hv⟩ := by
   rw [degreeWithin, ← card_neighborFinset_eq_degree]
   refine card_bij (fun w hw => ⟨w, (mem_filter.mp hw).1⟩) (fun w hw => ?_) (fun a _ b _ h => ?_)
-    fun w hw => ⟨w.1, ?_, rfl⟩
+    fun w hw => ⟨w.val, ?_, rfl⟩
   · simpa using (mem_filter.mp hw).2
   · simpa using congrArg Subtype.val h
   · simpa using hw
@@ -123,7 +123,7 @@ theorem cliqueCountIn_eq_card_cliqueFinset_induce (S : Finset V) (k : ℕ) :
       Function.Embedding.coe_subtype, hT.1]
     intro x hx
     obtain ⟨y, -, rfl⟩ := mem_map.mp hx
-    exact y.2
+    exact y.property
   · simp only [mem_filter, mem_powersetCard] at hT
     refine ⟨T.subtype (· ∈ S), ?_, subtype_map_of_mem fun x hx => hT.1.1 hx⟩
     rw [mem_cliqueFinset_iff, isNClique_iff, isClique_induce_iff, card_subtype,

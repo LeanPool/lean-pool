@@ -169,7 +169,7 @@ theorem tangentCotangentKZeroEquiv_independent_metric
         (F →L[ℝ] CotangentModel n) y (h.inner y))).mp
           h.contMDiff.continuous.continuousAt |>.2
     have ht : ContinuousAt (fun p : unitInterval × M ↦ (p.1 : ℝ)) (t, x) :=
-      continuous_subtype_val.continuousAt.comp continuousAt_fst
+      continuous_subtypeVal.continuousAt.comp continuousAt_fst
     convert (((continuousAt_const (y := (1 : ℝ))).sub ht).smul
       (hg.comp continuousAt_snd)).add
       (ht.smul (hh.comp continuousAt_snd)) using 1

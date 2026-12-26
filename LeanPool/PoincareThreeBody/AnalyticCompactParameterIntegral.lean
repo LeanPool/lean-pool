@@ -45,8 +45,8 @@ theorem analyticAt_setIntegral_of_joint_analytic
       AnalyticAt ℝ (fun _ : ℝ ↦ (0 : ℝ)) centerParameter)
   let Index := {time : ℝ // time ∈ timeSet}
   have hindexAnalytic : ∀ index : Index,
-      AnalyticAt ℝ function (centerParameter, index.1) :=
-    fun index ↦ hjoint index.1 index.2
+      AnalyticAt ℝ function (centerParameter, index.val) :=
+    fun index ↦ hjoint index.val index.property
   choose jointSeries hseriesAt using hindexAnalytic
   choose rawRadius hjointBall using hseriesAt
   have hrawRadiusPositive : ∀ index, 0 < rawRadius index :=
@@ -61,7 +61,7 @@ theorem analyticAt_setIntegral_of_joint_analytic
     · norm_num
   have hlocalBall : ∀ index,
       HasFPowerSeriesOnBall function (jointSeries index)
-        (centerParameter, index.1) (localRadius index) := by
+        (centerParameter, index.val) (localRadius index) := by
     intro index
     exact (hjointBall index).mono
       (by exact_mod_cast (hlocalRadius index).1)
@@ -74,7 +74,7 @@ theorem analyticAt_setIntegral_of_joint_analytic
     simp only [NNReal.coe_add, NNReal.coe_div, NNReal.coe_ofNat]
     nlinarith [show (0 : ℝ) < localRadius index by exact_mod_cast (hlocalRadius index).1]
   let neighborhood : Index → Set ℝ := fun index ↦
-    Metric.ball index.1 (slabRadius index : ℝ)
+    Metric.ball index.val (slabRadius index : ℝ)
   have hopen : ∀ index, IsOpen (neighborhood index) := fun _ ↦ Metric.isOpen_ball
   have hcovered : timeSet ⊆ ⋃ index, neighborhood index := by
     intro time htime
@@ -109,7 +109,7 @@ theorem analyticAt_setIntegral_of_joint_analytic
     have hintersectionFinite : volume (⋂ member ∈ subset, coverSet member) < ⊤ :=
       (measure_mono hintersectionSubset).trans_lt hcompact.measure_lt_top
     have hintersectionSlab : ∀ time ∈ ⋂ member ∈ subset, coverSet member,
-        |time - index.1| ≤ (slabRadius index : ℝ) := by
+        |time - index.val| ≤ (slabRadius index : ℝ) := by
       intro time htime
       have htimeCover : time ∈ coverSet index :=
         Set.mem_iInter.mp (Set.mem_iInter.mp htime index) hindex

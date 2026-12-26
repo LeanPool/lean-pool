@@ -148,7 +148,7 @@ private theorem compactSupportKLerayHirschMap_bijective_of_closed_pair {P Q : Ty
       letI := (hC.preimage v.continuous).locallyCompactSpace
       ∀ k : ℕ, Function.Bijective
         (compactSupportKLerayHirschMap k (preimageSubspaceMap C v)
-          (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+          (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
             (hC.preimage v.continuous).isProperMap_subtypeVal (w i))))
     (k : ℕ) : Function.Bijective (compactSupportKLerayHirschMap k v w) := by
   let := hA.locallyCompactSpace
@@ -167,9 +167,9 @@ private theorem compactSupportKLerayHirschMap_bijective_of_closed_pair {P Q : Ty
   let vB : C(YB, B) := preimageSubspaceMap B v
   let vO : C((YA ∩ YB : Set Q), (A ∩ B : Set P)) :=
     preimageSubspaceMap (A ∩ B) v
-  let jA : C(YA, Q) := ⟨Subtype.val, continuous_subtype_val⟩
-  let jB : C(YB, Q) := ⟨Subtype.val, continuous_subtype_val⟩
-  let jO : C((YA ∩ YB : Set Q), Q) := ⟨Subtype.val, continuous_subtype_val⟩
+  let jA : C(YA, Q) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let jB : C(YB, Q) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let jO : C((YA ∩ YB : Set Q), Q) := ⟨Subtype.val, continuous_subtypeVal⟩
   let wA := fun i ↦ compactSupportKZeroPullback jA hYA.isProperMap_subtypeVal (w i)
   let wB := fun i ↦ compactSupportKZeroPullback jB hYB.isProperMap_subtypeVal (w i)
   let wO := fun i ↦ compactSupportKZeroPullback jO
@@ -210,21 +210,21 @@ private theorem compactSupportKLerayHirschMap_bijective_of_closed_pair {P Q : Ty
       intro i _
       exact compactSupportKClosedRestriction_action l B hB v (a i) (w i)
   let left : C((A ∩ B : Set P), A) :=
-    ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
   let right : C((A ∩ B : Set P), B) :=
-    ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
   let leftY : C((YA ∩ YB : Set Q), YA) :=
-    ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
   let rightY : C((YA ∩ YB : Set Q), YB) :=
-    ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
   have hleft : IsProperMap left := isProperMap_of_comp_of_t2 left.continuous
-    continuous_subtype_val (hA.inter hB).isProperMap_subtypeVal
+    continuous_subtypeVal (hA.inter hB).isProperMap_subtypeVal
   have hright : IsProperMap right := isProperMap_of_comp_of_t2 right.continuous
-    continuous_subtype_val (hA.inter hB).isProperMap_subtypeVal
+    continuous_subtypeVal (hA.inter hB).isProperMap_subtypeVal
   have hleftY : IsProperMap leftY := isProperMap_of_comp_of_t2 leftY.continuous
-    continuous_subtype_val (hYA.inter hYB).isProperMap_subtypeVal
+    continuous_subtypeVal (hYA.inter hYB).isProperMap_subtypeVal
   have hrightY : IsProperMap rightY := isProperMap_of_comp_of_t2 rightY.continuous
-    continuous_subtype_val (hYA.inter hYB).isProperMap_subtypeVal
+    continuous_subtypeVal (hYA.inter hYB).isProperMap_subtypeVal
   have hwleft : (fun i ↦ compactSupportKZeroPullback leftY hleftY (wA i)) = wO := by
     funext i
     change compactSupportKZeroPullback leftY hleftY
@@ -369,7 +369,7 @@ theorem compactSupportKLerayHirschMap_bijective_of_closed_cover (f : C(Y, X)) {r
       letI := (hC.preimage f.continuous).locallyCompactSpace
       ∀ n : ℕ, Function.Bijective
         (compactSupportKLerayHirschMap n (preimageSubspaceMap C f)
-          (fun j ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+          (fun j ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
             (hC.preimage f.continuous).isProperMap_subtypeVal (u j))))
     (n : ℕ) : Function.Bijective (compactSupportKLerayHirschMap n f u) := by
   /- Stage 1: for every closed C, its inverse image is closed in Y. Both subspaces
@@ -396,10 +396,10 @@ theorem compactSupportKLerayHirschMap_bijective_of_closed_cover (f : C(Y, X)) {r
     let := (hC.preimage f.continuous).locallyCompactSpace
     ∀ k : ℕ, Function.Bijective
       (compactSupportKLerayHirschMap k (preimageSubspaceMap C f)
-        (fun j ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+        (fun j ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
           (hC.preimage f.continuous).isProperMap_subtypeVal (u j)))
   have nested (C : Set X) (hC : IsClosed C) (D : Set C) (hD : IsClosed D)
-      (hgood : Good (Subtype.val '' D) (hC.isClosedMap_subtype_val D hD)) :
+      (hgood : Good (Subtype.val '' D) (hC.isClosedMap_subtypeVal D hD)) :
       letI := hC.locallyCompactSpace
       letI := (hC.preimage f.continuous).locallyCompactSpace
       let v := preimageSubspaceMap C f
@@ -407,9 +407,9 @@ theorem compactSupportKLerayHirschMap_bijective_of_closed_cover (f : C(Y, X)) {r
       letI := (hD.preimage v.continuous).locallyCompactSpace
       ∀ k : ℕ, Function.Bijective
         (compactSupportKLerayHirschMap k (preimageSubspaceMap D v)
-          (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+          (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
             (hD.preimage v.continuous).isProperMap_subtypeVal
-              (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+              (compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
                 (hC.preimage f.continuous).isProperMap_subtypeVal (u i)))) := by
     let := hC.locallyCompactSpace
     let := (hC.preimage f.continuous).locallyCompactSpace
@@ -417,7 +417,7 @@ theorem compactSupportKLerayHirschMap_bijective_of_closed_cover (f : C(Y, X)) {r
     let := hD.locallyCompactSpace
     let := (hD.preimage v.continuous).locallyCompactSpace
     let E : Set X := Subtype.val '' D
-    have hE : IsClosed E := hC.isClosedMap_subtype_val D hD
+    have hE : IsClosed E := hC.isClosedMap_subtypeVal D hD
     let := hE.locallyCompactSpace
     let := (hE.preimage f.continuous).locallyCompactSpace
     have mem_image (x : X) : x ∈ E ↔ ∃ hx : x ∈ C, (⟨x, hx⟩ : C) ∈ D := by
@@ -442,9 +442,9 @@ theorem compactSupportKLerayHirschMap_bijective_of_closed_cover (f : C(Y, X)) {r
         right_inv _ := rfl
         continuous_toFun := by fun_prop
         continuous_invFun := by fun_prop }
-    let iC : C(f ⁻¹' C, Y) := ⟨Subtype.val, continuous_subtype_val⟩
-    let iD : C(v ⁻¹' D, f ⁻¹' C) := ⟨Subtype.val, continuous_subtype_val⟩
-    let iE : C(f ⁻¹' E, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+    let iC : C(f ⁻¹' C, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
+    let iD : C(v ⁻¹' D, f ⁻¹' C) := ⟨Subtype.val, continuous_subtypeVal⟩
+    let iE : C(f ⁻¹' E, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hiC : IsProperMap iC := (hC.preimage f.continuous).isProperMap_subtypeVal
     have hiD : IsProperMap iD := (hD.preimage v.continuous).isProperMap_subtypeVal
     have hiE : IsProperMap iE := (hE.preimage f.continuous).isProperMap_subtypeVal
@@ -480,7 +480,7 @@ theorem compactSupportKLerayHirschMap_bijective_of_closed_cover (f : C(Y, X)) {r
       let : IsEmpty (f ⁻¹' C) := ⟨fun y ↦ hempty y.property⟩
       change ∀ k : ℕ, Function.Bijective
         (compactSupportKLerayHirschMap k (preimageSubspaceMap C f)
-          (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+          (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
             (hC.preimage f.continuous).isProperMap_subtypeVal (u i)))
       intro k
       constructor
@@ -499,8 +499,8 @@ theorem compactSupportKLerayHirschMap_bijective_of_closed_cover (f : C(Y, X)) {r
       have hU : IsClosed U := isClosed_biUnion_finset (fun i _ ↦ hW i)
       let A : Set C := Subtype.val ⁻¹' W j
       let B : Set C := Subtype.val ⁻¹' U
-      have hA : IsClosed A := (hW j).preimage continuous_subtype_val
-      have hB : IsClosed B := hU.preimage continuous_subtype_val
+      have hA : IsClosed A := (hW j).preimage continuous_subtypeVal
+      have hB : IsClosed B := hU.preimage continuous_subtypeVal
       have hcoverC : C ⊆ W j ∪ U := by
         intro x hx
         obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hsub hx)
@@ -513,22 +513,22 @@ theorem compactSupportKLerayHirschMap_bijective_of_closed_cover (f : C(Y, X)) {r
         Set.eq_univ_of_forall (fun x ↦ hcoverC x.property)
       change ∀ k : ℕ, Function.Bijective
         (compactSupportKLerayHirschMap k (preimageSubspaceMap C f)
-          (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+          (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
             (hC.preimage f.continuous).isProperMap_subtypeVal (u i)))
       intro k
       apply compactSupportKLerayHirschMap_bijective_of_closed_pair (preimageSubspaceMap C f)
-        (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtype_val⟩
+        (fun i ↦ compactSupportKZeroPullback ⟨Subtype.val, continuous_subtypeVal⟩
           (hC.preimage f.continuous).isProperMap_subtypeVal (u i)) A B hA hB hAB ?_ k
       intro D hD hcase
       apply nested C hC D hD
       rcases hcase with rfl | rfl | rfl
-      · apply hloc j _ (hC.isClosedMap_subtype_val A hA)
+      · apply hloc j _ (hC.isClosedMap_subtypeVal A hA)
         rintro x ⟨z, hz, rfl⟩
         exact hz
-      · apply ih _ (hC.isClosedMap_subtype_val B hB)
+      · apply ih _ (hC.isClosedMap_subtypeVal B hB)
         rintro x ⟨z, hz, rfl⟩
         exact hz
-      · apply ih _ (hC.isClosedMap_subtype_val (A ∩ B) (hA.inter hB))
+      · apply ih _ (hC.isClosedMap_subtypeVal (A ∩ B) (hA.inter hB))
         rintro x ⟨z, hz, rfl⟩
         exact hz.2
   -- Finally remove the two literal universal-set subtypes, preserving the family u.
@@ -547,15 +547,15 @@ theorem compactSupportKLerayHirschMap_bijective_of_closed_cover (f : C(Y, X)) {r
       left_inv _ := rfl
       right_inv _ := rfl
       continuous_toFun := continuous_id.subtype_mk _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   let d : Y ≃ₜ (f ⁻¹' (Set.univ : Set X)) :=
     { toFun y := ⟨y, Set.mem_univ (f y)⟩
       invFun := Subtype.val
       left_inv _ := rfl
       right_inv _ := rfl
       continuous_toFun := continuous_id.subtype_mk _
-      continuous_invFun := continuous_subtype_val }
-  let j : C(f ⁻¹' (Set.univ : Set X), Y) := ⟨Subtype.val, continuous_subtype_val⟩
+      continuous_invFun := continuous_subtypeVal }
+  let j : C(f ⁻¹' (Set.univ : Set X), Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hj : IsProperMap j :=
     ((isClosed_univ : IsClosed (Set.univ : Set X)).preimage
       f.continuous).isProperMap_subtypeVal

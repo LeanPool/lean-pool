@@ -79,7 +79,7 @@ lemma betaF_eq_mellin (ξ x : ℝ) :
   unfold betaF
   congr 1; ext σ
   have he : Real.exp (-σ) ^ (-2 : ℝ) = Real.exp σ ^ 2 := by
-    rw [← Real.exp_mul, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_mul, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have key : (|x| ≤ Real.exp σ) ↔ x ^ 2 ≤ Real.exp σ ^ 2 := by
     rw [← sq_abs]; exact (sq_le_sq₀ (abs_nonneg x) (Real.exp_pos σ).le).symm
   simp only [neg_zero, zero_mul, Real.exp_zero, one_smul, he, IF, annB, Set.indicator_apply,
@@ -179,7 +179,7 @@ lemma integrable_besselG (hJ : J0Statement) {x : ℝ} (hx : x ≠ 0) :
     rw [hnorm]
     calc ‖gF x (Real.exp (-σ))‖ ≤ (1 + 2 * x ^ 2) / 4 * Real.exp (-σ) ^ 2 := gF_bound_small hJ x _
       _ = (1 + 2 * x ^ 2) / 4 * Real.exp (-2 * σ) := by
-        rw [← Real.exp_nat_mul]; congr 2; push_cast; ring
+        rw [← Real.exp_natCast_mul]; congr 2; push_cast; ring
 
 lemma step1 (hJ : J0Statement) {x : ℝ} (hx : x ≠ 0) {s : ℂ} (hs : s.re = 0) :
     Complex.Gamma (1 - s) * mellin (gF x) s = mellin (LF (x ^ 2) (1 + x ^ 2)) (1 - s) := by

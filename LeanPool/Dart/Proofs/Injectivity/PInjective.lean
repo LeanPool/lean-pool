@@ -77,7 +77,7 @@ theorem extends_span_singleton_iff (a : R) :
       have hmem : LinearMap.mulRight R a 1 ∈ LinearMap.range (LinearMap.mulRight R a) := ⟨1, rfl⟩
       have he : (LinearEquiv.ofEq _ _ (range_mulRight a).symm) ⟨a, ha⟩
           = ⟨LinearMap.mulRight R a 1, hmem⟩ := Subtype.ext (by simp)
-      simp only [hf, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, he,
+      simp only [hf, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, he,
         LinearMap.quotKerEquivRange_symm_apply_image]
       simp
     rw [← h1, ← hg a ha, eq_mulRight_one g]

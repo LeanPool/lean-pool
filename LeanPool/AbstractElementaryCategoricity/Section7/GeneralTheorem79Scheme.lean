@@ -79,7 +79,7 @@ theorem general_theorem_7_9_scheme_exists {K : AbstractElementaryClass.{u}} {S :
   have hμe : μ ∈ W.eligible := (EligibleSubclass.trans hE hT5).1 hμ
   have hbd : #p.idx < μ := by
     rcases hcase with hfin | ⟨hlt, -⟩
-    · exact (lt_aleph0_of_finite p.idx).trans_le (W.eligible_infinite μ hμe)
+    · exact (mk_lt_aleph0 p.idx).trans_le (W.eligible_infinite μ hμe)
     · exact hlt
   obtain ⟨l, hμl', hl⟩ := hE.2.1 (max (Order.succ μ) p.ν)
   have hμl : μ < l :=

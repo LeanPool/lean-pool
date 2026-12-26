@@ -94,16 +94,16 @@ theorem valStar_eq (h : G'.Extends G e) : G'.valStar = G.valStar := by
   have h2 : quantumValue Gmid = quantumValue G.toGame := by
     refine quantumValue_extendAnswers G.toGame Gmid (Answers.castLE h.maxLen_le)
       (Answers.castLE h.maxLen_le) h.μ_eq (fun x y a b => ?_) (fun x y a' b' hab => ?_)
-    · change decide (G'.Accepts (e x) (e y) a.1 b.1) = decide (G.Accepts x y a.1 b.1)
+    · change decide (G'.Accepts (e x) (e y) a.val b.val) = decide (G.Accepts x y a.val b.val)
       rw [decide_eq_decide]
-      exact h.accepts_iff x y a.1 b.1
-    · have hacc : G'.Accepts (e x) (e y) a'.1 b'.1 := of_decide_eq_true hab
+      exact h.accepts_iff x y a.val b.val
+    · have hacc : G'.Accepts (e x) (e y) a'.val b'.val := of_decide_eq_true hab
       rw [h.accepts_iff] at hacc
-      have ha : a'.1.length ≤ G.maxLen :=
+      have ha : a'.val.length ≤ G.maxLen :=
         hacc.1.trans_le (Finset.le_sup (f := G.len) (Finset.mem_univ x))
-      have hb : b'.1.length ≤ G.maxLen :=
+      have hb : b'.val.length ≤ G.maxLen :=
         hacc.2.1.trans_le (Finset.le_sup (f := G.len) (Finset.mem_univ y))
-      exact ⟨⟨⟨a'.1, ha⟩, Subtype.ext rfl⟩, ⟨⟨b'.1, hb⟩, Subtype.ext rfl⟩⟩
+      exact ⟨⟨⟨a'.val, ha⟩, Subtype.ext rfl⟩, ⟨⟨b'.val, hb⟩, Subtype.ext rfl⟩⟩
   rw [valStar, valStar, ← h1, h2]
 
 /-! ## Perfect ZPC strategies -/

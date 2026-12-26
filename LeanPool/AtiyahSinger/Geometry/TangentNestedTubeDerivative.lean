@@ -235,9 +235,9 @@ theorem exists_tangentNestedTube_normalDerivative
   have heLinear : eg.IsLinear ℝ := trivialization_linear ℝ eg
   have hTg : ContMDiff (𝓘(ℝ, F × F).prod 𝓘(ℝ, VTg)) 𝓘(ℝ, G × G) ∞
       (Tg.totalMap TgMap (isImmersion_smoothTangentMap g hg)) :=
-    contMDiff_subtype_val.comp Tg.diffeomorph.contMDiff
+    contMDiff_subtypeVal.comp Tg.diffeomorph.contMDiff
   have hb : ContMDiff 𝓘(ℝ, VTf) 𝓘(ℝ, F × F) ∞ b :=
-    (contMDiff_subtype_val.comp Tf.diffeomorph.contMDiff).comp
+    (contMDiff_subtypeVal.comp Tf.diffeomorph.contMDiff).comp
       (contMDiff_fixedFiberEquiv 𝓘(ℝ, E × E) (trivializationAt VTf νTf z) z
         (mem_baseSet_trivializationAt VTf νTf z))
   -- The fixed second frame is used only on its open domain around the zero point.

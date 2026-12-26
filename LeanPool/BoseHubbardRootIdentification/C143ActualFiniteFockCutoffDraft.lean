@@ -67,7 +67,7 @@ def matrixWords {Q : ℕ} (K : Setting → Mat V Q) : WordList → Mat V Q → M
 private theorem quanta_succ (m : Option V →₀ ℕ) (i : Option V) :
     quanta (m + Finsupp.single i 1) = quanta m + 1 := by
   classical
-  simp [quanta, Finsupp.add_apply, Finset.sum_add_distrib]
+  simp [quanta, add_apply, Finset.sum_add_distrib]
 
 private theorem quanta_lower (m : Option V →₀ ℕ) (i : Option V) :
     quanta (m - Finsupp.single i 1) ≤ quanta m := by
@@ -96,10 +96,10 @@ private theorem supported_monomial (s : ℕ) (m : Option V →₀ ℕ) (z : ℂ)
   classical
   intro n hn
   have hcoeff := MvPolynomial.mem_support_iff.mp hn
-  have hmn : m = n := by
+  have hnm : n = m := by
     by_contra h
     exact hcoeff (by simp [h])
-  simpa only [← hmn] using hm
+  simpa only [hnm] using hm
 
 private theorem supported_add (s : ℕ) (p q : Poly V)
     (hp : Supported s p) (hq : Supported s q) : Supported s (p + q) := by
@@ -256,7 +256,7 @@ theorem matrix_action (Q : ℕ) (A : Op V) (p : Poly V) (hp : Supported Q p) :
       rw [map_sum, MvPolynomial.coeff_sum, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro n hn
-      rw [LinearMap.map_smul, MvPolynomial.coeff_smul]
+      rw [LinearMap.map_smul, AddMonoidAlgebra.coeff_smul_apply]
       change _ = normFactor (occ m) *
         ((normFactor (occ n) * p.coeff (occ n)) * (A (ket (occ n))).coeff (occ m))
       ring
@@ -296,7 +296,7 @@ private theorem encode_sub (Q : ℕ) (p q : Poly V) :
   funext n
   change normFactor (occ n) * (p - q).coeff (occ n) =
     normFactor (occ n) * p.coeff (occ n) - normFactor (occ n) * q.coeff (occ n)
-  rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, mul_sub]
+  rw [AddMonoidAlgebra.coeff_sub, sub_apply, mul_sub]
 
 /- The paired seed calculation is an entrywise finite sum, including R=0
    as a definition; its safe action hypotheses imply s+1≤R. The adjoint uses
@@ -341,7 +341,7 @@ private theorem readout_action_pair (Q R s : ℕ) (p : Poly V)
           · have hno : occ m ≠ occ n + Finsupp.single none 1 := by
               intro heq
               have hcoord := congrArg (fun t : Option V →₀ ℕ => t none) heq
-              simp only [Finsupp.add_apply, Finsupp.single_eq_same] at hcoord
+              simp only [add_apply, Finsupp.single_eq_same] at hcoord
               omega
             change conj (if occ m none ≤ R then annMatrix Q none n m else 0) *
                 encodeQ Q p n = conj (annMatrix Q none n m) * encodeQ Q p n
@@ -492,7 +492,7 @@ private theorem vacuum_action_entry (Q : ℕ) (A : Mat V Q) :
         apply hn
         apply occ_injective Q
         rw [hz, occ_vac]
-      simp [encodeQ, MvPolynomial.coeff_one, Ne.symm hocc, hn]
+      simp [encodeQ, MvPolynomial.coeff_one, hocc, hn]
   rw [hv, Matrix.mulVec_apply_eq_sum]
   simp [vacEntry]
 

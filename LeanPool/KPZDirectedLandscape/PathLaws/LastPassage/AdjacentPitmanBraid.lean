@@ -27,7 +27,7 @@ private noncomputable def minimumPath (f : NonnegativePath) : NonnegativePath :=
 private theorem minimumPath_le (f : NonnegativePath) (t u : ℝ≥0) (hu : u ≤ t) :
     minimumPath f t ≤ f u := by
   -- Compare with the value at a point in the interval.
-  simpa only [minimumPath, ContinuousMap.coe_mk, ContinuousMap.zero_apply, sub_zero] using
+  simpa only [minimumPath, ContinuousMap.coe_mk, zero_apply, sub_zero] using
     runningGapMinimum_le f 0 t u hu
 
 private theorem minimumPath_attained (f : NonnegativePath) (t : ℝ≥0) :
@@ -35,7 +35,7 @@ private theorem minimumPath_attained (f : NonnegativePath) (t : ℝ≥0) :
   -- The continuous path attains its minimum on the closed interval.
   obtain ⟨u, hu, h, _⟩ := runningGapMinimum_attained f 0 t
   refine ⟨u, hu.2, ?_⟩
-  simpa only [minimumPath, ContinuousMap.coe_mk, ContinuousMap.zero_apply, sub_zero] using h
+  simpa only [minimumPath, ContinuousMap.coe_mk, zero_apply, sub_zero] using h
 
 private theorem minimumPath_antitone (f : NonnegativePath) {s t : ℝ≥0} (hst : s ≤ t) :
     minimumPath f t ≤ minimumPath f s := by
@@ -51,7 +51,7 @@ private theorem nested_minimum_attained (a b : NonnegativePath) (t : ℝ≥0) :
   obtain ⟨v, hv, hout⟩ := minimumPath_attained (b + minimumPath a) t
   obtain ⟨u, hu, hin⟩ := minimumPath_attained a v
   refine ⟨u, v, hu, hv, ?_⟩
-  simpa only [ContinuousMap.add_apply, hin] using hout
+  simpa only [add_apply, hin] using hout
 
 private theorem first_minimum_hit (a : NonnegativePath) {u v : ℝ≥0}
     (hdrop : minimumPath a v < minimumPath a u) :
@@ -107,7 +107,7 @@ private theorem running_minimum_lower (a b : NonnegativePath) (t : ℝ≥0) :
   have hpt : p t ≤ p s := minimumPath_antitone a hs
   change minimumPath (a + minimumPath b) t ≤ p t + minimumPath (a - p - p + q) t
   rw [hr]
-  simp only [ContinuousMap.add_apply, ContinuousMap.sub_apply]
+  simp only [add_apply, sub_apply]
   by_cases hlt : p t < p s
   · -- A new minimum after s permits the pair v ≤ w.
     obtain ⟨w, hwt, hw⟩ := minimumPath_attained a t
@@ -119,14 +119,14 @@ private theorem running_minimum_lower (a b : NonnegativePath) (t : ℝ≥0) :
       linarith
     have hb : minimumPath b w ≤ b v := minimumPath_le b w v (hvs.trans hsw)
     have hS := minimumPath_le (a + minimumPath b) t w hwt
-    simp only [ContinuousMap.add_apply] at hS
+    simp only [add_apply] at hS
     change p t = a w at hw
     linarith
   · -- If the minimum has not decreased, use the pair v ≤ s.
     have hsame : p t = p s := le_antisymm hpt (le_of_not_gt hlt)
     have hb : minimumPath b s ≤ b v := minimumPath_le b s v hvs
     have hS := minimumPath_le (a + minimumPath b) t s hs
-    simp only [ContinuousMap.add_apply] at hS
+    simp only [add_apply] at hS
     linarith
 
 private theorem running_minimum_upper (a b : NonnegativePath) (t : ℝ≥0) :
@@ -146,7 +146,7 @@ private theorem running_minimum_upper (a b : NonnegativePath) (t : ℝ≥0) :
     have hq := minimumPath_le (b + p) v u huv
     have hr := minimumPath_le (a - p - p + q) t v hvt
     have hpt := minimumPath_antitone a (huv.trans hvt)
-    simp only [ContinuousMap.add_apply, ContinuousMap.sub_apply] at hq hr
+    simp only [add_apply, sub_apply] at hq hr
     change q v ≤ b u + p u at hq
     change p t ≤ p u at hpt
     linarith
@@ -156,7 +156,7 @@ private theorem running_minimum_upper (a b : NonnegativePath) (t : ℝ≥0) :
     have hq := minimumPath_le (b + p) s u hus
     have hr := minimumPath_le (a - p - p + q) t s (hsv.trans hvt)
     have hpt := minimumPath_le a t v hvt
-    simp only [ContinuousMap.add_apply, ContinuousMap.sub_apply] at hq hr
+    simp only [add_apply, sub_apply] at hq hr
     change q s ≤ b u + p u at hq
     change p t ≤ a v at hpt
     change a s = p u at has
@@ -167,7 +167,7 @@ private theorem gap_eq_minimum (f g : NonnegativePath) (t : ℝ≥0) :
     runningGapMinimum f g t = minimumPath (f - g) t := by
   -- Both minima range over the same gap on the same interval.
   simp only [minimumPath, ContinuousMap.coe_mk, runningGapMinimum,
-    ContinuousMap.sub_apply, ContinuousMap.zero_apply, sub_zero]
+    sub_apply, zero_apply, sub_zero]
 
 private theorem pitman_top (f g h : NonnegativePath)
     (hf : f 0 = 0) (hg : g 0 = 0) (hh : h 0 = 0) :
@@ -181,19 +181,19 @@ private theorem pitman_top (f g h : NonnegativePath)
   let q := minimumPath (b + p)
   have hgap1 : adjacentPitmanSecond f g - h = b + p := by
     ext t
-    simp only [adjacentPitmanSecond, ContinuousMap.sub_apply, ContinuousMap.add_apply,
+    simp only [adjacentPitmanSecond, sub_apply, add_apply,
       ContinuousMap.coe_mk, gap_eq_minimum, hf, sub_zero, a, b, p]
     ring
   have hgap2 : adjacentPitmanFirst f g -
       adjacentPitmanFirst (adjacentPitmanSecond f g) h = a - p - p + q := by
     ext t
-    simp only [adjacentPitmanFirst, adjacentPitmanSecond, ContinuousMap.sub_apply,
-      ContinuousMap.add_apply, ContinuousMap.coe_mk, gap_eq_minimum, hf, hg, hh,
+    simp only [adjacentPitmanFirst, adjacentPitmanSecond, sub_apply,
+      add_apply, ContinuousMap.coe_mk, gap_eq_minimum, hf, hg, hh,
       sub_zero, a, b, p, q, ← hgap1]
     ring
   have hgap3 : f - adjacentPitmanFirst g h = a + minimumPath b := by
     ext t
-    simp only [adjacentPitmanFirst, ContinuousMap.sub_apply, ContinuousMap.add_apply,
+    simp only [adjacentPitmanFirst, sub_apply, add_apply,
       ContinuousMap.coe_mk, gap_eq_minimum, hh, sub_zero, a, b]
     ring
   -- Substitute the two running-minimum inequalities into the top coordinate.

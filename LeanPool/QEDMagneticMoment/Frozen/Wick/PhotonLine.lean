@@ -26,7 +26,7 @@ namespace QED.Wick
 /-- (V₉) The internal photon lines of a contraction, indexed by the photon field with the smaller
 key among the two contracted vertex fields. -/
 abbrev PhotonLine {N : ℕ} {κ : Fin N → VertexKind} (C : Contraction κ) : Type :=
-  {a : PhotonSlot κ // ∃ b, C.1.2 (some a) = some b ∧ photonKey a < photonKey b}
+  {a : PhotonSlot κ // ∃ b, C.val.2 (some a) = some b ∧ photonKey a < photonKey b}
 
 end QED.Wick
 

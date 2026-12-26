@@ -412,7 +412,7 @@ theorem exists_transversal (H : Subgroup (CoprodI G)) (v₀ : Vertex G) :
 theorem forall_smul_eq_of_forall_mem
     (hfree : ∀ h ∈ H, ∀ v : Vertex G, h • v = v → h = 1) :
     ∀ (η : H) (v : Vertex G), η • v = v → η = 1 := fun η v hv =>
-  Subtype.ext (hfree (η : CoprodI G) η.2 v hv)
+  Subtype.ext (hfree (η : CoprodI G) η.property v hv)
 
 noncomputable def edgeGen (hD : IsConnectedTransversal (graph G) H D) (g : CoprodI G) : H :=
   (transl hD (Vertex.mk 0 g))⁻¹ * transl hD (Vertex.mk 1 g)
@@ -558,13 +558,13 @@ def vertexOrbitEquivSigma (H : Subgroup (CoprodI G)) :
     fun _ _ h => vertexToSigma_eq_of_mem_orbit H h
   invFun := sigmaToVertexOrbit H
   left_inv q := by
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | h v =>
       obtain ⟨i, x⟩ := v
       rfl
   right_inv p := by
     obtain ⟨i, ω⟩ := p
-    induction ω using Quotient.inductionOn' with
+    induction ω using Quotient.inductionOn with
     | h x => rfl
 
 variable [∀ i, Finite (G i)]
@@ -822,8 +822,8 @@ theorem letterImage_false (g : nonTreeRep H hD) :
 
 theorem letterImage_ne_one (x : nonTreeRep H hD × Bool) : letterImage H hD x ≠ 1 := by
   obtain ⟨g, _ | _⟩ := x
-  · simpa using g.2.2
-  · exact g.2.2
+  · simpa using g.property.2
+  · exact g.property.2
 
 variable (H) in
 noncomputable def exitSrc (hD : IsConnectedTransversal (graph G) H D) :
@@ -871,8 +871,8 @@ theorem transl_exitSrc (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η
     (x : nonTreeRep H hD × Bool) : transl hD (exitSrc H hD x) = 1 := by
   obtain ⟨g, _ | _⟩ := x
   · rw [exitSrc_false, transl_mk_mul hD hfree, transl_mk_one_eq hD,
-      transl_eq_one hD hfree g.2.1, one_mul, inv_mul_cancel]
-  · exact transl_eq_one hD hfree g.2.1
+      transl_eq_one hD hfree g.property.1, one_mul, inv_mul_cancel]
+  · exact transl_eq_one hD hfree g.property.1
 
 theorem exitSrc_mem (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 1)
     (x : nonTreeRep H hD × Bool) : exitSrc H hD x ∈ D :=
@@ -881,9 +881,9 @@ theorem exitSrc_mem (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 
 theorem transl_exitTgt (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 1)
     (x : nonTreeRep H hD × Bool) : transl hD (exitTgt H hD x) = letterImage H hD x := by
   obtain ⟨g, _ | _⟩ := x
-  · rw [exitTgt_false, transl_mk_mul hD hfree, transl_eq_one hD hfree g.2.1, mul_one,
+  · rw [exitTgt_false, transl_mk_mul hD hfree, transl_eq_one hD hfree g.property.1, mul_one,
       letterImage_false]
-  · rw [exitTgt_true, transl_mk_one_eq hD, transl_eq_one hD hfree g.2.1, one_mul,
+  · rw [exitTgt_true, transl_mk_one_eq hD, transl_eq_one hD hfree g.property.1, one_mul,
       letterImage_true]
 
 theorem exitTgt_notMem (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 1)
@@ -929,7 +929,7 @@ theorem eq_of_exit_eq (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η 
       rw [Subgroup.coe_mul, mul_assoc, hwit, ← mul_assoc, ← Subgroup.coe_mul,
         mul_inv_cancel, OneMemClass.coe_one, one_mul]
     have hgg' : (g : CoprodI G) = (g' : CoprodI G) :=
-      eq_of_mk_zero_mem hD hfree g.2.1 g'.2.1 _ hconj
+      eq_of_mk_zero_mem hD hfree g.property.1 g'.property.1 _ hconj
     rw [Prod.mk.injEq]
     exact ⟨Subtype.ext hgg', rfl⟩
   · rw [exitSrc_false, exitSrc_true] at hsrc
@@ -1134,7 +1134,7 @@ noncomputable def baseRepEquivQuotient
   · intro g g' hgg'
     have hH : ((g : CoprodI G)⁻¹)⁻¹ * ((g' : CoprodI G))⁻¹ ∈ H := QuotientGroup.eq.mp hgg'
     rw [inv_inv] at hH
-    refine Subtype.ext (eq_of_mk_zero_mem hD hfree g'.2 g.2 ⟨_, hH⟩ ?_).symm
+    refine Subtype.ext (eq_of_mk_zero_mem hD hfree g'.property g.property ⟨_, hH⟩ ?_).symm
     change (g : CoprodI G) * (g' : CoprodI G)⁻¹ * (g' : CoprodI G) = (g : CoprodI G)
     group
   · intro x
@@ -1162,9 +1162,9 @@ noncomputable def transversalEquivOrbits :
     D ≃ MulAction.orbitRel.Quotient H (Vertex G) := by
   refine Equiv.ofBijective (fun d => Quotient.mk'' (d : Vertex G)) ⟨?_, ?_⟩
   · intro d d' hdd'
-    exact Subtype.ext (hD.eq_of_mem_orbit _ d.2 _ d'.2 (Quotient.exact' hdd'))
+    exact Subtype.ext (hD.eq_of_mem_orbit _ d.property _ d'.property (Quotient.exact' hdd'))
   · intro x
-    induction x using Quotient.inductionOn' with
+    induction x using Quotient.inductionOn with
     | h v =>
       obtain ⟨d, hd, hdorb⟩ := hD.exists_mem_orbit v
       exact ⟨⟨d, hd⟩, Quotient.sound' hdorb⟩
@@ -1192,8 +1192,8 @@ noncomputable def treeRepEquivEdgeSet
     (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 1) :
     treeRep H hD ≃ ((graph G).induce D).edgeSet := by
   refine Equiv.ofBijective (fun g =>
-    ⟨s((⟨Vertex.mk 0 (g : CoprodI G), g.2.1⟩ : D),
-       (⟨Vertex.mk 1 (g : CoprodI G), mk_one_mem_of_mem_treeRep hD hfree g.2⟩ : D)),
+    ⟨s((⟨Vertex.mk 0 (g : CoprodI G), g.property.1⟩ : D),
+       (⟨Vertex.mk 1 (g : CoprodI G), mk_one_mem_of_mem_treeRep hD hfree g.property⟩ : D)),
      adj_mk (by decide : (0 : Fin 2) ≠ 1) (g : CoprodI G)⟩) ⟨?_, ?_⟩
   · intro g g' hgg'
     have hedge := congrArg Subtype.val hgg'
@@ -1212,15 +1212,15 @@ noncomputable def treeRepEquivEdgeSet
         _ _ hne with ⟨h1, h2⟩ | ⟨h1, h2⟩
       · rw [h1] at hgu
         rw [h2] at hgw
-        refine ⟨⟨g, mem_treeRep_of_mk_one_mem hD hfree (by rw [hgu]; exact u.2)
-          (by rw [hgw]; exact w.2)⟩, ?_⟩
+        refine ⟨⟨g, mem_treeRep_of_mk_one_mem hD hfree (by rw [hgu]; exact u.property)
+          (by rw [hgw]; exact w.property)⟩, ?_⟩
         refine Subtype.ext (Sym2.eq_iff.mpr (Or.inl ⟨?_, ?_⟩))
         · exact Subtype.ext hgu
         · exact Subtype.ext hgw
       · rw [h1] at hgu
         rw [h2] at hgw
-        refine ⟨⟨g, mem_treeRep_of_mk_one_mem hD hfree (by rw [hgw]; exact w.2)
-          (by rw [hgu]; exact u.2)⟩, ?_⟩
+        refine ⟨⟨g, mem_treeRep_of_mk_one_mem hD hfree (by rw [hgw]; exact w.property)
+          (by rw [hgu]; exact u.property)⟩, ?_⟩
         refine Subtype.ext (Sym2.eq_iff.mpr (Or.inr ⟨?_, ?_⟩))
         · exact Subtype.ext hgw
         · exact Subtype.ext hgu

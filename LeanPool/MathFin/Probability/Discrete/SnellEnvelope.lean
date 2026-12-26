@@ -181,11 +181,11 @@ theorem snellEnvelopeAux_le_supermartingale {U : ℕ → Ω → ℝ} (hU : Super
         (h.imp_right fun h ↦ by omega))
     by_cases hX : i ∈ X
     · rw [snellEnvelopeAux_succ_of_mem hX]
-      filter_upwards [hdom i le_rfl (by omega) (Or.inl hX), hc, hU.2.1 i (i + 1) i.le_succ]
+      filter_upwards [hdom i le_rfl (by omega) (Or.inl hX), hc, hU.condExp_ae_le.1 i (i + 1) i.le_succ]
         with ω hz hc hu
       exact max_le hz (hc.trans hu)
     · rw [snellEnvelopeAux_succ_of_notMem hX]
-      filter_upwards [hc, hU.2.1 i (i + 1) i.le_succ] with ω hc hu
+      filter_upwards [hc, hU.condExp_ae_le.1 i (i + 1) i.le_succ] with ω hc hu
       exact hc.trans hu
 
 /-- **The Snell envelope is the smallest supermartingale** dominating the reward (almost surely)

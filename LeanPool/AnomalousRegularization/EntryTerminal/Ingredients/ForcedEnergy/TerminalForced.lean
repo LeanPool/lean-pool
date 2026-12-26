@@ -48,7 +48,7 @@ theorem term_stage_bound {X : TermConstruction} (A : TermArgs X) (nW : ℕ+) (cK
     (hI : IsStageInvariant lawW PW (A.Kw_ D M nW) (A.Kw_ D M nW) A.φ₀ A.hφ₀ (M + A.Jw) kW aM
       (a + A.T₀) (Cχ * D.eps M ^ A.χw) (Cχ * D.eps M ^ A.χw) Gw)
     (hlev : Gw.level = M)
-    (hres0 : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.1)
+    (hres0 : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.val)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hM1 : 1 ≤ M) (hMj : j₀ ≤ M) (hbw : 0 < A.bw)
     (hε1 : 0 < D.eps (M - 1)) (hab : aM ≤ a + A.T₀) (hκ : 0 < D.κ M)
     (hkap : D.kap Gw.level = D.κ M)
@@ -61,11 +61,11 @@ theorem term_stage_bound {X : TermConstruction} (A : TermArgs X) (nW : ℕ+) (cK
     (hjets : ∀ t ∈ Set.Icc tp (a + A.T₀), ∀ l, 1 ≤ l → l ≤ A.k₀ → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel (D.Φ M) t)) l x‖ ≤
         αd * 1024 ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (e₀ : ∀ v : CompIn Gw.comps, TorusHk A.k₀ (ScalarH v.1.root))
-    (F : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (g U : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (ScalarH v.1.root))
-    (W : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.k₀ + 1) (ScalarH v.1.root))
-    (Y : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (A.k₀ + A.Dt - 1) (ScalarH u.1.root))
+    (e₀ : ∀ v : CompIn Gw.comps, TorusHk A.k₀ (ScalarH v.val.root))
+    (F : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (g U : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (ScalarH v.val.root))
+    (W : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.k₀ + 1) (ScalarH v.val.root))
+    (Y : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (A.k₀ + A.Dt - 1) (ScalarH u.val.root))
     (hFm : ∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc tp (a + A.T₀))))
     (hgm : ∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc tp (a + A.T₀))))
     (hsol : Gw.IsRegSolution PW (A.Kw_ D M nW) (A.Kw_ D M nW) A.φ₀ A.hφ₀ (D.κ M)
@@ -139,7 +139,7 @@ theorem terminalForcedEnergy_of_reserve : TerminalForcedEnergyStatement := by
     rw [hmin]
   have hRdef : D.termRStar cK M = cK * ε := by
     rw [OCData.termRStar, hεD]
-  have hres0 : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.1 := by
+  have hres0 : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.val := by
     intro v
     unfold compReserve compGrade
     rw [hbirth v]
@@ -154,7 +154,7 @@ theorem terminalForcedEnergy_of_reserve : TerminalForcedEnergyStatement := by
           ‖D.termRStar cK M ^ j.val • (torusJetOrder (F v t) j.val β x) r‖ₑ ^ 2 ≤
         ENNReal.ofReal (D.kap Gw.level * Xr ^ 2) := by
     intro j β
-    have h1 := hres j.val (Nat.lt_succ_iff.mp j.2) β
+    have h1 := hres j.val (Nat.lt_succ_iff.mp j.isLt) β
     unfold residualNorm at h1
     have h2 := ForcedEnergy.lintegral_le_of_inv_sqrt_mul_rpow_le (ν := D.κ M) hκpos hXr
       (le_self_add.trans h1)
@@ -166,7 +166,7 @@ theorem terminalForcedEnergy_of_reserve : TerminalForcedEnergyStatement := by
           ‖D.termRStar cK M ^ j.val • torusJetOrder (g v t) j.val β x‖ₑ ^ 2) ^ (1 / 2 : ℝ) ≤
         ENNReal.ofReal Xr := by
     intro j β
-    have h1 := hres j.val (Nat.lt_succ_iff.mp j.2) β
+    have h1 := hres j.val (Nat.lt_succ_iff.mp j.isLt) β
     unfold residualNorm at h1
     exact le_add_self.trans h1
   have hbound := term_stage_bound A nW cK Cχ kW D j₀ M a lawW PW Gw aM tp hI hlev hres0
@@ -184,20 +184,21 @@ theorem terminalForcedEnergy_of_reserve : TerminalForcedEnergyStatement := by
       X.hα₁ X.hs₀ X.hs₁ X.q X.hq X.ζ X.hζ A.Λ hΛ D.Φ hΦ M (by omega) t l hl x)
     e₀ F g U W Y hFm hgm hsol Xr hXr hFw hgw
   have hπ : ∀ v : CompIn Gw.comps, 0 < Gw.mass lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos (hDq ▸ X.hq.1) (hDΛ ▸ hΛ) lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos (hDq ▸ X.hq.1) (hDΛ ▸ hΛ) lawW v.val
   have hw : ∀ i, AEMeasurable (fun t => ENNReal.ofReal (gradFactorialNormSq (c' * ε) (W i t).val))
       (volume.restrict (Set.Icc tp (a + A.T₀))) := fun i => grad_aemeasurable _ (hsol.2.1 i)
   have hrad : D.termRStar cK M = Aq * (c' * ε) := by
     rw [hRdef, hAq]; field_simp
   have hwn : weightedNorm (D.termRStar cK M) (Gw.mass lawW) (fun _ => 1) e₀ =
-      Real.sqrt (massNormSq (E := fun v : CompIn Gw.comps => ScalarH v.1.root) (K := fun _ => A.k₀)
+      Real.sqrt (massNormSq (E := fun v : CompIn Gw.comps => ScalarH v.val.root)
+        (K := fun _ => A.k₀)
         (D.termRStar cK M) (Gw.mass lawW) (fun v => (e₀ v).val)) := by
     unfold weightedNorm
     simp only [one_pow, div_one]
   have hsmallRadius : c' * ε ≤ D.termRStar cK M := by
     rw [hRdef]
     exact mul_le_mul_of_nonneg_right hc'K hεpos.le
-  have hs12 := sqrt_massNormSq_mono_radius (S := fun v : CompIn Gw.comps => ScalarH v.1.root)
+  have hs12 := sqrt_massNormSq_mono_radius (S := fun v : CompIn Gw.comps => ScalarH v.val.root)
     (c' * ε) (D.termRStar cK M) (by positivity) hsmallRadius (Gw.mass lawW) hπ e₀
   rw [← hwn] at hs12
   have hAk : 0 ≤ Aq ^ A.k₀ := pow_nonneg (by linarith) _

@@ -423,9 +423,10 @@ theorem ae_intervalIntegral_weakDerivative_firstCoordinate_eq_sub
         (congrFun hderiv (q r s))
   -- `L¹` convergence on the plane gives `L¹` convergence on a.e. line along a subsequence
   have hH1 := memLp_one_iff_integrable.mp hH
-  have hHm (m : ℕ) : Integrable (Hm m) := memLp_one_iff_integrable.mp <| lt_of_le_of_lt
-    (Approximation.MollifyLp.eLpNorm_mollify_le (n := 2) (p := (1 : ℝ≥0∞)) (μ := moll)
-      (ε := ε m) (hεpos m) (by norm_num) hH) hH
+  have hHm (m : ℕ) : Integrable (Hm m) := memLp_one_iff_integrable.mp <|
+    (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2
+      ((Approximation.MollifyLp.eLpNorm_mollify_le moll (hεpos m) (by norm_num) hH).trans_lt
+        hH.eLpNorm_lt_top)
   have he := PDE.Analysis.measurePreserving_planeEquivSwap
   have hcomp {g : ℝ^2 → ℝ} (hg : Integrable g) :
       Integrable (fun p ↦ g (PDE.Analysis.planeEquivSwap p)) (volume.prod volume) :=

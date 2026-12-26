@@ -28,7 +28,7 @@ def matrix (μ : Layer V m → Prob V) (s d : ℕ) : Rows (Entry V m s) :=
 
 theorem as_E (p : Prob V) (d : ℕ) (z t : Tuple V s) :
     entry p d z t = p.E
-      (fun g => if onTuple s g z = t then if g.support.card = d then 1 else 0 else 0) := by
+      (fun g => if onTuple s g z = t then if g.supportFinset.card = d then 1 else 0 else 0) := by
   unfold entry Prob.E
   refine sum_congr rfl fun g _ => ?_
   simp only [cut, mul_ite, mul_one, mul_zero]
@@ -49,7 +49,7 @@ theorem entry_moved (hi : i ≤ m) (hm : m ≤ Fintype.card V)
     congr 1
     apply congrArg (μ Q).E
     funext g
-    have hsize : (h⁻¹ * g * h).support.card = g.support.card := by
+    have hsize : (h⁻¹ * g * h).supportFinset.card = g.supportFinset.card := by
       simpa only [inv_inv] using conjugate_size h⁻¹ g
     have he : onTuple s (h⁻¹ * g * h) z = t ↔ onTuple s g (onTuple s h z) = onTuple s h t := by
       rw [← (onTuple s h).injective.eq_iff,← onTuple_mul,← mul_assoc,← mul_assoc,
@@ -90,12 +90,12 @@ theorem pair (P : Tuple V i) (p q : Prob V) (hp : p.w 1 ≤ 1 / 2)
     linarith only [h, h₁]
   have hm : 51 * n < 100 * d := by
     obtain ⟨g, _, hg⟩ := exists_ne_zero_of_sum_ne_zero hpos.ne'
-    by_cases he : g.support.card = d
+    by_cases he : g.supportFinset.card = d
     · have hb : p.w g ≠ 0 := by simpa [cut, he] using hg
       have hne : g ≠ 1 := by
         intro h
         rw [h] at he
-        exact hd.ne ((Perm.card_support_eq_zero.mpr (rfl : (1 : Perm V) = 1)).symm.trans he)
+        exact hd.ne ((Perm.card_supportFinset_eq_zero.mpr (rfl : (1 : Perm V) = 1)).symm.trans he)
       by_contra! hle
       exact hns ⟨g, ball_mono (by omega : 4 * R ≤ 12 * R) (hp' g hb).2, hne, by rw [he]; exact hle⟩
     simp [cut, he] at hg
@@ -451,7 +451,7 @@ theorem costs (hn : 0 < (n : ℝ)) (hbig : 10 ^ 16 ≤ log n)
           unfold L
           push_cast
           ring
-        rw [← exp_nat_mul, hscale, exp_log hn]
+        rw [← exp_natCast_mul, hscale, exp_log hn]
     linarith only [hx, hN, mul_le_mul_of_nonneg_right
       (pow_le_pow_left₀ (by norm_num) hbig 2) (sq_nonneg L), sq_nonneg L]
   have hsq : L ≤ L ^ 2 := by nlinarith only [hbig]
@@ -485,7 +485,7 @@ theorem costs (hn : 0 < (n : ℝ)) (hbig : 10 ^ 16 ≤ log n)
       unfold t error
       rw [exp_sub, show L * 3 * (2 * r) = ((↑(2 * r : ℕ) : ℝ)) * ((↑(3 : ℕ) : ℝ) * log n) by
         unfold L; push_cast; ring,
-        exp_nat_mul, exp_nat_mul, exp_log hn, neg_mul, exp_neg, div_eq_mul_inv]
+        exp_natCast_mul, exp_natCast_mul, exp_log hn, neg_mul, exp_neg, div_eq_mul_inv]
     rw [hx]
     let z := L * 3 * (2 * r)-1000 * L ^ 2
     have hz : z ≤ -10 ^ 6 := by
@@ -501,7 +501,7 @@ theorem costs (hn : 0 < (n : ℝ)) (hbig : 10 ^ 16 ≤ log n)
         _ ≤ exp (-1) ^ r := pow_le_pow_left₀ (by norm_num) (by
           rw [exp_neg,← one_div]
           exact one_div_le_one_div_of_le (exp_pos _) (by linarith only [exp_one_lt_three])) _
-        _ ≤ exp (-L) := by rw [← exp_nat_mul, exp_le_exp]; linarith only [hr]
+        _ ≤ exp (-L) := by rw [← exp_natCast_mul, exp_le_exp]; linarith only [hr]
         _ = _ := by rw [exp_neg, exp_log hn, one_div]
     have hv : v ≤ (n : ℝ) / 10 ^ 6 :=
       (div_le_div_of_nonneg_left hp.le (by norm_num)
@@ -689,7 +689,7 @@ theorem logs_small {L : ℝ} (hl : 0 < L) (ha : 100000 ≤ log L) :
         unfold a
         push_cast
         ring
-      rw [← exp_nat_mul, hscale, exp_log hl]
+      rw [← exp_natCast_mul, hscale, exp_log hl]
 
 theorem logs_le {L : ℝ} (hl : 0 < L) (ha : 100000 ≤ log L) :
     (log L) ^ 2 ≤ L := by
@@ -906,8 +906,8 @@ theorem choose_power (s : Ready S) (hc : 0 < C) (he : A = 10000 * (C + 1))
     intro h
     have hb := Nat.le_of_dvd hp (orderOf_dvd_iff_pow_eq_one.mpr h)
     exact ho.not_ge (hb.trans (hq'.trans (Nat.pow_le_pow_right hn' (by omega))))
-  have hhalf : 2 * ((a ^ Q).supportᶜ).card ≤ n := by
-    have hh : ¬ 100 * (a ^ Q).support.card ≤ 51 * n := fun h => hnos ⟨a ^ Q, hword, hne, h⟩
+  have hhalf : 2 * ((a ^ Q).supportFinsetᶜ).card ≤ n := by
+    have hh : ¬ 100 * (a ^ Q).supportFinset.card ≤ 51 * n := fun h => hnos ⟨a ^ Q, hword, hne, h⟩
     rw [card_compl]
     omega
   have hpos : 0 < C * log n := mul_pos hc (by linarith only [hl])
@@ -1257,7 +1257,7 @@ theorem exp_draw (f : Fin b → Perm V → ℝ) (c t : ℝ)
   apply mul_le_mul_of_nonneg_left _ (exp_pos _).le
   refine (prod_le_prod₀ (s := univ) (fun i _ => sum_nonneg fun g _ =>
     mul_nonneg (p.nonneg g) (exp_pos _).le) (fun i _ => h i)).trans_eq ?_
-  rw [prod_const, card_univ, Fintype.card_fin, Real.exp_nat_mul]
+  rw [prod_const, card_univ, Fintype.card_fin, Real.exp_natCast_mul]
 
 lemma true_score {S : Perm V → ℝ} {a : ℝ}
     (hn : ∀ g, 0 ≤ S g) (hu : ∀ g, S g ≤ 1) (ha : a / 3 ≤ p.E S) :
@@ -1680,7 +1680,7 @@ lemma joint_same {a x t v r : V} (hv : v ∈ away (outside P) a x t)
   have ht : swap v r t = t := swap_apply_of_ne_of_ne hv.1.symm hr.1.symm
   simp only [swap_event ha ht, swap_event hx he]
 
-lemma rho_congr (f h : Perm V → ℝ) (he : ∀ g, fixes P g → g.support.card = W.d → f g = h g) :
+lemma rho_congr (f h : Perm V → ℝ) (he : ∀ g, fixes P g → g.supportFinset.card = W.d → f g = h g) :
     W.ρ.E f = W.ρ.E h := by
   refine sum_congr rfl fun g _ => ?_
   by_cases hg : W.ρ.w g = 0
@@ -1698,9 +1698,9 @@ theorem movement {a : V} (ha : a ∈ outside P) :
       rw [sum_comm]
     _ = W.ρ.E (fun _ => W.d) := by
       refine rho_congr W _ _ fun g hg hd => ?_
-      have hs : (outside P).filter (fun b => g b ≠ b) = g.support := by
+      have hs : (outside P).filter (fun b => g b ≠ b) = g.supportFinset := by
         ext b
-        rw [mem_filter, Perm.mem_support]
+        rw [mem_filter, Perm.mem_supportFinset_iff]
         refine ⟨And.right, fun h => ⟨mem_outside.mpr ?_, h⟩⟩
         rintro j rfl
         exact h (hg j)
@@ -1985,17 +1985,17 @@ lemma apart_word (hs : ∀ g ∈ S, g⁻¹ ∈ S) (hsmall : ¬ Small S (12 * R))
   have hq : a⁻¹ * c ∈ ball S (12 * R) :=
     ball_mono (by omega : 2 * (2 * R) ≤ 12 * R) (quotient_mem hs hcc ha)
   have hn : a⁻¹ * c ≠ 1 := fun h => hac (inv_mul_eq_one.mp h)
-  have hd : 51 * Fintype.card V < 100 * (a⁻¹ * c).support.card :=
+  have hd : 51 * Fintype.card V < 100 * (a⁻¹ * c).supportFinset.card :=
     lt_of_not_ge fun h => hsmall ⟨_, hq, hn, h⟩
-  have he : (a⁻¹ * c).support = (outside P).filter (fun y => c y ≠ a y) := by
+  have he : (a⁻¹ * c).supportFinset = (outside P).filter (fun y => c y ≠ a y) := by
     ext y
     have ht : (a⁻¹ * c) y = y ↔ c y = a y := a.symm_apply_eq
-    rw [Perm.mem_support, mem_filter, ne_eq, ht]
+    rw [Perm.mem_supportFinset_iff, mem_filter, ne_eq, ht]
     refine ⟨fun h => ⟨mem_outside.mpr ?_, h⟩, And.right⟩
     rintro j rfl
     exact h ((hcf j).trans (haf j).symm)
   rw [← he]
-  have h : 51 * (Fintype.card V : ℝ) < 100 * (a⁻¹ * c).support.card := by exact_mod_cast hd
+  have h : 51 * (Fintype.card V : ℝ) < 100 * (a⁻¹ * c).supportFinset.card := by exact_mod_cast hd
   linarith only [h, Nat.cast_nonneg (α:=ℝ) (Fintype.card V)]
 
 include W w hn hL hX hα in
@@ -2807,7 +2807,7 @@ lemma ball_separated (h : Frame S) (hns : ¬Small S (2 * R)) :
   have hn : NoSmall S R := by
     intro a ha he
     by_contra! ht
-    exact hns ⟨a, ha, he, by simpa [Equiv.Perm.support] using ht⟩
+    exact hns ⟨a, ha, he, by simpa [Equiv.Perm.supportFinset] using ht⟩
   intro a b ha hb he
   have hf := agreements_lt h.symm hn ⟨a, ball_support S R a ha⟩ ⟨b, ball_support S R b hb⟩
     (fun h' => he (congrArg Subtype.val h'))
@@ -3413,7 +3413,7 @@ lemma allowance {n k : ℕ} (hn : 10 ^ 16 ≤ n) (hl : 100000000 ≤ log n)
     _ ≤ (1000 : ℝ) ^ 100 := by norm_num
     _ ≤ exp 1000 ^ 100 := pow_le_pow_left₀ (by norm_num)
       (le_trans (by norm_num) (add_one_le_exp 1000)) _
-    _ = exp 100000 := by rw [← exp_nat_mul]; norm_num
+    _ = exp 100000 := by rw [← exp_natCast_mul]; norm_num
     _ ≤ L := (le_log_iff_exp_le hL').mp hll
   have hu : L ^ 11 ≤ (n : ℝ) := by
     have he := log_le_sub_one_of_pos (show 0 < L / 12 by positivity)
@@ -3620,7 +3620,7 @@ theorem speed (w : Witness S R P) :
     rw [← hsize]
     refine Nat.cast_le.mpr (card_le_card ?_)
     intro x hx
-    exact mem_outside.mpr (fun j he => Perm.mem_support.mp hx (by rw [he, hfix j]))
+    exact mem_outside.mpr (fun j he => Perm.mem_supportFinset_iff.mp hx (by rw [he, hfix j]))
   exact ⟨hd, hl, hu, (one_le_div hd).mpr hl, (div_le_iff₀ hd).mpr hu⟩
 
 namespace Trace
@@ -3633,13 +3633,13 @@ theorem diag_sum (A : Trace V) (w : Witness S R P) :
   by_cases hg : w.ρ.w g = 0
   · simp [hg]
   obtain ⟨hfix, hsize⟩ := w.model g hg
-  have hsub : g.support ⊆ outside P := by
+  have hsub : g.supportFinset ⊆ outside P := by
     intro x hx
     apply mem_outside.mpr
     intro j he
     subst x
-    exact Perm.mem_support.mp hx (hfix j)
-  have hx : ((outside P).filter fun z => g z = z) = outside P \ g.support := by
+    exact Perm.mem_supportFinset_iff.mp hx (hfix j)
+  have hx : ((outside P).filter fun z => g z = z) = outside P \ g.supportFinset := by
     ext z
     simp
   have hle := card_le_card hsub
@@ -4097,7 +4097,7 @@ theorem improve (fast : Fast) (h : Frame S) (hw : 1 ≤ W)
     by_contra! hle
     apply hsmall
     refine ⟨g, hg, hne,?_⟩
-    rwa [show g.support = Finset.univ.filter (fun x => g x ≠ x) by ext; simp]
+    rwa [show g.supportFinset = Finset.univ.filter (fun x => g x ≠ x) by ext; simp]
   have hns := narrow hno hWU.le
   by_cases hfast : Few S W ∧ (T-D) * L ≤ T * (log L) ^ 2
   · have hv := fast S W D h hw hb ht hdn hfast.2 hr hns hfast.1

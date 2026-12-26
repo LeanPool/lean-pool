@@ -319,7 +319,7 @@ theorem executableScannedBetheOptimizer_finalFeasibilityResult
   have hhigh : (executableScannedBetheOptimizerState A).high =
       optimizerDyadicThreshold A (k + 1) N := by
     simpa only [N, k] using hagree.2
-  rw [machineExplicitBetheOptimizerFeasibilityResultCode,
+  simp only [machineExplicitBetheOptimizerFeasibilityResultCode,
     machineOptimizerBisectionFinalState_encode hm A hApos,
     machineOptimizerBisectionHighRawCode_encode]
   rw [← hhigh]

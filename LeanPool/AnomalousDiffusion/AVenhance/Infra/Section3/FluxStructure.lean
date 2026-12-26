@@ -180,31 +180,31 @@ theorem psiM_eq_single_of_zetaMK_ne_zero {β : ℝ}
     (hzk : I.zetaMK m k t ≠ 0) :
     I.psiM m t x = I.zetaProd m k t * psi β I.Λ m k x := by
   have htail (l : {l : ℤ // Odd l}) (hl : l ≠ ⟨k, hk⟩) :
-      I.zetaProd m l.1 t * psi β I.Λ m l.1 x = 0 := by
-    have hne : l.1 ≠ k := by
+      I.zetaProd m l.val t * psi β I.Λ m l.val x = 0 := by
+    have hne : l.val ≠ k := by
       intro heq
       apply hl
       exact Subtype.ext heq
-    have hz : I.zetaMK m l.1 t = 0 := by
+    have hz : I.zetaMK m l.val t = 0 := by
       by_contra hz
       have hτ := Infra.Ingredients.tau_pos I.one_lt_beta I.beta_lt
         I.two_pow_seven_le (m := m)
       have huK := FluxStructure.zetaMK_coord_bound I k t hzk
-      have huL := FluxStructure.zetaMK_coord_bound I l.1 t hz
-      have hsep := FluxStructure.odd_indices_separated hk l.2 (Ne.symm hne)
+      have huL := FluxStructure.zetaMK_coord_bound I l.val t hz
+      have hsep := FluxStructure.odd_indices_separated hk l.property (Ne.symm hne)
       have hshift :
-          (t - (l.1 : ℝ) * tau β I.Λ m) / tau β I.Λ m =
+          (t - (l.val : ℝ) * tau β I.Λ m) / tau β I.Λ m =
             (t - (k : ℝ) * tau β I.Λ m) / tau β I.Λ m -
-              ((l.1 : ℝ) - (k : ℝ)) := by
+              ((l.val : ℝ) - (k : ℝ)) := by
         field_simp [ne_of_gt hτ]
         ring
       rw [hshift] at huL
       rcases hsep with hleft | hright
-      · have hidx : (l.1 : ℝ) ≤ (k : ℝ) - 2 := by exact_mod_cast hleft
+      · have hidx : (l.val : ℝ) ≤ (k : ℝ) - 2 := by exact_mod_cast hleft
         have := huK.1
         have := huL.2
         nlinarith
-      · have hidx : (k : ℝ) + 2 ≤ (l.1 : ℝ) := by exact_mod_cast hright
+      · have hidx : (k : ℝ) + 2 ≤ (l.val : ℝ) := by exact_mod_cast hright
         have := huK.2
         have := huL.1
         nlinarith

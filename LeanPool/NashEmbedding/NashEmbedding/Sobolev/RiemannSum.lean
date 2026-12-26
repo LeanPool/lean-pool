@@ -137,14 +137,14 @@ lemma geom_sum_exp (M : ℕ) (hM : 0 < M) (q : ℤ) :
       exact fun x hx => hMq <| ⟨ x, by rw [ ← @Int.cast_inj ℝ ]; push_cast; nlinarith [
           Real.pi_pos ] ⟩
     have hω_pow_M : ω ^ M = 1 := by
-      rw [ ← Complex.exp_nat_mul, mul_comm, Complex.exp_eq_one_iff ]; use q; ring_nf;
+      rw [ ← Complex.exp_natCast_mul, mul_comm, Complex.exp_eq_one_iff ]; use q; ring_nf;
           norm_num [ hM.ne' ];
     -- The sum of a geometric series with common ratio $\omega$ and $M$ terms is
     -- $\frac{\omega^M - 1}{\omega - 1}$.
     have h_geo_series : ∑ j ∈ Finset.range M, ω ^ j = (ω ^ M - 1) / (ω - 1) := by
       rw [ geom_sum_eq hω_ne_one ];
-    convert h_geo_series using 1 <;> norm_num [ ← Complex.exp_nat_mul, mul_div_assoc, mul_comm ];
-    · rw [ Finset.sum_range ]; congr; ext; rw [ ← Complex.exp_nat_mul ]; ring_nf;
+    convert h_geo_series using 1 <;> norm_num [ ← Complex.exp_natCast_mul, mul_div_assoc, mul_comm ];
+    · rw [ Finset.sum_range ]; congr; ext; rw [ ← Complex.exp_natCast_mul ]; ring_nf;
     · rw [ hω_pow_M, sub_self, zero_div ]
 
 /-! ## Riemann sum of a single Fourier exponential -/

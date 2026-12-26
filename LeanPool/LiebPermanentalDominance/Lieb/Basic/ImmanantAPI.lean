@@ -56,32 +56,32 @@ theorem youngSymmetrizer_coeff_one {n : ℕ} (p : Nat.Partition n) :
   set e : Fin n ≃o cellsLex :=
     cellsLex.orderIsoOfFin ((Finset.card_map _).trans (YoungDiagram.card_ofPartition p))
   set P : Finset (Equiv.Perm (Fin n)) :=
-    Finset.univ.filter fun σ => ∀ i : Fin n, (ofLex (e (σ i)).1).1 = (ofLex (e i).1).1
+    Finset.univ.filter fun σ => ∀ i : Fin n, (ofLex (e (σ i)).val).1 = (ofLex (e i).val).1
   set Q : Finset (Equiv.Perm (Fin n)) :=
-    Finset.univ.filter fun σ => ∀ i : Fin n, (ofLex (e (σ i)).1).2 = (ofLex (e i).1).2
+    Finset.univ.filter fun σ => ∀ i : Fin n, (ofLex (e (σ i)).val).2 = (ofLex (e i).val).2
   have h1P : (1 : Equiv.Perm (Fin n)) ∈ P := by simp [P]
   have h1Q : (1 : Equiv.Perm (Fin n)) ∈ Q := by simp [Q]
   have hPQ : ∀ τ ∈ Q, ∀ σ ∈ P, τ * σ = 1 → τ = 1 ∧ σ = 1 := by
     intro τ hτ σ hσ hmul
-    have hτ' : ∀ i : Fin n, (ofLex (e (τ i)).1).2 = (ofLex (e i).1).2 :=
+    have hτ' : ∀ i : Fin n, (ofLex (e (τ i)).val).2 = (ofLex (e i).val).2 :=
       (Finset.mem_filter.mp hτ).2
-    have hσ' : ∀ i : Fin n, (ofLex (e (σ i)).1).1 = (ofLex (e i).1).1 :=
+    have hσ' : ∀ i : Fin n, (ofLex (e (σ i)).val).1 = (ofLex (e i).val).1 :=
       (Finset.mem_filter.mp hσ).2
     have hσ1 : σ = 1 := by
       refine Equiv.ext fun i => ?_
-      have hfst : (ofLex (e (σ i)).1).1 = (ofLex (e i).1).1 := hσ' i
+      have hfst : (ofLex (e (σ i)).val).1 = (ofLex (e i).val).1 := hσ' i
       have hτσi : τ (σ i) = i := by
         simpa [Equiv.Perm.mul_apply] using Equiv.Perm.congr_fun hmul i
-      have hsnd : (ofLex (e (σ i)).1).2 = (ofLex (e i).1).2 := by
+      have hsnd : (ofLex (e (σ i)).val).2 = (ofLex (e i).val).2 := by
         simpa [hτσi] using (hτ' (σ i)).symm
-      have hpair : ofLex (e (σ i)).1 = ofLex (e i).1 := Prod.ext hfst hsnd
-      have hval : (e (σ i)).1 = (e i).1 := ofLex.injective hpair
+      have hpair : ofLex (e (σ i)).val = ofLex (e i).val := Prod.ext hfst hsnd
+      have hval : (e (σ i)).val = (e i).val := ofLex.injective hpair
       exact e.injective (Subtype.ext hval)
     subst hσ1
     exact ⟨by simpa using hmul, rfl⟩
   rw [Finset.sum_mul]
   simp only [Finset.mul_sum, MonoidAlgebra.single_mul_single, mul_one, MonoidAlgebra.coeff_sum,
-    Finsupp.coe_finsetSum, Finset.sum_apply, MonoidAlgebra.coeff_single, Finsupp.single_apply]
+    FunLike.coe_sum, Finset.sum_apply, MonoidAlgebra.coeff_single, Finsupp.single_apply]
   rw [Finset.sum_eq_single (1 : Equiv.Perm (Fin n))]
   · rw [Finset.sum_eq_single (1 : Equiv.Perm (Fin n))]
     · simp
@@ -169,27 +169,27 @@ private theorem spechtChar_eq_of_single_mul {n : ℕ} (p : Nat.Partition n)
   have hlin : (({
       toFun := fun σ =>
         { toFun := fun v : V =>
-            ⟨MonoidAlgebra.single σ (1 : ℂ) * v.1,
-              v.2.elim fun x hx =>
+            ⟨MonoidAlgebra.single σ (1 : ℂ) * v.val,
+              v.property.elim fun x hx =>
                 ⟨MonoidAlgebra.single σ (1 : ℂ) * x,
                   (mul_assoc (MonoidAlgebra.single σ (1 : ℂ)) x c).trans
                     (congrArg (MonoidAlgebra.single σ (1 : ℂ) * ·) hx)⟩⟩
           map_add' := fun _ _ => Subtype.ext (mul_add _ _ _)
           map_smul' := fun r _ => Subtype.ext (mul_smul_comm r _ _) }
       map_one' := LinearMap.ext fun v => Subtype.ext <|
-        (congrArg (· * v.1)
+        (congrArg (· * v.val)
           (MonoidAlgebra.one_def (R := ℂ) (M := Equiv.Perm (Fin n))).symm).trans
-          (one_mul v.1)
+          (one_mul v.val)
       map_mul' := fun σ τ => LinearMap.ext fun v => Subtype.ext <|
-        (congrArg (· * v.1)
+        (congrArg (· * v.val)
           ((congrArg (MonoidAlgebra.single (σ * τ)) (one_mul (1 : ℂ)).symm).trans
             (MonoidAlgebra.single_mul_single σ τ (1 : ℂ) 1).symm)).trans
           (mul_assoc _ _ _) } : Representation ℂ (Equiv.Perm (Fin n)) V) σ) =
       χ σ • LinearMap.id := by
     refine LinearMap.ext fun v => Subtype.ext ?_
-    have hv : v.1 ∈ Submodule.span ℂ {c} := hV ▸ v.2
+    have hv : v.val ∈ Submodule.span ℂ {c} := hV ▸ v.property
     rcases Submodule.mem_span_singleton.mp hv with ⟨r, hr⟩
-    change MonoidAlgebra.single σ (1 : ℂ) * v.1 = (χ σ • v).1
+    change MonoidAlgebra.single σ (1 : ℂ) * v.val = (χ σ • v).val
     rw [← hr, mul_smul_comm, hχ σ, smul_comm, hr]
     rfl
   rw [hlin, map_smul, LinearMap.trace_id, hfin]
@@ -214,25 +214,25 @@ private theorem youngSymmetrizer_indiscrete (n : ℕ) :
   set cellsLex : Finset (ℕ ×ₗ ℕ) := μ.cells.map ⟨toLex, toLex.injective⟩
   set e : Fin n ≃o cellsLex :=
     cellsLex.orderIsoOfFin ((Finset.card_map _).trans (YoungDiagram.card_ofPartition _))
-  have hfst : ∀ i : Fin n, (ofLex (e i).1).1 = 0 := by
+  have hfst : ∀ i : Fin n, (ofLex (e i).val).1 = 0 := by
     intro i
-    have hmem : (e i).1 ∈ cellsLex := (e i).2
+    have hmem : (e i).val ∈ cellsLex := (e i).property
     rw [Finset.mem_map] at hmem
     rcases hmem with ⟨x, hx, hxe⟩
     have hx0 : x.1 = 0 := ofPartition_indiscrete_fst_eq_zero hx
     simpa [← hxe] using hx0
   have hP : (Finset.univ.filter fun σ : Equiv.Perm (Fin n) =>
-      ∀ i : Fin n, (ofLex (e (σ i)).1).1 = (ofLex (e i).1).1) = Finset.univ := by
+      ∀ i : Fin n, (ofLex (e (σ i)).val).1 = (ofLex (e i).val).1) = Finset.univ := by
     ext σ
     simp [hfst]
   have hQ : (Finset.univ.filter fun σ : Equiv.Perm (Fin n) =>
-      ∀ i : Fin n, (ofLex (e (σ i)).1).2 = (ofLex (e i).1).2) = {1} := by
+      ∀ i : Fin n, (ofLex (e (σ i)).val).2 = (ofLex (e i).val).2) = {1} := by
     ext σ
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
     constructor
     · intro h
       refine Equiv.ext fun i => ?_
-      have hpair : ofLex (e (σ i)).1 = ofLex (e i).1 :=
+      have hpair : ofLex (e (σ i)).val = ofLex (e i).val :=
         Prod.ext ((hfst (σ i)).trans (hfst i).symm) (h i)
       exact e.injective (Subtype.ext (ofLex.injective hpair))
     · rintro rfl i
@@ -268,9 +268,9 @@ private theorem youngSymmetrizer_conjugate_indiscrete (n : ℕ) :
     cellsLex.orderIsoOfFin ((Finset.card_map _).trans (YoungDiagram.card_ofPartition _))
   have hμ : μ = (YoungDiagram.ofPartition (Nat.Partition.indiscrete n)).transpose := by
     simp [μ, Nat.Partition.conjugate]
-  have hsnd : ∀ i : Fin n, (ofLex (e i).1).2 = 0 := by
+  have hsnd : ∀ i : Fin n, (ofLex (e i).val).2 = 0 := by
     intro i
-    have hmem : (e i).1 ∈ cellsLex := (e i).2
+    have hmem : (e i).val ∈ cellsLex := (e i).property
     rw [Finset.mem_map] at hmem
     rcases hmem with ⟨x, hx, hxe⟩
     have hx' : x ∈ (YoungDiagram.ofPartition (Nat.Partition.indiscrete n)).transpose := by
@@ -280,17 +280,17 @@ private theorem youngSymmetrizer_conjugate_indiscrete (n : ℕ) :
     have hx0 : x.2 = 0 := ofPartition_indiscrete_fst_eq_zero hswap
     simpa [← hxe] using hx0
   have hQ : (Finset.univ.filter fun σ : Equiv.Perm (Fin n) =>
-      ∀ i : Fin n, (ofLex (e (σ i)).1).2 = (ofLex (e i).1).2) = Finset.univ := by
+      ∀ i : Fin n, (ofLex (e (σ i)).val).2 = (ofLex (e i).val).2) = Finset.univ := by
     ext σ
     simp [hsnd]
   have hP : (Finset.univ.filter fun σ : Equiv.Perm (Fin n) =>
-      ∀ i : Fin n, (ofLex (e (σ i)).1).1 = (ofLex (e i).1).1) = {1} := by
+      ∀ i : Fin n, (ofLex (e (σ i)).val).1 = (ofLex (e i).val).1) = {1} := by
     ext σ
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
     constructor
     · intro h
       refine Equiv.ext fun i => ?_
-      have hpair : ofLex (e (σ i)).1 = ofLex (e i).1 :=
+      have hpair : ofLex (e (σ i)).val = ofLex (e i).val :=
         Prod.ext (h i) ((hsnd (σ i)).trans (hsnd i).symm)
       exact e.injective (Subtype.ext (ofLex.injective hpair))
     · rintro rfl i

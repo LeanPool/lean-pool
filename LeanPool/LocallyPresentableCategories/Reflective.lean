@@ -94,7 +94,7 @@ instance : (presentableModelι C κ).Faithful := by
 
 instance isCardinalPresentable_presentableModelι_obj (a : presentableModel C κ) :
     IsCardinalPresentable ((presentableModelι C κ).obj a) κ :=
-  ((equivSmallModel.{w} _).inverse.obj a).2
+  ((equivSmallModel.{w} _).inverse.obj a).property
 
 /-- The canonical diagram of `κ`-presentable objects over an object of `C` is `κ`-filtered. -/
 instance isCardinalFiltered_costructuredArrow_presentableModelι (X : C) :

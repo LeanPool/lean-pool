@@ -100,7 +100,7 @@ theorem variation_lintegral_exp_le {Ω : Type*} [MeasurableSpace Ω]
     rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
     apply ENNReal.ofReal_le_ofReal
     dsimp [k₁, r]
-    rw [← Real.exp_nat_mul, mul_left_comm (Real.exp _), ← Real.exp_add, mul_assoc C, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, mul_left_comm (Real.exp _), ← Real.exp_add, mul_assoc C, ← Real.exp_add]
     apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hC.le
     linarith only [show lam * (A * ((n : ℝ) + 5)) = (c / 2) * (n + 5) by
       rw [← hlamA]; ring]

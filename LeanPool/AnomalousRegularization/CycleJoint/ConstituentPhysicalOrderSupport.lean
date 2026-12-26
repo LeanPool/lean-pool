@@ -160,7 +160,7 @@ theorem finiteResponse_retained_energy_gain (M S : Module.End ℝ E)
       have he := finiteResponse_terminal_energy_gain M S energy a b C η θ p N hz hadd
         hM hS ha hb f G0 hinit n j H hk
       have hp : η ^ (2 * j) ≤ 1 := by
-        simpa only [one_pow] using pow_le_pow_left' hη (2 * j)
+        simpa only [one_pow] using pow_le_pow_left hη (2 * j)
       exact he.trans (mul_le_mul_of_nonneg_right
         ((mul_le_mul_of_nonneg_left hp zero_le).trans_eq (mul_one _)) zero_le)
     _ = retainedResponseEnergyPrice C θ J H * G0 := by
@@ -318,7 +318,7 @@ theorem positive_piece_jet_assembly_total (F : ChartedFamily ι h D P Ctx)
       have hp : ∀ p, f p y = 0 := fun p => hz p y (fun hh => hc ⟨p, hh⟩)
       simp only [hp, finsum_zero]
     rw [he]
-    simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, mul_zero] using hB
+    simpa only [iteratedFDeriv_fun_zero, norm_zero, mul_zero] using hB
 
 end AVRegularity.CycleJointProofs
 end
@@ -621,7 +621,7 @@ theorem schurMatrix_time_mono (ν ρ : ℝ) (hν : 0 < ν) (hρ : 0 < ρ)
     (π : ι → ℝ) (K : ι → ℕ) (D : ℕ) (a b c d : ℝ)
     (hsub : Set.Icc a b ⊆ Set.Icc c d)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i j r, coefficientSeminorm ρ (K i) c d (A i j r) ≠ ⊤)
     (i j : ι) : schurMatrix ν ρ π K D a b A i j ≤ schurMatrix ν ρ π K D c d A i j := by
   unfold schurMatrix

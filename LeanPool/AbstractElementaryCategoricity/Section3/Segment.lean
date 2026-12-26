@@ -61,8 +61,8 @@ noncomputable def halfTo {a b c d : L} (hcd : c < d)
     (e : ↥(openMid a b) ≃o ↥(openMid c d)) (x : ↥(rightHalf a b)) : ↥(rightHalf c d) :=
   if h : (x : L) = b then ⟨d, hcd, le_rfl⟩
   else
-    let y : ↥(openMid c d) := e ⟨x, x.2.1, lt_of_le_of_ne x.2.2 h⟩
-    ⟨y, y.2.1, y.2.2.le⟩
+    let y : ↥(openMid c d) := e ⟨x, x.property.1, lt_of_le_of_ne x.property.2 h⟩
+    ⟨y, y.property.1, y.property.2.le⟩
 
 open Classical in
 /-- Transport points in the reverse direction between the right half-open intervals. -/
@@ -70,8 +70,8 @@ noncomputable def halfInv {a b c d : L} (hab : a < b)
     (e : ↥(openMid a b) ≃o ↥(openMid c d)) (x : ↥(rightHalf c d)) : ↥(rightHalf a b) :=
   if h : (x : L) = d then ⟨b, hab, le_rfl⟩
   else
-    let y : ↥(openMid a b) := e.symm ⟨x, x.2.1, lt_of_le_of_ne x.2.2 h⟩
-    ⟨y, y.2.1, y.2.2.le⟩
+    let y : ↥(openMid a b) := e.symm ⟨x, x.property.1, lt_of_le_of_ne x.property.2 h⟩
+    ⟨y, y.property.1, y.property.2.le⟩
 
 open Classical in
 lemma halfTo_endpoint {a b c d : L} (hcd : c < d) (e : ↥(openMid a b) ≃o ↥(openMid c d))
@@ -81,7 +81,7 @@ lemma halfTo_endpoint {a b c d : L} (hcd : c < d) (e : ↥(openMid a b) ≃o ↥
 open Classical in
 lemma halfTo_open {a b c d : L} (hcd : c < d) (e : ↥(openMid a b) ≃o ↥(openMid c d))
     (x : ↥(rightHalf a b)) (hx : (x : L) ≠ b) :
-    (halfTo hcd e x : L) = e ⟨x, x.2.1, lt_of_le_of_ne x.2.2 hx⟩ := by
+    (halfTo hcd e x : L) = e ⟨x, x.property.1, lt_of_le_of_ne x.property.2 hx⟩ := by
   simp [halfTo, hx]
 
 open Classical in
@@ -93,20 +93,20 @@ lemma half_left {a b c d : L} (hab : a < b) (hcd : c < d)
   · have hd : (halfTo hcd e x : L) = d := halfTo_endpoint hcd e x h
     simp [halfInv, hd, h]
   · have hopen : (halfTo hcd e x : L) =
-        e ⟨x, x.2.1, lt_of_le_of_ne x.2.2 h⟩ := halfTo_open hcd e x h
+        e ⟨x, x.property.1, lt_of_le_of_ne x.property.2 h⟩ := halfTo_open hcd e x h
     have hne : (halfTo hcd e x : L) ≠ d := by
       rw [hopen]
-      exact (e ⟨x, x.2.1, lt_of_le_of_ne x.2.2 h⟩).2.2.ne
+      exact (e ⟨x, x.property.1, lt_of_le_of_ne x.property.2 h⟩).property.2.ne
     rw [halfInv]
     split
     · next hbad => exact (hne hbad).elim
     · next _hgood =>
-      let zx : ↥(openMid a b) := ⟨x, x.2.1, lt_of_le_of_ne x.2.2 h⟩
+      let zx : ↥(openMid a b) := ⟨x, x.property.1, lt_of_le_of_ne x.property.2 h⟩
       let zy : ↥(openMid c d) := e zx
       have hzy : (zy : L) = halfTo hcd e x := hopen.symm
       have hmem : (halfTo hcd e x : L) ∈ openMid c d := by
         rw [← hzy]
-        exact zy.2
+        exact zy.property
       have hsame : (⟨(halfTo hcd e x : L), hmem⟩ : ↥(openMid c d)) = zy :=
         Subtype.ext hzy.symm
       have hcongr := congrArg (fun z : ↥(openMid c d) => (e.symm z : L)) hsame
@@ -121,21 +121,21 @@ lemma half_right {a b c d : L} (hab : a < b) (hcd : c < d)
   · rw [halfInv, dite_eq_left h, halfTo, dite_eq_left rfl]
     exact h.symm
   · have hopen : (halfInv hab e x : L) =
-        e.symm ⟨x, x.2.1, lt_of_le_of_ne x.2.2 h⟩ := by
+        e.symm ⟨x, x.property.1, lt_of_le_of_ne x.property.2 h⟩ := by
       rw [halfInv, dite_eq_right h]
     have hne : (halfInv hab e x : L) ≠ b := by
       rw [hopen]
-      exact (e.symm ⟨x, x.2.1, lt_of_le_of_ne x.2.2 h⟩).2.2.ne
+      exact (e.symm ⟨x, x.property.1, lt_of_le_of_ne x.property.2 h⟩).property.2.ne
     rw [halfTo]
     split
     · next hbad => exact (hne hbad).elim
     · next _hgood =>
-      let zx : ↥(openMid c d) := ⟨x, x.2.1, lt_of_le_of_ne x.2.2 h⟩
+      let zx : ↥(openMid c d) := ⟨x, x.property.1, lt_of_le_of_ne x.property.2 h⟩
       let zy : ↥(openMid a b) := e.symm zx
       have hzy : (zy : L) = halfInv hab e x := hopen.symm
       have hmem : (halfInv hab e x : L) ∈ openMid a b := by
         rw [← hzy]
-        exact zy.2
+        exact zy.property
       have hsame : (⟨(halfInv hab e x : L), hmem⟩ : ↥(openMid a b)) = zy :=
         Subtype.ext hzy.symm
       have hcongr := congrArg (fun z : ↥(openMid a b) => (e z : L)) hsame
@@ -153,21 +153,22 @@ lemma half_rel {a b c d : L} (_hab : a < b) (hcd : c < d)
         ← Subtype.coe_le_coe]
       constructor
       · intro hle
-        exact (not_le_of_gt (e ⟨y, y.2.1, lt_of_le_of_ne y.2.2 hy⟩).2.2 hle).elim
+        exact (not_le_of_gt
+          (e ⟨y, y.property.1, lt_of_le_of_ne y.property.2 hy⟩).property.2 hle).elim
       · intro hle
         rw [hx] at hle
-        exact (not_le_of_gt (lt_of_le_of_ne y.2.2 hy) hle).elim
+        exact (not_le_of_gt (lt_of_le_of_ne y.property.2 hy) hle).elim
   · by_cases hy : (y : L) = b
     · rw [← Subtype.coe_le_coe, halfTo_open hcd e x hx, halfTo_endpoint hcd e y hy,
         ← Subtype.coe_le_coe, hy]
       constructor
       · intro _
-        exact x.2.2
+        exact x.property.2
       · intro _
-        exact (e ⟨x, x.2.1, lt_of_le_of_ne x.2.2 hx⟩).2.2.le
+        exact (e ⟨x, x.property.1, lt_of_le_of_ne x.property.2 hx⟩).property.2.le
     · rw [← Subtype.coe_le_coe, halfTo_open hcd e x hx, halfTo_open hcd e y hy]
-      have hx0 : a < (x : L) ∧ (x : L) < b := ⟨x.2.1, lt_of_le_of_ne x.2.2 hx⟩
-      have hy0 : a < (y : L) ∧ (y : L) < b := ⟨y.2.1, lt_of_le_of_ne y.2.2 hy⟩
+      have hx0 : a < (x : L) ∧ (x : L) < b := ⟨x.property.1, lt_of_le_of_ne x.property.2 hx⟩
+      have hy0 : a < (y : L) ∧ (y : L) < b := ⟨y.property.1, lt_of_le_of_ne y.property.2 hy⟩
       constructor
       · intro hle
         have hsub : (⟨(x : L), hx0⟩ : ↥(openMid a b)) ≤ ⟨(y : L), hy0⟩ :=
@@ -273,15 +274,15 @@ lemma prevSet_card {ι : Type u} [LinearOrder ι] {ε : Cardinal.{u}} (hε : ℵ
       rcases hy with h | h
       · exact Or.inl h
       · exact Or.inr h
-  let φ : ↥(Iio i) → A := fun j => ⟨rec j.1 j.2, j.1, j.2, rfl⟩
+  let φ : ↥(Iio i) → A := fun j => ⟨rec j.val j.property, j.val, j.property, rfl⟩
   have hφ : Function.Surjective φ := by
     intro y
-    obtain ⟨j, hj, hjy⟩ := y.2
+    obtain ⟨j, hj, hjy⟩ := y.property
     exact ⟨⟨j, hj⟩, Subtype.ext hjy.symm⟩
-  let ψ : ↥(Iic i) → B := fun j => ⟨g j.1, j.1, j.2, rfl⟩
+  let ψ : ↥(Iic i) → B := fun j => ⟨g j.val, j.val, j.property, rfl⟩
   have hψ : Function.Surjective ψ := by
     intro y
-    obtain ⟨j, hj, hjy⟩ := y.2
+    obtain ⟨j, hj, hjy⟩ := y.property
     exact ⟨⟨j, hj⟩, Subtype.ext hjy.symm⟩
   have hA : #A < ε := lt_of_le_of_lt (mk_le_of_surjective hφ) hio
   have hB : #B < ε := lt_of_le_of_lt (mk_le_of_surjective hψ) hic
@@ -320,7 +321,7 @@ lemma aboveSpec {ε : Cardinal.{u}} (hε : ℵ₀ ≤ ε) {s : Set L} (hs : setC
   refine exists_above_small ?_ ?_
   · intro y hy
     rcases hy with ⟨j, hj, rfl⟩ | ⟨j, _, rfl⟩
-    · exact (rec j hj).2
+    · exact (rec j hj).property
     · exact hg j
   · rw [hs]
     exact prevSet_card hε g i (fun j hj => (rec j hj : L))
@@ -415,7 +416,7 @@ lemma setCofinality_of_strictMono {ι : Type u} [LinearOrder ι] [WellFoundedLT 
     intro t ht hco
     let idx : ↥t → ι := fun x =>
       (wellFounded_lt (α := ι)).min {i | (x : L) ≤ f i} (by
-        obtain ⟨i, hi⟩ := hcof x (ht x.2)
+        obtain ⟨i, hi⟩ := hcof x (ht x.property)
         exact ⟨i, hi⟩)
     let v : Set ι := Set.range idx
     have hv : IsCofinal v := by
@@ -626,9 +627,9 @@ open Classical in
 lemma limitLower_cofinality {ι : Type u} [LinearOrder ι] [WellFoundedLT ι] (f : ι → L)
     (hf : StrictMono f) (i : ι) :
     setCofinality (limitLower f i) = Order.cof (Iio i) := by
-  let f' : ↥(Iio i) → L := fun j => f j.1
+  let f' : ↥(Iio i) → L := fun j => f j.val
   have hf' : StrictMono f' := fun _ _ h => hf h
-  have hmem : ∀ j, f' j ∈ limitLower f i := fun j => ⟨j.1, j.2, le_rfl⟩
+  have hmem : ∀ j, f' j ∈ limitLower f i := fun j => ⟨j.val, j.property, le_rfl⟩
   have hcof : ∀ x ∈ limitLower f i, ∃ j, x ≤ f' j := by
     intro x hx
     obtain ⟨j, hj, hxj⟩ := hx
@@ -641,13 +642,14 @@ noncomputable def singletonOrderIso {a b : L} :
     (↥({a} : Set L)) ≃o (↥({b} : Set L)) where
   toFun := fun _ => ⟨b, mem_singleton_iff.2 rfl⟩
   invFun := fun _ => ⟨a, mem_singleton_iff.2 rfl⟩
-  left_inv := fun x => Subtype.ext (mem_singleton_iff.1 x.2).symm
-  right_inv := fun x => Subtype.ext (mem_singleton_iff.1 x.2).symm
+  left_inv := fun x => Subtype.ext (mem_singleton_iff.1 x.property).symm
+  right_inv := fun x => Subtype.ext (mem_singleton_iff.1 x.property).symm
   map_rel_iff' := by
     intro x y
     constructor
     · intro _
-      exact le_of_eq (Subtype.ext ((mem_singleton_iff.1 x.2).trans (mem_singleton_iff.1 y.2).symm))
+      exact le_of_eq (Subtype.ext
+        ((mem_singleton_iff.1 x.property).trans (mem_singleton_iff.1 y.property).symm))
     · intro _
       exact le_rfl
 
@@ -656,18 +658,18 @@ open Classical in
 noncomputable def glueTo {ι : Type u} [LinearOrder ι] [WellFoundedLT ι] {s t : Set L}
     (f g : ι → L) (hcof : ∀ x ∈ s, ∃ i, x ≤ f i) (_hcg : ∀ y ∈ t, ∃ i, y ≤ g i)
     (blockIso : ∀ i, ↥(seqBlock s f i) ≃o ↥(seqBlock t g i)) (x : ↥s) : ↥t :=
-  let i := seqIndex f hcof (x : L) x.2
-  let hx := mem_seqBlock_index f hcof (x : L) x.2
+  let i := seqIndex f hcof (x : L) x.property
+  let hx := mem_seqBlock_index f hcof (x : L) x.property
   let y := blockIso i ⟨(x : L), hx⟩
-  ⟨(y : L), seqBlock_subset y.2⟩
+  ⟨(y : L), seqBlock_subset y.property⟩
 
 open Classical in
 lemma glueTo_coe {ι : Type u} [LinearOrder ι] [WellFoundedLT ι] {s t : Set L}
     (f g : ι → L) (hcof : ∀ x ∈ s, ∃ i, x ≤ f i) (hcg : ∀ y ∈ t, ∃ i, y ≤ g i)
     (blockIso : ∀ i, ↥(seqBlock s f i) ≃o ↥(seqBlock t g i)) (x : ↥s) :
     (glueTo f g hcof hcg blockIso x : L) =
-      blockIso (seqIndex f hcof (x : L) x.2)
-        ⟨(x : L), mem_seqBlock_index f hcof (x : L) x.2⟩ := by
+      blockIso (seqIndex f hcof (x : L) x.property)
+        ⟨(x : L), mem_seqBlock_index f hcof (x : L) x.property⟩ := by
   rfl
 
 open Classical in
@@ -684,28 +686,29 @@ lemma glueTo_strictMono {ι : Type u} [LinearOrder ι] [WellFoundedLT ι] {s t :
     (blockIso : ∀ i, ↥(seqBlock s f i) ≃o ↥(seqBlock t g i)) :
     StrictMono (glueTo f g hcof hcg blockIso) := by
   intro x y hxy
-  have hx := mem_seqBlock_index f hcof (x : L) x.2
-  have hy := mem_seqBlock_index f hcof (y : L) y.2
-  have hnot : ¬ seqIndex f hcof (y : L) y.2 < seqIndex f hcof (x : L) x.2 := by
+  have hx := mem_seqBlock_index f hcof (x : L) x.property
+  have hy := mem_seqBlock_index f hcof (y : L) y.property
+  have hnot : ¬ seqIndex f hcof (y : L) y.property < seqIndex f hcof (x : L) x.property := by
     intro hki
     exact (not_lt_of_gt (block_before f hki hy hx) hxy).elim
-  have hik : seqIndex f hcof (x : L) x.2 ≤ seqIndex f hcof (y : L) y.2 := le_of_not_gt hnot
+  have hik : seqIndex f hcof (x : L) x.property ≤ seqIndex f hcof (y : L) y.property :=
+    le_of_not_gt hnot
   rcases lt_or_eq_of_le hik with hik | hik
   · have hximg : (glueTo f g hcof hcg blockIso x : L) ∈
-        seqBlock t g (seqIndex f hcof (x : L) x.2) := by
+        seqBlock t g (seqIndex f hcof (x : L) x.property) := by
       rw [glueTo_coe]
-      exact (blockIso _ ⟨(x : L), hx⟩).2
+      exact (blockIso _ ⟨(x : L), hx⟩).property
     have hyimg : (glueTo f g hcof hcg blockIso y : L) ∈
-        seqBlock t g (seqIndex f hcof (y : L) y.2) := by
+        seqBlock t g (seqIndex f hcof (y : L) y.property) := by
       rw [glueTo_coe]
-      exact (blockIso _ ⟨(y : L), hy⟩).2
+      exact (blockIso _ ⟨(y : L), hy⟩).property
     exact (Subtype.coe_lt_coe).mpr (block_before g hik hximg hyimg)
-  · have hmem : (y : L) ∈ seqBlock s f (seqIndex f hcof (x : L) x.2) := by
+  · have hmem : (y : L) ∈ seqBlock s f (seqIndex f hcof (x : L) x.property) := by
       rw [hik]
       exact hy
     rw [← Subtype.coe_lt_coe, glueTo_coe, glueTo_coe,
       coe_blockIso_eq blockIso hik.symm (y : L) hy hmem]
-    have hsub : (⟨(x : L), hx⟩ : ↥(seqBlock s f (seqIndex f hcof (x : L) x.2))) <
+    have hsub : (⟨(x : L), hx⟩ : ↥(seqBlock s f (seqIndex f hcof (x : L) x.property))) <
         ⟨(y : L), hmem⟩ := (Subtype.coe_lt_coe).mpr hxy
     exact (Subtype.coe_lt_coe).mp ((blockIso _).strictMono hsub)
 
@@ -715,19 +718,19 @@ lemma glueTo_surjective {ι : Type u} [LinearOrder ι] [WellFoundedLT ι] {s t :
     (blockIso : ∀ i, ↥(seqBlock s f i) ≃o ↥(seqBlock t g i)) :
     Function.Surjective (glueTo f g hcof hcg blockIso) := by
   intro z
-  let i := seqIndex g hcg (z : L) z.2
-  let hz := mem_seqBlock_index g hcg (z : L) z.2
+  let i := seqIndex g hcg (z : L) z.property
+  let hz := mem_seqBlock_index g hcg (z : L) z.property
   let pre : ↥(seqBlock s f i) := (blockIso i).symm ⟨(z : L), hz⟩
-  refine ⟨⟨(pre : L), seqBlock_subset pre.2⟩, ?_⟩
+  refine ⟨⟨(pre : L), seqBlock_subset pre.property⟩, ?_⟩
   apply Subtype.ext
-  have hidx : seqIndex f hcof (pre : L) (seqBlock_subset pre.2) = i :=
-    index_eq_of_mem f hcof pre.2
+  have hidx : seqIndex f hcof (pre : L) (seqBlock_subset pre.property) = i :=
+    index_eq_of_mem f hcof pre.property
   have hmem : (pre : L) ∈ seqBlock s f i := by
-    have hval := mem_seqBlock_index f hcof (pre : L) (seqBlock_subset pre.2)
+    have hval := mem_seqBlock_index f hcof (pre : L) (seqBlock_subset pre.property)
     rw [hidx] at hval
     exact hval
   rw [glueTo_coe, coe_blockIso_eq blockIso hidx (pre : L)
-    (mem_seqBlock_index f hcof (pre : L) (seqBlock_subset pre.2)) hmem]
+    (mem_seqBlock_index f hcof (pre : L) (seqBlock_subset pre.property)) hmem]
   have hsub : (⟨(pre : L), hmem⟩ : ↥(seqBlock s f i)) = pre := Subtype.ext rfl
   rw [hsub, (blockIso i).apply_symm_apply ⟨(z : L), hz⟩]
 
@@ -782,11 +785,11 @@ lemma limitUpper_no_least {ι : Type u} [LinearOrder ι] [WellFoundedLT ι] (f :
     (hκ : Order.cof (Iio i) < κ) (pointLower : ∀ a : L, setCofinality (Iio a) = κ) :
     ∀ u, ¬ IsLeast (limitUpper f i) u := by
   intro u hu
-  let f' : ↥(Iio i) → L := fun j => f j.1
+  let f' : ↥(Iio i) → L := fun j => f j.val
   have hf' : StrictMono f' := fun _ _ h => hf h
   have hmem : ∀ j, f' j ∈ Iio u := by
     intro j
-    exact (limitCut f i).ordered (f j.1) ⟨j.1, j.2, le_rfl⟩ u hu.1
+    exact (limitCut f i).ordered (f j.val) ⟨j.val, j.property, le_rfl⟩ u hu.1
   have hcof : ∀ x ∈ Iio u, ∃ j, x ≤ f' j := by
     intro x hx
     have hxU : x ∉ limitUpper f i := by
@@ -888,7 +891,7 @@ noncomputable def cofinalEnum {ε : Cardinal.{u}} (s : Set L) (hs : setCofinalit
 open Classical in
 lemma cofinalEnum_mem {ε : Cardinal.{u}} (s : Set L) (hs : setCofinality s = ε)
     (hne : s.Nonempty) (i : ε.ord.ToType) : cofinalEnum s hs hne i ∈ s :=
-  (cofinalWitness_spec s hne).1 ((cofinalEquiv s hs hne).symm i).2
+  (cofinalWitness_spec s hne).1 ((cofinalEquiv s hs hne).symm i).property
 
 open Classical in
 lemma cofinalEnum_cofinal {ε : Cardinal.{u}} (s : Set L) (hs : setCofinality s = ε)
@@ -1015,8 +1018,8 @@ theorem lowerTailIso {κ : Cardinal.{u}} (setup : SegmentSetup L κ) {ε : Cardi
   let g : ε.ord.ToType → L := fun i => strictSeq hε t htcof q hq_t enumD henumD i
   have hf : StrictMono f := strictSeq_strictMono hε hscof hp_s henumC
   have hg : StrictMono g := strictSeq_strictMono hε htcof hq_t henumD
-  have hfmem : ∀ i, f i ∈ s := fun i => (strictSeq hε s hscof p hp_s enumC henumC i).2
-  have hgmem : ∀ i, g i ∈ t := fun i => (strictSeq hε t htcof q hq_t enumD henumD i).2
+  have hfmem : ∀ i, f i ∈ s := fun i => (strictSeq hε s hscof p hp_s enumC henumC i).property
+  have hgmem : ∀ i, g i ∈ t := fun i => (strictSeq hε t htcof q hq_t enumD henumD i).property
   have hf0 : f (botIndex ε hε) = p := strictSeq_bot hε hscof hp_s henumC rfl
   have hg0 : g (botIndex ε hε) = q := strictSeq_bot hε htcof hq_t henumD rfl
   have hfcof : ∀ x ∈ s, ∃ i, x ≤ f i :=
@@ -1119,7 +1122,7 @@ noncomputable def dualIoo {a b : Lᵒᵈ} (_hab : a < b) :
     ↥(Ioo (α := Lᵒᵈ) a b) ≃o (↥(Ioo (OrderDual.ofDual b) (OrderDual.ofDual a)))ᵒᵈ where
   toFun x :=
     OrderDual.toDual (⟨OrderDual.ofDual (x : Lᵒᵈ), by
-      have hx := mem_Ioo.mp x.2
+      have hx := mem_Ioo.mp x.property
       refine mem_Ioo.mpr ⟨?_, ?_⟩
       · rw [OrderDual.ofDual_lt_ofDual]
         exact hx.2
@@ -1128,7 +1131,7 @@ noncomputable def dualIoo {a b : Lᵒᵈ} (_hab : a < b) :
   invFun y :=
     let z : ↥(Ioo (OrderDual.ofDual b) (OrderDual.ofDual a)) := OrderDual.ofDual y
     ⟨OrderDual.toDual (z : L), by
-      have hz := mem_Ioo.mp z.2
+      have hz := mem_Ioo.mp z.property
       refine mem_Ioo.mpr ⟨?_, ?_⟩
       · rw [lt_iff_le_not_ge]
         refine ⟨OrderDual.le_toDual.mpr hz.2.le, ?_⟩
@@ -1263,12 +1266,12 @@ noncomputable def upperOfDual {c : Cut L} (p : L) :
     ↥(upperHead c p) ≃o (↥(lowerTail (dualCut c) (OrderDual.toDual p)))ᵒᵈ where
   toFun x :=
     OrderDual.toDual (⟨OrderDual.toDual (x : L),
-      ⟨⟨(x : L), x.2.1, rfl⟩, OrderDual.toDual_le_toDual.mpr x.2.2⟩⟩ :
+      ⟨⟨(x : L), x.property.1, rfl⟩, OrderDual.toDual_le_toDual.mpr x.property.2⟩⟩ :
       ↥(lowerTail (dualCut c) (OrderDual.toDual p)))
   invFun y :=
     let z : ↥(lowerTail (dualCut c) (OrderDual.toDual p)) := OrderDual.ofDual y
     ⟨OrderDual.ofDual (z : Lᵒᵈ), by
-      obtain ⟨a, ha, haeq⟩ := z.2.1
+      obtain ⟨a, ha, haeq⟩ := z.property.1
       have hpt : OrderDual.ofDual (z : Lᵒᵈ) = a := by
         rw [← haeq]
         exact OrderDual.ofDual_toDual a
@@ -1277,7 +1280,7 @@ noncomputable def upperOfDual {c : Cut L} (p : L) :
         exact ha
       · have hle : OrderDual.toDual p ≤ OrderDual.toDual a := by
           rw [haeq]
-          exact z.2.2
+          exact z.property.2
         rw [hpt]
         exact OrderDual.toDual_le_toDual.mp hle⟩
   left_inv x := Subtype.ext (OrderDual.ofDual_toDual (x : L))

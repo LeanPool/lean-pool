@@ -128,11 +128,11 @@ noncomputable def homeomorphIci : Ico (0 : ℝ) 1 ≃ₜ Ici (0 : ℝ) where
     ring
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
-    exact continuous_subtype_val.div (continuous_const.sub continuous_subtype_val)
+    exact continuous_subtypeVal.div (continuous_const.sub continuous_subtypeVal)
       fun t ↦ (sub_pos.2 t.property.2).ne'
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
-    exact continuous_subtype_val.div (continuous_const.add continuous_subtype_val)
+    exact continuous_subtypeVal.div (continuous_const.add continuous_subtypeVal)
       fun s ↦ by linarith [s.property.out]
 
 /-- The interval `[0, 1)` is homeomorphic to the closed half-line `[0, ∞)`. -/

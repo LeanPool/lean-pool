@@ -132,8 +132,8 @@ theorem EquivariantStructure.exists_smooth_image_model (σ : EquivariantStructur
     let ev : (V →L[ℂ] V) →L[ℝ] ℂ := ev₀.toContinuousLinearMap.restrictScalars ℝ
     exact ev.contMDiff.comp hQ
   have hAA (x : M) : A x * A x = A x := by
-    apply Matrix.toLin'.injective
-    rw [Matrix.toLin'_mul, Matrix.toLin'_toMatrix']
+    apply Matrix.mulVecLin_injective
+    rw [Matrix.mulVecLin_mul, LinearMap.mulVecLin_toMatrix']
     exact congrArg ContinuousLinearMap.toLinearMap (hQQ x)
   let p : IdempotentMatrix C(M, ℂ) := {
     size := κ.dimension

@@ -33,7 +33,7 @@ theorem gaussianReal_llr_sameVariance (m n : ℝ) {s : ℝ≥0} (hs : s ≠ 0) :
   have hn := gaussianReal_absolutelyContinuous n hs
   have hmn := hm.trans (gaussianReal_absolutelyContinuous' n hs)
   have hsReal : (s : ℝ) ≠ 0 := by exact_mod_cast hs
-  have hsPos : 0 < (s : ℝ) := lt_of_le_of_ne s.2 hsReal.symm
+  have hsPos : 0 < (s : ℝ) := lt_of_le_of_ne s.val_nonneg hsReal.symm
   have hscale : (Real.sqrt (2 * Real.pi * (s : ℝ)))⁻¹ ≠ 0 :=
     inv_ne_zero (Real.sqrt_pos.2 (by positivity)).ne'
   filter_upwards [hmn.ae_le (Measure.rnDeriv_eq_div hm hn),

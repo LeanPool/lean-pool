@@ -98,7 +98,7 @@ theorem isOpen_arcJoined [T2Space X] [LocallyArcConnectedSpace X] (x : X) :
   apply Filter.mem_of_superset (hU.mem_nhds hyU)
   intro z hz
   have harc : ArcJoined (⟨y, hyU⟩ : U) ⟨z, hz⟩ := hA.exists_injective_path _ _
-  exact ArcJoined.trans hy (harc.map continuous_subtype_val Subtype.val_injective)
+  exact ArcJoined.trans hy (harc.map continuous_subtypeVal Subtype.val_injective)
 
 /-- A connected locally arc-connected Hausdorff space is arc connected. -/
 theorem arcConnectedSpace_of_preconnected_locallyArcConnected [T2Space X] [PreconnectedSpace X]

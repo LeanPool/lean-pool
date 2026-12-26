@@ -80,8 +80,8 @@ open fromModuleCatOverMatrix
 instance fromModuleCatOverMatrix.moduleΑ (M : Type*) [AddCommGroup M] [Module M[ι, R] M] :
     Module R <| α R ι M where
   smul a x := by
-    refine ⟨(single default default a : M[ι, R]) • x.1, ?_⟩
-    obtain ⟨y, hy⟩ := x.2
+    refine ⟨(single default default a : M[ι, R]) • x.val, ?_⟩
+    obtain ⟨y, hy⟩ := x.property
     refine ⟨(single default default a : M[ι, R]) • y, hy ▸ ?_⟩
     simp only
     rw [← SemigroupAction.mul_smul, ← SemigroupAction.mul_smul]
@@ -129,8 +129,8 @@ def fromModuleCatOverMatrix : ModuleCat M[ι, R] ⥤ ModuleCat R where
   obj M := .of _ <| α R ι M
   map f := ModuleCat.ofHom {
     toFun x := by
-      refine ⟨f x.1, ?_⟩
-      obtain ⟨y, hy⟩ := x.2
+      refine ⟨f x.val, ?_⟩
+      obtain ⟨y, hy⟩ := x.property
       refine ⟨f y, ?_⟩
       rw [← hy, f.hom.map_smul]
     map_add' := by
@@ -149,9 +149,9 @@ def fromModuleCatOverMatrix : ModuleCat M[ι, R] ⥤ ModuleCat R where
 def matrix.unitIsoHom :
     toModuleCatOverMatrix R ι ⋙ fromModuleCatOverMatrix R ι ⟶ 𝟭 (ModuleCat R) where
   app X := ModuleCat.ofHom
-    { toFun x := ∑ i : ι, x.1 i
+    { toFun x := ∑ i : ι, x.val i
       map_add' a b := by
-        change ∑ i : ι, (a.1 i + b.1 i) = (∑ i : ι, a.1 i) + ∑ i : ι, b.1 i
+        change ∑ i : ι, (a.val i + b.val i) = (∑ i : ι, a.val i) + ∑ i : ι, b.val i
         exact Finset.sum_add_distrib
       map_smul' := by
         rintro r ⟨_, x, rfl⟩
@@ -349,7 +349,7 @@ noncomputable def matrix.counitIsoHomMap (M : ModuleCat M[ι, R]) :
           convert zero_smul (Matrix ι ι R) (v i).val using 2
           simp [single, of_apply, hj.symm]
           rfl
-        obtain ⟨y, hy⟩ := (v i).2
+        obtain ⟨y, hy⟩ := (v i).property
         rw [← hy]
         simp only [← SemigroupAction.mul_smul, single_mul_single_same, mul_one]
       · rw [Function.update_of_ne]
@@ -444,7 +444,7 @@ lemma division_ring_exists_unique_isSimpleModule
     have := b.index_nonempty
     simp only [nonempty_subtype, Set.mem_empty_iff_false, exists_const] at this
   else
-    obtain ⟨i, hi⟩ := Set.nonempty_iff_ne_empty.mpr hs1
+    obtain ⟨i, hi⟩ := Set.ne_empty_iff_nonempty.mp hs1
     have eq0 := IsSimpleOrder.eq_bot_or_eq_top (Submodule.span S {b ⟨i, hi⟩}) |>.resolve_left (by
       intro h
       simp only [Submodule.span_singleton_eq_bot] at h
@@ -467,9 +467,10 @@ lemma division_ring_exists_unique_isSimpleModule
       simp only [zero_smul] at hr
       exact b.ne_zero _ hr.symm |>.elim
     subst eq
-    refine ⟨b.repr ≪≫ₗ LinearEquiv.ofBijective (Finsupp.lapply ⟨i, by simp⟩) ⟨?_, ?_⟩⟩
-    · intro x y hxy; ext; simpa using hxy
-    · intro x; exact ⟨Finsupp.single ⟨i, by simp⟩ x, by simp⟩
+    let evaluate := FunLike.evalLinearMap S (↥({i} : Set N) →₀ S) ⟨i, by simp⟩
+    refine ⟨b.repr ≪≫ₗ LinearEquiv.ofBijective evaluate ⟨?_, ?_⟩⟩
+    · intro x y hxy; ext; simpa [evaluate] using hxy
+    · intro x; exact ⟨Finsupp.single ⟨i, by simp⟩ x, by simp [evaluate]⟩
 
 instance : e.functor.Additive :=
   Functor.additive_of_preserves_binary_products _
@@ -481,10 +482,10 @@ lemma isSimpleModule_iff_injective_or_eq_zero
   constructor
   · intros inst1
     constructor
-    · have := inst1.1.1
+    · have := inst1.toIsSimpleOrder.toNontrivial
       rwa [Submodule.nontrivial_iff] at this
     · intro N f
-      refine inst1.1.2 (LinearMap.ker f.hom) |>.elim
+      refine inst1.toIsSimpleOrder.eq_bot_or_eq_top (LinearMap.ker f.hom) |>.elim
         (fun h => Or.inr <| by rwa [LinearMap.ker_eq_bot] at h) <|
         fun h ↦ Or.inl <| by
           simp only [LinearMap.ker_eq_top] at h

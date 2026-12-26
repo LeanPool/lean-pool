@@ -54,7 +54,7 @@ theorem FluxTimeRegularity.flux_eq_active_mode_series {β : ℝ} (I : Ingredient
     I.flux κ m t = κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
       ∑' k : ℤ, FluxTimeRegularity.fluxModeTerm I κ m k t := by
   classical
-  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.1 t ≠ 0
+  by_cases hex : ∃ k : {k : ℤ // Odd k}, I.zetaMK m k.val t ≠ 0
   · obtain ⟨⟨k, hkodd⟩, hzk⟩ := hex
     have hmod : k % 4 = 1 ∨ k % 4 = 3 := by
       rcases hkodd with ⟨n, hn⟩

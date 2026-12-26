@@ -43,7 +43,7 @@ theorem edge_eq_of_mem {e : Sym2 V} (he : e ∈ H.edgeSet) {u v : V} (hu : u ∈
     (huv : u ≠ v) : e = s(u, v) := by
   classical
   induction e using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
     rcases Sym2.mem_iff.1 hu with rfl | rfl <;> rcases Sym2.mem_iff.1 hv with rfl | rfl
     · exact absurd rfl huv
     · rfl
@@ -149,7 +149,7 @@ theorem degree_LG_le (hdeg : ∀ v, H.degree v ≤ 2) {m : V → Option V}
   classical
   rw [← card_neighborFinset_eq_degree]
   induction e using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
     by_cases he : s(a, b) ∈ H.edgeSet
     · set A := (LG H m).neighborFinset s(a, b) |>.filter fun e' => Through H m s(a, b) a e'
       set B := (LG H m).neighborFinset s(a, b) |>.filter fun e' => Through H m s(a, b) b e'

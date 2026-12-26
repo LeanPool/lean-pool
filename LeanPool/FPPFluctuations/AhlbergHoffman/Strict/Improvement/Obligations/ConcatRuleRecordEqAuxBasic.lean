@@ -34,7 +34,7 @@ open AhlbergHoffman.Strict
 that matches the
 vertices on a window containing the coordinate. -/
 theorem walkPoint_eq_of_shift (p q : ParametrizedWalk) (Δ lo hi : ℤ)
-    (hv : ∀ i : ℤ, lo ≤ i → i ≤ hi → p.1.1 i = q.1.1 (i - Δ))
+    (hv : ∀ i : ℤ, lo ≤ i → i ≤ hi → p.val.1 i = q.val.1 (i - Δ))
     (u' : ℝ) (hlo : (lo : ℝ) ≤ u' + Δ) (hhi : u' + Δ ≤ hi) :
     walkPoint p (u' + Δ) = walkPoint q u' := by
   unfold walkPoint
@@ -45,7 +45,7 @@ theorem walkPoint_eq_of_shift (p q : ParametrizedWalk) (Δ lo hi : ℤ)
     exact Int.le_floor.mpr hlo
   have hfr : u' + (Δ : ℝ) - ((⌊u'⌋ + Δ : ℤ) : ℝ) = u' - (⌊u'⌋ : ℝ) := by push_cast; ring
   rw [hfr]
-  have e0 : p.1.1 (⌊u'⌋ + Δ) = q.1.1 ⌊u'⌋ := by
+  have e0 : p.val.1 (⌊u'⌋ + Δ) = q.val.1 ⌊u'⌋ := by
     have := hv (⌊u'⌋ + Δ) hlo' (by
       have h1 : ((⌊u'⌋ + Δ : ℤ) : ℝ) ≤ u' + Δ := by push_cast; linarith [Int.floor_le u']
       have h2 : ((⌊u'⌋ + Δ : ℤ) : ℝ) ≤ hi := h1.trans hhi
@@ -59,7 +59,7 @@ theorem walkPoint_eq_of_shift (p q : ParametrizedWalk) (Δ lo hi : ℤ)
     have h4 : ⌊u'⌋ + Δ + 1 ≤ hi := by
       have : ⌊u'⌋ + Δ < hi := by exact_mod_cast h3
       omega
-    have e1 : p.1.1 (⌊u'⌋ + Δ + 1) = q.1.1 (⌊u'⌋ + 1) := by
+    have e1 : p.val.1 (⌊u'⌋ + Δ + 1) = q.val.1 (⌊u'⌋ + 1) := by
       have := hv (⌊u'⌋ + Δ + 1) (by omega) h4
       have e : ⌊u'⌋ + Δ + 1 - Δ = ⌊u'⌋ + 1 := by ring
       rw [e] at this
@@ -72,13 +72,13 @@ nonempty.
 noncomputable def pieceData (p : ParametrizedWalk) (i : ℤ) (u v : ℝ) :
     Option (((ℤ × ℤ) × (ℤ × ℤ)) × (ℝ × ℝ) × C(unitInterval, ℝ)) :=
   if u < v then
-    some ((p.1.1 i, p.1.1 (i + 1)), (u - i, v - i),
-      ⟨fun t => p.1.2 (u + (t : ℝ) * (v - u)), p.1.2.continuous.comp (by fun_prop)⟩)
+    some ((p.val.1 i, p.val.1 (i + 1)), (u - i, v - i),
+      ⟨fun t => p.val.2 (u + (t : ℝ) * (v - u)), p.val.2.continuous.comp (by fun_prop)⟩)
   else none
 
 /-- The record of a window, unfolded into the end points `l`, `r` and the list of entries. -/
 theorem roadRecord_eq_pieces (p : ParametrizedWalk) (a b : ℝ) (hab : a ≤ b) (l r : ℝ)
-    (hl : l = cutParameter p a) (hr : r = sSup {u : ℝ | p.1.2 u ≤ b}) :
+    (hl : l = cutParameter p a) (hr : r = sSup {u : ℝ | p.val.2 u ≤ b}) :
     roadRecord p a b hab = ((walkPoint p l, walkPoint p r),
       (List.range ((⌈r⌉ - ⌊l⌋).toNat + 1)).filterMap fun k =>
         let i : ℤ := ⌊l⌋ + k
@@ -91,8 +91,8 @@ theorem roadRecord_eq_pieces (p : ParametrizedWalk) (a b : ℝ) (hab : a ≤ b) 
 `p` agree.
 -/
 theorem pieceData_eq_of_shift (p q : ParametrizedWalk) (Δ lo hi j : ℤ) (u v u' v' : ℝ)
-    (hv : ∀ i : ℤ, lo ≤ i → i ≤ hi → p.1.1 i = q.1.1 (i - Δ))
-    (hc : ∀ w : ℝ, (lo : ℝ) ≤ w → w ≤ hi → p.1.2 w = q.1.2 (w - Δ))
+    (hv : ∀ i : ℤ, lo ≤ i → i ≤ hi → p.val.1 i = q.val.1 (i - Δ))
+    (hc : ∀ w : ℝ, (lo : ℝ) ≤ w → w ≤ hi → p.val.2 w = q.val.2 (w - Δ))
     (hu : u = u' + Δ) (hv' : v = v' + Δ)
     (hjlo : lo ≤ j + Δ) (hu_lo : (lo : ℝ) ≤ u) (hv_hi : v ≤ hi) (hju : (j : ℝ) ≤ u') :
     pieceData p (j + Δ) u v = pieceData q j u' v' := by
@@ -107,12 +107,12 @@ theorem pieceData_eq_of_shift (p q : ParametrizedWalk) (Δ lo hi j : ℤ) (u v u
         rw [hcast]; linarith
       have : j + Δ < hi := by exact_mod_cast h3
       omega
-    have e0 : p.1.1 (j + Δ) = q.1.1 j := by
+    have e0 : p.val.1 (j + Δ) = q.val.1 j := by
       have := hv (j + Δ) hjlo (by omega)
       have e : j + Δ - Δ = j := by ring
       rw [e] at this
       exact this
-    have e1 : p.1.1 (j + Δ + 1) = q.1.1 (j + 1) := by
+    have e1 : p.val.1 (j + Δ + 1) = q.val.1 (j + 1) := by
       have := hv (j + Δ + 1) (by omega) hjhi
       have e : j + Δ + 1 - Δ = j + 1 := by ring
       rw [e] at this
@@ -123,8 +123,8 @@ theorem pieceData_eq_of_shift (p q : ParametrizedWalk) (Δ lo hi j : ℤ) (u v u
     · rw [hcast]; ring
     · ext t
       simp only [ContinuousMap.coe_mk]
-      have ht0 : (0 : ℝ) ≤ (t : ℝ) := t.2.1
-      have ht1 : (t : ℝ) ≤ 1 := t.2.2
+      have ht0 : (0 : ℝ) ≤ (t : ℝ) := t.property.1
+      have ht1 : (t : ℝ) ≤ 1 := t.property.2
       have hlow : u' + Δ ≤ u' + Δ + (t : ℝ) * (v' + Δ - (u' + Δ)) := by
         nlinarith [mul_nonneg ht0 (by linarith : (0 : ℝ) ≤ v' + Δ - (u' + Δ))]
       have hupp : u' + Δ + (t : ℝ) * (v' + Δ - (u' + Δ)) ≤ v' + Δ := by
@@ -143,17 +143,17 @@ and the clock on an integer window containing the first hit of `a` and the end o
   of `b`. -/
 theorem roadRecord_eq_of_shift (p q : ParametrizedWalk) (a b : ℝ) (hab : a ≤ b) (Δ lo hi : ℤ)
     (hl : cutParameter p a = cutParameter q a + Δ)
-    (hr : sSup {u : ℝ | p.1.2 u ≤ b} = sSup {u : ℝ | q.1.2 u ≤ b} + Δ)
+    (hr : sSup {u : ℝ | p.val.2 u ≤ b} = sSup {u : ℝ | q.val.2 u ≤ b} + Δ)
     (hl_lo : (lo : ℝ) ≤ cutParameter p a) (hl_hi : cutParameter p a ≤ hi)
-    (hr_lo : (lo : ℝ) ≤ sSup {u : ℝ | p.1.2 u ≤ b}) (hr_hi : sSup {u : ℝ | p.1.2 u ≤ b} ≤ hi)
-    (hv : ∀ i : ℤ, lo ≤ i → i ≤ hi → p.1.1 i = q.1.1 (i - Δ))
-    (hc : ∀ w : ℝ, (lo : ℝ) ≤ w → w ≤ hi → p.1.2 w = q.1.2 (w - Δ)) :
+    (hr_lo : (lo : ℝ) ≤ sSup {u : ℝ | p.val.2 u ≤ b}) (hr_hi : sSup {u : ℝ | p.val.2 u ≤ b} ≤ hi)
+    (hv : ∀ i : ℤ, lo ≤ i → i ≤ hi → p.val.1 i = q.val.1 (i - Δ))
+    (hc : ∀ w : ℝ, (lo : ℝ) ≤ w → w ≤ hi → p.val.2 w = q.val.2 (w - Δ)) :
     roadRecord p a b hab = roadRecord q a b hab := by
   rw [roadRecord_eq_pieces p a b hab _ _ rfl rfl, roadRecord_eq_pieces q a b hab _ _ rfl rfl]
   generalize cutParameter p a = l at hl hl_lo hl_hi ⊢
   generalize cutParameter q a = l' at hl ⊢
-  generalize sSup {u : ℝ | p.1.2 u ≤ b} = r at hr hr_lo hr_hi ⊢
-  generalize sSup {u : ℝ | q.1.2 u ≤ b} = r' at hr ⊢
+  generalize sSup {u : ℝ | p.val.2 u ≤ b} = r at hr hr_lo hr_hi ⊢
+  generalize sSup {u : ℝ | q.val.2 u ≤ b} = r' at hr ⊢
   subst hl hr
   have hW1 := walkPoint_eq_of_shift p q Δ lo hi hv l' hl_lo hl_hi
   have hW2 := walkPoint_eq_of_shift p q Δ lo hi hv r' hr_lo hr_hi

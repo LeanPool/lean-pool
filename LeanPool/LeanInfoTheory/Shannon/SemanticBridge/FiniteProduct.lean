@@ -46,7 +46,7 @@ theorem familyMarginal_finiteProduct
     [Fintype I] [∀ i, Fintype (A i)]
     (p : ∀ i, PMF (A i)) (s : Finset I) :
     familyMarginal (PMF.finiteProduct p) s =
-      PMF.finiteProduct (fun i : s => p i.1) :=
+      PMF.finiteProduct (fun i : s => p i.val) :=
   PMF.finiteProduct_map_restrict p (Function.Embedding.subtype (fun i => i ∈ s))
 
 /-- The coordinates of a finite product are mutually independent on every atom. -/
@@ -120,7 +120,7 @@ private theorem eq_finiteProduct_of_mutuallyIndependent_univ
   rw [PMF.finiteProduct_apply]
   have h := hr ((Finset.univ : Finset I).restrict x)
   rw [familyMarginal, PMF.map_apply_of_injective r hinj x] at h
-  change r x = ∏ i : (Finset.univ : Finset I), (r.map (fun z => z i.1)) (x i.1) at h
+  change r x = ∏ i : (Finset.univ : Finset I), (r.map (fun z => z i.val)) (x i.val) at h
   exact h.trans (Finset.prod_coe_sort
     (f := fun i => (r.map (fun z => z i)) (x i)) (s := Finset.univ))
 

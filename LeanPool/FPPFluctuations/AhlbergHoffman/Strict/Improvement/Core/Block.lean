@@ -196,8 +196,8 @@ def completionLabel : Completion → Bool × ℤ → BlockLabel
   (m+1) b + a₁}`. So
 `p = 2 e + e'` enumerates `(t, u')` by `(e, e') ∈ {0,1}²`. -/
 def pairEnds (L : ℕ) (m : ℤ) (p : Fin 4) : ℤ × ℤ :=
-  (m * blockLength L + blockShift L * ((p.1 / 2 : ℕ) : ℤ),
-    (m + 1) * blockLength L + blockShift L * ((p.1 % 2 : ℕ) : ℤ))
+  (m * blockLength L + blockShift L * ((p.val / 2 : ℕ) : ℤ),
+    (m + 1) * blockLength L + blockShift L * ((p.val % 2 : ℕ) : ℤ))
 
 /-- The row function `f_t(x) = s (l + (x - l + 1) / 4)` with `l = t + 1` (Part V, (9.5),
 `block:rows`).
@@ -474,14 +474,14 @@ theorem completionLabel_offer_of_ne (m : ℤ) (p : Fin 4) {ℓ : Bool × ℤ} (h
 /-- The four candidate cut pairs are ordered: `t < u'` for `L > 0`. -/
 theorem pairEnds_lt {L : ℕ} (hL : 0 < L) (m : ℤ) (p : Fin 4) :
     (pairEnds L m p).1 < (pairEnds L m p).2 := by
-  have h₁ : (p.1 / 2 : ℕ) ≤ 1 := by have := p.2; omega
-  have h₂ : (0 : ℤ) ≤ ((p.1 % 2 : ℕ) : ℤ) := by positivity
+  have h₁ : (p.val / 2 : ℕ) ≤ 1 := by have := p.isLt; omega
+  have h₂ : (0 : ℤ) ≤ ((p.val % 2 : ℕ) : ℤ) := by positivity
   unfold pairEnds blockLength blockShift
   push_cast
-  have h₃ : ((p.1 / 2 : ℕ) : ℤ) ≤ 1 := by exact_mod_cast h₁
+  have h₃ : ((p.val / 2 : ℕ) : ℤ) ≤ 1 := by exact_mod_cast h₁
   have h₄ : (0 : ℤ) < L := by exact_mod_cast hL
-  have h₅ : (L : ℤ) * ((p.1 / 2 : ℕ) : ℤ) ≤ L * 1 := mul_le_mul_of_nonneg_left h₃ h₄.le
-  have h₆ : 0 ≤ (L : ℤ) * ((p.1 % 2 : ℕ) : ℤ) := mul_nonneg h₄.le h₂
+  have h₅ : (L : ℤ) * ((p.val / 2 : ℕ) : ℤ) ≤ L * 1 := mul_le_mul_of_nonneg_left h₃ h₄.le
+  have h₆ : 0 ≤ (L : ℤ) * ((p.val % 2 : ℕ) : ℤ) := mul_nonneg h₄.le h₂
   push_cast at h₅ h₆ ⊢
   nlinarith
 

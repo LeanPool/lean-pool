@@ -161,7 +161,7 @@ theorem connected_induce_inl_image {N₁ N₂ : Type} {T₁ : SimpleGraph N₁}
     (hle : T₁.sum T₂ ≤ e) {S : Set N₁} (h : (T₁.induce S).Connected) :
     (e.induce (Sum.inl '' S)).Connected := by
   refine h.map (G := T₁.induce S) (H := e.induce (Sum.inl '' S))
-    { toFun := fun x => ⟨Sum.inl x.1, ⟨x.1, x.2, rfl⟩⟩
+    { toFun := fun x => ⟨Sum.inl x.val, ⟨x.val, x.property, rfl⟩⟩
       map_rel' := fun {u v} huv => hle (SimpleGraph.sum_adj_inl.mpr huv) } ?_
   rintro ⟨x, y, hy, rfl⟩
   exact ⟨⟨y, hy⟩, rfl⟩
@@ -173,7 +173,7 @@ theorem connected_induce_inr_image {N₁ N₂ : Type} {T₁ : SimpleGraph N₁}
     (hle : T₁.sum T₂ ≤ e) {S : Set N₂} (h : (T₂.induce S).Connected) :
     (e.induce (Sum.inr '' S)).Connected := by
   refine h.map (G := T₂.induce S) (H := e.induce (Sum.inr '' S))
-    { toFun := fun x => ⟨Sum.inr x.1, ⟨x.1, x.2, rfl⟩⟩
+    { toFun := fun x => ⟨Sum.inr x.val, ⟨x.val, x.property, rfl⟩⟩
       map_rel' := fun {u v} huv => hle (SimpleGraph.sum_adj_inr.mpr huv) } ?_
   rintro ⟨x, y, hy, rfl⟩
   exact ⟨⟨y, hy⟩, rfl⟩

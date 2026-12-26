@@ -189,7 +189,7 @@ private theorem exists_polynomial_maximum_data {h : ℂ → ℂ}
     gcongr
   have hwPow : w ^ d = z ^ d * Complex.exp ζ := by
     dsimp [w]
-    rw [mul_pow, ← Complex.exp_nat_mul]
+    rw [mul_pow, ← Complex.exp_natCast_mul]
     congr 2
     dsimp [τ]
     field_simp

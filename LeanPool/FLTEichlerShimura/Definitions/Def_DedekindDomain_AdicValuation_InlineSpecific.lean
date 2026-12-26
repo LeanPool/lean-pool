@@ -119,7 +119,7 @@ private theorem ValuationSubring.valued_eq_one_of_isUnit {K : Type*} [Field K] {
     [LinearOrderedCommGroupWithZero Γ₀] [hv : Valued K Γ₀] (x : hv.v.valuationSubring)
     (hx : IsUnit x) : Valued.v x.val = 1 := by
   obtain ⟨u, hu⟩ := hx
-  apply le_antisymm ((hv.v.mem_valuationSubring_iff _).1 x.2)
+  apply le_antisymm ((hv.v.mem_valuationSubring_iff _).1 x.property)
   rw [← Valued.v.map_one (R := K), ← Submonoid.coe_one, ← u.mul_inv, hu,
     Submonoid.coe_mul, Valued.v.map_mul]
   nth_rw 2 [← mul_one (Valued.v x.val)]
@@ -470,7 +470,7 @@ namespace adicCompletion
 
 open scoped algebraMap in
 theorem exists_uniformizer (v : HeightOneSpectrum A) :
-    ∃ π : v.adicCompletionIntegers K, Valued.v π.1 = Multiplicative.ofAdd (- 1 : ℤ) := by
+    ∃ π : v.adicCompletionIntegers K, Valued.v π.val = Multiplicative.ofAdd (- 1 : ℤ) := by
   obtain ⟨π, hπ⟩ := v.intValuation_exists_uniformizer
   use π
   rw [← WithZero.exp, ← hπ, ← ValuationSubring.algebraMap_apply, ← IsScalarTower.algebraMap_apply,
@@ -478,7 +478,7 @@ theorem exists_uniformizer (v : HeightOneSpectrum A) :
 
 variable {K} in
 theorem uniformizer_ne_zero {v : HeightOneSpectrum A}
-    {π : v.adicCompletionIntegers K} (hπ : Valued.v π.1 = Multiplicative.ofAdd (-1 : ℤ)) :
+    {π : v.adicCompletionIntegers K} (hπ : Valued.v π.val = Multiplicative.ofAdd (-1 : ℤ)) :
     π ≠ 0 := by
   contrapose! hπ
   simp [hπ]
@@ -486,7 +486,7 @@ theorem uniformizer_ne_zero {v : HeightOneSpectrum A}
 variable {K} in
 open scoped Multiplicative in
 theorem uniformizer_not_isUnit {π : v.adicCompletionIntegers K}
-    (hπ : Valued.v π.1 = Multiplicative.ofAdd (-1 : ℤ)) :
+    (hπ : Valued.v π.val = Multiplicative.ofAdd (-1 : ℤ)) :
     ¬IsUnit (π : v.adicCompletionIntegers K) := by
   rw [show IsUnit π ↔ Valued.v π.val = 1 from
     ValuationSubring.isUnit_iff_valued_eq_one π, ← WithZero.coe_one, ← ofAdd_zero, hπ]
@@ -495,13 +495,13 @@ theorem uniformizer_not_isUnit {π : v.adicCompletionIntegers K}
   omega
 
 theorem eq_pow_uniformizer_mul_unit {x : v.adicCompletionIntegers K} (hx : x ≠ 0)
-    {π : v.adicCompletionIntegers K} (hπ : Valued.v π.1 = Multiplicative.ofAdd (-1 : ℤ)) :
+    {π : v.adicCompletionIntegers K} (hπ : Valued.v π.val = Multiplicative.ofAdd (-1 : ℤ)) :
     ∃ (n : ℕ) (u : (v.adicCompletionIntegers K)ˣ), x = π ^ n * u := by
-  have hx' : Valued.v x.1 ≠ 0 := by simp [hx]
+  have hx' : Valued.v x.val ≠ 0 := by simp [hx]
   let m := - Multiplicative.toAdd (WithZero.unzero hx')
   have hm₀ : 0 ≤ m := by
     simp_rw [m, Right.nonneg_neg_iff, ← toAdd_one, Multiplicative.toAdd_le]
-    rw [← WithZero.coe_le_coe]; exact (WithZero.coe_unzero _).symm ▸ x.2
+    rw [← WithZero.coe_le_coe]; exact (WithZero.coe_unzero _).symm ▸ x.property
   have hpow : Valued.v (π ^ (-m) * x.val) = 1 := by
     rw [Valued.v.map_mul, map_zpow₀, hπ, ofAdd_neg, WithZero.coe_inv,
       inv_zpow', neg_neg, ← WithZero.coe_zpow, ← Int.ofAdd_mul, one_mul, ofAdd_neg, ofAdd_toAdd,
@@ -518,7 +518,7 @@ theorem eq_pow_uniformizer_mul_unit {x : v.adicCompletionIntegers K} (hx : x ≠
 
 open scoped algebraMap in
 theorem maximalIdeal_eq_span_uniformizer {π : v.adicCompletionIntegers K}
-    (hπ : Valued.v π.1 = Multiplicative.ofAdd (-1 : ℤ)) :
+    (hπ : Valued.v π.val = Multiplicative.ofAdd (-1 : ℤ)) :
     IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) =
       Ideal.span {(π : v.adicCompletionIntegers K)} := by
   refine (IsLocalRing.maximalIdeal.isMaximal _).eq_of_le

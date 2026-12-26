@@ -112,10 +112,10 @@ theorem countableVagueReadout_injective {X : Type*}
   intro μ ν hread
   apply Subtype.ext
   have hμreg : Measure.Regular μ.measure := by
-    let : IsLocallyFiniteMeasure μ.measure := μ.2
+    let : IsLocallyFiniteMeasure μ.measure := μ.property
     infer_instance
   have hνreg : Measure.Regular ν.measure := by
-    let : IsLocallyFiniteMeasure ν.measure := ν.2
+    let : IsLocallyFiniteMeasure ν.measure := ν.property
     infer_instance
   apply Measure.ext_of_integral_eq_on_compactlySupported
   intro f

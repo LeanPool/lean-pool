@@ -116,7 +116,7 @@ theorem solutionReal_continuous (f : C(Icc (0 : ℝ) T, E)) (a₀ : E) :
 
 /-- The actual continuous forced solution on the time interval. -/
 def solution (f : C(Icc (0 : ℝ) T, E)) (a₀ : E) : C(Icc (0 : ℝ) T,E) :=
-  ⟨fun t => U.solutionReal f a₀ t, (U.solutionReal_continuous f a₀).comp continuous_subtype_val⟩
+  ⟨fun t => U.solutionReal f a₀ t, (U.solutionReal_continuous f a₀).comp continuous_subtypeVal⟩
 
 /-- Duhamel's formula attains the prescribed initial data. -/
 @[simp] theorem solution_initial (f : C(Icc (0 : ℝ) T, E)) (a₀ : E) :

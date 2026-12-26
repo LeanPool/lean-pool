@@ -507,7 +507,7 @@ theorem structureGroup_triangular_iPsi (κ : Kappa) (g : G) :
   cases σ <;>
     simp [structureBasisAction, primitiveAction, basis, homogeneity] at hσ ⊢
   all_goals
-    have hk₀ : κ.1 < 1 / 16 := by
+    have hk₀ : κ.val < 1 / 16 := by
       simpa [kappa₀] using kappa_lt_kappa₀ κ
     linarith
 
@@ -539,7 +539,7 @@ theorem structureGroup_triangular_psiX (κ : Kappa) (g : G) (i : Fin 3) :
   cases σ <;>
     simp [structureBasisAction, primitiveAction, multiply_single,
       multiply_add_right, basisProduct, productSymbol, basis, homogeneity] at hσ ⊢
-  have hk₀ : κ.1 < 1 / 16 := by
+  have hk₀ : κ.val < 1 / 16 := by
     simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
@@ -552,7 +552,7 @@ theorem structureGroup_triangular_psiSqX (κ : Kappa) (g : G) (i : Fin 3) :
   cases σ <;>
     simp [structureBasisAction, primitiveAction, multiply_single,
       multiply_add_left, basisProduct, productSymbol, basis, homogeneity] at hσ ⊢
-  have hk₀ : κ.1 < 1 / 16 := by
+  have hk₀ : κ.val < 1 / 16 := by
     simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
@@ -564,7 +564,7 @@ theorem structureGroup_triangular_iPsiSq (κ : Kappa) (g : G) :
   intro σ hσ
   cases σ <;>
     simp [structureBasisAction, primitiveAction, basis, homogeneity] at hσ ⊢
-  have hk₀ : κ.1 < 1 / 16 := by
+  have hk₀ : κ.val < 1 / 16 := by
     simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
@@ -576,7 +576,7 @@ theorem structureGroup_triangular_iPsiCube (κ : Kappa) (g : G) :
   intro σ hσ
   cases σ <;>
     simp [structureBasisAction, primitiveAction, basis, homogeneity] at hσ ⊢
-  have hk₀ : κ.1 < 1 / 16 := by
+  have hk₀ : κ.val < 1 / 16 := by
     simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
@@ -590,7 +590,7 @@ theorem structureGroup_triangular_iPsiPsi (κ : Kappa) (g : G) :
     simp [structureBasisAction, integratedPsiProductAction,
       basis, homogeneity] at hσ ⊢
   all_goals
-    have hk₀ : κ.1 < 1 / 16 := by
+    have hk₀ : κ.val < 1 / 16 := by
       simpa [kappa₀] using kappa_lt_kappa₀ κ
     linarith
 
@@ -604,7 +604,7 @@ theorem structureGroup_triangular_iPsiPsiSq (κ : Kappa) (g : G) :
     simp [structureBasisAction, integratedPsiProductAction,
       basis, homogeneity] at hσ ⊢
   all_goals
-    have hk₀ : κ.1 < 1 / 16 := by
+    have hk₀ : κ.val < 1 / 16 := by
       simpa [kappa₀] using kappa_lt_kappa₀ κ
     linarith
 
@@ -617,7 +617,7 @@ theorem structureGroup_triangular_iPsiSqPsi (κ : Kappa) (g : G) :
   cases σ <;>
     simp [structureBasisAction, primitiveAction, multiply_single,
       basisProduct, productSymbol, basis, homogeneity] at hσ ⊢
-  have hk₀ : κ.1 < 1 / 16 := by
+  have hk₀ : κ.val < 1 / 16 := by
     simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
@@ -630,7 +630,7 @@ theorem structureGroup_triangular_iPsiSqPsiSq (κ : Kappa) (g : G) :
   cases σ <;>
     simp [structureBasisAction, primitiveAction, multiply_single,
       basisProduct, productSymbol, basis, homogeneity] at hσ ⊢
-  have hk₀ : κ.1 < 1 / 16 := by
+  have hk₀ : κ.val < 1 / 16 := by
     simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
@@ -643,7 +643,7 @@ theorem structureGroup_triangular_iPsiCubePsi (κ : Kappa) (g : G) :
   cases σ <;>
     simp [structureBasisAction, primitiveAction, multiply_single,
       basisProduct, productSymbol, basis, homogeneity] at hσ ⊢
-  have hk₀ : κ.1 < 1 / 16 := by
+  have hk₀ : κ.val < 1 / 16 := by
     simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
@@ -656,7 +656,7 @@ theorem structureGroup_triangular_iPsiCubePsiSq (κ : Kappa) (g : G) :
   cases σ <;>
     simp [structureBasisAction, primitiveAction, multiply_single,
       basisProduct, productSymbol, basis, homogeneity] at hσ ⊢
-  have hk₀ : κ.1 < 1 / 16 := by
+  have hk₀ : κ.val < 1 / 16 := by
     simpa [kappa₀] using kappa_lt_kappa₀ κ
   linarith
 
@@ -670,7 +670,7 @@ theorem structureGroup_triangular_iPsiCubeSq (κ : Kappa) (g : G) :
     simp [structureBasisAction, primitiveAction, basisProduct,
       productSymbol, basis, homogeneity] at hσ ⊢
   all_goals
-    have hk₀ : κ.1 < 1 / 16 := by
+    have hk₀ : κ.val < 1 / 16 := by
       simpa [kappa₀] using kappa_lt_kappa₀ κ
     linarith
 

@@ -103,7 +103,7 @@ theorem infra_713s_trans_base {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ :
     (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32) :
     SameGaloisType t1 t3 (e12.trans e32.symm) (Equiv.refl t3.idx) := by
   have R := Htr A t1 t2 t3 e12 (Equiv.refl _) e32 h2 h1 h3
-    ((Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ hμ)) h12 h32
+    ((Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite _ hμ)) h12 h32
   have R' := infra_612s_sameGalois_trans_equiv R e32.symm
   rwa [Equiv.self_trans_symm] at R'
 
@@ -138,7 +138,7 @@ theorem infra_713s_wf_sc_pair (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   have hfinx : Finite idx := hfin
   set x : TupleOver K S W hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩ with hxdef
   have hlt' : ∀ (α : Type u), Finite α → #α < ν := fun α _ =>
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite _ hμ)
   let ix1 : Fin 1 → L.δ := fun _ => i0
   let ixc : Fin (n + 1) → L.δ := Fin.cons i0 ix
   have hlt0 : ∀ s, ix s < i0 := fun s => WithTop.coe_lt_coe.mp (hlt s)

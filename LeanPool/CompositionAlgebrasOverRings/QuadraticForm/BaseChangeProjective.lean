@@ -370,7 +370,7 @@ theorem baseChangeOfProjective_baseChangeOfProjective_comp_symm (Q : QuadraticFo
         (TensorProduct.AlgebraTensorModule.cancelBaseChange R S T T M).symm.toLinearMap =
       Q.baseChangeOfProjective T := by
   refine baseChange_ext fun m ↦ ?_
-  rw [QuadraticMap.comp_apply, LinearEquiv.coe_coe,
+  rw [QuadraticMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul, baseChangeOfProjective_tmul,
     baseChangeOfProjective_tmul, baseChangeOfProjective_tmul, mul_one, mul_one, smul_assoc,
     one_smul]
@@ -419,7 +419,7 @@ theorem anisotropic_baseChangeOfProjective_iff_of_isLocalization (S : Submonoid 
   refine ⟨fun h m hm ↦ ?_, fun h x hx ↦ ?_⟩
   · obtain ⟨s, hs⟩ := (IsLocalizedModule.eq_zero_iff S (TensorProduct.mk R L M 1)).mp <|
       h _ (by rw [hval, hm, map_zero])
-    exact Module.Flat.isSMulRegular_of_nonZeroDivisors (hS s.2) (hs.trans (smul_zero _).symm)
+    exact Module.Flat.isSMulRegular_of_nonZeroDivisors (hS s.property) (hs.trans (smul_zero _).symm)
   · obtain ⟨⟨m, s⟩, hms⟩ := IsLocalizedModule.surj S (TensorProduct.mk R L M 1) x
     rw [Submonoid.smul_def, ← algebraMap_smul L] at hms
     have hm : m = 0 := h m <| IsLocalization.injective L hS <| by

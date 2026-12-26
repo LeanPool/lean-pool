@@ -136,7 +136,7 @@ theorem iIndepFun_interpXi (hXm : ∀ m, Measurable (X m)) (hηm : ∀ β, Measu
   -- the event splits
   have hsplit : (⋂ α ∈ S, interpXi X η α ⁻¹' sets α) =
       Yp ⁻¹' (⋂ p ∈ T, (fun y : ℕ × Fin d → ℝ => y p) ⁻¹' u p) ∩
-        ηp ⁻¹' (⋂ β ∈ S₂, (fun z : BridgeIdx d → ℝ => z β) ⁻¹' sets β.1) := by
+        ηp ⁻¹' (⋂ β ∈ S₂, (fun z : BridgeIdx d → ℝ => z β) ⁻¹' sets β.val) := by
     ext ω
     simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_inter_iff, T, S₂, S₁, Finset.mem_image,
       Finset.mem_filter, Finset.mem_subtype]
@@ -152,9 +152,9 @@ theorem iIndepFun_interpXi (hXm : ∀ m, Measurable (X m)) (hηm : ∀ β, Measu
         subst hα
         exact this
       · intro β hβ
-        have := h β.1 hβ
+        have := h β.val hβ
         unfold interpXi at this
-        rw [dite_eq_right β.2] at this
+        rw [dite_eq_right β.property] at this
         exact this
     · rintro ⟨h1, h2⟩ α hαS
       unfold interpXi
@@ -176,7 +176,7 @@ theorem iIndepFun_interpXi (hXm : ∀ m, Measurable (X m)) (hηm : ∀ β, Measu
       simp only at this
       subst this
       exact h1.1) )
-  have hsetsη : MeasurableSet (⋂ β ∈ S₂, (fun z : BridgeIdx d → ℝ => z β) ⁻¹' sets β.1) :=
+  have hsetsη : MeasurableSet (⋂ β ∈ S₂, (fun z : BridgeIdx d → ℝ => z β) ⁻¹' sets β.val) :=
     Finset.measurableSet_biInter _ fun β hβ => measurable_pi_apply β
       (hsets _ (Finset.mem_subtype.1 hβ))
   -- the two factors
@@ -203,15 +203,15 @@ theorem iIndepFun_interpXi (hXm : ∀ m, Measurable (X m)) (hηm : ∀ β, Measu
       simp only at this
       subst this
       exact hsets _ h1.1
-  have hP2 : P (ηp ⁻¹' (⋂ β ∈ S₂, (fun z : BridgeIdx d → ℝ => z β) ⁻¹' sets β.1)) =
-      ∏ β ∈ S₂, gaussianReal 0 1 (sets β.1) := by
-    have e : ηp ⁻¹' (⋂ β ∈ S₂, (fun z : BridgeIdx d → ℝ => z β) ⁻¹' sets β.1) =
-        ⋂ β ∈ S₂, η β ⁻¹' sets β.1 := by
+  have hP2 : P (ηp ⁻¹' (⋂ β ∈ S₂, (fun z : BridgeIdx d → ℝ => z β) ⁻¹' sets β.val)) =
+      ∏ β ∈ S₂, gaussianReal 0 1 (sets β.val) := by
+    have e : ηp ⁻¹' (⋂ β ∈ S₂, (fun z : BridgeIdx d → ℝ => z β) ⁻¹' sets β.val) =
+        ⋂ β ∈ S₂, η β ⁻¹' sets β.val := by
       ext ω; simp [ηp]
     rw [e, hηind.meas_biInter (fun β hβ => ?_)]
     · refine Finset.prod_congr rfl fun β hβ => ?_
       rw [← Measure.map_apply (hηm β) (hsets _ (Finset.mem_subtype.1 hβ)), (hηlaw β).map_eq]
-    · exact ⟨sets β.1, hsets _ (Finset.mem_subtype.1 hβ), rfl⟩
+    · exact ⟨sets β.val, hsets _ (Finset.mem_subtype.1 hβ), rfl⟩
   rw [hsplit, hYη.measure_inter_preimage_eq_mul _ _ hsetsY hsetsη, hP1, hP2]
   -- the right-hand side
   have hrhs : ∏ α ∈ S, P (interpXi X η α ⁻¹' sets α) = ∏ α ∈ S, gaussianReal 0 1 (sets α) := by

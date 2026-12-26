@@ -71,11 +71,11 @@ noncomputable def indDayCongr [SmallCategory C] [MonoidalCategory C] :
   functor := ObjectProperty.lift _
     (ObjectProperty.ι _ ⋙
       (MonoidalCategory.DayFunctor.equiv Cᵒᵖ (Type v)).inverse)
-    (fun X => X.2)
+    (fun X => X.property)
   inverse := ObjectProperty.lift _
     (ObjectProperty.ι _ ⋙
       (MonoidalCategory.DayFunctor.equiv Cᵒᵖ (Type v)).functor)
-    (fun X => X.2)
+    (fun X => X.property)
   unitIso := (ObjectProperty.fullyFaithfulι _).whiskeringRight _
     |>.preimageIso ((ObjectProperty.ι _).isoWhiskerLeft
       (MonoidalCategory.DayFunctor.equiv Cᵒᵖ (Type v)).symm.unitIso)

@@ -308,7 +308,7 @@ theorem CompactSupportTriple.exists_equivariant_smooth_exterior_cotangent_bounda
     exact hx
   let zK : C(WK, WC) :=
     ⟨fun x ↦ ⟨cotangentZeroSection x.val, fun hz ↦ x.property (hproj _ hz)⟩,
-      (continuous_cotangentZeroSection.comp continuous_subtype_val).subtype_mk _⟩
+      (continuous_cotangentZeroSection.comp continuous_subtypeVal).subtype_mk _⟩
   let τ : RelativeTriple E F Kᶜ := {
     linearEquiv x := β.linearEquiv (zK x)
     continuous_total := continuous_pullback_boundary_on_section p iC zK
@@ -320,7 +320,7 @@ theorem CompactSupportTriple.exists_equivariant_smooth_exterior_cotangent_bounda
   have hzK : ContMDiff 𝓘(ℝ, V₀) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n))) ∞ zK := by
     apply (ContMDiff.subtypeVal_comp_iff WC zK).mp
     exact hforward.comp ((contMDiff_zeroSection ℝ
-      (CotangentFiber (n := n) (M := M))).comp contMDiff_subtype_val)
+      (CotangentFiber (n := n) (M := M))).comp contMDiff_subtypeVal)
   exact isSmoothBundleMap_pullback_of_composition p iC zK hzK
     (fun x ↦ (β.linearEquiv x).toLinearMap) hβsmooth
 

@@ -91,7 +91,7 @@ theorem baireSpace_of_continuous_horizontal_vertical {X : Type*} [TopologicalSpa
   intro F hFc hFnd
   have hFi : ∀ n, interior (F n) = ∅ := fun n ↦ (hFc n).isNowhereDense_iff.1 (hFnd n)
   by_contra hne
-  obtain ⟨x₀, hx₀⟩ := Set.nonempty_iff_ne_empty.2 hne
+  obtain ⟨x₀, hx₀⟩ := Set.ne_empty_iff_nonempty.2 hne
   set U := interior (⋃ n, F n)
   have hU : IsOpen U := isOpen_interior
   set a := (e.symm x₀).1

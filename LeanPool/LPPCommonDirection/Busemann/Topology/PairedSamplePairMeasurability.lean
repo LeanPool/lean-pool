@@ -64,7 +64,7 @@ private theorem pairedTraceLE_finite_time_le
 
 private theorem plus_to_minus_order_iff_eq {S : Set ℝ} {J : Type*}
     (t : {v : ℝ // v ∈ S}) (f : PairedSkorokhodPath S J) :
-    pairedTraceLE S f.1 (.finite (evalPlus f t) t.val) (.finite (evalMinus f t) t.val) ↔
+    pairedTraceLE S f.val (.finite (evalPlus f t) t.val) (.finite (evalMinus f t) t.val) ↔
       evalPlus f t = evalMinus f t := by
   constructor
   · intro hOrder
@@ -197,18 +197,18 @@ theorem measurableSet_squeezedFiniteSampleGraphPair_hit_open
   let graphHit : Set (PairedSkorokhodPath S J) :=
     {f | z f ∈ pairedPathOrderGraph S J f}
   have hFirstInGraph (f : PairedSkorokhodPath S J) :
-      (z f).1 ∈ pairedTraceGraph S f.1 := by
+      (z f).1 ∈ pairedTraceGraph S f.val := by
     change SqueezedState.finite (if minus₁ then evalMinus f t else evalPlus f t)
-      t.val ∈ pairedTraceGraph S f.1
+      t.val ∈ pairedTraceGraph S f.val
     cases minus₁
     · simp only [pairedTraceGraph, Set.mem_ofPred_eq]
       exact Or.inr (Or.inr ⟨t, Or.inr rfl⟩)
     · simp only [ite_true, pairedTraceGraph, Set.mem_ofPred_eq]
       exact Or.inr (Or.inr ⟨t, Or.inl rfl⟩)
   have hSecondInGraph (f : PairedSkorokhodPath S J) :
-      (z f).2 ∈ pairedTraceGraph S f.1 := by
+      (z f).2 ∈ pairedTraceGraph S f.val := by
     change SqueezedState.finite (if minus₂ then evalMinus f u else evalPlus f u)
-      u.val ∈ pairedTraceGraph S f.1
+      u.val ∈ pairedTraceGraph S f.val
     cases minus₂
     · simp only [pairedTraceGraph, Set.mem_ofPred_eq]
       exact Or.inr (Or.inr ⟨u, Or.inr rfl⟩)
@@ -216,10 +216,10 @@ theorem measurableSet_squeezedFiniteSampleGraphPair_hit_open
       exact Or.inr (Or.inr ⟨u, Or.inl rfl⟩)
   have hGraphIff (f : PairedSkorokhodPath S J) :
       z f ∈ pairedPathOrderGraph S J f ↔
-        pairedTraceLE S f.1 (z f).1 (z f).2 := by
-    change (z f).1 ∈ pairedTraceGraph S f.1 ∧
-      (z f).2 ∈ pairedTraceGraph S f.1 ∧
-      pairedTraceLE S f.1 (z f).1 (z f).2 ↔ _
+        pairedTraceLE S f.val (z f).1 (z f).2 := by
+    change (z f).1 ∈ pairedTraceGraph S f.val ∧
+      (z f).2 ∈ pairedTraceGraph S f.val ∧
+      pairedTraceLE S f.val (z f).1 (z f).2 ↔ _
     constructor
     · exact fun h => h.2.2
     · intro hOrder
@@ -227,7 +227,7 @@ theorem measurableSet_squeezedFiniteSampleGraphPair_hit_open
   -- Convert graph membership into univ, empty, or the measurable equality set.
   have hGraphSetOfOrder
       (hOrder : ∀ f : PairedSkorokhodPath S J,
-        pairedTraceLE S f.1 (z f).1 (z f).2) :
+        pairedTraceLE S f.val (z f).1 (z f).2) :
       graphHit = Set.univ := by
     ext f
     change z f ∈ pairedPathOrderGraph S J f ↔ True
@@ -238,7 +238,7 @@ theorem measurableSet_squeezedFiniteSampleGraphPair_hit_open
       exact (hGraphIff f).mpr (hOrder f)
   have hGraphSetOfNoOrder
       (hNoOrder : ∀ f : PairedSkorokhodPath S J,
-        ¬ pairedTraceLE S f.1 (z f).1 (z f).2) :
+        ¬ pairedTraceLE S f.val (z f).1 (z f).2) :
       graphHit = ∅ := by
     ext f
     change z f ∈ pairedPathOrderGraph S J f ↔ False
@@ -248,7 +248,7 @@ theorem measurableSet_squeezedFiniteSampleGraphPair_hit_open
     · exact False.elim
   have hGraphSetOfTraceEquality
       (hOrderEq : ∀ f : PairedSkorokhodPath S J,
-        pairedTraceLE S f.1 (z f).1 (z f).2 ↔
+        pairedTraceLE S f.val (z f).1 (z f).2 ↔
           evalPlus f t = evalMinus f t) :
       graphHit = {f | evalPlus f t = evalMinus f t} := by
     ext f
@@ -273,7 +273,7 @@ theorem measurableSet_squeezedFiniteSampleGraphPair_hit_open
       exact hTraceEqual.inter hOpenHit
     · -- The graph directs the equal-time minus-to-plus jump.
       have hOrder : ∀ f : PairedSkorokhodPath S J,
-          pairedTraceLE S f.1 (z f).1 (z f).2 := by
+          pairedTraceLE S f.val (z f).1 (z f).2 := by
         intro f
         exact Or.inr (Or.inr (Or.inr (Or.inr ⟨t, rfl, rfl⟩)))
       have hGraph : graphHit = Set.univ := hGraphSetOfOrder hOrder
@@ -288,9 +288,9 @@ theorem measurableSet_squeezedFiniteSampleGraphPair_hit_open
     rcases hTimeCases with hlt | hgt
     · -- Strictly increasing times satisfy the strict-time order clause.
       have hOrder : ∀ f : PairedSkorokhodPath S J,
-          pairedTraceLE S f.1 (z f).1 (z f).2 := by
+          pairedTraceLE S f.val (z f).1 (z f).2 := by
         intro f
-        change pairedTraceLE S f.1
+        change pairedTraceLE S f.val
           (.finite (x f) t.val) (.finite (y f) u.val)
         exact Or.inr (Or.inr (Or.inr (Or.inl ⟨x f, y f, t.val, u.val,
           rfl, rfl, hlt⟩)))
@@ -299,9 +299,9 @@ theorem measurableSet_squeezedFiniteSampleGraphPair_hit_open
       simpa using hOpenHit
     · -- A decreasing pair of finite times cannot lie in the chronological graph.
       have hNoOrder : ∀ f : PairedSkorokhodPath S J,
-          ¬ pairedTraceLE S f.1 (z f).1 (z f).2 := by
+          ¬ pairedTraceLE S f.val (z f).1 (z f).2 := by
         intro f hOrder
-        have hle : t.val ≤ u.val := pairedTraceLE_finite_time_le f.1 hOrder
+        have hle : t.val ≤ u.val := pairedTraceLE_finite_time_le f.val hOrder
         exact (not_le_of_gt hgt) hle
       have hGraph : graphHit = ∅ := hGraphSetOfNoOrder hNoOrder
       rw [hGraph]

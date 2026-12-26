@@ -106,7 +106,7 @@ theorem enorm_convolution_sq_le {f : V → E} (hf : AEStronglyMeasurable f m) (x
   calc
     ‖(φ.normed m ⋆[ContinuousLinearMap.lsmul ℝ ℝ, m] f) x‖ₑ ^ 2 ≤
         ((∫⁻ t, a t * b t ^ 2 ∂m) ^ (1 / (2 : ℝ))) ^ 2 :=
-      pow_le_pow_left' h2 2
+      pow_le_pow_left h2 2
     _ = ∫⁻ t, a t * b t ^ 2 ∂m := by rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
 
 /-- The mollifier is an `L²` contraction: `∫ ‖ρ ⋆ f‖² ≤ ∫ ‖f‖²`. -/

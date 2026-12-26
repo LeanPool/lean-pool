@@ -92,7 +92,7 @@ theorem ubMode_eq_integral (T : ℝ) (k d : ℤ) {s r : ℝ} (hs : 0 < s) (hr : 
         ∫ φ in (-(π * r))..(π * r), F (circleMap 0 ρ (φ / r)) := by
       refine intervalIntegral.integral_congr fun φ _ => ?_
       simp only [F, ρ, ub_circleMap hr φ, ubIntegrand]
-      rw [← Complex.exp_int_mul, ← Complex.exp_neg]
+      rw [← Complex.exp_intCast_mul, ← Complex.exp_neg]
       congr 2
       ring
     rw [hint, h, Complex.real_smul, inv_mul_cancel_left₀ hr']

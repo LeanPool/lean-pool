@@ -114,7 +114,7 @@ noncomputable def mopAlgEquivEnd : Aᵐᵒᵖ ≃ₐ[R] End (ModuleCat.of A A) :
 
 example : End (ModuleCat.of A A) ≃ₐ[R] Module.End A A :=
   mopAlgEquivEnd R A|>.symm.trans <|
-    {__ := RingEquiv.moduleEndSelf A, commutes' r := by ext; simp [Algebra.smul_def]}
+    AlgEquiv.ofCommutes (RingEquiv.moduleEndSelf A) fun r ↦ by ext; simp [Algebra.smul_def]
 
 variable (e : MoritaEquivalence R A B)
 
@@ -132,9 +132,9 @@ def aux1 : End (ModuleCat.of A A) ≃ₐ[R] End (e.eqv.functor.obj <| .of A A) w
     exact e.eqv.fullyFaithfulFunctor.map_preimage g.asHom
   map_mul' x y := by apply End.ext; simp
   map_add' x y := by apply End.ext; simp
-  commutes' r := by
+  map_smul' r f := by
     apply End.ext
-    simp [Algebra.algebraMap_eq_smul_one]
+    exact e.eqv.functor.map_smul r f.asHom
 
 /-- The target simple module associated to the source regular module under a Morita equivalence. -/
 noncomputable def aux20 : (e.eqv.functor.obj (ModuleCat.of A A)) ≅ ModuleCat.of B B := by
@@ -154,9 +154,10 @@ def aux2 (M N : ModuleCat B) (f : M ≅ N) : End M ≃ₐ[R] End N where
   right_inv x := by apply End.ext; simp
   map_mul' x y := by apply End.ext; simp
   map_add' x y := by apply End.ext; simp
-  commutes' r := by
+  map_smul' r x := by
     apply End.ext
-    simp [Algebra.algebraMap_eq_smul_one]
+    change f.inv ≫ (r • x.asHom) ≫ f.hom = r • (f.inv ≫ x.asHom ≫ f.hom)
+    rw [Linear.smul_comp, Linear.comp_smul]
 /-- A Morita equivalence between division rings induces an equivalence of opposite rings. -/
 noncomputable def toRingMopEquiv : Aᵐᵒᵖ ≃ₐ[R] Bᵐᵒᵖ :=
   mopAlgEquivEnd R A |>.trans <|
@@ -171,10 +172,10 @@ noncomputable def toRingEquiv : A ≃ₐ[R] B where
   right_inv s := by simp [MulOpposite.op_unop, MulOpposite.unop_op]
   map_mul' a b := by simp only [MulOpposite.op_mul, _root_.map_mul, MulOpposite.unop_mul]
   map_add' a b := by simp only [MulOpposite.op_add, map_add, MulOpposite.unop_add]
-  commutes' r := by
-    rw [show (MulOpposite.op <| algebraMap R A r) = algebraMap R Aᵐᵒᵖ r by rfl]
-    rw [AlgEquiv.commutes]
-    rfl
+  map_smul' r a := by
+    let f := toRingMopEquiv (R := R) (A := A) (B := B) e
+    change (f (r • MulOpposite.op a)).unop = (r • f (MulOpposite.op a)).unop
+    rw [map_smul]
 
 /-- Morita-equivalent division algebras over a commutative ring are algebra equivalent. -/
 noncomputable def algEquivOfDivisionRing (R : Type u) [CommRing R]

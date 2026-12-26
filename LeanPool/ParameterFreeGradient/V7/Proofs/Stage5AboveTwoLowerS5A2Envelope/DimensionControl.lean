@@ -193,7 +193,7 @@ theorem repair_kernelHessian_unit_bound {p : ℝ} {d : ℕ}
         dsimp [K]
         rw [mul_pow]
         rw [show (Real.exp (1 / 3)) ^ (2 : ℕ) = Real.exp (2 / 3) by
-          rw [← Real.exp_nat_mul]; congr 1; ring]
+          rw [← Real.exp_natCast_mul]; congr 1; ring]
         have hexpid : Real.exp ((2 * theta - 2) / 3) * Real.exp (2 / 3) =
             Real.exp (2 * theta / 3) := by
           rw [← Real.exp_add]

@@ -35,7 +35,7 @@ public theorem Hilbertizable.exists_rightInverse [Hilbertizable E] (f : E →L[�
     let z := v - p x
     refine ⟨x + z, Prod.ext ?_ ?_⟩
     · change f (x + z) = f x
-      rw [map_add, show f z = 0 from z.2, add_zero]
+      rw [map_add, show f z = 0 from z.property, add_zero]
     · change p (x + z) = v
       rw [map_add, hp]
       exact add_sub_cancel ..

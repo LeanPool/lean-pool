@@ -71,18 +71,18 @@ function symbols (the graph language is relational), and each shared relation sy
 graph image of a unique base relation symbol, which the decoder returns. -/
 noncomputable def sharedToBase (T₀ T₁ : (n : ℕ) → Set ((Fin n → Bool) × (Fin n → ℕ))) :
     sharedLang L T₀ T₁ →ᴸ L where
-  onFunction {_} f := f.1.elim
+  onFunction {_} f := f.val.elim
   onRelation {_} r :=
     Classical.choose (private_decl%
-      (exists_base_of_mem_relSym (pcSentence_relationsIn_inter T₀ T₁ r.2)))
+      (exists_base_of_mem_relSym (pcSentence_relationsIn_inter T₀ T₁ r.property)))
 
 /-- The decoder recovers the shared symbol: its base image is the symbol itself. -/
 private theorem sharedToBase_onRelation_spec
     (T₀ T₁ : (n : ℕ) → Set ((Fin n → Bool) × (Fin n → ℕ)))
     {n : ℕ} (r : (sharedLang L T₀ T₁).Relations n) :
-    (r.1 : (graphLanguage (KLang L)).Relations n) =
+    (r.val : (graphLanguage (KLang L)).Relations n) =
       GraphRelation.base (Sum.inl ((sharedToBase L T₀ T₁).onRelation r)) :=
-  Classical.choose_spec (exists_base_of_mem_relSym (pcSentence_relationsIn_inter T₀ T₁ r.2))
+  Classical.choose_spec (exists_base_of_mem_relSym (pcSentence_relationsIn_inter T₀ T₁ r.property))
 
 /-! ## The semantic square -/
 
@@ -100,7 +100,7 @@ private theorem sharedToBase_isExpansionOn
     @LHom.reduct (sharedLang L T₀ T₁) (graphLanguage (KLang L))
       (symbSublangIncl _ _) ℕ d.toStructure
   let : L.Structure ℕ := (codeReduct d).toStructure
-  refine ⟨fun {_} f _ => f.1.elim, fun {n} r x => propext ?_⟩
+  refine ⟨fun {_} f _ => f.val.elim, fun {n} r x => propext ?_⟩
   refine (codeReduct_toStructure ((sharedToBase L T₀ T₁).onRelation r) x).trans ?_
   rw [← sharedToBase_onRelation_spec T₀ T₁ r]
   exact Iff.rfl

@@ -77,16 +77,14 @@ theorem infra_11_9_sc_forth
     rintro s hs _ ⟨y, hy, rfl⟩
     rw [← (A.hC s hs).2] at hy
     rcases hy with ⟨x0, hx0, rfl⟩ | hy
-    · rw [A.geo_y]
-      exact fY.extends_piece s hs ⟨x0, hx0, rfl⟩
+    · rw [A.geo_y]; exact fY.extends_piece s hs ⟨x0, hx0, rfl⟩
     · rw [← (hCY s hs).2]
       exact Or.inr (A.C_y s hs y hy)
   have hpieceZ : ∀ s hs, A.uz.onVertex s '' (Gd.G A.U).piece s hs ⊆ (Gd.G Z).piece s hs := by
     rintro s hs _ ⟨y, hy, rfl⟩
     rw [← (A.hC s hs).2] at hy
     rcases hy with ⟨x0, hx0, rfl⟩ | hy
-    · rw [A.geo_z]
-      exact fZ.extends_piece s hs ⟨x0, hx0, rfl⟩
+    · rw [A.geo_z]; exact fZ.extends_piece s hs ⟨x0, hx0, rfl⟩
     · rw [← (hCZ s hs).2]
       exact Or.inr (A.C_z s hs y hy)
   -- Claim 11.12 over the current subextension, inside the specified pieces
@@ -107,16 +105,15 @@ theorem infra_11_9_sc_forth
       rw [A.geo_y, hx0e]
     · exact hxY
   -- the enumeration of the new complementary pieces
-  let ι' := Σ s : {s : Finset (Fin n) // s ∈ L}, ↥(extra s.1 s.2)
-  let label : ι' → Finset (Fin n) := fun i => i.1.1
-  let active : ∀ i, label i ∈ L := fun i => i.1.2
-  let b : ∀ i, ((Gd.G U').vertex (label i)).carrier := fun i => i.2.1
-  have hbx : ∀ i, b i ∈ extra (label i) (active i) := fun i => i.2.2
+  let ι' := Σ s : {s : Finset (Fin n) // s ∈ L}, ↥(extra s.val s.property)
+  let label : ι' → Finset (Fin n) := fun i => i.1.val
+  let active : ∀ i, label i ∈ L := fun i => i.1.property
+  let b : ∀ i, ((Gd.G U').vertex (label i)).carrier := fun i => i.2.val
+  have hbx : ∀ i, b i ∈ extra (label i) (active i) := fun i => i.2.property
   have hι' : #ι' < μ := lt_of_le_of_lt ((Cardinal.lift_id #ι').symm.trans_le hsize) (max_lt hd hω)
   have hEnum : EnumeratesComplements g label active b := by
     refine ⟨⟨extra, fun s hs => (hext s hs).1, fun s hs => (hext s hs).2, hbx, ?_⟩, ?_⟩
-    · intro s hs x hx
-      exact ⟨⟨⟨s, hs⟩, ⟨x, hx⟩⟩, rfl, rfl⟩
+    · intro s hs x hx; exact ⟨⟨⟨s, hs⟩, ⟨x, hx⟩⟩, rfl, rfl⟩
     · rintro ⟨⟨s, hs⟩, ⟨x, hx⟩⟩ ⟨⟨s', hs'⟩, ⟨x', hx'⟩⟩ heq
       simp only [Sigma.mk.inj_iff] at heq
       obtain ⟨rfl, heq⟩ := heq
@@ -125,8 +122,8 @@ theorem infra_11_9_sc_forth
       rfl
   -- their prescribed images in Z
   let c : ∀ i, ((Gd.G Z).vertex (label i)).carrier := fun i =>
-    (e (label i) (active i) ⟨h'.onVertex (label i) (b i), hextraCY _ _ _ (hbx i)⟩).1
-  have hcZ : ∀ i, c i ∈ CZ (label i) (active i) := fun i => (e _ _ _).2
+    (e (label i) (active i) ⟨h'.onVertex (label i) (b i), hextraCY _ _ _ (hbx i)⟩).val
+  have hcZ : ∀ i, c i ∈ CZ (label i) (active i) := fun i => (e _ _ _).property
   obtain ⟨uzG, huzGp, huzGv⟩ := PointedSystemMap.exists_geometricArrow hD hls0 A.uz (hLV A.U)
     hpieceZ
   have huzGfaces : SchemeFacesAgree uzG A.suz (Gd.F A.U) (Gd.F Z) := fun v => by
@@ -147,7 +144,7 @@ theorem infra_11_9_sc_forth
       rcases hw with ⟨x0, hx0, rfl⟩ | hw
       · rw [A.geo_z] at hwc
         exact Set.disjoint_left.mp ((hCZ _ _).1) ⟨x0, hx0, hwc⟩ (hcZ i)
-      · have h1 : (e (label i) (active i) ⟨A.uy.onVertex _ w, A.C_y _ _ w hw⟩).1 = c i :=
+      · have h1 : (e (label i) (active i) ⟨A.uy.onVertex _ w, A.C_y _ _ w hw⟩).val = c i :=
           (A.C_e _ _ w hw).trans hwc
         have h2 := Subtype.ext_iff.mp ((e (label i) (active i)).injective (Subtype.ext h1))
         simp only at h2
@@ -189,8 +186,7 @@ theorem infra_11_9_sc_forth
     rw [h1, h2]
   have hxu'faces : SchemeFacesAgree xu' (SystemArrow.comp A.sxu sg) (Gd.F X) (Gd.F U') :=
     fun v => by
-      obtain ⟨e1, h1⟩ := A.xu_faces v
-      obtain ⟨e2, h2⟩ := hgfaces v
+      obtain ⟨e1, h1⟩ := A.xu_faces v; obtain ⟨e2, h2⟩ := hgfaces v
       refine ⟨e1.trans e2, fun x => ?_⟩
       change (Gd.F U').carrier v (sg.onVertex v (A.sxu.onVertex v x)) = _
       rw [h2, h1, GeometricArrow.onVertex_castCarrier, castCarrier_trans_faces, hxu']
@@ -246,13 +242,13 @@ theorem infra_11_9_sc_forth
     C_e := fun s hs x hx => by
       rcases hx with ⟨w, hw, rfl⟩ | hx'
       · have key : ∀ p : h'.onVertex s (g.onVertex s w) ∈ CY s hs,
-            (e s hs ⟨_, p⟩).1 = uz'.onVertex s (g.onVertex s w) := by
+            (e s hs ⟨_, p⟩).val = uz'.onVertex s (g.onVertex s w) := by
           intro p
           have h1 : (⟨h'.onVertex s (g.onVertex s w), p⟩ : ↥(CY s hs)) =
               ⟨A.uy.onVertex s w, A.C_y s hs w hw⟩ := Subtype.ext (hhg' s w)
           rw [h1, A.C_e s hs w hw, huzg]
         exact key _
-      · have key : ∀ p : h'.onVertex s x ∈ CY s hs, (e s hs ⟨_, p⟩).1 = uz'.onVertex s x := by
+      · have key : ∀ p : h'.onVertex s x ∈ CY s hs, (e s hs ⟨_, p⟩).val = uz'.onVertex s x := by
           intro p
           have h1 : uz'.onVertex s x = c ⟨⟨s, hs⟩, ⟨x, hx'⟩⟩ := hb ⟨⟨s, hs⟩, ⟨x, hx'⟩⟩
           rw [h1]

@@ -36,9 +36,9 @@ positively at the line's head and negatively at its tail. -/
 noncomputable def photonMomentum {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
     (C : Contraction nf nA κ) (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (ℓ : Fin 4 → ℝ) (a : Wick.PhotonSlot κ) : Fin 4 → ℝ :=
-  (∑ j, if C.1.2 (.inl j) = .inr a then kIn j else 0) +
+  (∑ j, if C.val.2 (.inl j) = .inr a then kIn j else 0) +
     ∑ g : PhotonLine C, ((if g.head = a then lineMomentum C pOut pIn kIn ℓ (.inr g) else 0)
-      - (if g.1 = a then lineMomentum C pOut pIn kIn ℓ (.inr g) else 0))
+      - (if g.val = a then lineMomentum C pOut pIn kIn ℓ (.inr g) else 0))
 
 end QED.WickModel
 

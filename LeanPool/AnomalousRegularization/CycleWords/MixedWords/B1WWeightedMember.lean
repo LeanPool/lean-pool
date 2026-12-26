@@ -107,7 +107,7 @@ theorem br_gain
     have hdle : d ≤ (letters l).order := by
       by_contra hlt
       have := hL.edge_order x x' ⟨d, hd⟩ (by simpa using not_le.1 hlt)
-      have hk' := k.2
+      have hk' := k.isLt
       simp [this] at hk'
     have hd2 : 2 ≤ d := (Finset.mem_Icc.1 hd).1
     let jet : DerivativeWord2 (d - 1) → ℕ → ℕ → ℝ := fun α s q =>
@@ -202,7 +202,7 @@ theorem br_zero
     have hdle : d ≤ (letters l).order := by
       by_contra hlt
       have := hL.edge_order x x' ⟨d, hd⟩ (by simpa using not_le.1 hlt)
-      have hk' := k.2
+      have hk' := k.isLt
       simp [this] at hk'
     have hd2 : 2 ≤ d := (Finset.mem_Icc.1 hd).1
     let jet : DerivativeWord2 (d - 1) → ℕ → ℕ → ℝ := fun α s q =>
@@ -383,7 +383,7 @@ theorem env1 (π : ι → ℝ) (letters : Fin Nw → CycleLetter ι h D) (l : Fi
       split_ifs
       simp
   have hsub : ∑ d ∈ A, Ψ d ≤ ∑ o : Finset.Icc 2 D, ∑ k : Fin ((letters l).edge x x' o).length,
-      ‖(((letters l).edge x x' o).get k).map‖ * Jt o.1 (((letters l).edge x x' o).get k) := by
+      ‖(((letters l).edge x x' o).get k).map‖ * Jt o.val (((letters l).edge x x' o).get k) := by
     calc ∑ d ∈ A, Ψ d = ∑ d ∈ A.filter (· ∈ Finset.Icc 2 D), Ψ d :=
           (Finset.sum_filter_of_ne (fun d _ hne => by
             by_contra hnd; exact hne (by
@@ -392,10 +392,10 @@ theorem env1 (π : ι → ℝ) (letters : Fin Nw → CycleLetter ι h D) (l : Fi
               rfl))).symm
       _ ≤ ∑ d ∈ Finset.Icc 2 D, Ψ d := Finset.sum_le_sum_of_subset_of_nonneg
           (fun d hd => (Finset.mem_filter.1 hd).2) (fun d _ _ => hΨ0 d)
-      _ = ∑ o : Finset.Icc 2 D, Ψ o.1 := (Finset.sum_coe_sort (Finset.Icc 2 D) Ψ).symm
+      _ = ∑ o : Finset.Icc 2 D, Ψ o.val := (Finset.sum_coe_sort (Finset.Icc 2 D) Ψ).symm
       _ = _ := by
           refine Finset.sum_congr rfl fun o _ => ?_
-          simp only [hΨ, o.2, dite_true]
+          simp only [hΨ, o.property, dite_true]
           rw [list_map_sum_get]
   have henv := envelope_real_sum_le π (letters l) (Icc a b ×ˢ Set.univ) J H hL x x'
   have hθ' : 0 < (letters l).theta := hθpos
@@ -412,11 +412,12 @@ theorem env1 (π : ι → ℝ) (letters : Fin Nw → CycleLetter ι h D) (l : Fi
         positivity
       positivity
     calc K * ∑ d ∈ A, Ψ d ≤ K * ∑ o : Finset.Icc 2 D, ∑ k : Fin ((letters l).edge x x' o).length,
-          ‖(((letters l).edge x x' o).get k).map‖ * Jt o.1 (((letters l).edge x x' o).get k) :=
+          ‖(((letters l).edge x x' o).get k).map‖ * Jt o.val (((letters l).edge x x' o).get k) :=
           mul_le_mul_of_nonneg_left hsub hK0
       _ = gamCfin D n ρ M0 S / (letters l).theta * (Real.sqrt (π x' / π x) *
           ∑ o : Finset.Icc 2 D, ∑ k : Fin ((letters l).edge x x' o).length,
-          ‖(((letters l).edge x x' o).get k).map‖ * Jt o.1 (((letters l).edge x x' o).get k)) := by
+          ‖(((letters l).edge x x' o).get k).map‖ * Jt o.val (((letters l).edge x x' o).get k))
+            := by
           rw [hK]; field_simp
       _ ≤ gamCfin D n ρ M0 S / (letters l).theta * (letters l).majorant x x' := by
           refine mul_le_mul_of_nonneg_left ?_ (div_nonneg ?_ hθ'.le)

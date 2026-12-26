@@ -545,7 +545,7 @@ private theorem extMat_mulVec_apply (G : Finset ι) (y : G → ℂ) (i : ι) :
       have : i ≠ g := fun e => hg (Subtype.ext e.symm)
       simp [this]
   · refine Finset.sum_eq_zero fun g _ => ?_
-    have : i ≠ g := fun e => h (e ▸ g.2)
+    have : i ≠ g := fun e => h (e ▸ g.property)
     simp [this]
 
 private theorem extMat_conjTranspose_mulVec_apply (G : Finset ι) (x : ι → ℂ) (g : G) :

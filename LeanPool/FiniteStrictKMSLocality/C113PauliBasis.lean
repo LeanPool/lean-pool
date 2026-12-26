@@ -277,13 +277,13 @@ theorem pauliCoord_eq_phase_jwCoord (n : ℕ) (Q : Finset (Fin (2 * n))) :
     by_cases h : R = Q
     · subst R
       rw [Finsupp.single_eq_same, mul_one, jwMonomialBasis_apply, hprod, ← pauliBasis_apply]
-      simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, Module.Basis.repr_self,
+      simp only [map_smul, smul_apply, smul_eq_mul, Module.Basis.repr_self,
         Finsupp.single_eq_same, mul_one]
     · have hlabel : jwWordLabel n Q ≠ jwWordLabel n R :=
         fun e ↦ h (jw_wordLabel_injective n e.symm)
       rw [Finsupp.single_eq_of_ne (Ne.symm h), mul_zero, jwMonomialBasis_apply,
         hw, ← pauliBasis_apply]
-      simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, Module.Basis.repr_self,
+      simp only [map_smul, smul_apply, smul_eq_mul, Module.Basis.repr_self,
         Finsupp.single_eq_of_ne hlabel, mul_zero]
   intro M
   exact LinearMap.congr_fun hc M

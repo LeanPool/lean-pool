@@ -399,7 +399,7 @@ theorem rowUpperSemStep_invariant {p budget : ℕ} {s : RowUpperSemState}
 @[simp] theorem machineRowUpperInitialRow_encode {n : ℕ}
     (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ) (i : Fin n) :
     machineRowUpperInitialRow
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (rationalOptimizerOutputCode ⟨X, R, C⟩)) =
       binaryListCode rationalEntryBinaryCode (List.ofFn (X i)) := by
   rw [machineRowUpperInitialRow]
@@ -556,10 +556,10 @@ theorem rawScheduledLogUpper_complement_width_le_query
     rawRatWidth (rawScheduledLogUpper (1 - X i j)
         (directedCertificatePrecision n)) ≤
       rawRowComplementUpperInputWidthBudget
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (rationalOptimizerOutputCode ⟨X, R, C⟩)).length := by
   let optimizer := rationalOptimizerOutputCode ⟨X, R, C⟩
-  let word := pair (List.replicate i.1 true) optimizer
+  let word := pair (List.replicate i.val true) optimizer
   let L := word.length
   have hentryCode : (rationalEntryBinaryCode (X i j)).length ≤
       optimizer.length := by
@@ -616,12 +616,12 @@ theorem rawRowComplementUpperCost_le_query
     (i : Fin n) :
     rawRowComplementUpperCost (directedCertificatePrecision n)
         (List.ofFn (X i)) ≤
-      (pair (List.replicate i.1 true)
+      (pair (List.replicate i.val true)
           (rationalOptimizerOutputCode ⟨X, R, C⟩)).length *
         (rawRowComplementUpperInputWidthBudget
-          (pair (List.replicate i.1 true)
+          (pair (List.replicate i.val true)
             (rationalOptimizerOutputCode ⟨X, R, C⟩)).length + 1) := by
-  let word := pair (List.replicate i.1 true)
+  let word := pair (List.replicate i.val true)
     (rationalOptimizerOutputCode ⟨X, R, C⟩)
   let budget := rawRowComplementUpperInputWidthBudget word.length
   have hpoint : ∀ q ∈ List.ofFn (X i),
@@ -698,12 +698,12 @@ theorem machineRowUpperInputBound_length_dominates (word : List Bool) :
     {n : ℕ} (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ)
     (i : Fin n) :
     machineRowComplementUpperSumRawCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (rationalOptimizerOutputCode ⟨X, R, C⟩)) =
       rawRatBinaryCode
         (rawRowComplementUpperSum (directedCertificatePrecision n)
           RawRat.zero (List.ofFn (X i))) := by
-  let word := pair (List.replicate i.1 true)
+  let word := pair (List.replicate i.val true)
     (rationalOptimizerOutputCode ⟨X, R, C⟩)
   let xs := List.ofFn (X i)
   let p := directedCertificatePrecision n
@@ -748,7 +748,7 @@ theorem machineRowUpperInputBound_length_dominates (word : List Bool) :
       hruler
   rw [machineRowComplementUpperSumRawCode, machineRowUpperFinalState,
     hsplit, Function.iterate_add_apply, hinit,
-    machineRowUpperIterate_semantics X R C (List.replicate i.1 true)
+    machineRowUpperIterate_semantics X R C (List.replicate i.val true)
       (machineRowUpperInputBound word) s budget hinv hlarge,
     rowUpperSem_processList]
   simp only [rowUpperSemCode, binaryListCode]

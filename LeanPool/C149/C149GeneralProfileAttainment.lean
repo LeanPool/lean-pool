@@ -219,7 +219,7 @@ theorem profile_mem_rateValues
     (halpha.trans halphabeta) hxi
   obtain ⟨m, hm⟩ :=
     (rateValues_isCompact tau c alpha beta xi hc hc1 halphabeta).exists_isGreatest hne
-  have hs : profile tau c alpha beta xi = m := hm.isLUB.csSup_eq hne
+  have hs : profile tau c alpha beta xi = m := hm.isLUB.sSup_eq
   rw [hs]
   exact hm.1
 

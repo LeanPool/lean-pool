@@ -73,8 +73,8 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
-          #α < μ → (∃ i, Fin.last m ∈ (occ i).1.1) → h.JointDiagramAt SD occ := by
+            (X.vertex s.val).carrier),
+          #α < μ → (∃ i, Fin.last m ∈ (occ i).1.val) → h.JointDiagramAt SD occ := by
   classical
   obtain ⟨W, hpack, Gb, Pd, Ta, hTa, hTaW, hsc⟩ := infra_12_3_up_scale K D hD hD0 hls0 hL
   obtain ⟨Tb, hTb, hfailT⟩ := infra_12_3_up_failing K D hD hD0 hls0 SD hL hQ hup htop

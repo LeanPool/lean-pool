@@ -27,25 +27,25 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem DiamondTileRecursiveIdentification (K : DiamondParameter) :
-    BandPrototile ((DiamondRecursiveQuadruple K) 0) (DiamondTile K.1) ∧
+    BandPrototile ((DiamondRecursiveQuadruple K) 0) (DiamondTile K.val) ∧
       ∃ S : Fin 3 → Bool → ProtoTile,
         (∀ i s, BandSubtileOccurrence (DiamondRecursiveQuadruple K)
-          (DiamondTile K.1) i s (S i s)) ∧
-        (∀ x, x ∈ (DiamondTile K.1).cells ↔ ∃ i s, x ∈ (S i s).cells) ∧
+          (DiamondTile K.val) i s (S i s)) ∧
+        (∀ x, x ∈ (DiamondTile K.val).cells ↔ ∃ i s, x ∈ (S i s).cells) ∧
         S 0 true =
-          ⟨{⟨-(K.1 : Int), (K.1 : Int) - 1⟩},
-            ⟨-(K.1 : Int), (K.1 : Int) - 1⟩⟩ ∧
+          ⟨{⟨-(K.val : Int), (K.val : Int) - 1⟩},
+            ⟨-(K.val : Int), (K.val : Int) - 1⟩⟩ ∧
         S 0 false =
-          ⟨{⟨(K.1 : Int) - 1, (K.1 : Int)⟩},
-            ⟨(K.1 : Int) - 1, (K.1 : Int)⟩⟩ ∧
+          ⟨{⟨(K.val : Int) - 1, (K.val : Int)⟩},
+            ⟨(K.val : Int) - 1, (K.val : Int)⟩⟩ ∧
         S 1 true =
-          ⟨{⟨(K.1 : Int) - 1, (K.1 : Int) - 1⟩},
-            ⟨(K.1 : Int) - 1, (K.1 : Int) - 1⟩⟩ ∧
+          ⟨{⟨(K.val : Int) - 1, (K.val : Int) - 1⟩},
+            ⟨(K.val : Int) - 1, (K.val : Int) - 1⟩⟩ ∧
         S 1 false =
-          ⟨{⟨-(K.1 : Int), (K.1 : Int)⟩},
-            ⟨-(K.1 : Int), (K.1 : Int)⟩⟩ ∧
-        S 2 false = DiamondTile (K.1 - 1) ∧
-        S 2 true = TileTranslation (DiamondTile (K.1 - 1)) ⟨0, 2⟩ := by
+          ⟨{⟨-(K.val : Int), (K.val : Int)⟩},
+            ⟨-(K.val : Int), (K.val : Int)⟩⟩ ∧
+        S 2 false = DiamondTile (K.val - 1) ∧
+        S 2 true = TileTranslation (DiamondTile (K.val - 1)) ⟨0, 2⟩ := by
 -- BODY
   classical
   have centroid (n : Nat) : TileCentroid (DiamondTile n) = (0, (n : Real)) := by

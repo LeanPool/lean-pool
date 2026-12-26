@@ -70,9 +70,9 @@ structure Case (plan : WeakPassagePlan)
   /-- The component defining the reference diagonal coefficient. -/
   v₀ : CompIn (c.stage i).comps
   /-- The actual coarse flux family. -/
-  Fc : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+  Fc : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
   truncation : ∀ v : CompIn (c.stage (i - 1)).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-    truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) = r.Ur (i - 1) v t
+    truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) = r.Ur (i - 1) v t
   realizes : CdFcRealizes c r Dc m k
     (fun w => reserve.trans (weakReductionReserve_kw R m w)) i Uhi (cdAD c Dc i v₀) Fc
 
@@ -83,9 +83,9 @@ variable {plan : WeakPassagePlan}
 /-- The exact real mass integrand of hY in the weak reconstruction window. -/
 def Case.fluxMass (x : Case plan kOf R) (t : ℝ) : ℝ :=
   massNormSq (E := fun v : CompIn (x.c.stage x.i).comps => PiLp 2 (fun _ : Fin 2 => ScalarH
-    v.1.root))
+    v.val.root))
     (K := fun _ => x.k) (plan.radius R * x.c.D.eps (x.i - 1))
-    (fun v : CompIn (x.c.stage x.i).comps => weakMass x.c.D A.Nw A.Jw A.η₀ v.1)
+    (fun v : CompIn (x.c.stage x.i).comps => weakMass x.c.D A.Nw A.Jw A.η₀ v.val)
     (fun v => (x.Fc v t).val)
 
 /-- The letter step at the largest finite requested reserve, with the plan's existing conditions. -/
@@ -162,9 +162,9 @@ theorem weakFrontierFlux_of_steps (hcommon : WeakPassageCommonOK plan)
   have hmass : ∀ t, (0 : ℝ) ≤ x.fluxMass t := by
     intro t
     change 0 ≤ massNormSq (E := fun v : CompIn (c.stage i).comps =>
-      PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) (K := fun _ => k) _ _ _
+      PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) (K := fun _ => k) _ _ _
     exact massNormSq_nonneg' _ _
-      (fun v : CompIn (c.stage i).comps => (weakPassageRawSetting c).mass_pos v.1) _
+      (fun v : CompIn (c.stage i).comps => (weakPassageRawSetting c).mass_pos v.val) _
   rw [← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall hmass)] at hI
   have hEn := weakCoarseFrontierEnergyAt_named hcommon hok menu1 menu2 c r i hi hit h
   have hκ : 0 < c.D.κ c.M := (weakPassageRawSetting c).kappa_pos
@@ -185,9 +185,9 @@ theorem weakFrontierFlux_of_steps (hcommon : WeakPassageCommonOK plan)
   set Λ := frontierLetterTotal c r Dc k i v₀ (plan.radius R * c.D.eps (i - 1))
   have h1 : ENNReal.ofReal (c.D.κ c.M) * ENNReal.ofReal (∫ s in Set.Icc (r.tq i) (r.a + A.T₀),
         massNormSq (E := fun v : CompIn (c.stage i).comps => PiLp 2 (fun _ : Fin 2 => ScalarH
-          v.1.root))
+          v.val.root))
           (K := fun _ => k) (plan.radius R * c.D.eps (i - 1))
-          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun v => (Fc v s).val)) ≤ ENNReal.ofReal (Λ ^ 2) * ENNReal.ofReal (Y0 ^ 2) := by
     calc _ ≤ ENNReal.ofReal (c.D.κ c.M) * (ENNReal.ofReal (Λ ^ 2) *
           frontierDissipation c r i (kOf R) h (plan.radius R * c.D.eps (i - 1))) :=
@@ -199,7 +199,7 @@ theorem weakFrontierFlux_of_steps (hcommon : WeakPassageCommonOK plan)
           refine mul_le_mul' le_rfl ?_
           refine (frontierDissipation_le_energy c r i (kOf R) h _).trans ?_
           rw [ENNReal.ofReal_pow hY0]
-          exact pow_le_pow_left' hEn 2
+          exact pow_le_pow_left hEn 2
   rw [← ENNReal.ofReal_mul hκ.le, ← ENNReal.ofReal_mul (sq_nonneg _),
     ENNReal.ofReal_le_ofReal_iff (mul_nonneg (sq_nonneg _) (sq_nonneg _))] at h1
   refine ⟨hmem, frontierFlux_real_step hκ hΛ0 hY0 h1 hLt ?_⟩
@@ -243,11 +243,11 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem weakFrontierLetterSource_eq (G : GenStage D hr Dm b j₀)
     (hm : 1 ≤ G.level) (hold : ∀ v ∈ G.comps, ∀ e ∈ v.births, G.level ≤ e.scale)
     (N R Din n : ℕ) (v₀ : CompIn G.comps) (s : WeakSource G)
-    (hs : s.Valid N R Din) (hsrc : s.srcComp G.level = v₀.1)
-    (htgt : s.tgtComp G.level = succComp G.level v₀.1 [.eddy n]) :
+    (hs : s.Valid N R Din) (hsrc : s.srcComp G.level = v₀.val)
+    (htgt : s.tgtComp G.level = succComp G.level v₀.val [.eddy n]) :
     s = .eddy v₀ [] n := by
-  have hzero := InitialValue.compParent_eq_self hm (hold v₀.1 v₀.2)
-  have hone := parent_word_succComp hm v₀.1 (hold v₀.1 v₀.2) [.eddy n]
+  have hzero := InitialValue.compParent_eq_self hm (hold v₀.val v₀.property)
+  have hone := parent_word_succComp hm v₀.val (hold v₀.val v₀.property) [.eddy n]
   cases s with
   | inherited w h π n' =>
     have hw₀ := congrArg (compWord G.level) hsrc
@@ -265,12 +265,12 @@ theorem weakFrontierLetterSource_eq (G : GenStage D hr Dm b j₀)
     have hv := congrArg (compParent G.level) hsrc
     have hw := congrArg (compWord G.level) hsrc
     have hn := congrArg (compWord G.level) htgt
-    rw [WeakSource.srcComp, (parent_word_succComp hm v.1 (hold v.1 v.2) w).1,
+    rw [WeakSource.srcComp, (parent_word_succComp hm v.val (hold v.val v.property) w).1,
       hzero.1] at hv
-    rw [WeakSource.srcComp, (parent_word_succComp hm v.1 (hold v.1 v.2) w).2,
+    rw [WeakSource.srcComp, (parent_word_succComp hm v.val (hold v.val v.property) w).2,
       hzero.2] at hw
     rw [WeakSource.tgtComp,
-      (parent_word_succComp hm v.1 (hold v.1 v.2) (w ++ [WordLetter.eddy n'])).2,
+      (parent_word_succComp hm v.val (hold v.val v.property) (w ++ [WordLetter.eddy n'])).2,
       hone.2, hw, List.nil_append] at hn
     have hv' : v = v₀ := Subtype.ext hv
     have hn' : n' = n := by simpa only [List.singleton_inj, WordLetter.eddy.injEq] using hn
@@ -287,18 +287,18 @@ theorem weakFrontierLetterRecordSum_le (P : ProvParams) (Mn : WeakMenu) (rW : �
     (htags : G'.HasTags P) (hm : 1 ≤ G.level)
     (hold : ∀ v ∈ G.comps, ∀ e ∈ v.births, G.level ≤ e.scale)
     (heps : 0 < D.eps (m - 1)) (v₀ : CompIn G.comps)
-    (hv : succComp m v₀.1 [.eddy n] ∈ G'.comps) (hu : v₀.1 ∈ G'.comps) :
-    (∑ γ : G'.fam.Γ ⟨succComp m v₀.1 [.eddy n], hv⟩ ⟨v₀.1, hu⟩,
+    (hv : succComp m v₀.val [.eddy n] ∈ G'.comps) (hu : v₀.val ∈ G'.comps) :
+    (∑ γ : G'.fam.Γ ⟨succComp m v₀.val [.eddy n], hv⟩ ⟨v₀.val, hu⟩,
       (G'.fam.identity _ _ γ).record.size) ≤
       D.eps (m - 1) ^ (-Mn.η0) * D.weakPe m ^ 2 := by
   classical
   obtain ⟨_, _, _, _, _, e, idx, Cc, Cc0, _, _, _, hd⟩ := hp
-  let v : CompIn G'.comps := ⟨succComp m v₀.1 [.eddy n], hv⟩
-  let u : CompIn G'.comps := ⟨v₀.1, hu⟩
-  have hsource (γ : G'.fam.Γ v u) : (e v u γ).1 = .eddy v₀ [] n :=
+  let v : CompIn G'.comps := ⟨succComp m v₀.val [.eddy n], hv⟩
+  let u : CompIn G'.comps := ⟨v₀.val, hu⟩
+  have hsource (γ : G'.fam.Γ v u) : (e v u γ).val = .eddy v₀ [] n :=
     weakFrontierLetterSource_eq G hm hold Mn.N Mn.R Din n v₀ _
-      (e v u γ).2.1 (by simpa only [hlevel] using (e v u γ).2.2.1)
-      (by simpa only [hlevel] using (e v u γ).2.2.2)
+      (e v u γ).property.1 (by simpa only [hlevel] using (e v u γ).property.2.1)
+      (by simpa only [hlevel] using (e v u γ).property.2.2)
   have hsize (γ : G'.fam.Γ v u) : (G'.fam.identity v u γ).record.size =
       D.eps (m - 1) ^ (-Mn.η0) * D.weakPe m ^ 2 := by
     have ht := htags v u γ
@@ -356,7 +356,7 @@ theorem Case.higherFrontier_rep (x : Case plan kOf R)
   unfold Case.higherFrontier cdFrontier cdReadout weakFrontierField
   apply classicalRep_sum le_rfl
   intro v'
-  by_cases hh : compParent x.i v'.1 = v.1 ∧ (compWord x.i v'.1).length = A.Rw
+  by_cases hh : compParent x.i v'.val = v.val ∧ (compWord x.i v'.val).length = A.Rw
   · simp only [hh, cdWeight]
     exact classicalRep_smul _ _
       (classicalRep_truncate _ le_rfl _ _ (hrep v' t ht)) _
@@ -373,13 +373,13 @@ theorem Case.higherFrontier_continuousOn (x : Case plan kOf R)
     (show kOf R + 1 ≤ R.Kw + x.m by have := x.regularityOrder; omega).trans
       (weakReductionReserve_kw R x.m w)
   have htr (v' : CompIn (x.c.stage (x.i - 1)).comps) :
-      ContinuousOn (fun t => truncateTorusHk (E := ℝ) (hK v'.1) (x.Uhi (x.i - 1) v' t))
+      ContinuousOn (fun t => truncateTorusHk (E := ℝ) (hK v'.val) (x.Uhi (x.i - 1) v' t))
         (Set.Icc (x.r.tq x.i) (x.r.a + A.T₀)) :=
-    (truncateTorusHk (E := ℝ) (hK v'.1)).continuous.comp_continuousOn (hU v')
+    (truncateTorusHk (E := ℝ) (hK v'.val)).continuous.comp_continuousOn (hU v')
   unfold Case.higherFrontier cdFrontier cdReadout
   refine continuousOn_finsetSum _ fun v' _ => ?_
   split_ifs with hh
-  · exact (htr v').const_smul (cdWeight x.c x.i v'.1)
+  · exact (htr v').const_smul (cdWeight x.c x.i v'.val)
   · exact continuousOn_const
 end
 
@@ -400,10 +400,10 @@ def Case.fluxReserves (x : Case plan kOf R) : Bool → ℕ := fun b => if b then
 /-- Every declared AD order is admissible from the energy reserve into the output reserve. -/
 def Case.fluxOrder (x : Case plan kOf R) (d : Finset.Icc 2 x.Dc) :
     admissibleOrders x.fluxReserves x.Dc false true :=
-  ⟨d.1, Finset.mem_filter.mpr ⟨d.2, by
-    have hd := Finset.mem_Icc.mp d.2
+  ⟨d.val, Finset.mem_filter.mpr ⟨d.property, by
+    have hd := Finset.mem_Icc.mp d.property
     have hk := x.energyOrder
-    change x.k + d.1 ≤ kOf R + 2
+    change x.k + d.val ≤ kOf R + 2
     omega⟩⟩
 
 /-- One Sobolev flux term against the higher frontier curve. -/
@@ -424,15 +424,15 @@ theorem Case.Fc_classical_ae (x : Case plan kOf R)
     (ht : t ∈ Set.Icc (x.r.tq x.i) (x.r.a + A.T₀)) :
     (x.Fc v t).toFunction.jet (valueIndex2 x.k) =ᵐ[volume.restrict unitCube]
       fun y => -(WithLp.toLp 2 fun j : Fin 2 =>
-        ∑ d : Finset.Icc 2 x.Dc, ∑ α : DerivativeWord2 (d.1 - 1),
+        ∑ d : Finset.Icc 2 x.Dc, ∑ α : DerivativeWord2 (d.val - 1),
           (cdAD x.c x.Dc x.i x.v₀ d t y (WithLp.toLp 2 (Pi.single α (1 : ℝ))) j) *
             orderedDerivative α
               (weakFrontierField x.i A.Rw A.η₀ (x.c.stage x.i) (x.c.stage (x.i - 1))
                 (x.input.aU t) v) y) := by
   have hf := frontierJetsStep plan kOf R x.Dc x.m x.k x.offset x.reserve x.energyOrder
     x.regularityOrder x.c x.r x.Uhi x.i x.lower x.upper x.input x.truncation v t ht
-  have hwords (d : Finset.Icc 2 x.Dc) (α : DerivativeWord2 (d.1 - 1)) :=
-    hf (d.1 - 1) (by have := (Finset.mem_Icc.mp d.2).2; omega) α
+  have hwords (d : Finset.Icc 2 x.Dc) (α : DerivativeWord2 (d.val - 1)) :=
+    hf (d.val - 1) (by have := (Finset.mem_Icc.mp d.property).2; omega) α
   filter_upwards [x.realizes v t ht, ae_all_iff.mpr (fun d => ae_all_iff.mpr (hwords d))]
     with y hy hjets
   rw [hy]
@@ -466,7 +466,7 @@ theorem Case.fluxTerm_classical_ae (x : Case plan kOf R)
     (t : Set.Icc (x.r.tq x.i) (x.r.a + A.T₀)) :
     (x.fluxTerm hreg v d t).toFunction.jet (valueIndex2 x.k) =ᵐ[volume.restrict unitCube]
       fun y => WithLp.toLp 2 fun j : Fin 2 =>
-        ∑ α : DerivativeWord2 (d.1 - 1),
+        ∑ α : DerivativeWord2 (d.val - 1),
           (cdAD x.c x.Dc x.i x.v₀ d t y (WithLp.toLp 2 (Pi.single α (1 : ℝ))) j) *
             orderedDerivative α
               (weakFrontierField x.i A.Rw A.η₀ (x.c.stage x.i) (x.c.stage (x.i - 1))
@@ -478,18 +478,18 @@ theorem Case.fluxTerm_classical_ae (x : Case plan kOf R)
     (hreg d).1 t t.property ((hreg d).2 t t.property).1 ((hreg d).2 t t.property).2
     (x.higherFrontier v t)
   change (x.fluxTerm hreg v d t).val (valueIndex2 x.k) =ᵐ[volume.restrict unitCube] _ at hterm
-  have hd : d.1 - 1 ≤ kOf R + 1 := by
-    have := (Finset.mem_Icc.mp d.2).2
+  have hd : d.val - 1 ≤ kOf R + 1 := by
+    have := (Finset.mem_Icc.mp d.property).2
     have := x.energyOrder
     omega
-  have hjets (α : DerivativeWord2 (d.1 - 1)) :
-      (x.higherFrontier v t).val ⟨⟨d.1 - 1, Nat.lt_succ_of_le hd⟩, α⟩ =ᵐ[volume.restrict unitCube]
+  have hjets (α : DerivativeWord2 (d.val - 1)) :
+      (x.higherFrontier v t).val ⟨⟨d.val - 1, Nat.lt_succ_of_le hd⟩, α⟩ =ᵐ[volume.restrict unitCube]
         orderedDerivative α
           (weakFrontierField x.i A.Rw A.η₀ (x.c.stage x.i) (x.c.stage (x.i - 1))
             (x.input.aU t) v) := by
-    have hr := (x.higherFrontier_rep v t t.property).2.2.2 (d.1 - 1) hd α
+    have hr := (x.higherFrontier_rep v t t.property).2.2.2 (d.val - 1) hd α
     have hv := KernelEnergy.torusHk_toFunction_jet_ae (x.higherFrontier v t)
-      ⟨⟨d.1 - 1, Nat.lt_succ_of_le hd⟩, α⟩
+      ⟨⟨d.val - 1, Nat.lt_succ_of_le hd⟩, α⟩
     unfold torusJetOrder at hr
     simp only [hd, ↓reduceDIte] at hr
     exact hv.symm.trans hr
@@ -497,10 +497,10 @@ theorem Case.fluxTerm_classical_ae (x : Case plan kOf R)
     hterm, ae_all_iff.mpr hjets] with y hy hvalue hword
   rw [hy, hvalue]
   change (cdAD x.c x.Dc x.i x.v₀ d t y)
-    (WithLp.toLp 2 fun α : DerivativeWord2 (d.1 - 1) =>
-      (x.higherFrontier v t).val ⟨⟨d.1 - 1, Nat.lt_succ_of_le hd⟩, α⟩ y) = _
-  have he : (fun α : DerivativeWord2 (d.1 - 1) =>
-      (x.higherFrontier v t).val ⟨⟨d.1 - 1, Nat.lt_succ_of_le hd⟩, α⟩ y) =
+    (WithLp.toLp 2 fun α : DerivativeWord2 (d.val - 1) =>
+      (x.higherFrontier v t).val ⟨⟨d.val - 1, Nat.lt_succ_of_le hd⟩, α⟩ y) = _
+  have he : (fun α : DerivativeWord2 (d.val - 1) =>
+      (x.higherFrontier v t).val ⟨⟨d.val - 1, Nat.lt_succ_of_le hd⟩, α⟩ y) =
       fun α => orderedDerivative α
         (weakFrontierField x.i A.Rw A.η₀ (x.c.stage x.i) (x.c.stage (x.i - 1))
           (x.input.aU t) v) y := funext hword
@@ -557,16 +557,16 @@ theorem weakFrontierFreshCoeff_price (hcommon : WeakPassageCommonOK plan)
     (hit : i ≤ c.M + A.Jw) (v₀ : CompIn (c.stage i).comps) (n d k : ℕ)
     (hd : 2 ≤ d) (hk : k ≤ weakEntryKmax R) (a b rad : ℝ)
     (hrad : 0 < rad) (hrad1 : rad ≤ 1)
-    (hv : succComp i v₀.1 [.eddy n] ∈ (c.stage (i - 1)).comps)
-    (hu : v₀.1 ∈ (c.stage (i - 1)).comps) :
+    (hv : succComp i v₀.val [.eddy n] ∈ (c.stage (i - 1)).comps)
+    (hu : v₀.val ∈ (c.stage (i - 1)).comps) :
     coefficientSeminorm (rad * c.D.eps (i - 1)) k a b
-      (fun t x => ∑ γ : (c.stage (i - 1)).fam.Γ ⟨succComp i v₀.1 [.eddy n], hv⟩ ⟨v₀.1, hu⟩,
+      (fun t x => ∑ γ : (c.stage (i - 1)).fam.Γ ⟨succComp i v₀.val [.eddy n], hv⟩ ⟨v₀.val, hu⟩,
         (c.D.eps (i - 1) ^ A.η₀) • (c.stage (i - 1)).physCoeff _ _ γ d t x) ≤
       ENNReal.ofReal (weakRawCK R * c.D.κ c.M * c.D.weakPe i ^ 2 * c.D.eps (i - 1) ^ (d - 2)) := by
   classical
   let S := weakPassageRawSetting c
-  let v : CompIn (c.stage (i - 1)).comps := ⟨succComp i v₀.1 [.eddy n], hv⟩
-  let u : CompIn (c.stage (i - 1)).comps := ⟨v₀.1, hu⟩
+  let v : CompIn (c.stage (i - 1)).comps := ⟨succComp i v₀.val [.eddy n], hv⟩
+  let u : CompIn (c.stage (i - 1)).comps := ⟨v₀.val, hu⟩
   have hε : 0 < c.D.eps (i - 1) := S.eps_pos _
   have hκ : 0 ≤ c.D.κ c.M := S.kappa_pos.le
   have hη : 0 < c.D.eps (i - 1) ^ A.η₀ := Real.rpow_pos_of_pos hε _
@@ -700,7 +700,7 @@ theorem Case.Fc_factorial_sqrt_le (x : Case plan kOf R)
   refine (factorialNorm_sum_le ρ Finset.univ (fun d => (x.fluxTerm hreg v d t).val)).trans ?_
   calc _ ≤ ∑ d : Finset.Icc 2 x.Dc,
         ((coefficientSeminorm ρ x.k (x.r.tq x.i) (x.r.a + A.T₀)
-          (cdAD x.c x.Dc x.i x.v₀ d)).toReal * derivativeReserveFactor ρ x.k (d.1 - 2)) *
+          (cdAD x.c x.Dc x.i x.v₀ d)).toReal * derivativeReserveFactor ρ x.k (d.val - 2)) *
             Real.sqrt (gradFactorialNormSq ρ (x.higherFrontier v t).val) :=
       Finset.sum_le_sum fun d _ => hterm d
     _ = _ := by rw [← Finset.sum_mul]; rfl
@@ -730,7 +730,7 @@ theorem Case.frontierGradient_aemeasurable (x : Case plan kOf R)
       (weakFrontierField x.i A.Rw A.η₀ (x.c.stage x.i) (x.c.stage (x.i - 1)) (x.input.aU t) v))
       (volume.restrict (Set.Icc (x.r.tq x.i) (x.r.a + A.T₀))) := by
   have hc := (continuous_gradFactorialNormSq ρ (kOf R)).comp_continuousOn
-    (continuous_subtype_val.comp_continuousOn (x.higherFrontier_continuousOn v))
+    (continuous_subtypeVal.comp_continuousOn (x.higherFrontier_continuousOn v))
   have hm := (hc.aestronglyMeasurable_of_isCompact (μ := volume) isCompact_Icc
     measurableSet_Icc).aemeasurable.ennreal_ofReal
   apply hm.congr
@@ -745,10 +745,10 @@ theorem frontierFluxPointwiseStep (plan : WeakPassagePlan)
   refine ⟨x.Fc_factorial_le hreg, ?_⟩
   let ρ := plan.radius R * x.c.D.eps (x.i - 1)
   let Λ := frontierLetterTotal x.c x.r x.Dc x.k x.i x.v₀ ρ
-  let π := fun v : CompIn (x.c.stage x.i).comps => weakMass x.c.D A.Nw A.Jw A.η₀ v.1
+  let π := fun v : CompIn (x.c.stage x.i).comps => weakMass x.c.D A.Nw A.Jw A.η₀ v.val
   let G := fun (v : CompIn (x.c.stage x.i).comps) (t : ℝ) => classicalGradFactorialSq ρ (kOf R)
     (weakFrontierField x.i A.Rw A.η₀ (x.c.stage x.i) (x.c.stage (x.i - 1)) (x.input.aU t) v)
-  have hπ (v) : 0 < π v := (weakPassageRawSetting x.c).mass_pos v.1
+  have hπ (v) : 0 < π v := (weakPassageRawSetting x.c).mass_pos v.val
   have hm (t : ℝ) (ht : t ∈ Set.Icc (x.r.tq x.i) (x.r.a + A.T₀)) :
       ENNReal.ofReal (x.fluxMass t) ≤ ENNReal.ofReal (Λ ^ 2) * ∑ v, ENNReal.ofReal ((π v)⁻¹) * G v
         t := by
@@ -801,28 +801,29 @@ theorem weakFrontierAD_regular (hcommon : WeakPassageCommonOK plan)
   · unfold cdAD
     refine Finset.measurable_sum _ fun n _ => ?_
     split_ifs with h
-    · exact Finset.measurable_sum _ fun γ _ => (hreg _ _ γ k d.1 a b).1.const_smul (c.D.eps (i - 1)
+    · exact Finset.measurable_sum _ fun γ _ =>
+      (hreg _ _ γ k d.val a b).1.const_smul (c.D.eps (i - 1)
         ^ A.η₀)
     · exact measurable_const
   · intro t
     unfold cdAD
     refine ContDiff.sum fun n _ => ?_
     split_ifs with h
-    · exact ContDiff.sum fun γ _ => ((hreg _ _ γ k d.1 a b).2.1 t).const_smul _
+    · exact ContDiff.sum fun γ _ => ((hreg _ _ γ k d.val a b).2.1 t).const_smul _
     · exact contDiff_const
   · intro t z y
     unfold cdAD
     refine Finset.sum_congr rfl fun n _ => ?_
     split_ifs with h
     · exact Finset.sum_congr rfl fun γ _ =>
-        congrArg (fun p => (c.D.eps (i - 1) ^ A.η₀) • p) ((hreg _ _ γ k d.1 a b).2.2.1 t z y)
+        congrArg (fun p => (c.D.eps (i - 1) ^ A.η₀) • p) ((hreg _ _ γ k d.val a b).2.2.1 t z y)
     · rfl
 
 /-- The physical order support of AD is the fixed weak cap, rather than Dc. -/
 theorem weakFrontierAD_zero_above (c : WeakPassageInstance plan R)
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (Dc : ℕ) (v₀ : CompIn (c.stage i).comps) (d : Finset.Icc 2 Dc)
-    (hd : 1 + A.Jw * A.Nw < d.1) : cdAD c Dc i v₀ d = fun _ _ => 0 := by
+    (hd : 1 + A.Jw * A.Nw < d.val) : cdAD c Dc i v₀ d = fun _ _ => 0 := by
   classical
   funext t x
   unfold cdAD
@@ -831,11 +832,11 @@ theorem weakFrontierAD_zero_above (c : WeakPassageInstance plan R)
   · refine Finset.sum_eq_zero fun γ _ => ?_
     have ho := EntryWeakProofs.weakConstruction_output_maxOrder_bound c.P _ c.M A.Jw _ 0 c.stage
       c.construction (i - 1) (by omega) (by omega) _ _ γ
-    have hz : (c.stage (i - 1)).physCoeff _ _ γ d.1 t x = 0 :=
+    have hz : (c.stage (i - 1)).physCoeff _ _ γ d.val t x = 0 :=
       constituentPhysical_zero_above_max (c.stage (i - 1)).fam _ _ _
-        (c.stage (i - 1)).actual _ _ γ d.1 (ho.trans_lt hd) t x
+        (c.stage (i - 1)).actual _ _ γ d.val (ho.trans_lt hd) t x
     rw [hz]
-    exact smul_zero (A := PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ]
+    exact smul_zero (A := PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => ℝ)) (c.D.eps (i - 1) ^ A.η₀)
   · rfl
 
@@ -847,34 +848,34 @@ theorem weakFrontierAD_seminorm_le (hcommon : WeakPassageCommonOK plan)
     (a b rad : ℝ) (hrad : 0 < rad) (hrad1 : rad ≤ 1) :
     coefficientSeminorm (rad * c.D.eps (i - 1)) k a b (cdAD c Dc i v₀ d) ≤
       ENNReal.ofReal (A.Nw * (weakRawCK R * c.D.κ c.M * c.D.weakPe i ^ 2 *
-        c.D.eps (i - 1) ^ (d.1 - 2))) := by
+        c.D.eps (i - 1) ^ (d.val - 2))) := by
   classical
   have hreg := weakPassage_coeffRegular hcommon c (i - 1)
     (show c.M ≤ i - 1 by omega) (show i - 1 < c.M + A.Jw by omega)
   let X (n : ℕ) (t : ℝ) (x : Vec 2) :
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => ℝ) :=
-    if h : v₀.1 ∈ (c.stage (i - 1)).comps ∧
-      succComp i v₀.1 [.eddy n] ∈ (c.stage (i - 1)).comps then
-      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨succComp i v₀.1 [.eddy n], h.2⟩ ⟨v₀.1, h.1⟩,
-        (c.D.eps (i - 1) ^ A.η₀) • (c.stage (i - 1)).physCoeff _ _ γ d.1 t x
+    if h : v₀.val ∈ (c.stage (i - 1)).comps ∧
+      succComp i v₀.val [.eddy n] ∈ (c.stage (i - 1)).comps then
+      ∑ γ : (c.stage (i - 1)).fam.Γ ⟨succComp i v₀.val [.eddy n], h.2⟩ ⟨v₀.val, h.1⟩,
+        (c.D.eps (i - 1) ^ A.η₀) • (c.stage (i - 1)).physCoeff _ _ γ d.val t x
     else 0
   have hX (n : ℕ) (t : ℝ) : ContDiff ℝ (k : ℕ) (X n t) := by
     dsimp only [X]
     split_ifs with h
-    · exact ContDiff.sum fun γ _ => ((hreg _ _ γ k d.1 a b).2.1 t).const_smul _
+    · exact ContDiff.sum fun γ _ => ((hreg _ _ γ k d.val a b).2.1 t).const_smul _
     · exact contDiff_const
-  have hc : 0 ≤ weakRawCK R * c.D.κ c.M * c.D.weakPe i ^ 2 * c.D.eps (i - 1) ^ (d.1 - 2) :=
+  have hc : 0 ≤ weakRawCK R * c.D.κ c.M * c.D.weakPe i ^ 2 * c.D.eps (i - 1) ^ (d.val - 2) :=
     mul_nonneg (mul_nonneg (mul_nonneg (weakRawCK_nonneg R)
       (weakPassageRawSetting c).kappa_pos.le) (sq_nonneg _))
       (pow_nonneg (frontier_eps_pos c _).le _)
   have hXsem (n : ℕ) : coefficientSeminorm (rad * c.D.eps (i - 1)) k a b (X n) ≤
-      ENNReal.ofReal (weakRawCK R * c.D.κ c.M * c.D.weakPe i ^ 2 * c.D.eps (i - 1) ^ (d.1 - 2)) :=
+      ENNReal.ofReal (weakRawCK R * c.D.κ c.M * c.D.weakPe i ^ 2 * c.D.eps (i - 1) ^ (d.val - 2)) :=
         by
     dsimp only [X]
     split_ifs with h
-    · exact weakFrontierFreshCoeff_price hcommon c hfloor i hi hit v₀ n d.1 k
-        (Finset.mem_Icc.mp d.2).1 hk a b rad hrad hrad1 h.2 h.1
+    · exact weakFrontierFreshCoeff_price hcommon c hfloor i hi hit v₀ n d.val k
+        (Finset.mem_Icc.mp d.property).1 hk a b rad hrad hrad1 h.2 h.1
     · rw [coefficientSeminorm_zero_function]
       exact bot_le
   have hcard : (Finset.Icc 2 (A.Nw + 1)).card = A.Nw := by
@@ -901,15 +902,15 @@ theorem weakFrontierLetterTotal_le (hcommon : WeakPassageCommonOK plan)
   set C := A.Nw * weakRawCK R * c.D.κ c.M * c.D.weakPe i ^ 2
   have hC : 0 ≤ C := mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg _)
     (weakRawCK_nonneg R)) (weakPassageRawSetting c).kappa_pos.le) (sq_nonneg _)
-  let S : Finset (Finset.Icc 2 Dc) := Finset.univ.filter (fun d => d.1 ≤ 1 + A.Jw * A.Nw)
+  let S : Finset (Finset.Icc 2 Dc) := Finset.univ.filter (fun d => d.val ≤ 1 + A.Jw * A.Nw)
   have hterm (d : Finset.Icc 2 Dc) :
       (coefficientSeminorm (rad * c.D.eps (i - 1)) k (r.tq i) (r.a + A.T₀)
-        (cdAD c Dc i v₀ d)).toReal * derivativeReserveFactor (rad * c.D.eps (i - 1)) k (d.1 - 2) ≤
-      C * (rad⁻¹ ^ (d.1 - 2) * ((weakEntryKmax R + (d.1 - 2)).factorial : ℝ)) := by
+        (cdAD c Dc i v₀ d)).toReal * derivativeReserveFactor (rad * c.D.eps (i - 1)) k (d.val - 2) ≤
+      C * (rad⁻¹ ^ (d.val - 2) * ((weakEntryKmax R + (d.val - 2)).factorial : ℝ)) := by
     have hs := weakFrontierAD_seminorm_le hcommon c hfloor i hi hit Dc k hk v₀ d
       (r.tq i) (r.a + A.T₀) rad hrad hrad1
     have hs' : coefficientSeminorm (rad * c.D.eps (i - 1)) k (r.tq i) (r.a + A.T₀)
-        (cdAD c Dc i v₀ d) ≤ ENNReal.ofReal (C * c.D.eps (i - 1) ^ (d.1 - 2)) := by
+        (cdAD c Dc i v₀ d) ≤ ENNReal.ofReal (C * c.D.eps (i - 1) ^ (d.val - 2)) := by
       convert hs using 1
       dsimp only [C]
       congr 1
@@ -917,42 +918,42 @@ theorem weakFrontierLetterTotal_le (hcommon : WeakPassageCommonOK plan)
     have hr := ENNReal.toReal_le_of_le_ofReal
       (mul_nonneg hC (pow_nonneg (frontier_eps_pos c _).le _)) hs'
     have hρ : 0 < rad * c.D.eps (i - 1) := mul_pos hrad (frontier_eps_pos c _)
-    have hreserve : 0 ≤ derivativeReserveFactor (rad * c.D.eps (i - 1)) k (d.1 - 2) := by
+    have hreserve : 0 ≤ derivativeReserveFactor (rad * c.D.eps (i - 1)) k (d.val - 2) := by
       unfold derivativeReserveFactor
       positivity
     exact (mul_le_mul_of_nonneg_right hr hreserve).trans
-      (edge_order_term_le _ _ _ hC (frontier_eps_pos c _) hrad (d.1 - 2) _ _ hk)
+      (edge_order_term_le _ _ _ hC (frontier_eps_pos c _) hrad (d.val - 2) _ _ hk)
   have hcut : frontierLetterTotal c r Dc k i v₀ (rad * c.D.eps (i - 1)) =
       ∑ d ∈ S, (coefficientSeminorm (rad * c.D.eps (i - 1)) k (r.tq i) (r.a + A.T₀)
-        (cdAD c Dc i v₀ d)).toReal * derivativeReserveFactor (rad * c.D.eps (i - 1)) k (d.1 - 2) :=
-          by
+        (cdAD c Dc i v₀ d)).toReal *
+          derivativeReserveFactor (rad * c.D.eps (i - 1)) k (d.val - 2) := by
     unfold frontierLetterTotal
     symm
     apply Finset.sum_subset (Finset.filter_subset _ _)
     intro d _ hd
-    have hd' : 1 + A.Jw * A.Nw < d.1 := by simpa only [S, Finset.mem_filter, Finset.mem_univ,
+    have hd' : 1 + A.Jw * A.Nw < d.val := by simpa only [S, Finset.mem_filter, Finset.mem_univ,
       true_and, not_le] using hd
     rw [weakFrontierAD_zero_above c i hi hit Dc v₀ d hd', coefficientSeminorm_zero_function,
       ENNReal.toReal_zero, zero_mul]
-  have hsum : ∑ d ∈ S, rad⁻¹ ^ (d.1 - 2) * ((weakEntryKmax R + (d.1 - 2)).factorial : ℝ) ≤
+  have hsum : ∑ d ∈ S, rad⁻¹ ^ (d.val - 2) * ((weakEntryKmax R + (d.val - 2)).factorial : ℝ) ≤
       ∑ n ∈ Finset.range (A.Jw * A.Nw), rad⁻¹ ^ n * ((weakEntryKmax R + n).factorial : ℝ) := by
     have himg := Finset.sum_image (s := S)
       (f := fun n : ℕ => rad⁻¹ ^ n * ((weakEntryKmax R + n).factorial : ℝ))
-      (g := fun d : Finset.Icc 2 Dc => d.1 - 2) (fun d _ d' _ hdd => by
-        have h1 := (Finset.mem_Icc.mp d.2).1
-        have h2 := (Finset.mem_Icc.mp d'.2).1
-        change d.1 - 2 = d'.1 - 2 at hdd
+      (g := fun d : Finset.Icc 2 Dc => d.val - 2) (fun d _ d' _ hdd => by
+        have h1 := (Finset.mem_Icc.mp d.property).1
+        have h2 := (Finset.mem_Icc.mp d'.property).1
+        change d.val - 2 = d'.val - 2 at hdd
         exact Subtype.ext (by omega))
     rw [← himg]
     refine Finset.sum_le_sum_of_subset_of_nonneg ?_ fun n _ _ =>
       mul_nonneg (pow_nonneg (inv_nonneg.mpr hrad.le) _) (Nat.cast_nonneg _)
     intro n hn
     obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hn
-    have h1 := (Finset.mem_Icc.mp d.2).1
+    have h1 := (Finset.mem_Icc.mp d.property).1
     have h2 := (Finset.mem_filter.mp hd).2
     exact Finset.mem_range.mpr (by omega)
   rw [hcut]
-  calc _ ≤ ∑ d ∈ S, C * (rad⁻¹ ^ (d.1 - 2) * ((weakEntryKmax R + (d.1 - 2)).factorial : ℝ)) :=
+  calc _ ≤ ∑ d ∈ S, C * (rad⁻¹ ^ (d.val - 2) * ((weakEntryKmax R + (d.val - 2)).factorial : ℝ)) :=
       Finset.sum_le_sum fun d _ => hterm d
     _ ≤ C * ∑ n ∈ Finset.range (A.Jw * A.Nw), rad⁻¹ ^ n * ((weakEntryKmax R + n).factorial : ℝ) :=
       by
@@ -1084,7 +1085,7 @@ theorem Case.fluxTerm_stronglyMeasurable (hcommon : WeakPassageCommonOK plan)
     (continuousOn_iff_continuous_domRestrict.mp (x.higherFrontier_continuousOn
       v)).stronglyMeasurable
   have hr := admissibleOrders_reserve x.fluxReserves x.Dc false true (x.fluxOrder d)
-  have htensor := frontierPositiveTensor_stronglyMeasurable (d.1 - 1) hr.1 hr.2 _ hW
+  have htensor := frontierPositiveTensor_stronglyMeasurable (d.val - 1) hr.1 hr.2 _ hW
   have hm := (weakFrontierAD_regular hcommon x.c x.i x.lower x.upper x.Dc x.k x.v₀ d
     (x.r.tq x.i) (x.r.a + A.T₀)).1
   have hmultiply := torusMultiplier_time_stronglyMeasurable ρ hρ
@@ -1114,7 +1115,7 @@ theorem Case.Fc_aestronglyMeasurable (hcommon : WeakPassageCommonOK plan)
     Function.extend Subtype.val (fun t : Set.Icc (x.r.tq x.i) (x.r.a + A.T₀) => x.Fc v t) (fun _ =>
       0)
   have hF : StronglyMeasurable F :=
-    (MeasurableEmbedding.subtype_coe measurableSet_Icc).stronglyMeasurable_extend hsum
+    (MeasurableEmbedding.subtypeVal measurableSet_Icc).stronglyMeasurable_extend hsum
       stronglyMeasurable_const
   apply hF.aestronglyMeasurable.congr
   filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
@@ -1130,7 +1131,7 @@ theorem frontierFluxMemLpStep (plan : WeakPassagePlan)
   have hmem (v : CompIn (x.c.stage x.i).comps) :
       MemLp (x.Fc v) 2 (volume.restrict (Set.Icc (x.r.tq x.i) (x.r.a + A.T₀))) := by
     have hc := (continuous_gradFactorialNormSq ρ (kOf R)).comp_continuousOn
-      (continuous_subtype_val.comp_continuousOn (x.higherFrontier_continuousOn v))
+      (continuous_subtypeVal.comp_continuousOn (x.higherFrontier_continuousOn v))
     have hint := hc.integrableOn_Icc (μ := volume)
     have hfin : (∫⁻ t in Set.Icc (x.r.tq x.i) (x.r.a + A.T₀),
         ENNReal.ofReal (gradFactorialNormSq ρ (x.higherFrontier v t).val)) ≠ ⊤ :=
@@ -1152,7 +1153,7 @@ theorem frontierFluxMemLpStep (plan : WeakPassagePlan)
     exact ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin) hbound
   refine ⟨hmem, ?_⟩
   change Integrable (fun t => ∑ v : CompIn (x.c.stage x.i).comps,
-    (weakMass x.c.D A.Nw A.Jw A.η₀ v.1)⁻¹ * factorialNormSq ρ (x.Fc v t).val)
+    (weakMass x.c.D A.Nw A.Jw A.η₀ v.val)⁻¹ * factorialNormSq ρ (x.Fc v t).val)
       (volume.restrict (Set.Icc (x.r.tq x.i) (x.r.a + A.T₀)))
   exact integrable_finsetSum _ fun v _ => (integrable_factorialNormSq_torus (hmem v)).const_mul _
 end

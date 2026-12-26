@@ -25,25 +25,25 @@ namespace AVRegularity.EntryTerminal.Route
 /-- Postcompose the preparation map with componentwise Sobolev truncation. -/
 def terminalTruncateMap {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (Gw : GenStage D ScalarH Dm b j₀) {Kw K L : ℕ} (hKL : K ≤ L)
-    (P : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn Gw.comps, TorusHk L (ScalarH v.1.root))) :
-    (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.1.root)) :=
+    (P : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn Gw.comps, TorusHk L (ScalarH v.val.root))) :
+    (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn Gw.comps, TorusHk K (ScalarH v.val.root)) :=
   (LinearMap.pi
-    (φ := fun v : CompIn Gw.comps => TorusHk K (ScalarH v.1.root))
+    (φ := fun v : CompIn Gw.comps => TorusHk K (ScalarH v.val.root))
     (fun v : CompIn Gw.comps =>
-      (truncateTorusHk (E := ScalarH v.1.root) hKL).toLinearMap.comp
+      (truncateTorusHk (E := ScalarH v.val.root) hKL).toLinearMap.comp
         (LinearMap.proj (R := ℝ)
-          (φ := fun v : CompIn Gw.comps => TorusHk L (ScalarH v.1.root)) v))).comp P
+          (φ := fun v : CompIn Gw.comps => TorusHk L (ScalarH v.val.root)) v))).comp P
 
 /-- Preparation normalization and its three estimates survive output truncation. -/
 def TerminalPrepTruncationStatement : Prop :=
   ∀ {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (Gw : GenStage D ScalarH Dm b j₀)
     (M Kw K L k₀ : ℕ) (hKL : K ≤ L) (hk₀w : k₀ ≤ Kw) (hk₀K : k₀ ≤ K)
     (c C cr cK QT aM tp : ℝ) (law : BirthLaw) (_hmass : ∀ v, 0 ≤ Gw.mass law v) (f : Vec 2 → ℝ)
-    (P : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn Gw.comps, TorusHk L (ScalarH v.1.root)))
-    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root)),
+    (P : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn Gw.comps, TorusHk L (ScalarH v.val.root)))
+    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root)),
     (IsTerminalPrepMap M Kw L c C Gw aM tp P →
       IsTerminalPrepMap M Kw K c C Gw aM tp (terminalTruncateMap Gw hKL P)) ∧
     (IsTerminalPrepBounds law M Kw L k₀ hk₀w (hk₀K.trans hKL) cr cK C QT f Gw aM tp P V →
@@ -58,8 +58,8 @@ def TerminalFamilyTruncationStatement : Prop :=
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (lawW lawT : BirthLaw)
     (_hmass : ∀ v, 0 ≤ Gw.mass lawW v) (rootM : ℕ → ℝ)
     (M K L : ℕ) (hKL : K ≤ L) (cr C Centry tp sn tf : ℝ) (f : Vec 2 → ℝ)
-    (g : ∀ v : CompIn Gw.comps, TorusHk L (ScalarH v.1.root))
-    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk L (ScalarH v.1.root)),
+    (g : ∀ v : CompIn Gw.comps, TorusHk L (ScalarH v.val.root))
+    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk L (ScalarH v.val.root)),
     TerminalFamilyClauses Pt seedKt freshKt φ₀ hφ₀ lawW lawT rootM M L cr C Centry tp sn tf f
       Gw Gt seed ι g Z →
     TerminalFamilyClauses Pt seedKt freshKt φ₀ hφ₀ lawW lawT rootM M K cr C Centry tp sn tf f
@@ -71,8 +71,8 @@ def TerminalIdentityTruncationStatement : Prop :=
     (M pT K L Kw Lw NT depth sX sZ : ℕ) (hKL : K ≤ L)
     (η₀ tp a τ T₀ s Pw PT C cr : ℝ) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
     (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ)
-    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk L (ScalarH v.1.root)),
+    (V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+    (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk L (ScalarH v.val.root)),
     EntryIdentityClauses Gw Gt M pT L Kw Lw NT depth sX sZ η₀ tp a τ T₀ s Pw PT C cr f θ Ww V Z →
     EntryIdentityClauses Gw Gt M pT K Kw Lw NT depth sX sZ η₀ tp a τ T₀ s Pw PT C cr f θ Ww V
       (fun v t => truncateTorusHk hKL (Z v t))
@@ -103,7 +103,7 @@ theorem truncation_of_ingredients (hprep : TerminalPrepTruncationStatement)
   have hmass : ∀ v, 0 ≤ Gw.mass lawW v := by
     intro v
     simpa only [GenStage.mass, compMass, hstage.2.2.2.2.1 v, List.map_nil,
-      List.prod_nil, mul_one] using (lawW.rootMass_pos v.1.root).le
+      List.prod_nil, mul_one] using (lawW.rootMass_pos v.val.root).le
   obtain ⟨tp, P, lawT, Gt', seed, rootM, rootR, seedKc, ι, hp, hlaw, hsucc, hseed, hclauses,
     hdeadline, hdata⟩ := htail M hM D hα hq hΛ hζ hΦ hκ hterm a lawW PW Gw aM Ww hstage
   have hhat : A.Khat Kout ≤ A.Khat Kout' := max_le_max hKK le_rfl
@@ -169,7 +169,7 @@ theorem terminalIdentityTruncation : TerminalIdentityTruncationStatement := by
 /-- Positive component masses make Sobolev truncation contract the weighted norm. -/
 theorem terminalWeightedNorm_truncate_le {S : Finset Comp} {K L : ℕ} (hKL : K ≤ L)
     (ρ : ℝ) (π : CompIn S → ℝ) (hπ : ∀ v, 0 ≤ π v)
-    (g : ∀ v : CompIn S, TorusHk L (ScalarH v.1.root)) :
+    (g : ∀ v : CompIn S, TorusHk L (ScalarH v.val.root)) :
     weightedNorm ρ π (fun _ => 1) (fun v => truncateTorusHk hKL (g v)) ≤
       weightedNorm ρ π (fun _ => 1) g := by
   apply Real.sqrt_le_sqrt
@@ -222,7 +222,7 @@ theorem terminalFamilyTruncation : TerminalFamilyTruncationStatement := by
     (D.termB M) tp tf (streamVel (D.Φ (M - 1))) K L hKL Z₀ Z Zw Zk hsol
   have he := (add_le_add
     (ENNReal.ofReal_le_ofReal (terminalWeightedNorm_truncate_le hKL _ _ hmass g))
-    (strongEnergy_truncate_le (h := fun v : CompIn Gt.comps => ScalarH v.1.root)
+    (strongEnergy_truncate_le (h := fun v : CompIn Gt.comps => ScalarH v.val.root)
       hKL (D.termRho cr M) (D.termB M) (Gt.mass lawT) tp tf Z Zw)).trans henergy
   have hn : ∀ v, fn (ι v) = truncateTorusHk (Nat.zero_le K)
       (truncateTorusHk hKL (Z v sn)) := by

@@ -61,7 +61,7 @@ theorem measurable_mixedCurvature (D K : ConvexBody Space) : Measurable (mixedCu
   have hsum : Measurable (fun u : UnitSphere =>
       sphereCurvature D u + sphereCurvature K u + normalProjection u) :=
     ((measurable_sphereCurvature D).add (measurable_sphereCurvature K)).add
-      (continuous_normalProjection.measurable.comp measurable_subtype_coe)
+      (continuous_normalProjection.measurable.comp measurable_subtypeVal)
   exact (((ContinuousLinearMap.continuous_det.measurable.comp hsum).sub
     (measurable_curvatureDet D)).sub (measurable_curvatureDet K)).div_const 2
 

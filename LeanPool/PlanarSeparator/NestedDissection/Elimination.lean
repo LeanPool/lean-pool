@@ -275,14 +275,14 @@ theorem det_eq_prod_pivots {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
 theorem pivots_ne_zero {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
     (h : ∀ (k : ℕ) (hk : k ≤ n), 0 < k → (leading A k hk).det ≠ 0) (j : Fin n) :
     pivots A j ≠ 0 := by
-  suffices ∀ m (hm : m < n), pivots A ⟨m, hm⟩ ≠ 0 from this j j.2
+  suffices ∀ m (hm : m < n), pivots A ⟨m, hm⟩ ≠ 0 from this j j.isLt
   intro m
   induction m using Nat.strong_induction_on with
   | _ m ih =>
     intro hm
     have hle : m + 1 ≤ n := hm
     have hne := h (m + 1) hle (Nat.succ_pos m)
-    rw [det_leading_eq_prod_pivots A (m + 1) hle fun i hi => ih i.1 (by omega) i.2,
+    rw [det_leading_eq_prod_pivots A (m + 1) hle fun i hi => ih i.val (by omega) i.isLt,
       Fin.prod_univ_castSucc] at hne
     have hlast : Fin.castLE hle (Fin.last m) = ⟨m, hm⟩ := Fin.ext (by simp)
     intro h0

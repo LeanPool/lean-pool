@@ -70,7 +70,7 @@ theorem singularSimplex_hasLebesgueNumber_for_openCover
       Metric.ball x δ ⊆ (mvSimplexMap σ) ⁻¹' U := by
       intros s hs h_open h_cover;
       have := @lebesgue_number_lemma_of_metric;
-      convert this hs ( fun i : { U : Set X // U ∈ 𝒰.sets } => h_open _ i.2 ) _;
+      convert this hs ( fun i : { U : Set X // U ∈ 𝒰.sets } => h_open _ i.property ) _;
       · exact ⟨ fun ⟨ U, hU₁, hU₂ ⟩ => ⟨ ⟨ U, hU₁ ⟩, hU₂ ⟩, fun ⟨ ⟨ U, hU₁ ⟩, hU₂ ⟩ => ⟨ U, hU₁,
           hU₂ ⟩ ⟩;
       · exact fun x hx => by

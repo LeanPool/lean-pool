@@ -184,8 +184,8 @@ theorem partB_claim12 (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (m
   refine ⟨fun t ht v' => ?_, fun v' n hn w => ?_⟩
   · have := (hrep v' t ht).2.1
     exact_mod_cast this
-  · have hK : R.Kw + m ≤ weakReductionReserve R m v'.1 := Nat.le_add_right _ _
-    exact partB_derivative_continuousOn (K := weakReductionReserve R m v'.1) (r := k + 1)
+  · have hK : R.Kw + m ≤ weakReductionReserve R m v'.val := Nat.le_add_right _ _
+    exact partB_derivative_continuousOn (K := weakReductionReserve R m v'.val) (r := k + 1)
       (by omega) _ (Uhi (i - 1) v') (hpass.1 v') (a · v') (fun t ht => hrep v' t ht) hn w
 
 open scoped Classical in
@@ -209,20 +209,20 @@ theorem partB_ordinary_energy (hCS : WeakReadoutCSStatement) (hMass : WeakReadou
       IsClassicalRep (Uhi (i - 1) v t) (aU t v) (k + 1))
     (n : ℕ) (hcV : Fintype.card (CompIn (c.stage i).comps) ≤ n)
     (hfib : ∀ v : Comp, (Finset.univ.filter
-      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤ n)
+      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤ n)
     (CA Φ : ℝ) (hCA : 0 ≤ CA)
     (hA : ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       ENNReal.ofReal (massNormSq (plan.radius R * c.D.eps (i - 1))
-          (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun v => (Uhi (i - 1) v t).val)) +
         ENNReal.ofReal (c.D.κ c.M / 2) *
           ∫⁻ τ in Set.Icc (r.tq i) (r.a + A.T₀),
             ENNReal.ofReal (massGradNormSq (plan.radius R * c.D.eps (i - 1))
-              (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+              (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
               (fun v => (Whi (i - 1) v τ).val)) ≤
       ENNReal.ofReal (CA * Φ ^ 2)) :
     classicalStrongEnergy (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (Set.Icc (r.tq i) (r.a + A.T₀)) k
         (weakResidualReadout i A.η₀ (c.stage i) (c.stage (i - 1)) aU) ≤
       ENNReal.ofReal (Real.sqrt (2 * n * n * (CA * Φ ^ 2))) := by
@@ -230,24 +230,24 @@ theorem partB_ordinary_energy (hCS : WeakReadoutCSStatement) (hMass : WeakReadou
   have hI : (Set.Icc (r.tq i) (r.a + A.T₀)).Nonempty :=
     ⟨r.tq i, le_rfl, (weak_quiet_window c r i hi hit).2.1⟩
   have htr : ∀ v, ∀ᵐ τ ∂(volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))),
-      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v.1))
+      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v.val))
         (Whi (i - 1) v τ) = Uhi (i - 1) v τ := hpass.2.2.1
   have hQ := partB_hQ (K := fun v : CompIn (c.stage (i - 1)).comps =>
-      weakReductionReserve R m v.1) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M) k
+      weakReductionReserve R m v.val) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M) k
     (Set.Icc (r.tq i) (r.a + A.T₀)) hIm
-    (fun v => (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹)
-    (fun v => inv_nonneg.2 (partB_mass_pos c v.1).le) (fun _ => True)
+    (fun v => (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹)
+    (fun v => inv_nonneg.2 (partB_mass_pos c v.val).le) (fun _ => True)
     (fun v t => Uhi (i - 1) v t) (fun v t => Whi (i - 1) v t) aU (fun t ht v => hrep v t ht) htr
-    (fun v => partB_reserve_ge m k hk v.1) (ENNReal.ofReal (CA * Φ ^ 2))
+    (fun v => partB_reserve_ge m k hk v.val) (ENNReal.ofReal (CA * Φ ^ 2))
     (fun t ht => by simpa [massNormSq, massGradNormSq] using hA t ht)
   exact partB_energy_generic hCS (V := CompIn (c.stage i).comps)
-    (C := CompIn (c.stage (i - 1)).comps) (fun c' v => compParent i c'.1 = v.1) (fun _ => True)
+    (C := CompIn (c.stage (i - 1)).comps) (fun c' v => compParent i c'.val = v.val) (fun _ => True)
     (fun _ _ _ => trivial) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M)
-    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) _ hIm hI k aU
-    (fun c' => (c.D.eps (i - 1) ^ A.η₀) ^ (compWord i c'.1).length)
-    (fun c' => (weakMass c.D A.Nw A.Jw A.η₀ c'.1)⁻¹) n
-    (fun v => (partB_mass_pos c v.1).le) (fun v => by convert hfib v.1)
-    (fun v c' hs => by rw [← hs]; exact (hMass c i c'.1).1)
+    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) _ hIm hI k aU
+    (fun c' => (c.D.eps (i - 1) ^ A.η₀) ^ (compWord i c'.val).length)
+    (fun c' => (weakMass c.D A.Nw A.Jw A.η₀ c'.val)⁻¹) n
+    (fun v => (partB_mass_pos c v.val).le) (fun v => by convert hfib v.val)
+    (fun v c' hs => by rw [← hs]; exact (hMass c i c'.val).1)
     (fun t ht c' => (hrep c' t ht).2.1.of_le le_rfl) (ENNReal.ofReal (CA * Φ ^ 2)) (CA * Φ ^ 2)
     (mul_nonneg hCA (sq_nonneg _)) le_rfl hcV hQ
 
@@ -265,25 +265,25 @@ theorem partB_frontier_energy (hCS : WeakReadoutCSStatement)
       IsClassicalRep (Uhi (i - 1) v t) (aU t v) (k + 1))
     (n : ℕ) (hcV : Fintype.card (CompIn (c.stage i).comps) ≤ n)
     (hfib : ∀ v : Comp, (Finset.univ.filter
-      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤ n)
+      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤ n)
     (Z : ℝ) (hZ : 0 ≤ Z)
     (hF : ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       ENNReal.ofReal (∑ v : CompIn (c.stage (i - 1)).comps,
-          if (compWord i v.1).length = A.Rw then
-            (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+          if (compWord i v.val).length = A.Rw then
+            (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
               ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
               factorialNormSq (plan.radius R * c.D.eps (i - 1)) (Uhi (i - 1) v t).val
           else 0) +
         ENNReal.ofReal (c.D.κ c.M / 2) *
           ∫⁻ τ in Set.Icc (r.tq i) (r.a + A.T₀),
             ENNReal.ofReal (∑ v : CompIn (c.stage (i - 1)).comps,
-              if (compWord i v.1).length = A.Rw then
-                (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+              if (compWord i v.val).length = A.Rw then
+                (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
                   ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
                   gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val
               else 0) ≤ ENNReal.ofReal Z) :
     classicalStrongEnergy (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (Set.Icc (r.tq i) (r.a + A.T₀)) k
         (fun t x v => weakFrontierField i A.Rw A.η₀ (c.stage i) (c.stage (i - 1)) (aU t) v x) ≤
       ENNReal.ofReal (Real.sqrt (2 * n * n * Z)) := by
@@ -291,32 +291,32 @@ theorem partB_frontier_energy (hCS : WeakReadoutCSStatement)
   have hI : (Set.Icc (r.tq i) (r.a + A.T₀)).Nonempty :=
     ⟨r.tq i, le_rfl, (weak_quiet_window c r i hi hit).2.1⟩
   have htr : ∀ v, ∀ᵐ τ ∂(volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))),
-      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v.1))
+      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v.val))
         (Whi (i - 1) v τ) = Uhi (i - 1) v τ := hpass.2.2.1
   have hQ := partB_hQ (K := fun v : CompIn (c.stage (i - 1)).comps =>
-      weakReductionReserve R m v.1) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M) k
+      weakReductionReserve R m v.val) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M) k
     (Set.Icc (r.tq i) (r.a + A.T₀)) hIm
-    (fun v => (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+    (fun v => (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
       ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2)
     (fun v => mul_nonneg (inv_nonneg.2 (partB_mass_pos c _).le) (sq_nonneg _))
-    (fun v => (compWord i v.1).length = A.Rw)
+    (fun v => (compWord i v.val).length = A.Rw)
     (fun v t => Uhi (i - 1) v t) (fun v t => Whi (i - 1) v t) aU (fun t ht v => hrep v t ht) htr
-    (fun v => partB_reserve_ge m k hk v.1) (ENNReal.ofReal Z) hF
+    (fun v => partB_reserve_ge m k hk v.val) (ENNReal.ofReal Z) hF
   have hE0 : 0 ≤ c.D.eps (i - 1) ^ A.η₀ := Real.rpow_nonneg (partB_eps_nonneg c _) _
   exact partB_energy_generic hCS (V := CompIn (c.stage i).comps)
     (C := CompIn (c.stage (i - 1)).comps)
-    (fun c' v => compParent i c'.1 = v.1 ∧ (compWord i c'.1).length = A.Rw)
-    (fun v => (compWord i v.1).length = A.Rw)
+    (fun c' v => compParent i c'.val = v.val ∧ (compWord i c'.val).length = A.Rw)
+    (fun v => (compWord i v.val).length = A.Rw)
     (fun _ _ hs => hs.2) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M)
-    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) _ hIm hI k aU
+    (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) _ hIm hI k aU
     (fun _ => (c.D.eps (i - 1) ^ A.η₀) ^ A.Rw)
-    (fun c' => (weakMass c.D A.Nw A.Jw A.η₀ (compParent i c'.1))⁻¹ *
+    (fun c' => (weakMass c.D A.Nw A.Jw A.η₀ (compParent i c'.val))⁻¹ *
       ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2) n
-    (fun v => (partB_mass_pos c v.1).le)
+    (fun v => (partB_mass_pos c v.val).le)
     (fun v => le_trans (Finset.card_le_card (t := Finset.univ.filter
-      fun c' : CompIn (c.stage (i - 1)).comps => compParent i c'.1 = v.1) (fun c' hc' => by
+      fun c' : CompIn (c.stage (i - 1)).comps => compParent i c'.val = v.val) (fun c' hc' => by
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hc' ⊢
-      exact hc'.1)) (by convert hfib v.1))
+      exact hc'.1)) (by convert hfib v.val))
     (fun v c' hs => by
       obtain ⟨h1, -⟩ := hs
       rw [h1])
@@ -370,7 +370,7 @@ theorem weakCoarseReadoutEnergy_core {plan : WeakPassagePlan}
     (hn : ∀ (c : WeakPassageInstance plan R) (i : ℕ), c.M < i → i ≤ c.M + A.Jw →
       Fintype.card (CompIn (c.stage i).comps) ≤ n ∧
       ∀ v : Comp, (Finset.univ.filter
-        fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤ n) :
+        fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤ n) :
     WeakCoarseReadoutEnergyBody plan kOf R
       (Real.sqrt (2 * n * n * CA) + Real.sqrt (2 * n * n * CF)) := by
   intro c r i hi hit h
@@ -524,7 +524,7 @@ theorem weakReadoutCount_at (plan : WeakPassagePlan) {B : WeakCoefficientBase}
     (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) :
     Fintype.card (CompIn (c.stage i).comps) ≤ weakReadoutCountConst A ∧
       ∀ v : Comp, (Finset.univ.filter
-        fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤
+        fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤
           weakReadoutCountConst A := by
   classical
   unfold weakReadoutCountConst
@@ -578,8 +578,8 @@ theorem weakCoarseFamilyRep (plan : WeakPassagePlan)
   intro B A R m _ hk c r Uhi i _ _ h hval v t ht
   have ha := h.representative v t ht
   rw [← hval v t ht] at ha
-  have hK : R.Kw + m ≤ weakReductionReserve R m v.1 := Nat.le_add_right _ _
-  exact partB_rep_lift (weakReductionReserve_kw_le R m v.1) (by omega) (Uhi (i - 1) v t)
+  have hK : R.Kw + m ≤ weakReductionReserve R m v.val := Nat.le_add_right _ _
+  exact partB_rep_lift (weakReductionReserve_kw_le R m v.val) (by omega) (Uhi (i - 1) v t)
     (h.aU t v) ha
 end
 
@@ -827,11 +827,12 @@ theorem weakFrontierStoredTotal_le (hfl : WeakCoarseFloorsOK plan) (c : WeakPass
     rfl
   · intro w h π
     rw [hlev]
-    have hsrc : π.src = (π.step 0).2.1.1 := by simp [StagePath.src]
-    have htgt : π.tgt = (π.step (Fin.last h)).1.1 := by simp [StagePath.tgt, Fin.last]
-    have hs : ∀ e ∈ π.src.births, i ≤ e.scale := hbirth _ (by rw [hsrc]; exact (π.step 0).2.1.2)
+    have hsrc : π.src = (π.step 0).2.1.val := by simp [StagePath.src]
+    have htgt : π.tgt = (π.step (Fin.last h)).1.val := by simp [StagePath.tgt, Fin.last]
+    have hs : ∀ e ∈ π.src.births, i ≤ e.scale :=
+      hbirth _ (by rw [hsrc]; exact (π.step 0).2.1.property)
     have ht' : ∀ e ∈ π.tgt.births, i ≤ e.scale :=
-      hbirth _ (by rw [htgt]; exact (π.step (Fin.last h)).1.2)
+      hbirth _ (by rw [htgt]; exact (π.step (Fin.last h)).1.property)
     rw [weakFrontierMass_succComp c i hi1 _ hs, weakFrontierMass_succComp c i hi1 _ ht',
       weakMass_succComp, weakMass_succComp]
     have hg : 0 < weakCw A.Nw A.Jw * c.D.eps (i - 1) ^ (A.η₀ / 2) :=
@@ -841,13 +842,13 @@ theorem weakFrontierStoredTotal_le (hfl : WeakCoarseFloorsOK plan) (c : WeakPass
       mul_div_mul_right _ _ (pow_pos hg _).ne']
   · intro v w n
     rw [hlev]
-    have hv := hbirth _ v.2
+    have hv := hbirth _ v.property
     rw [weakFrontierMass_succComp c i hi1 _ hv, weakFrontierMass_succComp c i hi1 _ hv,
       List.length_append, List.length_singleton, pow_succ]
     have hθ := weakFrontierLetter_pos c i
-    have hm := partB_mass_pos c v.1
-    rw [show weakMass c.D A.Nw A.Jw A.η₀ v.1 * weakFrontierLetter c i ^ w.length /
-        (weakMass c.D A.Nw A.Jw A.η₀ v.1 * (weakFrontierLetter c i ^ w.length *
+    have hm := partB_mass_pos c v.val
+    rw [show weakMass c.D A.Nw A.Jw A.η₀ v.val * weakFrontierLetter c i ^ w.length /
+        (weakMass c.D A.Nw A.Jw A.η₀ v.val * (weakFrontierLetter c i ^ w.length *
           weakFrontierLetter c i)) = (weakFrontierLetter c i)⁻¹ by field_simp]
     exact frontier_eddy_real (frontier_eps_pos c _) (frontier_eps_pos c c.M) hEx hastar hPe0 hPe
 end
@@ -942,28 +943,28 @@ theorem weakCoarseRawFrontier_named (hcommon : WeakPassageCommonOK plan)
       WeakStagePassage (weakPassageRawSetting c) (weakPassageRawClock r) m Uhi Whi i)
     (hvr : ∀ v : CompIn (c.stage (c.M + A.Jw)).comps,
         ∀ t ∈ Set.Icc (r.tq (c.M + A.Jw + 1)) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (c.M + A.Jw) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (c.M + A.Jw) v t) =
           r.Ur (c.M + A.Jw) v t)
     (hval : ∀ i, c.M < i → i ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (i - 1)).comps,
         ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (i - 1) v t) =
           r.Ur (i - 1) v t)
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (Φ : ℝ)
     (hΦ : ∀ t ∈ Set.Icc (r.tq (i + 1)) (r.a + A.T₀),
-      weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+      weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
         (fun v => truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t)) ≤ Φ)
     (t : ℝ) (ht : t ∈ Set.Icc (r.tq i) (r.a + A.T₀)) :
     ENNReal.ofReal (∑ v : CompIn (c.stage (i - 1)).comps,
-          if (compWord i v.1).length = A.Rw then
-            (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+          if (compWord i v.val).length = A.Rw then
+            (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
               ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
               factorialNormSq (plan.radius R * c.D.eps (i - 1)) (Uhi (i - 1) v t).val
           else 0) +
         ENNReal.ofReal (c.D.κ c.M / 2) *
           ∫⁻ τ in Set.Icc (r.tq i) (r.a + A.T₀),
             ENNReal.ofReal (∑ v : CompIn (c.stage (i - 1)).comps,
-              if (compWord i v.1).length = A.Rw then
-                (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+              if (compWord i v.val).length = A.Rw then
+                (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
                   ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
                   gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val
               else 0) ≤
@@ -987,15 +988,15 @@ theorem weakCoarseRawFrontier_named (hcommon : WeakPassageCommonOK plan)
   unfold WeakStagePassage at hs
   rw [hkap, hlev] at hs
   have hT := weakFrontierStoredTotal_le ⟨hrad2048, fun R' j => hfl2 R' j⟩ c i hi hit
-  have hμ : ∀ v : CompIn (c.stage (i - 1)).comps, 0 < weakFrontierMass c i v.1 :=
-    fun v => weakFrontierMass_pos c i v.1
+  have hμ : ∀ v : CompIn (c.stage (i - 1)).comps, 0 < weakFrontierMass c i v.val :=
+    fun v => weakFrontierMass_pos c i v.val
   have hreal := weakFrontier_raw_energy (weakPassageRawSetting c)
     (weakPassage_coeffRegular hcommon c) (hcf.trans hlevel) (hsf.trans hlevel) (plan.radius R)
     (plan.radius_pos R) ((hrad2048 R).trans (by norm_num)) (r.tq i) (r.a + A.T₀)
     (fun L hL' => weakCoarse_passage_drift ⟨hrad2048, fun R' j => hfl2 R' j⟩ c
       (by have := weakPassage_two_le_M hcommon c; omega) L hL' _ _ _) m hm Uhi Whi i hi hit
     ((weakPassageRawClock r).tq_le i hi hit) hs (weakFrontierStoredConst R)
-    (fun v => weakFrontierMass c i v.1) hμ hT t ht
+    (fun v => weakFrontierMass c i v.val) hμ hT t ht
   have hX : 0 ≤ c.D.eps c.M ^ (4 * weakAStar B.α B.q * A.Rw) :=
     (Real.rpow_pos_of_pos (frontier_eps_pos c _) _).le
   have hκ : 0 ≤ c.D.κ c.M / 2 := by
@@ -1006,86 +1007,86 @@ theorem weakCoarseRawFrontier_named (hcommon : WeakPassageCommonOK plan)
         (Whi (i - 1) v τ).val) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))) := fun v =>
     CycleComparison.Coarse.integrable_gradFactorialNormSq_torus (hs.2.1 v)
   have hGint : Integrable (fun τ => ∑ v : CompIn (c.stage (i - 1)).comps,
-      if (compWord i v.1).length = A.Rw then
-        (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+      if (compWord i v.val).length = A.Rw then
+        (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
           ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
           gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val
       else 0) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))) := by
     refine integrable_finsetSum _ fun v _ => ?_
-    by_cases h : (compWord i v.1).length = A.Rw
+    by_cases h : (compWord i v.val).length = A.Rw
     · simp only [h, ite_true]
       exact (hgi v).const_mul _
     · simp only [h, ite_false]
       exact integrable_zero _ _ _
   have hGint' : Integrable (fun τ => ∑ v : CompIn (c.stage (i - 1)).comps,
-      (weakFrontierMass c i v.1)⁻¹ *
+      (weakFrontierMass c i v.val)⁻¹ *
         gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val)
       (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))) :=
     integrable_finsetSum _ fun v _ => (hgi v).const_mul _
   have hSF : (∑ v : CompIn (c.stage (i - 1)).comps,
-      if (compWord i v.1).length = A.Rw then
-        (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+      if (compWord i v.val).length = A.Rw then
+        (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
           ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
           factorialNormSq (plan.radius R * c.D.eps (i - 1)) (Uhi (i - 1) v t).val
       else 0) ≤ c.D.eps c.M ^ (4 * weakAStar B.α B.q * A.Rw) *
-        ∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.1)⁻¹ *
+        ∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.val)⁻¹ *
           factorialNormSq (plan.radius R * c.D.eps (i - 1)) (Uhi (i - 1) v t).val := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun v _ =>
-      frontier_term_le c i v.1 _ (factorialNormSq_nonneg _ _)
+      frontier_term_le c i v.val _ (factorialNormSq_nonneg _ _)
   have hGF : ∀ τ, (∑ v : CompIn (c.stage (i - 1)).comps,
-      if (compWord i v.1).length = A.Rw then
-        (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+      if (compWord i v.val).length = A.Rw then
+        (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
           ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
           gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val
       else 0) ≤ c.D.eps c.M ^ (4 * weakAStar B.α B.q * A.Rw) *
-        ∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.1)⁻¹ *
+        ∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.val)⁻¹ *
           gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val := by
     intro τ
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun v _ =>
-      frontier_term_le c i v.1 _ (CycleComparison.Coarse.gradFactorialNormSq_nonneg _ _)
+      frontier_term_le c i v.val _ (CycleComparison.Coarse.gradFactorialNormSq_nonneg _ _)
   have hint : (∫ τ in Set.Icc (r.tq i) (r.a + A.T₀), ∑ v : CompIn (c.stage (i - 1)).comps,
-      if (compWord i v.1).length = A.Rw then
-        (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
+      if (compWord i v.val).length = A.Rw then
+        (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.val))⁻¹ *
           ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2 *
           gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val
       else 0) ≤ c.D.eps c.M ^ (4 * weakAStar B.α B.q * A.Rw) *
         ∫ τ in Set.Icc (r.tq i) (r.a + A.T₀), ∑ v : CompIn (c.stage (i - 1)).comps,
-          (weakFrontierMass c i v.1)⁻¹ *
+          (weakFrontierMass c i v.val)⁻¹ *
             gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val := by
     rw [← integral_const_mul]
     exact integral_mono hGint (hGint'.const_mul _) hGF
   -- the datum
-  have hdatum : ∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.1)⁻¹ *
+  have hdatum : ∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.val)⁻¹ *
       factorialNormSq (plan.radius R * c.D.eps (i - 1))
         (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (r.tq i) v).val =
       massNormSq (plan.radius R * c.D.eps (i - 1))
-        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (r.tq i) v).val) := by
     unfold massNormSq
     refine Finset.sum_congr rfl fun v _ => ?_
     beta_reduce
-    by_cases hv : v.1 ∈ (c.stage i).comps
+    by_cases hv : v.val ∈ (c.stage i).comps
     · have hinv := partB_stage_invariant c (c.M + A.Jw - i) (by omega)
       have hidx : c.M + A.Jw - (c.M + A.Jw - i) = i := by omega
       rw [hidx] at hinv
-      have hw := compWord_nil_of_old i hi1 v.1 (hinv.2.1 _ hv)
-      rw [weakFrontierMass_of_word_nil c i v.1 hw]
+      have hw := compWord_nil_of_old i hi1 v.val (hinv.2.1 _ hv)
+      rw [weakFrontierMass_of_word_nil c i v.val hw]
     · rw [weakStageTrace_new (weakPassageRawSetting c) m i (Uhi i) (r.tq i) v hv]
       simp [factorialNormSq, derivativeNormSq]
   have htr := weakCoarse_trace_bound hcommon m (hfit R m hm) c r hstart Uhi hvr hval i hi hit Φ hΦ
   have htr' := (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 htr
   refine ofReal_energy_le hκ hGint (fun τ => Finset.sum_nonneg fun v _ =>
-    frontier_term_nonneg c i v.1 _ (CycleComparison.Coarse.gradFactorialNormSq_nonneg _ _))
+    frontier_term_nonneg c i v.val _ (CycleComparison.Coarse.gradFactorialNormSq_nonneg _ _))
     (Finset.sum_nonneg fun v _ =>
-      frontier_term_nonneg c i v.1 _ (factorialNormSq_nonneg _ _)) ?_
+      frontier_term_nonneg c i v.val _ (factorialNormSq_nonneg _ _)) ?_
   have hC0 := weakFrontierPassageConst_nonneg (weakFrontierStoredConst R) (plan.radius R) R
   calc _ ≤ c.D.eps c.M ^ (4 * weakAStar B.α B.q * A.Rw) *
-        (∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.1)⁻¹ *
+        (∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.val)⁻¹ *
           factorialNormSq (plan.radius R * c.D.eps (i - 1)) (Uhi (i - 1) v t).val +
         c.D.κ c.M / 2 * ∫ τ in Set.Icc (r.tq i) (r.a + A.T₀),
-          ∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.1)⁻¹ *
+          ∑ v : CompIn (c.stage (i - 1)).comps, (weakFrontierMass c i v.val)⁻¹ *
             gradFactorialNormSq (plan.radius R * c.D.eps (i - 1)) (Whi (i - 1) v τ).val) := by
         have := add_le_add hSF (mul_le_mul_of_nonneg_left hint hκ)
         linarith only [this]
@@ -1186,7 +1187,7 @@ def WeakCoarseFrontierEnergyAt (plan : WeakPassagePlan)
   ∀ (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ),
     c.M < i → i ≤ c.M + A.Jw → ∀ h : WeakComparisonInput r i,
     classicalStrongEnergy (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (Set.Icc (r.tq i) (r.a + A.T₀)) (kOf R)
         (fun t x v => weakFrontierField i A.Rw A.η₀ (c.stage i) (c.stage (i - 1)) (h.aU t) v x) ≤
       ENNReal.ofReal (Cen R * c.D.eps c.M ^ (2 * weakAStar B.α B.q * A.Rw) * h.Φ)

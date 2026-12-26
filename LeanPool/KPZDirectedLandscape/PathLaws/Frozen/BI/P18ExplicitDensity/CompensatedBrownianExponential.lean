@@ -28,7 +28,7 @@ noncomputable def compensatedBrownianExponential
     Iic T → Ω → ℂ :=
   fun u ω => Complex.exp
     (Complex.I * (inner ℝ θ (X u ω) : ℂ) +
-      ((‖θ‖ ^ 2 * (u.1 : ℝ) / 2 : ℝ) : ℂ))
+      ((‖θ‖ ^ 2 * (u.val : ℝ) / 2 : ℝ) : ℂ))
 
 end PathLaws
 

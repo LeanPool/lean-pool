@@ -177,6 +177,22 @@ theorem TransportTimeAnalyticityEstimate.directionalJet_mixedTime_successor
           exact congrFun (directionalJet_mixedCoordinates_eq_iteratedTime_spatial
             (m + 1) L F) p
 
+private theorem transportTime_sum_choose_weights_le {m n : ℕ} {C_f Q_f R A Q ρ : ℝ}
+    (hCf : 0 ≤ C_f) (hQf : 0 ≤ Q_f) (hQfQ : Q_f ≤ Q)
+    (hR : 0 < R) (hRρ : R ≤ ρ) (hρ : 0 < ρ) (hA : 0 ≤ A) :
+    (∑ j ∈ Finset.range (m + 1), ∑ k ∈ Finset.range (n + 1),
+      (m.choose j : ℝ) * (n.choose k : ℝ) *
+        TransportTimeAnalyticityEstimate.transportTimeRawWeight m n j k C_f Q_f R A Q ρ) ≤
+      C_f * A * m.factorial * n.factorial * Q ^ m * ρ ^ (n + 1) *
+        (∑ j ∈ Finset.range (m + 1), ∑ k ∈ Finset.range (n + 1),
+          TransportTimeAnalyticityEstimate.transportTimeFactorialKernel n j k) := by
+  simp only [Finset.mul_sum]
+  refine Finset.sum_le_sum fun j hj => Finset.sum_le_sum fun k hk => ?_
+  have hjm := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
+  have hkn := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
+  exact TransportTimeAnalyticityEstimate.transportTime_choose_weight_le
+    hjm hkn hCf hQf hQfQ hR hRρ hρ hA
+
 theorem TransportTimeAnalyticityEstimate.transportTime_mixedJet_pointwise_bound
     {m n N M : ℕ} (L : List (Fin 2)) (hL : L.length = n)
     {b g Y : ℝ → Vec 2 → Vec 2}
@@ -261,45 +277,8 @@ theorem TransportTimeAnalyticityEstimate.transportTime_mixedJet_pointwise_bound
     rw [← TransportTimeAnalyticityEstimate.transportTime_rawWeight_eq_productBound]
     simpa [product, add_assoc, add_left_comm, add_comm] using hprod
   have hsumBound := directionalSplit_product_sum_bound I J product raw hterm
-  have hweights :
-      (∑ j ∈ Finset.range (m + 1),
-        ∑ k ∈ Finset.range (n + 1),
-          (m.choose j : ℝ) * (n.choose k : ℝ) * raw j k) ≤
-        C_f * A * m.factorial * n.factorial * Q ^ m * ρ ^ (n + 1) *
-          (∑ j ∈ Finset.range (m + 1),
-            ∑ k ∈ Finset.range (n + 1),
-              TransportTimeAnalyticityEstimate.transportTimeFactorialKernel n j k) := by
-    calc
-      _ ≤ ∑ j ∈ Finset.range (m + 1),
-          ∑ k ∈ Finset.range (n + 1),
-            (C_f * A * m.factorial * n.factorial * Q ^ m * ρ ^ (n + 1)) *
-              TransportTimeAnalyticityEstimate.transportTimeFactorialKernel n j k := by
-            apply Finset.sum_le_sum
-            intro j hj
-            apply Finset.sum_le_sum
-            intro k hk
-            have hjm : j ≤ m := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
-            have hkn : k ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
-            simpa [raw, TransportTimeAnalyticityEstimate.transportTimeFactorialKernel, mul_assoc,
-                mul_left_comm,
-              mul_comm] using
-              TransportTimeAnalyticityEstimate.transportTime_choose_weight_le hjm hkn (le_of_lt
-                  hCf) hQf hQfQ hR
-                hRρ hρ hA
-      _ = _ := by
-            calc
-              _ = ∑ j ∈ Finset.range (m + 1),
-                  (C_f * A * m.factorial * n.factorial * Q ^ m * ρ ^ (n + 1)) *
-                    (∑ k ∈ Finset.range (n + 1),
-                      TransportTimeAnalyticityEstimate.transportTimeFactorialKernel n j k) := by
-                        apply Finset.sum_congr rfl
-                        intro j hj
-                        rw [← Finset.mul_sum]
-              _ = (C_f * A * m.factorial * n.factorial * Q ^ m * ρ ^ (n + 1)) *
-                    (∑ j ∈ Finset.range (m + 1),
-                      ∑ k ∈ Finset.range (n + 1),
-                        TransportTimeAnalyticityEstimate.transportTimeFactorialKernel n j k) := by
-                        rw [← Finset.mul_sum]
+  have hweights := transportTime_sum_choose_weights_le (m := m) (n := n)
+    hCf.le hQf hQfQ hR hRρ hρ hA
   have hadv :
       ‖∑ i : Fin 2,
         ((directionalSplits I).map fun p =>

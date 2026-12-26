@@ -131,9 +131,9 @@ theorem exists_classData [Fintype E] [DecidableEq V] (h : IsDiscreteAt val π) {
     fun v hv => Classical.choose_spec hv
   let P : ∀ v, Touched val π src dst f v → {a : K × K // PrimVec val π a} :=
     fun v hv => primRep h m ⟨f (dv v hv), (hdv v hv).2⟩
-  let aF : V → K × K := fun v => if hv : Touched val π src dst f v then (P v hv).1 else 0
+  let aF : V → K × K := fun v => if hv : Touched val π src dst f v then (P v hv).val else 0
   let bF : V → K × K := fun v => if Touched val π src dst f v then compl val (aF v) else 0
-  have haF : ∀ v (hv : Touched val π src dst f v), aF v = (P v hv).1 := fun v hv => by
+  have haF : ∀ v (hv : Touched val π src dst f v), aF v = (P v hv).val := fun v hv => by
     simp only [aF, dite_eq_left hv]
   have haF' : ∀ v, ¬ Touched val π src dst f v → aF v = 0 := fun v hv => by
     simp only [aF, dite_eq_right hv]
@@ -142,7 +142,7 @@ theorem exists_classData [Fintype E] [DecidableEq V] (h : IsDiscreteAt val π) {
   have hbF' : ∀ v, ¬ Touched val π src dst f v → bF v = 0 := fun v hv => by
     simp only [bF, ite_eq_right hv]
   have hprim : ∀ v, Touched val π src dst f v → PrimVec val π (aF v) := fun v hv => by
-    rw [haF v hv]; exact (P v hv).2
+    rw [haF v hv]; exact (P v hv).property
   refine ⟨⟨aF, bF, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩
   · intro v
     by_cases hv : Touched val π src dst f v
@@ -159,7 +159,7 @@ theorem exists_classData [Fintype E] [DecidableEq V] (h : IsDiscreteAt val π) {
   · intro v d hd
     by_cases hv : Touched val π src dst f v
     · rw [haF v hv]
-      exact h.areaForm_mem_lvl_trans (hdv v hv).2 (P v hv).2.1 (hint d)
+      exact h.areaForm_mem_lvl_trans (hdv v hv).2 (P v hv).property.1 (hint d)
         (primRep_rel h m _) (hyp v _ (hdv v hv).1 d hd)
     · rw [haF' v hv, areaForm_zero_left]; exact (lvl val π m).zero_mem
   · intro e b' hp

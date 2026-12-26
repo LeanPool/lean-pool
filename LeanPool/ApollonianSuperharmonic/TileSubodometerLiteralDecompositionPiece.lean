@@ -30,12 +30,12 @@ namespace ApollonianSuperharmonic
 
 theorem TileSubodometerLiteralDecompositionPiece
     (C C' : BandCircle) (T T' : ProtoTile) (h h' : PartialOdometer)
-    (hC : 1 < C.1.1.1)
-    (hsub : TileSubodometer C.1.1 C'.1.1 T T' h h') :
+    (hC : 1 < C.val.val.1)
+    (hsub : TileSubodometer C.val.val C'.val.val T T' h h') :
     ∃ q : Fin 4 → CircleCoordinates, ∃ i : Fin 3, ∃ s : Bool,
     ∃ S : Fin 3 → Bool → ProtoTile,
     ∃ hs : Fin 3 → Bool → PartialOdometer,
-      ProperBandQuadruple q ∧ q 0 = C.1.1 ∧ q i.succ = C'.1.1 ∧
+      ProperBandQuadruple q ∧ q 0 = C.val.val ∧ q i.succ = C'.val.val ∧
       BandPrototile (q 0) T ∧
       (∀ j t, TileOdometer (q j.succ) (S j t) (hs j t)) ∧
       (∀ x, x ∈ T.cells ↔ ∃ j t, x ∈ (S j t).cells) ∧
@@ -85,8 +85,8 @@ theorem TileSubodometerLiteralDecompositionPiece
   have band_of_odo := TileOdometerBandPrototile
   have nonempty_of_odo := fun d u k hd ho =>
     BandPrototileNonempty.positive d u hd (TileOdometerBandPrototile d u k ho)
-  have hbandT' : BandPrototile C'.1.1 T' := band_of_odo _ _ _ hO'
-  have hbandS : BandPrototile C'.1.1 (S i s) := by
+  have hbandT' : BandPrototile C'.val.val T' := band_of_odo _ _ _ hO'
+  have hbandS : BandPrototile C'.val.val (S i s) := by
     rw [← hqi]
     exact band_of_odo _ _ _ (hOchild i s)
   have hcentEq : TileCentroid T' = TileCentroid (S i s) := by
@@ -96,11 +96,11 @@ theorem TileSubodometerLiteralDecompositionPiece
         rw [hcentSub, hcent i s]
       _ = TileCentroid (S i s) := by abel
   have hcellsEq : T'.cells = (S i s).cells :=
-    (BandPrototileCentroidUnique C'.1.1 T' (S i s) hbandT' hbandS hcentEq).1
-  have hOis : TileOdometer C'.1.1 (S i s) (hs i s) := by
+    (BandPrototileCentroidUnique C'.val.val T' (S i s) hbandT' hbandS hcentEq).1
+  have hOis : TileOdometer C'.val.val (S i s) (hs i s) := by
     simpa [hqi] using hOchild i s
-  have hdomT' := PositiveCurvatureTileOdometerDomain C'.1.1 T' h' C'.property hO'
-  have hdomS := PositiveCurvatureTileOdometerDomain C'.1.1 (S i s) (hs i s)
+  have hdomT' := PositiveCurvatureTileOdometerDomain C'.val.val T' h' C'.property hO'
+  have hdomS := PositiveCurvatureTileOdometerDomain C'.val.val (S i s) (hs i s)
     C'.property hOis
   have hneT' : T'.cells.Nonempty := nonempty_of_odo _ _ _ C'.property hO'
   have hneS : (S i s).cells.Nonempty := by rw [← hcellsEq]; exact hneT'

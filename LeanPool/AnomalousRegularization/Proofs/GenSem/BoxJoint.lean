@@ -211,7 +211,7 @@ theorem orderedDerivative_mono_center (y : Vec 2) {r m : ℕ} (I : DerivativeWor
     by_cases hs : Finset.univ \ Finset.univ.image φ = ∅
     · rw [ite_of_pos' (hiff.2 ⟨hs, hc.1, hc.2.2⟩), hs, Finset.prod_empty]
     · rw [ite_of_neg' (fun h => hs (hiff.1 h).1)]
-      obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr hs
+      obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hs
       exact Finset.prod_eq_zero hj (by simp)
   · rw [ite_of_neg' hc, ite_of_neg']
     rintro ⟨h1, h2, h3⟩

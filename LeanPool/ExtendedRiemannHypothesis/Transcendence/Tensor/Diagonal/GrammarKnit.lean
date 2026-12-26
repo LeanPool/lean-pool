@@ -136,7 +136,7 @@ theorem roots_eq_of_panel {f : V → L.R} {G : Map V} (hp : G.Panel (L.terminal 
     L.roots (Multiset.tab f) = 1 := by
   rw [roots, Multiset.map_tab, Multiset.count_tab, Nat.card_eq_one_iff_unique]
   obtain ⟨v, hv, huniq⟩ := hp.each ⟨0,L.pos⟩
-  exact ⟨⟨fun a b => Subtype.ext ((huniq a a.2).trans (huniq b b.2).symm)⟩, ⟨⟨v,hv⟩⟩⟩
+  exact ⟨⟨fun a b => Subtype.ext ((huniq a a.property).trans (huniq b b.property).symm)⟩, ⟨⟨v,hv⟩⟩⟩
 
 theorem existsUnique_valid (hb : Bal L.sock m) (hroot : L.roots m ≤ 1) (hne : m ≠ 0) :
     ∃! x, L.Valid x m := by

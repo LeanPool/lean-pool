@@ -73,7 +73,7 @@ theorem tsum_indicator_eq_of_mem (hmin : ∀ γ ∈ Γ, γ ≠ 0 → 1 ≤ ‖γ
     rw [h2] at h1
     by_contra hne
     have hne' : (g : ℂ) - g0 ≠ 0 := fun h => hne (Subtype.ext (sub_eq_zero.1 h))
-    have := hmin _ (Γ.sub_mem g.2 g0.2) hne'
+    have := hmin _ (Γ.sub_mem g.property g0.property) hne'
     linarith
 
 omit [DiscreteTopology Γ] [IsZLattice ℝ Γ] in
@@ -145,7 +145,7 @@ theorem tField_decomp (hmin : ∀ γ ∈ Γ, γ ≠ 0 → 1 ≤ ‖γ‖) {h v :
     rw [tsum_indicator_eq_of_mem hmin hB _ hmem]
     have hfar : x ∉ farSet Γ (1 / 4) := by
       intro hf
-      have := hf (-(g0 : ℂ)) (Γ.neg_mem g0.2)
+      have := hf (-(g0 : ℂ)) (Γ.neg_mem g0.property)
       have e : x - -(g0 : ℂ) = (g0 : ℂ) + x := by ring
       rw [e] at this
       linarith
@@ -154,8 +154,8 @@ theorem tField_decomp (hmin : ∀ γ ∈ Γ, γ ≠ 0 → 1 ≤ ‖γ‖) {h v :
       intro hy
       apply hxΓ
       have : x = -(g0 : ℂ) := by linear_combination hy
-      rw [this]; exact Γ.neg_mem g0.2
-    have h1 := tField_add hper g0.2 x
+      rw [this]; exact Γ.neg_mem g0.property
+    have h1 := tField_add hper g0.property x
     have h2 := tField_eq_gradient hmin hv.1 hv.2.2 hy0 (by simpa using hg0)
     rw [add_comm] at h1
     rw [← h1, h2]
@@ -248,7 +248,7 @@ theorem lintegral_far_split (hmin : ∀ γ ∈ Γ, γ ≠ 0 → 1 ≤ ‖γ‖) 
       rw [tsum_indicator_eq_of_mem hmin hAB _ hg0]
       have hfarη : x ∉ farSet Γ (1 / 4) := by
         intro hf
-        have := hf (-(g0 : ℂ)) (Γ.neg_mem g0.2)
+        have := hf (-(g0 : ℂ)) (Γ.neg_mem g0.property)
         have e : x - -(g0 : ℂ) = (g0 : ℂ) + x := by ring
         rw [e] at this
         linarith [hg0.2]
@@ -256,7 +256,7 @@ theorem lintegral_far_split (hmin : ∀ γ ∈ Γ, γ ≠ 0 → 1 ≤ ‖γ‖) 
         intro γ hγ
         by_contra hlt
         push Not at hlt
-        have := eq_of_norm_lt (x := x) (γ := γ) (γ' := -(g0 : ℂ)) hmin hγ (Γ.neg_mem g0.2)
+        have := eq_of_norm_lt (x := x) (γ := γ) (γ' := -(g0 : ℂ)) hmin hγ (Γ.neg_mem g0.property)
           (by linarith) (by
             have e : x - -(g0 : ℂ) = (g0 : ℂ) + x := by ring
             rw [e]; linarith [hg0.2])
@@ -264,7 +264,7 @@ theorem lintegral_far_split (hmin : ∀ γ ∈ Γ, γ ≠ 0 → 1 ≤ ‖γ‖) 
         rw [this, e] at hlt
         linarith [hg0.1]
       rw [indicator_of_notMem hfarη, indicator_of_mem hfarε, zero_add]
-      have := cellGradSq_add_periodic hper g0.2 x
+      have := cellGradSq_add_periodic hper g0.property x
       rw [add_comm] at this
       exact this.symm
     · push Not at hnear

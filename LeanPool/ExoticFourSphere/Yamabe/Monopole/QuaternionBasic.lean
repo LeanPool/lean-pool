@@ -161,7 +161,7 @@ instance : IsTopologicalGroup Sp1 := inferInstanceAs (IsTopologicalGroup (sphere
 instance : ContinuousNeg Sp1 := inferInstanceAs (ContinuousNeg (sphere (0 : ℍ) 1))
 
 /-- Coercion defined by `g.1`. -/
-@[coe] def coe (g : Sp1) : ℍ := g.1
+@[coe] def coe (g : Sp1) : ℍ := g.val
 
 instance : CoeOut Sp1 ℍ := ⟨coe⟩
 
@@ -176,7 +176,7 @@ def mk (q : ℍ) (h : ‖q‖ = 1) : Sp1 := ⟨q, mem_sphere_zero_iff_norm.mpr h
 
 variable (g h : Sp1)
 
-@[simp] theorem norm_coe : ‖(g : ℍ)‖ = 1 := mem_sphere_zero_iff_norm.mp g.2
+@[simp] theorem norm_coe : ‖(g : ℍ)‖ = 1 := mem_sphere_zero_iff_norm.mp g.property
 
 @[simp] theorem normSq_coe : Quaternion.normSq (g : ℍ) = 1 := by
   simp [Quaternion.normSq_eq_norm_mul_self]
@@ -377,7 +377,7 @@ def diag : Circle →* Sp1 where
 
 @[fun_prop] theorem continuous_diag : Continuous diag := by
   have h := Quaternion.ofComplex.toLinearMap.continuous_of_finiteDimensional
-  exact isometry_coe.isEmbedding.continuous_iff.mpr (h.comp continuous_subtype_val)
+  exact isometry_coe.isEmbedding.continuous_iff.mpr (h.comp continuous_subtypeVal)
 
 theorem diag_injective : Injective diag := fun _ _ h => Circle.ext (congr_arg a h)
 

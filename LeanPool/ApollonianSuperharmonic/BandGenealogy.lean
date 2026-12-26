@@ -25,13 +25,13 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem BandGenealogy : ∀ C : BandCircle,
-    C.1.1.1 = 1 ∨
+    C.val.val.1 = 1 ∨
     ∃ q : Fin 4 → CircleCoordinates,
-      SemiProperQuadruple q ∧ q 0 = C.1.1 ∧
-      (∀ j : Fin 3, (q j.succ).1 < C.1.1.1) ∧
+      SemiProperQuadruple q ∧ q 0 = C.val.val ∧
+      (∀ j : Fin 3, (q j.succ).1 < C.val.val.1) ∧
       ∀ q' : Fin 4 → CircleCoordinates,
-        SemiProperQuadruple q' → q' 0 = C.1.1 →
-        (∀ j : Fin 3, (q' j.succ).1 < C.1.1.1) →
+        SemiProperQuadruple q' → q' 0 = C.val.val →
+        (∀ j : Fin 3, (q' j.succ).1 < C.val.val.1) →
         ∀ D : CircleCoordinates,
           (∃ j : Fin 3, q j.succ = D) ↔ ∃ j : Fin 3, q' j.succ = D := by
 -- BODY
@@ -140,8 +140,8 @@ theorem BandGenealogy : ∀ C : BandCircle,
         · exact ih 0 hi
         · exact ih 2 hi
         · exact ih 3 hi
-  rcases C.1.2.2 with ⟨q, hq, j, hj⟩
-  have hpositive : 0 < (q j).1 := by simpa [hj] using C.2
+  rcases C.val.property.2 with ⟨q, hq, j, hj⟩
+  have hpositive : 0 < (q j).1 := by simpa [hj] using C.property
   rcases genealogy q hq j hpositive with hunit | ⟨p, hp, hchild, hless, huniq⟩
   · exact Or.inl (by simpa [hj] using hunit)
   · right

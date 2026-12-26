@@ -71,7 +71,7 @@ theorem SmoothClassical.torusCharacter_neg_frequencyPhase (k : Frequency) :
     ring
   rw [hphase, Complex.exp_sum]
   simp only [torusCharacter, UnitAddTorus.mFourier, ContinuousMap.coe_mk,
-    toUnitTorus, neg_neg, fourier_coe_apply]
+    toUnitTorus, neg_neg, AddCircle.fourier_coe_apply]
   apply Finset.prod_congr rfl
   intro i hi
   congr 1
@@ -347,7 +347,7 @@ theorem heatTorusSmoothLift_eq_heatTorusContinuous {s : ℝ} (hs : 0 < s)
       simp [SmoothClassical.heatSeriesMode, g, torusCharacter,
         UnitAddTorus.mFourier]
     _ = (∑' k : Frequency, g k) (toUnitTorus 2 x) :=
-      ContinuousMap.tsum_apply hg (toUnitTorus 2 x)
+      (tsum_apply hg (toUnitTorus 2 x)).symm
     _ = heatTorusContinuous hs f (toUnitTorus 2 x) := rfl
 
 /-- The classical `n`-th Fréchet derivative is obtained by differentiating

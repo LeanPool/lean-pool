@@ -34,14 +34,14 @@ abbrev aggregatedInventory
 
 theorem aggregatedInventory_leaf_count
     (x : InventoryState (DyadicNode L) m) (w : DyadicNode L) :
-    (aggregatedInventory x).count L w = x.1 w :=
+    (aggregatedInventory x).count L w = x.val w :=
   FD1D.HierarchicalDynamics.aggregatedInventory_leaf_count x w
 
 theorem aggregatedInventory_count
     (x : InventoryState (DyadicNode L) m)
     {d : ℕ} (hdL : d ≤ L) (v : DyadicNode d) :
     (aggregatedInventory x).count d v =
-      ∑ w ∈ leafBlock hdL v, x.1 w :=
+      ∑ w ∈ leafBlock hdL v, x.val w :=
   FD1D.HierarchicalDynamics.aggregatedInventory_count x hdL v
 
 /-- The v5 leaf deletion probabilities. -/
@@ -89,7 +89,7 @@ def kernel (a : ℝ) (ha : 0 < a) (hm : 0 < m) :
 theorem kernel_move_pos
     (a : ℝ) (ha : 0 < a) (hm : 0 < m)
     (x : InventoryState (DyadicNode L) m)
-    {deleted arrived : DyadicNode L} (hdeleted : 0 < x.1 deleted) :
+    {deleted arrived : DyadicNode L} (hdeleted : 0 < x.val deleted) :
     0 < kernel a ha hm x
       (InventoryState.move x deleted arrived) :=
   (deletionRule a ha hm).kernel_move_pos x hdeleted
@@ -129,7 +129,7 @@ theorem deletionMarginal_eq
 
 theorem aggregatedInventory_move_count
     (x : InventoryState (DyadicNode L) m)
-    {deleted arrived : DyadicNode L} (hdeleted : 0 < x.1 deleted)
+    {deleted arrived : DyadicNode L} (hdeleted : 0 < x.val deleted)
     {d : ℕ} (hdL : d ≤ L) (v : DyadicNode d) :
     (aggregatedInventory
         (InventoryState.move x deleted arrived)).count d v =
@@ -188,9 +188,9 @@ theorem kernel_expected_nodePotentialChange
           change
             (FD1D.HierarchicalDynamics.inBlock S deleted)
             (FD1D.HierarchicalDynamics.inBlock S arrived) := by
-    by_cases hdeleted : 0 < x.1 deleted
+    by_cases hdeleted : 0 < x.val deleted
     · rw [aggregatedInventory_move_count x hdeleted hdL v]
-    · have hempty : x.1 deleted = 0 := by omega
+    · have hempty : x.val deleted = 0 := by omega
       have hweight : deleteWeight deleted = 0 :=
         (deletionRule a ha hm).empty x deleted hempty
       simp [hweight]

@@ -180,7 +180,7 @@ theorem cascade_mass_sum_le_twice (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ)
     induction hG with
     | seed =>
       exact (mul_le_mul_of_nonneg_right (hF seed.level).2
-        (Finset.sum_nonneg fun v _ => (Buffer.birth_compMass_pos hq hΛ law v.1).le)).trans_eq
+        (Finset.sum_nonneg fun v _ => (Buffer.birth_compMass_pos hq hΛ law v.val).le)).trans_eq
           (one_mul _)
     | @step G G' hcascade hsucc ih =>
       have hstep : (∑ v, (G'.retained G.level Mn.H Mn.J).mass law v) ≤
@@ -218,10 +218,10 @@ theorem cascade_mass_sum_le_twice (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ)
         _ ≤ F G.level * ∑ v, G.mass law v := by
           rw [← mul_assoc]
           exact mul_le_mul_of_nonneg_right hfactor
-            (Finset.sum_nonneg fun v _ => (Buffer.birth_compMass_pos hq hΛ law v.1).le)
+            (Finset.sum_nonneg fun v _ => (Buffer.birth_compMass_pos hq hΛ law v.val).le)
         _ ≤ _ := ih
   have hn := Finset.sum_nonneg (fun v (_ : v ∈ (Finset.univ : Finset (CompIn G.comps))) =>
-    (Buffer.birth_compMass_pos hq hΛ law v.1).le)
+    (Buffer.birth_compMass_pos hq hΛ law v.val).le)
   have hh := mul_le_mul_of_nonneg_right (hF G.level).1 hn
   change 1 / 2 * (∑ v, G.mass law v) ≤ F G.level * (∑ v, G.mass law v) at hh
   linarith only [hh, hpot G hc]
@@ -278,33 +278,33 @@ theorem readout_norm_of_supported_square_rows {S S' : Finset Comp} {K : ℕ}
     (m : ℕ) (E η ρ C : ℝ) (hE : 0 ≤ E) (hC : 0 ≤ C)
     (π : CompIn S → ℝ) (σ : CompIn S' → ℝ)
     (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c)
-    (hparent : ∀ c : CompIn S', compParent m c.1 ∈ S)
+    (hparent : ∀ c : CompIn S', compParent m c.val ∈ S)
     (sel : CompIn S' → Prop) [DecidablePred sel]
     (hrow : ∀ v : CompIn S, ∑ c : CompIn S',
-      (if compParent m c.1 = v.1 ∧ sel c then
+      (if compParent m c.val = v.val ∧ sel c then
         (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ *
-          E ^ (η * (compWord m c.1).length) else 0) ^ 2 ≤ C ^ 2)
-    (X : ∀ c : CompIn S', TorusHk K (hr c.1.root))
+          E ^ (η * (compWord m c.val).length) else 0) ^ 2 ≤ C ^ 2)
+    (X : ∀ c : CompIn S', TorusHk K (hr c.val.root))
     (hzero : ∀ c, ¬sel c → X c = 0) :
     weightedNorm ρ π (fun _ => 1) (succReadout m E η K X) ≤
       C * weightedNorm ρ σ (fun _ => 1) X := by
   classical
-  let p : CompIn S' → CompIn S := fun c => ⟨compParent m c.1, hparent c⟩
+  let p : CompIn S' → CompIn S := fun c => ⟨compParent m c.val, hparent c⟩
   let z := fun c : CompIn S' => (Real.sqrt (σ c))⁻¹
   let w := fun v : CompIn S => (Real.sqrt (π v))⁻¹
   let β := fun c : CompIn S' =>
-    if sel c then w (p c) / z c * E ^ (η * (compWord m c.1).length) else 0
+    if sel c then w (p c) / z c * E ^ (η * (compWord m c.val).length) else 0
   let y := fun c => z c * Real.sqrt (factorialNormSq ρ (X c).val)
   have hs := parent_square_sum p β y C (fun v => by
     apply le_trans _ (hrow v)
     apply Finset.sum_le_sum
     intro c _
     by_cases hc : p c = v
-    · have hv : compParent m c.1 = v.1 := congrArg Subtype.val hc
+    · have hv : compParent m c.val = v.val := congrArg Subtype.val hc
       by_cases hs : sel c
       · simp only [hc, hv, hs, β, and_self, ↓reduceIte, w, z, le_refl]
       · simp only [hc, hv, hs, β, and_false, ↓reduceIte, le_refl]
-    · have hv : compParent m c.1 ≠ v.1 := fun h => hc (Subtype.ext h)
+    · have hv : compParent m c.val ≠ v.val := fun h => hc (Subtype.ext h)
       simp only [hc, hv, false_and, ↓reduceIte, le_refl])
   have hpoint (v : CompIn S) :
       (w v * Real.sqrt (factorialNormSq ρ (succReadout m E η K X v).val)) ^ 2 ≤
@@ -312,14 +312,14 @@ theorem readout_norm_of_supported_square_rows {S S' : Finset Comp} {K : ℕ}
     have hb := mul_le_mul_of_nonneg_left
       (FullLift.readout_factorial_amplitude m E η ρ hE X v)
       (inv_nonneg.mpr (Real.sqrt_nonneg (π v)))
-    have he : w v * (∑ c : CompIn S', if compParent m c.1 = v.1 then
-        E ^ (η * (compWord m c.1).length) * Real.sqrt (factorialNormSq ρ (X c).val)
+    have he : w v * (∑ c : CompIn S', if compParent m c.val = v.val then
+        E ^ (η * (compWord m c.val).length) * Real.sqrt (factorialNormSq ρ (X c).val)
         else 0) = ∑ c, if p c = v then β c * y c else 0 := by
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro c _
       by_cases hc : p c = v
-      · have hv : compParent m c.1 = v.1 := congrArg Subtype.val hc
+      · have hv : compParent m c.val = v.val := congrArg Subtype.val hc
         by_cases hs : sel c
         · simp only [hc, hv, hs, ↓reduceIte, β, y]
           dsimp only [z]
@@ -327,7 +327,7 @@ theorem readout_norm_of_supported_square_rows {S S' : Finset Comp} {K : ℕ}
         · simp only [hc, hv, hs, ↓reduceIte, β, y, hzero c hs,
             Submodule.coe_zero, CycleComparison.Coarse.factorialNormSq_zero_jet,
             Real.sqrt_zero, mul_zero]
-      · have hv : compParent m c.1 ≠ v.1 := fun h => hc (Subtype.ext h)
+      · have hv : compParent m c.val ≠ v.val := fun h => hc (Subtype.ext h)
         simp only [hc, hv, ↓reduceIte, mul_zero]
     exact (sq_le_sq₀ (mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _))
       (Real.sqrt_nonneg _)) (by rw [← he]; positivity)).mpr (hb.trans_eq he)
@@ -353,12 +353,12 @@ theorem readout_norm_of_square_rows {S S' : Finset Comp} {K : ℕ}
     (m : ℕ) (E η ρ C : ℝ) (hE : 0 ≤ E) (hC : 0 ≤ C)
     (π : CompIn S → ℝ) (σ : CompIn S' → ℝ)
     (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c)
-    (hparent : ∀ c : CompIn S', compParent m c.1 ∈ S)
+    (hparent : ∀ c : CompIn S', compParent m c.val ∈ S)
     (hrow : ∀ v : CompIn S, ∑ c : CompIn S',
-      (if compParent m c.1 = v.1 then
+      (if compParent m c.val = v.val then
         (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ *
-          E ^ (η * (compWord m c.1).length) else 0) ^ 2 ≤ C ^ 2)
-    (X : ∀ c : CompIn S', TorusHk K (hr c.1.root)) :
+          E ^ (η * (compWord m c.val).length) else 0) ^ 2 ≤ C ^ 2)
+    (X : ∀ c : CompIn S', TorusHk K (hr c.val.root)) :
     weightedNorm ρ π (fun _ => 1) (succReadout m E η K X) ≤
       C * weightedNorm ρ σ (fun _ => 1) X := by
   classical
@@ -376,32 +376,32 @@ open FullLift
 private theorem word_row_price {m : ℕ} (hm : 1 ≤ m) {A : Finset WordLetter}
     {J : ℕ} {S S' : Finset Comp} (hold : ∀ v ∈ S, ∀ e ∈ v.births, m ≤ e.scale)
     (hsub : S' ⊆ succExtComps m A J S) (b : CompIn S' → ℝ) (a : ℝ)
-    (v : Comp) (hentry : ∀ c : CompIn S', compParent m c.1 = v →
-      b c ^ 2 ≤ if compWord m c.1 = [] then 1 else a ^ 2) :
-    (∑ c : CompIn S', if compParent m c.1 = v then b c ^ 2 else 0) ≤
+    (v : Comp) (hentry : ∀ c : CompIn S', compParent m c.val = v →
+      b c ^ 2 ≤ if compWord m c.val = [] then 1 else a ^ 2) :
+    (∑ c : CompIn S', if compParent m c.val = v then b c ^ 2 else 0) ≤
       1 + (wordsUpTo A (J + 1)).card * a ^ 2 := by
   classical
-  let s := (Finset.univ : Finset (CompIn S')).filter (fun c => compParent m c.1 = v)
+  let s := (Finset.univ : Finset (CompIn S')).filter (fun c => compParent m c.val = v)
   let W := wordsUpTo A (J + 1)
-  have hinj : Set.InjOn (fun c : CompIn S' => compWord m c.1) ↑s := by
+  have hinj : Set.InjOn (fun c : CompIn S' => compWord m c.val) ↑s := by
     intro c hc d hd hword
-    change compWord m c.1 = compWord m d.1 at hword
+    change compWord m c.val = compWord m d.val at hword
     apply Subtype.ext
     have hcp := (Finset.mem_filter.mp hc).2
     have hdp := (Finset.mem_filter.mp hd).2
     calc
-      c.1 = succComp m v (compWord m c.1) := by
-        rw [← hcp]; exact (succComp_parent_word m c.1).symm
-      _ = succComp m v (compWord m d.1) := by rw [hword]
-      _ = d.1 := by rw [← hdp]; exact succComp_parent_word m d.1
-  have him : s.image (fun c => compWord m c.1) ⊆ insert [] W := by
+      c.val = succComp m v (compWord m c.val) := by
+        rw [← hcp]; exact (succComp_parent_word m c.val).symm
+      _ = succComp m v (compWord m d.val) := by rw [hword]
+      _ = d.val := by rw [← hdp]; exact succComp_parent_word m d.val
+  have him : s.image (fun c => compWord m c.val) ⊆ insert [] W := by
     intro t ht
     obtain ⟨c, _, rfl⟩ := Finset.mem_image.mp ht
-    exact readout_word_mem hm hold (hsub c.2)
+    exact readout_word_mem hm hold (hsub c.property)
   have hs := Finset.sum_le_sum_of_injOn
     (f := fun c : CompIn S' => b c ^ 2)
     (g := fun t => if t = [] then (1 : ℝ) else a ^ 2)
-    (fun c : CompIn S' => compWord m c.1)
+    (fun c : CompIn S' => compWord m c.val)
     hinj him (fun c hc => hentry c (Finset.mem_filter.mp hc).2)
     (fun t _ _ => by split_ifs <;> positivity)
   have hnil : [] ∉ W := by
@@ -426,12 +426,12 @@ theorem birth_readout_near_identity {q : ℝ} {Λ m : ℕ} (hq : 1 < q) (hΛ : 1
     (hm : 1 ≤ m) (law : BirthLaw) (hcH : law.cH ≤ 1) (hη : 0 ≤ law.eta0)
     {A : Finset WordLetter} {J : ℕ} {S S' : Finset Comp}
     (hold : ∀ v ∈ S, ∀ e ∈ v.births, m ≤ e.scale) (hsub : S' ⊆ succExtComps m A J S)
-    (K : ℕ) (ρ : ℝ) (X : ∀ c : CompIn S', TorusHk K (hr c.1.root)) :
-    weightedNorm ρ (fun v : CompIn S => compMass q Λ law v.1) (fun _ => 1)
+    (K : ℕ) (ρ : ℝ) (X : ∀ c : CompIn S', TorusHk K (hr c.val.root)) :
+    weightedNorm ρ (fun v : CompIn S => compMass q Λ law v.val) (fun _ => 1)
         (succReadout m (ocEpsilon q Λ (m - 1)) law.eta0 K X) ≤
       (1 + Real.sqrt (wordsUpTo A (J + 1)).card *
         ocEpsilon q Λ (m - 1) ^ (law.eta0 + law.etaB / 2)) *
-          weightedNorm ρ (fun c : CompIn S' => compMass q Λ law c.1) (fun _ => 1) X := by
+          weightedNorm ρ (fun c : CompIn S' => compMass q Λ law c.val) (fun _ => 1) X := by
   let E := ocEpsilon q Λ (m - 1)
   let a := E ^ (law.eta0 + law.etaB / 2)
   let Tw : ℝ := (wordsUpTo A (J + 1)).card
@@ -439,37 +439,37 @@ theorem birth_readout_near_identity {q : ℝ} {Λ m : ℕ} (hq : 1 < q) (hΛ : 1
   have hTw : 0 ≤ Tw := Nat.cast_nonneg _
   apply readout_norm_of_square_rows m E law.eta0 ρ (1 + Real.sqrt Tw * a)
     (Scales.epsilon_basic hq hΛ).1.le (by positivity)
-    _ _ (fun v => Buffer.birth_compMass_pos hq hΛ law v.1)
-    (fun c => Buffer.birth_compMass_pos hq hΛ law c.1)
-    (fun c => readout_parent_mem hm hold (hsub c.2)) _ X
+    _ _ (fun v => Buffer.birth_compMass_pos hq hΛ law v.val)
+    (fun c => Buffer.birth_compMass_pos hq hΛ law c.val)
+    (fun c => readout_parent_mem hm hold (hsub c.property)) _ X
   intro v
-  let b := fun c : CompIn S' => (Real.sqrt (compMass q Λ law v.1))⁻¹ /
-    (Real.sqrt (compMass q Λ law c.1))⁻¹ * E ^ (law.eta0 * (compWord m c.1).length)
-  have hs := word_row_price hm hold hsub b a v.1 (by
+  let b := fun c : CompIn S' => (Real.sqrt (compMass q Λ law v.val))⁻¹ /
+    (Real.sqrt (compMass q Λ law c.val))⁻¹ * E ^ (law.eta0 * (compWord m c.val).length)
+  have hs := word_row_price hm hold hsub b a v.val (by
     intro c hpar
-    by_cases ht : compWord m c.1 = []
-    · have heq : c.1 = v.1 := by
+    by_cases ht : compWord m c.val = []
+    · have heq : c.val = v.val := by
         calc
-          c.1 = succComp m (compParent m c.1) (compWord m c.1) :=
-            (succComp_parent_word m c.1).symm
-          _ = compParent m c.1 := by simp only [ht, succComp, ↓reduceDIte]
-          _ = v.1 := hpar
+          c.val = succComp m (compParent m c.val) (compWord m c.val) :=
+            (succComp_parent_word m c.val).symm
+          _ = compParent m c.val := by simp only [ht, succComp, ↓reduceDIte]
+          _ = v.val := hpar
       have hmass := congrArg (compMass q Λ law) heq
       simp only [b, ht, List.length_nil, Nat.cast_zero, mul_zero, Real.rpow_zero,
         mul_one, hmass, div_self (inv_ne_zero (ne_of_gt (Real.sqrt_pos.mpr
-          (Buffer.birth_compMass_pos hq hΛ law v.1)))), one_pow, ↓reduceIte, le_refl]
+          (Buffer.birth_compMass_pos hq hΛ law v.val)))), one_pow, ↓reduceIte, le_refl]
     · rw [ite_eq_right ht]
       have hb : b c ≤ a := by
         dsimp only [b, a, E]
         rw [← hpar]
-        exact fresh_readout_entry_le hq hΛ law hcH hη m c.1 ht
+        exact fresh_readout_entry_le hq hΛ law hcH hη m c.val ht
       have hb0 : 0 ≤ b c := mul_nonneg
         (div_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _))
           (inv_nonneg.mpr (Real.sqrt_nonneg _)))
         (Real.rpow_nonneg (Scales.epsilon_basic hq hΛ).1.le _)
       exact (sq_le_sq₀ hb0 ha).mpr hb)
   have hs' : (∑ c : CompIn S',
-      (if compParent m c.1 = v.1 then b c else 0) ^ 2) ≤ 1 + Tw * a ^ 2 := by
+      (if compParent m c.val = v.val then b c else 0) ^ 2) ≤ 1 + Tw * a ^ 2 := by
     simpa only [ite_pow, zero_pow (by decide : 2 ≠ 0)] using hs
   apply hs'.trans
   have hsqrt := Real.sq_sqrt hTw
@@ -530,42 +530,43 @@ theorem retained_trace_exists_bounded {D : OCData} {Dm j₀ k R : ℕ} {bw ρ : 
     (law : BirthLaw) (G Gr : GenStage D hr Dm bw j₀) (hST : G.comps ⊆ Gr.comps)
     (m p : ℕ) (tp : ℝ) (horder : k + 2 * p ≤ R) (hρ : 0 < ρ)
     (hM : fbCovConst ρ (covPrimitive D m tp) R ≤ 1)
-    (Z : ∀ v : CompIn G.comps, TorusHk R (hr v.1.root)) :
-    ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.1.root),
+    (Z : ∀ v : CompIn G.comps, TorusHk R (hr v.val.root)) :
+    ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.val.root),
       IsRetainedTrace G Gr m p tp Z Y0 ∧
-      ∀ w : Comp → ℝ, (∀ v : CompIn G.comps, 0 < G.mass law v / w v.1 ^ 2) →
-        weightedNorm ρ (Gr.mass law) (fun v => w v.1) Y0 ≤
-          ((p : ℝ) + 1) * weightedNorm ρ (G.mass law) (fun v => w v.1) Z := by
+      ∀ w : Comp → ℝ, (∀ v : CompIn G.comps, 0 < G.mass law v / w v.val ^ 2) →
+        weightedNorm ρ (Gr.mass law) (fun v => w v.val) Y0 ≤
+          ((p : ℝ) + 1) * weightedNorm ρ (G.mass law) (fun v => w v.val) Z := by
   classical
   let W (v : CompIn G.comps) := covariance_trace_exists horder hρ (covPrimitive D m tp) hM (Z v)
-  let Y0 (v : CompIn Gr.comps) : TorusHk k (hr v.1.root) :=
-    if hv : v.1 ∈ G.comps then Classical.choose (W ⟨v.1, hv⟩) else 0
+  let Y0 (v : CompIn Gr.comps) : TorusHk k (hr v.val.root) :=
+    if hv : v.val ∈ G.comps then Classical.choose (W ⟨v.val, hv⟩) else 0
   have htrace : IsRetainedTrace G Gr m p tp Z Y0 := by
     constructor
     · intro v hv
       simp only [Y0, hv, ↓reduceDIte]
-      exact (Classical.choose_spec (W ⟨v.1, hv⟩)).1
+      exact (Classical.choose_spec (W ⟨v.val, hv⟩)).1
     · intro v hv
       simp only [Y0, hv, ↓reduceDIte]
   refine ⟨Y0, htrace, ?_⟩
   intro w hπ
   unfold GenStage.mass
   rw [weightedNorm_own_components hST D.q ρ D.Λ law w Y0 htrace.2]
-  have hv (v : CompIn G.comps) : factorialNormSq ρ (Y0 ⟨v.1, hST v.2⟩).val ≤
+  have hv (v : CompIn G.comps) : factorialNormSq ρ (Y0 ⟨v.val, hST v.property⟩).val ≤
       ((p : ℝ) + 1) ^ 2 * factorialNormSq ρ (Z v).val := by
     have hb := (Classical.choose_spec (W v)).2
     have hb2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hb 2
-    simpa only [Y0, v.2, ↓reduceDIte, mul_pow, Real.sq_sqrt (factorialNormSq_nonneg _ _)] using hb2
-  have hs : massNormSq ρ (fun v => G.mass law v / w v.1 ^ 2)
-      (fun v => (Y0 ⟨v.1, hST v.2⟩).val) ≤
-      ((p : ℝ) + 1) ^ 2 * massNormSq ρ (fun v => G.mass law v / w v.1 ^ 2)
+    simpa only [Y0, v.property, ↓reduceDIte, mul_pow, Real.sq_sqrt
+      (factorialNormSq_nonneg _ _)] using hb2
+  have hs : massNormSq ρ (fun v => G.mass law v / w v.val ^ 2)
+      (fun v => (Y0 ⟨v.val, hST v.property⟩).val) ≤
+      ((p : ℝ) + 1) ^ 2 * massNormSq ρ (fun v => G.mass law v / w v.val ^ 2)
         (fun v => (Z v).val) := by
     unfold massNormSq
     rw [Finset.mul_sum]
     apply Finset.sum_le_sum
     intro v _
     calc
-      _ ≤ (G.mass law v / w v.1 ^ 2)⁻¹ *
+      _ ≤ (G.mass law v / w v.val ^ 2)⁻¹ *
           (((p : ℝ) + 1) ^ 2 * factorialNormSq ρ (Z v).val) :=
         mul_le_mul_of_nonneg_left (hv v) (inv_nonneg.mpr (hπ v).le)
       _ = _ := by ring
@@ -595,12 +596,12 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem native_reg_solution_homogeneous_contraction (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1))
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)))
+      ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = G.sysS P seedK freshK φ₀ hφ₀)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
@@ -608,10 +609,10 @@ theorem native_reg_solution_homogeneous_contraction (P : ProvParams) (seedK fres
     (hjets : ∀ t ∈ Set.Icc a b, ∀ l, 1 ≤ l → l ≤ k → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
     ∀ t ∈ Set.Icc a b,
@@ -622,7 +623,7 @@ theorem native_reg_solution_homogeneous_contraction (P : ProvParams) (seedK fres
     f U W Y hsol
   have hforced' : IsCoupledWeakSolutionTorus ν a b (streamVel φ) 0 (fun _ => k)
       AVRegularity.KernelEnergy.TorusKernelOperator.noLocalCoefficient f
-      (fun v t => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) + R.carrierFlux W v t)
+      (fun v t => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) + R.carrierFlux W v t)
       (fun _ _ => 0) U W := by
     simpa only [zero_add] using hforced
   obtain ⟨hv, hp, hd, ⟨V, hV⟩, hm⟩ := Buffer.stream_kernel_drift_data hφ a b
@@ -661,12 +662,12 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 def NativeEnergyOperatorAt (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     (a b ρ ν : ℝ) (k : ℕ) (π : CompIn G.comps → ℝ) : Prop :=
-  ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm,
+  ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν k Dm,
     R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.1) ∧
+      (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val) ∧
     R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
+      ContinuousLinearMap.id ℝ (hr u.val.root)) ∧
     R.S = G.sysS P seedK freshK φ₀ hφ₀ ∧ R.π = π
 
 /-- Both weights share the same solution; the marked order-zero contraction is applied
@@ -687,7 +688,7 @@ theorem retained_solution_clauses_of_operators
     (hjets : ∀ t ∈ Set.Icc a b, ∀ l, 1 ≤ l → l ≤ k → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel (D.Φ (m - 1)) t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (Y0 : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
+    (Y0 : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
     (hinit : ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = G.marker law →
       weightedNorm (rhoEnh D cr m) (G.mass law) w Y0 ≤ C * Ain)
     (hnear : weightedNorm 1 (G.mass law) (G.marker law)
@@ -705,7 +706,7 @@ theorem retained_solution_clauses_of_operators
   obtain ⟨Rw, hB, hC, hS, hπ⟩ := hop w hw
   have he := native_reg_solution_homogeneous_contraction P seedK freshK φ₀ hφ₀ G
     Rw hB hC hS hφ α B lam hα hBdrift hlam hsmall hstrain hjets Y0 U W Y hsol t ht
-  have hsq (Z : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root)) :
+  have hsq (Z : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root)) :
       weightedNorm (rhoEnh D cr m) (G.mass law) w Z ^ 2 =
         massNormSq (rhoEnh D cr m) Rw.π (fun v => (Z v).val) := by
     unfold weightedNorm

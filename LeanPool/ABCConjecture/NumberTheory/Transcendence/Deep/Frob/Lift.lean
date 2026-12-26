@@ -222,25 +222,25 @@ lemma term_surjective : Surjective i.term :=
     | inl a => obtain ⟨b, rfl⟩ := h.surj a; exact ⟨.inl b, rfl⟩
     | inr m => obtain ⟨n, rfl⟩ := h.map_surjective m; exact ⟨.inr n, rfl⟩
 
-lemma unitOneAdd (δ : RingHom.ker i.ring) : IsUnit (1 + δ.1) :=
-  (h.nil _ δ.2).isUnit_one_add
+lemma unitOneAdd (δ : RingHom.ker i.ring) : IsUnit (1 + δ.val) :=
+  (h.nil _ δ.property).isUnit_one_add
 
 /-- Unit in the log structure reducing to 1. -/
 def twist (δ : RingHom.ker i.ring) : T.M := h.tlog.unit (h.unitOneAdd δ).unit
 
 @[simp]
-lemma α_twist (δ : RingHom.ker i.ring) : T.α (h.twist δ) = 1 + δ.1 :=
+lemma α_twist (δ : RingHom.ker i.ring) : T.α (h.twist δ) = 1 + δ.val :=
   h.tlog.α_unit _
 
 lemma twist_ext (δ : RingHom.ker i.ring) {m : T.M}
-    (hm : T.α m = 1 + δ.1) : m = h.twist δ := h.tlog.eq_unit hm
+    (hm : T.α m = 1 + δ.val) : m = h.twist δ := h.tlog.eq_unit hm
 
 @[simp] lemma twist_zero : h.twist 0 = 1 := (h.twist_ext _ (by simp)).symm
 
 @[simp] lemma map_twist (δ : RingHom.ker i.ring) : i.map (h.twist δ) = 1 :=
   (h.slog.inj (x := 1) (by simp) (by
     change S.α 1 = S.α _
-    rw [i.comm, h.α_twist, map_add, RingHom.mem_ker.mp δ.2]
+    rw [i.comm, h.α_twist, map_add, RingHom.mem_ker.mp δ.property]
     simp)).symm
 
 lemma twist_injective : Injective h.twist := by
@@ -277,7 +277,7 @@ lemma shift_inr (m : T.M) (δ : RingHom.ker i.ring) :
 @[simp]
 lemma term_shift (z : T.Term) (δ : RingHom.ker i.ring) :
     i.term (h.shift z δ) = i.term z := by
-  cases z <;> simp [RingHom.mem_ker.mp δ.2]
+  cases z <;> simp [RingHom.mem_ker.mp δ.property]
 
 lemma shift_injective (z : T.Term) : Injective (h.shift z) := by
   have := h.cancel

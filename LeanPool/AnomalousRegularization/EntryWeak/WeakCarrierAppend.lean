@@ -753,7 +753,7 @@ theorem independent_fderiv_parameter_stronglyMeasurable (f : T → Vec d → E)
   have hS : Continuous S := by
     apply continuous_finsetSum
     intro q _
-    exact (ContinuousLinearMap.smulRightL ℝ (Vec d) E
+    exact (StrongDual.smulRightL ℝ (Vec d) E
       (ContinuousLinearMap.proj q)).continuous.comp (continuous_apply q)
   have hv : StronglyMeasurable (fun t (q : Fin d) => fderiv ℝ (f t) x (basisVec q)) :=
     (measurable_pi_iff.mpr (fun q => fderiv_apply_parameter_measurable f hm hd x (basisVec

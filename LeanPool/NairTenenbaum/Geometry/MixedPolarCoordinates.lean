@@ -50,14 +50,14 @@ theorem exists_mixedPolarCoordinates (x : mixedSpace K) :
   apply Prod.ext
   · ext w
     change (if σ w then normAtAllPlaces x w else -normAtAllPlaces x w) = x.1 w
-    rw [normAtAllPlaces_apply, normAtPlace_apply_of_isReal w.2, Real.norm_eq_abs]
+    rw [normAtAllPlaces_apply, normAtPlace_apply_of_isReal w.property, Real.norm_eq_abs]
     by_cases hw : 0 ≤ x.1 w
     · simp [σ, hw, abs_of_nonneg hw]
     · simp [σ, hw, abs_of_neg (lt_of_not_ge hw)]
   · ext w
     change (normAtAllPlaces x w : ℂ) *
       Complex.exp (((2 * a w - 1) * Real.pi : ℝ) * Complex.I) = x.2 w
-    rw [normAtAllPlaces_apply, normAtPlace_apply_of_isComplex w.2]
+    rw [normAtAllPlaces_apply, normAtPlace_apply_of_isComplex w.property]
     have HE : (2 * a w - 1) * Real.pi = Complex.arg (x.2 w) := by
       dsimp [a]
       field_simp

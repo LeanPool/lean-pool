@@ -262,7 +262,7 @@ instance (a b : NatOrdinal.{u}) : Small.{u} (Set.Ioo a b) := Ordinal.small_Ioo a
 instance (a b : NatOrdinal.{u}) : Small.{u} (Set.Ioc a b) := Ordinal.small_Ioc a b
 
 instance : IsEmpty (Set.Iio (0 : NatOrdinal)) where
-  false x := (not_lt_zero x.1) x.2
+  false x := (not_lt_zero x.val) x.property
 instance : Unique (Set.Iio (1 : NatOrdinal)) := Ordinal.uniqueIioOne
 
 @[simp]
@@ -298,7 +298,7 @@ variable {a b c d a' b' c' : NatOrdinal.{u}}
 /-! ### Natural addition -/
 
 private def add (a b : NatOrdinal.{u}) : NatOrdinal.{u} :=
-  max (⨆ x : Iio a, succ (add x.1 b)) (⨆ x : Iio b, succ (add a x.1))
+  max (⨆ x : Iio a, succ (add x.val b)) (⨆ x : Iio b, succ (add a x.val))
 termination_by (a, b)
 decreasing_by all_goals cases x; decreasing_tactic
 
@@ -314,7 +314,7 @@ corresponding coefficients in the Cantor normal forms of `a` and `b`. -/
 scoped notation:65 x:65 "+ₒ" y:66 => of (val x + val y)
 
 theorem add_def (a b : NatOrdinal) :
-    a + b = max (⨆ x : Iio a, succ (x.1 + b)) (⨆ x : Iio b, succ (a + x.1)) := by
+    a + b = max (⨆ x : Iio a, succ (x.val + b)) (⨆ x : Iio b, succ (a + x.val)) := by
   change add .. = _
   rw [add]
   rfl
@@ -345,14 +345,14 @@ private theorem add_comm' (a b : NatOrdinal) : a + b = b + a := by
 termination_by (a, b)
 
 private theorem add_zero' (a : NatOrdinal) : a + 0 = a := by
-  rw [add_def, ciSup_of_empty fun _ : Iio 0 ↦ _, max_bot_right]
+  rw [add_def, iSup_of_empty fun _ : Iio 0 ↦ _, max_bot_right]
   convert iSup_succ a with x
   cases x
   exact add_zero' _
 termination_by a
 
 private theorem iSup_add_of_monotone (f : NatOrdinal.{u} → NatOrdinal.{u}) (h : Monotone f) :
-    ⨆ x : Iio (a + b), f x = max (⨆ a' : Iio a, f (a'.1 + b)) (⨆ b' : Iio b, f (a + b'.1)) := by
+    ⨆ x : Iio (a + b), f x = max (⨆ a' : Iio a, f (a'.val + b)) (⨆ b' : Iio b, f (a + b'.val)) := by
   apply (max_le _ _).antisymm'
   · rw [iSup_le_iff]
     rintro ⟨i, hi⟩

@@ -328,8 +328,8 @@ theorem ideal_total_of_isFGCRing (hR : IsFGCRing R) (I J : Ideal R) : I ≤ J �
   by_contra hcon
   push Not at hcon
   obtain ⟨hIJ, hJI⟩ := hcon
-  obtain ⟨p, hpI, hpJ⟩ := IsConcreteLE.not_le_iff_exists.mp hIJ
-  obtain ⟨q, hqJ, hqI⟩ := IsConcreteLE.not_le_iff_exists.mp hJI
+  obtain ⟨p, hpI, hpJ⟩ := not_le_iff_exists_mem_notMem.mp hIJ
+  obtain ⟨q, hqJ, hqI⟩ := not_le_iff_exists_mem_notMem.mp hJI
   rcases dvd_total_of_isFGCRing hR p q with ⟨k, hk⟩ | ⟨k, hk⟩
   · exact hqI (hk ▸ I.mul_mem_right k hpI)
   · exact hpJ (hk ▸ J.mul_mem_right k hqJ)

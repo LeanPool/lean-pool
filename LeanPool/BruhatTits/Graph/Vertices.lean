@@ -61,11 +61,11 @@ lemma inv_mk (L M : BruhatTits.Lattice R) :
   rfl
 
 lemma inv_symm (L M : Vertices R) : inv L M = inv M L := by
-  refine Quotient.inductionOn₂' L M (fun L M ↦ ?_)
+  refine Quotient.inductionOn₂ L M (fun L M ↦ ?_)
   simpa only [inv_mk] using dist_symm L M
 
 lemma inv_self (L : Vertices R) : inv L L = 0 := by
-  refine Quotient.inductionOn' L (fun L ↦ ?_)
+  refine Quotient.inductionOn L (fun L ↦ ?_)
   simp
 
 open Pointwise
@@ -75,7 +75,7 @@ lemma exists_repr_inv_of_fixed (M : Lattice R) (y : Vertices R) :
     ∃ (ϖ : R) (_ : Irreducible ϖ) (L : Lattice R)
       (bM : Basis (Fin 2) R M.M) (bL : Basis (Fin 2) R L.M),
       ⟦L⟧ = y ∧ bL 0 = ϖ ^ (inv ⟦M⟧ y) • (bM 0).val ∧ bL 1 = (bM 1).val := by
-  refine Quotient.inductionOn' y (fun L ↦ ?_)
+  refine Quotient.inductionOn y (fun L ↦ ?_)
   obtain ⟨ϖ, bM, bL, f, hϖ, _, hrep, hdiff⟩ := exists_repr_dist M L
   have hϖ' : ϖ.val ≠ 0 := by simpa using hϖ.ne_zero
   let L' : Lattice R := (Units.mk0 ϖ.val hϖ') ^ (- f 1) • L
@@ -98,7 +98,7 @@ lemma exists_repr_inv (x y : Vertices R) :
     ∃ (ϖ : R) (_ : Irreducible ϖ) (M L : Lattice R)
       (bM : Basis (Fin 2) R M.M) (bL : Basis (Fin 2) R L.M),
       ⟦M⟧ = x ∧ ⟦L⟧ = y ∧ bL 0 = ϖ ^ (inv x y) • (bM 0).val ∧ bL 1 = (bM 1).val := by
-  refine Quotient.inductionOn' x (fun M ↦ ?_)
+  refine Quotient.inductionOn x (fun M ↦ ?_)
   obtain ⟨ϖ, hϖ, L, bM, bL, hL, hbL₀, hbL₁⟩ := exists_repr_inv_of_fixed M y
   use ϖ, hϖ, M, L, bM, bL
 
@@ -119,7 +119,7 @@ lemma exists_repr_dist' (M L : Lattice R) :
 lemma exists_repr_inv'_of_fixed (M : Lattice R) (L : Vertices R) :
     ∃ (ϖ : R) (hϖ : Irreducible ϖ) (b : Basis (Fin 2) K (Fin 2 → K)),
       b.toLattice = M ∧ ⟦(b.ntwist₂ hϖ (inv ⟦M⟧ L) 0).toLattice⟧ = L := by
-  refine Quotient.inductionOn' L (fun L ↦ ?_)
+  refine Quotient.inductionOn L (fun L ↦ ?_)
   obtain ⟨ϖ, hϖ, L', bM, bL, hL, h0, h1⟩ := exists_repr_inv_of_fixed M ⟦L⟧
   have hML : bM.fromLattice.ntwist₂ hϖ (inv ⟦M⟧ (Quotient.mk'' L)) 0 = bL.fromLattice := by
     ext i : 1
@@ -136,7 +136,7 @@ lemma exists_repr_inv'_of_fixed (M : Lattice R) (L : Vertices R) :
 lemma exists_repr_inv' (M L : Vertices R) :
     ∃ (ϖ : R) (hϖ : Irreducible ϖ) (b : Basis (Fin 2) K (Fin 2 → K)),
       ⟦b.toLattice⟧ = M ∧ ⟦(b.ntwist₂ hϖ (inv M L) 0).toLattice⟧ = L := by
-  refine Quotient.inductionOn' M (fun M ↦ ?_)
+  refine Quotient.inductionOn M (fun M ↦ ?_)
   obtain ⟨ϖ, hϖ, b, rfl, hL⟩ := exists_repr_inv'_of_fixed M L
   use ϖ, hϖ, b
 
@@ -251,7 +251,7 @@ lemma eq_iff (M L : Vertices R) : M = L ↔ inv M L = 0 := by
   constructor
   · rintro rfl
     exact inv_self M
-  · refine Quotient.inductionOn₂' M L (fun M L ↦ ?_)
+  · refine Quotient.inductionOn₂ M L (fun M L ↦ ?_)
     intro h
     simp only [inv_mk] at h
     apply Quotient.sound

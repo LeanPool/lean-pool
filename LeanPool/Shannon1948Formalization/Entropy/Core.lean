@@ -51,13 +51,13 @@ This keeps API signatures clean (no separate `IsProbDist` assumptions everywhere
 abbrev ProbDist (α : Type) [Fintype α] := {p : α → ℝ // IsProbDist p}
 
 instance {α : Type} [Fintype α] : CoeFun (ProbDist α) (fun _ => α → ℝ) where
-  coe p := p.1
+  coe p := p.val
 
 lemma prob_nonneg {α : Type} [Fintype α] (p : ProbDist α) (a : α) : 0 ≤ p a :=
-  p.2.1 a
+  p.property.1 a
 
 lemma prob_sum_eq_one {α : Type} [Fintype α] (p : ProbDist α) : (∑ a, p a) = 1 :=
-  p.2.2
+  p.property.2
 
 lemma prob_le_one {α : Type} [Fintype α] (p : ProbDist α) (a : α) : p a ≤ 1 :=
   (prob_sum_eq_one p) ▸ Finset.single_le_sum (fun b _ => prob_nonneg p b) (Finset.mem_univ a)
@@ -73,7 +73,7 @@ This avoids `n + 1` index gymnastics when formalizing Appendix 2.
 -/
 def uniformPNat (n : ℕ+) : ProbDist (Fin n) :=
   ⟨fun _ => 1 / (n : ℝ), fun _ => by positivity,
-    by simp [Finset.card_univ, show (n : ℝ) ≠ 0 by exact_mod_cast Nat.ne_of_gt n.2]⟩
+    by simp [Finset.card_univ, show (n : ℝ) ≠ 0 by exact_mod_cast Nat.ne_of_gt n.property]⟩
 
 /-- Composite distribution for a two-stage random choice. -/
 def composeProb

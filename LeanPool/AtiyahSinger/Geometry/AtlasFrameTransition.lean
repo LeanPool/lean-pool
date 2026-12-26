@@ -40,7 +40,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M]
 def coordChangeL (e f : A.Index) (x : M) :
     EuclideanSpace ℂ (Fin (A.rank e)) →L[ℂ] EuclideanSpace ℂ (Fin (A.rank f)) :=
   ∑ a : Fin (A.rank e),
-    ContinuousLinearMap.smulRightL ℂ
+    ContinuousLinearMap.smulRightL ℂ ℂ ℂ
       (EuclideanSpace ℂ (Fin (A.rank e))) (EuclideanSpace ℂ (Fin (A.rank f)))
       ((ContinuousLinearMap.proj a).comp
         (EuclideanSpace.equiv (Fin (A.rank e)) ℂ).toContinuousLinearMap)
@@ -58,7 +58,7 @@ theorem contMDiffOn_coordChangeL (e f : A.Index) :
   let ew := EuclideanSpace.equiv (Fin (A.rank f)) ℂ
   have hvec := (ew.symm.toContinuousLinearMap.restrictScalars ℝ).contMDiff.comp_contMDiffOn
     (A.contMDiffOn_coordChange e f a)
-  exact ((ContinuousLinearMap.smulRightL ℂ
+  exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ
     (EuclideanSpace ℂ (Fin (A.rank e))) (EuclideanSpace ℂ (Fin (A.rank f)))
     ((ContinuousLinearMap.proj a).comp
       (EuclideanSpace.equiv (Fin (A.rank e)) ℂ).toContinuousLinearMap)).restrictScalars ℝ).contMDiff
@@ -91,16 +91,16 @@ theorem coordChangeL_apply (e f : A.Index) (x : M)
       (A.frameLinearEquiv f x hx.2) ((A.frameLinearEquiv e x hx.1).symm (Pi.single a 1)) =
         (A.chart f ((A.chart e).toPartialEquiv.symm (x, Pi.single a 1))).2 := by
     change (A.chart f ⟨x, cast (congrArg E ((A.chart e).proj_symm_apply' hx.1))
-      ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).2⟩).2 = _
+      ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).snd⟩).2 = _
     have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
       ((A.chart e).proj_symm_apply' (x := Pi.single a 1) hx.1)
-      ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).2
+      ((A.chart e).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).snd
     exact congrArg (fun z : TotalSpace Unit E ↦ (A.chart f z).2) hpoint
   simp only [hcolumn] at hexpand
   change ew.symm ((A.chart f ⟨x, v⟩).2) =
     A.coordChangeL e f x (ev.symm ((A.chart e ⟨x, v⟩).2))
   have hcoord : A.coordChangeL e f x = ∑ a : Fin (A.rank e),
-      ContinuousLinearMap.smulRightL ℂ
+      ContinuousLinearMap.smulRightL ℂ ℂ ℂ
         (EuclideanSpace ℂ (Fin (A.rank e))) (EuclideanSpace ℂ (Fin (A.rank f)))
         ((ContinuousLinearMap.proj a).comp ev.toContinuousLinearMap)
         (ew.symm ((A.chart f ((A.chart e).toPartialEquiv.symm (x, Pi.single a 1))).2)) := rfl

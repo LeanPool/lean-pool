@@ -59,7 +59,7 @@ private lemma hasDisjointPaths_of_edgeSet_eq_empty [Finite V] (K : SimpleGraph V
     rwa [← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
   let e := (Fintype.equivFin ↥(A ∩ B)).symm
   let v : Fin k → ↥(A ∩ B) := fun i ↦ e (Fin.castLE hcard i)
-  refine ⟨fun i ↦ ⟨(v i).1, (v i).1, .nil, .nil, (v i).2.1, (v i).2.2⟩, ?_⟩
+  refine ⟨fun i ↦ ⟨(v i).val, (v i).val, .nil, .nil, (v i).property.1, (v i).property.2⟩, ?_⟩
   intro i j hij
   rw [Set.disjoint_left]
   intro z hzi hzj

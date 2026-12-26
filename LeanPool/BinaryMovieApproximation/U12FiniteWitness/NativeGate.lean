@@ -73,10 +73,11 @@ private theorem silent_off (t : ℝ) (x y : Site A) (h : x.1 ≠ y.1) :
 include rate alt in
 private theorem native_density (s : ℝ) (x : Inside d) (y : Site A) :
     escapeK C d s x y =
-      silent A s (hazardVec A) x * A.reg x.1.1.1 y.1.1 * A.entry y.1.1 y.1.2 y.2 := by
+      silent A s (hazardVec A) x * A.reg x.val.1.1 y.1.1 * A.entry y.1.1 y.1.2 y.2 := by
   classical
   by_cases hc : d y = true
-  · rw [escape_same C d s x y hc, alt x.1.1.1 y.1.1 (x.property.trans hc.symm), mul_zero, zero_mul]
+  · rw [escape_same C d s x y hc, alt x.val.1.1 y.1.1 (x.property.trans hc.symm),
+      mul_zero, zero_mul]
   · have hy : d y = false := by cases he : d y <;> simp_all
     have sector (i j : Inside d) : killedQ (priorPass C d) i j = Sblock A i j := by
       change (priorPass C d).q i j - (if i = j then loss (priorPass C d) i else 0) = _
@@ -91,7 +92,7 @@ private theorem native_density (s : ℝ) (x : Inside d) (y : Site A) :
         rw [generator_entry]
         simp only [full, exits, rate]
       rw [hfull, full_split, Matrix.add_apply]
-      simp [Eblock, cross, alt i.1.1.1 j.1.1.1 (i.property.trans j.property.symm)]
+      simp [Eblock, cross, alt i.val.1.1 j.val.1.1 (i.property.trans j.property.symm)]
     have out (i : Inside d) (j : Site A) (hj : d j = false) :
         (s • Sblock A) i j = 0 := by
       have neq : (i : Site A).1 ≠ j.1 := by
@@ -116,11 +117,11 @@ private theorem native_density (s : ℝ) (x : Inside d) (y : Site A) :
       simp [A62U12.Physical.inner, baseInner, neq]
     have hterm (j : Inside d) :
         liveK C d s x j * (if d y then 0 else C.rate j y) =
-        exp (s • Sblock A) x j * hazardVec A j * A.reg x.1.1.1 y.1.1 *
+        exp (s • Sblock A) x j * hazardVec A j * A.reg x.val.1.1 y.1.1 *
           A.entry y.1.1 y.1.2 y.2 := by
       simp only [ite_eq_right hc, semigroup, cross_rate]
       by_cases h : (x : Site A).1 = (j : Site A).1
-      · rw [show x.1.1.1 = j.1.1.1 from congrArg Prod.fst h]
+      · rw [show x.val.1.1 = j.val.1.1 from congrArg Prod.fst h]
         simp only [cross, hazardVec]
         ring
       · rw [silent_off A s x j h]
@@ -159,7 +160,7 @@ entry kernel, jointly in its duration and revealed microstate. -/
 theorem word_escape_density (hB : 0 < B) (nm : (∑ x, rho Wm x) = 1) (s : ℝ)
     (x : Inside Col) (y : Site Wm) :
     escapeK (wordRival k u J B ha G cal hB nm) Col s x y =
-      silent Wm s (hazardVec Wm) x * (Wm).reg x.1.1.1 y.1.1 *
+      silent Wm s (hazardVec Wm) x * (Wm).reg x.val.1.1 y.1.1 *
         (Wm).entry y.1.1 y.1.2 y.2 := by
   apply native_density Wm (wordRival k u J B ha G cal hB nm) Prod.fst rfl
   intro w w' eq
@@ -179,7 +180,7 @@ theorem word_stopped_gate (hB : 0 < B) (nm : (∑ x, rho Wm x) = 1)
     (pinned (wordRival k u J B ha G cal hB nm) P 0 (x : Site Wm)).map (emitted Col T x)
       (caught T x y E ∩ F) =
     ∫⁻ s in Ioo 0 T, if s ∈ E then
-      ENNReal.ofReal (silent Wm s (hazardVec Wm) x * (Wm).reg x.1.1.1 y.1.1 *
+      ENNReal.ofReal (silent Wm s (hazardVec Wm) x * (Wm).reg x.val.1.1 y.1.1 *
         (Wm).entry y.1.1 y.1.2 y.2) * pinned (wordRival k u J B ha G cal hB nm) P s y
           (restarted Col T x s ⁻¹' F)
       else 0 := by
@@ -196,7 +197,7 @@ private theorem same_colour_register (w v : Reg k) (e : w.1 = v.1) :
 private theorem escape_in_colour (hB : 0 < B) (nm : (∑ x, rho Wm x) = 1)
     (b : Bool) (s : ℝ) (x : Inside (region Col b)) (y : Site Wm) :
     escapeK (wordRival k u J B ha G cal hB nm) (region Col b) s x y =
-      silent Wm s (hazardVec Wm) x * (Wm).reg x.1.1.1 y.1.1 *
+      silent Wm s (hazardVec Wm) x * (Wm).reg x.val.1.1 y.1.1 *
         (Wm).entry y.1.1 y.1.2 y.2 := by
   apply native_density Wm (wordRival k u J B ha G cal hB nm)
     (fun w => decide (w.1 = b)) rfl
@@ -2710,7 +2711,7 @@ private def fracRead (n : ℕ) (v : Fin (n + 1) → ℝ) (θ : Fraction) : ℝ :
 private theorem fracRead_meas (n : ℕ) :
     Measurable (fun p : (Fin (n+1) → ℝ) × Fraction => fracRead n p.1 p.2) := by
   unfold fracRead
-  exact (measurable_const.sub (measurable_subtype_coe.comp measurable_snd)).mul
+  exact (measurable_const.sub (measurable_subtypeVal.comp measurable_snd)).mul
     (measurable_coe_nnreal_real.comp
       (measurable_real_toNNReal.comp ((measurable_pi_apply (0 : Fin (n+1))).comp measurable_fst)))
 
@@ -2791,11 +2792,11 @@ private theorem ftrunc_through (W : ℝ) (E : Set (Icc 0 W → Bool)) (n : ℕ)
     have late := lt_of_not_ge early
     have eq (z : Marked (Reg k)) : clip W (advance Prod.fst (h,z))=clip W h := by
       funext t
-      exact ite_eq_right (not_le.mpr (t.2.2.trans_lt late))
+      exact ite_eq_right (not_le.mpr (t.property.2.trans_lt late))
     have same (z : Marked (Reg k)) :
         ftrunc k u J B ha G cal W E n (advance Prod.fst (h,z)) = fgate k W E h := by
       have remains : W < (advance Prod.fst (h,z)).1 :=
-        lt_of_lt_of_le late (le_add_of_nonneg_right z.2.2)
+        lt_of_lt_of_le late (le_add_of_nonneg_right z.2.val_nonneg)
       rw [ftrunc_late k u J B ha G cal E n remains]
       by_cases e : clip W h ∈ E <;> simp [fgate,Set.indicator,eq z,e]
     rw [ftrunc_late k u J B ha G cal E (n+1) late,runNext,A62U12.Window.row]
@@ -3268,11 +3269,11 @@ private theorem windowTape_meas (closed : Bool) (b : Bool) (n : ℕ) (W : ℝ) :
 
 /-- Reverse time inside the observation window by evaluating at `W-t`. -/
 def rewindWindow (W : ℝ) (f : Icc 0 W → Bool) (t : Icc 0 W) : Bool :=
-  f ⟨W-(t:ℝ),sub_nonneg.mpr t.2.2,by linarith [t.2.1]⟩
+  f ⟨W-(t:ℝ),sub_nonneg.mpr t.property.2,by linarith [t.property.1]⟩
 
 private theorem rewindWindow_meas (W : ℝ) : Measurable (rewindWindow W) :=
   Measurable.of_eval (fun t => measurable_pi_apply
-    (⟨W-(t:ℝ),sub_nonneg.mpr t.2.2,by linarith [t.2.1]⟩ : Icc 0 W))
+    (⟨W-(t:ℝ),sub_nonneg.mpr t.property.2,by linarith [t.property.1]⟩ : Icc 0 W))
 
 private def exactBand (n : ℕ) (W : ℝ) : Set (RealTape n) :=
   {p | (0 < p.2 ∧ p.2 < len p.1 0) ∧
@@ -3507,7 +3508,7 @@ private theorem cap_integral (n : ℕ) (b : Bool) (W : ℝ) (E : Set (Icc 0 W �
     have e : clip W (story b n (fun i => (p.1 i).toNNReal) (len p.1 0-p.2)) =
         windowTape true b n W p := by
       funext t
-      exact story_film b n p.1 p.2 t (by linarith [t.2.1]) (by linarith [t.2.2])
+      exact story_film b n p.1 p.2 t (by linarith [t.property.1]) (by linarith [t.property.2])
     classical
     by_cases ok : windowTape true b n W p ∈ E <;> simp [Set.indicator,e,fin,ok]
   · have notlong : ¬p.2+W < cut p.1 (n+1) := fin
@@ -3565,7 +3566,7 @@ private theorem cap_step (n : ℕ) (b : Bool) (W : ℝ) :
         windowTape true b n W ∘ dropOrd := by
       filter_upwards [ae_restrict_mem (μ:=X) mU] with p hp
       funext t
-      exact film_prefix b p t (by linarith [(Udef p).mp hp,t.2.2])
+      exact film_prefix b p t (by linarith [(Udef p).mp hp,t.property.2])
     rw [Measure.map_congr eq,←Measure.map_map (windowTape_meas ..) dp.measurable]
     change ((X.restrict U).map dropOrd).map (windowTape true b n W) = _
     rw [map]
@@ -3644,7 +3645,7 @@ theorem native_untruncated_observed_reversal (hB : 0 < B)
   let R : ℝ := ∑ t ∈ I, |t|
   have hR : 0≤R := Finset.sum_nonneg (fun t _ => abs_nonneg t)
   let time (i : I) : Icc 0 (R+R) := by
-    have h : |(i:ℝ)|≤R := Finset.single_le_sum (fun t _ => abs_nonneg t) i.2
+    have h : |(i:ℝ)|≤R := Finset.single_le_sum (fun t _ => abs_nonneg t) i.property
     exact ⟨(i:ℝ)+R, by linarith [neg_abs_le (i:ℝ)], by linarith [le_abs_self (i:ℝ)]⟩
   let slice (f : Icc 0 (R+R) → Bool) : I → Bool := fun i => f (time i)
   have ms : Measurable slice := Measurable.of_eval (fun t => measurable_pi_apply (time t))
@@ -3739,11 +3740,11 @@ private theorem tier_choice (k : ℕ) (c : ℝ) (hc : Real.log (3 / 2) ≤ c) (j
 
 private def shrinkWindow (V W : ℝ) (le : W ≤ V)
     (f : Icc 0 V → Bool) (t : Icc 0 W) : Bool :=
-  f ⟨t,t.2.1,t.2.2.trans le⟩
+  f ⟨t,t.property.1,t.property.2.trans le⟩
 
 private theorem shrinkWindow_meas (V W : ℝ) (le : W ≤ V) :
     Measurable (shrinkWindow V W le) :=
-  Measurable.of_eval fun t => measurable_pi_apply (⟨t,t.2.1,t.2.2.trans le⟩ : Icc 0 V)
+  Measurable.of_eval fun t => measurable_pi_apply (⟨t,t.property.1,t.property.2.trans le⟩ : Icc 0 V)
 
 private theorem shorterWindow_tv {X : Type*} [Finite X] [MeasurableSpace X]
     [MeasurableSingletonClass X]
@@ -3758,7 +3759,7 @@ private theorem shorterWindow_tv {X : Type*} [Finite X] [MeasurableSpace X]
   have eq' : readWindow b d W ∘ (Subtype.val : RegularPath X→ℝ→X) =
       r ∘ (readWindow b d V ∘ Subtype.val) := rfl
   rw [eq,eq',← Measure.map_map m (readWindow_meas ..),
-    ← Measure.map_map m ((readWindow_meas ..).comp measurable_subtype_coe),eventTV_le]
+    ← Measure.map_map m ((readWindow_meas ..).comp measurable_subtypeVal),eventTV_le]
   intro E me
   rw [Measure.map_apply m me,Measure.map_apply m me]
   exact (eventTV_le ..).mp h (r ⁻¹' E) (m me)

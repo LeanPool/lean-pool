@@ -31,7 +31,7 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 def NRingPath (μ : Measure (RingSpace d β)) (J : Set ℝ) (n : ℕ) (v : ℕ → Fin d → ℤ)
     (t : ℕ → ℝ) : Prop :=
   (∀ i j, i < j → j < n → t i < t j) ∧ (∀ i, i < n → t i ∈ J) ∧
-    ∀ i, i < n → ∃ e : Edge d, e.1 = s(v i, v (i + 1)) ∧ Rings μ e (t i)
+    ∀ i, i < n → ∃ e : Edge d, e.val = s(v i, v (i + 1)) ∧ Rings μ e (t i)
 
 /-- No ring path of length `n` in `J` starts at `y`. -/
 def NoPathFrom (μ : Measure (RingSpace d β)) (J : Set ℝ) (y : Fin d → ℤ) (n : ℕ) : Prop :=
@@ -45,8 +45,8 @@ omit [Fact (0 < β)] in
 theorem isRingPath_of_nRingPath {μ : Measure (RingSpace d β)} {J : Set ℝ} {n : ℕ}
     {v t} (h : NRingPath μ J n v t) :
     IsRingPath μ J n (fun i : Fin (n + 1) => v i) (fun i : Fin n => t i) := by
-  refine ⟨fun i j hij => h.1 i j hij j.2, fun i => h.2.1 i i.2, fun i => ?_⟩
-  obtain ⟨e, he, hr⟩ := h.2.2 i i.2
+  refine ⟨fun i j hij => h.1 i j hij j.isLt, fun i => h.2.1 i i.isLt, fun i => ?_⟩
+  obtain ⟨e, he, hr⟩ := h.2.2 i i.isLt
   exact ⟨e, by simpa using he, hr⟩
 
 omit [Fact (0 < β)] in
@@ -132,7 +132,7 @@ theorem NRingPath.lattice (g : LatticeAut d) (h : NRingPath (latticeMeasure g μ
   refine ⟨h.1, h.2.1, fun i hi => ?_⟩
   obtain ⟨e, he, hr⟩ := h.2.2 i hi
   refine ⟨(edgeEquiv g).symm e, ?_, ?_⟩
-  · change Sym2.map g.toEquiv.symm e.1 = _
+  · change Sym2.map g.toEquiv.symm e.val = _
     rw [he]; rfl
   · have : Rings (latticeMeasure g μ) (edgeEquiv g ((edgeEquiv g).symm e)) (t i) := by
       simpa using hr

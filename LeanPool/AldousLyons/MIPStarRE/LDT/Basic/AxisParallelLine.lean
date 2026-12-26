@@ -150,8 +150,8 @@ def appendAtHeight (params : Parameters)
       · subst i
         simp [appendPoint, pointAt, embedCoord]
         rfl
-      · by_cases hi : i.1 < params.m
-        · have hdir' : (⟨i.1, hi⟩ : Fin params.m) ≠ direction := by
+      · by_cases hi : i.val < params.m
+        · have hdir' : (⟨i.val, hi⟩ : Fin params.m) ≠ direction := by
             intro h
             apply hdir
             apply Fin.ext

@@ -82,7 +82,7 @@ noncomputable def domHomeoTop : X ≃ₜ top f := (isEmbedding_domIncl f).toHome
 /-- `domInclToTop` -/
 noncomputable def domInclToTop : C(X, top f) := ContinuousMap.ofClass (domHomeoTop f)
 /-- `domInclFromTop` -/
-def domInclFromTop : C(top f, MapCyl f) := ⟨Subtype.val, continuous_subtype_val⟩
+def domInclFromTop : C(top f, MapCyl f) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 lemma domIncl_hom_eq_domInclFromTop_comp_domInclToTop :
   (domIncl f).hom = (domInclFromTop f).comp (domInclToTop f) := rfl

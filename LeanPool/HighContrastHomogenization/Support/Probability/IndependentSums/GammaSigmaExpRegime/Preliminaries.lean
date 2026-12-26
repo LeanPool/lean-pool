@@ -278,7 +278,7 @@ lemma nat_pow_div_factorial_le_exp_nat (n : ℕ) :
   have hexp_nat : (Real.exp 1) ^ n = Real.exp n := by
     calc
       (Real.exp 1) ^ n = Real.exp ((n : ℝ) * 1) := by
-        rw [(Real.exp_nat_mul 1 n).symm]
+        rw [(Real.exp_natCast_mul 1 n).symm]
       _ = Real.exp n := by simp
   have hmain' :
       ((n : ℝ) / Real.exp 1) ^ n * (Real.exp 1) ^ n ≤
@@ -330,7 +330,7 @@ lemma gammaMomentGrowth_natCast_term_le
   have hexp_nat : Real.exp n = (Real.exp 1) ^ n := by
     calc
       Real.exp n = Real.exp ((n : ℝ) * 1) := by simp
-      _ = (Real.exp 1) ^ n := by rw [Real.exp_nat_mul 1 n]
+      _ = (Real.exp 1) ^ n := by rw [Real.exp_natCast_mul 1 n]
   calc
     ((M * l * (n : ℝ) ^ σ⁻¹) ^ n) / (Nat.factorial n : ℝ)
       ≤ ((M * l * (n : ℝ)) ^ n) / (Nat.factorial n : ℝ) := by

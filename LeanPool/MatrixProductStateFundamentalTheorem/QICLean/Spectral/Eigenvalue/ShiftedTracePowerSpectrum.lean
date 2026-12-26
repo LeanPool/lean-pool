@@ -190,7 +190,7 @@ theorem maxGenEigenspace_one_le_sq (A : Matrix n n ℂ) :
 root `1` of its characteristic polynomial. -/
 theorem rootMultiplicity_one_charpoly_le_sq (A : Matrix n n ℂ) :
     A.charpoly.rootMultiplicity 1 ≤ (A ^ 2).charpoly.rootMultiplicity 1 := by
-  rw [← Matrix.charpoly_toLin', ← Matrix.charpoly_toLin',
+  rw [← Matrix.charpoly_mulVecLin, ← Matrix.charpoly_mulVecLin,
     ← LinearMap.finrank_maxGenEigenspace_eq, ← LinearMap.finrank_maxGenEigenspace_eq]
   exact Submodule.finrank_mono (maxGenEigenspace_one_le_sq A)
 

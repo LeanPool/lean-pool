@@ -46,12 +46,12 @@ private theorem exists_annular_steps (hγ : Continuous γ) (hμ : 0 < μ)
         ((t : ℝ) < b → dist (γ s) (γ t) = step s)) := by
     by_cases h : s.val < b ∧ step s < dist (γ s) (γ b)
     · have hcont : Continuous fun t => dist (γ s) (γ t) := continuous_const.dist hγ
-      have hs := hd.trans_le (hstep s ⟨s.2.1, h.1⟩)
-      obtain ⟨t, ht, heq⟩ := intermediate_value_Icc s.2.2 hcont.continuousOn
+      have hs := hd.trans_le (hstep s ⟨s.property.1, h.1⟩)
+      obtain ⟨t, ht, heq⟩ := intermediate_value_Icc s.property.2 hcont.continuousOn
         (show step s ∈ Icc (dist (γ s) (γ s)) (dist (γ s) (γ b)) from
           ⟨(dist_self _).trans_le hs.le, h.2.le⟩)
-      exact ⟨⟨t, s.2.1.trans ht.1, ht.2⟩, ht.1, fun _ => ⟨heq.le, fun _ => heq⟩⟩
-    · exact ⟨⟨b, hab, le_rfl⟩, s.2.2, fun hs =>
+      exact ⟨⟨t, s.property.1.trans ht.1, ht.2⟩, ht.1, fun _ => ⟨heq.le, fun _ => heq⟩⟩
+    · exact ⟨⟨b, hab, le_rfl⟩, s.property.2, fun hs =>
         ⟨le_of_not_gt (fun hlt => h ⟨hs, hlt⟩), fun hlt => (lt_irrefl _ hlt).elim⟩⟩
   choose next hmono hnext using hnext
   let seq : ℕ → Icc a b := Nat.rec ⟨a, le_rfl, hab⟩ fun _ s => next s

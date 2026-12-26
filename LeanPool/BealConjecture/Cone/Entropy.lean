@@ -127,7 +127,7 @@ private theorem cost_entropy [Fintype X] [Nonempty X] [Fintype Y] (hb : b.Sep)
     refine (kraft Subtype.val_injective c (d := 0) (by rwa [Real.exp_zero])
       (B := n * (1+ε)*C) ?_).trans (by rw [mul_zero,add_zero])
     rintro ⟨_,w,rfl⟩
-    exact hpay w.val w.2 (fun x => c (f x)) (fun _ => hc0 _)
+    exact hpay w.val w.property (fun x => c (f x)) (fun _ => hc0 _)
   apply le_of_mul_le_mul_left _ (show (0:ℝ) < n from Nat.cast_pos.mpr hn)
   linear_combination hnear + batch_diff hf htap T hr hs' + ord_batch_le b R r hs' +
     mul_le_mul_of_nonneg_left hbnd (diff_nonneg I S T r)

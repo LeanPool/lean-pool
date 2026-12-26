@@ -34,7 +34,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem LatticeEdgeRegularity (C : BandCircle) (T : ProtoTile)
-    (hT : BandPrototile C.1.1 T) (hlat : LatticeTile T) :
+    (hT : BandPrototile C.val.val T) (hlat : LatticeTile T) :
     (∀ x y, FourNeighborAdjacent x y →
       x ∈ BoundaryFootprintVertices T → y ∈ BoundaryFootprintVertices T →
       ¬ OpenLatticeEdge x y ⊆ interior (TileRealization T)) ∧
@@ -88,7 +88,7 @@ theorem LatticeEdgeRegularity (C : BandCircle) (T : ProtoTile)
           x ∈ BoundaryFootprintVertices U' → y ∈ BoundaryFootprintVertices U' →
           ¬ OpenLatticeEdge x y ⊆ interior (TileRealization U'))
         change Xor (∃ P : FordFareyParameter, 1 < P.q ∧ q' = FordRecursiveQuadruple P)
-          (Xor (∃ K : DiamondParameter, 1 < K.1 ∧ q' = DiamondRecursiveQuadruple K)
+          (Xor (∃ K : DiamondParameter, 1 < K.val ∧ q' = DiamondRecursiveQuadruple K)
             (Nonempty (BandOrderedGeneralConfiguration q'))) at hregime
         rcases hregime with ⟨⟨P, hP, heq⟩, _⟩ | ⟨hrest, _⟩
         · have hcanonical : BandPrototile (q' 0) (FordTile P.q) := by
@@ -98,11 +98,11 @@ theorem LatticeEdgeRegularity (C : BandCircle) (T : ProtoTile)
             (FordTile P.q) hproto' hcanonical
           exact (P4456T2SquareEdges P.q (by omega) w U' hw).1
         · rcases hrest with ⟨⟨K, hK, heq⟩, _⟩ | ⟨⟨cfg⟩, _⟩
-          · have hcanonical : BandPrototile (q' 0) (DiamondTile K.1) := by
+          · have hcanonical : BandPrototile (q' 0) (DiamondTile K.val) := by
               simpa [heq] using (DiamondTileRecursiveIdentification K).1
             obtain ⟨w, hw, _⟩ := BandPrototileTranslationNormalForm _ U'
-              (DiamondTile K.1) hproto' hcanonical
-            exact P4456T2DiamondNoChord K.1 (by omega) w U' hw
+              (DiamondTile K.val) hproto' hcanonical
+            exact P4456T2DiamondNoChord K.val (by omega) w U' hw
           · have hpos' : 0 < (q' 0).1 := (ProperBandCurvatureStructure q' hproper).1
             let C' : BandCircle :=
               ⟨⟨q' 0, Or.inl hpos', ⟨q', hproper.1, 0, rfl⟩⟩, hpos'⟩
@@ -147,9 +147,9 @@ theorem LatticeEdgeRegularity (C : BandCircle) (T : ProtoTile)
               omega
             exact ih _ hless _ _ rfl hparentpos
               (layout.outer_occurrence i s).1 (layout.parent_lattice i s)
-  have hno := uniform _ C.1.1 T rfl C.2 hT hlat
+  have hno := uniform _ C.val.val T rfl C.property hT hlat
   refine ⟨hno, ?_, ?_⟩
-  · by_cases hunit : C.1.1.1 = 1
+  · by_cases hunit : C.val.val.1 = 1
     · obtain ⟨a, ha⟩ := CurvatureOneBandPrototileSingleton C T hunit hT
       have hz : (⟨0, 0⟩ : GaussianInt) = 0 := by ext <;> rfl
       exact (P4456T2SquareEdges 1 (by omega) a T
@@ -160,10 +160,10 @@ theorem LatticeEdgeRegularity (C : BandCircle) (T : ProtoTile)
       · exact (hunit hc).elim
       have hp : ProperBandQuadruple q := ⟨hq, by simpa [hqC] using hsmall⟩
       have hproto : BandPrototile (q 0) T := by simpa [hqC] using hT
-      have hlarge : 1 < (q 0).1 := by rw [hqC]; have := C.2; omega
+      have hlarge : 1 < (q 0).1 := by rw [hqC]; have := C.property; omega
       apply P4456T2MissingEdge C q hp hqC T hproto hlarge
       intro u
-      exact uniform _ C.1.1 (TileTranslation T (u : GaussianInt)) rfl C.2
+      exact uniform _ C.val.val (TileTranslation T (u : GaussianInt)) rfl C.property
         (BandPrototileTranslation _ T _ hT) ((TileDiskAreaCovariance T u).1.mp hlat)
   · intro x hx
     have hne := (LatticeTileFourNeighborConnected T hlat).1

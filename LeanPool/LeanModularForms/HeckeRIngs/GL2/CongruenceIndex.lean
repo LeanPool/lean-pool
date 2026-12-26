@@ -43,27 +43,27 @@ private lemma ZMod_inv_mul_cancel (p : ℕ) (hp : Nat.Prime p) (a : ℤ)
     (dvd_trans (Int.natCast_dvd_natCast.mpr hdvd) (Int.natAbs_dvd.mpr (dvd_refl a))))
 
 private lemma SL2_entry_mul (A B : SL(2, ℤ)) (i j : Fin 2) :
-    (A * B).1 i j = A.1 i 0 * B.1 0 j + A.1 i 1 * B.1 1 j := by
-  change (A.1 * B.1) i j = _; simp only [Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue]
+    (A * B).val i j = A.val i 0 * B.val 0 j + A.val i 1 * B.val 1 j := by
+  change (A.val * B.val) i j = _; simp only [Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue]
 
-private lemma TjS_inv_10 (j : ℤ) : ((T ^ j * S)⁻¹).1 1 0 = -1 := by
+private lemma TjS_inv_10 (j : ℤ) : ((T ^ j * S)⁻¹).val 1 0 = -1 := by
   simp [coe_T_zpow, coe_S, Matrix.SpecialLinearGroup.coe_inv, adjugate_fin_two_of]
 
-private lemma TjS_inv_11 (j : ℤ) : ((T ^ j * S)⁻¹).1 1 1 = j := by
+private lemma TjS_inv_11 (j : ℤ) : ((T ^ j * S)⁻¹).val 1 1 = j := by
   simp [coe_T_zpow, coe_S, Matrix.SpecialLinearGroup.coe_inv, adjugate_fin_two_of]
 
-private lemma TjS_00 (j : ℤ) : (T ^ j * S).1 0 0 = j := by simp [coe_T_zpow, coe_S]
+private lemma TjS_00 (j : ℤ) : (T ^ j * S).val 0 0 = j := by simp [coe_T_zpow, coe_S]
 
-private lemma TjS_10 (j : ℤ) : (T ^ j * S).1 1 0 = 1 := by simp only [Fin.isValue,
+private lemma TjS_10 (j : ℤ) : (T ^ j * S).val 1 0 = 1 := by simp only [Fin.isValue,
   T_pow_mul_apply_one, coe_S, Int.reduceNeg, of_apply, cons_val', cons_val_zero, cons_val_fin_one,
   cons_val_one]
 
 private lemma TjS_inv_mul_10 (j : ℤ) (σ : SL(2, ℤ)) :
-    ((T ^ j * S)⁻¹ * σ).1 1 0 = j * σ.1 1 0 - σ.1 0 0 := by
+    ((T ^ j * S)⁻¹ * σ).val 1 0 = j * σ.val 1 0 - σ.val 0 0 := by
   rw [SL2_entry_mul, TjS_inv_10, TjS_inv_11]; ring
 
 private lemma rep_diff_10 (i j : ℤ) :
-    ((T ^ j * S)⁻¹ * (T ^ i * S)).1 1 0 = j - i := by rw [TjS_inv_mul_10, TjS_10, TjS_00]; ac_rfl
+    ((T ^ j * S)⁻¹ * (T ^ i * S)).val 1 0 = j - i := by rw [TjS_inv_mul_10, TjS_10, TjS_00]; ac_rfl
 
 section BaseCase
 
@@ -107,7 +107,7 @@ private lemma Gamma0_prime_index_surj :
       rw [QuotientGroup.eq, Gamma0_mem]
       simp only [Gamma0Rep, show ¬(p < p) from lt_irrefl p, ite_false, inv_one, one_mul]
       exact h⟩
-  · set j₀ := ((σ.1 0 0 : ℤ) : ZMod p) * ((σ.1 1 0 : ℤ) : ZMod p)⁻¹ with hj₀_def
+  · set j₀ := ((σ.val 0 0 : ℤ) : ZMod p) * ((σ.val 1 0 : ℤ) : ZMod p)⁻¹ with hj₀_def
     set j := ZMod.val j₀ with hj_def
     have hj_lt : j < p := ZMod.val_lt j₀
     refine ⟨⟨j, by omega⟩, ?_⟩
@@ -115,7 +115,7 @@ private lemma Gamma0_prime_index_surj :
     simp only [Gamma0Rep, show j < p from hj_lt, ite_true, TjS_inv_mul_10]
     push_cast
     simp only [hj_def, ZMod.natCast_zmod_val, hj₀_def,
-      mul_assoc, ZMod_inv_mul_cancel p hp (σ.1 1 0) h, mul_one, sub_self]
+      mul_assoc, ZMod_inv_mul_cancel p hp (σ.val 1 0) h, mul_one, sub_self]
 
 /-- `[SL₂(ℤ) : Γ₀(p)] = p + 1` for prime `p`. -/
 theorem Gamma0_prime_index : (Gamma0 p).index = p + 1 := by
@@ -143,7 +143,7 @@ private lemma lowerTriRep_mem_Gamma0 (k : ℕ) (_hk : 0 < k) (c : Fin p) :
 
 omit hp in
 private lemma lowerTriRep_diff_entry (k : ℕ) (c₁ c₂ : Fin p) :
-    ((lowerTriRep p k c₁)⁻¹ * lowerTriRep p k c₂).1 1 0 =
+    ((lowerTriRep p k c₁)⁻¹ * lowerTriRep p k c₂).val 1 0 =
     ((c₂ : ℤ) - (c₁ : ℤ)) * (p : ℤ) ^ k := by
   change (Matrix.adjugate (!![1, 0; (c₁ : ℤ) * (p : ℤ) ^ k, 1]) *
     !![1, 0; (c₂ : ℤ) * (p : ℤ) ^ k, 1]) 1 0 = _
@@ -153,8 +153,8 @@ private lemma lowerTriRep_diff_entry (k : ℕ) (c₁ c₂ : Fin p) :
 
 omit hp in
 private lemma lowerTriRep_inv_mul_10 (k : ℕ) (c : Fin p) (σ : SL(2, ℤ)) :
-    ((lowerTriRep p k c)⁻¹ * σ).1 1 0 =
-    σ.1 1 0 - (c : ℤ) * (p : ℤ) ^ k * σ.1 0 0 := by
+    ((lowerTriRep p k c)⁻¹ * σ).val 1 0 =
+    σ.val 1 0 - (c : ℤ) * (p : ℤ) ^ k * σ.val 0 0 := by
   change (Matrix.adjugate (!![1, 0; (c : ℤ) * (p : ℤ) ^ k, 1]) * σ.val) 1 0 = _
   simp only [adjugate_fin_two, Fin.isValue, of_apply, cons_val', cons_val_one, cons_val_fin_one,
     cons_val_zero, neg_zero, Matrix.mul_apply, Fin.sum_univ_two, neg_mul, one_mul]
@@ -174,7 +174,7 @@ private lemma Gamma0_relindex_step_inj (k : ℕ) (hk : 0 < k) :
   rw [QuotientGroup.eq, Subgroup.mem_subgroupOf, Gamma0_mem] at hf
   simp only [InvMemClass.coe_inv, MulMemClass.coe_mul, relindexRep] at hf
   rw [show ((lowerTriRep p k ⟨c₁, hc₁⟩)⁻¹ * lowerTriRep p k ⟨c₂, hc₂⟩) 1 0 =
-      ((lowerTriRep p k ⟨c₁, hc₁⟩)⁻¹ * lowerTriRep p k ⟨c₂, hc₂⟩).1 1 0 from rfl,
+      ((lowerTriRep p k ⟨c₁, hc₁⟩)⁻¹ * lowerTriRep p k ⟨c₂, hc₂⟩).val 1 0 from rfl,
     lowerTriRep_diff_entry p, ZMod.intCast_zmod_eq_zero_iff_dvd] at hf
   have hpk_ne : (p : ℤ) ^ k ≠ 0 := pow_ne_zero k (by exact_mod_cast hp.ne_zero)
   rw [show (↑(p ^ (k + 1)) : ℤ) = (p : ℤ) ^ k * (p : ℤ) from by push_cast; rw [pow_succ],
@@ -200,37 +200,37 @@ private lemma Gamma0_relindex_step_surj (k : ℕ) (hk : 0 < k) :
   have : NeZero p := ⟨hp.ne_zero⟩
   intro x
   obtain ⟨⟨σ, hσ_K⟩, rfl⟩ := QuotientGroup.mk_surjective x
-  have h_dvd : (↑(p ^ k) : ℤ) ∣ σ.1 1 0 := by
+  have h_dvd : (↑(p ^ k) : ℤ) ∣ σ.val 1 0 := by
     rwa [← ZMod.intCast_zmod_eq_zero_iff_dvd, ← Gamma0_mem]
   obtain ⟨q, hq⟩ := h_dvd
-  have hq' : σ.1 1 0 = (p : ℤ) ^ k * q := by push_cast at hq; exact hq
-  have hdet : σ.1 0 0 * σ.1 1 1 - σ.1 0 1 * σ.1 1 0 = 1 := by
-    have h := σ.2; rwa [Matrix.det_fin_two] at h
-  have h00_ne : ((σ.1 0 0 : ℤ) : ZMod p) ≠ 0 := by
+  have hq' : σ.val 1 0 = (p : ℤ) ^ k * q := by push_cast at hq; exact hq
+  have hdet : σ.val 0 0 * σ.val 1 1 - σ.val 0 1 * σ.val 1 0 = 1 := by
+    have h := σ.property; rwa [Matrix.det_fin_two] at h
+  have h00_ne : ((σ.val 0 0 : ℤ) : ZMod p) ≠ 0 := by
     intro h_zero
     have h00_dvd := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp h_zero
-    have h10_dvd : (p : ℤ) ∣ σ.1 1 0 :=
+    have h10_dvd : (p : ℤ) ∣ σ.val 1 0 :=
       dvd_trans (by exact_mod_cast dvd_pow dvd_rfl (by omega : k ≠ 0)) ⟨q, hq⟩
     linarith [Int.le_of_dvd one_pos
       (hdet ▸ dvd_sub (dvd_mul_of_dvd_left h00_dvd _) (dvd_mul_of_dvd_right h10_dvd _)),
       show (1 : ℤ) < p from by exact_mod_cast hp.one_lt]
-  set c₀ := ((q : ℤ) : ZMod p) * ((σ.1 0 0 : ℤ) : ZMod p)⁻¹ with hc₀_def
+  set c₀ := ((q : ℤ) : ZMod p) * ((σ.val 0 0 : ℤ) : ZMod p)⁻¹ with hc₀_def
   set c := ZMod.val c₀ with hc_def
   have hc_lt : c < p := ZMod.val_lt c₀
   refine ⟨⟨c, hc_lt⟩, ?_⟩
   rw [QuotientGroup.eq, Subgroup.mem_subgroupOf]
   simp only [InvMemClass.coe_inv, MulMemClass.coe_mul]
   rw [Gamma0_mem]
-  have h_p_dvd : (p : ℤ) ∣ (q - ↑c * σ.1 0 0) := by
+  have h_p_dvd : (p : ℤ) ∣ (q - ↑c * σ.val 0 0) := by
     rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]; push_cast
     simp only [hc_def, ZMod.natCast_zmod_val, hc₀_def,
-      mul_assoc, ZMod_inv_mul_cancel p hp (σ.1 0 0) h00_ne, mul_one, sub_self]
-  change (((lowerTriRep p k ⟨c, hc_lt⟩)⁻¹ * σ).1 1 0 : ZMod (p ^ (k + 1))) = 0
+      mul_assoc, ZMod_inv_mul_cancel p hp (σ.val 0 0) h00_ne, mul_one, sub_self]
+  change (((lowerTriRep p k ⟨c, hc_lt⟩)⁻¹ * σ).val 1 0 : ZMod (p ^ (k + 1))) = 0
   rw [lowerTriRep_inv_mul_10 p k ⟨c, hc_lt⟩ σ, hq', ZMod.intCast_zmod_eq_zero_iff_dvd,
     pow_succ]; push_cast
   calc (p : ℤ) ^ k * (p : ℤ)
-      ∣ (p : ℤ) ^ k * (q - ↑c * σ.1 0 0) := mul_dvd_mul_left _ h_p_dvd
-    _ = ((p : ℤ) ^ k * q - ↑c * (p : ℤ) ^ k * σ.1 0 0) := by ring
+      ∣ (p : ℤ) ^ k * (q - ↑c * σ.val 0 0) := mul_dvd_mul_left _ h_p_dvd
+    _ = ((p : ℤ) ^ k * q - ↑c * (p : ℤ) ^ k * σ.val 0 0) := by ring
 
 /-- `[Γ₀(pᵏ) : Γ₀(p^{k+1})] = p` for `k >= 1`. -/
 theorem Gamma0_relindex_step (k : ℕ) (hk : 0 < k) :

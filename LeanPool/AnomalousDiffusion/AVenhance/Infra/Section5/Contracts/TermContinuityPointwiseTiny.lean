@@ -263,11 +263,11 @@ theorem tc_tiny_continuousOn (hm : 1 ≤ m) {κm κprev : ℝ} (hκm : 0 < κm)
   · exact tc_vecDiv_sourceErrorD_add_continuousOn I hΦ m hm hκm hθprev hT he
   · -- the nondivergence tail
     refine tc_xi_tsum_continuousOn I m (g := fun k t x =>
-      vecDot (I.chiTilde hΦ m κm k.1 t x)
-        ((flowGradK I hΦ m k.1 t x).mulVec
+      vecDot (I.chiTilde hΦ m κm k.val t x)
+        ((flowGradK I hΦ m k.val t x).mulVec
           (gradDiv (iterateError I hΦ m κm κprev T) t x))) fun k => ?_
-    exact tc_vecDot_mulVec_continuousOn (fun i => tc_chiTilde_continuousOn I hΦ m κm k.1 i)
-      (fun i j => tc_flowGradK_continuousOn I hΦ m k.1 i j)
+    exact tc_vecDot_mulVec_continuousOn (fun i => tc_chiTilde_continuousOn I hΦ m κm k.val i)
+      (fun i j => tc_flowGradK_continuousOn I hΦ m k.val i j)
       (fun j => (tc_gradDiv_contDiffOn (m := 0) (n := ∞) (by simp) he j).continuousOn)
 
 end AVenhance.Infra.Section5.Contracts

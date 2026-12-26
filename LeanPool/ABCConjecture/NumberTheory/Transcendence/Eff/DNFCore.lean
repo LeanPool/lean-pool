@@ -136,7 +136,7 @@ def mapPoly (f : MvPolynomial V ℤ → MvPolynomial W ℤ) (d : DNF V) : DNF W 
 def rename (f : V → W) : DNF V → DNF W := mapPoly (MvPolynomial.rename f)
 
 /-- Substitute a polynomial for each variable throughout the formula. -/
-def bind (f : V → MvPolynomial W ℤ) : DNF V → DNF W := mapPoly (MvPolynomial.bind₁ f)
+def bind (f : V → MvPolynomial W ℤ) : DNF V → DNF W := mapPoly (MvPolynomial.aeval f)
 
 theorem eval_mapPoly (f : MvPolynomial V ℤ → MvPolynomial W ℤ) (x : W → ℝ) (y : V → ℝ)
     (h : ∀ p, MvPolynomial.eval₂ (Int.castRingHom ℝ) x (f p) =
@@ -151,7 +151,7 @@ theorem eval_mapPoly (f : MvPolynomial V ℤ → MvPolynomial W ℤ) (x : W → 
 
 @[simp] theorem eval_bind (f : V → MvPolynomial W ℤ) (d : DNF V) (x : W → ℝ) :
     (d.bind f).eval x ↔ d.eval (fun i => MvPolynomial.eval₂ (Int.castRingHom ℝ) x (f i)) :=
-  eval_mapPoly _ _ _ (MvPolynomial.aeval_bind₁ _ _) _
+  eval_mapPoly _ _ _ (MvPolynomial.comp_aeval_apply f (MvPolynomial.aeval x)) _
 
 @[effect] theorem can_top :
     Can (ALL (V : Type) [ERep V],

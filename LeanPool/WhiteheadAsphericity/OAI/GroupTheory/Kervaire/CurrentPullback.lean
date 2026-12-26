@@ -329,7 +329,7 @@ lemma integral_pullback_constant {n : ℕ} (a : Fin (n + 1) → skewAdjoint.subm
       · exact hcoeff
       · rfl
   have hh := KervaireCurrentHomotopy.integral_eval_constant (μ := μ)
-    (e := fun x : unitary B ↦ (x : B)) continuous_subtype_val
+    (e := fun x : unitary B ↦ (x : B)) continuous_subtypeVal
     (hf := contDiff_pullback hf hform) hV hzero hdiv hbracket hclosed t₀ t₁
   exact hh
 

@@ -37,7 +37,7 @@ theorem continuous_simplexWeight_joint_real (m : ℤ) (d : ℕ) :
   unfold simplexWeight
   apply Real.continuous_exp.comp
   apply Continuous.mul
-  · exact continuous_subtype_val.comp (continuous_fst.comp (continuous_snd.comp continuous_fst))
+  · exact continuous_subtypeVal.comp (continuous_fst.comp (continuous_snd.comp continuous_fst))
   · apply continuous_finsetSum
     intro i _
     have hB : Continuous (fun q : (Environment × InverseTemperature × (ℝ × ℝ)) ×

@@ -129,10 +129,10 @@ def RootWordPaths (n : ℕ) := {f : Fin n → NonnegativePath // ∀ j, f j 0 = 
 
 /-- A Pitman update on zero-start ensembles, DOV E:red-decomp. -/
 noncomputable def rootWordStep {n : ℕ} (i : ℕ) (f : RootWordPaths n) : RootWordPaths n :=
-  ⟨pitmanStep i f.1, by
+  ⟨pitmanStep i f.val, by
     by_cases h : i + 1 < n
-    · simpa [pitmanStep, h] using adjacentPitmanUpdate_zero ⟨i, by omega⟩ h f.1 f.2
-    · simpa [pitmanStep, h] using f.2⟩
+    · simpa [pitmanStep, h] using adjacentPitmanUpdate_zero ⟨i, by omega⟩ h f.val f.property
+    · simpa [pitmanStep, h] using f.property⟩
 
 /-- Disjoint zero-start updates commute, by `adjacentPitmanUpdate_commute`. -/
 theorem rootWordStep_commute {n i j : ℕ} (hi : i + 1 < n) (hj : j + 1 < n)
@@ -141,7 +141,7 @@ theorem rootWordStep_commute {n i j : ℕ} (hi : i + 1 < n) (hj : j + 1 < n)
   -- Apply the accepted identity to the underlying ensemble.
   apply Subtype.ext
   simpa only [rootWordStep, pitmanStep, dite_eq_left hi, dite_eq_left hj] using
-    adjacentPitmanUpdate_commute ⟨i, by omega⟩ ⟨j, by omega⟩ hi hj h f.1
+    adjacentPitmanUpdate_commute ⟨i, by omega⟩ ⟨j, by omega⟩ hi hj h f.val
 
 /-- Neighboring zero-start updates braid, by `adjacentPitmanUpdate_braid_finite`. -/
 theorem rootWordStep_braid {n i : ℕ} (hi : i + 2 < n) (f : RootWordPaths n) :
@@ -151,7 +151,7 @@ theorem rootWordStep_braid {n i : ℕ} (hi : i + 2 < n) (f : RootWordPaths n) :
   apply Subtype.ext
   simpa only [rootWordStep, pitmanStep, dite_eq_left (show i + 1 < n by omega),
     dite_eq_left (show i + 1 + 1 < n by omega)] using
-    adjacentPitmanUpdate_braid_finite ⟨i, by omega⟩ hi f.1 f.2
+    adjacentPitmanUpdate_braid_finite ⟨i, by omega⟩ hi f.val f.property
 
 /-- The permutation and accumulated first-outermost path map in BBO §5.4, Lemma 5.4. -/
 def RootWordState (n : ℕ) := Equiv.Perm (Fin n) × (RootWordPaths n → RootWordPaths n)

@@ -186,8 +186,19 @@ theorem stepLeft_map_of_reversed (e : Fin p) (o : Fin (source.length e))
     rw [dite_eq_right (by simp [stepOffsetEquiv, hr, Fin.rev]; omega),
       r.vertexEquiv_interiorVertex]
     congr 2
-    simp only [stepOffsetEquiv, hr, ↓reduceIte, Equiv.trans_apply, Fin.revPerm_apply, Fin.rev,
-      finCongr_apply, Fin.cast_mk]
+    simp only [stepOffsetEquiv, hr, ↓reduceIte, Equiv.trans_apply, finCongr_apply]
+    have hrev (i : Fin (source.length e - 1)) :
+        (Fin.revPerm.toFun i).val = source.length e - 1 - (i.val + 1) := by
+      change (Fin.rev i).val = _
+      rfl
+    have hrev_apply (i : Fin (source.length e)) :
+        (Fin.revPerm i).val = source.length e - (i.val + 1) := by
+      rw [Fin.revPerm_apply]
+      rfl
+    simp only [Fin.val_cast]
+    rw [hrev_apply, hrev]
+    change source.length e - (o.val + 1) - 1 =
+      source.length e - 1 - (o.val + 1)
     omega
 
 theorem stepRight_map_of_reversed (e : Fin p) (o : Fin (source.length e))
@@ -205,8 +216,19 @@ theorem stepRight_map_of_reversed (e : Fin p) (o : Fin (source.length e))
     rw [dite_eq_right (by simp [stepOffsetEquiv, hr, Fin.rev, ← r.length_eq e]; omega),
       r.vertexEquiv_interiorVertex]
     congr 2
-    simp only [stepOffsetEquiv, hr, ↓reduceIte, Equiv.trans_apply, Fin.revPerm_apply, Fin.rev,
-      finCongr_apply, Fin.cast_mk]
+    simp only [stepOffsetEquiv, hr, ↓reduceIte, Equiv.trans_apply, finCongr_apply]
+    have hrev (i : Fin (source.length e - 1)) :
+        (Fin.revPerm.toFun i).val = source.length e - 1 - (i.val + 1) := by
+      change (Fin.rev i).val = _
+      rfl
+    have hrev_apply (i : Fin (source.length e)) :
+        (Fin.revPerm i).val = source.length e - (i.val + 1) := by
+      rw [Fin.revPerm_apply]
+      rfl
+    simp only [Fin.val_cast]
+    rw [hrev_apply, hrev]
+    change source.length e - (o.val + 1) =
+      source.length e - 1 - ((o.val - 1) + 1)
     omega
 
 theorem unitEdge_stepEquiv (s : source.Step) :

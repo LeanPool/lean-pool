@@ -84,9 +84,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
@@ -101,7 +101,7 @@ theorem edge_coeff_eq_zero
   rw [h0, mul_zero, ENNReal.ofReal_zero] at hm
   have hpos : ENNReal.ofReal (Real.sqrt (π u / π v)) ≠ 0 :=
     (ENNReal.ofReal_pos.2 (Real.sqrt_pos.2 (div_pos (P.mass_pos u) (P.mass_pos v)))).ne'
-  have hsum := (mul_eq_zero.1 (le_zero_iff.1 hm)).resolve_left hpos
+  have hsum := (mul_eq_zero.1 (nonpos_iff_eq_zero.1 hm)).resolve_left hpos
   have hd := (Finset.sum_eq_zero_iff.1 hsum) d (Finset.mem_univ d)
   have hsem : coefficientSeminorm ρ N t₀ t₁ (CE r v u d) = 0 := by
     refine (mul_eq_zero.1 hd).resolve_right ?_
@@ -135,7 +135,7 @@ theorem edgeBlock_eq_zero_of_not_reach
   unfold edgeBlock
   refine Finset.sum_eq_zero fun r hr => Finset.sum_eq_zero fun d _ => ?_
   have hz : (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (χ y)) =
-      fun _ => (0 : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) := by
+      fun _ => (0 : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) := by
     funext y
     rw [edge_coeff_eq_zero P hr (h0 r hr) d hs y]
     simp
@@ -185,9 +185,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- **Support of the graded responses.** A response of depth `j` at a vertex from which no walk of
@@ -219,7 +219,7 @@ theorem response_eq_zero_of_not_reach
       cellInner (fun x => (U i (j - 1) u s).toFunction.jet
           (valueIndex2 (coarseSlot k J H L i (j - 1))) x)
         (AVRegularity.covPolyP (covarianceMatrix Jm B t₀ s) p
-          (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordAdjoint (d.1 - 1)
+          (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordAdjoint (d.val - 1)
             (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (χ y)) x)) = 0 := by
     intro s hs u χ
     by_cases hu : edgeReach Aedge (j - 1) u
@@ -229,7 +229,7 @@ theorem response_eq_zero_of_not_reach
         exact hv (edgeReach_mono (by have := (Finset.mem_Icc.1 hr).1; omega)
           (edgeReach_step P.edge_nonneg hne hu))
       have hb := edgeBlock_eq_zero_of_not_reach P h0 hs χ
-      have hb' : (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordAdjoint (d.1 - 1)
+      have hb' : (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D, wordAdjoint (d.val - 1)
             (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (χ y)) x) = 0 := hb
       rw [hb', covPolyP_zero_field]
       simp [cellInner]
@@ -594,9 +594,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 theorem covPolyConst_nonneg' {M : ℝ} (hM : 0 ≤ M) (p : ℕ) : 0 ≤ covPolyConst M p :=
@@ -853,9 +853,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [Fintype ι] [DecidableEq ι] [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace
@@ -1021,15 +1021,15 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- The retained diagonal constant `cqpBig · ω^{p+1} · C_D`. -/
 def fcC1 (ρ a B₀ t₀ t₁ B : ℝ) (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (k p D : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)) : ℝ :=
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)) : ℝ :=
   cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p * covRatio t₀ t₁ ρ B Jm ^ (p + 1) *
     cellCgD ρ a B₀ (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal (k + (6 * p + D)) D p
       t₀ t₁ AD
@@ -1037,7 +1037,7 @@ def fcC1 (ρ a B₀ t₀ t₁ B : ℝ) (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
 /-- The retained edge constant `cqpBig · ω^{p+1} · C_E(v,u)`. -/
 def fcC2 (ρ t₀ t₁ B : ℝ) (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (k p D H : ℕ)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
     (v u : ι) : ℝ :=
   cqpBig (4 * ((k + (6 * p + D) : ℕ) : ℝ) ^ 2) p * covRatio t₀ t₁ ρ B Jm ^ (p + 1) *
     cellCgE ρ (k + (6 * p + D)) D H p t₀ t₁ CE v u
@@ -1045,7 +1045,7 @@ def fcC2 (ρ t₀ t₁ B : ℝ) (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (k p D
 /-- The terminal diagonal constant `C_D`. -/
 def fcC3 (ρ a B₀ t₀ t₁ B : ℝ) (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (k p D : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)) : ℝ :=
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)) : ℝ :=
   cellCgD ρ a B₀ (matrixSupNorm (covarianceMatrix Jm B t₀) t₀ t₁).toReal (k + (6 * p + D)) D p
     t₀ t₁ AD
 
@@ -1066,7 +1066,7 @@ theorem cellCgE_nonneg (hρ : 0 < ρ) (Kc : ℕ) (v u : ι) : 0 ≤ cellCgE ρ K
   unfold cellCgE
   exact mul_nonneg hg (Finset.sum_nonneg fun r _ => Finset.sum_nonneg fun d _ =>
     div_nonneg (Finset.sum_nonneg fun l _ => mul_nonneg (by positivity)
-      (edgeSup_nonneg v u r d.1 l)) (by positivity))
+      (edgeSup_nonneg v u r d.val l)) (by positivity))
 
 section
 variable (P : IsCoarseSetting t₀ t₁ ρ B a B₀ lam b D H p J k L N Jm AD CE π Aedge Cstar Θ)

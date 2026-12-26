@@ -127,44 +127,44 @@ macro (name := solveLineComm) "solve_line_comm" : tactic => `(tactic| {
 lemma row1_comm :
     Pairwise
       (fun j k : layout.V (0 : Fin 6) ↦
-        Commute (grid j.1) (grid k.1)) := by
+        Commute (grid j.val) (grid k.val)) := by
   solve_line_comm
 
 lemma row2_comm :
     Pairwise
       (fun j k : layout.V (1 : Fin 6) ↦
-        Commute (grid j.1) (grid k.1)) := by
+        Commute (grid j.val) (grid k.val)) := by
   solve_line_comm
 
 lemma row3_comm :
     Pairwise
       (fun j k : layout.V (2 : Fin 6) ↦
-        Commute (grid j.1) (grid k.1)) := by
+        Commute (grid j.val) (grid k.val)) := by
   solve_line_comm
 
 lemma col1_comm :
     Pairwise
       (fun j k : layout.V (3 : Fin 6) ↦
-        Commute (grid j.1) (grid k.1)) := by
+        Commute (grid j.val) (grid k.val)) := by
   solve_line_comm
 
 lemma col2_comm :
     Pairwise
       (fun j k : layout.V (4 : Fin 6) ↦
-        Commute (grid j.1) (grid k.1)) := by
+        Commute (grid j.val) (grid k.val)) := by
   solve_line_comm
 
 lemma col3_comm :
     Pairwise
       (fun j k : layout.V (5 : Fin 6) ↦
-        Commute (grid j.1) (grid k.1)) := by
+        Commute (grid j.val) (grid k.val)) := by
   solve_line_comm
 
 /-- For every equation of the layout, the associated grid observables commute pairwise. -/
 lemma grid_sameEquation_comm (i : Fin 6) :
     Pairwise
       (fun j k : layout.V i ↦
-        Commute (grid j.1) (grid k.1)) := by
+        Commute (grid j.val) (grid k.val)) := by
   fin_cases i
   · exact row1_comm
   · exact row2_comm

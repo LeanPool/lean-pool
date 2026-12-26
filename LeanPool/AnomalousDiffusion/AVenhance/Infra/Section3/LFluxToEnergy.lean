@@ -37,14 +37,14 @@ theorem l_flux_to_energy {β C₀ : ℝ} (I : Ingredients β)
     (∀ x : Vec 2,
       let S := (xiMK_odd_support_finite I hm t).toFinset
       (∑ k ∈ S, ∑ l ∈ S,
-        (I.xiMK m k.1 t * I.xiMK m l.1 t) •
+        (I.xiMK m k.val t * I.xiMK m l.val t) •
           (κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-            Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-              gradMatrix (I.chiMK κ m l.1 t) x)) =
+            Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+              gradMatrix (I.chiMK κ m l.val t) x)) =
         κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-          ∑ k ∈ S, I.xiMK m k.1 t ^ 2 •
-            (Matrix.transpose (gradMatrix (I.chiMK κ m k.1 t) x) *
-              gradMatrix (I.chiMK κ m k.1 t) x)) ∧
+          ∑ k ∈ S, I.xiMK m k.val t ^ 2 •
+            (Matrix.transpose (gradMatrix (I.chiMK κ m k.val t) x) *
+              gradMatrix (I.chiMK κ m k.val t) x)) ∧
     let S := (xiMK_odd_support_finite I hm t).toFinset
     ∀ i j,
       |(I.flux κ m t - movingEnergyReducedSourceMatrix I κ m t S) i j| ≤

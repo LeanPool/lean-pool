@@ -9,6 +9,7 @@ module
 
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+import Mathlib.Data.Fintype.Order
 
 /-! # Field rank calculus
 
@@ -175,7 +176,7 @@ theorem acl_eq_self (K : IntermediateField F E) [IsAlgClosed K] : K.acl = K := b
   refine le_antisymm ?_ K.le_acl
   rw [acl, eq_bot_of_isAlgClosed_of_isAlgebraic (algebraicClosure K E)]
   rintro _ ⟨x, rfl⟩
-  exact x.2
+  exact x.property
 
 theorem isAlgebraic_iff_mem [IsAlgClosed K] : IsAlgebraic K x ↔ x ∈ K := by
   rw [← mem_acl, acl_eq_self]
@@ -226,7 +227,8 @@ theorem ai_iSup {J : Type*} {a : J → E} :
     AlgebraicIndependent ↥(iSup A) a ↔ ∀ i, AlgebraicIndependent (A i) a := by
   refine ⟨fun h i => h.mono_base (le_iSup ..), fun h => algebraicIndependent_iff.mpr ?_⟩
   intro p hp
-  obtain ⟨i, hi⟩ := exists_of_finite_mem hA (fun x : p.coeffs => x.1.1) (fun x => x.1.2)
+  obtain ⟨i, hi⟩ :=
+    exists_of_finite_mem hA (fun x : p.coeffs => x.val.val) (fun x => x.val.property)
   let f := (inclusion (le_iSup A i)).toRingHom
   have hm : p ∈ range (MvPolynomial.map f) :=
     MvPolynomial.mem_range_map_iff_coeffs_subset.mpr fun x hx => ⟨⟨x, hi ⟨x, hx⟩⟩, rfl⟩
@@ -294,10 +296,10 @@ theorem trdeg_eq_cRk (K : IntermediateField F E) :
   apply le_antisymm
   · obtain ⟨s, hs⟩ := exists_isTranscendenceBasis F K
     rw [← hs.cardinalMk_eq_trdeg]
-    exact mk_le_cRk (hs.1.map' K.val.injective) fun i => i.1.2
+    exact mk_le_cRk (hs.1.map' K.val.injective) fun i => i.val.property
   · apply Matroid.cRk_le_iff.mpr
     intro s hs
-    let a : s → K := fun x => ⟨x, hs.subset x.2⟩
+    let a : s → K := fun x => ⟨x, hs.subset x.property⟩
     exact (of_comp (x := a) K.val (matroid_indep.mp hs.indep)).cardinalMk_le_trdeg
 
 theorem trdeg_adjoin_eq_cRk (F : Type*) [Field F] [Algebra F E] (s : Set E) :
@@ -340,7 +342,7 @@ theorem relDegree_anti (h : K ≤ L.acl) : L.relDegree M ≤ K.relDegree M := by
   rw [relDegree_eq_cRk, relDegree_eq_cRk]
   exact Matroid.cRk_le_iff.mpr fun _ hs =>
     mk_le_cRk ((ai_acl_iff.mpr (matroid_indep.mp hs.indep)).mono_base h)
-      (fun i => hs.subset i.2)
+      (fun i => hs.subset i.property)
 
 @[simp] theorem acl_relDegree (K L : IntermediateField F E) :
     K.acl.relDegree L = K.relDegree L :=
@@ -359,9 +361,9 @@ theorem bot_relDegree (L : IntermediateField F E) :
   rw [relDegree_eq_cRk, trdeg_eq_cRk]
   exact le_antisymm
     (Matroid.cRk_le_iff.mpr fun _ hs =>
-      mk_le_cRk (ai_bot.mp (matroid_indep.mp hs.indep)) (fun i => hs.subset i.2))
+      mk_le_cRk (ai_bot.mp (matroid_indep.mp hs.indep)) (fun i => hs.subset i.property))
     (Matroid.cRk_le_iff.mpr fun _ hs =>
-      mk_le_cRk (ai_bot.mpr (matroid_indep.mp hs.indep)) (fun i => hs.subset i.2))
+      mk_le_cRk (ai_bot.mpr (matroid_indep.mp hs.indep)) (fun i => hs.subset i.property))
 
 theorem relDegree_of_le (h : K ≤ L) :
     K.relDegree L = Algebra.trdeg K (extendScalars h) := by
@@ -411,7 +413,7 @@ theorem exists_ai_of_le_cRk (h : #I ≤ (matroid F E).cRk s) :
   obtain ⟨t, ht⟩ := (matroid F E).exists_isBasis s
   rw [← ht.cardinalMk_eq_cRk] at h
   obtain ⟨f⟩ := h
-  exact ⟨_, (matroid_indep.mp ht.indep).comp f f.injective, fun i => ht.subset (f i).2⟩
+  exact ⟨_, (matroid_indep.mp ht.indep).comp f f.injective, fun i => ht.subset (f i).property⟩
 
 theorem trdeg_adjoin_le (F : Type*) [Field F] [Algebra F E] (a : I → E) :
     Algebra.trdeg F (adjoin F (range a)) ≤ #I := by
@@ -483,8 +485,8 @@ theorem exists_rel_basis (K L : IntermediateField F E) :
       L ≤ (K.adjoinSet (range a)).acl ∧ K.relDegree L = #I := by
   obtain ⟨t, ht, hi, hs⟩ := exists_basis_subset' K L
   have he : L ≤ (K.adjoinSet (range ((↑) : t → E))).acl := by rw [Subtype.range_coe]; exact hs
-  exact ⟨t, _, hi, fun x => ht x.2, he, relDegree_of_basis hi
-    (fun x => (show L ≤ (K ⊔ L).acl from le_sup_right.trans (le_acl _)) (ht x.2)) he⟩
+  exact ⟨t, _, hi, fun x => ht x.property, he, relDegree_of_basis hi
+    (fun x => (show L ≤ (K ⊔ L).acl from le_sup_right.trans (le_acl _)) (ht x.property)) he⟩
 
 theorem tb_iff {J : Type*} {b : J → E} :
     IsTranscendenceBasis F b ↔ AlgebraicIndependent F b ∧ (adjoin F (range b)).acl = ⊤ := by
@@ -492,7 +494,7 @@ theorem tb_iff {J : Type*} {b : J → E} :
     ← isAlgebraic_adjoin_iff_top]
   refine and_congr_right fun _ => ?_
   rw [eq_top_iff]
-  exact ⟨fun h x _ => mem_acl.mpr (h.1 x), fun h => ⟨fun _ => mem_acl.mp (h trivial)⟩⟩
+  exact ⟨fun h x _ => mem_acl.mpr (h.isAlgebraic x), fun h => ⟨fun _ => mem_acl.mp (h trivial)⟩⟩
 
 theorem exists_tb_sum {J : Type*} {b : J → E} (h : AlgebraicIndependent F b) :
     ∃ s : Set E, IsTranscendenceBasis F (Sum.elim b ((↑) : s → E)) := by
@@ -536,7 +538,7 @@ theorem _root_.AlgebraicIndependent.replace_blocks {b : I → E}
   have := hf.to_subtype
   have hb : AlgebraicIndependent F (fun i : t => b i) :=
     (ha.comp ((↑) : t → I) Subtype.val_injective).replace_finite (by
-      rw [← image_eq_range]; exact fun i => hm i i.2)
+      rw [← image_eq_range]; exact fun i => hm i i.property)
   exact hb.comp (Set.inclusion ht) (Set.inclusion_injective ht)
 
 theorem _root_.AlgebraicIndependent.replace_singletons {b : I → E}

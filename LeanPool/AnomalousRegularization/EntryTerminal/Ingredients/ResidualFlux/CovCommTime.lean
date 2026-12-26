@@ -241,19 +241,19 @@ theorem covOp_trunc_flux (hI : MeasurableSet I) (ν ρ : ℝ) (π : ι → ℝ) 
     HasFluxBound k I ν ρ π (fun v t x => toFluxL
       (Gf v t x - covPolyP (Hc t) p (covPolyQ (Hc t) p (Gf v t)) x))
       (cqpBig (((k + 4 * p : ℕ) : ℝ) ^ 2) p * ω ^ (p + 1) * Y) := by
-  have hM : ∀ s : ↥I, covBound (Hc s.1) ≤ ω * ρ ^ 2 := fun s => hb s.1 s.2
-  have hcont : Continuous (fun s : ↥I => Hc s.1) := hHc.domRestrict
+  have hM : ∀ s : ↥I, covBound (Hc s.val) ≤ ω * ρ ^ 2 := fun s => hb s.val s.property
+  have hcont : Continuous (fun s : ↥I => Hc s.val) := hHc.domRestrict
   have hCb : 0 ≤ cqpBig (((k + 4 * p : ℕ) : ℝ) ^ 2) p * ω ^ (p + 1) :=
     mul_nonneg (cqpBig_nonneg (by positivity) p) (pow_nonneg hω0 _)
   refine covOp_fluxBound_of_adj (m := 4 * p) hI ν ρ π hν hπ
-    (fun v s => TorusAdj.qpRem (E := PiLp 2 (fun _ : Fin 2 => h v)) (Hc s.1) (hM s) p k
+    (fun v s => TorusAdj.qpRem (E := PiLp 2 (fun _ : Fin 2 => h v)) (Hc s.val) (hM s) p k
       (k + 4 * p))
-    (fun v => covOp_adjCont_qpRem (H := fun s : ↥I => Hc s.1) hcont hM p k (k + 4 * p)) _ hCb
+    (fun v => covOp_adjCont_qpRem (H := fun s : ↥I => Hc s.val) hcont hM p k (k + 4 * p)) _ hCb
     ?_ _ _ Y hF ?_ ?_
   · intro v s
-    refine covOp_FBound_mono _ (TorusAdj.FBound.qpRem hρ (Hc s.1) (hM s) p k (k + 4 * p)) ?_
+    refine covOp_FBound_mono _ (TorusAdj.FBound.qpRem hρ (Hc s.val) (hM s) p k (k + 4 * p)) ?_
     exact cqp_le (fbCovConst_nonneg hρ _ _) (by positivity) hω0 hω1
-      (covOp_fbCovConst_le hρ _ _ (hb s.1 s.2)) p
+      (covOp_fbCovConst_le hρ _ _ (hb s.val s.property)) p
   · intro v t ht
     exact covOp_flux_cont_trunc v (Hc t) p (Gf v t)
       ((hreg v t ht).1.of_le (by exact_mod_cast Nat.le_add_left _ _))
@@ -272,19 +272,19 @@ theorem covOp_P_flux (hI : MeasurableSet I) (ν ρ : ℝ) (π : ι → ℝ) (hν
     (hF : HasFluxBound (k + 2 * p) I ν ρ π (fun v t x => toFluxL (Gf v t x)) Y) :
     HasFluxBound k I ν ρ π (fun v t x => toFluxL (covPolyP (Hc t) p (Gf v t) x))
       (covPolyConst (((k + 2 * p : ℕ) : ℝ) ^ 2) p * Y) := by
-  have hM : ∀ s : ↥I, covBound (Hc s.1) ≤ ω * ρ ^ 2 := fun s => hb s.1 s.2
-  have hcont : Continuous (fun s : ↥I => Hc s.1) := hHc.domRestrict
+  have hM : ∀ s : ↥I, covBound (Hc s.val) ≤ ω * ρ ^ 2 := fun s => hb s.val s.property
+  have hcont : Continuous (fun s : ↥I => Hc s.val) := hHc.domRestrict
   have hCb : 0 ≤ covPolyConst (((k + 2 * p : ℕ) : ℝ) ^ 2) p :=
     Finset.sum_nonneg fun l _ => by positivity
   refine covOp_fluxBound_of_adj (m := 2 * p) hI ν ρ π hν hπ
-    (fun v s => TorusAdj.covPolyP (E := PiLp 2 (fun _ : Fin 2 => h v)) (Hc s.1) (hM s) p k
+    (fun v s => TorusAdj.covPolyP (E := PiLp 2 (fun _ : Fin 2 => h v)) (Hc s.val) (hM s) p k
       (k + 2 * p))
-    (fun v => covOp_adjCont_covPolyP (H := fun s : ↥I => Hc s.1) hcont hM p k (k + 2 * p)) _ hCb
+    (fun v => covOp_adjCont_covPolyP (H := fun s : ↥I => Hc s.val) hcont hM p k (k + 2 * p)) _ hCb
     ?_ _ _ Y hF ?_ ?_
   · intro v s
-    refine covOp_FBound_mono _ (TorusAdj.FBound.covPolyP hρ (Hc s.1) (hM s) p k (k + 2 * p)) ?_
+    refine covOp_FBound_mono _ (TorusAdj.FBound.covPolyP hρ (Hc s.val) (hM s) p k (k + 2 * p)) ?_
     refine covOp_covPolyConst_mono (fbCovConst_nonneg hρ _ _) ?_ p
-    exact (covOp_fbCovConst_le hρ _ _ (hb s.1 s.2)).trans
+    exact (covOp_fbCovConst_le hρ _ _ (hb s.val s.property)).trans
       (mul_le_of_le_one_right (by positivity) hω1)
   · intro v t ht
     exact covOp_flux_cont_P v (Hc t) p (Gf v t)
@@ -614,23 +614,26 @@ theorem covGrad_flux (k p : ℕ) {I : Set ℝ} (hI : MeasurableSet I) (ν ρ : �
     HasFluxBound k I ν ρ π (fun v t x => toFluxL (fun j => ∑ l : Fin 2, Nc t j l •
       gradE (fun y => ((p.factorial : ℝ)⁻¹) • (covOperator (Hc t))^[p] (u v t) y) x l))
       (((p.factorial : ℝ)⁻¹) * ((((k + 2 * p : ℕ) : ℝ) ^ 2 * ω) ^ p * aN) * Y) := by
-  have hM : ∀ s : ↥I, covBound (Hc s.1) ≤ ω * ρ ^ 2 := fun s => hb s.1 s.2
-  have hNs : ∀ s : ↥I, ∑ jl : Fin 2 × Fin 2, |Nc s.1 jl.1 jl.2| ≤ aN := fun s => hN s.1 s.2
-  have hcH : Continuous (fun s : ↥I => Hc s.1) := hHc.domRestrict
-  have hcN : Continuous (fun s : ↥I => Nc s.1) := hNc.domRestrict
+  have hM : ∀ s : ↥I, covBound (Hc s.val) ≤ ω * ρ ^ 2 := fun s => hb s.val s.property
+  have hNs : ∀ s : ↥I, ∑ jl : Fin 2 × Fin 2, |Nc s.val jl.1 jl.2| ≤ aN :=
+    fun s => hN s.val s.property
+  have hcH : Continuous (fun s : ↥I => Hc s.val) := hHc.domRestrict
+  have hcN : Continuous (fun s : ↥I => Nc s.val) := hNc.domRestrict
   have hM0 : 0 ≤ ω * ρ ^ 2 := by positivity
   have hCb : 0 ≤ ((p.factorial : ℝ)⁻¹) * ((((k + 2 * p : ℕ) : ℝ) ^ 2 * ω) ^ p * aN) := by
     positivity
   refine covOp_fluxBound_of_adj (m := 2 * p) hI ν ρ π hν hπ
-    (fun v s => covGradAdj (h := h v) (Hc s.1) (Nc s.1) (hM s) (hNs s) hM0 p k)
+    (fun v s => covGradAdj (h := h v) (Hc s.val) (Nc s.val) (hM s) (hNs s) hM0 p k)
     (fun v => covGradAdj_cont hcH hcN hM hNs hM0 p k) _ hCb ?_ _ _ Y hF ?_ ?_
   · intro v s
-    refine covOp_FBound_mono _ (covGradAdj_fbound hρ (Hc s.1) (Nc s.1) (hM s) (hNs s) hM0 haN p k)
+    refine covOp_FBound_mono _
+      (covGradAdj_fbound hρ (Hc s.val) (Nc s.val) (hM s) (hNs s) hM0 haN p k)
       ?_
     rw [abs_of_nonneg (inv_nonneg.2 (Nat.cast_nonneg _))]
     refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right ?_ haN) (inv_nonneg.2
       (Nat.cast_nonneg _))
-    exact pow_le_pow_left₀ (fbCovConst_nonneg hρ _ _) (covOp_fbCovConst_le hρ _ _ (hb s.1 s.2)) p
+    exact pow_le_pow_left₀ (fbCovConst_nonneg hρ _ _)
+      (covOp_fbCovConst_le hρ _ _ (hb s.val s.property)) p
   · intro v t ht
     have hu : ContDiff ℝ ((2 * p + 1 : ℕ) : WithTop ℕ∞) (u v t) :=
       (hreg v t ht).1.of_le (by exact_mod_cast (by omega : 2 * p + 1 ≤ k + 2 * p + 1))
@@ -703,13 +706,15 @@ def commComp {b : ℝ → Vec 2 → Vec 2} {Hc : ℝ → Matrix (Fin 2) (Fin 2) 
     {M : ℝ} {Bb : ℕ → ℝ} (h : CommHyp b Hc I k p M Bb) (s : ↥I) (j : Fin 2) :
     TorusAdj (fun (φ : Vec 2 → PiLp 2 (fun _ : Fin 2 => E)) (x : Vec 2) =>
       ∑ l ∈ Finset.Icc 1 p, ((l.factorial : ℝ)⁻¹) • ∑ a ∈ Finset.range l,
-        commStepOp (E := E) b s.1 (Hc s.1) j (l - 1 - a) a φ x) (2 * p) k (k + 2 * p)
+        commStepOp (E := E) b s.val (Hc s.val) j (l - 1 - a) a φ x) (2 * p) k (k + 2 * p)
       (commCompConst M Bb (k + 2 * p) p) :=
   ((TorusAdj.sumMem (Finset.Icc 1 p) fun l hl =>
     (TorusAdj.sumMem (Finset.range l) fun a ha =>
-      (TorusAdj.commStep (E := E) (Hc s.1) (h.cov s.1 s.2) b s.1 j k (k + 2 * p) (k + 2 * p + 3) p 1
+      (TorusAdj.commStep (E := E) (Hc s.val) (h.cov s.val s.property) b s.val j k
+        (k + 2 * p) (k + 2 * p + 3) p 1
         l a (Finset.mem_range.mp ha) (Finset.mem_Icc.mp hl).2 (by omega) (by omega)
-        (h.smooth s.1 s.2) (h.periodic s.1 s.2) Bb (h.drift s.1 s.2)).ofOrder
+        (h.smooth s.val s.property) (h.periodic s.val s.property) Bb
+        (h.drift s.val s.property)).ofOrder
         (by omega : 2 * p + 1 - 1 = 2 * p)).smul ((l.factorial : ℝ)⁻¹)).mono le_rfl le_rfl
     (le_of_eq (by unfold commCompConst; rfl))).ofOp (by funext φ x; rfl)
 
@@ -722,7 +727,7 @@ def commVecOp (b : ℝ → Vec 2 → Vec 2) (Hc : ℝ → Matrix (Fin 2) (Fin 2)
 /-- The vector commutator adjoint, a formal adjoint of order `2p`. -/
 def commVec {b : ℝ → Vec 2 → Vec 2} {Hc : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {I : Set ℝ} {k p : ℕ}
     {M : ℝ} {Bb : ℕ → ℝ} (h : CommHyp b Hc I k p M Bb) (s : ↥I) :
-    TorusAdj (commVecOp (E := E) b Hc p s.1) (2 * p) k (k + 2 * p)
+    TorusAdj (commVecOp (E := E) b Hc p s.val) (2 * p) k (k + 2 * p)
       (∑ _j : Fin 2, (((k + 2 * p).factorial : ℝ) * 1) * commCompConst M Bb (k + 2 * p) p) :=
   (TorusAdj.sum (Finset.univ : Finset (Fin 2)) fun j =>
     ((singleOp (h := E) j k (k + 2 * p)).comp (commComp (E := E) h s j).neg le_rfl

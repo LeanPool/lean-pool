@@ -210,7 +210,7 @@ theorem ctx_descendantCopyEnvelopes (hα₀ : 0 < α) (hα₁ : α < 1 / 3) (hs�
   have hinner : kI.mEnv ≤ 1 / ((kS.Hprod : ℝ) + 1) := by
     rw [← hHprod]
     exact henvlt.le
-  have hres (v : CompIn c.G.comps) : 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.1 := by
+  have hres (v : CompIn c.G.comps) : 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.val := by
     rw [← hHprod]
     exact retained_compReserve_ge hprod (hgrade v)
   have hinput : ContextEnvelopeInput
@@ -238,7 +238,7 @@ theorem ctx_descendantCopyEnvelopes (hα₀ : 0 < α) (hα₁ : α < 1 / 3) (hs�
       inner_nonneg := henvnonneg
       inner_le := hinner
       reserve_le := hres
-      reserve_upper := fun v => (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+      reserve_upper := fun v => (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
       slot_order := hKs
       slow_order := hKan
       fast_order := hLan
@@ -616,9 +616,9 @@ def PreparationGateAfterOrders (α q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (g₀ 
         (_hmeas : F.IsTimeMeasurable)
         (A : Matrix ι ι ℝ) (Θ : ℝ) (_hΘ₀ : 0 ≤ Θ) (_hΘ₁ : Θ ≤ 1)
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m)))
         (T : F.Atlas)

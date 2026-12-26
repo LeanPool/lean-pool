@@ -569,7 +569,7 @@ theorem cellFieldInverse_window_source_transverse (p q sZ : ℕ) (hq : 2 ≤ q)
     (fun l X => clamped_linear_profile_joint_measurable p q a b hab par.rev f hf hfm l X)
     (fun l t _ X => clamped_linear_profile_fast_reserve p q a b hab par.rev f hf l t X)
     (fun t _ X => cell_periodic_linear_profile par.rev _
-      (hper _ (Set.projIcc a b hab t).2 X))
+      (hper _ (Set.projIcc a b hab t).property X))
     (fun l _ j => S 0 j * ‖l‖)
     (fun l _ j hj => mul_nonneg (hS 0 (Nat.zero_le p) j hj) (norm_nonneg l))
     ?_
@@ -716,7 +716,7 @@ theorem finite_profile_window_response_inverse
     hfm
     (fun l t hti => by
       simpa only [fc, Set.projIcc_of_mem hab hti] using hf l t hti)
-    (fun l t => hp l (Set.projIcc a b hab t) (Set.projIcc a b hab t).2)
+    (fun l t => hp l (Set.projIcc a b hab t) (Set.projIcc a b hab t).property)
     (fun l j hj' t hti x hx => by
       simpa only [fc, Set.projIcc_of_mem hab hti] using hj l j hj' t hti x hx)
     (fun l t hti => by
@@ -754,7 +754,7 @@ theorem finite_profile_window_inverse_exists
     hfm
     (fun l t hti => by
       simpa only [fc, Set.projIcc_of_mem hab hti] using hf l t hti)
-    (fun l t => hp l (Set.projIcc a b hab t) (Set.projIcc a b hab t).2)
+    (fun l t => hp l (Set.projIcc a b hab t) (Set.projIcc a b hab t).property)
     (fun l j hj' t hti x hx => by
       simpa only [fc, Set.projIcc_of_mem hab hti] using hj l j hj' t hti x hx)
     (fun l t hti => by
@@ -808,7 +808,7 @@ theorem setting_profile_response_inverse
   let v' := localCellDrift a b P.window Q.v
   obtain ⟨W, hW⟩ := setting_drift_bound P
   have hm := localCellDrift_measurable a b P.window Q.v (setting_drift_continuous P) P.v_meas
-  have hb t z : (∑ i, v' t z i ^ 2) ≤ W ^ 2 := hW _ (Set.projIcc a b P.window t).2 z
+  have hb t z : (∑ i, v' t z i ^ 2) ≤ W ^ 2 := hW _ (Set.projIcc a b P.window t).property z
   have ht t z : v' t z par.rev = 0 := setting_transverse_drift_zero P _ z
   have hc := finite_profile_window_response_inverse G' (setting_cell_metric P X) v' hm W hb
     par ht f a b P.window q hq C hC hfm hf hp hj hcenter
@@ -855,7 +855,7 @@ theorem setting_profile_field_inverse_exists
   let v' := localCellDrift a b P.window Q.v
   obtain ⟨W, hW⟩ := setting_drift_bound P
   have hm := localCellDrift_measurable a b P.window Q.v (setting_drift_continuous P) P.v_meas
-  have hb t z : (∑ i, v' t z i ^ 2) ≤ W ^ 2 := hW _ (Set.projIcc a b P.window t).2 z
+  have hb t z : (∑ i, v' t z i ^ 2) ≤ W ^ 2 := hW _ (Set.projIcc a b P.window t).property z
   have ht t z : v' t z par.rev = 0 := setting_transverse_drift_zero P _ z
   obtain ⟨c, hc⟩ := finite_profile_window_inverse_exists G' (setting_cell_metric P X) v' hm W hb
     par ht f a b P.window q hq C hC hfm hf hp hj hcenter

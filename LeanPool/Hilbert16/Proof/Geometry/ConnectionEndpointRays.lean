@@ -58,7 +58,7 @@ theorem gamma_endpoint_ray {I : Type*} [Fintype I] (D : ConnectionData I)
   have hplim : Tendsto p l (𝓝 (⟨a, haI⟩ : Icc (0 : ℝ) 1)) :=
     (hc.domRestrict.isClosedEmbedding D.curve_injective.injective).tendsto_nhds_iff.mpr hgp
   have hval : Tendsto (fun t ↦ (p t : ℝ)) l (𝓝 a) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hplim
+    continuous_subtypeVal.continuousAt.tendsto.comp hplim
   have hne : ∀ᶠ t in l, (p t : ℝ) ≠ a := Filter.Eventually.of_forall fun t ↦ by
     rcases ha with rfl | rfl
     · exact ne_of_gt (hp t).1.1

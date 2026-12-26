@@ -72,19 +72,19 @@ theorem sources {P : ProvParams} {Mn : SuccMenu}
     ∃ E : ActualSources P Mn G G',
       ∀ e : LedgerEdge G', G'.prov e.1 e.2.1 e.2.2 = (E.source e).prov G.level := by
   obtain ⟨e, _Cc, _Cc0, _hlift, _hdiag, hall⟩ := hs.2.2.2.2.2.2
-  refine ⟨{ source := fun z => (e z.1 z.2.1 z.2.2).1
-            valid := fun z => (e z.1 z.2.1 z.2.2).2.1
-            src := fun z => (e z.1 z.2.1 z.2.2).2.2.1
-            tgt := fun z => (e z.1 z.2.1 z.2.2).2.2.2
+  refine ⟨{ source := fun z => (e z.1 z.2.1 z.2.2).val
+            valid := fun z => (e z.1 z.2.1 z.2.2).property.1
+            src := fun z => (e z.1 z.2.1 z.2.2).property.2.1
+            tgt := fun z => (e z.1 z.2.1 z.2.2).property.2.2
             tags := ?_
             map_eq := fun z => (hall z.1 z.2.1 z.2.2).2.1
             injective := ?_ }, fun z => (hall z.1 z.2.1 z.2.2).1⟩
   · rintro ⟨v, u, γ⟩ ⟨v', u', γ'⟩ he
-    change (e v u γ).1 = (e v' u' γ').1 at he
+    change (e v u γ).val = (e v' u' γ').val at he
     have hv : v = v' := Subtype.ext (by
-      rw [← (e v u γ).2.2.2, ← (e v' u' γ').2.2.2, he])
+      rw [← (e v u γ).property.2.2, ← (e v' u' γ').property.2.2, he])
     have hu : u = u' := Subtype.ext (by
-      rw [← (e v u γ).2.2.1, ← (e v' u' γ').2.2.1, he])
+      rw [← (e v u γ).property.2.1, ← (e v' u' γ').property.2.1, he])
     cases hv
     cases hu
     have hg : γ = γ' := (e v u).injective (Subtype.ext he)
@@ -108,7 +108,7 @@ theorem masked_copy_schur {Cw η σ S : ℝ} {N p d : ℕ} {Rb rb : ℕ → ℝ}
     (mask : LedgerEdge G' → Prop) (hmask : ∀ e, mask e → (E.source e).letter? = none)
     (hS : 0 ≤ S) (hhalf : S ≤ 1 / 2)
     (hledger : fullLedger (pricedRecordMajorant (G.mass law)
-      (fun c => ledgerMarker D.q D.Λ law false c.1) G.fam) ≤ S) :
+      (fun c => ledgerMarker D.q D.Λ law false c.val) G.fam) ≤ S) :
     SchurBound (((insert [] (wordsUpTo Mn.A (Mn.J + 1))).card : ℝ) * (4 * Cw * S))
       (fun v u => ∑ γ, (open Classical in
         if mask ⟨v, u, γ⟩ then identityPrice G' (ledgerDiagonal D.q D.Λ law false) ⟨v, u, γ⟩
@@ -124,10 +124,10 @@ theorem masked_copy_schur {Cw η σ S : ℝ} {N p d : ℕ} {Rb rb : ℕ → ℝ}
   have hc : ∀ e, 0 ≤ c e := identityPrice_nonneg G a ha
   have hrowcol : SchurBound S (fun v u => ∑ γ, c ⟨v, u, γ⟩) := by
     have hb := FullLift.fullLedger_schur_bound (pricedRecordMajorant (G.mass law)
-      (fun c => ledgerMarker D.q D.Λ law false c.1) G.fam)
+      (fun c => ledgerMarker D.q D.Λ law false c.val) G.fam)
     simpa only [c, a, sum_identityPrice_eq hq hΛ law false] using
       (show SchurBound S (pricedRecordMajorant (G.mass law)
-        (fun c => ledgerMarker D.q D.Λ law false c.1) G.fam) from
+        (fun c => ledgerMarker D.q D.Λ law false c.val) G.fam) from
           ⟨fun v => (hb.1 v).trans hledger, fun u => (hb.2 u).trans hledger⟩)
   have hcost (e : LedgerEdge G') :
       (if mask e then identityPrice G' a e else 0) ≤ sourcePrice Cw 0 c (E.source e) := by
@@ -140,8 +140,8 @@ theorem masked_copy_schur {Cw η σ S : ℝ} {N p d : ℕ} {Rb rb : ℕ → ℝ}
       rw [E.tgt e, E.src e] at hratio
       have hh := source_record_price_le_gen a ha hCw he.1 he.2.1 hσ (le_trans zero_le_one hF1)
         rfl hrb hletters hG (E.source e) (E.valid e) (G'.fam.identity e.1 e.2.1 e.2.2).record
-        (E.tags e) e.2.1.1.root e.1.1.root (a e.1.1 / a e.2.1.1) hratio
-      have hid : identityPrice G' a e = a e.1.1 / a e.2.1.1 *
+        (E.tags e) e.2.1.val.root e.1.val.root (a e.1.val / a e.2.1.val) hratio
+      have hid : identityPrice G' a e = a e.1.val / a e.2.1.val *
           (‖(G'.fam.identity e.1 e.2.1 e.2.2).map‖ * (G'.fam.identity e.1 e.2.1 e.2.2).record.size *
             constituentPrice (G'.fam.identity e.1 e.2.1 e.2.2).record) := rfl
       have hh' : identityPrice G' a e ≤ sourcePrice Cw Ffresh c (E.source e) := by
@@ -261,7 +261,7 @@ theorem masked_letter_schur {Cw η σ S R : ℝ} {N p d : ℕ} {Rb rb : ℕ → 
     (mask : LedgerEdge G' → Prop) (hmask : ∀ e, mask e → (E.source e).letter? ≠ none)
     (hS : 0 ≤ S) (hhalf : S ≤ 1 / 2)
     (hledger : fullLedger (pricedRecordMajorant (G.mass law)
-      (fun c => ledgerMarker D.q D.Λ law false c.1) G.fam) ≤ S) :
+      (fun c => ledgerMarker D.q D.Λ law false c.val) G.fam) ≤ S) :
     SchurBound (((insert [] (wordsUpTo Mn.A (Mn.J + 1))).card : ℝ) *
         (2 * (Mn.A.card : ℝ) * Cw * R))
       (fun v u => ∑ γ, (open Classical in
@@ -278,10 +278,10 @@ theorem masked_letter_schur {Cw η σ S R : ℝ} {N p d : ℕ} {Rb rb : ℕ → 
   have hc : ∀ e, 0 ≤ c e := identityPrice_nonneg G a ha
   have hrowcol : SchurBound S (fun v u => ∑ γ, c ⟨v, u, γ⟩) := by
     have hb := FullLift.fullLedger_schur_bound (pricedRecordMajorant (G.mass law)
-      (fun c => ledgerMarker D.q D.Λ law false c.1) G.fam)
+      (fun c => ledgerMarker D.q D.Λ law false c.val) G.fam)
     simpa only [c, a, sum_identityPrice_eq hq hΛ law false] using
       (show SchurBound S (pricedRecordMajorant (G.mass law)
-        (fun c => ledgerMarker D.q D.Λ law false c.1) G.fam) from
+        (fun c => ledgerMarker D.q D.Λ law false c.val) G.fam) from
           ⟨fun v => (hb.1 v).trans hledger, fun u => (hb.2 u).trans hledger⟩)
   have hcost (e : LedgerEdge G') :
       (if mask e then identityPrice G' a e else 0) ≤
@@ -295,8 +295,8 @@ theorem masked_letter_schur {Cw η σ S R : ℝ} {N p d : ℕ} {Rb rb : ℕ → 
       rw [E.tgt e, E.src e] at hratio
       have hh := source_record_price_le_gen a ha hCw he.1 he.2.1 hσ (le_trans zero_le_one hF1)
         rfl hrb hletters hG (E.source e) (E.valid e) (G'.fam.identity e.1 e.2.1 e.2.2).record
-        (E.tags e) e.2.1.1.root e.1.1.root (a e.1.1 / a e.2.1.1) hratio
-      have hid : identityPrice G' a e = a e.1.1 / a e.2.1.1 *
+        (E.tags e) e.2.1.val.root e.1.val.root (a e.1.val / a e.2.1.val) hratio
+      have hid : identityPrice G' a e = a e.1.val / a e.2.1.val *
           (‖(G'.fam.identity e.1 e.2.1 e.2.2).map‖ * (G'.fam.identity e.1 e.2.1 e.2.2).record.size *
             constituentPrice (G'.fam.identity e.1 e.2.1 e.2.2).record) := rfl
       have hh' : identityPrice G' a e ≤ sourcePrice Cw Ffresh c (E.source e) := by
@@ -568,7 +568,7 @@ def FilterRowSmoothAt (x : TermResAux c) (kc : ℕ) : Prop :=
 /-- The rows of the root flux defects of `Gt'` have a realization of order `k_c + 2p_T` with
 mass at most `C · filterPrice · ‖f‖₂`. -/
 def FilterRowMassAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.1.root) (kc + 2 * A.pT)
+  HasFluxBound (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.val.root) (kc + 2 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gt'.mass c.lawT)
     (fun v' t y => rootFluxDefect (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀
       c.Gw c.Gt' x.aZ v' t y)
@@ -576,7 +576,7 @@ def FilterRowMassAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
 
 /-- The mass clause of `FilterDefectAt`. -/
 def FilterReadoutMassAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 2 * A.pT)
+  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 2 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL
       (filterReadoutDefect (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀
@@ -727,20 +727,20 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
 /-- **The inverse-mass norm of a readout** is at most the fiber bound times that of its input. -/
 theorem readout_massNormSq_le {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η ρ C : ℝ)
     (hE : 0 ≤ E) (π : CompIn S → ℝ) (σ : CompIn S' → ℝ)
-    (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c) (hparent : ∀ c : CompIn S', compParent m c.1 ∈ S)
-    (hentry : ∀ (v : CompIn S) (c : CompIn S'), compParent m c.1 = v.1 →
-      (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ * E ^ (η * (compWord m c.1).length) ≤ 1)
+    (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c) (hparent : ∀ c : CompIn S', compParent m c.val ∈ S)
+    (hentry : ∀ (v : CompIn S) (c : CompIn S'), compParent m c.val = v.val →
+      (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ * E ^ (η * (compWord m c.val).length) ≤ 1)
     (hfiber : ∀ v : CompIn S,
-      ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v.1).card ≤ C)
-    (X : ∀ c : CompIn S', TorusHk K (hr c.1.root)) :
-    massNormSq (E := fun v : CompIn S => hr v.1.root) (K := fun _ => K) ρ π
+      ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val = v.val).card ≤ C)
+    (X : ∀ c : CompIn S', TorusHk K (hr c.val.root)) :
+    massNormSq (E := fun v : CompIn S => hr v.val.root) (K := fun _ => K) ρ π
         (fun v => (succReadout m E η K X v).val) ≤
-      C * massNormSq (E := fun c : CompIn S' => hr c.1.root) (K := fun _ => K) ρ σ
+      C * massNormSq (E := fun c : CompIn S' => hr c.val.root) (K := fun _ => K) ρ σ
         (fun c => (X c).val) := by
   have hσs : ∀ c, (Real.sqrt (σ c))⁻¹ ^ 2 = (σ c)⁻¹ := fun c => by
     rw [inv_pow, Real.sq_sqrt (hσ c).le]
   have hv : ∀ v : CompIn S, (π v)⁻¹ * factorialNormSq ρ (succReadout m E η K X v).val ≤
-      C * ∑ c : CompIn S', if compParent m c.1 = v.1 then
+      C * ∑ c : CompIn S', if compParent m c.val = v.val then
         (σ c)⁻¹ * factorialNormSq ρ (X c).val else 0 := by
     intro v
     have h := readout_component_factorial_square_le m E η ρ C (Real.sqrt (π v))⁻¹ hE
@@ -750,15 +750,15 @@ theorem readout_massNormSq_le {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η ρ 
     simpa only [hσs] using h
   unfold massNormSq
   calc ∑ v, (π v)⁻¹ * factorialNormSq ρ (succReadout m E η K X v).val
-      ≤ ∑ v : CompIn S, C * ∑ c : CompIn S', if compParent m c.1 = v.1 then
+      ≤ ∑ v : CompIn S, C * ∑ c : CompIn S', if compParent m c.val = v.val then
           (σ c)⁻¹ * factorialNormSq ρ (X c).val else 0 := Finset.sum_le_sum fun v _ => hv v
-    _ = C * ∑ c : CompIn S', ∑ v : CompIn S, if compParent m c.1 = v.1 then
+    _ = C * ∑ c : CompIn S', ∑ v : CompIn S, if compParent m c.val = v.val then
           (σ c)⁻¹ * factorialNormSq ρ (X c).val else 0 := by
         rw [← Finset.mul_sum, Finset.sum_comm]
     _ = C * ∑ c : CompIn S', (σ c)⁻¹ * factorialNormSq ρ (X c).val := by
         congr 1
         refine Finset.sum_congr rfl fun c _ => ?_
-        rw [Finset.sum_eq_single ⟨compParent m c.1, hparent c⟩]
+        rw [Finset.sum_eq_single ⟨compParent m c.val, hparent c⟩]
         · simp
         · intro v _ hv
           exact ite_eq_right_iff.mpr fun h => absurd (Subtype.ext h.symm) hv
@@ -770,18 +770,18 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [∀ (r : ℕ), FiniteDimensional ℝ (h
 /-- **The readout of a realized flux bound**, in the inverse-mass norm. -/
 theorem readout_fluxMassLe {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η ν ρ C Y : ℝ) (I : Set ℝ)
     (hν : 0 < ν) (hE : 0 ≤ E) (hC : 0 ≤ C) (π : CompIn S → ℝ) (σ : CompIn S' → ℝ)
-    (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c) (hparent : ∀ c : CompIn S', compParent m c.1 ∈ S)
-    (hentry : ∀ (v : CompIn S) (c : CompIn S'), compParent m c.1 = v.1 →
-      (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ * E ^ (η * (compWord m c.1).length) ≤ 1)
+    (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c) (hparent : ∀ c : CompIn S', compParent m c.val ∈ S)
+    (hentry : ∀ (v : CompIn S) (c : CompIn S'), compParent m c.val = v.val →
+      (Real.sqrt (π v))⁻¹ / (Real.sqrt (σ c))⁻¹ * E ^ (η * (compWord m c.val).length) ≤ 1)
     (hfiber : ∀ v : CompIn S,
-      ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v.1).card ≤ C)
-    (Fk : ∀ c : CompIn S', ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => hr c.1.root)))
-    (h : FluxMassLe (ι := CompIn S') (h := fun c => hr c.1.root) (K := fun _ => K) ν ρ σ I Fk Y) :
-    FluxMassLe (ι := CompIn S) (h := fun v => hr v.1.root) (K := fun _ => K) ν ρ π I
+      ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val = v.val).card ≤ C)
+    (Fk : ∀ c : CompIn S', ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => hr c.val.root)))
+    (h : FluxMassLe (ι := CompIn S') (h := fun c => hr c.val.root) (K := fun _ => K) ν ρ σ I Fk Y) :
+    FluxMassLe (ι := CompIn S) (h := fun v => hr v.val.root) (K := fun _ => K) ν ρ π I
       (fun v t => succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) m E η K
         (fun c => Fk c t) v) (Real.sqrt C * Y) := by
-  exact fluxMassLe_of_pointwise (h := fun v : CompIn S => hr v.1.root)
-    (h' := fun c : CompIn S' => hr c.1.root) ν ρ C Y I hν hC π σ _ Fk
+  exact fluxMassLe_of_pointwise (h := fun v : CompIn S => hr v.val.root)
+    (h' := fun c : CompIn S' => hr c.val.root) ν ρ C Y I hν hC π σ _ Fk
     (fun v => memLp_succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) m E η Fk h.1 v)
     (fun s => readout_massNormSq_le (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) m E η ρ C hE
       π σ hπ hσ hparent hentry hfiber (fun c => Fk c s)) h
@@ -792,7 +792,7 @@ end Generic
 (the roots make `1 ≤ m` unnecessary). -/
 theorem readout_root_fiber_card_le {m : ℕ} {A : Finset WordLetter} {J : ℕ} {S S' : Finset Comp}
     (hroot : ∀ v ∈ S, v.births = []) (hsub : S' ⊆ succExtComps m A J S) (v : Comp) :
-    ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v).card ≤
+    ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val = v).card ≤
       (wordsUpTo A (J + 1)).card + 1 := by
   have hword : ∀ c ∈ succExtComps m A J S, compWord m c ∈ insert [] (wordsUpTo A (J + 1)) := by
     intro c hc
@@ -811,30 +811,30 @@ theorem readout_root_fiber_card_le {m : ℕ} {A : Finset WordLetter} {J : ℕ} {
         simp [succComp, compWord]
       · simp only [succComp, ht0, ↓reduceDIte, compWord, ↓reduceIte]
         exact Finset.mem_insert_of_mem ht
-  have hcard : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v).card ≤
+  have hcard : ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.val = v).card ≤
       (insert [] (wordsUpTo A (J + 1))).card := by
-    apply Finset.card_le_card_of_injOn (fun c : CompIn S' => compWord m c.1)
+    apply Finset.card_le_card_of_injOn (fun c : CompIn S' => compWord m c.val)
     · intro c _hc
-      exact hword c.1 (hsub c.2)
+      exact hword c.val (hsub c.property)
     · intro c hc d hd hw
-      change compWord m c.1 = compWord m d.1 at hw
+      change compWord m c.val = compWord m d.val at hw
       apply Subtype.ext
       have hcp := (Finset.mem_filter.mp hc).2
       have hdp := (Finset.mem_filter.mp hd).2
       calc
-        c.1 = succComp m v (compWord m c.1) := by
-          rw [← hcp]; exact (succComp_parent_word m c.1).symm
-        _ = succComp m v (compWord m d.1) := by rw [hw]
-        _ = d.1 := by rw [← hdp]; exact succComp_parent_word m d.1
+        c.val = succComp m v (compWord m c.val) := by
+          rw [← hcp]; exact (succComp_parent_word m c.val).symm
+        _ = succComp m v (compWord m d.val) := by rw [hw]
+        _ = d.val := by rw [← hdp]; exact succComp_parent_word m d.val
   exact hcard.trans (Finset.card_insert_le _ _)
 
 /-- **The parent of a component of the extended set over roots is a root of the set.** -/
 theorem readout_root_parent_mem {m : ℕ} {A : Finset WordLetter} {J : ℕ} {S S' : Finset Comp}
     (hroot : ∀ v ∈ S, v.births = []) (hsub : S' ⊆ succExtComps m A J S) (c : CompIn S') :
-    compParent m c.1 ∈ S := by
-  rcases Finset.mem_union.mp (hsub c.2) with hc | hc
-  · have hb := hroot c.1 hc
-    have he : compParent m c.1 = c.1 := by simp [compParent, hb]
+    compParent m c.val ∈ S := by
+  rcases Finset.mem_union.mp (hsub c.property) with hc | hc
+  · have hb := hroot c.val hc
+    have he : compParent m c.val = c.val := by simp [compParent, hb]
     rw [he]
     exact hc
   · obtain ⟨⟨u, t⟩, hut, he⟩ := Finset.mem_image.mp hc
@@ -849,18 +849,18 @@ theorem readout_root_parent_mem {m : ℕ} {A : Finset WordLetter} {J : ℕ} {S S
 /-- **The readout of a realization realizes the readout** (scalar roots: the root casts are
 trivial). -/
 theorem readout_isFluxRealization_scalar {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η : ℝ)
-    (I : Set ℝ) (F : ∀ c : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => ScalarH c.1.root))
-    (Fk : ∀ c : CompIn S', ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => ScalarH c.1.root)))
-    (hF : IsFluxRealization (ι := CompIn S') (h := fun c => ScalarH c.1.root) K I F Fk) :
-    IsFluxRealization (ι := CompIn S) (h := fun v => ScalarH v.1.root) K I
+    (I : Set ℝ) (F : ∀ c : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => ScalarH c.val.root))
+    (Fk : ∀ c : CompIn S', ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => ScalarH c.val.root)))
+    (hF : IsFluxRealization (ι := CompIn S') (h := fun c => ScalarH c.val.root) K I F Fk) :
+    IsFluxRealization (ι := CompIn S) (h := fun v => ScalarH v.val.root) K I
       (readoutFlux (hr := ScalarH) m E η (fun _ => True) F)
       (fun v t => succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => ScalarH r)) m E η K
         (fun c => Fk c t) v) := by
   classical
   intro v t ht
-  let q (c : CompIn S') : ℝ := E ^ (η * ((compWord m c.1).length : ℝ))
+  let q (c : CompIn S') : ℝ := E ^ (η * ((compWord m c.val).length : ℝ))
   let T (c : CompIn S') : TorusHk K (PiLp 2 (fun _ : Fin 2 => ℝ)) :=
-    if compParent m c.1 = v.1 then q c • Fk c t else 0
+    if compParent m c.val = v.val then q c • Fk c t else 0
   have hread : succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => ScalarH r)) m E η K
       (fun c => Fk c t) v = ∑ c, T c := by
     unfold succReadout
@@ -868,7 +868,7 @@ theorem readout_isFluxRealization_scalar {S S' : Finset Comp} {K : ℕ} (m : ℕ
     dsimp only [T, q]
     split_ifs <;> rfl
   have hT (c : CompIn S') : (T c).toFunction.jet (valueIndex2 K) =ᵐ[volume.restrict unitCube]
-      fun x => if compParent m c.1 = v.1 then q c • F c t x else 0 := by
+      fun x => if compParent m c.val = v.val then q c • F c t x else 0 := by
     dsimp only [T]
     split_ifs with hc
     · filter_upwards [KernelEnergy.torusJet_smul_ae (q c) (Fk c t) (valueIndex2 K), hF c t ht]
@@ -885,7 +885,7 @@ theorem readout_isFluxRealization_scalar {S S' : Finset Comp} {K : ℕ} (m : ℕ
   rw [hx]
   unfold readoutFlux
   refine Finset.sum_congr rfl fun c _ => ?_
-  by_cases hc : compParent m c.1 = v.1
+  by_cases hc : compParent m c.val = v.val
   · simp only [hc, and_true, ↓reduceDIte, ↓reduceIte]
     rfl
   · simp only [hc, false_and, ↓reduceDIte, ↓reduceIte]
@@ -944,33 +944,33 @@ theorem filterReadoutMassAt_of_rows
   have hν : 0 < c.D.κ (M - 1) :=
     CycleReference.bandChain_pos (by omega) X.hζ hband (Nat.sub_le M 1)
   have hπ : ∀ v : CompIn c.Gw.comps, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ c.lawW v.val
   have hσ : ∀ v : CompIn c.Gt'.comps, 0 < c.Gt'.mass c.lawT v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ c.lawT v.1
-  have hentry : ∀ (v : CompIn c.Gw.comps) (u : CompIn c.Gt'.comps), compParent M u.1 = v.1 →
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ c.lawT v.val
+  have hentry : ∀ (v : CompIn c.Gw.comps) (u : CompIn c.Gt'.comps), compParent M u.val = v.val →
       (Real.sqrt (c.Gw.mass c.lawW v))⁻¹ / (Real.sqrt (c.Gt'.mass c.lawT u))⁻¹ *
-        c.D.eps (M - 1) ^ (A.η₀ * (compWord M u.1).length) ≤ 1 := by
+        c.D.eps (M - 1) ^ (A.η₀ * (compWord M u.val).length) ≤ 1 := by
     intro v u huv
     have hmass : c.Gt'.mass c.lawT u ≤ c.Gw.mass c.lawW v := by
       unfold GenStage.mass
-      calc compMass c.D.q c.D.Λ c.lawT u.1
-          ≤ compMass c.D.q c.D.Λ c.lawT (compParent M u.1) :=
-            readout_parent_mass_le hq1 hΛ c.lawT hcH hη M u.1
-        _ = compMass c.D.q c.D.Λ c.lawW v.1 := by
+      calc compMass c.D.q c.D.Λ c.lawT u.val
+          ≤ compMass c.D.q c.D.Λ c.lawT (compParent M u.val) :=
+            readout_parent_mass_le hq1 hΛ c.lawT hcH hη M u.val
+        _ = compMass c.D.q c.D.Λ c.lawW v.val := by
             rw [huv]
-            simp [compMass, hroots v.1 v.2, c.law.1]
+            simp [compMass, hroots v.val v.property, c.law.1]
     have h1 : (Real.sqrt (c.Gw.mass c.lawW v))⁻¹ / (Real.sqrt (c.Gt'.mass c.lawT u))⁻¹ ≤ 1 := by
       rw [inv_div_inv]
       exact (div_le_one (Real.sqrt_pos.mpr (hπ v))).mpr (Real.sqrt_le_sqrt hmass)
-    have h2 : c.D.eps (M - 1) ^ (A.η₀ * (compWord M u.1).length) ≤ 1 :=
+    have h2 : c.D.eps (M - 1) ^ (A.η₀ * (compWord M u.val).length) ≤ 1 :=
       Real.rpow_le_one hE.1.le hE.2.1 (mul_nonneg hη0.le (Nat.cast_nonneg _))
     calc _ ≤ 1 * 1 := mul_le_mul h1 h2 (Real.rpow_nonneg hE.1.le _) zero_le_one
       _ = 1 := one_mul 1
   have hfiber : ∀ v : CompIn c.Gw.comps,
       ((Finset.univ : Finset (CompIn c.Gt'.comps)).filter
-        fun u => compParent M u.1 = v.1).card ≤
+        fun u => compParent M u.val = v.val).card ≤
         ((wordsUpTo (termAlphabet A.NT A.pT A.DW A.dW) (A.RT + 1)).card : ℝ) + 1 := fun v => by
-    exact_mod_cast readout_root_fiber_card_le hroots hsub v.1
+    exact_mod_cast readout_root_fiber_card_le hroots hsub v.val
   refine ⟨fun v t => succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => ScalarH r)) M
     (c.D.eps (M - 1)) A.η₀ (kc + 2 * A.pT) (fun u => Fk u t) v,
     readout_isFluxRealization_scalar M (c.D.eps (M - 1)) A.η₀ _ _ Fk hreal, ?_⟩

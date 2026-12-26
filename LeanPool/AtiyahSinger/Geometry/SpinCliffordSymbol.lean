@@ -289,7 +289,7 @@ theorem TopologicalSpinStructure.continuous_cliffordParity
   have hp (z : U) : projection (p z) = z.val.proj.proj := t.proj_symm_apply' z.property
   have hpcont : Continuous p :=
     t.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-      ((hbase.comp continuous_subtype_val).prodMk continuous_const)
+      ((hbase.comp continuous_subtypeVal).prodMk continuous_const)
       (fun z ↦ t.mem_target.mpr z.property)
   let f (z : U) := S.frame (p z) z.val.proj.proj (hp z)
   have hframe₀ (q : P) (b : B) (hq : projection q = b) (v : R) :
@@ -320,7 +320,7 @@ theorem TopologicalSpinStructure.continuous_cliffordParity
     apply (EuclideanSpace.equiv (Fin (2 * m)) ℝ).symm.continuous.comp
     apply continuous_pi
     intro j
-    have hpair := (hcolumn j).inner_bundle (hvector.comp continuous_subtype_val)
+    have hpair := (hcolumn j).inner_bundle (hvector.comp continuous_subtypeVal)
     apply hpair.congr
     intro z
     calc
@@ -339,7 +339,7 @@ theorem TopologicalSpinStructure.continuous_cliffordParity
   let q (z : U) := H ⟨z.val.proj.proj, z.val.snd⟩
   have hq : Continuous q := H.continuous.comp
     ((Pullback.continuous_lift Unit (HalfSpinorBundle m hP i)
-      (fun t : TotalSpace R E ↦ t.proj)).comp continuous_subtype_val)
+      (fun t : TotalSpace R E ↦ t.proj)).comp continuous_subtypeVal)
   have hqs (z : U) : q z ∈ tA.source := by
     apply tA.mem_source.mpr
     change associatedBundleProjection (F := Parity i) hP (q z) ∈ tA.baseSet
@@ -384,7 +384,7 @@ theorem TopologicalSpinStructure.continuous_cliffordParity
           (HalfSpinorBundle m hP (i + 1))))) := by
     apply (inducing_pullbackTotalSpaceEmbedding Unit (HalfSpinorBundle m hP (i + 1))
       (fun t : TotalSpace R E ↦ t.proj)).continuous_iff.mpr
-    exact (hvector.comp continuous_subtype_val).prodMk htarget
+    exact (hvector.comp continuous_subtypeVal).prodMk htarget
   -- The original principal neighborhoods cover every pullback point, so locality finishes.
   exact (continuousOn_iff_continuous_domRestrict.mpr hlocal).continuousAt
     (hU.mem_nhds ht₀)

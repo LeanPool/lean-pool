@@ -130,7 +130,7 @@ theorem native_scaledCorrectedEndpoint_ae_tendsto
     rw [uIcc_of_le (le_min s.property.1 hρ.1)] at hv
     exact congrArg (fun x : ι → ℝ ↦ (x i) ^ 3)
       (hstate v ⟨hv.1, hv.2.trans ((min_le_left _ _).trans s.property.2)⟩)
-  simp only [correctedInput, ContinuousMap.add_apply, Pi.add_apply, ContinuousMap.smul_apply,
+  simp only [correctedInput, add_apply, Pi.add_apply, smul_apply,
     Pi.smul_apply, smul_eq_mul, cubicCorrection, ContinuousMap.coe_mk, hforce]
   change Tendsto _ atTop (𝓝 (additiveNoise path.noise T w s i + u *
     (∫ v in 0..min (s : ℝ) ρ, (extendPath (NNReal.coe_nonneg H) (path.stateSegment H w) v i) ^ 3)))

@@ -95,7 +95,7 @@ private theorem appendForall₂ :
 private theorem hzip :
     ∀ (C : BandCircle), ∀ (left : List ProtoTile), ∀ (right : List ProtoTile), ∀ (hl : List
         PartialOdometer), ∀ (hr : List PartialOdometer), (List.Forall₂ (fun (T : ProtoTile) (h :
-        PartialOdometer) => TileOdometer C.1.1 T h)
+        PartialOdometer) => TileOdometer C.val.val T h)
         left hl) → ((∀ {α : Type}, ∀ {β : Type}, ∀ {Rel : α → β → Prop}, ∀ {xs : List α}, ∀
         {ys : List β}, (List.Forall₂ Rel xs ys) → (List.Forall₂ Rel xs.dropLast ys.dropLast)) →
         ((∀ {α : Type}, ∀ {β : Type}, ∀ (xs : List α), ∀ (ys : List β), (xs.length = ys.length) →
@@ -111,7 +111,7 @@ private theorem hzip :
 private theorem hleftZipShape :
     ∀ (C : BandCircle), ∀ (J : ProtoTile), ∀ (hJ : PartialOdometer), ∀ (left : List ProtoTile), ∀
         (hl : List PartialOdometer), (List.Forall₂ (fun (T : ProtoTile) (h : PartialOdometer) =>
-        TileOdometer C.1.1 T h) left hl) → ((∀
+        TileOdometer C.val.val T h) left hl) → ((∀
         {α : Type}, ∀ {β : Type}, ∀ {Rel : α → β → Prop}, ∀ {xs : List α}, ∀ {ys : List β},
         (List.Forall₂ Rel xs ys) → (List.Forall₂ Rel xs.dropLast ys.dropLast)) → ((left.dropLast
         ++ [J] = left) → ((hl.dropLast ++ [hJ] = hl) → (left.zip hl = left.dropLast.zip
@@ -210,7 +210,8 @@ private theorem hrespect :
     ∀ (C : BandCircle), ∀ (orientation : Bool), ∀ (base : ProtoTile), ∀ (R : ProtoTile), ∀ (S :
         ProtoTile), ∀ (left : List ProtoTile), ∀ (right : List ProtoTile), ∀ (hl : List
         PartialOdometer), ∀ (hr : List PartialOdometer), (List.Forall₂ (fun T h => TileOdometer
-        C.1.1 T h) (left.dropLast ++ right) (hl.dropLast ++ hr)) → (((left.dropLast ++ right).zip
+        C.val.val T h) (left.dropLast ++ right) (hl.dropLast ++ hr)) →
+        (((left.dropLast ++ right).zip
         (hl.dropLast ++ hr) = (left.zip hl).dropLast ++ right.zip hr) → ((((left.zip hl).dropLast
         ++ right.zip hr).IsChain (fun X Y => LeftLatticeAdjacent C X.1 Y.1 X.2 Y.2)) →
         ((TileString C orientation base R S (left.dropLast ++ right)) → (OdometerStringRespect C
@@ -366,18 +367,18 @@ theorem P4458T1RespectAppend
     (hlhead : hl.head? = some hR) (hllast : hl.getLast? = some hJ)
     (hrhead : hr.head? = some hJ) (hrlast : hr.getLast? = some hS)
     (hjoined : TileString C orientation base R S (left.dropLast ++ right))
-    (hjoin : AncestorOdometer C.1.1 C₀.1.1 J T₀ hJ h₀)
+    (hjoin : AncestorOdometer C.val.val C₀.val.val J T₀ hJ h₀)
     (hleftAnc : ∀ U ∈ (left.drop 1).dropLast,
-      ∃ g, (U, g) ∈ left.zip hl ∧ AncestorOdometer C.1.1 C₀.1.1 U T₀ g h₀)
+      ∃ g, (U, g) ∈ left.zip hl ∧ AncestorOdometer C.val.val C₀.val.val U T₀ g h₀)
     (hrightAnc : ∀ U ∈ (right.drop 1).dropLast,
-      ∃ g, (U, g) ∈ right.zip hr ∧ AncestorOdometer C.1.1 C₀.1.1 U T₀ g h₀) :
+      ∃ g, (U, g) ∈ right.zip hr ∧ AncestorOdometer C.val.val C₀.val.val U T₀ g h₀) :
     (hl.dropLast ++ hr).head? = some hR ∧
     (hl.dropLast ++ hr).getLast? = some hS ∧
     OdometerStringRespect C orientation base R S
       (left.dropLast ++ right) (hl.dropLast ++ hr) ∧
     ∀ U ∈ ((left.dropLast ++ right).drop 1).dropLast,
       ∃ g, (U, g) ∈ (left.dropLast ++ right).zip (hl.dropLast ++ hr) ∧
-        AncestorOdometer C.1.1 C₀.1.1 U T₀ g h₀ := by
+        AncestorOdometer C.val.val C₀.val.val U T₀ g h₀ := by
 -- BODY
   classical
   rcases hleft with ⟨hleftTiles, hleftOdo, hleftChain⟩
@@ -400,7 +401,7 @@ theorem P4458T1RespectAppend
     hleftTileChain, hleftHeight⟩
   rcases hrightTiles with ⟨_, hrightTileHead, hrightTileLast, hrightNodup, hrightMem,
     hrightTileChain, hrightHeight⟩
-  have hrel : List.Forall₂ (fun T h => TileOdometer C.1.1 T h)
+  have hrel : List.Forall₂ (fun T h => TileOdometer C.val.val T h)
       (left.dropLast ++ right) (hl.dropLast ++ hr) :=
     appendForall₂ (dropLastForall₂ hleftOdo) hrightOdo
   have hzip : (left.dropLast ++ right).zip (hl.dropLast ++ hr) =

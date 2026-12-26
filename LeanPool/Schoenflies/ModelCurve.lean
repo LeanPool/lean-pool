@@ -428,8 +428,8 @@ theorem exists_homeomorph (hf : IsLoop f) (hg : IsLoop g) :
   let _ : CompactSpace ↥(f '' I) :=
     isCompact_iff_compactSpace.mp (isCompact_I.image_of_continuousOn hf.continuousOn)
   -- the two parametrizations, read as maps of subtypes
-  set q : ↥I → ↥(f '' I) := fun t => ⟨f t, mem_image_of_mem f t.2⟩ with hq
-  set q' : ↥I → ↥(g '' I) := fun t => ⟨g t, mem_image_of_mem g t.2⟩ with hq'
+  set q : ↥I → ↥(f '' I) := fun t => ⟨f t, mem_image_of_mem f t.property⟩ with hq
+  set q' : ↥I → ↥(g '' I) := fun t => ⟨g t, mem_image_of_mem g t.property⟩ with hq'
   have hqc : Continuous q := (hf.continuousOn.domRestrict).subtype_mk _
   have hq'c : Continuous q' := (hg.continuousOn.domRestrict).subtype_mk _
   have hqs : Function.Surjective q := by
@@ -445,7 +445,7 @@ theorem exists_homeomorph (hf : IsLoop f) (hg : IsLoop g) :
     intro t
     have hchoice := Classical.choose_spec (hqs (q t))
     exact Subtype.ext
-      (hf.eq_of_eq hg (Classical.choose (hqs (q t))).2 t.2 (congrArg Subtype.val hchoice))
+      (hf.eq_of_eq hg (Classical.choose (hqs (q t))).property t.property (congrArg Subtype.val hchoice))
   have hFc : Continuous F := by
     refine hquot.continuous_iff.mpr ?_
     have : F ∘ q = q' := funext hFq
@@ -456,7 +456,7 @@ theorem exists_homeomorph (hf : IsLoop f) (hg : IsLoop g) :
     obtain ⟨s, rfl⟩ := hqs a
     obtain ⟨t, rfl⟩ := hqs b
     rw [hFq, hFq] at hab
-    exact Subtype.ext (hg.eq_of_eq hf s.2 t.2 (congrArg Subtype.val hab))
+    exact Subtype.ext (hg.eq_of_eq hf s.property t.property (congrArg Subtype.val hab))
   have hFsurj : Function.Surjective F := by
     intro b
     obtain ⟨t, rfl⟩ := hq's b

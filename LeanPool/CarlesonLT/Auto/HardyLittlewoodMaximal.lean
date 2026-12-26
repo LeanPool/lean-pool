@@ -246,11 +246,11 @@ theorem measure_maximal_gt_le (g : E → ℝ≥0∞) {t : ℝ≥0∞} (ht0 : t �
   have hcount : u.Countable := by
     have h := Measure.countable_meas_pos_of_disjoint_iUnion (μ := μ)
       (As := fun b : u => G.ball b (qx b)) (fun b => G.measurableSet_ball _ _)
-      (fun b b' hbb' => hud b.2 b'.2 (fun h => hbb' (Subtype.ext h)))
+      (fun b b' hbb' => hud b.property b'.property (fun h => hbb' (Subtype.ext h)))
     have : {b : u | 0 < μ (G.ball b (qx b))} = univ := by
       ext b
       simp only [mem_ofPred_eq, mem_univ, iff_true]
-      exact G.measure_ball_pos _ (by exact_mod_cast hqpos b (huA b.2))
+      exact G.measure_ball_pos _ (by exact_mod_cast hqpos b (huA b.property))
     rw [this] at h
     exact Set.countable_coe_iff.mp (countable_univ_iff.mp h)
   have hsubset : A ⊆ ⋃ b ∈ u, G.ball b (3 * qx b) := by
@@ -264,10 +264,10 @@ theorem measure_maximal_gt_le (g : E → ℝ≥0∞) {t : ℝ≥0∞} (ht0 : t �
     _ ≤ ∑' b : u, μ (G.ball b (3 * qx b)) := measure_biUnion_le _ hcount _
     _ = ∑' b : u, ENNReal.ofReal (3 ^ G.D) * μ (G.ball b (qx b)) := by
         congr 1; ext b
-        exact G.measure_ball_mul _ (by norm_num) (by exact_mod_cast hqpos b (huA b.2))
+        exact G.measure_ball_mul _ (by norm_num) (by exact_mod_cast hqpos b (huA b.property))
     _ ≤ ∑' b : u, ENNReal.ofReal (3 ^ G.D) / t * ∫⁻ y in G.ball b (qx b), g y ∂μ := by
         refine tsum_le_tsum fun b => ?_
-        have h := hball b (huA b.2)
+        have h := hball b (huA b.property)
         have hB : μ (G.ball b (qx b)) ≤ (∫⁻ y in G.ball b (qx b), g y ∂μ) / t :=
           (ENNReal.le_div_iff_mul_le (Or.inl ht0) (Or.inl htop)).mpr (by rwa [mul_comm])
         calc ENNReal.ofReal (3 ^ G.D) * μ (G.ball b (qx b))
@@ -277,7 +277,7 @@ theorem measure_maximal_gt_le (g : E → ℝ≥0∞) {t : ℝ≥0∞} (ht0 : t �
     _ = ENNReal.ofReal (3 ^ G.D) / t * ∫⁻ y in ⋃ b : u, G.ball b (qx b), g y ∂μ := by
         rw [ENNReal.tsum_mul_left, lintegral_iUnion (s := fun b : u => G.ball (b : E) (qx b))
           (fun b => G.measurableSet_ball _ _)
-          (fun b b' hbb' => hud b.2 b'.2 (fun h => hbb' (Subtype.ext h)))]
+          (fun b b' hbb' => hud b.property b'.property (fun h => hbb' (Subtype.ext h)))]
     _ ≤ _ := mul_le_mul_right (setLIntegral_le_lintegral _ _) _
 
 end HomGauge
@@ -619,7 +619,7 @@ theorem lintegral_mul_gauge_le [μ.IsNegInvariant] {lam : ℝ} (hlam : 0 < lam) 
       rw [← setLIntegral_univ]
       refine le_antisymm ((lintegral_mono_set hcover).trans ((lintegral_iUnion_le _ _).trans ?_))
         bot_le
-      exact le_of_eq (tsum_eq_zero_iff.mpr fun q => hball0 q q.2)
+      exact le_of_eq (tsum_eq_zero_iff.mpr fun q => hball0 q q.property)
     have hae : g =ᵐ[μ] 0 := (lintegral_eq_zero_iff hg).mp hg0
     have := lintegral_sub_left_eq_self (μ := μ) (fun z => g z * W (G.ρ (x - z))) x
     simp only [sub_sub_cancel] at this

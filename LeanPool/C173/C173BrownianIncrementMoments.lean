@@ -35,7 +35,7 @@ theorem scaled_increment_moment_bound (B : ι → ℝ≥0 → Ω → ℝ)
       (∫ ω, ‖(fun i ↦ c * (B i t ω - B i s ω))‖ ^ q ∂μ) ≤
         ((Fintype.card ι : ℝ) * |c| ^ q * ∫ x, |x| ^ q ∂gaussianReal 0 1) *
           ((t : ℝ) - (s : ℝ)) ^ (q / 2) := by
-  let v : ℝ≥0 := nndist (t : ℝ) (s : ℝ)
+  let v : ℝ≥0 := nnDist (t : ℝ) (s : ℝ)
   let X (ω : Ω) (i : ι) := c * (B i t ω - B i s ω)
   let moment := ∫ x, |x| ^ q ∂gaussianReal 0 1
   have hLaw (i : ι) : HasLaw (fun ω ↦ B i t ω - B i s ω) (gaussianReal 0 v) μ :=

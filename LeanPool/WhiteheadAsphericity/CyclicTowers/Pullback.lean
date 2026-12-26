@@ -171,12 +171,12 @@ theorem homotopy_equiv (extend : Extends p s b) (ca : ContractibleSpace (Fiber q
   obtain ⟨a,⟨K⟩⟩ := (contractible_iff_id_nullhomotopic _).mp ca
   let y : C(Exceptional p s b,Fiber q b) :=
     ⟨fun w => ⟨r w.val, (R.comm _).trans w.property⟩,
-      (r.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (r.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let f : C(I × Exceptional p s b,Y) :=
-    ⟨fun tw => (K (tw.1,y tw.2)).val, continuous_subtype_val.comp
+    ⟨fun tw => (K (tw.1,y tw.2)).val, continuous_subtypeVal.comp
       (K.continuous.comp (continuous_fst.prodMk (y.continuous.comp continuous_snd)))⟩
   let g : C(I × Exceptional p s b,Z) := ⟨fun tw => p tw.2.val,
-    p.continuous.comp (continuous_subtype_val.comp continuous_snd)⟩
+    p.continuous.comp (continuous_subtypeVal.comp continuous_snd)⟩
   have comm : ∀ tw, q (f tw) = s (g tw) := fun tw =>
     (K (tw.1,y tw.2)).property.trans tw.2.property.symm
   obtain ⟨k,⟨hr,hp⟩,_⟩ := R.factor f g comm

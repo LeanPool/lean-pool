@@ -21,15 +21,16 @@ structure WeakComparisonEnergyInput {plan : WeakPassagePlan} {B} {A : WeakCoeffi
     {R : WeakPassageRequest A} {c : WeakPassageInstance plan R} (r : WeakPassageRun c) (i : ℕ) where
   /-- The vector forcing at the uniform order prescribed by the comparison plan. -/
   F : ∀ v : CompIn (c.stage i).comps, ℝ →
-    TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+    TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
   /-- The scalar forcing in the order chosen by the comparison plan. -/
-  g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.1.root)
+  g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.val.root)
   /-- The order-zero weak comparison state. -/
-  e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root)
+  e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root)
   /-- The order-one field supplying the weak gradient of the comparison state. -/
-  ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 1 (ScalarH v.1.root)
+  ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 1 (ScalarH v.val.root)
   /-- The higher kernel carrier for each incoming edge. -/
-  Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.1.root)
+  Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1)
+    (ScalarH u.val.root)
   F_meas : ∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))
   g_meas : ∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))
   solution : WeakErrSol c r i (fun _ => 0)
@@ -40,7 +41,7 @@ structure WeakComparisonEnergyInput {plan : WeakPassagePlan} {B} {A : WeakCoeffi
 def weakComparisonRowEnergy {plan : WeakPassagePlan} {B} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} {c : WeakPassageInstance plan R} {r : WeakPassageRun c}
     {i : ℕ} (h : WeakComparisonEnergyInput r i) (v : CompIn (c.stage i).comps) : ℝ≥0∞ :=
-  (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.1))⁻¹ *
+  (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.val))⁻¹ *
     ((⨆ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), ENNReal.ofReal (factorialNormSq 1 (h.e v t).val)) +
       ENNReal.ofReal (c.D.κ c.M) * ∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀),
         ENNReal.ofReal (gradFactorialNormSq 1 (h.ew v t).val))
@@ -50,7 +51,7 @@ squaring. Its finite reserve is the one selected by the passage plan before Dm. 
 def weakComparisonRowForcing {plan : WeakPassagePlan} {B} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} {c : WeakPassageInstance plan R} {r : WeakPassageRun c}
     {i : ℕ} (h : WeakComparisonEnergyInput r i) (v : CompIn (c.stage i).comps) : ℝ≥0∞ :=
-  (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.1))⁻¹ *
+  (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.val))⁻¹ *
     ((ENNReal.ofReal (c.D.κ c.M))⁻¹ *
       (∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀),
         ENNReal.ofReal (factorialNormSq (plan.radius R * c.D.eps i) (h.F v t).val)) +

@@ -32,8 +32,8 @@ open RegularityStructures
 theorem eq_random_of_not_mem_gammaFullDeterministic (κ : Kappa) {i j : Symbol}
     (hi : homogeneity κ i < gamma κ) (hij : (i, j) ∉ gammaFullDeterministic) :
     IsGammaFullRandom i := by
-  have hk0 : 0 < κ.1 := κ.2.1
-  have hk1 : κ.1 < 1 / 16 := κ.2.2
+  have hk0 : 0 < κ.val := κ.property.1
+  have hk1 : κ.val < 1 / 16 := κ.property.2
   cases i <;> simp only [homogeneity, gamma] at hi <;>
     first
     | (exfalso; linarith)

@@ -405,7 +405,7 @@ theorem paracompactSpace_subtype (s : Set MichaelLine) : ParacompactSpace s := b
     exact mem_iUnion.2 ⟨a, w, ⟨hwo, fun z hz ↦ hts (hvt (hwv hz))⟩, hyw⟩
   -- a locally finite refinement of the cover of `G`
   obtain ⟨v, hvo, hvcov, hvlf, hvE⟩ := precise_refinement
-    (fun a ↦ (Subtype.val ⁻¹' E a : Set G)) (fun a ↦ (hEo a).preimage continuous_subtype_val)
+    (fun a ↦ (Subtype.val ⁻¹' E a : Set G)) (fun a ↦ (hEo a).preimage continuous_subtypeVal)
     (eq_univ_of_forall fun x ↦ by
       obtain ⟨a, ha⟩ := mem_iUnion.1 x.property
       exact mem_iUnion.2 ⟨a, ha⟩)
@@ -420,12 +420,12 @@ theorem paracompactSpace_subtype (s : Set MichaelLine) : ParacompactSpace s := b
   -- the two families
   set t₁ : α → Set s := fun a ↦ {y | toReal y.val ∈ W a}
   set t₂ : {y : s // toReal y.val ∉ G} → Set s := fun p ↦ {p.val}
-  have hcts : Continuous fun y : s ↦ toReal y.val := continuous_toReal.comp continuous_subtype_val
+  have hcts : Continuous fun y : s ↦ toReal y.val := continuous_toReal.comp continuous_subtypeVal
   have hsing : ∀ y : s, toReal y.val ∉ G → IsOpen ({y} : Set s) := by
     intro y hy
     have : ({y} : Set s) = Subtype.val ⁻¹' {y.val} := by ext; simp [Subtype.ext_iff]
     rw [this]
-    exact (isOpen_singleton (not_not.1 (mt (hrat y) hy))).preimage continuous_subtype_val
+    exact (isOpen_singleton (not_not.1 (mt (hrat y) hy))).preimage continuous_subtypeVal
   refine ⟨α ⊕ {y : s // toReal y.val ∉ G}, Sum.elim t₁ t₂, ?_, ?_, ?_, ?_⟩
   · rintro (a | p)
     · exact (hWo a).preimage hcts

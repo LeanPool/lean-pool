@@ -135,7 +135,7 @@ theorem measurableSet_stepRelaxed_adapted {β : ℝ} (hβ : 0 < β) (f : Filtrat
   have heq : {ω | IsRelaxedTimeWrt β (stepExt fun s => w s ω) (α t ω) t} =
       {ω | IsRelaxedTimeWrt β (fun r => w (min r.toNNReal t) ω) ((α t ω : ℝ≥0) : ℝ) (t : ℝ)} := by
     ext ω
-    refine isRelaxedTimeWrt_congr_le hβ (fun s hs0 hst => ?_) (α t ω).2 t.2
+    refine isRelaxedTimeWrt_congr_le hβ (fun s hs0 hst => ?_) (α t ω).val_nonneg t.val_nonneg
     have h1 : min s.toNNReal t = s.toNNReal := min_eq_left (by
       rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ hs0]; exact hst)
     simp [stepExt, h1]

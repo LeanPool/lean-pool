@@ -49,7 +49,7 @@ private theorem reachedCount_cadlag {k : ℕ} {xy : TimeInterval}
       · filter_upwards [self_mem_nhdsWithin (s := Ioi a) (a := a)] with s hs
         exact iff_of_true (hj.trans (le_of_lt hs)) hj
       · have hnb : ∀ᶠ s in 𝓝 a, s.val < t j :=
-          (continuous_subtype_val.tendsto a).eventually (eventually_lt_nhds (lt_of_not_ge hj))
+          (continuous_subtypeVal.tendsto a).eventually (eventually_lt_nhds (lt_of_not_ge hj))
         filter_upwards [hnb.filter_mono nhdsWithin_le_nhds] with s hs
         exact iff_of_false (not_le_of_gt hs) hj
     apply tendsto_const_nhds.congr'
@@ -65,7 +65,7 @@ private theorem reachedCount_cadlag {k : ℕ} {xy : TimeInterval}
       intro j
       by_cases hj : t j < a.val
       · have hnb : ∀ᶠ s in 𝓝 a, t j < s.val :=
-          (continuous_subtype_val.tendsto a).eventually (eventually_gt_nhds hj)
+          (continuous_subtypeVal.tendsto a).eventually (eventually_gt_nhds hj)
         filter_upwards [hnb.filter_mono nhdsWithin_le_nhds] with s hs
         exact iff_of_true hs.le hj
       · filter_upwards [self_mem_nhdsWithin (s := Iio a) (a := a)] with s hs

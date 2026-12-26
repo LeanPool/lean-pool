@@ -178,8 +178,8 @@ noncomputable def powEquiv (m k : ℕ) : (Fin k → Fin m) ≃ Fin (m ^ k) :=
   Fintype.equivFinOfCardEq (by simp)
 
 /-- Reindexing a square matrix is the algebra equivalence `reindexAlgEquiv`. -/
-theorem reindex_eq_reindexAlgEquiv {κ κ' : Type*} [Fintype κ] [Fintype κ'] [DecidableEq κ]
-    [DecidableEq κ'] (e : κ ≃ κ') (M : Matrix κ κ ℂ) :
+theorem reindex_eq_reindexAlgEquiv {κ κ' : Type*} [Fintype κ] [Fintype κ']
+    (e : κ ≃ κ') (M : Matrix κ κ ℂ) :
     Matrix.reindex e e M = Matrix.reindexAlgEquiv ℂ ℂ e M := by
   rw [Matrix.coe_reindexAlgEquiv]
 

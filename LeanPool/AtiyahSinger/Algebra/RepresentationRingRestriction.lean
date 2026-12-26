@@ -75,7 +75,7 @@ theorem representationRestriction_multiplicative (φ : H →ₜ* G) :
         (representationMul H (representationRestriction φ (finiteRepresentationClass ρ))).comp
           (representationRestriction φ) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro σ
     exact hgen ρ σ
   constructor
@@ -85,7 +85,7 @@ theorem representationRestriction_multiplicative (φ : H →ₜ* G) :
         ((representationMul H).flip (representationRestriction φ b)).comp
           (representationRestriction φ) := by
       apply QuotientAddGroup.addMonoidHom_ext
-      apply FreeAbelianGroup.lift_ext
+      apply FreeAddCommGroup.lift_ext
       intro ρ
       exact DFunLike.congr_fun (hρ ρ) b
     exact DFunLike.congr_fun h a

@@ -445,15 +445,15 @@ theorem Q_not_isPrincipal : ¬ Q.IsPrincipal := by
     rw [Finset.mem_antidiagonal] at huv
     have hu1 : u 1 = 0 := by
       have := DFunLike.congr_fun huv 1
-      simp [Finsupp.add_apply] at this
+      simp [add_apply] at this
       omega
     have hv1 : v 1 = 0 := by
       have := DFunLike.congr_fun huv 1
-      simp [Finsupp.add_apply] at this
+      simp [add_apply] at this
       omega
     have hu0v0 : u 0 + v 0 = 2 := by
       have := DFunLike.congr_fun huv 0
-      simp only [Finsupp.add_apply, Finsupp.single_eq_same] at this
+      simp only [add_apply, Finsupp.single_eq_same] at this
       exact this
     have hu_eq : u = Finsupp.single 0 (u 0) := by
       ext i

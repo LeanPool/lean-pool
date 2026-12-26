@@ -66,8 +66,8 @@ theorem frameReconSettingBody {α s q : ℝ}
     IsStageInvariant law F.P F.seedK F.freshK F.φ₀ hφ₀ Mnat kI tA tB S θK F.G →
     F.depth = H → F.N = N → F.G.level = F.m → m₀ ≤ F.m → F.m < D.term → j₀ ≤ F.m →
     F.G.fam.HasDepthAtMost H →
-    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn F.G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn F.G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (F.G.fam.identity v u γ).record.birthExcess →
       (F.G.fam.identity v u γ).record.length ≤ D.eps F.G.level) →
     FrameReconSeqAt F Acl ℓ →
@@ -352,8 +352,8 @@ theorem frameReconSeqAt {α s q : ℝ}
     IsStageInvariant law F.P F.seedK F.freshK F.φ₀ hφ₀ Mnat kI tA tB S θK F.G →
     F.depth = H → F.N = N → F.G.level = F.m → m₁ ≤ F.m → F.m < D.term → j₀ ≤ F.m →
     F.G.fam.HasDepthAtMost H →
-    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn F.G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn F.G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn F.G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (F.G.fam.identity v u γ).record.birthExcess →
       (F.G.fam.identity v u γ).record.length ≤ D.eps F.G.level) →
     F.Mn.lenFactor = 1 →
@@ -399,7 +399,7 @@ theorem frameReconSeqAt {α s q : ℝ}
     exact setting_of_native' F law hnatF hcert hlev hΛ1 hFm1 hmt.le hζD hband hCa0 le_rfl hk h1
   have hellF : FrameSeqEll F := by
     intro k hk t ht X' ξ
-    exact hell (CompIn F.G.comps) (fun v => hr v.1.root) Dm D hDα hDq hDΛ hDζ hΦ hband
+    exact hell (CompIn F.G.comps) (fun v => hr v.val.root) Dm D hDα hDq hDΛ hDζ hΦ hband
       F.m hm1 k hk _ _ t ht X' ξ
   exact frameReconSeqAt_of_settings F law hinv0 hlev hone hΛ1 hζD hband hmt.le hFm1
     hentry htp hquietMargin hellF hset
@@ -441,14 +441,14 @@ def CovSizeCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 →
     [∀ r, CompleteSpace (hr r)] [∀ r, Nontrivial (hr r)]
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr), mStar ≤ c.m →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
       (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
         (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
       (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
         (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
         (fun x => aZ t x v) Naux)
@@ -545,11 +545,11 @@ structure MeanLetters
     (F : Frame D hr Dm b j₀) (law : BirthLaw) (kc : ℕ) where
   /-- The Eulerian diagonal mean coefficients at the admissible derivative orders. -/
   AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
   /-- The Eulerian edge mean coefficients indexed by depth, components and derivative order. -/
   CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-      (PiLp 2 (fun _ : Fin 2 => hr v.1.root))
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+      (PiLp 2 (fun _ : Fin 2 => hr v.val.root))
   /-- The matrix of edge contribution bounds in the mean system. -/
   Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ
   /-- The common normalized constant of the mean coefficients. -/
@@ -576,7 +576,7 @@ structure MeanLetters
     ENNReal.ofReal (Real.sqrt ((F.G.mass law) u / (F.G.mass law) v)) *
       ∑ d : Finset.Icc 2 (F.N + Dm), coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F)
         (CE r v u d) *
-        (ENNReal.ofReal ((D.κ (F.m - 1)) * (fRho F) ^ (d.1 - 2)))⁻¹
+        (ENNReal.ofReal ((D.κ (F.m - 1)) * (fRho F) ^ (d.val - 2)))⁻¹
       ≤ ENNReal.ofReal (Cstar ^ r * (Aedge ^ r) v u)
 
   presentation :
@@ -742,7 +742,7 @@ theorem windowGeometry {α s q : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
     window := by change F.tp ≤ F.tp + (F.tf - F.tp); linarith only [htp]
     rho_pos := hrpos, B_pos := hB, D_ge := hDm
     mass_pos := fun v => Construction.Preservation.Buffer.birth_compMass_pos
-      (hqD ▸ hq.1) (hΛD' ▸ h128) law v.1
+      (hqD ▸ hq.1) (hΛD' ▸ h128) law v.val
     drift_bdd := hbdd F.tp (F.tp + fTobs F)
     drift_meas := hmeas F.tp (F.tp + fTobs F)
     drift_smooth := fun t _ => hsmooth t
@@ -778,13 +778,13 @@ structure MeanBudget
     (F : Frame D hr Dm b j₀) (law : BirthLaw) (kc : ℕ) where
   /-- The Eulerian diagonal mean coefficients at the admissible derivative orders. -/
   AD : ∀ d : Finset.Icc 2 (F.N + Dm), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
   /-- The Eulerian edge mean coefficients indexed by depth, components and derivative order. -/
   CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => hr u.1.root)) →L[ℝ]
-      (PiLp 2 (fun _ : Fin 2 => hr v.1.root))
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+      (PiLp 2 (fun _ : Fin 2 => hr v.val.root))
   /-- The cell mean lift coefficients indexed by pulse, depth and degree. -/
-  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.1.root)
+  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.val.root)
   /-- The price for the chart transfer of the mean lift. -/
   transferCost : ℝ
   /-- The physical masked edge majorant of the mean coefficients. -/
@@ -810,17 +810,17 @@ structure MeanBudget
   diagonal_bound :
     ∑ d : Finset.Icc 2 (F.N + Dm),
       coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F) (AD d) *
-        (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.1 - 2)))⁻¹ ≤
+        (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.val - 2)))⁻¹ ≤
       ENNReal.ofReal diagonalCost
   edge_bound : ∀ r ∈ Finset.Icc 1 F.depth, ∀ v u,
     ENNReal.ofReal (Real.sqrt ((F.G.mass law) u / (F.G.mass law) v)) *
       ((∑ d : Finset.Icc 2 (F.N + Dm),
         coefficientSeminorm (ocEpsilon D.q D.Λ (F.m - 1)) (fNc F kc)
           F.tp (F.tp + fTobs F) (CE r v u d) *
-          (ENNReal.ofReal (D.κ (F.m - 1) * ocEpsilon D.q D.Λ (F.m - 1) ^ (d.1 - 2)))⁻¹) +
+          (ENNReal.ofReal (D.κ (F.m - 1) * ocEpsilon D.q D.Λ (F.m - 1) ^ (d.val - 2)))⁻¹) +
       ∑ d : Finset.Icc 2 (F.N + Dm),
         coefficientSeminorm (fRho F) (fNc F kc) F.tp (F.tp + fTobs F) (CE r v u d) *
-          (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.1 - 2)))⁻¹) ≤
+          (ENNReal.ofReal (D.κ (F.m - 1) * fRho F ^ (d.val - 2)))⁻¹) ≤
       ENNReal.ofReal (edgeCost *
         (Real.sqrt ((F.G.mass law) u / (F.G.mass law) v) *
           (CycleComparison.Coarse.maskedEdgeMatrix (familyAdj F.G.actualFamily) physicalEdge ^ r) v

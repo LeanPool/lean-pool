@@ -144,7 +144,7 @@ theorem classicalGalerkinTransportFourierTest_norm_le
         UnitAddTorus.mFourier,
         ContinuousMap.coe_mk,
         AVenhance.Infra.Torus.toUnitTorus_unitTorusRepresentative,
-        norm_prod, fourier_apply, Circle.norm_coe, Finset.prod_const_one]
+        norm_prod, AddCircle.fourier_apply, Circle.norm_coe, Finset.prod_const_one]
     have hbcomp : ‖(AVenhance.streamVel φ t
         (AVenhance.Infra.Torus.unitTorusRepresentative 2 x) j : ℂ)‖ ≤ B := by
       rw [Complex.norm_real, Real.norm_eq_abs]

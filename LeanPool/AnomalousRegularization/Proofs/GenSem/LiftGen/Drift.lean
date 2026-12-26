@@ -172,21 +172,21 @@ theorem hasSum_transverse_of_summable {q : Fin 2} {f : Vec 2 → ℝ} (hc : Cont
   have hF : Continuous (AddCircle.liftIco (1 : ℝ) 0 g) :=
     AddCircle.liftIco_continuous (by simpa using (hgp 0).symm) hgc.continuousOn
   let F : C(AddCircle (1 : ℝ), ℂ) := ⟨AddCircle.liftIco (1 : ℝ) 0 g, hF⟩
-  have hcoeff : ∀ n : ℤ, fourierCoeff F n = phaseCoeff q f n := by
+  have hcoeff : ∀ n : ℤ, AddCircle.fourierCoeff F n = phaseCoeff q f n := by
     intro n
-    change fourierCoeff (AddCircle.liftIco (1 : ℝ) 0 g) n = _
-    rw [fourierCoeff_liftIco_eq, fourierCoeffOn_eq_integral]
+    change AddCircle.fourierCoeff (AddCircle.liftIco (1 : ℝ) 0 g) n = _
+    rw [AddCircle.fourierCoeff_liftIco_eq, AddCircle.fourierCoeffOn_eq_integral]
     simp only [zero_add, sub_zero, div_one, one_smul, phaseCoeff, hg]
     refine intervalIntegral.integral_congr fun s _ => ?_
     simp only [smul_eq_mul]
-    rw [fourier_coe_apply, mul_comm]
+    rw [AddCircle.fourier_coe_apply, mul_comm]
     congr 2
     push_cast
     ring
-  have hsum : Summable (fourierCoeff F) := by
+  have hsum : Summable (AddCircle.fourierCoeff F) := by
     refine Summable.of_norm ?_
     simpa [hcoeff] using hs
-  have hpt := has_pointwise_sum_fourier_series_of_summable hsum ((η q : ℝ) : AddCircle (1 : ℝ))
+  have hpt := AddCircle.hasSum_fourier_series_apply_of_summable hsum ((η q : ℝ) : AddCircle (1 : ℝ))
   have hval : F ((η q : ℝ) : AddCircle (1 : ℝ)) = (f η : ℂ) := by
     have e1 : ((η q : ℝ) : AddCircle (1 : ℝ)) = ((Int.fract (η q) : ℝ) : AddCircle (1 : ℝ)) := by
       have : η q = Int.fract (η q) + ((⌊η q⌋ : ℤ) : ℝ) := (Int.fract_add_floor _).symm
@@ -210,9 +210,10 @@ theorem hasSum_transverse_of_summable {q : Fin 2} {f : Vec 2 → ℝ} (hc : Cont
     rw [← ht η]
   rw [← hval]
   have e : (fun h : ℤ => phaseCoeff q f h * modeExp q h η) =
-      fun i : ℤ => fourierCoeff F i • fourier i ((η q : ℝ) : AddCircle (1 : ℝ)) := by
+      fun i : ℤ => AddCircle.fourierCoeff F
+        i • AddCircle.fourier i ((η q : ℝ) : AddCircle (1 : ℝ)) := by
     funext i
-    rw [hcoeff, smul_eq_mul, fourier_coe_apply, modeExp]
+    rw [hcoeff, smul_eq_mul, AddCircle.fourier_coe_apply, modeExp]
     congr 2
     push_cast
     ring
@@ -255,12 +256,12 @@ the transverse Fourier coefficients of a periodic `C¹` function
 
 theorem phaseCoeff_eq_fourierCoeffOn (q : Fin 2) (f : Vec 2 → ℝ) (h : ℤ) :
     phaseCoeff q f h =
-      fourierCoeffOn zero_lt_one (fun s : ℝ => ((f (s • basisVec q) : ℝ) : ℂ)) h := by
-  rw [fourierCoeffOn_eq_integral]
+      AddCircle.fourierCoeffOn zero_lt_one (fun s : ℝ => ((f (s • basisVec q) : ℝ) : ℂ)) h := by
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   simp only [sub_zero, div_one, one_smul, phaseCoeff]
   refine intervalIntegral.integral_congr fun s _ => ?_
   simp only [smul_eq_mul]
-  rw [fourier_coe_apply, mul_comm]
+  rw [AddCircle.fourier_coe_apply, mul_comm]
   congr 2
   push_cast
   ring
@@ -278,7 +279,7 @@ theorem summable_sq_phaseCoeff (q : Fin 2) {f : Vec 2 → ℝ} (hc : Continuous 
     MemLp.of_bound hg.aestronglyMeasurable C
       (ae_restrict_of_forall_mem measurableSet_Ioc fun s hs => hC s (Ioc_subset_Icc_self hs))
   simpa only [phaseCoeff_eq_fourierCoeffOn] using
-    (hasSum_sq_fourierCoeffOn zero_lt_one hL2).summable
+    (AddCircle.hasSum_sq_fourierCoeffOn zero_lt_one hL2).summable
 
 theorem norm_primAmp_le_sq (q : Fin 2) (g : Vec 2 → ℝ) (h : ℤ) :
     ‖primAmp q g h‖ ≤ ‖phaseCoeff q g h‖ ^ 2 + 1 / (h : ℝ) ^ 2 := by
@@ -831,8 +832,8 @@ theorem wordG_zero (s : ℝ) (m : ℕ) (α : DerivativeWord2 m) (A : CArr) :
 theorem fluxG_eq_agg (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (s t : ℝ) (k : Fin 2)
     (A : ι → CArr) (v : ι) :
     GenSem.fluxG edge s t k A v = ∑ u : ι, ∑ d : Finset.Icc 2 Dm,
-      ∑ α : DerivativeWord2 (d.1 - 1), GenSem.wordG s (fun X z =>
-        ((edge v u d).map fun γ => γ.map 1 * γ.coeff α t X z k).sum) (d.1 - 1) α (A u) := by
+      ∑ α : DerivativeWord2 (d.val - 1), GenSem.wordG s (fun X z =>
+        ((edge v u d).map fun γ => γ.map 1 * γ.coeff α t X z k).sum) (d.val - 1) α (A u) := by
   unfold GenSem.fluxG
   refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun d _ => ?_
   generalize edge v u d = L
@@ -856,11 +857,11 @@ theorem URepG.fluxG (hV : V.Ok) (edge : RealChain → ConstituentEdges Dm (fun _
       ((edge l.1 v u d).map fun γ => γ.map 1 * γ.coeff α l.2 X z k').sum)) (v : ι) :
     V.URepG (fun l => GenSem.fluxG (edge l.1) s l.2 k (fun u => A u l) v) := by
   have h : V.URepG (fun l => ∑ u : ι, ∑ d : Finset.Icc 2 Dm,
-      ∑ α : DerivativeWord2 (d.1 - 1), GenSem.wordG s (fun X z =>
-        ((edge l.1 v u d).map fun γ => γ.map 1 * γ.coeff α l.2 X z k).sum) (d.1 - 1) α (A u l)) :=
+      ∑ α : DerivativeWord2 (d.val - 1), GenSem.wordG s (fun X z =>
+        ((edge l.1 v u d).map fun γ => γ.map 1 * γ.coeff α l.2 X z k).sum) (d.val - 1) α (A u l)) :=
           by
     refine URepG.sum _ fun u _ => URepG.sum _ fun d _ => URepG.sum _ fun α _ => ?_
-    have hd := Finset.mem_Icc.mp d.2
+    have hd := Finset.mem_Icc.mp d.property
     refine URepG.mulG (hE v u d α k) ?_
     exact URepG.dWordG hV s α (URepG.constG (hA u)) fun l hl =>
       gSmooth_constG ((hAs l hl u).mono (by omega))
@@ -872,7 +873,7 @@ theorem URepG.sourceG (hV : V.Ok) (edge : RealChain → ConstituentEdges Dm (fun
     (hAs : ∀ l ∈ V.W, ∀ u, ArrSmooth (1 + Dm) (A u l))
     (hE : ∀ (v u : ι) (d : Finset.Icc 2 Dm) α k', V.IsURep (fun l X z =>
       ((edge l.1 v u d).map fun γ => γ.map 1 * γ.coeff α l.2 X z k').sum))
-    (hEs : ∀ l ∈ V.W, ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ),
+    (hEs : ∀ l ∈ V.W, ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ),
       γ ∈ edge l.1 v u d → ∀ α k',
         ContDiff ℝ ((1 : ℕ) : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => γ.coeff α l.2 p.1 p.2 k'))
     (v : ι) : V.URepG (fun l => GenSem.sourceG (edge l.1) s l.2 (fun u => A u l) v) := by

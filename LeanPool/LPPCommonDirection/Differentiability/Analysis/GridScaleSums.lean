@@ -127,12 +127,12 @@ theorem grid_beta_summable {q0 : ℝ} (hq : 0 < q0) :
   have e1 : (2 : ℝ) ≤ Real.exp 1 := by have := Real.add_one_le_exp 1; linarith
   have e6 : (2 : ℝ) ^ 6 ≤ Real.exp (q0 * j) :=
     calc (2 : ℝ) ^ 6 ≤ (Real.exp 1) ^ 6 := by gcongr
-      _ = Real.exp 6 := by rw [← Real.exp_nat_mul]; norm_num
+      _ = Real.exp 6 := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ Real.exp (q0 * j) := Real.exp_le_exp.2 hq6
   have hE : (2 : ℝ) ^ (6 * j) ≤ Real.exp (q0 * (j : ℝ) ^ 2) :=
     calc (2 : ℝ) ^ (6 * j) = ((2 : ℝ) ^ 6) ^ j := by rw [pow_mul]
       _ ≤ (Real.exp (q0 * j)) ^ j := by gcongr
-      _ = Real.exp (q0 * (j : ℝ) ^ 2) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (q0 * (j : ℝ) ^ 2) := by rw [← Real.exp_natCast_mul]; ring_nf
   rw [Real.exp_neg, mul_inv_le_iff₀ (Real.exp_pos _), one_div, inv_pow, inv_mul_eq_div,
     le_div_iff₀ (by positivity), ← pow_add]
   rw [show 5 * j + j = 6 * j by ring]
@@ -194,9 +194,9 @@ theorem grid_stair_term_tendsto {C ε0 cs M : ℝ} (hε0 : 0 < ε0) (hcs : 0 < c
     have e1 : (2 : ℝ) ≤ Real.exp 1 := by have := Real.add_one_le_exp 1; linarith
     have e2 : (2 : ℝ) ^ k ≤ Real.exp k :=
       calc (2 : ℝ) ^ k ≤ (Real.exp 1) ^ k := by gcongr
-        _ = Real.exp k := by rw [← Real.exp_nat_mul]; simp
-    have e3 : Real.exp (3 * (k : ℝ)) = Real.exp k ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
-    have e4 : Real.exp (4 * (k : ℝ)) = Real.exp k ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+        _ = Real.exp k := by rw [← Real.exp_natCast_mul]; simp
+    have e3 : Real.exp (3 * (k : ℝ)) = Real.exp k ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
+    have e4 : Real.exp (4 * (k : ℝ)) = Real.exp k ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
     have hpoly : (k : ℝ) ^ 3 * ((2 : ℝ) ^ k) ^ 4 ≤ Real.exp (7 * (k : ℝ)) := by
       calc (k : ℝ) ^ 3 * ((2 : ℝ) ^ k) ^ 4 ≤ Real.exp k ^ 3 * Real.exp k ^ 4 := by gcongr
         _ = Real.exp (7 * (k : ℝ)) := by

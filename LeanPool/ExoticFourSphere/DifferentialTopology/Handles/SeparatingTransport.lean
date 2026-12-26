@@ -188,7 +188,7 @@ theorem TransportEquivalent.exists_relative_homotopy {p q : timeParameter → X}
  obtain ⟨u, w⟩ := path_homotopy_of_same_transport (a.comp c (mapsTo_univ F U))
    (b.comp c (mapsTo_univ F U)) (congr_arg F l) (congr_arg F r)
      fun h m => e _ (m.pullback c (mapsTo_univ F U))
- exact ⟨Subtype.val ∘ u, ⟨⟨continuous_subtype_val.comp w.continuous, fun z => (u z).prop⟩,
+ exact ⟨Subtype.val ∘ u, ⟨⟨continuous_subtypeVal.comp w.continuous, fun z => (u z).prop⟩,
     fun z => (congr_arg _ (w.left z)).trans (j _ (a.mapsInto _)),
     fun z => (congr_arg _ (w.right z)).trans (j _ (b.mapsInto _)),
     fun z => (congr_arg _ (w.startFixed z)).trans (j _ (a.mapsInto _)),

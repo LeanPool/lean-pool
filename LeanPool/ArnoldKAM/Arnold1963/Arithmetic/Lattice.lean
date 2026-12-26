@@ -124,7 +124,7 @@ theorem card_latticeShell_le (n m : ℕ) (hn : 0 < n) (hm : 0 < m) :
       calc
         2 = (2 : ℕ) ^ 1 * 1 := by norm_num
         _ ≤ 2 ^ n * m ^ (n - 1) :=
-          Nat.mul_le_mul (pow_le_pow_right' (by omega) hn) (one_le_pow₀ (by omega))
+          Nat.mul_le_mul (pow_le_pow_right (by omega) hn) (one_le_pow₀ (by omega))
     have hend (a : ℤ) (ha : a.natAbs = m) : fiber a ≤ 1 := by
       have := card_shell_fiber_le n m a
       simpa [fiber, ha] using this

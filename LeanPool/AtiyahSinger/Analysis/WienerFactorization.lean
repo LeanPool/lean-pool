@@ -208,7 +208,7 @@ theorem affinePositiveFactor_unit_data (a₀ a₁ : A) (hbase : a₀ + a₁ = 1)
         rw [lp.single_apply_ne (E := fun _ : ℤ ↦ A) 1 k a hn, smul_zero]
     have hadd (f g : WienerLoop A) : (f + g).eval z = f.eval z + g.eval z := by
       have hs (x : WienerLoop A) : Summable (fun n : ℤ ↦ (z : ℂ) ^ n • x n) := by
-        have hx : Summable (fun n : ℤ ↦ ‖x n‖) := by simpa using x.2.summable
+        have hx : Summable (fun n : ℤ ↦ ‖x n‖) := by simpa using x.memℓp.summable
         apply Summable.of_norm
         simpa only [norm_smul, norm_zpow, Circle.norm_coe, one_zpow, one_mul] using hx
       change (∑' n : ℤ, (z : ℂ) ^ n • (f n + g n)) = _
@@ -343,7 +343,7 @@ theorem affineNegativeFactor_unit_data (a₀ a₁ : A) (hbase : a₀ + a₁ = 1)
         rw [lp.single_apply_ne (E := fun _ : ℤ ↦ A) 1 k a hn, smul_zero]
     have hadd (f g : WienerLoop A) : (f + g).eval z = f.eval z + g.eval z := by
       have hs (x : WienerLoop A) : Summable (fun n : ℤ ↦ (z : ℂ) ^ n • x n) := by
-        have hx : Summable (fun n : ℤ ↦ ‖x n‖) := by simpa using x.2.summable
+        have hx : Summable (fun n : ℤ ↦ ‖x n‖) := by simpa using x.memℓp.summable
         apply Summable.of_norm
         simpa only [norm_smul, norm_zpow, Circle.norm_coe, one_zpow, one_mul] using hx
       change (∑' n : ℤ, (z : ℂ) ^ n • (f n + g n)) = _
@@ -473,7 +473,7 @@ theorem affine_factorization (a₀ a₁ : A) (hbase : a₀ + a₁ = 1)
       rw [lp.single_apply_ne (E := fun _ : ℤ ↦ A) 1 k a hn, smul_zero]
   have hadd (f g : WienerLoop A) : (f + g).eval z = f.eval z + g.eval z := by
     have hs (x : WienerLoop A) : Summable (fun n : ℤ ↦ (z : ℂ) ^ n • x n) := by
-      have hx : Summable (fun n : ℤ ↦ ‖x n‖) := by simpa using x.2.summable
+      have hx : Summable (fun n : ℤ ↦ ‖x n‖) := by simpa using x.memℓp.summable
       apply Summable.of_norm
       simpa only [norm_smul, norm_zpow, Circle.norm_coe, one_zpow, one_mul] using hx
     change (∑' n : ℤ, (z : ℂ) ^ n • (f n + g n)) = _
@@ -578,7 +578,7 @@ theorem isUnit_affineContraction (a₀ a₁ : A) (hbase : a₀ + a₁ = 1)
     simp [hsingle]
   have hsum (w : ℂ) (hw : ‖w‖ ≤ 1) (f : WienerLoop A) :
       Summable (fun n : ℤ ↦ w ^ n.natAbs • f n) := by
-    have hf : Summable (fun n : ℤ ↦ ‖f n‖) := by simpa using f.2.summable
+    have hf : Summable (fun n : ℤ ↦ ‖f n‖) := by simpa using f.memℓp.summable
     apply hf.of_norm_bounded
     intro n
     rw [norm_smul, norm_pow]
@@ -595,8 +595,8 @@ theorem isUnit_affineContraction (a₀ a₁ : A) (hbase : a₀ + a₁ = 1)
     have hweight (n : ℤ) : ‖w ^ n.natAbs‖ ≤ 1 := by
       rw [norm_pow]
       exact pow_le_one₀ (norm_nonneg _) hw
-    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.2.summable
-    have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.2.summable
+    have hf : Summable (fun k : ℤ ↦ ‖f k‖) := by simpa using f.memℓp.summable
+    have hg : Summable (fun k : ℤ ↦ ‖g k‖) := by simpa using g.memℓp.summable
     have hmajor : Summable (fun p : ℤ × ℤ ↦ ‖f p.2‖ * ‖g (p.1 - p.2)‖) := by
       apply (hf.mul_of_nonneg hg (fun _ ↦ norm_nonneg _) (fun _ ↦ norm_nonneg _)).comp_injective
         (i := fun p : ℤ × ℤ ↦ (p.2, p.1 - p.2))
@@ -616,7 +616,7 @@ theorem isUnit_affineContraction (a₀ a₁ : A) (hbase : a₀ + a₁ = 1)
         _ ≤ ‖f p.2‖ * ‖g (p.1 - p.2)‖ := by
           simpa using _root_.norm_mul_le (f p.2) (g (p.1 - p.2))
     have heval (a : WienerLoop A) : Summable (fun k : ℤ ↦ w ^ k.natAbs • a k) := by
-      have ha : Summable (fun k : ℤ ↦ ‖a k‖) := by simpa using a.2.summable
+      have ha : Summable (fun k : ℤ ↦ ‖a k‖) := by simpa using a.memℓp.summable
       apply ha.of_norm_bounded
       intro k
       calc
@@ -802,7 +802,7 @@ theorem affineNormalizedContraction_spec (a₀ a₁ : A) (hbase : a₀ + a₁ = 
   have hadd (z : Circle) (f g : WienerLoop A) :
       (f + g).eval z = f.eval z + g.eval z := by
     have hs (x : WienerLoop A) : Summable (fun n : ℤ ↦ (z : ℂ) ^ n • x n) := by
-      have hx : Summable (fun n : ℤ ↦ ‖x n‖) := by simpa using x.2.summable
+      have hx : Summable (fun n : ℤ ↦ ‖x n‖) := by simpa using x.memℓp.summable
       apply Summable.of_norm
       simpa only [norm_smul, norm_zpow, Circle.norm_coe, one_zpow, one_mul] using hx
     change (∑' n : ℤ, (z : ℂ) ^ n • (f n + g n)) = _

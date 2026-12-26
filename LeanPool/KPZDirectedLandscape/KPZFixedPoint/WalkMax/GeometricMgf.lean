@@ -37,7 +37,7 @@ theorem geometricStep_mgf :
       (1 / 2 : ℝ) ^ (j + 1) * Real.exp (a * centeredStep j) =
         (Real.exp a / 2) * (Real.exp (-a) / 2) ^ j := by
     rw [show a * centeredStep j = a + (j : ℝ) * -a by unfold centeredStep; ring,
-      Real.exp_add, Real.exp_nat_mul]
+      Real.exp_add, Real.exp_natCast_mul]
     simp only [div_eq_mul_inv, mul_pow, one_mul, pow_succ']
     ring
   have hs : HasSum (fun j : ℕ => (Real.exp a / 2) * (Real.exp (-a) / 2) ^ j)

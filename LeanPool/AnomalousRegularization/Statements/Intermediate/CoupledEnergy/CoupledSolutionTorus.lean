@@ -34,7 +34,7 @@ def IsCoupledWeakSolutionTorus {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     (ν t₀ t₁ : ℝ) (v : ℝ → Vec 2 → Vec 2) (D : ℕ) (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (f : ∀ i, TorusHk (K i) (h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -53,10 +53,10 @@ def IsCoupledWeakSolutionTorus {ι : Type*} [Fintype ι] {h : ι → Type*}
       (fun k => φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => k⟩)
       (fun s k => (w i s).toFunction.jet ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos (K i))⟩, fun _ => k⟩)
       (fun s x => ∑ i' : ι, ∑ d : admissibleOrders K D i i',
-        A i i' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        A i i' d s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (w i' s).toFunction.jet
-            ⟨⟨d.1 - 1, by
-              have h := Finset.mem_filter.1 d.2
+            ⟨⟨d.val - 1, by
+              have h := Finset.mem_filter.1 d.property
               have := Finset.mem_Icc.1 h.1
               omega⟩, word⟩ x))
       (fun s => (F i s).toFunction.jet (valueIndex2 (K i)))

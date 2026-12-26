@@ -138,7 +138,7 @@ private theorem primitive_cd (z : C(I, E)) :
   exact onLine_c z
 
 private def primitiveLin : C(I, E) →ₗ[ℝ] C(I, E) where
-  toFun z := ⟨_, (primitive_cd z).continuous.comp continuous_subtype_val⟩
+  toFun z := ⟨_, (primitive_cd z).continuous.comp continuous_subtypeVal⟩
   map_add' x y := by
     ext t
     exact intervalIntegral.integral_add

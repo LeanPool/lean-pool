@@ -192,7 +192,7 @@ lemma norm_pi_cot_add_le {w : ℂ} {Y : ℝ} (hY : 0 < Y) (hw : Y ≤ w.im) :
 
 lemma tendsto_pi_cot_add (z : ℂ) :
     Tendsto (fun M : ℕ => π * Complex.cot (π * (z + (M : ℂ) * τ))) atTop (𝓝 (-(π * I))) := by
-  have hτ : 0 < τ.im := τ.2
+  have hτ : 0 < τ.im := τ.coe_im_pos
   set ρ : ℝ := Real.exp (-2 * π * τ.im) with hρ
   have hρ0 : 0 ≤ ρ := (Real.exp_pos _).le
   have hρ1 : ρ < 1 := by rw [hρ, Real.exp_lt_one_iff]; nlinarith [Real.pi_pos]
@@ -217,7 +217,7 @@ lemma tendsto_pi_cot_add (z : ℂ) :
   have : Real.exp (-2 * π * (z + (M : ℂ) * τ).im) = Real.exp (-2 * π * z.im) * ρ ^ M := by
     simp only [Complex.add_im, Complex.mul_im, Complex.natCast_re, Complex.natCast_im,
       UpperHalfPlane.coe_im, UpperHalfPlane.coe_re, zero_mul, add_zero]
-    rw [hρ, ← Real.exp_nat_mul, ← Real.exp_add]; ring_nf
+    rw [hρ, ← Real.exp_natCast_mul, ← Real.exp_add]; ring_nf
   rw [this]; ring
 
 lemma tendsto_pi_cot_sub (z : ℂ) :

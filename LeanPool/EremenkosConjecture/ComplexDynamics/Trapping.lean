@@ -31,7 +31,7 @@ theorem mem_juliaSet_of_escape_of_closure_trappedSet {f : ℂ → ℂ}
   obtain ⟨ψ, hψ, g, hg⟩ := hnormal id strictMono_id
   have hgc : Continuous g := hg.continuous
     (Filter.Eventually.frequently (Filter.Eventually.of_forall fun n =>
-      OnePoint.continuous_coe.comp ((hf.iterate (ψ n)).comp continuous_subtype_val)))
+      OnePoint.continuous_coe.comp ((hf.iterate (ψ n)).comp continuous_subtypeVal)))
   let S : Set RiemannSphere := (fun w : ℂ => (w : RiemannSphere)) '' B
   have hS : IsClosed S := (hB.image OnePoint.continuous_coe).isClosed
   have hpoint : ∀ w : U, Tendsto (fun n => sphericalIterate f (ψ n) w) atTop (𝓝 (g w)) :=

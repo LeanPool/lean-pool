@@ -439,8 +439,8 @@ def windowIndependentSourceReserve (H : ℕ) (I : Set ℝ) (hI : MeasurableSet I
   derivative_bound n hn t X := by
     by_cases ht : t ∈ I
     · simpa only [independentTimeWindowSource, ite_eq_left ht] using hb n hn t ht X
-    · simpa only [independentTimeWindowSource, ite_eq_right ht, iteratedFDeriv_fun_zero,
-        Pi.zero_apply, norm_zero] using hB n
+    · simpa only [independentTimeWindowSource, ite_eq_right ht, iteratedFDeriv_fun_zero, norm_zero]
+        using hB n
 
 end AVRegularity.EntryWeakProofs
 end
@@ -680,7 +680,7 @@ theorem independent_cutoff_jet_bound (χ : P → ℝ) (f : P → E) (H n : ℕ)
   · have hz := independent_cutoff_eventually_zero χ f X (fun hh => hX (hs hh))
     rw [(hz.iteratedFDeriv ℝ n).self_of_nhds]
     change ‖iteratedFDeriv ℝ n (fun _ : P => (0 : E)) X‖ ≤ _
-    rw [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    rw [iteratedFDeriv_fun_zero, norm_zero]
     exact mul_nonneg (norm_nonneg _) (Finset.sum_nonneg fun i _ =>
       mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (hA i)) (hB _))
 
@@ -894,7 +894,7 @@ def IndependentParameterSourceReserve.zero (H : ℕ) : IndependentParameterSourc
   budget _ := 0
   budget_nonneg _ := le_rfl
   derivative_bound _ _ _ _ := by
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, le_refl]
+    simp only [iteratedFDeriv_fun_zero, norm_zero, le_refl]
 
 theorem independentSourceReserve_sum_with_budget {ι : Type*}
     (s : Finset ι) (H : ℕ) (f : ι → ℝ → Vec 2 → P → E)

@@ -454,7 +454,7 @@ section Subtype
 variable {p : Y → Prop} {g : X → Subtype p}
 
 theorem smooth_subtype_val : Smooth n (Subtype.val : Subtype p → Y) :=
-  smooth_induced continuous_subtype_val
+  smooth_induced continuous_subtypeVal
 
 theorem smoothWithin_subtype_iff : SmoothWithin n g s x ↔ SmoothWithin n (fun x ↦ (g x).val) s x :=
   smoothWithin_induced_iff IsEmbedding.subtypeVal.isInducing

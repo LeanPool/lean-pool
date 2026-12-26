@@ -331,7 +331,7 @@ theorem den_le_natDegree [IsAlgClosed K] [CharZero K]
   let f : rootsOfUnity q.den K → {z : HahnSeries ℚ K // z ∈ p.roots.toFinset} := fun ζ =>
     ⟨twist (char ((ζ : Kˣ)) q.den) y, by
       rw [Multiset.mem_toFinset, Polynomial.mem_roots hp]
-      exact isRoot_twist (char_intCast (ζ : Kˣ) ((mem_rootsOfUnity _ _).mp ζ.2)) hcoeff hy⟩
+      exact isRoot_twist (char_intCast (ζ : Kˣ) ((mem_rootsOfUnity _ _).mp ζ.property)) hcoeff hy⟩
   have hinj : Function.Injective f := by
     intro ζ₁ ζ₂ h
     have hc : (twist (char ((ζ₁ : Kˣ)) q.den) y).coeff q = (twist (char ((ζ₂ : Kˣ)) q.den) y).coeff
@@ -350,9 +350,9 @@ theorem den_le_natDegree [IsAlgClosed K] [CharZero K]
     have hbez := Int.gcd_eq_gcd_ab q.num (q.den : ℤ)
     rw [hg, Nat.cast_one] at hbez
     have h1 : ((ζ₁ : Kˣ)) ^ (q.den : ℤ) = 1 := by
-      rw [zpow_natCast]; exact (mem_rootsOfUnity _ _).mp ζ₁.2
+      rw [zpow_natCast]; exact (mem_rootsOfUnity _ _).mp ζ₁.property
     have h2 : ((ζ₂ : Kˣ)) ^ (q.den : ℤ) = 1 := by
-      rw [zpow_natCast]; exact (mem_rootsOfUnity _ _).mp ζ₂.2
+      rw [zpow_natCast]; exact (mem_rootsOfUnity _ _).mp ζ₂.property
     have key : ∀ (ζ : Kˣ), ζ ^ (q.den : ℤ) = 1 →
         ζ = (ζ ^ q.num) ^ (q.num.gcdA q.den) := fun ζ hζ => by
       conv_lhs => rw [← zpow_one ζ, hbez, zpow_add, zpow_mul, zpow_mul, hζ, one_zpow, mul_one]

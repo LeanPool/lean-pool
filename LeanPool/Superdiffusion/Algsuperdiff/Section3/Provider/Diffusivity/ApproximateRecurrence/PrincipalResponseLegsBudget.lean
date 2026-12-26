@@ -76,7 +76,7 @@ private theorem exp_neg_div_le_pow_nine {a gamma : ℝ} (ha : 0 < a)
   have hmul : ((9 : ℕ) : ℝ) * t = a / gamma := by
     rw [htdef]; push_cast; field_simp
   have hnine : Real.exp (a / gamma) = Real.exp t ^ (9 : ℕ) := by
-    rw [← hmul, Real.exp_nat_mul]
+    rw [← hmul, Real.exp_natCast_mul]
   have hpow : t ^ (9 : ℕ) ≤ Real.exp (a / gamma) := by
     rw [hnine]
     exact pow_le_pow_left₀ ht.le hexp 9

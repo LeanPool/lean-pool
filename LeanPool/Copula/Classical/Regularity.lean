@@ -64,7 +64,7 @@ theorem IsClassical.partialIncrement_zero_lower (hF : IsClassical F)
   rw [Finset.sum_eq_single ∅]
   · simp only [Finset.card_empty, pow_zero, corner_empty, one_mul]
   · intro t ht hne
-    obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr hne
+    obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mpr hne
     rw [hF.grounded _ i (by simp only [corner, hi, ↓reduceIte,
       ha i (Finset.mem_powerset.mp ht hi)]), mul_zero]
   · simp only [Finset.mem_powerset, Finset.empty_subset, not_true_eq_false, Finset.card_empty,

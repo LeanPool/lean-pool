@@ -243,16 +243,16 @@ theorem measurable_joint {T : Type*} [MeasurableSpace T] {Y : Type*} [Topologica
 /-- A function which is measurable on a measurable set, cut off outside it, is measurable. -/
 theorem measurable_indicator {T : Type*} [MeasurableSpace T] {β : Type*} [MeasurableSpace β]
     [Zero β] {s : Set T} (hs : MeasurableSet s) (f : T → β)
-    (hf : Measurable fun z : s => f z.1) : Measurable (s.indicator f) := by
+    (hf : Measurable fun z : s => f z.val) : Measurable (s.indicator f) := by
   refine measurable_of_restrict_of_restrict_compl hs ?_ ?_
-  · have he : s.domRestrict (s.indicator f) = fun z : s => f z.1 := by
+  · have he : s.domRestrict (s.indicator f) = fun z : s => f z.val := by
       funext z
-      exact Set.indicator_of_mem z.2 f
+      exact Set.indicator_of_mem z.property f
     rw [he]
     exact hf
   · have he : sᶜ.domRestrict (s.indicator f) = fun _ => 0 := by
       funext z
-      exact Set.indicator_of_notMem z.2 f
+      exact Set.indicator_of_notMem z.property f
     rw [he]
     exact measurable_const
 
@@ -271,7 +271,7 @@ theorem measurable_of_separating {S : Type*} [MeasurableSpace S] {W : Type*}
     rw [eq_bot_iff]
     intro w hw
     rw [Submodule.mem_dualCoannihilator] at hw
-    have h0 : (w : W) = 0 := hsep w w.2 fun j => hw _ (Submodule.subset_span ⟨j, rfl⟩)
+    have h0 : (w : W) = 0 := hsep w w.property fun j => hw _ (Submodule.subset_span ⟨j, rfl⟩)
     exact (Submodule.mem_bot ℝ).2 (Subtype.ext h0)
   have hΨ : Ψ = ⊤ := by
     have h := Subspace.dualCoannihilator_dualAnnihilator_eq (W := Ψ)
@@ -422,16 +422,16 @@ theorem measurable_eval_of_l2 {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     (hper : ∀ t ∈ I, AVenhance.IsZ2Periodic (F t))
     (hL2 : ∀ t₀ ∈ I, Tendsto (fun t => ∫⁻ x in AVenhance.unitCube, ‖F t x - F t₀ x‖ₑ ^ 2)
       (𝓝[I] t₀) (𝓝 0))
-    (x : Vec 2) : Measurable (fun t : I => F t.1 x) := by
+    (x : Vec 2) : Measurable (fun t : I => F t.val x) := by
   let n₀ : Fin 2 → ℤ := fun i => ⌊x i⌋
   let x₀ : Vec 2 := fun i => Int.fract (x i)
   have hx : x = x₀ + AVenhance.latticeShift n₀ := by
     funext i
     simp only [Pi.add_apply, AVenhance.latticeShift, x₀, n₀]
     exact (Int.fract_add_floor (x i)).symm
-  have hval : ∀ t : I, F t.1 x = F t.1 x₀ := fun t => by
+  have hval : ∀ t : I, F t.val x = F t.val x₀ := fun t => by
     rw [hx]
-    exact hper t.1 t.2 n₀ x₀
+    exact hper t.val t.property n₀ x₀
   have hx0 : ∀ i, 0 ≤ x₀ i := fun i => Int.fract_nonneg _
   have hx1 : ∀ i, x₀ i < 1 := fun i => Int.fract_lt_one _
   let δ : ℝ := min (1 - x₀ 0) (1 - x₀ 1)
@@ -459,14 +459,14 @@ theorem measurable_eval_of_l2 {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     have h := hy i (Set.mem_univ i)
     exact ⟨lt_of_le_of_lt (hx0 i) h.1, lt_of_lt_of_le h.2 (by linarith [hrδ n, hδi i])⟩
   have hmeas : ∀ n, Measurable
-      (fun t : I => (r n ^ 2)⁻¹ • ∫ y in openBox x₀ (r n), F t.1 y) := by
+      (fun t : I => (r n ^ 2)⁻¹ • ∫ y in openBox x₀ (r n), F t.val y) := by
     intro n
     have hc := setIntegral_continuousOn F hcont hL2 (hsub n)
     exact (continuousOn_iff_continuous_domRestrict.1 hc).measurable.const_smul _
-  have hfun : (fun t : I => F t.1 x) = fun t : I => F t.1 x₀ := funext hval
+  have hfun : (fun t : I => F t.val x) = fun t : I => F t.val x₀ := funext hval
   rw [hfun]
   refine measurable_of_tendsto_metrizable hmeas (tendsto_pi_nhds.2 fun t => ?_)
-  exact box_average_tendsto (hcont t.1 t.2) x₀ hr0 hr
+  exact box_average_tendsto (hcont t.val t.property) x₀ hr0 hr
 
 private theorem orderedDerivative_succ' {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {m : ℕ} (α : DerivativeWord2 (m + 1)) (g : Vec 2 → E) :
@@ -564,17 +564,17 @@ theorem liftApply_test_measurable {D : ℕ} {Q : LiftOperatorData ι h D} {sX sZ
     (hseq : IsLiftSequence Q sX sZ t₀ t₁ N H Cc) {hh n : ℕ} (hhH : hh ≤ H) (hn : n ≤ N)
     (a₀ : Vec 2 → ∀ i, h i) (ha₀ : ContDiff ℝ (⊤ : ℕ∞) a₀) (X z : Vec 2)
     (ℓ : (∀ i, h i) →L[ℝ] ℝ) :
-    Measurable (fun s : Set.Icc t₀ t₁ => ℓ (liftApply n (Cc hh n) (fun _ => a₀) s.1 X z)) := by
+    Measurable (fun s : Set.Icc t₀ t₁ => ℓ (liftApply n (Cc hh n) (fun _ => a₀) s.val X z)) := by
   obtain ⟨h1, h2, -, -, -, -, h7⟩ := hseq
   rcases Nat.eq_zero_or_pos n with rfl | hn1
   · rcases Nat.eq_zero_or_pos hh with rfl | hh1
-    · have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply 0 (Cc 0 0) (fun _ => a₀) s.1 X z)) =
+    · have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply 0 (Cc 0 0) (fun _ => a₀) s.val X z)) =
           fun _ => ℓ (a₀ X) := by
         funext s
-        rw [h1 a₀ ha₀ s.1 s.2 X z]
+        rw [h1 a₀ ha₀ s.val s.property X z]
       rw [he]
       exact measurable_const
-    · have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply 0 (Cc hh 0) (fun _ => a₀) s.1 X z)) =
+    · have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply 0 (Cc hh 0) (fun _ => a₀) s.val X z)) =
           fun _ => ℓ 0 := by
         funext s
         congr 1
@@ -598,9 +598,9 @@ theorem liftApply_test_measurable {D : ℕ} {Q : LiftOperatorData ι h D} {sX sZ
         exact Complex.continuous_ofReal.comp (ℓ.continuous.comp (hcd t ht).continuous))
       (fun t ht => (hval t ht).2) hL2 z
     have hre := Complex.measurable_re.comp hm
-    have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply n (Cc hh n) (fun _ => a₀) s.1 X z)) =
+    have he : (fun s : Set.Icc t₀ t₁ => ℓ (liftApply n (Cc hh n) (fun _ => a₀) s.val X z)) =
         Complex.re ∘ fun s : Set.Icc t₀ t₁ => cellValue (cellJetOfField ℓ
-          (fun t z => liftApply n (Cc hh n) (fun _ => a₀) t X z)) s.1 z := by
+          (fun t z => liftApply n (Cc hh n) (fun _ => a₀) t X z)) s.val z := by
       funext s
       simp only [Function.comp_apply, cellValue_field, Complex.ofReal_re]
     rw [he]
@@ -675,12 +675,12 @@ theorem sym_separated (n : ℕ) (X : Vec 2) (w : CoeffArray ι h n) (hw : w ∈ 
       w v (⟨m, β ∘ σ, u⟩ : LiftActionIndex ι n) = w v (⟨m, β, u⟩ : LiftActionIndex ι n) := hw
   funext v q
   obtain ⟨m, α, u⟩ := q
-  have hm : m.val ≤ n := Nat.lt_succ_iff.mp m.2
+  have hm : m.val ≤ n := Nat.lt_succ_iff.mp m.isLt
   have hC : ∀ (β : DerivativeWord2 m.val) (σ : Equiv.Perm (Fin m.val)),
       C m.val (β ∘ σ) = C m.val β := by
     intro β σ
     funext t X' z' v' u'
-    simp only [C, m.2, dite_true]
+    simp only [C, m.isLt, dite_true]
     exact hw' v' m β σ u'
   have h0C : ∀ (β : DerivativeWord2 m.val) (σ : Equiv.Perm (Fin m.val)),
       (0 : LiftCoeff ι h) m.val (β ∘ σ) = (0 : LiftCoeff ι h) m.val β := fun _ _ => rfl
@@ -692,12 +692,12 @@ theorem sym_separated (n : ℕ) (X : Vec 2) (w : CoeffArray ι h n) (hw : w ∈ 
           C p.1.val p.2.1 0 X 0 v p.2.2 (orderedDerivative p.2.1 a₀ X p.2.2)) =
           ∑ q : LiftActionIndex ι n, w v q (orderedDerivative q.2.1 a₀ X q.2.2) := by
         refine Finset.sum_congr rfl fun p _ => ?_
-        simp only [C, p.1.2, dite_true]
+        simp only [C, p.1.isLt, dite_true]
         rfl
       rw [hl, congrFun (hvec a₀ ha₀) v]
       simp only [Pi.zero_apply, zero_apply, Finset.sum_const_zero]) α
   have hk : C m.val α 0 X 0 v u = w v (⟨m, α, u⟩ : LiftActionIndex ι n) := by
-    simp only [C, m.2, dite_true]
+    simp only [C, m.isLt, dite_true]
   rw [hk] at key
   exact key
 
@@ -707,27 +707,27 @@ theorem coeff_measurable_time {D : ℕ} {Q : LiftOperatorData ι h D} {sX sZ : �
     {t₀ t₁ : ℝ} {N H : ℕ} {Cc : ℕ → ℕ → LiftCoeff ι h}
     (hseq : IsLiftSequence Q sX sZ t₀ t₁ N H Cc) {hh n : ℕ} (hhH : hh ≤ H) (hn : n ≤ N)
     (X z : Vec 2) (v : ι) (q : LiftActionIndex ι n) :
-    Measurable (fun s : Set.Icc t₀ t₁ => Cc hh n q.1.val q.2.1 s.1 X z v q.2.2) := by
+    Measurable (fun s : Set.Icc t₀ t₁ => Cc hh n q.1.val q.2.1 s.val X z v q.2.2) := by
   classical
   have h5 := hseq.2.2.2.2.1
-  have hmem : ∀ s : Set.Icc t₀ t₁, coeffArrayAt (Cc hh n) n s.1 X z ∈ symmetricCoeffArrays ι h n :=
-    by
+  have hmem : ∀ s : Set.Icc t₀ t₁,
+      coeffArrayAt (Cc hh n) n s.val X z ∈ symmetricCoeffArrays ι h n := by
     intro s v' m β σ u
-    change Cc hh n m.val (β ∘ σ) s.1 X z v' u = Cc hh n m.val β s.1 X z v' u
+    change Cc hh n m.val (β ∘ σ) s.val X z v' u = Cc hh n m.val β s.val X z v' u
     rw [h5 hh hhH n m.val β σ]
   refine measurable_of_dual _ fun ℓ' => ?_
   have hmain := measurable_of_separating (S := Set.Icc t₀ t₁) (U := symmetricCoeffArrays ι h n)
     (φ := fun j : {a₀ : Vec 2 → ∀ i, h i // ContDiff ℝ (⊤ : ℕ∞) a₀} × ((∀ i, h i) →L[ℝ] ℝ) =>
-      Test n X j.1.1 j.2)
+      Test n X j.1.val j.2)
     (fun w hw hall => sym_separated n X w hw fun a₀ ha₀ ℓ => hall (⟨a₀, ha₀⟩, ℓ))
-    (fun s : Set.Icc t₀ t₁ => coeffArrayAt (Cc hh n) n s.1 X z) hmem
+    (fun s : Set.Icc t₀ t₁ => coeffArrayAt (Cc hh n) n s.val X z) hmem
     (fun j => by
       have he : (fun s : Set.Icc t₀ t₁ =>
-          Test n X j.1.1 j.2 (coeffArrayAt (Cc hh n) n s.1 X z)) =
-          fun s : Set.Icc t₀ t₁ => j.2 (liftApply n (Cc hh n) (fun _ => j.1.1) s.1 X z) :=
-        funext fun s => Test_arr (Cc hh n) n s.1 X z j.1.1 j.2
+          Test n X j.1.val j.2 (coeffArrayAt (Cc hh n) n s.val X z)) =
+          fun s : Set.Icc t₀ t₁ => j.2 (liftApply n (Cc hh n) (fun _ => j.1.val) s.val X z) :=
+        funext fun s => Test_arr (Cc hh n) n s.val X z j.1.val j.2
       rw [he]
-      exact liftApply_test_measurable hseq hhH hn j.1.1 j.1.2 X z j.2)
+      exact liftApply_test_measurable hseq hhH hn j.1.val j.1.property X z j.2)
     (ℓ' ∘ₗ (LinearMap.proj q : (∀ q : LiftActionIndex ι n, (h q.2.2 →L[ℝ] h v)) →ₗ[ℝ] _) ∘ₗ
       (LinearMap.proj v : CoeffArray ι h n →ₗ[ℝ] _))
   exact hmain
@@ -740,26 +740,26 @@ theorem coeff_measurable {D : ℕ} {Q : LiftOperatorData ι h D} {sX sZ : ℕ}
     (hseq : IsLiftSequence Q sX sZ t₀ t₁ N H Cc) {hh : ℕ} (hhH : hh ≤ H) (n m : ℕ)
     (α : DerivativeWord2 m) (v u : ι) :
     Measurable (fun p : Set.Icc t₀ t₁ × (Vec 2 × Vec 2) =>
-      Cc hh n m α p.1.1 p.2.1 p.2.2 v u) := by
+      Cc hh n m α p.1.val p.2.1 p.2.2 v u) := by
   classical
   have h3 := hseq.2.2.1
   have h4 := hseq.2.2.2.1
   have h6 := hseq.2.2.2.2.2.1
   by_cases hnN : N < n
-  · have he : (fun p : Set.Icc t₀ t₁ × (Vec 2 × Vec 2) => Cc hh n m α p.1.1 p.2.1 p.2.2 v u) =
+  · have he : (fun p : Set.Icc t₀ t₁ × (Vec 2 × Vec 2) => Cc hh n m α p.1.val p.2.1 p.2.2 v u) =
         fun _ => 0 := funext fun p => h3 hh hhH n hnN m α _ _ _ v u
     rw [he]
     exact measurable_const
   by_cases hmn : n < m
-  · have he : (fun p : Set.Icc t₀ t₁ × (Vec 2 × Vec 2) => Cc hh n m α p.1.1 p.2.1 p.2.2 v u) =
+  · have he : (fun p : Set.Icc t₀ t₁ × (Vec 2 × Vec 2) => Cc hh n m α p.1.val p.2.1 p.2.2 v u) =
         fun _ => 0 := funext fun p => h4 hh hhH n m hmn α _ _ _ v u
     rw [he]
     exact measurable_const
   have hn : n ≤ N := Nat.le_of_not_lt hnN
   have hm : m < n + 1 := Nat.lt_succ_of_le (Nat.le_of_not_lt hmn)
   refine measurable_joint (T := Set.Icc t₀ t₁) (Y := Vec 2 × Vec 2)
-    (fun s Y => Cc hh n m α s.1 Y.1 Y.2 v u) (fun s => ?_) (fun Y => ?_)
-  · exact boxSmooth_continuous (h6 hh hhH n m α v u s.1 s.2).1
+    (fun s Y => Cc hh n m α s.val Y.1 Y.2 v u) (fun s => ?_) (fun Y => ?_)
+  · exact boxSmooth_continuous (h6 hh hhH n m α v u s.val s.property).1
   · exact coeff_measurable_time hseq hhH hn Y.1 Y.2 v
       (⟨⟨m, hm⟩, α, u⟩ : LiftActionIndex ι n)
 

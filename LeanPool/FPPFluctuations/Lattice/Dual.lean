@@ -65,10 +65,10 @@ private theorem ne_zero_of_mem_unit_closedBall {e x : Pt 1} (he : ‖e‖ = 1) {
 private theorem norm_fderiv_sub_le_on_closedBall (μ : PtNorm 1) {α K : ℝ} (hα : 0 ≤ α)
     (hK : 0 ≤ K)
     (hH : ∀ x y : Pt 1, ‖x‖ = 1 → ‖y‖ = 1 →
-      ‖fderiv ℝ (fun z => μ.1 z) x - fderiv ℝ (fun z => μ.1 z) y‖ ≤ K * ‖x - y‖ ^ α)
+      ‖fderiv ℝ (fun z => μ.val z) x - fderiv ℝ (fun z => μ.val z) y‖ ≤ K * ‖x - y‖ ^ α)
     {e : Pt 1} (he : ‖e‖ = 1) {s : ℝ} (hs : s ≤ 1 / 2)
     {x : Pt 1} (hx : x ∈ Metric.closedBall e s) :
-    ‖fderiv ℝ (fun z => μ.1 z) x - fderiv ℝ (fun z => μ.1 z) e‖ ≤ K * (2 * s) ^ α := by
+    ‖fderiv ℝ (fun z => μ.val z) x - fderiv ℝ (fun z => μ.val z) e‖ ≤ K * (2 * s) ^ α := by
   have hdist : ‖x - e‖ ≤ s := mem_closedBall_iff_norm.mp hx
   have hx₀ := ne_zero_of_mem_unit_closedBall he hs hx
   rw [← fderiv_smul_eq μ (inv_pos.mpr (norm_pos_iff.mpr hx₀))]
@@ -95,15 +95,15 @@ private theorem norm_le_of_apply_unit_le (A : Pt 1 →L[ℝ] ℝ) {B : ℝ} (hB 
 -- Bound the error after subtracting the first-order term throughout a small ball.
 private theorem norm_taylor_sub_le (μ : PtNorm 1) {α K : ℝ} (hα : 0 ≤ α)
     (hK : 0 ≤ K)
-    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.1 y) x)
+    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.val y) x)
     (hH : ∀ x y : Pt 1, ‖x‖ = 1 → ‖y‖ = 1 →
-      ‖fderiv ℝ (fun z => μ.1 z) x - fderiv ℝ (fun z => μ.1 z) y‖ ≤ K * ‖x - y‖ ^ α)
+      ‖fderiv ℝ (fun z => μ.val z) x - fderiv ℝ (fun z => μ.val z) y‖ ≤ K * ‖x - y‖ ^ α)
     {e : Pt 1} (he : ‖e‖ = 1) {s : ℝ} (hs₀ : 0 ≤ s) (hs : s ≤ 1 / 2)
     {z : Pt 1} (hz : z ∈ Metric.closedBall e s) :
-    ‖μ.1 z - μ.1 e - fderiv ℝ (fun y => μ.1 y) e (z - e)‖ ≤ K * (2 * s) ^ α * ‖z - e‖ := by
-  let D := fderiv ℝ (fun y => μ.1 y) e
+    ‖μ.val z - μ.val e - fderiv ℝ (fun y => μ.val y) e (z - e)‖ ≤ K * (2 * s) ^ α * ‖z - e‖ := by
+  let D := fderiv ℝ (fun y => μ.val y) e
   have h := Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le
-    (f := fun x => μ.1 x - D x) (f' := fun x => fderiv ℝ (fun y => μ.1 y) x - D)
+    (f := fun x => μ.val x - D x) (f' := fun x => fderiv ℝ (fun y => μ.val y) x - D)
     (s := Metric.closedBall e s)
     (fun x hx =>
       ((hd x (ne_zero_of_mem_unit_closedBall he hs hx)).hasFDerivAt.sub
@@ -111,21 +111,21 @@ private theorem norm_taylor_sub_le (μ : PtNorm 1) {α K : ℝ} (hα : 0 ≤ α)
     (fun _ hx => norm_fderiv_sub_le_on_closedBall μ hα hK hH he hs hx)
     (convex_closedBall e s) (Metric.mem_closedBall_self hs₀) hz
   rw [map_sub]
-  rw [show μ.1 z - μ.1 e - (D z - D e) = (μ.1 z - D z) - (μ.1 e - D e) by ring]
+  rw [show μ.val z - μ.val e - (D z - D e) = (μ.val z - D z) - (μ.val e - D e) by ring]
   exact h
 
 private theorem norm_fderiv_sub_le_of_step (μ : PtNorm 1) {α K : ℝ} (hα : 0 ≤ α)
     (hK : 0 ≤ K)
-    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.1 y) x)
+    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.val y) x)
     (hH : ∀ x y : Pt 1, ‖x‖ = 1 → ‖y‖ = 1 →
-      ‖fderiv ℝ (fun z => μ.1 z) x - fderiv ℝ (fun z => μ.1 z) y‖ ≤ K * ‖x - y‖ ^ α)
+      ‖fderiv ℝ (fun z => μ.val z) x - fderiv ℝ (fun z => μ.val z) y‖ ≤ K * ‖x - y‖ ^ α)
     {e e' : Pt 1} (he : ‖e‖ = 1) (he' : ‖e'‖ = 1) {s : ℝ} (hs₀ : 0 < s) (hs : s ≤ 1 / 2) :
-    ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) e'‖ ≤
-      (μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e) / s + K * (2 * s) ^ α := by
-  let D := fderiv ℝ (fun z => μ.1 z) e
-  let D' := fderiv ℝ (fun z => μ.1 z) e'
+    ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) e'‖ ≤
+      (μ.val e - fderiv ℝ (fun z => μ.val z) e' e) / s + K * (2 * s) ^ α := by
+  let D := fderiv ℝ (fun z => μ.val z) e
+  let D' := fderiv ℝ (fun z => μ.val z) e'
   have hsupp := fderiv_apply_le_norm μ (ne_zero_of_unit he') (hd e' (ne_zero_of_unit he'))
-  have hgap : 0 ≤ μ.1 e - D' e := sub_nonneg.mpr (hsupp e)
+  have hgap : 0 ≤ μ.val e - D' e := sub_nonneg.mpr (hsupp e)
   apply norm_le_of_apply_unit_le (D - D')
     (add_nonneg (div_nonneg hgap hs₀.le) (mul_nonneg hK (Real.rpow_nonneg (by positivity) _)))
   intro u hu
@@ -138,24 +138,24 @@ private theorem norm_fderiv_sub_le_of_step (μ : PtNorm 1) {α K : ℝ} (hα : 0
   rw [hzn, hze, map_neg, map_smul, smul_eq_mul, Real.norm_eq_abs] at hT
   have hupper := (le_abs_self _).trans hT
   have hlower := hsupp z
-  change D' (e - s • u) ≤ μ.1 z at hlower
+  change D' (e - s • u) ≤ μ.val z at hlower
   rw [map_sub, map_smul, smul_eq_mul] at hlower
   change D u - D' u ≤ _
   refine le_of_mul_le_mul_right ?_ hs₀
   rw [add_mul, div_mul_cancel₀ _ hs₀.ne']
-  change μ.1 z - μ.1 e - -(s * D u) ≤ _ at hupper
+  change μ.val z - μ.val e - -(s * D u) ≤ _ at hupper
   linarith only [hupper, hlower]
 
 private theorem norm_fderiv_sub_eq_zero_of_gap_eq_zero (μ : PtNorm 1) {e e' : Pt 1}
     (he : e ≠ 0) (he' : e' ≠ 0)
-    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.1 y) x)
-    (hgap : μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e = 0) :
-    ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) e'‖ = 0 := by
-  let D' := fderiv ℝ (fun z => μ.1 z) e'
-  have hmin : IsMinOn (fun x => μ.1 x - D' x) univ e := by
+    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.val y) x)
+    (hgap : μ.val e - fderiv ℝ (fun z => μ.val z) e' e = 0) :
+    ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) e'‖ = 0 := by
+  let D' := fderiv ℝ (fun z => μ.val z) e'
+  have hmin : IsMinOn (fun x => μ.val x - D' x) univ e := by
     intro x _
     exact hgap.trans_le (sub_nonneg.mpr (fderiv_apply_le_norm μ he' (hd e' he') x))
-  have hlocal : IsLocalMin (fun x => μ.1 x - D' x) e :=
+  have hlocal : IsLocalMin (fun x => μ.val x - D' x) e :=
     Filter.Eventually.of_forall (isMinOn_univ_iff.mp hmin)
   exact norm_eq_zero.mpr (hlocal.hasFDerivAt_eq_zero
     ((hd e he).hasFDerivAt.sub D'.hasFDerivAt))
@@ -164,8 +164,8 @@ private theorem norm_fderiv_sub_eq_zero_of_gap_eq_zero (μ : PtNorm 1) {e e' : P
 theorem exists_norm_fderiv_sub_le_rpow (μ : PtNorm 1) {α : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1)
     (hC1 : IsC1HolderOnCircle μ α) :
     ∃ C : ℝ, 0 < C ∧ ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-      ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) e'‖ ≤
-        C * (μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e) ^ (α / (1 + α)) := by
+      ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) e'‖ ≤
+        C * (μ.val e - fderiv ℝ (fun z => μ.val z) e' e) ^ (α / (1 + α)) := by
   obtain ⟨hd, K₀, hH₀⟩ := hC1
   let K := max K₀ 0
   have hK : 0 ≤ K := le_max_right _ _
@@ -176,7 +176,7 @@ theorem exists_norm_fderiv_sub_le_rpow (μ : PtNorm 1) {α : ℝ} (hα : 0 < α)
   have hγ : 0 < α / (1 + α) := div_pos hα hden
   refine ⟨2 + K + 2 * K, by positivity, ?_⟩
   intro e e' he he'
-  let d := μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e
+  let d := μ.val e - fderiv ℝ (fun z => μ.val z) e' e
   have hd₀ : 0 ≤ d := sub_nonneg.mpr (fderiv_apply_le_norm μ (ne_zero_of_unit he')
     (hd e' (ne_zero_of_unit he')) e)
   change _ ≤ (2 + K + 2 * K) * d ^ (α / (1 + α))
@@ -223,21 +223,21 @@ theorem exists_norm_fderiv_sub_le_rpow (μ : PtNorm 1) {α : ℝ} (hα : 0 < α)
         exact (le_add_of_nonneg_left (by positivity : 0 ≤ 2 + K)).trans
           (le_mul_of_one_le_right (by positivity) hq)
 
-private theorem ptNorm_pos_of_ne_zero (μ : PtNorm 1) {x : Pt 1} (hx : x ≠ 0) : 0 < μ.1 x :=
-  lt_of_le_of_ne (apply_nonneg μ.1 x) (fun h => hx (μ.2 x h.symm))
+private theorem ptNorm_pos_of_ne_zero (μ : PtNorm 1) {x : Pt 1} (hx : x ≠ 0) : 0 < μ.val x :=
+  lt_of_le_of_ne (apply_nonneg μ.val x) (fun h => hx (μ.property x h.symm))
 
 private theorem ptNorm_normalize (μ : PtNorm 1) {x : Pt 1} (hx : x ≠ 0) :
-    μ.1 ((μ.1 x)⁻¹ • x) = 1 := by
+    μ.val ((μ.val x)⁻¹ • x) = 1 := by
   have hp := ptNorm_pos_of_ne_zero μ hx
   rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp), inv_mul_cancel₀ hp.ne']
 
 -- A supporting functional cannot attain its unit-ball bound at an interior point.
 private theorem support_lt_one_of_mem_interior (μ : PtNorm 1) (D : Pt 1 →L[ℝ] ℝ)
-    (hD : ∀ x, D x ≤ μ.1 x) {z : Pt 1} (hz : z ∈ interior {x : Pt 1 | μ.1 x ≤ 1}) :
+    (hD : ∀ x, D x ≤ μ.val x) {z : Pt 1} (hz : z ∈ interior {x : Pt 1 | μ.val x ≤ 1}) :
     D z < 1 := by
-  have hzle : z ∈ {x : Pt 1 | μ.1 x ≤ 1} := interior_subset hz
+  have hzle : z ∈ {x : Pt 1 | μ.val x ≤ 1} := interior_subset hz
   refine lt_of_le_of_ne ((hD z).trans hzle) fun heq => ?_
-  have hmax : IsMaxOn D {x : Pt 1 | μ.1 x ≤ 1} z := by
+  have hmax : IsMaxOn D {x : Pt 1 | μ.val x ≤ 1} z := by
     intro x hx
     rw [heq]
     exact (hD x).trans hx
@@ -246,10 +246,10 @@ private theorem support_lt_one_of_mem_interior (μ : PtNorm 1) (D : Pt 1 →L[�
   simp [hzero] at heq
 
 private theorem ptNorm_add_lt_of_unit_ne (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.1 y) x)
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
+    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.val y) x)
     {e e' : Pt 1} (he : ‖e‖ = 1) (he' : ‖e'‖ = 1) (hne : e ≠ e') :
-    μ.1 (e + e') < μ.1 e + μ.1 e' := by
+    μ.val (e + e') < μ.val e + μ.val e' := by
   have he₀ := ne_zero_of_unit he
   have he'₀ := ne_zero_of_unit he'
   have hp := ptNorm_pos_of_ne_zero μ he₀
@@ -257,17 +257,17 @@ private theorem ptNorm_add_lt_of_unit_ne (μ : PtNorm 1)
   by_cases hsum : e + e' = 0
   · rw [hsum, map_zero]
     exact add_pos hp hp'
-  refine lt_of_le_of_ne (map_add_le_add μ.1 e e') fun heq => ?_
-  let D := fderiv ℝ (fun z => μ.1 z) (e + e')
+  refine lt_of_le_of_ne (map_add_le_add μ.val e e') fun heq => ?_
+  let D := fderiv ℝ (fun z => μ.val z) (e + e')
   have hD := fderiv_apply_le_norm μ hsum (hd _ hsum)
-  have hDt : D (e + e') = μ.1 (e + e') := fderiv_apply_self μ hsum (hd _ hsum)
+  have hDt : D (e + e') = μ.val (e + e') := fderiv_apply_self μ hsum (hd _ hsum)
   rw [map_add, heq] at hDt
-  have hDe : D e = μ.1 e := (hD e).antisymm (by linarith only [hDt, hD e'])
-  have hDe' : D e' = μ.1 e' := (hD e').antisymm (by linarith only [hDt, hD e])
-  let x := (μ.1 e)⁻¹ • e
-  let y := (μ.1 e')⁻¹ • e'
-  have hx : x ∈ {z : Pt 1 | μ.1 z ≤ 1} := (ptNorm_normalize μ he₀).le
-  have hy : y ∈ {z : Pt 1 | μ.1 z ≤ 1} := (ptNorm_normalize μ he'₀).le
+  have hDe : D e = μ.val e := (hD e).antisymm (by linarith only [hDt, hD e'])
+  have hDe' : D e' = μ.val e' := (hD e').antisymm (by linarith only [hDt, hD e])
+  let x := (μ.val e)⁻¹ • e
+  let y := (μ.val e')⁻¹ • e'
+  have hx : x ∈ {z : Pt 1 | μ.val z ≤ 1} := (ptNorm_normalize μ he₀).le
+  have hy : y ∈ {z : Pt 1 | μ.val z ≤ 1} := (ptNorm_normalize μ he'₀).le
   have hxy : x ≠ y := by
     intro h
     have hn := congrArg norm h
@@ -286,14 +286,14 @@ private theorem ptNorm_add_lt_of_unit_ne (μ : PtNorm 1)
 /-- power.tex l.256: by strict convexity the gradient map on the circle has a uniformly
 continuous inverse on its image. -/
 theorem exists_norm_sub_le_of_norm_fderiv_sub_le (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.1 y) x) {ε : ℝ} (hε : 0 < ε) :
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
+    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.val y) x) {ε : ℝ} (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-      ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) e'‖ ≤ η → ‖e - e'‖ ≤ ε := by
+      ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) e'‖ ≤ η → ‖e - e'‖ ≤ ε := by
   -- Minimize the strict triangle gap over pairs separated by at least ε.
   let Q : Set (Pt 1 × Pt 1) :=
     (Metric.sphere 0 1 ×ˢ Metric.sphere 0 1) ∩ {p | ε ≤ ‖p.1 - p.2‖}
-  let gap (p : Pt 1 × Pt 1) := μ.1 p.1 + μ.1 p.2 - μ.1 (p.1 + p.2)
+  let gap (p : Pt 1 × Pt 1) := μ.val p.1 + μ.val p.2 - μ.val (p.1 + p.2)
   have hc : IsCompact Q := ((isCompact_sphere _ _).prod (isCompact_sphere _ _)).inter_right
     (isClosed_le continuous_const ((continuous_fst.sub continuous_snd).norm))
   have hmem {p : Pt 1 × Pt 1} : p ∈ Q ↔ ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ε ≤ ‖p.1 - p.2‖ := by
@@ -303,8 +303,8 @@ theorem exists_norm_sub_le_of_norm_fderiv_sub_le (μ : PtNorm 1)
   · refine ⟨1, one_pos, fun e e' he he' _ => le_of_not_gt fun h => ?_⟩
     have hm : (e, e') ∈ Q := hmem.mpr ⟨he, he', h.le⟩
     simp only [hQ, mem_empty_iff_false] at hm
-  have hμ : Continuous (fun x => μ.1 x) :=
-    continuousOn_univ.mp (μ.1.convexOn.continuousOn isOpen_univ)
+  have hμ : Continuous (fun x => μ.val x) :=
+    continuousOn_univ.mp (μ.val.convexOn.continuousOn isOpen_univ)
   have hg : Continuous gap :=
     ((hμ.comp continuous_fst).add (hμ.comp continuous_snd)).sub
       (hμ.comp (continuous_fst.add continuous_snd))
@@ -318,19 +318,19 @@ theorem exists_norm_sub_le_of_norm_fderiv_sub_le (μ : PtNorm 1)
   refine ⟨gap p / 2, by positivity, fun e e' he he' hD => le_of_not_gt fun h => ?_⟩
   have hm : (e, e') ∈ Q := hmem.mpr ⟨he, he', h.le⟩
   have hmin' := (isMinOn_iff.mp hmin) (e, e') hm
-  let D := fderiv ℝ (fun z => μ.1 z) e
-  let D' := fderiv ℝ (fun z => μ.1 z) e'
+  let D := fderiv ℝ (fun z => μ.val z) e
+  let D' := fderiv ℝ (fun z => μ.val z) e'
   have he₀ := ne_zero_of_unit he
   have he'₀ := ne_zero_of_unit he'
-  have hsum : D e + D e' ≤ μ.1 (e + e') := by
+  have hsum : D e + D e' ≤ μ.val (e + e') := by
     rw [← map_add]
     exact fderiv_apply_le_norm μ he₀ (hd _ he₀) _
   have hupper : gap (e, e') ≤ ‖D - D'‖ := by
     calc
       gap (e, e') ≤ (D' - D) e' := by
-        change μ.1 e + μ.1 e' - μ.1 (e + e') ≤ _
+        change μ.val e + μ.val e' - μ.val (e + e') ≤ _
         rw [sub_apply, fderiv_apply_self μ he'₀ (hd _ he'₀)]
-        have hDe : D e = μ.1 e := fderiv_apply_self μ he₀ (hd _ he₀)
+        have hDe : D e = μ.val e := fderiv_apply_self μ he₀ (hd _ he₀)
         linarith only [hsum, hDe]
       _ ≤ ‖(D' - D) e'‖ := le_abs_self _
       _ ≤ ‖D - D'‖ := by simpa only [he', mul_one, norm_sub_rev] using (D' - D).le_opNorm e'
@@ -340,16 +340,16 @@ theorem exists_norm_sub_le_of_norm_fderiv_sub_le (μ : PtNorm 1)
 theorem exists_norm_fderiv_sub_le_triangle (μ : PtNorm 1) {α : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1)
     (hC1 : IsC1HolderOnCircle μ α) :
     ∃ C : ℝ, 0 < C ∧ ∀ v₁ v₂ : Pt 1, v₁ ≠ 0 → v₂ ≠ 0 →
-      ‖fderiv ℝ (fun z => μ.1 z) v₁ - fderiv ℝ (fun z => μ.1 z) v₂‖ ≤
-        C * ((μ.1 v₁ + μ.1 (v₂ - v₁) - μ.1 v₂) / ‖v₁‖) ^ (α / (1 + α)) := by
+      ‖fderiv ℝ (fun z => μ.val z) v₁ - fderiv ℝ (fun z => μ.val z) v₂‖ ≤
+        C * ((μ.val v₁ + μ.val (v₂ - v₁) - μ.val v₂) / ‖v₁‖) ^ (α / (1 + α)) := by
   obtain ⟨C, hC, hdual⟩ := exists_norm_fderiv_sub_le_rpow μ hα hα₁ hC1
   refine ⟨C, hC, fun v₁ v₂ hv₁ hv₂ => ?_⟩
   have h₁ := norm_pos_iff.mpr hv₁
   have h₂ := norm_pos_iff.mpr hv₂
-  let D₂ := fderiv ℝ (fun z => μ.1 z) v₂
+  let D₂ := fderiv ℝ (fun z => μ.val z) v₂
   have hsupp := fderiv_apply_le_norm μ hv₂ (hC1.1 _ hv₂)
-  have hself : D₂ v₂ = μ.1 v₂ := fderiv_apply_self μ hv₂ (hC1.1 _ hv₂)
-  have hgap : μ.1 v₁ - D₂ v₁ ≤ μ.1 v₁ + μ.1 (v₂ - v₁) - μ.1 v₂ := by
+  have hself : D₂ v₂ = μ.val v₂ := fderiv_apply_self μ hv₂ (hC1.1 _ hv₂)
+  have hgap : μ.val v₁ - D₂ v₁ ≤ μ.val v₁ + μ.val (v₂ - v₁) - μ.val v₂ := by
     have h := hsupp (v₂ - v₁)
     change D₂ (v₂ - v₁) ≤ _ at h
     rw [map_sub, hself] at h
@@ -357,10 +357,10 @@ theorem exists_norm_fderiv_sub_le_triangle (μ : PtNorm 1) {α : ℝ} (hα : 0 <
   have hdual' := hdual (‖v₁‖⁻¹ • v₁) (‖v₂‖⁻¹ • v₂)
     (norm_smul_inv_norm (𝕜 := ℝ) hv₁) (norm_smul_inv_norm (𝕜 := ℝ) hv₂)
   rw [fderiv_smul_eq μ (inv_pos.mpr h₁), fderiv_smul_eq μ (inv_pos.mpr h₂)] at hdual'
-  have hbase : μ.1 (‖v₁‖⁻¹ • v₁) - D₂ (‖v₁‖⁻¹ • v₁) = (μ.1 v₁ - D₂ v₁) / ‖v₁‖ := by
+  have hbase : μ.val (‖v₁‖⁻¹ • v₁) - D₂ (‖v₁‖⁻¹ • v₁) = (μ.val v₁ - D₂ v₁) / ‖v₁‖ := by
     rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr h₁), map_smul, smul_eq_mul,
       ← mul_sub, div_eq_inv_mul]
-  rw [show fderiv ℝ (fun z => μ.1 z) v₂ = D₂ from rfl, hbase] at hdual'
+  rw [show fderiv ℝ (fun z => μ.val z) v₂ = D₂ from rfl, hbase] at hdual'
   exact hdual'.trans (mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow (div_nonneg (sub_nonneg.mpr (hsupp v₁)) h₁.le)
       (div_le_div_of_nonneg_right hgap h₁.le) (by positivity)) hC.le)

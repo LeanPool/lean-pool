@@ -1285,7 +1285,7 @@ theorem rounding (C₁ K A ε : ℝ) (hC₁ : 1 ≤ C₁) (hK : 0 < K) (hA : 0 �
   have hNend : q ^ J * N ≤ ε / (8 * (C₁ + 1)) * N := by
     refine mul_le_mul_of_nonneg_right ?_ hN0.le
     unfold q
-    rw [← Real.exp_nat_mul, show (J : ℝ) * -(γ / K) = -((J : ℝ) * γ / K) by ring]
+    rw [← Real.exp_natCast_mul, show (J : ℝ) * -(γ / K) = -((J : ℝ) * γ / K) by ring]
     exact hEnd
   have hRem : C₁ * (q ^ J * N) + (J : ℝ) * δ * N ≤ ε / 4 * N := by
     have h := mul_le_mul_of_nonneg_left hNend (show 0 ≤ C₁ by linarith only [hC₁])

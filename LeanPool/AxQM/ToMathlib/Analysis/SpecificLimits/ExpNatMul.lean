@@ -35,12 +35,12 @@ open Filter Topology
 namespace Real
 
 /-- **Exponential decay** `Real.exp (n · c) → 0` as `n → ∞` over `ℕ`, for any negative rate `c < 0`.
-Since `Real.exp (n · c) = (Real.exp c) ^ n` (`Real.exp_nat_mul`) with base
+Since `Real.exp (n · c) = (Real.exp c) ^ n` (`Real.exp_natCast_mul`) with base
 `Real.exp c ∈ [0, 1)` (positive, and `< 1` iff `c < 0` via `Real.exp_lt_one_iff`), this is the
 geometric limit `tendsto_pow_atTop_nhds_zero_of_lt_one`. -/
 theorem tendsto_exp_nat_mul_atTop_nhds_zero {c : ℝ} (hc : c < 0) :
     Tendsto (fun n : ℕ => Real.exp (n * c)) atTop (𝓝 0) := by
-  simp only [Real.exp_nat_mul]
+  simp only [Real.exp_natCast_mul]
   exact tendsto_pow_atTop_nhds_zero_of_lt_one (Real.exp_pos _).le (Real.exp_lt_one_iff.mpr hc)
 
 end Real

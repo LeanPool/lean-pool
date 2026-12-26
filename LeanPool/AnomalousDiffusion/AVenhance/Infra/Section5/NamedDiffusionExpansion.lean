@@ -36,52 +36,52 @@ theorem frozen_ansatz_diffusion_named_expansion
       HasFDerivAt (fun z => G I hΦ m T (lIdx β I.Λ m k) t z)
         (fderiv ℝ (fun z => G I hΦ m T (lIdx β I.Λ m k) t z) y) y)
     (hB : ∀ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-      ∀ i j, HasFDerivAt (fun y => correctorFlux I hΦ m κ q.1 t y i j)
-        (fderiv ℝ (fun y => correctorFlux I hΦ m κ q.1 t y i j) x) x)
+      ∀ i j, HasFDerivAt (fun y => correctorFlux I hΦ m κ q.val t y i j)
+        (fderiv ℝ (fun y => correctorFlux I hΦ m κ q.val t y i j) x) x)
     (hG : ∀ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-      HasFDerivAt (fun y => G I hΦ m T (lIdx β I.Λ m q.1) t y)
-        (fderiv ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.1) t y) x) x)
+      HasFDerivAt (fun y => G I hΦ m T (lIdx β I.Λ m q.val) t y)
+        (fderiv ℝ (fun y => G I hΦ m T (lIdx β I.Λ m q.val) t y) x) x)
     {LM LC LH : Vec 2 →L[ℝ] Vec 2}
     (hM : HasFDerivAt (fun y =>
       (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (T t) y -
           ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-            I.xiMK m q.1 t •
-              G I hΦ m T (lIdx β I.Λ m q.1) t y)) LM x)
+            I.xiMK m q.val t •
+              G I hΦ m T (lIdx β I.Λ m q.val) t y)) LM x)
     (hC : HasFDerivAt (fun y =>
       ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t •
+        I.xiMK m q.val t •
           (diffusionMatrix I hΦ m κ t y).mulVec
-            (chiGradG I hΦ m κ T q.1 t y)) LC x)
+            (chiGradG I hΦ m κ T q.val t y)) LC x)
     (hHflux : HasFDerivAt (fun y =>
       (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (I.Hm hΦ m κ T t) y)) LH x) :
     vecDiv (fun y => (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (I.ansatz hΦ m κ T t) y)) x =
       (∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t *
-          (vecDot (matDiv (correctorDefectMatrix I hΦ m q.1 t κ) x)
-              (G I hΦ m T (lIdx β I.Λ m q.1) t x) +
-            vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.1 t κ) x)
-              (G I hΦ m T (lIdx β I.Λ m q.1) t x) +
-            frob (correctorFlux I hΦ m κ q.1 t x)
-              (gradMatrix (G I hΦ m T (lIdx β I.Λ m q.1) t) x) +
-            vecDot (fun j => deriv (fun s => I.chiMK κ m q.1 s
-              (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x) j) t)
-              (G I hΦ m T (lIdx β I.Λ m q.1) t x))) -
+        I.xiMK m q.val t *
+          (vecDot (matDiv (correctorDefectMatrix I hΦ m q.val t κ) x)
+              (G I hΦ m T (lIdx β I.Λ m q.val) t x) +
+            vecDot (matDiv (correctorPushforwardMatrix I hΦ m q.val t κ) x)
+              (G I hΦ m T (lIdx β I.Λ m q.val) t x) +
+            frob (correctorFlux I hΦ m κ q.val t x)
+              (gradMatrix (G I hΦ m T (lIdx β I.Λ m q.val) t) x) +
+            vecDot (fun j => deriv (fun s => I.chiMK κ m q.val s
+              (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x) j) t)
+              (G I hΦ m T (lIdx β I.Λ m q.val) t x))) -
       twistie3 I hΦ m κ T t x - normie1 I hΦ m κ T t x -
         normie2 I hΦ m κ T t x := by
   classical
   let S := (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset
   have hxi (q : {k : ℤ // Odd k}) (hq : q ∈ S) :
-      I.xiMK m q.1 t ≠ 0 := by
+      I.xiMK m q.val t ≠ 0 := by
     exact (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mp hq
-  have hpartition : ∑ q ∈ S, I.xiMK m q.1 t = 1 := by
+  have hpartition : ∑ q ∈ S, I.xiMK m q.val t = 1 := by
     dsimp [S]
     calc
       _ = ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-          I.xiMK m q.1 t • (1 : ℝ) := by simp
-      _ = ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t • (1 : ℝ) :=
+          I.xiMK m q.val t • (1 : ℝ) := by simp
+      _ = ∑' q : {k : ℤ // Odd k}, I.xiMK m q.val t • (1 : ℝ) :=
         (xiMK_odd_tsum_eq_subtype_support_sum I m hm t
           (fun _ : {k : ℤ // Odd k} => (1 : ℝ))).symm
       _ = 1 := by
@@ -93,19 +93,19 @@ theorem frozen_ansatz_diffusion_named_expansion
   let mismatch : Vec 2 → Vec 2 := fun y =>
     (diffusionMatrix I hΦ m κ t y).mulVec
       (spaceGrad (T t) y -
-        ∑ q ∈ S, I.xiMK m q.1 t •
-          G I hΦ m T (lIdx β I.Λ m q.1) t y)
+        ∑ q ∈ S, I.xiMK m q.val t •
+          G I hΦ m T (lIdx β I.Λ m q.val) t y)
   let chiField : Vec 2 → Vec 2 := fun y =>
-    ∑ q ∈ S, I.xiMK m q.1 t •
+    ∑ q ∈ S, I.xiMK m q.val t •
       (diffusionMatrix I hΦ m κ t y).mulVec
-        (chiGradG I hΦ m κ T q.1 t y)
+        (chiGradG I hΦ m κ T q.val t y)
   let hField : Vec 2 → Vec 2 := fun y =>
     (diffusionMatrix I hΦ m κ t y).mulVec
       (spaceGrad (I.Hm hΦ m κ T t) y)
   have hmix (y : Vec 2) :
-      mismatch y = ∑ q ∈ S, I.xiMK m q.1 t •
+      mismatch y = ∑ q ∈ S, I.xiMK m q.val t •
         (diffusionMatrix I hΦ m κ t y).mulVec
-          (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.1) t y) := by
+          (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.val) t y) := by
     dsimp [mismatch]
     ext i
     simp only [Matrix.mulVec_sub, Matrix.mulVec_sum, Matrix.mulVec_smul,
@@ -114,28 +114,28 @@ theorem frozen_ansatz_diffusion_named_expansion
     rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hpartition]
     ring
   have hmisField : mismatch = fun y =>
-      ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t •
+      ∑' q : {k : ℤ // Odd k}, I.xiMK m q.val t •
         (diffusionMatrix I hΦ m κ t y).mulVec
-          (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.1) t y) := by
+          (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.val) t y) := by
     funext y
     rw [hmix]
     symm
     exact xiMK_odd_tsum_eq_subtype_support_sum I m hm t
       (fun q => (diffusionMatrix I hΦ m κ t y).mulVec
-        (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.1) t y))
+        (spaceGrad (T t) y - G I hΦ m T (lIdx β I.Λ m q.val) t y))
   have hchiField : chiField = fun y =>
-      ∑' q : {k : ℤ // Odd k}, I.xiMK m q.1 t •
+      ∑' q : {k : ℤ // Odd k}, I.xiMK m q.val t •
         (diffusionMatrix I hΦ m κ t y).mulVec
-          (chiGradG I hΦ m κ T q.1 t y) := by
+          (chiGradG I hΦ m κ T q.val t y) := by
     funext y
     dsimp [chiField]
-    change (∑ q ∈ S, I.xiMK m q.1 t •
+    change (∑ q ∈ S, I.xiMK m q.val t •
       (diffusionMatrix I hΦ m κ t y).mulVec
-        (chiGradG I hΦ m κ T q.1 t y)) = _
+        (chiGradG I hΦ m κ T q.val t y)) = _
     symm
     exact xiMK_odd_tsum_eq_subtype_support_sum I m hm t
       (fun q => (diffusionMatrix I hΦ m κ t y).mulVec
-        (chiGradG I hΦ m κ T q.1 t y))
+        (chiGradG I hΦ m κ T q.val t y))
   have hmis : vecDiv mismatch x =
       -twistie3 I hΦ m κ T t x := by
     rw [hmisField]

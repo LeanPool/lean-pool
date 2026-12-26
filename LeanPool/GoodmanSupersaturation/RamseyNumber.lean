@@ -38,7 +38,7 @@ private noncomputable def finEmbeddingOfCard {M : Finset V} {m : ℕ} (hM : #M =
 
 private theorem finEmbeddingOfCard_mem {M : Finset V} {m : ℕ} (hM : #M = m) (i : Fin m) :
     finEmbeddingOfCard hM i ∈ M :=
-  (M.equivFin.symm (finCongr hM.symm i)).2
+  (M.equivFin.symm (finCongr hM.symm i)).property
 
 /-- **Supersaturation at the diagonal Ramsey number.** If `R(t, t) ≤ n`, the red/blue colouring of
 `K_n` given by `G` and `Gᶜ` has at least `C(n, t) / C(R(t, t), t)` monochromatic `t`-cliques. -/

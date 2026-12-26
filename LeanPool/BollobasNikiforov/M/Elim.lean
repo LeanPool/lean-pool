@@ -10,6 +10,7 @@ public import LeanPool.BollobasNikiforov.M.Config
 public import LeanPool.BollobasNikiforov.TN.Truncated
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-!
 # Ordered elimination residuals

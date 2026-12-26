@@ -77,7 +77,8 @@ lemma act_integral_small (x : Tup n → L) (hx : ∀ j, O.valuation (x j) < 1)
   rw [act_apply]
   refine Valuation.map_sum_lt _ one_ne_zero fun j _ => ?_
   rw [map_mul, kron_mapG, Matrix.map_apply]
-  have : O.valuation (O.subtype (kron a j k)) ≤ 1 := (O.valuation_le_one_iff _).mpr (kron a j k).2
+  have : O.valuation (O.subtype (kron a j k)) ≤ 1 :=
+    (O.valuation_le_one_iff _).mpr (kron a j k).property
   exact lt_of_le_of_lt (mul_le_of_le_one_right' this) (hx j)
 
 lemma diag_nonsmall (hp : Scale w d p)

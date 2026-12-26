@@ -114,7 +114,7 @@ theorem infra_10_7_st_points_product {K : AbstractElementaryClass.{u}} (D : Mini
   have hmemblock : ∀ p : stIdx θ n, stPt xN d p ∈ xN (ofLex p).1 := by
     intro p
     have hk : (ofLex p).2.val < (xN (ofLex p).1).length := by
-      rw [hlenN]; exact (ofLex p).2.2
+      rw [hlenN]; exact (ofLex p).2.isLt
     change (xN (ofLex p).1).getD (ofLex p).2.val d ∈ xN (ofLex p).1
     rw [(List.getElem_eq_getD (h := hk) _).symm]
     exact List.getElem_mem hk
@@ -134,9 +134,9 @@ theorem infra_10_7_st_points_product {K : AbstractElementaryClass.{u}} (D : Mini
       have hdis := hFn2.forall (hmeml' p hp) (hmeml' q hq) hne
       exact (List.disjoint_left.mp hdis (hmemblock p)) (hpq ▸ hmemblock q)
     have hkp : (ofLex p).2.val < (xN (ofLex p).1).length := by
-      rw [hlenN]; exact (ofLex p).2.2
+      rw [hlenN]; exact (ofLex p).2.isLt
     have hkq : (ofLex q).2.val < (xN (ofLex p).1).length := by
-      rw [hlenN]; exact (ofLex q).2.2
+      rw [hlenN]; exact (ofLex q).2.isLt
     have hpq' : (xN (ofLex p).1)[(ofLex p).2.val] = (xN (ofLex p).1)[(ofLex q).2.val] := by
       have h1 : stPt xN d p = (xN (ofLex p).1)[(ofLex p).2.val] :=
         (List.getElem_eq_getD (h := hkp) _).symm

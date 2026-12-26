@@ -24,7 +24,7 @@ omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X
 theorem afterRay_shift (L a t : ℝ) (f : RegularPath X) :
     afterRay L t (timeShift a f)=afterRay L (a+t) f := by
   funext q
-  change f.1 (q.val+t+a)=f.1 (q.val+(a+t))
+  change f.val (q.val+t+a)=f.val (q.val+(a+t))
   exact congrArg f.val (by ring)
 
 /-- Times in `E` from which the next length-`L` window belongs to the specified event. -/

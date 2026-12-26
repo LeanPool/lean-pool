@@ -383,9 +383,9 @@ theorem relativeSingularCohomologyPullback_bundleProjection_bijective
     isIso_singularCohomologyPullback_of_homotopyInverse R pr s
       ⟨RealBundle.scalingHomotopy F E⟩ ⟨ContinuousMap.Homotopy.refl _⟩ k
   let prS : C(pr ⁻¹' S, S) :=
-    ⟨fun z ↦ ⟨pr z.val, z.property⟩, (pr.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    ⟨fun z ↦ ⟨pr z.val, z.property⟩, (pr.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let sS : C(S, pr ⁻¹' S) :=
-    ⟨fun x ↦ ⟨s x.val, x.property⟩, (s.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    ⟨fun x ↦ ⟨s x.val, x.property⟩, (s.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   -- Fiberwise scaling retains the original base point at every time, hence retains S.
   have hsub : (sS.comp prS).Homotopic (ContinuousMap.id (pr ⁻¹' S)) := by
     refine ⟨{ toFun := fun z ↦
@@ -394,7 +394,7 @@ theorem relativeSingularCohomologyPullback_bundleProjection_bijective
               map_zero_left := ?_
               map_one_left := ?_ }⟩
     · exact ((RealBundle.scalingHomotopy F E).continuous.comp
-        (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+        (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
     · intro z
       apply Subtype.ext
       change (⟨z.val.proj, (0 : ℝ) • z.val.snd⟩ : TotalSpace F E) = ⟨z.val.proj, 0⟩

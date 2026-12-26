@@ -31,7 +31,7 @@ private theorem segment_coeff {d : ℕ} [NeZero d] (g a b : ℕ) :
   rw [← Fin.sum_univ_eq_sum_range]
   apply sum_congr rfl
   intro i _
-  simp only [mul_one, negGridRoot, ← Complex.exp_nat_mul]
+  simp only [mul_one, negGridRoot, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

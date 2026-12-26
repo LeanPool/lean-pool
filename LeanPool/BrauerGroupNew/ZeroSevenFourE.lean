@@ -162,7 +162,7 @@ lemma linearEquiv_iff_finrank_eq_over_simple_ring
     { iso with
       map_smul' := by
         intros a m
-        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
           RingHom.id_apply]
         rw [algebra_compatible_smul A]
         change iso (algebraMap k A a • _) = algebraMap k A a • _
@@ -172,7 +172,7 @@ lemma linearEquiv_iff_finrank_eq_over_simple_ring
     { iso' with
       map_smul' := by
         intros a m
-        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
           RingHom.id_apply]
         rw [algebra_compatible_smul A]
         change iso' (algebraMap k A a • _) = algebraMap k A a • _
@@ -196,7 +196,7 @@ lemma linearEquiv_iff_finrank_eq_over_simple_ring
       rw [mul_comm] at ineq2
       exact lt_of_le_of_lt ineq2 ineq
     have : Fintype ι := by
-      refine (@Cardinal.lt_aleph0_iff_fintype ι).1 ?_ |>.some
+      refine @Fintype.ofFinite ι (Cardinal.mk_lt_aleph0_iff.mp ?_)
       apply_fun ((↑) : ℕ → Cardinal) at eq
       rw [Module.finrank_eq_rank, Module.finrank_eq_rank, rank_finsupp] at eq
       have ineq : Module.rank k M < Cardinal.aleph0 := by
@@ -210,7 +210,7 @@ lemma linearEquiv_iff_finrank_eq_over_simple_ring
       rw [mul_comm] at ineq2
       exact lt_of_le_of_lt ineq2 ineq
     have : Fintype ι' := by
-      refine (@Cardinal.lt_aleph0_iff_fintype ι').1 ?_ |>.some
+      refine @Fintype.ofFinite ι' (Cardinal.mk_lt_aleph0_iff.mp ?_)
       apply_fun ((↑) : ℕ → Cardinal) at eq'
       rw [Module.finrank_eq_rank, Module.finrank_eq_rank, rank_finsupp] at eq'
       have ineq : Module.rank k N < Cardinal.aleph0 := by
@@ -354,7 +354,6 @@ omit [IsSimpleRing A] [FiniteDimensional k A] in
 /-- The endomorphism algebra of the standard matrix module is the opposite scalar algebra. -/
 noncomputable def matrixModuleEndAlgEquivMop {n : ℕ} [NeZero n]
     (D : Type v) [DivisionRing D] [Algebra k D]
-    [IsScalarTower k (Matrix (Fin n) (Fin n) D) (Fin n → D)]
     [SMulCommClass (Matrix (Fin n) (Fin n) D) k (Fin n → D)] :
     Module.End (Matrix (Fin n) (Fin n) D) (Fin n → D) ≃ₐ[k] Dᵐᵒᵖ where
   toFun f := MulOpposite.op (f (Pi.single (M := fun _ : Fin n => D) (0 : Fin n) (1 : D)) 0)
@@ -378,9 +377,7 @@ noncomputable def matrixModuleEndAlgEquivMop {n : ℕ} [NeZero n]
     simp [matrixModuleEnd_apply D f (g (Pi.single (0 : Fin n) (1 : D))) 0]
   map_add' f g := by
     simp_all
-  commutes' a := by
-    apply MulOpposite.unop_injective
-    simp [Pi.single, Algebra.smul_def]
+  map_smul' _ _ := rfl
 
 @[stacks 074E "(3) first part"]
 def endSimpleModOfWedderburn (n : ℕ) (hn : n ≠ 0) (D : Type v) [DivisionRing D] [Algebra k D]
@@ -490,57 +487,22 @@ instance instAlgebraEndOfIsScalarTowerLeanPool (M : Type v) [AddCommGroup M] [Mo
     intros r f
     ext m
     simp_all
-  smul r f :=
-  { toFun m := f <| r • m
-    map_add' := by simp
-    map_smul' := by
-      intro g m
-      simp only [Module.End.smul_def, RingHom.id_apply]
-      let s : Module.End A M :=
-      { toFun x := r • x
-        map_add' := by simp
-        map_smul' := fun a x => by
-          simp only [RingHom.id_apply]
-          rw [algebra_compatible_smul A, ← mul_smul, algebra_compatible_smul A, ← mul_smul]
-          congr 1
-          exact Algebra.commutes r a }
-      change f (s • g m) = g (f <| s • m)
-      rw [f.map_smul, f.map_smul]
-      simp only [Module.End.smul_def, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.map_smul_of_tower,
-        s]
-      change r • f (g • m) = _
-      rw [f.map_smul]
-      simp }
-  smul_def' := by
-    intro r f
-    ext m
-    simp only [RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, mul_apply_eq_comp,
-      LinearMap.coe_mk, AddHom.coe_mk]
-    let s : Module.End A M :=
-      { toFun x := r • x
-        map_add' := by simp
-        map_smul' := fun a x => by
-          simp only [RingHom.id_apply]
-          rw [algebra_compatible_smul A, ← mul_smul, algebra_compatible_smul A, ← mul_smul]
-          congr 1
-          exact Algebra.commutes r a }
-    change _ = s • f m
-    rw [← f.map_smul]
-    rfl
+  smul r f := r • f
+  smul_def' _ _ := rfl
 
 omit [IsSimpleRing A] in
 lemma exists_gen (M : Type v) [AddCommGroup M]
     [Module A M] [IsSimpleModule A M] :
     ∃ m : M, m ≠ 0 ∧ ∀ m', ∃ a : A, m' = a • m := by
     have i : Submodule.IsPrincipal (⊤ : Submodule A M) := inferInstance
-    refine ⟨i.1.choose, ?_, fun m ↦ by
+    refine ⟨i.principal.choose, ?_, fun m ↦ by
       classical
-      have : m ∈ Submodule.span A {i.1.choose} := by
-        rw [← i.1.choose_spec]; trivial
+      have : m ∈ Submodule.span A {i.principal.choose} := by
+        rw [← i.principal.choose_spec]; trivial
       rw [Submodule.mem_span_singleton] at this
       simpa [Eq.comm]⟩
     intro h
-    have := i.1.choose_spec
+    have := i.principal.choose_spec
     rw [h] at this
     simp only [Submodule.span_zero_singleton, top_ne_bot] at this
 
@@ -577,7 +539,7 @@ lemma toEndEnd_apply (M : Type v) [AddCommGroup M] [Module A M] (a : A) (m : M) 
 /-- The algebra homomorphism induced by the double centralizer action map. -/
 def toEndEndAlgHom (M : Type v) [AddCommGroup M] [Module A M] [Module k M] [IsScalarTower k A M] :
     A →ₐ[k] Module.End (Module.End A M) M where
-  __ := toEndEnd A M
+  __ := (toEndEnd A M).toAddHom
   map_one' := by ext; simp
   map_mul' a b := by ext; simp [mul_smul]
   map_zero' := by ext; simp
@@ -621,10 +583,10 @@ lemma IsBalanced.congr_aux (M N : Type v) [AddCommGroup M] [AddCommGroup N] [Mod
       simp only [Module.End.smul_def, RingHom.id_apply]
       let L := l.toLinearMap ∘ₗ x ∘ₗ l.symm.toLinearMap
       have := a.map_smul L (l y)
-      simp only [Module.End.smul_def, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
-        LinearEquiv.symm_apply_apply, L] at this
+      simp only [Module.End.smul_def, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+        Function.comp_apply, LinearEquiv.symm_apply_apply, L] at this
       simp [this] }
-  obtain ⟨b, hb⟩ := h.1 a'
+  obtain ⟨b, hb⟩ := h.surj a'
   refine ⟨b, ?_⟩
   ext n
   have hb' := congrArg (fun f : Module.End (Module.End A M) M => f (l.symm n)) hb
@@ -666,22 +628,21 @@ lemma isBalanced_of_simpleMod (k : Type u) (A : Type v) [Field k] [Ring A] [Alge
       have eq (i j k : ι) := g.map_smul (x i j) (v k)
       simp only [Module.End.smul_def, LinearMap.coe_mk, AddHom.coe_mk, x] at eq
       conv_lhs => rw [show v = ∑ i ∈ v.support, Finsupp.single i (v i) by
-        ext j
-        simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply,
-          Finset.sum_ite_eq', Finsupp.mem_support_iff, ne_eq, ite_not]
-        aesop]
-      simp only [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+        exact (Finsupp.sum_single v).symm]
+      simp only [map_sum, FunLike.coe_sum, Finset.sum_apply]
       change ∑ j ∈ _, _ = _
       simp_rw [eq]
       rw [show ∑ x ∈ v.support, (f (Finsupp.single x (g (v x)))) i =
-        (∑ x ∈ v.support, f (Finsupp.single x (g (v x)))) i by simp [Finsupp.coe_finsetSum],
+        (∑ x ∈ v.support, f (Finsupp.single x (g (v x)))) i by simp,
         ← map_sum]
       congr
       ext j
-      simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply, Finset.sum_ite_eq',
-        Finsupp.mem_support_iff, ne_eq, ite_not, Finsupp.mapRange_apply, ite_eq_right_iff]
-      aesop }
-  obtain ⟨a, ha⟩ := b.1 G
+      simp only [FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply, Finsupp.mapRange_apply,
+        Finset.sum_ite_eq]
+      split_ifs with hj
+      · rfl
+      · rw [Finsupp.notMem_support_iff.mp hj, map_zero] }
+  obtain ⟨a, ha⟩ := b.surj G
   refine ⟨a, ?_⟩
   ext m
   have : Nonempty ι := by
@@ -705,7 +666,7 @@ noncomputable def endEndIso
     [Module A M] [IsSimpleModule A M] [Module k M] [IsScalarTower k A M] :
     A ≃ₐ[k] Module.End (Module.End A M) M :=
   AlgEquiv.ofBijective (toEndEndAlgHom k A M) ⟨toEndEnd_injective k A M,
-    isBalanced_of_simpleMod k A M |>.1⟩
+    isBalanced_of_simpleMod k A M |>.surj⟩
 
 lemma WedderburnArtin_uniqueness₀
     (n n' : ℕ) [NeZero n] [NeZero n']

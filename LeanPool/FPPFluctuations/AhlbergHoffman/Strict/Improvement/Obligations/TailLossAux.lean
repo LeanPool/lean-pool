@@ -87,7 +87,7 @@ theorem sum_map_le_sum_map {ι : Type*} (l : List ι) (f g : ι → ℝ≥0∞) 
 
 theorem iIndepFun_Y {μ : Measure Ω} {S : ℕ} (hS : 0 < S) (c : ℤ × ℤ) (J : ℤ × ℤ → Ω → ℝ≥0∞)
     (hind : iIndepFun (fun z : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} =>
-      J z.1) μ) :
+      J z.val) μ) :
     iIndepFun (Y S c J) μ := by
   have h1 := hind.precomp (g := fun k : ℤ × ℤ =>
     (⟨cell S c k, cell_dvd S c k⟩ : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2}))
@@ -220,7 +220,7 @@ theorem tail_loss (S : ℕ) (hS : 0 < S) (C : ℝ) (hC : 0 ≤ C)
       ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
         (J : ℤ × ℤ → Ω → ℝ≥0∞), (∀ z, Measurable (J z)) → (∀ᵐ x ∂μ, ∀ z, J z x < ⊤) →
         (∀ c : ℤ × ℤ, iIndepFun
-          (fun z : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} => J z.1) μ) →
+          (fun z : {z : ℤ × ℤ // (S : ℤ) ∣ z.1 - c.1 ∧ (S : ℤ) ∣ z.2 - c.2} => J z.val) μ) →
         (∀ c z z' : ℤ × ℤ, (S : ℤ) ∣ z.1 - c.1 → (S : ℤ) ∣ z.2 - c.2 →
           (S : ℤ) ∣ z'.1 - c.1 → (S : ℤ) ∣ z'.2 - c.2 → IdentDistrib (J z) (J z') μ μ) →
         (∀ (c : ℤ × ℤ) (a : ℝ × ℝ) (L : ℝ), 0 ≤ L →

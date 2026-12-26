@@ -82,7 +82,7 @@ theorem continuousMultiplier_mul (f g : C(K, ℝ)) :
       continuousMultiplier μ r hr f * continuousMultiplier μ r hr g := by
   have hw : MemLp ((fun x => (f (r x) : ℂ)) * (fun x => (g (r x) : ℂ))) ⊤ μ := by
     change MemLp (fun x => (f (r x) : ℂ) * (g (r x) : ℂ)) ⊤ μ
-    simpa only [Complex.ofReal_mul, ContinuousMap.mul_apply] using
+    simpa only [Complex.ofReal_mul, mul_apply] using
       memLp_continuousMultiplier μ r hr (f * g)
   unfold continuousMultiplier
   calc

@@ -79,7 +79,7 @@ theorem infra_713s_gtrans {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ 
   rw [Equiv.self_trans_symm] at h23'
   have hfi : Finite t2.idx := Finite.of_equiv _ (a.trans b.symm)
   have R := Htr A t1 t2 t3 (a.trans b.symm) (Equiv.refl _) (d.trans c.symm) h2 h1 h3
-    ((Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ hμ)) h12' h23'
+    ((Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite _ hμ)) h12' h23'
   have R' := infra_612s_sameGalois_trans_equiv R (c.trans d.symm)
   have hE : (d.trans c.symm).trans (c.trans d.symm) = Equiv.refl _ := by ext; simp
   rwa [hE] at R'
@@ -106,7 +106,7 @@ theorem infra_713s_wp_list (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   have HtrA := Htr μ μ m4 m4 hμ hμ le_rfl
   have hfe := L.finite_each
   have hfin : ∀ (α : Type u), Finite α → #α < μ := fun α _ =>
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite _ hμ)
   have hcard : ∀ (α : Type u), Finite α → #α ≤ μ := fun α h => (hfin α h).le
   have hfS : ∀ m (jx : Fin m → L.δ), Finite (Σ s, (L.one (jx s)).idx) := fun m jx =>
     inferInstanceAs (Finite (Σ s, L.indexAt (jx s)))

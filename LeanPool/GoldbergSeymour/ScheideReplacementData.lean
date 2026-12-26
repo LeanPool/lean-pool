@@ -54,11 +54,11 @@ structure ScheideReplacementData {V E : Type*} [Fintype V] [Fintype E] [Decidabl
   u2_outside : u2 ∉ TreeSequenceVertexSet T
   f1_ends : G.ends f1 = s(v1, u1)
   f2_ends : G.ends f2 = s(v2, u2)
-  f1_color : phi f1 = some d.1
-  f2_color : phi f2 = some d.1
+  f1_color : phi f1 = some d.val
+  f2_color : phi f2 = some d.val
   exact_three :
     ∀ f : E, (f ∈ BoundaryColorEdges G phi (TreeSequenceVertexSet T \
-        {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1}) d.1 ∧
+        {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1}) d.val ∧
     ∃ w, w ∉ TreeSequenceVertexSet T ∧ Incident G w f) ↔ f = D.f0 d ∨ f = f1 ∨ f = f2
   /-- The reordered tree retaining the prescribed vertices and edges. -/
   replacementTree : TreeSequence G e0

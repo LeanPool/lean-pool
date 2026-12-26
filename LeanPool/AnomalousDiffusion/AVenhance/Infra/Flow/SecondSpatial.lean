@@ -1167,21 +1167,11 @@ theorem exists_flow_secondVariation_lipschitz_all_times_of_le
       ‖X q y s - X q x s‖ ≤ Real.exp (L * (q - s)) * ‖y - x‖ := hgr
       _ = Real.exp (L * (q - s)) * ‖x - y‖ := by rw [norm_sub_rev]
       _ ≤ F * ‖x - y‖ := mul_le_mul_of_nonneg_right hexp (norm_nonneg _)
-  have hVxBound (v : Vec 2) (q : ℝ) (hq : q ∈ Ico s t) :
-      ‖Vx q v s‖ ≤ E * ‖v‖ := by
-    have h := SecondSpatial.linearFlow_norm_bound_on_Ico
-      (fun r => jointSpatialFDeriv b r (X r x s)) M hM₀
-      (fun r => hM r (X r x s)) hVx s t hst v q hq
-    simpa [E, d] using h
-  have hVyBound (v : Vec 2) (q : ℝ) (hq : q ∈ Ico s t) :
-      ‖Vy q v s‖ ≤ E * ‖v‖ := by
-    have h := SecondSpatial.linearFlow_norm_bound_on_Ico
-      (fun r => jointSpatialFDeriv b r (X r y s)) M hM₀
-      (fun r => hM r (X r y s)) hVy s t hst v q hq
-    simpa [E, d] using h
-  have hKvarEq : Kvar = gronwallBound 0 M
-      (Cjac * Real.exp (L * (t - s)) * Real.exp (M * (t - s))) (t - s) :=
-    hKvarFormula
+  have hVBound {z V} (hV : IsFlow (linearizedFieldAlongFlow b X z s) V)
+      (v : Vec 2) (q : ℝ) (hq : q ∈ Ico s t) : ‖V q v s‖ ≤ E * ‖v‖ :=
+    SecondSpatial.linearFlow_norm_bound_on_Ico
+      (fun r => jointSpatialFDeriv b r (X r z s)) M hM₀
+      (fun r => hM r (X r z s)) hV s t hst v q hq
   have hVdiff' (q : ℝ) (hq : q ∈ Ico s t) (v : Vec 2) :
       ‖Vy q v s - Vx q v s‖ ≤ Kvar * ‖x - y‖ * ‖v‖ :=
     hVdiffCanon q ⟨hq.1, le_of_lt hq.2⟩ v
@@ -1196,7 +1186,7 @@ theorem exists_flow_secondVariation_lipschitz_all_times_of_le
       (C₃ * F * E * E + C₂ * Kvar * E + C₂ * E * Kvar) *
         ‖x - y‖ * ‖h‖ * ‖k‖ := by
     exact @exists_flow_secondVariation_lipschitz_all_times_of_le_force2 b hb X hX L M C₂ C₃ hC₂₀
-        hC₃₀ hC₂ hC₃ x y s t h k Kvar hKvar₀ htraj hVxBound hVyBound hVdiff' q hq
+        hC₃₀ hC₂ hC₃ x y s t h k Kvar hKvar₀ htraj (hVBound hVx) (hVBound hVy) hVdiff' q hq
   let Wx : ℝ → Vec 2 := fun q => flowSecondVariation hb hX x s hVx h k q 0 s
   let Wy : ℝ → Vec 2 := fun q => flowSecondVariation hb hX y s hVy h k q 0 s
   let Z : ℝ → Vec 2 := fun q => Wy q - Wx q
@@ -1212,14 +1202,13 @@ theorem exists_flow_secondVariation_lipschitz_all_times_of_le
     ext i
     simp [Z, G, Wx, Wy, Ax, Ay, Fx, Fy, Sx, Sy]
     abel
-  have hALip : ∀ q u v, ‖Ax q u - Ax q v‖ ≤ M * ‖u - v‖ := hAxLip
   let KN : ℝ≥0 := ⟨M, hM₀⟩
   have hALipschitz : ∀ q, LipschitzWith KN (fun z => Ax q z) := by
     intro q
     apply LipschitzWith.of_dist_le_mul
     intro u v
     rw [dist_eq_norm, dist_eq_norm]
-    exact hALip q u v
+    exact hAxLip q u v
   let f : ℝ → Vec 2 := fun _ => 0
   let g : ℝ → Vec 2 := Z
   have hfderiv (q : ℝ) : HasDerivAt f (Ax q (f q)) q := by
@@ -1257,9 +1246,6 @@ theorem exists_flow_secondVariation_lipschitz_all_times_of_le
     hALipschitz hfcont hfwithin hfapprox hgcont hgwithin hgapprox hstart
   have hKcast : (KN : ℝ) = M := rfl
   let P : ℝ := ‖x - y‖ * ‖h‖ * ‖k‖
-  have hεscale : gronwallBound 0 M ε d = P * K := by
-    rw [show ε = P * Cforce by dsimp [ε, P]; ring]
-    rw [SecondSpatial.gronwallBound_zero_scale_second M Cforce P d]
   have hKformula : K = flowSecondVariationLipschitzConstant L M Cjac C₂ C₃ s t := by
     dsimp [K, flowSecondVariationLipschitzConstant, Cforce, F, E, d]
     rw [hKsecondFormula, hKvarFormula]

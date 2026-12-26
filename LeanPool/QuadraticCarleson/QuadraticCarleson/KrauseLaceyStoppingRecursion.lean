@@ -44,7 +44,7 @@ length-threshold cutoff retained explicitly. -/
 noncomputable def localizedTailMaximal
     (ell₀ : ℤ) (scale : RealInterval → ℤ) (S : Finset RealInterval)
     (f : ℝ → ℂ) (x : ℝ) : ℝ≥0∞ :=
-  ⨆ ell : {ell : ℤ // ell₀ ≤ ell}, ‖localizedTailAction scale S f ell.1 x‖ₑ
+  ⨆ ell : {ell : ℤ // ell₀ ≤ ell}, ‖localizedTailAction scale S f ell.val x‖ₑ
 
 theorem measurable_localizedPiece
     (j : ℤ) (I : RealInterval) {f : ℝ → ℂ} (hf : Measurable f) :
@@ -77,7 +77,7 @@ theorem measurable_localizedTailMaximal
     (ell₀ : ℤ) (scale : RealInterval → ℤ) (S : Finset RealInterval)
     {f : ℝ → ℂ} (hf : Measurable f) :
     Measurable (localizedTailMaximal ell₀ scale S f) :=
-  Measurable.iSup fun ell ↦ (measurable_localizedTailAction scale S hf ell.1).eNorm
+  Measurable.iSup fun ell ↦ (measurable_localizedTailAction scale S hf ell.val).eNorm
 
 /-- Restricting the input to a parent interval does not change any of its
 localized descendants. This is an exact integral identity. -/
@@ -155,12 +155,12 @@ theorem localizedTailMaximal_le_good_add_children
   rw [localizedTailAction_eq_good_add_children scale f g I hlam]
   apply (eNorm_add_le _ _).trans
   apply add_le_add (le_iSup (fun ell : {ell : ℤ // ell₀ ≤ ell} ↦
-    ‖localizedTailAction scale (goodCollection S f g I) f ell.1 x‖ₑ) ell)
+    ‖localizedTailAction scale (goodCollection S f g I) f ell.val x‖ₑ) ell)
   apply (eNorm_sum_le _ _).trans
   apply Finset.sum_le_sum
   intro K hK
   exact le_iSup (fun ell : {ell : ℤ // ell₀ ≤ ell} ↦
-    ‖localizedTailAction scale (childCollection S K) f ell.1 x‖ₑ) ell
+    ‖localizedTailAction scale (childCollection S K) f ell.val x‖ₑ) ell
 
 /-- The genuine bilinear recursion used immediately after the source's
 maximal-child selection. Its first term still requires KL18 Lemma 3.5;

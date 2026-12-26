@@ -38,29 +38,29 @@ open FirstOrder Cardinal
 
 theorem infra_12_3_sep_params {μ : Cardinal.{u}} (sc : TreeScale μ) {β : Type u}
     (hβ : #β ≤ sc.σ) :
-    #(Σ i : Set.Iio sc.ε.ord, (Set.Iio i.1 → Bool) × β) ≤ Cardinal.lift.{u + 1} sc.χ := by
+    #(Σ i : Set.Iio sc.ε.ord, (Set.Iio i.val → Bool) × β) ≤ Cardinal.lift.{u + 1} sc.χ := by
   have hσχ : sc.σ ≤ sc.χ := by
     have h2 : (2 : Cardinal.{u}) ^ sc.σ ≤ sc.χ ^ sc.σ :=
       Cardinal.power_le_power_right ((Cardinal.natCast_lt_aleph0 (n := 2)).le.trans sc.chi_inf)
     exact ((Cardinal.cantor sc.σ).trans_le (h2.trans_eq sc.chi_pow)).le
   have hfib : ∀ i : Set.Iio sc.ε.ord,
-      #((Set.Iio i.1 → Bool) × β) ≤ Cardinal.lift.{u + 1} sc.χ := by
+      #((Set.Iio i.val → Bool) × β) ≤ Cardinal.lift.{u + 1} sc.χ := by
     intro i
-    have hi : i.1.card < sc.ε := Cardinal.lt_ord.mp i.2
-    have h2 : #(Set.Iio i.1 → Bool) ≤ Cardinal.lift.{u + 1} sc.χ := by
+    have hi : i.val.card < sc.ε := Cardinal.lt_ord.mp i.property
+    have h2 : #(Set.Iio i.val → Bool) ≤ Cardinal.lift.{u + 1} sc.χ := by
       rw [Cardinal.mk_arrow, Ordinal.cardinalMk_Iio, Cardinal.mk_bool]
       simp only [Cardinal.lift_uzero, Cardinal.lift_ofNat]
       rw [← Cardinal.lift_ofNat.{u + 1, u} 2, ← Cardinal.lift_power]
       exact Cardinal.lift_le.mpr (sc.short _ hi)
     have h3 : Cardinal.lift.{u + 1} #β ≤ Cardinal.lift.{u + 1} sc.χ :=
       Cardinal.lift_le.mpr (hβ.trans hσχ)
-    calc #((Set.Iio i.1 → Bool) × β) = #(Set.Iio i.1 → Bool) * Cardinal.lift.{u + 1} #β := by
+    calc #((Set.Iio i.val → Bool) × β) = #(Set.Iio i.val → Bool) * Cardinal.lift.{u + 1} #β := by
           simp [Cardinal.mk_prod]
       _         ≤ Cardinal.lift.{u + 1} sc.χ * Cardinal.lift.{u + 1} sc.χ := mul_le_mul' h2 h3
       _ = Cardinal.lift.{u + 1} sc.χ := by
         rw [← Cardinal.lift_mul, Cardinal.mul_eq_self sc.chi_inf]
   rw [Cardinal.mk_sigma]
-  calc Cardinal.sum (fun i : Set.Iio sc.ε.ord => #((Set.Iio i.1 → Bool) × β))
+  calc Cardinal.sum (fun i : Set.Iio sc.ε.ord => #((Set.Iio i.val → Bool) × β))
       ≤ Cardinal.sum (fun _ : Set.Iio sc.ε.ord => Cardinal.lift.{u + 1} sc.χ) :=
         Cardinal.sum_le_sum _ _ hfib
     _ = #(Set.Iio sc.ε.ord) * Cardinal.lift.{u + 1} sc.χ := by

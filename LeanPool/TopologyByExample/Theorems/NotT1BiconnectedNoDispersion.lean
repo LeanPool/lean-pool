@@ -422,7 +422,7 @@ private theorem compl_pair_subsingleton_of_not_t1_pair [BiconnectedSpace X]
           exact iff_of_true hbO haO
         · rfl
       rw [hpre]
-      exact hO.preimage continuous_subtype_val
+      exact hO.preimage continuous_subtypeVal
     · have hpre : ψ ⁻¹' O = Subtype.val ⁻¹' (O ∩ ({a, b} : Set X)ᶜ) := by
         ext ⟨x, hxb⟩
         simp only [mem_preimage, mem_inter_iff, mem_compl_iff, mem_insert_iff,
@@ -432,7 +432,7 @@ private theorem compl_pair_subsingleton_of_not_t1_pair [BiconnectedSpace X]
         · exact iff_of_false hbO (fun h ↦ h.2.1 hxa)
         · exact ⟨fun hxO ↦ ⟨hxO, hxa, hxb'⟩, fun h ↦ h.1⟩
       rw [hpre]
-      exact (hO.inter hab_closed.isOpen_compl).preimage continuous_subtype_val
+      exact (hO.inter hab_closed.isOpen_compl).preimage continuous_subtypeVal
   have haV_sub_bc : insert a V ⊆ ({b}ᶜ : Set X) := by
     intro z hz
     rcases hz with rfl | hzV

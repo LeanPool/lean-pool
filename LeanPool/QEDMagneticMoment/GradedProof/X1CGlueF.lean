@@ -72,12 +72,12 @@ def hatR (σ₂ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e))) :
 /-- **Gluing a self-energy `C₂` onto the incoming leg of `C₁`.** -/
 def glueIn (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e)) :
     Contraction 1 nA κ :=
-  ⟨(hatR e C₂.1.1 * hatL e C₁.1.1, gluePhotons e C₁.1.2 C₂.1.2), dsum_invol _ C₁.2 C₂.2⟩
+  ⟨(hatR e C₂.val.1 * hatL e C₁.val.1, gluePhotons e C₁.val.2 C₂.val.2), dsum_invol _ C₁.property C₂.property⟩
 
 /-- **Gluing a self-energy `C₂` onto the outgoing leg of `C₁`.** -/
 def glueOut (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e)) :
     Contraction 1 nA κ :=
-  ⟨(hatL e C₁.1.1 * hatR e C₂.1.1, gluePhotons e C₁.1.2 C₂.1.2), dsum_invol _ C₁.2 C₂.2⟩
+  ⟨(hatL e C₁.val.1 * hatR e C₂.val.1, gluePhotons e C₁.val.2 C₂.val.2), dsum_invol _ C₁.property C₂.property⟩
 
 /-! ### The fermionic sign -/
 
@@ -91,7 +91,7 @@ theorem sign_hatR (σ₂ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex (rightKinds 
 
 variable (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
 
-theorem fermionSign_glue_aux (s : ℤˣ) (hs : s = Equiv.Perm.sign C₁.1.1 * Equiv.Perm.sign C₂.1.1) :
+theorem fermionSign_glue_aux (s : ℤˣ) (hs : s = Equiv.Perm.sign C₁.val.1 * Equiv.Perm.sign C₂.val.1) :
     (-1) ^ Fintype.card (Wick.FermionVertex κ) * (s : ℤ) = fermionSign C₁ * fermionSign C₂ := by
   rw [hs, card_fermionVertex_split κ e, fermionSign, fermionSign, pow_add, Units.val_mul]
   ring
@@ -99,14 +99,14 @@ theorem fermionSign_glue_aux (s : ℤˣ) (hs : s = Equiv.Perm.sign C₁.1.1 * Eq
 /-- **The fermionic sign is multiplicative** under gluing onto the incoming leg. -/
 theorem fermionSign_glueIn : fermionSign (glueIn e C₁ C₂) = fermionSign C₁ * fermionSign C₂ := by
   refine fermionSign_glue_aux e C₁ C₂ _ ?_
-  change Equiv.Perm.sign (hatR e C₂.1.1 * hatL e C₁.1.1) = _
+  change Equiv.Perm.sign (hatR e C₂.val.1 * hatL e C₁.val.1) = _
   rw [Equiv.Perm.sign_mul, sign_hatL, sign_hatR, mul_comm]
 
 /-- **The fermionic sign is multiplicative** under gluing onto the outgoing leg. -/
 theorem fermionSign_glueOut :
     fermionSign (glueOut e C₁ C₂) = fermionSign C₁ * fermionSign C₂ := by
   refine fermionSign_glue_aux e C₁ C₂ _ ?_
-  change Equiv.Perm.sign (hatL e C₁.1.1 * hatR e C₂.1.1) = _
+  change Equiv.Perm.sign (hatL e C₁.val.1 * hatR e C₂.val.1) = _
   rw [Equiv.Perm.sign_mul, sign_hatL, sign_hatR]
 
 /-! ### The pairings of the glued contractions -/
@@ -135,55 +135,55 @@ theorem fL_inl_eq_fR (i : Fin 1) : fL κ e 1 (.inl (.inl i)) = fR κ e 1 (.inr (
 
 /-- The pairing of `glueIn` on a field of the left piece contracted (in `C₁`) with a vertex. -/
 theorem glueIn_left {x : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e)}
-    {t : Wick.FermionVertex (leftKinds κ e)} (h : C₁.1.1 x = .inr t) :
-    (glueIn e C₁ C₂).1.1 (fL κ e 1 (.inl x)) = .inr (fvSplit κ e (.inl t)) := by
-  change hatR e C₂.1.1 (hatL e C₁.1.1 _) = _
+    {t : Wick.FermionVertex (leftKinds κ e)} (h : C₁.val.1 x = .inr t) :
+    (glueIn e C₁ C₂).val.1 (fL κ e 1 (.inl x)) = .inr (fvSplit κ e (.inl t)) := by
+  change hatR e C₂.val.1 (hatL e C₁.val.1 _) = _
   rw [hatL_left, h, fL_inl_inr, hatR_left]
 
 /-- The pairing of `glueIn` on the field of the left piece contracted (in `C₁`) with the
 incoming external: it is contracted with what that external is contracted with in `C₂`. -/
 theorem glueIn_left_ext {x : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e)} {i : Fin 1}
-    (h : C₁.1.1 x = .inl i) :
-    (glueIn e C₁ C₂).1.1 (fL κ e 1 (.inl x)) = fR κ e 1 (.inr (C₂.1.1 (.inl i))) := by
-  change hatR e C₂.1.1 (hatL e C₁.1.1 _) = _
+    (h : C₁.val.1 x = .inl i) :
+    (glueIn e C₁ C₂).val.1 (fL κ e 1 (.inl x)) = fR κ e 1 (.inr (C₂.val.1 (.inl i))) := by
+  change hatR e C₂.val.1 (hatL e C₁.val.1 _) = _
   rw [hatL_left, h, fL_inl_eq_fR, hatR_right]
 
 /-- The pairing of `glueIn` on a vertex field of the right piece. -/
 theorem glueIn_right (t : Wick.FermionVertex (rightKinds κ e)) :
-    (glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inr t))) = fR κ e 1 (.inr (C₂.1.1 (.inr t))) := by
-  change hatR e C₂.1.1 (hatL e C₁.1.1 _) = _
+    (glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inr t))) = fR κ e 1 (.inr (C₂.val.1 (.inr t))) := by
+  change hatR e C₂.val.1 (hatL e C₁.val.1 _) = _
   rw [hatL_right, ← fR_inr_inr, hatR_right]
 
 /-- The pairing of `glueOut` on a field of the right piece contracted (in `C₂`) with a vertex. -/
 theorem glueOut_right {x : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e)}
-    {t : Wick.FermionVertex (rightKinds κ e)} (h : C₂.1.1 x = .inr t) :
-    (glueOut e C₁ C₂).1.1 (fR κ e 1 (.inr x)) = .inr (fvSplit κ e (.inr t)) := by
-  change hatL e C₁.1.1 (hatR e C₂.1.1 _) = _
+    {t : Wick.FermionVertex (rightKinds κ e)} (h : C₂.val.1 x = .inr t) :
+    (glueOut e C₁ C₂).val.1 (fR κ e 1 (.inr x)) = .inr (fvSplit κ e (.inr t)) := by
+  change hatL e C₁.val.1 (hatR e C₂.val.1 _) = _
   rw [hatR_right, h, fR_inr_inr, hatL_right]
 
 /-- The pairing of `glueOut` on the field of the right piece contracted (in `C₂`) with the
 incoming external: it is contracted with what the outgoing external is contracted with in `C₁`. -/
 theorem glueOut_right_ext {x : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e)} {i : Fin 1}
-    (h : C₂.1.1 x = .inl i) :
-    (glueOut e C₁ C₂).1.1 (fR κ e 1 (.inr x)) = fL κ e 1 (.inl (C₁.1.1 (.inl i))) := by
-  change hatL e C₁.1.1 (hatR e C₂.1.1 _) = _
+    (h : C₂.val.1 x = .inl i) :
+    (glueOut e C₁ C₂).val.1 (fR κ e 1 (.inr x)) = fL κ e 1 (.inl (C₁.val.1 (.inl i))) := by
+  change hatL e C₁.val.1 (hatR e C₂.val.1 _) = _
   rw [hatR_right, h, ← fL_inl_eq_fR, hatL_left]
 
 /-- The pairing of `glueOut` on a vertex field of the left piece. -/
 theorem glueOut_left (t : Wick.FermionVertex (leftKinds κ e)) :
-    (glueOut e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl t))) = fL κ e 1 (.inl (C₁.1.1 (.inr t))) := by
-  change hatL e C₁.1.1 (hatR e C₂.1.1 _) = _
+    (glueOut e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl t))) = fL κ e 1 (.inl (C₁.val.1 (.inr t))) := by
+  change hatL e C₁.val.1 (hatR e C₂.val.1 _) = _
   rw [hatR_left, ← fL_inl_inr, hatL_left]
 
 /-- The photon pairing of a glued contraction on the fields of the left piece. -/
 theorem gluePhotons_left (x : Fin nA ⊕ Wick.PhotonSlot (leftKinds κ e)) :
-    gluePhotons e C₁.1.2 C₂.1.2 (pL κ e nA (.inl x)) = pL κ e nA (.inl (C₁.1.2 x)) :=
+    gluePhotons e C₁.val.2 C₂.val.2 (pL κ e nA (.inl x)) = pL κ e nA (.inl (C₁.val.2 x)) :=
   dsum_apply_inl _ _ _ _
 
 /-- The photon pairing of a glued contraction on the fields of the right piece. -/
 theorem gluePhotons_right (a : Wick.PhotonSlot (rightKinds κ e)) :
-    gluePhotons e C₁.1.2 C₂.1.2 (.inr (psSplit κ e (.inr a))) =
-      pL κ e nA (.inr (C₂.1.2 (.inr a))) :=
+    gluePhotons e C₁.val.2 C₂.val.2 (.inr (psSplit κ e (.inr a))) =
+      pL κ e nA (.inr (C₂.val.2 (.inr a))) :=
   dsum_apply_inr (pL κ e nA) _ _ (.inr a)
 
 end QED.GradedProof.X1C

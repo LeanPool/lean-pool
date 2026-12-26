@@ -63,7 +63,7 @@ private theorem finite_ofReal_bound {Y : Type*} [MeasurableSpace Y] {Q : Measure
     (h : eLpNorm f 2 Q ≤ ENNReal.ofReal t * C) :
     MemLp f 2 Q ∧ lpNorm f 2 Q ≤ t * C.toReal := by
   have hfin : ENNReal.ofReal t * C < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hC
-  refine ⟨memLp_iff.2 (h.trans_lt hfin), ?_⟩
+  refine ⟨(memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)).2 (h.trans_lt hfin), ?_⟩
   rw [← toReal_eLpNorm]
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal ht] using ENNReal.toReal_mono hfin.ne h
 

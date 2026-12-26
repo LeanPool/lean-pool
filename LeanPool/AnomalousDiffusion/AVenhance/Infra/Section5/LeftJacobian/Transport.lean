@@ -77,7 +77,7 @@ theorem sourceErrorDPlus_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ)
 /-- The odd transition weights sum to one over their finite support. -/
 theorem sum_xiMK_odd_support (m : ℕ) (hm : 1 ≤ m) (t : ℝ) :
     ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-      I.xiMK m q.1 t = 1 := by
+      I.xiMK m q.val t = 1 := by
   have h := xiMK_odd_tsum_eq_subtype_support_sum I m hm t (fun _ => (1 : ℝ))
   simp only [smul_eq_mul, mul_one] at h
   rw [← h]
@@ -119,9 +119,9 @@ theorem transportFluxPlus_eq_selected (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1
     (κm : ℝ) (T : ℝ → Vec 2 → ℝ) (t : ℝ) (hT : ContDiff ℝ 1 (T t)) (y : Vec 2) :
     transportFluxPlus I hΦ m κm T t y =
       (∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t • ((κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-          (flowGradK I hΦ m q.1 t y).transpose * (I.flux κm m t - κm • 1)).mulVec
-            (G I hΦ m T (lIdx β I.Λ m q.1) t y))) +
+        I.xiMK m q.val t • ((κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
+          (flowGradK I hΦ m q.val t y).transpose * (I.flux κm m t - κm • 1)).mulVec
+            (G I hΦ m T (lIdx β I.Λ m q.val) t y))) +
       r46Flux I hΦ m κm T t y := by
   classical
   set P : Matrix (Fin 2) (Fin 2) ℝ := I.flux κm m t - κm • 1 with hP
@@ -146,14 +146,14 @@ theorem transportFluxPlus_eq_selected (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1
     have hr : r46Flux I hΦ m κm T t y = 0 :=
       congrFun (r46Flux_eq_zero_of_hatZeta_ne_zero I hΦ m hm κm T l t hl) y
     rw [hr, add_zero]
-    have hsel : ∀ q ∈ U, I.xiMK m q.1 t • ((κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
-        (flowGradK I hΦ m q.1 t y).transpose * P).mulVec
-          (G I hΦ m T (lIdx β I.Λ m q.1) t y)) =
-        I.xiMK m q.1 t • ((κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
+    have hsel : ∀ q ∈ U, I.xiMK m q.val t • ((κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
+        (flowGradK I hΦ m q.val t y).transpose * P).mulVec
+          (G I hΦ m T (lIdx β I.Λ m q.val) t y)) =
+        I.xiMK m q.val t • ((κm • (1 : Matrix (Fin 2) (Fin 2) ℝ) +
           (I.flowGrad hΦ m l t y).transpose * P).mulVec (G I hΦ m T l t y)) := by
       intro q hq
-      have hξ : I.xiMK m q.1 t ≠ 0 := (Set.Finite.mem_toFinset _).mp hq
-      have hk := lIdx_eq_of_hatZeta_xiMK_ne_zero I m hm l q.1 t hl hξ
+      have hξ : I.xiMK m q.val t ≠ 0 := (Set.Finite.mem_toFinset _).mp hq
+      have hk := lIdx_eq_of_hatZeta_xiMK_ne_zero I m hm l q.val t hl hξ
       simp only [flowGradK, hk]
     rw [Finset.sum_congr rfl hsel, ← Finset.sum_smul, sum_xiMK_odd_support I m hm t, one_smul]
   · replace hz : ∀ l : ℤ, I.hatZetaML m l t = 0 := fun l => not_not.mp (not_exists.mp hz l)
@@ -164,11 +164,11 @@ theorem transportFluxPlus_eq_selected (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1
       rw [Matrix.smul_mulVec, Matrix.one_mulVec]
     simp only [hP0, Matrix.mul_zero, add_zero, hmul] at hTr ⊢
     have hr : r46Flux I hΦ m κm T t y = κm • (Gbar I hΦ m T t y -
-        ∑ q ∈ U, I.xiMK m q.1 t • G I hΦ m T (lIdx β I.Λ m q.1) t y) := by
+        ∑ q ∈ U, I.xiMK m q.val t • G I hΦ m T (lIdx β I.Λ m q.val) t y) := by
       unfold r46Flux
       rw [hflux, hmul,
         xiMK_odd_tsum_eq_subtype_support_sum I m hm t
-          (fun q => Gbar I hΦ m T t y - G I hΦ m T (lIdx β I.Λ m q.1) t y)]
+          (fun q => Gbar I hΦ m T t y - G I hΦ m T (lIdx β I.Λ m q.val) t y)]
       simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul,
         sum_xiMK_odd_support I m hm t, one_smul]
       rfl

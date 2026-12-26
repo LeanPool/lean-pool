@@ -29,8 +29,8 @@ theorem P4840T6DiamondRecurrence (K : DiamondParameter) :
           2 * (x 0).2 + 2 * (x 2).2 + 2 * (x 3).2 - (x 1).2),
         x 0, x 2, x 3]
     R (S (R (R (DiamondRecursiveQuadruple K)))) =
-      DiamondRecursiveQuadruple ⟨K.1 + 1, by omega⟩ := by
-  have hk : 1 ≤ K.1 := K.2
+      DiamondRecursiveQuadruple ⟨K.val + 1, by omega⟩ := by
+  have hk : 1 ≤ K.val := K.property
   funext j
   fin_cases j <;> apply Prod.ext
   all_goals try apply Zsqrtd.ext

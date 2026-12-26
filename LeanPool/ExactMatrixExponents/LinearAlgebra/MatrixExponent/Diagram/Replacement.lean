@@ -180,7 +180,7 @@ theorem station_port (p : Σ v, G.Port v) : G.station (G.portEquiv p) = p.1 := b
 /-- Reindexes `G.Port v` and `{p : Σ x, G.Port x // p.1 = v} where toFun i` by an equivalence. -/
 def atStation (v : G.V) : G.Port v ≃ {p : Σ x, G.Port x // p.1 = v} where
   toFun i := ⟨⟨v, i⟩, rfl⟩
-  invFun p := p.2 ▸ p.1.2
+  invFun p := p.property ▸ p.val.2
   left_inv _ := rfl
   right_inv := by rintro ⟨⟨x, i⟩, rfl⟩; rfl
 

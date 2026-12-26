@@ -90,7 +90,7 @@ private theorem measurable_passageReconstruct (d : ℕ × ℕ) (L : ℝ) :
   by_cases hz : z ∈ Set.Icc (0 : Lattice) ((d.1 : ℤ), (d.2 : ℤ)) ∧
       z.1 + z.2 < ((d.1 + d.2 : ℕ) : ℤ)
   · simp only [passageReconstruct, dite_eq_left hz]
-    exact measurable_subtype_coe.comp
+    exact measurable_subtypeVal.comp
       ((measurable_pi_apply _).comp (measurable_pi_apply _))
   · simp only [passageReconstruct, dite_eq_right hz]
     exact measurable_const

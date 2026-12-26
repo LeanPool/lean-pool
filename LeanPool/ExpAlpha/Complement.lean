@@ -88,7 +88,7 @@ theorem exists_coord_complement (N : Submodule K (ι → K)) :
     rw [injective_iff_map_eq_zero]
     intro x hx
     apply Subtype.ext
-    apply hPs x.1 x.2
+    apply hPs x.val x.property
     intro a ha
     exact congrFun hx ⟨a, Finset.mem_compl.mpr ha⟩
   have hsur : Function.Surjective ρ := by
@@ -96,8 +96,8 @@ theorem exists_coord_complement (N : Submodule K (ι → K)) :
     obtain ⟨κ', hκ', h⟩ := hsurj (fun a => if ha : a ∈ sᶜ then c ⟨a, ha⟩ else 0)
     refine ⟨⟨κ', hκ'⟩, ?_⟩
     funext a
-    have h1 := h a.1 (Finset.mem_compl.mp a.2)
-    rw [dite_eq_left a.2] at h1
+    have h1 := h a.val (Finset.mem_compl.mp a.property)
+    rw [dite_eq_left a.property] at h1
     exact h1.symm
   have hfin := (LinearEquiv.ofBijective ρ ⟨hinj, hsur⟩).finrank_eq
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_coe, Finset.card_compl] at hfin

@@ -23,7 +23,7 @@ open scoped NNReal
 /-- The maximum length of a subinterval of the time partition. -/
 noncomputable def TimePartition.mesh {T : ℝ≥0} (p : TimePartition T) : ℝ≥0 :=
   Finset.univ.sup (fun k : Fin p.count =>
-    (p.point k.succ).1 - (p.point k.castSucc).1)
+    (p.point k.succ).val - (p.point k.castSucc).val)
 
 end PathLaws
 

@@ -82,7 +82,7 @@ theorem physical_center_up (f : Film) (a b : ℤ) (l r : ℕ) {i : ℕ}
     (hi : i ∈ physicalCenters a b l r f) : physicalAt a b i f∈upJumps f 0 1 := by
   obtain ⟨ir,_,_,h,ht⟩:=Finset.mem_filter.mp hi
   have il := Finset.mem_range.mp ir
-  have hv : f.1 (physicalAt a b i f)=true := by
+  have hv : f.val (physicalAt a b i f)=true := by
     simpa only [physicalAfter,il,ite_true] using ht
   obtain ⟨_,x,e,j⟩ := (true_ticks_mem f a b _).mp (physical_sorted_mem il)
   have q : e=true := j.2.1.symm.trans hv
@@ -109,7 +109,7 @@ theorem scan_center_in_cell (f : Film) (n : ℕ) (a b : ℤ) (l r : ℕ) {i : �
     cases h : sample (mesh n) f (j-1)
     · rfl
     · exact (flip (h.trans after.symm)).elim
-  have dif : f.1 (gridTime n j)≠f.1 (gridTime n (j-1)) := by
+  have dif : f.val (gridTime n j)≠f.val (gridTime n (j-1)) := by
     change sample (mesh n) f j≠sample (mesh n) f (j-1)
     simp [after,before]
   obtain ⟨t,ht,hj⟩:=first_change_Ioc (gridTime_strict n (show j-1<j by omega)) dif
@@ -132,7 +132,7 @@ theorem gridCenters_card_bound (f : Film) (n : ℕ) (a b : ℤ) (l r : ℕ) :
     (gridCenters n a b l r f).card≤(upJumps f 0 1).ncard := by
   let E := gridCenters n a b l r f
   let J := upJumps f 0 1
-  have H (i : E) := scan_center_in_cell f n a b l r i.2
+  have H (i : E) := scan_center_in_cell f n a b l r i.property
   let k (i : E) : J := ⟨Classical.choose (H i),(Classical.choose_spec (H i)).1⟩
   have inj : Function.Injective k := by
     intro i j h
@@ -142,8 +142,8 @@ theorem gridCenters_card_bound (f : Film) (n : ℕ) (a b : ℤ) (l r : ℕ) :
     rw [←x] at ej
     apply Subtype.ext
     apply distinct_scanned_ordinals f n a b
-      (Finset.mem_range.mp (Finset.mem_filter.mp i.2).1)
-      (Finset.mem_range.mp (Finset.mem_filter.mp j.2).1)
+      (Finset.mem_range.mp (Finset.mem_filter.mp i.property).1)
+      (Finset.mem_range.mp (Finset.mem_filter.mp j.property).1)
     exact (gridIndex_at_cell ei).symm.trans (gridIndex_at_cell ej)
   let := (upJumps_finite f 0 1).fintype
   have L := Fintype.card_le_of_injective k inj

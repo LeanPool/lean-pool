@@ -37,7 +37,7 @@ private theorem primitive (hp : 0 < p) : IsPrimitiveRoot (root p 1) p := by
 
 private theorem root_pow (p a : ℕ) : root p a = (root p 1) ^ a := by
   unfold root e
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

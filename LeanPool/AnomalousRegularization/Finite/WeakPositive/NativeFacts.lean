@@ -47,13 +47,13 @@ open scoped Classical in
 def WeakParentGeometryAtStatement : Prop :=
   WeakParentUniformFactAtStatement (fun {_B} _R => {c : ℝ // 1 ≤ c})
     (fun {_B} R c {_sX _sZ} C => WeakPositiveGeometry
-      (weakParentParameters R 0 0 0 0 c.1 le_rfl c.2) C.i C.G)
+      (weakParentParameters R 0 0 0 0 c.val le_rfl c.property) C.i C.G)
 
 open scoped Classical in
 /-- The uniform finite sum estimate for the weak parent masses. -/
 def WeakParentMassSumsAtStatement : Prop :=
   WeakParentUniformFactAtStatement (fun {_B} _R => {S : ℝ // 0 ≤ S})
-    (fun {_B} _R S {_sX _sZ} C => HasRealSchurBudget (weakParentPrice C) S.1)
+    (fun {_B} _R S {_sX _sZ} C => HasRealSchurBudget (weakParentPrice C) S.val)
 
 open scoped Classical in
 /-- The native weak parent coefficient properties at the requested orders. -/
@@ -66,9 +66,9 @@ open scoped Classical in
 def WeakParentSettingAssemblyAtStatement : Prop :=
   WeakParentUniformFactAtStatement (fun {_B} _R => (ℕ → ℝ) × (ℕ → ℝ))
     (fun {_B} R g {_sX _sZ} C => ∀ (c : {c : ℝ // 1 ≤ c}) (Cj : ℕ → ℕ → ℝ) (S : {S : ℝ // 0 ≤ S}),
-      let P := weakParentParameters R g.1 g.2 Cj S.1 c.1 S.2 c.2
+      let P := weakParentParameters R g.1 g.2 Cj S.val c.val S.property c.property
       WeakPositiveGeometry P C.i C.G → WeakParentNativeFacts C Cj →
-      HasRealSchurBudget (weakParentPrice C) S.1 →
+      HasRealSchurBudget (weakParentPrice C) S.val →
       Nonempty (∀ slot, WeakPositiveSlot P C.i C.G (weakParentMass C) slot))
 
 open scoped Classical in
@@ -126,12 +126,12 @@ theorem weak_parent_geometry_at : WeakParentGeometryAtStatement := by
   · simpa only [C.hα, C.hq, C.hΛ, C.hζ] using C.stream
   · intro t slot ht
     exact (hflow C.D C.hα C.hq C.hΛ C.hζ C.stream C.i
-      (by have := C.hi; omega) slot.1 slot.2 (C.D.eps (C.i - 1))
-      (heps _) le_rfl t (weakParentAt_active_in_window hΛ slot.1 t ht)).1
+      (by have := C.hi; omega) slot.val slot.property (C.D.eps (C.i - 1))
+      (heps _) le_rfl t (weakParentAt_active_in_window hΛ slot.val t ht)).1
   · intro t slot ht
     exact (hflow C.D C.hα C.hq C.hΛ C.hζ C.stream C.i
-      (by have := C.hi; omega) slot.1 slot.2 (C.D.eps (C.i - 1))
-      (heps _) le_rfl t (weakParentAt_active_in_window hΛ slot.1 t ht)).2
+      (by have := C.hi; omega) slot.val slot.property (C.D.eps (C.i - 1))
+      (heps _) le_rfl t (weakParentAt_active_in_window hΛ slot.val t ht)).2
 
 open scoped Classical in
 /-- Expose the existing zero lift-order floors. -/
@@ -296,7 +296,7 @@ theorem weak_parent_native_coefficient_facts_at : WeakParentNativeCoefficientFac
   have hpar : C.G.IsSlotTransverse := hc.weakHolGen.isSlotTransverse hΛ hζ R.hbw hstart
   have hcell := weakData_cellScaleSq_pos C.D hΛ hζ hband C.i
   have hτ := Construction.Stream.ocTau_pos (α := C.D.α) (q := C.D.q) (m := C.i) hΛ
-  have hab (slot : OddSlot) : weakSlotLeft C.D C.i slot.1 ≤ weakSlotRight C.D C.i slot.1 := by
+  have hab (slot : OddSlot) : weakSlotLeft C.D C.i slot.val ≤ weakSlotRight C.D C.i slot.val := by
     apply (div_le_div_iff_of_pos_right hcell).mpr
     dsimp only [OCData.slotStart]
     exact mul_le_mul_of_nonneg_right (by linarith) hτ.le
@@ -304,15 +304,15 @@ theorem weak_parent_native_coefficient_facts_at : WeakParentNativeCoefficientFac
       liftEdges (C.D.cellScaleSq C.G.level) 1 (C.G.fam.fiber slot (C.G.actual slot)) := by
     simp only [weakPositiveNativeData, familyLiftData, hlevel, div_self (heps _).ne']
   have hclock (slot : OddSlot) (t : ℝ)
-      (ht : t ∈ Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1)) :
-      C.D.cellScaleSq C.G.level * t ∈ ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.1 := by
-    simpa only [hlevel] using weak_lift_clock_in_pulse_window C.D hΛ hζ hband C.i slot.1 t ht
+      (ht : t ∈ Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val)) :
+      C.D.cellScaleSq C.G.level * t ∈ ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.val := by
+    simpa only [hlevel] using weak_lift_clock_in_pulse_window C.D hΛ hζ hband C.i slot.val t ht
   refine { transverse := ?_, measurable := ?_, smooth := ?_, source := ?_ }
   · intro slot
     apply windowEdges_transverse
-    have heq : slotParallel slot.1 = pulseParallel slot.1 := by
-      have hodd := slot.2
-      have hmod : slot.1 % 4 = 1 ∨ slot.1 % 4 = 3 := by obtain ⟨k, hk⟩ := hodd; omega
+    have heq : slotParallel slot.val = pulseParallel slot.val := by
+      have hodd := slot.property
+      have hmod : slot.val % 4 = 1 ∨ slot.val % 4 = 3 := by obtain ⟨k, hk⟩ := hodd; omega
       rcases hmod with h1 | h3
       · simp only [slotParallel, pulseParallel, h1]; norm_num
       · simp only [slotParallel, pulseParallel, h3]; norm_num
@@ -328,24 +328,24 @@ theorem weak_parent_native_coefficient_facts_at : WeakParentNativeCoefficientFac
     obtain ⟨δ, _hd, he⟩ := fiber_coefficient_identity C.G.fam slot (C.G.actual slot) v u d δ' hδ'
     dsimp only
     rw [he]
-    have htime := weakHolGen_flux_time_measurable hc.weakHolGen slot (C.G.actual slot) v u δ d.1 I
+    have htime := weakHolGen_flux_time_measurable hc.weakHolGen slot (C.G.actual slot) v u δ d.val I
       ((1 : ℝ) • X) z
-    let clock : Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1) →
-        ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.1 := fun t =>
-      ⟨C.D.cellScaleSq C.G.level * t.1, hclock slot t.1 t.2⟩
-    exact htime.comp ((measurable_const.mul measurable_subtype_coe).subtype_mk : Measurable clock)
+    let clock : Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val) →
+        ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.val := fun t =>
+      ⟨C.D.cellScaleSq C.G.level * t.val, hclock slot t.val t.property⟩
+    exact htime.comp ((measurable_const.mul measurable_subtypeVal).subtype_mk : Measurable clock)
   · intro slot
     apply windowEdges_boxSmooth
     rw [hdata]
     apply liftEdges_boxSmooth_of_joint
       (C.D.cellScaleSq C.G.level) 1 (C.G.fam.fiber slot (C.G.actual slot)) qs qf
-      (Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1))
-      (ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.1) (hclock slot)
+      (Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val))
+      (ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.val) (hclock slot)
     intro v u d γ hγ I t ht
     obtain ⟨δ, _hd, he⟩ := fiber_coefficient_identity C.G.fam slot (C.G.actual slot) v u d γ hγ
     rw [he]
     exact weakCertified_native_flux_joint_contDiff hc hcost hm hm2 hi hj R.hbw
-      (heps _) (heps _) hpar slot (hnat.2.2.1 slot) v u δ (hlen v u δ) d.1 I (qs + qf) t ht
+      (heps _) (heps _) hpar slot (hnat.2.2.1 slot) v u δ (hlen v u δ) d.val I (qs + qf) t ht
   · intro S hS slot
     apply windowEdges_scaled_envelope
     rw [hdata]
@@ -384,43 +384,43 @@ theorem weak_parent_setting_selector_at : WeakParentSettingAssemblyAtStatement :
   let ρ := C.D.eps (C.i - 1)
   refine ⟨fun slot => ?_⟩
   by_cases hzero : R.R = 0
-  · let emptyEdge : ConstituentEdges 2 (fun v : CompIn C.G.comps => ScalarH v.1.root) :=
+  · let emptyEdge : ConstituentEdges 2 (fun v : CompIn C.G.comps => ScalarH v.val.root) :=
       fun _ _ _ => []
-    let Q := familyLiftData C.D C.i slot.1 (nativeChain C.i slot.1) ρ emptyEdge
+    let Q := familyLiftData C.D C.i slot.val (nativeChain C.i slot.val) ρ emptyEdge
     have hz (v u : CompIn C.G.comps) (d : Finset.Icc 2 2) : Q.edge v u d = [] := by
       simp only [Q, familyLiftData, liftEdges, emptyEdge, List.map_nil]
     have hzNative (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm) :
         (weakPositiveNativeData C.i C.G slot).edge v u d = [] := by
       let weakParentZeroDepthIsEmpty : IsEmpty (C.G.fam.Γ v u) := hn.empty_zero hzero v u
       simp [weakPositiveNativeData, familyLiftData, liftEdges, ChartedFamily.fiber]
-    have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.1.root) 2 C.D
+    have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.val.root) 2 C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)
-      slot.1 slot.2 ρ hρ.le emptyEdge
-    let a := weakSlotLeft C.D C.i slot.1
-    let b := weakSlotRight C.D C.i slot.1
+      slot.val slot.property ρ hρ.le emptyEdge
+    let a := weakSlotLeft C.D C.i slot.val
+    let b := weakSlotRight C.D C.i slot.val
     let qsEmpty := K + 4 * (H + 1) * (R.N + 2) ^ 2
     have hres := effective_lift_reserves_le K k k H R.N (weakParentCap R) 2
       (le_max_left _ _)
     let qf := max k (k + 2) + H * 2 + 2 * R.N + 2 * 2
-    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.1
-      (nativeChain C.i slot.1) ρ emptyEdge a b qf Cw
+    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.val
+      (nativeChain C.i slot.val) ρ emptyEdge a b qf Cw
       (fun n _hn t _ht z => terminal_plateau_balanced_drift_bound
         B.hα₀ B.hα₁ B.hs₀ B.hs₁ B.hq R.Λ R.hΛ B.ζ B.hζ C.D
-        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.1 slot.2 n t z)
+        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.val slot.property n t z)
     have hdepth : HasDepthAtMost Q.edge H := by
       intro path
       refine ⟨0, ?_⟩
       intro d
       rw [hz]
     have hsource : IsScaledJetEnvelope (weakParentMass C) Q.edge (Set.Icc a b)
-        (ρ / C.D.eps (C.i - 1)) Cj qsEmpty qf (weakParentPrice C) S.1 := by
+        (ρ / C.D.eps (C.i - 1)) Cj qsEmpty qf (weakParentPrice C) S.val := by
       refine ⟨hS.nonneg, hS.row_sum, hS.col_sum, ?_⟩
       intro v u r _ q _
       simp only [hz, List.map_nil, List.sum_nil, Finset.sum_const_zero, mul_zero]
       exact zero_le
     have hsetting := native_lift_setting_of_fiber_facts C.D C.i hi hΛ hζ hgeom.band
       slot ρ hρ hcell hlam Q rfl rfl rfl (weakParentMass C) hn.mass_pos
-      H R.N K k k R.hN (le_refl 2) CG Cw Cj (weakParentPrice C) S.1
+      H R.N K k k R.hN (le_refl 2) CG Cw Cj (weakParentPrice C) S.val
       hg.2 (fun r hr => hg.1 r (hr.trans hres.1)) hw hdepth
       (fun v u d γ hγ => by rw [hz] at hγ; contradiction)
       (fun v u d γ hγ => by rw [hz] at hγ; contradiction)
@@ -430,9 +430,9 @@ theorem weak_parent_setting_selector_at : WeakParentSettingAssemblyAtStatement :
       ρ (C.D.eps (C.i - 1)) (C.D.eps C.i / Real.sqrt (C.D.kap C.i))
       (ocDStar C.D.q C.D.Λ C.i (C.D.kap C.i) (C.D.kap (C.i - 1)))
       (ocDStar C.D.q C.D.Λ C.i (C.D.kap C.i) (C.D.kap (C.i - 1)) / ρ)
-      (ρ / C.D.eps (C.i - 1)) (pulseParallel slot.1)
-      (pulseShearProfile C.D.α C.D.q C.D.Λ C.i C.D.ζ (C.D.kap C.i) slot.1)
-      qsEmpty qf (weakParentPrice C) S.1 hsetting
+      (ρ / C.D.eps (C.i - 1)) (pulseParallel slot.val)
+      (pulseShearProfile C.D.α C.D.q C.D.Λ C.i C.D.ζ (C.D.kap C.i) slot.val)
+      qsEmpty qf (weakParentPrice C) S.val hsetting
     let Cc := Classical.choose hex
     have hc := Classical.choose_spec hex
     refine {
@@ -471,35 +471,35 @@ theorem weak_parent_setting_selector_at : WeakParentSettingAssemblyAtStatement :
         simpa only [one_mul] using Nat.mul_le_mul_right R.N R.hJ
       exact hp.trans ((Nat.le_add_left _ _).trans (le_max_right _ _))
     let raw := weakPositiveNativeData C.i C.G slot
-    let a := weakSlotLeft C.D C.i slot.1
-    let b := weakSlotRight C.D C.i slot.1
+    let a := weakSlotLeft C.D C.i slot.val
+    let b := weakSlotRight C.D C.i slot.val
     let Q := restrictLiftData (weakParentCap R) hKD {raw with edge := windowEdges a b raw.edge}
     let qf := max k (k + 2) + H * weakParentCap R + 2 * R.N + 2 * weakParentCap R
     have hz (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
-        (hd : weakParentCap R < d.1) : raw.edge v u d = [] := hn.cap slot v u d hd
+        (hd : weakParentCap R < d.val) : raw.edge v u d = [] := hn.cap slot v u d hd
     have hzClip (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
-        (hd : weakParentCap R < d.1) : windowEdges a b raw.edge v u d = [] := by
+        (hd : weakParentCap R < d.val) : windowEdges a b raw.edge v u d = [] := by
       simp only [windowEdges, hz v u d hd, List.map_nil]
-    have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.1.root) C.Dm C.D
+    have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.val.root) C.Dm C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)
-      slot.1 slot.2 ρ hρ.le (C.G.fam.fiber slot (C.G.actual slot))
-    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.1
-      (nativeChain C.i slot.1) ρ (C.G.fam.fiber slot (C.G.actual slot)) a b qf Cw
+      slot.val slot.property ρ hρ.le (C.G.fam.fiber slot (C.G.actual slot))
+    have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.val
+      (nativeChain C.i slot.val) ρ (C.G.fam.fiber slot (C.G.actual slot)) a b qf Cw
       (fun n _hn t _ht z => terminal_plateau_balanced_drift_bound
         B.hα₀ B.hα₁ B.hs₀ B.hs₁ B.hq R.Λ R.hΛ B.ζ B.hζ C.D
-        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.1 slot.2 n t z)
+        C.hα C.hq C.hΛ C.hζ hgeom.band C.i hterm.le hi slot.val slot.property n t z)
     have hdepth : HasDepthAtMost Q.edge H :=
       restrictSource_depth _ hKD _ (windowEdges_depth a b raw.edge
         (liftEdges_depth _ _ _ (chartedFiber_depth C.G.fam slot (C.G.actual slot) hn.depth)))
     have hsource : IsScaledJetEnvelope (weakParentMass C) Q.edge (Set.Icc a b)
-        (ρ / C.D.eps (C.i - 1)) Cj qs qf (weakParentPrice C) S.1 := by
+        (ρ / C.D.eps (C.i - 1)) Cj qs qf (weakParentPrice C) S.val := by
       have he := restrictSource_scaled_envelope (weakParentCap R) hKD
         (windowEdges a b raw.edge) hzClip (weakParentMass C) (Set.Icc a b) 1 Cj
-        qs qf (weakParentPrice C) S.1 (hn.source S.1 hS slot)
+        qs qf (weakParentPrice C) S.val (hn.source S.val hS slot)
       simpa only [Q, restrictLiftData, ρ, div_self hρ.ne'] using he
     have hsetting := native_lift_setting_of_fiber_facts C.D C.i hi hΛ hζ hgeom.band
       slot ρ hρ hcell hlam Q rfl rfl rfl (weakParentMass C) hn.mass_pos
-      H R.N K k k R.hN (le_max_left _ _) CG Cw Cj (weakParentPrice C) S.1
+      H R.N K k k R.hN (le_max_left _ _) CG Cw Cj (weakParentPrice C) S.val
       hg.2 hg.1 hw hdepth
       (fun v u d γ hγ => hn.transverse slot v u (degreeRangeInclusion _ _ hKD d) γ hγ)
       (fun v u d γ hγ => hn.measurable slot v u (degreeRangeInclusion _ _ hKD d) γ hγ)
@@ -563,7 +563,7 @@ def WeakPlateauParentSettingAt : Prop :=
     ∀ i, M < i → i ≤ M + Jw →
       WeakPositiveGeometry P i (stage i) ∧
       Nonempty (∀ slot : OddSlot, WeakPositiveSlot P i (stage i)
-        (fun v => weakMass D Nw Jw η₀ v.1) slot)
+        (fun v => weakMass D Nw Jw η₀ v.val) slot)
 
 
 open scoped Classical in
@@ -583,7 +583,7 @@ theorem weak_plateau_parent_setting_at : WeakPlateauParentSettingAt := by
   obtain ⟨Cj, hn⟩ := hn R (by change Λn ≤ Λ; omega) sX sZ
   obtain ⟨S, hm⟩ := hm R (by change Λm ≤ Λ; omega) sX sZ
   obtain ⟨g, ha⟩ := ha R (by change Λa ≤ Λ; omega) sX sZ
-  let P := weakParentParameters R g.1 g.2 Cj S.1 c.1 S.2 c.2
+  let P := weakParentParameters R g.1 g.2 Cj S.val c.val S.property c.property
   refine ⟨P, rfl, rfl, rfl, ?_⟩
   intro j₀ hcarrier
   obtain ⟨Mg, hg⟩ := hg j₀
@@ -695,7 +695,7 @@ theorem weak_parent_native_coefficient_facts : WeakParentNativeCoefficientFactsS
   have hpar : C.G.IsSlotTransverse := hc.weakHolGen.isSlotTransverse hΛ hζ R.hbw hstart
   have hcell := weakData_cellScaleSq_pos C.D hΛ hζ hband C.i
   have hτ := Construction.Stream.ocTau_pos (α := C.D.α) (q := C.D.q) (m := C.i) hΛ
-  have hab (slot : OddSlot) : weakSlotLeft C.D C.i slot.1 ≤ weakSlotRight C.D C.i slot.1 := by
+  have hab (slot : OddSlot) : weakSlotLeft C.D C.i slot.val ≤ weakSlotRight C.D C.i slot.val := by
     apply (div_le_div_iff_of_pos_right hcell).mpr
     dsimp only [OCData.slotStart]
     exact mul_le_mul_of_nonneg_right (by linarith) hτ.le
@@ -703,15 +703,15 @@ theorem weak_parent_native_coefficient_facts : WeakParentNativeCoefficientFactsS
       liftEdges (C.D.cellScaleSq C.G.level) 1 (C.G.fam.fiber slot (C.G.actual slot)) := by
     simp only [weakPositiveNativeData, familyLiftData, hlevel, div_self (heps _).ne']
   have hclock (slot : OddSlot) (t : ℝ)
-      (ht : t ∈ Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1)) :
-      C.D.cellScaleSq C.G.level * t ∈ ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.1 := by
-    simpa only [hlevel] using weak_lift_clock_in_pulse_window C.D hΛ hζ hband C.i slot.1 t ht
+      (ht : t ∈ Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val)) :
+      C.D.cellScaleSq C.G.level * t ∈ ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.val := by
+    simpa only [hlevel] using weak_lift_clock_in_pulse_window C.D hΛ hζ hband C.i slot.val t ht
   refine { transverse := ?_, measurable := ?_, smooth := ?_, source := ?_ }
   · intro slot
     apply windowEdges_transverse
-    have heq : slotParallel slot.1 = pulseParallel slot.1 := by
-      have hodd := slot.2
-      have hmod : slot.1 % 4 = 1 ∨ slot.1 % 4 = 3 := by obtain ⟨k, hk⟩ := hodd; omega
+    have heq : slotParallel slot.val = pulseParallel slot.val := by
+      have hodd := slot.property
+      have hmod : slot.val % 4 = 1 ∨ slot.val % 4 = 3 := by obtain ⟨k, hk⟩ := hodd; omega
       rcases hmod with h1 | h3
       · simp only [slotParallel, pulseParallel, h1]; norm_num
       · simp only [slotParallel, pulseParallel, h3]; norm_num
@@ -727,24 +727,24 @@ theorem weak_parent_native_coefficient_facts : WeakParentNativeCoefficientFactsS
     obtain ⟨δ, _hd, he⟩ := fiber_coefficient_identity C.G.fam slot (C.G.actual slot) v u d δ' hδ'
     dsimp only
     rw [he]
-    have htime := weakHolGen_flux_time_measurable hc.weakHolGen slot (C.G.actual slot) v u δ d.1 I
+    have htime := weakHolGen_flux_time_measurable hc.weakHolGen slot (C.G.actual slot) v u δ d.val I
       ((1 : ℝ) • X) z
-    let clock : Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1) →
-        ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.1 := fun t =>
-      ⟨C.D.cellScaleSq C.G.level * t.1, hclock slot t.1 t.2⟩
-    exact htime.comp ((measurable_const.mul measurable_subtype_coe).subtype_mk : Measurable clock)
+    let clock : Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val) →
+        ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.val := fun t =>
+      ⟨C.D.cellScaleSq C.G.level * t.val, hclock slot t.val t.property⟩
+    exact htime.comp ((measurable_const.mul measurable_subtypeVal).subtype_mk : Measurable clock)
   · intro slot
     apply windowEdges_boxSmooth
     rw [hdata]
     apply liftEdges_boxSmooth_of_joint
       (C.D.cellScaleSq C.G.level) 1 (C.G.fam.fiber slot (C.G.actual slot)) qs qf
-      (Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1))
-      (ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.1) (hclock slot)
+      (Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val))
+      (ocPulseWindow C.D.α C.D.q C.D.Λ C.G.level slot.val) (hclock slot)
     intro v u d γ hγ I t ht
     obtain ⟨δ, _hd, he⟩ := fiber_coefficient_identity C.G.fam slot (C.G.actual slot) v u d γ hγ
     rw [he]
     exact weakCertified_native_flux_joint_contDiff hc hcost hm hm2 hi hj R.hbw
-      (heps _) (heps _) hpar slot (hnat.2.2.1 slot) v u δ (hlen v u δ) d.1 I (qs + qf) t ht
+      (heps _) (heps _) hpar slot (hnat.2.2.1 slot) v u δ (hlen v u δ) d.val I (qs + qf) t ht
   · intro S hS slot
     apply windowEdges_scaled_envelope
     rw [hdata]

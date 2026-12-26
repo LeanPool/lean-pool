@@ -72,7 +72,7 @@ lemma volume_pastSet_le {a : ℝ≥0} {t ρ R M : ℝ} (ht : 1 ≤ t) (hρ : 1 �
     rintro y ⟨⟨s', hs', hy⟩, hy2⟩
     rw [Metric.mem_closedBall, dist_eq_norm] at hy2
     set i : ℕ := ⌊(s' : ℝ)⌋₊ with hi
-    have hi1 : (i : ℝ) ≤ s' := Nat.floor_le s'.2
+    have hi1 : (i : ℝ) ≤ s' := Nat.floor_le s'.val_nonneg
     have hi2 : (s' : ℝ) < i + 1 := Nat.lt_floor_add_one _
     have hia : (i : ℝ≥0) ≤ a := le_trans (by exact_mod_cast hi1) hs'
     have hpair : (s', (i : ℝ≥0)) ∈ closePairs (Set.Icc 0 a) 1 := by

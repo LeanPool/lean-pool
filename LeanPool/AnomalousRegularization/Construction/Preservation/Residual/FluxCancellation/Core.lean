@@ -57,7 +57,7 @@ variable {ι : Type} [Fintype ι] {Dm : ℕ}
 word of length `d - 1` has no grade `≥ d`. -/
 theorem fluxG_grade_eq_zero (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (s t : ℝ) (k : Fin 2)
     {K : ℕ} {A : ι → CArr} (hs : ∀ v, ArrSupp K (A v)) (v : ι) {p : ℕ}
-    (hedge : ∀ u (d : Finset.Icc 2 Dm), p < d.1 → ∀ γ ∈ edge v u d, ∀ α X z,
+    (hedge : ∀ u (d : Finset.Icc 2 Dm), p < d.val → ∀ γ ∈ edge v u d, ∀ α X z,
       γ.coeff α t X z k = 0) :
     fluxG edge s t k A v p = 0 := by
   let S : AddSubgroup (ℕ → CArr) :=
@@ -74,15 +74,15 @@ theorem fluxG_grade_eq_zero (edge : ConstituentEdges Dm (fun _ : ι => ℝ)) (s 
     refine S.sum_mem fun u _ => S.sum_mem fun d _ => S.list_sum_mem fun P hP => ?_
     obtain ⟨γ, hγ, rfl⟩ := List.mem_map.mp hP
     refine S.sum_mem fun α _ => ?_
-    change wordG s (fun X z => γ.coeff α t X z k * γ.map 1) (d.1 - 1) α (A u) p = 0
-    by_cases hd : p < d.1
+    change wordG s (fun X z => γ.coeff α t X z k * γ.map 1) (d.val - 1) α (A u) p = 0
+    by_cases hd : p < d.val
     · have hg : (fun X z => γ.coeff α t X z k * γ.map 1) = fun _ _ => (0 : ℝ) := by
         funext X z
         rw [hedge u d hd γ hγ α X z, zero_mul]
       rw [hg]
       funext m β X z
       simp [wordG, mulG, mulArr]
-    · have hd2 := (Finset.mem_Icc.mp d.2).1
+    · have hd2 := (Finset.mem_Icc.mp d.property).1
       exact (gSupp_wordG (hs u) s _ α).2 p (by omega)
   exact hmem
 
@@ -93,7 +93,7 @@ theorem iteratedDeriv_sourceFlux_eq_zero_of_degree (Q : LiftOperatorData ι (fun
     (Cc : ℕ → ℕ → LiftCoeff ι (fun _ => ℝ)) {Ω : Set (Vec 2)} (hΩ : IsOpen Ω)
     {sX sZ N H E' : ℕ} {t₀ t₁ : ℝ} (hC : IsLiftSequenceOn Ω Q sX sZ t₀ t₁ N H Cc)
     (hsX : Dm ≤ sX) (hsZ : Dm ≤ sZ) {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁)
-    (hedge : ∀ v u (d : Finset.Icc 2 Dm), E' < d.1 → ∀ γ ∈ Q.edge v u d, ∀ α X z k,
+    (hedge : ∀ v u (d : Finset.Icc 2 Dm), E' < d.val → ∀ γ ∈ Q.edge v u d, ∀ α X z k,
       γ.coeff α s X z k = 0)
     {hh' n j : ℕ} (hhH : hh' ≤ H) (hj1 : 1 ≤ j) (hjD : j ≤ Dm) (hn : N + E' < n)
     (w : ι) {a₀ : Vec 2 → ℝ} (ha : ContDiff ℝ (⊤ : ℕ∞) a₀) {X : Vec 2} (hX : X ∈ Ω)
@@ -171,7 +171,7 @@ theorem liftFluxX_single_eq_zero_of_degree (Q : LiftOperatorData ι (fun _ => �
     (Cc : ℕ → ℕ → LiftCoeff ι (fun _ => ℝ)) {Ω : Set (Vec 2)} (hΩ : IsOpen Ω)
     {sX sZ N H E' : ℕ} {t₀ t₁ : ℝ} (hC : IsLiftSequenceOn Ω Q sX sZ t₀ t₁ N H Cc)
     (hsX : Dm ≤ sX) (hsZ : Dm ≤ sZ) (hE' : 2 ≤ E') {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁)
-    (hedge : ∀ v u (d : Finset.Icc 2 Dm), E' < d.1 → ∀ γ ∈ Q.edge v u d, ∀ α X z k,
+    (hedge : ∀ v u (d : Finset.Icc 2 Dm), E' < d.val → ∀ γ ∈ Q.edge v u d, ∀ α X z k,
       γ.coeff α s X z k = 0)
     {hh n : ℕ} (hhH : hh ≤ H) (hn : N + E' < n)
     (w : ι) {a₀ : Vec 2 → ℝ} (ha : ContDiff ℝ (⊤ : ℕ∞) a₀) {X : Vec 2} (hX : X ∈ Ω)
@@ -208,7 +208,7 @@ theorem pathMeanFlux_eq_zero_of_degree (D : OCData) (m : ℕ) (ρ : ℝ) {h : �
     {sX sZ N E' : ℕ} {t₀ t₁ : ℝ} (hC : IsLiftSequenceOn Ω Q sX sZ t₀ t₁ N h Cc)
     (hsX : Dm ≤ sX) (hsZ : Dm ≤ sZ) (hE' : 2 ≤ E') {t : ℝ}
     (hs : (D.cellScaleSq m)⁻¹ * t ∈ Set.Icc t₀ t₁)
-    (hedge : ∀ v u (d : Finset.Icc 2 Dm), E' < d.1 → ∀ γ ∈ Q.edge v u d, ∀ α X z k,
+    (hedge : ∀ v u (d : Finset.Icc 2 Dm), E' < d.val → ∀ γ ∈ Q.edge v u d, ∀ α X z k,
       γ.coeff α ((D.cellScaleSq m)⁻¹ * t) X z k = 0)
     {n : ℕ} (hn : N + E' < n) {f : Vec 2 → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) {y : Vec 2}
     (hy : ρ⁻¹ • y ∈ Ω) :
@@ -714,27 +714,27 @@ of `G'`, on a classical field `g` on the incoming components, with `K_γ = I`, `
 according to the mode. In the mode `.defect` this is `rootFluxDefect`. -/
 def rootFluxOn (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' : GenStage D hr Dm b j₀) (mode : KerMode)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v'.1.root) :=
-  ∑ u' : CompIn G'.comps, if hu : u'.1 ∈ G.comps then
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v'.val.root) :=
+  ∑ u' : CompIn G'.comps, if hu : u'.val ∈ G.comps then
     ∑ γ : G'.fam.Γ v' u', ∑ d : Finset.Icc 2 Dm,
-      G'.physCoeff v' u' γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      G'.physCoeff v' u' γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word (fun y =>
           match mode with
-          | .plain => g t y ⟨u'.1, hu⟩
+          | .plain => g t y ⟨u'.val, hu⟩
           | .kernel => (G'.kernelOf P seedK freshK v' u' γ).applyClassical φ₀ t
-              (fun y' => g t y' ⟨u'.1, hu⟩) y
-          | .defect => g t y ⟨u'.1, hu⟩ -
+              (fun y' => g t y' ⟨u'.val, hu⟩) y
+          | .defect => g t y ⟨u'.val, hu⟩ -
               (G'.kernelOf P seedK freshK v' u' γ).applyClassical φ₀ t
-                (fun y' => g t y' ⟨u'.1, hu⟩) y) x)
+                (fun y' => g t y' ⟨u'.val, hu⟩) y) x)
     else 0
 
 /-- The readout, over all rows of `G'`, of the flux out of the roots in the given mode, into the
 incoming components: the passage level is `m`, the readout weights are `E^{η|𝔱|}`. -/
 def rootReadout (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' : GenStage D hr Dm b j₀) (mode : KerMode) (m : ℕ) (E η : ℝ)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
-    ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
+    ∀ v : CompIn G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   readoutFlux m E η (fun _ => True)
     (fun v' s y => rootFluxOn P seedK freshK φ₀ G G' mode g v' s y)
 
@@ -766,9 +766,9 @@ def fluxPl : F.Flux :=
 /-- `N = Q_p G`, `G = menuGFlux`, as a `PiLp` field, at the menu `Mn` (anchor and slow length of
 the menu; the cascade has anchor `0` and factor `1`, the terminal passage `t_p` and `c_r`). -/
 def menuCovFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   toFluxL (covPolyQ (menuCovPrimitive D Mn m t) p
     (fun y => menuGFlux Mn G m N p depth CcT a v t y) x)
 
@@ -894,7 +894,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 every time of the window and every smooth periodic test; each side is integrable against `∇φ`
 at every time (part of `TestedFluxAgreement`), and no gauge is fixed. -/
 def TestedOn (F : Frame D hr Dm b j₀) (A B : F.Flux) : Prop :=
-  ∀ v : CompIn F.G.comps, ∀ t ∈ Set.Icc F.tp F.tf, ∀ φ : Vec 2 → hr v.1.root,
+  ∀ v : CompIn F.G.comps, ∀ t ∈ Set.Icc F.tp F.tf, ∀ φ : Vec 2 → hr v.val.root,
     ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
     TestedFluxAgreement (volume.restrict AVenhance.unitCube) (Set.Ioc F.tp t) (A v) (B v)
       (fun j x => gradE φ x j)
@@ -1023,7 +1023,7 @@ the pulse windows (the conclusion of `native_actual_flux_joint_contDiff`). State
 statement of the path-sum step uses it. -/
 def CovFluxReg.ActualFluxJointSmooth (G : GenStage D hr Dm b j₀) : Prop :=
   ∀ (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1))
-    (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ n : ℕ,
+    (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ n : ℕ,
     ContDiff ℝ (n : ℕ∞) (Function.uncurry (G.fam.flux p (G.actual p) v u γ d I t))
 
 /-- The common first-source and flux-cancellation data of an incoming stage `G`, its successor
@@ -1053,7 +1053,7 @@ of the stream (hypotheses of `context_strain_physical`, used by the first source
 constrains the sign of `α`. -/
 structure SourceInput (minimumDegree : ℕ) (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop where
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) : Prop where
   stage : StageSuccessor.Input P Mn G
   successor : IsActualSuccessor D P Mn G G'
   lift : ∀ (k : ℤ) (hk : Odd k),
@@ -1072,7 +1072,7 @@ structure SourceInput (minimumDegree : ℕ) (P : ProvParams) (Mn : SuccMenu)
     max (Mn.N + Dord) (2 * Mn.p) + Dm + 2 ≤ Mn.sX ∧
     max (Mn.N + Dord) (2 * Mn.p) + Dm + 2 ≤ Mn.sZ
   edge : ∃ k : InvConsts, G.IsContextCertified k ∧ G.IsSlotTransverse ∧
-    ∀ v : CompIn G.comps, 0 ≤ compReserve k v.1 ∧ compReserve k v.1 ≤ 2
+    ∀ v : CompIn G.comps, 0 ≤ compReserve k v.val ∧ compReserve k v.val ≤ 2
   stream : IsOCStreamSeq D.α D.q D.Λ D.ζ D.Φ
   history : ∃ Mtop : ℕ, StageHistoryInvariant G Mtop
   start : IsCarrierStart D.α D.q D.Λ b 1 1 j₀
@@ -1081,12 +1081,12 @@ structure SourceInput (minimumDegree : ℕ) (P : ProvParams) (Mn : SuccMenu)
 
 /-- The first-source identity uses the shared input at every incoming degree. -/
 abbrev FirstSourceInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
-    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop :=
+    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) : Prop :=
   SourceInput 0 P Mn G G' depth CcT
 
 /-- The full cancellation split requires degree at least two in the shared range certificate. -/
 abbrev SplitInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
-    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop :=
+    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) : Prop :=
   SourceInput 2 P Mn G G' depth CcT
 
 /-- **The split on a classical field** (generic over the stage and the menu). For a field `g` on
@@ -1106,13 +1106,13 @@ def SuccessorSplitCoreStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc ta tb,
         ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)) →
-    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ φ : Vec 2 → hr v.1.root,
+    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ φ : Vec 2 → hr v.val.root,
       ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
       TestedFluxAgreement (volume.restrict AVenhance.unitCube) (Set.Ioc ta t)
         (rootReadout P seedK freshK φ₀ G G' .plain G.level (D.eps (G.level - 1)) Mn.η0 g v)

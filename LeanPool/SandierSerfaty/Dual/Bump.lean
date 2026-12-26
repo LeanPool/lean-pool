@@ -96,7 +96,7 @@ theorem exists_lipschitzWith_smoothTransition : ∃ L : NNReal, LipschitzWith L 
 theorem exists_lipschitzWith_cutBump :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ ε > 0, ∀ c : ℂ, LipschitzWith (Real.toNNReal (L / ε)) (cutBump ε c) := by
   obtain ⟨L, hL⟩ := exists_lipschitzWith_smoothTransition
-  refine ⟨L, L.2, fun ε hε c => ?_⟩
+  refine ⟨L, L.val_nonneg, fun ε hε c => ?_⟩
   refine LipschitzWith.of_dist_le_mul fun x y => ?_
   rw [Real.coe_toNNReal _ (by positivity)]
   have h1 := hL.dist_le_mul ((2 * ε - ‖x - c‖) / ε) ((2 * ε - ‖y - c‖) / ε)
@@ -110,7 +110,7 @@ theorem exists_lipschitzWith_cutBump :
       _ ≤ ‖(y - c) - (x - c)‖ := abs_norm_sub_norm_le _ _
       _ = ‖x - y‖ := by rw [← norm_neg]; congr 1; ring
   calc (L : ℝ) * dist ((2 * ε - ‖x - c‖) / ε) ((2 * ε - ‖y - c‖) / ε) ≤ L * (dist x y / ε) :=
-        mul_le_mul_of_nonneg_left this L.2
+        mul_le_mul_of_nonneg_left this L.val_nonneg
     _ = L / ε * dist x y := by ring
 
 theorem norm_fderiv_cutBump_le {L : ℝ} (hL : ∀ ε > 0, ∀ c : ℂ, LipschitzWith (Real.toNNReal (L / ε))

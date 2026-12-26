@@ -214,12 +214,12 @@ abbrev WeakCoefficientEncodingChoice (plan : WeakCoefficientPlan) :=
 -/
 def weakCaseRootMass {plan} (c : WeakCoefficientCase plan) : ℕ → ℝ :=
   weakRootWeight (c.stage c.inst.M).comps
-    (fun v => weakMass c.inst.D c.inst.physical.Nw c.inst.physical.Jw c.inst.physical.η₀ v.1)
+    (fun v => weakMass c.inst.D c.inst.physical.Nw c.inst.physical.Jw c.inst.physical.η₀ v.val)
 
 /-- Aggregate the weak readout weights by root in the starting stage. -/
 def weakCaseRootReadout {plan} (c : WeakCoefficientCase plan) : ℕ → ℝ :=
   weakRootWeight (c.stage c.inst.M).comps
-    (fun v => weakReadoutWeight c.inst.D c.inst.physical.η₀ v.1)
+    (fun v => weakReadoutWeight c.inst.D c.inst.physical.η₀ v.val)
 
 /-- Encoding with a common size factor, and transport of the nonanalytic structure.
 Depth, orders, lengths, widths and masses are discharged by the existing lemmas in the assembly. -/
@@ -355,12 +355,12 @@ def WeakStageKernelPriceStatement (plan : WeakCoefficientPlan)
   let θK := (plan.constants c.inst.request).Cχ * D.eps c.inst.M ^
     weakChi c.inst.base.α c.inst.base.q c.inst.physical.η₀
   (∀ kk ≤ k.Ks, ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = G.marker law →
-    SchurBound θK (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => ScalarH v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.kap G.level) (rhoStar D k.c₀ G.level)
+    SchurBound θK (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => ScalarH v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (D.kap G.level) (rhoStar D k.c₀ G.level)
       (fun v => G.mass law v / w v ^ 2) kk c.inst.Dm tA tB k.cker
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1)))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val)))
 
 /-- Quiet atlas: one consecutive quiet atlas with exactly native matching. -/
 def WeakStageQuietAtlasStatement (plan : WeakCoefficientPlan)
@@ -610,8 +610,8 @@ theorem weak_kernel_identity_price {E F : ℕ → Type*}
       coefficientSeminorm e k a b (B d) ≤
         ENNReal.ofReal (CK * S * ν * h ^ (n - 2) * e ^ ((d : ℝ) - (n : ℝ)))) :
     (∑ d : ↥(Finset.Icc 2 Dm),
-      (coefficientSeminorm ρ k a b (B d.1)).toReal * cker (d.1 - 2) /
-        (ν * r ^ (d.1 - 2))) ≤
+      (coefficientSeminorm ρ k a b (B d.val)).toReal * cker (d.val - 2) /
+        (ν * r ^ (d.val - 2))) ≤
       (CK * ∑ d ∈ Finset.Icc 2 K, max 0 (cker (d - 2))) * S := by
   classical
   let T (d : ℕ) := (coefficientSeminorm ρ k a b (B d)).toReal * cker (d - 2) /
@@ -650,7 +650,7 @@ theorem weak_kernel_identity_price {E F : ℕ → Type*}
     apply hz
     have : ¬ d ≤ K := by simpa only [Finset.mem_filter, hd, true_and] using hnot
     omega
-  change (∑ d : ↥(Finset.Icc 2 Dm), T d.1) ≤ _
+  change (∑ d : ↥(Finset.Icc 2 Dm), T d.val) ≤ _
   rw [← Finset.sum_subtype (Finset.Icc 2 Dm) (fun _ => Iff.rfl) T, htrunc]
   calc
     _ ≤ ∑ d ∈ (Finset.Icc 2 Dm).filter (fun d => d ≤ K), CK * S * max 0 (cker (d - 2)) :=
@@ -774,16 +774,16 @@ def WeakPassageQuietTraceStatement : Prop :=
     ∀ (a : ℝ) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
       IsWeakSolutionOn (streamVel (D.Φ (M + Jw))) (D.κ M) a (a + T₀) f θ →
     ∀ (tq : ℕ → ℝ)
-      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH
-        u.1.root)),
+        u.val.root)),
       IsWeakReduction P φ₀ hφ₀ nW M Jw Kw 0 a (a + T₀) θ stage tq Ur Urw Urk →
     ∀ i : ℕ, M < i → i ≤ M + Jw → ∀ B : ℝ,
       (∀ t ∈ Set.Icc (tq (i + 1)) (tq i),
-        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1)
+        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1)
           (fun v => truncateTorusHk (Nat.zero_le Kw) (Ur i v t)) ≤ B) →
-      weightedNorm (cK * D.eps (i - 1)) (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1)
+      weightedNorm (cK * D.eps (i - 1)) (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1)
           (fun v => Ur i v (tq i)) ≤ CK * B
 
 /-- `weak_passage_quiet_trace` at the given carrier constants; the statement
@@ -814,16 +814,16 @@ def WeakPassageQuietTraceAt (CHw Υw : ℝ) : Prop :=
     ∀ (a : ℝ) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
       IsWeakSolutionOn (streamVel (D.Φ (M + Jw))) (D.κ M) a (a + T₀) f θ →
     ∀ (tq : ℕ → ℝ)
-      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH
-        u.1.root)),
+        u.val.root)),
       IsWeakReduction P φ₀ hφ₀ nW M Jw Kw 0 a (a + T₀) θ stage tq Ur Urw Urk →
     ∀ i : ℕ, M < i → i ≤ M + Jw → ∀ B : ℝ,
       (∀ t ∈ Set.Icc (tq (i + 1)) (tq i),
-        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1)
+        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1)
           (fun v => truncateTorusHk (Nat.zero_le Kw) (Ur i v t)) ≤ B) →
-      weightedNorm (cK * D.eps (i - 1)) (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1)
+      weightedNorm (cK * D.eps (i - 1)) (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1)
           (fun v => Ur i v (tq i)) ≤ CK * B
 
 /-- Exact type of `weak_passage_comparison`, before any proof ingredients. -/
@@ -851,24 +851,25 @@ def WeakPassageComparisonStatement : Prop :=
       IsOCBandChain α q Λ ζ M D.κ → D.term = M →
     ∀ (Dm : ℕ), 1 + Jw * Nw ≤ Dm →
     ∀ (P : ProvParams) (stage : ℕ → GenStage D ScalarH Dm bw j₀)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root)),
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps)
+        (fun v => ScalarH v.val.root)),
       IsWeakConstruction D P (⟨Nw, Rw, sX, sZ, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0 stage
         →
       (∀ i, M < i → i ≤ M + Jw → IsWeakReadoutLifts i Nw (Jw * Rw) sX sZ (stage i) (CcR i)) →
     ∀ (a : ℝ) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
       IsWeakSolutionOn (streamVel (D.Φ (M + Jw))) (D.κ M) a (a + T₀) f θ →
     ∀ (tq : ℕ → ℝ)
-      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH
-        u.1.root)),
+        u.val.root)),
       IsWeakReduction P φ₀ hφ₀ nW M Jw Kw 0 a (a + T₀) θ stage tq Ur Urw Urk →
       a < tq (M + Jw + 1) →
     ∀ i : ℕ, M < i → i ≤ M + Jw → ∀ (Φ : ℝ) (aU : ℝ → CompIn (stage (i - 1)).comps → Vec 2 → ℝ)
-      (ê : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-      (êw : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 1 (ScalarH v.1.root)),
+      (ê : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+      (êw : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 1 (ScalarH v.val.root)),
       (∀ t ∈ Set.Icc (tq (i + 1)) (a + T₀),
-        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1)
+        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1)
           (fun v => truncateTorusHk (Nat.zero_le Kw) (Ur i v t)) ≤ Φ) →
       (∀ v, ∀ t ∈ Set.Icc (tq i) (a + T₀), IsClassicalRep (Ur (i - 1) v t) (aU t v) Lw) →
       (∀ v, ∀ t ∈ Set.Icc (tq i) (a + T₀),
@@ -878,7 +879,7 @@ def WeakPassageComparisonStatement : Prop :=
               (weakReadoutStep i η₀ (stage i) (stage (i - 1)) (aU t)) v x) →
       (∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc (tq i) (a + T₀))),
         truncateTorusHk (Nat.le_succ 0) (êw v t) = ê v t) →
-      strongEnergy 1 (D.κ M) (fun v => weakMass D Nw Jw η₀ v.1) (tq i) (a + T₀) ê êw ≤
+      strongEnergy 1 (D.κ M) (fun v => weakMass D Nw Jw η₀ v.val) (tq i) (a + T₀) ê êw ≤
         ENNReal.ofReal (CK * D.eps M ^ (Pw + 2 * q ^ Jw + 1) * Φ)
 
 /-- `weak_passage_comparison` at the given carrier constants; the statement
@@ -906,24 +907,25 @@ def WeakPassageComparisonAt (CHw Υw : ℝ) : Prop :=
       IsOCBandChain α q Λ ζ M D.κ → D.term = M →
     ∀ (Dm : ℕ), 1 + Jw * Nw ≤ Dm →
     ∀ (P : ProvParams) (stage : ℕ → GenStage D ScalarH Dm bw j₀)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root)),
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps)
+        (fun v => ScalarH v.val.root)),
       IsWeakConstruction D P (⟨Nw, Rw, sX, sZ, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0 stage
         →
       (∀ i, M < i → i ≤ M + Jw → IsWeakReadoutLifts i Nw (Jw * Rw) sX sZ (stage i) (CcR i)) →
     ∀ (a : ℝ) (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
       IsWeakSolutionOn (streamVel (D.Φ (M + Jw))) (D.κ M) a (a + T₀) f θ →
     ∀ (tq : ℕ → ℝ)
-      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+      (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+      (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ → TorusHk (Kw + Dm - 1) (ScalarH
-        u.1.root)),
+        u.val.root)),
       IsWeakReduction P φ₀ hφ₀ nW M Jw Kw 0 a (a + T₀) θ stage tq Ur Urw Urk →
       a < tq (M + Jw + 1) →
     ∀ i : ℕ, M < i → i ≤ M + Jw → ∀ (Φ : ℝ) (aU : ℝ → CompIn (stage (i - 1)).comps → Vec 2 → ℝ)
-      (ê : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-      (êw : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 1 (ScalarH v.1.root)),
+      (ê : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+      (êw : ∀ v : CompIn (stage i).comps, ℝ → TorusHk 1 (ScalarH v.val.root)),
       (∀ t ∈ Set.Icc (tq (i + 1)) (a + T₀),
-        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1)
+        weightedNorm 1 (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1)
           (fun v => truncateTorusHk (Nat.zero_le Kw) (Ur i v t)) ≤ Φ) →
       (∀ v, ∀ t ∈ Set.Icc (tq i) (a + T₀), IsClassicalRep (Ur (i - 1) v t) (aU t v) Lw) →
       (∀ v, ∀ t ∈ Set.Icc (tq i) (a + T₀),
@@ -933,7 +935,7 @@ def WeakPassageComparisonAt (CHw Υw : ℝ) : Prop :=
               (weakReadoutStep i η₀ (stage i) (stage (i - 1)) (aU t)) v x) →
       (∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc (tq i) (a + T₀))),
         truncateTorusHk (Nat.le_succ 0) (êw v t) = ê v t) →
-      strongEnergy 1 (D.κ M) (fun v => weakMass D Nw Jw η₀ v.1) (tq i) (a + T₀) ê êw ≤
+      strongEnergy 1 (D.κ M) (fun v => weakMass D Nw Jw η₀ v.val) (tq i) (a + T₀) ê êw ≤
         ENNReal.ofReal (CK * D.eps M ^ (Pw + 2 * q ^ Jw + 1) * Φ)
 
 /-- Requests fixed before any level, data, stage or solution. -/
@@ -1030,12 +1032,12 @@ structure WeakPassageRun {plan : WeakPassagePlan} {B : WeakCoefficientBase}
   /-- The sequence of quiet times used by the reduction. -/
   tq : ℕ → ℝ
   /-- The Sobolev value curves of the reduced stage components. -/
-  Ur : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.1.root)
+  Ur : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)
   /-- The one-order-higher Sobolev curves providing the weak gradients. -/
-  Urw : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root)
+  Urw : (i : ℕ) → ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)
   /-- The high-order input curves indexed by source and target components and kernel edges. -/
   Urk : (i : ℕ) → ∀ v u (_ : (c.stage i).fam.Γ v u),
-    ℝ → TorusHk (R.Kw + c.Dm - 1) (ScalarH u.1.root)
+    ℝ → TorusHk (R.Kw + c.Dm - 1) (ScalarH u.val.root)
   reduction : IsWeakReduction c.P A.φ₀ A.hφ₀ R.nW c.M A.Jw R.Kw 0 a (a + A.T₀)
     θ c.stage tq Ur Urw Urk
 

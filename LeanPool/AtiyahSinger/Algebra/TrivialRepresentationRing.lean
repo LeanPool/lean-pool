@@ -80,7 +80,7 @@ theorem representation_eq_intCast_dimension_of_subsingleton
   have h : AddMonoidHom.id (RepresentationGrothendieckGroup G) =
       (Int.castAddHom (RepresentationGrothendieckGroup G)).comp (representationDimension G) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact hgen
   exact DFunLike.congr_fun h x
 

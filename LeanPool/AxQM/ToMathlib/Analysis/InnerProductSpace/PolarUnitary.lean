@@ -115,7 +115,7 @@ theorem exists_mem_unitary_eq_comp_absoluteValue :
     { toLinearMap := A.polarPart.toLinearMap.domRestrict S
       norm_map' := hnm }
   set W : E ≃ₗᵢ[𝕜] E := (L.extend).toLinearIsometryEquiv rfl with hW
-  refine ⟨Unitary.linearIsometryEquiv.symm W, (Unitary.linearIsometryEquiv.symm W).2, ?_⟩
+  refine ⟨Unitary.linearIsometryEquiv.symm W, (Unitary.linearIsometryEquiv.symm W).property, ?_⟩
   have hkey : ∀ x : E,
       (Unitary.linearIsometryEquiv.symm W : E →L[𝕜] E) (A.absoluteValue x) = A x := by
     intro x

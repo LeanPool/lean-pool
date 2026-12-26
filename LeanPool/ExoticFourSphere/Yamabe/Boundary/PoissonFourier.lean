@@ -52,7 +52,7 @@ private def lift (f : ℝ → ℝ) : AddCircle (1 : ℝ) → ℂ :=
 
 /-- Coeff defined by `fourierCoeff (lift f) n`. -/
 def coeff (f : ℝ → ℝ) (n : ℤ) : ℂ :=
-  fourierCoeff (lift f) n
+  AddCircle.fourierCoeff (lift f) n
 
 private lemma lift_ct (hf : Cut f) : Continuous (lift f) := by
   apply AddCircle.liftIoc_continuous _
@@ -64,8 +64,8 @@ private lemma lift_coe {t} (ht : t ∈ Ioc a (a + 1)) :
   AddCircle.liftIoc_coe_apply ht
 
 private lemma coeff_int (f) (n) : coeff f n =
-    ∫ t in a..a + 1, fourier (-n) (t : AddCircle (1 : ℝ)) * (f t : ℂ) := by
-  rw [coeff, fourierCoeff_eq_intervalIntegral _ _ a, div_one, one_smul,
+    ∫ t in a..a + 1, AddCircle.fourier (-n) (t : AddCircle (1 : ℝ)) * (f t : ℂ) := by
+  rw [coeff, AddCircle.fourierCoeff_eq_intervalIntegral _ _ a, div_one, one_smul,
       intervalIntegral.integral_of_le (by linarith : a ≤ a + 1),
       intervalIntegral.integral_of_le (by linarith : a ≤ a + 1)]
   exact setIntegral_congr_fun measurableSet_Ioc fun t ht => by rw [lift_coe ht]; rfl
@@ -73,7 +73,7 @@ private lemma coeff_int (f) (n) : coeff f n =
 lemma coeff_neg (f) (n) : coeff f (-n) = conj (coeff f n) := by
   rw [coeff_int, coeff_int, intervalIntegral.integral_of_le (by linarith : a ≤ a + 1),
       intervalIntegral.integral_of_le (by linarith : a ≤ a + 1), ← integral_conj]
-  simp only [fourier_neg, map_mul, Complex.conj_ofReal]
+  simp only [AddCircle.fourier_neg, map_mul, Complex.conj_ofReal]
 
 lemma Cut.coeff_sq (hf : Cut f) :
     HasSum (fun n => ‖coeff f n‖ ^ 2) (∫ t in (-(1/2) : ℝ)..(1/2), f t ^ 2) := by
@@ -83,18 +83,18 @@ lemma Cut.coeff_sq (hf : Cut f) :
     (memLp_two_iff_integrable_sq_norm hc.aestronglyMeasurable).mpr
       ((hc.norm.pow 2).integrableOn_Icc.mono_set Ioc_subset_Icc_self)
   unfold coeff lift
-  simp_rw [fourierCoeff_liftIoc_eq]
+  simp_rw [AddCircle.fourierCoeff_liftIoc_eq]
   change HasSum _ (∫ t in a..(1/2), f t ^ 2)
   rw [← a_add]
-  have h := hasSum_sq_fourierCoeffOn (by linarith : a < a + 1) hm
+  have h := AddCircle.hasSum_sq_fourierCoeffOn (by linarith : a < a + 1) hm
   simpa [g, sq_abs] using h
 
 lemma Cut.coeff_der (hf : Cut f) (n) :
     coeff (deriv f) n = ((2 * π * (n : ℝ) : ℝ) : ℂ) * Complex.I * coeff f n := by
-  let e := fun t : ℝ => fourier (-n) (t : AddCircle (1 : ℝ))
+  let e := fun t : ℝ => AddCircle.fourier (-n) (t : AddCircle (1 : ℝ))
   let s := ((2 * π * (n : ℝ) : ℝ) : ℂ) * Complex.I
   have de (t) : HasDerivAt e (-s * e t) t := by
-    convert hasDerivAt_fourier_neg 1 n t using 1
+    convert AddCircle.hasDerivAt_fourier_neg 1 n t using 1
     unfold s e
     push_cast
     ring
@@ -130,15 +130,15 @@ lemma Cut.synth (hf : Cut f) {t : ℝ} (ht : |t| < 1 / 2) :
     HasSum (fun n : ℤ => coeff f n *
       ((Real.cos (2*π*n*t) : ℂ) + (Real.sin (2*π*n*t) : ℂ) * Complex.I)) (f t : ℂ) := by
   let F : C(AddCircle (1 : ℝ), ℂ) := ⟨lift f, lift_ct hf⟩
-  have h := has_pointwise_sum_fourier_series_of_summable (f := F) (coeff_summable hf)
+  have h := AddCircle.hasSum_fourier_series_apply_of_summable (f := F) (coeff_summable hf)
     (t : AddCircle (1 : ℝ))
-  change HasSum (fun n => coeff f n * fourier n (t : AddCircle (1 : ℝ))) (lift f t) at h
+  change HasSum (fun n => coeff f n * AddCircle.fourier n (t : AddCircle (1 : ℝ))) (lift f t) at h
   have ht' : t ∈ Ioc a (a + 1) := by
     rw [a_add]
     exact ⟨(abs_lt.mp ht).1, (abs_lt.mp ht).2.le⟩
   rw [lift_coe ht'] at h
   refine h.congr_fun fun n => ?_
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   push_cast
   rw [← Complex.exp_mul_I]
   congr 2
@@ -147,8 +147,8 @@ lemma Cut.synth (hf : Cut f) {t : ℝ} (ht : |t| < 1 / 2) :
 lemma coeff_add_mul {g h : ℝ → ℝ} (hg : Cut g) (hh : Cut h) {r : ℝ}
     (he : ∀ t, f t = g t + r * h t) (n) :
     coeff f n = coeff g n + (r : ℂ) * coeff h n := by
-  have e : Continuous (fun t : ℝ => fourier (-n) (t : AddCircle (1 : ℝ))) :=
-    continuous_iff_continuousAt.mpr fun t => (hasDerivAt_fourier_neg 1 n t).continuousAt
+  have e : Continuous (fun t : ℝ => AddCircle.fourier (-n) (t : AddCircle (1 : ℝ))) :=
+    continuous_iff_continuousAt.mpr fun t => (AddCircle.hasDerivAt_fourier_neg 1 n t).continuousAt
   rw [coeff_int, coeff_int, coeff_int, ← intervalIntegral.integral_const_mul,
       ← intervalIntegral.integral_add]
   · apply intervalIntegral.integral_congr

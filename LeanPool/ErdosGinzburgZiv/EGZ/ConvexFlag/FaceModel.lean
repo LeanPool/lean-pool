@@ -44,16 +44,16 @@ namespace FaceFlagModel
 /-- The physical point represented by a proper flag point. -/
 def physical {d : ℕ} {P : RationalPolytope d} (A : FaceFlagModel P)
     (q : A.flag.Point) (hq : q ∈ A.proper) : RealCoord d :=
-  (A.properEquiv ⟨q, hq⟩).1
+  (A.properEquiv ⟨q, hq⟩).val
 
 /-- The proper flag point based at the least face containing a physical point. -/
 def lift {d : ℕ} {P : RationalPolytope d} (A : FaceFlagModel P)
     (q : RealCoord d) (hq : q ∈ P.carrier) : A.flag.Point :=
-  (A.properEquiv.symm ⟨q, hq⟩).1
+  (A.properEquiv.symm ⟨q, hq⟩).val
 
 theorem lift_proper {d : ℕ} {P : RationalPolytope d} (A : FaceFlagModel P)
     (q : RealCoord d) (hq : q ∈ P.carrier) : A.lift q hq ∈ A.proper :=
-  (A.properEquiv.symm ⟨q, hq⟩).2
+  (A.properEquiv.symm ⟨q, hq⟩).property
 
 @[simp]
 theorem physical_lift {d : ℕ} {P : RationalPolytope d} (A : FaceFlagModel P)
@@ -267,10 +267,10 @@ noncomputable abbrev faceProper {d : ℕ} (P : RationalPolytope d) :
 def facePhysical {d : ℕ} (P : RationalPolytope d)
     (q : {q : (faceFlag P).Point // q ∈ faceProper P}) :
     {x : RealCoord d // x ∈ P.carrier} := by
-  refine ⟨q.1.val, ?_⟩
+  refine ⟨q.val.val, ?_⟩
   have hq := q.property
-  change RationalPolytope.Face.IsLeastFaceAt P q.1.val q.1.base at hq
-  exact q.1.base.subset_polytope hq.1
+  change RationalPolytope.Face.IsLeastFaceAt P q.val.val q.val.base at hq
+  exact q.val.base.subset_polytope hq.1
 
 /-- Identify proper face-flag points with points of the polytope. -/
 noncomputable def facePhysicalEquiv {d : ℕ} (P : RationalPolytope d) :
@@ -300,9 +300,9 @@ noncomputable def facePhysicalEquiv {d : ℕ} (P : RationalPolytope d) :
         RationalPolytope.Face.exists_isLeastFaceAt P x.property
       let q : (faceFlag P).Point :=
         { base := F
-          val := x.1
+          val := x.val
           val_mem := by
-            change x.1 ∈ F.asPolytope.carrier
+            change x.val ∈ F.asPolytope.carrier
             rw [F.asPolytope_carrier]
             exact hF.1 }
       have hqproper : q ∈ faceProper P := hF

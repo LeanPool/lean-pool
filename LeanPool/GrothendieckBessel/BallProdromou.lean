@@ -772,7 +772,7 @@ theorem toEuclideanLin_apply_eq_sum
     (A : Matrix d d ℝ) (x : EuclideanSpace ℝ d) (i : d) :
     (A.toEuclideanLin x) i = ∑ j, A i j * x j := by
   have h := congrFun (Matrix.ofLp_toLpLin (p := 2) (q := 2) A x) i
-  simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct] at h ⊢
+  simp [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct] at h ⊢
 
 /-- Coordinate quadratic forms are Euclidean inner products against `A.toEuclideanLin`. -/
 theorem realQuadraticForm_euclidean_eq_inner

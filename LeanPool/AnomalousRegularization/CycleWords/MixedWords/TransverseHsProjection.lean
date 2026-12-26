@@ -695,9 +695,8 @@ local instance quietHsDecayMeasure : MeasureSpace UnitAddCircle := instMeasureSp
 theorem quietHs_ext_coeff (x y : ScalarTorusL2)
     (h : ∀ n, mFourierCoeff x n = mFourierCoeff y n) : x = y := by
   apply (mFourierBasis (d := Fin 2)).repr.injective
-  apply Subtype.ext
+  apply lp.ext
   funext n
-  change (mFourierBasis (d := Fin 2)).repr x n = (mFourierBasis (d := Fin 2)).repr y n
   rw [mFourierBasis_repr, mFourierBasis_repr]
   exact h n
 

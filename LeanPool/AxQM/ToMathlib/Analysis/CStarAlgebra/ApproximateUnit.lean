@@ -61,12 +61,12 @@ lemma CFC.concaveOn_one_sub_one_add_inv :
   refine ⟨convex_Ici 0, fun a ha b hb α β hα hβ hαβ ↦ ?_⟩
   simp only [Set.mem_Ici] at ha hb
   -- Lift the inequality to A⁺¹ via inr and use the unital helper.
-  rw [← inr_le_inr_iff]
+  rw [← inr_le_inr_iff ℂ]
   simp only [Unitization.inr_add, Unitization.inr_smul]
   rw [nnreal_cfcₙ_eq_cfc_inr a _, nnreal_cfcₙ_eq_cfc_inr b _,
       nnreal_cfcₙ_eq_cfc_inr (α • a + β • b) _, Unitization.inr_add,
       Unitization.inr_smul, Unitization.inr_smul]
-  rw [← inr_nonneg_iff] at ha hb
+  rw [← inr_nonneg_iff ℂ] at ha hb
   exact CFC.concaveOn_cfc_one_sub_one_add_inv.2 ha hb hα hβ hαβ
 
 /-- The function `x ↦ 1 - (1 + x)⁻¹` (real version) is operator concave on `Set.Ici (0 : A)`. -/

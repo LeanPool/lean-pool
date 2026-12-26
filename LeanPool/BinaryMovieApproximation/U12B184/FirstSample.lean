@@ -136,7 +136,7 @@ open scoped Classical in
 omit [Fintype X] in
 omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
-theorem seen_native [Finite X] (x : X) (n : ℕ) (f : RegularPath X) (pin : f.1 0 = x) :
+theorem seen_native [Finite X] (x : X) (n : ℕ) (f : RegularPath X) (pin : f.val 0 = x) :
     seen x n (wholeMovie f) ↔ ∃ t e,First f 0 (horizon n) x e t := by
   let : Fintype X := Fintype.ofFinite X
   unfold seen
@@ -183,7 +183,7 @@ theorem firstRec_native (x : X) (f : RegularPath X) {T t : ℝ} {e : X} (g : Fir
 open scoped Classical in
 omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
-theorem firstRec_literal_window (x e : X) (f : RegularPath X) (pin : f.1 0 = x)
+theorem firstRec_literal_window (x e : X) (f : RegularPath X) (pin : f.val 0 = x)
     (h : ℝ) (E : Set ℝ) (B : Set (PositiveRay X)) :
     firstRec x (wholeMovie f)∈(E∩Ioo 0 h) ×ˢ ({e} ×ˢ B) ↔
       ∃ t∈E,First f 0 h x e t ∧ wholeAfter t f∈B := by

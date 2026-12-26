@@ -133,7 +133,7 @@ private lemma exists_net
   let A := Plane × {b : ℝ // 0 ≤ b}
   let I := ℕ × Finset A × Finset (L → R)
   let cut (i : I) (a : A) : Cut :=
-    ⟨a.1, a.2 + 1 / (i.1 + 1 : ℝ), add_pos_of_nonneg_of_pos a.2.2 (by positivity)⟩
+    ⟨a.1, a.2 + 1 / (i.1 + 1 : ℝ), add_pos_of_nonneg_of_pos a.2.property (by positivity)⟩
   let dummy : Cut := ⟨0, 1, one_pos⟩
   let U : Ultrafilter I := Ultrafilter.of atTop
   have big (i : I) : ∀ᶠ j in U, i ≤ j := Ultrafilter.of_le _ (eventually_ge_atTop i)

@@ -35,26 +35,26 @@ theorem calibrated_endpoints_confined_to_contact_interval
     let ρ : ℕ → ℝ := fun n => ((d n).1 : ℝ) / (n : ℝ)
     ContinuousOn (fun t : ℝ => g (q t)) (Set.Icc 0 1) →
     (∀ t : ℝ, t ∈ Set.Icc 0 1 →
-      (g (q t) + h.1.1 * t + h.1.2 * (1 - t) = 0 ↔
-        (left.1.1 : ℝ) ≤ t ∧ t ≤ (right.1.1 : ℝ))) →
+      (g (q t) + h.val.1 * t + h.val.2 * (1 - t) = 0 ↔
+        (left.val.1 : ℝ) ≤ t ∧ t ≤ (right.val.1 : ℝ))) →
     Tendsto (fun n => lastPassage ω x (d n) / (n : ℝ) - g (q (ρ n)))
       atTop (𝓝 0) →
     Tendsto (fun n =>
       (C x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) +
-        h.1.1 * ((d n).1 : ℝ) + h.1.2 * ((d n).2 : ℝ)) / (n : ℝ))
+        h.val.1 * ((d n).1 : ℝ) + h.val.2 * ((d n).2 : ℝ)) / (n : ℝ))
       atTop (𝓝 0) →
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
-      (left.1.1 : ℝ) - ε < ρ n ∧ ρ n < (right.1.1 : ℝ) + ε := by
+      (left.val.1 : ℝ) - ε < ρ n ∧ ρ n < (right.val.1 : ℝ) + ε := by
   intro q ρ hcontinuous hcontact hpassage hendpoint
   let q₀ : ℝ → Quadrant := q
   let ρ₀ : ℕ → ℝ := ρ
   let gap : ℝ → ℝ := fun t =>
-    g (q₀ t) + h.1.1 * t + h.1.2 * (1 - t)
+    g (q₀ t) + h.val.1 * t + h.val.2 * (1 - t)
   let passageError : ℕ → ℝ := fun n =>
     lastPassage ω x (d n) / (n : ℝ) - g (q₀ (ρ₀ n))
   let endpointError : ℕ → ℝ := fun n =>
     (C x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) +
-      h.1.1 * ((d n).1 : ℝ) + h.1.2 * ((d n).2 : ℝ)) / (n : ℝ)
+      h.val.1 * ((d n).1 : ℝ) + h.val.2 * ((d n).2 : ℝ)) / (n : ℝ)
   have hcalibrated (n : ℕ) :
       lastPassage ω x (d n) = C x (x + (((d n).1 : ℤ), ((d n).2 : ℤ))) := by
     have hpath := calibrated_path_weight_eq_and_maximizing
@@ -106,21 +106,21 @@ theorem calibrated_endpoints_confined_to_contact_interval
       nlinarith
     exact ⟨hlow, hupp⟩
   have hgapContinuous : ContinuousOn gap (Set.Icc 0 1) := by
-    have hlinearFirst : ContinuousOn (fun t : ℝ => h.1.1 * t) (Set.Icc 0 1) := by
+    have hlinearFirst : ContinuousOn (fun t : ℝ => h.val.1 * t) (Set.Icc 0 1) := by
       fun_prop
     have hlinearSecond :
-        ContinuousOn (fun t : ℝ => h.1.2 * (1 - t)) (Set.Icc 0 1) := by
+        ContinuousOn (fun t : ℝ => h.val.2 * (1 - t)) (Set.Icc 0 1) := by
       fun_prop
     have hcontinuousQ : ContinuousOn (fun t : ℝ => g (q₀ t)) (Set.Icc 0 1) := by
       simpa [q₀] using hcontinuous
     change ContinuousOn
-      (fun t : ℝ => (g (q₀ t) + h.1.1 * t) + h.1.2 * (1 - t)) (Set.Icc 0 1)
+      (fun t : ℝ => (g (q₀ t) + h.val.1 * t) + h.val.2 * (1 - t)) (Set.Icc 0 1)
     exact (hcontinuousQ.add hlinearFirst).add hlinearSecond
   intro ε hε
   let bad : Set ℝ :=
-    Set.Icc 0 1 ∩ (Set.Iic ((left.1.1 : ℝ) - ε) ∪ Set.Ici ((right.1.1 : ℝ) + ε))
+    Set.Icc 0 1 ∩ (Set.Iic ((left.val.1 : ℝ) - ε) ∪ Set.Ici ((right.val.1 : ℝ) + ε))
   have hbadClosed :
-      IsClosed (Set.Iic ((left.1.1 : ℝ) - ε) ∪ Set.Ici ((right.1.1 : ℝ) + ε)) :=
+      IsClosed (Set.Iic ((left.val.1 : ℝ) - ε) ∪ Set.Ici ((right.val.1 : ℝ) + ε)) :=
     isClosed_Iic.union isClosed_Ici
   have hbadCompact : IsCompact bad := by
     dsimp [bad]
@@ -133,23 +133,23 @@ theorem calibrated_endpoints_confined_to_contact_interval
     have hrho := hrho_mem n hn
     have hrhoNotBad : ρ₀ n ∉ bad := by rw [hbadEmpty]; simp
     have hrhoNotExterior :
-        ρ₀ n ∉ Set.Iic ((left.1.1 : ℝ) - ε) ∪ Set.Ici ((right.1.1 : ℝ) + ε) := by
+        ρ₀ n ∉ Set.Iic ((left.val.1 : ℝ) - ε) ∪ Set.Ici ((right.val.1 : ℝ) + ε) := by
       intro hext
       exact hrhoNotBad ⟨hrho, hext⟩
     simpa only [Set.mem_union, Set.mem_Iic, Set.mem_Ici, not_or, not_le] using hrhoNotExterior
-  · have hbadNonempty : bad.Nonempty := Set.nonempty_iff_ne_empty.mpr hbadEmpty
+  · have hbadNonempty : bad.Nonempty := Set.ne_empty_iff_nonempty.mpr hbadEmpty
     obtain ⟨t, htbad, hminimum⟩ := hbadCompact.exists_isMinOn hbadNonempty hbadAbsContinuous
     have hgapNe : gap t ≠ 0 := by
       intro hzero
       have hcontactAtT := (hcontact t htbad.1).mp hzero
       have hbadExterior :
-          t ≤ (left.1.1 : ℝ) - ε ∨ (right.1.1 : ℝ) + ε ≤ t := by
+          t ≤ (left.val.1 : ℝ) - ε ∨ (right.val.1 : ℝ) + ε ≤ t := by
         simpa only [Set.mem_union, Set.mem_Iic, Set.mem_Ici] using htbad.2
       rcases hbadExterior with hleft | hright
-      · have hlt : t < (left.1.1 : ℝ) :=
+      · have hlt : t < (left.val.1 : ℝ) :=
           lt_of_le_of_lt hleft (sub_lt_self _ hε)
         exact (not_lt_of_ge hcontactAtT.1) hlt
-      · have hlt : (right.1.1 : ℝ) < t :=
+      · have hlt : (right.val.1 : ℝ) < t :=
           lt_of_lt_of_le (lt_add_of_pos_right _ hε) hright
         exact (not_lt_of_ge hcontactAtT.2) hlt
     have hminimumPositive : 0 < |gap t| := abs_pos.mpr hgapNe
@@ -160,7 +160,7 @@ theorem calibrated_endpoints_confined_to_contact_interval
     by_contra hband
     have hrhoBad : ρ₀ n ∈ bad := by
       change ρ₀ n ∈ Set.Icc 0 1 ∩
-        (Set.Iic ((left.1.1 : ℝ) - ε) ∪ Set.Ici ((right.1.1 : ℝ) + ε))
+        (Set.Iic ((left.val.1 : ℝ) - ε) ∪ Set.Ici ((right.val.1 : ℝ) + ε))
       refine ⟨hrho, ?_⟩
       simp only [Set.mem_union, Set.mem_Iic, Set.mem_Ici]
       rcases not_and_or.mp hband with hleft | hright

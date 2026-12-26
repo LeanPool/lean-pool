@@ -45,7 +45,7 @@ def bdeg (β : σ → ι) (m : σ →₀ ℕ) (i : ι) : ℕ := ∑ s, if β s =
 omit [DecidableEq σ] in
 theorem bdeg_add (β : σ → ι) (m n : σ →₀ ℕ) (i : ι) :
     bdeg β (m + n) i = bdeg β m i + bdeg β n i := by
-  simp only [bdeg, Finsupp.add_apply, ← Finset.sum_add_distrib]
+  simp only [bdeg, add_apply, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun s _ => by split_ifs <;> simp
 
 omit [DecidableEq σ] in

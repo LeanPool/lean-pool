@@ -50,7 +50,7 @@ def groupMatrixHom : AddMonoidAlgebra (ZMod 2) G →+* Matrix G G (ZMod 2) where
     ext i j
     change (AddMonoidAlgebra.single (0 : G) (1 : ZMod 2)).coeff (i - j) =
       (1 : Matrix G G (ZMod 2)) i j
-    simp [Matrix.one_apply, Finsupp.single_apply, sub_eq_zero, eq_comm]
+    simp [Matrix.one_apply, Finsupp.single_apply, sub_eq_zero]
   map_mul' := groupMatrix_mul
   map_zero' := by simp [groupMatrix]
   map_add' := fun z w => by

@@ -540,7 +540,7 @@ theorem exists_subseq_tendstoUniformlyOn_of_modulus {X : Type*} [MetricSpace X]
     refine ⟨δ, hδ, ?_⟩
     rintro x hx ⟨F, n, rfl⟩
     have hdx : dist (x : X) (x₀ : X) < δ := hx
-    have hbound := hd n (x₀ : X) x₀.2 (x : X) x.2 (by rwa [dist_comm] at hdx)
+    have hbound := hd n (x₀ : X) x₀.property (x : X) x.property (by rwa [dist_comm] at hdx)
     have hrw : dist ((fb n : ↥S → ℝ) x₀) ((fb n : ↥S → ℝ) x) = |f n (x₀ : X) - f n (x : X)| := by
       rw [hfbcoe]
       exact Real.dist_eq _ _
@@ -551,7 +551,7 @@ theorem exists_subseq_tendstoUniformlyOn_of_modulus {X : Type*} [MetricSpace X]
   have hin_s : ∀ (F : ↥S →ᵇ ℝ) (x : ↥S), F ∈ Set.range fb → F x ∈ Metric.closedBall (0 : ℝ) M := by
     rintro F x ⟨n, rfl⟩
     rw [Metric.mem_closedBall, Real.dist_eq, sub_zero]
-    exact hbdd n (x : X) x.2
+    exact hbdd n (x : X) x.property
   have hcompact : IsCompact (closure (Set.range fb)) :=
     BoundedContinuousFunction.arzela_ascoli (Metric.closedBall (0 : ℝ) M)
       (isCompact_closedBall _ _) (Set.range fb) hin_s hEqui
@@ -564,7 +564,7 @@ theorem exists_subseq_tendstoUniformlyOn_of_modulus {X : Type*} [MetricSpace X]
     rw [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe]
     intro u hu
     filter_upwards [h1 u hu] with n hn x
-    simpa [hg, hfbcoe, Set.domRestrict_eq, x.2] using hn x
+    simpa [hg, hfbcoe, Set.domRestrict_eq, x.property] using hn x
   exact ⟨φ, hφmono, g,
     huniform.continuousOn (Filter.Eventually.frequently
       (Filter.Eventually.of_forall fun n => hcont (φ n))), huniform⟩
@@ -672,57 +672,57 @@ theorem exists_subseq_tendstoUniformlyOn_forall {X : Type*} (S : ℕ → Set X) 
   classical
   have hstep' : ∀ (j : ℕ) (g : {h : ℕ → ℕ // StrictMono h}),
       ∃ g' : {h : ℕ → ℕ // StrictMono h}, ∃ w : X → ℝ,
-        TendstoUniformlyOn (fun n => f (g.1 (g'.1 n))) w atTop (S j) := by
+        TendstoUniformlyOn (fun n => f (g.val (g'.val n))) w atTop (S j) := by
     intro j g
-    obtain ⟨g', hg', w, hw⟩ := hstep j g.1 g.2
+    obtain ⟨g', hg', w, hw⟩ := hstep j g.val g.property
     exact ⟨⟨g', hg'⟩, w, hw⟩
   choose rho w hw using hstep'
   obtain ⟨Psi, hPsisucc⟩ :
       ∃ P : ℕ → {h : ℕ → ℕ // StrictMono h},
-        ∀ k, (P (k + 1)).1 = (P k).1 ∘ (rho k (P k)).1 :=
+        ∀ k, (P (k + 1)).val = (P k).val ∘ (rho k (P k)).val :=
     ⟨fun j => Nat.rec (motive := fun _ => {h : ℕ → ℕ // StrictMono h})
       ⟨fun n => n, strictMono_id⟩
-      (fun k p => ⟨p.1 ∘ (rho k p).1, p.2.comp (rho k p).2⟩) j, fun _ => rfl⟩
+      (fun k p => ⟨p.val ∘ (rho k p).val, p.property.comp (rho k p).property⟩) j, fun _ => rfl⟩
   have hconv : ∀ j,
-      TendstoUniformlyOn (fun n => f ((Psi (j + 1)).1 n)) (w j (Psi j)) atTop (S j) := by
+      TendstoUniformlyOn (fun n => f ((Psi (j + 1)).val n)) (w j (Psi j)) atTop (S j) := by
     intro j
     have h := hw j (Psi j)
-    have heq : (fun n => f ((Psi (j + 1)).1 n))
-        = fun n => f ((Psi j).1 ((rho j (Psi j)).1 n)) := by
+    have heq : (fun n => f ((Psi (j + 1)).val n))
+        = fun n => f ((Psi j).val ((rho j (Psi j)).val n)) := by
       funext n
       rw [hPsisucc j]
       rfl
     rw [heq]
     exact h
   have hnest : ∀ j m, j ≤ m → ∃ κ : ℕ → ℕ, StrictMono κ ∧
-      ∀ n, (Psi (m + 1)).1 n = (Psi (j + 1)).1 (κ n) := by
+      ∀ n, (Psi (m + 1)).val n = (Psi (j + 1)).val (κ n) := by
     intro j m hjm
     induction m, hjm using Nat.le_induction with
     | base => exact ⟨fun n => n, strictMono_id, fun _ => rfl⟩
     | succ m hm ih =>
         obtain ⟨κ, hκ, hκeq⟩ := ih
-        refine ⟨fun n => κ ((rho (m + 1) (Psi (m + 1))).1 n),
-          hκ.comp (rho (m + 1) (Psi (m + 1))).2, fun n => ?_⟩
+        refine ⟨fun n => κ ((rho (m + 1) (Psi (m + 1))).val n),
+          hκ.comp (rho (m + 1) (Psi (m + 1))).property, fun n => ?_⟩
         rw [hPsisucc (m + 1)]
         exact hκeq _
-  have hφmono : StrictMono (fun n => (Psi (n + 1)).1 n) := by
+  have hφmono : StrictMono (fun n => (Psi (n + 1)).val n) := by
     refine strictMono_nat_of_lt_succ fun n => ?_
-    have h1 : (Psi (n + 1 + 1)).1 (n + 1)
-        = (Psi (n + 1)).1 ((rho (n + 1) (Psi (n + 1))).1 (n + 1)) := by
+    have h1 : (Psi (n + 1 + 1)).val (n + 1)
+        = (Psi (n + 1)).val ((rho (n + 1) (Psi (n + 1))).val (n + 1)) := by
       rw [hPsisucc (n + 1)]
       rfl
-    have h2 : n + 1 ≤ (rho (n + 1) (Psi (n + 1))).1 (n + 1) :=
-      (rho (n + 1) (Psi (n + 1))).2.le_apply
-    have h3 : (Psi (n + 1)).1 (n + 1)
-        ≤ (Psi (n + 1)).1 ((rho (n + 1) (Psi (n + 1))).1 (n + 1)) := (Psi (n + 1)).2.monotone h2
-    have h4 : (Psi (n + 1)).1 n < (Psi (n + 1)).1 (n + 1) :=
-      (Psi (n + 1)).2 (Nat.lt_succ_self n)
-    change (Psi (n + 1)).1 n < (Psi (n + 1 + 1)).1 (n + 1)
+    have h2 : n + 1 ≤ (rho (n + 1) (Psi (n + 1))).val (n + 1) :=
+      (rho (n + 1) (Psi (n + 1))).property.le_apply
+    have h3 : (Psi (n + 1)).val (n + 1)
+        ≤ (Psi (n + 1)).val ((rho (n + 1) (Psi (n + 1))).val (n + 1)) := (Psi (n + 1)).property.monotone h2
+    have h4 : (Psi (n + 1)).val n < (Psi (n + 1)).val (n + 1) :=
+      (Psi (n + 1)).property (Nat.lt_succ_self n)
+    change (Psi (n + 1)).val n < (Psi (n + 1 + 1)).val (n + 1)
     rw [h1]
     exact lt_of_lt_of_le h4 h3
-  refine ⟨fun n => (Psi (n + 1)).1 n, hφmono,
-    fun x => limUnder atTop fun n => f ((Psi (n + 1)).1 n) x, fun j => ?_⟩
-  have hmain : TendstoUniformlyOn (fun n => f ((Psi (n + 1)).1 n)) (w j (Psi j)) atTop (S j) := by
+  refine ⟨fun n => (Psi (n + 1)).val n, hφmono,
+    fun x => limUnder atTop fun n => f ((Psi (n + 1)).val n) x, fun j => ?_⟩
+  have hmain : TendstoUniformlyOn (fun n => f ((Psi (n + 1)).val n)) (w j (Psi j)) atTop (S j) := by
     intro u hu
     have h := hconv j u hu
     rw [eventually_atTop] at h ⊢
@@ -734,11 +734,11 @@ theorem exists_subseq_tendstoUniformlyOn_forall {X : Type*} (S : ℕ → Set X) 
     have hstepN := hN (κ n) hNn
     intro x hx
     have h2 := hstepN x hx
-    change (w j (Psi j) x, f ((Psi (n + 1)).1 n) x) ∈ u
+    change (w j (Psi j) x, f ((Psi (n + 1)).val n) x) ∈ u
     rw [hκeq n]
     exact h2
   refine hmain.congr_right fun x hx => ?_
-  have hpt : Tendsto (fun n => f ((Psi (n + 1)).1 n) x) atTop (𝓝 (w j (Psi j) x)) :=
+  have hpt : Tendsto (fun n => f ((Psi (n + 1)).val n) x) atTop (𝓝 (w j (Psi j) x)) :=
     hmain.tendsto_at hx
   exact hpt.limUnder_eq.symm
 

@@ -145,7 +145,7 @@ theorem lift_pair_lists (pointed : PointedAt p μ) (reflects :
   have hs : #(M.bIdx ⊕ β) < μ := by
     have : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (p.arity _ M.X)).symm
     exact WorkingScheme.sum_mk_lt_of_lt (C.W.eligible_infinite μ M.hμ)
-      ((lt_aleph0_of_finite _).trans_le (C.W.eligible_infinite μ M.hμ)) hc
+      ((mk_lt_aleph0 _).trans_le (C.W.eligible_infinite μ M.hμ)) hc
   have joint : SameGaloisType src.toProj t e e := by
     let m := asTuple (G.pair A).incl (G.pair A).incl_arrow (seqJoint (G.pair A).b c)
     have margFull := infra_82_mark_type_iso_general G.src p it.commutesWithIso M N rfl

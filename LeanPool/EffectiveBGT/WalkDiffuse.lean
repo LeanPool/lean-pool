@@ -53,7 +53,7 @@ theorem diffusion_impossible {L u m : ℕ} (hm : 0 < m) (eL : L = 2 ^ m)
     refine (Nat.cast_le.mpr vol).trans ?_
     have e : (2 : ℝ) ≤ Real.exp 1 := by linarith only [Real.add_one_le_exp 1]
     rw [Nat.cast_pow, eL, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul, ← Nat.cast_mul,
-      ← mul_one (↑(m * u) : ℝ), Real.exp_nat_mul]
+      ← mul_one (↑(m * u) : ℝ), Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by norm_num) e _
   obtain ⟨i, hi, h⟩ := P.entropy_scale hm cap
   let n := L ^ entropyScaleExponent * 2 ^ i

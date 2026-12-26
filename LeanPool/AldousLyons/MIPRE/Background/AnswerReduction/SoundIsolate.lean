@@ -105,7 +105,7 @@ def arQ1 (r : Role) (i : Fin 5) (x : Fin (V.sampler.dim n) → 𝔽₂)
 `ans1`; a failed parse reads as the zero point answer. -/
 def readAns1 (i : Fin 5) (q : LIDT.CL.Question (Fq P hk) P.m) (a : Verifier.Answers B) :
     LIDT.CL.Answer (Fq P hk) P.m dPcp 1 :=
-  ans1 ((parse (fld P hk) (i.castSucc, q.ty) a.1).getD (.inl (.values 0)))
+  ans1 ((parse (fld P hk) (i.castSucc, q.ty) a.val).getD (.inl (.values 0)))
 
 /-- **The per-seed low-degree strategy** of copy `i ≤ 5` at role `r` and oracle half `y`: the
 typed strategy played through `arQ1` and `readAns1`, both players at role `r`. At the seed `x₀` of
@@ -127,8 +127,8 @@ theorem copy_accepts {r : Role} {i : Fin 5} (hr : LDStep r i) (x₀ : Fin (V.sam
     LIDT.CL.accepts hm (sm.question hm sm.tyA) (sm.question hm sm.tyB) (readAns1 P hk B i
       (sm.question hm sm.tyA) a) (readAns1 P hk B i (sm.question hm sm.tyB) b) = true := by
   obtain ⟨u, v, hu, hv, hacc⟩ := accepts_of_typedPred V n P hk S S' check h
-  have hu' : parse (fld P hk) (i.castSucc, (sm.question hm sm.tyA).ty) a.1 = some u := hu
-  have hv' : parse (fld P hk) (i.castSucc, (sm.question hm sm.tyB).ty) b.1 = some v := hv
+  have hu' : parse (fld P hk) (i.castSucc, (sm.question hm sm.tyA).ty) a.val = some u := hu
+  have hv' : parse (fld P hk) (i.castSucc, (sm.question hm sm.tyB).ty) b.val = some v := hv
   simp only [readAns1, hu', hv', Option.getD_some]
   simp only [decodeQ, arQ1, oraclePart_append, pcpPart_append] at hacc
   have hc := cl_accepts_of_accepts S S' check hr _ _ hacc
@@ -301,7 +301,7 @@ def arQ6 (r : Role) (x : Fin (V.sampler.dim n) → 𝔽₂) (q : LIDT.CL.Questio
 read by `ans6`. -/
 def readAns6 (q : LIDT.CL.Question (Fq P hk) P.m') (a : Verifier.Answers B) :
     LIDT.CL.Answer (Fq P hk) P.m' dPcp (P.m' + 6) :=
-  ans6 ((parse (fld P hk) ((5 : Fin 6), q.ty) a.1).getD (.inr (.values 0)))
+  ans6 ((parse (fld P hk) ((5 : Fin 6), q.ty) a.val).getD (.inr (.values 0)))
 
 /-- **The per-seed simultaneous low-degree strategy** of the sixth copy at oracle half `y`: the
 typed strategy played through `arQ6` and `readAns6`, both players oracles. -/
@@ -320,8 +320,8 @@ theorem copy6_accepts (x₀ : Fin (V.sampler.dim n) → 𝔽₂) (sm : LIDT.CL.S
       (readAns6 P hk B (sm.question hm' sm.tyA) a)
       (readAns6 P hk B (sm.question hm' sm.tyB) b) = true := by
   obtain ⟨u, v, hu, hv, hacc⟩ := accepts_of_typedPred V n P hk S S' check h
-  have hu' : parse (fld P hk) ((5 : Fin 6), (sm.question hm' sm.tyA).ty) a.1 = some u := hu
-  have hv' : parse (fld P hk) ((5 : Fin 6), (sm.question hm' sm.tyB).ty) b.1 = some v := hv
+  have hu' : parse (fld P hk) ((5 : Fin 6), (sm.question hm' sm.tyA).ty) a.val = some u := hu
+  have hv' : parse (fld P hk) ((5 : Fin 6), (sm.question hm' sm.tyB).ty) b.val = some v := hv
   simp only [readAns6, hu', hv', Option.getD_some]
   simp only [decodeQ, arQ6, oraclePart_append, pcpPart_append] at hacc
   have hc := cl_accepts_of_accepts6 S S' check (i := 5) rfl _ _ hacc

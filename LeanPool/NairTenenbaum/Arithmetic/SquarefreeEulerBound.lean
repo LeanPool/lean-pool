@@ -23,18 +23,18 @@ namespace NairTenenbaum
 open Finset Real
 
 theorem prime_finset_sum_le_tsum (a : ℕ → ℝ) (ha : ∀ p, p.Prime → 0 ≤ a p)
-    (hs : Summable (fun p : Nat.Primes => a p.1)) (S : Finset ℕ)
-    (hS : ∀ p ∈ S, p.Prime) : (∑ p ∈ S, a p) ≤ ∑' p : Nat.Primes, a p.1 := by
+    (hs : Summable (fun p : Nat.Primes => a p.val)) (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime) : (∑ p ∈ S, a p) ≤ ∑' p : Nat.Primes, a p.val := by
   classical
-  let e : S → Nat.Primes := fun p => ⟨p.1, hS p.1 p.2⟩
+  let e : S → Nat.Primes := fun p => ⟨p.val, hS p.val p.property⟩
   let P : Finset Nat.Primes := S.attach.image e
-  have H := hs.sum_le_tsum P (fun p _ => ha p.1 p.2)
-  have hsum : (∑ p ∈ P, a p.1) = ∑ p ∈ S, a p := by
-    change (∑ p ∈ S.attach.image e, a p.1) = _
+  have H := hs.sum_le_tsum P (fun p _ => ha p.val p.property)
+  have hsum : (∑ p ∈ P, a p.val) = ∑ p ∈ S, a p := by
+    change (∑ p ∈ S.attach.image e, a p.val) = _
     rw [sum_image]
     · exact S.sum_attach a
     · intro p _ r _ h
-      exact Subtype.ext (show (p : ℕ) = (r : ℕ) from congrArg (fun x : Nat.Primes => x.1) h)
+      exact Subtype.ext (show (p : ℕ) = (r : ℕ) from congrArg (fun x : Nat.Primes => x.val) h)
   rwa [hsum] at H
 
 /-- The product of the primes in a finite support. -/
@@ -69,12 +69,12 @@ theorem squarefreePrimeProduct_sum_le_prod {a : ℕ → ℝ} (ha : ∀ p, p.Prim
     exact prod_nonneg fun p hp => ha p (hS p (mem_powerset.mp hU hp))
 
 theorem summable_and_tsum_squarefreePrimeProduct_le_exp {a : ℕ → ℝ}
-    (ha : ∀ p, p.Prime → 0 ≤ a p) (hs : Summable (fun p : Nat.Primes => a p.1)) :
+    (ha : ∀ p, p.Prime → 0 ≤ a p) (hs : Summable (fun p : Nat.Primes => a p.val)) :
     Summable (squarefreePrimeProduct a) ∧
-      (∑' n, squarefreePrimeProduct a n) ≤ Real.exp (∑' p : Nat.Primes, a p.1) := by
+      (∑' n, squarefreePrimeProduct a n) ≤ Real.exp (∑' p : Nat.Primes, a p.val) := by
   classical
   have hbound (T : Finset ℕ) :
-      (∑ n ∈ T, squarefreePrimeProduct a n) ≤ Real.exp (∑' p : Nat.Primes, a p.1) := by
+      (∑ n ∈ T, squarefreePrimeProduct a n) ≤ Real.exp (∑' p : Nat.Primes, a p.val) := by
     let S := T.biUnion Nat.primeFactors
     have hS : ∀ p ∈ S, p.Prime := by
       intro p hp

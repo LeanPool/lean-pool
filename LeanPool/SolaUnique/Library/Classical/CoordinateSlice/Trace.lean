@@ -460,8 +460,8 @@ theorem S1_main {β : Type*} [MeasurableSpace β] {ν : Measure β} [SigmaFinite
     hG.mono' (hV_sm.comp_measurable (measurable_const.prodMk measurable_id)).aestronglyMeasurable
       (by filter_upwards [hgood] with y hy; exact hVb y hy t)
   have hUint : ∀ t, Integrable (fun y => c y + V t y) ν := fun t => hc.add (hVint t)
-  let Uf : Icc a b → Lp ℝ 1 ν := fun t => (memLp_one_iff_integrable.2 (hUint t.1)).toLp _
-  have hUf : ∀ t : Icc a b, ⇑(Uf t) =ᵐ[ν] fun y => c y + V t.1 y := fun t =>
+  let Uf : Icc a b → Lp ℝ 1 ν := fun t => (memLp_one_iff_integrable.2 (hUint t.val)).toLp _
+  have hUf : ∀ t : Icc a b, ⇑(Uf t) =ᵐ[ν] fun y => c y + V t.val y := fun t =>
     MemLp.coeFn_toLp _
   -- the modulus of continuity `Φ`
   set k : ℝ → ℝ := fun r => ∫ y, ‖g (r, y)‖ ∂ν with hk_def
@@ -480,15 +480,15 @@ theorem S1_main {β : Type*} [MeasurableSpace β] {ν : Measure β} [SigmaFinite
     rw [← integral_prod_symm _ (hJQ t), integral_prod _ (hJQ t)]
     refine integral_congr_ae (ae_of_all _ fun r => ?_)
     by_cases hr : r ≤ t <;> simp [Set.indicator, hr, k]
-  have hincr : ∀ s t : Icc a b, s.1 ≤ t.1 → ‖Uf t - Uf s‖ ≤ Φ t.1 - Φ s.1 := by
+  have hincr : ∀ s t : Icc a b, s.val ≤ t.val → ‖Uf t - Uf s‖ ≤ Φ t.val - Φ s.val := by
     intro s t hst
     rw [L1.norm_eq_integral_norm, ← hJΦ, ← hJΦ,
-      ← integral_sub ((hJQ t.1).integral_prod_right) ((hJQ s.1).integral_prod_right)]
+      ← integral_sub ((hJQ t.val).integral_prod_right) ((hJQ s.val).integral_prod_right)]
     refine integral_mono_ae (L1.integrable_coeFn _).norm
-      (((hJQ t.1).integral_prod_right).sub ((hJQ s.1).integral_prod_right)) ?_
+      (((hJQ t.val).integral_prod_right).sub ((hJQ s.val).integral_prod_right)) ?_
     filter_upwards [Lp.coeFn_sub (Uf t) (Uf s), hUf t, hUf s, hgood] with y h1 h2 h3 hy
     rw [h1, Pi.sub_apply, h2, h3,
-      show c y + V t.1 y - (c y + V s.1 y) = V t.1 y - V s.1 y by ring, hVdiff s.1 t.1 y hy]
+      show c y + V t.val y - (c y + V s.val y) = V t.val y - V s.val y by ring, hVdiff s.val t.val y hy]
     refine (norm_integral_le_integral_norm _).trans (le_of_eq ?_)
     rw [integral_congr_ae (ae_of_all _ fun r => S1_norm_indicator_sub_eq hst _ r),
       integral_sub (hy.norm.indicator measurableSet_Iic) (hy.norm.indicator measurableSet_Iic)]
@@ -499,9 +499,9 @@ theorem S1_main {β : Type*} [MeasurableSpace β] {ν : Measure β} [SigmaFinite
   have hΦAC : AbsolutelyContinuousOnInterval Φ a b :=
     (hkii.absolutelyContinuousOnInterval_intervalIntegral left_mem_uIcc).congr fun x hx =>
       (hΦeq x (by rwa [uIcc_of_le hab.le] at hx)).symm
-  have hdist : ∀ s t : Icc a b, dist (Uf s) (Uf t) ≤ dist (Φ s.1) (Φ t.1) := by
+  have hdist : ∀ s t : Icc a b, dist (Uf s) (Uf t) ≤ dist (Φ s.val) (Φ t.val) := by
     intro s t
-    rcases le_total s.1 t.1 with hst | hts
+    rcases le_total s.val t.val with hst | hts
     · rw [dist_comm, dist_eq_norm, Real.dist_eq]
       exact (hincr s t hst).trans ((le_abs_self _).trans (abs_sub_comm _ _).le)
     · rw [dist_eq_norm, Real.dist_eq]
@@ -509,7 +509,7 @@ theorem S1_main {β : Type*} [MeasurableSpace β] {ν : Measure β} [SigmaFinite
   have hΦon : ContinuousOn Φ (Icc a b) := by
     have := hΦAC.continuousOn
     rwa [uIcc_of_le hab.le] at this
-  have hΦc : Continuous (fun t : Icc a b => Φ t.1) := hΦon.domRestrict
+  have hΦc : Continuous (fun t : Icc a b => Φ t.val) := hΦon.domRestrict
   have hUc : Continuous Uf := by
     rw [continuous_iff_continuousAt]
     intro t0
@@ -536,7 +536,7 @@ theorem S1_main {β : Type*} [MeasurableSpace β] {ν : Measure β} [SigmaFinite
       (U'.continuous.comp continuous_projIcc).continuousOn
       (U.continuous.comp continuous_projIcc).continuousOn
     refine ContinuousMap.ext fun t => ?_
-    simpa [projIcc_val] using hEq t.2
+    simpa [projIcc_val] using hEq t.property
   · have hFΦ : ∀ x ∈ uIcc a b, ∀ x' ∈ uIcc a b,
         dist (U (projIcc a b hab.le x)) (U (projIcc a b hab.le x')) ≤ dist (Φ x) (Φ x') := by
       intro x hx x' hx'
@@ -554,14 +554,14 @@ theorem S1_main {β : Type*} [MeasurableSpace β] {ν : Measure β} [SigmaFinite
     change ⇑(Uf t - Uf s) =ᵐ[ν] _
     filter_upwards [Lp.coeFn_sub (Uf t) (Uf s), hUf t, hUf s, hgood] with y h1 h2 h3 hy
     rw [h1, Pi.sub_apply, h2, h3,
-      show c y + V t.1 y - (c y + V s.1 y) = V t.1 y - V s.1 y by ring]
+      show c y + V t.val y - (c y + V s.val y) = V t.val y - V s.val y by ring]
     have hii : IntervalIntegrable (fun r => g (r, y)) volume a b :=
       (intervalIntegrable_iff_integrableOn_Ioo_of_le hab.le).2 hy
-    have hmem : ∀ x : Icc a b, x.1 ∈ uIcc a b := fun x => by
+    have hmem : ∀ x : Icc a b, x.val ∈ uIcc a b := fun x => by
       rw [uIcc_of_le hab.le]
-      exact x.2
-    have e1 : V t.1 y = ∫ r in a..t.1, g (r, y) := S1_integral_indicator_Iic t.2.1 t.2.2 _
-    have e2 : V s.1 y = ∫ r in a..s.1, g (r, y) := S1_integral_indicator_Iic s.2.1 s.2.2 _
+      exact x.property
+    have e1 : V t.val y = ∫ r in a..t.val, g (r, y) := S1_integral_indicator_Iic t.property.1 t.property.2 _
+    have e2 : V s.val y = ∫ r in a..s.val, g (r, y) := S1_integral_indicator_Iic s.property.1 s.property.2 _
     rw [e1, e2, intervalIntegral.integral_interval_sub_left
       (hii.mono_set (uIcc_subset_uIcc left_mem_uIcc (hmem t)))
       (hii.mono_set (uIcc_subset_uIcc left_mem_uIcc (hmem s)))]
@@ -571,20 +571,20 @@ theorem S1_main {β : Type*} [MeasurableSpace β] {ν : Measure β} [SigmaFinite
     have hμIr : (volume.restrict (Ioo a b)).real univ = b - a := by
       rw [measureReal_def, Measure.restrict_apply_univ, Real.volume_Ioo,
         ENNReal.toReal_ofReal hba.le]
-    have hnorm : ‖Uf t‖ = ∫ y, ‖c y + V t.1 y‖ ∂ν := by
+    have hnorm : ‖Uf t‖ = ∫ y, ‖c y + V t.val y‖ ∂ν := by
       rw [L1.norm_eq_integral_norm]
       exact integral_congr_ae (by filter_upwards [hUf t] with y hy; rw [hy])
-    have hpt : ∀ᵐ z ∂(volume.restrict (Ioo a b)).prod ν, ‖c z.2 + V t.1 z.2‖ ≤
+    have hpt : ∀ᵐ z ∂(volume.restrict (Ioo a b)).prod ν, ‖c z.2 + V t.val z.2‖ ≤
         ‖u z‖ + ∫ s, ‖g (s, z.2)‖ ∂volume.restrict (Ioo a b) := by
       filter_upwards [hrep, Measure.quasiMeasurePreserving_snd.ae hgood] with z hz hzy
       have hz' : u z = c z.2 + V z.1 z.2 := hz
-      rw [show c z.2 + V t.1 z.2 = u z + (V t.1 z.2 - V z.1 z.2) by rw [hz']; ring]
-      exact (norm_add_le _ _).trans (add_le_add (le_refl _) (hVsub z.1 t.1 z.2 hzy))
-    have hmono : ∫ z, ‖c z.2 + V t.1 z.2‖ ∂(volume.restrict (Ioo a b)).prod ν ≤
+      rw [show c z.2 + V t.val z.2 = u z + (V t.val z.2 - V z.1 z.2) by rw [hz']; ring]
+      exact (norm_add_le _ _).trans (add_le_add (le_refl _) (hVsub z.1 t.val z.2 hzy))
+    have hmono : ∫ z, ‖c z.2 + V t.val z.2‖ ∂(volume.restrict (Ioo a b)).prod ν ≤
         ∫ z, (‖u z‖ + ∫ s, ‖g (s, z.2)‖ ∂volume.restrict (Ioo a b))
           ∂(volume.restrict (Ioo a b)).prod ν :=
-      integral_mono_ae ((hUint t.1).norm.comp_snd _) (hu.norm.add (hG.comp_snd _)) hpt
-    rw [integral_fun_snd (fun y => ‖c y + V t.1 y‖), integral_add hu.norm (hG.comp_snd _),
+      integral_mono_ae ((hUint t.val).norm.comp_snd _) (hu.norm.add (hG.comp_snd _)) hpt
+    rw [integral_fun_snd (fun y => ‖c y + V t.val y‖), integral_add hu.norm (hG.comp_snd _),
       integral_fun_snd (fun y => ∫ s, ‖g (s, y)‖ ∂volume.restrict (Ioo a b)), hμIr,
       smul_eq_mul, smul_eq_mul, ← integral_prod_symm _ hg.norm, ← L1.norm_eq_integral_norm,
       ← L1.norm_eq_integral_norm, ← hnorm] at hmono

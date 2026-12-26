@@ -57,12 +57,12 @@ theorem cNull_mid_iff (p : Slope) (f : DiskBundle → G) (cf : Continuous f) :
       · exact continuous_snd.fst
       · exact continuous_const
       · exact continuous_snd.snd
-    let disk (t : I) (w : Disk) := (1 - (t : ℝ)) • w.1 + (t : ℝ) • (1 : ℂ)
+    let disk (t : I) (w : Disk) := (1 - (t : ℝ)) • w.val + (t : ℝ) • (1 : ℂ)
     have hdisk (t : I) (w : Disk) : ‖disk t w‖ ≤ 1 := by
       apply le_trans (norm_add_le _ _)
-      have h := mul_le_mul_of_nonneg_left w.2 (sub_nonneg.mpr t.2.2)
-      rw [norm_smul, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr t.2.2),
-        Real.norm_of_nonneg t.2.1, norm_one]
+      have h := mul_le_mul_of_nonneg_left w.property (sub_nonneg.mpr t.property.2)
+      rw [norm_smul, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr t.property.2),
+        Real.norm_of_nonneg t.property.1, norm_one]
       linarith
     let H (z : I × DiskBundle) : DiskBundle := (⟨disk z.1 z.2.1, hdisk _ _⟩, z.2.2)
     have cH : Continuous H := by

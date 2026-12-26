@@ -435,17 +435,18 @@ namespace AVRegularity.CycleComparison.Lift
 
 /-- The Fourier coefficient of a profile integrated over one real period. -/
 def unitProfileFourierCoeff (f : ℝ → ℂ) (n : ℤ) : ℂ :=
-  fourierCoeffOn (by norm_num : (0 : ℝ) < 1) f n
+  AddCircle.fourierCoeffOn (by norm_num : (0 : ℝ) < 1) f n
 
 theorem unitProfileFourierCoeff_norm_le (f : ℝ → ℂ) (n : ℤ) (C : ℝ)
     (hf : ∀ x ∈ Icc (0 : ℝ) 1, ‖f x‖ ≤ C) : ‖unitProfileFourierCoeff f n‖ ≤ C := by
   unfold unitProfileFourierCoeff
-  rw [fourierCoeffOn_eq_integral]
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   simp only [sub_zero, div_one, one_smul]
   have hb := intervalIntegral.norm_integral_le_of_norm_le_const
-    (a := (0 : ℝ)) (b := 1) (f := fun x : ℝ => fourier (-n) (x : AddCircle ((1 : ℝ) - 0)) • f x)
+    (a := (0 : ℝ)) (b
+      := 1) (f := fun x : ℝ => AddCircle.fourier (-n) (x : AddCircle ((1 : ℝ) - 0)) • f x)
     (C := C) (fun x hx => by
-      rw [norm_smul, fourier_apply, Circle.norm_coe, one_mul]
+      rw [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
       have hx' : x ∈ Ioc (0 : ℝ) 1 := by simpa only [uIoc_of_le (by norm_num : (0 : ℝ) ≤ 1)] using
         hx
       exact hf x ⟨hx'.1.le, hx'.2⟩)
@@ -455,7 +456,7 @@ theorem unitProfileFourierCoeff_deriv (f : ℝ → ℂ) (hf : ContDiff ℝ 1 f)
     (hp : Function.Periodic f 1) (n : ℤ) (hn : n ≠ 0) :
     unitProfileFourierCoeff (deriv f) n =
       (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ)) * unitProfileFourierCoeff f n := by
-  have he := fourierCoeffOn_of_hasDerivAt (by norm_num : (0 : ℝ) < 1) hn
+  have he := AddCircle.fourierCoeffOn_of_hasDerivAt (by norm_num : (0 : ℝ) < 1) hn
     (fun x _ => ((hf.differentiable (by norm_num)) x).hasDerivAt)
     (hf.continuous_deriv_one.intervalIntegrable 0 1)
   have hperiod : f 1 = f 0 := by simpa using hp 0
@@ -464,8 +465,9 @@ theorem unitProfileFourierCoeff_deriv (f : ℝ → ℂ) (hf : ContDiff ℝ 1 f)
   have hden : (-2 * (Real.pi : ℂ) * Complex.I * (n : ℂ)) ≠ 0 := by
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num)
       (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)) Complex.I_ne_zero) (by exact_mod_cast hn)
-  change fourierCoeffOn (by norm_num : (0 : ℝ) < 1) (deriv f) n =
-    (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ)) * fourierCoeffOn (by norm_num : (0 : ℝ) < 1) f n
+  change AddCircle.fourierCoeffOn (by norm_num : (0 : ℝ) < 1) (deriv f) n =
+    (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ))
+      * AddCircle.fourierCoeffOn (by norm_num : (0 : ℝ) < 1) f n
   rw [he]
   field_simp [hden]
 
@@ -698,7 +700,7 @@ namespace AVRegularity.CycleComparison.Lift
 
 theorem torusCharacter_eq_transverse_fourier (par : Fin 2) (k : Fin 2 → ℤ)
     (hk : k par = 0) (z : Vec 2) :
-    torusCharacter k z = fourier (-(k par.rev)) (z par.rev : AddCircle (1 : ℝ)) := by
+    torusCharacter k z = AddCircle.fourier (-(k par.rev)) (z par.rev : AddCircle (1 : ℝ)) := by
   fin_cases par
   · change k 0 = 0 at hk
     simp [torusCharacter, UnitAddTorus.mFourier, ContinuousMap.coe_mk,

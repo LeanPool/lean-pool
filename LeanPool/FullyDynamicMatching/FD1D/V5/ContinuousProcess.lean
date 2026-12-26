@@ -56,7 +56,7 @@ theorem map_coe_volume :
     Measure.map (fun u : unitInterval => (u : ℝ)) volume =
       DyadicMass.uniformDemand := by
   simpa [DyadicMass.uniformDemand] using
-    unitInterval.measurePreserving_coe.map_eq
+    unitInterval.measurePreserving_subtypeVal.map_eq
 
 /-- A continuous uniform coordinate has the finite selected-index law. -/
 theorem map_selectedIndex_volume
@@ -67,7 +67,7 @@ theorem map_selectedIndex_volume
     Measure.map
         (q.selectedIndex ∘ (fun u : unitInterval => (u : ℝ))) volume =
       (q.selectedIndexLaw hq).toMeasure
-  rw [← Measure.map_map q.selectedIndex_measurable measurable_subtype_coe]
+  rw [← Measure.map_map q.selectedIndex_measurable measurable_subtypeVal]
   rw [map_coe_volume]
   let : IsProbabilityMeasure DyadicMass.uniformDemand := by
     rw [← map_coe_volume]
@@ -114,9 +114,9 @@ theorem map_noiseLeaves
   rw [← map_selectedIndex_volume q hq,
     ← map_uniformArrivalLeaf_volume L]
   exact (Measure.map_prod_map volume volume
-    (q.selectedIndex_measurable.comp measurable_subtype_coe)
+    (q.selectedIndex_measurable.comp measurable_subtypeVal)
     ((DyadicMass.uniformArrivalMass L).selectedIndex_measurable.comp
-      measurable_subtype_coe)).symm
+      measurable_subtypeVal)).symm
 
 /-- Iid continuous coordinates for the refreshed live inventory. -/
 def initialSpatialLaw (m : ℕ) : Measure (SpatialState m) :=
@@ -153,7 +153,7 @@ theorem map_spatialLeaves_initialSpatialLaw (L m : ℕ) :
   rw [initialSpatialLaw]
   rw [Measure.pi_map_pi fun _ =>
     ((DyadicMass.uniformArrivalMass L).selectedIndex_measurable.comp
-      measurable_subtype_coe).aemeasurable]
+      measurable_subtypeVal).aemeasurable]
   simp_rw [hcoordinate]
   apply FiniteLaw.measure_ext_of_singletons
   intro assignment
@@ -285,9 +285,9 @@ theorem map_spatialCount_spatialStep
     exact
       (((Dynamics.stateDyadicMass
         a (spatialCount L s)).selectedIndex_measurable.comp
-          (measurable_subtype_coe.comp measurable_fst)).prodMk
+          (measurable_subtypeVal.comp measurable_fst)).prodMk
         ((DyadicMass.uniformArrivalMass L).selectedIndex_measurable.comp
-          (measurable_subtype_coe.comp measurable_snd)))
+          (measurable_subtypeVal.comp measurable_snd)))
   have hmove : Measurable moveMap :=
     measurable_of_finite _
   have hpath :
@@ -621,11 +621,11 @@ theorem processCost_measurable
   have hpoint :
       Measurable (fun z : ProcessState m =>
         (z.1 (spatialSelectedLabel L a fallback z.1 z.2.1) : ℝ)) :=
-    measurable_subtype_coe.comp
+    measurable_subtypeVal.comp
       (spatialLookup_measurable.comp (measurable_fst.prodMk hlabel))
   have hdemand :
       Measurable (fun z : ProcessState m => (z.2.1 : ℝ)) :=
-    measurable_subtype_coe.comp (measurable_fst.comp measurable_snd)
+    measurable_subtypeVal.comp (measurable_fst.comp measurable_snd)
   change Measurable (fun z : ProcessState m =>
     |(toConfiguration L z.1).location
         (Dynamics.selectedSupplyLabel
@@ -740,7 +740,7 @@ theorem integral_processCost_noise
             fallback u ∂DyadicMass.uniformDemand) =
         ∫ u : unitInterval, f u ∂volume := by
     rw [← map_coe_volume]
-    apply integral_map measurable_subtype_coe.aemeasurable
+    apply integral_map measurable_subtypeVal.aemeasurable
     exact
       (((toConfiguration L s).selectedSupplyPoint_measurable
         (Dynamics.stateDyadicMass a (spatialCount L s))
@@ -799,7 +799,7 @@ theorem integral_processSquaredCost_noise
             fallback u ∂DyadicMass.uniformDemand) =
         ∫ u : unitInterval, f u ∂volume := by
     rw [← map_coe_volume]
-    apply integral_map measurable_subtype_coe.aemeasurable
+    apply integral_map measurable_subtypeVal.aemeasurable
     have hmeas :
         Measurable (fun u : ℝ =>
           ((toConfiguration L s).selectedSupplyPoint

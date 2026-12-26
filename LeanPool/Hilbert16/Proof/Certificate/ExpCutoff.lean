@@ -75,7 +75,7 @@ theorem exp_cutoff (x : ℤ) (hx : x ≤ -(bits : ℤ) * scale) :
   have harg : (x : ℝ) / (scale : ℝ) ≤ -(bits : ℝ) :=
     (div_le_iff₀ hspos).2 hx'
   have hpower : (scale : ℝ) < Real.exp (bits : ℝ) := by
-    rw [hs, ← mul_one (bits : ℝ), Real.exp_nat_mul]
+    rw [hs, ← mul_one (bits : ℝ), Real.exp_natCast_mul]
     exact pow_lt_pow_left₀ Real.exp_one_gt_two (by norm_num) (by decide : bits ≠ 0)
   have hcut : Real.exp (-(bits : ℝ)) < 1 / (scale : ℝ) := by
     rw [Real.exp_neg, ← one_div]

@@ -86,7 +86,7 @@ abbrev H (A : AugmentedComplex k) (n : ℕ) := A.Z n ⧸ A.boundary n
 abbrev homologyClass (x : A.M n) (hx : A.Cycle x) : A.H n := (A.boundary n).mkQ ⟨x, hx⟩
 
 theorem eq_class (x : A.H n) : ∃ (z : _) (h : A.Cycle z), x = homologyClass z h :=
-  Submodule.Quotient.induction_on _ x fun y => ⟨y, y.2, rfl⟩
+  Submodule.Quotient.induction_on _ x fun y => ⟨y, y.property, rfl⟩
 theorem class_eq (hx : A.Cycle x) (hy : A.Cycle y) :
     homologyClass x hx = homologyClass y hy ↔ A.IsBoundary (x - y) :=
   Submodule.Quotient.eq _
@@ -148,7 +148,7 @@ theorem boundary (hx : A.IsBoundary x) : B.IsBoundary (L.f x) := by
 
 /-- The map induced on homology by a chain map. -/
 def homologyMap (n) : A.H n →ₗ[k] B.H n :=
-  (A.boundary n).mapQ (B.boundary n) ((L.f.comp (A.Z n).subtype).codRestrict _ fun x => L.cycle x.2)
+  (A.boundary n).mapQ (B.boundary n) ((L.f.comp (A.Z n).subtype).codRestrict _ fun x => L.cycle x.property)
     fun x h => L.boundary (show A.IsBoundary x.val from h)
 
 theorem homologyMap_class (hx : A.Cycle x) : L.homologyMap n

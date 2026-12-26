@@ -154,13 +154,13 @@ abbrev PuncturedMarkoffSurface (R : Type u) [CommRing R] :=
 def puncturedSurfaceEquiv (R : Type u) [CommRing R] :
     PuncturedMarkoffSurface R ≃ ↑(puncturedSurface R) where
   toFun x :=
-    ⟨x.1.1, by
-      change IsMarkoff x.1.1 ∧ x.1.1 ≠ origin
-      exact ⟨x.1.2, fun hx => x.2 (Subtype.ext hx)⟩⟩
+    ⟨x.val.val, by
+      change IsMarkoff x.val.val ∧ x.val.val ≠ origin
+      exact ⟨x.val.property, fun hx => x.property (Subtype.ext hx)⟩⟩
   invFun x := by
-    have hx := x.2
-    change IsMarkoff x.1 ∧ x.1 ≠ origin at hx
-    exact ⟨⟨x.1, hx.1⟩, fun h => hx.2 (congrArg Subtype.val h)⟩
+    have hx := x.property
+    change IsMarkoff x.val ∧ x.val ≠ origin at hx
+    exact ⟨⟨x.val, hx.1⟩, fun h => hx.2 (congrArg Subtype.val h)⟩
   left_inv x := by
     apply Subtype.ext
     rfl
@@ -170,19 +170,19 @@ def puncturedSurfaceEquiv (R : Type u) [CommRing R] :
 
 @[simp]
 theorem puncturedSurfaceEquiv_coe {R : Type u} [CommRing R]
-    (x : PuncturedMarkoffSurface R) : (puncturedSurfaceEquiv R x : Point R) = x.1.1 :=
+    (x : PuncturedMarkoffSurface R) : (puncturedSurfaceEquiv R x : Point R) = x.val.val :=
   rfl
 
 /-- Restrict a permutation to the complement of one of its fixed points. -/
 def restrictPermNe {A : Type*} (e : Equiv.Perm A) (a : A) (h : e a = a) :
     Equiv.Perm {x : A // x ≠ a} where
   toFun x :=
-    ⟨e x, fun hex => x.2 (e.injective (hex.trans h.symm))⟩
+    ⟨e x, fun hex => x.property (e.injective (hex.trans h.symm))⟩
   invFun x :=
     ⟨e.symm x, fun hex => by
-      apply x.2
+      apply x.property
       calc
-        x.1 = e (e.symm x.1) := (e.apply_symm_apply x.1).symm
+        x.val = e (e.symm x.val) := (e.apply_symm_apply x.val).symm
         _ = e a := congrArg e hex
         _ = a := h⟩
   left_inv x := Subtype.ext (e.symm_apply_apply x)
@@ -296,18 +296,18 @@ theorem Gamma_le_origin_stabilizer (R : Type u) [CommRing R] :
 @[simp]
 theorem Gamma_fixes_surfaceOrigin {R : Type u} [CommRing R] (g : Gamma R) :
     g • surfaceOrigin R = surfaceOrigin R :=
-  Gamma_le_origin_stabilizer R g.2
+  Gamma_le_origin_stabilizer R g.property
 
 /-- The action of `Gamma` on the surface restricts to its punctured complement. -/
 instance {R : Type u} [CommRing R] : MulAction (Gamma R) (PuncturedMarkoffSurface R) where
   smul g x :=
-    ⟨g • x.1, fun hgx => x.2 <| by
+    ⟨g • x.val, fun hgx => x.property <| by
       calc
-        x.1 = g⁻¹ • (g • x.1) := (inv_smul_smul g x.1).symm
+        x.val = g⁻¹ • (g • x.val) := (inv_smul_smul g x.val).symm
         _ = g⁻¹ • surfaceOrigin R := congrArg (g⁻¹ • ·) hgx
         _ = surfaceOrigin R := Gamma_fixes_surfaceOrigin g⁻¹⟩
-  one_smul x := Subtype.ext (one_smul (Gamma R) x.1)
-  mul_smul g h x := Subtype.ext (mul_smul g h x.1)
+  one_smul x := Subtype.ext (one_smul (Gamma R) x.val)
+  mul_smul g h x := Subtype.ext (mul_smul g h x.val)
 
 @[simp]
 theorem gammaVieta1_smul_punctured {R : Type u} [CommRing R]

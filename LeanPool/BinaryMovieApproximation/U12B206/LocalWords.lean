@@ -27,11 +27,11 @@ def breakAt (t : ℝ) : Set Film := {f | ∃ x e,Jump f x e t}
 
 open scoped Classical in
 theorem const_at_without_break (f : Film) (t : ℝ) (no : f ∉ breakAt t) :
-    ∃ a b,t∈Ioo a b ∧ ∀ s∈Ioo a b,f.1 s=f.1 t := by
-  obtain ⟨⟨b,tb,hb⟩,a,at',x,hx⟩:=f.2 t
-  have eq : x=f.1 t := by
+    ∃ a b,t∈Ioo a b ∧ ∀ s∈Ioo a b,f.val s=f.val t := by
+  obtain ⟨⟨b,tb,hb⟩,a,at',x,hx⟩:=f.property t
+  have eq : x=f.val t := by
     by_contra h
-    exact no ⟨x,f.1 t,h,rfl,a,at',hx⟩
+    exact no ⟨x,f.val t,h,rfl,a,at',hx⟩
   refine ⟨a,b,⟨at',tb⟩,?_⟩
   intro s hs
   rcases lt_or_ge s t with st|ts
@@ -40,7 +40,7 @@ theorem const_at_without_break (f : Film) (t : ℝ) (no : f ∉ breakAt t) :
 
 open scoped Classical in
 theorem constant_neighborhood_no_break (f : Film) {a b s : ℝ} (hs : s ∈ Ioo a b)
-    (val : Bool) (hf : ∀ t ∈ Ioo a b, f.1 t = val) : f∉breakAt s := by
+    (val : Bool) (hf : ∀ t ∈ Ioo a b, f.val t = val) : f∉breakAt s := by
   rintro ⟨x,e,ne,se,l,ls,left⟩
   let v := (max a l+s)/2
   have ls' : max a l<s := max_lt hs.1 ls
@@ -52,22 +52,22 @@ theorem constant_neighborhood_no_break (f : Film) {a b s : ℝ} (hs : s ∈ Ioo 
 
 open scoped Classical in
 theorem break_evaluations (t : ℝ) (f : Film) :
-    f∈breakAt t ↔ ∀ᶠ n in atTop,f.1 (approaching t n)≠f.1 t := by
-  obtain ⟨_,l,lt,x,left⟩ := f.2 t
+    f∈breakAt t ↔ ∀ᶠ n in atTop,f.val (approaching t n)≠f.val t := by
+  obtain ⟨_,l,lt,x,left⟩ := f.property t
   have ev := (approaching_lim t).eventually (Ioi_mem_nhds lt)
   constructor
   · rintro ⟨y,e,ne,fe,a,at',pre⟩
     filter_upwards [(approaching_lim t).eventually (Ioi_mem_nhds at')] with n hn
     rwa [pre _ hn (approaching_lt _ _),fe]
   · intro h
-    have nn : x≠f.1 t := by
+    have nn : x≠f.val t := by
       obtain ⟨n,hn,he⟩ := (ev.and h).exists
       simpa only [left _ hn (approaching_lt _ _)] using he
-    exact ⟨x,f.1 t,nn,rfl,l,lt,left⟩
+    exact ⟨x,f.val t,nn,rfl,l,lt,left⟩
 
 open scoped Classical in
 theorem break_measurable (t : ℝ) : MeasurableSet (breakAt t) := by
-  let E (n : ℕ) := {f : Film | f.1 (approaching t n)≠f.1 t}
+  let E (n : ℕ) := {f : Film | f.val (approaching t n)≠f.val t}
   have eq : breakAt t=⋃ N : ℕ,⋂ n : ℕ, ⋂ (_ : N≤n),E n := by
     ext f
     rw [break_evaluations,eventually_atTop]
@@ -75,8 +75,8 @@ theorem break_measurable (t : ℝ) : MeasurableSet (breakAt t) := by
   rw [eq]
   refine MeasurableSet.iUnion (fun _=>MeasurableSet.iInter (fun n=>MeasurableSet.iInter
     (fun _=>?_)))
-  exact (measurableSet_eq_fun ((measurable_pi_apply (approaching t n)).comp measurable_subtype_coe)
-    ((measurable_pi_apply t).comp measurable_subtype_coe)).compl
+  exact (measurableSet_eq_fun ((measurable_pi_apply (approaching t n)).comp measurable_subtypeVal)
+    ((measurable_pi_apply t).comp measurable_subtypeVal)).compl
 
 open scoped Classical in
 theorem break_shift (a t : ℝ) :
@@ -86,7 +86,7 @@ theorem break_shift (a t : ℝ) :
   · rintro ⟨x,e,ne,fe,l,lt,pre⟩
     exact ⟨x,e,ne,fe,l+a,by linarith,fun s hs st=>by
       have p:=pre (s-a) (by linarith) (by linarith)
-      change f.1 (s-a+a)=x at p
+      change f.val (s-a+a)=x at p
       simpa only [sub_add_cancel] using p⟩
   · rintro ⟨x,e,ne,fe,l,lt,pre⟩
     exact ⟨x,e,ne,fe,l-a,by linarith,fun s hs st=>pre (s+a) (by linarith) (by linarith)⟩
@@ -145,13 +145,13 @@ def LocalClockChart (τ : TopologicalSpace Film) : Prop :=
   let _ : TopologicalSpace Film := τ
   ∀ (f : Film) (a b ε : ℝ), a<b → 0<ε → f∉breakAt a → f∉breakAt b →
     {g : Film | ∃ clock : Icc a b ≃o Icc a b,
-      ∀ s : Icc a b, |(clock s:ℝ)-(s:ℝ)|<ε ∧ g.1 (clock s)=f.1 s}∈𝓝 f
+      ∀ s : Icc a b, |(clock s:ℝ)-(s:ℝ)|<ε ∧ g.val (clock s)=f.val s}∈𝓝 f
 
 open scoped Classical in
 theorem eval_locally_constant {τ : TopologicalSpace Film} (chart : LocalClockChart τ) (f : Film)
     (t : ℝ) (no : f ∉ breakAt t) :
     let _ : TopologicalSpace Film := τ
-    ∀ᶠ g in 𝓝 f, g.1 t = f.1 t := by
+    ∀ᶠ g in 𝓝 f, g.val t = f.val t := by
   let _ : TopologicalSpace Film := τ
   obtain ⟨a,b,⟨at',tb⟩,hf⟩:=const_at_without_break f t no
   let u := (a+t)/2
@@ -161,7 +161,7 @@ theorem eval_locally_constant {τ : TopologicalSpace Film} (chart : LocalClockCh
   have tv : t<v := by dsimp [v];linarith
   have vb : v<b := by dsimp [v];linarith
   have D : ∀ᶠ g in 𝓝 f,∃ clock : Icc u v ≃o Icc u v,
-      ∀ s : Icc u v, |(clock s:ℝ)-(s:ℝ)|<1 ∧ g.1 (clock s)=f.1 s :=
+      ∀ s : Icc u v, |(clock s:ℝ)-(s:ℝ)|<1 ∧ g.val (clock s)=f.val s :=
     chart f u v 1 (ut.trans tv) zero_lt_one
       (constant_neighborhood_no_break f ⟨au,ut.trans tb⟩ _ hf)
       (constant_neighborhood_no_break f ⟨at'.trans tv,vb⟩ _ hf)
@@ -171,7 +171,7 @@ theorem eval_locally_constant {τ : TopologicalSpace Film} (chart : LocalClockCh
   have es : clock s=⟨t,ut.le,tv.le⟩ := clock.apply_symm_apply _
   have m := (hclock s).2
   rw [es] at m
-  exact m.trans (hf s ⟨au.trans_le s.2.1,s.2.2.trans_lt vb⟩)
+  exact m.trans (hf s ⟨au.trans_le s.property.1,s.property.2.trans_lt vb⟩)
 
 /-- Weak convergence of probability measures in the supplied film topology, not the
 default function-space topology. The latter need not furnish a local clock chart. -/
@@ -190,7 +190,7 @@ theorem grid_words_from_localWeak
       (sample h)) := by
   let _ : TopologicalSpace Film := τ
   intro A a
-  let E : Set Film := {f | ∀ j : A,f.1 ((j:ℝ)*h)=a j}
+  let E : Set Film := {f | ∀ j : A,f.val ((j:ℝ)*h)=a j}
   have raw : MeasurableSet {x : GridWord | ∀ j : A,x j=a j} := by
     simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter (fun j=>
@@ -199,7 +199,7 @@ theorem grid_words_from_localWeak
     intro f hf
     by_contra no
     have all (j : A) : f∉breakAt ((j:ℝ)*h) := fun hj=>no (mem_iUnion.mpr ⟨j,hj⟩)
-    have hd : ∀ᶠ g in 𝓝 f,∀ j : A,g.1 ((j:ℝ)*h)=f.1 ((j:ℝ)*h) :=
+    have hd : ∀ᶠ g in 𝓝 f,∀ j : A,g.val ((j:ℝ)*h)=f.val ((j:ℝ)*h) :=
       Filter.eventually_all.mpr fun j=>eval_locally_constant chart f _ (all j)
     by_cases he : f∈E
     · exact hf.2 (mem_interior_iff_mem_nhds.mpr

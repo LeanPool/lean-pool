@@ -332,7 +332,7 @@ private lemma integral_abs_gaussianReal_ge :
       linarith
     have hpow : ((1 : ℝ) / 2) ^ 4 ≤ (Real.exp (-1 / 2)) ^ 4 :=
       pow_le_pow_left₀ (by norm_num) hhalf 4
-    rw [← Real.exp_nat_mul] at hpow
+    rw [← Real.exp_natCast_mul] at hpow
     norm_num at hpow
     exact hpow
   have hsqrt_le : √(2 * π * (1 : ℝ)) ≤ 3 := by
@@ -1338,7 +1338,7 @@ private lemma flm_l2_into_lp
     have h64 : (64 : ℝ) ^ d₂ ≤ Real.exp (6 * (d₂ : ℝ)) := by
       have hpow : (2 : ℝ) ^ (6 * d₂) ≤ (Real.exp 1) ^ (6 * d₂) :=
         pow_le_pow_left₀ (by norm_num) hexp1 (6 * d₂)
-      rw [← Real.exp_nat_mul, mul_one, Nat.cast_mul, Nat.cast_ofNat] at hpow
+      rw [← Real.exp_natCast_mul, mul_one, Nat.cast_mul, Nat.cast_ofNat] at hpow
       have h64_eq : (2 : ℝ) ^ (6 * d₂) = (64 : ℝ) ^ d₂ := by
         rw [pow_mul]
         norm_num

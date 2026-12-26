@@ -310,8 +310,8 @@ private theorem exists_orthogonalLine_radialIso
     exact hv
   let q : C(C₀, (d.controlᶜ : Set V)) :=
     ⟨fun z ↦ ⟨embed z.val, hembed0 z⟩,
-      (embed.continuous.comp continuous_subtype_val).subtype_mk hembed0⟩
-  let inc : C((d.controlᶜ : Set V), V) := ⟨Subtype.val, continuous_subtype_val⟩
+      (embed.continuous.comp continuous_subtypeVal).subtype_mk hembed0⟩
+  let inc : C((d.controlᶜ : Set V), V) := ⟨Subtype.val, continuous_subtypeVal⟩
   let flat := pullbackTrivialCompIso inc q
   have hflat := pullbackTrivialCompIso_apply inc q
   let aC : Iso (Bundle.Trivial C₀ U) (Bundle.Trivial C₀ W) :=
@@ -445,7 +445,7 @@ private theorem orthogonalLine_zero_of_pairedHomotopy {r s : ℕ}
   have hK : IsCompact K := dsum.isCompact_control
   have hKInv (g : G) (x : V) : g • x ∈ K ↔ x ∈ K := hsum.invariant_control g x
   have hnegAction (z : V) : (-1 : G) • z = -z := orthogonalLine_neg_one_smul z
-  let incK : C((Kᶜ : Set V), V) := ⟨Subtype.val, continuous_subtype_val⟩
+  let incK : C((Kᶜ : Set V), V) := ⟨Subtype.val, continuous_subtypeVal⟩
   obtain ⟨HH, hHH⟩ := exists_orthogonalLine_doubleCylinderPullback incK coordinate H
   let globalL : Iso S.Fiber T.Fiber := orthogonalLineDoubleIso V L
   have hglobal : globalL.IsEquivariant σS σT := by
@@ -609,7 +609,7 @@ theorem orthogonalLineConjugationPullback_eq_neg_det_smul
   let coordinate : C((Kᶜ : Set V), C₀) :=
     ⟨fun x ↦ ⟨x.val 0, hcoordNe x⟩,
       ((PiLp.continuous_apply 2 (fun _ : Fin 1 ↦ ℂ) 0).comp
-        continuous_subtype_val).subtype_mk hcoordNe⟩
+        continuous_subtypeVal).subtype_mk hcoordNe⟩
   -- The transported sum has exactly the two boundary blocks to which the circle theorem applies.
   have hsumval (x : (Kᶜ : Set V)) (v : U × U) :
       dsum.boundary.linearEquiv x v =

@@ -232,14 +232,14 @@ theorem kloostermanUnitSum_prime_eq
       ZMod.stdAddChar
         (b * (x : ZMod p) + a * ((x⁻¹ : (ZMod p)ˣ) : ZMod p))) =
       ∑ y : {x : ZMod p // x ≠ 0},
-        ZMod.stdAddChar (b * y.1 + a * y.1⁻¹) := by
+        ZMod.stdAddChar (b * y.val + a * y.val⁻¹) := by
           apply Fintype.sum_equiv unitsEquivNeZero
           intro x
           rw [unitsEquivNeZero_apply_coe, ZMod.inv_coe_unit]
     _ = ∑ x : ZMod p,
         if x = 0 then 0 else ZMod.stdAddChar (b * x + a * x⁻¹) := by
           rw [show (∑ y : {x : ZMod p // x ≠ 0},
-              ZMod.stdAddChar (b * y.1 + a * y.1⁻¹)) =
+              ZMod.stdAddChar (b * y.val + a * y.val⁻¹)) =
               ∑ x ∈ (Finset.univ.filter fun x : ZMod p => x ≠ 0),
                 ZMod.stdAddChar (b * x + a * x⁻¹) by
                 simpa using
@@ -617,13 +617,13 @@ lemma stdAddChar_chord_lower
 noncomputable def unitsEquivIsUnitSubtype (M : Type*) [Monoid M] :
     Mˣ ≃ {x : M // IsUnit x} where
   toFun u := ⟨u, u.isUnit⟩
-  invFun x := x.2.unit
+  invFun x := x.property.unit
   left_inv u := by
     apply Units.ext
     simp [IsUnit.unit_of_val_units]
   right_inv x := by
     apply Subtype.ext
-    exact x.2.unit_spec
+    exact x.property.unit_spec
 
 /-- The reciprocal additive phase on units, extended by zero on nonunits. -/
 noncomputable def reciprocalPhase
@@ -667,7 +667,7 @@ lemma sum_reciprocalPhase_eq_kloostermanUnitSum
           · simp [hu, AddChar.map_add_eq_mul]
           · simp [hu]
     _ = ∑ y : {x : ZMod N // IsUnit x},
-        ZMod.stdAddChar (b * y.1 + a * y.1⁻¹) := by
+        ZMod.stdAddChar (b * y.val + a * y.val⁻¹) := by
           symm
           simpa using
             (Finset.sum_subtype_eq_sum_filter

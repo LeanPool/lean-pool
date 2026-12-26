@@ -56,7 +56,7 @@ noncomputable def euclideanHsIntegrand {d : ℕ} (s : FractionalOrder)
     (F : UnitCubeEuclideanL2Field d) : Vec d × Vec d → ℝ≥0∞ :=
   fun z => ENNReal.ofReal
     (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-      Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+      Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
 
 /-- The squared exact fractional Sobolev quantity, before the `1/2` power. -/
 @[expose]
@@ -84,7 +84,7 @@ theorem euclideanHsEnergy_eq_lintegral {d : ℕ} (s : FractionalOrder)
     euclideanHsEnergy s F =
       ∫⁻ z, ENNReal.ofReal
         (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-          Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+          Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
         ∂euclideanHsProductMeasure d := rfl
 
 theorem euclideanHsESeminorm_eq_lintegral {d : ℕ} (s : FractionalOrder)
@@ -92,7 +92,7 @@ theorem euclideanHsESeminorm_eq_lintegral {d : ℕ} (s : FractionalOrder)
     euclideanHsESeminorm s F =
       (∫⁻ z, ENNReal.ofReal
         (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-          Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+          Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
         ∂euclideanHsProductMeasure d) ^ ((2 : ℝ)⁻¹) := rfl
 
 theorem memEuclideanHs_iff {d : ℕ} {s : FractionalOrder}

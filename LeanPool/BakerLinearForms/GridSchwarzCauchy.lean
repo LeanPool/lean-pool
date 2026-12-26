@@ -104,7 +104,7 @@ theorem grid_schwarz_cauchy {ι : Type*} [Fintype ι] [DecidableEq ι] (hn : 0 <
     calc ‖q s‖ ≤ ∑ j, ‖((s j : ℕ) : ℂ) • y j‖ := norm_sum_le _ _
       _ ≤ ∑ j, (S₁ : ℝ) * ‖y j‖ := Finset.sum_le_sum fun j _ => by
           rw [norm_smul, Complex.norm_natCast]
-          exact mul_le_mul_of_nonneg_right (by exact_mod_cast (s j).2.le) (norm_nonneg _)
+          exact mul_le_mul_of_nonneg_right (by exact_mod_cast (s j).isLt.le) (norm_nonneg _)
       _ = S₁ * cy := by rw [← Finset.mul_sum]
   /- `f = F ∘ A` on the Cartesian grid `{0, …, S₁ - 1}ⁿ`, with radii `r' = c₉ S₁`, `R' = 2·3ⁿ ρ r'`.
   -/

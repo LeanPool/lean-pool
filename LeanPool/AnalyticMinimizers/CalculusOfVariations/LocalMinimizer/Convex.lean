@@ -200,24 +200,24 @@ theorem isLocalMinimizerOn_of_divergence_eq_zero (hΩ : IsOpen Ω) (hconv : Conv
       (fun x hx ↦ ((contDiffOn_piLp 2).mp hflux i).contDiffAt (hΩ.mem_nhds (hVΩ' hx))) i
   -- The weak gradients are the classical ones, so the pairing is a sum over coordinates.
   have hsum : (∫ x, ⟪∇ F (∇ U x), ∇ (testFunctionToWkp φ : H¹(V)) x⟫ ∂domainMeasure n V) =
-      ∑ i, ∫ x, ∇ F (∇ v x) i * (∂[i] φ.1.toFun) x ∂domainMeasure n V := by
+      ∑ i, ∫ x, ∇ F (∇ v x) i * (∂[i] φ.val.toFun) x ∂domainMeasure n V := by
     rw [← integral_finsetSum _ fun i _ ↦ by
       simpa only [iteratedPartialDeriv] using
-        (hw i).integrable_mul_iteratedPartialDeriv φ.1 φ.2]
+        (hw i).integrable_mul_iteratedPartialDeriv φ.val φ.property]
     refine integral_congr_ae ?_
     filter_upwards [wkpGradientCLM_ae_eq_gradient_of_contDiffOn hV U (hv.mono hVΩ') hU,
       wkpGradientCLM_testFunctionToWkp_ae (p := 2) φ] with x hx hφ
     rw [hx, hφ, PiLp.inner_apply]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [gradient_apply_eq_partialDeriv φ.1.toFun x i]
+    rw [gradient_apply_eq_partialDeriv φ.val.toFun x i]
     simp only [RCLike.inner_apply, RCLike.conj_to_real, mul_comm]
   -- Integration by parts in each coordinate.
   have hparts (i : Fin n) :
-      (∫ x, ∇ F (∇ v x) i * (∂[i] φ.1.toFun) x ∂domainMeasure n V) =
-        -∫ x, (∂[i] (fun y ↦ ∇ F (∇ v y) i)) x * φ.1.toFun x ∂domainMeasure n V := by
-    simpa [iteratedPartialDeriv] using hw i φ.1 φ.2
+      (∫ x, ∇ F (∇ v x) i * (∂[i] φ.val.toFun) x ∂domainMeasure n V) =
+        -∫ x, (∂[i] (fun y ↦ ∇ F (∇ v y) i)) x * φ.val.toFun x ∂domainMeasure n V := by
+    simpa [iteratedPartialDeriv] using hw i φ.val φ.property
   rw [hsum, Finset.sum_congr rfl fun i _ ↦ hparts i, Finset.sum_neg_distrib, neg_eq_zero,
-    ← integral_finsetSum _ fun i _ ↦ (hw i).integrable_mul_testFunction φ.1 φ.2]
+    ← integral_finsetSum _ fun i _ ↦ (hw i).integrable_mul_testFunction φ.val φ.property]
   refine integral_eq_zero_of_ae ?_
   filter_upwards [ae_restrict_mem hV.measurableSet] with x hx
   have h0 : ∑ i, (∂[i] (fun y ↦ ∇ F (∇ v y) i)) x = 0 := hdiv x (hVΩ' hx)

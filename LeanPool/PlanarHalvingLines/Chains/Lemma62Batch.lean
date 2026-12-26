@@ -822,7 +822,7 @@ theorem core {p q α u0 : ℝ} (hp : 1 < p) (hpq : p < q) (hq1 : q ≤ p + 1) (h
       (z f)) with htkdef
   have hFk : ∀ k : Fin M, L ≤ ∑ f ∈ Fk k, ν f := by
     intro k
-    have := hmassge k k.2
+    have := hmassge k k.isLt
     rw [hmflags] at this
     exact this
   have hHall : ∀ s : Finset (Fin M), s.card ≤ (s.biUnion tk).card := by

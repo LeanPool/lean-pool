@@ -47,11 +47,11 @@ theorem deficit_measurable (μ : PlaneNorm) (C₁ : ℝ) (n : ℕ) (a : Plane) :
       ⨆ xy : {xy : MetricGraphPoint × MetricGraphPoint //
               (∀ i : Fin 2, |xy.1.val i - a i| ≤ C₁ * (n : ℝ)) ∧ (∀ i : Fin 2, |xy.2.val i - a i| ≤
                 C₁ * (n : ℝ))},
-            ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) - (metricGraphPassageTime ω xy.1.1 xy.1.2
+            ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) - (metricGraphPassageTime ω xy.val.1 xy.val.2
               : ℝ))) := by
   exact DeficitMeasurableAux.measurable_iSup_ofRealDeficit μ
     (ι := {xy : MetricGraphPoint × MetricGraphPoint //
               (∀ i : Fin 2, |xy.1.val i - a i| ≤ C₁ * (n : ℝ)) ∧
-                (∀ i : Fin 2, |xy.2.val i - a i| ≤ C₁ * (n : ℝ))}) (fun xy => xy.1)
+                (∀ i : Fin 2, |xy.2.val i - a i| ≤ C₁ * (n : ℝ))}) (fun xy => xy.val)
 
 end AhlbergHoffman.Strict.Improvement

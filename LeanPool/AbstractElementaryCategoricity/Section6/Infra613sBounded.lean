@@ -123,16 +123,16 @@ theorem infra_613s_bounded {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   let seq : ApproximationSequence p :=
     { τ := seq0.τ
       κIndex := ↥T0
-      family := fun s => seq0.family s.1
+      family := fun s => seq0.family s.val
       concat_bounded := by
         refine lt_of_le_of_lt ?_ seq0.concat_bounded
-        refine Cardinal.mk_le_of_injective (f := fun x : ↥T0 × p.idx => (x.1.1, x.2)) ?_
+        refine Cardinal.mk_le_of_injective (f := fun x : ↥T0 × p.idx => (x.1.val, x.2)) ?_
         rintro ⟨a, b⟩ ⟨c, d⟩ h
         simp only [Prod.mk.injEq] at h
         exact Prod.ext (Subtype.ext h.1) h.2
       few_exceptions := fun {β} Z hZ => by
         refine le_trans ?_ (seq0.few_exceptions Z hZ)
-        refine Cardinal.mk_le_of_injective (f := fun s => ⟨s.1.1, s.2⟩) ?_
+        refine Cardinal.mk_le_of_injective (f := fun s => ⟨s.val.val, s.property⟩) ?_
         intro s₁ s₂ hs
         have h := congrArg Subtype.val hs
         exact Subtype.ext (Subtype.ext h) }
@@ -181,7 +181,7 @@ theorem infra_613s_bounded {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   have hexc : #{s : seq'.κIndex // ¬ W.DiagramEq (X := p.host) (Y := C.unionObj)
       (typeJoint (p := p) Z) (seqJoint (seq.family (emb s)) Z)} ≤ #ι + ℵ₀ := by
     refine le_trans ?_ (seq.few_exceptions Z hιs)
-    refine Cardinal.mk_le_of_injective (f := fun s => ⟨emb s.1, s.2⟩) ?_
+    refine Cardinal.mk_le_of_injective (f := fun s => ⟨emb s.val, s.property⟩) ?_
     intro s₁ s₂ hs
     apply Subtype.ext
     have := congrArg Subtype.val hs

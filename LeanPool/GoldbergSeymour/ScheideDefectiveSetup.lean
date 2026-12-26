@@ -44,11 +44,11 @@ structure ScheideDefectiveSetup {V E : Type*} [Fintype V] [Fintype E] [Decidable
   /-- The initial spanning path for each defective-color component. -/
   initialPath :
     ∀ d,
-      (TwoColorIncidenceGraph G phi alpha0 d.1).Walk
+      (TwoColorIncidenceGraph G phi alpha0 d.val).Walk
         (Sum.inl (C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩)) (Sum.inl (initialZ d))
   initial_path_full :
     ∀ d,
-      ScheideDefectiveChainPath T phi alpha0 d.1
+      ScheideDefectiveChainPath T phi alpha0 d.val
         (C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩) (initialZ d) (initialPath d)
   /-- The position of the last inside vertex on each initial path. -/
   v0Index : ∀ d, Fin ((initialPath d).length + 1)
@@ -68,25 +68,25 @@ structure ScheideDefectiveSetup {V E : Type*} [Fintype V] [Fintype E] [Decidable
           ∀ w : V, (initialPath d).getVert r.val = Sum.inl w → w ∉ TreeSequenceVertexSet T
   v0_is_exit : ∀ d, v0 d ∈ ScheideExitVertices T phi
   gamma_missing_at_v0 : ∀ d, C.gamma (gammaIndex d) ∈ MissingColors G phi (v0 d)
-  f0_color : ∀ d, phi (f0 d) = some d.1
+  f0_color : ∀ d, phi (f0 d) = some d.val
   f0_ends : ∀ d, G.ends (f0 d) = s(v0 d, u0 d)
   u0_outside : ∀ d, u0 d ∉ TreeSequenceVertexSet T
   v0_on_initial_component :
-    ∀ d, Sum.inl (v0 d) ∈ TwoColorComponent G phi alpha0 d.1 (Sum.inl (C.y ⟨0, lt_of_lt_of_le
+    ∀ d, Sum.inl (v0 d) ∈ TwoColorComponent G phi alpha0 d.val (Sum.inl (C.y ⟨0, lt_of_lt_of_le
         Nat.zero_lt_two C.p_ge_two⟩))
   f0_on_initial_component :
-    ∀ d, Sum.inr (f0 d) ∈ TwoColorComponent G phi alpha0 d.1 (Sum.inl (C.y ⟨0, lt_of_lt_of_le
+    ∀ d, Sum.inr (f0 d) ∈ TwoColorComponent G phi alpha0 d.val (Sum.inl (C.y ⟨0, lt_of_lt_of_le
         Nat.zero_lt_two C.p_ge_two⟩))
   /-- The outside endpoint of the replacement defective-color path. -/
   replacementZ : { delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T) } → V
   /-- The replacement spanning path for each defective-color component. -/
   replacementPath :
     ∀ d,
-      (TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.1).Walk (Sum.inl (v0 d))
+      (TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.val).Walk (Sum.inl (v0 d))
         (Sum.inl (replacementZ d))
   replacement_path_full :
     ∀ d,
-      ScheideDefectiveChainPath T phi (C.gamma (gammaIndex d)) d.1 (v0 d) (replacementZ d)
+      ScheideDefectiveChainPath T phi (C.gamma (gammaIndex d)) d.val (v0 d) (replacementZ d)
         (replacementPath d)
 
 end GoldbergSeymour

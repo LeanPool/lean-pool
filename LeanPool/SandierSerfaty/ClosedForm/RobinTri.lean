@@ -84,7 +84,7 @@ theorem triangular_const_eq {c : ℝ}
     fun γ hγ x => torusGreen_add_period Γ hγ x
   have hper' : ∀ (g : Γ) (x : ℂ), torusGreen Γ (g +ᵥ x) = torusGreen Γ x := fun g x => by
     have : g +ᵥ x = (g : ℂ) + x := rfl
-    rw [this, add_comm]; exact hper g g.2 x
+    rw [this, add_comm]; exact hper g g.property x
   have hIntG : IntegrableOn (torusGreen Γ) triRect :=
     (hFD.integrableOn_iff hTD hper').2 (integrableOn_torusGreen Γ)
   have hae : ∀ᵐ z ∂(volume : Measure ℂ), z ∉ (Γ : Set ℂ) := (countable_lattice Γ).ae_notMem volume

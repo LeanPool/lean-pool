@@ -268,13 +268,13 @@ theorem transverseW1InfComplexDerivLInf_coe_ae
 
 /-- The value projection returns the first component of the underlying ambient pair. -/
 @[simp] theorem transverseW1InfValue_apply (u : TransverseRealW1Inf) :
-    transverseW1InfValue u = u.1.1 :=
+    transverseW1InfValue u = u.val.1 :=
   rfl
 
 /-- The `j`th derivative projection returns the `j`th entry of the gradient component of
 the underlying ambient pair. -/
 @[simp] theorem transverseW1InfDeriv_apply (j : Fin 2)
-    (u : TransverseRealW1Inf) : transverseW1InfDeriv j u = u.1.2 j :=
+    (u : TransverseRealW1Inf) : transverseW1InfDeriv j u = u.val.2 j :=
   rfl
 
 /-- The stored derivative satisfies the periodic Fourier weak-derivative equation. -/
@@ -283,7 +283,7 @@ theorem transverseW1Inf_fourier_weakDeriv (u : TransverseRealW1Inf)
     transverseRealCoeffCLM n i (transverseW1InfDeriv j u) =
       (2 * Real.pi * Complex.I * (n j : ℂ)) *
         transverseRealCoeffCLM n i (transverseW1InfValue u) := by
-  exact (mem_transverseW1InfSubmodule_iff u.1.1 u.1.2).mp u.2 j n i
+  exact (mem_transverseW1InfSubmodule_iff u.val.1 u.val.2).mp u.property j n i
 
 end
 

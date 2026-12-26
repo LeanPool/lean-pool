@@ -192,9 +192,9 @@ theorem exists_restrict (k : ℕ) {U V : ℝ} (hU : C.Generic U) (hUV : U ≤ V)
     unfold activity
     congr 1
   let e := A.equivFin
-  let g : Fin A.card → ι := fun i => (e.symm i).1
+  let g : Fin A.card → ι := fun i => (e.symm i).val
   have hg : Function.Injective g := fun i j h => e.symm.injective (Subtype.ext h)
-  have hgA : ∀ i, g i ∈ A := fun i => (e.symm i).2
+  have hgA : ∀ i, g i ∈ A := fun i => (e.symm i).property
   have hAg : ∀ a ∈ A, ∃ i, g i = a := fun a ha => ⟨e ⟨a, ha⟩, by simp [g]⟩
   have hA : ∀ j, j ∉ A → ¬ C.Active k U V j := by
     intro j hj hact
@@ -298,8 +298,8 @@ theorem A_mul_le {m l : ℕ} (hm : 1 ≤ m) (hl : 1 ≤ l) : A (m * l) ≤ A m *
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
   have hidx : ∀ (j : Fin m) (r : Fin l), (j : ℕ) * l + r < m * l := by
     intro j r
-    have h1 : ((j : ℕ) + 1) * l ≤ m * l := Nat.mul_le_mul_right _ j.2
-    have h2 : (r : ℕ) < l := r.2
+    have h1 : ((j : ℕ) + 1) * l ≤ m * l := Nat.mul_le_mul_right _ j.isLt
+    have h2 : (r : ℕ) < l := r.isLt
     rw [add_mul, one_mul] at h1
     omega
   let idx : Fin m → Fin l → Fin (m * l) := fun j r => ⟨j * l + r, hidx j r⟩
@@ -315,7 +315,7 @@ theorem A_mul_le {m l : ℕ} (hm : 1 ≤ m) (hl : 1 ≤ l) : A (m * l) ≤ A m *
   have hsub_v : ∀ j r, I.v (idx j r) ≤ V j := by
     intro j r
     apply I.v_mono
-    have := r.2
+    have := r.isLt
     simp only [idx, r1, Fin.mk_le_mk]
     omega
   have hUV : ∀ j, U j < V j := fun j => (I.lt _).trans_le (hsub_v j r0)

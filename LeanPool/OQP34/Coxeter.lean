@@ -454,10 +454,10 @@ theorem isSelfAdjoint_Bres (x : Setting) : IsSelfAdjoint (Bres h hγ x) := by
   simp only [Submodule.coe_inner, Bres_apply, inner_smul_left, inner_smul_right,
     Complex.conj_ofReal]
   congr 1
-  calc ⟪Dop E a b γ x u.1, w.1⟫_ℂ
-      = ⟪(ContinuousLinearMap.adjoint (Dop E a b γ x)) u.1, w.1⟫_ℂ := by
+  calc ⟪Dop E a b γ x u.val, w.val⟫_ℂ
+      = ⟪(ContinuousLinearMap.adjoint (Dop E a b γ x)) u.val, w.val⟫_ℂ := by
         rw [← star_eq_adjoint, (isSelfAdjoint_Dop h x).star_eq]
-    _ = ⟪u.1, Dop E a b γ x w.1⟫_ℂ := ContinuousLinearMap.adjoint_inner_left _ _ _
+    _ = ⟪u.val, Dop E a b γ x w.val⟫_ℂ := ContinuousLinearMap.adjoint_inner_left _ _ _
 
 theorem Bres_cubic (x : Setting) :
     Bres h hγ x * (Bres h hγ x - ((γ - b x : ℝ) : ℂ) • 1) *
@@ -488,10 +488,10 @@ theorem Bres_cubic (x : Setting) :
 theorem sum_Bres : ∑ x, Bres h hγ x = (γ : ℂ) • (1 : Hsub E a b γ →L[ℂ] Hsub E a b γ) := by
   ext1 w
   apply Subtype.ext
-  have hw : Pop E a b γ w.1 = w.1 := mem_Hsub.mp w.2
+  have hw : Pop E a b γ w.val = w.val := mem_Hsub.mp w.property
   have hsumD : ∑ x, Dop E a b γ x = Pop E a b γ := by
     simp only [Dop, ← Finset.sum_mul, ← Finset.mul_sum, sum_Piop, mul_one, Pop_mul_Pop h hγ]
-  have : ∑ x, Dop E a b γ x w.1 = w.1 := by
+  have : ∑ x, Dop E a b γ x w.val = w.val := by
     rw [← sum_apply, hsumD, hw]
   simp only [sum_apply, Submodule.coe_sum, Bres_apply, ← Finset.smul_sum,
     this, smul_apply, Submodule.coe_smul]

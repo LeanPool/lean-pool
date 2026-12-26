@@ -43,6 +43,6 @@ test functions and operators acting in the existing vacuum Hilbert space. -/
 noncomputable def timeZeroLocalAlgebra (V : FreeFieldVacuum m H) (hm : 0 < m)
     (U : Set (EuclideanSpace ℝ (Fin 3))) : VonNeumannAlgebra H :=
   generatedVNA {T | ∃ u : TimeZeroSource,
-    tsupport u.1.1 ⊆ U ∧ tsupport u.2.1 ⊆ U ∧ T = V.timeZeroWeyl hm u}
+    tsupport u.1.val ⊆ U ∧ tsupport u.2.val ⊆ U ∧ T = V.timeZeroWeyl hm u}
 
 end VacuumBellSeparation

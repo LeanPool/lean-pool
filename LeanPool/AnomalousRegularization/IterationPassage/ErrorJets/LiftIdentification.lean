@@ -133,10 +133,10 @@ proposition, but its zero forcing is a structurally different term, and unifying
 is expensive. -/
 def HomRegSol (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm b j₀) (ν : ℝ) (bv : ℝ → Vec 2 → Vec 2)
-    (k : ℕ) (t₀ t₁ : ℝ) (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)) : Prop :=
+    (k : ℕ) (t₀ t₁ : ℝ) (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)) : Prop :=
   G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ f (fun _ _ => 0) (fun _ _ => 0) U W Y
 
 /-- **Regeneration**, for a generic family type. If the order-zero and the order-`N_aux`
@@ -149,23 +149,23 @@ solution itself). -/
 def PassageRegenerationProp (law : BirthLaw) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (G Gr : GenStage D hr Dm b j₀) (m p Naux : ℕ) (cr C Q Ain tp tf : ℝ) {Nh : ℕ}
-    (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.1.root)) : Prop :=
-  ∀ (Y00 : ∀ v' : CompIn Gr.comps, TorusHk 0 (hr v'.1.root))
-    (YN0 : ∀ v' : CompIn Gr.comps, TorusHk Naux (hr v'.1.root)),
+    (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.val.root)) : Prop :=
+  ∀ (Y00 : ∀ v' : CompIn Gr.comps, TorusHk 0 (hr v'.val.root))
+    (YN0 : ∀ v' : CompIn Gr.comps, TorusHk Naux (hr v'.val.root)),
     IsRetainedTrace G Gr m p tp h Y00 →
     RetainedSolutionClauses law P seedK freshK φ₀ hφ₀ Gr m 0 cr C Q Ain tp tf Y00 →
     IsRetainedTrace G Gr m p tp h YN0 →
     RetainedSolutionClauses law P seedK freshK φ₀ hφ₀ Gr m Naux cr C Q Ain tp tf YN0 →
-    ∀ (Y0 : ∀ v' : CompIn Gr.comps, TorusHk 0 (hr v'.1.root))
-      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (hr v.1.root))
-      (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk 1 (hr v.1.root))
-      (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+    ∀ (Y0 : ∀ v' : CompIn Gr.comps, TorusHk 0 (hr v'.val.root))
+      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (hr v.val.root))
+      (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk 1 (hr v.val.root))
+      (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
       IsRetainedTrace G Gr m p tp h Y0 →
       HomRegSol P seedK freshK φ₀ hφ₀ Gr (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) 0 tp tf
         Y0 Y Yw Yk →
-    ∃ (YN : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-      (YNw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
-      (YNk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (Naux + Dm - 1) (hr u.1.root)),
+    ∃ (YN : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+      (YNw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
+      (YNk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (Naux + Dm - 1) (hr u.val.root)),
       HomRegSol P seedK freshK φ₀ hφ₀ Gr (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf
         YN0 YN YNw YNk ∧
       ∀ v, ∀ t ∈ Set.Icc tp tf, truncateTorusHk (Nat.zero_le Naux) (YN v t) = Y v t
@@ -177,7 +177,7 @@ def PassageRegenerationStatement : Prop :=
   ∀ {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (law : BirthLaw) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (G Gr : GenStage D ScalarH Dm b j₀) (m p Naux : ℕ) (cr C Q Ain tp tf : ℝ) {Nh : ℕ}
-    (h : ∀ v : CompIn G.comps, TorusHk Nh (ScalarH v.1.root)),
+    (h : ∀ v : CompIn G.comps, TorusHk Nh (ScalarH v.val.root)),
     PassageRegenerationProp law P seedK freshK φ₀ hφ₀ G Gr m p Naux cr C Q Ain tp tf h
 
 /-- Data part of `PassageLiftIdentificationStatement`: for the regenerated retained solution
@@ -209,31 +209,31 @@ def PassageLiftIdentificationDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (ScalarH v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (ScalarH v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (ScalarH v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (ScalarH v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (ScalarH v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (ScalarH v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ →
-        TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (ScalarH u.1.root)),
+        TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (ScalarH u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       HomRegSol (hr := ScalarH) (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (G'.retained m H J) (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux
         tp tf Y0 Y Yw Yk →
     ∀ (Kr : ℕ), 2 * p ≤ Kr →
-    ∀ (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, ScalarH v.1.root),
+    ∀ (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, ScalarH v.val.root),
       (∀ t ∈ Set.Icc tp tf, IsSmoothRep (fun v => Y v t) (aY t) Kr) →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
       IsPassageLift G m N (succSchedR r₀ J H) sX sZ CcT →
-    ∀ (CcT' : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) {k : ℕ}
-      (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.1.root)),
+    ∀ (CcT' : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) {k : ℕ}
+      (û : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.val.root)),
       IsLiftedField G (G'.retained m H J) m p Naux N (succSchedR r₀ J H) sX sZ (succEta0 α q s)
         tp tf Y CcT' PZ aRep û →
     ∀ v, ∀ t ∈ Set.Icc tp tf,
@@ -307,8 +307,8 @@ def PassageErrorJetsData (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : V
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
@@ -384,12 +384,12 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 /-- Two retained traces of the same field at the same order coincide. -/
 theorem retainedTrace_unique (G Gr : GenStage D hr Dm b j₀) (m p : ℕ) (tp : ℝ) {Nh k : ℕ}
-    (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.1.root))
-    (Y0 Y0' : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.1.root))
+    (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.val.root))
+    (Y0 Y0' : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.val.root))
     (h0 : IsRetainedTrace G Gr m p tp h Y0) (h0' : IsRetainedTrace G Gr m p tp h Y0') :
     Y0 = Y0' := by
   funext v'
-  by_cases hv : v'.1 ∈ G.comps
+  by_cases hv : v'.val ∈ G.comps
   · exact covImage_unique _ _ _ _ (h0.1 v' hv) (h0'.1 v' hv)
   · rw [h0.2 v' hv, h0'.2 v' hv]
 
@@ -397,8 +397,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 /-- The truncation of a retained trace is a retained trace. -/
 theorem retainedTrace_truncate (G Gr : GenStage D hr Dm b j₀) (m p : ℕ) (tp : ℝ) {Nh k l : ℕ}
-    (hkl : k ≤ l) (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.1.root))
-    (Y0 : ∀ v' : CompIn Gr.comps, TorusHk l (hr v'.1.root))
+    (hkl : k ≤ l) (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.val.root))
+    (Y0 : ∀ v' : CompIn Gr.comps, TorusHk l (hr v'.val.root))
     (h0 : IsRetainedTrace G Gr m p tp h Y0) :
     IsRetainedTrace G Gr m p tp h (fun v' => truncateTorusHk hkl (Y0 v')) := by
   refine ⟨fun v' hv => covImage_truncate hkl _ _ _ (h0.1 v' hv), fun v' hv => ?_⟩
@@ -410,7 +410,7 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 theorem passageRegenerationProp (law : BirthLaw) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (G Gr : GenStage D hr Dm b j₀) (m p Naux : ℕ) (cr C Q Ain tp tf : ℝ) {Nh : ℕ}
-    (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.1.root)) :
+    (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.val.root)) :
     PassageRegenerationProp law P seedK freshK φ₀ hφ₀ G Gr m p Naux cr C Q Ain tp tf h := by
   intro Y00 YN0 htr00 hR0 htrN hRN Y0 Y Yw Yk hY0 hY
   obtain rfl : Y0 = Y00 := retainedTrace_unique G Gr m p tp h _ _ hY0 htr00
@@ -467,8 +467,8 @@ theorem liftId_isClassicalRep_of_smooth {K r : ℕ} (hKr : r + 2 ≤ K) (W : Tor
 /-- Every component of `fieldReadout aY t` is the classical representative (of order `2p`) of the
 corresponding component of `R Y(t)`. -/
 theorem liftId_readout_rep {S S' : Finset Comp} (m p Naux : ℕ) (E₀ η : ℝ) (hN : 2 * p + 2 ≤ Naux)
-    (Yt : ∀ c : CompIn S', TorusHk Naux (ScalarH c.1.root)) (Kr : ℕ) (hKr : 2 * p ≤ Kr)
-    (a : Vec 2 → ∀ c : CompIn S', ScalarH c.1.root)
+    (Yt : ∀ c : CompIn S', TorusHk Naux (ScalarH c.val.root)) (Kr : ℕ) (hKr : 2 * p ≤ Kr)
+    (a : Vec 2 → ∀ c : CompIn S', ScalarH c.val.root)
     (hs : IsSmoothRep Yt a Kr) (v : CompIn S) :
     IsClassicalRep (succReadout m E₀ η Naux Yt v)
       (fun x => fieldReadout m E₀ η (fun _ => a) 0 x v) (2 * p) := by
@@ -479,9 +479,9 @@ theorem liftId_readout_rep {S S' : Finset Comp} (m p Naux : ℕ) (E₀ η : ℝ)
   have h := readout_classicalRep (hr := ScalarH) (by omega : 2 * p ≤ Naux) m E₀ η Yt
     (fun c x => a x c) hrep v
   have hfun : (fun x => fieldReadout m E₀ η (fun _ => a) 0 x v) = fun x => ∑ c : CompIn S',
-      if h : compParent m c.1 = v.1 then
-        E₀ ^ (η * (compWord m c.1).length) •
-          cast (congrArg ScalarH ((compParent_root m c.1).symm.trans (congrArg Comp.root h)))
+      if h : compParent m c.val = v.val then
+        E₀ ^ (η * (compWord m c.val).length) •
+          cast (congrArg ScalarH ((compParent_root m c.val).symm.trans (congrArg Comp.root h)))
             (a x c)
         else 0 := by
     funext x
@@ -493,12 +493,12 @@ theorem liftId_readout_rep {S S' : Finset Comp} (m p Naux : ℕ) (E₀ η : ℝ)
 
 /-- **The classical representative of the lifted covariance image.** -/
 theorem liftId_aRep_eq {S S' : Finset Comp} (D : OCData) (m p Naux : ℕ) (η tp tf : ℝ)
-    (hN : 2 * p + 2 ≤ Naux) (Y : ∀ v : CompIn S', ℝ → TorusHk Naux (ScalarH v.1.root))
+    (hN : 2 * p + 2 ≤ Naux) (Y : ∀ v : CompIn S', ℝ → TorusHk Naux (ScalarH v.val.root))
     (Kr : ℕ) (hKr : 2 * p ≤ Kr)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.1.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.val.root)
     (haY : ∀ t ∈ Set.Icc tp tf, IsSmoothRep (fun v => Y v t) (aY t) Kr)
-    (PZ : ∀ v : CompIn S, ℝ → TorusHk (Naux - 2 * p) (ScalarH v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.1.root)
+    (PZ : ∀ v : CompIn S, ℝ → TorusHk (Naux - 2 * p) (ScalarH v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.val.root)
     (hsym : ∀ t i j, covPrimitive D m t i j = covPrimitive D m t j i)
     (hPZ : ∀ v, ∀ t ∈ Set.Icc tp tf,
       IsCovImage (covPolyP (covPrimitive D m t) p)
@@ -530,7 +530,7 @@ theorem liftId_aRep_eq {S S' : Finset Comp} (D : OCData) (m p Naux : ℕ) (η tp
   change aRep t x v = covPolyP (covPrimitive D m t) p
     (fieldReadout m (D.eps (m - 1)) η aY t) x v
   have h2 : covPolyP (covPrimitive D m t) p (fieldReadout m (D.eps (m - 1)) η aY t) x v =
-      (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn S => ScalarH v.1.root) v)
+      (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn S => ScalarH v.val.root) v)
         (covPolyP (covPrimitive D m t) p (fieldReadout m (D.eps (m - 1)) η aY t) x) := rfl
   rw [h2, h1]
   exact (congrFun (hkey v) x).symm
@@ -569,15 +569,15 @@ theorem torusHk_eq_of_jet_ae {K : ℕ} {f g : TorusHk K ℝ}
 /-- A time slice of the observable error norm. -/
 theorem obsErrorNorm_slice_le {S : Finset Comp} (ν : ℝ) (π : CompIn S → ℝ) {t₀ t₁ t : ℝ}
     (ht : t ∈ Set.Icc t₀ t₁)
-    (e : ∀ v : CompIn S, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (ew : ∀ v : CompIn S, ℝ → TorusHk 1 (ScalarH v.1.root)) :
-    ENNReal.ofReal (Real.sqrt (massNormSq (E := fun v : CompIn S => ScalarH v.1.root)
+    (e : ∀ v : CompIn S, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (ew : ∀ v : CompIn S, ℝ → TorusHk 1 (ScalarH v.val.root)) :
+    ENNReal.ofReal (Real.sqrt (massNormSq (E := fun v : CompIn S => ScalarH v.val.root)
         (K := fun _ => 0) 1 π (fun v => (truncateTorusHk (Nat.zero_le _) (e v t)).val))) ≤
       obsErrorNorm ν π (fun _ => 0) t₀ t₁ e ew := by
   unfold obsErrorNorm
   refine le_trans ?_ le_self_add
   exact le_iSup₂ (f := fun t (_ : t ∈ Set.Icc t₀ t₁) => ENNReal.ofReal (Real.sqrt
-    (massNormSq (E := fun v : CompIn S => ScalarH v.1.root) (K := fun _ => 0) 1 π
+    (massNormSq (E := fun v : CompIn S => ScalarH v.val.root) (K := fun _ => 0) 1 π
       (fun v => (truncateTorusHk (Nat.zero_le _) (e v t)).val)))) t ht
 
 /-- A real bound from an `ENNReal.ofReal` bound, with the absolute value of the constant. -/
@@ -657,64 +657,64 @@ structure PassagePair (D : OCData) (Dm : ℕ) (b : ℝ) (j₀ : ℕ) where
   /-- The final time of the passage window. -/
   tf : ℝ
   /-- The fixed linear preparation map from the incoming datum to the higher-order trace. -/
-  Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.1.root))
+  Preg : (∀ v : CompIn G.comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+    (∀ v : CompIn G.comps, TorusHk Nout (ScalarH v.val.root))
 
 namespace PassagePair
 
 variable (X : PassagePair D Dm b j₀)
 
 /-- The incoming order-zero solution from `f` at `s₀`. -/
-def IncSol (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root))
-    (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (Uk : ∀ v u (_ : X.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root)) : Prop :=
+def IncSol (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root))
+    (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (Uk : ∀ v u (_ : X.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root)) : Prop :=
   HomRegSol (hr := ScalarH) X.P X.seedK X.freshK X.φ₀ X.hφ₀ X.G (D.κ X.m) (streamVel (D.Φ X.m)) 0
     X.s₀ X.tf f U Uw Uk
 
 /-- The retained solution of order `k` from `Y0` at `t_p`. -/
-def RetSol (k : ℕ) (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk k (ScalarH v'.1.root))
-    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk k (ScalarH v.1.root))
-    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (k + 1) (ScalarH v.1.root))
-    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.1.root)) : Prop :=
+def RetSol (k : ℕ) (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk k (ScalarH v'.val.root))
+    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk k (ScalarH v.val.root))
+    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (k + 1) (ScalarH v.val.root))
+    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.val.root)) : Prop :=
   HomRegSol (hr := ScalarH) X.P X.seedK X.freshK X.φ₀ X.hφ₀ X.Gr (D.κ (X.m - 1))
     (streamVel (D.Φ (X.m - 1))) k X.tp X.tf Y0 Y Yw Yk
 
 /-- An incoming solution in the form of the statements (elaborated at `ScalarH`). -/
-theorem incSol_of_direct (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root))
-    (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (Uk : ∀ v u (_ : X.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root))
+theorem incSol_of_direct (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root))
+    (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (Uk : ∀ v u (_ : X.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root))
     (h : X.G.IsRegSolution X.P X.seedK X.freshK X.φ₀ X.hφ₀ (D.κ X.m) (streamVel (D.Φ X.m)) 0 X.s₀
       X.tf f (fun _ _ => 0) (fun _ _ => 0) U Uw Uk) : X.IncSol f U Uw Uk := h
 
 /-- A retained solution in the form of the statements (elaborated at `ScalarH`). -/
-theorem retSol_of_direct (k : ℕ) (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk k (ScalarH v'.1.root))
-    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk k (ScalarH v.1.root))
-    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (k + 1) (ScalarH v.1.root))
-    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.1.root))
+theorem retSol_of_direct (k : ℕ) (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk k (ScalarH v'.val.root))
+    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk k (ScalarH v.val.root))
+    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (k + 1) (ScalarH v.val.root))
+    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.val.root))
     (h : X.Gr.IsRegSolution X.P X.seedK X.freshK X.φ₀ X.hφ₀ (D.κ (X.m - 1))
       (streamVel (D.Φ (X.m - 1))) k X.tp X.tf Y0 (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk) :
     X.RetSol k Y0 Y Yw Yk := h
 
 /-- The marked amplitude bound of the datum. -/
-def Marked (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root)) (A : ℝ) : Prop :=
+def Marked (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root)) (A : ℝ) : Prop :=
   weightedNorm 1 (X.G.mass X.law) (X.G.marker X.law) f ≤ A
 
 /-- The retained trace `Q_p(t_p)𝐏_reg f`. -/
-def Trace {k : ℕ} (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root))
-    (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk k (ScalarH v'.1.root)) : Prop :=
+def Trace {k : ℕ} (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root))
+    (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk k (ScalarH v'.val.root)) : Prop :=
   IsRetainedTrace X.G X.Gr X.m X.p X.tp (X.Preg f) Y0
 
 /-- A classical representative of the retained solution on the window. -/
-def SmoothY {k : ℕ} (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk k (ScalarH v.1.root))
-    (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.1.root) (Kr : ℕ) : Prop :=
+def SmoothY {k : ℕ} (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk k (ScalarH v.val.root))
+    (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.val.root) (Kr : ℕ) : Prop :=
   ∀ t ∈ Set.Icc X.tp X.tf, IsSmoothRep (fun v => Y v t) (aY t) Kr
 
 /-- The value of a lifted field is the passage lift of `fieldCov (fieldReadout aY)`. -/
-def LiftValue (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.1.root))
-    (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.1.root) {k : ℕ}
-    (û : ∀ v : CompIn X.G.comps, ℝ → TorusHk k (ScalarH v.1.root)) : Prop :=
+def LiftValue (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.val.root))
+    (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.val.root) {k : ℕ}
+    (û : ∀ v : CompIn X.G.comps, ℝ → TorusHk k (ScalarH v.val.root)) : Prop :=
   ∀ v, ∀ t ∈ Set.Icc X.tp X.tf,
     (û v t).toFunction.jet (valueIndex2 k) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => passageLift D X.m X.N X.depth CcT
@@ -722,21 +722,21 @@ def LiftValue (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v
 
 /-- The buffer at weight `1` and order `2(K + 2)` (`preparation_buffer`). -/
 def BufferOut (Cb : ℝ) : Prop :=
-  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root))
-    (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (Uk : ∀ v u (_ : X.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root)),
+  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root))
+    (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (Uk : ∀ v u (_ : X.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root)),
     X.IncSol f U Uw Uk →
     ∀ t ∈ Set.Icc X.tp X.tf,
-      ∃ Un : ∀ v : CompIn X.G.comps, TorusHk (2 * (X.K + 2)) (ScalarH v.1.root),
+      ∃ Un : ∀ v : CompIn X.G.comps, TorusHk (2 * (X.K + 2)) (ScalarH v.val.root),
         (∀ v, truncateTorusHk (Nat.zero_le _) (Un v) = U v t) ∧
         weightedNorm (rhoStar D X.c₀ X.m) (X.G.mass X.law) (fun _ => 1) Un ≤
           Cb * weightedNorm 1 (X.G.mass X.law) (fun _ => 1) f
 
 /-- The retained energy at every order `k ≤ K_res` (`prepared_retained_energy_production`). -/
 def EnergyOut (Cret : ℝ) : Prop :=
-  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root)) (Ain : ℝ), X.Marked f Ain →
-    ∀ k ≤ X.Kres, ∃ Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk k (ScalarH v'.1.root),
+  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root)) (Ain : ℝ), X.Marked f Ain →
+    ∀ k ≤ X.Kres, ∃ Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk k (ScalarH v'.val.root),
       X.Trace f Y0 ∧
       RetainedSolutionClauses X.law X.P X.seedK X.freshK X.φ₀ X.hφ₀ X.Gr X.m k X.cr Cret X.Q Ain
         X.tp X.tf Y0
@@ -744,17 +744,17 @@ def EnergyOut (Cret : ℝ) : Prop :=
 /-- The full lift (`successor_full_lift_bound` at `k = 2(K + 2)`, weight `1`): a lifted field of
 the regenerated solution with the energy bound `C_k² A`. -/
 def LiftOut (Ck : ℝ) : Prop :=
-  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root)) (Ain : ℝ), X.Marked f Ain →
-  ∀ (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk X.Naux (ScalarH v'.1.root))
-    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk X.Naux (ScalarH v.1.root))
-    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (X.Naux + 1) (ScalarH v.1.root))
-    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (X.Naux + Dm - 1) (ScalarH u.1.root)),
+  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root)) (Ain : ℝ), X.Marked f Ain →
+  ∀ (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk X.Naux (ScalarH v'.val.root))
+    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk X.Naux (ScalarH v.val.root))
+    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (X.Naux + 1) (ScalarH v.val.root))
+    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (X.Naux + Dm - 1) (ScalarH u.val.root)),
     X.Trace f Y0 → X.RetSol X.Naux Y0 Y Yw Yk →
-    ∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn X.G.comps, ℝ → TorusHk (X.Naux - 2 * X.p) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn X.G.comps, ScalarH v.1.root)
-      (û : ∀ v : CompIn X.G.comps, ℝ → TorusHk (2 * (X.K + 2)) (ScalarH v.1.root))
-      (wHat : ∀ v : CompIn X.G.comps, ℝ → TorusHk (2 * (X.K + 2) + 1) (ScalarH v.1.root)),
+    ∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn X.G.comps, ℝ → TorusHk (X.Naux - 2 * X.p) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn X.G.comps, ScalarH v.val.root)
+      (û : ∀ v : CompIn X.G.comps, ℝ → TorusHk (2 * (X.K + 2)) (ScalarH v.val.root))
+      (wHat : ∀ v : CompIn X.G.comps, ℝ → TorusHk (2 * (X.K + 2) + 1) (ScalarH v.val.root)),
       IsLiftedField X.G X.Gr X.m X.p X.Naux X.N X.depth X.sX X.sZ X.η₀ X.tp X.tf Y CcT PZ aRep û ∧
       strongEnergy (rhoStar D X.c₀ X.m) (D.κ X.m) (X.G.mass X.law) X.tp X.tf û wHat ≤
         ENNReal.ofReal (Ck ^ 2 * Ain)
@@ -762,59 +762,59 @@ def LiftOut (Ck : ℝ) : Prop :=
 /-- The bill (`successor_bill`): a lifted field of order zero with the observable error bound
 `C_bill E^Q A` for every incoming solution. -/
 def BillOut (Cbill : ℝ) : Prop :=
-  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root)) (Ain : ℝ), X.Marked f Ain →
-  ∀ (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk X.Naux (ScalarH v'.1.root))
-    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk X.Naux (ScalarH v.1.root))
-    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (X.Naux + 1) (ScalarH v.1.root))
-    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (X.Naux + Dm - 1) (ScalarH u.1.root)),
+  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root)) (Ain : ℝ), X.Marked f Ain →
+  ∀ (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk X.Naux (ScalarH v'.val.root))
+    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk X.Naux (ScalarH v.val.root))
+    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (X.Naux + 1) (ScalarH v.val.root))
+    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (X.Naux + Dm - 1) (ScalarH u.val.root)),
     X.Trace f Y0 → X.RetSol X.Naux Y0 Y Yw Yk →
-  ∀ (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (Uk : ∀ v u (_ : X.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root)),
+  ∀ (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (Uk : ∀ v u (_ : X.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root)),
     X.IncSol f U Uw Uk →
-    ∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn X.G.comps, ℝ → TorusHk (X.Naux - 2 * X.p) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn X.G.comps, ScalarH v.1.root)
-      (û : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-      (wHat : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.1.root)),
+    ∃ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn X.G.comps, ℝ → TorusHk (X.Naux - 2 * X.p) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn X.G.comps, ScalarH v.val.root)
+      (û : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+      (wHat : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.val.root)),
       IsLiftedField X.G X.Gr X.m X.p X.Naux X.N X.depth X.sX X.sZ X.η₀ X.tp X.tf Y CcT PZ aRep û ∧
       obsErrorNorm (D.κ X.m) (X.G.mass X.law) (fun _ => 0) X.tp X.tf (fun v t => U v t - û v t)
         (fun v t => Uw v t - wHat v t) ≤ ENNReal.ofReal (Cbill * D.eps (X.m - 1) ^ X.Q * Ain)
 
 /-- The lift identification (`PassageLiftIdentificationStatement`) at the pair. -/
 def LidOut : Prop :=
-  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root)) (Ain : ℝ), X.Marked f Ain →
-  ∀ (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk X.Naux (ScalarH v'.1.root))
-    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk X.Naux (ScalarH v.1.root))
-    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (X.Naux + 1) (ScalarH v.1.root))
-    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (X.Naux + Dm - 1) (ScalarH u.1.root)),
+  ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root)) (Ain : ℝ), X.Marked f Ain →
+  ∀ (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk X.Naux (ScalarH v'.val.root))
+    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk X.Naux (ScalarH v.val.root))
+    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (X.Naux + 1) (ScalarH v.val.root))
+    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (X.Naux + Dm - 1) (ScalarH u.val.root)),
     X.Trace f Y0 → X.RetSol X.Naux Y0 Y Yw Yk →
-  ∀ (Kr : ℕ), 2 * X.p ≤ Kr → ∀ (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.1.root),
+  ∀ (Kr : ℕ), 2 * X.p ≤ Kr → ∀ (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.val.root),
     X.SmoothY Y aY Kr →
-  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.1.root)),
+  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.val.root)),
     IsPassageLift X.G X.m X.N X.depth X.sX X.sZ CcT →
-  ∀ (CcT' : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.1.root))
-    (PZ : ∀ v : CompIn X.G.comps, ℝ → TorusHk (X.Naux - 2 * X.p) (ScalarH v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn X.G.comps, ScalarH v.1.root) {k : ℕ}
-    (û : ∀ v : CompIn X.G.comps, ℝ → TorusHk k (ScalarH v.1.root)),
+  ∀ (CcT' : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.val.root))
+    (PZ : ∀ v : CompIn X.G.comps, ℝ → TorusHk (X.Naux - 2 * X.p) (ScalarH v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn X.G.comps, ScalarH v.val.root) {k : ℕ}
+    (û : ∀ v : CompIn X.G.comps, ℝ → TorusHk k (ScalarH v.val.root)),
     IsLiftedField X.G X.Gr X.m X.p X.Naux X.N X.depth X.sX X.sZ X.η₀ X.tp X.tf Y CcT' PZ aRep û →
     X.LiftValue CcT aY û
 
 /-- The regenerated solution of order `N_aux` with the classical representative of `Y`. -/
 theorem regenerated (Cret : ℝ) (hNK : X.Naux ≤ X.Kres) (henergy : X.EnergyOut Cret)
     (hregen : PassageRegenerationStatement)
-    (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root)) (A : ℝ) (hfA : X.Marked f A)
-    (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk 0 (ScalarH v'.1.root))
-    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.1.root))
+    (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root)) (A : ℝ) (hfA : X.Marked f A)
+    (Y0 : ∀ v' : CompIn X.Gr.comps, TorusHk 0 (ScalarH v'.val.root))
+    (Y : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Yw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (Yk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (ScalarH u.val.root))
     (hY0 : X.Trace f Y0) (hY : X.RetSol 0 Y0 Y Yw Yk)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.1.root) (Kr : ℕ)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.val.root) (Kr : ℕ)
     (haY : X.SmoothY Y aY Kr) :
-    ∃ (YN0 : ∀ v' : CompIn X.Gr.comps, TorusHk X.Naux (ScalarH v'.1.root))
-      (YN : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk X.Naux (ScalarH v.1.root))
-      (YNw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (X.Naux + 1) (ScalarH v.1.root))
-      (YNk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (X.Naux + Dm - 1) (ScalarH u.1.root)),
+    ∃ (YN0 : ∀ v' : CompIn X.Gr.comps, TorusHk X.Naux (ScalarH v'.val.root))
+      (YN : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk X.Naux (ScalarH v.val.root))
+      (YNw : ∀ v : CompIn X.Gr.comps, ℝ → TorusHk (X.Naux + 1) (ScalarH v.val.root))
+      (YNk : ∀ v u (_ : X.Gr.fam.Γ v u), ℝ → TorusHk (X.Naux + Dm - 1) (ScalarH u.val.root)),
       X.Trace f YN0 ∧ X.RetSol X.Naux YN0 YN YNw YNk ∧ X.SmoothY YN aY Kr := by
   obtain ⟨Y00, htr0, hR0⟩ := henergy f A hfA 0 (Nat.zero_le _)
   obtain ⟨YN0, htrN, hRN⟩ := henergy f A hfA X.Naux hNK
@@ -831,26 +831,26 @@ theorem regenerated (Cret : ℝ) (hNK : X.Naux ≤ X.Kres) (henergy : X.EnergyOu
 /-- The jet clauses from the two carriers at one time. -/
 theorem jetClauses (Cb Ck Cbill : ℝ) (hπ : ∀ v, 0 < X.G.mass X.law v)
     (hρ : 0 ≤ rhoStar D X.c₀ X.m) (hE : 0 ≤ D.eps (X.m - 1))
-    (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root)) (A : ℝ) (hA : 0 ≤ A)
+    (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root)) (A : ℝ) (hA : 0 ≤ A)
     (hford : weightedNorm 1 (X.G.mass X.law) (fun _ => 1) f ≤ A)
-    (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn X.G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.1.root)
+    (U : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Uw : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn X.G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn X.G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn X.Gr.comps, ScalarH v.val.root)
     (haU : ∀ t ∈ Set.Icc X.tp X.tf,
       IsSmoothRep (fun v => U v t) (aU t) (X.K + X.N + 2 * X.p + 2))
-    (XU : ℝ → ∀ v : CompIn X.G.comps, TorusHk (2 * (X.K + 2)) (ScalarH v.1.root))
+    (XU : ℝ → ∀ v : CompIn X.G.comps, TorusHk (2 * (X.K + 2)) (ScalarH v.val.root))
     (hXU : ∀ t ∈ Set.Icc X.tp X.tf, (∀ v, truncateTorusHk (Nat.zero_le _) (XU t v) = U v t) ∧
       weightedNorm (rhoStar D X.c₀ X.m) (X.G.mass X.law) (fun _ => 1) (XU t) ≤
         Cb * weightedNorm 1 (X.G.mass X.law) (fun _ => 1) f)
-    (û1 : ∀ v : CompIn X.G.comps, ℝ → TorusHk (2 * (X.K + 2)) (ScalarH v.1.root))
-    (wHat1 : ∀ v : CompIn X.G.comps, ℝ → TorusHk (2 * (X.K + 2) + 1) (ScalarH v.1.root))
+    (û1 : ∀ v : CompIn X.G.comps, ℝ → TorusHk (2 * (X.K + 2)) (ScalarH v.val.root))
+    (wHat1 : ∀ v : CompIn X.G.comps, ℝ → TorusHk (2 * (X.K + 2) + 1) (ScalarH v.val.root))
     (hSE : strongEnergy (rhoStar D X.c₀ X.m) (D.κ X.m) (X.G.mass X.law) X.tp X.tf û1 wHat1 ≤
       ENNReal.ofReal (Ck ^ 2 * A))
     (hv1 : X.LiftValue CcT aY û1)
-    (û2 : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (wHat2 : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.1.root))
+    (û2 : ∀ v : CompIn X.G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (wHat2 : ∀ v : CompIn X.G.comps, ℝ → TorusHk 1 (ScalarH v.val.root))
     (herr : obsErrorNorm (D.κ X.m) (X.G.mass X.law) (fun _ => 0) X.tp X.tf
       (fun v t => U v t - û2 v t) (fun v t => Uw v t - wHat2 v t) ≤
         ENNReal.ofReal (Cbill * D.eps (X.m - 1) ^ X.Q * A))
@@ -904,7 +904,7 @@ theorem jetClauses (Cb Ck Cbill : ℝ) (hπ : ∀ v, 0 < X.G.mass X.law v)
     rw [hdiff]
     unfold weightedNorm
     simp only [one_pow, div_one]
-    calc Real.sqrt (massNormSq (E := fun v : CompIn X.G.comps => ScalarH v.1.root)
+    calc Real.sqrt (massNormSq (E := fun v : CompIn X.G.comps => ScalarH v.val.root)
           (K := fun _ => 0) 1 (X.G.mass X.law)
           (fun v => (truncateTorusHk (Nat.zero_le _) (U v t - û2 v t)).val))
         ≤ |Cbill| * (D.eps (X.m - 1) ^ X.Q * A) := hb
@@ -913,7 +913,7 @@ theorem jetClauses (Cb Ck Cbill : ℝ) (hπ : ∀ v, 0 < X.G.mass X.law v)
 /-- **`PassageErrorOutput` from the producer outputs at one common preparation.** -/
 theorem errorOutput (Cb Ck Cbill Cret : ℝ) (hNK : X.Naux ≤ X.Kres) (hπ : ∀ v, 0 < X.G.mass X.law v)
     (hρ : 0 ≤ rhoStar D X.c₀ X.m) (hE : 0 ≤ D.eps (X.m - 1))
-    (hord : ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.1.root)) (A : ℝ),
+    (hord : ∀ (f : ∀ v : CompIn X.G.comps, TorusHk 0 (ScalarH v.val.root)) (A : ℝ),
       X.Marked f A → weightedNorm 1 (X.G.mass X.law) (fun _ => 1) f ≤ A)
     (hbuf : X.BufferOut Cb) (henergy : X.EnergyOut Cret) (hlift : X.LiftOut Ck)
     (hbill : X.BillOut Cbill) (hlid : X.LidOut) (hregen : PassageRegenerationStatement) :
@@ -935,7 +935,7 @@ theorem errorOutput (Cb Ck Cbill Cret : ℝ) (hNK : X.Naux ≤ X.Kres) (hπ : �
     CcT hCcT CcT1 PZ1 aRep1 û1 hW1
   have hv2 := hlid f A hfA' YN0 YN YNw YNk htrN hYN (X.K + X.N + 2 * X.p + 2) (by omega) aY haYN
     CcT hCcT CcT2 PZ2 aRep2 û2 hL2
-  have hex : ∀ t : ℝ, ∃ Un : ∀ v : CompIn X.G.comps, TorusHk (2 * (X.K + 2)) (ScalarH v.1.root),
+  have hex : ∀ t : ℝ, ∃ Un : ∀ v : CompIn X.G.comps, TorusHk (2 * (X.K + 2)) (ScalarH v.val.root),
       t ∈ Set.Icc X.tp X.tf → (∀ v, truncateTorusHk (Nat.zero_le _) (Un v) = U v t) ∧
         weightedNorm (rhoStar D X.c₀ X.m) (X.G.mass X.law) (fun _ => 1) Un ≤
           Cb * weightedNorm 1 (X.G.mass X.law) (fun _ => 1) f := by
@@ -992,16 +992,16 @@ theorem liftId_value_of_slotLifts {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (m p Naux sX sZ : ℕ) (hlevel : G.level = m)
     (η tp tf : ℝ) (hN : 2 * p + 2 ≤ Naux)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (ScalarH v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (ScalarH v.val.root))
     (Kr : ℕ) (hKr : 2 * p ≤ Kr)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root)
     (haY : ∀ t ∈ Set.Icc tp tf, IsSmoothRep (fun v => Y v t) (aY t) Kr)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G m N H sX sZ CcT)
-    (CcT' : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (ScalarH v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) {r : ℕ}
-    (û : ∀ v : CompIn G.comps, ℝ → TorusHk r (ScalarH v.1.root))
+    (CcT' : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (ScalarH v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) {r : ℕ}
+    (û : ∀ v : CompIn G.comps, ℝ → TorusHk r (ScalarH v.val.root))
     (hfield : IsLiftedField G Gr m p Naux N H sX sZ η tp tf Y CcT' PZ aRep û) :
     ∀ v, ∀ t ∈ Set.Icc tp tf,
       (û v t).toFunction.jet (valueIndex2 r) =ᵐ[volume.restrict AVenhance.unitCube]
@@ -1069,10 +1069,10 @@ The degenerate cases are included: an empty family (the conclusion quantifies ov
 theorem liftId_regSolution_of_hom {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (G : GenStage D ScalarH Dm b j₀) (ν : ℝ) (bv : ℝ → Vec 2 → Vec 2) (k : ℕ) (t₀ t₁ : ℝ)
-    (f : ∀ v : CompIn G.comps, TorusHk k (ScalarH v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (ScalarH v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.val.root))
     (h : HomRegSol (hr := ScalarH) P seedK freshK φ₀ hφ₀ G ν bv k t₀ t₁ f U W Y) :
     G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ f (fun _ _ => 0) (fun _ _ => 0) U W Y :=
   h

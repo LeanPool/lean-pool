@@ -107,9 +107,11 @@ def Evolution.congr (e : S ≃ₛ T) (U : Evolution S) : Evolution T where
   unitary := by
     have hU := Unitary.mem_iff.mp U.unitary
     rw [Unitary.mem_iff]
-    refine ⟨?_, ?_⟩
-    · rw [← map_star, ← map_mul, hU.1, map_one]
-    · rw [← map_star, ← map_mul, hU.2, map_one]
+    have hstar : star (e.toIsometry.conjStarAlgEquiv U.op) =
+        e.toIsometry.conjStarAlgEquiv (star U.op) :=
+      (e.toIsometry.conjStarAlgEquiv.map_star' U.op).symm
+    exact ⟨by rw [hstar, ← map_mul, hU.1, map_one],
+      by rw [hstar, ← map_mul, hU.2, map_one]⟩
 
 @[simp]
 theorem Evolution.congr_op (e : S ≃ₛ T) (U : Evolution S) :
@@ -129,8 +131,9 @@ def Measurement.congr {ι : Type*} [Fintype ι] (e : S ≃ₛ T) (m : Measuremen
       intro i
       have hstar : adjoint (e.toIsometry.conjStarAlgEquiv (m.op i))
           = e.toIsometry.conjStarAlgEquiv (adjoint (m.op i)) := by
-        rw [← ContinuousLinearMap.star_eq_adjoint, ← map_star,
-          ContinuousLinearMap.star_eq_adjoint]
+        change star (e.toIsometry.conjStarAlgEquiv (m.op i)) =
+          e.toIsometry.conjStarAlgEquiv (star (m.op i))
+        exact (e.toIsometry.conjStarAlgEquiv.map_star' (m.op i)).symm
       rw [hstar, ← ContinuousLinearMap.mul_def, ← map_mul, ContinuousLinearMap.mul_def]
     simp_rw [step]
     rw [← map_sum, m.complete, map_one]

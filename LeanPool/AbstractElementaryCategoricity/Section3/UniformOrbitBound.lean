@@ -105,8 +105,8 @@ noncomputable def OrbitRecord.toCanonical {lab : Type u} {arity : lab → ℕ} {
     CanonicalRecord lab arity θ := by
   let e_idx := rec.idxEmbed hidx
   let e_slt := rec.sltEmbed hslt
-  let e_i : rec.index ≃ ↥(Set.range e_idx) := Equiv.ofInjective e_idx.1 e_idx.2
-  let e_s : rec.slot ≃ ↥(Set.range e_slt) := Equiv.ofInjective e_slt.1 e_slt.2
+  let e_i : rec.index ≃ ↥(Set.range e_idx) := Equiv.ofInjective e_idx.toFun e_idx.inj'
+  let e_s : rec.slot ≃ ↥(Set.range e_slt) := Equiv.ofInjective e_slt.toFun e_slt.inj'
   exact {
     idx := Set.range e_idx
     slt := Set.range e_slt
@@ -129,14 +129,14 @@ noncomputable def OrbitRecord.toCanonicalIndexEquiv {lab : Type u} {arity : lab 
     {θ : Cardinal.{u}} (rec : OrbitRecord lab arity) (hidx : #rec.index ≤ θ)
     (hslt : #rec.slot ≤ θ) :
     rec.index ≃ ↥(rec.toCanonical hidx hslt).idx :=
-  Equiv.ofInjective (rec.idxEmbed hidx).1 (rec.idxEmbed hidx).2
+  Equiv.ofInjective (rec.idxEmbed hidx).toFun (rec.idxEmbed hidx).inj'
 
 /-- Slot equivalence into the canonical record. -/
 noncomputable def OrbitRecord.toCanonicalSlotEquiv {lab : Type u} {arity : lab → ℕ}
     {θ : Cardinal.{u}} (rec : OrbitRecord lab arity) (hidx : #rec.index ≤ θ)
     (hslt : #rec.slot ≤ θ) :
     rec.slot ≃ ↥(rec.toCanonical hidx hslt).slt :=
-  Equiv.ofInjective (rec.sltEmbed hslt).1 (rec.sltEmbed hslt).2
+  Equiv.ofInjective (rec.sltEmbed hslt).toFun (rec.sltEmbed hslt).inj'
 
 /-- Data witnessing `OrbitRecord.Same`, kept outside `Prop` so equivalences remain usable. -/
 structure OrbitRecord.SameData {lab : Type u} {arity : lab → ℕ}
@@ -232,13 +232,13 @@ noncomputable def CanonicalRecord.toFlat {lab : Type u} {arity : lab → ℕ} {�
     arg := fun x n =>
       if hx : x ∈ r.idx then
         let i : ↥r.idx := ⟨x, hx⟩
-        if hn : n < arity (r.label i) then some (r.arg i ⟨n, hn⟩).1 else none
+        if hn : n < arity (r.label i) then some (r.arg i ⟨n, hn⟩).val else none
       else none
     lt := fun a b =>
       decide (∃ ha : a ∈ r.slt, ∃ hb : b ∈ r.slt, r.lt ⟨a, ha⟩ ⟨b, hb⟩)
     occupied := fun L U =>
       decide (∃ (_hL : L ⊆ r.slt) (_hU : U ⊆ r.slt),
-        r.occupied {z : ↥r.slt | z.1 ∈ L} {z : ↥r.slt | z.1 ∈ U})
+        r.occupied {z : ↥r.slt | z.val ∈ L} {z : ↥r.slt | z.val ∈ U})
   }
 
 /-- Equivalence unpacking a flat record into a product of plain data types. -/
@@ -350,32 +350,32 @@ theorem CanonicalRecord.toFlat_injective {lab : Type u} {arity : lab → ℕ} {�
   subst hidx; subst hslt
   have hlab : label₁ = label₂ := by
     funext i
-    have hx := congrFun (congrArg FlatRecord.label h) i.1
+    have hx := congrFun (congrArg FlatRecord.label h) i.val
     dsimp [CanonicalRecord.toFlat] at hx
-    simp only [i.2, ↓reduceDIte] at hx
+    simp only [i.property, ↓reduceDIte] at hx
     exact Option.some.inj hx
   subst hlab
   have harg : arg₁ = arg₂ := by
     funext i a
-    have hx := congrFun (congrFun (congrArg FlatRecord.arg h) i.1) a.1
+    have hx := congrFun (congrFun (congrArg FlatRecord.arg h) i.val) a.val
     dsimp [CanonicalRecord.toFlat] at hx
-    simp only [i.2, a.2, ↓reduceDIte] at hx
+    simp only [i.property, a.isLt, ↓reduceDIte] at hx
     exact Subtype.ext (Option.some.inj hx)
   subst harg
   have hlt : lt₁ = lt₂ := by
     funext a b
-    have hx := congrFun (congrFun (congrArg FlatRecord.lt h) a.1) b.1
+    have hx := congrFun (congrFun (congrArg FlatRecord.lt h) a.val) b.val
     dsimp [CanonicalRecord.toFlat] at hx
     apply propext
     constructor
     · intro hab
-      have : decide (∃ ha : a.1 ∈ slt, ∃ hb : b.1 ∈ slt, lt₁ ⟨a.1, ha⟩ ⟨b.1, hb⟩) = true :=
-        decide_eq_true ⟨a.2, b.2, hab⟩
+      have : decide (∃ ha : a.val ∈ slt, ∃ hb : b.val ∈ slt, lt₁ ⟨a.val, ha⟩ ⟨b.val, hb⟩) = true :=
+        decide_eq_true ⟨a.property, b.property, hab⟩
       rw [hx] at this
       exact (of_decide_eq_true this).choose_spec.choose_spec
     · intro hab
-      have : decide (∃ ha : a.1 ∈ slt, ∃ hb : b.1 ∈ slt, lt₂ ⟨a.1, ha⟩ ⟨b.1, hb⟩) = true :=
-        decide_eq_true ⟨a.2, b.2, hab⟩
+      have : decide (∃ ha : a.val ∈ slt, ∃ hb : b.val ∈ slt, lt₂ ⟨a.val, ha⟩ ⟨b.val, hb⟩) = true :=
+        decide_eq_true ⟨a.property, b.property, hab⟩
       rw [← hx] at this
       exact (of_decide_eq_true this).choose_spec.choose_spec
   subst hlt
@@ -384,24 +384,24 @@ theorem CanonicalRecord.toFlat_injective {lab : Type u} {arity : lab → ℕ} {�
     have hx := congrFun (congrFun (congrArg FlatRecord.occupied h) (Subtype.val '' L))
       (Subtype.val '' U)
     dsimp [CanonicalRecord.toFlat] at hx
-    have hL : Subtype.val '' L ⊆ slt := fun _ hx => by obtain ⟨z, _, rfl⟩ := hx; exact z.2
-    have hU : Subtype.val '' U ⊆ slt := fun _ hx => by obtain ⟨z, _, rfl⟩ := hx; exact z.2
-    have hLset : {z : ↥slt | z.1 ∈ Subtype.val '' L} = L := by
+    have hL : Subtype.val '' L ⊆ slt := fun _ hx => by obtain ⟨z, _, rfl⟩ := hx; exact z.property
+    have hU : Subtype.val '' U ⊆ slt := fun _ hx => by obtain ⟨z, _, rfl⟩ := hx; exact z.property
+    have hLset : {z : ↥slt | z.val ∈ Subtype.val '' L} = L := by
       ext z; simp [Set.mem_image]
-    have hUset : {z : ↥slt | z.1 ∈ Subtype.val '' U} = U := by
+    have hUset : {z : ↥slt | z.val ∈ Subtype.val '' U} = U := by
       ext z; simp [Set.mem_image]
     apply propext
     constructor
     · intro ho
       have : decide (∃ (_hL : Subtype.val '' L ⊆ slt) (_hU : Subtype.val '' U ⊆ slt),
-          occ₁ {z | z.1 ∈ Subtype.val '' L} {z | z.1 ∈ Subtype.val '' U}) = true :=
+          occ₁ {z | z.val ∈ Subtype.val '' L} {z | z.val ∈ Subtype.val '' U}) = true :=
         decide_eq_true ⟨hL, hU, by rw [hLset, hUset]; exact ho⟩
       rw [hx] at this
       obtain ⟨_, _, hh⟩ := of_decide_eq_true this
       rwa [hLset, hUset] at hh
     · intro ho
       have : decide (∃ (_hL : Subtype.val '' L ⊆ slt) (_hU : Subtype.val '' U ⊆ slt),
-          occ₂ {z | z.1 ∈ Subtype.val '' L} {z | z.1 ∈ Subtype.val '' U}) = true :=
+          occ₂ {z | z.val ∈ Subtype.val '' L} {z | z.val ∈ Subtype.val '' U}) = true :=
         decide_eq_true ⟨hL, hU, by rw [hLset, hUset]; exact ho⟩
       rw [← hx] at this
       obtain ⟨_, _, hh⟩ := of_decide_eq_true this
@@ -622,7 +622,7 @@ noncomputable def orbitRecordOfTuple {K : AbstractElementaryClass.{u}} (E : Orde
   lt := fun a b => (a : I) < b
   arg_strict := fun i a b hab => (supportTermOf E (xs i)).increasing hab
   arg_surj := fun x => by
-    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp x.2
+    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp x.property
     obtain ⟨a, ha⟩ := Set.mem_range.mp hi
     exact ⟨i, a, Subtype.ext ha⟩
   occupied := fun L U => Occupied (Subtype.val '' L) (Subtype.val '' U)

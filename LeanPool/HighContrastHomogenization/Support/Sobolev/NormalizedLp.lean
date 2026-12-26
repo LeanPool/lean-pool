@@ -70,7 +70,7 @@ noncomputable def normalizedLpFiniteENorm {d : ℕ} (U : BoundedMeasurableDomain
 noncomputable def normalizedLpNorm {d : ℕ} (U : BoundedMeasurableDomain d)
     {E : Type*} [TopologicalSpace E] [ContinuousENorm E] (p : ℝ≥0∞) (f : Vec d → E)
     (hf : MeasureTheory.MemLp f p U.normalizedVolume) : ℝ :=
-  (U.normalizedLpFiniteENorm p f hf).1.toReal
+  (U.normalizedLpFiniteENorm p f hf).val.toReal
 
 /-- The extended normalized `L^p` value depends only on the normalized-volume
 almost-everywhere representative. -/
@@ -96,14 +96,14 @@ theorem normalizedLpNorm_congr_ae {d : ℕ} (U : BoundedMeasurableDomain d)
 theorem normalizedLpFiniteENorm_value {d : ℕ} (U : BoundedMeasurableDomain d)
     {E : Type*} [TopologicalSpace E] [ContinuousENorm E] (p : ℝ≥0∞) (f : Vec d → E)
     (hf : MeasureTheory.MemLp f p U.normalizedVolume) :
-    (U.normalizedLpFiniteENorm p f hf).1 = U.normalizedLpENorm p f :=
+    (U.normalizedLpFiniteENorm p f hf).val = U.normalizedLpENorm p f :=
   rfl
 
 theorem normalizedLpFiniteENorm_ne_top {d : ℕ} (U : BoundedMeasurableDomain d)
     {E : Type*} [TopologicalSpace E] [ContinuousENorm E] (p : ℝ≥0∞) (f : Vec d → E)
     (hf : MeasureTheory.MemLp f p U.normalizedVolume) :
-    (U.normalizedLpFiniteENorm p f hf).1 ≠ ∞ :=
-  (U.normalizedLpFiniteENorm p f hf).2
+    (U.normalizedLpFiniteENorm p f hf).val ≠ ∞ :=
+  (U.normalizedLpFiniteENorm p f hf).property
 
 /-- The `p`-moment with respect to normalized volume.  Its use in the finite-
 `p` characterization below is justified by the accompanying `MemLp` witness. -/

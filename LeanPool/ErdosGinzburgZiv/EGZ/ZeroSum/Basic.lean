@@ -252,14 +252,14 @@ theorem not_egzProperty_of_admitsPHollowLength {p d s : ℕ} (hp : 0 < p)
   let a : Fin (s * (p - 1)) → FpVec p d := fun j ↦ v (e.symm j).1
   intro hEGZ
   obtain ⟨I, hIcard, hIzero⟩ := hEGZ a
-  let f : I → Fin s := fun x ↦ (e.symm x.1).1
+  let f : I → Fin s := fun x ↦ (e.symm x.val).1
   have hcoeCard : Fintype.card I = p := by
     simpa only [Fintype.card_coe] using hIcard
   have hfzero : (∑ x, v (f x)) = 0 := by
     rw [← Finset.sum_attach] at hIzero
     simpa only [Finset.attach_eq_univ, f, a] using hIzero
   obtain ⟨i, hi⟩ := (hv.sum_eq_zero_iff_constant hcoeCard f).mp hfzero
-  let g : I → Fin (p - 1) := fun x ↦ (e.symm x.1).2
+  let g : I → Fin (p - 1) := fun x ↦ (e.symm x.val).2
   have hg : Function.Injective g := by
     intro x y hxy
     apply Subtype.ext

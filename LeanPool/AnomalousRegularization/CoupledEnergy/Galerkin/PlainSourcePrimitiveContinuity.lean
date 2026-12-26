@@ -213,7 +213,7 @@ theorem plainInitialLower_tendsto (K : ι → ℕ) (f : ∀ i, TorusHk (K i) (h 
       (𝓝 (fun i => (f i).val)) := by
     apply tendsto_pi_nhds.mpr
     intro i
-    exact continuous_subtype_val.continuousAt.tendsto.comp (galerkinProj_tendsto (f i))
+    exact continuous_subtypeVal.continuousAt.tendsto.comp (galerkinProj_tendsto (f i))
   have ht := (PiLp.continuous_toLp 2
     (fun i => JetL2 (volume.restrict AVenhance.unitCube) (K i) (h i))).continuousAt.tendsto.comp hp
   convert ht using 1
@@ -783,7 +783,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 
 variable (N D : ℕ) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (a b : ℝ)
   (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (t : ℝ) (ht : t ∈ Set.Icc a b)
   (hC : ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -801,7 +801,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem plainCouplingFlux_value_ae (i : ι) :
     (plainCouplingFlux N D ρ hρ K a b A hA t ht hC hp c i).val (valueIndex2 (K i)) =ᵐ[
       volume.restrict AVenhance.unitCube] fun x =>
-      ∑ i', ∑ d : admissibleOrders K D i i', A i i' d t x (coupledPlainRawTensor N c i' (d.1 - 1)
+      ∑ i', ∑ d : admissibleOrders K D i i', A i i' d t x (coupledPlainRawTensor N c i' (d.val - 1)
         x) := by
   let Q := fun (i' : ι) (d : admissibleOrders K D i i') =>
     torusCoupledFluxTerm ρ hρ K D a b i i' d (A i i' d) (hA i i' d) t ht (hC i i' d) (hp i i' d)
@@ -814,7 +814,8 @@ theorem plainCouplingFlux_value_ae (i : ι) :
     ∑ d : admissibleOrders K D i i', (Q i' d).val (valueIndex2 (K i)))
   have hi : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ i' : ι,
       (∑ d : admissibleOrders K D i i', (Q i' d).val (valueIndex2 (K i))) x =
-        ∑ d : admissibleOrders K D i i', A i i' d t x (coupledPlainRawTensor N c i' (d.1 - 1) x) :=
+        ∑ d : admissibleOrders K D i i',
+          A i i' d t x (coupledPlainRawTensor N c i' (d.val - 1) x) :=
           by
     rw [ae_all_iff]
     intro i'
@@ -822,7 +823,7 @@ theorem plainCouplingFlux_value_ae (i : ι) :
       (fun d : admissibleOrders K D i i' => (Q i' d).val (valueIndex2 (K i)))
     have hv : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ d : admissibleOrders K D i i',
         (Q i' d).val (valueIndex2 (K i)) x =
-          A i i' d t x (coupledPlainRawTensor N c i' (d.1 - 1) x) :=
+          A i i' d t x (coupledPlainRawTensor N c i' (d.val - 1) x) :=
       ae_all_iff.mpr (fun d => plainCoupledFluxTerm_value_ae N c ρ hρ K D a b i i' d
         (A i i' d) (hA i i' d) t ht (hC i i' d) (hp i i' d))
     filter_upwards [hd, hv] with x hx hterms
@@ -953,17 +954,17 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem plainCoupling_test_integral (N D : ℕ) (K : ι → ℕ)
     (c : CoupledPlainCoefficients (h := h) N) (φ : ∀ i, TorusHk 1 (h i))
     (i i' : ι) (d : admissibleOrders K D i i')
-    (A : Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i)) :
     (∫ x in AVenhance.unitCube,
-      inner ℝ (A x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      inner ℝ (A x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) (plainHigherSynthesisCLM N K c) x))
         (torusH1GradientL2CLM (E := h i) (galerkinProj N (φ i)) x)) =
     ∫ x in AVenhance.unitCube, ∑ k : Fin 2,
-      inner ℝ (A x (coupledPlainRawTensor N c i' (d.1 - 1) x) k)
+      inner ℝ (A x (coupledPlainRawTensor N c i' (d.val - 1) x) k)
         (coupledPlainRawJet N (plainInitialCoefficients N (fun _ => 1) φ) i 1 (fun _ => k) x) := by
   apply integral_congr_ae
-  filter_upwards [plainHigherTensor_readout_ae N K i' (d.1 - 1)
+  filter_upwards [plainHigherTensor_readout_ae N K i' (d.val - 1)
     (admissibleOrders_high_readout_bound K D i i' d) c, plainProjectedTest_gradient_ae N φ i]
     with x hc hφ
   rw [hc, hφ, PiLp.inner_apply]
@@ -1002,7 +1003,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 
 variable (N D : ℕ) (ν ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (a b : ℝ)
   (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
   (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
   (t : ℝ) (ht : t ∈ Set.Icc a b)
   (hC : ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -1019,7 +1020,8 @@ theorem plainSpatialFlux_value_ae (i : ι) :
     (plainSpatialFlux N D ν ρ hρ K a b A hA t ht hC hp c i).val (valueIndex2 (K i)) =ᵐ[
       volume.restrict AVenhance.unitCube] fun x =>
       ν • coupledPlainGradientJet N c i 0 Fin.elim0 x +
-        ∑ i', ∑ d : admissibleOrders K D i i', A i i' d t x (coupledPlainRawTensor N c i' (d.1 - 1)
+        ∑ i', ∑ d : admissibleOrders K D i i',
+          A i i' d t x (coupledPlainRawTensor N c i' (d.val - 1)
           x) := by
   have heq : (plainSpatialFlux N D ν ρ hρ K a b A hA t ht hC hp c i).val (valueIndex2 (K i)) =
       ν • (coupledPlainGradientHk N c i (K i)).val (valueIndex2 (K i)) +

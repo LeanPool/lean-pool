@@ -50,12 +50,12 @@ private theorem iIndep_bad_site_events_on_finset (μ : Measure ℝ)
     [IsProbabilityMeasure μ] (T : ℝ) (S : Finset Lattice) :
     iIndepSet
       (fun z : {v : Lattice // v ∈ S} =>
-        {ω : Environment | ω z.1 < -T}) (environmentLaw μ) := by
+        {ω : Environment | ω z.val < -T}) (environmentLaw μ) := by
   classical
   let I := {v : Lattice // v ∈ S}
-  let bad : I → Set Environment := fun z => {ω | ω z.1 < -T}
+  let bad : I → Set Environment := fun z => {ω | ω z.val < -T}
   have hCoordinates :
-      iIndepFun (fun z : I => fun ω : Environment => ω z.1) (environmentLaw μ) := by
+      iIndepFun (fun z : I => fun ω : Environment => ω z.val) (environmentLaw μ) := by
     exact (iIndepFun_environment_eval μ).precomp Subtype.val_injective
   apply (iIndepSet_iff_iIndep bad (environmentLaw μ)).2
   apply iIndep_of_iIndep_of_le hCoordinates.iIndep
@@ -72,7 +72,7 @@ private theorem bad_filter_card_eq_subtype_filter_card
     (S : Finset Lattice) (T : ℝ) (ω : Environment) :
     (S.filter (fun z => ω z < -T)).card =
       ((Finset.univ : Finset {z : Lattice // z ∈ S}).filter
-        (fun z => ω z.1 < -T)).card := by
+        (fun z => ω z.val < -T)).card := by
   classical
   rw [Finset.univ_eq_attach]
   simpa only [Finset.card_map, Finset.card_attach] using
@@ -84,11 +84,11 @@ private theorem bad_count_event_eq_subtype_count
     {ω : Environment | K ≤ (S.filter (fun z => ω z < -T)).card} =
       {ω : Environment | K ≤
         ((Finset.univ : Finset {z : Lattice // z ∈ S}).filter
-          (fun z => ω z.1 < -T)).card} := by
+          (fun z => ω z.val < -T)).card} := by
   ext ω
   change (K ≤ (S.filter (fun z : Lattice => ω z < -T)).card) ↔
     K ≤ ((Finset.univ : Finset {z : Lattice // z ∈ S}).filter
-      (fun z => ω z.1 < -T)).card
+      (fun z => ω z.val < -T)).card
   exact Iff.of_eq
     (congrArg (fun n : ℕ => K ≤ n) (bad_filter_card_eq_subtype_filter_card S T ω))
 
@@ -101,17 +101,17 @@ private theorem measurable_and_bad_count_probability_on_finset
           ((S.card : ℝ) * μ.real (Iio (-T))) ^ K := by
   classical
   let I := {z : Lattice // z ∈ S}
-  let bad : I → Set Environment := fun z => {ω | ω z.1 < -T}
+  let bad : I → Set Environment := fun z => {ω | ω z.val < -T}
   have hBadMeas : ∀ z : I, MeasurableSet (bad z) := by
     intro z
-    exact measurableSet_lt (measurable_environment_eval z.1) measurable_const
+    exact measurableSet_lt (measurable_environment_eval z.val) measurable_const
   have hInd : iIndepSet bad (environmentLaw μ) := by
     simpa only [bad] using iIndep_bad_site_events_on_finset μ T S
   have hMeasSubtype := measurableSet_iIndepSet_badCount_ge bad hBadMeas K
   have hMarginal (z : I) :
       (environmentLaw μ).real (bad z) ≤ μ.real (Iio (-T)) := by
-    change (environmentLaw μ).real {ω : Environment | ω z.1 < -T} ≤ _
-    rw [measureReal_bad_site_eq μ T z.1]
+    change (environmentLaw μ).real {ω : Environment | ω z.val < -T} ≤ _
+    rw [measureReal_bad_site_eq μ T z.val]
   have hProbabilitySubtype :=
     measureReal_iIndepSet_badCount_ge_le_pow (environmentLaw μ) bad hBadMeas
       hInd (μ.real (Iio (-T))) measureReal_nonneg hMarginal K

@@ -256,16 +256,16 @@ theorem solution
     Nat.card {x : ModuliPoint N L // ModuliPoint.j x = W.j}
       = Nat.card (Quot (fun (T T' : {T : W.toAffine.Point // addOrderOf T = N}) =>
           ∃ γ : VariableChange L, ∃ _ : γ • W = W, ∃ k : ℕ, k.Coprime N ∧
-            HEq T'.1 (k • Point.vcInvFun γ W.toAffine T.1))) := by
+            HEq T'.val (k • Point.vcInvFun γ W.toAffine T.val))) := by
   let mkP : {T : W.toAffine.Point // addOrderOf T = N} → Gamma0Pair N L :=
-    fun T => ⟨W, inferInstance, T.1, T.2⟩
+    fun T => ⟨W, inferInstance, T.val, T.property⟩
   have hR : ∀ T T' : {T : W.toAffine.Point // addOrderOf T = N},
       (∃ γ : VariableChange L, ∃ _ : γ • W = W, ∃ k : ℕ, k.Coprime N ∧
-        HEq T'.1 (k • Point.vcInvFun γ W.toAffine T.1)) ↔ Gamma0Pair.Step (mkP T) (mkP T') :=
+        HEq T'.val (k • Point.vcInvFun γ W.toAffine T.val)) ↔ Gamma0Pair.Step (mkP T) (mkP T') :=
     fun T T' => Iff.rfl
   let f : Quot (fun (T T' : {T : W.toAffine.Point // addOrderOf T = N}) =>
           ∃ γ : VariableChange L, ∃ _ : γ • W = W, ∃ k : ℕ, k.Coprime N ∧
-            HEq T'.1 (k • Point.vcInvFun γ W.toAffine T.1)) → {x : ModuliPoint N L // ModuliPoint.j
+            HEq T'.val (k • Point.vcInvFun γ W.toAffine T.val)) → {x : ModuliPoint N L // ModuliPoint.j
               x = W.j} :=
     Quot.lift (fun T => ⟨Quot.mk _ (mkP T), rfl⟩)
       (fun T T' h => Subtype.ext (Quot.sound ((hR T T').mp h)))
@@ -304,7 +304,7 @@ theorem ModularCurve.natCard_moduliPoint_j_eq_eq_natCard_quot_addOrderOf_eq
     Nat.card {x : ModuliPoint N L // ModuliPoint.j x = W.j}
       = Nat.card (Quot (fun (T T' : {T : W.toAffine.Point // addOrderOf T = N}) =>
           ∃ γ : VariableChange L, ∃ _ : γ • W = W, ∃ k : ℕ, k.Coprime N ∧
-            HEq T'.1 (k • Point.vcInvFun γ W.toAffine T.1))) :=
+            HEq T'.val (k • Point.vcInvFun γ W.toAffine T.val))) :=
   solution N L W
 
 end publicSection

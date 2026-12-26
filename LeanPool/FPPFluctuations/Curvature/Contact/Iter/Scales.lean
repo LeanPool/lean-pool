@@ -84,7 +84,7 @@ private theorem contactIter_dyadic (v : ℝ) (hv : 0 ≤ v) :
   let j := ⌈v / Real.log 2⌉₊
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have he : (2 : ℝ) ^ j = Real.exp ((j : ℝ) * Real.log 2) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
   change Real.exp v ≤ (2 : ℝ) ^ j ∧ (2 : ℝ) ^ j ≤ 2 * Real.exp v
   rw [he]
   refine ⟨Real.exp_le_exp.mpr ((div_le_iff₀ hlog).mp (Nat.le_ceil _)), ?_⟩
@@ -125,7 +125,7 @@ private theorem contactIter_first_le {C D₀ v r : ℝ} (hC : 0 ≤ C) (hr₀ : 
     _ = (128 * C) * Real.exp ((36 / 5 : ℝ) * v) / 2 := by
       have he : Real.exp v ^ 6 * Real.exp ((6 / 5 : ℝ) * v) =
           Real.exp ((36 / 5 : ℝ) * v) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]
         congr 1
         push_cast
         ring
@@ -235,7 +235,7 @@ theorem contactIter_eventually_dyadic_bounds {a ξ C D c D₀ : ℝ}
   have hhpos := zero_lt_one.trans_le hh
   have hR : h ^ 2 ≤ R := by
     calc
-      _ = Real.exp ((2 : ℕ) * Real.log h) := by rw [Real.exp_nat_mul, Real.exp_log hhpos]
+      _ = Real.exp ((2 : ℕ) * Real.log h) := by rw [Real.exp_natCast_mul, Real.exp_log hhpos]
       _ ≤ _ := (Real.exp_le_exp.mpr (by push_cast; linarith only [hlog, hbh])).trans hRlo
   have hbudget : C * (L / b) ^ D ≤ h := by
     have hn : 0 ≤ C * (L / b) ^ D := by positivity

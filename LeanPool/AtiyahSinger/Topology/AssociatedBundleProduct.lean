@@ -137,7 +137,7 @@ theorem associatedBundleProdMap_properties (hP : IsPrincipalBundle G projection)
     obtain ⟨eY, hYbase, _, hYinv⟩ := exists_associatedBundleTrivialization (F := Y) hP e he
     let W : Set S := {z | associatedBundleProjection (F := X) hP z.val.1 ∈ e.baseSet}
     have hW : IsOpen W := e.open_baseSet.preimage
-      ((associatedBundleProjection (F := X) hP).continuous.comp continuous_subtype_val.fst)
+      ((associatedBundleProjection (F := X) hP).continuous.comp continuous_subtypeVal.fst)
     have hx (z : W) : z.val.val.1 ∈ eX.source := by
       apply eX.mem_source.mpr
       rw [hXbase]
@@ -157,14 +157,14 @@ theorem associatedBundleProdMap_properties (hP : IsPrincipalBundle G projection)
           (associatedBundleProjection (F := X) hP z.val.val.1, 1)) :=
         e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
           (((associatedBundleProjection (F := X) hP).continuous.comp
-            continuous_subtype_val.subtype_val.fst).prodMk continuous_const)
+            continuous_subtypeVal.subtypeVal.fst).prodMk continuous_const)
           (fun z : W ↦ e.mem_target.mpr z.property)
       have hxc : Continuous (fun z : W ↦ (eX z.val.val.1).2) :=
         continuous_snd.comp (eX.toOpenPartialHomeomorph.continuousOn.comp_continuous
-          continuous_subtype_val.subtype_val.fst hx)
+          continuous_subtypeVal.subtypeVal.fst hx)
       have hyc : Continuous (fun z : W ↦ (eY z.val.val.2).2) :=
         continuous_snd.comp (eY.toOpenPartialHomeomorph.continuousOn.comp_continuous
-          continuous_subtype_val.subtype_val.snd hy)
+          continuous_subtypeVal.subtypeVal.snd hy)
       exact continuous_quot_mk.comp (hp.prodMk (hxc.prodMk hyc))
     have hlocalInv (z : W) : m (localInv z) = z.val := by
       apply Subtype.ext

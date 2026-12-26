@@ -37,7 +37,7 @@ variable (R : Type) [CommRing R] {X : Type u} [TopologicalSpace X]
 theorem singularCohomologyPullback_rankStrata_bijective (n : ℕ) :
     Function.Bijective (fun c : singularCohomology R X n ↦ fun r : ℕ ↦
       singularCohomologyPullback R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum E r, X)) n c) := by
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum E r, X)) n c) := by
   -- The general comparison uses exactly these fibers and their original inclusions.
   exact singularCohomologyPullback_fibers_bijective R
     (fun x : X ↦ Module.finrank ℂ (E x)) (isLocallyConstant_finrank E) n

@@ -115,7 +115,7 @@ theorem continuous_onePointCollapse [T2Space X]
   · -- At infinity, the omitted compact subset of U remains compact in X.
     have hK := (OnePoint.isOpen_iff_of_mem hinfty).mp hs
     have hcompact : IsCompact (Subtype.val '' (((↑) : U → OnePoint U) ⁻¹' s)ᶜ) :=
-      hK.2.image continuous_subtype_val
+      hK.2.image continuous_subtypeVal
     have hpre : ((↑) : X → OnePoint X) ⁻¹' (onePointCollapse U ⁻¹' s) =
         (Subtype.val '' (((↑) : U → OnePoint U) ⁻¹' s)ᶜ)ᶜ := by
       ext x
@@ -132,7 +132,7 @@ theorem continuous_onePointCollapse [T2Space X]
     apply (OnePoint.isOpen_iff_of_notMem
       (s := onePointCollapse U ⁻¹' s) hinfty).mpr
     rw [hpre]
-    exact hU.isOpenMap_subtype_val _ hopen
+    exact hU.isOpenMap_subtypeVal _ hopen
 
 /-- K02: extension by an open inclusion, induced contravariantly by the collapse map. -/
 def compactSupportKZeroOpenExtension [T2Space X] (U : Set X) (hU : IsOpen U) :
@@ -282,12 +282,12 @@ theorem compactSupportKZeroToAbsolute_bijective [CompactSpace X] [T2Space X] :
       ext i j z
       change (∑ k, ext0 (res (p.matrix i k)) * extInf (ev (p.matrix k j))) z = 0
       cases z using OnePoint.rec <;>
-        simp [ContinuousMap.sum_apply, h0infty, h0coe, hInfInfty, hInfCoe]
+        simp [sum_apply, h0infty, h0coe, hInfInfty, hInfCoe]
     have hcross' : pInf.matrix * p0.matrix = 0 := by
       ext i j z
       change (∑ k, extInf (ev (p.matrix i k)) * ext0 (res (p.matrix k j))) z = 0
       cases z using OnePoint.rec <;>
-        simp [ContinuousMap.sum_apply, h0infty, h0coe, hInfInfty, hInfCoe]
+        simp [sum_apply, h0infty, h0coe, hInfInfty, hInfCoe]
     have hequiv : p.IsEquivalent (p0.blockSum pInf) := by
       let a : Matrix (Fin p.size) (Fin (p.size + p.size)) C(OnePoint X, ℂ) :=
         (Matrix.fromCols p0.matrix pInf.matrix).submatrix id finSumFinEquiv.symm
@@ -321,7 +321,7 @@ theorem compactSupportKZeroToAbsolute_bijective [CompactSpace X] [T2Space X] :
     exact (kZeroClass_eq_of_isEquivalent _ _ hequiv).trans (kZeroClass_blockSum p0 pInf)
   have hres : (kZeroMap res).comp s0 = AddMonoidHom.id _ := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro p
     change kZeroMap res (s0 (kZeroClass C(X, ℂ) p)) = kZeroClass C(X, ℂ) p
     rw [hs0, kZeroMap_class]
@@ -333,7 +333,7 @@ theorem compactSupportKZeroToAbsolute_bijective [CompactSpace X] [T2Space X] :
     rw [hm]
   have hev : (kZeroMap ev).comp s0 = 0 := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro p
     change kZeroMap ev (s0 (kZeroClass C(X, ℂ) p)) = 0
     rw [hs0, kZeroMap_class]
@@ -343,7 +343,7 @@ theorem compactSupportKZeroToAbsolute_bijective [CompactSpace X] [T2Space X] :
   have hdecomp : s0.comp (kZeroMap res) + sInf.comp (kZeroMap ev) =
       AddMonoidHom.id (ComplexKZero (OnePoint X)) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro p
     change s0 (kZeroMap res (kZeroClass C(OnePoint X, ℂ) p)) +
       sInf (kZeroMap ev (kZeroClass C(OnePoint X, ℂ) p)) = kZeroClass C(OnePoint X, ℂ) p

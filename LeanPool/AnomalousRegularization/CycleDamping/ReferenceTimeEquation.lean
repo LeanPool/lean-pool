@@ -461,8 +461,8 @@ def cellSwitchResidual (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (m : ℕ)
     (ν B : ℝ) (y₀ : Vec 2) (t : ℝ) (z : Vec 2) : Vec 2 :=
   -(Real.sqrt (ν / B) * ocEll q Λ m ν ^ 2 / ocEpsilon q Λ m) •
     (∑' k : {k : ℤ // Odd k},
-      deriv (ocCutoff α q Λ m k.1) (ocEll q Λ m ν ^ 2 * t) •
-        ocPulseCorrector α q Λ ζ m ν k.1 (ocEll q Λ m ν ^ 2 * t)
+      deriv (ocCutoff α q Λ m k.val) (ocEll q Λ m ν ^ 2 * t) •
+        ocPulseCorrector α q Λ ζ m ν k.val (ocEll q Λ m ν ^ 2 * t)
           (y₀ + ocEpsilon q Λ m • z))
 
 /-- Euclidean length respects scalar multiplication in the `Vec 2` carrier. -/
@@ -611,7 +611,7 @@ theorem cell_reference_flux {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
       exact smul_zero _
     simp only [hv, Pi.zero_apply, mul_zero, zero_mul, integral_zero, add_zero]
     unfold ocRefFlux
-    rw [CycleReference.pulseMatrixSum_eq_zero_of_quiet ν u (fun k => hz k.1 k.2)]
+    rw [CycleReference.pulseMatrixSum_eq_zero_of_quiet ν u (fun k => hz k.val k.property)]
     simp only [smul_zero, add_zero, Matrix.smul_apply, smul_eq_mul]
     ring
 
@@ -630,16 +630,16 @@ theorem refCorrector_differentiableAt {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → �
   classical
   obtain ⟨S, hS⟩ := CycleReference.refCorrector_locally_finite (ζ := ζ) hΛ ν t
   have heq : (fun s => ocRefCorrector α q Λ ζ m ν s y j) =ᶠ[𝓝 t]
-      (fun s => ∑ k ∈ S, ocCutoff α q Λ m k.1 s *
-        ocPulseCorrector α q Λ ζ m ν k.1 s y j) := by
+      (fun s => ∑ k ∈ S, ocCutoff α q Λ m k.val s *
+        ocPulseCorrector α q Λ ζ m ν k.val s y j) := by
     filter_upwards [hS] with s hs
     rw [hs]
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   apply DifferentiableAt.congr_of_eventuallyEq _ heq
   apply DifferentiableAt.fun_sum
   intro k hk
-  exact ((CycleReference.ocCutoff_contDiff hΛ k.1).differentiable (by simp) t).mul
-    (CycleReference.pulseCorrector_hasDerivAt hΛ hζ ν k.1 t y j).differentiableAt
+  exact ((CycleReference.ocCutoff_contDiff hΛ k.val).differentiable (by simp) t).mul
+    (CycleReference.pulseCorrector_hasDerivAt hΛ hζ ν k.val t y j).differentiableAt
 
 theorem cellReferenceValue_hasDerivAt {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν B t : ℝ) (y₀ z : Vec 2) (j : Fin 2) :
@@ -683,8 +683,8 @@ theorem refCorrector_joint_continuous {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → �
   obtain ⟨S, hS⟩ := CycleReference.refCorrector_locally_finite
     (α := α) (q := q) (m := m) (ζ := ζ) hΛ ν p.1
   have he : (fun r : ℝ × Vec 2 => ocRefCorrector α q Λ ζ m ν r.1 r.2 j) =ᶠ[𝓝 p]
-      (fun r => ∑ k ∈ S, ocCutoff α q Λ m k.1 r.1 *
-        ocPulseCorrector α q Λ ζ m ν k.1 r.1 r.2 j) := by
+      (fun r => ∑ k ∈ S, ocCutoff α q Λ m k.val r.1 *
+        ocPulseCorrector α q Λ ζ m ν k.val r.1 r.2 j) := by
     filter_upwards [continuous_fst.continuousAt.tendsto.eventually hS] with r hr
     rw [hr]
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
@@ -692,8 +692,8 @@ theorem refCorrector_joint_continuous {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → �
   apply Continuous.continuousAt
   apply continuous_finsetSum
   intro k hk
-  exact ((CycleReference.ocCutoff_contDiff hΛ k.1).continuous.comp continuous_fst).mul
-    (pulseCorrector_joint_continuous hΛ hζ k.2 ν j)
+  exact ((CycleReference.ocCutoff_contDiff hΛ k.val).continuous.comp continuous_fst).mul
+    (pulseCorrector_joint_continuous hΛ hζ k.property ν j)
 
 end AVRegularity.CycleDamping
 end
@@ -808,22 +808,22 @@ namespace AVRegularity.CycleDamping
 theorem pulseShearSum_eq_active {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) {k : ℤ} (hk : Odd k)
     {t : ℝ} (hp : ocPulse α q Λ ζ m k t ≠ 0) (y : Vec 2) (i : Fin 2) :
-    (∑' l : {l : ℤ // Odd l}, ocPulse α q Λ ζ m l.1 t * ocShearVel α q Λ m l.1 y i) =
+    (∑' l : {l : ℤ // Odd l}, ocPulse α q Λ ζ m l.val t * ocShearVel α q Λ m l.val y i) =
       ocPulse α q Λ ζ m k t * ocShearVel α q Λ m k y i := by
   classical
   let slot : {l : ℤ // Odd l} := ⟨k, hk⟩
   apply tsum_eq_single slot
   intro l hl
-  have hz : ocPulse α q Λ ζ m l.1 t = 0 := by
+  have hz : ocPulse α q Λ ζ m l.val t = 0 := by
     by_contra hn
     exact hl (Subtype.ext (CycleReference.odd_pulse_support_unique hΛ hζ
-      hk l.2 hp hn).symm)
+      hk l.property hp hn).symm)
   rw [hz, zero_mul]
 
 theorem pulseStreamVel_component_tsum {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (t : ℝ) (y : Vec 2) (i : Fin 2) :
     streamVel (ocPulseStream α q Λ ζ m) t y i =
-      ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t * ocShearVel α q Λ m k.1 y i := by
+      ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t * ocShearVel α q Λ m k.val y i := by
   classical
   by_cases hp : ∃ k : ℤ, Odd k ∧ ocPulse α q Λ ζ m k t ≠ 0
   · obtain ⟨k, hk, hp⟩ := hp
@@ -841,7 +841,7 @@ theorem pulseStreamVel_component_tsum {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → �
       _ = ∑' _k : {k : ℤ // Odd k}, (0 : ℝ) := by
         apply tsum_congr
         intro k
-        rw [hz k.1 k.2, zero_mul]
+        rw [hz k.val k.property, zero_mul]
       _ = 0 := tsum_zero
 
 theorem pulseStreamVel_joint_continuous {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
@@ -853,12 +853,12 @@ theorem pulseStreamVel_joint_continuous {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → 
   obtain ⟨S, hS⟩ := CycleReference.cutoff_locally_finite
     (α := α) (q := q) (m := m) hΛ p.1
   have he : (fun r : ℝ × Vec 2 => streamVel (ocPulseStream α q Λ ζ m) r.1 r.2 i) =ᶠ[𝓝 p]
-      (fun r => ∑ k ∈ S, ocPulse α q Λ ζ m k.1 r.1 * ocShearVel α q Λ m k.1 r.2 i) := by
+      (fun r => ∑ k ∈ S, ocPulse α q Λ ζ m k.val r.1 * ocShearVel α q Λ m k.val r.2 i) := by
     filter_upwards [continuous_fst.continuousAt.tendsto.eventually hS] with r hr
     rw [pulseStreamVel_component_tsum hΛ hζ]
     apply tsum_eq_sum
     intro k hk
-    have hz : ocPulse α q Λ ζ m k.1 r.1 = 0 := by
+    have hz : ocPulse α q Λ ζ m k.val r.1 = 0 := by
       by_contra hn
       have h1 := CycleReference.ocCutoff_eq_one_of_pulse_ne_zero hΛ hζ hn
       rw [hr k hk] at h1
@@ -868,13 +868,13 @@ theorem pulseStreamVel_joint_continuous {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → 
   apply Continuous.continuousAt
   apply continuous_finsetSum
   intro k hk
-  have hv : Continuous (fun y : Vec 2 => ocShearVel α q Λ m k.1 y i) := by
-    rcases CycleReference.odd_int_mod_four k.2 with h1 | h3
+  have hv : Continuous (fun y : Vec 2 => ocShearVel α q Λ m k.val y i) := by
+    rcases CycleReference.odd_int_mod_four k.property with h1 | h3
     · simp only [CycleReference.ocShearVel_horizontal h1]
       fin_cases i <;> norm_num <;> fun_prop
     · simp only [CycleReference.ocShearVel_vertical h3]
       fin_cases i <;> norm_num <;> fun_prop
-  exact ((CycleReference.ocPulse_continuous hζ k.1).comp continuous_fst).mul
+  exact ((CycleReference.ocPulse_continuous hζ k.val).comp continuous_fst).mul
     (hv.comp continuous_snd)
 
 theorem ocCellDrift_joint_continuous {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
@@ -907,20 +907,19 @@ theorem refCorrector_value_bound {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   have ha : 0 < ocA α q Λ m := by unfold ocA; positivity
   classical
   by_cases hex : ∃ k : {k : ℤ // Odd k},
-      ocCutoff α q Λ m k.1 t • ocPulseCorrector α q Λ ζ m ν k.1 t y ≠ 0
+      ocCutoff α q Λ m k.val t • ocPulseCorrector α q Λ ζ m ν k.val t y ≠ 0
   · obtain ⟨k, hk⟩ := hex
     rw [reference_corrector_single hΛ hζ ν t y k hk]
-    have hb := CycleReference.pulseCorrector_scaled_norm_le (α := α) (q := q) (m := m) hΛ hζ hν k.1
-      k.2 t
-      (ocCutoff α q Λ m k.1 t) y
-    have hM := CycleReference.ocPulseMemory_range (α := α) (q := q) (m := m) hΛ hζ ν hν k.1 t
-    have hc : 0 ≤ ocCutoff α q Λ m k.1 t := Real.smoothTransition.nonneg _
-    have hc1 : ocCutoff α q Λ m k.1 t ≤ 1 := Real.smoothTransition.le_one _
+    have hb := CycleReference.pulseCorrector_scaled_norm_le (α := α) (q := q) (m := m) hΛ hζ hν
+      k.val k.property t (ocCutoff α q Λ m k.val t) y
+    have hM := CycleReference.ocPulseMemory_range (α := α) (q := q) (m := m) hΛ hζ ν hν k.val t
+    have hc : 0 ≤ ocCutoff α q Λ m k.val t := Real.smoothTransition.nonneg _
+    have hc1 : ocCutoff α q Λ m k.val t ≤ 1 := Real.smoothTransition.le_one _
     rw [abs_of_nonneg hc] at hb
     apply hb.trans
     apply (le_div_iff₀ hμ).2
-    have hcm : ocCutoff α q Λ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t ≤
-        ocPulseMemory α q Λ ζ m ν k.1 t :=
+    have hcm : ocCutoff α q Λ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t ≤
+        ocPulseMemory α q Λ ζ m ν k.val t :=
       (mul_le_mul_of_nonneg_right hc1 hM.1).trans_eq (one_mul _)
     have hcmμ := mul_le_mul_of_nonneg_left hcm hμ.le
     have hfinal := mul_le_mul_of_nonneg_right (hcmμ.trans hM.2) (show
@@ -928,8 +927,8 @@ theorem refCorrector_value_bound {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     nlinarith only [hfinal]
   · have hz : ocRefCorrector α q Λ ζ m ν t y = 0 := by
       unfold ocRefCorrector
-      have hzero (k : {k : ℤ // Odd k}) : ocCutoff α q Λ m k.1 t •
-          ocPulseCorrector α q Λ ζ m ν k.1 t y = 0 :=
+      have hzero (k : {k : ℤ // Odd k}) : ocCutoff α q Λ m k.val t •
+          ocPulseCorrector α q Λ ζ m ν k.val t y = 0 :=
         not_ne_iff.mp (fun hk => hex ⟨k, hk⟩)
       simp only [hzero, tsum_zero]
     rw [hz]
@@ -993,30 +992,30 @@ theorem cellReferenceValue_time_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ →
   classical
   obtain ⟨S, hS⟩ := CycleReference.cutoff_locally_finite (α := α) (q := q) (m := m) hΛ u
   have hz (k : {k : ℤ // Odd k}) (hk : k ∉ S) :
-      deriv (ocCutoff α q Λ m k.1) u = 0 := by
-    have he : ocCutoff α q Λ m k.1 =ᶠ[nhds u] fun _ => 0 := by
+      deriv (ocCutoff α q Λ m k.val) u = 0 := by
+    have he : ocCutoff α q Λ m k.val =ᶠ[nhds u] fun _ => 0 := by
       filter_upwards [hS] with s hs
       exact hs k hk
     rw [he.deriv_eq]
     exact deriv_const _ _
-  have hvsum : (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) u •
-      ocPulseCorrector α q Λ ζ m ν k.1 u y) =
-      ∑ k ∈ S, deriv (ocCutoff α q Λ m k.1) u •
-        ocPulseCorrector α q Λ ζ m ν k.1 u y := by
+  have hvsum : (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) u •
+      ocPulseCorrector α q Λ ζ m ν k.val u y) =
+      ∑ k ∈ S, deriv (ocCutoff α q Λ m k.val) u •
+        ocPulseCorrector α q Λ ζ m ν k.val u y := by
     apply tsum_eq_sum
     intro k hk
     rw [hz k hk, zero_smul]
-  have hssum : (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) u *
-      ocPulseCorrector α q Λ ζ m ν k.1 u y j) =
-      ∑ k ∈ S, deriv (ocCutoff α q Λ m k.1) u *
-        ocPulseCorrector α q Λ ζ m ν k.1 u y j := by
+  have hssum : (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) u *
+      ocPulseCorrector α q Λ ζ m ν k.val u y j) =
+      ∑ k ∈ S, deriv (ocCutoff α q Λ m k.val) u *
+        ocPulseCorrector α q Λ ζ m ν k.val u y j := by
     apply tsum_eq_sum
     intro k hk
     rw [hz k hk, zero_mul]
-  have hcomponent : (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) u •
-      ocPulseCorrector α q Λ ζ m ν k.1 u y) j =
-      ∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) u *
-        ocPulseCorrector α q Λ ζ m ν k.1 u y j := by
+  have hcomponent : (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) u •
+      ocPulseCorrector α q Λ ζ m ν k.val u y) j =
+      ∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) u *
+        ocPulseCorrector α q Λ ζ m ν k.val u y j := by
     rw [hvsum, hssum]
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   rw [(cellReferenceValue_hasDerivAt (α := α) (q := q) (m := m) hΛ hζ ν B t y₀ z j).deriv]
@@ -1029,8 +1028,8 @@ theorem cellReferenceValue_time_equation {α q : ℝ} {Λ m : ℕ} {ζ : ℝ →
       Real.sqrt (ν / B) * (ocEll q Λ m ν ^ 2 / ocEpsilon q Λ m *
         streamVel (ocPulseStream α q Λ ζ m) u y j) +
       -(Real.sqrt (ν / B) * ocEll q Λ m ν ^ 2 / ocEpsilon q Λ m) *
-        (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.1) u •
-          ocPulseCorrector α q Λ ζ m ν k.1 u y) j
+        (∑' k : {k : ℤ // Odd k}, deriv (ocCutoff α q Λ m k.val) u •
+          ocPulseCorrector α q Λ ζ m ν k.val u y) j
   rw [hcomponent]
   linear_combination -(Real.sqrt (ν / B) / ocEpsilon q Λ m) *
     ocEll q Λ m ν ^ 2 * heq +

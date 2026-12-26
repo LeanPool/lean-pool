@@ -76,7 +76,7 @@ theorem accepts_symm (hm : m ∣ Fintype.card F) (x y : Question F m) (a b : Ans
 
 /-- Exchanging the two endpoints of an ordered edge of the type graph. -/
 def TyEdge.swap (e : TyEdge) : TyEdge :=
-  ⟨(e.val.2, e.val.1), (adj_symm e.val.2 e.val.1).trans e.2⟩
+  ⟨(e.val.2, e.val.1), (adj_symm e.val.2 e.val.1).trans e.property⟩
 
 @[simp] theorem TyEdge.swap_swap (e : TyEdge) : e.swap.swap = e := Subtype.ext rfl
 

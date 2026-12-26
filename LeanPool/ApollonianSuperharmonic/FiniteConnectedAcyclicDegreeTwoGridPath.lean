@@ -61,7 +61,7 @@ private theorem vertexNonempty :
 private theorem hlengths :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     (X.Finite) → (
     let lengths : Set Nat := {n | ∃ (u v : X) (p : G.Walk u v),
       p.IsPath ∧ p.length = n}
@@ -78,7 +78,7 @@ private theorem hlengths :
 private theorem hmax :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     let lengths : Set Nat := {n | ∃ (u v : X) (p : G.Walk u v),
       p.IsPath ∧ p.length = n}
     ∀ (n : ℕ), (∀ ⦃y : ℕ⦄, (fun (x : ℕ) => x ∈ lengths) y → n ≤ y → y ≤ n) → (∀ (u : (↑X :
@@ -93,7 +93,7 @@ private theorem hlong :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)), (E.Nonempty) → ((X = {x | ∃ e ∈ E,
         x ∈ e}) → ((∀ e ∈ E, ∃ a b : GaussianInt, e = {a, b} ∧ FourNeighborAdjacent a b) → (
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     ∀ (u : (↑X : Type)), ∀ (v : (↑X : Type)), ∀ (p : G.Walk u v), (∀ (u' : X), ∀ (v' : X), ∀ (p'
         : G.Walk u' v'), (p'.IsPath) → (p'.length ≤ p.length)) → (0 < p.length)))) := by
   classical
@@ -140,11 +140,11 @@ private theorem hboundary :
         (∀ v : X,
             Set.ncard
                 ((SimpleGraph.fromRel fun a b : X =>
-                      ({ a.1, b.1 } : Finset GaussianInt) ∈ E).neighborSet
+                      ({ a.val, b.val } : Finset GaussianInt) ∈ E).neighborSet
                   v) ≤
               2) →
           let G : SimpleGraph X :=
-            SimpleGraph.fromRel fun a b : X => ({ a.1, b.1 } : Finset GaussianInt) ∈ E;
+            SimpleGraph.fromRel fun a b : X => ({ a.val, b.val } : Finset GaussianInt) ∈ E;
           X.Finite →
             ∀ (u : (↑X : Type)),
               ∀ (v : (↑X : Type)),
@@ -217,7 +217,7 @@ private theorem hboundary :
 private theorem hall :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     (G.Connected) → (∀ (u : (↑X : Type)), ∀ (v : (↑X : Type)), ∀ (p : G.Walk u v), (∀ z : X, z ∈
         p.support → ∀ w : X, G.Adj z w → w ∈ p.support) → (∀ (x : X), x ∈ p.support)) := by
   classical
@@ -244,7 +244,7 @@ private theorem hall :
 private theorem hsupport :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     ∀ (u : (↑X : Type)), ∀ (v : (↑X : Type)), ∀ (p : G.Walk u v), (∀ (x : X), x ∈ p.support) →
         ({x : X | x ∈ p.support} = Set.univ) := by
   classical
@@ -255,7 +255,7 @@ private theorem hsupport :
 private theorem hLnodup :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     ∀ (u : (↑X : Type)), ∀ (v : (↑X : Type)), ∀ (p : G.Walk u v), (p.IsPath) → (
     let L : List GaussianInt := p.support.map Subtype.val
     L.Nodup) := by
@@ -266,7 +266,7 @@ private theorem hLnodup :
 private theorem hLlen :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     ∀ (u : (↑X : Type)), ∀ (v : (↑X : Type)), ∀ (p : G.Walk u v),
     let L : List GaussianInt := p.support.map Subtype.val
     L.length = p.length + 1 := by
@@ -277,7 +277,7 @@ private theorem hLlen :
 private theorem hLchain :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     ∀ (u : (↑X : Type)), ∀ (v : (↑X : Type)), ∀ (p : G.Walk u v),
     let L : List GaussianInt := p.support.map Subtype.val
     List.IsChain (fun a b : GaussianInt =>
@@ -288,8 +288,8 @@ private theorem hLchain :
   apply p.isChain_adj_support.imp
   intro a b hab
   change a ≠ b ∧
-    (({a.1, b.1} : Finset GaussianInt) ∈ E ∨
-      ({b.1, a.1} : Finset GaussianInt) ∈ E) at hab
+    (({a.val, b.val} : Finset GaussianInt) ∈ E ∨
+      ({b.val, a.val} : Finset GaussianInt) ∈ E) at hab
   exact hab.2.elim id (by simp [Finset.pair_comm])
 
 private theorem hgridstep :
@@ -298,7 +298,7 @@ private theorem hgridstep :
         X = {x | ∃ e ∈ E, x ∈ e} →
           (∀ e ∈ E, ∃ a b : GaussianInt, e = { a, b } ∧ FourNeighborAdjacent a b) →
             let G : SimpleGraph X :=
-              SimpleGraph.fromRel fun a b : X => ({ a.1, b.1 } : Finset GaussianInt) ∈ E;
+              SimpleGraph.fromRel fun a b : X => ({ a.val, b.val } : Finset GaussianInt) ∈ E;
             ∀ (n : ℕ),
               ∀ (u : (↑X : Type)),
                 ∀ (v : (↑X : Type)),
@@ -351,7 +351,7 @@ private theorem hgridstep :
 private theorem hstep :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     ∀ (u : (↑X : Type)), ∀ (v : (↑X : Type)), ∀ (p : G.Walk u v),
     let L : List GaussianInt := p.support.map Subtype.val
     (List.IsChain (fun a b : GaussianInt => ({a, b} : Finset GaussianInt) ∈ E) L) → ((∀ a b :
@@ -366,7 +366,7 @@ private theorem hstep :
 private theorem hset :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     ∀ (u : (↑X : Type)), ∀ (v : (↑X : Type)), ∀ (p : G.Walk u v), (∀ (x : X), x ∈ p.support) → (
     let L : List GaussianInt := p.support.map Subtype.val
     (L.toFinset : Set GaussianInt) = X) := by
@@ -388,7 +388,7 @@ private theorem hset :
 private theorem hconsecutive :
     ∀ (X : Set GaussianInt), ∀ (E : Set (Finset GaussianInt)),
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     (G.IsAcyclic) → (∀ (u : (↑X : Type)), ∀ (v : (↑X : Type)), ∀ (p : G.Walk u v), (p.IsPath) →
         ((∀ (x : X), x ∈ p.support) → (∀ {a : X}, ∀ {b : X}, G.Adj a b →
       ∃ l₁ l₂ : List X, p.support = l₁ ++ a :: b :: l₂ ∨
@@ -445,17 +445,17 @@ theorem FiniteConnectedAcyclicDegreeTwoGridPath
       e = {a, b} ∧ FourNeighborAdjacent a b)
     (hconnected :
       (SimpleGraph.fromRel fun a b : X =>
-        ({a.1, b.1} : Finset GaussianInt) ∈ E).Connected)
+        ({a.val, b.val} : Finset GaussianInt) ∈ E).Connected)
     (hacyclic :
       (SimpleGraph.fromRel fun a b : X =>
-        ({a.1, b.1} : Finset GaussianInt) ∈ E).IsAcyclic)
+        ({a.val, b.val} : Finset GaussianInt) ∈ E).IsAcyclic)
     (hdegree : ∀ v : X,
       Set.ncard ((SimpleGraph.fromRel fun a b : X =>
-        ({a.1, b.1} : Finset GaussianInt) ∈ E).neighborSet v) ≤ 2) :
+        ({a.val, b.val} : Finset GaussianInt) ∈ E).neighborSet v) ≤ 2) :
     ∃ x y : GaussianInt, SimpleGridPathBetween X E x y := by
 -- BODY
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b : X =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
   have hXfinite : X.Finite := GridPathProof.hXfinite X E hEfinite hendpoints
   have hXne : X.Nonempty := GridPathProof.hXne X E hEne hendpoints hgrid
   let vertexNonempty : Nonempty X := GridPathProof.vertexNonempty X hXne
@@ -493,11 +493,11 @@ theorem FiniteConnectedAcyclicDegreeTwoGridPath
   have hconsecutive : ∀ {a b : X}, G.Adj a b →
       ∃ l₁ l₂ : List X, p.support = l₁ ++ a :: b :: l₂ ∨
         p.support = l₁ ++ b :: a :: l₂ := GridPathProof.hconsecutive X E hGacyc u v p hp hall
-  refine ⟨u.1, v.1, ?_⟩
+  refine ⟨u.val, v.val, ?_⟩
   refine ⟨L, hLnodup, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hLlen]
     omega
-  · change (p.support.map Subtype.val).head? = some u.1
+  · change (p.support.map Subtype.val).head? = some u.val
     rw [List.head?_map, List.head?_eq_some_head p.support_ne_nil, p.head_support]
     rfl
   · have hLn : L ≠ [] := by

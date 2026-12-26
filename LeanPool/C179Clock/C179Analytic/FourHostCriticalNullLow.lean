@@ -70,7 +70,7 @@ theorem original_fit_section_modulo_high_dimensional_critical_values {U : Set (C
   let C (i : A) := (host ∘ φ i) '' {z ∈ W i | ¬ Function.Surjective (fderiv ℝ (host ∘ φ i) z)}
   let Low := {i : A // m i ≤ 4}
   have hμ (i : Low) : μ (C i.val) = 0 := by
-    apply critical_null_padded i.2
+    apply critical_null_padded i.property
     intro z hz
     have hH : AnalyticAt ℝ host (φ i.val z) := by
       apply analyticAt_pi_iff.mpr

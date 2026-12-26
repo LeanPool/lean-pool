@@ -46,7 +46,8 @@ theorem exists_sobolev_of_vectorDifference_sequence
   have : Fact (1 ≤ q) := ⟨ENNReal.HolderConjugate.one_le q p⟩
   have hq : q ≠ ∞ := ((ENNReal.HolderConjugate.lt_top_iff_one_lt q p).mpr hp).ne
   have hs_mem (m : ℕ) : MemLp (vectorDifference (h m) u) p (domainMeasure n V) :=
-    (hbound m).trans_lt ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans hp)).2
+      ((hbound m).trans_lt ENNReal.ofReal_lt_top)
   let s (m : ℕ) : Lp (ℝ^n) p (domainMeasure n V) :=
     (hs_mem m).toLp (vectorDifference (h m) u)
   have hs_bound (m : ℕ) : ‖s m‖ ≤ C := by

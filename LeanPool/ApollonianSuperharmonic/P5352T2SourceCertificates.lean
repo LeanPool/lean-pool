@@ -24,7 +24,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
-theorem P5352T2SourceCertificates (K : DiamondParameter) (hk : 1 < K.1)
+theorem P5352T2SourceCertificates (K : DiamondParameter) (hk : 1 < K.val)
     (j : Fin 4) :
     let S := P5352T2Sources K hk j
     0 < ((DiamondRecursiveQuadruple K) j).1 ∧
@@ -58,10 +58,10 @@ theorem P5352T2SourceCertificates (K : DiamondParameter) (hk : 1 < K.1)
   fin_cases j
   · obtain ⟨h, ho, hd, hf, _, hv, hp⟩ := DiamondTileOdometerRestriction K
     refine ⟨?_, ?_, h, ho, hd.trans hf.symm, hv, hp⟩
-    · change 0 < (2 * (K.1 : Int) * ((K.1 : Int) + 1))
-      have hki : 0 < (K.1 : Int) := by omega
+    · change 0 < (2 * (K.val : Int) * ((K.val : Int) + 1))
+      have hki : 0 < (K.val : Int) := by omega
       positivity
-    · exact P4194T1DiamondCentroid K.1 (by omega)
+    · exact P4194T1DiamondCentroid K.val (by omega)
   · refine ⟨by norm_num [DiamondRecursiveQuadruple], ?_,
       CurvatureOneOdometer ⟨0, 1⟩, ?_, unitDomain _, fun _ _ => rfl, ?_⟩
     · norm_num [P5352T2Sources, TileCentroid]
@@ -74,20 +74,20 @@ theorem P5352T2SourceCertificates (K : DiamondParameter) (hk : 1 < K.1)
     · norm_num [P5352T2Sources, TileCentroid]
     · simpa [P5352T2Sources, DiamondRecursiveQuadruple] using unit 0
     · simpa [P5352T2Sources] using slope 0
-  · let L : DiamondParameter := ⟨K.1 - 1, by omega⟩
+  · let L : DiamondParameter := ⟨K.val - 1, by omega⟩
     obtain ⟨h, ho, hd, hf, _, hv, hp⟩ := DiamondTileOdometerRestriction L
     have circle : (DiamondRecursiveQuadruple L) 0 = (DiamondRecursiveQuadruple K) 3 := by
       simp [L, DiamondRecursiveQuadruple]
       omega
     refine ⟨?_, ?_, h, ?_, hd.trans hf.symm, hv, ?_⟩
-    · change 0 < (2 * ((K.1 - 1 : Nat) : Int) * (K.1 : Int))
-      have hsub : 0 < K.1 - 1 := by omega
-      have hki : 0 < (K.1 : Int) := by omega
+    · change 0 < (2 * ((K.val - 1 : Nat) : Int) * (K.val : Int))
+      have hsub : 0 < K.val - 1 := by omega
+      have hki : 0 < (K.val : Int) := by omega
       positivity
-    · simpa [P5352T2Sources, Nat.cast_sub (by omega : 1 ≤ K.1)] using
-        P4194T1DiamondCentroid (K.1 - 1) (by omega)
+    · simpa [P5352T2Sources, Nat.cast_sub (by omega : 1 ≤ K.val)] using
+        P4194T1DiamondCentroid (K.val - 1) (by omega)
     · simpa [P5352T2Sources, L, circle] using ho
-    · simpa [P5352T2Sources, L, Nat.cast_sub (by omega : 1 ≤ K.1)] using hp
+    · simpa [P5352T2Sources, L, Nat.cast_sub (by omega : 1 ≤ K.val)] using hp
 
 end ApollonianSuperharmonic
 

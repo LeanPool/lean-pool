@@ -111,7 +111,7 @@ theorem coeff_mul_self (hF : CharP F 2) (hG : Odd (Fintype.card G))
   | zero => simp
   | add x y hx hy =>
       rw [add_mul_self_char_two (two_eq_zero (G := G) hF), AddMonoidAlgebra.coeff_add,
-        Finsupp.add_apply, hx, hy, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+        add_apply, hx, hy, AddMonoidAlgebra.coeff_add, add_apply]
       have : ∀ a b : F, (a + b) * (a + b) = a * a + b * b :=
         add_mul_self_char_two h2
       rw [this]
@@ -120,7 +120,8 @@ theorem coeff_mul_self (hF : CharP F 2) (hG : Odd (Fintype.card G))
         AddMonoidAlgebra.coeff_single, Finsupp.single_apply, Finsupp.single_apply]
       by_cases h : m = g
       · simp [h]
-      · rw [ite_eq_right h, ite_eq_right (fun he => h (add_self_injective hG he)), mul_zero]
+      · rw [ite_eq_right (Ne.symm h),
+          ite_eq_right (fun he => h (add_self_injective hG he).symm), mul_zero]
 
 /-- **Squaring is bijective on `F[G]`** when `F` has characteristic two and `G` is a finite
 abelian group of odd order. -/

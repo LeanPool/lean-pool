@@ -121,7 +121,7 @@ theorem exists_character_of_respectsRelations
     (z : Fin m → G) (t : Fin m → UnitAddCircle)
     (h : RespectsRelations z t) :
     ∃ χ : G →+ UnitAddCircle, ∀ i, χ (z i) = t i := by
-  obtain ⟨χ, hχ⟩ := (Module.Baer.of_divisible UnitAddCircle).extension_property_addMonoidHom
+  obtain ⟨χ, hχ⟩ := (Module.Baer.of_isDivisibleBy UnitAddCircle).extension_property_addMonoidHom
     (relationMap z).range.subtype (relationMap z).range.subtype_injective
     (homOnTupleRange z t h)
   refine ⟨χ, fun i => ?_⟩
@@ -265,7 +265,7 @@ theorem exists_mem_integerAnnihilator_not_annihilate {m : ℕ}
 theorem mFourier_eq_toCircle_relation {m : ℕ} (a : Fin m → ℤ)
     (x : UnitAddTorus (Fin m)) :
     UnitAddTorus.mFourier a x = (AddCircle.toCircle (torusRelationMap x a) : ℂ) := by
-  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, fourier_apply,
+  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, AddCircle.fourier_apply,
     torusRelationMap, relationMap]
   have hprod (s : Finset (Fin m)) :
       (∏ i ∈ s, (AddCircle.toCircle (a i • x i) : ℂ)) =
@@ -319,30 +319,30 @@ private theorem exists_finite_frequency_approximation_of_compact
   have hpoly (g : A) : ∃ c : (Fin m → ℤ) →₀ ℂ,
       ∀ x : UnitAddTorus (Fin m),
         ‖(c.sum fun a z ↦ z • UnitAddTorus.mFourier a) x -
-          (complexifyDistanceFunction g.1) x‖ < δ := by
+          (complexifyDistanceFunction g.val) x‖ < δ := by
     let V : Submodule ℂ C(UnitAddTorus (Fin m), ℂ) :=
       Submodule.span ℂ (Set.range UnitAddTorus.mFourier)
-    have hg_top : complexifyDistanceFunction g.1 ∈ V.topologicalClosure := by
+    have hg_top : complexifyDistanceFunction g.val ∈ V.topologicalClosure := by
       rw [show V.topologicalClosure = ⊤ from UnitAddTorus.span_mFourier_closure_eq_top]
       exact Submodule.mem_top
-    have hg_closure : complexifyDistanceFunction g.1 ∈ closure (V : Set _) :=
+    have hg_closure : complexifyDistanceFunction g.val ∈ closure (V : Set _) :=
       (Submodule.mem_closure_iff).mpr hg_top
     obtain ⟨P, hPV, hgP⟩ := (Metric.mem_closure_iff.mp hg_closure) δ hδ
     obtain ⟨c, rfl⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hPV
     refine ⟨c, fun x ↦ ?_⟩
     calc
       ‖(c.sum fun a z ↦ z • UnitAddTorus.mFourier a) x -
-          (complexifyDistanceFunction g.1) x‖ =
+          (complexifyDistanceFunction g.val) x‖ =
           ‖((c.sum fun a z ↦ z • UnitAddTorus.mFourier a) -
-            complexifyDistanceFunction g.1) x‖ := rfl
+            complexifyDistanceFunction g.val) x‖ := rfl
       _ ≤ ‖(c.sum fun a z ↦ z • UnitAddTorus.mFourier a) -
-            complexifyDistanceFunction g.1‖ :=
+            complexifyDistanceFunction g.val‖ :=
         ContinuousMap.norm_coe_le_norm _ x
       _ = dist (c.sum fun a z ↦ z • UnitAddTorus.mFourier a)
-            (complexifyDistanceFunction g.1) := by rw [dist_eq_norm]
+            (complexifyDistanceFunction g.val) := by rw [dist_eq_norm]
       _ < δ := by simpa only [dist_comm] using hgP
   let : Fintype T := hTfin.fintype
-  choose coeff hcoeff using fun g : T ↦ hpoly ⟨g.1, hTA g.2⟩
+  choose coeff hcoeff using fun g : T ↦ hpoly ⟨g.val, hTA g.property⟩
   let S : Finset (Fin m → ℤ) := Finset.univ.biUnion fun g : T ↦ (coeff g).support
   refine ⟨S, fun f hfA ↦ ?_⟩
   obtain ⟨g, hgT, hfg⟩ := Set.mem_iUnion₂.mp (hcover hfA)
@@ -442,30 +442,30 @@ private instance annihilatorHaar_isProbability {m : ℕ}
 private theorem integral_mFourier_translate {m : ℕ}
     (R : AddSubgroup (Fin m → ℤ)) (a : Fin m → ℤ)
     (x : UnitAddTorus (Fin m)) :
-    (∫ h : integerAnnihilator R, UnitAddTorus.mFourier a (x + h.1)
+    (∫ h : integerAnnihilator R, UnitAddTorus.mFourier a (x + h.val)
         ∂(annihilatorHaarMeasure R)) =
       UnitAddTorus.mFourier a x *
-        ∫ h : integerAnnihilator R, UnitAddTorus.mFourier a h.1
+        ∫ h : integerAnnihilator R, UnitAddTorus.mFourier a h.val
           ∂(annihilatorHaarMeasure R) := by
   let : CompactSpace (integerAnnihilator R) :=
     isCompact_iff_compactSpace.mp (isClosed_integerAnnihilator R).isCompact
   rw [← MeasureTheory.integral_const_mul]
   apply MeasureTheory.integral_congr_ae
   filter_upwards [] with h
-  change (∏ i, fourier (a i) (x i + h.1 i)) =
-    (∏ i, fourier (a i) (x i)) * ∏ i, fourier (a i) (h.1 i)
-  simp only [fourier_apply, zsmul_add, AddCircle.toCircle_add,
+  change (∏ i, AddCircle.fourier (a i) (x i + h.val i)) =
+    (∏ i, AddCircle.fourier (a i) (x i)) * ∏ i, AddCircle.fourier (a i) (h.val i)
+  simp only [AddCircle.fourier_apply, zsmul_add, AddCircle.toCircle_add,
     Circle.coe_mul, Finset.prod_mul_distrib]
 
 private theorem integral_mFourier_eq_zero_of_not_mem {m : ℕ}
     (R : AddSubgroup (Fin m → ℤ)) {a : Fin m → ℤ} (ha : a ∉ R) :
-    (∫ h : integerAnnihilator R, UnitAddTorus.mFourier a h.1
+    (∫ h : integerAnnihilator R, UnitAddTorus.mFourier a h.val
         ∂(annihilatorHaarMeasure R)) = 0 := by
   let : CompactSpace (integerAnnihilator R) :=
     isCompact_iff_compactSpace.mp (isClosed_integerAnnihilator R).isCompact
   obtain ⟨x, hxR, hxa⟩ := exists_mem_integerAnnihilator_not_annihilate R ha
   let xR : integerAnnihilator R := ⟨x, hxR⟩
-  let I : ℂ := ∫ h : integerAnnihilator R, UnitAddTorus.mFourier a h.1
+  let I : ℂ := ∫ h : integerAnnihilator R, UnitAddTorus.mFourier a h.val
       ∂(annihilatorHaarMeasure R)
   let K : PositiveCompacts (integerAnnihilator R) := ⊤
   have hmeasure : annihilatorHaarMeasure R =
@@ -474,7 +474,7 @@ private theorem integral_mFourier_eq_zero_of_not_mem {m : ℕ}
     rw [hmeasure]
     infer_instance
   have hinv : (∫ h : integerAnnihilator R,
-      UnitAddTorus.mFourier a (xR.1 + h.1) ∂(annihilatorHaarMeasure R)) = I := by
+      UnitAddTorus.mFourier a (xR.val + h.val) ∂(annihilatorHaarMeasure R)) = I := by
     have htranslate := MeasureTheory.integral_add_left_eq_self
       (fun h : integerAnnihilator R ↦ UnitAddTorus.mFourier a h.1) xR
       (μ := annihilatorHaarMeasure R)
@@ -495,13 +495,13 @@ private theorem integral_mFourier_eq_zero_of_not_mem {m : ℕ}
 
 private theorem integral_mFourier_eq_one_of_mem {m : ℕ}
     (R : AddSubgroup (Fin m → ℤ)) {a : Fin m → ℤ} (ha : a ∈ R) :
-    (∫ h : integerAnnihilator R, UnitAddTorus.mFourier a h.1
+    (∫ h : integerAnnihilator R, UnitAddTorus.mFourier a h.val
         ∂(annihilatorHaarMeasure R)) = 1 := by
   let : CompactSpace (integerAnnihilator R) :=
     isCompact_iff_compactSpace.mp (isClosed_integerAnnihilator R).isCompact
-  have hone : ∀ h : integerAnnihilator R, UnitAddTorus.mFourier a h.1 = 1 := by
+  have hone : ∀ h : integerAnnihilator R, UnitAddTorus.mFourier a h.val = 1 := by
     intro h
-    rw [mFourier_eq_toCircle_relation, h.2 a ha, AddCircle.toCircle_zero]
+    rw [mFourier_eq_toCircle_relation, h.property a ha, AddCircle.toCircle_zero]
     rfl
   simp_rw [hone]
   simp
@@ -518,7 +518,7 @@ private theorem integral_fourierPolynomial_translate {m : ℕ}
     (R : AddSubgroup (Fin m → ℤ)) (c : (Fin m → ℤ) →₀ ℂ)
     (x : UnitAddTorus (Fin m)) :
     (∫ h : integerAnnihilator R,
-        (c.sum fun a z ↦ z • UnitAddTorus.mFourier a) (x + h.1)
+        (c.sum fun a z ↦ z • UnitAddTorus.mFourier a) (x + h.val)
         ∂(annihilatorHaarMeasure R)) =
       c.sum fun a z ↦ filteredFourierTerm R a z x := by
   classical
@@ -527,14 +527,14 @@ private theorem integral_fourierPolynomial_translate {m : ℕ}
   rw [Finsupp.sum_of_support_subset c (s := c.support) Subset.rfl _ (by
     intro a _ha
     exact zero_smul ℂ (UnitAddTorus.mFourier a))]
-  simp_rw [ContinuousMap.sum_apply]
+  simp_rw [sum_apply]
   rw [Finsupp.sum_of_support_subset c (s := c.support) Subset.rfl _ (by
     intro a _ha
     simp [filteredFourierTerm])]
   rw [MeasureTheory.integral_finsetSum c.support]
   · apply Finset.sum_congr rfl
     intro a ha
-    simp_rw [ContinuousMap.smul_apply, smul_eq_mul]
+    simp_rw [smul_apply, smul_eq_mul]
     rw [MeasureTheory.integral_const_mul, integral_mFourier_translate R a x]
     by_cases haR : a ∈ R
     · rw [filteredFourierTerm, ite_eq_left haR,
@@ -544,7 +544,7 @@ private theorem integral_fourierPolynomial_translate {m : ℕ}
   · intro a _ha
     apply MeasureTheory.Integrable.const_mul
     exact (UnitAddTorus.mFourier a).continuous.comp
-      (continuous_const.add continuous_subtype_val)
+      (continuous_const.add continuous_subtypeVal)
       |>.continuousOn.integrableOn_compact isCompact_univ |>
         MeasureTheory.integrableOn_univ.mp
 
@@ -566,8 +566,8 @@ theorem infDist_integerAnnihilator_lt_of_finite_relations {m : ℕ} {δ : ℝ}
   obtain ⟨c, hcS, hc⟩ := hS R
   let P : C(UnitAddTorus (Fin m), ℂ) := c.sum fun a z ↦ z • UnitAddTorus.mFourier a
   have haverage :
-      (∫ h : integerAnnihilator R, P (t + h.1) ∂(annihilatorHaarMeasure R)) =
-        ∫ h : integerAnnihilator R, P h.1 ∂(annihilatorHaarMeasure R) := by
+      (∫ h : integerAnnihilator R, P (t + h.val) ∂(annihilatorHaarMeasure R)) =
+        ∫ h : integerAnnihilator R, P h.val ∂(annihilatorHaarMeasure R) := by
     rw [integral_fourierPolynomial_translate]
     have hzero := integral_fourierPolynomial_translate R c 0
     simp only [zero_add] at hzero
@@ -582,27 +582,27 @@ theorem infDist_integerAnnihilator_lt_of_finite_relations {m : ℕ} {δ : ℝ}
       simp [UnitAddTorus.mFourier]
     · simp only [filteredFourierTerm, ite_eq_right haR]
   have hdistInvariant : ∀ h : integerAnnihilator R,
-      annihilatorDistance R (t + h.1) = annihilatorDistance R t := by
+      annihilatorDistance R (t + h.val) = annihilatorDistance R t := by
     intro h
     simp only [annihilatorDistance_apply]
     rw [← QuotientAddGroup.norm_mk (S := integerAnnihilator R),
       ← QuotientAddGroup.norm_mk (S := integerAnnihilator R)]
     congr 1
-    exact (QuotientAddGroup.eq_iff_sub_mem).mpr (by simp [h.2])
+    exact (QuotientAddGroup.eq_iff_sub_mem).mpr (by simp [h.property])
   have hdistZero : ∀ h : integerAnnihilator R,
-      annihilatorDistance R h.1 = 0 := by
+      annihilatorDistance R h.val = 0 := by
     intro h
     rw [annihilatorDistance_apply]
-    exact Metric.infDist_zero_of_mem h.2
-  let It : ℂ := ∫ h : integerAnnihilator R, P (t + h.1)
+    exact Metric.infDist_zero_of_mem h.property
+  let It : ℂ := ∫ h : integerAnnihilator R, P (t + h.val)
       ∂(annihilatorHaarMeasure R)
-  let I0 : ℂ := ∫ h : integerAnnihilator R, P h.1
+  let I0 : ℂ := ∫ h : integerAnnihilator R, P h.val
       ∂(annihilatorHaarMeasure R)
   have hIt : ‖It - (annihilatorDistance R t : ℂ)‖ ≤ 2 * δ := by
     have hPint : MeasureTheory.Integrable
-        (fun h : integerAnnihilator R ↦ P (t + h.1))
+        (fun h : integerAnnihilator R ↦ P (t + h.val))
         (annihilatorHaarMeasure R) :=
-      (P.continuous.comp (continuous_const.add continuous_subtype_val)).continuousOn
+      (P.continuous.comp (continuous_const.add continuous_subtypeVal)).continuousOn
         |>.integrableOn_compact isCompact_univ |>
           (MeasureTheory.integrableOn_univ.mp)
     have hconstint : MeasureTheory.Integrable
@@ -614,20 +614,20 @@ theorem infDist_integerAnnihilator_lt_of_finite_relations {m : ℕ} {δ : ℝ}
       simp
     have hsub :
         (∫ h : integerAnnihilator R,
-            (P (t + h.1) - (annihilatorDistance R t : ℂ))
+            (P (t + h.val) - (annihilatorDistance R t : ℂ))
               ∂(annihilatorHaarMeasure R)) =
           It - (annihilatorDistance R t : ℂ) := by
       rw [MeasureTheory.integral_sub hPint hconstint, hconst]
     rw [← hsub]
     simpa using MeasureTheory.norm_integral_le_of_norm_le_const
       (μ := annihilatorHaarMeasure R) (Eventually.of_forall fun h ↦
-        (by simpa [hdistInvariant h] using (hc (t + h.1)).le))
+        (by simpa [hdistInvariant h] using (hc (t + h.val)).le))
   have hI0 : ‖I0‖ ≤ 2 * δ := by
-    rw [show I0 = ∫ h : integerAnnihilator R, P h.1 - 0
+    rw [show I0 = ∫ h : integerAnnihilator R, P h.val - 0
         ∂(annihilatorHaarMeasure R) by simp [I0]]
     simpa using MeasureTheory.norm_integral_le_of_norm_le_const
       (μ := annihilatorHaarMeasure R) (Eventually.of_forall fun h ↦ by
-        simpa [hdistZero h] using (hc h.1).le)
+        simpa [hdistZero h] using (hc h.val).le)
   have hII : It = I0 := haverage
   have hnorm : ‖(annihilatorDistance R t : ℂ)‖ ≤ 4 * δ := by
     calc

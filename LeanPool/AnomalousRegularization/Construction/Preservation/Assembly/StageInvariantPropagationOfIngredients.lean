@@ -194,12 +194,12 @@ def StageKernelPriceClause : StageInvariantClause := by
   intro hr _ _ _ _ _ _ _ D Dm bw j₀
   exact fun law P seedK freshK _φ₀ _hφ₀ _M k tA tB _S θK G =>
   (∀ kk ≤ k.Ks, ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = G.marker law →
-    SchurBound θK (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) (D.kap G.level) (rhoStar D k.c₀ G.level)
+    SchurBound θK (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) (D.kap G.level) (rhoStar D k.c₀ G.level)
       (fun v => G.mass law v / w v ^ 2) kk Dm tA tB k.cker
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1)))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val)))
 
 /-- The StageQuietMatchingClause conjunct of the propagated invariant. -/
 def StageQuietMatchingClause : StageInvariantClause := by
@@ -467,7 +467,8 @@ theorem successor_kernel_width_bounds (α s : ℝ) (hα₀ : 0 < α) (hα₁ : �
     change G'.level = m - 1
     rw [hactual.2.1, hlevel]
   intro v u γ
-  have h := hall ⟨v.1, Finset.mem_of_mem_filter _ v.2⟩ ⟨u.1, Finset.mem_of_mem_filter _ u.2⟩ γ
+  have h := hall ⟨v.val, Finset.mem_of_mem_filter _ v.property⟩
+    ⟨u.val, Finset.mem_of_mem_filter _ u.property⟩ γ
   change (G'.kernelOf P seedK freshK _ _ γ).width ≤ _ ∧
     (G'.kernelOf P seedK freshK _ _ γ).width ≤ _ at h
   have heq := hmatch v u γ
@@ -534,7 +535,8 @@ theorem successor_kernel_admissibility (α s : ℝ) (hα₀ : 0 < α) (hα₁ : 
     (fun v u γ => (hG.2.2.2.2.2.2.2.2.1 v u γ).1)
     (by simpa only [hlevel, lookup] using hnew)
   intro v u γ
-  exact hall ⟨v.1, Finset.mem_of_mem_filter _ v.2⟩ ⟨u.1, Finset.mem_of_mem_filter _ u.2⟩ γ
+  exact hall ⟨v.val, Finset.mem_of_mem_filter _ v.property⟩
+    ⟨u.val, Finset.mem_of_mem_filter _ u.property⟩ γ
 
 /-- The actual successor's quiet atlas and carried history, using the shared producer.
 The full successor is certified once before restriction. Carrier constants are enlarged

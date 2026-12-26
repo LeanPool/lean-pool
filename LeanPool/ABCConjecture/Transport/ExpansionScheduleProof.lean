@@ -115,7 +115,7 @@ private lemma strip_suppresses :
 
 private lemma leak_budget :
     overhead s L ^ 3 * strip s L ≤ exp (-L / (64*s)) := by
-  rw [strip, overhead, ← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+  rw [strip, overhead, ← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
   have hs := H.s_pos
   push_cast
   field_simp
@@ -123,7 +123,7 @@ private lemma leak_budget :
 
 private lemma charge_budget :
     overhead s L ^ 3 / strip s L ≤ exp L := by
-  rw [strip, overhead, ← Real.exp_nat_mul, ← Real.exp_sub, Real.exp_le_exp]
+  rw [strip, overhead, ← Real.exp_natCast_mul, ← Real.exp_sub, Real.exp_le_exp]
   have hs := H.s_pos
   push_cast
   field_simp
@@ -160,7 +160,7 @@ private lemma offsets {X σ : ℝ} (hX : L ≤ X) (hσ : strip s X ≤ σ) :
         gcongr
         exact H.overhead_bound (by decide)
     _ ≤ exp (X/4) := by
-        rw [overhead, strip, ← Real.exp_nat_mul, ← Real.exp_sub, Real.exp_le_exp]
+        rw [overhead, strip, ← Real.exp_natCast_mul, ← Real.exp_sub, Real.exp_le_exp]
         push_cast
         field_simp
         nlinarith [H.s_one, H.L_pos.trans_le hX]

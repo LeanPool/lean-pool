@@ -41,7 +41,7 @@ private theorem exists_continuous_safe_radius
     refine ⟨by norm_num, fun w _ => ?_⟩
     by_contra hw
     exact Set.notMem_empty w (hempty ▸ hw)
-  · have hne : Oᶜ.Nonempty := Set.nonempty_iff_ne_empty.mpr hempty
+  · have hne : Oᶜ.Nonempty := Set.ne_empty_iff_nonempty.mpr hempty
     let ε : EuclideanPlane → ℝ := fun z => min (1 / 2) (infDist z Oᶜ / 2)
     have hc : Continuous ε := continuous_const.min ((continuous_infDist_pt Oᶜ).div_const 2)
     refine ⟨ε, hc, fun z => ⟨le_min (by norm_num) (div_nonneg infDist_nonneg (by norm_num)),
@@ -86,9 +86,9 @@ theorem exists_interior_disc_entry
   let g : C(unitInterval, ClosedUnitDisc) := ⟨fun t => ⟨a t, haD t⟩, by
     apply Continuous.subtype_mk
     dsimp only [a, ρ]
-    exact (continuous_const.sub (continuous_subtype_val.mul
-      (hεc.comp (continuous_subtype_val.comp f.continuous)))).smul
-      (continuous_subtype_val.comp f.continuous)⟩
+    exact (continuous_const.sub (continuous_subtypeVal.mul
+      (hεc.comp (continuous_subtypeVal.comp f.continuous)))).smul
+      (continuous_subtypeVal.comp f.continuous)⟩
   refine ⟨g, ?_, ?_⟩
   · apply Subtype.ext
     change a 0 = (f 0).val

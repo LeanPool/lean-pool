@@ -89,13 +89,15 @@ theorem infra_11_10_tb_leaf_iso (K : AbstractElementaryClass.{u})
   -- "At nonroot labels extend the prescribed matches of marked coordinates to bijections of the
   -- full pieces, whose sizes are µ."
   have hm : ∀ s (hs : s ∈ L), ∃ e : (Gb.G V).piece s hs ≃ (Gb.G U).piece s hs,
-      ∀ j : {j // lab j = s}, (e ⟨castCarrier j.2 (mV j.1), cast_mem j.2 _ hs _ (memV j.1)⟩ :
-        ((Gb.G U).vertex s).carrier) = castCarrier j.2 (mU j.1) := by
+      ∀ j : {j // lab j = s},
+        (e ⟨castCarrier j.property (mV j.val), cast_mem j.property _ hs _ (memV j.val)⟩ :
+        ((Gb.G U).vertex s).carrier) = castCarrier j.property (mU j.val) := by
     intro s hs
     refine infra_11_10_li_match hinf _ _ (card_piece V s hs) (card_piece U s hs)
-      ((mk_subtype_le _).trans_lt hι) (fun j => castCarrier j.2 (mV j.1))
-      (fun j => castCarrier j.2 (mU j.1)) (fun j => cast_mem j.2 _ hs _ (memV j.1))
-      (fun j => cast_mem j.2 _ hs _ (memU j.1)) ?_ ?_
+      ((mk_subtype_le _).trans_lt hι) (fun j => castCarrier j.property (mV j.val))
+      (fun j => castCarrier j.property (mU j.val))
+        (fun j => cast_mem j.property _ hs _ (memV j.val))
+      (fun j => cast_mem j.property _ hs _ (memU j.val)) ?_ ?_
     · intro j k hjk
       apply Subtype.ext
       apply hfV.2

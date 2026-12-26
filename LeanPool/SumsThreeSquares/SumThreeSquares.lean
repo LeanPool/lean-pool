@@ -123,7 +123,7 @@ lemma exists_prime_aux (m : ℕ) (hm_sq : Squarefree m) (hm_mod : m % 8 = 3) :
               have := Nat.prime_dvd_prime_iff_eq (hS p (Finset.mem_insert_self _ _)).1
                 (hS q (Finset.mem_insert_of_mem hq)).1
               aesop
-          exact ⟨_, (Nat.chineseRemainder hcop a_crt (a p)).2⟩
+          exact ⟨_, (Nat.chineseRemainder hcop a_crt (a p)).property⟩
         refine ⟨x, fun q hq => ?_, (hx.1.of_dvd (dvd_mul_right 4 _)).trans ha_crt₂⟩
         rcases Finset.mem_insert.mp hq with rfl | hq
         · exact hx.2
@@ -359,7 +359,7 @@ lemma det_linear_map_M (m q : ℕ) (t b : ℤ) (_hm : 0 < m) (hq : 0 < q) :
       ![0, Real.sqrt m / Real.sqrt (2 * q), 0]] :
       Matrix (Fin 3) (Fin 3) ℝ)
   have hM : linearMapM m q t b = Matrix.toLin' M := rfl
-  rw [hM, LinearMap.det_toLin', Matrix.det_fin_three]
+  rw [hM, Matrix.det_mulVecLin, Matrix.det_fin_three]
   simp only [M, Nat.ofNat_nonneg, Real.sqrt_mul, Fin.isValue,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
     mul_zero, zero_mul, sub_self, add_zero, zero_add, sub_zero]
@@ -530,7 +530,7 @@ private lemma exists_lattice_xyz_lt_two_m (m q : ℕ) (t b : ℤ) (hm : 0 < m) (
         unfold linearMapMEuclidean
         norm_num [Fin.sum_univ_three]
         ring_nf
-        erw [Matrix.toLin'_apply]
+        erw [Matrix.mulVecLin_apply]
         ring_nf
         simp_all (config := { decide := true }) only [Fin.isValue]
         apply And.intro
@@ -553,7 +553,7 @@ private lemma exists_lattice_xyz_lt_two_m (m q : ℕ) (t b : ℤ) (hm : 0 < m) (
       norm_num [hq.ne', hm.ne']
       ring
     · simp +zetaDelta only [LinearMap.coe_comp,
-        ContinuousLinearEquiv.toLinearEquiv_symm, LinearEquiv.coe_coe,
+        ContinuousLinearEquiv.toLinearEquiv_symm, LinearEquiv.coe_toLinearMap,
         ContinuousLinearEquiv.coe_symm_toLinearEquiv,
         ContinuousLinearEquiv.coe_toLinearEquiv, Function.comp_apply,
         PiLp.continuousLinearEquiv_symm_apply, Fin.isValue] at *

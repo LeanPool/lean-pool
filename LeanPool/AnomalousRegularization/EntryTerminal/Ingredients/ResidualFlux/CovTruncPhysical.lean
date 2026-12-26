@@ -71,7 +71,7 @@ theorem covTruncNativeWindow_of_ctx (hΛ : 128 ≤ A.Λ) (hdl : c.tp ≤ c.a + A
     rwa [hend]
   · intro v
     exact Construction.Preservation.Buffer.birth_compMass_pos (c.data.2.1 ▸ X.hq.1)
-      (c.data.2.2.1 ▸ hΛ) c.lawW v.1
+      (c.data.2.2.1 ▸ hΛ) c.lawW v.val
 
 /-- The canonical letters of the supplied sequences, without a newly chosen sequence. -/
 abbrev covTruncNativeLb (k : ℤ) := meanLetter (rLiftData c k) (c.CcT k)
@@ -223,7 +223,7 @@ theorem covTruncNativeCE_budget {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
       (((rKlift A ell + 1 : ℕ) : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast hK
   have hbound := (Classical.choose_spec (ceLetter_means_bound.{0, 0} A.NT A.Dt K
     (CycleComparison.Charts.chartJetConst (2 ^ 25) (2 ^ (-25 : ℤ))))).2
-      (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+      (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
   have hb := hbound
     (ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
     (fun k => c.Gw.actualFamily.weight (oddSlotOf k))
@@ -423,7 +423,7 @@ theorem covTruncNativePF_action {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (p : CovTruncNativePulse c ell CG CW Ca Sb) (xaux : TermResAux c)
     (hΛ : 1 ≤ A.Λ) (hM : 1 ≤ M) (hN : 1 ≤ A.NT)
     (hh : ℕ) (hhh : hh ≤ A.dW)
-    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((A.NT + A.Dt : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc c.tp (c.tp + rTobs c)) (k : ℤ)
     (hk : k ∈ ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
@@ -496,7 +496,7 @@ theorem covTruncNativeCE_action {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (p : CovTruncNativePulse c ell CG CW Ca Sb) (xaux : TermResAux c)
     (hΛ : 1 ≤ A.Λ) (hM : 1 ≤ M) (hN : 1 ≤ A.NT)
     (hh : ℕ) (hhh : hh ≤ A.dW)
-    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((A.NT + A.Dt : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc c.tp (c.tp + rTobs c)) (y : Vec 2) (v : CompIn c.Gw.comps) :
     toFluxL (menuGluedMeanFlux (A.Mt M sXT sZT c.tp cr) c.Gw M {hh}
@@ -537,7 +537,7 @@ theorem covTruncNativeGrade_action {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : �
     (p : CovTruncNativePulse c ell CG CW Ca Sb) (xaux : TermResAux c)
     (hΛ : 1 ≤ A.Λ) (hM : 1 ≤ M) (hN : 1 ≤ A.NT)
     (rs : Finset ℕ) (hrs : ∀ hh ∈ rs, hh ≤ A.dW)
-    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((A.NT + A.Dt : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc c.tp (c.tp + rTobs c)) (y : Vec 2) (v : CompIn c.Gw.comps) :
     toFluxL (menuGluedMeanFlux (A.Mt M sXT sZT c.tp cr) c.Gw M rs
@@ -573,11 +573,11 @@ theorem covTruncNativeGrade_data {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (hΛ : 128 ≤ A.Λ) (hM : 2 ≤ M) (hN : 1 ≤ A.NT)
     (hfamily : ReconFamilyAt c 0) (hSb : 0 ≤ Sb)
     (rs : Finset ℕ) (hrs : ∀ hh ∈ rs, hh ≤ A.dW)
-    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root)
+    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root)
     (hf : ∀ v, ∀ t ∈ Set.Icc c.tp (c.tp + rTobs c),
       ContDiff ℝ ((K + (A.NT + A.Dt) + 1 : ℕ) : ℕ∞) (fun y => f t y v))
     (hp : ∀ v, ∀ t ∈ Set.Icc c.tp (c.tp + rTobs c), IsZ2Periodic (fun y => f t y v)) :
-    Nonempty (CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+    Nonempty (CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
       K (A.NT + A.Dt) c.tp (c.tp + rTobs c) (rRho c)
       (covTruncGradientCoefficientConst K (A.NT + A.Dt) *
         (c.D.κ (M - 1) * covTruncNativeCEConst A.NT A.Dt K
@@ -590,7 +590,7 @@ theorem covTruncNativeGrade_data {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
   have hb := fun v u => covTruncNativeGrade_budget c p K hK g hΛ hM hfamily rs hrs v u
   have hSchur := covTruncNativeGrade_schur c p K g hfamily hSb rs
   apply covTruncCoefficientData_of_scalar_letters
-    (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+    (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
     (covTruncNativeGradeCoefficient c rs) g.rho_pos (c.Gw.mass c.lawW) _
     (covTruncNativeGradePrice c p K rs)
   · intro v u
@@ -615,7 +615,7 @@ theorem covTruncNativeGrade_data {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
 theorem covTruncNativePulse_cutoff {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (p : CovTruncNativePulse c ell CG CW Ca Sb) (xaux : TermResAux c)
     (hΛ : 1 ≤ A.Λ) (hM : 1 ≤ M) (hN : 1 ≤ A.NT)
-    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((A.NT + A.Dt : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc c.tp (c.tp + rTobs c)) (k : ℤ)
     (hk : k ∈ ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
@@ -668,7 +668,7 @@ theorem covTruncNativePulse_cutoff {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : �
 theorem covTruncNativeDiag_tail {ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
     (p : CovTruncNativePulse c ell CG CW Ca Sb) (xaux : TermResAux c)
     (hΛ : 1 ≤ A.Λ) (hM : 1 ≤ M) (hN : 1 ≤ A.NT)
-    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) (t : ℝ)
+    (f : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) (t : ℝ)
     (hf : ContDiff ℝ ((A.NT + A.Dt : ℕ) : ℕ∞) (f t))
     (ht : t ∈ Set.Icc c.tp (c.tp + rTobs c)) (y : Vec 2) (v : CompIn c.Gw.comps) :
     menuGluedMeanFlux (A.Mt M sXT sZT c.tp cr) c.Gw M {0}
@@ -769,14 +769,14 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 
 /-- Exact raw flux of either branch, with the diagonal range shortened by the proved cutoff. -/
 def covTruncRawTarget (diagonal : Bool) (x : TermResAux c) (v : CompIn c.Gw.comps)
-    (t : ℝ) (y : Vec 2) : PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root) :=
+    (t : ℝ) (y : Vec 2) : PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root) :=
   toFluxL (menuGluedMeanFlux (A.Mt M sXT sZT c.tp cr) c.Gw M (covTruncNativeRawGrades A diagonal)
     (if diagonal then Finset.Icc 2 (A.NT + 1) else Finset.Icc 2 (A.NT + A.Dt)) c.CcT
     (menuCovPRep (A.Mt M sXT sZT c.tp cr) c.D M A.pT x.aZ) t y v)
 
 /-- Coefficients of the raw native menu flux over the full cell-degree range. -/
 def CovTruncRawPhysicalAt (diagonal : Bool) (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  Nonempty (CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  Nonempty (CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
     (kc + 4 * A.pT) (A.NT + A.Dt) c.tp (c.a + A.T₀) (c.D.termRho cr M)
     (C * c.D.κ (M - 1)) (c.Gw.mass c.lawW) (covTruncCovGradientInput c x)
     (covTruncRawTarget c diagonal x))
@@ -831,7 +831,7 @@ theorem covTruncRawPhysical_of_native (diagonal : Bool) (x : TermResAux c) (kc e
     ring
   rw [hc] at P
   have hCb := mul_le_mul_of_nonneg_right hC g.B_pos.le
-  have P' : CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  have P' : CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
       (kc + 4 * A.pT) (A.NT + A.Dt) c.tp (c.tp + rTobs c) (rRho c)
       (C * c.D.κ (M - 1)) (c.Gw.mass c.lawW)
       (fun v t y => toFluxL (gradE (fun z => f t z v) y))
@@ -851,7 +851,7 @@ theorem covTruncRawPhysical_of_native (diagonal : Bool) (x : TermResAux c) (kc e
 
 /-- Grade-zero native flux before subtracting the reference matrix. -/
 def CovTruncRawDiagAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root) (kc + 4 * A.pT)
+  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root) (kc + 4 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL (menuGluedMeanFlux (A.Mt M sXT sZT c.tp cr) c.Gw M {0}
       (Finset.Icc 2 (A.NT + 1)) c.CcT (menuCovPRep (A.Mt M sXT sZT c.tp cr) c.D M A.pT x.aZ)
@@ -859,7 +859,7 @@ def CovTruncRawDiagAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
 
 /-- The reference flux acting on the same covariance-filtered representative. -/
 def CovTruncReferenceAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root) (kc + 4 * A.pT)
+  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root) (kc + 4 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL (fun j => ∑ l : Fin 2,
       ocRefFlux c.D.α c.D.q c.D.Λ c.D.ζ M (c.D.κ M) t j l •
@@ -879,7 +879,7 @@ def CovTruncPhysicalFieldOrderAt (_x : TermResAux c) (kc : ℕ) : Prop :=
 /-- Filtered gradient at the output order, retaining the finite scalar regularity floor. -/
 def CovTruncFilteredGradientAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
   covTruncMeanInputOrder A kc + 3 ≤ A.Khat Kout ∧
-  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root) (kc + 4 * A.pT)
+  HasFluxBound (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root) (kc + 4 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (covTruncCovGradientInput c x) (C * c.normF / c.D.κ (M - 1))
 
@@ -902,7 +902,7 @@ theorem covTruncReference_of_filtered (x : TermResAux c) (kc : ℕ) (C₁ C : �
         kc + 4 * A.pT + 1 ≤ kc + 4 * A.pT + (A.NT + A.Dt) + 1))
     exact ⟨by exact_mod_cast hsmall, (hf v t ht).2⟩
   have hb := AVRegularity.EntryTerminal.CovGrad.covGrad_flux
-    (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root) (kc + 4 * A.pT) 0
+    (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root) (kc + 4 * A.pT) 0
     measurableSet_Icc (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW) hν hρ hπ
     (fun _ => 0) (ocRefFlux c.D.α c.D.q c.D.Λ c.D.ζ M (c.D.κ M)) 0
     (C₁ * c.D.κ (M - 1)) continuousOn_const hJ.1.continuousOn le_rfl
@@ -967,20 +967,20 @@ theorem covTruncRawPhysical (diagonal : Bool) :
     cK CK CL Cχ Cread Cid kW hcK hkW hwa cP CP cHP Cw Ce cker hcP Cfl
   obtain ⟨k, CH, Υ, hCH, hΥ, hu⟩ := hu Kw Lt nW hk₀w hLw cr kS hKn hL0 hLp hLt hko hcr0 hcr1 hone
     hkS hc0 hKs hKan hLan hJm cK CK CL Cχ Cread Cid kW hcK hkW hwa cP CP cHP Cw Ce cker hcP
-  let CG := k.2.1.1
-  let CW := k.2.1.2.1
-  let Ca := k.2.1.2.2.1
-  let Sb := k.2.1.2.2.2.1
+  let CG := k.2.val.1
+  let CW := k.2.val.2.1
+  let Ca := k.2.val.2.2.1
+  let Sb := k.2.val.2.2.2.1
   refine ⟨covTruncNativeRawPrice A diagonal kc ell CG CW Ca Sb, 1, 1, one_pos,
     CH, Υ, hCH, hΥ, fun C hC j₀ hj₀ => ?_⟩
   obtain ⟨M₀, hu⟩ := hu j₀ hj₀
   refine ⟨max M₀ 2, fun M hM c x => ?_⟩
   obtain ⟨⟨⟨hs, ht⟩, hf⟩, hset⟩ := hu M ((le_max_left _ _).trans hM) c x
-  obtain ⟨p⟩ := covTruncNativePulse_of_setting c ell CG CW Ca Sb k.2.1.2.2.2.2 x
+  obtain ⟨p⟩ := covTruncNativePulse_of_setting c ell CG CW Ca Sb k.2.val.2.2.2.2 x
     (hs hf.1 hf.2 ht.1) hset
   obtain ⟨T, hfamily⟩ := Family.reconFamilyAt_of_ctx c hcP (by omega) 0 ht.2
   apply covTruncRawPhysical_of_native c diagonal x kc ell CG CW Ca Sb p hΛ128
-    ((le_max_right _ _).trans hM) hN k.2.2.1 ⟨T, hfamily⟩ ht.2.le _ _ C hC
+    ((le_max_right _ _).trans hM) hN k.2.property.1 ⟨T, hfamily⟩ ht.2.le _ _ C hC
   · dsimp [ell, rKlift, rKmax]
     omega
   · exact ((le_max_right _ _).trans hK).trans (le_max_left _ _)

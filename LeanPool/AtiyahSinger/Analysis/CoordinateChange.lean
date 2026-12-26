@@ -690,8 +690,8 @@ private theorem isAmplitude_cutoff_linear_frequency
           funext η
           simp only [a, g, hw, zero_mul, zero_smul, Pi.zero_apply]
         simp only [ha0, iteratedFDeriv_zero, Pi.zero_apply]
-      rw [(heq.iteratedFDeriv ℝ N).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
-      exact mul_nonneg hC' (by positivity)
+      rw [(heq.iteratedFDeriv ℝ N).eq_of_nhds, iteratedFDeriv_fun_zero]
+      simpa only [norm_zero] using mul_nonneg hC' (by positivity : 0 ≤ (1 + ‖ξ‖) ^ (m - (k : ℝ)))
   refine ⟨ha, ?_⟩
   intro K hK i j k
   obtain ⟨C, hC, hCb⟩ := hbound (i + j) k
@@ -752,8 +752,8 @@ theorem isAmplitude_coordinateAmplitude
     convert h using 1
     funext z
     dsimp only [f, J, averagedFDeriv]
-    have he := unitInterval.measurePreserving_coe.integral_comp
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+    have he := unitInterval.measurePreserving_subtypeVal.integral_comp
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc)
       (fun t ↦ fderiv ℝ e.symm (t • z.1 + (1 - t) • z.2))
     rw [integral_Icc_eq_integral_Ioc] at he
     rw [intervalIntegral.integral_of_le zero_le_one]
@@ -1062,8 +1062,8 @@ private theorem contDiffOn_segmentIntegral_fderiv {n : ℕ}
   convert h using 1
   funext z
   dsimp only [f, J]
-  have he := unitInterval.measurePreserving_coe.integral_comp
-    (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+  have he := unitInterval.measurePreserving_subtypeVal.integral_comp
+    (MeasurableEmbedding.subtypeVal measurableSet_Icc)
     (fun t ↦ fderiv ℝ g (t • z.1 + (1 - t) • z.2))
   rw [integral_Icc_eq_integral_Ioc] at he
   rw [intervalIntegral.integral_of_le zero_le_one]
@@ -1865,10 +1865,9 @@ theorem exists_coordinatePushforward_amplitude
   have hKβ : K ⊆ tsupport β := by
     intro x hx
     have hβx : β x = 1 := interior_subset (s := {x | β x = 1}) (hβone hx)
-    exact subset_tsupport _ (show β x ≠ 0 by rw [hβx]; norm_num)
+    exact subset_tsupport _ (show β x ≠ 0 by rw [hβx]; exact one_ne_zero)
   obtain ⟨δ, hδ, hcδ, hδU, hδone⟩ :=
     exists_compact_cutoff_one_near (tsupport β) e.source hcβ e.open_source hβU
-  have hδK : K ⊆ interior {x | δ x = 1} := hKβ.trans hδone
   have hδγ : Prod.snd '' tsupport γ₀ ⊆ {x | δ x = 1} := by
     rintro x ⟨z, hz, rfl⟩
     exact interior_subset (hδone (hγ₀supp hz).2)
@@ -2013,7 +2012,7 @@ theorem exists_coordinatePushforward_amplitude
       coordinatePushforward e he hψ χ ρ hχ hcχ hχU hρ hcρ hρV P u x =
         amplitudeApply a u x + quantize b u x := by
     rw [coordinatePushforward_eq e he hψ χ δ ρ ρ hχ hcχ hχU hδ hcδ hδU
-      hρ hcρ hρV hρ hcρ hρV P K hKU hPK hχone hδK hρK hρK]
+      hρ hcρ hρV hρ hcρ hρV P K hKU hPK hχone (hKβ.trans hδone) hρK hρK]
     simp only [coordinatePushforward, ContinuousLinearMap.comp_apply, cutoffPullbackCLM_apply]
     change ρ x • P (S u) (e.symm x) = _
     rw [hsplit, smul_add, hnear]

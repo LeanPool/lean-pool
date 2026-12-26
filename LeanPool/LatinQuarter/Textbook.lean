@@ -117,7 +117,7 @@ theorem numCompletions_eq_one {n : ℕ} {L : Fin n → Fin n → Fin n}
     {T : Finset (Fin n × Fin n × Fin n)} (h : DefiningSet L T) :
     numCompletions T = 1 := by
   rw [numCompletions, Nat.card_eq_one_iff_unique]
-  exact ⟨⟨fun a b => Subtype.ext ((h.2 a.1 a.2).trans (h.2 b.1 b.2).symm)⟩,
+  exact ⟨⟨fun a b => Subtype.ext ((h.2 a.val a.property).trans (h.2 b.val b.property).symm)⟩,
     ⟨⟨L, h.1⟩⟩⟩
 
 /-! ## Theorem A -/
@@ -132,7 +132,7 @@ theorem completions_even {n : ℕ} (T : Finset (Fin n × Fin n × Fin n))
     exact completions_card_even _ L ((latin_iff L).mp hL.1)
       (lt_of_le_of_lt Finset.card_image_le hT)
   · have : IsEmpty {L : Fin n → Fin n → Fin n // Completes T L} :=
-      ⟨fun L => h ⟨L.1, L.2⟩⟩
+      ⟨fun L => h ⟨L.val, L.property⟩⟩
     rw [numCompletions, Nat.card_of_isEmpty]
     exact Even.zero
 

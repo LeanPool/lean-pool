@@ -1644,7 +1644,7 @@ def characterRealComplexification
       characterRealComplexification f + characterRealComplexification g := by
   ext y
   simp only [characterRealComplexification, CompactlySupportedContinuousMap.coe_add, Pi.add_apply,
-    Complex.ofReal_add, ContinuousMap.coe_mk, ContinuousMap.add_apply]
+    Complex.ofReal_add, ContinuousMap.coe_mk, add_apply]
 
 @[simp] theorem characterRealComplexification_smul
     (r : ℝ) (f : C_c(X, ℝ)) :
@@ -1652,7 +1652,7 @@ def characterRealComplexification
       (r : ℂ) • characterRealComplexification f := by
   ext y
   simp only [characterRealComplexification, CompactlySupportedContinuousMap.coe_smul, Pi.smul_apply,
-    smul_eq_mul, Complex.ofReal_mul, ContinuousMap.coe_mk, ContinuousMap.coe_smul]
+    smul_eq_mul, Complex.ofReal_mul, ContinuousMap.coe_mk, FunLike.coe_smul]
 
 variable [CompactSpace X]
 
@@ -1675,7 +1675,7 @@ theorem characterRealComplexification_eq_star_mul_sqrt
         characterRealComplexification (characterRealSqrt f) := by
   ext y
   simp only [characterRealComplexification, ContinuousMap.coe_mk, characterRealSqrt,
-    CompactlySupportedContinuousMap.coe_mk, ContinuousMap.mul_apply, ContinuousMap.star_apply,
+    CompactlySupportedContinuousMap.coe_mk, mul_apply, ContinuousMap.star_apply,
     RCLike.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, Complex.ofReal_inj]
   exact (Real.mul_self_sqrt (hf y)).symm
 
@@ -1755,7 +1755,7 @@ theorem characterVectorFunctional_one
       (1 : C(X, ℂ)) := by
     ext y
     simp only [characterRealComplexification, ContinuousMap.coe_mk, hf y, Complex.ofReal_one,
-      ContinuousMap.one_apply]
+      one_apply]
   change positiveVectorState x
     (calculus (characterRealComplexification f)) = ‖x‖ ^ 2
   rw [hcomplex, map_one, positiveVectorState_one]

@@ -37,29 +37,29 @@ namespace AhlbergHoffman.Strict.Improvement.ExtremeModulusAux
 noncomputable def modulus (planeMeasurable : MeasurableSpace Plane) (μ : PlaneNorm) (a : Plane)
     (U : Set Plane) (t : ℝ) : ℝ≥0∞ := by
   letI : MeasurableSpace Plane := planeMeasurable
-  exact ⨆ (ν : Measure Plane) (_ : IsProbabilityMeasure ν ∧ ν {z : Plane | μ.1 z = 1}ᶜ = 0 ∧
-    ‖(∫ z, z ∂ν) - a‖ ≤ t), ν ({z : Plane | μ.1 z = 1} \ U)
+  exact ⨆ (ν : Measure Plane) (_ : IsProbabilityMeasure ν ∧ ν {z : Plane | μ.val z = 1}ᶜ = 0 ∧
+    ‖(∫ z, z ∂ν) - a‖ ≤ t), ν ({z : Plane | μ.val z = 1} \ U)
 
-theorem convex_unitBall (μ : PlaneNorm) : Convex ℝ {z : Plane | μ.1 z ≤ 1} := by
+theorem convex_unitBall (μ : PlaneNorm) : Convex ℝ {z : Plane | μ.val z ≤ 1} := by
   intro x hx y hy s t hs ht hst
-  have h1 : μ.1 (s • x + t • y) ≤ s * μ.1 x + t * μ.1 y := by
-    calc μ.1 (s • x + t • y) ≤ μ.1 (s • x) + μ.1 (t • y) := map_add_le_add _ _ _
-      _ = s * μ.1 x + t * μ.1 y := by
+  have h1 : μ.val (s • x + t • y) ≤ s * μ.val x + t * μ.val y := by
+    calc μ.val (s • x + t • y) ≤ μ.val (s • x) + μ.val (t • y) := map_add_le_add _ _ _
+      _ = s * μ.val x + t * μ.val y := by
         rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hs,
           abs_of_nonneg ht]
-  change μ.1 (s • x + t • y) ≤ 1
-  have hx' : μ.1 x ≤ 1 := hx
-  have hy' : μ.1 y ≤ 1 := hy
+  change μ.val (s • x + t • y) ≤ 1
+  have hx' : μ.val x ≤ 1 := hx
+  have hy' : μ.val y ≤ 1 := hy
   nlinarith
 
-theorem isCompact_unitBall (μ : PlaneNorm) : IsCompact {z : Plane | μ.1 z ≤ 1} :=
-  AhlbergHoffman.Convex.isCompact_unitBall μ.2
+theorem isCompact_unitBall (μ : PlaneNorm) : IsCompact {z : Plane | μ.val z ≤ 1} :=
+  AhlbergHoffman.Convex.isCompact_unitBall μ.property
 
-theorem isClosed_sphere (μ : PlaneNorm) : IsClosed {z : Plane | μ.1 z = 1} :=
-  isClosed_eq (AhlbergHoffman.Convex.continuous_seminorm μ.1) continuous_const
+theorem isClosed_sphere (μ : PlaneNorm) : IsClosed {z : Plane | μ.val z = 1} :=
+  isClosed_eq (AhlbergHoffman.Convex.continuous_seminorm μ.val) continuous_const
 
 theorem sphere_subset_unitBall (μ : PlaneNorm) :
-    {z : Plane | μ.1 z = 1} ⊆ {z : Plane | μ.1 z ≤ 1} := fun _ hz => le_of_eq hz
+    {z : Plane | μ.val z = 1} ⊆ {z : Plane | μ.val z ≤ 1} := fun _ hz => le_of_eq hz
 
 variable {planeMeasurable : MeasurableSpace Plane}
 variable [planeBorel : @BorelSpace Plane inferInstance planeMeasurable]
@@ -129,16 +129,16 @@ theorem barycenter_mem {K F : Set Plane} (hKc : IsCompact K) (hKconv : Convex �
 least `e`
 cannot have its barycenter. -/
 theorem exists_radius (μ : PlaneNorm) (a : Plane)
-    (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.1 z ≤ 1})
-    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.1 z = 1}) (haU : a ∈ U)
+    (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.val z ≤ 1})
+    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z = 1}) (haU : a ∈ U)
     {e : ℝ} (he0 : 0 < e) (he1 : e < 1) :
     letI : MeasurableSpace Plane := planeMeasurable
-    ∃ δ > 0, ∀ ν : Measure Plane, IsProbabilityMeasure ν → ν {z : Plane | μ.1 z = 1}ᶜ = 0 →
-      ‖(∫ z, z ∂ν) - a‖ < δ → ν ({z : Plane | μ.1 z = 1} \ U) < ENNReal.ofReal e := by
+    ∃ δ > 0, ∀ ν : Measure Plane, IsProbabilityMeasure ν → ν {z : Plane | μ.val z = 1}ᶜ = 0 →
+      ‖(∫ z, z ∂ν) - a‖ < δ → ν ({z : Plane | μ.val z = 1} \ U) < ENNReal.ofReal e := by
   let _ : MeasurableSpace Plane := planeMeasurable
   obtain ⟨V, hV, rfl⟩ := hU
-  set K : Set Plane := {z : Plane | μ.1 z ≤ 1} with hKdef
-  set S : Set Plane := {z : Plane | μ.1 z = 1} with hSdef
+  set K : Set Plane := {z : Plane | μ.val z ≤ 1} with hKdef
+  set S : Set Plane := {z : Plane | μ.val z = 1} with hSdef
   set F : Set Plane := S \ (V ∩ S) with hFdef
   have hKc : IsCompact K := isCompact_unitBall μ
   have hKconv : Convex ℝ K := convex_unitBall μ
@@ -193,8 +193,8 @@ theorem exists_real_between {ε : ℝ≥0∞} (hε : 0 < ε) :
 
 /-- The first assertion of Lemma 8.1: the modulus tends to `0`. -/
 theorem tendsto_modulus (μ : PlaneNorm) (a : Plane)
-    (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.1 z ≤ 1})
-    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.1 z = 1}) (haU : a ∈ U)
+    (ha : a ∈ Set.extremePoints ℝ {z : Plane | μ.val z ≤ 1})
+    (U : Set Plane) (hU : ∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z = 1}) (haU : a ∈ U)
     :
     Tendsto (modulus planeMeasurable μ a U) (𝓝[≥] 0) (𝓝 0) := by
   let _ : MeasurableSpace Plane := planeMeasurable

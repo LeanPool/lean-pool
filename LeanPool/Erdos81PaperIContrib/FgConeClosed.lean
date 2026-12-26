@@ -86,7 +86,7 @@ lemma simplicial_cone_isClosed
     · rw [hLval, ← Finset.sum_attach s (fun j => (if h : j ∈ s then c ⟨j, h⟩ else 0) • v j)]
       apply Finset.sum_congr rfl
       intro k _
-      simp [k.2]
+      simp [k.property]
 
 /-- **Conic Carathéodory.** Over any linearly ordered field, a nonnegative combination of a
 finite family equals a nonnegative combination over a linearly independent subfamily with the
@@ -242,14 +242,14 @@ private lemma hull_eq_engine {s : Set E} [Fintype s] :
           simp [add_smul, Finset.sum_add_distrib]⟩
     | smul a x _ ih =>
         obtain ⟨c, hc, rfl⟩ := ih
-        refine ⟨fun k => (a : ℝ) * c k, fun k => mul_nonneg a.2 (hc k), ?_⟩
+        refine ⟨fun k => (a : ℝ) * c k, fun k => mul_nonneg a.val_nonneg (hc k), ?_⟩
         have : (a • ∑ k, c k • (k : E)) = (a : ℝ) • ∑ k, c k • (k : E) := rfl
         rw [this, Finset.smul_sum]
         exact Finset.sum_congr rfl (fun k _ => by rw [smul_smul])
   · -- engine set ⊆ span
     rintro x ⟨c, hc, rfl⟩
     refine sum_mem (fun k _ => ?_)
-    have hk : (k : E) ∈ PointedCone.hull ℝ s := PointedCone.subset_hull k.2
+    have hk : (k : E) ∈ PointedCone.hull ℝ s := PointedCone.subset_hull k.property
     have hsm : c k • (k : E) = (⟨c k, hc k⟩ : {c : ℝ // 0 ≤ c}) • (k : E) := rfl
     rw [hsm]
     exact Submodule.smul_mem _ _ hk

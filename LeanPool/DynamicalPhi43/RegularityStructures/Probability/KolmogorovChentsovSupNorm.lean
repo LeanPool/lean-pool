@@ -134,7 +134,7 @@ theorem exists_kolmogorov_chentsov_sup_norm_moment
     calc
       (⨆ t, ‖Y t ω‖ₑ) ^ p ≤
           (‖Z 0 ω‖ₑ + (C ω : ℝ≥0∞)) ^ p :=
-        ENNReal.pow_le_pow_left hω
+        pow_le_pow_left hω
       _ = (‖Z 0 ω‖ₑ + (C ω : ℝ≥0∞)) ^ (p : ℝ) := by
         rw [ENNReal.rpow_natCast]
       _ ≤ (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) *

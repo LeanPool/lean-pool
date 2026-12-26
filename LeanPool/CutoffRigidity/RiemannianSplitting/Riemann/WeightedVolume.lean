@@ -39,11 +39,11 @@ theorem chart_map_restrict_injective {X Y : Type*} [TopologicalSpace X] [Topolog
       (m.comap (Subtype.val : e.source → X)).map (e.source.domRestrict e) := by
     have meas : AEMeasurable e (m.restrict e.source) :=
       e.continuousOn.aemeasurable e.open_source.measurableSet
-    rw [← map_comap_subtype_coe e.open_source.measurableSet] at meas ⊢
-    exact meas.map_map_of_aemeasurable measurable_subtype_coe.aemeasurable
+    rw [← map_comap_subtypeVal e.open_source.measurableSet] at meas ⊢
+    exact meas.map_map_of_aemeasurable measurable_subtypeVal.aemeasurable
   rw [map_source, map_source] at h
-  rw [← map_comap_subtype_coe e.open_source.measurableSet,
-    ← map_comap_subtype_coe e.open_source.measurableSet, embedding.map_injective h]
+  rw [← map_comap_subtypeVal e.open_source.measurableSet,
+    ← map_comap_subtypeVal e.open_source.measurableSet, embedding.map_injective h]
 
 variable (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F]

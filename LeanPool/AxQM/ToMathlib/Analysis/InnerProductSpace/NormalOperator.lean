@@ -70,8 +70,9 @@ theorem _root_.IsStarNormal.exists_orthonormalBasis_forall_apply_eq_smul
   -- `A` and `B` are the self-adjoint real and imaginary parts of `T`, with `T = A + i • B`.
   set A : E →ₗ[ℂ] E := ↑(realPart T)
   set B : E →ₗ[ℂ] E := ↑(imaginaryPart T)
-  have hAsymm : A.IsSymmetric := (LinearMap.isSymmetric_iff_isSelfAdjoint _).2 (realPart T).2
-  have hBsymm : B.IsSymmetric := (LinearMap.isSymmetric_iff_isSelfAdjoint _).2 (imaginaryPart T).2
+  have hAsymm : A.IsSymmetric := (LinearMap.isSymmetric_iff_isSelfAdjoint _).2 (realPart T).property
+  have hBsymm : B.IsSymmetric :=
+    (LinearMap.isSymmetric_iff_isSelfAdjoint _).2 (imaginaryPart T).property
   -- Normality of `T` is exactly commutativity of its real and imaginary parts.
   have hAB : Commute A B := isStarNormal_iff_commute_realPart_imaginaryPart.1 hT
   have hTAB : T = A + Complex.I • B := (realPart_add_I_smul_imaginaryPart T).symm

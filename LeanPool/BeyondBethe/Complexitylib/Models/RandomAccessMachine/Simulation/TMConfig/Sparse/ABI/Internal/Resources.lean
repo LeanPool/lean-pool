@@ -349,9 +349,13 @@ private theorem marshalLoopOps_envelopeChain (n : ℕ) (x : List Bool)
   let final :=
     (Structured.Basic.sub stateReg stateReg (oneReg n)).exec destinationStored
   have hindexControl := control_lt_registerBound n (marshalBound n x.length)
-  have hstore : Structured.Internal.StoreEnvelope
-      (registerBound n (marshalBound n x.length + 1)) limit store :=
-    henvelope.mono le_rfl (by omega)
+  have extendEnvelope {current : Structured.Store}
+      (h : Structured.Internal.StoreEnvelope (registerBound n (marshalBound n x.length + 1))
+        (marshalBaseBound n x.length + processed) current) :
+      Structured.Internal.StoreEnvelope (registerBound n (marshalBound n x.length + 1))
+        limit current :=
+    h.mono le_rfl (Nat.le_succ _)
+  have hstore := extendEnvelope henvelope
   have hstate : store stateReg = cursor := hinvariant.1
   have hcursorLength : cursor ≤ x.length := hinvariant.2.1
   have hzero : store (zeroReg n) = 0 := hinvariant.2.2.1
@@ -368,9 +372,7 @@ private theorem marshalLoopOps_envelopeChain (n : ℕ) (x : List Bool)
           omega) (by omega))
   have hsourceAddress : sourceAddressed (addressReg n) = cursor := by
     simp [sourceAddressed, Structured.Basic.exec, hstate, hzero]
-  have hsourceAddressed : Structured.Internal.StoreEnvelope
-      (registerBound n (marshalBound n x.length + 1)) limit sourceAddressed :=
-    hsourceAddressedCurrent.mono le_rfl (by omega)
+  have hsourceAddressed := extendEnvelope hsourceAddressedCurrent
   have hsourceLoadedCurrent : Structured.Internal.StoreEnvelope
       (registerBound n (marshalBound n x.length + 1))
       (marshalBaseBound n x.length + processed)
@@ -378,9 +380,7 @@ private theorem marshalLoopOps_envelopeChain (n : ℕ) (x : List Bool)
     apply hsourceAddressedCurrent.execBasic
     · exact lt_trans (scratch_range_internal n).2.2.2.2.2.1.2 hindexControl
     · exact hsourceAddressedCurrent.value_le _
-  have hsourceLoaded : Structured.Internal.StoreEnvelope
-      (registerBound n (marshalBound n x.length + 1)) limit sourceLoaded :=
-    hsourceLoadedCurrent.mono le_rfl (by omega)
+  have hsourceLoaded := extendEnvelope hsourceLoadedCurrent
   have hloadedAddress : sourceLoaded (addressReg n) = cursor := by
     simp only [sourceLoaded, Structured.Basic.exec]
     rw [Function.update_of_ne (by simp [addressReg, valueReg])]
@@ -403,18 +403,14 @@ private theorem marshalLoopOps_envelopeChain (n : ℕ) (x : List Bool)
         simp [marshalBound])
       exact bound_lt_registerBound_internal n (marshalBound n x.length)
     · simp [Structured.Internal.Basic.writeValue, hloadedZero]
-  have hsourceCleared : Structured.Internal.StoreEnvelope
-      (registerBound n (marshalBound n x.length + 1)) limit sourceCleared :=
-    hsourceClearedCurrent.mono le_rfl (by omega)
+  have hsourceCleared := extendEnvelope hsourceClearedCurrent
   have hzeroedCurrent : Structured.Internal.StoreEnvelope
       (registerBound n (marshalBound n x.length + 1))
       (marshalBaseBound n x.length + processed) zeroed := by
     apply hsourceClearedCurrent.execBasic
     · exact lt_trans (scratch_range_internal n).1.2 hindexControl
     · simp
-  have hzeroed : Structured.Internal.StoreEnvelope
-      (registerBound n (marshalBound n x.length + 1)) limit zeroed :=
-    hzeroedCurrent.mono le_rfl (by omega)
+  have hzeroed := extendEnvelope hzeroedCurrent
   have honedCurrent : Structured.Internal.StoreEnvelope
       (registerBound n (marshalBound n x.length + 1))
       (marshalBaseBound n x.length + processed) oned := by
@@ -423,9 +419,7 @@ private theorem marshalLoopOps_envelopeChain (n : ℕ) (x : List Bool)
     · have hbase := inputLength_succ_le_marshalBaseBound n x.length
       simp
       omega
-  have honed : Structured.Internal.StoreEnvelope
-      (registerBound n (marshalBound n x.length + 1)) limit oned :=
-    honedCurrent.mono le_rfl (by omega)
+  have honed := extendEnvelope honedCurrent
   have hcountedCurrent : Structured.Internal.StoreEnvelope
       (registerBound n (marshalBound n x.length + 1))
       (marshalBaseBound n x.length + processed) counted := by
@@ -434,9 +428,7 @@ private theorem marshalLoopOps_envelopeChain (n : ℕ) (x : List Bool)
     · have hbase := cellBase_le_marshalBaseBound n x.length
       simp [Structured.Internal.Basic.writeValue, cellBase] at hbase ⊢
       omega
-  have hcounted : Structured.Internal.StoreEnvelope
-      (registerBound n (marshalBound n x.length + 1)) limit counted :=
-    hcountedCurrent.mono le_rfl (by omega)
+  have hcounted := extendEnvelope hcountedCurrent
   have hbasedCurrent : Structured.Internal.StoreEnvelope
       (registerBound n (marshalBound n x.length + 1))
       (marshalBaseBound n x.length + processed) based := by
@@ -444,9 +436,7 @@ private theorem marshalLoopOps_envelopeChain (n : ℕ) (x : List Bool)
     · exact lt_trans (scratch_range_internal n).2.2.2.1.2 hindexControl
     · exact le_trans (cellBase_le_marshalBaseBound n x.length) (by
         simp)
-  have hbased : Structured.Internal.StoreEnvelope
-      (registerBound n (marshalBound n x.length + 1)) limit based :=
-    hbasedCurrent.mono le_rfl (by omega)
+  have hbased := extendEnvelope hbasedCurrent
   have hbasedValue : based (valueReg n) ≤
       marshalBaseBound n x.length + processed :=
     hbasedCurrent.value_le _

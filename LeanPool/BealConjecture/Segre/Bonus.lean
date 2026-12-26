@@ -32,7 +32,7 @@ private lemma closed_discount {A : Leg L X} (hA : A.Closed)
     (k : Bool × Fin n → ℕ) :
     L.scl (-(e * segreCount k)) • ∏ i, z i ^ k i ∈ A.space := by
   apply L.shrink (b := L.scl (-e) ^ segreCount k)
-  · rw [L.av_scl, map_pow, L.av_scl, neg_neg, neg_neg, ← exp_nat_mul, mul_comm]
+  · rw [L.av_scl, map_pow, L.av_scl, neg_neg, neg_neg, ← exp_natCast_mul, mul_comm]
   let r : X → L.K := fun _ => L.scl (-e)
   have p := synthesize hA.subring z hz r hc k (d := segreCount k) le_rfl
   exact p
@@ -69,7 +69,7 @@ private lemma bonus_at_line [Finite X] (x : Bool × Fin n → X → L.K)
     rw [scaled_coeff, smul_smul]
     apply L.shrink _ (has_power_term L (fun j : Fin (2*n-1) => coeff x j) (fun _ => hc _) ho j)
     rw [map_mul, map_pow, L.av_scl, L.av_scl, L.av_scl,
-      ← exp_nat_mul, ← exp_add, exp_le_exp, he]
+      ← exp_natCast_mul, ← exp_add, exp_le_exp, he]
     push_cast
     exact le_of_eq (by ring)
 

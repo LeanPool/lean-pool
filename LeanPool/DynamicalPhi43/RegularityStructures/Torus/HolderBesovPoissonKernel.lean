@@ -61,20 +61,20 @@ theorem summable_schwartz_dilated_int (m : 𝓢(ℝ, ℂ)) {a : ℝ} (ha : 0 < a
 
 theorem continuous_schwartz_multiplier_circle (m : 𝓢(ℝ, ℂ)) {a : ℝ} (ha : 0 < a) :
     Continuous (fun x : UnitAddCircle =>
-      ∑' k : ℤ, m ((k : ℝ) / a) * fourier k x) := by
-  let F : ℤ → C(UnitAddCircle, ℂ) := fun k => m ((k : ℝ) / a) • fourier k
+      ∑' k : ℤ, m ((k : ℝ) / a) * AddCircle.fourier k x) := by
+  let F : ℤ → C(UnitAddCircle, ℂ) := fun k => m ((k : ℝ) / a) • AddCircle.fourier k
   have hsum : Summable F := by
     apply Summable.of_norm
     have h := (summable_schwartz_dilated_int m ha).norm
-    simpa only [F, norm_smul, fourier_norm, mul_one] using h
+    simpa only [F, norm_smul, AddCircle.fourier_norm, mul_one] using h
   apply (∑' k : ℤ, F k).continuous.congr
   intro x
-  rw [← ContinuousMap.tsum_apply hsum]
+  rw [← tsum_apply hsum]
   exact tsum_congr fun _ => rfl
 
 theorem schwartz_multiplier_kernel_eq_periodise (m : 𝓢(ℝ, ℂ)) {a : ℝ} (ha : 0 < a)
     (x : ℝ) :
-    (∑' k : ℤ, m ((k : ℝ) / a) * fourier k (x : UnitAddCircle)) =
+    (∑' k : ℤ, m ((k : ℝ) / a) * AddCircle.fourier k (x : UnitAddCircle)) =
       ∑' k : ℤ, a • (𝓕⁻ m : 𝓢(ℝ, ℂ)) (a * (x + k)) := by
   let f : 𝓢(ℝ, ℂ) := normalizedSchwartzDilate (𝓕⁻ m) a ha
   have he (k : ℤ) : 𝓕 f (k : ℝ) = m ((k : ℝ) / a) := by
@@ -89,7 +89,7 @@ theorem schwartz_multiplier_kernel_eq_periodise (m : 𝓢(ℝ, ℂ)) {a : ℝ} (
 
 theorem lintegral_schwartz_multiplier_kernel_le (m : 𝓢(ℝ, ℂ)) {a : ℝ} (ha : 0 < a) :
     (∫⁻ x in Ioc (0 : ℝ) 1,
-      ‖∑' k : ℤ, m ((k : ℝ) / a) * fourier k (x : UnitAddCircle)‖ₑ) ≤
+      ‖∑' k : ℤ, m ((k : ℝ) / a) * AddCircle.fourier k (x : UnitAddCircle)‖ₑ) ≤
         ∫⁻ y : ℝ, ‖(𝓕⁻ m : 𝓢(ℝ, ℂ)) y‖ₑ := by
   simp_rw [schwartz_multiplier_kernel_eq_periodise m ha]
   exact lintegral_scaled_periodise_int_enorm_le
@@ -97,7 +97,7 @@ theorem lintegral_schwartz_multiplier_kernel_le (m : 𝓢(ℝ, ℂ)) {a : ℝ} (
 
 theorem lintegral_schwartz_multiplier_circle_le (m : 𝓢(ℝ, ℂ)) {a : ℝ} (ha : 0 < a) :
     (∫⁻ x : UnitAddCircle,
-      ‖∑' k : ℤ, m ((k : ℝ) / a) * fourier k x‖ₑ) ≤
+      ‖∑' k : ℤ, m ((k : ℝ) / a) * AddCircle.fourier k x‖ₑ) ≤
         ∫⁻ y : ℝ, ‖(𝓕⁻ m : 𝓢(ℝ, ℂ)) y‖ₑ := by
   rw [← UnitAddCircle.lintegral_preimage 0]
   simpa only [zero_add] using lintegral_schwartz_multiplier_kernel_le m ha

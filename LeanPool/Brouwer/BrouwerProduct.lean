@@ -244,7 +244,7 @@ noncomputable def blockWeight (i : I) : ℝ := (card i : ℝ) / (totalCard card 
 
 /-- Sum of coordinates of `x` over the block `i`. -/
 noncomputable def blockSum (i : I) (x : BigSimplex card) : ℝ :=
-  ∑ j : Fin (card i), x.1 (indexCombine card ⟨i, j⟩)
+  ∑ j : Fin (card i), x.val (indexCombine card ⟨i, j⟩)
 
 /-- The uniform point in each block simplex. -/
 noncomputable def uniformProduct : ProductSimplices card :=
@@ -284,12 +284,12 @@ noncomputable def tPush (x : BigSimplex card) : ℝ :=
 
 /-- Convex push of `x` toward `zUniform` by amount `tPush`. -/
 noncomputable def pushTowardsZ (x : BigSimplex card) : BigSimplex card :=
-  ⟨fun k => (1 - tPush card x) * x.1 k + (tPush card x) * (zUniform card).1 k, by
+  ⟨fun k => (1 - tPush card x) * x.val k + (tPush card x) * (zUniform card).val k, by
     simp only [standardSimplex, Set.mem_ofPred_eq]
     constructor
     · intro k;
-      have hx_nonneg : 0 ≤ x.1 k := x.2.1 k
-      have hz_nonneg : 0 ≤ (zUniform card).1 k := (zUniform card).2.1 k
+      have hx_nonneg : 0 ≤ x.val k := x.property.1 k
+      have hz_nonneg : 0 ≤ (zUniform card).val k := (zUniform card).property.1 k
       have h_def_nonneg : 0 ≤ deficit card x := by
         unfold deficit
         apply Finset.sum_nonneg
@@ -310,21 +310,21 @@ noncomputable def pushTowardsZ (x : BigSimplex card) : BigSimplex card :=
           simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hmul
         simpa [tPush, div_self (ne_of_gt hden_pos)] using hdiv
       have hone_minus_nonneg : 0 ≤ 1 - tPush card x := by linarith
-      have hterm1 : 0 ≤ (1 - tPush card x) * x.1 k := mul_nonneg hone_minus_nonneg hx_nonneg
-      have hterm2 : 0 ≤ (tPush card x) * (zUniform card).1 k := mul_nonneg ht_nonneg hz_nonneg
+      have hterm1 : 0 ≤ (1 - tPush card x) * x.val k := mul_nonneg hone_minus_nonneg hx_nonneg
+      have hterm2 : 0 ≤ (tPush card x) * (zUniform card).val k := mul_nonneg ht_nonneg hz_nonneg
       exact add_nonneg hterm1 hterm2
     · classical
       have hpos_tc : 0 < (totalCard card : ℝ) := by
         norm_cast; exact PNat.pos (totalCard card)
-      have hx_sum_all : (∑ k, x.1 k) = 1 := x.2.2
-      have hz_sum_all : (∑ k, (zUniform card).1 k) = 1 := by
+      have hx_sum_all : (∑ k, x.val k) = 1 := x.property.2
+      have hz_sum_all : (∑ k, (zUniform card).val k) = 1 := by
         simp [zUniform, Finset.sum_const, (ne_of_gt hpos_tc)]
-      have hx_sum : (∑ k ∈ Finset.univ, x.1 k) = 1 := by simpa using hx_sum_all
-      have hz_sum : (∑ k ∈ Finset.univ, (zUniform card).1 k) = 1 := by simpa using hz_sum_all
+      have hx_sum : (∑ k ∈ Finset.univ, x.val k) = 1 := by simpa using hx_sum_all
+      have hz_sum : (∑ k ∈ Finset.univ, (zUniform card).val k) = 1 := by simpa using hz_sum_all
       calc
-        (∑ k ∈ Finset.univ, ((1 - tPush card x) * x.1 k + (tPush card x) * (zUniform card).1 k))
-            = (1 - tPush card x) * (∑ k ∈ Finset.univ, x.1 k) + (tPush card x)
-                * (∑ k ∈ Finset.univ, (zUniform card).1 k) := by
+        (∑ k ∈ Finset.univ, ((1 - tPush card x) * x.val k + (tPush card x) * (zUniform card).val k))
+            = (1 - tPush card x) * (∑ k ∈ Finset.univ, x.val k) + (tPush card x)
+                * (∑ k ∈ Finset.univ, (zUniform card).val k) := by
               simp [Finset.sum_add_distrib, Finset.mul_sum]
         _ = 1 := by
               simp [hx_sum, hz_sum]
@@ -339,7 +339,7 @@ lemma blockSum_nonneg (i : I) (x : BigSimplex card) : 0 ≤ blockSum card i x :=
   unfold blockSum
   apply Finset.sum_nonneg
   intro j _
-  exact x.2.1 _
+  exact x.property.1 _
 
 /-- `deficit card x` is always nonnegative. -/
 lemma deficit_nonneg (x : BigSimplex card) : 0 ≤ deficit card x := by
@@ -397,18 +397,18 @@ noncomputable def projectToProduct (x : BigSimplex card) : ProductSimplices card
     let y := pushTowardsZ card x
     let s := blockSum card i y
     have hspos : 0 < s := blockSum_pushTowardsZ_pos card i x
-    (⟨fun j => y.1 (indexCombine card ⟨i, j⟩) / s, by
+    (⟨fun j => y.val (indexCombine card ⟨i, j⟩) / s, by
       simp only [standardSimplex, Set.mem_ofPred_eq]
       constructor
       · intro j
-        have hy := y.2.1 (indexCombine card ⟨i, j⟩)
+        have hy := y.property.1 (indexCombine card ⟨i, j⟩)
         exact div_nonneg hy (le_of_lt hspos)
       · classical
         have h :
-           (∑ j : Fin (card i), y.1 (indexCombine card ⟨i, j⟩) / s)
-             = (∑ j : Fin (card i), y.1 (indexCombine card ⟨i, j⟩)) * s⁻¹ := by
+           (∑ j : Fin (card i), y.val (indexCombine card ⟨i, j⟩) / s)
+             = (∑ j : Fin (card i), y.val (indexCombine card ⟨i, j⟩)) * s⁻¹ := by
          simp [div_eq_mul_inv, Finset.sum_mul]
-        have hsum : (∑ j : Fin (card i), y.1 (indexCombine card ⟨i, j⟩)) = s := rfl
+        have hsum : (∑ j : Fin (card i), y.val (indexCombine card ⟨i, j⟩)) = s := rfl
         rw [h, hsum]
         field_simp
     ⟩ : standardSimplex ℝ (Fin (card i)))
@@ -417,7 +417,7 @@ noncomputable def projectToProduct (x : BigSimplex card) : ProductSimplices card
 noncomputable def embedFromProduct (y : ProductSimplices card) : BigSimplex card :=
   ⟨fun k =>
     let p := indexSplit card k
-    (y p.1).1 p.2 * (card p.1 : ℝ) / (totalCard card : ℝ), by
+    (y p.1).val p.2 * (card p.1 : ℝ) / (totalCard card : ℝ), by
     simp only [standardSimplex, Set.mem_ofPred_eq]
     constructor
     · intro k
@@ -425,18 +425,18 @@ noncomputable def embedFromProduct (y : ProductSimplices card) : BigSimplex card
       have h_denom_pos : 0 < (totalCard card : ℝ) := by
         norm_cast
         exact PNat.pos (totalCard card)
-      have h_num_nonneg : 0 ≤ (y p.1).1 p.2 * (card p.1 : ℝ) :=
-        mul_nonneg ((y p.1).2.1 p.2) (by positivity)
+      have h_num_nonneg : 0 ≤ (y p.1).val p.2 * (card p.1 : ℝ) :=
+        mul_nonneg ((y p.1).property.1 p.2) (by positivity)
       exact div_nonneg h_num_nonneg (le_of_lt h_denom_pos)
     · rw [← Finset.sum_div]
       have h_numerator : (∑ k,
-          (y (indexSplit card k).1).1 (indexSplit card k).2 * (card (indexSplit card k).1 : ℝ))
+          (y (indexSplit card k).1).val (indexSplit card k).2 * (card (indexSplit card k).1 : ℝ))
           = ↑(totalCard card) := by
         have : (∑ k,
-            (y (indexSplit card k).1).1 (indexSplit card k).2 * (card (indexSplit card k).1 :
+            (y (indexSplit card k).1).val (indexSplit card k).2 * (card (indexSplit card k).1 :
             ℝ)) =
-               (∑ i, ∑ j : Fin (card i), (y i).1 j * (card i : ℝ)) := by
-          let f (p : Σ i, Fin (card i)) := (y p.1).1 p.2 * (card p.1 : ℝ)
+               (∑ i, ∑ j : Fin (card i), (y i).val j * (card i : ℝ)) := by
+          let f (p : Σ i, Fin (card i)) := (y p.1).val p.2 * (card p.1 : ℝ)
           change
             (∑ k ∈ (Finset.univ : Finset (Fin (totalCard card))), f (indexSplit card k)) =
             (∑ i ∈ (Finset.univ : Finset I), ∑ j ∈ (Finset.univ : Finset (Fin (card i))), f ⟨i, j⟩)
@@ -451,7 +451,7 @@ noncomputable def embedFromProduct (y : ProductSimplices card) : BigSimplex card
             exact ⟨Finset.mem_univ _, index_split_combine_inverse card k⟩
           · intro i j; rfl
         rw [this]
-        simp_rw [← Finset.sum_mul, (y _).2.2, one_mul]
+        simp_rw [← Finset.sum_mul, (y _).property.2, one_mul]
         rw [← Nat.cast_sum]
         simp [totalCard]
       rw [h_numerator]
@@ -465,20 +465,20 @@ lemma project_embed_id (y : ProductSimplices card) :
     intro i
     have :
         blockSum card i (embedFromProduct card y) =
-          (((∑ j : Fin (card i), (y i).1 j) * (card i : ℝ)) / (totalCard card : ℝ)) := by
+          (((∑ j : Fin (card i), (y i).val j) * (card i : ℝ)) / (totalCard card : ℝ)) := by
       classical
       have hsum :
-          (∑ j : Fin (card i), (embedFromProduct card y).1 (indexCombine card ⟨i, j⟩)) =
-            (∑ j : Fin (card i), (y i).1 j * (card i : ℝ) / (totalCard card : ℝ)) := by
+          (∑ j : Fin (card i), (embedFromProduct card y).val (indexCombine card ⟨i, j⟩)) =
+            (∑ j : Fin (card i), (y i).val j * (card i : ℝ) / (totalCard card : ℝ)) := by
         refine Finset.sum_congr rfl ?_;
         intro j _
         simpa [embedFromProduct] using
           congrArg
             (fun p : Σ i, Fin (card i) =>
-              (y p.1).1 p.2 * (card p.1 : ℝ) / (totalCard card : ℝ))
+              (y p.1).val p.2 * (card p.1 : ℝ) / (totalCard card : ℝ))
             (index_split_combine_inverse card ⟨i, j⟩)
       simpa [blockSum, Finset.sum_div, Finset.sum_mul] using hsum
-    simpa [blockWeight, (y i).2.2, one_mul] using this
+    simpa [blockWeight, (y i).property.2, one_mul] using this
   have h_deficit_zero : deficit card (embedFromProduct card y) = 0 := by
     simp [deficit, h_blockSum]
   have h_tPush_zero : tPush card (embedFromProduct card y) = 0 := by
@@ -495,27 +495,27 @@ lemma project_embed_id (y : ProductSimplices card) :
     simpa [h_push_id] using h_blockSum i
   have h_bw_pos : 0 < blockWeight card i := blockWeight_pos card i
   have h_norm_eq_div :
-      ((projectToProduct card (embedFromProduct card y)) i).1 j =
-        ((embedFromProduct card y).1 (indexCombine card ⟨i, j⟩)) / (blockWeight card i) := by
+      ((projectToProduct card (embedFromProduct card y)) i).val j =
+        ((embedFromProduct card y).val (indexCombine card ⟨i, j⟩)) / (blockWeight card i) := by
     simp only [projectToProduct, h_push_id]
     rw [h_blockSum i]
   have h_div_cancel :
-      ((embedFromProduct card y).1 (indexCombine card ⟨i, j⟩)) / (blockWeight card i) =
-        (y i).1 j := by
-    have hnum : (embedFromProduct card y).1 (indexCombine card ⟨i, j⟩) =
-        (y i).1 j * (card i : ℝ) / (totalCard card : ℝ) := by
+      ((embedFromProduct card y).val (indexCombine card ⟨i, j⟩)) / (blockWeight card i) =
+        (y i).val j := by
+    have hnum : (embedFromProduct card y).val (indexCombine card ⟨i, j⟩) =
+        (y i).val j * (card i : ℝ) / (totalCard card : ℝ) := by
       simpa [embedFromProduct] using
         congrArg
           (fun p : Σ i, Fin (card i) =>
-            (y p.1).1 p.2 * (card p.1 : ℝ) / (totalCard card : ℝ))
+            (y p.1).val p.2 * (card p.1 : ℝ) / (totalCard card : ℝ))
           (index_split_combine_inverse card ⟨i, j⟩)
     have hbw_ne : blockWeight card i ≠ 0 := ne_of_gt h_bw_pos
     have htc : (totalCard card : ℝ) ≠ 0 := ne_of_gt (totalCard_pos_real card)
     have hci : (card i : ℝ) ≠ 0 := ne_of_gt (card_pos_real card i)
     have :
-        ((y i).1 j * (card i : ℝ) / (totalCard card : ℝ)) /
+        ((y i).val j * (card i : ℝ) / (totalCard card : ℝ)) /
             ((card i : ℝ) / (totalCard card : ℝ)) =
-          (y i).1 j := by
+          (y i).val j := by
       field_simp [hci, htc]
     simpa [hnum, blockWeight] using this
   simpa [h_norm_eq_div] using h_div_cancel
@@ -523,10 +523,10 @@ lemma project_embed_id (y : ProductSimplices card) :
 /-- Continuity of `blockSum card i`. -/
 lemma blockSum_continuous (i : I) : Continuous (blockSum card i) := by
   change Continuous (fun x : BigSimplex card =>
-    ∑ j : Fin (card i), x.1 (indexCombine card ⟨i, j⟩))
+    ∑ j : Fin (card i), x.val (indexCombine card ⟨i, j⟩))
   apply continuous_finsetSum
   intro j _
-  exact (continuous_apply _).comp continuous_subtype_val
+  exact (continuous_apply _).comp continuous_subtypeVal
 
 /-- Continuity of `deficit card`. -/
 lemma deficit_continuous : Continuous (deficit card) := by
@@ -550,17 +550,17 @@ lemma pushTowardsZ_continuous : Continuous (pushTowardsZ card) := by
   classical
   apply continuous_pi
   intro k
-  have hxk : Continuous (fun x : BigSimplex card => x.1 k) :=
-    (continuous_apply k).comp continuous_subtype_val
+  have hxk : Continuous (fun x : BigSimplex card => x.val k) :=
+    (continuous_apply k).comp continuous_subtypeVal
   have hone_minus_t : Continuous (fun x => (1 : ℝ) - tPush card x) :=
     continuous_const.sub (tPush_continuous card)
-  have hterm1 : Continuous (fun x => ((1 : ℝ) - tPush card x) * x.1 k) :=
+  have hterm1 : Continuous (fun x => ((1 : ℝ) - tPush card x) * x.val k) :=
     hone_minus_t.mul hxk
-  have hterm2 : Continuous (fun x => (tPush card x) * (zUniform card).1 k) :=
+  have hterm2 : Continuous (fun x => (tPush card x) * (zUniform card).val k) :=
     (tPush_continuous card).mul continuous_const
   have hsum : Continuous
       (fun x : BigSimplex card =>
-        ((1 : ℝ) - tPush card x) * x.1 k + (tPush card x) * (zUniform card).1 k) :=
+        ((1 : ℝ) - tPush card x) * x.val k + (tPush card x) * (zUniform card).val k) :=
     hterm1.add hterm2
   simpa [pushTowardsZ] using hsum
 
@@ -572,20 +572,20 @@ lemma project_continuous : Continuous (projectToProduct card) := by
   apply continuous_pi
   intro j
   let k : Fin (totalCard card) := indexCombine card ⟨i, j⟩
-  have h_num_cont : Continuous (fun x : BigSimplex card => (pushTowardsZ card x).1 k) :=
-    (continuous_apply k).comp (continuous_subtype_val.comp (pushTowardsZ_continuous card))
+  have h_num_cont : Continuous (fun x : BigSimplex card => (pushTowardsZ card x).val k) :=
+    (continuous_apply k).comp (continuous_subtypeVal.comp (pushTowardsZ_continuous card))
   have h_denom_cont : Continuous (fun x : BigSimplex card =>
       blockSum card i (pushTowardsZ card x)) := by
     change Continuous (fun x : BigSimplex card =>
-      ∑ j : Fin (card i), (pushTowardsZ card x).1 (indexCombine card ⟨i, j⟩))
+      ∑ j : Fin (card i), (pushTowardsZ card x).val (indexCombine card ⟨i, j⟩))
     apply continuous_finsetSum
     intro j _
     exact (continuous_apply (indexCombine card ⟨i, j⟩)).comp
-      (continuous_subtype_val.comp (pushTowardsZ_continuous card))
+      (continuous_subtypeVal.comp (pushTowardsZ_continuous card))
   have h_denom_ne : ∀ x : BigSimplex card, blockSum card i (pushTowardsZ card x) ≠ 0 :=
     fun x => ne_of_gt (blockSum_pushTowardsZ_pos card i x)
   have h_div : Continuous (fun x : BigSimplex card =>
-      (pushTowardsZ card x).1 k / blockSum card i (pushTowardsZ card x)) :=
+      (pushTowardsZ card x).val k / blockSum card i (pushTowardsZ card x)) :=
     Continuous.div h_num_cont h_denom_cont h_denom_ne
   simpa [projectToProduct, blockSum] using h_div
 
@@ -598,7 +598,7 @@ lemma embed_continuous : Continuous (embedFromProduct card) := by
   let p := indexSplit card k
   apply Continuous.div
   · refine Continuous.mul ?_ continuous_const
-    exact ((continuous_apply p.2).comp continuous_subtype_val).comp (continuous_apply p.1)
+    exact ((continuous_apply p.2).comp continuous_subtypeVal).comp (continuous_apply p.1)
   · exact continuous_const
   · intro y
     simp only [totalCard]

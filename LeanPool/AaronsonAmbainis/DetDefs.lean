@@ -44,7 +44,7 @@ def IsLowest (q : MvPolynomial ι ℤ) (m : ι →₀ ℕ) : Prop :=
 /-- A nonzero polynomial has a monomial of least total degree. -/
 theorem exists_isLowest (q : MvPolynomial ι ℤ) (hq : q ≠ 0) : ∃ m, IsLowest q m := by
   have hne : q.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     exact fun h => hq (MvPolynomial.support_eq_empty.mp h)
   obtain ⟨m, hm, hmin⟩ :=
     Finset.exists_min_image q.support (fun m : ι →₀ ℕ => ∑ i, m i) hne
@@ -65,7 +65,7 @@ abbrev Ones (g : Cube ι → Bool) := {x : Cube ι // g x = true}
 /-- The agreement matrix `M[x,z] = s^{ag(x,z)}` on the ones of `g`. -/
 noncomputable def agMatrix (g : Cube ι → Bool) :
     Matrix (Ones g) (Ones g) (MvPolynomial ι ℤ) :=
-  fun x z => agMon x.1 z.1
+  fun x z => agMon x.val z.val
 
 end
 

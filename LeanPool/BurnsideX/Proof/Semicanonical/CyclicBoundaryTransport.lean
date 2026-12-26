@@ -20,6 +20,26 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
+private theorem outside_cyclic_boundary_charge (start length period left right : ℕ)
+    (hcuts : left ≤ right) (hlong : 47 * period ≤ length)
+    (hout : start + length ≤ left ∨ right ≤ start) :
+    (if start + 47 * period ≤ left then 0 else ((left - start : ℕ) : ℚ) / period) +
+      ((min (start + length) right - max start left : ℕ) : ℚ) / period +
+      (if right + 47 * period ≤ start + length then 0
+        else ((start + length - right : ℕ) : ℚ) / period) ≤ 0 := by
+  rcases hout with hbefore | hafter
+  · have hright : left ≤ right ∨ right < left := le_or_gt left right
+    have hleft : start + 47 * period ≤ left := by omega
+    have hmid : min (start + length) right ≤ max start left := by omega
+    have hs : start + length ≤ right := hbefore.trans hcuts
+    simp only [ite_eq_left hleft, Nat.sub_eq_zero_of_le hmid, Nat.sub_eq_zero_of_le hs,
+      Nat.cast_zero, zero_div, ite_self, add_zero, le_refl]
+  · have hright : right + 47 * period ≤ start + length := by omega
+    have hmid : min (start + length) right ≤ max start left := by omega
+    have hs : left ≤ start := hcuts.trans hafter
+    simp only [ite_eq_left hright, Nat.sub_eq_zero_of_le hmid, Nat.sub_eq_zero_of_le hs,
+      Nat.cast_zero, zero_div, ite_self, add_zero, le_refl]
+
 /-- Construct the actual old credits and the residual charges for any
 selected family of counted affected occurrences. No bound on the changed
 middle or on the residual surcharge is assumed by this transport theorem. -/
@@ -140,33 +160,18 @@ theorem exists_cyclic_boundary_transport_budget (m n : ℕ)
   have hcharges : ∀ p ∈ fresh, cx p < 47 ∧ cz p < 47 ∧
       cx p ≤ leftMeasure p ∧ cz p ≤ rightMeasure p := by
     intro p hp
-    have hden : (0 : ℚ) < p.2.toWord.length := Nat.cast_pos.mpr (periodPos p hp)
-    have hl0 : 0 ≤ leftMeasure p := div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    have hr0 : 0 ≤ rightMeasure p := div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    have hl : cx p < 47 ∧ cx p ≤ leftMeasure p := by
-      by_cases h : useLeft p
-      · simpa only [cx, ite_eq_left h] using And.intro (by norm_num : (0 : ℚ) < 47) hl0
-      · have hshort : P.length - p.1.1.length < 47 * p.2.toWord.length := by
-          dsimp only [useLeft] at h
-          have hpos := periodPos p hp
-          omega
-        have hlt : leftMeasure p < 47 := by
-          apply (div_lt_iff₀ hden).mpr
-          exact_mod_cast hshort
-        simpa only [cx, ite_eq_right h] using And.intro hlt (le_refl (leftMeasure p))
-    have hr' : cz p < 47 ∧ cz p ≤ rightMeasure p := by
-      by_cases h : useRight p
-      · simpa only [cz, ite_eq_left h] using And.intro (by norm_num : (0 : ℚ) < 47) hr0
-      · have hshort : p.1.1.length + p.1.2.1.length - (P.length + Q.length) <
-            47 * p.2.toWord.length := by
-          dsimp only [useRight] at h
-          have hpos := periodPos p hp
-          omega
-        have hlt : rightMeasure p < 47 := by
-          apply (div_lt_iff₀ hden).mpr
-          exact_mod_cast hshort
-        simpa only [cz, ite_eq_right h] using And.intro hlt (le_refl (rightMeasure p))
-    exact ⟨hl.1, hr'.1, hl.2, hr'.2⟩
+    have hpos := periodPos p hp
+    have hl := boundary_residual_charge (P.length - p.1.1.length) hpos
+      (bound := 47) (by decide) (useLeft p) (by
+        intro h
+        dsimp only [useLeft] at h
+        omega)
+    have hr := boundary_residual_charge (p.1.1.length + p.1.2.1.length - (P.length + Q.length))
+      hpos (bound := 47) (by decide) (useRight p) (by
+        intro h
+        dsimp only [useRight] at h
+        omega)
+    exact ⟨hl.1, hr.1, hl.2, hr.2⟩
   have hbudget : fresh.sum weight + weight turned ≤ old.sum weight + fresh.sum surcharge := by
     apply cost_budget_of_two_partial_credit_maps old fresh turned hturnedOld left right
       useLeft useRight weight weight surcharge
@@ -228,28 +233,10 @@ theorem exists_cyclic_boundary_transport_budget (m n : ℕ)
         _ = _ := by dsimp only [surcharge]; ring
   have houtside (p : Occ) (hp : p ∈ fresh)
       (hout : p.1.1.length + p.1.2.1.length ≤ P.length ∨
-        P.length + Q.length ≤ p.1.1.length) : cx p + middleMeasure p + cz p ≤ 0 := by
-    have h47 : 47 * p.2.toWord.length ≤ p.1.2.1.length := by
-      exact_mod_cast (newData p hp).2.2.choose_spec.2
-    rcases hout with hbefore | hafter
-    · have hl : useLeft p := by dsimp only [useLeft]; omega
-      have hz : rightMeasure p = 0 := by
-        dsimp only [rightMeasure]
-        rw [Nat.sub_eq_zero_of_le (by omega), Nat.cast_zero, zero_div]
-      have hmid : middleMeasure p = 0 := by
-        dsimp only [middleMeasure]
-        rw [Nat.sub_eq_zero_of_le (by omega), Nat.cast_zero, zero_div]
-      have hcz : cz p ≤ 0 := by simpa only [hz] using (hcharges p hp).2.2.2
-      simpa only [cx, ite_eq_left hl, hmid, zero_add] using hcz
-    · have hr' : useRight p := by dsimp only [useRight]; omega
-      have hx : leftMeasure p = 0 := by
-        dsimp only [leftMeasure]
-        rw [Nat.sub_eq_zero_of_le (by omega), Nat.cast_zero, zero_div]
-      have hmid : middleMeasure p = 0 := by
-        dsimp only [middleMeasure]
-        rw [Nat.sub_eq_zero_of_le (by omega), Nat.cast_zero, zero_div]
-      have hcx : cx p ≤ 0 := by simpa only [hx] using (hcharges p hp).2.2.1
-      simpa only [cz, ite_eq_left hr', hmid, add_zero] using hcx
+        P.length + Q.length ≤ p.1.1.length) : cx p + middleMeasure p + cz p ≤ 0 :=
+    outside_cyclic_boundary_charge (p.1.1.length) (p.1.2.1.length) p.2.toWord.length
+      P.length (P.length + Q.length) (Nat.le_add_right _ _)
+      (by exact_mod_cast (newData p hp).2.2.choose_spec.2) hout
   exact ⟨cx, cz, hcharges, houtside, hbudget⟩
 
 end BurnsideX.Proof

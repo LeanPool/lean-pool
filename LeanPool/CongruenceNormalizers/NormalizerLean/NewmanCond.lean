@@ -129,7 +129,7 @@ theorem coe_conj_eq_Phi {g : SL(2, ℝ)} {κ : ℝ} {h : ℕ} {α β γ δ : ℤ
     ((g * Y * g⁻¹ : SL(2, ℝ)) : Matrix (Fin 2) (Fin 2) ℝ) =
       Phi h α β γ δ (Y : Matrix (Fin 2) (Fin 2) ℝ) := by
   have hdet : κ ^ 2 * ((α * δ - β * γ : ℤ) : ℝ) = 1 := by
-    have := g.2
+    have := g.property
     rw [hg, det_smul, Fintype.card_fin, Smat, det_fin_two_of] at this
     have hhr : (h : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hh
     push_cast

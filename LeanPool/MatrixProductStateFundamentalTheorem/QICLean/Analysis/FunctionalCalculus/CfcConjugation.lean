@@ -210,14 +210,14 @@ diagonal matrix by uniqueness, which is the content of `cfc_diagonal`. -/
 private noncomputable def diagonalCfcAux (g : n → ℝ) :
     C(spectrum ℝ (diagonal (fun i => (g i : ℂ))), ℝ) →⋆ₐ[ℝ] Matrix n n ℂ where
   toFun p := diagonal fun i => ((p ⟨g i, mem_spectrum_real_ofReal_diagonal g i⟩ : ℝ) : ℂ)
-  map_zero' := by simp only [ContinuousMap.coe_zero, Pi.zero_apply, Complex.ofReal_zero,
+  map_zero' := by simp only [FunLike.coe_zero, Pi.zero_apply, Complex.ofReal_zero,
     diagonal_zero]
   map_one' := by
-    simp only [ContinuousMap.coe_one, Pi.one_apply, Complex.ofReal_one, diagonal_one]
+    simp only [FunLike.coe_one, Pi.one_apply, Complex.ofReal_one, diagonal_one]
   map_mul' p q := by
-    simp only [ContinuousMap.coe_mul, Pi.mul_apply, Complex.ofReal_mul, diagonal_mul_diagonal]
+    simp only [FunLike.coe_mul, Pi.mul_apply, Complex.ofReal_mul, diagonal_mul_diagonal]
   map_add' p q := by
-    simp only [ContinuousMap.coe_add, Pi.add_apply, Complex.ofReal_add, diagonal_add]
+    simp only [FunLike.coe_add, Pi.add_apply, Complex.ofReal_add, diagonal_add]
   commutes' r := by
     change diagonal (fun _ => ((r : ℝ) : ℂ)) = algebraMap ℝ (Matrix n n ℂ) r
     rw [Matrix.algebraMap_eq_diagonal]
@@ -245,7 +245,7 @@ theorem cfc_diagonal (g : n → ℝ) (f : ℝ → ℝ)
     rw [hD, spectrum_real_ofReal_diagonal]; exact hf
   -- The hand-built map agrees with `cfcHom` by uniqueness.
   have hfindim : FiniteDimensional ℝ C(spectrum ℝ D, ℝ) :=
-    FiniteDimensional.of_injective (ContinuousMap.coeFnLinearMap ℝ (M := ℝ))
+    FiniteDimensional.of_injective (FunLike.coeLinearMap ℝ (M := ℝ))
       DFunLike.coe_injective
   have hcont : Continuous (diagonalCfcAux g) := by
     have : Continuous ((diagonalCfcAux g).toLinearMap) :=

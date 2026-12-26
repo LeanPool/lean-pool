@@ -128,7 +128,7 @@ theorem trigMonomial_zero : trigMonomial (0 : d → ℤ) = 1 := by
 
 /-- A trigonometric monomial has modulus `1` everywhere. -/
 theorem norm_trigMonomial_apply (k : d → ℤ) (x : UnitAddTorus d) : ‖trigMonomial k x‖ = 1 := by
-  simp [mFourier, norm_prod, fourier_apply, Circle.norm_coe]
+  simp [mFourier, norm_prod, AddCircle.fourier_apply, Circle.norm_coe]
 
 variable (d) in
 /-- The **trigonometric polynomials of degree `< n`**, `span_ℂ {e_k : deg k < n}`. -/

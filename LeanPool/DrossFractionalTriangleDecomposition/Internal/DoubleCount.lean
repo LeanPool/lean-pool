@@ -77,9 +77,9 @@ public lemma two_apex_count (G : SimpleGraph V) [DecidableRel G.Adj] (e e' : Sym
           · rw [SimpleGraph.mem_cliqueFinset_iff]
             apply is3Clique_iff.mpr
             exact ⟨a, b, x,
-              hcl.1 (by simp) (by simp) hd.1,
-              hcl.1 (by simp) (by simp) hd.2.1,
-              hcl.1 (by simp) (by simp) hd.2.2.2.1, rfl⟩
+              hcl.isClique (by simp) (by simp) hd.1,
+              hcl.isClique (by simp) (by simp) hd.2.1,
+              hcl.isClique (by simp) (by simp) hd.2.2.2.1, rfl⟩
           · simp only [triEdges, Finset.mem_filter, Finset.mk_mem_sym2_iff]
             exact ⟨⟨by simp, by simp⟩, by simpa [Sym2.mk_isDiag_iff] using hd.1⟩
           · simpa only [Sym2.mem_iff, not_or] using ⟨hd.2.1.symm, hd.2.2.2.1.symm⟩
@@ -87,9 +87,9 @@ public lemma two_apex_count (G : SimpleGraph V) [DecidableRel G.Adj] (e e' : Sym
           · rw [SimpleGraph.mem_cliqueFinset_iff]
             apply is3Clique_iff.mpr
             exact ⟨a, b, y,
-              hcl.1 (by simp) (by simp) hd.1,
-              hcl.1 (by simp) (by simp) hd.2.2.1,
-              hcl.1 (by simp) (by simp) hd.2.2.2.2.1, rfl⟩
+              hcl.isClique (by simp) (by simp) hd.1,
+              hcl.isClique (by simp) (by simp) hd.2.2.1,
+              hcl.isClique (by simp) (by simp) hd.2.2.2.2.1, rfl⟩
           · simp only [triEdges, Finset.mem_filter, Finset.mk_mem_sym2_iff]
             exact ⟨⟨by simp, by simp⟩, by simpa [Sym2.mk_isDiag_iff] using hd.1⟩
           · simpa only [Sym2.mem_iff, not_or] using ⟨hd.2.2.1.symm, hd.2.2.2.2.1.symm⟩

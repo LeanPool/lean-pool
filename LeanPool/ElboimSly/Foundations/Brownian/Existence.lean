@@ -107,17 +107,17 @@ theorem isStandardBrownianMotion_levyCiesielski [IsProbabilityMeasure P]
   have hG : IsGaussianProcess (fun (p : Σ _ : Fin d, ℝ≥0) ω => levyCiesielski ξ p.2 ω p.1) P := by
     refine ⟨fun I => ?_⟩
     have hm : Measurable fun ω => I.restrict fun p => levyCiesielski ξ p.2 ω p.1 :=
-      measurable_pi_iff.2 fun (p : I) => (measurable_pi_apply p.1.1).comp
-        (measurable_levyCiesielski hmeas p.1.2)
+      measurable_pi_iff.2 fun (p : I) => (measurable_pi_apply p.val.1).comp
+        (measurable_levyCiesielski hmeas p.val.2)
     refine ⟨hm.aemeasurable, isGaussian_of_map_eq_gaussianReal fun L => ?_⟩
     set lam : I → ℝ := fun j => L (fun k => if j = k then 1 else 0) with hlam
     have hL : (L ∘ fun ω => I.restrict fun p => levyCiesielski ξ p.2 ω p.1) =
-        fun ω => ∑ j : I, lam j * levyCiesielski ξ (j.1.2) ω j.1.1 := by
+        fun ω => ∑ j : I, lam j * levyCiesielski ξ (j.val.2) ω j.val.1 := by
       funext ω
       have h := L.toLinearMap.pi_apply_eq_sum_univ
         (I.restrict fun p => levyCiesielski ξ p.2 ω p.1)
       exact h.trans (Finset.sum_congr rfl fun j _ => by simp [mul_comm, hlam])
-    have hY := (hasLaw_linear_combination hmeas hind hlaw (ι := I) (fun j => j.1) lam).2
+    have hY := (hasLaw_linear_combination hmeas hind hlaw (ι := I) (fun j => j.val) lam).2
     exact ⟨0, _, by rw [Measure.map_map L.continuous.measurable hm, hL]; exact hY.map_eq⟩
   refine isStandardBrownianMotion_of_gaussian (measurable_levyCiesielski hmeas)
     (fun ω => ⟨continuous_levyCiesielski ξ ω, levyCiesielski_zero ξ ω⟩) hG ?_

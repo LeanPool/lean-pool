@@ -273,7 +273,7 @@ lemma of_range (ev : X → P →L[ℝ] E)
     rw [SetLike.mem_coe, LinearMap.mem_ker, Set.mem_iInter]
     exact ⟨fun h x => congrArg (fun u : HilbertSections p => u x) h, fun h => HilbertSections.ext h⟩
   exact of_bij _ (LinearEquiv.ofBijective _ (bij_perp f hf hk)).symm
-    fun x => (ev x).continuous.comp continuous_subtype_val
+    fun x => (ev x).continuous.comp continuous_subtypeVal
 
 lemma of_pi {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P]
     [CompleteSpace P] {ι : Type*} [Finite ι]

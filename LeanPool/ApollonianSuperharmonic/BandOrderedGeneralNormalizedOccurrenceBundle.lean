@@ -90,7 +90,7 @@ structure BandOrderedGeneralNormalizedOccurrenceBundle
   /-- The proper source presentation of the root circle. -/
   presentation : Fin 4 -> CircleCoordinates
   presentation_proper : ProperBandQuadruple presentation
-  presentation_child : presentation 0 = C.1.1
+  presentation_child : presentation 0 = C.val.val
   /-- The cyclic parent rotation used before applying the packing symmetry. -/
   parentRotation : Fin 3
   /-- The single packing-symmetry word used throughout the normalization. -/
@@ -109,11 +109,11 @@ structure BandOrderedGeneralNormalizedOccurrenceBundle
   configuration : BandOrderedGeneralConfiguration normalizedPresentation
   /-- The positive root circle in the normalized presentation. -/
   normalizedCircle : BandCircle
-  normalized_circle_eq : normalizedPresentation 0 = normalizedCircle.1.1
+  normalized_circle_eq : normalizedPresentation 0 = normalizedCircle.val.val
   /-- The transformed positive circle of the fixed tile odometer. -/
   normalizedFixedCircle : BandCircle
   normalized_fixed_circle_eq :
-    normalizedFixedCircle.1.1 = BandPackingSymmetryCircleAction symmetry D.1.1
+    normalizedFixedCircle.val.val = BandPackingSymmetryCircleAction symmetry D.val.val
   /-- The literal transformed root support. -/
   normalizedRoot : ProtoTile
   /-- The literal transformed fixed support. -/
@@ -135,7 +135,7 @@ structure BandOrderedGeneralNormalizedOccurrenceBundle
   normalized_root_odometer :
     TileOdometer (normalizedPresentation 0) normalizedRoot normalizedRootFunction
   normalized_fixed_odometer :
-    TileOdometer normalizedFixedCircle.1.1 normalizedFixed normalizedFixedFunction
+    TileOdometer normalizedFixedCircle.val.val normalizedFixed normalizedFixedFunction
   /-- The defined slope of the transformed root odometer. -/
   normalizedRootSlope : Real × Real
   /-- The defined slope of the transformed fixed odometer. -/

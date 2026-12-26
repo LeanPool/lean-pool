@@ -222,7 +222,7 @@ theorem relativeKZeroForget_injective_of_retraction [CompactSpace X] [T2Space X]
     rw [hQmatrix, map_one] at hLB
     -- Compare the pulled-back frame with its value along the given retraction.
     let ρ := (ContinuousMap.compRightAlgHom ℂ ℂ
-      (⟨fun x ↦ (r x).val, continuous_subtype_val.comp r.continuous⟩ : C(X, X))).toRingHom
+      (⟨fun x ↦ (r x).val, continuous_subtypeVal.comp r.continuous⟩ : C(X, X))).toRingHom
     let θ : C(X, ℂ) →+* C(X, ℂ) :=
       (algebraMap ℂ C(X, ℂ)).comp (ContinuousMap.evalAlgHom ℂ ℂ a₀.val).toRingHom
     have hPconst : ρ.mapMatrix (ψ.mapMatrix P.matrix) = θ.mapMatrix (ψ.mapMatrix P.matrix) := by
@@ -261,7 +261,7 @@ theorem relativeKZeroForget_injective_of_retraction [CompactSpace X] [T2Space X]
       correctedFrame_products B L (ψ.mapMatrix P.matrix) H K hBL hLB hHK hKH
     -- Retraction correction makes the two inverse matrices constant on A.
     let ι := (ContinuousMap.compRightAlgHom ℂ ℂ
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X))).toRingHom
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X))).toRingHom
     have hBrA : Br.map ι = B.map ι := by
       ext i j x
       change B i j (r x.val).val = B i j x.val
@@ -318,18 +318,18 @@ theorem relativeKZeroForget_injective_of_retraction [CompactSpace X] [T2Space X]
     have hCqDq : CqM * DqM = P.matrix := by
       ext i j z
       obtain ⟨x, rfl⟩ := hsurj z
-      simp only [Matrix.mul_apply, ContinuousMap.sum_apply, ContinuousMap.mul_apply, hCq, hDq]
+      simp only [Matrix.mul_apply, sum_apply, mul_apply, hCq, hDq]
       have h := congrArg (fun M ↦ M i j x) hCD
       change (C * D) i j x = P.matrix i j (PointedQuotient.of A x) at h
-      simpa only [Matrix.mul_apply, ContinuousMap.sum_apply, ContinuousMap.mul_apply] using h
+      simpa only [Matrix.mul_apply, sum_apply, mul_apply] using h
     have hDqCq : DqM * CqM = Q.matrix := by
       rw [hQmatrix]
       ext i j z
       obtain ⟨x, rfl⟩ := hsurj z
-      simp only [Matrix.mul_apply, ContinuousMap.sum_apply, ContinuousMap.mul_apply, hCq, hDq]
+      simp only [Matrix.mul_apply, sum_apply, mul_apply, hCq, hDq]
       have hDC' : D * C = (1 : Matrix (Fin Q.size) (Fin Q.size) C(X, ℂ)) := hDC
       have h := congrArg (fun (M : Matrix (Fin Q.size) (Fin Q.size) C(X, ℂ)) ↦ M i j x) hDC'
-      simp only [Matrix.mul_apply, ContinuousMap.sum_apply, ContinuousMap.mul_apply] at h
+      simp only [Matrix.mul_apply, sum_apply, mul_apply] at h
       by_cases hij : i = j
       · subst j
         simpa using h
@@ -370,7 +370,7 @@ theorem complexKZeroRestriction_pullback_retraction
   /- The composite of the subtype inclusion with r is identity on A by hr.
   Contravariant functoriality identifies the two K₀ maps with pullback along that
   identity, so this is an explicit splitting of the restriction map. -/
-  let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hcomp : r.comp i = ContinuousMap.id A := by
     apply ContinuousMap.ext
     intro a
@@ -430,14 +430,14 @@ theorem isClosed_relative_subspace (A B : Set X) (hA : IsClosed A) :
     IsClosed {b : B | (b : X) ∈ A} := by
   /- The indicated set is the inverse image of A under the continuous subtype
   inclusion. Closedness is preserved by inverse image, with no compactness needed. -/
-  exact hA.preimage continuous_subtype_val
+  exact hA.preimage continuous_subtypeVal
 
 /-- Restriction from a pair to a subspace pair. -/
 def relativeKZeroClosedRestriction (A B : Set X) :
     RelativeKZero A →+
       RelativeKZero {b : B | (b : X) ∈ A} :=
   relativeKZeroPullback {b : B | (b : X) ∈ A} A
-    ⟨Subtype.val, continuous_subtype_val⟩ (fun _ hx ↦ hx)
+    ⟨Subtype.val, continuous_subtypeVal⟩ (fun _ hx ↦ hx)
 
 /-- Closed excision holds whenever the subspace contains the complement of A. -/
 theorem relativeKZeroClosedRestriction_bijective [CompactSpace X] [T2Space X]
@@ -450,7 +450,7 @@ theorem relativeKZeroClosedRestriction_bijective [CompactSpace X] [T2Space X]
   let := hB.isClosedEmbedding_subtypeVal.compactSpace
   let C : Set B := {b | (b : X) ∈ A}
   let := PointedQuotient.t2Space A hA
-  let i : C(B, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(B, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let k : C(PointedQuotient C, PointedQuotient A) :=
     PointedQuotient.mapContinuous C A i (fun _ hx ↦ hx)
   -- The actual subspace quotient map identifies exactly the same collapsed representatives.

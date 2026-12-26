@@ -28,7 +28,7 @@ theorem exp_50136_ge : (1.65096 : ℝ) ≤ Real.exp 0.50136 := by
   have h1 : (1.648721 : ℝ) ≤ Real.exp (1 / 2) := by
     have he := Real.exp_one_gt_d9
     have hsq : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by
-      rw [← Real.exp_nat_mul]; norm_num
+      rw [← Real.exp_natCast_mul]; norm_num
     nlinarith [Real.exp_pos (1 / 2)]
   have h2 : (1.00136 : ℝ) ≤ Real.exp 0.00136 := by
     have := Real.add_one_le_exp (0.00136 : ℝ); linarith

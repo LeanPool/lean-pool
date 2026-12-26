@@ -538,7 +538,7 @@ theorem mem_of_forall_le {z q : Fin n → ℝ} (hz0 : ∀ i, 0 ≤ z i) (hzq : �
     by_cases heq : z = q
     · rwa [heq]
     obtain ⟨j, hj⟩ : (Finset.univ.filter fun i => z i ≠ q i).Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [Finset.ne_empty_iff_nonempty]
       intro hemp
       refine heq (funext fun i => ?_)
       by_contra hne

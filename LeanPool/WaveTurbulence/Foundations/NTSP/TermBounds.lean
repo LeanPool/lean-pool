@@ -136,7 +136,7 @@ theorem ntIntegral_eq_swap {N : ℕ} {D lam : ℝ} {Φ : Mom d → Mom d → ℂ
         (h1.comp (continuous_snd.sub continuous_const))).mul h2)
       have hfst : Continuous fun p : Mom d × Mom d => p.1 := continuous_fst
       have hsnd : Continuous fun p : Mom d × Mom d => p.2 := continuous_snd
-      exact continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+      exact continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
         (((hfst.inner continuous_const).add (hsnd.inner continuous_const)).add
           (continuous_const.mul (hfst.inner hsnd))))
     exact hc.aestronglyMeasurable

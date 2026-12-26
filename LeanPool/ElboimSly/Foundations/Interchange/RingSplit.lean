@@ -57,8 +57,8 @@ theorem l1_comm (a b : Fin d → ℤ) : l1 a b = l1 b a := by
   unfold l1
   exact Finset.sum_congr rfl fun i _ => abs_sub_comm _ _
 
-theorem l1_edge {e : Edge d} {u w : Fin d → ℤ} (h : e.1 = s(u, w)) : l1 u w = 1 := by
-  obtain ⟨a, b, hab, hadj⟩ := e.2
+theorem l1_edge {e : Edge d} {u w : Fin d → ℤ} (h : e.val = s(u, w)) : l1 u w = 1 := by
+  obtain ⟨a, b, hab, hadj⟩ := e.property
   rw [h] at hab
   rcases Sym2.eq_iff.mp hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · exact hadj

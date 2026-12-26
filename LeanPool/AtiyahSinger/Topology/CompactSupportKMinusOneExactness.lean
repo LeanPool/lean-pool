@@ -47,7 +47,7 @@ variable [hLX : LocallyCompactSpace X] [hTX : T2Space X]
 def compactifiedClosedInclusion (A : Set X) (hA : IsClosed A) :
     C(OnePoint A, OnePoint X) :=
   letI := hA.locallyCompactSpace
-  properOnePointMap ⟨Subtype.val, continuous_subtype_val⟩
+  properOnePointMap ⟨Subtype.val, continuous_subtypeVal⟩
     hA.isClosedEmbedding_subtypeVal.isProperMap
 
 include hLX hTX in
@@ -119,7 +119,7 @@ def compactSupportBundleKMinusOneClosedRestriction (A : Set X) (hA : IsClosed A)
     letI := hA.locallyCompactSpace
     CompactSupportBundleKMinusOne X →+ CompactSupportBundleKMinusOne A :=
   letI := hA.locallyCompactSpace
-  compactSupportBundleKMinusOnePullback ⟨Subtype.val, continuous_subtype_val⟩
+  compactSupportBundleKMinusOnePullback ⟨Subtype.val, continuous_subtypeVal⟩
     hA.isClosedEmbedding_subtypeVal.isProperMap
 
 /-- KA II.4.7: the original positive compact-pair boundary on the infinity kernels. -/
@@ -166,7 +166,7 @@ theorem range_compactSupportBundleKMinusOneClosedRestriction
   let := hB.isOpen_compl.locallyCompactSpace
   let e := compactifiedClosedImageHomeomorph A hA
   let i := compactifiedClosedInclusion A hA
-  let j : C(B, OnePoint X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(B, OnePoint X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let ep : C(OnePoint A, B) := ⟨e, e.continuous⟩
   let es : C(B, OnePoint A) := ⟨e.symm, e.symm.continuous⟩
   let J := bundleKMinusOnePullback es
@@ -333,7 +333,7 @@ theorem range_compactSupportBundleKMinusOneBoundary (A : Set X) (hA : IsClosed A
     obtain ⟨w, hw⟩ := (range_bundleKMinusOneBoundary B hB).ge hzero
     -- Subtract a genuine restriction of a global constant class to remove its infinity value.
     let p₀ : B := e ∞
-    let j : C(B, OnePoint X) := ⟨Subtype.val, continuous_subtype_val⟩
+    let j : C(B, OnePoint X) := ⟨Subtype.val, continuous_subtypeVal⟩
     let d : C(OnePoint X, B) := ContinuousMap.const (OnePoint X) p₀
     let cB : C(PUnit.{1}, B) := ContinuousMap.const PUnit.{1} p₀
     let cA : C(PUnit.{1}, OnePoint A) := ContinuousMap.const PUnit.{1} ∞
@@ -371,7 +371,7 @@ theorem range_compactSupportKZeroOpenExtension (A : Set X) (hA : IsClosed A) :
     letI := hA.isOpen_compl.locallyCompactSpace
     (compactSupportKZeroOpenExtension (Aᶜ : Set X) hA.isOpen_compl).range =
       (compactSupportKZeroPullback
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X))
         hA.isClosedEmbedding_subtypeVal.isProperMap).ker := by
   /- Stage 1: apply range_relativeKZeroForget to (X⁺,B), then use the specified
   image homeomorphism and complement comparison. Its following restriction is
@@ -394,7 +394,7 @@ theorem range_compactSupportKZeroOpenExtension (A : Set X) (hA : IsClosed A) :
   let ep : C(OnePoint A, B) := ⟨e, e.continuous⟩
   let es : C(B, OnePoint A) := ⟨e.symm, e.symm.continuous⟩
   let i := compactifiedClosedInclusion A hA
-  let j : C(B, OnePoint X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(B, OnePoint X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let T := (compactSupportKZeroHomeomorph ec).comp (relativeKZeroToCompactSupport B hB)
   have hTbij : Function.Bijective T :=
     (compactSupportKZeroHomeomorph_bijective ec).comp
@@ -555,7 +555,7 @@ theorem compactSupportBundleKMinusOneBoundary_natural (A : Set Y) (hA : IsClosed
     | coe z => exact ⟨((⟨f z.val, z.property⟩ : A) : OnePoint A), rfl⟩
   let gB : C(BX, BY) :=
     ⟨fun p ↦ ⟨g p.val, hmaps p.property⟩,
-      (g.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (g.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   have himage : gB.comp epX = epY.comp gA := by
     apply ContinuousMap.ext
     intro p

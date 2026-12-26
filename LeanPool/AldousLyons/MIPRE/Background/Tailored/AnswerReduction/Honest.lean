@@ -87,7 +87,7 @@ theorem cw_encCws (S : LIDT.CL.Ty) {k : ℕ} (coef : ℕ → ℕ → Fq t ht) {c
   unfold cw elt
   rw [LinearEquiv.symm_apply_eq]
   funext i
-  rw [getD_encCws coef hc he i.2, ofBool_decide_eq_one]
+  rw [getD_encCws coef hc he i.isLt, ofBool_decide_eq_one]
 
 /-! ## Honest low-degree answers -/
 
@@ -132,17 +132,17 @@ theorem decAns_honestBits (r : Role)
   · simp only [decAns, LIDT.CL.Regs.questionOf, LIDT.CL.honest]
     congr 1
     funext c
-    rw [honestBits, cw_encCws j d .point _ c.2 (by simp [ncoef])]
+    rw [honestBits, cw_encCws j d .point _ c.isLt (by simp [ncoef])]
     simp [honestCoef]
   · simp only [decAns, LIDT.CL.Regs.questionOf, LIDT.CL.honest]
     congr 1
     funext c e
-    rw [honestBits, cw_encCws j d .aline _ c.2 (by have := e.2; simp only [ncoef]; omega)]
+    rw [honestBits, cw_encCws j d .aline _ c.isLt (by have := e.isLt; simp only [ncoef]; omega)]
     simp [honestCoef, LIDT.CL.lineCo]
   · simp only [decAns, LIDT.CL.Regs.questionOf, LIDT.CL.honest]
     congr 1
     funext c e
-    rw [honestBits, cw_encCws j d .dline _ c.2 (by have := e.2; simp only [ncoef]; omega)]
+    rw [honestBits, cw_encCws j d .dline _ c.isLt (by have := e.isLt; simp only [ncoef]; omega)]
     simp [honestCoef, LIDT.CL.lineCo]
 
 theorem sampleOf_question_ty (S S' τ : LIDT.CL.Ty) (x : Fin (D j) → Fq t ht) :
@@ -205,8 +205,8 @@ theorem indOK_honestBits (r : Role) (P : Pcp L (Fq t ht)) (S : LIDT.CL.Ty)
   cases S
   · trivial
   · intro c hc e he
-    rw [honestBits, cw_encCws j d .aline _ c.2 (by simp only [ncoef]; omega)]
-    simp only [LIDT.CL.Regs.questionOf, honestCoef, dite_eq_left c.2, Fin.eta]
+    rw [honestBits, cw_encCws j d .aline _ c.isLt (by simp only [ncoef]; omega)]
+    simp only [LIDT.CL.Regs.questionOf, honestCoef, dite_eq_left c.isLt, Fin.eta]
     apply Polynomial.coeff_eq_zero_of_natDegree_lt
     have h0 : (ldPolys L hLM P r c).degreeOf (LIDT.CL.chi hM (sel.π (x (regs j).coord))) = 0 := by
       rw [ldPolys_eq]
@@ -226,8 +226,8 @@ theorem isoAgrees_honestBits (r : Role) (P Q : Pcp L (Fq t ht))
     IsoAgrees t ht j d L r S (honestBits d hM S (ldPolys L hLM P r) q)
       (honestBits d hM S (ldPolys L hLM Q .oracle) q) := by
   intro c e he
-  rw [honestBits, honestBits, cw_encCws j d S _ c.2 he, cw_encCws j d S _ (idxO_lt _) he]
-  refine honestCoef_congr hM c.2 (idxO_lt _) ?_ q e
+  rw [honestBits, honestBits, cw_encCws j d S _ c.isLt he, cw_encCws j d S _ (idxO_lt _) he]
+  refine honestCoef_congr hM c.isLt (idxO_lt _) ?_ q e
   have hs : (slotsOf L .oracle).get ⟨idxO ((slotsOf L r).get c), idxO_lt _⟩ =
       (slotsOf L r).get c := getElem_idxO _
   have hm : (slotsOf L r).get c ∈ slotsOf L r := by
@@ -278,9 +278,9 @@ answer paired with itself (whose polynomials in the player's slots are the oracl
 `slot_pairPcp_alice` and `slot_pairPcp_bob`). -/
 def rolePcp {B : ℕ} : Role → OAns (Verifier.Answers B) → V.Questions n → Pcp L (Fq t ht)
   | .oracle, .pair a b, z =>
-      pairPcp L V n (circOf L V n Cc hm z) (Cc z) (qA V n z) (qB V n z) a.1 b.1
-  | .alice, .single a, x => pairPcp L V n (circOf L V n Cc hm x) (Cc x) x x a.1 a.1
-  | .bob, .single b, y => pairPcp L V n (circOf L V n Cc hm y) (Cc y) y y b.1 b.1
+      pairPcp L V n (circOf L V n Cc hm z) (Cc z) (qA V n z) (qB V n z) a.val b.val
+  | .alice, .single a, x => pairPcp L V n (circOf L V n Cc hm x) (Cc x) x x a.val a.val
+  | .bob, .single b, y => pairPcp L V n (circOf L V n Cc hm y) (Cc y) y y b.val b.val
   | _, _, z => pairPcp L V n (circOf L V n Cc hm z) (Cc z) z z [] []
 
 theorem indDeg_rolePcp {B : ℕ} (r : Role) (o : OAns (Verifier.Answers B)) (z : V.Questions n) :
@@ -336,7 +336,7 @@ theorem arPred_honest {prm : PolyTimeFun ℕ (Unary × Unary)} {Tt : ℕ}
       SeededGame.shapeOk .oracle o = true →
       (inSeeded V n).gameCheck ((inSeeded V n).oquestion .oracle z) o = true →
       ∃ a b : Verifier.Answers (V.tgame n).maxLen, o = .pair a b ∧
-        (V.tgame n).Accepts (qA V n z) (qB V n z) a.1 b.1 := by
+        (V.tgame n).Accepts (qA V n z) (qB V n z) a.val b.val := by
     intro o h1 h2
     cases o with
     | pair a b =>

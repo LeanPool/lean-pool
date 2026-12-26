@@ -171,7 +171,7 @@ theorem exteriorBottClass_natural (e : V ≃ₗᵢ[ℂ] W) :
     have hp : (CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ V) i).map
         F.toLinearMap ≤ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ W) i := by
       simp only [CliffordAlgebra.evenOdd, Submodule.map_iSup, Submodule.map_pow]
-      exact iSup_mono (fun n ↦ pow_le_pow_left' hrange n.val)
+      exact iSup_mono (fun n ↦ pow_le_pow_left hrange n.val)
     exact (Submodule.map_le_iff_le_comap.mp hp) ha
   have hparityG (i : ZMod 2) (b : ExteriorAlgebra ℂ W)
       (hb : b ∈ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ W) i) :
@@ -183,7 +183,7 @@ theorem exteriorBottClass_natural (e : V ≃ₗᵢ[ℂ] W) :
     have hp : (CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ W) i).map
         G.toLinearMap ≤ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ V) i := by
       simp only [CliffordAlgebra.evenOdd, Submodule.map_iSup, Submodule.map_pow]
-      exact iSup_mono (fun n ↦ pow_le_pow_left' hrange n.val)
+      exact iSup_mono (fun n ↦ pow_le_pow_left hrange n.val)
     exact (Submodule.map_le_iff_le_comap.mp hp) hb
   have hGF : G.comp F = AlgHom.id ℂ (ExteriorAlgebra ℂ V) := by
     apply ExteriorAlgebra.hom_ext

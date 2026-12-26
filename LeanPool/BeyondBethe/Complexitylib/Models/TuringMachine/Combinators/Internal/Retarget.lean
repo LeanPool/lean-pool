@@ -353,8 +353,6 @@ theorem startedCfg_input_eq (M : TM k) (z : List Bool)
       (M.δ M.qstart Γ.start (fun _ : Fin k => Γ.start) Γ.start).2.2.2.1 =
         Dir3.right :=
     (M.δ_right_of_start M.qstart Γ.start (fun _ : Fin k => Γ.start) Γ.start).1 rfl
-  change (M.6 M.qstart Γ.start (fun _ : Fin k => Γ.start) Γ.start).2.2.2.1 =
-    Dir3.right at hinDir
   simp only [startedCfg, step, hne, ↓reduceIte, Tape.read, Tape.init,
     List.getElem?_map, List.length_nil, Nat.not_lt_zero, not_false_eq_true,
     getElem?_neg, Option.getD_none, Γw.toΓ, Option.get_some]
@@ -369,8 +367,6 @@ theorem startedCfg_work_eq_init_move_right (M : TM k) (z : List Bool)
       (M.δ M.qstart Γ.start (fun _ : Fin k => Γ.start) Γ.start).2.2.2.2.1 i =
         Dir3.right :=
     (M.δ_right_of_start M.qstart Γ.start (fun _ : Fin k => Γ.start) Γ.start).2.1 i rfl
-  change (M.6 M.qstart Γ.start (fun _ : Fin k => Γ.start) Γ.start).2.2.2.2.1 i =
-    Dir3.right at hworkDir
   simp only [startedCfg, step, hne, ↓reduceIte, Tape.read, Tape.init,
     List.getElem?_map, List.length_nil, Nat.not_lt_zero, not_false_eq_true,
     getElem?_neg, Option.getD_none, Tape.writeAndMove, Tape.write,
@@ -386,8 +382,6 @@ theorem startedCfg_output_eq_init_move_right (M : TM k) (z : List Bool)
       (M.δ M.qstart Γ.start (fun _ : Fin k => Γ.start) Γ.start).2.2.2.2.2 =
         Dir3.right :=
     (M.δ_right_of_start M.qstart Γ.start (fun _ : Fin k => Γ.start) Γ.start).2.2 rfl
-  change (M.6 M.qstart Γ.start (fun _ : Fin k => Γ.start) Γ.start).2.2.2.2.2 =
-    Dir3.right at houtDir
   simp only [startedCfg, step, hne, ↓reduceIte, Tape.read, Tape.init,
     List.getElem?_map, List.length_nil, Nat.not_lt_zero, not_false_eq_true,
     getElem?_neg, Option.getD_none, Tape.writeAndMove, Tape.write,

@@ -80,7 +80,7 @@ private theorem sum_geometric_head_le
     simp only [Finset.sum_empty]
     exact mul_nonneg
       (div_nonneg (le_trans zero_le_one hq.le) (sub_nonneg.mpr hq.le)) hC
-  · have hNonempty : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr hEmpty
+  · have hNonempty : S.Nonempty := Finset.ne_empty_iff_nonempty.mpr hEmpty
     let K : ℕ := S.max' hNonempty
     have hSubset : S ⊆ Finset.range (K + 1) := by
       intro k hk

@@ -67,7 +67,7 @@ private theorem denseRange_denseBefore (L : ENNReal) :
     · rintro ⟨r, ⟨q, hqr⟩, hrs⟩
       have hr := r.property
       have hqrval := congrArg Subtype.val hqr
-      change r.1 = s at hrs
+      change r.val = s at hrs
       refine ⟨⟨q, hqrval.trans hrs⟩, ?_⟩
       change (s : ENNReal) < L
       rw [← hrs]
@@ -96,11 +96,11 @@ theorem countableCode_injective : Function.Injective (countableCode (alpha := al
           (fun q ↦ omegaPath (denseBefore omegaLifetime q)) =
             fun q ↦ etaPath (denseBefore omegaLifetime q) := by
         funext q
-        have hq := congrFun (congrArg Prod.snd hcode) q.1
-        change coordinate (DenseTime.castOrderEmbedding q.1)
+        have hq := congrFun (congrArg Prod.snd hcode) q.val
+        change coordinate (DenseTime.castOrderEmbedding q.val)
             { lifetime := omegaLifetime, livePath := omegaPath,
               continuous_livePath := homega } =
-          coordinate (DenseTime.castOrderEmbedding q.1)
+          coordinate (DenseTime.castOrderEmbedding q.val)
             { lifetime := omegaLifetime, livePath := etaPath,
               continuous_livePath := heta } at hq
         rw [coordinate_of_lt _ _ q.property, coordinate_of_lt _ _ q.property] at hq

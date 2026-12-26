@@ -271,18 +271,18 @@ theorem proposition31_qFactorial_div_capDenominator_tendsto_one
     (k : ℕ) (hk : 0 < k) :
     Tendsto
       (fun q : PrimePowerIndex ↦
-        (qFactorial q.1 (2 * k + 1) : ℝ) /
-          (proposition31Amplitude q.1 k *
-            proposition31DegreeCap q.1 k ^ k : ℕ))
+        (qFactorial q.val (2 * k + 1) : ℝ) /
+          (proposition31Amplitude q.val k *
+            proposition31DegreeCap q.val k ^ k : ℕ))
       atTop (nhds 1) := by
   have hreal := proposition31_qFactorial_div_denominator_tendsto_one k hk
-  have hcast : Tendsto (fun q : PrimePowerIndex ↦ (q.1 : ℝ)) atTop atTop :=
+  have hcast : Tendsto (fun q : PrimePowerIndex ↦ (q.val : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp tendsto_primePowerIndex_val
   have hcomp := hreal.comp hcast
   change Tendsto
     (fun q : PrimePowerIndex ↦
-      eval (q.1 : ℝ) (proposition31QFactorialPolynomial (2 * k + 1)) /
-        eval (q.1 : ℝ) (proposition31DenominatorPolynomial k))
+      eval (q.val : ℝ) (proposition31QFactorialPolynomial (2 * k + 1)) /
+        eval (q.val : ℝ) (proposition31DenominatorPolynomial k))
     atTop (nhds 1) at hcomp
   simpa only [
     proposition31_eval_qFactorialPolynomial_nat,
@@ -295,44 +295,44 @@ private theorem proposition31_amplitude_pos (q k : ℕ) :
 
 private theorem proposition31_cap_pos (q : PrimePowerIndex)
     {k : ℕ} (hk : 0 < k) :
-    0 < proposition31DegreeCap q.1 k := by
-  have hbase : 1 < q.1 + 1 := by
-    have hq := q.2.two_le
+    0 < proposition31DegreeCap q.val k := by
+  have hbase : 1 < q.val + 1 := by
+    have hq := q.property.two_le
     omega
-  have hpow : q.1 + 1 ≤ proposition31Amplitude q.1 k := by
+  have hpow : q.val + 1 ≤ proposition31Amplitude q.val k := by
     simpa only [proposition31Amplitude, pow_one] using
-      (pow_le_pow_right₀ (a := q.1 + 1) (by omega) hk)
-  have hA : 1 < proposition31Amplitude q.1 k := hbase.trans_le hpow
+      (pow_le_pow_right₀ (a := q.val + 1) (by omega) hk)
+  have hA : 1 < proposition31Amplitude q.val k := hbase.trans_le hpow
   exact Nat.mul_pos (Nat.zero_lt_of_lt hA) (Nat.sub_pos_of_lt hA)
 
 private theorem proposition31_order_mul_amplitude
     (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) :
-    proposition31PrimePowerOrder k q * proposition31Amplitude q.1 k =
-      qFactorial q.1 (2 * k + 1) := by
+    proposition31PrimePowerOrder k q * proposition31Amplitude q.val k =
+      qFactorial q.val (2 * k + 1) := by
   simpa only [proposition31Amplitude] using
     (proposition_3_1_for_prime_power q k hk).2.1
 
 private theorem proposition31_degree_le_cap
     (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) :
-    proposition31PrimePowerDegree k q ≤ proposition31DegreeCap q.1 k := by
+    proposition31PrimePowerDegree k q ≤ proposition31DegreeCap q.val k := by
   simpa only [proposition31DegreeCap, proposition31Amplitude] using
     (proposition_3_1_for_prime_power q k hk).2.2.2.1
 
 private theorem proposition31_order_div_cap_pow_eq_qFactorial_ratio
     (q : PrimePowerIndex) (k : ℕ) (hk : 0 < k) :
     (proposition31PrimePowerOrder k q : ℝ) /
-        (proposition31DegreeCap q.1 k : ℝ) ^ k =
-      (qFactorial q.1 (2 * k + 1) : ℝ) /
-        (proposition31Amplitude q.1 k *
-          proposition31DegreeCap q.1 k ^ k : ℕ) := by
+        (proposition31DegreeCap q.val k : ℝ) ^ k =
+      (qFactorial q.val (2 * k + 1) : ℝ) /
+        (proposition31Amplitude q.val k *
+          proposition31DegreeCap q.val k ^ k : ℕ) := by
   have hmul :
       (proposition31PrimePowerOrder k q : ℝ) *
-          proposition31Amplitude q.1 k =
-        qFactorial q.1 (2 * k + 1) := by
+          proposition31Amplitude q.val k =
+        qFactorial q.val (2 * k + 1) := by
     exact_mod_cast proposition31_order_mul_amplitude q k hk
-  have hA : (proposition31Amplitude q.1 k : ℝ) ≠ 0 := by
-    exact_mod_cast (proposition31_amplitude_pos q.1 k).ne'
-  have hC : (proposition31DegreeCap q.1 k : ℝ) ≠ 0 := by
+  have hA : (proposition31Amplitude q.val k : ℝ) ≠ 0 := by
+    exact_mod_cast (proposition31_amplitude_pos q.val k).ne'
+  have hC : (proposition31DegreeCap q.val k : ℝ) ≠ 0 := by
     exact_mod_cast (proposition31_cap_pos q hk).ne'
   push_cast
   rw [← hmul]
@@ -345,7 +345,7 @@ theorem proposition31_order_div_cap_pow_tendsto_one
     Tendsto
       (fun q : PrimePowerIndex ↦
         (proposition31PrimePowerOrder k q : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ) ^ k)
+          (proposition31DegreeCap q.val k : ℝ) ^ k)
       atTop (nhds 1) := by
   refine (proposition31_qFactorial_div_capDenominator_tendsto_one k hk).congr' ?_
   exact Eventually.of_forall fun q ↦
@@ -354,25 +354,25 @@ theorem proposition31_order_div_cap_pow_tendsto_one
 /-! ## The Moore squeeze for the actual common degree -/
 private theorem proposition31_val_le_cap
     (q : PrimePowerIndex) {k : ℕ} (hk : 0 < k) :
-    q.1 ≤ proposition31DegreeCap q.1 k := by
-  have hAone : 1 ≤ proposition31Amplitude q.1 k := by
-    exact Nat.one_le_pow' k q.1
-  have hqA : q.1 + 1 ≤ proposition31Amplitude q.1 k := by
+    q.val ≤ proposition31DegreeCap q.val k := by
+  have hAone : 1 ≤ proposition31Amplitude q.val k := by
+    exact Nat.one_le_pow' k q.val
+  have hqA : q.val + 1 ≤ proposition31Amplitude q.val k := by
     simpa only [proposition31Amplitude, pow_one] using
-      (pow_le_pow_right₀ (a := q.1 + 1) (by omega) hk)
-  have hqsub : q.1 ≤ proposition31Amplitude q.1 k - 1 := by
+      (pow_le_pow_right₀ (a := q.val + 1) (by omega) hk)
+  have hqsub : q.val ≤ proposition31Amplitude q.val k - 1 := by
     omega
   calc
-    q.1 ≤ proposition31Amplitude q.1 k - 1 := hqsub
-    _ = 1 * (proposition31Amplitude q.1 k - 1) := by simp
-    _ ≤ proposition31Amplitude q.1 k *
-          (proposition31Amplitude q.1 k - 1) :=
+    q.val ≤ proposition31Amplitude q.val k - 1 := hqsub
+    _ = 1 * (proposition31Amplitude q.val k - 1) := by simp
+    _ ≤ proposition31Amplitude q.val k *
+          (proposition31Amplitude q.val k - 1) :=
       Nat.mul_le_mul_right _ hAone
-    _ = proposition31DegreeCap q.1 k := rfl
+    _ = proposition31DegreeCap q.val k := rfl
 
 private theorem proposition31_cap_tendsto_atTop
     {k : ℕ} (hk : 0 < k) :
-    Tendsto (fun q : PrimePowerIndex ↦ proposition31DegreeCap q.1 k)
+    Tendsto (fun q : PrimePowerIndex ↦ proposition31DegreeCap q.val k)
       atTop atTop :=
   tendsto_atTop_mono (fun q ↦ proposition31_val_le_cap q hk)
     tendsto_primePowerIndex_val
@@ -381,10 +381,10 @@ private theorem proposition31_inv_cap_tendsto_zero
     {k : ℕ} (hk : 0 < k) :
     Tendsto
       (fun q : PrimePowerIndex ↦
-        (proposition31DegreeCap q.1 k : ℝ)⁻¹)
+        (proposition31DegreeCap q.val k : ℝ)⁻¹)
       atTop (nhds 0) := by
   have hcast : Tendsto
-      (fun q : PrimePowerIndex ↦ (proposition31DegreeCap q.1 k : ℝ))
+      (fun q : PrimePowerIndex ↦ (proposition31DegreeCap q.val k : ℝ))
       atTop atTop :=
     tendsto_natCast_atTop_atTop.comp (proposition31_cap_tendsto_atTop hk)
   exact tendsto_inv_atTop_zero.comp hcast
@@ -416,7 +416,7 @@ theorem proposition31_degree_div_cap_tendsto_one
     Tendsto
       (fun q : PrimePowerIndex ↦
         (proposition31Degree (PrimePowerField q) k : ℝ) /
-          (proposition31DegreeCap q.1 k : ℝ))
+          (proposition31DegreeCap q.val k : ℝ))
       atTop (nhds 1) := by
   rw [tendsto_order]
   constructor
@@ -443,65 +443,65 @@ theorem proposition31_degree_div_cap_tendsto_one
       by_contra hnot
       have hratio_le :
           (proposition31PrimePowerDegree k q : ℝ) /
-              (proposition31DegreeCap q.1 k : ℝ) ≤ y :=
+              (proposition31DegreeCap q.val k : ℝ) ≤ y :=
         le_of_not_gt hnot
-      have hcapPos : (0 : ℝ) < proposition31DegreeCap q.1 k := by
+      have hcapPos : (0 : ℝ) < proposition31DegreeCap q.val k := by
         exact_mod_cast proposition31_cap_pos q hk
       have hbase_lt :
           (proposition31PrimePowerDegree k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) +
-              1 / (proposition31DegreeCap q.1 k : ℝ) < s := by
+                (proposition31DegreeCap q.val k : ℝ) +
+              1 / (proposition31DegreeCap q.val k : ℝ) < s := by
         rw [one_div]
         linarith
       have hbase_nonneg :
           0 ≤
             (proposition31PrimePowerDegree k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) +
-              1 / (proposition31DegreeCap q.1 k : ℝ) := by
+                (proposition31DegreeCap q.val k : ℝ) +
+              1 / (proposition31DegreeCap q.val k : ℝ) := by
         positivity
       have hpow_lt :
           ((proposition31PrimePowerDegree k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) +
-              1 / (proposition31DegreeCap q.1 k : ℝ)) ^ k < s ^ k :=
+                (proposition31DegreeCap q.val k : ℝ) +
+              1 / (proposition31DegreeCap q.val k : ℝ)) ^ k < s ^ k :=
         pow_lt_pow_left₀ hbase_lt hbase_nonneg hk.ne'
       have hMoore :
           (proposition31PrimePowerOrder k q : ℝ) ≤
             ((proposition31PrimePowerDegree k q + 1) ^ k : ℕ) := by
         exact_mod_cast proposition31_order_le_degree_add_one_pow q k hk
       have hdenPos :
-          0 < (proposition31DegreeCap q.1 k : ℝ) ^ k :=
+          0 < (proposition31DegreeCap q.val k : ℝ) ^ k :=
         pow_pos hcapPos k
       have hMooreRatio :
           (proposition31PrimePowerOrder k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) ^ k ≤
+                (proposition31DegreeCap q.val k : ℝ) ^ k ≤
             ((proposition31PrimePowerDegree k q : ℝ) /
-                  (proposition31DegreeCap q.1 k : ℝ) +
-                1 / (proposition31DegreeCap q.1 k : ℝ)) ^ k := by
+                  (proposition31DegreeCap q.val k : ℝ) +
+                1 / (proposition31DegreeCap q.val k : ℝ)) ^ k := by
         calc
           (proposition31PrimePowerOrder k q : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) ^ k ≤
+                (proposition31DegreeCap q.val k : ℝ) ^ k ≤
               (((proposition31PrimePowerDegree k q + 1) ^ k : ℕ) : ℝ) /
-                (proposition31DegreeCap q.1 k : ℝ) ^ k :=
+                (proposition31DegreeCap q.val k : ℝ) ^ k :=
             div_le_div_of_nonneg_right hMoore hdenPos.le
           _ = ((proposition31PrimePowerDegree k q : ℝ) /
-                  (proposition31DegreeCap q.1 k : ℝ) +
-                1 / (proposition31DegreeCap q.1 k : ℝ)) ^ k := by
+                  (proposition31DegreeCap q.val k : ℝ) +
+                1 / (proposition31DegreeCap q.val k : ℝ)) ^ k := by
             push_cast
             rw [← div_pow]
             congr 1
             field_simp [hcapPos.ne']
       have hcontr :
           (proposition31PrimePowerOrder k q : ℝ) /
-              (proposition31DegreeCap q.1 k : ℝ) ^ k < s ^ k :=
+              (proposition31DegreeCap q.val k : ℝ) ^ k < s ^ k :=
         hMooreRatio.trans_lt hpow_lt
       exact lt_asymm horderq hcontr
   · intro z hz
     exact Eventually.of_forall fun q ↦ by
-      have hcapPos : (0 : ℝ) < proposition31DegreeCap q.1 k := by
+      have hcapPos : (0 : ℝ) < proposition31DegreeCap q.val k := by
         exact_mod_cast proposition31_cap_pos q hk
       have hdegree :
           (proposition31PrimePowerDegree k q : ℝ) ≤
-            proposition31DegreeCap q.1 k := by
+            proposition31DegreeCap q.val k := by
         exact_mod_cast proposition31_degree_le_cap q k hk
       exact ((div_le_one hcapPos).2 hdegree).trans_lt hz
 
@@ -521,20 +521,20 @@ theorem proposition31_order_div_degree_pow_tendsto_one
   have hquot : Tendsto
       (fun q : PrimePowerIndex ↦
         ((proposition31PrimePowerOrder k q : ℝ) /
-            (proposition31DegreeCap q.1 k : ℝ) ^ k) /
+            (proposition31DegreeCap q.val k : ℝ) ^ k) /
           (((proposition31PrimePowerDegree k q : ℝ) /
-            (proposition31DegreeCap q.1 k : ℝ)) ^ k))
+            (proposition31DegreeCap q.val k : ℝ)) ^ k))
       atTop (nhds 1) := by
     simpa only [proposition31PrimePowerDegree, Pi.div_def, Pi.div_apply, Pi.pow_apply,
       one_pow, div_one] using
       horder.div (hdegree.pow k) (by simp)
   have hdegreePos : ∀ᶠ q : PrimePowerIndex in atTop,
       0 < (proposition31PrimePowerDegree k q : ℝ) /
-        (proposition31DegreeCap q.1 k : ℝ) :=
+        (proposition31DegreeCap q.val k : ℝ) :=
     hdegree.eventually (Ioi_mem_nhds zero_lt_one)
   refine hquot.congr' ?_
   filter_upwards [hdegreePos] with q hdegreeq
-  have hcap : (proposition31DegreeCap q.1 k : ℝ) ≠ 0 := by
+  have hcap : (proposition31DegreeCap q.val k : ℝ) ≠ 0 := by
     exact_mod_cast (proposition31_cap_pos q hk).ne'
   have hdegree_ne : (proposition31PrimePowerDegree k q : ℝ) ≠ 0 := by
     intro hzero

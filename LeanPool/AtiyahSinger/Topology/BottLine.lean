@@ -58,7 +58,7 @@ theorem bottLine_boundary_continuity :
   have hbase : Continuous (fun z : TotalSpace Unit (Restrict E A) ↦ z.proj) :=
     Pullback.continuous_proj Unit E f
   have hpoint : Continuous (fun z : TotalSpace Unit (Restrict E A) ↦ z.proj.val) :=
-    continuous_subtype_val.comp hbase
+    continuous_subtypeVal.comp hbase
   have hvector : Continuous (fun z : TotalSpace Unit (Restrict E A) ↦ z.snd) := by
     have hp : Continuous (fun z : TotalSpace Unit E ↦ (z.proj, z.snd)) :=
       continuous_induced_dom
@@ -183,9 +183,9 @@ theorem compactSupportKZeroHomeomorph_conj_bottLineClass :
   let c : C(unitInterval × U, ℂ) :=
     ⟨fun p ↦ (r p.1 p.2 : ℂ) * p.2.val⁻¹, by
       have hz : Continuous (fun p : unitInterval × U ↦ p.2.val) :=
-        continuous_subtype_val.comp continuous_snd
+        continuous_subtypeVal.comp continuous_snd
       have ht : Continuous (fun p : unitInterval × U ↦ (p.1 : ℝ)) :=
-        continuous_subtype_val.comp continuous_fst
+        continuous_subtypeVal.comp continuous_fst
       exact (Complex.continuous_ofReal.comp
         ((continuous_const.sub ht).add (ht.mul (hz.norm.pow 2)))).mul
         (hz.inv₀ (fun p ↦ hne p.2))⟩

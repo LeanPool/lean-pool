@@ -177,7 +177,7 @@ lemma case1a (dim3 : Module.finrank K L = 3) (h₁ : Module.finrank K (commutato
       · rw [Finsupp.ofSupportFinite_coe] at B₂'li
         simp_rw [mul_smul] at B₂'li
         specialize B₂'li hl
-        rw [← Finsupp.coe_eq_zero, Finsupp.ofSupportFinite_coe] at B₂'li
+        rw [← FunLike.coe_zero_iff, Finsupp.ofSupportFinite_coe] at B₂'li
         have : ∀ i : Fin 3, l i * coef i = 0 := by
           intro i
           change (fun i => l i * coef i) i = 0
@@ -716,7 +716,7 @@ private lemma case2_coarse_nuvn
           repeat rw [lie_self]
           simp only [Fin.isValue, smul_zero, neg_smul, smul_neg, zero_add,
             add_zero, map_add, map_smul, Basis.repr_self, Finsupp.smul_single,
-            smul_eq_mul, mul_one, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+            smul_eq_mul, mul_one, FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same,
             ne_eq, one_ne_zero, not_false_eq_true, Finsupp.single_eq_of_ne, Fin.reduceEq,
             zero_ne_one]
           module

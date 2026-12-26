@@ -223,12 +223,12 @@ theorem prismCoord_support_subset [DecidableEq Q] (f g : P → Q) (s : ℝ) (x :
 realization of `orderComplex Q`. -/
 theorem prismCoord_mem [Preorder Q] {f g : P →o Q} (hfg : f ≤ g) (s : ℝ)
     (x : Realization (orderComplex P)) :
-    prismCoord f g s x.1 ∈ (standardGeometricComplex (orderComplex Q)).space := by
+    prismCoord f g s x.val ∈ (standardGeometricComplex (orderComplex Q)).space := by
   classical
-  obtain ⟨hnn, hsum, hsupp⟩ := TauCeti.mem_standardGeometricComplex_space_iff.mp x.2
+  obtain ⟨hnn, hsum, hsupp⟩ := TauCeti.mem_standardGeometricComplex_space_iff.mp x.property
   have hlow := fun v => lowWeight_nonneg hnn s v
-  have hlowle := fun v => lowWeight_le (x := x.1) s v
-  have hsum' : (prismCoord f g s x.1).sum (fun _ r => r) = 1 := by
+  have hlowle := fun v => lowWeight_le (x := x.val) s v
+  have hsum' : (prismCoord f g s x.val).sum (fun _ r => r) = 1 := by
     rw [prismCoord, Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl),
       sum_mapDomain_id, sum_mapDomain_id,
       Finsupp.sum_sub_index (fun _ _ _ => rfl), add_sub_cancel, hsum]
@@ -237,13 +237,13 @@ theorem prismCoord_mem [Preorder Q] {f g : P →o Q} (hfg : f ≤ g) (s : ℝ)
       (mapDomain_nonneg g (fun v => by simpa using sub_nonneg.2 (hlowle v)) w)
   · have hchain := (mem_orderComplex_iff'.mp hsupp).2
     refine mem_orderComplex_iff'.mpr ⟨?_, fun q₁ hq₁ q₂ hq₂ => ?_⟩
-    · rw [Finset.nonempty_iff_ne_empty]
+    · rw [Finset.ne_empty_iff_nonempty]
       intro h
       rw [Finsupp.support_eq_empty.1 h, Finsupp.sum_zero_index] at hsum'
       exact zero_ne_one hsum'
-    · have key : ∀ q ∈ (prismCoord f g s x.1).support,
-          (∃ a ∈ x.1.support, 0 < lowWeight s x.1 a ∧ f a = q) ∨
-            ∃ b ∈ x.1.support, lowWeight s x.1 b < x.1 b ∧ g b = q := by
+    · have key : ∀ q ∈ (prismCoord f g s x.val).support,
+          (∃ a ∈ x.val.support, 0 < lowWeight s x.val a ∧ f a = q) ∨
+            ∃ b ∈ x.val.support, lowWeight s x.val b < x.val b ∧ g b = q := by
         intro q hq
         rcases Finset.mem_union.1 (Finsupp.support_add hq) with hq | hq
         · obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 (Finsupp.mapDomain_support hq)
@@ -254,7 +254,7 @@ theorem prismCoord_mem [Preorder Q] {f g : P →o Q} (hfg : f ≤ g) (s : ℝ)
           refine Or.inr ⟨b, sub_lowPart_support_subset s hb,
             lt_of_le_of_ne (hlowle b) (fun h => ?_), rfl⟩
           exact (Finsupp.mem_support_iff.1 hb) (by simp [h])
-      have cmp : ∀ a ∈ x.1.support, ∀ b ∈ x.1.support, a ≤ b ∨ b ≤ a :=
+      have cmp : ∀ a ∈ x.val.support, ∀ b ∈ x.val.support, a ≤ b ∨ b ≤ a :=
         fun a ha b hb => hchain a ha b hb
       rcases key q₁ hq₁ with ⟨a, ha, ha', rfl⟩ | ⟨b, hb, hb', rfl⟩ <;>
         rcases key q₂ hq₂ with ⟨a', ha₂, ha₂', rfl⟩ | ⟨b', hb₂, hb₂', rfl⟩
@@ -268,7 +268,7 @@ theorem prismCoord_mem [Preorder Q] {f g : P →o Q} (hfg : f ≤ g) (s : ℝ)
 /-- The prism map at level `s`. -/
 def prismMap [Preorder Q] {f g : P →o Q} (hfg : f ≤ g) (s : ℝ) (x : Realization (orderComplex P)) :
     Realization (orderComplex Q) :=
-  ⟨prismCoord f g s x.1, prismCoord_mem hfg s x⟩
+  ⟨prismCoord f g s x.val, prismCoord_mem hfg s x⟩
 
 open Classical in
 theorem cumul_eq_sum_of_support_subset {x : P →₀ ℝ} {T : Finset P} (hx : x.support ⊆ T)
@@ -282,34 +282,34 @@ theorem cumul_eq_sum_of_support_subset {x : P →₀ ℝ} {T : Finset P} (hx : x
 /-- The prism coordinates are continuous on every closed simplex cylinder. -/
 theorem continuous_prismCoord (f g : P → Q) (T : Finset P) :
     Continuous fun p : I × StandardSimplex T =>
-      (prismCoord f g (1 - (p.1 : ℝ)) p.2.1 : Q → ℝ) := by
+      (prismCoord f g (1 - (p.1 : ℝ)) p.2.val : Q → ℝ) := by
   classical
-  have hx : ∀ a, Continuous fun p : I × StandardSimplex T => (p.2.1 : P →₀ ℝ) a := fun a =>
+  have hx : ∀ a, Continuous fun p : I × StandardSimplex T => (p.2.val : P →₀ ℝ) a := fun a =>
     (continuous_apply a).comp
-      ((continuous_induced_dom (f := fun x : StandardSimplex T => (x.1 : P → ℝ))).comp
+      ((continuous_induced_dom (f := fun x : StandardSimplex T => (x.val : P → ℝ))).comp
         continuous_snd)
   have hlow : ∀ a, Continuous fun p : I × StandardSimplex T =>
-      lowWeight (1 - (p.1 : ℝ)) p.2.1 a := by
+      lowWeight (1 - (p.1 : ℝ)) p.2.val a := by
     intro a
-    have hc : Continuous fun p : I × StandardSimplex T => cumul p.2.1 a := by
-      have : (fun p : I × StandardSimplex T => cumul p.2.1 a) =
-          fun p => ∑ u ∈ T with Prec u a, (p.2.1 : P →₀ ℝ) u :=
+    have hc : Continuous fun p : I × StandardSimplex T => cumul p.2.val a := by
+      have : (fun p : I × StandardSimplex T => cumul p.2.val a) =
+          fun p => ∑ u ∈ T with Prec u a, (p.2.val : P →₀ ℝ) u :=
         funext fun p => cumul_eq_sum_of_support_subset (StandardSimplex.support_subset p.2) a
       rw [this]
       exact continuous_finsetSum _ fun u _ => hx u
     exact (hx a).min (continuous_const.max
-      ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).sub hc))
+      ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).sub hc))
   refine continuous_pi fun w => ?_
-  have : (fun p : I × StandardSimplex T => (prismCoord f g (1 - (p.1 : ℝ)) p.2.1 : Q → ℝ) w) =
-      fun p => (∑ a ∈ T, if f a = w then lowWeight (1 - (p.1 : ℝ)) p.2.1 a else 0) +
-        ∑ a ∈ T, if g a = w then (p.2.1 : P →₀ ℝ) a - lowWeight (1 - (p.1 : ℝ)) p.2.1 a
+  have : (fun p : I × StandardSimplex T => (prismCoord f g (1 - (p.1 : ℝ)) p.2.val : Q → ℝ) w) =
+      fun p => (∑ a ∈ T, if f a = w then lowWeight (1 - (p.1 : ℝ)) p.2.val a else 0) +
+        ∑ a ∈ T, if g a = w then (p.2.val : P →₀ ℝ) a - lowWeight (1 - (p.1 : ℝ)) p.2.val a
           else 0 := by
     funext p
     have hT := StandardSimplex.support_subset p.2
-    simp only [prismCoord, Finsupp.coe_add, Pi.add_apply,
+    simp only [prismCoord, FunLike.coe_add, Pi.add_apply,
       mapDomain_apply_of_support_subset f ((lowPart_support_subset _ _).trans hT),
       mapDomain_apply_of_support_subset g ((sub_lowPart_support_subset _).trans hT),
-      lowPart_apply, Finsupp.coe_sub, Pi.sub_apply]
+      lowPart_apply, FunLike.coe_sub, Pi.sub_apply]
   rw [this]
   refine (continuous_finsetSum _ fun a _ => ?_).add (continuous_finsetSum _ fun a _ => ?_)
   · split_ifs
@@ -325,13 +325,13 @@ end Prism
 continuous as soon as its barycentric coordinates are. -/
 theorem continuous_of_coe {ι : Type*} {Z : Type*} [TopologicalSpace Z]
     {K : AbstractSimplicialComplex ι} {F : Z → Realization K} (V : Set ι) (hV : V.Finite)
-    (hsupp : ∀ z, ((F z).1.support : Set ι) ⊆ V)
-    (hc : Continuous fun z => ((F z).1 : ι → ℝ)) : Continuous F := by
+    (hsupp : ∀ z, ((F z).val.support : Set ι) ⊆ V)
+    (hc : Continuous fun z => ((F z).val : ι → ℝ)) : Continuous F := by
   have he := isClosedEmbedding_realization_coe_restrict K
     (isCompact_setOf_support_subset K V hV)
-  let F' : Z → {x : Realization K | (x.1.support : Set ι) ⊆ V} := fun z => ⟨F z, hsupp z⟩
+  let F' : Z → {x : Realization K | (x.val.support : Set ι) ⊆ V} := fun z => ⟨F z, hsupp z⟩
   have : Continuous F' := he.isEmbedding.continuous_iff.2 hc
-  exact continuous_subtype_val.comp this
+  exact continuous_subtypeVal.comp this
 
 section Homotopy
 
@@ -347,7 +347,7 @@ theorem lowPart_one {x : P →₀ ℝ} (hx : ∀ v, 0 ≤ x v) (h1 : (x.sum fun 
 theorem lowPart_zero {x : P →₀ ℝ} (hx : ∀ v, 0 ≤ x v) : lowPart 0 x = 0 := by
   ext v
   rw [lowPart_apply, lowWeight, max_eq_left (by linarith [cumul_nonneg hx v]),
-    min_eq_right (hx v), Finsupp.coe_zero, Pi.zero_apply]
+    min_eq_right (hx v), FunLike.coe_zero, Pi.zero_apply]
 
 variable [DecidableEq Q]
 
@@ -358,21 +358,21 @@ def prismHomotopy {f g : P →o Q} (hfg : f ≤ g) :
   continuous_toFun := by
     classical
     refine continuous_prod_iff_faceInclusion.mpr fun T => ?_
-    refine continuous_of_coe (↑(T.1.image f ∪ T.1.image g)) (Finset.finite_toSet _)
+    refine continuous_of_coe (↑(T.val.image f ∪ T.val.image g)) (Finset.finite_toSet _)
       (fun p => ?_) ?_
     · have hT := StandardSimplex.support_subset p.2
       simp only [prismMap, faceInclusion_val]
       exact_mod_cast (prismCoord_support_subset f g _ _).trans
         (Finset.union_subset_union (Finset.image_subset_image hT) (Finset.image_subset_image hT))
-    · simpa only [prismMap, faceInclusion_val] using continuous_prismCoord f g T.1
+    · simpa only [prismMap, faceInclusion_val] using continuous_prismCoord f g T.val
   map_zero_left x := by
-    obtain ⟨hnn, hsum, -⟩ := TauCeti.mem_standardGeometricComplex_space_iff.mp x.2
+    obtain ⟨hnn, hsum, -⟩ := TauCeti.mem_standardGeometricComplex_space_iff.mp x.property
     apply Subtype.ext
     simp only [Set.Icc.coe_zero, sub_zero, prismMap, prismCoord, lowPart_one hnn hsum, sub_self,
       Finsupp.mapDomain_zero, add_zero,
       PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val, coe_orderComplexMap]
   map_one_left x := by
-    obtain ⟨hnn, -, -⟩ := TauCeti.mem_standardGeometricComplex_space_iff.mp x.2
+    obtain ⟨hnn, -, -⟩ := TauCeti.mem_standardGeometricComplex_space_iff.mp x.property
     apply Subtype.ext
     simp only [Set.Icc.coe_one, sub_self, prismMap, prismCoord, lowPart_zero hnn, sub_zero,
       Finsupp.mapDomain_zero, zero_add,
@@ -394,7 +394,7 @@ theorem realizationMap_const [DecidableEq P] (x₀ : P) :
     (orderComplexMap (OrderHom.const P x₀)).realizationMap =
       ContinuousMap.const _ (vertex (orderComplex P) x₀) := by
   ext x : 1
-  obtain ⟨-, hsum, -⟩ := TauCeti.mem_standardGeometricComplex_space_iff.mp x.2
+  obtain ⟨-, hsum, -⟩ := TauCeti.mem_standardGeometricComplex_space_iff.mp x.property
   apply Subtype.ext
   ext w
   simp only [PreAbstractSimplicialComplex.SimplicialMap.realizationMap_val, coe_orderComplexMap,

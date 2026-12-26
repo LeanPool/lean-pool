@@ -54,7 +54,7 @@ theorem bottDisk_boundary_continuity :
   have hbase : Continuous (fun z : TotalSpace Unit (Restrict E A) ↦ z.proj) :=
     Pullback.continuous_proj Unit E f
   have hpoint : Continuous (fun z : TotalSpace Unit (Restrict E A) ↦ (z.proj.val : ℂ)) :=
-    Complex.UnitClosedDisc.continuous_coe.comp (continuous_subtype_val.comp hbase)
+    Complex.UnitClosedDisc.continuous_coe.comp (continuous_subtypeVal.comp hbase)
   have hvector : Continuous (fun z : TotalSpace Unit (Restrict E A) ↦ z.snd) := by
     have hp : Continuous (fun z : TotalSpace Unit E ↦ (z.proj, z.snd)) :=
       continuous_induced_dom
@@ -70,12 +70,12 @@ theorem bottDisk_boundary_continuity :
     rw [(inducing_pullbackTotalSpaceEmbedding Unit E f).continuous_iff]
     apply hbase.prodMk
     apply continuous_induced_rng.mpr
-    exact (continuous_subtype_val.comp hbase).prodMk (hpoint.smul hvector)
+    exact (continuous_subtypeVal.comp hbase).prodMk (hpoint.smul hvector)
   · -- Norm one ensures that the jointly continuous inverse never meets zero.
     rw [(inducing_pullbackTotalSpaceEmbedding Unit E f).continuous_iff]
     apply hbase.prodMk
     apply continuous_induced_rng.mpr
-    exact (continuous_subtype_val.comp hbase).prodMk (hinverse.smul hvector)
+    exact (continuous_subtypeVal.comp hbase).prodMk (hinverse.smul hvector)
 
 /-- The standard disk-boundary Bott triple with its specified positive coordinate action. -/
 def bottDiskTriple : BundleTriple complexDiskBoundary where
@@ -108,8 +108,8 @@ def complexDiskInteriorHomeomorph :
       left_inv := fun _ ↦ Subtype.ext (Subtype.ext rfl)
       right_inv := fun _ ↦ Subtype.ext rfl
       continuous_toFun :=
-        (Complex.UnitClosedDisc.continuous_coe.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _ }
+        (Complex.UnitClosedDisc.continuous_coe.comp continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _ }
   e.trans (Homeomorph.unitBall (E := ℂ)).symm
 
 private def diskRadialMap : C(Complex.UnitClosedDisc, Complex.UnitClosedDisc) := by
@@ -157,7 +157,7 @@ private theorem relativeDiskPullback_eq_of_fixedBoundary (R : C(Complex.UnitClos
       continuous_toFun := by
         apply Continuous.subtype_mk
         have ht : Continuous (fun tz : unitInterval × D ↦ (tz.1 : ℝ)) :=
-          continuous_subtype_val.comp continuous_fst
+          continuous_subtypeVal.comp continuous_fst
         have hz : Continuous (fun tz : unitInterval × D ↦ (tz.2 : ℂ)) :=
           Complex.UnitClosedDisc.continuous_coe.comp continuous_snd
         exact ((continuous_const.sub ht).smul hz).add
@@ -215,7 +215,7 @@ theorem bottDiskClass_toCompactSupport :
   -- The literal unit-ball window retains the original multiplication-by-z seam.
   let q : C(L, D) :=
     ⟨fun z ↦ Complex.UnitClosedDisc.mk z.val (mem_closedBall_zero_iff.mp z.property),
-      continuous_subtype_val.subtype_mk _⟩
+      continuous_subtypeVal.subtype_mk _⟩
   have hpre : A = q ⁻¹' S := by
     ext z
     change (z.val ∉ interior L) ↔ ‖z.val‖ = 1
@@ -226,7 +226,7 @@ theorem bottDiskClass_toCompactSupport :
     change z ∈ q ⁻¹' S
     rw [← hpre]
     exact hz
-  let i : C(L, ℂ) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(L, ℂ) := ⟨Subtype.val, continuous_subtypeVal⟩
   let e : Iso (E.restrict L).Fiber ((q : L → D) *ᵖ bottDiskTriple.source.Fiber) :=
     (pullbackTrivialIso i 1).trans (pullbackTrivialIso q 1).symm
   have he (z : L) (v : Fin 1 → ℂ) : e.linearEquiv z v = v := by

@@ -138,7 +138,7 @@ theorem POVM.sub_conjTranspose {A d : Type*} [Fintype A] [Fintype d] [DecidableE
     (M : POVM A d) (p q : A) :
     (((M.mats p).val - (M.mats q).val))ᴴ = ((M.mats p).val - (M.mats q).val) := by
   rw [Matrix.conjTranspose_sub, ← Matrix.star_eq_conjTranspose, ← Matrix.star_eq_conjTranspose,
-    (M.mats p).2, (M.mats q).2]
+    (M.mats p).property, (M.mats q).property]
 
 /-! ## Born probabilities, values and conditional failures in a bipartite model -/
 

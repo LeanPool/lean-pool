@@ -165,8 +165,8 @@ theorem exists_continuous_equivariant_homogeneous_path (m : ℝ)
             (((1 - (t : ℝ) : ℝ) : ℂ) • smoothCosphereExtension h 0 u.val) +
             (((t : ℝ) : ℂ) • smoothCosphereExtension h 0 v.val) from ?_]
       · exact ((Complex.continuous_ofReal.comp
-          (continuous_const.sub continuous_subtype_val)).smul continuous_const).add
-            ((Complex.continuous_ofReal.comp continuous_subtype_val).smul continuous_const)
+          (continuous_const.sub continuous_subtypeVal)).smul continuous_const).add
+            ((Complex.continuous_ofReal.comp continuous_subtypeVal).smul continuous_const)
       · funext t
         apply Subtype.ext
         change cosphereExtension h 0
@@ -246,7 +246,7 @@ theorem exists_continuous_equivariant_homogeneous_path (m : ℝ)
   let K (t : unitInterval) := smoothCosphereExtension h m (γ t).val
   refine ⟨K, ?_, ?_, ?_, ?_, ?_⟩
   · exact (continuous_smoothCosphereExtension h m).comp
-      (continuous_subtype_val.comp γ.continuous)
+      (continuous_subtypeVal.comp γ.continuous)
   · intro t
     exact (isEllipticGlobalSymbol_cosphereExtension_iff h m (γ t).val.val).mpr
       ((hjoin a' b' ha' hb').somePath_mem t)

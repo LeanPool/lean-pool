@@ -35,7 +35,7 @@ theorem frob_spec [IsGalois ℚ K] : ∀ x : 𝓞 K,
     exact pow_ne_zero _ v.resPrime.property.ne_zero
   let invariant := Algebra.isInvariant_of_isGalois ℤ ℚ K (𝓞 K)
   have : Algebra.IsInvariant ℤ (𝓞 K) Gal(K/ℚ) := ⟨fun b hb =>
-    invariant.1 b fun g => by
+    invariant.isInvariant b fun g => by
       apply RingOfIntegers.coe_injective
       exact (algebraMap_galRestrict_apply ℤ g b).trans
         (congrArg (fun z : 𝓞 K => (z : K)) (hb g))⟩

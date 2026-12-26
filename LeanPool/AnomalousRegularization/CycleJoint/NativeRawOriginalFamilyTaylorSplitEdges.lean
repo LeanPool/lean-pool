@@ -51,7 +51,7 @@ theorem planeRawCouplingFlux_family_native_rows
   have hall : ∀ᵐ x ∂volume, ∀ u, ∀ γ : F.Γ v u,
       (∑ d : admissibleOrders K D v u,
         constituentPhysical F ν e E actual v u γ d t x
-          (WithLp.toLp 2 (planeNativeJetExtension (U u) x (d.1 - 1)))) k =
+          (WithLp.toLp 2 (planeNativeJetExtension (U u) x (d.val - 1)))) k =
         ∑ p : (F.locally_finite t t).toFinset, F.weight p t • planeScalarJetRow
           (pieceTransportedNativeScalarJetCoefficient F ν e E p (actual p) v u γ t
             (K u + 1) k)
@@ -105,11 +105,11 @@ theorem preparationReferenceCellSourceCoefficient_contDiff
   have htime : ((e⁻¹) ^ 2 * ν)⁻¹ * t = ν⁻¹ * (e ^ 2 * t) := by
     rw [mul_inv_rev, inv_pow, inv_inv, mul_assoc]
   have hh := affineTimeScaledCoefficient_contDiff (K v) a b ((e⁻¹) ^ 2 * ν) hscale
-    ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) e yc
+    ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) e yc
     (edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d)
     (fun r hr => reference_edgeCoefficient_spatial_smooth F hc ν e E hE K hs actual K v u d s r hr)
     t ht'
-  change ContDiff ℝ (K v : ℕ) (fun z => ((e * (e ^ (d.1 - 1))⁻¹) * ν⁻¹) •
+  change ContDiff ℝ (K v : ℕ) (fun z => ((e * (e ^ (d.val - 1))⁻¹) * ν⁻¹) •
     edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d
       (ν⁻¹ * (e ^ 2 * t)) (yc + e • z))
   simpa only [htime] using hh
@@ -355,7 +355,7 @@ theorem triangularWeakSolution_unique (K : ι → ℕ) (D : ℕ) (ν ρ : ℝ) (
     (hC : ∀ t ∈ Set.Icc a b, ∀ i l x,
       ‖coefficientDerivativeArray (driftCoefficient (v t)) l.val x‖ ≤ C i l)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hmA : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hc : ∀ t ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -538,7 +538,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
   {K : ι → ℕ} {D : ℕ}
   {G G' : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ}
   {A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i)}
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
@@ -576,7 +576,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
   {X : Type*} [AddCommGroup X] [Module ℝ X]
   {K : ι → ℕ} {D : ℕ}
   {A A' : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i)}
 
 omit [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
@@ -716,7 +716,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCouplingSourceRow_weighted_gradient_schur_budget
     (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ i u, (d : admissibleOrders K D i u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i u d, coefficientSeminorm ρ (K i) a b (A i u d) ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b)
@@ -767,13 +767,13 @@ theorem planeCouplingSourceRow_weighted_gradient_schur_budget
       _ ≤ ∑ d : admissibleOrders K D i u,
           Real.sqrt ((2 : ℝ) ^ D) *
             ((coefficientSeminorm ρ (K i) a b (A i u d)).toReal *
-              derivativeReserveFactor ρ (K i) (d.1 - 2)) * x u := by
+              derivativeReserveFactor ρ (K i) (d.val - 2)) * x u := by
         apply Finset.sum_le_sum
         intro d _
         have hh := planeCoupledFluxTerm_weighted_gradient_norm
           ρ hρ K D a b i u d (A i u d) (hA i u d) t ht (hC i u d) n ϖ zc (U u) (he u) (hD i u d)
         have hcost : 0 ≤ (coefficientSeminorm ρ (K i) a b (A i u d)).toReal *
-            derivativeReserveFactor ρ (K i) (d.1 - 2) * x u := by
+            derivativeReserveFactor ρ (K i) (d.val - 2) * x u := by
           unfold derivativeReserveFactor x
           positivity
         exact hh.trans (by
@@ -819,7 +819,7 @@ theorem homogeneousIntegralAtoms_actual_time_transfer (K : ι → ℕ) (D : ℕ)
     (hvm : Measurable (Function.uncurry v))
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ S, ∀ x, ‖v t x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hc : ∀ i' d t, t ∈ S → Continuous (A i i' d t))
     (hj : ∀ i' d, Measurable (Function.uncurry (A i i' d)))

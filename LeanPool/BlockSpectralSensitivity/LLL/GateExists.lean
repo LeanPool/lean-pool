@@ -67,7 +67,7 @@ instance : DecidableEq (BadIdx Arc) := by
 
 /-- The vertex support of a bad event: five vertices for type 1, nine for type 2. -/
 def badVerts : BadIdx Arc → Finset ι :=
-  Sum.elim (fun F => F.1.supp) (fun S => S.1)
+  Sum.elim (fun F => F.val.supp) (fun S => S.val)
 
 /-- The variable support of a bad event: the arc variables internal to its vertices, that
 is, the off-diagonal pairs of `badVerts i`. -/
@@ -94,7 +94,7 @@ theorem exists_inr_of_badTy_eq_true {j : BadIdx Arc} (hj : badTy j = true) :
 
 /-- The bad event itself, as a set of gate configurations. -/
 noncomputable def badEvent (Arc : ι → ι → Bool) : BadIdx Arc → Finset (GateCfg ι r) :=
-  Sum.elim (fun F => flagEvent Arc F.1) (fun S => radiusTwoEvent Arc S.1)
+  Sum.elim (fun F => flagEvent Arc F.val) (fun S => radiusTwoEvent Arc S.val)
 
 /-- The probability bound for each type (Sections 8.1 and 9). -/
 noncomputable def badP : Bool → ℝ
@@ -120,8 +120,8 @@ def badD : Bool → Bool → ℕ
 theorem badEvent_determined (hT : IsTournament Arc) (i : BadIdx Arc) :
     Determined (β := fun _ : ι × ι => Fin r) (badSupp i) (badEvent (r := r) Arc i) := by
   cases i with
-  | inl F => exact flagEvent_determined hT F.2
-  | inr S => exact radiusTwoEvent_determined hT S.1
+  | inl F => exact flagEvent_determined hT F.property
+  | inr S => exact radiusTwoEvent_determined hT S.val
 
 /-- Each bad event of type `t` has probability at most `badP t` (Sections 8.1 and 9). -/
 theorem pr_badEvent_le [NeZero r] (hT : IsTournament Arc) (hr : r = 144) (i : BadIdx Arc) :
@@ -129,10 +129,10 @@ theorem pr_badEvent_le [NeZero r] (hT : IsTournament Arc) (hr : r = 144) (i : Ba
   subst hr
   have : NeZero (144 : ℕ) := ⟨by norm_num⟩
   cases i with
-  | inl F => simpa [badEvent, badTy, badP, p1] using pr_flagEvent_le (r := 144) hT F.2
+  | inl F => simpa [badEvent, badTy, badP, p1] using pr_flagEvent_le (r := 144) hT F.property
   | inr S =>
     simpa [badEvent, badTy, badP, p2, radiusTwoConst] using
-      pr_radiusTwoEvent_le (r := 144) hT S.2
+      pr_radiusTwoEvent_le (r := 144) hT S.property
 
 /-- Two adjacent bad events have vertex supports meeting in at least two vertices: sharing a
 gate variable forces sharing two vertices (Section 10). -/
@@ -242,7 +242,7 @@ theorem badVerts_mem_filter_of_mem_nbr {i j : BadIdx Arc}
       S.card = 9 ∧ 2 ≤ (badVerts i ∩ S).card := by
   obtain ⟨S, rfl⟩ := exists_inr_of_badTy_eq_true (Finset.mem_filter.mp hj).2
   exact (Finset.mem_filter_univ _).mpr
-    ⟨S.2, two_le_card_inter_of_mem_nbr (Finset.mem_filter.mp hj).1⟩
+    ⟨S.property, two_le_card_inter_of_mem_nbr (Finset.mem_filter.mp hj).1⟩
 
 /-- A type-two bad event is determined by its vertex support, so the type-two neighbours of a
 bad event are counted by their supports (Section 10.1). -/
@@ -269,12 +269,12 @@ of its neighbours, which is the `- 1` in `D22`. -/
 theorem card_nbr_type_two_two_le (S : {S : Finset ι // S.card = 9}) :
     ((nbr (badSupp (Arc := Arc)) (Sum.inr S)).filter fun j => badTy j = true).card
       ≤ (Finset.univ.filter fun T : Finset ι =>
-          T.card = 9 ∧ 2 ≤ (S.1 ∩ T).card).card - 1 := by
+          T.card = 9 ∧ 2 ≤ (S.val ∩ T).card).card - 1 := by
   set N := (nbr (badSupp (Arc := Arc)) (Sum.inr S)).filter fun j ↦ badTy j = true
   -- the support of `S` itself lies in the target but not in the image of the neighbours
-  have hSmem : S.1 ∈ Finset.univ.filter fun T : Finset ι ↦ T.card = 9 ∧ 2 ≤ (S.1 ∩ T).card :=
-    (Finset.mem_filter_univ _).mpr ⟨S.2, by simp [S.2]⟩
-  have hSnot : S.1 ∉ N.image badVerts := by
+  have hSmem : S.val ∈ Finset.univ.filter fun T : Finset ι ↦ T.card = 9 ∧ 2 ≤ (S.val ∩ T).card :=
+    (Finset.mem_filter_univ _).mpr ⟨S.property, by simp [S.property]⟩
+  have hSnot : S.val ∉ N.image badVerts := by
     rw [Finset.mem_image]
     rintro ⟨j, hj, hjeq⟩
     obtain ⟨T, rfl⟩ := exists_inr_of_badTy_eq_true (Finset.mem_filter.mp hj).2
@@ -299,7 +299,7 @@ theorem card_nbr_type_one_le (i : BadIdx Arc) :
   · simp [hT]
   obtain ⟨F0, rfl⟩ := exists_inl_of_badTy_eq_false (Finset.mem_filter.mp hj0).2
   -- the flag `F0` is the fallback value that makes the map to flags total
-  set f : BadIdx Arc → Flag1 ι := Sum.elim (fun F ↦ F.1) (fun _ ↦ F0.1)
+  set f : BadIdx Arc → Flag1 ι := Sum.elim (fun F ↦ F.val) (fun _ ↦ F0.val)
   set B : Finset (Flag1 ι) :=
     ((badVerts i).powersetCard 2).biUnion
       (fun p ↦ Finset.univ.filter fun G : Flag1 ι ↦ G.Active Arc ∧ p ⊆ G.supp)
@@ -308,7 +308,7 @@ theorem card_nbr_type_one_le (i : BadIdx Arc) :
     obtain ⟨p, hp, hpsub⟩ := exists_pair_subset_of_two_le_card_inter
       (two_le_card_inter_of_mem_nbr (Finset.mem_filter.mp hj).1)
     obtain ⟨F, rfl⟩ := exists_inl_of_badTy_eq_false (Finset.mem_filter.mp hj).2
-    exact Finset.mem_biUnion.mpr ⟨p, hp, (Finset.mem_filter_univ _).mpr ⟨F.2, hpsub⟩⟩
+    exact Finset.mem_biUnion.mpr ⟨p, hp, (Finset.mem_filter_univ _).mpr ⟨F.property, hpsub⟩⟩
   have hinj : Set.InjOn f (T : Set (BadIdx Arc)) := by
     intro j1 hj1 j2 hj2 hfe
     rw [Finset.mem_coe] at hj1 hj2
@@ -672,16 +672,16 @@ theorem card_nbr_one_one_le_D11 (hT : IsDRTournamentWith Arc 7005 3502)
       ≤ ∑ p ∈ (badVerts (Sum.inl F)).powersetCard 2,
           (Finset.univ.filter fun G : Flag1 ι ↦ G.Active Arc ∧ p ⊆ G.supp).card :=
     card_nbr_type_one_le _
-  have hverts : badVerts (Sum.inl F) = F.1.supp := rfl
+  have hverts : badVerts (Sum.inl F) = F.val.supp := rfl
   rw [hverts] at h1
-  have hle : (∑ p ∈ F.1.supp.powersetCard 2,
+  have hle : (∑ p ∈ F.val.supp.powersetCard 2,
           (Finset.univ.filter fun G : Flag1 ι ↦ G.Active Arc ∧ p ⊆ G.supp).card)
-      ≤ Finset.card (F.1.supp.powersetCard 2) * 214620087510 := by
+      ≤ Finset.card (F.val.supp.powersetCard 2) * 214620087510 := by
     apply Finset.sum_le_card_nsmul
     intro p hp
     exact card_active_flag_through_pair hT (Finset.mem_powersetCard.mp hp).2
   refine (h1.trans hle).trans ?_
-  rw [Finset.card_powersetCard, (Flag1.Active.card_supp F.2 : F.1.supp.card = 5), D11]
+  rw [Finset.card_powersetCard, (Flag1.Active.card_supp F.property : F.val.supp.card = 5), D11]
   decide
 
 /-- A type-one event has at most `D12` type-two neighbours (Section 10.1). -/
@@ -689,7 +689,7 @@ theorem card_nbr_one_two_le_D12 (hk : Fintype.card ι = 14011)
     (F : {F : Flag1 ι // F.Active Arc}) :
     ((nbr (badSupp (Arc := Arc)) (Sum.inl F)).filter fun j => badTy j = true).card
       ≤ D12 := by
-  have h1 : (badVerts (Sum.inl F)).card = 5 := Flag1.Active.card_supp F.2
+  have h1 : (badVerts (Sum.inl F)).card = 5 := Flag1.Active.card_supp F.property
   calc ((nbr (badSupp (Arc := Arc)) (Sum.inl F)).filter fun j ↦ badTy j = true).card
       ≤ (Finset.univ.filter fun S : Finset ι ↦
           S.card = 9 ∧ 2 ≤ (badVerts (Sum.inl F) ∩ S).card).card :=
@@ -734,14 +734,14 @@ theorem card_nbr_two_two_le_D22 (hk : Fintype.card ι = 14011)
   classical
   have h1 : ((nbr (badSupp (Arc := Arc)) (Sum.inr S)).filter fun j ↦ badTy j = true).card
       ≤ (Finset.univ.filter fun T : Finset ι ↦
-          T.card = 9 ∧ 2 ≤ (S.1 ∩ T).card).card - 1 := card_nbr_type_two_two_le S
-  have h2 : (Finset.univ.filter fun T : Finset ι ↦ T.card = 9 ∧ 2 ≤ (S.1 ∩ T).card).card
-      ≤ ∑ s ∈ Finset.Icc 2 S.1.card,
-          S.1.card.choose s * (Fintype.card ι - S.1.card).choose (9 - s) :=
-    card_filter_two_le_card_inter_le S.1 (le_of_eq S.2)
-  have h3 : (∑ s ∈ Finset.Icc 2 S.1.card,
-      S.1.card.choose s * (Fintype.card ι - S.1.card).choose (9 - s)) - 1 = D22 := by
-    rw [S.2, hk]
+          T.card = 9 ∧ 2 ≤ (S.val ∩ T).card).card - 1 := card_nbr_type_two_two_le S
+  have h2 : (Finset.univ.filter fun T : Finset ι ↦ T.card = 9 ∧ 2 ≤ (S.val ∩ T).card).card
+      ≤ ∑ s ∈ Finset.Icc 2 S.val.card,
+          S.val.card.choose s * (Fintype.card ι - S.val.card).choose (9 - s) :=
+    card_filter_two_le_card_inter_le S.val (le_of_eq S.property)
+  have h3 : (∑ s ∈ Finset.Icc 2 S.val.card,
+      S.val.card.choose s * (Fintype.card ι - S.val.card).choose (9 - s)) - 1 = D22 := by
+    rw [S.property, hk]
     norm_num
     exact D22_eq_sum.symm
   omega

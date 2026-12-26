@@ -46,7 +46,7 @@ theorem coeff_prod_X_add_C_pow (h : Fin 4 → ℝ) (k l : Fin 4 →₀ ℕ) :
         (∏ i, h i ^ (k i - p i) * ((k i).choose (p i) : ℝ)) := by
     intro p
     have hs : ∑ i, Finsupp.single i (p i) = Finsupp.equivFunOnFinite.symm p :=
-      Finsupp.ext fun j => by simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
+      Finsupp.ext fun j => by simp [sum_apply, Finsupp.single_apply]
     rw [← monomial_sum_prod, hs]
   simp_rw [hterm, coeff_monomial]
   split_ifs with hl

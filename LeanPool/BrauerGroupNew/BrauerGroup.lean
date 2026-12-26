@@ -14,6 +14,7 @@ public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import LeanPool.BrauerGroupNew.Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import LeanPool.BrauerGroupNew.Mathlib.RingTheory.MatrixAlgebra
 import LeanPool.BrauerGroupNew.Wedderburn
 import Mathlib.Algebra.Azumaya.Basic
 public import Mathlib.Algebra.Central.Matrix
@@ -21,6 +22,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TensorProduct.Finite
 
 /-!
 # LeanPool.BrauerGroupNew.BrauerGroup
@@ -159,7 +161,7 @@ def matrixEqv' (n m : ℕ) (A : Type*) [Ring A] [Algebra K A] :
 { Matrix.reindexLinearEquiv K A finProdFinEquiv finProdFinEquiv with
   toFun := Matrix.reindex finProdFinEquiv finProdFinEquiv
   map_mul' := fun m n ↦ by simp only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv]
-  commutes' := (Matrix.reindexAlgEquiv K A finProdFinEquiv).commutes
+  map_smul' := map_smul (Matrix.reindexAlgEquiv K A finProdFinEquiv)
 }
 
 lemma iso_to_eqv (A B : CSA K) (h : A ≃ₐ[K] B) : IsBrauerEquivalent A B :=
@@ -247,14 +249,12 @@ def dimOneIso (R : Type*) [Ring R] [Algebra K R] : (Matrix (Fin 1) (Fin 1) R) �
   map_mul' m n := by
     simpa only [Fin.isValue, Matrix.mul_apply] using Fin.sum_univ_one fun i ↦ m 0 i * n i 0
   map_add' m n := by simp only [Fin.isValue, Matrix.add_apply]
-  commutes' r := by
-    simp only [Fin.isValue, Algebra.algebraMap_eq_smul_one']
-    rw [Matrix.smul_apply]; rfl
+  map_smul' r m := Matrix.smul_apply r m 0 0
 
 open IsBrauerEquivalent
 
 theorem eqv_mat (A : CSA K) (n : ℕ) [hn : NeZero n] : IsBrauerEquivalent A (matrixA n A) := by
-  refine ⟨n, 1, hn.1, one_ne_zero, ?_⟩
+  refine ⟨n, 1, hn.out, one_ne_zero, ?_⟩
   unfold matrixA oneMulIn eqvIn
   exact ⟨dimOneIso _ |>.symm⟩
 
@@ -300,11 +300,11 @@ def matrixEqv (m n : ℕ) : (Matrix (Fin m) (Fin m) K) ⊗[K] (Matrix (Fin n) (F
 
 lemma one_mul (n : ℕ) [hn : NeZero n] (A : CSA K) :
     IsBrauerEquivalent A (oneMulIn n A) :=
-  ⟨n, 1, hn.1, one_ne_zero, ⟨.symm <| (dimOneIso _).trans <| matrixEquivTensor _ _ _ |>.symm⟩⟩
+  ⟨n, 1, hn.out, one_ne_zero, ⟨.symm <| (dimOneIso _).trans <| matrixEquivTensor _ _ _ |>.symm⟩⟩
 
 lemma mul_one (n : ℕ) [hn : NeZero n] (A : CSA K) :
     IsBrauerEquivalent A (mulOneIn n A) :=
-  ⟨n, 1, hn.1, one_ne_zero, ⟨.symm <| (dimOneIso _).trans <| .symm <|
+  ⟨n, 1, hn.out, one_ne_zero, ⟨.symm <| (dimOneIso _).trans <| .symm <|
     matrixEquivTensor _ _ _ |>.trans <| Algebra.TensorProduct.comm _ _ _⟩⟩
 
 lemma mul_assoc (A B C : CSA K) :
@@ -342,9 +342,9 @@ instance Mul : Mul <| BrauerGroup (K := K) :=
 instance One : One (BrauerGroup (K := K)) := ⟨Quotient.mk (CSASetoid) oneIn'⟩
 
 theorem mul_assoc' (A B C : BrauerGroup (K := K)) : A * B * C = A * (B * C) := by
-  induction A using Quotient.inductionOn' with | h A
-  induction B using Quotient.inductionOn' with | h B
-  induction C using Quotient.inductionOn' with | h C
+  induction A using Quotient.inductionOn with | h A
+  induction B using Quotient.inductionOn with | h B
+  induction C using Quotient.inductionOn with | h C
   apply Quotient.sound; exact mul_assoc _ _ _
 
 lemma mul_inv (A : CSA.{u, u} K) : IsBrauerEquivalent (mul A (inv (K := K) A)) oneIn' := by
@@ -352,14 +352,14 @@ lemma mul_inv (A : CSA.{u, u} K) : IsBrauerEquivalent (mul A (inv (K := K) A)) o
   let n := Module.finrank K A
   have hn : NeZero n := ⟨Module.finrank_pos.ne'⟩
   have := tensorSelfOp K A
-  exact ⟨1, n, one_ne_zero, hn.1, ⟨dimOneIso _|>.trans this⟩⟩
+  exact ⟨1, n, one_ne_zero, hn.out, ⟨dimOneIso _|>.trans this⟩⟩
 
 lemma inv_mul (A : CSA.{u, u} K) : IsBrauerEquivalent (mul (inv (K := K) A) A) oneIn' := by
   unfold mul inv oneIn'
   let n := Module.finrank K A
   have hn : NeZero n := ⟨Module.finrank_pos.ne'⟩
   have := tensorOpSelf K A
-  exact ⟨1, n, one_ne_zero, hn.1, ⟨dimOneIso _|>.trans this⟩⟩
+  exact ⟨1, n, one_ne_zero, hn.out, ⟨dimOneIso _|>.trans this⟩⟩
 
 variable (K R : Type*) [CommSemiring K] [Semiring R] [Algebra K R] in
 open Matrix MulOpposite in
@@ -372,12 +372,9 @@ def matrixEquivMatrixMopAlgebra (n : ℕ) :
   right_inv a := by aesop
   map_mul' x y := unop_injective <| by ext; simp [transpose_map, transpose_apply, Matrix.mul_apply]
   map_add' x y := by aesop
-  commutes' k := by
-    simp only [MulOpposite.algebraMap_apply, op_inj]; ext i j
-    simp only [map_apply, transpose_apply, algebraMap_matrix_apply]
-    if h : i = j then simp only [h, ↓reduceIte, MulOpposite.algebraMap_apply, unop_op]
-    else simp only [MulOpposite.algebraMap_apply, h, ↓reduceIte, unop_eq_zero_iff, ite_eq_right_iff,
-      op_eq_zero_iff]; tauto
+  map_smul' k M := unop_injective <| by
+    ext i j
+    simp [map_apply, transpose_apply, Matrix.smul_apply]
 
 lemma inv_eqv (A B : CSA K) (hAB : IsBrauerEquivalent A B) :
     IsBrauerEquivalent (inv (K := K) A) (inv (K := K) B) := by
@@ -392,17 +389,17 @@ instance Inv : Inv (BrauerGroup (K := K)) where
     exact Quotient.sound (inv_eqv (K := K) A B hAB)
 
 theorem mul_left_inv' (A : BrauerGroup (K := K)) : A⁻¹ * A = 1 := by
-  induction A using Quotient.inductionOn' with | h A
+  induction A using Quotient.inductionOn with | h A
   change _ = Quotient.mk'' oneIn'
   apply Quotient.sound; exact inv_mul A
 
 theorem one_mul' (A : BrauerGroup (K := K)) : 1 * A = A := by
-  induction A using Quotient.inductionOn' with | h A
+  induction A using Quotient.inductionOn with | h A
   change Quotient.mk'' oneIn' * _ = _; apply Quotient.sound
   exact iso_to_eqv _ _ (Algebra.TensorProduct.lid K A)
 
 theorem mul_one' (A : BrauerGroup (K := K)) : A * 1 = A := by
-  induction A using Quotient.inductionOn' with | h A
+  induction A using Quotient.inductionOn with | h A
   change _ * Quotient.mk'' oneIn' = _; apply Quotient.sound
   exact iso_to_eqv _ _ (Algebra.TensorProduct.rid K K A)
 
@@ -418,7 +415,7 @@ lemma Alg_closed_equiv_one [IsAlgClosed K] : ∀(A : CSA K), IsBrauerEquivalent 
   exact ⟨1, n, one_ne_zero, hn, ⟨dimOneIso A|>.trans iso⟩⟩
 
 lemma Alg_closed_eq_one [IsAlgClosed K] : ∀(A : BrauerGroup (K := K)), A = 1 := by
-  intro A; induction A using Quotient.inductionOn' with | h A
+  intro A; induction A using Quotient.inductionOn with | h A
   change _ = Quotient.mk'' oneIn'; apply Quotient.sound
   change IsBrauerEquivalent _ _; exact Alg_closed_equiv_one A
 
@@ -458,7 +455,6 @@ theorem baseChangeTensorLinear_tmul (e e' : E) (a : A) (b : B) :
 def baseChangeTensorEquiv :
     (E ⊗[K] A) ⊗[E] (E ⊗[K] B) ≃ₐ[E] E ⊗[K] (A ⊗[K] B) :=
   AlgEquiv.ofLinearEquiv (baseChangeTensorLinear (K := K) (E := E) A B)
-    (by simp [baseChangeTensorLinear, Algebra.TensorProduct.one_def])
     ((LinearMap.map_mul_iff _).2 <| by
       ext a1 b1 a2 b2
       simp [baseChangeTensorLinear, Algebra.TensorProduct.tmul_mul_tmul,
@@ -490,13 +486,7 @@ def e2 :
     (E ⊗[K] A) ⊗[E] Matrix (Fin m) (Fin m) E ≃ₐ[E]
     (E ⊗[K] A) ⊗[E] (E ⊗[K] Matrix (Fin m) (Fin m) K) :=
   Algebra.TensorProduct.congr .refl <|
-    { __ := matrixEquivTensor (Fin m) K E
-      commutes' e := by
-        change matrixEquivTensor (Fin m) K E (Matrix.diagonal fun _ ↦ e) =
-          e ⊗ₜ[K] (1 : Matrix (Fin m) (Fin m) K)
-        rw [← Matrix.sum_single_eq_diagonal, map_sum]
-        simp only [matrixEquivTensor_apply_single]
-        rw [← TensorProduct.tmul_sum, Matrix.sum_single_one] }
+    matrixEquivTensor' (Fin m) K E
 
 /-- Reassociates a tensor product after base change along `K → E`. -/
 def e3 :
@@ -605,8 +595,8 @@ abbrev BaseChange : BrauerGroup (K := K) →* BrauerGroup (K := E) where
           (dimOneIso (K := E) E).symm⟩⟩
   map_mul' := by
     intro x y
-    induction x using Quotient.inductionOn' with | h A
-    induction y using Quotient.inductionOn' with | h B
+    induction x using Quotient.inductionOn with | h A
+    induction y using Quotient.inductionOn with | h B
     simp only [Quotient.map'_mk'']
     erw [Quotient.map'_mk'']
     erw [Quotient.eq'']
@@ -620,15 +610,15 @@ abbrev BaseChangeQToC := BaseChange (K := ℚ) (E := ℂ)
 lemma BaseChangeQToC_eq_one : BaseChangeQToC = 1 := by
   have : IsAlgClosed ℂ := Complex.isAlgClosed
   ext A; simp only [MonoidHom.coe_mk, OneHom.coe_mk, MonoidHom.one_apply]
-  induction A using Quotient.inductionOn' with | h A;
+  induction A using Quotient.inductionOn with | h A;
   simp only [Quotient.map'_mk'']; apply Quotient.sound
   exact BrauerGroup.Alg_closed_equiv_one _
 
 instance IsAbelBrauer : CommGroup (BrauerGroup (K := K)) where
   __ := BrauerGroup.BruaerGroup
   mul_comm A B := by
-    induction A using Quotient.inductionOn' with | h A
-    induction B using Quotient.inductionOn' with | h B
+    induction A using Quotient.inductionOn with | h A
+    induction B using Quotient.inductionOn with | h B
     apply Quotient.sound'
     exact ⟨1, 1, one_ne_zero, one_ne_zero, ⟨.mapMatrix <| Algebra.TensorProduct.comm ..⟩⟩
 
@@ -659,7 +649,7 @@ def Aux' (F K E : Type u) [Field F] [Field K] [Field E]
           Algebra.smul_def, Algebra.smul_def, _root_.mul_assoc] }
   let equiv := (Algebra.TensorProduct.assoc F K E E K A).symm.trans
     (Algebra.TensorProduct.congr (Algebra.TensorProduct.rid K E E) (AlgEquiv.refl (R := F)))
-  exact .ofLinearEquiv (Aux F K E A) equiv.map_one equiv.map_mul
+  exact .ofLinearEquiv (Aux F K E A) equiv.map_mul
 
 end baseChangeIdem
 
@@ -670,7 +660,7 @@ lemma baseChangeIdem (F K E : Type u) [Field F] [Field K] [Field E]
     BrauerGroupHom.BaseChange := by
   ext A
   simp only [MonoidHom.coe_mk, OneHom.coe_mk, MonoidHom.coe_comp, Function.comp_apply]
-  induction A using Quotient.inductionOn' with | h A
+  induction A using Quotient.inductionOn with | h A
   simp only [Quotient.map'_mk'', Quotient.eq'']
   exact ⟨1, 1, one_ne_zero, one_ne_zero, ⟨.mapMatrix <| .symm <| baseChangeIdem.Aux' ..⟩⟩
 
@@ -681,7 +671,7 @@ def Br : FieldCat ⥤ CommGrpCat where
   map_id F := by
     ext A
     simp only [CommGrpCat.coe_of]
-    induction A using Quotient.inductionOn' with | h A
+    induction A using Quotient.inductionOn with | h A
     simp only [CommGrpCat.hom_ofHom, MonoidHom.coe_mk, OneHom.coe_mk,
       Quotient.map'_mk'', CommGrpCat.hom_id, MonoidHom.id_apply, Quotient.eq]
     change IsBrauerEquivalent _ _

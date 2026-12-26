@@ -117,7 +117,7 @@ theorem diag_sigma {bw : ℝ} {Lstar : ℕ} {κc : MajConsts} {N p : ℕ} {Δ a 
     push_cast
     rw [Real.coe_toNNReal _ hε.le, Real.coe_toNNReal _ hρ.le]
     calc (s : ℝ) * ε⁻¹ * ρ = (s : ℝ) * (ρ / ε) := by ring
-      _ ≤ (s : ℝ) * 1 := mul_le_mul_of_nonneg_left ((div_le_one hε).mpr hρε) s.2
+      _ ≤ (s : ℝ) * 1 := mul_le_mul_of_nonneg_left ((div_le_one hε).mpr hρε) s.val_nonneg
       _ = s := mul_one _
   · rw [abs_of_pos hρ]
     calc ENNReal.ofReal ρ * (κc.Cslow / ENNReal.ofReal (ε * Δ))
@@ -407,10 +407,10 @@ theorem diag_ledger_case {Cw cr σ₀ η₀ Cu : ℝ} {N p : ℕ} {G G' : GenSta
     (hflux : ∀ (q : OddSlot) (ctx : StageCtx D b j₀ G'.level q) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux q ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level q.1 (ctx.1.recenter D (D.eps (G'.level - 1) • X))
+        if IsAdmissibleChain D b j₀ G'.level q.val (ctx.val.recenter D (D.eps (G'.level - 1) • X))
         then (D.eps (G.level - 1) ^ (-η₀) * (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) •
           fluxCoeff (firstSourceFlux D b j₀ Dm G.level (liftLength D G.level) N p 0 Cc0 t
-            (ctx.1.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
+            (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
         else 0)
     (hm : ownSize D G.level ≤ 1 / 100) {Ca Cown Cd : ℝ} (hCa : 0 ≤ Ca) (hCown : 0 ≤ Cown)
     (haτ : ocA D.α D.q D.Λ G'.level * ocTauPP D.α D.q D.Λ G.level ≤
@@ -419,8 +419,8 @@ theorem diag_ledger_case {Cw cr σ₀ η₀ Cu : ℝ} {N p : ℕ} {G G' : GenSta
     (hCd : D.eps G.level ^ (1 + D.α) ≤ Cd * Real.sqrt (D.kap G.level * D.kap G'.level))
     (κc : MajConsts) {Δ a a₀ : ℝ} {L₀ : ℕ} {s Wg Wc Wl Kg Kd S : ℝ≥0} {Wr Cold Cslow : ℝ}
     (hC : DiagConsts b kI.Lstar κc N p Δ a a₀ L₀ s Wg Wc Wl Kg Kd S Wr Cold Cslow)
-    (hres0 : 0 ≤ compReserve kI v'.1)
-    (hresΔ : compReserve kI v'.1 + ((fsR N p (2 * N + 1) : ℕ) : ℝ) * Δ ≤ 2)
+    (hres0 : 0 ≤ compReserve kI v'.val)
+    (hresΔ : compReserve kI v'.val + ((fsR N p (2 * N + 1) : ℕ) : ℝ) * Δ ≤ 2)
     (hcr0 : 0 < cr) (hcr1 : cr ≤ 1)
     (hthr : diagThr (constCtx κc S Kg Kd) Dm N p s Wg Wl Wc Cu Ca Cd Cown Wr cr ≤ Cw) :
     LedgerConcl kI κc G' v' u' γ' := by
@@ -485,11 +485,12 @@ theorem diag_ledger_case {Cw cr σ₀ η₀ Cu : ℝ} {N p : ℕ} {G G' : GenSta
   have hNR : N + Dm + 2 ≤ min sX sZ := by omega
   have hLC : LeavesCertified D b j₀ X.leaf := by
     have hB := fun pc : OddSlot => bridgeCtx_of hΛ hF.hζ hF.hκb hF.hb hstart G.exports hρ.ne' hN
-      (min_le_left sX sZ) (min_le_right sX sZ) hNR hsc.hDst Cc0 hDL pc.1
+      (min_le_left sX sZ) (min_le_right sX sZ) hNR hsc.hDst Cc0 hDL pc.val
     exact leavesCertified_bleaf env hij hF.hexpU hm hCd hc hκm hκle hC.hΔ le_rfl hσl
       (by omega) (by omega) _ _ _ hB fun x => exists_leafRep hΛ hF.hζ hF.hκb hF.hb hstart
-        G.exports hρ.ne' hN (min_le_left sX sZ) (min_le_right sX sZ) hNR hsc.hDst Cc0 hDL hκm x.1.1
-        x.2.1 x.2.2.1 (by have := Nat.lt_succ_iff.mp x.2.2.2.1.2; omega) (by omega) x.2.2.2.2
+        G.exports hρ.ne' hN (min_le_left sX sZ) (min_le_right sX sZ) hNR hsc.hDst
+          Cc0 hDL hκm x.1.val
+        x.2.1 x.2.2.1 (by have := Nat.lt_succ_iff.mp x.2.2.2.1.isLt; omega) (by omega) x.2.2.2.2
   have ha0 : 0 ≤ a := by have := mul_pos Real.pi_pos hF.hb; linarith [hC.ha3]
   refine ⟨fun d _ _ => Wr * (|lamd d| * ((F * Real.toNNReal ρ ^ (d - 1) : ℝ≥0) : ℝ)),
     fun d _ _ => mul_nonneg hC.hWr0 (mul_nonneg (abs_nonneg _) (NNReal.coe_nonneg _)),
@@ -534,10 +535,10 @@ theorem diag_ledger_case {Cw cr σ₀ η₀ Cu : ℝ} {N p : ℕ} {G G' : GenSta
           .mul (.time _) hd', fun ctx t ht X z => ?_⟩
         rw [hflux q ctx d I t X z hd]
         split_ifs with hadm
-        · have hPz : slotCtx D b j₀ i q.1 t (ctx.1.recenter D (D.eps (i - 1) • X)) z :=
+        · have hPz : slotCtx D b j₀ i q.val t (ctx.val.recenter D (D.eps (i - 1) • X)) z :=
             And.intro hadm ht
           have h1 := hv t _ z hPz
-          have h2 := hφ q ⟨(t, ctx.1.recenter D (D.eps (i - 1) • X), z), hPz⟩
+          have h2 := hφ q ⟨(t, ctx.val.recenter D (D.eps (i - 1) • X), z), hPz⟩
           simp only [Pi.smul_apply, smul_eq_mul, GenSort.mul, GenSort.ofTime, TimeLetter.eval]
           rw [h1, ← h2]
           simp only [hlamd, Nat.add_sub_cancel]
@@ -545,11 +546,11 @@ theorem diag_ledger_case {Cw cr σ₀ η₀ Cu : ℝ} {N p : ℕ} {G G' : GenSta
         · rfl
       · refine (ledgerSum_le D κc Δ a₀ X.leaf hC.ha₀
           (fun pc => Gen.mul (Gen.time (.const (lamd d))) (E pc)) ha0 (3 * Real.pi * b) kI.Lstar
-          (compReserve kI v'.1) (ENNReal.ofReal |lamd d| *
+          (compReserve kI v'.val) (ENNReal.ofReal |lamd d| *
             ((F * Real.toNNReal ρ ^ (d - 1) : ℝ≥0) : ℝ≥0∞)) fun pc t ht => ?_).trans ?_
         · rw [genNorm_mul_eq _ _ _ _ _ (hX.hshape _ (not_isMarkShape_mul _ _)),
             genNorm_const_eq _ _ _ _ _ _ (hX.hshape _ (not_isMarkShape_time _))]
-          exact mul_le_mul' le_rfl (hbound pc t ht (compReserve kI v'.1) 0 hres0 hresΔ
+          exact mul_le_mul' le_rfl (hbound pc t ht (compReserve kI v'.val) 0 hres0 hresΔ
             (by rw [zero_add]; exact hC.hLf))
         · calc wsum (3 * Real.pi * b) kI.Lstar (expProfile 1 a) * (ENNReal.ofReal |lamd d| *
                 ((F * Real.toNNReal ρ ^ (d - 1) : ℝ≥0) : ℝ≥0∞))
@@ -564,7 +565,7 @@ theorem diag_ledger_case {Cw cr σ₀ η₀ Cu : ℝ} {N p : ℕ} {G G' : GenSta
       · rw [G'.fam.flux_zero q ctx v' u' γ' d I (fun h => hd h.1)]
         split_ifs <;> simp [GenSort.ofTime, TimeLetter.eval]
       · refine (ledgerSum_le D κc Δ a₀ X.leaf hC.ha₀ (fun pc => Gen.time (.const 0)) ha0
-          (3 * Real.pi * b) kI.Lstar (compReserve kI v'.1) 0 fun pc t _ => ?_).trans ?_
+          (3 * Real.pi * b) kI.Lstar (compReserve kI v'.val) 0 fun pc t _ => ?_).trans ?_
         · rw [genNorm_const_eq _ _ _ _ _ _ (hX.hshape _ (not_isMarkShape_time _))]
           simp
         · rw [mul_zero]

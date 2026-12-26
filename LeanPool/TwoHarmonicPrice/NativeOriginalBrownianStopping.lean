@@ -41,7 +41,7 @@ def nativeOriginalDriverFiltration {Ω E I : Type*} [mΩ : MeasurableSpace Ω]
   le'
     t :=
     (hY.prodMk
-        (Measurable.of_eval fun i => Measurable.of_eval fun r : Iic t => hW i r.1)).comap_le
+        (Measurable.of_eval fun i => Measurable.of_eval fun r : Iic t => hW i r.val)).comap_le
 
 private theorem native_stopping_coordinate_joint_fresh {Ω H D I : Type*} [MeasurableSpace Ω]
     [MeasurableSpace H] [MeasurableSpace D] [Finite I] (P : Measure Ω)
@@ -107,38 +107,38 @@ theorem native_originalBrownian_fresh_shiftSample {Ω E I : Type*} [MeasurableSp
     (s : ℝ≥0) (S : Finset ℝ≥0) :
     Indep (nativeDriverPastSigma Y W s)
         ((inferInstance : MeasurableSpace (I → S → ℝ)).comap
-          (fun ω i r => W i (s + r.1) ω - W i s ω))
+          (fun ω i r => W i (s + r.val) ω - W i s ω))
         P ∧
-      HasLaw (fun ω i (r : S) => W i (s + r.1) ω - W i s ω)
+      HasLaw (fun ω i (r : S) => W i (s + r.val) ω - W i s ω)
         (Measure.pi fun _ : I => BrownianReal.projectiveFamily S) P := by
-  let x (w : ℝ≥0 → ℝ) (r : Iic s) := w r.1
-  let z (w : ℝ≥0 → ℝ) (r : S) := w (s + r.1) - w s
-  let X (ω : Ω) (i : I) (r : Iic s) := W i r.1 ω
-  let Z (ω : Ω) (i : I) (r : S) := W i (s + r.1) ω - W i s ω
-  have xm : Measurable x := Measurable.of_eval fun r => measurable_pi_apply r.1
+  let x (w : ℝ≥0 → ℝ) (r : Iic s) := w r.val
+  let z (w : ℝ≥0 → ℝ) (r : S) := w (s + r.val) - w s
+  let X (ω : Ω) (i : I) (r : Iic s) := W i r.val ω
+  let Z (ω : Ω) (i : I) (r : S) := W i (s + r.val) ω - W i s ω
+  have xm : Measurable x := Measurable.of_eval fun r => measurable_pi_apply r.val
   have zm : Measurable z :=
-    Measurable.of_eval fun r => (measurable_pi_apply (s + r.1)).sub (measurable_pi_apply s)
-  have XM : Measurable X := Measurable.of_eval fun i => Measurable.of_eval fun r => hW i r.1
+    Measurable.of_eval fun r => (measurable_pi_apply (s + r.val)).sub (measurable_pi_apply s)
+  have XM : Measurable X := Measurable.of_eval fun i => Measurable.of_eval fun r => hW i r.val
   have ZM : Measurable Z :=
-    Measurable.of_eval fun i => Measurable.of_eval fun r => (hW i (s + r.1)).sub (hW i s)
+    Measurable.of_eval fun i => Measurable.of_eval fun r => (hW i (s + r.val)).sub (hW i s)
   have hSc (i : I) :
-    IndepFun (fun ω (r : Iic s) => W i r.1 ω) (fun ω (r : S) => W i (s + r.1) ω - W i s ω)
+    IndepFun (fun ω (r : Iic s) => W i r.val ω) (fun ω (r : S) => W i (s + r.val) ω - W i s ω)
       P := by
     have h :=
       ((hBrown i).indepFun_shift s).symm.comp measurable_id
-        (Measurable.of_eval fun r : S => measurable_pi_apply r.1)
+        (Measurable.of_eval fun r : S => measurable_pi_apply r.val)
     simpa only [Function.comp_def, id_eq] using h
   have hXZ : IndepFun X Z P :=
     native_stopping_coordinate_joint_fresh P (fun i ω => X ω i) (fun i ω => Z ω i)
-      (fun i => Measurable.of_eval fun r => hW i r.1)
-      (fun i => Measurable.of_eval fun r => (hW i (s + r.1)).sub (hW i s))
+      (fun i => Measurable.of_eval fun r => hW i r.val)
+      (fun i => Measurable.of_eval fun r => (hW i (s + r.val)).sub (hW i s))
       (hPaths.comp (fun _ w => (x w, z w)) (fun _ => xm.prodMk zm)) hSc
   have hm : Measurable (fun w : I → ℝ≥0 → ℝ => ((fun i => x (w i)), fun i => z (w i))) :=
     (Measurable.of_eval fun i => xm.comp (measurable_pi_apply i)).prodMk
       (Measurable.of_eval fun i => zm.comp (measurable_pi_apply i))
   have h0 : IndepFun Y (fun ω => (X ω, Z ω)) P := hInitial.comp measurable_id hm
   have hLaw (i : I) :
-    HasLaw (fun ω (r : S) => W i (s + r.1) ω - W i s ω) (BrownianReal.projectiveFamily S) P :=
+    HasLaw (fun ω (r : S) => W i (s + r.val) ω - W i s ω) (BrownianReal.projectiveFamily S) P :=
     ((hBrown i).shift s).hasLaw S
   exact
     ⟨(IndepFun_iff_Indep _ _ _).1
@@ -161,14 +161,14 @@ theorem native_originalBrownian_boundedStopping_shiftSample {Ω E I : Type*}
     (H : ℝ≥0) (hBound : ∀ ω, T ω ≤ H) (S : Finset ℝ≥0) :
     Indep hT.measurableSpace
         ((inferInstance : MeasurableSpace (I → S → ℝ)).comap
-          (fun ω i r => W i (T ω + r.1) ω - W i (T ω) ω))
+          (fun ω i r => W i (T ω + r.val) ω - W i (T ω) ω))
         P ∧
-      HasLaw (fun ω i (r : S) => W i (T ω + r.1) ω - W i (T ω) ω)
+      HasLaw (fun ω i (r : S) => W i (T ω + r.val) ω - W i (T ω) ω)
         (Measure.pi fun _ : I => BrownianReal.projectiveFamily S) P := by
   classical
-  let X (s : ℝ≥0) (ω : Ω) (i : I) (r : S) := W i (s + r.1) ω - W i s ω
+  let X (s : ℝ≥0) (ω : Ω) (i : I) (r : S) := W i (s + r.val) ω - W i s ω
   have hXm (s : ℝ≥0) : Measurable (X s) :=
-    Measurable.of_eval fun i => Measurable.of_eval fun r => (hW i (s + r.1)).sub (hW i s)
+    Measurable.of_eval fun i => Measurable.of_eval fun r => (hW i (s + r.val)).sub (hW i s)
   have hAll : ∀ᵐ ω ∂P, ∀ i, Continuous (fun t => W i t ω) :=
     ae_all_iff.2 fun i => (hBrown i).cont
   have hXc : ∀ᵐ ω ∂P, Continuous (fun s => X s ω) := by

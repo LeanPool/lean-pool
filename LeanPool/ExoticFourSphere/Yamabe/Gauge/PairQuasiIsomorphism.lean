@@ -59,7 +59,7 @@ theorem isQuasiIso_iff_points {L : X →L[ℝ] Y} {L' : X' →L[ℝ] Y'}
       exact congrArg Subtype.val this
     · intro x hx
       obtain ⟨y,hy⟩ := hk.2 ⟨x,hx⟩
-      exact ⟨y,y.2,(kv _).symm.trans (congrArg Subtype.val hy)⟩
+      exact ⟨y,y.property,(kv _).symm.trans (congrArg Subtype.val hy)⟩
     · intro y hy
       apply (lc _).mp
       exact hc.1 (by rw [map_zero, rc]; exact hy)
@@ -70,9 +70,9 @@ theorem isQuasiIso_iff_points {L : X →L[ℝ] Y} {L' : X' →L[ℝ] Y'}
   · rintro ⟨k,s,c,t⟩
     refine ⟨h, (show Bijective K from ⟨?_,?_⟩), (show Bijective C from ⟨?_,?_⟩)⟩
     · rw [injective_iff_map_eq_zero]
-      exact fun x hx => Subtype.ext (k x x.2 ((kv _).symm.trans (congrArg Subtype.val hx)))
+      exact fun x hx => Subtype.ext (k x x.property ((kv _).symm.trans (congrArg Subtype.val hx)))
     · intro x'
-      obtain ⟨x,hx,hpx⟩ := s _ x'.2
+      obtain ⟨x,hx,hpx⟩ := s _ x'.property
       exact ⟨⟨x,hx⟩,Subtype.ext ((kv _).trans hpx)⟩
     · rw [injective_iff_map_eq_zero]
       intro z hz

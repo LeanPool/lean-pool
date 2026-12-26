@@ -69,21 +69,21 @@ theorem exists_monotone_subfamily_iInf {X I : Type*} [TopologicalSpace X]
       exact le_iInf (fun i ↦ hf (mem_range_self i) x)
   obtain ⟨G, hGF, hcount, hG⟩ := exists_countable_upperSemicontinuous_isGLB
     (fun f hf ↦ by obtain ⟨i, rfl⟩ := hf; exact hu i) hF
-  choose c hc using fun g : G ↦ hGF g.2
+  choose c hc using fun g : G ↦ hGF g.property
   let : Countable G := hcount.to_subtype
   let i₀ : I := Classical.arbitrary I
   let A : Set I := insert i₀ (range c)
   have hA : A.Nonempty := ⟨i₀, mem_insert _ _⟩
   have hAcount : A.Countable := (Set.countable_range c).insert i₀
   obtain ⟨v, hv⟩ := (Set.countable_iff_exists_surjective hA).mp hAcount
-  obtain ⟨a, ha, hbound⟩ := exists_monotone_index_majorant (fun n ↦ (v n).1)
+  obtain ⟨a, ha, hbound⟩ := exists_monotone_index_majorant (fun n ↦ (v n).val)
   refine ⟨a, ha, fun x ↦ le_antisymm ?_ ?_⟩
   · have hlower : (fun x ↦ ⨅ n, u (a n) x) ∈ lowerBounds G := by
       intro g hg x
       let g' : G := ⟨g, hg⟩
       have hcA : c g' ∈ A := mem_insert_of_mem _ (mem_range_self g')
       obtain ⟨n, hn⟩ := hv ⟨c g', hcA⟩
-      have hvn : (v n).1 = c g' := congrArg Subtype.val hn
+      have hvn : (v n).val = c g' := congrArg Subtype.val hn
       have hc_le : c g' ≤ a n := by simpa only [hvn] using hbound n
       have hfun : u (c g') x = g x := congrFun (hc g') x
       exact (iInf_le (fun n ↦ u (a n) x) n).trans
@@ -104,8 +104,8 @@ theorem discPshOn_iInf_of_antitone {u : I → E → EReal} {U : Set E}
     SGPT.Foundations.Analysis.DiscPshOn (fun x ↦ ⨅ i, u i x) U := by
   obtain ⟨a, ha, heq⟩ := exists_monotone_subfamily_iInf
     (fun i (x : U) ↦ u i x)
-    (fun i ↦ upperSemicontinuousOn_iff_restrict.mpr (hu i).upperSemicontinuousOn)
-    (fun x ↦ hanti x.1 x.2)
+    (fun i ↦ upperSemicontinuous_restrict_iff.mpr (hu i).upperSemicontinuousOn)
+    (fun x ↦ hanti x.val x.property)
   have hseq : SGPT.Foundations.Analysis.DiscPshOn (fun x ↦ ⨅ n, u (a n) x) U :=
     SGPT.Foundations.Analysis.DiscPshOn.iInf_of_antitone (fun n ↦ hu (a n))
       (fun x hx m n hmn ↦ hanti x hx (ha hmn))

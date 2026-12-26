@@ -86,7 +86,7 @@ theorem weakDerivative_integrationByParts_H10
       (G : H¹₀(Ω) → ℝ) ∘ testFunctionToH10Linear (n := n) (Ω := Ω) := by
     funext φ
     have hfint : ⟪f, derivCoordCLM (n := n) (Ω := Ω) i (testFunctionToH10 φ)⟫_ℝ =
-        ∫ x, (f : ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x ∂domainMeasure n Ω := by
+        ∫ x, (f : ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x ∂domainMeasure n Ω := by
       rw [MeasureTheory.L2.inner_def]
       apply integral_congr_ae
       filter_upwards [derivCoordCLM_testFunction_apply_ae (n := n) (Ω := Ω) i φ] with x hx
@@ -95,7 +95,7 @@ theorem weakDerivative_integrationByParts_H10
     change ⟪f, derivCoordCLM (n := n) (Ω := Ω) i (testFunctionToH10 φ)⟫_ℝ =
       -⟪g, baseCoordCLM (n := n) (Ω := Ω) (testFunctionToH10 φ)⟫_ℝ
     rw [hfint, inner_base_testFunction_eq_integral g φ]
-    simpa [iteratedPartialDeriv] using hfg φ φ.2
+    simpa [iteratedPartialDeriv] using hfg φ φ.property
   exact congrFun ((denseRange_testFunctionToH10Linear (n := n) (Ω := Ω)).equalizer
     F.continuous G.continuous htest) v
 
@@ -108,31 +108,31 @@ theorem exists_H10_mul_testFunction_W1Top
     ∃ v : H¹₀(Ω),
       (((baseCoordCLM (n := n) (Ω := Ω) v :
           DerivLp n 2 Ω) : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω]
-        fun x ↦ φ.1.toFun x *
+        fun x ↦ φ.val.toFun x *
           (((A : WkpAmbientOn n 1 ∞ Ω) (baseIndex n 1) :
             DerivLp n ∞ Ω) : ℝ^n → ℝ) x) ∧
       ∀ i : Fin n,
         ((derivCoordCLM (n := n) (Ω := Ω) i v :
             DerivLp n 2 Ω) : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω]
-          fun x ↦ φ.1.toFun x *
+          fun x ↦ φ.val.toFun x *
               (((A : WkpAmbientOn n 1 ∞ Ω) (singleDerivIndex n i) :
                 DerivLp n ∞ Ω) : ℝ^n → ℝ) x +
-            iteratedPartialDeriv (n := n) [i] φ.1.toFun x *
+            iteratedPartialDeriv (n := n) [i] φ.val.toFun x *
               (((A : WkpAmbientOn n 1 ∞ Ω) (baseIndex n 1) :
                 DerivLp n ∞ Ω) : ℝ^n → ℝ) x := by
   classical
   let a : ℝ^n → ℝ := ((A : WkpAmbientOn n 1 ∞ Ω) (baseIndex n 1) : DerivLp n ∞ Ω)
   let da : Fin n → ℝ^n → ℝ := fun i ↦
     ((A : WkpAmbientOn n 1 ∞ Ω) (singleDerivIndex n i) : DerivLp n ∞ Ω)
-  let b : ℝ^n → ℝ := fun x ↦ φ.1.toFun x * a x
+  let b : ℝ^n → ℝ := fun x ↦ φ.val.toFun x * a x
   let d : Fin n → ℝ^n → ℝ := fun i x ↦
-    φ.1.toFun x * da i x + iteratedPartialDeriv (n := n) [i] φ.1.toFun x * a x
-  have hφLp : MemLp φ.1.toFun 2 (domainMeasure n Ω) :=
-    φ.1.contDiff.continuous.memLp_of_hasCompactSupport φ.1.hasCompactSupport
+    φ.val.toFun x * da i x + iteratedPartialDeriv (n := n) [i] φ.val.toFun x * a x
+  have hφLp : MemLp φ.val.toFun 2 (domainMeasure n Ω) :=
+    φ.val.contDiff.continuous.memLp_of_hasCompactSupport φ.val.hasCompactSupport
   have hdφLp (i : Fin n) :
-      MemLp (fun x ↦ iteratedPartialDeriv (n := n) [i] φ.1.toFun x) 2 (domainMeasure n Ω) :=
-    (PDE.contDiff_top_iteratedPartialDeriv (n := n) φ.1.contDiff [i]).continuous
-      |>.memLp_of_hasCompactSupport (iteratedPartialDeriv_hasCompactSupport (n := n) φ.1 [i])
+      MemLp (fun x ↦ iteratedPartialDeriv (n := n) [i] φ.val.toFun x) 2 (domainMeasure n Ω) :=
+    (PDE.contDiff_top_iteratedPartialDeriv (n := n) φ.val.contDiff [i]).continuous
+      |>.memLp_of_hasCompactSupport (iteratedPartialDeriv_hasCompactSupport (n := n) φ.val [i])
   have hbLp : MemLp b 2 (domainMeasure n Ω) := hφLp.fun_mul (Lp.memLp _)
   have hdLp (i : Fin n) : MemLp (d i) 2 (domainMeasure n Ω) :=
     MemLp.add (hφLp.fun_mul (Lp.memLp _)) ((hdφLp i).fun_mul (Lp.memLp _))
@@ -148,20 +148,20 @@ theorem exists_H10_mul_testFunction_W1Top
     · simpa [b, d, a, da] using hasWeakDerivativeOn_mul_testFunction_first
         (p := (∞ : ℝ≥0∞)) (i := i) (Lp.memLp _) (Lp.memLp _)
         (by simpa [a, da, firstDerivIndex_one] using
-          A.property.hasWeakDerivativeOn_first (by norm_num) i) φ.1
+          A.property.hasWeakDerivativeOn_first (by norm_num) i) φ.val
   let V : H¹(Ω) := mkWkpSpaceOnOfWeakDerivatives b (firstOrderRows b d) (by simp) hqLp hqweak
   have hV (r : DerivIndex n 1) : ((((V : WkpAmbientOn n 1 2 Ω) r : DerivLp n 2 Ω) : ℝ^n → ℝ))
       =ᵐ[domainMeasure n Ω] firstOrderRows b d r :=
     mkWkpSpaceOnOfWeakDerivatives_apply_ae b _ (by simp) hqLp hqweak r
   -- `V` is supported in `tsupport φ`, so a cutoff equal to one there fixes it and `V ∈ H¹₀`
   obtain ⟨χ, hχΩ, hχone, -⟩ :=
-    TestFunction.exists_eq_one_on_compact hΩopen φ.1.hasCompactSupport (by exact φ.2)
+    TestFunction.exists_eq_one_on_compact hΩopen φ.val.hasCompactSupport (by exact φ.property)
   have hcutEq : cutoffCLM (n := n) (p := 2) (Ω := Ω) χ V = V := by
     apply WkpSpaceOn.ext_of_base_ae hΩopen
     filter_upwards [cutoffCLM_base_apply_ae (n := n) (p := 2) (Ω := Ω) χ V,
       hV (baseIndex n 1)] with x hx hxb
     rw [hx, hxb]
-    by_cases hφx : (φ.1 : ℝ^n → ℝ) x = 0
+    by_cases hφx : (φ.val : ℝ^n → ℝ) x = 0
     · simp [b, hφx]
     · simp [b, hχone x (subset_tsupport _ hφx)]
   let v : H¹₀(Ω) := ⟨V, by

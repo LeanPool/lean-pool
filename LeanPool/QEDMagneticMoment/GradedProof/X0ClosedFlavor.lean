@@ -47,24 +47,24 @@ def closedFlavoring (Z : Wick.FermionVertex κ → Prop) [DecidablePred Z] (f : 
 /-- The shape of a contraction with one closed fermion loop `Z`. -/
 structure ClosedShape (C : Contraction 1 nA κ) (Z : Wick.FermionVertex κ → Prop)
     [DecidablePred Z] : Prop where
-  inv : ∀ x, isZ Z (C.1.1 x) = isZ Z x
-  open_cycle : ∀ t, ¬ Z t → C.1.1.SameCycle (.inr t) (.inl 0)
-  loop_cycle : ∃ t₀, Z t₀ ∧ ∀ t, Z t → C.1.1.SameCycle (.inr t) (.inr t₀)
+  inv : ∀ x, isZ Z (C.val.1 x) = isZ Z x
+  open_cycle : ∀ t, ¬ Z t → C.val.1.SameCycle (.inr t) (.inl 0)
+  loop_cycle : ∃ t₀, Z t₀ ∧ ∀ t, Z t → C.val.1.SameCycle (.inr t) (.inr t₀)
 
 variable {C : Contraction 1 nA κ} {Z : Wick.FermionVertex κ → Prop} [DecidablePred Z]
 
-theorem isZ_zpow (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x) (z : ℤ) (x : Fin 1 ⊕ Wick.FermionVertex κ) :
-    isZ Z ((C.1.1 ^ z) x) = isZ Z x := by
+theorem isZ_zpow (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) (z : ℤ) (x : Fin 1 ⊕ Wick.FermionVertex κ) :
+    isZ Z ((C.val.1 ^ z) x) = isZ Z x := by
   induction z using Int.induction_on generalizing x with
   | zero => rfl
   | succ z ih => rw [zpow_add_one, Equiv.Perm.mul_apply, ih, hZ]
   | pred z ih =>
     rw [zpow_sub_one, Equiv.Perm.mul_apply, ih]
-    have := hZ (C.1.1⁻¹ x)
-    rwa [show C.1.1 (C.1.1⁻¹ x) = x by simp, eq_comm] at this
+    have := hZ (C.val.1⁻¹ x)
+    rwa [show C.val.1 (C.val.1⁻¹ x) = x by simp, eq_comm] at this
 
-theorem isZ_of_sameCycle (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x)
-    {x y : Fin 1 ⊕ Wick.FermionVertex κ} (h : C.1.1.SameCycle x y) : isZ Z x = isZ Z y := by
+theorem isZ_of_sameCycle (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x)
+    {x y : Fin 1 ⊕ Wick.FermionVertex κ} (h : C.val.1.SameCycle x y) : isZ Z x = isZ Z y := by
   obtain ⟨z, rfl⟩ := h
   exact (isZ_zpow hZ z x).symm
 
@@ -74,12 +74,12 @@ theorem fermionFlavor_closed (f : F) (a : Fin 1 ⊕ Wick.FermionVertex κ) :
   · rfl
   · simp [fermionFlavor, closedFlavoring, isZ]
 
-theorem preserves_closed (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x) (f : F) :
+theorem preserves_closed (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) (f : F) :
     Preserves Φ C (closedFlavoring Φ Z f) := fun a => by
   rw [fermionFlavor_closed, fermionFlavor_closed, hZ]
 
 theorem eq_closed_of_preserves (hC : ClosedShape C Z) {t₀ : Wick.FermionVertex κ}
-    (ht₀ : ∀ t, Z t → C.1.1.SameCycle (.inr t) (.inr t₀)) {φ : Flavoring F κ}
+    (ht₀ : ∀ t, Z t → C.val.1.SameCycle (.inr t) (.inr t₀)) {φ : Flavoring F κ}
     (hφ : Preserves Φ C φ) : φ = closedFlavoring Φ Z (φ t₀) := by
   funext t
   unfold closedFlavoring
@@ -88,14 +88,14 @@ theorem eq_closed_of_preserves (hC : ClosedShape C Z) {t₀ : Wick.FermionVertex
   · exact fermionFlavor_eq_of_sameCycle hφ (hC.open_cycle t h)
 
 /-- The closed loop through `t₀ ∈ Z`. -/
-def zLoop (hZ : ∀ x, isZ Z (C.1.1 x) = isZ Z x) (t₀ : Wick.FermionVertex κ) (h₀ : Z t₀) :
+def zLoop (hZ : ∀ x, isZ Z (C.val.1 x) = isZ Z x) (t₀ : Wick.FermionVertex κ) (h₀ : Z t₀) :
     ClosedLoop C :=
   ⟨Quotient.mk _ (.inr t₀), fun i h => by
     have := isZ_of_sameCycle hZ (Quotient.exact h)
     simp [isZ, h₀] at this⟩
 
 theorem eq_zLoop (hC : ClosedShape C Z) {t₀ : Wick.FermionVertex κ} (h₀ : Z t₀)
-    (ht₀ : ∀ t, Z t → C.1.1.SameCycle (.inr t) (.inr t₀)) (q : ClosedLoop C) :
+    (ht₀ : ∀ t, Z t → C.val.1.SameCycle (.inr t) (.inr t₀)) (q : ClosedLoop C) :
     q = zLoop hC.inv t₀ h₀ := by
   obtain ⟨q, hq⟩ := q
   apply Subtype.ext
@@ -112,9 +112,9 @@ theorem loopWeight_closed (hC : ClosedShape C Z) (f : F) :
   obtain ⟨t₀, h₀, ht₀⟩ := hC.loop_cycle
   rw [loopWeight, Fintype.prod_eq_single (zLoop hC.inv t₀ h₀)
     fun q hq => absurd (eq_zLoop hC h₀ ht₀ q) hq]
-  have hout : isZ Z (zLoop hC.inv t₀ h₀).1.out = true := by
-    have h1 : C.1.1.SameCycle (zLoop hC.inv t₀ h₀).1.out (.inr t₀) :=
-      Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid C.1.1) (Sum.inr t₀)
+  have hout : isZ Z (zLoop hC.inv t₀ h₀).val.out = true := by
+    have h1 : C.val.1.SameCycle (zLoop hC.inv t₀ h₀).val.out (.inr t₀) :=
+      Quotient.mk_out (s := Equiv.Perm.SameCycle.setoid C.val.1) (Sum.inr t₀)
     rw [isZ_of_sameCycle hC.inv h1]
     simp [isZ, h₀]
   rw [fermionFlavor_closed, hout]

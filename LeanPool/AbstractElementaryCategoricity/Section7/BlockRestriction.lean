@@ -101,7 +101,7 @@ theorem infra_73_clean_block {L0 L1 : Type u} [LinearOrder L0] [LinearOrder L1]
   let Bad0 : Set Bk := {b | ∃ x ∈ X0, Infra73MeetsBlock f0 x b}
   let Bad1 : Set Bk := {b | ∃ x ∈ X1, Infra73MeetsBlock f1 x b}
   have hB0 : #Bad0 ≤ #X0 := by
-    have hw : ∀ b : Bad0, ∃ x : X0, Infra73MeetsBlock f0 x.1 b.1 := by
+    have hw : ∀ b : Bad0, ∃ x : X0, Infra73MeetsBlock f0 x.val b.val := by
       rintro ⟨b, x, hx, hm⟩
       exact ⟨⟨x, hx⟩, hm⟩
     choose w hw using hw
@@ -112,7 +112,7 @@ theorem infra_73_clean_block {L0 L1 : Type u} [LinearOrder L0] [LinearOrder L1]
     rw [← hbb] at h
     exact infra_73_meetsBlock_unique f0 _ (hw b) h
   have hB1 : #Bad1 ≤ #X1 := by
-    have hw : ∀ b : Bad1, ∃ x : X1, Infra73MeetsBlock f1 x.1 b.1 := by
+    have hw : ∀ b : Bad1, ∃ x : X1, Infra73MeetsBlock f1 x.val b.val := by
       rintro ⟨b, x, hx, hm⟩
       exact ⟨⟨x, hx⟩, hm⟩
     choose w hw using hw
@@ -228,8 +228,8 @@ open Classical in
 /-- `o₁ ≤ o₂` embeds `o₁.ToType` into `o₂.ToType`. -/
 def infra73ToTypeLe {o₁ o₂ : Ordinal.{u}} (h : o₁ ≤ o₂) : o₁.ToType ↪o o₂.ToType :=
   OrderEmbedding.ofStrictMono
-    (fun x => Ordinal.ToType.mk ⟨(Ordinal.ToType.mk.symm x).1,
-      lt_of_lt_of_le (Ordinal.ToType.mk.symm x).2 h⟩)
+    (fun x => Ordinal.ToType.mk ⟨(Ordinal.ToType.mk.symm x).val,
+      lt_of_lt_of_le (Ordinal.ToType.mk.symm x).property h⟩)
     (by
       intro x y hxy
       apply Ordinal.ToType.mk.lt_iff_lt.mpr
@@ -370,7 +370,7 @@ theorem infra_73_card_terms {lab : Type u} {arity : lab → ℕ} {I : Type u} [L
     (J : Set I) :
     #{t : SupportTerm lab arity I // termSupport t ⊆ J} ≤ #lab * max ℵ₀ #J := by
   let F : {t : SupportTerm lab arity I // termSupport t ⊆ J} → lab × List J :=
-    fun t => (t.1.label, List.ofFn (fun k => (⟨t.1.pos k, t.2 ⟨k, rfl⟩⟩ : J)))
+    fun t => (t.val.label, List.ofFn (fun k => (⟨t.val.pos k, t.property ⟨k, rfl⟩⟩ : J)))
   have hF : Function.Injective F := by
     rintro ⟨⟨l1, p1, m1⟩, h1⟩ ⟨⟨l2, p2, m2⟩, h2⟩ hEq
     simp only [F, Prod.mk.injEq] at hEq
@@ -495,7 +495,7 @@ private theorem card_reservoir_le {α β γ : Type u} [LinearOrder β] [LinearOr
     (r : γ ↪o β) : #{p : α ×ₗ β | (ofLex p).2 ∈ Set.range r} ≤ #α * #γ := by
   classical
   let F : {p : α ×ₗ β | (ofLex p).2 ∈ Set.range r} → α × γ :=
-    fun p => ((ofLex p.1).1, Classical.choose p.2)
+    fun p => ((ofLex p.val).1, Classical.choose p.property)
   have hF : Function.Injective F := by
     rintro ⟨x, hx⟩ ⟨y, hy⟩ hxy
     simp only [F, Prod.mk.injEq] at hxy
@@ -513,7 +513,7 @@ private theorem card_union_lex_block {α β : Type u} {μ : Cardinal.{u}}
   refine mk_le_of_injective (f := fun b : β =>
     (⟨toLex (a, b), Or.inr rfl⟩ : ↥(S ∪ {p | (ofLex p).1 = a}))) ?_
   intro b b' eq
-  exact congrArg (fun p => (ofLex p.1).2) eq
+  exact congrArg (fun p => (ofLex p.val).2) eq
 
 private theorem exists_equiv_into_block_fixing_terms
     (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
@@ -588,9 +588,9 @@ private theorem restricted_test_diagram
 private theorem card_lex_block_section_le {α β : Type u} (b : α) (T : Set (α ×ₗ β)) :
     #↥{m : β | toLex (b, m) ∈ T} ≤ #T := by
   refine mk_le_of_injective (f := fun m : {m : β | toLex (b, m) ∈ T} =>
-    (⟨toLex (b, m.1), m.2⟩ : T)) ?_
+    (⟨toLex (b, m.val), m.property⟩ : T)) ?_
   intro m m' h
-  exact Subtype.ext (congrArg (fun x : T => (ofLex x.1).2) h)
+  exact Subtype.ext (congrArg (fun x : T => (ofLex x.val).2) h)
 
 open Classical in
 /-- **English Prop 7.3, block restriction.** At every tail level, the term values `Z₀` on
@@ -644,7 +644,7 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
   let J0 : Set (Bk ×ₗ M) := SeqSupp ∪ Res
   let ιZ : Type u := {t : SupportTerm P.E.lab P.E.arity (Bk ×ₗ M) // termSupport t ⊆ J0}
   let Z : ιZ → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
-    fun t => A.occ (eA (P.E.realize t.1))
+    fun t => A.occ (eA (P.E.realize t.val))
   have hSeq : #SeqSupp ≤ infra73H P σ := by
     refine (infra_73_card_iUnion_countable _ (fun x => infra_73_card_termSupport _)).trans ?_
     calc #(seq.κIndex × q.idx) * ℵ₀ ≤ infra73H P σ * infra73H P σ :=
@@ -751,9 +751,8 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
     let T : Set (Bk ×ₗ M) := ⋃ j, termSupport (sT j)
     have hsT : ∀ j k, (sT j).pos k ∈ T := fun j k => Set.mem_iUnion.mpr ⟨j, k, rfl⟩
     have hTS : ∀ x ∈ T, x ∈ S := by
-      intro x hx
-      obtain ⟨j, k, rfl⟩ := Set.mem_iUnion.mp hx
-      exact ((supportTermOf P.E (w j)).pos k).2
+      intro x hx; obtain ⟨j, k, rfl⟩ := Set.mem_iUnion.mp hx
+      exact ((supportTermOf P.E (w j)).pos k).property
     have hT : #T ≤ χ0 :=
       (infra_73_card_iUnion_countable _ (fun j => infra_73_card_termSupport _)).trans
         ((mul_le_mul' hβχ0 hχ0inf).trans (mul_eq_self hχ0inf).le)

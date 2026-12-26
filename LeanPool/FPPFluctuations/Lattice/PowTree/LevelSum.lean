@@ -51,7 +51,7 @@ theorem powTree_card_exp_le (j : ℕ) : (2 : ℝ) ^ (j + 1) ≤ Real.exp ((j : �
   have h : (2 : ℝ) ≤ Real.exp 1 := by linarith only [Real.add_one_le_exp (1 : ℝ)]
   calc
     _ ≤ Real.exp 1 ^ (j + 1) := pow_le_pow_left₀ (by norm_num) h _
-    _ = Real.exp ((j : ℝ) + 1) := by rw [← Real.exp_nat_mul]; push_cast; simp
+    _ = Real.exp ((j : ℝ) + 1) := by rw [← Real.exp_natCast_mul]; push_cast; simp
     _ ≤ _ := Real.exp_le_exp.mpr (by linarith)
 
 theorem powTree_sum_dyadic_error :

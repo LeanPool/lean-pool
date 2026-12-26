@@ -262,19 +262,19 @@ def resolutionHomologyEquivExtSucc (n : ℕ) :
   let K := P.complex.linearYonedaObj k Y
   let S := K.sc' n (n + 1) (n + 2)
   let L : LinearMap.ker S.g.hom →ₗ[k] Abelian.Ext X Y (n + 1) :=
-    { toFun := fun f => P.extMk f.1 (n + 2) rfl f.2
-      map_add' := fun f g => (P.add_extMk f.1 g.1 _ rfl f.2 g.2).symm
+    { toFun := fun f => P.extMk f.val (n + 2) rfl f.property
+      map_add' := fun f g => (P.add_extMk f.val g.val _ rfl f.property g.property).symm
       map_smul' := fun c f => by
         symm
         refine (Abelian.Ext.smul_eq_comp_mk₀ _ c).trans ?_
-        refine (P.extMk_comp_mk₀ (f.1 : P.complex.X (n + 1) ⟶ Y) _ rfl f.2 (c • 𝟙 Y)).trans ?_
-        let f' : P.complex.X (n + 1) ⟶ Y := f.1
+        refine (P.extMk_comp_mk₀ (f.val : P.complex.X (n + 1) ⟶ Y) _ rfl f.property (c • 𝟙 Y)).trans ?_
+        let f' : P.complex.X (n + 1) ⟶ Y := f.val
         have h : (f' ≫ (c • 𝟙 Y)) = c • f' := by simp
         congr 1 }
   have hker : LinearMap.range S.moduleCatToCycles = LinearMap.ker L := by
     ext f
-    change (∃ g, S.moduleCatToCycles g = f) ↔ P.extMk f.1 (n + 2) rfl f.2 = 0
-    refine Iff.trans ?_ (P.extMk_eq_zero_iff (f.1 : P.complex.X (n + 1) ⟶ Y) _ rfl f.2 n rfl).symm
+    change (∃ g, S.moduleCatToCycles g = f) ↔ P.extMk f.val (n + 2) rfl f.property = 0
+    refine Iff.trans ?_ (P.extMk_eq_zero_iff (f.val : P.complex.X (n + 1) ⟶ Y) _ rfl f.property n rfl).symm
     constructor
     · rintro ⟨g, rfl⟩
       exact ⟨g, rfl⟩

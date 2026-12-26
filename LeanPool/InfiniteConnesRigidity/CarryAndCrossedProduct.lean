@@ -225,24 +225,24 @@ private theorem suslin_exists_away_specialLinear_eq_of_localization_eq
           (Polynomial.mapRingHom (suslinAwayToProduct M d e)) y := by
   classical
   let ι : Type := Σ ij : Index × Index,
-    {n : ℕ // n ∈ (x.1 ij.1 ij.2).support ∪
-      (y.1 ij.1 ij.2).support}
+    {n : ℕ // n ∈ (x.val ij.1 ij.2).support ∪
+      (y.val ij.1 ij.2).support}
   let a : ι → Localization.Away (d : A) :=
-    fun k => (x.1 k.1.1 k.1.2).coeff (k.2 : ℕ)
+    fun k => (x.val k.1.1 k.1.2).coeff (k.2 : ℕ)
   let b : ι → Localization.Away (d : A) :=
-    fun k => (y.1 k.1.1 k.1.2).coeff (k.2 : ℕ)
+    fun k => (y.val k.1.1 k.1.2).coeff (k.2 : ℕ)
   have hab : ∀ k : ι,
       suslinAwayToLocalization M d (a k) =
         suslinAwayToLocalization M d (b k) := by
     intro k
     have hk := congrArg
       (fun z : Matrix.SpecialLinearGroup Index (Polynomial (Localization M)) =>
-        (z.1 k.1.1 k.1.2).coeff (k.2 : ℕ)) hxy
+        (z.val k.1.1 k.1.2).coeff (k.2 : ℕ)) hxy
     change
       (Polynomial.map (suslinAwayToLocalization M d)
-          (x.1 k.1.1 k.1.2)).coeff (k.2 : ℕ) =
+          (x.val k.1.1 k.1.2)).coeff (k.2 : ℕ) =
         (Polynomial.map (suslinAwayToLocalization M d)
-          (y.1 k.1.1 k.1.2)).coeff (k.2 : ℕ) at hk
+          (y.val k.1.1 k.1.2)).coeff (k.2 : ℕ) at hk
     simpa only [Polynomial.coeff_map, a, b] using hk
   obtain ⟨e, he⟩ :=
     suslin_exists_away_finite_eq_of_localization_eq M d a b hab
@@ -252,15 +252,15 @@ private theorem suslin_exists_away_specialLinear_eq_of_localization_eq
   apply AddMonoidAlgebra.ext
   ext n : 1
   change
-    (Polynomial.map (suslinAwayToProduct M d e) (x.1 i j)).coeff n =
-      (Polynomial.map (suslinAwayToProduct M d e) (y.1 i j)).coeff n
+    (Polynomial.map (suslinAwayToProduct M d e) (x.val i j)).coeff n =
+      (Polynomial.map (suslinAwayToProduct M d e) (y.val i j)).coeff n
   simp only [Polynomial.coeff_map]
-  by_cases hn : n ∈ (x.1 i j).support ∪ (y.1 i j).support
+  by_cases hn : n ∈ (x.val i j).support ∪ (y.val i j).support
   · simpa only [a, b] using
       (he (⟨(i, j), ⟨n, hn⟩⟩ : ι))
-  · have hnx : n ∉ (x.1 i j).support :=
+  · have hnx : n ∉ (x.val i j).support :=
       fun hx => hn (Finset.mem_union_left _ hx)
-    have hny : n ∉ (y.1 i j).support :=
+    have hny : n ∉ (y.val i j).support :=
       fun hy => hn (Finset.mem_union_right _ hy)
     simp only [Submonoid.coe_mul, Polynomial.notMem_support_iff.mp hnx, map_zero,
       Polynomial.notMem_support_iff.mp hny]
@@ -310,10 +310,10 @@ private theorem suslin_exists_away_elementary_of_atPrime
     rw [hqmap]
     apply Matrix.SpecialLinearGroup.ext
     intro i j
-    change Polynomial.map (algebraMap A (Localization.AtPrime m)) (g.1 i j) =
+    change Polynomial.map (algebraMap A (Localization.AtPrime m)) (g.val i j) =
       Polynomial.map (suslinAwayToAtPrime m d)
         (Polynomial.map
-          (algebraMap A (Localization.Away (d : A))) (g.1 i j))
+          (algebraMap A (Localization.Away (d : A))) (g.val i j))
     apply AddMonoidAlgebra.ext
     ext n : 1
     simp only [coeff_map, suslinAwayToAtPrime_algebraMap]
@@ -341,15 +341,15 @@ private theorem suslin_exists_away_elementary_of_atPrime
     change
       Polynomial.map (suslinAwayToProduct m.primeCompl d e)
           (Polynomial.map
-            (algebraMap A (Localization.Away (d : A))) (g.1 i j)) =
+            (algebraMap A (Localization.Away (d : A))) (g.val i j)) =
         Polynomial.map
           (algebraMap A
-            (Localization.Away ((d * e : m.primeCompl) : A))) (g.1 i j)
+            (Localization.Away ((d * e : m.primeCompl) : A))) (g.val i j)
     apply AddMonoidAlgebra.ext
     ext n : 1
     simp only [Polynomial.coeff_map]
     exact suslinAwayToProduct_algebraMap
-      m.primeCompl d e ((g.1 i j).coeff n)
+      m.primeCompl d e ((g.val i j).coeff n)
   rw [← hgd, ← heq']
   exact map_localGlobalElementarySubgroup_le
     (Polynomial.mapRingHom (suslinAwayToProduct m.primeCompl d e))
@@ -3299,13 +3299,13 @@ theorem continuous_binaryDual_eq_evaluation
     intro i hi
     exact (hu i hi).2
   have hkernels :
-      (⨅ i : {i // i ∈ I}, (Module.Dual.eval F M i.1).ker) ≤ φ.ker := by
+      (⨅ i : {i // i ∈ I}, (Module.Dual.eval F M i.val).ker) ≤ φ.ker := by
     intro ℓ hℓ
     have hv : ∀ i ∈ I, ℓ i = 0 := by
       intro i hi
       have hi' :=
         (Submodule.mem_iInf
-          (fun i : {i // i ∈ I} => (Module.Dual.eval F M i.1).ker)).mp hℓ
+          (fun i : {i // i ∈ I} => (Module.Dual.eval F M i.val).ker)).mp hℓ
           (⟨i, hi⟩ : {i // i ∈ I})
       exact LinearMap.mem_ker.mp hi'
     have hcylinder : (fun m => ℓ m) ∈ (I : Set M).pi u := by
@@ -3321,10 +3321,10 @@ theorem continuous_binaryDual_eq_evaluation
     exact hmem
   have hspan :
       φ ∈ Submodule.span F (Set.range fun i : {i // i ∈ I} =>
-        Module.Dual.eval F M i.1) :=
+        Module.Dual.eval F M i.val) :=
     mem_span_of_iInf_ker_le_ker hkernels
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun F).mp hspan
-  refine ⟨∑ i, c i • i.1, ?_⟩
+  refine ⟨∑ i, c i • i.val, ?_⟩
   intro ℓ
   rw [← hc]
   simp only [Finset.univ_eq_attach, LinearMap.coe_sum, LinearMap.coe_smul, Finset.sum_apply,
@@ -3916,11 +3916,11 @@ def dualAut (e : A ≃ₜ* A) : MulAut (PontryaginDual A) where
   invFun χ := PontryaginDual.map (e : A →ₜ* A) χ
   left_inv χ := by
     ext a
-    simp only [PontryaginDual.map_apply, ContinuousMonoidHom.coe_coe,
+    simp only [PontryaginDual.map_apply, ContinuousMonoidHom.coe_ofClass,
       ContinuousMulEquiv.symm_apply_apply]
   right_inv χ := by
     ext a
-    simp only [PontryaginDual.map_apply, ContinuousMonoidHom.coe_coe,
+    simp only [PontryaginDual.map_apply, ContinuousMonoidHom.coe_ofClass,
       ContinuousMulEquiv.apply_symm_apply]
   map_mul' χ ψ := by
     ext a
@@ -4110,13 +4110,13 @@ theorem continuous_carryPullback (n : ℕ) :
 @[expose]
 public
 def shiftKernelInclusion (n : ℕ) : shiftKernel n →+ CarryGroup n where
-  toFun ℓ := ⟨ℓ.1, 0⟩
+  toFun ℓ := ⟨ℓ.val, 0⟩
   map_zero' := rfl
   map_add' ℓ ℓ' := by
     apply CarryGroup.ext
     · rfl
-    · change 0 = 0 + 0 + shiftedCarry n ℓ.1 ℓ'.1
-      have hℓ : shift n ℓ.1 = 0 := ℓ.property
+    · change 0 = 0 + 0 + shiftedCarry n ℓ.val ℓ'.val
+      have hℓ : shift n ℓ.val = 0 := ℓ.property
       simp only [add_zero, shiftedCarry, hℓ, carry_zero_left]
 
 
@@ -4128,7 +4128,7 @@ public
 theorem continuous_shiftKernelInclusion (n : ℕ) :
     Continuous (shiftKernelInclusion n : shiftKernel n → CarryGroup n) := by
   apply continuous_CarryGroup_iff.mpr
-  exact ⟨fun v => (continuous_X_eval v).comp continuous_subtype_val,
+  exact ⟨fun v => (continuous_X_eval v).comp continuous_subtypeVal,
     fun _ => continuous_const⟩
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
@@ -4294,8 +4294,8 @@ theorem kernelProjection_shiftKernelInclusion
     (n : ℕ) (ℓ : shiftKernel n) :
     kernelProjection n (shiftKernelInclusion n ℓ) = ℓ := by
   apply Subtype.ext
-  change ℓ.1 - shiftSection n (shift n ℓ.1) = ℓ.1
-  have hℓ : shift n ℓ.1 = 0 := ℓ.property
+  change ℓ.val - shiftSection n (shift n ℓ.val) = ℓ.val
+  have hℓ : shift n ℓ.val = 0 := ℓ.property
   rw [hℓ, map_zero, sub_zero]
 
 
@@ -4373,12 +4373,12 @@ def coordinateProduct : V →ₗ[F] V →ₗ[F] V where
         apply auxiliaryBasis.repr.injective
         ext i
         simp only [map_add, mul_add, Basis.repr_symm_apply, Basis.repr_linearCombination,
-          Finsupp.coe_add, Pi.add_apply, Finsupp.mul_apply]
+          FunLike.coe_add, Pi.add_apply, mul_apply]
       map_smul' c y := by
         apply auxiliaryBasis.repr.injective
         ext i
-        simp only [map_smul, Basis.repr_symm_apply, Basis.repr_linearCombination, Finsupp.mul_apply,
-          Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+        simp only [map_smul, Basis.repr_symm_apply, Basis.repr_linearCombination, mul_apply,
+          FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
         ring }
   map_add' x y := by
     apply LinearMap.ext
@@ -4386,7 +4386,7 @@ def coordinateProduct : V →ₗ[F] V →ₗ[F] V where
     apply auxiliaryBasis.repr.injective
     ext i
     simp only [map_add, add_mul, Basis.repr_symm_apply, LinearMap.coe_mk, AddHom.coe_mk,
-      Basis.repr_linearCombination, Finsupp.coe_add, Pi.add_apply, Finsupp.mul_apply,
+      Basis.repr_linearCombination, FunLike.coe_add, Pi.add_apply, mul_apply,
       LinearMap.add_apply]
   map_smul' c x := by
     apply LinearMap.ext
@@ -4394,7 +4394,7 @@ def coordinateProduct : V →ₗ[F] V →ₗ[F] V where
     apply auxiliaryBasis.repr.injective
     ext i
     simp only [map_smul, Basis.repr_symm_apply, LinearMap.coe_mk, AddHom.coe_mk,
-      Basis.repr_linearCombination, Finsupp.mul_apply, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
+      Basis.repr_linearCombination, mul_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
       mul_assoc, RingHom.id_apply, LinearMap.smul_apply]
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
@@ -4414,7 +4414,7 @@ private theorem tensorDiagonal_square (v : V) : tensorDiagonal (square v) = v :=
   ext i : 1
   simp only [tensorDiagonal, coordinateProduct, Basis.repr_symm_apply, square,
     TensorProduct.lift.tmul, LinearMap.coe_mk, AddHom.coe_mk, Basis.repr_linearCombination,
-    Finsupp.mul_apply, scalar_mul_self]
+    mul_apply, scalar_mul_self]
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 @[expose]
@@ -5259,7 +5259,7 @@ private theorem carry_pontryagin_characters_separate
 public
 def carryComplexCharacter (n : ℕ) (η : E n) : C(CarryGroup n, ℂ) where
   toFun z := (Additive.toMul η (Multiplicative.ofAdd z) : ℂ)
-  continuous_toFun := continuous_subtype_val.comp (Additive.toMul η).continuous
+  continuous_toFun := continuous_subtypeVal.comp (Additive.toMul η).continuous
 
 
 
@@ -5790,7 +5790,7 @@ private theorem splitPontryaginCharacter_separates
 public
 def splitComplexCharacter (d : D) : C(X × Y, ℂ) where
   toFun z := (splitPontryaginCharacter d (Multiplicative.ofAdd z) : ℂ)
-  continuous_toFun := continuous_subtype_val.comp
+  continuous_toFun := continuous_subtypeVal.comp
     (splitPontryaginCharacter d).continuous
 
 
@@ -5802,7 +5802,7 @@ theorem splitComplexCharacter_zero : splitComplexCharacter 0 = 1 := by
   ext z : 1
   simp only [splitComplexCharacter, splitPontryaginCharacter_apply, Prod.fst_zero, map_zero,
     Prod.snd_zero, add_zero, AddChar.map_zero_eq_one, Circle.coe_one, ContinuousMap.coe_mk,
-    ContinuousMap.one_apply]
+    one_apply]
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 @[simp]
@@ -6201,7 +6201,7 @@ theorem kTensorLinear_map_B (k : K) :
     rintro _ ⟨v, rfl⟩
     apply Submodule.subset_span
     refine ⟨square ((kLinear k).symm v), ⟨_, rfl⟩, ?_⟩
-    simp only [LinearEquiv.coe_coe, kTensorLinear_square, LinearEquiv.apply_symm_apply]
+    simp only [LinearEquiv.coe_toLinearMap, kTensorLinear_square, LinearEquiv.apply_symm_apply]
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 @[expose]

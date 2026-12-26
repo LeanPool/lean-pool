@@ -69,7 +69,7 @@ def pullbackBase
     ℝ^n → ℝ :=
   let E := Boundary.C1ExtensionAtlas.Charts.chartOnΩ
     (n := n) (Ω := Omega) i
-  E.source.indicator (fun x ↦ phi.1.toFun (E x))
+  E.source.indicator (fun x ↦ phi.val.toFun (E x))
 
 /-- The zero-extended first-derivative representative given by the C¹
 chain rule for `pullbackBase`. -/
@@ -81,7 +81,7 @@ def pullbackDerivative
   let E := Boundary.C1ExtensionAtlas.Charts.chartOnΩ
     (n := n) (Ω := Omega) i
   E.source.indicator fun x ↦
-    ∑ j : Fin n, (∂[j] phi.1.toFun) (E x) *
+    ∑ j : Fin n, (∂[j] phi.val.toFun) (E x) *
       ((fderiv ℝ (fun z ↦ E z) x)
         (EuclideanSpace.single k (1 : ℝ))) j
 
@@ -97,29 +97,29 @@ theorem exists_chartTest_pullback
     (phi : TestFunctionOn n
       (Boundary.C1ExtensionAtlas.Charts.chartOnΩ (n := n) (Ω := Omega) i).target) :
     ∃ Phi : H¹₀(Omega),
-      (((((Phi.1 : WkpAmbientOn n 1 2 Omega) (baseIndex n 1) :
+      (((((Phi.val : WkpAmbientOn n 1 2 Omega) (baseIndex n 1) :
           DerivLp n 2 Omega) : ℝ^n → ℝ)) =ᵐ[domainMeasure n Omega]
             pullbackBase hOmega i phi) ∧
       ∀ k : Fin n,
-        (((((Phi.1 : WkpAmbientOn n 1 2 Omega)
+        (((((Phi.val : WkpAmbientOn n 1 2 Omega)
             (singleDerivIndex (n := n) k) : DerivLp n 2 Omega) : ℝ^n → ℝ))
           =ᵐ[domainMeasure n Omega] pullbackDerivative hOmega i phi k) := by
   classical
   let E := Boundary.C1ExtensionAtlas.Charts.chartOnΩ (n := n) (Ω := Omega) i
-  let K : Set (ℝ^n) := tsupport phi.1.toFun
+  let K : Set (ℝ^n) := tsupport phi.val.toFun
   let L : Set (ℝ^n) := E.symm '' K
   let b : ℝ^n → ℝ := pullbackBase hOmega i phi
   let db : Fin n → ℝ^n → ℝ := fun k ↦ pullbackDerivative hOmega i phi k
   have hE : ContDiff ℝ 1 (fun x ↦ E x) := hOmega.chart_contDiff i
-  have hKcompact : IsCompact K := phi.1.hasCompactSupport
-  have hKtarget : K ⊆ E.target := phi.2
+  have hKcompact : IsCompact K := phi.val.hasCompactSupport
+  have hKtarget : K ⊆ E.target := phi.property
   have hLcompact : IsCompact L := hKcompact.image (hOmega.chart_symm_contDiff i).continuous
   have hLsource : L ⊆ E.source := by
     rintro x ⟨y, hyK, rfl⟩
     exact E.map_target (hKtarget hyK)
-  have hdphiCont (j : Fin n) : Continuous fun y ↦ (∂[j] phi.1.toFun) y :=
-    (phi.1.contDiff.continuous_fderiv (by simp)).clm_apply continuous_const
-  have hdphiSupport (j : Fin n) : Function.support (fun y ↦ (∂[j] phi.1.toFun) y) ⊆ K :=
+  have hdphiCont (j : Fin n) : Continuous fun y ↦ (∂[j] phi.val.toFun) y :=
+    (phi.val.contDiff.continuous_fderiv (by simp)).clm_apply continuous_const
+  have hdphiSupport (j : Fin n) : Function.support (fun y ↦ (∂[j] phi.val.toFun) y) ⊆ K :=
     (subset_tsupport _).trans (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single j (1 : ℝ)))
   have hLpTarget {f : ℝ^n → ℝ} (hf : Continuous f) (hsupp : Function.support f ⊆ K) :
       MemLp f 2 (domainMeasure n E.target) :=
@@ -131,10 +131,10 @@ theorem exists_chartTest_pullback
   have hweakSource :=
     SobolevSpace.WeakChangeOfVariables.hasWeakDerivativeOn_comp_partialHomeomorph_W1_of_memLp
       (p := 2) (SobolevSpace.Approximation.standardMollifier n) hE (hOmega.chart_symm_contDiff i)
-      hvolTarget (hLpTarget phi.1.contDiff.continuous (subset_tsupport _))
+      hvolTarget (hLpTarget phi.val.contDiff.continuous (subset_tsupport _))
       (fun j ↦ hLpTarget (hdphiCont j) (hdphiSupport j))
       fun j ↦ SobolevSpace.WeakChangeOfVariables.hasWeakDerivativeOn_of_contDiff_one
-        (n := n) (Ω := E.target) (phi.1.contDiff.of_le (by simp))
+        (n := n) (Ω := E.target) (phi.val.contDiff.of_le (by simp))
   have hsupp {f : ℝ^n → ℝ} (hf : ∀ x, f x ≠ 0 → E x ∈ K) :
       Function.support (E.source.indicator f) ⊆ L := fun x hx ↦ by
     rw [support_indicator] at hx
@@ -159,7 +159,7 @@ theorem exists_chartTest_pullback
         fun x hx ↦ indicator_of_mem (hLsource hx) f)).2
           (SobolevSpace.WeakChangeOfVariables.memLp_on_compact_of_continuous hLcompact hf))
   have hbLp : MemLp b 2 (domainMeasure n Set.univ) :=
-    hLpUniv (phi.1.contDiff.continuous.comp hE.continuous) hbSupport
+    hLpUniv (phi.val.contDiff.continuous.comp hE.continuous) hbSupport
   have hdbLp (k : Fin n) : MemLp (db k) 2 (domainMeasure n Set.univ) :=
     hLpUniv (continuous_finsetSum _ fun j _ ↦ ((hdphiCont j).comp hE.continuous).mul
       ((EuclideanSpace.proj j).continuous.comp

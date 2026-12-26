@@ -909,7 +909,7 @@ theorem zawCoeff_ae_zero (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (L : CycleLetter ι h D) (I : Set ℝ) (J H : ℕ)
     (hL : IsCycleLetter π L (I ×ˢ Set.univ) J H) (hθ : L.theta = 0)
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
-    (hk : ((L.edge v u o).get k).map ≠ 0) (w : DerivativeWord2 (o.1 - 1)) :
+    (hk : ((L.edge v u o).get k).map ≠ 0) (w : DerivativeWord2 (o.val - 1)) :
     ∀ᵐ t ∂volume, t ∈ I → ∀ X z, ((L.edge v u o).get k).coeff w t X z = 0 := by
   have hh := hL.analytic.2 v u
   simp only [one_pow, ENNReal.ofReal_one, one_mul] at hh
@@ -922,8 +922,8 @@ theorem zawCoeff_ae_zero (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (ENNReal.ofReal_pos.mpr (norm_pos_iff.mpr (by
       simpa only [ChartedFamily.ofFiber] using hk))).ne'
   have hs' := (mul_eq_zero.mp hg).resolve_left hn
-  have hd := Finset.sum_eq_zero_iff.mp hs' o.1
-    (by exact Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp o.2).1, le_rfl⟩)
+  have hd := Finset.sum_eq_zero_iff.mp hs' o.val
+    (by exact Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp o.property).1, le_rfl⟩)
   have hw := Finset.sum_eq_zero_iff.mp hd w (Finset.mem_univ w)
   have hr := Finset.sum_eq_zero_iff.mp hw 0 (Finset.mem_range.mpr (Nat.succ_pos _))
   have hq := Finset.sum_eq_zero_iff.mp hr 0 (Finset.mem_range.mpr (Nat.succ_pos _))
@@ -942,13 +942,13 @@ theorem zawCoeff_ae_all (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (L : CycleLetter ι h D) (I : Set ℝ) (J H : ℕ)
     (hL : IsCycleLetter π L (I ×ˢ Set.univ) J H) (hθ : L.theta = 0) :
     ∀ᵐ t ∂volume, t ∈ I → ∀ (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length),
-      ((L.edge v u o).get k).map ≠ 0 → ∀ (w : DerivativeWord2 (o.1 - 1)) X z,
+      ((L.edge v u o).get k).map ≠ 0 → ∀ (w : DerivativeWord2 (o.val - 1)) X z,
         ((L.edge v u o).get k).coeff w t X z = 0 := by
   have hh := ae_all_iff.mpr fun (v : ι) => ae_all_iff.mpr fun (u : ι) =>
     ae_all_iff.mpr fun (o : Finset.Icc 2 D) => ae_all_iff.mpr
       fun (k : Fin (L.edge v u o).length) => ae_all_iff.mpr
       fun (hk : ((L.edge v u o).get k).map ≠ 0) => ae_all_iff.mpr
-      fun (w : DerivativeWord2 (o.1 - 1)) => zawCoeff_ae_zero π hπ L I J H hL hθ v u o k hk w
+      fun (w : DerivativeWord2 (o.val - 1)) => zawCoeff_ae_zero π hπ L I J H hL hθ v u o k hk w
   filter_upwards [hh] with t ht hti v u o k hk w X z
   exact ht v u o k hk w hti X z
 
@@ -1004,7 +1004,7 @@ theorem zawPreviousFlux_eq_zero (letters : Fin N → CycleLetter ι h D) (X0 : V
       slowEvalCoefficient
         (fun f z => taylorSlow (if (letters j).positive then 1 else 0)
           (letters j).slow f X0 (δ • z))
-        ((letters j).edge x u ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) t z
+        ((letters j).edge x u ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) t z
         (wordChainJetArray κ U (j.succ, x) (j.castSucc, u) d z) = 0) :
     wordChainPreviousFlux letters X0 δ κ U (j.succ, x) t z = 0 := by
   unfold wordChainPreviousFlux

@@ -48,7 +48,7 @@ theorem full_root {B : Type} [Field B] [CharZero B] [Algebra B ℂ]
     rw [←eq]
     change (((Real.cosh (a k/2):ℝ):ℂ) + ((Real.sinh (a k/2):ℝ):ℂ))^2 = _
     exact_mod_cast (show (Real.cosh (a k/2)+Real.sinh (a k/2))^2 = Real.exp (a k) by
-      rw [Real.cosh_add_sinh, ←Real.exp_nat_mul]; congr 1; push_cast; ring)
+      rw [Real.cosh_add_sinh, ←Real.exp_natCast_mul]; congr 1; push_cast; ring)
   have xn (k) : (X k:K) ≠0 := by
     intro eq
     apply Complex.ofReal_ne_zero.mpr (Real.exp_ne_zero (a k))
@@ -72,7 +72,7 @@ theorem full_root {B : Type} [Field B] [CharZero B] [Algebra B ℂ]
     refine ⟨H,?_,?_⟩
     · intro b
       refine IntermediateField.adjoin_induction B (motive:=fun y _ => y∈H) ?_ Hb
-        (fun _ _ _ _ => H.add_mem) (fun _ _ => H.inv_mem) (fun _ _ _ _ => H.mul_mem) b.2
+        (fun _ _ _ _ => H.add_mem) (fun _ _ => H.inv_mem) (fun _ _ _ _ => H.mul_mem) b.property
       rintro _ ⟨i,rfl⟩; exact hl i
     · change Rigid H (f (X j)) p; rwa [xv]
   have main := odd_by_reciprocals (fun k => (X k:K)) K.val.toRingHom xn hp two

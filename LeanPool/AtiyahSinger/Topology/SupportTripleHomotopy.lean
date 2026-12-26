@@ -102,13 +102,13 @@ theorem exists_iso_at_infinity (E : FiniteBundle X) (K : Set X) (hK : IsCompact 
   let R : Set (TotalSpace Unit E.Fiber) := {z | z.proj ∉ K}
   let base (z : R) : (Kᶜ : Set X) := ⟨z.val.proj, z.property⟩
   have hbase : Continuous base :=
-    ((continuous_proj (E := E.Fiber)).comp continuous_subtype_val).subtype_mk _
+    ((continuous_proj (E := E.Fiber)).comp continuous_subtypeVal).subtype_mk _
   let restricted (z : R) : TotalSpace Unit (Restrict E.Fiber Kᶜ) :=
     ⟨base z, z.val.snd⟩
   have hrestricted : Continuous restricted := by
     rw [(inducing_pullbackTotalSpaceEmbedding Unit E.Fiber
       (Subtype.val : (Kᶜ : Set X) → X)).continuous_iff]
-    exact hbase.prodMk continuous_subtype_val
+    exact hbase.prodMk continuous_subtypeVal
   let cylinder (z : R) : TotalSpace Unit
       ((Prod.snd : I × (Kᶜ : Set X) → (Kᶜ : Set X)) *ᵖ (Restrict E.Fiber Kᶜ)) :=
     ⟨(ρ z.val.proj, base z), z.val.snd⟩
@@ -116,7 +116,7 @@ theorem exists_iso_at_infinity (E : FiniteBundle X) (K : Set X) (hK : IsCompact 
     rw [(inducing_pullbackTotalSpaceEmbedding Unit (Restrict E.Fiber Kᶜ)
       (Prod.snd : I × (Kᶜ : Set X) → (Kᶜ : Set X))).continuous_iff]
     exact ((ρ.continuous.comp ((continuous_proj (E := E.Fiber)).comp
-      continuous_subtype_val)).prodMk hbase).prodMk hrestricted
+      continuous_subtypeVal)).prodMk hbase).prodMk hrestricted
   have hout := (Pullback.continuous_lift Unit E.Fiber
     (Subtype.val : (Kᶜ : Set X) → X)).comp
       ((Pullback.continuous_lift Unit (Restrict E.Fiber Kᶜ)

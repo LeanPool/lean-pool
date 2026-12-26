@@ -64,13 +64,13 @@ private theorem hasCompactDuality_sup (hmv : HasCompactDualityMayerVietoris.{u} 
     (U V : Opens X) (hU : HasCompactDuality n U) (hV : HasCompactDuality n V)
     (hI : HasCompactDuality n ↥(U ⊓ V)) : HasCompactDuality n ↥(U ⊔ V) := by
   let W := U ⊔ V
-  let U' : Opens W := ⟨Subtype.val ⁻¹' (U : Set X), U.isOpen.preimage continuous_subtype_val⟩
-  let V' : Opens W := ⟨Subtype.val ⁻¹' (V : Set X), V.isOpen.preimage continuous_subtype_val⟩
+  let U' : Opens W := ⟨Subtype.val ⁻¹' (U : Set X), U.isOpen.preimage continuous_subtypeVal⟩
+  let V' : Opens W := ⟨Subtype.val ⁻¹' (V : Set X), V.isOpen.preimage continuous_subtypeVal⟩
   have hcover : U' ⊔ V' = ⊤ := by
     ext x
     exact iff_true_intro x.property
   have he (A : Opens X) (hA : A ≤ W) :
-      (⟨Subtype.val ⁻¹' (A : Set X), A.isOpen.preimage continuous_subtype_val⟩ : Opens W) ≃ₜ A :=
+      (⟨Subtype.val ⁻¹' (A : Set X), A.isOpen.preimage continuous_subtypeVal⟩ : Opens W) ≃ₜ A :=
     IsEmbedding.subtypeVal.homeomorphOfSubsetRange
       (fun x hx ↦ ⟨⟨x, hA hx⟩, rfl⟩)
   apply hmv W U' V' hcover
@@ -86,7 +86,7 @@ private theorem hasCompactDuality_iSup {ι : Type u} [Nonempty ι]
   let W := ⨆ i, U i
   let : LocallyCompactSpace W := ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin n)) W
   let V (i : ι) : Opens W :=
-    ⟨Subtype.val ⁻¹' (U i : Set X), (U i).isOpen.preimage continuous_subtype_val⟩
+    ⟨Subtype.val ⁻¹' (U i : Set X), (U i).isOpen.preimage continuous_subtypeVal⟩
   have hVdir : Directed (· ≤ ·) V := by
     intro i j
     obtain ⟨k, hik, hjk⟩ := hdir i j
@@ -213,7 +213,7 @@ theorem compactPoincareDuality_bijective_of_mayerVietoris
     let c := chartAt H x
     let f : C(V, c.source) := ContinuousMap.inclusion hx
     have hf : IsOpenEmbedding f :=
-      IsOpenEmbedding.inclusion hx (V.isOpen.preimage continuous_subtype_val)
+      IsOpenEmbedding.inclusion hx (V.isOpen.preimage continuous_subtypeVal)
     let g : C(V, E) :=
       ⟨fun y ↦ ULift.up (c y.val),
         Homeomorph.ulift.symm.continuous.comp

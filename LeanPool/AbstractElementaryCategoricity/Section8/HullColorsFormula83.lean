@@ -111,10 +111,10 @@ theorem tpB_coherent_colors_formula2_demand {P : ∀ (M : Type u) [L.Structure M
     intro κ
     obtain ⟨α, lin, hwf, M, inst, hP, hκ, hsat, base, hinj, hθ, hρ⟩ := hlarge κ
     obtain ⟨H, hH⟩ := Cardinal.le_mk_iff_exists_set.mp hκ
-    let base' : ↥H → Fin r → M := fun a => base a.1
+    let base' : ↥H → Fin r → M := fun a => base a.val
     refine ⟨⟨↥H, fun m s => if h : s.card = m then tpCode (bundleOf base' s h) else ∅⟩,
       ⟨⟨M, inst, ⟨hP, ?_⟩, base', fun i => (hinj i).comp Subtype.val_injective,
-        fun a i => hθ a.1 i, fun a b hab i => hρ a.1 b.1 hab i, fun m s h => by simp [h]⟩,
+        fun a i => hθ a.val i, fun a b hab i => hρ a.val b.val hab i, fun m s h => by simp [h]⟩,
         inferInstanceAs (WellFoundedLT ↥H)⟩, ?_⟩
     · change #↥H ≤ _
       rw [hH]; exact hsat
@@ -147,7 +147,7 @@ theorem tpB_coherent_colors_formula2_demand {P : ∀ (M : Type u) [L.Structure M
     obtain ⟨s, hs⟩ : ∃ s : Finset S.α, s.card = m := by
       obtain ⟨t, ht⟩ := Cardinal.le_mk_iff_exists_set.mp hκ
       have hfin : t.Finite :=
-        Cardinal.lt_aleph0_iff_set_finite.mp (by rw [ht]; exact Cardinal.natCast_lt_aleph0)
+        Cardinal.mk_set_lt_aleph0_iff.mp (by rw [ht]; exact Cardinal.natCast_lt_aleph0)
       refine ⟨hfin.toFinset, ?_⟩
       have h1 : #(↥(hfin.toFinset : Set S.α)) = (hfin.toFinset.card : Cardinal) :=
         Cardinal.mk_coe_finset

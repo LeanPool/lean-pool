@@ -33,7 +33,7 @@ theorem morrey_norm_add_le {P τ : ℝ} (hP : 1 ≤ P)
   have hPne : ENNReal.ofReal P ≠ 0 := (ENNReal.ofReal_pos.mpr hP0).ne'
   unfold morreyNorm
   refine iSup_le fun z => iSup_le fun r => ?_
-  let μ := volume.restrict (parabolicCylinder z.1 z.2 r.1)
+  let μ := volume.restrict (parabolicCylinder z.1 z.2 r.val)
   have hfμ : AEStronglyMeasurable f μ := hf.aestronglyMeasurable.restrict
   have hgμ : AEStronglyMeasurable g μ := hg.aestronglyMeasurable.restrict
   have hsum := eLpNorm_add_le (μ := μ) (f := f) (g := g) (p := ENNReal.ofReal P)
@@ -41,19 +41,19 @@ theorem morrey_norm_add_le {P τ : ℝ} (hP : 1 ≤ P)
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hPne ENNReal.ofReal_ne_top (hfμ.add hgμ),
     eLpNorm_eq_lintegral_rpow_eNorm_toReal hPne ENNReal.ofReal_ne_top hfμ,
     eLpNorm_eq_lintegral_rpow_eNorm_toReal hPne ENNReal.ofReal_ne_top hgμ] at hsum
-  have hsum' : cylinderPowerIntegral P (fun w => f w + g w) z r.1 ^ (1 / P) ≤
-      cylinderPowerIntegral P f z r.1 ^ (1 / P) +
-        cylinderPowerIntegral P g z r.1 ^ (1 / P) := by
+  have hsum' : cylinderPowerIntegral P (fun w => f w + g w) z r.val ^ (1 / P) ≤
+      cylinderPowerIntegral P f z r.val ^ (1 / P) +
+        cylinderPowerIntegral P g z r.val ^ (1 / P) := by
     simpa only [ENNReal.toReal_ofReal hP0.le, Real.eNorm_eq_ofReal_abs,
       Pi.add_apply, one_div, μ, cylinderPowerIntegral] using hsum
-  have hcell : morreyCell P τ (fun w => f w + g w) z r.1 ≤
-      morreyCell P τ f z r.1 + morreyCell P τ g z r.1 := by
+  have hcell : morreyCell P τ (fun w => f w + g w) z r.val ≤
+      morreyCell P τ f z r.val + morreyCell P τ g z r.val := by
     unfold morreyCell
     rw [← mul_add]
     exact mul_le_mul_right hsum' _
   exact hcell.trans (add_le_add
-    (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell P τ f z s.1) r))
-    (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell P τ g z s.1) r)))
+    (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell P τ f z s.val) r))
+    (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell P τ g z s.val) r)))
 
 private theorem norm_le_sum_abs (v : Vec3) : vec3EuclideanNorm v ≤ ∑ i, |v i| := by
   rw [vec3EuclideanNorm]

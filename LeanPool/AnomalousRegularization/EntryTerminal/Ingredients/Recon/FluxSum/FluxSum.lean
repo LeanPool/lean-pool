@@ -85,7 +85,7 @@ theorem reconFluxSum_at
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
       Ce cker j₀ M) (x : TermResAux c) (kc : ℕ) (Cfl : ℝ) (hle : c.tp ≤ c.tp + rTobs c)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ →
-      TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (h128 : 128 ≤ A.Λ) : ReconFluxSumAt c x kc Cfl hle F1 F2 F3 := by
   intro h1 h2 h3
   obtain ⟨hα, hq, hΛD, hζ, -, hchain, hterm⟩ := c.data
@@ -95,7 +95,7 @@ theorem reconFluxSum_at
     have hch : IsOCBandChain X.α X.q A.Λ X.ζ M c.D.κ := hchain
     exact CycleReference.bandChain_pos (by omega) X.hζ hch (Nat.sub_le _ _)
   have hπ : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hqq hΛ c.lawW v.val
   have hwin : c.tp + rTobs c = c.a + A.T₀ := by simp [rTobs]
   have hone := x.one
   have hRho : c.D.termRho cr M = rRho c := by
@@ -107,7 +107,7 @@ theorem reconFluxSum_at
       Cfl * c.frontPrice * c.normF = Cfl * c.normF * rTT c := by
     simp only [rTT]; ring
   rw [hsum] at h132
-  have h132' : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+  have h132' : FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => kc) (c.D.κ (M - 1)) (rRho c) (c.Gw.mass c.lawW) (Set.Icc c.tp (c.a + A.T₀))
       (reconFc c F1 F2 F3) (Cfl * c.normF * rTT c) := h132
   rw [← hwin] at h132'

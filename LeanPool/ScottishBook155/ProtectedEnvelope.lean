@@ -174,7 +174,7 @@ theorem protectedEnvelopeProjection_norm_le {P : Type u} {N : Type v}
     [MetricSpace P] [NormedAddCommGroup N] [NormedSpace ℝ N]
     (j : N → P) (z : ProtectedEnvelope P N j) :
     ‖protectedEnvelopeProjection j z‖ ≤ ‖z‖ := by
-  exact (retractiveProjection_norm_le j z.1.1).trans (le_max_left _ _)
+  exact (retractiveProjection_norm_le j z.val.1).trans (le_max_left _ _)
 
 theorem protectedEnvelopeProjection_target {P : Type u} {N : Type v}
     [MetricSpace P] [NormedAddCommGroup N] [NormedSpace ℝ N]

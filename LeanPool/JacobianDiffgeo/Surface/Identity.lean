@@ -162,7 +162,7 @@ theorem eq_of_frequently_eq [PreconnectedSpace X] {f g : X → Y}
     exact eventuallyEq_of_frequently_eq (hf x) (hg x) hfreq'
   have hz₀S : z₀ ∈ S := eventuallyEq_of_frequently_eq (hf z₀) (hg z₀) hfg
   have huniv : S = univ :=
-    (isClopen_iff.1 ⟨hclosed, hopen⟩).resolve_left (Set.nonempty_iff_ne_empty.1 ⟨z₀, hz₀S⟩)
+    (isClopen_iff.1 ⟨hclosed, hopen⟩).resolve_left (Set.ne_empty_iff_nonempty.1 ⟨z₀, hz₀S⟩)
   funext x
   exact Filter.EventuallyEq.eq_of_nhds (huniv ▸ Set.mem_univ x : x ∈ S)
 

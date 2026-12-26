@@ -56,7 +56,7 @@ private theorem compactSupportClass_exteriorParity_one :
     change Continuous (fun z : TotalSpace Unit E ↦ RCLike.re (inner ℂ z.snd z.snd)) at h
     simpa only [inner_self_eq_norm_sq] using h
   let r : C((Kᶜ : Set (TotalSpace Unit E)), ℝ) :=
-    ⟨fun x ↦ ‖x.val.snd‖ ^ 2, hnorm.comp continuous_subtype_val⟩
+    ⟨fun x ↦ ‖x.val.snd‖ ^ 2, hnorm.comp continuous_subtypeVal⟩
   have hr (x : (Kᶜ : Set (TotalSpace Unit E))) : 0 < r x :=
     sq_pos_of_pos (norm_pos_iff.mpr x.property)
   have hcomp (x : (Kᶜ : Set (TotalSpace Unit E)))

@@ -28,7 +28,7 @@ zero criterion permits stabilization by an arbitrary finite bundle; trivial
 stabilization is not inserted without a complement theorem. Compact Hausdorff
 hypotheses occur only in the final existence of a trivial-bundle representative.
 
-The quotient lift uses the actual FreeAbelianGroup and QuotientAddGroup lifts,
+The quotient lift uses the actual FreeAddCommGroup and QuotientAddGroup lifts,
 with specified generator values. No additive map is selected from an existence
 theorem. The presentation does not identify this group with a suspension group,
 construct a pair boundary, or assume a Puppe exact sequence.
@@ -92,21 +92,21 @@ def BundleAutomorphism.IsElementary (a : BundleAutomorphism X) : Prop :=
 
 /-- The isomorphism, direct-sum and elementary relations of the automorphism presentation. -/
 def bundleKMinusOneRelations (X : Type*) [TopologicalSpace X] :
-    AddSubgroup (FreeAbelianGroup (BundleAutomorphism X)) :=
+    AddSubgroup (FreeAddCommGroup (BundleAutomorphism X)) :=
   AddSubgroup.closure
     ({z | ∃ a b : BundleAutomorphism X, a.IsIsomorphic b ∧
-      z = FreeAbelianGroup.of a - FreeAbelianGroup.of b} ∪
+      z = FreeAddCommGroup.of a - FreeAddCommGroup.of b} ∪
     {z | ∃ a b : BundleAutomorphism X,
-      z = FreeAbelianGroup.of (a.sum b) - FreeAbelianGroup.of a - FreeAbelianGroup.of b} ∪
-    {z | ∃ a : BundleAutomorphism X, a.IsElementary ∧ z = FreeAbelianGroup.of a})
+      z = FreeAddCommGroup.of (a.sum b) - FreeAddCommGroup.of a - FreeAddCommGroup.of b} ∪
+    {z | ∃ a : BundleAutomorphism X, a.IsElementary ∧ z = FreeAddCommGroup.of a})
 
 /-- The abelian group presented by finite bundle automorphisms and elementary homotopy. -/
 abbrev BundleKMinusOne (X : Type*) [TopologicalSpace X] : Type _ :=
-  FreeAbelianGroup (BundleAutomorphism X) ⧸ bundleKMinusOneRelations X
+  FreeAddCommGroup (BundleAutomorphism X) ⧸ bundleKMinusOneRelations X
 
 /-- The actual quotient image of an automorphism-pair generator. -/
 def BundleAutomorphism.kMinusOneClass (a : BundleAutomorphism X) : BundleKMinusOne X :=
-  QuotientAddGroup.mk' (bundleKMinusOneRelations X) (FreeAbelianGroup.of a)
+  QuotientAddGroup.mk' (bundleKMinusOneRelations X) (FreeAddCommGroup.of a)
 
 /-- Isomorphic automorphism pairs have equal classes. -/
 theorem BundleAutomorphism.kMinusOneClass_eq_of_isIsomorphic (a b : BundleAutomorphism X)
@@ -266,7 +266,7 @@ theorem bundleAutomorphism_kMinusOneClass_surjective :
   the identity on the zero-rank trivial bundle, which is elementary. -/
   intro z
   obtain ⟨w, rfl⟩ := QuotientAddGroup.mk'_surjective (bundleKMinusOneRelations X) z
-  induction w using FreeAbelianGroup.induction_on with
+  induction w using FreeAddCommGroup.induction_on with
   | zero =>
       let E : FiniteBundle X := FiniteBundle.trivial X 0
       let := E.totalTopology
@@ -289,7 +289,7 @@ theorem bundleKMinusOneRelations_le_ker (X : Type*) [TopologicalSpace X]
     (hi : ∀ a b, a.IsIsomorphic b → v a = v b)
     (hs : ∀ a b, v (a.sum b) = v a + v b)
     (he : ∀ a, a.IsElementary → v a = 0) :
-    bundleKMinusOneRelations X ≤ (FreeAbelianGroup.lift v).ker := by
+    bundleKMinusOneRelations X ≤ (FreeAddCommGroup.lift v).ker := by
   /- Extend v by the standard free abelian group lift. The three assumptions
   annihilate respectively the isomorphism differences, direct-sum differences
   and elementary generators. Its kernel is an additive subgroup, hence contains
@@ -297,12 +297,12 @@ theorem bundleKMinusOneRelations_le_ker (X : Type*) [TopologicalSpace X]
   side condition, without selecting an unspecified additive homomorphism. -/
   apply (AddSubgroup.closure_le _).mpr
   rintro x ((⟨a, b, hab, rfl⟩ | ⟨a, b, rfl⟩) | ⟨a, ha, rfl⟩)
-  · change (FreeAbelianGroup.lift v) (_ - _) = 0
+  · change (FreeAddCommGroup.lift v) (_ - _) = 0
     simp [hi a b hab]
-  · change (FreeAbelianGroup.lift v) (_ - _ - _) = 0
+  · change (FreeAddCommGroup.lift v) (_ - _ - _) = 0
     simp [hs a b]
-  · change (FreeAbelianGroup.lift v) (FreeAbelianGroup.of a) = 0
-    simpa only [FreeAbelianGroup.lift_apply_of] using he a ha
+  · change (FreeAddCommGroup.lift v) (FreeAddCommGroup.of a) = 0
+    simpa only [FreeAddCommGroup.lift_apply_of] using he a ha
 
 /-- The actual quotient lift with specified values on all automorphism generators. -/
 def bundleKMinusOneLift (X : Type*) [TopologicalSpace X]
@@ -310,7 +310,7 @@ def bundleKMinusOneLift (X : Type*) [TopologicalSpace X]
     (hi : ∀ a b, a.IsIsomorphic b → v a = v b)
     (hs : ∀ a b, v (a.sum b) = v a + v b)
     (he : ∀ a, a.IsElementary → v a = 0) : BundleKMinusOne X →+ G :=
-  QuotientAddGroup.lift (bundleKMinusOneRelations X) (FreeAbelianGroup.lift v)
+  QuotientAddGroup.lift (bundleKMinusOneRelations X) (FreeAddCommGroup.lift v)
     (fun _ hx ↦ bundleKMinusOneRelations_le_ker X v hi hs he hx)
 
 /-- Evaluating the actual quotient lift on a generator returns its prescribed value. -/
@@ -320,8 +320,8 @@ theorem bundleKMinusOneLift_apply (X : Type*) [TopologicalSpace X]
     (hs : ∀ a b, v (a.sum b) = v a + v b)
     (he : ∀ a, a.IsElementary → v a = 0) (a : BundleAutomorphism X) :
     bundleKMinusOneLift X v hi hs he a.kMinusOneClass = v a := by
-  /- Evaluate QuotientAddGroup.lift on the quotient of FreeAbelianGroup.of a,
-  then evaluate FreeAbelianGroup.lift on that same generator. Both are the
+  /- Evaluate QuotientAddGroup.lift on the quotient of FreeAddCommGroup.of a,
+  then evaluate FreeAddCommGroup.lift on that same generator. Both are the
   defining evaluation formulas of the specified constructors. -/
   simp [bundleKMinusOneLift, BundleAutomorphism.kMinusOneClass]
 

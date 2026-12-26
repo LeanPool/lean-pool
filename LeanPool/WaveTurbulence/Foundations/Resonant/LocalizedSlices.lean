@@ -95,7 +95,7 @@ theorem integrable_localizedSlice_inner
   have hi : Integrable (S.indicator (fun _ => D)) :=
     (integrableOn_const (C := D) (s := S) measure_ball_lt_top.ne).integrable_indicator
       measurableSet_ball
-  refine hi.mono' ((hc.comp (continuous_const.add continuous_subtype_val)).mul
+  refine hi.mono' ((hc.comp (continuous_const.add continuous_subtypeVal)).mul
     hψc).aestronglyMeasurable
     (Eventually.of_forall fun w => ?_)
   by_cases hw : w ∈ S

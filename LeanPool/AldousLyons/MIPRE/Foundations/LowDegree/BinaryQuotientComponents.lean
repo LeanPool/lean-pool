@@ -43,7 +43,7 @@ theorem toBits_injective : Function.Injective (toBits f hf) := by
 /-- The zero row agrees with the canonical zero encoding. -/
 theorem zeroRow_toBits (x : AdjoinRoot f) :
     BinaryLinear.zeroRow (toBits f hf x) = toBits f hf 0 := by
-  simp only [BinaryLinear.zeroRow, toBits, List.map_ofFn, map_zero, Finsupp.zero_apply]
+  simp only [BinaryLinear.zeroRow, toBits, List.map_ofFn, map_zero, zero_apply]
   rfl
 
 /-- The raw zero test faithfully recognizes quotient zero on canonical encodings. -/

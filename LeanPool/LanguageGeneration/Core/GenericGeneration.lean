@@ -123,13 +123,13 @@ theorem sequenceSample_subset_of_pointwise
 /-- Enumerating a finset through its canonical equivalence with `Fin`
 recovers exactly that finset as the distinct sample. -/
 theorem sequenceSample_equivFin_symm (S : Finset α) :
-    sequenceSample (fun i : Fin S.card => (S.equivFin.symm i).1) = S := by
+    sequenceSample (fun i : Fin S.card => (S.equivFin.symm i).val) = S := by
   classical
   ext x
   rw [mem_sequenceSample_iff]
   constructor
   · rintro ⟨i, rfl⟩
-    exact (S.equivFin.symm i).2
+    exact (S.equivFin.symm i).property
   · intro hx
     let z : S := ⟨x, hx⟩
     refine ⟨S.equivFin z, ?_⟩
@@ -137,7 +137,7 @@ theorem sequenceSample_equivFin_symm (S : Finset α) :
 
 /-- The value map of a finset's canonical `Fin` enumeration is injective. -/
 theorem equivFin_symm_value_injective (S : Finset α) :
-    Function.Injective (fun i : Fin S.card => (S.equivFin.symm i).1) := by
+    Function.Injective (fun i : Fin S.card => (S.equivFin.symm i).val) := by
   intro i j hij
   apply S.equivFin.symm.injective
   apply Subtype.ext

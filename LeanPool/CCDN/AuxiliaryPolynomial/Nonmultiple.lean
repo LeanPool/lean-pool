@@ -52,7 +52,7 @@ theorem exists_isBoxAuxiliary_and_iff {n : ℕ} {f : MvPolynomial (Fin n) ℤ} {
     {P : MvPolynomial (Fin n) ℤ → Prop} :
     (∃ g, IsBoxAuxiliary f g B ∧ P g) ↔ ∃ g, g ≠ 0 ∧ ¬ f ∣ g ∧ P g ∧
       ∀ x : IntPoint n, InBox x B → eval x f = 0 → eval x g = 0 :=
-  ⟨fun ⟨g, hg, hP⟩ => ⟨g, hg.1, hg.2, hP, hg.3⟩,
+  ⟨fun ⟨g, hg, hP⟩ => ⟨g, hg.ne_zero, hg.not_dvd, hP, hg.vanishes⟩,
     fun ⟨g, h0, hnd, hP, hz⟩ => ⟨g, ⟨h0, hnd, hz⟩, hP⟩⟩
 
 /-- `g` is a homogeneous auxiliary polynomial of degree `M` for `f` through the points `z`: a
@@ -72,7 +72,7 @@ structure IsPointAuxiliary {σ R ι : Type*} [CommRing R] (f g : MvPolynomial σ
 theorem isPointAuxiliary_iff {σ R ι : Type*} [CommRing R] {f g : MvPolynomial σ R} {M : ℕ}
     {z : ι → σ → R} : IsPointAuxiliary f g M z ↔
       g ≠ 0 ∧ g.IsHomogeneous M ∧ (∀ i, eval (z i) g = 0) ∧ ¬ f ∣ g :=
-  ⟨fun h => ⟨h.1, h.2, h.3, h.4⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩⟩
+  ⟨fun h => ⟨h.ne_zero, h.isHomogeneous, h.eval_eq_zero, h.not_dvd⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩⟩
 
 /-- If there is no auxiliary form of degree `M` through the points `z`, then every form of
 degree `M` vanishing at all of them is a multiple of `f`. This is the hypothesis under which the

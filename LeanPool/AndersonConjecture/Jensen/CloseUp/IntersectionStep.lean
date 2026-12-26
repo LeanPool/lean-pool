@@ -38,6 +38,37 @@ open Cardinal Ideal
 
 variable {T : Type*} [CommRing T] [IsLocalRing T] [IsNoetherianRing T] [IsDomain T]
 
+private theorem intersection_remainder_mem
+    (R : NSubring T) (a q : R.carrier) (hq : Prime q) (hqa : ¬q ∣ a)
+    (hM_not_assoc : ∀ (r : T), r ≠ 0 →
+      IsLocalRing.maximalIdeal T ∉ associatedPrimes T (T ⧸ Ideal.span {r}))
+    [DecidableEq R.carrier] (rest : Finset R.carrier) {x w t v : T}
+    (hdecomposition : (a : T) * x + (q : T) * w = (a : T) * t + (q : T) * v)
+    (hv : v ∈ Ideal.map R.carrier.subtype (span (↑rest : Set R.carrier))) :
+    w ∈ Ideal.map R.carrier.subtype (span (↑(insert a rest) : Set R.carrier)) := by
+  have hdiff : (a : T) * (x - t) = (q : T) * (v - w) := by
+    linear_combination hdecomposition
+  have hmem : (a : T) * (x - t) ∈ Ideal.span {(q : T)} := by
+    rw [hdiff]
+    exact Ideal.mul_mem_right _ _ (Ideal.subset_span rfl)
+  obtain ⟨u, hu⟩ := nzd_element_in_span_prime R q a hq hqa hM_not_assoc (x - t) hmem
+  have hq_ne : (q : T) ≠ 0 := fun h => hq.ne_zero (Subtype.val_injective h)
+  have hscaled : (q : T) * (v - w) = (q : T) * ((a : T) * u) := by
+    rw [hu] at hdiff
+    linear_combination -hdiff
+  have hcancel : v - w = (a : T) * u := mul_left_cancel₀ hq_ne hscaled
+  have hw : w = v - (a : T) * u := by
+    linear_combination -hcancel
+  rw [hw]
+  apply sub_mem
+  · exact Ideal.map_mono
+      (Ideal.span_mono (Finset.coe_subset.mpr (Finset.subset_insert a rest))) hv
+  · exact Ideal.map_mono
+      (Ideal.span_mono
+        (Set.singleton_subset_iff.mpr (Finset.mem_coe.mpr (Finset.mem_insert_self a rest))))
+      (by rw [Ideal.map_span, Set.image_singleton]
+          exact Ideal.mem_span_singleton.mpr ⟨u, rfl⟩)
+
 private def close_up_aux_factor_intersection_proof
     [IsAdicComplete (IsLocalRing.maximalIdeal T) T]
     (hM_not_assoc : ∀ (r : T), r ≠ 0 →
@@ -51,7 +82,7 @@ private def close_up_aux_factor_intersection_proof
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     (ih_m : ∀ m_1, m_1 < m →
@@ -63,7 +94,7 @@ private def close_up_aux_factor_intersection_proof
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     [DecidableEq R.carrier]
@@ -87,7 +118,7 @@ private def close_up_aux_factor_intersection_proof
     (hc_n : (c_n : T) ∈ Ideal.map R.carrier.subtype
       (span (↑(insert a rest) : Set R.carrier))) : PLift (
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c_n : T), hle c_n.2⟩ : S.carrier) ∈
+      (⟨(c_n : T), hle c_n.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle)
           (span (↑(insert a rest) : Set R.carrier)) ) := ⟨by
   classical
@@ -141,55 +172,25 @@ private def close_up_aux_factor_intersection_proof
     obtain ⟨z, hz, hq'z⟩ := hv'
     have : z = w_b2 := mul_left_cancel₀ hq'_ne (hq'z.trans hw_b2_eq)
     exact this ▸ hz
-  -- Cross-ring regularity: a*(x₁ - t_val_b2) ∈ span{q'} → x₁ - t_val_b2 ∈ span{q'}
   have h_eq_T : (a : T) * (↑x₁ : T) + (q' : T) * (↑w : T) =
       (a : T) * t_val_b2 + (q' : T) * w_b2 := by
-    have h1 : (c_n : T) = (↑x₁ : T) * (a : T) + (q' : T) * (↑w : T) := by
-      have := congr_arg Subtype.val hw_eq
-      simp only [Subring.coe_mul, AddSubgroupClass.coe_sub] at this
-      linear_combination this
-    have h2 : (c_n : T) = (a : T) * t_val_b2 + (q' : T) * w_b2 := by
-      have heq := huv_b2
-      rw [ht_eq_b2, hw_b2_eq] at heq
-      exact heq.symm
-    linear_combination h2 - h1
-  have h_diff_mem : (a : T) * ((↑x₁ : T) - t_val_b2) ∈ Ideal.span {(q' : T)} := by
-    have : (a : T) * ((↑x₁ : T) - t_val_b2) = (q' : T) * (w_b2 - (↑w : T)) := by
-      linear_combination h_eq_T
-    rw [this]
-    exact Ideal.mul_mem_right _ _ (Ideal.subset_span rfl)
-  obtain ⟨t'_b2, ht'_b2⟩ := nzd_element_in_span_prime R q' a hq' hq'_na hM_not_assoc
-    ((↑x₁ : T) - t_val_b2) h_diff_mem
-  have hw_decomp : (↑w : T) = w_b2 - (a : T) * t'_b2 := by
-    have h1 : (q' : T) * (w_b2 - (↑w : T)) = (a : T) * ((↑x₁ : T) - t_val_b2) := by
-      linear_combination -h_eq_T
-    rw [ht'_b2] at h1
-    have h2 : (q' : T) * (w_b2 - (↑w : T)) = (q' : T) * ((a : T) * t'_b2) := by
-      linear_combination h1
-    have h3 : w_b2 - (↑w : T) = (a : T) * t'_b2 := mul_left_cancel₀ hq'_ne h2
-    linear_combination -h3
-  -- w ∈ span(insert a rest'2)·T
-  have hw_mem_T : (↑w : T) ∈
-      Ideal.map R.carrier.subtype (span (↑(insert a rest'2) : Set R.carrier)) := by
-    rw [hw_decomp]
-    apply sub_mem
-    · exact Ideal.map_mono
-        (Ideal.span_mono (Finset.coe_subset.mpr (Finset.subset_insert a rest'2))) hw_b2_span
-    · exact Ideal.map_mono
-        (Ideal.span_mono
-          (Set.singleton_subset_iff.mpr (Finset.mem_coe.mpr (Finset.mem_insert_self a rest'2))))
-        (by rw [Ideal.map_span, Set.image_singleton]
-            exact Ideal.mem_span_singleton.mpr ⟨t'_b2, rfl⟩)
+    have hw := congr_arg Subtype.val hw_eq
+    simp only [Subring.coe_mul, AddSubgroupClass.coe_sub] at hw
+    rw [ht_eq_b2, hw_b2_eq] at huv_b2
+    change (a : T) * t_val_b2 + (q' : T) * w_b2 = (c_n : T) at huv_b2
+    linear_combination -huv_b2 - hw
+  have hw_mem_T :=
+    intersection_remainder_mem R a q' hq' hq'_na hM_not_assoc rest'2 h_eq_T hw_b2_span
   suffices h_suff_main : ∃ S₂ : NSubring T, IsAExtension S₁ S₂ ∧
-      ∃ (hle₂ : S₁.carrier ≤ S₂.carrier), (⟨(↑w : T), hle₂ w.2⟩ : S₂.carrier) ∈
+      ∃ (hle₂ : S₁.carrier ≤ S₂.carrier), (⟨(↑w : T), hle₂ w.property⟩ : S₂.carrier) ∈
         Ideal.map (Subring.inclusion hle₂)
           (Ideal.map (Subring.inclusion hle₁) (span (↑(insert a rest'2) : Set R.carrier))) by
     obtain ⟨S₂, hAext₂, hle₂, hw_S₂⟩ := h_suff_main
     have hle_comp : R.carrier ≤ S₂.carrier := le_trans hle₁ hle₂
     refine ⟨S₂, isAExtension_trans' hAext₁ hAext₂, hle_comp, ?_⟩
-    have hc_n_eq : (⟨(c_n : T), hle_comp c_n.2⟩ : S₂.carrier) =
-        ⟨(↑x₁ : T), hle₂ x₁.2⟩ * ⟨(a : T), hle_comp a.2⟩ +
-        ⟨(q' : T), hle_comp q'.2⟩ * ⟨(↑w : T), hle₂ w.2⟩ := by
+    have hc_n_eq : (⟨(c_n : T), hle_comp c_n.property⟩ : S₂.carrier) =
+        ⟨(↑x₁ : T), hle₂ x₁.property⟩ * ⟨(a : T), hle_comp a.property⟩ +
+        ⟨(q' : T), hle_comp q'.property⟩ * ⟨(↑w : T), hle₂ w.property⟩ := by
       ext
       simp only [Subring.coe_mul, Subring.coe_add]
       have := congr_arg Subtype.val hw_eq
@@ -202,7 +203,7 @@ private def close_up_aux_factor_intersection_proof
         (Ideal.span_mono
           (Set.singleton_subset_iff.mpr (Finset.mem_coe.mpr (Finset.mem_insert_self a rest))))
         (Ideal.mem_map_of_mem _ (Ideal.subset_span rfl))
-    · have hw_comp : (⟨(↑w : T), hle₂ w.2⟩ : S₂.carrier) ∈
+    · have hw_comp : (⟨(↑w : T), hle₂ w.property⟩ : S₂.carrier) ∈
           Ideal.map (Subring.inclusion hle_comp)
             (span (↑(insert a rest'2) : Set R.carrier)) := by
         rw [show Subring.inclusion hle_comp =
@@ -284,7 +285,7 @@ theorem close_up_aux_factor_intersection
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     (ih_m : ∀ m_1, m_1 < m →
@@ -296,7 +297,7 @@ theorem close_up_aux_factor_intersection
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     [DecidableEq R.carrier]
@@ -320,7 +321,7 @@ theorem close_up_aux_factor_intersection
     (hc_n : (c_n : T) ∈ Ideal.map R.carrier.subtype
       (span (↑(insert a rest) : Set R.carrier))) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c_n : T), hle c_n.2⟩ : S.carrier) ∈
+      (⟨(c_n : T), hle c_n.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle)
           (span (↑(insert a rest) : Set R.carrier)) := by
   exact
@@ -342,7 +343,7 @@ theorem close_up_aux_factor_no_factor
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     (ih_m : ∀ m_1, m_1 < m →
@@ -354,7 +355,7 @@ theorem close_up_aux_factor_no_factor
       s.card = n'' + 1 + 1 + 1 → a ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     [DecidableEq R.carrier]
@@ -365,7 +366,7 @@ theorem close_up_aux_factor_no_factor
       s.card = n'' + 1 + 1 + 1 → y ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {s : Finset R.carrier}
     (hs_gcd : gcdComplexity s ≤ m)
@@ -380,7 +381,7 @@ theorem close_up_aux_factor_no_factor
     (hc_n : (c_n : T) ∈ Ideal.map R.carrier.subtype
       (span (↑(insert a rest) : Set R.carrier))) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c_n : T), hle c_n.2⟩ : S.carrier) ∈
+      (⟨(c_n : T), hle c_n.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle)
           (span (↑(insert a rest) : Set R.carrier)) := by
   classical

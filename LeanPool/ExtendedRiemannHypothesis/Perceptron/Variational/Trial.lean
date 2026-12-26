@@ -110,7 +110,7 @@ def oneTrial : Trial where
 
 @[simp] theorem tailIntegral_oneTrial (t : Time) :
     tailIntegral oneTrial t = 1 - (t : ℝ) := by
-  simp [tailIntegral, Measure.real, ENNReal.toReal_ofReal, sub_nonneg.mpr t.2.2]
+  simp [tailIntegral, Measure.real, ENNReal.toReal_ofReal, sub_nonneg.mpr t.property.2]
 
 @[simp] theorem entropy_oneTrial : entropy oneTrial = 0 := by
   simp [entropy]

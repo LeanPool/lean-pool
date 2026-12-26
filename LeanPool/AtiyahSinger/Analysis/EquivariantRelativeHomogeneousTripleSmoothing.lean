@@ -71,7 +71,7 @@ private def restrictionPullbackComparison {Base : Type*} [TopologicalSpace Base]
     let iW := ContinuousMap.subtypeVal W
     let iU := ContinuousMap.subtypeVal U
     let j : C(U, W) := ⟨fun z ↦ ⟨z.val.val, z.property⟩,
-      (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+      (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
     { e : Iso (iU *ᵖ (iX *ᵖ E)) (j *ᵖ (iW *ᵖ E)) //
       (∀ (z : U) (v : E z.val.val), e.linearEquiv z v = v) ∧
       (∀ (z : U) (v : E z.val.val), e.symm.linearEquiv z v = v) } := by
@@ -136,7 +136,7 @@ private def RestrictionIsoHomotopy {Base : Type*} [TopologicalSpace Base]
     {a b : RelativeTriple E F W} (H : IsoHomotopy a b) : Prop :=
   let U : Set X := Subtype.val ⁻¹' W
   let j : C(U, W) := ⟨fun z ↦ ⟨z.val.val, z.property⟩,
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
   let Source := Restrict (Restrict E X) U
   let Target := Restrict (Restrict F X) U
   ∃ (start finish : Iso Source Target) (J : IsoHomotopy start finish),
@@ -556,7 +556,7 @@ theorem exists_equivariant_smooth_homogeneous_triple_relative
         a.boundary.linearEquiv ⟨z.val, fun hz ↦ z.property (haZ hz)⟩ v :=
     a.enlarge_apply Z hZ haZ z v
   let U : Opens X := ⟨Subtype.val ⁻¹' (W : Set CT),
-    W.isOpen.preimage continuous_subtype_val⟩
+    W.isOpen.preimage continuous_subtypeVal⟩
   let V : Opens X := ⟨(p.comp iX) ⁻¹' Lᶜ,
     hL.isClosed.isOpen_compl.preimage (p.comp iX).continuous⟩
   have hcover : (U : Set X) ∪ (V : Set X) = Set.univ := by
@@ -569,7 +569,7 @@ theorem exists_equivariant_smooth_homogeneous_triple_relative
       exact (mem_cotangentZeroSection_image_iff L z.val).mpr ⟨hzL, hz⟩
     · exact Or.inl hz
   let j : C(U, W) := ⟨fun z ↦ ⟨z.val.val, z.property⟩,
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
   have transported := @exists_restrictionIsoHomotopy CT _ E' F' addE' moduleE' addF' moduleF'
     topologyE' topologyF' rankE' rankF' (X : Set CT) (W : Set CT) α β H
   obtain ⟨aU, bU, J', hTransportStart, hJ'⟩ := transported

@@ -521,7 +521,7 @@ def cdrEntryCLM (K : ℕ) {w : ℝ → Vec 2 → Vec 2} {P : ℝ} (hJ : GlobalJe
     (hv : IsCellDrift w) (i : Fin 2) (t : ℝ) : TorusHk K ℂ →L[ℝ] TorusHk K ℂ :=
   KernelEnergy.torusMultiplierCLM (cdrEntryCoeff w i t) (cdrEntryCoeff_contDiff hJ i t K)
     (cdrEntryCoeff_periodic hv i t) (fun l => cdrEntryJet l.val * P)
-    (fun l x => cdrEntryCoeff_array_bound hJ i t (Nat.lt_succ_iff.mp l.2) x) 1 (by norm_num)
+    (fun l x => cdrEntryCoeff_array_bound hJ i t (Nat.lt_succ_iff.mp l.isLt) x) 1 (by norm_num)
 
 theorem cdrEntryCLM_norm_le (K : ℕ) {w : ℝ → Vec 2 → Vec 2} {P : ℝ} (hJ : GlobalJets w P K)
     (hv : IsCellDrift w) (i : Fin 2) (t : ℝ) (U : TorusHk K ℂ) :
@@ -529,7 +529,7 @@ theorem cdrEntryCLM_norm_le (K : ℕ) {w : ℝ → Vec 2 → Vec 2} {P : ℝ} (h
   have h := KernelEnergy.torusMultiplier_norm_bound (cdrEntryCoeff w i t)
     (cdrEntryCoeff_contDiff hJ i t K) (cdrEntryCoeff_periodic hv i t) (fun l => cdrEntryJet l.val *
       P)
-    (fun l x => cdrEntryCoeff_array_bound hJ i t (Nat.lt_succ_iff.mp l.2) x) 1 (by norm_num) U
+    (fun l x => cdrEntryCoeff_array_bound hJ i t (Nat.lt_succ_iff.mp l.isLt) x) 1 (by norm_num) U
   refine h.trans (le_of_eq ?_)
   unfold cellDriftNativePrice cdrEntryJet
   simp only [← mul_assoc, ← Finset.sum_mul]
@@ -544,7 +544,7 @@ theorem cdrEntryCLM_value (K : ℕ) {w : ℝ → Vec 2 → Vec 2} {P : ℝ} (hJ 
   have hl := torusMulCoefficient_value_ae U (cdrEntryCoeff w i t)
     (cdrEntryCoeff_contDiff hJ i t K) (cdrEntryCoeff_periodic hv i t)
     (A := fun l => cdrEntryJet l.val * P)
-    (fun l x => cdrEntryCoeff_array_bound hJ i t (Nat.lt_succ_iff.mp l.2) x)
+    (fun l x => cdrEntryCoeff_array_bound hJ i t (Nat.lt_succ_iff.mp l.isLt) x)
   have hr := cellDriftEntryCLM_ae ⟨0, w, 0, 0⟩ V hv.1 hb t i (torusHkValueCLM U)
   filter_upwards [hl, hr] with x hl hr
   exact hl.trans hr.symm

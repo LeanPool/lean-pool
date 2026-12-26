@@ -72,7 +72,7 @@ lemma val_injective : Function.Injective val := by
   have e2 := congrArg Prod.snd e
   exact Prod.ext (Subtype.ext e1) e2
 
-lemma radius_val_mem (w) : radius (val w) ∈ Icc (0 : ℝ) 1 := ⟨norm_nonneg _, w.1.2⟩
+lemma radius_val_mem (w) : radius (val w) ∈ Icc (0 : ℝ) 1 := ⟨norm_nonneg _, w.1.property⟩
 
 lemma ann_uncyl (p : Slope) (w : DiskBundle) : ann p (uncyl p (val w)) = w :=
   val_injective (by rw [val_ann _ _ (radius_val_mem w), markedPolar_uncyl])

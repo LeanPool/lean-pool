@@ -77,12 +77,12 @@ theorem sd_nd4_centered_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 ≤ m) 
     (hpt : ∀ (k : ℤ) (a j : Fin 2) (x : Vec 2), section5SlowChoice2 I hΦ m κm T k t a j x ^ 2 ≤
       k₀ ^ 2 * vecNormSq (V₀ x) + k₁ ^ 2 * (vecNormSq (V₁ x) + vecNormSq (V₂ x)))
     (hCf : 0 ≤ Cf) (hr : 0 < r)
-    (hder : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 → ∀ a j : Fin 2,
+    (hder : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 → ∀ a j : Fin 2,
       HasCoordinateAnalyticL2Bounds (fun x =>
-        ((section5SlowChoice2 I hΦ m κm T k.1 t a j (I.xFlow hΦ m (lIdx β I.Λ m k.1) t x) : ℝ) : ℂ))
+        ((section5SlowChoice2 I hΦ m κm T ↑k t a j (I.xFlow hΦ m (lIdx β I.Λ m ↑k) t x) : ℝ) : ℂ))
         Cf r)
-    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 →
-      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.1) t))
+    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 →
+      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.val) t))
     (hNr : 2 ≤ r * (ergodicFrequency β I.Λ m : ℝ)) :
     hMinusOneNorm (Integration.centerCell (twistie4Nd I hΦ m κm T t)) ≤
       ENNReal.ofReal (144 * (sdCd / (ergodicFrequency β I.Λ m : ℝ) *
@@ -93,19 +93,19 @@ theorem sd_nd4_centered_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 ≤ m) 
   have hm1 : 1 ≤ m := by omega
   have hNpos : 0 < ergodicFrequency β I.Λ m :=
     ergodicFrequency_pos I.one_lt_beta I.beta_lt I.two_pow_seven_le
-  refine sd_nd_centered_bound I hΦ t (fun k a j => sdFast4 I κm m k.1 t a j)
-    (fun k a j => section5SlowChoice2 I hΦ m κm T k.1 t a j) (twistie4Nd I hΦ m κm T t)
+  refine sd_nd_centered_bound I hΦ t (fun k a j => sdFast4 I κm m k.val t a j)
+    (fun k a j => section5SlowChoice2 I hΦ m κm T k.val t a j) (twistie4Nd I hΦ m κm T t)
     (fun S hS x => twistie4Nd_eq_sum I hΦ hm1 κm T t S hS x)
-    (fun k a j hk => section5SlowChoice2_zero I hΦ m κm T k.1 t a j hk)
-    (fun k a j => sd_slow2_smooth_periodic I hΦ m κm T hTt hTp k.1 a j)
-    (fun k a j => sdFast4_continuous I m κm k.1 t a j)
-    (fun k a j => sdFast4_isFastPeriodic I hm1 κm k.1 t a j)
-    (fun k a j => sdFast4_cellAverage I hm1 κm k.1 t a j)
-    (fun k a j y => sdFast4_abs_le I hm1 hκm k.1 t a j y)
+    (fun k a j hk => section5SlowChoice2_zero I hΦ m κm T k.val t a j hk)
+    (fun k a j => sd_slow2_smooth_periodic I hΦ m κm T hTt hTp k.val a j)
+    (fun k a j => sdFast4_continuous I m κm k.val t a j)
+    (fun k a j => sdFast4_isFastPeriodic I hm1 κm k.val t a j)
+    (fun k a j => sdFast4_cellAverage I hm1 κm k.val t a j)
+    (fun k a j y => sdFast4_abs_le I hm1 hκm k.val t a j y)
     (fun k a j hk => hder k hk a j) hnear hCf hr hNpos hNr ?_
   intro k a j _
-  exact sd_cellAverage_sq_le (sd_slow2_smooth_periodic I hΦ m κm T hTt hTp k.1 a j).1.continuous
-    h₀ h₁ h₂ (hpt k.1 a j)
+  exact sd_cellAverage_sq_le (sd_slow2_smooth_periodic I hΦ m κm T hTt hTp k.val a j).1.continuous
+    h₀ h₁ h₂ (hpt k.val a j)
 
 /-- **Centered bound of the nondivergence part of `twistie5` at a fixed time** (choice 3). -/
 theorem sd_nd5_centered_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 ≤ m) {κm : ℝ}
@@ -115,12 +115,12 @@ theorem sd_nd5_centered_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 ≤ m) 
     (hpt : ∀ (k : ℤ) (a j : Fin 2) (x : Vec 2), section5SlowChoice3 I hΦ m T k t a j x ^ 2 ≤
       k₀ ^ 2 * vecNormSq (V₀ x) + k₁ ^ 2 * (vecNormSq (V₁ x) + vecNormSq (V₂ x)))
     (hCf : 0 ≤ Cf) (hr : 0 < r)
-    (hder : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 → ∀ a j : Fin 2,
+    (hder : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 → ∀ a j : Fin 2,
       HasCoordinateAnalyticL2Bounds (fun x =>
-        ((section5SlowChoice3 I hΦ m T k.1 t a j (I.xFlow hΦ m (lIdx β I.Λ m k.1) t x) : ℝ) : ℂ))
+        ((section5SlowChoice3 I hΦ m T ↑k t a j (I.xFlow hΦ m (lIdx β I.Λ m ↑k) t x) : ℝ) : ℂ))
         Cf r)
-    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 →
-      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.1) t))
+    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 →
+      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.val) t))
     (hNr : 2 ≤ r * (ergodicFrequency β I.Λ m : ℝ)) :
     hMinusOneNorm (Integration.centerCell (twistie5Nd I hΦ m κm T t)) ≤
       ENNReal.ofReal (144 * (sdCd / (ergodicFrequency β I.Λ m : ℝ) *
@@ -131,19 +131,19 @@ theorem sd_nd5_centered_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 2 ≤ m) 
   have hm1 : 1 ≤ m := by omega
   have hNpos : 0 < ergodicFrequency β I.Λ m :=
     ergodicFrequency_pos I.one_lt_beta I.beta_lt I.two_pow_seven_le
-  refine sd_nd_centered_bound I hΦ t (fun k a j => sdFast5 I κm m k.1 t a j)
-    (fun k a j => section5SlowChoice3 I hΦ m T k.1 t a j) (twistie5Nd I hΦ m κm T t)
+  refine sd_nd_centered_bound I hΦ t (fun k a j => sdFast5 I κm m k.val t a j)
+    (fun k a j => section5SlowChoice3 I hΦ m T k.val t a j) (twistie5Nd I hΦ m κm T t)
     (fun S hS x => twistie5Nd_eq_sum I hΦ hm1 κm T t S hS x)
-    (fun k a j hk => section5SlowChoice3_zero I hΦ m T k.1 t a j hk)
-    (fun k a j => sd_slow3_smooth_periodic I hΦ m T hTt hTp k.1 a j)
-    (fun k a j => sdFast5_continuous I m κm k.1 t a j)
-    (fun k a j => sdFast5_isFastPeriodic I hm1 κm k.1 t a j)
-    (fun k a j => sdFast5_cellAverage I hm1 κm k.1 t a j)
-    (fun k a j y => sdFast5_abs_le I hm1 hκm k.1 t a j y)
+    (fun k a j hk => section5SlowChoice3_zero I hΦ m T k.val t a j hk)
+    (fun k a j => sd_slow3_smooth_periodic I hΦ m T hTt hTp k.val a j)
+    (fun k a j => sdFast5_continuous I m κm k.val t a j)
+    (fun k a j => sdFast5_isFastPeriodic I hm1 κm k.val t a j)
+    (fun k a j => sdFast5_cellAverage I hm1 κm k.val t a j)
+    (fun k a j y => sdFast5_abs_le I hm1 hκm k.val t a j y)
     (fun k a j hk => hder k hk a j) hnear hCf hr hNpos hNr ?_
   intro k a j _
-  exact sd_cellAverage_sq_le (sd_slow3_smooth_periodic I hΦ m T hTt hTp k.1 a j).1.continuous
-    h₀ h₁ h₂ (hpt k.1 a j)
+  exact sd_cellAverage_sq_le (sd_slow3_smooth_periodic I hΦ m T hTt hTp k.val a j).1.continuous
+    h₀ h₁ h₂ (hpt k.val a j)
 
 end AVenhance.Infra.Section5.Contracts
 end

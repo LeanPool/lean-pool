@@ -206,12 +206,12 @@ lemma theorem_1_base_case {X : Type*} [Finite X] (n : ℕ) (S : Set (X → F))
   have hcard_subtype : Nat.card S = n + 1 := by
     rwa [← Set.ncard_univ S, Set.ncard_coe]
   let eS : S ≃ Fin (n + 1) := Finite.equivFinOfCardEq hcard_subtype
-  let f : Fin (n + 1) → X → F := fun i => (eS.symm i).1
+  let f : Fin (n + 1) → X → F := fun i => (eS.symm i).val
   have hf_range : Set.range f = S := by
     ext g
     constructor
     · rintro ⟨i, rfl⟩
-      exact (eS.symm i).2
+      exact (eS.symm i).property
     · intro hg
       exact ⟨eS ⟨g, hg⟩, by simp [f]⟩
   obtain ⟨M, hM⟩ := theorem_1_aux (F := F) n (fun x i => f i x) hX
@@ -337,8 +337,8 @@ private lemma exists_lift_of_subset_span_image {K V W : Type*} [Field K]
   classical
   have : Finite U := hU_finite
   have : Fintype U := Fintype.ofFinite U
-  have hpre : ∀ y : U, ∃ v ∈ Submodule.span K S, φ v = y.1 := fun y => by
-    have hyspan := hU_span y.2
+  have hpre : ∀ y : U, ∃ v ∈ Submodule.span K S, φ v = y.val := fun y => by
+    have hyspan := hU_span y.property
     simp_all
   choose v hvspan hvmap using hpre
   refine ⟨Set.range v, Set.finite_range v, ?_, ?_, ?_⟩
@@ -390,10 +390,10 @@ theorem corollary_3 {K : Type*} [Field K] [Finite K] (n : ℕ)
   classical
   have : Fintype K := Fintype.ofFinite K
   let P := Projectivization K (Fin (n + 1) → K)
-  obtain ⟨α, hα⟩ : (ZeroSet (φ '' S)).Nonempty := Set.nonempty_iff_ne_empty.2 h_nonempty
+  obtain ⟨α, hα⟩ : (ZeroSet (φ '' S)).Nonempty := Set.ne_empty_iff_nonempty.2 h_nonempty
   let X' := {x : P // x ≠ α}
   let restrict : (P → K) →ₗ[K] (X' → K) := {
-    toFun f x := f x.1
+    toFun f x := f x.val
     map_add' f g := by ext x; simp
     map_smul' c f := by ext x; simp
   }
@@ -473,24 +473,24 @@ theorem prop_1 (n : ℕ) (hn : n > 0) :
       (Fintype.card F ^ (n + 1) - Fintype.card F) / (Fintype.card F - 1) + 1
     rw [Set.ncard_range_of_injective hrep_injective]
     exact card_projectivization_eq_bound_add_one (F := F) n
-  let f : Fin (n + 1) → X → F := fun i x => x.1 i
+  let f : Fin (n + 1) → X → F := fun i x => x.val i
   refine ⟨X, f, hX_card, ?_, ?_⟩
   · intro x
-    rcases x.2 with ⟨p, hp⟩
+    rcases x.property with ⟨p, hp⟩
     have hxne : (x : Fin (n + 1) → F) ≠ 0 := by
       rw [← hp]
       exact p.rep_ne_zero
     exact Function.ne_iff.mp hxne
   · intro g hg
     have hcoeff : ∀ j : Fin n, ∃ c : Fin (n + 1) → F,
-        ∀ x : X, g j x = ∑ i : Fin (n + 1), c i * x.1 i :=
+        ∀ x : X, g j x = ∑ i : Fin (n + 1), c i * x.val i :=
       fun j => exists_coeffs_of_mem_span (f := f) (hg j)
     choose c hc using hcoeff
     let A : Matrix (Fin n) (Fin (n + 1)) F := fun j i => c j i
     obtain ⟨v, hvne, hvzero⟩ := exists_nonzero_mulVec_zero (by omega) A
     let p : P := Projectivization.mk F v hvne
     let x : X := ⟨p.rep, ⟨p, rfl⟩⟩
-    have hxzero : A.mulVec x.1 = 0 := by
+    have hxzero : A.mulVec x.val = 0 := by
       obtain ⟨a, ha⟩ := Projectivization.exists_smul_eq_mk_rep (K := F) v hvne
       have hAv : Matrix.mulVecLin A v = 0 := by simpa [Matrix.mulVecLin] using hvzero
       change Matrix.mulVecLin A p.rep = 0

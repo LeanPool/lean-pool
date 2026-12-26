@@ -589,7 +589,7 @@ theorem ideal_open_short_window_contrasts
 
 /-- Restrict a movie on the larger window to the initial closed subwindow. -/
 def cropMovie {a b : ℝ} (ab : a ≤ b) (m : Icc 0 b → Bool) (t : Icc 0 a) : Bool :=
-  m ⟨t.1,t.2.1,t.2.2.trans ab⟩
+  m ⟨t.val,t.property.1,t.property.2.trans ab⟩
 
 theorem cropMovie_meas {a b : ℝ} (ab : a ≤ b) : Measurable (cropMovie ab) :=
   Measurable.of_eval (fun _=>measurable_pi_apply _)
@@ -626,8 +626,8 @@ theorem short_contrast_from_full_movie_TV {X : Type*} [MeasurableSpace X]
   have ab : W' ≤ W := by dsimp [W']; linarith
   have mread (J : ℝ) :
     Measurable (readWindow d 0 J ∘ (Subtype.val : RegularPath X → (ℝ → X))) :=
-    (Measurable.of_eval (fun t => md.comp (measurable_pi_apply (t.1 + 0)))).comp
-      measurable_subtype_coe
+    (Measurable.of_eval (fun t => md.comp (measurable_pi_apply (t.val + 0)))).comp
+      measurable_subtypeVal
   have q : Q₀.map (cropMovie ab) = Q := by
     dsimp only [Q₀, Q]
     rw [Measure.map_map (cropMovie_meas ab) (mread _)]
@@ -784,7 +784,7 @@ theorem raw_kinetic_and_peak (C : StationaryRates X) (P : Measure (RegularPath X
     ⟨raw_kinetic_inverse C P law d k c hc u v z ε hu hv hcut hz hshort he smallJump tv, ?_⟩
   let P' := P.map Subtype.val
   have mP' : IsProbabilityMeasure P' :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr
       inferInstance
   have full : L + outerR k u v z c = W := by dsimp [W, L, b, outerR]; ring
   apply raw_peak_witness C d P' law k c hc u v z ε hu hv hcut hz hshort he smallPeak
@@ -794,7 +794,7 @@ theorem raw_kinetic_and_peak (C : StationaryRates X) (P : Measure (RegularPath X
       ENNReal.ofReal ε
   rw [full, translated_ideal, ← translated_ideal k c hc 0 W]
   dsimp only [P']
-  rw [Measure.map_map (readWindow_meas ..) measurable_subtype_coe,
+  rw [Measure.map_map (readWindow_meas ..) measurable_subtypeVal,
     translated_native P (fun t => (raw_stationary C P law t).map_eq) d (-L) W]
   exact tv
 

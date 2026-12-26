@@ -28,7 +28,7 @@ namespace LeanPool.Besicovitch
 def colorBallUnion (support : Finset SixPointIndex)
     (center : support → (EuclideanSpace ℝ (Fin 2)))
     (radius : support → ℝ) (color : SixPointColor) : Set (EuclideanSpace ℝ (Fin 2)) :=
-  ⋃ i : {i : support // i.1.1 = color}, Metric.ball (center i.1) (radius i.1)
+  ⋃ i : {i : support // i.val.1 = color}, Metric.ball (center i.val) (radius i.val)
 
 /-- Membership in a color ball union is witnessed by a supported index of that color. -/
 @[simp]
@@ -36,11 +36,11 @@ theorem mem_colorBallUnion {support : Finset SixPointIndex}
     {center : support → (EuclideanSpace ℝ (Fin 2))}
     {radius : support → ℝ} {color : SixPointColor} {x : (EuclideanSpace ℝ (Fin 2))} :
     x ∈ colorBallUnion support center radius color ↔
-      ∃ i : support, i.1.1 = color ∧ x ∈ Metric.ball (center i) (radius i) := by
+      ∃ i : support, i.val.1 = color ∧ x ∈ Metric.ball (center i) (radius i) := by
   constructor
   · intro hx
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
-    exact ⟨i.1, i.2, hi⟩
+    exact ⟨i.val, i.property, hi⟩
   · rintro ⟨i, hcolor, hi⟩
     exact Set.mem_iUnion.mpr ⟨⟨i, hcolor⟩, hi⟩
 
@@ -53,7 +53,7 @@ theorem finiteBallUnion_eq_union_colorBallUnion (support : Finset SixPointIndex)
   simp only [mem_finiteBallUnion, mem_union, mem_colorBallUnion]
   constructor
   · rintro ⟨i, hi⟩
-    cases hcolor : i.1.1
+    cases hcolor : i.val.1
     · exact Or.inl ⟨i, hcolor, hi⟩
     · exact Or.inr ⟨i, hcolor, hi⟩
   · rintro (⟨i, _, hi⟩ | ⟨i, _, hi⟩) <;> exact ⟨i, hi⟩
@@ -76,23 +76,23 @@ theorem measurableSet_colorBallUnion (support : Finset SixPointIndex)
 theorem measure_colorBallUnion {support : Finset SixPointIndex}
     (center : support → (EuclideanSpace ℝ (Fin 2)))
     (radius : support → ℝ) (color : SixPointColor) (μ : Measure (EuclideanSpace ℝ (Fin 2)))
-    (hdisjoint : ∀ i j : support, i ≠ j → i.1.1 = j.1.1 →
+    (hdisjoint : ∀ i j : support, i ≠ j → i.val.1 = j.val.1 →
       Disjoint (Metric.ball (center i) (radius i)) (Metric.ball (center j) (radius j))) :
     μ (colorBallUnion support center radius color) =
-      ∑ i : {i : support // i.1.1 = color}, μ (Metric.ball (center i.1) (radius i.1)) := by
+      ∑ i : {i : support // i.val.1 = color}, μ (Metric.ball (center i.val) (radius i.val)) := by
   rw [colorBallUnion, measure_iUnion]
   · exact tsum_fintype _
   · intro i j hij
-    apply hdisjoint i.1 j.1
+    apply hdisjoint i.val j.val
     · exact fun h ↦ hij (Subtype.ext h)
-    · exact i.2.trans j.2.symm
+    · exact i.property.trans j.property.symm
   · exact fun _ ↦ measurableSet_ball
 
 /-- Red-blue ball overlap lies outside both center sets. -/
 theorem inter_colorBallUnion_subset_sdiff {support : Finset SixPointIndex}
     (center : support → (EuclideanSpace ℝ (Fin 2))) (radius : support → ℝ)
     (e : SixPointColor → Set (EuclideanSpace ℝ (Fin 2)))
-    (he : ∀ color, (e color).Nonempty) (hcenter : ∀ i, center i ∈ e i.1.1)
+    (he : ∀ color, (e color).Nonempty) (hcenter : ∀ i, center i ∈ e i.val.1)
     (hradius : ∀ i, radius i ≤ (setEDist (e .red) (e .blue)).toReal) :
     colorBallUnion support center radius .red ∩ colorBallUnion support center radius .blue ⊆
       finiteBallUnion support center radius \ (e .red ∪ e .blue) := by
@@ -117,9 +117,9 @@ theorem sum_measure_ball_le_union_add_leakage {support : Finset SixPointIndex}
     (center : support → (EuclideanSpace ℝ (Fin 2))) (radius : support → ℝ)
     (e : SixPointColor → Set (EuclideanSpace ℝ (Fin 2)))
     (μ : Measure (EuclideanSpace ℝ (Fin 2))) (he : ∀ color, (e color).Nonempty)
-    (hcenter : ∀ i, center i ∈ e i.1.1)
+    (hcenter : ∀ i, center i ∈ e i.val.1)
     (hradius : ∀ i, radius i ≤ (setEDist (e .red) (e .blue)).toReal)
-    (hdisjoint : ∀ i j : support, i ≠ j → i.1.1 = j.1.1 →
+    (hdisjoint : ∀ i j : support, i ≠ j → i.val.1 = j.val.1 →
       Disjoint (Metric.ball (center i) (radius i)) (Metric.ball (center j) (radius j))) :
     (∑ i : support, μ (Metric.ball (center i) (radius i))) ≤
       μ (finiteBallUnion support center radius) +
@@ -130,9 +130,9 @@ theorem sum_measure_ball_le_union_add_leakage {support : Finset SixPointIndex}
       μ (colorBallUnion support center radius .red) +
         μ (colorBallUnion support center radius .blue) := by
     calc
-      _ = ∑ color : SixPointColor, ∑ i : {i : support // i.1.1 = color},
-          μ (Metric.ball (center i.1) (radius i.1)) :=
-        (Fintype.sum_fiberwise (fun i : support ↦ i.1.1)
+      _ = ∑ color : SixPointColor, ∑ i : {i : support // i.val.1 = color},
+          μ (Metric.ball (center i.val) (radius i.val)) :=
+        (Fintype.sum_fiberwise (fun i : support ↦ i.val.1)
           (fun i ↦ μ (Metric.ball (center i) (radius i)))).symm
       _ = ∑ color : SixPointColor, μ (colorBallUnion support center radius color) := by
         apply Finset.sum_congr rfl
@@ -155,10 +155,10 @@ theorem density_sum_lt_one_add_leakage_mul_ediam {support : Finset SixPointIndex
     (radius : support → ℝ) (e : SixPointColor → Set (EuclideanSpace ℝ (Fin 2)))
     (μ : Measure (EuclideanSpace ℝ (Fin 2))) {β scale : ℝ} {leakage : ℝ≥0∞}
     (hβ : 0 ≤ β) (he : ∀ color, (e color).Nonempty)
-    (hcenter : ∀ i, center i ∈ e i.1.1) (hradius_pos : ∀ i, 0 < radius i)
+    (hcenter : ∀ i, center i ∈ e i.val.1) (hradius_pos : ∀ i, 0 < radius i)
     (hradius_lt : ∀ i, radius i < scale)
     (hradius_le : ∀ i, radius i ≤ (setEDist (e .red) (e .blue)).toReal)
-    (hdisjoint : ∀ i j : support, i ≠ j → i.1.1 = j.1.1 →
+    (hdisjoint : ∀ i j : support, i ≠ j → i.val.1 = j.val.1 →
       Disjoint (Metric.ball (center i) (radius i)) (Metric.ball (center j) (radius j)))
     (hdensity : ∀ x ∈ e .red ∪ e .blue, ∀ r : ℝ, 0 < r → r < scale →
       ENNReal.ofReal (2 * β * r) < μ (Metric.ball x r)) (hμ : IsStraightMeasure μ)
@@ -169,7 +169,7 @@ theorem density_sum_lt_one_add_leakage_mul_ediam {support : Finset SixPointIndex
   have hdensity_ball (i : support) : ENNReal.ofReal (2 * β * radius i) <
       μ (Metric.ball (center i) (radius i)) := by
     apply hdensity (center i)
-    · cases hcolor : i.1.1
+    · cases hcolor : i.val.1
       · exact Or.inl (by simpa [hcolor] using hcenter i)
       · exact Or.inr (by simpa [hcolor] using hcenter i)
     · exact hradius_pos i

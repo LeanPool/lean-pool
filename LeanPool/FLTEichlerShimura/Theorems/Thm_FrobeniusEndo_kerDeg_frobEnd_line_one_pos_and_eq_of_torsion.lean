@@ -138,7 +138,7 @@ lemma finite_setOf_X_eq (x₀ : k) :
   have : Finite {y : k | W.toAffine.Nonsingular x₀ y} := hyfin.to_subtype
   refine Set.Finite.subset (Set.finite_range
     (fun z : {y : k | W.toAffine.Nonsingular x₀ y} =>
-      (Point.some x₀ z.1 z.2 : W.toAffine.Point))) ?_
+      (Point.some x₀ z.val z.property : W.toAffine.Point))) ?_
   rintro P ⟨y, hns, rfl⟩
   exact ⟨⟨y, hns⟩, rfl⟩
 

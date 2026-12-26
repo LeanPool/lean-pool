@@ -341,7 +341,8 @@ theorem idxOf_map_of_injOn {α β : Type*} [BEq α] [LawfulBEq α] [BEq β] [Law
 length at most `T`: the enumeration `answerList` is `bitStrsLE` mapped by truncation, which is
 the identity on those strings. -/
 theorem answerEquiv_symm_val (T : ℕ) (a : Answers T) :
-    (((answerEquiv T).symm a : Fin (answerList T).length) : ℕ) = (Data.bitStrsLE T).idxOf a.1 := by
+    (((answerEquiv T).symm a : Fin (answerList T).length) : ℕ) =
+      (Data.bitStrsLE T).idxOf a.val := by
   have hinj : ∀ x ∈ Data.bitStrsLE T, ∀ y ∈ Data.bitStrsLE T,
       toAnswer T x = toAnswer T y → x = y := by
     intro x hx y hy h
@@ -350,10 +351,10 @@ theorem answerEquiv_symm_val (T : ℕ) (a : Answers T) :
     rw [← ex, ← ey]
     exact congrArg Subtype.val h
   calc (((answerEquiv T).symm a : Fin (answerList T).length) : ℕ)
-      = ((Data.bitStrsLE T).map (toAnswer T)).idxOf (toAnswer T a.1) := by
+      = ((Data.bitStrsLE T).map (toAnswer T)).idxOf (toAnswer T a.val) := by
         rw [toAnswer_val]; rfl
-    _ = (Data.bitStrsLE T).idxOf a.1 :=
-        idxOf_map_of_injOn _ _ hinj ((Data.mem_bitStrsLE T a.1).2 a.2)
+    _ = (Data.bitStrsLE T).idxOf a.val :=
+        idxOf_map_of_injOn _ _ hinj ((Data.mem_bitStrsLE T a.val).2 a.property)
 
 /-! ## The acceptance table -/
 

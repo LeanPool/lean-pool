@@ -34,7 +34,7 @@ theorem finished_mono (W : ℝ) : Monotone (fun n => finished n W) := by
   intro n p hp
   change W+p.2<edge p.1 (n+1:ℕ) at hp
   change W+p.2<edge p.1 (((n+1:ℕ):ℤ)+1)
-  rw [edge_next];exact hp.trans_le (le_add_of_nonneg_right (p.1 _).2)
+  rw [edge_next];exact hp.trans_le (le_add_of_nonneg_right (p.1 _).val_nonneg)
 theorem reward_completed (k c hc b n) (W : ℝ) (E : Set (Icc 0 W → Bool)) (mE : MeasurableSet E) :
     (∫⁻ p,reward b n W E (first n p.1,(p.1 0:ℝ)-p.2) ∂ordinary k c hc b)=
       ordinary k c hc b (finished n W ∩ physicalEvent b W E) := by
@@ -49,7 +49,7 @@ theorem reward_completed (k c hc b n) (W : ℝ) (E : Set (Icc 0 W → Bool)) (mE
   · have hl : W+p.2<edge p.1 (n+1:ℕ) := later
     have e : clip W (story b n (first n p.1)
       ((p.1 0:ℝ)-p.2))=restrictFilm W (paintAt true b p) := by
-      ext t;exact story_paints b n h p.2 hn t t.2.1 (by linarith [t.2.2])
+      ext t;exact story_paints b n h p.2 hn t t.property.1 (by linarith [t.property.2])
     have late : ¬ edge p.1 (n+1:ℕ)-p.2≤W := by linarith
     simp only [reward,story_clock,ite_eq_right late]
     by_cases ev : restrictFilm W (paintAt true b p)∈E <;>

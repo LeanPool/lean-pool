@@ -86,7 +86,7 @@ theorem comap_isDiscreteValuationRing (L : IntermediateField ℚ Qb)
     have h0 : IsIntegral ℤ (algebraMap (𝓞 ↥L) ↥L x) := x.isIntegral_coe
     have hint : IsIntegral ↥S (algebraMap (𝓞 ↥L) ↥L x) := h0.tower_top
     obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
-    rw [← hy]; exact y.2
+    rw [← hy]; exact y.property
   let f : 𝓞 ↥L →+* ↥S :=
     { toFun := fun x => ⟨algebraMap (𝓞 ↥L) ↥L x, hOS x⟩
       map_one' := Subtype.ext (map_one _)
@@ -107,7 +107,7 @@ theorem comap_isDiscreteValuationRing (L : IntermediateField ℚ Qb)
     have hq1 : algebraMap ↥L Qb (w : ↥L) * ((q : ℕ) : Qb) = 1 := by
       have := congrArg (algebraMap ↥L Qb) hw1
       rwa [map_mul, map_natCast, map_one] at this
-    have hwA : algebraMap ↥L Qb (w : ↥L) ∈ A := ValuationSubring.mem_comap.mp w.2
+    have hwA : algebraMap ↥L Qb (w : ↥L) ∈ A := ValuationSubring.mem_comap.mp w.property
     have hv1 : A.valuation (algebraMap ↥L Qb (w : ↥L)) ≤ 1 :=
       A.valuation_le_one ⟨_, hwA⟩
     have h2 : (1 : A.ValueGroup) ≤ A.valuation ((q : ℕ) : Qb) := by
@@ -128,7 +128,7 @@ theorem comap_isDiscreteValuationRing (L : IntermediateField ℚ Qb)
   have hu : ∀ y : p.primeCompl, IsUnit (algebraMap (𝓞 ↥L) ↥L y) := by
     rintro y
     refine IsUnit.mk0 _ ?_
-    have hy0 : (y : 𝓞 ↥L) ≠ 0 := nonZeroDivisors.ne_zero (hcompl_le y.2)
+    have hy0 : (y : 𝓞 ↥L) ≠ 0 := nonZeroDivisors.ne_zero (hcompl_le y.property)
     exact (map_ne_zero_iff _ (IsFractionRing.injective (𝓞 ↥L) ↥L)).mpr hy0
   let : Algebra (Localization.AtPrime p) ↥L := RingHom.toAlgebra (IsLocalization.lift hu)
   have : IsScalarTower (𝓞 ↥L) (Localization.AtPrime p) ↥L :=
@@ -142,7 +142,7 @@ theorem comap_isDiscreteValuationRing (L : IntermediateField ℚ Qb)
     refine ⟨fun t => ?_, fun z => ?_, fun {x y} hxy => ?_⟩
     · rw [RingHom.algebraMap_toAlgebra]
       by_contra h
-      exact t.2 (Ideal.mem_comap.mpr ((IsLocalRing.mem_maximalIdeal _).mpr h))
+      exact t.property (Ideal.mem_comap.mpr ((IsLocalRing.mem_maximalIdeal _).mpr h))
     · rw [RingHom.algebraMap_toAlgebra]
       rcases eq_or_ne z 0 with rfl | hz0
       · exact ⟨⟨0, 1⟩, by simp⟩
@@ -192,7 +192,7 @@ theorem comap_isDiscreteValuationRing (L : IntermediateField ℚ Qb)
         have ht'm : f ↑t' ∈ IsLocalRing.maximalIdeal ↥S := by
           rw [hfS]
           exact Ideal.mul_mem_left _ _ (Ideal.mem_comap.mp ha')
-        exact t'.2 (Ideal.mem_comap.mpr ht'm)
+        exact t'.property (Ideal.mem_comap.mpr ht'm)
     · rw [RingHom.algebraMap_toAlgebra] at hxy
       exact ⟨1, by rw [hf_inj hxy]⟩
   exact IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 ↥L) hp_ne ↥S

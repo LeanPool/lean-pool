@@ -29,8 +29,8 @@ theorem exists_uniform_modulus_of_isCompact
       {f | ∃ u v : Icc s t, dist u v ≤ δ ∧ ε < dist (f u) (f v)} := by
   -- Evaluation is uniformly continuous on the compact family times the interval.
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  have heval : Continuous (fun p : K × Icc s t => p.1.1 p.2) :=
-    (continuous_subtype_val.comp continuous_fst).eval continuous_snd
+  have heval : Continuous (fun p : K × Icc s t => p.1.val p.2) :=
+    (continuous_subtypeVal.comp continuous_fst).eval continuous_snd
   have hunif := CompactSpace.uniformContinuous_of_continuous heval
   obtain ⟨d, hd, hdist⟩ := Metric.uniformContinuous_iff.mp hunif ε hε
   -- Halve the open modulus to include the closed time-distance test.

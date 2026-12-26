@@ -23,26 +23,26 @@ namespace RegularityStructures.Phi43
 
 theorem norm_fourierCoeffOn_le_of_intervalIntegrable
     {a b : ℝ} (hab : a < b) {f : ℝ → ℂ} (n : ℤ) :
-    ‖fourierCoeffOn hab f n‖ ≤
+    ‖AddCircle.fourierCoeffOn hab f n‖ ≤
       (b - a)⁻¹ * ∫ x in a..b, ‖f x‖ := by
-  rw [fourierCoeffOn_eq_integral f n hab]
+  rw [AddCircle.fourierCoeffOn_eq_integral f n hab]
   calc
     ‖(1 / (b - a) : ℝ) • ∫ x in a..b,
-        fourier (-n) (x : AddCircle (b - a)) • f x‖ =
+        AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ =
         (b - a)⁻¹ * ‖∫ x in a..b,
-          fourier (-n) (x : AddCircle (b - a)) • f x‖ := by
+          AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ := by
             rw [norm_smul, Real.norm_eq_abs,
               abs_of_pos (one_div_pos.mpr (sub_pos.mpr hab)), one_div]
     _ ≤ (b - a)⁻¹ * ∫ x in a..b, ‖f x‖ := by
       have hnorm : ∀ x : ℝ,
-          ‖fourier (-n) (x : AddCircle (b - a)) • f x‖ = ‖f x‖ := by
+          ‖AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ = ‖f x‖ := by
         intro x
-        rw [norm_smul, fourier_apply, Circle.norm_coe, one_mul]
+        rw [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
       calc
         (b - a)⁻¹ * ‖∫ x in a..b,
-            fourier (-n) (x : AddCircle (b - a)) • f x‖ ≤
+            AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ ≤
             (b - a)⁻¹ * ∫ x in a..b,
-              ‖fourier (-n) (x : AddCircle (b - a)) • f x‖ := by
+              ‖AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ := by
                 gcongr
                 exact intervalIntegral.norm_integral_le_integral_norm
                   (μ := volume) hab.le
@@ -52,11 +52,11 @@ theorem norm_fourierCoeffOn_le_of_hasDerivAt_coeff
     {a b : ℝ} (hab : a < b) {f f' : ℝ → ℂ} {n : ℤ} (hn : n ≠ 0)
     (hf : ∀ x, x ∈ Icc a b → HasDerivAt f (f' x) x)
     (hf' : IntervalIntegrable f' volume a b) (hperiod : f b = f a) :
-    ‖fourierCoeffOn hab f n‖ ≤
-      ((b - a) / (2 * Real.pi * |(n : ℝ)|)) * ‖fourierCoeffOn hab f' n‖ := by
+    ‖AddCircle.fourierCoeffOn hab f n‖ ≤
+      ((b - a) / (2 * Real.pi * |(n : ℝ)|)) * ‖AddCircle.fourierCoeffOn hab f' n‖ := by
   have hf_u : ∀ x, x ∈ uIcc a b → HasDerivAt f (f' x) x := by
     simpa [uIcc_of_le hab.le] using hf
-  rw [fourierCoeffOn_of_hasDerivAt hab hn hf_u hf', hperiod, sub_self, mul_zero,
+  rw [AddCircle.fourierCoeffOn_of_hasDerivAt hab hn hf_u hf', hperiod, sub_self, mul_zero,
     zero_sub, norm_mul, norm_neg, norm_mul]
   have hden : -2 * Real.pi * Complex.I * (n : ℂ) =
       -2 * Real.pi * (Complex.I * (n : ℂ)) := by ring
@@ -79,7 +79,7 @@ theorem norm_fourierCoeffOn_le_of_derivative_chain
       HasDerivAt (f j) (f (j + 1) x) x)
     (hperiod : ∀ j < m, f j b = f j a)
     (hinterval : ∀ j, IntervalIntegrable (f j) volume a b) :
-    ‖fourierCoeffOn hab (f 0) n‖ ≤
+    ‖AddCircle.fourierCoeffOn hab (f 0) n‖ ≤
       ((b - a) / (2 * Real.pi * |(n : ℝ)|)) ^ m *
         ((b - a)⁻¹ * ∫ x in a..b, ‖f m x‖) := by
   let A : ℝ := (b - a) / (2 * Real.pi * |(n : ℝ)|)
@@ -93,7 +93,7 @@ theorem norm_fourierCoeffOn_le_of_derivative_chain
       (∀ j < k, ∀ x, x ∈ Icc a b → HasDerivAt (g j) (g (j + 1) x) x) →
       (∀ j < k, g j b = g j a) →
       (∀ j, IntervalIntegrable (g j) volume a b) →
-      ‖fourierCoeffOn hab (g 0) n‖ ≤ A ^ k * ‖fourierCoeffOn hab (g k) n‖ := by
+      ‖AddCircle.fourierCoeffOn hab (g 0) n‖ ≤ A ^ k * ‖AddCircle.fourierCoeffOn hab (g k) n‖ := by
     intro k
     induction k with
     | zero =>
@@ -113,17 +113,17 @@ theorem norm_fourierCoeffOn_le_of_derivative_chain
           intro j
           exact hint (j + 1))
         calc
-          ‖fourierCoeffOn hab (g 0) n‖ ≤ A *
-              ‖fourierCoeffOn hab (g 1) n‖ := by simpa [A] using hstep
-          _ ≤ A * (A ^ k * ‖fourierCoeffOn hab (g (k + 1)) n‖) :=
+          ‖AddCircle.fourierCoeffOn hab (g 0) n‖ ≤ A *
+              ‖AddCircle.fourierCoeffOn hab (g 1) n‖ := by simpa [A] using hstep
+          _ ≤ A * (A ^ k * ‖AddCircle.fourierCoeffOn hab (g (k + 1)) n‖) :=
             mul_le_mul_of_nonneg_left htail hA
-          _ = A ^ (k + 1) * ‖fourierCoeffOn hab (g (k + 1)) n‖ := by
+          _ = A ^ (k + 1) * ‖AddCircle.fourierCoeffOn hab (g (k + 1)) n‖ := by
             rw [pow_succ]
             ring
   have hchain' := hchain m f hderiv hperiod hinterval
   have hbase := norm_fourierCoeffOn_le_of_intervalIntegrable hab (f := f m) n
   calc
-    ‖fourierCoeffOn hab (f 0) n‖ ≤ A ^ m * ‖fourierCoeffOn hab (f m) n‖ := hchain'
+    ‖AddCircle.fourierCoeffOn hab (f 0) n‖ ≤ A ^ m * ‖AddCircle.fourierCoeffOn hab (f m) n‖ := hchain'
     _ ≤ A ^ m * ((b - a)⁻¹ * ∫ x in a..b, ‖f m x‖) :=
       mul_le_mul_of_nonneg_left hbase (pow_nonneg hA _)
     _ = ((b - a) / (2 * Real.pi * |(n : ℝ)|)) ^ m *

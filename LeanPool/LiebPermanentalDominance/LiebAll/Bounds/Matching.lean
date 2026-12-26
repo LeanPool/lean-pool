@@ -301,16 +301,16 @@ private theorem card_embedding_map_eq [Fintype α] {k : ℕ} {S : Finset (α)} (
   have hmem : ∀ (f : Fin k ↪ α), univ.map f = S → ∀ a, f a ∈ S := fun f hf a => by
     rw [← hf]; exact Finset.mem_map_of_mem f (mem_univ a)
   let E : {f : Fin k ↪ α // univ.map f = S} ≃ (Fin k ≃ S) :=
-    { toFun := fun f => Equiv.ofBijective (fun a => ⟨f.1 a, hmem f.1 f.2 a⟩) (by
+    { toFun := fun f => Equiv.ofBijective (fun a => ⟨f.val a, hmem f.val f.property a⟩) (by
         refine (Fintype.bijective_iff_injective_and_card _).2 ⟨fun a b h =>
-          f.1.injective (congrArg Subtype.val h), ?_⟩
+          f.val.injective (congrArg Subtype.val h), ?_⟩
         simp [hS])
       invFun := fun e => ⟨e.toEmbedding.trans (Function.Embedding.subtype (· ∈ S)), by
           ext b
           simp only [Finset.mem_map, mem_univ, true_and, Function.Embedding.trans_apply,
             Equiv.coe_toEmbedding, Function.Embedding.subtype_apply]
           constructor
-          · rintro ⟨a, rfl⟩; exact (e a).2
+          · rintro ⟨a, rfl⟩; exact (e a).property
           · intro hb; exact ⟨e.symm ⟨b, hb⟩, by simp⟩⟩
       left_inv := fun f => by ext; rfl
       right_inv := fun e => by ext; rfl }

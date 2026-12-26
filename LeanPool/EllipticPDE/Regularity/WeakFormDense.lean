@@ -79,7 +79,7 @@ theorem eq_of_eq_on_testGraphs (F G : H01 Ω →L[ℝ] ℝ)
   have hmem : (w : H1amb Ω)
       ∈ closure ((Submodule.span ℝ (testGraphSet Ω) : Submodule ℝ (H1amb Ω)) : Set (H1amb Ω)) := by
     rw [← Submodule.topologicalClosure_coe]
-    exact w.2
+    exact w.property
   obtain ⟨x, hx, hxt⟩ := mem_closure_iff_seq_limit.1 hmem
   have hxmem : ∀ n, x n ∈ H01 Ω := fun n => Submodule.le_topologicalClosure _ (hx n)
   set y : ℕ → H01 Ω := fun n => ⟨x n, hxmem n⟩ with hy

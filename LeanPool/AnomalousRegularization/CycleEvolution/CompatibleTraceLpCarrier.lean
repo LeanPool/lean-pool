@@ -152,7 +152,8 @@ theorem cellL2_bounded_multiplier_memLp {X : Type*} [MeasurableSpace X]
     filter_upwards [hB] with x hx
     rw [Pi.mul_apply, norm_mul]
     exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
-  exact he.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf)
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)]
+  exact he.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf.eLpNorm_lt_top)
 
 end AVRegularity.CycleEvolution
 end

@@ -803,7 +803,7 @@ theorem lintegral_plane_shift (v : Fin 3) {F : (Fin 3 → ℝ) → ℝ≥0∞} (
     rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hdet, det_shiftMat]; simp
   have hLm : Measurable L := (LinearMap.continuous_on_pi L).measurable
   rw [← hmap, lintegral_map hF hLm]
-  simp only [L, Matrix.toLin'_apply, shiftMat_mulVec]
+  simp only [L, Matrix.mulVecLin_apply, shiftMat_mulVec]
   set e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin 3 => ℝ) 2
   have hmp : MeasurePreserving e.symm ((volume : Measure ℝ).prod (volume : Measure (Fin 2 → ℝ)))
       volume := (volume_preserving_piFinSuccAbove (fun _ : Fin 3 => ℝ) 2).symm

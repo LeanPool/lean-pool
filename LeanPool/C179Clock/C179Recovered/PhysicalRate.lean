@@ -109,7 +109,7 @@ theorem radical_no_guest {H : Type*} [Fintype H]
   apply rotated_no_cosh_factorization hcard _ a ι
     (rotates_of_irreducible_cells W hq cop prim D irr) (by positivity) _ hd h A B
   intro t k
-  simp only [map_pow, hval, ← Complex.ofReal_pow, Complex.ofReal_inj, ← Real.exp_nat_mul]
+  simp only [map_pow, hval, ← Complex.ofReal_pow, Complex.ofReal_inj, ← Real.exp_natCast_mul]
   congr 1
   ring
 

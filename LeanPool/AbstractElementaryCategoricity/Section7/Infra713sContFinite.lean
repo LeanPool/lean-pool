@@ -75,7 +75,7 @@ theorem infra_713s_cont_finite {K : AbstractElementaryClass.{u}} {S : SystemShap
   refine ⟨T1 ∩ T2, h1.inter h2, ?_⟩
   intro μ _ hμ X L _ _ _ hPI hsz μ' hμ' _ hμ'T hle C' g hg b e hb ht hst ι _ ix hix
   have hμ'inf : ℵ₀ ≤ μ' := W.eligible_infinite μ' hμ'
-  have hιω : #ι < ℵ₀ := Cardinal.lt_aleph0_of_finite ι
+  have hιω : #ι < ℵ₀ := Cardinal.mk_lt_aleph0 ι
   have hbidx : #b.idx < μ' := by
     have h0 : #b.idx = #(Σ i, L.indexAt i) := (Cardinal.mk_congr e).symm
     rw [h0]

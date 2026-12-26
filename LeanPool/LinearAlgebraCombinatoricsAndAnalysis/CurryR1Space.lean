@@ -57,7 +57,7 @@ theorem continuous_uncurry_of_r1Space [R1Space X] [LocallyCompactSpace Y] :
     Continuous (uncurry : C(X, C(Y, Z)) → C(X × Y, Z)) :=
   continuous_iff_continuousAt.2 fun g ↦ (tendsto_compactOpen_iff_forall _ _).2 fun M hM ↦
     have := isCompact_iff_compactSpace.1 (hM.image continuous_fst)
-    let φ : C(M, (Prod.fst '' M) × Y) := ⟨fun p ↦ (⟨_, mem_image_of_mem _ p.2⟩, p.1.2), by fun_prop⟩
+    let φ : C(M, (Prod.fst '' M) × Y) := ⟨fun p ↦ (⟨_, mem_image_of_mem _ p.property⟩, p.val.2), by fun_prop⟩
     (((continuous_precomp φ).comp continuous_uncurry).comp (continuous_restrict _)).tendsto g
 
 end ContinuousMap

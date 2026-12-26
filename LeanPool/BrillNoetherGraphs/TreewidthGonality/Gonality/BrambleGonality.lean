@@ -136,7 +136,7 @@ theorem support_containment {D : CFDiv G} {U B : Finset G.V} (hD : effective D)
   obtain ⟨a, ha, b, hb, hadj⟩ :=
     exists_adj_across_of_walk (S := {z : ↥(↑B : Set G.V) | (↑z : G.V) ∈ U}) p
       (show x ∈ U from hxU) hwU
-  have hbB : (↑b : G.V) ∈ B := Finset.mem_coe.mp b.2
+  have hbB : (↑b : G.V) ∈ B := Finset.mem_coe.mp b.property
   refine hnot (↑b : G.V) hbB ?_
   rw [set_firing_apply_of_not_mem G D hb]
   have hpos : 0 < numEdges G (↑b : G.V) (↑a : G.V) := by
@@ -234,7 +234,7 @@ theorem hitting_of_cut (𝔅 : Bramble (underlyingSimpleGraph G)) {U B B' : Fins
     obtain ⟨z₁, hz₁, z₂, hz₂, hadj⟩ :=
       exists_adj_across_of_walk (S := {z : ↥(↑A : Set G.V) | (↑z : G.V) ∈ U}) w haU hbU
     refine ⟨((↑z₁ : G.V), (↑z₂ : G.V)), (hmemP _).mpr ⟨hz₁, hz₂, by simpa using hadj⟩,
-      Finset.mem_coe.mp z₁.2, Finset.mem_coe.mp z₂.2⟩
+      Finset.mem_coe.mp z₁.property, Finset.mem_coe.mp z₂.property⟩
   -- Any member inside `U` is disjoint from `B'`, hence joined to it by a cut edge.
   have hedgeUp : ∀ A ∈ 𝔅.members, A ⊆ U →
       ∃ x ∈ A, ∃ y ∈ B', 0 < numEdges G x y := by
@@ -315,7 +315,7 @@ theorem hitting_of_cut (𝔅 : Bramble (underlyingSimpleGraph G)) {U B B' : Fins
           rw [heq]; exact Finset.mem_inter.mpr ⟨hsB₀, hsX⟩
         exact ⟨s, Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp hsmem).1,
           by rw [hSdef]; exact Finset.mem_insert_self s _⟩⟩
-    · obtain ⟨b, hb⟩ := Finset.nonempty_iff_ne_empty.mpr hAY
+    · obtain ⟨b, hb⟩ := Finset.ne_empty_iff_nonempty.mp hAY
       obtain ⟨hbA, hbY⟩ := Finset.mem_inter.mp hb
       have hbU : b ∉ U := hYU b hbY
       by_cases hAX : A ∩ X = ∅
@@ -335,7 +335,7 @@ theorem hitting_of_cut (𝔅 : Bramble (underlyingSimpleGraph G)) {U B B' : Fins
         exact Finset.mem_insert_of_mem
           (Finset.mem_image.mpr ⟨(y, x), hpP, by simp [hfdef, hy]⟩)
       · -- Case 3: `A` meets both shores, so it contains a whole cut edge
-        obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr hAX
+        obtain ⟨a, ha⟩ := Finset.ne_empty_iff_nonempty.mp hAX
         obtain ⟨haA, haX⟩ := Finset.mem_inter.mp ha
         obtain ⟨p, hpP, hp1, hp2⟩ := hcross A hAconn a haA b hbA (hXU a haX) hbU
         refine ⟨f p, Finset.mem_inter.mpr ⟨?_, ?_⟩⟩

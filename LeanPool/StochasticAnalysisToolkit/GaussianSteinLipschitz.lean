@@ -670,7 +670,7 @@ theorem abs_deriv_steinSolution_le_sqrt_two_div_pi (hh : LipschitzWith K h) (w :
     exact this
   rw [deriv_steinSolution hh, hPQ]
   refine (abs_mul_add_le_of_decomp_of_mul_le (gaussianPDFReal_pos 0 1 w one_ne_zero) hP hQ hf
-    m1 m2 hab K.2).trans (le_of_eq ?_)
+    m1 m2 hab K.val_nonneg).trans (le_of_eq ?_)
   rw [gaussianPDFReal_zero_one, ← two_mul_inv_sqrt_two_mul_pi]
   simp
 
@@ -680,7 +680,7 @@ constant, use `abs_deriv_steinSolution_le_sqrt_two_div_pi`. -/
 theorem abs_deriv_steinSolution_le (hh : LipschitzWith K h) (w : ℝ) :
     |deriv (steinSolution h) w| ≤ (1 + √(2 / π)) * K :=
   (abs_deriv_steinSolution_le_sqrt_two_div_pi hh w).trans
-    (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) K.2)
+    (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) K.val_nonneg)
 
 /-- **Lipschitz bound on the derivative of the Stein solution**: if `h` is `K`-Lipschitz, then
 `f_h'` is `2K`-Lipschitz. -/

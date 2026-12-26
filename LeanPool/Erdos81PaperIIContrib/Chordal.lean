@@ -777,7 +777,7 @@ private theorem dirac_step_disconnected [Fintype V] (G : SimpleGraph V)
   have hWne : W.Nonempty := ⟨hne.some, (hmemW _).2 (SimpleGraph.Reachable.refl _)⟩
   obtain ⟨z, hz⟩ := ih_ind W hWlt hWne
   refine ⟨z.val, isSimplicial_of_induce G _ z hz fun w hw => ?_⟩
-  have hzW : G.Reachable hne.some z.val := (hmemW _).1 (Finset.mem_coe.mp z.2)
+  have hzW : G.Reachable hne.some z.val := (hmemW _).1 (Finset.mem_coe.mp z.property)
   exact Finset.mem_coe.mpr ((hmemW w).2 (hzW.trans hw.reachable))
 
 /-- Connected non-complete case: a minimal separator is a clique, and a component `D` of `G - S`

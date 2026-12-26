@@ -428,7 +428,7 @@ theorem measurable_icc_glue {Y T : Type*} [MeasurableSpace Y] [MeasurableSpace T
   let t : ℕ → Set (Set.Icc a b × Y) := fun k =>
     {z | (z.1 : ℝ) ∈ Set.Icc (a + k * δ) (min (a + (k + 1) * δ) b)}
   have htm : ∀ k, MeasurableSet (t k) := fun k =>
-    measurableSet_Icc.preimage (measurable_subtype_coe.comp measurable_fst)
+    measurableSet_Icc.preimage (measurable_subtypeVal.comp measurable_fst)
   have htU : ⋃ k, t k = Set.univ := by
     refine Set.eq_univ_of_forall fun z => Set.mem_iUnion.2 ?_
     obtain ⟨⟨s, hs1, hs2⟩, y⟩ := z
@@ -440,7 +440,7 @@ theorem measurable_icc_glue {Y T : Type*} [MeasurableSpace Y] [MeasurableSpace T
     · have h2 := (div_lt_iff₀ hδ).1 (Nat.lt_floor_add_one ((s - a) / δ))
       change s ≤ a + ((⌊(s - a) / δ⌋₊ : ℕ) + 1 : ℝ) * δ
       linarith
-  let f : ∀ k, t k → T := fun _ z => g z.1.1 z.1.2
+  let f : ∀ k, t k → T := fun _ z => g z.val.1 z.val.2
   have hagree : ∀ (i j : ℕ) (x : Set.Icc a b × Y) (hxi : x ∈ t i) (hxj : x ∈ t j),
       f i ⟨x, hxi⟩ = f j ⟨x, hxj⟩ := fun _ _ _ _ _ => rfl
   have hfm : ∀ k, Measurable (f k) := by
@@ -451,12 +451,13 @@ theorem measurable_icc_glue {Y T : Type*} [MeasurableSpace Y] [MeasurableSpace T
         (le_min (by nlinarith) hk) (min_le_right _ _)
         (by have := min_le_left (a + (k + 1) * δ) b; nlinarith)
       have hemb : Measurable (fun z : t k =>
-          ((⟨(z.1.1 : ℝ), z.2⟩ : Set.Icc (a + k * δ) (min (a + (k + 1) * δ) b)), z.1.2)) :=
-        ((measurable_subtype_coe.comp (measurable_fst.comp
-          measurable_subtype_coe)).subtype_mk).prodMk
-          (measurable_snd.comp measurable_subtype_coe)
+          ((⟨(z.val.1 : ℝ), z.property⟩ : Set.Icc (a + k * δ) (min (a +
+            (k + 1) * δ) b)), z.val.2)) :=
+        ((measurable_subtypeVal.comp (measurable_fst.comp
+          measurable_subtypeVal)).subtype_mk).prodMk
+          (measurable_snd.comp measurable_subtypeVal)
       exact hloc'.comp hemb
-    · have : IsEmpty (t k) := ⟨fun z => hk (z.2.1.trans z.1.1.2.2)⟩
+    · have : IsEmpty (t k) := ⟨fun z => hk (z.property.1.trans z.val.1.property.2)⟩
       exact Subsingleton.measurable
   have hG : (fun z : Set.Icc a b × Y => g z.1 z.2) = Set.liftCover t f hagree htU := by
     funext z
@@ -531,7 +532,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 private theorem preparation_weighted_norm_sub_triangle {S : Finset Comp} {K : ℕ}
     (ρ : ℝ) (π w : CompIn S → ℝ) (hπ : ∀ v, 0 < π v / w v ^ 2)
-    (a b c : ∀ v : CompIn S, TorusHk K (hr v.1.root)) :
+    (a b c : ∀ v : CompIn S, TorusHk K (hr v.val.root)) :
     weightedNorm ρ π w (a - c) ≤ weightedNorm ρ π w (a - b) + weightedNorm ρ π w (b - c) := by
   unfold weightedNorm
   rw [← massWeightedCarrierCLM_norm (fun _ => K) ρ _ hπ (a - c),
@@ -547,8 +548,8 @@ theorem preparation_covariance_bound {S : Finset Comp} {K R p : ℕ} {ρ : ℝ}
     (horder : K + 2 * p ≤ R) (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ)
     (hM : fbCovConst ρ Hc R ≤ 1) (π w : CompIn S → ℝ)
     (hπ : ∀ v, 0 < π v / w v ^ 2)
-    (Z : ∀ v : CompIn S, TorusHk R (hr v.1.root))
-    (W : ∀ v : CompIn S, TorusHk K (hr v.1.root))
+    (Z : ∀ v : CompIn S, TorusHk R (hr v.val.root))
+    (W : ∀ v : CompIn S, TorusHk K (hr v.val.root))
     (hW : ∀ v, IsCovImage (covPolyQ Hc p) (Z v) (W v)) :
     weightedNorm ρ π w W ≤ ((p : ℝ) + 1) * weightedNorm ρ π w Z := by
   have hv (v : CompIn S) : factorialNormSq ρ (W v).val ≤

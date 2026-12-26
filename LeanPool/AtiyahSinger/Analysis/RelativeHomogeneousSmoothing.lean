@@ -91,7 +91,7 @@ private theorem exists_homogeneous_boundary_of_smooth_exterior
     let W : Opens (CotangentTotalSpace (n := n) (M := M)) :=
       ⟨cotangentZeroSetᶜ, isClosed_cotangentZeroSet.isOpen_compl⟩
     let incl : C(W, CotangentTotalSpace (n := n) (M := M)) :=
-      ⟨Subtype.val, continuous_subtype_val⟩
+      ⟨Subtype.val, continuous_subtypeVal⟩
     let RE := (incl : W → _) *ᵖ ((p : _ → M) *ᵖ E)
     let RF := (incl : W → _) *ᵖ ((p : _ → M) *ᵖ F)
     ∀ (α β : RelativeTriple ((p : _ → M) *ᵖ E) ((p : _ → M) *ᵖ F) cotangentZeroSetᶜ)
@@ -234,7 +234,7 @@ theorem exists_smooth_homogeneous_boundary_relative
   let hF' : IsSmoothComplexBundle (n := n + n) (r := q) F' :=
     isSmoothComplexBundle_pullback F p hπ
   let W : Opens CT := ⟨cotangentZeroSetᶜ, isClosed_cotangentZeroSet.isOpen_compl⟩
-  let incl : C(W, CT) := ⟨Subtype.val, continuous_subtype_val⟩
+  let incl : C(W, CT) := ⟨Subtype.val, continuous_subtypeVal⟩
   let RE := (incl : W → CT) *ᵖ E'
   let RF := (incl : W → CT) *ᵖ F'
   let : FiberBundle (EuclideanSpace ℂ (Fin r)) E' := FiberBundle.pullback p
@@ -248,9 +248,9 @@ theorem exists_smooth_homogeneous_boundary_relative
   let pulledVectorBundleF : VectorBundle ℂ (EuclideanSpace ℂ (Fin q)) RF :=
     VectorBundle.pullback ℂ incl
   let hRE : IsSmoothComplexBundle (n := n + n) (r := r) RE :=
-    isSmoothComplexBundle_pullback E' incl contMDiff_subtype_val
+    isSmoothComplexBundle_pullback E' incl contMDiff_subtypeVal
   let hRF : IsSmoothComplexBundle (n := n + n) (r := q) RF :=
-    isSmoothComplexBundle_pullback F' incl contMDiff_subtype_val
+    isSmoothComplexBundle_pullback F' incl contMDiff_subtypeVal
   let proj : C(W, M) := p.comp incl
   let A : Set W := proj ⁻¹' (interior L)ᶜ
   let U : Opens W := ⟨proj ⁻¹' Kᶜ, hK.isClosed.isOpen_compl.preimage proj.continuous⟩
@@ -276,7 +276,7 @@ theorem exists_smooth_homogeneous_boundary_relative
     let j : C(U, W) := ContinuousMap.subtypeVal (U : Set W)
     let exterior (z : W) : RE z →ₗ[ℂ] RF z := (c (proj z)).toLinearMap
     have hsm := hc.pullback_three (m := n + n) (k := n + n) (l := n + n)
-      p incl j hπ contMDiff_subtype_val contMDiff_subtype_val
+      p incl j hπ contMDiff_subtypeVal contMDiff_subtypeVal
     have hmaps : (fun z : U ↦ (α.linearEquiv z.val).toLinearMap) =
         (fun z : U ↦ exterior (j z)) := by
       funext z

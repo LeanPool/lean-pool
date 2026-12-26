@@ -24,9 +24,9 @@ def relabelSupportEquiv (support : Finset SixPointIndex)
     (permutation : SixPointIndex ≃ SixPointIndex) :
     (support.map permutation.toEmbedding : Finset SixPointIndex) ≃ support where
   toFun index := ⟨permutation.symm index, by
-    obtain ⟨source, hsource, heq⟩ := Finset.mem_map.1 index.2
+    obtain ⟨source, hsource, heq⟩ := Finset.mem_map.1 index.property
     simpa only [← heq, Equiv.toEmbedding_apply, Equiv.symm_apply_apply] using hsource⟩
-  invFun index := ⟨permutation index, Finset.mem_map.2 ⟨index, index.2, rfl⟩⟩
+  invFun index := ⟨permutation index, Finset.mem_map.2 ⟨index, index.property, rfl⟩⟩
   left_inv index := Subtype.ext (permutation.apply_symm_apply index)
   right_inv index := Subtype.ext (permutation.symm_apply_apply index)
 
@@ -44,10 +44,10 @@ def relabel {source target : SixPointConfiguration} (packing : SixPointPacking s
   radius index := packing.radius (relabelSupportEquiv packing.support permutation index)
   same_color_disjoint i j hij hsame := by
     let equivalence := relabelSupportEquiv packing.support permutation
-    have hsame' : (equivalence i).1.1 = (equivalence j).1.1 := by
-      have hi : i.1.1 = (permutation.symm i).1 := by
+    have hsame' : (equivalence i).val.1 = (equivalence j).val.1 := by
+      have hi : i.val.1 = (permutation.symm i).1 := by
         simpa only [Equiv.apply_symm_apply] using hcolor (permutation.symm i)
-      have hj : j.1.1 = (permutation.symm j).1 := by
+      have hj : j.val.1 = (permutation.symm j).1 := by
         simpa only [Equiv.apply_symm_apply] using hcolor (permutation.symm j)
       exact hi.symm.trans (hsame.trans hj)
     have hp := packing.same_color_disjoint (equivalence i) (equivalence j)
@@ -74,11 +74,11 @@ theorem relabel_virtualDiameter :
       packing.virtualDiameter := by
   let equivalence := relabelSupportEquiv packing.support permutation
   have hpair (i j : (packing.relabel permutation hcolor hconfiguration).support) :
-      dist (target i.1.1 i.1.2) (target j.1.1 j.1.2) +
+      dist (target i.val.1 i.val.2) (target j.val.1 j.val.2) +
         (packing.relabel permutation hcolor hconfiguration).radius i +
         (packing.relabel permutation hcolor hconfiguration).radius j =
-      dist (source (equivalence i).1.1 (equivalence i).1.2)
-        (source (equivalence j).1.1 (equivalence j).1.2) +
+      dist (source (equivalence i).val.1 (equivalence i).val.2)
+        (source (equivalence j).val.1 (equivalence j).val.2) +
         packing.radius (equivalence i) + packing.radius (equivalence j) := by
     simp only [hconfiguration, equivalence, relabelSupportEquiv, Equiv.coe_fn_mk,
       Equiv.apply_symm_apply, relabel]

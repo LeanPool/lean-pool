@@ -419,7 +419,7 @@ theorem machineFalseSquareMatrixCode_mem_FP :
         (rationalMatrixBinaryEncoding.encode ⟨n, A⟩) =
       boolMatrixCode
         (List.replicate n (List.replicate n false)) := by
-  rw [machineFalseSquareMatrixCode, machineMatrixDimensionUnary_encode,
+  simp only [machineFalseSquareMatrixCode, machineMatrixDimensionUnary_encode,
     machineFalseVectorCode_encode]
   exact machineRepeatedRowMatrixCode_falseSquare n
 

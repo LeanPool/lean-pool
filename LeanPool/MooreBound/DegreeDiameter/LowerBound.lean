@@ -47,8 +47,8 @@ variable {K X Y : Type*} [DivisionRing K]
 the two submodule types. -/
 def submoduleProdEquiv (P : Submodule K X) (Q : Submodule K Y) :
     P.prod Q ≃ₗ[K] P × Q where
-  toFun z := (⟨z.1.1, z.2.1⟩, ⟨z.1.2, z.2.2⟩)
-  invFun z := ⟨(z.1.1, z.2.1), z.1.2, z.2.2⟩
+  toFun z := (⟨z.val.1, z.property.1⟩, ⟨z.val.2, z.property.2⟩)
+  invFun z := ⟨(z.1.val, z.2.val), z.1.property, z.2.property⟩
   left_inv z := by cases z; rfl
   right_inv z := by cases z with | mk a b => cases a; cases b; rfl
   map_add' _ _ := rfl

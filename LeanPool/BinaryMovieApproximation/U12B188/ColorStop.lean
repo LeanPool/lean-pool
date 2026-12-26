@@ -137,7 +137,7 @@ theorem physical_flip_grows (d : X → Bool) (f : RegularPath X)
     have v : c n<c (j+1) := nt
     have z := strict.lt_iff_lt.mp v
     omega
-  have lift : Jump f (f.1 (c j)) (f.1 (c (j+1))) (c (j+1)) :=
+  have lift : Jump f (f.val (c j)) (f.val (c (j+1))) (c (j+1)) :=
     first_is_jump (step_native_clock f h j)
   have labels := jump_labels_unique (tj ▸ g) lift
   have flip : flipCount d m j=1 := by

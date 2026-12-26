@@ -593,7 +593,7 @@ theorem binomialLeftTailProbThird_le_chernoff (n rIn : ℕ) {lam : ℝ}
     · have hmass_nonneg : 0 ≤ binomialMassThird n i := binomialMassThird_nonneg n i
       have hfactor_ge_one :
           1 ≤ Real.exp (lam * (rIn : ℝ)) * (Real.exp (-lam)) ^ i := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]
         have hle_real : (i : ℝ) ≤ rIn := by exact_mod_cast (Nat.le_of_lt hleft)
         have harg : 0 ≤ lam * ((rIn : ℝ) - i) :=
           mul_nonneg hlam (sub_nonneg.mpr hle_real)
@@ -648,7 +648,7 @@ theorem binomialRightTailProbThird_le_chernoff (n rOut : ℕ) {lam : ℝ}
     · have hmass_nonneg : 0 ≤ binomialMassThird n i := binomialMassThird_nonneg n i
       have hfactor_ge_one :
           1 ≤ Real.exp (-(lam * (rOut : ℝ))) * (Real.exp lam) ^ i := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]
         have hle_real : (rOut : ℝ) ≤ i := by exact_mod_cast (Nat.le_of_lt hright)
         have harg : 0 ≤ lam * ((i : ℝ) - rOut) :=
           mul_nonneg hlam (sub_nonneg.mpr hle_real)

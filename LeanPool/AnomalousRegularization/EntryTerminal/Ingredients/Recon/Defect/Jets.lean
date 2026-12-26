@@ -270,7 +270,7 @@ theorem gluedMean_eq_neg_div (kset : Finset ℤ) (ϖ : ℤ → ℝ → ℝ)
     intro k hk
     by_cases hϖ : ϖ k t = 0
     · refine ⟨?_, fun k' => ?_⟩
-      · simp only [hϖ, zero_smul, fderiv_fun_const, Pi.zero_apply, zero_apply,
+      · simp only [hϖ, zero_smul, fderiv_fun_const, zero_apply,
           Finset.sum_const_zero]
       · simp only [hϖ, zero_smul]
         exact differentiableAt_const _
@@ -338,9 +338,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
@@ -550,7 +550,7 @@ def ReconJetsAt (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.
 smooth periodic fields, `t` in the window, with the degrees `2..N_T + 1` at grade `0` and
 `2..N_T + D_t` at the grades `r ≥ 1`. -/
 def ReconGluedMeanAt (r : ℕ) : Prop :=
-  ∀ a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root,
+  ∀ a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root,
     (∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) → (∀ t, IsZ2Periodic (a t)) →
     ∀ t ∈ Set.Icc c.tp (c.tp + rTobs c), ∀ (y : Vec 2) (v : CompIn c.Gw.comps),
       gluedMean (ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
@@ -570,12 +570,12 @@ are integrable against every smooth periodic test and have the same pairing, at 
 window. -/
 def ReconMacroSwapConc (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) : Prop :=
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) : Prop :=
   ∀ v : CompIn c.Gw.comps, ∀ s ∈ Set.Icc c.tp (c.tp + rTobs c),
-    ∀ φ : Vec 2 → ScalarH v.1.root, ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
+    ∀ φ : Vec 2 → ScalarH v.val.root, ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
     let Pm : Vec 2 → ℝ := fun y => ∑ k : Fin 2, inner ℝ (toFluxL (menuMacroFlux
       (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep v s y) k) (gradE φ y k)
     let Pc : Vec 2 → ℝ := fun y => ∑ k : Fin 2, inner ℝ (AVRegularity.coarseDefectFlux
@@ -591,10 +591,10 @@ def ReconMacroSwapAt (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2
     (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT) : Prop :=
   ∀ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
     ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc →
     (∀ r ∈ Finset.range (A.dW + 1), ReconGluedMeanAt c r) → ReconJetsAt c kc hW hf →
@@ -603,7 +603,7 @@ def ReconMacroSwapAt (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2
 /-- The conclusion of (iii): the coarse flux `F_c` is the mean flux of the menu a.e. on the cell. -/
 def ReconMeanFluxConc (x : TermResAux c) (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   ∀ v : CompIn c.Gw.comps, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
     (reconFc c F1 F2 F3 v t).toFunction.jet (valueIndex2 kc) =ᵐ[volume.restrict unitCube]
@@ -614,7 +614,7 @@ def ReconMeanFluxConc (x : TermResAux c) (kc : ℕ)
 /-- **(iii) The split of the mean flux and the realizations.** -/
 def ReconMeanFluxAt (x : TermResAux c) (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   ReconFluxRealizations c x kc F1 F2 F3 → ReconReadoutSmoothAt c x →
     ReconMeanFluxConc c x kc F1 F2 F3
@@ -624,14 +624,14 @@ against smooth periodic tests, in the form of `CycleComparison/Coarse/Defect`. -
 def ReconSmoothDefect (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) : Prop :=
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) : Prop :=
   ∀ v : CompIn c.Gw.comps, ∀ t ∈ Set.Icc c.tp (c.tp + rTobs c),
-    ∀ ψ : Vec 2 → ScalarH v.1.root, ContDiff ℝ (⊤ : ℕ∞) ψ → IsZ2Periodic ψ →
+    ∀ ψ : Vec 2 → ScalarH v.val.root, ContDiff ℝ (⊤ : ℕ∞) ψ → IsZ2Periodic ψ →
     IntegrableOn (fun s => ∫ y in unitCube, wIntegrand (c.D.κ (M - 1))
         (streamVel (c.D.Φ (M - 1))) (A.NT + A.Dt) A.dW AD CE
         (ocRefFlux c.D.α c.D.q c.D.Λ c.D.ζ M (c.D.κ M)) (reconW c kc hW) (reconFc c F1 F2 F3)
@@ -650,14 +650,14 @@ of the letters' flux terms comes from the coarse setting). -/
 def ReconTransferAt (x : TermResAux c) (kc : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   ∀ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
     ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc →
     TermCoarseWeakAt c x → ReconJetsAt c kc hW hf → ReconMacroSwapConc c kc hW AD CE →
@@ -669,15 +669,15 @@ projections converge, both sides are bounded in the test: the argument of
 def ReconDensityAt (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT)
     (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   ReconTimeRegAt c kc hW F1 F2 F3 →
   ∀ (aC B₀C lamC : ℝ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ScalarH u.1.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
     ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc →
     ReconSmoothDefect c kc hW hf F1 F2 F3 AD CE →
@@ -690,7 +690,7 @@ def ReconDensityAt (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 *
 def ReconDefectStepsAt (x : TermResAux c) (kc : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   ReconJetsAt c kc hW hf ∧ (∀ r ∈ Finset.range (A.dW + 1), ReconGluedMeanAt c r) ∧
     ReconMacroSwapAt c kc hW hf ∧ ReconMeanFluxAt c x kc F1 F2 F3 ∧
@@ -701,7 +701,7 @@ the statement `ReconDefectConvAt` that is used. -/
 def ReconDefectConvPlusAt (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root))) :
+      v.val.root))) :
     Prop :=
   ReconReadoutSmoothAt c x → ReconDefectConvAt c x kc ℓ hW hf F1 F2 F3
 
@@ -709,7 +709,7 @@ def ReconDefectConvPlusAt (x : TermResAux c) (kc ℓ : ℕ)
 theorem reconDefectConvPlusAt_of_steps (x : TermResAux c) (kc ℓ : ℕ)
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) (hf : rNc A kc ≤ A.Khat Kout - 2 * A.pT)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
-      v.1.root)))
+      v.val.root)))
     (h : ReconDefectStepsAt c x kc hW hf F1 F2 F3) :
     ReconDefectConvPlusAt c x kc ℓ hW hf F1 F2 F3 := by
   obtain ⟨hV, hG, hS, hM, hT, hDn⟩ := h
@@ -768,7 +768,7 @@ variable (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread
 `-div` of the menu's glued mean flux over the full degrees `2..N_T + D_t`. -/
 def ReconGluedMeanCore (r : ℕ) : Prop :=
   cr = 1 →
-  ∀ a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root,
+  ∀ a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root,
     (∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) → (∀ t, IsZ2Periodic (a t)) →
     ∀ t ∈ Set.Icc c.tp (c.tp + rTobs c), ∀ (y : Vec 2) (v : CompIn c.Gw.comps),
       gluedMean (ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
@@ -788,7 +788,7 @@ grade-zero glued mean flux vanish (`C_n = 0` for `n > N_T` by `IsLiftSequence`; 
 `N_T + 2` flux is `-η G ∇ P₀ C_{N_T} a`, and `P₀ C_{N_T} a = 0`). -/
 def ReconGradeZeroTail : Prop :=
   1 ≤ A.NT →
-  ∀ a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root,
+  ∀ a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root,
     (∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) → (∀ t, IsZ2Periodic (a t)) →
     ∀ t ∈ Set.Icc c.tp (c.tp + rTobs c), ∀ (z : Vec 2) (v : CompIn c.Gw.comps),
       menuGluedMeanFlux (A.Mt M sXT sZT c.tp cr) c.Gw M {0} (Finset.Icc 2 (A.NT + A.Dt))

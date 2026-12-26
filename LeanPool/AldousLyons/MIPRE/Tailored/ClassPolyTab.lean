@@ -237,11 +237,12 @@ end Primrec
 /-! ## The vertices -/
 
 /-- The question of the vertex `i` of `qEquiv` is the string it names. -/
-theorem qOfIdx_qEquiv (T : ℕ) (i : Fin (2 * N T)) : qOfIdx T i = (qEquiv T i).2.1 := by
+theorem qOfIdx_qEquiv (T : ℕ) (i : Fin (2 * N T)) : qOfIdx T i = (qEquiv T i).2.val := by
   have hi := PolyVerifier.qEquiv_apply T i
-  have hmem : (qEquiv T i).2.1 ∈ Data.bitStrsLE T := (Data.mem_bitStrsLE _ _).2 (qEquiv T i).2.2
-  have hlt : (Data.bitStrsLE T).idxOf (qEquiv T i).2.1 < N T := List.idxOf_lt_length_iff.2 hmem
-  have hmod : (i : ℕ) % N T = (Data.bitStrsLE T).idxOf (qEquiv T i).2.1 := by
+  have hmem : (qEquiv T i).2.val ∈ Data.bitStrsLE T :=
+    (Data.mem_bitStrsLE _ _).2 (qEquiv T i).2.property
+  have hlt : (Data.bitStrsLE T).idxOf (qEquiv T i).2.val < N T := List.idxOf_lt_length_iff.2 hmem
+  have hmod : (i : ℕ) % N T = (Data.bitStrsLE T).idxOf (qEquiv T i).2.val := by
     rw [← hi, qIdx, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hlt]
   rw [qOfIdx, hmod, List.getD_eq_getElem _ _ hlt, List.getElem_idxOf]
 
@@ -293,12 +294,12 @@ noncomputable def eP (z : BitStr) : Fin ((V.tabP z).nV + 1) ≃ Bool × Answers 
   V.toPoly.eX z
 
 theorem qOfIdx_eP (z : BitStr) (i : Fin ((V.tabP z).nV + 1)) :
-    qOfIdx (V.B z) i = (V.eP z i).2.1 :=
+    qOfIdx (V.B z) i = (V.eP z i).2.val :=
   qOfIdx_qEquiv (V.B z) (finCongr (V.toPoly.tab_nX z) i)
 
 theorem lenList_getD_eP (z : BitStr) (κ : Bool) (i : Fin ((V.tabP z).nV + 1)) :
     (lenListP (encode V.len) V.bound z κ).getD i 0 =
-      lenRunP (encode V.len) V.bound z (V.eP z i).2.1 κ := by
+      lenRunP (encode V.len) V.bound z (V.eP z i).2.val κ := by
   have hlt : (i : ℕ) < 2 * N (V.bound.eval z.length) := lt_of_lt_of_eq i.isLt (V.tabP_nV z)
   refine (Data.getD_range_map (fun v => lenRunP (encode V.len) V.bound z
     (qOfIdx (V.bound.eval z.length) v) κ) hlt).trans ?_
@@ -323,7 +324,7 @@ theorem mem_consTP (pd : Data) (P : Polynomial ℕ) (z : BitStr) (lR : List ℕ)
 theorem presents_tabP {z : BitStr} (h : V.Efficient z) :
     Presents (V.tabP z) (V.tgame z).doubled (V.eP z) := by
   have hR : ∀ (κ : Bool) (i : Fin ((V.tabP z).nV + 1)),
-      (lenListP (encode V.len) V.bound z κ).getD i 0 = V.lenOf z (V.eP z i).2.1 κ := by
+      (lenListP (encode V.len) V.bound z κ).getD i 0 = V.lenOf z (V.eP z i).2.val κ := by
     intro κ i
     rw [lenList_getD_eP, V.lenOf_eq_lenRunP h]
   refine ⟨fun i j => ?_, fun i => hR false i, fun i => hR true i, fun i j γ c hγ => ?_⟩
@@ -331,8 +332,8 @@ theorem presents_tabP {z : BitStr} (h : V.Efficient z) :
   · have hi : (i : ℕ) < 2 * N (V.B z) := lt_of_lt_of_eq i.isLt (V.tabP_nV z)
     have hj : (j : ℕ) < 2 * N (V.B z) := lt_of_lt_of_eq j.isLt (V.tabP_nV z)
     change (↑i, ↑j, γ, c) ∈ consTP (encode V.lp) V.bound z (lenListP (encode V.len) V.bound z false)
-      ↔ c ∈ V.consOf z (V.eP z i).2.1 (V.eP z j).2.1
-        (γ.take (V.lenOf z (V.eP z i).2.1 false)) (γ.drop (V.lenOf z (V.eP z i).2.1 false))
+      ↔ c ∈ V.consOf z (V.eP z i).2.val (V.eP z j).2.val
+        (γ.take (V.lenOf z (V.eP z i).2.val false)) (γ.drop (V.lenOf z (V.eP z i).2.val false))
     rw [mem_consTP, hR false i, hR false j, V.consOf_eq_lpRunP h]
     change _ ∧ _ ∧ _ ∧ c ∈ lpRunP _ _ z (qOfIdx (V.B z) i) (qOfIdx (V.B z) j) _ _ ↔ _
     rw [qOfIdx_eP, qOfIdx_eP]

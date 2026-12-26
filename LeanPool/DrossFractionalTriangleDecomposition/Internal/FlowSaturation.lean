@@ -87,7 +87,7 @@ public lemma not_K4pair_of_notMem (G : SimpleGraph V) [DecidableRel G.Adj]
   rintro ⟨a, b, c, d, hab, _, hcard, hclq⟩
   apply he
   have hne : a ≠ b := (card4_pairwise hcard).1
-  have hadj : G.Adj a b := hclq.1 (by simp) (by simp) hne
+  have hadj : G.Adj a b := hclq.isClique (by simp) (by simp) hne
   rw [hab, SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet]
   exact hadj
 

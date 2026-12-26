@@ -75,21 +75,21 @@ variable {R : Type*} [CommRing R]
 /-- Right multiplication of a unimodular row by a matrix with unit determinant. -/
 def vecMulRow (M : Matrix (Fin 2) (Fin 2) R) (hM : IsUnit M.det) (v : UnimodularRow R) :
     UnimodularRow R :=
-  ⟨(v.1.1 * M 0 0 + v.1.2 * M 1 0, v.1.1 * M 0 1 + v.1.2 * M 1 1), by
-    obtain ⟨x, y, h⟩ := v.2
+  ⟨(v.val.1 * M 0 0 + v.val.2 * M 1 0, v.val.1 * M 0 1 + v.val.2 * M 1 1), by
+    obtain ⟨x, y, h⟩ := v.property
     obtain ⟨e, he⟩ := hM.exists_left_inv
     rw [Matrix.det_fin_two] at he
     exact ⟨e * (x * M 1 1 - y * M 0 1), e * (y * M 0 0 - x * M 1 0), by
-      linear_combination (x * v.1.1 + y * v.1.2) * he + h⟩⟩
+      linear_combination (x * v.val.1 + y * v.val.2) * he + h⟩⟩
 
 @[simp]
 theorem vecMulRow_fst (M : Matrix (Fin 2) (Fin 2) R) (hM : IsUnit M.det) (v : UnimodularRow R) :
-    (vecMulRow M hM v).1.1 = v.1.1 * M 0 0 + v.1.2 * M 1 0 :=
+    (vecMulRow M hM v).val.1 = v.val.1 * M 0 0 + v.val.2 * M 1 0 :=
   rfl
 
 @[simp]
 theorem vecMulRow_snd (M : Matrix (Fin 2) (Fin 2) R) (hM : IsUnit M.det) (v : UnimodularRow R) :
-    (vecMulRow M hM v).1.2 = v.1.1 * M 0 1 + v.1.2 * M 1 1 :=
+    (vecMulRow M hM v).val.2 = v.val.1 * M 0 1 + v.val.2 * M 1 1 :=
   rfl
 
 /-- The map on the projective line induced by right multiplication by a matrix with unit

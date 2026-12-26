@@ -113,7 +113,7 @@ theorem IsValuation.exists_subspace {d : ℕ} [NeZero d] {v : E → Bool}
   -- `u` together with an orthonormal basis of its complement.
   set f : Fin (d + 1) → E := Fin.cons u (fun i => (b i : E))
   have hperp : ∀ i, inner 𝕜 u (b i : E) = 0 := fun i =>
-    Submodule.mem_orthogonal_singleton_iff_inner_right.1 (b i).2
+    Submodule.mem_orthogonal_singleton_iff_inner_right.1 (b i).property
   have hb : ∀ i j, inner 𝕜 (b i : E) (b j : E) = if i = j then 1 else 0 := fun i j => by
     rw [← Submodule.coe_inner]
     exact orthonormal_iff_ite.1 b.orthonormal i j

@@ -38,8 +38,8 @@ theorem approachesFaceInterval_tendsto_coordinates
   let level : ℕ → ℕ := fun n => (v n).1 + (v n).2
   let ρ : ℕ → ℝ := fun n => ((v n).1 : ℝ) / (level n : ℝ)
   have hlevel : Tendsto level atTop atTop := hv.1
-  have hleft : (left.1.1 : ℝ) ≤ liminf ρ atTop := hv.2.1
-  have hright : limsup ρ atTop ≤ (right.1.1 : ℝ) := hv.2.2
+  have hleft : (left.val.1 : ℝ) ≤ liminf ρ atTop := hv.2.1
+  have hright : limsup ρ atTop ≤ (right.val.1 : ℝ) := hv.2.2
   -- The ratio is bounded even at the finitely many possible zero levels.
   have hρbounds (n : ℕ) : 0 ≤ ρ n ∧ ρ n ≤ 1 := by
     by_cases hz : level n = 0
@@ -57,13 +57,13 @@ theorem approachesFaceInterval_tendsto_coordinates
     isBoundedUnder_of_eventually_ge (Filter.Eventually.of_forall fun n => (hρbounds n).1)
   have hboundedAbove : (atTop : Filter ℕ).IsBoundedUnder (· ≤ ·) ρ :=
     isBoundedUnder_of_eventually_le (Filter.Eventually.of_forall fun n => (hρbounds n).2)
-  have hleftPos : (0 : ℝ) < (left.1.1 : ℝ) := by exact_mod_cast left.2.1
-  have hrightLt : (right.1.1 : ℝ) < 1 := by
-    have hsum := right.2.2.2
-    have hsecond : (0 : ℝ) < (right.1.2 : ℝ) := by exact_mod_cast right.2.2.1
+  have hleftPos : (0 : ℝ) < (left.val.1 : ℝ) := by exact_mod_cast left.property.1
+  have hrightLt : (right.val.1 : ℝ) < 1 := by
+    have hsum := right.property.2.2
+    have hsecond : (0 : ℝ) < (right.val.2 : ℝ) := by exact_mod_cast right.property.2.1
     linarith
-  let a : ℝ := (left.1.1 : ℝ) / 2
-  let b : ℝ := ((right.1.1 : ℝ) + 1) / 2
+  let a : ℝ := (left.val.1 : ℝ) / 2
+  let b : ℝ := ((right.val.1 : ℝ) + 1) / 2
   have ha : 0 < a := by dsimp [a]; linarith
   have hb : b < 1 := by dsimp [b]; linarith
   have hbetweenLeft : a < liminf ρ atTop := lt_of_lt_of_le (by dsimp [a]; linarith) hleft
@@ -159,8 +159,8 @@ theorem approachesFaceInterval_of_contact_bands
     (d : ℕ → ℕ × ℕ) (left right : InteriorDirection)
     (hlen : ∀ n, (d n).1 + (d n).2 = n)
     (hBands : ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
-      (left.1.1 : ℝ) - ε < ((d n).1 : ℝ) / (n : ℝ) ∧
-        ((d n).1 : ℝ) / (n : ℝ) < (right.1.1 : ℝ) + ε) :
+      (left.val.1 : ℝ) - ε < ((d n).1 : ℝ) / (n : ℝ) ∧
+        ((d n).1 : ℝ) / (n : ℝ) < (right.val.1 : ℝ) + ε) :
     approachesFaceInterval d left right := by
   -- Normalize the horizontal endpoint coordinate by its prescribed length.
   let ρLevel : ℕ → ℝ := fun n =>
@@ -193,22 +193,22 @@ theorem approachesFaceInterval_of_contact_bands
     isBoundedUnder_of_eventually_le
       (Filter.Eventually.of_forall fun n => (hRatioBounds n).2)
   -- The left contact band yields the liminf lower bound of (3.8) of arXiv:1510.00860v2.
-  have hRatioLeft : (left.1.1 : ℝ) ≤ liminf ρLevel atTop := by
+  have hRatioLeft : (left.val.1 : ℝ) ≤ liminf ρLevel atTop := by
     rw [Filter.le_liminf_iff hBoundedUpper.isCoboundedUnder_ge hBoundedLower]
     intro t ht
-    have hε : 0 < (left.1.1 : ℝ) - t := sub_pos.mpr ht
-    filter_upwards [hBands ((left.1.1 : ℝ) - t) hε] with n hn
+    have hε : 0 < (left.val.1 : ℝ) - t := sub_pos.mpr ht
+    filter_upwards [hBands ((left.val.1 : ℝ) - t) hε] with n hn
     have hρ : ρLevel n = ((d n).1 : ℝ) / (n : ℝ) := by
       dsimp [ρLevel]
       rw [hlen n]
     rw [hρ]
     linarith [hn.1]
   -- The right contact band yields the limsup upper bound of (3.8) of arXiv:1510.00860v2.
-  have hRatioRight : limsup ρLevel atTop ≤ (right.1.1 : ℝ) := by
+  have hRatioRight : limsup ρLevel atTop ≤ (right.val.1 : ℝ) := by
     rw [Filter.limsup_le_iff hBoundedLower.isCoboundedUnder_le hBoundedUpper]
     intro t ht
-    have hε : 0 < t - (right.1.1 : ℝ) := sub_pos.mpr ht
-    filter_upwards [hBands (t - (right.1.1 : ℝ)) hε] with n hn
+    have hε : 0 < t - (right.val.1 : ℝ) := sub_pos.mpr ht
+    filter_upwards [hBands (t - (right.val.1 : ℝ)) hε] with n hn
     have hρ : ρLevel n = ((d n).1 : ℝ) / (n : ℝ) := by
       dsimp [ρLevel]
       rw [hlen n]

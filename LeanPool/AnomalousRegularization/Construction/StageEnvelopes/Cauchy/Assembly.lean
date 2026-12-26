@@ -48,15 +48,15 @@ structure CarrierContext (b Δ : ℝ) where
   inner_nonneg : 0 ≤ mres
   reserve_gap : mres + Δ ≤ mcert
   cert_le_two : mcert ≤ 2
-  chain : IsCarrierChain D b j₀ i p.1 mres ch
+  chain : IsCarrierChain D b j₀ i p.val mres ch
   /-- The real scalar context field whose extension is being certified. -/
   f : GenSort.Sem .ctx
   /-- The holomorphic extension of the slot field in the complex chain parameters. -/
   F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ
-  hol : IsHolExtension D b j₀ i p.1 f (F p)
+  hol : IsHolExtension D b j₀ i p.val f (F p)
   /-- The evaluation time in the pulse window. -/
   t : ℝ
-  time_mem : t ∈ ocPulseWindow D.α D.q D.Λ i p.1
+  time_mem : t ∈ ocPulseWindow D.α D.q D.Λ i p.val
   /-- The order in the Fourier-weighted size estimate. -/
   L : ℕ
   /-- The bound for the holomorphic coefficient size at the certified reserve. -/
@@ -81,8 +81,8 @@ theorem context_exists_normalized_real_mixed_jet_bounds (b Δ : ℝ)
   refine ⟨B, hB, ?_⟩
   intro c q z
   have hm2 : c.mres ≤ 2 := by have := c.reserve_gap.trans c.cert_le_two; linarith only [this, hΔ]
-  have hadm : IsAdmissibleChain c.D b c.j₀ c.i c.p.1 c.ch := carrierChain_mono hb.le hm2 c.chain
-  have hdd : AdmData c.D b c.j₀ c.i c.p.1 c.ch.data c.ch.children.length := ⟨c.ch, hadm, rfl, rfl⟩
+  have hadm : IsAdmissibleChain c.D b c.j₀ c.i c.p.val c.ch := carrierChain_mono hb.le hm2 c.chain
+  have hdd : AdmData c.D b c.j₀ c.i c.p.val c.ch.data c.ch.children.length := ⟨c.ch, hadm, rfl, rfl⟩
   have hx := paramsC_mem_inner_carrier c.env.hΛ1 hb c.inner_nonneg c.chain 0
   let g : Vec 2 → Vec 2 → ℂ := fun X z => normalizedRecenteredCarrierFunction
     (D := c.D) (dd := c.ch.data) (c.F c.p c.ch.data c.ch.children.length c.t)
@@ -293,14 +293,14 @@ structure StageScalarCertificate (G : GenStage D hr Dm b j₀) (k : InvConsts)
   f : OddSlot → GenSort.Sem .ctx
   /-- The holomorphic extension of the slot field in the complex chain parameters. -/
   F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ
-  hol : ∀ p, IsHolExtension D b j₀ G.level p.1 (f p) (F p)
+  hol : ∀ p, IsHolExtension D b j₀ G.level p.val (f p) (F p)
   realize : ∀ p (ctx : StageCtx D b j₀ G.level p) t,
-    t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ X z,
+    t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ X z,
     G.fam.flux p ctx v u γ d I t X z c =
-      if IsAdmissibleChain D b j₀ G.level p.1 (ctx.1.recenter D (D.eps (G.level - 1) • X))
-      then f p t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0
+      if IsAdmissibleChain D b j₀ G.level p.val (ctx.val.recenter D (D.eps (G.level - 1) • X))
+      then f p t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0
   nonneg : 0 ≤ θ
-  modes : ctxSize D b j₀ G.level F (compReserve k v.1) k.Lstar ≤ ENNReal.ofReal θ
+  modes : ctxSize D b j₀ G.level F (compReserve k v.val) k.Lstar ≤ ENNReal.ofReal θ
 
 open scoped Classical in
 /-- On an inner point the guarded coefficient agrees with the real semantics on a whole
@@ -308,18 +308,18 @@ slow neighborhood, uniformly in the final phase. -/
 theorem stage_scalar_realization {c : Fin 2} {θ CH Υ mres : ℝ}
     (s : StageScalarCertificate G k v u γ d I c θ) (env : ChainEnv D b CH Υ j₀)
     (hm : mres ≤ 2) {p : OddSlot} {ctx : StageCtx D b j₀ G.level p}
-    {t : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) {Y : Vec 2}
-    (hch : IsCarrierChain D b j₀ G.level p.1 mres (ctx.1.recenter D Y)) :
+    {t : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val) {Y : Vec 2}
+    (hch : IsCarrierChain D b j₀ G.level p.val mres (ctx.val.recenter D Y)) :
     ∀ᶠ H : Vec 2 in 𝓝 0, ∀ z : Vec 2,
       G.fam.slowFlux (D.eps (G.level - 1)) p ctx v u γ d I t (Y + H) z c =
-        s.f p t ((ctx.1.recenter D Y).recenter D H) z := by
+        s.f p t ((ctx.val.recenter D Y).recenter D H) z := by
   have hE : 0 < D.eps (G.level - 1) := Construction.Stream.ocEpsilon_pos env.hΛ1
   have hadm := carrierChain_mono env.hb0.le hm hch
   filter_upwards [recenter_admissible env hadm] with H hH z
   unfold ChartedFamily.slowFlux
   rw [s.realize p ctx t ht]
   simp only [smul_smul, mul_inv_cancel₀ hE.ne', one_smul]
-  rw [← AVRegularity.Providers.GenSem.recenter_recenter D env.hζ ctx.1 Y H]
+  rw [← AVRegularity.Providers.GenSem.recenter_recenter D env.hζ ctx.val Y H]
   exact ite_eq_left hH
 
 open scoped Classical in
@@ -328,31 +328,31 @@ existing real holomorphic realization, without extending the field past its carr
 theorem stage_scalar_smooth {c : Fin 2} {θ CH Υ mres : ℝ}
     (s : StageScalarCertificate G k v u γ d I c θ) (env : ChainEnv D b CH Υ j₀)
     (hm : mres ≤ 2) {p : OddSlot} {ctx : StageCtx D b j₀ G.level p}
-    {t : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) {Y z : Vec 2}
-    (hch : IsCarrierChain D b j₀ G.level p.1 mres (ctx.1.recenter D Y)) :
+    {t : ℝ} (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val) {Y z : Vec 2}
+    (hch : IsCarrierChain D b j₀ G.level p.val mres (ctx.val.recenter D Y)) :
     ContDiffAt ℝ (⊤ : ℕ∞)
       (fun w : Vec 2 × Vec 2 => G.fam.flux p ctx v u γ d I t w.1 w.2 c)
       ((D.eps (G.level - 1))⁻¹ • Y, z) := by
   let E := D.eps (G.level - 1)
   let U : Set (Vec 2 × Vec 2) :=
-    {X | IsAdmissibleChain D b j₀ G.level p.1 (ctx.1.recenter D (E • X))} ×ˢ univ
+    {X | IsAdmissibleChain D b j₀ G.level p.val (ctx.val.recenter D (E • X))} ×ˢ univ
   have hU : IsOpen U := ((AVRegularity.Providers.GenSem.isOpen_admissible_recenter
-    D b j₀ G.level p.1 ctx.1).preimage (continuous_const_smul E)).prod isOpen_univ
+    D b j₀ G.level p.val ctx.val).preimage (continuous_const_smul E)).prod isOpen_univ
   have hE : 0 < E := Construction.Stream.ocEpsilon_pos env.hΛ1
   have hmem : (E⁻¹ • Y, z) ∈ U := by
     refine ⟨?_, mem_univ _⟩
-    change IsAdmissibleChain D b j₀ G.level p.1 (ctx.1.recenter D (E • E⁻¹ • Y))
+    change IsAdmissibleChain D b j₀ G.level p.val (ctx.val.recenter D (E • E⁻¹ • Y))
     rw [smul_smul, mul_inv_cancel₀ hE.ne', one_smul]
     exact carrierChain_mono env.hb0.le hm hch
   have hs := AVRegularity.Providers.GenSem.contDiffOn_holExtension_recenter env.hΛ1 env.hb0
-    (s.hol p) ctx.1 E ht
+    (s.hol p) ctx.val E ht
   have he : Set.EqOn (fun w : Vec 2 × Vec 2 => G.fam.flux p ctx v u γ d I t w.1 w.2 c)
-      (fun w => s.f p t (ctx.1.recenter D (E • w.1)) w.2) U := by
+      (fun w => s.f p t (ctx.val.recenter D (E • w.1)) w.2) U := by
     intro w hw
     change G.fam.flux p ctx v u γ d I t w.1 w.2 c = _
     rw [s.realize p ctx t ht]
-    exact ite_eq_left (show IsAdmissibleChain D b j₀ G.level p.1
-      (ctx.1.recenter D (D.eps (G.level - 1) • w.1)) from hw.1)
+    exact ite_eq_left (show IsAdmissibleChain D b j₀ G.level p.val
+      (ctx.val.recenter D (D.eps (G.level - 1) • w.1)) from hw.1)
   exact (hs.congr he).contDiffAt (hU.mem_nhds hmem)
 
 open scoped Classical in
@@ -365,10 +365,10 @@ theorem stage_exists_scalar_mixed_jet_bounds (b Δ : ℝ) (hb : 0 < b) (hΔ : 0 
       (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1))
       (c : Fin 2) (θ CH Υ mres : ℝ),
       StageScalarCertificate G k v u γ d I c θ → ChainEnv D b CH Υ j₀ →
-      0 ≤ mres → mres + Δ ≤ compReserve k v.1 → compReserve k v.1 ≤ 2 →
+      0 ≤ mres → mres + Δ ≤ compReserve k v.val → compReserve k v.val ≤ 2 →
       ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G.level p) (t : ℝ) (Y z : Vec 2),
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
-      IsCarrierChain D b j₀ G.level p.1 mres (ctx.1.recenter D Y) →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
+      IsCarrierChain D b j₀ G.level p.val mres (ctx.val.recenter D Y) →
       ∀ q, ContDiffAt ℝ (N : ℕ∞)
         (fun H => iteratedFDeriv ℝ q
           (fun w => G.fam.slowFlux (D.eps (G.level - 1)) p ctx v u γ d I t H w c) z) Y ∧
@@ -382,7 +382,7 @@ theorem stage_exists_scalar_mixed_jet_bounds (b Δ : ℝ) (hb : 0 < b) (hΔ : 0 
   intro hr _ _ D Dm j₀ G k v u γ d I c θ CH Υ mres s env hm hgap hm2 p ctx t Y z ht hch q
   let cc : CarrierContext b Δ :=
     { D := D, CH := CH, Υ := Υ, j₀ := j₀, i := G.level, env := env, p := p
-      ch := ctx.1.recenter D Y, mres := mres, mcert := compReserve k v.1
+      ch := ctx.val.recenter D Y, mres := mres, mcert := compReserve k v.val
       inner_nonneg := hm, reserve_gap := hgap, cert_le_two := hm2, chain := hch
       f := s.f p, F := s.F, hol := s.hol p, t := t, time_mem := ht, L := k.Lstar
       θ := θ, theta_nonneg := s.nonneg, modes := s.modes }
@@ -404,8 +404,9 @@ theorem stage_exists_scalar_mixed_jet_bounds (b Δ : ℝ) (hb : 0 < b) (hΔ : 0 
       hh.comp Y (contDiffAt_const.add contDiffAt_id)
   have hparent : cc.ch.data.baseLevel + cc.ch.children.length = G.level - 1 := by
     have hh := hch.1
-    change (ctx.1.recenter D Y).baseLevel + (ctx.1.recenter D Y).children.length + 1 = G.level at hh
-    change (ctx.1.recenter D Y).baseLevel + (ctx.1.recenter D Y).children.length = G.level - 1
+    change (ctx.val.recenter D Y).baseLevel + (ctx.val.recenter D Y).children.length + 1
+      = G.level at hh
+    change (ctx.val.recenter D Y).baseLevel + (ctx.val.recenter D Y).children.length = G.level - 1
     omega
   refine ⟨hreg, ?_⟩
   intro r hr
@@ -498,7 +499,7 @@ theorem context_carrier_scaled_jets : ContextCarrierScaledJetStatement := by
   have hm2 : mres ≤ 2 := hinput.inner_le.trans (p.gap.le.trans p.cert_le_two)
   have hE : 0 < D.eps (G.level - 1) := Construction.Stream.ocEpsilon_pos env.hΛ1
   have he : 0 < D.eps G.level := Construction.Stream.ocEpsilon_pos env.hΛ1
-  have hgap (v : CompIn G.comps) : mres + Δ ≤ compReserve k v.1 := by
+  have hgap (v : CompIn G.comps) : mres + Δ ≤ compReserve k v.val := by
     have hh := hinput.inner_le
     have hc := hinput.reserve_le v
     dsimp only [Δ]
@@ -507,7 +508,7 @@ theorem context_carrier_scaled_jets : ContextCarrierScaledJetStatement := by
     max_le_max hinput.slow_order (Nat.add_le_add hinput.slot_order hinput.molecular_order)
   have hQ : max k.Lan k.Ks ≤ Q := max_le_max hinput.fast_order hinput.slot_order
   have htime (p : OddSlot) {t : ℝ} (ht : t ∈ (G.fam.piece p).output) :
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 := by
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val := by
     obtain ⟨M, hM⟩ := hinput.natural
     rwa [← (hM.1 p).2.1]
   have hcert (v u : CompIn G.comps) (γ : G.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) :

@@ -45,16 +45,16 @@ namespace AVRegularity.IterationPassage.Passage
 theorem disc_profile_two {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (law : BirthLaw)
     (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth : ℕ) (η₀ : ℝ) (φ₀ : Vec 2 → ℝ)
     (Sr : KernelSpec)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ) :
     ((passageProfiles D law G Gr m p N depth η₀ φ₀ Sr CcT aU aY).map fun q => q.1 t).getD 2 0 =
       compField (G.mass law) (fieldReadout (S := G.comps) m (D.eps (m - 1)) η₀
         (fieldCov D m p (aY - fieldKernel φ₀ Sr aY) - (aY - fieldKernel φ₀ Sr aY)) t) := rfl
 
 /-- The covariance correction at a time, pointwise. -/
 theorem disc_field_sub {S : Finset Comp} (D : OCData) (m p : ℕ) (φ₀ : Vec 2 → ℝ) (Sr : KernelSpec)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) (t : ℝ) :
+    (aY : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) (t : ℝ) :
     (fieldCov D m p (aY - fieldKernel φ₀ Sr aY) - (aY - fieldKernel φ₀ Sr aY)) t =
       fun x => covPolyP (covPrimitive D m t) p (fun y => aY t y - fieldKernel φ₀ Sr aY t y) x -
           (aY t x - fieldKernel φ₀ Sr aY t x) := by
@@ -63,7 +63,7 @@ theorem disc_field_sub {S : Finset Comp} (D : OCData) (m p : ℕ) (φ₀ : Vec 2
 
 /-- `fieldReadout` at a time depends on the field at that time only. -/
 theorem disc_readout_congr {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ)
-    (a a' : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.1.root) (t : ℝ) (h : a t = a' t) :
+    (a a' : ℝ → Vec 2 → ∀ v : CompIn S', ScalarH v.val.root) (t : ℝ) (h : a t = a' t) :
     fieldReadout (S := S) m E η₀ a t = fieldReadout (S := S) m E η₀ a' t := by
   unfold fieldReadout
   funext x v
@@ -173,8 +173,8 @@ theorem passageDiscardedProfiles_of (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : �
   have hrρ : (freshK (m - 1)).width ≤ rhoEnh D kI.cr m := by
     rw [hrw]; exact mul_le_of_le_one_right hρ0.le hEσ
   have hπ' : ∀ v, 0 < (G'.retained m H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
-  have hπ : ∀ v, 0 < G.mass law v := fun v => Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
+  have hπ : ∀ v, 0 < G.mass law v := fun v => Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have hiota : 0 ≤ law.iota := by rw [hlaw.2.2.1]; exact div_nonneg hη.le (by norm_num)
   have hY0 : weightedNorm (rhoEnh D kI.cr m) ((G'.retained m H J).mass law) (fun _ => 1) Yn ≤ B :=
     FullLift.ordinary_input_from_marked (G'.retained m H J) hqD hΛD128 law hiota _ Yn hB
@@ -217,7 +217,7 @@ theorem passageDiscardedProfiles_of (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : �
   have hS0 : 0 ≤ ∑ j ∈ Finset.range (K + 1), D.eps (m - 1) ^ ((j : ℝ) - s) *
       rhoEnh D kI.cr m ^ (-(j : ℝ) - 1) :=
     Finset.sum_nonneg fun j _ => by positivity
-  have hwn : ∀ {k : ℕ} (X : ∀ v : CompIn (G'.retained m H J).comps, TorusHk k (ScalarH v.1.root)),
+  have hwn : ∀ {k : ℕ} (X : ∀ v : CompIn (G'.retained m H J).comps, TorusHk k (ScalarH v.val.root)),
       0 ≤ weightedNorm (rhoEnh D kI.cr m) ((G'.retained m H J).mass law) (fun _ => 1) X :=
     fun X => by unfold weightedNorm; exact Real.sqrt_nonneg _
   have hLmax := hL.2.1
@@ -414,8 +414,8 @@ end Abstract
 Sobolev realization of order `K' + 2`. -/
 theorem discDe_seminorm_le (K' : ℕ) : ∃ Cs : ℝ, 0 ≤ Cs ∧
     ∀ {S : Finset Comp} (π : CompIn S → ℝ), (∀ v, 0 < π v) → ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 →
-    ∀ (M : ℕ), K' + 2 = M → ∀ (w : ∀ v : CompIn S, TorusHk M (ScalarH v.1.root))
-      (g : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root),
+    ∀ (M : ℕ), K' + 2 = M → ∀ (w : ∀ v : CompIn S, TorusHk M (ScalarH v.val.root))
+      (g : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root),
       (∀ v, IsClassicalRep (w v) (fun x => g x v) M) →
       profileSeminorm ρ K' 0 (compField π g) ≤
         ENNReal.ofReal (Cs * ρ⁻¹ * weightedNorm ρ π (fun _ => 1) w) := by
@@ -488,9 +488,9 @@ namespace AVRegularity.IterationPassage.Passage
 theorem passageProfiles_getD_one {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (law : BirthLaw)
     (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth : ℕ) (η₀ : ℝ) (φ₀ : Vec 2 → ℝ)
     (Sr : KernelSpec)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ) :
     ((passageProfiles D law G Gr m p N depth η₀ φ₀ Sr CcT aU aY).map fun q => q.1 t).getD 1 0 =
       compField (G.mass law) (fun y => passageLift D m N depth CcT
         (fieldCov D m p (fieldReadout m (D.eps (m - 1)) η₀ (fieldKernel φ₀ Sr aY))) t y -
@@ -567,10 +567,10 @@ theorem passageRetainedLift (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
     (Buffer.invariantAdmissible_molecular_parameters hkI).2.2
   have hprod' : kI.Hprod =
       kI.G0 + (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)).H + 1 := hprod
-  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).1 :=
+  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcascade kI hprod' v).le
-  have hm2G v : compReserve kI (v : CompIn G.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2G v : compReserve kI (v : CompIn G.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -591,7 +591,7 @@ theorem passageRetainedLift (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
   have slotLifts := fun slot => Classical.choice (hpk'' slot)
   have htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)) := hG.isTorusCompatible
   have hπ' : ∀ v, 0 < (G'.retained G.level H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have heps : 0 < D.eps G.level := Construction.Stream.ocEpsilon_pos hΛD
   have heps1 : D.eps G.level ≤ 1 := ocEpsilon_le_one hΛD _
   have hmin : 0 ≤ min (ocDelta α q / 4) τe :=
@@ -670,9 +670,9 @@ family. -/
 theorem passageProfiles_getD_three {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (law : BirthLaw)
     (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth : ℕ) (η₀ : ℝ) (φ₀ : Vec 2 → ℝ)
     (Sr : KernelSpec)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ) :
     ((passageProfiles D law G Gr m p N depth η₀ φ₀ Sr CcT aU aY).map fun q => q.1 t).getD 3 0 =
       compField (G.mass law) (fun y => passageLift D m N depth CcT
         (fieldCov D m p (fieldReadout m (D.eps (m - 1)) η₀ (aY - fieldKernel φ₀ Sr aY))) t y -
@@ -758,10 +758,10 @@ theorem discDeStep (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
     (Buffer.invariantAdmissible_molecular_parameters hkI).2.2
   have hprod' : kI.Hprod =
       kI.G0 + (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)).H + 1 := hprod
-  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).1 :=
+  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcascade kI hprod' v).le
-  have hm2G v : compReserve kI (v : CompIn G.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2G v : compReserve kI (v : CompIn G.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -782,7 +782,7 @@ theorem discDeStep (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
   have slotLifts := fun slot => Classical.choice (hpk'' slot)
   have htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)) := hG.isTorusCompatible
   have hπ' : ∀ v, 0 < (G'.retained G.level H J).mass law v := fun v =>
-    Buffer.birth_compMass_pos hqD hΛD128 law v.1
+    Buffer.birth_compMass_pos hqD hΛD128 law v.val
   have heps : 0 < D.eps G.level := Construction.Stream.ocEpsilon_pos hΛD
   have heps1 : D.eps G.level ≤ 1 := ocEpsilon_le_one hΛD _
   have hE0 : 0 < D.eps (G.level - 1) := Construction.Stream.ocEpsilon_pos hΛD
@@ -891,9 +891,7 @@ theorem discDeStep (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
       rw [hmodel]
       exact discDe_input_bound hρe0 hcrI0 hcr1 hρe hCb (le_max_right Cn 0) hCsem hWn le_rfl
         (covPrimitive D G.level t) hA _ (hRn.trans (le_max_left Cn 0)) _ hGreg hsemi x)).trans_eq
-    ?_
-  congr 1
-  ring
+    (by congr 1; ring)
 
 end AVRegularity.IterationPassage.Passage
 end

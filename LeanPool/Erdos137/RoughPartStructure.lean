@@ -73,7 +73,7 @@ lemma factorization_roughPartAbove (k m p : ℕ) :
   unfold RoughPartAbove
   rw [Nat.factorization_prod fun q hq =>
     pow_ne_zero _ (Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_filter _ hq)).ne_zero]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   by_cases hp : p ∈ m.primeFactors.filter (fun q => ¬ q < k)
   · rw [ite_eq_left hp]
     have hpprime : p.Prime := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_filter _ hp)

@@ -60,8 +60,8 @@ theorem infra_83_bm_sample_general {K : AbstractElementaryClass.{u}} {S : System
   obtain ⟨φe⟩ := infra_83_bm_ordinal_embed hIα
   have transfer : ∀ (s : Finset I), s.Nonempty → s.card ≤ N →
       ∀ ψ : SL.L.Formula ({a // a ∈ s} × Fin SL.r),
-        @Language.Formula.Realize SL.L _ (A.lstr I hI) _ ψ (fun p => A.seq I hI p.1.1 p.2) ↔
-          @Language.Formula.Realize SL.L _ inst _ ψ (fun p => base (φe p.1.1) p.2) := by
+        @Language.Formula.Realize SL.L _ (A.lstr I hI) _ ψ (fun p => A.seq I hI p.1.val p.2) ↔
+          @Language.Formula.Realize SL.L _ inst _ ψ (fun p => base (φe p.1.val) p.2) := by
     intro s hs hcard ψ
     let : SL.L.Structure (A.EH I hI) := A.lstr I hI
     let : SL.L.Structure M := inst
@@ -74,7 +74,7 @@ theorem infra_83_bm_sample_general {K : AbstractElementaryClass.{u}} {S : System
     let g : ({a // a ∈ s} × Fin SL.r) → Fin s.card × Fin SL.r :=
       Prod.map (⇑(s.orderIsoOfFin rfl).symm) id
     let φψ : SL.L.Formula (Fin s.card × Fin SL.r) := ψ.relabel g
-    have hcompL : (fun p : {a // a ∈ s} × Fin SL.r => A.seq I hI p.1.1 p.2) =
+    have hcompL : (fun p : {a // a ∈ s} × Fin SL.r => A.seq I hI p.1.val p.2) =
         Hull83.bundleOf (A.seq I hI) s rfl ∘ g := by
       funext p
       rcases p with ⟨⟨a, ha⟩, j⟩
@@ -82,7 +82,7 @@ theorem infra_83_bm_sample_general {K : AbstractElementaryClass.{u}} {S : System
         Hull83.bundleOf (A.seq I hI) s rfl ((s.orderIsoOfFin rfl).symm ⟨a, ha⟩, j)
       unfold Hull83.bundleOf
       rw [hpos a ha]
-    have hcompR : (fun p : {a // a ∈ s} × Fin SL.r => base (φe p.1.1) p.2) =
+    have hcompR : (fun p : {a // a ∈ s} × Fin SL.r => base (φe p.1.val) p.2) =
         Hull83.bundleOf base (s.map φe.toEmbedding) hs' ∘ g := by
       funext p
       rcases p with ⟨⟨a, ha⟩, j⟩

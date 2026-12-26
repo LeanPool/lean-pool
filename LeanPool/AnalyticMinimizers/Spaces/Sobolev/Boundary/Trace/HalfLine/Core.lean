@@ -191,7 +191,7 @@ theorem globalTestFunctionToHalfLineH1Linear_eq_mk
       GraphSpace.mkWkpSpaceOnOfContDiff
         (n := 1) (k := 1) (p := (2 : ℝ≥0∞))
         (Ω := (HalfSpace.upper 1))
-        (f := φ.1.toFun) φ.1.contDiff φ.1.hasCompactSupport := by
+        (f := φ.val.toFun) φ.val.contDiff φ.val.hasCompactSupport := by
   apply Subtype.ext
   refine PiLp.ext fun a ↦ ?_
   apply MeasureTheory.Lp.ext
@@ -201,11 +201,11 @@ theorem globalTestFunctionToHalfLineH1Linear_eq_mk
     (GraphSpace.testFunctionToH1Linear (n := 1) (Ω := Set.univ) φ) a
   have hglobal := GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
     (n := 1) (k := 1) (p := (2 : ℝ≥0∞)) (Ω := Set.univ)
-    (f := φ.1.toFun) φ.1.contDiff φ.1.hasCompactSupport a
+    (f := φ.val.toFun) φ.val.contDiff φ.val.hasCompactSupport a
   have hhalf := GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
     (n := 1) (k := 1) (p := (2 : ℝ≥0∞))
-    (Ω := (HalfSpace.upper 1)) (f := φ.1.toFun)
-    φ.1.contDiff φ.1.hasCompactSupport a
+    (Ω := (HalfSpace.upper 1)) (f := φ.val.toFun)
+    φ.val.contDiff φ.val.hasCompactSupport a
   have hres :
       ((((globalTestFunctionToHalfLineH1Linear φ :
           H¹(HalfSpace.upper 1)) :
@@ -222,14 +222,14 @@ theorem globalTestFunctionToHalfLineH1Linear_eq_mk
           φ : W^{1,2}(ℝ^1)) :
           GraphSpace.WkpAmbientOn 1 1 2 Set.univ) a : GraphSpace.DerivLp 1 2 Set.univ) :
           ℝ^1 → ℝ) =ᵐ[domainMeasure 1 (HalfSpace.upper 1)]
-        fun x ↦ iteratedPartialDeriv (n := 1) a.toList φ.1.toFun x :=
+        fun x ↦ iteratedPartialDeriv (n := 1) a.toList φ.val.toFun x :=
     MeasureTheory.ae_restrict_of_ae (s := (HalfSpace.upper 1)) (by
       have hglobal' :
           ((((GraphSpace.testFunctionToH1Linear (n := 1) (Ω := Set.univ)
               φ : W^{1,2}(ℝ^1)) :
               GraphSpace.WkpAmbientOn 1 1 2 Set.univ) a :
               GraphSpace.DerivLp 1 2 Set.univ) : ℝ^1 → ℝ) =ᵐ[(volume : Measure (ℝ^1))]
-            fun x ↦ iteratedPartialDeriv (n := 1) a.toList φ.1.toFun x := by
+            fun x ↦ iteratedPartialDeriv (n := 1) a.toList φ.val.toFun x := by
         rw [GraphSpace.testFunctionToH1Linear_apply]
         simpa [GraphSpace.testFunctionToH1] using hglobal
       filter_upwards [hglobal'] with x hx
@@ -239,7 +239,7 @@ theorem globalTestFunctionToHalfLineH1Linear_eq_mk
 /-- Evaluation at the endpoint on global test functions. -/
 def globalTestFunctionEndpointEvalLinear :
     GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1)) →ₗ[ℝ] ℝ where
-  toFun φ := φ.1.toFun 0
+  toFun φ := φ.val.toFun 0
   map_add' := by simp
   map_smul' := by simp
 
@@ -269,7 +269,7 @@ global test function with the squared norm of its base graph-space coordinate. -
 theorem integral_sq_eq_baseCoordinate_norm_sq
     (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) :
     (∫ t in Ioi (0 : ℝ),
-        (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) t ^ 2) =
+        (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) t ^ 2) =
       ‖((globalTestFunctionToHalfLineH1Linear φ :
           GraphSpace.WkpAmbientOn 1 1 2 (HalfSpace.upper 1))
         (GraphSpace.baseIndex 1 1))‖ ^ 2 := by
@@ -277,7 +277,7 @@ theorem integral_sq_eq_baseCoordinate_norm_sq
   let v := ((U : GraphSpace.WkpAmbientOn 1 1 2 (HalfSpace.upper 1))
     (GraphSpace.baseIndex 1 1))
   have hv : (v : ℝ^1 → ℝ) =ᵐ[domainMeasure 1 (HalfSpace.upper 1)]
-      φ.1.toFun := by
+      φ.val.toFun := by
     change ((((globalTestFunctionToHalfLineH1Linear φ :
       H¹(HalfSpace.upper 1)) :
       GraphSpace.WkpAmbientOn 1 1 2 (HalfSpace.upper 1))
@@ -287,16 +287,16 @@ theorem integral_sq_eq_baseCoordinate_norm_sq
     simpa [v, U, GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
       (GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
         (n := 1) (k := 1) (p := (2 : ℝ≥0∞))
-        (Ω := (HalfSpace.upper 1)) (f := φ.1.toFun)
-        φ.1.contDiff φ.1.hasCompactSupport (GraphSpace.baseIndex 1 1))
+        (Ω := (HalfSpace.upper 1)) (f := φ.val.toFun)
+        φ.val.contDiff φ.val.hasCompactSupport (GraphSpace.baseIndex 1 1))
   calc
     (∫ t in Ioi (0 : ℝ),
-        (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) t ^ 2) =
-        ∫ x, φ.1.toFun x ^ 2 ∂domainMeasure 1 (HalfSpace.upper 1) := by
+        (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) t ^ 2) =
+        ∫ x, φ.val.toFun x ^ 2 ∂domainMeasure 1 (HalfSpace.upper 1) := by
           simpa [Function.comp_def] using
             (restricted_measurePreserving.integral_comp
               (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.toHomeomorph.measurableEmbedding
-              (fun x ↦ φ.1.toFun x ^ 2))
+              (fun x ↦ φ.val.toFun x ^ 2))
     _ = ∫ x, (v x) ^ 2 ∂domainMeasure 1 (HalfSpace.upper 1) := by
       apply integral_congr_ae
       filter_upwards [hv] with x hx
@@ -308,14 +308,14 @@ the squared norm of the unique first-derivative graph-space coordinate. -/
 theorem integral_deriv_sq_eq_firstDerivativeCoordinate_norm_sq
     (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) :
     (∫ t in Ioi (0 : ℝ),
-        (deriv (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) t) ^ 2) =
+        (deriv (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) t) ^ 2) =
       ‖((globalTestFunctionToHalfLineH1Linear φ :
           GraphSpace.WkpAmbientOn 1 1 2 (HalfSpace.upper 1))
         (GraphSpace.singleDerivIndex (n := 1) 0))‖ ^ 2 := by
   let U := globalTestFunctionToHalfLineH1Linear φ
   let v := ((U : GraphSpace.WkpAmbientOn 1 1 2 (HalfSpace.upper 1))
     (GraphSpace.singleDerivIndex (n := 1) 0))
-  let d : ℝ^1 → ℝ := fun x ↦ (∂[0] φ.1.toFun) x
+  let d : ℝ^1 → ℝ := fun x ↦ (∂[0] φ.val.toFun) x
   have hv : (v : ℝ^1 → ℝ) =ᵐ[domainMeasure 1 (HalfSpace.upper 1)] d := by
     change ((((globalTestFunctionToHalfLineH1Linear φ :
       H¹(HalfSpace.upper 1)) :
@@ -327,18 +327,18 @@ theorem integral_deriv_sq_eq_firstDerivativeCoordinate_norm_sq
       iteratedPartialDeriv] using
       (GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
         (n := 1) (k := 1) (p := (2 : ℝ≥0∞))
-        (Ω := (HalfSpace.upper 1)) (f := φ.1.toFun)
-        φ.1.contDiff φ.1.hasCompactSupport
+        (Ω := (HalfSpace.upper 1)) (f := φ.val.toFun)
+        φ.val.contDiff φ.val.hasCompactSupport
         (GraphSpace.singleDerivIndex (n := 1) 0))
   calc
     (∫ t in Ioi (0 : ℝ),
-        (deriv (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) t) ^ 2) =
+        (deriv (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) t) ^ 2) =
         ∫ t in Ioi (0 : ℝ),
           d ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm t) ^ 2 := by
             apply integral_congr_ae
             filter_upwards [] with t
             rw [PDE.deriv_comp_equivOfUnique_symm
-              φ.1.toFun t (φ.1.contDiff.differentiable (by simp)).differentiableAt]
+              φ.val.toFun t (φ.val.contDiff.differentiable (by simp)).differentiableAt]
     _ = ∫ x, d x ^ 2 ∂domainMeasure 1 (HalfSpace.upper 1) := by
       simpa using
         (restricted_measurePreserving.integral_comp
@@ -355,11 +355,11 @@ private theorem norm_globalTestFunctionEndpointEvalLinear_le
     (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) :
     ‖globalTestFunctionEndpointEvalLinear φ‖ ≤
       ‖globalTestFunctionToHalfLineH1Linear φ‖ := by
-  let f : ℝ → ℝ := φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
+  let f : ℝ → ℝ := φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
   have hf : ContDiff ℝ (⊤ : ℕ∞) f :=
-    φ.1.contDiff.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.contDiff
+    φ.val.contDiff.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.contDiff
   have hfc : HasCompactSupport f :=
-    φ.1.hasCompactSupport.comp_homeomorph
+    φ.val.hasCompactSupport.comp_homeomorph
       (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.toHomeomorph
   have htrace := endpoint_value_sq_le_integral_add_integral
     (f := f) (hf.of_le (by simp)) hfc
@@ -401,7 +401,7 @@ theorem denseRange_globalTestFunctionToHalfLineH1Linear :
   · intro m
     exact ⟨φ m, rfl⟩
   · rw [tendsto_iff_norm_sub_tendsto_zero]
-    have hφ_toFun (m : ℕ) : (φ m).1.toFun = f m := by
+    have hφ_toFun (m : ℕ) : (φ m).val.toFun = f m := by
       funext x
       rfl
     simp_rw [globalTestFunctionToHalfLineH1Linear_eq_mk, hφ_toFun]
@@ -416,7 +416,7 @@ noncomputable def endpointTrace :
 /-- The completed trace agrees with literal endpoint evaluation on every globally
 smooth compactly supported function. -/
 theorem endpointTrace_smooth (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) :
-    endpointTrace (globalTestFunctionToHalfLineH1Linear φ) = φ.1.toFun 0 := by
+    endpointTrace (globalTestFunctionToHalfLineH1Linear φ) = φ.val.toFun 0 := by
   exact LinearMap.extendOfNorm_eq
     denseRange_globalTestFunctionToHalfLineH1Linear
     ⟨1, by simpa using norm_globalTestFunctionEndpointEvalLinear_le⟩ φ
@@ -455,11 +455,11 @@ theorem endpointTrace_eq_zero_of_mem_H10
         Set (H¹(HalfSpace.upper 1))) ⊆ Z := by
     intro v hv
     rcases hv with ⟨φ, rfl⟩
-    let φg : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1)) := ⟨φ.1, Set.subset_univ _⟩
-    have hφ0 : φ.1.toFun 0 = 0 := by
+    let φg : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1)) := ⟨φ.val, Set.subset_univ _⟩
+    have hφ0 : φ.val.toFun 0 = 0 := by
       by_contra hne
       have hmem : (0 : ℝ^1) ∈ (HalfSpace.upper 1) :=
-        φ.2 (subset_tsupport φ.1.toFun hne)
+        φ.property (subset_tsupport φ.val.toFun hne)
       simp [HalfSpace.upper, PDE.Common.lastIndex] at hmem
     have hmap :
         GraphSpace.testFunctionToH1Linear

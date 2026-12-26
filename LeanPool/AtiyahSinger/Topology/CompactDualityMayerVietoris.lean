@@ -50,7 +50,7 @@ theorem compactPoincareDuality_mayerVietoris
         (U ⊓ V).isOpen.isOpenEmbedding_subtypeVal) (p + 1) q (by omega)
       (compactSupportCohomologyMayerVietorisBoundary ℚ U V U.isOpen V.isOpen hcover p a) := by
   subst n
-  let f : C(↥(U ⊓ V), M) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(↥(U ⊓ V), M) := ⟨Subtype.val, continuous_subtypeVal⟩
   let hf : IsOpenEmbedding f := (U ⊓ V).isOpen.isOpenEmbedding_subtypeVal
   let OI := homologicalOrientationOpenPullback (X := ↥(U ⊓ V)) O f hf
   have ho := homologicalOrientationOpenPullback_orientationPreserving (X := ↥(U ⊓ V)) O f hf

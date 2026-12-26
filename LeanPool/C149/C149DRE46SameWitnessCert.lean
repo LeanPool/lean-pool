@@ -33,18 +33,18 @@ variable {k I J : Type*} [Fintype k] [DecidableEq k]
 /-- A finite restriction, with no enumeration or ordering of singular modes. -/
 theorem sum_indicator_subtype {A : Type*} [Fintype A]
     (p : A → Prop) [DecidablePred p] (f : A → ℝ) :
-    (∑ i : A, if p i then f i else 0) = ∑ i : {i // p i}, f i.1 := by
+    (∑ i : A, if p i then f i else 0) = ∑ i : {i // p i}, f i.val := by
   classical
   calc
     (∑ i : A, if p i then f i else 0) = ∑ i ∈ Finset.univ.filter p, f i := by
       rw [Finset.sum_filter]
-    _ = ∑ i : {i // p i}, f i.1 :=
+    _ = ∑ i : {i // p i}, f i.val :=
       Finset.sum_subtype _ (by intro i; simp) f
 
 omit [DecidableEq I] in
 theorem sum_positive_zero (sigma f : I → ℝ) (hs : ∀ i, 0 ≤ sigma i) :
-    (∑ i, f i) = (∑ i : {i // 0 < sigma i}, f i.1) +
-      (∑ i : {i // sigma i=0}, f i.1) := by
+    (∑ i, f i) = (∑ i : {i // 0 < sigma i}, f i.val) +
+      (∑ i : {i // sigma i=0}, f i.val) := by
   classical
   calc
     (∑ i, f i) = ∑ i, ((if 0 < sigma i then f i else 0) +
@@ -79,16 +79,12 @@ theorem actual_same_witness_pointwise
     comparisonMass C0 C1 (1/2) U W-lam*(mass C0 U+mass C1 W)
       +(a-lam)*mass C0 U ≤ Phi lam := by
   classical
-  -- This is the ONLY actual-packet existential eliminated in this proof.
   obtain ⟨X,sigma,Y,hs,hEig,hRY,hXY,hYY,hRev,hR,hKH,hKI,hKP,hRK,hYK,hC4⟩ :=
     C149.DRE45SamePacketC4.actual_physical_same_packet_C4
       tau U W m hTau hU hW hUW hm hlo hhi
-  let E := U*(X : Matrix I I ℂ)
-  let V := W*Y
-  let K : Matrix J J ℂ := 1-Y*Yᴴ
-  let Pr := Pright W K
-  let Pperp := 1-Pplus E V sigma-Pzero E sigma-Pr
-  let Ip := {i : I // 0 < sigma i}
+  let E := U*(X : Matrix I I ℂ); let V := W*Y
+  let K : Matrix J J ℂ := 1-Y*Yᴴ; let Pr := Pright W K
+  let Pperp := 1-Pplus E V sigma-Pzero E sigma-Pr; let Ip := {i : I // 0 < sigma i}
   let Iz := {i : I // sigma i=0}
   let t0a := fun i : I => (((C149.DRE45ThreeSectorG5.col E i)ᴴ*tau*C149.DRE45ThreeSectorG5.col
     E i) () ()).re
@@ -98,20 +94,14 @@ theorem actual_same_witness_pointwise
     E i) () ()).re
   let l1a := fun i : I => (((C149.DRE45ThreeSectorG5.col V i)ᴴ*C1*C149.DRE45ThreeSectorG5.col
     V i) () ()).re
-  let za := fun i : I => 1-(sigma i)^2
-  let wa := fun i : I => (t0a i+t1a i)/za i
-  let z := fun i : Ip => za i.1
-  let omega := fun i : Ip => wa i.1
-  let x := fun i : Ip => t0a i.1/omega i
+  let za := fun i : I => 1-(sigma i)^2; let wa := fun i : I => (t0a i+t1a i)/za i
+  let z := fun i : Ip => za i.val; let omega := fun i : Ip => wa i.val
+  let x := fun i : Ip => t0a i.val/omega i
   let cap := fun i : Ip => mcap (z i)
-  let Bs := fun i : Ip => B (z i)
-  let t0 := fun i : Ip => t0a i.1
-  let t1 := fun i : Ip => t1a i.1
-  let k0 := fun i : Ip => k0a i.1
-  let l1 := fun i : Ip => l1a i.1
-  let tL := fun i : Iz => t0a i.1
-  let kL := fun i : Iz => k0a i.1
-  let tR := fun _ : Unit => rTr (tau*Pr)
+  let Bs := fun i : Ip => B (z i); let t0 := fun i : Ip => t0a i.val
+  let t1 := fun i : Ip => t1a i.val; let k0 := fun i : Ip => k0a i.val
+  let l1 := fun i : Ip => l1a i.val; let tL := fun i : Iz => t0a i.val
+  let kL := fun i : Iz => k0a i.val; let tR := fun _ : Unit => rTr (tau*Pr)
   let lR := fun _ : Unit => rTr (C1*Pr)
   have hzero : ∀ i, sigma i=0 → C149.DRE45SamePacketC4.column Y i=0 :=
     fun i hi => C149.DRE45SameWitnessPartialIso.zero_partner_column_of_partial_isometry
@@ -164,7 +154,7 @@ theorem actual_same_witness_pointwise
         simp only [omega,tL,tR,wa,t0a,Fintype.sum_unique,Ip,Iz]
   have hBounds : ∀ i : Ip, 0 < omega i ∧ d ≤ z i ∧ z i ≤ 1 ∧ x i ≤ cap i := by
     intro i
-    rcases hC4 i.1 i.2 with
+    rcases hC4 i.val i.property with
       ⟨_,_,_,_,_,_,_,_,_,hw,_,_,_,_,hzd,hz1,hxc,_⟩
     exact ⟨hw,hzd,hz1,hxc⟩
   have hz : ∀ i : Ip, omega i*z i=t0 i+t1 i := by
@@ -177,7 +167,6 @@ theorem actual_same_witness_pointwise
     have hwn : omega i ≠ 0 := ne_of_gt (hBounds i).1
     change omega i*(t0 i/omega i)=t0 i
     field_simp [hwn]
-  -- Ordinary contraction is a derived auxiliary bound, not a new frame premise.
   obtain ⟨hcap0,hcap1⟩ := overlap_contractions U W hU hW
   have hG6 := C149.DRE45SameTupleG6.physical_trace_for_given_packet
     C0 C1 U W (1/2) 1 (by norm_num) (by norm_num) (by norm_num)
@@ -185,18 +174,18 @@ theorem actual_same_witness_pointwise
     X sigma Y hEig hRY hRev hRK
   rw [physical_mass_eq C0 C1 (1/2) (by norm_num) (by norm_num) U W hU hW] at hG6
   let coef := fun i : I => (1-(1/2:ℝ)^2)/(1-(1/2:ℝ)^2*(sigma i)^2)
-  have hcoef (i : Ip) : coef i.1=Bs i := by
-    have hsiglt : (sigma i.1)^2 < 1 := by
-      rcases hC4 i.1 i.2 with ⟨_,_,_,_,hlt,rest⟩
-      have hp : 0<(1-sigma i.1)*(1+sigma i.1) :=
-        mul_pos (by linarith) (by linarith [hs i.1])
+  have hcoef (i : Ip) : coef i.val=Bs i := by
+    have hsiglt : (sigma i.val)^2 < 1 := by
+      rcases hC4 i.val i.property with ⟨_,_,_,_,hlt,rest⟩
+      have hp : 0<(1-sigma i.val)*(1+sigma i.val) :=
+        mul_pos (by linarith) (by linarith [hs i.val])
       nlinarith
-    exact C149.DRE45PhysicalInputMasses.source_B_coefficient (sigma i.1) hsiglt
-  have hcoef0 (i : Iz) : coef i.1=a := by
-    norm_num [coef,i.2,a]
-  have hlzero (i : Iz) : l1a i.1=0 := by
+    exact C149.DRE45PhysicalInputMasses.source_B_coefficient (sigma i.val) hsiglt
+  have hcoef0 (i : Iz) : coef i.val=a := by
+    norm_num [coef,i.property,a]
+  have hlzero (i : Iz) : l1a i.val=0 := by
     have hz0 := C149.DRE45PositiveRightMass.right_diagonal_zero_of_zero_partner
-      C1 W Y i.1 (hzero i.1 i.2)
+      C1 W Y i.val (hzero i.val i.property)
     simpa only [l1a,V,column_diagonal] using hz0
   have hleftSum : (∑ i : I, k0a i*coef i)=
       (∑ i : Ip, Bs i*k0 i)+a*(∑ i : Iz,kL i) := by
@@ -213,7 +202,7 @@ theorem actual_same_witness_pointwise
       exact mul_comm _ _
   have hrightSum : (∑ i : I, l1a i*coef i)=∑ i : Ip,Bs i*l1 i := by
     rw [sum_positive_zero sigma (fun i => l1a i*coef i) hs]
-    have hzsum : (∑ i : Iz,l1a i.1*coef i.1)=0 := by
+    have hzsum : (∑ i : Iz,l1a i.val*coef i.val)=0 := by
       apply Finset.sum_eq_zero
       intro i _
       rw [hlzero i,zero_mul]
@@ -233,7 +222,7 @@ theorem actual_same_witness_pointwise
     ring
   have hInput0 : mass C0 U=(∑ i : Ip,k0 i)+(∑ i : Iz,kL i) := by
     have hh := C149.DRE45PhysicalInputMasses.left_mass_same_X C0 U X
-    change mass C0 U=(∑ i : Ip,k0a i.1)+(∑ i : Iz,k0a i.1)
+    change mass C0 U=(∑ i : Ip,k0a i.val)+(∑ i : Iz,k0a i.val)
     rw [← sum_positive_zero sigma k0a hs]
     simpa only [k0a,E,column_diagonal] using hh
   have hInput1 : mass C1 W=(∑ i : Ip,l1 i)+(∑ i : Unit,lR i) := by
@@ -249,15 +238,15 @@ theorem actual_same_witness_pointwise
   have hPairDef : ∀ i : Ip, 0 ≤ t0 i-k0 i ∧ 0 ≤ t1 i-l1 i := by
     intro i
     exact C149.DRE45FiniteCertSigns.physical_C5_vector_deficits tau C0 C1
-      (C149.DRE45ThreeSectorG5.col E i.1) (C149.DRE45ThreeSectorG5.col V i.1) hSplit hC0 hC1
+      (C149.DRE45ThreeSectorG5.col E i.val) (C149.DRE45ThreeSectorG5.col V i.val) hSplit hC0 hC1
   have hLeftDef : ∀ i : Iz, 0 ≤ tL i-kL i := by
     intro i
     exact (C149.DRE45FiniteCertSigns.physical_C5_vector_deficits tau C0 C1
-      (C149.DRE45ThreeSectorG5.col E i.1) (C149.DRE45ThreeSectorG5.col E i.1) hSplit hC0 hC1).1
+      (C149.DRE45ThreeSectorG5.col E i.val) (C149.DRE45ThreeSectorG5.col E i.val) hSplit hC0 hC1).1
   have hLeftMass : ∀ i : Iz, 0 ≤ tL i := by
     intro i
     exact (Complex.nonneg_iff.mp
-      ((hTauPSD.conjTranspose_mul_mul_same (C149.DRE45ThreeSectorG5.col E i.1)).diag_nonneg
+      ((hTauPSD.conjTranspose_mul_mul_same (C149.DRE45ThreeSectorG5.col E i.val)).diag_nonneg
         (i := ()))).1
   have hRightMass : ∀ i : Unit, 0 ≤ tR i := by
     intro i
@@ -265,14 +254,10 @@ theorem actual_same_witness_pointwise
   have hRD : ∀ i : Unit, 0 ≤ tR i-lR i := by
     intro i
     exact hRightDef.2
-  -- Every packet construction and sector identity PRECEDES the slope binder.
   intro lam hlam
-  -- The accepted finite identity is instantiated on these actual functions.
   have hCERT := C149.DRE45FiniteScalarCert.finite_CERT tau Pperp
     (Phi lam) a lam (comparisonMass C0 C1 (1/2) U W) (mass C0 U) (mass C1 W)
     Bs omega z x cap t0 t1 k0 l1 tL kL tR lR hMass hG hInput0 hInput1 hz hx
-  -- Its final sign theorem has no remaining physical scalar assumptions:
-  -- all paired supports come from the literal compact maximum Phi.
   exact C149.DRE45FiniteCertSigns.finite_CERT_pointwise_upper tau Pperp
     (Phi lam) a lam (comparisonMass C0 C1 (1/2) U W) (mass C0 U) (mass C1 W)
     Bs omega z x cap t0 t1 k0 l1 tL kL tR lR hTauPSD hPerp

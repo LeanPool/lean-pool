@@ -131,7 +131,7 @@ theorem periodizedBump_eq_one {ρ : ℝ} (hρ : 0 < ρ)
       refine ⟨j, ?_⟩
       have : (γ : ℂ) + q - a j = (γ : ℂ) + (q - a j) := by ring
       rw [this]
-      exact Γ.add_mem γ.2 hj
+      exact Γ.add_mem γ.property hj
     have hclose : ‖(γ : ℂ) + q - a i‖ < 4 * ρ := by
       have : (γ : ℂ) + q - a i = ((γ : ℂ) + x - a i) + (q - x) := by ring
       rw [this]
@@ -146,7 +146,7 @@ theorem periodizedBump_eq_one {ρ : ℝ} (hρ : 0 < ρ)
     -- so `a i - a j = γ + (q - a j) ∈ Γ`, hence `i = j` and `γ = -δ₀`
     have hmem : a i - a j ∈ Γ := by
       have : a i - a j = (γ : ℂ) + (q - a j) := by rw [← heq]; ring
-      rw [this]; exact Γ.add_mem γ.2 hj
+      rw [this]; exact Γ.add_mem γ.property hj
     have hij : i = j := ha i j hmem
     subst hij
     have hγ : (γ : ℂ) + (q - a i) = 0 := by rw [← heq]; ring

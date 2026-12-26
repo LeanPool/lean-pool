@@ -41,7 +41,7 @@ theorem gaussKernel_eq_prod_gaussianPDFReal {s : ℝ} (hs : 0 < s) (y : Fin 3 �
 
 private theorem integral_pdf_fourier {s : ℝ} (hs : 0 < s) (k : ℤ) :
     (∫ y : ℝ, (gaussianPDFReal 0 (2 * Real.toNNReal s) y : ℂ) *
-      fourier k (y : UnitAddCircle)) =
+      AddCircle.fourier k (y : UnitAddCircle)) =
       Complex.exp ((-4 * π ^ 2 * s * (k : ℝ) ^ 2 : ℝ) : ℂ) := by
   let v : ℝ≥0 := 2 * Real.toNNReal s
   have hv : v ≠ 0 := mul_ne_zero (by norm_num) (Real.toNNReal_pos.mpr hs).ne'
@@ -52,7 +52,7 @@ private theorem integral_pdf_fourier {s : ℝ} (hs : 0 < s) (k : ℤ) :
         Complex.exp (((2 * π * (k : ℝ) : ℝ) : ℂ) * (y : ℂ) * Complex.I) := by
       apply integral_congr_ae
       filter_upwards [] with y
-      rw [fourier_coe_apply, Complex.real_smul]
+      rw [AddCircle.fourier_coe_apply, Complex.real_smul]
       congr 1
       congr 1
       push_cast
@@ -71,7 +71,7 @@ theorem integral_gaussKernel_mul_fourierCharacter {s : ℝ} (hs : 0 < s)
   simp only [gaussKernel_eq_prod_gaussianPDFReal hs, Complex.ofReal_prod,
     mFourier, ContinuousMap.coe_mk, torusProj, ← Finset.prod_mul_distrib]
   rw [integral_fintype_prod_volume_eq_prod (fun i : Fin 3 => fun y : ℝ =>
-    (gaussianPDFReal 0 (2 * Real.toNNReal s) y : ℂ) * fourier (k i) (y : UnitAddCircle))]
+    (gaussianPDFReal 0 (2 * Real.toNNReal s) y : ℂ) * AddCircle.fourier (k i) (y : UnitAddCircle))]
   exact Finset.prod_congr rfl fun i _ => integral_pdf_fourier hs (k i)
 
 end RegularityStructures

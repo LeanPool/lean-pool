@@ -51,12 +51,12 @@ theorem affineIntSpan_eq_affineSpan_int {d : ℕ} (S : Set (RealCoord d)) :
     rw [heq]
     exact hmem'
   · intro hq
-    let points : S → RealCoord d := fun x ↦ x.1
+    let points : S → RealCoord d := fun x ↦ x.val
     have hrange : Set.range points = S := by
       ext x
       constructor
       · rintro ⟨y, rfl⟩
-        exact y.2
+        exact y.property
       · intro hx
         exact ⟨⟨x, hx⟩, rfl⟩
     have hq' : q ∈ affineSpan ℤ (Set.range points) := by
@@ -67,7 +67,7 @@ theorem affineIntSpan_eq_affineSpan_int {d : ℕ} (S : Set (RealCoord d)) :
       Fintype.equivOfCardEq (by simp)
     refine ⟨t.card, fun i ↦ points (e i), fun i ↦ weight (e i), ?_, ?_, ?_⟩
     · intro i
-      exact (e i).1.2
+      exact (e i).val.property
     · calc
         (∑ i, weight (e i)) = ∑ x : {x // x ∈ t}, weight x :=
           e.sum_comp (fun x ↦ weight x)

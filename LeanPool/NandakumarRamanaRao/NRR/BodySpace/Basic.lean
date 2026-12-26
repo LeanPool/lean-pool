@@ -47,7 +47,7 @@ namespace ConvexSubbody
 variable {K : Geometry.ConvexBody Plane}
 
 /-- The underlying Mathlib convex body of a subbody. -/
-def body (C : ConvexSubbody K) : _root_.ConvexBody Plane := C.1
+def body (C : ConvexSubbody K) : _root_.ConvexBody Plane := C.val
 
 /-- Coercion of a subbody to its underlying carrier set. The `ConvexSubbody` wrapper is a `def`
 over a subtype, so the subtype/root-body coercion chain does not fire automatically; this instance
@@ -57,14 +57,14 @@ instance : CoeHead (ConvexSubbody K) (Set Plane) := ⟨fun C => (C.body : Set Pl
 /-- The carrier of a subbody is contained in the parent body. -/
 theorem subset_parent (C : ConvexSubbody K) :
     (C.body : Set Plane) ⊆ (K : Set Plane) :=
-  C.2
+  C.property
 
 /-- **Area** of a subbody: the real-valued Lebesgue measure of its carrier. -/
 noncomputable def area (C : ConvexSubbody K) : ℝ :=
   (volume (C.body : Set Plane)).toReal
 
 @[simp] theorem body_carrier (C : ConvexSubbody K) :
-    (C.body : Set Plane) = (C.1 : Set Plane) :=
+    (C.body : Set Plane) = (C.val : Set Plane) :=
   rfl
 
 

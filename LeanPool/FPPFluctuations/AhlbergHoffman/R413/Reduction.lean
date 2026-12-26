@@ -70,7 +70,7 @@ theorem norm_swapL (x : EuclideanSpace ℝ (Fin 2)) : ‖swapL x‖ = ‖x‖ :=
 
 /-- A norm composed with the coordinate swap. -/
 noncomputable def swapNorm (μ : PlaneNorm) : PlaneNorm :=
-  ⟨swapSeminorm μ.1, swapSeminorm_definite μ.2⟩
+  ⟨swapSeminorm μ.val, swapSeminorm_definite μ.property⟩
 
 /-- **Symmetry of the shape norm.** For an i.i.d. law, if `μ` is the shape norm then so is `μ`
 composed with the coordinate swap. -/
@@ -94,15 +94,15 @@ every `b ∈ [-1, 1]`. -/
 def NoCornerStatement : Prop :=
   ∀ (P : Measure Config) [IsProbabilityMeasure P] (F : Measure ℝ≥0) [IsProbabilityMeasure F],
     IsIIDWeights P F → (∀ x : ℝ≥0, F {x} = 0) → ∀ μ : PlaneNorm, IsShapeNorm P μ →
-      ∀ b : ℝ, |b| ≤ 1 → aLeft μ.1 b = aRight μ.1 b
+      ∀ b : ℝ, |b| ≤ 1 → aLeft μ.val b = aRight μ.val b
 
 /-- **Reduction to the corner exclusion.** The corner exclusion implies the conclusion of
 `differentiableAt_shapeNorm`. -/
 theorem differentiableAt_of_noCornerStatement (hcore : NoCornerStatement)
     (P : Measure Config) [IsProbabilityMeasure P] (hP : AssumptionA1 P) (μ : PlaneNorm)
-    (hμ : IsShapeNorm P μ) (x : Plane) (hx : x ≠ 0) : DifferentiableAt ℝ μ.1 x := by
+    (hμ : IsShapeNorm P μ) (x : Plane) (hx : x ≠ 0) : DifferentiableAt ℝ μ.val x := by
   obtain ⟨F, hF, hPF, hat, -⟩ := hP
-  exact differentiableAt_of_aLeft_eq_aRight μ.2
+  exact differentiableAt_of_aLeft_eq_aRight μ.property
     (fun b hb ↦ hcore P F hPF hat μ hμ b hb)
     (fun b hb ↦ hcore P F hPF hat (swapNorm μ) (isShapeNorm_swapNorm hPF hμ) b hb) hx
 

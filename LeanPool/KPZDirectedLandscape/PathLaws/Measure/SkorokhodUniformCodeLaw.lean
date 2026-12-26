@@ -77,10 +77,10 @@ theorem exists_uniform_binary_code_law_sampler
     exists_binary_prefix_interval_sampler w hw hroot hchildren
   let m : Measure (Ico (0 : ℝ) 1) := Measure.comap ((↑) : Ico (0 : ℝ) 1 → ℝ) volume
   have hmmap : m.map ((↑) : Ico (0 : ℝ) 1 → ℝ) =
-      (volume : Measure ℝ).restrict (Ico 0 1) := map_comap_subtype_coe measurableSet_Ico volume
+      (volume : Measure ℝ).restrict (Ico 0 1) := map_comap_subtypeVal measurableSet_Ico volume
   have hmfinite : IsFiniteMeasure m := by
     refine ⟨?_⟩
-    rw [comap_subtype_coe_apply measurableSet_Ico]
+    rw [comap_subtypeVal_apply measurableSet_Ico]
     have hi : ((↑) : Ico (0 : ℝ) 1 → ℝ) '' Set.univ = Ico 0 1 := by simpa only [Set.image_univ]
       using (Subtype.range_coe (s := Ico (0 : ℝ) 1))
     rw [hi, Real.volume_Ico]
@@ -101,7 +101,7 @@ theorem exists_uniform_binary_code_law_sampler
     funext u
     exact dite_eq_left u.property
   have hmap : ((volume : Measure ℝ).restrict (Ico 0 1)).map sample = ν := by
-    rw [← hmmap, Measure.map_map hs measurable_subtype_coe, hcomp, hlaw]
+    rw [← hmmap, Measure.map_map hs measurable_subtypeVal, hcomp, hlaw]
   refine ⟨lo, sample, hlo, hs, hmap, hrec, ?_⟩
   intro p u hu
   have he : sample u = f ⟨u, hu⟩ := dite_eq_left hu

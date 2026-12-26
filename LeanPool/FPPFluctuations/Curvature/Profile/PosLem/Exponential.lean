@@ -39,7 +39,7 @@ theorem posLem_integral_exp_of_tail {A c : ℝ} (hA : 0 < A) (hc : 0 < c) :
     have hg : Summable (fun j : ℕ => Real.exp (-ρ) ^ j) :=
       summable_geometric_of_lt_one (Real.exp_pos _).le (Real.exp_lt_one_iff.2 hnegative)
     refine (hg.mul_left (A * Real.exp c)).congr fun j => ?_
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 2
     ring
   let B := Real.exp ρ + ∑' j, b j

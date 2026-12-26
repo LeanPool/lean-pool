@@ -96,7 +96,7 @@ theorem deepRank_lt_card {S : Finset J} {j : J} (hj : j ∈ S) : deepRank J S j 
   have hmem : (j : J) ∈ Set.range (S.orderEmbOfFin rfl) := by
     rw [Finset.range_orderEmbOfFin S rfl]; exact hj
   obtain ⟨i, rfl⟩ := hmem
-  rw [deepRank_orderEmbOfFin]; exact i.2
+  rw [deepRank_orderEmbOfFin]; exact i.isLt
 
 /-- The enumeration recovers a support element from its rank: `orderEmbOfFin` at position
 `deepRank S j` is `j`, for `j ∈ S`. -/

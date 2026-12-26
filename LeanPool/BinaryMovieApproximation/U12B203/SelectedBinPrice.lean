@@ -127,7 +127,7 @@ theorem original_selected_two_bin_price (seed : X) (d : X → Bool) {k : ℕ} (h
   have yy : (L E).toReal = y := congrArg ENNReal.toReal fav
   have pre := bernoulli_event_bound raw.2.2.1 l1 m1 mE xx (yy ▸ inc)
   rw [yy] at pre
-  exact ⟨pre.1, (mul_le_mul_of_nonneg_left pre.2 r.property).trans raw.2.2.2⟩
+  exact ⟨pre.1, (mul_le_mul_of_nonneg_left pre.2 r.val_nonneg).trans raw.2.2.2⟩
 
 omit [DecidableEq X] [Fintype X] in
 theorem diagonal_gated_sum [Finite X] (d : X → Bool) (k : ℕ) (μ : Measure (AllTraces X))

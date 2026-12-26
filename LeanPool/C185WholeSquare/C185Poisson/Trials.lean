@@ -47,7 +47,7 @@ private theorem ordered_expansion (n : ℕ) (p : ι → ℝ) (k : ι → ℕ) :
   classical
   rw [linearLaw, sum_pow']
   simp only [Fintype.piFinset_univ, prod_single, coeff_sum, coeff_single,
-    Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply, trials, hist]
+    FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply, trials, hist]
   apply sum_congr rfl
   intro w _
   congr 1
@@ -63,13 +63,13 @@ private theorem degree_expansion (n : ℕ) (p : ι → ℝ) (k : ι → ℕ) :
   let rare : AddMonoidAlgebra ℝ (ι → ℕ) := ∑ i, single (inc (some i)) (p i)
   have he : linearLaw p = rare + single 0 (1-q p) := by
     simp [linearLaw, Fintype.sum_option, wt, rare, inc, add_comm]
-  rw [he, add_pow, coeff_sum, Finsupp.finsetSum_apply]
+  rw [he, add_pow, coeff_sum, sum_apply]
   have hpoly (j : ℕ) : (rare^j * single (0 : ι → ℕ) (1-q p)^(n-j) * (n.choose j) :
       AddMonoidAlgebra ℝ (ι → ℕ)).coeff k =
     if total k = j then (n.choose j : ℝ) * (Nat.multinomial univ k : ℝ) *
         (∏ i, p i ^ k i) * (1-q p)^(n-j) else 0 := by
     dsimp [rare]
-    rw [sum_pow_eq_sum_piAntidiag, sum_mul, sum_mul, coeff_sum, Finsupp.finsetSum_apply]
+    rw [sum_pow_eq_sum_piAntidiag, sum_mul, sum_mul, coeff_sum, sum_apply]
     simp_rw [single_pow, prod_single, index_sum, AddMonoidAlgebra.natCast_def,
       single_mul_single, zero_add, smul_zero, add_zero, coeff_single, Finsupp.single_apply]
     have hx (x : ι → ℕ) : x ∈ piAntidiag (univ : Finset ι) j ↔ total x = j := by simp [total]

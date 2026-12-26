@@ -7,7 +7,8 @@ Authors: PDEAtlas Team
 module
 
 public import LeanPool.AnalyticMinimizers.Analysis.Convex.Differentiable.Supporting
-public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
+public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!

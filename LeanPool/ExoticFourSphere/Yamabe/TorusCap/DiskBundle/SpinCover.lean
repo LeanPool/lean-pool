@@ -68,18 +68,18 @@ private def ramp (t : ℝ) := (1 - Real.cos (Real.pi * t)) / 2
 
 /-- Interpolate two points in the unit disk with the ramp parameter. -/
 @[no_expose] def slide (u v : Disk) (t : ℝ) : Disk :=
-  ⟨(1 - ramp t) • u.1 + ramp t • v.1, by
+  ⟨(1 - ramp t) • u.val + ramp t • v.val, by
     have hcv : Convex ℝ {z : ℂ | ‖z‖ ≤ 1} := by
       simpa only [Metric.closedBall, dist_zero_right]
         using convex_closedBall (0 : ℂ) 1
-    apply hcv u.2 v.2
+    apply hcv u.property v.property
     · dsimp [ramp]; linarith [Real.neg_one_le_cos (Real.pi * t)]
     · dsimp [ramp]; linarith [Real.cos_le_one (Real.pi * t)]
     · ring⟩
 
 theorem slide_val (u v : Disk) (t : ℝ) :
-    (slide u v t).1 =
-      (1 - (1 - Real.cos (Real.pi * t)) / 2) • u.1 + ((1 - Real.cos (Real.pi * t)) / 2) • v.1 :=
+    (slide u v t).val =
+      (1 - (1 - Real.cos (Real.pi * t)) / 2) • u.val + ((1 - Real.cos (Real.pi * t)) / 2) • v.val :=
   by rfl
 
 theorem slide_self (u : Disk) (t : ℝ) : slide u u t = u := by

@@ -39,10 +39,10 @@ theorem exists_isOCStreamSeq (α _s : ℝ) (_hα₀ : 0 < α) (_hα₁ : α < 1 
         · intro N j t x
           simp⟩
       (fun n prev =>
-        ⟨AVRegularity.ocNextStream α q Λ ζ (n + 1) prev.1 prev.2,
+        ⟨AVRegularity.ocNextStream α q Λ ζ (n + 1) prev.val prev.property,
           AVRegularity.Construction.Stream.ocNextStream_isAdmissible α q Λ ζ hζ hΛ₁
-            (n + 1) (by omega) prev.1 prev.2⟩)
-  let Φ : ℕ → ℝ → Vec 2 → ℝ := fun n => (P n).1
+            (n + 1) (by omega) prev.val prev.property⟩)
+  let Φ : ℕ → ℝ → Vec 2 → ℝ := fun n => (P n).val
   refine ⟨Φ, ?_⟩
   constructor
   · rfl
@@ -50,7 +50,7 @@ theorem exists_isOCStreamSeq (α _s : ℝ) (_hα₀ : 0 < α) (_hα₁ : α < 1 
     cases m with
     | zero => omega
     | succ n =>
-      refine ⟨(P n).2, ?_⟩
+      refine ⟨(P n).property, ?_⟩
       rfl
 
 end AVRegularity.Providers

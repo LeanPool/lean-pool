@@ -136,8 +136,8 @@ structure RayFamily [DecidableEq α] [Fintype S] {σ : ℕ}
     M.admitted (rayState M (M.start i) (ray ⟨i, hi⟩) a) (rayState M (M.start i) (ray ⟨i, hi⟩) b) =
         true →
     ¬ ∀ t, (ray ⟨i, hi⟩).stream (a + t) = (ray ⟨i, hi⟩).stream (b + t)
-  no_positive_cycle : ¬ (raySystem M (fun i : {i // i ∈ rays} => M.start i.1) ray
-    (fun i => M.firstRejection W i.1)).HasPositiveCycle
+  no_positive_cycle : ¬ (raySystem M (fun i : {i // i ∈ rays} => M.start i.val) ray
+    (fun i => M.firstRejection W i.val)).HasPositiveCycle
 
 /-- The cuts of a factor `[startCut, endCut)` of a word, with a window of `windowLength` letters
 before it. -/
@@ -185,9 +185,9 @@ theorem exists_rayFamily (C : LevelBounds (Fintype.card α) k (Fintype.card S))
       exact hα.false (u.head (List.ne_nil_of_length_pos (by omega)))
     exact ⟨{
       level := l, le_top := hlt, rays := ∅, windowLength := 0, startCut := 0,
-      endCut := 0, ray := fun i => absurd i.2 (Finset.notMem_empty _), targets := List.ofFn W,
+      endCut := 0, ray := fun i => absurd i.property (Finset.notMem_empty _), targets := List.ofFn W,
       fixed := fun j _ => .inl (hmort j), mem_targets := fun j _ => List.mem_ofFn.mpr ⟨j, rfl⟩,
-      no_positive_cycle := by rintro ⟨i, -⟩; exact absurd i.2 (Finset.notMem_empty _),
+      no_positive_cycle := by rintro ⟨i, -⟩; exact absurd i.property (Finset.notMem_empty _),
       closed := by simp, ray_eq := by simp,
       firstRejection_le_startCut := by simp, free := by simp, period_le_bound := by simp,
       cover := by simp, no_self_admission := by simp }⟩
@@ -303,7 +303,7 @@ theorem exists_rayFamily (C : LevelBounds (Fintype.card α) k (Fintype.card S))
   refine ⟨{
     level := l, le_top := hlt, rays := Tset ∪ Mset,
     windowLength := fun i => (Ω i).windowLength, startCut := fun i => (Ω i).startCut,
-    endCut := fun i => (Ω i).endCut, ray := fun i => mk i.1 (Ω i.1), targets := ts,
+    endCut := fun i => (Ω i).endCut, ray := fun i => mk i.val (Ω i.val), targets := ts,
     fixed := fun j hj => hfixed j fun h => hj ((hmem j).mpr h),
     mem_targets := fun j hj => List.mem_map.mpr ⟨j, by
       simpa using fun h => hj ((hmem j).mpr h), rfl⟩, closed := hclosed,
@@ -331,12 +331,12 @@ theorem exists_rayFamily (C : LevelBounds (Fintype.card α) k (Fintype.card S))
       exact rayCandidate_no_selfAdmission hW
         (hadm i _ ⟨hg.1.1, hg.1.2.1⟩ hg.2.1 fun h => absurd h (not_le.mpr hg.2.2.2.2.1)).1
         (by have := hg.1.1; omega) hg.2.2.2.2.1
-  · apply rays_no_positiveCycle M _ _ _ (fun i => ((W i.1).length : ℤ)) (fun i => i.1 ∈ Mset)
-    · exact fun v hv => ⟨(hΩM v.1 hv).2.2.2.2.1,
-        fun u huv => hΩc v.1 hv u.1 u.2 fun h => huv (Subtype.ext h)⟩
+  · apply rays_no_positiveCycle M _ _ _ (fun i => ((W i.val).length : ℤ)) (fun i => i.val ∈ Mset)
+    · exact fun v hv => ⟨(hΩM v.val hv).2.2.2.2.1,
+        fun u huv => hΩc v.val hv u.val u.property fun h => huv (Subtype.ext h)⟩
     · intro i j hi hj _ a b hb hadm heq
-      exact terminalRay_admission_edge hW (hagT i.1 ((Finset.mem_union.mp i.2).resolve_right hi))
-        (hagT j.1 ((Finset.mem_union.mp j.2).resolve_right hj)) hb hadm heq
+      exact terminalRay_admission_edge hW (hagT i.val ((Finset.mem_union.mp i.property).resolve_right hi))
+        (hagT j.val ((Finset.mem_union.mp j.property).resolve_right hj)) hb hadm heq
 
 end Family
 

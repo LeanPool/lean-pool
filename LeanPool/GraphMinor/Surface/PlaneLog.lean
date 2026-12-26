@@ -117,13 +117,13 @@ theorem hasLogOn_iff_subtype {K : Set T} {f : T → ℂ} :
   classical
   constructor
   · rintro ⟨g, hg, hf⟩
-    exact ⟨⟨K.domRestrict g, continuousOn_iff_continuous_domRestrict.mp hg⟩, fun x => hf x x.2⟩
+    exact ⟨⟨K.domRestrict g, continuousOn_iff_continuous_domRestrict.mp hg⟩, fun x => hf x x.property⟩
   · rintro ⟨g, hf⟩
     refine ⟨fun x => if h : x ∈ K then g ⟨x, h⟩ else 0, ?_, fun x hx => ?_⟩
     · rw [continuousOn_iff_continuous_domRestrict]
       convert g.continuous using 1
       ext x
-      simp [Set.domRestrict, x.2]
+      simp [Set.domRestrict, x.property]
     · simp only [hx, dite_true]
       exact hf ⟨x, hx⟩
 
@@ -159,11 +159,11 @@ theorem hasLogOn_of_homotopy {K : Set T} (H : 𝕀 → T → ℂ)
     (h0 : ∀ x ∈ K, H 0 x = 1) (hne : ∀ t, ∀ x ∈ K, H t x ≠ 0) :
     HasLogOn K (H 1) := by
   rw [hasLogOn_iff_subtype]
-  let H' : C(𝕀 × K, ℂ) := ⟨fun p => H p.1 p.2.1, by
-    have : Continuous (fun p : 𝕀 × K => ((p.1, p.2.1) : 𝕀 × T)) := by fun_prop
-    exact hc.comp_continuous this fun p => ⟨mem_univ _, p.2.2⟩⟩
-  obtain ⟨g, hg, -⟩ := exists_log_of_homotopy H' (fun a => h0 a a.2)
-    (fun p => hne p.1 p.2 p.2.2)
+  let H' : C(𝕀 × K, ℂ) := ⟨fun p => H p.1 p.2.val, by
+    have : Continuous (fun p : 𝕀 × K => ((p.1, p.2.val) : 𝕀 × T)) := by fun_prop
+    exact hc.comp_continuous this fun p => ⟨mem_univ _, p.2.property⟩⟩
+  obtain ⟨g, hg, -⟩ := exists_log_of_homotopy H' (fun a => h0 a a.property)
+    (fun p => hne p.1 p.2 p.2.property)
   exact ⟨⟨fun x => g (1, x), by fun_prop⟩, fun x => (hg (1, x)).symm⟩
 
 /-- A nonvanishing continuous function on a real vector space has a logarithm: contract the space
@@ -182,7 +182,7 @@ theorem hasLogOn_univ_of_ne_zero {E : Type u} [NormedAddCommGroup E] [NormedSpac
 theorem hasLogOn_unitInterval {f : 𝕀 → ℂ} (hf : Continuous f) (hne : ∀ t, f t ≠ 0) :
     HasLogOn (univ : Set 𝕀) f := by
   have h := hasLogOn_of_homotopy (K := (univ : Set 𝕀))
-    (fun t x => f (⟨(t : ℝ) * x, unitInterval.mul_mem t.2 x.2⟩ : 𝕀) / f 0)
+    (fun t x => f (⟨(t : ℝ) * x, unitInterval.mul_mem t.property x.property⟩ : 𝕀) / f 0)
     (by apply Continuous.continuousOn; fun_prop)
     (fun x _ => by simp [hne 0]) (fun t x _ => div_ne_zero (hne _) (hne 0))
   have h2 := h.mul (hasLogOn_const (hne 0))
@@ -193,9 +193,9 @@ theorem hasLogOn_unitInterval {f : 𝕀 → ℂ} (hf : Continuous f) (hne : ∀ 
 interval. -/
 theorem hasLogOn_of_arc {L : Set T} (φ : 𝕀 ≃ₜ L) {f : T → ℂ} (hf : ContinuousOn f L)
     (hne : ∀ x ∈ L, f x ≠ 0) : HasLogOn L f := by
-  have hcont : Continuous fun t : 𝕀 => f (φ t).1 :=
-    hf.comp_continuous (by fun_prop) fun t => (φ t).2
-  obtain ⟨g, hg, hfg⟩ := hasLogOn_unitInterval hcont fun t => hne _ (φ t).2
+  have hcont : Continuous fun t : 𝕀 => f (φ t).val :=
+    hf.comp_continuous (by fun_prop) fun t => (φ t).property
+  obtain ⟨g, hg, hfg⟩ := hasLogOn_unitInterval hcont fun t => hne _ (φ t).property
   rw [hasLogOn_iff_subtype]
   refine ⟨⟨fun x => g (φ.symm x), ?_⟩, fun x => ?_⟩
   · exact (continuousOn_univ.mp hg).comp φ.symm.continuous
@@ -217,7 +217,7 @@ theorem hasLogOn_image {T' : Type*} [TopologicalSpace T'] [T2Space T'] {K : Set 
   rw [hasLogOn_iff_subtype]
   refine ⟨⟨fun y => l (e.symm y), by fun_prop⟩, fun y => ?_⟩
   have h1 := hl (e.symm y)
-  have h2 : g (e.symm y).1 = y.1 := congr_arg Subtype.val (e.apply_symm_apply y)
+  have h2 : g (e.symm y).val = y.val := congr_arg Subtype.val (e.apply_symm_apply y)
   rw [← h2]
   exact h1
 

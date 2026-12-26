@@ -562,7 +562,7 @@ theorem realFourierModeFin_projectionExpansion_fourierCoeff (N : ℕ)
     have hlpos : l = representativeFrequency q := by
       calc
         l = pairFrequency (frequencyPair l) := (pairFrequency_frequencyPair l).symm
-        _ = pairFrequency q.1 := rfl
+        _ = pairFrequency q.val := rfl
         _ = representativeFrequency q := rfl
     rw [hlpos]
     exact realFourierModeFin_projectionExpansion_fourierCoeff_positive N hf q
@@ -571,8 +571,8 @@ theorem realFourierModeFin_projectionExpansion_fourierCoeff (N : ℕ)
     have hlneg : l = -representativeFrequency q := by
       calc
         l = pairFrequency (frequencyPair l) := (pairFrequency_frequencyPair l).symm
-        _ = pairFrequency (-q.1) := by simp [q]
-        _ = -pairFrequency q.1 := pairFrequency_neg q.1
+        _ = pairFrequency (-q.val) := by simp [q]
+        _ = -pairFrequency q.val := pairFrequency_neg q.val
         _ = -representativeFrequency q := rfl
     rw [hlneg]
     exact realFourierModeFin_projectionExpansion_fourierCoeff_negative N hf q

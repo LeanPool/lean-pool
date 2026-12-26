@@ -396,12 +396,12 @@ def sepIndex : Type u :=
 open Classical in
 /-- One old position separating a pair of distinct cuts. -/
 noncomputable def sepAt (p : C.sepIndex) : I :=
-  Classical.choose (C.exists_separator p.2.2.2)
+  Classical.choose (C.exists_separator p.property.2.2)
 
 open Classical in
 theorem sepAt_spec (p : C.sepIndex) :
-    (C.old (C.sepAt p) < p.1.1) ≠ (C.old (C.sepAt p) < p.1.2) :=
-  Classical.choose_spec (C.exists_separator p.2.2.2)
+    (C.old (C.sepAt p) < p.val.1) ≠ (C.old (C.sepAt p) < p.val.2) :=
+  Classical.choose_spec (C.exists_separator p.property.2.2)
 
 open Classical in
 /-- Images of the chosen separators. -/
@@ -445,9 +445,9 @@ open Classical in
 theorem anchorSide_card_le (x : J) :
     #(C.anchorLeft x) ≤ #C.anchors ∧ #(C.anchorRight x) ≤ #C.anchors := by
   refine ⟨mk_le_of_injective (f := fun a : C.anchorLeft x =>
-      (⟨C.old a.1, a.2.1⟩ : C.anchors)) ?_,
+      (⟨C.old a.val, a.property.1⟩ : C.anchors)) ?_,
     mk_le_of_injective (f := fun a : C.anchorRight x =>
-      (⟨C.old a.1, a.2.1⟩ : C.anchors)) ?_⟩
+      (⟨C.old a.val, a.property.1⟩ : C.anchors)) ?_⟩
   · intro a b h
     exact Subtype.ext (C.old.injective (congrArg Subtype.val h))
   · intro a b h
@@ -477,8 +477,8 @@ theorem slot_of_inAnchor {x : J} (hx : x ∈ C.unshared) {z : I}
 open Classical in
 /-- The cut setoid of a set of positions, over the whole old order. -/
 def cutSetoid (S : Set J) : Setoid S where
-  r x y := C.SameCut x.1 y.1
-  iseqv := ⟨fun x => C.sameCut_refl x.1, fun h => C.sameCut_symm h,
+  r x y := C.SameCut x.val y.val
+  iseqv := ⟨fun x => C.sameCut_refl x.val, fun h => C.sameCut_symm h,
     fun h₁ h₂ => C.sameCut_trans h₁ h₂⟩
 
 open Classical in
@@ -506,7 +506,7 @@ theorem exists_regionPoint_step {η : Cardinal.{u}} (hη : ℵ₀ ≤ η)
     (prev : ∀ j : κIndex, j < i → I)
     (hprev : ∀ j (hj : j < i), C.InAnchorSlot x (prev j hj)) :
     ∃ z : I, C.RegionPointSpec x i prev z := by
-  let prevFun : {j : κIndex // j < i} → I := fun j => prev j.1 j.2
+  let prevFun : {j : κIndex // j < i} → I := fun j => prev j.val j.property
   let L : Set I := C.anchorLeft x ∪ Set.range prevFun
   let R : Set I := C.anchorRight x
   have hL : #L ≤ η := by
@@ -523,7 +523,7 @@ theorem exists_regionPoint_step {η : Cardinal.{u}} (hη : ℵ₀ ≤ η)
     rcases ha with ha | ha
     · exact (C.old.lt_iff_lt).mp (lt_trans ha.2 hb.2)
     · rcases ha with ⟨j, rfl⟩
-      exact (hprev j.1 j.2).belowRight b hb
+      exact (hprev j.val j.property).belowRight b hb
   obtain ⟨z, hzL, hzR⟩ := hfill L R hL hR hLR
   refine ⟨z, ?_, ?_⟩
   · refine ⟨fun a ha => hzL a (Or.inl ha), fun b hb => hzR b hb⟩
@@ -578,7 +578,7 @@ noncomputable def patternCarrier (x : J) : Set J := C.anchors ∪ C.clusterAt x
 open Classical in
 /-- The anchor indices, as an order embedding into the pattern carrier. -/
 def anchorIncl (x : J) : C.anchorIdx ↪o ↥(C.patternCarrier x) :=
-  OrderEmbedding.ofStrictMono (fun i => ⟨C.old i.1, Or.inl i.2⟩) fun _a _b hab =>
+  OrderEmbedding.ofStrictMono (fun i => ⟨C.old i.val, Or.inl i.property⟩) fun _a _b hab =>
     Subtype.coe_lt_coe.mp
       ((C.old.lt_iff_lt).mpr (Subtype.coe_lt_coe.mpr hab))
 
@@ -590,7 +590,7 @@ theorem anchor_card_le {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hsup : #C.supp
     (mk_le_mk_of_subset (fun _ hx => mem_of_mem_inter_left hx)).trans hsup
   have hidx : #C.sepIndex ≤ σ := by
     let f : C.sepIndex → C.support × C.support := fun p =>
-      (⟨p.1.1, p.2.1.1⟩, ⟨p.1.2, p.2.2.1.1⟩)
+      (⟨p.val.1, p.property.1.1⟩, ⟨p.val.2, p.property.2.1.1⟩)
     have hinj : Function.Injective f := by
       intro p q h
       apply Subtype.ext
@@ -614,7 +614,7 @@ theorem anchor_card_le {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hsup : #C.supp
 open Classical in
 theorem anchorIdx_card_le {σ κ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hκ : ℵ₀ ≤ κ)
     (hsup : #C.support ≤ σ) : #C.anchorIdx ≤ σ + κ := by
-  have hinj : Function.Injective (fun i : C.anchorIdx => (⟨C.old i.1, i.2⟩ : C.anchors)) :=
+  have hinj : Function.Injective (fun i : C.anchorIdx => (⟨C.old i.val, i.property⟩ : C.anchors)) :=
     fun a b h => Subtype.ext (C.old.injective (congrArg Subtype.val h))
   have hpre : #C.anchorIdx ≤ #C.anchors := mk_le_of_injective hinj
   have hAnch : #C.anchors ≤ σ + ℵ₀ := C.anchor_card_le hσ hsup
@@ -632,10 +632,10 @@ theorem clusterAt_card_le {σ κ : Cardinal.{u}} (_hσ : ℵ₀ ≤ σ) (_hκ : 
 
 open Classical in
 theorem mem_range_anchorIncl {x : J} {z : ↥(C.patternCarrier x)} :
-    z ∈ Set.range (⇑(C.anchorIncl x)) ↔ z.1 ∈ C.anchors := by
+    z ∈ Set.range (⇑(C.anchorIncl x)) ↔ z.val ∈ C.anchors := by
   constructor
   · rintro ⟨i, rfl⟩
-    exact i.2
+    exact i.property
   · intro hz
     obtain ⟨i, hi⟩ := C.exists_old_index hz
     have hiMem : C.old i ∈ C.anchors := by simpa [hi] using hz
@@ -644,9 +644,9 @@ theorem mem_range_anchorIncl {x : J} {z : ↥(C.patternCarrier x)} :
 
 open Classical in
 theorem patternAdded_subset_cluster {x : J} {z : ↥(C.patternCarrier x)}
-    (hz : z ∉ Set.range (⇑(C.anchorIncl x))) : z.1 ∈ C.clusterAt x := by
-  have hnot : z.1 ∉ C.anchors := fun ha => hz ((C.mem_range_anchorIncl).mpr ha)
-  rcases z.2 with h | h
+    (hz : z ∉ Set.range (⇑(C.anchorIncl x))) : z.val ∈ C.clusterAt x := by
+  have hnot : z.val ∉ C.anchors := fun ha => hz ((C.mem_range_anchorIncl).mpr ha)
+  rcases z.property with h | h
   · exact absurd h hnot
   · exact h
 
@@ -656,7 +656,7 @@ theorem patternAdded_card_le {σ κ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hκ :
     #(Set.diff Set.univ (Set.range (⇑(C.anchorIncl x)))) ≤ σ + κ := by
   let emb := C.anchorIncl x
   let f : ↥(Set.diff Set.univ (Set.range (⇑emb))) → C.clusterAt x := fun z =>
-    ⟨z.1.1, C.patternAdded_subset_cluster z.2.2⟩
+    ⟨z.val.val, C.patternAdded_subset_cluster z.property.2⟩
   have hinj : Function.Injective f := by
     intro a b h
     apply Subtype.ext
@@ -1044,7 +1044,7 @@ def addedPair (z : {p : Pos κIndex Cluster Left Right // p ∉ Set.range includ
 open Classical in
 omit [LinearOrder κIndex] [LinearOrder Cluster] [LinearOrder Left] [LinearOrder Right] in
 theorem addedPair_eq (z : {p : Pos κIndex Cluster Left Right // p ∉ Set.range includeOld}) :
-    z.1 = Pos.copy (addedPair z).1 (addedPair z).2 := by
+    z.val = Pos.copy (addedPair z).1 (addedPair z).2 := by
   cases z with
   | mk p hp =>
     cases p with
@@ -1060,12 +1060,12 @@ theorem patternAdded_card_le :
       #κIndex * #Cluster := by
   let f : ↥(Set.diff Set.univ (Set.range (⇑(includeEmb :
       Old κIndex Left Right ↪o Pos κIndex Cluster Left Right)))) → κIndex × Cluster :=
-    fun z => addedPair ⟨z.1, z.2.2⟩
+    fun z => addedPair ⟨z.val, z.property.2⟩
   have hinj : Function.Injective f := by
     intro z₁ z₂ h
     apply Subtype.ext
-    have h₁ := addedPair_eq ⟨z₁.1, z₁.2.2⟩
-    have h₂ := addedPair_eq ⟨z₂.1, z₂.2.2⟩
+    have h₁ := addedPair_eq ⟨z₁.val, z₁.property.2⟩
+    have h₂ := addedPair_eq ⟨z₂.val, z₂.property.2⟩
     rw [h₁, h₂]
     exact congrArg (fun q : κIndex × Cluster => Pos.copy q.1 q.2) h
   have hprod : #(κIndex × Cluster) = #κIndex * #Cluster := by simp [mk_prod]
@@ -1117,7 +1117,7 @@ theorem infra_69_copy_cluster {I J : Type u} [LinearOrder I] [LinearOrder J]
       (∀ i, IsConvexRegion (region i)) ∧
       (∀ i j, i ≠ j → Disjoint (region i) (region j)) ∧
       (∀ i y (a : C.anchorIdx),
-        (a.1 < copy i y ↔ C.old a.1 < x) ∧ (copy i y < a.1 ↔ x < C.old a.1)) := by
+        (a.val < copy i y ↔ C.old a.val < x) ∧ (copy i y < a.val ↔ x < C.old a.val)) := by
   classical
   obtain ⟨hAnch, hCl, _⟩ := infra_69_richness_arity C hσ hκ hsup x hx
   have hη : ℵ₀ ≤ σ + κ := hσ.trans (self_le_add_right σ κ)
@@ -1135,22 +1135,22 @@ theorem infra_69_copy_cluster {I J : Type u} [LinearOrder I] [LinearOrder J]
     infra_69_disjoint_regions C hη hκle hanchors hfill hx κIndex hκI
   let p : κIndex → I := C.regionPoint hfill x
   have hp_spec := fun i => C.regionPoint_spec hη hanchors hidx hfill x i
-  let Left := {a : C.anchorIdx // C.old a.1 < x}
-  let Right := {a : C.anchorIdx // x < C.old a.1}
+  let Left := {a : C.anchorIdx // C.old a.val < x}
+  let Right := {a : C.anchorIdx // x < C.old a.val}
   let Cluster := ↥(C.clusterAt x)
   let oldPoint : SupportCopy.Old κIndex Left Right → I
-    | .left a => a.1.1
+    | .left a => a.val.val
     | .seed i => p i
-    | .right b => b.1.1
-  have hleft_p : ∀ a : Left, ∀ i, a.1.1 < p i := by
+    | .right b => b.val.val
+  have hleft_p : ∀ a : Left, ∀ i, a.val.val < p i := by
     intro a i
-    exact (hp_spec i).slot.aboveLeft a.1.1 ⟨a.1.2, a.2⟩
-  have hp_right : ∀ i, ∀ b : Right, p i < b.1.1 := by
+    exact (hp_spec i).slot.aboveLeft a.val.val ⟨a.val.property, a.property⟩
+  have hp_right : ∀ i, ∀ b : Right, p i < b.val.val := by
     intro i b
-    exact (hp_spec i).slot.belowRight b.1.1 ⟨b.1.2, b.2⟩
-  have hleft_right : ∀ a : Left, ∀ b : Right, a.1.1 < b.1.1 := by
+    exact (hp_spec i).slot.belowRight b.val.val ⟨b.val.property, b.property⟩
+  have hleft_right : ∀ a : Left, ∀ b : Right, a.val.val < b.val.val := by
     intro a b
-    exact (C.old.lt_iff_lt).1 (lt_trans a.2 b.2)
+    exact (C.old.lt_iff_lt).1 (lt_trans a.property b.property)
   have hp_mono : StrictMono p := fun i j hij => (hp_spec j).abovePrev i hij
   have hold : StrictMono oldPoint :=
     SupportCopy.oldPoint_strictMono oldPoint
@@ -1162,9 +1162,9 @@ theorem infra_69_copy_cluster {I J : Type u} [LinearOrder I] [LinearOrder J]
       (fun a b h => Subtype.coe_lt_coe.mp (Subtype.coe_lt_coe.mp h))
   let fEmb : SupportCopy.Old κIndex Left Right ↪o I :=
     OrderEmbedding.ofStrictMono oldPoint hold
-  have hinjL : Function.Injective (fun a : Left => (a.1 : C.anchorIdx)) :=
+  have hinjL : Function.Injective (fun a : Left => (a.val : C.anchorIdx)) :=
     fun a b h => Subtype.ext h
-  have hinjR : Function.Injective (fun a : Right => (a.1 : C.anchorIdx)) :=
+  have hinjR : Function.Injective (fun a : Right => (a.val : C.anchorIdx)) :=
     fun a b h => Subtype.ext h
   have hLcard : #Left ≤ σ + κ := (mk_le_of_injective hinjL).trans hAnch
   have hRcard : #Right ≤ σ + κ := (mk_le_of_injective hinjR).trans hAnch
@@ -1212,9 +1212,9 @@ theorem infra_69_copy_cluster {I J : Type u} [LinearOrder I] [LinearOrder J]
         SupportCopy.Pos.copy j z :=
       SupportCopy.encode_copy_lt_copy.mpr (Or.inl hij)
     exact (g.lt_iff_lt).2 hlt
-  have hanchor : ∀ i y (a : C.anchorIdx), a.1 < copyFun i y ↔ C.old a.1 < x := by
+  have hanchor : ∀ i y (a : C.anchorIdx), a.val < copyFun i y ↔ C.old a.val < x := by
     intro i y a
-    rcases lt_trichotomy (C.old a.1) x with hL | heq | hR
+    rcases lt_trichotomy (C.old a.val) x with hL | heq | hR
     · let al : Left := ⟨a, hL⟩
       have henc :
           (SupportCopy.includeEmb (SupportCopy.Old.left al) :
@@ -1225,9 +1225,9 @@ theorem infra_69_copy_cluster {I J : Type u} [LinearOrder I] [LinearOrder J]
         have hlt : g (SupportCopy.includeEmb (SupportCopy.Old.left al)) < copyFun i y :=
           (g.lt_iff_lt).2 henc
         simpa [hgo (SupportCopy.Old.left al)] using hlt
-      have hcoe : oldPoint (SupportCopy.Old.left al) = a.1 := rfl
+      have hcoe : oldPoint (SupportCopy.Old.left al) = a.val := rfl
       exact iff_of_true (by simpa [hcoe] using hpt) hL
-    · exact absurd heq (fun h => hx.2 ⟨a.1, h⟩)
+    · exact absurd heq (fun h => hx.2 ⟨a.val, h⟩)
     · let ar : Right := ⟨a, hR⟩
       have henc : (SupportCopy.Pos.copy i y : SupportCopy.Pos κIndex Cluster Left Right) <
           SupportCopy.includeEmb (SupportCopy.Old.right ar) :=
@@ -1236,16 +1236,16 @@ theorem infra_69_copy_cluster {I J : Type u} [LinearOrder I] [LinearOrder J]
         have hlt : copyFun i y < g (SupportCopy.includeEmb (SupportCopy.Old.right ar)) :=
           (g.lt_iff_lt).2 henc
         simpa [hgo (SupportCopy.Old.right ar)] using hlt
-      have hcoe : oldPoint (SupportCopy.Old.right ar) = a.1 := rfl
+      have hcoe : oldPoint (SupportCopy.Old.right ar) = a.val := rfl
       exact iff_of_false (by
-        have : copyFun i y < a.1 := by simpa [hcoe] using hpt
+        have : copyFun i y < a.val := by simpa [hcoe] using hpt
         exact not_lt_of_gt this) (not_lt_of_gt hR)
-  have hanchorR : ∀ i y (a : C.anchorIdx), copyFun i y < a.1 ↔ x < C.old a.1 := by
+  have hanchorR : ∀ i y (a : C.anchorIdx), copyFun i y < a.val ↔ x < C.old a.val := by
     intro i y a
-    rcases lt_trichotomy (C.old a.1) x with hL | heq | hR
-    · have hlt : a.1 < copyFun i y := (hanchor i y a).mpr hL
+    rcases lt_trichotomy (C.old a.val) x with hL | heq | hR
+    · have hlt : a.val < copyFun i y := (hanchor i y a).mpr hL
       exact iff_of_false (not_lt_of_gt hlt) (not_lt_of_gt hL)
-    · exact absurd heq (fun h => hx.2 ⟨a.1, h⟩)
+    · exact absurd heq (fun h => hx.2 ⟨a.val, h⟩)
     · let ar : Right := ⟨a, hR⟩
       have henc : (SupportCopy.Pos.copy i y : SupportCopy.Pos κIndex Cluster Left Right) <
           SupportCopy.includeEmb (SupportCopy.Old.right ar) :=
@@ -1254,7 +1254,7 @@ theorem infra_69_copy_cluster {I J : Type u} [LinearOrder I] [LinearOrder J]
         have hlt : copyFun i y < g (SupportCopy.includeEmb (SupportCopy.Old.right ar)) :=
           (g.lt_iff_lt).2 henc
         simpa [hgo (SupportCopy.Old.right ar)] using hlt
-      have hcoe : oldPoint (SupportCopy.Old.right ar) = a.1 := rfl
+      have hcoe : oldPoint (SupportCopy.Old.right ar) = a.val := rfl
       exact iff_of_true (by simpa [hcoe] using hpt) hR
   have hcopySlot : ∀ i y, copyFun i y ∈ C.slotCarrier x := by
     intro i y u hu
@@ -1306,7 +1306,7 @@ theorem clusterRepPoint_spec (q : C.Cluster) : C.clusterMk (C.clusterRepPoint q)
 
 open Classical in
 /-- Its position in the placement order. -/
-noncomputable def clusterRep (q : C.Cluster) : J := (C.clusterRepPoint q).1
+noncomputable def clusterRep (q : C.Cluster) : J := (C.clusterRepPoint q).val
 
 open Classical in
 theorem clusterRep_injective : Function.Injective C.clusterRep := by
@@ -1325,40 +1325,40 @@ theorem cluster_lt_iff {q₁ q₂ : C.Cluster} : q₁ < q₂ ↔ C.clusterRep q�
 open Classical in
 /-- An anchor lies strictly between two unshared points of different cuts, with the left
 point first. -/
-theorem exists_anchor_between {y z : C.unshared} (hlt : y.1 < z.1)
-    (hcut : ¬ C.SameCut y.1 z.1) :
-    ∃ a : C.anchorIdx, y.1 < C.old a.1 ∧ C.old a.1 < z.1 := by
-  let p : C.sepIndex := ⟨(y.1, z.1), y.2, z.2, hcut⟩
+theorem exists_anchor_between {y z : C.unshared} (hlt : y.val < z.val)
+    (hcut : ¬ C.SameCut y.val z.val) :
+    ∃ a : C.anchorIdx, y.val < C.old a.val ∧ C.old a.val < z.val := by
+  let p : C.sepIndex := ⟨(y.val, z.val), y.property, z.property, hcut⟩
   have hspec := C.sepAt_spec p
   have ha : C.old (C.sepAt p) ∈ C.anchors := Or.inr ⟨p, rfl⟩
   let a : C.anchorIdx := ⟨C.sepAt p, ha⟩
-  have hyne : y.1 ≠ C.old a.1 := fun h => y.2.2 ⟨a.1, h.symm⟩
-  by_cases hy : C.old a.1 < y.1
-  · have hnot : ¬ C.old a.1 < z.1 := by
+  have hyne : y.val ≠ C.old a.val := fun h => y.property.2 ⟨a.val, h.symm⟩
+  by_cases hy : C.old a.val < y.val
+  · have hnot : ¬ C.old a.val < z.val := by
       intro hz
       exact hspec (propext (iff_of_true hy hz))
     exact absurd (hy.trans (hlt.trans_le (le_of_not_gt hnot))) (lt_irrefl _)
-  · have hy' : y.1 < C.old a.1 := lt_of_le_of_ne (le_of_not_gt hy) hyne
-    have hz : C.old a.1 < z.1 := by
+  · have hy' : y.val < C.old a.val := lt_of_le_of_ne (le_of_not_gt hy) hyne
+    have hz : C.old a.val < z.val := by
       by_contra hnot
       exact hspec (propext (iff_of_false hy hnot))
     exact ⟨a, hy', hz⟩
 
 open Classical in
 /-- Distinct cuts are separated by an anchor, so the left cut lies entirely left of the right. -/
-theorem cluster_points_lt {y z : C.unshared} (hlt : y.1 < z.1)
+theorem cluster_points_lt {y z : C.unshared} (hlt : y.val < z.val)
     (hcut : C.clusterMk y ≠ C.clusterMk z) (y' z' : C.unshared)
     (hy : C.clusterMk y' = C.clusterMk y) (hz : C.clusterMk z' = C.clusterMk z) :
-    y'.1 < z'.1 := by
-  have hne : ¬ C.SameCut y.1 z.1 := fun hsame => hcut (Quotient.sound hsame)
+    y'.val < z'.val := by
+  have hne : ¬ C.SameCut y.val z.val := fun hsame => hcut (Quotient.sound hsame)
   obtain ⟨a, hyl, hzr⟩ := C.exists_anchor_between hlt hne
-  have hyS : C.SameCut y'.1 y.1 := Quotient.exact hy
-  have hzS : C.SameCut z'.1 z.1 := Quotient.exact hz
-  have hnoty : ¬ C.old a.1 < y.1 := not_lt_of_gt hyl
-  have hnoty' : ¬ C.old a.1 < y'.1 := fun h => hnoty ((hyS a.1).mp h)
-  have hy' : y'.1 < C.old a.1 := by
-    exact lt_of_le_of_ne (le_of_not_gt hnoty') (fun h => y'.2.2 ⟨a.1, h.symm⟩)
-  exact hy'.trans ((hzS a.1).mpr hzr)
+  have hyS : C.SameCut y'.val y.val := Quotient.exact hy
+  have hzS : C.SameCut z'.val z.val := Quotient.exact hz
+  have hnoty : ¬ C.old a.val < y.val := not_lt_of_gt hyl
+  have hnoty' : ¬ C.old a.val < y'.val := fun h => hnoty ((hyS a.val).mp h)
+  have hy' : y'.val < C.old a.val := by
+    exact lt_of_le_of_ne (le_of_not_gt hnoty') (fun h => y'.property.2 ⟨a.val, h.symm⟩)
+  exact hy'.trans ((hzS a.val).mpr hzr)
 
 open Classical in
 theorem clusterMk_mono : Monotone C.clusterMk := by
@@ -1375,7 +1375,7 @@ theorem clusterMk_mono : Monotone C.clusterMk := by
 
 open Classical in
 theorem unshared_lt_of_cluster_lt {y z : C.unshared} (h : C.clusterMk y < C.clusterMk z) :
-    y.1 < z.1 := by
+    y.val < z.val := by
   have hrep : C.clusterRep (C.clusterMk y) < C.clusterRep (C.clusterMk z) :=
     C.cluster_lt_iff.mp h
   exact C.cluster_points_lt
@@ -1396,7 +1396,7 @@ structure ChartOffHit (I J : Type u) [LinearOrder I] [LinearOrder J] where
   copy : C.unshared ↪o I
   /-- Both sides of the anchor comparison, as exported by `infra_69_copy_cluster`. -/
   hslot : ∀ (y : C.unshared) (a : C.anchorIdx),
-    (a.1 < copy y ↔ C.old a.1 < y.1) ∧ (copy y < a.1 ↔ y.1 < C.old a.1)
+    (a.val < copy y ↔ C.old a.val < y.val) ∧ (copy y < a.val ↔ y.val < C.old a.val)
   /-- The part of the index order reserved for each cluster of the chart. -/
   region : C.Cluster → Set I
   copy_mem : ∀ y, (copy y : I) ∈ region (C.clusterMk y)
@@ -1433,10 +1433,10 @@ open Classical in
 def embCopy : H.C.unshared ↪o J := H.copy.trans H.C.old
 
 open Classical in
-@[simp] theorem embCl_apply (c : H.C.unshared) : H.embCl c = c.1 := rfl
+@[simp] theorem embCl_apply (c : H.C.unshared) : H.embCl c = c.val := rfl
 
 open Classical in
-@[simp] theorem embParm_apply (p : H.Parm) : H.embParm p = H.C.old p.1 := rfl
+@[simp] theorem embParm_apply (p : H.Parm) : H.embParm p = H.C.old p.val := rfl
 
 open Classical in
 @[simp] theorem embCopy_apply (c : H.C.unshared) : H.embCopy c = H.C.old (H.copy c) := rfl
@@ -1445,48 +1445,48 @@ open Classical in
 theorem disjCl (c : H.C.unshared) (p : H.Parm) : H.embCl c ≠ H.embParm p := by
   intro h
   rw [embCl_apply, embParm_apply] at h
-  exact c.2.2 ⟨p.1, h.symm⟩
+  exact c.property.2 ⟨p.val, h.symm⟩
 
 open Classical in
 theorem disjCopy (c : H.C.unshared) (p : H.Parm) : H.embCopy c ≠ H.embParm p := by
   intro h
-  have hidx : H.copy c = p.1 := H.C.old.injective (by
+  have hidx : H.copy c = p.val := H.C.old.injective (by
     rw [← embCopy_apply, ← embParm_apply]; exact h)
-  rcases p.2 with hq | ha
+  rcases p.property with hq | ha
   · exact (Set.disjoint_left.mp (H.query_off (H.C.clusterMk c)) hq) (hidx ▸ H.copy_mem c)
-  · let a : H.C.anchorIdx := ⟨p.1, ha⟩
+  · let a : H.C.anchorIdx := ⟨p.val, ha⟩
     have hslot := H.hslot c a
-    have hnotL : ¬ a.1 < H.copy c := by
+    have hnotL : ¬ a.val < H.copy c := by
       rw [← hidx]
       exact lt_irrefl _
-    have hnotR : ¬ H.copy c < a.1 := by
+    have hnotR : ¬ H.copy c < a.val := by
       rw [hidx]
       exact lt_irrefl _
-    have hnot1 : ¬ H.C.old a.1 < c.1 := fun hlt => hnotL (hslot.1.mpr hlt)
-    have hnot2 : ¬ c.1 < H.C.old a.1 := fun hlt => hnotR (hslot.2.mpr hlt)
-    have heq : c.1 = H.C.old a.1 := by
-      rcases lt_trichotomy c.1 (H.C.old a.1) with hlt | heq | hgt
+    have hnot1 : ¬ H.C.old a.val < c.val := fun hlt => hnotL (hslot.1.mpr hlt)
+    have hnot2 : ¬ c.val < H.C.old a.val := fun hlt => hnotR (hslot.2.mpr hlt)
+    have heq : c.val = H.C.old a.val := by
+      rcases lt_trichotomy c.val (H.C.old a.val) with hlt | heq | hgt
       · exact absurd hlt hnot2
       · exact heq
       · exact absurd hgt hnot1
-    exact c.2.2 ⟨a.1, heq.symm⟩
+    exact c.property.2 ⟨a.val, heq.symm⟩
 
 open Classical in
 theorem blockOrig {c₁ c₂ : H.C.unshared} (hs : H.C.clusterMk c₁ = H.C.clusterMk c₂)
     (p : H.Parm) :
     H.embParm p < H.embCl c₁ ↔ H.embParm p < H.embCl c₂ := by
-  have hcut : H.C.SameCut c₁.1 c₂.1 := Quotient.exact hs
-  simpa [embParm_apply, embCl_apply] using hcut p.1
+  have hcut : H.C.SameCut c₁.val c₂.val := Quotient.exact hs
+  simpa [embParm_apply, embCl_apply] using hcut p.val
 
 open Classical in
-theorem point_lt_anchor_iff (c : H.C.unshared) (p : H.Parm) (_ha : H.C.old p.1 ∈ H.C.anchors) :
-    c.1 < H.C.old p.1 ↔ ¬ H.C.old p.1 < c.1 := by
+theorem point_lt_anchor_iff (c : H.C.unshared) (p : H.Parm) (_ha : H.C.old p.val ∈ H.C.anchors) :
+    c.val < H.C.old p.val ↔ ¬ H.C.old p.val < c.val := by
   constructor
   · exact fun h => not_lt_of_gt h
   · intro hnot
-    rcases lt_trichotomy c.1 (H.C.old p.1) with hlt | heq | hgt
+    rcases lt_trichotomy c.val (H.C.old p.val) with hlt | heq | hgt
     · exact hlt
-    · exact (c.2.2 ⟨p.1, heq.symm⟩).elim
+    · exact (c.property.2 ⟨p.val, heq.symm⟩).elim
     · exact absurd hgt hnot
 
 open Classical in
@@ -1494,7 +1494,7 @@ theorem blockCopy {c₁ c₂ : H.C.unshared} (hs : H.C.clusterMk c₁ = H.C.clus
     (p : H.Parm) :
     H.embParm p < H.embCopy c₁ ↔ H.embParm p < H.embCopy c₂ := by
   simp only [embParm_apply, embCopy_apply, H.C.old.lt_iff_lt]
-  rcases p.2 with hq | ha
+  rcases p.property with hq | ha
   · have hmem₁ : H.copy c₁ ∈ H.region (H.C.clusterMk c₁) := H.copy_mem c₁
     have hmem₂ : H.copy c₂ ∈ H.region (H.C.clusterMk c₁) := by
       simpa [hs] using H.copy_mem c₂
@@ -1503,27 +1503,27 @@ theorem blockCopy {c₁ c₂ : H.C.unshared} (hs : H.C.clusterMk c₁ = H.C.clus
       by_contra hnot
       rcases lt_or_eq_of_le (le_of_not_gt hnot) with h2 | heq
       · exact (Set.disjoint_left.mp (H.query_off (H.C.clusterMk c₁)) hq)
-          (H.convex _ (H.copy c₂) hmem₂ (H.copy c₁) hmem₁ p.1 (le_of_lt h2) (le_of_lt hlt))
+          (H.convex _ (H.copy c₂) hmem₂ (H.copy c₁) hmem₁ p.val (le_of_lt h2) (le_of_lt hlt))
       · exact (Set.disjoint_left.mp (H.query_off (H.C.clusterMk c₁)) hq) (heq.symm ▸ hmem₂)
     · intro hlt
       by_contra hnot
       rcases lt_or_eq_of_le (le_of_not_gt hnot) with h1 | heq
       · exact (Set.disjoint_left.mp (H.query_off (H.C.clusterMk c₁)) hq)
-          (H.convex _ (H.copy c₁) hmem₁ (H.copy c₂) hmem₂ p.1 (le_of_lt h1) (le_of_lt hlt))
+          (H.convex _ (H.copy c₁) hmem₁ (H.copy c₂) hmem₂ p.val (le_of_lt h1) (le_of_lt hlt))
       · exact (Set.disjoint_left.mp (H.query_off (H.C.clusterMk c₁)) hq) (heq.symm ▸ hmem₁)
-  · let a : H.C.anchorIdx := ⟨p.1, ha⟩
-    have hcut : H.C.SameCut c₁.1 c₂.1 := Quotient.exact hs
-    have hside : c₁.1 < H.C.old p.1 ↔ c₂.1 < H.C.old p.1 := by
-      rw [H.point_lt_anchor_iff c₁ p ha, H.point_lt_anchor_iff c₂ p ha, hcut p.1]
-    have hflip (c : H.C.unshared) : H.C.old p.1 < c.1 ↔ ¬ c.1 < H.C.old p.1 := by
+  · let a : H.C.anchorIdx := ⟨p.val, ha⟩
+    have hcut : H.C.SameCut c₁.val c₂.val := Quotient.exact hs
+    have hside : c₁.val < H.C.old p.val ↔ c₂.val < H.C.old p.val := by
+      rw [H.point_lt_anchor_iff c₁ p ha, H.point_lt_anchor_iff c₂ p ha, hcut p.val]
+    have hflip (c : H.C.unshared) : H.C.old p.val < c.val ↔ ¬ c.val < H.C.old p.val := by
       constructor
       · exact fun h => not_lt_of_gt h
       · intro hnot
-        rcases lt_trichotomy (H.C.old p.1) c.1 with hlt | heq | hgt
+        rcases lt_trichotomy (H.C.old p.val) c.val with hlt | heq | hgt
         · exact hlt
-        · exact (c.2.2 ⟨p.1, heq⟩).elim
+        · exact (c.property.2 ⟨p.val, heq⟩).elim
         · exact absurd hgt hnot
-    have horig : H.C.old p.1 < c₁.1 ↔ H.C.old p.1 < c₂.1 :=
+    have horig : H.C.old p.val < c₁.val ↔ H.C.old p.val < c₂.val :=
       (hflip c₁).trans (hside.not.trans (hflip c₂).symm)
     exact (H.hslot c₁ a).1.trans (horig.trans (H.hslot c₂ a).1.symm)
 
@@ -1534,40 +1534,40 @@ theorem stable (c₁ c₂ : H.C.unshared) (p : H.Parm)
     (hcross : (H.embParm p < H.embCl c₁) ≠ (H.embParm p < H.embCopy c₁))
     (hne : H.C.clusterMk c₁ ≠ H.C.clusterMk c₂) :
     H.embParm p < H.embCl c₂ ↔ H.embParm p < H.embCopy c₂ := by
-  have hcross' : (H.C.old p.1 < c₁.1) ≠ (p.1 < H.copy c₁) := by
+  have hcross' : (H.C.old p.val < c₁.val) ≠ (p.val < H.copy c₁) := by
     simpa [embParm_apply, embCl_apply, embCopy_apply, H.C.old.lt_iff_lt] using hcross
   rcases lt_or_gt_of_ne hne with hlt | hgt
-  · have hpts : c₁.1 < c₂.1 := H.C.unshared_lt_of_cluster_lt hlt
+  · have hpts : c₁.val < c₂.val := H.C.unshared_lt_of_cluster_lt hlt
     obtain ⟨a, hleft, hright⟩ := H.C.exists_anchor_between hpts
       (fun hsame => ne_of_lt hlt (Quotient.sound hsame))
-    have hcopyL : H.copy c₁ < a.1 := (H.hslot c₁ a).2.mpr hleft
-    have hcopyR : a.1 < H.copy c₂ := (H.hslot c₂ a).1.mpr hright
-    have hp : p.1 < a.1 := by
+    have hcopyL : H.copy c₁ < a.val := (H.hslot c₁ a).2.mpr hleft
+    have hcopyR : a.val < H.copy c₂ := (H.hslot c₂ a).1.mpr hright
+    have hp : p.val < a.val := by
       by_contra hge
-      have hle : a.1 ≤ p.1 := le_of_not_gt hge
-      have hnotCopy : ¬ p.1 < H.copy c₁ := not_lt_of_gt (hcopyL.trans_le hle)
-      have hnotOrig : ¬ H.C.old p.1 < c₁.1 :=
+      have hle : a.val ≤ p.val := le_of_not_gt hge
+      have hnotCopy : ¬ p.val < H.copy c₁ := not_lt_of_gt (hcopyL.trans_le hle)
+      have hnotOrig : ¬ H.C.old p.val < c₁.val :=
         not_lt_of_gt (hleft.trans_le ((H.C.old.le_iff_le).mpr hle))
       exact hcross' (propext (iff_of_false hnotOrig hnotCopy))
-    have horig : H.C.old p.1 < c₂.1 := ((H.C.old.lt_iff_lt).mpr hp).trans hright
-    have hcopy : p.1 < H.copy c₂ := hp.trans hcopyR
+    have horig : H.C.old p.val < c₂.val := ((H.C.old.lt_iff_lt).mpr hp).trans hright
+    have hcopy : p.val < H.copy c₂ := hp.trans hcopyR
     simp only [embParm_apply, embCl_apply, embCopy_apply, H.C.old.lt_iff_lt]
     exact iff_of_true horig hcopy
-  · have hpts : c₂.1 < c₁.1 := H.C.unshared_lt_of_cluster_lt hgt
+  · have hpts : c₂.val < c₁.val := H.C.unshared_lt_of_cluster_lt hgt
     obtain ⟨a, hleft, hright⟩ := H.C.exists_anchor_between hpts
       (fun hsame => ne_of_lt hgt (Quotient.sound hsame))
-    have hcopyL : H.copy c₂ < a.1 := (H.hslot c₂ a).2.mpr hleft
-    have hcopyR : a.1 < H.copy c₁ := (H.hslot c₁ a).1.mpr hright
-    have hp : a.1 < p.1 := by
+    have hcopyL : H.copy c₂ < a.val := (H.hslot c₂ a).2.mpr hleft
+    have hcopyR : a.val < H.copy c₁ := (H.hslot c₁ a).1.mpr hright
+    have hp : a.val < p.val := by
       by_contra hge
-      have hle : p.1 ≤ a.1 := le_of_not_gt hge
-      have hcopyYes : p.1 < H.copy c₁ := lt_of_le_of_lt hle hcopyR
-      have horigYes : H.C.old p.1 < c₁.1 :=
+      have hle : p.val ≤ a.val := le_of_not_gt hge
+      have hcopyYes : p.val < H.copy c₁ := lt_of_le_of_lt hle hcopyR
+      have horigYes : H.C.old p.val < c₁.val :=
         lt_of_le_of_lt ((H.C.old.le_iff_le).mpr hle) hright
       exact hcross' (propext (iff_of_true horigYes hcopyYes))
-    have hnotOrig : ¬ H.C.old p.1 < c₂.1 :=
+    have hnotOrig : ¬ H.C.old p.val < c₂.val :=
       not_lt_of_gt (lt_trans hleft ((H.C.old.lt_iff_lt).mpr hp))
-    have hnotCopy : ¬ p.1 < H.copy c₂ := not_lt_of_gt (lt_trans hcopyL hp)
+    have hnotCopy : ¬ p.val < H.copy c₂ := not_lt_of_gt (lt_trans hcopyL hp)
     simp only [embParm_apply, embCl_apply, embCopy_apply, H.C.old.lt_iff_lt]
     exact iff_of_false hnotOrig hnotCopy
 
@@ -1647,7 +1647,7 @@ theorem ChartOffHit.dstAlong_support_subset_old
   | inl c =>
     exact ⟨H.copy c, (ChartOffHit.embCopy_apply H c).symm⟩
   | inr p =>
-    exact ⟨p.1, (ChartOffHit.embParm_apply H p).symm⟩
+    exact ⟨p.val, (ChartOffHit.embParm_apply H p).symm⟩
 
 open Classical in
 /-- The moved support, read as a term over the old chart. -/
@@ -1823,7 +1823,7 @@ theorem infra_69_hit_bound {α ι : Type u} (region : ι → Set α)
     exact (Set.mem_empty_iff_false p).1 ((Set.disjoint_iff.mp (hdisj i j hne)) ⟨hi, hj⟩)
   refine ⟨hunique, fun p => ?_⟩
   exact le_one_iff_subsingleton.2
-    ⟨fun a b => Subtype.ext (hunique p a.1 b.1 a.2 b.2)⟩
+    ⟨fun a b => Subtype.ext (hunique p a.val b.val a.property b.property)⟩
 
 open Classical in
 /-- **Infra `infra_69_finitary_exceptions`:** Finitarity of supports gives at most
@@ -1837,14 +1837,14 @@ theorem infra_69_finitary_exceptions {α ι Z : Type u} (region : ι → Set α)
   have hcard : ∀ z, #(hitSet z) ≤ ℵ₀ := by
     intro z
     let f : {i : ι // i ∈ hitSet z} → ↥(support z) := fun i =>
-      ⟨Classical.choose i.2, (Classical.choose_spec i.2).1⟩
+      ⟨Classical.choose i.property, (Classical.choose_spec i.property).1⟩
     have hinj : Function.Injective f := by
       intro a b h
       apply Subtype.ext
-      have ha := Classical.choose_spec a.2
-      have hb := Classical.choose_spec b.2
-      have hpt : Classical.choose a.2 = Classical.choose b.2 := Subtype.ext_iff.mp h
-      exact hhit _ a.1 b.1 (hpt ▸ ha.2) hb.2
+      have ha := Classical.choose_spec a.property
+      have hb := Classical.choose_spec b.property
+      have hpt : Classical.choose a.property = Classical.choose b.property := Subtype.ext_iff.mp h
+      exact hhit _ a.val b.val (hpt ▸ ha.2) hb.2
     have : Finite (↥(support z)) := hfin z
     exact (mk_le_of_injective hinj).trans mk_le_aleph0
   have hunion : #(⋃ z, hitSet z) ≤ #Z * ℵ₀ := by
@@ -1860,8 +1860,8 @@ theorem infra_69_finitary_exceptions {α ι Z : Type u} (region : ι → Set α)
         max_comm]
   have hsub : #{i : ι // ∃ z : Z, ∃ p ∈ support z, p ∈ region i} ≤ #(⋃ z, hitSet z) := by
     refine mk_le_of_injective (f := fun i : {i : ι // ∃ z, ∃ p ∈ support z, p ∈ region i} =>
-      (⟨i.1, ?_⟩ : ↥(⋃ z, hitSet z))) ?_
-    · rcases i.2 with ⟨z, p, hp, hreg⟩
+      (⟨i.val, ?_⟩ : ↥(⋃ z, hitSet z))) ?_
+    · rcases i.property with ⟨z, p, hp, hreg⟩
       exact Set.mem_iUnion.mpr ⟨z, ⟨p, hp, hreg⟩⟩
     · intro a b h
       exact Subtype.ext (congrArg (fun s : ↥(⋃ z, hitSet z) => (s : ι)) h)
@@ -1878,7 +1878,7 @@ noncomputable def infra69ClusterRegion
     (hsup : #C.support ≤ σ) (hfill : OrderFillsCuts (σ + κ) I)
     (κIndex : Type u) (hκI : #κIndex ≤ κ) (q : C.Cluster) : κIndex → Set I :=
   Classical.choose (Classical.choose_spec
-    (infra_69_copy_cluster C hσ hκ hsup hfill (C.clusterRepPoint q).2 κIndex hκI))
+    (infra_69_copy_cluster C hσ hκ hsup hfill (C.clusterRepPoint q).property κIndex hκI))
 
 open Classical in
 /-- The new copy of the unshared support at the prescribed approximation index. -/
@@ -1889,7 +1889,7 @@ noncomputable def infra69ClusterCopy
     (κIndex : Type u) (hκI : #κIndex ≤ κ) (q : C.Cluster) :
     κIndex → (↥(C.clusterAt (C.clusterRep q)) ↪o I) :=
   Classical.choose (Classical.choose_spec (Classical.choose_spec
-    (infra_69_copy_cluster C hσ hκ hsup hfill (C.clusterRepPoint q).2 κIndex hκI)))
+    (infra_69_copy_cluster C hσ hκ hsup hfill (C.clusterRepPoint q).property κIndex hκI)))
 
 open Classical in
 theorem infra_69_clusterCopy_spec
@@ -1905,11 +1905,11 @@ theorem infra_69_clusterCopy_spec
     (∀ i j, i ≠ j → Disjoint (infra69ClusterRegion C hσ hκ hsup hfill κIndex hκI q i)
         (infra69ClusterRegion C hσ hκ hsup hfill κIndex hκI q j)) ∧
     (∀ i y (a : C.anchorIdx),
-      (a.1 < infra69ClusterCopy C hσ hκ hsup hfill κIndex hκI q i y ↔
-          C.old a.1 < C.clusterRep q) ∧
-      (infra69ClusterCopy C hσ hκ hsup hfill κIndex hκI q i y < a.1 ↔
-          C.clusterRep q < C.old a.1)) := by
-  let hex := infra_69_copy_cluster C hσ hκ hsup hfill (C.clusterRepPoint q).2 κIndex hκI
+      (a.val < infra69ClusterCopy C hσ hκ hsup hfill κIndex hκI q i y ↔
+          C.old a.val < C.clusterRep q) ∧
+      (infra69ClusterCopy C hσ hκ hsup hfill κIndex hκI q i y < a.val ↔
+          C.clusterRep q < C.old a.val)) := by
+  let hex := infra_69_copy_cluster C hσ hκ hsup hfill (C.clusterRepPoint q).property κIndex hκI
   rcases Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hex)) with
     ⟨_, _, _, _, hmem, hslot, hconv, hdisj, hanchor⟩
   exact ⟨hmem, hslot, hconv, hdisj, hanchor⟩
@@ -2082,7 +2082,7 @@ private theorem exists_gluing_of_cluster_copies
     (κIndex : Type u) (hκI : #κIndex ≤ κ) :
     ∃ glueEmb : κIndex → C.unshared ↪o I,
       (∀ i y (a : C.anchorIdx),
-        (a.1 < glueEmb i y ↔ C.old a.1 < y.1) ∧ (glueEmb i y < a.1 ↔ y.1 < C.old a.1)) ∧
+        (a.val < glueEmb i y ↔ C.old a.val < y.val) ∧ (glueEmb i y < a.val ↔ y.val < C.old a.val)) ∧
       (∀ q q' : C.Cluster, q ≠ q' →
         Disjoint (C.slotCarrier (C.clusterRep q)) (C.slotCarrier (C.clusterRep q'))) ∧
       (∀ i y, glueEmb i y ∈ infra69ClusterRegion C hσ hκ hsup hfill κIndex hκI
@@ -2093,42 +2093,42 @@ private theorem exists_gluing_of_cluster_copies
   have hmem (q : C.Cluster) := (spec q).1
   have hside (q : C.Cluster) := (spec q).2.2.2.2
   let ypt (y : C.unshared) : ↥(C.clusterAt (C.clusterRep (C.clusterMk y))) :=
-    ⟨y.1, ⟨y.2, Quotient.exact (C.clusterRepPoint_spec (C.clusterMk y))⟩⟩
+    ⟨y.val, ⟨y.property, Quotient.exact (C.clusterRepPoint_spec (C.clusterMk y))⟩⟩
   let glue (i : κIndex) (y : C.unshared) : I :=
     infra69ClusterCopy C hσ hκ hsup hfill κIndex hκI (C.clusterMk y) i (ypt y)
   have hsideY (i : κIndex) (y : C.unshared) (a : C.anchorIdx) :
-      (a.1 < glue i y ↔ C.old a.1 < y.1) ∧ (glue i y < a.1 ↔ y.1 < C.old a.1) := by
+      (a.val < glue i y ↔ C.old a.val < y.val) ∧ (glue i y < a.val ↔ y.val < C.old a.val) := by
     let q := C.clusterMk y
     have hs := hside q i (ypt y) a
-    have hcut : C.SameCut (C.clusterRep q) y.1 := (ypt y).2.2
-    have hL : C.old a.1 < C.clusterRep q ↔ C.old a.1 < y.1 := hcut a.1
-    have hrne : C.clusterRep q ≠ C.old a.1 := by
+    have hcut : C.SameCut (C.clusterRep q) y.val := (ypt y).property.2
+    have hL : C.old a.val < C.clusterRep q ↔ C.old a.val < y.val := hcut a.val
+    have hrne : C.clusterRep q ≠ C.old a.val := by
       intro h
-      exact (C.clusterRepPoint q).2.2 ⟨a.1, h.symm⟩
-    have hyne : y.1 ≠ C.old a.1 := by
+      exact (C.clusterRepPoint q).property.2 ⟨a.val, h.symm⟩
+    have hyne : y.val ≠ C.old a.val := by
       intro h
-      exact y.2.2 ⟨a.1, h.symm⟩
-    have hRep : C.clusterRep q < C.old a.1 ↔ ¬ C.old a.1 < C.clusterRep q := by
+      exact y.property.2 ⟨a.val, h.symm⟩
+    have hRep : C.clusterRep q < C.old a.val ↔ ¬ C.old a.val < C.clusterRep q := by
       constructor
       · exact fun h => not_lt_of_gt h
       · intro hnot
-        rcases lt_trichotomy (C.clusterRep q) (C.old a.1) with hlt | heq | hgt
+        rcases lt_trichotomy (C.clusterRep q) (C.old a.val) with hlt | heq | hgt
         · exact hlt
         · exact absurd heq hrne
         · exact absurd hgt hnot
-    have hPt : y.1 < C.old a.1 ↔ ¬ C.old a.1 < y.1 := by
+    have hPt : y.val < C.old a.val ↔ ¬ C.old a.val < y.val := by
       constructor
       · exact fun h => not_lt_of_gt h
       · intro hnot
-        rcases lt_trichotomy y.1 (C.old a.1) with hlt | heq | hgt
+        rcases lt_trichotomy y.val (C.old a.val) with hlt | heq | hgt
         · exact hlt
         · exact absurd heq hyne
         · exact absurd hgt hnot
     refine ⟨?_, ?_⟩
-    · have hglue : a.1 < glue i y ↔ C.old a.1 < C.clusterRep q := by
+    · have hglue : a.val < glue i y ↔ C.old a.val < C.clusterRep q := by
         simpa [glue, q] using hs.1
       exact hglue.trans hL
-    · have hglue : glue i y < a.1 ↔ C.clusterRep q < C.old a.1 := by
+    · have hglue : glue i y < a.val ↔ C.clusterRep q < C.old a.val := by
         simpa [glue, q] using hs.2
       exact hglue.trans (hRep.trans (hL.not.trans hPt.symm))
   have hslots (q q' : C.Cluster) (hq : q ≠ q') :
@@ -2142,8 +2142,8 @@ private theorem exists_gluing_of_cluster_copies
     intro q q' hlt
     let y := C.clusterRepPoint q
     let z := C.clusterRepPoint q'
-    have hltJ : y.1 < z.1 := C.cluster_lt_iff.mp hlt
-    have hcut : ¬ C.SameCut y.1 z.1 := by
+    have hltJ : y.val < z.val := C.cluster_lt_iff.mp hlt
+    have hcut : ¬ C.SameCut y.val z.val := by
       intro hs
       exact ne_of_lt hlt (by
         have hmk : C.clusterMk y = C.clusterMk z := Quotient.sound hs
@@ -2153,18 +2153,18 @@ private theorem exists_gluing_of_cluster_copies
     obtain ⟨a, hy, hz⟩ := C.exists_anchor_between hltJ hcut
     rw [Set.disjoint_left]
     intro i hiQ hiQ'
-    have hb : C.old a.1 ∈ C.anchors := a.2
-    have hnot : ¬ C.old a.1 < y.1 := not_lt_of_gt hy
-    have hnoti : ¬ C.old a.1 < C.old i := (hiQ _ hb).not.mpr hnot
-    have hzi : C.old a.1 < C.old i := (hiQ' _ hb).mpr hz
+    have hb : C.old a.val ∈ C.anchors := a.property
+    have hnot : ¬ C.old a.val < y.val := not_lt_of_gt hy
+    have hnoti : ¬ C.old a.val < C.old i := (hiQ _ hb).not.mpr hnot
+    have hzi : C.old a.val < C.old i := (hiQ' _ hb).mpr hz
     exact not_lt_of_ge (le_of_not_gt hnoti) hzi
   have hglueMono (i : κIndex) : StrictMono (glue i) := by
     intro y z hyz
     by_cases hcut : C.clusterMk y = C.clusterMk z
-    · have hS : C.SameCut (C.clusterRep (C.clusterMk y)) z.1 := by
+    · have hS : C.SameCut (C.clusterRep (C.clusterMk y)) z.val := by
         rw [hcut]
-        exact (ypt z).2.2
-      let zpt : ↥(C.clusterAt (C.clusterRep (C.clusterMk y))) := ⟨z.1, ⟨z.2, hS⟩⟩
+        exact (ypt z).property.2
+      let zpt : ↥(C.clusterAt (C.clusterRep (C.clusterMk y))) := ⟨z.val, ⟨z.property, hS⟩⟩
       have hltp : ypt y < zpt := Subtype.coe_lt_coe.mp (Subtype.coe_lt_coe.mpr hyz)
       have himg :=
         (infra69ClusterCopy C hσ hκ hsup hfill κIndex hκI (C.clusterMk y) i).strictMono hltp
@@ -2187,7 +2187,7 @@ private theorem exists_gluing_of_cluster_copies
         _ = glue i z := rfl
     · have hmk : C.clusterMk y < C.clusterMk z :=
         lt_of_le_of_ne (C.clusterMk_mono hyz.le) hcut
-      have hneCut : ¬ C.SameCut y.1 z.1 := fun hs => hcut (Quotient.sound hs)
+      have hneCut : ¬ C.SameCut y.val z.val := fun hs => hcut (Quotient.sound hs)
       obtain ⟨a, hleft, hright⟩ :=
         C.exists_anchor_between (Subtype.coe_lt_coe.mpr hyz) hneCut
       exact ((hsideY i y a).2.mpr hleft).trans ((hsideY i z a).1.mpr hright)
@@ -2207,7 +2207,7 @@ private noncomputable def gluedPosition {I J : Type u} [LinearOrder I] [LinearOr
 private theorem gluedPosition_lt {I J : Type u} [LinearOrder I] [LinearOrder J]
     (C : ChartSupport I J) (glue : C.unshared ↪o I)
     (hsideY : ∀ (y : C.unshared) (a : C.anchorIdx),
-      (a.1 < glue y ↔ C.old a.1 < y.1) ∧ (glue y < a.1 ↔ y.1 < C.old a.1))
+      (a.val < glue y ↔ C.old a.val < y.val) ∧ (glue y < a.val ↔ y.val < C.old a.val))
     {j j' : J} (hj : j ∈ C.support) (hj' : j' ∈ C.support) (hlt : j < j') :
     gluedPosition C glue j hj < gluedPosition C glue j' hj' := by
   classical
@@ -2224,7 +2224,7 @@ private theorem gluedPosition_lt {I J : Type u} [LinearOrder I] [LinearOrder J]
         rw [h1]
         exact Set.mem_union_left C.sepImage hsh
       let a : C.anchorIdx := ⟨Classical.choose h, ha⟩
-      have hlt' : C.old a.1 < (unsharedPoint C j' hj' h').1 := by
+      have hlt' : C.old a.val < (unsharedPoint C j' hj' h').val := by
         have hpre : C.old (Classical.choose h) < j' := by simpa [h1] using hlt
         simpa [a, unsharedPoint] using hpre
       have hcmp := (hsideY (unsharedPoint C j' hj' h') a).1.mpr hlt'
@@ -2236,7 +2236,7 @@ private theorem gluedPosition_lt {I J : Type u} [LinearOrder I] [LinearOrder J]
         rw [h2]
         exact Set.mem_union_left C.sepImage hsh
       let a : C.anchorIdx := ⟨Classical.choose h', ha⟩
-      have hlt' : (unsharedPoint C j hj h).1 < C.old a.1 := by
+      have hlt' : (unsharedPoint C j hj h).val < C.old a.val := by
         have hpre : j < C.old (Classical.choose h') := by simpa [h2] using hlt
         simpa [a, unsharedPoint] using hpre
       have hcmp := (hsideY (unsharedPoint C j hj h) a).2.mpr hlt'
@@ -2319,16 +2319,14 @@ theorem infra_69_support_copy_sequence
   let C : ChartSupport I Q.J := { old := Q.f, support := tupleSupport Q.z }
   have hsup : #C.support ≤ σ := (mk_tupleSupport_le hidx Q.z).trans_eq (max_eq_right hσ)
   let κIndex : Type u := (ord κ).ToType
-  have hκcard : #κIndex = κ := Cardinal.mk_ord_toType κ
-  have hκI : #κIndex ≤ κ := le_of_eq hκcard
+  have hκcard : #κIndex = κ := Cardinal.mk_ord_toType κ; have hκI : #κIndex ≤ κ := le_of_eq hκcard
   have hconcat : #(κIndex × p.idx) < μ := by simpa only [mk_prod, lift_id, hκcard] using hprod
   by_cases hne : Nonempty C.unshared
   · obtain ⟨glueEmb, hsideY, hslots, hcopyMem⟩ :=
       exists_gluing_of_cluster_copies C hσ hκ hsup hfill κIndex hκI
     let spec (q : C.Cluster) := infra_69_clusterCopy_spec C hσ hκ hsup hfill κIndex hκI q
-    have hsub (q : C.Cluster) := (spec q).2.1
-    have hconv (q : C.Cluster) := (spec q).2.2.1
-    have hdisjC (q : C.Cluster) := (spec q).2.2.2.1
+    have hsub (q : C.Cluster) := (spec q).2.1; have hconv (q : C.Cluster) := (spec q).2.2.1
+    have hconv (q : C.Cluster) := (spec q).2.2.1; have hdisjC (q : C.Cluster) := (spec q).2.2.2.1
     let toU (j : Q.J) (hj : j ∈ tupleSupport Q.z) (hn : ¬ ∃ t : I, C.old t = j) : C.unshared :=
       unsharedPoint C j hj hn
     let locPos (i : κIndex) (j : Q.J) (hj : j ∈ tupleSupport Q.z) : I :=
@@ -2372,8 +2370,7 @@ theorem infra_69_support_copy_sequence
           disjoint_region := fun q q' hqq => (hslots q q' hqq).mono (hsub q i) (hsub q' i)
           query := querySet
           query_off := fun q => by
-            rw [Set.disjoint_left]
-            intro x hx hxR
+            rw [Set.disjoint_left]; intro x hx hxR
             rcases Set.mem_iUnion.mp hx with ⟨j, hj⟩
             exact hmiss j x hj (Set.mem_iUnion.mpr ⟨q, hxR⟩)
           nonempty_unshared := hne }
@@ -2382,8 +2379,7 @@ theorem infra_69_support_copy_sequence
           termSupport_subset_tupleSupport Q.z a (Set.mem_range_self k)
         let parmOf (j : Q.J) (hj : j ∈ tupleSupport Q.z) (h : ∃ t : I, C.old t = j) : H.Parm :=
           ⟨Classical.choose h, Or.inr (by
-            have hsh : j ∈ C.shared := ⟨hj, h⟩
-            rw [Classical.choose_spec h]
+            have hsh : j ∈ C.shared := ⟨hj, h⟩; rw [Classical.choose_spec h]
             exact Set.mem_union_left C.sepImage hsh)⟩
         let posSrc (j : Q.J) (hj : j ∈ tupleSupport Q.z) :
             CopyInterchange.Src H.interchange :=
@@ -2391,10 +2387,8 @@ theorem infra_69_support_copy_sequence
           else ⟨Sum.inl (toU j hj h)⟩
         have hsrcEmb (j : Q.J) (hj : j ∈ tupleSupport Q.z) :
             H.interchange.srcEmb (posSrc j hj) = j := by
-          unfold posSrc
-          split
-          · rename_i h
-            exact Classical.choose_spec h
+          unfold posSrc; split
+          · rename_i h; exact Classical.choose_spec h
           · rfl
         let t (a : p.idx) :
             SupportTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange) :=
@@ -2414,35 +2408,27 @@ theorem infra_69_support_copy_sequence
               simp only [CopyInterchange.src_lt_iff, CopyInterchange.sumOrig_inr]
               exact (C.old.lt_iff_lt).mpr ((supportTermOf P.E (qv b)).increasing hk) }
         have hs : ∀ b k, (s b).pos k ∉ H.interchange.regions.first := by
-          intro b k hf
-          rcases hf with ⟨c, hc⟩
-          simp only [s] at hc
-          cases hc
+          intro b k hf; rcases hf with ⟨c, hc⟩; simp only [s] at hc; cases hc
         have ht : ∀ a k, (t a).pos k ∉ H.interchange.regions.second := by
-          intro a k hsec
-          rcases hsec with ⟨p, hpval, ⟨c, hcross⟩⟩
+          intro a k hsec; rcases hsec with ⟨p, hpval, ⟨c, hcross⟩⟩
           by_cases hex : ∃ t0 : I, C.old t0 = (Q.z a).pos k
           · have hval : ((t a).pos k).val = Sum.inr (parmOf _ (hposMem a k) hex) := by
               simp [t, posSrc, dite_eq_left hex]
-            rw [hval] at hpval
-            injection hpval with hpeq
-            have hp1 : p.1 = Classical.choose hex := by
-              rw [← hpeq]
+            rw [hval] at hpval; injection hpval with hpeq
+            have hp1 : p.val = Classical.choose hex := by rw [← hpeq]
             have hsh : (Q.z a).pos k ∈ C.shared := ⟨hposMem a k, hex⟩
-            have ha : C.old p.1 ∈ C.anchors := by
+            have ha : C.old p.val ∈ C.anchors := by
               rw [hp1, Classical.choose_spec hex]
               exact Set.mem_union_left C.sepImage hsh
             have hiff : H.interchange.leftOrig c p ↔ H.interchange.leftCopy c p := by
-              change C.old p.1 < c.1 ↔ C.old p.1 < C.old (H.copy c)
-              rw [C.old.lt_iff_lt]
-              exact (H.hslot c ⟨p.1, ha⟩).1.symm
+              change C.old p.val < c.val ↔ C.old p.val < C.old (H.copy c)
+              rw [C.old.lt_iff_lt]; exact (H.hslot c ⟨p.val, ha⟩).1.symm
             exact hcross (propext hiff)
           · simp [t, posSrc, dite_eq_right hex] at hpval
         have hplaced : ∀ c,
             SupportTerm.along H.interchange.srcEmb ((Sum.elim t s) c) =
               Q.joint (fun b => supportTermOf P.E (qv b)) c := by
-          intro c
-          cases c with
+          intro c; cases c with
           | inl a =>
             refine SupportTerm.ext_of_label_eq rfl fun k => ?_
             simp only [SupportTerm.along, Sum.elim_inl, t, Placement.joint]
@@ -2455,8 +2441,7 @@ theorem infra_69_support_copy_sequence
         have hread : ∀ c, seqJoint (family i) Z c =
             base.occ (e (P.E.realize
               (H.readCopy (H.interchange.movedJoint t s ht hs c)))) := by
-          intro c
-          cases c with
+          intro c; cases c with
           | inl a =>
             have hterm : copyTerm i a =
                 H.readCopy (H.interchange.movedJoint t s ht hs (Sum.inl a)) := by
@@ -2473,13 +2458,10 @@ theorem infra_69_support_copy_sequence
               rw [hmove, CopyInterchange.dstEmb_apply, CopyInterchange.srcDstEquiv_val]
               by_cases hex : ∃ t0 : I, C.old t0 = (Q.z a).pos k
               · simp only [t, posSrc, copyTerm, locPos, gluedPosition, dite_eq_left hex, parmOf,
-                  CopyInterchange.sumCopy_inr]
-                rfl
+                  CopyInterchange.sumCopy_inr]; rfl
               · simp only [t, posSrc, copyTerm, locPos, gluedPosition, dite_eq_right hex,
-                  CopyInterchange.sumCopy_inl]
-                rfl
-            simp [seqJoint, family, hterm]
-            rfl
+                  CopyInterchange.sumCopy_inl]; rfl
+            simp [seqJoint, family, hterm]; rfl
           | inr b =>
             have hterm : H.readCopy (H.interchange.movedJoint t s ht hs (Sum.inr b)) =
                 supportTermOf P.E (qv b) := by
@@ -2492,14 +2474,12 @@ theorem infra_69_support_copy_sequence
                   (H.dstAlong_support_subset_old u (Set.mem_range_self k))
               have hmove : u.pos k = H.interchange.srcDstEquiv ((s b).pos k) := rfl
               rw [hEq, hmove, CopyInterchange.dstEmb_apply, CopyInterchange.srcDstEquiv_val]
-              apply congrArg (⇑C.old)
-              apply congrArg (supportTermOf P.E (qv b)).pos
+              apply congrArg (⇑C.old); apply congrArg (supportTermOf P.E (qv b)).pos
               exact (Fin.ext rfl).symm
             simp only [seqJoint, hterm, realize_supportTermOf, qv, e.apply_symm_apply]
             exact (SMObject.occ_val base (Z b)).symm
         let ρ : Cardinal.{u} := max σ τ
-        have hρ : ℵ₀ ≤ ρ := hσ.trans (le_max_left _ _)
-        have hρμ : ρ < μ := max_lt hσμ hτμ
+        have hρ : ℵ₀ ≤ ρ := hσ.trans (le_max_left _ _); have hρμ : ρ < μ := max_lt hσμ hτμ
         have hjoint : #(p.idx ⊕ ι) ≤ ρ := sum_card_le_max_of_infinite hσ hidx hι
         simpa [OffHitCopyDiagramEq] using
           infra_69_off_hit_diagramEq P hμ base p hνμ i family Z hI e Q H
@@ -2507,8 +2487,7 @@ theorem infra_69_support_copy_sequence
             (fun j => e.apply_symm_apply (base.val (Z j)))
             incl d hincl hd (hlifts ρ hρ le_rfl qv hjoint))
   · have hshared : ∀ a, termSupport (Q.z a) ⊆ Set.range (⇑Q.f) := by
-      intro a x hx
-      by_contra hnot
+      intro a x hx; by_contra hnot
       exact hne ⟨⟨x, ⟨termSupport_subset_tupleSupport Q.z a hx, hnot⟩⟩⟩
     exact support_copy_sequence_of_shared P hμ base p hνμ σ τ κ hσ hσμ hidx hτμ hI e incl d
       hincl hd Q hlifts hshared κIndex hκcard hconcat

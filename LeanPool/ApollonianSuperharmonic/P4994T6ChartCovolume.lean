@@ -27,7 +27,7 @@ theorem P4994T6ChartCovolume (C : BandCircle) (e f : GaussianInt)
     (he : e ∈ TilingLattice C) (hf : f ∈ TilingLattice C)
     (hcoord : ∀ w : TilingLattice C, ∃! z : Int × Int,
       (z.1 : GaussianInt) * e + (z.2 : GaussianInt) * f = (w : GaussianInt)) :
-    e.re * f.im - e.im * f.re = C.1.1.1 := by
+    e.re * f.im - e.im * f.re = C.val.val.1 := by
 -- BODY
   classical
   let K := TilingLattice C
@@ -93,10 +93,10 @@ theorem P4994T6ChartCovolume (C : BandCircle) (e f : GaussianInt)
   have index_card : K.index = S.card := by
     rw [K.index_eq_card, ← Nat.card_congr (Equiv.ofBijective _ bijective)]
     simp
-  have abs_eq : Int.natAbs (e.re * f.im - e.im * f.re) = C.1.1.1.natAbs := by
+  have abs_eq : Int.natAbs (e.re * f.im - e.im * f.re) = C.val.val.1.natAbs := by
     rw [← index_value, index_card, hcard]
   have cast_eq := congrArg (fun n : Nat => (n : Int)) abs_eq
-  simpa [Int.natCast_natAbs, abs_of_pos hdet, abs_of_pos C.2] using cast_eq
+  simpa [Int.natCast_natAbs, abs_of_pos hdet, abs_of_pos C.property] using cast_eq
 
 end ApollonianSuperharmonic
 

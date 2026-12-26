@@ -136,14 +136,14 @@ noncomputable def squareUnit (d : Nat) {z : Fq d} (hz0 : z ≠ 0)
   apply Units.ext
   simpa using hr
 
-theorem cq_isSquare (d : Nat) (a : Cq d) : IsSquare (a.1.1 : Fq d) := by
+theorem cq_isSquare (d : Nat) (a : Cq d) : IsSquare (a.val.val : Fq d) := by
   obtain ⟨r, hr⟩ := a.property
   refine ⟨(r : Fq d), ?_⟩
   have := congrArg (fun u : (Fq d)ˣ ↦ (u : Fq d)) hr
   simpa [pow_two] using this
 
 @[simp] theorem cq_smul_eq_mul (d : Nat) (a : Cq d) (x : Fq d) :
-    a • x = (a.1.1 : Fq d) * x := by
+    a • x = (a.val.val : Fq d) * x := by
   rfl
 
 /-- The nonzero square field elements, represented without quotient choices as
@@ -151,10 +151,10 @@ the image of `Cq`. -/
 noncomputable def cqValueFinset (d : Nat) : Finset (Fq d) :=
   by
     classical
-    exact Finset.univ.image fun a : Cq d ↦ (a.1.1 : Fq d)
+    exact Finset.univ.image fun a : Cq d ↦ (a.val.val : Fq d)
 
 theorem mem_cqValueFinset_iff (d : Nat) (x : Fq d) :
-    x ∈ cqValueFinset d ↔ ∃ a : Cq d, (a.1.1 : Fq d) = x := by
+    x ∈ cqValueFinset d ↔ ∃ a : Cq d, (a.val.val : Fq d) = x := by
   classical
   constructor
   · rw [cqValueFinset, Finset.mem_image]
@@ -168,7 +168,7 @@ theorem zero_not_mem_cqValueFinset (d : Nat) :
     (0 : Fq d) ∉ cqValueFinset d := by
   rw [mem_cqValueFinset_iff]
   rintro ⟨a, ha⟩
-  exact a.1.ne_zero ha
+  exact a.val.ne_zero ha
 
 theorem card_cqValueFinset (d : Nat) :
     (cqValueFinset d).card = Nat.card (Cq d) := by
@@ -279,7 +279,7 @@ theorem hq_eq_one_of_twoPointVector_comp_eq (d : Nat) (hd : Odd d)
       simpa using hlin
   · have htrans : g.left.toAdd = 1 := by
       simpa [Saxl.affine_smul_def] using hg0
-    have hmult : (g.right.1.1 : Fq d) = -1 := by
+    have hmult : (g.right.val.val : Fq d) = -1 := by
       rw [Saxl.affine_smul_def, htrans] at hg1
       rw [cq_smul_eq_mul, mul_one] at hg1
       linear_combination hg1
@@ -311,14 +311,14 @@ theorem cqValueFinset_invariant_of_left_eq_zero (d : Nat) (g : Hq d)
     simp [Saxl.affine_smul_def, hgleft, cq_smul_eq_mul]
   · rintro ⟨c, hc⟩
     refine ⟨g.right⁻¹ * c, ?_⟩
-    have hc' : (c.1.1 : Fq d) =
-        (g.right.1.1 : Fq d) * x := by
+    have hc' : (c.val.val : Fq d) =
+        (g.right.val.val : Fq d) * x := by
       simpa [Saxl.affine_smul_def, hgleft, cq_smul_eq_mul] using hc
     calc
-      ((g.right⁻¹ * c).1.1 : Fq d) =
-          ((g.right⁻¹).1.1 : Fq d) * (c.1.1 : Fq d) := by rfl
-      _ = ((g.right⁻¹).1.1 : Fq d) *
-          ((g.right.1.1 : Fq d) * x) := by rw [hc']
+      ((g.right⁻¹ * c).val.val : Fq d) =
+          ((g.right⁻¹).val.val : Fq d) * (c.val.val : Fq d) := by rfl
+      _ = ((g.right⁻¹).val.val : Fq d) *
+          ((g.right.val.val : Fq d) * x) := by rw [hc']
       _ = x := by
         simp
 
@@ -462,7 +462,7 @@ noncomputable def hqAvoidingCycle (d : Nat) (hd : Odd d) (hd3 : 3 ≤ d)
                 _ = -b + (x - b) := by rw [hy]
                 _ = x + (-b - b) := by abel
                 _ = x + b := by rw [char_three_neg_sub_self]))
-  · let a : Fq d := g.right.1.1
+  · let a : Fq d := g.right.val.val
     let b : Fq d := g.left.toAdd
     have ha1 : a ≠ 1 := by
       intro ha

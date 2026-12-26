@@ -35,7 +35,7 @@ namespace BlaschkeLebesgue
 
 theorem measurableSet_openSphereCap (u : Space) (c : ℝ) :
     MeasurableSet (openSphereCap u c) :=
-  (isOpen_lt continuous_const (continuous_const.inner continuous_subtype_val)).measurableSet
+  (isOpen_lt continuous_const (continuous_const.inner continuous_subtypeVal)).measurableSet
 
 private def capHeight (c : ℝ) (n : ℕ) : ℝ := c + (1 - c) / ((n : ℝ) + 1)
 

@@ -66,9 +66,9 @@ theorem raw_stationary (C : StationaryRates X) (P : Measure (RegularPath X))
     MeasurePreserving (timeShift a) P P := by
   refine ⟨timeShift_meas a,?_⟩
   apply regular_law_ext
-  rw [Measure.map_map measurable_subtype_coe (timeShift_meas a)]
+  rw [Measure.map_map measurable_subtypeVal (timeShift_meas a)]
   change P.map (translatePath a ∘ Subtype.val) = P.map Subtype.val
-  rw [← Measure.map_map (translate_meas a) measurable_subtype_coe]
+  rw [← Measure.map_map (translate_meas a) measurable_subtypeVal]
   exact raw_law_unique C _ _ (raw_shift_law C _ law a) law
 
 /-- There is a jump from a false-labeled state to a true-labeled state at the given time. -/
@@ -81,7 +81,7 @@ def Exits (b : X → Bool) (f : RegularPath X) (t : ℝ) : Prop :=
 
 /-- The observed label is true throughout the half-open interval from `t` to `u`. -/
 def Stays (b : X → Bool) (f : RegularPath X) (t u : ℝ) : Prop :=
-  ∀ s ∈ Ico t u, b (f.1 s) = true
+  ∀ s ∈ Ico t u, b (f.val s) = true
 
 /-- A true-labeled visit bracketed by an entrance and an exit no more than `H` apart. -/
 structure Visit (b : X → Bool) (f : RegularPath X) (H t u : ℝ) : Prop where
@@ -208,7 +208,7 @@ theorem allocatedCount_le_edges [Finite X] (b : X → Bool) (gate : Set (Regular
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem shift_jump {f : RegularPath X} {d t : ℝ} {x e : X} :
     Jump (timeShift d f) x e t ↔ Jump f x e (t+d) := by
-  change (x≠e ∧ f.1 (t+d)=e ∧ ∃ l<t,∀ s,l<s→s<t→f.1 (s+d)=x) ↔ _
+  change (x≠e ∧ f.val (t+d)=e ∧ ∃ l<t,∀ s,l<s→s<t→f.val (s+d)=x) ↔ _
   constructor
   · rintro ⟨ne,fe,l,lt,v⟩
     refine ⟨ne,fe,l+d,by linarith,fun r lr rt=>?_⟩
@@ -244,7 +244,7 @@ theorem shift_visit [Finite X] {b : X → Bool} {f : RegularPath X} {H d t u : �
       by linarith [v.deadline],?_⟩
     intro s hs
     have q := v.stays (s-d) (show s-d ∈ Ico t u from ⟨by linarith [hs.1],by linarith [hs.2]⟩)
-    change b (f.1 ((s-d)+d))=true at q
+    change b (f.val ((s-d)+d))=true at q
     simpa using q
   · intro v
     refine ⟨shift_enters.mpr v.enters,shift_exits.mpr v.finishes,by linarith [v.ordered],
@@ -517,11 +517,11 @@ omit [MeasurableSpace X] in
 /-- The full continuous stay is tested at rational interior points using
 only the defining right local constancy of the actual physical path. -/
 theorem stays_iff_rational (b : X → Bool) (f : RegularPath X) (t u : ℝ) :
-    Stays b f t u ↔ ∀ q : ℚ, t<(q:ℝ) → (q:ℝ)<u → b (f.1 q)=true := by
+    Stays b f t u ↔ ∀ q : ℚ, t<(q:ℝ) → (q:ℝ)<u → b (f.val q)=true := by
   constructor
   · exact fun h q hq h' => h q ⟨hq.le,h'⟩
   · intro h s hs
-    obtain ⟨v,sv,right⟩ := (f.2 s).1
+    obtain ⟨v,sv,right⟩ := (f.property s).1
     obtain ⟨q,sq,qmin⟩ := exists_rat_btwn (lt_min hs.2 sv)
     have eq := right q sq.le ((lt_min_iff.mp qmin).2)
     rw [←eq]
@@ -602,7 +602,7 @@ theorem endMark_meas [Finite X] (b : X → Bool) (gate : Set (RegularPath X))
   have mu : Measurable u := (U12B182.clock_meas _ _ _).comp measurable_snd
   have stay : MeasurableSet {z : ℝ×RegularPath X | Stays b z.2 (t z) (u z)} := by
     rw [show {z : ℝ×RegularPath X | Stays b z.2 (t z) (u z)} =
-      ⋂ q : ℚ, {z | t z < (q:ℝ)}ᶜ ∪ ({z | (q:ℝ) < u z}ᶜ ∪ {z | b (z.2.1 q) = true}) from by
+      ⋂ q : ℚ, {z | t z < (q:ℝ)}ᶜ ∪ ({z | (q:ℝ) < u z}ᶜ ∪ {z | b (z.2.val q) = true}) from by
         ext z
         simp only [mem_ofPred_eq, mem_iInter, mem_union, mem_compl_iff, stays_iff_rational]
         constructor
@@ -623,7 +623,7 @@ theorem endMark_meas [Finite X] (b : X → Bool) (gate : Set (RegularPath X))
       ((measurableSet_lt measurable_const mu).compl.union
         (measurableSet_eq_fun ((measurable_of_countable b).comp
           ((measurable_pi_apply (q:ℝ)).comp
-            (measurable_subtype_coe.comp measurable_snd))) measurable_const))
+            (measurable_subtypeVal.comp measurable_snd))) measurable_const))
   have m₁ : MeasurableSet {z : ℝ×RegularPath X | z.2∈codeFired ri} :=
     (U12B182.fired_meas _ _ _ _).preimage measurable_snd
   have m₂ : MeasurableSet {z : ℝ×RegularPath X | z.2∈codeFired ro} :=
@@ -657,7 +657,7 @@ theorem raw_marked_edge_count_ae (C : StationaryRates X) (P : Measure (RegularPa
   have rev (f : RegularPath X) : T (S f)=f := by
     apply Subtype.ext
     funext t
-    change f.1 (0+W*(0+W⁻¹*t))=f.1 t
+    change f.val (0+W*(0+W⁻¹*t))=f.val t
     simp [hw.ne']
   let Z : Set (ℝ×RegularPath X) := (fun z : ℝ×RegularPath X => (W*z.1,T z.2)) ⁻¹' D
   have mZ : MeasurableSet Z :=

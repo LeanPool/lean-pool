@@ -24,7 +24,7 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem P4818T1OverlapDifferences (K : DiamondParameter) :
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
     let c : GaussianInt := ⟨-k - 1, k⟩
@@ -42,7 +42,7 @@ theorem P4818T1OverlapDifferences (K : DiamondParameter) :
         -k * x.im - k * (k + 1) / 2) := by
 -- BODY
   dsimp only
-  let k : Int := K.1
+  let k : Int := K.val
   let a : GaussianInt := ⟨0, -2 * k⟩
   let b : GaussianInt := ⟨k + 1, k⟩
   let c : GaussianInt := ⟨-k - 1, k⟩

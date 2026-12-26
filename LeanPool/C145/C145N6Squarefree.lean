@@ -55,7 +55,7 @@ theorem squarefree_expansion (R : Poly) (hd : ∀ i, degreeOf i R ≤ 1) :
     · exfalso
       apply h
       intro i
-      rw [← he]
+      rw [he]
       fin_cases i
       · change a.val ≤ 1; omega
       · change b.val ≤ 1; omega

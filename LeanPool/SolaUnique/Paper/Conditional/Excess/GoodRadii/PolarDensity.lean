@@ -91,14 +91,14 @@ theorem A5_measure_lowDensity_eq_zero {n : ℕ} (Ξ : Measure (Fin n → ℝ)) {
     Ξ {y | len (y - x) ≤ r} ≤ (K : ℝ≥0∞) * ENNReal.ofReal (r ^ s)} with hS_def
   refine le_antisymm (ENNReal.le_of_forall_pos_le_add fun η hη _ => ?_) bot_le
   rw [zero_add]
-  have hK1 : (0 : ℝ≥0) < K + 1 := add_pos_of_nonneg_of_pos K.2 one_pos
+  have hK1 : (0 : ℝ≥0) < K + 1 := add_pos_of_nonneg_of_pos K.val_nonneg one_pos
   obtain ⟨A, hNA, hdiam, hsum⟩ := hcover (η / (K + 1)) δ (div_pos hη hK1) hδ
   have hSA : S ⊆ ⋃ j, A j ∩ S := fun x hx => by
     obtain ⟨j, hj⟩ := Set.mem_iUnion.1 (hNA hx.1)
     exact Set.mem_iUnion.2 ⟨j, hj, hx⟩
   have hKη : K * (η / (K + 1)) ≤ η := by
     rw [mul_div_assoc', div_le_iff₀ hK1, mul_comm η]
-    exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) η.2
+    exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) η.val_nonneg
   calc Ξ S ≤ ∑' j, Ξ (A j ∩ S) := (measure_mono hSA).trans (measure_iUnion_le _)
     _ ≤ ∑' j, (K : ℝ≥0∞) * (⨆ x ∈ A j, ⨆ y ∈ A j, ENNReal.ofReal (len (x - y))) ^ s :=
         tsum_le_tsum fun j => A5_measure_inter_le_of_diam Ξ hs ENNReal.coe_ne_top

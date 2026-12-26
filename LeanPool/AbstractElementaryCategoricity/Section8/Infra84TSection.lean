@@ -77,7 +77,7 @@ theorem infra_84_T_section {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     have hbFin : #F.M.bIdx < ℵ₀ := by
       have : Finite F.M.bIdx :=
         Finite.of_equiv (Fin P.n) (F.M.realEq.trans (P.arity F.M.hμ F.M.X)).symm
-      exact Cardinal.lt_aleph0_of_finite _
+      exact Cardinal.mk_lt_aleph0 _
     have hι : #ι < B.base.μ := hlev.symm ▸ _hu
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact (Cardinal.add_lt_of_lt (W.eligible_infinite _ B.base.hμ)

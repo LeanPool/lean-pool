@@ -156,7 +156,7 @@ theorem original_raw_overlap_localWeak
     originalOverlapConclusion (actualSelectedReal (V:Measure Film) hk G r) r k cost.toReal := by
   let Praw (i : I) (n : ℕ) := (P i n).map Subtype.val
   let _ (i : I) (n : ℕ) : IsProbabilityMeasure (Praw i n) :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr inferInstance
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr inferInstance
   have wc (i : I) (j : ℕ) : WordConverges (fun n=>(Praw i n).map (rivalGridWord (b i n) (mesh j)))
       ((V:Measure Film).map (sample (mesh j))) := by
     have w := grid_words_from_localWeak chart (fun n=>rawObservedProbability (P i n)

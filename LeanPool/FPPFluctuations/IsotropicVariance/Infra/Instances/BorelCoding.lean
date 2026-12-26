@@ -54,12 +54,12 @@ theorem measurableEmbedding_of_compact_cover {X Y : Type*} [TopologicalSpace X]
   intro A hA
   have hm (n) : MeasurableSet (f '' (A ∩ K n)) := by
     have : CompactSpace (K n) := isCompact_iff_compactSpace.mp (hK n)
-    have hc : Continuous (fun x : K n => f x.val) := hf.comp continuous_subtype_val
+    have hc : Continuous (fun x : K n => f x.val) := hf.comp continuous_subtypeVal
     have hi : Function.Injective (fun x : K n => f x.val) := hinj.comp Subtype.val_injective
     have hemb := hc.isClosedEmbedding hi
     have : PolishSpace (K n) := hemb.polishSpace
     have he := hc.measurableEmbedding hi
-    have hpre : MeasurableSet (Subtype.val ⁻¹' A : Set (K n)) := hA.preimage measurable_subtype_coe
+    have hpre : MeasurableSet (Subtype.val ⁻¹' A : Set (K n)) := hA.preimage measurable_subtypeVal
     have himage : (fun x : K n => f x.val) '' (Subtype.val ⁻¹' A) = f '' (A ∩ K n) := by
       ext y
       constructor

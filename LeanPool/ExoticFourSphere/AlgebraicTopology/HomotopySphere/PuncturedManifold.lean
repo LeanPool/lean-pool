@@ -225,8 +225,8 @@ lemma simplyConnected : SimplyConnectedSpace (↥puncturedSpace) := by
     let v := nestedSubtypeHomeomorph (s := right ∩ left) (t := puncturedSpace)
       (inter_subset_left.trans right_subset)
     exact v.symm.surjective.pathConnectedSpace v.symm.continuous
-  refine simplyConnected_union (U := U) (V := V) (open_right.preimage continuous_subtype_val)
-    (oV.preimage continuous_subtype_val) (eq_univ_of_forall ?_)
+  refine simplyConnected_union (U := U) (V := V) (open_right.preimage continuous_subtypeVal)
+    (oV.preimage continuous_subtypeVal) (eq_univ_of_forall ?_)
   rintro ⟨⟨x, y⟩, l⟩
   by_cases hy : y = 0
   · subst y

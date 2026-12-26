@@ -80,10 +80,10 @@ lemma SmoothGroupHom.IsCover.wind_loop {g : G} (e : p g = 1) :
       filter_upwards [ha.eventually (le_mem_nhds (show 1/4 < ‖x - c‖ by linarith))]
         with y hy using vanish hy
   let v (t : I) := k ((t : ℝ) - 1/2)
-  have cv : Continuous v := sk.continuous.comp (continuous_subtype_val.sub continuous_const)
+  have cv : Continuous v := sk.continuous.comp (continuous_subtypeVal.sub continuous_const)
   have w (t : I) : p (v t) = f (t : ℝ) := by
     have bd : |(t : ℝ) - 1/2| ≤ 1/2 :=
-      abs_le.mpr ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
+      abs_le.mpr ⟨by linarith [t.property.1], by linarith [t.property.2]⟩
     rcases bd.lt_or_eq with ht|ht
     · unfold f c v; rw [← AddCircle.coe_sub, circleLog_coe ht]
     rw [vanish]

@@ -56,7 +56,7 @@ lemma kummerPowerBasis_eigenvector_eq_rootMonomial
     conv_lhs => rw [← b.sum_repr z]
     simp only [map_sum, map_smul, hTbasis, smul_smul]
     classical
-    rw [Finset.sum_apply']
+    rw [sum_apply]
     change (∑ c, (((b.repr z c * ζ ^ (c : ℕ)) • b.repr (b c)) j)) = _
     rw [Finset.sum_eq_single j]
     · simp [mul_comm]
@@ -78,7 +78,7 @@ lemma kummerPowerBasis_eigenvector_eq_rootMonomial
   ext j
   rw [← Algebra.smul_def]
   rw [map_smul]
-  simp only [Finsupp.smul_apply, b.repr_self_apply]
+  simp only [smul_apply, b.repr_self_apply]
   by_cases hjk : j = k
   · subst k
     simp [c]

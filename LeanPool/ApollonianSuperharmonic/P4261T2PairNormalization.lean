@@ -27,9 +27,9 @@ namespace ApollonianSuperharmonic
 theorem P4261T2PairNormalization
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
     (C D : BandCircle) (i : Fin 3) (e : Bool)
-    (hC : q 0 = C.1.1) (hD : q i.succ = D.1.1)
+    (hC : q 0 = C.val.val) (hD : q i.succ = D.val.val)
     (T U : ProtoTile) (h k : PartialOdometer)
-    (hh : TileOdometer C.1.1 T h) (hk : TileOdometer C.1.1 U k)
+    (hh : TileOdometer C.val.val T h) (hk : TileOdometer C.val.val U k)
     (p r : Real × Real)
     (hp : PartialOdometerSlope h = some p) (hr : PartialOdometerSlope k = some r)
     (hc : TileCentroid U - TileCentroid T =
@@ -39,13 +39,13 @@ theorem P4261T2PairNormalization
       GaussianRealPoint (BandVectors.2 (q i.succ) (q 0))) :
     ∃ (g : BandPackingSymmetry) (qn : Fin 4 → CircleCoordinates)
       (Cn Dn : BandCircle) (j : Fin 3) (en : Bool) (pn rn : Real × Real),
-      ProperBandQuadruple qn ∧ qn 0 = Cn.1.1 ∧ qn j.succ = Dn.1.1 ∧
-      Cn.1.1 = BandPackingSymmetryCircleAction g C.1.1 ∧
-      Dn.1.1 = BandPackingSymmetryCircleAction g D.1.1 ∧
-      Cn.1.1.1 = C.1.1.1 ∧ Dn.1.1.1 = D.1.1.1 ∧
-      TileOdometer Cn.1.1 (BandPackingSymmetryTileAction g T)
+      ProperBandQuadruple qn ∧ qn 0 = Cn.val.val ∧ qn j.succ = Dn.val.val ∧
+      Cn.val.val = BandPackingSymmetryCircleAction g C.val.val ∧
+      Dn.val.val = BandPackingSymmetryCircleAction g D.val.val ∧
+      Cn.val.val.1 = C.val.val.1 ∧ Dn.val.val.1 = D.val.val.1 ∧
+      TileOdometer Cn.val.val (BandPackingSymmetryTileAction g T)
         (BandPackingSymmetryPartialOdometerAction g h) ∧
-      TileOdometer Cn.1.1 (BandPackingSymmetryTileAction g U)
+      TileOdometer Cn.val.val (BandPackingSymmetryTileAction g U)
         (BandPackingSymmetryPartialOdometerAction g k) ∧
       PartialOdometerSlope (BandPackingSymmetryPartialOdometerAction g h) = some pn ∧
       PartialOdometerSlope (BandPackingSymmetryPartialOdometerAction g k) = some rn ∧
@@ -56,7 +56,7 @@ theorem P4261T2PairNormalization
       rn - pn = (if en = true then (1 : Real) else -1) •
         GaussianRealPoint (BandVectors.2 (qn j.succ) (qn 0)) ∧
       ((∃ P : FordFareyParameter, 1 < P.q ∧ qn = FordRecursiveQuadruple P) ∨
-        (∃ K : DiamondParameter, 1 < K.1 ∧ qn = DiamondRecursiveQuadruple K) ∨
+        (∃ K : DiamondParameter, 1 < K.val ∧ qn = DiamondRecursiveQuadruple K) ∨
         Nonempty (BandOrderedGeneralConfiguration qn)) := by
 -- BODY
   classical
@@ -80,7 +80,7 @@ theorem P4261T2PairNormalization
       · exact hq.2 2
       · exact hq.2 0
       · exact hq.2 1
-  have hqa0 : qa 0 = C.1.1 := hC
+  have hqa0 : qa 0 = C.val.val := hC
   have hqa00 : qa 0 = q 0 := rfl
   have hqai : qa (i - a).succ = q i.succ := by
     fin_cases a <;> fin_cases i <;> rfl
@@ -98,9 +98,9 @@ theorem P4261T2PairNormalization
   let qn := BandPackingSymmetryQuadrupleAction g qa
   let j : Fin 3 := if BandPackingSymmetryReversesOrientation g then -(i - a) else i - a
   have hqn : ProperBandQuadruple qn := BandPackingSymmetryProperCovariance g qa hqa
-  have hroot : qn 0 = BandPackingSymmetryCircleAction g C.1.1 := by
+  have hroot : qn 0 = BandPackingSymmetryCircleAction g C.val.val := by
     simp [qn, BandPackingSymmetryQuadrupleAction, hqa0]
-  have hparent : qn j.succ = BandPackingSymmetryCircleAction g D.1.1 := by
+  have hparent : qn j.succ = BandPackingSymmetryCircleAction g D.val.val := by
     have hrev : ∀ n : Fin 3,
         (if BandPackingSymmetryReversesOrientation g then
             -(if BandPackingSymmetryReversesOrientation g then -n else n)
@@ -115,14 +115,14 @@ theorem P4261T2PairNormalization
     rw [hidx]
     dsimp only [j]
     rw [hrev, hqai, hD]
-  have hrootcurv : (qn 0).1 = C.1.1.1 := by
+  have hrootcurv : (qn 0).1 = C.val.val.1 := by
     rw [hroot]
     exact (BandPackingSymmetryCovariance g).1 _
-  have hparentcurv : (qn j.succ).1 = D.1.1.1 := by
+  have hparentcurv : (qn j.succ).1 = D.val.val.1 := by
     rw [hparent]
     exact (BandPackingSymmetryCovariance g).1 _
-  have hpC : 0 < (qn 0).1 := by rw [hrootcurv]; exact C.2
-  have hpD : 0 < (qn j.succ).1 := by rw [hparentcurv]; exact D.2
+  have hpC : 0 < (qn 0).1 := by rw [hrootcurv]; exact C.property
+  have hpD : 0 < (qn j.succ).1 := by rw [hparentcurv]; exact D.property
   let Cn : BandCircle := ⟨⟨qn 0,
     ⟨Or.inl hpC, ⟨qn, hqn.1, 0, rfl⟩⟩⟩, hpC⟩
   let Dn : BandCircle := ⟨⟨qn j.succ,

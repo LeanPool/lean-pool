@@ -113,9 +113,9 @@ private theorem hc :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → ((q (0 :
-            Fin (4 : ℕ)) = C.1.1) → ((∀ r : Fin 4 → CircleCoordinates, SemiProperQuadruple r → ∀
+            Fin (4 : ℕ)) = C.val.val) → ((∀ r : Fin 4 → CircleCoordinates, SemiProperQuadruple r → ∀
             k : Fin 4, 0 ≤ (r k).1) → ((∀ r : Fin 4 → CircleCoordinates, SemiProperQuadruple r →
-            (r 0).1 = 1 → (∀ j : Fin 3, (r j.succ).1 = 0) → False) → (C.1.1.1 ≠ 1)))) ) := by
+            (r 0).1 = 1 → (∀ j : Fin 3, (r j.succ).1 = 0) → False) → (C.val.val.1 ≠ 1)))) ) := by
   classical
   intro C q hq hC nonnegative impossible heq
   apply impossible q hq.1
@@ -132,20 +132,21 @@ private theorem generator_mem :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → ((q (0 :
-            Fin (4 : ℕ)) = C.1.1) → ((BandVectors.1 (q 1) (q 0) + BandVectors.1 (q 2) (q 0) +
+            Fin (4 : ℕ)) = C.val.val) → ((BandVectors.1 (q 1) (q 0) + BandVectors.1 (q 2) (q 0) +
             BandVectors.1 (q 3) (q 0) = 0) → (∀ (p : Fin (4 : ℕ) → CircleCoordinates), (∀ (q' :
             Fin (4 : ℕ) → CircleCoordinates), SemiProperQuadruple q' → q' (0 : Fin (4 : ℕ)) =
-            C.1.1 → (∀ (j : Fin (3 : ℕ)), (q' j.succ).1 < C.1.1.1) → ∀ (D : CircleCoordinates),
-            (∃ (j : Fin (3 : ℕ)), p j.succ = D) ↔ ∃ (j : Fin (3 : ℕ)), q' j.succ = D) → (
+            C.val.val → (∀ (j : Fin (3 : ℕ)), (q' j.succ).1 < C.val.val.1) →
+            ∀ (D : CircleCoordinates), (∃ (j : Fin (3 : ℕ)), p j.succ = D) ↔
+              ∃ (j : Fin (3 : ℕ)), q' j.succ = D) → (
         let K : AddSubgroup GaussianInt := AddSubgroup.closure
           ({BandVectors.1 (q 1) (q 0), BandVectors.1 (q 2) (q 0)} : Set GaussianInt)
-        ∀ x : GaussianInt, (∃ r : Fin 4 → CircleCoordinates, SemiProperQuadruple r ∧ r 0 = C.1.1
-            ∧ (∀ j : Fin 3, (r j.succ).1 < C.1.1.1) ∧ ∃ j : Fin 3, x = BandVectors.1 (r j.succ)
-            (r 0)) → x ∈ K)))) ) := by
+        ∀ x : GaussianInt, (∃ r : Fin 4 → CircleCoordinates, SemiProperQuadruple r ∧
+            r 0 = C.val.val ∧ (∀ j : Fin 3, (r j.succ).1 < C.val.val.1) ∧
+            ∃ j : Fin 3, x = BandVectors.1 (r j.succ) (r 0)) → x ∈ K)))) ) := by
   classical
   intro C q hq hC relation p huniq K x hx
   rcases hx with ⟨r, hr, hr0, hrt, j, hx⟩
-  have hs : ∀ k : Fin 3, (r k.succ).1 < C.1.1.1 := hrt
+  have hs : ∀ k : Fin 3, (r k.succ).1 < C.val.val.1 := hrt
   have child := (huniq r hr hr0 hs (r j.succ)).mpr ⟨j, rfl⟩
   rcases child with ⟨k, hk⟩
   have child' := (huniq q hq.1 hC (by simpa [hC] using hq.2) (p k.succ)).mp ⟨k, rfl⟩
@@ -170,12 +171,13 @@ private theorem lattice_le :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (C.1.1.1 ≠ 1) → (
+        ∀ (C : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (C.val.val.1 ≠ 1) → (
         let K : AddSubgroup GaussianInt := AddSubgroup.closure
           ({BandVectors.1 (q 1) (q 0), BandVectors.1 (q 2) (q 0)} : Set GaussianInt)
-        (∀ x : GaussianInt, (∃ r : Fin 4 → CircleCoordinates, SemiProperQuadruple r ∧ r 0 = C.1.1
-            ∧ (∀ j : Fin 3, (r j.succ).1 < C.1.1.1) ∧ ∃ j : Fin 3, x = BandVectors.1 (r j.succ)
-            (r 0)) → x ∈ K) → (TilingLattice C ≤ K)) ) := by
+        (∀ x : GaussianInt, (∃ r : Fin 4 → CircleCoordinates, SemiProperQuadruple r ∧
+            r 0 = C.val.val ∧ (∀ j : Fin 3, (r j.succ).1 < C.val.val.1) ∧
+            ∃ j : Fin 3, x = BandVectors.1 (r j.succ) (r 0)) → x ∈ K) →
+        (TilingLattice C ≤ K)) ) := by
   classical
   intro C q hc K generator_mem
   unfold TilingLattice
@@ -189,8 +191,8 @@ private theorem first_mem :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → ((q (0 :
-            Fin (4 : ℕ)) = C.1.1) → ((C.1.1.1 ≠ 1) → (BandVectors.1 (q 1) (q 0) ∈ TilingLattice
-            C))) ) := by
+            Fin (4 : ℕ)) = C.val.val) → ((C.val.val.1 ≠ 1) →
+            (BandVectors.1 (q 1) (q 0) ∈ TilingLattice C))) ) := by
   classical
   intro C q hq hC hc
   unfold TilingLattice
@@ -203,8 +205,8 @@ private theorem second_mem :
       classical
       exact
         ∀ (C : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (ProperBandQuadruple q) → ((q (0 :
-            Fin (4 : ℕ)) = C.1.1) → ((C.1.1.1 ≠ 1) → (BandVectors.1 (q 2) (q 0) ∈ TilingLattice
-            C))) ) := by
+            Fin (4 : ℕ)) = C.val.val) → ((C.val.val.1 ≠ 1) →
+            (BandVectors.1 (q 2) (q 0) ∈ TilingLattice C))) ) := by
   classical
   intro C q hq hC hc
   unfold TilingLattice
@@ -238,12 +240,12 @@ private theorem positive :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.1.1) → (0
-            < (q 0).1) ) := by
+        ∀ (C : BandCircle), ∀ (q : Fin 4 → CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.val.val) →
+            (0 < (q 0).1) ) := by
   classical
   intro C q hC
   rw [hC]
-  exact C.2
+  exact C.property
 
 private theorem determinant_nonzero :
     (by
@@ -647,7 +649,7 @@ end TilingBasisProof
 
 theorem TilingLatticeBasis (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (hC : q 0 = C.1.1) :
+    (hC : q 0 = C.val.val) :
     let a := BandVectors.1 (q 1) (q 0)
     let b := BandVectors.1 (q 2) (q 0)
     let u := BandVectors.1 (q 0) (q 1)
@@ -665,7 +667,7 @@ theorem TilingLatticeBasis (C : BandCircle)
         (mn.1 : GaussianInt) * u + (mn.2 : GaussianInt) * v =
           (w : GaussianInt)) ∧
       ∃ R : Finset GaussianInt,
-        LatticeFundamentalSet L R ∧ R.card = C.1.1.1.natAbs := by
+        LatticeFundamentalSet L R ∧ R.card = C.val.val.1.natAbs := by
 -- BODY
   classical
   dsimp

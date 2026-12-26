@@ -272,7 +272,7 @@ theorem continuous_residual_provider {Ω : Type*} [MeasurableSpace Ω] (P : Meas
           (fun s => orthogonalResidual W g s (J p)) =ᵐ[P]
           (fun s => E (fun i => B i s - W (unitDirection g) s • d i) p) := by
         filter_upwards [hB p.1 p.2, hdec (J p)] with s hBs hds
-        dsimp only [E, ContinuousMap.sub_apply, ContinuousMap.smul_apply, smul_eq_mul]
+        dsimp only [E, sub_apply, smul_apply, smul_eq_mul]
         rw [hBs, hj] at hds
         linarith only [hds]
       exact ae_all_iff.mpr hpoint |>.mono fun s hs => funext hs

@@ -105,23 +105,23 @@ private lemma Q_two_sub_prod_eq_neg_diagonal (a : Fin 2 → ι → ℂ)
     summable_mul_of_summable_norm (ha 0) (ha 1)
   have h_split :
       (∑' p : ι × ι, a 0 p.1 * a 1 p.2) =
-        (∑' p : offDiag, a 0 p.1.1 * a 1 p.1.2) +
-        (∑' p : (offDiagᶜ : Set (ι × ι)), a 0 p.1.1 * a 1 p.1.2) := by
+        (∑' p : offDiag, a 0 p.val.1 * a 1 p.val.2) +
+        (∑' p : (offDiagᶜ : Set (ι × ι)), a 0 p.val.1 * a 1 p.val.2) := by
     rw [← hpair_summable.tsum_subtype_add_tsum_subtype_compl offDiag]
   have hQ_subtype :
       (∑' p : ι × ι, offDiag.indicator (fun p ↦ a 0 p.1 * a 1 p.2) p) =
-        ∑' p : offDiag, a 0 p.1.1 * a 1 p.1.2 := by
+        ∑' p : offDiag, a 0 p.val.1 * a 1 p.val.2 := by
     exact (tsum_subtype offDiag (fun p : ι × ι ↦ a 0 p.1 * a 1 p.2)).symm
   have hdiag :
-      (∑' p : (offDiagᶜ : Set (ι × ι)), a 0 p.1.1 * a 1 p.1.2) =
+      (∑' p : (offDiagᶜ : Set (ι × ι)), a 0 p.val.1 * a 1 p.val.2) =
         ∑' j : ι, a 0 j * a 1 j := by
-    have hdiag_eq : ∀ p : (offDiagᶜ : Set (ι × ι)), p.1.1 = p.1.2 := by
+    have hdiag_eq : ∀ p : (offDiagᶜ : Set (ι × ι)), p.val.1 = p.val.2 := by
       intro p
-      have hpnot : ¬ p.1 ∈ offDiag := by
-        simpa only [Set.mem_compl_iff] using p.2
+      have hpnot : ¬ p.val ∈ offDiag := by
+        simpa only [Set.mem_compl_iff] using p.property
       exact Classical.not_not.mp (by simpa [offDiag] using hpnot)
     let diagEquiv : (offDiagᶜ : Set (ι × ι)) ≃ ι :=
-      { toFun := fun p : (offDiagᶜ : Set (ι × ι)) ↦ p.1.1
+      { toFun := fun p : (offDiagᶜ : Set (ι × ι)) ↦ p.val.1
         invFun := fun j ↦ ⟨(j, j), by simp [offDiag]⟩
         left_inv := by
           intro p
@@ -215,7 +215,7 @@ private lemma pointwise_estimate_normalized_base (a : Fin 2 → ι → ℂ)
     _ ≤ 1 := by
       calc
         (B (by norm_num : 2 ≤ (2 : ℕ)) a) ^ 2 ≤ (1 : ENNReal) ^ 2 :=
-          ENNReal.pow_le_pow_left hB
+          pow_le_pow_left hB
         _ = 1 := by norm_num
     _ = normalizedPointwiseBound (by norm_num : 2 ≤ (2 : ℕ)) a := hnorm.symm
 
@@ -349,13 +349,13 @@ private lemma tsum_compl_range_injective {k : ℕ} (g : Fin k → ι) (hg : allD
       (∑' m : { m // ∀ i : Fin k, g i ≠ m }, f m) =
         ∑' m : ((Set.range g)ᶜ : Set ι), f m := by
     let e : { m // ∀ i : Fin k, g i ≠ m } ≃ ((Set.range g)ᶜ : Set ι) :=
-      { toFun := fun m ↦ ⟨m.1, by
+      { toFun := fun m ↦ ⟨m.val, by
           simp only [Set.mem_compl_iff, Set.mem_range, not_exists]
           intro i
-          exact m.2 i⟩
-        invFun := fun m ↦ ⟨m.1, by
+          exact m.property i⟩
+        invFun := fun m ↦ ⟨m.val, by
           intro i hgi
-          exact m.2 ⟨i, hgi⟩⟩
+          exact m.property ⟨i, hgi⟩⟩
         left_inv := by
           intro m
           rfl
@@ -655,7 +655,7 @@ private lemma collision_sum_enorm_le_one {k : ℕ} (hk : 2 ≤ k)
     _ ≤ 1 := by
       calc
         (B (by omega : 2 ≤ k + 1) a) ^ 2 ≤ (1 : ENNReal) ^ 2 :=
-          ENNReal.pow_le_pow_left hB
+          pow_le_pow_left hB
         _ = 1 := by norm_num
 
 omit [Countable ι] in
@@ -853,7 +853,7 @@ private lemma collision_error_bound_normalized {k : ℕ} (hk : 2 ≤ k)
       simpa [normalizedPointwiseBound] using hih
     _ ≤ pointwiseConstant k *
         (max 1 (A (by omega : 2 ≤ k + 1) a)) ^ (k - 2) := by
-      exact mul_le_mul' le_rfl (ENNReal.pow_le_pow_left hA)
+      exact mul_le_mul' le_rfl (pow_le_pow_left hA)
 
 private lemma collision_Q_bound_normalized {k : ℕ} (hk : 2 ≤ k)
     (ih : ∀ (b : Fin k → ι → ℂ),
@@ -938,7 +938,7 @@ private lemma normalized_step_error_bound {k : ℕ} (hk : 2 ≤ k)
           ≤ pointwiseConstant k * (max 1 (A hk (initFamily a))) ^ (k - 2) := by
         simpa [normalizedPointwiseBound] using hih
       _ ≤ pointwiseConstant k * M ^ (k - 2) := by
-        exact mul_le_mul' le_rfl (ENNReal.pow_le_pow_left hA)
+        exact mul_le_mul' le_rfl (pow_le_pow_left hA)
   have hlast : ‖L‖ₑ ≤ M := by
     have hraw :
         ‖s (a (Fin.last k))‖ₑ ≤ A (by omega : 2 ≤ k + 1) a := by
@@ -1231,7 +1231,7 @@ private lemma rescale_normalized_bound_le_original (hk : 2 ≤ k)
       (B hk a) ^ (k - 2) * X ^ (k - 2)
           = (B hk a * X) ^ (k - 2) := by
         rw [mul_pow]
-      _ ≤ M ^ (k - 2) := ENNReal.pow_le_pow_left hBmax
+      _ ≤ M ^ (k - 2) := pow_le_pow_left hBmax
   have hcore :
       (B hk a) ^ k * X ^ (k - 2) ≤ (B hk a) ^ 2 * M ^ (k - 2) := by
     have hkpow : (B hk a) ^ k = (B hk a) ^ 2 * (B hk a) ^ (k - 2) := by

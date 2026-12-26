@@ -32,7 +32,7 @@ theorem MeasureTheory.tendsto_measure_biUnion_lt {α : Type*} {m : MeasurableSpa
     rw [← comap_coe_Iio_nhdsLT a hdense]
     infer_instance
   simp_rw [← map_coe_Iio_atTop a hdense, tendsto_map'_iff, ← mem_Iio, biUnion_eq_iUnion]
-  exact tendsto_measure_iUnion_atTop fun i j hle ↦ hm i j hle j.2
+  exact tendsto_measure_iUnion_atTop fun i j hle ↦ hm i j hle j.property
 
 theorem continuousWithinAt_Iio_measure_ball {X : Type*} [PseudoMetricSpace X]
     {_ : MeasurableSpace X} {μ : Measure X} {x : X} {r : ℝ} :

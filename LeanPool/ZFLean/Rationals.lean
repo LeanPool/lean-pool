@@ -119,7 +119,7 @@ theorem one_ne_zero : (1 : ZFRat) ≠ 0 := by
 /-- Imported ZFLean declaration. -/
 noncomputable abbrev add (n m : ZFRat) : ZFRat :=
   Quotient.liftOn₂ n m (fun ⟨a, b⟩ ⟨c, d⟩ ↦
-    mk (a * d + b * c, ⟨b.1 * d.1, fun c ↦ nomatch d.2 (ZFInt.mul_eq_zero_of_ne_zero c b.2)⟩))
+    mk (a * d + b * c, ⟨b.val * d.val, fun c ↦ nomatch d.property (ZFInt.mul_eq_zero_of_ne_zero c b.property)⟩))
     fun ⟨x₁, x₂, hx₂⟩ ⟨y₁, y₂, hy₂⟩ ⟨u₁, u₂, hu₂⟩ ⟨v₁, v₂, hv₂⟩ hxu hyv ↦ sound (by
       have h1 : x₁ * u₂ = x₂ * u₁ := hxu
       have h2 : y₁ * v₂ = y₂ * v₁ := hyv
@@ -141,7 +141,7 @@ noncomputable abbrev add (n m : ZFRat) : ZFRat :=
 protected noncomputable instance : Add ZFRat := ⟨ZFRat.add⟩
 theorem add_eq (n m : ZFInt × ZFInt') :
   mk n + mk m = mk (n.1 * m.2 + n.2 * m.1,
-    ⟨n.2.1 * m.2.1, fun c ↦ nomatch m.2.2 (ZFInt.mul_eq_zero_of_ne_zero c n.2.2)⟩) := rfl
+    ⟨n.2.val * m.2.val, fun c ↦ nomatch m.2.property (ZFInt.mul_eq_zero_of_ne_zero c n.2.property)⟩) := rfl
 
 theorem add_assoc (n m k : ZFRat) : n + (m + k) = n + m + k := by
   induction n using Quotient.ind
@@ -247,7 +247,7 @@ noncomputable abbrev sub (n m : ZFRat) : ZFRat := n + -m
 protected noncomputable instance : Sub ZFRat := ⟨ZFRat.sub⟩
 theorem sub_eq (n m : ZFInt × ZFInt') :
   mk n - mk m = mk (n.1 * m.2 - m.1 * n.2, ⟨n.2 * m.2,
-    fun c ↦ nomatch m.2.2 (ZFInt.mul_eq_zero_of_ne_zero c n.2.2)⟩) := by
+    fun c ↦ nomatch m.2.property (ZFInt.mul_eq_zero_of_ne_zero c n.2.property)⟩) := by
   apply sound
   ring
 
@@ -325,7 +325,7 @@ noncomputable abbrev mul (n m : ZFRat) : ZFRat :=
 noncomputable instance : Mul ZFRat := ⟨ZFRat.mul⟩
 theorem mul_eq (n m : ZFInt × ZFInt') :
   mk n * mk m = mk (n.1 * m.1, ⟨n.2 * m.2,
-    fun c ↦ nomatch m.2.2 (ZFInt.mul_eq_zero_of_ne_zero c n.2.2)⟩) := rfl
+    fun c ↦ nomatch m.2.property (ZFInt.mul_eq_zero_of_ne_zero c n.2.property)⟩) := rfl
 
 theorem mul_comm (n m : ZFRat) : n * m = m * n := by
   induction n using Quotient.ind
@@ -409,8 +409,8 @@ abbrev ZFRat' := {x : ZFRat // x ≠ 0}
 /-- Imported ZFLean declaration. -/
 protected noncomputable abbrev inv : ZFRat' → ZFRat' := fun ⟨x, hx⟩ ↦ by
   let a := x.out.1
-  let hb := x.out.2.2
-  set b := x.out.2.1
+  let hb := x.out.2.property
+  set b := x.out.2.val
   have : a ≠ 0 := by
     intro contr
     have : mk (0, ⟨b, hb⟩) = x := by
@@ -452,20 +452,20 @@ theorem div_eq_mul_inv {n m : ZFRat} (hm : m ≠ 0) : n / m = n * (⟨m, hm⟩:Z
   rw [div, dite_eq_left hm]
 
 @[simp]
-theorem mul_inv' {a : ZFRat'} : a.1 * a⁻¹ = 1 := by
+theorem mul_inv' {a : ZFRat'} : a.val * a⁻¹ = 1 := by
   obtain ⟨a, ha⟩ := a
   induction a using Quotient.ind
   rename_i a
   apply sound
   rw [ZFSet.qrel]
   simp only [mk_eq, ZFInt.mul_one, ne_eq]
-  change ZFSet.qrel ⟨a.1, ⟨a.2.1, a.2.2⟩⟩ (mk a).out
+  change ZFSet.qrel ⟨a.1, ⟨a.2.val, a.2.property⟩⟩ (mk a).out
   rw [←eq]
   simp_all
 theorem mul_inv {a : ZFRat} (ha : a ≠ 0) : a * a⁻¹ = 1 := by
   rw [inv_eq ha, @mul_inv' (⟨a, ha⟩ : ZFRat')]
 
-theorem inv_mul' {a : ZFRat'} : a⁻¹ * a.1 = 1 := by
+theorem inv_mul' {a : ZFRat'} : a⁻¹ * a.val = 1 := by
   rw [mul_comm]
   exact mul_inv'
 theorem inv_mul {a : ZFRat} (ha : a ≠ 0) : a⁻¹ * a = 1 := by

@@ -440,7 +440,7 @@ def certifiedColumnPairTest {n : ℕ}
     machinePairFirst_pair, machinePairSecond_pair,
     machineLengthBits_encode, finUnaryCode, List.length_replicate,
     machineBinaryNatEqBit_pair_natBits, machineNotBit_one]
-  by_cases hval : a.1 = b.1
+  by_cases hval : a.val = b.val
   · have hab : a = b := Fin.ext hval
     simp [hab]
   · have hab : a ≠ b := fun h ↦ hval (congrArg Fin.val h)

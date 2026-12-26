@@ -42,7 +42,7 @@ theorem exists_unit_path_lift_restrict_commuting
     let r : Matrix (Fin n) (Fin n) C(X, ℂ) →+*
         Matrix (Fin n) (Fin n) C(A, ℂ) :=
       (ContinuousMap.compRightAlgHom ℂ ℂ
-        ⟨(Subtype.val : A → X), continuous_subtype_val⟩).toRingHom.mapMatrix
+        ⟨(Subtype.val : A → X), continuous_subtypeVal⟩).toRingHom.mapMatrix
     ∀ (a : (Matrix (Fin n) (Fin n) C(X, ℂ))ˣ), Commute (a : Matrix _ _ _) P →
       ∀ (b : C(I, (Matrix (Fin n) (Fin n) C(A, ℂ))ˣ)),
         (∀ t, Commute (b t : Matrix _ _ _) (r P)) →
@@ -59,14 +59,14 @@ theorem exists_unit_path_lift_restrict_commuting
   let MA := Matrix (Fin n) (Fin n) C(A, ℂ)
   let r : MX →+* MA :=
     (ContinuousMap.compRightAlgHom ℂ ℂ
-      ⟨(Subtype.val : A → X), continuous_subtype_val⟩).toRingHom.mapMatrix
+      ⟨(Subtype.val : A → X), continuous_subtypeVal⟩).toRingHom.mapMatrix
   have hr : Continuous r := by
     apply continuous_pi
     intro i
     apply continuous_pi
     intro j
     exact (ContinuousMap.compRightAlgHom_continuous ℂ ℂ
-      ⟨(Subtype.val : A → X), continuous_subtype_val⟩).comp
+      ⟨(Subtype.val : A → X), continuous_subtypeVal⟩).comp
       ((continuous_apply j).comp (continuous_apply i))
   let S := Subalgebra.centralizer ℝ ({P} : Set MX)
   let T := Subalgebra.centralizer ℝ ({r P} : Set MA)
@@ -85,13 +85,13 @@ theorem exists_unit_path_lift_restrict_commuting
       map_one' := Subtype.ext r.map_one
       map_add' := fun z w ↦ Subtype.ext (r.map_add z.val w.val)
       map_mul' := fun z w ↦ Subtype.ext (r.map_mul z.val w.val) }
-  have hf : Continuous f := (hr.comp continuous_subtype_val).subtype_mk _
+  have hf : Continuous f := (hr.comp continuous_subtypeVal).subtype_mk _
   -- Extend the whole parameter family by Tietze, then keep exactly its two diagonal blocks.
   have hI : Function.Surjective (f.compLeftContinuous I hf) := by
     intro q
     let qij (i j : Fin n) : C(I × A, ℂ) :=
       ⟨fun z ↦ (q z.1).val i j z.2, by
-        have hq : Continuous (fun t ↦ (q t).val) := continuous_subtype_val.comp q.continuous
+        have hq : Continuous (fun t ↦ (q t).val) := continuous_subtypeVal.comp q.continuous
         have hcoord : Continuous (fun t ↦ (q t).val i j) :=
           (continuous_apply j).comp ((continuous_apply i).comp hq)
         exact (hcoord.comp continuous_fst).eval continuous_snd⟩
@@ -161,7 +161,7 @@ theorem exists_unit_path_lift_restrict_commuting
   obtain ⟨cS, hcSzero, hcS⟩ := exists_unit_path_lift f hf hs hI aS bT hbzero
   let c : C(I, MXˣ) :=
     ⟨fun t ↦ Units.map S.val.toMonoidHom (cS t),
-      (continuous_unitsMap S.val.toRingHom continuous_subtype_val).comp cS.continuous⟩
+      (continuous_unitsMap S.val.toRingHom continuous_subtypeVal).comp cS.continuous⟩
   refine ⟨c, ?_, ?_, ?_⟩
   · apply Units.ext
     have h := congrArg (fun u : Sˣ ↦ (u.val : MX)) hcSzero

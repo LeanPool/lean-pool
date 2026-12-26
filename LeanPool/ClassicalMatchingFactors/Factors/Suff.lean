@@ -181,7 +181,7 @@ open Classical in
 theorem exists_dart_of_notMem_Tset {v : V} (hv : v ∉ Tset G f U) :
     ∃ d : G.Dart, d.fst = v := by
   obtain ⟨i, -⟩ := exists_inner_of_notMem_Tset hv
-  have : 0 < G.degree v := by have := i.2; omega
+  have : 0 < G.degree v := by have := i.isLt; omega
   obtain ⟨u, hu⟩ := G.degree_pos_iff_exists_adj v |>.mp this
   exact ⟨⟨(v, u), hu⟩, rfl⟩
 
@@ -351,18 +351,18 @@ theorem reach_inner_inner (hmin : ∀ x ∈ U, ¬ TwoComp (gadget G f) U x) {r r
 open Classical in
 theorem reach_inner_of_reachable (hmin : ∀ x ∈ U, ¬ TwoComp (gadget G f) U x)
     {u w : ↥(((Sset G f U ∪ Tset G f U : Finset V) : Set V)ᶜ)} (p : (Gr G f U).Walk u w) :
-    ∀ (i : Fin (G.degree u.1 - f u.1)) (i' : Fin (G.degree w.1 - f w.1)),
+    ∀ (i : Fin (G.degree u.val - f u.val)) (i' : Fin (G.degree w.val - f w.val)),
     (del (gadget G f) U).Reachable
-      ⟨.inr ⟨u.1, i⟩, (mem_del_verts _).mpr (F1 hmin (notMem_T_of_notMem_union u.2) i)⟩
-      ⟨.inr ⟨w.1, i'⟩, (mem_del_verts _).mpr (F1 hmin (notMem_T_of_notMem_union w.2) i')⟩ := by
+      ⟨.inr ⟨u.val, i⟩, (mem_del_verts _).mpr (F1 hmin (notMem_T_of_notMem_union u.property) i)⟩
+      ⟨.inr ⟨w.val, i'⟩, (mem_del_verts _).mpr (F1 hmin (notMem_T_of_notMem_union w.property) i')⟩ := by
   induction p with
   | @nil x =>
     intro i i'
-    exact reach_inner hmin x.2 (.inr ⟨_, i⟩) (F1 hmin (notMem_T_of_notMem_union x.2) i) rfl i'
+    exact reach_inner hmin x.property (.inr ⟨_, i⟩) (F1 hmin (notMem_T_of_notMem_union x.property) i) rfl i'
   | @cons a b c hadj p ih =>
     intro i i'
-    obtain ⟨i'', -⟩ := exists_inner_of_notMem_Tset (notMem_T_of_notMem_union b.2)
-    exact (reach_inner_inner hmin a.2 b.2 hadj i i'').trans (ih i'' i')
+    obtain ⟨i'', -⟩ := exists_inner_of_notMem_Tset (notMem_T_of_notMem_union b.property)
+    exact (reach_inner_inner hmin a.property b.property hadj i i'').trans (ih i'' i')
 
 open Classical in
 theorem reach_of_lab_eq (hmin : ∀ x ∈ U, ¬ TwoComp (gadget G f) U x) (a b : GV G f)

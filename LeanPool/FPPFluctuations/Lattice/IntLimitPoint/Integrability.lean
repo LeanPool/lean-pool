@@ -32,7 +32,7 @@ theorem intPoint_measurable_epiCost (x y : ℝ) :
   intro c
   let I := {p : ℚ × ℚ // ((p.2 : ℝ) : EReal) < c}
   let U (p : I) : Set (ℝ × ℝ × ℝ) :=
-    {x} ×ˢ ({y} ×ˢ Icc (p.1.1 : ℝ) (p.1.2 : ℝ))
+    {x} ×ˢ ({y} ×ˢ Icc (p.val.1 : ℝ) (p.val.2 : ℝ))
   have hU (p : I) : IsCompact (U p) :=
     isCompact_singleton.prod (isCompact_singleton.prod isCompact_Icc)
   have heq : (fun E : intEpiSpace => intEpiCost E x y) ⁻¹' Iio c =
@@ -58,7 +58,7 @@ theorem intPoint_measurable_epiCost (x y : ℝ) :
       subst a
       subst b
       have hle : intEpiCost E x y ≤ (z : EReal) := sInf_le ⟨z, hz, rfl⟩
-      exact hle.trans_lt ((EReal.coe_le_coe_iff.mpr hzle).trans_lt p.2)
+      exact hle.trans_lt ((EReal.coe_le_coe_iff.mpr hzle).trans_lt p.property)
   rw [heq]
   exact MeasurableSet.iUnion fun p => (int_isOpen_miss (hU p)).isClosed_compl.measurableSet
 

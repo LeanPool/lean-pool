@@ -70,7 +70,7 @@ theorem four_host_section_through_every_original_fit {U : Set (Coord 8)}
             AnalyticOnNhd ℝ σ B ∧ σ (host x) = x ∧ ∀ s ∈ B, σ s ∈ fits U Y ∧ host (σ s) = s := by
   classical
   obtain ⟨A,hAc,hrep,hunion⟩ := countable_positive_thirteen_mark_fit_atlas 8 hU Y hY
-  choose m hm W φ hW hφ hIm using fun i : A => hrep i.val i.2
+  choose m hm W φ hW hφ hIm using fun i : A => hrep i.val i.property
   refine ⟨A,hAc,hunion,m,W,φ,fun i => ⟨hm i,hW i,hφ i,hIm i⟩,?_⟩
   intro x hx
   by_cases hexc : host x ∈ ⋃ i : A, (host ∘ φ i) '' {z ∈ W i | ¬ Function.Surjective (fderiv ℝ
@@ -95,7 +95,7 @@ theorem four_host_section_through_every_original_fit {U : Set (Coord 8)}
     rw [← hfa',hηa,hax]
   · intro s hs
     have him : φ i (η s) ∈ φ i '' W i := ⟨η s,(hηsect s hs).1,rfl⟩
-    have hA : φ i (η s) ∈ ⋃₀ A := ⟨i.val,i.2,hIm i ▸ him⟩
+    have hA : φ i (η s) ∈ ⋃₀ A := ⟨i.val,i.property,hIm i ▸ him⟩
     exact ⟨hunion ▸ hA,(hηsect s hs).2⟩
 
 end C179Analytic.FourHostOriginalFitSections

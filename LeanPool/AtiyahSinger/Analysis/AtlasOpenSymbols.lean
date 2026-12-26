@@ -108,7 +108,7 @@ theorem atlasGlobalSymbolInChart_restrictOpen
           𝓘(ℝ, EuclideanSpace ℝ (Fin n)) c x.val := by
     have h := mfderiv_comp x
       (mdifferentiableAt_atlas (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) hc hxsource)
-      ((contMDiff_subtype_val (U := U) (n := ∞)).mdifferentiable (by simp) x)
+      ((contMDiff_subtypeVal (U := U) (n := ∞)).mdifferentiable (by simp) x)
     rw [mfderiv_openSubtypeVal] at h
     apply ContinuousLinearMap.ext
     intro v

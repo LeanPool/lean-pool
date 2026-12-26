@@ -112,23 +112,12 @@ theorem denseExecuteInstructionTM_imm_hoareTime_frame
     have hsourceContent :
         (work tapes.data.update.entry.source).HasBinaryContent
           (overlay.flatMap Entry.encode) := by
-      have hcells : (work tapes.data.update.entry.source).cells =
-          (baseWork tapes.data.update.entry.source).cells := by
-        calc
-          (work tapes.data.update.entry.source).cells =
-              (updateWork tapes.data.update.entry.source).cells := hsourceCells
-          _ = (valueWork tapes.data.update.entry.source).cells := by
-            congr 1
-            rw [hupdateWork]
-            exact Function.update_of_ne
-              (tapes.data.update.ne (by decide)) _ _
-          _ = (baseWork tapes.data.update.entry.source).cells := by
-            congr 1
-            rw [hvalueWork]
-            exact Function.update_of_ne
-              (tapes.data.update.ne (by decide)) _ _
-      unfold Tape.HasBinaryContent
-      rw [hcells]
+      have hsourceQuery : tapes.data.update.entry.source ≠ tapes.data.update.entry.query :=
+        tapes.data.update.ne (by decide)
+      have hsourceReplacement : tapes.data.update.entry.source ≠ tapes.data.update.replacement :=
+        tapes.data.update.ne (by decide)
+      rw [Tape.HasBinaryContent, hsourceCells, hupdateWork, Function.update_of_ne hsourceQuery,
+        hvalueWork, Function.update_of_ne hsourceReplacement]
       exact hready.sourceContent
     have hcleanup : ∀ slot,
         (work (tapes.data.idx (instructionCleanupParentSlot slot))).HasBinaryNat
@@ -357,25 +346,13 @@ theorem denseExecuteInstructionTM_direct_hoareTime_frame
           (tapes.data.update_ne_shift 0)
           (tapes.data.update_ne_tmp 0)
           (tapes.data.update_ne_dbl 0)
-      have hcells : (work tapes.data.update.entry.source).cells =
-          (baseWork tapes.data.update.entry.source).cells := by
-        calc
-          (work tapes.data.update.entry.source).cells =
-              (arithmeticWork tapes.data.update.entry.source).cells :=
-            hsourceCells
-          _ = (updateWork tapes.data.update.entry.source).cells := by
-            rw [harithmeticSource]
-          _ = (operandsWork tapes.data.update.entry.source).cells := by
-            congr 1
-            rw [hupdateWork]
-            exact Function.update_of_ne
-              (tapes.data.update.ne (by decide)) _ _
-          _ = (lhsWork tapes.data.update.entry.source).cells :=
-            hrhsResult.sourceCells
-          _ = (baseWork tapes.data.update.entry.source).cells :=
-            hlhs.sourceCells
-      unfold Tape.HasBinaryContent
-      rw [hcells]
+      have hsourceNe : tapes.data.update.entry.source ≠ tapes.data.update.entry.query :=
+        tapes.data.update.ne (by decide)
+      have hsourceFrame : (operandsWork tapes.data.update.entry.source).cells =
+          (baseWork tapes.data.update.entry.source).cells :=
+        hrhsResult.sourceCells.trans hlhs.sourceCells
+      rw [Tape.HasBinaryContent, hsourceCells, harithmeticSource, hupdateWork,
+        Function.update_of_ne hsourceNe, hsourceFrame]
       exact hready.sourceContent
     have hcleanup : ∀ slot,
         (work (tapes.data.idx (instructionCleanupParentSlot slot))).HasBinaryNat
@@ -556,8 +533,7 @@ theorem denseExecuteInstructionTM_load_hoareTime_frame
       baseWork :=
     instructionExecutionReady_baseLookup_internal tapes overlay pcValue
       initialWork hready
-  have hreplacement :
-      (baseWork tapes.data.update.replacement).HasBinaryNat 0 :=
+  have hreplacement : (baseWork tapes.data.update.replacement).HasBinaryNat 0 :=
     hready.replacement
   have hbuffer : (initialWork tapes.buffer).HasBinaryPrefix [] := by
     rw [hready.buffer]
@@ -598,42 +574,26 @@ theorem denseExecuteInstructionTM_load_hoareTime_frame
       hupdateWork, htagged⟩ := hsemantic
     obtain ⟨taggedWork, htagValue, htagFrame, houtcome,
       hsourceCells⟩ := htagged
-    have hpcOutcome : work tapes.pc = taggedWork tapes.pc :=
-      houtcome.frame tapes.pc (fun slot => by
-        exact tapes.pc_ne ⟨slot, by omega⟩)
-    have hpcTag : taggedWork tapes.pc = updateWork tapes.pc :=
-      htagFrame tapes.pc (tapes.pc_ne 10)
-    have hpcQuery :
-        tapes.pc ≠ tapes.data.update.entry.query := tapes.pc_ne 7
+    have hpcOutcome := houtcome.frame tapes.pc (fun slot => tapes.pc_ne ⟨slot, by omega⟩)
+    have hpcTag := htagFrame tapes.pc (tapes.pc_ne 10)
+    have hpcQuery : tapes.pc ≠ tapes.data.update.entry.query := tapes.pc_ne 7
     have hpcUpdate : updateWork tapes.pc = loadedWork tapes.pc := by
       rw [hupdateWork, Function.update_of_ne hpcQuery]
     have hpcLoaded : loadedWork tapes.pc = addressWork tapes.pc :=
-      hloaded.frame tapes.pc (fun slot => by
-        exact tapes.pc_ne
-          (BinaryInstructionTapes.indirectLoadLookupSlot slot))
+      hloaded.frame tapes.pc
+        (fun slot => tapes.pc_ne (BinaryInstructionTapes.indirectLoadLookupSlot slot))
     have hpcAddress : addressWork tapes.pc = baseWork tapes.pc :=
-      haddress.frame tapes.pc (fun slot => by
-        exact tapes.pc_ne (BinaryInstructionTapes.lhsLookupSlot slot))
+      haddress.frame tapes.pc (fun slot => tapes.pc_ne (BinaryInstructionTapes.lhsLookupSlot slot))
     have hsourceContent :
         (work tapes.data.update.entry.source).HasBinaryContent
           (overlay.flatMap Entry.encode) := by
-      have hcells : (work tapes.data.update.entry.source).cells =
-          (baseWork tapes.data.update.entry.source).cells := by
-        calc
-          (work tapes.data.update.entry.source).cells =
-              (updateWork tapes.data.update.entry.source).cells :=
-            hsourceCells
-          _ = (loadedWork tapes.data.update.entry.source).cells := by
-            congr 1
-            rw [hupdateWork]
-            exact Function.update_of_ne
-              (tapes.data.update.ne (by decide)) _ _
-          _ = (addressWork tapes.data.update.entry.source).cells :=
-            hloaded.sourceCells
-          _ = (baseWork tapes.data.update.entry.source).cells :=
-            haddress.sourceCells
-      unfold Tape.HasBinaryContent
-      rw [hcells]
+      have hsourceNe : tapes.data.update.entry.source ≠ tapes.data.update.entry.query :=
+        tapes.data.update.ne (by decide)
+      have hsourceFrame : (loadedWork tapes.data.update.entry.source).cells =
+          (baseWork tapes.data.update.entry.source).cells :=
+        hloaded.sourceCells.trans haddress.sourceCells
+      rw [Tape.HasBinaryContent, hsourceCells, hupdateWork, Function.update_of_ne hsourceNe,
+        hsourceFrame]
       exact hready.sourceContent
     have hcleanup : ∀ slot,
         (work (tapes.data.idx (instructionCleanupParentSlot slot))).HasBinaryNat

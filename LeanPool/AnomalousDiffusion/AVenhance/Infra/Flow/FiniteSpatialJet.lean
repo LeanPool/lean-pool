@@ -217,9 +217,9 @@ theorem spatialJetField_flow_unique_on_window
   let ycurve : Set.Icc a d → SpatialJetState n := fun r => Y r z s
   let zcurve : Set.Icc a d → SpatialJetState n := fun r => Z r z s
   have hycompact : IsCompact (Set.range ycurve) :=
-    isCompact_range (hYcont.comp continuous_subtype_val)
+    isCompact_range (hYcont.comp continuous_subtypeVal)
   have hzcompact : IsCompact (Set.range zcurve) :=
-    isCompact_range (hZcont.comp continuous_subtype_val)
+    isCompact_range (hZcont.comp continuous_subtypeVal)
   obtain ⟨R, hR⟩ := hycompact.isBounded.union hzcompact.isBounded |>.subset_closedBall z
   obtain ⟨K, hK⟩ := spatialJetField_lipschitzOnWith_on_window hb n a d z R
   have hmemY (r : ℝ) (hr : r ∈ Set.Icc a d) :

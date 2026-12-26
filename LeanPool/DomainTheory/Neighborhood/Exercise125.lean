@@ -191,9 +191,9 @@ final segments is order-isomorphic to the poset of **non-empty initial segments*
 def finalSegmentClassify :
     (finalSegmentSystem Δ).Element ≃o {S : Set Δ // S.Nonempty ∧ IsLowerSet S} where
   toFun x := ⟨lowerSetOf x, lowerSetOf_nonempty x, lowerSetOf_isLowerSet x⟩
-  invFun S := ofLowerSet S.1 S.2.1
+  invFun S := ofLowerSet S.val S.property.1
   left_inv x := ofLowerSet_lowerSetOf x
-  right_inv S := Subtype.ext (lowerSetOf_ofLowerSet S.1 S.2.1 S.2.2)
+  right_inv S := Subtype.ext (lowerSetOf_ofLowerSet S.val S.property.1 S.property.2)
   map_rel_iff' := by
     intro x y
     constructor

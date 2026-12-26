@@ -177,7 +177,8 @@ theorem memLp_mollify {g : Vec 2 → ℝ} (hg : MemLp g 2 volume) {ε : ℝ} (h�
       (mollifier_integral_one hε)
       (mollifier_contDiff (d := 2) hε (n := 0)).continuous.measurable
       hg.aestronglyMeasurable.aemeasurable
-  exact lt_of_le_of_lt hle hg.eLpNorm_lt_top
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
+  exact hle.trans_lt hg.eLpNorm_lt_top
 
 /-- Smooth `L²`-approximation of a compactly supported `H¹` function. -/
 theorem exists_smooth_approx (hB : IsOpen B) {ψ : Vec 2 → ℝ} {Dψ : Vec 2 → Vec 2}

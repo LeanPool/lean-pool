@@ -61,10 +61,10 @@ noncomputable def omegaEnum : ℕ ≃ Shrink.{0} ↥(ladderLevel 0) :=
 
 /-- The `n`-th base element, as a `ZFSet`. -/
 noncomputable def omegaEnumZ (n : ℕ) : ZFSet.{0} :=
-  ((equivShrink ↥(ladderLevel 0)).symm (omegaEnum n)).1
+  ((equivShrink ↥(ladderLevel 0)).symm (omegaEnum n)).val
 
 theorem omegaEnumZ_mem (n : ℕ) : omegaEnumZ n ∈ ladderLevel 0 :=
-  ((equivShrink ↥(ladderLevel 0)).symm (omegaEnum n)).2
+  ((equivShrink ↥(ladderLevel 0)).symm (omegaEnum n)).property
 
 private theorem omegaEnumZ_surjective {z : ZFSet.{0}} (hz : z ∈ ladderLevel 0) :
     ∃ n, omegaEnumZ n = z := by
@@ -81,10 +81,10 @@ noncomputable def VCarrier : Type := Shrink.{0} ↥(ladderLevel (α + 1))
 
 /-- The underlying `ZFSet` of a carrier element. -/
 noncomputable def toZ (x : VCarrier α) : ZFSet.{0} :=
-  ((equivShrink ↥(ladderLevel (α + 1))).symm x).1
+  ((equivShrink ↥(ladderLevel (α + 1))).symm x).val
 
 private theorem toZ_mem (x : VCarrier α) : toZ α x ∈ ladderLevel (α + 1) :=
-  ((equivShrink ↥(ladderLevel (α + 1))).symm x).2
+  ((equivShrink ↥(ladderLevel (α + 1))).symm x).property
 
 private theorem toZ_injective : Function.Injective (toZ α) := fun _ _ hxy =>
   (equivShrink ↥(ladderLevel (α + 1))).symm.injective (Subtype.ext hxy)

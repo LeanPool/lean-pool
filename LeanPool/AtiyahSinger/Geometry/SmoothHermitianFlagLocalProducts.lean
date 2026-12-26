@@ -129,7 +129,7 @@ theorem exists_smoothHermitianFlagLocalProduct (x : M) :
     intro y hy
     have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
       ((A.chart i₀).proj_symm_apply' (x := ev (e y (R v))) hy.1)
-      ((A.chart i₀).toOpenPartialHomeomorph.symm (y, ev (e y (R v)))).2
+      ((A.chart i₀).toOpenPartialHomeomorph.symm (y, ev (e y (R v)))).snd
     refine (congrArg (fun T : V ≃L[ℂ] E y ↦ (⟨y, T v⟩ : TotalSpace Unit E))
       (hsval y hy.1)).trans ?_
     exact hpoint
@@ -184,7 +184,7 @@ theorem exists_smoothHermitianFlagLocalProduct (x : M) :
     let ej := (EuclideanSpace.equiv (Fin (A.rank j)) ℂ).symm.toContinuousLinearMap
     have hcol := (ej.restrictScalars ℝ).contDiff.contMDiff.comp_contMDiffOn
       (A.contMDiffOn_coordChange i j k)
-    let C := ContinuousLinearMap.smulRightL ℂ
+    let C := ContinuousLinearMap.smulRightL ℂ ℂ ℂ
       (EuclideanSpace ℂ (Fin (A.rank i))) (EuclideanSpace ℂ (Fin (A.rank j)))
       ((ContinuousLinearMap.proj k).comp
         (EuclideanSpace.equiv (Fin (A.rank i)) ℂ).toContinuousLinearMap)
@@ -200,7 +200,7 @@ theorem exists_smoothHermitianFlagLocalProduct (x : M) :
         𝓘(ℝ, EuclideanSpace ℂ (Fin p) →L[ℂ] EuclideanSpace ℂ (Fin k)) ∞
         (fun y ↦ (f y).comp (g y)) S := by
     let B := (ContinuousLinearMap.compL ℂ (EuclideanSpace ℂ (Fin p))
-      (EuclideanSpace ℂ (Fin q)) (EuclideanSpace ℂ (Fin k))).bilinearRestrictScalars ℝ
+      (EuclideanSpace ℂ (Fin q)) (EuclideanSpace ℂ (Fin k))).bilinearRestrictScalars ℝ ℝ
     have hc := (B.contDiff.comp contDiff_fst).clm_apply contDiff_snd (n := ∞)
     exact hc.contMDiff.comp_contMDiffOn (hf.prodMk_space hg)
   let a (i : A.Index) (y : M) :=

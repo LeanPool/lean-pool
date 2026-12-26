@@ -138,7 +138,7 @@ noncomputable def occurBit (a : α) : {o : w.Occurrence // w.occurLabel o = a} �
 /-- Groups occurrences into the fibers of their item labels. -/
 def occurSigma : w.Occurrence ≃ Σ a : α, {o : w.Occurrence // w.occurLabel o = a} where
   toFun o := ⟨w.occurLabel o, ⟨o, rfl⟩⟩
-  invFun p := p.2.1
+  invFun p := p.2.val
   left_inv _ := rfl
   right_inv := by rintro ⟨a, ⟨o, rfl⟩⟩; rfl
 
@@ -273,7 +273,7 @@ theorem triple_zero (K : ℚ) (e : w.Edge) :
 /-- The inverse equivalences give a two-element fiber for every coordinate. -/
 def fiberTwo {A C : Type*} (e : A ≃ C × Bool) (c : C) :
     {a : A // (e a).1 = c} ≃ Bool where
-  toFun a := (e a.1).2
+  toFun a := (e a.val).2
   invFun b := ⟨e.symm (c, b), by simp⟩
   left_inv := by
     intro ⟨a, h⟩
@@ -290,8 +290,8 @@ def fiberTwo {A C : Type*} (e : A ≃ C × Bool) (c : C) :
 def subtypeInjEquiv {A C D : Type*} (f : A → C) (inj : C → D)
     (h : Function.Injective inj) (c : C) :
     {a : A // inj (f a) = inj c} ≃ {a : A // f a = c} where
-  toFun x := ⟨x.1, h x.2⟩
-  invFun x := ⟨x.1, congrArg inj x.2⟩
+  toFun x := ⟨x.val, h x.property⟩
+  invFun x := ⟨x.val, congrArg inj x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -370,9 +370,9 @@ theorem prefix_le_one (h : ∀ a, 0 ≤ w.size a) (v : w.Vertex) : w.«prefix» 
 theorem item_le_one (h : ∀ a, 0 ≤ w.size a) (a : α) : w.size a ≤ 1 := by
   let o := (w.occurBit a).symm false
   rw [← o.property]
-  rw [← w.full o.1.1]
-  exact Finset.single_le_sum (f := fun i => w.size (w.item o.1.1 i))
-    (fun i _ => h _) (Finset.mem_univ o.1.2)
+  rw [← w.full o.val.1]
+  exact Finset.single_le_sum (f := fun i => w.size (w.item o.val.1 i))
+    (fun i _ => h _) (Finset.mem_univ o.val.2)
 
 
 end Witness

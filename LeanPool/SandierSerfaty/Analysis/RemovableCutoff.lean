@@ -187,13 +187,13 @@ theorem eta_eq_one {k : ℝ} (hk : 0 < k) {c z : ℂ} (hz : ‖z - c‖ ≤ Real
   apply Theta_eq_one hk
   have h0 : 0 ≤ ‖z - c‖ := norm_nonneg _
   calc ‖z - c‖ ^ 2 ≤ Real.exp (-1 / k) ^ 2 := by gcongr
-    _ = Real.exp (-2 / k) := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    _ = Real.exp (-2 / k) := by rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
 
 theorem eta_eq_zero {k : ℝ} (hk : 0 < k) {c z : ℂ} (hz : Real.exp (-1 / (2 * k)) ≤ ‖z - c‖) :
     eta k c z = 0 := by
   apply Theta_eq_zero hk
   calc Real.exp (-1 / k) = Real.exp (-1 / (2 * k)) ^ 2 := by
-        rw [← Real.exp_nat_mul]; congr 1; push_cast; field_simp
+        rw [← Real.exp_natCast_mul]; congr 1; push_cast; field_simp
     _ ≤ ‖z - c‖ ^ 2 := by gcongr
 
 /-- The annulus `exp (-1/k) ≤ ‖z - c‖ ≤ exp (-1/(2k))`, as an interval of radii. -/
@@ -225,7 +225,7 @@ theorem deriv_theta_comp_eq_zero {k y : ℝ} (hk : 0 < k) (hy : 0 < y)
   · right
     have h1 : y ^ 2 < Real.exp (-2 / k) := by
       calc y ^ 2 < Real.exp (-1 / k) ^ 2 := by gcongr
-        _ = Real.exp (-2 / k) := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+        _ = Real.exp (-2 / k) := by rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have h2 : Real.log (y ^ 2) < -2 / k := by
       rw [Real.log_lt_iff_lt_exp hy2]; exact h1
     have := mul_lt_mul_of_pos_left h2 hk
@@ -234,7 +234,7 @@ theorem deriv_theta_comp_eq_zero {k y : ℝ} (hk : 0 < k) (hy : 0 < y)
   · left
     have h1 : Real.exp (-1 / k) < y ^ 2 := by
       calc Real.exp (-1 / k) = Real.exp (-1 / (2 * k)) ^ 2 := by
-            rw [← Real.exp_nat_mul]; congr 1; push_cast; field_simp
+            rw [← Real.exp_natCast_mul]; congr 1; push_cast; field_simp
         _ < y ^ 2 := by gcongr
     have h2 : -1 / k < Real.log (y ^ 2) := by
       rw [Real.lt_log_iff_exp_lt hy2]; exact h1

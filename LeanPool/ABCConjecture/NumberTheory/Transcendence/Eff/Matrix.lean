@@ -563,7 +563,7 @@ instance repMulEquiv {A : Type u} {B : Type v} [Mul A] [Mul B] [ERep A] [ERep B]
       mulOps A ⟶ₑ semiEqE A ⟶ₑ enumerate A ⟶ₑ enumerate Aˣ) := by
   eff_intro' A
   eff_apply can_enum_surj {x : A × A // x.1 * x.2 = 1 ∧ x.2 * x.1 = 1} Aˣ
-    (fun x => ⟨x.1.1, x.1.2, x.2.1, x.2.2⟩)
+    (fun x => ⟨x.val.1, x.val.2, x.property.1, x.property.2⟩)
     (fun x => ⟨⟨(x.val, x.inv), x.val_inv, x.inv_val⟩, rfl⟩)
   · eff
   · eff
@@ -573,7 +573,7 @@ instance repMulEquiv {A : Type u} {B : Type v} [Mul A] [Mul B] [ERep A] [ERep B]
       mulOps A ⟶ₑ decEqE A ⟶ₑ listAll A ⟶ₑ listAll Aˣ) := by
   eff_intro' A
   eff_apply can_listAll_surj {x : A × A // x.1 * x.2 = 1 ∧ x.2 * x.1 = 1} Aˣ
-    (fun x => ⟨x.1.1, x.1.2, x.2.1, x.2.2⟩)
+    (fun x => ⟨x.val.1, x.val.2, x.property.1, x.property.2⟩)
     (fun x => ⟨⟨(x.val, x.inv), x.val_inv, x.inv_val⟩, rfl⟩)
   · eff
   · eff

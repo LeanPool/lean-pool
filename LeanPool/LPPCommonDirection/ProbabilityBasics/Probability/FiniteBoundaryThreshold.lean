@@ -102,7 +102,7 @@ theorem exists_lower_bound_atom_or_positive_finite_boundary_cut
       ∃ K : ℝ, 0 < μ (Set.Iic K) ∧
         0 < P (A ∩ {ω | ∀ j ∈ F, K < Y j ω}) := by
     let Q : Type := {q : ℚ // b < ((q : ℝ) : EReal)}
-    let B : Q → Set Ω := fun q => {ω | ∀ j ∈ F, (q.1 : ℝ) < Y j ω}
+    let B : Q → Set Ω := fun q => {ω | ∀ j ∈ F, (q.val : ℝ) < Y j ω}
     have hBoundary : ∀ᵐ ω ∂P, ∀ j ∈ F, b < (Y j ω : EReal) := by
       apply (Filter.eventually_all_finset F).mpr
       intro j _
@@ -124,7 +124,7 @@ theorem exists_lower_bound_atom_or_positive_finite_boundary_cut
     have hUnionPos : 0 < (P.restrict A) (⋃ q : Q, B q) :=
       lt_of_lt_of_le hRestrictedPos (measure_mono_ae hRestricted)
     obtain ⟨q, hqPos⟩ := exists_measure_pos_of_not_measure_iUnion_null hUnionPos.ne'
-    refine ⟨(q.1 : ℝ), lower_tail_pos_of_essInf_lt μ (q.1 : ℝ) q.2, ?_⟩
+    refine ⟨(q.val : ℝ), lower_tail_pos_of_essInf_lt μ (q.val : ℝ) q.property, ?_⟩
     rw [Measure.restrict_apply' hA, Set.inter_comm] at hqPos
     exact hqPos
   -- Negative infinite infimum and finite nonattainment both give strict AE bounds.

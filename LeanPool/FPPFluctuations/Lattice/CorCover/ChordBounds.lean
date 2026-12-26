@@ -27,11 +27,11 @@ namespace FPPLattice
 
 private theorem abs_corScalarDev_le {f : ℝ → ℝ} {a s L : ℝ} (hs : 0 < s) (hL : 0 ≤ L)
     (hf : ∀ x y, |f y - f x| ≤ L * |y - x|) (t : Icc (0 : ℝ) 1) :
-    |f (a + t.1 * s) - corScalarChord f a s t.1| / s ≤ L := by
-  let x := a + t.1 * s
-  have ht := t.2
-  have hxs : 0 ≤ t.1 * s := mul_nonneg ht.1 hs.le
-  have hxe : t.1 * s ≤ s := mul_le_of_le_one_left hs.le ht.2
+    |f (a + t.val * s) - corScalarChord f a s t.val| / s ≤ L := by
+  let x := a + t.val * s
+  have ht := t.property
+  have hxs : 0 ≤ t.val * s := mul_nonneg ht.1 hs.le
+  have hxe : t.val * s ≤ s := mul_le_of_le_one_left hs.le ht.2
   have hb₀ : |f x - f a| ≤ L * s := by
     refine (hf _ _).trans ?_
     dsimp only [x]
@@ -39,19 +39,19 @@ private theorem abs_corScalarDev_le {f : ℝ → ℝ} {a s L : ℝ} (hs : 0 < s)
     exact mul_le_mul_of_nonneg_left hxe hL
   have hb₁ : |f x - f (a + s)| ≤ L * s := by
     refine (hf _ _).trans ?_
-    have he : x - (a + s) = t.1 * s - s := by dsimp [x]; ring
+    have he : x - (a + s) = t.val * s - s := by dsimp [x]; ring
     rw [he, abs_of_nonpos (sub_nonpos.mpr hxe)]
     exact mul_le_mul_of_nonneg_left (by linarith only [hxs]) hL
-  have he : f x - corScalarChord f a s t.1 =
-      (1 - t.1) * (f x - f a) + t.1 * (f x - f (a + s)) := by
+  have he : f x - corScalarChord f a s t.val =
+      (1 - t.val) * (f x - f a) + t.val * (f x - f (a + s)) := by
     rw [corScalarChord]
     ring
-  change |f x - corScalarChord f a s t.1| / s ≤ L
+  change |f x - corScalarChord f a s t.val| / s ≤ L
   rw [div_le_iff₀ hs, he]
   refine (abs_add_le ..).trans ?_
   rw [abs_mul, abs_mul, abs_of_nonneg (sub_nonneg.mpr ht.2), abs_of_nonneg ht.1]
   calc
-    _ ≤ (1 - t.1) * (L * s) + t.1 * (L * s) :=
+    _ ≤ (1 - t.val) * (L * s) + t.val * (L * s) :=
       add_le_add (mul_le_mul_of_nonneg_left hb₀ (sub_nonneg.mpr ht.2))
         (mul_le_mul_of_nonneg_left hb₁ ht.1)
     _ = _ := by ring
@@ -61,14 +61,14 @@ theorem corScalarError_bounds {f : ℝ → ℝ} {a s L : ℝ} (hs : 0 < s) (hL :
     0 ≤ corScalarError f a s ∧ corScalarError f a s ≤ L := by
   have : Nonempty (Icc (0 : ℝ) 1) := ⟨⟨0, le_rfl, zero_le_one⟩⟩
   have hbdd : BddAbove (range fun t : Icc (0 : ℝ) 1 =>
-      |f (a + t.1 * s) - corScalarChord f a s t.1| / s) :=
+      |f (a + t.val * s) - corScalarChord f a s t.val| / s) :=
     ⟨L, forall_mem_range.mpr (abs_corScalarDev_le hs hL hf)⟩
   exact ⟨(div_nonneg (abs_nonneg _) hs.le).trans (le_ciSup hbdd ⟨0, le_rfl, zero_le_one⟩),
     ciSup_le (abs_corScalarDev_le hs hL hf)⟩
 
 theorem corScalarDev_le_error {f : ℝ → ℝ} {a s L : ℝ} (hs : 0 < s) (hL : 0 ≤ L)
     (hf : ∀ x y, |f y - f x| ≤ L * |y - x|) (t : Icc (0 : ℝ) 1) :
-    |f (a + t.1 * s) - corScalarChord f a s t.1| / s ≤ corScalarError f a s :=
+    |f (a + t.val * s) - corScalarChord f a s t.val| / s ≤ corScalarError f a s :=
   le_ciSup ⟨L, forall_mem_range.mpr (abs_corScalarDev_le hs hL hf)⟩ t
 
 private theorem corScalarError_split {f : ℝ → ℝ} {a s L : ℝ} (hs : 0 < s) (hL : 0 ≤ L)
@@ -78,7 +78,7 @@ private theorem corScalarError_split {f : ℝ → ℝ} {a s L : ℝ} (hs : 0 < s
   have : Nonempty (Icc (0 : ℝ) 1) := ⟨⟨0, le_rfl, zero_le_one⟩⟩
   apply ciSup_le
   intro t
-  have ht := t.2
+  have ht := t.property
   have hs' : 0 < s / 2 := by positivity
   let d := corScalarMidpoint f a s
   let e := max (corScalarError f a (s / 2)) (corScalarError f (a + s / 2) (s / 2))
@@ -91,24 +91,24 @@ private theorem corScalarError_split {f : ℝ → ℝ} {a s L : ℝ} (hs : 0 < s
       abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
     linarith only [div_le_div_of_nonneg_right hv (by norm_num : (0 : ℝ) ≤ 2),
       mul_le_of_le_one_left (abs_nonneg d) hq.2]
-  rcases le_total t.1 (1 / 2) with h | h
-  · let u : Icc (0 : ℝ) 1 := ⟨2 * t.1, by constructor <;> linarith only [ht.1, h]⟩
-    refine combine _ _ u.1 u.2 ((corScalarDev_le_error hs' hL hf u).trans (le_max_left _ _)) ?_
-    change (f (a + t.1 * s) - corScalarChord f a s t.1) / s =
-      (f (a + (2 * t.1) * (s / 2)) - corScalarChord f a (s / 2) (2 * t.1)) /
-        (s / 2) / 2 + (2 * t.1) * d
-    rw [show a + (2 * t.1) * (s / 2) = a + t.1 * s by ring]
+  rcases le_total t.val (1 / 2) with h | h
+  · let u : Icc (0 : ℝ) 1 := ⟨2 * t.val, by constructor <;> linarith only [ht.1, h]⟩
+    refine combine _ _ u.val u.property ((corScalarDev_le_error hs' hL hf u).trans (le_max_left _ _)) ?_
+    change (f (a + t.val * s) - corScalarChord f a s t.val) / s =
+      (f (a + (2 * t.val) * (s / 2)) - corScalarChord f a (s / 2) (2 * t.val)) /
+        (s / 2) / 2 + (2 * t.val) * d
+    rw [show a + (2 * t.val) * (s / 2) = a + t.val * s by ring]
     simp only [d, corScalarMidpoint, corScalarChord]
     field_simp
     ring
-  · let u : Icc (0 : ℝ) 1 := ⟨2 * t.1 - 1, by constructor <;> linarith only [ht.2, h]⟩
-    refine combine _ _ (1 - u.1) ⟨sub_nonneg.mpr u.2.2, by linarith only [u.2.1]⟩
+  · let u : Icc (0 : ℝ) 1 := ⟨2 * t.val - 1, by constructor <;> linarith only [ht.2, h]⟩
+    refine combine _ _ (1 - u.val) ⟨sub_nonneg.mpr u.property.2, by linarith only [u.property.1]⟩
       ((corScalarDev_le_error hs' hL hf u).trans (le_max_right _ _)) ?_
-    change (f (a + t.1 * s) - corScalarChord f a s t.1) / s =
-      (f (a + s / 2 + (2 * t.1 - 1) * (s / 2)) -
-        corScalarChord f (a + s / 2) (s / 2) (2 * t.1 - 1)) /
-        (s / 2) / 2 + (1 - (2 * t.1 - 1)) * d
-    rw [show a + s / 2 + (2 * t.1 - 1) * (s / 2) = a + t.1 * s by ring]
+    change (f (a + t.val * s) - corScalarChord f a s t.val) / s =
+      (f (a + s / 2 + (2 * t.val - 1) * (s / 2)) -
+        corScalarChord f (a + s / 2) (s / 2) (2 * t.val - 1)) /
+        (s / 2) / 2 + (1 - (2 * t.val - 1)) * d
+    rw [show a + s / 2 + (2 * t.val - 1) * (s / 2) = a + t.val * s by ring]
     simp only [d, corScalarMidpoint, corScalarChord]
     rw [show a + s / 2 + s / 2 = a + s by ring]
     field_simp

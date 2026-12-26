@@ -78,12 +78,12 @@ theorem quditGate_one_eq_id {d : ℕ}
 `(quditGate hU).op |z⟩ = ∑ₛ U_{sz} |s⟩`, the `z`-th column of `U` expanded over the computational
 basis `quditBasis`. The general "gate on a basis vector" fact from which the column formula of any
 `quditGate` is read off. The `qudit`-vs-`EuclideanSpace` identification of the state space is
-bridged by `Matrix.toEuclideanCLM_apply_single` (`exact`, at full transparency). -/
+bridged by `Matrix.toEuclideanCLM_apply_single_eq_sum` (`exact`, at full transparency). -/
 theorem quditGate_op_quditBasis_vec {d : ℕ} {U : Matrix (Fin d) (Fin d) ℂ}
     (hU : U ∈ Matrix.unitaryGroup (Fin d) ℂ) (z : Fin d) :
     (quditGate hU).op (quditBasis z).vec = ∑ s : Fin d, U s z • (quditBasis s).vec := by
   rw [quditGate_op, quditBasis_vec]
-  refine (Matrix.toEuclideanCLM_apply_single U z).trans ?_
+  refine (Matrix.toEuclideanCLM_apply_single_eq_sum U z).trans ?_
   exact Finset.sum_congr rfl (fun s _ => by congr 1)
 
 end AxQM

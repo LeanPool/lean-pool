@@ -153,7 +153,7 @@ theorem qftTowerEvolution_evolvePure_towerKet_towerProd (n : ℕ) (b : Fin (n + 
   simp only [Fin.rev_rev]
   congr 1
   -- The scalar identity: the product of per-wire coefficients is the QFT's Fourier coefficient.
-  simp only [hc_def, ← Complex.exp_nat_mul]
+  simp only [hc_def, ← Complex.exp_natCast_mul]
   rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
     ← Complex.exp_sum]
   congr 1

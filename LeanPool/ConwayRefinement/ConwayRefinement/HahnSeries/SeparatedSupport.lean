@@ -50,7 +50,7 @@ theorem SupportBelow.lt {x y : R⟦G⟧} (h : SupportBelow x y) {i j : G}
 theorem supportBelow_trans_of_ne_zero {x y z : R⟦G⟧} (hy : y ≠ 0)
     (hxy : SupportBelow x y) (hyz : SupportBelow y z) : SupportBelow x z := by
   have hsupport : y.support.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [Set.ne_empty_iff_nonempty]
     exact fun h ↦ hy (support_eq_empty_iff.mp h)
   obtain ⟨j, hj⟩ := hsupport
   rw [supportBelow_iff]

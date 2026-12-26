@@ -24,50 +24,18 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
-theorem BandOrderedGeneralNestedRightOdometerRows
-    (q : Fin 4 -> CircleCoordinates)
-    (cfg : BandOrderedGeneralConfiguration q)
-    (C0 : BandCircle) (T : ProtoTile)
-    (cert : BandOrderedGeneralLayoutCertificate q cfg C0 T)
-    (h : PartialOdometer)
-    (P : Fin 3 -> Bool -> ProtoTile)
-    (r : Fin 3 -> Bool -> PartialOdometer)
-    (Q S : Fin 3 -> Bool -> ProtoTile)
-    (u v : Fin 3 -> Bool -> PartialOdometer)
-    (g : IntegerLatticeFunction) (x : GaussianInt) (marked : Bool)
-    (data : BandOrderedGeneralOdometerRowData
-      q cfg C0 T cert h P r Q S u v g)
-    (row : BandOrderedGeneralInteriorWebRow cert x marked)
-    (right :
-      (exists
-        (left_mem : x ∈ FootprintVertices (cert.Q 1 true))
-        (right_mem : x ∈ FootprintVertices (cert.P 1 true))
-        (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
-          y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
-          y ∈ FootprintVertices (cert.Q 1 true) \/
-            y ∈ FootprintVertices (cert.P 1 true))
-        (squares :
-          (forall z, z = x \/ z = x - 1 \/ z = x - ⟨0, 1⟩ \/
-              z = x - 1 - ⟨0, 1⟩ ->
-            z ∈ (cert.Q 1 true).cells \/
-              z ∈ (cert.P 1 true).cells) <-> marked = false),
-        row = .rightPositive left_mem right_mem star squares) \/
-      (exists
-        (left_mem : x ∈ FootprintVertices (cert.S 1 false))
-        (right_mem : x ∈ FootprintVertices (cert.P 1 false))
-        (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
-          y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
-          y ∈ FootprintVertices (cert.S 1 false) \/
-            y ∈ FootprintVertices (cert.P 1 false))
-        (squares :
-          (forall z, z = x \/ z = x - 1 \/ z = x - ⟨0, 1⟩ \/
-              z = x - 1 - ⟨0, 1⟩ ->
-            z ∈ (cert.S 1 false).cells \/
-              z ∈ (cert.P 1 false).cells) <-> marked = false),
-        row = .rightReflected left_mem right_mem star squares)) :
-    (marked = false -> FourNeighborLaplacian g x = 1) /\
-    (marked = true -> FourNeighborLaplacian g x = 0) := by
--- BODY
+private theorem nestedRightVectorIdentities (q : Fin 4 → CircleCoordinates)
+    (cfg : BandOrderedGeneralConfiguration q) :
+    (BandVectors.1 (q 1) (q 3) =
+          -BandVectors.1 (q 2) (q 1) - BandVectors.1 (q 3) (q 2)) ∧
+    (BandVectors.2 (q 1) (q 3) =
+          -BandVectors.2 (q 2) (q 1) - BandVectors.2 (q 3) (q 2)) ∧
+    (BandVectors.1 (cfg.firstPredecessor 1) (q 3) =
+          -BandVectors.1 (q 2) (q 1) -
+            (1 + (Zsqrtd.mk 0 1 : GaussianInt)) * BandVectors.1 (q 3) (q 2)) ∧
+    (BandVectors.2 (cfg.firstPredecessor 1) (q 3) =
+          -BandVectors.2 (q 2) (q 1) -
+            (1 - (Zsqrtd.mk 0 1 : GaussianInt)) * BandVectors.2 (q 3) (q 2)) := by
   have laws0 := VectorRecursionLaws q cfg.proper.1
   have hv13 : BandVectors.1 (q 1) (q 3) =
       -BandVectors.1 (q 2) (q 1) - BandVectors.1 (q 3) (q 2) := by
@@ -126,6 +94,53 @@ theorem BandOrderedGeneralNestedRightOdometerRows
               (Zsqrtd.mk 0 1 : GaussianInt) * BandVectors.2 (q 3) (q 2))) := by
         ring
       _ = 0 := by rw [has, ha]; ring
+  exact ⟨hv13, ha13, hv43, ha43⟩
+
+theorem BandOrderedGeneralNestedRightOdometerRows
+    (q : Fin 4 -> CircleCoordinates)
+    (cfg : BandOrderedGeneralConfiguration q)
+    (C0 : BandCircle) (T : ProtoTile)
+    (cert : BandOrderedGeneralLayoutCertificate q cfg C0 T)
+    (h : PartialOdometer)
+    (P : Fin 3 -> Bool -> ProtoTile)
+    (r : Fin 3 -> Bool -> PartialOdometer)
+    (Q S : Fin 3 -> Bool -> ProtoTile)
+    (u v : Fin 3 -> Bool -> PartialOdometer)
+    (g : IntegerLatticeFunction) (x : GaussianInt) (marked : Bool)
+    (data : BandOrderedGeneralOdometerRowData
+      q cfg C0 T cert h P r Q S u v g)
+    (row : BandOrderedGeneralInteriorWebRow cert x marked)
+    (right :
+      (exists
+        (left_mem : x ∈ FootprintVertices (cert.Q 1 true))
+        (right_mem : x ∈ FootprintVertices (cert.P 1 true))
+        (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
+          y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
+          y ∈ FootprintVertices (cert.Q 1 true) \/
+            y ∈ FootprintVertices (cert.P 1 true))
+        (squares :
+          (forall z, z = x \/ z = x - 1 \/ z = x - ⟨0, 1⟩ \/
+              z = x - 1 - ⟨0, 1⟩ ->
+            z ∈ (cert.Q 1 true).cells \/
+              z ∈ (cert.P 1 true).cells) <-> marked = false),
+        row = .rightPositive left_mem right_mem star squares) \/
+      (exists
+        (left_mem : x ∈ FootprintVertices (cert.S 1 false))
+        (right_mem : x ∈ FootprintVertices (cert.P 1 false))
+        (star : forall y, y = x \/ y = x + 1 \/ y = x - 1 \/
+          y = x + ⟨0, 1⟩ \/ y = x - ⟨0, 1⟩ ->
+          y ∈ FootprintVertices (cert.S 1 false) \/
+            y ∈ FootprintVertices (cert.P 1 false))
+        (squares :
+          (forall z, z = x \/ z = x - 1 \/ z = x - ⟨0, 1⟩ \/
+              z = x - 1 - ⟨0, 1⟩ ->
+            z ∈ (cert.S 1 false).cells \/
+              z ∈ (cert.P 1 false).cells) <-> marked = false),
+        row = .rightReflected left_mem right_mem star squares)) :
+    (marked = false -> FourNeighborLaplacian g x = 1) /\
+    (marked = true -> FourNeighborLaplacian g x = 0) := by
+-- BODY
+  obtain ⟨hv13, ha13, hv43, ha43⟩ := nestedRightVectorIdentities q cfg
   have flip := (VectorRecursionLaws cfg.secondPredecessor
     cfg.secondProper.1).2.2.2.2 cfg.secondProper 0
   simp only [show (0 : Fin 3).succ = (1 : Fin 4) from rfl,

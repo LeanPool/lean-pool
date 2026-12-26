@@ -124,7 +124,7 @@ def smallSingularSubspaceSet (𝒰 : Set (Set X)) (A : Set X) :
     (smallSingularSet (smallSingularSubspaceCover 𝒰 A)).toSSet ⟶
       (smallSingularSet 𝒰).toSSet where
   app n := ↾fun σ ↦ ⟨(TopCat.toSSet.map (TopCat.ofHom
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))).app n σ.val, by
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))).app n σ.val, by
       obtain ⟨V, ⟨U, hU, rfl⟩, hσ⟩ := σ.property
       refine ⟨U, hU, ?_⟩
       rintro _ ⟨t, rfl⟩
@@ -245,7 +245,7 @@ theorem isIso_homologyMap_smallRelativeSingularCochainsRestriction
   let 𝒱 := smallSingularSubspaceCover 𝒰 A
   have hVOpen : ∀ V ∈ 𝒱, IsOpen V := by
     rintro _ ⟨U, hU, rfl⟩
-    exact (hOpen U hU).preimage continuous_subtype_val
+    exact (hOpen U hU).preimage continuous_subtypeVal
   have hVCover : ⋃₀ 𝒱 = Set.univ := by
     apply Set.eq_univ_of_forall
     intro x
@@ -324,12 +324,12 @@ def relativeSingularCochainsPresheaf (A : Set X) :
   map {U V} h :=
     (singularCochainDualFunctor R).map (relativeSingularChainsMap R
       (⟨fun x ↦ ⟨x.val, (leOfHom h.unop) x.property⟩,
-        continuous_subtype_val.subtype_mk _⟩ : C(V.unop, U.unop))
+        continuous_subtypeVal.subtype_mk _⟩ : C(V.unop, U.unop))
       (fun _ hx ↦ hx)).op
   map_id U := by
     have h : relativeSingularChainsMap R
         (⟨fun x : U.unop ↦ ⟨x.val, x.property⟩,
-          continuous_subtype_val.subtype_mk _⟩ : C(U.unop, U.unop))
+          continuous_subtypeVal.subtype_mk _⟩ : C(U.unop, U.unop))
         (A := (Subtype.val : U.unop → X) ⁻¹' A) (fun _ hx ↦ hx) = 𝟙 _ := by
       apply (cancel_epi (relativeSingularChainsProjection R _)).mp
       simp only [relativeSingularChainsMap, relativeSingularChainsProjection,
@@ -340,9 +340,9 @@ def relativeSingularCochainsPresheaf (A : Set X) :
     exact (singularCochainDualFunctor R).map_id _
   map_comp {U V W} f g := by
     let f' : C(V.unop, U.unop) :=
-      ⟨fun x ↦ ⟨x.val, (leOfHom f.unop) x.property⟩, continuous_subtype_val.subtype_mk _⟩
+      ⟨fun x ↦ ⟨x.val, (leOfHom f.unop) x.property⟩, continuous_subtypeVal.subtype_mk _⟩
     let g' : C(W.unop, V.unop) :=
-      ⟨fun x ↦ ⟨x.val, (leOfHom g.unop) x.property⟩, continuous_subtype_val.subtype_mk _⟩
+      ⟨fun x ↦ ⟨x.val, (leOfHom g.unop) x.property⟩, continuous_subtypeVal.subtype_mk _⟩
     let A₁ := (Subtype.val : U.unop → X) ⁻¹' A
     let A₂ := (Subtype.val : V.unop → X) ⁻¹' A
     let A₃ := (Subtype.val : W.unop → X) ⁻¹' A
@@ -365,7 +365,7 @@ def smallSingularSetOfSubspace (𝒰 : Set (Set X)) (V : Set X)
     (hV : ∃ U ∈ 𝒰, V ⊆ U) :
     (TopCat.toSSet.obj (TopCat.of V)) ⟶ (smallSingularSet 𝒰).toSSet where
   app n := ↾fun σ ↦ ⟨(TopCat.toSSet.map (TopCat.ofHom
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(V, X)))).app n σ, by
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(V, X)))).app n σ, by
       obtain ⟨U, hU, hVU⟩ := hV
       refine ⟨U, hU, ?_⟩
       rintro _ ⟨t, rfl⟩
@@ -379,7 +379,7 @@ def smallRelativeSingularChainsSubspaceMap (𝒰 : Set (Set X)) (A V : Set X)
       smallRelativeSingularChains R 𝒰 A := by
   let B := (Subtype.val : V → X) ⁻¹' A
   let g : C(B, A) := ⟨fun x ↦ ⟨x.val.val, x.property⟩,
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _⟩
   let fS := smallSingularSetOfSubspace 𝒰 V hV
   let gS : (TopCat.toSSet.obj (TopCat.of B)) ⟶
       (smallSingularSet (smallSingularSubspaceCover 𝒰 A)).toSSet :=
@@ -497,13 +497,13 @@ theorem smallRelativeSingularCochainsRestriction_cechAugmentation_projection
         (fun b : Fin 1 → ι ↦ (relativeSingularCochainsPresheaf R A).obj
           (op (singularCechIntersection U b))) a =
       (singularCochainDualFunctor R).map (relativeSingularChainsMap R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(singularCechIntersection U a, X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(singularCechIntersection U a, X))
         (A := (Subtype.val : singularCechIntersection U a → X) ⁻¹' A)
         (B := A) (fun _ hx ↦ hx)).op := by
   let V := singularCechIntersection U a
   let hv : ∃ W ∈ Set.range U, V ⊆ W := ⟨U (a 0), ⟨a 0, rfl⟩, fun _ hx ↦ hx 0⟩
   let j := smallRelativeSingularChainsSubspaceMap R (Set.range U) A V hv
-  let f : C(V, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(V, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hchain : j ≫ smallRelativeSingularChainsInclusion R (Set.range U) A =
       relativeSingularChainsMap R f
         (A := (Subtype.val : V → X) ⁻¹' A) (B := A) (fun _ hx ↦ hx) := by
@@ -583,7 +583,7 @@ theorem singularCechDifferential_comp (U : ι → Set X) (A : Set X) (i : ℕ) :
         (hV : ∃ T ∈ Set.range U, V ⊆ T) (hW : ∃ T ∈ Set.range U, W ⊆ T) :
         relativeSingularChainsMap R
           (⟨fun x ↦ ⟨x.val, hWV x.property⟩,
-            continuous_subtype_val.subtype_mk _⟩ : C(W, V))
+            continuous_subtypeVal.subtype_mk _⟩ : C(W, V))
           (A := (Subtype.val : W → X) ⁻¹' A) (B := (Subtype.val : V → X) ⁻¹' A)
           (fun _ hx ↦ hx) ≫ smallRelativeSingularChainsSubspaceMap R (Set.range U) A V hV =
           smallRelativeSingularChainsSubspaceMap R (Set.range U) A W hW := by
@@ -736,7 +736,7 @@ private def cechFromValues (U : ι → Set X) (A : Set X) (q n : ℕ) :
       else 0
     let B := (Subtype.val : V → X) ⁻¹' A
     let i := TopCat.toSSet.map (TopCat.ofHom
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(B, V)))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(B, V)))
     exact simplicialRelativeCochainOfValues R i q data (by
       intro τ
       have hA : Set.range ((TopCat.of X).toSSetObjEquiv (op ⦋q⦌)
@@ -803,7 +803,7 @@ private theorem cechToValues_injective (U : ι → Set X) (A : Set X) (q n : ℕ
     let V := singularCechIntersection U a
     let B := (Subtype.val : V → X) ⁻¹' A
     let i := TopCat.toSSet.map (TopCat.ofHom
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(B, V)))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(B, V)))
     apply simplicialRelativeCochain_ext R i q
     intro τ
     let hv : ∃ W ∈ Set.range U, V ⊆ W := ⟨U (a 0), ⟨a 0, rfl⟩, fun _ hx ↦ hx 0⟩
@@ -881,7 +881,7 @@ private theorem cechToValues_differential (U : ι → Set X) (A : Set X) (q n : 
     let V := singularCechIntersection U (fun k ↦ (a (j.succAbove k)).val)
     let C := (Subtype.val : V → X) ⁻¹' A
     let f : C(W, V) := ⟨fun x ↦ ⟨x.val, fun k ↦ x.property (j.succAbove k)⟩,
-      continuous_subtype_val.subtype_mk _⟩
+      continuous_subtypeVal.subtype_mk _⟩
     let hf : Set.MapsTo f B C := fun _ hx ↦ hx
     have hp : relativeSingularChainsProjection R B ≫ relativeSingularChainsMap R f hf =
         (singularChainsFunctor R).map (TopCat.ofHom f) ≫

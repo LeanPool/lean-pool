@@ -255,7 +255,7 @@ theorem native_weighted_polynomial_cutoff_row {β J t : ℝ} (β0 : 0 ≤ β) (t
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right zz (by positivity))
           (by positivity)
       _=C*ρ^k := by
-        rw [ex,Real.exp_add,Real.exp_nat_mul,pow_add]
+        rw [ex,Real.exp_add,Real.exp_natCast_mul,pow_add]
         unfold C ρ
         rw [mul_pow]
         ring

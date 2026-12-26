@@ -264,9 +264,9 @@ private theorem pairStageTower {K : AbstractElementaryClass.{u}} {D : MinimalDat
     {x | ∃ y : prev.Bm.carrier, InPointSet D B.M B.copy (prev.Bi y) ∧ f x = prev.Bi y}
   have succPre_le (prev : PairStage K D A B f b0 lam) : #(succPre prev) ≤ lam := by
     have hmem (s : succPre prev) : ∃ y : prev.Bm.carrier,
-        InPointSet D B.M B.copy (prev.Bi y) ∧ f s.1 = prev.Bi y :=
+        InPointSet D B.M B.copy (prev.Bi y) ∧ f s.val = prev.Bi y :=
       (Set.mem_ofPred (p := fun x =>
-        ∃ y : prev.Bm.carrier, InPointSet D B.M B.copy (prev.Bi y) ∧ f x = prev.Bi y)).mp s.2
+        ∃ y : prev.Bm.carrier, InPointSet D B.M B.copy (prev.Bi y) ∧ f x = prev.Bi y)).mp s.property
     let φ (s : succPre prev) : prev.Bm.carrier := Classical.choose (hmem s)
     have hinj : Injective φ := by
       intro s1 s2 hφ
@@ -274,9 +274,9 @@ private theorem pairStageTower {K : AbstractElementaryClass.{u}} {D : MinimalDat
       apply f.injective
       have h1 := Classical.choose_spec (hmem s1)
       have h2 := Classical.choose_spec (hmem s2)
-      calc f s1.1 = prev.Bi (φ s1) := h1.2
+      calc f s1.val = prev.Bi (φ s1) := h1.2
         _ = prev.Bi (φ s2) := by rw [hφ]
-        _ = f s2.1 := h2.2.symm
+        _ = f s2.val := h2.2.symm
     have hmk : #prev.Bm.carrier = lam := by simpa [Model.card] using prev.Bcard
     exact (mk_le_of_injective hinj).trans (le_of_eq hmk)
   let succGenA (prev : PairStage K D A B f b0 lam) : Set A.M.carrier :=

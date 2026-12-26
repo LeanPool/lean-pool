@@ -240,7 +240,7 @@ lemma homRegOn_iff_map {u : ∀ x, M x →ₗ[R x] P x} (ho : IsOpen W) :
   refine ⟨fun h ↦ h.onSet.good, ?_⟩
   intro h x hx s hs
   apply Sheets.regAt_of_pull (TopSite.val W) ⟨x,hx⟩
-    (ho.isOpenMap_subtype_val.nhds_le _)
+    (ho.isOpenMap_subtypeVal.nhds_le _)
   let w : W := ⟨x, hx⟩
   have hs' : M.sheets.RegAt ((TopSite.val W) w) s := hs
   have hp := Sheets.RegAt.pull (TopSite.val W) (x := w) hs'

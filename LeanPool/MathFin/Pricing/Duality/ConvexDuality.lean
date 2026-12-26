@@ -124,7 +124,7 @@ theorem exists_pos_separating_of_cone_disjoint_simplex
   have hv_neg : v < 0 := by have h0 := hfv 0 h0C; rwa [map_zero] at h0
   have hfC_nonneg : ∀ c ∈ C, 0 ≤ f c := functional_nonneg_on_cone hCcone hv_neg hfv
   have hsingle_mem (i : ι) : (Pi.single i (1 : ℝ)) ∈ Δ :=
-    ⟨.single i, by simp [Finsupp.single_eq_pi_single]⟩
+    ⟨.single i, by simp [Finsupp.coe_single]⟩
   have hsingle_neg : ∀ i, f (Pi.single i (1 : ℝ)) < 0 := fun i ↦ by
     have := hfu _ (hsingle_mem i); linarith
   refine ⟨fun i ↦ - f (Pi.single i 1), fun i ↦ by have := hsingle_neg i; linarith, fun w hw ↦ ?_⟩

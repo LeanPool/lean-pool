@@ -38,7 +38,7 @@ theorem hermiteBasis_inner (n : ℕ) (x : HermiteL2) : ⟪hermiteBasis n, x⟫_�
 private theorem norm_bound_mul (w : ℕ → ℝ) {C : ℝ} (hC : 0 ≤ C)
     (hw : ∀ n, |w n| ≤ C) (x : HermiteL2) (n : ℕ) :
     ‖(w n : ℂ) * x n‖ ≤ ‖((C : ℂ) • x) n‖ := by
-  rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, norm_mul, norm_mul,
+  rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, norm_mul, norm_mul,
     Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hC]
   exact mul_le_mul_of_nonneg_right (hw n) (norm_nonneg _)
 
@@ -73,7 +73,7 @@ private theorem diagonal_basis_of_apply (T : HermiteL2 →L[ℂ] HermiteL2)
     T (hermiteBasis n) = (w n : ℂ) • hermiteBasis n := by
   apply lp.ext
   funext m
-  rw [h, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+  rw [h, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
   rw [hermiteBasis_single]
   by_cases h : m = n
   · rw [h]

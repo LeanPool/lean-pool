@@ -139,7 +139,12 @@ theorem dS_le_of {t : ℕ} {ht : 1 ≤ t} {j : ℕ} {L : PcpDims} (r : Role) {Q 
 
 /-- **The field-width constant**: `t ≥ e2Min (j + Q + 1)` makes the field terms negligible. It
 depends only on `simA`. -/
-irreducible_def e2Min : ℕ := 400000 * (3 * simAN + 2)
+@[no_expose] def e2Min : ℕ := 400000 * (3 * simAN + 2)
+
+theorem e2Min_def : e2Min = 400000 * (3 * simAN + 2) := (rfl)
+
+attribute [irreducible] e2Min
+attribute [eqns e2Min_def] e2Min
 
 theorem seven_le_e2Min : 7 ≤ e2Min := by rw [e2Min_def]; omega
 

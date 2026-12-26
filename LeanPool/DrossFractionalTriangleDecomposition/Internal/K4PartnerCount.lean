@@ -68,9 +68,9 @@ public theorem k4_partner_count_le (G : SimpleGraph V) [DecidableRel G.Adj]
           have hpy : p ≠ y := hdist.2.2.1
           have hqy : q ≠ y := hdist.2.2.2.2.1
           have hry : r ≠ y := hdist.2.2.2.2.2
-          have hapy : G.Adj p y := hcl.1 (by simp) (by simp) hpy
-          have haqy : G.Adj q y := hcl.1 (by simp) (by simp) hqy
-          have hary : G.Adj r y := hcl.1 (by simp) (by simp) hry
+          have hapy : G.Adj p y := hcl.isClique (by simp) (by simp) hpy
+          have haqy : G.Adj q y := hcl.isClique (by simp) (by simp) hqy
+          have hary : G.Adj r y := hcl.isClique (by simp) (by simp) hry
           rcases (show z = p ∨ z = q ∨ z = r by simpa using hz) with rfl | rfl | rfl
           · exact ⟨(G.mem_neighborFinset _ _).mpr hapy, by
               intro hy
@@ -90,9 +90,9 @@ public theorem k4_partner_count_le (G : SimpleGraph V) [DecidableRel G.Adj]
           have hpx : p ≠ x := hdist.2.1
           have hqx : q ≠ x := hdist.2.2.2.1
           have hxr : x ≠ r := hdist.2.2.2.2.2
-          have hapx : G.Adj p x := hcl.1 (by simp) (by simp) hpx
-          have haqx : G.Adj q x := hcl.1 (by simp) (by simp) hqx
-          have harx : G.Adj r x := hcl.1 (by simp) (by simp) hxr.symm
+          have hapx : G.Adj p x := hcl.isClique (by simp) (by simp) hpx
+          have haqx : G.Adj q x := hcl.isClique (by simp) (by simp) hqx
+          have harx : G.Adj r x := hcl.isClique (by simp) (by simp) hxr.symm
           rcases (show z = p ∨ z = q ∨ z = r by simpa using hz) with rfl | rfl | rfl
           · exact ⟨(G.mem_neighborFinset _ _).mpr hapx, by
               intro hx

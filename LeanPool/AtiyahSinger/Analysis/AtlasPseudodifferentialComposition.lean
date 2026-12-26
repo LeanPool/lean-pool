@@ -634,6 +634,28 @@ private def AtlasPseudodifferentialPiece.withQuantizedSymbol {m m' : ℝ}
     operator_apply := quantizeSchwartz_apply m' b hb hbc }
 
 omit [SecondCountableTopology M] [CompactSpace M] in
+private theorem AtlasPseudodifferentialPiece.extend_localize_output {l : ℝ}
+    (P : AtlasPseudodifferentialPiece A B l)
+    {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+    (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) M) (K : AtlasChartCutoff B c)
+    {S : Set M} (hs : P.chart.symm '' tsupport P.output.cutoff ⊆ S)
+    (hframe : S ⊆ c.source ∩ (B.chart K.frameIndex).baseSet)
+    (hone : ∀ x ∈ S, K.cutoff (c x) = 1) (u : A.smoothSections) :
+    K.extend hc (K.localize hc (P.toLinearMap u)) = P.toLinearMap u :=
+  K.extend_localize_eq_of_section_support hc _
+    (P.chart.symm '' tsupport P.output.cutoff) (hs.trans hframe)
+    (fun x hx ↦ hone x (hs hx)) (P.toLinearMap_support_properties.1 u)
+
+omit [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
+  [T2Space M] [SecondCountableTopology M] [CompactSpace M] in
+private theorem chart_image_subset_target_inter_preimage_symm
+    (c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) {S D : Set M}
+    (hS : S ⊆ c.source) (hSD : S ⊆ D) : c '' S ⊆ c.target ∩ c.symm ⁻¹' D := by
+  rintro z ⟨x, hx, rfl⟩
+  exact ⟨c.map_source (hS hx), by simpa only [Set.mem_preimage, c.left_inv (hS hx)] using hSD hx⟩
+
+omit [SecondCountableTopology M] [CompactSpace M] in
 private theorem AtlasPseudodifferentialPiece.exists_commonChart_comp {l m : ℝ}
     (Q : AtlasPseudodifferentialPiece B C l) (P : AtlasPseudodifferentialPiece A B m)
     (Q₁ : AtlasPseudodifferentialPiece B C l) (P₁ : AtlasPseudodifferentialPiece A B m)
@@ -672,29 +694,15 @@ private theorem AtlasPseudodifferentialPiece.exists_commonChart_comp {l m : ℝ}
   have hbaseβ : tsupport β ⊆ c.source := fun x hx ↦ (hsβ hx).1.1.1
   have himage : IsCompact (c '' tsupport β) := hcβ.image_of_continuousOn
     (c.continuousOn.mono hbaseβ)
-  have himageU : c '' tsupport β ⊆ U := by
-    rintro z ⟨x, hx, rfl⟩
-    exact ⟨c.map_source (hbaseβ hx), by rw [Set.mem_preimage, c.left_inv (hbaseβ hx)]; exact hsβ hx⟩
+  have himageU : c '' tsupport β ⊆ U := chart_image_subset_target_inter_preimage_symm c hbaseβ hsβ
   obtain ⟨ρ, hρ, hcρ, hsρ, honeρ⟩ := exists_compact_cutoff_one_near
     (c '' tsupport β) U himage hU himageU
   let D₀ : AtlasChartCutoff A c :=
-    { frameIndex := P.input.frameIndex
-      cutoff := ρ
-      smooth_cutoff := hρ
-      compact_support := hcρ
-      support_subset := fun z hz ↦ ⟨(hsρ hz).1, (hsρ hz).2.1.1.2⟩ }
+    ⟨P.input.frameIndex, ρ, hρ, hcρ, fun z hz ↦ ⟨(hsρ hz).1, (hsρ hz).2.1.1.2⟩⟩
   let K₀ : AtlasChartCutoff B c :=
-    { frameIndex := P.output.frameIndex
-      cutoff := ρ
-      smooth_cutoff := hρ
-      compact_support := hcρ
-      support_subset := fun z hz ↦ ⟨(hsρ hz).1, (hsρ hz).2.1.2⟩ }
+    ⟨P.output.frameIndex, ρ, hρ, hcρ, fun z hz ↦ ⟨(hsρ hz).1, (hsρ hz).2.1.2⟩⟩
   let H₀ : AtlasChartCutoff C c :=
-    { frameIndex := Q.output.frameIndex
-      cutoff := ρ
-      smooth_cutoff := hρ
-      compact_support := hcρ
-      support_subset := fun z hz ↦ ⟨(hsρ hz).1, (hsρ hz).2.2.2⟩ }
+    ⟨Q.output.frameIndex, ρ, hρ, hcρ, fun z hz ↦ ⟨(hsρ hz).1, (hsρ hz).2.2.2⟩⟩
   obtain ⟨p, Tp, Vp, hp, hVp, hKVp, hVpD, hplower, hTp, hTpaction, hTpK⟩ :=
     P₁.exists_supported_localized_symbol c P.chart_mem_atlas D₀ K₀ rfl
       (fun x hx ↦ ⟨⟨(hsβ (hP₁ hx)).1.1.1, (hsβ (hP₁ hx)).1.1.2⟩,
@@ -747,26 +755,14 @@ private theorem AtlasPseudodifferentialPiece.exists_commonChart_comp {l m : ℝ}
     have hxβ := hP₁ ((Set.image_mono Set.subset_union_right) hx)
     exact D₀.extend_localize_apply_of_one P.chart_mem_atlas u
       ⟨(hsβ hxβ).1.1.1, (hsβ hxβ).1.1.2⟩ (hρβ x hxβ)
-  have hmiddle (u : A.smoothSections) :
-      K₀.extend P.chart_mem_atlas (K₀.localize P.chart_mem_atlas (P₁.toLinearMap u)) =
-        P₁.toLinearMap u :=
-    K₀.extend_localize_eq_of_section_support P.chart_mem_atlas _
-      (P₁.chart.symm '' tsupport P₁.output.cutoff)
-      (fun _ hx ↦ by
-        have hb := hsβ (hP₁ ((Set.image_mono Set.subset_union_left) hx))
-        exact ⟨hb.1.1.1, hb.1.2⟩)
-      (fun x hx ↦ hρβ x (hP₁ ((Set.image_mono Set.subset_union_left) hx)))
-      (P₁.toLinearMap_support_properties.1 u)
-  have houtput (v : B.smoothSections) :
-      H₀.extend P.chart_mem_atlas (H₀.localize P.chart_mem_atlas (Q₁.toLinearMap v)) =
-        Q₁.toLinearMap v :=
-    H₀.extend_localize_eq_of_section_support P.chart_mem_atlas _
-      (Q₁.chart.symm '' tsupport Q₁.output.cutoff)
-      (fun _ hx ↦ by
-        have hb := hsβ (hQ₁ ((Set.image_mono Set.subset_union_left) hx))
-        exact ⟨hb.1.1.1, hb.2.2⟩)
-      (fun x hx ↦ hρβ x (hQ₁ ((Set.image_mono Set.subset_union_left) hx)))
-      (Q₁.toLinearMap_support_properties.1 v)
+  have hmiddle (u : A.smoothSections) :=
+    P₁.extend_localize_output P.chart_mem_atlas K₀
+      ((Set.image_mono Set.subset_union_left).trans hP₁)
+      (fun _ hx ↦ ⟨(hsβ hx).1.1.1, (hsβ hx).1.2⟩) hρβ u
+  have houtput (v : B.smoothSections) :=
+    Q₁.extend_localize_output P.chart_mem_atlas H₀
+      ((Set.image_mono Set.subset_union_left).trans hQ₁)
+      (fun _ hx ↦ ⟨(hsβ hx).1.1.1, (hsβ hx).2.2⟩) hρβ v
   have hL : L.toLinearMap = Q₁.toLinearMap.comp P₁.toLinearMap := by
     apply LinearMap.ext
     intro u

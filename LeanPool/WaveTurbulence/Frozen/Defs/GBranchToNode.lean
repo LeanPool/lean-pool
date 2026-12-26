@@ -36,7 +36,7 @@ variable {tree}
 
 /-- A branching node as a node. -/
 def GBranch.toNode (b : GBranch tree) : GNode tree :=
-  ⟨b.1, by
+  ⟨b.val, by
     have key : ∀ (t : TTree) (p : TTree.Path), p ∈ t.branching → p ∈ t.nodes := by
       intro t
       induction t with
@@ -51,7 +51,7 @@ def GBranch.toNode (b : GBranch tree) : GNode tree :=
         · exact Or.inr (Or.inl (Or.inl ⟨q, ihl q hq, rfl⟩))
         · exact Or.inr (Or.inl (Or.inr ⟨q, ihm q hq, rfl⟩))
         · exact Or.inr (Or.inr ⟨q, ihr q hq, rfl⟩)
-    exact key _ _ b.2⟩
+    exact key _ _ b.property⟩
 
 end Forest
 end WaveTurbulence

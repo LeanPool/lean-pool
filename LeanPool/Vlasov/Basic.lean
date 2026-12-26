@@ -1087,7 +1087,7 @@ theorem exists_wasserstein1_limit_of_cauchy {d : ℕ}
     h_compact.tendsto_subseq (x := P) (fun n => subset_closure (Set.mem_range_self n))
   -- The limit measure.
   set μ : Measure (PhysSpace d) := (Plim : Measure (PhysSpace d)) with hμ_def
-  have : IsProbabilityMeasure μ := Plim.2
+  have : IsProbabilityMeasure μ := Plim.property
   -- === Step 3: narrow convergence in test-integral form. ===
   have h_narrow : ∀ g : BoundedContinuousFunction (PhysSpace d) ℝ,
       Filter.Tendsto (fun k => ∫ x, g x ∂(ν (φ k))) Filter.atTop

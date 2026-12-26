@@ -723,6 +723,271 @@ variable {m n r N : ℕ} {A : FreeGroup (Fin m)}
       signedLeft signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight
           minimum corners)
 
+
+private theorem original_period_end_guards (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
+    (hbound : 491 ≤ n) (r : ℕ) (hr : 0 < r)
+    {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
+      FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
+        FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m)}
+    (hprev : ∀ i, i ≤ r - 1 → RankCoreHypotheses m n i triangles)
+    (b : FreeGroup (Fin m)) (hb : b ^ n ∈ relators n r) (u : List (Fin m × Bool)) (Npow : ℕ)
+    (hFraction : u <+: (List.replicate Npow b.toWord).flatten)
+    (hLong : 78 * b.toWord.length ≤ u.length) :
+    (List.replicate 15 b.toWord).flatten <+: u ∧
+    ∃ (c : FreeGroup (Fin m)) (copies : ℕ) (rest : List (Fin m × Bool)),
+      c ^ n ∈ relators n r ∧ c.toWord.length = b.toWord.length ∧
+      u = rest ++ (List.replicate copies c.toWord).flatten ∧
+      (List.replicate 15 c.toWord).flatten <:+ u := by
+  have hInitialGuard : (List.replicate 15 b.toWord).flatten <+: u := by
+    apply List.prefix_of_prefix_length_le
+      (flatten_replicate_prefix b.toWord (show 15 ≤ Npow + 15 by omega))
+      (hFraction.trans (flatten_replicate_prefix b.toWord (show Npow ≤ Npow + 15 by omega)))
+    simp only [PowerRemainder.length_flatten_replicate]
+    omega
+  obtain ⟨c, copies, rest, hc, hCPeriod, _hRest, hRestShort, hSuffixWord, _hPhase⟩ :=
+    exists_rank_period_suffix_decomposition m n hm hn hbound r hr hprev b hb u Npow hFraction
+  have hCopies : 15 ≤ copies := by
+    have hlen := congrArg List.length hSuffixWord
+    simp only [List.length_append, PowerRemainder.length_flatten_replicate, hCPeriod] at hlen
+    by_contra hsmall
+    have hmul := Nat.mul_le_mul_right b.toWord.length (show copies ≤ 14 by omega)
+    rw [hCPeriod] at hRestShort
+    omega
+  have hTerminalGuard : (List.replicate 15 c.toWord).flatten <:+ u := by
+    have hPowerSplit : (List.replicate copies c.toWord).flatten =
+        (List.replicate (copies - 15) c.toWord).flatten ++ (List.replicate 15 c.toWord).flatten
+            := by
+      rw [← List.flatten_append, ← List.replicate_add, Nat.sub_add_cancel hCopies]
+    refine ⟨rest ++ (List.replicate (copies - 15) c.toWord).flatten, ?_⟩
+    rw [hSuffixWord, hPowerSplit]
+    simp only [List.append_assoc]
+  exact ⟨hInitialGuard, c, copies, rest, hc, hCPeriod, hSuffixWord, hTerminalGuard⟩
+
+private theorem prefix_guard_in_core {α : Type*} {u root lc core rc : List α}
+    (hguard : (List.replicate 15 root).flatten <+: u) (hBody : u = lc ++ core ++ rc)
+    (hCore : 16 * root.length ≤ core.length) : (List.replicate 15 root).flatten <+: lc ++ core := by
+  exact List.prefix_of_prefix_length_le hguard ⟨rc, hBody.symm⟩ (by
+    simp only [List.length_append, PowerRemainder.length_flatten_replicate]
+    omega)
+
+private theorem suffix_guard_in_core {α : Type*} {u root lc core rc : List α}
+    (hguard : (List.replicate 15 root).flatten <:+ u) (hBody : u = lc ++ core ++ rc)
+    (hCore : 16 * root.length ≤ core.length) : (List.replicate 15 root).flatten <:+ core ++ rc := by
+  exact List.suffix_of_suffix_length_le hguard
+    ⟨lc, by simpa only [List.append_assoc] using hBody.symm⟩
+    (by simp only [List.length_append, PowerRemainder.length_flatten_replicate]; omega)
+
+section
+
+variable
+    (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 0 < r)
+    {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
+      FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
+        FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m)}
+    (hprev : ∀ i, i ≤ r - 1 → RankCoreHypotheses m n i triangles)
+    {M : ℕ} {B : FreeGroup (Fin m)}
+    {otherLengths : Fin M → ℕ}
+    {otherCores : Fin M → List (Fin m × Bool)} {otherCoreRoots : Fin M → FreeGroup (Fin m)}
+    {otherWords : Finset (Fin M) → FreeGroup (Fin m)}
+    {otherOcc otherSideOcc otherSignedOcc : Finset (Fin M) → Fin M →
+      List (Fin m × Bool) × List (Fin m × Bool) × List (Fin m × Bool)}
+    {otherRoots otherSideRoots otherSignedRoots : Finset (Fin M) → Fin M → FreeGroup (Fin m)}
+    {otherLeft otherRight otherSignedLeft otherSignedRight : Finset (Fin M) → Fin M → List
+        (Fin m × Bool)}
+    {otherSideCores : Fin M → Bool → List (Fin m × Bool)}
+    {otherSideCoreRoots : Fin M → Bool → FreeGroup (Fin m)}
+    {otherCost : Fin M → Bool → Bool → Bool → ℚ} {otherInteracts : Fin M → Fin M → Prop}
+    {otherAllowedLeft otherAllowedRight : Fin M → Bool → Prop}
+    {otherMinimum : Fin M → Bool → Bool × Bool} {otherCorners : Fin M → Bool → Finset (Fin M)}
+    (hOtherData : RankWinnerComparisonDataHypotheses m n r M B otherLengths otherCores
+        otherCoreRoots otherWords
+      otherOcc otherRoots otherLeft otherRight otherSideOcc otherSideRoots otherSignedOcc
+          otherSignedRoots
+      otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+          otherAllowedLeft otherAllowedRight otherMinimum otherCorners)
+    (common oldHead oldTail newHead newTail : List (Fin m × Bool))
+    (hA : A.toWord = oldHead ++ common ++ oldTail)
+    (hB : B.toWord = newHead ++ common ++ newTail)
+    (leftLabel j rightLabel : Fin N)
+    (hLeftMargin : leftLabel.val + 1 < j.val)
+    (hRightMargin : j.val + 1 < rightLabel.val)
+
+include hData hm hn hbound hr hprev hOtherData hA hB hLeftMargin hRightMargin in
+private theorem exists_rank_actual_matched_window_cube.matched_cube_of_separated_guards
+    (hOrder : leftLabel < rightLabel) (otherLeft : Fin M) (PL : List (Fin m × Bool))
+    (QL : List (Fin m × Bool))
+    (hCommonL : common = PL ++ (familyOcc ∅ leftLabel).2.1 ++ QL)
+    (hLeftCut : (familyOcc ∅ leftLabel).1 = oldHead ++ PL)
+    (hOtherLeft : otherOcc ∅ otherLeft = (newHead ++ PL, (familyOcc ∅ leftLabel).2.1, QL ++
+      newTail))
+    (_ : (familyOcc ∅ leftLabel).1.length + newHead.length = (otherOcc ∅ otherLeft).1.length +
+      oldHead.length)
+    (otherRight : Fin M) (PR : List (Fin m × Bool)) (QR : List (Fin m × Bool))
+    (_ : (↑otherRight : ℕ) + (↑leftLabel : ℕ) = (↑rightLabel : ℕ) + (↑otherLeft : ℕ))
+    (hRightTail : (familyOcc ∅ rightLabel).2.2 = QR ++ oldTail)
+    (hOtherRight : otherOcc ∅ otherRight = (newHead ++ PR, (familyOcc ∅ rightLabel).2.1, QR ++
+      newTail))
+    (hOtherOrder : otherLeft < otherRight) :
+    let K : ℕ := (↑rightLabel : ℕ) - (↑leftLabel : ℕ) - 1
+    let oldBase : ℕ := (↑leftLabel : ℕ) + 1
+    let newBase : ℕ := (↑otherLeft : ℕ) + 1
+    let f : Fin K → Fin N := fun i => ⟨oldBase + (↑i : ℕ), (by omega)⟩
+    let g : Fin K → Fin M := fun i => ⟨newBase + (↑i : ℕ), (by omega)⟩
+    ∀ (_ : ∀ (i : Fin K), (↑(f i) : ℕ) = oldBase + (↑i : ℕ)),
+    ∀ (_ : ∀ (i : Fin K), (↑(g i) : ℕ) = newBase + (↑i : ℕ)),
+    ∀ (_ : StrictMono f),
+    ∀ (_ : StrictMono g),
+    ∀ (_ : ∀ (i : Fin K), leftLabel < f i ∧ f i < rightLabel),
+    ∀ (_ : ∀ (i : Fin K), otherLeft < g i ∧ g i < otherRight),
+    ∀ (_ : ∀ (i : Fin K),
+      ∃ P Q,
+        common = P ++ (familyOcc ∅ (f i)).2.1 ++ Q ∧
+          (familyOcc ∅ (f i)).1 = oldHead ++ P ∧
+            (familyOcc ∅ (f i)).2.2 = Q ++ oldTail ∧
+              otherOcc ∅ (g i) = (newHead ++ P, (familyOcc ∅ (f i)).2.1, Q ++ newTail) ∧
+                otherRoots ∅ (g i) = familyRoots ∅ (f i)),
+    let b : FreeGroup (Fin m) := familyRoots ∅ leftLabel
+    ∀ (_ : familyRoots ∅ leftLabel ^ n ∈ relators n r),
+    ∀ (c : FreeGroup (Fin m)),
+    ∀ (_ : ℕ),
+    ∀ (_ : List (Fin m × Bool)),
+    ∀ (_ : c ^ n ∈ relators n r),
+    ∀ (_ : ∀ (i : Fin N), signedOcc ∅ i = familyOcc ∅ i ∧ signedRoots ∅ i = familyRoots ∅ i),
+    ∀ (_ : ∀ (i : Fin M), otherSignedOcc ∅ i = otherOcc ∅ i ∧ otherSignedRoots ∅ i =
+      otherRoots ∅ i),
+    ∀ (_ : (List.replicate 15 b.toWord).flatten <+: signedLeft ∅ leftLabel ++ sideCores
+      leftLabel false),
+    ∀ (_ : (List.replicate 15 c.toWord).flatten <:+ sideCores rightLabel false ++ signedRight
+      ∅ rightLabel),
+    ∀ (_ : (List.replicate 15 b.toWord).flatten <+: otherSignedLeft ∅ otherLeft ++
+      otherSideCores otherLeft false),
+    ∀ (_ : (List.replicate 15 c.toWord).flatten <:+ otherSideCores otherRight false ++
+      otherSignedRight ∅ otherRight),
+    ∀ (_ : ¬((↑leftLabel : ℕ) + 1 = (↑rightLabel : ℕ) ∨ (↑rightLabel : ℕ) + 1 = (↑leftLabel :
+      ℕ))),
+    ∀ (_ : ¬((↑otherLeft : ℕ) + 1 = (↑otherRight : ℕ) ∨ (↑otherRight : ℕ) + 1 = (↑otherLeft :
+      ℕ))),
+    ∃ (K oldBase newBase : ℕ) (f : Fin K → Fin N) (g : Fin K → Fin M) (jK : Fin K),
+      (∀ i, (f i).val = oldBase + i.val) ∧ (∀ i, (g i).val = newBase + i.val) ∧
+      oldBase = leftLabel.val + 1 ∧ oldBase + K = rightLabel.val ∧
+      StrictMono f ∧ StrictMono g ∧ f jK = j ∧ 0 < jK.val ∧ jK.val + 1 < K ∧
+      (∀ i, ∃ P Q : List (Fin m × Bool),
+        common = P ++ (familyOcc ∅ (f i)).2.1 ++ Q ∧
+        (familyOcc ∅ (f i)).1 = oldHead ++ P ∧ (familyOcc ∅ (f i)).2.2 = Q ++ oldTail ∧
+        otherOcc ∅ (g i) = (newHead ++ P, (familyOcc ∅ (f i)).2.1, Q ++ newTail) ∧
+        otherRoots ∅ (g i) = familyRoots ∅ (f i)) ∧
+      ∃ (b c : FreeGroup (Fin m)) (H H' R R' : List (Fin m × Bool)),
+        b = familyRoots ∅ leftLabel ∧ b ^ n ∈ relators n r ∧ c ^ n ∈ relators n r ∧
+        ∀ T : Finset (Fin K), ∃ middle : List (Fin m × Bool),
+          (words (T.image f)).toWord = H ++ (List.replicate 15 b.toWord).flatten ++
+            middle ++ (List.replicate 15 c.toWord).flatten ++ R ∧
+          (otherWords (T.image g)).toWord = H' ++ (List.replicate 15 b.toWord).flatten ++
+            middle ++ (List.replicate 15 c.toWord).flatten ++ R' ∧
+          (∀ i, ∃ P : List (Fin m × Bool),
+            (signedOcc (T.image f) (f i)).1 = H ++ P ∧
+            (otherSignedOcc (T.image g) (g i)).1 = H' ++ P ∧
+            (signedOcc (T.image f) (f i)).2.1 = (otherSignedOcc (T.image g) (g i)).2.1 ∧
+            signedRoots (T.image f) (f i) = otherSignedRoots (T.image g) (g i)) ∧
+          (∀ i, H.length < (signedOcc (T.image f) (f i)).1.length ∧
+            (signedOcc (T.image f) (f i)).1.length + (signedOcc (T.image f) (f i)).2.1.length <
+              H.length + ((List.replicate 15 b.toWord).flatten ++ middle ++
+                (List.replicate 15 c.toWord).flatten).length) ∧
+          (∀ i, H'.length < (otherSignedOcc (T.image g) (g i)).1.length ∧
+            (otherSignedOcc (T.image g) (g i)).1.length + (otherSignedOcc (T.image g)
+                (g i)).2.1.length <
+              H'.length + ((List.replicate 15 b.toWord).flatten ++ middle ++
+                (List.replicate 15 c.toWord).flatten).length) := by
+  classical
+  intro K oldBase newBase f g hF hG hf hg hBetween hOtherBetween hMatch b hb c copies rest hc
+    hOldEmpty hNewEmpty hLeftGuard hRightGuard hOtherLeftGuard hOtherRightGuard hNonedge
+    hOtherNonedge
+  let u : List (Fin m × Bool) := (familyOcc ∅ leftLabel).2.1
+  have hSeparated : IsRankIsolatedToRight n r (words ∅) (signedOcc ∅ leftLabel) (signedOcc ∅
+      rightLabel) := by
+    simpa only [(hOldEmpty leftLabel).1, (hOldEmpty rightLabel).1] using
+      (hData.family.stage ∅).separated leftLabel (by simp) rightLabel (by simp) hOrder hNonedge
+  obtain ⟨baseMiddle, hBase⟩ := rank_exists_guarded_middle_at_separated_sentinels hData.signed
+    (by omega) leftLabel rightLabel _ _ hLeftGuard hRightGuard ∅
+    (by intro i hi; simp at hi) hSeparated
+  have hCommonWord : common = PL ++ (List.replicate 15 b.toWord).flatten ++ baseMiddle ++
+      (List.replicate 15 c.toWord).flatten ++ QR := by
+    apply List.append_cancel_right (bs := oldTail)
+    apply List.append_cancel_left (as := oldHead)
+    simpa only [hData.family.source, hA, (hOldEmpty leftLabel).1, (hOldEmpty rightLabel).1,
+      hLeftCut, hRightTail, List.append_assoc] using hBase
+  have hOtherBase : (otherWords ∅).toWord = (otherSignedOcc ∅ otherLeft).1 ++
+      (List.replicate 15 b.toWord).flatten ++ baseMiddle ++
+      (List.replicate 15 c.toWord).flatten ++ (otherSignedOcc ∅ otherRight).2.2 := by
+    simp only [hOtherData.family.source, hB, hCommonWord, (hNewEmpty otherLeft).1,
+      (hNewEmpty otherRight).1, hOtherLeft, hOtherRight, List.append_assoc]
+  have hInitial (i : Fin K) : ∃ U : List (Fin m × Bool),
+      (signedOcc ∅ (f i)).1 = (signedOcc ∅ leftLabel).1 ++ U ∧
+      (otherSignedOcc ∅ (g i)).1 = (otherSignedOcc ∅ otherLeft).1 ++ U ∧
+      (signedOcc ∅ (f i)).2.1 = (otherSignedOcc ∅ (g i)).2.1 ∧
+      signedRoots ∅ (f i) = otherSignedRoots ∅ (g i) := by
+    obtain ⟨P, Q, hCommon, hL, _hR, hOcc, hRoot⟩ := hMatch i
+    have hLow := hData.family.ordered (hBetween i).1
+    change (familyOcc ∅ leftLabel).1.length < (familyOcc ∅ (f i)).1.length at hLow
+    have hLeftLength := congrArg List.length hLeftCut
+    have hLLength := congrArg List.length hL
+    simp only [List.length_append] at hLeftLength hLLength
+    obtain ⟨U, hU⟩ := List.prefix_of_prefix_length_le
+      (show PL <+: common from ⟨u ++ QL, by simpa only [u, List.append_assoc] using
+          hCommonL.symm⟩)
+      (show P <+: common from ⟨(familyOcc ∅ (f i)).2.1 ++ Q, by simpa only [List.append_assoc]
+          using hCommon.symm⟩) (by omega)
+    refine ⟨U, ?_, ?_, ?_, ?_⟩
+    · simp only [(hOldEmpty (f i)).1, (hOldEmpty leftLabel).1, hL, hLeftCut, ← hU,
+        List.append_assoc]
+    · simp only [(hNewEmpty (g i)).1, (hNewEmpty otherLeft).1, hOcc, hOtherLeft, ← hU,
+        List.append_assoc]
+    · simp only [(hOldEmpty (f i)).1, (hNewEmpty (g i)).1, hOcc]
+    · simpa only [(hOldEmpty (f i)).2, (hNewEmpty (g i)).2] using hRoot.symm
+  have hCube := rank_signed_window_cubes_eq_of_family_sentinels hData.signed hOtherData.signed
+    (by intro T i hi; exact (hData.family.stage T).upper_le_n_sub_fortysix (Finset.mem_sdiff.mpr
+        ⟨Finset.mem_univ _, hi⟩))
+    hm hn hbound hr hprev hData.family hOtherData.family f g hf hg
+    leftLabel rightLabel otherLeft otherRight hOrder hOtherOrder hNonedge hOtherNonedge
+    hBetween hOtherBetween b c
+    (root_properties_of_pow_mem_relators n r (by omega) hr b hb).1
+    (root_properties_of_pow_mem_relators n r (by omega) hr c hc).1
+    (relator_not_mem_earlier_of_definition n r (by omega) hr (b ^ n) hb)
+    (relator_not_mem_earlier_of_definition n r (by omega) hr (c ^ n) hc)
+    hLeftGuard hRightGuard hOtherLeftGuard hOtherRightGuard baseMiddle hBase hOtherBase hInitial
+  let jK : Fin K := ⟨j.val - oldBase, by dsimp only [K, oldBase]; omega⟩
+  have hjF : f jK = j := Fin.ext (by
+    rw [hF jK]
+    change oldBase + (j.val - oldBase) = j.val
+    dsimp only [oldBase]
+    omega)
+  have hjPrev : 0 < jK.val := by change 0 < j.val - oldBase; dsimp only [oldBase]; omega
+  have hjNext : jK.val + 1 < K := by
+    change j.val - oldBase + 1 < K
+    dsimp only [oldBase, K]
+    omega
+  refine ⟨K, oldBase, newBase, f, g, jK, hF, hG, rfl, ?_, hf, hg, hjF, hjPrev, hjNext, hMatch,
+    b, c, (signedOcc ∅ leftLabel).1, (otherSignedOcc ∅ otherLeft).1,
+    (signedOcc ∅ rightLabel).2.2, (otherSignedOcc ∅ otherRight).2.2, rfl, hb, hc, ?_⟩
+  · dsimp only [oldBase, K]
+    change leftLabel.val < rightLabel.val at hOrder
+    omega
+  · intro T
+    obtain ⟨middle, hWord, hOtherWord, hMarks⟩ := hCube T
+    refine ⟨middle, hWord, hOtherWord, hMarks, ?_, ?_⟩
+    · intro i
+      exact rank_signed_mark_inside_sentinel_window hData.signed leftLabel rightLabel (f i)
+          (T.image f)
+        (by intro k hk; obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hk; exact hBetween q)
+        (hBetween i).1 (hBetween i).2 _ (by simpa only [List.append_assoc] using hWord)
+    · intro i
+      exact rank_signed_mark_inside_sentinel_window hOtherData.signed otherLeft otherRight (g i)
+          (T.image g)
+        (by intro k hk; obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hk; exact hOtherBetween q)
+        (hOtherBetween i).1 (hOtherBetween i).2 _ (by simpa only [List.append_assoc] using
+            hOtherWord)
+
+end
+
 include hData in
 theorem exists_rank_actual_matched_window_cube
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 0 < r)
@@ -876,47 +1141,8 @@ theorem exists_rank_actual_matched_window_cube
   let b := familyRoots ∅ leftLabel
   let u := (familyOcc ∅ leftLabel).2.1
   obtain ⟨_hMax, hb, hPeriod, ⟨Npow, hFraction⟩, hLong, _hMeasure⟩ := hData.original_mark leftLabel
-  have hbpos : 0 < b.toWord.length := by
-    rw [show b.toWord.length = lengths leftLabel from hPeriod]
-    exact hData.tables.period_pos leftLabel
-  have hInitialGuard : (List.replicate 15 b.toWord).flatten <+: u := by
-    apply List.prefix_of_prefix_length_le
-      (flatten_replicate_prefix b.toWord (show 15 ≤ Npow + 15 by omega))
-      (hFraction.trans (flatten_replicate_prefix b.toWord (show Npow ≤ Npow + 15 by omega)))
-    simp only [PowerRemainder.length_flatten_replicate]
-    change 15 * b.toWord.length ≤ u.length
-    change 78 * b.toWord.length ≤ u.length at hLong
-    omega
-  obtain ⟨c, copies, rest, hc, hCPeriod, _hRest, hRestShort, hSuffixWord, _hPhase⟩ :=
-    exists_rank_period_suffix_decomposition m n hm hn hbound r hr hprev b hb u Npow hFraction
-  have hCopies : 15 ≤ copies := by
-    have hlen := congrArg List.length hSuffixWord
-    simp only [List.length_append, PowerRemainder.length_flatten_replicate, hCPeriod] at hlen
-    by_contra hsmall
-    have hmul := Nat.mul_le_mul_right b.toWord.length (show copies ≤ 14 by omega)
-    change 78 * b.toWord.length ≤ u.length at hLong
-    rw [hCPeriod] at hRestShort
-    omega
-  have hTerminalGuard : (List.replicate 15 c.toWord).flatten <:+ u := by
-    have hPowerSplit : (List.replicate copies c.toWord).flatten =
-        (List.replicate (copies - 15) c.toWord).flatten ++ (List.replicate 15 c.toWord).flatten
-            := by
-      rw [← List.flatten_append, ← List.replicate_add, Nat.sub_add_cancel hCopies]
-    refine ⟨rest ++ (List.replicate (copies - 15) c.toWord).flatten, ?_⟩
-    rw [hSuffixWord, hPowerSplit]
-    simp only [List.append_assoc]
-  have hPrefixGuard (lc core rc : List (Fin m × Bool))
-      (hBody : u = lc ++ core ++ rc) (hCore : 16 * b.toWord.length ≤ core.length) :
-      (List.replicate 15 b.toWord).flatten <+: lc ++ core := by
-    exact List.prefix_of_prefix_length_le hInitialGuard ⟨rc, hBody.symm⟩ (by
-      simp only [List.length_append, PowerRemainder.length_flatten_replicate]
-      omega)
-  have hSuffixGuard (lc core rc : List (Fin m × Bool))
-      (hBody : u = lc ++ core ++ rc) (hCore : 16 * b.toWord.length ≤ core.length) :
-      (List.replicate 15 c.toWord).flatten <:+ core ++ rc := by
-    exact List.suffix_of_suffix_length_le hTerminalGuard
-      ⟨lc, by simpa only [List.append_assoc] using hBody.symm⟩
-      (by simp only [List.length_append, PowerRemainder.length_flatten_replicate, hCPeriod]; omega)
+  obtain ⟨hInitialGuard, c, copies, rest, hc, hCPeriod, _, hTerminalGuard⟩ :=
+    original_period_end_guards m n hm hn hbound r hr hprev b hb u Npow hFraction hLong
   have hOldEmpty (i : Fin N) := (hData.signed.side ∅ i).unprocessed (by simp)
   have hNewEmpty (i : Fin M) := (hOtherData.signed.side ∅ i).unprocessed (by simp)
   have hOldLongL : 16 * b.toWord.length ≤ (sideCores leftLabel false).length := by
@@ -930,203 +1156,34 @@ theorem exists_rank_actual_matched_window_cube
   have hNewLongR : 16 * b.toWord.length ≤ (otherSideCores otherRight false).length := by
     have hp := (hOtherData.original_mark otherRight).2.2.1
     simpa only [← hp, hOtherRightRoot, hSameRoot] using hOtherData.signed.core_long otherRight false
-  have hLeftGuard := hPrefixGuard (signedLeft ∅ leftLabel) (sideCores leftLabel false)
-      (signedRight ∅ leftLabel)
+  have hLeftGuard := prefix_guard_in_core hInitialGuard (lc := signedLeft ∅ leftLabel)
+      (rc := signedRight ∅ leftLabel)
     (by simpa only [(hOldEmpty leftLabel).1, Finset.notMem_empty, ite_false] using
         hData.signed.core_decomposition ∅ leftLabel) hOldLongL
-  have hRightGuard := hSuffixGuard (signedLeft ∅ rightLabel) (sideCores rightLabel false)
-      (signedRight ∅ rightLabel)
+  have hRightGuard := suffix_guard_in_core hTerminalGuard (lc := signedLeft ∅ rightLabel)
+      (rc := signedRight ∅ rightLabel)
     (by simpa only [(hOldEmpty rightLabel).1, hSameBody, Finset.notMem_empty, ite_false] using
-        hData.signed.core_decomposition ∅ rightLabel) hOldLongR
-  have hOtherLeftGuard := hPrefixGuard (otherSignedLeft ∅ otherLeft) (otherSideCores otherLeft
-      false) (otherSignedRight ∅ otherLeft)
+        hData.signed.core_decomposition ∅ rightLabel) (by simpa only [hCPeriod] using hOldLongR)
+  have hOtherLeftGuard := prefix_guard_in_core hInitialGuard
+      (lc := otherSignedLeft ∅ otherLeft) (rc := otherSignedRight ∅ otherLeft)
     (by simpa only [(hNewEmpty otherLeft).1, hOtherLeft, Finset.notMem_empty, ite_false] using
         hOtherData.signed.core_decomposition ∅ otherLeft) hNewLongL
-  have hOtherRightGuard := hSuffixGuard (otherSignedLeft ∅ otherRight) (otherSideCores otherRight
-      false) (otherSignedRight ∅ otherRight)
+  have hOtherRightGuard := suffix_guard_in_core hTerminalGuard
+      (lc := otherSignedLeft ∅ otherRight) (rc := otherSignedRight ∅ otherRight)
     (by simpa only [(hNewEmpty otherRight).1, hOtherRight, hSameBody, Finset.notMem_empty,
-        ite_false] using hOtherData.signed.core_decomposition ∅ otherRight) hNewLongR
+        ite_false] using hOtherData.signed.core_decomposition ∅ otherRight)
+    (by simpa only [hCPeriod] using hNewLongR)
   have hNonedge : ¬(leftLabel.val + 1 = rightLabel.val ∨ rightLabel.val + 1 = leftLabel.val) := by
       omega
   have hOtherNonedge : ¬(otherLeft.val + 1 = otherRight.val ∨ otherRight.val + 1 =
       otherLeft.val) := by omega
-  exact matched_cube_of_separated_guards hOrder otherLeft PL QL hCommonL hLeftCut hOtherLeft
+  exact exists_rank_actual_matched_window_cube.matched_cube_of_separated_guards
+    hData hm hn hbound hr hprev hOtherData common oldHead oldTail newHead newTail hA hB
+    leftLabel j rightLabel hLeftMargin hRightMargin hOrder otherLeft PL QL hCommonL hLeftCut
+    hOtherLeft
     hAnchorPosition otherRight PR QR hGap hRightTail hOtherRight hOtherOrder hF hG hf hg
     hBetween hOtherBetween hMatch hb c copies rest hc hOldEmpty hNewEmpty hLeftGuard
     hRightGuard hOtherLeftGuard hOtherRightGuard hNonedge hOtherNonedge
-where
-  matched_cube_of_separated_guards
-      (hOrder : leftLabel < rightLabel) (otherLeft : Fin M) (PL : List (Fin m × Bool))
-      (QL : List (Fin m × Bool))
-      (hCommonL : common = PL ++ (familyOcc ∅ leftLabel).2.1 ++ QL)
-      (hLeftCut : (familyOcc ∅ leftLabel).1 = oldHead ++ PL)
-      (hOtherLeft : otherOcc ∅ otherLeft = (newHead ++ PL, (familyOcc ∅ leftLabel).2.1, QL ++
-        newTail))
-      (_ : (familyOcc ∅ leftLabel).1.length + newHead.length = (otherOcc ∅ otherLeft).1.length +
-        oldHead.length)
-      (otherRight : Fin M) (PR : List (Fin m × Bool)) (QR : List (Fin m × Bool))
-      (_ : (↑otherRight : ℕ) + (↑leftLabel : ℕ) = (↑rightLabel : ℕ) + (↑otherLeft : ℕ))
-      (hRightTail : (familyOcc ∅ rightLabel).2.2 = QR ++ oldTail)
-      (hOtherRight : otherOcc ∅ otherRight = (newHead ++ PR, (familyOcc ∅ rightLabel).2.1, QR ++
-        newTail))
-      (hOtherOrder : otherLeft < otherRight) :
-      let K : ℕ := (↑rightLabel : ℕ) - (↑leftLabel : ℕ) - 1
-      let oldBase : ℕ := (↑leftLabel : ℕ) + 1
-      let newBase : ℕ := (↑otherLeft : ℕ) + 1
-      let f : Fin K → Fin N := fun i => ⟨oldBase + (↑i : ℕ), (by omega)⟩
-      let g : Fin K → Fin M := fun i => ⟨newBase + (↑i : ℕ), (by omega)⟩
-      ∀ (_ : ∀ (i : Fin K), (↑(f i) : ℕ) = oldBase + (↑i : ℕ)),
-      ∀ (_ : ∀ (i : Fin K), (↑(g i) : ℕ) = newBase + (↑i : ℕ)),
-      ∀ (_ : StrictMono f),
-      ∀ (_ : StrictMono g),
-      ∀ (_ : ∀ (i : Fin K), leftLabel < f i ∧ f i < rightLabel),
-      ∀ (_ : ∀ (i : Fin K), otherLeft < g i ∧ g i < otherRight),
-      ∀ (_ : ∀ (i : Fin K),
-        ∃ P Q,
-          common = P ++ (familyOcc ∅ (f i)).2.1 ++ Q ∧
-            (familyOcc ∅ (f i)).1 = oldHead ++ P ∧
-              (familyOcc ∅ (f i)).2.2 = Q ++ oldTail ∧
-                otherOcc ∅ (g i) = (newHead ++ P, (familyOcc ∅ (f i)).2.1, Q ++ newTail) ∧
-                  otherRoots ∅ (g i) = familyRoots ∅ (f i)),
-      let b : FreeGroup (Fin m) := familyRoots ∅ leftLabel
-      ∀ (_ : familyRoots ∅ leftLabel ^ n ∈ relators n r),
-      ∀ (c : FreeGroup (Fin m)),
-      ∀ (_ : ℕ),
-      ∀ (_ : List (Fin m × Bool)),
-      ∀ (_ : c ^ n ∈ relators n r),
-      ∀ (_ : ∀ (i : Fin N), signedOcc ∅ i = familyOcc ∅ i ∧ signedRoots ∅ i = familyRoots ∅ i),
-      ∀ (_ : ∀ (i : Fin M), otherSignedOcc ∅ i = otherOcc ∅ i ∧ otherSignedRoots ∅ i =
-        otherRoots ∅ i),
-      ∀ (_ : (List.replicate 15 b.toWord).flatten <+: signedLeft ∅ leftLabel ++ sideCores
-        leftLabel false),
-      ∀ (_ : (List.replicate 15 c.toWord).flatten <:+ sideCores rightLabel false ++ signedRight
-        ∅ rightLabel),
-      ∀ (_ : (List.replicate 15 b.toWord).flatten <+: otherSignedLeft ∅ otherLeft ++
-        otherSideCores otherLeft false),
-      ∀ (_ : (List.replicate 15 c.toWord).flatten <:+ otherSideCores otherRight false ++
-        otherSignedRight ∅ otherRight),
-      ∀ (_ : ¬((↑leftLabel : ℕ) + 1 = (↑rightLabel : ℕ) ∨ (↑rightLabel : ℕ) + 1 = (↑leftLabel :
-        ℕ))),
-      ∀ (_ : ¬((↑otherLeft : ℕ) + 1 = (↑otherRight : ℕ) ∨ (↑otherRight : ℕ) + 1 = (↑otherLeft :
-        ℕ))),
-      ∃ (K oldBase newBase : ℕ) (f : Fin K → Fin N) (g : Fin K → Fin M) (jK : Fin K),
-        (∀ i, (f i).val = oldBase + i.val) ∧ (∀ i, (g i).val = newBase + i.val) ∧
-        oldBase = leftLabel.val + 1 ∧ oldBase + K = rightLabel.val ∧
-        StrictMono f ∧ StrictMono g ∧ f jK = j ∧ 0 < jK.val ∧ jK.val + 1 < K ∧
-        (∀ i, ∃ P Q : List (Fin m × Bool),
-          common = P ++ (familyOcc ∅ (f i)).2.1 ++ Q ∧
-          (familyOcc ∅ (f i)).1 = oldHead ++ P ∧ (familyOcc ∅ (f i)).2.2 = Q ++ oldTail ∧
-          otherOcc ∅ (g i) = (newHead ++ P, (familyOcc ∅ (f i)).2.1, Q ++ newTail) ∧
-          otherRoots ∅ (g i) = familyRoots ∅ (f i)) ∧
-        ∃ (b c : FreeGroup (Fin m)) (H H' R R' : List (Fin m × Bool)),
-          b = familyRoots ∅ leftLabel ∧ b ^ n ∈ relators n r ∧ c ^ n ∈ relators n r ∧
-          ∀ T : Finset (Fin K), ∃ middle : List (Fin m × Bool),
-            (words (T.image f)).toWord = H ++ (List.replicate 15 b.toWord).flatten ++
-              middle ++ (List.replicate 15 c.toWord).flatten ++ R ∧
-            (otherWords (T.image g)).toWord = H' ++ (List.replicate 15 b.toWord).flatten ++
-              middle ++ (List.replicate 15 c.toWord).flatten ++ R' ∧
-            (∀ i, ∃ P : List (Fin m × Bool),
-              (signedOcc (T.image f) (f i)).1 = H ++ P ∧
-              (otherSignedOcc (T.image g) (g i)).1 = H' ++ P ∧
-              (signedOcc (T.image f) (f i)).2.1 = (otherSignedOcc (T.image g) (g i)).2.1 ∧
-              signedRoots (T.image f) (f i) = otherSignedRoots (T.image g) (g i)) ∧
-            (∀ i, H.length < (signedOcc (T.image f) (f i)).1.length ∧
-              (signedOcc (T.image f) (f i)).1.length + (signedOcc (T.image f) (f i)).2.1.length <
-                H.length + ((List.replicate 15 b.toWord).flatten ++ middle ++
-                  (List.replicate 15 c.toWord).flatten).length) ∧
-            (∀ i, H'.length < (otherSignedOcc (T.image g) (g i)).1.length ∧
-              (otherSignedOcc (T.image g) (g i)).1.length + (otherSignedOcc (T.image g)
-                  (g i)).2.1.length <
-                H'.length + ((List.replicate 15 b.toWord).flatten ++ middle ++
-                  (List.replicate 15 c.toWord).flatten).length) := by
-    classical
-    intro K oldBase newBase f g hF hG hf hg hBetween hOtherBetween hMatch b hb c copies rest hc
-      hOldEmpty hNewEmpty hLeftGuard hRightGuard hOtherLeftGuard hOtherRightGuard hNonedge
-      hOtherNonedge
-    let u : List (Fin m × Bool) := (familyOcc ∅ leftLabel).2.1
-    have hSeparated : IsRankIsolatedToRight n r (words ∅) (signedOcc ∅ leftLabel) (signedOcc ∅
-        rightLabel) := by
-      simpa only [(hOldEmpty leftLabel).1, (hOldEmpty rightLabel).1] using
-        (hData.family.stage ∅).separated leftLabel (by simp) rightLabel (by simp) hOrder hNonedge
-    obtain ⟨baseMiddle, hBase⟩ := rank_exists_guarded_middle_at_separated_sentinels hData.signed
-      (by omega) leftLabel rightLabel _ _ hLeftGuard hRightGuard ∅
-      (by intro i hi; simp at hi) hSeparated
-    have hCommonWord : common = PL ++ (List.replicate 15 b.toWord).flatten ++ baseMiddle ++
-        (List.replicate 15 c.toWord).flatten ++ QR := by
-      apply List.append_cancel_right (bs := oldTail)
-      apply List.append_cancel_left (as := oldHead)
-      simpa only [hData.family.source, hA, (hOldEmpty leftLabel).1, (hOldEmpty rightLabel).1,
-        hLeftCut, hRightTail, List.append_assoc] using hBase
-    have hOtherBase : (otherWords ∅).toWord = (otherSignedOcc ∅ otherLeft).1 ++
-        (List.replicate 15 b.toWord).flatten ++ baseMiddle ++
-        (List.replicate 15 c.toWord).flatten ++ (otherSignedOcc ∅ otherRight).2.2 := by
-      simp only [hOtherData.family.source, hB, hCommonWord, (hNewEmpty otherLeft).1,
-        (hNewEmpty otherRight).1, hOtherLeft, hOtherRight, List.append_assoc]
-    have hInitial (i : Fin K) : ∃ U : List (Fin m × Bool),
-        (signedOcc ∅ (f i)).1 = (signedOcc ∅ leftLabel).1 ++ U ∧
-        (otherSignedOcc ∅ (g i)).1 = (otherSignedOcc ∅ otherLeft).1 ++ U ∧
-        (signedOcc ∅ (f i)).2.1 = (otherSignedOcc ∅ (g i)).2.1 ∧
-        signedRoots ∅ (f i) = otherSignedRoots ∅ (g i) := by
-      obtain ⟨P, Q, hCommon, hL, _hR, hOcc, hRoot⟩ := hMatch i
-      have hLow := hData.family.ordered (hBetween i).1
-      change (familyOcc ∅ leftLabel).1.length < (familyOcc ∅ (f i)).1.length at hLow
-      have hLeftLength := congrArg List.length hLeftCut
-      have hLLength := congrArg List.length hL
-      simp only [List.length_append] at hLeftLength hLLength
-      obtain ⟨U, hU⟩ := List.prefix_of_prefix_length_le
-        (show PL <+: common from ⟨u ++ QL, by simpa only [u, List.append_assoc] using
-            hCommonL.symm⟩)
-        (show P <+: common from ⟨(familyOcc ∅ (f i)).2.1 ++ Q, by simpa only [List.append_assoc]
-            using hCommon.symm⟩) (by omega)
-      refine ⟨U, ?_, ?_, ?_, ?_⟩
-      · simp only [(hOldEmpty (f i)).1, (hOldEmpty leftLabel).1, hL, hLeftCut, ← hU,
-          List.append_assoc]
-      · simp only [(hNewEmpty (g i)).1, (hNewEmpty otherLeft).1, hOcc, hOtherLeft, ← hU,
-          List.append_assoc]
-      · simp only [(hOldEmpty (f i)).1, (hNewEmpty (g i)).1, hOcc]
-      · simpa only [(hOldEmpty (f i)).2, (hNewEmpty (g i)).2] using hRoot.symm
-    have hCube := rank_signed_window_cubes_eq_of_family_sentinels hData.signed hOtherData.signed
-      (by intro T i hi; exact (hData.family.stage T).upper_le_n_sub_fortysix (Finset.mem_sdiff.mpr
-          ⟨Finset.mem_univ _, hi⟩))
-      hm hn hbound hr hprev hData.family hOtherData.family f g hf hg
-      leftLabel rightLabel otherLeft otherRight hOrder hOtherOrder hNonedge hOtherNonedge
-      hBetween hOtherBetween b c
-      (root_properties_of_pow_mem_relators n r (by omega) hr b hb).1
-      (root_properties_of_pow_mem_relators n r (by omega) hr c hc).1
-      (relator_not_mem_earlier_of_definition n r (by omega) hr (b ^ n) hb)
-      (relator_not_mem_earlier_of_definition n r (by omega) hr (c ^ n) hc)
-      hLeftGuard hRightGuard hOtherLeftGuard hOtherRightGuard baseMiddle hBase hOtherBase hInitial
-    let jK : Fin K := ⟨j.val - oldBase, by dsimp only [K, oldBase]; omega⟩
-    have hjF : f jK = j := Fin.ext (by
-      rw [hF jK]
-      change oldBase + (j.val - oldBase) = j.val
-      dsimp only [oldBase]
-      omega)
-    have hjPrev : 0 < jK.val := by change 0 < j.val - oldBase; dsimp only [oldBase]; omega
-    have hjNext : jK.val + 1 < K := by
-      change j.val - oldBase + 1 < K
-      dsimp only [oldBase, K]
-      omega
-    refine ⟨K, oldBase, newBase, f, g, jK, hF, hG, rfl, ?_, hf, hg, hjF, hjPrev, hjNext, hMatch,
-      b, c, (signedOcc ∅ leftLabel).1, (otherSignedOcc ∅ otherLeft).1,
-      (signedOcc ∅ rightLabel).2.2, (otherSignedOcc ∅ otherRight).2.2, rfl, hb, hc, ?_⟩
-    · dsimp only [oldBase, K]
-      change leftLabel.val < rightLabel.val at hOrder
-      omega
-    · intro T
-      obtain ⟨middle, hWord, hOtherWord, hMarks⟩ := hCube T
-      refine ⟨middle, hWord, hOtherWord, hMarks, ?_, ?_⟩
-      · intro i
-        exact rank_signed_mark_inside_sentinel_window hData.signed leftLabel rightLabel (f i)
-            (T.image f)
-          (by intro k hk; obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hk; exact hBetween q)
-          (hBetween i).1 (hBetween i).2 _ (by simpa only [List.append_assoc] using hWord)
-      · intro i
-        exact rank_signed_mark_inside_sentinel_window hOtherData.signed otherLeft otherRight (g i)
-            (T.image g)
-          (by intro k hk; obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hk; exact hOtherBetween q)
-          (hOtherBetween i).1 (hOtherBetween i).2 _ (by simpa only [List.append_assoc] using
-              hOtherWord)
 
 end MatchedWindow
 

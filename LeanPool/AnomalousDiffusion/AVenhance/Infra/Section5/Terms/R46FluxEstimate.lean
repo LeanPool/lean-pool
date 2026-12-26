@@ -158,21 +158,21 @@ theorem R46FluxEstimate.r46_defect_eq_finite_mixture
     (hΦ : IsStreamSeq I Φ) (m : ℕ) (hm : 1 ≤ m)
     (T : ℝ → Vec 2 → ℝ) (t : ℝ) (hT : ContDiff ℝ 1 (T t))
     (x : Vec 2) :
-    (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x)) =
+    (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x)) =
       ∑ k ∈ (Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m k.1 t •
+        I.xiMK m k.val t •
           ∑ l ∈ (I.hatXiML_support_finite hm t).toFinset,
             I.hatXiML m l t •
               ((I.flowGrad hΦ m l t x -
-                I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x).mulVec
+                I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x).mulVec
                 (spaceGrad (T t) x)) := by
   classical
   let S := (I.hatXiML_support_finite hm t).toFinset
   let U := (Infra.Section3.xiMK_odd_support_finite I hm t).toFinset
   let η (l : ℤ) := I.hatXiML m l t
   let A (l : ℤ) := I.flowGrad hΦ m l t x
-  let B (k : {k : ℤ // Odd k}) := I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x
+  let B (k : {k : ℤ // Odd k}) := I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x
   let v := spaceGrad (T t) x
   have hsumHat : ∑ l ∈ S, η l = 1 := by
     have hfinite : (∑ l ∈ S, η l) = ∑' l : ℤ, η l := by
@@ -185,13 +185,13 @@ theorem R46FluxEstimate.r46_defect_eq_finite_mixture
       simp [hzero]
     rw [hfinite]
     exact Infra.Ingredients.hatXiML_partition I hm t
-  have hsumXi : ∑ k ∈ U, I.xiMK m k.1 t = 1 := by
-    have hfinite : (∑ k ∈ U, I.xiMK m k.1 t) =
-        ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t := by
+  have hsumXi : ∑ k ∈ U, I.xiMK m k.val t = 1 := by
+    have hfinite : (∑ k ∈ U, I.xiMK m k.val t) =
+        ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t := by
       symm
       apply tsum_eq_sum
       intro k hk
-      have hzero : I.xiMK m k.1 t = 0 := by
+      have hzero : I.xiMK m k.val t = 0 := by
         by_contra hn
         exact hk ((Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mpr hn)
       simp [hzero]
@@ -209,7 +209,7 @@ theorem R46FluxEstimate.r46_defect_eq_finite_mixture
     intro l hl
     rw [hG l]
   have hinner (k : {k : ℤ // Odd k}) :
-      Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x =
+      Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x =
         ∑ l ∈ S, η l • ((A l - B k).mulVec v) := by
     have hsumB : ∑ l ∈ S, η l • (B k).mulVec v = (B k).mulVec v := by
       calc
@@ -218,7 +218,7 @@ theorem R46FluxEstimate.r46_defect_eq_finite_mixture
     calc
       _ = (∑ l ∈ S, η l • (A l).mulVec v) -
           ∑ l ∈ S, η l • (B k).mulVec v := by
-        rw [hbar, hG (lIdx β I.Λ m k.1)]
+        rw [hbar, hG (lIdx β I.Λ m k.val)]
         exact congrArg
           (fun z : Vec 2 => (∑ l ∈ S, η l • (A l).mulVec v) - z) hsumB.symm
       _ = ∑ l ∈ S, η l • ((A l).mulVec v - (B k).mulVec v) := by
@@ -232,13 +232,13 @@ theorem R46FluxEstimate.r46_defect_eq_finite_mixture
         apply Finset.sum_congr rfl
         intro l hl
         rw [Matrix.sub_mulVec]
-  have htsum : (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x)) =
-      ∑ k ∈ U, I.xiMK m k.1 t •
-        (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+  have htsum : (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+      (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x)) =
+      ∑ k ∈ U, I.xiMK m k.val t •
+        (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
     apply tsum_eq_sum
     intro k hk
-    have hzero : I.xiMK m k.1 t = 0 := by
+    have hzero : I.xiMK m k.val t = 0 := by
       by_contra hn
       exact hk ((Infra.Section3.xiMK_odd_support_finite I hm t).mem_toFinset.mpr hn)
     simp [hzero]
@@ -340,13 +340,13 @@ theorem r46Flux_pointwise_sq_le_of_flowBounds
     have hη : 0 ≤ η := by
       dsimp [η]
       exact Real.rpow_nonneg heps.le _
-    have hsumXi : ∑ k ∈ U, I.xiMK m k.1 t = 1 := by
-      have hfinite : (∑ k ∈ U, I.xiMK m k.1 t) =
-          ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t := by
+    have hsumXi : ∑ k ∈ U, I.xiMK m k.val t = 1 := by
+      have hfinite : (∑ k ∈ U, I.xiMK m k.val t) =
+          ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t := by
         symm
         apply tsum_eq_sum
         intro k hk
-        have hcut : I.xiMK m k.1 t = 0 := by
+        have hcut : I.xiMK m k.val t = 0 := by
           by_contra hn
           exact hk ((Infra.Section3.xiMK_odd_support_finite I hm' t).mem_toFinset.mpr hn)
         simp [hcut]
@@ -366,33 +366,33 @@ theorem r46Flux_pointwise_sq_le_of_flowBounds
       exact Infra.Ingredients.hatXiML_partition I hm' t
     have hclose : ∀ k ∈ U, ∀ l ∈ S, ∀ i j,
         |(I.flowGrad hΦ m l t x -
-          I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x) i j| ≤ η / 2 := by
+          I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x) i j| ≤ η / 2 := by
       intro k hk l hl i j
       by_cases hmone : m = 1
       · subst m
         rw [R46FluxEstimate.r46_flowGrad_one_eq I hΦ l t x,
-          R46FluxEstimate.r46_flowGrad_one_eq I hΦ (lIdx β I.Λ 1 k.1) t x]
+          R46FluxEstimate.r46_flowGrad_one_eq I hΦ (lIdx β I.Λ 1 k.val) t x]
         simp only [Matrix.sub_apply, sub_self, abs_zero]
         exact div_nonneg hη (by norm_num)
       · have hm2 : 2 ≤ m := by omega
-        have hξ : I.xiMK m k.1 t ≠ 0 :=
+        have hξ : I.xiMK m k.val t ≠ 0 :=
           (Infra.Section3.xiMK_odd_support_finite I hm' t).mem_toFinset.mp hk
         have hhat : I.hatXiML m l t ≠ 0 :=
           (I.hatXiML_support_finite hm' t).mem_toFinset.mp hl
         have hA := flowGrad_entry_close_on_tauPP_window I Cmat hΦ hflow m hm2
           l t x (hatXiML_time_distance_le_tauPP I m hm' l t hhat) i j
         have hB := flowGrad_entry_close_on_tauPP_window I Cmat hΦ hflow m hm2
-          (lIdx β I.Λ m k.1) t x
-          (lIdx_flow_time_distance_le_tauPP I m hm' k.1 t hξ) i j
+          (lIdx β I.Λ m k.val) t x
+          (lIdx_flow_time_distance_le_tauPP I m hm' k.val t hξ) i j
         calc
           |(I.flowGrad hΦ m l t x -
-              I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x) i j| =
+              I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x) i j| =
               |(I.flowGrad hΦ m l t x - 1) i j -
-                (I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x - 1) i j| := by
+                (I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x - 1) i j| := by
                   congr 1
                   simp [Matrix.sub_apply]
           _ ≤ |(I.flowGrad hΦ m l t x - 1) i j| +
-              |(I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x - 1) i j| := abs_sub _ _
+              |(I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x - 1) i j| := abs_sub _ _
           _ ≤ η / 4 + η / 4 := by
             calc
               _ ≤ (1 / 4 : ℝ) * epsilon β I.Λ (m - 1) ^ (2 * delta β) +
@@ -401,70 +401,70 @@ theorem r46Flux_pointwise_sq_le_of_flowBounds
               _ = η / 4 + η / 4 := by dsimp [η]; ring
           _ = η / 2 := by ring
     have hmix := R46FluxEstimate.r46_finite_mixture_distortion U S
-      (fun k => I.xiMK m k.1 t) (fun l => I.hatXiML m l t)
+      (fun k => I.xiMK m k.val t) (fun l => I.hatXiML m l t)
       (fun l => I.flowGrad hΦ m l t x)
-      (fun k => I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x)
+      (fun k => I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x)
       (spaceGrad (T t) x) η
-      (fun k hk => (Infra.Section3.xiMK_mem_Icc I hm' k.1 t).1)
+      (fun k hk => (Infra.Section3.xiMK_mem_Icc I hm' k.val t).1)
       hsumXi
       (fun l hl => (Infra.Ingredients.hatXiML_mem_Icc I hm' l t).1)
       hsumHat hclose hη
     have hdefect := R46FluxEstimate.r46_defect_eq_finite_mixture I hΦ m hm' T t hT x
-    have hsupp : {k : {k : ℤ // Odd k} | I.xiMK m k.1 t •
-        (Gbar I hΦ m T t - G I hΦ m T (lIdx β I.Λ m k.1) t) ≠
+    have hsupp : {k : {k : ℤ // Odd k} | I.xiMK m k.val t •
+        (Gbar I hΦ m T t - G I hΦ m T (lIdx β I.Λ m k.val) t) ≠
           (0 : Vec 2 → Vec 2)}.Finite :=
       (Set.Finite.preimage (f := Subtype.val) Subtype.val_injective.injOn
         (I.xiMK_support_finite m t)).subset (by
           intro k hk
           by_contra hxi
-          have hxi0 : I.xiMK m k.1 t = 0 := by
+          have hxi0 : I.xiMK m k.val t = 0 := by
             by_contra hne
             exact hxi (by simpa using hne)
           apply hk
           simp [hxi0])
-    have hsumFun : Summable (fun k : {k : ℤ // Odd k} => I.xiMK m k.1 t •
-        (Gbar I hΦ m T t - G I hΦ m T (lIdx β I.Λ m k.1) t)) :=
+    have hsumFun : Summable (fun k : {k : ℤ // Odd k} => I.xiMK m k.val t •
+        (Gbar I hΦ m T t - G I hΦ m T (lIdx β I.Λ m k.val) t)) :=
       summable_of_hasFiniteSupport hsupp
-    have hEval : (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-        (Gbar I hΦ m T t - G I hΦ m T (lIdx β I.Λ m k.1) t)) x =
-        ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-          (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x) := by
+    have hEval : (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+        (Gbar I hΦ m T t - G I hΦ m T (lIdx β I.Λ m k.val) t)) x =
+        ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+          (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x) := by
       rw [Pi.tsum_apply hsumFun]
       simp only [Pi.smul_apply, Pi.sub_apply]
     have hfluxFun := r46Flux_eq_kappa_smul_defect_of_hatZeta_zero
       I hΦ m hm' κm T t hzero
     have hfluxAt := congrArg (fun F : Vec 2 → Vec 2 => F x) hfluxFun
     have hflux : r46Flux I hΦ m κm T t x = κm •
-        (∑ k ∈ U, I.xiMK m k.1 t •
+        (∑ k ∈ U, I.xiMK m k.val t •
           ∑ l ∈ S, I.hatXiML m l t •
             ((I.flowGrad hΦ m l t x -
-              I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x).mulVec
+              I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x).mulVec
               (spaceGrad (T t) x))) := by
       have hfinite := calc
-        (∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-            (Gbar I hΦ m T t - G I hΦ m T (lIdx β I.Λ m k.1) t)) x =
-          ∑' k : {k : ℤ // Odd k}, I.xiMK m k.1 t •
-            (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.1) t x) := hEval
-        _ = ∑ k ∈ U, I.xiMK m k.1 t •
+        (∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+            (Gbar I hΦ m T t - G I hΦ m T (lIdx β I.Λ m k.val) t)) x =
+          ∑' k : {k : ℤ // Odd k}, I.xiMK m k.val t •
+            (Gbar I hΦ m T t x - G I hΦ m T (lIdx β I.Λ m k.val) t x) := hEval
+        _ = ∑ k ∈ U, I.xiMK m k.val t •
             ∑ l ∈ S, I.hatXiML m l t •
               ((I.flowGrad hΦ m l t x -
-                I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x).mulVec
+                I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x).mulVec
                 (spaceGrad (T t) x)) := hdefect
       simpa only [Pi.smul_apply] using hfluxAt.trans
         (congrArg (fun v : Vec 2 => κm • v) hfinite)
     rw [hflux]
     calc
       vecNormSq (κm •
-          (∑ k ∈ U, I.xiMK m k.1 t •
+          (∑ k ∈ U, I.xiMK m k.val t •
             ∑ l ∈ S, I.hatXiML m l t •
               ((I.flowGrad hΦ m l t x -
-                I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x).mulVec
+                I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x).mulVec
                 (spaceGrad (T t) x)))) =
           κm ^ 2 * vecNormSq
-            (∑ k ∈ U, I.xiMK m k.1 t •
+            (∑ k ∈ U, I.xiMK m k.val t •
               ∑ l ∈ S, I.hatXiML m l t •
                 ((I.flowGrad hΦ m l t x -
-                  I.flowGrad hΦ m (lIdx β I.Λ m k.1) t x).mulVec
+                  I.flowGrad hΦ m (lIdx β I.Λ m k.val) t x).mulVec
                   (spaceGrad (T t) x))) := by
             rw [R46FluxEstimate.r46_vecNormSq_smul]
       _ ≤ κm ^ 2 * (η ^ 2 * vecNormSq (spaceGrad (T t) x)) :=

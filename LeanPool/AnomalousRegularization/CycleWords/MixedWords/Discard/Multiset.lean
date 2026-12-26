@@ -9,6 +9,7 @@ module
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Normed.Module.HahnBanach
 public import LeanPool.AnomalousDiffusion.Homogenization.Sobolev.WeakDerivatives
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -63,10 +64,10 @@ theorem mem_of_dual_bound (ι : V →L[ℝ] H) (X : H) (M : ℝ) (hM : 0 ≤ M)
         Submodule.Quotient.mk g := by
       rw [LinearEquiv.symm_apply_eq]
       rfl
-    simp only [φ, LinearMap.comp_apply, LinearEquiv.coe_coe, this, Submodule.liftQ_apply]
+    simp only [φ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, this, Submodule.liftQ_apply]
     rfl
   have hφb : ∀ r : LinearMap.range (A : H →ₗ[ℝ] V), ‖φ r‖ ≤ M * ‖r‖ := fun r => by
-    obtain ⟨g, hg⟩ := r.2
+    obtain ⟨g, hg⟩ := r.property
     have hr : r = ⟨A g, ⟨g, rfl⟩⟩ := Subtype.ext hg.symm
     rw [hr, hφ, Real.norm_eq_abs]
     exact hbd' g

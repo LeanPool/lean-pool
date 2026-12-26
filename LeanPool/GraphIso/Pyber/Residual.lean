@@ -157,7 +157,7 @@ theorem SChain.map {S : Set ℕ} {A L : Subgroup G} (e : G ≃* G') (h : SChain 
   | @step L L' hN _ hle hS ih =>
     have := normal_map_pair e.toMonoidHom hle hN
     refine .step ih (map_mono hle) (Set.Subset.trans ?_ hS)
-    have hmem : ∀ y : ↥(L.map e.toMonoidHom), e.symm y.1 ∈ L := fun y => mem_map_equiv.mp y.2
+    have hmem : ∀ y : ↥(L.map e.toMonoidHom), e.symm y.val ∈ L := fun y => mem_map_equiv.mp y.property
     set g : ↥(L.map e.toMonoidHom) →* L :=
       (e.symm.toMonoidHom.comp (L.map e.toMonoidHom).subtype).codRestrict L hmem
     set f : ↥(L.map e.toMonoidHom) →* L ⧸ L'.subgroupOf L :=
@@ -168,7 +168,7 @@ theorem SChain.map {S : Set ℕ} {A L : Subgroup G} (e : G ≃* G') (h : SChain 
         QuotientGroup.eq_one_iff, mem_subgroupOf]
       exact mem_map_equiv.symm
     · have hg : Function.Surjective g := fun x =>
-        ⟨⟨e x, mem_map_of_mem e.toMonoidHom x.2⟩, Subtype.ext (e.symm_apply_apply x)⟩
+        ⟨⟨e x, mem_map_of_mem e.toMonoidHom x.property⟩, Subtype.ext (e.symm_apply_apply x)⟩
       have hs : Function.Surjective f := (QuotientGroup.mk'_surjective _).comp hg
       rw [MonoidHom.range_eq_top.mpr hs]
       exact IsSubnormal.top

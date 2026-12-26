@@ -431,7 +431,8 @@ theorem toLinearMap_linear (m : ℝ) :
         ↓reduceIte, atlasGlobalSymbolInChart, hf, and_self, ↓reduceDIte,
         ContinuousLinearEquiv.toLinearEquiv_symm, Pi.smul_apply, Complex.coe_smul,
         smul_apply, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_comp,
-        LinearEquiv.coe_coe, LinearMap.coe_smul, Function.comp_apply, LinearEquiv.trans_apply,
+          LinearEquiv.coe_toLinearMap, LinearMap.coe_smul, Function.comp_apply,
+          LinearEquiv.trans_apply,
         ContinuousLinearEquiv.coe_toLinearEquiv, map_smul,
         ContinuousLinearEquiv.coe_symm_toLinearEquiv, PiLp.continuousLinearEquiv_symm_apply,
         smul_zero, zero_apply]

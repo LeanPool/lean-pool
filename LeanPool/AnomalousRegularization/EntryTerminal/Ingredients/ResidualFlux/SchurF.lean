@@ -210,7 +210,7 @@ theorem covTruncMeanLetter_ce_action_finite (kset : Finset ℤ) (ϖ : ℤ → �
             orderedDerivative α (fun y => g y u) x := by
         apply PiLp.ext
         intro α
-        exact hjet u (d.val - 1) α (by have := (Finset.mem_Icc.mp d.2).2; omega)
+        exact hjet u (d.val - 1) α (by have := (Finset.mem_Icc.mp d.property).2; omega)
       rw [ha]
     _ = _ := he
     _ = _ := by
@@ -312,7 +312,8 @@ private theorem scalarLetter_regular
     (hf : ∀ v u d, coefficientSeminorm ρ K a b (A v u d) ≠ ⊤) (v u : ι) (r : Fin (R + 1)) :
     (∀ t ∈ Set.Icc a b, ContDiff ℝ (K : ℕ) (covTruncScalarLetterCoefficient A v u r t)) ∧
     (∀ t ∈ Set.Icc a b, AVenhance.IsZ2Periodic (covTruncScalarLetterCoefficient A v u r t)) ∧
-    Measurable (fun p : Set.Icc a b × Vec 2 => covTruncScalarLetterCoefficient A v u r p.1 p.2) ∧
+    Measurable (fun p : Set.Icc a b × Vec 2 => covTruncScalarLetterCoefficient A v u r p.1
+      p.2) ∧
     coefficientSeminorm ρ K a b (covTruncScalarLetterCoefficient A v u r) ≠ ⊤ := by
   classical
   by_cases hr : r.val + 2 ≤ R
@@ -501,7 +502,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 The input is the actual gradient of P_pZ; the separately proved covariance operator supplies
 that gradient from Z. The diagonal coefficient includes the reference-flux subtraction. -/
 def CovTruncPhysicalCoefficientsAt (diagonal : Bool) (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  Nonempty (CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  Nonempty (CovTruncCoefficientData (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
     (kc + 4 * A.pT) (covTruncPhysicalReserve A) c.tp (c.a + A.T₀)
     (c.D.termRho cr M) (C * c.D.κ (M - 1)) (c.Gw.mass c.lawW)
     (covTruncCovGradientInput c x)
@@ -517,7 +518,7 @@ theorem covTruncPhysical_geometry (x : TermResAux c) (hΛ : 128 ≤ A.Λ) :
   have hcr : 0 < cr := lt_of_lt_of_eq one_pos x.one.symm
   have hρ : 0 < c.D.termRho cr M := mul_pos hcr (Real.sqrt_pos.mpr (mul_pos hν hh))
   have hq : 1 < c.D.q := c.data.2.1 ▸ X.hq.1
-  exact ⟨hρ, fun v => Construction.Preservation.Buffer.birth_compMass_pos hq hΛD c.lawW v.1⟩
+  exact ⟨hρ, fun v => Construction.Preservation.Buffer.birth_compMass_pos hq hΛD c.lawW v.val⟩
 end Context
 
 /-- The uniform physical coefficient producer for the positive-grade branch. -/
@@ -546,7 +547,7 @@ theorem covTruncMeanOperator_of_physical (diagonal : Bool)
     dsimp [covTruncPhysicalReserve, covTruncCovGradientOrder]
     omega
   let T := P.toFluxOperator hρ hπ
-  have T' : CovTruncFluxOperator (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  have T' : CovTruncFluxOperator (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
       (covTruncCovGradientOrder A kc) (kc + 4 * A.pT) (Set.Icc c.tp (c.a + A.T₀))
       (c.D.termRho cr M) (c.Gw.mass c.lawW) (C₁ * c.D.κ (M - 1))
       (covTruncCovGradientInput c x) (covTruncMeanTarget c diagonal x) := hR ▸ T
@@ -611,13 +612,13 @@ theorem filterRegAt
   obtain ⟨hα, hq, hΛD, hζD, -, hband, hterm⟩ := c.data
   have hΛ1 : 1 ≤ c.D.Λ := by rw [hΛD]; omega
   have hlevW : c.Gw.level = M := c.weak.2.2.1
-  have hbirth : ∀ w : CompIn c.Gw.comps, w.1.births = [] := c.weak.2.2.2.2.1
+  have hbirth : ∀ w : CompIn c.Gw.comps, w.val.births = [] := c.weak.2.2.2.2.1
   have hlev : c.Gt'.level = M - 1 := by rw [c.succ.2.1, hlevW]
-  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.1 := fun w =>
+  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.val := fun w =>
     termReserve_nonneg x.reserve1
       (termGrade_le_one (fun u => by simp [compGrade, hbirth u]) c.succ w)
-  have hres2 : ∀ w : CompIn c.Gt'.comps, compReserve kW w.1 ≤ 2 := fun w =>
-    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.1).trans (by norm_num)
+  have hres2 : ∀ w : CompIn c.Gt'.comps, compReserve kW w.val ≤ 2 := fun w =>
+    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.val).trans (by norm_num)
   have hnat := c.succ.2.2.2.1
   have hεpos : 0 < c.D.eps (M - 1 - 1) := Construction.Stream.ocEpsilon_pos hΛ1
   have hν : 0 < c.D.κ (M - 1) :=
@@ -636,11 +637,11 @@ theorem filterRegAt
   have hε : 0 < c.D.eps (c.Gt'.level - 1) := by rw [hlev]; exact hεpos
   intro i j α d
   refine ⟨native_physCoeff_joint_measurable_of_context x.cert hST hnat hΛ1 hi hj' hb hε c.tp
-    (c.a + A.T₀) hres hres2 i j α d.1, fun t _ => ?_, fun t _ => ?_, ?_⟩
-  · exact (termCtx_physCoeff c x x.cert hST hSH hV hΛ hj hM2 _ i j α d.1 t).1
-  · exact (termCtx_physCoeff c x x.cert hST hSH hV hΛ hj hM2 0 i j α d.1 t).2
+    (c.a + A.T₀) hres hres2 i j α d.val, fun t _ => ?_, fun t _ => ?_, ?_⟩
+  · exact (termCtx_physCoeff c x x.cert hST hSH hV hΛ hj hM2 _ i j α d.val t).1
+  · exact (termCtx_physCoeff c x x.cert hST hSH hV hΛ hj hM2 0 i j α d.val t).2
   · exact native_physCoeff_all_order_seminorm_finite x.cert hST hnat hi hj' hb hε c.tp (c.a + A.T₀)
-      i j α (hres i) (hres2 i) _ hρ hρ' _ d.1
+      i j α (hres i) (hres2 i) _ hρ hρ' _ d.val
 
 /-- **(R), `FilterRegStatement`.** -/
 theorem filterReg : FilterRegStatement := by
@@ -720,7 +721,7 @@ theorem width_all {X : TermConstruction} {A : TermArgs X} {sXT sZT : ℕ} {nW : 
   have hm := (hHT v' u' γ').1
   obtain ⟨hprv, -⟩ := hprov v' u' γ'
   have hg := succSource_tags_good (A.Pt D Cw cr M) (kw := termKW D A.σw cr A.tT M)
-    (L := D.eps (M - 1 - 1)) hgood (fun b => rfl) (fun b => hρ) Gw.level (e v' u' γ').1
+    (L := D.eps (M - 1 - 1)) hgood (fun b => rfl) (fun b => hρ) Gw.level (e v' u' γ').val
   rw [← hprv] at hg
   obtain ⟨-, -, -, hlen, hwid, -⟩ := hm
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -791,8 +792,8 @@ theorem price_all
     ∀ v u (γ : c.Gt'.fam.Γ v u),
       (∑ d : ↥(Finset.Icc 2 A.Dt),
         (coefficientSeminorm (c.D.termRho cr M) kk c.tp (c.a + A.T₀)
-          (c.Gt'.physCoeff v u γ d.1)).toReal * cc (d.1 - 2) /
-          (c.D.κ (M - 1) * (c.Gt'.fam.identity v u γ).record.width ^ (d.1 - 2))) ≤
+          (c.Gt'.physCoeff v u γ d.val)).toReal * cc (d.val - 2) /
+          (c.D.κ (M - 1) * (c.Gt'.fam.identity v u γ).record.width ^ (d.val - 2))) ≤
         Ak * (‖(c.Gt'.fam.identity v u γ).map‖ * (c.Gt'.fam.identity v u γ).record.size *
           constituentPrice (c.Gt'.fam.identity v u γ).record) := by
   have hb : 0 < A.bw := hV.2.2.1.1
@@ -802,13 +803,13 @@ theorem price_all
   have hΛ128 : 128 ≤ c.D.Λ := by rw [hΛD]; exact hΛ
   have hq1 : 1 < c.D.q := by rw [hq]; exact X.hq.1
   have hlevW : c.Gw.level = M := c.weak.2.2.1
-  have hbirth : ∀ w : CompIn c.Gw.comps, w.1.births = [] := c.weak.2.2.2.2.1
+  have hbirth : ∀ w : CompIn c.Gw.comps, w.val.births = [] := c.weak.2.2.2.2.1
   have hlev : c.Gt'.level = M - 1 := by rw [c.succ.2.1, hlevW]
-  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.1 := fun w =>
+  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.val := fun w =>
     termReserve_nonneg x.reserve1
       (termGrade_le_one (fun u => by simp [compGrade, hbirth u]) c.succ w)
-  have hres2 : ∀ w : CompIn c.Gt'.comps, compReserve kW w.1 ≤ 2 := fun w =>
-    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.1).trans (by norm_num)
+  have hres2 : ∀ w : CompIn c.Gt'.comps, compReserve kW w.val ≤ 2 := fun w =>
+    (AVRegularity.Providers.CascadeInvariants.compReserve_le_one kW w.val).trans (by norm_num)
   have hnat := c.succ.2.2.2.1
   have hεpos : 0 < c.D.eps (M - 1 - 1) := Construction.Stream.ocEpsilon_pos hΛ1
   have hν : 0 < c.D.κ (M - 1) :=
@@ -892,10 +893,10 @@ theorem schurW_at
     (hS : max (Cχ * c.D.eps M ^ A.χw) 0 ≤ 1 / 2) :
     SchurBound (Ak * (((insert [] (wordsUpTo A.alph (A.RT + 1))).card : ℝ) *
         (4 * Cw * max (Cχ * c.D.eps M ^ A.χw) 0)))
-      (kernelSchurMatrix (G := fun _ j _ => ScalarH j.1.root) (c.D.κ (M - 1))
+      (kernelSchurMatrix (G := fun _ j _ => ScalarH j.val.root) (c.D.κ (M - 1))
         (c.D.termRho cr M) (c.Gt'.mass c.lawT) (kc + 2 * A.pT) A.Dt c.tp (c.a + A.T₀)
         (fun _ => 1) (fun _ _ _ => c.D.termRW A.σw M)
-        (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.1.root))
+        (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root))
         (filtCoeff c.Gt' (filterEdgeW c))) := by
   classical
   have hprice := price_all c x hV hΛ hCH hΥ hcar hX hZ hj hM2 hρε hCL (kc + 2 * A.pT)
@@ -933,24 +934,24 @@ theorem schurW_at
       max (Cχ * c.D.eps M ^ A.χw) 0 :=
     (weak_ledger_lawT hbirths hmass hled).trans (le_max_left _ _)
   obtain ⟨E, hEprov⟩ := sources hsucc
-  have hmask : ∀ e : LedgerEdge c.Gt', (e.2.1.1 ∈ c.Gw.comps ∧
+  have hmask : ∀ e : LedgerEdge c.Gt', (e.2.1.val ∈ c.Gw.comps ∧
       IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' e.1 e.2.1 e.2.2) → (E.source e).letter? = none :=
     fun e he => seed_copy E hEprov e he.2
   have hm := masked_copy_schur (G := c.Gw) (G' := c.Gt')
     (Mn := A.Mt M sXT sZT c.tp cr) hq1 hΛ128 hCw htT.le hrb
     (fun l hl => termFresh_letters l hl) c.lawT (by rw [hlev]; exact hF1) hG
     (fun v hv e he => hold v hv e he) hsucc E
-    (fun e => e.2.1.1 ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' e.1 e.2.1 e.2.2)
+    (fun e => e.2.1.val ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' e.1 e.2.1 e.2.2)
     hmask (le_max_right _ _) hS ((le_max_left _ _).trans hled')
   have hpm : ∀ (v u : CompIn c.Gt'.comps) (γ : c.Gt'.fam.Γ v u),
-      (if (u.1 ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
+      (if (u.val ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
         identityPrice c.Gt' (ledgerDiagonal c.D.q c.D.Λ c.lawT false) ⟨v, u, γ⟩ else 0) =
       Real.sqrt (c.Gt'.mass c.lawT u / c.Gt'.mass c.lawT v) *
-        (if (u.1 ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
+        (if (u.val ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
           ‖(c.Gt'.fam.identity v u γ).map‖ * (c.Gt'.fam.identity v u γ).record.size *
             constituentPrice (c.Gt'.fam.identity v u γ).record else 0) := by
     intro v u γ
-    by_cases h : (u.1 ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ)
+    by_cases h : (u.val ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ)
     · simp only [h, and_self, ↓reduceIte]
       unfold identityPrice
       rw [ledgerDiagonal_ratio hq1 hΛ128]
@@ -959,17 +960,17 @@ theorem schurW_at
   have hbud : SchurBound (((insert [] (wordsUpTo (A.Mt M sXT sZT c.tp cr).A
         ((A.Mt M sXT sZT c.tp cr).J + 1))).card : ℝ) * (4 * Cw * max (Cχ * c.D.eps M ^ A.χw) 0))
       (fun i j : CompIn c.Gt'.comps => Real.sqrt (c.Gt'.mass c.lawT j / c.Gt'.mass c.lawT i) *
-        ∑ γ : c.Gt'.fam.Γ i j, (if (j.1 ∈ c.Gw.comps ∧
+        ∑ γ : c.Gt'.fam.Γ i j, (if (j.val ∈ c.Gw.comps ∧
           IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' i j γ) then
           ‖(c.Gt'.fam.identity i j γ).map‖ * (c.Gt'.fam.identity i j γ).record.size *
             constituentPrice (c.Gt'.fam.identity i j γ).record else 0)) := by
     have hfun : (fun i j : CompIn c.Gt'.comps => Real.sqrt (c.Gt'.mass c.lawT j / c.Gt'.mass c.lawT
       i) *
-        ∑ γ : c.Gt'.fam.Γ i j, (if (j.1 ∈ c.Gw.comps ∧
+        ∑ γ : c.Gt'.fam.Γ i j, (if (j.val ∈ c.Gw.comps ∧
           IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' i j γ) then
           ‖(c.Gt'.fam.identity i j γ).map‖ * (c.Gt'.fam.identity i j γ).record.size *
             constituentPrice (c.Gt'.fam.identity i j γ).record else 0)) =
-        fun v u => ∑ γ, (if (u.1 ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
+        fun v u => ∑ γ, (if (u.val ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
           identityPrice c.Gt' (ledgerDiagonal c.D.q c.D.Λ c.lawT false) ⟨v, u, γ⟩ else 0) := by
       funext v u
       rw [Finset.mul_sum]
@@ -982,18 +983,18 @@ theorem schurW_at
     unfold OCData.termRW
     positivity
   have hk := AVRegularity.Construction.StageKernelPrice.kernel_schur_of_identity_prices
-    (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.1.root)
-    (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.1.root)
+    (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.val.root)
+    (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.val.root)
     (c.D.κ (M - 1)) (c.D.termRho cr M) (fun v => c.Gt'.mass c.lawT v) (kc + 2 * A.pT) A.Dt
     c.tp (c.a + A.T₀) (fun _ => 1) (fun _ _ _ => c.D.termRW A.σw M)
-    (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.1.root))
+    (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root))
     (filtCoeff c.Gt' (filterEdgeW c))
-    (fun v u γ => if (u.1 ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
+    (fun v u γ => if (u.val ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
           ‖(c.Gt'.fam.identity v u γ).map‖ * (c.Gt'.fam.identity v u γ).record.size *
             constituentPrice (c.Gt'.fam.identity v u γ).record else 0)
     Ak _ hν hrpos (fun _ _ => zero_le_one) (fun _ _ _ => ContinuousLinearMap.norm_id_le) hAk
     (fun v u γ => by
-      by_cases h : (u.1 ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ)
+      by_cases h : (u.val ∈ c.Gw.comps ∧ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ)
       · have h1 := hprice v u γ
         rw [(hWL v u γ).2.2.1 h.2] at h1
         simpa only [filtCoeff, filterEdgeW, h, and_self, ↓reduceIte] using h1
@@ -1050,10 +1051,10 @@ theorem schurF_at
           ((1 + Real.sqrt ((c.lawT.wordCount : ℝ) / c.lawT.cH)) *
             c.D.eps (M - 1) ^ (ocDelta c.D.α c.D.q - A.η₀ - A.η₀ / 4 -
               A.tT * (termExcess A.NT A.pT A.alph : ℝ))))))
-      (kernelSchurMatrix (G := fun _ j _ => ScalarH j.1.root) (c.D.κ (M - 1))
+      (kernelSchurMatrix (G := fun _ j _ => ScalarH j.val.root) (c.D.κ (M - 1))
         (c.D.termRho cr M) (c.Gt'.mass c.lawT) (kc + 2 * A.pT) A.Dt c.tp (c.a + A.T₀)
         (fun _ => 1) (fun _ _ _ => c.D.termRNew cr A.tT M)
-        (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.1.root))
+        (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root))
         (filtCoeff c.Gt' (filterEdgeF c))) := by
   classical
   have hprice := price_all c x hV hΛ hCH hΥ hcar hX hZ hj hM2 hρε hCL (kc + 2 * A.pT)
@@ -1104,7 +1105,7 @@ theorem schurF_at
       max (Cχ * c.D.eps M ^ A.χw) 0 :=
     (weak_ledger_lawT hbirths hmass hled).trans (le_max_left _ _)
   obtain ⟨E, hEprov⟩ := sources hsucc
-  have hmask : ∀ e : LedgerEdge c.Gt', (e.2.1.1 ∈ c.Gw.comps ∧
+  have hmask : ∀ e : LedgerEdge c.Gt', (e.2.1.val ∈ c.Gw.comps ∧
       ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' e.1 e.2.1 e.2.2) → (E.source e).letter? ≠ none :=
     fun e he => fresh_letter E hEprov hseedprov e he.2
   have hm := masked_letter_schur (G := c.Gw) (G' := c.Gt')
@@ -1115,17 +1116,17 @@ theorem schurF_at
     (fun l hl => termFresh_letters l hl) c.lawT (by rw [hlev]; exact hF1) (by
       rw [hlev]; exact hbirth) hG
     (fun v hv e he => hold v hv e he) hsucc E
-    (fun e => e.2.1.1 ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' e.1 e.2.1 e.2.2)
+    (fun e => e.2.1.val ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' e.1 e.2.1 e.2.2)
     hmask (le_max_right _ _) hS ((le_max_left _ _).trans hled')
   have hpm : ∀ (v u : CompIn c.Gt'.comps) (γ : c.Gt'.fam.Γ v u),
-      (if (u.1 ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
+      (if (u.val ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
         identityPrice c.Gt' (ledgerDiagonal c.D.q c.D.Λ c.lawT false) ⟨v, u, γ⟩ else 0) =
       Real.sqrt (c.Gt'.mass c.lawT u / c.Gt'.mass c.lawT v) *
-        (if (u.1 ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
+        (if (u.val ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
           ‖(c.Gt'.fam.identity v u γ).map‖ * (c.Gt'.fam.identity v u γ).record.size *
             constituentPrice (c.Gt'.fam.identity v u γ).record else 0) := by
     intro v u γ
-    by_cases h : (u.1 ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ)
+    by_cases h : (u.val ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ)
     · simp only [h]
       unfold identityPrice
       rw [ledgerDiagonal_ratio hq1 hΛ128]
@@ -1138,17 +1139,17 @@ theorem schurF_at
             c.D.eps (M - 1) ^ (ocDelta c.D.α c.D.q - A.η₀ - A.η₀ / 4 -
               A.tT * (termExcess A.NT A.pT A.alph : ℝ)))))
       (fun i j : CompIn c.Gt'.comps => Real.sqrt (c.Gt'.mass c.lawT j / c.Gt'.mass c.lawT i) *
-        ∑ γ : c.Gt'.fam.Γ i j, (if (j.1 ∈ c.Gw.comps ∧
+        ∑ γ : c.Gt'.fam.Γ i j, (if (j.val ∈ c.Gw.comps ∧
           ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' i j γ) then
           ‖(c.Gt'.fam.identity i j γ).map‖ * (c.Gt'.fam.identity i j γ).record.size *
             constituentPrice (c.Gt'.fam.identity i j γ).record else 0)) := by
     have hfun : (fun i j : CompIn c.Gt'.comps => Real.sqrt (c.Gt'.mass c.lawT j / c.Gt'.mass c.lawT
       i) *
-        ∑ γ : c.Gt'.fam.Γ i j, (if (j.1 ∈ c.Gw.comps ∧
+        ∑ γ : c.Gt'.fam.Γ i j, (if (j.val ∈ c.Gw.comps ∧
           ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' i j γ) then
           ‖(c.Gt'.fam.identity i j γ).map‖ * (c.Gt'.fam.identity i j γ).record.size *
             constituentPrice (c.Gt'.fam.identity i j γ).record else 0)) =
-        fun v u => ∑ γ, (if (u.1 ∈ c.Gw.comps ∧
+        fun v u => ∑ γ, (if (u.val ∈ c.Gw.comps ∧
             ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
           identityPrice c.Gt' (ledgerDiagonal c.D.q c.D.Λ c.lawT false) ⟨v, u, γ⟩ else 0) := by
       funext v u
@@ -1162,18 +1163,18 @@ theorem schurF_at
     unfold OCData.termRNew
     positivity
   have hk := AVRegularity.Construction.StageKernelPrice.kernel_schur_of_identity_prices
-    (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.1.root)
-    (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.1.root)
+    (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.val.root)
+    (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.val.root)
     (c.D.κ (M - 1)) (c.D.termRho cr M) (fun v => c.Gt'.mass c.lawT v) (kc + 2 * A.pT) A.Dt
     c.tp (c.a + A.T₀) (fun _ => 1) (fun _ _ _ => c.D.termRNew cr A.tT M)
-    (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.1.root))
+    (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root))
     (filtCoeff c.Gt' (filterEdgeF c))
-    (fun v u γ => if (u.1 ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
+    (fun v u γ => if (u.val ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ) then
           ‖(c.Gt'.fam.identity v u γ).map‖ * (c.Gt'.fam.identity v u γ).record.size *
             constituentPrice (c.Gt'.fam.identity v u γ).record else 0)
     Ak _ hν hrpos (fun _ _ => zero_le_one) (fun _ _ _ => ContinuousLinearMap.norm_id_le) hAk
     (fun v u γ => by
-      by_cases h : (u.1 ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ)
+      by_cases h : (u.val ∈ c.Gw.comps ∧ ¬ IsSeedKernel (A.Pt c.D Cw cr M) c.Gt' v u γ)
       · have h1 := hprice v u γ
         rw [(hWL v u γ).2.2.2 h.2] at h1
         have h' : filterEdgeF c v u γ := h

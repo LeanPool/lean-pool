@@ -34,7 +34,7 @@ private noncomputable abbrev G (U : ProtoTile) (V : ProtoTile) : SimpleGraph (X 
   let X := CommonFootprintEdgeVertices U V
   change (SimpleGraph X)
   exact SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈
+    ({a.val, b.val} : Finset GaussianInt) ∈
       FootprintEdges U ∩ FootprintEdges V
 
 private theorem cycle_subcycle_eq {B : SimpleGraph GaussianInt} {u w : GaussianInt}
@@ -71,7 +71,7 @@ private theorem cycle_subcycle_eq {B : SimpleGraph GaussianInt} {u w : GaussianI
     have walk_end_mem :
         ∀ {a b : outer.toSubgraph.verts}
           (q : outer.toSubgraph.coe.Walk a b),
-          a.1 ∈ inner.toSubgraph.verts → b.1 ∈ inner.toSubgraph.verts := by
+          a.val ∈ inner.toSubgraph.verts → b.val ∈ inner.toSubgraph.verts := by
       intro a b q ha
       induction q with
       | nil => exact ha
@@ -259,7 +259,7 @@ private theorem boundary_pair_common (U : ProtoTile) (V : ProtoTile) (v : ↑(X 
   classical
   let X := CommonFootprintEdgeVertices U V
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈
+    ({a.val, b.val} : Finset GaussianInt) ∈
       FootprintEdges U ∩ FootprintEdges V
   have cycle_subcycle_eq {B : SimpleGraph GaussianInt} {u w : GaussianInt}
       (outer : B.Walk u u) (inner : B.Walk w w)
@@ -279,14 +279,14 @@ private theorem boundary_pair_common (U : ProtoTile) (V : ProtoTile) (v : ↑(X 
             d.toSubgraph.Adj a b) := boundary_cycle T ht
   obtain ⟨z, outer, houter, houtAdj⟩ := boundary_cycle T ht
   let f : G →g boundaryGraph T := {
-    toFun := fun a => a.1
+    toFun := fun a => a.val
     map_rel' := by
       intro a b hab
-      have hne : a.1 ≠ b.1 := by
+      have hne : a.val ≠ b.val := by
         intro h
         apply hab.ne
         exact Subtype.ext h
-      have hab' : ({a.1, b.1} : Finset GaussianInt) ∈
+      have hab' : ({a.val, b.val} : Finset GaussianInt) ∈
           FootprintEdges U ∩ FootprintEdges V := by
         simp only [G, SimpleGraph.fromRel_adj] at hab
         rcases hab.2 with hab | hab
@@ -325,7 +325,7 @@ private theorem boundary_pair_common (U : ProtoTile) (V : ProtoTile) (v : ↑(X 
   rw [SimpleGraph.Walk.toSubgraph_map, SimpleGraph.Subgraph.map_adj] at hinnerAdj
   rcases hinnerAdj with ⟨a', b', hab', ha', hb'⟩
   have hG : G.Adj a' b' := c.toSubgraph.adj_sub hab'
-  have hG' : ({a'.1, b'.1} : Finset GaussianInt) ∈
+  have hG' : ({a'.val, b'.val} : Finset GaussianInt) ∈
       FootprintEdges U ∩ FootprintEdges V := by
     simp only [G, SimpleGraph.fromRel_adj] at hG
     rcases hG.2 with hG | hG
@@ -560,7 +560,7 @@ theorem DisjointBoundaryCommonEdgeGraphAcyclic (U V : ProtoTile)
       BoundaryFootprintEdges U ∩ BoundaryFootprintEdges V) :
     let X := CommonFootprintEdgeVertices U V
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈
+      ({a.val, b.val} : Finset GaussianInt) ∈
         FootprintEdges U ∩ FootprintEdges V
     G.IsAcyclic := by
 -- BODY
@@ -568,7 +568,7 @@ theorem DisjointBoundaryCommonEdgeGraphAcyclic (U V : ProtoTile)
   dsimp only
   let X := CommonFootprintEdgeVertices U V
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈
+    ({a.val, b.val} : Finset GaussianInt) ∈
       FootprintEdges U ∩ FootprintEdges V
   change G.IsAcyclic
   intro v c hc

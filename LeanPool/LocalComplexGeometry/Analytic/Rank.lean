@@ -55,8 +55,8 @@ available in the source and is strictly less than `r`, and put zero elsewhere. -
 def standardRankContinuousLinearMap (n m r : ℕ) :
     ComplexEuclidean n →L[ℂ] ComplexEuclidean m :=
   ContinuousLinearMap.pi fun j ↦
-    if h : j.1 < n ∧ j.1 < r then
-      ContinuousLinearMap.proj (R := ℂ) (i := ⟨j.1, h.1⟩)
+    if h : j.val < n ∧ j.val < r then
+      ContinuousLinearMap.proj (R := ℂ) (i := ⟨j.val, h.1⟩)
     else 0
 
 /-- The underlying function of `standardRankContinuousLinearMap`. -/
@@ -68,7 +68,7 @@ def standardRankMap (n m r : ℕ) :
 theorem standardRankContinuousLinearMap_apply (n m r : ℕ)
     (x : ComplexEuclidean n) (j : Fin m) :
     standardRankContinuousLinearMap n m r x j =
-      if h : j.1 < n ∧ j.1 < r then x ⟨j.1, h.1⟩ else 0 := by
+      if h : j.val < n ∧ j.val < r then x ⟨j.val, h.1⟩ else 0 := by
   simp only [standardRankContinuousLinearMap, ContinuousLinearMap.pi_apply]
   split_ifs <;> rfl
 
@@ -76,7 +76,7 @@ theorem standardRankContinuousLinearMap_apply (n m r : ℕ)
 theorem standardRankMap_apply (n m r : ℕ)
     (x : ComplexEuclidean n) (j : Fin m) :
     standardRankMap n m r x j =
-      if h : j.1 < n ∧ j.1 < r then x ⟨j.1, h.1⟩ else 0 := by
+      if h : j.val < n ∧ j.val < r then x ⟨j.val, h.1⟩ else 0 := by
   simp [standardRankMap]
 
 /-- Restrict a coordinate vector to its first `r` coordinates. -/
@@ -95,15 +95,15 @@ theorem takeFirstContinuousLinearMap_apply {n r : ℕ} (hrn : r ≤ n)
 def includeFirstContinuousLinearMap (m r : ℕ) :
     ComplexEuclidean r →L[ℂ] ComplexEuclidean m :=
   ContinuousLinearMap.pi fun j ↦
-    if h : j.1 < r then
-      ContinuousLinearMap.proj (R := ℂ) (i := ⟨j.1, h⟩)
+    if h : j.val < r then
+      ContinuousLinearMap.proj (R := ℂ) (i := ⟨j.val, h⟩)
     else 0
 
 @[simp]
 theorem includeFirstContinuousLinearMap_apply (m r : ℕ)
     (x : ComplexEuclidean r) (j : Fin m) :
     includeFirstContinuousLinearMap m r x j =
-      if h : j.1 < r then x ⟨j.1, h⟩ else 0 := by
+      if h : j.val < r then x ⟨j.val, h⟩ else 0 := by
   simp only [includeFirstContinuousLinearMap, ContinuousLinearMap.pi_apply]
   split_ifs <;> rfl
 
@@ -112,7 +112,7 @@ theorem takeFirstContinuousLinearMap_surjective {n r : ℕ} (hrn : r ≤ n) :
     Function.Surjective (takeFirstContinuousLinearMap hrn) := by
   intro y
   let x : ComplexEuclidean n := fun i ↦
-    if h : i.1 < r then y ⟨i.1, h⟩ else 0
+    if h : i.val < r then y ⟨i.val, h⟩ else 0
   refine ⟨x, ?_⟩
   funext j
   simp [x, takeFirstContinuousLinearMap_apply]
@@ -132,8 +132,8 @@ theorem standardRankContinuousLinearMap_eq_comp {n m r : ℕ} (hrn : r ≤ n) :
       (includeFirstContinuousLinearMap m r).comp
         (takeFirstContinuousLinearMap hrn) := by
   ext x j
-  by_cases hj : j.1 < r
-  · have hjn : j.1 < n := lt_of_lt_of_le hj hrn
+  by_cases hj : j.val < r
+  · have hjn : j.val < n := lt_of_lt_of_le hj hrn
     simp [standardRankContinuousLinearMap_apply,
       includeFirstContinuousLinearMap_apply,
       takeFirstContinuousLinearMap_apply, hj, hjn]

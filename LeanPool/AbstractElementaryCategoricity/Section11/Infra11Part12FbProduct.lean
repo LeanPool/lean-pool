@@ -89,8 +89,8 @@ theorem infra_11_12_fb_product (K : AbstractElementaryClass.{u}) (S : SystemShap
   obtain ⟨-, hsub, hfinι, -, -, hfr⟩ := hset
   obtain ⟨-, hface, -, hpt, -, -⟩ := hsub
   have hinf : ℵ₀ ≤ μ := W.eligible_infinite μ hμe
-  have hlenA : #PUnit.{u + 1} < μ := (Cardinal.lt_aleph0_of_finite _).trans_le hinf
-  have hlenD : #ι < μ := (Cardinal.lt_aleph0_of_finite _).trans_le hinf
+  have hlenA : #PUnit.{u + 1} < μ := (Cardinal.mk_lt_aleph0 _).trans_le hinf
+  have hlenD : #ι < μ := (Cardinal.mk_lt_aleph0 _).trans_le hinf
   -- the jointly fresh ω-list (a_i) over X, hosted in U, is product-independent
   let Ls := freshList sg hsg (Gd.F U) (ι := ULift.{u} ℕ) (fun _ => s) (fun _ => hs)
     (fun i => a i.down)

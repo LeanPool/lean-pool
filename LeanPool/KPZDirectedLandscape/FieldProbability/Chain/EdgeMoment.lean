@@ -37,7 +37,7 @@ theorem measurable_fieldEdgeMax {S Ω : Type*} [MeasurableSpace Ω]
   induction E using Finset.induction_on with
   | empty => exact measurable_const
   | @insert e E he ih =>
-      convert (Measurable.nndist (hU e.1) (hU e.2)).sup ih using 1
+      convert (Measurable.nnDist (hU e.1) (hU e.2)).sup ih using 1
       funext ω
       exact Finset.sup_insert
 

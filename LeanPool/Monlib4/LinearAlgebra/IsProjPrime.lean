@@ -24,7 +24,7 @@ variable {R E : Type _} [Ring R] [AddCommGroup E] [Module R E] {U : Submodule R 
 /-- `linear_map.is_proj` but as a linear map from `E` to `U`. -/
 def isProj' {p : E →ₗ[R] E} (hp : LinearMap.IsProj U p) : E →ₗ[R] U
     where
-  toFun x := ⟨p x, hp.1 x⟩
+  toFun x := ⟨p x, hp.map_mem x⟩
   map_add' x y := by simp_rw [map_add, AddMemClass.mk_add_mk]
   map_smul' r x := by simp_rw [LinearMap.map_smul, RingHom.id_apply, SetLike.mk_smul_mk]
 

@@ -184,7 +184,7 @@ theorem preparation_plain_defect_flux_stronglyMeasurable
   exact KernelEnergy.torusKernelFluxTerm_time_stronglyMeasurable
     (K := 0) (m := m) rfl ρ hρ a b F.B F.finite hm F.smooth F.periodic
     (fun t : Set.Icc a b => kdRealization φ₀ hφ S t (V t))
-    (hY.comp_measurable measurable_subtype_coe)
+    (hY.comp_measurable measurable_subtypeVal)
 
 end AVRegularity.Construction.Preservation.CommonPreparation
 end
@@ -342,7 +342,7 @@ omit [DecidableEq ι] [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι),
 theorem readout_error_le (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι × Fin (H + 1) → ℕ)
     (Mout D : ℕ) (ν tS tp ρs ρold E Pacc CP : ℝ) (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι × Fin (H + 1)) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i'.1)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i'.1)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i.1)))
     (Pd : ∀ v : ι × Fin (H + 1), TorusHk 0 (h v.1) →ₗ[ℝ] TorusHk (max Mout (K v)) (h v.1))
     (Pg : ℕ → ∀ v u : ι × Fin (H + 1),

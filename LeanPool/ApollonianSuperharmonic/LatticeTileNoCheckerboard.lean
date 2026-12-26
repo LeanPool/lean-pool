@@ -298,7 +298,7 @@ theorem LatticeTileNoCheckerboard (T : ProtoTile) (hT : LatticeTile T) :
     let U : Set S := {p | dist (p : Real × Real) zR < (1 / 2 : Real)}
     have hUnhds : U ∈ nhds zS := by
       change (fun p : S => (p : Real × Real)) ⁻¹' Metric.ball zR (1 / 2) ∈ nhds zS
-      exact continuous_subtype_val.continuousAt
+      exact continuous_subtypeVal.continuousAt
         (Metric.ball_mem_nhds zR (by norm_num))
     have hdisk : TopologicalDisk S := hT
     rcases TopologicalDiskLocallyPuncturedPreconnected S hdisk zS U hUnhds with
@@ -379,7 +379,7 @@ theorem LatticeTileNoCheckerboard (T : ProtoTile) (hT : LatticeTile T) :
     let U : Set S := {p | dist (p : Real × Real) zR < (1 / 2 : Real)}
     have hUnhds : U ∈ nhds zS := by
       change (fun p : S => (p : Real × Real)) ⁻¹' Metric.ball zR (1 / 2) ∈ nhds zS
-      exact continuous_subtype_val.continuousAt
+      exact continuous_subtypeVal.continuousAt
         (Metric.ball_mem_nhds zR (by norm_num))
     have hdisk : TopologicalDisk S := hT
     rcases TopologicalDiskLocallyPuncturedPreconnected S hdisk zS U hUnhds with

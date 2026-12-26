@@ -79,7 +79,7 @@ lemma anderson_gen_ne_zero : (X (0 : Fin 3) : MvPowerSeries (Fin 3) ℂ) ^ 2 -
       Finsupp.single 1 1 + Finsupp.single 2 1 := by
     intro h
     have h0 := DFunLike.congr_fun h 0
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne
+    simp only [add_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne
       (by decide : (0 : Fin 3) ≠ 1), Finsupp.single_eq_of_ne
       (by decide : (0 : Fin 3) ≠ 2), zero_add] at h0
     omega
@@ -137,7 +137,7 @@ lemma ψMap_prod_eq (d : Fin 3 →₀ ℕ) :
       mkFin2 (d 0 + 2 * d 1) (d 0 + 2 * d 2) := by
     apply Finsupp.ext
     intro i
-    simp only [Finsupp.add_apply, Finsupp.single_apply]
+    simp only [add_apply, Finsupp.single_apply]
     fin_cases i <;> simp [mkFin2]
   rw [this]
 

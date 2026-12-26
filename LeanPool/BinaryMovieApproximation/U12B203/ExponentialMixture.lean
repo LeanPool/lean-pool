@@ -72,7 +72,8 @@ theorem atomic_exp_apply {I : Type*} [Fintype I] (weight lam : I → ℝ)
 
 theorem atomic_exp_total {I : Type*} [Fintype I] (weight lam : I → ℝ) (wn : ∀ i, 0 ≤ weight i)
     (lp : ∀ i, 0 < lam i) : atomicExpMixture weight lam univ=ENNReal.ofReal (∑ i,weight i) := by
-  have e (i : I) : positiveExp (lam i) univ=1 := (positive_exp_probability (lam i) (lp i)).1
+  have e (i : I) : positiveExp (lam i) univ=1 :=
+    (positive_exp_probability (lam i) (lp i)).measure_univ
   rw [atomicExpMixture,_root_.sum_apply,ENNReal.ofReal_sum_of_nonneg (fun i _=>wn i)]
   simp only [_root_.smul_apply,smul_eq_mul,e,mul_one]
 

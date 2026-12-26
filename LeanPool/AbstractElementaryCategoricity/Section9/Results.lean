@@ -299,15 +299,15 @@ theorem lemma_9_5_joint_fin_zero (K : AbstractElementaryClass.{u})
     (xs : α → BoundaryElt (C.faces hμ J))
     (ys : α → BoundaryElt (C.faces hν Kf)) :
     C.W.DiagramEq (X := J) (Y := Kf)
-      (fun i => C.boundaryOcc J (xs i).1.1 (xs i).2)
-      (fun i => C.boundaryOcc Kf (ys i).1.1 (ys i).2) := by
+      (fun i => C.boundaryOcc J (xs i).1.val (xs i).2)
+      (fun i => C.boundaryOcc Kf (ys i).1.val (ys i).2) := by
   let : IsEmpty α :=
     ⟨fun i => (boundaryElt_isEmpty_fin_zero (C.faces hμ J)).false (xs i)⟩
   let e : α ≃ PEmpty.{u + 1} := Equiv.equivOfIsEmpty _ _
   let xso : α → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hμ J) :=
-    fun i => C.boundaryOcc J (xs i).1.1 (xs i).2
+    fun i => C.boundaryOcc J (xs i).1.val (xs i).2
   let yso : α → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hν Kf) :=
-    fun i => C.boundaryOcc Kf (ys i).1.1 (ys i).2
+    fun i => C.boundaryOcc Kf (ys i).1.val (ys i).2
   apply (C.W.diagram_reindex J Kf e xso yso).2
   have hx : (fun b : PEmpty.{u + 1} => xso (e.symm b)) = fun b => b.elim := by
     funext b
@@ -387,8 +387,8 @@ theorem lemma_9_5_joint (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), h.PreservesMarks C →
         ∀ {α : Type u} (xs : α → BoundaryElt (C.faces _ J)), #α < μ →
           C.W.DiagramEq (X := J) (Y := Kf)
-            (fun i => C.boundaryOcc J (xs i).1.1 (xs i).2)
-            (fun i => C.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2)) :=
+            (fun i => C.boundaryOcc J (xs i).1.val (xs i).2)
+            (fun i => C.boundaryOcc Kf (xs i).1.val (h.onFace (xs i).1.property (xs i).2)) :=
   infra_9_5_joint_above K n C hC hIter
 
 theorem infra_9_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
@@ -444,11 +444,12 @@ theorem infra_9_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbound
         #α < μ → aleph0 ≤ σ → σ < μ →
         ∃ (β : Type u) (a : β → BoundaryElt (C.faces _ J)), #β < μ ∧
           ∀ (h : BoundaryMap K (C.faces _ J) (C.faces _ J)), IsBoundaryIso h →
-            (∀ i, h.onFace (a i).1.2 (a i).2 = (a i).2) →
+            (∀ i, h.onFace (a i).1.property (a i).2 = (a i).2) →
             ∀ {ι : Type u} (t : ι → BoundaryElt (C.faces _ J)), #ι ≤ σ →
               C.W.DiagramEq (X := J) (Y := J)
-                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (t k).2))
-                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (h.onFace (t k).1.2 (t k).2))) := by
+                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.val (t k).2))
+                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.val
+                  (h.onFace (t k).1.property (t k).2))) := by
   exact infra_9_7_remaining K n C hC hIter
 /-- **Lemma 9.7** (Fixed parameters for a boundary test function). Fix `n`. At further
 sufficiently closed levels, let `J ∈ C_n`, `z` a bounded tuple of `J`, `σ` a bounded infinite
@@ -473,11 +474,12 @@ theorem lemma_9_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n 
         #α < μ → aleph0 ≤ σ → σ < μ →
         ∃ (β : Type u) (a : β → BoundaryElt (C.faces _ J)), #β < μ ∧
           ∀ (h : BoundaryMap K (C.faces _ J) (C.faces _ J)), IsBoundaryIso h →
-            (∀ i, h.onFace (a i).1.2 (a i).2 = (a i).2) →
+            (∀ i, h.onFace (a i).1.property (a i).2 = (a i).2) →
             ∀ {ι : Type u} (t : ι → BoundaryElt (C.faces _ J)), #ι ≤ σ →
               C.W.DiagramEq (X := J) (Y := J)
-                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (t k).2))
-                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (h.onFace (t k).1.2 (t k).2))) :=
+                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.val (t k).2))
+                (Sum.elim z (fun k => C.boundaryOcc J (t k).1.val
+                  (h.onFace (t k).1.property (t k).2))) :=
   infra_9_7_assemble K n C hC hIter
 theorem infra_9_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ)
     (C : CubeScheme K n)

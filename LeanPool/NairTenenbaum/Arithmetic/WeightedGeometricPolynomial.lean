@@ -31,11 +31,11 @@ noncomputable def weightedMultiplicityBoundEquiv (w : ι → ℕ) (hw : ∀ i, 0
     {k N : ℕ} (hk : k ≤ N) :
     {e : ι → ℕ // ∑ i, w i * e i = k} ≃
       {e : ι → Fin (N + 1) // ∑ i, w i * (e i : ℕ) = k} where
-  toFun e := ⟨fun i => ⟨e.1 i, by
-    have H := weightedMultiplicity_coordinate_le w e.1 hw i
-    rw [e.2] at H
-    omega⟩, e.2⟩
-  invFun e := ⟨fun i => (e.1 i : ℕ), e.2⟩
+  toFun e := ⟨fun i => ⟨e.val i, by
+    have H := weightedMultiplicity_coordinate_le w e.val hw i
+    rw [e.property] at H
+    omega⟩, e.property⟩
+  invFun e := ⟨fun i => (e.val i : ℕ), e.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

@@ -107,8 +107,8 @@ theorem total_of_isLocalRing (h : ∀ I J K : Ideal R, I ⊓ (J ⊔ K) = I ⊓ J
     (I J : Ideal R) : I ≤ J ∨ J ≤ I := by
   by_contra hc
   push Not at hc
-  obtain ⟨a, haI, haJ⟩ := IsConcreteLE.not_le_iff_exists.mp hc.1
-  obtain ⟨b, hbJ, hbI⟩ := IsConcreteLE.not_le_iff_exists.mp hc.2
+  obtain ⟨a, haI, haJ⟩ := not_le_iff_exists_mem_notMem.mp hc.1
+  obtain ⟨b, hbJ, hbI⟩ := not_le_iff_exists_mem_notMem.mp hc.2
   rcases mem_span_or_mem_span h a b with hab | hab
   · exact haJ ((Ideal.span_singleton_le_iff_mem _).mpr hbJ hab)
   · exact hbI ((Ideal.span_singleton_le_iff_mem _).mpr haI hab)

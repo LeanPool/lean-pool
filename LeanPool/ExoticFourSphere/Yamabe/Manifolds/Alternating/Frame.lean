@@ -31,7 +31,7 @@ variable {E F G U V W : Type*}
 /-- The frame linear equivalence `Alternating E U n ≃L[ℝ] Alternating F V n`. -/
 @[expose] def frame (g : E ≃L[ℝ] F) (h : U ≃L[ℝ] V) :
     Alternating E U n ≃L[ℝ] Alternating F V n :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     (mapL h ∘L pullL g.symm)
     (mapL h.symm ∘L pullL g)
     (by

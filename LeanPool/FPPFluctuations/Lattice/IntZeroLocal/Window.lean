@@ -32,7 +32,7 @@ private theorem int_isClosed_zero_match_window
   let x (p : X) : ℝ := p.2.val.1
   let y (p : X) : ℝ := p.2.val.2.1
   let z (p : X) : ℝ := p.2.val.2.2
-  have hw : Continuous (fun p : X => p.2.val) := continuous_subtype_val.comp continuous_snd
+  have hw : Continuous (fun p : X => p.2.val) := continuous_subtypeVal.comp continuous_snd
   have hx : Continuous x := continuous_fst.comp hw
   have hy : Continuous y := continuous_fst.comp (continuous_snd.comp hw)
   have hz : Continuous z := continuous_snd.comp (continuous_snd.comp hw)

@@ -42,8 +42,8 @@ theorem sum_ramificationIdx'_mul_inertiaDeg' {p : Ideal R} [p.IsMaximal] (hp0 : 
     Finset.sum_subtype (IsDedekindDomain.primesOverFinset p S)
       (fun P => IsDedekindDomain.mem_primesOverFinset_iff hp0 S (P := P))]
   refine Finset.sum_congr rfl fun q _ => ?_
-  have : q.1.IsMaximal := IsMaximal.of_liesOver_isMaximal q.1 p
-  rw [ramificationIdx'_eq_ramificationIdx p q.1 hp0]
+  have : q.val.IsMaximal := IsMaximal.of_liesOver_isMaximal q.val p
+  rw [ramificationIdx'_eq_ramificationIdx p q.val hp0]
 
 /-- The quotient-based ramification index of a prime above a nonzero maximal ideal is bounded by
 the degree of the extension of fraction fields. -/

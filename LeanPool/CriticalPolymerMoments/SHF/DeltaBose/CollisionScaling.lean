@@ -23,20 +23,20 @@ namespace Critical2DKPZ.DeltaBose
 theorem card_spectator {n : ℕ} (α : CollisionPair n) : Fintype.card (Spectator α) = n - 2 := by
   classical
   rw [Fintype.card_subtype]
-  have he : (Finset.univ.filter (fun i : Fin n => i ≠ α.1.1 ∧ i ≠ α.1.2)) =
-      (Finset.univ.erase α.1.1).erase α.1.2 := by
+  have he : (Finset.univ.filter (fun i : Fin n => i ≠ α.val.1 ∧ i ≠ α.val.2)) =
+      (Finset.univ.erase α.val.1).erase α.val.2 := by
     ext i
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase]
     tauto
-  rw [he, Finset.card_erase_of_mem, Finset.card_erase_of_mem (Finset.mem_univ α.1.1),
+  rw [he, Finset.card_erase_of_mem, Finset.card_erase_of_mem (Finset.mem_univ α.val.1),
     Finset.card_univ, Fintype.card_fin]
   · omega
-  · exact Finset.mem_erase.mpr ⟨(ne_of_gt α.2), Finset.mem_univ _⟩
+  · exact Finset.mem_erase.mpr ⟨(ne_of_gt α.property), Finset.mem_univ _⟩
 
 /-- The collision space has twice `n-1` real coordinates. -/
 theorem finrank_fusedConfiguration {n : ℕ} (α : CollisionPair n) :
     Module.finrank ℝ (FusedConfiguration α) = 2 * (n - 1) := by
-  have hn : 2 ≤ n := by have h := α.2; have hlt := α.1.2.isLt; omega
+  have hn : 2 ≤ n := by have h := α.property; have hlt := α.val.2.isLt; omega
   simp only [FusedConfiguration, Module.finrank_prod, Module.finrank_pi_fintype,
     Plane, finrank_euclideanSpace, Fintype.card_fin, Finset.sum_const,
     Finset.card_univ, smul_eq_mul, card_spectator]
@@ -61,8 +61,8 @@ theorem collisionKernel_scale {n : ℕ} (α : CollisionPair n) (θ : ℝ) {a t :
     simpa only [← mul_assoc, inv_mul_cancel₀ ha.ne', one_mul] using he
   have hn : n = Fintype.card (Spectator α) + 2 := by
     rw [card_spectator]
-    have h := α.2
-    have hlt := α.1.2.isLt
+    have h := α.property
+    have hlt := α.val.2.isLt
     omega
   unfold collisionKernel mapFused
   simp only [← smul_sub]

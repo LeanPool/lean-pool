@@ -55,7 +55,7 @@ theorem l2_opNorm_le_of_abs_eigenvalues_le [Nonempty n] (hA : A.IsHermitian) {c 
 theorem le_ciSup_eigenvalues (hA : A.IsHermitian) {μ : ℝ} {v : n → ℝ} (hv : v ≠ 0)
     (hev : A *ᵥ v = μ • v) : μ ≤ ⨆ i, hA.eigenvalues i := by
   have hmem : μ ∈ spectrum ℝ A := by
-    rw [← Matrix.spectrum_toLin', ← Module.End.hasEigenvalue_iff_mem_spectrum]
+    rw [← Matrix.spectrum_mulVecLin, ← Module.End.hasEigenvalue_iff_mem_spectrum]
     exact Module.End.hasEigenvalue_of_hasEigenvector
       ⟨Module.End.mem_eigenspace_iff.2 (by simpa using hev), hv⟩
   rw [hA.spectrum_real_eq_range_eigenvalues] at hmem

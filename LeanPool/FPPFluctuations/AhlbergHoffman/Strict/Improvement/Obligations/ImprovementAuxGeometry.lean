@@ -34,9 +34,9 @@ variable {μ : PlaneNorm}
 
 /-- The supporting form is one at both endpoints of the face. -/
 theorem face_h_endpoints (f : FlatFace μ) : f.h f.a = 1 ∧ f.h f.b = 1 := by
-  have ha : f.a ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  have ha : f.a ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
     rw [f.contact_eq]; exact left_mem_segment ℝ f.a f.b
-  have hb : f.b ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  have hb : f.b ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
     rw [f.contact_eq]; exact right_mem_segment ℝ f.a f.b
   exact ⟨ha.2, hb.2⟩
 

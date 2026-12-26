@@ -235,7 +235,7 @@ theorem stab_map_ne_top_aux {K : ℕ → ℕ} (hL : AltQuotientIso K) (hK : Mono
         · intro h
           rw [MonoidHom.mem_ker, Equiv.Perm.ext_iff]
           intro w
-          exact Subtype.ext (h w.1 w.2)
+          exact Subtype.ext (h w.val w.property)
       have hinf : ⨅ y, Mo y ≤ (φ.comp A.subtype).ker := by
         intro a ha
         rw [Subgroup.mem_iInf] at ha
@@ -250,13 +250,13 @@ theorem stab_map_ne_top_aux {K : ℕ → ℕ} (hL : AltQuotientIso K) (hK : Mono
       have hMx : ∀ a : A, (∀ z ∈ orbit A x, (a : G) • z = z) → φ a = 1 := by
         intro a ha
         have hb : g⁻¹ * (a : G) * g ∈ A := by
-          have := hAnorm.conj_mem (a : G) a.2 g⁻¹
+          have := hAnorm.conj_mem (a : G) a.property g⁻¹
           simpa using this
         have hbM : (⟨g⁻¹ * a * g, hb⟩ : A) ∈ Mo y := by
           rw [hmemMo]
           intro z hz
           obtain ⟨c, rfl⟩ := hz
-          have hc' : g * (c : G) * g⁻¹ ∈ A := hAnorm.conj_mem _ c.2 g
+          have hc' : g * (c : G) * g⁻¹ ∈ A := hAnorm.conj_mem _ c.property g
           have hkey : (g * (c : G) * g⁻¹) • x = g • ((c : G) • y) := by
             rw [← hgy, ← mul_smul, ← mul_smul, mul_assoc (g * (c : G)), inv_mul_cancel,
               mul_one, mul_smul]
@@ -293,7 +293,7 @@ theorem stab_map_ne_top_aux {K : ℕ → ℕ} (hL : AltQuotientIso K) (hK : Mono
         have : t ∈ H.map φ := by rw [hx]; trivial
         obtain ⟨h, hh, rfl⟩ := Subgroup.mem_map.1 this
         have hh' : h • x = x := hh
-        refine Subgroup.mem_map.2 ⟨⟨h * a * h⁻¹, hAnorm.conj_mem _ a.2 h⟩, ?_, ?_⟩
+        refine Subgroup.mem_map.2 ⟨⟨h * a * h⁻¹, hAnorm.conj_mem _ a.property h⟩, ?_, ?_⟩
         · rw [mem_stabilizer_iff]
           have ha' : (a : G) • x = x := ha
           change (h * (a : G) * h⁻¹) • x = x
@@ -355,7 +355,7 @@ theorem exists_affected [Finite Ω] {K : ℕ → ℕ} (hL : AltQuotientIso K) (h
     · intro h
       rw [MonoidHom.mem_ker, Equiv.Perm.ext_iff]
       intro w
-      exact Subtype.ext (h w.1 w.2)
+      exact Subtype.ext (h w.val w.property)
   have hinf : ⨅ y, Mo y ≤ φ.ker := by
     intro g hg
     rw [Subgroup.mem_iInf] at hg

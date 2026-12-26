@@ -59,13 +59,13 @@ theorem IsSmoothBundleMap.contMDiffOn_matrix (a : ∀ x, E x →ₗ[ℂ] F x)
   have hsum : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin q)) ∞
       (fun x ↦ ∑ j : Fin r,
-        ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+        ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
           (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) j)
           ((f ⟨x, a x (e.symmL ℂ x (EuclideanSpace.single j 1))⟩).2))
       (e.baseSet ∩ f.baseSet) := by
     apply contMDiffOn_finsetSum
     intro j _
-    exact ((ContinuousLinearMap.smulRightL ℂ (EuclideanSpace ℂ (Fin r))
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ (EuclideanSpace ℂ (Fin r))
       (EuclideanSpace ℂ (Fin q)) (PiLp.proj 2 (fun _ : Fin r ↦ ℂ) j)).restrictScalars
         ℝ).contMDiff.comp_contMDiffOn (ha e f j)
   apply hsum.congr
@@ -323,7 +323,7 @@ private theorem openExtension_local_action {m : ℝ}
     apply eventually_nhdsSet_iff_forall.mpr
     intro y hy
     have hn := eventually_nhdsSet_iff_forall.mp hγone y.val hy
-    filter_upwards [(continuous_subtype_val.tendsto y).eventually hn] with z hz
+    filter_upwards [(continuous_subtypeVal.tendsto y).eventually hn] with z hz
     rw [hJ, hz, Complex.ofReal_one, one_smul]
     exact ((a z).apply_symm_apply _).symm
   have hxTarget (z : X) (hz : z ∈ t.target) : (e (x z)).val = c.symm z := by
@@ -440,6 +440,79 @@ private theorem openExtension_local_action {m : ℝ}
     simp [D, cutoffMatrix, hAz, hBz, BundleChartCutoff.localize,
       BundleChartCutoff.localizedFunction]
 
+omit hSC' in
+private theorem cutoff_roundtrips
+    (R : smoothSections (n := n) (r := G.rank) G.Fiber →ₗ[ℂ]
+      smoothSections (n := n) (r := H.rank) H.Fiber)
+    (hRsupport : HasSectionOperatorSupport L R)
+    (c : OpenPartialHomeomorph N (EuclideanSpace ℝ (Fin n)))
+    (hc : c ∈ atlas (EuclideanSpace ℝ (Fin n)) N)
+    (A : BundleChartCutoff (r := G.rank) G.Fiber c)
+    (B : BundleChartCutoff (r := H.rank) H.Fiber c)
+    (hAB : A.cutoff = B.cutoff)
+    (hbase : L ⊆ c.source ∩ A.frame.baseSet ∩ B.frame.baseSet)
+    (hone : c '' L ⊆ interior {z | A.cutoff z = 1}) :
+    (∀ u, R (A.extend hc (A.localize hc u)) = R u) ∧
+      (∀ u, B.extend hc (B.localize hc (R u)) = R u) := by
+  classical
+  let := A.frame_mem_atlas
+  let := B.frame_mem_atlas
+  have hinputRoundtrip (u : smoothSections (n := n) (r := G.rank) G.Fiber) :
+      R (A.extend hc (A.localize hc u)) = R u := by
+    apply hRsupport.eq_of_eventuallyEq
+    apply eventually_nhdsSet_iff_forall.mpr
+    intro y hy
+    have hyc := (hbase hy).1.1
+    have hyf := (hbase hy).1.2
+    have hn := (c.continuousAt hyc).preimage_mem_nhds
+      (isOpen_interior.mem_nhds (hone ⟨y, hy, rfl⟩))
+    filter_upwards [(c.open_source.inter A.frame.open_baseSet).mem_nhds ⟨hyc, hyf⟩, hn]
+      with z hz honez
+    have hχz : A.cutoff (c z) = 1 := interior_subset (s := {w | A.cutoff w = 1}) honez
+    change A.extendedFunction (A.localize hc u) z = u.val z
+    simp only [BundleChartCutoff.extendedFunction, hz.1, ↓reduceIte]
+    change (A.cutoff (c z) : ℂ) • A.frame.symmL ℂ z (A.localizedFunction u (c z)) = _
+    rw [hχz, Complex.ofReal_one, one_smul]
+    simp only [BundleChartCutoff.localizedFunction, c.map_source hz.1, ↓reduceIte,
+      sectionInChart]
+    rw [c.left_inv hz.1, ← A.frame.continuousLinearMapAt_apply_of_mem ℂ hz.2]
+    rw [hχz, Complex.ofReal_one, one_smul, A.frame.symmL_continuousLinearMapAt hz.2]
+  have houtputRoundtrip (u : smoothSections (n := n) (r := G.rank) G.Fiber) :
+      B.extend hc (B.localize hc (R u)) = R u := by
+    apply Subtype.ext
+    funext y
+    by_cases hy : y ∈ L
+    · have hyc := (hbase hy).1.1
+      have hyf := (hbase hy).2
+      have hχy : B.cutoff (c y) = 1 := by
+        rw [← hAB]
+        exact interior_subset (s := {w | A.cutoff w = 1}) (hone ⟨y, hy, rfl⟩)
+      change B.extendedFunction (B.localize hc (R u)) y = (R u).val y
+      simp only [BundleChartCutoff.extendedFunction, hyc, ↓reduceIte]
+      change (B.cutoff (c y) : ℂ) • B.frame.symmL ℂ y (B.localizedFunction (R u) (c y)) = _
+      rw [hχy, Complex.ofReal_one, one_smul]
+      simp only [BundleChartCutoff.localizedFunction, c.map_source hyc, ↓reduceIte,
+        sectionInChart]
+      rw [c.left_inv hyc, ← B.frame.continuousLinearMapAt_apply_of_mem ℂ hyf]
+      rw [hχy, Complex.ofReal_one, one_smul, B.frame.symmL_continuousLinearMapAt hyf]
+    · have hz : (R u).val y = 0 := by
+        by_contra hne
+        exact hy (hRsupport.1 u (subset_closure hne))
+      change B.extendedFunction (B.localize hc (R u)) y = (R u).val y
+      by_cases hyc : y ∈ c.source
+      · simp only [BundleChartCutoff.extendedFunction, hyc, ↓reduceIte]
+        change (B.cutoff (c y) : ℂ) • B.frame.symmL ℂ y (B.localizedFunction (R u) (c y)) = _
+        simp only [BundleChartCutoff.localizedFunction, c.map_source hyc, ↓reduceIte,
+          sectionInChart]
+        rw [c.left_inv hyc, hz]
+        by_cases hyf : y ∈ B.frame.baseSet
+        · rw [show (B.frame ⟨y, (0 : H.Fiber y)⟩).2 = 0 from (B.frame.linear ℂ hyf).map_zero]
+          simp
+        · rw [B.frame.symmL_apply_of_notMem (R := ℂ) hyf]
+          simp
+      · simp [BundleChartCutoff.extendedFunction, hyc, hz]
+  exact ⟨hinputRoundtrip, houtputRoundtrip⟩
+
 include hK hKU hKL ha hb in
 omit hSC' in
 -- The same coordinate witness is compared with both original cutoff section maps.
@@ -509,10 +582,10 @@ theorem exists_openExtension_piece {m : ℝ}
   let D : Set U := {y | y.val ∈ P.input.frame.baseSet ∧ (e y).val ∈ A.frame.baseSet} ∩
     {y | y.val ∈ P.output.frame.baseSet ∧ (e y).val ∈ B.frame.baseSet}
   have hD : IsOpen D :=
-    ((P.input.frame.open_baseSet.preimage continuous_subtype_val).inter
-      (A.frame.open_baseSet.preimage (continuous_subtype_val.comp e.continuous))).inter
-        ((P.output.frame.open_baseSet.preimage continuous_subtype_val).inter
-          (B.frame.open_baseSet.preimage (continuous_subtype_val.comp e.continuous)))
+    ((P.input.frame.open_baseSet.preimage continuous_subtypeVal).inter
+      (A.frame.open_baseSet.preimage (continuous_subtypeVal.comp e.continuous))).inter
+        ((P.output.frame.open_baseSet.preimage continuous_subtypeVal).inter
+          (B.frame.open_baseSet.preimage (continuous_subtypeVal.comp e.continuous)))
   let Ω := t.target ∩ x ⁻¹' D
   have hΩ : IsOpen Ω := hx.continuousOn.isOpen_inter_preimage t.open_target hD
   have hAΩ : tsupport A.cutoff ⊆ Ω := by
@@ -619,60 +692,8 @@ theorem exists_openExtension_piece {m : ℝ}
     c hc A B hAB hbase hU hV Ω hAΩ Set.inter_subset_left (fun _ hz ↦ hz.2.2)
     hKmoved hK₀t honeTarget ht hts χ hχ hcχ hχt hχone hC hcC hD' hcD
   -- The same target cutoff is one near L, so its input round trip preserves the supported action.
-  have hinputRoundtrip (u : smoothSections (n := n) (r := G.rank) G.Fiber) :
-      R (A.extend hc (A.localize hc u)) = R u := by
-    apply hRsupport.eq_of_eventuallyEq
-    apply eventually_nhdsSet_iff_forall.mpr
-    intro y hy
-    have hyc := (hbase hy).1.1
-    have hyf := (hbase hy).1.2
-    have hn := (c.continuousAt hyc).preimage_mem_nhds
-      (isOpen_interior.mem_nhds (hone ⟨y, hy, rfl⟩))
-    filter_upwards [(c.open_source.inter A.frame.open_baseSet).mem_nhds ⟨hyc, hyf⟩, hn]
-      with z hz honez
-    have hχz : A.cutoff (c z) = 1 := interior_subset (s := {w | A.cutoff w = 1}) honez
-    change A.extendedFunction (A.localize hc u) z = u.val z
-    simp only [BundleChartCutoff.extendedFunction, hz.1, ↓reduceIte]
-    change (A.cutoff (c z) : ℂ) • A.frame.symmL ℂ z (A.localizedFunction u (c z)) = _
-    rw [hχz, Complex.ofReal_one, one_smul]
-    simp only [BundleChartCutoff.localizedFunction, c.map_source hz.1, ↓reduceIte,
-      sectionInChart]
-    rw [c.left_inv hz.1, ← A.frame.continuousLinearMapAt_apply_of_mem ℂ hz.2]
-    rw [hχz, Complex.ofReal_one, one_smul, A.frame.symmL_continuousLinearMapAt hz.2]
-  have houtputRoundtrip (u : smoothSections (n := n) (r := G.rank) G.Fiber) :
-      B.extend hc (B.localize hc (R u)) = R u := by
-    apply Subtype.ext
-    funext y
-    by_cases hy : y ∈ L
-    · have hyc := (hbase hy).1.1
-      have hyf := (hbase hy).2
-      have hχy : B.cutoff (c y) = 1 := by
-        rw [← hAB]
-        exact interior_subset (s := {w | A.cutoff w = 1}) (hone ⟨y, hy, rfl⟩)
-      change B.extendedFunction (B.localize hc (R u)) y = (R u).val y
-      simp only [BundleChartCutoff.extendedFunction, hyc, ↓reduceIte]
-      change (B.cutoff (c y) : ℂ) • B.frame.symmL ℂ y (B.localizedFunction (R u) (c y)) = _
-      rw [hχy, Complex.ofReal_one, one_smul]
-      simp only [BundleChartCutoff.localizedFunction, c.map_source hyc, ↓reduceIte,
-        sectionInChart]
-      rw [c.left_inv hyc, ← B.frame.continuousLinearMapAt_apply_of_mem ℂ hyf]
-      rw [hχy, Complex.ofReal_one, one_smul, B.frame.symmL_continuousLinearMapAt hyf]
-    · have hz : (R u).val y = 0 := by
-        by_contra hne
-        exact hy (hRsupport.1 u (subset_closure hne))
-      change B.extendedFunction (B.localize hc (R u)) y = (R u).val y
-      by_cases hyc : y ∈ c.source
-      · simp only [BundleChartCutoff.extendedFunction, hyc, ↓reduceIte]
-        change (B.cutoff (c y) : ℂ) • B.frame.symmL ℂ y (B.localizedFunction (R u) (c y)) = _
-        simp only [BundleChartCutoff.localizedFunction, c.map_source hyc, ↓reduceIte,
-          sectionInChart]
-        rw [c.left_inv hyc, hz]
-        by_cases hyf : y ∈ B.frame.baseSet
-        · rw [show (B.frame ⟨y, (0 : H.Fiber y)⟩).2 = 0 from (B.frame.linear ℂ hyf).map_zero]
-          simp
-        · rw [B.frame.symmL_apply_of_notMem (R := ℂ) hyf]
-          simp
-      · simp [BundleChartCutoff.extendedFunction, hyc, hz]
+  obtain ⟨hinputRoundtrip, houtputRoundtrip⟩ :=
+    cutoff_roundtrips G H L R hRsupport c hc A B hAB hbase hone
   refine ⟨Q, ?_, rfl, rfl, rfl, rfl, rfl, hprincipal⟩
   apply LinearMap.ext
   intro u

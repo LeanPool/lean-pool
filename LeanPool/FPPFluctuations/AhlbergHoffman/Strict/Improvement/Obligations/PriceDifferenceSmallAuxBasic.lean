@@ -227,7 +227,7 @@ theorem list_sum_saving {α : Type*} (f f' : α → ℝ≥0) (δ : ℝ≥0) :
 
 /-- A strict decrease of the weight of an edge of the walk lowers the cost by at least that much. -/
 theorem walkCost_saving {ω ω' : Config} (h : ∀ e, ω' e ≤ ω e) {u v : ℤ × ℤ} (γ : grid.Walk u v)
-    {e₀ : Edge} (he : e₀.1 ∈ γ.edges) (δ : ℝ≥0) (hδ : ω' e₀ + δ ≤ ω e₀) :
+    {e₀ : Edge} (he : e₀.val ∈ γ.edges) (δ : ℝ≥0) (hδ : ω' e₀ + δ ≤ ω e₀) :
     walkCost ω' γ + δ ≤ walkCost ω γ := by
   unfold walkCost
   obtain ⟨d, hd, hde⟩ := List.mem_map.mp he

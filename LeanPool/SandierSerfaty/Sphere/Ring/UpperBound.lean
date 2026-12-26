@@ -46,7 +46,7 @@ theorem sum_exp_neg_succ_le {C : ℝ} (hC : 0 < C) (M : ℕ) :
   have hx0 : 0 ≤ x := (Real.exp_pos _).le
   have hx1 : x < 1 := Real.exp_lt_one_iff.2 (by have := one_div_pos.2 hC; linarith)
   have e : ∀ m : ℕ, Real.exp (-(((m + 1 : ℕ) : ℝ) / C)) = x ^ (m + 1) := fun m => by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   simp_rw [e]
   calc ∑ m ∈ range M, x ^ (m + 1) ≤ ∑ m ∈ range M, x ^ m :=
         sum_le_sum fun m _ => pow_le_pow_of_le_one hx0 hx1.le (Nat.le_succ m)

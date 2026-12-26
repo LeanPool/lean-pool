@@ -74,10 +74,10 @@ private theorem SixPointPacking.virtualDiameter_le_five
   apply Finset.sup'_le
   intro j hj
   calc
-    dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           packing.radius i + packing.radius j ≤ 3 + 1 + 1 := by
       gcongr
-      · exact SixPointConfiguration.dist_le_three h i.1.1 j.1.1 i.1.2 j.1.2
+      · exact SixPointConfiguration.dist_le_three h i.val.1 j.val.1 i.val.2 j.val.2
       · exact (packing.radius i).property.2
       · exact (packing.radius j).property.2
     _ = 5 := by norm_num
@@ -337,8 +337,8 @@ private theorem packing_leakage_gt {normalized physical : SixPointConfiguration}
       mu (packing.ballUnionAt physical length \ (e .red ∪ e .blue)) := by
   by_contra hleakage
   have hmeasure := density_sum_lt_one_add_leakage_mul_ediam packing.support_nonempty
-    (fun i ↦ physical i.1.1 i.1.2) (fun i ↦ length * (packing.radius i : ℝ)) e mu hbeta.le
-    hnonempty (fun i ↦ hcenter i.1.1 i.1.2) (fun i ↦ mul_pos hlength (hpositive i))
+    (fun i ↦ physical i.val.1 i.val.2) (fun i ↦ length * (packing.radius i : ℝ)) e mu hbeta.le
+    hnonempty (fun i ↦ hcenter i.val.1 i.val.2) (fun i ↦ mul_pos hlength (hpositive i))
     (fun i ↦ (hradius i).trans_lt hd_scale) (fun i ↦ (hradius i).trans_eq hd_set)
     (fun i j hij hcolor ↦ packing.disjoint_ballAt physical hlength.le
       (fun i j ↦ hdistance i j) i j hij hcolor) hdensity hmu (le_of_not_gt hleakage)

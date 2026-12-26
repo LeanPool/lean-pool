@@ -235,7 +235,8 @@ theorem cellBlochPerturbationScalarCLM_ae {a b : ℝ} (hab : a ≤ b)
   let Q := lpTopScalarMultiplier (volume.restrict (Icc a b)) q (cellFiniteEnergyTimeValueCLM hab z)
   have hs := Lp.coeFn_sub A B
   have ha := Lp.coeFn_add (A - B) Q
-  simp only [cellBlochPerturbationScalarCLM, sum_apply, smul_apply, sub_apply, add_apply,
+  delta cellBlochPerturbationScalarCLM
+  simp only [sum_apply, smul_apply, sub_apply, add_apply,
     ContinuousLinearMap.comp_apply]
   change (A - B + Q) =ᵐ[volume.restrict (Icc a b)] _
   filter_upwards [hm, hd, hq, hu, h.agrees, hs, ha] with t hm' hd' hq' hu' hag hs' ha'
@@ -253,7 +254,8 @@ theorem cellBlochPerturbationScalarCLM_ae {a b : ℝ} (hab : a ≤ b)
     simpa only [cellScalarCLM_smul] using
       (cellDriftEntryCLM_scalar C V hv hb t j (Complex.I * δ j)
         (torusHkValueCLM (slice t))).symm
-  simp only [cellBlochPerturbationScalar, cellScalarCLM_smul]
+  delta cellBlochPerturbationScalar
+  simp only [cellScalarCLM_smul]
   rw [he]
 
 end AVRegularity.CycleEvolution

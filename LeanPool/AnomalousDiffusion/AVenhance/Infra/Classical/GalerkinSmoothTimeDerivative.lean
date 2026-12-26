@@ -43,7 +43,7 @@ noncomputable def classicalGalerkinFiniteFourierDerivativePath
           Coefficients (RealFourierDimension N) => p.1 p.2) := by fun_prop
     exact hev.comp (hA'.prodMk c.continuous)
   have hf : Continuous (fun t : Icc (0 : ℝ) 1 => classicalForcingCoefficients N F t) :=
-    (classicalForcingCoefficients_continuous N F hF).comp continuous_subtype_val
+    (classicalForcingCoefficients_continuous N F hF).comp continuous_subtypeVal
   have hsum : Continuous (fun t : Icc (0 : ℝ) 1 =>
       D.weak.coefficient t (c t) + classicalForcingCoefficients N F t) :=
     hAcurve.add hf

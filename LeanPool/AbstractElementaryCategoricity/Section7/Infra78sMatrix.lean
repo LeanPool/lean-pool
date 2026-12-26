@@ -45,7 +45,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 /-- The cofinality of a stage `i < ρ⁺` of the matrix ("a stage i with cf(i) > λ"). -/
 noncomputable def General.stageCof78 {ρ : Cardinal.{u}} (i : (Order.succ ρ).ord.ToType) :
     Cardinal.{u} :=
-  (Ordinal.ToType.toOrd i).1.cof
+  (Ordinal.ToType.toOrd i).val.cof
 
 /-- "a bounded approximation list I_p in X which determines p at a sufficient testing arity"
 (aec.tex 2938): the list is long, its test size is below the level, and diagrams over queries of

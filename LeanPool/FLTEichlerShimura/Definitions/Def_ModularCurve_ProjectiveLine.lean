@@ -84,7 +84,7 @@ theorem IsUnimodularRow.map (f : R →+* S) {a c : R} (h : IsUnimodularRow a c) 
 abbrev UnimodularRow (R : Type*) [CommRing R] := { v : R × R // IsUnimodularRow v.1 v.2 }
 
 instance unimodularRowSetoid (R : Type*) [CommRing R] : Setoid (UnimodularRow R) where
-  r v w := ∃ u : Rˣ, (u : R) * v.1.1 = w.1.1 ∧ (u : R) * v.1.2 = w.1.2
+  r v w := ∃ u : Rˣ, (u : R) * v.val.1 = w.val.1 ∧ (u : R) * v.val.2 = w.val.2
   iseqv := by
     refine ⟨fun v => ⟨1, by simp, by simp⟩, ?_, ?_⟩
     · rintro v w ⟨u, h1, h2⟩
@@ -103,19 +103,19 @@ instance instFiniteProjectiveLine [Finite R] : Finite (ProjectiveLine R) :=
 
 /-- The map on projective lines induced by a ring homomorphism. -/
 def ProjectiveLine.map (f : R →+* S) : ProjectiveLine R → ProjectiveLine S :=
-  Quotient.lift (fun v => (⟦⟨(f v.1.1, f v.1.2), v.2.map f⟩⟧ : ProjectiveLine S)) <| by
+  Quotient.lift (fun v => (⟦⟨(f v.val.1, f v.val.2), v.property.map f⟩⟧ : ProjectiveLine S)) <| by
     rintro v w ⟨u, h1, h2⟩
     refine Quotient.sound ⟨⟨f u, f ↑u⁻¹, ?_, ?_⟩, ?_, ?_⟩
     · rw [← map_mul, Units.mul_inv, map_one]
     · rw [← map_mul, Units.inv_mul, map_one]
-    · change f ↑u * f v.1.1 = f w.1.1
+    · change f ↑u * f v.val.1 = f w.val.1
       rw [← map_mul, h1]
-    · change f ↑u * f v.1.2 = f w.1.2
+    · change f ↑u * f v.val.2 = f w.val.2
       rw [← map_mul, h2]
 
 @[simp]
 theorem ProjectiveLine.map_mk (f : R →+* S) (v : UnimodularRow R) :
-    ProjectiveLine.map f ⟦v⟧ = ⟦⟨(f v.1.1, f v.1.2), v.2.map f⟩⟧ :=
+    ProjectiveLine.map f ⟦v⟧ = ⟦⟨(f v.val.1, f v.val.2), v.property.map f⟩⟧ :=
   rfl
 
 end ProjectiveLine
@@ -126,15 +126,15 @@ variable {R : Type*} [CommRing R]
 
 /-- The upper-triangular subgroup of the special linear group. -/
 def borel (R : Type*) [CommRing R] : Subgroup (SpecialLinearGroup (Fin 2) R) where
-  carrier := { M | M.1 1 0 = 0 }
+  carrier := { M | M.val 1 0 = 0 }
   one_mem' := by
-    change (1 : SpecialLinearGroup (Fin 2) R).1 1 0 = 0
+    change (1 : SpecialLinearGroup (Fin 2) R).val 1 0 = 0
     simp
   mul_mem' := by
     intro A B hA hB
     simp only [Set.mem_ofPred_eq] at *
-    change (A * B).1 1 0 = 0
-    rw [SpecialLinearGroup.coe_mul, (Matrix.two_mul_expl A.1 B.1).2.2.1, hA, hB]
+    change (A * B).val 1 0 = 0
+    rw [SpecialLinearGroup.coe_mul, (Matrix.two_mul_expl A.val B.val).2.2.1, hA, hB]
     ring
   inv_mem' := by
     intro A hA
@@ -142,7 +142,7 @@ def borel (R : Type*) [CommRing R] : Subgroup (SpecialLinearGroup (Fin 2) R) whe
     rw [SpecialLinearGroup.SL2_inv_expl]
     simpa using hA
 
-theorem mem_borel_iff {A : SpecialLinearGroup (Fin 2) R} : A ∈ borel R ↔ A.1 1 0 = 0 :=
+theorem mem_borel_iff {A : SpecialLinearGroup (Fin 2) R} : A ∈ borel R ↔ A.val 1 0 = 0 :=
   Iff.rfl
 
 end Borel

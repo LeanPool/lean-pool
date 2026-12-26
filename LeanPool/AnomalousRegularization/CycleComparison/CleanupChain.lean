@@ -58,17 +58,17 @@ theorem sourceFlux_const_eq_zero (edge : ConstituentEdges D h) (η ε t : ℝ)
     sourceFlux edge η ε t (fun _ _ => c₀) k = 0 := by
   funext X z v
   change (∑ u : ι, ∑ d : Finset.Icc 2 D,
-    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+    ((edge v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
       (γ.coeff α t X z k) • γ.map (dEpsWord η ε α (fun _ _ => c₀) X z u)).sum) = 0
   apply Finset.sum_eq_zero
   intro u _
   apply Finset.sum_eq_zero
   intro d hd
-  have hd' : 2 ≤ d.1 := (Finset.mem_Icc.mp d.2).1
-  have hword : ∀ α : DerivativeWord2 (d.1 - 1),
+  have hd' : 2 ≤ d.val := (Finset.mem_Icc.mp d.property).1
+  have hword : ∀ α : DerivativeWord2 (d.val - 1),
       dEpsWord η ε α (fun _ _ => c₀) X z u = 0 := by
     intro α
-    have hm : 1 ≤ d.1 - 1 := by omega
+    have hm : 1 ≤ d.val - 1 := by omega
     have hzero := dEpsWord_const_eq_zero (E := ∀ i, h i) η ε α c₀ hm
     have hpoint : dEpsWord η ε α (fun _ _ => c₀) X z = 0 :=
       congrFun (congrFun hzero X) z

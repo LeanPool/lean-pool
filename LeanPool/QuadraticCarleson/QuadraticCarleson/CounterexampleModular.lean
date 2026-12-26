@@ -145,7 +145,7 @@ theorem packetSum_le_exp {C : ℝ} (hC : 0 < C) (hbound : ∀ x, baseBump x ≤ 
         (pow_le_pow_left₀ (by norm_num1) (by linarith only [Real.add_one_le_exp (1 : ℝ)]) _)
         (by positivity) (by positivity)
     _ = Real.exp (C + (N : ℝ) ^ 2) := by
-      rw [← Real.exp_nat_mul, mul_one, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, mul_one, ← Real.exp_add]
       congr 1
       push_cast
       ring

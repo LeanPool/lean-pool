@@ -42,12 +42,12 @@ def openIntersectionDiffeomorph (U V : Opens M) :
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
     change ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (Subtype.val : ↥(U ⊓ V) → M)
-    exact contMDiff_subtype_val
+    exact contMDiff_subtypeVal
   contMDiff_invFun := by
     apply (ContMDiff.subtypeVal_comp_iff _ _).mp
     change ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (fun x : openRefinementPiece U V ↦ x.val.val)
-    exact contMDiff_subtype_val.comp contMDiff_subtype_val
+    exact contMDiff_subtypeVal.comp contMDiff_subtypeVal
 
 variable [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
 
@@ -64,8 +64,8 @@ theorem cotangentDiffeomorph_openIntersection (U V : Opens M)
   have hinc (y : Q) : mfderiv I I (fun x : Q ↦ x.val.val) y =
       ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
     have h := mfderiv_comp (I := I) (I' := I) (I'' := I) y
-      ((contMDiff_subtype_val (U := U) (n := ∞)).mdifferentiable (by simp) y.val)
-      ((contMDiff_subtype_val (U := Q) (n := ∞)).mdifferentiable (by simp) y)
+      ((contMDiff_subtypeVal (U := U) (n := ∞)).mdifferentiable (by simp) y.val)
+      ((contMDiff_subtypeVal (U := Q) (n := ∞)).mdifferentiable (by simp) y)
     rw [mfderiv_openSubtypeVal, mfderiv_openSubtypeVal] at h
     apply ContinuousLinearMap.ext
     intro v
@@ -73,7 +73,7 @@ theorem cotangentDiffeomorph_openIntersection (U V : Opens M)
   have hderiv (y : Q) : mfderiv I I e.symm y =
       ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
     have h := mfderiv_comp (I := I) (I' := I) (I'' := I) y
-      ((contMDiff_subtype_val (U := P) (n := ∞)).mdifferentiable (by simp) (e.symm y))
+      ((contMDiff_subtypeVal (U := P) (n := ∞)).mdifferentiable (by simp) (e.symm y))
       (e.symm.mdifferentiable (by simp) y)
     change mfderiv I I (fun x : Q ↦ x.val.val) y =
       (mfderiv I I (Subtype.val : P → M) (e.symm y)).comp (mfderiv I I e.symm y) at h

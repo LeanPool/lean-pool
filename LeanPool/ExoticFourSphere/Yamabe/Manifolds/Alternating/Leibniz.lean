@@ -75,14 +75,14 @@ lemma IsAlternatingUncurry.contract_rule {f : E → GradedForm E V} {a : GradedF
     (ha : IsAlternatingUncurry f a) (x : E) :
     IsAlternatingUncurry (fun y => contract x (f y)) (f x - contract x a) := by
   intro n v
-  rw [Pi.sub_apply, ContinuousAlternatingMap.sub_apply, contract_eval, ha, alternatingUncurry_cons,
+  rw [Pi.sub_apply, sub_apply, contract_eval, ha, alternatingUncurry_cons,
     sub_sub_cancel]
 
 lemma IsAlternatingUncurry.parity_rule {f : E → GradedForm E V} {a : GradedForm E V}
     (ha : IsAlternatingUncurry f a) :
     IsAlternatingUncurry (fun y => parity (f y)) (-parity a) := by
   intro n v
-  rw [Pi.neg_apply, ContinuousAlternatingMap.neg_apply, parity_eval, ha]
+  rw [Pi.neg_apply, neg_apply, parity_eval, ha]
   cases n with
   | zero => simp [alternatingUncurry]
   | succ n =>
@@ -229,7 +229,7 @@ lemma wedge_one_right_apply (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U
     (v : Fin (n + 1) → E) :
     wedge B a b v =
       ∑ i : Fin (n + 1), (-1:ℝ)^(n + i.val) • B (a (i.removeNth v)) (to1 b (v i)) := by
-  rw [wedge_comm, ContinuousAlternatingMap.smul_apply, wedge_one_left_apply,
+  rw [wedge_comm, smul_apply, wedge_one_left_apply,
     Finset.smul_sum]
   simp only [Nat.mul_one, pow_add, mul_smul, ContinuousLinearMap.flip_apply]
 

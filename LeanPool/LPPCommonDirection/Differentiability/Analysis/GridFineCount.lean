@@ -170,9 +170,9 @@ theorem grid_stair_term_tendsto_five {D C ε0 cs M : ℝ} (hε0 : 0 < ε0) (hcs 
     have e1 : (2 : ℝ) ≤ Real.exp 1 := by have := Real.add_one_le_exp 1; linarith
     have e2 : (2 : ℝ) ^ k ≤ Real.exp k :=
       calc (2 : ℝ) ^ k ≤ (Real.exp 1) ^ k := by gcongr
-        _ = Real.exp k := by rw [← Real.exp_nat_mul]; simp
-    have e3 : Real.exp (3 * (k : ℝ)) = Real.exp k ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
-    have e5 : Real.exp (5 * (k : ℝ)) = Real.exp k ^ 5 := by rw [← Real.exp_nat_mul]; norm_num
+        _ = Real.exp k := by rw [← Real.exp_natCast_mul]; simp
+    have e3 : Real.exp (3 * (k : ℝ)) = Real.exp k ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
+    have e5 : Real.exp (5 * (k : ℝ)) = Real.exp k ^ 5 := by rw [← Real.exp_natCast_mul]; norm_num
     have hpoly : (k : ℝ) ^ 3 * ((2 : ℝ) ^ k) ^ 5 ≤ Real.exp (8 * (k : ℝ)) := by
       calc (k : ℝ) ^ 3 * ((2 : ℝ) ^ k) ^ 5 ≤ Real.exp k ^ 3 * Real.exp k ^ 5 := by gcongr
         _ = Real.exp (8 * (k : ℝ)) := by

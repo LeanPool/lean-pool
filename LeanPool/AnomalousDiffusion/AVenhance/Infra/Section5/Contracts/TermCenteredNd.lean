@@ -41,23 +41,23 @@ variable {β : ℝ} (I : Ingredients β) {Φ : ℕ → ℝ → Vec 2 → ℝ}
 /-- **Generic nondivergence bound.** -/
 theorem sd_nd_centered_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (t : ℝ)
     (fast slow : {k : ℤ // Odd k} → Fin 2 → Fin 2 → Vec 2 → ℝ) (Nd : Vec 2 → ℝ)
-    (hNd : ∀ S : Finset {k : ℤ // Odd k}, (∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 → k ∈ S) →
+    (hNd : ∀ S : Finset {k : ℤ // Odd k}, (∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 → k ∈ S) →
       ∀ x, Nd x = ∑ k ∈ S, ∑ a : Fin 2, ∑ j : Fin 2,
-        fast k a j (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) * slow k a j x)
-    (hzero : ∀ k a j, I.xiMK m k.1 t = 0 → slow k a j = fun _ => 0)
+        fast k a j (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) * slow k a j x)
+    (hzero : ∀ k a j, I.xiMK m k.val t = 0 → slow k a j = fun _ => 0)
     (hslow : ∀ k a j, ContDiff ℝ (⊤ : ℕ∞) (slow k a j) ∧ IsZPeriodic (slow k a j))
     (hfast_c : ∀ k a j, Continuous (fast k a j))
     (hfast_p : ∀ k a j, IsFastPeriodic (ergodicFrequency β I.Λ m) (fast k a j))
     (hfast_m : ∀ k a j, cellAverage (fast k a j) = 0)
     {Gm Cf r F2sq : ℝ} (hGm : ∀ k a j y, |fast k a j y| ≤ Gm)
-    (hder : ∀ k a j, I.xiMK m k.1 t ≠ 0 →
+    (hder : ∀ k a j, I.xiMK m k.val t ≠ 0 →
       HasCoordinateAnalyticL2Bounds
-        (fun x => ((slow k a j (I.xFlow hΦ m (lIdx β I.Λ m k.1) t x) : ℝ) : ℂ)) Cf r)
-    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 →
-      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.1) t))
+        (fun x => ((slow k a j (I.xFlow hΦ m (lIdx β I.Λ m k.val) t x) : ℝ) : ℂ)) Cf r)
+    (hnear : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 →
+      FlowDerivativeNearIdentity (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m k.val) t))
     (hCf : 0 ≤ Cf) (hr : 0 < r) (hNpos : 0 < ergodicFrequency β I.Λ m)
     (hNr : 2 ≤ r * (ergodicFrequency β I.Λ m : ℝ))
-    (hF2 : ∀ k a j, I.xiMK m k.1 t ≠ 0 → cellAverage (fun x => |slow k a j x| ^ 2) ≤ F2sq) :
+    (hF2 : ∀ k a j, I.xiMK m k.val t ≠ 0 → cellAverage (fun x => |slow k a j x| ^ 2) ≤ F2sq) :
     hMinusOneNorm (Integration.centerCell Nd) ≤
       ENNReal.ofReal (144 * (sdCd / (ergodicFrequency β I.Λ m : ℝ) * Real.sqrt F2sq * Gm +
         sdCd * Cf * Gm * Real.exp (-r * (ergodicFrequency β I.Λ m : ℝ) / 4096))) := by
@@ -70,11 +70,11 @@ theorem sd_nd_centered_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (t : ℝ)
     ⟨_, rfl⟩
   -- each component
   let h : {k : ℤ // Odd k} × Fin 2 × Fin 2 → Vec 2 → ℝ := fun c x =>
-    fast c.1 c.2.1 c.2.2 (I.xFlowInv hΦ m (lIdx β I.Λ m c.1.1) t x) * slow c.1 c.2.1 c.2.2 x
+    fast c.1 c.2.1 c.2.2 (I.xFlowInv hΦ m (lIdx β I.Λ m c.1.val) t x) * slow c.1 c.2.1 c.2.2 x
   have hcont : ∀ c ∈ S ×ˢ (Finset.univ ×ˢ Finset.univ), Continuous (h c) := by
     intro c _
-    have hY : Continuous (I.xFlowInv hΦ m (lIdx β I.Λ m c.1.1) t) :=
-      (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m c.1.1) t).contDiff_invFun.continuous
+    have hY : Continuous (I.xFlowInv hΦ m (lIdx β I.Λ m c.1.val) t) :=
+      (LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m c.1.val) t).contDiff_invFun.continuous
     exact ((hfast_c c.1 c.2.1 c.2.2).comp hY).mul (hslow c.1 c.2.1 c.2.2).1.continuous
   have hcomp : ∀ c ∈ S ×ˢ (Finset.univ ×ˢ Finset.univ),
       hMinusOneNorm (Integration.centerCell (h c)) ≤ ENNReal.ofReal b := by
@@ -86,13 +86,13 @@ theorem sd_nd_centered_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (t : ℝ)
       have := Real.exp_pos (-r * (N : ℝ) / 4096)
       rw [hb]
       positivity
-    by_cases hξ : I.xiMK m c.1.1 t = 0
+    by_cases hξ : I.xiMK m c.1.val t = 0
     · have hz : h c = fun _ => (0 : ℝ) := by
         funext x
         simp only [h, hzero c.1 c.2.1 c.2.2 hξ, mul_zero]
       rw [hz, sd_centerCell_zero, hMinusOneNorm_zero_fun]
       exact zero_le
-    · set X := LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m c.1.1) t with hX
+    · set X := LeftToShow.xFlowDiffeo I hΦ m (lIdx β I.Λ m c.1.val) t with hX
       have hcm : h c = fun x => slow c.1 c.2.1 c.2.2 x * fast c.1 c.2.1 c.2.2 (X.invFun x) := by
         funext x
         simp only [h, hX, LeftToShow.xFlowDiffeo_invFun, mul_comm]

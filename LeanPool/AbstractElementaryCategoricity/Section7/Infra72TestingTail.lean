@@ -114,7 +114,8 @@ theorem infra_72_testing_tail_of {K : AbstractElementaryClass.{u}} {S : SystemSh
       have hfresh : ∀ n, IsPadded ↥(Tw.X (n + 1) \ Tw.X n) := fun n => by
         rw [hfr n]
         refine N.adm_mono ↥(∅ ∪ V n) ↥(V n) (ret_padded _) ?_ ?_
-        · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.1, by simpa using x.2⟩) (fun _ _ h => h)
+        · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.val, by simpa using x.property⟩)
+            (fun _ _ h => h)
         · simp
       obtain ⟨g₀, hg₀, hcomm⟩ := General.general_615_tower_exhaust hW C hμC hμ0 hlab N (hg hμ)
         hclosed Tw hfresh hRcard f hf

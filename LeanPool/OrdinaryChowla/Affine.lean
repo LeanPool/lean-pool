@@ -218,7 +218,7 @@ theorem int_affine_of_periodic (hper : PeriodicChowla) : IntegerAffineChowla :=
 /-- Setting every slope equal to one recovers the original periodic tests. -/
 theorem periodic_of_affine (haff : AffineChowla) : PeriodicChowla := by
   intro s hs c d hd hc
-  let b : Fin s.card → ℕ := fun i => (s.equivFin.symm i).1
+  let b : Fin s.card → ℕ := fun i => (s.equivFin.symm i).val
   have hb : Function.Injective b := fun _ _ he =>
     s.equivFin.symm.injective (Subtype.ext he)
   have hab (i j : Fin s.card) (hne : i ≠ j) : 1 * b j ≠ 1 * b i := by
@@ -227,7 +227,7 @@ theorem periodic_of_affine (haff : AffineChowla) : PeriodicChowla := by
   have hp := haff s.card (Finset.card_pos.mpr hs) (fun _ => 1) b
     (fun _ => Nat.zero_lt_one) hab c d hd hc
   have hprod (n : ℕ) : (∏ i, L (n + b i)) = ∏ j ∈ s, L (n + j) := by
-    refine Finset.prod_bij (fun i _ => b i) (fun i _ => (s.equivFin.symm i).2)
+    refine Finset.prod_bij (fun i _ => b i) (fun i _ => (s.equivFin.symm i).property)
       (fun _ _ _ _ he => hb he) ?_ (fun _ _ => rfl)
     intro j hj
     exact ⟨s.equivFin ⟨j, hj⟩, Finset.mem_univ _, by simp [b]⟩

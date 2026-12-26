@@ -93,7 +93,7 @@ private theorem complexKZero_eq_zero_of_closedCover {S : Type _}
     (huB : complexKZeroRestriction B u = 0) : u = 0 := by
   let := hB.isClosedEmbedding_subtypeVal.compactSpace
   let C : Set B := {b | (b : S) ∈ A}
-  have hC : IsClosed C := hA.preimage continuous_subtype_val
+  have hC : IsClosed C := hA.preimage continuous_subtypeVal
   let FA : RelativeKZero.{_, 0} A →+ ComplexKZero S :=
     relativeKZeroForget A
   let FC : RelativeKZero.{_, 0} C →+ ComplexKZero B :=
@@ -105,7 +105,7 @@ private theorem complexKZero_eq_zero_of_closedCover {S : Type _}
   have hsquare : FC (RC z) = complexKZeroRestriction B (FA z) :=
     DFunLike.congr_fun
     (relativeKZeroForget_natural C A
-      ⟨Subtype.val, continuous_subtype_val⟩ (fun _ hx ↦ hx)) z
+      ⟨Subtype.val, continuous_subtypeVal⟩ (fun _ hx ↦ hx)) z
   change FA z = u at hz
   rw [hz, huB] at hsquare
   have hrestricted : RC z = 0 := by
@@ -236,9 +236,9 @@ theorem existsUnique_compactSupportProduct (a : CompactSupportKZero X)
     let A : Set W := {w | w.val.2 = ∞}
     let B : Set W := {w | w.val.1 = ∞}
     have hA : IsClosed A :=
-      isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const
+      isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const
     have hB : IsClosed B :=
-      isClosed_eq (continuous_fst.comp continuous_subtype_val) continuous_const
+      isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const
     have hcover : A ∪ B = Set.univ := by
       apply Set.eq_univ_of_forall
       intro w
@@ -305,15 +305,15 @@ theorem existsUnique_compactSupportProduct (a : CompactSupportKZero X)
           rw [← AddMonoidHom.comp_apply, ← complexKZeroPullback_comp, hsnd]
           exact constantZeroY (D := D)
         rw [hzero, map_zero]
-    let j : C(W, T) := ⟨Subtype.val, continuous_subtype_val⟩
+    let j : C(W, T) := ⟨Subtype.val, continuous_subtypeVal⟩
     let := hA.isClosedEmbedding_subtypeVal.compactSpace
     let := hB.isClosedEmbedding_subtypeVal.compactSpace
     apply complexKZero_eq_zero_of_closedCover A B hA hB hcover (fun _ ↦ c₀) continuous_const hr
-    · change complexKZeroPullback (⟨Subtype.val, continuous_subtype_val⟩ : C(A, W))
+    · change complexKZeroPullback (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, W))
         (complexKZeroPullback j u) = 0
       rw [← AddMonoidHom.comp_apply, ← complexKZeroPullback_comp]
       exact zeroOnAxis _ (Or.inr (fun w ↦ w.property))
-    · change complexKZeroPullback (⟨Subtype.val, continuous_subtype_val⟩ : C(B, W))
+    · change complexKZeroPullback (⟨Subtype.val, continuous_subtypeVal⟩ : C(B, W))
         (complexKZeroPullback j u) = 0
       rw [← AddMonoidHom.comp_apply, ← complexKZeroPullback_comp]
       exact zeroOnAxis _ (Or.inl (fun w ↦ w.property))
@@ -359,7 +359,7 @@ theorem existsUnique_compactSupportProduct (a : CompactSupportKZero X)
         rw [hr₁, hr₂, LinearEquiv.symm_apply_apply]
     let Γ : ComplexBundle.BundleAutomorphism T :=
       ⟨ComplexBundle.FiniteBundle.trivial T n, γ⟩
-    let j : C(W, T) := ⟨Subtype.val, continuous_subtype_val⟩
+    let j : C(W, T) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hIso : (Γ.pullback j).IsIsomorphic ⟨ComplexBundle.FiniteBundle.trivial W n, β⟩ := by
       refine ⟨ComplexBundle.pullbackTrivialIso j n, ?_⟩
       intro w v

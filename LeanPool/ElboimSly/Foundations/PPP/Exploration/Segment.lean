@@ -252,7 +252,7 @@ theorem lintegral_segKernel [SFinite lam]
   rw [lintegral_probeKernel _ _ _ hmR hg]
   have hmh : probeMass ((Measure.count : Measure E).prod lam) (segR A x sinv h Z) h =
       segM A x w Z h := by
-    have := mass_segR hS hZ (r := h) h.2 le_rfl
+    have := mass_segR hS hZ (r := h) h.val_nonneg le_rfl
     simpa using this
   rw [hmh]
   congr 1

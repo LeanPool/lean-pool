@@ -59,7 +59,7 @@ theorem martingale_compMono {ι ι' : Type*} [Preorder ι] [Preorder ι']
     {μ : Measure Ω} {ℱ : Filtration ι' mΩ} {f : ι' → Ω → E}
     (hf : MeasureTheory.Martingale f ℱ μ) (τ : ι → ι') (hτ : Monotone τ) :
     MeasureTheory.Martingale (fun i => f (τ i)) (Filtration.compMono mΩ ℱ τ hτ) μ :=
-  ⟨fun i => hf.1 (τ i), fun i j hij => hf.2 (τ i) (τ j) (hτ hij)⟩
+  ⟨fun i => hf.stronglyAdapted (τ i), fun i j hij => hf.condExp_ae_eq (τ i) (τ j) (hτ hij)⟩
 
 /-! ### The dyadic partition of `[0, T]` -/
 
@@ -219,7 +219,7 @@ theorem iSup_enorm_eq_iSup_dyadicRunMax (hT : 0 ≤ T) {ω : Ω}
       = ⨆ n, (‖dyadicRunMax M T n ω‖₊ : ℝ≥0∞) := by
   refine le_antisymm (iSup_le fun t => ?_) (iSup_le fun n => ?_)
   · rcases eq_or_lt_of_le hT with hT0 | hTpos
-    · have ht0 : (t : ℝ) = 0 := le_antisymm (hT0 ▸ t.2.2) t.2.1
+    · have ht0 : (t : ℝ) = 0 := le_antisymm (hT0 ▸ t.property.2) t.property.1
       refine le_iSup_of_le 0 ?_
       rw [enorm_dyadicRunMax]
       refine le_iSup_of_le ⟨0, Nat.succ_pos _⟩ (le_of_eq ?_)
@@ -232,12 +232,12 @@ theorem iSup_enorm_eq_iSup_dyadicRunMax (hT : 0 ≤ T) {ω : Ω}
         refine le_iSup_of_le n ?_
         rw [enorm_dyadicRunMax]
         exact le_iSup_of_le
-          ⟨dyadicIndex T (t : ℝ) n, Nat.lt_succ_of_le (dyadicIndex_le hTpos t.2.2 n)⟩ le_rfl
+          ⟨dyadicIndex T (t : ℝ) n, Nat.lt_succ_of_le (dyadicIndex_le hTpos t.property.2 n)⟩ le_rfl
       have hMs : Filter.Tendsto
           (fun n => M (dyadicTime T n (dyadicIndex T (t : ℝ) n)) ω) Filter.atTop
           (nhds (M (t : ℝ) ω)) :=
         (tendsto_nhdsGE_of_nhdsGT (hcad (t : ℝ))).comp
-          (tendsto_dyadicTime_dyadicIndex hTpos t.2.1 t.2.2)
+          (tendsto_dyadicTime_dyadicIndex hTpos t.property.1 t.property.2)
       have hconv : Filter.Tendsto
           (fun n => (‖M (dyadicTime T n (dyadicIndex T (t : ℝ) n)) ω‖₊ : ℝ≥0∞))
           Filter.atTop (nhds ((‖M (t : ℝ) ω‖₊ : ℝ≥0∞))) :=
@@ -252,7 +252,7 @@ theorem iSup_enorm_eq_iSup_dyadicRunMax (hT : 0 ≤ T) {ω : Ω}
 /-- Squaring commutes with the supremum of a monotone sequence. -/
 theorem iSup_sq_of_monotone {a : ℕ → ℝ≥0∞} (ha : Monotone a) :
     (⨆ n, a n) ^ 2 = ⨆ n, a n ^ 2 := by
-  refine le_antisymm ?_ (iSup_le fun n => pow_le_pow_left' (le_iSup a n) 2)
+  refine le_antisymm ?_ (iSup_le fun n => pow_le_pow_left (le_iSup a n) 2)
   rw [pow_two, ENNReal.iSup_mul]
   refine iSup_le fun n => ?_
   rw [ENNReal.mul_iSup]
@@ -309,12 +309,12 @@ theorem lintegral_iSup_dyadicRunMax_sq_le {μ : Measure Ω} [IsFiniteMeasure μ]
     {ℱ : Filtration ℝ mΩ} (hM : MeasureTheory.Martingale M ℱ μ) (hT : 0 ≤ T) :
     ∫⁻ ω, (⨆ n, (‖dyadicRunMax M T n ω‖₊ : ℝ≥0∞)) ^ 2 ∂μ
       ≤ 4 * ∫⁻ ω, (‖M T ω‖₊ : ℝ≥0∞) ^ 2 ∂μ := by
-  have hMm : ∀ t : ℝ, Measurable (M t) := fun t => ((hM.1 t).mono (ℱ.le t)).measurable
+  have hMm : ∀ t : ℝ, Measurable (M t) := fun t => ((hM.stronglyAdapted t).mono (ℱ.le t)).measurable
   have heq : (fun ω => (⨆ n, (‖dyadicRunMax M T n ω‖₊ : ℝ≥0∞)) ^ 2)
       = fun ω => ⨆ n, (‖dyadicRunMax M T n ω‖₊ : ℝ≥0∞) ^ 2 :=
     funext fun ω => iSup_sq_of_monotone (enorm_dyadicRunMax_mono M T ω)
   rw [heq, lintegral_iSup (fun n => (measurable_enorm_dyadicRunMax hMm T n).pow_const 2)
-    (fun m n hmn ω => pow_le_pow_left' (enorm_dyadicRunMax_mono M T ω hmn) 2)]
+    (fun m n hmn ω => pow_le_pow_left (enorm_dyadicRunMax_mono M T ω hmn) 2)]
   exact iSup_le fun n => lintegral_sq_dyadicRunMax_le hM hT n
 
 /-- **Doob's `L²` maximal inequality in continuous time.** For a right-continuous martingale, the
@@ -374,7 +374,7 @@ theorem iSup_sum_sq_le {n' : ℕ} (A : ℝ → Ω → (Fin n' → ℝ)) (T : ℝ
     (⨆ t : Set.Icc (0 : ℝ) T, ∑ i, (‖A (t : ℝ) ω i‖₊ : ℝ≥0∞) ^ 2)
       ≤ ∑ i, (⨆ t : Set.Icc (0 : ℝ) T, (‖A (t : ℝ) ω i‖₊ : ℝ≥0∞)) ^ 2 := by
   refine iSup_le fun t => Finset.sum_le_sum fun i _ => ?_
-  exact pow_le_pow_left' (le_iSup (fun u : Set.Icc (0 : ℝ) T =>
+  exact pow_le_pow_left (le_iSup (fun u : Set.Icc (0 : ℝ) T =>
     (‖A (u : ℝ) ω i‖₊ : ℝ≥0∞)) t) 2
 
 /-! ### Finite sums -/
@@ -392,7 +392,7 @@ theorem sq_sum_le_card_sq_mul {ι : Type*} (s : Finset ι) (f : ι → ℝ≥0�
     · obtain ⟨i, hi, hieq⟩ := Finset.exists_mem_eq_sup s hne f
       rw [hieq]
       exact Finset.single_le_sum (f := fun j => f j ^ 2) (fun _ _ => zero_le) hi
-  calc (∑ i ∈ s, f i) ^ 2 ≤ ((s.card : ℝ≥0∞) * s.sup f) ^ 2 := pow_le_pow_left' h1 2
+  calc (∑ i ∈ s, f i) ^ 2 ≤ ((s.card : ℝ≥0∞) * s.sup f) ^ 2 := pow_le_pow_left h1 2
     _ = (s.card : ℝ≥0∞) ^ 2 * s.sup f ^ 2 := by rw [mul_pow]
     _ ≤ (s.card : ℝ≥0∞) ^ 2 * ∑ i ∈ s, f i ^ 2 := mul_le_mul' le_rfl h2
 

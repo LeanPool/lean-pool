@@ -193,7 +193,8 @@ theorem memLp_comp_partialHomeomorph_of_compact (hp : p ≠ ∞)
   obtain ⟨C, hC, hbound⟩ := eLpNorm_comp_partialHomeomorph_le_of_compact hp hEsymm hK hKsub
   have hfK : MemLp f p (domainMeasure n (E '' K)) := hfLp.mono_measure <|
     Measure.restrict_mono_set volume fun _ ⟨x, hx, h⟩ ↦ h ▸ E.map_source (hKsub hx)
-  exact (hbound f).trans_lt (ENNReal.mul_lt_top hC.lt_top hfK.eLpNorm_lt_top)
+  exact (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p))).2
+    ((hbound f).trans_lt (ENNReal.mul_lt_top hC.lt_top hfK.eLpNorm_lt_top))
 
 /-- `L^p` convergence `f_m → f` on the image `E '' K` of a compact `K ⊆ E.source` pulls back to
 `L^p` convergence `f_m ∘ E → f ∘ E` on `K`, by the compact-patch pullback bound. -/

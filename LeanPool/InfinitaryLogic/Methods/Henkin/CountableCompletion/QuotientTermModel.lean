@@ -129,7 +129,7 @@ private theorem relInst_congr (hsc : HenkinComplete U S) {l : ℕ} (R : L.Relati
     · have hstep : (fun i : Fin l => if (i : ℕ) < k + 1 then g' i else g i)
           = (fun i : Fin l => if (i : ℕ) < k then g' i else g i) := by
         funext i
-        have hil : (i : ℕ) < l := i.2
+        have hil : (i : ℕ) < l := i.isLt
         by_cases hlt : (i : ℕ) < k
         · rw [ite_eq_left hlt, ite_eq_left (by omega)]
         · rw [ite_eq_right hlt, ite_eq_right (by omega)]

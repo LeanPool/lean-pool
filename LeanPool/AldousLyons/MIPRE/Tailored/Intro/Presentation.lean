@@ -58,10 +58,10 @@ theorem valStar_presented_le (decT : Question T ι → BitStr → Verifier.Answe
     (a₀ : Verifier.Answers B)
     (h : ∀ u v a b, E u.1 v.1 → D.Accepts u v a b → Dt u v (decT u a) (decT v b) = true) :
     (presented E H D).valStar ≤ quantumValue H :=
-  valStar_le_of_dec _ H (fun x a => TypedData.decD E decT a₀ x a.1) (fun _ _ => rfl)
+  valStar_le_of_dec _ H (fun x a => TypedData.decD E decT a₀ x a.val) (fun _ _ => rfl)
     fun x y a b hab => by
       rw [hH]
-      exact D.detype_accepts_dec E Dt decT a₀ h x y a.1 b.1 hab
+      exact D.detype_accepts_dec E Dt decT a₀ h x y a.val b.val hab
 
 variable (encT : Question T ι → Verifier.Answers B → BitStr)
   (okT : Question T ι → Verifier.Answers B → Prop) (a₀ : Verifier.Answers B)

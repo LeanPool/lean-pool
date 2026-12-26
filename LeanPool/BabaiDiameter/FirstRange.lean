@@ -392,7 +392,7 @@ theorem half_log {a : ℝ} (ha : 100000 ≤ a) :
       linarith only [h, sq_nonneg a]
     _ ≤ exp (a / 8) ^ 4 := pow_le_pow_left₀ (by positivity) (by linarith only [add_one_le_exp (a /
       8)]) _
-    _ = _ := by rw [← exp_nat_mul, show (↑(4 : ℕ) : ℝ) * (a / 8) = a / 2 by push_cast; ring]
+    _ = _ := by rw [← exp_natCast_mul, show (↑(4 : ℕ) : ℝ) * (a / 8) = a / 2 by push_cast; ring]
 
 variable {L T : ℝ} {m D i : ℕ}
 
@@ -426,7 +426,7 @@ theorem layer (hL : 100000000 ≤ L) (ha : 100000 ≤ log L)
     exact (Nat.le_ceil _).trans (Nat.cast_le.mpr (by omega))
   have heq : 1 / (cap L) ^ 13 = exp (-(13 * (log L) ^ 2)) := by
     unfold cap
-    rw [exp_neg, one_div,← exp_nat_mul, Nat.cast_ofNat]
+    rw [exp_neg, one_div,← exp_natCast_mul, Nat.cast_ofNat]
   rw [heq]
   rcases max_choice (2 * exp (-10 * D)) (LayerNorm.beta m i (D-2)) with he|he
   · rw [he]
@@ -435,7 +435,7 @@ theorem layer (hL : 100000000 ≤ L) (ha : 100000 ≤ log L)
         pow_le_pow_left₀ (by positivity)
           (mul_le_mul_of_nonneg_right (by linarith only [add_one_le_exp 1]) (by positivity)) _
       _ ≤ _ := by
-        rw [← exp_add,← exp_nat_mul, exp_le_exp, Nat.cast_ofNat]
+        rw [← exp_add,← exp_natCast_mul, exp_le_exp, Nat.cast_ofNat]
         linarith only [hdL, hL, logs_small hl ha]
   rw [he, LayerNorm.beta_sq]
   have hstep : max (1-(((D-2 + 1 : ℕ) : ℝ)) / m) 0 ≤ exp (-(log L / 2)) := by
@@ -456,7 +456,7 @@ theorem layer (hL : 100000000 ≤ L) (ha : 100000 ≤ log L)
       _ ≤ exp (log L / 2) / L := div_le_div_of_nonneg_right (half_log ha) hl.le
       _ = _ := by rw [show -(log L / 2) = log L / 2 - log L by ring, exp_sub, exp_log hl]
   refine (pow_le_pow_left₀ (le_max_right _ _) hstep _).trans ?_
-  rw [← exp_nat_mul, exp_le_exp]
+  rw [← exp_natCast_mul, exp_le_exp]
   linarith only [mul_le_mul_of_nonneg_right hgap ha', sq_nonneg (log L)]
 
 end Hexagon.Early
@@ -3888,7 +3888,7 @@ theorem tiny (hn : 1 < (n : ℝ)) (hL : 100000000 ≤ log n) :
       by
   have h := zero_lt_one.trans hn
   have he : ((n : ℝ) ^ 2) * error n ≤ 1 := by
-    rw [error,← exp_log h, log_exp,← exp_nat_mul,← exp_add, exp_le_one_iff, Nat.cast_ofNat]
+    rw [error,← exp_log h, log_exp,← exp_natCast_mul,← exp_add, exp_le_one_iff, Nat.cast_ofNat]
     nlinarith only [hL]
   have hl := log_le_sub_one_of_pos h
   have he0 : 0 < error n := exp_pos _

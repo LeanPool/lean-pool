@@ -114,11 +114,11 @@ theorem continuousOn_integral_unitCube {h : ℝ → Vec 2 → ℝ}
     fun t => setIntegral_congr_set Slicing.unitCube_ae_eq_closedCube
   simp_rw [hcongr]
   rw [continuousOn_iff_continuous_domRestrict]
-  have hcont : Continuous (fun q : Set.Icc (0 : ℝ) 1 × Vec 2 => h q.1.1 q.2) := by
-    have hmap : Continuous (fun q : Set.Icc (0 : ℝ) 1 × Vec 2 => (q.1.1, q.2)) := by fun_prop
-    exact hh.comp_continuous hmap (fun q => ⟨q.1.2, mem_univ _⟩)
+  have hcont : Continuous (fun q : Set.Icc (0 : ℝ) 1 × Vec 2 => h q.1.val q.2) := by
+    have hmap : Continuous (fun q : Set.Icc (0 : ℝ) 1 × Vec 2 => (q.1.val, q.2)) := by fun_prop
+    exact hh.comp_continuous hmap (fun q => ⟨q.1.property, mem_univ _⟩)
   exact continuous_parametric_integral_of_continuous
-    (f := fun (s : Set.Icc (0 : ℝ) 1) (y : Vec 2) => h s.1 y) hcont Slicing.isCompact_closedCube
+    (f := fun (s : Set.Icc (0 : ℝ) 1) (y : Vec 2) => h s.val y) hcont Slicing.isCompact_closedCube
 
 end AVenhance.Infra.Section5.LeftToShow
 

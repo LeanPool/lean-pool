@@ -260,7 +260,7 @@ theorem norm_iteratedFDeriv_gluedLift_le_of_weighted (kset : Finset ℤ) (ϖ : �
         Mk k * A := by
     intro k hks
     by_cases hw : ϖ k t = 0
-    · simp only [hw, zero_smul, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    · simp only [hw, zero_smul, iteratedFDeriv_fun_zero, norm_zero]
       exact hMA k hks
     · have h1 := norm_iteratedFDeriv_const_smul_le_mul (ϖ k t)
         ((hk k hks hw).1.of_le (by exact_mod_cast hj)) ((hk k hks hw).2 j hj x)

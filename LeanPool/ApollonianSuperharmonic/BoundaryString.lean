@@ -49,9 +49,9 @@ def BoundaryString (C₀ Cᵢ : BandCircle) (i : Fin 3) (orientation : Bool)
     (T₀ base Rminus Rplus : ProtoTile) (tiles : List ProtoTile) : Prop :=
 -- BODY
   ∃ q : Fin 4 → CircleCoordinates,
-    ProperBandQuadruple q ∧ q 0 = C₀.1.1 ∧ q i.succ = Cᵢ.1.1 ∧
-    BandPrototile C₀.1.1 T₀ ∧
-    (Cᵢ.1.1.1 = 1 →
+    ProperBandQuadruple q ∧ q 0 = C₀.val.val ∧ q i.succ = Cᵢ.val.val ∧
+    BandPrototile C₀.val.val T₀ ∧
+    (Cᵢ.val.val.1 = 1 →
       UnitOccurrenceOrientation q i orientation) ∧
     TileString Cᵢ orientation base Rminus Rplus tiles ∧
     TileCentroid Rminus - TileCentroid T₀ =

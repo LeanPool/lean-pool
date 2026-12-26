@@ -30,7 +30,7 @@ theorem letter_taylor_ae_jet_growth (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H)
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
     (hk : ((L.edge v u o).get k).map ≠ 0)
-    (w : DerivativeWord2 (o.1 - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ) :
+    (w : DerivativeWord2 (o.val - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ᵐ t ∂volume, t ∈ Set.Icc a b →
       ∀ j, j ≤ J → ∀ z,
         ‖iteratedFDeriv ℝ j (fun z' => taylorSlow lo L.slow
@@ -38,7 +38,7 @@ theorem letter_taylor_ae_jet_growth (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
           A * (1 + ‖z‖) ^ L.slow := by
   obtain ⟨B, hB, hbae⟩ := letter_coefficient_ae_mixed_bound π hπ L (Set.Icc a b)
     J H hL v u o k hk
-  let good := fun t => t ∈ Set.Icc a b ∧ ∀ (w : DerivativeWord2 (o.1 - 1)) (r q : ℕ),
+  let good := fun t => t ∈ Set.Icc a b ∧ ∀ (w : DerivativeWord2 (o.val - 1)) (r q : ℕ),
     r ≤ L.slow → q ≤ J → ∀ X z,
     ‖iteratedFDeriv ℝ r (fun X' => iteratedFDeriv ℝ q
       (((L.edge v u o).get k).coeff w t X') z) X‖ ≤ B
@@ -592,7 +592,7 @@ theorem exists_letter_taylor_measurable_extension (π : ι → ℝ) (hπ : ∀ i
     (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H)
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
     (hk : ((L.edge v u o).get k).map ≠ 0)
-    (w : DerivativeWord2 (o.1 - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
+    (w : DerivativeWord2 (o.val - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
     (hm : ∀ X z, Measurable (fun t => ((L.edge v u o).get k).coeff w t X z)) :
     ∃ c : ℝ → Vec 2 → ℝ, (∀ z, Measurable (fun t => c t z)) ∧
       (∀ t, ContDiff ℝ (J : ℕ) (c t)) ∧
@@ -645,7 +645,7 @@ theorem exists_letter_taylor_measurable_extension (π : ι → ℝ) (hπ : ∀ i
     by_cases ht : t ∈ s ∩ Set.Icc a b
     · simpa only [c, ite_eq_left ht] using hsgood t ht.1 ht.2 j hj z
     · simp only [c, ite_eq_right ht]
-      simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      simp only [iteratedFDeriv_fun_zero, norm_zero]
       positivity
   · filter_upwards [hsae] with t ht
     intro htI z

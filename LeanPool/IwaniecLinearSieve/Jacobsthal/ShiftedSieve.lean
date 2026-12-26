@@ -77,7 +77,7 @@ theorem exists_bijOn_le {T S : Finset ℕ} (hcard : #S = #T)
   · intro p hp
     simp only [mem_coe] at hp
     simp only [hp, dite_true, mem_coe]
-    exact (iS _).2
+    exact (iS _).property
   · intro p hp q hq hpq
     simp only [mem_coe] at hp hq
     simp only [hp, hq, dite_true] at hpq
@@ -85,7 +85,7 @@ theorem exists_bijOn_le {T S : Finset ℕ} (hcard : #S = #T)
     exact congrArg Subtype.val this
   · intro q hq
     simp only [mem_coe] at hq
-    refine ⟨iT (iS.symm ⟨q, hq⟩), (iT _).2, ?_⟩
+    refine ⟨iT (iS.symm ⟨q, hq⟩), (iT _).property, ?_⟩
     simp
   · intro p hp
     simp only [hp, dite_true]

@@ -24,7 +24,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.Transcendence
 
-instance zhatFact (p : Nat.Primes) : Fact p.val.Prime := ⟨p.2⟩
+instance zhatFact (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
 
 /-- Profinite integers -/
 abbrev ZHat := ∀ p : Nat.Primes, ℤ_[p.val]
@@ -60,7 +60,7 @@ lemma prime_pow_dvd (p : Nat.Primes) (k : ℕ) {x : ZHat} :
   rcases eq_or_ne q p with (rfl | hp)
   · exact h
   · have hunit : IsUnit (p.val : ℤ_[q.val]) := by
-      rw [PadicInt.isUnit_iff, PadicInt.norm_natCast_eq_one_iff, Nat.coprime_primes q.2 p.2]
+      rw [PadicInt.isUnit_iff, PadicInt.norm_natCast_eq_one_iff, Nat.coprime_primes q.property p.property]
       exact fun e => hp (Subtype.ext e)
     exact (hunit.pow k).dvd
 

@@ -126,7 +126,7 @@ theorem isPartialIsometry_iff_norm_map {u : E →ₗ[𝕜] F} :
     have hinner : ∀ a ∈ (LinearMap.ker u)ᗮ, ∀ b ∈ (LinearMap.ker u)ᗮ,
         ⟪u a, u b⟫_𝕜 = ⟪a, b⟫_𝕜 := by
       have hg : ∀ w : ((LinearMap.ker u)ᗮ), ‖(u ∘ₗ ((LinearMap.ker u)ᗮ).subtype) w‖ = ‖w‖ := by
-        intro w; simpa using h w.1 w.2
+        intro w; simpa using h w.val w.property
       intro a ha b hb
       have hmap := (LinearMap.norm_map_iff_inner_map_map
         (u ∘ₗ ((LinearMap.ker u)ᗮ).subtype)).mp hg ⟨a, ha⟩ ⟨b, hb⟩

@@ -103,7 +103,7 @@ theorem componentVerts_subset (K : (⊤ : SimpleGraph α).Subgraph) (x : K.verts
 
 theorem self_mem_componentVerts (K : (⊤ : SimpleGraph α).Subgraph) (x : K.verts) :
     (x : α) ∈ componentVerts K x :=
-  ⟨x.2, Reachable.refl x⟩
+  ⟨x.property, Reachable.refl x⟩
 
 theorem componentVerts_eq_iff {K : (⊤ : SimpleGraph α).Subgraph} {x y : K.verts} :
     componentVerts K x = componentVerts K y ↔ K.coe.Reachable x y := by
@@ -147,7 +147,7 @@ def IsComponent (K D : (⊤ : SimpleGraph α).Subgraph) : Prop :=
 theorem IsComponent.verts_nonempty {K D : (⊤ : SimpleGraph α).Subgraph} (h : IsComponent K D) :
     D.verts.Nonempty := by
   obtain ⟨x, rfl⟩ := h
-  exact ⟨x.1, self_mem_componentVerts K x⟩
+  exact ⟨x.val, self_mem_componentVerts K x⟩
 
 theorem IsComponent.le {K D : (⊤ : SimpleGraph α).Subgraph} (h : IsComponent K D) : D ≤ K := by
   obtain ⟨x, rfl⟩ := h
@@ -212,7 +212,7 @@ theorem isGrouping_iff {V : Set α} {K : (⊤ : SimpleGraph α).Subgraph} :
     intro u ⟨hu, hxu⟩ v ⟨hv, hxv⟩ huv
     refine ⟨⟨hu, hxu⟩, ⟨hv, hxv⟩, ?_⟩
     have hreach : K.coe.Reachable ⟨u, hu⟩ ⟨v, hv⟩ := hxu.symm.trans hxv
-    suffices ∀ (y z : K.verts), K.coe.Reachable y z → y.1 ≠ z.1 → K.Adj y.1 z.1 from
+    suffices ∀ (y z : K.verts), K.coe.Reachable y z → y.val ≠ z.val → K.Adj y.val z.val from
       this ⟨u, hu⟩ ⟨v, hv⟩ hreach huv
     intro y z hr
     rw [reachable_iff_reflTransGen] at hr
@@ -220,10 +220,10 @@ theorem isGrouping_iff {V : Set α} {K : (⊤ : SimpleGraph α).Subgraph} :
     | refl => intro hne; exact absurd rfl hne
     | @tail w z _ hwz ih =>
       intro hyz
-      by_cases hyw : y.1 = w.1
+      by_cases hyw : y.val = w.val
       · rw [hyw]
         exact hwz
-      · exact htrans y.1 w.1 z.1 hyz (ih hyw) hwz
+      · exact htrans y.val w.val z.val hyz (ih hyw) hwz
 
 /-- A pairing in `V` (Graph Minors IV, Section 6, page 241): "A *pairing* in $V$ is a grouping in
 $V$ every component of which has at most two vertices." -/
@@ -267,7 +267,7 @@ theorem isPairing_iff {V : Set α} (hV : V.Finite) {K : (⊤ : SimpleGraph α).S
     refine ⟨hgrp, ?_⟩
     rintro D ⟨x, rfl⟩
     have hreach_sub : ∀ y : K.verts, K.coe.Reachable x y →
-        y.1 = x.1 ∨ K.Adj x.1 y.1 := by
+        y.val = x.val ∨ K.Adj x.val y.val := by
       intro y hr
       rw [reachable_iff_reflTransGen] at hr
       induction hr with
@@ -278,17 +278,17 @@ theorem isPairing_iff {V : Set α} (hV : V.Finite) {K : (⊤ : SimpleGraph α).S
           rw [← hzx]
           exact hzw
         · left
-          exact (huniq z.1 x.1 w.1 hxz.symm hzw).symm
-    by_cases h : ∃ b, K.Adj x.1 b
+          exact (huniq z.val x.val w.val hxz.symm hzw).symm
+    by_cases h : ∃ b, K.Adj x.val b
     · obtain ⟨b, hab⟩ := h
-      have hsub : (component K x).verts ⊆ {x.1, b} := by
+      have hsub : (component K x).verts ⊆ {x.val, b} := by
         rintro w ⟨hw, hr⟩
         rcases hreach_sub ⟨w, hw⟩ hr with hwx | hxw
         · exact Or.inl hwx
-        · exact Or.inr (huniq x.1 b w hab hxw).symm
+        · exact Or.inr (huniq x.val b w hab hxw).symm
       exact (Set.encard_mono hsub).trans_eq (Set.encard_pair hab.ne)
     · push Not at h
-      have hsub : (component K x).verts ⊆ {x.1} := by
+      have hsub : (component K x).verts ⊆ {x.val} := by
         rintro w ⟨hw, hr⟩
         rcases hreach_sub ⟨w, hw⟩ hr with hwx | hxw
         · exact hwx
@@ -520,16 +520,16 @@ noncomputable def marchEquiv {π : List α} {π' : List α'} (hπ : π.Nodup) (h
 
 theorem marchEquiv_apply_iff {π : List α} {π' : List α'} (hπ : π.Nodup) (hπ' : π'.Nodup)
     (hlen : π.length = π'.length) (x : {x // x ∈ π}) (y : {y // y ∈ π'}) :
-    marchEquiv hπ hπ' hlen x = y ↔ MarchCorresponds π π' x.1 y.1 := by
+    marchEquiv hπ hπ' hlen x = y ↔ MarchCorresponds π π' x.val y.val := by
   classical
   constructor
   · intro h
     let i : Fin π.length := hπ.getEquiv.symm x
-    have hx : π[i.1] = x.1 := congrArg Subtype.val (hπ.getEquiv.apply_symm_apply x)
-    have hy : π'[i.1] = y.1 := by
+    have hx : π[i.val] = x.val := congrArg Subtype.val (hπ.getEquiv.apply_symm_apply x)
+    have hy : π'[i.val] = y.val := by
       have h' := congrArg Subtype.val h
       simpa [marchEquiv, i] using h'
-    exact ⟨i.1, i.2, hlen ▸ i.2, hx, hy⟩
+    exact ⟨i.val, i.isLt, hlen ▸ i.isLt, hx, hy⟩
   · rintro ⟨i, hi, hi', hx, hy⟩
     apply Subtype.ext
     have hx' : (⟨π[i], List.getElem_mem hi⟩ : {x // x ∈ π}) = x := Subtype.ext hx

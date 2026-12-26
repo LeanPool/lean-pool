@@ -29,7 +29,7 @@ theorem TileStringUnique (C : BandCircle) (orientation : Bool)
     (hright : TileString C orientation base R S right) :
     left = right := by
 -- BODY
-  have hbase : BandPrototile C.1.1 base := hleft.1
+  have hbase : BandPrototile C.val.val base := hleft.1
   obtain ⟨a, b, hdet, ha, hb, hbasis, hsource, hchart⟩ :=
     TileStringCoordinateTransport C orientation base hbase
   dsimp only at hchart

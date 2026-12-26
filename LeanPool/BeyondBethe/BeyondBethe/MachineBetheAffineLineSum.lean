@@ -205,15 +205,15 @@ def betheFlatIndexCanonicalWord {m : ℕ} (rowMode : Bool)
     (fixed current : Fin m) (y : Fin (m * m) → ℚ) : List Bool :=
   pair [rowMode]
     (pair (List.replicate m true)
-      (pair (List.replicate fixed.1 true)
-        (pair (List.replicate current.1 true)
+      (pair (List.replicate fixed.val true)
+        (pair (List.replicate current.val true)
           (rationalFiniteVectorCode y))))
 
 @[simp] theorem machineBetheFlatIndexRowBits_encode {m : ℕ}
     (fixed current : Fin m) (y : Fin (m * m) → ℚ) :
     machineBetheFlatIndexRowBits
         (betheFlatIndexCanonicalWord true fixed current y) =
-      (fixed.1 * m + current.1).bits := by
+      (fixed.val * m + current.val).bits := by
   simp [machineBetheFlatIndexRowBits, machineBetheFlatIndexFixedBits,
     machineBetheFlatIndexCurrentBits, machineBetheFlatIndexDimensionBits,
     machineBetheFlatIndexFixed, machineBetheFlatIndexCurrent,
@@ -225,7 +225,7 @@ def betheFlatIndexCanonicalWord {m : ℕ} (rowMode : Bool)
     (fixed current : Fin m) (y : Fin (m * m) → ℚ) :
     machineBetheFlatIndexColumnBits
         (betheFlatIndexCanonicalWord false fixed current y) =
-      (current.1 * m + fixed.1).bits := by
+      (current.val * m + fixed.val).bits := by
   simp [machineBetheFlatIndexColumnBits, machineBetheFlatIndexFixedBits,
     machineBetheFlatIndexCurrentBits, machineBetheFlatIndexDimensionBits,
     machineBetheFlatIndexFixed, machineBetheFlatIndexCurrent,
@@ -235,26 +235,26 @@ def betheFlatIndexCanonicalWord {m : ℕ} (rowMode : Bool)
 
 theorem bethe_flat_index_lt_word_length {m : ℕ} (rowMode : Bool)
     (fixed current : Fin m) (y : Fin (m * m) → ℚ) :
-    (if rowMode then fixed.1 * m + current.1
-      else current.1 * m + fixed.1) ≤
+    (if rowMode then fixed.val * m + current.val
+      else current.val * m + fixed.val) ≤
       (betheFlatIndexCanonicalWord rowMode fixed current y).length := by
-  have hidx : (if rowMode then fixed.1 * m + current.1
-      else current.1 * m + fixed.1) < m * m := by
+  have hidx : (if rowMode then fixed.val * m + current.val
+      else current.val * m + fixed.val) < m * m := by
     cases rowMode with
     | false =>
         simp only [Bool.false_eq_true, ite_false]
         calc
-          current.1 * m + fixed.1 < current.1 * m + m :=
+          current.val * m + fixed.val < current.val * m + m :=
             Nat.add_lt_add_left fixed.isLt _
-          _ = (current.1 + 1) * m := (Nat.succ_mul current.1 m).symm
+          _ = (current.val + 1) * m := (Nat.succ_mul current.val m).symm
           _ ≤ m * m := Nat.mul_le_mul_right m
             (Nat.succ_le_iff.mpr current.isLt)
     | true =>
         simp only [ite_true]
         calc
-          fixed.1 * m + current.1 < fixed.1 * m + m :=
+          fixed.val * m + current.val < fixed.val * m + m :=
             Nat.add_lt_add_left current.isLt _
-          _ = (fixed.1 + 1) * m := (Nat.succ_mul fixed.1 m).symm
+          _ = (fixed.val + 1) * m := (Nat.succ_mul fixed.val m).symm
           _ ≤ m * m := Nat.mul_le_mul_right m
             (Nat.succ_le_iff.mpr fixed.isLt)
   have hvector : m * m ≤ (rationalFiniteVectorCode y).length := by
@@ -273,8 +273,8 @@ theorem bethe_flat_index_lt_word_length {m : ℕ} (rowMode : Bool)
     machineBetheFlatIndexRuler
         (betheFlatIndexCanonicalWord rowMode fixed current y) =
       List.replicate
-        (if rowMode then fixed.1 * m + current.1
-          else current.1 * m + fixed.1) true := by
+        (if rowMode then fixed.val * m + current.val
+          else current.val * m + fixed.val) true := by
   rw [machineBetheFlatIndexRuler]
   cases rowMode with
   | false =>
@@ -324,43 +324,43 @@ theorem bethe_flat_index_lt_word_length {m : ℕ} (rowMode : Bool)
   cases rowMode with
   | false =>
       simp only [Bool.false_eq_true, ite_false, rationalFiniteVectorCode]
-      have hk : current.1 * m + fixed.1 < (List.ofFn y).length := by
+      have hk : current.val * m + fixed.val < (List.ofFn y).length := by
         simp only [List.length_ofFn]
         calc
-          current.1 * m + fixed.1 < current.1 * m + m :=
+          current.val * m + fixed.val < current.val * m + m :=
             Nat.add_lt_add_left fixed.isLt _
-          _ = (current.1 + 1) * m := (Nat.succ_mul current.1 m).symm
+          _ = (current.val + 1) * m := (Nat.succ_mul current.val m).symm
           _ ≤ m * m := Nat.mul_le_mul_right m
             (Nat.succ_le_iff.mpr current.isLt)
       rw [machineListIndex_binaryListCode rationalEntryBinaryCode
-        (List.ofFn y) (current.1 * m + fixed.1) hk,
+        (List.ofFn y) (current.val * m + fixed.val) hk,
         rawRatBinaryCode_rawRatOfRat]
       apply congrArg rationalEntryBinaryCode
       rw [List.getElem_ofFn]
       apply congrArg y
       apply Fin.ext
       simp only [finProdFinEquiv, Equiv.coe_fn_mk]
-      rw [Nat.mul_comm current.1 m]
+      rw [Nat.mul_comm current.val m]
       omega
   | true =>
       simp only [ite_true, rationalFiniteVectorCode]
-      have hk : fixed.1 * m + current.1 < (List.ofFn y).length := by
+      have hk : fixed.val * m + current.val < (List.ofFn y).length := by
         simp only [List.length_ofFn]
         calc
-          fixed.1 * m + current.1 < fixed.1 * m + m :=
+          fixed.val * m + current.val < fixed.val * m + m :=
             Nat.add_lt_add_left current.isLt _
-          _ = (fixed.1 + 1) * m := (Nat.succ_mul fixed.1 m).symm
+          _ = (fixed.val + 1) * m := (Nat.succ_mul fixed.val m).symm
           _ ≤ m * m := Nat.mul_le_mul_right m
             (Nat.succ_le_iff.mpr fixed.isLt)
       rw [machineListIndex_binaryListCode rationalEntryBinaryCode
-        (List.ofFn y) (fixed.1 * m + current.1) hk,
+        (List.ofFn y) (fixed.val * m + current.val) hk,
         rawRatBinaryCode_rawRatOfRat]
       apply congrArg rationalEntryBinaryCode
       rw [List.getElem_ofFn]
       apply congrArg y
       apply Fin.ext
       simp only [finProdFinEquiv, Equiv.coe_fn_mk]
-      rw [Nat.mul_comm fixed.1 m]
+      rw [Nat.mul_comm fixed.val m]
       omega
 
 /-! ## A bounded exact line-sum iteration -/
@@ -746,7 +746,7 @@ def machineBetheLineSumCanonicalWord {m : ℕ} (rowMode : Bool)
     (fixed : Fin m) (y : Fin (m * m) → ℚ) : List Bool :=
   pair [rowMode]
     (pair (List.replicate m true)
-      (pair (List.replicate fixed.1 true)
+      (pair (List.replicate fixed.val true)
         (rationalFiniteVectorCode y)))
 
 /-- List the free affine-coordinate values along the selected row or column. -/
@@ -930,7 +930,7 @@ def machineBetheLineSumSemanticState {m : ℕ} (rowMode : Bool)
     (rowMode : Bool) (fixed : Fin m) (y : Fin (m * m) → ℚ) :
     machineBetheLineSumFixed
         (machineBetheLineSumCanonicalWord rowMode fixed y) =
-      List.replicate fixed.1 true := by
+      List.replicate fixed.val true := by
   simp [machineBetheLineSumFixed, machineBetheLineSumRest,
     machineBetheLineSumCanonicalWord]
 

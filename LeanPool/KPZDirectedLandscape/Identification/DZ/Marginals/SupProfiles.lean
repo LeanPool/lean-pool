@@ -84,7 +84,7 @@ theorem forall_le_ereal_iff {κ : Type*} (G : κ → EReal) (b : κ → EReal) (
     (∀ k, G k ≤ b k) ↔ ∀ k : {k // b k ≠ ⊤}, G k ≤ ((b k).toReal : EReal) := by
   constructor
   · intro h k
-    rw [EReal.coe_toReal k.2 (hb k)]
+    rw [EReal.coe_toReal k.property (hb k)]
     exact h k
   · intro h k
     by_cases hk : b k = ⊤
@@ -102,8 +102,8 @@ theorem map_fwdSup_eq {μ ν : FieldLaw} (hμ : IsDLLaw μ) (hν : IsDLLaw ν) {
       (ν : Measure Field).map (fun K i => fwdSup D f s t hst K (y i)) := by
   refine map_eq_of_ereal_cdf _ _ (Measurable.of_eval fun i => measurable_fwdSup hD f s t hst _)
     fun J b hb => ?_
-  set a : {j : J // b j ≠ ⊤} → ℝ := fun j => y j.1
-  set c : {j : J // b j ≠ ⊤} → ℝ := fun j => (b j.1).toReal
+  set a : {j : J // b j ≠ ⊤} → ℝ := fun j => y j.val
+  set c : {j : J // b j ≠ ⊤} → ℝ := fun j => (b j.val).toReal
   have hset : {K : Field | ∀ j : J, fwdSup D f s t hst K (y j) ≤ b j} =
       sepEvent s t hst D (range a) f (fiberMin a c) := by
     ext K
@@ -126,8 +126,8 @@ theorem map_bwdSup_eq {μ ν : FieldLaw} (hμ : IsDLLaw μ) (hν : IsDLLaw ν) {
       (ν : Measure Field).map (fun K i => bwdSup E g s t hst K (x i)) := by
   refine map_eq_of_ereal_cdf _ _ (Measurable.of_eval fun i => measurable_bwdSup hE g s t hst _)
     fun J b hb => ?_
-  set a : {j : J // b j ≠ ⊤} → ℝ := fun j => x j.1
-  set c : {j : J // b j ≠ ⊤} → ℝ := fun j => (b j.1).toReal
+  set a : {j : J // b j ≠ ⊤} → ℝ := fun j => x j.val
+  set c : {j : J // b j ≠ ⊤} → ℝ := fun j => (b j.val).toReal
   have hset : {K : Field | ∀ j : J, bwdSup E g s t hst K (x j) ≤ b j} =
       sepEvent s t hst (range a) E (fun z => -fiberMin a c z) (fun w => -g w) := by
     ext K

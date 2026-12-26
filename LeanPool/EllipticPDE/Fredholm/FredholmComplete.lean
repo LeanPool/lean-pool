@@ -154,7 +154,7 @@ theorem isClosed_range_one_sub (hK : IsCompactOperator K) :
   set T : Nᗮ →L[ℝ] E := (1 - K : E →L[ℝ] E).comp Nᗮ.subtypeL with hT
   have hbT : ∀ x : Nᗮ, ‖x‖ ≤ c⁻¹ * ‖T x‖ := by
     intro x
-    have hx : c * ‖x‖ ≤ ‖T x‖ := hbdd (x : E) x.2
+    have hx : c * ‖x‖ ≤ ‖T x‖ := hbdd (x : E) x.property
     have h := mul_le_mul_of_nonneg_left hx (le_of_lt (inv_pos.mpr hc))
     rwa [← mul_assoc, inv_mul_cancel₀ hc.ne', one_mul] at h
   have hanti : AntilipschitzWith (c⁻¹).toNNReal T :=
@@ -712,7 +712,7 @@ theorem finrank_solSpaceStar_eq_finrank_solSpace (hK : IsCompactOperator (Op.opK
     have humem : u ∈ Op.solSpaceStar Ω := by
       rw [solSpaceStar, LinearMap.mem_ker, ContinuousLinearMap.coe_coe, hadjpt u, hu]
       have hw : ((1 - ContinuousLinearMap.adjoint (Op.opK Ω) : H01 Ω →L[ℝ] H01 Ω))
-          (↑w : H01 Ω) = 0 := LinearMap.mem_ker.mp w.2
+          (↑w : H01 Ω) = 0 := LinearMap.mem_ker.mp w.property
       exact hw
     refine ⟨⟨u, humem⟩, ?_⟩
     apply Subtype.coe_injective

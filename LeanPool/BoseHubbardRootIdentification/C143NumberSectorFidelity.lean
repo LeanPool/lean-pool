@@ -67,19 +67,19 @@ theorem decodeSector_coeff_same {m : ℕ} (x : SectorHilbert V m) (n : Sector V 
     normFactor n.val * (decodeSector x).coeff n.val = x n := by
   unfold decodeSector
   rw [MvPolynomial.coeff_sum, Finset.sum_eq_single n]
-  · simp only [MvPolynomial.coeff_smul, ket, MvPolynomial.coeff_monomial,
+  · simp only [AddMonoidAlgebra.coeff_smul_apply, ket, MvPolynomial.coeff_monomial,
       ite_true, smul_eq_mul]
     field_simp [normFactor_nonzero n.val]
   · intro k hk hkn
-    have hval : k.val ≠ n.val := fun h => hkn (Subtype.ext h)
+    have hval : n.val ≠ k.val := fun h => hkn (Subtype.ext h.symm)
     simp [ket, hval]
   · simp
 
 theorem decodeSector_coeff_other {m : ℕ} (x : SectorHilbert V m)
     (n : Occupation V) (hn : total n ≠ m) : (decodeSector x).coeff n = 0 := by
-  have hnot (k : Sector V m) : k.val ≠ n := by
+  have hnot (k : Sector V m) : n ≠ k.val := by
     intro h
-    exact hn (h ▸ k.property)
+    exact hn (h.symm ▸ k.property)
   simp [decodeSector, ket, hnot]
 
 /-- The exact sector is invariant under the actual polynomial Hamiltonian. -/
@@ -88,7 +88,7 @@ theorem hamiltonian_decodeSector_coeff_other {m : ℕ}
     (n : Occupation V) (hn : total n ≠ m) :
     (hamiltonian G (J : ℂ) (U : ℂ) (decodeSector x)).coeff n = 0 := by
   unfold decodeSector
-  simp only [map_sum, map_smul, MvPolynomial.coeff_sum, MvPolynomial.coeff_smul]
+  simp only [map_sum, map_smul, MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_smul_apply]
   apply Finset.sum_eq_zero
   intro k hk
   rw [hamiltonian_ket_coeff_zero G J U n k.val (by simpa [k.property] using hn), smul_zero]
@@ -107,7 +107,7 @@ theorem hamiltonian_decodeSector {m : ℕ} (G : SimpleGraph (Option V)) (J U : �
     rw [decodeSector_coeff_same (blockOperator m G J U x) ns]
     rw [blockOperator_apply]
     unfold decodeSector
-    simp only [map_sum, map_smul, MvPolynomial.coeff_sum, MvPolynomial.coeff_smul,
+    simp only [map_sum, map_smul, MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_smul_apply,
       Finset.mul_sum, smul_eq_mul]
     apply Finset.sum_congr rfl
     intro k hk

@@ -97,7 +97,7 @@ theorem isAddFundamentalDomain_rect (Γ : Submodule ℤ ℂ) {p : ℝ} (hp : 0 <
     · rw [hn']
       linarith [mul_lt_mul_of_pos_left (sub_lt_iff_lt_add.2 h2) hpb]
   · intro g' hg'
-    obtain ⟨m', n', hgg⟩ := (hmem g').1 g'.2
+    obtain ⟨m', n', hgg⟩ := (hmem g').1 g'.property
     rw [hvadd, hgg] at hg'
     simp only [mem_ofPred_eq] at hg'
     rw [hre, him] at hg'

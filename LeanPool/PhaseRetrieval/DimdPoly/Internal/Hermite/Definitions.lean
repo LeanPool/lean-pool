@@ -96,14 +96,14 @@ def Phi0Perp : Set (ℂ → ℂ) := {F | weightedInner F phi0 = 0}
 
 /-- A finite orthogonal Hermite perturbation `G_a = ∑ a_n Φ_{n+1}`. -/
 def hermiteSum {D : ℕ} (a : Fin D → ℂ) (z : ℂ) : ℂ :=
-  ∑ n : Fin D, a n * phi (n.1 + 1) z
+  ∑ n : Fin D, a n * phi (n.val + 1) z
 
 /-- The coefficient-side squared norm for a finite Hermite perturbation. -/
 def hermiteCoeffNormSq {D : ℕ} (a : Fin D → ℂ) : ℝ :=
   ∑ n : Fin D, ‖a n‖ ^ 2
 
 /-- The unit circle point of radius `r` and argument `t`. -/
-def circlePoint (r : ℝ) (t : Circle) : ℂ := (r : ℂ) * (fourier (1 : ℤ) t : ℂ)
+def circlePoint (r : ℝ) (t : Circle) : ℂ := (r : ℂ) * (AddCircle.fourier (1 : ℤ) t : ℂ)
 
 /-- The coefficient appearing in the circle reduction for `Φ_{n+1}`.
 
@@ -112,16 +112,16 @@ separately later on.
 -/
 def circleCoeff {D : ℕ} (a : Fin D → ℂ) (r : ℝ) (n : Fin D) : ℂ :=
   a n *
-    ((((r ^ n.1) * (r ^ 2 - ((n.1 + 1 : ℕ) : ℝ))) /
-        (r * Real.sqrt ((Nat.factorial (n.1 + 1) : ℕ) : ℝ)) : ℝ) : ℂ)
+    ((((r ^ n.val) * (r ^ 2 - ((n.val + 1 : ℕ) : ℝ))) /
+        (r * Real.sqrt ((Nat.factorial (n.val + 1) : ℕ) : ℝ)) : ℝ) : ℂ)
 
 /-- The positive-frequency trigonometric polynomial on the circle attached to `G_a`. -/
 def circlePolynomial {D : ℕ} (a : Fin D → ℂ) (r : ℝ) : Circle → ℂ :=
-  fun t => ∑ n : Fin D, circleCoeff a r n * fourier ((n.1 + 1 : ℕ) : ℤ) t
+  fun t => ∑ n : Fin D, circleCoeff a r n * AddCircle.fourier ((n.val + 1 : ℕ) : ℤ) t
 
 /-- A generic positive-frequency trigonometric polynomial. -/
 def positiveTrigonometricPolynomial (E : Finset ℕ) (c : ℕ → ℂ) : Circle → ℂ :=
-  fun t => Finset.sum E (fun n => c n * fourier (n : ℤ) t)
+  fun t => Finset.sum E (fun n => c n * AddCircle.fourier (n : ℤ) t)
 
 /-- Consecutive positive frequencies `[N, N + L - 1]`. -/
 def frequencyBand (N L : ℕ) : Finset ℕ := Finset.Icc N (N + L - 1)
@@ -158,13 +158,13 @@ def blockIndex (n : ℕ) : ℕ := Nat.sqrt n
 
 /-- The `ℓ`-th block of a finite Hermite perturbation. -/
 def blockPiece {D : ℕ} (a : Fin D → ℂ) (ℓ : ℕ) : ℂ → ℂ :=
-  fun z => ∑ n : Fin D, if blockIndex (n.1 + 1) = ℓ then a n * phi (n.1 + 1) z else 0
+  fun z => ∑ n : Fin D, if blockIndex (n.val + 1) = ℓ then a n * phi (n.val + 1) z else 0
 
 /-- The local part `V_j` built from blocks at distance at most `M` from `j`. -/
 def localPiece {D : ℕ} (a : Fin D → ℂ) (M j : ℕ) : ℂ → ℂ :=
   fun z =>
     ∑ n : Fin D,
-      if Nat.dist (blockIndex (n.1 + 1)) j ≤ M then a n * phi (n.1 + 1) z else 0
+      if Nat.dist (blockIndex (n.val + 1)) j ≤ M then a n * phi (n.val + 1) z else 0
 
 /-- The distant remainder `R_j = G - V_j`. -/
 def remainderPiece {D : ℕ} (a : Fin D → ℂ) (M j : ℕ) : ℂ → ℂ :=
@@ -172,7 +172,7 @@ def remainderPiece {D : ℕ} (a : Fin D → ℂ) (M j : ℕ) : ℂ → ℂ :=
 
 /-- The coefficient-side squared norm of one block. -/
 def blockCoeffNormSq {D : ℕ} (a : Fin D → ℂ) (ℓ : ℕ) : ℝ :=
-  ∑ n : Fin D, if blockIndex (n.1 + 1) = ℓ then ‖a n‖ ^ 2 else 0
+  ∑ n : Fin D, if blockIndex (n.val + 1) = ℓ then ‖a n‖ ^ 2 else 0
 
 /-- The formal Hermite expansion associated to a coefficient sequence. -/
 def h1Series (a : ℕ → ℂ) (z : ℂ) : ℂ := ∑' n : ℕ, a n * phi n z

@@ -402,7 +402,7 @@ lemma ncard_multiples_prod_le (A B : ℤ) (ℓ : ℕ) (hℓ : Nat.Prime ℓ) :
   have hℓpos : 0 < ℓ := hℓ.pos
   calc (Mℓ ×ˢ Mℓ).ncard = Mℓ.ncard * Mℓ.ncard := Set.ncard_prod
     _ = Mℓ.ncard ^ 2 := (sq Mℓ.ncard).symm
-    _ ≤ (L / ℓ + 1) ^ 2 := by apply pow_le_pow_left' (ncard_multiples_le A B ℓ hℓpos)
+    _ ≤ (L / ℓ + 1) ^ 2 := by apply pow_le_pow_left (ncard_multiples_le A B ℓ hℓpos)
 
 lemma non_coprime_ncard_le_sum (A B : ℤ) (hAB : A ≤ B) (B' : ℕ)
     (hB' : ∀ p : ℤ, A ≤ p → p ≤ B → ∀ ℓ : ℕ, Nat.Prime ℓ → (ℓ : ℤ) ∣ p → ℓ ≤ B') :
@@ -1346,12 +1346,12 @@ lemma nonunitBwd_nonunitFwd {p : ℕ} [hp : Fact (Nat.Prime p)] {k : ℕ} (hk : 
 lemma p_dvd_val_of_not_isUnit {p : ℕ} [hp : Fact (Nat.Prime p)] {k : ℕ}
     (a : ZMod (p ^ k)) (ha : ¬ IsUnit a) : p ∣ a.val := by
   by_contra h
-  have := Fact.mk hp.1
+  have := Fact.mk hp.out
   have h₁ : IsUnit (a : ZMod (p ^ k)) ↔ Nat.Coprime a.val (p ^ k) := by
     simp [← ZMod.isUnit_iff_coprime]
   have h₂ : ¬Nat.Coprime a.val (p ^ k) := by
     simp_all
-  have h₃ : Nat.Coprime (p : ℕ) a.val := hp.1.coprime_iff_not_dvd.mpr h
+  have h₃ : Nat.Coprime (p : ℕ) a.val := hp.out.coprime_iff_not_dvd.mpr h
   exact h₂ (h₃.pow_left k).symm
 
 lemma val_div_p_lt {p : ℕ} [hp : Fact (Nat.Prime p)] {k : ℕ} (hk : 0 < k)
@@ -6641,7 +6641,7 @@ lemma ordCompl_lt_of_dvd (n p : ℕ) (hn : 0 < n) (hp : Nat.Prime p) (hdvd : p �
     n / p ^ n.factorization p < n := by
   apply Nat.div_lt_self hn
   have hpos : 0 < n.factorization p := hp.factorization_pos_of_dvd (by omega) hdvd
-  exact one_lt_pow' hp.one_lt (by omega)
+  exact one_lt_pow hp.one_lt (by omega)
 
 lemma not_two_dvd_of_dvd_odd (n d : ℕ) (hodd : ¬ 2 ∣ n) (hdvd : d ∣ n) : ¬ 2 ∣ d := by
   intro h

@@ -119,7 +119,7 @@ theorem V_edge_cos (m : ℕ) {φ : ℝ} (hφ : Real.cos φ ≠ 0) :
       rw [← Complex.ofReal_cos]; exact_mod_cast hφ
     push_cast
     field_simp
-  rw [h1, mul_pow, ← Complex.exp_nat_mul, ← Complex.ofReal_pow, Complex.re_ofReal_mul]
+  rw [h1, mul_pow, ← Complex.exp_natCast_mul, ← Complex.ofReal_pow, Complex.re_ofReal_mul]
   have : (k m : ℂ) * ((φ : ℂ) * I) = (((k m : ℝ) * φ : ℝ) : ℂ) * I := by push_cast; ring
   rw [this, Complex.exp_ofReal_mul_I_re]
 

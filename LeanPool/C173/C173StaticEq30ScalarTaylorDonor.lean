@@ -60,7 +60,10 @@ theorem scalarKernel_taylor_error (G : PairGraph) {α κ T : ℝ}
   have hb : eLpNorm Actual p (Q.map B) ≤ ENNReal.ofReal (u^5)*E := by
     rw [eLpNorm_congr_ae hAE]
     exact hc
-  exact ⟨memLp_iff.2 (hb.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hE)),hb⟩
+  have hActual : MemLp Actual p (Q.map B) := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by exact_mod_cast hp)]
+    exact hb.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hE)
+  exact ⟨hActual, hb⟩
 
 /-- The fifth-order scalar donor bound for the actual Gibbs denominator.
 The polynomial is the spatially integrated Call 36 donor, not an

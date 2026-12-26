@@ -83,7 +83,7 @@ private theorem hseg :
     have hsEq : (↑(q.length - 1 : Nat) * (t : Real)) = (k + 1 : Nat) := by
       have hfloor : (⌊(↑(q.length - 1 : Nat) * (t : Real))⌋₊ : Real) ≤
           ↑(q.length - 1 : Nat) * (t : Real) :=
-        Nat.floor_le (by nlinarith [t.2.1])
+        Nat.floor_le (by nlinarith [t.property.1])
       apply le_antisymm
       · exact s2
       · simpa [hj'] using hfloor
@@ -121,13 +121,13 @@ private theorem hinterval :
   have hden : (0 : Real) < (p.length : Real) - 1 := by rw [← hncast]; exact hnR
   have hslo : (j : Real) ≤ s := Nat.floor_le (by
     dsimp [s]
-    nlinarith [t.2.1])
+    nlinarith [t.property.1])
   have hshi : s < (j : Real) + 1 := by
     dsimp [j, s]
     exact Nat.lt_floor_add_one _
   have hsn : s ≤ n := by
     dsimp [s]
-    nlinarith [t.2.2]
+    nlinarith [t.property.2]
   have hjle : j ≤ n := by exact_mod_cast (hslo.trans hsn)
   by_cases hjn : j = n
   · let k := n - 1
@@ -230,7 +230,7 @@ private theorem walk_continuous :
       change IsClosed ((fun t : Set.Icc (0 : Real) 1 => (t : Real)) ⁻¹'
         Set.Icc ((i.val : Real) / (p.length - 1))
           (((i.val + 1 : Nat) : Real) / (p.length - 1)))
-      exact isClosed_Icc.preimage continuous_subtype_val
+      exact isClosed_Icc.preimage continuous_subtypeVal
     have hcont (i : Fin (p.length - 1)) :
         ContinuousOn (P3776T1WalkMap p) (I i) := by
       let A := GaussianRealPoint (p.getD i.val 0)
@@ -240,7 +240,7 @@ private theorem walk_continuous :
             ((p.length - 1 : Nat) * (t : Real) - i.val) • B) := by
         have hc : Continuous (fun t : Set.Icc (0 : Real) 1 =>
             (p.length - 1 : Nat) * (t : Real) - i.val) :=
-          (continuous_const.mul continuous_subtype_val).sub continuous_const
+          (continuous_const.mul continuous_subtypeVal).sub continuous_const
         exact ((continuous_const.sub hc).smul continuous_const).add
           (hc.smul continuous_const)
       apply ha.continuousOn.congr
@@ -265,13 +265,13 @@ private theorem walk_continuous :
           exact hnR
         have hslo : (j : Real) ≤ s := Nat.floor_le (by
           dsimp [s]
-          nlinarith [t.2.1])
+          nlinarith [t.property.1])
         have hshi : s < (j : Real) + 1 := by
           dsimp [j, s]
           exact Nat.lt_floor_add_one _
         have hsn : s ≤ n := by
           dsimp [s]
-          nlinarith [t.2.2]
+          nlinarith [t.property.2]
         have hjle : j ≤ n := by exact_mod_cast (hslo.trans hsn)
         by_cases hjn : j = n
         · let k := n - 1
@@ -435,7 +435,8 @@ private theorem walk_reverse :
                   ∀ t : Set.Icc (0 : Real) 1,
                     P3776T1WalkMap p.reverse t =
                       P3776T1WalkMap p
-                        ⟨1 - (t : Real), by constructor <;> linarith [t.2.1, t.2.2]⟩ := by
+                        ⟨1 - (t : Real),
+                          by constructor <;> linarith [t.property.1, t.property.2]⟩ := by
   classical
   intro p hp hseg hlastD hinterval walk_start walk_end t
   by_cases hp1 : p.length = 1
@@ -445,7 +446,8 @@ private theorem walk_reverse :
       | cons a q => cases q with
         | nil => exact ⟨a, rfl⟩
         | cons b q => simp at hp1
-    let t' : Set.Icc (0 : Real) 1 := ⟨1 - (t : Real), by constructor <;> linarith [t.2.1, t.2.2]⟩
+    let t' : Set.Icc (0 : Real) 1 := ⟨1 - (t : Real),
+      by constructor <;> linarith [t.property.1, t.property.2]⟩
     simp [P3776T1WalkMap]
   · have hpLen : 0 < p.length := by cases p with | nil => contradiction | cons a q => simp
     have hn : 0 < p.length - 1 := by omega
@@ -462,7 +464,7 @@ private theorem walk_reverse :
       rw [← hncast]
       exact_mod_cast hn
     let t' : Set.Icc (0 : Real) 1 := ⟨1 - (t : Real), by
-      constructor <;> linarith [t.2.1, t.2.2]⟩
+      constructor <;> linarith [t.property.1, t.property.2]⟩
     have hrevlo : (k : Real) / (p.reverse.length - 1) ≤ (t : Real) := by
       simpa [List.length_reverse] using ht1
     have hrevhi : (t : Real) ≤ ((k + 1 : Nat) : Real) / (p.reverse.length - 1) := by
@@ -548,7 +550,8 @@ private theorem walk_translate :
                   (∀ t : Set.Icc (0 : Real) 1,
                       P3776T1WalkMap p.reverse t =
                         P3776T1WalkMap p
-                          ⟨1 - (t : Real), by constructor <;> linarith [t.2.1, t.2.2]⟩) →
+                          ⟨1 - (t : Real),
+                            by constructor <;> linarith [t.property.1, t.property.2]⟩) →
                     ∀ u : GaussianInt,
                       ∀ t : Set.Icc (0 : Real) 1,
                         P3776T1WalkMap (p.map fun z => z + u) t =
@@ -621,7 +624,8 @@ private theorem walk_contained :
                     (∀ t : Set.Icc (0 : Real) 1,
                         P3776T1WalkMap p.reverse t =
                           P3776T1WalkMap p
-                            ⟨1 - (t : Real), by constructor <;> linarith [t.2.1, t.2.2]⟩) →
+                            ⟨1 - (t : Real),
+                              by constructor <;> linarith [t.property.1, t.property.2]⟩) →
                       ∀ T : ProtoTile,
                         LatticeTile T →
                           (∀ z ∈ p, z ∈ FootprintVertices T) →
@@ -778,7 +782,8 @@ theorem P3776T1WalkMapProperties (p : List GaussianInt) (hp : p ≠ []) :
       GaussianRealPoint (p.getLast?.getD 0) ∧
     (∀ t : Set.Icc (0 : Real) 1,
       P3776T1WalkMap p.reverse t =
-        P3776T1WalkMap p ⟨1 - (t : Real), by constructor <;> linarith [t.2.1, t.2.2]⟩) ∧
+        P3776T1WalkMap p ⟨1 - (t : Real),
+          by constructor <;> linarith [t.property.1, t.property.2]⟩) ∧
     (∀ u : GaussianInt, ∀ t : Set.Icc (0 : Real) 1,
       P3776T1WalkMap (p.map (fun z => z + u)) t =
         P3776T1WalkMap p t + GaussianRealPoint u) ∧
@@ -815,7 +820,8 @@ theorem P3776T1WalkMapProperties (p : List GaussianInt) (hp : p ≠ []) :
       GaussianRealPoint (p.getLast?.getD 0) := WalkMapLemmas.walk_end p hp hseg hlastD walk_start
   have walk_reverse : (∀ t : Set.Icc (0 : Real) 1,
       P3776T1WalkMap p.reverse t =
-        P3776T1WalkMap p ⟨1 - (t : Real), by constructor <;> linarith [t.2.1, t.2.2]⟩) :=
+        P3776T1WalkMap p ⟨1 - (t : Real),
+          by constructor <;> linarith [t.property.1, t.property.2]⟩) :=
             WalkMapLemmas.walk_reverse p hp hseg hlastD hinterval walk_start
             walk_end
   have walk_translate : (∀ u : GaussianInt, ∀ t : Set.Icc (0 : Real) 1,

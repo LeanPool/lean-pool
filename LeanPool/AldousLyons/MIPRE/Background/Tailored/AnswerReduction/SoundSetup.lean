@@ -162,9 +162,9 @@ the role's codewords, as an answer pair the seeded test accepts. -/
 theorem arDt_role (r : Role) (y : V.Questions n) (x x' : LIDT.CL.Question (Fq t ht) (2 ^ j))
     {a b : Verifier.Answers B}
     (h : arDt d hM sel L hLM V n Cc hm B (arQr sel _ r y x) (arQr sel _ r y x') a b = true) :
-    LIDT.CL.accepts hM x x' (decAns t ht j d L r x.ty a.1)
-      (decAns t ht j d L r x'.ty b.1) = true := by
-  have h' := (accepts_iff t ht j d L _ sel hLM _ _ _ a.1 b.1).1 (of_decide_eq_true h)
+    LIDT.CL.accepts hM x x' (decAns t ht j d L r x.ty a.val)
+      (decAns t ht j d L r x'.ty b.val) = true := by
+  have h' := (accepts_iff t ht j d L _ sel hLM _ _ _ a.val b.val).1 (of_decide_eq_true h)
   have h1 := h'.2.2.1 r rfl rfl
   rw [ldQ_arQr, ldQ_arQr] at h1
   exact h1
@@ -178,8 +178,8 @@ oracle, the original player's question for an isolated player. -/
 def roleStrat (r : Role) (y : V.Questions n) :
     M.ProjStrat (LIDT.CL.clGame (F := Fq t ht) (m := 2 ^ j) (d := d)
       (ldc := (slotsOf L r).length) hM) :=
-  T.adapt _ (arQr sel _ r y) (arQr sel _ r y) (fun q a => decAns t ht j d L r q.ty a.1)
-    (fun q b => decAns t ht j d L r q.ty b.1)
+  T.adapt _ (arQr sel _ r y) (arQr sel _ r y) (fun q a => decAns t ht j d L r q.ty a.val)
+    (fun q b => decAns t ht j d L r q.ty b.val)
 
 /-- **The per-role failure** is at most the average of `T`'s failures at the typed questions of
 the test's samples. -/

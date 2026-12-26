@@ -241,16 +241,11 @@ theorem entryMatchTM_reachesIn_frame_internal {n : ℕ}
         (hdecodeParked i).1⟩)
       (by rw [hdecodeOutput]; exact houtput.read_ne_start)
       (by rw [hdecodeOutput]; exact houtput.1)
-  have htransitionInput : TM.transitionInput decodeDone.input =
-      decodeDone.input :=
-    TM.transitionInput_eq_self (by rw [hdecodeInput]; exact hinput.read_ne_start)
-  have htransitionWork :
-      (fun i => TM.transitionTape (decodeDone.work i)) = decodeDone.work := by
-    funext i
-    exact TM.transitionTape_eq_self (hdecodeParked i).read_ne_start
-  have htransitionOutput : TM.transitionTape decodeDone.output =
-      decodeDone.output :=
-    TM.transitionTape_eq_self
+  obtain ⟨htransitionInput, htransitionWork, htransitionOutput⟩ :=
+    TM.phaseTransition_eq_self_of_reads_ne_start
+      (inp := decodeDone.input) (out := decodeDone.output)
+      (by rw [hdecodeInput]; exact hinput.read_ne_start)
+      (fun i => (hdecodeParked i).read_ne_start)
       (by rw [hdecodeOutput]; exact houtput.read_ne_start)
   have hcompareReach' : compareTM.reachesIn compareTime
       { state := compareTM.qstart
@@ -280,6 +275,10 @@ theorem entryMatchTM_reachesIn_frame_internal {n : ℕ}
       entry.1.bits queryBits [decide (entry.1.bits = queryBits)]
       decodeDone.work compareDone.work hcompareAddress hcompareAddressHead
       hcompareQuery hcompareQueryHead hcompareResult hcompareFrame hdecodeParked
+  have hcompareFrameAt (index : Fin 9) (ha : index ≠ 1) (hq : index ≠ 7)
+      (hr : index ≠ 8) :
+      compareDone.work (tapes.idx index) = decodeDone.work (tapes.idx index) :=
+    hcompareFrame _ (tapes.ne ha) (tapes.ne hq) (tapes.ne hr)
   refine ⟨finalCfg, entryDecodeLinearTime entry.1 entry.2 + 1 + compareTime,
     ?_, ?_, ?_, hcompareInput.trans hdecodeInput, ?_, hcompareAddress,
     hcompareAddressHead, hcompareAddressStart, ?_, ?_, ?_,
@@ -293,48 +292,34 @@ theorem entryMatchTM_reachesIn_frame_internal {n : ℕ}
   · exact (TM.phase2Wrap_halted_iff decodeTM compareTM compareDone).2
       hcompareHalt
   · change (compareDone.work tapes.source).HasBinarySuffix rest
-    rw [hcompareFrame tapes.source
-      (by simpa using! tapes.ne (show (0 : Fin 9) ≠ 1 by decide))
-      (by simpa using! tapes.ne (show (0 : Fin 9) ≠ 7 by decide))
-      (by simpa using! tapes.ne (show (0 : Fin 9) ≠ 8 by decide))]
+    rw [show compareDone.work tapes.source = decodeDone.work tapes.source from
+      hcompareFrameAt 0 (by decide) (by decide) (by decide)]
     simpa using! hdecodeSource
   · change (compareDone.work tapes.value).HasBinaryPrefix entry.2.bits
-    rw [hcompareFrame tapes.value
-      (by simpa using! tapes.ne (show (2 : Fin 9) ≠ 1 by decide))
-      (by simpa using! tapes.ne (show (2 : Fin 9) ≠ 7 by decide))
-      (by simpa using! tapes.ne (show (2 : Fin 9) ≠ 8 by decide))]
+    rw [show compareDone.work tapes.value = decodeDone.work tapes.value from
+      hcompareFrameAt 2 (by decide) (by decide) (by decide)]
     simpa using! hdecodeValue
   · change (compareDone.work tapes.value).cells 0 = Γ.start
-    rw [hcompareFrame tapes.value
-      (by simpa using! tapes.ne (show (2 : Fin 9) ≠ 1 by decide))
-      (by simpa using! tapes.ne (show (2 : Fin 9) ≠ 7 by decide))
-      (by simpa using! tapes.ne (show (2 : Fin 9) ≠ 8 by decide))]
+    rw [show compareDone.work tapes.value = decodeDone.work tapes.value from
+      hcompareFrameAt 2 (by decide) (by decide) (by decide)]
     simpa using! hdecodeValueStart
   · change (compareDone.work tapes.addressCounter).HasBinaryPrefix
       (List.replicate (bitlen entry.1) true)
-    rw [hcompareFrame tapes.addressCounter
-      (by simpa using! tapes.ne (show (3 : Fin 9) ≠ 1 by decide))
-      (by simpa using! tapes.ne (show (3 : Fin 9) ≠ 7 by decide))
-      (by simpa using! tapes.ne (show (3 : Fin 9) ≠ 8 by decide))]
+    rw [show compareDone.work tapes.addressCounter = decodeDone.work tapes.addressCounter from
+      hcompareFrameAt 3 (by decide) (by decide) (by decide)]
     simpa using! hdecodeAddressCounter
   · change (compareDone.work tapes.addressWidth).HasBinaryNat 0
-    rw [hcompareFrame tapes.addressWidth
-      (by simpa using! tapes.ne (show (4 : Fin 9) ≠ 1 by decide))
-      (by simpa using! tapes.ne (show (4 : Fin 9) ≠ 7 by decide))
-      (by simpa using! tapes.ne (show (4 : Fin 9) ≠ 8 by decide))]
+    rw [show compareDone.work tapes.addressWidth = decodeDone.work tapes.addressWidth from
+      hcompareFrameAt 4 (by decide) (by decide) (by decide)]
     simpa using! hdecodeAddressWidth
   · change (compareDone.work tapes.valueCounter).HasBinaryPrefix
       (List.replicate (bitlen entry.2) true)
-    rw [hcompareFrame tapes.valueCounter
-      (by simpa using! tapes.ne (show (5 : Fin 9) ≠ 1 by decide))
-      (by simpa using! tapes.ne (show (5 : Fin 9) ≠ 7 by decide))
-      (by simpa using! tapes.ne (show (5 : Fin 9) ≠ 8 by decide))]
+    rw [show compareDone.work tapes.valueCounter = decodeDone.work tapes.valueCounter from
+      hcompareFrameAt 5 (by decide) (by decide) (by decide)]
     simpa using! hdecodeValueCounter
   · change (compareDone.work tapes.valueWidth).HasBinaryNat 0
-    rw [hcompareFrame tapes.valueWidth
-      (by simpa using! tapes.ne (show (6 : Fin 9) ≠ 1 by decide))
-      (by simpa using! tapes.ne (show (6 : Fin 9) ≠ 7 by decide))
-      (by simpa using! tapes.ne (show (6 : Fin 9) ≠ 8 by decide))]
+    rw [show compareDone.work tapes.valueWidth = decodeDone.work tapes.valueWidth from
+      hcompareFrameAt 6 (by decide) (by decide) (by decide)]
     simpa using! hdecodeValueWidth
   · intro i his hia hiv hiac hiaw hivc hivw hiq hir
     change compareDone.work i = work₀ i

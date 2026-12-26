@@ -112,7 +112,7 @@ lemma lemma2 [Module A G] (S : systemOfUnits p G s) (hs : S.IsFundamental)
         ← one_smul A (S.units i), hg, ← ha, ← Finsupp.linearCombination_single, ← map_add]
       congr 1
       ext j
-      rw [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+      rw [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
       have : i = j ↔ j ∉ Set.range (Fin.succAbove i) := by simp [@eq_comm _ i]
       split_ifs with hij
       · rw [Finsupp.mapDomain_of_notMem_range, zero_add, hij]
@@ -123,7 +123,7 @@ lemma lemma2 [Module A G] (S : systemOfUnits p G s) (hs : S.IsFundamental)
     have := S'.isMaximal p hp G hf
     suffices Submodule.span A (Set.range S.units) < Submodule.span A (Set.range S'.units) by
       exact (hs.maximal' _ _ _ S').not_gt <| AddSubgroup.index_strictAnti ‹_›
-    rw [IsConcreteLE.lt_iff_le_and_exists]
+    rw [lt_iff_le_and_exists_mem_notMem]
     constructor
     · rw [Submodule.span_le]
       rintro _ ⟨j, rfl⟩
@@ -145,7 +145,7 @@ lemma lemma2 [Module A G] (S : systemOfUnits p G s) (hs : S.IsFundamental)
       rw [← LinearMap.map_smul, ← sub_eq_zero,
         ← (Finsupp.linearCombination A S.units).map_sub] at hg
       have := DFunLike.congr_fun (linearIndependent_iff.mp S.linearIndependent _ hg) i
-      simp only [Finsupp.coe_sub, Finsupp.coe_smul, ha, Pi.sub_apply, Finsupp.coe_zero,
+      simp only [FunLike.coe_sub, FunLike.coe_smul, ha, Pi.sub_apply, FunLike.coe_zero,
         Pi.zero_apply, sub_eq_zero] at this
       exact CyclotomicIntegers.not_isUnit_one_sub_zeta p
         (IsUnit.of_mul_eq_one _ this)
@@ -518,19 +518,19 @@ lemma Hilbert92_aux1 (n : ℕ) (H : Fin n → Additive (𝓞 K)ˣ) (ν : (𝓞 k
     letI J : (𝓞 K)ˣ := (Additive.toMul (∑ i : Fin n, ι i • H i)) *
       (Units.map (algebraMap (𝓞 k) (𝓞 K)).toMonoidHom ν) ^ (-a)
     Algebra.norm k (S := K) ((J : (𝓞 K)ˣ) : K) = 1 := by
-  have hcoe : ((algebraMap (𝓞 K) K) ((algebraMap (𝓞 k) (𝓞 K)) ((ν ^ a)⁻¹).1)) =
-    algebraMap (𝓞 k) (𝓞 K) ((ν ^ a)⁻¹).1 := rfl
+  have hcoe : ((algebraMap (𝓞 K) K) ((algebraMap (𝓞 k) (𝓞 K)) ((ν ^ a)⁻¹).val)) =
+    algebraMap (𝓞 k) (𝓞 K) ((ν ^ a)⁻¹).val := rfl
   simp only [toMul_sum, toMul_zsmul, zpow_neg, Units.val_mul, Units.coe_prod, map_mul, map_prod,
     Units.coe_zpow, map_mul, map_prod, Algebra.norm_zpow]
   rw [← map_zpow, Units.coe_map_inv]
   simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass]
   have hcoe1 :
-      algebraMap (𝓞 k) k (((ν ^ p) ^ a)⁻¹).1 = ((((ν : 𝓞 k) : k) ^ p) ^ a)⁻¹ := by
-    change ((Units.map (algebraMap (𝓞 k) k : (𝓞 k) →* k)) _).1 = _
+      algebraMap (𝓞 k) k (((ν ^ p) ^ a)⁻¹).val = ((((ν : 𝓞 k) : k) ^ p) ^ a)⁻¹ := by
+    change ((Units.map (algebraMap (𝓞 k) k : (𝓞 k) →* k)) _).val = _
     simp
   have hcoe2 :
-      ((algebraMap (𝓞 k) (𝓞 K) ((ν ^ a)⁻¹).1 : 𝓞 K) : K) =
-        algebraMap k K ((ν ^ a)⁻¹).1 := rfl
+      ((algebraMap (𝓞 k) (𝓞 K) ((ν ^ a)⁻¹).val : 𝓞 K) : K) =
+        algebraMap k K ((ν ^ a)⁻¹).val := rfl
   rw [hcoe, hcoe2, Algebra.norm_algebraMap, hKL, ← map_pow,
     ← Units.val_pow_eq_pow_val, inv_pow, ← zpow_natCast, ← zpow_mul, mul_comm a, zpow_mul,
       zpow_natCast, hcoe1]
@@ -669,7 +669,7 @@ lemma h_exists' : ∃ (h : ℕ) (ν : (𝓞 k)ˣ), IsPrimitiveRoot (ν : k) (p ^
   obtain ⟨ν, hν⟩ := Subgroup.isCyclic_of_le this
   obtain ⟨⟨_, i, rfl⟩, hiν : (ν : (𝓞 k)ˣ) ^ (p ^ i) = 1⟩ := ν.prop
   obtain ⟨j, _, hj'⟩ := (Nat.dvd_prime_pow hp).mp (orderOf_dvd_of_pow_eq_one hiν)
-  refine ⟨j, ν, IsPrimitiveRoot.coe_coe_iff.mpr (hj' ▸ IsPrimitiveRoot.orderOf ν.1),
+  refine ⟨j, ν, IsPrimitiveRoot.coe_coe_iff.mpr (hj' ▸ IsPrimitiveRoot.orderOf ν.val),
     fun ε n hn ↦ ?_⟩
   let _ : Fintype (Units.torsion k) := Fintype.ofFinite _
   have : Fintype H := Set.fintypeSubset (NumberField.Units.torsion k) this

@@ -34,21 +34,21 @@ theorem cap_inside_id {T t : ℝ} (h : t ∈ Icc 0 T) : capTime T t=t := by
 
 /-- Extend the film's restriction to the window constantly at either endpoint. -/
 def clipRegular (T : ℝ) (T0 : 0 ≤ T) (f : Film) : Film :=
-  ⟨fun t=>f.1 (capTime T t),fun t=>by
+  ⟨fun t=>f.val (capTime T t),fun t=>by
     by_cases l : t<0
     · have c (s : ℝ) (h : s≤0) : capTime T s=0 := by
         simp [capTime,max_eq_left h,min_eq_right T0]
       exact ⟨⟨0,l,fun s _ hs=>by simp only [c s hs.le,c t l.le]⟩, t-1,by linarith,
-        f.1 0,fun s _ hs=>by simp only [c s (hs.trans l).le]⟩
+        f.val 0,fun s _ hs=>by simp only [c s (hs.trans l).le]⟩
     · have t0 : 0≤t := le_of_not_gt l
       by_cases r : T<t
       · have c (s : ℝ) (h : T≤s) : capTime T s=T :=
           min_eq_left (h.trans (le_max_right _ _))
         exact ⟨⟨t+1,by linarith,fun s ts _=>by simp only [c s (r.le.trans ts),c t r.le]⟩,
-          T,r,f.1 T,fun s hs _=>by simp only [c s hs.le]⟩
+          T,r,f.val T,fun s hs _=>by simp only [c s hs.le]⟩
       · have tt : t≤T := le_of_not_gt r
-        obtain ⟨⟨b,tb,rb⟩,a,at',v,av⟩:=f.2 t
-        have rr : ∃ b, t<b ∧ ∀ s,t≤s→s<b→f.1 (capTime T s)=f.1 (capTime T t) := by
+        obtain ⟨⟨b,tb,rb⟩,a,at',v,av⟩:=f.property t
+        have rr : ∃ b, t<b ∧ ∀ s,t≤s→s<b→f.val (capTime T s)=f.val (capTime T t) := by
           refine ⟨b,tb,fun s ts sb=>?_⟩
           rw [cap_inside_id ⟨t0,tt⟩]
           apply rb
@@ -57,11 +57,11 @@ def clipRegular (T : ℝ) (T0 : 0 ≤ T) (f : Film) : Film :=
         refine ⟨rr,?_⟩
         rcases t0.eq_or_lt with e|p
         · have et : t=0 := e.symm
-          refine ⟨-1,by linarith,f.1 0,fun s _ st=>?_⟩
+          refine ⟨-1,by linarith,f.val 0,fun s _ st=>?_⟩
           have s0 : s≤0 := by linarith
           simp [capTime,max_eq_left s0,min_eq_right T0]
         · refine ⟨max a 0,max_lt at' p,v,fun s ls st=>?_⟩
-          change f.1 (capTime T s)=v
+          change f.val (capTime T s)=v
           rw [cap_inside_id ⟨(le_max_right a 0).trans ls.le,st.le.trans tt⟩]
           exact av s ((le_max_left a 0).trans_lt ls) st⟩
 
@@ -69,13 +69,13 @@ theorem clipRegular_measurable (T : ℝ) (T0 : 0 ≤ T) : Measurable (clipRegula
   apply Measurable.subtype_mk
   apply Measurable.of_eval
   intro t
-  exact (measurable_pi_apply (capTime T t)).comp measurable_subtype_coe
+  exact (measurable_pi_apply (capTime T t)).comp measurable_subtypeVal
 
 /-- Read the Boolean film only at times in the closed observation window. -/
-def observeWindow (T : ℝ) (f : Film) : Icc (0:ℝ) T→Bool := fun t=>f.1 t
+def observeWindow (T : ℝ) (f : Film) : Icc (0:ℝ) T→Bool := fun t=>f.val t
 
 theorem observeWindow_measurable (T : ℝ) : Measurable (observeWindow T) :=
-  Measurable.of_eval fun t=>(measurable_pi_apply (t:ℝ)).comp measurable_subtype_coe
+  Measurable.of_eval fun t=>(measurable_pi_apply (t:ℝ)).comp measurable_subtypeVal
 
 /-- Extend a Boolean observation on the closed window by clamping times to its endpoints. -/
 def extendWindow (T : ℝ) (T0 : 0 ≤ T) (m : Icc (0 : ℝ) T → Bool) (t : ℝ) : Bool :=
@@ -86,7 +86,7 @@ theorem extendWindow_measurable (T : ℝ) (T0 : 0 ≤ T) : Measurable (extendWin
 
 theorem playback_window_extends {T : ℝ} (T0 : 0 ≤ T) (p : GridWord × Epochs)
     (g : strictEpochs T p.2) :
-    (playbackLine T p).1=extendWindow T T0 (observeWindow T (playbackLine T p)) := by
+    (playbackLine T p).val=extendWindow T T0 (observeWindow T (playbackLine T p)) := by
   funext t
   change p.1 (ticks T t p.2)=p.1 (ticks T (capTime T t) p.2)
   apply congrArg (fun n : ℕ=>p.1 n)
@@ -111,7 +111,7 @@ theorem measured_regular_window_eq (P : Measure GridWord)
   apply regular_law_ext
   have left : (U.map (playbackLine T)).map Subtype.val=
       (U.map (W ∘ playbackLine T)).map (extendWindow T T0.le) := by
-    rw [Measure.map_map measurable_subtype_coe (playbackLine_measurable T),
+    rw [Measure.map_map measurable_subtypeVal (playbackLine_measurable T),
       Measure.map_map (extendWindow_measurable T _) ((observeWindow_measurable T).comp
         (playbackLine_measurable T))]
     apply Measure.map_congr
@@ -119,7 +119,7 @@ theorem measured_regular_window_eq (P : Measure GridWord)
       (strict_epoch_ae T0 (T/h).toNNReal)] with p pp
     exact playback_window_extends T0.le p pp
   rw [left,E,Measure.map_map (extendWindow_measurable T _) (observeWindow_measurable T),
-    Measure.map_map measurable_subtype_coe (clipRegular_measurable T _)]
+    Measure.map_map measurable_subtypeVal (clipRegular_measurable T _)]
   rfl
 
 section Native
@@ -127,8 +127,8 @@ variable {X : Type*} [Fintype X] [DecidableEq X] [MeasurableSpace X] [Measurable
 
 /-- Apply the Boolean observation map to the states of a regular path. -/
 def colorFilm (d : X → Bool) (f : RegularPath X) : Film :=
-  ⟨d ∘ f.1,fun t=>by
-    obtain ⟨⟨b,tb,rb⟩,a,at',x,hx⟩:=f.2 t
+  ⟨d ∘ f.val,fun t=>by
+    obtain ⟨⟨b,tb,rb⟩,a,at',x,hx⟩:=f.property t
     exact ⟨⟨b,tb,fun s ts sb=>congrArg d (rb s ts sb)⟩,a,at',d x,fun s as' st=>congrArg d
       (hx s as' st)⟩⟩
 
@@ -139,7 +139,7 @@ theorem colorFilm_measurable [Finite X] (d : X → Bool) : Measurable (colorFilm
   let := Fintype.ofFinite X
   exact
     (Measurable.of_eval fun t=>(measurable_of_countable d).comp
-        ((measurable_pi_apply t).comp measurable_subtype_coe)).subtype_mk
+        ((measurable_pi_apply t).comp measurable_subtypeVal)).subtype_mk
 
 /-- Observe a path through the Boolean gate at integer multiples of the sampling step. -/
 def rivalGridWord (d : X → Bool) (h : ℝ) (f : ℝ → X) : GridWord := fun j=>d (f ((j:ℝ)*h))
@@ -166,7 +166,7 @@ theorem native_proxy_regular_box (C : Rival X) (d : X → Bool) (P : Measure (�
   let _ : IsProbabilityMeasure G := (Measure.isProbabilityMeasure_map_iff
     (rivalGridWord_measurable d h).aemeasurable).mpr inferInstance
   let _ : IsProbabilityMeasure W := (Measure.isProbabilityMeasure_map_iff
-    measurable_subtype_coe.aemeasurable).mpr inferInstance
+    measurable_subtypeVal.aemeasurable).mpr inferInstance
   apply measured_regular_window_eq G (Q.map (colorFilm d)) T0
   let pNat (x : GridWord) (j : ℕ) := x j
   have mN : Measurable pNat := Measurable.of_eval fun j=>measurable_pi_apply (j:ℤ)
@@ -181,7 +181,7 @@ theorem native_proxy_regular_box (C : Rival X) (d : X → Bool) (P : Measure (�
     rfl
   rw [L,U12B139.observed_native_playback C d P W lp h0 lq T0,
     Measure.map_map (observeWindow_measurable _) (colorFilm_measurable _),
-    Measure.map_map (readWindow_meas _ _ _ ) measurable_subtype_coe]
+    Measure.map_map (readWindow_meas _ _ _ ) measurable_subtypeVal]
   congr 1
   funext f t
   simp [readWindow,observeWindow,colorFilm]

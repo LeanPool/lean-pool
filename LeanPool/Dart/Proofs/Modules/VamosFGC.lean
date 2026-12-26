@@ -153,7 +153,7 @@ theorem exists_surjective_toQuotient {M : Type u} [AddCommGroup M] [Module R M] 
   intro y
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective y
   refine ⟨f r, ?_⟩
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [show (f.quotKerEquivOfSurjective hfsurj).symm (f r) =
       Submodule.Quotient.mk r from ?_]
   · rfl

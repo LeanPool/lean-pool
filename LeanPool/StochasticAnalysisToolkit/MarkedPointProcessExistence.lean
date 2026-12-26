@@ -79,7 +79,7 @@ theorem measurable_seqMark (n : ℕ) : Measurable (seqMark (E := E) n) :=
 
 /-- Reading a path indexed by `Finset.Iic n` as a history `Fin (n + 1) → [0, ∞] × E`. -/
 def iicToFin (n : ℕ) (u : (i : Finset.Iic n) → ℝ≥0∞ × E) : Fin (n + 1) → ℝ≥0∞ × E :=
-  fun i => u ⟨i, Finset.mem_Iic.2 (Nat.lt_succ_iff.1 i.2)⟩
+  fun i => u ⟨i, Finset.mem_Iic.2 (Nat.lt_succ_iff.1 i.isLt)⟩
 
 theorem measurable_iicToFin (n : ℕ) : Measurable (iicToFin (E := E) n) :=
   Measurable.of_eval fun _ => measurable_pi_apply _

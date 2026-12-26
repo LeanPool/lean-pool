@@ -130,7 +130,7 @@ private lemma closedFormCoefficientMatrix_mulVec {R : Type*} [CommRing R] (d : �
     (v : ClosedFormColumns d → R) :
     closedFormCoefficientMatrix d f *ᵥ v =
       bivariateCoefficients R (closedFormOperator f (closedFormPair R d v)) := by
-  exact congrArg (fun u => u v) (Matrix.toLin'_toMatrix' _)
+  exact congrArg (fun u => u v) (LinearMap.mulVecLin_toMatrix' _)
 
 /-- Matrix kernel membership is precisely the polynomial closed-form equation. -/
 theorem closedFormCoefficientMatrix_kernel {R : Type*} [CommRing R] (d : ℕ) (f : R[X][X])

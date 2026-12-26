@@ -140,7 +140,7 @@ theorem extended_successor_record_lengths (P : ProvParams) (Mn : SuccMenu)
   obtain ⟨hprov, _⟩ := hall v u γ
   rw [hT.2.2.1, hprov] at hbe
   rw [hT.2.2.2.1, hprov]
-  generalize (e v u γ).1 = src at hbe ⊢
+  generalize (e v u γ).val = src at hbe ⊢
   cases src with
   | copyDir t v₀ u₀ γ₀ =>
     simp only [SuccSource.prov] at hbe ⊢
@@ -187,7 +187,7 @@ theorem extended_successor_kernel_regularizers (P : ProvParams) (Mn : SuccMenu)
     kernel_regularizer_of_scalar (F := hr r) φ₀ hφ₀ (freshK (G.level - 1)) hfresh
   have hkeys := actual_successor_kernel_key_property P Mn G G' hs Q hOld hFresh
   intro v u γ
-  exact hkeys v u γ u.1.root
+  exact hkeys v u γ u.val.root
 end
 
 /-! The actual flux of arbitrary supplied higher Sobolev inputs exists at every time.
@@ -213,10 +213,10 @@ def gradeRowSuppliedFluxTerm
     (Z : ∀ i j (γ : Γ i j), TorusHk (k + Dm - 1) (G i j γ))
     (i j : ι) (γ : Γ i j) (d : ↥(Finset.Icc 2 Dm)) :
     TorusHk k (PiLp 2 (fun _ : Fin 2 => h i)) :=
-  torusKernelFluxTerm (m := d.1 - 2) (r := d.1 - 1)
-    (by have := Finset.mem_Icc.1 d.2; omega) ρ P.radius_pos a b
+  torusKernelFluxTerm (m := d.val - 2) (r := d.val - 1)
+    (by have := Finset.mem_Icc.1 d.property; omega) ρ P.radius_pos a b
     (P.B i j γ d) (P.hB_fin i j γ d) t ht (P.hB_smooth i j γ d t ht) (P.hB_per i j γ d t ht)
-    (truncateTorusHk (by have := Finset.mem_Icc.1 d.2; omega) (Z i j γ))
+    (truncateTorusHk (by have := Finset.mem_Icc.1 d.property; omega) (Z i j γ))
 
 /-- The supplied action realizes exactly its raw coefficient/jet expression at every time. -/
 theorem grade_row_supplied_flux_term_raw
@@ -226,18 +226,19 @@ theorem grade_row_supplied_flux_term_raw
     (i j : ι) (γ : Γ i j) (d : ↥(Finset.Icc 2 Dm)) :
     (gradeRowSuppliedFluxTerm P t ht Z i j γ d).toFunction.jet (valueIndex2 k)
       =ᵐ[volume.restrict AVenhance.unitCube] fun x =>
-        P.B i j γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          (Z i j γ).toFunction.jet ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) :=
+        P.B i j γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+          (Z i j γ).toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩,
+            word⟩ x) :=
             by
-  have hd := Finset.mem_Icc.1 d.2
-  have hr : d.1 - 1 = (d.1 - 2) + 1 := by omega
-  have hlow : k + ((d.1 - 2) + 1) ≤ k + Dm - 1 := by omega
+  have hd := Finset.mem_Icc.1 d.property
+  have hr : d.val - 1 = (d.val - 2) + 1 := by omega
+  have hlow : k + ((d.val - 2) + 1) ≤ k + Dm - 1 := by omega
   have hb := torusKernelFluxTerm_base_ae hr ρ P.radius_pos a b (P.B i j γ d)
     (P.hB_fin i j γ d) t ht (P.hB_smooth i j γ d t ht) (P.hB_per i j γ d t ht)
     (truncateTorusHk hlow (Z i j γ))
-  have hj : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ word : DerivativeWord2 (d.1 - 1),
-      (truncateTorusHk hlow (Z i j γ)).toFunction.jet ⟨⟨d.1 - 1, by omega⟩, word⟩ x =
-      (Z i j γ).toFunction.jet ⟨⟨d.1 - 1, by omega⟩, word⟩ x :=
+  have hj : ∀ᵐ x ∂volume.restrict AVenhance.unitCube, ∀ word : DerivativeWord2 (d.val - 1),
+      (truncateTorusHk hlow (Z i j γ)).toFunction.jet ⟨⟨d.val - 1, by omega⟩, word⟩ x =
+      (Z i j γ).toFunction.jet ⟨⟨d.val - 1, by omega⟩, word⟩ x :=
     ae_all_iff.mpr fun word => truncateTorusHk_toFunction_jet_ae hlow (Z i j γ) _
   filter_upwards [hb, hj] with x hx hjx
   exact hx.trans (congrArg (P.B i j γ d t x) (PiLp.ext fun word => hjx word))
@@ -258,9 +259,9 @@ theorem grade_row_supplied_flux_raw
     (i : ι) (t : ℝ) (ht : t ∈ Set.Icc a b) :
     (gradeRowSuppliedFlux P Z i t).toFunction.jet (valueIndex2 k)
       =ᵐ[volume.restrict AVenhance.unitCube] fun x =>
-        ∑ j, ∑ γ, ∑ d, P.B i j γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        ∑ j, ∑ γ, ∑ d, P.B i j γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (Z i j γ t).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
   classical
   unfold gradeRowSuppliedFlux
   simp only [Set.projIcc_of_mem P.htime ht]

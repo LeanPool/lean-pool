@@ -87,7 +87,7 @@ theorem exists_grade_eq_leadingGrade {x : DirectSum ι A} (hx : x ≠ 0) :
     ∃ m : ι, leadingGrade A x = m ∧ x m ≠ 0 := by
   classical
   have hs : x.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty]
     intro hs
     apply hx
     apply DirectSum.ext

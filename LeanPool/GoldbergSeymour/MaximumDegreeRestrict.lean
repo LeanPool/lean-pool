@@ -29,10 +29,10 @@ theorem MaximumDegreeRestrict {V E : Type*} [Fintype V] [Fintype E]
   unfold MaximumDegree
   have degree_le (v : V) : Degree (RestrictEdges G F) v ≤ Degree G v := by
     unfold Degree
-    apply Finset.card_le_card_of_injOn (fun e : {e // e ∈ F} => e.1)
+    apply Finset.card_le_card_of_injOn (fun e : {e // e ∈ F} => e.val)
     · intro e he
       have filtered := Finset.mem_filter.mp he
-      have incident : v ∈ G.ends e.1 := by
+      have incident : v ∈ G.ends e.val := by
         simpa [Incident, RestrictEdges] using filtered.2
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, incident⟩
     · intro a ha b hb hab

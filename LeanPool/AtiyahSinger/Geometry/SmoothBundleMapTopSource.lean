@@ -37,7 +37,7 @@ def diffeomorphFromTop
   invFun y := ⟨e.symm y, Set.mem_univ _⟩
   left_inv x := Subtype.ext (e.symm_apply_apply x.val)
   right_inv y := e.apply_symm_apply y
-  contMDiff_toFun := e.contMDiff.comp contMDiff_subtype_val
+  contMDiff_toFun := e.contMDiff.comp contMDiff_subtypeVal
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp e.symm.contMDiff
 
 /-- Full-source restriction preserves the original native smooth fiber map. -/
@@ -60,7 +60,7 @@ theorem IsSmoothBundleMap.fromTop
   let i : C((⊤ : Opens O), O) := ContinuousMap.subtypeVal ((⊤ : Opens O) : Set O)
   let : MemTrivializationAtlas (t.pullback p) := ⟨t, ht, rfl⟩
   have hs := (ha d (t.pullback p) j).comp
-    (contMDiff_subtype_val (U := (⊤ : Opens O))).contMDiffOn (fun x hx ↦ hx)
+    (contMDiff_subtypeVal (U := (⊤ : Opens O))).contMDiffOn (fun x hx ↦ hx)
   apply hs.congr
   intro x hx
   have hdv : (d.pullback i).symmL ℂ x (EuclideanSpace.single j 1) =

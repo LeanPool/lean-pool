@@ -76,7 +76,7 @@ def ofCircle (n : ℕ) : C(Circle, PolygonCell n) where
   toFun z := ⟨z, by
     rw [Metric.mem_closedBall]
     exact z.property.le⟩
-  continuous_toFun := continuous_induced_rng.2 continuous_subtype_val
+  continuous_toFun := continuous_induced_rng.2 continuous_subtypeVal
 
 /-- The angle swept out by side `i` at parameter `t`. -/
 noncomputable def sideAngle {n : ℕ} (i : Fin n) (t : unitInterval) : ℝ :=

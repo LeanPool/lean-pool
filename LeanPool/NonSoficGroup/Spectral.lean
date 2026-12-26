@@ -1953,12 +1953,12 @@ private def UnitaryRepresentation.toRepresentation
   toFun g := (π g).toLinearEquiv.toLinearMap
   map_one' := by
     ext x
-    simp only [map_one, LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv,
+    simp only [map_one, LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv,
       LinearIsometryEquiv.coe_one,
       id_eq, one_apply_eq_self]
   map_mul' g h := by
     ext x
-    simp only [map_mul, LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv,
+    simp only [map_mul, LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv,
       LinearIsometryEquiv.coe_mul,
       Function.comp_apply, mul_apply_eq_comp]
 
@@ -2081,7 +2081,7 @@ private theorem unitaryFixedSubmodule_map_of_centralizes
         _ = π g⁻¹ (π (k : G) z) := by simp only [map_mul, map_inv, LinearIsometryEquiv.coe_mul,
           LinearIsometryEquiv.coe_inv, Function.comp_apply]
         _ = π g⁻¹ z := by rw [hk]
-    · simp only [map_inv, LinearIsometryEquiv.coe_inv, LinearEquiv.coe_coe,
+    · simp only [map_inv, LinearIsometryEquiv.coe_inv, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.coe_toLinearEquiv,
         LinearIsometryEquiv.apply_symm_apply]
 
@@ -4350,19 +4350,19 @@ private theorem exists_permutation_extending_matchedFiberEdges
       ∀ z ∈ matchedFiberEdges U, p z.1 = z.2 := by
   classical
   let A := {z : V × V // z ∈ matchedFiberEdges U}
-  let f : A → V := fun z => z.1.1
-  let g : A → V := fun z => z.1.2
+  let f : A → V := fun z => z.val.1
+  let g : A → V := fun z => z.val.2
   have hf : Function.Injective f := by
     intro z w h
     have hz := Finset.mem_filter.mp z.property
     have hw := Finset.mem_filter.mp w.property
     have hcard :
-        (U.filter fun t => t.1 = z.1.1).card ≤ 1 := by
-      have heq : firstMultiplicity U z.1.1 = 1 := hz.2.1
+        (U.filter fun t => t.1 = z.val.1).card ≤ 1 := by
+      have heq : firstMultiplicity U z.val.1 = 1 := hz.2.1
       simpa only [ge_iff_le, firstMultiplicity, firstFiber] using Nat.le_of_eq heq
-    have hzmem : z.1 ∈ U.filter fun t => t.1 = z.1.1 :=
+    have hzmem : z.val ∈ U.filter fun t => t.1 = z.val.1 :=
       Finset.mem_filter.mpr ⟨hz.1, rfl⟩
-    have hwmem : w.1 ∈ U.filter fun t => t.1 = z.1.1 := by
+    have hwmem : w.val ∈ U.filter fun t => t.1 = z.val.1 := by
       apply Finset.mem_filter.mpr
       refine ⟨hw.1, ?_⟩
       exact h.symm
@@ -4373,12 +4373,12 @@ private theorem exists_permutation_extending_matchedFiberEdges
     have hz := Finset.mem_filter.mp z.property
     have hw := Finset.mem_filter.mp w.property
     have hcard :
-        (U.filter fun t => t.2 = z.1.2).card ≤ 1 := by
-      have heq : secondMultiplicity U z.1.2 = 1 := hz.2.2
+        (U.filter fun t => t.2 = z.val.2).card ≤ 1 := by
+      have heq : secondMultiplicity U z.val.2 = 1 := hz.2.2
       simpa only [ge_iff_le, secondMultiplicity, secondFiber] using Nat.le_of_eq heq
-    have hzmem : z.1 ∈ U.filter fun t => t.2 = z.1.2 :=
+    have hzmem : z.val ∈ U.filter fun t => t.2 = z.val.2 :=
       Finset.mem_filter.mpr ⟨hz.1, rfl⟩
-    have hwmem : w.1 ∈ U.filter fun t => t.2 = z.1.2 := by
+    have hwmem : w.val ∈ U.filter fun t => t.2 = z.val.2 := by
       apply Finset.mem_filter.mpr
       refine ⟨hw.1, ?_⟩
       exact h.symm
@@ -5399,7 +5399,7 @@ private theorem exists_hyperfilter_gram_limit_of_pointwise_bound
       Tendsto
         (fun z : Metric.closedBall (0 : ℂ) (B i * B j) => (z : ℂ))
         (𝓝 (L (i, j))) (𝓝 (L (i, j) : ℂ)) :=
-    continuous_subtype_val.tendsto (L (i, j))
+    continuous_subtypeVal.tendsto (L (i, j))
   have hcomp := hval.comp (heval.comp hu)
   change Tendsto (fun n => ⟪v n i, v n j⟫_ℂ)
     (Filter.hyperfilter ℕ) (𝓝 (L (i, j) : ℂ)) at hcomp
@@ -6755,7 +6755,7 @@ private theorem permutationMarkovLinear_apply
     {ι V : Type*} [Fintype ι] [Fintype V]
     (p : ι → Equiv.Perm V) (x : EuclideanSpace ℂ V) :
     permutationMarkovLinear p x = permutationMarkov p x := by
-  simp only [permutationMarkovLinear, LinearMap.smul_apply, LinearMap.coe_sum, LinearEquiv.coe_coe,
+  simp only [permutationMarkovLinear, LinearMap.smul_apply, LinearMap.coe_sum, LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_toLinearEquiv, Finset.sum_apply, permutationMarkov]
 
 private theorem permutationMarkovLinear_pow_apply
@@ -6977,7 +6977,7 @@ private theorem representationFamilyMarkovLinear_subtype_apply
       unitaryFinsetMarkov π S x := by
   simp only [representationFamilyMarkovLinear, Fintype.card_coe, Finset.univ_eq_attach,
     LinearMap.smul_apply,
-    LinearMap.coe_sum, LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv, Finset.sum_apply,
+    LinearMap.coe_sum, LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv, Finset.sum_apply,
     unitaryFinsetMarkov, ← Finset.sum_coe_sort S]
 
 private theorem representationFamilyMarkovLinear_subtype_pow_apply
@@ -7007,7 +7007,7 @@ private theorem representationFamilyMarkovLinear_pair_of_equivariant
       pairedWordAverage s v 1 q := by
   rcases q with ⟨g, h⟩
   simp only [representationFamilyMarkovLinear, LinearMap.smul_apply, LinearMap.coe_sum,
-    LinearEquiv.coe_coe,
+    LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_toLinearEquiv, Finset.sum_apply, hequivariant, pairedWordAverage]
 
 private theorem linear_pairedWordAverage_pow
@@ -8818,7 +8818,7 @@ private noncomputable def completeCleanFinpartition
     rcases Finset.mem_union.mp hempty with hclean | hbad
     · exact P.empty_notMem_parts hclean
     · obtain ⟨x, _, hx⟩ := Finpartition.mem_bot_iff.mp hbad
-      simp only [Finset.singleton_ne_empty] at hx
+      simp only [Finset.singleton_nonempty] at hx
 
 @[simp]
 private theorem completeCleanFinpartition_parts

@@ -966,7 +966,7 @@ private theorem hcenterS3 :
           (alignB 2 false).2.1 he]
       · have hne : (cert.S 2 false).cells.Nonempty := by
           rw [← (alignB 2 false).1]
-          exact Finset.nonempty_iff_ne_empty.mpr he
+          exact Finset.ne_empty_iff_nonempty.symm.mpr he
         simp [TileCentroid, (alignB 2 false).1, hne]
     have hc'' : TileCentroid (cert.S 2 false) - TileCentroid B =
         (if false = true then (1 : Real) else -1) •
@@ -1226,7 +1226,7 @@ private theorem hcenterQ3 :
           (alignA 2 true).2.1 he]
       · have hne : (cert.Q 2 true).cells.Nonempty := by
           rw [← (alignA 2 true).1]
-          exact Finset.nonempty_iff_ne_empty.mpr he
+          exact Finset.ne_empty_iff_nonempty.symm.mpr he
         simp [TileCentroid, (alignA 2 true).1, hne]
     have hc'' : TileCentroid (cert.Q 2 true) - TileCentroid A =
         (1 / 2 : Real) • (GaussianRealPoint x2v -

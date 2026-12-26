@@ -355,13 +355,13 @@ theorem setting_window_inverse_clamped_source_metric_difference_bound (p q sZ δ
     rw [Set.projIcc_of_mem P.window ht]
   have htrans : IsTransverseOn par (Icc a b) F := by
     intro t _ X z s
-    exact hft _ (Set.projIcc a b P.window t).2 X z s
+    exact hft _ (Set.projIcc a b P.window t).property X z s
   exact setting_window_inverse_uniform_metric_difference_bound P p q sZ δ r j hp hq hr hj
     g hg CGI hGI F c ci hlocal hlocali
-    (fun t _ => hf _ (Set.projIcc a b P.window t).2) htrans hfm
-    (fun t _ X n z => hper _ (Set.projIcc a b P.window t).2 X n z)
-    (fun t _ X => hcenter _ (Set.projIcc a b P.window t).2 X) C hC
-    (fun r hr j hj t _ X z => hfb r hr j hj _ (Set.projIcc a b P.window t).2 X z) t ht X z
+    (fun t _ => hf _ (Set.projIcc a b P.window t).property) htrans hfm
+    (fun t _ X n z => hper _ (Set.projIcc a b P.window t).property X n z)
+    (fun t _ X => hcenter _ (Set.projIcc a b P.window t).property X) C hC
+    (fun r hr j hj t _ X z => hfb r hr j hj _ (Set.projIcc a b P.window t).property X z) t ht X z
 end
 
 end AVRegularity.CycleComparison.Lift

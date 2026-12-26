@@ -677,12 +677,12 @@ private theorem hconstOn :
   have hf : IsLocallyConstant f := by
     rw [IsLocallyConstant.iff_exists_open]
     intro z
-    obtain ⟨ρ, hρ, hstable⟩ := hlocal z.1 (hSC z.1 z.2)
-    let U : Set S := Subtype.val ⁻¹' Metric.ball z.1 ρ
-    refine ⟨U, Metric.isOpen_ball.preimage continuous_subtype_val, ?_, ?_⟩
+    obtain ⟨ρ, hρ, hstable⟩ := hlocal z.val (hSC z.val z.property)
+    let U : Set S := Subtype.val ⁻¹' Metric.ball z.val ρ
+    refine ⟨U, Metric.isOpen_ball.preimage continuous_subtypeVal, ?_, ?_⟩
     · exact Metric.mem_ball_self hρ
     · intro z' hz'
-      have hzball : (z' : Real × Real) ∈ Metric.ball z.1 ρ := hz'
+      have hzball : (z' : Real × Real) ∈ Metric.ball z.val ρ := hz'
       have hsame := (hstable z' hzball).2
       have hbool : decide ((z' : Real × Real) ∈ O) = decide ((z : Real × Real) ∈ O) := by
         by_cases hzO : (z' : Real × Real) ∈ O
@@ -3108,8 +3108,7 @@ theorem P3597T1VertexSectors {n : Nat} (p : P3381T1PolygonBoundary n)
   have hb : b ≠ 0 := sub_ne_zero.mpr hprevVertex
   let cross (u z : Real × Real) : Real := u.1 * z.2 - u.2 * z.1
   have hcrossLinear := VertexSectorDetails.hcrossLinear
-  have hcrosszero : ∀ x z : Real × Real, x ≠ 0 → cross x z = 0 →
-      ∃ c : Real, z = c • x := VertexSectorProof.hcrosszero
+  have hcrosszero := VertexSectorProof.hcrosszero
   have hdistA : 0 < dist v (p.vertex (i + 1)) := dist_pos.mpr hnextVertex.symm
   have hdistB : 0 < dist v (p.vertex prev) := dist_pos.mpr hprevVertex.symm
   let r := min rK (min (dist v (p.vertex (i + 1)) / 2)
@@ -3123,8 +3122,7 @@ theorem P3597T1VertexSectors {n : Nat} (p : P3381T1PolygonBoundary n)
   have hlineMap := AffineLineMapProperties.coordinates
   have hsegA := VertexSectorProof.hsegA n p i hlineMap
   have hdistRadial := VertexSectorDetails.hdistRadial n p i
-  have hnoPosMultiple := VertexSectorProof.hnoPosMultiple n p i
-      hprev hprevne hnextVertex hlineMap
+  have hnoPosMultiple := VertexSectorProof.hnoPosMultiple n p i hprev hprevne hnextVertex hlineMap
   have happroach := VertexSectorProof.happroach n p i hdistA hlineMap hdistRadial
   have hvOdd := VertexSectorProof.hvOdd n p i happroach
   have hvEven := VertexSectorProof.hvEven n p i happroach
@@ -3144,16 +3142,13 @@ theorem P3597T1VertexSectors {n : Nat} (p : P3381T1PolygonBoundary n)
     0 < cross u (x - v) ∧ cross w (x - v) < 0}
   let W : Set (Real × Real) := {x | x ∈ Metric.ball v r ∧
     (cross u (x - v) < 0 ∨ 0 < cross w (x - v))}
-  have hNandW := VertexSectorProof.hNandW
-      n p i rK hcrossLinear hr hsmallScale
+  have hNandW := VertexSectorProof.hNandW n p i rK hcrossLinear hr hsmallScale
   have hu0 := VertexSectorDetails.hu0 n p i ha hb
   have hw0 := VertexSectorDetails.hw0 n p i ha hb
   have hswapuw := VertexSectorDetails.hswapuw n p i
   have hcrossSelf := VertexSectorDetails.hcrossSelf
-  have hNoff := VertexSectorProof.hNoff n p i rK hcrossLinear
-      hcarrierUW hcrossSelf
-  have hWoff := VertexSectorProof.hWoff n p i rK hcrossLinear
-      hdetuw hcarrierUW hswapuw hcrossSelf
+  have hNoff := VertexSectorProof.hNoff n p i rK hcrossLinear hcarrierUW hcrossSelf
+  have hWoff := VertexSectorProof.hWoff n p i rK hcrossLinear hdetuw hcarrierUW hswapuw hcrossSelf
   have hcover := VertexSectorProof.hcover n p i rK
           (VertexSectorProof.hzeroUNegW n p i rK hcrossLinear hcrosszero hcarrierUW hu0 hswapuw)
           (VertexSectorProof.hzeroWPosU n p i rK hcrossLinear hcrosszero hcarrierUW hw0)
@@ -3163,10 +3158,8 @@ theorem P3597T1VertexSectors {n : Nat} (p : P3381T1PolygonBoundary n)
       hcrossLinear hdistA hdistB hr hlineMap hdistRadial hsmallScale hcrossSelf) hD
     have hNpath := (hNandW hD).1
     have hWpath := (hNandW hD).2
-    have hNconstant := VertexSectorDetails.hNconstant n p i rK
-        hconstOn hNoff xN hxN hNpath
-    have hWconstant := VertexSectorDetails.hWconstant n p i rK
-        hconstOn hWoff xW hxW hWpath
+    have hNconstant := VertexSectorDetails.hNconstant n p i rK hconstOn hNoff xN hxN hNpath
+    have hWconstant := VertexSectorDetails.hWconstant n p i rK hconstOn hWoff xW hxW hWpath
     have hOoff := VertexSectorDetails.hOoffAt2413 n p
     by_cases hn : xN ∈ O
     · have hOddEq : Metric.ball v r ∩ O = N := VertexSectorProof.hOddEqAt1181 n p i rK hcover hD
@@ -3256,10 +3249,8 @@ theorem P3597T1VertexSectors {n : Nat} (p : P3381T1PolygonBoundary n)
         (VertexSectorDetails.hcrossuQ n p i hcrossLinear hqu) x0 rS s hs t ht hypU hymU hOpp
         (VertexSectorDetails.hUplus n p i hcrossLinear hcrossua x0 t0 hx0form s)
         (VertexSectorDetails.hUminusAt2589 n p i hcrossLinear hcrossua x0 t0 hx0form t))
-    have hPconstant := VertexSectorDetails.hPconstant n p i rK
-        hconstOn hLpoff hLppath xP hxP
-    have hMconstant := VertexSectorDetails.hMconstant n p i rK
-        hconstOn hLmoff hLmpath xM hxM
+    have hPconstant := VertexSectorDetails.hPconstant n p i rK hconstOn hLpoff hLppath xP hxP
+    have hMconstant := VertexSectorDetails.hMconstant n p i rK hconstOn hLmoff hLmpath xM hxM
     have hOoff := VertexSectorDetails.hOoffAt2413 n p
     by_cases hn : xP ∈ O
     · have hOddEq : Metric.ball v r ∩ O = Lp := VertexSectorProof.hOddEqAt1554 n p i rK hLcover

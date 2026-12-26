@@ -95,8 +95,8 @@ theorem planarCrossing_net_aux (h x₀ x₁ y₀ y₁ : ℝ) (hh : 0 < h) (K L :
         ((b.2 : ℕ) : ℤ) - (a.2 : ℕ) = -1) →
       |F₁ b - F₁ a| ≤ 2 * h ∧ |F₂ b - F₂ a| ≤ 2 * h := by
     intro a b hk hl
-    have h1 := step p K hp a.1 b.1 (Nat.lt_succ_iff.mp a.1.2) (Nat.lt_succ_iff.mp b.1.2) hk
-    have h2 := step q L hq a.2 b.2 (Nat.lt_succ_iff.mp a.2.2) (Nat.lt_succ_iff.mp b.2.2) hl
+    have h1 := step p K hp a.1 b.1 (Nat.lt_succ_iff.mp a.1.isLt) (Nat.lt_succ_iff.mp b.1.isLt) hk
+    have h2 := step q L hq a.2 b.2 (Nat.lt_succ_iff.mp a.2.isLt) (Nat.lt_succ_iff.mp b.2.isLt) hl
     have e1 : |(p b.1).1 - (p a.1).1| ≤ h := by
       have := norm_fst_le (p b.1 - p a.1)
       rw [Real.norm_eq_abs] at this
@@ -148,18 +148,18 @@ theorem planarCrossing_net_aux (h x₀ x₁ y₀ y₁ : ℝ) (hh : 0 < h) (K L :
       (fun a ha => by
         rw [ha] at hhead
         have h0 : (a.1 : ℕ) = 0 := by simpa using hhead
-        have := (hqx a.2 (Nat.lt_succ_iff.mp a.2.2)).1
+        have := (hqx a.2 (Nat.lt_succ_iff.mp a.2.isLt)).1
         simp only [F₁, h0]
         linarith)
       (fun a ha => by
         rw [ha] at hlast
         have h0 : (a.1 : ℕ) = K := by simpa using hlast
-        have := (hqx a.2 (Nat.lt_succ_iff.mp a.2.2)).2
+        have := (hqx a.2 (Nat.lt_succ_iff.mp a.2.isLt)).2
         simp only [F₁, h0]
         linarith)
     have hxc := hc x hx
     have hxc' : |F₂ x| ≤ |F₁ x| := by simpa using hxc
-    refine ⟨x.1, Nat.lt_succ_iff.mp x.1.2, x.2, Nat.lt_succ_iff.mp x.2.2, ?_⟩
+    refine ⟨x.1, Nat.lt_succ_iff.mp x.1.isLt, x.2, Nat.lt_succ_iff.mp x.2.isLt, ?_⟩
     rw [hnorm]
     exact max_le hxd (hxc'.trans hxd)
   · obtain ⟨x, hx, hxd⟩ := exists_small_of_isChain _ F₂ (2 * h) (by positivity)
@@ -167,18 +167,18 @@ theorem planarCrossing_net_aux (h x₀ x₁ y₀ y₁ : ℝ) (hh : 0 < h) (K L :
       (fun a ha => by
         rw [ha] at hhead
         have h0 : (a.2 : ℕ) = 0 := by simpa using hhead
-        have := (hpy a.1 (Nat.lt_succ_iff.mp a.1.2)).1
+        have := (hpy a.1 (Nat.lt_succ_iff.mp a.1.isLt)).1
         simp only [F₂, h0]
         linarith)
       (fun a ha => by
         rw [ha] at hlast
         have h0 : (a.2 : ℕ) = L := by simpa using hlast
-        have := (hpy a.1 (Nat.lt_succ_iff.mp a.1.2)).2
+        have := (hpy a.1 (Nat.lt_succ_iff.mp a.1.isLt)).2
         simp only [F₂, h0]
         linarith)
     have hxc := hc x hx
     have hxc' : |F₁ x| < |F₂ x| := by simpa using hxc
-    refine ⟨x.1, Nat.lt_succ_iff.mp x.1.2, x.2, Nat.lt_succ_iff.mp x.2.2, ?_⟩
+    refine ⟨x.1, Nat.lt_succ_iff.mp x.1.isLt, x.2, Nat.lt_succ_iff.mp x.2.isLt, ?_⟩
     rw [hnorm]
     exact max_le (hxc'.le.trans hxd) hxd
 

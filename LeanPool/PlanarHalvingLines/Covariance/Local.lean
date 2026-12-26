@@ -23,19 +23,19 @@ section Transport
 variable {Ω : Type*} [Fintype Ω] (σ : Ω → ℝ) (P : Set Ω) [Fintype {ω // ω ∈ P}]
 
 theorem sum_subtype_val (g : Ω → ℝ) :
-    ∑ ω' : {ω // ω ∈ P}, g ω'.1 = ∑ ω, P.indicator g ω := by
+    ∑ ω' : {ω // ω ∈ P}, g ω'.val = ∑ ω, P.indicator g ω := by
   classical
   rw [← Finset.sum_subtype (univ.filter (· ∈ P)) (by simp) g, Finset.sum_filter]
   refine Finset.sum_congr rfl fun ω _ => ?_
   by_cases h : ω ∈ P <;> simp [h]
 
 theorem mass_preimage_val (E : Set Ω) :
-    mass (fun ω' : {ω // ω ∈ P} => σ ω'.1) (Subtype.val ⁻¹' E) = mass σ (P ∩ E) := by
+    mass (fun ω' : {ω // ω ∈ P} => σ ω'.val) (Subtype.val ⁻¹' E) = mass σ (P ∩ E) := by
   unfold mass
   have e : ∀ ω' : {ω // ω ∈ P},
-      (Subtype.val ⁻¹' E).indicator (fun ω' : {ω // ω ∈ P} => σ ω'.1) ω' = E.indicator σ ω'.1 := by
+      (Subtype.val ⁻¹' E).indicator (fun ω' : {ω // ω ∈ P} => σ ω'.val) ω' = E.indicator σ ω'.val := by
     intro ω'
-    by_cases h : ω'.1 ∈ E
+    by_cases h : ω'.val ∈ E
     · rw [Set.indicator_of_mem (show ω' ∈ Subtype.val ⁻¹' E from h), Set.indicator_of_mem h]
     · rw [Set.indicator_of_notMem (show ω' ∉ Subtype.val ⁻¹' E from h),
         Set.indicator_of_notMem h]
@@ -44,21 +44,21 @@ theorem mass_preimage_val (E : Set Ω) :
   rw [Set.indicator_indicator]
 
 theorem avg_preimage_val (E : Set Ω) (Φ : Ω → ℝ) :
-    avg (fun ω' : {ω // ω ∈ P} => σ ω'.1) (Subtype.val ⁻¹' E) (fun ω' => Φ ω'.1) =
+    avg (fun ω' : {ω // ω ∈ P} => σ ω'.val) (Subtype.val ⁻¹' E) (fun ω' => Φ ω'.val) =
       avg σ (P ∩ E) Φ := by
   unfold avg
   rw [mass_preimage_val]
   congr 1
   have e : ∀ ω' : {ω // ω ∈ P},
-      (Subtype.val ⁻¹' E).indicator (fun ω' : {ω // ω ∈ P} => σ ω'.1) ω' * Φ ω'.1 =
-        E.indicator σ ω'.1 * Φ ω'.1 := by
+      (Subtype.val ⁻¹' E).indicator (fun ω' : {ω // ω ∈ P} => σ ω'.val) ω' * Φ ω'.val =
+        E.indicator σ ω'.val * Φ ω'.val := by
     intro ω'
-    by_cases h : ω'.1 ∈ E
+    by_cases h : ω'.val ∈ E
     · rw [Set.indicator_of_mem (show ω' ∈ Subtype.val ⁻¹' E from h), Set.indicator_of_mem h]
     · rw [Set.indicator_of_notMem (show ω' ∉ Subtype.val ⁻¹' E from h),
         Set.indicator_of_notMem h]
-  calc ∑ ω' : {ω // ω ∈ P}, (Subtype.val ⁻¹' E).indicator (fun ω' : {ω // ω ∈ P} => σ ω'.1) ω' *
-        Φ ω'.1 = ∑ ω' : {ω // ω ∈ P}, (fun ω => E.indicator σ ω * Φ ω) ω'.1 :=
+  calc ∑ ω' : {ω // ω ∈ P}, (Subtype.val ⁻¹' E).indicator (fun ω' : {ω // ω ∈ P} => σ ω'.val) ω' *
+        Φ ω'.val = ∑ ω' : {ω // ω ∈ P}, (fun ω => E.indicator σ ω * Φ ω) ω'.val :=
         Finset.sum_congr rfl fun ω' _ => e ω'
     _ = ∑ ω, P.indicator (fun ω => E.indicator σ ω * Φ ω) ω :=
         sum_subtype_val P (fun ω => E.indicator σ ω * Φ ω)
@@ -67,16 +67,16 @@ theorem avg_preimage_val (E : Set Ω) (Φ : Ω → ℝ) :
       by_cases hP : ω ∈ P <;> by_cases hE : ω ∈ E <;> simp [hP, hE]
 
 theorem kl_preimage_val {α : Type*} (X : Ω → α) (E F : Set Ω) :
-    kl (fun ω' : {ω // ω ∈ P} => σ ω'.1) (fun ω' => X ω'.1) (Subtype.val ⁻¹' E)
+    kl (fun ω' : {ω // ω ∈ P} => σ ω'.val) (fun ω' => X ω'.val) (Subtype.val ⁻¹' E)
       (Subtype.val ⁻¹' F) = kl σ X (P ∩ E) (P ∩ F) := by
   unfold kl
   have e : ∀ (A : Set Ω) (ω' : {ω // ω ∈ P}),
-      mass (fun ω' : {ω // ω ∈ P} => σ ω'.1)
-        (Subtype.val ⁻¹' A ∩ (fun ω' : {ω // ω ∈ P} => X ω'.1) ⁻¹' {X ω'.1}) =
-        mass σ (P ∩ A ∩ X ⁻¹' {X ω'.1}) := by
+      mass (fun ω' : {ω // ω ∈ P} => σ ω'.val)
+        (Subtype.val ⁻¹' A ∩ (fun ω' : {ω // ω ∈ P} => X ω'.val) ⁻¹' {X ω'.val}) =
+        mass σ (P ∩ A ∩ X ⁻¹' {X ω'.val}) := by
     intro A ω'
     rw [Set.inter_assoc]
-    exact mass_preimage_val σ P (A ∩ X ⁻¹' {X ω'.1})
+    exact mass_preimage_val σ P (A ∩ X ⁻¹' {X ω'.val})
   simp only [e, mass_preimage_val]
   exact avg_preimage_val σ P E (fun ω => Real.logb 2
     (mass σ (P ∩ E ∩ X ⁻¹' {X ω}) / mass σ (P ∩ E) /
@@ -159,31 +159,31 @@ theorem lemma7_2_local (c : ℕ) (ε₀ γ κ₀ : ℝ) (hε₀ : 0 < ε₀) (h�
   set xj := dleft j (x f) with hxj
   have hfP : f ∈ P := ⟨rfl, rfl⟩
   let f' : {ω // ω ∈ P} := ⟨f, hfP⟩
-  let μ' : {ω // ω ∈ P} → ℝ := fun ω' => σ ω'.1
-  let a' : {ω // ω ∈ P} → ℝ := fun ω' => 2 ^ i * (s ω'.1 - si)
-  let b' : {ω // ω ∈ P} → ℝ := fun ω' => 2 ^ j * (x ω'.1 - xj)
-  let z' : {ω // ω ∈ P} → ℝ := fun ω' => 2 ^ (i + j) * (y ω'.1 - si * x ω'.1)
+  let μ' : {ω // ω ∈ P} → ℝ := fun ω' => σ ω'.val
+  let a' : {ω // ω ∈ P} → ℝ := fun ω' => 2 ^ i * (s ω'.val - si)
+  let b' : {ω // ω ∈ P} → ℝ := fun ω' => 2 ^ j * (x ω'.val - xj)
+  let z' : {ω // ω ∈ P} → ℝ := fun ω' => 2 ^ (i + j) * (y ω'.val - si * x ω'.val)
   let w' : {ω // ω ∈ P} → ℝ := fun ω' => z' ω' - a' ω' * b' ω'
-  have hsiω : ∀ ω' : {ω // ω ∈ P}, dleft i (s ω'.1) = si := fun ω' =>
-    dleft_eq_of_dcell_eq ω'.2.1
-  have hxjω : ∀ ω' : {ω // ω ∈ P}, dleft j (x ω'.1) = xj := fun ω' =>
-    dleft_eq_of_dcell_eq ω'.2.2
-  have hw' : ∀ ω' : {ω // ω ∈ P}, w' ω' = 2 ^ (i + j) * (Wfun s x y j ω'.1 - si * xj) := by
+  have hsiω : ∀ ω' : {ω // ω ∈ P}, dleft i (s ω'.val) = si := fun ω' =>
+    dleft_eq_of_dcell_eq ω'.property.1
+  have hxjω : ∀ ω' : {ω // ω ∈ P}, dleft j (x ω'.val) = xj := fun ω' =>
+    dleft_eq_of_dcell_eq ω'.property.2
+  have hw' : ∀ ω' : {ω // ω ∈ P}, w' ω' = 2 ^ (i + j) * (Wfun s x y j ω'.val - si * xj) := by
     intro ω'
     simp only [w', z', a', b', Wfun, hxjω ω', pow_add]
     ring
-  have hz' : ∀ ω' : {ω // ω ∈ P}, z' ω' = 2 ^ (i + j) * Zfun s x y i ω'.1 := by
+  have hz' : ∀ ω' : {ω // ω ∈ P}, z' ω' = 2 ^ (i + j) * Zfun s x y i ω'.val := by
     intro ω'
     simp only [z', Zfun, hsiω ω']
   have h2ij : (0 : ℝ) < 2 ^ (i + j) := by positivity
   have hwdiff : ∀ ω' ω'' : {ω // ω ∈ P},
-      |w' ω' - w' ω''| = 2 ^ (i + j) * |Wfun s x y j ω'.1 - Wfun s x y j ω''.1| := by
+      |w' ω' - w' ω''| = 2 ^ (i + j) * |Wfun s x y j ω'.val - Wfun s x y j ω''.val| := by
     intro ω' ω''
     rw [hw', hw', ← mul_sub, abs_mul, abs_of_pos h2ij]
     congr 1
     ring_nf
   have hzdiff : ∀ ω' ω'' : {ω // ω ∈ P},
-      |z' ω' - z' ω''| = 2 ^ (i + j) * |Zfun s x y i ω'.1 - Zfun s x y i ω''.1| := by
+      |z' ω' - z' ω''| = 2 ^ (i + j) * |Zfun s x y i ω'.val - Zfun s x y i ω''.val| := by
     intro ω' ω''
     rw [hz', hz', ← mul_sub, abs_mul, abs_of_pos h2ij]
   have hunit : ∀ (n : ℕ) (g : Ω → ℝ) (ω : Ω), dcell n (g ω) = dcell n (g f) →
@@ -198,44 +198,44 @@ theorem lemma7_2_local (c : ℕ) (ε₀ γ κ₀ : ℝ) (hε₀ : 0 < ε₀) (h�
     · have : (2 : ℝ) ^ n * (g ω - dleft n (g f)) ≤ 2 ^ n * (1 / 2 ^ n) :=
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
       linarith
-  have key := hmain (Ω := {ω // ω ∈ P}) μ' a' b' w' z' (fun ω' => ah ω'.1) (fun ω' => bh ω'.1)
-    (fun ω' => wh ω'.1) (fun ω' => zh ω'.1) (Subtype.val ⁻¹' Hs) (Subtype.val ⁻¹' Ts) f' β₁ β₂
-    J₁ J₂ (fun ω' => hσ ω'.1) (fun ω' => hunit i s ω'.1 ω'.2.1) (fun ω' => hunit j x ω'.1 ω'.2.2)
+  have key := hmain (Ω := {ω // ω ∈ P}) μ' a' b' w' z' (fun ω' => ah ω'.val) (fun ω' => bh ω'.val)
+    (fun ω' => wh ω'.val) (fun ω' => zh ω'.val) (Subtype.val ⁻¹' Hs) (Subtype.val ⁻¹' Ts) f' β₁ β₂
+    J₁ J₂ (fun ω' => hσ ω'.val) (fun ω' => hunit i s ω'.val ω'.property.1) (fun ω' => hunit j x ω'.val ω'.property.2)
     (fun ω' => rfl)
     (fun ω' ω'' h => by
-      have := hah ω'.1 ω'.2 ω''.1 ω''.2 h
+      have := hah ω'.val ω'.property ω''.val ω''.property h
       simp only [a']
       rw [← mul_sub, abs_mul, abs_of_pos (by positivity : (0:ℝ) < 2 ^ i),
-        show s ω'.1 - si - (s ω''.1 - si) = s ω'.1 - s ω''.1 by ring, ← two_pow_mul_one_div i r]
+        show s ω'.val - si - (s ω''.val - si) = s ω'.val - s ω''.val by ring, ← two_pow_mul_one_div i r]
       exact mul_le_mul_of_nonneg_left this (by positivity))
     (fun ω' ω'' h => by
-      have := hbh ω'.1 ω'.2 ω''.1 ω''.2 h
+      have := hbh ω'.val ω'.property ω''.val ω''.property h
       simp only [b']
       rw [← mul_sub, abs_mul, abs_of_pos (by positivity : (0:ℝ) < 2 ^ j),
-        show x ω'.1 - xj - (x ω''.1 - xj) = x ω'.1 - x ω''.1 by ring, ← two_pow_mul_one_div j r]
+        show x ω'.val - xj - (x ω''.val - xj) = x ω'.val - x ω''.val by ring, ← two_pow_mul_one_div j r]
       exact mul_le_mul_of_nonneg_left this (by positivity))
     (fun ω' ω'' h => by
-      have := hwh ω'.1 ω'.2 ω''.1 ω''.2 h
+      have := hwh ω'.val ω'.property ω''.val ω''.property h
       rw [hwdiff, ← two_pow_mul_one_div (i + j) r]
       exact mul_le_mul_of_nonneg_left this (by positivity))
     (fun ω' ω'' h => by
-      have := hzh ω'.1 ω'.2 ω''.1 ω''.2 h
+      have := hzh ω'.val ω'.property ω''.val ω''.property h
       rw [hzdiff, ← two_pow_mul_one_div (i + j) r]
       exact mul_le_mul_of_nonneg_left this (by positivity))
     (fun ω' h => by
-      change gcell θW (2 ^ ((B : ℤ) - i - j)) (Wfun s x y j ω'.1) =
+      change gcell θW (2 ^ ((B : ℤ) - i - j)) (Wfun s x y j ω'.val) =
         gcell θW (2 ^ ((B : ℤ) - i - j)) (Wfun s x y j f)
       apply gcell_eq_of_interior (by positivity) hIW
       rw [hwdiff, ← two_pow_mul_zpow i j B] at h
-      have h' : 2 ^ (i + j) * |Wfun s x y j ω'.1 - Wfun s x y j f| ≤
+      have h' : 2 ^ (i + j) * |Wfun s x y j ω'.val - Wfun s x y j f| ≤
           2 ^ (i + j) * (ε₀ * 2 ^ ((B : ℤ) - i - j)) := by linarith
       exact le_of_mul_le_mul_left h' h2ij)
     (fun ω' h => by
-      change gcell θZ (2 ^ ((B : ℤ) - i - j)) (Zfun s x y i ω'.1) =
+      change gcell θZ (2 ^ ((B : ℤ) - i - j)) (Zfun s x y i ω'.val) =
         gcell θZ (2 ^ ((B : ℤ) - i - j)) (Zfun s x y i f)
       apply gcell_eq_of_interior (by positivity) hIZ
       rw [hzdiff, ← two_pow_mul_zpow i j B] at h
-      have h' : 2 ^ (i + j) * |Zfun s x y i ω'.1 - Zfun s x y i f| ≤
+      have h' : 2 ^ (i + j) * |Zfun s x y i ω'.val - Zfun s x y i f| ≤
           2 ^ (i + j) * (ε₀ * 2 ^ ((B : ℤ) - i - j)) := by linarith
       exact le_of_mul_le_mul_left h' h2ij)
     (by
@@ -257,10 +257,10 @@ theorem lemma7_2_local (c : ℕ) (ε₀ γ κ₀ : ℝ) (hε₀ : 0 < ε₀) (h�
         _ ≤ mass σ (P ∩ (Ts ∩ {ω | 2 ^ i * (s ω - si) ∈ J₂})) := hJ₂
         _ = _ := e2.symm)
     (fun ω' ω'' h1 h2 => by
-      have := hsep ω'.1 ω'.2 ω''.1 ω''.2 h1 h2
+      have := hsep ω'.val ω'.property ω''.val ω''.property h1 h2
       simp only [b']
       rw [← mul_sub, abs_mul, abs_of_pos (by positivity : (0:ℝ) < 2 ^ j),
-        show x ω'.1 - xj - (x ω''.1 - xj) = x ω'.1 - x ω''.1 by ring]
+        show x ω'.val - xj - (x ω''.val - xj) = x ω'.val - x ω''.val by ring]
       exact this)
     ((mass_preimage_val σ P (Hs ∩ {ω | bh ω = β₁})).trans_gt hpos₁)
     ((mass_preimage_val σ P (Hs ∩ {ω | bh ω = β₂})).trans_gt hpos₂)
@@ -271,9 +271,9 @@ theorem lemma7_2_local (c : ℕ) (ε₀ γ κ₀ : ℝ) (hε₀ : 0 < ε₀) (h�
       rw [← avg_preimage_val σ P]
       congr 1
       funext ω'
-      by_cases h : ω'.1 ∈ Ts
+      by_cases h : ω'.val ∈ Ts
       · rw [Set.indicator_of_mem (show ω' ∈ Subtype.val ⁻¹' Ts from h), Set.indicator_of_mem h]
-        exact kl_preimage_val σ P ah (Ts ∩ {ω | bh ω = bh ω'.1 ∧ zh ω = zh ω'.1}) Ts
+        exact kl_preimage_val σ P ah (Ts ∩ {ω | bh ω = bh ω'.val ∧ zh ω = zh ω'.val}) Ts
       · rw [Set.indicator_of_notMem (show ω' ∉ Subtype.val ⁻¹' Ts from h),
           Set.indicator_of_notMem h])
     (by
@@ -281,9 +281,9 @@ theorem lemma7_2_local (c : ℕ) (ε₀ γ κ₀ : ℝ) (hε₀ : 0 < ε₀) (h�
       rw [← avg_preimage_val σ P]
       congr 1
       funext ω'
-      by_cases h : ω'.1 ∈ Ts
+      by_cases h : ω'.val ∈ Ts
       · rw [Set.indicator_of_mem (show ω' ∈ Subtype.val ⁻¹' Ts from h), Set.indicator_of_mem h]
-        exact kl_preimage_val σ P ah (Ts ∩ {ω | bh ω = bh ω'.1 ∧ zh ω = zh ω'.1}) Ts
+        exact kl_preimage_val σ P ah (Ts ∩ {ω | bh ω = bh ω'.val ∧ zh ω = zh ω'.val}) Ts
       · rw [Set.indicator_of_notMem (show ω' ∉ Subtype.val ⁻¹' Ts from h),
           Set.indicator_of_notMem h])
   have hset : Subtype.val ⁻¹' Hs ∩ {ω' | |w' ω' - w' f'| ≤ 2 ^ c} =

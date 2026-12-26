@@ -88,7 +88,7 @@ theorem gammaProduct_card_le (S : Set ParabolicSpace) (n : ℕ) :
   have h'' : (Fintype.card (gammaCell S (n + 1)) : ℝ≥0∞) ≤
       (512 : ℝ≥0∞) * 2 ^ (5 * n) := by exact_mod_cast h'
   calc
-    _ ≤ ((512 : ℝ≥0∞) * 2 ^ (5 * n)) ^ 2 := pow_le_pow_left' h'' 2
+    _ ≤ ((512 : ℝ≥0∞) * 2 ^ (5 * n)) ^ 2 := pow_le_pow_left h'' 2
     _ = (512 : ℝ≥0∞) ^ 2 * (2 : ℝ≥0∞) ^ (10 * n) := by
       rw [mul_pow, ← pow_mul]
       congr 2
@@ -392,7 +392,7 @@ private theorem gammaProductCellNormalised_moment
       have hsquare : (Fintype.card (gammaCell S n) : ℝ≥0∞) ^ 2 ≤
           (512 : ℝ≥0∞) ^ 2 * (2 : ℝ≥0∞) ^ (10 * n) := by
         calc
-          _ ≤ ((512 : ℝ≥0∞) * 2 ^ (5 * n)) ^ 2 := pow_le_pow_left' hcard'' 2
+          _ ≤ ((512 : ℝ≥0∞) * 2 ^ (5 * n)) ^ 2 := pow_le_pow_left hcard'' 2
           _ = _ := by rw [mul_pow, ← pow_mul]; congr 2; omega
       gcongr
     _ = (512 : ℝ≥0∞) ^ 2 * M * (20 : ℝ≥0∞) ^ q *
@@ -573,7 +573,7 @@ theorem ofReal_mul_rpow_le_dyadic_scales
   have hmain : ENNReal.ofReal (C * d ^ a * e ^ b) ^ r ≤
       ENNReal.ofReal (C * (A * (1 / (2 : ℝ) ^ N)) ^ a *
         (B * (1 / (2 : ℝ) ^ (N + l))) ^ b) ^ r := by
-    exact ENNReal.pow_le_pow_left (ENNReal.ofReal_le_ofReal hprod)
+    exact pow_le_pow_left (ENNReal.ofReal_le_ofReal hprod)
   have hrewrite :
       ENNReal.ofReal (C * (A * (1 / (2 : ℝ) ^ N)) ^ a *
         (B * (1 / (2 : ℝ) ^ (N + l))) ^ b) ^ r =

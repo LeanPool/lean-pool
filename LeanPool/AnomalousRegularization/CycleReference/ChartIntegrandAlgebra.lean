@@ -93,7 +93,7 @@ theorem integral_disjoint_interval_lower (S : Finset ℤ) (a b : ℤ → ℝ)
 
 /-- The sum of the bare fast-profile squares over the odd slots. -/
 noncomputable def fastSquareSum (ζ : ℝ → ℝ) (τ t : ℝ) : ℝ :=
-  ∑' k : {k : ℤ // Odd k}, ζ (t / τ - k.1) ^ 2
+  ∑' k : {k : ℤ // Odd k}, ζ (t / τ - k.val) ^ 2
 
 theorem fastSquareSum_periodic (ζ : ℝ → ℝ) {τ : ℝ} (hτ : 0 < τ) :
     Function.Periodic (fastSquareSum ζ τ) (2 * τ) := by
@@ -116,17 +116,17 @@ theorem fastSquareSum_on_period {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ)
   rw [tsum_eq_single k1]
   · simp [k1]
   · intro k hk
-    have hk' : k.1 ≠ 1 := by intro he; apply hk; exact Subtype.ext he
-    by_cases hz : ζ (t / τ - k.1) = 0
+    have hk' : k.val ≠ 1 := by intro he; apply hk; exact Subtype.ext he
+    by_cases hz : ζ (t / τ - k.val) = 0
     · simp [hz]
     · have hd := profile_ne_support_interval hζ hz
       have hlo : 0 ≤ t / τ := div_nonneg ht.1 hτ.le
       have hhi : t / τ ≤ 2 := (div_le_iff₀ hτ).mpr ht.2
-      have hl : (-1 : ℝ) < k.1 := by linarith only [hd.2, hlo]
-      have hh : (k.1 : ℝ) < 3 := by linarith only [hd.1, hhi]
-      have hli : -1 < k.1 := by exact_mod_cast hl
-      have hhi : k.1 < 3 := by exact_mod_cast hh
-      rcases k.2 with ⟨a, ha⟩
+      have hl : (-1 : ℝ) < k.val := by linarith only [hd.2, hlo]
+      have hh : (k.val : ℝ) < 3 := by linarith only [hd.1, hhi]
+      have hli : -1 < k.val := by exact_mod_cast hl
+      have hhi : k.val < 3 := by exact_mod_cast hh
+      rcases k.property with ⟨a, ha⟩
       omega
 
 theorem fast_square_integral (ζ : ℝ → ℝ) (hζ : IsFastProfile ζ)
@@ -252,7 +252,7 @@ theorem pulseStreamVel_eq_zero_of_quiet {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → 
       _ = ∑' _k : {k : ℤ // Odd k}, (0 : ℝ) := by
         apply tsum_congr
         intro k
-        rw [hp k.1 k.2, zero_mul]
+        rw [hp k.val k.property, zero_mul]
       _ = 0 := tsum_zero
   unfold streamVel
   rw [hstream]
@@ -445,25 +445,25 @@ theorem odd_fast_support_unique {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ)
   omega
 
 theorem fastSquareSum_eq_at_nonzero {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ)
-    (τ t : ℝ) (k : {k : ℤ // Odd k}) (hk : ζ (t / τ - k.1) ≠ 0) :
-    fastSquareSum ζ τ t = ζ (t / τ - k.1) ^ 2 := by
+    (τ t : ℝ) (k : {k : ℤ // Odd k}) (hk : ζ (t / τ - k.val) ≠ 0) :
+    fastSquareSum ζ τ t = ζ (t / τ - k.val) ^ 2 := by
   unfold fastSquareSum
   apply tsum_eq_single k
   intro j hj
-  have hz : ζ (t / τ - j.1) = 0 := by
+  have hz : ζ (t / τ - j.val) = 0 := by
     by_contra hz
-    exact hj (Subtype.ext (odd_fast_support_unique hζ j.2 k.2 hz hk))
+    exact hj (Subtype.ext (odd_fast_support_unique hζ j.property k.property hz hk))
   simp [hz]
 
 theorem fastSquareSum_range {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) (τ t : ℝ) :
     0 ≤ fastSquareSum ζ τ t ∧ fastSquareSum ζ τ t ≤ 1 := by
-  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / τ - k.1) ≠ 0
+  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / τ - k.val) ≠ 0
   · obtain ⟨k, hk⟩ := he
     rw [fastSquareSum_eq_at_nonzero hζ τ t k hk]
-    have hz := hζ.2.2.2.1 (t / τ - k.1)
+    have hz := hζ.2.2.2.1 (t / τ - k.val)
     exact ⟨sq_nonneg _, by nlinarith only [hz.1, hz.2]⟩
   · have hz : fastSquareSum ζ τ t = 0 := by
-      have hk (k : {k : ℤ // Odd k}) : ζ (t / τ - k.1) = 0 := by
+      have hk (k : {k : ℤ // Odd k}) : ζ (t / τ - k.val) = 0 := by
         by_contra hk
         exact he ⟨k, hk⟩
       simp [fastSquareSum, hk]
@@ -615,12 +615,12 @@ theorem refCorrector_cell_mean {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
         _ = ∑' _k : {k : ℤ // Odd k}, (0 : ℝ) := by
           apply tsum_congr
           intro k
-          rw [hp0 k.1 k.2]
+          rw [hp0 k.val k.property]
           exact zero_mul _
         _ = 0 := tsum_zero
     have hflux : ocRefFlux α q Λ ζ m ν t = ν • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
       unfold ocRefFlux
-      rw [pulseMatrixSum_eq_zero_of_quiet ν t (fun k => hp0 k.1 k.2)]
+      rw [pulseMatrixSum_eq_zero_of_quiet ν t (fun k => hp0 k.val k.property)]
       simp
     rw [hstream, hflux]
     have hgrad : spaceAvg (fun y =>
@@ -704,7 +704,7 @@ namespace AVRegularity.CycleReference
 
 /-- The sum of the squared full pulses at the selected scale and time. -/
 noncomputable def pulseSquareSum (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (m : ℕ) (t : ℝ) : ℝ :=
-  ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t ^ 2
+  ∑' k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t ^ 2
 
 theorem ocPulse_eq_scaledProduct {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (k : ℤ) (t : ℝ) :
@@ -717,40 +717,40 @@ theorem ocPulse_eq_scaledProduct {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
 
 theorem pulseSquareSum_eq_at_fast {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (t : ℝ) (k : {k : ℤ // Odd k})
-    (hk : ζ (t / ocTau α q Λ m - k.1) ≠ 0) :
-    pulseSquareSum α q Λ ζ m t = ocPulse α q Λ ζ m k.1 t ^ 2 := by
+    (hk : ζ (t / ocTau α q Λ m - k.val) ≠ 0) :
+    pulseSquareSum α q Λ ζ m t = ocPulse α q Λ ζ m k.val t ^ 2 := by
   unfold pulseSquareSum
   apply tsum_eq_single k
   intro j hj
-  have hz : ζ (t / ocTau α q Λ m - j.1) = 0 := by
+  have hz : ζ (t / ocTau α q Λ m - j.val) = 0 := by
     by_contra hz
-    exact hj (Subtype.ext (odd_fast_support_unique hζ j.2 k.2 hz hk))
-  rw [ocPulse_eq_scaledProduct hΛ j.1 t, hz]
+    exact hj (Subtype.ext (odd_fast_support_unique hζ j.property k.property hz hk))
+  rw [ocPulse_eq_scaledProduct hΛ j.val t, hz]
   simp
 
 theorem pulseSquareSum_eq_zero_of_fast_quiet {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (t : ℝ)
-    (hq : ∀ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.1) = 0) :
+    (hq : ∀ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.val) = 0) :
     pulseSquareSum α q Λ ζ m t = 0 := by
-  have hp (k : {k : ℤ // Odd k}) : ocPulse α q Λ ζ m k.1 t = 0 := by
-    rw [ocPulse_eq_scaledProduct hΛ k.1 t, hq k, mul_zero]
+  have hp (k : {k : ℤ // Odd k}) : ocPulse α q Λ ζ m k.val t = 0 := by
+    rw [ocPulse_eq_scaledProduct hΛ k.val t, hq k, mul_zero]
   simp [pulseSquareSum, hp]
 
 theorem pulseSquareSum_le_fast {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (t : ℝ) :
     0 ≤ pulseSquareSum α q Λ ζ m t ∧
       pulseSquareSum α q Λ ζ m t ≤ fastSquareSum ζ (ocTau α q Λ m) t := by
-  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.1) ≠ 0
+  by_cases he : ∃ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.val) ≠ 0
   · obtain ⟨k, hk⟩ := he
     rw [pulseSquareSum_eq_at_fast hΛ hζ t k hk, fastSquareSum_eq_at_nonzero hζ _ _ k hk]
-    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.1 t
-    have hslow := slowEnvelope_range α q Λ m (ocLabel α q Λ m k.1) t
-    have hz := hζ.2.2.2.1 (t / ocTau α q Λ m - k.1)
-    have hle : ocPulse α q Λ ζ m k.1 t ≤ ζ (t / ocTau α q Λ m - k.1) := by
-      rw [ocPulse_eq_scaledProduct hΛ k.1 t]
+    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.val t
+    have hslow := slowEnvelope_range α q Λ m (ocLabel α q Λ m k.val) t
+    have hz := hζ.2.2.2.1 (t / ocTau α q Λ m - k.val)
+    have hle : ocPulse α q Λ ζ m k.val t ≤ ζ (t / ocTau α q Λ m - k.val) := by
+      rw [ocPulse_eq_scaledProduct hΛ k.val t]
       exact (mul_le_mul_of_nonneg_right hslow.2 hz.1).trans_eq (one_mul _)
     exact ⟨sq_nonneg _, pow_le_pow_left₀ hp.1 hle 2⟩
-  · have hq : ∀ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.1) = 0 := by
+  · have hq : ∀ k : {k : ℤ // Odd k}, ζ (t / ocTau α q Λ m - k.val) = 0 := by
       intro k
       by_contra hk
       exact he ⟨k, hk⟩
@@ -761,7 +761,7 @@ theorem pulseSquareSum_intervalIntegrable {α q : ℝ} {Λ m : ℕ} {ζ : ℝ �
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (a b : ℝ) :
     IntervalIntegrable (pulseSquareSum α q Λ ζ m) volume a b := by
   have hm : Measurable (pulseSquareSum α q Λ ζ m) :=
-    Measurable.tsum (fun k => ((ocPulse_continuous hζ k.1).pow 2).measurable)
+    Measurable.tsum (fun k => ((ocPulse_continuous hζ k.val).pow 2).measurable)
   apply intervalIntegrable_iff.mpr
   apply Measure.integrableOn_of_bounded (M := (1 : ℝ))
   · exact (lt_of_le_of_lt (measure_mono Set.uIoc_subset_uIcc) measure_Icc_lt_top).ne
@@ -1048,25 +1048,25 @@ namespace AVRegularity.CycleReference
 
 theorem pulseSquareSum_eq_at_active {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (t : ℝ) (k : {k : ℤ // Odd k})
-    (hk : ocPulse α q Λ ζ m k.1 t ≠ 0) :
-    pulseSquareSum α q Λ ζ m t = ocPulse α q Λ ζ m k.1 t ^ 2 := by
+    (hk : ocPulse α q Λ ζ m k.val t ≠ 0) :
+    pulseSquareSum α q Λ ζ m t = ocPulse α q Λ ζ m k.val t ^ 2 := by
   unfold pulseSquareSum
   apply tsum_eq_single k
   intro j hj
-  have hp : ocPulse α q Λ ζ m j.1 t = 0 := by
+  have hp : ocPulse α q Λ ζ m j.val t = 0 := by
     by_contra hp
-    exact hj (Subtype.ext (odd_pulse_support_unique hΛ hζ j.2 k.2 hp hk))
+    exact hj (Subtype.ext (odd_pulse_support_unique hΛ hζ j.property k.property hp hk))
   simp [hp]
 
 theorem refFlux_trace_at_active {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (hζ : IsFastProfile ζ) (ν t : ℝ) (k : {k : ℤ // Odd k})
-    (hk : ocPulse α q Λ ζ m k.1 t ≠ 0) :
+    (hk : ocPulse α q Λ ζ m k.val t ≠ 0) :
     Matrix.trace (ocRefFlux α q Λ ζ m ν t) = 2 * ν +
       ocMu q Λ m ν * ocHStar α q Λ m ν *
-        (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) := by
+        (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) := by
   unfold ocRefFlux
   rw [pulseMatrixSum_eq_at_active hΛ hζ ν t k hk, smul_smul]
-  by_cases hmod : k.1 % 4 = 1 <;>
+  by_cases hmod : k.val % 4 = 1 <;>
     simp [Matrix.trace, Fin.sum_univ_two, ocPi, hmod] <;> ring
 
 theorem refFlux_trace_instantaneous_error {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) :
@@ -1080,25 +1080,26 @@ theorem refFlux_trace_instantaneous_error {ζ : ℝ → ℝ} (hζ : IsFastProfil
   have hH := ocHStar_pos (α := α) (q := q) (m := m) hΛ hν
   have hμ := ocMu_pos (q := q) (m := m) hΛ hν
   have hτ := AVRegularity.Construction.Stream.ocTau_pos (α := α) (q := q) (m := m) hΛ
-  by_cases he : ∃ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 t ≠ 0
+  by_cases he : ∃ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val t ≠ 0
   · obtain ⟨k, hk⟩ := he
     rw [refFlux_trace_at_active hΛ hζ ν t k hk, pulseSquareSum_eq_at_active hΛ hζ t k hk]
-    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.1 t
-    have herr := herror α q Λ m hΛ ν hν k.1 t
+    have hp := ocPulse_range (α := α) (q := q) (Λ := Λ) (m := m) hζ k.val t
+    have herr := herror α q Λ m hΛ ν hν k.val t
     calc
-      _ = ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.1 t *
-          |ocPulse α q Λ ζ m k.1 t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t| := by
+      _ = ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.val t *
+          |ocPulse α q Λ ζ m k.val t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t| := by
         rw [show 2 * ν + ocMu q Λ m ν * ocHStar α q Λ m ν *
-            (ocPulse α q Λ ζ m k.1 t * ocPulseMemory α q Λ ζ m ν k.1 t) - 2 * ν -
-            ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.1 t ^ 2 =
-            -(ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.1 t) *
-              (ocPulse α q Λ ζ m k.1 t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.1 t) by ring,
+            (ocPulse α q Λ ζ m k.val t * ocPulseMemory α q Λ ζ m ν k.val t) - 2 * ν -
+            ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.val t ^ 2 =
+            -(ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.val t) *
+              (ocPulse α q Λ ζ m k.val t - ocMu q Λ m ν * ocPulseMemory α q Λ ζ m ν k.val t) by
+                ring,
           abs_mul, abs_neg, abs_of_nonneg (mul_nonneg hH.le hp.1)]
       _ ≤ ocHStar α q Λ m ν * (K / (ocMu q Λ m ν * ocTau α q Λ m)) := by
-        have hHp : ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.1 t ≤ ocHStar α q Λ m ν := by
+        have hHp : ocHStar α q Λ m ν * ocPulse α q Λ ζ m k.val t ≤ ocHStar α q Λ m ν := by
           simpa only [mul_one] using mul_le_mul_of_nonneg_left hp.2 hH.le
         exact mul_le_mul hHp herr (abs_nonneg _) hH.le
-  · have hp (k : {k : ℤ // Odd k}) : ocPulse α q Λ ζ m k.1 t = 0 := by
+  · have hp (k : {k : ℤ // Odd k}) : ocPulse α q Λ ζ m k.val t = 0 := by
       by_contra hk
       exact he ⟨k, hk⟩
     have hflux : ocRefFlux α q Λ ζ m ν t = ν • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by

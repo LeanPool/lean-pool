@@ -59,7 +59,7 @@ theorem infra_10_7_st_copies_step (K : AbstractElementaryClass.{u}) [Categorical
     refine (Cardinal.mk_union_le _ _).trans ?_
     have h1 : #(Set.range g) ≤ μ := Cardinal.mk_range_le.trans (by rw [← hcM]; rfl)
     have h2 : #({a | a ∈ xs} : Set N.carrier) ≤ μ :=
-      ((Set.Finite.lt_aleph0 (xs.finite_toSet)).le).trans hinf
+      ((Set.Finite.mk_lt_aleph0 (xs.finite_toSet)).le).trans hinf
     exact (add_le_add h1 h2).trans (by rw [Cardinal.add_eq_self hinf])
   have hNc : μ ≤ Model.card N := by
     rw [← hcM]; exact Cardinal.mk_le_of_injective g.injective
@@ -70,8 +70,8 @@ theorem infra_10_7_st_copies_step (K : AbstractElementaryClass.{u}) [Categorical
   have hg' : K.Strong g' := strongFactorEmbedding g f' hg hf' himg
   have hg'c : ∀ a, f' (g' a) = g a := fun a => congrArg (fun e =>
     e a) (factorEmbedding_comp g f' himg)
-  have hsd := P.sameD_of_strong hμ hμ hcM hN'c g' hg' (fun p : Par => p.1)
-    (fun p : Par => g' p.1) (fun _ => rfl) hPar hPar
+  have hsd := P.sameD_of_strong hμ hμ hcM hN'c g' hg' (fun p : Par => p.val)
+    (fun p : Par => g' p.val) (fun _ => rfl) hPar hPar
   obtain ⟨e, he⟩ := P.sameD_equiv hμ hcM hN'c hsd hPar
   obtain ⟨xs', hxs'⟩ := exists_list_map_eq f' xs (fun a ha => hcov a (Or.inr ha))
   refine ⟨xs'.map e.symm, f'.comp e.toEmbedding,

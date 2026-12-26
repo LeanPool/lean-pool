@@ -68,17 +68,17 @@ private theorem exists_diagonal_transport :
       E x ≃ₗ[ℂ] (Fin (r i) → ℂ) :=
     { toFun := fun v ↦ ((e i) ⟨x, v⟩).2
       invFun := fun w ↦ cast (congrArg E ((e i).proj_symm_apply' hx))
-        ((e i).toOpenPartialHomeomorph.symm (x, w)).2
+        ((e i).toOpenPartialHomeomorph.symm (x, w)).snd
       left_inv := by
         intro v
         rw [cast_eq_iff_heq]
-        exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.2)
+        exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.snd)
           ((e i).symm_apply_mk_proj (x := ⟨x, v⟩) ((e i).mem_source.mpr hx))
       right_inv := by
         intro w
         have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
           ((e i).proj_symm_apply' (x := w) hx)
-          ((e i).toOpenPartialHomeomorph.symm (x, w)).2
+          ((e i).toOpenPartialHomeomorph.symm (x, w)).snd
         exact (congrArg (fun z : TotalSpace Unit E ↦ ((e i) z).2) hpoint).trans
           (congrArg Prod.snd ((e i).apply_symm_apply' hx))
       map_add' := (hlinear i x hx).map_add
@@ -136,7 +136,7 @@ private theorem exists_diagonal_transport :
         ((e a.1).open_baseSet.mem_nhds hz)] with y hy
       change y.proj ∈ (e a.1).baseSet at hy
       simp only [l, dite_eq_left hy, LinearMap.smul_apply, LinearMap.comp_apply,
-        LinearEquiv.coe_coe, LinearMap.proj_apply, smul_eq_mul]
+        LinearEquiv.coe_toLinearMap, LinearMap.proj_apply, smul_eq_mul]
       rfl
     · have hzs : z.proj ∉ tsupport (ρ a.1) := fun h ↦ hz (hρ a.1 h)
       apply (continuousAt_const (y := (0 : ℂ))).congr_of_eventuallyEq
@@ -160,7 +160,7 @@ private theorem exists_diagonal_transport :
           apply Finset.sum_congr rfl
           intro j _
           simp only [l, s, sval, dite_eq_left hx, LinearMap.smul_apply,
-            LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.proj_apply,
+            LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.proj_apply,
             map_smul, smul_smul, smul_eq_mul]
           congr 1
           ring
@@ -313,7 +313,7 @@ private theorem Hom.isOpen_setOf_bijective
     have heinv : Continuous (fun y : U ↦
         (⟨y.val, (eLin y.val y.property.1).symm v⟩ : TotalSpace Unit E)) := by
       have hc := e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-        (continuous_subtype_val.prodMk (continuous_const (y := v)))
+        (continuous_subtypeVal.prodMk (continuous_const (y := v)))
         (fun y : U ↦ e.mem_target.mpr y.property.1)
       apply hc.congr
       intro y
@@ -353,7 +353,7 @@ private theorem Hom.isOpen_setOf_bijective
     have hopen := ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage hA
     simpa only [Set.preimage_ofPred_eq, hbij] using hopen
   have hU : IsOpen U := e.open_baseSet.inter d.open_baseSet
-  have hO := hU.isOpenMap_subtype_val _ hgood
+  have hO := hU.isOpenMap_subtypeVal _ hgood
   apply Filter.mem_of_superset (hO.mem_nhds ⟨⟨x, he, hd⟩, hx, rfl⟩)
   rintro _ ⟨y, hy, rfl⟩
   exact hy

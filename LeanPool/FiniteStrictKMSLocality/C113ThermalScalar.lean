@@ -115,7 +115,7 @@ lemma hasSum_csch {s : ℝ} (hs : 0 < s) :
   have ht : (fun n : ℕ ↦ 2 * Real.exp (-((2 * (n : ℝ) + 1) * s))) =
       (fun n : ℕ ↦ (2 * Real.exp (-s)) * Real.exp (-2 * s) ^ n) := by
     funext n
-    rw [← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add]
     congr 2
     ring
   rw [ht]

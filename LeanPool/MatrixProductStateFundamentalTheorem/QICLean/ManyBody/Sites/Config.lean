@@ -68,26 +68,26 @@ variable {β : V → Type*}
 /-- Configurations of a disjoint union of regions are pairs of configurations. -/
 def regionUnionEquiv {X T : Finset V} (hXT : Disjoint X T) :
     RegionConfig β (X ∪ T) ≃ RegionConfig β X × RegionConfig β T where
-  toFun σ := (fun v ↦ σ ⟨v.1, Finset.mem_union_left T v.2⟩,
-    fun v ↦ σ ⟨v.1, Finset.mem_union_right X v.2⟩)
-  invFun p v := if h : v.1 ∈ X then p.1 ⟨v.1, h⟩ else
-    p.2 ⟨v.1, (Finset.mem_union.mp v.2).resolve_left h⟩
+  toFun σ := (fun v ↦ σ ⟨v.val, Finset.mem_union_left T v.property⟩,
+    fun v ↦ σ ⟨v.val, Finset.mem_union_right X v.property⟩)
+  invFun p v := if h : v.val ∈ X then p.1 ⟨v.val, h⟩ else
+    p.2 ⟨v.val, (Finset.mem_union.mp v.property).resolve_left h⟩
   left_inv σ := by
     funext v
-    by_cases h : v.1 ∈ X <;> simp [h]
+    by_cases h : v.val ∈ X <;> simp [h]
   right_inv p := by
     ext v
-    · simp [v.2]
-    · have : v.1 ∉ X := fun hv ↦ Finset.disjoint_left.mp hXT hv v.2
+    · simp [v.property]
+    · have : v.val ∉ X := fun hv ↦ Finset.disjoint_left.mp hXT hv v.property
       simp [this]
 
 @[simp] theorem regionUnionEquiv_apply_fst {X T : Finset V} (hXT : Disjoint X T)
     (σ : RegionConfig β (X ∪ T)) (v : {v // v ∈ X}) :
-    (regionUnionEquiv hXT σ).1 v = σ ⟨v.1, Finset.mem_union_left T v.2⟩ := rfl
+    (regionUnionEquiv hXT σ).1 v = σ ⟨v.val, Finset.mem_union_left T v.property⟩ := rfl
 
 @[simp] theorem regionUnionEquiv_apply_snd {X T : Finset V} (hXT : Disjoint X T)
     (σ : RegionConfig β (X ∪ T)) (v : {v // v ∈ T}) :
-    (regionUnionEquiv hXT σ).2 v = σ ⟨v.1, Finset.mem_union_right X v.2⟩ := rfl
+    (regionUnionEquiv hXT σ).2 v = σ ⟨v.val, Finset.mem_union_right X v.property⟩ := rfl
 
 end RegionUnion
 
@@ -108,12 +108,12 @@ theorem cutEquiv_symm_apply_not_mem (x : RegionConfig X D) (y : ComplConfig X D)
 /-- Two configurations have the same part on `D` exactly when they agree on `D`. -/
 theorem cutEquiv_fst_eq_iff {σ τ : Config X} :
     (cutEquiv X D σ).1 = (cutEquiv X D τ).1 ↔ ∀ v ∈ D, σ v = τ v :=
-  ⟨fun h v hv ↦ congrFun h ⟨v, hv⟩, fun h ↦ funext fun v ↦ h v.1 v.2⟩
+  ⟨fun h v hv ↦ congrFun h ⟨v, hv⟩, fun h ↦ funext fun v ↦ h v.val v.property⟩
 
 /-- Two configurations have the same part outside `D` exactly when they agree outside `D`. -/
 theorem cutEquiv_snd_eq_iff {σ τ : Config X} :
     (cutEquiv X D σ).2 = (cutEquiv X D τ).2 ↔ ∀ v ∉ D, σ v = τ v :=
-  ⟨fun h v hv ↦ congrFun h ⟨v, hv⟩, fun h ↦ funext fun v ↦ h v.1 v.2⟩
+  ⟨fun h v hv ↦ congrFun h ⟨v, hv⟩, fun h ↦ funext fun v ↦ h v.val v.property⟩
 
 section Compl
 

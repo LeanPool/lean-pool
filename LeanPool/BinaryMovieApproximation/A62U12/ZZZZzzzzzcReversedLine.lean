@@ -146,7 +146,7 @@ theorem native_reflection (seed : X) (P Q : Measure (RegularPath X))
     simp only [l,stamp,List.forall_mem_map,Finset.mem_sort,mem_singleton_iff]
     constructor
     · intro h t ht;simpa [ht] using congrFun h ⟨t,ht⟩
-    · intro h;funext t;simpa [t.2] using h t.1 t.2
+    · intro h;funext t;simpa [t.property] using h t.val t.property
   have sorted:=stamp_sorted l ((J.pairwise_sort (·≤·)).map _ (fun _ _ h => h))
   rw [eq,Measure.map_apply reflection_meas (traceMeas _),reflected_stamp,
     hidden_weak_rectangles _ hQ (fun t x y => by rw [rival_instant];split <;> simp_all) _ sorted.2,

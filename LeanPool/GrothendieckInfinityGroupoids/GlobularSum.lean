@@ -59,7 +59,7 @@ noncomputable def sumAux : (w : ℕ) → (top : Fin (w + 1) → ℕ) → (bot : 
     (∀ k, bot k < top k.castSucc) → (∀ k, bot k < top k.succ) →
     Σ S : K, ∀ k, D.disk (top k) ⟶ S
   | 0, top, _, _, _ => ⟨D.disk (top 0), fun k => eqToHom (by
-    rw [show k = 0 from Fin.ext (by have := k.2; omega)])⟩
+    rw [show k = 0 from Fin.ext (by have := k.isLt; omega)])⟩
   | w + 1, top, bot, hl, hr =>
     let P := sumAux w (fun k => top k.castSucc) (fun k => bot k.castSucc)
       (fun k => hl k.castSucc) (fun k => hr k.castSucc)
@@ -80,7 +80,7 @@ theorem sumAux_spec : ∀ (w : ℕ) (top : Fin (w + 1) → ℕ) (bot : Fin w →
       ∃! u : (D.sumAux w top bot hl hr).1 ⟶ Y, ∀ k, (D.sumAux w top bot hl hr).2 k ≫ u = φ k
   | 0, top, bot, hl, hr => by
     refine ⟨fun j => j.elim0, fun Y φ _ => ⟨φ 0, fun k => ?_, fun u hu => ?_⟩⟩
-    · obtain rfl : k = 0 := Fin.ext (by have := k.2; omega)
+    · obtain rfl : k = 0 := Fin.ext (by have := k.isLt; omega)
       simp [sumAux]
     · have := hu 0
       simp only [sumAux, eqToHom_refl] at this

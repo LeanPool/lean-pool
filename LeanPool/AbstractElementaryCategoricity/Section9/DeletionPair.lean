@@ -117,7 +117,7 @@ theorem projectedDominated (level : P.PairLevel M.hμ) :
     | inl k => rfl
     | inr k => exact congrFun (π.proj_unproj c) k
   have : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (p.arity _ M.X)).symm
-  have hb := (Cardinal.lt_aleph0_of_finite M.bIdx).trans_le (C.W.eligible_infinite _ M.hμ)
+  have hb := (Cardinal.mk_lt_aleph0 M.bIdx).trans_le (C.W.eligible_infinite _ M.hμ)
   have hi : #t.idx < M.μ := by
     change #(M.bIdx ⊕ β) < M.μ
     rw [mk_sum, lift_id, lift_id]

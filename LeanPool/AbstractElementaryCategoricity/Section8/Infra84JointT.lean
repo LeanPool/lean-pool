@@ -85,7 +85,7 @@ theorem infra_84_joint_T {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     have hι : #ι < F.M.μ := F.hM.symm ▸ hu
     have : Finite F.M.bIdx :=
       Finite.of_equiv (Fin P.n) (F.M.realEq.trans (P.arity F.M.hμ F.M.X)).symm
-    have hb : #F.M.bIdx < ℵ₀ := Cardinal.lt_aleph0_of_finite _
+    have hb : #F.M.bIdx < ℵ₀ := Cardinal.mk_lt_aleph0 _
     change #(F.M.bIdx ⊕ ι) < F.M.μ
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt (W.eligible_infinite _ F.M.hμ)
@@ -247,7 +247,7 @@ theorem infra_84_bounded_raw_layout_transfer {K : AbstractElementaryClass.{u}}
   have hMarkFinite : #F.M.bIdx < ℵ₀ := by
     have : Finite F.M.bIdx :=
       Finite.of_equiv (Fin P.n) (F.M.realEq.trans (P.arity F.M.hμ F.M.X)).symm
-    exact Cardinal.lt_aleph0_of_finite _
+    exact Cardinal.mk_lt_aleph0 _
   have hιμ : #ι < F.M.μ := F.hM.symm ▸ hu
   have hPμ : #p.idx < F.M.μ := by
     change #(F.M.bIdx ⊕ ι) < F.M.μ

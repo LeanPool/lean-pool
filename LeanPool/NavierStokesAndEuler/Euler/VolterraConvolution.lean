@@ -85,16 +85,16 @@ theorem causalIntegrand_continuousAt (f : C(Icc (0 : ℝ) T, Y)) (t : Icc (0 : �
     ContinuousAt (fun s : Icc (0 : ℝ) T => causalIntegrand T hT K f s r) t := by
   have hc : Continuous (fun s : Icc (0 : ℝ) T => K r (extendPath T hT f (s.val - r))) :=
     (K r).continuous.comp ((extendPath_continuous T hT f).comp
-      (continuous_subtype_val.sub continuous_const))
+      (continuous_subtypeVal.sub continuous_const))
   rcases lt_or_gt_of_ne hr with hrt | htr
   · apply hc.continuousAt.congr_of_eventuallyEq
     have he : ∀ᶠ s : Icc (0 : ℝ) T in 𝓝 t, r < s.val :=
-      (continuous_subtype_val.tendsto t).eventually (Ioi_mem_nhds hrt)
+      (continuous_subtypeVal.tendsto t).eventually (Ioi_mem_nhds hrt)
     filter_upwards [he] with s hs
     simp only [causalIntegrand, indicator, mem_Iic, hs.le, ite_true]
   · apply (continuousAt_const (y := (0 : X))).congr_of_eventuallyEq
     have he : ∀ᶠ s : Icc (0 : ℝ) T in 𝓝 t, s.val < r :=
-      (continuous_subtype_val.tendsto t).eventually (Iio_mem_nhds htr)
+      (continuous_subtypeVal.tendsto t).eventually (Iio_mem_nhds htr)
     filter_upwards [he] with s hs
     simp only [causalIntegrand, indicator, mem_Iic, not_le.mpr hs, ite_false]
 

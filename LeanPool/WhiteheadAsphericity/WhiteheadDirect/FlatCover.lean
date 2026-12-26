@@ -141,7 +141,7 @@ theorem flatGlobal (U : J → Set X) (op : ∀ i, IsOpen (U i))
       apply (IsLocallyConstant.iff_exists_open _).mpr
       intro y
       obtain ⟨D,hd,hy,h⟩ := hp i y y.property
-      exact ⟨Subtype.val ⁻¹' D,hd.preimage continuous_subtype_val,hy,fun z hz => h z hz⟩
+      exact ⟨Subtype.val ⁻¹' D,hd.preimage continuous_subtypeVal,hy,fun z hz => h z hz⟩
     exact h.apply_eq_of_preconnectedSpace ⟨a i, ha i⟩ ⟨x,hx⟩
   refine ⟨fun i => p i (a i), ?_⟩
   intro i j x hi hj

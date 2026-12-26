@@ -94,7 +94,7 @@ def toUnitTorus (d : ℕ) (x : Vec d) : UnitAddTorus (Fin d) :=
 
 /-- The representative of a torus point in the half-open cell `(0,1]^d`. -/
 def unitTorusRepresentative (d : ℕ) (x : UnitAddTorus (Fin d)) : Vec d :=
-  fun i => ((AddCircle.equivIoc (1 : ℝ) 0 (x i)).1 : ℝ)
+  fun i => (AddCircle.equivIoc (1 : ℝ) 0 (x i)).val
 
 /-- Transfer a Euclidean function to the torus by taking its canonical cell representative. -/
 def periodicToTorus {d : ℕ} {α : Type*}
@@ -109,7 +109,7 @@ def fromUnitTorus {d : ℕ} {α : Type*}
 @[simp]
 theorem unitTorusRepresentative_toUnitTorus (d : ℕ) (x : Vec d) :
     unitTorusRepresentative d (toUnitTorus d x) =
-      fun i => ((AddCircle.equivIoc (1 : ℝ) 0 (x i : UnitAddCircle)).1 : ℝ) := rfl
+      fun i => (AddCircle.equivIoc (1 : ℝ) 0 (x i : UnitAddCircle)).val := rfl
 
 theorem unitTorusRepresentative_eq_of_mem_unitCell {d : ℕ} {x : Vec d}
     (hx : x ∈ unitCell d) : unitTorusRepresentative d (toUnitTorus d x) = x := by
@@ -169,7 +169,7 @@ theorem isZdPeriodic_fromUnitTorus {d : ℕ} {α : Type*} (f : UnitAddTorus (Fin
 theorem toUnitTorus_unitTorusRepresentative (d : ℕ) (x : UnitAddTorus (Fin d)) :
     toUnitTorus d (unitTorusRepresentative d x) = x := by
   funext i
-  change ((AddCircle.equivIoc (1 : ℝ) 0 (x i)).1 : UnitAddCircle) = x i
+  change ((AddCircle.equivIoc (1 : ℝ) 0 (x i)).val : UnitAddCircle) = x i
   exact AddCircle.coe_equivIoc
 
 /-- Pulling back the transfer of a torus function gives the original torus function. -/

@@ -55,7 +55,7 @@ theorem P176_of_jacobson_eq_bot {R : Type u} [Ring R] (h : Ring.jacobson R = ⊥
     by_cases hle : M' ≤ m
     · exact Or.inl (le_antisymm (le_inf h2 hle) h1)
     · refine Or.inr (le_antisymm h2 fun w hw ↦ ?_)
-      obtain ⟨q, hqM', hqm⟩ := IsConcreteLE.not_le_iff_exists.mp hle
+      obtain ⟨q, hqM', hqm⟩ := not_le_iff_exists_mem_notMem.mp hle
       have hlt : m < m ⊔ M' :=
         lt_of_le_of_ne le_sup_left fun hc ↦ hqm (by rw [hc]; exact Submodule.mem_sup_right hqM')
       have hwmem : w ∈ m ⊔ M' := (hm.out.out.2 _ hlt) ▸ Submodule.mem_top

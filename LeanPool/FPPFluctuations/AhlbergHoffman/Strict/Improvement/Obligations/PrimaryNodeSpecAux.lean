@@ -40,16 +40,16 @@ within `6r` of `j`. -/
 def Good (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World π.U (Bool × ℤ)) : Prop :=
   ∃ kA kB : ℤ, crossingVertex π (longRoad g n) (wall g n φ j) ((j : ℝ) • directionA g) y = some (kA,
   kB) ∧
-    |(copyWalk π (longRoad g n) y).1.2 kA - j| ≤ 6 * ((g.s : ℝ) / 1000)
+    |(copyWalk π (longRoad g n) y).val.2 kA - j| ≤ 6 * ((g.s : ℝ) / 1000)
 
 /-- The conclusion of the crossing-vertex theorem for `G` and `W_j` at `j A` is the event `Good`. -/
 theorem good_of_spec (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World π.U (Bool × ℤ))
     (h : ∃ kA kB : ℤ,
       crossingVertex π (longRoad g n) (wall g n φ j) ((j : ℝ) • directionA g) y = some (kA, kB) ∧
-      (copyWalk π (wall g n φ j) y).1.1 kB = (copyWalk π (longRoad g n) y).1.1 kA ∧
-      |(copyWalk π (longRoad g n) y).1.2 kA -
+      (copyWalk π (wall g n φ j) y).val.1 kB = (copyWalk π (longRoad g n) y).val.1 kA ∧
+      |(copyWalk π (longRoad g n) y).val.2 kA -
         copyParameterAt g n (longRoad g n) ((j : ℝ) • directionA g)| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-      |(copyWalk π (wall g n φ j) y).1.2 kB -
+      |(copyWalk π (wall g n φ j) y).val.2 kB -
         copyParameterAt g n (wall g n φ j) ((j : ℝ) • directionA g)| ≤ 6 * ((g.s : ℝ) / 1000)) :
     Good π φ j y := by
   obtain ⟨kA, kB, hv, -, hA, -⟩ := h
@@ -68,7 +68,7 @@ theorem order_of_good (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (y : World π.U
   refine ⟨gj, wj, gj', wj', hv, hv', ?_⟩
   by_contra hcon
   have hm : ((gj' : ℤ) : ℝ) ≤ (gj : ℝ) := by exact_mod_cast not_lt.1 hcon
-  have hmono := (copyWalk π (longRoad g n) y).2.2.1 hm
+  have hmono := (copyWalk π (longRoad g n) y).property.2.1 hm
   have hs : (g.s : ℝ) < ((1 / 4 : ℚ) : ℝ) := Rat.cast_lt.2 g.s_lt
   push_cast at hs
   have h2 := (abs_le.1 hc).2

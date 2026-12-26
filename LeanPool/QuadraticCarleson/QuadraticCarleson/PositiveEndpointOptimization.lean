@@ -605,7 +605,7 @@ theorem tsum_fullHighFrequencyPrefactor_le
     _ = ∑' k : ℕ, (Real.exp (-δ)) ^ k := by
           apply tsum_congr
           intro k
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
           congr 1
           ac_rfl
     _ = (1 - Real.exp (-δ))⁻¹ := by
@@ -633,7 +633,7 @@ theorem tsum_lacunaryHighFrequencyPrefactor_le
     _ = ∑' k : ℕ, (Real.exp (-δ)) ^ k := by
           apply tsum_congr
           intro k
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
           congr 1
           ac_rfl
     _ = (1 - Real.exp (-δ))⁻¹ := by

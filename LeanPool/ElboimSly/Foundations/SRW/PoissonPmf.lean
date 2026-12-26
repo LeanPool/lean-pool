@@ -79,7 +79,7 @@ theorem po_le_inv_sqrt {r : ℝ} (hr : 0 ≤ r) {n : ℕ} (hn : 1 ≤ n) :
       have := Real.add_one_le_exp (r / n - 1)
       linarith
     have h2 : (r / n) ^ n ≤ Real.exp (r / n - 1) ^ n := pow_le_pow_left₀ (by positivity) h1 n
-    rw [← Real.exp_nat_mul, div_pow] at h2
+    rw [← Real.exp_natCast_mul, div_pow] at h2
     have h3 : (n : ℝ) * (r / n - 1) = r - n := by field_simp
     rw [h3, div_le_iff₀ (by positivity)] at h2
     exact h2
@@ -91,7 +91,7 @@ theorem po_le_inv_sqrt {r : ℝ} (hr : 0 ≤ r) {n : ℕ} (hn : 1 ≤ n) :
         (√(2 * π * n) * (n / Real.exp 1) ^ n) := by
         gcongr
     _ = 1 / √(2 * π * n) := by
-        rw [div_pow, ← Real.exp_nat_mul]
+        rw [div_pow, ← Real.exp_natCast_mul]
         have : Real.exp (-r) * Real.exp (r - n) = Real.exp (-n) := by
           rw [← Real.exp_add]; ring_nf
         have h4 : Real.exp (-r) * (Real.exp (r - n) * (n : ℝ) ^ n) =

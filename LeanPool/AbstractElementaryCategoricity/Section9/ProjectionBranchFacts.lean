@@ -54,7 +54,7 @@ namespace BrRec
 
 theorem lmap2_spec {μ l : Cardinal.{u}} {hμ : μ ∈ C.eligible} {hl : l ∈ C.eligible}
     {N : C.Object l hl} {s t r : Over hμ N} (h1 : Le s t) (h2 : Le t r) :
-    SystemArrow.comp (SystemArrow.comp (lmap h1) (lmap h2)) r.2.1 = s.2.1 := by
+    SystemArrow.comp (SystemArrow.comp (lmap h1) (lmap h2)) r.2.val = s.2.val := by
   rw [General.WtRec.comp_assoc', lmap_spec, lmap_spec]
 
 section Facts
@@ -77,7 +77,7 @@ include hI in
 theorem type_mark (hap : General.AmalgamationAt C hμ) (i : I) (hTi : (T i).ν ≤ μ)
     (g : SystemArrow K S (C.asSystem hμ X) (C.asSystem hμ (c P hC hμl x0 hx0 hS ⊤).1))
     (hg : C.permitted (X := X) (Y := (c P hC hμl x0 hx0 hS ⊤).1) g)
-    (hgeq : SystemArrow.comp g (c P hC hμl x0 hx0 hS ⊤).2.1 = x0) :
+    (hgeq : SystemArrow.comp g (c P hC hμl x0 hx0 hS ⊤).2.val = x0) :
     SameGaloisType (T i).toFull
       ⟨μ, hμ, (c P hC hμl x0 hx0 hS ⊤).1, g, hg, α,
         P.full (mark P hC hμl hI x0 hx0 hS i ⊤ (WithTop.coe_lt_top i))⟩ (E i) (Equiv.refl _) := by

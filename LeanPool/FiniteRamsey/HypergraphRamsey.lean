@@ -154,7 +154,7 @@ variable {n k : ℕ} {Color : Type v}
 `σ`: a hyperedge `e` gets the colour `C` assigns to `σ`'s image of `e`. -/
 def EdgeColoring.relabel (C : (completeKUniform n k).EdgeColoring Color)
     (σ : Equiv.Perm (Fin n)) : (completeKUniform n k).EdgeColoring Color :=
-  fun e => C ⟨σ '' e.1, (Set.ncard_image_of_injective e.1 σ.injective).trans e.2⟩
+  fun e => C ⟨σ '' e.val, (Set.ncard_image_of_injective e.val σ.injective).trans e.property⟩
 
 theorem EdgeColoring.mem_colorEdges_relabel_iff
     {C : (completeKUniform n k).EdgeColoring Color} {color : Color} {σ : Equiv.Perm (Fin n)}

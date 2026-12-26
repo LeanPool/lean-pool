@@ -68,7 +68,7 @@ instance EquivariantStructure.contMDiffSMul_rankStratum
     (fun p : G × (rankStratum E r) ↦ p.1 • (p.2 : M))
   have hsub : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞
-      (Subtype.val : rankStratum E r → M) := contMDiff_subtype_val
+      (Subtype.val : rankStratum E r → M) := contMDiff_subtypeVal
   -- This is the given joint action composed with the original subtype inclusion.
   exact contMDiff_fst.smul (hsub.comp contMDiff_snd)
 
@@ -92,7 +92,7 @@ theorem EquivariantStructure.exists_smooth_bundle_iso_on_rankStratum
         τ.IsSmooth (n := n) (r := F.rank) 𝓘(ℝ, VG) ∧
           ∃ e : Iso (Restrict E (rankStratum E r)) F.Fiber,
             e.IsEquivariant
-              (σ.pullback ⟨(Subtype.val : rankStratum E r → M), continuous_subtype_val⟩
+              (σ.pullback ⟨(Subtype.val : rankStratum E r → M), continuous_subtypeVal⟩
                 (fun _ _ ↦ rfl)) τ := by
   /- Stage 1: the rank stratum is the actual fiber of the locally constant
   rank function. It is closed as well as open. Since M is compact, the
@@ -123,7 +123,7 @@ theorem EquivariantStructure.exists_smooth_bundle_iso_on_rankStratum
   let : CompactSpace (rankStratum E r) := isCompact_iff_compactSpace.mp hclosed.isCompact
   let := isFiniteRank_restrict (E := E) (rankStratum E r)
   -- Pull back the specified action, and keep the rank equality supplied by membership.
-  exact (σ.pullback ⟨(Subtype.val : rankStratum E r → M), continuous_subtype_val⟩
+  exact (σ.pullback ⟨(Subtype.val : rankStratum E r → M), continuous_subtypeVal⟩
     (fun _ _ ↦ rfl)).exists_smooth_bundle_iso (VG := VG) (n := n) r (fun x ↦ x.property)
 
 end AtiyahSinger.ComplexBundle

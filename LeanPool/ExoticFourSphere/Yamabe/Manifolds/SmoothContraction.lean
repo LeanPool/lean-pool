@@ -36,7 +36,7 @@ theorem smooth_contraction {X E : Type*}
   have h₁ : (fun x => (H (1, x)).val) = Subtype.val :=
     funext fun x => congrArg Subtype.val (H.apply_one x)
   obtain ⟨F, hF, hm, e₀, e₁⟩ := approx_smooth_homotopy (n := n)
-    (show Continuous (fun p => (H p).val) from continuous_subtype_val.comp H.continuous)
+    (show Continuous (fun p => (H p).val) from continuous_subtypeVal.comp H.continuous)
     (by rw [h₀]; exact smooth_const)
     (by rw [h₁]; exact smooth_subtype_val)
     hs (fun p => (H p).property)

@@ -23,7 +23,7 @@ theorem normalized_quantum_factor (β J t : ℝ) :
   have u0 : u≠0 := (Real.exp_pos _).ne'
   have m8 : Real.exp (-8*β*t)=u^2 := by
     unfold u
-    rw [←Real.exp_nat_mul]
+    rw [←Real.exp_natCast_mul]
     congr 1
     ring
   have p8 : Real.exp (8*β*t)=(u^2)⁻¹ := by

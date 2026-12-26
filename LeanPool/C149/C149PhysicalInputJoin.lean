@@ -139,7 +139,7 @@ private lemma capped_pairing_tendsto {ι : Type*} {l : Filter ι}
   simpa only [cappedInputCoefficient, clippedGenerator] using
     (C149.GraphEntropyExpansion.tendsto_real_trace (hC.mul hG))
 
-omit [Nonempty H] in
+omit [DecidableEq H] [Nonempty H] in
 private lemma regularized_block_eq (τ : Matrix H H ℂ)
     (R : Matrix (Fin 2 × H) (Fin 2 × H) ℂ)
     (ε : ℝ) (b : Fin 2) :
@@ -154,7 +154,7 @@ private lemma regularized_block_eq (τ : Matrix H H ℂ)
   rw [hn]
   simp only [Matrix.smul_apply, smul_smul]
 
-omit [Nonempty H] in
+omit [DecidableEq H] [Nonempty H] in
 private lemma regularized_block_tendsto (τ : Matrix H H ℂ)
     (R : Matrix (Fin 2 × H) (Fin 2 × H) ℂ) (b : Fin 2) :
     Tendsto (fun ε : ℝ => physicalLabelBlock (fixedHelperRegularize τ R ε) b)
@@ -168,7 +168,7 @@ private lemma regularized_block_tendsto (τ : Matrix H H ℂ)
     (hε.smul (tendsto_const_nhds (x := ((1/2:ℝ) • τ)))))
   simpa only [regularized_block_eq, zero_smul, add_zero, one_smul] using hh
 
-omit [Nonempty H] in
+omit [DecidableEq H] [Nonempty H] in
 private lemma regularized_block_hermitian (τ : Matrix H H ℂ)
     (hτ : τ.PosDef) (R : Matrix (Fin 2 × H) (Fin 2 × H) ℂ)
     (hR : R.PosSemidef) (ε : ℝ) (b : Fin 2) :

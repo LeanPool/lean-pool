@@ -76,7 +76,7 @@ private theorem vertical_rank (hN : σ.N ≤ exp (labelCost σ)) :
   unfold stack
   refine le_trans (rank_vcut_tail ..) ?_
   simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, Nat.cast_mul,
-    Nat.cast_pow, vertical, Real.exp_add, Real.exp_nat_mul]
+    Nat.cast_pow, vertical, Real.exp_add, Real.exp_natCast_mul]
   gcongr
   · exact Real.le_exp_of_log_le d.size_minus
   · exact Real.le_exp_of_log_le d.size_plus

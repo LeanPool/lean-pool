@@ -95,7 +95,7 @@ theorem log_exp : ∀ᶠ t in 𝓝 (0 : ℝ), log (Circle.exp t) = t := by
   rw [log, Circle.coe_exp, Complex.exp_eq_exp_ℂ, ht]; simp
 
 theorem exp_log : ∀ᶠ z in 𝓝 (1 : Circle), Circle.exp (log z) = z := by
-  have h : Continuous ((↑) : Circle → ℂ) := continuous_subtype_val
+  have h : Continuous ((↑) : Circle → ℂ) := continuous_subtypeVal
   filter_upwards [(h.tendsto 1).eventually ExpLog.exp_log] with z hz
   rw [← Complex.exp_eq_exp_ℂ] at hz
   have hr : (ExpLog.log (z : ℂ)).re = 0 := by

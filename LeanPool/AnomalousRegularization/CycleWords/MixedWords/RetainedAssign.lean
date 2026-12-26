@@ -530,7 +530,7 @@ theorem exists_band_extension (hB0 : AmplitudePlancherelStatement.{v}) {r : ℝ}
   set Band := bandSubmodule (h := h) r with hBand
   let R0 : W →ₗ[ℝ] Band :=
     { toFun := fun F => ⟨fun x => ampFun r (ampLim π n s ampC F x) (ampLim π n s ampS F x),
-        fun x => ampLim_band hB0 hr hC hS (hdens F F.2.1) F.2 x⟩
+        fun x => ampLim_band hB0 hr hC hS (hdens F F.property.1) F.property x⟩
       map_add' := fun F G => by
         apply Subtype.ext
         have hfun : ((F + G : W) : ∀ x, Vec 2 → h x) =
@@ -540,7 +540,7 @@ theorem exists_band_extension (hB0 : AmplitudePlancherelStatement.{v}) {r : ℝ}
           simp
         change (fun x => ampFun r (ampLim π n s ampC ((F + G : W) : ∀ x, Vec 2 → h x) x)
           (ampLim π n s ampS ((F + G : W) : ∀ x, Vec 2 → h x) x)) = _
-        rw [hfun, ampFun_ampLim_add_smul hC hS hdens F.2 G.2 1 1]
+        rw [hfun, ampFun_ampLim_add_smul hC hS hdens F.property G.property 1 1]
         funext x z
         simp
       map_smul' := fun c F => by
@@ -551,7 +551,7 @@ theorem exists_band_extension (hB0 : AmplitudePlancherelStatement.{v}) {r : ℝ}
           simp
         change (fun x => ampFun r (ampLim π n s ampC ((c • F : W) : ∀ x, Vec 2 → h x) x)
           (ampLim π n s ampS ((c • F : W) : ∀ x, Vec 2 → h x) x)) = _
-        rw [hfun, ampFun_ampLim_add_smul hC hS hdens F.2 F.2 c 0]
+        rw [hfun, ampFun_ampLim_add_smul hC hS hdens F.property F.property c 0]
         funext x z
         simp }
   obtain ⟨E, hE⟩ := LinearMap.exists_extend R0
@@ -571,8 +571,8 @@ theorem exists_band_extension (hB0 : AmplitudePlancherelStatement.{v}) {r : ℝ}
     exact ampFun_congr_ae (ampLim_compact_ae hC hφ (hdens φ hφ.aestronglyMeasurable) x)
       (ampLim_compact_ae hS hφ (hdens φ hφ.aestronglyMeasurable) x)
   have hmeas : ∀ G x, AEStronglyMeasurable (R G x) volume := fun G x =>
-    (((E G).2 x).1 0).continuous.aestronglyMeasurable
-  refine ⟨R, fun g x => (E g).2 x, fun g g' hgg' => ?_, hcomp, fun C hC0 hcb g hg => ?_⟩
+    (((E G).property x).1 0).continuous.aestronglyMeasurable
+  refine ⟨R, fun g x => (E g).property x, fun g g' hgg' => ?_, hcomp, fun C hC0 hcb g hg => ?_⟩
   · -- a.e. invariance
     set N : ∀ x, Vec 2 → h x := fun y z => g y z - g' y z with hN
     have hN0 : ∀ x, N x =ᵐ[volume] 0 := fun x => (hgg' x).mono fun z hz => by simp [hN, hz]
@@ -863,9 +863,11 @@ theorem exists_blockAmplitudes (hA1 : ChainCombinationStatement.{u, v})
   refine ⟨ampC, ampS, ⟨fun φ ψ hφ hψ a b => (hlin φ ψ hφ hψ a b).1, fun φ hφ x => ?_,
     fun φ hφ x => (hbd φ hφ x).1⟩, ⟨fun φ ψ hφ hψ a b => (hlin φ ψ hφ hψ a b).2,
     fun φ hφ x => ?_, fun φ hφ x => (hbd φ hφ x).2⟩, fun φ hφ => ?_, hident⟩
-  · exact lt_of_le_of_lt (hbd φ hφ x).1 (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+  · rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
+    exact lt_of_le_of_lt (hbd φ hφ x).1 (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
       (momentNorm_lt_top_of_compact π n₀ ϖ hφ))
-  · exact lt_of_le_of_lt (hbd φ hφ x).2 (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+  · rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
+    exact lt_of_le_of_lt (hbd φ hφ x).2 (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
       (momentNorm_lt_top_of_compact π n₀ ϖ hφ))
   · obtain ⟨f, u, w, hfφ, hc⟩ := hchain φ hφ
     rw [hident _ hbase φ hφ f u w hfφ hc]

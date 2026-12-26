@@ -124,7 +124,7 @@ theorem node_separation (m : ℝ) (hm : 0 < m) (r s : ℤ)
 /-- Taking a sample point to an integer Laurent power yields the same node phase. -/
 theorem node_pow (m : ℝ) (r : ℤ) (j : ℕ) :
     (node m r) ^ j = (Complex.exp (Complex.I * ((j : ℝ) * step m : ℝ))) ^ r := by
-  rw [node, ← Complex.exp_nat_mul, ← Complex.exp_int_mul]
+  rw [node, ← Complex.exp_natCast_mul, ← Complex.exp_intCast_mul]
   push_cast
   congr 1
   ring

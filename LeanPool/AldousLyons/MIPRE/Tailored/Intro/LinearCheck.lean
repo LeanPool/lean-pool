@@ -139,10 +139,10 @@ theorem fldAt_eq {N o : ℕ} (v : Fin N → ZMod 2) (x : (shoupBinField k hk).ca
     (h : ∀ i < k, getv N (o + i) v = ofBool (((shoupBinField k hk).toBits x).getD i false)) :
     fldAt k hk N o v = x := by
   apply (shoupCoordinateEquiv k hk).injective
-  simp only [fldAt, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [fldAt, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.apply_symm_apply, shoupCoordinateEquiv_apply]
   funext i
-  simp [LinearMap.pi_apply, vectorValue, h i i.2]
+  simp [LinearMap.pi_apply, vectorValue, h i i.isLt]
 
 variable (k hk)
 
@@ -161,7 +161,7 @@ theorem forall_fieldChecks_iff {N : ℕ}
     (κ : (shoupBinField k hk).carrier) (v : Fin N → ZMod 2) :
     (∀ χ ∈ fieldChecks k hk E κ, χ.Holds v) ↔ E v = κ := by
   simp only [fieldChecks, List.mem_ofFn, forall_exists_index, forall_apply_eq_imp_iff,
-    LinCheck.Holds, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    LinCheck.Holds, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.coe_proj, Function.eval]
   constructor
   · intro h

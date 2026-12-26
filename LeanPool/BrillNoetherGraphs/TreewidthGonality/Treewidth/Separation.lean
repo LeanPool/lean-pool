@@ -135,7 +135,7 @@ theorem isHittingSet_of_separates (𝔅 : Bramble H) {A B S : Finset V}
     intro u v r x hx
     rw [SimpleGraph.Walk.support_map, List.mem_map] at hx
     obtain ⟨y, _, rfl⟩ := hx
-    exact Finset.mem_coe.mp y.2
+    exact Finset.mem_coe.mp y.property
   obtain ⟨x, hxp, hxS⟩ :=
     hsep a haA b hbB (q.map (SimpleGraph.Embedding.induce (↑M : Set V)).toHom)
   exact ⟨x, Finset.mem_inter.mpr ⟨key _ _ q x hxp, hxS⟩⟩

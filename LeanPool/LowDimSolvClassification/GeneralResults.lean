@@ -375,7 +375,7 @@ theorem LinearEquiv.toSpanSingleton_symm_apply {x : L} (h : x ≠ 0) (a : K) :
 
 theorem LinearEquiv.toSpanSingleton_symm_apply' {x : L} (h : x ≠ 0) (y : Submodule.span K {x}) :
     ((LinearEquiv.toSpanSingleton K L h).symm y) • x = y := by
-  obtain ⟨a, hy⟩ := Submodule.mem_span_singleton.mp y.2
+  obtain ⟨a, hy⟩ := Submodule.mem_span_singleton.mp y.property
   have : y = ⟨a • x, mem_span_singleton.mpr ⟨a, rfl⟩⟩ := by
     ext
     rw [← hy]
@@ -575,8 +575,8 @@ def LieHom.smulRight (f : End K L) : K →ₗ⁅K⁆ End K L := {
   LinearMap.smulRight (LinearMap.id : K →ₗ[K] K) f with
   map_lie' := by
     intro x y
-    change (lieRingSelfModule.toBracket.1 x y : K) • f = ⁅x • f, y • f⁆
-    rw [show (lieRingSelfModule.toBracket.1 x y : K) = x * y - y * x from rfl,
+    change (lieRingSelfModule.toBracket.bracket x y : K) • f = ⁅x • f, y • f⁆
+    rw [show (lieRingSelfModule.toBracket.bracket x y : K) = x * y - y * x from rfl,
       show (⁅x • f, y • f⁆ : End K L) = (x • f) * (y • f) - (y • f) * (x • f) from rfl,
       smul_mul_smul_comm, smul_mul_smul_comm, mul_comm x y, sub_self, zero_smul, sub_self]
 }
@@ -637,7 +637,7 @@ theorem finrank_commutator_le_one_of_lie_basis {n : ℕ} (B : Basis (Fin n) K L)
   · rw [hX, span_zero_singleton, ← eq_bot_iff, LieSubmodule.toSubmodule_eq_bot] at h''
     rw [h'']
     refine le_trans ?_ (Nat.zero_le 1)
-    rw [le_zero_iff]
+    rw [nonpos_iff_eq_zero]
     apply finrank_bot
   · apply Submodule.finrank_mono at h''
     rwa [finrank_span_singleton hX] at h''
@@ -833,7 +833,7 @@ theorem LieIdeal.map_eq_image_of_surj {f : L →ₗ⁅K⁆ L'} (h : Function.Sur
   constructor
   · intro hx
     rcases LieIdeal.mem_map_of_surjective h hx with ⟨y, _⟩
-    use y.1, y.2
+    use y.val, y.property
   · intro hx
     rcases hx with ⟨y, hy, hxy⟩
     rw [← hxy]

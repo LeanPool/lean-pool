@@ -113,7 +113,7 @@ theorem nativeStageLiftFamily_glued_word_bound
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -186,7 +186,7 @@ theorem nativeStageLiftFamily_glued_word_spatial_energy_le
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -225,7 +225,7 @@ theorem nativeStageLiftFamily_glued_word_spatial_energy_le
   have hmatrix := nativeSlotLift_height_matrix_schur_budget slotLift hS P₀
   have hcomponent (u : CompIn G.comps) :
       ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (fun X => a τ X u) :=
-    (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn G.comps => hr v.1.root)
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn G.comps => hr v.val.root)
       u).contDiff.comp ha
   have hdensity (u : CompIn G.comps) := physical_jet_density_aemeasurable
     (volume.restrict AVenhance.unitCube) (P₀ + N) (liftLength D G.level)
@@ -269,7 +269,7 @@ theorem nativeStageLiftFamily_glued_factorial_spatial_energy_le
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -337,7 +337,7 @@ theorem nativeStageLiftFamily_glued_dissipation_word_bound
     (r : ℕ) (hr0 : 1 ≤ r) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -438,11 +438,11 @@ theorem native_liftedField_value_eq_constructed
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (p Naux sX sZ : ℕ) (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    {r : ℕ} (û : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    {r : ℕ} (û : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
     (hfield : IsLiftedField G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ aRep û) :
     ∀ v, ∀ t ∈ Set.Icc tp tf,
       (û v t).toFunction.jet (valueIndex2 r) =ᵐ[volume.restrict AVenhance.unitCube]
@@ -461,7 +461,7 @@ theorem native_liftedField_value_eq_constructed
   apply (hfield.2.2 v t ht).trans
   apply Filter.Eventually.of_forall
   intro x
-  refine congrArg (fun f : ∀ w : CompIn G.comps, hr w.1.root => f v) ?_
+  refine congrArg (fun f : ∀ w : CompIn G.comps, hr w.val.root => f v) ?_
   apply gluedLift_coeff_congr
   intro j hj hcut hh hhh n _hn m α X z v' u
   have hjodd : Odd j := (Finset.mem_filter.mp hj).2.1
@@ -495,7 +495,7 @@ theorem nativeStageLiftFamily_glued_dissipation_spatial_energy_le
     (r : ℕ) (hr0 : 1 ≤ r) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)
@@ -541,7 +541,7 @@ theorem nativeStageLiftFamily_glued_dissipation_spatial_energy_le
     (nativeSlotLift_height_matrix_schur_budget slotLift hS P₀) hK
   have hcomponent (u : CompIn G.comps) :
       ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (fun X => a τ X u) :=
-    (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn G.comps => hr v.1.root)
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn G.comps => hr v.val.root)
       u).contDiff.comp ha
   have hdensity (u : CompIn G.comps) := physical_gradient_density_aemeasurable
     (volume.restrict AVenhance.unitCube) (P₀ + N) (liftLength D G.level)
@@ -591,7 +591,7 @@ theorem nativeStageLiftFamily_glued_dissipation_spatial_energy_le_of_price_le
     (r : ℕ) (hr0 : 1 ≤ r) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2))
     (kset : Finset ℤ) (hodd : ∀ j ∈ kset, Odd j) (ϖ : ℤ → ℝ → ℝ)
     (c εc τ : ℝ) (hc : c ≠ 0) (hεc : 0 ≤ εc) (hεc1 : εc ≤ 1)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a τ))
     (chart label : ℤ → ℝ → Vec 2 → Vec 2)
     {C : ℝ} (hC : 1 ≤ C)

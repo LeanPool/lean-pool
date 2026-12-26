@@ -157,7 +157,7 @@ relation), as a formula over the ordered expansion. -/
 noncomputable def lexTupleLeF (d : ℕ) : (L.sum Language.order).Formula (Fin 2 × Fin d) :=
   (Formula.iInf fun i : Fin d => oEqF (0, i) (1, i)) ⊔
     Formula.iSup fun j : Fin d =>
-      (Formula.iInf fun i : {i : Fin d // i < j} => oEqF (0, i.1) (1, i.1)) ⊓
+      (Formula.iInf fun i : {i : Fin d // i < j} => oEqF (0, i.val) (1, i.val)) ⊓
         oLtF (0, j) (1, j)
 
 private theorem realize_lexTupleLeF {d : ℕ} {v : Fin 2 × Fin d → A} :

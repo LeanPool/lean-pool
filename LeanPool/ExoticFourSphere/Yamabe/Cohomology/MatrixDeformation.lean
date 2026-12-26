@@ -36,7 +36,7 @@ private lemma diagonal_homotopy [DecidableEq ι] (M : Matrix ι ι ℝ) :
     · unfold transvection
       refine continuous_const.add (continuous_matrix fun x y ↦ ?_)
       simp only [single_apply]
-      exact (continuous_subtype_val.mul continuous_const).if_const _ continuous_const
+      exact (continuous_subtypeVal.mul continuous_const).if_const _ continuous_const
     · simp
     · simp
     · intro t

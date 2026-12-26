@@ -38,7 +38,7 @@ structure BwdSeq (ν : Measure (RingSpace d β)) (b : ℝ) (y : Fin d → ℤ) (
   lt : ∀ k, t (k + 1) < t k
   gap : ∀ k u, t (k + 1) < u → u < t k → ¬ RingAt ν (z k) u
   swap : ∀ k, SwapRule ν (t (k + 1)) (z k) (z (k + 1))
-  alt : ∀ k, (∃ e : Edge d, e.1 = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))) ∨
+  alt : ∀ k, (∃ e : Edge d, e.val = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))) ∨
     (t (k + 1) = t k - 1 ∧ z (k + 1) = z k ∧ ∀ u, ¬ RingAt ν (z k) u)
 
 theorem exists_bwdSeq (hν : Good ν) (b : ℝ) (y : Fin d → ℤ) :
@@ -69,7 +69,7 @@ theorem BwdSeq.unbounded (hν : Good ν) {b : ℝ} {y : Fin d → ℤ} {t : ℕ 
   have hb : BddBelow (Set.range t) := by
     obtain ⟨T, hT⟩ := hcon
     exact ⟨T, by rintro _ ⟨k, rfl⟩; exact hT k⟩
-  by_cases hreal : ∀ k, ∃ e : Edge d, e.1 = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))
+  by_cases hreal : ∀ k, ∃ e : Edge d, e.val = s(z k, z (k + 1)) ∧ Rings ν e (t (k + 1))
   · exact not_bddBelow_of_ring_chain hν t z h.strictAnti hreal hb
   · push Not at hreal
     obtain ⟨k0, hk0⟩ := hreal

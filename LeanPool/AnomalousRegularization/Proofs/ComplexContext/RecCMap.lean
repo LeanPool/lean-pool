@@ -183,7 +183,7 @@ theorem appendC_paramsC (ch : RealChain) (p' : ℤ) (t : ℝ) (ζ : Vec 2)
       have hget : (ch.appendChild D p' t ζ).children.get (Fin.cast hl.symm k.castSucc) =
           ch.children.get k := by
         simp only [RealChain.appendChild, List.get_eq_getElem]
-        exact List.getElem_append_left k.2
+        exact List.getElem_append_left k.isLt
       rw [hget]
   · funext a
     simp [appendC, RealChain.paramsN]

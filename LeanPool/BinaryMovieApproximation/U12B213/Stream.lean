@@ -130,21 +130,21 @@ theorem added_packet_bound (x : GridWord) (L R : List ℤ) (l r : ℕ) (T : ℝ)
   have sub : B.card-A.card=(B\A).card := (Finset.card_sdiff_of_subset incl).symm
   have count : (B\A).card ≤ R.length := by
     let term (i : ↥(B\A)) : Fin R.length := ⟨i.val+r-L.length,by
-      have h := (Finset.mem_filter.mp (Finset.mem_sdiff.mp i.2).1).2.1.2.1
+      have h := (Finset.mem_filter.mp (Finset.mem_sdiff.mp i.property).1).2.1.2.1
       rw [List.length_append] at h
       have l : L.length ≤ i.val+r := by
         by_contra! h'
-        have q := (Finset.mem_filter.mp (Finset.mem_sdiff.mp i.2).1).2
+        have q := (Finset.mem_filter.mp (Finset.mem_sdiff.mp i.property).1).2
         have rank : rankAt (L++R) i.val=rankAt L i.val := List.getD_append _ _ _ _ (by omega)
-        exact (Finset.mem_sdiff.mp i.2).2
+        exact (Finset.mem_sdiff.mp i.property).2
           (Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),⟨q.1.1,h',rank ▸ q.1.2.2.1,
             (validOldBlock q.1.1 h') ▸ q.1.2.2.2⟩,rank ▸ q.2⟩)
       omega⟩
     have rescue (i : ↥(B\A)) : L.length ≤ i.val+r := by
       by_contra! h'
-      have q := (Finset.mem_filter.mp (Finset.mem_sdiff.mp i.2).1).2
+      have q := (Finset.mem_filter.mp (Finset.mem_sdiff.mp i.property).1).2
       have rank : rankAt (L++R) i.val=rankAt L i.val := List.getD_append _ _ _ _ (by omega)
-      exact (Finset.mem_sdiff.mp i.2).2
+      exact (Finset.mem_sdiff.mp i.property).2
         (Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),⟨q.1.1,h',rank ▸ q.1.2.2.1,
           (validOldBlock q.1.1 h') ▸ q.1.2.2.2⟩,rank ▸ q.2⟩)
     have inject : Function.Injective term := by
@@ -174,7 +174,7 @@ theorem mismatched_cut_charge (x : GridWord) (L : List ℤ) (l r : ℕ) (T : ℝ
       (U\V).card ≤ D.card := by
     let g (i : ↥(U\V)) : D :=
       ⟨rankAt L i.val,by
-        have k := h i i.2
+        have k := h i i.property
         have m : rankAt L i.val∈L := by
           rw [rankAt,List.getD_eq_getElem _ _ k.1]
           exact List.getElem_mem _
@@ -182,8 +182,8 @@ theorem mismatched_cut_charge (x : GridWord) (L : List ℤ) (l r : ℕ) (T : ℝ
     have gi : Function.Injective g := by
       intro i j eq
       have q := congrArg Subtype.val eq
-      have ki := (h i i.2).1
-      have kj := (h j j.2).1
+      have ki := (h i i.property).1
+      have kj := (h j j.property).1
       change rankAt L i.val=rankAt L j.val at q
       simp only [rankAt,List.getD_eq_getElem _ _ ki,List.getD_eq_getElem _ _ kj] at q
       exact Subtype.ext ((List.Nodup.getElem_inj_iff nodup).mp q)

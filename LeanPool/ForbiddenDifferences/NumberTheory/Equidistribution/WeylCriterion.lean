@@ -325,13 +325,13 @@ private lemma tendsto_iSup_stdExp_of_shift_discrepancy {ι : Type*} [Nonempty ι
   linarith [le_abs_self (2 * ∑ j ∈ Finset.range K, F j N)]
 
 private lemma fourier_unitAddCircle_coe_apply (k : ℤ) (x : ℝ) :
-    @fourier (1 : ℝ) k (x : UnitAddCircle) = CircleMethod.stdExp ((k : ℝ) * x) := by
-  rw [fourier_coe_apply, CircleMethod.stdExp_def]; congr 1; push_cast; ring
+    @AddCircle.fourier (1 : ℝ) k (x : UnitAddCircle) = CircleMethod.stdExp ((k : ℝ) * x) := by
+  rw [AddCircle.fourier_coe_apply, CircleMethod.stdExp_def]; congr 1; push_cast; ring
 
 private lemma integral_fourier_unitAddCircle_eq_zero {k : ℤ} (hk : k ≠ 0) :
-    (∫ t : UnitAddCircle, @fourier (1 : ℝ) k t ∂AddCircle.haarAddCircle) = 0 := by
-  simpa [fourierCoeff, fourier_zero, neg_eq_zero, hk] using
-    congr_fun (fourierCoeff_fourier (T := (1 : ℝ)) 0) (-k)
+    (∫ t : UnitAddCircle, @AddCircle.fourier (1 : ℝ) k t ∂AddCircle.haarAddCircle) = 0 := by
+  simpa [fourierCoeff, AddCircle.fourier_zero, neg_eq_zero, hk] using
+    congr_fun (AddCircle.fourierCoeff_fourier (T := (1 : ℝ)) 0) (-k)
 
 private lemma norm_expAvg_int_eq_natAbs (s : ℕ → ℝ) (k : ℤ) (N m : ℕ) :
     ‖expAvg s (k : ℝ) N m‖ = ‖expAvg s (k.natAbs : ℝ) N m‖ := by
@@ -354,7 +354,7 @@ private lemma hasShiftCircleLimit_of_tendsto_iSup_stdExp {ι : Type*} [Nonempty 
       BddAbove (Set.range fun i : ι ↦ circleDisc s g N (σ i)) :=
     ⟨2 * ‖g‖, by rintro _ ⟨i, rfl⟩; exact circleDisc_le_two_norm s g N (σ i)⟩
   have hspan : ∀ {g : C(UnitAddCircle, ℂ)},
-      g ∈ Submodule.span ℂ (Set.range (@fourier (1 : ℝ))) →
+      g ∈ Submodule.span ℂ (Set.range (@AddCircle.fourier (1 : ℝ))) →
       Filter.Tendsto (fun N : ℕ ↦ ⨆ i : ι, circleDisc s g N (σ i)) Filter.atTop (nhds 0) := by
     intro g hg; refine Submodule.span_induction ?_ ?_ ?_ ?_ hg
     · rintro _ ⟨k, rfl⟩; rcases eq_or_ne k 0 with rfl | hk
@@ -381,13 +381,13 @@ private lemma hasShiftCircleLimit_of_tendsto_iSup_stdExp {ι : Type*} [Nonempty 
           c * ∫ t : UnitAddCircle, g₁ t ∂AddCircle.haarAddCircle := by
         simpa [smul_eq_mul] using MeasureTheory.integral_const_mul c g₁
       dsimp only [circleDisc]; rw [hint]
-      simp only [ContinuousMap.smul_apply, smul_eq_mul, ← Finset.mul_sum]
+      simp only [smul_apply, smul_eq_mul, ← Finset.mul_sum]
       rw [← mul_assoc, mul_comm (N : ℂ)⁻¹ c, mul_assoc, ← mul_sub, norm_mul]
       gcongr; exact le_ciSup (hbdd g₁ N) i
   rw [Metric.tendsto_atTop]; intro ε hε
-  have hmem : f ∈ closure (Submodule.span ℂ (Set.range (@fourier (1 : ℝ))) :
+  have hmem : f ∈ closure (Submodule.span ℂ (Set.range (@AddCircle.fourier (1 : ℝ))) :
       Set C(UnitAddCircle, ℂ)) := by
-    rw [← Submodule.topologicalClosure_coe, span_fourier_closure_eq_top]; trivial
+    rw [← Submodule.topologicalClosure_coe, AddCircle.span_fourier_closure_eq_top]; trivial
   obtain ⟨g, hg, hfg⟩ := Metric.mem_closure_iff.mp hmem (ε / 4) (by positivity)
   rw [dist_eq_norm] at hfg
   obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.mp (hspan hg) (ε / 2) (half_pos hε)
@@ -582,14 +582,14 @@ theorem isWellDistributedModOne_iff_tendsto_iSup_stdExp_int (s : ℕ → ℝ) :
 theorem isWellDistributedModOne_iff_tendsto_iSup_pos_stdExp (s : ℕ → ℝ) :
     IsWellDistributedModOne s ↔ ∀ h : ℕ, 1 ≤ h →
       Filter.Tendsto (fun N : ℕ ↦ ⨆ m : {m : ℕ // 1 ≤ m},
-        ‖(N : ℂ)⁻¹ * ∑ n ∈ Finset.Icc 1 N, CircleMethod.stdExp ((h : ℝ) * s (n + m.1))‖)
+        ‖(N : ℂ)⁻¹ * ∑ n ∈ Finset.Icc 1 N, CircleMethod.stdExp ((h : ℝ) * s (n + m.val))‖)
         Filter.atTop (nhds 0) := by
   rw [← isWellDistributedModOne_shift_iff 1, isWellDistributedModOne_iff_tendsto_iSup_stdExp]
   let e : ℕ ≃ {m : ℕ // 1 ≤ m} :=
-    ⟨fun k ↦ ⟨k + 1, Nat.le_add_left 1 k⟩, fun m ↦ m.1 - 1, fun _ ↦ rfl,
+    ⟨fun k ↦ ⟨k + 1, Nat.le_add_left 1 k⟩, fun m ↦ m.val - 1, fun _ ↦ rfl,
       fun ⟨m, hm⟩ ↦ Subtype.ext (Nat.sub_add_cancel hm)⟩
   have heq (h N : ℕ) : (⨆ k : ℕ, ‖expAvg s (h : ℝ) N (k + 1)‖) =
-      ⨆ m : {m : ℕ // 1 ≤ m}, ‖expAvg s (h : ℝ) N m.1‖ := by
+      ⨆ m : {m : ℕ // 1 ≤ m}, ‖expAvg s (h : ℝ) N m.val‖ := by
     rw [← e.iSup_comp]; exact iSup_congr fun k ↦ rfl
   dsimp only [expAvg] at heq
   simp_rw [show ∀ n k : ℕ, n + k + 1 = n + (k + 1) by omega, heq]
@@ -605,7 +605,7 @@ theorem isWellDistributedModOne_iff_forall_continuousMap (s : ℕ → ℝ) :
     fun hcont h hh ↦ ?_⟩
   have hk : (h : ℤ) ≠ 0 := by omega
   simpa only [integral_fourier_unitAddCircle_eq_zero hk, sub_zero,
-    fourier_unitAddCircle_coe_apply, Int.cast_natCast] using hcont (@fourier (1 : ℝ) (h : ℤ))
+    fourier_unitAddCircle_coe_apply, Int.cast_natCast] using hcont (@AddCircle.fourier (1 : ℝ) (h : ℤ))
 
 /-- Continuous $1$-periodic characterization of well-distribution modulo $1$. -/
 theorem isWellDistributedModOne_iff_forall_periodic (s : ℕ → ℝ) :
@@ -697,7 +697,7 @@ theorem isEquidistributedModOne_iff_forall_continuousMap (s : ℕ → ℝ) :
     dsimp only [circleDisc] at h0; simpa only [Nat.add_zero] using h0
   · have hk : (h : ℤ) ≠ 0 := by omega
     simpa only [integral_fourier_unitAddCircle_eq_zero hk, fourier_unitAddCircle_coe_apply,
-      Int.cast_natCast] using hcont (@fourier (1 : ℝ) (h : ℤ))
+      Int.cast_natCast] using hcont (@AddCircle.fourier (1 : ℝ) (h : ℤ))
 
 /-- Continuous $1$-periodic characterization of equidistribution modulo $1$. -/
 theorem isEquidistributedModOne_iff_forall_periodic (s : ℕ → ℝ) :

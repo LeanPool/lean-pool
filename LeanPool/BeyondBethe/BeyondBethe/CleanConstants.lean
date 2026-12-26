@@ -70,17 +70,17 @@ theorem outsidePairEntropy_le
     {r s a b : Fin n}
     (hρ : 0 < outsideMassTwo (pairAlpha X r s) a b) :
     -(∑ l : OutsideColumn a b,
-        pairAlpha X r s l.1 * Real.log (pairAlpha X r s l.1)) ≤
+        pairAlpha X r s l.val * Real.log (pairAlpha X r s l.val)) ≤
       outsideMassTwo (pairAlpha X r s) a b *
         Real.log (n / outsideMassTwo (pairAlpha X r s) a b) := by
   let ρ := outsideMassTwo (pairAlpha X r s) a b
-  let αo : OutsideColumn a b → ℝ := fun l ↦ pairAlpha X r s l.1
+  let αo : OutsideColumn a b → ℝ := fun l ↦ pairAlpha X r s l.val
   have hne : ¬ IsEmpty (OutsideColumn a b) := by
     intro hempty
     let : IsEmpty (OutsideColumn a b) := hempty
     have hsum := sum_outsideColumn_eq_outsideMassTwo
       (pairAlpha X r s) a b
-    have hzero : (∑ l : OutsideColumn a b, pairAlpha X r s l.1) = 0 := by
+    have hzero : (∑ l : OutsideColumn a b, pairAlpha X r s l.val) = 0 := by
       apply Finset.sum_eq_zero
       intro l _
       exact isEmptyElim l
@@ -89,11 +89,11 @@ theorem outsidePairEntropy_le
   have hsum : ∑ l, αo l = ρ := by
     dsimp only [αo, ρ]
     exact sum_outsideColumn_eq_outsideMassTwo _ _ _
-  have hα : ∀ l, 0 ≤ αo l := fun l ↦ pairAlpha_nonneg hX r s l.1
+  have hα : ∀ l, 0 ≤ αo l := fun l ↦ pairAlpha_nonneg hX r s l.val
   have hent := shannonEntropy_of_mass_le hα (show 0 < ρ from hρ) hsum
   have hcard : Fintype.card (OutsideColumn a b) ≤ n := by
     simpa using Fintype.card_le_of_injective
-      (fun l : OutsideColumn a b ↦ l.1) Subtype.val_injective
+      (fun l : OutsideColumn a b ↦ l.val) Subtype.val_injective
   have hcardpos : 0 < (Fintype.card (OutsideColumn a b) : ℝ) := by
     exact_mod_cast Fintype.card_pos
   have hquot : (Fintype.card (OutsideColumn a b) : ℝ) / ρ ≤ n / ρ := by
@@ -106,8 +106,8 @@ theorem outsidePairEntropy_le
   dsimp only [αo, ρ] at hfinal ⊢
   have heq :
       -(∑ l : OutsideColumn a b,
-          pairAlpha X r s l.1 * Real.log (pairAlpha X r s l.1)) =
-        shannonEntropy (fun l : OutsideColumn a b ↦ pairAlpha X r s l.1) := by
+          pairAlpha X r s l.val * Real.log (pairAlpha X r s l.val)) =
+        shannonEntropy (fun l : OutsideColumn a b ↦ pairAlpha X r s l.val) := by
     rw [shannonEntropy, ← Finset.sum_neg_distrib]
     apply Finset.sum_congr rfl
     intro l _
@@ -128,7 +128,7 @@ theorem outsideEntropyBracket_lt_four_scale
     {ell : ℝ} (hell : 1 ≤ ell)
     (hlogn : Real.log n ≤ ell * Real.log 2) :
     -(∑ l : OutsideColumn a b,
-        pairAlpha X r s l.1 * Real.log (pairAlpha X r s l.1)) +
+        pairAlpha X r s l.val * Real.log (pairAlpha X r s l.val)) +
         outsideMassTwo (pairAlpha X r s) a b * Real.log 2 <
       4 * ell := by
   let ρ := outsideMassTwo (pairAlpha X r s) a b
@@ -154,11 +154,11 @@ theorem outsideEntropyBracket_lt_four_scale
     nlinarith
   have hfirst :
       -(∑ l : OutsideColumn a b,
-          pairAlpha X r s l.1 * Real.log (pairAlpha X r s l.1)) ≤
+          pairAlpha X r s l.val * Real.log (pairAlpha X r s l.val)) ≤
         ρ * (ell * Real.log 2) + Real.negMulLog ρ := by
     calc
       -(∑ l : OutsideColumn a b,
-          pairAlpha X r s l.1 * Real.log (pairAlpha X r s l.1)) ≤
+          pairAlpha X r s l.val * Real.log (pairAlpha X r s l.val)) ≤
           ρ * Real.log ((n : ℝ) / ρ) := hent
       _ = ρ * Real.log n + Real.negMulLog ρ := by
         rw [hlogdiv, Real.negMulLog_def]

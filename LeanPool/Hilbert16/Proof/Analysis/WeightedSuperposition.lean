@@ -155,7 +155,7 @@ theorem weightedSuperposition
   obtain ⟨_, hH, _, _, hH0, hHscale, _⟩ := smoothRescaledRemainder V hV R hR hRzero
   let theta : I → ℝ := fun t ↦ Real.exp (-beta * (t : ℝ))
   have htheta : Continuous theta := Real.continuous_exp.comp
-    (continuous_const.mul continuous_subtype_val)
+    (continuous_const.mul continuous_subtypeVal)
   have htheta_range : ∀ t : I, 0 ≤ theta t ∧ theta t ≤ 1 := by
     intro t
     refine ⟨(Real.exp_pos _).le, Real.exp_le_one_iff.mpr ?_⟩
@@ -273,7 +273,7 @@ theorem weightedSuperposition
     have hexp : (theta t)⁻¹ * theta t ^ j =
         Real.exp ((1 - (j : ℝ)) * beta * (t : ℝ)) := by
       dsimp [theta]
-      rw [← Real.exp_neg, ← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_neg, ← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       ring
     rw [hexp]

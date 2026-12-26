@@ -443,7 +443,7 @@ private theorem contDiffAt_complexClm_comp {X A B C : Type*}
     {x : X} {f : X → A →L[ℂ] B} {g : X → B →L[ℂ] C}
     (hg : ContDiffAt ℝ ∞ g x) (hf : ContDiffAt ℝ ∞ f x) :
     ContDiffAt ℝ ∞ (fun y ↦ (g y).comp (f y)) x := by
-  let comp := (ContinuousLinearMap.compL ℂ A B C).bilinearRestrictScalars ℝ
+  let comp := (ContinuousLinearMap.compL ℂ A B C).bilinearRestrictScalars ℝ ℝ
   exact (comp.contDiff.contDiffAt.comp x hg).clm_apply hf
 
 private theorem contDiffAt_fixed_frame_transport {X A B C D : Type*}

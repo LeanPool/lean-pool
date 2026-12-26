@@ -70,7 +70,7 @@ theorem edge_stage (ℓ : ℕ) (hlev : F.G.level = F.m) (hmt : F.m ≤ D.term) :
 theorem frameReconConvAt_of_natural (ℓ : ℕ) (ρs : ℝ) (hρs : 0 ≤ ρs)
     (hlev : F.G.level = F.m) (hmt : F.m ≤ D.term) (hΛ : 1 ≤ D.Λ) (hκ : 0 < D.κ F.m)
     (hlen : F.Mn.lenFactor = 1)
-    (hw : ∀ (p : OddSlot) (s : ℝ), F.G.fam.weight p s = ocCutoff D.α D.q D.Λ F.m p.1 s)
+    (hw : ∀ (p : OddSlot) (s : ℝ), F.G.fam.weight p s = ocCutoff D.α D.q D.Λ F.m p.val s)
     (hπ : ∀ v, 0 < F.G.mass law v) : FrameReconConvAt F law ℓ ρs := by
   have hwin := window_end F
   intro hdesc Xb hXb û wHat Rres qres hval hplain hRm hqi hRb hqb
@@ -88,11 +88,11 @@ theorem frameReconConvAt_of_natural (ℓ : ℕ) (ρs : ℝ) (hρs : 0 ≤ ρs)
     exact congrFun hid v
   · rw [edge_stage F ℓ hlev hmt]
     exact hplain
-  · have h := convMass_flux (ι := CompIn F.G.comps) (h := fun v => hr v.1.root)
+  · have h := convMass_flux (ι := CompIn F.G.comps) (h := fun v => hr v.val.root)
       (D.κ F.m) ρs ρs 1 hκ hρs le_rfl (by rw [one_mul]) (fK F ℓ) ℓ
       (Finset.univ.sup (fK F ℓ)) hkK hKmax (F.G.mass law) hπ F.tp F.tf Rres Xb hXb hRm hRb
     rwa [one_pow, one_mul] at h
-  · have h := convMass_scalar (ι := CompIn F.G.comps) (h := fun v => hr v.1.root)
+  · have h := convMass_scalar (ι := CompIn F.G.comps) (h := fun v => hr v.val.root)
       ρs ρs 1 hρs le_rfl (by rw [one_mul]) (fK F ℓ) ℓ
       (Finset.univ.sup (fK F ℓ)) hkK hKmax (F.G.mass law) hπ F.tp F.tf qres Xb hqi hqb
     rwa [one_pow, one_mul] at h
@@ -157,22 +157,22 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 /-- **The finite readout preserves continuity in time.** -/
 theorem continuousOn_succReadout {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η : ℝ) {s : Set ℝ}
-    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.1.root))
+    (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.val.root))
     (hu : ∀ c, ContinuousOn (u c) s) (v : CompIn S) :
     ContinuousOn (fun t => succReadout m E η K (fun c => u c t) v) s := by
   classical
-  let f : CompIn S' → ℝ → TorusHk K (hr v.1.root) := fun c t =>
-    if heq : compParent m c.1 = v.1 then
-      E ^ (η * (compWord m c.1).length) •
+  let f : CompIn S' → ℝ → TorusHk K (hr v.val.root) := fun c t =>
+    if heq : compParent m c.val = v.val then
+      E ^ (η * (compWord m c.val).length) •
         cast (congrArg (fun r => TorusHk K (hr r))
-          ((compParent_root m c.1).symm.trans (congrArg Comp.root heq))) (u c t)
+          ((compParent_root m c.val).symm.trans (congrArg Comp.root heq))) (u c t)
     else 0
   change ContinuousOn (fun t => ∑ c, f c t) s
   refine continuousOn_finsetSum _ fun c _ => ?_
-  by_cases h : compParent m c.1 = v.1
+  by_cases h : compParent m c.val = v.val
   · simp only [f, h, ↓reduceDIte]
-    exact (continuousOn_rootCast ((compParent_root m c.1).symm.trans (congrArg Comp.root h))
-      (u c) (hu c)).const_smul (E ^ (η * (compWord m c.1).length) : ℝ)
+    exact (continuousOn_rootCast ((compParent_root m c.val).symm.trans (congrArg Comp.root h))
+      (u c) (hu c)).const_smul (E ^ (η * (compWord m c.val).length) : ℝ)
   · simp only [f, h, ↓reduceDIte]
     exact continuousOn_const
 
@@ -186,28 +186,28 @@ theorem frameReconW_continuousOn (F : Frame D hr Dm b j₀) (kc : ℕ)
   have hH : ∀ i j, ContinuousOn (fun t => menuCovPrimitive D F.Mn F.m t i j)
       (Set.Icc F.tp F.tf) := fun i j =>
     (continuous_apply j).comp_continuousOn ((continuous_apply i).comp_continuousOn hcovc)
-  have hAc := covPolyP_adj_continuousOn (E := hr v.1.root)
+  have hAc := covPolyP_adj_continuousOn (E := hr v.val.root)
     (fun t => menuCovPrimitive D F.Mn F.m t) (fun t => covBound (menuCovPrimitive D F.Mn F.m t))
     (fun _ => le_rfl) hH F.p 0 F.Naux (F.Naux - 2 * F.p) hK2
   have hZc := continuousOn_succReadout (S := F.G.comps) F.m (D.eps (F.m - 1)) F.η₀ F.Y hcont v
-  have hcast : ContinuousOn (fun t => torusCast (E := hr v.1.root)
+  have hcast : ContinuousOn (fun t => torusCast (E := hr v.val.root)
       (by omega : F.Naux = F.Naux - 2 * F.p + 2 * F.p)
       (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v))
       (Set.Icc F.tp F.tf) :=
-    (torusCast (E := hr v.1.root)
+    (torusCast (E := hr v.val.root)
       (by omega : F.Naux = F.Naux - 2 * F.p + 2 * F.p)).continuous.comp_continuousOn hZc
-  have hmain := (truncateTorusHk (E := hr v.1.root) hW).continuous.comp_continuousOn
+  have hmain := (truncateTorusHk (E := hr v.val.root) hW).continuous.comp_continuousOn
     (hAc.clm_apply hcast)
   refine hmain.congr fun t ht => ?_
   have hPZ := (F.lift.2.1 v t ht).1
   have hadj : IsCovImage (AVRegularity.covPolyP (menuCovPrimitive D F.Mn F.m t) F.p)
       (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v)
-      ((TorusAdj.covPolyP (E := hr v.1.root) (menuCovPrimitive D F.Mn F.m t)
+      ((TorusAdj.covPolyP (E := hr v.val.root) (menuCovPrimitive D F.Mn F.m t)
         le_rfl F.p 0 F.Naux).adj (F.Naux - 2 * F.p) hK2
         (torusCast (by omega : F.Naux = F.Naux - 2 * F.p + 2 * F.p)
           (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v))) := by
     intro φ hφ hp
-    have hid := (TorusAdj.covPolyP (E := hr v.1.root) (menuCovPrimitive D F.Mn F.m t)
+    have hid := (TorusAdj.covPolyP (E := hr v.val.root) (menuCovPrimitive D F.Mn F.m t)
       le_rfl F.p 0 F.Naux).ident (F.Naux - 2 * F.p) hK2
       (torusCast (by omega : F.Naux = F.Naux - 2 * F.p + 2 * F.p)
         (succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun v' => F.Y v' t) v)) φ
@@ -227,7 +227,7 @@ theorem frameReconEnergyAt_of_fullLift (F : Frame D hr Dm b j₀) (law : BirthLa
     (Acl kc ℓ : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p) {k : ℕ}
     (hk : k + F.N + 2 * F.p ≤ F.Naux) (hkk : kc + Dm + 1 ≤ k)
     (hkp : wPord Dm F.depth F.N Acl ℓ ≤ kc + (F.N + Dm)) {c₀ cr Ck Ain ω : ℝ}
-    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)}
+    {Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)}
     (cl : FullLiftClauses law F.G F.Gr F.m F.p F.Naux F.N F.depth F.sX F.sZ k hk F.η₀ c₀ cr
       F.tp F.tf Ck Ain F.Y Yw)
     (hp : RetainedPair F Yw) (hcr : 0 < cr) (hcr1 : cr ≤ 1)
@@ -299,8 +299,8 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
 observed slots with nonvanishing cutoff vanish. -/
 theorem gluedLift_eq_of_vanish {Dt : ℕ} {bw : ℝ} {j₀ : ℕ} (D : OCData) (m : ℕ)
     (Gw : GenStage D hr Dt bw j₀) (N H sX sZ : ℕ) (tp : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, hr v.1.root) (x : Vec 2)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, hr v.val.root) (x : Vec 2)
     (hτ : 0 < ocTau D.α D.q D.Λ m) (hcs : D.cellScaleSq m ≠ 0) (hρ : liftLength D m ≠ 0)
     (hseq : ∀ (k : ℤ) (hk : Odd k),
       IsLiftSequence (familyLiftData D m k (nativeChain m k) (liftLength D m)
@@ -358,10 +358,10 @@ variable {α s q : ℝ} {ζ : ℝ → ℝ} {Λ : ℕ} {φ₀ : Vec 2 → ℝ} {h
 /-- **The quiet entrance at the context**: the lifted field at `t_p` is the truncation of
 `P Z(t_p)`. -/
 theorem uhat_eq_trunc
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root)}
-    {PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root)}
-    {aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root}
-    {û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root)}
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root)}
+    {PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root)}
+    {aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root}
+    {û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root)}
     (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
       (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
     (hvan : CellVanish c CcT) (hsc : QuietScale c) (htp : c.tp ≤ c.tf) (v : CompIn c.G.comps) :
@@ -534,14 +534,14 @@ def NativeInputAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
     [∀ r, CompleteSpace (hr r)] [∀ r, Nontrivial (hr r)]
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr), mStar ≤ c.m →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
       (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
         (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
       (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
         (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
         (fun x => aZ t x v) Naux)
@@ -705,14 +705,14 @@ def FineLiftOrderCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec
     [∀ r, CompleteSpace (hr r)] [∀ r, Nontrivial (hr r)]
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr), mStar ≤ c.m →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
       (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
         (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
       (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
         (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
         (fun x => aZ t x v) Naux)
@@ -720,7 +720,7 @@ def FineLiftOrderCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec
         IsClassicalRep (c.Y v' t) (fun x => aY t x v') Naux),
       (∀ v : CompIn c.G.comps, Measurable
         (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc c.tp c.tf} =>
-          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.1.1 z.1.2 v)) →
+          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.val.1 z.val.2 v)) →
       FrameFineLiftAt (c.frame CcT PZ aRep û hlift aZ aY hZ hY) c.law kI.c₀ K c.Ain C
 
 /-- **The lift step of the fine tail at the order `kf` in the common prefix form**; the constants
@@ -823,14 +823,14 @@ def FineLiftCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
     [∀ r, CompleteSpace (hr r)] [∀ r, Nontrivial (hr r)]
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr), mStar ≤ c.m →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
       (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
         (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
       (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
         (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
         (fun x => aZ t x v) Naux)
@@ -838,7 +838,7 @@ def FineLiftCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
         IsClassicalRep (c.Y v' t) (fun x => aY t x v') Naux),
       (∀ v : CompIn c.G.comps, Measurable
         (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc c.tp c.tf} =>
-          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.1.1 z.1.2 v)) →
+          (c.frame CcT PZ aRep û hlift aZ aY hZ hY).uh z.val.1 z.val.2 v)) →
       FrameFineLiftAt (c.frame CcT PZ aRep û hlift aZ aY hZ hY) c.law kI.c₀
         (succDstar D₀ N p H + Lf) c.Ain C
 

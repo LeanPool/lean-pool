@@ -69,29 +69,29 @@ def markoffSurfaceRingEquiv {R : Type u} {S : Type v} [CommRing R] [CommRing S]
   toFun x :=
     ⟨Point.map e.toRingHom x.val, by
       change markoffPolynomial (Point.map e.toRingHom x.val) = 0
-      rw [markoffPolynomial_map, x.2, map_zero]⟩
+      rw [markoffPolynomial_map, x.property, map_zero]⟩
   invFun x :=
     ⟨Point.map e.symm.toRingHom x.val, by
       change markoffPolynomial (Point.map e.symm.toRingHom x.val) = 0
-      rw [markoffPolynomial_map, x.2, map_zero]⟩
-  left_inv x := by apply Subtype.ext; exact (pointRingEquiv e).left_inv x.1
-  right_inv x := by apply Subtype.ext; exact (pointRingEquiv e).right_inv x.1
+      rw [markoffPolynomial_map, x.property, map_zero]⟩
+  left_inv x := by apply Subtype.ext; exact (pointRingEquiv e).left_inv x.val
+  right_inv x := by apply Subtype.ext; exact (pointRingEquiv e).right_inv x.val
 
 @[simp] theorem coe_markoffSurfaceRingEquiv {R : Type u} {S : Type v}
     [CommRing R] [CommRing S] (e : R ≃+* S) (x : MarkoffSurface R) :
     ((markoffSurfaceRingEquiv e x : MarkoffSurface S) : Point S) =
-      Point.map e.toRingHom x.1 := rfl
+      Point.map e.toRingHom x.val := rfl
 
 /-- A Markoff point over a product ring is the same thing as a family of local Markoff points. -/
 def markoffSurfacePiEquiv {ι : Type*} {R : ι → Type u} [∀ i, CommRing (R i)] :
     MarkoffSurface (∀ i, R i) ≃ ∀ i, MarkoffSurface (R i) where
   toFun x i :=
-    ⟨⟨x.1.x1 i, x.1.x2 i, x.1.x3 i⟩, by
-      exact congrFun x.2 i⟩
+    ⟨⟨x.val.x1 i, x.val.x2 i, x.val.x3 i⟩, by
+      exact congrFun x.property i⟩
   invFun x :=
-    ⟨⟨fun i => (x i).1.x1, fun i => (x i).1.x2, fun i => (x i).1.x3⟩, by
+    ⟨⟨fun i => (x i).val.x1, fun i => (x i).val.x2, fun i => (x i).val.x3⟩, by
       funext i
-      exact (x i).2⟩
+      exact (x i).property⟩
   left_inv x := by apply Subtype.ext; ext i <;> rfl
   right_inv x := by funext i; apply Subtype.ext; rfl
 
@@ -106,24 +106,24 @@ noncomputable def markoffSurfaceCRTEquiv {ι : Type*} [Fintype ι] (a : ι → �
     (x : MarkoffSurface (ZMod (∏ i, a i))) (i : ι) :
     ((markoffSurfaceCRTEquiv a coprime x i : MarkoffSurface (ZMod (a i))) :
         Point (ZMod (a i))).x1 =
-      ZMod.castHom (Finset.dvd_prod_of_mem a (Finset.mem_univ i)) _ x.1.x1 := by
-  exact ZMod.prodEquivPi_apply a coprime x.1.x1 i
+      ZMod.castHom (Finset.dvd_prod_of_mem a (Finset.mem_univ i)) _ x.val.x1 := by
+  exact ZMod.prodEquivPi_apply a coprime x.val.x1 i
 
 @[simp] theorem markoffSurfaceCRTEquiv_coordinate_two {ι : Type*} [Fintype ι]
     (a : ι → ℕ) (coprime : Pairwise (Nat.Coprime on a))
     (x : MarkoffSurface (ZMod (∏ i, a i))) (i : ι) :
     ((markoffSurfaceCRTEquiv a coprime x i : MarkoffSurface (ZMod (a i))) :
         Point (ZMod (a i))).x2 =
-      ZMod.castHom (Finset.dvd_prod_of_mem a (Finset.mem_univ i)) _ x.1.x2 := by
-  exact ZMod.prodEquivPi_apply a coprime x.1.x2 i
+      ZMod.castHom (Finset.dvd_prod_of_mem a (Finset.mem_univ i)) _ x.val.x2 := by
+  exact ZMod.prodEquivPi_apply a coprime x.val.x2 i
 
 @[simp] theorem markoffSurfaceCRTEquiv_coordinate_three {ι : Type*} [Fintype ι]
     (a : ι → ℕ) (coprime : Pairwise (Nat.Coprime on a))
     (x : MarkoffSurface (ZMod (∏ i, a i))) (i : ι) :
     ((markoffSurfaceCRTEquiv a coprime x i : MarkoffSurface (ZMod (a i))) :
         Point (ZMod (a i))).x3 =
-      ZMod.castHom (Finset.dvd_prod_of_mem a (Finset.mem_univ i)) _ x.1.x3 := by
-  exact ZMod.prodEquivPi_apply a coprime x.1.x3 i
+      ZMod.castHom (Finset.dvd_prod_of_mem a (Finset.mem_univ i)) _ x.val.x3 := by
+  exact ZMod.prodEquivPi_apply a coprime x.val.x3 i
 
 @[simp] theorem markoffSurfaceCRTEquiv_origin {ι : Type*} [Fintype ι]
     (a : ι → ℕ) (coprime : Pairwise (Nat.Coprime on a)) :
@@ -168,21 +168,21 @@ abbrev CRTPrimewisePuncturedMarkoffSurface {ι : Type*} [Fintype ι] (a : ι →
 noncomputable def primewisePuncturedCRTEquiv {ι : Type*} [Fintype ι] (a : ι → ℕ)
     (coprime : Pairwise (Nat.Coprime on a)) :
     CRTPrimewisePuncturedMarkoffSurface a coprime ≃ PrimewisePuncturedMarkoffSurface a where
-  toFun x i := ⟨markoffSurfaceCRTEquiv a coprime x.1 i, x.2 i⟩
+  toFun x i := ⟨markoffSurfaceCRTEquiv a coprime x.val i, x.property i⟩
   invFun x :=
-    ⟨(markoffSurfaceCRTEquiv a coprime).symm (fun i => (x i).1), by
+    ⟨(markoffSurfaceCRTEquiv a coprime).symm (fun i => (x i).val), by
       intro i hi
-      apply (x i).2
+      apply (x i).property
       have heq :=
-        congrFun ((markoffSurfaceCRTEquiv a coprime).apply_symm_apply (fun j => (x j).1)) i
+        congrFun ((markoffSurfaceCRTEquiv a coprime).apply_symm_apply (fun j => (x j).val)) i
       exact heq.symm.trans hi⟩
   left_inv x := by
     apply Subtype.ext
-    exact (markoffSurfaceCRTEquiv a coprime).symm_apply_apply x.1
+    exact (markoffSurfaceCRTEquiv a coprime).symm_apply_apply x.val
   right_inv x := by
     funext i
     apply Subtype.ext
-    exact congrFun ((markoffSurfaceCRTEquiv a coprime).apply_symm_apply (fun j => (x j).1)) i
+    exact congrFun ((markoffSurfaceCRTEquiv a coprime).apply_symm_apply (fun j => (x j).val)) i
 
 /-- Every primewise-punctured global point is naively punctured, provided there is a local
 factor.  The converse is false in general; see `exists_naivePunctured_not_primewisePunctured`. -/
@@ -191,8 +191,8 @@ def primewisePuncturedToNaive {ι : Type*} [Fintype ι] [Nonempty ι] (a : ι �
     CRTPrimewisePuncturedMarkoffSurface a coprime →
       PuncturedMarkoffSurface (ZMod (∏ i, a i)) :=
   fun x =>
-    ⟨x.1, (ne_surfaceOrigin_iff_exists_crt_ne_surfaceOrigin a coprime x.1).2
-      ⟨Classical.choice inferInstance, x.2 _⟩⟩
+    ⟨x.val, (ne_surfaceOrigin_iff_exists_crt_ne_surfaceOrigin a coprime x.val).2
+      ⟨Classical.choice inferInstance, x.property _⟩⟩
 
 /-- The point `(1,1,1)` on the original Markoff surface. -/
 def unitMarkoffPoint (R : Type u) [CommRing R] : MarkoffSurface R :=
@@ -203,7 +203,7 @@ def unitMarkoffPoint (R : Type u) [CommRing R] : MarkoffSurface R :=
 theorem unitMarkoffPoint_ne_surfaceOrigin {R : Type u} [CommRing R] [Nontrivial R] :
     unitMarkoffPoint R ≠ surfaceOrigin R := by
   intro h
-  have := congrArg (fun x : MarkoffSurface R => x.1.x1) h
+  have := congrArg (fun x : MarkoffSurface R => x.val.x1) h
   change (1 : R) = 0 at this
   exact (one_ne_zero : (1 : R) ≠ 0) this
 
@@ -213,7 +213,7 @@ theorem exists_naivePunctured_not_primewisePunctured {ι : Type*} [Fintype ι]
     (a : ι → ℕ) (coprime : Pairwise (Nat.Coprime on a)) {i j : ι} (hij : i ≠ j)
     (hj : a j ≠ 1) :
     ∃ x : PuncturedMarkoffSurface (ZMod (∏ k, a k)),
-      ¬ IsPrimewisePunctured a coprime x.1 := by
+      ¬ IsPrimewisePunctured a coprime x.val := by
   classical
   have : Nontrivial (ZMod (a j)) := ZMod.nontrivial_iff.mpr hj
   let localPoints : ∀ k, MarkoffSurface (ZMod (a k)) :=
@@ -364,7 +364,7 @@ noncomputable def swap23CRTPrimewisePerm {ι : Type*} [Fintype ι] (a : ι → �
       fun i => vieta1PuncturedPerm _ (primewisePuncturedCRTEquiv a coprime x i) := by
   funext i
   apply Subtype.ext
-  exact congrFun (markoffSurfaceCRTEquiv_vieta1 a coprime x.1) i
+  exact congrFun (markoffSurfaceCRTEquiv_vieta1 a coprime x.val) i
 
 @[simp] theorem primewisePuncturedCRTEquiv_vieta2 {ι : Type*} [Fintype ι]
     (a : ι → ℕ) (coprime : Pairwise (Nat.Coprime on a))
@@ -373,7 +373,7 @@ noncomputable def swap23CRTPrimewisePerm {ι : Type*} [Fintype ι] (a : ι → �
       fun i => vieta2PuncturedPerm _ (primewisePuncturedCRTEquiv a coprime x i) := by
   funext i
   apply Subtype.ext
-  exact congrFun (markoffSurfaceCRTEquiv_vieta2 a coprime x.1) i
+  exact congrFun (markoffSurfaceCRTEquiv_vieta2 a coprime x.val) i
 
 @[simp] theorem primewisePuncturedCRTEquiv_vieta3 {ι : Type*} [Fintype ι]
     (a : ι → ℕ) (coprime : Pairwise (Nat.Coprime on a))
@@ -382,7 +382,7 @@ noncomputable def swap23CRTPrimewisePerm {ι : Type*} [Fintype ι] (a : ι → �
       fun i => vieta3PuncturedPerm _ (primewisePuncturedCRTEquiv a coprime x i) := by
   funext i
   apply Subtype.ext
-  exact congrFun (markoffSurfaceCRTEquiv_vieta3 a coprime x.1) i
+  exact congrFun (markoffSurfaceCRTEquiv_vieta3 a coprime x.val) i
 
 @[simp] theorem primewisePuncturedCRTEquiv_swap12 {ι : Type*} [Fintype ι]
     (a : ι → ℕ) (coprime : Pairwise (Nat.Coprime on a))
@@ -391,7 +391,7 @@ noncomputable def swap23CRTPrimewisePerm {ι : Type*} [Fintype ι] (a : ι → �
       fun i => swap12PuncturedPerm _ (primewisePuncturedCRTEquiv a coprime x i) := by
   funext i
   apply Subtype.ext
-  exact congrFun (markoffSurfaceCRTEquiv_swap12 a coprime x.1) i
+  exact congrFun (markoffSurfaceCRTEquiv_swap12 a coprime x.val) i
 
 @[simp] theorem primewisePuncturedCRTEquiv_swap23 {ι : Type*} [Fintype ι]
     (a : ι → ℕ) (coprime : Pairwise (Nat.Coprime on a))
@@ -400,6 +400,6 @@ noncomputable def swap23CRTPrimewisePerm {ι : Type*} [Fintype ι] (a : ι → �
       fun i => swap23PuncturedPerm _ (primewisePuncturedCRTEquiv a coprime x i) := by
   funext i
   apply Subtype.ext
-  exact congrFun (markoffSurfaceCRTEquiv_swap23 a coprime x.1) i
+  exact congrFun (markoffSurfaceCRTEquiv_swap23 a coprime x.val) i
 
 end BGS.Markoff

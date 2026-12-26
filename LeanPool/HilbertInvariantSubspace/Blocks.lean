@@ -314,7 +314,7 @@ private theorem exists_coeffBound' [FiniteDimensional ℂ E] (T : E →L[ℂ] E)
   have hφ : ∀ y, φ y = aeval T (X ^ 2 * y) := fun _ => rfl
   let W := LinearMap.range φ
   let b := Module.finBasis ℂ W
-  have hy : ∀ i, ∃ y, φ y = (b i : E →L[ℂ] E) := fun i => (b i).2
+  have hy : ∀ i, ∃ y, φ y = (b i : E →L[ℂ] E) := fun i => (b i).property
   choose y hy using hy
   have hC : ∀ i, ∃ C : ℝ, 0 ≤ C ∧ ∀ S : W, ‖b.repr S i‖ ≤ C * ‖(S : E →L[ℂ] E)‖ := fun i =>
     exists_bound_submodule W (b.coord i)
@@ -443,7 +443,7 @@ theorem IsBlock.finrank_eq {T : K →L[ℂ] K} {q : ℕ} (h : IsBlock T q) : fin
     have hd := X_pow_dvd_iff.1 ((ha _).1 h0)
     intro a
     rw [← hcoef a]
-    exact hd a a.2
+    exact hd a a.isLt
   have := finrank_eq_card_basis (Basis.mk hli hspan.ge)
   simpa using this
 

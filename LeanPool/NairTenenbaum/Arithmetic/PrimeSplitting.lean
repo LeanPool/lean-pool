@@ -53,7 +53,7 @@ theorem factorization_prod_primePart {k : ℕ} (n : Tuple k) (T : Finset ℕ)
       if p ∈ T then (n j : ℕ).factorization p else 0 := by
   classical
   simp only [Finset.prod_apply, PNat.coe_prod]
-  rw [Nat.factorization_prod (fun q _ => (primePart n q j).ne_zero), Finset.sum_apply']
+  rw [Nat.factorization_prod (fun q _ => (primePart n q j).ne_zero), sum_apply]
   calc
     ∑ q ∈ T, (primePart n q j : ℕ).factorization p =
         ∑ q ∈ T, if q = p then (n j : ℕ).factorization q else 0 := by

@@ -52,16 +52,16 @@ theorem ambient_source_lift_test_clamped_measurable
   have hm (Y y : Vec 2) : Measurable (fun t => Φ t Y y) :=
     data.raw_test_measurable A u ξ Y y
   have hf (t : ℝ) : IsBoxSmooth D D (Φ t) :=
-    (data.raw_test_box A u ξ _ (Set.projIcc a b hab t).2).mono hp hq
+    (data.raw_test_box A u ξ _ (Set.projIcc a b hab t).property).mono hp hq
   have hper (t : ℝ) (Y : Vec 2) : AVenhance.IsZ2Periodic (Φ t Y) :=
     liftApply_periodic Q sX sZ a b N H Cc hseq hh hhh n _ _
-      (Set.projIcc a b hab t).2 Y
+      (Set.projIcc a b hab t).property Y
   have hproj : Measurable (fun t : ℝ => (Set.projIcc a b hab t : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtypeVal
   have hs := sourceCoeff_parameter_measurable_of_ambient_inputs Q.edge hD Q.η
     (fun t : ℝ => (Set.projIcc a b hab t : ℝ)) Φ hm hf hper
     (fun v u d γ hγ α Y y => (hΓ v u d γ hγ α Y y).comp hproj)
-    (fun t => hΓbox _ (Set.projIcc a b hab t).2) j X z
+    (fun t => hΓbox _ (Set.projIcc a b hab t).property) j X z
   exact ((measurable_pi_apply v).comp hs).const_smul _
 end
 
@@ -98,16 +98,16 @@ theorem ambient_source_lift_test_clamped_measurable_of_coefficients
   have hm (Y y : Vec 2) : Measurable (fun t => Φ t Y y) :=
     data.raw_test_measurable A u ξ Y y
   have hf (t : ℝ) : IsBoxSmooth D D (Φ t) :=
-    (data.raw_test_box A u ξ _ (Set.projIcc a b hab t).2).mono hp hq
+    (data.raw_test_box A u ξ _ (Set.projIcc a b hab t).property).mono hp hq
   have hper (t : ℝ) (Y : Vec 2) : AVenhance.IsZ2Periodic (Φ t Y) :=
     liftApply_periodic_of_coefficients n (Cc hh n) _ _ Y
-      (fun m _ α v u => hperCoeff hh n m α v u _ (Set.projIcc a b hab t).2 Y)
+      (fun m _ α v u => hperCoeff hh n m α v u _ (Set.projIcc a b hab t).property Y)
   have hproj : Measurable (fun t : ℝ => (Set.projIcc a b hab t : ℝ)) :=
-    (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtype_val
+    (continuous_projIcc (a := a) (b := b) (h := hab)).measurable.subtypeVal
   have hs := sourceCoeff_parameter_measurable_of_ambient_inputs Q.edge hD Q.η
     (fun t : ℝ => (Set.projIcc a b hab t : ℝ)) Φ hm hf hper
     (fun v u d γ hγ α Y y => (hΓ v u d γ hγ α Y y).comp hproj)
-    (fun t => hΓbox _ (Set.projIcc a b hab t).2) j X z
+    (fun t => hΓbox _ (Set.projIcc a b hab t).property) j X z
   exact ((measurable_pi_apply v).comp hs).const_smul _
 end
 

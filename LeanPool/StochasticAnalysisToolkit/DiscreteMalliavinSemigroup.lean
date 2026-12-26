@@ -236,7 +236,7 @@ theorem ouSemigroup_eq_resample (hp : IsProbWeights p) (t : ℝ) (F : (∀ i, Ω
   conv_rhs => rw [← sum_hoeffding hp F]
   rw [map_sum, ouSemigroup_apply]
   refine sum_congr rfl fun S _ => ?_
-  rw [resample_hoeffding hp, univ_inter, ← Real.exp_nat_mul]
+  rw [resample_hoeffding hp, univ_inter, ← Real.exp_natCast_mul]
   congr 2
   ring
 
@@ -358,7 +358,7 @@ theorem ouSemigroup_grad_eq_resample (hp : IsProbWeights p) (a : ι) (t : ℝ)
     have h2 : (#(univ.erase a ∩ S) : ℝ) = #S - 1 := by
       rw [erase_inter, univ_inter, card_erase_of_mem ha, Nat.cast_sub (card_pos.2 ⟨a, ha⟩),
         Nat.cast_one]
-    rw [← Real.exp_nat_mul, ← Real.exp_add, h2]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add, h2]
     congr 1
     ring
   · simp

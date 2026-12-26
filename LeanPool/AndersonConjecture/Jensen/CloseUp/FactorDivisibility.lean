@@ -37,7 +37,7 @@ theorem close_up_aux_factor_dvd_a
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     (m : ℕ)
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
@@ -49,7 +49,7 @@ theorem close_up_aux_factor_dvd_a
       s.card = n'' + 1 + 1 + 1 → y ∈ s → ∀ (c : R.carrier),
       (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {s : Finset R.carrier}
     (hs_gcd : gcdComplexity s ≤ m)
@@ -64,7 +64,7 @@ theorem close_up_aux_factor_dvd_a
     (hc_n : (c_n : T) ∈ Ideal.map R.carrier.subtype
       (span (↑(insert a rest) : Set R.carrier))) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c_n : T), hle c_n.2⟩ : S.carrier) ∈
+      (⟨(c_n : T), hle c_n.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle)
           (span (↑(insert a rest) : Set R.carrier)) := by
   classical
@@ -100,13 +100,13 @@ theorem close_up_aux_factor_dvd_a
   have hc_n'_mem : (c_n' : T) ∈
       Ideal.map R.carrier.subtype (span (↑t_q' : Set R.carrier)) := hz_eq ▸ hz
   suffices hsuff : ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c_n' : T), hle c_n'.2⟩ : S.carrier) ∈
+      (⟨(c_n' : T), hle c_n'.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (span (↑t_q' : Set R.carrier)) by
     obtain ⟨S, hAext, hle, hc'_S⟩ := hsuff
     refine ⟨S, hAext, hle, ?_⟩
     rw [h_ie, Ideal.map_mul]
-    have hc_eq : (⟨(c_n : T), hle c_n.2⟩ : S.carrier) =
-        ⟨(q' : T), hle q'.2⟩ * ⟨(c_n' : T), hle c_n'.2⟩ := by
+    have hc_eq : (⟨(c_n : T), hle c_n.property⟩ : S.carrier) =
+        ⟨(q' : T), hle q'.property⟩ * ⟨(c_n' : T), hle c_n'.property⟩ := by
       ext
       simpa only [Subring.coe_mul] using hq'c.symm
     rw [hc_eq]
@@ -145,7 +145,7 @@ theorem close_up_aux_factor_dvd_a
       · refine ⟨R, ⟨le_refl _, fun r hr => hr, le_max_right _ _⟩, le_refl _, ?_⟩
         have h_id : Subring.inclusion (le_refl R.carrier) = RingHom.id R.carrier :=
           RingHom.ext fun x => Subtype.ext rfl
-        change (⟨(c_n' : T), le_refl R.carrier c_n'.2⟩ : R.carrier) ∈
+        change (⟨(c_n' : T), le_refl R.carrier c_n'.property⟩ : R.carrier) ∈
           Ideal.map (Subring.inclusion (le_refl R.carrier)) (span (↑t_q' : Set R.carrier))
         rw [h_id, Ideal.map_id,
           Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (Finset.mem_coe.mpr ha'_mem))
@@ -192,7 +192,7 @@ theorem close_up_aux_factor_dvd_c
       (s : Finset R.carrier) (_ : s.card ≤ n'' + 1 + 1) (c : R.carrier)
       (_ : (c : T) ∈ Ideal.map R.carrier.subtype (span (↑s : Set R.carrier))),
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+        (⟨(c : T), hle c.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle) (span (↑s : Set R.carrier)))
     {R : NSubring T} (hR_card : Cardinal.mk R.carrier < Cardinal.mk T)
     [DecidableEq R.carrier]
@@ -211,7 +211,7 @@ theorem close_up_aux_factor_dvd_c
       (c_n : T) ∈ Ideal.map R.carrier.subtype
         (span (↑(insert a rest) : Set R.carrier)) →
       ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-        (⟨(c_n : T), hle c_n.2⟩ : S.carrier) ∈
+        (⟨(c_n : T), hle c_n.property⟩ : S.carrier) ∈
           Ideal.map (Subring.inclusion hle)
             (span (↑(insert a rest) : Set R.carrier)))
     {q' : R.carrier} (hq' : Prime q')
@@ -222,7 +222,7 @@ theorem close_up_aux_factor_dvd_c
       (span (↑(insert a rest) : Set R.carrier)))
     (hq'c : q' ∣ c_n) :
     ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c_n : T), hle c_n.2⟩ : S.carrier) ∈
+      (⟨(c_n : T), hle c_n.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle)
           (span (↑(insert a rest) : Set R.carrier)) := by
   classical
@@ -243,12 +243,12 @@ theorem close_up_aux_factor_dvd_c
       span (↑(insert a rest) : Set R.carrier) :=
     prime_mul_span_insert_le q' a rest div_q_b hdiv_b
   suffices h_suff_b : ∃ S : NSubring T, IsAExtension R S ∧ ∃ (hle : R.carrier ≤ S.carrier),
-      (⟨(c_n' : T), hle c_n'.2⟩ : S.carrier) ∈
+      (⟨(c_n' : T), hle c_n'.property⟩ : S.carrier) ∈
         Ideal.map (Subring.inclusion hle) (span (↑(insert a rest') : Set R.carrier)) by
     obtain ⟨S, hAext, hle, hc'_S⟩ := h_suff_b
     refine ⟨S, hAext, hle, ?_⟩
-    have hc_eq : (⟨(c_n : T), hle c_n.2⟩ : S.carrier) =
-        ⟨(q' : T), hle q'.2⟩ * ⟨(c_n' : T), hle c_n'.2⟩ := by
+    have hc_eq : (⟨(c_n : T), hle c_n.property⟩ : S.carrier) =
+        ⟨(q' : T), hle q'.property⟩ * ⟨(c_n' : T), hle c_n'.property⟩ := by
       ext
       simpa only [Subring.coe_mul] using hq'c_val
     rw [hc_eq]
@@ -342,22 +342,7 @@ theorem close_up_aux_factor_dvd_c
           omega
         have hc_n'_mem2 : (c_n' : T) ∈ Ideal.map R.carrier.subtype
             (span (↑(insert a (rest'.erase (div_q_b b))) : Set R.carrier)) := by
-          have hspan_le : span (↑(insert a rest') : Set R.carrier) ≤
-              span (↑(insert a (rest'.erase (div_q_b b))) : Set R.carrier) := by
-            apply Ideal.span_le.mpr
-            intro x hx
-            rw [Finset.mem_coe, Finset.mem_insert] at hx
-            rcases hx with hxa | hx'
-            · rw [hxa]
-              exact Ideal.subset_span (Finset.mem_coe.mpr (Finset.mem_insert_self _ _))
-            · rcases eq_or_ne x (div_q_b b)
-                with rfl | hne
-              · rw [hdb_zero]
-                exact zero_mem _
-              · exact Ideal.subset_span
-                  (Finset.mem_coe.mpr
-                    (Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hne, hx'⟩)))
-          exact Ideal.map_mono hspan_le hc_n'_mem
+          simpa only [Finset.coe_insert, Ideal.span_insert, hspan_eq_b] using hc_n'_mem
         obtain ⟨S, hA, hl, hm⟩ :=
           ih R hR_card (insert a (rest'.erase (div_q_b b))) h_ins_card2 c_n' hc_n'_mem2
         exact ⟨S, hA, hl,
@@ -369,7 +354,7 @@ theorem close_up_aux_factor_dvd_c
         · refine ⟨R, ⟨le_refl _, fun r hr => hr, le_max_right _ _⟩, le_refl _, ?_⟩
           have h_id : Subring.inclusion (le_refl R.carrier) = RingHom.id R.carrier :=
             RingHom.ext fun x => Subtype.ext rfl
-          change (⟨(c_n' : T), le_refl R.carrier c_n'.2⟩ : R.carrier) ∈
+          change (⟨(c_n' : T), le_refl R.carrier c_n'.property⟩ : R.carrier) ∈
             Ideal.map (Subring.inclusion (le_refl R.carrier))
               (span (↑(insert a rest') : Set R.carrier))
           rw [h_id, Ideal.map_id,

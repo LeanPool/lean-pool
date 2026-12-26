@@ -65,7 +65,7 @@ lemma to_digits {n : ℕ} (hn : 0 < n) (hh : 0 ≤ h)
       refine ⟨0, by omega, fun _ => rfl, fun v => le_trans (b := 1) ?_
         (one_le_exp (by linarith [fieldLoss_ge K]))⟩
       simpa [t, neg, div_le_one (pow_pos hb' n)] using
-        (hy v).trans (show exp (n * h) ≤ (base h : ℝ) ^ n by rw [exp_nat_mul]; gcongr)
+        (hy v).trans (show exp (n * h) ≤ (base h : ℝ) ^ n by rw [exp_natCast_mul]; gcongr)
     · obtain ⟨q, hq⟩ := integral_near (t i)
       exact ⟨q, by omega, by omega, hq⟩
   choose q q0 qn hq using round_scaled

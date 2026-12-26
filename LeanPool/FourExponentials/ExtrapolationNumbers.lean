@@ -88,14 +88,14 @@ theorem extrapolation_numbers (X Y κ : ℝ) (hX : 0 ≤ X) (hY : 1 ≤ Y) (hκ 
       (Nat.factorial_le_pow s).trans ((Nat.pow_le_pow_left hs s).trans (Nat.pow_le_pow_right hS1
           hs))
     refine (show (s.factorial : ℝ) ≤ (S : ℝ) ^ S by exact_mod_cast hnat).trans ?_
-    rw [← Real.exp_log (by linarith : (0 : ℝ) < S), ← Real.exp_nat_mul]
+    rw [← Real.exp_log (by linarith : (0 : ℝ) < S), ← Real.exp_natCast_mul]
     have := Real.log_le_log (by linarith) hSN
     rw [Real.log_pow] at this; push_cast at this
     refine Real.exp_le_exp.2 ?_
     linarith [mul_le_mul_of_nonneg_left this (by linarith : (0 : ℝ) ≤ S)]
   -- (2) the zero factor: `t₁ t₂ S ≥ N⁴ / (8 q)` and `log (N - 1) ≥ q² / 2`
   have e2 : (1 / ((N : ℝ) - 1)) ^ (t₁ * t₂ * S) ≤ Real.exp (-(N * U / 16)) := by
-    rw [one_div, ← Real.exp_log (by linarith : (0 : ℝ) < N - 1), ← Real.exp_neg, ← Real.exp_nat_mul]
+    rw [one_div, ← Real.exp_log (by linarith : (0 : ℝ) < N - 1), ← Real.exp_neg, ← Real.exp_natCast_mul]
     refine Real.exp_le_exp.2 ?_
     have f1 : (N : ℝ) * (N * q) ≤ (2 * (t₁ * q)) * (2 * t₂) :=
       mul_le_mul h₁ h₂ (by positivity) (by positivity)
@@ -114,7 +114,7 @@ theorem extrapolation_numbers (X Y κ : ℝ) (hX : 0 ≤ X) (hY : 1 ≤ Y) (hκ 
     have : Real.log 4 ≤ 3 := by linarith [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4)]
     exact Real.exp_le_exp.2 (by linarith)
   have e4 : (Y * A) ^ S ≤ Real.exp ((Real.log Y + 3) * A) := by
-    rw [← Real.exp_log (by positivity : (0 : ℝ) < Y * A), ← Real.exp_nat_mul]
+    rw [← Real.exp_log (by positivity : (0 : ℝ) < Y * A), ← Real.exp_natCast_mul]
     refine Real.exp_le_exp.2 ?_
     have hA3 : Real.log A ≤ 3 * L := by
       have := Real.log_le_log (by positivity) (show A ≤ (N : ℝ) ^ 3 by

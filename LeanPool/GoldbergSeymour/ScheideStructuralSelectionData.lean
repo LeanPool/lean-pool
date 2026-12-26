@@ -33,17 +33,17 @@ structure ScheideStructuralSelectionData {V E : Type*} [Fintype V] [Fintype E] [
   retained : Fin retainedCount → Fin C.s
   retained_injective : Function.Injective retained
   retained_missing :
-    ∀ t : Fin retainedCount, C.gamma (retained t) ∈ MissingColors G phi (exitEquiv t).1
+    ∀ t : Fin retainedCount, C.gamma (retained t) ∈ MissingColors G phi (exitEquiv t).val
   selected_unique :
     ∀ (t t' : Fin retainedCount),
-      C.gamma (retained t') ∈ MissingColors G phi (exitEquiv t).1 → t' = t
+      C.gamma (retained t') ∈ MissingColors G phi (exitEquiv t).val → t' = t
   /-- The enumeration of original blocks not selected as retained blocks. -/
   absorbedEquiv : Fin absorbedCount ≃ { i : Fin C.s // i ∉ Set.range retained }
   count_eq : C.s = absorbedCount + retainedCount
   exit_count_eq : retainedCount = (ScheideExitVertices T phi).card
   partition :
     ∀ i : Fin C.s,
-      (∃! h : Fin absorbedCount, (absorbedEquiv h).1 = i) ∨
+      (∃! h : Fin absorbedCount, (absorbedEquiv h).val = i) ∨
         (∃! t : Fin retainedCount, retained t = i)
 
 end GoldbergSeymour

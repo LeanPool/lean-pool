@@ -103,14 +103,14 @@ theorem pow_two_le_translativeCoveringNumber_unitCube (d : ℕ) {r : ℝ}
 theorem pow_two_le_homotheticCoveringNumber_unitCube (d : ℕ) :
     (2 : ℕ∞) ^ d ≤ homotheticCoveringNumber (unitCube d) := by
   rw [homotheticCoveringNumber_eq_iInf_translativeCoveringNumber]
-  exact le_iInf fun r => pow_two_le_translativeCoveringNumber_unitCube d r.2
+  exact le_iInf fun r => pow_two_le_translativeCoveringNumber_unitCube d r.property
 
 /-- The cube gives the lower bound required for the optimal exponential rate. -/
 theorem pow_two_le_worstCaseCoveringNumber (d : ℕ) :
     (2 : ℕ∞) ^ d ≤ worstCaseCoveringNumber d :=
   (pow_two_le_homotheticCoveringNumber_unitCube d).trans
     (le_iSup (fun K : {K : ConvexBody (EuclideanSpace ℝ (Fin d)) //
-      (interior (K : Set (EuclideanSpace ℝ (Fin d)))).Nonempty} => homotheticCoveringNumber K.1)
+      (interior (K : Set (EuclideanSpace ℝ (Fin d)))).Nonempty} => homotheticCoveringNumber K.val)
       ⟨unitCube d, 0, zero_mem_interior_unitCube d⟩)
 
 private theorem cubeVertex_mem_frontier {d : ℕ} (hd : 0 < d) (ε : Fin d → Bool) :

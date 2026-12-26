@@ -95,7 +95,8 @@ theorem kerMap_splitMap (r : ℝ) (hr : r ≠ 0) (S : KernelSpec) (t : ℝ)
           ContinuousLinearMap.prod_apply, ContinuousLinearMap.smulRight_apply,
           ContinuousLinearMap.proj_apply, ContinuousLinearMap.coe_fst',
           ContinuousLinearMap.coe_snd', LinearMap.coe_toContinuousLinearMap',
-          Matrix.toLin'_apply, map_smul, Pi.smul_apply, Pi.add_apply, smul_eq_mul, hu]
+          Matrix.toLin'_apply', Matrix.mulVecLin_apply, map_smul, Pi.smul_apply, Pi.add_apply,
+          smul_eq_mul, hu]
         field_simp
     _ = (Matrix.mulVec (S.span t) u) a := (hspan a).symm
     _ = y a := by rw [hid]

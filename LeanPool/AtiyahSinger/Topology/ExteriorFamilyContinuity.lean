@@ -103,7 +103,7 @@ private theorem exteriorMap_mem_evenOdd {A B : Type*} [AddCommGroup A] [Module �
   have hp : (CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ A) i).map F.toLinearMap ≤
       CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ B) i := by
     simp only [CliffordAlgebra.evenOdd, Submodule.map_iSup, Submodule.map_pow]
-    exact iSup_mono (fun n ↦ pow_le_pow_left' hrange n.val)
+    exact iSup_mono (fun n ↦ pow_le_pow_left hrange n.val)
   exact (Submodule.map_le_iff_le_comap.mp hp) a.property
 
 -- The algebraic parity inverse and the continuous finite-rank bundle inverse agree.
@@ -150,7 +150,7 @@ theorem exists_exteriorParity_family_iso [IsFiniteRank E]
         refine hP.continuous.fst.prodMk ?_
         apply continuous_induced_rng.mpr
         exact (continuous_exteriorMap_family f e he).comp
-          (hP.continuous.fst.prodMk (continuous_subtype_val.comp hP.continuous.snd)) }
+          (hP.continuous.fst.prodMk (continuous_subtypeVal.comp hP.continuous.snd)) }
   exact ⟨L.toIso (fun y ↦ (l y).bijective), fun _ _ ↦ rfl⟩
 
 end AtiyahSinger.ComplexBundle

@@ -398,8 +398,8 @@ def BoundaryJointAt {μ : Cardinal.{u}} (hμ : μ ∈ C.W.eligible) : Prop :=
     (h : BoundaryMap K (C.faces hμ J) (C.faces hμ Kf)), h.PreservesMarks C →
     ∀ {α : Type u} (xs : α → BoundaryElt (C.faces hμ J)), #α < μ →
       C.W.DiagramEq (X := J) (Y := Kf)
-        (fun i => C.boundaryOcc J (xs i).1.1 (xs i).2)
-        (fun i => C.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2))
+        (fun i => C.boundaryOcc J (xs i).1.val (xs i).2)
+        (fun i => C.boundaryOcc Kf (xs i).1.val (h.onFace (xs i).1.property (xs i).2))
 
 /-- **Theorem 9.6 from Lemma 9.5 in the same dimension** (text.md:161-171). -/
 theorem completion_of_joint (hC : C.IsMarked) [CategoricalUnbounded K] :
@@ -411,9 +411,9 @@ theorem completion_of_joint (hC : C.IsMarked) [CategoricalUnbounded K] :
   refine ⟨T, hT, fun μ hμ hμT step joint X Y q hq => ?_⟩
   obtain ⟨Z, f, g, hf, hg, hfg⟩ := h μ hμ hμT step X Y
     (P := BoundaryElt (C.faces hμ X))
-    (fun x => C.boundaryOcc X x.1.1 x.2)
-    (fun x => C.boundaryOcc Y x.1.1 (q.onFace x.1.2 x.2))
-    (fun x => x.1.2)
+    (fun x => C.boundaryOcc X x.1.val x.2)
+    (fun x => C.boundaryOcc Y x.1.val (q.onFace x.1.property x.2))
+    (fun x => x.1.property)
     (fun o ho => ⟨⟨⟨o.1.down, ho⟩, o.2⟩, rfl⟩)
     (fun u hβ => joint X Y q hq (fun i => u i) hβ)
   refine ⟨Z, f, g, hf, hg, fun s hs x => ?_⟩

@@ -59,11 +59,11 @@ lemma continuous_zpow_on_unit_circle (n : ℤ) :
   cases n with
   | ofNat m =>
       simp only [Int.ofNat_eq_natCast, zpow_natCast]
-      exact continuous_subtype_val.pow m
+      exact continuous_subtypeVal.pow m
   | negSucc m =>
        simp only [zpow_negSucc]
        apply Continuous.inv₀
-       · exact continuous_subtype_val.pow (m + 1)
+       · exact continuous_subtypeVal.pow (m + 1)
        · exact fun x => pow_ne_zero _ (ne_zero_of_mem_unit_sphere x)
 
 /-- The span of moments is dense in the space of continuous functions on the unit circle. -/
@@ -91,7 +91,7 @@ lemma span_moments_dense : (Submodule.span ℂ (Set.range (fun n : ℤ => Contin
       rw [dense_iff_closure_eq, h_closure]
     apply h_stone_weierstrass A
     · rintro ⟨a, ha⟩ ⟨b, hb⟩ hab
-      refine ⟨⟨fun x => x.val, continuous_subtype_val⟩, ?_, ?_⟩
+      refine ⟨⟨fun x => x.val, continuous_subtypeVal⟩, ?_, ?_⟩
       · apply StarAlgebra.subset_adjoin
         simp only [Set.mem_singleton_iff]
       · simp_all
@@ -132,7 +132,7 @@ lemma span_moments_dense : (Submodule.span ℂ (Set.range (fun n : ℤ => Contin
     rw [mul_smul_comm]
     refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨i + j, ?_⟩)
     ext x
-    simp only [ContinuousMap.coe_mk, ContinuousMap.mul_apply]
+    simp only [ContinuousMap.coe_mk, mul_apply]
     rw [zpow_add₀ (ne_zero_of_mem_unit_sphere x)]
   | star =>
     rename_i h₁ h₂ h₃
@@ -198,7 +198,7 @@ lemma measure_eq_of_moments (μ₁ μ₂ : Measure (sphere (0 : ℂ) 1))
          fun n ↦ moments_eq_integers ⟨μ₁, inferInstance⟩ ⟨μ₂, inferInstance⟩ h n
       rw [Finsupp.mem_span_range_iff_exists_finsupp] at hf
       obtain ⟨c, rfl⟩ := hf
-      simp_rw [Finsupp.sum, ContinuousMap.coe_sum, ContinuousMap.coe_smul,
+      simp_rw [Finsupp.sum, FunLike.coe_sum, FunLike.coe_smul,
         ContinuousMap.coe_mk, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
       rw [integral_finsetSum, integral_finsetSum]
       · refine Finset.sum_congr rfl (fun i _ => ?_)

@@ -37,20 +37,20 @@ variable {Ω' E : Type*} [mΩ' : MeasurableSpace Ω'] [mE : MeasurableSpace E]
 omit [IsProbabilityMeasure P'] [IsProbabilityMeasure P] in
 /-- Integrating an `a`-measurable function against the identity `hid`. -/
 private lemma lintegral_mul_eq_of_setLIntegral_eq (hold : MeasurePreserving old P' P)
-    (A : {m : MeasurableSpace E // m ≤ mE}) {ψ : E → ℝ≥0∞} (hψ : Measurable[A.1] ψ)
+    (A : {m : MeasurableSpace E // m ≤ mE}) {ψ : E → ℝ≥0∞} (hψ : Measurable[A.val] ψ)
     {G : Ω' → ℝ≥0∞} (hG : AEMeasurable G P')
-    (hid : ∀ S : Set E, MeasurableSet[A.1] S → ∫⁻ x in S, ψ x ∂P = ∫⁻ ω in old ⁻¹' S, G ω ∂P')
-    {h : E → ℝ≥0∞} (hh : Measurable[A.1] h) :
+    (hid : ∀ S : Set E, MeasurableSet[A.val] S → ∫⁻ x in S, ψ x ∂P = ∫⁻ ω in old ⁻¹' S, G ω ∂P')
+    {h : E → ℝ≥0∞} (hh : Measurable[A.val] h) :
     ∫⁻ x, h x * ψ x ∂P = ∫⁻ ω, h (old ω) * G ω ∂P' := by
-  have hψm : Measurable[mE] ψ := hψ.mono A.2 le_rfl
+  have hψm : Measurable[mE] ψ := hψ.mono A.property le_rfl
   have holdm : Measurable[mΩ', mE] old := hold.measurable
-  have hcomp : ∀ {f : E → ℝ≥0∞}, Measurable[A.1] f →
+  have hcomp : ∀ {f : E → ℝ≥0∞}, Measurable[A.val] f →
       AEMeasurable (fun ω => f (old ω) * G ω) P' := fun hf =>
-    ((hf.mono A.2 le_rfl).comp holdm).aemeasurable.mul hG
-  refine @Measurable.ennreal_induction E A.1
+    ((hf.mono A.property le_rfl).comp holdm).aemeasurable.mul hG
+  refine @Measurable.ennreal_induction E A.val
     (fun h => ∫⁻ x, h x * ψ x ∂P = ∫⁻ ω, h (old ω) * G ω ∂P') ?_ ?_ ?_ h hh
   · intro c s hs
-    have hs' : MeasurableSet s := A.2 _ hs
+    have hs' : MeasurableSet s := A.property _ hs
     have e1 : (fun x => s.indicator (fun _ => c) x * ψ x) = s.indicator (fun x => c * ψ x) := by
       ext x; by_cases hx : x ∈ s <;> simp [hx]
     have e2 : (fun ω => s.indicator (fun _ => c) (old ω) * G ω) =
@@ -59,8 +59,8 @@ private lemma lintegral_mul_eq_of_setLIntegral_eq (hold : MeasurePreserving old 
     rw [e1, e2, lintegral_indicator hs', lintegral_indicator (holdm hs'),
       lintegral_const_mul _ hψm, lintegral_const_mul'' _ hG.restrict, hid s hs]
   · intro f g _ hf hg ihf ihg
-    have hfm : Measurable f := hf.mono A.2 le_rfl
-    have hgm : Measurable g := hg.mono A.2 le_rfl
+    have hfm : Measurable f := hf.mono A.property le_rfl
+    have hgm : Measurable g := hg.mono A.property le_rfl
     have e : ∀ x, (f + g) x * ψ x = f x * ψ x + g x * ψ x := fun x => by
       simp [add_mul]
     have e' : ∀ ω, (f + g) (old ω) * G ω = f (old ω) * G ω + g (old ω) * G ω := fun ω => by
@@ -73,7 +73,7 @@ private lemma lintegral_mul_eq_of_setLIntegral_eq (hold : MeasurePreserving old 
     have e' : ∀ ω, (⨆ n, f n (old ω)) * G ω = ⨆ n, f n (old ω) * G ω := fun ω => by
       rw [ENNReal.iSup_mul]
     simp only [e, e']
-    rw [lintegral_iSup (f := fun n x => f n x * ψ x) (fun n => ((hf n).mono A.2 le_rfl).mul hψm)
+    rw [lintegral_iSup (f := fun n x => f n x * ψ x) (fun n => ((hf n).mono A.property le_rfl).mul hψm)
         (fun m n hmn x => mul_le_mul' (hmono hmn x) le_rfl),
       lintegral_iSup' (f := fun n ω => f n (old ω) * G ω) (fun n => hcomp (hf n))
         (Eventually.of_forall fun ω m n hmn => mul_le_mul' (hmono hmn _) le_rfl)]
@@ -81,31 +81,31 @@ private lemma lintegral_mul_eq_of_setLIntegral_eq (hold : MeasurePreserving old 
 
 omit [IsProbabilityMeasure P'] in
 private lemma core (hold : MeasurePreserving old P' P)
-    (A : {m : MeasurableSpace E // m ≤ mE}) {ψ : E → ℝ≥0∞} (hψ : Measurable[A.1] ψ)
+    (A : {m : MeasurableSpace E // m ≤ mE}) {ψ : E → ℝ≥0∞} (hψ : Measurable[A.val] ψ)
     {G : Ω' → ℝ≥0∞} (hG : AEMeasurable G P')
-    (hid : ∀ S : Set E, MeasurableSet[A.1] S → ∫⁻ x in S, ψ x ∂P = ∫⁻ ω in old ⁻¹' S, G ω ∂P')
+    (hid : ∀ S : Set E, MeasurableSet[A.val] S → ∫⁻ x in S, ψ x ∂P = ∫⁻ ω in old ⁻¹' S, G ω ∂P')
     (p : ℕ) (hp : 1 ≤ p) :
     ∫⁻ x, ψ x ^ p ∂P ≤ ∫⁻ ω, G ω ^ p ∂P' := by
-  have key := fun {h : E → ℝ≥0∞} (hh : Measurable[A.1] h) =>
+  have key := fun {h : E → ℝ≥0∞} (hh : Measurable[A.val] h) =>
     lintegral_mul_eq_of_setLIntegral_eq hold A hψ hG hid hh
   rcases Nat.eq_or_lt_of_le hp with rfl | hp2
   · have := key (h := fun _ => 1) measurable_const
     simp only [pow_one]
     exact (by simpa using this : ∫⁻ x, ψ x ∂P = ∫⁻ ω, G ω ∂P').le
   -- truncation
-  have hψm : Measurable[mE] ψ := hψ.mono A.2 le_rfl
+  have hψm : Measurable[mE] ψ := hψ.mono A.property le_rfl
   have hold_lint : ∀ f : E → ℝ≥0∞, Measurable f → ∫⁻ ω, f (old ω) ∂P' = ∫⁻ x, f x ∂P :=
     fun f hf => by rw [← lintegral_map hf hold.measurable, hold.map_eq]
   have trunc : ∀ n : ℕ, ∫⁻ x, (min (ψ x) n) ^ p ∂P ≤ ∫⁻ ω, G ω ^ p ∂P' := by
     intro n
     set ψn : E → ℝ≥0∞ := fun x => min (ψ x) n with hψn
-    have hψn_a : Measurable[A.1] ψn := hψ.min measurable_const
-    have hψn_m : Measurable ψn := hψn_a.mono A.2 le_rfl
+    have hψn_a : Measurable[A.val] ψn := hψ.min measurable_const
+    have hψn_m : Measurable ψn := hψn_a.mono A.property le_rfl
     set X := ∫⁻ x, ψn x ^ p ∂P with hX
     set B := ∫⁻ ω, G ω ^ p ∂P' with hB
     have hXtop : X ≠ ⊤ := by
       have : X ≤ ∫⁻ _x, (n : ℝ≥0∞) ^ p ∂P := lintegral_mono fun x =>
-        pow_le_pow_left' (min_le_right _ _) p
+        pow_le_pow_left (min_le_right _ _) p
       refine ne_top_of_le_ne_top ?_ this
       simp [ENNReal.pow_eq_top_iff]
     by_cases hX0 : X = 0
@@ -174,7 +174,7 @@ private lemma core (hold : MeasurePreserving old P' P)
     _ = ⨆ n : ℕ, ∫⁻ x, (min (ψ x) n) ^ p ∂P := by
         refine lintegral_iSup (fun n => ?_) (fun m n hmn x => ?_)
         · exact (hψm.min measurable_const).pow_const p
-        · exact pow_le_pow_left' (min_le_min le_rfl (by exact_mod_cast hmn)) p
+        · exact pow_le_pow_left (min_le_min le_rfl (by exact_mod_cast hmn)) p
     _ ≤ _ := iSup_le trunc
 
 omit [IsProbabilityMeasure P'] in

@@ -31,36 +31,36 @@ theorem hasSum_inversePower_eq_lSeries_fiberCard
   apply e.hasSum_iff.mp
   have hsigma :
       Summable (fun x : Σ n, {a : α // ν a = n} ↦
-        ((ν x.2.1 : ℂ) ^ (-s))) :=
+        ((ν x.2.val : ℂ) ^ (-s))) :=
     hsum.comp_injective e.injective
   have hfiber (n : ℕ) :
       Summable (fun a : {a : α // ν a = n} ↦
-        ((ν a.1 : ℂ) ^ (-s))) :=
+        ((ν a.val : ℂ) ^ (-s))) :=
     Summable.of_finite
   have hfiberSum (n : ℕ) :
-      (∑' a : {a : α // ν a = n}, ((ν a.1 : ℂ) ^ (-s))) =
+      (∑' a : {a : α // ν a = n}, ((ν a.val : ℂ) ^ (-s))) =
         LSeries.term
           (fun n ↦ (Nat.card {a : α // ν a = n} : ℂ)) s n := by
     by_cases hn : n = 0
     · subst n
       have : IsEmpty {a : α // ν a = 0} :=
-        ⟨fun a ↦ (hν a.1) a.2⟩
+        ⟨fun a ↦ (hν a.val) a.property⟩
       simp
     · let : Fintype {a : α // ν a = n} := Fintype.ofFinite _
       rw [tsum_fintype, LSeries.term_of_ne_zero hn]
-      simp_rw [show ∀ a : {a : α // ν a = n}, ν a.1 = n from fun a ↦ a.2]
+      simp_rw [show ∀ a : {a : α // ν a = n}, ν a.val = n from fun a ↦ a.property]
       rw [Finset.sum_const, nsmul_eq_mul, Nat.card_eq_fintype_card,
         Finset.card_univ, Complex.cpow_neg, div_eq_mul_inv]
   have heq :
       (∑' x : Σ n, {a : α // ν a = n},
-        ((ν x.2.1 : ℂ) ^ (-s))) =
+        ((ν x.2.val : ℂ) ^ (-s))) =
         LSeries (fun n ↦ (Nat.card {a : α // ν a = n} : ℂ)) s := by
     calc
       _ = ∑' n, ∑' a : {a : α // ν a = n},
-          ((ν a.1 : ℂ) ^ (-s)) :=
+          ((ν a.val : ℂ) ^ (-s)) :=
         tsum_sigma_of_summable
           (fun x : Σ n, {a : α // ν a = n} ↦
-            ((ν x.2.1 : ℂ) ^ (-s))) hfiber hsigma
+            ((ν x.2.val : ℂ) ^ (-s))) hfiber hsigma
       _ = ∑' n, LSeries.term
           (fun n ↦ (Nat.card {a : α // ν a = n} : ℂ)) s n := by simp_all
       _ = LSeries (fun n ↦
@@ -78,7 +78,7 @@ theorem summable_inversePower_of_lSeriesSummable_fiberCard
   let e := Equiv.sigmaFiberEquiv ν
   apply e.summable_iff.mp
   change Summable (fun x : Σ n, {a : α // ν a = n} ↦
-    ‖((ν x.2.1 : ℂ) ^ (-s))‖)
+    ‖((ν x.2.val : ℂ) ^ (-s))‖)
   apply (summable_sigma_of_nonneg fun _ ↦ norm_nonneg _).mpr
   constructor
   · intro n
@@ -86,7 +86,7 @@ theorem summable_inversePower_of_lSeriesSummable_fiberCard
   · have houter :
         (fun n ↦
           ∑' a : {a : α // ν a = n},
-            ‖((ν a.1 : ℂ) ^ (-s))‖) =
+            ‖((ν a.val : ℂ) ^ (-s))‖) =
         (fun n ↦
           ‖LSeries.term
             (fun n ↦ (Nat.card {a : α // ν a = n} : ℂ)) s n‖) := by
@@ -94,12 +94,12 @@ theorem summable_inversePower_of_lSeriesSummable_fiberCard
       by_cases hn : n = 0
       · subst n
         have : IsEmpty {a : α // ν a = 0} :=
-          ⟨fun a ↦ (hν a.1) a.2⟩
+          ⟨fun a ↦ (hν a.val) a.property⟩
         simp
       · let : Fintype {a : α // ν a = n} := Fintype.ofFinite _
         rw [tsum_fintype, LSeries.term_of_ne_zero hn]
-        simp_rw [show ∀ a : {a : α // ν a = n}, ν a.1 = n from
-          fun a ↦ a.2]
+        simp_rw [show ∀ a : {a : α // ν a = n}, ν a.val = n from
+          fun a ↦ a.property]
         rw [Finset.sum_const, nsmul_eq_mul, Nat.card_eq_fintype_card,
           Finset.card_univ, norm_div, Complex.norm_natCast,
           Complex.cpow_neg, norm_inv, div_eq_mul_inv]

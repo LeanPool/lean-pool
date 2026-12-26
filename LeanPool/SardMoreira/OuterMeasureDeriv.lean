@@ -94,7 +94,7 @@ instance instClosedBallCoveringMeasureOfIsUnifLocDoublingMeasure
         exact (closedBall_subset_closedBall hrε.1.2.le).trans hδU
     rcases exists_closedBall_covering_tsum_measure_le_of_measure_zero μ (ENNReal.half_pos hε₀).ne'
       f _ hμ (fun x hx δ hδ ↦ hf x hx.1 δ hδ) with ⟨v, r', hvc, hv_sub, hrf, hs_sub, hv_tsum⟩
-    set goodR : α → ℝ := Function.extend (fun x : u ↦ x.1.1) (fun cr ↦ cr.1.2) r'
+    set goodR : α → ℝ := Function.extend (fun x : u ↦ x.val.1) (fun cr ↦ cr.val.2) r'
     have hinj : u.InjOn Prod.fst := by
       rintro ⟨x, δ₁⟩ h₁ ⟨x₂, δ₂⟩ h₂ (rfl : x = x₂)
       apply (hud.eq_or_disjoint h₁ h₂).resolve_right ?_
@@ -138,7 +138,7 @@ instance instClosedBallCoveringMeasureOfIsUnifLocDoublingMeasure
       grw [tsum_union_le (fun x ↦ μ (closedBall x (goodR x)))]
       rw [tsum_image (fun x ↦ μ (closedBall x (goodR x))) hinj]
       simp only [hgoodR_fst_u _ (Subtype.prop _),
-        fun x : ↑(v \ Prod.fst '' u) ↦ hgoodR_not_u x x.2.2]
+        fun x : ↑(v \ Prod.fst '' u) ↦ hgoodR_not_u x x.property.2]
       grw [← measure_biUnion huc hud (fun _ _ ↦ measurableSet_closedBall),
         tsum_mono_subtype (fun x ↦ μ (closedBall x (r' x))) sdiff_subset, ← ε.add_halves,
         ← add_assoc, hv_tsum, ← hμU]
@@ -164,7 +164,7 @@ lemma outerMeasure_le_mul' {μ : Measure α} [ClosedBallCoveringMeasure μ]
   intro ε hε
   obtain ⟨t, r, htc, -, hνμ, hsr, hμ⟩ : ∃ (t : Set α) (r : α → ℝ), Set.Countable t ∧ t ⊆ s ∧
       (∀ x ∈ t, ν (s ∩ closedBall x (r x)) ≤ (C + ε) * μ (closedBall x (r x))) ∧
-      s ⊆ ⋃ x ∈ t, closedBall x (r x) ∧ ∑' x : t, μ (closedBall x.1 (r x)) ≤ μ s + ε := by
+      s ⊆ ⋃ x ∈ t, closedBall x (r x) ∧ ∑' x : t, μ (closedBall x.val (r x)) ≤ μ s + ε := by
     refine exists_closedBall_covering_tsum_measure_le μ hε.ne'
       (fun x ↦ {r | ν (s ∩ closedBall x r) ≤ (C + ε) * μ (closedBall x r)}) s ?_
     intro x hx δ hδ
@@ -182,7 +182,7 @@ lemma outerMeasure_le_mul' {μ : Measure α} [ClosedBallCoveringMeasure μ]
       gcongr
       simpa
     _ ≤ ∑' x : t, ν (s ∩ closedBall x (r x)) := measure_iUnion_le _
-    _ ≤ ∑' x : t, (C + ε) * μ (closedBall x (r x)) := by gcongr with i; exact hνμ i i.2
+    _ ≤ ∑' x : t, (C + ε) * μ (closedBall x (r x)) := by gcongr with i; exact hνμ i i.property
     _ ≤ (C + ε) * (μ s + ε) := by rw [ENNReal.tsum_mul_left]; gcongr
 
 lemma outerMeasure_le_mul {μ : Measure α} [SigmaFinite μ] [ClosedBallCoveringMeasure μ]
@@ -326,7 +326,7 @@ lemma hasudorffMeasure_image_le_mul' {X : Type*} [MetricSpace X] [MeasurableSpac
   cases C with
   | top =>
     convert le_top
-    · simp [ENNReal.top_rpow_of_pos, hdimImg_pos, ENNReal.mul_eq_top, hμball, ENNReal.div_eq_top,
+    · simp [ENNReal.top_rpow_of_pos, hdimImg_pos, ENNReal.mul_eq_top, hμball, ENNReal.div_eq_top_iff,
         hsC.neg_resolve_right rfl]
     · infer_instance
   | coe C =>
@@ -339,7 +339,7 @@ lemma hasudorffMeasure_image_le_mul' {X : Type*} [MetricSpace X] [MeasurableSpac
       · assumption
       · simp
     apply outerMeasure_image_le_mul
-    · simp [ENNReal.div_eq_top, hdimImg_pos, hdimImg_pos.not_gt, hμball₀, hμball,
+    · simp [ENNReal.div_eq_top_iff, hdimImg_pos, hdimImg_pos.not_gt, hμball₀, hμball,
         ENNReal.mul_eq_top]
     intro x hx
     specialize h x hx
@@ -376,7 +376,7 @@ lemma hasudorffMeasure_image_le_mul' {X : Type*} [MetricSpace X] [MeasurableSpac
         filter_upwards [eventually_lt_nhds (b := δ) (mod_cast hδ₀)] with δ' hδ' y hy
         specialize hδ ⟨closedBall_subset_ball (mod_cast hδ') hy.2, hy.1⟩
         simp (disch := positivity)
-          only [dist_nndist, edist_nndist, ← ENNReal.coe_rpow_of_nonneg] at hδ ⊢
+          only [dist_nnDist, eDist_nnDist, ← ENNReal.coe_rpow_of_nonneg] at hδ ⊢
         exact mod_cast hδ
       · refine (ContinuousAt.tendsto ?_).eventually_le_const ?_
         · refine ENNReal.continuousAt_const_mul (by left; finiteness) |>.comp ?_

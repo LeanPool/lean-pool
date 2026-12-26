@@ -814,12 +814,12 @@ variable {τ : AspPerm} {n : ℕ}
 
 /-- Convert a tableau to the corresponding family of label sets. -/
 def labelChainOfTableau (T : SetValuedTableau τ n) : LabelChain τ n := by
-  refine ⟨fun i => {p | ∃ hp : p ∈ invSet τ, i ∈ T.1 ⟨p, hp⟩}, ?_⟩
+  refine ⟨fun i => {p | ∃ hp : p ∈ invSet τ, i ∈ T.val ⟨p, hp⟩}, ?_⟩
   refine ⟨?_, ?_⟩
   · intro p
     constructor
     · intro hp
-      rcases T.2.nonempty ⟨p, hp⟩ with ⟨i, hi⟩
+      rcases T.property.nonempty ⟨p, hp⟩ with ⟨i, hi⟩
       exact ⟨i, hp, hi⟩
     · rintro ⟨i, hp⟩
       exact hp.1
@@ -831,22 +831,22 @@ def labelChainOfTableau (T : SetValuedTableau τ n) : LabelChain τ n := by
       have hneq : (⟨p, hpτ⟩ : ↥(invSet τ)) ≠ ⟨q, hqτ⟩ := by
         simp_all
       exfalso
-      exact (not_le_of_gt hij) (T.2.weak hip hjq hpq hneq)
+      exact (not_le_of_gt hij) (T.property.weak hip hjq hpq hneq)
 
 /-- Convert a fixed-length chain of label sets to the corresponding tableau. -/
 noncomputable def tableauOfLabelChain (C : LabelChain τ n) :
     SetValuedTableau τ n := by
   classical
-  refine ⟨fun p => Finset.univ.filter fun i => p.1 ∈ C.1 i, ?_⟩
+  refine ⟨fun p => Finset.univ.filter fun i => p.val ∈ C.val i, ?_⟩
   refine ⟨?_, ?_⟩
   · intro p
-    rcases (C.2.cover p.1).mp p.2 with ⟨i, hi⟩
+    rcases (C.property.cover p.val).mp p.property with ⟨i, hi⟩
     exact ⟨i, by simp only [Finset.mem_filter, Finset.mem_univ, hi, and_self]⟩
   · intro p q i j hi hj hpq hneq
-    have hpC : p.1 ∈ C.1 i := by simpa using hi
-    have hqC : q.1 ∈ C.1 j := by simpa using hj
+    have hpC : p.val ∈ C.val i := by simpa using hi
+    have hqC : q.val ∈ C.val j := by simpa using hj
     by_cases hlt : i < j
-    · have hpq_eq : p.1 = q.1 := C.2.sep hlt p.1 hpC q.1 hqC hpq
+    · have hpq_eq : p.val = q.val := C.property.sep hlt p.val hpC q.val hqC hpq
       exfalso
       apply hneq
       apply Subtype.ext
@@ -855,21 +855,21 @@ noncomputable def tableauOfLabelChain (C : LabelChain τ n) :
 
 lemma mem_labelChainOfTableau_iff (T : SetValuedTableau τ n)
     (p : ↥(invSet τ)) (i : Fin n) :
-    p.1 ∈ (labelChainOfTableau T).1 i ↔ i ∈ T.1 p := by
+    p.val ∈ (labelChainOfTableau T).val i ↔ i ∈ T.val p := by
   constructor
   · rintro ⟨hp, hi⟩
     simp_all
   · intro hi
-    exact ⟨p.2, hi⟩
+    exact ⟨p.property, hi⟩
 
 lemma mem_labelChainOfTableau_tableauOfLabelChain_iff (C : LabelChain τ n)
     (p : ℤ × ℤ) (i : Fin n) :
-    p ∈ (labelChainOfTableau (tableauOfLabelChain C)).1 i ↔ p ∈ C.1 i := by
+    p ∈ (labelChainOfTableau (tableauOfLabelChain C)).val i ↔ p ∈ C.val i := by
   constructor
   · rintro ⟨hp, hi⟩
     simpa [tableauOfLabelChain] using hi
   · intro hp
-    have hpτ : p ∈ invSet τ := (C.2.cover p).mpr ⟨i, hp⟩
+    have hpτ : p ∈ invSet τ := (C.property.cover p).mpr ⟨i, hp⟩
     exact ⟨hpτ, by simp only [tableauOfLabelChain, Finset.mem_filter,
       Finset.mem_univ, hp, and_self]⟩
 
@@ -881,10 +881,10 @@ lemma tableauOfLabelChain_labelChainOfTableau (T : SetValuedTableau τ n) :
     apply Finset.ext
     intro i
     calc
-      i ∈ (tableauOfLabelChain (labelChainOfTableau T)).1 p
-        ↔ p.1 ∈ (labelChainOfTableau T).1 i := by
+      i ∈ (tableauOfLabelChain (labelChainOfTableau T)).val p
+        ↔ p.val ∈ (labelChainOfTableau T).val i := by
             simp only [tableauOfLabelChain, Finset.mem_filter, Finset.mem_univ, true_and]
-      _ ↔ i ∈ T.1 p := mem_labelChainOfTableau_iff T p i)
+      _ ↔ i ∈ T.val p := mem_labelChainOfTableau_iff T p i)
 
 /-- The label-chain reconstructed from the tableau of `C` is `C` itself. -/
 lemma labelChainOfTableau_tableauOfLabelChain (C : LabelChain τ n) :
@@ -1012,25 +1012,25 @@ lemma eq_of_isChain_getElem {L : List (Set (ℤ × ℤ) × ℤ)} (hChain : isCha
 /-- Convert a label chain with prescribed shifts to a shifted chain. -/
 noncomputable def pChainOfLabelChain (χs : Fin n → ℤ)
     (hχs : (List.ofFn χs).sum = τ.χ) (C : LabelChain τ n) : PChain τ := by
-  refine ⟨List.ofFn fun i => (C.1 i, χs i), ?_⟩
+  refine ⟨List.ofFn fun i => (C.val i, χs i), ?_⟩
   constructor
   · apply isChain_of_sep_ofFn
     intro i j hij p hp q hq hpq
-    exact C.2.sep hij p hp q hq hpq
+    exact C.property.sep hij p hp q hq hpq
   constructor
   · ext p
     rw [mem_boxUnion_iff_exists_mem]
     constructor
     · rintro ⟨x, hx, hp⟩
       rcases List.mem_ofFn.mp hx with ⟨i, rfl⟩
-      exact (C.2.cover p).mpr ⟨i, hp⟩
+      exact (C.property.cover p).mpr ⟨i, hp⟩
     · intro hp
-      rcases (C.2.cover p).mp hp with ⟨i, hi⟩
-      exact ⟨(C.1 i, χs i), List.mem_ofFn.mpr ⟨i, rfl⟩, hi⟩
+      rcases (C.property.cover p).mp hp with ⟨i, hi⟩
+      exact ⟨(C.val i, χs i), List.mem_ofFn.mpr ⟨i, rfl⟩, hi⟩
   · calc
-      chiSum (List.ofFn fun i => (C.1 i, χs i))
-        = (List.map Prod.snd (List.ofFn fun i => (C.1 i, χs i))).sum := by
-            simpa using chiSum_eq_sum_map_snd (List.ofFn fun i => (C.1 i, χs i))
+      chiSum (List.ofFn fun i => (C.val i, χs i))
+        = (List.map Prod.snd (List.ofFn fun i => (C.val i, χs i))).sum := by
+            simpa using chiSum_eq_sum_map_snd (List.ofFn fun i => (C.val i, χs i))
       _ = (List.ofFn χs).sum := by
             rw [List.map_ofFn]
             simp only [Function.comp_def]
@@ -1050,20 +1050,20 @@ noncomputable def fixedChiPChainOfLabelChain (χs : Fin n → ℤ)
 noncomputable def labelChainOfFixedChiPChain {χs : Fin n → ℤ}
     (C : FixedChiPChain τ n χs) :
     LabelChain τ n := by
-  have hlen : C.1.val.length = n := C.2.1
-  refine ⟨fun i => (C.1.val[i.1]'(by omega)).1, ?_⟩
+  have hlen : C.val.val.length = n := C.property.1
+  refine ⟨fun i => (C.val.val[i.val]'(by omega)).1, ?_⟩
   refine ⟨?_, ?_⟩
   · intro p
     constructor
     · intro hp
-      rw [← C.1.prop.2.1] at hp
+      rw [← C.val.prop.2.1] at hp
       rcases (mem_boxUnion_iff_exists_index.mp hp) with ⟨i, hi, hp⟩
       exact ⟨⟨i, by omega⟩, by simpa using hp⟩
     · rintro ⟨i, hi⟩
-      rw [← C.1.prop.2.1]
-      exact mem_boxUnion_iff_exists_index.mpr ⟨i.1, by omega, by simpa using hi⟩
+      rw [← C.val.prop.2.1]
+      exact mem_boxUnion_iff_exists_index.mpr ⟨i.val, by omega, by simpa using hi⟩
   · intro i j hij p hp q hq hpq
-    exact eq_of_isChain_getElem C.1.prop.1
+    exact eq_of_isChain_getElem C.val.prop.1
       (by omega) (by omega) hij
       p (by simpa using hp) q (by simpa using hq) hpq
 
@@ -1084,19 +1084,19 @@ noncomputable def labelChainEquivFixedChiPChain (χs : Fin n → ℤ)
     apply Subtype.ext
     apply List.ext_getElem
     · calc
-        (fixedChiPChainOfLabelChain χs hχs (labelChainOfFixedChiPChain C)).1.val.length = n := by
+        (fixedChiPChainOfLabelChain χs hχs (labelChainOfFixedChiPChain C)).val.val.length = n := by
           simp only [fixedChiPChainOfLabelChain, pChainOfLabelChain, List.length_ofFn]
-        _ = C.1.val.length := C.2.1.symm
+        _ = C.val.val.length := C.property.1.symm
     · intro i hi1 hi2
-      have hχi : (C.1.val[i]'hi2).2 = χs ⟨i, by simpa [C.2.1] using hi2⟩ := by
-        have h := congrArg (fun l => l[i]?) C.2.2
-        have hi : i < n := by simpa [C.2.1] using hi2
+      have hχi : (C.val.val[i]'hi2).2 = χs ⟨i, by simpa [C.property.1] using hi2⟩ := by
+        have h := congrArg (fun l => l[i]?) C.property.2
+        have hi : i < n := by simpa [C.property.1] using hi2
         simpa [chainChiList, hi2, hi] using h
       apply Prod.ext
       · simp only [fixedChiPChainOfLabelChain, pChainOfLabelChain,
           labelChainOfFixedChiPChain, List.getElem_ofFn]
       · simpa [fixedChiPChainOfLabelChain, pChainOfLabelChain,
-          labelChainOfFixedChiPChain, List.getElem_ofFn, C.2.1] using hχi.symm
+          labelChainOfFixedChiPChain, List.getElem_ofFn, C.property.1] using hχi.symm
 
 lemma length_LSet_of_LPerm (L : List AspPerm) :
     (lSetOfLPerm L).length = L.length := by
@@ -1159,7 +1159,7 @@ noncomputable def setValuedTableauEquivHeckeFactorization
     (h_321a : is321a τ) (χs : List ℤ)
     (h_len : χs.length = n) (h_sum : χs.sum = τ.χ) :
     SetValuedTableau τ n ≃ {A : HeckeFactorization τ // A.val.length = n ∧ chiList A = χs} := by
-  let χf : Fin n → ℤ := fun i => χs[i.1]'(by omega)
+  let χf : Fin n → ℤ := fun i => χs[i.val]'(by omega)
   have h_ofFn : List.ofFn χf = χs := by
     apply List.ext_getElem
     · simp only [List.length_ofFn, h_len]

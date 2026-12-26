@@ -53,10 +53,10 @@ lemma coeff_smulQ (r : ℚ) (a : HOrder δ) (g : Gamma δ) :
 lemma smulQ_add (r : ℚ) (a b : HOrder δ) : smulQ r (a + b) = smulQ r a + smulQ r b := by
   apply ofColex.injective
   ext g
-  simp [smulQ, mapRange_apply, ofColex_toColex, Finsupp.add_apply, mul_add]
+  simp [smulQ, mapRange_apply, ofColex_toColex, add_apply, mul_add]
 
 lemma coeff_add (a b : HOrder δ) (g : Gamma δ) : coeff (a + b) g = coeff a g + coeff b g := by
-  simp [coeff, Finsupp.add_apply]
+  simp [coeff, add_apply]
 
 lemma coeff_neg (a : HOrder δ) (g : Gamma δ) : coeff (-a) g = -coeff a g := by
   simp [coeff]
@@ -226,8 +226,10 @@ lemma card_eq (hδ : Order.IsSuccLimit δ) : lift.{u + 1} δ.card = #(HOrder δ)
 /-- The greatest `Γδ` coordinate at which a nonzero vector of `H(δ)` is nonzero. -/
 noncomputable def rankOf (a : HOrder δ) (ha : a ≠ 0) : Gamma δ :=
   (ofColex a).support.max' (by
-    rw [Finset.nonempty_iff_ne_empty, Ne, support_eq_empty]
-    simpa using ha)
+    apply Finset.ne_empty_iff_nonempty.mp
+    intro h
+    apply ha
+    exact support_eq_empty.mp h)
 
 lemma le_rankOf (a : HOrder δ) (ha : a ≠ 0) {j : Gamma δ} (hj : j ∈ (ofColex a).support) :
     j ≤ rankOf a ha :=
@@ -244,12 +246,14 @@ lemma coeff_rank_pos {a : HOrder δ} (ha : 0 < a) : 0 < coeff a (rankOf a ha.ne'
   have himem : i ∈ (ofColex a).support := mem_support_iff.mpr (by simpa [coeff] using hlt.ne')
   have hrank : rankOf a ha.ne' = i := by
     apply le_antisymm
-    · apply Finset.max'_le
-      intro j hj
-      rcases lt_trichotomy j i with hltj | heq | hgt
-      · exact hltj.le
-      · exact le_of_eq heq
-      · exact (mem_support_iff.mp hj (by simpa [coeff] using (hi j hgt).symm)).elim
+    · have hmax : (ofColex a).support.max' ⟨i, himem⟩ ≤ i := by
+        apply Finset.max'_le
+        intro j hj
+        rcases lt_trichotomy j i with hltj | heq | hgt
+        · exact hltj.le
+        · exact le_of_eq heq
+        · exact (mem_support_iff.mp hj (by simpa [coeff] using (hi j hgt).symm)).elim
+      simpa only [rankOf] using hmax
     · exact Finset.le_max' _ i himem
   simpa [coeff, hrank] using hlt
 
@@ -465,7 +469,7 @@ lemma exists_strict_bound_of_not_cofinal {α : Type v} [LinearOrder α] {s : Set
   exact ⟨β, hβ⟩
 
 lemma rankSupportCard (g : Gamma δ) : #((ofColex g).support : Set (OrdIndex δ)) < ℵ₀ :=
-  finset_card_lt_aleph0 _
+  mk_finset_lt_aleph0 _
 
 lemma posCone_coinitiality (hδ : Order.IsSuccLimit δ) :
     setCoinitiality (Ioi (0 : HOrder δ)) = Order.cof (OrdIndex δ) := by
@@ -482,26 +486,26 @@ lemma posCone_coinitiality (hδ : Order.IsSuccLimit δ) :
       have hlt : #used < Order.cof (OrdIndex δ) :=
         (rankSupportCard _).trans_le (aleph0_le_cof_ordIndex hδ)
       obtain ⟨β, hβ⟩ := exists_strict_bound_of_not_cofinal (not_cofinal_of_card_lt hlt)
-      obtain ⟨α, hαs, hβα⟩ := hs ⟨_root_.Order.succ β.1, hδ.succ_lt β.2⟩
+      obtain ⟨α, hαs, hβα⟩ := hs ⟨_root_.Order.succ β.val, hδ.succ_lt β.property⟩
       refine ⟨lowBasis α, mem_image_of_mem _ hαs, le_of_lt ?_⟩
       apply lowBasis_lt_of_support hx
       intro i hi
       have hiβ : i < β := hβ i hi
-      have hsucc : _root_.Order.succ β.1 ≤ α.1 := Subtype.mk_le_mk.1 hβα
-      exact hiβ.trans (Subtype.mk_lt_mk.2 ((_root_.Order.lt_succ β.1).trans_le hsucc))
+      have hsucc : _root_.Order.succ β.val ≤ α.val := Subtype.mk_le_mk.1 hβα
+      exact hiβ.trans (Subtype.mk_lt_mk.2 ((_root_.Order.lt_succ β.val).trans_le hsucc))
     exact (setCoinitiality_le ht hco).trans_eq ((mk_image_eq lowBasis_injective).trans hcard)
   · refine le_setCoinitiality ?_
     intro t ht hco
     refine le_of_not_gt ?_
     intro hlt
     let U : Set (OrdIndex δ) :=
-      ⋃ a : ↥t, ((ofColex (rankOf a.1 (ne_of_gt (ht a.2)))).support : Set (OrdIndex δ))
+      ⋃ a : ↥t, ((ofColex (rankOf a.val (ne_of_gt (ht a.property)))).support : Set (OrdIndex δ))
     have hU : #U < Order.cof (OrdIndex δ) := by
       by_cases hfin : #↥t < ℵ₀
       · have hidx : Finite (↥t) := mk_lt_aleph0_iff.1 hfin
         have hUfin : U.Finite :=
           Set.finite_iUnion fun a =>
-            ((ofColex (rankOf a.1 (ne_of_gt (ht a.2)))).support).finite_toSet
+            ((ofColex (rankOf a.val (ne_of_gt (ht a.property)))).support).finite_toSet
         exact (mk_lt_aleph0_iff.2 hUfin).trans_le (aleph0_le_cof_ordIndex hδ)
       · have hinf : ℵ₀ ≤ #↥t := le_of_not_gt hfin
         have hle : #U ≤ #↥t * ℵ₀ := by
@@ -511,13 +515,13 @@ lemma posCone_coinitiality (hδ : Order.IsSuccLimit δ) :
         rw [mul_aleph0_eq hinf] at hle
         exact hle.trans_lt hlt
     obtain ⟨β, hβ⟩ := exists_strict_bound_of_not_cofinal (not_cofinal_of_card_lt hU)
-    let α : OrdIndex δ := ⟨_root_.Order.succ β.1, hδ.succ_lt β.2⟩
+    let α : OrdIndex δ := ⟨_root_.Order.succ β.val, hδ.succ_lt β.property⟩
     have hbelow : ∀ x ∈ t, lowBasis α < x := by
       intro x hx
       apply lowBasis_lt_of_support (ht hx)
       intro i hi
       have himem : i ∈ U := mem_iUnion.2 ⟨⟨x, hx⟩, hi⟩
-      exact (hβ i himem).trans (Subtype.mk_lt_mk.2 (_root_.Order.lt_succ β.1))
+      exact (hβ i himem).trans (Subtype.mk_lt_mk.2 (_root_.Order.lt_succ β.val))
     obtain ⟨y, hy, hyx⟩ := hco (lowBasis α) (lowBasis_pos α)
     exact lt_irrefl _ ((hbelow y hy).trans_le hyx)
 
@@ -537,18 +541,18 @@ lemma rightChar (hδ : Order.IsSuccLimit δ) (a : HOrder δ) :
 
 /-- Transport the strict lower ray at zero to the strict lower ray at another point. -/
 noncomputable def mapIio (c : HOrder δ) : ↥(Iio (0 : HOrder δ)) ≃o ↥(Iio c) where
-  toFun x := ⟨x.1 + c, mem_Iio.2 (by
-    have hlt : x.1 + c < 0 + c := addRight_lt x.2
+  toFun x := ⟨x.val + c, mem_Iio.2 (by
+    have hlt : x.val + c < 0 + c := addRight_lt x.property
     rwa [zero_add] at hlt)⟩
-  invFun x := ⟨x.1 - c, mem_Iio.2 ((addRight_lt_iff c (x.1 - c) 0).1 (by
+  invFun x := ⟨x.val - c, mem_Iio.2 ((addRight_lt_iff c (x.val - c) 0).1 (by
     rw [sub_add_cancel, zero_add]
-    exact x.2))⟩
+    exact x.property))⟩
   left_inv x := by
     ext
-    exact add_sub_cancel_right x.1 c
+    exact add_sub_cancel_right x.val c
   right_inv x := by
     ext
-    exact sub_add_cancel x.1 c
+    exact sub_add_cancel x.val c
   map_rel_iff' := by
     intro x y
     rw [← Subtype.coe_le_coe, ← Subtype.coe_le_coe]
@@ -556,18 +560,18 @@ noncomputable def mapIio (c : HOrder δ) : ↥(Iio (0 : HOrder δ)) ≃o ↥(Iio
 
 /-- Transport the strict upper ray at zero to the strict upper ray at another point. -/
 noncomputable def mapIoi (c : HOrder δ) : ↥(Ioi (0 : HOrder δ)) ≃o ↥(Ioi c) where
-  toFun x := ⟨x.1 + c, mem_Ioi.2 (by
-    have hlt : 0 + c < x.1 + c := addRight_lt x.2
+  toFun x := ⟨x.val + c, mem_Ioi.2 (by
+    have hlt : 0 + c < x.val + c := addRight_lt x.property
     rwa [zero_add] at hlt)⟩
-  invFun x := ⟨x.1 - c, mem_Ioi.2 ((addRight_lt_iff c 0 (x.1 - c)).1 (by
+  invFun x := ⟨x.val - c, mem_Ioi.2 ((addRight_lt_iff c 0 (x.val - c)).1 (by
     rw [sub_add_cancel, zero_add]
-    exact x.2))⟩
+    exact x.property))⟩
   left_inv x := by
     ext
-    exact add_sub_cancel_right x.1 c
+    exact add_sub_cancel_right x.val c
   right_inv x := by
     ext
-    exact sub_add_cancel x.1 c
+    exact sub_add_cancel x.val c
   map_rel_iff' := by
     intro x y
     rw [← Subtype.coe_le_coe, ← Subtype.coe_le_coe]
@@ -581,7 +585,7 @@ lemma rightRay (a b : HOrder δ) : Nonempty (↥(Ioi a) ≃o ↥(Ioi b)) :=
 
 lemma coeffZ_add (g h : Gamma δ) (i : OrdIndex δ) :
     coeffZ (g + h) i = coeffZ g i + coeffZ h i := by
-  simp [coeffZ, Finsupp.add_apply]
+  simp [coeffZ, add_apply]
 
 lemma int_add_lt_add_right {p q r : ℤ} (h : p < q) : p + r < q + r :=
   lt_of_le_of_ne (IsOrderedAddMonoid.add_le_add_left p q h.le r)
@@ -692,7 +696,7 @@ lemma supportedBelow_smulQ {r : ℚ} {g : Gamma δ} {a : HOrder δ} (ha : Suppor
   simp [coeff_smulQ, ha j hj]
 
 lemma coeff_sub (a b : HOrder δ) (g : Gamma δ) : coeff (a - b) g = coeff a g - coeff b g := by
-  simp [coeff, sub_eq_add_neg, Finsupp.add_apply]
+  simp [coeff, sub_eq_add_neg, add_apply]
 
 lemma supportedBelow_sub {g : Gamma δ} {a b : HOrder δ}
     (ha : SupportedBelow g a) (hb : SupportedBelow g b) : SupportedBelow g (a - b) := by
@@ -763,12 +767,14 @@ lemma rank_eq_of_witness {a : HOrder δ} (ha : 0 < a) (i : Gamma δ)
     (hi : ∀ j, i < j → coeff a j = 0) (hpos : 0 < coeff a i) : rankOf a ha.ne' = i := by
   have himem : i ∈ (ofColex a).support := mem_support_iff.mpr (by simpa [coeff] using hpos.ne')
   apply le_antisymm
-  · apply Finset.max'_le
-    intro j hj
-    rcases lt_trichotomy j i with hlt | heq | hgt
-    · exact hlt.le
-    · exact le_of_eq heq
-    · exact (mem_support_iff.mp hj (by simpa [coeff] using hi j hgt)).elim
+  · have hmax : (ofColex a).support.max' ⟨i, himem⟩ ≤ i := by
+      apply Finset.max'_le
+      intro j hj
+      rcases lt_trichotomy j i with hlt | heq | hgt
+      · exact hlt.le
+      · exact le_of_eq heq
+      · exact (mem_support_iff.mp hj (by simpa [coeff] using hi j hgt)).elim
+    simpa only [rankOf] using hmax
   · exact Finset.le_max' _ i himem
 
 lemma shear_pos {g : Gamma δ} {factor : ℚ} {lower x : HOrder δ} (hf : 0 < factor)
@@ -1035,21 +1041,21 @@ lemma translateConj_apply (a c : HOrder δ) (φ : HOrder δ ≃o HOrder δ) (x :
 endpoints. -/
 noncomputable def mapIoo (f : HOrder δ ≃o HOrder δ) {a b c d : HOrder δ}
     (hfa : f a = c) (hfb : f b = d) : ↥(Ioo a b) ≃o ↥(Ioo c d) where
-  toFun x := ⟨f x.1, mem_Ioo.2 ⟨
-    hfa ▸ (f.lt_iff_lt.mpr x.2.1),
-    hfb ▸ (f.lt_iff_lt.mpr x.2.2)⟩⟩
+  toFun x := ⟨f x.val, mem_Ioo.2 ⟨
+    hfa ▸ (f.lt_iff_lt.mpr x.property.1),
+    hfb ▸ (f.lt_iff_lt.mpr x.property.2)⟩⟩
   invFun y :=
     let hsa : f.symm c = a := by rw [← hfa, f.symm_apply_apply]
     let hsb : f.symm d = b := by rw [← hfb, f.symm_apply_apply]
-    ⟨f.symm y.1, mem_Ioo.2 ⟨
-      hsa ▸ (f.symm.lt_iff_lt.mpr y.2.1),
-      hsb ▸ (f.symm.lt_iff_lt.mpr y.2.2)⟩⟩
+    ⟨f.symm y.val, mem_Ioo.2 ⟨
+      hsa ▸ (f.symm.lt_iff_lt.mpr y.property.1),
+      hsb ▸ (f.symm.lt_iff_lt.mpr y.property.2)⟩⟩
   left_inv x := by
     ext
-    exact f.symm_apply_apply x.1
+    exact f.symm_apply_apply x.val
   right_inv y := by
     ext
-    exact f.apply_symm_apply y.1
+    exact f.apply_symm_apply y.val
   map_rel_iff' := by
     intro x y
     rw [← Subtype.coe_le_coe, ← Subtype.coe_le_coe]

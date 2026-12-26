@@ -49,24 +49,24 @@ noncomputable instance : LinearOrder (CofinalIndex G) := inferInstanceAs (Linear
   {c : FiniteArchimedeanClass G // ∀ d, WellOrderingRel d c → d < c})
 
 /-- The finite Archimedean class represented by an index in the cofinal family. -/
-def archimedeanClass (i : CofinalIndex G) : FiniteArchimedeanClass G := i.1
+def archimedeanClass (i : CofinalIndex G) : FiniteArchimedeanClass G := i.val
 
 /-- A representative of the Archimedean class indexed by `i`. -/
 def representative (i : CofinalIndex G) : G :=
-  ArchimedeanClass.out (archimedeanClass i).1
+  ArchimedeanClass.out (archimedeanClass i).val
 
 /-- The representative of a cofinal index is nonzero. -/
 theorem representative_ne_zero (i : CofinalIndex G) : representative i ≠ 0 := by
-  change ArchimedeanClass.out (archimedeanClass i).1 ≠ 0
+  change ArchimedeanClass.out (archimedeanClass i).val ≠ 0
   intro h
-  have hout := ArchimedeanClass.mk_out (archimedeanClass i).1
+  have hout := ArchimedeanClass.mk_out (archimedeanClass i).val
   rw [h, ArchimedeanClass.mk_eq_top_iff.mpr rfl] at hout
-  exact (archimedeanClass i).2 hout.symm
+  exact (archimedeanClass i).property hout.symm
 
 /-- The class of the chosen representative is the indexed Archimedean class. -/
 theorem mk_representative (i : CofinalIndex G) :
-    ArchimedeanClass.mk (representative i) = (archimedeanClass i).1 :=
-  ArchimedeanClass.mk_out (archimedeanClass i).1
+    ArchimedeanClass.mk (representative i) = (archimedeanClass i).val :=
+  ArchimedeanClass.mk_out (archimedeanClass i).val
 
 /-- The map from the cofinal index set to finite Archimedean classes is strictly monotone. -/
 theorem archimedeanClass_lt_of_lt {i j : CofinalIndex G} (hij : i < j) :
@@ -80,25 +80,25 @@ theorem lt_iff_archimedeanClass_lt {i j : CofinalIndex G} :
 
 /-- Increasing cofinal indices give increasing underlying Archimedean classes. -/
 theorem underlyingClass_lt_of_lt {i j : CofinalIndex G} (hij : i < j) :
-    (archimedeanClass i).1 < (archimedeanClass j).1 :=
+    (archimedeanClass i).val < (archimedeanClass j).val :=
   hij
 
 private theorem wellOrderingRel_of_lt {a b : CofinalIndex G} (hab : a < b) :
-    WellOrderingRel a.1 b.1 := by
-  rcases trichotomous_of WellOrderingRel a.1 b.1 with h | h | h
+    WellOrderingRel a.val b.val := by
+  rcases trichotomous_of WellOrderingRel a.val b.val with h | h | h
   · exact h
   · exact False.elim (hab.ne (Subtype.ext h))
-  · exact False.elim ((a.property b.1 h).asymm hab)
+  · exact False.elim ((a.property b.val h).asymm hab)
 
 noncomputable instance : WellFoundedLT (CofinalIndex G) :=
-  (InvImage.wf (fun c : CofinalIndex G ↦ c.1) WellOrderingRel.isWellOrder.wf).mono
+  (InvImage.wf (fun c : CofinalIndex G ↦ c.val) WellOrderingRel.isWellOrder.wf).mono
     (fun _ _ h ↦ wellOrderingRel_of_lt h)
 
 /-- The indexed Archimedean classes are cofinal in the finite class order. -/
 theorem isCofinal_range_archimedeanClass : IsCofinal
     (Set.range (archimedeanClass (G := G))) := by
   change IsCofinal (Set.range (fun c :
-    {c : FiniteArchimedeanClass G // ∀ d, WellOrderingRel d c → d < c} => c.1))
+    {c : FiniteArchimedeanClass G // ∀ d, WellOrderingRel d c → d < c} => c.val))
   simpa using
     (isCofinal_setOfPred_imp_lt
       (WellOrderingRel : FiniteArchimedeanClass G → FiniteArchimedeanClass G → Prop))
@@ -137,32 +137,32 @@ theorem ballAddSubgroup_isOpen_of_exists_gt
 
 /-- The canonical open Archimedean ball at a record class. -/
 def cofinalBallBase (i : CofinalIndex G) : AddSubgroup G :=
-  ballAddSubgroup (CofinalIndex.archimedeanClass i).1
+  ballAddSubgroup (CofinalIndex.archimedeanClass i).val
 
 omit [TopologicalSpace G] [OrderTopology G] [IsTopologicalAddGroup G] in
 /-- Membership in a canonical Archimedean ball. -/
 theorem mem_cofinalBallBase_iff (i : CofinalIndex G) (x : G) :
     x ∈ cofinalBallBase i ↔
-      (CofinalIndex.archimedeanClass i).1 < ArchimedeanClass.mk x :=
-  mem_ballAddSubgroup_iff (CofinalIndex.archimedeanClass i).2
+      (CofinalIndex.archimedeanClass i).val < ArchimedeanClass.mk x :=
+  mem_ballAddSubgroup_iff (CofinalIndex.archimedeanClass i).property
 
 omit [TopologicalSpace G] [OrderTopology G] [IsTopologicalAddGroup G] in
 /-- The canonical Archimedean balls decrease along their index order. -/
 theorem cofinalBallBase_antitone : Antitone (cofinalBallBase (G := G)) := by
   intro i j hij
-  exact ballAddSubgroup_antitone (show i.1.1 ≤ j.1.1 from hij)
+  exact ballAddSubgroup_antitone (show i.val.val ≤ j.val.val from hij)
 
 /-- If finite Archimedean classes have no maximum, every canonical ball is open. -/
 theorem cofinalBallBase_isOpen [NoMaxOrder (FiniteArchimedeanClass G)] (i : CofinalIndex G) :
     IsOpen ((cofinalBallBase i : AddSubgroup G) : Set G) := by
   obtain ⟨d, hid⟩ := exists_gt (CofinalIndex.archimedeanClass i)
-  exact ballAddSubgroup_isOpen_of_exists_gt ⟨d.1, d.2, hid⟩
+  exact ballAddSubgroup_isOpen_of_exists_gt ⟨d.val, d.property, hid⟩
 
 omit [TopologicalSpace G] [OrderTopology G] [IsTopologicalAddGroup G] in
 /-- Every canonical Archimedean ball is order-convex. -/
 theorem cofinalBallBase_ordConnected (i : CofinalIndex G) :
     ((cofinalBallBase i : AddSubgroup G) : Set G).OrdConnected :=
-  ballAddSubgroup_ordConnected (CofinalIndex.archimedeanClass i).1
+  ballAddSubgroup_ordConnected (CofinalIndex.archimedeanClass i).val
 
 omit [TopologicalSpace G] [OrderTopology G] [IsTopologicalAddGroup G] in
 /-- The canonical Archimedean balls are coinitial among symmetric neighborhoods of zero. -/
@@ -172,9 +172,9 @@ theorem exists_cofinalBallBase_subset_Ioo (ε : G) (hε : 0 < ε) :
     CofinalIndex.isCofinal_range_archimedeanClass (G := G)
       ⟨ArchimedeanClass.mk ε, ArchimedeanClass.mk_eq_top_iff.not.mpr hε.ne'⟩
   refine ⟨i, fun x hx ↦ ?_⟩
-  have hix : (CofinalIndex.archimedeanClass i).1 < mk x :=
+  have hix : (CofinalIndex.archimedeanClass i).val < mk x :=
     (mem_cofinalBallBase_iff i x).mp hx
-  have hi' : mk ε ≤ (CofinalIndex.archimedeanClass i).1 := hi
+  have hi' : mk ε ≤ (CofinalIndex.archimedeanClass i).val := hi
   have hxabs : |x| < ε := by
     simpa [abs_of_pos hε] using (mk_lt_mk.mp (hi'.trans_lt hix) 1)
   exact abs_lt.mp hxabs

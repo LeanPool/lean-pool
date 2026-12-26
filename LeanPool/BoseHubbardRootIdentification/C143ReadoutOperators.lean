@@ -43,7 +43,7 @@ theorem aBcore_apply (B : ℕ) (ψ : Core V) (n : Occupation V) :
       (Real.sqrt (n none + 1 : ℝ) : ℂ) * ψ (n + Finsupp.single none 1) else 0 := by
   change annihilation none (diag (fun m => if m none ≤ B then 1 else 0) ψ) n = _
   rw [annihilation_apply, diag_apply]
-  simp only [Finsupp.add_apply, Finsupp.single_eq_same]
+  simp only [add_apply, Finsupp.single_eq_same]
   by_cases h : n none + 1 ≤ B <;> simp [h]
 
 /-- A square-norm bound controlled by the incoming occupations that survive. -/
@@ -163,7 +163,7 @@ theorem matrixOf_aB (Q B : ℕ) :
   · have hs : (Finsupp.single (occ n) 1 : Core V) k = 1 := by
       rw [← hn, Finsupp.single_eq_same]
     have hp : occ n none = occ m none + 1 := by
-      simpa [k, Finsupp.add_apply] using congrArg (fun m : Occupation V => m none) hn
+      simpa [k, add_apply] using congrArg (fun m : Occupation V => m none) hn
     rw [hs, mul_one, readoutAnn, annMatrix, ite_eq_left hn, hp, Nat.cast_add, Nat.cast_one]
   · have hn' : occ n ≠ occ m + Finsupp.single none 1 := hn
     simp [readoutAnn, annMatrix, hn', Ne.symm hn]
