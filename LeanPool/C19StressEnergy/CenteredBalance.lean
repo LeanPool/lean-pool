@@ -11,6 +11,8 @@ module
 
 public import LeanPool.C19StressEnergy.EnergyMoment
 
+/-! # Exact centered-update energy-moment balance -/
+
 @[expose] public section
 
 namespace StressEnergy

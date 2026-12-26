@@ -11,6 +11,8 @@ module
 
 public import LeanPool.C19StressEnergy.CenteredBalance
 
+/-! # Geometric vector flux along directed C19 bonds -/
+
 @[expose] public section
 
 namespace StressEnergy
@@ -26,6 +28,7 @@ def directionLengthSq (n : C19Neighbor) : ℝ :=
   ∑ a : Fin 3, (c19Coord a n : ℝ) ^ 2
 
 set_option maxHeartbeats 2000000 in
+-- The proof checks all eighteen C19 offsets and their three coordinates by normalization.
 theorem directionLengthSq_eq (n : C19Neighbor) :
     directionLengthSq n = if n.val < 6 then 1 else 2 := by
   fin_cases n <;>

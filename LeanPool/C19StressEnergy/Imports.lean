@@ -7,7 +7,6 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.C19StressEnergy
-public import LeanPool.C19StressEnergy.Audit
 public import LeanPool.C19StressEnergy.CenteredBalance
 public import LeanPool.C19StressEnergy.EnergyMoment
 public import LeanPool.C19StressEnergy.SpatialFlux

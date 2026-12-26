@@ -21,9 +21,8 @@ public theorem problem_energy_moment :
       HasDerivAt
         (fun t : ℝ => energyMoment coordinate p (stateLine q v t)
           (stateLine v (LeanGauge.acceleration q bond) t) bond)
-        (energyCurrent coordinate p q v bond) 0 := by
-  intro Site Edge Block _ _ _ coordinate p q v bond
-  exact StressEnergy.energyMoment_hasDerivAt coordinate p q v bond
+        (energyCurrent coordinate p q v bond) 0 :=
+  StressEnergy.energyMoment_hasDerivAt
 
 public theorem problem_centered_balance :
     ∀ {Site Edge Block : Type} [Fintype Site] [Fintype Edge] [Fintype Block]
@@ -33,14 +32,12 @@ public theorem problem_centered_balance :
       energyMoment coordinate p next (stepVelocity h now next) bond -
         energyMoment coordinate p now (stepVelocity h old now) bond =
           h * energyCurrent coordinate p now (centeredVelocity h old now next) bond +
-            centeredMomentDefect coordinate p h old now next bond := by
-  intro Site Edge Block _ _ _ coordinate p h hh old now bond
-  exact StressEnergy.centered_energy_moment_balance coordinate p h hh old now bond
+            centeredMomentDefect coordinate p h old now next bond :=
+  StressEnergy.centered_energy_moment_balance
 
 public theorem problem_bond_projection :
     ∀ {Site : Type} (g : C19Lattice Site) (q v : State Site)
       (e : C19Edge Site),
       (∑ a : Fin 3, (c19Coord a e.2 : ℝ) * directedEnergyFlux g q v e a) =
-        directedBondPower g q v e := by
-  intro Site g q v e
-  exact StressEnergy.directedEnergyFlux_projection g q v e
+        directedBondPower g q v e :=
+  StressEnergy.directedEnergyFlux_projection

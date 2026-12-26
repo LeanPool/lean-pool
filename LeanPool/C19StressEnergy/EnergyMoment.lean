@@ -11,6 +11,8 @@ module
 
 public import LeanPool.C19Core.Extensions.CoarseGraining.EnergyBalance
 
+/-! # First spatial moment of native C19 energy -/
+
 @[expose] public section
 
 namespace StressEnergy
