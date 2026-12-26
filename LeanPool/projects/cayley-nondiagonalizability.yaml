@@ -1,0 +1,40 @@
+slug: cayley-nondiagonalizability
+title: Non-diagonalizability of a family of Cayley digraphs on PSL₂ × PSL₂
+entry_module: LeanPool.CayleyNondiagonalizability
+authors:
+- Linh V. H. Le
+source:
+  title: Non-diagonalizability of Razafimahatratra’s Cayley digraphs on PSL₂(q) × PSL₂(q)
+  url: https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de
+  github_repo: linh-math-proofs/razafimahatratra-2612-10138-c64ac47de
+  commit: 09122dcb23caf05f156cb34c156321cfef426602
+  announcement_url: https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de/commit/adecc795e461748a4e5facb0a2b7bf73e004e3e1
+  announcement_date: '2026-12-11T23:24:30Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The pinned formalization manifest credits Gemini 4 Neon for the proof
+  and Lean formalization under Linh V. H. Le’s direction.
+summary: Proves that Razafimahatratra’s Cayley digraph on PSL₂(F) × PSL₂(F) has a non-diagonalizable
+  complex adjacency matrix when the finite field F has cardinality 3 modulo 4. The proof reduces
+  group convolution to a projective-line action and constructs a vector annihilated by the square
+  of the adjacency operator whose image under the operator is nonzero.
+branch: combinatorics
+main_declarations:
+- Razafimahatratra2612.not_isGammaDiagonalizable_of_mod4
+main_results:
+- declaration: Razafimahatratra2612.not_isGammaDiagonalizable_of_mod4
+  informal: For every finite field F of cardinality 3 modulo 4, the complex adjacency matrix
+    of the specified Cayley digraph on PSL₂(F) × PSL₂(F) is non-diagonalizable.
+  source_ref: Linh V. H. Le, RESEARCH_NOTE.pdf at the pinned source revision, Theorem 1,
+    proving Conjecture 4.1 of Razafimahatratra, arXiv:2612.10138v1.
+tags:
+- cayley-digraphs
+- spectral-graph-theory
+- finite-fields
+- projective-linear-groups
+msc:
+- 05C50
+- 05C25
+- 05C20
+- 20B25
