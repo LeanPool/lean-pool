@@ -1,11 +1,17 @@
 version: v0.4
 project:
-  name: Column collisions and affine planes in binary codes of length 48
-  description: Consider an eight-dimensional binary linear code of length 48 with all nonzero weights
-    in {20, 24, 28}. At most four unordered pairs of distinct positions induce equal coordinate functionals,
-    and at least 67 words have weight 24. One full-support code attains both bounds. A second result
-    gives a sharp bound of six positions in the affine span described by agreement at three positions.
-    Repeated columns count with multiplicity. Both upper bounds allow zero columns.
+  name: Column bounds, triple counts and optimal flags at length 48 with a length-43 obstruction
+  description: For eight-dimensional binary linear codes of length 48 with nonzero weights in
+    {20, 24, 28}, the maximum number of pairs of equal columns is four and the minimum number of
+    words of weight 24 is 67. Choose two or three anchor positions. Count the positions at which
+    every word constant on the anchors takes the common value. The sharp bounds are four and
+    six, respectively. Zero and repeated columns are allowed. The line proof also rules out the
+    projective case of dimension seven at length 43 with the same permitted weights. For one
+    specified eight-row matrix and its all-one extension, the full generalized Hamming weight
+    hierarchies admit nested minimizing flags that agree through rank six. For every binary
+    linear code of length 48 and dimension eight with nonzero weights in {20, 24, 28}, two
+    identities count triples of positions whose column labels sum to a specified additive
+    functional.
   authors:
   - Ranbaixin
   responsible_maintainers:
@@ -25,25 +31,113 @@ sources:
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/1e3e96fdd80dfd161d61ff130e292514090de7be
   authors:
   - Ranbaixin
-  note: This standalone comparison project includes the substantive proofs. Its challenge states the
-    indicated results independently.
-- title: Prior Lean development for Six coordinate positions on an affine plane in the dual of a binary
-    code
+  note: The earlier project supplies the repeated-column argument and the eight-row generator reused
+    by the flag theorem. The support minimization problem is separate. The triple proof also uses
+    its column sums and equal-pair count.
+- title: Prior Lean development for Six coordinate positions on an affine plane in the dual of a
+    binary code
   type: other
   relationship: adapts
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/6e2c84dce9f99568d4f141eb1df0441d2fa9ca23
   authors:
   - Ranbaixin
-  note: This standalone comparison project includes the substantive proofs. Its challenge states the
-    indicated results independently.
+  note: The earlier plane bound enters through its comparison package. It controls the projection
+    used for the line bound.
+- title: Optimal binary linear codes of dimension at most seven
+  id: https://www.sciencedirect.com/science/article/pii/S0012365X00001254
+  type: article
+  authors:
+  - Iliya Bouyukliev
+  - David B. Jaffe
+  relationship: background
+  note: Includes the classification at parameters [43,7,20]. No classification tables are imported.
+- title: Optimum Subcodes of Self-Dual Codes and Their Optimum Distance Profiles
+  id: https://arxiv.org/abs/1203.1527v4
+  type: article
+  authors:
+  - Finley Freibert
+  - Jon-Lark Kim
+  relationship: independently-proves
+  note: The proof of Lemma 5.10 (p. 16) uses the classification to exclude a binary [43,7,20] code
+    with nonzero weights 20, 24 and 28. The Lean theorem noProjective43 assumes projectivity and
+    proves this case independently of the classification.
+- title: Generalized Hamming weights for linear codes
+  id: https://doi.org/10.1109/18.133259
+  type: other
+  relationship: background
+  authors:
+  - Victor K. Wei
+- title: Sharp column collision and central weight bounds at length 48
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/3934af210549baf2634fa865643a2f10c584e88f/results/p4
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The MIT source at commit 3934af210549baf2634fa865643a2f10c584e88f supplies the statement
+    and proof.
+- title: Six coordinate positions on an affine plane in the dual of a binary code
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/bebc54f8fbc8b26e5ab3e537dbdce712a244a63e/results/plane-six
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The MIT source at commit bebc54f8fbc8b26e5ab3e537dbdce712a244a63e supplies the statement
+    and proof.
+- title: Four coordinate positions on an affine line in a binary code of length 48
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/6bf7ca0d2693bb620a53fc97b361f1eb0d81df24/results/sharp-line
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: This MIT package contains the direct length-43 obstruction and line theorem. Its shared
+    length-48 modules are taken from the plane development.
+- title: Compatible optimal flags of two binary codes at length 48
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/5a26bf18f66075e6efeeed538b67d2afe33152e6/results/flag-hierarchy
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: This MIT package fixes the generator, the two support tables and the common flag through
+    rank six. Its matrix is already in the collision proof.
+- title: Earlier length-48 definitions and character orthogonality
+  type: other
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/38ab7fa5e2b6672a8a1fb0cc45fc3fe16574b366
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The translated triple argument reuses the binary character and its orthogonality.
+- title: On strongly walk regular graphs, triple sum sets and their codes
+  id: https://doi.org/10.1007/s10623-022-01118-z
+  type: article
+  relationship: background
+  authors:
+  - Michael Kiermaier
+  - Sascha Kurz
+  - Patrick Solé
+  - Michael Stoll
+  - Alfred Wassermann
+  note: Section 2.3 defines triple sum sets by counts at nonzero targets. Theorem 2.7 treats the
+    set and projective-code setting with exactly three nonzero weights. Here positions retain their
+    multiplicities, the zero target is included and the second identity excludes every occurrence
+    of the target label. See also https://arxiv.org/abs/2012.06160. No priority claim is made.
+- title: Translated column triples in binary codes of length 48 and dimension eight
+  type: other
+  relationship: adapts
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a9e42d8936228455bd95b872dfe47c54418d71a0/results/triple-count
+  authors:
+  - Ranbaixin
+  note: This MIT source states both counts in one theorem. The port reuses the shared coordinate
+    and character lemmas and splits the counting proofs.
 automation:
   methods:
   - method: agent
     models:
     - OpenAI GPT-6 family
     framework: OpenAI Codex
-    prompting_notes: Mathematical derivations, Lean development, reproducible finite certificates and
-      preparation of this adaptation. The finite weight check uses groups of sixteen messages.
+    prompting_notes: Mathematical derivations, Lean development, certificate checks, literature
+      comparisons and preparation of this adaptation. The weight check uses groups of sixteen messages.
+      Both applications use the same eight generator rows. The translated triple argument uses the
+      same binary character and was checked numerically on the existing generator.
   - method: agent
     models:
     - DeepSeek Flash
@@ -52,23 +146,34 @@ automation:
     prompting_notes: Earlier project-level mathematical investigations and checks. No model output
       is an axiom.
   notes: OpenAI Codex wrote most of the Lean proofs and assisted with mathematical arguments, finite
-    certificates, verification, editing and the Lean Pool adaptation. Earlier DeepSeek Flash and MiMo
-    V2.6 Flash and Pro work concerned the wider project. No model output serves as an axiom.
+    checks, source comparisons, verification, editing and this adaptation. Earlier project-level
+    exploration and auxiliary checks involved DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro.
+    No model output is a proof premise. Codex also adapted the translated triple proof to the shared
+    character sums and checked both counts by direct enumeration on the existing eight-row example.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI Codex
-  notes: The source components underwent agent review and local kernel replay. This describes the two
-    source versions and does not certify their combined port. No external peer review is claimed.
+  notes: Independent Codex sessions compared the six claims with their source statements. They checked
+    the extremal examples, the length-43 assumptions and the nested flags. The triple counts were
+    recomputed for all 256 targets on two column orderings of the documented example. The fixtures
+    distinguish repeated positions from repeated column labels. No human peer review is claimed.
 fidelity:
-  divergences: The two statements use the same submodule of binary words as in the original challenges.
-    A collision counts a pair of distinct positions, including a pair of zero columns if present. Full
-    support is required only for the witness in the first theorem. The second theorem describes the
-    affine span by agreement on the code at up to three occupied positions. It counts distinct positions
-    even when their coordinate functionals coincide. Neither the three positions nor the functionals
-    are required to be distinct. No classification of codes is claimed.
+  divergences: The three length-48 extremal statements use binary submodules with weights restricted
+    to {20, 24, 28} and no symmetry, projectivity or exact-occurrence hypothesis. A collision counts
+    a pair of distinct positions. Repetitions and zero columns are allowed. Full support is asserted
+    for the collision witness and the specified row code. Agreement at possibly repeated anchors
+    expresses membership in the affine span for the line and plane bounds. Projectivity is required
+    for the length-43 exclusion, a known consequence of classification proved here directly. The
+    two flags concern only the specified generator and its all-one extension. The five-dimensional
+    fibre bound is a helper. No additional sharp bound for affine three-spaces, census of flags
+    or classification of extremizers is claimed. The translated triple theorem has one conjunct
+    for ordered triples with repetition and one for strictly increasing triples excluding the target
+    label in all three slots. The target may be zero or absent. No full support or projectivity
+    is required for these counts.
 status:
-  notes: The count excludes the separate challenge module. Each entry names an original compared result.
+  notes: Six source statements. One of them gives both translated triple counts. The paired exercise
+    file is outside the verified library. The metadata does not certify the migration.
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
@@ -76,7 +181,23 @@ status:
     sorry_count: 0
   - declaration: LeanPool.ColumnGeometry.planeMaximum
     sorry_count: 0
+  - declaration: LeanPool.ColumnGeometry.noProjective43
+    sorry_count: 0
+  - declaration: LeanPool.ColumnGeometry.lineMaximum
+    sorry_count: 0
+  - declaration: Flag48.two_flags
+    sorry_count: 0
+  - declaration: Triple48.totals
+    sorry_count: 0
 related_formalizations:
+- name: Palomar registration of sharp-line
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000151&version=1
+  relationship: other
+  note: Covers only the source at commit 6bf7ca0d2693bb620a53fc97b361f1eb0d81df24.
+- name: Palomar registration of flag-hierarchy
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000149&version=1
+  relationship: other
+  note: Covers only the source at commit 5a26bf18f66075e6efeeed538b67d2afe33152e6.
 - name: Earlier standalone proof of the collision and central weight extrema
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/1e3e96fdd80dfd161d61ff130e292514090de7be
   relationship: adapts
@@ -85,13 +206,13 @@ related_formalizations:
 - name: Earlier standalone proof of the affine plane bound
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/6e2c84dce9f99568d4f141eb1df0441d2fa9ca23
   relationship: adapts
-  note: The earlier PlaneChallenge and PlaneSolution state and prove the six-position result.
-    This port uses their packaged version and counts positions with multiplicity.
+  note: The earlier PlaneChallenge and PlaneSolution state and prove the six-position result. This
+    port uses their packaged version and counts positions with multiplicity.
 - name: Sharp column collision and central weight bounds at length 48
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/3934af210549baf2634fa865643a2f10c584e88f/results/p4
   relationship: adapts
-  note: The MIT source at commit 3934af210549baf2634fa865643a2f10c584e88f supplies the statement and
-    proof.
+  note: The MIT source at commit 3934af210549baf2634fa865643a2f10c584e88f supplies the statement
+    and proof.
 - name: Palomar registration of p4
   id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000131&version=1
   relationship: other
@@ -99,9 +220,35 @@ related_formalizations:
 - name: Six coordinate positions on an affine plane in the dual of a binary code
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/bebc54f8fbc8b26e5ab3e537dbdce712a244a63e/results/plane-six
   relationship: adapts
-  note: The MIT source at commit bebc54f8fbc8b26e5ab3e537dbdce712a244a63e supplies the statement and
-    proof.
+  note: The MIT source at commit bebc54f8fbc8b26e5ab3e537dbdce712a244a63e supplies the statement
+    and proof.
 - name: Palomar registration of plane-six
   id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000028&version=1
   relationship: other
   note: This registration covers the original component only.
+- name: Four coordinate positions on an affine line in a binary code of length 48
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/6bf7ca0d2693bb620a53fc97b361f1eb0d81df24/results/sharp-line
+  relationship: adapts
+  note: This MIT package contains the direct length-43 obstruction and line theorem. Its shared
+    length-48 modules are taken from the plane development.
+- name: Compatible optimal flags of two binary codes at length 48
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/5a26bf18f66075e6efeeed538b67d2afe33152e6/results/flag-hierarchy
+  relationship: adapts
+  note: This MIT package fixes the generator, the two support tables and the common flag through
+    rank six. Its matrix is already in the collision proof.
+- name: Shared five-dimensional fibre bound
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/5a26bf18f66075e6efeeed538b67d2afe33152e6/results/flag-hierarchy/Flat.lean
+  relationship: builds-on
+  note: The rank-five argument uses this bound from the affine three-space development. The common
+    example uses the existing eight rows. The separate three-space extremum and its witness are
+    outside the six targets.
+- name: Translated column triples in binary codes of length 48 and dimension eight
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a9e42d8936228455bd95b872dfe47c54418d71a0/results/triple-count
+  relationship: adapts
+  note: The independent challenge uses the same coordinate labels and gives both identities for
+    every additive target. The identities count each labelled position with its actual multiplicity,
+    including any zero columns.
+- name: Earlier length-48 definitions and character orthogonality
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/38ab7fa5e2b6672a8a1fb0cc45fc3fe16574b366
+  relationship: adapts
+  note: The translated triple argument reuses the binary character and its orthogonality.

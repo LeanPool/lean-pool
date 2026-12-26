@@ -7,15 +7,19 @@ module
 
 public import LeanPool.ColumnGeometry.ExactSolution
 public import LeanPool.ColumnGeometry.PlaneSolution
+public import LeanPool.ColumnGeometry.LineSharp
+public import LeanPool.ColumnGeometry.FlagSolution
+public import LeanPool.ColumnGeometry.TranslatedTriples
 
 /-!
-# Column collisions and affine planes in binary codes of length 48
+# Column bounds, triple counts and optimal flags at length 48 with a length-43 obstruction
 
 Source: url:https://github.com/Ranbaixin/three-weight-code-involutions/tree/3934af210549baf2634fa865643a2f10c584e88f/results/p4
 Authors: Ranbaixin
 Status: verified
 Main declarations: `LeanPool.ColumnGeometry.collisionExtrema`,
-  `LeanPool.ColumnGeometry.planeMaximum`
+  `LeanPool.ColumnGeometry.planeMaximum`, `LeanPool.ColumnGeometry.noProjective43`,
+  `LeanPool.ColumnGeometry.lineMaximum`, `Flag48.two_flags`, `Triple48.totals`
 Tags: coding-theory, binary-linear-codes, weight-distribution, affine-geometry
 MSC: 94B05, 05B25
 -/
