@@ -40,15 +40,17 @@ main_declarations:
 - LeanPool.TwentySevenLines.card_automorphisms
 main_results:
 - declaration: LeanPool.TwentySevenLines.card_skewPairs
-  informal: In the intersection graph of the twenty-seven lines on a smooth cubic surface, every
-    line meets ten others, and there are 216 unordered pairs of skew lines.
+  informal: There are 216 unordered pairs of skew lines.
+- declaration: LeanPool.TwentySevenLines.degree_eq
+  informal: Every line in the intersection graph of the twenty-seven lines meets ten others.
 - declaration: LeanPool.TwentySevenLines.card_tritangentPlanes
   informal: There are 45 tritangent planes, that is, 45 triples of pairwise meeting lines.
 - declaration: LeanPool.TwentySevenLines.card_skewTriples
   informal: There are 720 triples of pairwise skew lines.
 - declaration: LeanPool.TwentySevenLines.card_sixes
-  informal: There are 72 sixes, that is, sets of six pairwise skew lines; every skew triple lies
-    in exactly two of them.
+  informal: There are 72 sixes, that is, sets of six pairwise skew lines.
+- declaration: LeanPool.TwentySevenLines.two_sixes
+  informal: Every skew triple lies in exactly two sixes.
 - declaration: LeanPool.TwentySevenLines.card_doubleSixes
   informal: There are 36 double-sixes, that is, unions of two sets A, A' of six pairwise skew lines
     such that every line of A is skew to exactly one line of A' and conversely.
@@ -87,9 +89,9 @@ main_results:
   informal: Every six B lies in exactly one double-six, the union of B and of the six lines
     meeting exactly five lines of B.
 - declaration: LeanPool.TwentySevenLines.SkewMatched.decomposition_unique
-  informal: In any graph, if A and A' are disjoint independent sets such that non-adjacency is a
-    bijection between them, then A and A' are the only such decomposition of A ∪ A', up to order,
-    unless A has two elements, in which case there is another one.
+  informal: In any simple graph, if A and A' are disjoint finite independent sets such that
+    non-adjacency is a bijection between them, then A and A' are the only such decomposition of
+    A ∪ A', up to order, unless A has two elements, in which case there is another one.
 - declaration: LeanPool.TwentySevenLines.opposite_iff_antipodal
   informal: Two skew triples are opposite, every line of one meeting every line of the other, if
     and only if they are antipodal vertices of a hexagon of skew triples; every skew triple has
