@@ -180,6 +180,14 @@ project:
     symmetric step kernels that vanish on the diagonal cells, have the same L² norm, and keep the
     bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
     factor as close to one as desired.
+    Independent marks add a factor to the reference measure. Keeping a point when its independent
+    uniform mark u satisfies u λ ≤ K gives a process of intensity min(λ, K). Both results allow
+    unbounded λ. Suppose two independent processes almost surely have finitely many points on the
+    horizon. Superposing the first with the second restricted to a measurable set D of times and
+    marks gives intensity λ + 1_D λ'. Bounded intensity and a finite reference measure give finite
+    count moments of every natural order under a finite outcome measure. With bounded predictable
+    jumps and drift on a probability space, Dynkin's formula holds for C¹ functions whose derivative
+    has polynomial growth.
   authors:
   - Michel Hua
   - C. Vuong
@@ -571,6 +579,19 @@ sources:
   authors:
   - László Lovász
   note: Approximation of symmetric bounded kernels by step functions.
+- title: Simulation of nonhomogeneous Poisson processes by thinning
+  id: https://doi.org/10.1002/nav.3800260304
+  relationship: background
+  authors:
+  - P. A. W. Lewis
+  - G. S. Shedler
+  note: Background on Poisson simulation by thinning. The Lean variant caps the intensity of an existing marked process.
+- title: On Lewis' simulation method for point processes
+  id: https://doi.org/10.1109/TIT.1981.1056305
+  relationship: background
+  authors:
+  - Yosihiko Ogata
+  note: Background on simulation of point processes using thinning and a dominating predictable rate.
 - title: Optimum bounds for the distributions of martingales in Banach spaces
   id: https://doi.org/10.1214/aop/1176988477
   relationship: background
@@ -780,6 +801,11 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem
   - declaration: MeasureTheory.sq_integral_norm_fourier_le
   - declaration: MeasureTheory.exists_symm_step_kernel_of_bounds
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.super
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
 automation:
   methods:
   - method: other

@@ -93,7 +93,7 @@ private theorem setIntegral_cut (b : ℝ → V) {s : ℝ} (hs : 0 ≤ s) :
     exact ⟨(ENNReal.ofReal_lt_ofReal_iff_of_nonneg h1.le).2 h2, h1⟩
 
 /-- A sum over the points of `[0, τ]` is finite. -/
-private theorem tsum_cut {W : Type*} [AddCommMonoid W] [TopologicalSpace W] {T : ℕ → ℝ≥0∞}
+theorem tsum_ite_eq_sum_range {W : Type*} [AddCommMonoid W] [TopologicalSpace W] {T : ℕ → ℝ≥0∞}
     {a : ℝ≥0∞} {N : ℕ} (hN : ∀ n, T n ≤ a ↔ n < N) (u : ℕ → W) :
     ∑' n, (if T n ≤ a then u n else 0) = ∑ n ∈ Finset.range N, u n := by
   rw [tsum_eq_sum (s := Finset.range N) fun n hn => ite_eq_right fun h =>
@@ -141,6 +141,63 @@ theorem measurable_pathAt {τ : ℝ} (hτ : 0 ≤ τ) (x₀ : V) : Measurable (p
 end Measurability
 
 namespace HasPredictableIntensity
+
+section FinitePath
+
+variable {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {τ : ℝ}
+  {c : (ℝ≥0∞ × Ω) × E → V} {β : ℝ≥0∞ × Ω → V}
+
+omit [MeasurableSpace E] in
+/-- The state before the points, on a path with `N` points. -/
+theorem leftPath_eq {ω : Ω} {N : ℕ} (hN : ∀ n, T n ω ≤ ENNReal.ofReal τ ↔ n < N) (x₀ : V) {s : ℝ}
+    (h0 : 0 ≤ s) (hs : s ≤ τ) : leftPath T Z c β x₀ (ENNReal.ofReal s, ω) =
+      x₀ + ∑ i ∈ Finset.range N, (if (T i ω).toReal < s then c ((T i ω, ω), Z i ω) else 0) +
+      ∫ r in 0..s, β (ENNReal.ofReal r, ω) := by
+  simp only [leftPath]
+  rw [setIntegral_cut (fun r => β (ENNReal.ofReal r, ω)) h0]
+  congr 2
+  rw [tsum_eq_sum (s := Finset.range N) fun n hn => ite_eq_right fun h =>
+    hn (Finset.mem_range.2 ((hN n).1 (h.le.trans (ENNReal.ofReal_le_ofReal hs))))]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  have hn : T n ω ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top ((hN n).2 (Finset.mem_range.1 hn))
+  have : T n ω < ENNReal.ofReal s ↔ (T n ω).toReal < s := by
+    rw [← ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hn]
+  simp only [this]
+
+variable {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {ν : Measure E}
+  {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+
+include H in
+/-- Change of variables on one path of the process with finitely many points and
+interval-integrable drift. -/
+theorem apply_pathAt_eq_add_integral_add_tsum [CompleteSpace V] (hτ : 0 ≤ τ) {ω : Ω} {N : ℕ}
+    (hN : ∀ n, T n ω ≤ ENNReal.ofReal τ ↔ n < N)
+    (hb : IntervalIntegrable (fun s => β (ENNReal.ofReal s, ω)) volume 0 τ) (x₀ : V)
+    {f : V → ℝ} {f' : V → V →L[ℝ] ℝ} (hf : ∀ x, HasFDerivAt f (f' x) x)
+    (hf' : Continuous f') :
+    f (pathAt T Z c β x₀ τ ω) = f x₀ +
+      (∫ s in 0..τ, f' (leftPath T Z c β x₀ (ENNReal.ofReal s, ω)) (β (ENNReal.ofReal s, ω))) +
+      ∑' n, (if T n ω ≤ ENNReal.ofReal τ then
+        f (leftPath T Z c β x₀ (T n ω, ω) + c ((T n ω, ω), Z n ω)) -
+        f (leftPath T Z c β x₀ (T n ω, ω)) else 0) := by
+  have hTN : ∀ n < N, T n ω ≤ ENNReal.ofReal τ := fun n hn => (hN n).2 hn
+  have hTtop : ∀ n < N, T n ω ≠ ⊤ := fun n hn =>
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hTN n hn)
+  have htτ : ∀ n < N, (T n ω).toReal ≤ τ := fun n hn => ENNReal.toReal_le_of_le_ofReal hτ (hTN n hn)
+  obtain ⟨-, hform⟩ := apply_eq_add_sum_jump_add_integral isOpen_univ (fun y _ => hf y)
+    hf'.continuousOn hb hτ x₀ (fun n => (T n ω).toReal) (fun n => c ((T n ω, ω), Z n ω)) N
+    (fun _ _ => ENNReal.toReal_nonneg) htτ (fun i k hik hk =>
+      (ENNReal.toReal_lt_toReal (hTtop i (hik.trans hk)) (hTtop k hk)).2
+        (H.time_lt hik (hTtop k hk)))
+    (x := fun s => leftPath T Z c β x₀ (ENNReal.ofReal s, ω))
+    (fun _ hs => leftPath_eq hN x₀ hs.1 hs.2) (fun _ _ => mem_univ _) (fun _ _ => mem_univ _)
+  rw [pathAt, tsum_ite_eq_sum_range hN, tsum_ite_eq_sum_range hN, hform, add_right_comm]
+  congr 1
+  refine Finset.sum_congr rfl fun n hn => ?_
+  rw [ENNReal.ofReal_toReal (hTtop n (Finset.mem_range.1 hn))]
+
+end FinitePath
 
 variable [CompleteSpace V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
   {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {ν : Measure E}
@@ -237,46 +294,7 @@ theorem integral_apply_path_of_ae_finite [IsProbabilityMeasure P] [SFinite ν] (
     filter_upwards [hcount, iβ.prod_right_ae] with ω ⟨N, hN⟩ hb
     have hb : IntervalIntegrable (fun s => β (ENNReal.ofReal s, ω)) volume 0 τ :=
       (intervalIntegrable_iff_integrableOn_Ioc_of_le hτ).2 hb
-    have hTN : ∀ n < N, T n ω ≤ ENNReal.ofReal τ := fun n hn => (hN n).2 hn
-    have hTtop : ∀ n < N, T n ω ≠ ⊤ := fun n hn =>
-      ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hTN n hn)
-    let t : ℕ → ℝ := fun n => (T n ω).toReal
-    let j : ℕ → V := fun n => c ((T n ω, ω), Z n ω)
-    have hct : ∀ n < N, ENNReal.ofReal (t n) = T n ω := fun n hn =>
-      ENNReal.ofReal_toReal (hTtop n hn)
-    have ht0 : ∀ n < N, 0 ≤ t n := fun n _ => ENNReal.toReal_nonneg
-    have htτ : ∀ n < N, t n ≤ τ := fun n hn => ENNReal.toReal_le_of_le_ofReal hτ (hTN n hn)
-    have hmono : ∀ i k, i < k → k < N → t i < t k := fun i k hik hk =>
-      (ENNReal.toReal_lt_toReal (hTtop i (hik.trans hk)) (hTtop k hk)).2
-        (H.time_lt hik (hTtop k hk))
-    let x : ℝ → V := fun s => x₀ + ∑ i ∈ Finset.range N, (if t i < s then j i else 0) +
-      ∫ r in 0..s, β (ENNReal.ofReal r, ω)
-    have hMx : ∀ s, 0 ≤ s → s ≤ τ → leftPath T Z c β x₀ (ENNReal.ofReal s, ω) = x s :=
-      fun s h0 hs => by
-        simp only [leftPath, x]
-        rw [setIntegral_cut (fun r => β (ENNReal.ofReal r, ω)) h0]
-        congr 2
-        rw [tsum_eq_sum (s := Finset.range N) fun n hn => ite_eq_right fun h =>
-          hn (Finset.mem_range.2 ((hN n).1 (h.le.trans (ENNReal.ofReal_le_ofReal hs))))]
-        refine Finset.sum_congr rfl fun n hn => ?_
-        have hn := Finset.mem_range.1 hn
-        have : T n ω < ENNReal.ofReal s ↔ t n < s := by
-          rw [← hct n hn, ENNReal.ofReal_lt_ofReal_iff_of_nonneg (ht0 n hn)]
-        simp only [this, j]
-    obtain ⟨-, hform⟩ := apply_eq_add_sum_jump_add_integral isOpen_univ (fun y _ => hf y)
-      hf'.continuousOn hb hτ x₀ t j N ht0 htτ hmono (x := x) (fun _ _ => rfl)
-      (fun _ _ => mem_univ _) fun _ _ => mem_univ _
-    rw [pathAt, tsum_cut hN, tsum_cut hN, hform, add_right_comm]
-    congr 1
-    · congr 1
-      refine intervalIntegral.integral_congr fun s hs => ?_
-      rw [uIcc_of_le hτ] at hs
-      simp only [hMx s hs.1 hs.2]
-    · refine Finset.sum_congr rfl fun n hn => ?_
-      have hn := Finset.mem_range.1 hn
-      have := hMx (t n) (ht0 n hn) (htτ n hn)
-      rw [hct n hn] at this
-      simp only [g, j, this]
+    simpa only [g] using H.apply_pathAt_eq_add_integral_add_tsum hτ hN hb x₀ hf hf'
   have i1 := (integrable_const (μ := P) (f x₀)).add iD'
   refine ⟨(i1.add g1).congr ?_, ?_⟩
   · filter_upwards [hpath] with ω hω
