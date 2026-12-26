@@ -1,0 +1,12 @@
+# DRAFT - regenerate with lean_pool.formalization --initialize in pool checkout
+# status.main_results must sync with card main_declarations:
+# - LeanPool.BounceInterface.matching_unique
+# - LeanPool.BounceInterface.energy_conservation
+# - LeanPool.BounceInterface.reflect_swap
+# - LeanPool.BounceInterface.slab_zero_thickness
+# - LeanPool.BounceInterface.series_energy_conservation
+# - LeanPool.BounceInterface.rFromZRatio_lipschitz
+# - LeanPool.BounceInterface.telescoping
+# - LeanPool.BounceInterface.step_bounce_eq_reflect
+# - LeanPool.BounceInterface.prediction_contrast_390
+# - LeanPool.BounceInterface.prediction_a3667
