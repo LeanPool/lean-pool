@@ -8,6 +8,7 @@ module
 
 public import LeanPool.Bruck.WVMaximumModulus
 public import Mathlib.Analysis.Complex.ValueDistribution.CharacteristicFunction
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Tactic.Lemma
 import TauCeti.Analysis.Complex.JensenFormula
 
