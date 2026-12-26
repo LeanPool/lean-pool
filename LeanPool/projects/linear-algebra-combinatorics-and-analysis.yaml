@@ -192,8 +192,7 @@ tags:
 - cauchy-binet
 - elementary-matrices
 - whitehead-lemma
-- euler-products
-- improper-integrals
+- euler
 msc:
 - 15A18
 - 15A15
@@ -208,5 +207,3 @@ msc:
 - 46L10
 - 28A25
 - 06D05
-- 33B10
-- 26A42

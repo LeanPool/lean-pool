@@ -41,8 +41,8 @@ Main declarations: `LinearMap.sum_powersetCard_two_prod_singularValues_add_le`, 
   `LinearMap.apply_gramCorrection_gramCorrection`, `forall_supPrime_iff_inf_sup_le`,
   `Complex.tendsto_euler_cos_prod`, `Real.integral_cosh_sub_one_div_mul_sinh`,
   `Real.integral_cosh_sub_one_div_mul_exp_sub_one`
-Tags: singular-values, ky-fan-inequality, cauchy-binet, elementary-matrices, whitehead-lemma, euler-products, improper-integrals
-MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25, 06D05, 33B10, 26A42
+Tags: singular-values, ky-fan-inequality, cauchy-binet, elementary-matrices, whitehead-lemma, euler
+MSC: 15A18, 15A15, 15A42, 19B10, 05A30, 11B65, 20F12, 20M10, 54C35, 54E52, 46L10, 28A25, 06D05
 -/
 
 /-! ## Supporting maximum-principle bound
