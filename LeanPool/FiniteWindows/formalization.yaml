@@ -1,0 +1,176 @@
+version: v0.4
+project:
+  name: Row overlaps and reliable tests for occurrences in finite words
+  description: For a positive number of rows of positive width, a first or last hit yields a longest
+    overlap. This gives a quadratic bound on isolated offsets and a bound on distinct comparison responses
+    for prescribed tables. A second group of results characterizes sets of positions that suffice
+    to test a pattern under a lower bound on its number of occurrences, both for a common test and
+    for a test at one specified start.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  - cs.FL
+  msc2020:
+  - 68R15
+  - 68Q45
+sources:
+- title: Longest row overlaps and factor equality at prescribed widths
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The first five statements use this revision. A positive row count is required for the extremal
+    hit and isolation witnesses. Response records allow zero rows.
+- title: Sharp position tests for a promised occurrence
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/31485ba5e62dae3602db21609ec5a418151ad12c/results/factor-masks
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The last five statements concern masks under a lower bound on the number of hits. The shared
+    periodic extension argument appears once here.
+- title: Uniqueness theorems for periodic functions
+  type: article
+  id: https://www.ams.org/proc/1965-016-01/S0002-9939-1965-0174934-9/
+  authors:
+  - N. J. Fine
+  - H. S. Wilf
+  relationship: adapts
+  note: We prove the elementary p + q agreement bound for periodic extensions and use it at adjacent
+    row boundaries. The sharp Fine–Wilf threshold lies outside the formal statements.
+- title: Difference bases in cyclic groups
+  type: other
+  id: https://arxiv.org/abs/1702.02631
+  authors:
+  - Taras Banakh
+  - Volodymyr Gavrylkiv
+  relationship: background
+  note: Background for modular differences. The explicit pulse positions are verified without an external
+    theorem.
+- title: Internal Pattern Matching Queries in a Text and Applications
+  type: other
+  id: https://arxiv.org/abs/1311.6235
+  authors:
+  - Tomasz Kociumaka
+  - Jakub Radoszewski
+  - Wojciech Rytter
+  - Tomasz Waleń
+  relationship: background
+  note: Preprint Fact 1.1 concerns the progression of close matches. No external progression lemma
+    is assumed.
+- title: Deterministic Sampling – A New Technique for Fast Pattern Matching
+  type: article
+  id: https://epubs.siam.org/doi/10.1137/0220002
+  authors:
+  - Uzi Vishkin
+  relationship: background
+  note: Pattern-specific sampling is a different problem from the universal tests considered here.
+- title: Longest row overlaps and factor equality at prescribed widths
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/eb3285167bb381c688bb5c4668bd05e07d26c441/results/factor-tables
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The mask source cites this earlier version for the shared RepeatBlock module and a sufficient
+    condition for two hits. The row statements use the later revision identified above.
+- title: Transversal partitions force large factor-equality automata
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette
+  authors:
+  - Ranbaixin
+  relationship: background
+  note: Earlier work in the same repository supplied a pinned build environment. No automatic-sequence
+    theorem is required here.
+- title: Complexity of Linear Subsequences of k-Automatic Sequences
+  type: other
+  id: https://arxiv.org/abs/2512.10017v5
+  authors:
+  - Delaram Moradi
+  - Narad Rampersad
+  - Jeffrey Shallit
+  relationship: background
+  note: Section 6, Open Problem 3 motivates comparisons. The finite-table bound requires a prescribed
+    collection of widths and tables.
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: Mathematical arguments, proof development, statement comparison, tests and adaptation
+      of the two sources.
+  notes: OpenAI Codex developed the arguments, wrote the Lean proofs and adapted the two sources to
+    Lean Pool. Earlier DeepSeek Flash and MiMo assistance concerned the wider project. No model output
+    serves as a proof premise.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Codex reviewed the source arguments and statements. This describes source review and makes
+    no claim of independent human peer review.
+fidelity:
+  divergences: The words are functions on the integers restricted to the specified intervals. The
+    first and last hit theorem requires positive width and positive row count. Isolation uses positive
+    row count. The response theorem allows a row count of zero. The test length is nQ + z, so it can
+    be positive even when n is zero. Length zero gives an empty comparison. The bound counts finite
+    separated families for prescribed tables. It gives no unrestricted state bound. Masks test only
+    positions in [0,n). Reliability quantifies over all pattern and host words. Agreement at the tested
+    positions forces full agreement at the requested start whenever the promise holds. A hit promise
+    counts distinct starts from 0 through D and gives a lower bound. When n = 0 every valid start
+    matches. For D = 0 and K = 1 every alphabet is allowed. The other mask theorems assume at least
+    two letters. The local criteria address one specified start, separately for K = k + 1 with k ≥
+    2 and for K = 2. The residue graph may have several components.
+status:
+  notes: Five row results and five mask results. Counts exclude the challenge exercises. The two source
+    versions share RepeatBlock. Their common MIT notice appears in the entry module alongside the
+    Apache-2.0 contribution headers.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DiscreteTheory.Rows.extremal_overlap
+    sorry_count: 0
+  - declaration: DiscreteTheory.Rows.isolated_bound
+    sorry_count: 0
+  - declaration: DiscreteTheory.Rows.cyclic_pulses
+    sorry_count: 0
+  - declaration: DiscreteTheory.Rows.all_shifts
+    sorry_count: 0
+  - declaration: DiscreteTheory.Rows.response_bound
+    sorry_count: 0
+  - declaration: DiscreteTheory.Rows.optimal_mask
+    sorry_count: 0
+  - declaration: DiscreteTheory.Rows.weak_mask
+    sorry_count: 0
+  - declaration: DiscreteTheory.Rows.fixed_start
+    sorry_count: 0
+  - declaration: DiscreteTheory.Rows.optimal_at
+    sorry_count: 0
+  - declaration: DiscreteTheory.Rows.optimal_two
+    sorry_count: 0
+related_formalizations:
+- name: Longest row overlaps and factor equality at prescribed widths
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/dc10de79c4f2e589aca7cfc2709cca9898e381b9/results/factor-tables
+  relationship: adapts
+  note: The first five statements use this revision. A positive row count is required for the extremal
+    hit and isolation witnesses. Response records allow zero rows.
+- name: Sharp position tests for a promised occurrence
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/31485ba5e62dae3602db21609ec5a418151ad12c/results/factor-masks
+  relationship: adapts
+  note: The last five statements concern masks under a lower bound on the number of hits. The shared
+    periodic extension argument appears once here.
+- name: Longest row overlaps and factor equality at prescribed widths
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/eb3285167bb381c688bb5c4668bd05e07d26c441/results/factor-tables
+  relationship: builds-on
+  note: The mask source cites this earlier version for the shared RepeatBlock module and a sufficient
+    condition for two hits. The row statements use the later revision identified above.
+- name: Transversal partitions force large factor-equality automata
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette
+  relationship: builds-on
+  note: Earlier work in the same repository supplied a pinned build environment. No automatic-sequence
+    theorem is required here.

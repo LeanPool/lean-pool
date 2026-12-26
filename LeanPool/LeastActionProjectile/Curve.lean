@@ -86,8 +86,7 @@ theorem lowerAction_sub_le (hf : 0 < f) {a T : ℝ} (ha : 0 ≤ a) (haT : a ≤ 
   have hc (t) (ht : t ∈ Ioo a T) : 0 < chord f (γ.y t) (γ.x t) := sqrt_pos.2 (hF t ht)
   have hd (t) (ht : t ∈ Ioo a T) : HasDerivWithinAt (fun s ↦ lowerAction f (γ.y s) (γ.x s))
       (slope f (γ.y t) (γ.x t) (γ.y' t) (γ.x' t)) (Ioi t) t :=
-    hasDerivWithinAt_lowerAction hf (hx t ht) (hD t ht) (hc t ht) (γ.deriv_y t (h1 t ht))
-      (γ.deriv_x t (h1 t ht))
+    hasDerivWithinAt_lowerAction (hc t ht) (γ.deriv_y t (h1 t ht)) (γ.deriv_x t (h1 t ht))
   have hle (t) (ht : t ∈ Ioo a T) : slope f (γ.y t) (γ.x t) (γ.y' t) (γ.x' t) ≤
       √(γ.x t) * √(γ.y' t ^ 2 + γ.x' t ^ 2) :=
     slope_le hf (hx t ht) (hD t ht) (hc t ht)

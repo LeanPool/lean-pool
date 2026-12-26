@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The combinatorics of the twenty-seven lines on a smooth cubic surface
+  description: The intersection graph of the twenty-seven lines on a smooth cubic
+    surface, the complement of the Schläfli graph, is modelled on Fin 27 by the lines
+    a_i, b_i, c_ij of the blow-up of the plane at six points, and its classical configurations
+    are counted. There are 216 pairs of skew lines, 45 tritangent planes, 720 triples
+    of pairwise skew lines, 72 sixes of pairwise skew lines, 36 double-sixes and 120
+    Steiner trihedral pairs. The graph on the skew triples, two triples adjacent when
+    their union is a six, is a disjoint union of 120 hexagons; opposite and skew-matched
+    triples are the vertices at distance three and two of a hexagon, and the lines
+    in none of the six triples of a hexagon form a trihedral pair, which gives a bijection
+    between the hexagons and the trihedral pairs. The complement of a trihedral pair
+    is the union of exactly two trihedral pairs, so the trihedral pairs fall into
+    40 partitions of the lines into three. The automorphism group of the graph has
+    order 51840, the order of W(E6), and the stabilisers of a six, of a skew triple
+    and of a trihedral pair have orders 720, 72 and 432. The finite checks are done
+    by the kernel on one representative and transported by explicit automorphisms.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 14J26
+  - 14N10
+  - 05C25
+sources:
+- title: I. V. Dolgachev, Classical algebraic geometry, a modern view, Cambridge University Press
+    (2012)
+  id: https://doi.org/10.1017/CBO9781139084437
+  relationship: background
+  note: Chapter 9 describes the twenty-seven lines, their incidence through the blow-up model,
+    the tritangent planes, double-sixes, Steiner trihedral pairs and their triads, and the group
+    W(E6). It provides background for those classical cubic-surface configurations.
+- title: R. Hartshorne, Algebraic geometry, Graduate Texts in Mathematics 52 (1977)
+  id: https://doi.org/10.1007/978-1-4757-3849-0
+  relationship: background
+  note: Section V.4 derives the twenty-seven lines a_i, b_j, c_ij and their intersection
+    numbers from the blow-up of the plane at six points; this is the model used for the graph.
+related_formalizations:
+- name: GrothendieckArchivesProofs, folder 74 (tritangent planes and skew triples)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/Combinatorics/Folder74Lines.lean
+  relationship: adapts
+  note: Source of the counts 45 and 720, restated here for finite sets of lines.
+- name: GrothendieckArchivesProofs, folder 74 (sixes and trihedral pairs)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/Combinatorics/Folder74Counts.lean
+  relationship: adapts
+  note: Source of the transitivity on skew triples and of the counts 72 and 120.
+- name: GrothendieckArchivesProofs, folder 74 (double-sixes and hexagons of skew triples)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/Combinatorics/Folder74Hexagons.lean
+  relationship: adapts
+  note: Source of the double-sixes and the 40 triples of trihedral pairs. It proves that the
+    skew-triple components are hexagons (page46_1), that taking the lines outside a hexagon
+    gives a bijection with trihedral pairs (page49_12), and that the skew-matched decomposition
+    of finite independent sets in a simple graph is unique up to order outside the two-element
+    case (page46_decomposition).
+- name: GrothendieckArchivesProofs, folder 74 (orders of automorphism groups)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/Combinatorics/Folder74Orders.lean
+  relationship: adapts
+  note: Source of the order 51840 and of the orders of stabilisers; the parts on other graphs of
+    that file are left out.
+- name: GrothendieckArchivesProofs, folder 69 (skew pairs of lines)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/Geometry/Folder69SkewPairs.lean
+  relationship: adapts
+  note: Source of the adjacency table and of the automorphism tables giving the transitivity on
+    ordered skew pairs.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.TwentySevenLines.card_skewPairs
+  - declaration: LeanPool.TwentySevenLines.degree_eq
+  - declaration: LeanPool.TwentySevenLines.card_tritangentPlanes
+  - declaration: LeanPool.TwentySevenLines.card_skewTriples
+  - declaration: LeanPool.TwentySevenLines.card_sixes
+  - declaration: LeanPool.TwentySevenLines.two_sixes
+  - declaration: LeanPool.TwentySevenLines.card_doubleSixes
+  - declaration: LeanPool.TwentySevenLines.card_trihedralPairs
+  - declaration: LeanPool.TwentySevenLines.component_iso_hexagon
+  - declaration: LeanPool.TwentySevenLines.card_hexagons
+  - declaration: LeanPool.TwentySevenLines.hexagon_trihedralPair_correspondence
+  - declaration: LeanPool.TwentySevenLines.card_trihedralTriples
+  - declaration: LeanPool.TwentySevenLines.card_automorphisms
+  - declaration: LeanPool.TwentySevenLines.exists_iso_of_skew
+  - declaration: LeanPool.TwentySevenLines.orbit_ordered
+  - declaration: LeanPool.TwentySevenLines.card_levelSet
+  - declaration: LeanPool.TwentySevenLines.subset_trihedralPair_iff
+  - declaration: LeanPool.TwentySevenLines.doubleSix_containing_iff
+  - declaration: LeanPool.TwentySevenLines.SkewMatched.decomposition_unique
+  - declaration: LeanPool.TwentySevenLines.opposite_iff_antipodal
+  - declaration: LeanPool.TwentySevenLines.skewMatched_iff_distance_two
+  - declaration: LeanPool.TwentySevenLines.matchedOrEq_triangles
+  - declaration: LeanPool.TwentySevenLines.skewMatched_iff_subset_trihedralPair
+  - declaration: LeanPool.TwentySevenLines.complement_trihedralPair
+  - declaration: LeanPool.TwentySevenLines.card_stabilizer_six
+  - declaration: LeanPool.TwentySevenLines.card_stabilizer_skewTriple
+  - declaration: LeanPool.TwentySevenLines.card_stabilizer_trihedralPair
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,44 @@
+slug: whitney-two-isomorphism
+title: Whitney's two-isomorphism theorem for graphic matroids
+summary: >-
+  Finite indexed networks without isolated vertices have the same graphic
+  matroid under a prescribed edge correspondence exactly when they are
+  Whitney two-isomorphic. The development builds graphic matroids in Mathlib's
+  matroid API and studies graph blocks, circuits and cocircuits, separations,
+  and Whitney transformations. For two networks with finite vertex and edge
+  types, it also reconstructs a loopless three-connected source from its
+  graphic matroid when the target has no isolated vertices.
+branch: graph theory
+entry_module: LeanPool.WhitneyTwoIsomorphism
+authors:
+- Sébastien Sergenton
+source:
+  title: Théorie, graphic matroids and Whitney two-isomorphism
+  authors:
+  - Sébastien Sergenton
+  url: https://github.com/s-sergenton-boop/Theorie/tree/db42eb07057354511734f0c5d3506e827d9e0de9
+  github_repo: s-sergenton-boop/Theorie
+  commit: db42eb07057354511734f0c5d3506e827d9e0de9
+  announcement_url: https://leanprover.zulipchat.com/#narrow/channel/583339-AI-authored-projects/topic/Theorie.20.E2.80.93.20Squared.20rectangles.20and.20electrical.20networks/near/655205667
+  announcement_date: '2026-12-26'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Sébastien Sergenton disclosed use of ChatGPT 6.2 Sol for the Lean development in the announcement.
+main_declarations:
+- Theorie.Reseaux.whitney_twoIsomorphism_theorem
+- Theorie.Reseaux.whitney_threeConnected_unilateral_specialization
+main_results:
+- declaration: Theorie.Reseaux.whitney_twoIsomorphism_theorem
+  informal: An edge bijection between finite networks without isolated vertices identifies their graphic matroids exactly when it is realized by Whitney two-isomorphism.
+  source_ref: James Oxley, Matroid Theory, second edition (2011), Theorem 5.3.1, p. 146, with the edge correspondence fixed as in the proof on p. 149.
+- declaration: Theorie.Reseaux.whitney_threeConnected_unilateral_specialization
+  informal: For two indexed networks with finite vertex and edge types, if the source is loopless with three-connected simple support and the target has no isolated vertices, graphic matroid equivalence is equivalent to unoriented graphical isomorphism inducing the prescribed edge bijection.
+  source_ref: The upstream graphic-matroid reconstruction theorem, a unilateral form of Oxley, Lemma 5.3.2, p. 146.
+tags:
+- matroids
+- graph-connectivity
+- graphic-matroids
+msc:
+- 05B35
+- 05C40

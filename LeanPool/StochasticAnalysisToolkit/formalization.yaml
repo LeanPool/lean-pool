@@ -556,7 +556,7 @@ sources:
   - Emmanuel Rio
   note: The martingale inequality with constant p - 1, for real p ≥ 2.
 - title: Sur les intégrales de Fourier absolument convergentes et leur application à une transformation fonctionnelle
-  id: https://zbmath.org/2510984
+  id: https://zbmath.org/0021.32201
   relationship: formalizes
   authors:
   - Arne Beurling

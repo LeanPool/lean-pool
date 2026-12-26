@@ -1,12 +1,14 @@
 version: v0.4
 project:
-  name: Exact state complexity of shifts of the Fibonacci word
-  description: A partial machine reads a padded Zeckendorf representation of i, most significant
-    digit first, and outputs the Fibonacci word at i + s. For every shift s ≥ 2 of length k, the
-    minimum state count is k plus the least index in the Zeckendorf expansion of F(k + 2) − 1 −
-    s, with k added for an empty expansion. Shifts 0 and 1 need 2 and 3 states. Rejection of all
-    illegal inputs preserves the minima. Two fixed 10 × 10 matrices compute the counts from the
-    digits of the shift.
+  name: State counts and linear representations for shifts of the Fibonacci word
+  description: A partial machine reads a padded Zeckendorf representation of i, most significant digit
+    first, and outputs the Fibonacci word at i + s. The minimum state count has an exact formula in the
+    digits of a deficit. As a function of the shift numeral, it admits a ten-dimensional construction.
+    The least linear dimensions are six on legal words and nine with zero on every illegal word, over
+    the natural numbers and over any nontrivial commutative ring. Exact counts and sums describe whole
+    Fibonacci blocks and the excess over each shift’s own length up to any cutoff. Over commutative semirings,
+    the dimensions remain six and nine when consecutive numerals differ. The scalar criterion and the
+    cases where four equals five give sharp bounds at small dimensions.
   authors:
   - Ranbaixin
   responsible_maintainers:
@@ -26,9 +28,12 @@ sources:
   authors:
   - Korea Superintelligence Labs
   relationship: independently-proves
-  note: Definition 2.1, Conjecture 6.4 and Section 8, Question 3. The source gives an upper bound
-    and reports finite verification including Lean work in Section 7. This project develops the
-    general proof independently. No source code from that work is included.
+  note: Definition 2.1, Conjecture 6.4 and Section 8, Question 3. The source gives an upper bound and
+    reports finite verification including Lean work in Section 7. This project develops the general proof
+    independently. No source code from that work is included. Question 3 asks about regularity. The precise
+    minimal dimensions depend on the convention for invalid shift strings. Remark 6.7 reports empirical
+    frequencies and a mean excess for shifts from 2 to 20000. The distribution statements here concern
+    exact finite counts and sums.
 - title: State Complexity of Shifts of the Fibonacci Word
   type: other
   id: https://arxiv.org/abs/2603.18858v1
@@ -39,32 +44,88 @@ sources:
   - Pierre Popoli
   - Jeffrey Shallit
   - Ingrid Vukusic
+- title: 'Decision Algorithms for Fibonacci-Automatic Words, III: Enumeration and Abelian Properties'
+  type: other
+  id: https://cs.uwaterloo.ca/~shallit/Papers/part3.pdf
+  authors:
+  - Chen Fei Du
+  - Hamoon Mousavi
+  - Luke Schaeffer
+  - Jeffrey Shallit
+  relationship: background
+  note: Page 2 defines the all-word series with zero on invalid inputs.
+- title: Fixed-Term Zeckendorf Representations
+  authors:
+  - Martin Griffiths
+  type: article
+  id: https://fq.math.ca/Papers1/52-4/Griffiths4292014.pdf#page=2
+  relationship: background
+  note: The Fibonacci Quarterly 52 (2014), 331-335, Lemma 3.1. This gives a related count by largest summand
+    when the least summand is fixed. Here a digit bijection gives the tail counts.
+- title: State complexity of Fibonacci shifts and minimal linear representations
+  authors:
+  - Xiao Yichen
+  type: preprint
+  id: https://aixiv.online/pdf/2612.10195v2
+  location: aiXiv:2612.10195v2, Sections 9 and 10, pages 11–16
+  relationship: other
+  note: Section 10 links all six source trees. The five semiring targets correspond to Theorem 14. The
+    real error bounds and limits, examples of semirings and the cap-five theorem are outside the formal
+    targets. Only the MIT source code is adapted. The article and its TeX source have a separate license.
+- title: Linear independence over tropical semirings and beyond
+  id: https://arxiv.org/abs/0812.3496
+  authors:
+  - Marianne Akian
+  - Stéphane Gaubert
+  - Alexander Guterman
+  type: other
+  relationship: background
+  note: Theorem 3.3 and Example 3.7 discuss transfer of determinant identities. The proof here reindexes
+    permutations directly.
+- title: Mathlib, determinant of a matrix
+  id: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean
+  authors:
+  - Kenny Lau
+  - Chris Hughes
+  - Anne Baanen
+  type: other
+  relationship: background
+  note: The source version of Mathlib contains a related argument in Matrix.det_mul_aux. The proof here
+    splits permutation sums by parity. The adaptation uses the pool’s Mathlib dependency.
 automation:
   methods:
   - method: agent
     models:
     - OpenAI GPT-6 family
     framework: OpenAI Codex
-    prompting_notes: Development of the proof, Lean files, finite checks, literature comparison
-      and manuscript. Historical DeepSeek and MiMo work in the wider project was auxiliary. No outside
-      model output is a proof premise.
-  notes: OpenAI Codex produced most of the Lean proofs and assisted with mathematical arguments,
-    test programs, literature comparison, editing and the Lean Pool adaptation. Earlier DeepSeek
-    Flash and MiMo work concerned the wider project. No external model output is a proof premise.
+    prompting_notes: Proof development, Lean files, Hankel certificates, finite checks, comparison of
+      sources, manuscripts and the adaptation of the six source components. Earlier DeepSeek Flash and
+      MiMo work in the wider project was auxiliary. No model output is a proof premise.
+  notes: OpenAI Codex produced most of the Lean proofs, including the semiring arguments, and assisted
+    with mathematical arguments, tests, literature comparison, editing and the Lean Pool adaptation. Earlier
+    DeepSeek Flash and MiMo work concerned the wider project. No external model output is a proof premise.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI Codex
-  notes: Separate OpenAI Codex sessions reviewed the source formalization and its statement comparisons.
-    This records the source review. No external peer review is claimed.
+  notes: Separate OpenAI Codex sessions reviewed the source formalizations and their statement comparisons.
+    This describes those source reviews. It does not certify the combined port. No external peer review
+    is claimed.
 fidelity:
-  divergences: Boolean lists store units first. Runs read the tail before the head. Every legal
-    word must have a defined run. On invalid inputs the base theorem imposes no requirement and
-    the additional theorem proves the same minima for exact domains. The substitution iterates are
-    proved to agree with the last Zeckendorf digit.
+  divergences: Boolean lists store units first. Runs and linear actions read the tail before the head.
+    Every legal position word must have a defined run. Requiring rejection of all illegal position words
+    preserves the machine minimum. For the separate series on shift numerals the treatment of illegal
+    strings affects the least dimension. The legal case leaves them free and the zero extension fixes
+    them to zero. Ring and semiring scores use the cast of the natural minimum. Complete blocks use a
+    half-open interval. At an inclusive cutoff the excess subtracts each shift’s own unpadded length.
+    The two integral right inverses and the two binary blocks use the source entries. Separating consecutive
+    numerals need not make the natural map injective. The hypothesis implies nontriviality. The scalar
+    criterion and the low-dimensional bounds assume nontriviality explicitly.
 status:
-  notes: The proof library excludes the exercise file. No optimality claim is made for the representation
-    dimension.
+  notes: Counts exclude the challenge file. The original dimension ten is an upper bound. The dimension
+    six and nine results distinguish the two shift conventions. These are linear dimensions. State counts
+    refer to machines on position numerals. The five semiring comparisons cover Theorem 14 and its scalar
+    criterion. Later saturation in general and the cap-five result of Theorem 15 lie outside this interface.
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
@@ -78,6 +139,42 @@ status:
     sorry_count: 0
   - declaration: FibShift.morphic_word
     sorry_count: 0
+  - declaration: FibShift.ZeroExtension.minimal_dimension
+    sorry_count: 0
+  - declaration: FibShift.LegalSeries.minimal_dimension
+    sorry_count: 0
+  - declaration: FibShift.Over.minimal_zero
+    sorry_count: 0
+  - declaration: FibShift.Over.minimal_legal
+    sorry_count: 0
+  - declaration: FibShift.Distribution.bounds
+    sorry_count: 0
+  - declaration: FibShift.Distribution.endpoints
+    sorry_count: 0
+  - declaration: FibShift.Distribution.last_iff
+    sorry_count: 0
+  - declaration: FibShift.Distribution.tail
+    sorry_count: 0
+  - declaration: FibShift.Distribution.frequency
+    sorry_count: 0
+  - declaration: FibShift.Distribution.total
+    sorry_count: 0
+  - declaration: FibShift.Distribution.all_prefixes
+    sorry_count: 0
+  - declaration: FibShift.Distribution.outside
+    sorry_count: 0
+  - declaration: FibShift.Distribution.cutoff_weights
+    sorry_count: 0
+  - declaration: FibShift.Over.zero_separated
+    sorry_count: 0
+  - declaration: FibShift.Over.legal_separated
+    sorry_count: 0
+  - declaration: FibShift.Over.one_iff
+    sorry_count: 0
+  - declaration: FibShift.Over.legal_two
+    sorry_count: 0
+  - declaration: FibShift.Over.zero_low
+    sorry_count: 0
 related_formalizations:
 - name: Ranbaixin/tribonacci-shift-complexity
   id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd
@@ -87,3 +184,45 @@ related_formalizations:
   id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000029&version=1
   relationship: other
   note: The registration covers the original source version.
+- name: The zero-extended state complexity of Fibonacci shifts has least linear dimension nine
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/ede20e6a9c08dd05a027da039ea859802c85f6d4/results/fibonacci-nine
+  relationship: adapts
+  note: MIT-licensed source at commit ede20e6a9c08dd05a027da039ea859802c85f6d4. The shared modules are
+    imported once.
+- name: Palomar registration of fibonacci-nine
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000027&version=1
+  relationship: other
+  note: The registration covers this original component only.
+- name: Linear dimensions six and nine for the state complexity of Fibonacci shifts
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab/results/fibonacci-ring
+  relationship: adapts
+  note: MIT-licensed source at commit 3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab. The shared modules are
+    imported once.
+- name: Palomar registration of fibonacci-ring
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000159&version=1
+  relationship: other
+  note: The registration covers this original component only.
+- name: The distribution of state counts for shifts of the Fibonacci word
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution
+  relationship: adapts
+  note: MIT-licensed source at commit 4519c5a357499249b727accfb11424924063e07b. The shared modules are
+    imported once.
+- name: Palomar registration of fib-distribution
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000160&version=1
+  relationship: other
+  note: The registration covers this original component only.
+- name: Exact counts and sums for Fibonacci shifts up to any cutoff
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/91e939f73808391b7521237fceb88a0fe1583f18/results/fibonacci-prefix
+  relationship: adapts
+  note: MIT-licensed source at commit 91e939f73808391b7521237fceb88a0fe1583f18. The shared modules are
+    imported once.
+- name: Palomar registration of fibonacci-prefix
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000161&version=1
+  relationship: other
+  note: The registration covers this original component only.
+- name: Linear dimensions of Fibonacci shift counts over commutative semirings
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold
+  relationship: adapts
+  note: MIT-licensed source at commit 333ed3351e4d861eb4aee74f33034c6c95802286. The semiring proofs add
+    six modules to the twenty-one already shared with the ring construction. Each shared module is imported
+    once.

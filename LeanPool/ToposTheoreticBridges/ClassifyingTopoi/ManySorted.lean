@@ -29,9 +29,9 @@ and that a function symbol applied to ill-sorted arguments returns its first arg
   encodings; `ManySorted.decodeHom`: a homomorphism of set-models of `S.typing` restricts to
   each sort.
 
-So the set-models of `S.typing` are the many-sorted structures of `S`. Many-sorted formulas are
-not defined here: a many-sorted geometric theory is to be written directly in `S.language`, with
-its variables and quantifiers restricted by the predicates `is s`, and added to `S.typing`.
+So the set-models of `S.typing` are the many-sorted structures of `S`. Many-sorted
+geometric theories and their translation to `S.language` are in `ManySortedFormula.lean`, and the
+structures in a category in `ManySortedCat.lean`.
 -/
 
 @[expose] public section

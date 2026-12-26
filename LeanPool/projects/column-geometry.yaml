@@ -1,10 +1,15 @@
 slug: column-geometry
-title: Column collisions and affine planes in binary codes of length 48
-summary: Consider an eight-dimensional binary linear code of length 48 with all nonzero weights in
-  {20, 24, 28}. At most four unordered pairs of distinct positions induce equal coordinate functionals,
-  and at least 67 words have weight 24. One full-support code attains both bounds. A second result
-  gives a sharp bound of six positions in the affine span described by agreement at three positions.
-  Repeated columns count with multiplicity. Both upper bounds allow zero columns.
+title: Column bounds, triple counts and optimal flags at length 48 with a length-43 obstruction
+summary: For eight-dimensional binary linear codes of length 48 with nonzero weights in {20, 24,
+  28}, the maximum number of pairs of equal columns is four and the minimum number of words of
+  weight 24 is 67. Choose two or three anchor positions. Count the positions at which every word
+  constant on the anchors takes the common value. The sharp bounds are four and six,
+  respectively. Zero and repeated columns are allowed. The line proof also rules out the
+  projective case of dimension seven at length 43 with the same permitted weights. For one
+  specified eight-row matrix and its all-one extension, the full generalized Hamming weight
+  hierarchies admit nested minimizing flags that agree through rank six. For every binary linear
+  code of length 48 and dimension eight with nonzero weights in {20, 24, 28}, two identities
+  count triples of positions whose column labels sum to a specified additive functional.
 branch: coding theory
 entry_module: LeanPool.ColumnGeometry
 authors:
@@ -20,16 +25,22 @@ license: MIT
 status: verified
 provenance: AI
 provenance_note: OpenAI Codex wrote most of the Lean proofs and assisted with mathematical arguments,
-  finite certificates, verification, editing and the Lean Pool adaptation. Earlier DeepSeek Flash and
-  MiMo V2.6 Flash and Pro work concerned the wider project. No model output serves as an axiom.
+  finite checks, source comparisons, verification, editing and this adaptation. Earlier project-level
+  exploration and auxiliary checks involved DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro. No
+  model output is a proof premise. Codex also adapted the translated triple proof to the shared
+  character sums and checked both counts by direct enumeration on the existing eight-row example.
 main_declarations:
 - LeanPool.ColumnGeometry.collisionExtrema
 - LeanPool.ColumnGeometry.planeMaximum
+- LeanPool.ColumnGeometry.noProjective43
+- LeanPool.ColumnGeometry.lineMaximum
+- Flag48.two_flags
+- Triple48.totals
 main_results:
 - declaration: LeanPool.ColumnGeometry.collisionExtrema
   informal: For every binary linear code of length 48 and dimension eight with nonzero weights restricted
-    to 20, 24 and 28, at most four pairs i < j satisfy x(i) = x(j) for every word x. At least 67 words
-    have weight 24. The universal assertion allows repeated and zero columns. A single full-support
+    to 20, 24 and 28, at most four pairs i < j satisfy x(i) = x(j) for every word x. At least 67
+    words have weight 24. The universal assertion allows repeated and zero columns. A single full-support
     code of that dimension and with those weight restrictions attains both equalities.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/3934af210549baf2634fa865643a2f10c584e88f/results/p4/ExactSolution.lean#L8
 - declaration: LeanPool.ColumnGeometry.planeMaximum
@@ -39,6 +50,35 @@ main_results:
     x(j) = x(a) for every j in S. The three positions need not be distinct. Repeated columns at
     different positions of S count separately. The statement includes attainment.
   source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/bebc54f8fbc8b26e5ab3e537dbdce712a244a63e/results/plane-six/PlaneSolution.lean#L9
+- declaration: LeanPool.ColumnGeometry.noProjective43
+  informal: There is no seven-dimensional binary linear code of length 43 whose nonzero weights
+    belong to {20, 24, 28} and whose coordinate functionals are all nonzero and pairwise distinct.
+    The proof uses character sums and Boolean differences, independently of the known classification
+    at these parameters.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/6bf7ca0d2693bb620a53fc97b361f1eb0d81df24/results/sharp-line/Sharp43.lean#L24
+- declaration: LeanPool.ColumnGeometry.lineMaximum
+  informal: For binary linear codes of dimension eight and length 48 with nonzero weights in {20,
+    24, 28}, the largest size of a set S of positions is four subject to the existence of positions
+    a and b such that every word agreeing at a and b agrees with a at every position of S. The anchors
+    may coincide. Different positions count separately even if their columns agree. The bound is
+    attained.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/6bf7ca0d2693bb620a53fc97b361f1eb0d81df24/results/sharp-line/LineSharp.lean#L9
+- declaration: Flag48.two_flags
+  informal: Let C be the row space of the specified eight rows LeanPool.ColumnGeometry.Sharp.rows
+    and D its extension by the all-one word. C has full support, dimension eight and nonzero weights
+    in {20, 24, 28}. D has dimension nine. Their minimum support sizes over all subcodes of each
+    positive rank in order are (20, 30, 35, 38, 40, 42, 46, 48) and (20, 30, 35, 38, 40, 42, 44,
+    46, 48), respectively. Each hierarchy is attained by a nested flag. These flags can be chosen
+    to agree at all ranks from zero through six.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/5a26bf18f66075e6efeeed538b67d2afe33152e6/results/flag-hierarchy/Solution.lean#L18
+- declaration: Triple48.totals
+  informal: Let C be a binary linear code of length 48 and dimension eight with every nonzero weight
+    in {20, 24, 28}. Label each position by its evaluation map on C. For any additive map u from
+    C to the field of two elements, let m count positions labelled u and p count pairs of positions
+    i < j with equal labels. Exactly 420 + 64m ordered triples of positions have label sum u, allowing
+    repeated positions. Six times the number of triples i < j < k with sum u and none of their labels
+    equal to u is 420 - 80m - 6mp + 2m^3. The statement allows repeated and zero labels.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/a9e42d8936228455bd95b872dfe47c54418d71a0/results/triple-count/TranslateSolution.lean#L14
 tags:
 - coding-theory
 - binary-linear-codes

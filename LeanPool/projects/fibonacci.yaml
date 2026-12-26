@@ -1,10 +1,13 @@
 slug: fibonacci
-title: Exact state complexity of shifts of the Fibonacci word
-summary: A partial machine reads a padded Zeckendorf representation of i, most significant digit
-  first, and outputs the Fibonacci word at i + s. For every shift s ≥ 2 of length k, the minimum
-  state count is k plus the least index in the Zeckendorf expansion of F(k + 2) − 1 − s, with k
-  added for an empty expansion. Shifts 0 and 1 need 2 and 3 states. Rejection of all illegal inputs
-  preserves the minima. Two fixed 10 × 10 matrices compute the counts from the digits of the shift.
+title: State counts and linear representations for shifts of the Fibonacci word
+summary: A partial machine reads a padded Zeckendorf representation of i, most significant digit first,
+  and outputs the Fibonacci word at i + s. The minimum state count has an exact formula in the digits
+  of a deficit. As a function of the shift numeral, it admits a ten-dimensional construction. The least
+  linear dimensions are six on legal words and nine with zero on every illegal word, over the natural
+  numbers and over any nontrivial commutative ring. Exact counts and sums describe whole Fibonacci blocks
+  and the excess over each shift’s own length up to any cutoff. Over commutative semirings, the dimensions
+  remain six and nine when consecutive numerals differ. The scalar criterion and the cases where four
+  equals five give sharp bounds at small dimensions.
 branch: automata theory
 entry_module: LeanPool.FibonacciShifts
 authors:
@@ -19,43 +22,141 @@ source:
 license: MIT
 status: verified
 provenance: AI
-provenance_note: OpenAI Codex produced most of the Lean proofs and assisted with mathematical arguments,
-  test programs, literature comparison, editing and the Lean Pool adaptation. Earlier DeepSeek Flash
-  and MiMo work concerned the wider project. No external model output is a proof premise.
+provenance_note: OpenAI Codex produced most of the Lean proofs, including the semiring arguments, and
+  assisted with mathematical arguments, tests, literature comparison, editing and the Lean Pool adaptation.
+  Earlier DeepSeek Flash and MiMo work concerned the wider project. No external model output is a proof
+  premise.
 main_declarations:
 - FibShift.exact_msd
 - FibShift.small_msd
 - FibShift.fibonacci_regular
 - FibShift.exact_domain
 - FibShift.morphic_word
+- FibShift.ZeroExtension.minimal_dimension
+- FibShift.LegalSeries.minimal_dimension
+- FibShift.Over.minimal_zero
+- FibShift.Over.minimal_legal
+- FibShift.Distribution.bounds
+- FibShift.Distribution.endpoints
+- FibShift.Distribution.last_iff
+- FibShift.Distribution.tail
+- FibShift.Distribution.frequency
+- FibShift.Distribution.total
+- FibShift.Distribution.all_prefixes
+- FibShift.Distribution.outside
+- FibShift.Distribution.cutoff_weights
+- FibShift.Over.zero_separated
+- FibShift.Over.legal_separated
+- FibShift.Over.one_iff
+- FibShift.Over.legal_two
+- FibShift.Over.zero_low
 main_results:
 - declaration: FibShift.exact_msd
-  informal: For s ≥ 2, let k be the largest index j with F(j) ≤ s, minus one. For d = F(k + 2) −
-    1 − s, the minimum is k plus the least Zeckendorf index of d, using k when d = 0. Correctness
-    is required on all legal inputs, including the empty word and leading-zero padding.
+  informal: For s ≥ 2, let k be the largest index j with F(j) ≤ s, minus one. For d = F(k + 2) − 1 − s,
+    the minimum is k plus the least Zeckendorf index of d, using k when d = 0. Correctness is required
+    on all legal inputs, including the empty word and leading-zero padding.
   source_ref: results/fibonacci-msd/Solution.lean, line 16 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
 - declaration: FibShift.small_msd
-  informal: Shifts zero and one have least state counts two and three, respectively, for the same
-    class of partial machines.
+  informal: Shifts zero and one have least state counts two and three, respectively, for the same class
+    of partial machines.
   source_ref: results/fibonacci-msd/Solution.lean, line 29 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
 - declaration: FibShift.fibonacci_regular
-  informal: Two fixed 10 × 10 matrices and two vectors over the natural numbers compute the least
-    state count from any legal padded expansion of the shift. The dimension is an upper bound.
+  informal: Two fixed 10 × 10 matrices and two vectors over the natural numbers compute the least state
+    count from any legal padded expansion of the shift. The dimension is an upper bound.
   source_ref: results/fibonacci-msd/Solution.lean, line 43 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
 - declaration: FibShift.exact_domain
-  informal: For every shift the minimum is unchanged if the run must be undefined on every word
-    containing adjacent ones.
+  informal: For every shift the minimum is unchanged if the run must be undefined on every word containing
+    adjacent ones.
   source_ref: results/fibonacci-msd/Solution.lean, line 56 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
 - declaration: FibShift.morphic_word
-  informal: After r iterations of 0 ↦ 01 and 1 ↦ 0 starting from 0, the word has length F(r + 2).
-    At each zero-based position i its symbol is one exactly when the last Zeckendorf index of i
-    is 2.
+  informal: After r iterations of 0 ↦ 01 and 1 ↦ 0 starting from 0, the word has length F(r + 2). At each
+    zero-based position i its symbol is one exactly when the last Zeckendorf index of i is 2.
   source_ref: results/fibonacci-msd/Solution.lean, line 114 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
+- declaration: FibShift.ZeroExtension.minimal_dimension
+  informal: Over the natural numbers the least linear dimension is nine when every illegal shift string
+    must score zero. Every legal shift, including the empty word and zero padding, must score the actual
+    minimum number of states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/ede20e6a9c08dd05a027da039ea859802c85f6d4/results/fibonacci-nine/Hankel.lean#L105
+- declaration: FibShift.LegalSeries.minimal_dimension
+  informal: When illegal shift strings are unconstrained, the least dimension over the natural numbers
+    is six. Every legal padded shift still has to score the minimum state count.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab/results/fibonacci-ring/LegalRank.lean#L101
+- declaration: FibShift.Over.minimal_zero
+  informal: For every nontrivial commutative ring R, the least linear dimension is nine when illegal shift
+    strings must score zero. The score on each legal string is the image in R of the minimum computed
+    in the natural numbers.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab/results/fibonacci-ring/OverRing.lean#L155
+- declaration: FibShift.Over.minimal_legal
+  informal: For every nontrivial commutative ring R, the least dimension is six when only the values on
+    legal shift strings are prescribed. Each such score is the image in R of the minimum computed in the
+    natural numbers.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/3ecc8af29d8cb07049d3b1058da9cb42ffe9fbab/results/fibonacci-ring/OverRing.lean#L168
+- declaration: FibShift.Distribution.bounds
+  informal: For k ≥ 2 and F(k + 1) ≤ s < F(k + 2), the state minimum m(s) satisfies k + 2 ≤ m(s) ≤ 2k.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution/Distribution.lean#L145
+- declaration: FibShift.Distribution.endpoints
+  informal: For k ≥ 2 some s in [F(k + 1), F(k + 2)) attains k + 2 states. The last shift F(k + 2) − 1
+    has minimum 2k.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution/Distribution.lean#L204
+- declaration: FibShift.Distribution.last_iff
+  informal: For k ≥ 2 a shift in [F(k + 1), F(k + 2)) has minimum 2k exactly when it is F(k + 2) − 1.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution/Distribution.lean#L165
+- declaration: FibShift.Distribution.tail
+  informal: For 2 ≤ j ≤ k, exactly F(k − j + 2) shifts in [F(k + 1), F(k + 2)) have minimum at least k
+    + j.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution/Distribution.lean#L100
+- declaration: FibShift.Distribution.frequency
+  informal: For 2 ≤ j < k, exactly F(k − j) shifts in [F(k + 1), F(k + 2)) have minimum k + j.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution/Distribution.lean#L179
+- declaration: FibShift.Distribution.total
+  informal: For k ≥ 2 the sum of the minima over [F(k + 1), F(k + 2)) plus two equals (k + 2)F(k) + F(k
+    + 1).
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/4519c5a357499249b727accfb11424924063e07b/results/fib-distribution/Distribution.lean#L242
+- declaration: FibShift.Distribution.all_prefixes
+  informal: For X ≥ 2 write K for its unpadded length. For 2 ≤ s ≤ X subtract each shift’s own unpadded
+    length from its minimum. Write M for the sum of these excesses and C(j) for the count at least j.
+    For 2 ≤ j ≤ K use B(j) = F(K − j + 4) and T = 2(X − 1) + F(K + 3). Either X + 1 = F(K + 2), C(j) +
+    2 = B(j) for all such j and M + 2K + 1 = T, or there is a legal word z of length K − 2 with X + 2
+    + value(z) = F(K + 2), C(j) + 3 + value(z.drop(j − 2)) = B(j) for all such j and M + 3(K − 2) + ev(3,z)
+    + 5 = T + 2 weight(z). Here drop removes low digits, ev starts at Fibonacci index three, and weight
+    counts ones.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/91e939f73808391b7521237fceb88a0fe1583f18/results/fibonacci-prefix/Aggregate.lean#L45
+- declaration: FibShift.Distribution.outside
+  informal: If X ≥ 2 and j exceeds the unpadded length of X, no shift from 2 through X has excess at least
+    j.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/91e939f73808391b7521237fceb88a0fe1583f18/results/fibonacci-prefix/Aggregate.lean#L31
+- declaration: FibShift.Distribution.cutoff_weights
+  informal: For k ≥ 3, a cutoff X in [F(k + 1), F(k + 2)) and a legal word z of length k − 2 with X +
+    2 + value(z) = F(k + 2) and exactly h ones exist if and only if 2h + 2 ≤ k.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/91e939f73808391b7521237fceb88a0fe1583f18/results/fibonacci-prefix/Aggregate.lean#L100
+- declaration: FibShift.Over.zero_separated
+  informal: Over any commutative semiring where each natural number and its successor have distinct images,
+    the least dimension is nine when illegal shift words must score zero. Legal words score the image
+    of the natural state minimum.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold/Distinct.lean#L47
+- declaration: FibShift.Over.legal_separated
+  informal: Over any commutative semiring where each natural number and its successor have distinct images,
+    the least dimension is six when scores on illegal shift words are unrestricted. Legal words score
+    the image of the natural state minimum.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold/Distinct.lean#L61
+- declaration: FibShift.Over.one_iff
+  informal: Over every nontrivial commutative semiring, the least linear dimension with unrestricted values
+    on illegal shift words is one if and only if the numerals three and four coincide.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold/SharpCount.lean#L101
+- declaration: FibShift.Over.legal_two
+  informal: Over any nontrivial commutative semiring with equal numerals four and five but distinct numerals
+    three and four, the least dimension with unrestricted values on illegal shift words is two.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold/SharpCount.lean#L107
+- declaration: FibShift.Over.zero_low
+  informal: Over any nontrivial commutative semiring with equal numerals four and five, the least dimension
+    with score zero on all illegal shift words is two. This includes the case where three and four coincide.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/333ed3351e4d861eb4aee74f33034c6c95802286/results/fib-threshold/SharpCount.lean#L39
 tags:
 - automata-theory
 - state-complexity
 - fibonacci-word
 - zeckendorf-representation
+- hankel-matrices
 msc:
 - 68Q45
 - 68R15

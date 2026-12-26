@@ -25,7 +25,7 @@ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 * A. Beurling, *Sur les intégrales de Fourier absolument convergentes et leur application à une
   transformation fonctionnelle*, Neuvième Congrès des Mathématiciens Scandinaves (Helsinki, 1938),
-  1939, 199–210. This is the source for the whole-line Fourier estimate.
+  1939, 345–366. This is the source for the whole-line Fourier estimate.
 * F. Carlson, *Une inégalité*, Ark. Mat. Astr. Fysik 25B (1934), no. 1, 1–5.
 * G. H. Hardy, *A note on two inequalities*, J. London Math. Soc. 11 (1936), 167–170,
   doi:10.1112/jlms/s1-11.3.167. Carlson and Hardy give background on the underlying inequality.

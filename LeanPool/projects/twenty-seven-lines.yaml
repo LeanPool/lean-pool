@@ -1,0 +1,126 @@
+slug: twenty-seven-lines
+title: The combinatorics of the twenty-seven lines on a smooth cubic surface
+summary: The intersection graph of the twenty-seven lines on a smooth cubic surface, the
+  complement of the Schläfli graph, is modelled on Fin 27 by the lines a_i, b_i, c_ij of the
+  blow-up of the plane at six points, and its classical configurations are counted. There are 216
+  pairs of skew lines, 45 tritangent planes, 720 triples of pairwise skew lines, 72 sixes of
+  pairwise skew lines, 36 double-sixes and 120 Steiner trihedral pairs. The graph on the skew
+  triples, two triples adjacent when their union is a six, is a disjoint union of 120 hexagons;
+  opposite and skew-matched triples are the vertices at distance three and two of a hexagon, and
+  the lines in none of the six triples of a hexagon form a trihedral pair, which gives a bijection
+  between the hexagons and the trihedral pairs. The complement of a trihedral pair is the union of
+  exactly two trihedral pairs, so the trihedral pairs fall into 40 partitions of the lines into
+  three. The automorphism group of the graph has order 51840, the order of W(E6), and the
+  stabilisers of a six, of a skew triple and of a trihedral pair have orders 720, 72 and 432. The
+  finite checks are done by the kernel on one representative and transported by explicit
+  automorphisms.
+branch: combinatorics
+entry_module: LeanPool.TwentySevenLines
+authors:
+- Michel Hua
+source:
+  title: 'GrothendieckArchivesProofs, formalisation of notes by A. Grothendieck, folder 74
+    (the graph of the twenty-seven lines)'
+  url: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d025646effc82d22572974f5fa06d0d0b8cca97a/Grothendieck/Combinatorics/Folder74Counts.lean
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.TwentySevenLines.card_skewPairs
+- LeanPool.TwentySevenLines.card_tritangentPlanes
+- LeanPool.TwentySevenLines.card_skewTriples
+- LeanPool.TwentySevenLines.card_sixes
+- LeanPool.TwentySevenLines.card_doubleSixes
+- LeanPool.TwentySevenLines.card_trihedralPairs
+- LeanPool.TwentySevenLines.component_iso_hexagon
+- LeanPool.TwentySevenLines.card_hexagons
+- LeanPool.TwentySevenLines.hexagon_trihedralPair_correspondence
+- LeanPool.TwentySevenLines.card_trihedralTriples
+- LeanPool.TwentySevenLines.card_automorphisms
+main_results:
+- declaration: LeanPool.TwentySevenLines.card_skewPairs
+  informal: There are 216 unordered pairs of skew lines.
+- declaration: LeanPool.TwentySevenLines.degree_eq
+  informal: Every line in the intersection graph of the twenty-seven lines meets ten others.
+- declaration: LeanPool.TwentySevenLines.card_tritangentPlanes
+  informal: There are 45 tritangent planes, that is, 45 triples of pairwise meeting lines.
+- declaration: LeanPool.TwentySevenLines.card_skewTriples
+  informal: There are 720 triples of pairwise skew lines.
+- declaration: LeanPool.TwentySevenLines.card_sixes
+  informal: There are 72 sixes, that is, sets of six pairwise skew lines.
+- declaration: LeanPool.TwentySevenLines.two_sixes
+  informal: Every skew triple lies in exactly two sixes.
+- declaration: LeanPool.TwentySevenLines.card_doubleSixes
+  informal: There are 36 double-sixes, that is, unions of two sets A, A' of six pairwise skew lines
+    such that every line of A is skew to exactly one line of A' and conversely.
+- declaration: LeanPool.TwentySevenLines.card_trihedralPairs
+  informal: There are 120 Steiner trihedral pairs, that is, sets of nine lines that can be arranged
+    in a 3 × 3 array so that two of them meet exactly when they share a row or a column.
+- declaration: LeanPool.TwentySevenLines.component_iso_hexagon
+  informal: In the graph on the 720 skew triples in which two triples are adjacent when they are
+    disjoint and their union is a six, every connected component is isomorphic to the 6-cycle.
+- declaration: LeanPool.TwentySevenLines.card_hexagons
+  informal: The graph of skew triples has 120 connected components.
+- declaration: LeanPool.TwentySevenLines.hexagon_trihedralPair_correspondence
+  informal: For every connected component of the graph of skew triples, the nine lines lying in
+    none of its six triples form a trihedral pair, and this map from the components to the
+    trihedral pairs is a bijection.
+- declaration: LeanPool.TwentySevenLines.card_trihedralTriples
+  informal: There are 40 sets of three pairwise disjoint trihedral pairs, and every trihedral pair
+    lies in exactly one of them.
+- declaration: LeanPool.TwentySevenLines.card_automorphisms
+  informal: The automorphism group of the intersection graph of the twenty-seven lines has order
+    51840.
+- declaration: LeanPool.TwentySevenLines.exists_iso_of_skew
+  informal: The automorphisms of the intersection graph are transitive on ordered pairs of skew
+    lines.
+- declaration: LeanPool.TwentySevenLines.orbit_ordered
+  informal: For skew lines l and m, two lines lie in one orbit of the automorphisms fixing l and m
+    if and only if they are both l, both m, or are both distinct from l and m and
+    meet the same lines among l and m.
+- declaration: LeanPool.TwentySevenLines.card_levelSet
+  informal: For a skew triple τ, the numbers of lines outside τ meeting exactly 0, 1, 2 and 3 lines
+    of τ are 6, 9, 6 and 3.
+- declaration: LeanPool.TwentySevenLines.subset_trihedralPair_iff
+  informal: A skew triple lies in exactly one trihedral pair, formed of the triple and the six
+    lines meeting exactly two of its lines.
+- declaration: LeanPool.TwentySevenLines.doubleSix_containing_iff
+  informal: Every six B lies in exactly one double-six, the union of B and of the six lines
+    meeting exactly five lines of B.
+- declaration: LeanPool.TwentySevenLines.SkewMatched.decomposition_unique
+  informal: In any simple graph, if A and A' are disjoint finite independent sets such that
+    non-adjacency is a bijection between them, then A and A' are the only such decomposition of
+    A ∪ A', up to order, unless A has two elements, in which case there is another one.
+- declaration: LeanPool.TwentySevenLines.opposite_iff_antipodal
+  informal: Two skew triples are opposite, every line of one meeting every line of the other, if
+    and only if they are antipodal vertices of a hexagon of skew triples; every skew triple has
+    exactly one opposite.
+- declaration: LeanPool.TwentySevenLines.skewMatched_iff_distance_two
+  informal: Two skew triples are skew-matched if and only if they are distinct and some skew triple
+    is adjacent to both in the graph of skew triples.
+- declaration: LeanPool.TwentySevenLines.matchedOrEq_triangles
+  informal: Being equal or skew-matched is an equivalence relation on the skew triples, with
+    classes of three triples, 240 classes in all.
+- declaration: LeanPool.TwentySevenLines.skewMatched_iff_subset_trihedralPair
+  informal: Two skew triples are skew-matched if and only if they are disjoint and contained in one
+    trihedral pair.
+- declaration: LeanPool.TwentySevenLines.complement_trihedralPair
+  informal: The eighteen lines outside a trihedral pair contain exactly two trihedral pairs, and
+    these partition them.
+- declaration: LeanPool.TwentySevenLines.card_stabilizer_six
+  informal: The stabiliser of a six in the automorphism group has order 720.
+- declaration: LeanPool.TwentySevenLines.card_stabilizer_skewTriple
+  informal: The stabiliser of a skew triple in the automorphism group has order 72.
+- declaration: LeanPool.TwentySevenLines.card_stabilizer_trihedralPair
+  informal: The stabiliser of a trihedral pair in the automorphism group has order 432.
+tags:
+- cubic-surfaces
+- twenty-seven-lines
+- schlafli-graph
+- double-sixes
+- finite-geometry
+msc:
+- 14J26
+- 14N10
+- 05C25

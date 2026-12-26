@@ -7,6 +7,7 @@ module
 
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreImage
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.EulerCosineProduct
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.GramCorrection
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MonoidRightZero
@@ -129,3 +130,25 @@ public theorem problem_forall_supPrime_iff_inf_sup_le.{u_1} :
     ∀ {α : Type u_1} [Lattice α] [OrderBot α] [WellFoundedLT α],
       (∀ x : α, SupIrred x → SupPrime x) ↔ ∀ x y z : α, x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ x ⊓ z :=
   _root_.forall_supPrime_iff_inf_sup_le
+
+public theorem problem_tendsto_euler_cos_prod :
+    ∀ z : ℂ, Filter.Tendsto
+      (fun n : ℕ ↦ ∏ j ∈ Finset.range n, (1 - z ^ 2 / (2 * (j : ℂ) + 1) ^ 2)) Filter.atTop
+      (nhds (Complex.cos (Real.pi * z / 2))) :=
+  _root_.Complex.tendsto_euler_cos_prod
+
+public theorem problem_integral_cosh_sub_one_div_mul_sinh :
+    ∀ {a b : ℝ}, |a| < b →
+      MeasureTheory.IntegrableOn
+          (fun t ↦ (Real.cosh (a * t) - 1) / (t * Real.sinh (b * t))) (Set.Ioi 0) ∧
+        ∫ t in Set.Ioi (0 : ℝ), (Real.cosh (a * t) - 1) / (t * Real.sinh (b * t)) =
+          -Real.log (Real.cos (Real.pi * a / (2 * b))) :=
+  _root_.Real.integral_cosh_sub_one_div_mul_sinh
+
+public theorem problem_integral_cosh_sub_one_div_mul_exp_sub_one :
+    ∀ {a b : ℝ}, |a| < b →
+      MeasureTheory.IntegrableOn
+          (fun t ↦ (Real.cosh (a * t) - 1) / (t * (Real.exp (b * t) - 1))) (Set.Ioi 0) ∧
+        ∫ t in Set.Ioi (0 : ℝ), (Real.cosh (a * t) - 1) / (t * (Real.exp (b * t) - 1)) =
+          -Real.log (Real.sinc (Real.pi * a / b)) / 2 :=
+  _root_.Real.integral_cosh_sub_one_div_mul_exp_sub_one

@@ -36,32 +36,46 @@ theorem vertical_integral {c m a b : ℝ} :
   simp only [id]
   ring
 
-/-- The weight `√x ds/dt` of the broken line. -/
+/-- The horizontal distance along the broken line. -/
+noncomputable def brokenLineY (g : ℝ) : ℝ → ℝ :=
+  glue (1 / 3) (fun _ ↦ 0) (glue (2 / 3) (fun t ↦ -(2 * g) + 6 * g * t) (fun _ ↦ 2 * g))
+
+/-- The depth along the broken line. -/
+noncomputable def brokenLineX (f h : ℝ) : ℝ → ℝ :=
+  glue (1 / 3) (fun t ↦ f + -(3 * f) * t)
+    (glue (2 / 3) (fun _ ↦ 0) (fun t ↦ -(2 * h) + 3 * h * t))
+
+/-- The derivative of `brokenLineY` on the right. -/
+noncomputable def brokenLineYDeriv (g : ℝ) : ℝ → ℝ :=
+  glue (1 / 3) (fun _ ↦ 0) (glue (2 / 3) (fun _ ↦ 6 * g) (fun _ ↦ 0))
+
+/-- The derivative of `brokenLineX` on the right. -/
+noncomputable def brokenLineXDeriv (f h : ℝ) : ℝ → ℝ :=
+  glue (1 / 3) (fun _ ↦ -(3 * f)) (glue (2 / 3) (fun _ ↦ 0) (fun _ ↦ 3 * h))
+
+/-- The weight of the broken line, on each of its three segments. -/
+noncomputable def brokenLineWeight (f h : ℝ) : ℝ → ℝ :=
+  glue (1 / 3) (fun t ↦ -(√(f + -(3 * f) * t) * -(3 * f)))
+    (glue (2 / 3) (fun _ ↦ 0) (fun t ↦ √(-(2 * h) + 3 * h * t) * (3 * h)))
+
+/-- `brokenLineWeight` is the weight `√x ds/dt` of the broken line. -/
 theorem brokenLine_weight {f h g : ℝ} (hf : 0 < f) (hh : 0 < h) :
-    (fun t ↦ √(glue (1 / 3) (fun t ↦ f + -(3 * f) * t)
-        (glue (2 / 3) (fun _ ↦ 0) (fun t ↦ -(2 * h) + 3 * h * t)) t) *
-      √(glue (1 / 3) (fun _ ↦ 0) (glue (2 / 3) (fun _ ↦ 6 * g) (fun _ ↦ 0)) t ^ 2 +
-        glue (1 / 3) (fun _ ↦ -(3 * f)) (glue (2 / 3) (fun _ ↦ 0) (fun _ ↦ 3 * h)) t ^ 2)) =
-      glue (1 / 3) (fun t ↦ -(√(f + -(3 * f) * t) * -(3 * f)))
-        (glue (2 / 3) (fun _ ↦ 0) (fun t ↦ √(-(2 * h) + 3 * h * t) * (3 * h))) := by
+    (fun t ↦ √(brokenLineX f h t) * √(brokenLineYDeriv g t ^ 2 + brokenLineXDeriv f h t ^ 2)) =
+      brokenLineWeight f h := by
   have e1 : √(0 ^ 2 + (-(3 * f)) ^ 2) = 3 * f := by
     rw [show (0 : ℝ) ^ 2 + (-(3 * f)) ^ 2 = (3 * f) ^ 2 by ring, sqrt_sq (by positivity)]
   have e2 : √(0 ^ 2 + (3 * h) ^ 2) = 3 * h := by
     rw [show (0 : ℝ) ^ 2 + (3 * h) ^ 2 = (3 * h) ^ 2 by ring, sqrt_sq (by positivity)]
   ext t
-  unfold glue
+  unfold brokenLineX brokenLineYDeriv brokenLineXDeriv brokenLineWeight glue
   split_ifs
   · rw [e1]; ring
   · rw [sqrt_zero, zero_mul]
   · rw [e2]
 
 theorem brokenLine_integral {f h : ℝ} :
-    IntervalIntegrable (glue (1 / 3) (fun t ↦ -(√(f + -(3 * f) * t) * -(3 * f)))
-        (glue (2 / 3) (fun _ ↦ 0) (fun t ↦ √(-(2 * h) + 3 * h * t) * (3 * h))))
-        MeasureTheory.volume 0 1 ∧
-      ∫ t in (0 : ℝ)..1, glue (1 / 3) (fun t ↦ -(√(f + -(3 * f) * t) * -(3 * f)))
-        (glue (2 / 3) (fun _ ↦ 0) (fun t ↦ √(-(2 * h) + 3 * h * t) * (3 * h))) t =
-        brokenAction f h := by
+    IntervalIntegrable (brokenLineWeight f h) MeasureTheory.volume 0 1 ∧
+      ∫ t in (0 : ℝ)..1, brokenLineWeight f h t = brokenAction f h := by
   obtain ⟨i2, e2⟩ := glue_integral (a := 1 / 3) (T := 2 / 3) (b := 1) (u := fun _ ↦ 0)
     (v := fun t ↦ √(-(2 * h) + 3 * h * t) * (3 * h)) (by norm_num) (by norm_num)
     (Continuous.intervalIntegrable (by fun_prop) _ _)
@@ -70,7 +84,7 @@ theorem brokenLine_integral {f h : ℝ} :
     (u := fun t ↦ -(√(f + -(3 * f) * t) * -(3 * f))) (by norm_num) (by norm_num)
     (Continuous.intervalIntegrable (by fun_prop) _ _) i2
   refine ⟨i1, ?_⟩
-  rw [e1, e2, intervalIntegral.integral_neg, vertical_integral, vertical_integral,
+  rw [brokenLineWeight, e1, e2, intervalIntegral.integral_neg, vertical_integral, vertical_integral,
     intervalIntegral.integral_zero, brokenAction, show f + -(3 * f) * (1 / 3) = 0 by ring,
     show f + -(3 * f) * 0 = f by ring, show -(2 * h) + 3 * h * 1 = h by ring,
     show -(2 * h) + 3 * h * (2 / 3) = 0 by ring, zero_rpow (by norm_num)]
@@ -78,11 +92,10 @@ theorem brokenLine_integral {f h : ℝ} :
 
 /-- **The broken line**: straight up, along the horizontal, straight down. -/
 noncomputable def brokenLine {f h : ℝ} (g : ℝ) (hf : 0 < f) (hh : 0 < h) : Curve f h g where
-  y := glue (1 / 3) (fun _ ↦ 0) (glue (2 / 3) (fun t ↦ -(2 * g) + 6 * g * t) (fun _ ↦ 2 * g))
-  x := glue (1 / 3) (fun t ↦ f + -(3 * f) * t)
-    (glue (2 / 3) (fun _ ↦ 0) (fun t ↦ -(2 * h) + 3 * h * t))
-  y' := glue (1 / 3) (fun _ ↦ 0) (glue (2 / 3) (fun _ ↦ 6 * g) (fun _ ↦ 0))
-  x' := glue (1 / 3) (fun _ ↦ -(3 * f)) (glue (2 / 3) (fun _ ↦ 0) (fun _ ↦ 3 * h))
+  y := brokenLineY g
+  x := brokenLineX f h
+  y' := brokenLineYDeriv g
+  x' := brokenLineXDeriv f h
   cont_y := (glue_continuous (by fun_prop)
     (glue_continuous (by fun_prop) (by fun_prop) (by ring))
     (by rw [glue_left (by norm_num)]; ring)).continuousOn
@@ -101,15 +114,15 @@ noncomputable def brokenLine {f h : ℝ} (g : ℝ) (hf : 0 < f) (hh : 0 < h) : C
     rw [brokenLine_weight hf hh]
     exact (intervalIntegrable_iff_integrableOn_Icc_of_le zero_le_one).1 brokenLine_integral.1
   depth t ht := by
-    unfold glue
+    unfold brokenLineX glue
     split_ifs with h1 h2
     · nlinarith
     · exact le_rfl
     · nlinarith [not_lt.1 h2]
   start_y := glue_left (by norm_num)
-  start_x := by rw [glue_left (by norm_num)]; ring
-  end_y := by rw [glue_right (by norm_num), glue_right (by norm_num)]
-  end_x := by rw [glue_right (by norm_num), glue_right (by norm_num)]; ring
+  start_x := by rw [brokenLineX, glue_left (by norm_num)]; ring
+  end_y := by rw [brokenLineY, glue_right (by norm_num), glue_right (by norm_num)]
+  end_x := by rw [brokenLineX, glue_right (by norm_num), glue_right (by norm_num)]; ring
 
 /-- The action of the broken line. -/
 theorem brokenLine_action {f h g : ℝ} (hf : 0 < f) (hh : 0 < h) :
@@ -210,8 +223,7 @@ noncomputable def parabola {f h g r : ℝ} (hg : 0 < g) (hr : r ^ 2 = f * h - g 
   deriv_x t _ := (hasDerivAt_arc f h r 0 (1 - 0) t).hasDerivWithinAt
   integrable := by
     simp_rw [arc_weight (l := 1 - 0) hg (by norm_num) (by rw [hr]; ring) hs]
-    exact (((continuous_const.mul (arc_continuous f h r 0 (1 - 0))).div_const
-      _).continuousOn).integrableOn_Icc
+    exact (arc_weight_continuous f h r 0 (1 - 0)).continuousOn.integrableOn_Icc
   depth t _ := (arc_pos hg hr hs _).le
   start_y := by ring
   start_x := by unfold arc; ring
@@ -235,27 +247,34 @@ structure TwoArcs (f h g T k r₁ r₂ : ℝ) : Prop where
   s₁ : 0 < f + k - 2 * r₁
   s₂ : 0 < k + h - 2 * r₂
 
+/-- The depth along the two parabolas, the first before the time `T` and the second after. -/
+noncomputable def joinedArcs (f h T k r₁ r₂ : ℝ) : ℝ → ℝ :=
+  glue T (fun t ↦ arc f k r₁ ((t - 0) / (T - 0))) (fun t ↦ arc k h r₂ ((t - T) / (1 - T)))
+
+/-- The derivative of `joinedArcs` on the right. -/
+noncomputable def joinedArcsDeriv (f h T k r₁ r₂ : ℝ) : ℝ → ℝ :=
+  glue T (fun t ↦ arcDeriv f k r₁ ((t - 0) / (T - 0)) / (T - 0))
+    (fun t ↦ arcDeriv k h r₂ ((t - T) / (1 - T)) / (1 - T))
+
+/-- The weight of the two parabolas, on each of them. -/
+noncomputable def joinedArcsWeight (f h T k r₁ r₂ : ℝ) : ℝ → ℝ :=
+  glue T (fun t ↦ 2 * √(f + k - 2 * r₁) * arc f k r₁ ((t - 0) / (T - 0)) / (T - 0))
+    (fun t ↦ 2 * √(k + h - 2 * r₂) * arc k h r₂ ((t - T) / (1 - T)) / (1 - T))
+
+/-- `joinedArcsWeight` is the weight `√x ds/dt` of the two parabolas. -/
 theorem TwoArcs.weight {f h g T k r₁ r₂ : ℝ} (H : TwoArcs f h g T k r₁ r₂) :
-    (fun t ↦ √(glue T (fun t ↦ arc f k r₁ ((t - 0) / (T - 0)))
-        (fun t ↦ arc k h r₂ ((t - T) / (1 - T))) t) *
-      √((2 * g) ^ 2 + glue T (fun t ↦ arcDeriv f k r₁ ((t - 0) / (T - 0)) / (T - 0))
-        (fun t ↦ arcDeriv k h r₂ ((t - T) / (1 - T)) / (1 - T)) t ^ 2)) =
-      glue T (fun t ↦ 2 * √(f + k - 2 * r₁) * arc f k r₁ ((t - 0) / (T - 0)) / (T - 0))
-        (fun t ↦ 2 * √(k + h - 2 * r₂) * arc k h r₂ ((t - T) / (1 - T)) / (1 - T)) := by
+    (fun t ↦ √(joinedArcs f h T k r₁ r₂ t) *
+      √((2 * g) ^ 2 + joinedArcsDeriv f h T k r₁ r₂ t ^ 2)) =
+      joinedArcsWeight f h T k r₁ r₂ := by
   ext t
-  unfold glue
+  unfold joinedArcs joinedArcsDeriv joinedArcsWeight glue
   split_ifs
   · exact arc_weight H.hg (by linarith [H.hT0]) (by rw [H.h₁, sub_zero]) H.s₁ _
   · exact arc_weight H.hg (by linarith [H.hT1]) H.h₂ H.s₂ _
 
 theorem TwoArcs.integral {f h g T k r₁ r₂ : ℝ} (H : TwoArcs f h g T k r₁ r₂) :
-    IntervalIntegrable
-      (glue T (fun t ↦ 2 * √(f + k - 2 * r₁) * arc f k r₁ ((t - 0) / (T - 0)) / (T - 0))
-        (fun t ↦ 2 * √(k + h - 2 * r₂) * arc k h r₂ ((t - T) / (1 - T)) / (1 - T)))
-      MeasureTheory.volume 0 1 ∧
-      ∫ t in (0 : ℝ)..1,
-        glue T (fun t ↦ 2 * √(f + k - 2 * r₁) * arc f k r₁ ((t - 0) / (T - 0)) / (T - 0))
-          (fun t ↦ 2 * √(k + h - 2 * r₂) * arc k h r₂ ((t - T) / (1 - T)) / (1 - T)) t =
+    IntervalIntegrable (joinedArcsWeight f h T k r₁ r₂) MeasureTheory.volume 0 1 ∧
+      ∫ t in (0 : ℝ)..1, joinedArcsWeight f h T k r₁ r₂ t =
         arcAction f k r₁ + arcAction k h r₂ := by
   have := glue_integral H.hT0.le H.hT1.le
     ((arc_weight_continuous f k r₁ 0 (T - 0)).intervalIntegrable 0 T)
@@ -266,10 +285,9 @@ theorem TwoArcs.integral {f h g T k r₁ r₂ : ℝ} (H : TwoArcs f h g T k r₁
 noncomputable def TwoArcs.path {f h g T k r₁ r₂ : ℝ} (H : TwoArcs f h g T k r₁ r₂) :
     Curve f h g where
   y t := 2 * g * t
-  x := glue T (fun t ↦ arc f k r₁ ((t - 0) / (T - 0))) (fun t ↦ arc k h r₂ ((t - T) / (1 - T)))
+  x := joinedArcs f h T k r₁ r₂
   y' _ := 2 * g
-  x' := glue T (fun t ↦ arcDeriv f k r₁ ((t - 0) / (T - 0)) / (T - 0))
-    (fun t ↦ arcDeriv k h r₂ ((t - T) / (1 - T)) / (1 - T))
+  x' := joinedArcsDeriv f h T k r₁ r₂
   cont_y := by fun_prop
   cont_x := (glue_continuous (arc_continuous _ _ _ _ _) (arc_continuous _ _ _ _ _) (by
     have := H.hT0.ne'
@@ -283,15 +301,15 @@ noncomputable def TwoArcs.path {f h g T k r₁ r₂ : ℝ} (H : TwoArcs f h g T 
     rw [H.weight]
     exact (intervalIntegrable_iff_integrableOn_Icc_of_le zero_le_one).1 H.integral.1
   depth t _ := by
-    unfold glue
+    unfold joinedArcs glue
     split_ifs
     · exact (arc_pos (mul_pos H.hg H.hT0) H.h₁ H.s₁ _).le
     · exact (arc_pos (mul_pos H.hg (sub_pos.2 H.hT1)) H.h₂ H.s₂ _).le
   start_y := by ring
-  start_x := by rw [glue_left H.hT0]; unfold arc; ring
+  start_x := by rw [joinedArcs, glue_left H.hT0]; unfold arc; ring
   end_y := by ring
   end_x := by
-    rw [glue_right H.hT1.le, div_self (sub_pos.2 H.hT1).ne']
+    rw [joinedArcs, glue_right H.hT1.le, div_self (sub_pos.2 H.hT1).ne']
     unfold arc
     ring
 

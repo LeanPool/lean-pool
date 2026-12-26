@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Whitney's two-isomorphism theorem for graphic matroids
+  description: Finite indexed networks without isolated vertices have the same graphic
+    matroid under a prescribed edge correspondence exactly when they are Whitney two-isomorphic.
+    The development builds graphic matroids in Mathlib's matroid API and studies graph
+    blocks, circuits and cocircuits, separations, and Whitney transformations. It
+    also reconstructs a loopless three-connected source from its graphic matroid when
+    the target has no isolated vertices and both networks have finite vertex and edge types.
+  authors:
+  - Sébastien Sergenton
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05B35
+  - 05C40
+sources:
+- title: Théorie, graphic matroids and Whitney two-isomorphism
+  id: https://github.com/s-sergenton-boop/Theorie/tree/db42eb07057354511734f0c5d3506e827d9e0de9
+  relationship: other
+  note: The Lean Pool card cites the upstream formalization.
+  type: repository
+- title: Matroid Theory
+  authors:
+  - James Oxley
+  id: https://doi.org/10.1093/acprof:oso/9780198566946.001.0001
+  type: book
+  relationship: formalizes
+  note: Second edition (2011), Theorem 5.3.1 and Lemma 5.3.2, pp. 145–150.
+related_formalizations:
+- name: s-sergenton-boop/Theorie
+  id: https://github.com/s-sergenton-boop/Theorie/tree/db42eb07057354511734f0c5d3506e827d9e0de9
+  relationship: adapts
+  note: 'Source revision recorded on import: db42eb07057354511734f0c5d3506e827d9e0de9.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Theorie.Reseaux.whitney_twoIsomorphism_theorem
+  - declaration: Theorie.Reseaux.whitney_threeConnected_unilateral_specialization
+automation:
+  methods:
+  - method: agent
+    models:
+    - ChatGPT 6.2 Sol
+  notes: The upstream author credits ChatGPT 6.2 Sol in the announcement.
+review:
+  status: machine-checked
+  notes: The upstream provenance and public source are recorded separately.
+prover:
+  name: Lean
+  version: v4.36.0
+dependencies:
+- name: mathlib
+  version: v4.36.0

@@ -6,16 +6,26 @@ Authors: Ranbaixin
 module
 
 public import LeanPool.FibonacciShifts.Solution
+public import LeanPool.FibonacciShifts.OverRing
+public import LeanPool.FibonacciShifts.Aggregate
+public import LeanPool.FibonacciShifts.SharpCount
 
 /-!
-# Exact state complexity of shifts of the Fibonacci word
+# State counts and linear representations for shifts of the Fibonacci word
 
 Source: url:https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd
 Authors: Ranbaixin
 Status: verified
 Main declarations: `FibShift.exact_msd`, `FibShift.small_msd`, `FibShift.fibonacci_regular`,
-  `FibShift.exact_domain`, `FibShift.morphic_word`
-Tags: automata-theory, state-complexity, fibonacci-word, zeckendorf-representation
+  `FibShift.exact_domain`, `FibShift.morphic_word`, `FibShift.ZeroExtension.minimal_dimension`,
+  `FibShift.LegalSeries.minimal_dimension`, `FibShift.Over.minimal_zero`,
+  `FibShift.Over.minimal_legal`, `FibShift.Distribution.bounds`, `FibShift.Distribution.endpoints`,
+  `FibShift.Distribution.last_iff`, `FibShift.Distribution.tail`, `FibShift.Distribution.frequency`,
+  `FibShift.Distribution.total`, `FibShift.Distribution.all_prefixes`,
+  `FibShift.Distribution.outside`, `FibShift.Distribution.cutoff_weights`,
+  `FibShift.Over.zero_separated`, `FibShift.Over.legal_separated`, `FibShift.Over.one_iff`,
+  `FibShift.Over.legal_two`, `FibShift.Over.zero_low`
+Tags: automata-theory, state-complexity, fibonacci-word, zeckendorf-representation, hankel-matrices
 MSC: 68Q45, 68R15
 -/
 
