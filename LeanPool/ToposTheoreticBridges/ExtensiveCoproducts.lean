@@ -95,13 +95,17 @@ instance extensiveCoproducts_type (ι : Type w) : ExtensiveCoproducts ι (Type u
       obtain ⟨x, hx, -⟩ := ((Types.isPullback_iff _ _ _ _).1 (H ⟨i⟩)).2.2 z y hy.symm
       exact ⟨⟨i, x⟩, hx⟩
 
+/-- The evaluation argument generalizes Mathlib's `CategoryTheory.finitaryExtensive_functor`
+to a fixed, possibly infinite coproduct shape. -/
 instance extensiveCoproducts_functor (ι : Type w) (C : Type u) [Category.{v} C] (D : Type u')
     [Category.{v'} D] [HasPullbacks C] [HasCoproductsOfShape ι C] [ExtensiveCoproducts ι C] :
     ExtensiveCoproducts ι (D ⥤ C) :=
   ⟨fun hc => isVanKampenColimit_of_evaluation _ _ fun _ =>
     ExtensiveCoproducts.isVanKampen (isColimitOfPreserves _ hc)⟩
 
-/-- Extensive coproducts pass to a reflective subcategory whose reflector preserves pullbacks. -/
+/-- Extensive coproducts pass to a reflective subcategory whose reflector preserves pullbacks.
+The counit transport and colimit comparison adapt Mathlib's
+`CategoryTheory.finitaryExtensive_of_reflective`. -/
 theorem extensiveCoproducts_of_reflective {ι : Type w} {C : Type u} [Category.{v} C] {D : Type u'}
     [Category.{v'} D] [HasPullbacks C] [HasCoproductsOfShape ι C] [ExtensiveCoproducts ι C]
     {Gl : C ⥤ D} {Gr : D ⥤ C} (adj : Gl ⊣ Gr) [Gr.Full] [Gr.Faithful]
