@@ -51,7 +51,7 @@ lemma integrable_comb (hX : Measurable X) (g : ℝ → ℝ)
   simp only [ENNReal.toReal_ofReal (abs_nonneg _), smul_eq_mul]
   exact h1.add_measure h2
 
-theorem convexOn_log_signed [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hX : Measurable X)
+theorem convexOn_log_signed (hX : Measurable X)
     (hμ : ∀ᵐ x ∂μ, 0 ≤ X x) (hν : ∀ᵐ x ∂ν, X x ≤ 0) (C : ℝ)
     (hμi : ∀ s : ℝ, -1 < s → Integrable (fun x => exp (s * X x)) μ)
     (hνi : ∀ s : ℝ, -1 < s → Integrable (fun x => exp (s * X x)) ν)
