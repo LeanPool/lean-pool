@@ -133,7 +133,7 @@ theorem spectralWeight_andFunction (g : Finset ι → ℝ) :
   apply Finset.sum_congr rfl
   intro S hS
   rw [maxInfluence_andFunction
-    (Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hS).1)]
+    (Finset.ne_empty_iff_nonempty.mp (Finset.mem_erase.mp hS).1)]
   ring
 
 omit [DecidableEq ι] in

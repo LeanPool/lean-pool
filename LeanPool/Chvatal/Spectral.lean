@@ -163,7 +163,7 @@ theorem quarter_le_spectralWeight {f g : Finset ι → ℝ} {m : ℝ}
         fourier g S ^ 2 * maxInfluence f S := by
       apply Finset.sum_le_sum
       intro S hS
-      obtain ⟨i, hi⟩ := Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hS).1
+      obtain ⟨i, hi⟩ := Finset.ne_empty_iff_nonempty.mp (Finset.mem_erase.mp hS).1
       exact mul_le_mul_of_nonneg_left ((hm i).trans (influence_le_maxInfluence f hi))
         (sq_nonneg _)
     _ = spectralWeight f g := (spectralWeight_eq_sum_nonempty f g).symm
