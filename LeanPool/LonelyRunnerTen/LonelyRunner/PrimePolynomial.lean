@@ -188,10 +188,11 @@ private theorem card_of_product_indicator {K : ℕ} (hK : 1 ≤ K)
     omega
   exact hG_eq_K
 
-/-- **General Sungkawichai–Trakulthongchai Proposition 4.1 over `ZMod (K + 1)`** for any `K ≥ 1`
-with `(K + 1)` prime: if `u : Fin K → ZMod (K + 1)` has at least one zero coordinate and at least
-one nonzero coordinate, then there exist nonzero `s, n : ZMod (K + 1)` such that
-`s * u i + n * (i + 1) ∉ {0, -1}` for all `i : Fin K`. -/
+/-- Sungkawichai and Trakulthongchai's Proposition 4.1 (arXiv:2604.23906v3)
+over `ZMod (K + 1)`. A tuple with a zero and a nonzero coordinate admits nonzero
+multipliers `s, n` such that every `s * u i + n * (i + 1)` avoids `0` and `-1`.
+The source states the odd-prime case. When `K + 1 = 2`, the coordinate hypotheses
+are impossible. -/
 theorem lemma11_zmod_prime {K : ℕ} (hK : 1 ≤ K) [Fact (Nat.Prime (K + 1))]
     (u : Fin K → ZMod (K + 1)) (hu0 : ∃ i, u i = 0) (hunz : ∃ i, u i ≠ 0) :
     ∃ s n : ZMod (K + 1), s ≠ 0 ∧ n ≠ 0 ∧ ∀ i : Fin K,

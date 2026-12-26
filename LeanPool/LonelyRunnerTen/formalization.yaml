@@ -29,6 +29,13 @@ sources:
   relationship: background
   note: The imported Lean kernel proof covers through ten runners. The unified archive
     uses external computations for larger cases.
+- title: Eleven, twelve, and thirteen lonely runners
+  id: https://arxiv.org/abs/2604.23906v3
+  authors:
+  - Touch Sungkawichai
+  - Tanupat Trakulthongchai
+  relationship: adapts
+  note: Proposition 4.1 supplies the finite-field statement used in PrimePolynomial and Lemma11.
 - title: Fourteen and fifteen lonely runners
   id: https://arxiv.org/abs/2609.02604v2
   authors:

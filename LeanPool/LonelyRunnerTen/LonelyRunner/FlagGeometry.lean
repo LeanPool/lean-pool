@@ -28,9 +28,9 @@ public import LeanPool.LonelyRunnerTen.LonelyRunner.UpTo15.FlagNumerics
 /-!
 # Schur-Complement Covolume & Ellipsoidal Inclusion Core of `HypFlagCovolume`
 
-Formalizes the linear-algebraic and geometry-of-numbers core of Allikvere
-(`arXiv:2609.02604v2`, Lemmas 3.1–3.3 and Proposition 3.4) supporting `HypFlagCovolume`
-in `LonelyRunner.UpTo15.FlagNumerics`:
+Adapts Allikvere's ellipsoidal inclusion and covolume arguments (arXiv:2609.02604v2,
+Lemmas 3.1–3.2) and the full-rank case of Proposition 3.4. These results support
+`HypFlagCovolume` in `LonelyRunner.UpTo15.FlagNumerics`.
 
 1. **Ellipsoidal Inclusion (`ellipsoid_subset_avoidance`, `sum_bStar_gt_last_prefix`):**
    * Exact two-coordinate identity `two_coord_speedWeight_ineq`:
@@ -67,7 +67,7 @@ namespace LonelyRunner
 
 open scoped BigOperators Matrix
 
-/-! ## §1  Ellipsoidal Inclusion & Avoidance Lower Bound (Allikvere Lemmas 3.1–3.2) -/
+/-! ## §1  Ellipsoidal Inclusion & Avoidance Lower Bound (Allikvere Lemma 3.1) -/
 
 section EllipsoidalInclusion
 
@@ -131,7 +131,7 @@ theorem ellipsoid_pair_diff_le {n : ℕ} (u : Fin n → ℝ) (hu : ∀ k, 0 < u 
     have hrhs_nonneg : 0 ≤ (u i + u j) * R := mul_nonneg (by linarith [(hu i).1, (hu j).1]) hR
     exact abs_le.mpr (abs_le_of_sq_le_sq' hsq_le hrhs_nonneg)
 
-/-- **Ellipsoidal Inclusion (`ellipsoid_subset_avoidance`, Allikvere Lemmas 3.1–3.2):**
+/-- **Ellipsoidal Inclusion (`ellipsoid_subset_avoidance`, Allikvere Lemma 3.1):**
 For positive speeds `v : Fin n → ℕ` (`0 < n`) with maximum `v k₀` and weights
 `q k = speedWeight (v k / v k₀)`, every `y : Fin n → ℝ` in the ellipsoid `wNormSq q y ≤ R²`
 (`0 ≤ R`) can be shifted along `v` into the `L^∞` box `[-R, R]^n`:
@@ -294,7 +294,7 @@ theorem sum_bStar_gt_last_prefix {n : ℕ} (hn : 2 ≤ n) {v : Fin n → ℕ} (h
 
 end EllipsoidalInclusion
 
-/-! ## §2  Schur-Complement Determinant & Gram-Matrix Identities (Allikvere Lemma 3.3) -/
+/-! ## §2  Schur-Complement Determinant & Gram-Matrix Identities (Allikvere Lemma 3.2) -/
 
 section SchurComplementDeterminant
 
@@ -455,7 +455,7 @@ private theorem det_eq_det_topLeft_mul_last_of_col_zero {m : ℕ}
   rfl
 
 /-- **Schur-Complement Gram-Matrix Covolume Identity (`schur_complement_covol_sq`,
-Allikvere Lemma 3.3):**
+Allikvere Lemma 3.2):**
 For positive weights `q : Fin (m + 1) → ℝ`, vector `v : Fin (m + 1) → ℝ`, basis
 `b : Fin m → (Fin (m + 1) → ℝ)` of `v^⊥` (`∀ i, ∑ k, v k * b i k = 0`), and `w` with
 `∑ k, v k * w k = 1` completing `b` to a unimodular basis (`|det (Fin.snoc b w)| = 1`),

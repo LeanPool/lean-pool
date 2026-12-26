@@ -17,8 +17,8 @@ public import LeanPool.LonelyRunnerTen.LonelyRunner.PrimePolynomial
 /-!
 # Lemma 11 (`ZMod 17` polynomial method) and unconditional `Tight 16 257`
 
-Formalizes Lemma 11 (Serra–Testa Proposition 4.1 specialized to `K + 1 = 17`)
-via the polynomial indicator method over `ZMod 17`, closing
+Specializes Sungkawichai and Trakulthongchai's Proposition 4.1
+(https://arxiv.org/abs/2604.23906v3) to `K + 1 = 17` via the polynomial indicator method, closing
 `Lemma11ForSixteen` and `Tight 16 257` unconditionally with zero hypotheses:
 
 * `lemma11_16_zmod`: for any `u : Fin 16 → ZMod 17` with both a zero coordinate and a nonzero

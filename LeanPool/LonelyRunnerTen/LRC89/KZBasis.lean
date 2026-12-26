@@ -24,10 +24,9 @@ public import LeanPool.LonelyRunnerTen.LonelyRunner.FlagGeometry
 /-!
 # Unconditional Proof of `HypFlagCovolume` (`4 ≤ n ≤ 16`)
 
-Discharges the single geometric hypothesis `HypFlagCovolume n` of `LonelyRunner.UpTo15.FlagNumerics`
-(`Allikvere, arXiv:2609.02604v2`, Lemmas 3.1–3.6 & Proposition 3.4) unconditionally for every
-`n ∈ {4, …, 16}` (`0 sorry`, `0 axiom`, `0 native_decide`), chaining directly into
-`FlagGeometry.hypFlagCovolume_of_kz_bound`:
+Adapts Allikvere's projected-lattice argument (arXiv:2609.02604v2, Sections 3.1–3.4) to
+discharge the geometric hypothesis `HypFlagCovolume n` for `4 ≤ n ≤ 16` via
+`FlagGeometry.hypFlagCovolume_of_kz_bound`.
 
 1. **Unimodular Row Completion over `ℤ` (`exists_unimodular_completion`):**
    Every primitive integer vector `c : Fin (d + 1) → ℤ` (`∀ g : ℕ, (∀ i, (g : ℤ) ∣ c i) → g = 1`)

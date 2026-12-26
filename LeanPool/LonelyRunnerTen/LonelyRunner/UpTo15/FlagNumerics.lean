@@ -31,10 +31,9 @@ Provides the complete product-bound + forced-divisor + prime-list glue layer for
    Proves that for every `n ≥ 3` and every normalized speed `u ∈ (0, 1]`,
    `alphaShapeRat n * u ^ 2 ≤ (speedWeight u) ^ n`
    using *only* a two-interval rational case split (`u ∈ (0, 1/2]` via unweighted AM–GM
-   `prod_le_avg_pow`, and `u ∈ [1/2, 1]` via `speedWeight u ≥ 7/4`) — zero derivatives, zero Sturm
-   root counts, zero fractional powers `Real.rpow`, and zero floating point, while coming within
-   ~3–5 nats (< 1 prime) of Allikvere's Sturm-calculus Lemma 3.7 across all `4 ≤ n ≤ 16` (and
-   extending cleanly to `n = 4, 5, 6` where `(n - 2)^2 - 4(n - 1) < 0`).
+   `prod_le_avg_pow`, and `u ∈ [1/2, 1]` via `speedWeight u ≥ 7/4`). This supplies the
+   rational shape factors for the prime lists below. Allikvere's Lemma 3.7 gives published
+   shape bounds in dimensions 13 and 14. See https://arxiv.org/abs/2609.02604v2.
 
 2. **Exact Squared-Rational Flag Glue (`prod_sq_lt_of_hypFlagCovolume`, `lrc_of_flag_sieve`):**
    Combines Allikvere's KZ prefix covolume bound (`HypFlagCovolume K`), the unconditional forced
@@ -198,7 +197,7 @@ theorem speedWeight_pow_ge_alphaShape {n : ℕ} (hn : 3 ≤ n) {u : ℝ} (hu0 : 
 /-! ## §3  Projected-Lattice KZ Covolume Hypothesis & Squared-Rational Glue -/
 
 /-- Named projected-lattice KZ covolume hypothesis `HypFlagCovolume n` (Allikvere `2609.02604v2`,
-Lemmas 3.1–3.6 + Proposition 3.4): for any primitive counterexample `v : Fin n → ℕ` (assuming
+Sections 3.1–3.4): for any primitive counterexample `v : Fin n → ℕ` (assuming
 `HypH n`), `K_n * (∏_k q_k) * (∑_k v_k^2 / q_k) < 1` (`covol_E(Λ)^2 > K_n`). -/
 def HypFlagCovolume (n : ℕ) : Prop :=
   HypH n → ∀ v : Fin n → ℕ, IsCounterexample v → IsPrimitive v →
