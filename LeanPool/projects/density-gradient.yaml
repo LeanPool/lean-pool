@@ -2,46 +2,89 @@ slug: density-gradient
 
 title: Density-gradient sector masses, C19 stiffness gradient, and stability boundary
 
-summary: In a declared density-coupled model, background density sets
-  sector masses as a readout, variation and Hessian identities are
-  exact, the operator square carries a density-gradient term absent
-  at constant density with uniform bounds, no single constant mass
-  matches a varying profile, C19 stiffness K = 12 rho / 361 has
-  gradient 12/361 D rho, compensation feasibility rho <= S0 and a
-  derived splitting-stability boundary near rho = 177.56 are proved
-  as separate boundaries. Kappa coupling and 0.511 calibration are
-  declared inputs, not derived. Gradient term is known Dirac
-  physics. No measured tie is claimed. Candidate model only.
+summary: >-
+  In a declared density-coupled rational model, sector A at lab density
+  is 511/1000, no single constant mass matches a varying profile, the
+  gradient term vanishes at constant density, C19 stiffness
+  K = 12 rho / 361 has gradient 12/361 D rho, compensation is
+  nonnegative exactly when rho <= S0, and the compensated splitting
+  energy is stable under the stated second-derivative condition, with
+  positivity proved for rho <= 177. A common-frequency aligned
+  stationary compensated step is obstructed for densities in (0, 361].
+  Kappa coupling and the 0.511 calibration are declared inputs, not
+  derived. The gradient term is known Dirac physics. Full C19
+  prepared-background stability and any measured tie are not proved.
+  Candidate model only.
 
 branch: mathematical physics
 
 entry_module: LeanPool.DensityGradient.Imports
 
 authors:
-- Joseph Bolle
+  - Joseph Bolle
 
-license: Apache-2.0
+source:
+  title: Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests
+  authors:
+    - Joseph Bolle
+  url: https://doi.org/10.5281/zenodo.25661461
+  license: Apache-2.0
 
 status: verified
 
 provenance: mix
 
-provenance_note: Joseph Bolle directed the research and selected the
-  model. AI assisted with the Lean formalization, audit, and port.
+provenance_evidence: >-
+  Joseph Bolle directed the research and selected the model. AI assisted
+  with the Lean formalization, audit, and LeanPool port.
 
 main_declarations:
-- LeanPool.DensityGradient.sectorA_lab
-- LeanPool.DensityGradient.no_constant_mass
-- LeanPool.DensityGradient.compFpp_pos_low
-- LeanPool.DensityGradient.splitting_stable
-- LeanPool.DensityGradient.no_common_freq_step
-- LeanPool.DensityGradient.two_boundaries
+  - LeanPool.DensityGradient.sectorA_lab
+  - LeanPool.DensityGradient.no_constant_mass
+  - LeanPool.DensityGradient.gradTerm_const
+  - LeanPool.DensityGradient.D_stiffness
+  - LeanPool.DensityGradient.compensation_nonneg_iff
+  - LeanPool.DensityGradient.compFpp_pos_low
+  - LeanPool.DensityGradient.splitting_stable
+  - LeanPool.DensityGradient.no_common_freq_step
+  - LeanPool.DensityGradient.two_boundaries
+
+main_results:
+  - declaration: LeanPool.DensityGradient.sectorA_lab
+    informal: Sector A mass at lab density 1 equals 511/1000 in declared units.
+  - declaration: LeanPool.DensityGradient.no_constant_mass
+    informal: >-
+      If a profile takes different values at two sites, no one constant
+      equals both values.
+  - declaration: LeanPool.DensityGradient.gradTerm_const
+    informal: The declared gradient term is zero for a constant profile.
+  - declaration: LeanPool.DensityGradient.D_stiffness
+    informal: >-
+      The finite difference of stiffness K = 12 rho / 361 is
+      12/361 times the finite difference of rho.
+  - declaration: LeanPool.DensityGradient.compensation_nonneg_iff
+    informal: Compensation S0 - rho is nonnegative exactly when rho <= S0.
+  - declaration: LeanPool.DensityGradient.compFpp_pos_low
+    informal: The compensated second derivative is positive for y <= 177.
+  - declaration: LeanPool.DensityGradient.splitting_stable
+    informal: >-
+      If the compensated second derivative at y is nonnegative, splitting
+      y into y+d and y-d does not lower the stated compensated energy.
+  - declaration: LeanPool.DensityGradient.no_common_freq_step
+    informal: >-
+      For densities in (0, 361], the stated common-frequency quantity
+      does not equal the density on either side.
+  - declaration: LeanPool.DensityGradient.two_boundaries
+    informal: >-
+      If rho <= S0 and rho <= 177, compensation is nonnegative and the
+      compensated second derivative is positive. These are separate
+      sufficient conditions, not an identification of the boundaries.
 
 tags:
-- mathematical-physics
-- dirac
-- density
+  - mathematical-physics
+  - dirac
+  - density
 
 msc:
-- 81Q05
-- 35P25
+  - 81Q05
+  - 35P25
