@@ -65,7 +65,7 @@ theorem hits_fill_left (x : GridWord) (l : ℕ)
     refine ⟨Finset.mem_Ioc.mpr ⟨?_,?_⟩,hs.2.1 _ hj⟩
     · simp only [sideTime,ite_true];omega
     · simp only [sideTime,ite_true];omega
-  let g (j : s) : Windowed x (-(K:ℤ)-1) (-1) := ⟨sideTime true j.val,e j.val j.2⟩
+  let g (j : s) : Windowed x (-(K:ℤ)-1) (-1) := ⟨sideTime true j.val,e j.val j.property⟩
   have inj : Function.Injective g := by
     intro a b h
     have q := congrArg Subtype.val h
@@ -88,7 +88,7 @@ theorem hits_fill_right (x : GridWord) (r : ℕ)
     refine ⟨Finset.mem_Ioc.mpr ⟨?_,?_⟩,hs.2.1 _ hj⟩
     · simp only [sideTime,Bool.false_eq_true,ite_false];omega
     · simpa only [sideTime,Bool.false_eq_true,ite_false] using k'
-  let g (j : s) : Windowed x 0 (K:ℤ) := ⟨sideTime false j.val,e j.val j.2⟩
+  let g (j : s) : Windowed x 0 (K:ℤ) := ⟨sideTime false j.val,e j.val j.property⟩
   have inj : Function.Injective g := by
     intro a b h
     have q := congrArg Subtype.val h

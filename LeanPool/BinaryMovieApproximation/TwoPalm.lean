@@ -33,7 +33,7 @@ def traceAt (b : ℝ) (l : List ℝ) (F : ℝ → Set X) : List (Obs X) :=
 open scoped Classical in
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem traceAt_match (f : RegularPath X) (b : ℝ) (l : List ℝ) (F : ℝ → Set X) :
-    f.1∈traceEvent (traceAt b l F) ↔ f∈futureCoords b l F := by
+    f.val∈traceEvent (traceAt b l F) ↔ f∈futureCoords b l F := by
   simp only [traceAt,traceEvent,futureCoords,futureMatch,mem_ofPred_eq,List.forall_mem_map]
 
 open scoped Classical in
@@ -72,7 +72,7 @@ include law in
 omit [IsProbabilityMeasure P] in
 theorem actual_trace (l : List (Obs X)) (ord : weakFrames l) :
     P (Subtype.val ⁻¹' traceEvent l)=traceMass (rateSkeleton C) none l := by
-  rw [←Measure.map_apply measurable_subtype_coe (traceMeas l),
+  rw [←Measure.map_apply measurable_subtypeVal (traceMeas l),
     hidden_weak_rectangles _ (rateSkeleton_law C P law) (instant C) l ord]
 
 open scoped Classical in
@@ -149,21 +149,21 @@ theorem deterministic_two_sided {a b : ℝ} (ab : a < b) (x e : X) (l r : List �
     Subtype.val ⁻¹' traceEvent (L ++ A :: B :: R) =
       pairEvent a b x e ∩ futureCoords b (l ++ r) (mergeMasks F G) := by
     ext f
-    change (∀ q ∈ L ++ A :: B :: R, f.1 q.1 ∈ q.2) ↔ _
+    change (∀ q ∈ L ++ A :: B :: R, f.val q.1 ∈ q.2) ↔ _
     rw [mem_inter_iff, merge_match f b l r F G neg post]
     simp only [List.forall_mem_append, List.forall_mem_cons, A, B, mem_singleton_iff,
       pairEvent, mem_ofPred_eq]
-    change (f.1 ∈ traceEvent L ∧ f.1 a = x ∧ f.1 b = e ∧ f.1 ∈ traceEvent R) ↔ _
+    change (f.val ∈ traceEvent L ∧ f.val a = x ∧ f.val b = e ∧ f.val ∈ traceEvent R) ↔ _
     rw [traceAt_match, traceAt_match]
     tauto
   have obsA :
     (Subtype.val ⁻¹' traceEvent (L ++ [A]) : Set (RegularPath X)) =
       futureCoords b l F ∩ regPin a x := by
     ext f
-    change (∀ q ∈ L ++ [A], f.1 q.1 ∈ q.2) ↔ _
+    change (∀ q ∈ L ++ [A], f.val q.1 ∈ q.2) ↔ _
     simp only [List.forall_mem_append, List.forall_mem_singleton, A, mem_singleton_iff,
       mem_inter_iff]
-    change (f.1 ∈ traceEvent L ∧ f.1 a = x) ↔ _
+    change (f.val ∈ traceEvent L ∧ f.val a = x) ↔ _
     exact and_congr_left (fun _ => traceAt_match f b l F)
   rw [← obs, ← obsA, actual_trace C P law _ ord, actual_trace C P law _ ordA,
     pinned_trace (rateSkeleton C) a x none L (B :: R)]
@@ -185,7 +185,7 @@ theorem translate_pre_pin (a b : ℝ) (x : X) (l : List ℝ) (F : ℝ → Set X)
   have eq : timeShift a ⁻¹' (futureCoords (b-a) l F ∩ regPin 0 x) =
       futureCoords b l F ∩ regPin a x := by
     ext f
-    change ((∀ t∈l,f.1 (t+(b-a)+a)∈F t) ∧ f.1 (0+a)=x) ↔ _
+    change ((∀ t∈l,f.val (t+(b-a)+a)∈F t) ∧ f.val (0+a)=x) ↔ _
     simp [futureCoords,futureMatch,regPin,add_assoc]
   rw [←eq]
   exact ev.measure_preimage ((futureCoords_meas ..).inter (regPin_meas ..)).nullMeasurableSet
@@ -233,7 +233,7 @@ open scoped Classical in
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem pre_event_stabilizes (f : RegularPath X) (l : List ℝ) (F : ℝ → Set X) :
     ∀ᶠ n in atTop,f∈futureCoords (mesh n) l F ↔ f∈futureCoords 0 l F := by
-  choose b ub agrees using fun u : ℝ=>(f.2 u).1
+  choose b ub agrees using fun u : ℝ=>(f.property u).1
   have fin : ({u : ℝ | u∈l}:Set ℝ).Finite := by
     classical
     convert l.toFinset.finite_toSet using 1
@@ -244,7 +244,7 @@ theorem pre_event_stabilizes (f : RegularPath X) (l : List ℝ) (F : ℝ → Set
     intro u _
     exact mesh_lim.eventually (Iio_mem_nhds (sub_pos.mpr (ub u)))
   filter_upwards [small] with n h
-  have v (u : ℝ) (hu : u∈l) : f.1 (u+mesh n)=f.1 u :=
+  have v (u : ℝ) (hu : u∈l) : f.val (u+mesh n)=f.val u :=
     agrees u _ (by linarith [mesh_pos n]) (by linarith [h u hu])
   simp only [futureCoords,futureMatch,mem_ofPred_eq,add_zero]
   constructor <;> intro p u hu
@@ -336,7 +336,7 @@ abbrev RayPair (X : Type*) := PastRay X × FutureRay X
 
 open scoped Classical in
 /-- The path strictly before `t`, re-indexed by negative offsets. -/
-def pastRay (t : ℝ) (f : RegularPath X) : PastRay X := fun u=>f.1 ((u:ℝ)+t)
+def pastRay (t : ℝ) (f : RegularPath X) : PastRay X := fun u=>f.val ((u:ℝ)+t)
 
 open scoped Classical in
 omit [DecidableEq X] in
@@ -434,7 +434,7 @@ omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X
 theorem sorted_atom_coordinates {D : Set ℝ} (J : Finset D) (v : J → X) :
     ∃ l : List ℝ,∃ F : ℝ→Set X,l.Pairwise (·<·) ∧ (∀ t∈l,t∈D) ∧
       ∀ f : RegularPath X,∀ t : ℝ,
-        (fun u : D=>f.1 ((u:ℝ)+t))∈atom J v ↔ f∈futureCoords t l F := by
+        (fun u : D=>f.val ((u:ℝ)+t))∈atom J v ↔ f∈futureCoords t l F := by
   let l := (J.sort (·≤·)).map (fun t : D => (t:ℝ))
   let F (t : ℝ) : Set X :=
     if ht : t∈D then
@@ -449,19 +449,19 @@ theorem sorted_atom_coordinates {D : Set ℝ} (J : Finset D) (v : J → X) :
     obtain ⟨u,_,rfl⟩:=List.mem_map.mp h
     exact u.property
   refine ⟨l,F,ord,inD,fun f t=>?_⟩
-  change J.restrict (fun u : D=>f.1 ((u:ℝ)+t))=v ↔ ∀ u∈l,f.1 (u+t)∈F u
+  change J.restrict (fun u : D=>f.val ((u:ℝ)+t))=v ↔ ∀ u∈l,f.val (u+t)∈F u
   constructor
   · intro h u um
     obtain ⟨a,ha,rfl⟩:=List.mem_map.mp um
     have ja := (Finset.mem_sort (·≤·)).mp ha
     have obs := congrFun h (⟨a,ja⟩ : J)
-    change f.1 ((a:ℝ)+t)=v ⟨a,ja⟩ at obs
+    change f.val ((a:ℝ)+t)=v ⟨a,ja⟩ at obs
     simpa only [F,dite_eq_left a.property,dite_eq_left ja,mem_singleton_iff] using obs
   · intro z
     funext a
     have ha : (a.val:ℝ) ∈ l := List.mem_map.mpr ⟨a.val,(Finset.mem_sort (·≤·)).mpr a.property,rfl⟩
     have h := z _ ha
-    change f.1 ((a.val:ℝ)+t)=v a
+    change f.val ((a.val:ℝ)+t)=v a
     simpa only [F,dite_eq_left a.val.property,dite_eq_left a.property,mem_singleton_iff] using h
 
 open scoped Classical in

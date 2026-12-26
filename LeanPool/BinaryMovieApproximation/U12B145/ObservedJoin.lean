@@ -104,7 +104,7 @@ theorem measured_nativeBin (C : Rival X) (b : X → Bool) (P : Measure (RegularP
     (right : u + r + reach k v z ≤ R) :
     ((P.map Subtype.val).map (readWindow b 0 (L + R))) (windowTest k u v z L R (times l r)) =
       ENNReal.ofReal (nativeBin C b k u v z hu hv hz l r) := by
-  rw [Measure.map_map (readWindow_meas ..) measurable_subtype_coe, ←
+  rw [Measure.map_map (readWindow_meas ..) measurable_subtypeVal, ←
     translated_native P stat b (-L) (L + R)]
   exact original_native_window C b P law k hu hv hz hl hr left right
 

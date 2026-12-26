@@ -30,7 +30,7 @@ theorem eventTV_le {X : Type*} [MeasurableSpace X] (P Q : Measure X) (ε : ℝ�
   unfold eventTV;rw [iSup_le_iff];simp only [max_le_iff,tsub_le_iff_right,add_comm ε]
   constructor
   · intro h E mE;exact h ⟨E,mE⟩
-  · intro h E;exact h E.1 E.2
+  · intro h E;exact h E.val E.property
 theorem translated_ideal (k c hc d W) :
     (idealFilm k c hc).map (readWindow id d W)=(idealFilm k c hc).map (restrictFilm W) := by
   have e : readWindow id d W=restrictFilm W ∘ slide d := rfl
@@ -42,7 +42,7 @@ theorem translated_native {S : Type*} [Finite S] [MeasurableSpace S] [Measurable
   let := Fintype.ofFinite S
   have eq : (readWindow b 0 W ∘ Subtype.val) ∘ timeShift d=readWindow b d W ∘ Subtype.val := by
     funext f t;simp [timeShift,translatePath,readWindow]
-  rw [←eq,←Measure.map_map ((readWindow_meas ..).comp measurable_subtype_coe) (timeShift_meas _),hH]
+  rw [←eq,←Measure.map_map ((readWindow_meas ..).comp measurable_subtypeVal) (timeShift_meas _),hH]
 theorem physical_to_physical (k : ℕ) (c W : ℝ) (hc : Real.log (3 / 2) ≤ c) (hW : 0 ≤ W) :
     ∃ F : ℝ,
       ∃ K : ℕ,

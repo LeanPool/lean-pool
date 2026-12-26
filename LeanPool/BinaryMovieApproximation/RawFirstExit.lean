@@ -374,7 +374,7 @@ theorem pinAt_zero (x : X) : pinAt C P 0 x=rawPin C P x := rfl
 open Classical in
 omit [DecidableEq X] [MeasurableSingletonClass X] in
 theorem pinAt_agree (s : ℝ) (x : X) {A B : Set (RegularPath X)} (mA : MeasurableSet A)
-    (mB : MeasurableSet B) (eq : ∀ f, f.1 s = x → (f ∈ A ↔ f ∈ B)) :
+    (mB : MeasurableSet B) (eq : ∀ f, f.val s = x → (f ∈ A ↔ f ∈ B)) :
     pinAt C P s x A = pinAt C P s x B := by
   rw [pinAt, smul_apply, smul_apply, Measure.restrict_apply mA, Measure.restrict_apply mB]
   have e : A ∩ regPin s x = B ∩ regPin s x := by
@@ -416,12 +416,12 @@ theorem pinAt_frames (s : ℝ) (e : X) (pe : 0 < C.π e) (l : List (Obs X)) (ord
     (Subtype.val ⁻¹' traceEvent l : Set (RegularPath X)) ∩ regPin s e =
       Subtype.val ⁻¹' traceEvent L := by
     ext f
-    change ((∀ q ∈ l, f.1 q.1 ∈ q.2) ∧ f.1 s = e) ↔ ∀ q ∈ L, f.1 q.1 ∈ q.2
+    change ((∀ q ∈ l, f.val q.1 ∈ q.2) ∧ f.val s = e) ↔ ∀ q ∈ L, f.val q.1 ∈ q.2
     simp only [L, List.forall_mem_cons, mem_singleton_iff]
     tauto
   rw [pinAt, smul_apply, smul_eq_mul,
-    Measure.restrict_apply ((traceMeas l).preimage measurable_subtype_coe), eq, ←
-    Measure.map_apply measurable_subtype_coe (traceMeas L),
+    Measure.restrict_apply ((traceMeas l).preimage measurable_subtypeVal), eq, ←
+    Measure.map_apply measurable_subtypeVal (traceMeas L),
     hidden_weak_rectangles _ (rateSkeleton_law C P law)
       (fun t x j => by by_cases h : x = j <;> simpa [h] using (raw_instant C t x j)) L ordL]
   simp only [L, traceMass, rateSkeleton, rawStep, mem_singleton_iff, mul_ite, mul_zero,
@@ -465,7 +465,7 @@ theorem pinAt_cut_frames (x : X) (s : ℝ) (e : X) (pe : 0 < C.π e)
       have eq : spliceRead id x s ⁻¹' traceEvent ((t,E)::l)=Subtype.val ⁻¹' traceEvent ((t,
           E)::l) := by
         ext f
-        change (∀ q∈(t,E)::l,spliceRead id x s f q.1∈q.2) ↔ ∀ q∈(t,E)::l,f.1 q.1∈q.2
+        change (∀ q∈(t,E)::l,spliceRead id x s f q.1∈q.2) ↔ ∀ q∈(t,E)::l,f.val q.1∈q.2
         constructor <;> intro hh q hq <;> simpa [spliceRead,not_lt.mpr (low q hq)] using hh q hq
       rw [eq,pinAt_frames C P law s e pe _ ord low]
       simp [afterExit,h]
@@ -494,7 +494,7 @@ open Classical in
 /-- Pair the jump-time measure with the path law and restrict to paths at the destination at
 that time. -/
 def joined (a T : ℝ) (x e : X) :=
-  ((clockMeasure C a T x e).prod P).restrict {q : ℝ×RegularPath X | q.2.1 q.1=e}
+  ((clockMeasure C a T x e).prod P).restrict {q : ℝ×RegularPath X | q.2.val q.1=e}
 
 open Classical in
 /-- Movie law formed by splicing the initial state to the arrival path at the sampled jump time. -/
@@ -507,7 +507,7 @@ open Classical in
 omit [DecidableEq X] in
 theorem pinAt_section {H : Set (ℝ × RegularPath X)} (mH : MeasurableSet H) (e : X) :
     Measurable (fun s => pinAt C P s e (Prod.mk s ⁻¹' H)) := by
-  let D:={p : ℝ×RegularPath X | p.2.1 p.1=e}
+  let D:={p : ℝ×RegularPath X | p.2.val p.1=e}
   have eq (s : ℝ) : pinAt C P s e (Prod.mk s ⁻¹' H)=(ENNReal.ofReal (C.π e))⁻¹*P (Prod.mk s ⁻¹'
     (H ∩ D)) := by
     rw [pinAt,smul_apply,smul_eq_mul,Measure.restrict_apply (mH.preimage measurable_prodMk_left)]
@@ -520,7 +520,7 @@ omit [DecidableEq X] in
 theorem joined_value (a T : ℝ) (x e : X) {H : Set (ℝ × RegularPath X)} (mH : MeasurableSet H) :
     joined C P a T x e H=∫⁻ s in Ioc a T,ENNReal.ofReal (race C x e
       (s-a))*pinAt C P s e (Prod.mk s ⁻¹' H) := by
-  let D:={p : ℝ×RegularPath X | p.2.1 p.1=e}
+  let D:={p : ℝ×RegularPath X | p.2.val p.1=e}
   have md : MeasurableSet D:=joint_regPin e
   rw [joined,Measure.restrict_apply mH,Measure.prod_apply (mH.inter md)]
   have mdens : Measurable (fun s : ℝ=>ENNReal.ofReal (race C x e (s-a))*(ENNReal.ofReal
@@ -748,7 +748,7 @@ open Classical in
 include law in
 omit [IsProbabilityMeasure P] in
 theorem zero_exit_no_crossing (x : X) (px : 0 < C.π x) (zero : exitRate C x = 0) :
-    ∀ᵐ f ∂rawPin C P x, ∀ t≥0, f.1 t=x := by
+    ∀ᵐ f ∂rawPin C P x, ∀ t≥0, f.val t=x := by
   let _ : IsProbabilityMeasure (rawPin C P x) := pin_probability C P law x px
   have all (n : ℕ) : ∀ᵐ f ∂rawPin C P x, f∈holdThrough ((n:ℝ)+1) x := by
     have n0 : 0<(n:ℝ)+1 := by positivity

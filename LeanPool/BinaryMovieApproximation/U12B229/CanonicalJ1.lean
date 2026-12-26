@@ -59,15 +59,15 @@ theorem small_tails (f : Film) {δ : ℝ} (dp : 0 < δ) :
   · have v : b<t := lt_of_not_ge (fun l=>ht ⟨le_of_not_gt u,l⟩)
     exact hB t ((le_max_left ..).trans (bm.1.le.trans v.le))
 
-theorem shade_diff_same_color {f g : Film} {s t : ℝ} (m : g.1 s = f.1 t) :
+theorem shade_diff_same_color {f g : Film} {s t : ℝ} (m : g.val s = f.val t) :
     |shade g s - shade f t| ≤ |χ s - χ t| := by
-  cases h : f.1 t <;>
+  cases h : f.val t <;>
     simp only [shade, m, h, Bool.false_eq_true, reduceIte, sub_self, abs_zero, abs_nonneg]
   exact weight_diff ..
 
 theorem shade_diff_fixed_time (f g : Film) (t : ℝ) :
     |shade g t-shade f t|≤weight t := by
-  cases h : f.1 t <;> cases j : g.1 t <;>
+  cases h : f.val t <;> cases j : g.val t <;>
     simp [shade,h,j,abs_of_pos (weight_pos t),(weight_pos t).le]
 
 theorem window_to_metric (f : Film) {δ : ℝ} (dp : 0 < δ) :
@@ -89,8 +89,8 @@ theorem window_to_metric (f : Film) {δ : ℝ} (dp : 0 < δ) :
       rw [E]
       exact (by
         simpa only [Real.dist_eq] using e (c ⟨t,h⟩) (c
-          ⟨t,h⟩).2 t h (by simpa only [Real.dist_eq] using Δ))
-    have hgt : g.1 (C t)=f.1 t := E.symm ▸ hcol
+          ⟨t,h⟩).property t h (by simpa only [Real.dist_eq] using Δ))
+    have hgt : g.val (C t)=f.val t := E.symm ▸ hcol
     exact max_le hc.le ((shade_diff_same_color hgt).trans hc.le)
   · have o := outside t h
     unfold clockError

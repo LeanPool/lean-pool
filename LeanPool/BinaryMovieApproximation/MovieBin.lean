@@ -62,7 +62,7 @@ omit [Fintype X] in
 omit [DecidableEq X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem sided_forward [Finite X] (d : X → Bool) (f : RegularPath X) (s : ℝ) :
-    Sided (fun t=>d (f.1 (s+t))) := by
+    Sided (fun t=>d (f.val (s+t))) := by
   let : Fintype X := Fintype.ofFinite X
   intro t
   obtain ⟨r,tr,h⟩:=right_obs d f (s+t)
@@ -72,7 +72,7 @@ open scoped Classical in
 omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem sided_backward (d : X → Bool) (f : RegularPath X) (s : ℝ) :
-    Sided (fun t=>d (f.1 (s-t))) := by
+    Sided (fun t=>d (f.val (s-t))) := by
   intro t
   obtain ⟨r,tr,h⟩:=right_obs d f (s-t)
   exact Or.inr ⟨s-r,by linarith,fun q tq qr=>h (s-q) (by linarith) (by linarith)⟩
@@ -225,7 +225,7 @@ theorem absolute_bin_meas {W : ℝ} {a : (Icc 0 W → Bool) → ℝ} (ma : Measu
 open scoped Classical in
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem read_view (d : X → Bool) (f : RegularPath X) {W t : ℝ} (t0 : 0 ≤ t) (tW : t ≤ W) :
-    movieView W (readWindow d 0 W f.1) t=d (f.1 t) := by
+    movieView W (readWindow d 0 W f.val) t=d (f.val t) := by
   simp [movieView,bandView,readWindow,t0,tW]
 
 open scoped Classical in
@@ -237,11 +237,11 @@ on actual paths, even when the center or exit has irrational time. -/
 theorem absolute_tagged_equiv [Finite X] (d : X → Bool) (f : RegularPath X)
     (W a : ℝ) (k : ℕ) (u v z T H l r : ℝ) (closed : Bool)
     (hT : 0 ≤ T) (hH : 0 ≤ H) (left : T ≤ a) (centerRoom : a + H ≤ W) (flankRoom : a + r + T ≤ W) :
-    AbsoluteBin W a (readWindow d 0 W f.1) k u v z T H l r closed ↔
-      fixedCenterBin W a (readWindow d 0 W f.1) k u v z T H l r closed := by
+    AbsoluteBin W a (readWindow d 0 W f.val) k u v z T H l r closed ↔
+      fixedCenterBin W a (readWindow d 0 W f.val) k u v z T H l r closed := by
   classical
   let := Fintype.ofFinite X
-  let g:=movieView W (readWindow d 0 W f.1)
+  let g:=movieView W (readWindow d 0 W f.val)
   let m:=observeReg d f
   let s:=seek H 0 (fun t=>g (a+t)) false
   let j:=seek (a+H) a g false
@@ -249,7 +249,7 @@ theorem absolute_tagged_equiv [Finite X] (d : X → Bool) (f : RegularPath X)
   have aW : a≤W := by linarith
   have mg (t : ℝ) (ht : 0≤t) (hw : t≤W) : g t=m t := read_view d f ht hw
   have fm : Sided m := by
-    change Sided (fun t=>d (f.1 t))
+    change Sided (fun t=>d (f.val t))
     simpa only [zero_add] using sided_forward d f 0
   have rwj : j=a+s := by
     have ea : seek (a+H) a g false=seek (a+H) a m false :=
@@ -322,19 +322,19 @@ omit [DecidableEq X] [Fintype X] in
 omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem actual_first_color [Finite X] (d : X → Bool) (f : RegularPath X) {L W : ℝ}
-    (L0 : 0 ≤ L) (LW : L ≤ W) (start : d (f.1 L) = false)
-    (seen' : guessedCenter W L (readWindow d 0 W f.1) < W) :
-    let a:=guessedCenter W L (readWindow d 0 W f.1)
+    (L0 : 0 ≤ L) (LW : L ≤ W) (start : d (f.val L) = false)
+    (seen' : guessedCenter W L (readWindow d 0 W f.val) < W) :
+    let a:=guessedCenter W L (readWindow d 0 W f.val)
     L<a ∧ (∃ x e,Jump f x e a ∧ d x=false ∧ d e=true) ∧
-    ∀ t∈Ico L a,d (f.1 t)=false := by
+    ∀ t∈Ico L a,d (f.val t)=false := by
   classical
   let := Fintype.ofFinite X
-  let g:=movieView W (readWindow d 0 W f.1)
-  let a:=guessedCenter W L (readWindow d 0 W f.1)
+  let g:=movieView W (readWindow d 0 W f.val)
+  let a:=guessedCenter W L (readWindow d 0 W f.val)
   let F:=timeShift L f
   let c:=fun x=> !(d x)
-  have c0 : c (F.1 0)=true := by
-    change (!(d (f.1 (0+L))))=true
+  have c0 : c (F.val 0)=true := by
+    change (!(d (f.val (0+L))))=true
     simp [start]
   have e (t : ℝ) (lt : L<t) (tw : t<W) :
       g t=observeReg d f t := read_view d f (L0.trans lt.le) tw.le
@@ -343,36 +343,36 @@ theorem actual_first_color [Finite X] (d : X → Bool) (f : RegularPath X) {L W 
     change seek W L g true<W at seen'
     rwa [R] at seen'
   rw [real_seek L0 (by
-      change Sided (fun t=>d (f.1 t))
+      change Sided (fun t=>d (f.val t))
       simpa only [zero_add] using sided_forward d f 0) true] at seenPos
   obtain ⟨j,hj,jW⟩:=exists_lt_of_csInf_lt (seen_ne ..) seenPos
   rcases mem_insert_iff.mp hj with eq|h
   · exact (lt_irrefl W (eq ▸ jW)).elim
   · have stopU : wholeMovie F∈stoppedUnion c :=
       (raw_stopped_exhaustion c F).mpr ⟨j-L,sub_nonneg.mpr h.1.le,by
-        change (!(d (f.1 (j-L+L))))=false
+        change (!(d (f.val (j-L+L))))=false
         rw [sub_add_cancel]
-        have col : d (f.1 j)=true := h.2.2
+        have col : d (f.val j)=true := h.2.2
         simp [col]⟩
     obtain ⟨n,hn⟩:=mem_iUnion.mp stopU
     have pn : 0<n := by
       by_contra! n0
       have z : n=0 := by omega
       subst n
-      change c (F.1 0)=false at hn
+      change c (F.val 0)=false at hn
       simp_all
     let s:=(blockClock n (wholeMovie F)).1
     obtain ⟨_,sp,out,pre,_⟩:=literal_blockClock n c F hn
     have s0 : 0<s := sp.mpr pn
-    have outD : d (f.1 (L+s))=true := by
-      change (!(d (f.1 (s+L))))=false at out
+    have outD : d (f.val (L+s))=true := by
+      change (!(d (f.val (s+L))))=false at out
       rw [add_comm L s]
-      cases D : d (f.1 (s+L)) <;> simp [D] at out ⊢
-    have earlier (t : ℝ) (ht : t∈Ico L (L+s)) : d (f.1 t)=false := by
+      cases D : d (f.val (s+L)) <;> simp [D] at out ⊢
+    have earlier (t : ℝ) (ht : t∈Ico L (L+s)) : d (f.val t)=false := by
       have tp := pre (t-L) ⟨sub_nonneg.mpr ht.1,by linarith [ht.2]⟩
-      change (!(d (f.1 (t-L+L))))=true at tp
+      change (!(d (f.val (t-L+L))))=true at tp
       rw [sub_add_cancel] at tp
-      cases D : d (f.1 t) <;> simp [D] at tp ⊢
+      cases D : d (f.val t) <;> simp [D] at tp ⊢
     have outW : L+s<W := by
       have le : L+s≤j := by
         by_contra! r
@@ -385,13 +385,13 @@ theorem actual_first_color [Finite X] (d : X → Bool) (f : RegularPath X) {L W 
       rw [R]
       have sk:=seek_step (m:=observeReg d f) (b:=true) (L0.trans LW) L0
         (show L<L+s by linarith) sq
-        (fun t lt ts=>by change d (f.1 t)≠true; rw [earlier t ⟨lt.le,ts⟩]; decide)
+        (fun t lt ts=>by change d (f.val t)≠true; rw [earlier t ⟨lt.le,ts⟩]; decide)
         (fun t lt tq=> (qr t lt.le tq).trans outD)
       simpa only [min_eq_right LW,min_eq_right outW.le] using sk
     change L<a ∧ (∃ x e,Jump f x e a ∧ d x=false ∧ d e=true) ∧
-      (∀ t∈Ico L a,d (f.1 t)=false)
+      (∀ t∈Ico L a,d (f.val t)=false)
     rw [value]
-    obtain ⟨p,pa,x,px⟩:=(f.2 (L+s)).2
+    obtain ⟨p,pa,x,px⟩:=(f.property (L+s)).2
     let q':=max p L
     have qa : q'<L+s := max_lt_iff.mpr ⟨pa,by linarith⟩
     have dx : d x=false := by
@@ -400,11 +400,11 @@ theorem actual_first_color [Finite X] (d : X → Bool) (f : RegularPath X) {L W 
       have ta : t<L+s := by dsimp [t];linarith
       exact (congrArg d (px t ((le_max_left _ _).trans_lt at') ta)).symm.trans
         (earlier t ⟨(le_max_right _ _).trans at'.le,ta⟩)
-    have ne : x≠f.1 (L+s) := by
+    have ne : x≠f.val (L+s) := by
       intro ne
       rw [ne,outD] at dx
       exact Bool.noConfusion dx
-    exact ⟨by linarith,⟨x,f.1 (L+s),⟨ne,rfl,p,pa,px⟩,dx,outD⟩,earlier⟩
+    exact ⟨by linarith,⟨x,f.val (L+s),⟨ne,rfl,p,pa,px⟩,dx,outD⟩,earlier⟩
 
 open scoped Classical in
 /-- A false-to-true jump in the guard interval whose paired rays satisfy the Palm bin. -/
@@ -419,10 +419,10 @@ omit [MeasurableSpace X] in
 theorem a_marked_center_is_detected (d : X → Bool) (k : ℕ) (u v z T H l r W L a : ℝ)
     (closed : Bool) (L0 : 0 ≤ L) (aW : a < W) (f : RegularPath X)
     (h : markedCenter d k u v z T H l r closed f L a) :
-    d (f.1 L)=false ∧ guessedCenter W L (readWindow d 0 W f.1)=a := by
+    d (f.val L)=false ∧ guessedCenter W L (readWindow d 0 W f.val)=a := by
   obtain ⟨here,x,e,_,de,j,bin⟩:=h
   have lf : pastRay a f∈leftFlank d k u v z T closed := bin.1
-  have before (t : ℝ) (ht : t∈Ico L a) : d (f.1 t)=false := by
+  have before (t : ℝ) (ht : t∈Ico L a) : d (f.val t)=false := by
     by_contra bad
     have gap:=accepted_centers_separated d f k u v z T closed ht.2 (Bool.eq_true_of_not_eq_false
       bad) lf
@@ -431,12 +431,12 @@ theorem a_marked_center_is_detected (d : X → Bool) (k : ℕ) (u v z T H l r W 
   have LW := La.trans aW
   refine ⟨before L ⟨le_rfl,La⟩,?_⟩
   obtain ⟨r,ar,now⟩:=right_obs d f a
-  have m : d (f.1 a)=true := j.2.1 ▸ de
+  have m : d (f.val a)=true := j.2.1 ▸ de
   have E := seek_step (m:=observeReg d f) (b:=true) (L0.trans LW.le) L0 La ar
-    (fun t tl ta=> by change d (f.1 t)≠true;rw [before t ⟨tl.le,ta⟩];decide)
+    (fun t tl ta=> by change d (f.val t)≠true;rw [before t ⟨tl.le,ta⟩];decide)
     (fun t at' tr=> (now t at'.le tr).trans m)
   unfold guessedCenter
-  rw [seek_region (m:=movieView W (readWindow d 0 W f.1)) (n:=observeReg d f) true
+  rw [seek_region (m:=movieView W (readWindow d 0 W f.val)) (n:=observeReg d f) true
     (fun t tl tw=>read_view d f (L0.trans tl.le) tw.le)]
   simpa only [min_eq_right LW.le,min_eq_right aW.le] using E
 
@@ -446,9 +446,9 @@ omit [MeasurableSpace X] in
 theorem ordinary_actual_bin (d : X → Bool) (k : ℕ) (u v z T H l r W L : ℝ) (closed : Bool)
     (hT : 0 ≤ T) (LT : T ≤ L) (hH : 0 ≤ H) (guard : L + u < W)
     (centralRoom : L + u + H ≤ W) (flankRoom : L + u + r + T ≤ W) (f : RegularPath X) :
-    readWindow d 0 W f.1∈OrdinaryBin W L k u v z T H l r closed ↔
+    readWindow d 0 W f.val∈OrdinaryBin W L k u v z T H l r closed ↔
       ∃ a,markedCenter d k u v z T H l r closed f L a := by
-  let m:=readWindow d 0 W f.1
+  let m:=readWindow d 0 W f.val
   have L0:=hT.trans LT
   by_cases LW : L≤W
   · let a := guessedCenter W L m
@@ -520,7 +520,7 @@ omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X
 theorem bothRay_shift (a t : ℝ) (f : RegularPath X) :
     bothRay t (timeShift a f)=bothRay (a+t) f := by
   apply Prod.ext <;> funext q <;>
-    change f.1 ((q.val+t)+a)=f.1 (q.val+(a+t)) <;> exact congrArg f.1 (by ring)
+    change f.val ((q.val+t)+a)=f.val (q.val+(a+t)) <;> exact congrArg f.val (by ring)
 
 open scoped Classical in
 omit [Fintype X] in
@@ -797,8 +797,8 @@ theorem count_equals_bernoulli (d : X → Bool) (k : ℕ) (u v z T H l r L : ℝ
     have chosen (q : X×X) (ok : d q.1=false ∧ d q.2=true) (s : ℝ)
         (mem : s∈markSites q.1 q.2 (palmBin d q.2 k u v z T H l r closed) L u f) :
         s=t ∧ q=p := by
-      have de' : d (f.1 t)=true := jump.2.1 ▸ de
-      have dq' : d (f.1 s)=true := mem.1.2.2.1 ▸ ok.2
+      have de' : d (f.val t)=true := jump.2.1 ▸ de
+      have dq' : d (f.val s)=true := mem.1.2.2.1 ▸ ok.2
       have st := guarded_movie_center_unique d f k u v z T L closed
         mem.1.1 tin dq' de' mem.2.1 mark.1
       have eq := jump_labels_unique (st ▸ mem.1.2) jump
@@ -843,7 +843,7 @@ theorem ordinary_bin_probability (d : X → Bool) (k : ℕ) (u v z T H l r W L :
     (OrdinaryBin W L k u v z T H l r closed)
   have mB := ordinaryBin_meas W L k u v z T H l r closed hv hz
   have mR : Measurable (readWindow d 0 W ∘ (Subtype.val : RegularPath X→ℝ→X)) :=
-    (readWindow_meas d 0 W).comp measurable_subtype_coe
+    (readWindow_meas d 0 W).comp measurable_subtypeVal
   have mE : MeasurableSet E := mB.preimage mR
   have point (f : RegularPath X) : E.indicator (fun _=>(1:ℝ≥0∞)) f=
       ∑ p : X×X,edgeBinCount d k u v z T H l r L closed f p := by

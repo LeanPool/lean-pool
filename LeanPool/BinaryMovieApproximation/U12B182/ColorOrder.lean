@@ -22,9 +22,9 @@ variable {X : Type*} [Fintype X] [DecidableEq X] [MeasurableSpace X] [Measurable
 
 /-- Apply a Boolean coloring to a regular hidden path, preserving regularity. -/
 def colorFilm (d : X → Bool) (f : RegularPath X) : RegularPath Bool := by
-  refine ⟨fun t=>d (f.1 t),?_⟩
+  refine ⟨fun t=>d (f.val t),?_⟩
   intro t
-  obtain ⟨⟨b,tb,r⟩,a,at',x,l⟩:=f.2 t
+  obtain ⟨⟨b,tb,r⟩,a,at',x,l⟩:=f.property t
   exact ⟨⟨b,tb,fun s hs bs=>congrArg d (r s hs bs)⟩,
     a,at',d x,fun s as' st=>congrArg d (l s as' st)⟩
 
@@ -33,15 +33,15 @@ theorem color_ingress (d : X → Bool) (f : RegularPath X) (t : ℝ) :
     Jump (colorFilm d f) false true t ↔ ingress d f t := by
   constructor
   · rintro ⟨_,out,l,lt,pre⟩
-    obtain ⟨_,a,at',x,silent⟩:=f.2 t
+    obtain ⟨_,a,at',x,silent⟩:=f.property t
     let v := (max l a+t)/2
     have z := max_lt lt at'
     have vt : v<t := by dsimp [v];linarith
     have lv : l<v := by have j:=le_max_left l a;dsimp [v];linarith
     have av : a<v := by have j:=le_max_right l a;dsimp [v];linarith
     have dx : d x=false := by rw [←silent v av vt]; exact pre v lv vt
-    have out' : d (f.1 t)=true := out
-    refine ⟨x,f.1 t,dx,out',?_⟩
+    have out' : d (f.val t)=true := out
+    refine ⟨x,f.val t,dx,out',?_⟩
     refine ⟨fun eq=>?_ ,rfl,a,at',silent⟩
     rw [eq,out'] at dx
     contradiction
@@ -54,11 +54,11 @@ omit [Fintype X] in
 omit [DecidableEq X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem ingress_of_color_change [Finite X] (d : X → Bool) (f : RegularPath X) {a b : ℝ} (ab : a < b)
-    (ha : d (f.1 a) = false) (hb : d (f.1 b) = true) :
+    (ha : d (f.val a) = false) (hb : d (f.val b) = true) :
     ∃ s∈Ioc a b,ingress d f s := by
   let : Fintype X := Fintype.ofFinite X
   let g := colorFilm d f
-  have notSame : g.1 b≠false := by change d (f.1 b)≠false;rw [hb];decide
+  have notSame : g.val b≠false := by change d (f.val b)≠false;rw [hb];decide
   obtain ⟨s,e,first⟩:=first_exists_mismatch (f:=g) (b:=b+1) ha
     ⟨b,⟨ab,by linarith⟩,notSame⟩
   have le : s≤b := le_of_not_gt (fun h=>notSame (first.2.2.2.2 b ab h))
@@ -72,12 +72,12 @@ theorem ingress_of_color_change [Finite X] (d : X → Bool) (f : RegularPath X) 
 omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem ingress_right (d : X → Bool) {f : RegularPath X} {t : ℝ} (h : ingress d f t) :
-    d (f.1 t)=true := ((color_ingress d f t).mpr h).2.1
+    d (f.val t)=true := ((color_ingress d f t).mpr h).2.1
 
 omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem ingress_left (d : X → Bool) {f : RegularPath X} {t : ℝ} (h : ingress d f t) :
-    ∃ a<t,∀ s,a<s→s<t→d (f.1 s)=false :=
+    ∃ a<t,∀ s,a<s→s<t→d (f.val s)=false :=
   ((color_ingress d f t).mpr h).2.2
 
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in

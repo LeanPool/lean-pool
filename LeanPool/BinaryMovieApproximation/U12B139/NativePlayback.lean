@@ -151,7 +151,7 @@ def closedPartition {m : ℕ} {T : ℝ} (T0 : 0 ≤ T) (b : Fin m → Icc 0 T)
   have vb (i : Fin (m+1)) : 0≤v i ∧ v i≤T := by
     refine Fin.lastCases ?_ (fun j=>?_) i
     · simpa only [v,Fin.snoc_last] using And.intro T0 (le_rfl (a:=T))
-    · simpa only [v,Fin.snoc_castSucc] using (show 0≤f j ∧ f j≤T from (b j).2)
+    · simpa only [v,Fin.snoc_castSucc] using (show 0≤f j ∧ f j≤T from (b j).property)
   have vm : Monotone v := by
     intro i j
     refine Fin.lastCases ?_ (fun k=>?_) j

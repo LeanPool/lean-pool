@@ -34,17 +34,17 @@ theorem jump_linear_shift (f : Film) (a t : ℝ) (x e : Bool) :
     Jump (timeShift (-a) f) x e t ↔ Jump f x e (t-a) := by
   constructor
   · rintro ⟨n,ce,l,lt,pre⟩
-    change f.1 (t+ -a)=e at ce
+    change f.val (t+ -a)=e at ce
     refine ⟨n,by simpa only [sub_eq_add_neg] using ce,l-a,sub_lt_sub_right lt _,?_⟩
     intro s ls st
     have e := pre (s+a) (by linarith) (by linarith)
-    change f.1 (s+a + -a)=x at e
+    change f.val (s+a + -a)=x at e
     simpa only [add_neg_cancel_right] using e
   · rintro ⟨n,ce,l,lt,pre⟩
     refine ⟨n,?_ ,l+a,by linarith,fun s ls st=>by
-      change f.1 (s + -a)=x
+      change f.val (s + -a)=x
       exact pre _ (by linarith) (by linarith)⟩
-    change f.1 (t+ -a)=e
+    change f.val (t+ -a)=e
     simpa only [sub_eq_add_neg] using ce
 
 open scoped Classical in
@@ -138,7 +138,7 @@ theorem anchored_ordered_chart (x : GridWord) (ω : Epochs) {a b : ℤ}
 open scoped Classical in
 theorem anchored_after_epoch (x : GridWord) (ω : Epochs) {a T : ℝ} {j : ℤ}
     (g : strictEpochs T ω) (lo : 0 < j) (hi : j ≤ ω.1) :
-    (anchoredPlayback a T (x,ω)).1 (a+epochAt T ω j)=x j := by
+    (anchoredPlayback a T (x,ω)).val (a+epochAt T ω j)=x j := by
   obtain ⟨q,eq⟩:=rankToFin (ω:=ω) lo hi
   change x (ticks T (a+epochAt T ω j+-a) ω)=x j
   rw [add_right_comm,add_neg_cancel,zero_add,←eq,sorted_epochAt g q,ticks_at_sorted]

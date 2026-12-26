@@ -35,7 +35,7 @@ theorem ticks_le (W t : ℝ) (ω : Epochs) : ticks W t ω≤ω.1 := by
     _≤∑ _i∈Finset.range ω.1,(1:ℕ) := Finset.sum_le_sum (fun i _ => by split <;> omega)
     _=_ := by simp
 theorem ticks_end {W : ℝ} (hW : 0 ≤ W) (ω : Epochs) : ticks W W ω=ω.1 := by
-  have le i : W*(ω.2 i:ℝ)≤W := mul_le_of_le_one_right hW (ω.2 i).2.2
+  have le i : W*(ω.2 i:ℝ)≤W := mul_le_of_le_one_right hW (ω.2 i).property.2
   simp [ticks,le]
 theorem ticks_meas (W t : ℝ) : Measurable (ticks W t) := by
   let h (n : ℕ) (ω : Epochs) :=
@@ -46,7 +46,7 @@ theorem ticks_meas (W t : ℝ) : Measurable (ticks W t) := by
         Measurable.ite
           (measurableSet_le
             (measurable_const.mul
-              (measurable_subtype_coe.comp ((measurable_pi_apply i).comp measurable_snd)))
+              (measurable_subtypeVal.comp ((measurable_pi_apply i).comp measurable_snd)))
             measurable_const)
           measurable_const measurable_const)
   exact index_meas (g := h) measurable_fst mh

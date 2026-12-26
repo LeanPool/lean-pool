@@ -63,7 +63,7 @@ theorem cylinder_assignment (I : Finset ℝ) (v : I → S) :
     have h : t∈I := by simpa [timeList] using ht
     simpa [assignment,h] using congrFun eq ⟨t,h⟩
   · intro h;funext t
-    simpa [assignment,t.2] using h t.1 (by simp [timeList])
+    simpa [assignment,t.property] using h t.val (by simp [timeList])
 theorem marginal_projective : IsProjectiveMeasureFamily (α:=fun _ : ℝ => S) (marginal K seed) := by
   classical
   intro I J sub;apply Measure.ext_of_singleton;intro f
@@ -91,11 +91,12 @@ theorem global_hidden_measure : ∃ μ : Measure (ℝ→S),IsProbabilityMeasure 
     intro l hl F
     let I := l.toFinset
     have e : timeList I=l := (List.toFinset_sort (·≤·) hl.nodup).mpr (hl.imp (fun h => le_of_lt h))
-    let E := {g : I→S | ∀ t:I,g t∈F t.1}
+    let E := {g : I→S | ∀ t:I,g t∈F t.val}
     have mE : MeasurableSet E := (Set.toFinite _).measurableSet
     have ev : (I.restrict (π:=fun _ => S)) ⁻¹' E=coordEvent F l := by
-      ext f;change (∀ t:I,f t.1∈F t.1) ↔ ∀ t∈l,f t∈F t
-      exact ⟨fun h t ht => h ⟨t,by simpa [I] using ht⟩,fun h t => h t (List.mem_toFinset.mp t.2)⟩
+      ext f;change (∀ t:I,f t.val∈F t.val) ↔ ∀ t∈l,f t∈F t
+      exact ⟨fun h t ht => h ⟨t,by simpa [I] using ht⟩,
+        fun h t => h t (List.mem_toFinset.mp t.property)⟩
     have eq := congrArg (fun m : Measure (I→S) => m E) (lim I)
     change μ.map I.restrict E=(meshSample K seed I).map I.restrict E at eq
     simp only [Measure.map_apply (Finset.measurable_restrict (X:=fun _ => S) I) mE,ev] at eq

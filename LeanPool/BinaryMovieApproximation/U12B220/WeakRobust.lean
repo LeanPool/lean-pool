@@ -43,7 +43,7 @@ theorem sample_actual_source [Finite X] (P : Measure (RegularPath X)) (d : X →
   classical
   let := Fintype.ofFinite X
   rw [Measure.map_map (sample_measurable _) (colorFilm_measurable _),
-    Measure.map_map (rivalGridWord_measurable _ _) measurable_subtype_coe]
+    Measure.map_map (rivalGridWord_measurable _ _) measurable_subtypeVal]
   rfl
 
 open scoped Classical in
@@ -82,7 +82,7 @@ theorem native_robust_bernoulli_localWeak
       (0<x→ENNReal.ofReal (rate*bernPrice y x/(k:ℝ))≤L) := by
   let Praw (n : ℕ) := (P n).map Subtype.val
   let _ (n : ℕ) : IsProbabilityMeasure (Praw n) :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr inferInstance
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr inferInstance
   have wc (j : ℕ) : WordConverges (fun n=>(Praw n).map (rivalGridWord (opp (d n)) (mesh j)))
       ((V : Measure Film).map (sample (mesh j))) := by
     have w := grid_words_from_localWeak chart (fun n=>rawObservedProbability (P n) (opp (d n))) V

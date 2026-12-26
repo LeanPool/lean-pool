@@ -37,7 +37,7 @@ def priorIn {n : ℕ} (v : Prior (Inside d) n) : Prior X n :=
 
 omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in
 theorem priorIn_meas {n : ℕ} : Measurable (priorIn d (n:=n)) := by
-  exact Measurable.of_eval fun j=>(measurable_subtype_coe.comp (measurable_pi_apply j).fst).prodMk
+  exact Measurable.of_eval fun j=>(measurable_subtypeVal.comp (measurable_pi_apply j).fst).prodMk
     (measurable_pi_apply j).snd
 
 omit [DecidableEq X] in
@@ -47,8 +47,8 @@ theorem subtype_count [Finite X] : (Measure.count : Measure (Inside d)).map Subt
   classical
   let := Fintype.ofFinite X
   ext S mS
-  rw [Measure.map_apply measurable_subtype_coe mS,Measure.restrict_apply mS,
-    Measure.count_apply (mS.preimage measurable_subtype_coe),
+  rw [Measure.map_apply measurable_subtypeVal mS,Measure.restrict_apply mS,
+    Measure.count_apply (mS.preimage measurable_subtypeVal),
     Measure.count_apply (mS.inter ((localStates d).to_countable.measurableSet))]
   have eq : Subtype.val '' ((Subtype.val : Inside d→X) ⁻¹' S)=S∩localStates d := by
     ext y
@@ -63,7 +63,7 @@ theorem subtype_hold [Finite X] :
   classical
   let := Fintype.ofFinite X
   unfold holdBase
-  rw [←Measure.map_prod_map _ _ measurable_subtype_coe measurable_id,subtype_count,
+  rw [←Measure.map_prod_map _ _ measurable_subtypeVal measurable_id,subtype_count,
     Measure.map_id,Measure.restrict_prod_eq_prod_univ]
 
 omit [Fintype X] in
@@ -73,7 +73,7 @@ theorem prior_in_map [Finite X] (n : ℕ) :
       (priorRef (W:=X) n).restrict (priorStates d n) := by
   let : Fintype X := Fintype.ofFinite X
   let g : Inside d×ℝ→X×ℝ := Prod.map Subtype.val id
-  have mg : Measurable g := (measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd
+  have mg : Measurable g := (measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd
   have hi : ∀ _ : Fin n,SigmaFinite ((holdBase (X:=Inside d)).map g) :=
     fun _=>by dsimp [g];rw [subtype_hold];infer_instance
   unfold priorRef priorStates

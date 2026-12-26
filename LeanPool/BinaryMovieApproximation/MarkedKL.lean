@@ -1059,7 +1059,8 @@ theorem actual_end_sites (d : X → Bool) (n : ℕ) (f : RegularPath X)
   induction n generalizing f with
   | zero => exact ⟨Fin.elim0,fun i=>i.elim0,fun i=>i.elim0⟩
   | succ n ih =>
-    change d (f.1 0)=true ∧ 0<(step (wholeMovie f)).1 ∧ (step (wholeMovie f)).2.2∈colorStop d n at h
+    change d (f.val 0)=true ∧ 0<(step (wholeMovie f)).1 ∧
+      (step (wholeMovie f)).2.2∈colorStop d n at h
     obtain ⟨t,e,first,read⟩:=step_native_of_pos f h.2.1
     have nxt := h.2.2
     rw [read] at nxt
@@ -1085,7 +1086,7 @@ theorem actual_end_sites (d : X → Bool) (n : ℕ) (f : RegularPath X)
     · intro i
       refine Fin.cases ?_ (fun i=>?_) i
       · simp only [Fin.cons_zero,all]
-        exact ⟨first.1.1,by linarith,f.1 0,e,h.1,first_is_jump first⟩
+        exact ⟨first.1.1,by linarith,f.val 0,e,h.1,first_is_jump first⟩
       · simp only [Fin.cons_succ,all]
         obtain ⟨lo,hi,x,z,dx,j⟩:=parts i
         exact ⟨add_pos first.1.1 lo,by change τ i≤s at hi;linarith,x,z,dx,U12B182.jump_shift.mp j⟩
@@ -1106,18 +1107,18 @@ theorem anchored_visit (d : X → Bool) (n : ℕ) (f : RegularPath X)
     by_contra! h
     have n0 : n=0 := by omega
     subst n
-    change d (f.1 (0+a))=false at stop
+    change d (f.val (0+a))=false at stop
     rw [zero_add,in'.2.1,de] at stop
     exact Bool.noConfusion stop
   have sa : a<a+s := by linarith [sp.mpr npos]
-  change d (f.1 (s+a))=false at ex
-  have exB : d (f.1 (a+s))=false := by rwa [add_comm]
+  change d (f.val (s+a))=false at ex
+  have exB : d (f.val (a+s))=false := by rwa [add_comm]
   have stay' : Stays d f a (a+s) := by
     intro t ht
     have h := stay (t-a) ⟨sub_nonneg.mpr ht.1,by linarith [ht.2]⟩
-    change d (f.1 (t-a+a))=true at h
+    change d (f.val (t-a+a))=true at h
     rwa [sub_add_cancel] at h
-  obtain ⟨l,ls,x',g⟩ := (f.2 (a+s)).2
+  obtain ⟨l,ls,x',g⟩ := (f.property (a+s)).2
   have xB : d x'=true := by
     let t:=(max a l+(a+s))/2
     have less : max a l<a+s := max_lt sa ls
@@ -1125,11 +1126,11 @@ theorem anchored_visit (d : X → Bool) (n : ℕ) (f : RegularPath X)
     have rt : t<a+s := by dsimp [t];linarith
     rw [←g t ((le_max_right _ _).trans_lt lt) rt]
     exact stay' t ⟨(le_max_left _ _).trans lt.le,rt⟩
-  have ne : x'≠f.1 (a+s) := by
+  have ne : x'≠f.val (a+s) := by
     intro eq
     rw [eq,exB] at xB
     exact Bool.noConfusion xB
-  exact ⟨⟨x,e,dx,de,in'⟩,⟨x',f.1 (a+s),xB,exB,ne,rfl,l,ls,g⟩,sa,
+  exact ⟨⟨x,e,dx,de,in'⟩,⟨x',f.val (a+s),xB,exB,ne,rfl,l,ls,g⟩,sa,
     by linarith,stay'⟩
 
 open scoped Classical in

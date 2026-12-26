@@ -37,7 +37,7 @@ theorem dwellBand_upper (x d : ℝ) : expLaw (dwellBand x d)≤ENNReal.ofReal (2
         (1:ℝ≥0∞) ∂clockVol := by
           apply lintegral_mono
           intro t
-          exact ENNReal.ofReal_le_one.mpr (Real.exp_le_one_iff.mpr (neg_nonpos.mpr t.2))
+          exact ENNReal.ofReal_le_one.mpr (Real.exp_le_one_iff.mpr (neg_nonpos.mpr t.val_nonneg))
     _=clockVol (dwellBand x d) := by simp
     _≤volume (timeBand x d) := by
       rw [clockVol,Measure.map_apply (by fun_prop) (dwellBand_meas ..),posVol,

@@ -97,7 +97,7 @@ open scoped Classical in
 omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem same_rank_clock (d : X → Bool) (f : RegularPath X) (h : fullReady (wholeMovie f))
-    (start : d (f.1 0) = true) (n : ℕ) :
+    (start : d (f.val 0) = true) (n : ℕ) :
     2*(intervalIngress d f 0 (clockTime (wholeMovie f) n)).ncard+
       ((opp d) (atState n (wholeMovie f))).toNat=switches d (wholeMovie f) n := by
   induction n with

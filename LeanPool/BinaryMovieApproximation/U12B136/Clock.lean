@@ -19,7 +19,7 @@ noncomputable section
 
 theorem uniform_null_point (x : Fraction) : uniformFraction {x}=0 := by
   have emb : MeasurableEmbedding (Subtype.val :
-    Fraction→ℝ) := MeasurableEmbedding.subtype_coe measurableSet_Icc
+    Fraction→ℝ) := MeasurableEmbedding.subtypeVal measurableSet_Icc
   rw [uniformFraction,emb.comap_apply]
   simp
 
@@ -29,8 +29,8 @@ theorem uniform_interior : ∀ᵐ x : Fraction ∂uniformFraction, (x:ℝ)∈Set
   have avoid (v : Fraction) : ∀ᵐ x ∂uniformFraction,x≠v :=
     (measure_eq_zero_iff_ae_notMem.mp (uniform_null_point v))
   filter_upwards [avoid a,avoid b] with x al br
-  exact ⟨lt_of_le_of_ne x.2.1 (fun e=>al (Subtype.ext e.symm)),
-    lt_of_le_of_ne x.2.2 (fun e=>br (Subtype.ext e))⟩
+  exact ⟨lt_of_le_of_ne x.property.1 (fun e=>al (Subtype.ext e.symm)),
+    lt_of_le_of_ne x.property.2 (fun e=>br (Subtype.ext e))⟩
 
 /-- Product law of independent uniform fractions used to locate epoch times. -/
 abbrev TapeLaw := Measure.infinitePi (fun _ : ℕ=>uniformFraction)
@@ -55,7 +55,7 @@ theorem strict_epoch_ae {T : ℝ} (T0 : 0 < T) (rate : ℝ≥0) :
     have interior : ∀ᵐ w ∂TapeLaw,∀ i : ℕ,(w i:ℝ)∈Set.Ioo 0 1 := by
       rw [ae_all_iff];intro i
       have m : MeasurableSet {x : Fraction | (x:ℝ)∈Set.Ioo 0 1} :=
-        measurableSet_Ioo.preimage measurable_subtype_coe
+        measurableSet_Ioo.preimage measurable_subtypeVal
       apply (ae_map_iff (μ:=TapeLaw) (f:=fun w : ℕ→Fraction=>w i) (p:=fun x :
         Fraction=>(x:ℝ)∈Set.Ioo 0 1) (measurable_pi_apply i).aemeasurable m).mp
       rw [Measure.infinitePi_map_eval]

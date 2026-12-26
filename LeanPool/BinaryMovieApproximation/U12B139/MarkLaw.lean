@@ -106,8 +106,8 @@ theorem poisson_factor [Fintype I] (r : ℝ≥0) (p : I → ℝ≥0) (psum : ∑
     (d : I →₀ ℕ) :
     poissonMeasure r {∑ i, d i} * ((d.multinomial : ℝ≥0∞) * ∏ i, (p i : ℝ≥0∞) ^ (d i)) =
       ∏ i, poissonMeasure (r * p i) {d i} := by
-  have hp (i : I) : (0 : ℝ) ≤ (p i : ℝ) := (p i).2
-  have hr : (0 : ℝ) ≤ (r : ℝ) := r.2
+  have hp (i : I) : (0 : ℝ) ≤ (p i : ℝ) := (p i).val_nonneg
+  have hr : (0 : ℝ) ≤ (r : ℝ) := r.val_nonneg
   have fact : (∏ i, ((d i)! : ℝ)) * (d.multinomial : ℝ) = ((∑ i, d i)! : ℝ) := by
     rw [Finsupp.multinomial_eq_of_support_subset (Finset.subset_univ _)]
     exact_mod_cast Nat.multinomial_spec Finset.univ d

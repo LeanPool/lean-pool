@@ -38,10 +38,10 @@ theorem weighted_fraction_map (t : ℝ≥0) :
         exact hs.trans_lt h
       rw [e,Real.volume_Ioo];
       change (t:ℝ≥0∞)*uniformFraction {θ : Fraction | s<(1-(θ:ℝ))*(t:ℝ)}=_;
-      simpa using fraction_residual s t hs t.2
+      simpa using fraction_residual s t hs t.val_nonneg
     · have e : (residualTime t) ⁻¹' Ioi s=univ := by
         apply eq_univ_of_forall;intro θ
-        exact (lt_of_not_ge hs).trans_le (mul_nonneg (sub_nonneg.mpr θ.2.2) t.2)
+        exact (lt_of_not_ge hs).trans_le (mul_nonneg (sub_nonneg.mpr θ.property.2) t.val_nonneg)
       have inter : Ioi s ∩ Ioo 0 (t:ℝ)=Ioo 0 (t:ℝ) := inter_eq_right.mpr (fun _ hx =>
         (lt_of_not_ge hs).trans hx.1)
       simp [e,inter,Real.volume_Ioo]

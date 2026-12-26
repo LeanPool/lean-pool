@@ -78,7 +78,7 @@ theorem bin_integral (n : ℕ) (c : W → Bool) (a : ℝ) (ls : List (ℝ≥0 ×
     have φpos (V : Mat (Site A)) (pv : positiveM V) : 0≤Φ V :=
       rowTotal_nonneg hp (nonneg_compose pv (nonneg_compose (mask_nonneg _ _) pb))
     let mat (s t : ℝ) := absMatrix (Sblock A) (gate A) s t
-    have ah : a≤h := le_add_of_nonneg_right d.1.2
+    have ah : a≤h := le_add_of_nonneg_right d.1.val_nonneg
     change absInt n a h _=_
     calc
       _ = absInt n a h (fun l => ENNReal.ofReal (Φ (mat a h l))) := by

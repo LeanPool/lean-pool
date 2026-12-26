@@ -95,7 +95,7 @@ theorem native_color_time_half (T : NativeWordTier k c hc)
     H {f | T.color (f.val t)=b}=(1/2:ℝ≥0∞) := by
   let E : ℝ→Set (Site T.machine) := fun _=>{x | T.color x=b}
   have e := law [t] (by simp) E
-  rw [Measure.map_apply measurable_subtype_coe (coordEvent_meas E [t])] at e
+  rw [Measure.map_apply measurable_subtypeVal (coordEvent_meas E [t])] at e
   have read : Subtype.val ⁻¹' coordEvent E [t] =
       {f : RegularPath (Site T.machine) | T.color (f.val t) = b} := by
     ext f
@@ -122,7 +122,7 @@ def LeftConst (f : RegularPath X) (t : ℝ) (x : X) : Prop :=
   ∃ a < t, ∀ s, a < s → s < t → f.val s = x
 
 theorem exists_left (f : RegularPath X) (t : ℝ) : ∃ x, LeftConst f t x := by
-  obtain ⟨a,at',x,e⟩:=(f.2 t).2
+  obtain ⟨a,at',x,e⟩:=(f.property t).2
   exact ⟨x,a,at',e⟩
 
 /-- The value attained immediately to the left of a time on a regular path. -/
@@ -173,7 +173,7 @@ theorem leftValue_meas [Countable X] (t : ℝ) :
       exact r.symm.trans (mem_iInter.mp h M)
   rw [E]
   exact MeasurableSet.iUnion fun N => MeasurableSet.iInter fun n =>
-    measurableSet_eq_fun ((measurable_pi_apply (approaching t (N + n))).comp measurable_subtype_coe)
+    measurableSet_eq_fun ((measurable_pi_apply (approaching t (N + n))).comp measurable_subtypeVal)
       measurable_const
 
 /-- On the regular carrier the reversal reads the actual limiting
@@ -183,7 +183,7 @@ def reverseProper (f : RegularPath X) : RegularPath X :=
   ⟨fun t=>leftValue f (-t),by
     intro t
     obtain ⟨a,at',L⟩:=leftValue_is f (-t)
-    obtain ⟨b,bt,R⟩:=(f.2 (-t)).1
+    obtain ⟨b,bt,R⟩:=(f.property (-t)).1
     refine ⟨⟨-a,by linarith,?_⟩,⟨-b,by linarith,f.val (-t),?_⟩⟩
     · intro s ts sa
       rcases ts.eq_or_lt with e|e
@@ -225,8 +225,8 @@ theorem proper_reverse_from_coordinates (P : Measure (RegularPath Bool)) [IsProb
     (rev : (P.map Subtype.val).map backwards = P.map Subtype.val) :
     P.map reverseProper = P := by
   apply regular_law_ext
-  rw [Measure.map_map measurable_subtype_coe reverseProper_meas,←rev,
-    Measure.map_map backwards_meas measurable_subtype_coe]
+  rw [Measure.map_map measurable_subtypeVal reverseProper_meas,←rev,
+    Measure.map_map backwards_meas measurable_subtypeVal]
   let V := P.map (backwards ∘ Subtype.val)
   let fam (I : Finset ℝ) := V.map (I.restrict (π:=fun _ : ℝ => Bool))
   have lim : IsProjectiveLimit (α:=fun _ : ℝ => Bool) V fam := fun _=>rfl
@@ -235,8 +235,8 @@ theorem proper_reverse_from_coordinates (P : Measure (RegularPath Bool)) [IsProb
   change (P.map (Subtype.val ∘ reverseProper)).map I.restrict=
     (P.map (backwards ∘ Subtype.val)).map I.restrict
   rw [Measure.map_map (Finset.measurable_restrict I)
-      (measurable_subtype_coe.comp reverseProper_meas),
-    Measure.map_map (Finset.measurable_restrict I) (backwards_meas.comp measurable_subtype_coe)]
+      (measurable_subtypeVal.comp reverseProper_meas),
+    Measure.map_map (Finset.measurable_restrict I) (backwards_meas.comp measurable_subtypeVal)]
   apply Measure.map_congr
   have h : ∀ᵐ f ∂P,∀ i : I,leftValue f (-(i:ℝ))=f.val (-(i:ℝ)) :=
     ae_all_iff.mpr (fun i=>ae_left (-(i:ℝ)))
@@ -264,7 +264,7 @@ theorem native_reverse_proper {k : ℕ} {c : ℝ} {hc : Real.log (3 / 2) ≤ c}
   · intro t
     apply (ae_map_iff (U12B213.colorFilm_measurable T.color).aemeasurable
       (measurableSet_eq_fun (leftValue_meas t)
-        ((measurable_pi_apply t).comp measurable_subtype_coe))).mpr
+        ((measurable_pi_apply t).comp measurable_subtypeVal))).mpr
     filter_upwards [raw_left_ae (tierRates T) H (tier_raw_law T H law) t] with f h
     change leftValueCore (U12B213.colorFilm T.color f) t = T.color (f.val t)
     rw [leftValue_colorFilm]
@@ -275,8 +275,8 @@ theorem native_reverse_proper {k : ℕ} {c : ℝ} {hc : Real.log (3 / 2) ≤ c}
     have eq : Q.map Subtype.val=(H.map Subtype.val).map (fun f t=>T.color (f t)) := by
       change Q.map Subtype.val=(H.map Subtype.val).map project
       dsimp only [Q]
-      rw [Measure.map_map measurable_subtype_coe (U12B213.colorFilm_measurable T.color),
-        Measure.map_map mproject measurable_subtype_coe]
+      rw [Measure.map_map measurable_subtypeVal (U12B213.colorFilm_measurable T.color),
+        Measure.map_map mproject measurable_subtypeVal]
       rfl
     rw [eq]
     exact tier_exact_reversal T H law
@@ -285,7 +285,7 @@ theorem ideal_phase_left_ae (k c hc b t) :
     ∀ᵐ f ∂(ordinary k c hc b).map (U12B303.filmOf b),leftValue f t=f.val t := by
   apply (ae_map_iff (U12B303.filmOf_meas b).aemeasurable
     (measurableSet_eq_fun (leftValue_meas t)
-      ((measurable_pi_apply t).comp measurable_subtype_coe))).mpr
+      ((measurable_pi_apply t).comp measurable_subtypeVal))).mpr
   filter_upwards [physical_good k c hc b,ae_all_iff.mpr (misses_edge k c hc b t)] with p good no
   rcases p with ⟨v,a⟩
   let f := U12B303.filmOf b (v,a)
@@ -380,7 +380,7 @@ theorem ideal_ergodic_actual (k c hc) {E : Set U12B206.Film} (mE : MeasurableSet
   obtain ⟨B,mB,exactE⟩ := mE
   let P := U12B303.idealPath k c hc
   have Eeq : P E=idealFilm k c hc B := by
-    rw [←exactE,←Measure.map_apply measurable_subtype_coe mB,U12B303.idealPath_coordinate]
+    rw [←exactE,←Measure.map_apply measurable_subtypeVal mB,U12B303.idealPath_coordinate]
   rw [Eeq]
   apply original_correlated_film_ergodic k c hc mB.nullMeasurableSet
   intro d
@@ -388,7 +388,7 @@ theorem ideal_ergodic_actual (k c hc) {E : Set U12B206.Film} (mE : MeasurableSet
   have mg : MeasurableSet {t : A62U12.Ideal.Film | (t∈slide d ⁻¹' B)↔(t∈B)} :=
     (mB.preimage (slide_meas d)).iff mB
   have ae : ∀ᵐ t ∂P.map Subtype.val,(t∈slide d ⁻¹' B)↔(t∈B) := by
-    apply (ae_map_iff measurable_subtype_coe.aemeasurable mg).mpr
+    apply (ae_map_iff measurable_subtypeVal.aemeasurable mg).mpr
     have e := inv d
     rw [←exactE] at e
     filter_upwards [e] with f h
@@ -399,7 +399,7 @@ theorem ideal_ergodic_actual (k c hc) {E : Set U12B206.Film} (mE : MeasurableSet
 theorem ideal_short_movie_exact (k c hc) (τ : ℝ) (τ0 : 0 ≤ τ) (τlo : τ ≤ lo c) :
     (U12B303.idealPath k c hc).map (readWindow id 0 τ ∘ Subtype.val)=
       equilibriumUnitTelegraph.map (restrictFilm τ) := by
-  rw [←Measure.map_map (readWindow_meas ..) measurable_subtype_coe,U12B303.idealPath_coordinate,
+  rw [←Measure.map_map (readWindow_meas ..) measurable_subtypeVal,U12B303.idealPath_coordinate,
     translated_ideal,native_short_window_telegraph k c hc τ τ0 τlo]
 
 section ChronologicalBinding

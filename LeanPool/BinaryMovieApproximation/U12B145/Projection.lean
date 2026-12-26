@@ -61,14 +61,14 @@ theorem original_W_projects_grid {X : Type*} [Finite X] [MeasurableSpace X]
   rw [translated_native P stat b (-L) W,
     Measure.map_map (gridFromMovie_meas hh W0) (readWindow_meas ..),
     Measure.map_map (gridFromMovie_meas hh W0) ((readWindow_meas ..).comp
-      measurable_subtype_coe)] at a
+      measurable_subtypeVal)] at a
   have i : gridFromMovie hh W0 ∘ readWindow id (-L) W=gridPrefix ⌊W/h⌋₊ h L := rfl
   have j : gridFromMovie hh W0 ∘ (readWindow b 0 W ∘ (Subtype.val : RegularPath X→(ℝ→X)))=
       (takeFrames ⌊W/h⌋₊ ∘ nativeTape b h) ∘ Subtype.val := by
     funext f n
     change b (f.val (((n.val:ℝ)*h)+0))=b (f.val ((n.val:ℝ)*h))
     rw [add_zero]
-  rw [i,j,←Measure.map_map ((takeFrames_meas _).comp (nativeTape_meas b h)) measurable_subtype_coe,
+  rw [i,j,←Measure.map_map ((takeFrames_meas _).comp (nativeTape_meas b h)) measurable_subtypeVal,
     ←Measure.map_map (takeFrames_meas _) (nativeTape_meas b h)] at a
   exact a
 

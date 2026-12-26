@@ -203,7 +203,7 @@ theorem ideal_one_digit_raw_words_infinite {S : ℕ → Type*} [∀ n, Fintype (
   let _ (n : ℕ) : IsProbabilityMeasure (H n) := hprob n
   let p (n : ℕ) := (H n).map Subtype.val
   let _ (n : ℕ) : IsProbabilityMeasure (p n) :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr
       inferInstance
   have Sx (n : ℕ) : Nonempty (X n) := by
     by_contra q
@@ -291,7 +291,7 @@ theorem ideal_one_digit_raw_J1_divergence {S : ℕ → Type*}
   let V : ProbabilityMeasure U12B206.Film := ⟨idealPath 0 c hc,inferInstance⟩
   let Praw (n : ℕ) := (P n).map Subtype.val
   let _ (n : ℕ) : IsProbabilityMeasure (Praw n) :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr inferInstance
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr inferInstance
   have st : lineStationary (measuredCoordinates (liftCanonical V) : Measure U12B206.Film) := by
     rw [measuredCoordinates_lift]
     exact ideal_native_stationary 0 c hc

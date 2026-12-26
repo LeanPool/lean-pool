@@ -81,11 +81,11 @@ theorem uncaught (T : ℝ) (seed e : X) (E : Set ℝ) : (fun _ : Icc 0 T =>
   intro h;have hh:=h.1;rw [eq] at hh;exact lt_irrefl _ hh
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem caught_splice (d : X → Bool) (T s : ℝ) (hs : s ∈ Ioo 0 T) (seed j e : X)
-    (dj : d j = false) (f : RegularPath X) (pin : f.1 s = j) (E : Set ℝ) :
+    (dj : d j = false) (f : RegularPath X) (pin : f.val s = j) (E : Set ℝ) :
     ray (Icc 0 T) (spliceRead (flagged d seed) (false, seed) s f) ∈ caught T seed e E ↔
       s ∈ E ∧ j = e := by
   let m := ray (Icc 0 T) (spliceRead (flagged d seed) (false, seed) s f)
-  obtain ⟨b, sb, agree⟩ := (f.2 s).1
+  obtain ⟨b, sb, agree⟩ := (f.property s).1
   let v := min T b; have sv : s < v := lt_min hs.2 sb
   have before (q : ℝ) (hq : 0 < q) (qs : q < s) : wholeView T seed m q = (false, seed) := by
     simp [wholeView, m, ray, spliceRead, qs, hq.le, (qs.trans hs.2).le]

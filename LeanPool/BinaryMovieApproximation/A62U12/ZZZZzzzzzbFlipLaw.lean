@@ -29,7 +29,7 @@ def restarted (T : ℝ) (seed : X) (s : ℝ) (f : RegularPath X) :=
   ray (Icc 0 T) (spliceRead (flagged d seed) (false,seed) s f)
 omit [DecidableEq X] in
 theorem pinned_at (P : Measure (RegularPath X)) (s : ℝ) (e : X) :
-    ∀ᵐ f ∂pinned C P s e,f.1 s=e := Measure.ae_smul_measure (ae_restrict_mem (μ:=P)
+    ∀ᵐ f ∂pinned C P s e,f.val s=e := Measure.ae_smul_measure (ae_restrict_mem (μ:=P)
       (regPin_meas s e)) _
 open scoped Classical in
 /-- Exact changing-color stopped law, jointly with the revealed successor

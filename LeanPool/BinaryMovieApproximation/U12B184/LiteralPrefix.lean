@@ -37,16 +37,16 @@ theorem ready_meas (n : ℕ) : MeasurableSet {z : PositiveRay X | ready n z} := 
 shifted path. -/
 def literal : (n : ℕ)→RegularPath X→MarkedPrefix X n→Prop
   | 0,f,z => z.2=wholeMovie f
-  | n+1,f,z => ∃ t e,First f 0 (t+1) (f.1 0) e t ∧
-    z.1 0=(f.1 0,t) ∧ literal n (timeShift t f) (Fin.tail z.1,z.2)
+  | n+1,f,z => ∃ t e,First f 0 (t+1) (f.val 0) e t ∧
+    z.1 0=(f.val 0,t) ∧ literal n (timeShift t f) (Fin.tail z.1,z.2)
 
 open Classical in
 omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem step_native_of_pos (f : RegularPath X) (pos : 0 < (step (wholeMovie f)).1) :
-    ∃ t e,First f 0 (t+1) (f.1 0) e t ∧ step (wholeMovie f)=(t,(e,wholeAfter t f)) := by
-  change 0<waitGap (f.1 0) (wholeMovie f) at pos
-  have h : hasJump (f.1 0) (wholeMovie f) := by
+    ∃ t e,First f 0 (t+1) (f.val 0) e t ∧ step (wholeMovie f)=(t,(e,wholeAfter t f)) := by
+  change 0<waitGap (f.val 0) (wholeMovie f) at pos
+  have h : hasJump (f.val 0) (wholeMovie f) := by
     by_contra v
     rw [waitGap,ite_eq_right v] at pos
     exact (lt_irrefl _ pos)

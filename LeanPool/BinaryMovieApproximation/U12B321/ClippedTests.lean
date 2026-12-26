@@ -100,7 +100,7 @@ theorem dyadic_clipped_event_error (k : ℕ) (c : ℝ) (hc : Real.log (3 / 2) �
   have l : ((Q.map D).map (clipRegular T T0.le)).real E=(Q.map R).real S := by
     rw [←er]
     unfold Measure.real
-    have mF : MeasurableSet (Subtype.val ⁻¹' E' : Set Film) := measurable_subtype_coe mE'
+    have mF : MeasurableSet (Subtype.val ⁻¹' E' : Set Film) := measurable_subtypeVal mE'
     rw [Measure.map_apply (clipRegular_measurable T _) mF,
       Measure.map_apply (colorFilm_measurable _) (clipRegular_measurable T _
         mF),Measure.map_apply mR mS]
@@ -108,7 +108,7 @@ theorem dyadic_clipped_event_error (k : ℕ) (c : ℝ) (hc : Real.log (3 / 2) �
   have r : (U.map (playbackLine T)).real E=(U.map (targetEpochFilm T)).real S := by
     rw [←er]
     unfold Measure.real
-    rw [Measure.map_apply (playbackLine_measurable T) (measurable_subtype_coe mE'),
+    rw [Measure.map_apply (playbackLine_measurable T) (measurable_subtypeVal mE'),
       Measure.map_apply (target_epoch_film_meas T) mS]
     apply congrArg ENNReal.toReal
     apply measure_congr

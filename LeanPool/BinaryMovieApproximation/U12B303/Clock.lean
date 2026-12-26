@@ -190,15 +190,15 @@ open scoped Classical in
 theorem idealPath_coordinate (k c hc) :
     (idealPath k c hc).map Subtype.val=idealFilm k c hc := by
   unfold idealPath idealFilm phaseFilm
-  rw [Measure.map_add _ _ measurable_subtype_coe,Measure.map_smul,Measure.map_smul,
-    Measure.map_map measurable_subtype_coe (filmOf_meas false),
-    Measure.map_map measurable_subtype_coe (filmOf_meas true)]
+  rw [Measure.map_add _ _ measurable_subtypeVal,Measure.map_smul,Measure.map_smul,
+    Measure.map_map measurable_subtypeVal (filmOf_meas false),
+    Measure.map_map measurable_subtypeVal (filmOf_meas true)]
   · congr 2
     all_goals
       apply Measure.map_congr
       filter_upwards [physical_good k c hc _] with p hp
       exact filmOf_true hp
-  all_goals exact measurable_subtype_coe.aemeasurable
+  all_goals exact measurable_subtypeVal.aemeasurable
 
 open scoped Classical in
 /-- The original suspension is stationary on the actual native
@@ -207,11 +207,11 @@ theorem ideal_native_stationary (k c hc) : U12B206.lineStationary (idealPath k c
   intro d
   refine ⟨A62U12.Path.timeShift_meas d,?_⟩
   apply A62U12.Path.regular_law_ext
-  rw [Measure.map_map measurable_subtype_coe (A62U12.Path.timeShift_meas d),idealPath_coordinate]
+  rw [Measure.map_map measurable_subtypeVal (A62U12.Path.timeShift_meas d),idealPath_coordinate]
   have e : (Subtype.val ∘ A62U12.Path.timeShift d : U12B206.Film→A62U12.Ideal.Film)=
       A62U12.Ideal.slide d ∘ Subtype.val := rfl
   rw [e,←Measure.map_map (slide_meas _)
-    measurable_subtype_coe,idealPath_coordinate,ideal_stationary]
+    measurable_subtypeVal,idealPath_coordinate,ideal_stationary]
 
 open scoped Classical in
 theorem good_reroot {v : Lengths} (h : good v) (n : ℤ) : good (reroot n v) := by

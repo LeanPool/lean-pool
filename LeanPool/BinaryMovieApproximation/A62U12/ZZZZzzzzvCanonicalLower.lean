@@ -35,7 +35,7 @@ theorem canonical_window (P : Measure (RegularPath X)) [IsProbabilityMeasure P] 
     (native_pin C law) k u v z L R l r past future
   have eq:=native_window_of_halves C b _ k hu hv hz hL hR hl hr mh
   rw [Measure.map_map (readWindow_meas ..) (tint_meas b),Measure.map_map ((readWindow_meas ..).comp
-    (tint_meas b)) measurable_subtype_coe] at eq
+    (tint_meas b)) measurable_subtypeVal] at eq
   exact eq
 /-- No uniform clock hypothesis here: the bound pays the *actual* log peak.
 It only yields a uniform inverse asymptotic if that penalty is controlled. -/
@@ -60,7 +60,7 @@ theorem canonical_price (P : Measure (RegularPath X)) [IsProbabilityMeasure P]
     Q.map (readWindow id (-L) (L + R)) = P.map (readWindow b (-L) (L + R) ∘ Subtype.val) := by
     dsimp only [Q];
     rw [Measure.map_map (readWindow_meas ..) (tint_meas b),
-      Measure.map_map ((readWindow_meas ..).comp (tint_meas b)) measurable_subtype_coe];
+      Measure.map_map ((readWindow_meas ..).comp (tint_meas b)) measurable_subtypeVal];
     rfl
   rw [← eq] at tv
   have join (l r : ℝ) (h : futureTiming C b (P.map Subtype.val) k u v z R l r) :=
@@ -98,7 +98,7 @@ theorem canonical_inverse (P : Measure (RegularPath X)) [IsProbabilityMeasure P]
     Q.map (readWindow id (-L) (L + R)) = P.map (readWindow b (-L) (L + R) ∘ Subtype.val) := by
     dsimp only [Q];
     rw [Measure.map_map (readWindow_meas ..) (tint_meas b),
-      Measure.map_map ((readWindow_meas ..).comp (tint_meas b)) measurable_subtype_coe];
+      Measure.map_map ((readWindow_meas ..).comp (tint_meas b)) measurable_subtypeVal];
     rfl
   rw [← eq] at tv
   have join (l r : ℝ) (h : futureTiming C b (P.map Subtype.val) k u v z R l r) :=

@@ -77,9 +77,9 @@ theorem through_cap (k c hc W E n) (h : Tape (Reg k)) :
   · simp [trunc,Window.value,early,nextValue]
   · have late := lt_of_not_ge early
     have remains (z : Marked (Reg k)) : W<(advance Prod.fst (h,z)).1 :=
-      lt_of_lt_of_le late (le_add_of_nonneg_right z.2.2)
+      lt_of_lt_of_le late (le_add_of_nonneg_right z.2.val_nonneg)
     have eq (z : Marked (Reg k)) : clip W (advance Prod.fst (h,z))=clip W h := by
-      funext t;exact ite_eq_right (not_le.mpr (t.2.2.trans_lt late))
+      funext t;exact ite_eq_right (not_le.mpr (t.property.2.trans_lt late))
     have same (z : Marked (Reg k)) : trunc k c hc W E n (advance Prod.fst (h,z))=gate W E h := by
       rw [late_value _ _ _ _ _ _ _ (remains z)]
       classical

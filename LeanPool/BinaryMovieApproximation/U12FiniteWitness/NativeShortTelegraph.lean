@@ -71,10 +71,17 @@ private theorem clipped_crossing_law (k c hc) (W : ℝ) (short : W ≤ lo c) :
   rw [Measure.infinitePi_map_pi _ (fun i : Ix => clipSite_meas W i.1)]
   apply Measure.eq_infinitePi
   intro I E mE
-  let D (i : Ix) := clipSite W i.1 ⁻¹' E i
-  have mD i : MeasurableSet (D i) := (clipSite_meas _ _) (mE i)
-  have pre : clipArray W ⁻¹' ((I:Set Ix).pi E)=(I:Set Ix).pi D := rfl
-  rw [Measure.map_apply (clipArray_meas W) (.pi I.countable_toSet (fun i _ => mE i)),pre,
+  let D (i : Ix) := if i ∈ I then clipSite W i.1 ⁻¹' E i else univ
+  have d (i : Ix) (hi : i ∈ I) : D i = clipSite W i.1 ⁻¹' E i := ite_eq_left hi
+  have mD i : MeasurableSet (D i) := by
+    by_cases hi : i ∈ I
+    · rw [d i hi]
+      exact (clipSite_meas _ _) (mE i hi)
+    · simp [D, hi]
+  have pre : clipArray W ⁻¹' ((I:Set Ix).pi E)=(I:Set Ix).pi D := by
+    change (I : Set Ix).pi (fun i => clipSite W i.1 ⁻¹' E i) = _
+    exact Set.pi_congr rfl (fun i hi => (d i hi).symm)
+  rw [Measure.map_apply (clipArray_meas W) (.pi I.countable_toSet mE),pre,
       indexed_rectangle k c hc I D (fun i _=>mD i)]
   let A := I.filter (fun i=>i.1=false)
   let B := I.filter (fun i=>i.1=true)
@@ -90,7 +97,9 @@ private theorem clipped_crossing_law (k c hc) (W : ℝ) (short : W ≤ lo c) :
     obtain ⟨b,j⟩ := i
     have e : b=true := (Finset.mem_filter.mp hi).2
     subst b
-    simpa only [siteLaw,Measure.map_apply (censor_meas W) (mE (true,j)),D,clipSite,ite_true] using
+    have mem : (true, j) ∈ I := (Finset.mem_filter.mp hi).1
+    simpa only [siteLaw, Measure.map_apply (censor_meas W) (mE (true, j) mem), d _ mem,
+      clipSite, ite_true] using
       congrArg (fun m : Measure ℝ≥0 => m (E (true,j))) (clipped_B k c hc W short (mark k w
         (true,j)))
   have e (w : Env k) : (∏ i ∈ I,siteLaw k c hc w i (D i))=
@@ -112,7 +121,8 @@ private theorem clipped_crossing_law (k c hc) (W : ℝ) (short : W ≤ lo c) :
   simp_rw [e]
   rw [lintegral_mul_const _ mA,←indexed_rectangle k c hc A D (fun i _=>mD i),
     low_order_rectangle k c hc A (Or.inl onlyA) D mD,←Finset.prod_union ab,cov]
-  exact Finset.prod_congr rfl (fun i _=>(Measure.map_apply (clipSite_meas W i.1) (mE i)).symm)
+  exact Finset.prod_congr rfl (fun i hi => by
+    rw [d i hi, Measure.map_apply (clipSite_meas W i.1) (mE i hi)])
 
 private def clipBlock (W : ℝ) (b : Bool) (n : ℕ) (v : Block n) : Block n :=
   fun i=>clipSite W (on b (i.val:ℤ)) (v i)
@@ -141,7 +151,7 @@ private theorem clip_story (W : ℝ) (hW : 0 ≤ W) (b : Bool) (n : ℕ) (v : Bl
     change 0≤p.1+(d:ℝ) ∧ 0≤q.1+(D:ℝ) ∧
       (p.1+(d:ℝ)=q.1+(D:ℝ) ∨ W<p.1+(d:ℝ) ∧ W<q.1+(D:ℝ)) ∧
       ∀ t≤W, (if p.1≤t then col else p.2.2 t)=(if q.1≤t then col else q.2.2 t)
-    refine ⟨add_nonneg hp d.2,add_nonneg hq D.2,?_,?_⟩
+    refine ⟨add_nonneg hp d.val_nonneg,add_nonneg hq D.val_nonneg,?_,?_⟩
     · rcases he with eq|⟨wp,wq⟩
       · by_cases de : (d:ℝ)≤W
         · left
@@ -158,7 +168,8 @@ private theorem clip_story (W : ℝ) (hW : 0 ≤ W) (b : Bool) (n : ℕ) (v : Bl
             have dd : D=d := by simp [D,clipSite,hc]
             rw [dd,show p.1=q.1 from eq]
       · right
-        exact ⟨wp.trans_le (le_add_of_nonneg_right d.2),wq.trans_le (le_add_of_nonneg_right D.2)⟩
+        exact ⟨wp.trans_le (le_add_of_nonneg_right d.val_nonneg),
+          wq.trans_le (le_add_of_nonneg_right D.val_nonneg)⟩
     · intro t tW
       rcases he with eq|⟨wp,wq⟩
       · rw [show p.1=q.1 from eq]
@@ -173,7 +184,7 @@ private theorem clip_reward (W : ℝ) (hW : 0 ≤ W) (b : Bool) (n : ℕ)
     reward b n W E (v,s)=reward b n W E (clipBlock W b n v,s) := by
   obtain ⟨_,_,he,paint⟩ := clip_story W hW b n v s hs
   have pe : clip W (story b n v s)=clip W (story b n (clipBlock W b n v) s) := by
-    funext t;exact paint t t.2.2
+    funext t;exact paint t t.property.2
   classical
   change (if (story b n v s).1≤W then 0 else if clip W (story b n v s)∈E then 1 else 0)=
     (if (story b n (clipBlock W b n v) s).1≤W then 0
@@ -192,7 +203,7 @@ private theorem story_late (W : ℝ) (b : Bool) (n : ℕ) (v : Block n) (s : ℝ
     obtain ⟨hp, ht⟩ := ih (Fin.init v)
     change W<p.1+(v (Fin.last (n+1)):ℝ) ∧
       ∀ t≤W, (if p.1≤t then on b (n+1:ℕ) else p.2.2 t)=b
-    refine ⟨hp.trans_le (le_add_of_nonneg_right (v (Fin.last (n+1))).2),?_⟩
+    refine ⟨hp.trans_le (le_add_of_nonneg_right (v (Fin.last (n+1))).val_nonneg),?_⟩
     intro t h;rw [ite_eq_right (not_le.mpr (h.trans_lt hp))];exact ht t h
 
 private def flatPay (W : ℝ) (b : Bool) (E : Set (Icc 0 W → Bool)) : ℝ≥0∞ :=
@@ -203,7 +214,7 @@ private theorem late_reward (W : ℝ) (b : Bool) (n : ℕ) (E : Set (Icc 0 W →
     reward b n W E (v,s)=flatPay W b E := by
   obtain ⟨h,p⟩ := story_late W b n v s hs
   have eq : clip W (story b n v s)=fun _=>b := by
-    funext t;exact p t t.2.2
+    funext t;exact p t t.property.2
   classical
   change (if (story b n v s).1≤W then 0 else if clip W (story b n v s)∈E then 1 else 0)=
     (if (fun _=>b)∈E then 1 else 0)
@@ -303,10 +314,13 @@ private theorem center_independent (b : Bool) :
       rw [e];exact h j hj
     · intro h j hj
       exact (e j) ▸ h (Q j) (Finset.mem_map.mpr ⟨j,hj,rfl⟩)
-  have mT i : MeasurableSet (T i) := by
-    unfold T;split <;> first | exact mE _ | exact MeasurableSet.univ
-  rw [Measure.map_apply (center_meas b) (.pi I.countable_toSet (fun i _=>mE i)),pre,
-    Measure.infinitePi_pi _ (fun i _=>mT i),Finset.prod_map]
+  have mT : ∀ i ∈ I.map Q, MeasurableSet (T i) := by
+    intro i hi
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_map.mp hi
+    rw [e]
+    exact mE j hj
+  rw [Measure.map_apply (center_meas b) (.pi I.countable_toSet mE), pre,
+    Measure.infinitePi_pi _ mT, Finset.prod_map]
   exact Finset.prod_congr rfl (fun i _=>congrArg expLaw (e i))
 
 private theorem clipped_blocks (k c hc) (W : ℝ) (short : W ≤ lo c) (b : Bool) (n : ℕ) :
@@ -434,7 +448,7 @@ private theorem reference_good : ∀ᵐ v ∂independentCross,good v := by
   have cf (v : Lengths) (L : ∀ N : ℕ,∃ n : ℕ,N≤n ∧ (1/2:ℝ≥0)≤v n) (B : ℝ) :
       ∃ n : ℕ,B<edge v n := by
     by_contra! bounded
-    have summ := summable_of_sum_range_le (f:=fun n : ℕ => (v n:ℝ)) (fun n => (v n).2)
+    have summ := summable_of_sum_range_le (f:=fun n : ℕ => (v n:ℝ)) (fun n => (v n).val_nonneg)
       (fun n => (bounded n : edge v n≤B))
     obtain ⟨N,hN⟩ := eventually_atTop.mp (summ.tendsto_atTop_zero.eventually_lt_const
       (by norm_num : (0:ℝ)<1/2))
@@ -542,7 +556,7 @@ private theorem reference_capped (b : Bool) (n : ℕ) (W : ℝ)
   · have hl : W+p.2<edge p.1 (n+1:ℕ) := later
     have e : clip W (story b n (first n p.1)
       ((p.1 0:ℝ)-p.2))=restrictFilm W (paintAt true b p) := by
-      ext t;exact story_paints b n h p.2 hi.1.le t t.2.1 (by linarith [t.2.2])
+      ext t;exact story_paints b n h p.2 hi.1.le t t.property.1 (by linarith [t.property.2])
     have late : ¬edge p.1 (n+1:ℕ)-p.2≤W := by linarith
     simp only [reward,story_clock,ite_eq_right late]
     by_cases ev : restrictFilm W (paintAt true b p)∈E <;>

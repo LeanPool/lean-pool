@@ -113,7 +113,7 @@ def meshStop (a : ℝ) : List (ℝ≥0×Bool)→ℝ
 theorem mesh_forward (a : ℝ) (ls : List (ℝ≥0 × Bool)) : a≤meshStop a ls := by
   induction ls generalizing a with
   | nil => rfl
-  | cons d ls ih => exact (le_add_of_nonneg_right d.1.2).trans (ih _)
+  | cons d ls ih => exact (le_add_of_nonneg_right d.1.val_nonneg).trans (ih _)
 /-- Integrate over successive mesh intervals and concatenate the resulting routes. -/
 def partitionInt (n : ℕ) (a : ℝ) : List (ℝ≥0×Bool)→(Route W→ℝ≥0∞)→ℝ≥0∞
   | [],F => F []
@@ -128,7 +128,7 @@ theorem partitions_sandwich (n : ℕ) (a : ℝ) (ls : List (ℝ≥0 × Bool)) (F
   | cons d ls ih =>
     let h := a+d.1
     let b := meshStop h ls
-    have lo : a≤h := le_add_of_nonneg_right d.1.2
+    have lo : a≤h := le_add_of_nonneg_right d.1.val_nonneg
     have hi : h≤b := mesh_forward ..
     constructor
     · exact ((two_cap_bounds n n a h b lo hi F).1 le_rfl).trans

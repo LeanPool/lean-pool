@@ -71,7 +71,7 @@ def scanAt (n : ℕ) (a b : ℤ) (i : ℕ) (f : Film) : ℝ := gridTime n (scanR
 open scoped Classical in
 /-- Boolean state at the indexed actual jump time, with false as the out-of-range default. -/
 def physicalAfter (a b : ℤ) (i : ℕ) (f : Film) : Bool :=
-  if i<physicalN a b f then f.1 (physicalAt a b i f) else false
+  if i<physicalN a b f then f.val (physicalAt a b i f) else false
 open scoped Classical in
 /-- Sampled state at the indexed detected change, with false as the out-of-range default. -/
 def scanAfter (n : ℕ) (a b : ℤ) (i : ℕ) (f : Film) : Bool :=

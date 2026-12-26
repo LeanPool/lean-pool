@@ -33,10 +33,10 @@ omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem jump_locally_isolated (f : RegularPath X) (x e : X) (t : ℝ) :
     ∃ a b, t∈Ioo a b ∧ ∀ s∈Ioo a b,Jump f x e s→s=t := by
-  obtain ⟨⟨b,tb,br⟩,a,at',y,al⟩:=f.2 t
+  obtain ⟨⟨b,tb,br⟩,a,at',y,al⟩:=f.property t
   refine ⟨a,b,⟨at',tb⟩,?_⟩
   intro s hs js
-  have bad (L : ℝ) (Ls : L<s) (v : X) (con : ∀ u,L<u→u<s→f.1 u=v) (ev : f.1 s=v) : False := by
+  have bad (L : ℝ) (Ls : L<s) (v : X) (con : ∀ u,L<u→u<s→f.val u=v) (ev : f.val s=v) : False := by
     obtain ⟨ne,es,l,lt,pre⟩ := js
     let p := (max L l+s)/2
     have hs0 : max L l<s := max_lt Ls lt
@@ -47,7 +47,7 @@ theorem jump_locally_isolated (f : RegularPath X) (x e : X) (t : ℝ) :
   rcases lt_trichotomy s t with h|h|h
   · exact (bad a hs.1 y (fun u au us=>al u au (us.trans h)) (al s hs.1 h)).elim
   · exact h
-  · exact (bad t h (f.1 t) (fun u tu us=>br u tu.le (us.trans hs.2)) (br s h.le hs.2)).elim
+  · exact (bad t h (f.val t) (fun u tu us=>br u tu.le (us.trans hs.2)) (br s h.le hs.2)).elim
 
 open scoped Classical in
 omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in

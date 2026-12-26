@@ -28,31 +28,31 @@ local instance : MetricSpace Film := nativeMetric
 local instance : TopologicalSpace Film := nativeTopology
 
 /-- Films that take the specified Boolean value throughout the open interval. -/
-def flatOn (a b : ℝ) (u : Bool) : Set Film := {f | ∀ t∈Ioo a b,f.1 t=u}
+def flatOn (a b : ℝ) (u : Bool) : Set Film := {f | ∀ t∈Ioo a b,f.val t=u}
 
 theorem flatOn_closed (a b : ℝ) (u : Bool) : IsClosed (flatOn a b u) := by
   rw [←isOpen_compl_iff]
   apply isOpen_iff_mem_nhds.mpr
   intro f nf
-  change ¬∀ t∈Ioo a b,f.1 t=u at nf
+  change ¬∀ t∈Ioo a b,f.val t=u at nf
   push Not at nf
   obtain ⟨t,tm,tne⟩:=nf
-  obtain ⟨⟨r,tr,fr⟩,_⟩:=f.2 t
+  obtain ⟨⟨r,tr,fr⟩,_⟩:=f.property t
   obtain ⟨x,xm,xno⟩:=no_break_between f (lt_min tr tm.2)
-  have neq : f.1 x≠u := (fr x xm.1.le (xm.2.trans_le (min_le_left ..))) ▸ tne
+  have neq : f.val x≠u := (fr x xm.1.le (xm.2.trans_le (min_le_left ..))) ▸ tne
   have cl := eval_locally_constant native_clock_chart f x xno
   exact cl.mono fun g gg hg=>neq (gg.symm.trans (hg x ⟨tm.1.trans xm.1,
     xm.2.trans_le (min_le_right ..)⟩))
 
 theorem evalSet_borel (t : ℝ) (u : Bool) :
-    @MeasurableSet Film (borel Film) {f | f.1 t=u} := by
+    @MeasurableSet Film (borel Film) {f | f.val t=u} := by
   let : MeasurableSpace Film := borel Film
   let : BorelSpace Film := ⟨rfl⟩
   let b (n : ℕ) : ℝ := t+1/(n+1)
   have p (n : ℕ) : t<b n := by exact lt_add_of_pos_right _ (one_div_pos.mpr (by positivity))
-  have e : {f : Film | f.1 t=u}=⋃ n : ℕ,flatOn t (b n) u := by
+  have e : {f : Film | f.val t=u}=⋃ n : ℕ,flatOn t (b n) u := by
     ext f
-    obtain ⟨⟨r,tr,fr⟩,_⟩:=f.2 t
+    obtain ⟨⟨r,tr,fr⟩,_⟩:=f.property t
     constructor
     · intro ft
       obtain ⟨n,hn⟩:=exists_nat_one_div_lt (sub_pos.mpr tr)
@@ -118,7 +118,7 @@ theorem j1_borel_words (Vₙ : ℕ → NativeBorelProbability) (V : NativeBorelP
     WordConverges (fun n=>(measuredCoordinates (Vₙ n):Measure Film).map (sample h))
       ((measuredCoordinates V:Measure Film).map (sample h)) := by
   intro A a
-  let E : Set Film := {f | ∀ j : A,f.1 ((j:ℝ)*h)=a j}
+  let E : Set Film := {f | ∀ j : A,f.val ((j:ℝ)*h)=a j}
   let W : Set GridWord := {g | ∀ j : A,g j=a j}
   have raw : MeasurableSet W := by
     dsimp only [W]
@@ -141,7 +141,7 @@ theorem j1_borel_words (Vₙ : ℕ → NativeBorelProbability) (V : NativeBorelP
   have bound : frontier E⊆⋃ j : A,breakAt ((j:ℝ)*h) := by
     intro f ff
     by_contra ne
-    have eq : ∀ᶠ g in 𝓝 f,∀ j : A,g.1 ((j:ℝ)*h)=f.1 ((j:ℝ)*h) :=
+    have eq : ∀ᶠ g in 𝓝 f,∀ j : A,g.val ((j:ℝ)*h)=f.val ((j:ℝ)*h) :=
       Filter.eventually_all.mpr (fun j=>eval_locally_constant native_clock_chart f _
         (fun here=>ne (mem_iUnion.mpr ⟨j,here⟩)))
     by_cases mem : f∈E
@@ -186,7 +186,7 @@ theorem original_j1_borel_overlap {I : Type*} {S : I → ℕ → Type*}
       r k cost.toReal := by
   let Praw (i : I) (n : ℕ) := (P i n).map Subtype.val
   let _ (i : I) (n : ℕ) : IsProbabilityMeasure (Praw i n) :=
-    (Measure.isProbabilityMeasure_map_iff measurable_subtype_coe.aemeasurable).mpr inferInstance
+    (Measure.isProbabilityMeasure_map_iff measurable_subtypeVal.aemeasurable).mpr inferInstance
   have wc (i : I) (j : ℕ) :
       WordConverges (fun n=>(Praw i n).map (rivalGridWord (b i n) (mesh j)))
         ((measuredCoordinates V:Measure Film).map (sample (mesh j))) := by

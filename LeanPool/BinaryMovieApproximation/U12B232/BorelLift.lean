@@ -49,7 +49,7 @@ def liftCanonical (P : ProbabilityMeasure Film) : NativeBorelProbability := by
     let m : MeasurableSpace Film := inferInstance
     let : MeasurableSpace Film := borel Film
     have q := @Measurable.aemeasurable Film Film m (borel Film) id P identity_to_borel
-    exact (@Measure.isProbabilityMeasure_map_iff Film Film m (borel Film) P id q).mpr P.2
+    exact (@Measure.isProbabilityMeasure_map_iff Film Film m (borel Film) P id q).mpr P.property
   exact ⟨out,p⟩
 
 theorem liftCanonical_apply (P : ProbabilityMeasure Film) {E : Set Film}

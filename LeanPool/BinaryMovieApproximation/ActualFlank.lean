@@ -55,8 +55,8 @@ Proof pins the remainder at the true right-continuous exiting state. -/
 theorem literal_blockClock (n : ℕ) (d : X → Bool) (f : RegularPath X)
     (h : wholeMovie f ∈ colorStop d n) :
     let s := (blockClock n (wholeMovie f)).1
-    0≤s ∧ (0<s ↔ 0<n) ∧ d (f.1 s)=false ∧
-      (∀ t ∈ Ico 0 s,d (f.1 t)=true) ∧
+    0≤s ∧ (0<s ↔ 0<n) ∧ d (f.val s)=false ∧
+      (∀ t ∈ Ico 0 s,d (f.val t)=true) ∧
       (blockClock n (wholeMovie f)).2=wholeMovie (timeShift s f) := by
   induction n generalizing f with
   | zero =>
@@ -64,14 +64,15 @@ theorem literal_blockClock (n : ℕ) (d : X → Bool) (f : RegularPath X)
     exact ⟨h,fun _ ht=>(lt_irrefl _ (ht.1.trans_lt ht.2)).elim,
       congrArg wholeMovie (U12B182.timeShift_zero f).symm⟩
   | succ n ih =>
-    change d (f.1 0)=true ∧ 0<(step (wholeMovie f)).1 ∧ (step (wholeMovie f)).2.2∈colorStop d n at h
+    change d (f.val 0)=true ∧ 0<(step (wholeMovie f)).1 ∧
+      (step (wholeMovie f)).2.2∈colorStop d n at h
     obtain ⟨t,j,first,read⟩:=step_native_of_pos f h.2.1
     have hs := h.2.2
     rw [read] at hs
     obtain ⟨s0,_,sc,pre,tail⟩:=ih (timeShift t f) hs
     let s := (blockClock n (wholeMovie (timeShift t f))).1
     change 0≤s at s0
-    change d (f.1 (s+t))=false at sc
+    change d (f.val (s+t))=false at sc
     have ts : 0<t+s := add_pos_of_pos_of_nonneg first.1.1 s0
     simp only [blockClock,read,wholeAfter]
     refine ⟨ts.le,iff_of_true ts (Nat.succ_pos _),by simpa [add_comm] using sc,?_,?_⟩
@@ -84,7 +85,7 @@ theorem literal_blockClock (n : ℕ) (d : X → Bool) (f : RegularPath X)
       · have z:=pre (u-t) ⟨sub_nonneg.mpr (le_of_not_gt early),by
           have uu : u<t+s := hu.2
           linarith⟩
-        change d (f.1 (u-t+t))=true at z
+        change d (f.val (u-t+t))=true at z
         simpa using z
     · rw [tail,U12B182.timeShift_add]
 
@@ -94,19 +95,19 @@ theorem anchored_blockClock (n : ℕ) (d : X → Bool) (f : RegularPath X) (a : 
     (entrance : Jump f x e a) (h : extendZero e (postRay a f) ∈ colorStop d n) :
     let z := extendZero e (postRay a f)
     let s := (blockClock n z).1
-    0≤s ∧ (0<s ↔ 0<n) ∧ d (f.1 (a+s))=false ∧
-      (∀ u∈Ico a (a+s),d (f.1 u)=true) ∧
+    0≤s ∧ (0<s ↔ 0<n) ∧ d (f.val (a+s))=false ∧
+      (∀ u∈Ico a (a+s),d (f.val u)=true) ∧
       (blockClock n z).2=wholeMovie (timeShift (a+s) f) := by
   rw [C195.RawStopped.postRay_extend_actual f a e entrance.2.1] at h ⊢
   obtain ⟨p,q,endc,pre,tail⟩:=literal_blockClock n d (timeShift a f) h
   dsimp only
   change 0≤(blockClock n (wholeMovie (timeShift a f))).1 at p
   let s := (blockClock n (wholeMovie (timeShift a f))).1
-  change d (f.1 (s+a))=false at endc
+  change d (f.val (s+a))=false at endc
   exact ⟨p,q,by rw [add_comm a s];exact endc,
     fun u hu=>by
       have hh := pre (u-a) ⟨sub_nonneg.mpr hu.1,by have uu : u<a+s := hu.2;linarith⟩
-      change d (f.1 (u-a+a))=true at hh
+      change d (f.val (u-a+a))=true at hh
       simpa using hh,
     by rw [tail,U12B182.timeShift_add]⟩
 
@@ -196,7 +197,7 @@ omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X
 theorem leftFlank_literal (d : X → Bool) (k : ℕ) (u v z T : ℝ) (closed : Bool)
     (hT : 0 ≤ T) (f : RegularPath X) (a : ℝ) :
     pastRay a f∈leftFlank d k u v z T closed ↔
-      hits T (fun t=>d (f.1 (a-t))) 0 false (exteriorWord u v z closed k) := by
+      hits T (fun t=>d (f.val (a-t))) 0 false (exteriorWord u v z closed k) := by
   apply hits_local _ _ hT
   intro t t0 ht
   simp [outwardPast,t0,pastRay,sub_eq_add_neg,add_comm]
@@ -205,38 +206,38 @@ omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X
 theorem rightFlank_literal (d : X → Bool) (k : ℕ) (u v z T : ℝ) (closed : Bool)
     (hT : 0 ≤ T) (f : RegularPath X) (a : ℝ) :
     wholeMovie (timeShift a f)∈rightFlank d k u v z T closed ↔
-      hits T (fun t=>d (f.1 (a+t))) 0 false (exteriorWord u v z closed k) := by
+      hits T (fun t=>d (f.val (a+t))) 0 false (exteriorWord u v z closed k) := by
   apply hits_local _ _ hT
   intro t t0 ht
   unfold outwardFuture
   rw [dite_eq_left t0.le]
-  change d (f.1 (t+a))=d (f.1 (a+t))
+  change d (f.val (t+a))=d (f.val (a+t))
   rw [add_comm]
 
 omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem right_obs (d : X → Bool) (f : RegularPath X) (t : ℝ) :
-    ∃ r>t,∀ s,t≤s→s<r→d (f.1 s)=d (f.1 t) := by
-  obtain ⟨r,tr,h⟩:=(f.2 t).1
+    ∃ r>t,∀ s,t≤s→s<r→d (f.val s)=d (f.val t) := by
+  obtain ⟨r,tr,h⟩:=(f.property t).1
   exact ⟨r,tr,fun s hs hsr=>congrArg d (h s hs hsr)⟩
 
 omit [Fintype X] in
 omit [DecidableEq X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem clipped_color_exit [Finite X] (d : X → Bool) (f : RegularPath X) {T s : ℝ}
-    (hT : 0 ≤ T) (s0 : 0 < s) (exit : d (f.1 s) = false)
-    (before : ∀ t ∈ Ico 0 s, d (f.1 t) = true) :
+    (hT : 0 ≤ T) (s0 : 0 < s) (exit : d (f.val s) = false)
+    (before : ∀ t ∈ Ico 0 s, d (f.val t) = true) :
     seek T 0 (observeReg d f) false=min T s := by
   let : Fintype X := Fintype.ofFinite X
   obtain ⟨r,sr,after⟩:=right_obs d f s
   have h := seek_step (m:=observeReg d f) (b:=false) hT (show (0:ℝ)≤0 from le_rfl) s0 sr
-    (fun t t0 ts=>by change d (f.1 t) ≠ false; rw [before t ⟨t0.le,ts⟩]; decide)
-    (fun t st tr=>by change d (f.1 t)=false; exact (after t st.le tr).trans exit)
+    (fun t t0 ts=>by change d (f.val t) ≠ false; rw [before t ⟨t0.le,ts⟩]; decide)
+    (fun t st tr=>by change d (f.val t)=false; exact (after t st.le tr).trans exit)
   rwa [min_eq_right hT] at h
 
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem cap_default (d : X → Bool) (f : RegularPath X) (T : ℝ)
-    (stay : ∀ t ≥ 0, d (f.1 t) = true) :
+    (stay : ∀ t ≥ 0, d (f.val t) = true) :
     seek T 0 (observeReg d f) false=T := by
   have equal (q : ℚ) : probe T 0 (observeReg d f) false q=T := by
     unfold probe
@@ -253,7 +254,7 @@ omit [MeasurableSpace X] in
 the union of microscopic stopped-clock strata with the same duration.
 A center with only a clipped or absent exit cannot pass the test. -/
 theorem observed_center_bin (d : X → Bool) (f : RegularPath X)
-    (b : d (f.1 0) = true) {T l r : ℝ} (hT : 0 ≤ T) :
+    (b : d (f.val 0) = true) {T l r : ℝ} (hT : 0 ≤ T) :
     (seek T 0 (observeReg d f) false<T ∧ seek T 0 (observeReg d f) false∈Ioc l r) ↔
     ∃ n : ℕ,wholeMovie f∈colorStop d n ∧
       (blockClock n (wholeMovie f)).1<T ∧ (blockClock n (wholeMovie f)).1∈Ioc l r := by
@@ -261,7 +262,7 @@ theorem observed_center_bin (d : X → Bool) (f : RegularPath X)
   · obtain ⟨n,hn⟩:=mem_iUnion.mp h
     have p : n≠0 := by
       rintro rfl
-      change d (f.1 0)=false at hn
+      change d (f.val 0)=false at hn
       simp_all
     let s := (blockClock n (wholeMovie f)).1
     obtain ⟨_,sp,exit,pre,_⟩:=literal_blockClock n d f hn
@@ -308,7 +309,7 @@ omit [MeasurableSpace X] in
 mark on the central clock conditional on the stopped ray+itinerary. The
 outward left selector is at entrance; the right one at the real exit. -/
 theorem centeredGate_exact (d : X → Bool) (k : ℕ) (u v z T H l r : ℝ) (closed : Bool)
-    (hH : 0 ≤ H) (f : RegularPath X) (b : d (f.1 0) = true) :
+    (hH : 0 ≤ H) (f : RegularPath X) (b : d (f.val 0) = true) :
     centeredGate d k u v z T H l r closed f ↔
     pastRay 0 f∈leftFlank d k u v z T closed ∧
     ∃ n : ℕ,wholeMovie f∈colorStop d n ∧
@@ -324,7 +325,7 @@ theorem centeredGate_exact (d : X → Bool) (k : ℕ) (u v z T H l r : ℝ) (clo
       s=(blockClock n (wholeMovie f)).1 := by
     have p : n≠0 := by
       rintro rfl
-      change d (f.1 0)=false at hn
+      change d (f.val 0)=false at hn
       simp_all
     obtain ⟨_,sp,exit,pre,_⟩:=literal_blockClock n d f hn
     exact (clipped_color_exit d f hH (sp.mpr
@@ -375,11 +376,11 @@ theorem centered_to_palm (d : X → Bool) (k : ℕ) (u v z T H l r : ℝ) (close
     (stepIn : Jump f x e a) (arrived : d e = true) :
     centeredGate d k u v z T H l r closed (timeShift a f) ↔
       bothRay a f∈palmBin d e k u v z T H l r closed := by
-  have pin : d ((timeShift a f).1 0)=true := by simpa [timeShift,translatePath,stepIn.2.1]
+  have pin : d ((timeShift a f).val 0)=true := by simpa [timeShift,translatePath,stepIn.2.1]
   rw [centeredGate_exact d k u v z T H l r closed hH _ pin]
   have pp : pastRay 0 (timeShift a f)=pastRay a f := by
     funext q
-    change f.1 ((q.val+0)+a)=f.1 (q.val+a)
+    change f.val ((q.val+0)+a)=f.val (q.val+a)
     rw [add_zero]
   rw [pp]
   simp only [palmBin,centerPostBin,bothRay,mem_prod,mem_preimage,
@@ -405,18 +406,18 @@ omit [MeasurableSpace X] in
 theorem fixed_window_projection (d : X → Bool) (k : ℕ) (u v z T H l r W a : ℝ) (closed : Bool)
     (hT : 0 ≤ T) (hH : 0 ≤ H) (left : T ≤ a) (centerRoom : a + H ≤ W) (flankRoom : a + r + T ≤ W)
     (f : RegularPath X) (x e : X) (in' : Jump f x e a) (arrived : d e = true) :
-    fixedCenterBin W a (readWindow d 0 W f.1) k u v z T H l r closed ↔
+    fixedCenterBin W a (readWindow d 0 W f.val) k u v z T H l r closed ↔
       bothRay a f∈palmBin d e k u v z T H l r closed := by
   have eq (t : ℝ) (t0 : 0≤t) (tW : t≤W) :
-      movieView W (readWindow d 0 W f.1) t=d (f.1 t) := by
+      movieView W (readWindow d 0 W f.val) t=d (f.val t) := by
     simp [movieView,bandView,readWindow,t0,tW]
-  let g := movieView W (readWindow d 0 W f.1)
-  change ∀ t, 0≤t → t≤W → g t=d (f.1 t) at eq
+  let g := movieView W (readWindow d 0 W f.val)
+  change ∀ t, 0≤t → t≤W → g t=d (f.val t) at eq
   have equality : seek H 0 (fun t=>g (a+t)) false=seek H 0 (observeReg d
     (timeShift a f)) false := by
     apply seek_region
     intro t t0 tH
-    change g (a+t)=d (f.1 (t+a))
+    change g (a+t)=d (f.val (t+a))
     rw [eq _ (by linarith) (by linarith),add_comm]
   let s := seek H 0 (observeReg d (timeShift a f)) false
   have ls : pastRay 0 (timeShift a f)∈leftFlank d k u v z T closed ↔
@@ -424,9 +425,9 @@ theorem fixed_window_projection (d : X → Bool) (k : ℕ) (u v z T H l r W a : 
     rw [leftFlank_literal d k u v z T closed hT (timeShift a f) 0]
     apply hits_local _ _ hT
     intro t t0 tT
-    change d (f.1 (0-t+a))=g (a-t)
+    change d (f.val (0-t+a))=g (a-t)
     rw [eq _ (by linarith) (by linarith)]
-    exact congrArg (d ∘ f.1) (by ring)
+    exact congrArg (d ∘ f.val) (by ring)
   have rs (rbound : s∈Ioc l r) : wholeMovie (timeShift s
     (timeShift a f))∈rightFlank d k u v z T closed ↔
       hits T (fun t=>g (a+s+t)) 0 false (exteriorWord u v z closed k) := by
@@ -434,9 +435,9 @@ theorem fixed_window_projection (d : X → Bool) (k : ℕ) (u v z T H l r W a : 
     apply hits_local _ _ hT
     intro t t0 tT
     have s0 : 0≤s := seek_floor H 0 hH (observeReg d (timeShift a f)) false
-    change d (f.1 (s+t+a))=g (a+s+t)
+    change d (f.val (s+t+a))=g (a+s+t)
     rw [eq _ (by linarith) (by linarith [rbound.2])]
-    exact congrArg (d ∘ f.1) (by ring)
+    exact congrArg (d ∘ f.val) (by ring)
   rw [←centered_to_palm d k u v z T H l r closed hH f a x e in' arrived]
   change (hits T (fun t=>g (a-t)) 0 false (exteriorWord u v z closed k) ∧
     seek H 0 (fun t=>g (a+t)) false<H ∧ seek H 0 (fun t=>g (a+t)) false∈Ioc l r ∧
@@ -464,9 +465,9 @@ theorem manuscript_short_window_bins (d : X → Bool) (k : ℕ)
     let L:=reach k v z
     let W':=2*L+u+b+w-w/2
     let H:=b+w/2+L
-    (fixedCenterBin W' a (readWindow d 0 W' f.1) k u v z L H (b-s) b closed ↔
+    (fixedCenterBin W' a (readWindow d 0 W' f.val) k u v z L H (b-s) b closed ↔
       bothRay a f∈palmBin d e k u v z L H (b-s) b closed) ∧
-    (fixedCenterBin W' a (readWindow d 0 W' f.1) k u v z L H b (b+s) closed ↔
+    (fixedCenterBin W' a (readWindow d 0 W' f.val) k u v z L H b (b+s) closed ↔
       bothRay a f∈palmBin d e k u v z L H b (b+s) closed) := by
   intro L W' H
   change 0<L at hL
@@ -486,7 +487,7 @@ entrances can be separated by at most u. Other microscopic or even
 other visible crossings between the two do not affect the argument. -/
 theorem accepted_centers_separated (d : X → Bool) (f : RegularPath X)
     (k : ℕ) (u v z T : ℝ) (closed : Bool) {a b : ℝ} (ab : a < b)
-    (first : d (f.1 a) = true) (left : pastRay b f ∈ leftFlank d k u v z T closed) :
+    (first : d (f.val a) = true) (left : pastRay b f ∈ leftFlank d k u v z T closed) :
     u<b-a := by
   have form : ∃ tail,exteriorWord u v z closed k=
       (v,if closed then Ioc u v else Ioo u v)::tail := by cases k <;> exact ⟨_,rfl⟩
@@ -504,7 +505,7 @@ theorem accepted_centers_separated (d : X → Bool) (f : RegularPath X)
   obtain ⟨r,hr,rr⟩ := exists_rat_btwn (show max 0
     (b-q)<b-a from max_lt_iff.mpr ⟨sub_pos.mpr ab,by linarith⟩)
   have r0 : 0<(r:ℝ) := (le_max_left _ _).trans_lt hr
-  have d' : d (f.1 (b-(r:ℝ)))=true := (qq _
+  have d' : d (f.val (b-(r:ℝ)))=true := (qq _
     (by linarith) (by linarith [lt_of_le_of_lt (le_max_right 0 (b-q)) hr])).trans first
   have pr : probe T 0 p true r=(r:ℝ) := by
     unfold probe
@@ -529,7 +530,7 @@ omit [MeasurableSpace X] in
 theorem guarded_movie_center_unique [Finite X] (d : X → Bool) (f : RegularPath X)
     (k : ℕ) (u v z T L : ℝ) (closed : Bool) {a b : ℝ}
     (ar : a ∈ Ioc L (L + u)) (br : b ∈ Ioc L (L + u))
-    (aB : d (f.1 a) = true) (bB : d (f.1 b) = true)
+    (aB : d (f.val a) = true) (bB : d (f.val b) = true)
     (aleft : pastRay a f ∈ leftFlank d k u v z T closed)
     (bleft : pastRay b f ∈ leftFlank d k u v z T closed) : a=b := by
   classical

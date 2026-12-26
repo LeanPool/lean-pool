@@ -113,9 +113,9 @@ open scoped Classical in
 omit [DecidableEq X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem germRead_movie (T : ℝ) (x : X) (f : RegularPath X) {u : ℝ} (u0 : 0 ≤ u) (uT : u < T) :
-    germRead T x (u,movie T f)=f.1 u := by
+    germRead T x (u,movie T f)=f.val u := by
   apply germRead_correct
-  obtain ⟨b,ub,stay⟩:=(f.2 u).1
+  obtain ⟨b,ub,stay⟩:=(f.property u).1
   obtain ⟨r,ur,rb⟩:=exists_rat_btwn (lt_min uT ub)
   refine ⟨r,ur,fun q uq qr=>?_⟩
   have qT := (lt_min_iff.mp ((show (q:ℝ)<(r:ℝ) by exact_mod_cast qr).trans rb)).1
@@ -126,9 +126,9 @@ open scoped Classical in
 omit [DecidableEq X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem germRead_splice (T : ℝ) (x : X) (f : RegularPath X) {u s : ℝ} (u0 : 0 ≤ u)
-    (su : s ≤ u) (uT : u < T) : germRead T x (u,spliceMovie T x s f)=f.1 u := by
+    (su : s ≤ u) (uT : u < T) : germRead T x (u,spliceMovie T x s f)=f.val u := by
   apply germRead_correct
-  obtain ⟨b,ub,stay⟩:=(f.2 u).1
+  obtain ⟨b,ub,stay⟩:=(f.property u).1
   obtain ⟨r,ur,rb⟩:=exists_rat_btwn (lt_min uT ub)
   refine ⟨r,ur,fun q uq qr=>?_⟩
   have qT := (lt_min_iff.mp ((show (q:ℝ)<(r:ℝ) by exact_mod_cast qr).trans rb)).1
@@ -170,7 +170,7 @@ theorem readFuture_movie (T L : ℝ) (x : X) (f : RegularPath X) {s : ℝ} (s0 :
     readFuture T L x (s,movie T f)=afterRay L s f := by
   classical
   funext q
-  change germRead T x (s+q.val,movie T f)=f.1 (q.val+s)
+  change germRead T x (s+q.val,movie T f)=f.val (q.val+s)
   rw [germRead_movie T x f (add_nonneg s0 q.property.1)
     ((add_le_add_right q.property.2 s).trans_lt sT),add_comm]
 
@@ -183,7 +183,7 @@ theorem readFuture_splice (T L : ℝ) (x : X) (f : RegularPath X) {s : ℝ} (s0 
     readFuture T L x (s,spliceMovie T x s f)=afterRay L s f := by
   classical
   funext q
-  change germRead T x (s+q.val,spliceMovie T x s f)=f.1 (q.val+s)
+  change germRead T x (s+q.val,spliceMovie T x s f)=f.val (q.val+s)
   rw [germRead_splice T x f (add_nonneg s0 q.property.1) (le_add_of_nonneg_right q.property.1)
     ((add_le_add_right q.property.2 s).trans_lt sT),add_comm]
 

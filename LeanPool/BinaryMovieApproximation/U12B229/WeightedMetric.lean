@@ -27,7 +27,7 @@ open scoped Classical in
 def weight (t : ℝ) : ℝ := Real.pi/2 - |χ t|
 open scoped Classical in
 /-- Encode a true film value by the time-dependent weight and a false value by zero. -/
-def shade (f : Film) (t : ℝ) : ℝ := if f.1 t then weight t else 0
+def shade (f : Film) (t : ℝ) : ℝ := if f.val t then weight t else 0
 
 open scoped Classical in
 theorem weight_pos (t : ℝ) : 0<weight t := by
@@ -151,7 +151,7 @@ theorem weight_diff (s t : ℝ) : |weight s-weight t|≤|χ s-χ t| := by
 
 open scoped Classical in
 theorem distance_clock_color {f g : Film} {c : ℝ ≃o ℝ} {t δ : ℝ}
-    (hc : clockSize f g c < δ) (hw : 2 * δ ≤ weight t) : g.1 (c t)=f.1 t := by
+    (hc : clockSize f g c < δ) (hw : 2 * δ ≤ weight t) : g.val (c t)=f.val t := by
   have A := (le_clockSize f g c t).trans_lt hc
   have B := (le_max_left |χ (c t)-χ t| |shade g (c t)-shade f t|).trans_lt A
   have C := (le_max_right |χ (c t)-χ t| |shade g (c t)-shade f t|).trans_lt A
@@ -159,15 +159,15 @@ theorem distance_clock_color {f g : Film} {c : ℝ ≃o ℝ} {t δ : ℝ}
     have e := (abs_lt.mp ((weight_diff (c t) t).trans_lt B)).1
     linarith
   have p : 0<δ := (clockSize_nonneg f g c).trans_lt hc
-  cases h₁ : f.1 t <;> cases h₂ : g.1 (c t) <;> simp_all only [Bool.false_eq_true,reduceIte,
+  cases h₁ : f.val t <;> cases h₂ : g.val (c t) <;> simp_all only [Bool.false_eq_true,reduceIte,
     Bool.true_eq_false,shade,sub_zero,zero_sub,abs_neg,abs_of_pos (weight_pos _)] <;> linarith
 
 open scoped Classical in
 theorem nativeDist_separates {f g : Film} (z : nativeDist f g = 0) : f=g := by
   apply Subtype.ext
   funext t
-  obtain ⟨⟨b,tb,fb⟩,_⟩:=f.2 t
-  obtain ⟨⟨d,td,gd⟩,_⟩:=g.2 t
+  obtain ⟨⟨b,tb,fb⟩,_⟩:=f.property t
+  obtain ⟨⟨d,td,gd⟩,_⟩:=g.property t
   let u:=(t+min b d)/2
   have tu : t<u := by dsimp [u]; linarith [lt_min tb td]
   have ub : u<b := by dsimp [u]; linarith [min_le_left b d]

@@ -56,7 +56,7 @@ theorem partition_congr (n : ℕ) (a : ℝ) (ls : List (ℝ≥0 × Bool)) (F H :
       ih _ _ _
         (fun r hr =>
           eq (l ++ r)
-            (ordered_append (le_add_of_nonneg_right d.1.2) (mesh_forward ..) l r hl hr))
+            (ordered_append (le_add_of_nonneg_right d.1.val_nonneg) (mesh_forward ..) l r hl hr))
 /-- Read the register by applying updates at or before the specified time. -/
 def readReg (u : W) (t : ℝ) : Route W→W
   | [] => u
@@ -92,7 +92,7 @@ theorem pass_suffix (c : W → Bool) (ls : List (ℝ≥0 × Bool)) (a h z : ℝ)
   induction ls generalizing z with
   | nil => rfl
   | cons d ls ih =>
-    have le : h≤z+d.1 := hz.trans (le_add_of_nonneg_right d.1.2)
+    have le : h≤z+d.1 := hz.trans (le_add_of_nonneg_right d.1.val_nonneg)
     simp [passes,read_append,read_after le l hl,ih _ le]
 omit [Fintype W] in
 theorem pass_cut [Finite W] (c : W → Bool) (a : ℝ) (d : ℝ≥0 × Bool) (ls : List (ℝ≥0 × Bool)) (u : W)

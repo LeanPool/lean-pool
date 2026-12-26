@@ -374,8 +374,8 @@ omit [MeasurableSpace X] in
 color departure, including the held clock that ends there. -/
 theorem color_stop_literal (d : X → Bool) (n : ℕ) (f : RegularPath X)
     (h : wholeMovie f ∈ colorStop d n) :
-    ∃ t : ℝ, 0≤t ∧ (0<t ↔ 0<n) ∧ d (f.1 t)=false ∧
-      ∀ s∈Ico 0 t,d (f.1 s)=true := by
+    ∃ t : ℝ, 0≤t ∧ (0<t ↔ 0<n) ∧ d (f.val t)=false ∧
+      ∀ s∈Ico 0 t,d (f.val s)=true := by
   induction n generalizing f with
   | zero =>
     refine ⟨0,le_rfl,by simp,?_,?_⟩
@@ -383,14 +383,15 @@ theorem color_stop_literal (d : X → Bool) (n : ℕ) (f : RegularPath X)
     · intro s hs
       exact (hs.1.not_gt hs.2).elim
   | succ n ih =>
-    change d (f.1 0)=true ∧ 0<(step (wholeMovie f)).1 ∧ (step (wholeMovie f)).2.2∈colorStop d n at h
+    change d (f.val 0)=true ∧ 0<(step (wholeMovie f)).1 ∧
+      (step (wholeMovie f)).2.2∈colorStop d n at h
     obtain ⟨t,e,ft,read⟩:=step_native_of_pos f h.2.1
     have tail := h.2.2
     rw [read] at tail
     obtain ⟨s,s0,_,es,prior⟩:=ih (timeShift t f) tail
     have z : 0<t+s := add_pos_of_pos_of_nonneg ft.1.1 s0
-    have endColor : d (f.1 (t+s))=false := by
-      change d (f.1 (s+t))=false at es
+    have endColor : d (f.val (t+s))=false := by
+      change d (f.val (s+t))=false at es
       rwa [add_comm] at es
     refine ⟨t+s,z.le,iff_of_true z (Nat.succ_pos _),endColor,?_⟩
     intro u hu
@@ -400,7 +401,7 @@ theorem color_stop_literal (d : X → Bool) (n : ℕ) (f : RegularPath X)
       · rw [ft.2.2.2.2 u q early]
         exact h.1
     · have pr := prior (u-t) ⟨sub_nonneg.mpr (le_of_not_gt early),by linarith [hu.2]⟩
-      change d (f.1 (u-t+t))=true at pr
+      change d (f.val (u-t+t))=true at pr
       simpa using pr
 
 /-- Union over all finite stopping indices of the color-stopping events. -/
@@ -473,7 +474,7 @@ omit [MeasurableSpace X] in
 from the color on the physical regular path, not only some finite depth
 or some observation grid. The unclassified complement never departs. -/
 theorem raw_stopped_exhaustion (d : X → Bool) (f : RegularPath X) :
-    wholeMovie f∈stoppedUnion d ↔ ∃ t≥0,d (f.1 t)=false := by
+    wholeMovie f∈stoppedUnion d ↔ ∃ t≥0,d (f.val t)=false := by
   constructor
   · intro h
     obtain ⟨n,hn⟩:=mem_iUnion.mp h
@@ -482,30 +483,30 @@ theorem raw_stopped_exhaustion (d : X → Bool) (f : RegularPath X) :
   · rintro ⟨T,hT,endC⟩
     apply mem_iUnion.mpr
     have aux (N : ℕ) : ∀ (f : RegularPath X) (T : ℝ), 0≤T →
-        (jumpSites f T).ncard=N → d (f.1 T)=false → ∃ n,wholeMovie f∈colorStop d n := by
+        (jumpSites f T).ncard=N → d (f.val T)=false → ∃ n,wholeMovie f∈colorStop d n := by
       induction N using Nat.strong_induction_on with
       | ind N ih =>
         intro f T T0 size endC
-        by_cases start : d (f.1 0)=false
+        by_cases start : d (f.val 0)=false
         · exact ⟨0,start⟩
-        · have trueStart : d (f.1 0)=true := Bool.eq_true_of_not_eq_false start
-          have mismatch : f.1 T≠f.1 0 := fun h=>start (h ▸ endC)
+        · have trueStart : d (f.val 0)=true := Bool.eq_true_of_not_eq_false start
+          have mismatch : f.val T≠f.val 0 := fun h=>start (h ▸ endC)
           have TT : 0<T := lt_of_le_of_ne T0 (fun eq=>mismatch (by rw [←eq]))
-          obtain ⟨s,e,first⟩:=first_exists_mismatch (f:=f) (a:=0) (b:=T+1) (x:=f.1 0) rfl
+          obtain ⟨s,e,first⟩:=first_exists_mismatch (f:=f) (a:=0) (b:=T+1) (x:=f.val 0) rfl
             ⟨T,⟨TT,by linarith⟩,mismatch⟩
           have ts : s≤T := by
             by_contra! le
             exact mismatch (first.2.2.2.2 T TT le)
-          have hs : s∈jumpSites f T := ⟨⟨first.1.1,ts⟩,⟨f.1 0,e,first_is_jump first⟩⟩
+          have hs : s∈jumpSites f T := ⟨⟨first.1.1,ts⟩,⟨f.val 0,e,first_is_jump first⟩⟩
           have less := shifted_fewer_jumps f T s T0 hs
           rw [size] at less
-          have endS : d ((timeShift s f).1 (T-s))=false := by
-            change d (f.1 (T-s+s))=false
+          have endS : d ((timeShift s f).val (T-s))=false := by
+            change d (f.val (T-s+s))=false
             simpa using endC
           obtain ⟨n,hn⟩:=ih _ less (timeShift s f) (T-s) (sub_nonneg.mpr ts) rfl endS
           have read : step (wholeMovie f)=(s,(e,wholeAfter s f)) := firstRec_native _ f first
           refine ⟨n+1,?_⟩
-          change d (f.1 0)=true ∧ 0<(step (wholeMovie f)).1 ∧ (step
+          change d (f.val 0)=true ∧ 0<(step (wholeMovie f)).1 ∧ (step
             (wholeMovie f)).2.2∈colorStop d n
           rw [read]
           exact ⟨trueStart,first.1.1,hn⟩
@@ -514,7 +515,7 @@ theorem raw_stopped_exhaustion (d : X → Bool) (f : RegularPath X) :
 omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem default_iff_never_departs (d : X → Bool) (f : RegularPath X) :
-    wholeMovie f∈(stoppedUnion d)ᶜ ↔ ∀ t≥0,d (f.1 t)=true := by
+    wholeMovie f∈(stoppedUnion d)ᶜ ↔ ∀ t≥0,d (f.val t)=true := by
   rw [mem_compl_iff,raw_stopped_exhaustion]
   push Not
   simp only [Bool.not_eq_false]
@@ -529,28 +530,29 @@ theorem eternalMark_meas (d : X → Bool) (e : X) : MeasurableSet (eternalMark d
 omit [Fintype X] in
 omit [DecidableEq X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
-theorem postRay_extend_actual [Finite X] (f : RegularPath X) (t : ℝ) (e : X) (pin : f.1 t = e) :
+theorem postRay_extend_actual [Finite X] (f : RegularPath X) (t : ℝ) (e : X) (pin : f.val t = e) :
     extendZero e (postRay t f)=wholeMovie (timeShift t f) := by
   let : Fintype X := Fintype.ofFinite X
   have eq : postRay t f=postRay 0 (timeShift t f) := by
     funext u
-    change f.1 (u.val+t)=f.1 (u.val+0+t)
+    change f.val (u.val+t)=f.val (u.val+0+t)
     rw [add_zero]
   rw [eq]
   apply extendZero_agrees
-  change f.1 (0+t)=e
+  change f.val (0+t)=e
   simpa only [zero_add] using pin
 
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem postRay_shift_actual (f : RegularPath X) (t s : ℝ) :
     postRay t (timeShift s f)=postRay (t+s) f := by
   funext u
-  change f.1 (u.val+t+s)=f.1 (u.val+(t+s))
+  change f.val (u.val+t+s)=f.val (u.val+(t+s))
   rw [add_assoc]
 
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem no_later_entrance (d : X → Bool) (f : RegularPath X) (x e : X) (pre : d x = false)
-    {t s : ℝ} (ts : t < s) (stay : ∀ u ≥ 0, d (f.1 (u + t)) = true) (J : Jump f x e s) : False := by
+    {t s : ℝ} (ts : t < s) (stay : ∀ u ≥ 0, d (f.val (u + t)) = true)
+    (J : Jump f x e s) : False := by
   obtain ⟨_,_,a,as',left⟩:=J
   obtain ⟨q,low,high⟩ := exists_between (max_lt ts as')
   have qt : t<q := (le_max_left ..).trans_lt low
@@ -567,7 +569,7 @@ omit [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 theorem markedCell_spec (d : X → Bool) (x e : X) (f : RegularPath X) (n : ℕ)
     {t : ℝ} (hit : t ∈ markedCell d x e f n) :
-    t∈Ioo 0 1 ∧ Jump f x e (t+n) ∧ ∀ u≥0,d (f.1 (u+(t+n)))=true := by
+    t∈Ioo 0 1 ∧ Jump f x e (t+n) ∧ ∀ u≥0,d (f.val (u+(t+n)))=true := by
   have j := shift_jump.mp hit.1.2
   refine ⟨hit.1.1,j,?_⟩
   have m : extendZero e (postRay t (timeShift n f))∈(stoppedUnion d)ᶜ := hit.2

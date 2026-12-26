@@ -121,9 +121,9 @@ theorem repaint_from_epoch {h T L δ : ℝ} (hh : 0 < h) (T0 : 0 ≤ T)
   obtain ⟨i,⟨hi,hj⟩,_⟩ := owning_visit pg (p.2+(d-L))
   have u₁ : f i≤d := by dsimp [f,absolEdge];linarith only [hi]
   have u₂ : d<f (i+1) := by dsimp [f,absolEdge];linarith only [hj]
-  have m₁ : e i≤(t:ℝ) := (moved_threshold hh ω ok t.2).mpr u₁
+  have m₁ : e i≤(t:ℝ) := (moved_threshold hh ω ok t.property).mpr u₁
   have m₂ : (t:ℝ)<e (i+1) := lt_of_not_ge (fun h=>not_le_of_gt u₂
-    ((moved_threshold hh ω ok t.2).mp h))
+    ((moved_threshold hh ω ok t.property).mp h))
   calc
     _ = on b i := paint_owns pg b p.2 (d-L) hi hj
     _ = _ := (paint_owns qg b a ((t:ℝ)-L) (by rw [ec];dsimp [a];linarith only [m₁])

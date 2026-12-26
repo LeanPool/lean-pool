@@ -26,12 +26,12 @@ open scoped Classical in
 /-- The path is at `e` at time `t` and constantly at a different state `x` immediately before
 it. -/
 def Jump (f : RegularPath X) (x e : X) (t : ℝ) : Prop :=
-  x≠e ∧ f.1 t=e ∧ ∃ l<t,∀ s,l<s→s<t→f.1 s=x
+  x≠e ∧ f.val t=e ∧ ∃ l<t,∀ s,l<s→s<t→f.val s=x
 
 open scoped Classical in
 /-- The first change after `a` and before `b` is from `x` to `e` at time `t`. -/
 def First (f : RegularPath X) (a b : ℝ) (x e : X) (t : ℝ) : Prop :=
-  (a<t ∧ t<b) ∧ f.1 a=x ∧ x≠e ∧ f.1 t=e ∧ ∀ s,a<s→s<t→f.1 s=x
+  (a<t ∧ t<b) ∧ f.val a=x ∧ x≠e ∧ f.val t=e ∧ ∀ s,a<s→s<t→f.val s=x
 
 open scoped Classical in
 omit [DecidableEq X] [Fintype X] [MeasurableSingletonClass X] in
@@ -56,7 +56,7 @@ omit [MeasurableSpace X] in
 theorem first_restrict {f : RegularPath X} {a b u v t : ℝ} {x e : X}
     (h : First f a b x e t) (au : a ≤ u) (ut : u < t) (tv : t < v) :
     First f u v x e t := by
-  have ax : f.1 u=x := by
+  have ax : f.val u=x := by
     rcases au.eq_or_lt with rfl|h'
     · exact h.2.1
     · exact h.2.2.2.2 u h' ut
@@ -68,8 +68,8 @@ omit [MeasurableSpace X] in
 theorem first_shift {f : RegularPath X} {a h t : ℝ} {x e : X} :
     First (timeShift a f) 0 h x e t↔First f a (a+h) x e (a+t) := by
   unfold First
-  change ((0<t ∧ t<h) ∧ f.1 (0+a)=x ∧ x≠e ∧ f.1 (t+a)=e ∧
-    ∀ s,0<s→s<t→f.1 (s+a)=x)↔_
+  change ((0<t ∧ t<h) ∧ f.val (0+a)=x ∧ x≠e ∧ f.val (t+a)=e ∧
+    ∀ s,0<s→s<t→f.val (s+a)=x)↔_
   simp only [zero_add,add_comm t a]
   constructor
   · rintro ⟨⟨h0,h1⟩,q,ne,r,pre⟩
@@ -83,27 +83,27 @@ open scoped Classical in
 omit [Fintype X] [MeasurableSingletonClass X] in
 omit [MeasurableSpace X] in
 omit [DecidableEq X] in
-theorem first_exists_mismatch {f : RegularPath X} {a b : ℝ} {x : X} (ax : f.1 a = x)
-    (h : ∃ s ∈ Ioo a b, f.1 s ≠ x) : ∃ t e,First f a b x e t := by
+theorem first_exists_mismatch {f : RegularPath X} {a b : ℝ} {x : X} (ax : f.val a = x)
+    (h : ∃ s ∈ Ioo a b, f.val s ≠ x) : ∃ t e,First f a b x e t := by
   classical
-  let S := {s : ℝ | s∈Ioo a b ∧ f.1 s≠x}
+  let S := {s : ℝ | s∈Ioo a b ∧ f.val s≠x}
   have ne : S.Nonempty := h
   have lb : BddBelow S := ⟨a,fun s hs=>hs.1.1.le⟩
   let t := sInf S
-  obtain ⟨c,ac,hc⟩ := (f.2 a).1
+  obtain ⟨c,ac,hc⟩ := (f.property a).1
   have ce : c≤t := le_csInf ne fun s hs=>le_of_not_gt (fun q=>hs.2 ((hc s hs.1.1.le q).trans ax))
   have at' : a<t := ac.trans_le ce
   obtain ⟨u,hu⟩ := h
   have tb : t<b := (csInf_le lb hu).trans_lt hu.1.2
-  obtain ⟨v,tv,hv⟩ := (f.2 t).1
-  have hx : f.1 t≠x := by
+  obtain ⟨v,tv,hv⟩ := (f.property t).1
+  have hx : f.val t≠x := by
     intro p
     obtain ⟨s,hs,sv⟩ := exists_lt_of_csInf_lt ne tv
     exact hs.2 ((hv s (csInf_le lb hs) sv).trans p)
-  have pre (s : ℝ) (as' : a<s) (st : s<t) : f.1 s=x := by
+  have pre (s : ℝ) (as' : a<s) (st : s<t) : f.val s=x := by
     by_contra z
     exact st.not_ge (csInf_le lb (show s∈S from ⟨⟨as',st.trans tb⟩,z⟩))
-  exact ⟨t,f.1 t,⟨at',tb⟩,ax,Ne.symm hx,rfl,pre⟩
+  exact ⟨t,f.val t,⟨at',tb⟩,ax,Ne.symm hx,rfl,pre⟩
 
 open scoped Classical in
 omit [Fintype X] [MeasurableSingletonClass X] in
@@ -114,7 +114,7 @@ theorem first_hits_movie (f : RegularPath X) {T t : ℝ} {x e : X}
   let m:=emitted (atMicro x) T (seed x) f
   have hs : 0<t := h.1.1
   have st : t<T := h.1.2
-  obtain ⟨b,tb,hb⟩ := (f.2 t).1
+  obtain ⟨b,tb,hb⟩ := (f.property t).1
   have before (q : ℝ) (q0 : 0<q) (qt : q<t) : wholeView T x m q=(false,x) := by
     simp [wholeView,m,emitted,ray,observeReg,flagged,atMicro,seed,h.2.2.2.2 q q0 qt,q0.le,(qt.trans
       st).le]
@@ -158,10 +158,10 @@ theorem movie_first_literal (f : RegularPath X) (T : ℝ) (hT : 0 < T) (x e : X)
     have hqt := (lt_min_iff.mp qt).1
     have q0 := s0.trans_lt sq
     have val := hg q sq (by exact_mod_cast (lt_min_iff.mp qt).2)
-    have mis : f.1 (q:ℝ)≠x := by
+    have mis : f.val (q:ℝ)≠x := by
       intro z
       simp [wholeView,m,emitted,ray,observeReg,flagged,atMicro,seed,q0.le,hqt.le,z] at val
-    obtain ⟨u,j,hu⟩ := first_exists_mismatch (show f.1 0=x from ax) ⟨q,⟨q0,hqt⟩,mis⟩
+    obtain ⟨u,j,hu⟩ := first_exists_mismatch (show f.val 0=x from ax) ⟨q,⟨q0,hqt⟩,mis⟩
     obtain ⟨tk,he⟩ := first_hits_movie f hu
     have hv : rightGerm (wholeView T x m) s (true,j) := he.1.2.2
     have eq : e=j := congrArg Prod.snd (right_unique hit.2.2 hv)

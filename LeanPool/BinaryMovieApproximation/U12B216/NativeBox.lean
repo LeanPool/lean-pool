@@ -24,9 +24,9 @@ noncomputable section
 
 open scoped Classical in
 theorem window_jump_local (f g : Film) {a b : ℝ}
-    (view : ∀ s ∈ Icc a b, f.1 s = g.1 s) {t : ℝ} (inside : t ∈ Ioc a b)
+    (view : ∀ s ∈ Icc a b, f.val s = g.val s) {t : ℝ} (inside : t ∈ Ioc a b)
     (x e : Bool) : Jump f x e t↔Jump g x e t := by
-  have all (u v : Film) (same : ∀ s∈Icc a b,u.1 s=v.1 s) : Jump u x e t→Jump v x e t := by
+  have all (u v : Film) (same : ∀ s∈Icc a b,u.val s=v.val s) : Jump u x e t→Jump v x e t := by
     rintro ⟨n,h,l,lt,pre⟩
     refine ⟨n,(same t ⟨inside.1.le,inside.2⟩).symm.trans h,
       max a l,max_lt inside.1 lt,?_⟩
@@ -37,7 +37,7 @@ theorem window_jump_local (f g : Film) {a b : ℝ}
 
 open scoped Classical in
 theorem nativeMarks_window_ext (f g : Film) (a b : ℤ) (l r : ℕ) (G : Set (Fin (l + r) → ℝ))
-    (view : ∀ s ∈ Icc (a : ℝ) (b : ℝ), f.1 s = g.1 s) :
+    (view : ∀ s ∈ Icc (a : ℝ) (b : ℝ), f.val s = g.val s) :
     nativeMarks a b l r G f=nativeMarks a b l r G g := by
   have ts : trueTicks f a b=trueTicks g a b := by
     ext t
@@ -72,7 +72,7 @@ theorem cap_align_view (f : Film) {a b : ℤ} (ab : a ≤ b) (l r : ℕ) (G : Se
   apply nativeMarks_window_ext
   intro t th
   have e : t+ -(a:ℝ)∈Icc (0:ℝ) ((b:ℝ)-(a:ℝ)) := ⟨by linarith [th.1],by linarith [th.2]⟩
-  change f.1 (capTime _ (t+ -(a:ℝ))+(a:ℝ))=f.1 t
+  change f.val (capTime _ (t+ -(a:ℝ))+(a:ℝ))=f.val t
   rw [cap_inside_id e,neg_add_cancel_right]
 
 section Native

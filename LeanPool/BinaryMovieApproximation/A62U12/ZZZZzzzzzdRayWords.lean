@@ -82,10 +82,10 @@ theorem seek_constant (a T : ℝ) (y : Bool) : seek T a (fun _ => y) (!y)=T := b
 variable {X : Type*} [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X]
 omit [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X] in
 theorem band_splice (b : X → Bool) (y : Bool) {a T s : ℝ} (ha : 0 ≤ a) (hs : s ∈ Ioo a T)
-    (e : X) (out : b e = !y) (f : RegularPath X) (pin : f.1 s = e) (q : Band) (ls : List Band) :
+    (e : X) (out : b e = !y) (f : RegularPath X) (pin : f.val s = e) (q : Band) (ls : List Band) :
     ray (Icc a T) (spliceRead b y s f)∈bandEvent a T y (q::ls) ↔
     s-a∈q.2 ∧ s-a≤q.1 ∧ hits T (observeReg b f) s (!y) ls := by
-  obtain ⟨r,sr,agr⟩:=(f.2 s).1
+  obtain ⟨r,sr,agr⟩:=(f.property s).1
   have se:=seek_step (m:=spliceRead b y s f) (b:=!y) (ha.trans (hs.1.trans hs.2).le) ha hs.1 sr
     (fun t _ ts => by cases y <;> simp [spliceRead,ts])
     (fun t st tr => by simp [spliceRead,st.not_gt,agr t st.le tr,pin,out])

@@ -159,7 +159,7 @@ theorem lift_window {T L : ℝ} [MeasurableSpace (Lifted C)] [MeasurableSingleto
     (eq : (H.map Subtype.val).map (eraseAux C) = P) :
     H.map (readWindow (b ∘ forget C) (-L) T ∘ Subtype.val)=P.map (readWindow b (-L) T) := by
   rw [←eq,Measure.map_map (readWindow_meas ..) (eraseAux_meas C),
-    Measure.map_map ((readWindow_meas ..).comp (eraseAux_meas C)) measurable_subtype_coe]
+    Measure.map_map ((readWindow_meas ..).comp (eraseAux_meas C)) measurable_subtypeVal]
   rfl
 
 
@@ -279,7 +279,7 @@ theorem raw_native_costs_eq {W : ℝ} (target : Measure (Icc 0 W → Bool)) (d �
       exact law l sorted Fs
     have rc : supportedReciprocal C := fun i j=>A.reciprocal i j
     have obs : P.map (readWindow b d W)=H.map (readWindow b d W ∘ Subtype.val) :=
-      Measure.map_map (readWindow_meas ..) measurable_subtype_coe
+      Measure.map_map (readWindow_meas ..) measurable_subtypeVal
     exact ⟨Y,F,dec,m,sing,C,b,P,Hprob,ls,obs.symm ▸ tv,rc,price⟩
 
 open Classical in

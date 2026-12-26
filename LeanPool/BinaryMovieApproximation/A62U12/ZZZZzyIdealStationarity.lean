@@ -44,7 +44,7 @@ theorem phase_balance (k c hc b) {E : Set Film} (mE : MeasurableSet E) (d : ℝ)
   simp_rw [e,←strip_next b mE]
   rw [←lintegral_add_left (strip_meas b mE _ l measurable_const ml),
     ←lintegral_add_left (strip_meas b mE _ l measurable_const ml)]
-  exact lintegral_congr (fun v => strip_chain b E v d (l v) hd (v 0).2)
+  exact lintegral_congr (fun v => strip_chain b E v d (l v) hd (v 0).val_nonneg)
 theorem slide_positive (k c hc) (d : ℝ) (hd : 0 ≤ d) : (idealFilm k c hc).map
     (slide d)=idealFilm k c hc := by
   ext E mE;rw [Measure.map_apply (slide_meas _) mE]

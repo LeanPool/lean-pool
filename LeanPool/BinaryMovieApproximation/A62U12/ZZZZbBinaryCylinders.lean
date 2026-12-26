@@ -30,7 +30,9 @@ theorem mesh_limit (S R : Mat Y) (color : Y → Bool) (w : List (ℝ≥0 × Bool
       (𝓝 (markedProduct (fun t => exp ((t:ℝ) • (S+R))) color w)) := by
   induction w with
   | nil => exact tendsto_const_nhds
-  | cons a w ih => rcases a with ⟨t,b⟩;exact ((all_orders S R t t.val_nonneg).mul tendsto_const_nhds).mul ih
+  | cons a w ih =>
+    rcases a with ⟨t, b⟩
+    exact ((all_orders S R t t.val_nonneg).mul tendsto_const_nhds).mul ih
 variable {W M L : Type*} [Fintype W] [DecidableEq W] [Fintype M] [DecidableEq M] [Fintype L]
   [DecidableEq L] {X : M → L → Type*} [∀ m l, Fintype (X m l)] [∀ m l, DecidableEq (X m l)]
   (A : Machine W M L X)

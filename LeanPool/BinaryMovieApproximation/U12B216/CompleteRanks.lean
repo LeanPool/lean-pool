@@ -143,7 +143,7 @@ theorem completeCount_lower_pathwise (T s u : ℝ) (K l r : ℕ) (x : GridWord) 
   let U := pickedRanks K l r T s u x ω
   let V := kept x (flips x ω.1) l r T Set.univ ω (timeCut T s u ω)
   have reach (j : U) : ∃ i∈V,rankAt (flips x ω.1) i=j.val := by
-    obtain ⟨m,t⟩:=Finset.mem_filter.mp j.2
+    obtain ⟨m,t⟩:=Finset.mem_filter.mp j.property
     obtain ⟨lq,rq⟩:=enough_central_neighbors T s u ω K lo hi m
     have lp : 0<j.val := by omega
     have rp : j.val≤ω.1 := by omega

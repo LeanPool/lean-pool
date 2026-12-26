@@ -21,28 +21,28 @@ noncomputable section
 /-- Regular Boolean-valued trajectory on the real line. -/
 abbrev Film := RegularPath Bool
 
-theorem first_change_Ioc {f : Film} {a b : ℝ} (ab : a < b) (bb : f.1 b ≠ f.1 a) :
-    ∃ t∈Ioc a b,Jump f (f.1 a) (f.1 b) t := by
+theorem first_change_Ioc {f : Film} {a b : ℝ} (ab : a < b) (bb : f.val b ≠ f.val a) :
+    ∃ t∈Ioc a b,Jump f (f.val a) (f.val b) t := by
   obtain ⟨t,e,ht⟩ := first_exists_mismatch (f:=f) (b:=b+1) rfl
     ⟨b,⟨ab,lt_add_of_pos_right _ zero_lt_one⟩,bb⟩
-  have et : e=f.1 b := by
+  have et : e=f.val b := by
     have hne := ht.2.2.1
-    generalize f.1 a=u at bb hne
-    generalize f.1 b=v at bb
+    generalize f.val a=u at bb hne
+    generalize f.val b=v at bb
     cases u <;> cases v <;> cases e <;> simp_all
   have tb : t≤b := le_of_not_gt fun bt=>bb (ht.2.2.2.2 _ ab bt)
   exact ⟨t,⟨ht.1.1,tb⟩,et ▸ first_is_jump ht⟩
 
 theorem jump_previous_state {f : Film} {x e : Bool} {a t : ℝ}
     (jt : Jump f x e t) (at' : a < t)
-    (one : ∀ s ∈ Ioc a t, ∀ u v, Jump f u v s → s = t) : f.1 a=x := by
+    (one : ∀ s ∈ Ioc a t, ∀ u v, Jump f u v s → s = t) : f.val a=x := by
   obtain ⟨_,_,l,lt,pre⟩:=jt
   let w := (max a l+t)/2
   have mt : max a l<t := max_lt at' lt
   have aw : a<w := (le_max_left a l).trans_lt (by dsimp [w];linarith)
   have lw : l<w := (le_max_right a l).trans_lt (by dsimp [w];linarith)
   have wt : w<t := by dsimp [w];linarith
-  have fw : f.1 w=x := pre _ lw wt
+  have fw : f.val w=x := pre _ lw wt
   by_contra hn
   obtain ⟨s,hs,hj⟩ := first_change_Ioc (f:=f) aw (fun v=>hn (v.symm.trans fw))
   exact hs.2.not_gt (by rw [one s ⟨hs.1,hs.2.trans wt.le⟩ _ _ hj];exact wt)
@@ -50,7 +50,7 @@ theorem jump_previous_state {f : Film} {x e : Bool} {a t : ℝ}
 theorem singleton_cell_endpoints {f : Film} {x e : Bool} {a b t : ℝ}
     (jt : Jump f x e t) (ht : t ∈ Ioc a b)
     (one : ∀ s ∈ Ioc a b, ∀ u v, Jump f u v s → s = t) :
-    f.1 a=x ∧ f.1 b=e := by
+    f.val a=x ∧ f.val b=e := by
   refine ⟨jump_previous_state jt ht.1 (fun s hs u v h=>one s ⟨hs.1,hs.2.trans ht.2⟩ u v h),?_⟩
   rcases ht.2.eq_or_lt with rfl|tb
   · exact jt.2.1
@@ -66,12 +66,12 @@ def upJumps (f : Film) (a b : ℝ) := {t∈Ioc a b | Jump f false true t}
 theorem allJumps_finite (f : Film) (a b : ℝ) : (allJumps f a b).Finite := by
   choose c d mem iso using fun t=>show
       ∃ c d,t∈Ioo c d ∧ ∀ s∈Ioo c d,∀ x e,Jump f x e s→s=t by
-    obtain ⟨⟨R,tR,hr⟩,L,Lt,y,hl⟩ := f.2 t
+    obtain ⟨⟨R,tR,hr⟩,L,Lt,y,hl⟩ := f.property t
     refine ⟨L,R,⟨Lt,tR⟩,?_⟩
     intro s hs x e he
     obtain ⟨ne,fs,l,ls,pre⟩:=he
     have no (v : Bool) (p : ℝ) (ps : p<s)
-        (const : ∀ k∈Ioc p s,f.1 k=v) : False := by
+        (const : ∀ k∈Ioc p s,f.val k=v) : False := by
       let z := (max p l+s)/2
       have q : max p l<s := max_lt ps ls
       have zz : max p l<z := by dsimp [z];linarith
@@ -82,7 +82,7 @@ theorem allJumps_finite (f : Film) (a b : ℝ) : (allJumps f a b).Finite := by
     rcases lt_trichotomy s t with h|h|h
     · exact (no y L hs.1 (fun k hk=>hl k hk.1 (hk.2.trans_lt h))).elim
     · exact h
-    · exact (no (f.1 t) t h (fun k hk=>hr k hk.1.le (hk.2.trans_lt hs.2))).elim
+    · exact (no (f.val t) t h (fun k hk=>hr k hk.1.le (hk.2.trans_lt hs.2))).elim
   obtain ⟨F,hF⟩:=isCompact_Icc (a:=a) (b:=b) |>.elim_finite_subcover (fun t=>Ioo (c t) (d t))
     (fun _=>isOpen_Ioo) (fun t _=>mem_iUnion.mpr ⟨t,mem t⟩)
   refine F.finite_toSet.subset ?_
@@ -131,20 +131,20 @@ theorem locate_Ioc {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) (n : ℕ) :
 
 /-- Dyadic cells whose left endpoint reads false and whose right endpoint reads true. -/
 def gridUp (f : Film) (n : ℕ) : Finset (Fin (2^n)) :=
-  Finset.univ.filter (fun i=>f.1 (beginning n i.val)=false ∧ f.1 (ending n i.val)=true)
+  Finset.univ.filter (fun i=>f.val (beginning n i.val)=false ∧ f.val (ending n i.val)=true)
 
 theorem gridUp_cell (f : Film) (n : ℕ) {i : Fin (2 ^ n)} (hi : i ∈ gridUp f n) :
     ∃ t∈Ioc (beginning n i.val) (ending n i.val),Jump f false true t := by
   have hv := (Finset.mem_filter.mp hi).2
   have aa : beginning n i.val<ending n i.val := by unfold ending;linarith [mesh_pos n]
-  have bb : f.1 (ending n i.val)≠f.1 (beginning n i.val) := by simp [hv.1,hv.2]
+  have bb : f.val (ending n i.val)≠f.val (beginning n i.val) := by simp [hv.1,hv.2]
   simpa [hv.1,hv.2] using first_change_Ioc (f:=f) aa bb
 
 theorem upCount_dominated (f : Film) (n : ℕ) :
     (gridUp f n).card≤(upJumps f 0 1).ncard := by
   let F := gridUp f n
   let T := upJumps f 0 1
-  have h (i : F) := gridUp_cell f n i.2
+  have h (i : F) := gridUp_cell f n i.property
   let g (i : F) : T :=
     ⟨Classical.choose (h i),bounds_cell n _ (Classical.choose_spec (h i)).1,
         (Classical.choose_spec (h i)).2⟩
@@ -184,7 +184,7 @@ theorem allJumps_isolated (f : Film) (t : ℝ) :
 
 theorem resolved_tick (f : Film) {t : ℝ} {x e : Bool} (jt : Jump f x e t) :
     ∀ᶠ n in atTop,∀ a b, a<t→t≤b→b-a≤mesh n →
-      f.1 a=x ∧ f.1 b=e ∧ ∀ s∈Ioc a b,∀ u v,Jump f u v s→s=t := by
+      f.val a=x ∧ f.val b=e ∧ ∀ s∈Ioc a b,∀ u v,Jump f u v s→s=t := by
   obtain ⟨l,r,ht,iso⟩:=allJumps_isolated f t
   have k : 0<min (t-l) (r-t) := lt_min (by linarith [ht.1]) (by linarith [ht.2])
   filter_upwards [mesh_lim.eventually (Iio_mem_nhds k)] with n hn a b at' tb h
@@ -200,15 +200,15 @@ theorem dyadic_count_eventually_exact (f : Film) :
   let T := upJumps f 0 1
   have ft : T.Finite := upJumps_finite f 0 1
   have resolved : ∀ᶠ n in atTop,∀ t∈T,∀ a b,a<t→t≤b→b-a≤mesh n →
-      f.1 a=false ∧ f.1 b=true ∧ ∀ s∈Ioc a b,∀ u v,Jump f u v s→s=t :=
+      f.val a=false ∧ f.val b=true ∧ ∀ s∈Ioc a b,∀ u v,Jump f u v s→s=t :=
     (eventually_all_finite ft).mpr (fun _ ht=>resolved_tick f ht.2)
   filter_upwards [resolved] with n hn
   apply le_antisymm (upCount_dominated f n)
   let :=  ft.fintype
-  have H (t : T) := locate_Ioc t.2.1 n
+  have H (t : T) := locate_Ioc t.property.1 n
   have gMem (t : T) : Classical.choose (H t)∈gridUp f n := by
     have s := Classical.choose_spec (H t)
-    have v := hn t t.2 _ _ s.1 s.2 (by unfold ending; linarith)
+    have v := hn t t.property _ _ s.1 s.2 (by unfold ending; linarith)
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,v.1,v.2.1⟩
   let g (t : T) : ↥(gridUp f n) := ⟨Classical.choose (H t),gMem t⟩
   have inj : Function.Injective g := by
@@ -218,8 +218,8 @@ theorem dyadic_count_eventually_exact (f : Film) :
     have e := congrArg Subtype.val eq
     change Classical.choose (H u)=Classical.choose (H v) at e
     rw [←e] at hv
-    have a := hn u u.2 _ _ hu.1 hu.2 (by unfold ending; linarith)
-    exact Subtype.ext (a.2.2 _ hv _ _ v.2.2).symm
+    have a := hn u u.property _ _ hu.1 hu.2 (by unfold ending; linarith)
+    exact Subtype.ext (a.2.2 _ hv _ _ v.property.2).symm
   have le := Fintype.card_le_of_injective g inj
   have nv : Fintype.card T=T.ncard := (Set.ncard_eq_toFinset_card _ ft |>.trans
     (Set.Finite.card_toFinset _)).symm

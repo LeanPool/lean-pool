@@ -47,7 +47,7 @@ theorem slot_exists (x : Fraction) : ∃ i : Fin (m+1), T*(x:ℝ)≤right a i :=
   refine ⟨Fin.last m,?_⟩
   have s : (Fin.last m).succ=Fin.last (m+1) := rfl
   rw [right,s,a.last]
-  exact mul_le_of_le_one_right (horizon_nonneg a) x.2.2
+  exact mul_le_of_le_one_right (horizon_nonneg a) x.property.2
 
 /-- First partition cell whose right endpoint reaches the fractional epoch scaled by `T`. -/
 def slot (x : Fraction) : Fin (m+1) :=
@@ -82,7 +82,7 @@ theorem slot_eq (x : Fraction) (i : Fin (m + 1)) :
 theorem slot_meas : Measurable (slot a) := by
   apply measurable_to_countable'
   intro i
-  have mt : Measurable (fun x : Fraction=>T*(x:ℝ)) := measurable_const.mul measurable_subtype_coe
+  have mt : Measurable (fun x : Fraction=>T*(x:ℝ)) := measurable_const.mul measurable_subtypeVal
   have A := measurableSet_le mt (measurable_const (a:=right a i))
   have B := measurableSet_lt (measurable_const (a:=left a i)) mt
   by_cases i0 : i=0
@@ -97,7 +97,7 @@ theorem slot_weight {h : ℝ} (T0 : 0 < T) (i : Fin (m + 1)) :
     ⟨by rw [←a.zero]; exact a.monotone (Fin.zero_le _),
       (a.monotone (Fin.le_last _)).trans_eq a.last⟩
   have emb : MeasurableEmbedding (Subtype.val :
-    Fraction→ℝ) := MeasurableEmbedding.subtype_coe measurableSet_Icc
+    Fraction→ℝ) := MeasurableEmbedding.subtypeVal measurableSet_Icc
   have lo (x : ℝ) : left a i<T*x ↔ left a i/T<x := by
     rw [div_lt_iff₀ T0,mul_comm]
   have hi (x : ℝ) : T*x≤right a i ↔ x≤right a i/T := by
@@ -113,7 +113,7 @@ theorem slot_weight {h : ℝ} (T0 : 0 < T) (i : Fin (m + 1)) :
         constructor
         · rintro ⟨y,hy,rfl⟩
           rw [Set.mem_preimage,Set.mem_singleton_iff,slot_eq] at hy
-          exact ⟨y.2.1,(hi _).mp hy.1⟩
+          exact ⟨y.property.1,(hi _).mp hy.1⟩
         · intro hx
           refine ⟨⟨x,⟨hx.1,hx.2.trans hi1⟩⟩,?_ ,rfl⟩
           exact (slot_eq ..).mpr ⟨(hi _).mpr hx.2,Or.inl i0⟩
@@ -157,7 +157,7 @@ theorem ticks_start {ω : Epochs} (ok : strictEpochs T ω) : ticks T 0 ω=0 := b
 theorem actual_gap_count (ω : Epochs) (ok : strictEpochs T ω) :
     markCount (slot a) ω=gaps a ω := by
   funext i
-  simp only [markCount,counts,Finsupp.finsetSum_apply,Finsupp.single_apply]
+  simp only [markCount, counts, sum_apply, Finsupp.single_apply, eq_comm (a := i)]
   -- At zero the first interval includes the endpoint; the literal clock
   -- has no epoch at that endpoint almost surely.
   unfold gaps

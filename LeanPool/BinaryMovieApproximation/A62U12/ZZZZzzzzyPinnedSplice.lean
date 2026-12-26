@@ -22,26 +22,26 @@ open scoped Matrix.Norms.Operator Topology ENNReal NNReal
 variable {X : Type*} [Fintype X] [DecidableEq X] [MeasurableSpace X] [MeasurableSingletonClass X]
 variable {Y : Type*} [Fintype Y] [MeasurableSpace Y] [MeasurableSingletonClass Y] (C : Rival X)
 /-- Set of regular paths pinned to state `e` at time `s`. -/
-def regPin (s : ℝ) (e : X) := {f : RegularPath X | f.1 s=e}
+def regPin (s : ℝ) (e : X) := {f : RegularPath X | f.val s=e}
 omit [DecidableEq X] in
 omit [Fintype X] in
 theorem regPin_meas [Finite X] (s : ℝ) (e : X) : MeasurableSet (regPin s e) := by
   classical
   let := Fintype.ofFinite X
   exact
-    (pinPath_meas s e).preimage measurable_subtype_coe
+    (pinPath_meas s e).preimage measurable_subtypeVal
 omit [DecidableEq X] in
 omit [Fintype X] in
 theorem joint_regPin [Finite X] (e : X) : MeasurableSet {q : ℝ × RegularPath
-    X | q.2.1 q.1 = e} := by
+    X | q.2.val q.1 = e} := by
   classical
   let := Fintype.ofFinite X
   let A :=
     {p : ℝ × RegularPath X |
-      ∃ r : ℚ, p.1 < (r : ℝ) ∧ ∀ q : ℚ, p.1 < (q : ℝ) → q < r → p.2.1 q = e}
-  have eqn : {q : ℝ × RegularPath X | q.2.1 q.1 = e} = A := by
+      ∃ r : ℚ, p.1 < (r : ℝ) ∧ ∀ q : ℚ, p.1 < (q : ℝ) → q < r → p.2.val q = e}
+  have eqn : {q : ℝ × RegularPath X | q.2.val q.1 = e} = A := by
     ext p
-    obtain ⟨b, hb, agree⟩ := (p.2.2 p.1).1
+    obtain ⟨b, hb, agree⟩ := (p.2.property p.1).1
     constructor
     · intro h; obtain ⟨r, pr, rb⟩ := exists_rat_btwn hb;
       exact
@@ -58,7 +58,7 @@ theorem joint_regPin [Finite X] (e : X) : MeasurableSet {q : ℝ × RegularPath
   by_cases h : q < r
   · simp only [h, true_implies]
     rw [show
-        {p : ℝ × RegularPath X | p.1 < (q : ℝ) → p.2.1 q = e} =
+        {p : ℝ × RegularPath X | p.1 < (q : ℝ) → p.2.val q = e} =
           {p | p.1 < (q : ℝ)}ᶜ ∪ Prod.snd ⁻¹' regPin q e
         by ext p; simp [regPin, imp_iff_not_or]]
     exact
@@ -69,7 +69,7 @@ theorem joint_regPin [Finite X] (e : X) : MeasurableSet {q : ℝ × RegularPath
 def pinned (P : Measure (RegularPath X)) (s : ℝ) (e : X) :=
   (ENNReal.ofReal (C.π e))⁻¹ • P.restrict (regPin s e)
 /-- Apply a state observable at each time of a regular hidden path. -/
-def observeReg (c : X → Y) (f : RegularPath X) (t : ℝ) := c (f.1 t)
+def observeReg (c : X → Y) (f : RegularPath X) (t : ℝ) := c (f.val t)
 omit [DecidableEq X] [Fintype Y] [MeasurableSingletonClass Y] in
 omit [Fintype X] in
 theorem observeReg_meas [Finite X] (c : X → Y) : Measurable (observeReg c) := by
@@ -77,11 +77,11 @@ theorem observeReg_meas [Finite X] (c : X → Y) : Measurable (observeReg c) := 
   let := Fintype.ofFinite X
   exact
     Measurable.of_eval fun t => (measurable_of_countable c).comp ((measurable_pi_apply t).comp
-          measurable_subtype_coe)
+          measurable_subtypeVal)
 /-- Use a constant observed value before the cut time and the observed path from that time
 onward. -/
 def spliceRead (c : X → Y) (y : Y) (s : ℝ) (f : RegularPath X) (t : ℝ) := if t<s then y else c
-    (f.1 t)
+    (f.val t)
 omit [DecidableEq X] in
 omit [Fintype Y] [MeasurableSingletonClass Y] in
 omit [Fintype X] in
@@ -144,13 +144,13 @@ theorem actual_frames [Finite Y] (P : Measure (RegularPath X))
         ord.map _ (fun _ _ h => h)⟩
   have eq : (observeReg c ⁻¹' traceEvent l) ∩ regPin s e = Subtype.val ⁻¹' traceEvent L := by
     ext f
-    change ((∀ q ∈ l, c (f.1 q.1) ∈ q.2) ∧ f.1 s = e) ↔ ∀ q ∈ L, f.1 q.1 ∈ q.2
+    change ((∀ q ∈ l, c (f.val q.1) ∈ q.2) ∧ f.val s = e) ↔ ∀ q ∈ L, f.val q.1 ∈ q.2
     simp only [L, List.forall_mem_cons, List.forall_mem_map, liftObs, mem_singleton_iff,
       mem_preimage];
     tauto
   rw [pinned, _root_.smul_apply, smul_eq_mul,
     Measure.restrict_apply ((traceMeas _).preimage (observeReg_meas c)), eq, ←
-    Measure.map_apply measurable_subtype_coe (traceMeas L),
+    Measure.map_apply measurable_subtypeVal (traceMeas L),
     hidden_weak_rectangles _ law (fun t x y => by rw [rival_instant]; split <;> simp_all) L
       ordL]
   simp only [L, traceMass, rivalSkeleton, rivalStep, mem_singleton_iff, mul_ite, mul_zero,

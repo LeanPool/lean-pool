@@ -181,15 +181,15 @@ theorem actual_epoch_window_match (f : U12B206.Film) {T ε : ℝ} (T0 : 0 < T) (
   refine ⟨c,fun s=>⟨?_,?_⟩⟩
   · rw [hc s]
     exact (disp s).trans_lt (sm.trans_le (min_le_left ..))
-  · change f.1 ((ticks T (c s) ω:ℝ)*h)=f.1 s
+  · change f.val ((ticks T (c s) ω:ℝ)*h)=f.val s
     let v := (ticks T (c s) ω:ℝ)*h
     have vb : v∈Icc 0 (T+1) := by
       refine ⟨mul_nonneg (Nat.cast_nonneg _) hp.le,?_⟩
-      have e := (abs_le.mp (cBound (c s) (c s).2)).2
+      have e := (abs_le.mp (cBound (c s) (c s).property)).2
       change v-(c s:ℝ)≤δ at e
-      have ct := (c s).2.2
+      have ct := (c s).property.2
       linarith
-    apply same_read_between (f:=f) ⟨s.2.1,by linarith [s.2.2]⟩ vb
+    apply same_read_between (f:=f) ⟨s.property.1,by linarith [s.property.2]⟩ vb
     intro t tm
     have ts := (mem t).mpr tm
     by_cases tT : t<T
@@ -207,10 +207,10 @@ theorem actual_epoch_window_match (f : U12B206.Film) {T ε : ℝ} (T0 : 0 < T) (
     · have tt : T<t := lt_of_le_of_ne (le_of_not_gt tT) (fun eq=>nT (eq ▸ ts))
       have tr := (Ends t ts).2
       rw [abs_of_neg (sub_neg.mpr tt)] at tr
-      have vv := (abs_le.mp (cBound (c s) (c s).2)).2
+      have vv := (abs_le.mp (cBound (c s) (c s).property)).2
       change v-(c s:ℝ)≤δ at vv
-      have vt : v<t := by linarith [(c s).2.2]
-      exact iff_of_false (not_le_of_gt (s.2.2.trans_lt tt)) (not_le_of_gt vt)
+      have vt : v<t := by linarith [(c s).property.2]
+      exact iff_of_false (not_le_of_gt (s.property.2.trans_lt tt)) (not_le_of_gt vt)
 
 open scoped Topology Classical ENNReal NNReal BigOperators in
 /-- Translate a true continuity-window time change, and extend it by
@@ -225,14 +225,14 @@ theorem shifted_clamp_window_metric (a : ℝ) {T η : ℝ} (T0 : 0 < T) (η0 : 0
   refine ⟨ε,ep,fun f g ⟨c,ct⟩=>?_⟩
   have zero : (c ⟨0,⟨le_rfl,T0.le⟩⟩:ℝ)=0 := by
     obtain ⟨s,e⟩ := c.surjective ⟨0,⟨le_rfl,T0.le⟩⟩
-    have q := c.monotone (show (⟨0,⟨le_rfl,T0.le⟩⟩ : Icc 0 T)≤s from s.2.1)
+    have q := c.monotone (show (⟨0,⟨le_rfl,T0.le⟩⟩ : Icc 0 T)≤s from s.property.1)
     rw [e] at q
-    exact le_antisymm q (c _).2.1
+    exact le_antisymm q (c _).property.1
   have last : (c ⟨T,⟨T0.le,le_rfl⟩⟩:ℝ)=T := by
     obtain ⟨s,e⟩ := c.surjective ⟨T,⟨T0.le,le_rfl⟩⟩
-    have q := c.monotone (show s≤(⟨T,⟨T0.le,le_rfl⟩⟩ : Icc 0 T) from s.2.2)
+    have q := c.monotone (show s≤(⟨T,⟨T0.le,le_rfl⟩⟩ : Icc 0 T) from s.property.2)
     rw [e] at q
-    exact le_antisymm (c _).2.2 q
+    exact le_antisymm (c _).property.2 q
   let F := timeShift (-a) (clipRegular T T0.le f)
   let G := timeShift (-a) (clipRegular T T0.le g)
   let neg : ℝ ≃o ℝ := OrderIso.addRight (-a)
@@ -258,7 +258,7 @@ theorem shifted_clamp_window_metric (a : ℝ) {T η : ℝ} (T0 : 0 < T) (η0 : 0
       rw [kv,add_sub_cancel_right]
       exact ins s
     have Kmem : K t∈Icc a (a+T) := by
-      have p := (c s).2
+      have p := (c s).property
       exact ⟨by linarith [p.1],by linarith [p.2]⟩
     have small : |K t-t|<ε := by
       have e : K t-t=(c s:ℝ)-(s:ℝ) := by
@@ -271,7 +271,7 @@ theorem shifted_clamp_window_metric (a : ℝ) {T η : ℝ} (T0 : 0 < T) (η0 : 0
       have e := eu (K t) Kmem t inside (by simpa only [Real.dist_eq] using small)
       simpa only [Real.dist_eq] using e.le
     refine max_le HC ((shade_diff_same_color (f:=F) (g:=G) ?_).trans HC)
-    rw [fe,ge,ce,cap_inside_id M,cap_inside_id (c s).2]
+    rw [fe,ge,ce,cap_inside_id M,cap_inside_id (c s).property]
     exact (ct s).2
   · have O : t-a∉Icc 0 T := by
       rintro ⟨x,y⟩

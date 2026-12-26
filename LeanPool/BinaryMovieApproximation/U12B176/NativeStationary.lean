@@ -35,11 +35,11 @@ theorem native_time_shift (seed : X) (a : ℝ) :
 include law in
 omit [IsProbabilityMeasure P] in
 theorem native_pair_bound (a b : ℝ) (ab : a ≤ b) :
-    P {f : RegularPath X | f.1 a≠f.1 b}≤ENNReal.ofReal ((b-a)*(∑ z,exits C z)) := by
+    P {f : RegularPath X | f.val a≠f.val b}≤ENNReal.ofReal ((b-a)*(∑ z,exits C z)) := by
   have e : MeasurableSet {f : ℝ→X | f a≠f b} :=
     (measurableSet_eq_fun (measurable_pi_apply a) (measurable_pi_apply b)).compl
   have h := native_mismatch C law a b ab
-  rw [Measure.map_apply measurable_subtype_coe e] at h
+  rw [Measure.map_apply measurable_subtypeVal e] at h
   exact h
 
 omit [Fintype X] in
@@ -69,7 +69,7 @@ the original finite native film. This includes countably many dyadic
 boundaries when combined with `Filter.eventually_all`. -/
 theorem no_deterministic_jump (x e : X) (t : ℝ) :
     ∀ᵐ f ∂P,¬Jump f x e t := by
-  let B (n : ℕ) := {f : RegularPath X | f.1 (approaching t n)≠f.1 t}
+  let B (n : ℕ) := {f : RegularPath X | f.val (approaching t n)≠f.val t}
   let U (N : ℕ) := ⋂ n : ℕ,B (N+n)
   have bound (n : ℕ) : P (B n)≤ENNReal.ofReal ((t-approaching t n)*(∑ z,exits C z)) :=
     native_pair_bound C P law _ _ (approaching_lt t n).le
@@ -92,7 +92,7 @@ theorem no_deterministic_jump (x e : X) (t : ℝ) :
     apply mem_iUnion.mpr
     refine ⟨N,mem_iInter.mpr (fun n=>?_ )⟩
     have g : l<approaching t (N+n) := hN (N+n) (by omega)
-    change f.1 (approaching t (N+n))≠f.1 t
+    change f.val (approaching t (N+n))≠f.val t
     rw [fe,left _ g (approaching_lt t _)]
     exact ne
   rw [ae_iff]

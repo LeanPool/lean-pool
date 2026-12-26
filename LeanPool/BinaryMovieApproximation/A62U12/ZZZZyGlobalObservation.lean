@@ -30,7 +30,7 @@ theorem absolute_sorted (c : S → Bool) (a : ℝ) (l : List (ℝ≥0 × Bool)) 
   | nil => simp [absoluteFrames,weakFrames]
   | cons q l ih =>
     rcases q with ⟨d,b⟩;obtain ⟨s,lo⟩ := ih (a+d)
-    have h : a≤a+d := le_add_of_nonneg_right d.2
+    have h : a≤a+d := le_add_of_nonneg_right d.val_nonneg
     exact ⟨List.pairwise_cons.mpr ⟨lo,s⟩,fun q hq
       => by
         rcases List.mem_cons.mp hq with rfl | hh

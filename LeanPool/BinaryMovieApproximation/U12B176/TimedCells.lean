@@ -43,7 +43,7 @@ theorem firstMarked_literal [Finite X]
     f∈firstMarked h x e E↔∃ t∈E,First f 0 h x e t := by
   let : Fintype X := Fintype.ofFinite X
   let m:=emitted (atMicro x) h (seed x) f
-  change ((firstTick h x m<h ∧ firstTick h x m∈E ∧ _) ∧ f.1 0=x)↔_
+  change ((firstTick h x m<h ∧ firstTick h x m∈E ∧ _) ∧ f.val 0=x)↔_
   constructor
   · rintro ⟨⟨ht,he,hg⟩,hx⟩
     have v : f∈firstDirected h x e := ⟨⟨ht,mem_univ _,hg⟩,hx⟩

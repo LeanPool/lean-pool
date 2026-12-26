@@ -28,7 +28,7 @@ def exitClock (a T : ℝ) (x : Inside d) (e : X) := (volume.restrict (Ioc a T)).
     (fun s => ENNReal.ofReal (escapeK C d (s-a) x e)*(ENNReal.ofReal (C.π e))⁻¹)
 /-- Couple the exit-time clock and path law, restricting to paths at the destination at exit. -/
 def joined (P : Measure (RegularPath X)) (a T : ℝ) (x : Inside d) (e : X) :=
-  ((exitClock C d a T x e).prod P).restrict {q : ℝ×RegularPath X | q.2.1 q.1=e}
+  ((exitClock C d a T x e).prod P).restrict {q : ℝ×RegularPath X | q.2.val q.1=e}
 /-- Distribution of the spliced marked movie over the observation interval. -/
 def markedBranch (P : Measure (RegularPath X)) (c : X → Y) (y : Y) (a T : ℝ) (x : Inside d) (e :
     X) :=
@@ -38,7 +38,7 @@ theorem pinned_section_meas (P : Measure (RegularPath X)) [IsFiniteMeasure P]
     {H : Set (ℝ × RegularPath X)} (mH : MeasurableSet H) (e : X) :
     Measurable (fun s => pinned C P s e (Prod.mk s ⁻¹' H)) := by
   classical
-  let D := {p : ℝ × RegularPath X | p.2.1 p.1 = e}
+  let D := {p : ℝ × RegularPath X | p.2.val p.1 = e}
   have eq (s : ℝ) :
     pinned C P s e (Prod.mk s ⁻¹' H) =
       (ENNReal.ofReal (C.π e))⁻¹ * P (Prod.mk s ⁻¹' (H ∩ D)) := by
@@ -52,7 +52,7 @@ theorem joined_value (P : Measure (RegularPath X)) [IsFiniteMeasure P] (a T : �
     joined C d P a T x e H =
       ∫⁻ s in Ioc a T,
         ENNReal.ofReal (escapeK C d (s - a) x e) * pinned C P s e (Prod.mk s ⁻¹' H) := by
-  let D := {p : ℝ × RegularPath X | p.2.1 p.1 = e}
+  let D := {p : ℝ × RegularPath X | p.2.val p.1 = e}
   have md : MeasurableSet D := joint_regPin e
   rw [joined, Measure.restrict_apply mH, Measure.prod_apply (mH.inter md)]
   have mdens :

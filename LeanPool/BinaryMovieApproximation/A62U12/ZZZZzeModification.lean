@@ -69,7 +69,7 @@ theorem modification_law [Finite S]
     (bd : ∀ a b : ℝ,a≤b→μ {f | f a≠f b}≤ENNReal.ofReal ((b-a)*D)) :
     (μ.map (takeRegular seed)).map Subtype.val=μ := by
   let : Fintype S := Fintype.ofFinite S
-  rw [Measure.map_map measurable_subtype_coe (takeRegular_meas seed)]
+  rw [Measure.map_map measurable_subtypeVal (takeRegular_meas seed)]
   let fam (i : Finset ℝ) := μ.map (i.restrict (π:=fun _ => S))
   have lim : IsProjectiveLimit (α:=fun _ : ℝ => S) μ fam := fun _ => rfl
   symm;apply lim.unique
