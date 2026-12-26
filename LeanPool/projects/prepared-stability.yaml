@@ -1,0 +1,121 @@
+slug: prepared-stability
+
+title: "Prepared-background stability of the C19 compensated sector: splitting boundary, finite chains, interface ramps, transfer dynamics, and phase separation"
+
+summary: >-
+  In the declared compensated C19 density model with site energy
+  compF and second derivative compFpp, the exact splitting identity
+  separates a quadratic term from a nonnegative sixth-order
+  remainder; compFpp is positive for y at most 177 and at least 545
+  and negative on the integer band 178 to 544, so uniform density
+  is splitting-stable outside the band and explicit splits inside
+  it, including 177/545 at mean 361 and the clock density 2289/10,
+  beat uniform below exact critical coupling thresholds. Finite
+  chains with adjacent coupling admit a constant-profile minimizer
+  under a stated supporting-line hypothesis; linear interface ramps
+  cut bond coupling by exactly the width; mean-conserved two-site
+  transfer dissipates and iterated relaxation is sandwiched when
+  midpoint curvature is nonnegative; two-site Hessian positivity is
+  exactly a and a+2 kappa nonnegative with a Gershgorin chain
+  bound; and any common-frequency density lies in (690, 691) and
+  is unique, obstructing stationary compensated steps at ordinary
+  densities. Reduced compensated model only: full C19 dynamical
+  stability with phases, area term, and interface bonds, existence
+  of a prepared background, and any measured tie are not proved.
+  Approximate roots 177.56 and 544.44 are gate numerics, not Lean
+  claims. Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.PreparedStability.Imports
+
+authors:
+  - Joseph Bolle
+
+source:
+  title: Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests
+  authors:
+    - Joseph Bolle
+  url: https://doi.org/10.5281/zenodo.25661461
+  license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_evidence: >-
+  Joseph Bolle directed the research and selected the model. AI assisted
+  with the Lean formalization, audit, and LeanPool port.
+
+main_declarations:
+  - LeanPool.PreparedStability.splitting_identity
+  - LeanPool.PreparedStability.compFpp_pos_low
+  - LeanPool.PreparedStability.splitting_stable
+  - LeanPool.PreparedStability.two_boundaries
+  - LeanPool.PreparedStability.stabConstant_minimizer
+  - LeanPool.PreparedStability.stabRamp_coupling
+  - LeanPool.PreparedStability.stabSmoothing_threshold_iff
+  - LeanPool.PreparedStability.transfer_dissipates_t_mem
+  - LeanPool.PreparedStability.relaxIter_energy_sandwich
+  - LeanPool.PreparedStability.twoSiteQ_psd_iff
+  - LeanPool.PreparedStability.chainQ_le_gershgorin
+  - LeanPool.PreparedStability.coupledDelta_neg_iff
+  - LeanPool.PreparedStability.two_phase_184_beats_uniform
+  - LeanPool.PreparedStability.common_freq_bracket
+  - LeanPool.PreparedStability.common_freq_unique
+
+main_results:
+  - declaration: LeanPool.PreparedStability.splitting_identity
+    informal: >-
+      Exact two-site splitting identity: excess over uniform equals compFpp y times d squared plus the stated nonnegative sixth-order remainder.
+  - declaration: LeanPool.PreparedStability.compFpp_pos_low
+    informal: >-
+      The compensated second derivative is positive for y at most 177 (sufficient integer bound; approximate root 177.56 is not a Lean claim).
+  - declaration: LeanPool.PreparedStability.splitting_stable
+    informal: >-
+      If compFpp y is nonnegative, splitting y into y+d and y-d does not lower compensated energy.
+  - declaration: LeanPool.PreparedStability.two_boundaries
+    informal: >-
+      If rho at most S0 and rho at most 177, compensation is nonnegative and compFpp rho is positive; separate sufficient conditions, not an identification.
+  - declaration: LeanPool.PreparedStability.stabConstant_minimizer
+    informal: >-
+      Under a stated supporting-line hypothesis at every site present, zero total deviation, and kappa nonnegative, the constant profile minimizes finite-chain compensated energy. Supporting-line existence is an input, not derived from pointwise compFpp.
+  - declaration: LeanPool.PreparedStability.stabRamp_coupling
+    informal: >-
+      A linear ramp over k steps has coupling exactly one k-th of the single step bond.
+  - declaration: LeanPool.PreparedStability.stabSmoothing_threshold_iff
+    informal: >-
+      Local excess D is beaten by ramp coupling saving exactly when k D is at most bond times (k-1).
+  - declaration: LeanPool.PreparedStability.transfer_dissipates_t_mem
+    informal: >-
+      Mean-conserved two-site transfer with factor t in [0,2] does not increase compensated energy when compFpp at the midpoint is nonnegative.
+  - declaration: LeanPool.PreparedStability.relaxIter_energy_sandwich
+    informal: >-
+      Iterated relaxation energy stays between uniform-midpoint energy and initial energy under the same midpoint condition and t in [0,2].
+  - declaration: LeanPool.PreparedStability.twoSiteQ_psd_iff
+    informal: >-
+      Two-site quadratic form is nonnegative for all sites exactly when a nonnegative and a+2 kappa nonnegative.
+  - declaration: LeanPool.PreparedStability.chainQ_le_gershgorin
+    informal: >-
+      For kappa nonnegative, finite-chain quadratic form is at most (a+4 kappa) times sum of squares.
+  - declaration: LeanPool.PreparedStability.coupledDelta_neg_iff
+    informal: >-
+      For nonzero split d, coupled split beats uniform exactly when kappa is below the stated critical kappaCrit y d.
+  - declaration: LeanPool.PreparedStability.two_phase_184_beats_uniform
+    informal: >-
+      The 177/545 two-phase split of mean 361 beats uniform for kappa at most 2/5.
+  - declaration: LeanPool.PreparedStability.common_freq_bracket
+    informal: >-
+      Any rational common-frequency density c19w y = y lies strictly between 690 and 691; existence over Rat is not claimed.
+  - declaration: LeanPool.PreparedStability.common_freq_unique
+    informal: >-
+      At most one density satisfies c19w y = y.
+
+tags:
+  - mathematical-physics
+  - stability
+  - phase-separation
+
+msc:
+  - 81Q05
+  - 35P25
