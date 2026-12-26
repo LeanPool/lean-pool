@@ -13,22 +13,18 @@ meta import LeanPoolLinters.Challenge
 challenge_pair
 
 open Theorie.Matroides Theorie.Reseaux
-
-universe u₁ u₂ u₃ u₄
-
-open scoped Classical in
 /-- An edge equivalence of finite networks identifies their graphic matroids exactly
 when it is realized by Whitney two-isomorphism. -/
 public theorem whitney_twoIsomorphism_theorem :
-    ∀ {V : Type u₁} {W : Type u₂} {E : Type u₃} {F : Type u₄}
+    ∀ {V W E F : Type*}
       [Fintype V] [Fintype W] [Finite E] [Finite F]
       (G : Network V E) (H : Network W F) (f : E ≃ F)
       (_ : ∀ v : V, ∃ e : E, G.tail e = v ∨ G.head e = v)
       (_ : ∀ w : W, ∃ e : F, H.tail e = w ∨ H.head e = w),
-      G.graphicMatroid.mapEquiv f = H.graphicMatroid ↔ WhitneyTwoIsomorphic G H f :=
+      (@Network.graphicMatroid V E _ (Classical.decEq E) G).mapEquiv f =
+        @Network.graphicMatroid W F _ (Classical.decEq F) H ↔ WhitneyTwoIsomorphic G H f :=
   sorry
 
-open scoped Classical in
 /-- For a loopless three-connected source, a graphic-matroid equivalence is
 realized by an unoriented graphical isomorphism inducing the given edge map. -/
 public theorem whitney_threeConnected_unilateral_specialization :

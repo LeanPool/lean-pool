@@ -30,10 +30,10 @@ main_declarations:
 main_results:
 - declaration: Theorie.Reseaux.whitney_twoIsomorphism_theorem
   informal: An edge bijection between finite networks without isolated vertices identifies their graphic matroids exactly when it is realized by Whitney two-isomorphism.
-  source_ref: James Oxley, Matroid Theory, second edition (2011), Chapter 5, pp. 135–157, and the upstream Whitney theorem.
+  source_ref: James Oxley, Matroid Theory, second edition (2011), Theorem 5.3.1, p. 146, with the edge correspondence fixed as in the proof on p. 149.
 - declaration: Theorie.Reseaux.whitney_threeConnected_unilateral_specialization
   informal: For a loopless source with three-connected simple support and a target without isolated vertices, graphic matroid equivalence is equivalent to unoriented graphical isomorphism inducing the prescribed edge bijection.
-  source_ref: The upstream graphic-matroid reconstruction theorem and Whitney announcement.
+  source_ref: The upstream graphic-matroid reconstruction theorem, a unilateral form of Oxley, Lemma 5.3.2, p. 146.
 tags:
 - matroids
 - graph-connectivity
