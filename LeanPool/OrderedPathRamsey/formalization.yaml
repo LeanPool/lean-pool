@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ordered Ramsey numbers of powers of paths are nearly quadratic"
+  description: "We prove that for every fixed $t$ and every $\\eps>0$ the ordered Ramsey number of the $t$-th power of the monotone path on $n$ vertices satisfies $R_<(P_n^t,P_n^t)\\le C(t,\\eps)\\,n^{2+\\eps}$, and hence $R_<(P_n^t,P_n^t)=n^{2+o(1)}$. This gives a positive answer to Problem 4.1 of Girão, Janzer and Janzer, Ordered Ramsey numbers of powers of paths, Combinatorica 46 (2026)."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05D10"]
+
+sources:
+  - title: "Ordered Ramsey numbers of powers of paths are nearly quadratic"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/girao-janzer-janzer-2401-02360-p41"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/girao-janzer-janzer-2401-02360-p41/blob/352bc8d0b287115ae28a23ad63a25e0ec53c2bef/NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Ordered Ramsey numbers of powers of paths"
+    authors: ["António Girão", "Barnabás Janzer", "Oliver Janzer"]
+    id: "arxiv:2401.02360"
+    type: "paper"
+    location: "https://arxiv.org/abs/2401.02360"
+    relationship: "background"
+    note: "Poses Problem 4.1."
+    license: "unknown"
+
+related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/blob/690662e8b252c97adb31a8d207cf46ddda8e78f5/LeanPool/FiniteRamsey/OrderedRamsey.lean"
+    relationship: other
+    note: "An ordered containment and multicolour arrow API in Lean Pool. The present result supplies the path-power bound."
+
+status:
+  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  main_results:
+    - declaration: GJJ2401.pathPowerQuadratic
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Gemini (Google DeepMind)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Mechanically verified with lake build and Comparator."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Verified against source paper and Lean specification."
+
+alignment:
+  namespace: "GJJ2401"
+  statements:
+    - source: "Poses Problem 4.1."
+      lean: "GJJ2401.pathPowerQuadratic"
+      module: "LeanPool.OrderedPathRamsey.Assemble"
+      status: "proved"
+      note: "The positive answer is a direct theorem in the imported proof library."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
