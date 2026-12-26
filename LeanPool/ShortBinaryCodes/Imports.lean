@@ -18,6 +18,7 @@ public import LeanPool.ShortBinaryCodes.Aut32Moves
 public import LeanPool.ShortBinaryCodes.Aut32Table3
 public import LeanPool.ShortBinaryCodes.Aut32Table5
 public import LeanPool.ShortBinaryCodes.Aut32Transfer
+public import LeanPool.ShortBinaryCodes.Bilinear
 public import LeanPool.ShortBinaryCodes.Cells32
 public import LeanPool.ShortBinaryCodes.ClassSize32
 public import LeanPool.ShortBinaryCodes.Clique32
@@ -42,7 +43,10 @@ public import LeanPool.ShortBinaryCodes.DualMacWilliams
 public import LeanPool.ShortBinaryCodes.DualProfiles
 public import LeanPool.ShortBinaryCodes.DualRadius
 public import LeanPool.ShortBinaryCodes.Equiv32
+public import LeanPool.ShortBinaryCodes.ExactRange
 public import LeanPool.ShortBinaryCodes.Example19
+public import LeanPool.ShortBinaryCodes.Family
+public import LeanPool.ShortBinaryCodes.FirstRank
 public import LeanPool.ShortBinaryCodes.Fit32
 public import LeanPool.ShortBinaryCodes.Force31
 public import LeanPool.ShortBinaryCodes.Four32
@@ -73,7 +77,9 @@ public import LeanPool.ShortBinaryCodes.Pad31Cycle
 public import LeanPool.ShortBinaryCodes.Pad31Equiv
 public import LeanPool.ShortBinaryCodes.Pad31Isomorphism
 public import LeanPool.ShortBinaryCodes.Pad31Orders
+public import LeanPool.ShortBinaryCodes.PairFamily
 public import LeanPool.ShortBinaryCodes.PairRigidity
+public import LeanPool.ShortBinaryCodes.Parameter
 public import LeanPool.ShortBinaryCodes.ParentBound32
 public import LeanPool.ShortBinaryCodes.Proj32
 public import LeanPool.ShortBinaryCodes.Proj32Defs
@@ -86,16 +92,19 @@ public import LeanPool.ShortBinaryCodes.Puncture32
 public import LeanPool.ShortBinaryCodes.Puncture32Parity
 public import LeanPool.ShortBinaryCodes.Puncture32Residual
 public import LeanPool.ShortBinaryCodes.Radius31
+public import LeanPool.ShortBinaryCodes.Rank
 public import LeanPool.ShortBinaryCodes.Reduce32
 public import LeanPool.ShortBinaryCodes.Reframe32
 public import LeanPool.ShortBinaryCodes.Reset31
 public import LeanPool.ShortBinaryCodes.Residue19Moment
+public import LeanPool.ShortBinaryCodes.Restrict
 public import LeanPool.ShortBinaryCodes.Sep32
 public import LeanPool.ShortBinaryCodes.Sep32Coset
 public import LeanPool.ShortBinaryCodes.Sep32Defs
 public import LeanPool.ShortBinaryCodes.Sep32Normalize
 public import LeanPool.ShortBinaryCodes.Sep32Rotation
 public import LeanPool.ShortBinaryCodes.Sharp32
+public import LeanPool.ShortBinaryCodes.SharpBound
 public import LeanPool.ShortBinaryCodes.Short13
 public import LeanPool.ShortBinaryCodes.Short19Elementary
 public import LeanPool.ShortBinaryCodes.ShortSolution
@@ -106,4 +115,5 @@ public import LeanPool.ShortBinaryCodes.Structure31
 public import LeanPool.ShortBinaryCodes.Submission
 public import LeanPool.ShortBinaryCodes.Tail32
 public import LeanPool.ShortBinaryCodes.Universal
+public import LeanPool.ShortBinaryCodes.Vacuity
 public import LeanPool.ShortBinaryCodes.Words31

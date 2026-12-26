@@ -29,11 +29,15 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 module
 
 public import LeanPool.ShortBinaryCodes.ShortSolution
+public import LeanPool.ShortBinaryCodes.ExactRange
+public import LeanPool.ShortBinaryCodes.Vacuity
 meta import LeanPoolLinters.Challenge
 
 /-!
 The length-32 three-weight problem and the optimal codes of lengths 31 and 32.
 All coordinates are retained. Equivalence is by coordinate permutation.
+The last eight statements concern central weights. The family maximum allows
+missing weights, while the projective spectrum requires all three weights.
 -/
 
 challenge_pair
@@ -350,4 +354,61 @@ public theorem problem_binarydual_radius32 :
       (∃ y : Fin 32 → ZMod 2, ∀ x : BinaryDual.dual C, 4 ≤ wt (x.val + y)) ∧
       (∀ y : Fin 32 → ZMod 2, (∀ x : BinaryDual.dual C, 4 ≤ wt (x.val + y)) →
         BinaryDual.neighbours (BinaryDual.dual C) y 4 = 40) :=
+  sorry
+
+open LeanPool.ShortBinaryCodes.General.Pairs
+
+public theorem problem_dimension_obstruction :
+    ∀ {n : ℕ} (C : Space n) (b : ℤ)
+      (_hw : ∀ x : C, x ≠ 0 →
+        (n : ℤ) - 2 * (wt x.val : ℤ) = 0 ∨ ((n : ℤ) - 2 * (wt x.val : ℤ)) ^ 2 = 2 * b),
+      (2 : ℤ) ^ Module.finrank (ZMod 2) C * (2 * (n : ℤ) ^ 2 - (b + 1) ^ 2) ≤
+        (n : ℤ) ^ 4 - 2 * b * (n : ℤ) ^ 2 :=
+  sorry
+
+public theorem problem_cubic_divisibility :
+    ∀ {n : ℕ} (C : Space n) (b : ℤ) (_even : Even (n : ℤ))
+      (_hw : ∀ x : C, x ≠ 0 →
+        (n : ℤ) - 2 * (wt x.val : ℤ) = 0 ∨ ((n : ℤ) - 2 * (wt x.val : ℤ)) ^ 2 = 2 * b),
+      (2 : ℤ) * 2 ^ Module.finrank (ZMod 2) C ∣ (n : ℤ) ^ 3 - 2 * b * n :=
+  sorry
+
+public theorem problem_length32 :
+    ∀ (C : Space 32) (_hw : ∀ x : C, x ≠ 0 →
+      wt x.val = 12 ∨ wt x.val = 16 ∨ wt x.val = 20),
+      Module.finrank (ZMod 2) C ≤ 10 :=
+  sorry
+
+public theorem problem_length40 :
+    ∀ (C : Space 40) (_hw : ∀ x : C, x ≠ 0 →
+      wt x.val = 16 ∨ wt x.val = 20 ∨ wt x.val = 24),
+      Module.finrank (ZMod 2) C ≤ 10 :=
+  sorry
+
+public theorem problem_length96 :
+    ∀ (C : Space 96) (_hw : ∀ x : C, x ≠ 0 →
+      wt x.val = 40 ∨ wt x.val = 48 ∨ wt x.val = 56),
+      Module.finrank (ZMod 2) C ≤ 12 :=
+  sorry
+
+public theorem problem_ruledOut :
+    ∀ (n k t : ℕ)
+      (_par : (n, k, t) ∈ ([(120, 12, 24), (160, 13, 16), (168, 13, 24), (192, 12, 24),
+        (192, 14, 16), (216, 13, 24), (24, 12, 8), (32, 11, 8), (64, 14, 16), (72, 12, 24),
+        (96, 13, 16)] : List (ℕ × ℕ × ℕ)))
+      (C : Space n) (_dim : k ≤ Module.finrank (ZMod 2) C)
+      (_hw : ∀ x : C, x ≠ 0 →
+        wt x.val = (n - t) / 2 ∨ wt x.val = n / 2 ∨ wt x.val = (n + t) / 2),
+      False :=
+  sorry
+
+public theorem problem_maximum :
+    ∀ (u t n : ℕ) (_hu : 3 ≤ u) (_ht : t = 2 ^ u) (_hn : n = t * (t - 1)),
+      IsGreatest {k | ∃ C : Space n, Module.finrank (ZMod 2) C = k ∧ profile t n C} (3 * u) :=
+  sorry
+
+public theorem problem_spectrum :
+    ∀ (u t n : ℕ) (_hu : 3 ≤ u) (_ht : t = 2 ^ u) (_hn : n = t * (t - 1)) (k : ℕ),
+      (∃ C : Space n, Module.finrank (ZMod 2) C = k ∧ profile t n C ∧
+        distinct C ∧ allThree t n C) ↔ 2 * u < k ∧ k ≤ 3 * u :=
   sorry

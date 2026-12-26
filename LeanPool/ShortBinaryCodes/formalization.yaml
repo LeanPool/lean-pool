@@ -1,21 +1,24 @@
 version: v0.4
 project:
-  name: Optimal binary linear codes of lengths 31 and 32, their extensions and duals
-  description: Binary linear codes of length 32 with all nonzero weights in {12,16,20} have
-    dimension at most ten. At dimension ten there are precisely four classes under permutations
-    of all 32 positions. The class of the extension by the all-ones word and the number of zero
-    positions together form a complete invariant. Each optimal parent contains 1024 complements
-    in two orbits of sizes 992 and 32. The solution also classifies binary [32,11] codes of
-    minimum distance at least twelve under that hypothesis alone, proves optimality and determines
-    automorphism orders and labelled counts. It includes a general square bound with an equality
-    criterion and a sharp dimension bound of nine in length 19 at minimum distance at least
-    six. Binary linear codes of length 31 and minimum distance at least twelve have dimension
-    at most ten. There are two classes attaining ten and twelve labelled cyclic codes among
-    the optima. After zero padding in the last position, each optimum lies in a unique
-    dimension-eleven parent of distance at least twelve. We prove the weight restrictions, class sizes, automorphism
-    orders, covering radius eleven and the description of the deepest coset. For the duals of
-    the optima in lengths 31 and 32 we determine the full spectra, the designs of minimum supports
-    and the covering radii three and four.
+  name: Optimal binary codes of lengths 31 and 32 and sharp dimensions from weight restrictions
+  description: Binary linear codes of length 32 with all nonzero weights in {12,16,20} have dimension
+    at most ten. At dimension ten there are precisely four classes under permutations of all 32
+    positions. The class of the extension by the all-ones word and the number of zero positions
+    together form a complete invariant. Each optimal parent contains 1024 complements in two orbits
+    of sizes 992 and 32. The solution also classifies binary [32,11] codes of minimum distance
+    at least twelve under that hypothesis alone, proves optimality and determines automorphism
+    orders and labelled counts. It includes a general square bound with an equality criterion and
+    a sharp dimension bound of nine in length 19 at minimum distance at least six. Binary linear
+    codes of length 31 and minimum distance at least twelve have dimension at most ten. There are
+    two classes attaining ten and twelve labelled cyclic codes among the optima. After zero padding
+    in the last position, each optimum lies in a unique dimension-eleven parent of distance at
+    least twelve. We prove the weight restrictions, class sizes, automorphism orders, covering
+    radius eleven and the description of the deepest coset. For the duals of the optima in lengths
+    31 and 32 we determine the full spectra, the designs of minimum supports and the covering radii
+    three and four. For general binary subspaces we give a fourth moment inequality and an even-length
+    cubic divisibility condition. For t = 2^u, u ≥ 3 and n = t(t − 1), the upper bound 3u uses
+    the paired fourth moment. A finite field construction and the first two moments determine the
+    exact projective dimensions with all three weights.
   authors:
   - Ranbaixin
   responsible_maintainers:
@@ -49,15 +52,14 @@ sources:
     classes. We prove the parent classification without a classification table. Page 23 reports
     both class counts, both dual distances and the transitive automorphism groups. The solution
     checks the classifications from first principles.
-- title: Weight distributions of cosets of two-error-correcting binary BCH codes, extended or
-    not
+- title: Weight distributions of cosets of two-error-correcting binary BCH codes, extended or not
   authors:
   - P. Charpin
   id: https://doi.org/10.1109/18.333859
   type: paper
   relationship: background
-  note: For the exponent-three parent, section III.C and Table V give the corresponding coset
-    counts and spectra. Our orbits concern actual complements in each of two parents.
+  note: For the exponent-three parent, section III.C and Table V give the corresponding coset counts
+    and spectra. Our orbits concern actual complements in each of two parents.
 - title: The permutation group of affine-invariant extended cyclic codes
   authors:
   - T. P. Berger
@@ -84,9 +86,8 @@ sources:
   id: https://aeb.win.tue.nl/codes/tfci/tfci.pdf
   type: paper
   relationship: background
-  note: Deleting the final generator in the two arrays on page 3 gives examples matching both
-    complement orbits for the exponent-five parent. The TFCI code itself includes the all-ones
-    word.
+  note: Deleting the final generator in the two arrays on page 3 gives examples matching both complement
+    orbits for the exponent-five parent. The TFCI code itself includes the all-ones word.
 - title: On strongly walk regular graphs, triple sum sets and their codes
   authors:
   - M. Kiermaier
@@ -98,7 +99,9 @@ sources:
   type: paper
   relationship: background
   note: Table 3.1 and Appendix A of arXiv:2012.06160v3 give a full-support spectrum and an example.
-    The table gives a lower bound on the number of classes.
+    The table gives a lower bound on the number of classes. The spectrum source also explains how
+    Lemma 3.1(iii) gives the 3u upper bound. The Lean proof uses the paired fourth moment. No priority
+    claim is made.
 - title: Divisible minimal codes
   authors:
   - V. Chubenko
@@ -106,8 +109,8 @@ sources:
   id: https://arxiv.org/abs/2312.00885v3
   type: paper
   relationship: background
-  note: Page 10 gives representatives of both length-31 types obtained here on deleting the
-    zero position.
+  note: Page 10 gives representatives of both length-31 types obtained here on deleting the zero
+    position.
 - title: Bounds on the minimum distance of linear codes
   authors:
   - M. Grassl
@@ -134,8 +137,8 @@ sources:
   id: https://neilsloane.com/doc/Me120.pdf
   type: paper
   relationship: independently-proves
-  note: Table I includes the distance-twelve cyclic codes and their radius. We characterize
-    the entire last layer without requiring cyclic coordinates.
+  note: Table I includes the distance-twelve cyclic codes and their radius. We characterize the
+    entire last layer without requiring cyclic coordinates.
 - title: Automorphism groups of cyclic codes
   authors:
   - R. Bienert
@@ -179,15 +182,47 @@ sources:
   type: paper
   relationship: background
   note: Theorem 1 records the binary design criterion. No theorem from this paper is imported.
+- title: Sharp dimensions of binary codes of length t(t-1) with three allowed weights
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The sharp maximum and projective dimension spectrum are the two results in ExactRange.
+- title: Dimension and divisibility obstructions for binary central weight sets
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: Six results for binary linear codes. Each of the two moment tests fixes one integer b
+    for all nonzero words. The cubic divisibility test requires even length.
+- title: A paired fourth moment identity and integer bounds for binary codes
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5d33504504a27df0b21a6fa13a81a6261f903bf/results/pair-moment
+  type: other
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The source of the paired fourth moment identity and integer bound used inside the sharp
+    upper bound. The spectrum project contains all four of its source modules. The paired moment
+    is a supporting lemma here.
+- title: Earlier Lean development of the binary code moment bounds
+  type: other
+  relationship: adapts
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a5aa0a1e43f9f11ff7c0df18ec023b8891d8a46a
+  authors:
+  - Ranbaixin
+  note: The earlier development already contains the fourth moment inequality and the bounds at
+    lengths 32 and 40. The central weight project adds cubic divisibility for even lengths, the
+    length 96 bound and eleven exclusions.
 automation:
   methods:
   - method: agent
     models:
     - OpenAI GPT-6 family
     framework: OpenAI Codex
-    prompting_notes: OpenAI Codex developed the length-32 parent classification and the length-31
-      distance, enumeration and dual arguments. It wrote the Lean proofs, computed witnesses,
-      checked the results and prepared both sources, their documentation and this port.
+    prompting_notes: OpenAI Codex developed the classification, distance, counting, dual and moment
+      arguments, formalized the proofs and prepared the four sources and their adaptation.
   - method: agent
     models:
     - DeepSeek Flash
@@ -196,27 +231,41 @@ automation:
     prompting_notes: Historical assistance in the earlier project only. DeepSeek Flash suggested
       an index-swap parity argument for the shared library. MiMo participated in earlier checks.
       No answer from a model is a proof input.
+  notes: OpenAI Codex produced most of the Lean proofs and assisted with mathematical arguments,
+    checks, documentation and this adaptation. DeepSeek Flash suggested exchanging two positions
+    in a parity argument. Codex developed the unordered-pair proof. DeepSeek Flash and Xiaomi MiMo
+    also assisted earlier investigations and checks in the wider project. No model output is a
+    proof premise.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI Codex
-  notes: The recorded agent reviews concern the two original sources, including their quantified
-    statements, exhaustion, group orders, distance reduction, cyclic counts, dual designs and
-    comparison checks. These reviews do not certify the port. No human peer review is claimed.
+  notes: The source projects record Codex reviews. Independent Codex checks compared the six
+    moment statements and the proof sources across the two central weight revisions. The
+    combined adaptation requires separate validation. No human peer review is claimed.
 fidelity:
   divergences: The classification in dimension ten at length 32 requires the weight set restriction.
     In dimension eleven at length 32, and in dimension ten at length 31, the only distance hypothesis
     is minimum distance at least twelve. Permutations act on all positions, including zero positions.
-    Labelled counts count subspaces. All padded words vanish at the last position.
-    The parent contains the all-ones word. The radii three and four concern the duals.
-    No external enumerator or classification is a premise.
+    Labelled counts count subspaces. All padded words vanish at the last position. The parent contains
+    the all-ones word. The radii three and four concern the duals. No external enumerator or classification
+    is a premise. The original namespace ThreeWeight becomes LeanPool.ShortBinaryCodes. The general
+    fourth moment inequality allows every integer b. Cubic divisibility assumes even length. The
+    numerical bounds at lengths 40 and 96 make no claim of attainment. The finite list excludes
+    dimensions at least k and includes the bounds at lengths 32 and 96. The power-of-two family
+    permits arbitrary columns for the maximum. The strict lower endpoint belongs to the projective
+    spectrum with all three weights present.
 status:
-  scope: At minimum distance at least twelve, the maximum dimensions at lengths 31 and 32 are
-    ten and eleven, with two permutation classes each. Append a zero to every word of a length-31
-    optimum. The resulting subspace lies in a unique length-32 optimum, obtained by adjoining
-    the all-ones word. With nonzero weights restricted to {12,16,20}, the ten-dimensional codes
-    of length 32 form four classes. We also give labelled counts, group orders, dual weight
-    distributions and covering radii.
+  scope: At minimum distance at least twelve, binary linear codes of lengths 31 and 32 have maximum
+    dimensions ten and eleven, respectively, with two permutation classes at each length. Padding
+    a length-31 optimum by zero and adjoining the all-ones word gives its unique optimal length-32
+    parent. At length 32 with nonzero weights restricted to {12,16,20}, the maximum dimension is
+    ten and there are four optimal classes. We determine labelled counts, group orders, dual weight
+    distributions and covering radii. The same coordinate characters give moment bounds for arbitrary
+    lengths. For t = 2^u, u ≥ 3, and n = t(t − 1), allowing only nonzero weights in {(n − t)/2,
+    n/2, (n + t)/2} gives maximum dimension 3u, even allowing zero and repeated columns and missing
+    weights. For projective codes attaining all three weights, exactly the dimensions 2u < k ≤
+    3u occur.
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
@@ -364,54 +413,96 @@ status:
   - declaration: LeanPool.ShortBinaryCodes.General.BinaryDual.radius32
     file: LeanPool/ShortBinaryCodes/DualRadius.lean
     sorry_count: 0
-  notes: The two source developments compare 20 and 28 statements on Lean 4.35.0. The paired
-    exercises cover the same 48 declarations. The deliberate proof holes are confined to Challenge.lean.
-    The known classifications and numerical results are credited without a priority claim.
+  - declaration: LeanPool.ShortBinaryCodes.General.dimension_obstruction
+    file: LeanPool/ShortBinaryCodes/Universal.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.cubic_divisibility
+    file: LeanPool/ShortBinaryCodes/Cubic.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.length32
+    file: LeanPool/ShortBinaryCodes/Universal.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.length40
+    file: LeanPool/ShortBinaryCodes/Universal.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.length96
+    file: LeanPool/ShortBinaryCodes/Cubic.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.ruledOut
+    file: LeanPool/ShortBinaryCodes/Vacuity.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Pairs.maximum
+    file: LeanPool/ShortBinaryCodes/ExactRange.lean
+    sorry_count: 0
+  - declaration: LeanPool.ShortBinaryCodes.General.Pairs.spectrum
+    file: LeanPool/ShortBinaryCodes/ExactRange.lean
+    sorry_count: 0
+  notes: The four original Lean 4.35.0 challenges supply 20, 28, 6 and 2 statements. Five central
+    weight results use implementations already in Universal and Cubic. The length-32 upper bound
+    is also the bound used by Sharp32.optimal. The paired moment identity is a supporting lemma.
+    Only Challenge.lean contains exercise holes.
 related_formalizations:
+- name: Palomar registration of all32
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000088&version=1
+  relationship: other
+  note: Covers only the source at commit b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24.
+- name: Palomar registration of short31
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000089&version=1
+  relationship: other
+  note: Covers only the source at commit 70b018a91c5991613918af09e6b358010a866490.
 - name: Four equivalence classes of extremal binary three-weight codes of length 32
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24/results/all32
   relationship: adapts
   note: Original MIT source at b5b03fa2e36fa4416cd42e3bd2340ebb8b403c24. The length-31 source repeats
-    all 69 modules. Shared proofs appear once. We omit CodeSpec and keep only the three
-    general character declarations from Moments, now in Universal.
+    all 69 modules. Shared proofs appear once. We omit CodeSpec and keep only the three general
+    character declarations from Moments, now in Universal.
 - name: Optimal binary linear codes of length 31, their extensions and duals
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/70b018a91c5991613918af09e6b358010a866490/results/short31
   relationship: adapts
-  note: Original MIT source at 70b018a91c5991613918af09e6b358010a866490. The length-31 source
-    contains the parent classification and the dual results.
-- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/44b33d1e9b5230174a4e00707aad2cefb03b4ff1/results/central-moments
-  relationship: builds-on
-  note: Dimension and divisibility obstructions for binary central weight sets. Uses the same
-    character argument, Universal and Cubic. That project gives a general obstruction and applications.
-    The present proof treats equality, classification and automorphisms in length 32.
+  note: Original MIT source at 70b018a91c5991613918af09e6b358010a866490. The length-31 source contains
+    the parent classification and the dual results.
+- name: Dimension and divisibility obstructions for binary central weight sets
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments
+  relationship: adapts
+  note: This MIT source gives the six statements and details the arithmetic of the eleven
+    exclusions. We retain the sign character and its orthogonality proof from the length 48
+    development.
+- name: Earlier source of the six central weight results
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/44b33d1e9b5230174a4e00707aad2cefb03b4ff1/results/central-moments
+  relationship: other
+  note: The first port used this revision. The new source clarifies the hypotheses and proof
+    outline. All seven Lean files, including the challenge, are byte-identical.
 - id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/e368355d573f711e98a7a564f0bb9a0509056634/results/central-moments
   relationship: builds-on
-  note: Earlier version of the central weight obstructions. This is the earlier metadata version
-    of the same four input modules. It is not an additional proof of the four-class result.
+  note: Earlier version of the central weight obstructions. The four-class theorem comes from
+    the separate length 32 classification.
 - id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a5aa0a1e43f9f11ff7c0df18ec023b8891d8a46a
   relationship: builds-on
-  note: Earlier fourth-moment library and central bounds. Contains the numerical upper bound
-    in length 32. The full equivalence criterion and exhaustion are outside that result.
-- id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5d33504504a27df0b21a6fa13a81a6261f903bf/results/pair-moment
+  note: The earlier development already contains the fourth moment inequality and the bounds at
+    lengths 32 and 40. The central weight project adds cubic divisibility for even lengths, the
+    length 96 bound and eleven exclusions.
+- name: A paired fourth moment identity and integer bounds for binary codes
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/b5d33504504a27df0b21a6fa13a81a6261f903bf/results/pair-moment
   relationship: builds-on
-  note: A paired fourth moment identity and integer bounds for binary codes. The sources share
-    the sign character and Universal. We specialize the method and analyze the equality case.
+  note: The source of the paired fourth moment identity and integer bound used inside the sharp
+    upper bound. The spectrum project contains all four of its source modules. The paired moment
+    is a supporting lemma here.
 - id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8
   relationship: builds-on
-  note: A sharp dimension bound for binary codes of length 48 with weights 20, 24 and 28. The
-    present project retains the sign character and its orthogonality proof. It does not import
-    the length-48 code definitions or bound.
+  note: A sharp dimension bound for binary codes of length 48 with weights 20, 24 and 28. The present
+    project retains the sign character and its orthogonality proof. It does not import the length-48
+    code definitions or bound.
 - id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a66dafd2b0005ef0cb0522b60a2de4c78d5ffb5c/results/transfer
   relationship: independent
-  note: Dimension transfer for complementary divisible binary codes. For n = 32, d = 12 and
-    q = 4 the earlier existence equivalence applies. We prove the extension and complement properties
-    directly and count all complements and their orbits in each parent. No code is imported
-    from the transfer project.
+  note: Dimension transfer for complementary divisible binary codes. For n = 32, d = 12 and q =
+    4 the earlier existence equivalence applies. We prove the extension and complement properties
+    directly and count all complements and their orbits in each parent. No code is imported from
+    the transfer project.
 - id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/ca3007332d65a8ca0196421b19ac6a4f57dc2481/ComplementTransfer.lean
   relationship: independent
-  note: Earlier source of the dimension transfer. The same ComplementTransfer.lean as in the
-    preceding project. It assumes the presence of the all-ones word and divisibility on the
-    parent side. Here those conditions also follow from distance at dimension eleven.
+  note: Earlier source of the dimension transfer. The same ComplementTransfer.lean as in the preceding
+    project. It assumes the presence of the all-ones word and divisibility on the parent side.
+    Here those conditions also follow from distance at dimension eleven.
 - id: https://github.com/cslib-community/cslib-frontier/blob/4ddd6bddd85bd2d68e9eca7b7c6779dd1e1fdb65/CslibFrontier/Foundations/Data/Code/Krawtchouk.lean
   relationship: independent
   note: Cslib Frontier binary Krawtchouk inequalities. Related general inequalities with a different
@@ -431,3 +522,8 @@ related_formalizations:
   note: The relation between distance and the weight of a difference is standard.
     Our hamming lemma expresses it in the binary code interface, where subtraction
     is addition, for the covering-radius arguments.
+- name: Sharp dimensions of binary codes of length t(t-1) with three allowed weights
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum
+  relationship: adapts
+  note: Two statements from the MIT source. Both branches share a single code model, coordinate
+    functional, signed weight and expansion over increasing pairs.

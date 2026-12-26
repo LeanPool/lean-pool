@@ -52,6 +52,14 @@ main_declarations:
 - LeanPool.ShortBinaryCodes.General.BinaryDual.packing32
 - LeanPool.ShortBinaryCodes.General.BinaryDual.radius31
 - LeanPool.ShortBinaryCodes.General.BinaryDual.radius32
+- LeanPool.ShortBinaryCodes.General.dimension_obstruction
+- LeanPool.ShortBinaryCodes.General.cubic_divisibility
+- LeanPool.ShortBinaryCodes.General.length32
+- LeanPool.ShortBinaryCodes.General.length40
+- LeanPool.ShortBinaryCodes.General.length96
+- LeanPool.ShortBinaryCodes.General.ruledOut
+- LeanPool.ShortBinaryCodes.General.Pairs.maximum
+- LeanPool.ShortBinaryCodes.General.Pairs.spectrum
 main_results:
 - declaration: LeanPool.ShortBinaryCodes.General.square_bound
   informal: For n > 2, suppose that for each nonzero word x, n − 2 wt(x) is zero or has
@@ -289,6 +297,43 @@ main_results:
     forty nearest codewords at each deepest word.
   source_ref: results/short31/DualRadius.lean, line 196 at 70b018a91c5991613918af09e6b358010a866490,
     ThreeWeight.General.BinaryDual.radius32
+- declaration: LeanPool.ShortBinaryCodes.General.dimension_obstruction
+  informal: For a binary linear code of length n and dimension k write F = n − 2 wt. If an integer
+    b satisfies F = 0 or F² = 2b on every nonzero word, then 2^k (2n² − (b + 1)²) ≤ n⁴ − 2bn².
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Universal.lean#L107
+- declaration: LeanPool.ShortBinaryCodes.General.cubic_divisibility
+  informal: For a binary linear code of even length n and dimension k let b be an integer. If every
+    nonzero word has F = n − 2 wt satisfying F = 0 or F² = 2b, then 2^(k + 1) divides n³ − 2bn.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Cubic.lean#L32
+- declaration: LeanPool.ShortBinaryCodes.General.length32
+  informal: At length 32 a binary linear code with nonzero weights in {12, 16, 20} has dimension
+    at most 10.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Universal.lean#L126
+- declaration: LeanPool.ShortBinaryCodes.General.length40
+  informal: At length 40 a binary linear code with nonzero weights in {16, 20, 24} has dimension
+    at most 10.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Universal.lean#L138
+- declaration: LeanPool.ShortBinaryCodes.General.length96
+  informal: At length 96 a binary linear code with nonzero weights in {40, 48, 56} has dimension
+    at most 12.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Cubic.lean#L90
+- declaration: LeanPool.ShortBinaryCodes.General.ruledOut
+  informal: For each (n, k, t) in the finite set {(120, 12, 24), (160, 13, 16), (168, 13, 24),
+    (192, 12, 24), (192, 14, 16), (216, 13, 24), (24, 12, 8), (32, 11, 8), (64, 14, 16), (72, 12,
+    24), (96, 13, 16)}, a binary linear code of length n with all nonzero weights in {(n − t)/2,
+    n/2, (n + t)/2} has dimension strictly below k.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/b3d9404e59256f296b92d05609049e7417ad46c5/results/central-moments/Vacuity.lean#L7
+- declaration: LeanPool.ShortBinaryCodes.General.Pairs.maximum
+  informal: For t = 2^u, u ≥ 3 and n = t(t − 1), the greatest dimension of a binary linear code
+    of length n with nonzero weights in {(n − t)/2, n/2, (n + t)/2} is 3u. The maximum is attained.
+    Zero and repeated columns and missing weights are allowed.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum/ExactRange.lean#L9
+- declaration: LeanPool.ShortBinaryCodes.General.Pairs.spectrum
+  informal: For t = 2^u, u ≥ 3 and n = t(t − 1), a projective binary linear code of length n and
+    dimension k whose nonzero weights are exactly {(n − t)/2, n/2, (n + t)/2} exists if and only
+    if 2u < k ≤ 3u. Projective means every coordinate functional is nonzero and no two agree on
+    the code.
+  source_ref: https://github.com/Ranbaixin/three-weight-code-involutions/blob/5b32b9dbdf925235100af43c76c2f71bd57337f9/results/pair-spectrum/ExactRange.lean#L16
 msc:
 - 94B05
 - 05B25
@@ -306,15 +351,19 @@ source:
   authors:
   - Ranbaixin
 status: verified
-summary: At minimum distance at least twelve, the maximum dimensions at lengths 31 and 32 are
-  ten and eleven, with two permutation classes each. Append a zero to every word of a length-31
-  optimum. The resulting subspace lies in a unique length-32 optimum, obtained by adjoining
-  the all-ones word. With nonzero weights restricted to {12,16,20}, the ten-dimensional codes
-  of length 32 form four classes. We also give labelled counts, group orders, dual weight
-  distributions and covering radii.
+summary: At minimum distance at least twelve, binary linear codes of lengths 31 and 32 have maximum
+  dimensions ten and eleven, respectively, with two permutation classes at each length. Padding
+  a length-31 optimum by zero and adjoining the all-ones word gives its unique optimal length-32
+  parent. At length 32 with nonzero weights restricted to {12,16,20}, the maximum dimension is
+  ten and there are four optimal classes. We determine labelled counts, group orders, dual weight
+  distributions and covering radii. The same coordinate characters give moment bounds for arbitrary
+  lengths. For t = 2^u, u ≥ 3, and n = t(t − 1), allowing only nonzero weights in {(n − t)/2, n/2,
+  (n + t)/2} gives maximum dimension 3u, even allowing zero and repeated columns and missing weights.
+  For projective codes attaining all three weights, exactly the dimensions 2u < k ≤ 3u occur.
 tags:
 - coding-theory
 - binary-codes
 - weight-distributions
 - block-designs
-title: Optimal binary linear codes of lengths 31 and 32, their extensions and duals
+- character-sums
+title: Optimal binary codes of lengths 31 and 32 and sharp dimensions from weight restrictions
