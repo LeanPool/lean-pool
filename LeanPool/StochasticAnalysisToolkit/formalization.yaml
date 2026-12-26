@@ -119,6 +119,61 @@ project:
     increasing and there are almost surely finitely many events by the horizon. Rio's inequality
     bounds the square of the L^p norm of a real martingale, p ≥ 2, by that of its initial value plus
     p - 1 times the sum of the squares of the L^p norms of its increments.
+    Files on the general theory of processes follow Chapter I of Jacod's Calcul stochastique et
+    problèmes de martingales (1979). They define predictable times in Jacod's sense, accessible and
+    totally inaccessible times, the σ-algebra strictly before a random time, processes of finite
+    and integrable variation, Jacod's localisation and uniformly integrable martingales with càdlàg
+    paths. They prove the σ-algebra identity at an announced time, the predictability of the début
+    of a predictable set, stopping times that exhaust the jumps of an adapted càdlàg process, the
+    almost sure convergence of right-continuous supermartingales, optional sampling at unbounded
+    stopping times, the class (D) and stopping-time characterisations of uniformly integrable
+    martingales, the decomposition of a process of finite variation, the conditional expectation
+    of the jump at an announced time and the martingale criterion for a single jump. They also
+    define the Doléans measure of an increasing process and the optional and predictable
+    projections of a process, and prove that the Doléans measure charges no evanescent set and
+    determines the increasing process, that it sees a process only through its expectations at
+    stopping times (at predictable times when the increasing process is predictable), that it does
+    not distinguish a process from an optional projection, the identity
+    E(M_T A_T) = E ∫_[0,T] M_s dA_s for a nonnegative uniformly integrable martingale M, the
+    predictability of the left limits of an adapted càdlàg process, and that the left limits of a
+    uniformly integrable càdlàg martingale are a predictable projection of it. Under the usual
+    conditions they prove that bounded measurable processes have optional and predictable
+    projections, and that two integrable increasing processes whose Doléans measures agree on the
+    optional σ-algebra are indistinguishable. Results that need the predictable section theorem
+    are not included.
+    Files on point processes with time-dependent random compensators define the compensator of an
+    increasing process in Jacod's dual form and prove its martingale characterisation (Theorem 1.38
+    of Jacod 1979, without the section theorem), and connect it with random measures whose
+    compensator has a predictable, unbounded intensity ψ(t, ω, z) dt ν(dz). For σ-finite ν, the
+    L¹ compensated integral allows infinite activity. The L² construction and Itô isometry assume
+    that almost surely the sampled measure is s-finite and its restriction to the time slice of
+    almost every sampled point is the unit Dirac mass at that point. Watanabe's characterization
+    applies to almost surely integer-valued random measures with total mass at most one on every
+    time slice.
+    The Girsanov formulas use an L¹ or Hellinger bound for a predictable factor. The whole-axis
+    result assumes a predictable reference density relative to the same time and mark measure,
+    equal to one through the horizon. The Hellinger density is the L¹ limit over boxes along an
+    increasing measurable exhaustion of the mark space by finite-measure sets. Other results give
+    independent and stationary increments of the Lévy–Itô jump part of a Poisson random measure
+    and construct self-exciting random measures, including linear Hawkes processes, by strong
+    Poisson thinning.
+    In finite activity, the initial law and the predictable intensity in the natural filtration
+    determine the law under a locally integrable history factor whose tilted hazard has infinite
+    mass whenever the reference hazard does, with a fixed mark at infinity. The files also prove
+    a non-explosion criterion. The Hellinger criterion for an unbounded history factor assumes
+    local integrability after every finite history and a common initial law, and integrates
+    strictly after the initial time. The files also give the relative entropy of a
+    Girsanov–Poisson law with an unbounded predictable factor equal to one after a fixed horizon.
+    A nontrivial subcritical linear Hawkes law is singular to the Poisson law on the half-line
+    although its density has mean one on each finite horizon. Excitation sums over positive event
+    indices, with time zero a non-exciting seed. The relative entropy tends to infinity, with
+    positive linear lower bounds when the mean baseline exceeds one on a positive-measure set of
+    marks or the subcritical upper-rate bound is below one.
+    The files also prove a nested-filtration entropy identity for two intensities of the same
+    process. Kabanov's Poisson channel formula gives a mutual-information interpretation in the
+    channel setting. The clock fixes the horizon. The clock and mark transport formulas use
+    supplied predictable pushforward densities. The toolkit identifies the natural filtration after one
+    adapted clock and inverts one clock and a change of marks path by path.
     Two analytic tools complete the toolkit. Carlson's inequality ‖𝓕K‖₁² ≤ ‖K‖₂ ‖K'‖₂ is proved for
     the Fourier transform of a differentiable function K on the line with K and K' in L¹ ∩ L²,
     together with Plancherel's theorem for the integral formula on L¹ ∩ L². On a finite measure space
@@ -128,6 +183,7 @@ project:
     factor as close to one as desired.
   authors:
   - Michel Hua
+  - C. Vuong
   license: Apache-2.0
 classification:
   msc2020:
@@ -139,6 +195,9 @@ classification:
   - 60E15
   - 60G44
   - 60G57
+  - 60G07
+  - 60G40
+  - 60G51
 sources:
 - title: Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung
   id: https://doi.org/10.1007/BF01218878
@@ -223,7 +282,10 @@ sources:
   relationship: formalizes
   authors:
   - Lasse Leskelä
-  note: The relative entropy of Poisson random measures of finite intensity.
+  note: The relative entropy of Poisson random measures of finite intensity and the compensated
+    likelihood ratio of IEEE Theorem 4 (arXiv:2404.00294, Theorem 4.4) for deterministic Poisson
+    intensities. The Lean infinite-activity construction extends the ratio to random predictable
+    factors.
 - title: A Course on Point Processes
   id: https://doi.org/10.1007/978-1-4613-9308-5
   relationship: formalizes
@@ -354,7 +416,7 @@ sources:
   - A. N. Shiryaev
   note: Equation (155) and Theorem 20 give the Hellinger criterion for multivariate point
     processes. Lean specializes its atomless case to marked Poisson laws and applies the
-    criterion in both directions for equivalence.
+    criterion in both directions for equivalence, also for unbounded random factors.
 - title: Absolute Continuity of Poisson Random Fields
   id: https://doi.org/10.2977/prims/1195170849
   relationship: background
@@ -413,11 +475,25 @@ sources:
     martingale representation for jump processes with totally inaccessible jump times.
 - title: Calcul stochastique et problèmes de martingales
   id: https://doi.org/10.1007/BFb0064907
-  relationship: background
+  relationship: formalizes
   authors:
   - Jean Jacod
   note: Absolute continuity of laws of point processes on the terminal σ-algebra through uniform
-    integrability of the density process.
+    integrability of the density process. From Chapter I, Proposition 1.9(a), the predictable half
+    of Theorem 1.14, Theorems 1.17 and 1.18, Lemmas 1.19(b), 1.20 and 1.35, Lemma 1.21 for
+    announced times and Corollary 1.45, with the definitions (0.27), (0.30), (0.34) and (0.39);
+    Proposition 1.10 only for the jumps of an adapted càdlàg process. Also (1.30) for increasing
+    processes, (1.32) and Proposition 1.46; from Theorem 1.33, conditions (i) and (ii), the
+    uniqueness, also from the optional σ-algebra alone, and the necessity of (iii) in the optional
+    case for a given projection and in the predictable case without projections; Corollary 1.29
+    for the class M at announced times, and localised for M_loc; Theorem 1.23, the existence of
+    the optional and predictable projections of bounded processes under the usual conditions (the
+    predictable one at announced times), without their uniqueness. Results that need the
+    predictable section theorem 1.16 are not formalised. From Chapter I also Theorem 1.38, the
+    equivalence of (i) and (ii) for increasing processes; from Chapter III, (3.63)–(3.71) and
+    Theorem 3.34(b), for absolutely continuous compensators; Theorem 7.31, 8.25–8.30, Theorem 8.35
+    and Corollary 8.37 for Girsanov densities and Hellinger criteria without time atoms; §X.1 for
+    time changes.
 - title: Asymptotic evaluation of certain Markov process expectations for large time, I
   id: https://doi.org/10.1002/cpa.3160280102
   relationship: formalizes
@@ -516,6 +592,69 @@ sources:
   - Philip E. Protter
   note: The change of variables formula for finite variation processes, in Chapter II. Lean treats
     paths in a Banach space with finitely many jumps and an integrable velocity.
+- title: On discontinuous additive functionals and Lévy measures of a Markov process
+  id: https://doi.org/10.4099/jjm1924.34.0_53
+  relationship: formalizes
+  authors:
+  - S. Watanabe
+  note: The martingale characterisation of Poisson processes, proved in Lean for random
+    measures with compensator ds ⊗ ν and σ-finite ν that are almost surely integer-valued with
+    total mass at most one on every time slice, following Jacod 1979, Theorem 3.34(b).
+- title: The capacity of a channel of the Poisson type
+  id: https://doi.org/10.1137/1123013
+  relationship: background
+  authors:
+  - Yu. M. Kabanov
+  note: Equation (2) computes the mutual information between a Poisson channel input and its
+    counting-process output from the corresponding two intensities. Lean proves the entropy
+    identity for generic nested filtrations.
+- title: Stability of nonlinear Hawkes processes
+  id: https://doi.org/10.1214/aop/1065725193
+  relationship: background
+  authors:
+  - Pierre Brémaud
+  - Laurent Massoulié
+  note: The Poisson embedding of Hawkes processes. Lean builds self-exciting random measures, linear
+    Hawkes processes among them, by monotone Picard iteration of the thinning equation.
+- title: Simulation of nonhomogeneous Poisson processes by thinning
+  id: https://doi.org/10.1002/nav.3800260304
+  relationship: background
+  authors:
+  - P. A. W. Lewis
+  - G. S. Shedler
+  note: Thinning a Poisson random measure to a given intensity.
+- title: A cluster process representation of a self-exciting process
+  id: https://doi.org/10.2307/3212693
+  relationship: background
+  authors:
+  - Alan G. Hawkes
+  - David Oakes
+  note: The subcritical linear Hawkes process, whose law Lean shows to be singular to the Poisson
+    law on the whole half-line unless it is trivial.
+- title: Lévy Processes and Stochastic Calculus
+  id: https://doi.org/10.1017/CBO9780511809781
+  relationship: background
+  authors:
+  - David Applebaum
+  note: The Lévy–Itô decomposition, Section 2.4; Lean builds its jump part from a Poisson random
+    measure and proves independent and stationary increments.
+- title: Invertibility of functionals of the Poisson process and applications
+  id: https://arxiv.org/abs/2307.02887
+  relationship: background
+  authors:
+  - Laure Coutin
+  - Laurent Decreusefond
+  note: Section 3 gives related law-based inversion results for unmarked Poisson processes.
+    Lean constructs a pathwise inverse of one adapted clock and a change of marks.
+- title: On the entropy rate of stationary point processes and its discrete approximation
+  id: https://doi.org/10.1007/BF00534210
+  relationship: background
+  authors:
+  - F. Papangelou
+  note: Background on the entropy rate of stationary point processes. Lean proves divergence
+    of the relative entropy for nontrivial subcritical Hawkes laws. It proves positive linear
+    lower bounds when the mean baseline exceeds one on a positive-measure mark set or the
+    subcritical upper-rate bound is below one.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -603,6 +742,37 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
   - declaration: MeasureTheory.apply_eq_add_sum_jump_add_integral
   - declaration: ProbabilityTheory.eLpNorm_martingale_sq_le
+  - declaration: TauCeti.IsAnnouncingSequence.strictPast_eq_iSup
+  - declaration: MeasurableSet.isPredictableTime_debut
+  - declaration: MeasureTheory.Supermartingale.exists_ae_tendsto_of_isRightContinuous
+  - declaration: MeasureTheory.Supermartingale.condExp_stoppedValueTerminal_ae_le_restrict_le
+  - declaration: MeasureTheory.isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue
+  - declaration: MeasureTheory.isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal
+  - declaration: MeasureTheory.IsFiniteVariationProcess.existsUnique_isIncreasingProcess_sub
+  - declaration: MeasureTheory.IsStronglyPredictable.variationProcess
+  - declaration: MeasureTheory.IsStoppingTime.isUniformlyIntegrableMartingale_indicator_le_iff
+  - declaration: MeasureTheory.Adapted.isStronglyPredictable_leftLim
+  - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure
+  - declaration: MeasureTheory.IsIncreasingProcess.doleansMeasure_eq_zero_of_ae_forall_notMem
+  - declaration: MeasureTheory.IsIncreasingProcess.doleansMeasure_eq_iff_indist
+  - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure_eq_lintegral_hittingAfter
+  - declaration: MeasureTheory.IsOptionalProjection.integral_doleansMeasure_eq
+  - declaration: MeasureTheory.IsIncreasingProcess.lintegral_doleansMeasure_eq_of_forall_isPredictableTime
+  - declaration: MeasureTheory.IsUniformlyIntegrableMartingale.lintegral_stoppedValueTerminal_mul_eq
+  - declaration: MeasureTheory.IsUniformlyIntegrableMartingale.isPredictableProjection_leftLim
+  - declaration: MeasureTheory.exists_isOptionalProjection
+  - declaration: MeasureTheory.exists_isPredictableProjection
+  - declaration: MeasureTheory.IsIntegrableIncreasingProcess.indist_of_doleansMeasure_optional_eq
+  - declaration: MeasureTheory.isCompensator_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.eLpNorm_compensatedL2Integral
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.isPoissonRandomMeasure
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasRandomMeasureIntensity.withDensity_girsanovHellingerDensity
+  - declaration: ProbabilityTheory.MarkedPointProcess.IsMPPLocallyFinite.girsanovKernel_poissonMPPKernel_absolutelyContinuous_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.trim_iSup_mppLaw_hawkesFactor_mutuallySingular
+  - declaration: ProbabilityTheory.MarkedPointProcess.iSup_mppIntensityEnergy_sub_eq_zero_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasIndepIncrements_levyJumpProcess
+  - declaration: ProbabilityTheory.MarkedPointProcess.IsPoissonRandomMeasure.hasRandomMeasureIntensity_thinningSolution_hawkes
+  - declaration: ProbabilityTheory.MarkedPointProcess.clockMarkInverse_clockMarkPath_of_mem
   - declaration: MeasureTheory.sq_integral_norm_fourier_le
   - declaration: MeasureTheory.exists_symm_step_kernel_of_bounds
 automation:

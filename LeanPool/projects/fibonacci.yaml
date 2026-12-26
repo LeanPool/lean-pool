@@ -1,0 +1,61 @@
+slug: fibonacci
+title: Exact state complexity of shifts of the Fibonacci word
+summary: A partial machine reads a padded Zeckendorf representation of i, most significant digit
+  first, and outputs the Fibonacci word at i + s. For every shift s ≥ 2 of length k, the minimum
+  state count is k plus the least index in the Zeckendorf expansion of F(k + 2) − 1 − s, with k
+  added for an empty expansion. Shifts 0 and 1 need 2 and 3 states. Rejection of all illegal inputs
+  preserves the minima. Two fixed 10 × 10 matrices compute the counts from the digits of the shift.
+branch: automata theory
+entry_module: LeanPool.FibonacciShifts
+authors:
+- Ranbaixin
+source:
+  commit: 39effc94c79cf8218fb2514ee0cf3827a934e4cc
+  github_repo: Ranbaixin/tribonacci-shift-complexity
+  title: Common suffixes and the exact state complexity of Fibonacci shifts
+  url: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd
+  authors:
+  - Ranbaixin
+license: MIT
+status: verified
+provenance: AI
+provenance_note: OpenAI Codex produced most of the Lean proofs and assisted with mathematical arguments,
+  test programs, literature comparison, editing and the Lean Pool adaptation. Earlier DeepSeek Flash
+  and MiMo work concerned the wider project. No external model output is a proof premise.
+main_declarations:
+- FibShift.exact_msd
+- FibShift.small_msd
+- FibShift.fibonacci_regular
+- FibShift.exact_domain
+- FibShift.morphic_word
+main_results:
+- declaration: FibShift.exact_msd
+  informal: For s ≥ 2, let k be the largest index j with F(j) ≤ s, minus one. For d = F(k + 2) −
+    1 − s, the minimum is k plus the least Zeckendorf index of d, using k when d = 0. Correctness
+    is required on all legal inputs, including the empty word and leading-zero padding.
+  source_ref: results/fibonacci-msd/Solution.lean, line 16 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
+- declaration: FibShift.small_msd
+  informal: Shifts zero and one have least state counts two and three, respectively, for the same
+    class of partial machines.
+  source_ref: results/fibonacci-msd/Solution.lean, line 29 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
+- declaration: FibShift.fibonacci_regular
+  informal: Two fixed 10 × 10 matrices and two vectors over the natural numbers compute the least
+    state count from any legal padded expansion of the shift. The dimension is an upper bound.
+  source_ref: results/fibonacci-msd/Solution.lean, line 43 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
+- declaration: FibShift.exact_domain
+  informal: For every shift the minimum is unchanged if the run must be undefined on every word
+    containing adjacent ones.
+  source_ref: results/fibonacci-msd/Solution.lean, line 56 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
+- declaration: FibShift.morphic_word
+  informal: After r iterations of 0 ↦ 01 and 1 ↦ 0 starting from 0, the word has length F(r + 2).
+    At each zero-based position i its symbol is one exactly when the last Zeckendorf index of i
+    is 2.
+  source_ref: results/fibonacci-msd/Solution.lean, line 114 at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
+tags:
+- automata-theory
+- state-complexity
+- fibonacci-word
+- zeckendorf-representation
+msc:
+- 68Q45
+- 68R15

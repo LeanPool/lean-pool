@@ -1,0 +1,61 @@
+version: v0.4
+project:
+  name: Six-state reconstruction of Kramers ground-space geometry from energy minima
+  description: Five statements for ordinary spectroscopy with a common Kramers structure.
+    A data-only protocol reconstructs ground-space geometry to a prescribed positive
+    tolerance, with a one-reading recovery theorem for two labels. A matching pair
+    of fixtures has identical static width-five characteristic polynomials and adaptive
+    transcripts and yields a uniform projector-error floor at width five.
+  authors:
+  - Mark Gladden
+  responsible_maintainers:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math-ph
+  msc2020:
+  - 81Q10
+  - 15A18
+sources:
+- type: paper
+  title: Six-state reconstruction of Kramers ground-space geometry from energy minima
+  authors:
+  - Mark Gladden
+  id: https://github.com/VanGogh7777/c110-lean/blob/c5c569317360a664480c4e208f0154b4923b8a01/paper/c110_manuscript_v0_3_finaldraft.pdf
+  location: v0.3, Sections 2.2, 4.2 and 5, Theorems 1–2 and Appendix E
+  relationship: formalizes
+  note: The selection covers ordinary spectroscopy. The static and adaptive
+    characteristic-polynomial results and the adaptive error floor extend the
+    manuscript's Hermitian controller model to arbitrary complex controller matrices.
+status:
+  scope: Ordinary raw protocol, two-label recovery, and matching static, adaptive,
+    and quantitative width-five obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: C110.SingleStrength.PrivatePreflight.uniform_ordinary_raw_protocol
+    file: LeanPool/OrdinaryKramers/NativeJoint.lean
+  - declaration: C110.SingleStrength.two_label_achieves_requested_accuracy
+    file: LeanPool/OrdinaryKramers/NativeAcquisition.lean
+  - declaration: C110.MatchingFixture.actual_width_five_static_spectra
+    file: LeanPool/OrdinaryKramers/NativeLower.lean
+  - declaration: C110.MatchingFixture.adaptive_transcript_unchanged
+    file: LeanPool/OrdinaryKramers/NativeLower.lean
+  - declaration: C110.MatchingFixture.no_adaptive_width_five_uniform_accuracy
+    file: LeanPool/OrdinaryKramers/NativeLower.lean
+automation:
+  methods:
+  - method: other
+  notes: AI-assisted proof development and validation under Mark Gladden's direction.
+review:
+  status: mechanical-only
+  notes: Local Lean Pool proof, pair and axiom checks recorded for the source port.
+related_formalizations:
+- name: Registered Palomar formalization
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000095&version=1
+  relationship: adapts

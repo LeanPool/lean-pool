@@ -56,7 +56,7 @@ def packetChartOnBand {I : Type*} (branch : PropagatingBranch)
       _ ≤ _ := by linarith
   have hroot (i : I) : Real.cos 1 ≤ root i ∧ root i ≤ 1 := by
     have hcos := LeanDirac.cosine_phase_error_bound 1 (1 / 2)
-      (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
     have hgap : 43 / 48 ≤ 2 * (1 - Real.cos 1) := by
       have h := (abs_le.mp hcos).1
       norm_num at h
@@ -100,7 +100,7 @@ theorem packet_chart_frequency_budget {I : Type*} {branch : PropagatingBranch}
   have hfour : θ ^ 4 ≤ θ ^ 2 := by
     have h := mul_le_mul_of_nonneg_left hθ2 (sq_nonneg θ)
     nlinarith
-  have h := LeanDirac.cosine_phase_error_bound θ (θ / 2) (by positivity)
+  have h := LeanDirac.cosine_phase_error_bound θ (θ / 2)
     (by rw [abs_of_nonneg ht0]; linarith) (by linarith)
   have hθdt : θ ≤ 21 * dt := by
     have hNative := (branch_frequency_sq_band branch (chart.k i) chart.radius

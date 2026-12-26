@@ -9,9 +9,10 @@ Authors: Kexing Ying, Rohit Manokaran, Rémy Degenne
 
 -- Modified 2026-10-31 by the KLS formalization project: Lean/Mathlib v4.35.0 adaptations
 -- (deprecated names; four proof bodies for the new MemLp/eLpNorm API); see vendor/port.patch.
+-- Modified 2026-12-23 in Lean Pool: drop the import of the removed copy of
+-- `TendstoInMeasure.add`, which Tau Ceti provides.
 module
 
-public import LeanPool.KLS.BrownianMotion.Auxiliary.ConvergenceInMeasure
 public import LeanPool.KLS.BrownianMotion.Auxiliary.Jensen
 public import LeanPool.KLS.BrownianMotion.Auxiliary.LeftLimWithin
 public import LeanPool.KLS.BrownianMotion.Continuity.LimitModification

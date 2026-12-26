@@ -7,6 +7,7 @@ module
 
 public import LeanPool.C19FieldSectors.Stage2.CorkscrewMaxwell
 public import LeanPool.C19FieldSectors.Stage2.SourceAudit
+public import LeanPool.C19FieldSectors.Stage2.MeasuredBalance
 public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
 public import LeanPool.C19FieldSectors.LegacyStatements
 meta import LeanPoolLinters.Challenge
@@ -49,3 +50,7 @@ public theorem problem_massive_ball_clock :
             Filter.Tendsto a Filter.atTop (nhds 0) →
               ∀ (t : ℕ), LeanEinstein.Stage2.SolidBallClock R a t :=
   _root_.LeanEinstein.Stage2.massive_ball_clock
+
+public theorem problem_measuredWeakSourceResponse :
+    ∀ (n : ℕ), LeanEinstein.Stage2.MeasuredWeakSourceResponse n :=
+  _root_.LeanEinstein.Stage2.measuredWeakSourceResponse

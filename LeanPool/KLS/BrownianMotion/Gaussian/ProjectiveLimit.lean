@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rémy Degenne
 -/
 -- Lean Pool port: project-qualified imports and Lean Pool style.
+-- Modified 2026-12-23 in Lean Pool: Mathlib's Kolmogorov extension theorem replaces the vendored
+-- copy of `KolmogorovExtension4`.
 module
 
 public import LeanPool.KLS.BrownianMotion.Auxiliary.MeasureTheory
 public import LeanPool.KLS.BrownianMotion.Auxiliary.NNReal
 public import LeanPool.KLS.BrownianMotion.Gaussian.Gaussian
-public import LeanPool.KLS.KolmogorovExtension4.KolmogorovExtension
+public import Mathlib.MeasureTheory.Constructions.KolmogorovExtension
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.Probability.Distributions.Gaussian.Fernique
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate

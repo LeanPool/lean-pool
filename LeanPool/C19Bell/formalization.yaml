@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Bell bounds and singlet correlations from cubical spin readouts
+  description: A single freely evolving C19 history with two unequal launch energies yields a nonzero
+    alternating two-layer record. The normalized joint spin readout has balanced marginals and correlation
+    equal to the negative dot product. Its sharp CHSH magnitude is twice the square root of two. Bounded
+    readings from separated local histories under one common preparation average have CHSH magnitude
+    at most two. This comparison does not derive separated detector outcomes from joint weights.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81P45
+  - 81Q05
+sources:
+- title: LeanBellDerivation
+  id: https://github.com/gpartin/LeanBellDerivation/tree/cbc5b2f421c5ef5e0031e671ea9608c8883d2705
+  relationship: other
+  note: Upstream Lean formalization.
+related_formalizations:
+- name: gpartin/LeanBellDerivation
+  id: https://github.com/gpartin/LeanBellDerivation/tree/cbc5b2f421c5ef5e0031e671ea9608c8883d2705
+  relationship: adapts
+  note: Upstream revision cbc5b2f421c5ef5e0031e671ea9608c8883d2705.
+- name: Lean Pool C19 exclusion algebra
+  id: https://github.com/LeanPool/lean-pool/blob/7cac3279e727b3fe1b80432a33a603dfe6aea214/LeanPool/C19Exclusion/Pairs.lean#L60-L83
+  relationship: builds-on
+  note: Uses the two-layer memory identity and the composition of two cubical raises.
+- name: Lean Pool C19 spin readout
+  id: https://github.com/LeanPool/lean-pool/blob/7cac3279e727b3fe1b80432a33a603dfe6aea214/LeanPool/C19Born/Readout.lean#L236-L249
+  relationship: builds-on
+  note: Uses the spin overlap law to evaluate the joint table.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Bell.Trial.separated
+  - declaration: C19Bell.memory_bound
+  - declaration: C19Bell.CommonTurn.invariant_iff
+  - declaration: C19Bell.CommonTurn.unique_project
+  - declaration: C19Bell.Origin.verdict
+  - declaration: C19Bell.FixedPair.law
+  - declaration: C19Bell.FixedPair.ceiling
+  - declaration: C19Bell.FixedPair.bell
+  - declaration: C19Bell.FixedPair.example_family
+alignment:
+- declaration: C19Bell.Trial.separated
+  claim: When remote choices leave both starting layers unchanged throughout the local past, the entire
+    local record is independent of the remote setting.
+- declaration: C19Bell.memory_bound
+  claim: For arbitrary bounded local meters with memory, one common positive normalized average on the
+    preparations gives absolute CHSH score at most two.
+- declaration: C19Bell.CommonTurn.invariant_iff
+  claim: Every nonzero table whose line is preserved by all simultaneous cubical spin turns is a singlet,
+    and conversely.
+- declaration: C19Bell.CommonTurn.unique_project
+  claim: Exactly one equivariant linear projection selects the invariant tables and fixes them pointwise.
+- declaration: C19Bell.Origin.verdict
+  claim: For unequal launch energies and a positive step, the alternating readout has the same singlet
+    ray before and after the update. The nonlinear cross term changes the matter sample but leaves its
+    alternating readout unchanged.
+- declaration: C19Bell.FixedPair.law
+  claim: For every pair of nonzero analyzer spinors the four normalized weights are nonnegative, sum
+    to one and have balanced marginals. Their signed correlation is the negative dot product of the
+    axes.
+- declaration: C19Bell.FixedPair.ceiling
+  claim: The absolute CHSH score for all such settings is at most twice the square root of two.
+- declaration: C19Bell.FixedPair.bell
+  claim: Fixed settings attain the negative extremal score for every positive step and every pair of
+    distinct shell energies. Every separated comparison misses at least one entry by at least half the
+    difference between the square root of two and one.
+- declaration: C19Bell.FixedPair.example_family
+  claim: An explicit family of launch momenta realizes the comparison at every positive step.
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
+review:
+  status: Local verification
+  notes: Local records obey a common-average bound. The joint readout supplies mathematical weights
+    only. No dynamical production of separated singlet events is claimed.

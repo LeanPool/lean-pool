@@ -1,0 +1,675 @@
+/-
+Copyright (c) 2026 C. Vuong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: C. Vuong
+-/
+module
+
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessIntensityBridge
+public import TauCeti.Probability.Process.StochasticInterval
+import TauCeti.Probability.Process.Predictable.Basic
+
+/-!
+# Time changes and changes of marks of predictable intensities
+
+The compensator of the image of a marked point process under the two factors of a predictable
+causal automorphism `Θ = m ∘ τ`: a time-preserving change of marks `m(t, z) = (t, φ(t, z))`, and
+one clock `τ(t, z) = (θ(t), z)` common to all marks.
+
+Compensators are in intensity form (D), lean-pool's `HasPredictableIntensity`: time-dependent,
+`λ(t, ω, z) dt ν(dz)` with `λ` predictable and unbounded, in any filtration `𝓕` in which the
+points have an intensity (`𝓕^N` is a special case). `HasPredictableIntensity.isCompensator`
+(`MarkedPointProcessIntensityBridge`) turns them into `MeasureTheory.IsCompensator`.
+
+## Main definitions
+
+* `timeChangeFiltration 𝓕 θ hθ`: the time-changed filtration `𝒢_s = 𝓕_{θ*(s)}`, made of the
+  σ-algebras (Mathlib's `IsStoppingTime.measurableSpace`) of the stopping times `θ*(s)` of an
+  adapted clock `θ` (`isStoppingTime_clock_symm`).
+* `markedFiltration T Z`: the natural filtration `𝓕^Y` of the points `(Tₙ, Zₙ)`.
+
+## Main results
+
+* **The pullback lemma**: `measurable_timeChange_predictable` and
+  `measurable_timeChange_predictableMark`, `H ↦ H ∘ Θ` takes functions measurable for
+  `predictableMark 𝒢` to functions measurable for `predictableMark 𝓕`. The inverse composition
+  `H ↦ H ∘ Θ⁻¹` has the reverse property by `measurable_timeChange_symm_predictable(Mark)`.
+  Bi-predictability of the clock: `measurable_clock_predictable`,
+  `measurable_clock_symm_predictable`; `measurable_clock_comp`, the clock at a random time.
+* **Change of marks**: `HasPredictableIntensity.markMap` (in `𝓕`) and
+  `HasPredictableIntensity.markMap_markedFiltration` (in `𝓕^Y`), through
+  `HasPredictableIntensity.mono` (filtrations compared at finite times,
+  `predictable_le_of_forall_ne_top`) and `HasPredictableIntensity.mono_markedFiltration`.
+* **The change of variables for one clock**: `lintegral_comp_clock_eq_lintegral_mul`; and
+  `map_restrict_Ioc_clock_eq_withDensity`, the Jacobian of a clock with `θ*` absolutely
+  continuous.
+* **One clock, in new time**: `HasPredictableIntensity.timeChange` (any `𝒢`-predictable version
+  of the new intensity), `HasPredictableIntensity.timeChange_jacobian` (the intensity
+  `λ(θ*(s), z) jac(s)`) and `HasPredictableIntensity.isCompensator_timeChange` (the compensator
+  form).
+* **A clock with Jacobian `1 / λ`**: `HasPredictableIntensity.timeChange_eq_one`, the time-changed
+  points have the intensity `1`.
+
+## Conventions
+
+* **Time and horizon.** Time is `[0, ∞]` with a real horizon `τ`, as in `HasPredictableIntensity`.
+  Each `θ ω` is an order isomorphism of `[0, ∞]`: increasing and onto, hence continuous, with
+  `θ(0) = 0` and `θ(∞) = ∞`. The hypothesis `θ(τ) = τ` says that it preserves `[0, τ]`; only its
+  restriction to `[0, τ]` matters.
+* **Regularity of the clock**, all explicit hypotheses. `θ(t)` is `𝓕_t`-measurable (adapted;
+  `measurable_clock_predictable` shows that the clock is then predictable). The Jacobian `jac` is
+  given path by path by `θ_#(dt|_{(0, τ]}) = jac ds|_{(0, τ]}` on `(0, τ] × E`; it follows from the
+  absolute continuity `θ*(s) = ∫_0^s jac` (`map_restrict_Ioc_clock_eq_withDensity`). `jac` is
+  finite (`ℝ≥0`-valued) and jointly measurable.
+* **One clock.** `θ` does not depend on the mark. Clocks `θ(t, x)` depending on the mark, with
+  filtrations `𝓕^N_{R_t}` for stopping sets `R_t`, are not covered. For one clock
+  `R_t = [0, θ*(t)] × E`, and `𝓕^N_{R_t}` is taken to be the stopping-time σ-algebra `𝓕_{θ*(t)}`.
+* **The time change of the compensator** is written out: the defining identity (D) for a
+  `𝒢`-predictable `H` is the identity for `H ∘ Θ`, which is `𝓕`-predictable by the pullback lemma,
+  transported by the change of variables path by path. No optional sampling is needed.
+* **Predictability of the inverse clock.** `θ*` is `𝒢`-predictable as soon as `θ` is adapted
+  (`measurable_clock_symm_predictable`): bi-predictability holds without further hypothesis. The
+  `𝒢`-predictability of the Jacobian `jac` is an explicit hypothesis of `timeChange_jacobian`. It
+  can be removed when `jac = j ∘ Θ⁻¹` for an `𝓕`-predictable `j`, for instance `j = 1 / θ'`
+  (`measurable_timeChange_symm_predictable`), and `timeChange_eq_one` does not need it.
+* **The intensity before the change** is any intensity `λ`, not only `λ = 1`.
+* **Finite activity.** The points are enumerated, as in `HasPredictableIntensity`. The image
+  intensity of a change of marks is the hypothesis `φ(t, ·)_#(λ(t, ·) ν) = μ(t, ·) ν` at almost
+  every time of `(0, τ]`.
+* **`𝓕^Y`.** `markedFiltration` is generated by the measurable events `{Tₙ ≤ s, Zₙ ∈ A}`,
+  `s ≤ t` finite. An `𝓕`-intensity is an `𝓕^Y`-intensity as soon as it is `𝓕^Y`-predictable; this
+  is the hypothesis `hG'` of lean-pool's `mppKernelCompensator_markChangePath` in intensity form.
+* **Not stated here.** The composite `Θ = m ∘ τ` is the chain `timeChange`, then `markMap` in
+  `𝒢`, with the mark map read in new time (`𝒢`-predictable by
+  `measurable_timeChange_symm_predictableMark`).
+
+## References
+
+* J. Jacod, *Multivariate point processes: predictable projection, Radon–Nikodym derivatives,
+  representation of martingales*, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31 (1975),
+  235–253, doi:10.1007/BF00536010, §3 (predictable random functions).
+* P. Brémaud, *Point Processes and Queues: Martingale Dynamics*, Springer 1981, Chapter II,
+  doi:10.1007/978-1-4684-9477-8 (intensities).
+-/
+
+@[expose] public section
+
+open MeasureTheory Set
+open scoped ENNReal NNReal
+
+namespace ProbabilityTheory.MarkedPointProcess
+
+variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E]
+
+/-! ### The clock and the time-changed filtration -/
+
+section Clock
+
+variable {𝓕 : Filtration ℝ≥0∞ mΩ} {θ : Ω → ℝ≥0∞ ≃o ℝ≥0∞}
+
+/-- **The inverse clock gives stopping times.** If the
+clock `θ` is adapted, every `θ*(s) = θ⁻¹(s)` is a stopping time. -/
+theorem isStoppingTime_clock_symm (hθ : ∀ t, Measurable[𝓕 t] fun ω => θ ω t) (s : ℝ≥0∞) :
+    IsStoppingTime 𝓕 fun ω => (((θ ω).symm s : ℝ≥0∞) : WithTop ℝ≥0∞) := by
+  intro t
+  have e : {ω | (((θ ω).symm s : ℝ≥0∞) : WithTop ℝ≥0∞) ≤ t} = (fun ω => θ ω t) ⁻¹' Ici s := by
+    ext ω
+    simp only [mem_ofPred_eq, WithTop.coe_le_coe, mem_preimage, mem_Ici, OrderIso.symm_apply_le]
+  rw [e]
+  exact hθ t measurableSet_Ici
+
+/-- **The time-changed filtration** `𝒢_s = 𝓕_{θ*(s)}`, the σ-algebras of the stopping times
+`θ*(s)`. -/
+def timeChangeFiltration (𝓕 : Filtration ℝ≥0∞ mΩ) (θ : Ω → ℝ≥0∞ ≃o ℝ≥0∞)
+    (hθ : ∀ t, Measurable[𝓕 t] fun ω => θ ω t) : Filtration ℝ≥0∞ mΩ where
+  seq s := (isStoppingTime_clock_symm hθ s).measurableSpace
+  mono' _ _ h := IsStoppingTime.measurableSpace_mono _ _ fun ω =>
+    WithTop.coe_le_coe.2 ((θ ω).symm.monotone h)
+  le' s := (isStoppingTime_clock_symm hθ s).measurableSpace_le
+
+variable {hθ : ∀ t, Measurable[𝓕 t] fun ω => θ ω t}
+
+theorem measurableSet_timeChangeFiltration_iff {s : ℝ≥0∞} {A : Set Ω} :
+    MeasurableSet[timeChangeFiltration 𝓕 θ hθ s] A ↔
+      ∀ t, MeasurableSet[𝓕 t] (A ∩ {ω | (θ ω).symm s ≤ t}) := by
+  change (MeasurableSet[⨆ t, 𝓕 t] A ∧ ∀ t : ℝ≥0∞,
+    MeasurableSet[𝓕 t] (A ∩ {ω | (((θ ω).symm s : ℝ≥0∞) : WithTop ℝ≥0∞) ≤ t})) ↔ _
+  simp only [WithTop.coe_le_coe]
+  refine ⟨fun h => h.2, fun h => ⟨?_, h⟩⟩
+  have h' := h ⊤
+  simp only [le_top, ofPred_true, inter_univ] at h'
+  exact le_iSup (fun t => 𝓕 t) ⊤ A h'
+
+/-- `A ∩ {θ(i) ≤ r}` is known at the new time `r` if `A` is known at the old time `i`. -/
+theorem measurableSet_inter_clock_le {i r : ℝ≥0∞} {A : Set Ω} (hA : MeasurableSet[𝓕 i] A) :
+    MeasurableSet[timeChangeFiltration 𝓕 θ hθ r] (A ∩ {ω | θ ω i ≤ r}) := by
+  rw [measurableSet_timeChangeFiltration_iff]
+  intro t
+  by_cases hit : i ≤ t
+  · have e : A ∩ {ω | θ ω i ≤ r} ∩ {ω | (θ ω).symm r ≤ t} =
+        A ∩ (fun ω => θ ω i) ⁻¹' Iic r ∩ (fun ω => θ ω t) ⁻¹' Ici r := by
+      ext ω
+      simp only [mem_inter_iff, mem_ofPred_eq, mem_preimage, mem_Iic, mem_Ici,
+        OrderIso.symm_apply_le]
+    rw [e]
+    exact ((𝓕.mono hit _ hA).inter (𝓕.mono hit _ (hθ i measurableSet_Iic))).inter
+      (hθ t measurableSet_Ici)
+  · have e : A ∩ {ω | θ ω i ≤ r} ∩ {ω | (θ ω).symm r ≤ t} = ∅ := by
+      ext ω
+      simp only [mem_inter_iff, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and]
+      exact fun h h2 => hit (((θ ω).le_symm_apply.2 h.2).trans h2)
+    rw [e]
+    exact @MeasurableSet.empty _ (𝓕 t)
+
+/-- **The old times are new stopping times**: `θ(i)` is a stopping time of `𝒢`. -/
+theorem isStoppingTime_timeChange_clock (i : ℝ≥0∞) :
+    IsStoppingTime (timeChangeFiltration 𝓕 θ hθ) fun ω => ((θ ω i : ℝ≥0∞) : WithTop ℝ≥0∞) := by
+  intro r
+  simpa only [WithTop.coe_le_coe, univ_inter] using
+    measurableSet_inter_clock_le (hθ := hθ) (r := r) (@MeasurableSet.univ _ (𝓕 i))
+
+/-- An event known at the old time `i` is known at the new stopping time `θ(i)`. -/
+theorem measurableSet_isStoppingTime_timeChange_clock {i : ℝ≥0∞} {A : Set Ω}
+    (hA : MeasurableSet[𝓕 i] A) :
+    MeasurableSet[(isStoppingTime_timeChange_clock (hθ := hθ) i).measurableSpace] A := by
+  refine ⟨?_, fun r => ?_⟩
+  · have h := measurableSet_inter_clock_le (hθ := hθ) (r := ⊤) hA
+    simp only [le_top, ofPred_true, inter_univ] at h
+    exact le_iSup (fun t => timeChangeFiltration 𝓕 θ hθ t) ⊤ A h
+  · simpa only [WithTop.coe_le_coe] using measurableSet_inter_clock_le (hθ := hθ) (r := r) hA
+
+/-! ### The pullback lemma -/
+
+/-- **The pullback lemma.** The time change
+`Θ(t, ω) = (θ(t, ω), ω)` is measurable from the predictable σ-algebra of `𝓕` to that of
+`𝒢 = 𝓕_{θ*(·)}`: the preimage of a generator `(a, ∞] × F`, `F ∈ 𝒢_a`, is the stochastic ray
+`]]θ*(a), ∞]] ∩ F`, predictable since `θ*(a)` is a stopping time. -/
+theorem measurable_timeChange_predictable :
+    Measurable[𝓕.predictable, (timeChangeFiltration 𝓕 θ hθ).predictable]
+      fun p : ℝ≥0∞ × Ω => (θ p.2 p.1, p.2) := by
+  refine @measurable_generateFrom _ _ 𝓕.predictable _ _ ?_
+  rintro - (⟨A, hA, rfl⟩ | ⟨a, A, hA, rfl⟩)
+  · have e : (fun p : ℝ≥0∞ × Ω => (θ p.2 p.1, p.2)) ⁻¹' ({⊥} ×ˢ A) = {⊥} ×ˢ A := by
+      ext ⟨t, ω⟩
+      simp only [mem_preimage, mem_prod, mem_singleton_iff]
+      exact and_congr_left fun _ => ⟨fun h => le_bot_iff.1 ((θ ω).le_iff_le.1
+        (h.trans (θ ω).map_bot.symm).le), fun h => h ▸ (θ ω).map_bot⟩
+    rw [e]
+    refine measurableSet_predictable_singleton_bot_prod ?_
+    have h := measurableSet_timeChangeFiltration_iff.1 hA ⊥
+    simpa only [OrderIso.map_bot, le_refl, ofPred_true, inter_univ] using h
+  · have e : (fun p : ℝ≥0∞ × Ω => (θ p.2 p.1, p.2)) ⁻¹' (Ioi a ×ˢ A) =
+        {p : ℝ≥0∞ × Ω | (((θ p.2).symm a : ℝ≥0∞) : WithTop ℝ≥0∞) < p.1 ∧ p.2 ∈ A} := by
+      ext ⟨t, ω⟩
+      simp only [mem_preimage, mem_prod, mem_Ioi, mem_ofPred_eq, WithTop.coe_lt_coe,
+        OrderIso.symm_apply_lt]
+    rw [e]
+    exact (isStoppingTime_clock_symm hθ a).measurableSet_predictable_lt_inter hA
+
+/-- **The inverse pullback**: `Θ⁻¹(s, ω) = (θ*(s, ω), ω)` is measurable from the predictable
+σ-algebra of `𝒢` to that of `𝓕`. In particular `θ*` is `𝒢`-predictable. -/
+theorem measurable_timeChange_symm_predictable :
+    Measurable[(timeChangeFiltration 𝓕 θ hθ).predictable, 𝓕.predictable]
+      fun p : ℝ≥0∞ × Ω => ((θ p.2).symm p.1, p.2) := by
+  refine @measurable_generateFrom _ _ (timeChangeFiltration 𝓕 θ hθ).predictable _ _ ?_
+  rintro - (⟨A, hA, rfl⟩ | ⟨i, A, hA, rfl⟩)
+  · have e : (fun p : ℝ≥0∞ × Ω => ((θ p.2).symm p.1, p.2)) ⁻¹' ({⊥} ×ˢ A) = {⊥} ×ˢ A := by
+      ext ⟨t, ω⟩
+      simp only [mem_preimage, mem_prod, mem_singleton_iff]
+      exact and_congr_left fun _ => ⟨fun h => le_bot_iff.1 ((θ ω).symm.le_iff_le.1
+        (h.trans (θ ω).symm.map_bot.symm).le), fun h => h ▸ (θ ω).symm.map_bot⟩
+    rw [e]
+    refine measurableSet_predictable_singleton_bot_prod ?_
+    have h := measurableSet_inter_clock_le (hθ := hθ) (r := ⊥) hA
+    simpa only [OrderIso.map_bot, le_refl, ofPred_true, inter_univ] using h
+  · have e : (fun p : ℝ≥0∞ × Ω => ((θ p.2).symm p.1, p.2)) ⁻¹' (Ioi i ×ˢ A) =
+        {p : ℝ≥0∞ × Ω | ((θ p.2 i : ℝ≥0∞) : WithTop ℝ≥0∞) < p.1 ∧ p.2 ∈ A} := by
+      ext ⟨t, ω⟩
+      simp only [mem_preimage, mem_prod, mem_Ioi, mem_ofPred_eq, WithTop.coe_lt_coe,
+        OrderIso.lt_symm_apply]
+    rw [e]
+    exact (isStoppingTime_timeChange_clock i).measurableSet_predictable_lt_inter
+      (measurableSet_isStoppingTime_timeChange_clock hA)
+
+/-- **Bi-predictability of one clock**: an adapted clock `θ` is `𝓕`-predictable. -/
+theorem measurable_clock_predictable (hθ : ∀ t, Measurable[𝓕 t] fun ω => θ ω t) :
+    Measurable[𝓕.predictable] fun p : ℝ≥0∞ × Ω => θ p.2 p.1 :=
+  (measurable_fst_predictable (timeChangeFiltration 𝓕 θ hθ)).comp
+    measurable_timeChange_predictable
+
+/-- An adapted clock read at a measurable random time is measurable. -/
+theorem measurable_clock_comp (hθ : ∀ t, Measurable[𝓕 t] fun ω => θ ω t) {S : Ω → ℝ≥0∞}
+    (hS : Measurable S) : Measurable fun ω => θ ω (S ω) :=
+  ((measurable_clock_predictable hθ).mono (predictable_le 𝓕) le_rfl).comp (hS.prodMk measurable_id)
+
+/-- **Bi-predictability of one clock**: the inverse clock `θ*` is `𝒢`-predictable. -/
+theorem measurable_clock_symm_predictable :
+    Measurable[(timeChangeFiltration 𝓕 θ hθ).predictable] fun p : ℝ≥0∞ × Ω => (θ p.2).symm p.1 :=
+  (measurable_fst_predictable 𝓕).comp measurable_timeChange_symm_predictable
+
+/-- The pullback `H ↦ H ∘ Θ` maps `predictableMark 𝒢` into `predictableMark 𝓕`. -/
+theorem measurable_timeChange_predictableMark :
+    Measurable[predictableMark (E := E) 𝓕, predictableMark (timeChangeFiltration 𝓕 θ hθ)]
+      fun x : (ℝ≥0∞ × Ω) × E => ((θ x.1.2 x.1.1, x.1.2), x.2) := by
+  let _ : MeasurableSpace (ℝ≥0∞ × Ω) := 𝓕.predictable
+  let _ : MeasurableSpace (ℝ≥0∞ × Ω) := (timeChangeFiltration 𝓕 θ hθ).predictable
+  exact (measurable_timeChange_predictable.comp measurable_fst).prodMk measurable_snd
+
+/-- The push-forward `H ↦ H ∘ Θ⁻¹` maps `predictableMark 𝓕` into `predictableMark 𝒢`. -/
+theorem measurable_timeChange_symm_predictableMark :
+    Measurable[predictableMark (timeChangeFiltration 𝓕 θ hθ), predictableMark (E := E) 𝓕]
+      fun x : (ℝ≥0∞ × Ω) × E => (((θ x.1.2).symm x.1.1, x.1.2), x.2) := by
+  let _ : MeasurableSpace (ℝ≥0∞ × Ω) := 𝓕.predictable
+  let _ : MeasurableSpace (ℝ≥0∞ × Ω) := (timeChangeFiltration 𝓕 θ hθ).predictable
+  exact (measurable_timeChange_symm_predictable.comp measurable_fst).prodMk measurable_snd
+
+end Clock
+
+/-! ### Sub-filtrations and a time-preserving change of marks -/
+
+section MarkMap
+
+variable {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+  {ν : Measure E} {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
+
+/-- **Comparison of predictable σ-algebras.** If `𝓗_s ≤ 𝓖_s` at every finite time `s`, the
+predictable σ-algebra of `𝓗` is smaller than that of `𝓖` (the time `∞` does not matter). -/
+theorem predictable_le_of_forall_ne_top {𝓗 𝓖 : Filtration ℝ≥0∞ mΩ}
+    (h : ∀ s, s ≠ ⊤ → 𝓗 s ≤ 𝓖 s) : 𝓗.predictable ≤ 𝓖.predictable := by
+  refine measurableSpace_le_predictable_of_measurableSet (fun A hA => ?_) fun i A hA => ?_
+  · exact measurableSet_predictable_singleton_bot_prod (h ⊥ bot_ne_top _ hA)
+  · rcases eq_or_ne i ⊤ with rfl | hi
+    · simpa only [Ioi_top, empty_prod] using @MeasurableSet.empty _ 𝓖.predictable
+    · exact measurableSet_predictable_Ioi_prod (h i hi _ hA)
+
+/-- **Smaller filtrations.** An intensity for `𝓕` is an intensity for every filtration `𝓗`
+smaller at finite times for which the points are stopping times, the marks are known at their
+times and the intensity is predictable; for instance the natural filtration `𝓕^Y` of the
+points. -/
+theorem HasPredictableIntensity.mono {𝓗 : Filtration ℝ≥0∞ mΩ}
+    (H : HasPredictableIntensity P 𝓕 T Z ν lam τ) (h𝓗 : ∀ s, s ≠ ⊤ → 𝓗 s ≤ 𝓕 s)
+    (hT : ∀ n t, MeasurableSet[𝓗 t] {ω | T n ω ≤ t})
+    (hZ : ∀ n t A, t ≠ ⊤ → MeasurableSet A → MeasurableSet[𝓗 t] {ω | T n ω ≤ t ∧ Z n ω ∈ A})
+    (hlam : Measurable[predictableMark 𝓗] lam) :
+    HasPredictableIntensity P 𝓗 T Z ν lam τ := by
+  refine ⟨H.pos, H.increasing, hT, hZ, hlam, fun G hG => H.lintegral_tsum G (hG.mono ?_ le_rfl)⟩
+  exact sup_le_sup_right (MeasurableSpace.comap_mono (predictable_le_of_forall_ne_top h𝓗)) _
+
+/-- **The natural filtration of the points**, `𝓕^Y_t`: generated by the events
+`{Tₙ ≤ s, Zₙ ∈ A}` with `s ≤ t` finite and `A` measurable (those of them that are measurable, which
+is all of them for points with an intensity). -/
+def markedFiltration (T : ℕ → Ω → ℝ≥0∞) (Z : ℕ → Ω → E) : Filtration ℝ≥0∞ mΩ where
+  seq t := MeasurableSpace.generateFrom {B | MeasurableSet B ∧ ∃ n s A, s ≤ t ∧ s ≠ ⊤ ∧
+    MeasurableSet A ∧ B = {ω | T n ω ≤ s ∧ Z n ω ∈ A}}
+  mono' _ _ h := MeasurableSpace.generateFrom_mono fun _ ⟨hB, n, s, A, hs, hs', hA, e⟩ =>
+    ⟨hB, n, s, A, hs.trans h, hs', hA, e⟩
+  le' _ := MeasurableSpace.generateFrom_le fun _ hB => hB.1
+
+/-- The natural filtration is smaller than every filtration for which the marks are known at the
+times of their points. -/
+theorem markedFiltration_le
+    (hZ : ∀ n t A, t ≠ ⊤ → MeasurableSet A → MeasurableSet[𝓕 t] {ω | T n ω ≤ t ∧ Z n ω ∈ A}) :
+    markedFiltration T Z ≤ 𝓕 := fun _ =>
+  MeasurableSpace.generateFrom_le fun _ ⟨_, n, s, A, hs, hs', hA, e⟩ =>
+    e ▸ 𝓕.mono hs _ (hZ n s A hs' hA)
+
+/-- **The intensity in the natural filtration**: an `𝓕`-intensity that is `𝓕^Y`-predictable is an
+`𝓕^Y`-intensity. -/
+theorem HasPredictableIntensity.mono_markedFiltration (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+    (hlam : Measurable[predictableMark (markedFiltration (mΩ := mΩ) T Z)] lam) :
+    HasPredictableIntensity P (markedFiltration T Z) T Z ν lam τ := by
+  have hgen : ∀ n t A, t ≠ ⊤ → MeasurableSet A →
+      MeasurableSet[markedFiltration T Z t] {ω | T n ω ≤ t ∧ Z n ω ∈ A} := fun n t A ht hA =>
+    MeasurableSpace.measurableSet_generateFrom
+      ⟨𝓕.le t _ (H.measurableSet_mark n t A ht hA), n, t, A, le_rfl, ht, hA, rfl⟩
+  refine H.mono (fun s _ => markedFiltration_le H.measurableSet_mark s) (fun n t => ?_) hgen hlam
+  rcases eq_or_ne t ⊤ with rfl | ht
+  · simpa only [le_top, ofPred_true] using @MeasurableSet.univ _ (markedFiltration T Z ⊤)
+  · simpa only [mem_univ, and_true] using hgen n t univ ht MeasurableSet.univ
+
+/-- The changed marks `φ(Tₙ, Zₙ)` are known at the times of their points. -/
+theorem HasPredictableIntensity.measurableSet_markMap (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+    {φ : (ℝ≥0∞ × Ω) × E → E} (hφ : Measurable[predictableMark 𝓕] φ) (n : ℕ) {t : ℝ≥0∞}
+    (ht : t ≠ ⊤) {A : Set E} (hA : MeasurableSet A) :
+    MeasurableSet[𝓕 t] {ω | T n ω ≤ t ∧ φ ((T n ω, ω), Z n ω) ∈ A} := by
+  have h := measurable_markedPoint (H.pos n) (H.measurableSet_le n) (H.measurableSet_mark n) ht
+    (hφ hA)
+  rwa [measurableSet_comapOn_id_iff (H.measurableSet_le n t)] at h
+
+/-- **A time-preserving change of marks** `Θ(t, z) = (t, φ(t, z))`. Let the points `(Tₙ, Zₙ)` have
+the `𝓕`-intensity `λ` and let `φ(t, ω, z)` be a predictable mark map. If, at almost every time of
+`(0, τ]`, the image of `λ(t, ω, ·) ν` under `φ(t, ω, ·)` is `μ(t, ω, ·) ν` with `μ` predictable,
+then the changed points `(Tₙ, φ(Tₙ, Zₙ))` have the `𝓕`-intensity `μ`. For the intensity `λ = 1`,
+`μ = jac`. -/
+theorem HasPredictableIntensity.markMap [SFinite ν] (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+    {φ : (ℝ≥0∞ × Ω) × E → E} (hφ : Measurable[predictableMark 𝓕] φ)
+    {mu : (ℝ≥0∞ × Ω) × E → ℝ≥0} (hmu : Measurable[predictableMark 𝓕] mu)
+    (hmap : ∀ ω, ∀ᵐ s ∂(volume.restrict (Ioc 0 τ)),
+      (ν.withDensity fun z => (lam ((ENNReal.ofReal s, ω), z) : ℝ≥0∞)).map
+        (fun z => φ ((ENNReal.ofReal s, ω), z)) =
+        ν.withDensity fun z => (mu ((ENNReal.ofReal s, ω), z) : ℝ≥0∞)) :
+    HasPredictableIntensity P 𝓕 T (fun n ω => φ ((T n ω, ω), Z n ω)) ν mu τ := by
+  have hφ' : Measurable[predictableMark 𝓕, predictableMark 𝓕]
+      fun x : (ℝ≥0∞ × Ω) × E => (x.1, φ x) := by
+    let _ : MeasurableSpace (ℝ≥0∞ × Ω) := 𝓕.predictable
+    exact measurable_fst.prodMk hφ
+  refine ⟨H.pos, H.increasing, H.measurableSet_le, fun n t A ht hA =>
+    H.measurableSet_markMap hφ n ht hA, hmu, fun G hG => ?_⟩
+  · refine (H.lintegral_tsum _ (hG.comp hφ')).trans (lintegral_congr fun ω => ?_)
+    have hGm : Measurable G := hG.mono (predictableMark_le 𝓕) le_rfl
+    have hφm : Measurable φ := hφ.mono (predictableMark_le 𝓕) le_rfl
+    have hlamm : Measurable lam := H.measurable_intensity.mono (predictableMark_le 𝓕) le_rfl
+    have hmum : Measurable mu := hmu.mono (predictableMark_le 𝓕) le_rfl
+    have m1 : Measurable fun q : ℝ × E => G ((ENNReal.ofReal q.1, ω), φ ((ENNReal.ofReal q.1, ω),
+        q.2)) * (lam ((ENNReal.ofReal q.1, ω), q.2) : ℝ≥0∞) := by fun_prop
+    have m2 : Measurable fun q : ℝ × E => G ((ENNReal.ofReal q.1, ω), q.2) *
+        (mu ((ENNReal.ofReal q.1, ω), q.2) : ℝ≥0∞) := by fun_prop
+    simp only [Function.comp_apply]
+    rw [lintegral_prod _ m1.aemeasurable, lintegral_prod _ m2.aemeasurable]
+    refine lintegral_congr_ae ((hmap ω).mono fun s hs => ?_)
+    set x : ℝ≥0∞ × Ω := (ENNReal.ofReal s, ω)
+    have hx : Measurable fun z : E => (x, z) := measurable_prodMk_left
+    have hGx : Measurable fun z => G (x, z) := hGm.comp hx
+    have hlx : Measurable fun z => (lam (x, z) : ℝ≥0∞) := (hlamm.comp hx).coe_nnreal_ennreal
+    have hmx : Measurable fun z => (mu (x, z) : ℝ≥0∞) := (hmum.comp hx).coe_nnreal_ennreal
+    have hφx : Measurable fun z => φ (x, z) := hφm.comp hx
+    have hGφx : Measurable fun z => G (x, φ (x, z)) := by fun_prop
+    have hmap' : (ν.withDensity fun z => (lam (x, z) : ℝ≥0∞)).map (fun z => φ (x, z)) =
+        ν.withDensity fun z => (mu (x, z) : ℝ≥0∞) := hs
+    calc ∫⁻ z, G (x, φ (x, z)) * (lam (x, z) : ℝ≥0∞) ∂ν
+        = ∫⁻ z, G (x, φ (x, z)) ∂(ν.withDensity fun z => (lam (x, z) : ℝ≥0∞)) := by
+          rw [lintegral_withDensity_eq_lintegral_mul _ hlx hGφx]
+          simp only [Pi.mul_apply, mul_comm]
+      _ = ∫⁻ z, G (x, z) ∂(ν.withDensity fun z => (mu (x, z) : ℝ≥0∞)) := by
+          rw [← hmap', lintegral_map hGx hφx]
+      _ = ∫⁻ z, G (x, z) * (mu (x, z) : ℝ≥0∞) ∂ν := by
+          rw [lintegral_withDensity_eq_lintegral_mul _ hmx hGx]
+          simp only [Pi.mul_apply, mul_comm]
+
+/-- **A time-preserving change of marks, in `𝓕^Y`** (the setting of lean-pool's
+`mppKernelCompensator_markChangePath`): if moreover the image intensity `μ` is predictable for
+the natural filtration of the changed points, it is their intensity in that filtration. -/
+theorem HasPredictableIntensity.markMap_markedFiltration [SFinite ν]
+    (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+    {φ : (ℝ≥0∞ × Ω) × E → E} (hφ : Measurable[predictableMark 𝓕] φ)
+    {mu : (ℝ≥0∞ × Ω) × E → ℝ≥0}
+    (hmu : Measurable[predictableMark
+      (markedFiltration (mΩ := mΩ) T fun n ω => φ ((T n ω, ω), Z n ω))] mu)
+    (hmap : ∀ ω, ∀ᵐ s ∂(volume.restrict (Ioc 0 τ)),
+      (ν.withDensity fun z => (lam ((ENNReal.ofReal s, ω), z) : ℝ≥0∞)).map
+        (fun z => φ ((ENNReal.ofReal s, ω), z)) =
+        ν.withDensity fun z => (mu ((ENNReal.ofReal s, ω), z) : ℝ≥0∞)) :
+    HasPredictableIntensity P (markedFiltration T fun n ω => φ ((T n ω, ω), Z n ω)) T
+      (fun n ω => φ ((T n ω, ω), Z n ω)) ν mu τ := by
+  have hle := markedFiltration_le fun n _ _ ht hA => H.measurableSet_markMap hφ n ht hA
+  refine (H.markMap hφ (hmu.mono ?_ le_rfl) hmap).mono_markedFiltration hmu
+  exact sup_le_sup_right (MeasurableSpace.comap_mono (Filtration.predictable_mono hle)) _
+
+end MarkMap
+
+/-! ### One clock -/
+
+section TimeChange
+
+variable {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+  {ν : Measure E} {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ} {θ : Ω → ℝ≥0∞ ≃o ℝ≥0∞}
+  {hθ : ∀ t, Measurable[𝓕 t] fun ω => θ ω t}
+
+omit [MeasurableSpace E] in
+/-- On `(0, τ]`, `{ofReal t ≤ x}` is the interval `(0, (x ∧ τ).toReal]`. -/
+theorem setOf_ofReal_le_inter_Ioc {τ : ℝ} (hτ0 : 0 ≤ τ) (x : ℝ≥0∞) :
+    {t : ℝ | ENNReal.ofReal t ≤ x} ∩ Ioc 0 τ = Ioc 0 (min x (ENNReal.ofReal τ)).toReal := by
+  have hne : min x (ENNReal.ofReal τ) ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (min_le_right _ _)
+  ext t
+  simp only [mem_inter_iff, mem_ofPred_eq, mem_Ioc]
+  constructor
+  · rintro ⟨h, h0, hτ⟩
+    exact ⟨h0, (ENNReal.ofReal_le_iff_le_toReal hne).1
+      (le_min h (ENNReal.ofReal_le_ofReal hτ))⟩
+  · rintro ⟨h0, h⟩
+    have h' := (ENNReal.ofReal_le_iff_le_toReal hne).2 h
+    exact ⟨h'.trans (min_le_left _ _), h0,
+      (ENNReal.ofReal_le_ofReal_iff hτ0).1 (h'.trans (min_le_right _ _))⟩
+
+omit [MeasurableSpace E] in
+/-- **The Jacobian of an absolutely continuous clock.** If `θ` is an increasing bijection of
+`[0, ∞]` with `θ(τ) = τ` and `θ*(s) = ∫_0^s j` on `[0, τ]` (absolute continuity of `θ*` with
+density `j`), then `θ_#(dt|_{(0, τ]}) = j(s) ds|_{(0, τ]}`: `j` is the Jacobian `jac` on
+`(0, τ]`. -/
+theorem map_restrict_Ioc_clock_eq_withDensity {θ : ℝ≥0∞ ≃o ℝ≥0∞} {τ : ℝ} (hτ0 : 0 ≤ τ)
+    (hτ : θ (ENNReal.ofReal τ) = ENNReal.ofReal τ) {j : ℝ → ℝ≥0∞} (hac : ∀ s ∈ Icc 0 τ,
+      θ.symm (ENNReal.ofReal s) = ∫⁻ u in Ioc 0 s, j u) :
+    (volume.restrict (Ioc 0 τ)).map (fun t => θ (ENNReal.ofReal t)) =
+      ((volume.restrict (Ioc 0 τ)).withDensity j).map ENNReal.ofReal := by
+  have hθm : Measurable fun t : ℝ => θ (ENNReal.ofReal t) := by fun_prop
+  have hτ' : θ.symm (ENNReal.ofReal τ) = ENNReal.ofReal τ := by
+    rw [← hτ, OrderIso.symm_apply_apply, hτ]
+  have hfin (x : ℝ≥0∞) : min x (ENNReal.ofReal τ) ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (min_le_right _ _)
+  refine Measure.ext_of_Iic _ _ fun a => ?_
+  rw [Measure.map_apply hθm measurableSet_Iic,
+    Measure.map_apply ENNReal.measurable_ofReal measurableSet_Iic,
+    withDensity_apply _ (ENNReal.measurable_ofReal measurableSet_Iic),
+    Measure.restrict_apply (hθm measurableSet_Iic),
+    Measure.restrict_restrict (ENNReal.measurable_ofReal measurableSet_Iic)]
+  have e1 : (fun t : ℝ => θ (ENNReal.ofReal t)) ⁻¹' Iic a = {t | ENNReal.ofReal t ≤ θ.symm a} := by
+    ext t
+    simp only [mem_preimage, mem_Iic, mem_ofPred_eq, OrderIso.le_symm_apply]
+  have e2 : ENNReal.ofReal ⁻¹' Iic a = {t : ℝ | ENNReal.ofReal t ≤ a} := rfl
+  rw [e1, e2, setOf_ofReal_le_inter_Ioc hτ0, setOf_ofReal_le_inter_Ioc hτ0, Real.volume_Ioc,
+    sub_zero, ENNReal.ofReal_toReal (hfin _),
+    ← hac _ ⟨ENNReal.toReal_nonneg, ?_⟩, ENNReal.ofReal_toReal (hfin _),
+    θ.symm.monotone.map_min, hτ']
+  · exact ENNReal.toReal_le_of_le_ofReal hτ0 (min_le_right _ _)
+
+/-- **The change of variables for one clock**, on `(0, τ] × E`: if `j` is the
+Jacobian of the increasing bijection `θ` on `(0, τ]`, then `∫ f ∘ Θ dλ = ∫ f j dλ` for every
+measurable `f ≥ 0`, where `Θ(t, z) = (θ(t), z)` and `λ = dt ν(dz)`. -/
+theorem lintegral_comp_clock_eq_lintegral_mul [SFinite ν] {θ : ℝ≥0∞ ≃o ℝ≥0∞}
+    {j : ℝ → ℝ≥0∞} (hj : Measurable j)
+    (hjac : (volume.restrict (Ioc 0 τ)).map (fun t => θ (ENNReal.ofReal t)) =
+      ((volume.restrict (Ioc 0 τ)).withDensity j).map ENNReal.ofReal)
+    {f : ℝ≥0∞ × E → ℝ≥0∞} (hf : Measurable f) :
+    ∫⁻ q, f (θ (ENNReal.ofReal q.1), q.2) ∂((volume.restrict (Ioc 0 τ)).prod ν) =
+      ∫⁻ q, f (ENNReal.ofReal q.1, q.2) * j q.1 ∂((volume.restrict (Ioc 0 τ)).prod ν) := by
+  have hθm : Measurable fun t : ℝ => θ (ENNReal.ofReal t) := by fun_prop
+  have hF : Measurable fun x => ∫⁻ z, f (x, z) ∂ν := hf.lintegral_prod_right'
+  have m1 : Measurable fun q : ℝ × E => f (θ (ENNReal.ofReal q.1), q.2) := by fun_prop
+  have m2 : Measurable fun q : ℝ × E => f (ENNReal.ofReal q.1, q.2) * j q.1 := by fun_prop
+  have hFo : Measurable fun s : ℝ => ∫⁻ z, f (ENNReal.ofReal s, z) ∂ν := by fun_prop
+  rw [lintegral_prod _ m1.aemeasurable, lintegral_prod _ m2.aemeasurable]
+  calc ∫⁻ t in Ioc 0 τ, ∫⁻ z, f (θ (ENNReal.ofReal t), z) ∂ν
+      = ∫⁻ x, ∫⁻ z, f (x, z) ∂ν ∂((volume.restrict (Ioc 0 τ)).map
+          fun t => θ (ENNReal.ofReal t)) := (lintegral_map hF hθm).symm
+    _ = ∫⁻ s in Ioc 0 τ, j s * ∫⁻ z, f (ENNReal.ofReal s, z) ∂ν := by
+        rw [hjac, lintegral_map hF ENNReal.measurable_ofReal,
+          lintegral_withDensity_eq_lintegral_mul _ hj hFo]
+        rfl
+    _ = ∫⁻ s in Ioc 0 τ, ∫⁻ z, f (ENNReal.ofReal s, z) * j s ∂ν := by
+        refine lintegral_congr fun s => ?_
+        have hfs : Measurable fun z => f (ENNReal.ofReal s, z) := hf.comp measurable_prodMk_left
+        rw [lintegral_mul_const _ hfs, mul_comm]
+
+/-- The changed points `θ(Tₙ)` are stopping times of `𝒢`. -/
+theorem HasPredictableIntensity.measurableSet_clock_le
+    (H : HasPredictableIntensity P 𝓕 T Z ν lam τ) (n : ℕ) (s : ℝ≥0∞) :
+    MeasurableSet[timeChangeFiltration 𝓕 θ hθ s] {ω | θ ω (T n ω) ≤ s} := by
+  have hT : IsStoppingTime 𝓕 fun ω => ((T n ω : ℝ≥0∞) : WithTop ℝ≥0∞) := fun t => by
+    simpa only [WithTop.coe_le_coe] using H.measurableSet_le n t
+  have e : {ω | θ ω (T n ω) ≤ s} =
+      {ω | ((T n ω : ℝ≥0∞) : WithTop ℝ≥0∞) ≤ (((θ ω).symm s : ℝ≥0∞) : WithTop ℝ≥0∞)} := by
+    ext ω
+    simp only [mem_ofPred_eq, WithTop.coe_le_coe, OrderIso.le_symm_apply]
+  rw [e]
+  exact IsStoppingTime.measurableSet_stopping_time_le hT (isStoppingTime_clock_symm hθ s)
+
+/-- The marks of the changed points are known at their times, for `𝒢`. -/
+theorem HasPredictableIntensity.measurableSet_clock_le_mark
+    (H : HasPredictableIntensity P 𝓕 T Z ν lam τ) (n : ℕ) {s : ℝ≥0∞} (hs : s ≠ ⊤) {A : Set E}
+    (hA : MeasurableSet A) :
+    MeasurableSet[timeChangeFiltration 𝓕 θ hθ s] {ω | θ ω (T n ω) ≤ s ∧ Z n ω ∈ A} := by
+  have hT : IsStoppingTime 𝓕 fun ω => ((T n ω : ℝ≥0∞) : WithTop ℝ≥0∞) := fun t => by
+    simpa only [WithTop.coe_le_coe] using H.measurableSet_le n t
+  have hU := isStoppingTime_clock_symm hθ s
+  set B : Set Ω := {ω | T n ω ≠ ⊤ ∧ Z n ω ∈ A}
+  have hBtop : MeasurableSet[𝓕 ⊤] B := by
+    have e : B = ⋃ k : ℕ, {ω | T n ω ≤ k ∧ Z n ω ∈ A} := by
+      ext ω
+      simp only [B, mem_ofPred_eq, mem_iUnion]
+      refine ⟨fun h => ?_, fun ⟨k, hk, hz⟩ =>
+        ⟨ne_top_of_le_ne_top (ENNReal.natCast_ne_top k) hk, hz⟩⟩
+      obtain ⟨k, hk⟩ := ENNReal.exists_nat_gt h.1
+      exact ⟨k, hk.le, h.2⟩
+    rw [e]
+    exact MeasurableSet.iUnion fun k =>
+      𝓕.mono le_top _ (H.measurableSet_mark n k A (ENNReal.natCast_ne_top k) hA)
+  have hB : MeasurableSet[hT.measurableSpace] B := by
+    refine ⟨le_iSup (fun t => 𝓕 t) ⊤ B hBtop, fun i => ?_⟩
+    rcases eq_or_ne i ⊤ with rfl | hi
+    · simpa only [WithTop.coe_le_coe, le_top, ofPred_true, inter_univ] using hBtop
+    · convert H.measurableSet_mark n i A hi hA using 1
+      ext ω
+      simp only [B, mem_inter_iff, mem_ofPred_eq, WithTop.coe_le_coe]
+      exact ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨ne_top_of_le_ne_top hi h.1, h.2⟩, h.1⟩⟩
+  have h := IsStoppingTime.measurableSpace_mono _ hU (fun ω => min_le_right _ _) _
+    (IsStoppingTime.measurableSet_inter_le hT hU B hB)
+  have e : {ω | θ ω (T n ω) ≤ s ∧ Z n ω ∈ A} =
+      B ∩ {ω | ((T n ω : ℝ≥0∞) : WithTop ℝ≥0∞) ≤ (((θ ω).symm s : ℝ≥0∞) : WithTop ℝ≥0∞)} := by
+    ext ω
+    have hne : (θ ω).symm s ≠ ⊤ := fun h' => hs (by
+      rw [← (θ ω).apply_symm_apply s, h', OrderIso.map_top])
+    simp only [B, mem_inter_iff, mem_ofPred_eq, WithTop.coe_le_coe, ← OrderIso.le_symm_apply]
+    exact ⟨fun h => ⟨⟨ne_top_of_le_ne_top hne h.1, h.2⟩, h.1⟩, fun h => ⟨h.2, h.1.2⟩⟩
+  rwa [e]
+
+/-- **The intensity after one clock, in new time** (for `Θ(t, z) = (θ(t), z)`). Let the points
+`(Tₙ, Zₙ)` have the `𝓕`-intensity `λ` on `[0, τ]`, let the clock `θ` be adapted, increasing and
+onto, with `θ(τ) = τ`, and let `jac` be the Jacobian of `θ` on `(0, τ]`:
+`θ_#(ds|_{(0, τ]}) = jac(s) ds|_{(0, τ]}` for every `ω` (the definition of `jac`, path by path).
+Then the points `(θ(Tₙ), Zₙ)` have the `𝒢`-intensity `μ` for every `𝒢`-predictable `μ` equal to
+`λ(θ*(s), z) jac(s)` at almost every `s ∈ (0, τ]`. The proof pulls `H` back to `H ∘ Θ` and changes
+variables path by path. -/
+theorem HasPredictableIntensity.timeChange [SFinite ν]
+    (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+    (hτ : ∀ ω, θ ω (ENNReal.ofReal τ) = ENNReal.ofReal τ)
+    {jac : ℝ≥0∞ × Ω → ℝ≥0} (hjacm : Measurable jac)
+    (hjac : ∀ ω, (volume.restrict (Ioc 0 τ)).map (fun t => θ ω (ENNReal.ofReal t)) =
+      ((volume.restrict (Ioc 0 τ)).withDensity fun s => (jac (ENNReal.ofReal s, ω) : ℝ≥0∞)).map
+        ENNReal.ofReal)
+    {mu : (ℝ≥0∞ × Ω) × E → ℝ≥0}
+    (hmu : Measurable[predictableMark (timeChangeFiltration 𝓕 θ hθ)] mu)
+    (hmu_eq : ∀ ω, ∀ᵐ s ∂(volume.restrict (Ioc 0 τ)), ∀ z, mu ((ENNReal.ofReal s, ω), z) =
+      lam (((θ ω).symm (ENNReal.ofReal s), ω), z) * jac (ENNReal.ofReal s, ω)) :
+    HasPredictableIntensity P (timeChangeFiltration 𝓕 θ hθ) (fun n ω => θ ω (T n ω)) Z ν mu τ := by
+  refine ⟨fun n ω => ?_, fun n ω => ?_, H.measurableSet_clock_le, fun n s A hs hA =>
+    H.measurableSet_clock_le_mark n hs hA, hmu, fun G hG => ?_⟩
+  · simpa only [show θ ω 0 = 0 from (θ ω).map_bot] using (θ ω).strictMono (H.pos n ω)
+  · exact (H.increasing n ω).imp (fun h => (θ ω).strictMono h) fun h => by rw [h, OrderIso.map_top]
+  have hG' := hG.comp (measurable_timeChange_predictableMark (E := E) (hθ := hθ))
+  have hle : ∀ n ω, θ ω (T n ω) ≤ ENNReal.ofReal τ ↔ T n ω ≤ ENNReal.ofReal τ := fun n ω => by
+    simpa only [hτ ω] using (θ ω).le_iff_le (x := T n ω) (y := ENNReal.ofReal τ)
+  simp only [hle]
+  refine (H.lintegral_tsum _ hG').trans (lintegral_congr fun ω => ?_)
+  have hGm : Measurable G := hG.mono (predictableMark_le _) le_rfl
+  have hlamm : Measurable lam := H.measurable_intensity.mono (predictableMark_le 𝓕) le_rfl
+  have hf : Measurable fun p : ℝ≥0∞ × E =>
+      G ((p.1, ω), p.2) * (lam (((θ ω).symm p.1, ω), p.2) : ℝ≥0∞) := by fun_prop
+  have hj : Measurable fun s : ℝ => (jac (ENNReal.ofReal s, ω) : ℝ≥0∞) := by fun_prop
+  simp only [Function.comp_apply]
+  calc ∫⁻ q, G ((θ ω (ENNReal.ofReal q.1), ω), q.2) * (lam ((ENNReal.ofReal q.1, ω), q.2) : ℝ≥0∞)
+        ∂((volume.restrict (Ioc 0 τ)).prod ν)
+      = ∫⁻ q, G ((θ ω (ENNReal.ofReal q.1), ω), q.2) *
+          (lam (((θ ω).symm (θ ω (ENNReal.ofReal q.1)), ω), q.2) : ℝ≥0∞)
+          ∂((volume.restrict (Ioc 0 τ)).prod ν) := by
+        simp only [OrderIso.symm_apply_apply]
+    _ = ∫⁻ q, G ((ENNReal.ofReal q.1, ω), q.2) *
+          (lam (((θ ω).symm (ENNReal.ofReal q.1), ω), q.2) : ℝ≥0∞) *
+          (jac (ENNReal.ofReal q.1, ω) : ℝ≥0∞) ∂((volume.restrict (Ioc 0 τ)).prod ν) :=
+        lintegral_comp_clock_eq_lintegral_mul hj (hjac ω) hf
+    _ = _ := by
+        refine lintegral_congr_ae ((Measure.quasiMeasurePreserving_fst.ae (hmu_eq ω)).mono
+          fun q hq => ?_)
+        dsimp only
+        rw [hq q.2, ENNReal.coe_mul, mul_assoc]
+
+/-- **The intensity after one clock**: under the
+hypotheses of `HasPredictableIntensity.timeChange`, if the Jacobian `jac` is `𝒢`-predictable,
+the points `(θ(Tₙ), Zₙ)` have the `𝒢`-intensity `λ(θ*(s), z) jac(s)`, that is `λ ∘ Θ* · jac`.
+The predictability of `λ ∘ Θ*` is automatic
+(`measurable_timeChange_symm_predictableMark`); that of `jac` holds when `jac = j ∘ Θ*` for an
+`𝓕`-predictable `j`, such as `1 / θ'`, by `measurable_timeChange_symm_predictable`. -/
+theorem HasPredictableIntensity.timeChange_jacobian [SFinite ν]
+    (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+    (hτ : ∀ ω, θ ω (ENNReal.ofReal τ) = ENNReal.ofReal τ)
+    {jac : ℝ≥0∞ × Ω → ℝ≥0} (hjacp : Measurable[(timeChangeFiltration 𝓕 θ hθ).predictable] jac)
+    (hjac : ∀ ω, (volume.restrict (Ioc 0 τ)).map (fun t => θ ω (ENNReal.ofReal t)) =
+      ((volume.restrict (Ioc 0 τ)).withDensity fun s => (jac (ENNReal.ofReal s, ω) : ℝ≥0∞)).map
+        ENNReal.ofReal) :
+    HasPredictableIntensity P (timeChangeFiltration 𝓕 θ hθ) (fun n ω => θ ω (T n ω)) Z ν
+      (fun x => lam (((θ x.1.2).symm x.1.1, x.1.2), x.2) * jac x.1) τ := by
+  have hmu : Measurable[predictableMark (timeChangeFiltration 𝓕 θ hθ)]
+      fun x : (ℝ≥0∞ × Ω) × E => lam (((θ x.1.2).symm x.1.1, x.1.2), x.2) * jac x.1 := by
+    let _ : MeasurableSpace (ℝ≥0∞ × Ω) := (timeChangeFiltration 𝓕 θ hθ).predictable
+    exact (H.measurable_intensity.comp measurable_timeChange_symm_predictableMark).mul
+      (hjacp.comp measurable_fst)
+  exact H.timeChange hτ (hjacp.mono (predictable_le _) le_rfl) hjac hmu
+    fun ω => .of_forall fun _ _ => rfl
+
+/-- **The compensator after one clock**: `Y` admits `jac λ` as compensator for the time-changed
+filtration. Under the hypotheses of
+`HasPredictableIntensity.timeChange_jacobian`, if the points of `[0, τ]` are finitely many and
+`∫∫_{(0, τ] × A} λ` is finite at every `ω`, then on the filtration `𝒢` restricted to `ℝ≥0`, the
+counting process `s ↦ Y((0, s ∧ τ] × A)` has the compensator
+`s ↦ ∫∫_{(0, s ∧ τ] × A} λ(θ*(u), z) jac(u) du ν(dz)`, in the sense of
+`MeasureTheory.IsCompensator` (through `HasPredictableIntensity.isCompensator`). -/
+theorem HasPredictableIntensity.isCompensator_timeChange [IsFiniteMeasure P] [SFinite ν]
+    (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+    (hτ : ∀ ω, θ ω (ENNReal.ofReal τ) = ENNReal.ofReal τ)
+    {jac : ℝ≥0∞ × Ω → ℝ≥0} (hjacp : Measurable[(timeChangeFiltration 𝓕 θ hθ).predictable] jac)
+    (hjac : ∀ ω, (volume.restrict (Ioc 0 τ)).map (fun t => θ ω (ENNReal.ofReal t)) =
+      ((volume.restrict (Ioc 0 τ)).withDensity fun s => (jac (ENNReal.ofReal s, ω) : ℝ≥0∞)).map
+        ENNReal.ofReal)
+    {A : Set E} (hA : MeasurableSet A) (hT : ∀ ω, {n | T n ω ≤ ENNReal.ofReal τ}.Finite)
+    (hlam : ∀ ω, ∫⁻ q, A.indicator (fun z => (lam ((ENNReal.ofReal q.1, ω), z) : ℝ≥0∞)) q.2
+      ∂((volume.restrict (Ioc 0 τ)).prod ν) ≠ ∞) :
+    IsCompensator (nnrealFiltration (timeChangeFiltration 𝓕 θ hθ))
+      (measureProcess (horizonMeasure (fun n ω => θ ω (T n ω)) Z τ) A)
+      (measureProcess (intensityMeasure ν (horizonIntensity
+        (fun x => lam (((θ x.1.2).symm x.1.1, x.1.2), x.2) * jac x.1) τ)) A) P := by
+  refine (H.timeChange_jacobian hτ hjacp hjac).isCompensator hA (fun ω => ?_) fun ω => ?_
+  · exact (hT ω).subset fun n hn =>
+      ((θ ω).le_iff_le (x := T n ω) (y := ENNReal.ofReal τ)).1 (by rwa [hτ ω])
+  · have hlamm : Measurable lam := H.measurable_intensity.mono (predictableMark_le 𝓕) le_rfl
+    have hf : Measurable fun p : ℝ≥0∞ × E =>
+        A.indicator (fun z => (lam (((θ ω).symm p.1, ω), z) : ℝ≥0∞)) p.2 := by
+      simp only [indicator]
+      exact Measurable.ite (measurable_snd hA) (by fun_prop) measurable_const
+    have hj : Measurable fun s : ℝ => (jac (ENNReal.ofReal s, ω) : ℝ≥0∞) :=
+      ((hjacp.mono (predictable_le _) le_rfl).comp (by fun_prop)).coe_nnreal_ennreal
+    have h := lintegral_comp_clock_eq_lintegral_mul (ν := ν) hj (hjac ω) hf
+    simp only [OrderIso.symm_apply_apply] at h
+    refine ne_of_eq_of_ne ?_ (h.symm.trans_ne (hlam ω))
+    refine lintegral_congr fun q => ?_
+    by_cases hq : q.2 ∈ A <;> simp [hq]
+
+/-- **A clock that turns the intensity into `1`.** If the points have the `𝓕`-intensity `λ`
+and `λ(θ*(s), z) jac(s) = 1` for almost every `s ∈ (0, τ]` (for `λ = θ'`, the relation
+`jac = 1 / (θ' ∘ θ⁻¹)`, pathwise), then the time-changed points have the
+`𝒢`-intensity `1`. No predictability of `jac` is needed. -/
+theorem HasPredictableIntensity.timeChange_eq_one [SFinite ν]
+    (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+    (hτ : ∀ ω, θ ω (ENNReal.ofReal τ) = ENNReal.ofReal τ)
+    {jac : ℝ≥0∞ × Ω → ℝ≥0} (hjacm : Measurable jac)
+    (hjac : ∀ ω, (volume.restrict (Ioc 0 τ)).map (fun t => θ ω (ENNReal.ofReal t)) =
+      ((volume.restrict (Ioc 0 τ)).withDensity fun s => (jac (ENNReal.ofReal s, ω) : ℝ≥0∞)).map
+        ENNReal.ofReal)
+    (hinv : ∀ ω, ∀ᵐ s ∂(volume.restrict (Ioc 0 τ)), ∀ z,
+      lam (((θ ω).symm (ENNReal.ofReal s), ω), z) * jac (ENNReal.ofReal s, ω) = 1) :
+    HasPredictableIntensity P (timeChangeFiltration 𝓕 θ hθ) (fun n ω => θ ω (T n ω)) Z ν
+      (fun _ => 1) τ :=
+  H.timeChange hτ hjacm hjac measurable_const fun ω => (hinv ω).mono fun _ h z => (h z).symm
+
+end TimeChange
+
+end ProbabilityTheory.MarkedPointProcess

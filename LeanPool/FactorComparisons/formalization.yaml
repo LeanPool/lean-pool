@@ -1,0 +1,147 @@
+version: v0.4
+project:
+  name: State bounds for comparing factors of automatic sequences
+  description: A comparator reads two starting positions and their common length on synchronized
+    tracks, most significant digit first. For an m-state generator in base k ≥ 2, a total comparator
+    with m^4 (2m)^(8m) states suffices. The lower bounds allow partial deterministic comparators.
+    For fixed k and m ≥ 2, one generator with at most m states forces at least m² comparator states
+    and more than the order of every permutation of m letters. With a growing base, distinct transversal
+    partitions give a lower bound that reaches (t!)^l for l permuted rows of width t and one fixed
+    row.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.FL
+  - math.CO
+  msc2020:
+  - 68Q45
+  - 68R15
+sources:
+- title: Complexity of Linear Subsequences of k-Automatic Sequences
+  type: other
+  id: https://arxiv.org/abs/2512.10017v5
+  relationship: adapts
+  note: Section 6, Open Problem 3 motivates the comparison of two factors. These bounds concern
+    padded, synchronized, most-significant-digit-first inputs. The optimal fixed-base order is outside
+    the scope of the ten theorems.
+  authors:
+  - Delaram Moradi
+  - Narad Rampersad
+  - Jeffrey Shallit
+- title: Finite automata and unary languages
+  authors:
+  - Marek Chrobak
+  type: article
+  id: https://www.sciencedirect.com/science/article/pii/0304397586901428
+  relationship: background
+  note: Theoretical Computer Science 47 (1986), 149-158. The use of simultaneous cycles is related
+    to unary automata lower bounds. Here a whole factor tests branches of one deterministic generator.
+- title: Landau's function for one million billions
+  authors:
+  - Marc Deléglise
+  - Jean-Louis Nicolas
+  - Paul Zimmermann
+  type: other
+  id: https://arxiv.org/abs/0803.2160
+  relationship: background
+  note: Section 1.1 describes the maximum order using cycle lengths and a prime-power budget. The
+    cost reduction is proved in Lean here.
+- title: Self-Verifying Predicates in Büchi Arithmetic
+  type: other
+  id: https://arxiv.org/abs/2507.19717
+  authors:
+  - Mazen Khodier
+  - Luke Schaeffer
+  - Jeffrey Shallit
+  relationship: background
+  note: Section 4 concerns output-sensitive construction. We count comparator states in terms of
+    generator states, with no algorithmic running-time claim.
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: Mathematical arguments, Lean formalization, source comparison, proof checks
+      and integration.
+  notes: OpenAI Codex produced most of the Lean proofs and helped develop the arguments, check the
+    source formalizations and adapt their modules to Lean Pool. DeepSeek Flash and MiMo assisted
+    earlier work on the wider project. No model output serves as a proof premise.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Separate sessions reviewed the source statements and validation records. The registrations
+    and original checks concern their respective versions. No external peer review is claimed.
+fidelity:
+  divergences: The upper bound uses a total comparator. For every lower bound a missing transition
+    rejects. Empty words and leading zeros are allowed. The factorial construction varies the base.
+    Permutation orders are expressed by least common multiples of cycle lengths. Shared inputs and
+    the residue lemmas are represented once. For transversal partitions the base grows with the
+    partition count. The counting bound allows unused colours. The partitions and palette
+    statements take the same decision procedure for equality on the row type as an explicit
+    argument. The predicate and the quantified domain are unchanged.
+status:
+  notes: The ten results come from four MIT-licensed snapshots. The exercise file lies outside the
+    proof library. The theorems make no claim of optimal generator size, optimal asymptotics or
+    construction time.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FactorBound.factor_upper
+    sorry_count: 0
+  - declaration: FactorBound.factorial_lower
+    sorry_count: 0
+  - declaration: FactorBound.binary_lower
+    sorry_count: 0
+  - declaration: FactorBound.Unanimity.lcm_lower
+    sorry_count: 0
+  - declaration: FactorBound.Unanimity.phase_lower
+    sorry_count: 0
+  - declaration: FactorBound.above_landau
+    sorry_count: 0
+  - declaration: FactorBound.Many.partitions
+    sorry_count: 0
+  - declaration: FactorBound.Many.rows
+    sorry_count: 0
+  - declaration: FactorBound.many_factorials
+    sorry_count: 0
+  - declaration: FactorBound.Many.palette
+    sorry_count: 0
+related_formalizations:
+- name: A partition bound for factor equality in automatic sequences
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/d2c9dfe7c0ddcf791a863e443396fc201974911c/results/factor-profile
+  relationship: adapts
+  note: The partition bound supplies the shared query and generator definitions.
+- name: Palomar registration of factor-profile
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000034&version=1
+  relationship: other
+  note: This record covers only the original version at commit d2c9dfe7c0ddcf791a863e443396fc201974911c.
+- name: Lower bounds for comparing factors of automatic sequences
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a1b3b43518e3854410e6395f62e6b143078d0b93/results/factor-lower
+  relationship: adapts
+  note: The factorial and binary constructions supply the partial-transition semantics and a module
+    also present in the fixed-base source.
+- name: Palomar registration of factor-lower
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000162&version=1
+  relationship: other
+  note: This record covers only the original version at commit a1b3b43518e3854410e6395f62e6b143078d0b93.
+- name: Fixed-base factor comparison beyond the maximum order of a permutation
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/54d9b85026a03c31fe3311bbf34faae5fda00fd1/results/factor-order
+  relationship: adapts
+  note: The project card points to this primary snapshot. It supplies the two cycle bounds and the
+    simultaneous bound. The earlier two sources are separate commits.
+- name: Palomar registration of factor-order
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000163&version=1
+  relationship: other
+  note: This record covers only the original version at commit 54d9b85026a03c31fe3311bbf34faae5fda00fd1.
+- name: Transversal partitions force large factor-equality automata
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/834818f726cb638a1648ba3bae0c3016ae3e0ad4/results/factor-palette
+  relationship: adapts
+  note: The four transversal partition bounds reuse the input semantics, permutation enumeration
+    and partial-comparator lemmas from the earlier factorial construction. The three registration
+    links cover the earlier snapshots only.

@@ -6,20 +6,8 @@ Authors: Greg Partin
 
 module
 
-public import LeanPool.C19LightDeflection.Persistence
-
-/-!
-# Finite-time transverse energy transport in a nonlinear C19 lattice
-
-Source: url:https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
-Authors: G. D. Partin
-Status: verified
-Main declarations: `LightDeflection.Dynamic.behindTip`, `LightDeflection.Dynamic.allSitesTest`,
-  `LightDeflection.Dynamic.noUniversalLimit`, `LightDeflection.Dynamic.cannotReverseAlone`,
-  `LightDeflection.Dynamic.weakPassage`
-Tags: mathematical-physics, lattice-dynamics, energy-transport, waves
-MSC: 39A14, 78A25
--/
+public import LeanPool.C19LightDeflection.CarrierEnergy
+public import LeanPool.C19LightDeflection.FlightReturn
 
 /-
 Upstream license for the imported material
@@ -45,4 +33,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+-/
+
+/-!
+# Finite-time transverse energy transport in a nonlinear C19 lattice
+
+Source: url:https://github.com/gpartin/LeanLensingDerivation/tree/e4d6feb1cb68f54ecab7dcf7facc51c7c1fc4ae3
+Authors: G. D. Partin
+Status: verified
+Main declarations: `LightDeflection.Dynamic.behindTip`, `LightDeflection.Dynamic.allSitesTest`,
+  `LightDeflection.Dynamic.noUniversalLimit`, `LightDeflection.Dynamic.cannotReverseAlone`,
+  `LightDeflection.Dynamic.weakPassage`, `LightDeflection.Dynamic.Flyby.complete`,
+  `LightDeflection.Dynamic.Flyby.Carrier.balance`
+Tags: mathematical-physics, lattice-dynamics, energy-transport, waves
+MSC: 39A14, 78A25
 -/

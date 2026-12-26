@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Four conjectures of Merca on the number of divisors modulo 4"
+  description: >-
+    Settles Conjectures 2, 3, 4 and 5 of M. Merca, Axioms 11 (2022), no. 7, 342. For an odd prime p,
+    B(r, p) is the set of nonnegative integers b < p^2 such that the number of divisors of
+    8(p^2 n + b) + r is divisible by 4 for every n. Conjecture 3 on the size of B(r, p) for
+    r = 3, 5, 7 is true. Conjecture 2 on the size of B(1, p) is false at p = 109, and a corrected
+    formula is proved. Conjecture 4 on the union of B(r, p) over odd primes p is false for each
+    r = 1, 3, 5, 7. Conjecture 5, that 8n + 1 has a number of divisors divisible by 4 when n is not
+    a triangular number minus a square, is true.
+  authors:
+    - "Sohan Bhat"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sohan Bhat"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25"]
+
+sources:
+  - title: "Four conjectures of Merca on the number of divisors modulo 4"
+    authors:
+      - "Sohan Bhat"
+    id: "https://doi.org/10.5281/zenodo.25513189"
+    type: original-proof
+    relationship: other
+    note: "Preprint with the same proofs in ordinary writing, not peer reviewed"
+    license: "CC-BY-4.0"
+  - title: "Families of Ramanujan-Type Congruences Modulo 4 for the Number of Divisors"
+    authors:
+      - "Mircea Merca"
+    id: "https://doi.org/10.3390/axioms11070342"
+    type: article
+    location: "Axioms 11 (2022), no. 7, 342"
+    relationship: background
+    note: "States the conjectures"
+  - title: "On Ramanujan-type congruences for multiplicative functions"
+    authors:
+      - "William Craig"
+      - "Mircea Merca"
+    id: "https://doi.org/10.1007/s13398-022-01272-y"
+    type: article
+    location: "Rev. R. Acad. Cienc. Exactas Fis. Nat. Ser. A Mat. 116 (2022), no. 3, 128"
+    relationship: background
+    note: >-
+      Proves Conjecture 7 of the Axioms article, which contains Conjectures 1 and 6. The membership
+      criterion Merca.mem_B_iff also follows from Theorem 1.1 of this article and is not claimed as new.
+
+status:
+  scope: >-
+    Conjectures 2, 3, 4 and 5 of the Axioms article. Conjectures 1, 6 and 7 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: MercaConjectures.conjecture2_false
+    - declaration: MercaConjectures.conjecture2_corrected
+    - declaration: MercaConjectures.conjecture3
+    - declaration: MercaConjectures.conjecture4_false
+    - declaration: MercaConjectures.conjecture5
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2", "Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "The proofs and the Lean files were found and written with the assistance of an AI system, Claude, and Lean checked the files"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Sohan Bhat directed the project and published the preprint. The mathematics and the Lean code
+    were produced with the assistance of an AI system, Claude.
+
+fidelity:
+  divergences: >-
+    Conjecture 5 is stated for n >= 0, because 8n + 1 is negative otherwise. 0 counts as a triangular
+    number and as a square. The article does not define cubefree, and the usual meaning is used.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The statements were compared with the published article. No mathematician has reviewed the proofs."
+
+alignment:
+  namespace: "MercaConjectures"
+  statements:
+    - {source: "Conjecture 2", lean: "MercaConjectures.conjecture2_false", module: "Solution", status: "disproved", note: "Negation of the conjecture"}
+    - {source: "Conjecture 2", lean: "MercaConjectures.conjecture2_corrected", module: "Solution", status: "adapted", note: "Corrected formula"}
+    - {source: "Conjecture 3", lean: "MercaConjectures.conjecture3", module: "Solution", status: "proved", note: "As stated"}
+    - {source: "Conjecture 4", lean: "MercaConjectures.conjecture4_false", module: "Solution", status: "disproved", note: "The conjectured equality fails for each r"}
+    - {source: "Conjecture 5", lean: "MercaConjectures.conjecture5", module: "Solution", status: "proved", note: "Stated for n >= 0"}
+
+acknowledgements: "Lean and Mathlib"
