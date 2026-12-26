@@ -1,12 +1,11 @@
 slug: layer-relations
-title: Periods and computation of coded block relations for uniform substitutions
-summary: For a uniform substitution on n letters, compare the coded images of each letter pair after
-  exactly r iterations, including r = 0. The letters retain their labels. For the least onset s
-  and least positive period P, there are s + P distinct relations. With M = binom(n, 2), the onset
-  satisfies s ≤ max(1, n − 2) M and P divides every common multiple of 1 through M. For n and the
-  substitution length at least two, every permutation order on n − 1 symbols occurs as a least positive
-  period. Finite tables compute the exact parameters. The proofs bound the number and indices of
-  comparison queries and characterize minimality by a finite test.
+title: Periods of coded blocks and exact-length state relations
+summary: For a uniform substitution on n letters, compare the coded blocks of each labelled letter
+  pair at the same level. We classify repetitions, realize permutation orders as least periods and
+  compute the exact onset and period from finite tables. For an m-state machine we compare outputs
+  after every word of a fixed length. A nonempty finite family of edges connecting the states under
+  the specified letter action gives a sharp onset bound of m − 2. A binary example on 14 states has
+  least positive period 120.
 branch: automata theory
 entry_module: LeanPool.LayerRelations
 authors:
@@ -21,9 +20,9 @@ source:
 license: MIT
 status: verified
 provenance: AI
-provenance_note: OpenAI Codex developed the mathematical arguments, produced most of the Lean proofs
-  and assisted with checking, documentation and the Lean Pool adaptation. DeepSeek Flash and MiMo
-  assisted earlier work in the wider project. No model output is a proof premise.
+provenance_note: OpenAI Codex of the GPT-6 family developed the arguments, produced most of the Lean
+  proofs and helped check and adapt the source packages. DeepSeek Flash and MiMo assisted earlier
+  work in the wider project only. No model output serves as a proof premise.
 main_declarations:
 - NP13.classify
 - NP13.exact_permutation
@@ -32,24 +31,30 @@ main_declarations:
 - NP13.analyse
 - NP13.query_bound
 - NP13.at_certificate_iff
+- ExactWidth.uniform_shift
+- ExactWidth.onset_bound
+- ExactWidth.tight
+- ExactWidth.cyclic_test
+- ExactWidth.period_120
 main_results:
 - declaration: NP13.classify
-  informal: For any finite alphabet of size n, common row length k and letter coding, there are
-    s ≥ 0 and d > 0 such that levels i and i + e agree, for e > 0, exactly when i ≥ s and d divides
-    e. There are s + d labelled relations. With M = binom(n, 2), one has s ≤ max(1, n − 2) M and
-    d divides every common multiple of 1 through M.
+  informal: For any finite alphabet of size n, common row length k and letter coding, there are s
+    ≥ 0 and d > 0 such that levels i and i + e agree, for e > 0, exactly when i ≥ s and d divides
+    e. There are s + d labelled relations. With M = binom(n, 2), one has s ≤ max(1, n − 2) M and d
+    divides every common multiple of 1 through M.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6e5c21902b7496eb96884e590437a0c93b7a57e/results/layer-cycles/LayerOrbit.lean#L28
 - declaration: NP13.exact_permutation
-  informal: For each permutation of m > 0 symbols and k ≥ 2, some length-k substitution on m + 1
-    letters realizes the permutation order as its least positive eventual period. A starting letter
-    begins its own image, every letter occurs in an iterate of that start, both binary colours occur
-    and the number of distinct relations is at least the order.
+  informal: For each permutation of m > 0 symbols and k ≥ 2, some length-k substitution on m + 1 letters
+    has exactly the multiples of the permutation order as eventual periods, including zero.
+    A starting letter begins its own image. It has colour false, another has colour true and every
+    letter occurs in an iterate of the start. At least as many distinct relations occur as the
+    order of the permutation.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6e5c21902b7496eb96884e590437a0c93b7a57e/results/layer-cycles/ExactLandau.lean#L100
 - declaration: NP13.Paper.original
   informal: For every n ≥ 2 and k ≥ 2 there is a length-k substitution on n letters with a prolongable
-    start, all letters reachable and both binary colours used. Its least positive eventual period
-    is the largest order of a permutation on n − 1 symbols. Its number of distinct relations is
-    at least that order.
+    start of colour false, at least one letter of colour true and all letters reachable. Write d
+    for the largest permutation order on n − 1 symbols. Its eventual periods are precisely the
+    multiples of d, including zero. There are at least d distinct relations.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6e5c21902b7496eb96884e590437a0c93b7a57e/results/layer-cycles/Paper.lean#L25
 - declaration: NP13.measure_spec
   informal: Given a finite alphabet, a uniform substitution and decidable equality on letters and
@@ -64,21 +69,50 @@ main_results:
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver/LayerAlgorithm.lean#L11
 - declaration: NP13.query_bound
   informal: For arbitrary natural M and T, the solver admits a decision tree with at most T + M(M
-    + 1)/2 queries. Each query compares levels i and j with i ≤ T and i ≤ j ≤ i + M!. The bound
-    T + M! < 2^(max(T, M²) + 1) limits the layer indices. This counts comparator calls and does
-    not bound the cost of each call.
+    + 1)/2 queries. Each query compares levels i and j with i ≤ T and i ≤ j ≤ i + M!. The bound T
+    + M! < 2^(max(T, M²) + 1) limits the layer indices. This counts comparator calls and does not
+    bound the cost of each call.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver/LayerAlgorithm.lean#L21
 - declaration: NP13.at_certificate_iff
-  informal: For a uniform substitution on a finite alphabet and any coding, s and P satisfy the
-    exact repetition rule with P > 0 if and only if P is positive, levels s and s + P agree, levels
-    s − 1 and s − 1 + P differ when s ≥ 1, and levels s and s + P/p differ for each prime p dividing
-    P.
+  informal: For a uniform substitution on a finite alphabet and any coding, s and P satisfy the exact
+    repetition rule with P > 0 if and only if P is positive, levels s and s + P agree, levels s −
+    1 and s − 1 + P differ when s ≥ 1, and levels s and s + P/p differ for each prime p dividing P.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver/OrbitCertificate.lean#L68
+- declaration: ExactWidth.uniform_shift
+  informal: Suppose a nonempty finite family of non-loop edges connects the m states. On each edge
+    a selected letter takes its ends to the ends of its successor in either order. Every other letter
+    merges them. Given an output type and a natural s, there is a shift p > s such that for every
+    output assignment the state relations at lengths n and n + p agree for all n ≥ m − 2. Each relation
+    compares outputs on every word of exactly that length.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/176f0ee3dc47337d934a1363215ab21042bfef7d/results/edge-periods/WidthTheorems.lean#L13
+- declaration: ExactWidth.onset_bound
+  informal: Under the same finite edge and state hypotheses, let f be any output assignment. If the
+    relations at lengths j and j + d agree for every j from some s on, they already agree for every
+    j ≥ m − 2. The shift d may be zero.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/176f0ee3dc47337d934a1363215ab21042bfef7d/results/edge-periods/WidthTheorems.lean#L19
+- declaration: ExactWidth.tight
+  informal: For every m = k + 3 with k a natural number there is a reachable binary machine with binary
+    output, a zero loop at the start, pairwise distinguishable states and the given edge structure.
+    For every positive d, its relations at n and n + d agree exactly when n ≥ k + 1.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/176f0ee3dc47337d934a1363215ab21042bfef7d/results/edge-periods/WidthTheorems.lean#L27
+- declaration: ExactWidth.cyclic_test
+  informal: Assume binary outputs, a connected spanning family of non-loop edges and the selected
+    letter action. Suppose one positive power of the successor map fixes every edge. A natural d is
+    an eventual period exactly when moving each edge forward d steps preserves whether its ends have
+    equal outputs. This test requires no finiteness assumption.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/176f0ee3dc47337d934a1363215ab21042bfef7d/results/edge-periods/WidthTheorems.lean#L41
+- declaration: ExactWidth.period_120
+  informal: There is a reachable 14-state binary machine with binary output, a zero loop at the start
+    and pairwise distinguishable states whose eventual periods are exactly the natural multiples of
+    120, including zero. The least positive period is 120.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/176f0ee3dc47337d934a1363215ab21042bfef7d/results/edge-periods/WidthTheorems.lean#L46
 tags:
 - automata-theory
 - uniform-substitutions
 - combinatorics-on-words
 - periodicity
+- state-equivalence
 msc:
 - 68R15
 - 68Q45
+- 05C20

@@ -6,17 +6,28 @@ Authors: Ranbaixin
 module
 
 public import LeanPool.LayerRelations.LayerAlgorithm
+public import LeanPool.LayerRelations.WidthTheorems
 
 /-!
-# Periods and computation of coded block relations for uniform substitutions
+# Periods of coded blocks and exact-length state relations
 
 Source: url:https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/f8373ce5d03797aa3504b903ff6aa6bb87b5d551/results/layer-solver
 Authors: Ranbaixin
 Status: verified
 Main declarations: `NP13.classify`, `NP13.exact_permutation`, `NP13.Paper.original`,
-  `NP13.measure_spec`, `NP13.analyse`, `NP13.query_bound`, `NP13.at_certificate_iff`
-Tags: automata-theory, uniform-substitutions, combinatorics-on-words, periodicity
-MSC: 68R15, 68Q45
+  `NP13.measure_spec`, `NP13.analyse`, `NP13.query_bound`, `NP13.at_certificate_iff`,
+  `ExactWidth.uniform_shift`, `ExactWidth.onset_bound`, `ExactWidth.tight`,
+  `ExactWidth.cyclic_test`, `ExactWidth.period_120`
+Tags: automata-theory, uniform-substitutions, combinatorics-on-words, periodicity, state-equivalence
+MSC: 68R15, 68Q45, 05C20
+-/
+
+/-
+The cited solver uses the earlier classification of coded block relations.
+For a finite ordered input alphabet, the transition row of a state can be
+read as a substitution word. Comparing all words of one length then compares
+the coded blocks at that level. The additional edge hypotheses give a sharper
+onset bound. The project card links each result to its source.
 -/
 
 /-
