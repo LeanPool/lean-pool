@@ -208,8 +208,9 @@ main_results:
     a x² + b y² + c z² = 0 has a solution with x, y and z all nonzero, if and only if F does
     not have 2, 3 or 5 elements.
   source_ref: >-
-    L. Euler, "Novae demonstrationes circa resolutionem numerorum in quadrata" (E445),
-    Theorem VI, corrected: Euler states it for every prime field.
+    L. Euler, [E445](https://scholarlycommons.pacific.edu/euler-works/445/), §12, Theorem VI.
+    The prime-field statement excludes 2, 3 and 5 in the
+    [pinned EulerArchivesProofs correction](https://github.com/Commutator-IO/EulerArchivesProofs/blob/bebdd1e22a71bbd773d4b13f206de847f88a66ec/Euler/NumberTheory/E445.lean).
 tags:
 - divisor-sums
 - legendre-symbol

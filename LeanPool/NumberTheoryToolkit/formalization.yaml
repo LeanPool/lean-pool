@@ -59,6 +59,15 @@ sources:
   id: https://github.com/Commutator-IO/EulerArchivesProofs
   relationship: other
   note: The Lean Pool card cites the upstream formalization.
+- title: Novae demonstrationes circa resolutionem numerorum in quadrata
+  id: https://scholarlycommons.pacific.edu/euler-works/445/
+  authors:
+  - Leonhard Euler
+  type: article
+  location: E445, §12, Theorem VI
+  relationship: adapts
+  note: Corrects the prime-field statement by excluding 2, 3 and 5, then extends it to all
+    finite fields.
 - title: Simple proof of Chebotarev's theorem on roots of unity
   id: arXiv:math/0312398
   type: article
@@ -79,6 +88,11 @@ related_formalizations:
   id: https://github.com/Commutator-IO/EulerArchivesProofs
   relationship: adapts
   note: 'Source revision recorded on import: e659750d1817ed857ca4d2ff2f6bc2acd6fe23d0.'
+- name: EulerArchivesProofs E445, corrected Theorem VI
+  id: https://github.com/Commutator-IO/EulerArchivesProofs/blob/bebdd1e22a71bbd773d4b13f206de847f88a66ec/Euler/NumberTheory/E445.lean
+  relationship: adapts
+  note: Source for the prime-field correction and the three exceptional primes. The Lean Pool
+    result covers all finite fields, including characteristic two.
 - name: GrothendieckArchivesProofs cyclotomic trace proof
   id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/3b0861cd44fee5e47a06d5339a0ca303717c823f/Grothendieck/Geometry/Folder70.lean
   relationship: adapts

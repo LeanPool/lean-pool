@@ -9,7 +9,7 @@ public import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# Diagonal ternary quadratic forms with a zero off the coordinate axes
+# Zeros with all coordinates nonzero for diagonal ternary quadratic forms
 
 Adapted and generalized from EulerArchivesProofs, module `E445`.
 
@@ -20,8 +20,8 @@ whatever the coefficients: exactly when `F` does not have `2`, `3` or `5` elemen
 For the prime fields this corrects Theorem VI of L. Euler, *Novae demonstrationes circa
 resolutionem numerorum in quadrata* (E445), which is stated there for every prime.
 
-In odd characteristic, a zero with `y = 0` is moved along the conic by a parameter `t`; at most
-four values of `t` lead back to a coordinate axis, so more than five elements suffice. In
+In odd characteristic, a zero with `y = 0` is moved along the conic by a parameter `t`. At most
+four nonzero values of `t` give a zero coordinate, so more than five elements suffice. In
 characteristic two every element is a square and the equation is linear.
 
 ## Main statement
