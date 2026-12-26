@@ -122,7 +122,7 @@ theorem finite_shift_exponential_floor {d : ℕ} (hd : 0 < d) {M L R : ℝ}
         rw [pow_add,pow_one,mul_pow,← pow_mul, Nat.mul_comm m 2]; norm_num; ring
       _ = Real.exp ((2*(m:ℝ)+1)*Real.log 16) := by
         rw [show 2*(m:ℝ)+1 = ((2*m+1:ℕ):ℝ) by push_cast; ring,
-          Real.exp_nat_mul, Real.exp_log (by norm_num)]
+          Real.exp_natCast_mul, Real.exp_log (by norm_num)]
       _ ≤ _ := Real.exp_le_exp.mpr hr_exp
   have hcoeff : Real.exp (-(shiftRate M L)*R) ≤ (D⁻¹)^2 := by
     rw [neg_mul,Real.exp_neg,inv_pow]

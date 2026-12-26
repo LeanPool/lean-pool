@@ -125,22 +125,18 @@ theorem actual_round_dependent_visible_low_rayleigh_frame
   dsimp only
   let I := actualLineVisible S Ω x ν
   have notInd : ¬ LinearIndependent ℂ (fun i : I => u i.val.val) := dep
-  rw [Fintype.linearIndependent_iff] at notInd
-  push Not at notInd
+  rw [Fintype.linearIndependent_iff] at notInd; push Not at notInd
   obtain ⟨b,hnull,i₀,hb₀⟩ := notInd
-  have hI : I.Nonempty := ⟨i₀.val,i₀.property⟩
-  have hS : S.Nonempty := ⟨i₀.val.val,i₀.val.property⟩
+  have hI : I.Nonempty := ⟨i₀.val,i₀.property⟩; have hS : S.Nonempty := ⟨i₀.val.val,i₀.val.property⟩
   let A : Set (Site (d+2)) := Metric.ball 0 a
   let hA : volume A≠⊤ := (measure_ball_lt_top (μ:=volume)).ne
   have ma : MeasurableSet A := Metric.isOpen_ball.measurableSet
   have ab : Bornology.IsBounded A := Metric.isBounded_ball
   have meas : ∀ i, MeasurableSet (Ω i) := fun i => (op i).measurableSet
   have hd : 0<d+2 := by omega
-  let Cb : ℝ := ∑ i : I, ‖b i‖
-  let b₀ : ℝ := ‖b i₀‖
+  let Cb : ℝ := ∑ i : I, ‖b i‖; let b₀ : ℝ := ‖b i₀‖
   have hCb : 0≤Cb := Finset.sum_nonneg fun _ _ => norm_nonneg _
-  have b0pos : 0<b₀ := norm_pos_iff.mpr hb₀
-  let Dloss : ℝ := (k:ℝ)*(Cb*(2/b₀))^2
+  have b0pos : 0<b₀ := norm_pos_iff.mpr hb₀; let Dloss : ℝ := (k:ℝ)*(Cb*(2/b₀))^2
   obtain ⟨J,η,c,γ,_,_,hc,hγ,hpack⟩ :=
     actual_visible_round_incidence_shared_packets a ha S Ω op x ν hν hI
   have epsLimit : Tendsto (fun R : ℝ => Real.exp (-(γ*R))) atTop (𝓝 0) :=
@@ -154,23 +150,17 @@ theorem actual_round_dependent_visible_low_rayleigh_frame
   obtain ⟨_,_,hform⟩ := actual_normalized_native_floor hd Ω A meas bound sep hA ma ab
   refine ⟨c,γ,hc,hγ,?_⟩
   filter_upwards [hpack,epsHalf,epsLoss,eventually_ge_atTop (1:ℝ)] with R pp ehalf eloss R1
-  have rpos : 0<R := zero_lt_one.trans_le R1
-  let ε := Real.exp (-(γ*R))
-  have εpos : 0<ε := Real.exp_pos _
-  have εhalf : ε<1/2 := ehalf
-  let y₀ := (a-η) • ν
-  let k₀ := R • x
+  have rpos : 0<R := zero_lt_one.trans_le R1; let ε := Real.exp (-(γ*R))
+  have εpos : 0<ε := Real.exp_pos _; have εhalf : ε<1/2 := ehalf
+  let y₀ := (a-η) • ν; let k₀ := R • x
   obtain ⟨P⟩ := pp
   obtain ⟨U,Q,hQ⟩ := actual_native_affine_mark_inverse_lift S hS Ω meas bound A hA ma ab R rpos J
       y₀ k₀
-  let E := trialArray d P.M P.n
-  let H := H2 (probeMeasure S Ω)
+  let E := trialArray d P.M P.n; let H := H2 (probeMeasure S Ω)
   let X := apertureX u unit S Ω A bound hA R
   let K := actualModeCovariance u unit S Ω A bound hA R
-  let p := actualTagBlocks S Ω
-  let D := p.blockRoot K
-  let W := p.blockInverseRoot K
-  let B := actualNormalizedB u unit S Ω A bound hA R
+  let p := actualTagBlocks S Ω; let D := p.blockRoot K
+  let W := p.blockInverseRoot K; let B := actualNormalizedB u unit S Ω A bound hA R
   let q (i : I) : E →ₗ[ℂ] H := (Q i.val).comp (P.packets i)
   let F (i : I) (z : E) : H2 (volume.restrict Aᶜ) :=
     U (exteriorRestriction d (nativeAffinePocket (Ω i.val.val) R J k₀)

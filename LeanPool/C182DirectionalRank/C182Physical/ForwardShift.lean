@@ -30,7 +30,11 @@ def forwardFilter (m : ℕ) (a : X) (v : SpatialL2 X) : SpatialL2 X :=
 omit [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X] in
 private theorem phase_nsmul (a ξ : X) (n : ℕ) : translationPhase ((n:ℝ) • a) ξ=(translationPhase a
     ξ)^n := by
-  unfold translationPhase; rw [←Complex.exp_nat_mul,real_inner_smul_right]; congr 1; push_cast; ring
+  unfold translationPhase
+  rw [← Complex.exp_natCast_mul, real_inner_smul_right]
+  congr 1
+  push_cast
+  ring
 
 private theorem lpSum_rep {ι : Type*} [Countable ι] (s : Finset ι) (f : ι → SpatialL2 X) (g : ι →
     X → ℂ)

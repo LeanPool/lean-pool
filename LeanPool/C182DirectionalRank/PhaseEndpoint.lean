@@ -30,7 +30,7 @@ private theorem zero_phase_sector :
       exact_mod_cast (show (3 : ℝ) * t = Real.pi by dsimp [t]; ring)
     have eq : q^3 = -1 := by
       dsimp only [q]
-      rw [← Complex.exp_nat_mul]
+      rw [← Complex.exp_natCast_mul]
       simpa only [Nat.cast_ofNat, ← mul_assoc, triple] using Complex.exp_pi_mul_I
     rw [eq, neg_neg]
 

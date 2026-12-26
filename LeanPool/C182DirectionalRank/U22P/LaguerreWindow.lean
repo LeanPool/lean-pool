@@ -39,7 +39,7 @@ private theorem numericalWindow (n : ℕ) :
   have h2 : (2:ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1:ℝ)]
   have h128 : (128:ℝ) ≤ Real.exp 16 := by
     have e := pow_le_pow_left₀ (show (0:ℝ) ≤ 2 by norm_num) h2 16
-    rw [←Real.exp_nat_mul] at e
+    rw [←Real.exp_natCast_mul] at e
     norm_num at e; linarith
   have hpow := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 128) h128 (n+1)
   have hl : ((n:ℝ)+1) ≤ 2^n := by exact_mod_cast (show n+1 ≤ 2^n from Nat.lt_two_pow_self)
@@ -52,7 +52,7 @@ private theorem numericalWindow (n : ℕ) :
     rw [mul_pow,H,pow_succ (128:ℝ) n]
     nlinarith [show 0 ≤ (128:ℝ)^n by positivity]
   have hfin := hcompact.trans hpow
-  rw [←Real.exp_nat_mul] at hfin
+  rw [←Real.exp_natCast_mul] at hfin
   push_cast at hfin
   rw [show (-1/2)*window n = -(((n:ℝ)+1)*16) by unfold window; ring, Real.exp_neg,
       ← div_eq_mul_inv,div_le_iff₀ (Real.exp_pos _)]

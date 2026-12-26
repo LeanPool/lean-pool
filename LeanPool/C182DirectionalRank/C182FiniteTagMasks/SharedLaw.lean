@@ -72,15 +72,11 @@ theorem actual_tagged_spatial_count_law_common_masks
       ∀ J ⊆ S, P.real {p | ∀ i, (p.2 i).1.val ∉ J} =
          ∑' n, (-1:ℝ)^n * modeCoefficient u J Ω A R n := by
   classical
-  let μ := probeMeasure S Ω
-  let ν := spinMeasure (k:=k) A
+  let μ := probeMeasure S Ω; let ν := spinMeasure (k:=k) A
   let K : Kernel (ProbePoint d S) (ApertureSite d k) := taggedKernel u unit S R
   let : IsFiniteMeasure μ := finite_probeMeasure_of_bounded S Ω bound
   let : IsFiniteMeasure ν := finite_spinMeasure (k:=k) hA
-  let X := K.operator μ ν
-  let T := X.adjoint
-  let G := T.adjoint.comp T
-  let col := K.column ν
+  let X := K.operator μ ν; let T := X.adjoint; let G := T.adjoint.comp T; let col := K.column ν
   have op : X = apertureX u unit S Ω A bound hA R := by
     simp only [X,K,μ,ν,apertureX]
   have gapX : ‖X‖ < 1 := by

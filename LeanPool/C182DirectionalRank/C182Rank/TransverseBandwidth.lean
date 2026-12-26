@@ -49,7 +49,7 @@ theorem transverse_span_at_bandwidth {a B : ℝ} (ha : 0 < a) (hB : 20 * a ≤ B
   have hpow : (1/2:ℝ)^M ≤ Real.exp (-(Real.log 2/(20*a))*B) := by
     have he : (1/2:ℝ) = Real.exp (- Real.log 2) := by
       rw [Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
-    rw [he,← Real.exp_nat_mul]
+    rw [he,← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     calc
       _ ≤ -(B/(20*a))* Real.log 2 := by nlinarith [mul_le_mul_of_nonneg_right hm hl]

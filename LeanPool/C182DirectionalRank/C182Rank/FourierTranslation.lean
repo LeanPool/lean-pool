@@ -130,7 +130,10 @@ theorem spatialShift_fourierInv (s : X) (g : SpatialL2 X) :
   · exact isClosed_eq ((spatialShiftL2 s).continuous.comp continuous_fourierInv)
       (continuous_fourierInv.comp (frequencyPhaseL2 s).continuous)
   intro a
-  exact spatialShift_fourierInv_on_integrable s a.integrable (a.memLp 2 volume)
+  change spatialShiftL2 s (𝓕⁻ (a.toLp 2 volume)) =
+    𝓕⁻ (frequencyPhaseL2 s (a.toLp 2 volume))
+  rw [SchwartzMap.toLp_of_ne_zero a (p := 2) (by norm_num)]
+  exact spatialShift_fourierInv_on_integrable s a.integrable (a.memLp 2 (by norm_num) volume)
 
 theorem fourier_spatialShift (s : X) (f : SpatialL2 X) :
     (𝓕 (spatialShiftL2 s f) : SpatialL2 X) = frequencyPhaseL2 s (𝓕 f) := by
