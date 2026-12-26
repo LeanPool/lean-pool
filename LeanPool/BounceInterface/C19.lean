@@ -172,9 +172,9 @@ theorem wedge_bond_energy_polarized (a du : Vec3) (w : Rat)
 theorem c19K_pos (rho : Rat) (h : 0 < rho) : 0 < c19K rho := by
   unfold c19K; grind
 
-/-- Stiffness ratio equals density ratio exactly. Alpha 0.5 in
-    the board is this proportionality plus impedance `~ sqrt K`
-    at fixed common `S`; it is derived here, not assumed. -/
+/-- The ratio of the defined stiffnesses equals the density ratio. The reduced
+    board model takes impedance proportional to `sqrt K` at fixed common `S`,
+    which gives the exponent `1/2`. -/
 theorem c19K_ratio (rho1 rho2 : Rat) (h : rho1 ≠ 0) :
     c19K rho2 / c19K rho1 = rho2 / rho1 := by
   unfold c19K; grind
@@ -261,10 +261,9 @@ theorem PreparedStep.common_s_stepped_k (P : PreparedStep) :
   · have h1 := P.h1; have h2 := P.h2; grind
   · exact c19K_ratio P.rho1 P.rho2 (by have := P.hr1; grind)
 
-/-- Board bounce on a prepared step: if `s^2` is the density
-    ratio, the impedance ratio is `s` in the long-wave limit and
-    the bounce is `rFromZRatio s`, with inversion squaring back
-    to the density ratio. -/
+/-- On a prepared step, take a supplied impedance ratio `s` with `s ≠ 0`,
+    `s + 1 ≠ 0`, and `s² = P.rho2 / P.rho1`. Inverting `rFromZRatio s`
+    and squaring recovers the density ratio. -/
 theorem PreparedStep.board (P : PreparedStep) (s : Rat)
     (hs : s ≠ 0) (hs1 : s + 1 ≠ 0)
     (h : s ^ 2 = P.rho2 / P.rho1) :
