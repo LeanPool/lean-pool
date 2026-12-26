@@ -1,14 +1,14 @@
 version: v0.4
 project:
-  name: State bounds and single-suffix tests for shifted d-bonacci words
-  description: A partial machine reads a binary numeral most significant digit first and outputs
-    the d-bonacci letter at its value plus a shift s. Legal words avoid d consecutive ones. For
-    d ≥ 2 let c(k) sum the first k weights. If s > c(k), the machine needs at least d + (d − 1)(k
-    + 1) states. Correctness only on legal inputs starting with one gives the same feasible sizes
-    as correctness on all padded legal words with rejection of all illegal words. For either input
-    domain, a single common legal suffix can reveal the number of trailing ones in a prefix. There
-    is one such suffix for s < 2^(d − 1) and exactly two otherwise. The classification also gives
-    the minimum length.
+  name: State bounds and distinguishing suffixes for shifted d-bonacci words
+  description: A partial machine reads digits most significant first and outputs the d-bonacci letter
+    at the represented position plus a shift s. Legal words avoid d consecutive ones. For d ≥ 2 let
+    c(k) be the sum of the first k weights. If c(k) < s, at least d + (d − 1)(k + 1) states are necessary.
+    Correctness on legal words starting with one gives the same feasible sizes as correctness on all
+    padded legal words with rejection of illegal inputs. On either domain one common legal suffix
+    can identify the number of trailing ones. There is one such test for s < 2^(d − 1) and exactly
+    two otherwise. We determine the minimum test length. For s > 0 the longest suffix that distinguishes
+    some two legal prefixes with the same trailing count has length j given by c(j) < s ≤ c(j + 1).
   authors:
   - Ranbaixin
   responsible_maintainers:
@@ -28,24 +28,25 @@ sources:
   authors:
   - Ranbaixin
   relationship: adapts
-  note: Reuses definitions, prefix lemmas and positive access from the earlier existence proof.
-    The new classification proves necessity, multiplicities and minimum length.
+  note: Reuses definitions, prefix lemmas and positive access from the earlier existence proof. The
+    new classification proves necessity, multiplicities and minimum length.
 - title: State lower bounds for positive shifts of d-bonacci words
   type: other
   relationship: adapts
   id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/799bb94c8b328742e587af421b0512d4c7c12bcc
   authors:
   - Ranbaixin
-  note: Earlier all-input lower bound and finite d-bonacci substitution lemmas inherited through
-    the canonical-input project.
+  note: Earlier all-input lower bound and finite d-bonacci substitution lemmas inherited through the
+    canonical-input project.
 - title: Exact minimal automata for shifted Tribonacci words
   type: other
   authors:
   - Zixuan He
   relationship: background
   id: https://worldresearchstate.com/research/papers/WRS-P006010/v/1/
-  note: Section 3 treats strict illegal-input rejection in a window algorithm. We study a single
-    suffix legal from all phases.
+  note: The phase-test source cites Section 3 on strict illegal-input rejection in a window algorithm.
+    The present project distinguishes recovery of a phase from distinguishing two prefixes in the
+    same phase.
 - title: Some algorithms to compute the conjugates of episturmian morphisms
   type: article
   id: https://www.numdam.org/item/ITA_2003__37_1_85_0.pdf
@@ -61,15 +62,53 @@ sources:
   relationship: background
   note: Proposition 5.1 identifies the nonempty bispecial prefixes. The proof here needs only their
     finite recursion.
+- title: State lower bounds for positive shifts of d-bonacci words
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The three lower bounds and the cut lemmas come from this version.
+- title: Classifying all single-suffix phase tests for shifted d-bonacci words
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The four single-suffix test results and the shared core come from this version.
+- title: The last distinguishing suffix length for equal phases of shifted d-bonacci words
+  type: other
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a2ecd828cee1056b0a303c5a78b7cdd9d0d0f26b/results/late
+  authors:
+  - Ranbaixin
+  relationship: adapts
+  note: The same-phase cutoff and its strengthened legal witness come from this version.
+- title: Prior Lean development for The last distinguishing suffix length for equal phases of shifted
+    d-bonacci words
+  type: other
+  relationship: adapts
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/86d9616196833e4427de9f5799f702eee1896bb8
+  authors:
+  - Ranbaixin
+  note: The earlier source supplies the cutoff proof. The subsequent fixed comparison version adds
+    the unique threshold and legal extensions.
+- title: Exact minimal automata for shifted Tribonacci words
+  type: other
+  authors:
+  - Zixuan He
+  relationship: background
+  id: https://doi.org/10.5281/zenodo.25035456
+  note: The cutoff package cites the public DataCite description. The relationship to the full argument
+    has not been resolved. A second link for the same title appears in the single-suffix sources.
+    No claim of priority is made.
 automation:
   methods:
   - method: agent
     models:
     - OpenAI GPT-6 family
     framework: OpenAI Codex
-    prompting_notes: OpenAI Codex developed the arguments, implemented the Lean proofs and prepared
-      and checked the package. Earlier project assistance is recorded separately. No model output
-      is a premise.
+    prompting_notes: Codex contributed the mathematical arguments, Lean code, source checks and adaptation.
+      This version reuses the proof of the positive-shift bracket in place of a local induction.
   - method: agent
     models:
     - DeepSeek Flash
@@ -77,21 +116,28 @@ automation:
     - MiMo V2.6 Pro
     prompting_notes: Earlier project-level mathematical investigations and checks. No model output
       is an axiom.
-  notes: OpenAI Codex produced most of the Lean proofs and contributed to mathematical arguments,
-    checks, documentation and this Lean Pool adaptation. DeepSeek Flash and MiMo assisted earlier
-    work in the wider project. No model output is a proof premise.
+  notes: OpenAI Codex of the GPT-6 family developed mathematical arguments, produced most of the Lean
+    proofs and helped with checks, documentation and the Lean Pool port. DeepSeek Flash and MiMo V2.6
+    Flash and Pro assisted earlier investigations and checks in the wider project. No model output
+    is a proof premise. The added proofs use the existing cut lemmas and the parent result on locating
+    a positive shift between consecutive cuts. The phase recursion stays in its original namespace.
+    The four snapshots share the same MIT notice. The phase equations are in the same module
+    as the legality predicate to preserve the shared matcher generated in the original proof.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI Codex
-  notes: The source records separate Codex reviews of the mathematics and statements. No external
-    peer review is claimed.
+  notes: Independent Codex sessions checked the three parent components and the same-phase
+    extension against the four original snapshots. They checked finite examples and when an empty
+    suffix or an undefined output is possible. No external peer review is claimed.
 fidelity:
-  divergences: Numerals are read most significant digit first. The full specification includes padding
-    and the empty word and requires undefined output on illegal words. A positive canonical input
-    is legal and starts with one. The state count excludes a rejecting sink. Tests use a single
-    common suffix, possibly empty, legal after every prefix in the chosen domain. No claim concerns
-    multiple observations.
+  divergences: Numerals are read most significant digit first. The full specification includes leading
+    zeros and the empty word. Illegal inputs have undefined output. A positive canonical input is
+    legal and starts with one. The state count excludes a rejecting sink. The phase tests are single
+    suffixes legal after every prefix in their chosen domain. The same-phase results use all legal
+    prefixes with no initial-digit restriction. Their universal bound compares optional outputs for
+    every longer suffix. The precise result gives two legal extensions at the threshold. This length
+    does not specify the minimum machine size.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -118,7 +164,13 @@ status:
     sorry_count: 0
   - declaration: Multinacci.Probes.width
     sorry_count: 0
-  notes: Eleven source results. The proof library excludes the exercise file.
+  - declaration: Multinacci.Late.cutoff
+    sorry_count: 0
+  - declaration: Multinacci.Late.precise
+    sorry_count: 0
+  notes: Thirteen declarations from four source versions. The proof library excludes the exercises.
+    The MIT notice is retained alongside Apache-2.0 contribution headers. The Palomar entries
+    listed here cover individual source components. They do not certify this combined port.
 related_formalizations:
 - name: State lower bounds for positive shifts of d-bonacci words
   id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/1d1e342657ac8c63e853f5c5dca45243c05b5412/results/multinacci
@@ -132,11 +184,30 @@ related_formalizations:
   id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/9ea6455fc12758402cbd674c97f15051b246ad48/results/phase-probes
   relationship: adapts
   note: The original MIT-licensed component supplies 4 statements.
+- name: The last distinguishing suffix length for equal phases of shifted d-bonacci words
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/a2ecd828cee1056b0a303c5a78b7cdd9d0d0f26b/results/late
+  relationship: adapts
+  note: The original MIT-licensed component supplies two same-phase statements.
 - name: Palomar registration of multinacci
   id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000066&version=1
   relationship: other
   note: The record covers the original source component.
+- name: Palomar registration of the same-phase extension
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000206&version=1
+  relationship: other
+  note: This record covers the source component for the last distinguishing suffix.
 - name: Palomar registration of positive-canonical
   id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000045&version=1
   relationship: other
   note: The record covers the original source component.
+- name: State lower bounds for positive shifts of d-bonacci words
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/799bb94c8b328742e587af421b0512d4c7c12bcc
+  relationship: adapts
+  note: Earlier all-input lower bound and finite d-bonacci substitution lemmas inherited through the
+    canonical-input project.
+- name: Prior Lean development for The last distinguishing suffix length for equal phases of shifted
+    d-bonacci words
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/86d9616196833e4427de9f5799f702eee1896bb8
+  relationship: adapts
+  note: The earlier source supplies the cutoff proof. The subsequent fixed comparison version adds
+    the unique threshold and legal extensions.
