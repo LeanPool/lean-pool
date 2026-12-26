@@ -18,7 +18,10 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# The two inductions (Appendix A / Proposition E′, and Proposition 3) and the final bound
+# Off-diagonal induction, Proposition 2, and the final bound
+
+The off-diagonal induction follows `offdiag` in the pinned upstream `Assemble.lean`.
+The diagonal bound uses the resulting asymmetric estimate in its base cases.
 -/
 
 @[expose] public section
@@ -41,7 +44,11 @@ lemma hasQ_of_clique {α : Type*} [LinearOrder α] {G : SimpleGraph α} {t s m :
   exact ⟨A, S, m, le_rfl, hT.mono hCX, hA, hS⟩
 
 open scoped Classical in
-/-- Proposition E′ (Appendix A of the upstream research note): clique versus chain, exponent `e`. -/
+/-- The off-diagonal clique-versus-chain bound at exponent `e`, following the pinned
+[upstream Lean proof][offdiag].
+
+[offdiag]: https://github.com/linh-math-proofs/girao-janzer-janzer-2401-02360-p41/blob/352bc8d0b287115ae28a23ad63a25e0ec53c2bef/Assemble.lean#L31
+-/
 theorem offdiag (t : ℕ) (ht : 1 ≤ t) (e : ℝ) (he : 1 < e) (r smin : ℕ) (hr : 1 ≤ r) :
     ∃ s : ℕ, smin ≤ s ∧ t ≤ s ∧ ∃ D : ℝ, 1 ≤ D ∧
       ∀ (α : Type) [LinearOrder α] (G : SimpleGraph α) (n : ℕ), 2 ≤ n → ∀ (X : Finset α),
@@ -389,7 +396,7 @@ lemma main_fin (R H K T' ℓ ℓ₁ n : ℕ) (e D DE Gr Nx : ℝ)
   exact fin_arith R H (by omega) (by omega) Gr Nx _ _ _ K _ hG0 hN1 hN2 hz ha hθ1 hσK hsk
 
 open scoped Classical in
-/-- Proposition 3 of the upstream research note. -/
+/-- Lean variant of Proposition 2 of the upstream note, stated for every real exponent `e > 1`. -/
 theorem mainprop (t : ℕ) (ht : 1 ≤ t) (e : ℝ) (he : 1 < e) :
     ∃ s : ℕ, t ≤ s ∧ ∃ D : ℝ, 1 ≤ D ∧
       ∀ (α : Type) [LinearOrder α] (G : SimpleGraph α) (N' ℓ n : ℕ), ℓ + n ≤ N' → 2 ≤ ℓ →

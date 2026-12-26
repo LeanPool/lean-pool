@@ -217,7 +217,11 @@ theorem sparse_chain (G : SimpleGraph α) (t s s₁ K w H n : ℕ) (X : Finset �
   linarith
 
 open scoped Classical in
-/-- greedy clique in the complement (Claim D′ of the upstream research note, Appendix A) -/
+/-- A greedy clique in the complement, following `sparse_clique` in the pinned
+[upstream Lean proof][sparse-clique].
+
+[sparse-clique]: https://github.com/linh-math-proofs/girao-janzer-janzer-2401-02360-p41/blob/352bc8d0b287115ae28a23ad63a25e0ec53c2bef/Chunks.lean#L206
+-/
 theorem sparse_clique (G : SimpleGraph α) (K w H r : ℕ) (Uc B : ℕ → Finset α) (hw : 1 ≤ w)
     (hB : ∀ a, B a ⊆ Uc a) (hbel : ∀ a b, a < b → Below (Uc a) (Uc b))
     (hP : ∀ a₀ a, a₀ < a → a < K → ∀ x ∈ B a₀,
@@ -409,7 +413,8 @@ theorem ramsey_finset : ∀ a b : ℕ, ∃ R : ℕ, ∀ (β : Type) [LinearOrder
           · exact hclq x hx y hy hxy
 
 open scoped Classical in
-/-- The common skeleton of the two inductions (main proposition and Appendix A). -/
+/-- The common induction step for the Lean variant of Proposition 2 and the upstream
+`offdiag` bound in `Assemble.lean`. -/
 theorem skeleton (G : SimpleGraph α) (t s s₁ M K H ℓ₁ ℓ₂ : ℕ) (X : Finset α)
     (ht : 1 ≤ t) (hH : 1 ≤ H) (hK : 1 ≤ K) (hs₁ : s₁ = 8 * t * H) (hs2 : 2 * s₁ ≤ s)
     (hsM : M * (t * 2 ^ s₁) ≤ s) (hsK : K * K * s₁ ≤ s) (hM : 16 * K * H * H ≤ M)

@@ -14,7 +14,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Clique chains (`Q_m^{t,s}` of PROOF.md) on finsets of a linear order
+# Clique chains on finsets of a linear order
+
+These are the Lean variants of the clique chains `Q_m^{t,s}` in the introduction of the
+[pinned research note][note].
+
+[note]: https://github.com/linh-math-proofs/girao-janzer-janzer-2401-02360-p41/blob/352bc8d0b287115ae28a23ad63a25e0ec53c2bef/NOTE.pdf
 
 `Tail G t X A m S`: there are sets `A = X_1 < X_2 < ... < X_{m-1} < S` inside `X`, all `G`-cliques,
 consecutive ones completely `G`-adjacent, every set except possibly the last of size `≥ t`.
@@ -98,7 +103,7 @@ lemma shrink {S₀ : Finset α} (h : Tail G t X A m S) (hS : S₀ ⊆ S) (hne : 
     exact .step h1 h2 (hS.trans h3) (h4.mono hS) hne (fun a ha b hb => h6 a ha b (hS hb))
       (fun a ha b hb => h7 a ha b (hS hb))
 
-/-- Lemma 2 of PROOF.md (gluing). -/
+/-- Glue two tails along completely adjacent subsets as in Lemma 4 of the research note. -/
 lemma glue (ht : 1 ≤ t) {Y S' U U' : Finset α} {m' : ℕ} (h1 : Tail G t X A m S)
     (hU : U ⊆ S) (hUc : t ≤ U.card) (hU' : U' ⊆ Y) (hU'c : t ≤ U'.card)
     (hlt : Below U U') (hc : Cpl G U U') (h2 : Tail G t X Y m' S') :
@@ -202,8 +207,8 @@ lemma Tail.path_inv {G : SimpleGraph α} {t : ℕ} {X A S : Finset α} {m : ℕ}
     · intro i hi hki v hv
       exact h7 _ (hf3 i (by omega) hi) v hv
 
-/-- (Q1) of PROOF.md: a chain of length `m ≥ n` contains an increasing `t`-th path power on `n`
-vertices. -/
+/-- The tail form of (Q1) in the research note. A tail of length `m ≥ n` contains an increasing
+`t`-th path power on `n` vertices. -/
 theorem Tail.exists_embedding {G : SimpleGraph α} {t : ℕ} {X A S : Finset α} {m : ℕ} (ht : 1 ≤ t)
     (h : Tail G t X A m S) (n : ℕ) (hn : n ≤ m) :
     ∃ g : Fin n → α, StrictMono g ∧
@@ -252,7 +257,8 @@ lemma exists_lower (C : Finset α) :
         exact lt_of_le_of_ne (hmin b (Finset.mem_sdiff.mpr ⟨hb, hbL.2⟩)) (Ne.symm hbL.1)
       · exact hlow a h b hb hbL.2
 
-/-- (Q2) of PROOF.md: a clique of size `≥ m * s` contains a chain of length `m`. -/
+/-- The clique case of (Q2) in the research note. A clique of size `≥ m * s` contains a chain
+of length `m`. -/
 lemma Clq.exists_tail {G : SimpleGraph α} {t s : ℕ} (ht : 1 ≤ t) (hts : t ≤ s) :
     ∀ m, 2 ≤ m → ∀ C : Finset α, Clq G C → m * s ≤ C.card →
       ∃ A S, Tail G t C A m S ∧ s ≤ A.card ∧ s ≤ S.card := by
@@ -288,7 +294,8 @@ lemma Clq.exists_tail {G : SimpleGraph α} {t s : ℕ} (ht : 1 ≤ t) (hts : t �
       exact hC a (hL (hT.last_sub ha)) b hb.1 (fun h => hb.2 (h ▸ hT.last_sub ha))
 
 open scoped Classical in
-/-- Substitute for Lemma 1 (Kővári–Sós–Turán) of PROOF.md: pigeonhole on neighbourhood traces. -/
+/-- Pigeonholing neighbourhood traces supplies the complete bipartite graph needed in the
+proof where the research note uses the counting argument of Lemma 3. -/
 lemma exists_biclique (G : SimpleGraph α) (t : ℕ) (S Y : Finset α)
     (hdeg : ∀ y ∈ Y, t ≤ (S.filter (fun x => G.Adj x y)).card)
     (hY : t * 2 ^ S.card ≤ Y.card) (_ : Y.Nonempty) :
@@ -312,8 +319,8 @@ lemma exists_biclique (G : SimpleGraph α) (t : ℕ) (S Y : Finset α)
     rw [← hy.2, Finset.mem_filter] at hx
     exact hx.2
 
-/-- bounded cover: at most `M` sets of the family whose union leaves every member with a small
-uncovered remainder (replaces the greedy cone selection of PROOF.md, property (T)). -/
+/-- A cover by at most `M` members leaves every family member with a small uncovered remainder.
+This gives the cover bound used in property (T) of the research note. -/
 lemma exists_cover (W : Finset α → Prop) (C : Finset α → Finset α) (X : Finset α)
     (hC : ∀ S, C S ⊆ X) (M q : ℕ) (hq : X.card < M * (q + 1)) :
     ∃ F : Finset (Finset α), F.card ≤ M ∧ (∀ S ∈ F, W S) ∧
