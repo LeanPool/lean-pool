@@ -33,6 +33,19 @@ sources:
   note: Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository
     root.
   license: Apache-2.0
+- title: Non-diagonalizability of Razafimahatratra's family of vertex-primitive
+    arc-transitive digraphs
+  authors:
+  - Linh V. H. Le
+  id: doi:10.5281/zenodo.25031503
+  type: original-proof
+  location: https://zenodo.org/records/25031503
+  relationship: other
+  note: The DOI was registered on 2026-12-10 at 03:44:27 UTC. The archived NOTE.pdf
+    gives the trace formula in Lemma 2(c) and the character-sum calculations in the
+    proof of Lemma 3. The archived Defs.lean and Solution.lean match the pinned
+    GitHub versions. The port uses the Apache-2.0 GitHub revision.
+  license: CC-BY-4.0
 - title: An infinite family of non-diagonalizable vertex-primitive arc-transitive
     digraphs
   authors:
@@ -41,11 +54,9 @@ sources:
   type: paper
   location: https://arxiv.org/abs/2612.10138
   relationship: background
-  note: Poses Conjecture 4.1 (non-diagonalizability of Γ_q for every odd prime power
-    q ≡ 3 (mod 4), formally established by the compared Lean theorem Razafimahatratra2612.main_target)
-    and Question 4.2 (whether 0 is an eigenvalue with rank(B_q) - rank(B_q²) ≥ q,
-    whose rank-drop bound is proved in prose in the companion Research Note and is
-    not formalized in Lean).
+  note: Conjecture 4.1 states non-diagonalizability of Γ_q for every odd prime
+    power q ≡ 3 (mod 4). The Lean endpoint is Razafimahatratra2612.not_isGammaDiagonalizable_of_mod4.
+    The companion research note separately proves the rank-drop bound in Question 4.2.
   license: unknown
 related_formalizations: []
 status:

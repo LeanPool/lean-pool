@@ -332,7 +332,7 @@ lemma cubic_char_sum_eq (hq : Fintype.card F % 4 = 3) {α β : ℤ}
   ring
 
 omit [DecidableEq (PSL2 F)] [Fintype (PSL2 F)] in
-/-- Count of valid finite pairs `(x, y)` in Case 4 of Lemma 5: `N_valid = q^2 - 6q + 10`. -/
+/-- The finite-pair count in the proof of Lemma 3 of the archived note is `q^2 - 6q + 10`. -/
 lemma card_valid_pairs (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     (hab : (α, β) ∈ branches F) :
     let a : F := (α : F)
@@ -943,7 +943,7 @@ private lemma lemma5_case4 (hq : Fintype.card F % 4 = 3) {α β : ℤ}
   linear_combination (Fintype.card F : ℚ) / 2 * hsq_count
 
 omit [DecidableEq (PSL2 F)] in
-/-- Lemma 5: for every `(α, β) ∈ branches F`, the triple character sum vanishes. -/
+/-- Every branch has zero triple sum, as in the proof of Lemma 3 of the archived note. -/
 lemma lemma5_triple_sum_zero (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     (hab : (α, β) ∈ branches F) :
     ∑ k : PSL2 F,

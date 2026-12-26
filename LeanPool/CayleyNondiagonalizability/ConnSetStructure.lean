@@ -279,7 +279,7 @@ lemma connSet_conj (g u v : PSL2 F) :
     rw [zpow_neg, zpow_neg, show (2 : ℤ) = (2 : ℕ) from rfl, zpow_natCast, zpow_natCast, sq, sq]
     group
 
-/-- The branch exponent list `ℬ` from Lemma 1(2). -/
+/-- The branch exponent list `ℬ` from Lemma 2(2) of the pinned research note. -/
 def branches (F : Type*) [Field F] [DecidableEq F] : List (ℤ × ℤ) :=
   if (3 : F) = 0 then [(1, -1)] else [(1, -1), (1, 2), (-2, -1)]
 

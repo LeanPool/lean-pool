@@ -112,7 +112,7 @@ lemma TOp_eq_sum_branches (hq : Fintype.card F % 4 = 3)
   unfold TOp branchOperator
   exact sum_connSet_eq hq (fun uv => φ (pslPerm F uv.1 p.1, pslPerm F uv.2 p.2))
 
-/-- Lemma 2(2): `T^* = τ T τ`. -/
+/-- The adjoint identity `T^* = τ T τ`, derived after Lemma 2 in §2 of the pinned note. -/
 lemma ip_TOp_eq [Fintype (PSL2 F)] (φ₁ φ₂ : WSpace F) :
     ip (TOp φ₁) φ₂ = ip φ₁ (tauOp (TOp (tauOp φ₂))) := by
   unfold ip TOp tauOp
@@ -1595,7 +1595,7 @@ private lemma opTrace_T_ab_projB_projM (α β : ℤ)
   linarith
 
 omit [DecidableEq (PSL2 F)] in
-/-- Elementary trace formula (replacing Lemma 3(3) with zero representation theory). -/
+/-- Elementary proof of the trace formula in Lemma 2(c) of the archived Zenodo note. -/
 lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
     let q : ℚ := (Fintype.card F : ℚ)
     (ip (branchOperator α β (ePlus F)) (ePlus F) +
