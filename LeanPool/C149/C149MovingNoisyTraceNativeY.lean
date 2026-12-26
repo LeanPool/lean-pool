@@ -69,7 +69,7 @@ private theorem noisy_preparation_and_log_limits
         atTop (𝓝 0) := by
   let V := frame (H := H) (canonicalQubitFrame c)
   let B k := V * blockState (additiveFloor (A₀ k) β (time k))
-    (additiveFloor (A₁ k) α (time k)) * Vᴴ
+      (additiveFloor (A₁ k) α (time k)) * Vᴴ
   let N k := preparedOutput (σ₀ k) (σ₁ k) (A₀ k) (A₁ k)
   have hδ (b : ℝ) (hb : 0 < b) :
       Tendsto (fun k => Real.exp (-time k*b)) atTop (𝓝 0) := by
@@ -127,6 +127,29 @@ private theorem noisy_preparation_and_log_limits
       (Eventually.of_forall fun _ => norm_nonneg _) herr_norm hcst
   exact ⟨hσ₀, hσ₁, herr_zero⟩
 
+private theorem lift_tendsto {H : Type*}
+    (s : ℕ → Matrix (Fin 2) (Fin 2) ℂ) (D : ℕ → Matrix H H ℂ)
+    (sInf : Matrix (Fin 2) (Fin 2) ℂ) (DInf : Matrix H H ℂ)
+    (hs : Tendsto s atTop (𝓝 sInf)) (hD : Tendsto D atTop (𝓝 DInf)) :
+    Tendsto (fun k => lift (s k) (D k)) atTop (𝓝 (lift sInf DInf)) := by
+  apply tendsto_pi_nhds.mpr; intro i; apply tendsto_pi_nhds.mpr; intro j
+  exact (hs.apply_nhds (coordinate i).1 |>.apply_nhds (coordinate j).1).mul
+    (hD.apply_nhds (coordinate i).2 |>.apply_nhds (coordinate j).2)
+
+private theorem rTr_mul_reindex {m n : Type*} [Fintype m] [Fintype n]
+    (e : m ≃ n) (A : Matrix m m ℂ) (L : Matrix n n ℂ) :
+    rTr (A * Matrix.reindex e.symm e.symm L) =
+      rTr (Matrix.reindex e e A * L) := by
+  change C003B.PositiveTrace.rTr _ = C003B.PositiveTrace.rTr _
+  rw [← C149.DRE26SpectralTransport.rTr_reindex e]
+  have hmul : Matrix.reindex e e (A * Matrix.reindex e.symm e.symm L) =
+      Matrix.reindex e e A * Matrix.reindex e e (Matrix.reindex e.symm e.symm L) :=
+    map_mul (Matrix.reindexAlgEquiv ℂ ℂ e) _ _
+  rw [hmul]
+  congr 1
+  ext i j
+  simp [Matrix.reindex_apply]
+
 /-- Under the source eventual noisy-preparation bounds, the actual noisy
 comparison/reference cross-entropy coefficient has a physical subsequential
 native Y limit. The comparison and reference blocks both move; the original
@@ -176,21 +199,14 @@ theorem physical_moving_noisy_trace_native_Y
           ((-((time (φ k))⁻¹)) • CFC.log
             (preparedOutput (σ₀ (φ k)) (σ₁ (φ k)) (A₀ (φ k)) (A₁ (φ k))))))
         atTop (𝓝 (physicalRateOutput C₀lim (τ-C₀lim) c β F₀ F₁ gamma₀ gamma₁)) := by
-  let raw k := crossedRawRates
-    (A₀ k) (A₁ k) (hA₀ k) (hA₁ k) α β (time k)
-  let rho k := crossedSortedRates
-    (A₀ k) (A₁ k) (hA₀ k) (hA₁ k) α β (time k)
-  let E k := crossedSortedFrame
-    (A₀ k) (A₁ k) (hA₀ k) (hA₁ k) α β (time k)
-  let e₀ := fullCoordinateEquiv (H := H)
-  let e k := sortedIndexEquiv e₀ (raw k)
-  let V := frame (H := H) (canonicalQubitFrame c)
-  let W k := Matrix.reindex (e k) (e k) V
-  let R k := Matrix.reindex (e k) (e k)
-    (V * blockState (C₀ k) (τ-C₀ k) * Vᴴ)
+  let raw k := crossedRawRates (A₀ k) (A₁ k) (hA₀ k) (hA₁ k) α β (time k)
+  let rho k := crossedSortedRates (A₀ k) (A₁ k) (hA₀ k) (hA₁ k) α β (time k)
+  let E k := crossedSortedFrame (A₀ k) (A₁ k) (hA₀ k) (hA₁ k) α β (time k)
+  let e₀ := fullCoordinateEquiv (H := H); let e k := sortedIndexEquiv e₀ (raw k)
+  let V := frame (H := H) (canonicalQubitFrame c); let W k := Matrix.reindex (e k) (e k) V
+  let R k := Matrix.reindex (e k) (e k) (V * blockState (C₀ k) (τ-C₀ k) * Vᴴ)
   have hV : IsUnit V := by
-    change IsUnit (frame (H := H) (canonicalQubitFrame c))
-    rw [canonical_frame_eq]
+    change IsUnit (frame (H := H) (canonicalQubitFrame c)); rw [canonical_frame_eq]
     exact (native_frame_gram_bounds (H := H) c hc hc1).1
   obtain ⟨φ, eInf, rhoInf, EInf, C₀lim, G₀, G₁,
     hφ, he, ht, hraw, hE, hC, hG₀, hG₁,
@@ -202,17 +218,14 @@ theorem physical_moving_noisy_trace_native_Y
   have he' (k : ℕ) : e (φ k) = eInf := he k
   have hrho : Tendsto (rho ∘ φ) atTop (𝓝 rhoInf) := by
     have hcont : Continuous (fun f : (H ⊕ H) → ℝ => f ∘ eInf.symm) := by
-      apply continuous_pi
-      intro i
-      exact continuous_apply (eInf.symm i)
+      apply continuous_pi; intro i; exact continuous_apply (eInf.symm i)
     have h := (hcont.tendsto (rhoInf ∘ eInf)).comp hraw
     have heq : (fun k => raw (φ k) ∘ eInf.symm) = rho ∘ φ := by
       funext k
       change raw (φ k) ∘ eInf.symm = raw (φ k) ∘ (e (φ k)).symm
       rw [he' k]
     have hlim : (rhoInf ∘ eInf) ∘ eInf.symm = rhoInf := by
-      funext i
-      simp [Function.comp_apply]
+      funext i; simp [Function.comp_apply]
     change Tendsto (fun k => raw (φ k) ∘ eInf.symm) atTop
       (𝓝 ((rhoInf ∘ eInf) ∘ eInf.symm)) at h
     rw [heq, hlim] at h
@@ -226,28 +239,20 @@ theorem physical_moving_noisy_trace_native_Y
     have h := (hbounds (eInf.symm i)).2
     cases hi : eInf.symm i with
     | inl j =>
-        have hindex : eInf (Sum.inl j) = i := by
-          simpa only [hi] using eInf.apply_symm_apply i
-        have h' : rhoInf i ≤ β := by
-          simpa only [hi, Sum.elim_inl, hindex] using h
-        exact h'
+        have hindex : eInf (Sum.inl j) = i := by simpa only [hi] using eInf.apply_symm_apply i
+        simpa only [hi, Sum.elim_inl, hindex] using h
     | inr j =>
-        have hindex : eInf (Sum.inr j) = i := by
-          simpa only [hi] using eInf.apply_symm_apply i
-        have h' : rhoInf i ≤ α := by
-          simpa only [hi, Sum.elim_inr, hindex] using h
+        have hindex : eInf (Sum.inr j) = i := by simpa only [hi] using eInf.apply_symm_apply i
+        have h' : rhoInf i ≤ α := by simpa only [hi, Sum.elim_inr, hindex] using h
         exact h'.trans hαβ
   let WInf := Matrix.reindex eInf eInf V
   have hWeq (k : ℕ) : W (φ k) = WInf := by
-    dsimp only [W, WInf]
-    rw [he' k]
+    dsimp only [W, WInf]; rw [he' k]
   have hWlim : Tendsto (fun k => W (φ k)) atTop (𝓝 WInf) := by
     simpa only [hWeq] using
       (tendsto_const_nhds : Tendsto (fun _ : ℕ => WInf) atTop (𝓝 WInf))
-  have hWunit (k : ℕ) : IsUnit (W (φ k)) :=
-    (canonical_sorted_frame_gram_bounds (H := H) c hc hc1 (e (φ k))).1
-  have hWInf : IsUnit WInf :=
-    (canonical_sorted_frame_gram_bounds (H := H) c hc hc1 eInf).1
+  have hWunit (k : ℕ) := (canonical_sorted_frame_gram_bounds (H := H) c hc hc1 (e (φ k))).1
+  have hWInf := (canonical_sorted_frame_gram_bounds (H := H) c hc hc1 eInf).1
   have hlo (k : ℕ) :
       (1-c) • (1 : Matrix (Fin (Fintype.card (H ⊕ H) - 1 + 1))
         (Fin (Fintype.card (H ⊕ H) - 1 + 1)) ℂ) ≤
@@ -263,7 +268,7 @@ theorem physical_moving_noisy_trace_native_Y
     hrho_k hrhoInf hWunit hWInf (1-c) (1+c)
     (by linarith) (by linarith) hlo hhi hrho hE hWlim
   let B k := V * blockState (additiveFloor (A₀ k) β (time k))
-    (additiveFloor (A₁ k) α (time k)) * Vᴴ
+      (additiveFloor (A₁ k) α (time k)) * Vᴴ
   let N k := preparedOutput (σ₀ k) (σ₁ k) (A₀ k) (A₁ k)
   have hBherm (k : ℕ) : (B k).IsHermitian := by
     have hblocks := block_posSemidef (additive_floor_posDef (hA₀ k) β (time k)).posSemidef
@@ -274,8 +279,7 @@ theorem physical_moving_noisy_trace_native_Y
     exact C149.DRE44.MovingCrossedSpectrum.crossed_floor_sorted_model
       (canonicalQubitFrame c) (A₀ k) (A₁ k) (hA₀ k) (hA₁ k)
       α β (time k) (by linarith [htime1 k])
-  let L := rateLayerOperator rhoInf EInf WInf
-  let Lphys := Matrix.reindex eInf.symm eInf.symm L
+  let L := rateLayerOperator rhoInf EInf WInf; let Lphys := Matrix.reindex eInf.symm eInf.symm L
   have hBlog : Tendsto (fun k => (-((time (φ k))⁻¹)) • CFC.log (B (φ k)))
       atTop (𝓝 Lphys) := by
     have hcont : Continuous (Matrix.reindex eInf.symm eInf.symm :
@@ -284,8 +288,7 @@ theorem physical_moving_noisy_trace_native_Y
       continuous_id.matrix_submatrix eInf eInf
     have hb := (hcont.tendsto L).comp hlog
     convert hb using 1
-    funext k
-    dsimp only [Function.comp_apply]
+    funext k; dsimp only [Function.comp_apply]
     rw [← hBmodel (φ k), he' k]
     simp only [CFC.log, C149.DRE41.PhysicalOutputLog.cfc_reindex eInf Real.log (hBherm (φ k))]
     ext i j
@@ -302,27 +305,15 @@ theorem physical_moving_noisy_trace_native_Y
         (-(time (φ k))⁻¹) • (CFC.log (N (φ k))-CFC.log (B (φ k))) =
         (-((time (φ k))⁻¹)) • CFC.log (N (φ k)) := by module
     simpa only [Function.comp_apply, add_zero, heq] using hh
-  have hCnonneg : 0 ≤ C₀lim :=
-    le_of_tendsto_of_tendsto' tendsto_const_nhds hC (fun k => (hC₀ (φ k)).1.nonneg)
-  have hCcap : C₀lim ≤ τ :=
-    le_of_tendsto_of_tendsto' hC tendsto_const_nhds (fun k => (hC₀ (φ k)).2)
-  have hlift (s : ℕ → Matrix (Fin 2) (Fin 2) ℂ) (D : ℕ → Matrix H H ℂ)
-      (sInf : Matrix (Fin 2) (Fin 2) ℂ) (DInf : Matrix H H ℂ)
-      (hs : Tendsto s atTop (𝓝 sInf)) (hD : Tendsto D atTop (𝓝 DInf)) :
-      Tendsto (fun k => lift (s k) (D k)) atTop (𝓝 (lift sInf DInf)) := by
-    apply tendsto_pi_nhds.mpr
-    intro i
-    apply tendsto_pi_nhds.mpr
-    intro j
-    exact (hs.apply_nhds (coordinate i).1 |>.apply_nhds (coordinate j).1).mul
-      (hD.apply_nhds (coordinate i).2 |>.apply_nhds (coordinate j).2)
+  have hCnonneg := le_of_tendsto_of_tendsto' tendsto_const_nhds hC (fun k => (hC₀ (φ k)).1.nonneg)
+  have hCcap := le_of_tendsto_of_tendsto' hC tendsto_const_nhds (fun k => (hC₀ (φ k)).2)
   have hNC : Tendsto (fun k => preparedOutput (σ₀ (φ k)) (σ₁ (φ k))
       (C₀ (φ k)) (τ-C₀ (φ k))) atTop
       (𝓝 (V * blockState C₀lim (τ-C₀lim) * Vᴴ)) := by
-    have hh := (hlift (σ₀ ∘ φ) (C₀ ∘ φ)
+    have hh := (lift_tendsto (σ₀ ∘ φ) (C₀ ∘ φ)
       (purePreparation (canonicalQubitFrame c) 0) C₀lim
       (hσ₀.comp hφ.tendsto_atTop) hC).add
-      (hlift (σ₁ ∘ φ) (fun k => τ-C₀ (φ k))
+      (lift_tendsto (σ₁ ∘ φ) (fun k => τ-C₀ (φ k))
         (purePreparation (canonicalQubitFrame c) 1) (τ-C₀lim)
         (hσ₁.comp hφ.tendsto_atTop) (tendsto_const_nhds.sub hC))
     change Tendsto (fun k => preparedOutput (σ₀ (φ k)) (σ₁ (φ k))
@@ -335,24 +326,11 @@ theorem physical_moving_noisy_trace_native_Y
     ((V * blockState C₀lim (τ-C₀lim) * Vᴴ) * Lphys)).comp (hNC.mul hNlog)
   have htr_reindex : rTr ((V * blockState C₀lim (τ-C₀lim) * Vᴴ) * Lphys) =
       rTr (Matrix.reindex eInf eInf (V * blockState C₀lim (τ-C₀lim) * Vᴴ) * L) := by
-    change C003B.PositiveTrace.rTr _ = C003B.PositiveTrace.rTr _
-    rw [← C149.DRE26SpectralTransport.rTr_reindex eInf]
-    have hmul : Matrix.reindex eInf eInf
-        ((V * blockState C₀lim (τ-C₀lim) * Vᴴ) * Lphys) =
-        Matrix.reindex eInf eInf (V * blockState C₀lim (τ-C₀lim) * Vᴴ) *
-          Matrix.reindex eInf eInf Lphys :=
-      map_mul (Matrix.reindexAlgEquiv ℂ ℂ eInf) _ _
-    rw [hmul]
-    have hback : Matrix.reindex eInf eInf Lphys = L := by
-      ext i j
-      simp [Lphys, Matrix.reindex_apply]
-    rw [hback]
-  let hpsd₀ : G₀.PosSemidef := hG₀nonneg.posSemidef
-  let hpsd₁ : G₁.PosSemidef := hG₁nonneg.posSemidef
-  let F₀ := hpsd₀.isHermitian.eigenvectorUnitary
-  let F₁ := hpsd₁.isHermitian.eigenvectorUnitary
-  let gamma₀ := hpsd₀.isHermitian.eigenvalues
-  let gamma₁ := hpsd₁.isHermitian.eigenvalues
+    simpa only [Lphys] using rTr_mul_reindex eInf
+      (V * blockState C₀lim (τ-C₀lim) * Vᴴ) L
+  let hpsd₀ := hG₀nonneg.posSemidef; let hpsd₁ := hG₁nonneg.posSemidef
+  let F₀ := hpsd₀.isHermitian.eigenvectorUnitary; let F₁ := hpsd₁.isHermitian.eigenvectorUnitary
+  let gamma₀ := hpsd₀.isHermitian.eigenvalues; let gamma₁ := hpsd₁.isHermitian.eigenvalues
   obtain ⟨hspec₀,hγ₀lo,hγ₀hi⟩ := bounded_generator_spectral G₀ β hG₀nonneg hG₀cap
   obtain ⟨hspec₁,hγ₁lo,hγ₁hi⟩ := bounded_generator_spectral G₁ α hG₁nonneg hG₁cap
   have hint := rateLayer_trace_integral rhoInf hrhoInf β hrho0 hrhoβ EInf WInf

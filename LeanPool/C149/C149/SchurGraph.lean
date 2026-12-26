@@ -120,10 +120,11 @@ lemma trace_R (F : Matrix m m ℂ) (A : Matrix m n ℂ) (h : ℝ) :
     trace (R F A h) = trace F + (h^2) • trace (C F A) := by
   simp [trace, R, diag, ← Finset.mul_sum]
 
-omit [DecidableEq m] [DecidableEq n] in
-lemma rank_S (F : Matrix m m ℂ) (A : Matrix m n ℂ) (h : ℝ) :
+omit [DecidableEq m] [DecidableEq n] [Fintype n] in
+lemma rank_S [Finite n] (F : Matrix m m ℂ) (A : Matrix m n ℂ) (h : ℝ) :
     (S F A h).rank = F.rank := by
   classical
+  let _ := Fintype.ofFinite n
   apply le_antisymm
   · rw [graph_factorization]
     exact (rank_mul_le_left _ _).trans (rank_mul_le_right _ _)

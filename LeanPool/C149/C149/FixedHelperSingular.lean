@@ -24,7 +24,7 @@ variable {k : Type*} [Fintype k] [DecidableEq k] [Nonempty k]
 def fixedHelperNoise (τ : Matrix k k ℂ) : Matrix (Fin 2 × k) (Fin 2 × k) ℂ :=
   labelReindex (reference ((1/2:ℝ) • τ) ((1/2:ℝ) • τ))
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 lemma fixedHelperNoise_literal (τ : Matrix k k ℂ) :
     fixedHelperNoise τ = ((1/2:ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) ⊗ₖ τ := by
   ext ⟨b,i⟩ ⟨d,j⟩
@@ -32,7 +32,7 @@ lemma fixedHelperNoise_literal (τ : Matrix k k ℂ) :
     simp [fixedHelperNoise,labelReindex,labelCoordinates,Matrix.reindexAlgEquiv,
       Matrix.reindex,reference,Matrix.kroneckerMap_apply,Complex.real_smul]
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 lemma fixedHelperNoise_blocks (τ : Matrix k k ℂ) (b : Fin 2) :
     physicalLabelBlock (fixedHelperNoise τ) b = (1/2:ℝ) • τ := by
   ext i j
@@ -40,19 +40,19 @@ lemma fixedHelperNoise_blocks (τ : Matrix k k ℂ) (b : Fin 2) :
     simp [physicalLabelBlock,fixedHelperNoise,labelReindex,labelCoordinates,
       Matrix.reindexAlgEquiv,Matrix.reindex,reference]
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 lemma fixedHelperNoise_marginal (τ : Matrix k k ℂ) :
     helperMarginal (fixedHelperNoise τ) = τ := by
   rw [← physicalLabelBlock_sum,fixedHelperNoise_blocks,fixedHelperNoise_blocks,← add_smul]
   norm_num
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 lemma fixedHelperNoise_posDef {τ : Matrix k k ℂ} (hτ : τ.PosDef) :
     (fixedHelperNoise τ).PosDef :=
   (reference_posDef (hτ.smul (by norm_num : (0:ℝ)<1/2))
     (hτ.smul (by norm_num : (0:ℝ)<1/2))).submatrix labelCoordinates.symm.injective
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 lemma fixedHelperNoise_trace (τ : Matrix k k ℂ) : trace (fixedHelperNoise τ) = trace τ := by
   rw [fixedHelperNoise,labelReindex_trace]
   simp only [trace, reference, one_div, diag_apply, Fintype.sum_sum_type,
@@ -67,7 +67,7 @@ def fixedHelperRegularize (τ : Matrix k k ℂ)
     Matrix (Fin 2 × k) (Fin 2 × k) ℂ :=
   (1+ε)⁻¹ • (R+ε • fixedHelperNoise τ)
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 lemma fixedHelperRegularize_faithfulDensity {τ : Matrix k k ℂ} (hτ : τ.PosDef)
     (hτt : trace τ = 1) {R : Matrix (Fin 2 × k) (Fin 2 × k) ℂ}
     (hR : R.PosSemidef) (hRt : trace R = 1) {ε : ℝ} (hε : 0 < ε) :
@@ -79,7 +79,7 @@ lemma fixedHelperRegularize_faithfulDensity {τ : Matrix k k ℂ} (hτ : τ.PosD
   push_cast
   field_simp
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 /-- Normalization preserves exactly the separately fixed helper, including for
 coherent endpoints and nonuniform `τ`. -/
 lemma fixedHelperRegularize_marginal {τ : Matrix k k ℂ}
@@ -90,7 +90,7 @@ lemma fixedHelperRegularize_marginal {τ : Matrix k k ℂ}
   rw [show τ+ε • τ = (1+ε) • τ by module,smul_smul]
   rw [inv_mul_cancel₀ (ne_of_gt (by linarith : 0 < 1+ε)),one_smul]
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 lemma binaryCQAction_fixedHelperRegularize (τ : Matrix k k ℂ)
     (R : Matrix (Fin 2 × k) (Fin 2 × k) ℂ) (ε c : ℝ) :
     binaryCQAction physicalPureZero (physicalPureOne c) (fixedHelperRegularize τ R ε) =
@@ -98,7 +98,7 @@ lemma binaryCQAction_fixedHelperRegularize (τ : Matrix k k ℂ)
         ε • binaryCQAction physicalPureZero (physicalPureOne c) (fixedHelperNoise τ)) := by
   simp only [fixedHelperRegularize,binaryCQAction_smul,binaryCQAction_add]
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 lemma binaryCQAction_fixedHelperNoise (τ : Matrix k k ℂ) (c : ℝ) :
     binaryCQAction physicalPureZero (physicalPureOne c) (fixedHelperNoise τ) =
       ((1/2:ℝ) • (physicalPureZero + physicalPureOne c)) ⊗ₖ τ := by
@@ -130,7 +130,7 @@ lemma physicalCQ_trace (R : Matrix (Fin 2 × k) (Fin 2 × k) ℂ) (c : ℝ) :
   intro i hi
   ring
 
-omit [Nonempty k] in
+omit [DecidableEq k] [Nonempty k] in
 /-- Actual output faithfulness and trace normalization along the same noise path. -/
 lemma fixedHelperRegularize_output_faithfulDensity {τ : Matrix k k ℂ}
     (hτ : τ.PosDef) (hτt : trace τ = 1)

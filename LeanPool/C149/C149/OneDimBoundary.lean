@@ -83,8 +83,7 @@ private theorem input_leakage :
     C003B.BlockGap.rTr (reference C D *
       C149.SchurGraph.K (reference_posSemidef hA hB).isHermitian) = 1 := by
   rw [input_kernel]
-  simp [A,B,C,D,reference,fromBlocks_multiply,C003B.BlockGap.rTr,
-    trace_fromBlocks]
+  simp [A,B,C,D,reference,fromBlocks_multiply,C003B.BlockGap.rTr]
 
 private theorem output_leakage (c : ℝ) (hc : 0 < c) (hc1 : c < 1) :
     C003B.BlockGap.rTr
@@ -96,8 +95,7 @@ private theorem output_leakage (c : ℝ) (hc : 0 < c) (hc1 : c < 1) :
   rw [output_kernel c]
   have hc2 : c^2 ≤ 1 := by nlinarith
   rw [cq_congruence_reference C D c hc2]
-  simp [A,B,C,D,reference,fromBlocks_multiply,C003B.BlockGap.rTr,
-    trace_fromBlocks, -Complex.ofReal_pow]
+  simp [A,B,C,D,reference,fromBlocks_multiply,C003B.BlockGap.rTr, -Complex.ofReal_pow]
 
 /-- One-dimensional fixed-helper sharp witness. The reference and signal have
 the same trace-one marginal, the noise is faithful and shares that marginal,

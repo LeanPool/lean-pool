@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.Analysis.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.Order.IntermediateValue
 

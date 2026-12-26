@@ -36,18 +36,18 @@ variable {k I J : Type*} [Fintype k] [DecidableEq k]
 /-- A finite restriction, with no enumeration or ordering of singular modes. -/
 theorem sum_indicator_subtype {A : Type*} [Fintype A]
     (p : A → Prop) [DecidablePred p] (f : A → ℝ) :
-    (∑ i : A, if p i then f i else 0) = ∑ i : {i // p i}, f i.1 := by
+    (∑ i : A, if p i then f i else 0) = ∑ i : {i // p i}, f i.val := by
   classical
   calc
     (∑ i : A, if p i then f i else 0) = ∑ i ∈ Finset.univ.filter p, f i := by
       rw [Finset.sum_filter]
-    _ = ∑ i : {i // p i}, f i.1 :=
+    _ = ∑ i : {i // p i}, f i.val :=
       Finset.sum_subtype _ (by intro i; simp) f
 
 omit [DecidableEq I] in
 theorem sum_positive_zero (sigma f : I → ℝ) (hs : ∀ i, 0 ≤ sigma i) :
-    (∑ i, f i) = (∑ i : {i // 0 < sigma i}, f i.1) +
-      (∑ i : {i // sigma i=0}, f i.1) := by
+    (∑ i, f i) = (∑ i : {i // 0 < sigma i}, f i.val) +
+      (∑ i : {i // sigma i=0}, f i.val) := by
   classical
   calc
     (∑ i, f i) = ∑ i, ((if 0 < sigma i then f i else 0) +
@@ -71,10 +71,10 @@ theorem column_diagonal (A : Matrix k k ℂ) (E : Matrix k I ℂ) (i : I) :
 omit [DecidableEq I] in
 private theorem weighted_sum_positive_zero (sigma f coef : I → ℝ)
     (hs : ∀ i, 0 ≤ sigma i) (B : {i // 0 < sigma i} → ℝ) (a : ℝ)
-    (hPos : ∀ i : {i // 0 < sigma i}, coef i.1 = B i)
-    (hZero : ∀ i : {i // sigma i = 0}, coef i.1 = a) :
-    (∑ i, f i * coef i) = (∑ i : {i // 0 < sigma i}, B i * f i.1) +
-      a * (∑ i : {i // sigma i = 0}, f i.1) := by
+    (hPos : ∀ i : {i // 0 < sigma i}, coef i.val = B i)
+    (hZero : ∀ i : {i // sigma i = 0}, coef i.val = a) :
+    (∑ i, f i * coef i) = (∑ i : {i // 0 < sigma i}, B i * f i.val) +
+      a * (∑ i : {i // sigma i = 0}, f i.val) := by
   rw [sum_positive_zero sigma (fun i => f i * coef i) hs, Finset.mul_sum]
   congr 1
   · apply Finset.sum_congr rfl
@@ -106,16 +106,12 @@ theorem actual_same_witness_pointwise
     alpha*(comparisonMass C0 C1 c U W-lam*(mass C0 U+mass C1 W))
       +eta*mass C0 U≤bound := by
   classical
-  -- This is the ONLY actual-packet existential eliminated in this proof.
   obtain ⟨X,sigma,Y,hs,hEig,hRY,hXY,hYY,hRev,hR,hKH,hKI,hKP,hRK,hYK,hC4⟩ :=
     C149.GeneralEarlyPacket.actual_physical_same_packet
       tau U W p q scale hTau hU hW hUW hp hq hscale hsum hlo hhi
-  let E := U*(X : Matrix I I ℂ)
-  let V := W*Y
-  let K : Matrix J J ℂ := 1-Y*Yᴴ
-  let Pr := Pright W K
-  let Pperp := 1-Pplus E V sigma-Pzero E sigma-Pr
-  let Ip := {i : I // 0 < sigma i}
+  let E := U*(X : Matrix I I ℂ); let V := W*Y
+  let K : Matrix J J ℂ := 1-Y*Yᴴ; let Pr := Pright W K
+  let Pperp := 1-Pplus E V sigma-Pzero E sigma-Pr; let Ip := {i : I // 0 < sigma i}
   let Iz := {i : I // sigma i=0}
   let t0a := fun i : I => (((C149.DRE45ThreeSectorG5.col E i)ᴴ*tau*C149.DRE45ThreeSectorG5.col
     E i) () ()).re
@@ -125,20 +121,14 @@ theorem actual_same_witness_pointwise
     E i) () ()).re
   let l1a := fun i : I => (((C149.DRE45ThreeSectorG5.col V i)ᴴ*C1*C149.DRE45ThreeSectorG5.col
     V i) () ()).re
-  let za := fun i : I => 1-(sigma i)^2
-  let wa := fun i : I => (t0a i+t1a i)/za i
-  let z := fun i : Ip => za i.1
-  let omega := fun i : Ip => wa i.1
-  let x := fun i : Ip => t0a i.1/omega i
+  let za := fun i : I => 1-(sigma i)^2; let wa := fun i : I => (t0a i+t1a i)/za i
+  let z := fun i : Ip => za i.val; let omega := fun i : Ip => wa i.val
+  let x := fun i : Ip => t0a i.val/omega i
   let cap := fun i : Ip => C149.OnePlaneScalar.mPlus p q (z i)
-  let Bs := fun i : Ip => bValue c (z i)
-  let t0 := fun i : Ip => t0a i.1
-  let t1 := fun i : Ip => t1a i.1
-  let k0 := fun i : Ip => k0a i.1
-  let l1 := fun i : Ip => l1a i.1
-  let tL := fun i : Iz => t0a i.1
-  let kL := fun i : Iz => k0a i.1
-  let tR := fun _ : Unit => rTr (tau*Pr)
+  let Bs := fun i : Ip => bValue c (z i); let t0 := fun i : Ip => t0a i.val
+  let t1 := fun i : Ip => t1a i.val; let k0 := fun i : Ip => k0a i.val
+  let l1 := fun i : Ip => l1a i.val; let tL := fun i : Iz => t0a i.val
+  let kL := fun i : Iz => k0a i.val; let tR := fun _ : Unit => rTr (tau*Pr)
   let lR := fun _ : Unit => rTr (C1*Pr)
   have hzero : ∀ i, sigma i=0 → C149.DRE45SamePacketC4.column Y i=0 :=
     fun i hi => C149.DRE45SameWitnessPartialIso.zero_partner_column_of_partial_isometry
@@ -191,7 +181,7 @@ theorem actual_same_witness_pointwise
         simp only [omega,tL,tR,wa,t0a,Fintype.sum_unique,Ip,Iz]
   have hBounds : ∀ i : Ip, 0 < omega i ∧ 4*p*q ≤ z i ∧ z i ≤ 1 ∧ x i ≤ cap i := by
     intro i
-    rcases hC4 i.1 i.2 with
+    rcases hC4 i.val i.property with
       ⟨_,_,_,_,_,_,_,_,_,hw,_,_,_,_,hzd,hz1,hxc,_⟩
     refine ⟨hw,hzd,hz1,?_⟩
     exact hxc
@@ -205,7 +195,6 @@ theorem actual_same_witness_pointwise
     have hwn : omega i ≠ 0 := ne_of_gt (hBounds i).1
     change omega i*(t0 i/omega i)=t0 i
     field_simp [hwn]
-  -- Ordinary contraction is a derived auxiliary bound, not a new frame premise.
   obtain ⟨hcap0,hcap1⟩ := overlap_contractions U W hU hW
   have hG6 := C149.DRE45SameTupleG6.physical_trace_for_given_packet
     C0 C1 U W c 1 hc hc1 (by nlinarith)
@@ -213,15 +202,15 @@ theorem actual_same_witness_pointwise
     X sigma Y hEig hRY hRev hRK
   rw [physical_mass_eq C0 C1 c hc hc1 U W hU hW] at hG6
   let coef := fun i : I => (1-c^2)/(1-c^2*(sigma i)^2)
-  have hcoef (i : Ip) : coef i.1=Bs i := by
+  have hcoef (i : Ip) : coef i.val=Bs i := by
     dsimp only [coef,Bs,bValue,aValue,z,za]
     congr 1
     ring
-  have hcoef0 (i : Iz) : coef i.1=aValue c := by
-    simp [coef,i.2,aValue]
-  have hlzero (i : Iz) : l1a i.1=0 := by
+  have hcoef0 (i : Iz) : coef i.val=aValue c := by
+    simp [coef,i.property,aValue]
+  have hlzero (i : Iz) : l1a i.val=0 := by
     have hz0 := C149.DRE45PositiveRightMass.right_diagonal_zero_of_zero_partner
-      C1 W Y i.1 (hzero i.1 i.2)
+      C1 W Y i.val (hzero i.val i.property)
     simpa only [l1a,V,column_diagonal] using hz0
   have hleftSum := weighted_sum_positive_zero sigma k0a coef hs Bs (aValue c) hcoef hcoef0
   have hrightSum : (∑ i : I, l1a i * coef i) = ∑ i : Ip, Bs i * l1 i := by
@@ -237,7 +226,7 @@ theorem actual_same_witness_pointwise
     ring
   have hInput0 : mass C0 U=(∑ i : Ip,k0 i)+(∑ i : Iz,kL i) := by
     have hh := C149.DRE45PhysicalInputMasses.left_mass_same_X C0 U X
-    change mass C0 U=(∑ i : Ip,k0a i.1)+(∑ i : Iz,k0a i.1)
+    change mass C0 U=(∑ i : Ip,k0a i.val)+(∑ i : Iz,k0a i.val)
     rw [← sum_positive_zero sigma k0a hs]
     simpa only [k0a,E,column_diagonal] using hh
   have hInput1 : mass C1 W=(∑ i : Ip,l1 i)+(∑ i : Unit,lR i) := by
@@ -253,15 +242,15 @@ theorem actual_same_witness_pointwise
   have hPairDef : ∀ i : Ip, 0 ≤ t0 i-k0 i ∧ 0 ≤ t1 i-l1 i := by
     intro i
     exact C149.DRE45FiniteCertSigns.physical_C5_vector_deficits tau C0 C1
-      (C149.DRE45ThreeSectorG5.col E i.1) (C149.DRE45ThreeSectorG5.col V i.1) hSplit hC0 hC1
+      (C149.DRE45ThreeSectorG5.col E i.val) (C149.DRE45ThreeSectorG5.col V i.val) hSplit hC0 hC1
   have hLeftDef : ∀ i : Iz, 0 ≤ tL i-kL i := by
     intro i
     exact (C149.DRE45FiniteCertSigns.physical_C5_vector_deficits tau C0 C1
-      (C149.DRE45ThreeSectorG5.col E i.1) (C149.DRE45ThreeSectorG5.col E i.1) hSplit hC0 hC1).1
+      (C149.DRE45ThreeSectorG5.col E i.val) (C149.DRE45ThreeSectorG5.col E i.val) hSplit hC0 hC1).1
   have hLeftMass : ∀ i : Iz, 0 ≤ tL i := by
     intro i
     exact (Complex.nonneg_iff.mp
-      ((hTauPSD.conjTranspose_mul_mul_same (C149.DRE45ThreeSectorG5.col E i.1)).diag_nonneg
+      ((hTauPSD.conjTranspose_mul_mul_same (C149.DRE45ThreeSectorG5.col E i.val)).diag_nonneg
         (i := ()))).1
   have hRightMass : ∀ i : Unit, 0 ≤ tR i := by
     intro i
@@ -272,13 +261,13 @@ theorem actual_same_witness_pointwise
   have hPairPos : ∀ i : Ip, 0≤k0 i ∧ 0≤l1 i := by
     intro i
     exact ⟨(Complex.nonneg_iff.mp ((hC0.conjTranspose_mul_mul_same
-      (C149.DRE45ThreeSectorG5.col E i.1)).diag_nonneg (i:=()))).1,
+      (C149.DRE45ThreeSectorG5.col E i.val)).diag_nonneg (i:=()))).1,
       (Complex.nonneg_iff.mp ((hC1.conjTranspose_mul_mul_same
-      (C149.DRE45ThreeSectorG5.col V i.1)).diag_nonneg (i:=()))).1⟩
+      (C149.DRE45ThreeSectorG5.col V i.val)).diag_nonneg (i:=()))).1⟩
   have hLeftPos : ∀ i : Iz, 0≤kL i := by
     intro i
     exact (Complex.nonneg_iff.mp ((hC0.conjTranspose_mul_mul_same
-      (C149.DRE45ThreeSectorG5.col E i.1)).diag_nonneg (i:=()))).1
+      (C149.DRE45ThreeSectorG5.col E i.val)).diag_nonneg (i:=()))).1
   have hRightPos : ∀ i : Unit, 0≤lR i := by
     intro i
     exact rTr_mul_nonneg hC1 hPrPSD

@@ -9,6 +9,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Polynomial.Order
+public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Tactic
@@ -55,7 +56,8 @@ theorem polynomial_sign_eq_of_rootFree (p : ℝ[X]) {S : Set ℝ}
     SignType.sign (p.eval x) = SignType.sign (p.eval z) := by
   by_cases hp : p = 0
   · simp [hp]
-  · exact sign_eq_of_rootFree hS p.continuous.continuousOn (fun x hx => hnz x hx hp) hx hz
+  · exact sign_eq_of_rootFree hS (Polynomial.continuous p).continuousOn
+      (fun x hx => hnz x hx hp) hx hz
 
 theorem sign_eq_sign_sub_of_strictMonoOn_zero {S : Set ℝ}
     (hm : StrictMonoOn f S) {x c : ℝ} (hx : x ∈ S) (hc : c ∈ S)
@@ -246,26 +248,26 @@ theorem polynomial_tendsto_atTop_of_antitoneOn_Iic
 theorem strictMonoOn_eval_of_derivative_pos {D : Set ℝ} (hD : Convex ℝ D)
     (hd : ∀ x ∈ interior D, 0 < p.derivative.eval x) :
     StrictMonoOn p.eval D := by
-  apply strictMonoOn_of_deriv_pos hD p.continuous.continuousOn
+  apply strictMonoOn_of_deriv_pos hD (Polynomial.continuous p).continuousOn
   simpa only [p.deriv] using hd
 
 theorem strictAntiOn_eval_of_derivative_neg {D : Set ℝ} (hD : Convex ℝ D)
     (hd : ∀ x ∈ interior D, p.derivative.eval x < 0) :
     StrictAntiOn p.eval D := by
-  apply strictAntiOn_of_deriv_neg hD p.continuous.continuousOn
+  apply strictAntiOn_of_deriv_neg hD (Polynomial.continuous p).continuousOn
   simpa only [p.deriv] using hd
 
 theorem exists_Ioo_eq_iff_of_derivative_pos
     (hab : a ≤ b) (hd : ∀ x ∈ Ioo a b, 0 < p.derivative.eval x) :
     (∃ x ∈ Ioo a b, p.eval x = y) ↔ p.eval a < y ∧ y < p.eval b := by
-  apply exists_Ioo_eq_iff_of_strictMono hab p.continuous.continuousOn
+  apply exists_Ioo_eq_iff_of_strictMono hab (Polynomial.continuous p).continuousOn
   apply strictMonoOn_eval_of_derivative_pos p (convex_Icc a b)
   simpa only [interior_Icc] using hd
 
 theorem exists_Ioo_eq_iff_of_derivative_neg
     (hab : a ≤ b) (hd : ∀ x ∈ Ioo a b, p.derivative.eval x < 0) :
     (∃ x ∈ Ioo a b, p.eval x = y) ↔ p.eval b < y ∧ y < p.eval a := by
-  apply exists_Ioo_eq_iff_of_strictAnti hab p.continuous.continuousOn
+  apply exists_Ioo_eq_iff_of_strictAnti hab (Polynomial.continuous p).continuousOn
   apply strictAntiOn_eval_of_derivative_neg p (convex_Icc a b)
   simpa only [interior_Icc] using hd
 
@@ -282,9 +284,9 @@ theorem exists_Ioo_sign_iff_of_derivative_pos
   cases s with
   | zero => simpa using exists_Ioo_eq_iff_of_derivative_pos p (y := 0) hab.le hd
   | neg => simpa [sign_eq_neg_one_iff] using
-      exists_Ioo_neg_iff_of_strictMono hab p.continuous.continuousOn hm
+      exists_Ioo_neg_iff_of_strictMono hab (Polynomial.continuous p).continuousOn hm
   | pos => simpa [sign_eq_one_iff] using
-      exists_Ioo_pos_iff_of_strictMono hab p.continuous.continuousOn hm
+      exists_Ioo_pos_iff_of_strictMono hab (Polynomial.continuous p).continuousOn hm
 
 theorem exists_Ioo_sign_iff_of_derivative_neg
     (hab : a < b) (hd : ∀ x ∈ Ioo a b, p.derivative.eval x < 0)
@@ -299,9 +301,9 @@ theorem exists_Ioo_sign_iff_of_derivative_neg
   cases s with
   | zero => simpa using exists_Ioo_eq_iff_of_derivative_neg p (y := 0) hab.le hd
   | neg => simpa [sign_eq_neg_one_iff] using
-      exists_Ioo_neg_iff_of_strictAnti hab p.continuous.continuousOn hm
+      exists_Ioo_neg_iff_of_strictAnti hab (Polynomial.continuous p).continuousOn hm
   | pos => simpa [sign_eq_one_iff] using
-      exists_Ioo_pos_iff_of_strictAnti hab p.continuous.continuousOn hm
+      exists_Ioo_pos_iff_of_strictAnti hab (Polynomial.continuous p).continuousOn hm
 
 theorem degree_pos_of_derivative_eval_ne_zero {x : ℝ}
     (hd : p.derivative.eval x ≠ 0) : 0 < p.degree := by
@@ -316,7 +318,7 @@ theorem exists_Ioi_eq_iff_of_derivative_pos
     strictMonoOn_eval_of_derivative_pos p (convex_Ici a) (by simpa using hd)
   have hdeg := degree_pos_of_derivative_eval_ne_zero p
     (hd (a + 1) (by simp)).ne'
-  exact exists_Ioi_eq_iff_of_strictMono p.continuous.continuousOn hm
+  exact exists_Ioi_eq_iff_of_strictMono (Polynomial.continuous p).continuousOn hm
     (polynomial_tendsto_atTop_of_monotoneOn_Ici p hdeg hm.monotoneOn)
 
 theorem exists_Ioi_eq_iff_of_derivative_neg
@@ -326,7 +328,7 @@ theorem exists_Ioi_eq_iff_of_derivative_neg
     strictAntiOn_eval_of_derivative_neg p (convex_Ici a) (by simpa using hd)
   have hdeg := degree_pos_of_derivative_eval_ne_zero p
     (hd (a + 1) (by simp)).ne
-  exact exists_Ioi_eq_iff_of_strictAnti p.continuous.continuousOn hm
+  exact exists_Ioi_eq_iff_of_strictAnti (Polynomial.continuous p).continuousOn hm
     (polynomial_tendsto_atBot_of_antitoneOn_Ici p hdeg hm.antitoneOn)
 
 theorem exists_Iio_eq_iff_of_derivative_pos
@@ -336,7 +338,7 @@ theorem exists_Iio_eq_iff_of_derivative_pos
     strictMonoOn_eval_of_derivative_pos p (convex_Iic b) (by simpa using hd)
   have hdeg := degree_pos_of_derivative_eval_ne_zero p
     (hd (b - 1) (by simp)).ne'
-  exact exists_Iio_eq_iff_of_strictMono p.continuous.continuousOn hm
+  exact exists_Iio_eq_iff_of_strictMono (Polynomial.continuous p).continuousOn hm
     (polynomial_tendsto_atBot_of_monotoneOn_Iic p hdeg hm.monotoneOn)
 
 theorem exists_Iio_eq_iff_of_derivative_neg
@@ -346,14 +348,14 @@ theorem exists_Iio_eq_iff_of_derivative_neg
     strictAntiOn_eval_of_derivative_neg p (convex_Iic b) (by simpa using hd)
   have hdeg := degree_pos_of_derivative_eval_ne_zero p
     (hd (b - 1) (by simp)).ne
-  exact exists_Iio_eq_iff_of_strictAnti p.continuous.continuousOn hm
+  exact exists_Iio_eq_iff_of_strictAnti (Polynomial.continuous p).continuousOn hm
     (polynomial_tendsto_atTop_of_antitoneOn_Iic p hdeg hm.antitoneOn)
 
 theorem surjective_eval_of_derivative_pos
     (hd : ∀ x, 0 < p.derivative.eval x) : Function.Surjective p.eval := by
   have hm : StrictMono p.eval := strictMono_of_hasDerivAt_pos p.hasDerivAt hd
   have hdeg := degree_pos_of_derivative_eval_ne_zero p (hd 0).ne'
-  exact p.continuous.surjective
+  exact (Polynomial.continuous p).surjective
     (polynomial_tendsto_atTop_of_monotoneOn_Ici p (a := 0) hdeg (hm.monotone.monotoneOn _))
     (polynomial_tendsto_atBot_of_monotoneOn_Iic p (b := 0) hdeg (hm.monotone.monotoneOn _))
 
@@ -361,7 +363,7 @@ theorem surjective_eval_of_derivative_neg
     (hd : ∀ x, p.derivative.eval x < 0) : Function.Surjective p.eval := by
   have hm : StrictAnti p.eval := strictAnti_of_hasDerivAt_neg p.hasDerivAt hd
   have hdeg := degree_pos_of_derivative_eval_ne_zero p (hd 0).ne
-  exact p.continuous.surjective'
+  exact (Polynomial.continuous p).surjective'
     (polynomial_tendsto_atTop_of_antitoneOn_Iic p (b := 0) hdeg (hm.antitone.antitoneOn _))
     (polynomial_tendsto_atBot_of_antitoneOn_Ici p (a := 0) hdeg (hm.antitone.antitoneOn _))
 

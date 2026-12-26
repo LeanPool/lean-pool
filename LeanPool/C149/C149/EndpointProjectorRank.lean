@@ -23,8 +23,10 @@ open C149.DRE43LocalProjectionUniqueness
 
 variable {k : Type*} [Fintype k]
 
-theorem eq_zero_of_rank_zero (A : Matrix k k ℂ) (h : A.rank = 0) : A = 0 := by
+omit [Fintype k] in
+theorem eq_zero_of_rank_zero [Finite k] (A : Matrix k k ℂ) (h : A.rank = 0) : A = 0 := by
   classical
+  let _ := Fintype.ofFinite k
   have hr : matRange A = ⊥ := Submodule.finrank_eq_zero.mp (by
     simpa only [← rank_eq_finrank_matRange A] using h)
   have hlin : A.toEuclideanLin = 0 := LinearMap.range_eq_bot.mp hr

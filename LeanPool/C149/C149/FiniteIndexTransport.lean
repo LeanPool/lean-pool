@@ -34,6 +34,7 @@ def reindexStarAlgEquiv (e : a ≃ b) :
     ext i j
     simp [Matrix.reindex_apply])
 
+omit [DecidableEq a] [DecidableEq b] in
 @[simp] theorem reindexStarAlgEquiv_apply (e : a ≃ b) (A : Matrix a a ℂ) :
     reindexStarAlgEquiv e A = Matrix.reindex e e A := rfl
 
