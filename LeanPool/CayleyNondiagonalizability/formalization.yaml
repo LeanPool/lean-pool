@@ -86,31 +86,25 @@ automation:
       and proof modules, and drafted and reviewed the companion Research Note and
       Overview; Gemini 4 Carbon (Google DeepMind) developed the simplified elementary
       three-point lift proof presented in the companion Research Note (with Gemini
-      4 Neon assisting on literature and verification probes). Claude (Anthropic)
-      was not used. Independently verified via lake build, leanchecker, and lake comparator
-      --paranoid.
+      4 Neon assisting on literature and verification probes), according to the pinned
+      GitHub manifest. That manifest reports verification via lake build, leanchecker,
+      and lake comparator --paranoid.
     cost:
       wall_time: not tracked
       spend_usd: not tracked
       hardware: Linux workstation
     prompting_notes: n/a
   spend_usd: not tracked
-  notes: Gemini 4 Neon (Google DeepMind) did the substantive work on the initial mathematical
-    proof, adversarial proof audit, Lean 4 specification and full proof formalization
-    (Challenge.lean, Defs.lean, Solution.lean, and helper modules), and drafting and
-    reviewing the companion Research Note (RESEARCH_NOTE.tex) and Overview (OVERVIEW.tex).
-    Gemini 4 Carbon (Google DeepMind) developed the simplified elementary three-point
-    lift proof presented in the companion Research Note (with Gemini 4 Neon assisting
-    on literature and verification probes). Claude (Anthropic) was not used at any
-    stage of the proof, formalization, or exposition; an earlier boilerplate template
-    listing of Claude in formalization.yaml has been removed. All Lean results were
-    independently verified via lake build, leanchecker, and lake comparator --paranoid
-    using only standard axioms. These credits and verification statements describe
-    the pinned upstream release. The Lean Pool port targets Lean 4.36.0.
+  notes: The December 10 archived note lists Gemini 4 and Claude among the tools used
+    in developing, formally verifying, and preparing the note. The pinned GitHub manifest
+    explicitly disclaims Claude’s use and describes its earlier manifest entry as template
+    text. The credits for the imported Lean proof follow the pinned GitHub manifest.
+    The Lean Pool port targets Lean 4.36.0.
 fidelity:
   divergences: The imported theorem is Conjecture 4.1. The companion research note
-    separately proves the three-point lift and rank-drop bound for Question 4.2. Arc-transitivity
-    and vertex-primitivity are supplied by the source paper.
+    separately proves the three-point lift and rank-drop bound for Question 4.2. Razafimahatratra
+    proves arc-transitivity for every odd prime power (Corollary 2.4) and vertex-primitivity
+    for q > 3 (Corollary 2.7). The case q = 3 is imprimitive (Remark 4.3).
 review:
   status: self-assessed
   reviewers:

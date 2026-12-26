@@ -1017,7 +1017,7 @@ lemma T_ab_eval_inf (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     field_simp
 
 omit [DecidableEq (PSL2 F)] in
-/-- Lemma 4: exact entries `a`, `b`, and `c' = -b` of the `2 × 2` matrix `J = [T|_{U₂}]`. -/
+/-- Entries `a`, `b`, and `c' = -b` of `T|_{U₂}` from the proof of Theorem 1 in the archived note. -/
 lemma lemma4_entries (hq : Fintype.card F % 4 = 3) :
     let q : ℚ := (Fintype.card F : ℚ)
     let m : ℚ := (branchCount F : ℚ)
@@ -1595,7 +1595,7 @@ private lemma opTrace_T_ab_projB_projM (α β : ℤ)
   linarith
 
 omit [DecidableEq (PSL2 F)] in
-/-- Elementary proof of the trace formula in Lemma 2(c) of the archived Zenodo note. -/
+/-- Elementary extension of Lemma 2(c) of the archived note to arbitrary integer exponents. -/
 lemma trace_T_ab_U2 (hq : Fintype.card F % 4 = 3) (α β : ℤ) :
     let q : ℚ := (Fintype.card F : ℚ)
     (ip (branchOperator α β (ePlus F)) (ePlus F) +
