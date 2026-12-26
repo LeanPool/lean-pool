@@ -136,23 +136,23 @@ noncomputable def regularizedMildLocalMap (ρ : RegMollifierProfile)
         ‖u‖ (norm_nonneg _) hu
   have hC : 0 ≤ C := mul_nonneg ENNReal.toReal_nonneg (sq_nonneg ‖u‖)
   let nonnegativeTime : RegularizedMildTimeInterval T → {s : ℝ // 0 ≤ s} :=
-    fun t => ⟨t, t.2.1⟩
+    fun t => ⟨t, t.property.1⟩
   have hnonnegativeTime : Continuous nonnegativeTime :=
-    continuous_subtype_val.subtype_mk fun t => t.2.1
+    continuous_subtypeVal.subtype_mk fun t => t.property.1
   have hheat : Continuous
-      (fun t : RegularizedMildTimeInterval T => realHeatOperator t.1 t.2.1 b) := by
+      (fun t : RegularizedMildTimeInterval T => realHeatOperator t.val t.property.1 b) := by
     rw [continuous_iff_continuousAt]
     intro t
-    have hAt := (realHeatOperator_continuousAt t.2.1 b).comp
+    have hAt := (realHeatOperator_continuousAt t.property.1 b).comp
       hnonnegativeTime.continuousAt
     change ContinuousAt
-      (fun q => realHeatOperator (nonnegativeTime q).1 (nonnegativeTime q).2 b) t
+      (fun q => realHeatOperator (nonnegativeTime q).val (nonnegativeTime q).property b) t
     exact hAt
   have hintegral : Continuous (fun t : RegularizedMildTimeInterval T =>
       ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t τ) := by
     exact (mildShiftedStokesIntegral_continuous F hFcont C hFC hC T hT).comp
-      continuous_subtype_val
-  exact ⟨fun t => realHeatOperator t.1 t.2.1 b -
+      continuous_subtypeVal
+  exact ⟨fun t => realHeatOperator t.val t.property.1 b -
       ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t τ,
     hheat.sub hintegral⟩
 
@@ -163,10 +163,10 @@ theorem regularizedMildLocalMap_eq_shifted
     (T : ℝ) (hT : 0 ≤ T) (u : C(RegularizedMildTimeInterval T, RealVectorL2))
     (t : RegularizedMildTimeInterval T) :
     regularizedMildLocalMap ρ ε hε b T hT u t =
-      realHeatOperator t.1 t.2.1 b -
+      realHeatOperator t.val t.property.1 b -
         ∫ τ in (0 : ℝ)..T,
           mildShiftedStokesIntegrand
-            (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.1 τ := by
+            (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.val τ := by
   rfl
 
 private theorem regularizedMildClampedIntegral_eq_source
@@ -175,19 +175,19 @@ private theorem regularizedMildClampedIntegral_eq_source
     (t : RegularizedMildTimeInterval T) :
     regularizedMildStokesIntegral
         (fun s => if hs : s ∈ RegularizedMildTimeInterval T then
-          regularizedMildTensor ρ ε hε (u ⟨s, hs⟩) else 0) t.1 =
+          regularizedMildTensor ρ ε hε (u ⟨s, hs⟩) else 0) t.val =
       regularizedMildStokesIntegral
-        (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.1 := by
+        (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.val := by
   unfold regularizedMildStokesIntegral
   apply integral_congr_ae
   filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
   have hsT : s ∈ RegularizedMildTimeInterval T :=
-    ⟨hs.1, le_trans hs.2 t.2.2⟩
+    ⟨hs.1, le_trans hs.2 t.property.2⟩
   have hclamp := regularizedMildTimeClamp_eq_of_mem T hT hsT
   have hclampedF : regularizedMildClampedTensorTrajectory ρ ε hε T hT u s =
       regularizedMildTensor ρ ε hε (u ⟨s, hsT⟩) := by
     simp [regularizedMildClampedTensorTrajectory, hclamp]
-  by_cases hst : s < t.1
+  by_cases hst : s < t.val
   · simp [regularizedMildStokesIntegrand, hst, hclampedF,
       RegularizedMildTimeInterval, hsT]
   · simp [regularizedMildStokesIntegrand, hst]
@@ -202,7 +202,7 @@ theorem regularizedMildLocalMap_eq_rightHandSide
       regularizedMildRightHandSide b
         (fun s => if hs : s ∈ RegularizedMildTimeInterval T then
           regularizedMildTensor ρ ε hε (u ⟨s, hs⟩) else 0)
-        t.1 t.2.1 := by
+        t.val t.property.1 := by
   let F := regularizedMildClampedTensorTrajectory ρ ε hε T hT u
   let C := regularizedMildMollifierConstant ρ ε * ‖u‖ ^ 2
   have hFcont : Continuous F :=
@@ -217,7 +217,7 @@ theorem regularizedMildLocalMap_eq_rightHandSide
   have hsource := regularizedMildClampedIntegral_eq_source ρ ε hε T hT u t
   dsimp only [regularizedMildLocalMap]
   rw [regularizedMildRightHandSide, hsource,
-    regularizedMildStokesIntegral_eq_shifted T t.1 hT t.2.1 t.2.2
+    regularizedMildStokesIntegral_eq_shifted T t.val hT t.property.1 t.property.2
       hFcont C hFC hC]
   rfl
 
@@ -239,12 +239,12 @@ theorem regularizedMildLocalMap_isInJ
       regularizedMildClampedTensorTrajectory_norm_le ρ ε hε T hT u
         ‖u‖ (norm_nonneg _) hu
   have hC : 0 ≤ C := mul_nonneg ENNReal.toReal_nonneg (sq_nonneg ‖u‖)
-  have hheat := realHeatOperator_isInJ t.2.1 b hb
-  have hstokes := regularizedMildStokesIntegral_isInJ F hFcont C T t.1
-    hFC hC hT hTpos t.2.1 t.2.2
+  have hheat := realHeatOperator_isInJ t.property.1 b hb
+  have hstokes := regularizedMildStokesIntegral_isInJ F hFcont C T t.val
+    hFC hC hT hTpos t.property.1 t.property.2
   have hsub := regularizedMildJData_sub hheat hstokes
   have hEq : regularizedMildLocalMap ρ ε hε b T hT u t =
-      realHeatOperator t.1 t.2.1 b - regularizedMildStokesIntegral F t.1 := by
+      realHeatOperator t.val t.property.1 b - regularizedMildStokesIntegral F t.val := by
     rw [regularizedMildLocalMap_eq_rightHandSide ρ ε hε b T hT u t,
       regularizedMildRightHandSide,
       regularizedMildClampedIntegral_eq_source ρ ε hε T hT u t]

@@ -43,7 +43,7 @@ theorem regularisedBesselGlobalFinitePath
         regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
           (by positivity) (v t) =
           complexifyVectorL2
-            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.1) := by
+            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.val) := by
   let δ := regularisedBesselUniformEnergyStep ρ ε hε k ‖b₀‖
   have hδ : 0 < δ :=
     regularisedBesselUniformEnergyStep_pos ρ ε hε k ‖b₀‖
@@ -54,10 +54,10 @@ theorem regularisedBesselGlobalFinitePath
     regularisedBesselGlobalGridPath ρ ε hε k b₀ hbJ b hb (n + 1)
   let L : ℝ := (((n + 1 : ℕ) : ℝ) * δ)
   let incl : RegularizedMildTimeInterval T → RegularizedMildTimeInterval L :=
-    fun t => ⟨t.1, t.2.1, t.2.2.trans hTgrid⟩
+    fun t => ⟨t.val, t.property.1, t.property.2.trans hTgrid⟩
   have hincl : Continuous incl :=
-    continuous_subtype_val.subtype_mk
-      (fun t => ⟨t.2.1, t.2.2.trans hTgrid⟩)
+    continuous_subtypeVal.subtype_mk
+      (fun t => ⟨t.property.1, t.property.2.trans hTgrid⟩)
   let v : C(RegularizedMildTimeInterval T,
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * k : ℕ) : ℝ) 2) :=
     ⟨fun t => w (incl t), w.continuous.comp hincl⟩
@@ -80,7 +80,7 @@ theorem regUniformMollifiedInitial_global_bessel_path
             (v t) =
           complexifyVectorL2
             (regularizedGlobalMildCurve ρ ε hε b₀
-              (regUniformMollifiedInitial_mildJData ρ ε hε ha) t.1) := by
+              (regUniformMollifiedInitial_mildJData ρ ε hε ha) t.val) := by
   dsimp only
   let b₀ := realVectorL2OfCoordinateFunction
     (regUniformMollifiedInitial ρ ε hε a)

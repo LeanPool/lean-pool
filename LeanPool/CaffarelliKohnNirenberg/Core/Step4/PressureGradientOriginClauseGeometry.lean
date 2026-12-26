@@ -135,7 +135,7 @@ theorem originCellOutput_of_carrier_cell_bounds
     rw [hidem] at key
     refine le_trans ?_ key
     exact le_iSup₂ (f := fun (z : ParabolicPoint) (r : {r : ℝ // 0 < r}) =>
-      morreyCell (6 / 5 : ℝ) κ (S.indicator (fun w => Dp w i)) z r.1) z r
+      morreyCell (6 / 5 : ℝ) κ (S.indicator (fun w => Dp w i)) z r.val) z r
   · intro w hw ρ hρ hρR
     rw [cylinderPowerIntegral_carrier_eq (by norm_num : (0 : ℝ) < 6 / 5) hSmeas]
     exact hsmall i w hw ρ hρ hρR

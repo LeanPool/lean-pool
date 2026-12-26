@@ -696,7 +696,7 @@ theorem rieszPressureSpaceTimeComponent_norm_le
     rw [← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal hr.le⟩
   apply LinearMap.opNorm_extendOfNorm_le
-    (denseRange_subtype_val.mpr (rieszPressureSpaceTimeCore_dense r hr))
+    (denseRange_subtypeVal.mpr (rieszPressureSpaceTimeCore_dense r hr))
   · have h := rieszPressureOperator_norm_le r hr i j
     exact le_trans (norm_nonneg _) h
   · intro u
@@ -714,7 +714,7 @@ private theorem rieszPressureSpaceTimeComponent_core_eq
     rw [← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal hr.le⟩
   exact LinearMap.extendOfNorm_eq
-    (denseRange_subtype_val.mpr (rieszPressureSpaceTimeCore_dense r hr))
+    (denseRange_subtypeVal.mpr (rieszPressureSpaceTimeCore_dense r hr))
     ⟨rieszPressureOperatorBound r hr,
       rieszPressureSpaceTimeCoreComponentMap_bound r hr i j⟩ u
 

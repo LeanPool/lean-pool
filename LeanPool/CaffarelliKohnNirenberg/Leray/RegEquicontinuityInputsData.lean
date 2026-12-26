@@ -188,7 +188,7 @@ theorem regEquicontinuity_regularized_velocity_tenThirds_bound
       (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
         Continuous (fun t : Set.Ici (0 : ℝ) =>
           realVectorL2OfCoordinateFunction
-            (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+            (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
         (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
           regUniformMollifiedInitial ρ ε hε a ∧
         ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧
@@ -271,8 +271,7 @@ theorem regEquicontinuity_regularized_velocity_tenThirds_bound
   let A : ℝ≥0∞ := eLpNorm (regUniformSpatialField a) 2 volume
   have hInitial : MemLp (regUniformSpatialField a) 2 volume :=
     lerayHopfLimit_initialField_memLp a ha.1
-  have hAfin : A < ⊤ := by
-    exact hInitial.eLpNorm_lt_top
+  have hAfin : A < ⊤ := hInitial.eLpNorm_lt_top
   let K : ℝ≥0∞ := CKN.gagliardoNirenbergSobolevConstant ^ (3 / 5 : ℝ)
   let C : ℝ≥0∞ := K ^ (10 / 3 : ℝ) * A ^ (4 / 3 : ℝ) * A ^ (2 : ℕ)
   have hKfin : K < ⊤ := by
@@ -290,10 +289,7 @@ theorem regEquicontinuity_regularized_velocity_tenThirds_bound
     change C ≤ ENNReal.ofReal (1 + C.toReal)
     calc
       C = ENNReal.ofReal C.toReal := (ENNReal.ofReal_toReal hCfin.ne).symm
-      _ ≤ ENNReal.ofReal (1 + C.toReal) := ENNReal.ofReal_le_ofReal (by
-        have h := add_le_add_left
-          (show (0 : ℝ) ≤ 1 by norm_num) C.toReal
-        simpa only [zero_add] using h)
+      _ ≤ ENNReal.ofReal (1 + C.toReal) := ENNReal.ofReal_le_ofReal (by linarith)
   have hBpow : ENNReal.ofReal B ≤ ENNReal.ofReal B ^ (10 / 3 : ℝ) := by
     rw [ENNReal.ofReal_rpow_of_nonneg hB0 (by norm_num : (0 : ℝ) ≤ 10 / 3)]
     apply ENNReal.ofReal_le_ofReal
@@ -568,10 +564,8 @@ theorem regEquicontinuity_mollified_velocity_tenThirds_bound
     exact (hUc i).comp
       CKN.Foundation.Parabolic.continuous_prod_to_parabolicPoint.continuousOn
       (fun _ hz => hz)
-  have hUbarCont : ContinuousOn (fun z : Vec3 × ℝ => u (z.1, z.2)) S := by
-    apply continuousOn_pi.mpr
-    intro i
-    exact hUcont i
+  have hUbarCont : ContinuousOn (fun z : Vec3 × ℝ => u (z.1, z.2)) S :=
+    continuousOn_pi.mpr hUcont
   have hUbarMeas : Measurable Ubar := by
     simpa [Ubar] using lerayLimit_measurableOn_extension S hSmeas
       (fun z : Vec3 × ℝ => u (z.1, z.2)) (fun _ => 0)
@@ -586,10 +580,7 @@ theorem regEquicontinuity_mollified_velocity_tenThirds_bound
       ρ ε hε (fun t ht => hSlice t ht.le) hC1 hpositive hshift
   have hJbarMeas : Measurable Jbar := by
     simpa [Jbar] using lerayLimit_measurableOn_extension S hSmeas J (fun _ => 0)
-      (by
-        apply continuousOn_pi.mpr
-        exact hJcont)
-      continuousOn_const
+      (continuousOn_pi.mpr hJcont) continuousOn_const
   have hUbarCompMeas (j : Fin 3) :
       Measurable (fun z : Vec3 × ℝ => Ubar z j) :=
     (measurable_pi_apply j).comp hUbarMeas
@@ -665,7 +656,7 @@ theorem regEquicontinuity_mollified_velocity_tenThirds_bound
     intro j
     have htop : fU j t < ⊤ := by
       fin_cases j <;> assumption
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by dsimp [q]; norm_num)]
     simpa [fU, q] using htop
   have hJsliceBound := regEquicontinuity_mollified_slice_bound
     ρ ε hε u Ubar Jbar hSlice hUsliceMem
@@ -693,7 +684,7 @@ theorem regEquicontinuity_mollified_velocity_tenThirds_bound
     exact mul_comm (ENNReal.ofReal BU) (3 : ℝ≥0∞)
   have hJposMem (i : Fin 3) :
       MemLp (fun z : ParabolicPoint => J z i) q regUniformPositiveTimeMeasure := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by dsimp [q]; norm_num)]
     have hposBound : eLpNorm (fun z : ParabolicPoint => J z i) q
         regUniformPositiveTimeMeasure ≤ 3 * ENNReal.ofReal BU := by
       rw [hPositiveTimeMeasure]

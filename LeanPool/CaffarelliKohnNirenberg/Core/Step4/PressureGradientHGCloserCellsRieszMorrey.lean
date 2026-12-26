@@ -106,20 +106,20 @@ theorem pressure_riesz_morreyNorm_bound
     morreyNorm (6 / 5 : ℝ) κ T ≤
       pressureRieszMorreyConstant κ * morreyNorm (6 / 5 : ℝ) κ F := by
   refine iSup_le fun z => iSup_le fun r => ?_
-  obtain ⟨N, hN⟩ := exists_source_covering_radius hsupport z.1 r.2
-  have hmass : cylinderPowerIntegral (6 / 5 : ℝ) T z r.1 ≤
-      ∫⁻ s in Ioc (z.2 - r.1 ^ 2) z.2,
+  obtain ⟨N, hN⟩ := exists_source_covering_radius hsupport z.1 r.property
+  have hmass : cylinderPowerIntegral (6 / 5 : ℝ) T z r.val ≤
+      ∫⁻ s in Ioc (z.2 - r.val ^ 2) z.2,
         eLpNorm (rieszSecondGradientExtensionOperator
           (rieszSecondL2Input i j) (rieszSecondL2_weak_type i j)
-          ((vec3Ball z.1 ((2 : ℝ) ^ N * (2 * r.1))).indicator (fun y => F (y, s))))
-          (ENNReal.ofReal (6 / 5 : ℝ)) (volume.restrict (vec3Ball z.1 r.1)) ^ (6 / 5 : ℝ) := by
+          ((vec3Ball z.1 ((2 : ℝ) ^ N * (2 * r.val))).indicator (fun y => F (y, s))))
+          (ENNReal.ofReal (6 / 5 : ℝ)) (volume.restrict (vec3Ball z.1 r.val)) ^ (6 / 5 : ℝ) := by
     apply cylinderPowerIntegral_le_of_slice_eLpNorm (by norm_num) hT.restrict
     filter_upwards [ae_restrict_of_ae hident] with s hs
     rw [hN s]
     exact (eLpNorm_congr_ae (ae_restrict_of_ae hs)).le
   have hn := ENNReal.rpow_le_rpow hmass (by norm_num : (0 : ℝ) ≤ 5 / 6)
   have hfinal := pressure_riesz_finite_annuli_normalized_time_bound i j hκ hκhi
-    hF hFs z.1 z.2 r.2 N
+    hF hFs z.1 z.2 r.property N
   unfold morreyCell
   norm_num only [one_div_div]
   exact (mul_le_mul_right hn _).trans hfinal
@@ -159,11 +159,11 @@ theorem pressure_riesz_restricted_morreyNorm_bound
     morreyNorm (6 / 5 : ℝ) κ T ≤
       pressureRieszMorreyConstant κ * morreyNorm (6 / 5 : ℝ) κ F := by
   refine iSup_le fun z => iSup_le fun r => ?_
-  have hmass : cylinderPowerIntegral (6 / 5 : ℝ) T z r.1 ≤
-      ∫⁻ s in Ioc (z.2 - r.1 ^ 2) z.2,
+  have hmass : cylinderPowerIntegral (6 / 5 : ℝ) T z r.val ≤
+      ∫⁻ s in Ioc (z.2 - r.val ^ 2) z.2,
         eLpNorm (rieszSecondGradientExtensionOperator
           (rieszSecondL2Input i j) (rieszSecondL2_weak_type i j) (fun y => F (y, s)))
-          (ENNReal.ofReal (6 / 5 : ℝ)) (volume.restrict (vec3Ball z.1 r.1)) ^ (6 / 5 : ℝ) := by
+          (ENNReal.ofReal (6 / 5 : ℝ)) (volume.restrict (vec3Ball z.1 r.val)) ^ (6 / 5 : ℝ) := by
     apply cylinderPowerIntegral_le_of_slice_eLpNorm (by norm_num) hT.restrict
     filter_upwards [ae_restrict_of_ae hident] with s hs
     have hfull := (ae_eq_restrict_iff_indicator_ae_eq hB).mp hs
@@ -177,7 +177,8 @@ theorem pressure_riesz_restricted_morreyNorm_bound
       eLpNorm_indicator_eq_eLpNorm_restrict hB.nullMeasurableSet]
     exact eLpNorm_mono_measure _ Measure.restrict_le_self
   have hn := ENNReal.rpow_le_rpow hmass (by norm_num : (0 : ℝ) ≤ 5 / 6)
-  have hfinal := pressure_riesz_normalized_slice_time_bound i j hκ hκhi hF hFs hsupport z.1 z.2 r.2
+  have hfinal :=
+    pressure_riesz_normalized_slice_time_bound i j hκ hκhi hF hFs hsupport z.1 z.2 r.property
   unfold morreyCell
   norm_num only [one_div_div]
   exact (mul_le_mul_right hn _).trans hfinal

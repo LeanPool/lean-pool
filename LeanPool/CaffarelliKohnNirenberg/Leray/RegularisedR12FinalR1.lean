@@ -54,7 +54,7 @@ variable (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε) (a : Vec3 → Vec3
     BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2),
   ∀ t : RegularizedMildTimeInterval T,
     regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) regR12_besselOrder_nonneg (v t) =
-      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
 
 include hPath in
 /-- `thm:regularised` (R1) for the pointwise regularized velocity, assuming the section
@@ -65,7 +65,7 @@ theorem regR12Velocity_R1 :
     ∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
         CKN.Leray.realVectorL2OfCoordinateFunction
-          (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+          (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         CKN.Leray.regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t)) := by
@@ -83,6 +83,6 @@ theorem regR12Velocity_R1 :
     fun t ht => regR12_isWeakDivFreeL2_congr (hae t ht).symm (hDw t ht)⟩
   convert hCw using 1
   funext t
-  exact regR12_realVectorL2OfCoordinateFunction_congr _ _ (hae t.1 t.2)
+  exact regR12_realVectorL2OfCoordinateFunction_congr _ _ (hae t.val t.property)
 
 end CKN.Leray

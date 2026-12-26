@@ -27,7 +27,7 @@ private theorem morreyBallNorm_le_of_cell_bound' {P τ : ℝ} {g : ParabolicPoin
     {K : ℝ≥0∞} (hcell : ∀ z : ParabolicPoint, ∀ r : ℝ, 0 < r → morreyBallCell P τ g z r ≤ K) :
     morreyBallNorm P τ g ≤ K := by
   unfold morreyBallNorm
-  refine iSup_le fun z => iSup_le fun r => hcell z r.1 r.2
+  refine iSup_le fun z => iSup_le fun r => hcell z r.val r.property
 /-- Pressure coefficient controlling the small-scale Morrey integral bounds. -/
 def pressureSmallConstant (M : ℝ) : ℝ≥0∞ := ENNReal.ofReal (M ^ (3 / 2 : ℝ) * (8 : ℝ) ^ (13 / 5 :
   ℝ))
@@ -142,7 +142,7 @@ private theorem local_step2_setup {Ω : Set Vec3} {I : Set ℝ} {q : ℝ}
       max (max (alpha u z' (8 * ρ)) (beta u Du z' (8 * ρ)))
         (delta p z' (8 * ρ) ^ 2) ≤ M * (8 * ρ) ^ (2 / 5 : ℝ) := by
   subst Q₂
-  obtain ⟨w, hwz, hw0⟩ := Set.nonempty_iff_ne_empty.mpr hz
+  obtain ⟨w, hwz, hw0⟩ := Set.ne_empty_iff_nonempty.mp hz
   let z' : ParabolicPoint := (w.1, w.2 + (2 * ρ) ^ 2)
   have hshift : dist z' w ≤ 2 * ρ := by dsimp [z']; rw [show @dist ParabolicPoint
     (@PseudoMetricSpace.toDist ParabolicPoint parabolicMetricSpace.toPseudoMetricSpace)

@@ -224,26 +224,18 @@ theorem regEqui_pairing_equation_ibp
       ∫ x, P x * ∑ i : Fin 3, spatialDeriv (w i) i x := by
   have hdw : ∀ i j, ContDiff ℝ (⊤ : ℕ∞) (spatialDeriv (w i) j) :=
     fun i j => contDiff_spatialDeriv_smooth (hw i) j
-  have hdwc : ∀ i j, HasCompactSupport (spatialDeriv (w i) j) := by
-    intro i j
-    change HasCompactSupport (fun x => (fderiv ℝ (w i) x) (basisVec j))
-    exact (hwc i).fderiv_apply (𝕜 := ℝ) (basisVec j)
+  have hdwc : ∀ i j, HasCompactSupport (spatialDeriv (w i) j) :=
+    fun i j => (hwc i).fderiv_apply (𝕜 := ℝ) (basisVec j)
   have hddw : ∀ i j, ContDiff ℝ (⊤ : ℕ∞)
       (spatialDeriv (spatialDeriv (w i) j) j) :=
     fun i j => contDiff_spatialDeriv_smooth (hdw i j) j
-  have hddwc : ∀ i j, HasCompactSupport
-      (spatialDeriv (spatialDeriv (w i) j) j) := by
-    intro i j
-    change HasCompactSupport
-      (fun x => (fderiv ℝ (spatialDeriv (w i) j) x) (basisVec j))
-    exact (hdwc i j).fderiv_apply (𝕜 := ℝ) (basisVec j)
+  have hddwc : ∀ i j, HasCompactSupport (spatialDeriv (spatialDeriv (w i) j) j) :=
+    fun i j => (hdwc i j).fderiv_apply (𝕜 := ℝ) (basisVec j)
   have hJc : ∀ j, Continuous (J j) := fun j => (hJ j).continuous
   have hpress : ∀ i, ∫ x, q i x * w i x =
-      -∫ x, P x * spatialDeriv (w i) i x := by
-    intro i
-    have h1 := regEqui_ibp_against_compact i hP hPdiff
+      -∫ x, P x * spatialDeriv (w i) i x := fun i =>
+    regEqui_ibp_against_compact i hP hPdiff
       (hPd i) (hq i) ((hw i).of_le (by exact_mod_cast le_top)) (hwc i)
-    linarith only [h1]
   have hvisc : ∀ i j, ∫ x, h i j j x * w i x =
       ∫ x, f i x * spatialDeriv (spatialDeriv (w i) j) j x := by
     intro i j

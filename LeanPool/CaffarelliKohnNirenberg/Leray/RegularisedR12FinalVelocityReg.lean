@@ -100,7 +100,7 @@ variable (T : ℝ) (hT : 0 ≤ T)
     BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2))
   (hv : ∀ t : RegularizedMildTimeInterval T,
     regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) regR12_besselOrder_nonneg (v t) =
-      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
 
 include hv in
 /-- On `[0,T]`, the first spatial partial derivatives of the velocity are the
@@ -165,7 +165,7 @@ variable (hPath : ∀ T : ℝ, 0 ≤ T → ∃ v : C(RegularizedMildTimeInterval
     BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2),
   ∀ t : RegularizedMildTimeInterval T,
     regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) regR12_besselOrder_nonneg (v t) =
-      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+      complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
 
 include hPath in
 /-- Every nonnegative-time slice of the velocity represents the global curve. -/

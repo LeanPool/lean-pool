@@ -771,8 +771,7 @@ theorem ball_time_sobolev :
     simpa [U, E, hBall,
       ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 10 / 3)] using hqIntegralFinite
   have hmemq : MemLp g q (volume.restrict (U ×ˢ J)) := by
-    rw [memLp_iff]
-    exact (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    exact (memLp_iff_lintegral_rpow_eNorm_lt_top
       (by dsimp [q]; norm_num) (by dsimp [q]; norm_num) hqMeasTarget).2
       hqIntegralFiniteTarget
   have hDcompare := @ball_time_sobolev_hDcompare_7 x₀ r J Dg hDg hBall

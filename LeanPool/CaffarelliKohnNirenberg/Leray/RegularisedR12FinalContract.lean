@@ -54,7 +54,7 @@ theorem regR12_regularised (ρ : RegMollifierProfile)
         BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2),
       ∀ t : RegularizedMildTimeInterval T,
         regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by positivity) (v t) =
-          complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+          complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     (hPress : ∀ (a : Vec3 → Vec3) (ha : IsInJ a) (ε : ℝ) (hε : 0 < ε),
       let p : ParabolicPoint → ℝ := forcedQuadPressure ρ ε hε (regR12Curve ρ ε hε a ha)
       ContinuousOn p (spaceTimeSet (Set.univ : Set Vec3) (Ioi 0)) ∧
@@ -103,7 +103,7 @@ theorem regR12_regularised (ρ : RegMollifierProfile)
       (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
         Continuous (fun t : Set.Ici (0 : ℝ) =>
           CKN.Leray.realVectorL2OfCoordinateFunction
-            (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+            (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
         (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
           CKN.Leray.regUniformMollifiedInitial ρ ε hε a ∧
         ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧

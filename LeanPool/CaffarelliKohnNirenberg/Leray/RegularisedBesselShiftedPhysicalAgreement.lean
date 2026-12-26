@@ -49,21 +49,21 @@ theorem regularisedBesselLinearFixedPoint_physical_eq_global_shift
     regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
       (by positivity) (v t) =
         complexifyVectorL2
-          (regularizedGlobalMildCurve ρ ε hε b₀ hbJ (a + t.1)) := by
+          (regularizedGlobalMildCurve ρ ε hε b₀ hbJ (a + t.val)) := by
   let E := regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ) (by positivity)
   let g := regularisedGlobalComplexShiftPath ρ ε hε b₀ hbJ a T
   let w : C(RegularizedMildTimeInterval T, ComplexVectorL2) :=
     ⟨fun q => E (v q), E.continuous.comp v.continuous⟩
   have hw (q : RegularizedMildTimeInterval T) :
-      w q = heatSemigroup q.1 q.2.1
+      w q = heatSemigroup q.val q.property.1
           (complexifyVectorL2
             (regularizedGlobalMildCurve ρ ε hε b₀ hbJ a)) -
         ∫ τ in (0 : ℝ)..T,
-          if h : 0 < τ ∧ τ < q.1 then
+          if h : 0 < τ ∧ τ < q.val then
             stokesL2Operator h.1
               (regularisedTensorPhysicalMap ρ ε hε
-                (g (regularizedMildTimeClamp T hT (q.1 - τ)))
-                (w (regularizedMildTimeClamp T hT (q.1 - τ))))
+                (g (regularizedMildTimeClamp T hT (q.val - τ)))
+                (w (regularizedMildTimeClamp T hT (q.val - τ))))
           else 0 := by
     have hfixq := congrArg
       (fun z : C(RegularizedMildTimeInterval T,
@@ -82,15 +82,15 @@ theorem regularisedBesselLinearFixedPoint_physical_eq_global_shift
     change w q = _ at hphysical
     exact hphysical
   have hg (q : RegularizedMildTimeInterval T) :
-      g q = heatSemigroup q.1 q.2.1
+      g q = heatSemigroup q.val q.property.1
           (complexifyVectorL2
             (regularizedGlobalMildCurve ρ ε hε b₀ hbJ a)) -
         ∫ τ in (0 : ℝ)..T,
-          if h : 0 < τ ∧ τ < q.1 then
+          if h : 0 < τ ∧ τ < q.val then
             stokesL2Operator h.1
               (regularisedTensorPhysicalMap ρ ε hε
-                (g (regularizedMildTimeClamp T hT (q.1 - τ)))
-                (g (regularizedMildTimeClamp T hT (q.1 - τ))))
+                (g (regularizedMildTimeClamp T hT (q.val - τ)))
+                (g (regularizedMildTimeClamp T hT (q.val - τ))))
           else 0 := by
     exact regularisedGlobalComplexShiftPath_linearMild
       ρ ε hε b₀ hbJ a T ha hT q

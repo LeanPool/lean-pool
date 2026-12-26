@@ -51,30 +51,30 @@ def regularisedBesselLocalMap
     mul_nonneg (regularisedBesselTensorMap_norm_le ρ ε hε k).1
       (sq_nonneg ‖u‖)
   let nonnegativeTime : RegularizedMildTimeInterval T → {s : ℝ // 0 ≤ s} :=
-    fun t => ⟨t, t.2.1⟩
+    fun t => ⟨t, t.property.1⟩
   have hnonnegativeTime : Continuous nonnegativeTime :=
-    continuous_subtype_val.subtype_mk fun t => t.2.1
+    continuous_subtypeVal.subtype_mk fun t => t.property.1
   have hheat : Continuous
       (fun t : RegularizedMildTimeInterval T =>
-        regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.1 t.2.1 b) := by
+        regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.val t.property.1 b) := by
     rw [continuous_iff_continuousAt]
     intro t
     have hAt := (regularisedBesselHeat_continuousAt
-      ((2 * k : ℕ) : ℝ) t.2.1 b).comp
+      ((2 * k : ℕ) : ℝ) t.property.1 b).comp
         hnonnegativeTime.continuousAt
     change ContinuousAt
       (fun q => regularisedBesselHeat ((2 * k : ℕ) : ℝ)
-        (nonnegativeTime q).1 (nonnegativeTime q).2 b) t
+        (nonnegativeTime q).val (nonnegativeTime q).property b) t
     exact hAt
   have hintegral : Continuous (fun t : RegularizedMildTimeInterval T =>
       ∫ τ in (0 : ℝ)..T,
-        regularisedBesselShiftedStokesIntegrand k F t.1 τ) := by
+        regularisedBesselShiftedStokesIntegrand k F t.val τ) := by
     exact (regularisedBesselShiftedStokesIntegral_continuous
-      k F hFcont C hFC hC T hT).comp continuous_subtype_val
+      k F hFcont C hFC hC T hT).comp continuous_subtypeVal
   exact ⟨fun t =>
-    regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.1 t.2.1 b -
+    regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.val t.property.1 b -
       ∫ τ in (0 : ℝ)..T,
-        regularisedBesselShiftedStokesIntegrand k F t.1 τ,
+        regularisedBesselShiftedStokesIntegrand k F t.val τ,
     hheat.sub hintegral⟩
 
 /-- Evaluation of the local complete Sobolev map is heat minus the
@@ -88,10 +88,10 @@ theorem regularisedBesselLocalMap_apply
       BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * k : ℕ) : ℝ) 2))
     (t : RegularizedMildTimeInterval T) :
     regularisedBesselLocalMap ρ ε hε k b T hT u t =
-      regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.1 t.2.1 b -
+      regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.val t.property.1 b -
         ∫ τ in (0 : ℝ)..T,
           regularisedBesselShiftedStokesIntegrand k
-            (regularisedBesselClampedTensorPath ρ ε hε k T hT u) t.1 τ := rfl
+            (regularisedBesselClampedTensorPath ρ ε hε k T hT u) t.val τ := rfl
 
 end CKN.Leray
 

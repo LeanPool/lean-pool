@@ -287,7 +287,7 @@ theorem rieszSecondL2_distributional_identity {i j : Fin 3}
           ContDiff ℝ (⊤ : ℕ∞) F} => (s : rieszSecondL2))) := by
     exact (MeasureTheory.Lp.dense_hasCompactSupport_contDiff
       (F := ℝ) (p := (2 : ℝ≥0∞)) (μ := (volume : Measure Vec3))
-      (by norm_num)).denseRange_val
+      (by norm_num)).denseRange_subtypeVal
   have hAB : A g = B g := by
     apply isClosed_property hdense hclosed
     rintro ⟨v, hv⟩

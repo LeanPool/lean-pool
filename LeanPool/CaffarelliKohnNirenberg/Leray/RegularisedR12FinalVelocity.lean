@@ -96,7 +96,7 @@ theorem regR12_besselOrder_nonneg : (0 : ℝ) ≤ ((2 * 2 : ℕ) : ℝ) := by po
 
 variable (hv : ∀ t : RegularizedMildTimeInterval T,
   regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) regR12_besselOrder_nonneg (v t) =
-    complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+    complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
 
 include hv in
 /-- On `[0,T]`, the Fourier transform of the curve is the inverse Bessel

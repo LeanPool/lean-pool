@@ -112,38 +112,38 @@ theorem forcedRegCurve_zero_eq_regularizedGlobalMildCurve
   intro t
   rcases le_total 0 t with ht | ht
   · let V : C(RegularizedMildTimeInterval (t + 1), RealVectorL2) :=
-      ⟨fun s => forcedRegCurve ρ ε hε ha CKN.isLocallySquareIntegrableForce_zero s.1,
+      ⟨fun s => forcedRegCurve ρ ε hε ha CKN.isLocallySquareIntegrableForce_zero s.val,
         (continuous_forcedRegCurve ρ ε hε ha
-          CKN.isLocallySquareIntegrableForce_zero).comp continuous_subtype_val⟩
+          CKN.isLocallySquareIntegrableForce_zero).comp continuous_subtypeVal⟩
     let W : C(RegularizedMildTimeInterval (t + 1), RealVectorL2) :=
       ⟨fun s => regularizedGlobalMildCurve ρ ε hε
           (forcedRegDatum ρ ε hε ha)
-          (forcedRegDatum_mildJData ρ ε hε ha) s.1,
+          (forcedRegDatum_mildJData ρ ε hε ha) s.val,
         (regularizedGlobalMildCurve_continuous ρ ε hε
           (forcedRegDatum ρ ε hε ha)
-          (forcedRegDatum_mildJData ρ ε hε ha)).comp continuous_subtype_val⟩
+          (forcedRegDatum_mildJData ρ ε hε ha)).comp continuous_subtypeVal⟩
     have hV (s : RegularizedMildTimeInterval (t + 1)) :
         V s = forcedMildRHS (forcedRegDatum ρ ε hε ha) h
           (regularizedMildClampedTensorTrajectory ρ ε hε (t + 1)
-            (by linarith only [ht]) V) s.1 s.2.1 := by
+            (by linarith only [ht]) V) s.val s.property.1 := by
       change forcedSolutionCurve ρ ε hε (forcedRegDatum ρ ε hε ha)
-        (forcedRegDatum_mildJData ρ ε hε ha) hh hH2 s.1 = _
+        (forcedRegDatum_mildJData ρ ε hε ha) hh hH2 s.val = _
       rw [forcedSolutionCurve_mild ρ ε hε
         (forcedRegDatum ρ ε hε ha) (forcedRegDatum_mildJData ρ ε hε ha)
-        hh hH2 s.2.1]
+        hh hH2 s.property.1]
       unfold forcedMildRHS
-      rw [forcedZeroForceDuhamel_eq_zero h hhzero s.1 s.2.1]
+      rw [forcedZeroForceDuhamel_eq_zero h hhzero s.val s.property.1]
       have hI : regularizedMildStokesIntegral
           (fun r => regularizedMildTensor ρ ε hε
             (forcedSolutionCurve ρ ε hε (forcedRegDatum ρ ε hε ha)
-              (forcedRegDatum_mildJData ρ ε hε ha) hh hH2 r)) s.1 =
+              (forcedRegDatum_mildJData ρ ε hε ha) hh hH2 r)) s.val =
           regularizedMildStokesIntegral
             (regularizedMildClampedTensorTrajectory ρ ε hε (t + 1)
-              (by linarith only [ht]) V) s.1 := by
+              (by linarith only [ht]) V) s.val := by
         apply regularizedMildStokesIntegral_congr_Icc
         intro r hr
         have hrT : r ∈ Icc 0 (t + 1) :=
-          ⟨hr.1, le_trans hr.2 (by linarith only [s.2.2])⟩
+          ⟨hr.1, le_trans hr.2 (by linarith only [s.property.2])⟩
         simp [regularizedMildClampedTensorTrajectory, V, forcedRegCurve,
           regularizedMildTimeClamp_eq_of_mem (t + 1)
             (by linarith only [ht]) hrT]
@@ -151,27 +151,27 @@ theorem forcedRegCurve_zero_eq_regularizedGlobalMildCurve
     have hW (s : RegularizedMildTimeInterval (t + 1)) :
         W s = forcedMildRHS (forcedRegDatum ρ ε hε ha) h
           (regularizedMildClampedTensorTrajectory ρ ε hε (t + 1)
-            (by linarith only [ht]) W) s.1 s.2.1 := by
+            (by linarith only [ht]) W) s.val s.property.1 := by
       change regularizedGlobalMildCurve ρ ε hε
         (forcedRegDatum ρ ε hε ha)
-        (forcedRegDatum_mildJData ρ ε hε ha) s.1 = _
+        (forcedRegDatum_mildJData ρ ε hε ha) s.val = _
       unfold forcedMildRHS
-      rw [forcedZeroForceDuhamel_eq_zero h hhzero s.1 s.2.1]
+      rw [forcedZeroForceDuhamel_eq_zero h hhzero s.val s.property.1]
       rw [regularizedGlobalMildCurve_mild ρ ε hε
         (forcedRegDatum ρ ε hε ha) (forcedRegDatum_mildJData ρ ε hε ha)
-        s.1 s.2.1]
+        s.val s.property.1]
       have hI : regularizedMildStokesIntegral
             (regularizedMildTensorTrajectory ρ ε hε
               (regularizedGlobalMildCurve ρ ε hε
                 (forcedRegDatum ρ ε hε ha)
-                (forcedRegDatum_mildJData ρ ε hε ha))) s.1 =
+                (forcedRegDatum_mildJData ρ ε hε ha))) s.val =
             regularizedMildStokesIntegral
               (regularizedMildClampedTensorTrajectory ρ ε hε (t + 1)
-                (by linarith only [ht]) W) s.1 := by
+                (by linarith only [ht]) W) s.val := by
           apply regularizedMildStokesIntegral_congr_Icc
           intro r hr
           have hrT : r ∈ Icc 0 (t + 1) :=
-            ⟨hr.1, le_trans hr.2 (by linarith only [s.2.2])⟩
+            ⟨hr.1, le_trans hr.2 (by linarith only [s.property.2])⟩
           simp [regularizedMildTensorTrajectory, regularizedMildClampedTensorTrajectory, W,
             regularizedMildTimeClamp_eq_of_mem (t + 1)
               (by linarith only [ht]) hrT]

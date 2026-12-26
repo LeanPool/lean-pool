@@ -49,7 +49,7 @@ theorem regularisedBesselShiftedGlobalRepresentation
         regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
           (by positivity) (v t) =
           complexifyVectorL2
-            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ (a + t.1)) := by
+            (regularizedGlobalMildCurve ρ ε hε b₀ hbJ (a + t.val)) := by
   dsimp only
   let δ := regularisedBesselUniformEnergyStep ρ ε hε k ‖b₀‖
   let hδ : 0 ≤ δ :=

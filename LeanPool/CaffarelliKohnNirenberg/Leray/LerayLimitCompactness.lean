@@ -332,17 +332,17 @@ theorem lerayLimit_local_compactness
         C ⊆ (Set.univ : Set Vec3) →
         ∃ hs : ∀ k, MemLp
           (fun x : Vec3 => (WithLp.toLp 2
-            (Ubar (σ k) (x, t.1)) : L2Vec3))
+            (Ubar (σ k) (x, t.val)) : L2Vec3))
           2 (volume.restrict C),
         ∃ hl : MemLp
-          (fun x : Vec3 => (WithLp.toLp 2 (v (x, t.1)) : L2Vec3))
+          (fun x : Vec3 => (WithLp.toLp 2 (v (x, t.val)) : L2Vec3))
           2 (volume.restrict C),
         ∀ w : Lp L2Vec3 2 (volume.restrict C),
           Tendsto (fun k => inner ℝ ((hs k).toLp
             (fun x => (WithLp.toLp 2
-              (Ubar (σ k) (x, t.1)) : L2Vec3))) w)
+              (Ubar (σ k) (x, t.val)) : L2Vec3))) w)
             atTop (nhds (inner ℝ (hl.toLp
-              (fun x => (WithLp.toLp 2 (v (x, t.1)) : L2Vec3))) w))) ∧
+              (fun x => (WithLp.toLp 2 (v (x, t.val)) : L2Vec3))) w))) ∧
       (∀ Q : Set (Vec3 × ℝ), IsCompact Q →
         Q ⊆ (Set.univ : Set Vec3) ×ˢ Ioi (0 : ℝ) →
         Tendsto (fun k => eLpNorm
@@ -396,15 +396,11 @@ theorem lerayLimit_local_compactness
       (fun z => regUniformMollifiedInitial ρ (εseq n) (hseq n).1 a z.1)
   let Dbar : ℕ → ParabolicPoint → Fin 3 → Vec3 := fun n =>
     lerayLimitPiecewise P (D n) (fun _ => 0)
-  have hPmeas : MeasurableSet P := by
-    change MeasurableSet (Set.univ ×ˢ Ioi (0 : ℝ))
-    exact MeasurableSet.prod MeasurableSet.univ measurableSet_Ioi
+  have hPmeas : MeasurableSet P := MeasurableSet.univ.prod measurableSet_Ioi
   have hData (n : ℕ) :=
     lerayLimit_regularised_basic_data (ρ := ρ) (uε := uε) (pε := pε)
       (hregularised := hregularised) a ha (εseq n) (hseq n).1
-  have hPositive (x : Vec3) (t : ℝ) (ht : 0 < t) : (x, t) ∈ P := by
-    change x ∈ Set.univ ∧ 0 < t
-    exact ⟨Set.mem_univ _, ht⟩
+  have hPositive (x : Vec3) (t : ℝ) (ht : 0 < t) : (x, t) ∈ P := ⟨Set.mem_univ _, ht⟩
   have hUpos : ∀ n x t, 0 < t → Ubar n (x, t) = U n (x, t) := by
     simpa [Ubar] using
       lerayLimit_velocity_positive_time_identity P U
@@ -430,34 +426,20 @@ theorem lerayLimit_local_compactness
           intro n
           exact (regUniformMollifiedInitial_contDiff ρ (εseq n) (hseq n).1 ha).continuous.comp
             continuous_fst_parabolicPoint) n)
-  have hDbarMeas : ∀ n, Measurable (Dbar n) := by
-    intro n
-    simpa [Dbar, lerayLimitPiecewise] using
-      (lerayLimit_piecewise_gradient_measurable P hPmeas D (by
-        intro n
-        apply continuousOn_pi.mpr
-        intro i
-        apply continuousOn_pi.mpr
-        intro j
-        simpa [D, U, P] using (hData n).2.2.1 i j) n)
+  have hDbarMeas : ∀ n, Measurable (Dbar n) :=
+    lerayLimit_piecewise_gradient_measurable P hPmeas D (fun n =>
+      continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j => (hData n).2.2.1 i j)
   have hweakGrad := lerayLimit_piecewise_velocity_hasWeakGradient P U Ubar Dbar
     (by intro n i; exact (hregularised a ha (εseq n) (hseq n).1).2.2.2.2.2.2.2.1 i)
-    (by intro t ht x; exact hPositive x t ht)
-    (by intro n x t ht; exact hUpos n x t ht)
-    (by intro n x t ht i j; simpa [D] using hDpos n x t ht i j)
+    (fun t ht x => hPositive x t ht) hUpos hDpos
   have hsliceBound := lerayLimit_piecewise_vector_slice_bound U Ubar A
-    (by intro n x t ht; exact hUpos n x t ht)
-    (by intro n t ht; exact (hData n).1 t ht)
-    (by intro n t ht; exact (hEnergy n).1 t ht)
-  have hsliceIntegralBound := lerayLimit_piecewise_slice_lintegral_bound U Ubar A B (by rfl)
-    (by intro n x t ht; exact hUpos n x t ht)
-    (by intro n t ht; exact (hData n).1 t ht)
-    hsliceBound
+    hUpos (fun n => (hData n).1) (fun n => (hEnergy n).1)
+  have hsliceIntegralBound := lerayLimit_piecewise_slice_lintegral_bound U Ubar A B rfl
+    hUpos (fun n => (hData n).1) hsliceBound
   have hbound := lerayLimit_piecewise_compact_slice_bound Ubar B hBtop hsliceIntegralBound
   have hgradBound := lerayLimit_piecewise_compact_gradient_bound Ubar Dbar B hBtop
-    (by intro n; exact (hEnergy n).2.2)
-  have hmod := lerayLimit_piecewise_pairing_modulus U Ubar
-    (by intro n x t ht; exact hUpos n x t ht)
+    (fun n => (hEnergy n).2.2)
+  have hmod := lerayLimit_piecewise_pairing_modulus U Ubar hUpos
     (hregEquicontinuity a ha εseq hseq)
   let : IsOpen (Set.univ : Set Vec3) := isOpen_univ
   let : IsOpen (Ioi (0 : ℝ)) := isOpen_Ioi

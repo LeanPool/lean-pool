@@ -31,9 +31,9 @@ def regularizedGlobalMildCurveShiftPath
     (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε)
     (b₀ : RealVectorL2) (hbJ : RegularizedMildJData b₀)
     (a T : ℝ) : C(RegularizedMildTimeInterval T, RealVectorL2) :=
-  ⟨fun q => regularizedGlobalMildCurve ρ ε hε b₀ hbJ (a + q.1),
+  ⟨fun q => regularizedGlobalMildCurve ρ ε hε b₀ hbJ (a + q.val),
     (regularizedGlobalMildCurve_continuous ρ ε hε b₀ hbJ).comp
-      (continuous_const.add continuous_subtype_val)⟩
+      (continuous_const.add continuous_subtypeVal)⟩
 
 end CKN.Leray
 

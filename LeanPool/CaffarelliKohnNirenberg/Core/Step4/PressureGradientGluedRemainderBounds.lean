@@ -86,6 +86,7 @@ theorem glued_supported_source_slice_memLp
       (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hN.ne)
   have hfin := ae_lt_top' (hslice.1.pow_const (6/5 : ℝ)) (hslice.2.trans_lt hmass).ne
   filter_upwards [hfin] with t ht
+  apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
   exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num : (0 : ℝ) < 6/5)).mp ht
 
 end CKN.Core.Step4

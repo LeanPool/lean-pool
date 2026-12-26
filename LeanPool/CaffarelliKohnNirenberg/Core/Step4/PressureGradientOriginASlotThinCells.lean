@@ -254,8 +254,8 @@ theorem originASlot_clipped_cell_of_thin_cells
     have hcellsmall : 2 * a ≤ r := by rw [ha]; linarith only [hsplit]
     set V : {k : (Fin 3 → ℤ) × ℤ // k ∈ originASlotThinCoverBox} → Set ParabolicPoint :=
       fun k => parabolicCylinder
-        (originASlotShiftedCentre R₁ (originLatticeCentre a k.1) a).1
-        (originASlotShiftedCentre R₁ (originLatticeCentre a k.1) a).2 (2 * a) ∩
+        (originASlotShiftedCentre R₁ (originLatticeCentre a k.val) a).1
+        (originASlotShiftedCentre R₁ (originLatticeCentre a k.val) a).2 (2 * a) ∩
         parabolicCylinder (0 : Vec3) 0 R₁ with hV
     have hcover : parabolicCylinder (0 : Vec3) 0 R₁ ⊆ ⋃ k, V k := by
       intro w hw
@@ -267,14 +267,14 @@ theorem originASlot_clipped_cell_of_thin_cells
           originKPAffineASlot q Cbase ε KU KD * ENNReal.ofReal
             (r ^ (5 * (1 - (6 / 5 : ℝ) / min ((1 / τ + 8 / 25)⁻¹) q))) := by
       intro k
-      have hcentre := originASlotShiftedCentre_mem hR₁ (originLatticeCentre a k.1) a
+      have hcentre := originASlotShiftedCentre_mem hR₁ (originLatticeCentre a k.val) a
       calc
         (∫⁻ w in V k, ENNReal.ofReal |Dp w i| ^ (6 / 5 : ℝ))
             ≤ originKPAffineASlot q Cbase ε KU KD * ENNReal.ofReal
                 ((2 * a) ^ (5 * (1 - (6 / 5 : ℝ) / min ((1 / τ + 8 / 25)⁻¹) q))) := by
               rw [hV, ← key
-                (originASlotShiftedCentre R₁ (originLatticeCentre a k.1) a).1
-                (originASlotShiftedCentre R₁ (originLatticeCentre a k.1) a).2 (2 * a)]
+                (originASlotShiftedCentre R₁ (originLatticeCentre a k.val) a).1
+                (originASlotShiftedCentre R₁ (originLatticeCentre a k.val) a).2 (2 * a)]
               exact hmargin _ (subset_closure hcentre) (2 * a)
                 (by linarith only [hapos]) hmarginfit
         _ ≤ originKPAffineASlot q Cbase ε KU KD * ENNReal.ofReal

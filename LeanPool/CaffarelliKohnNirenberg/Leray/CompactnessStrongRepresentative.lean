@@ -58,20 +58,20 @@ theorem strong_l2_to_compactnessMollifiedLimit_on_exhaustion
       (∀ x, χ j x ∈ Icc (0 : ℝ) 1) ∧ ∀ x ∈ K j, χ j x = 1)
     (hJ : ∀ j, IsCompact (J j) ∧ J j ⊆ I)
     (hmem : ∀ n j (t : I), MemLp
-      (fun x => χ j x • WithLp.toLp 2 (u n (x,t.1)))
+      (fun x => χ j x • WithLp.toLp 2 (u n (x,t.val)))
       2 (volume : Measure Vec3))
     (σ : ℕ → ℕ) (V : ℕ → I → Lp L2Vec3 2 (volume : Measure Vec3))
     (hweak : ∀ j t x, Tendsto
       (fun k => inner ℝ ((hmem (σ k) j t).toLp
-        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x) atTop
+        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x) atTop
       (nhds (inner ℝ (V j t) x)))
     (hVcont : ∀ j x, Continuous (fun t => inner ℝ (V j t) x))
     (huniform : ∀ j (p : RationalCompactTimeWindow I) x ε, 0 < ε →
       ∀ᶠ k in atTop, ∀ t : RationalTimeSlice p,
         dist (inner ℝ ((hmem (σ k) j
-          ⟨t.1, p.property.2 t.property⟩).toLp
-          (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x)
-          (inner ℝ (V j ⟨t.1, p.property.2 t.property⟩) x) < ε) :
+          ⟨t.val, p.property.2 t.property⟩).toLp
+          (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x)
+          (inner ℝ (V j ⟨t.val, p.property.2 t.property⟩) x) < ε) :
     ∀ j, ∃ _hf : ∀ k, MemLp
       (fun z : Vec3 × ℝ => (WithLp.toLp 2 (u (σ k) z) : L2Vec3)) 2
       ((volume.restrict (K j)).prod (volume.restrict (J j))),

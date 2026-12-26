@@ -160,7 +160,7 @@ theorem re_inner_complexifyTensor_gradTestSchwartz (T : RealTensorL2) {g : Vec3 
     ← integral_re (L2.integrable_inner _ _)]
   refine integral_congr_ae ?_
   filter_upwards [complexifyTensorValue.coeFn_compLpL (p := 2) (μ := volume) T,
-    (gradTestSchwartz g hg hgc).coeFn_toLp 2 (volume : Measure L2Vec3)] with y h3 h4
+    (gradTestSchwartz g hg hgc).coeFn_toLp (p := 2) (by norm_num) volume] with y h3 h4
   rw [h3, h4, gradTestSchwartz_apply, RCLike.re_to_complex, inner_complexifyTensor_gradTest]
 
 /-- The transport pairing in frequency variables. -/
@@ -178,7 +178,7 @@ theorem integral_transport_eq_fourier (T : RealTensorL2) {g : Vec3 → Vec3}
     ← (Lp.fourierTransformₗᵢ L2Vec3 ComplexTensor3).inner_map_map, hΘLp, L2.inner_def,
     ← RCLike.re_to_complex, ← integral_re (L2.integrable_inner _ _)]
   refine integral_congr_ae ?_
-  filter_upwards [(𝓕 Θ).coeFn_toLp 2 (volume : Measure L2Vec3)] with ξ hξ
+  filter_upwards [(𝓕 Θ).coeFn_toLp (p := 2) (by norm_num) volume] with ξ hξ
   rw [hξ, hΘ, fourier_gradTestSchwartz, inner_sum_rowSlot]
   rfl
 

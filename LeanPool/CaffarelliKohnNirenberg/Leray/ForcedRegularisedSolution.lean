@@ -227,8 +227,8 @@ theorem forcedTruncSolution_norm_sq_le (ρ : RegMollifierProfile) (ε : ℝ) (h�
         (Eventually.of_forall (Ioc_subset_Ioc_right hτ.2))
     rw [hφs τ hτ]
     linarith only [hbal, hD, hint_le, hhT]
-  have hG := le_mul_exp_of_le_add_integral hφc hmain t t.2
-  rw [hφs t.1 t.2] at hG
+  have hG := le_mul_exp_of_le_add_integral hφc hmain t t.property
+  rw [hφs t.val t.property] at hG
   exact hG
 
 theorem forcedTensorCurve_eq_clamped (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0 < ε) {R : ℝ}
@@ -244,7 +244,7 @@ theorem forcedMildMap_eq_self_of_solution (ρ : RegMollifierProfile) (ε : ℝ) 
     (hH : ∀ T : ℝ, IntegrableOn (fun s => ‖h s‖) (Ioc 0 T)) {R : ℝ} (hR : 0 ≤ R)
     (T : ℝ) (hT : 0 ≤ T) (u : C(RegularizedMildTimeInterval T, RealVectorL2))
     (hu : ∀ t : RegularizedMildTimeInterval T, u t = forcedMildRHS b h
-      (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.1 t.2.1)
+      (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.val t.property.1)
     (hbound : ∀ t, ‖u t‖ ≤ R) :
     forcedMildMap ρ ε hε b hh hH hR T hT u = u := by
   ext1 t
@@ -258,7 +258,7 @@ theorem exists_forcedMildSolution (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0
     (T : ℝ) (hT : 0 ≤ T) :
     ∃ u : C(RegularizedMildTimeInterval T, RealVectorL2),
       (∀ t : RegularizedMildTimeInterval T, u t = forcedMildRHS b h
-        (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.1 t.2.1) ∧
+        (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.val t.property.1) ∧
       ∀ t, ‖u t‖ ^ 2 ≤ (‖b‖ ^ 2 + ∫ s in Ioc 0 T, ‖h s‖ ^ 2) * Real.exp T := by
   set E := (‖b‖ ^ 2 + ∫ s in Ioc 0 T, ‖h s‖ ^ 2) * Real.exp T with hEdef
   set R := Real.sqrt E + 1 with hRdef
@@ -270,7 +270,7 @@ theorem exists_forcedMildSolution (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0
   have hbound : ∀ t, ‖u t‖ ^ 2 ≤ E := by
     intro t
     refine (forcedTruncSolution_norm_sq_le ρ ε hε b hb hh hH2 hR T hT u hu t).trans ?_
-    exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 t.2.2) hA
+    exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 t.property.2) hA
   have hnorm : ∀ t, ‖u t‖ ≤ R := by
     intro t
     have h1 : ‖u t‖ ≤ Real.sqrt E := Real.le_sqrt_of_sq_le (hbound t)
@@ -285,9 +285,9 @@ theorem forcedMildSolution_unique (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0
     (hH : ∀ T : ℝ, IntegrableOn (fun s => ‖h s‖) (Ioc 0 T)) (T : ℝ) (hT : 0 ≤ T)
     (u u' : C(RegularizedMildTimeInterval T, RealVectorL2))
     (hu : ∀ t : RegularizedMildTimeInterval T, u t = forcedMildRHS b h
-      (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.1 t.2.1)
+      (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.val t.property.1)
     (hu' : ∀ t : RegularizedMildTimeInterval T, u' t = forcedMildRHS b h
-      (regularizedMildClampedTensorTrajectory ρ ε hε T hT u') t.1 t.2.1) :
+      (regularizedMildClampedTensorTrajectory ρ ε hε T hT u') t.val t.property.1) :
     u = u' := by
   set R := max ‖u‖ ‖u'‖ with hRdef
   have hR : 0 ≤ R := le_max_of_le_left (norm_nonneg _)
@@ -306,7 +306,7 @@ theorem forcedMildSolution_energy (ρ : RegMollifierProfile) (ε : ℝ) (hε : 0
     (hh : StronglyMeasurable h) (hH2 : ∀ T : ℝ, IntegrableOn (fun s => ‖h s‖ ^ 2) (Ioc 0 T))
     (T : ℝ) (hT : 0 ≤ T) (u : C(RegularizedMildTimeInterval T, RealVectorL2))
     (hu : ∀ t : RegularizedMildTimeInterval T, u t = forcedMildRHS b h
-      (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.1 t.2.1) :
+      (regularizedMildClampedTensorTrajectory ρ ε hε T hT u) t.val t.property.1) :
     ∃ v : ℝ → ComplexVectorL2,
       (∀ s (hs : s ∈ RegularizedMildTimeInterval T), realPartVectorL2 (v s) = u ⟨s, hs⟩) ∧
       (∀ᵐ s ∂(volume.restrict (Ioc 0 T)), MemLp (forcedFourierGradHat (v s)) 2 volume) ∧

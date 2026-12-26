@@ -31,16 +31,16 @@ theorem compactnessMollifiedLimit_ae_eq_weak_slice_on
     (hfixed : ∀ (t : I) x, x ∈ K → ∀ i : Fin 3,
       ∀ᶠ m : ℕ in atTop,
         limUnder atTop (fun k : ℕ =>
-          CKN.mollify (fun y : Vec3 => u (σ k) (y,t.1) i)
+          CKN.mollify (fun y : Vec3 => u (σ k) (y,t.val) i)
             (CKN.sliceRadius m) (CKN.sliceRadius_pos m) x) =
           CKN.mollify (fun y : Vec3 => V t y i)
             (CKN.sliceRadius m) (CKN.sliceRadius_pos m) x) :
     ∀ t : I, ∀ᵐ x ∂(volume.restrict K),
-      compactnessMollifiedLimit u σ (x,t.1) =
+      compactnessMollifiedLimit u σ (x,t.val) =
         fun i => V t x i := by
   intro t
   suffices hcoord : ∀ i : Fin 3, ∀ᵐ x ∂(volume.restrict K),
-      compactnessMollifiedLimit u σ (x,t.1) i = V t x i by
+      compactnessMollifiedLimit u σ (x,t.val) i = V t x i by
     filter_upwards [ae_all_iff.mpr hcoord] with x hx
     funext i
     exact hx i
@@ -57,12 +57,12 @@ theorem compactnessMollifiedLimit_ae_eq_weak_slice_on
   have hEq := hfixed t x hxK i
   have hpoint : Tendsto
       (fun m : ℕ => limUnder atTop (fun k : ℕ =>
-        CKN.mollify (fun y : Vec3 => u (σ k) (y,t.1) i)
+        CKN.mollify (fun y : Vec3 => u (σ k) (y,t.val) i)
           (CKN.sliceRadius m) (CKN.sliceRadius_pos m) x))
       atTop (nhds (V t x i)) :=
     Filter.Tendsto.congr' (hEq.mono fun m hm => hm.symm) hx
   change (limUnder atTop (fun m : ℕ => limUnder atTop (fun k : ℕ =>
-    CKN.mollify (fun y : Vec3 => u (σ k) (y,t.1) i)
+    CKN.mollify (fun y : Vec3 => u (σ k) (y,t.val) i)
       (CKN.sliceRadius m) (CKN.sliceRadius_pos m) x))) = V t x i
   exact hpoint.limUnder_eq
 

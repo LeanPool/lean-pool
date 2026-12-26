@@ -1533,17 +1533,11 @@ theorem pressure_source_measurable_on_cylinder
   obtain ⟨Ω', J, hbox, hball, htime⟩ :=
     pressure_box_geometry hsol hρ hsub
   have hdata := hsol.2.2.2.2.2.1 Ω' J hbox
-  have hu :=
-    hdata.1
-  have hp :=
-    hdata.2.2.1
-  have hf :=
-    hdata.2.2.2.1
-  have hST : spaceTimeSet Ω' T ⊆ spaceTimeSet Ω' J := by
-    intro w hw
-    exact ⟨hw.1, htime hw.2⟩
-  have hp' :=
-    hp.mono_measure (Measure.restrict_mono_set volume hST)
+  have hu := hdata.1
+  have hp := hdata.2.2.1
+  have hf := hdata.2.2.2.1
+  have hST : spaceTimeSet Ω' T ⊆ spaceTimeSet Ω' J := fun _ hw => ⟨hw.1, htime hw.2⟩
+  have hp' := hp.mono_measure (Measure.restrict_mono_set volume hST)
   have hcmeas (j : Fin 3) := @pressure_source_measurable_on_cylinder_hcmeas_1 u z ρ Ω' J hball
     htime hu j
   let cm : ℝ → Vec3 := fun s => fun j =>
@@ -1556,9 +1550,7 @@ theorem pressure_source_measurable_on_cylinder
   have hum : Measurable um := hu.measurable_mk
   have hpm : Measurable pm := hp.measurable_mk
   have hfm : Measurable fm := hf.measurable_mk
-  have hBT : B ×ˢ T ⊆ spaceTimeSet Ω' J := by
-    intro w hw
-    exact ⟨hball hw.1, htime hw.2⟩
+  have hBT : B ×ˢ T ⊆ spaceTimeSet Ω' J := fun _ hw => ⟨hball hw.1, htime hw.2⟩
   have huBT := @pressure_source_measurable_on_cylinder_huBT_1 u z ρ Ω' J hu hBT
   have hpBT := @pressure_source_measurable_on_cylinder_hpBT_2 p z ρ Ω' J hp hBT
   have hfBT := @pressure_source_measurable_on_cylinder_hfBT_3 f z ρ Ω' J hf hBT
@@ -1668,34 +1660,13 @@ theorem pressure_source_measurable_on_cylinder
   have hQ6 := @pressure_source_measurable_on_cylinder_hQ6_19 p z ρ η R6 hpot6
   have hQ7 := @pressure_source_measurable_on_cylinder_hQ7_20 f z ρ η R7 hpot7
   have hQ8 := @pressure_source_measurable_on_cylinder_hQ8_21 f z ρ η R8 hpot8
-  have hR8c : AEStronglyMeasurable R8
-      (volume.restrict (parabolicCylinder z.1 z.2 ρ)) :=
-    hR8.aestronglyMeasurable.restrict
   have hP7 := pressureP7_aestronglyMeasurable_on_cylinder hsol hρ hsub
-  have hP8 : AEStronglyMeasurable
-      (fun w : ParabolicPoint => pressureP8 η f w.2 w.1)
-      (volume.restrict (parabolicCylinder z.1 z.2 ρ)) := by
-    exact hR8c.congr hQ8.symm
-  have hP2 : AEStronglyMeasurable
-      (fun w : ParabolicPoint => pressureP2 η u c w.2 w.1)
-      (volume.restrict (parabolicCylinder z.1 z.2 ρ)) := by
-    exact hR2.aestronglyMeasurable.restrict.congr hQ2.symm
-  have hP3 : AEStronglyMeasurable
-      (fun w : ParabolicPoint => pressureP3 η u c w.2 w.1)
-      (volume.restrict (parabolicCylinder z.1 z.2 ρ)) := by
-    exact hR3.aestronglyMeasurable.restrict.congr hQ3.symm
-  have hP4 : AEStronglyMeasurable
-      (fun w : ParabolicPoint => pressureP4 η u c w.2 w.1)
-      (volume.restrict (parabolicCylinder z.1 z.2 ρ)) := by
-    exact hR4.aestronglyMeasurable.restrict.congr hQ4.symm
-  have hP5 : AEStronglyMeasurable
-      (fun w : ParabolicPoint => pressureP5 η p w.2 w.1)
-      (volume.restrict (parabolicCylinder z.1 z.2 ρ)) := by
-    exact hR5.aestronglyMeasurable.restrict.congr hQ5.symm
-  have hP6 : AEStronglyMeasurable
-      (fun w : ParabolicPoint => pressureP6 η p w.2 w.1)
-      (volume.restrict (parabolicCylinder z.1 z.2 ρ)) := by
-    exact hR6.aestronglyMeasurable.restrict.congr hQ6.symm
+  have hP8 := hR8.aestronglyMeasurable.restrict.congr hQ8.symm
+  have hP2 := hR2.aestronglyMeasurable.restrict.congr hQ2.symm
+  have hP3 := hR3.aestronglyMeasurable.restrict.congr hQ3.symm
+  have hP4 := hR4.aestronglyMeasurable.restrict.congr hQ4.symm
+  have hP5 := hR5.aestronglyMeasurable.restrict.congr hQ5.symm
+  have hP6 := hR6.aestronglyMeasurable.restrict.congr hQ6.symm
   let R1 : ParabolicPoint → ℝ := fun w =>
     η w.1 * pm (w.1, w.2) -
       (R2 w + R3 w + R4 w + R5 w + R6 w + R7 w + R8 w)
@@ -1705,10 +1676,7 @@ theorem pressure_source_measurable_on_cylinder
   have hpQ := @pressure_source_measurable_on_cylinder_hpQ_19 p z ρ Ω' J hp hpBT
   have hP1ae := @pressure_source_measurable_on_cylinder_hP1ae_20 u p f z ρ hρ Ω' J hu hp hf hp'
     hcmeas hQ2 hQ3 hQ4 hQ5 hQ6 hQ7 hQ8 hpQ
-  have hP1 : AEStronglyMeasurable
-      (fun w : ParabolicPoint => pressureP1 η u c p f w.2 w.1)
-      (volume.restrict (parabolicCylinder z.1 z.2 ρ)) := by
-    exact hR1.aestronglyMeasurable.restrict.congr hP1ae.symm
+  have hP1 := hR1.aestronglyMeasurable.restrict.congr hP1ae.symm
   refine ⟨B, T, η, c, rfl, rfl, rfl, ?_, hP1, hP2, hP3, hP4, hP5, hP6,
     hP7, hP8⟩
   intro s

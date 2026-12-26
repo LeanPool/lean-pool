@@ -593,7 +593,8 @@ theorem sobolevPoincare_L6_ball_weak_inner
     simpa [w, sub_eq_add_neg] using
       (tendsto_eLpNorm_sub_zero_mollify (p := (2 : ENNReal)) (by norm_num)
         ENNReal.coe_ne_top (hgExt i) hε_tendsto hε_pos)
-  have hgradLocal (i : Fin 3) := @sobolevPoincare_L6_ball_weak_inner_hgradLocal_4 x₀ r s u hBmeas hBsubK hKsubU hε_pos hgradGlobal i
+  have hgradLocal (i : Fin 3) := @sobolevPoincare_L6_ball_weak_inner_hgradLocal_4 x₀ r s u hBmeas
+    hBsubK hKsubU hε_pos hgradGlobal i
   have hWerr := @sobolevPoincare_L6_ball_weak_inner_hWerr_5 x₀ r s u hε_pos hWmem hGmem hgradLocal
   have hDerr : Tendsto
       (fun n => eLpNorm (fun x => D n x - u.grad x) 2 μB)

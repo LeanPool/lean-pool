@@ -61,17 +61,17 @@ theorem regularisedBesselLinearLocalFixedPoint_norm_le_twice
       (fun w : C(RegularizedMildTimeInterval T,
         BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * k : ℕ) : ℝ) 2) => w t) hfix
     have hHeat := regularisedBesselHeat_norm_le
-      ((2 * k : ℕ) : ℝ) t.1 t.2.1 b
+      ((2 * k : ℕ) : ℝ) t.val t.property.1 b
     have hInt := regularisedBesselShiftedStokesIntegral_norm_le
-      k F C hFC hC T t.1 hT
+      k F C hFC hC T t.val hT
     rw [← hfixAt, regularisedBesselLinearLocalMap_apply]
     calc
-      ‖regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.1 t.2.1 b -
+      ‖regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.val t.property.1 b -
         ∫ τ in (0 : ℝ)..T,
-          regularisedBesselShiftedStokesIntegrand k F t.1 τ‖ ≤
-          ‖regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.1 t.2.1 b‖ +
+          regularisedBesselShiftedStokesIntegrand k F t.val τ‖ ≤
+          ‖regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.val t.property.1 b‖ +
             ‖∫ τ in (0 : ℝ)..T,
-              regularisedBesselShiftedStokesIntegrand k F t.1 τ‖ :=
+              regularisedBesselShiftedStokesIntegrand k F t.val τ‖ :=
         norm_sub_le _ _
       _ ≤ ‖b‖ + 2 * (C / Real.sqrt (2 * Real.exp 1)) * Real.sqrt T :=
         add_le_add hHeat hInt

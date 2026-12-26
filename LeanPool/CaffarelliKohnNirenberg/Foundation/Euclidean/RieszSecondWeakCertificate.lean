@@ -46,13 +46,13 @@ lemma rieszSecond_concrete_bad_bridge
     (hL2 : RieszSecondL2Input i j) (D : CZDecomposition F level)
     (hF₂ : MemLp F (2 : ℝ≥0∞) volume) :
     ∀ Q : {Q // Q ∈ D.cubes},
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |rieszSecondL2MeasurableOperator hL2
-          (MemLp.toLp (dyadicBadPart F Q.1)
+          (MemLp.toLp (dyadicBadPart F Q.val)
             (dyadic_bad_part_memLp_two D hF₂ Q)) x|) ≤
       ENNReal.ofReal (64 * Real.pi * rieszSecondKernelC₂) *
-        ∫⁻ y in dyadicCubeSet Q.1,
-          ENNReal.ofReal |dyadicBadPart F Q.1 y| := by
+        ∫⁻ y in dyadicCubeSet Q.val,
+          ENNReal.ofReal |dyadicBadPart F Q.val y| := by
   intro Q
   have hExterior : ∀ {b : Vec3 → ℝ} (hb₂ : MemLp b (2 : ℝ≥0∞) volume)
       {A U : Set Vec3}, IsOpen U → (∀ y ∉ A, b y = 0)
@@ -72,20 +72,20 @@ lemma rieszSecond_concrete_bad_additivity
     (hL2 : RieszSecondL2Input i j) (D : CZDecomposition F level)
     (hF : Integrable F volume) (hF₂ : MemLp F (2 : ℝ≥0∞) volume) :
     (∀ᵐ x ∂(volume.restrict
-      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
       (rieszSecondL2MeasurableOperator hL2 (MemLp.toLp F hF₂) x -
         rieszSecondL2MeasurableOperator hL2
           (MemLp.toLp (dyadicGoodPart F D.cubes)
             (dyadic_good_part_memLp_two D hF₂)) x) =
         (tsum (fun Q : {Q // Q ∈ D.cubes} =>
           rieszSecondL2MeasurableOperator hL2
-            (MemLp.toLp (dyadicBadPart F Q.1)
+            (MemLp.toLp (dyadicBadPart F Q.val)
               (dyadic_bad_part_memLp_two D hF₂ Q)) x))) ∧
     (∀ᵐ x ∂(volume.restrict
-      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
       Summable (fun Q : {Q // Q ∈ D.cubes} =>
         |rieszSecondL2MeasurableOperator hL2
-          (MemLp.toLp (dyadicBadPart F Q.1)
+          (MemLp.toLp (dyadicBadPart F Q.val)
             (dyadic_bad_part_memLp_two D hF₂ Q)) x|)) := by
   exact rieszSecond_countable_bad_additivity hL2 D hF hF₂
     ENNReal.ofReal_ne_top (rieszSecond_concrete_bad_bridge hL2 D hF₂)
@@ -104,7 +104,7 @@ def rieszSecondL2CzCertificate
   have hbridge := rieszSecond_concrete_bad_bridge hL2 D hF₂
   let Tbad : {Q // Q ∈ D.cubes} → Vec3 → ℝ := fun Q =>
     rieszSecondL2MeasurableOperator hL2
-      (MemLp.toLp (dyadicBadPart F Q.1)
+      (MemLp.toLp (dyadicBadPart F Q.val)
         (dyadic_bad_part_memLp_two D hF₂ Q))
   refine ⟨Tbad, ?_, ?_, ?_⟩
   · simpa only [Tbad] using hEq

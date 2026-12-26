@@ -198,7 +198,7 @@ theorem forcedRegularised (ρ : RegMollifierProfile) :
       (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
         Continuous (fun t : Set.Ici (0 : ℝ) =>
           CKN.Leray.realVectorL2OfCoordinateFunction
-            (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+            (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
         (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
           CKN.Leray.regUniformMollifiedInitial ρ ε hε a ∧
         ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧
@@ -247,8 +247,8 @@ theorem forcedRegularised (ρ : RegMollifierProfile) :
     fun t ht => forcedRegRep_weakDivFree ρ ε hε ha hf ht⟩, forcedRegRep_weakGradient ρ ε hε ha hf,
     fun T hT => ⟨?_, ?_⟩, fun t _ => forcedRegRep_pressureSlice ρ ε hε ha hf t,
     fun t ht => forcedRegRep_energyClause ρ ε hε ha hf ht⟩
-  · exact ((continuous_forcedRegCurve ρ ε hε ha hf).comp continuous_subtype_val).congr
-      fun t => (forcedRegRep_class ρ ε hε ha hf t.1).symm
+  · exact ((continuous_forcedRegCurve ρ ε hε ha hf).comp continuous_subtypeVal).congr
+      fun t => (forcedRegRep_class ρ ε hε ha hf t.val).symm
   · obtain ⟨D, hdis, -, -⟩ := forcedRegRep_energy ρ ε hε ha hf hT.le
     exact memLp_slab_of_prod (memLp_forcedMollifiedGrad_prod
       (forcedRegRep_stronglyMeasurable ρ ε hε ha hf)

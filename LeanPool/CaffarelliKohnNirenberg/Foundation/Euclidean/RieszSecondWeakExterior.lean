@@ -117,39 +117,39 @@ theorem rieszSecond_exterior_operator_bad_bridge
       → rieszSecondL2MeasurableOperator hL2 (MemLp.toLp b hb₂) =ᵐ[volume.restrict U]
         (fun x => ∫ y, rieszSecondPressureKernel i j (x - y) * b y))
     (hkernelBridge : ∀ Q : {Q // Q ∈ D.cubes},
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |∫ y,
-          rieszSecondPressureKernel i j (x - y) * dyadicBadPart F Q.1 y|) ≤
-        C_H * ∫⁻ y in dyadicCubeSet Q.1,
-          ENNReal.ofReal |dyadicBadPart F Q.1 y|) :
+          rieszSecondPressureKernel i j (x - y) * dyadicBadPart F Q.val y|) ≤
+        C_H * ∫⁻ y in dyadicCubeSet Q.val,
+          ENNReal.ofReal |dyadicBadPart F Q.val y|) :
     ∀ Q : {Q // Q ∈ D.cubes},
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |rieszSecondL2MeasurableOperator hL2
-          (MemLp.toLp (dyadicBadPart F Q.1)
+          (MemLp.toLp (dyadicBadPart F Q.val)
             (dyadic_bad_part_memLp_two D hF₂ Q)) x|) ≤
-        C_H * ∫⁻ y in dyadicCubeSet Q.1,
-          ENNReal.ofReal |dyadicBadPart F Q.1 y| := by
+        C_H * ∫⁻ y in dyadicCubeSet Q.val,
+          ENNReal.ofReal |dyadicBadPart F Q.val y| := by
   intro Q
-  let b : Vec3 → ℝ := dyadicBadPart F Q.1
-  let δ : ℝ := Real.sqrt 3 * (dyadicScale Q.1.scale / 2)
+  let b : Vec3 → ℝ := dyadicBadPart F Q.val
+  let δ : ℝ := Real.sqrt 3 * (dyadicScale Q.val.scale / 2)
   have hδ : 0 < δ := by
     dsimp [δ]
     exact mul_pos (Real.sqrt_pos.2 (by norm_num))
       (div_pos (dyadicScale_pos _) (by norm_num))
-  have hsep : ∀ x ∈ (rieszSecondCubeStar Q.1)ᶜ,
-      ∀ y ∈ dyadicCubeSet Q.1,
+  have hsep : ∀ x ∈ (rieszSecondCubeStar Q.val)ᶜ,
+      ∀ y ∈ dyadicCubeSet Q.val,
         δ ≤ vec3EuclideanNorm (x - y) := by
     intro x hx y hy
     simpa [δ] using cube_star_sep_for_exterior hx y hy
   have hrep := hExterior (b := b)
     (dyadic_bad_part_memLp_two D hF₂ Q)
-    (star_open_complement Q.1)
+    (star_open_complement Q.val)
     (fun y hy => Set.indicator_of_notMem hy _)
-    (cube_bounded_for_exterior Q.1) hδ hsep
-  have heq : (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+    (cube_bounded_for_exterior Q.val) hδ hsep
+  have heq : (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
       ENNReal.ofReal |rieszSecondL2MeasurableOperator hL2
         (MemLp.toLp b (dyadic_bad_part_memLp_two D hF₂ Q)) x|) =
-      ∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+      ∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |∫ y, rieszSecondPressureKernel i j (x - y) * b y| := by
     apply lintegral_congr_ae
     filter_upwards [hrep] with x hx

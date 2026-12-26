@@ -41,7 +41,7 @@ private theorem norm_le_sum_abs (v : Vec3) : ‖v‖ ≤ ∑ i : Fin 3, |v i| :=
   have hs : Finset.univ.sup (fun i : Fin 3 => ‖v i‖₊) ≤ ∑ i : Fin 3, ‖v i‖₊ := by
     apply Finset.sup_le
     intro i _
-    exact Finset.single_le_sum (fun j _ => (‖v j‖₊).2) (Finset.mem_univ i)
+    exact Finset.single_le_sum (fun j _ => (‖v j‖₊).val_nonneg) (Finset.mem_univ i)
   exact_mod_cast hs
 
 private theorem eLpNorm_le_sum_components {D : Vec3 → Vec3} {p : ℝ≥0∞}
@@ -114,7 +114,8 @@ theorem exists_weak_pressure_gradient_of_extension
       _ ≤ _ := mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hconst) (by positivity)
   have hCCZ : 0 ≤ C_CZ := (mul_nonneg (by norm_num) hCcomp).trans hconst
   have hDmem : MemLp D (ENNReal.ofReal (6 / 5 : ℝ)) volume :=
-    hDN.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hG.eLpNorm_lt_top)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+      (hDN.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hG.eLpNorm_lt_top))
   refine ⟨D, hDmem, ?_, hDN⟩
   intro j ψ hψ hψc
   rw [hpair i j G hG hGc ψ hψ hψc]

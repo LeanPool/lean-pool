@@ -82,27 +82,27 @@ theorem regularisedComplexShiftedStokesIntegrand_intervalIntegrable
       (regularisedComplexShiftedStokesIntegrand F t) := by
     have hposCont : Continuous
         (fun q : {x : ℝ // x ∈ Set.Ioi (0 : ℝ)} =>
-          stokesL2Operator (Set.mem_Ioi.mp q.2) (F (t - q))) := by
+          stokesL2Operator (Set.mem_Ioi.mp q.property) (F (t - q))) := by
       rw [continuous_iff_continuousAt]
       intro q
       let posTime : {x : ℝ // x ∈ Set.Ioi (0 : ℝ)} → {x : ℝ // 0 < x} :=
-        fun r => ⟨r, Set.mem_Ioi.mp r.2⟩
+        fun r => ⟨r, Set.mem_Ioi.mp r.property⟩
       have hposTime : Continuous posTime :=
-        continuous_subtype_val.subtype_mk (fun r => Set.mem_Ioi.mp r.2)
+        continuous_subtypeVal.subtype_mk (fun r => Set.mem_Ioi.mp r.property)
       have hG : ContinuousAt
           (fun r : {x : ℝ // 0 < x} => F (t - r)) (posTime q) := by
         exact hF.continuousAt.comp
-          ((continuous_const.sub continuous_subtype_val).continuousAt)
+          ((continuous_const.sub continuous_subtypeVal).continuousAt)
       have ht : Tendsto posTime (𝓝 q) (𝓝 (posTime q)) :=
         hposTime.continuousAt.tendsto
       have hjoint := stokesL2Operator_continuousAt_apply
-        (Set.mem_Ioi.mp q.2) (fun r => r) tendsto_id
+        (Set.mem_Ioi.mp q.property) (fun r => r) tendsto_id
         (fun r => F (t - r)) hG
       change Tendsto
         (fun x : {x : ℝ // x ∈ Set.Ioi (0 : ℝ)} =>
-          stokesL2Operator (Set.mem_Ioi.mp x.2) (F (t - x)))
+          stokesL2Operator (Set.mem_Ioi.mp x.property) (F (t - x)))
         (𝓝 q)
-        (𝓝 (stokesL2Operator (Set.mem_Ioi.mp q.2) (F (t - q))) )
+        (𝓝 (stokesL2Operator (Set.mem_Ioi.mp q.property) (F (t - q))) )
       exact hjoint.comp ht
     have hbase : ContinuousOn
         (fun τ : ℝ => if hτ : 0 < τ then
@@ -117,9 +117,9 @@ theorem regularisedComplexShiftedStokesIntegrand_intervalIntegrable
             (fun τ : ℝ => if hτ : 0 < τ then
               stokesL2Operator hτ (F (t - τ)) else 0) =
             (fun q : {x : ℝ // x ∈ Set.Ioi (0 : ℝ)} =>
-              stokesL2Operator (Set.mem_Ioi.mp q.2) (F (t - q))) := by
+              stokesL2Operator (Set.mem_Ioi.mp q.property) (F (t - q))) := by
           funext q
-          have hq : 0 < (q : ℝ) := Set.mem_Ioi.mp q.2
+          have hq : 0 < (q : ℝ) := Set.mem_Ioi.mp q.property
           simp [Set.domRestrict, hq]
         rw [hEq]
         exact hposCont

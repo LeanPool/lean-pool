@@ -210,16 +210,16 @@ theorem regularizedMildLocalMap_sub_norm_le
     intro t
     rw [regularizedMildLocalMap_eq_shifted, regularizedMildLocalMap_eq_shifted]
     have hcancel :
-        (realHeatOperator t.1 t.2.1 b -
-          ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.1 τ) -
-        (realHeatOperator t.1 t.2.1 b -
-          ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand G t.1 τ) =
-          -((∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.1 τ) -
-            ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand G t.1 τ) := by
+        (realHeatOperator t.val t.property.1 b -
+          ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.val τ) -
+        (realHeatOperator t.val t.property.1 b -
+          ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand G t.val τ) =
+          -((∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.val τ) -
+            ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand G t.val τ) := by
       abel
     rw [hcancel, norm_neg, ← hFGintegral]
     exact (mildShiftedStokesIntegral_norm_le (fun s => F s - G s)
-      D hFGC hD T t.1 hT).trans_eq
+      D hFGC hD T t.val hT).trans_eq
         (regularizedMildContractionAbelBalance ρ ε hε b ‖u - v‖)
   apply (regularizedMildTrajectory_norm_le_iff T
     (regularizedMildLocalMap ρ ε hε b T hT u -
@@ -314,16 +314,16 @@ theorem regularizedMildLocalFixedPoint
             (2 * M) hR (by simpa [M, regularizedMildLocalM] using fun q => (hu q).2)
       have hK : 0 ≤ regularizedMildMollifierConstant ρ ε := ENNReal.toReal_nonneg
       have hC : 0 ≤ C := mul_nonneg hK (sq_nonneg (2 * M))
-      have hI := mildShiftedStokesIntegral_norm_le F C hFC hC T t.1 hT
-      have hheat := realHeatOperator_norm_le t.1 t.2.1 b
+      have hI := mildShiftedStokesIntegral_norm_le F C hFC hC T t.val hT
+      have hheat := realHeatOperator_norm_le t.val t.property.1 b
       have hAbel := regularizedMildBallAbelBalance ρ ε hε b
       have hnorm : ‖f u t‖ ≤ ‖b‖ + M / 2 := by
         rw [regularizedMildLocalMap_eq_shifted]
         calc
-          ‖realHeatOperator t.1 t.2.1 b -
-              ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.1 τ‖ ≤
-            ‖realHeatOperator t.1 t.2.1 b‖ +
-              ‖∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.1 τ‖ := norm_sub_le _ _
+          ‖realHeatOperator t.val t.property.1 b -
+              ∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.val τ‖ ≤
+            ‖realHeatOperator t.val t.property.1 b‖ +
+              ‖∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.val τ‖ := norm_sub_le _ _
           _ ≤ ‖b‖ + M / 2 := by
             exact add_le_add hheat (hI.trans_eq hAbel)
       have hMb : ‖b‖ + M / 2 ≤ 2 * M := by
@@ -344,11 +344,11 @@ theorem regularizedMildLocalFixedPoint
     exact_mod_cast (by norm_num : (1 / 2 : ℝ) < 1)
   have hLipschitz (u v : S) :
       dist (f u) (f v) ≤ κ * dist u v := by
-    change dist (f u.1) (f v.1) ≤ κ * dist u.1 v.1
+    change dist (f u.val) (f v.val) ≤ κ * dist u.val v.val
     rw [dist_eq_norm, dist_eq_norm]
-    have hlip := regularizedMildLocalMap_sub_norm_le ρ ε hε b u.1 v.1
-      (fun t => (u.2 t).2) (fun t => (v.2 t).2)
-    change ‖f u.1 - f v.1‖ ≤ (1 / 2 : ℝ) * ‖u.1 - v.1‖ at hlip
+    have hlip := regularizedMildLocalMap_sub_norm_le ρ ε hε b u.val v.val
+      (fun t => (u.property t).2) (fun t => (v.property t).2)
+    change ‖f u.val - f v.val‖ ≤ (1 / 2 : ℝ) * ‖u.val - v.val‖ at hlip
     exact hlip
   have hlip : LipschitzWith κ (hmap.restrict f S S) :=
     LipschitzWith.of_dist_le_mul fun u v => by

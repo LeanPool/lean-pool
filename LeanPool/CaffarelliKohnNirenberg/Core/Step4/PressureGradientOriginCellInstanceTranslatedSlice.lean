@@ -179,17 +179,17 @@ theorem ae_on_interval_of_fixed_windows
       ∀ᵐ s ∂volume.restrict (Ioc (t - d) t), P s) :
     ∀ᵐ s ∂volume.restrict I, P s := by
   let T := {t : ℝ // Icc (t - d) t ⊆ I}
-  let U : T → Set ℝ := fun t => Ioo (t.1 - d) t.1
+  let U : T → Set ℝ := fun t => Ioo (t.val - d) t.val
   have hcover : (⋃ t : T, U t) = I := by
     apply Subset.antisymm
-    · exact iUnion_subset (fun t => Ioo_subset_Icc_self.trans t.2)
+    · exact iUnion_subset (fun t => Ioo_subset_Icc_self.trans t.property)
     · intro s hs
       obtain ⟨t, ht, hst⟩ := exists_fixed_window hIo hIc hunit hd hd1 hs
       exact mem_iUnion.mpr ⟨⟨t, ht⟩, hst⟩
   obtain ⟨S, hSc, hS⟩ := TopologicalSpace.isOpen_iUnion_countable U (fun _ => isOpen_Ioo)
   rw [← hcover, ← hS, ae_restrict_biUnion_iff U hSc]
   intro t _ht
-  exact ae_restrict_of_ae_restrict_of_subset Ioo_subset_Ioc_self (hwindow t.1 t.2)
+  exact ae_restrict_of_ae_restrict_of_subset Ioo_subset_Ioc_self (hwindow t.val t.property)
 
 /-- The complete fixed-origin slice estimate holds on almost every time of
 the entire solution interval; unit-time containment and compact spatial
@@ -311,17 +311,17 @@ private theorem fixed_spatial_cover {R : ℝ} (hR : 0 < R) (hR34 : R < 3 / 4) :
   classical
   let K := closure (vec3Ball (0 : Vec3) R)
   have hc : IsCompact K := isCompact_closure_vec3Ball hR
-  have hcover : K ⊆ ⋃ x : K, vec3Ball x.1 (1 / 16) := by
+  have hcover : K ⊆ ⋃ x : K, vec3Ball x.val (1 / 16) := by
     intro y hy
     refine mem_iUnion.mpr ⟨⟨y, hy⟩, ?_⟩
     simp only [mem_vec3Ball, sub_self, vec3EuclideanNorm_zero]
     norm_num
   obtain ⟨S, hS⟩ := hc.elim_finite_subcover
-    (fun x : K => vec3Ball x.1 (1 / 16)) (fun _ => isOpen_vec3Ball _ _) hcover
-  let x : Fin S.card → Vec3 := fun j => (S.equivFin.symm j).1.1
+    (fun x : K => vec3Ball x.val (1 / 16)) (fun _ => isOpen_vec3Ball _ _) hcover
+  let x : Fin S.card → Vec3 := fun j => (S.equivFin.symm j).val.val
   refine ⟨S.card, x, ?_, ?_⟩
   · intro j y hy
-    have hx : x j ∈ closure (vec3Ball (0 : Vec3) R) := (S.equivFin.symm j).1.2
+    have hx : x j ∈ closure (vec3Ball (0 : Vec3) R) := (S.equivFin.symm j).val.property
     rw [closure_vec3Ball hR] at hx
     have hx' : vec3EuclideanNorm (x j - 0) ≤ R := hx
     rw [closure_vec3Ball (by norm_num : (0 : ℝ) < 1 / 8)] at hy

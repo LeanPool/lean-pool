@@ -564,7 +564,7 @@ theorem regularisedR3Final_core
       MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hL2Continuous : Continuous (fun t : Set.Icc (0 : ℝ) T =>
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)))
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)))
     (hDivFree : ∀ t : ℝ, t ∈ Set.Icc 0 T →
       CKN.IsWeakDivFreeL2 (fun x : Vec3 => u (x, t)))
     (hMild : ∀ t : ℝ, (ht : t ∈ Set.Icc 0 T) →
@@ -673,36 +673,18 @@ theorem regularisedR3Final_core
   let Dp (i : Fin 3) : Vec3 × ℝ → ℝ := fun z =>
     spatialPartial (fun y => P y) i z
   let Ui (i : Fin 3) : Vec3 × ℝ → ℝ := fun z => u z i
-  have hUiCont (i : Fin 3) : ContinuousOn (Ui i) S := by
-    simpa [Ui, S, CKN.spaceTimeSet] using
-      regUniform_continuousOn_pullback
-        (S := spaceTimeSet (Set.univ : Set Vec3) (Set.Ioc 0 T))
-        (Sprod := S) (hUcontinuous i) hSsymm
-  have hDCont (i j : Fin 3) : ContinuousOn (D i j) S := by
-    simpa [D, S, CKN.spaceTimeSet] using
-      regUniform_continuousOn_pullback
-        (S := spaceTimeSet (Set.univ : Set Vec3) (Set.Ioc 0 T))
-        (Sprod := S) (hDcontinuous i j) hSsymm
-  have hDDCont (i j k : Fin 3) : ContinuousOn (DD i j k) S := by
-    simpa [DD, S, CKN.spaceTimeSet] using
-      regUniform_continuousOn_pullback
-        (S := spaceTimeSet (Set.univ : Set Vec3) (Set.Ioc 0 T))
-        (Sprod := S) (hDDcontinuous i j k) hSsymm
-  have hDtCont (i : Fin 3) : ContinuousOn (Dt i) S := by
-    simpa [Dt, S, CKN.spaceTimeSet] using
-      regUniform_continuousOn_pullback
-        (S := spaceTimeSet (Set.univ : Set Vec3) (Set.Ioc 0 T))
-        (Sprod := S) (hDtcontinuous i) hSsymm
-  have hPCont : ContinuousOn (fun z : Vec3 × ℝ => P z) S := by
-    simpa [P, S, CKN.spaceTimeSet] using
-      regUniform_continuousOn_pullback
-        (S := spaceTimeSet (Set.univ : Set Vec3) (Set.Ioc 0 T))
-        (Sprod := S) hPcontinuous hSsymm
-  have hDpCont (i : Fin 3) : ContinuousOn (Dp i) S := by
-    simpa [Dp, P, S, CKN.spaceTimeSet] using
-      regUniform_continuousOn_pullback
-        (S := spaceTimeSet (Set.univ : Set Vec3) (Set.Ioc 0 T))
-        (Sprod := S) (hDpcontinuous i) hSsymm
+  have hUiCont (i : Fin 3) : ContinuousOn (Ui i) S :=
+    regUniform_continuousOn_pullback (hUcontinuous i) hSsymm
+  have hDCont (i j : Fin 3) : ContinuousOn (D i j) S :=
+    regUniform_continuousOn_pullback (hDcontinuous i j) hSsymm
+  have hDDCont (i j k : Fin 3) : ContinuousOn (DD i j k) S :=
+    regUniform_continuousOn_pullback (hDDcontinuous i j k) hSsymm
+  have hDtCont (i : Fin 3) : ContinuousOn (Dt i) S :=
+    regUniform_continuousOn_pullback (hDtcontinuous i) hSsymm
+  have hPCont : ContinuousOn (fun z : Vec3 × ℝ => P z) S :=
+    regUniform_continuousOn_pullback hPcontinuous hSsymm
+  have hDpCont (i : Fin 3) : ContinuousOn (Dp i) S :=
+    regUniform_continuousOn_pullback (hDpcontinuous i) hSsymm
   have hUjointS (i : Fin 3) :
       letI : TopologicalSpace ParabolicPoint := instTopologicalSpaceProd
       letI : NormedAddCommGroup ParabolicPoint :=

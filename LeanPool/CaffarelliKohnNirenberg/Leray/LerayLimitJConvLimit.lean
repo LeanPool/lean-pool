@@ -201,14 +201,16 @@ theorem lerayLimit_regUniformMollifiedVelocity_tendsto_three
   have hJ3 (n : ℕ) : MemLp (J n (U n)) 3 μ := by
     have hV3 : MemLp (V n) 3 μ := (hU3 n).ae_eq (hUV n)
     have hJV : MemLp (J n (V n)) 3 μ :=
-      lt_of_le_of_lt (hcontract n (V n) (hVmeas n)) hV3
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+        ((hcontract n (V n) (hVmeas n)).trans_lt hV3.eLpNorm_lt_top)
     exact hJV.ae_eq (hJUV n).symm
   -- The limit is cubically integrable.
   have hconv3 : Tendsto (fun n => eLpNorm (U n - u) 3 μ) atTop (𝓝 0) := by
     simpa only [ENNReal.ofReal_ofNat] using hconv
   have hu3 : MemLp u 3 μ := by
     obtain ⟨n, hn⟩ := (hconv3.eventually (gt_mem_nhds zero_lt_one)).exists
-    have hdiff : MemLp (U n - u) 3 μ := lt_trans hn ENNReal.one_lt_top
+    have hdiff : MemLp (U n - u) 3 μ :=
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (hn.trans ENNReal.one_lt_top)
     have hsplit : u = U n - (U n - u) := by
       funext z
       simp

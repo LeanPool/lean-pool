@@ -44,7 +44,7 @@ theorem integrable_mul_slice {v : Vec3 → ℝ} (hv : MemLp v 2 volume)
 theorem memLp_testHat_slice (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
     (t : ℝ) : MemLp (fun ξ => testHat φ (ξ, t)) 2 volume := by
   have h := (𝓕 (testSchwartz (fun x => φ (x, t)) (contDiff_slice hφ t)
-    (hasCompactSupport_slice hφc t))).memLp 2 (μ := (volume : Measure L2Vec3))
+    (hasCompactSupport_slice hφc t))).memLp 2 (by norm_num) (volume : Measure L2Vec3)
   exact h
 
 theorem integrable_re_inner_of_memLp {Y X : L2Vec3 → ComplexVec3} (hY : MemLp Y 2 volume)

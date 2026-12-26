@@ -261,10 +261,10 @@ theorem associatedPressureCompactGradient_viscosity_cancel
     (volume : Measure Vec3).prod (volume.restrict (Ioo 0 T))
   let L : Vec3 × ℝ → ℝ := fun z =>
     ∑ j : Fin 3, CKN.spatialSecondPartialProd g j j z
-  have hU : MemLp (fun z : Vec3 × ℝ => u (parabolicHomeomorph.symm z)) 2 μ := by
-    simpa [μ] using associatedPressureSolution_velocity_memLp_two_productSlab hLH
-  have hDu : MemLp (fun z : Vec3 × ℝ => Du (parabolicHomeomorph.symm z)) 2 μ := by
-    simpa [μ] using associatedPressureSolution_gradient_memLp_two_productSlab hLH
+  have hU : MemLp (fun z : Vec3 × ℝ => u (parabolicHomeomorph.symm z)) 2 μ :=
+    associatedPressureSolution_velocity_memLp_two_productSlab hLH
+  have hDu : MemLp (fun z : Vec3 × ℝ => Du (parabolicHomeomorph.symm z)) 2 μ :=
+    associatedPressureSolution_gradient_memLp_two_productSlab hLH
   have : ENNReal.HolderTriple 2 2 1 := by
     have h : Real.HolderTriple (2 : ℝ) 2 1 :=
       ⟨by norm_num, by norm_num, by norm_num⟩
@@ -298,8 +298,8 @@ theorem associatedPressureCompactGradient_viscosity_cancel
     exact memLp_one_iff_integrable.mp hprod
   have hThirdsmooth (i j : Fin 3) :
       ContDiff ℝ (⊤ : ℕ∞)
-        (CKN.spatialPartialProd (CKN.spatialSecondPartialProd g i j) j) := by
-    exact CKN.spatialPartial_contDiff (hHsmooth i j) j
+        (CKN.spatialPartialProd (CKN.spatialSecondPartialProd g i j) j) :=
+    CKN.spatialPartial_contDiff (hHsmooth i j) j
   have hThirdcompact (i j : Fin 3) :
       HasCompactSupport
         (CKN.spatialPartialProd (CKN.spatialSecondPartialProd g i j) j) := by
@@ -320,11 +320,7 @@ theorem associatedPressureCompactGradient_viscosity_cancel
           CKN.spatialPartialProd (CKN.spatialSecondPartialProd g i j) j z) 1 μ :=
       hUi.mul (hThirdmem i j)
     exact memLp_one_iff_integrable.mp hprod
-  have hDivsmooth : ContDiff ℝ (⊤ : ℕ∞) L := by
-    dsimp [L]
-    apply ContDiff.sum
-    intro j hj
-    exact hHsmooth j j
+  have hDivsmooth : ContDiff ℝ (⊤ : ℕ∞) L := ContDiff.sum (fun j _ => hHsmooth j j)
   have hDivcompact : HasCompactSupport L := by
     let K : Set (Vec3 × ℝ) := ⋃ j : Fin 3,
       tsupport (CKN.spatialSecondPartialProd g j j)

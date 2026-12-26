@@ -1399,14 +1399,11 @@ theorem poincareSobolevL1_vec3_slice_euclidean
   have htR : t < R := by dsimp [t]; linarith only [hrr]
   have ht_pos : 0 < t := lt_trans hr ht
   have hsqrt : 0 < Real.sqrt 3 := by positivity
-  have hε₀_pos : 0 < ε₀ := by
-    dsimp [ε₀]
-    positivity
+  have hε₀_pos : 0 < ε₀ := div_pos (sub_pos.mpr htR) (by positivity)
   have hε_pos := @poincareSobolevL1_vec3_slice_euclidean_hε_pos_1 R r hε₀_pos
   have hε_le := @poincareSobolevL1_vec3_slice_euclidean_hε_le_1 R r hε₀_pos
   have hε_tendsto := @poincareSobolevL1_vec3_slice_euclidean_hε_tendsto_2 R r
-  have hK_compact : IsCompact K := by
-    simpa [K] using isCompact_euclideanClosedBall x₀ ht_pos.le
+  have hK_compact : IsCompact K := isCompact_euclideanClosedBall x₀ ht_pos.le
   have hD_open : IsOpen D := by
     change IsOpen {x : Vec3 | euclideanSqDist x x₀ < r ^ 2}
     exact isOpen_lt (contDiff_euclideanSqDist_left x₀).continuous continuous_const
@@ -1416,25 +1413,26 @@ theorem poincareSobolevL1_vec3_slice_euclidean
   have hnorm_le_euclidean (z : Vec3) :=
     @poincareSobolevL1_vec3_slice_euclidean_hnorm_le_euclidean_4 hvecnorm_eq z
   have hK_sub_R := @poincareSobolevL1_vec3_slice_euclidean_hK_sub_R_5 x₀ R r htR ht_pos hvecnorm_eq
-  have hD_sub_K := @poincareSobolevL1_vec3_slice_euclidean_hD_sub_K_6 x₀ R r hr ht ht_pos hvecnorm_eq
-  have hclosed_subset := @poincareSobolevL1_vec3_slice_euclidean_hclosed_subset_1 U x₀ R r hball htR ht_pos hsqrt hvecnorm_eq
+  have hD_sub_K := @poincareSobolevL1_vec3_slice_euclidean_hD_sub_K_6 x₀ R r hr ht ht_pos
+    hvecnorm_eq
+  have hclosed_subset := @poincareSobolevL1_vec3_slice_euclidean_hclosed_subset_1 U x₀ R r hball
+    htR ht_pos hsqrt hvecnorm_eq
   have hS_compact : IsCompact S := by
     simpa [S] using hK_compact.add (ProperSpace.isCompact_closedBall (0 : Vec3) ε₀)
   have hS_sub_U := @poincareSobolevL1_vec3_slice_euclidean_hS_sub_U_2 U x₀ R r hclosed_subset
   have huS (i : Fin 3) : MemLp (S.indicator (fun x => u x i)) (2 : ℝ≥0∞) volume := by
     apply (memLp_indicator_iff_restrict hS_compact.measurableSet.nullMeasurableSet).2
     exact (hu i).mono_measure (Measure.restrict_mono_set volume hS_sub_U)
-  have huExt (i : Fin 3) : MemLp (U.indicator (fun x => u x i)) (2 : ℝ≥0∞) volume := by
-    apply (memLp_indicator_iff_restrict hU.measurableSet.nullMeasurableSet).2
-    exact hu i
-  have hgExt (i j : Fin 3) : MemLp (U.indicator (fun x => g x i j)) (2 : ℝ≥0∞) volume := by
-    apply (memLp_indicator_iff_restrict hU.measurableSet.nullMeasurableSet).2
-    exact (MemLp.eval (hg i) j)
+  have huExt (i : Fin 3) : MemLp (U.indicator (fun x => u x i)) (2 : ℝ≥0∞) volume :=
+    (memLp_indicator_iff_restrict hU.measurableSet.nullMeasurableSet).2 (hu i)
+  have hgExt (i j : Fin 3) : MemLp (U.indicator (fun x => g x i j)) (2 : ℝ≥0∞) volume :=
+    (memLp_indicator_iff_restrict hU.measurableSet.nullMeasurableSet).2 (MemLp.eval (hg i) j)
   have huExtLoc (i : Fin 3) : LocallyIntegrable (U.indicator (fun x => u x i)) volume :=
     (huExt i).locallyIntegrable (by norm_num)
   have hgExtLoc (i j : Fin 3) :=
     (hgExt i j).locallyIntegrable (by norm_num)
-  have hweakExt (i j : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hweakExt_2 U hU u g hweak i j
+  have hweakExt (i j : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hweakExt_2 U hU u g hweak
+    i j
   have huLoc (i : Fin 3) : LocallyIntegrable (S.indicator (fun x => u x i)) volume :=
     (huS i).locallyIntegrable (by norm_num)
   have hgS (i j : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hgS_3 U x₀ R r g hg hS_compact
@@ -1461,12 +1459,18 @@ theorem poincareSobolevL1_vec3_slice_euclidean
     (hu i).mono_measure (Measure.restrict_mono_set volume hD_sub_U)
   have hgD (i j : Fin 3) : MemLp (fun x => g x i j) (2 : ℝ≥0∞) (volume.restrict D) :=
     (MemLp.eval (hg i) j).mono_measure (Measure.restrict_mono_set volume hD_sub_U)
-  have hS_u_support (i : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hS_u_support_6 x₀ R r u hS_compact i
-  have hvMem (n : ℕ) (i : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hvMem_7 x₀ R r u hε_pos huLoc hS_u_support n i
-  have hS_g_support (i j : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hS_g_support_7 x₀ R r g hS_compact i j
-  have hwMem (n : ℕ) (i j : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hwMem_8 x₀ R r g hε_pos hwCont hS_g_support n i j
-  have hval_eK (i : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hval_eK_8 U x₀ R r u hu hε₀_pos hε_pos hε_tendsto hK_compact hclosed_subset i
-  have hval_eD (i : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hval_eD_9 x₀ R r u hε_pos hD_sub_K hval_eK i
+  have hS_u_support (i : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hS_u_support_6 x₀ R r u
+    hS_compact i
+  have hvMem (n : ℕ) (i : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hvMem_7 x₀ R r u
+    hε_pos huLoc hS_u_support n i
+  have hS_g_support (i j : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hS_g_support_7 x₀ R r
+    g hS_compact i j
+  have hwMem (n : ℕ) (i j : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hwMem_8 x₀ R r g
+    hε_pos hwCont hS_g_support n i j
+  have hval_eK (i : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hval_eK_8 U x₀ R r u hu
+    hε₀_pos hε_pos hε_tendsto hK_compact hclosed_subset i
+  have hval_eD (i : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hval_eD_9 x₀ R r u hε_pos
+    hD_sub_K hval_eK i
   have hgrad_eK (i j : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hgrad_eK_10 U x₀ R r g hg
     hε₀_pos hε_pos hε_tendsto hK_compact hclosed_subset i j
   have hgrad_eD (i j : Fin 3) := @poincareSobolevL1_vec3_slice_euclidean_hgrad_eD_11 x₀ R r g
@@ -1527,8 +1531,7 @@ theorem poincareSobolevL1_vec3_slice_euclidean
       (fun _ => Or.inr (by norm_num))
   have hFn_int (n : ℕ) : Integrable (Fn n) (volume.restrict D) := by
     exact (hFn_cont n).continuousOn.integrableOn_compact hclosed_compact |>.mono_set hD_closed
-  have huVecD : MemLp u (2 : ℝ≥0∞) (volume.restrict D) :=
-    MemLp.of_eval huD
+  have huVecD : MemLp u (2 : ℝ≥0∞) (volume.restrict D) := MemLp.of_eval huD
   have hvVecD (n : ℕ) : MemLp (v n) (2 : ℝ≥0∞) (volume.restrict D) :=
     MemLp.of_eval (hvD n)
   have hvec_e := @poincareSobolevL1_vec3_slice_euclidean_hvec_e_8 x₀ R r u hε_pos hval_eD huVecD
@@ -1544,8 +1547,7 @@ theorem poincareSobolevL1_vec3_slice_euclidean
     hq_limit
   have hseq (k : ℕ) := @poincareSobolevL1_vec3_slice_euclidean_hseq_10 x₀ R r u g hε_pos hsmooth
     ns k
-  have hRhs_seq :=
-    hRhs.comp hns_mono.tendsto_atTop
+  have hRhs_seq := hRhs.comp hns_mono.tendsto_atTop
   let B := poincareSobolevL1VectorConstant *
     (∫ x in D, q x ∂volume) ^ (1 / 2 : ℝ) *
     (∫ x in D, ∑ i : Fin 3, ∑ j : Fin 3, (g x i j) ^ 2 ∂volume) ^ (1 / 2 : ℝ)

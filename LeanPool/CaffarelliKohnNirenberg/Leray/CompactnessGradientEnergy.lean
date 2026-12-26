@@ -73,7 +73,7 @@ theorem memLp_gradient_fiber_of_integrated_energy
     hg.aestronglyMeasurable
   have hnorm : MemLp (fun z => ‖g z‖) 2
       ((volume.restrict K).prod (volume.restrict J)) := by
-    rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    rw [memLp_iff_lintegral_rpow_eNorm_lt_top
       (by norm_num) (by norm_num) hsm.norm]
     simpa [ENNReal.toReal_ofNat] using hfinite'
   exact (memLp_norm_iff hsm).mp hnorm

@@ -36,31 +36,31 @@ theorem regularisedComplexLinearVolterra_unique
     (b : ComplexVectorL2)
     (u v : C(RegularizedMildTimeInterval T, ComplexVectorL2))
     (hu : ∀ t : RegularizedMildTimeInterval T,
-      u t = heatSemigroup t.1 t.2.1 b -
+      u t = heatSemigroup t.val t.property.1 b -
         ∫ τ in (0 : ℝ)..T,
-          if h : 0 < τ ∧ τ < t.1 then
+          if h : 0 < τ ∧ τ < t.val then
             stokesL2Operator h.1
               (regularisedTensorPhysicalMap ρ ε hε
-                (g (regularizedMildTimeClamp T hT (t.1 - τ)))
-                (u (regularizedMildTimeClamp T hT (t.1 - τ))))
+                (g (regularizedMildTimeClamp T hT (t.val - τ)))
+                (u (regularizedMildTimeClamp T hT (t.val - τ))))
           else 0)
     (hv : ∀ t : RegularizedMildTimeInterval T,
-      v t = heatSemigroup t.1 t.2.1 b -
+      v t = heatSemigroup t.val t.property.1 b -
         ∫ τ in (0 : ℝ)..T,
-          if h : 0 < τ ∧ τ < t.1 then
+          if h : 0 < τ ∧ τ < t.val then
             stokesL2Operator h.1
               (regularisedTensorPhysicalMap ρ ε hε
-                (g (regularizedMildTimeClamp T hT (t.1 - τ)))
-                (v (regularizedMildTimeClamp T hT (t.1 - τ))))
+                (g (regularizedMildTimeClamp T hT (t.val - τ)))
+                (v (regularizedMildTimeClamp T hT (t.val - τ))))
           else 0) : u = v := by
   let K := regularisedTensorPhysicalConstant ρ ε hε
   have hK : 0 ≤ K := (regularisedTensorPhysicalMap_norm_le ρ ε hε).1
   let A := K * ‖g‖ / Real.sqrt (2 * Real.exp 1) * Real.Gamma (1 / 2)
   obtain ⟨lam, hlam, hlamA⟩ := exists_forcedWeight A
   let w : C(RegularizedMildTimeInterval T, ComplexVectorL2) :=
-    ⟨fun q => Real.exp (-lam * q.1) • (u - v) q,
+    ⟨fun q => Real.exp (-lam * q.val) • (u - v) q,
       (Real.continuous_exp.comp
-        (continuous_const.mul continuous_subtype_val)).smul (u - v).continuous⟩
+        (continuous_const.mul continuous_subtypeVal)).smul (u - v).continuous⟩
   let F := regularisedComplexLinearTensorPath ρ ε hε T hT g u
   let G := regularisedComplexLinearTensorPath ρ ε hε T hT g v
   let D := regularisedComplexLinearTensorPath ρ ε hε T hT g (u - v)
@@ -119,19 +119,19 @@ theorem regularisedComplexLinearVolterra_unique
               exact hDpoint t τ
       _ = _ := intervalIntegral.integral_sub (hFint t) (hGint t)
   have hweightPoint (q : RegularizedMildTimeInterval T) :
-      ‖(u - v) q‖ ≤ ‖w‖ * Real.exp (lam * q.1) := by
+      ‖(u - v) q‖ ≤ ‖w‖ * Real.exp (lam * q.val) := by
     have hnorm : ‖w q‖ =
-        Real.exp (-lam * q.1) * ‖(u - v) q‖ := by
-      change ‖Real.exp (-lam * q.1) • (u - v) q‖ = _
+        Real.exp (-lam * q.val) * ‖(u - v) q‖ := by
+      change ‖Real.exp (-lam * q.val) • (u - v) q‖ = _
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
     calc
-      ‖(u - v) q‖ = Real.exp (lam * q.1) * ‖w q‖ := by
+      ‖(u - v) q‖ = Real.exp (lam * q.val) * ‖w q‖ := by
         rw [hnorm, ← mul_assoc, ← Real.exp_add]
-        rw [show lam * q.1 + -lam * q.1 = 0 by ring, Real.exp_zero, one_mul]
-      _ ≤ Real.exp (lam * q.1) * ‖w‖ :=
+        rw [show lam * q.val + -lam * q.val = 0 by ring, Real.exp_zero, one_mul]
+      _ ≤ Real.exp (lam * q.val) * ‖w‖ :=
         mul_le_mul_of_nonneg_left (w.norm_coe_le_norm q)
           (Real.exp_pos _).le
-      _ = ‖w‖ * Real.exp (lam * q.1) := mul_comm _ _
+      _ = ‖w‖ * Real.exp (lam * q.val) := mul_comm _ _
   let M := K * ‖g‖ * ‖w‖
   have hM : 0 ≤ M := by dsimp [M]; positivity
   have hDweight (s : ℝ) (hs0 : 0 ≤ s) (hsT : s ≤ T) :
@@ -162,48 +162,48 @@ theorem regularisedComplexLinearVolterra_unique
       _ = M * Real.exp (lam * s) := by dsimp [M]; ring
   have hpoint (q : RegularizedMildTimeInterval T) :
       ‖w q‖ ≤ A * lam ^ (-(1 / 2 : ℝ)) * ‖w‖ := by
-    have hu' : u q = heatSemigroup q.1 q.2.1 b -
+    have hu' : u q = heatSemigroup q.val q.property.1 b -
         ∫ τ in (0 : ℝ)..T,
-          regularisedComplexShiftedStokesIntegrand F q.1 τ := by
+          regularisedComplexShiftedStokesIntegrand F q.val τ := by
       simpa only [F, regularisedComplexShiftedStokesIntegrand,
         regularisedComplexLinearTensorPath] using hu q
-    have hv' : v q = heatSemigroup q.1 q.2.1 b -
+    have hv' : v q = heatSemigroup q.val q.property.1 b -
         ∫ τ in (0 : ℝ)..T,
-          regularisedComplexShiftedStokesIntegrand G q.1 τ := by
+          regularisedComplexShiftedStokesIntegrand G q.val τ := by
       simpa only [G, regularisedComplexShiftedStokesIntegrand,
         regularisedComplexLinearTensorPath] using hv q
     have hdiff : u q - v q =
         -(∫ τ in (0 : ℝ)..T,
-          regularisedComplexShiftedStokesIntegrand D q.1 τ) := by
+          regularisedComplexShiftedStokesIntegrand D q.val τ) := by
       rw [hu', hv', hDintegral]
       abel
     have hstokes := regularisedComplexShiftedStokesIntegral_weighted_norm_le
-      D T q.1 M lam hT q.2.2 hM hlam hDweight
+      D T q.val M lam hT q.property.2 hM hlam hDweight
     have hnorm : ‖w q‖ =
-        Real.exp (-lam * q.1) * ‖u q - v q‖ := by
-      change ‖Real.exp (-lam * q.1) • (u - v) q‖ = _
-      rw [ContinuousMap.sub_apply, norm_smul, Real.norm_eq_abs,
+        Real.exp (-lam * q.val) * ‖u q - v q‖ := by
+      change ‖Real.exp (-lam * q.val) • (u - v) q‖ = _
+      rw [sub_apply, norm_smul, Real.norm_eq_abs,
         abs_of_pos (Real.exp_pos _)]
-    have hexp : Real.exp (-lam * q.1) * Real.exp (lam * q.1) = 1 := by
+    have hexp : Real.exp (-lam * q.val) * Real.exp (lam * q.val) = 1 := by
       rw [← Real.exp_add]
-      rw [show -lam * q.1 + lam * q.1 = 0 by ring, Real.exp_zero]
+      rw [show -lam * q.val + lam * q.val = 0 by ring, Real.exp_zero]
     calc
-      ‖w q‖ = Real.exp (-lam * q.1) * ‖u q - v q‖ := hnorm
-      _ = Real.exp (-lam * q.1) *
+      ‖w q‖ = Real.exp (-lam * q.val) * ‖u q - v q‖ := hnorm
+      _ = Real.exp (-lam * q.val) *
           ‖∫ τ in (0 : ℝ)..T,
-            regularisedComplexShiftedStokesIntegrand D q.1 τ‖ := by
+            regularisedComplexShiftedStokesIntegrand D q.val τ‖ := by
               rw [hdiff, norm_neg]
-      _ ≤ Real.exp (-lam * q.1) *
-          (M / Real.sqrt (2 * Real.exp 1) * Real.exp (lam * q.1) *
+      _ ≤ Real.exp (-lam * q.val) *
+          (M / Real.sqrt (2 * Real.exp 1) * Real.exp (lam * q.val) *
             (lam ^ (-(1 / 2 : ℝ)) * Real.Gamma (1 / 2))) :=
         mul_le_mul_of_nonneg_left hstokes (Real.exp_pos _).le
       _ = A * lam ^ (-(1 / 2 : ℝ)) * ‖w‖ := by
         dsimp [A, M]
-        rw [show Real.exp (-lam * q.1) *
+        rw [show Real.exp (-lam * q.val) *
           ((K * ‖g‖ * ‖w‖) / Real.sqrt (2 * Real.exp 1) *
-            Real.exp (lam * q.1) *
+            Real.exp (lam * q.val) *
               (lam ^ (-(1 / 2 : ℝ)) * Real.Gamma (1 / 2))) =
-          (Real.exp (-lam * q.1) * Real.exp (lam * q.1)) *
+          (Real.exp (-lam * q.val) * Real.exp (lam * q.val)) *
             ((K * ‖g‖ * ‖w‖) / Real.sqrt (2 * Real.exp 1) *
               (lam ^ (-(1 / 2 : ℝ)) * Real.Gamma (1 / 2))) by ring,
           hexp]
@@ -219,11 +219,11 @@ theorem regularisedComplexLinearVolterra_unique
   ext1 q
   have hq : w q = 0 := by rw [hwzero]; rfl
   have hnorm : ‖w q‖ =
-      Real.exp (-lam * q.1) * ‖u q - v q‖ := by
-    change ‖Real.exp (-lam * q.1) • (u - v) q‖ = _
-    rw [ContinuousMap.sub_apply, norm_smul, Real.norm_eq_abs,
+      Real.exp (-lam * q.val) * ‖u q - v q‖ := by
+    change ‖Real.exp (-lam * q.val) • (u - v) q‖ = _
+    rw [sub_apply, norm_smul, Real.norm_eq_abs,
       abs_of_pos (Real.exp_pos _)]
-  have hz : Real.exp (-lam * q.1) * ‖u q - v q‖ = 0 := by
+  have hz : Real.exp (-lam * q.val) * ‖u q - v q‖ = 0 := by
     rw [← hnorm, hq, norm_zero]
   have hnormzero : ‖u q - v q‖ = 0 :=
     (mul_eq_zero.mp hz).resolve_left (Real.exp_pos _).ne'

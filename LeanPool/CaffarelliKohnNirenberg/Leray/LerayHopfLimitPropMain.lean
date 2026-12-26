@@ -87,7 +87,6 @@ theorem lerayHopfLimit
   have hSliceMem : ∀ n t, 0 ≤ t → MemLp (fun x => U n (x, t)) 2 volume :=
     fun n => (c0 n).1
   have hSliceCont := fun n => (c0 n).2.1
-  have hSlice0 := fun n => (c0 n).2.2.1
   have hSliceDiv : ∀ n t, 0 ≤ t → IsWeakDivFreeL2 (fun x => U n (x, t)) :=
     fun n => (c0 n).2.2.2
   have c1 := fun n => (hR n).2.1
@@ -191,7 +190,7 @@ theorem lerayHopfLimit
             ∫ x, ∑ i : Fin 3, regUniformMollifiedInitial ρ (εseq (σ n)) (hεn n) a x i *
               wc i x := by
           intro n
-          refine integral_congr_ae ((hSlice0 n).mono (fun x hx => ?_))
+          refine integral_congr_ae ((c0 n).2.2.1.mono (fun x hx => ?_))
           change ∑ i : Fin 3, U n (x, 0) i * wc i x = _
           rw [show U n (x, 0) = regUniformMollifiedInitial ρ (εseq (σ n)) (hεn n) a x from hx]
         have h := lerayHopfLimit_mollifiedInitial_pairing_tendsto ρ ha.1
@@ -219,14 +218,11 @@ theorem lerayHopfLimit
       exact pow_le_pow_left₀ bot_le
         (regMollifyVector_eLpNorm_two_le ρ (εseq (σ n)) (hεn n) hA) 2
   -- the weak momentum equation
-  have hU3conv : Tendsto (fun n => eLpNorm (U n - u) 3
-      (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T)))) atTop (𝓝 0) := by
-    have h := hUconvq 3 (by norm_num) (by norm_num)
-    rw [ENNReal.ofReal_ofNat] at h
-    exact h
   have hLH3 := lerayHopfLimit_momentum T hT U
     (fun n => regUniformMollifiedVelocity ρ (εseq (σ n)) (hεn n) (U n))
-    (fun n => pε a ha (εseq (σ n))) u Du hUL3 hJL3 huL3 hU3conv hJconv hDuL2 hDweak
+    (fun n => pε a ha (εseq (σ n))) u Du hUL3 hJL3 huL3
+    (by simpa only [ENNReal.ofReal_ofNat] using hUconvq 3 (by norm_num) (by norm_num))
+    hJconv hDuL2 hDweak
     (fun δ hδ hδT n i j => (c11 n δ T hδ hδT).2.1 i j)
     (fun n φ hφ => hregMomentum a ha (εseq (σ n)) (hεn n) φ hφ)
   -- the measurability, energy, gradient and divergence clauses

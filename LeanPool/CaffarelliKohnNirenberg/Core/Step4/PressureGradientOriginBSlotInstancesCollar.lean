@@ -376,12 +376,6 @@ theorem collar_gradient_time_mass_le
     hdata.2.1.mono_measure (Measure.restrict_mono_set volume hsubST)
   have hfm : AEStronglyMeasurable f (volume.restrict (B ×ˢ J)) :=
     hdata.2.2.2.1.mono_measure (Measure.restrict_mono_set volume hsubST)
-  have h3 : ENNReal.ofReal (3 : ℝ) = (3 : ℝ≥0∞) := by
-    rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, ENNReal.ofReal_natCast]
-    norm_num
-  have h2 : ENNReal.ofReal (2 : ℝ) = (2 : ℝ≥0∞) := by
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, ENNReal.ofReal_natCast]
-    norm_num
   set a : ℝ → ℝ≥0∞ := fun s => eLpNorm (fun y => u (y, s)) 3 (volume.restrict B) with ha
   set d : ℝ → ℝ≥0∞ := fun s => eLpNorm (fun y => Du (y, s)) 2 (volume.restrict B) with hd
   set F : ℝ → ℝ≥0∞ :=
@@ -391,13 +385,11 @@ theorem collar_gradient_time_mass_le
       (volume.restrict B) with hHdef
   set M : ℝ → ℝ≥0∞ := fixedRemainderSliceMajorant C ρ z.1 u f p with hM
   have hma : AEMeasurable a (volume.restrict J) := by
-    have h := vector_time_slice_norm_aemeasurable (P := (3 : ℝ)) (by norm_num) hum
-    rw [h3] at h
-    exact h
+    simpa only [ENNReal.ofReal_ofNat] using
+      vector_time_slice_norm_aemeasurable (P := (3 : ℝ)) (by norm_num) hum
   have hmd : AEMeasurable d (volume.restrict J) := by
-    have h := vector_time_slice_norm_aemeasurable (P := (2 : ℝ)) (by norm_num) hdm
-    rw [h2] at h
-    exact h
+    simpa only [ENNReal.ofReal_ofNat] using
+      vector_time_slice_norm_aemeasurable (P := (2 : ℝ)) (by norm_num) hdm
   have hmF : AEMeasurable F (volume.restrict J) :=
     vector_time_slice_norm_aemeasurable (P := q) (by linarith only [hq]) hfm
   have hmH : AEMeasurable H (volume.restrict J) :=
@@ -417,9 +409,7 @@ theorem collar_gradient_time_mass_le
     rw [volume_eq_prod, ← Measure.prod_restrict]
   have huslice : ∀ᵐ s ∂volume.restrict J,
       AEStronglyMeasurable (fun y => u (y, s)) (volume.restrict B) := by
-    have h : AEStronglyMeasurable u ((volume.restrict B).prod (volume.restrict J)) := by
-      rw [← hprod]
-      exact hum
+    have h : AEStronglyMeasurable u ((volume.restrict B).prod (volume.restrict J)) := hprod ▸ hum
     exact h.prodMk_right
   -- the slice bound in the shape of the three-mass lemma
   have hN : ∀ᵐ s ∂volume.restrict J, ∀ k : Fin 3,
@@ -437,10 +427,8 @@ theorem collar_gradient_time_mass_le
     exact centredSWSCentredMajorant_le_three_terms hρ q u Du f s hus
   -- the three time masses
   have hEa : (∫⁻ s in J, a s ^ (3 : ℝ)) ≤ ENNReal.ofReal ε := by
-    have h := collar_velocity_slice_cube_mass_le (u := u) (p := p) (f := f)
-      (q := q) (ε := ε) (E := B) (J := J) (hbox ▸ hQsmall) hum hsmall
-    rw [h3] at h
-    exact h
+    simpa only [ENNReal.ofReal_ofNat] using collar_velocity_slice_cube_mass_le
+      (u := u) (p := p) (f := f) (q := q) (ε := ε) (E := B) (J := J) (hbox ▸ hQsmall) hum hsmall
   have hEf : (∫⁻ s in J, F s ^ q) ≤ ENNReal.ofReal ε :=
     collar_force_slice_power_mass_le (u := u) (p := p) (f := f) (q := q) (ε := ε)
       (by linarith only [hq]) (E := B) (J := J) (hbox ▸ hQsmall) hfm hsmall
@@ -453,12 +441,9 @@ theorem collar_gradient_time_mass_le
   have hEd : (∫⁻ s in J, d s ^ (2 : ℝ)) ≤
       ENNReal.ofReal (interiorDirichletDataConstant (2 * ρ)) * (ENNReal.ofReal ε + 1) := by
     have h := collar_gradient_slice_square_mass_le (u := u) (Du := Du) (E := B) (J := J) hdm
-    rw [h2] at h
-    exact h.trans (by rw [hbox]; exact hDir)
-  have hJvol : volume J = ENNReal.ofReal (ρ ^ 2) := by
-    rw [hJ, Real.volume_Ioc]
-    congr 1
-    ring
+    rw [ENNReal.ofReal_ofNat, hbox] at h
+    exact h.trans hDir
+  have hJvol : volume J = ENNReal.ofReal (ρ ^ 2) := by rw [hJ, Real.volume_Ioc, sub_sub_cancel]
   have hEG := slice_majorant_time_mass_le (J := J) (M := G) (a := a) (d := d) (F := F)
     (c₁ := 18) (c₂ := c₂) (c₃ := c₃) (qq := q) hma hmd hmF (by linarith only [hq])
     (Filter.Eventually.of_forall (fun s => le_rfl)) hEa hEd hEf
@@ -470,18 +455,14 @@ theorem collar_gradient_time_mass_le
   have hEH : (∫⁻ s in J, H s ^ (6 / 5 : ℝ)) ≤
       volume (parabolicCylinder z.1 z.2 ρ) + ENNReal.ofReal ε := by
     have h := collar_force_slice_six_fifths_mass_le (u := u) (p := p) (f := f)
-      (q := q) (ε := ε) (by linarith only [hq]) (E := B) (J := J)
-      (hbox ▸ hQsmall) hfm hsmall
+      (q := q) (ε := ε) (by linarith only [hq]) (E := B) (J := J) (hbox ▸ hQsmall) hfm hsmall
     rwa [hbox] at h
   -- assemble
-  have hKtop : (3 * ENNReal.ofReal
-      (czGradientComponentConstant rieszSecondWeakTypeConstant 1)) ≠ ⊤ := by finiteness
-  have hWtop : volume (vec3Ball z.1 (ρ / 2)) ≠ ⊤ :=
-    (CKN.Foundation.Parabolic.Integration.volume_vec3Ball_lt_top).ne
   have hmain := time_mass_of_three_slice_bounds (J := J)
     (N := fun s => eLpNorm (fun y => D (y, s) i) (ENNReal.ofReal (6 / 5 : ℝ))
       (volume.restrict (vec3Ball z.1 (ρ / 2)))) (G := G) (M := M) (H := H)
-    hmG hmM hmH hKtop hWtop (hN.mono (fun s hs => hs i)) hEG hEM hEH
+    hmG hmM hmH (by finiteness) CKN.Foundation.Parabolic.Integration.volume_vec3Ball_lt_top.ne
+    (hN.mono (fun s hs => hs i)) hEG hEM hEH
   refine hmain.trans ?_
   have hA1 : ENNReal.ofReal ε +
       ENNReal.ofReal (interiorDirichletDataConstant (2 * ρ)) * (ENNReal.ofReal ε + 1) ≤
@@ -489,25 +470,23 @@ theorem collar_gradient_time_mass_le
         (ENNReal.ofReal ε + 1) := by
     rw [add_mul, one_mul]
     exact add_le_add le_self_add le_rfl
-  have hA2 : volume J + ENNReal.ofReal ε ≤
-      (ENNReal.ofReal (ρ ^ 2) + 1) * (ENNReal.ofReal ε + 1) := by
-    rw [hJvol, add_mul, one_mul]
+  have hadd (v : ℝ≥0∞) :
+      v + ENNReal.ofReal ε ≤ (v + 1) * (ENNReal.ofReal ε + 1) := by
+    rw [add_mul, one_mul]
     exact add_le_add (le_mul_of_one_le_right' le_add_self) le_self_add
+  have hA2 : volume J + ENNReal.ofReal ε ≤
+      (ENNReal.ofReal (ρ ^ 2) + 1) * (ENNReal.ofReal ε + 1) := hJvol.symm ▸ hadd _
   have hA3 : volume (parabolicCylinder z.1 z.2 ρ) + ENNReal.ofReal ε ≤
       (volume (parabolicCylinder (0 : Vec3) 0 ρ) + 1) * (ENNReal.ofReal ε + 1) := by
-    rw [show volume (parabolicCylinder z.1 z.2 ρ) =
-        volume (parabolicCylinder (0 : Vec3) 0 ρ) by
-      rw [volume_parabolicCylinder_zero z.1 z.2 ρ,
-        volume_parabolicCylinder_zero (0 : Vec3) 0 ρ], add_mul, one_mul]
-    exact add_le_add (le_mul_of_one_le_right' le_add_self) le_self_add
+    rw [volume_parabolicCylinder_zero z.1 z.2 ρ, volume_parabolicCylinder_zero (0 : Vec3) 0 ρ]
+    exact hadd _
   have hc3 : c₃ ^ (6 / 5 : ℝ) ≤
       (4 * volume (vec3Ball (0 : Vec3) ρ) ^ (13 / 30 : ℝ)) ^ (6 / 5 : ℝ) := by
     refine ENNReal.rpow_le_rpow ?_ (by norm_num)
     rw [hc₃, volume_vec3Ball z.1 ρ]
     refine mul_le_mul' le_rfl (ENNReal.rpow_le_rpow_of_exponent_ge hW ?_)
-    have hq0 : (0 : ℝ) < q := by linarith only [hq]
     have hinv : (1 : ℝ) / q < 2 / 5 := by
-      rw [div_lt_div_iff₀ hq0 (by norm_num)]
+      rw [div_lt_div_iff₀ (by linarith only [hq] : 0 < q) (by norm_num)]
       linarith only [hq]
     linarith only [hinv]
   have hc2 : c₂ ^ (6 / 5 : ℝ) =
@@ -516,8 +495,7 @@ theorem collar_gradient_time_mass_le
     rw [hc₂, volume_vec3Ball z.1 ρ]
   have hmom : fixedRemainderMomentConstant C ρ z.1 =
       fixedRemainderMomentConstant C ρ 0 := by
-    unfold fixedRemainderMomentConstant
-    rw [volume_vec3Ball z.1 ρ]
+    simp only [fixedRemainderMomentConstant, volume_vec3Ball z.1 ρ]
   rw [hc2, hmom, volume_vec3Ball z.1 (ρ / 2)]
   unfold bslotCollarConstant
   calc 4 * ((3 * ENNReal.ofReal

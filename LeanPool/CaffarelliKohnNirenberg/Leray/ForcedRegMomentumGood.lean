@@ -40,7 +40,8 @@ theorem ae_memLp_slice_of_memLp_prod {F : Vec3 × ℝ → ℝ} (hF : StronglyMea
   have hm : Measurable fun t => eLpNorm (fun x : Vec3 => F (x, t)) 2 volume ^ (2 : ℝ) :=
     (measurable_eLpNorm_slice hF (by norm_num) (by norm_num) volume).pow_const _
   filter_upwards [ae_lt_top' hm.aemeasurable hfin] with t ht
-  exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 ht
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+      ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : 0 < (2 : ℝ))).1 ht)
 
 theorem ae_memLp_vector_slice_of_memLp_prod {F : Vec3 × ℝ → Vec3} (hF : StronglyMeasurable F)
     {T : ℝ}
@@ -54,7 +55,8 @@ theorem ae_memLp_vector_slice_of_memLp_prod {F : Vec3 × ℝ → Vec3} (hF : Str
   have hm : Measurable fun t => eLpNorm (fun x : Vec3 => F (x, t)) 2 volume ^ (2 : ℝ) :=
     (measurable_eLpNorm_two_slice hF).pow_const _
   filter_upwards [ae_lt_top' hm.aemeasurable hfin] with t ht
-  exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 ht
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+      ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : 0 < (2 : ℝ))).1 ht)
 
 section Good
 
@@ -102,7 +104,8 @@ theorem ae_forcePressure_slice (hT : 0 < T) :
   filter_upwards [ae_lt_top' hm.aemeasurable hfin.ne, hgrad] with t ht hgt
   refine ⟨?_, hgt⟩
   have hmem : MemLp (fun x : Vec3 => forcePressure f hf (x, t)) (ENNReal.ofReal (6 : ℝ)) volume :=
-    (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 ht
+    (memLp_iff_eLpNorm_of_ne_zero h6).2
+      ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : 0 < (2 : ℝ))).1 ht)
   exact hmem.locallyIntegrable (by
     rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 by simp]
     exact ENNReal.ofReal_le_ofReal (by norm_num))

@@ -119,6 +119,7 @@ theorem memLp_mul_of_memLp_six {p h : Vec3 → ℝ} (hp : MemLp p (ENNReal.ofRea
     (hh : Continuous h) (hhc : HasCompactSupport h) :
     MemLp (fun x => p x * h x) 2 volume := by
   obtain ⟨M, hM⟩ := hh.bounded_above_of_compact_support hhc
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   refine (eLpNorm_mul_le_of_six hp.aestronglyMeasurable hh.aestronglyMeasurable
     (isClosed_tsupport h).measurableSet (M := M) (fun x => by rw [← Real.norm_eq_abs]; exact hM x)
     (fun x hx => image_eq_zero_of_notMem_tsupport hx)).trans_lt ?_
@@ -144,7 +145,8 @@ theorem ae_memLp_forcePressure_six {T : ℝ} (hT : 0 < T) :
       (ENNReal.ofReal (6 : ℝ)) volume ^ (2 : ℝ) :=
     (measurable_eLpNorm_slice hP h6 ENNReal.ofReal_ne_top volume).pow_const _
   filter_upwards [ae_lt_top' hm.aemeasurable hfin.ne] with t ht
-  exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 ht
+  exact (memLp_iff_eLpNorm_of_ne_zero h6).2
+      ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : 0 < (2 : ℝ))).1 ht)
 
 /-- The force pressure times a continuous compactly supported space-time
 weight is square integrable on every slab. -/
@@ -185,7 +187,8 @@ theorem memLp_forcePressure_mul_prod {T : ℝ} (hT : 0 < T) {h : Vec3 × ℝ →
     refine (lintegral_mono fun t => hslice t).trans_lt ?_
     rw [lintegral_const_mul' _ _ hCtop]
     exact ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hCtop) hfin
-  exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 hbound
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+      ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : 0 < (2 : ℝ))).1 hbound)
 
 end ForcePressure
 

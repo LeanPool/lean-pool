@@ -89,7 +89,7 @@ theorem forcedLerayLimit_energy_bounds
     (u : ParabolicPoint → Vec3) (Du : ParabolicPoint → Fin 3 → Vec3)
     (hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hcont : Continuous (fun t : Set.Ici (0 : ℝ) =>
-      realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)))
+      realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)))
     (hu : ∀ T : ℝ, 0 < T →
       MemLp u 2 (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T))))
     (hDu : ∀ T : ℝ, 0 < T →
@@ -129,10 +129,10 @@ theorem forcedLerayLimit_energy_bounds
   have hycont : ContinuousOn y (Ici 0) := by
     rw [continuousOn_iff_continuous_domRestrict]
     have heq : (Ici (0 : ℝ)).domRestrict y = fun t : Set.Ici (0 : ℝ) =>
-        ‖realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.1))
-          (hSlice t.1 t.2)‖ ^ 2 := by
+        ‖realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.val))
+          (hSlice t.val t.property)‖ ^ 2 := by
       funext t
-      exact (realVectorL2OfCoordinateFunction_norm_sq _ (hSlice t.1 t.2)).symm
+      exact (realVectorL2OfCoordinateFunction_norm_sq _ (hSlice t.val t.property)).symm
     rw [heq]
     exact (continuous_norm.comp hcont).pow 2
   -- the kinetic energy integrates to the slab mass

@@ -180,7 +180,7 @@ private theorem regPressure_mollified_velocity_memLp_four
             (regUniformSpatialField f)) (ENNReal.ofReal (4 : ℝ)) volume := hcontract
       _ = eLpNorm (fun x : Vec3 => vec3EuclideanNorm (u (x, t)))
             (ENNReal.ofReal (4 : ℝ)) volume := hinput
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   have hfinite : eLpNorm
       (fun x : Vec3 => vec3EuclideanNorm
         (regUniformMollifiedVelocity ρ ε hε u (x, t)))

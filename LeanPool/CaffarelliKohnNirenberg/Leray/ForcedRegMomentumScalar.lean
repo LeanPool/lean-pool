@@ -71,7 +71,7 @@ theorem integral_scalTest_eq_fourier (Z : Lp (α := L2Vec3) ℂ 2) (χ : Vec3 �
       (inner ℂ Z (Ψ.toLp 2)).re := by
     rw [L2.inner_def, ← RCLike.re_to_complex, ← integral_re (L2.integrable_inner _ _)]
     refine integral_congr_ae ?_
-    filter_upwards [Ψ.coeFn_toLp 2 (volume : Measure L2Vec3)] with y hy
+    filter_upwards [Ψ.coeFn_toLp (p := 2) (by norm_num) volume] with y hy
     rw [hy]
     simp only [hΨ, scalTestSchwartz, HasCompactSupport.toSchwartzMap_toFun, scalTestField,
       RCLike.inner_apply, RCLike.re_to_complex, Complex.mul_re, Complex.conj_re,
@@ -80,7 +80,7 @@ theorem integral_scalTest_eq_fourier (Z : Lp (α := L2Vec3) ℂ 2) (χ : Vec3 �
   rw [h1, h2, ← (Lp.fourierTransformₗᵢ L2Vec3 ℂ).inner_map_map, hΨLp, L2.inner_def,
     ← RCLike.re_to_complex, ← integral_re (L2.integrable_inner _ _)]
   refine integral_congr_ae ?_
-  filter_upwards [(𝓕 Ψ).coeFn_toLp 2 (volume : Measure L2Vec3)] with ξ hξ
+  filter_upwards [(𝓕 Ψ).coeFn_toLp (p := 2) (by norm_num) volume] with ξ hξ
   rw [hξ]
   simp only [RCLike.inner_apply, RCLike.re_to_complex]
   rw [mul_comm]

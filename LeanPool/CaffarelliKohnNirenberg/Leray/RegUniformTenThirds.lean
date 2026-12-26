@@ -45,8 +45,8 @@ private theorem regUniform_memLp_of_lintegral_lt_top
     (hp : 0 < p) {f : α → E} (hf : AEStronglyMeasurable f μ)
     (hlt : (∫⁻ x, ‖f x‖ₑ ^ p ∂μ) < ⊤) :
     MemLp f (ENNReal.ofReal p) μ := by
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal
-      (by simpa using hp) ENNReal.ofReal_ne_top hf,
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_ne_zero_iff.mpr hp),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp) ENNReal.ofReal_ne_top hf,
     ENNReal.toReal_ofReal hp.le]
   exact ENNReal.rpow_lt_top_of_nonneg (by positivity) hlt.ne
 

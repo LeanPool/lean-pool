@@ -589,12 +589,9 @@ private theorem regTails_cutoff_terms_integrable
       u (z.1, z.2) i * Du (z.1, z.2) i j *
         spatialPartial (fun y : ParabolicPoint => q y.1) j (z.1, z.2)
   have hS : IsOpen S := isOpen_univ.prod isOpen_Ioi
-  have hqjSmooth (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (qj j) := by
-    change ContDiff ℝ (⊤ : ℕ∞) (CKN.spatialDeriv q j)
-    exact contDiff_spatialDeriv_smooth hq j
-  have hqjjSmooth (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (qjj j) := by
-    change ContDiff ℝ (⊤ : ℕ∞) (CKN.spatialDeriv (qj j) j)
-    exact contDiff_spatialDeriv_smooth (hqjSmooth j) j
+  have hqjSmooth (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (qj j) := contDiff_spatialDeriv_smooth hq j
+  have hqjjSmooth (j : Fin 3) : ContDiff ℝ (⊤ : ℕ∞) (qjj j) :=
+    contDiff_spatialDeriv_smooth (hqjSmooth j) j
   have hqjEq (j : Fin 3) (z : Vec3 × ℝ) :
       spatialPartial (fun y : ParabolicPoint => q y.1) j z = qj j z.1 := rfl
   have hqjjEq (j : Fin 3) (z : Vec3 × ℝ) :
@@ -602,41 +599,22 @@ private theorem regTails_cutoff_terms_integrable
   have hqjSupport (j : Fin 3) : tsupport (qj j) ⊆ K :=
     tsupport_fderiv_apply_subset ℝ (basisVec j)
   have hqpartial (j : Fin 3) : ContinuousOn
-      (fun z : Vec3 × ℝ => spatialPartial qST j (z.1, z.2)) S := by
-    have hj : Continuous (qj j) := (hqjSmooth j).continuous
-    have heq : (fun z : Vec3 × ℝ => spatialPartial qST j (z.1, z.2)) =
-        fun z => qj j z.1 := by funext z; rfl
-    rw [heq]
-    exact (hj.comp continuous_fst).continuousOn
-  have hqZero (x : Vec3) (hx : x ∉ K) : q x = 0 := by
-    by_contra hne
-    exact hx (subset_tsupport q (Function.mem_support.mpr hne))
-  have hqjZero (j : Fin 3) (x : Vec3) (hx : x ∉ K) : qj j x = 0 := by
-    by_contra hne
-    exact hx ((hqjSupport j) (subset_tsupport _ (Function.mem_support.mpr hne)))
-  have hUprod : ContinuousOn (fun z : Vec3 × ℝ => u (z.1, z.2)) S := by
-    apply continuousOn_pi.mpr
-    intro i
-    exact hUcont i
-  have hDprod : ContinuousOn (fun z : Vec3 × ℝ => Du (z.1, z.2)) S := by
-    apply continuousOn_pi.mpr
-    intro i
-    apply continuousOn_pi.mpr
-    intro j
-    simpa [Du] using hDcont i j
+      (fun z : Vec3 × ℝ => spatialPartial qST j (z.1, z.2)) S :=
+    ((hqjSmooth j).continuous.comp continuous_fst).continuousOn
+  have hqZero (x : Vec3) (hx : x ∉ K) : q x = 0 := image_eq_zero_of_notMem_tsupport hx
+  have hqjZero (j : Fin 3) (x : Vec3) (hx : x ∉ K) : qj j x = 0 :=
+    image_eq_zero_of_notMem_tsupport (fun h => hx (hqjSupport j h))
+  have hUprod : ContinuousOn (fun z : Vec3 × ℝ => u (z.1, z.2)) S :=
+    continuousOn_pi.mpr hUcont
+  have hDprod : ContinuousOn (fun z : Vec3 × ℝ => Du (z.1, z.2)) S :=
+    continuousOn_pi.mpr fun i => continuousOn_pi.mpr (hDcont i)
   have hPprod : ContinuousOn (fun z : Vec3 × ℝ => p (z.1, z.2)) S := hPcont
-  have hJprod : ContinuousOn (fun z : Vec3 × ℝ => J (z.1, z.2)) S := by
-    apply continuousOn_pi.mpr
-    intro i
-    exact hJcont i
-  have hqjCont (j : Fin 3) :
-      ContinuousOn (fun z : Vec3 × ℝ => qj j z.1) S := by
-    have hj : Continuous (qj j) := (hqjSmooth j).continuous
-    exact (hj.comp continuous_fst).continuousOn
-  have hqjjCont (j : Fin 3) :
-      ContinuousOn (fun z : Vec3 × ℝ => qjj j z.1) S := by
-    have hj : Continuous (qjj j) := (hqjjSmooth j).continuous
-    exact (hj.comp continuous_fst).continuousOn
+  have hJprod : ContinuousOn (fun z : Vec3 × ℝ => J (z.1, z.2)) S :=
+    continuousOn_pi.mpr hJcont
+  have hqjCont (j : Fin 3) : ContinuousOn (fun z : Vec3 × ℝ => qj j z.1) S :=
+    ((hqjSmooth j).continuous.comp continuous_fst).continuousOn
+  have hqjjCont (j : Fin 3) : ContinuousOn (fun z : Vec3 × ℝ => qjj j z.1) S :=
+    ((hqjjSmooth j).continuous.comp continuous_fst).continuousOn
   have hBcont : ContinuousOn B S := by
     unfold B
     have hnorm : ContinuousOn (fun z : Vec3 × ℝ =>

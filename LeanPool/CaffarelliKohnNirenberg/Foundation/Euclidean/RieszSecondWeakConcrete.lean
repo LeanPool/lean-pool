@@ -84,12 +84,12 @@ private lemma rieszSecond_bad_term_integrable
     {i j : Fin 3} {F : Vec3 → ℝ} {level : ℝ}
     (D : CZDecomposition F level) (hF₂ : MemLp F (2 : ℝ≥0∞) volume)
     (Q : {Q // Q ∈ D.cubes}) {x : Vec3}
-    (hx : x ∈ (rieszSecondCubeStar Q.1)ᶜ) :
+    (hx : x ∈ (rieszSecondCubeStar Q.val)ᶜ) :
     IntegrableOn (fun y => rieszSecondKernel i j (x - y) *
-      dyadicBadPart F Q.1 y) (dyadicCubeSet Q.1) volume := by
-  let b : Vec3 → ℝ := dyadicBadPart F Q.1
-  let S : Set Vec3 := dyadicCubeSet Q.1
-  let δ : ℝ := Real.sqrt 3 * (dyadicScale Q.1.scale / 2)
+      dyadicBadPart F Q.val y) (dyadicCubeSet Q.val) volume := by
+  let b : Vec3 → ℝ := dyadicBadPart F Q.val
+  let S : Set Vec3 := dyadicCubeSet Q.val
+  let δ : ℝ := Real.sqrt 3 * (dyadicScale Q.val.scale / 2)
   have hδ : 0 < δ := by
     dsimp [δ]
     exact mul_pos (Real.sqrt_pos.2 (by norm_num))
@@ -102,7 +102,7 @@ private lemma rieszSecond_bad_term_integrable
     exact Set.indicator_of_notMem hy _
   have hvol : volume S ≠ ∞ := by
     dsimp [S]
-    change volume (dyadicCube Q.1.scale Q.1.corner) ≠ ∞
+    change volume (dyadicCube Q.val.scale Q.val.corner) ≠ ∞
     rw [volume_dyadicCube_eq_pow]
     exact ENNReal.ofReal_ne_top
   let _ : IsFiniteMeasure (volume.restrict S) :=
@@ -146,14 +146,14 @@ private lemma rieszSecond_bad_term_integrable
     h.integrableOn
   have hEq : (fun y => b y • rieszSecondKernel i j (x - y)) =ᵐ[
       volume.restrict S] (fun y => rieszSecondKernel i j (x - y) * b y) := by
-    filter_upwards [ae_restrict_mem (dyadicCube_measurable Q.1.scale Q.1.corner)]
+    filter_upwards [ae_restrict_mem (dyadicCube_measurable Q.val.scale Q.val.corner)]
       with y hy
     simp only [smul_eq_mul]
     ring
   change Integrable
     (fun y => rieszSecondKernel i j (x - y) *
-      dyadicBadPart F Q.1 y)
-    (volume.restrict (dyadicCubeSet Q.1))
+      dyadicBadPart F Q.val y)
+    (volume.restrict (dyadicCubeSet Q.val))
   simpa [b, S, smul_eq_mul] using hOn.congr hEq
 
 private lemma rieszSecond_bad_joint_measurable
@@ -162,20 +162,20 @@ private lemma rieszSecond_bad_joint_measurable
     (Q : {Q // Q ∈ D.cubes}) :
     AEMeasurable (fun z : Vec3 × Vec3 =>
       ENNReal.ofReal |(rieszSecondKernel i j (z.1 - z.2) -
-        rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.1.scale Q.1.corner)) *
-          dyadicBadPart F Q.1 z.2|)
-      ((volume.restrict (rieszSecondCubeStar Q.1)ᶜ).prod
-        (volume.restrict (dyadicCubeSet Q.1))) := by
-  let b : Vec3 → ℝ := dyadicBadPart F Q.1
-  let E : Set Vec3 := (rieszSecondCubeStar Q.1)ᶜ
-  let S : Set Vec3 := dyadicCubeSet Q.1
+        rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.val.scale Q.val.corner)) *
+          dyadicBadPart F Q.val z.2|)
+      ((volume.restrict (rieszSecondCubeStar Q.val)ᶜ).prod
+        (volume.restrict (dyadicCubeSet Q.val))) := by
+  let b : Vec3 → ℝ := dyadicBadPart F Q.val
+  let E : Set Vec3 := (rieszSecondCubeStar Q.val)ᶜ
+  let S : Set Vec3 := dyadicCubeSet Q.val
   have hK : Measurable (rieszSecondKernel i j) :=
     rieszSecondKernel_measurable i j
   have hK₁ : AEMeasurable (fun z : Vec3 × Vec3 =>
       rieszSecondKernel i j (z.1 - z.2)) (volume.prod volume) :=
     (hK.comp (measurable_fst.sub measurable_snd)).aemeasurable
   have hK₂ : AEMeasurable (fun z : Vec3 × Vec3 =>
-      rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.1.scale Q.1.corner))
+      rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.val.scale Q.val.corner))
       (volume.prod volume) :=
     (hK.comp (measurable_fst.sub measurable_const)).aemeasurable
   have hb : AEMeasurable b volume :=
@@ -186,7 +186,7 @@ private lemma rieszSecond_bad_joint_measurable
       (Measure.quasiMeasurePreserving_snd (μ := volume) (ν := volume))
   have hglobal : AEMeasurable (fun z : Vec3 × Vec3 =>
       ENNReal.ofReal |(rieszSecondKernel i j (z.1 - z.2) -
-        rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.1.scale Q.1.corner)) *
+        rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.val.scale Q.val.corner)) *
           b z.2|) (volume.prod volume) := by
     exact ((hK₁.sub hK₂).mul hb₂).norm.ennreal_ofReal
   rw [Measure.prod_restrict]
@@ -198,20 +198,20 @@ private lemma rieszSecond_bad_joint_swap_measurable
     (Q : {Q // Q ∈ D.cubes}) :
     AEMeasurable (fun z : Vec3 × Vec3 =>
       ENNReal.ofReal |(rieszSecondKernel i j (z.2 - z.1) -
-        rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.1.scale Q.1.corner)) *
-          dyadicBadPart F Q.1 z.1|)
-      ((volume.restrict (dyadicCubeSet Q.1)).prod
-        (volume.restrict (rieszSecondCubeStar Q.1)ᶜ)) := by
-  let b : Vec3 → ℝ := dyadicBadPart F Q.1
-  let E : Set Vec3 := (rieszSecondCubeStar Q.1)ᶜ
-  let S : Set Vec3 := dyadicCubeSet Q.1
+        rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.val.scale Q.val.corner)) *
+          dyadicBadPart F Q.val z.1|)
+      ((volume.restrict (dyadicCubeSet Q.val)).prod
+        (volume.restrict (rieszSecondCubeStar Q.val)ᶜ)) := by
+  let b : Vec3 → ℝ := dyadicBadPart F Q.val
+  let E : Set Vec3 := (rieszSecondCubeStar Q.val)ᶜ
+  let S : Set Vec3 := dyadicCubeSet Q.val
   have hK : Measurable (rieszSecondKernel i j) :=
     rieszSecondKernel_measurable i j
   have hK₁ : AEMeasurable (fun z : Vec3 × Vec3 =>
       rieszSecondKernel i j (z.2 - z.1)) (volume.prod volume) :=
     (hK.comp (measurable_snd.sub measurable_fst)).aemeasurable
   have hK₂ : AEMeasurable (fun z : Vec3 × Vec3 =>
-      rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.1.scale Q.1.corner))
+      rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.val.scale Q.val.corner))
       (volume.prod volume) :=
     (hK.comp (measurable_snd.sub measurable_const)).aemeasurable
   have hb : AEMeasurable b volume :=
@@ -222,7 +222,7 @@ private lemma rieszSecond_bad_joint_swap_measurable
       (Measure.quasiMeasurePreserving_fst (μ := volume) (ν := volume))
   have hglobal : AEMeasurable (fun z : Vec3 × Vec3 =>
       ENNReal.ofReal |(rieszSecondKernel i j (z.2 - z.1) -
-        rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.1.scale Q.1.corner)) *
+        rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.val.scale Q.val.corner)) *
           b z.1|) (volume.prod volume) := by
     exact ((hK₁.sub hK₂).mul hb₁).norm.ennreal_ofReal
   rw [Measure.prod_restrict]
@@ -232,30 +232,30 @@ theorem rieszSecond_bad_cube_data
     {i j : Fin 3} {F : Vec3 → ℝ} {level : ℝ}
     (D : CZDecomposition F level) (hF₂ : MemLp F (2 : ℝ≥0∞) volume) :
     ∀ Q : {Q // Q ∈ D.cubes},
-      IntegrableOn (dyadicBadPart F Q.1) (dyadicCubeSet Q.1) volume ∧
-      (∀ x ∈ (rieszSecondCubeStar Q.1)ᶜ,
+      IntegrableOn (dyadicBadPart F Q.val) (dyadicCubeSet Q.val) volume ∧
+      (∀ x ∈ (rieszSecondCubeStar Q.val)ᶜ,
         IntegrableOn (fun y => rieszSecondKernel i j (x - y) *
-          dyadicBadPart F Q.1 y) (dyadicCubeSet Q.1) volume) ∧
+          dyadicBadPart F Q.val y) (dyadicCubeSet Q.val) volume) ∧
       AEMeasurable (fun z : Vec3 × Vec3 =>
         ENNReal.ofReal |(rieszSecondKernel i j (z.1 - z.2) -
-          rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.1.scale Q.1.corner)) *
-            dyadicBadPart F Q.1 z.2|)
-        ((volume.restrict (rieszSecondCubeStar Q.1)ᶜ).prod
-          (volume.restrict (dyadicCubeSet Q.1))) ∧
+          rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.val.scale Q.val.corner)) *
+            dyadicBadPart F Q.val z.2|)
+        ((volume.restrict (rieszSecondCubeStar Q.val)ᶜ).prod
+          (volume.restrict (dyadicCubeSet Q.val))) ∧
       AEMeasurable (fun z : Vec3 × Vec3 =>
         ENNReal.ofReal |(rieszSecondKernel i j (z.2 - z.1) -
-          rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.1.scale Q.1.corner)) *
-            dyadicBadPart F Q.1 z.1|)
-        ((volume.restrict (dyadicCubeSet Q.1)).prod
-          (volume.restrict (rieszSecondCubeStar Q.1)ᶜ)) := by
+          rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.val.scale Q.val.corner)) *
+            dyadicBadPart F Q.val z.1|)
+        ((volume.restrict (dyadicCubeSet Q.val)).prod
+          (volume.restrict (rieszSecondCubeStar Q.val)ᶜ)) := by
   intro Q
-  have hSvol : volume (dyadicCubeSet Q.1) ≠ ∞ := by
-    change volume (dyadicCube Q.1.scale Q.1.corner) ≠ ∞
+  have hSvol : volume (dyadicCubeSet Q.val) ≠ ∞ := by
+    change volume (dyadicCube Q.val.scale Q.val.corner) ≠ ∞
     rw [volume_dyadicCube_eq_pow]
     exact ENNReal.ofReal_ne_top
-  let _ : IsFiniteMeasure (volume.restrict (dyadicCubeSet Q.1)) :=
+  let _ : IsFiniteMeasure (volume.restrict (dyadicCubeSet Q.val)) :=
     isFiniteMeasure_restrict.mpr hSvol
-  have hb : IntegrableOn (dyadicBadPart F Q.1) (dyadicCubeSet Q.1) volume :=
+  have hb : IntegrableOn (dyadicBadPart F Q.val) (dyadicCubeSet Q.val) volume :=
     MemLp.integrable (by norm_num)
       ((dyadic_bad_part_memLp_two D hF₂ Q).mono_measure
         Measure.restrict_le_self)
@@ -267,78 +267,78 @@ theorem rieszSecond_bad_cube_kernel_bridge
     {i j : Fin 3} {F : Vec3 → ℝ} {level : ℝ}
     (D : CZDecomposition F level) (hF₂ : MemLp F (2 : ℝ≥0∞) volume) :
     ∀ Q : {Q // Q ∈ D.cubes},
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |∫ y, rieszSecondPressureKernel i j (x - y) *
-          dyadicBadPart F Q.1 y|) ≤
+          dyadicBadPart F Q.val y|) ≤
         ENNReal.ofReal (64 * Real.pi * rieszSecondKernelC₂) *
-          ∫⁻ y in dyadicCubeSet Q.1,
-            ENNReal.ofReal |dyadicBadPart F Q.1 y| := by
+          ∫⁻ y in dyadicCubeSet Q.val,
+            ENNReal.ofReal |dyadicBadPart F Q.val y| := by
   intro Q
   have hdata := rieszSecond_bad_cube_data (i := i) (j := j) D hF₂ Q
   have hbridge := rieszSecond_bad_cube_bridge_of_kernel
-    (K := rieszSecondKernel i j) (b := dyadicBadPart F Q.1) (Q := Q.1)
+    (K := rieszSecondKernel i j) (b := dyadicBadPart F Q.val) (Q := Q.val)
     (C₂ := rieszSecondKernelC₂) rieszSecondKernelC₂_nonneg
     (rieszSecondKernel_measurable i j)
     (fun x hx => rieszSecondKernel_differentiableAt hx i j)
     (fun x hx => rieszSecondKernel_fderiv_bound hx i j)
-    (D.bad_part_mean Q.2) hdata.1 hdata.2.1 hdata.2.2.1 hdata.2.2.2
+    (D.bad_part_mean Q.property) hdata.1 hdata.2.1 hdata.2.2.1 hdata.2.2.2
   have heq : ∀ x : Vec3,
       (∫ y, rieszSecondPressureKernel i j (x - y) *
-        dyadicBadPart F Q.1 y) =
-      ∫ y in dyadicCubeSet Q.1,
+        dyadicBadPart F Q.val y) =
+      ∫ y in dyadicCubeSet Q.val,
         rieszSecondPressureKernel i j (x - y) *
-          dyadicBadPart F Q.1 y := by
+          dyadicBadPart F Q.val y := by
     intro x
     calc
       (∫ y, rieszSecondPressureKernel i j (x - y) *
-          dyadicBadPart F Q.1 y) =
-          ∫ y, (dyadicCubeSet Q.1).indicator
+          dyadicBadPart F Q.val y) =
+          ∫ y, (dyadicCubeSet Q.val).indicator
             (fun y => rieszSecondPressureKernel i j (x - y) *
-              dyadicBadPart F Q.1 y) y := by
+              dyadicBadPart F Q.val y) y := by
         apply integral_congr_ae
         filter_upwards [] with y
-        by_cases hy : y ∈ dyadicCubeSet Q.1
+        by_cases hy : y ∈ dyadicCubeSet Q.val
         · simp only [Set.indicator_of_mem hy]
         · simp only [Set.indicator_of_notMem hy]
           simp [dyadicBadPart, hy]
-      _ = ∫ y in dyadicCubeSet Q.1,
+      _ = ∫ y in dyadicCubeSet Q.val,
           rieszSecondPressureKernel i j (x - y) *
-            dyadicBadPart F Q.1 y :=
-        integral_indicator (dyadicCube_measurable Q.1.scale Q.1.corner)
+            dyadicBadPart F Q.val y :=
+        integral_indicator (dyadicCube_measurable Q.val.scale Q.val.corner)
   have hneg : ∀ x : Vec3,
-      (∫ y in dyadicCubeSet Q.1,
+      (∫ y in dyadicCubeSet Q.val,
         rieszSecondPressureKernel i j (x - y) *
-          dyadicBadPart F Q.1 y) =
-      -(∫ y in dyadicCubeSet Q.1,
+          dyadicBadPart F Q.val y) =
+      -(∫ y in dyadicCubeSet Q.val,
         rieszSecondKernel i j (x - y) *
-          dyadicBadPart F Q.1 y) := by
+          dyadicBadPart F Q.val y) := by
     intro x
     have hEq : (fun y => rieszSecondPressureKernel i j (x - y) *
-        dyadicBadPart F Q.1 y) =ᵐ[volume.restrict (dyadicCubeSet Q.1)]
+        dyadicBadPart F Q.val y) =ᵐ[volume.restrict (dyadicCubeSet Q.val)]
         (fun y => -(rieszSecondKernel i j (x - y) *
-          dyadicBadPart F Q.1 y)) := by
+          dyadicBadPart F Q.val y)) := by
       filter_upwards [] with y
       simp only [rieszSecondPressureKernel, rieszSecondKernel]
       ring
     calc
-      (∫ y in dyadicCubeSet Q.1,
+      (∫ y in dyadicCubeSet Q.val,
           rieszSecondPressureKernel i j (x - y) *
-            dyadicBadPart F Q.1 y) =
-          ∫ y in dyadicCubeSet Q.1,
+            dyadicBadPart F Q.val y) =
+          ∫ y in dyadicCubeSet Q.val,
             -(rieszSecondKernel i j (x - y) *
-              dyadicBadPart F Q.1 y) :=
+              dyadicBadPart F Q.val y) :=
         integral_congr_ae hEq
-      _ = -(∫ y in dyadicCubeSet Q.1,
+      _ = -(∫ y in dyadicCubeSet Q.val,
           rieszSecondKernel i j (x - y) *
-            dyadicBadPart F Q.1 y) := by rw [integral_neg]
+            dyadicBadPart F Q.val y) := by rw [integral_neg]
   calc
-    (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+    (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |∫ y, rieszSecondPressureKernel i j (x - y) *
-          dyadicBadPart F Q.1 y|) =
-        ∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
-          ENNReal.ofReal |∫ y in dyadicCubeSet Q.1,
+          dyadicBadPart F Q.val y|) =
+        ∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
+          ENNReal.ofReal |∫ y in dyadicCubeSet Q.val,
             rieszSecondKernel i j (x - y) *
-              dyadicBadPart F Q.1 y| := by
+              dyadicBadPart F Q.val y| := by
       apply lintegral_congr
       intro x
       rw [heq x, hneg x, abs_neg]

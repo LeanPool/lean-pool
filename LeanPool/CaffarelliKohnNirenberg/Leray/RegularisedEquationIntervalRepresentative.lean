@@ -36,7 +36,7 @@ theorem regularisedInterval_velocity_ae_eq_forcedRegRep
       MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hL2Continuous : Continuous (fun t : Set.Icc (0 : ℝ) T =>
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)))
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)))
     (hMild : ∀ t : ℝ, (ht : t ∈ Set.Icc 0 T) →
       realVectorL2OfCoordinateFunction
         (fun x : Vec3 => u (x, t)) (hSlice t ht) =

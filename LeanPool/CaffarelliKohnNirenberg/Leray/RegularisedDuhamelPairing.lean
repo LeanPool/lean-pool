@@ -42,7 +42,8 @@ theorem complexify_toLp_realSchwartz
     complexifyVectorL2 (φ.toLp 2) = complexSchwartzToL2 (complexifyRealSchwartz φ) := by
   apply Lp.ext
   filter_upwards [complexifyValue.coeFn_compLpL (φ.toLp 2),
-    φ.coeFn_toLp 2 volume, (complexifyRealSchwartz φ).coeFn_toLp 2 volume]
+    φ.coeFn_toLp (p := 2) (by norm_num) volume,
+    (complexifyRealSchwartz φ).coeFn_toLp (p := 2) (by norm_num) volume]
     with x hcomp hφ hg
   change ((complexifyValue.compLpL 2 volume) (φ.toLp 2)) x = _
   change ((complexifyValue.compLpL 2 volume) (φ.toLp 2)) x = _ at hcomp

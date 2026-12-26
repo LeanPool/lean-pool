@@ -451,7 +451,7 @@ theorem regTails_mollified_velocity_slice_L4
     rw [houtput]
     exact hcontract.trans_eq hinput
   refine ⟨?_, hbound⟩
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact lt_of_le_of_lt hbound hU4.eLpNorm_lt_top
 
 /-- Convolution does not increase the Euclidean slice `L²` norm of the
@@ -514,7 +514,7 @@ theorem regTails_mollified_velocity_slice_L2
       eLpNorm (fun x : Vec3 => vec3EuclideanNorm (u (x, t))) 2 volume := by
     rw [houtput]
     exact hcontract.trans_eq (hfieldNorm.trans hinput)
-  refine ⟨memLp_iff.mpr ?_, hbound⟩
+  refine ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr ?_, hbound⟩
   calc
     eLpNorm (fun x : Vec3 => vec3EuclideanNorm
       (regUniformMollifiedVelocity ρ ε hε u (x, t))) 2 volume =

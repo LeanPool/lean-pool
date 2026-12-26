@@ -91,7 +91,7 @@ theorem pressure_gradient_integrable_on_of_slice_bound
   constructor
   · filter_upwards [hslice, hKtop] with t ht htop
     have hmem : MemLp (fun x => f (x, t)) p (volume.restrict B) := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le hp1))]
       exact ht.trans_lt (lt_top_iff_ne_top.2 htop)
     exact (hmem.mono_exponent hp1).integrable le_rfl
   · have hmeas : AEStronglyMeasurable
@@ -104,7 +104,7 @@ theorem pressure_gradient_integrable_on_of_slice_bound
     apply hmajor.mono' hmeas
     filter_upwards [hslice, hKtop] with t ht htop
     have hmem : MemLp (fun x => f (x, t)) p (volume.restrict B) := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (ne_of_gt (zero_lt_one.trans_le hp1))]
       exact ht.trans_lt (lt_top_iff_ne_top.2 htop)
     have hmem1 := hmem.mono_exponent hp1
     have hnorm := eLpNorm_le_eLpNorm_mul_rpow_measure_univ hp1

@@ -63,7 +63,7 @@ theorem exists_common_velocity_gradient_subsequence
         J j ⊆ interior (J (j + 1))) ∧
       (⋃ j, J j = I) ∧
       ∃ hmem : ∀ n j (t : I), MemLp
-        (fun x => χ j x • WithLp.toLp 2 (u n (x,t.1)))
+        (fun x => χ j x • WithLp.toLp 2 (u n (x,t.val)))
         2 (volume : Measure Vec3),
       ∃ σ : ℕ → ℕ, StrictMono σ ∧
       ∃ V : ℕ → I → Lp L2Vec3 2 (volume : Measure Vec3),
@@ -71,15 +71,15 @@ theorem exists_common_velocity_gradient_subsequence
         ((volume.restrict (K j)).prod (volume.restrict (J j))),
         (∀ j t x, Tendsto
           (fun k => inner ℝ ((hmem (σ k) j t).toLp
-            (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x) atTop
+            (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x) atTop
           (nhds (inner ℝ (V j t) x))) ∧
         (∀ j x, Continuous (fun t => inner ℝ (V j t) x)) ∧
         (∀ j (p : RationalCompactTimeWindow I) x ε, 0 < ε →
           ∀ᶠ k in atTop, ∀ t : RationalTimeSlice p,
             dist (inner ℝ ((hmem (σ k) j
-              ⟨t.1, p.property.2 t.property⟩).toLp
-              (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x)
-              (inner ℝ (V j ⟨t.1, p.property.2 t.property⟩) x) < ε) ∧
+              ⟨t.val, p.property.2 t.property⟩).toLp
+              (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x)
+              (inner ℝ (V j ⟨t.val, p.property.2 t.property⟩) x) < ε) ∧
         (∀ j,
           ∃ hgrad : ∀ k, MemLp
             (fun z : Vec3 × ℝ => toCompactnessGradientFiber (Du (σ k) z)) 2

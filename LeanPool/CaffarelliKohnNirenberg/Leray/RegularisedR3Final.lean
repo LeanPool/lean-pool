@@ -63,7 +63,7 @@ theorem regularised_R3_on_interval
       MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hL2Continuous : Continuous (fun t : Set.Icc (0 : ℝ) T =>
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)))
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)))
     (hDivFree : ∀ t : ℝ, t ∈ Set.Icc 0 T →
       CKN.IsWeakDivFreeL2 (fun x : Vec3 => u (x, t)))
     (hMild : ∀ t : ℝ, (ht : t ∈ Set.Icc 0 T) →

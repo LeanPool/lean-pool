@@ -77,7 +77,7 @@ theorem complexify_realVectorL2OfCoordinateFunction (g : Vec3 → Vec3) (hg2 : M
   filter_upwards [complexifyValue.coeFn_compLpL (p := 2) (μ := volume)
       (realVectorL2OfCoordinateFunction g hg2),
     realVectorL2OfCoordinateFunction_ae_eq_toLp g hg2,
-    (testSchwartz g hg hgc).coeFn_toLp 2 (volume : Measure L2Vec3)] with y h1 h2 h3
+    (testSchwartz g hg hgc).coeFn_toLp (p := 2) (by norm_num) volume] with y h1 h2 h3
   change (complexifyValue.compLpL 2 volume (realVectorL2OfCoordinateFunction g hg2)) y = _
   rw [h1, h2, h3]
   rfl
@@ -94,7 +94,7 @@ theorem re_inner_testSchwartz (Z : ComplexVectorL2) (g : Vec3 → Vec3)
   rw [← (Lp.fourierTransformₗᵢ L2Vec3 ComplexVec3).inner_map_map, hΨLp, L2.inner_def,
     ← RCLike.re_to_complex, ← integral_re (L2.integrable_inner _ _)]
   refine integral_congr_ae ?_
-  filter_upwards [(𝓕 Ψ).coeFn_toLp 2 (volume : Measure L2Vec3)] with ξ hξ
+  filter_upwards [(𝓕 Ψ).coeFn_toLp (p := 2) (by norm_num) volume] with ξ hξ
   rw [hξ, hΨ, fourier_testSchwartz]
   rfl
 

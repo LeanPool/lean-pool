@@ -350,7 +350,7 @@ theorem origin_tensor_energy_integrable_on_local_box
           ∂((volume.restrict (vec3Ball x ρ)).prod (volume.restrict J))) < ⊤ := by
         rw [Measure.prod_restrict]
         exact (lintegral_mono (fun _ => le_self_add)).trans_lt henergy
-      apply memLp_iff.mpr
+      apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr
       rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num) hum]
       norm_num only [ENNReal.toReal_ofNat]
       exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hfin.ne

@@ -39,32 +39,32 @@ theorem weak_slices_to_compactnessMollifiedLimit_on_compact
           (∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (u n (x,t))) ^
             (2 : ℝ) ∂volume) ≤ M)
     (hmem : ∀ n j (t : I), MemLp
-      (fun x => χ j x • WithLp.toLp 2 (u n (x,t.1)))
+      (fun x => χ j x • WithLp.toLp 2 (u n (x,t.val)))
       2 (volume : Measure Vec3))
     (V : ℕ → I → Lp L2Vec3 2 (volume : Measure Vec3))
     (hweak : ∀ j t x, Tendsto
       (fun k => inner ℝ ((hmem (σ k) j t).toLp
-        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x) atTop
+        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x) atTop
       (nhds (inner ℝ (V j t) x)))
     (C : Set Vec3) (hC : IsCompact C) (hCU : C ⊆ U) (t : I) :
     ∃ hs : ∀ k, MemLp
-      (fun x : Vec3 => (WithLp.toLp 2 (u (σ k) (x,t.1)) : L2Vec3))
+      (fun x : Vec3 => (WithLp.toLp 2 (u (σ k) (x,t.val)) : L2Vec3))
       2 (volume.restrict C),
     ∃ hl : MemLp
       (fun x : Vec3 => (WithLp.toLp 2
-        (compactnessMollifiedLimit u σ (x,t.1)) : L2Vec3))
+        (compactnessMollifiedLimit u σ (x,t.val)) : L2Vec3))
       2 (volume.restrict C),
       ∀ w : Lp L2Vec3 2 (volume.restrict C),
         Tendsto (fun k => inner ℝ ((hs k).toLp
-          (fun x => (WithLp.toLp 2 (u (σ k) (x,t.1)) : L2Vec3))) w)
+          (fun x => (WithLp.toLp 2 (u (σ k) (x,t.val)) : L2Vec3))) w)
           atTop (nhds (inner ℝ (hl.toLp
             (fun x => (WithLp.toLp 2
-              (compactnessMollifiedLimit u σ (x,t.1)) : L2Vec3))) w)) := by
+              (compactnessMollifiedLimit u σ (x,t.val)) : L2Vec3))) w)) := by
   classical
   obtain ⟨j, hCj⟩ := compact_subset_eventually_in_exhaustion
     hC hCU K (fun a => (hK a).2.2.1) (fun a => (hK a).2.2.2) hKcover
-  let f (k : ℕ) (x : Vec3) := u (σ k) (x,t.1)
-  let v (x : Vec3) := compactnessMollifiedLimit u σ (x,t.1)
+  let f (k : ℕ) (x : Vec3) := u (σ k) (x,t.val)
+  let v (x : Vec3) := compactnessMollifiedLimit u σ (x,t.val)
   let hs : ∀ k, MemLp
       (fun x : Vec3 => (WithLp.toLp 2 (f k x) : L2Vec3))
       2 (volume.restrict C) := by
@@ -81,7 +81,7 @@ theorem weak_slices_to_compactnessMollifiedLimit_on_compact
     have h' := ae_restrict_of_ae_restrict_of_subset hCj h
     filter_upwards [h'] with x hx
     change (WithLp.toLp 2
-      (compactnessMollifiedLimit u σ (x,t.1)) : L2Vec3) = _
+      (compactnessMollifiedLimit u σ (x,t.val)) : L2Vec3) = _
     rw [hx]
   let hl : MemLp (fun x : Vec3 => (WithLp.toLp 2 (v x) : L2Vec3))
       2 (volume.restrict C) :=

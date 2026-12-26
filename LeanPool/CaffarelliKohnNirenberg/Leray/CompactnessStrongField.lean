@@ -120,12 +120,12 @@ theorem exists_strong_l2_limit_on_compact_rectangle
           ∂volume) ≤ G)
     (χ : Vec3 → ℝ) (hχone : ∀ x ∈ W, χ x = 1)
     (hmem : ∀ n (t : I), MemLp
-      (fun x => χ x • WithLp.toLp 2 (u n (x, t.1)))
+      (fun x => χ x • WithLp.toLp 2 (u n (x, t.val)))
       2 (volume : Measure Vec3))
     (V : I → Lp L2Vec3 2 (volume : Measure Vec3))
     (hweak : ∀ t x, Tendsto
       (fun n => inner ℝ ((hmem n t).toLp
-        (fun y => χ y • WithLp.toLp 2 (u n (y, t.1)))) x) atTop
+        (fun y => χ y • WithLp.toLp 2 (u n (y, t.val)))) x) atTop
       (nhds (inner ℝ (V t) x)))
     (hVcont : ∀ x, Continuous (fun t => inner ℝ (V t) x))
     (huniform : ∀ x ε, 0 < ε → ∀ᶠ n in atTop, ∀ t, (ht : t ∈ J) →
@@ -178,12 +178,12 @@ theorem exists_strong_l2_limit_on_compact_rectangle
     let ι := {p : Σ i : Fin N,
       {x : {x : Vec3 // x ∈ K} // x ∈ s i} // p ∈ t}
     let B : ι → Set Vec3 := fun p =>
-      CKN.euclideanBall p.1.2.1.1 (1 / (r + 1))
+      CKN.euclideanBall p.val.2.val.val (1 / (r + 1))
     have hr : 0 < (1 / (r + 1) : ℝ) := by positivity
     have hB (p : ι) : MeasurableSet (B p) :=
-      (CKN.isOpen_euclideanBall p.1.2.1.1 (1 / (r + 1))).measurableSet
+      (CKN.isOpen_euclideanBall p.val.2.val.val (1 / (r + 1))).measurableSet
     have hBfinite (p : ι) : volume (B p) < ⊤ :=
-      CKN.volume_euclideanBall_lt_top p.1.2.1.1 hr
+      CKN.volume_euclideanBall_lt_top p.val.2.val.val hr
     have hχoneB (p : ι) (x : Vec3) (hx : x ∈ B p) : χ x = 1 :=
       hχone x (hball p hx)
     have hφbound (p : ι) (x : Vec3) : |φ p x| ≤ 1 := by

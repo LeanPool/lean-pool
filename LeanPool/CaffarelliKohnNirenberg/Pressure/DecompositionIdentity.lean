@@ -188,16 +188,8 @@ theorem pressureP1_distributional_identity_of_cutoff
   have hglobal : (∫ x, A x) = (∫ x, B0 x) + (∫ x, B1 x) +
       (∫ x, B2 x) + (∫ x, B3 x) - (∫ x, C5 x) -
       2 * (∫ x, C6 x) - (∫ x, F7 x) - (∫ x, F8 x) := by
-    calc
-      (∫ x, A x) = ∫ x in Ω, A x := hAe.symm
-      _ = (∫ x in Ω, B0 x) + (∫ x in Ω, B1 x) +
-          (∫ x in Ω, B2 x) + (∫ x in Ω, B3 x) -
-          (∫ x in Ω, C5 x) - 2 * (∫ x in Ω, C6 x) -
-          (∫ x in Ω, F7 x) - (∫ x in Ω, F8 x) := hcut'
-      _ = (∫ x, B0 x) + (∫ x, B1 x) + (∫ x, B2 x) +
-          (∫ x, B3 x) - (∫ x, C5 x) - 2 * (∫ x, C6 x) -
-          (∫ x, F7 x) - (∫ x, F8 x) := by rw [hB0e, hB1e, hB2e,
-            hB3e, hC5e, hC6e, hF7e, hF8e]
+    rw [hAe, hB0e, hB1e, hB2e, hB3e, hC5e, hC6e, hF7e, hF8e] at hcut'
+    exact hcut'
   have hLap : (∫ x, A x) = (∫ x, B0 x) +
       ∫ x, (pressureP2 η u c s x + pressureP3 η u c s x +
         pressureP4 η u c s x + pressureP5 η p s x + pressureP6 η p s x +
@@ -236,39 +228,8 @@ theorem pressureP1_distributional_identity_of_cutoff
           filter_upwards [] with x
           ring
         _ = _ := decomposition_integral_seven hP2 hP3 hP4 hP5 hP6 hP7 hP8
-    calc
-      (∫ x, A x) = (∫ x, B0 x) + (∫ x, B1 x) + (∫ x, B2 x) +
-          (∫ x, B3 x) - (∫ x, C5 x) - 2 * (∫ x, C6 x) -
-          (∫ x, F7 x) - (∫ x, F8 x) := hglobal
-      _ = (∫ x, B0 x) + (∫ x, pressureP2 η u c s x *
-          spatialLaplacian ψ x) + (∫ x, pressureP3 η u c s x *
-          spatialLaplacian ψ x) + (∫ x, pressureP4 η u c s x *
-          spatialLaplacian ψ x) + (∫ x, pressureP5 η p s x *
-          spatialLaplacian ψ x) + (∫ x, pressureP6 η p s x *
-          spatialLaplacian ψ x) + (∫ x, pressureP7 η f s x *
-          spatialLaplacian ψ x) + (∫ x, pressureP8 η f s x *
-          spatialLaplacian ψ x) := by
-        calc
-          _ = (∫ x, B0 x) +
-              ((∫ x, B1 x) + (∫ x, B2 x) + (∫ x, B3 x) -
-                (∫ x, C5 x) - 2 * (∫ x, C6 x) -
-                (∫ x, F7 x) - (∫ x, F8 x)) := by ring
-          _ = _ := congrArg (fun z => (∫ x, B0 x) + z) hPairSum
-          _ = _ := by ring
-      _ = (∫ x, B0 x) + ∫ x, (pressureP2 η u c s x +
-          pressureP3 η u c s x + pressureP4 η u c s x + pressureP5 η p s x +
-          pressureP6 η p s x + pressureP7 η f s x + pressureP8 η f s x) *
-          spatialLaplacian ψ x := by
-        calc
-          _ = (∫ x, B0 x) +
-              ((∫ x, pressureP2 η u c s x * spatialLaplacian ψ x) +
-                (∫ x, pressureP3 η u c s x * spatialLaplacian ψ x) +
-                (∫ x, pressureP4 η u c s x * spatialLaplacian ψ x) +
-                (∫ x, pressureP5 η p s x * spatialLaplacian ψ x) +
-                (∫ x, pressureP6 η p s x * spatialLaplacian ψ x) +
-                (∫ x, pressureP7 η f s x * spatialLaplacian ψ x) +
-                (∫ x, pressureP8 η f s x * spatialLaplacian ψ x)) := by ring
-          _ = _ := congrArg (fun z => (∫ x, B0 x) + z) hQexpand.symm
+    rw [hQexpand, ← hPairSum]
+    linear_combination hglobal
   let Q : Vec3 → ℝ := fun x => (pressureP2 η u c s x + pressureP3 η u c s x +
       pressureP4 η u c s x + pressureP5 η p s x + pressureP6 η p s x +
       pressureP7 η f s x + pressureP8 η f s x) * spatialLaplacian ψ x

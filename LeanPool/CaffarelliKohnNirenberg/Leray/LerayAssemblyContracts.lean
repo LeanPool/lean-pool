@@ -273,28 +273,16 @@ private theorem lerayAssembly_local_momentum_limit
       (fun z : ParabolicPoint => U n z i * Jv n z j *
         spatialPartial (fun w => φ w i) j z) μ := by
     have hprod : MemLp (fun z : ParabolicPoint => U n z i * Jv n z j)
-        (3 / 2 : ℝ≥0∞) μ := by
-      have h : MemLp
-          ((fun z : ParabolicPoint => U n z i) *
-            (fun z : ParabolicPoint => Jv n z j))
-          (3 / 2 : ℝ≥0∞) μ :=
-        ((memLp_pi_iff.mp (hULocal n)) i).mul
-          ((memLp_pi_iff.mp (hJLocal n)) j)
-      exact h
+        (3 / 2 : ℝ≥0∞) μ :=
+      ((memLp_pi_iff.mp (hULocal n)) i).mul ((memLp_pi_iff.mp (hJLocal n)) j)
     exact stability_integrable_mul_bounded_test μ hOneThreeHalves hprod
       (stability_spatialPartial_memLp_top φ hφ i j)
   have hBLimTermInt (i j : Fin 3) : Integrable
       (fun z : ParabolicPoint => u z i * u z j *
         spatialPartial (fun w => φ w i) j z) μ := by
     have hprod : MemLp (fun z : ParabolicPoint => u z i * u z j)
-        (3 / 2 : ℝ≥0∞) μ := by
-      have h : MemLp
-          ((fun z : ParabolicPoint => u z i) *
-            (fun z : ParabolicPoint => u z j))
-          (3 / 2 : ℝ≥0∞) μ :=
-        ((memLp_pi_iff.mp huLocal) i).mul
-          ((memLp_pi_iff.mp huLocal) j)
-      exact h
+        (3 / 2 : ℝ≥0∞) μ :=
+      ((memLp_pi_iff.mp huLocal) i).mul ((memLp_pi_iff.mp huLocal) j)
     exact stability_integrable_mul_bounded_test μ hOneThreeHalves hprod
       (stability_spatialPartial_memLp_top φ hφ i j)
   have hBSeqInt (n : ℕ) : Integrable
@@ -605,12 +593,9 @@ private theorem lerayAssembly_momentum_of_limits
       atTop (nhds 0) := by
     exact CKN.Leray.lerayAssembly_strongConv_localBox hJT Jv u
       (hJseqLthree T hT)
-  have hULocal (n : ℕ) : MemLp (U n) 3 μ := by
-    exact (hUL3 n).mono_measure hμLE
-  have hJLocal (n : ℕ) : MemLp (Jv n) 3 μ := by
-    exact (hJL3 n).mono_measure hμLE
-  have huLocal : MemLp u 3 μ := by
-    exact huL3.mono_measure hμLE
+  have hULocal (n : ℕ) : MemLp (U n) 3 μ := (hUL3 n).mono_measure hμLE
+  have hJLocal (n : ℕ) : MemLp (Jv n) 3 μ := (hJL3 n).mono_measure hμLE
+  have huLocal : MemLp u 3 μ := huL3.mono_measure hμLE
   let : IsFiniteMeasure μ := stability_localBox_finiteMeasure hbox
   have hμδT : μ ≤ volume.restrict
       (spaceTimeSet (Set.univ : Set Vec3) (Ioo δ T)) :=

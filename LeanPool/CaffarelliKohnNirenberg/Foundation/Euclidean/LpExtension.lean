@@ -111,8 +111,8 @@ def lpInterL2Map {p : ℝ≥0∞}
       (h.T (u : Vec3 → ℝ))
   map_add' := by
     intro u v
-    let uL : Lp ℝ p volume := u.1
-    let vL : Lp ℝ p volume := v.1
+    let uL : Lp ℝ p volume := u.val
+    let vL : Lp ℝ p volume := v.val
     let hu : MemLp (uL : Vec3 → ℝ) (2 : ℝ≥0∞) volume := u.property
     let hv : MemLp (vL : Vec3 → ℝ) (2 : ℝ≥0∞) volume := v.property
     have hu0 : MemLp (u : Vec3 → ℝ) (2 : ℝ≥0∞) volume := by
@@ -149,7 +149,7 @@ def lpInterL2Map {p : ℝ≥0∞}
           ((h.output_mem hv_p hv0).toLp (h.T (v : Vec3 → ℝ)))).symm
   map_smul' := by
     intro c u
-    let uL : Lp ℝ p volume := u.1
+    let uL : Lp ℝ p volume := u.val
     let hu : MemLp (uL : Vec3 → ℝ) (2 : ℝ≥0∞) volume := u.property
     have hu0 : MemLp (u : Vec3 → ℝ) (2 : ℝ≥0∞) volume := by
       simpa only [uL] using hu
@@ -180,7 +180,7 @@ def lpInterL2Map {p : ℝ≥0∞}
 private lemma lpInterL2Map_bound {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {C : ℝ} (h : LpExtensionInput p C) (u : lpInterL2Submodule p) :
     ‖lpInterL2Map h u‖ ≤ C * ‖u‖ := by
-  let uL : Lp ℝ p volume := u.1
+  let uL : Lp ℝ p volume := u.val
   let hf : MemLp (uL : Vec3 → ℝ) p volume := Lp.memLp uL
   have hbound := h.bound hf u.property
   have hto : hf.toLp (uL : Vec3 → ℝ) = uL := Lp.ext hf.coeFn_toLp
@@ -207,7 +207,7 @@ def lpExtensionCore {p : ℝ≥0∞} [Fact (1 ≤ p)] {C : ℝ} (hp : p ≠ ∞)
     C (by
       intro u
       exact LinearMap.norm_extendOfNorm_apply_le
-        (denseRange_subtype_val.mpr (lpInterL2_dense (p := p) hp))
+        (denseRange_subtypeVal.mpr (lpInterL2_dense (p := p) hp))
         C (lpInterL2Map_bound_subtype h) u)
 
 theorem lpExtensionCore_agrees {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -215,7 +215,7 @@ theorem lpExtensionCore_agrees {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (u : lpInterL2Submodule p) :
     lpExtensionCore hp h u = lpInterL2Map h u := by
   exact LinearMap.extendOfNorm_eq
-    (denseRange_subtype_val.mpr (lpInterL2_dense (p := p) hp))
+    (denseRange_subtypeVal.mpr (lpInterL2_dense (p := p) hp))
     ⟨C, by
       exact lpInterL2Map_bound_subtype h⟩ u
 
@@ -226,7 +226,7 @@ theorem lpExtensionCore_norm_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
   change ‖((lpInterL2Map h).extendOfNorm (lpInterL2Submodule p).subtype) u‖ ≤ C * ‖u‖
   simpa only using
     (LinearMap.norm_extendOfNorm_apply_le
-    (denseRange_subtype_val.mpr (lpInterL2_dense (p := p) hp))
+    (denseRange_subtypeVal.mpr (lpInterL2_dense (p := p) hp))
     C (lpInterL2Map_bound_subtype h) u)
 
 /-- Measurable representative of the extended operator, defined as zero outside its Lᵖ domain. -/
@@ -376,7 +376,7 @@ theorem lpExtensionRepresentative_ae_eq_T {p : ℝ≥0∞} [Fact (1 ≤ p)]
   have hmap : lpInterL2Map h u =ᵐ[volume] h.T (u : Vec3 → ℝ) :=
     by
       have hout : MemLp (h.T (u : Vec3 → ℝ)) p volume :=
-        h.output_mem (Lp.memLp u.1) hu₂
+        h.output_mem (Lp.memLp u.val) hu₂
       exact hout.coeFn_toLp
   calc
     lpExtensionRepresentative hp h f =ᵐ[volume] lpExtensionCore hp h (hf.toLp f) :=

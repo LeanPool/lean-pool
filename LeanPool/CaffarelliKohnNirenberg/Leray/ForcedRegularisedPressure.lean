@@ -304,7 +304,8 @@ theorem memLp_forcedQuadPressure_slab (ρ : RegMollifierProfile) (ε : ℝ) (hε
           rw [setLIntegral_const]
           exact ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg (by norm_num)
             ENNReal.ofReal_ne_top) (by simp [Real.volume_Ioo])
-  exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 hfin
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+    ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : 0 < (2 : ℝ))).1 hfin)
 
 /-- The velocity slice of a representative agrees almost everywhere with the
 curve on the Euclidean carrier. -/

@@ -154,14 +154,15 @@ lemma test_hessian_mem (i j : Fin 3) (f : testFunction) :
   have hmeas : AEStronglyMeasurable
       (mixedSecond (pressureNewtonianPotential (f : Vec3 → ℝ)) i j) volume :=
     hH.continuous.aestronglyMeasurable
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num)
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num)
     (by norm_num) hmeas]
   have hbound := riesz_second_l2_bound_global f.contDiff f.hasCompactSupport i j
   have hsource : MemLp (f : Vec3 → ℝ) (2 : ℝ≥0∞) volume :=
     f.continuous.memLp_of_hasCompactSupport f.hasCompactSupport
   have hsource_int : ∫⁻ x, absE (f : Vec3 → ℝ) x ^ (2 : ℝ) < ∞ := by
     have h := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-      (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num) hsource
+      (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num) hsource.eLpNorm_lt_top
     norm_num at h ⊢
     simpa [absE, Real.eNorm_eq_ofReal_abs] using h
   have hsource_nat : ∫⁻ x, absE (f : Vec3 → ℝ) x ^ (2 : ℕ) < ∞ := by
@@ -324,9 +325,10 @@ private lemma rieszSecondSmoothMap_hessian (i j : Fin 3)
       testSource f := by
     let hFmem : MemLp F (2 : ℝ≥0∞) volume :=
       hF.continuous.memLp_of_hasCompactSupport hFc
-    change MemLp.toLp (p := (2 : ℝ≥0∞)) F hFmem =
-      MemLp.toLp F hFmem
-    rfl
+    change (hFc.toSchwartzMap hF).toLp 2 volume = hFmem.toLp F
+    apply Lp.ext
+    exact ((hFc.toSchwartzMap hF).coeFn_toLp (by norm_num) volume).trans
+      hFmem.coeFn_toLp.symm
   change testHessianExtension i j
       (SchwartzMap.toLpCLM ℝ ℝ 2 volume (hFc.toSchwartzMap hF)) = _
   rw [hemb]

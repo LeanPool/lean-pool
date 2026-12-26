@@ -40,12 +40,12 @@ theorem compactness_limit_slice_bound
           (∫⁻ x in C, ENNReal.ofReal (vec3EuclideanNorm (u n (x,t))) ^
             (2 : ℝ) ∂volume) ≤ M)
     (hmem : ∀ n j (t : I), MemLp
-      (fun x => χ j x • WithLp.toLp 2 (u n (x,t.1)))
+      (fun x => χ j x • WithLp.toLp 2 (u n (x,t.val)))
       2 (volume : Measure Vec3))
     (V : ℕ → I → Lp L2Vec3 2 (volume : Measure Vec3))
     (hweak : ∀ j t x, Tendsto
       (fun k => inner ℝ ((hmem (σ k) j t).toLp
-        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x) atTop
+        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x) atTop
       (nhds (inner ℝ (V j t) x)))
     (C : Set Vec3) (hC : IsCompact C) (hCU : C ⊆ U)
     (T : Set ℝ) (hTI : T ⊆ I)

@@ -138,6 +138,7 @@ private lemma vector_h1_sobolev_ball_integral_hWi_1 :
   intro x₀ r u hu B μ W hscalar hgradmem i
   have hgradtop : eLpNorm ((hu i).grad) 2 μ < ∞ := by
     exact (hgradmem i).eLpNorm_lt_top
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact lt_of_le_of_lt (hscalar i)
     (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr (by
       unfold sobolevPoincareL6Constant

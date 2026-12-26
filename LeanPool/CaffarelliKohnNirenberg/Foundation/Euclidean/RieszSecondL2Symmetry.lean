@@ -108,7 +108,7 @@ private theorem rieszSecondL2Extension_selfAdjoint_on_smooth_left
         (z : rieszSecondL2)) :=
     (MeasureTheory.Lp.dense_hasCompactSupport_contDiff
       (F := ℝ) (p := (2 : ℝ≥0∞)) (μ := (volume : Measure Vec3))
-      (by norm_num)).denseRange_val
+      (by norm_num)).denseRange_subtypeVal
   have hEq : A v = B v := by
     apply isClosed_property hdense hclosed
     rintro ⟨w, hw⟩
@@ -153,7 +153,7 @@ theorem rieszSecondL2Extension_selfAdjoint {i j : Fin 3}
         (z : rieszSecondL2)) :=
     (MeasureTheory.Lp.dense_hasCompactSupport_contDiff
       (F := ℝ) (p := (2 : ℝ≥0∞)) (μ := (volume : Measure Vec3))
-      (by norm_num)).denseRange_val
+      (by norm_num)).denseRange_subtypeVal
   have hEq : A u = B u := by
     apply isClosed_property hdense hclosed
     rintro ⟨w, hw⟩

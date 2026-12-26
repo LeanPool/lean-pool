@@ -35,7 +35,7 @@ def regularisedIntervalMildCurve
     ℝ → RealVectorL2 := fun s =>
       let τ := regularizedMildTimeClamp T hT s
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, τ.1)) (hSlice τ.1 τ.2)
+        (fun x : Vec3 => u (x, τ.val)) (hSlice τ.val τ.property)
 
 /-- The canonical Riesz pressure on a finite interval, built from its own
 clamped velocity path. -/

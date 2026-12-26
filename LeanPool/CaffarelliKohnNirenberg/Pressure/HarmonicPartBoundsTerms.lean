@@ -937,9 +937,7 @@ theorem harmonicPressurePart_term_bounds (k : ℕ) :
   let V : Set Vec3 := vec3Ball x₀ (ρ / 2)
   let W : Set Vec3 := vec3Ball x₀ ρ
   let Ann : Set Vec3 := pressureAnnulus x₀ ρ
-  have hW : MeasurableSet W := by
-    dsimp [W]
-    exact vec3Ball_measurable x₀ ρ
+  have hW : MeasurableSet W := vec3Ball_measurable x₀ ρ
   have hAnnSub : Ann ⊆ W := by
     intro y hy
     exact vec3Ball_mono (x := x₀) (r₁ := 3 * ρ / 4) (r₂ := ρ)
@@ -949,39 +947,19 @@ theorem harmonicPressurePart_term_bounds (k : ℕ) :
   have hC₁ρ : 0 ≤ cutoffGradientConstant / ρ := by positivity
   have hC₂ρ : 0 ≤ cutoffSecondDerivativeConstant / ρ ^ 2 := by positivity
   have hC₂ρ3 : 0 ≤ 3 * cutoffSecondDerivativeConstant / ρ ^ 2 := by positivity
-  have hsource2 (i j : Fin 3) :
-      ∀ y, (mixedSecond η i j y * pressureUTensor u c (y, s) i j) ≠ 0 →
-        y ∈ Ann := by
+  have hsource {g v : Vec3 → ℝ} (hg : ∀ y ∉ Ann, g y = 0) :
+      ∀ y, g y * v y ≠ 0 → y ∈ Ann := by
     intro y hy
-    by_contra hnot
-    have hz := hzero y hnot
-    exact hy (by rw [hz.2.1 i j, zero_mul])
-  have hsource3 (i j : Fin 3) :
-      ∀ y, (spatialDeriv η i y * pressureUTensor u c (y, s) i j) ≠ 0 →
-        y ∈ Ann := by
-    intro y hy
-    by_contra hnot
-    have hz := hzero y hnot
-    exact hy (by rw [hz.1 i, zero_mul])
-  have hsource4 (i j : Fin 3) :
-      ∀ y, (spatialDeriv η j y * pressureUTensor u c (y, s) i j) ≠ 0 →
-        y ∈ Ann := by
-    intro y hy
-    by_contra hnot
-    have hz := hzero y hnot
-    exact hy (by rw [hz.1 j, zero_mul])
-  have hsource5 :
-      ∀ y, (spatialLaplacian η y * p (y, s)) ≠ 0 → y ∈ Ann := by
-    intro y hy
-    by_contra hnot
-    have hz := hzero y hnot
-    exact hy (by rw [hz.2.2, zero_mul])
-  have hsource6 (j : Fin 3) :
-      ∀ y, (spatialDeriv η j y * p (y, s)) ≠ 0 → y ∈ Ann := by
-    intro y hy
-    by_contra hnot
-    have hz := hzero y hnot
-    exact hy (by rw [hz.1 j, zero_mul])
+    by_contra hyAnn
+    exact (mul_ne_zero_iff.mp hy).1 (hg y hyAnn)
+  have hsource2 (i j : Fin 3) := hsource (v := fun y => pressureUTensor u c (y, s) i j)
+    (fun y hy => (hzero y hy).2.1 i j)
+  have hsourceDerivative (i j l : Fin 3) := hsource
+    (v := fun y => pressureUTensor u c (y, s) i j) (fun y hy => (hzero y hy).1 l)
+  have hsource3 (i j : Fin 3) := hsourceDerivative i j i
+  have hsource4 (i j : Fin 3) := hsourceDerivative i j j
+  have hsource5 := hsource (v := fun y => p (y, s)) (fun y hy => (hzero y hy).2.2)
+  have hsource6 (j : Fin 3) := hsource (v := fun y => p (y, s)) (fun y hy => (hzero y hy).1 j)
   have hU2 (i j : Fin 3) :
       ∫ y, |mixedSecond η i j y * pressureUTensor u c (y, s) i j| ≤
         (cutoffSecondDerivativeConstant / ρ ^ 2) *
@@ -992,28 +970,17 @@ theorem harmonicPressurePart_term_bounds (k : ℕ) :
       (fun y => by simpa [hηeq] using
         pressure_cutoff_mixedSecond_bound x₀ hρ y i j)
       (fun y => pressure_component_abs_le_utensorNorm u c s y i j)
-  have hU3 (i j : Fin 3) :
-      ∫ y, |spatialDeriv η i y * pressureUTensor u c (y, s) i j| ≤
-        (cutoffGradientConstant / ρ) *
-          ∫ y in W, pressureUTensorNorm u c s y :=
-    integral_abs_mul_le_ball_indicator
-      (by simpa [mul_comm] using hdata.p3_integrable i j) hUint
+  have hUDerivative (i j l : Fin 3)
+      (hint : Integrable (fun y => spatialDeriv η l y * pressureUTensor u c (y, s) i j) volume) :
+      ∫ y, |spatialDeriv η l y * pressureUTensor u c (y, s) i j| ≤
+        (cutoffGradientConstant / ρ) * ∫ y in W, pressureUTensorNorm u c s y :=
+    integral_abs_mul_le_ball_indicator hint hUint
       (fun y => by unfold pressureUTensorNorm; positivity) hC₁ρ hW hAnnSub
-      (hsource3 i j)
-      (fun y => by simpa [hηeq] using
-        pressure_cutoff_spatialDeriv_bound x₀ hρ y i)
+      (hsourceDerivative i j l)
+      (fun y => by simpa [hηeq] using pressure_cutoff_spatialDeriv_bound x₀ hρ y l)
       (fun y => pressure_component_abs_le_utensorNorm u c s y i j)
-  have hU4 (i j : Fin 3) :
-      ∫ y, |spatialDeriv η j y * pressureUTensor u c (y, s) i j| ≤
-        (cutoffGradientConstant / ρ) *
-          ∫ y in W, pressureUTensorNorm u c s y :=
-    integral_abs_mul_le_ball_indicator
-      (by simpa [mul_comm] using hdata.p4_integrable i j) hUint
-      (fun y => by unfold pressureUTensorNorm; positivity) hC₁ρ hW hAnnSub
-      (hsource4 i j)
-      (fun y => by simpa [hηeq] using
-        pressure_cutoff_spatialDeriv_bound x₀ hρ y j)
-      (fun y => pressure_component_abs_le_utensorNorm u c s y i j)
+  have hU3 (i j : Fin 3) := hUDerivative i j i (by simpa [mul_comm] using hdata.p3_integrable i j)
+  have hU4 (i j : Fin 3) := hUDerivative i j j (by simpa [mul_comm] using hdata.p4_integrable i j)
   have hP5 :
       ∫ y, |spatialLaplacian η y * p (y, s)| ≤
         (3 * cutoffSecondDerivativeConstant / ρ ^ 2) *
@@ -1021,9 +988,7 @@ theorem harmonicPressurePart_term_bounds (k : ℕ) :
     integral_abs_mul_le_ball_indicator
       (by simpa [mul_comm] using hdata.p5_integrable) hpInt
       (fun y => abs_nonneg _) hC₂ρ3 hW hAnnSub hsource5
-      (fun y => by
-        have hLap := @harmonicPressurePart_term_bounds_hLap_1 η x₀ ρ hρ hηeq y
-        exact hLap)
+      (fun y => @harmonicPressurePart_term_bounds_hLap_1 η x₀ ρ hρ hηeq y)
       (fun y => by simp)
   have hP6 (j : Fin 3) :
       ∫ y, |spatialDeriv η j y * p (y, s)| ≤
@@ -1033,23 +998,13 @@ theorem harmonicPressurePart_term_bounds (k : ℕ) :
       (fun y => by simpa [hηeq] using
         pressure_cutoff_spatialDeriv_bound x₀ hρ y j)
       (fun y => by simp)
-  have hUboundW :
-      (∫ y in W, pressureUTensorNorm u c s y) ≤ 2 * ρ * A := by
-    simpa [W] using hUbound
-  have hPboundW :
-      (∫ y in W, |p (y, s)|) ≤ κ * ρ * B := by
-    simpa [W, κ] using hPbound
+  have hUboundW : (∫ y in W, pressureUTensorNorm u c s y) ≤ 2 * ρ * A := hUbound
+  have hPboundW : (∫ y in W, |p (y, s)|) ≤ κ * ρ * B := hPbound
   have h2term (i j : Fin 3) := @harmonicPressurePart_term_bounds_h2term_2 k cN hcN hN η u c p s x₀
     ρ hρ hdata A x hx hC₂ρ hsource2 hU2 hUboundW i j
-  have hcD0le : cD0 ≤ cD := by
-    dsimp [cD]
-    linarith only [hcD1, hcD2]
-  have hcD1le : cD1 ≤ cD := by
-    dsimp [cD]
-    linarith only [hcD0, hcD2]
-  have hcD2le : cD2 ≤ cD := by
-    dsimp [cD]
-    linarith only [hcD0, hcD1]
+  have hcD0le : cD0 ≤ cD := by dsimp [cD]; linarith only [hcD1, hcD2]
+  have hcD1le : cD1 ≤ cD := by dsimp [cD]; linarith only [hcD0, hcD2]
+  have hcD2le : cD2 ≤ cD := by dsimp [cD]; linarith only [hcD0, hcD1]
   have hDall {j : Fin 3} {g : Vec3 → ℝ}
       (hg : Integrable g volume) (hg0 : ∀ y ∉ Ann, g y = 0) :=
         @harmonicPressurePart_term_bounds_hDall_3 k cD0 hD0 cD1 hD1 cD2 hD2 x₀ ρ hρ x hx hcD0le
@@ -1064,12 +1019,12 @@ theorem harmonicPressurePart_term_bounds (k : ℕ) :
     s x₀ ρ hρ hdata B x hC₁ρ hsource6 hP6 hPboundW hDall j
   have hcontN {g : Vec3 → ℝ} (hg : Integrable g volume)
       (hg0 : ∀ y ∉ Ann, g y = 0) :
-      ContDiffOn ℝ (k : ℕ) (pressureNewtonianPotential g) V := by
-    exact contDiffOn_pressureNewtonianPotential_annulus hρ hg hg0 k
+      ContDiffOn ℝ (k : ℕ) (pressureNewtonianPotential g) V :=
+    contDiffOn_pressureNewtonianPotential_annulus hρ hg hg0 k
   have hcontD {j : Fin 3} {g : Vec3 → ℝ} (hg : Integrable g volume)
       (hg0 : ∀ y ∉ Ann, g y = 0) :
-      ContDiffOn ℝ (k : ℕ) (pressureNewtonianDerivativePotential j g) V := by
-    exact contDiffOn_pressureNewtonianDerivativePotential_annulus j hρ hg hg0 k
+      ContDiffOn ℝ (k : ℕ) (pressureNewtonianDerivativePotential j g) V :=
+    contDiffOn_pressureNewtonianDerivativePotential_annulus j hρ hg hg0 k
   have hcont2 := @harmonicPressurePart_term_bounds_hcont2_1 k η u c p s x₀ ρ hdata hsource2 hcontN
   have hcont3 := @harmonicPressurePart_term_bounds_hcont3_2 k η u c p s x₀ ρ hdata hsource3 hcontD
   have hcont4 := @harmonicPressurePart_term_bounds_hcont4_3 k η u c p s x₀ ρ hdata hsource4 hcontD
@@ -1079,9 +1034,7 @@ theorem harmonicPressurePart_term_bounds (k : ℕ) :
       by_contra hne
       exact hy (hsource5 y (by simpa [mul_comm] using hne)))).neg
   have hcont6 := @harmonicPressurePart_term_bounds_hcont6_8 k η u c p s x₀ ρ hdata x hsource6 hcontD
-  have hVopen : IsOpen V := by
-    dsimp [V]
-    exact isOpen_vec3Ball x₀ (ρ / 2)
+  have hVopen : IsOpen V := isOpen_vec3Ball x₀ (ρ / 2)
   have hxV : x ∈ V := by simpa [V] using hx
   have h2deriv := @harmonicPressurePart_term_bounds_h2deriv_9 k cN η u c p s x₀ ρ hdata A x
     hsource2 h2term hcontN hVopen hxV

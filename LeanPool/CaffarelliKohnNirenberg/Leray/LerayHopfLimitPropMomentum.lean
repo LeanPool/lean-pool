@@ -120,9 +120,7 @@ theorem lerayHopfLimit_momentum
   have hKcpt : IsCompact (tsupport φP) := hφ.2.1
   have hKmeas : MeasurableSet K := (isClosed_tsupport φP).measurableSet
   have hKS : K ⊆ S := hφ.2.2
-  have hKfin : volume K < ⊤ := by
-    have h : (volume : Measure (Vec3 × ℝ)) (tsupport φP) < ⊤ := hKcpt.measure_lt_top
-    exact h
+  have hKfin : volume K < ⊤ := hKcpt.measure_lt_top (μ := (volume : Measure (Vec3 × ℝ)))
   let μK : Measure ParabolicPoint := volume.restrict K
   have : IsFiniteMeasure μK := isFiniteMeasure_restrict.mpr hKfin.ne
   have hμK : μK ≤ μ := Measure.restrict_mono hKS le_rfl
@@ -219,8 +217,7 @@ theorem lerayHopfLimit_momentum
   -- the regularized identity on the support
   have hφpos : φ ∈ spaceTimeTestFunction (V := Vec3) (Set.univ : Set Vec3) (Ioi 0) :=
     ⟨hφ.1, hφ.2.1, hφ.2.2.trans (Set.prod_mono subset_rfl Ioo_subset_Ioi_self)⟩
-  have hKpos : K ⊆ spaceTimeSet (Set.univ : Set Vec3) (Ioi 0) :=
-    hφ.2.2.trans (Set.prod_mono subset_rfl Ioo_subset_Ioi_self)
+  have hKpos : K ⊆ spaceTimeSet (Set.univ : Set Vec3) (Ioi 0) := hφpos.2.2
   have hregK : ∀ n, ∫ z,
       -(∑ i : Fin 3, U n z i * timePartial (fun y => φ y i) z)
         - (∑ i : Fin 3, ∑ j : Fin 3, U n z i * J n z j * spatialPartial (fun y => φ y i) j z)

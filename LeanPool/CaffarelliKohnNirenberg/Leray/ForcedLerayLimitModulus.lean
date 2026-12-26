@@ -95,18 +95,18 @@ square-integrable field is continuous in time. -/
 private theorem forcedLerayLimit_pairing_continuousOn {U : ParabolicPoint → Vec3}
     (hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => U (x, t)) 2 volume)
     (hcont : Continuous (fun t : Set.Ici (0 : ℝ) =>
-      realVectorL2OfCoordinateFunction (fun x : Vec3 => U (x, t.1)) (hSlice t.1 t.2)))
+      realVectorL2OfCoordinateFunction (fun x : Vec3 => U (x, t.val)) (hSlice t.val t.property)))
     {w : Vec3 → Vec3} (hw : MemLp w 2 volume) :
     ContinuousOn (fun t => ∫ x, ∑ i : Fin 3, U (x, t) i * w x i) (Ici 0) := by
   rw [continuousOn_iff_continuous_domRestrict]
   have heq : (Ici (0 : ℝ)).domRestrict (fun t => ∫ x, ∑ i : Fin 3, U (x, t) i * w x i) =
       fun t : Set.Ici (0 : ℝ) => inner ℝ
-        (realVectorL2OfCoordinateFunction (fun x : Vec3 => U (x, t.1)) (hSlice t.1 t.2))
+        (realVectorL2OfCoordinateFunction (fun x : Vec3 => U (x, t.val)) (hSlice t.val t.property))
         (realVectorL2OfCoordinateFunction w hw) := by
     funext t
     rw [inner_realVectorL2OfCoordinateFunction
-      (realVectorL2OfCoordinateFunction_rep _ (hSlice t.1 t.2)).symm w hw]
-    change ∫ x, ∑ i : Fin 3, U (x, t.1) i * w x i = _
+      (realVectorL2OfCoordinateFunction_rep _ (hSlice t.val t.property)).symm w hw]
+    change ∫ x, ∑ i : Fin 3, U (x, t.val) i * w x i = _
     exact integral_congr_ae (Eventually.of_forall fun x =>
       Finset.sum_congr rfl fun i _ => mul_comm _ _)
   rw [heq]
@@ -758,21 +758,10 @@ theorem forcedLerayLimit_time_modulus_uniform
     IsCompact.of_isClosed_subset hK (isClosed_tsupport _) (hwK i)
   have hM2 := forcedLerayLimit_test_divergence_le hM1
   let Cenn : ℝ≥0∞ :=
-    ENNReal.ofReal M1 * ∑ _i : Fin 3, ∑ _j : Fin 3,
-        (9 * ENNReal.ofReal E1) ^ (1 / 2 : ℝ) * ENNReal.ofReal E1 ^ (1 / 2 : ℝ) *
-          c ^ ((1 : ℝ) - 2 / 5) +
-      ENNReal.ofReal M1 * ∑ _i : Fin 3, ∑ _j : Fin 3,
-        ENNReal.ofReal G1 ^ (1 / 2 : ℝ) * vK ^ (1 / 2 : ℝ) * c ^ ((1 / 2 : ℝ) - 2 / 5) +
-      ENNReal.ofReal M0 * ∑ _i : Fin 3,
-        Ff ^ (1 / 2 : ℝ) * vK ^ (1 / 2 : ℝ) * c ^ ((1 / 2 : ℝ) - 2 / 5) +
-      ENNReal.ofReal (3 * M1) *
-        (vK ^ (1 / 2 : ℝ) * Q ^ (1 / 2 : ℝ) * vK ^ (1 / 3 : ℝ) *
-          c ^ ((1 / 2 : ℝ) - 2 / 5)) +
-      ENNReal.ofReal (3 * M1) * (MP5 * vK ^ (2 / 5 : ℝ))
-  have hCenn_le : Cenn ≤ ENNReal.ofReal (M0 + M1) * (a1 + a2 + a3 + 3 * a4 + 3 * a5) := by
-    change ENNReal.ofReal M1 * a1 + ENNReal.ofReal M1 * a2 + ENNReal.ofReal M0 * a3 +
-        ENNReal.ofReal (3 * M1) * a4 + ENNReal.ofReal (3 * M1) * a5 ≤ _
-    exact forcedLerayLimit_weighted_coefficient_le hM0nn hM1nn
+    ENNReal.ofReal M1 * a1 + ENNReal.ofReal M1 * a2 + ENNReal.ofReal M0 * a3 +
+      ENNReal.ofReal (3 * M1) * a4 + ENNReal.ofReal (3 * M1) * a5
+  have hCenn_le : Cenn ≤ ENNReal.ofReal (M0 + M1) * (a1 + a2 + a3 + 3 * a4 + 3 * a5) :=
+    forcedLerayLimit_weighted_coefficient_le hM0nn hM1nn
   have hfin : a1 + a2 + a3 + 3 * a4 + 3 * a5 ≠ ⊤ :=
     forcedLerayLimit_modulus_coefficient_ne_top E1 G1 Ff Q MP5 c vK
       (forcedLerayLimit_coordinate_energy_ne_top (hf T1 hT1)) hQfin.ne hMP5.ne
@@ -813,7 +802,8 @@ theorem forcedLerayLimit_time_modulus_uniform
   let μ1 : Measure ParabolicPoint :=
     volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T1))
   have hU3 : MemLp U 3 μ1 := (forcedRegVelocity_memLp_slab ρ a ha f hf ε hε T1 hT1).2.2.1
-  have hJ3 : MemLp J 3 μ1 := memLp_pi_iff.2 fun i => (hJ3i i).trans_lt hMJ
+  have hJ3 : MemLp J 3 μ1 := memLp_pi_iff.2 fun i =>
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 ((hJ3i i).trans_lt hMJ)
   have hD2 : MemLp D 2 μ1 := (hR2 T1 hT1).1
   have hf2 : MemLp f 2 μ1 := hf T1 hT1
   have hu2 : ∀ S : ℝ, 0 < S →
@@ -828,8 +818,9 @@ theorem forcedLerayLimit_time_modulus_uniform
     (Set.prod_mono (subset_univ K) subset_rfl)
   have hKmeas : MeasurableSet K := hK.measurableSet
   have hvK : vK ≠ ⊤ := hK.measure_lt_top.ne
-  have hpFK : MemLp pF (ENNReal.ofReal (3 / 2 : ℝ)) νK :=
-    (hpFloc K (Ioo 0 T1) hKmeas measurableSet_Ioo subset_rfl).trans_lt
+  have hpFK : MemLp pF (ENNReal.ofReal (3 / 2 : ℝ)) νK := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
+    exact (hpFloc K (Ioo 0 T1) hKmeas measurableSet_Ioo subset_rfl).trans_lt
       (ENNReal.mul_lt_top (ENNReal.mul_lt_top
         (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hvK)
         (ENNReal.rpow_lt_top_of_nonneg (by norm_num) measure_Ioo_lt_top.ne))

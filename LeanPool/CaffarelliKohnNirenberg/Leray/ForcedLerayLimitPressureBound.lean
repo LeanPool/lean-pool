@@ -259,7 +259,8 @@ theorem forcedLerayLimit_uniform_slab_bounds
     rfl
   have hmp := parabolicHomeomorphSymm_measurePreserving.restrict_preimage hSmeas
   rw [hpre] at hmp
-  have hJ3 : MemLp J 3 μ := memLp_pi_iff.2 fun i => (hJi i).trans_lt hMJ
+  have hJ3 : MemLp J 3 μ := memLp_pi_iff.2 fun i =>
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 ((hJi i).trans_lt hMJ)
   have hUprod : MemLp (fun z : Vec3 × ℝ => U (parabolicHomeomorph.symm z)) 3
       ((volume : Measure (Vec3 × ℝ)).restrict (lerayPressureLimitSlab T)) :=
     hU3.comp_measurePreserving hmp
@@ -308,7 +309,8 @@ theorem forcedRegTransport_memLp_three_slab
     MemLp (regUniformMollifiedVelocity ρ ε hε (forcedRegVelocity ρ a ha f hf ε)) 3
       (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T))) := by
   obtain ⟨M3, MJ, MP, -, hMJ, -, hunif⟩ := forcedLerayLimit_uniform_slab_bounds ρ a ha f hf T hT
-  exact memLp_pi_iff.2 fun i => ((hunif ε hε).2.1 i).trans_lt hMJ
+  exact memLp_pi_iff.2 fun i =>
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (((hunif ε hε).2.1 i).trans_lt hMJ)
 
 end CKN.Leray
 

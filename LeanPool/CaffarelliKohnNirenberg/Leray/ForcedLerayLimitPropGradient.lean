@@ -153,6 +153,45 @@ private theorem forcedLerayLimitGradient_inner_toLp
   filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hfx hgx
   rw [hfx, hgx, Real.inner_apply]
 
+private theorem tendsto_eLpNorm_indicator_sub_of_aeCover
+    {X : Type*} [MeasurableSpace X] {μ : Measure X} {K : ℕ → Set X}
+    (hKcover : AECover μ atTop K) {w : X → ℝ} (hw : MemLp w 2 μ) :
+    Tendsto (fun m => eLpNorm ((K m).indicator w - w) 2 μ) atTop (𝓝 0) := by
+  have hKmeas : ∀ m, MeasurableSet (K m) := hKcover.measurableSet
+  have hdiff : ∀ m, (K m).indicator w - w = -((K m)ᶜ.indicator w) := by
+    intro m
+    funext z
+    by_cases hz : z ∈ K m <;> simp [hz]
+  have hlin : Tendsto (fun m => ∫⁻ z, ‖(K m)ᶜ.indicator w z‖ₑ ^ (2 : ℝ) ∂μ)
+      atTop (𝓝 0) := by
+    have hlim0 : (∫⁻ _z : X, (0 : ℝ≥0∞) ∂μ) = 0 := lintegral_zero
+    rw [← hlim0]
+    refine tendsto_lintegral_of_dominated_convergence' (fun z => ‖w z‖ₑ ^ (2 : ℝ))
+      (fun m => ((hw.aestronglyMeasurable.indicator (hKmeas m).compl).eNorm.pow_const _))
+      (fun m => Eventually.of_forall fun z => ?_) ?_ ?_
+    · by_cases hz : z ∈ (K m)ᶜ
+      · simp [hz]
+      · simp only [indicator_of_notMem hz, eNorm_zero]
+        exact (ENNReal.zero_rpow_of_pos (by norm_num)).le.trans bot_le
+    · have hfin := (memLp_iff_lintegral_rpow_eNorm_lt_top
+        (by norm_num) (by norm_num) hw.aestronglyMeasurable).1 hw
+      simpa only [ENNReal.toReal_ofNat] using hfin.ne
+    · filter_upwards [hKcover.ae_eventually_mem] with z hz
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [hz] with m hm
+      simp [hm, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)]
+  have hrpow : Tendsto (fun m =>
+      (∫⁻ z, ‖(K m)ᶜ.indicator w z‖ₑ ^ (2 : ℝ) ∂μ) ^ (1 / 2 : ℝ)) atTop (𝓝 0) := by
+    have hc := ((ENNReal.continuous_rpow_const (y := (1 / 2 : ℝ))).tendsto 0).comp hlin
+    simpa [Function.comp_def, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+      using hc
+  refine hrpow.congr' (Eventually.of_forall fun m => ?_)
+  dsimp only
+  rw [hdiff m, eLpNorm_neg,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
+      (hw.aestronglyMeasurable.indicator (hKmeas m).compl)]
+  simp only [ENNReal.toReal_ofNat]
+
 /-- The global gradient clause of `prop:forced-limit` on one slab
 `ℝ³ × (0,T)`: weak `L²` convergence of the gradients on the members of an
 exhaustion of the slab, with a uniform bound on the slab, gives a
@@ -263,10 +302,12 @@ theorem forcedLerayLimit_globalGradient_outputs
       (fun n z => toCompactnessGradientFiber (Dseq n z)) G B hDmember hGmember
       hGmeas.aemeasurable
   have hGL2 : MemLp G 2 μ := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact (forcedLerayLimitGradient_eLpNorm_le_of_lintegral G hGmeas B hGslab).trans_lt
       (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hB.ne)
   have hDL2 : ∀ n, MemLp (fun z => toCompactnessGradientFiber (Dseq n z)) 2 μ := by
     intro n
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact (forcedLerayLimitGradient_eLpNorm_le_of_lintegral _ (hDmeas n) B
       (hDenergy n)).trans_lt (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hB.ne)
   -- the matrix field of the limit
@@ -314,51 +355,11 @@ theorem forcedLerayLimit_globalGradient_outputs
   -- the truncated tests
   have hwK : ∀ m, MemLp ((K m).indicator w) 2 μ :=
     fun m => hw.indicator (hKmeas m).nullMeasurableSet
-  have htail : Tendsto (fun m => eLpNorm ((K m).indicator w - w) 2 μ) atTop (𝓝 0) := by
-    have hdiff : ∀ m, (K m).indicator w - w = -((K m)ᶜ.indicator w) := by
-      intro m
-      funext z
-      by_cases hz : z ∈ K m <;> simp [hz]
-    have hlin : Tendsto (fun m => ∫⁻ z, ‖(K m)ᶜ.indicator w z‖ₑ ^ (2 : ℝ) ∂μ)
-        atTop (𝓝 0) := by
-      have hlim0 : (∫⁻ _z : Vec3 × ℝ, (0 : ℝ≥0∞) ∂μ) = 0 := lintegral_zero
-      rw [← hlim0]
-      refine tendsto_lintegral_of_dominated_convergence' (fun z => ‖w z‖ₑ ^ (2 : ℝ))
-        (fun m => ((hw.aestronglyMeasurable.indicator (hKmeas m).compl).eNorm.pow_const _))
-        (fun m => Eventually.of_forall fun z => ?_) ?_ ?_
-      · by_cases hz : z ∈ (K m)ᶜ
-        · simp [hz]
-        · simp only [indicator_of_notMem hz, eNorm_zero]
-          exact (ENNReal.zero_rpow_of_pos (by norm_num)).le.trans bot_le
-      · have hfin := hw.eLpNorm_lt_top
-        rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
-          hw.aestronglyMeasurable] at hfin
-        simp only [ENNReal.toReal_ofNat] at hfin
-        exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 hfin |>.ne
-      · filter_upwards [hKcover.ae_eventually_mem] with z hz
-        refine tendsto_const_nhds.congr' ?_
-        filter_upwards [hz] with m hm
-        simp [hm, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)]
-    have hrpow : Tendsto (fun m =>
-        (∫⁻ z, ‖(K m)ᶜ.indicator w z‖ₑ ^ (2 : ℝ) ∂μ) ^ (1 / 2 : ℝ)) atTop (𝓝 0) := by
-      have hc := ((ENNReal.continuous_rpow_const (y := (1 / 2 : ℝ))).tendsto 0).comp hlin
-      simpa [Function.comp_def, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
-        using hc
-    refine hrpow.congr' (Eventually.of_forall fun m => ?_)
-    dsimp only
-    rw [hdiff m, eLpNorm_neg,
-      eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
-        (hw.aestronglyMeasurable.indicator (hKmeas m).compl)]
-    simp only [ENNReal.toReal_ofNat]
   have hy : Tendsto (fun m => (hwK m).toLp ((K m).indicator w)) atTop (𝓝 (hw.toLp w)) := by
     rw [tendsto_iff_norm_sub_tendsto_zero]
-    have hnorm : ∀ m, ‖(hwK m).toLp ((K m).indicator w) - hw.toLp w‖ =
-        (eLpNorm ((K m).indicator w - w) 2 μ).toReal := by
-      intro m
-      rw [← MemLp.toLp_sub, Lp.norm_toLp]
-    simp only [hnorm]
-    have hc := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp htail
-    simpa [Function.comp_def] using hc
+    simpa only [← MemLp.toLp_sub, Lp.norm_toLp, Function.comp_def, ENNReal.toReal_zero] using
+      (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp
+        (tendsto_eLpNorm_indicator_sub_of_aeCover hKcover hw)
   -- convergence against each truncated test, from the local weak limits
   have hconv : ∀ m, Tendsto
       (fun n => inner ℝ ((hcoordD n).toLp (fun z => Dseq n z i j))

@@ -45,11 +45,11 @@ def theoremAClippedCellCost (R₁ : ℝ)
     (p : ParabolicPoint → ℝ) (f : ParabolicPoint → Vec3)
     (N : Fin 3 → Vec3 → ℝ → ℝ → ℝ → ℝ≥0∞) (i : Fin 3)
     (c : ParabolicPoint × {r : ℝ // 0 < r}) : ℝ≥0∞ :=
-  min (∫⁻ s in Ioc (c.1.2 - c.2.1 ^ 2) c.1.2 ∩ Ioc (-(R₁ ^ 2)) 0,
-      N i c.1.1 c.1.2 (2 * c.2.1) s ^ (6 / 5 : ℝ))
-    (∫⁻ s in Ioc (c.1.2 - c.2.1 ^ 2) c.1.2 ∩ Ioc (-(R₁ ^ 2)) 0,
+  min (∫⁻ s in Ioc (c.1.2 - c.2.val ^ 2) c.1.2 ∩ Ioc (-(R₁ ^ 2)) 0,
+      N i c.1.1 c.1.2 (2 * c.2.val) s ^ (6 / 5 : ℝ))
+    (∫⁻ s in Ioc (c.1.2 - c.2.val ^ 2) c.1.2 ∩ Ioc (-(R₁ ^ 2)) 0,
       originClauseGaugeMajorant R₁ u Du p f c.1
-        (show 0 < 2 * c.2.1 from mul_pos (by norm_num) c.2.2) s ^ (6 / 5 : ℝ))
+        (show 0 < 2 * c.2.val from mul_pos (by norm_num) c.2.property) s ^ (6 / 5 : ℝ))
 
 
 
@@ -96,9 +96,9 @@ theorem theoremA_field_cell_cost_of_slice_majorant
         HasWeakPartialDerivOn (vec3Ball 0 R₁) i
           (fun y => p (y, s)) (fun y => Dp (y, s) i)) ∧
       (∀ (c : ParabolicPoint × {r : ℝ // 0 < r}),
-        c.2.1 ≤ (1 - R₁) / 2 →
+        c.2.val ≤ (1 - R₁) / 2 →
         c.1 ∈ closure (parabolicCylinder (0 : Vec3) 0 R₁) → ∀ i : Fin 3,
-        (∫⁻ w in parabolicCylinder c.1.1 c.1.2 c.2.1 ∩
+        (∫⁻ w in parabolicCylinder c.1.1 c.1.2 c.2.val ∩
           parabolicCylinder (0 : Vec3) 0 R₁,
           ENNReal.ofReal |Dp w i| ^ (6 / 5 : ℝ)) ≤
             theoremAClippedCellCost R₁ u Du p f N i c) := by
@@ -109,11 +109,11 @@ theorem theoremA_field_cell_cost_of_slice_majorant
   intro c hmargin hc i
   apply le_min
   · apply originClauseCarrierCellIntegral_le_of_double_radius hR₁.le hR₁one.le hI
-      c.2.2 (((measurable_pi_apply i).comp hDp).aemeasurable.restrict)
+      c.2.property (((measurable_pi_apply i).comp hDp).aemeasurable.restrict)
       (hfield.mono (fun _ hs => hs i))
-    exact hslice i c.1.1 c.1.2 (2 * c.2.1) (mul_pos (by norm_num) c.2.2)
-      ((originClauseGauge_doubleRadius_subset_unit hR₁ hR₁one c.2.2 hmargin hc).trans hdom)
-  · exact hgauge c.1 hc c.2.1 c.2.2 (by linarith only [hmargin]) i
+    exact hslice i c.1.1 c.1.2 (2 * c.2.val) (mul_pos (by norm_num) c.2.property)
+      ((originClauseGauge_doubleRadius_subset_unit hR₁ hR₁one c.2.property hmargin hc).trans hdom)
+  · exact hgauge c.1 hc c.2.val c.2.property (by linarith only [hmargin]) i
 
 private theorem norm_power_integral_eq
     {Dp : ParabolicPoint → Vec3} (hDp : Measurable Dp)
@@ -161,18 +161,18 @@ theorem theoremA_clause_integrals_of_cover_budget
         ∀ r : ℝ, 0 < r → r ≤ R₁ →
         ∃ s : Finset (ParabolicPoint × {r : ℝ // 0 < r}),
           (parabolicCylinder z.1 z.2 r ∩ parabolicCylinder (0 : Vec3) 0 R₁) ⊆
-            ⋃ c ∈ s, parabolicCylinder c.1.1 c.1.2 c.2.1 ∩
+            ⋃ c ∈ s, parabolicCylinder c.1.1 c.1.2 c.2.val ∩
               parabolicCylinder (0 : Vec3) 0 R₁ ∧
-          (∀ c ∈ s, c.2.1 ≤ (1 - R₁) / 2 ∧
+          (∀ c ∈ s, c.2.val ≤ (1 - R₁) / 2 ∧
             c.1 ∈ closure (parabolicCylinder (0 : Vec3) 0 R₁)) ∧
           (∑ c ∈ s, theoremAClippedCellCost R₁ u Du p f N i c) ≤
             A * ENNReal.ofReal
               (r ^ (5 * (1 - (6 / 5 : ℝ) / min ((1 / τ + 8 / 25)⁻¹) q)))) ∧
       (∀ i : Fin 3, ∃ s : Finset (ParabolicPoint × {r : ℝ // 0 < r}),
           parabolicCylinder (0 : Vec3) 0 R₁ ⊆
-            ⋃ c ∈ s, parabolicCylinder c.1.1 c.1.2 c.2.1 ∩
+            ⋃ c ∈ s, parabolicCylinder c.1.1 c.1.2 c.2.val ∩
               parabolicCylinder (0 : Vec3) 0 R₁ ∧
-          (∀ c ∈ s, c.2.1 ≤ (1 - R₁) / 2 ∧
+          (∀ c ∈ s, c.2.val ≤ (1 - R₁) / 2 ∧
             c.1 ∈ closure (parabolicCylinder (0 : Vec3) 0 R₁)) ∧
           (∑ c ∈ s, theoremAClippedCellCost R₁ u Du p f N i c) ≤ B)) :
     ∃ Dp : ParabolicPoint → Vec3, Measurable Dp ∧
@@ -195,9 +195,9 @@ theorem theoremA_clause_integrals_of_cover_budget
     hR₁ (by linarith only [hR₁34]) hsol hdom N hslice
   have hsum (i : Fin 3) (S : Set ParabolicPoint)
       (s : Finset (ParabolicPoint × {r : ℝ // 0 < r}))
-      (hcover : S ⊆ ⋃ c ∈ s, parabolicCylinder c.1.1 c.1.2 c.2.1 ∩
+      (hcover : S ⊆ ⋃ c ∈ s, parabolicCylinder c.1.1 c.1.2 c.2.val ∩
         parabolicCylinder (0 : Vec3) 0 R₁)
-      (hgeom : ∀ c ∈ s, c.2.1 ≤ (1 - R₁) / 2 ∧
+      (hgeom : ∀ c ∈ s, c.2.val ≤ (1 - R₁) / 2 ∧
         c.1 ∈ closure (parabolicCylinder (0 : Vec3) 0 R₁)) :
       (∫⁻ w in S, ENNReal.ofReal |Dp w i| ^ (6 / 5 : ℝ)) ≤
         ∑ c ∈ s, theoremAClippedCellCost R₁ u Du p f N i c := by

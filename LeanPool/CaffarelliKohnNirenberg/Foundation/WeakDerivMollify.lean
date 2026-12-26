@@ -961,6 +961,27 @@ private theorem inner_real_toLp_eq_integral
   simp only [Real.inner_apply]
   exact hpoint x
 
+private theorem tendsto_integral_weighted_mul_of_eLpNorm_sub_zero
+    {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : ℕ → X → ℝ} {f₀ g₀ weight : X → ℝ} {C : NNReal}
+    (hw : AEStronglyMeasurable weight μ) (hC : ∀ x, ‖weight x‖₊ ≤ C)
+    (hf : ∀ n, MemLp (f n) 2 μ) (hf₀ : MemLp f₀ 2 μ)
+    (hg : ∀ n, MemLp (g n) 2 μ) (hg₀ : MemLp g₀ 2 μ)
+    (hfconv : Tendsto (fun n => eLpNorm (f n - f₀) 2 μ) atTop (𝓝 0))
+    (hgconv : Tendsto (fun n => eLpNorm (g n - g₀) 2 μ) atTop (𝓝 0)) :
+    Tendsto (fun n => ∫ x, f n x * (weight x * g n x) ∂μ) atTop
+      (𝓝 (∫ x, f₀ x * (weight x * g₀ x) ∂μ)) := by
+  have hleft := tendsto_toLp_of_eLpNorm_sub_zero hf hf₀ hfconv
+  have hright := tendsto_toLp_mul_left_of_nnnorm_bound hw hC hg hg₀ hgconv
+  have hpair {a b : X → ℝ} (ha : MemLp a 2 μ) (hb : MemLp b 2 μ) :
+      inner ℝ (ha.toLp a) ((memLp_mul_left_of_nnnorm_bound hw hb
+        (Filter.Eventually.of_forall hC)).toLp (fun x => weight x * b x)) =
+      ∫ x, a x * (weight x * b x) ∂μ :=
+    inner_real_toLp_eq_integral ha _ (fun _ => rfl)
+  rw [← hpair hf₀ hg₀]
+  refine ((continuous_inner.tendsto _).comp (hleft.prodMk_nhds hright)).congr' ?_
+  exact Filter.Eventually.of_forall fun n => hpair (hf n) (hg n)
+
 /-- The square of a locally square-integrable weak solution has the expected weak time
 derivative on compactly supported tests (manuscript `def:sws`). The formula is written as
 the finite sum of scalar pairings; `u` and `g` are the zero extensions of `w` and `Dtw`.
@@ -1057,46 +1078,6 @@ theorem weak_time_derivative_sq
     hψcont.measurable.aestronglyMeasurable
   have hφmeas : AEStronglyMeasurable φ (volume : Measure (Vec3 × ℝ)) :=
     hφ.continuous.measurable.aestronglyMeasurable
-  have hUεLp (i : Fin 3) :
-      Tendsto (fun n => (hUεmem i n).toLp (uε i n)) atTop
-        (𝓝 ((hL2u i).toLp (u i))) :=
-    tendsto_toLp_of_eLpNorm_sub_zero (hUεmem i) (hL2u i) (hUεconv i)
-  have hGεLp (i : Fin 3) :
-      Tendsto (fun n => (hGεmem i n).toLp (gε i n)) atTop
-        (𝓝 ((hL2g i).toLp (g i))) :=
-    tendsto_toLp_of_eLpNorm_sub_zero (hGεmem i) (hL2g i) (hGεconv i)
-  have hψεULp (i : Fin 3) :
-      Tendsto
-        (fun n => (memLp_mul_left_of_nnnorm_bound hψmeas (hUεmem i n)
-          (Filter.Eventually.of_forall hCψ)).toLp (fun q => ψ q * uε i n q)) atTop
-        (𝓝 ((memLp_mul_left_of_nnnorm_bound hψmeas (hL2u i)
-          (Filter.Eventually.of_forall hCψ)).toLp (fun q => ψ q * u i q))) :=
-    tendsto_toLp_mul_left_of_nnnorm_bound hψmeas hCψ (fun n => hUεmem i n)
-      (hL2u i) (hUεconv i)
-  have hφGεLp (i : Fin 3) :
-      Tendsto
-        (fun n => (memLp_mul_left_of_nnnorm_bound hφmeas (hGεmem i n)
-          (Filter.Eventually.of_forall hCφ)).toLp (fun q => φ q * gε i n q)) atTop
-        (𝓝 ((memLp_mul_left_of_nnnorm_bound hφmeas (hL2g i)
-          (Filter.Eventually.of_forall hCφ)).toLp (fun q => φ q * g i q))) :=
-    tendsto_toLp_mul_left_of_nnnorm_bound hφmeas hCφ (fun n => hGεmem i n)
-      (hL2g i) (hGεconv i)
-  have hAconv (i : Fin 3) :
-      Tendsto (fun n => inner ℝ ((hUεmem i n).toLp (uε i n))
-        ((memLp_mul_left_of_nnnorm_bound hψmeas (hUεmem i n)
-          (Filter.Eventually.of_forall hCψ)).toLp (fun q => ψ q * uε i n q))) atTop
-        (𝓝 (inner ℝ ((hL2u i).toLp (u i))
-          ((memLp_mul_left_of_nnnorm_bound hψmeas (hL2u i)
-            (Filter.Eventually.of_forall hCψ)).toLp (fun q => ψ q * u i q)))) := by
-    exact (continuous_inner.tendsto _).comp ((hUεLp i).prodMk_nhds (hψεULp i))
-  have hBconv (i : Fin 3) :
-      Tendsto (fun n => inner ℝ ((hUεmem i n).toLp (uε i n))
-        ((memLp_mul_left_of_nnnorm_bound hφmeas (hGεmem i n)
-          (Filter.Eventually.of_forall hCφ)).toLp (fun q => φ q * gε i n q))) atTop
-        (𝓝 (inner ℝ ((hL2u i).toLp (u i))
-          ((memLp_mul_left_of_nnnorm_bound hφmeas (hL2g i)
-            (Filter.Eventually.of_forall hCφ)).toLp (fun q => φ q * g i q)))) := by
-    exact (continuous_inner.tendsto _).comp ((hUεLp i).prodMk_nhds (hφGεLp i))
   have hcomponent (i : Fin 3) (n : ℕ) :
       (∫ q : Vec3 × ℝ, uε i n q ^ 2 * ψ q ∂(volume : Measure (Vec3 × ℝ))) =
         -(2 * ∫ q : Vec3 × ℝ, uε i n q * (φ q * gε i n q)
@@ -1112,55 +1093,15 @@ theorem weak_time_derivative_sq
       have hraw := hresult.2.2 i
       simpa [u, g, uε, gε, w₀, Dtw₀, V, parabolicHomeomorph_symm_apply] using hraw
     simpa [ψ] using mollified_square_time_identity (hUεsmooth i n) hφ hφc hcomm
-  have hAeq (i : Fin 3) (n : ℕ) :
-      inner ℝ ((hUεmem i n).toLp (uε i n))
-        ((memLp_mul_left_of_nnnorm_bound hψmeas (hUεmem i n)
-          (Filter.Eventually.of_forall hCψ)).toLp (fun q => ψ q * uε i n q)) =
-        ∫ q : Vec3 × ℝ, uε i n q ^ 2 * ψ q ∂(volume : Measure (Vec3 × ℝ)) := by
-    exact inner_real_toLp_eq_integral (hUεmem i n)
-      (memLp_mul_left_of_nnnorm_bound hψmeas (hUεmem i n)
-        (Filter.Eventually.of_forall hCψ)) (fun q => by ring)
-  have hBeq (i : Fin 3) (n : ℕ) :
-      inner ℝ ((hUεmem i n).toLp (uε i n))
-        ((memLp_mul_left_of_nnnorm_bound hφmeas (hGεmem i n)
-          (Filter.Eventually.of_forall hCφ)).toLp (fun q => φ q * gε i n q)) =
-        ∫ q : Vec3 × ℝ, uε i n q * (φ q * gε i n q)
-          ∂(volume : Measure (Vec3 × ℝ)) := by
-    exact inner_real_toLp_eq_integral (hUεmem i n)
-      (memLp_mul_left_of_nnnorm_bound hφmeas (hGεmem i n)
-        (Filter.Eventually.of_forall hCφ)) (fun _ => rfl)
   have hAlim (i : Fin 3) :
-      Tendsto (fun n => ∫ q : Vec3 × ℝ, uε i n q ^ 2 * ψ q
-        ∂(volume : Measure (Vec3 × ℝ))) atTop
-        (𝓝 (∫ q : Vec3 × ℝ, u i q ^ 2 * ψ q ∂(volume : Measure (Vec3 × ℝ)))) := by
-    have hAeqLimit : inner ℝ ((hL2u i).toLp (u i))
-        ((memLp_mul_left_of_nnnorm_bound hψmeas (hL2u i)
-          (Filter.Eventually.of_forall hCψ)).toLp (fun q => ψ q * u i q)) =
-        ∫ q : Vec3 × ℝ, u i q ^ 2 * ψ q ∂(volume : Measure (Vec3 × ℝ)) := by
-      exact inner_real_toLp_eq_integral (hL2u i)
-        (memLp_mul_left_of_nnnorm_bound hψmeas (hL2u i)
-          (Filter.Eventually.of_forall hCψ)) (fun q => by ring)
-    rw [← hAeqLimit]
-    refine (hAconv i).congr' ?_
-    filter_upwards [] with n
-    exact hAeq i n
-  have hBlim (i : Fin 3) :
-      Tendsto (fun n => ∫ q : Vec3 × ℝ, uε i n q * (φ q * gε i n q)
-        ∂(volume : Measure (Vec3 × ℝ))) atTop
-        (𝓝 (∫ q : Vec3 × ℝ, u i q * (φ q * g i q)
-          ∂(volume : Measure (Vec3 × ℝ)))) := by
-    have hBeqLimit : inner ℝ ((hL2u i).toLp (u i))
-        ((memLp_mul_left_of_nnnorm_bound hφmeas (hL2g i)
-          (Filter.Eventually.of_forall hCφ)).toLp (fun q => φ q * g i q)) =
-        ∫ q : Vec3 × ℝ, u i q * (φ q * g i q)
-          ∂(volume : Measure (Vec3 × ℝ)) :=
-      inner_real_toLp_eq_integral (hL2u i)
-        (memLp_mul_left_of_nnnorm_bound hφmeas (hL2g i)
-          (Filter.Eventually.of_forall hCφ)) (fun _ => rfl)
-    rw [← hBeqLimit]
-    refine (hBconv i).congr' ?_
-    filter_upwards [] with n
-    exact hBeq i n
+      Tendsto (fun n => ∫ q : Vec3 × ℝ, uε i n q ^ 2 * ψ q) atTop
+        (𝓝 (∫ q : Vec3 × ℝ, u i q ^ 2 * ψ q)) := by
+    simpa only [pow_two, ← mul_assoc, mul_right_comm] using
+      tendsto_integral_weighted_mul_of_eLpNorm_sub_zero hψmeas hCψ
+        (hUεmem i) (hL2u i) (hUεmem i) (hL2u i) (hUεconv i) (hUεconv i)
+  have hBlim (i : Fin 3) :=
+    tendsto_integral_weighted_mul_of_eLpNorm_sub_zero hφmeas hCφ
+      (hUεmem i) (hL2u i) (hGεmem i) (hL2g i) (hUεconv i) (hGεconv i)
   have hlimit (i : Fin 3) :
       (∫ q : Vec3 × ℝ, u i q ^ 2 * ψ q ∂(volume : Measure (Vec3 × ℝ))) =
         -(2 * ∫ q : Vec3 × ℝ, u i q * (φ q * g i q)

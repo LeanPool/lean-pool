@@ -146,8 +146,8 @@ private theorem lpNorm_bound_of_eLpNorm_paper
     lpNorm g (ENNReal.ofReal p) volume ≤
       K.toReal * lpNorm f (ENNReal.ofReal p) volume := by
   have hfiniteG : eLpNorm g (ENNReal.ofReal p) volume < ∞ := by
-    exact hbound.trans_lt (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hK) hf)
-  have hfiniteF : eLpNorm f (ENNReal.ofReal p) volume ≠ ∞ := hf.ne
+    exact hbound.trans_lt (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hK) hf.eLpNorm_lt_top)
+  have hfiniteF : eLpNorm f (ENNReal.ofReal p) volume ≠ ∞ := hf.eLpNorm_ne_top
   rw [lpNorm, lpNorm]
   rw [← ENNReal.toReal_mul]
   exact (ENNReal.toReal_le_toReal hfiniteG.ne
@@ -462,11 +462,9 @@ private theorem raw_rieszSecond_memLp_of_duality
   have hfinite' :
       ∫⁻ x, ‖u x‖ₑ ^ (ENNReal.ofReal p).toReal ∂volume < ∞ := by
     simpa only [absE, Real.eNorm_eq_ofReal_abs, ENNReal.toReal_ofReal hp0.le] using hfinite
-  have hmem : MemLp u (ENNReal.ofReal p) volume := by
-    rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal
-      (ENNReal.ofReal_ne_zero_iff.mpr hp0) ENNReal.ofReal_ne_top hu.aestronglyMeasurable]
-    exact ENNReal.rpow_lt_top_of_nonneg
-      (one_div_nonneg.mpr ENNReal.toReal_nonneg) hfinite'.ne
+  have hmem : MemLp u (ENNReal.ofReal p) volume :=
+    (memLp_iff_lintegral_rpow_eNorm_lt_top (ENNReal.ofReal_ne_zero_iff.mpr hp0)
+      ENNReal.ofReal_ne_top hu.aestronglyMeasurable).2 hfinite'
   have hroot : (ENNReal.ofReal (B ^ p)) ^ (1 / p) = ENNReal.ofReal B := by
     rw [← ENNReal.ofReal_rpow_of_nonneg hBnonneg hp0.le, ← ENNReal.rpow_mul]
     rw [mul_one_div_cancel hp0.ne', ENNReal.rpow_one]

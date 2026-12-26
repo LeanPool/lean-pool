@@ -457,18 +457,12 @@ private theorem pressure_cutoff_potential_growth_assembly
     newtonianDerivativePotentialGrowthConstant ij.2 (g3 ij.1 ij.2) R₀
   let C4 : Fin 3 × Fin 3 → ℝ := fun ij =>
     newtonianDerivativePotentialGrowthConstant ij.1 (g4 ij.1 ij.2) R₀
-  have hf2 : pressureP2 η u c s = fun x => ∑ ij : Fin 3 × Fin 3, f2 ij x := by
-    funext x
-    simp only [pressureP2, f2, g2]
+  have flatten (g : Fin 3 × Fin 3 → Vec3 → ℝ) (x : Vec3) :
+      (∑ i : Fin 3, ∑ j : Fin 3, g (i, j) x) = ∑ ij : Fin 3 × Fin 3, g ij x := by
     rw [← Finset.univ_product_univ, Finset.sum_product]
-  have hf3 : pressureP3 η u c s = fun x => ∑ ij : Fin 3 × Fin 3, f3 ij x := by
-    funext x
-    simp only [pressureP3, f3, g3]
-    rw [← Finset.univ_product_univ, Finset.sum_product]
-  have hf4 : pressureP4 η u c s = fun x => ∑ ij : Fin 3 × Fin 3, f4 ij x := by
-    funext x
-    simp only [pressureP4, f4, g4]
-    rw [← Finset.univ_product_univ, Finset.sum_product]
+  have hf2 : pressureP2 η u c s = fun x => ∑ ij : Fin 3 × Fin 3, f2 ij x := funext (flatten f2)
+  have hf3 : pressureP3 η u c s = fun x => ∑ ij : Fin 3 × Fin 3, f3 ij x := funext (flatten f3)
+  have hf4 : pressureP4 η u c s = fun x => ∑ ij : Fin 3 × Fin 3, f4 ij x := funext (flatten f4)
   have ⟨h2mem, h2bound⟩ := finite_potential_sum_memLp_growth
     (P := pressureP2 η u c s) f2 C2 hf2
     (fun ij r hr => (hp2ij ij.1 ij.2).1 r hr)
@@ -541,9 +535,6 @@ private theorem pressure_cutoff_potential_growth_assembly
           newtonianDerivativePotentialGrowthConstant j (g6 j) R₀) * (1 + r) := by
         rw [← Finset.mul_sum]
         ring
-  let H : Vec3 → ℝ :=
-    (((pressureP2 η u c s + pressureP3 η u c s) + pressureP4 η u c s) +
-      pressureP5 η p s) + pressureP6 η p s
   let C_H : ℝ := (∑ ij : Fin 3 × Fin 3, C2 ij) +
     (∑ ij : Fin 3 × Fin 3, C3 ij) + (∑ ij : Fin 3 × Fin 3, C4 ij) +
     newtonianPotentialGrowthConstant g5 R₀ +
@@ -558,12 +549,6 @@ private theorem pressure_cutoff_potential_growth_assembly
     (C5 := newtonianPotentialGrowthConstant g5 R₀)
     (C6 := ∑ j : Fin 3, 2 * newtonianDerivativePotentialGrowthConstant j (g6 j) R₀)
     h2mem h3mem h4mem hp5mem hp6mem h2bound h3bound h4bound hp5bound hp6bound
-  have hHmem : ∀ r : ℝ, 0 < r → MemLp H (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume.restrict (euclideanBall (0 : Vec3) r)) := by
-    simpa [H] using hHmem'
-  have hHbound : ∀ r : ℝ, 0 < r → lpNorm H (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume.restrict (euclideanBall (0 : Vec3) r)) ≤ C_H * (1 + r) := by
-    simpa [H, C_H] using hHbound'
   have hC_H : 0 ≤ C_H := by
     dsimp [C_H, C2, C3, C4]
     apply add_nonneg
@@ -581,9 +566,7 @@ private theorem pressure_cutoff_potential_growth_assembly
       intro j hj
       exact mul_nonneg (by norm_num)
         (newtonianDerivativePotentialGrowthConstant_nonneg j hR₀ _)
-  refine ⟨C_H, hC_H, ?_, ?_⟩
-  · simpa [H] using hHmem
-  · simpa [H] using hHbound
+  exact ⟨C_H, hC_H, hHmem', hHbound'⟩
 
 
 /-- On every compact local box, the cutoff tensor source is globally in
@@ -653,13 +636,8 @@ theorem pressureSecondExtension_residual_growth_ae_of_sws_localBox
   filter_upwards [hslice, hgradJ, hforce, hpT] with s hs hg hJ hp
   have hgu6 := velocity_norm_memLp_six_on_ball hρ hball hs.1 hs.2 (hg ·)
   let μ : Measure Vec3 := volume.restrict (vec3Ball z.1 ρ)
-  have hμtop : μ Set.univ < ∞ := by
-    simpa [μ, Measure.restrict_apply MeasurableSet.univ, univ_inter] using
-      (by
-        rw [volume_vec3Ball_eq]
-        exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.ofReal_lt_top)
-          ENNReal.ofReal_lt_top : volume (vec3Ball z.1 ρ) < ∞)
-  let : IsFiniteMeasure μ := ⟨hμtop⟩
+  have hμ : IsFiniteMeasure μ :=
+    isFiniteMeasure_restrict.mpr (CKN.Foundation.Parabolic.Integration.volume_vec3Ball_lt_top).ne
   have huMeas : AEMeasurable (fun x : Vec3 => u (x, s)) μ := by
     exact (hs.1.aestronglyMeasurable.mono_measure
       (Measure.restrict_mono_set volume hball)).aemeasurable
@@ -750,7 +728,7 @@ theorem pressureSecondExtension_residual_growth_ae_of_sws_localBox
   let g5 : Vec3 → ℝ := fun y => p (y, s) * spatialLaplacian η y
   let g6 : Fin 3 → Vec3 → ℝ := fun j y => spatialDeriv η j y * p (y, s)
   have ⟨hg2, hg3, hg4, hg5, hg6⟩ :=
-    pressure_cutoff_compact_sources_memLp_six_fifths ⟨hμtop⟩ η R₀ hB0
+    pressure_cutoff_compact_sources_memLp_six_fifths hμ η R₀ hB0
       hηsmooth hηsupport hηlapB hUmeas hU32 hp
       hηmBound hηdBound hηlapBound
   let H : Vec3 → ℝ :=

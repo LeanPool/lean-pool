@@ -157,7 +157,8 @@ private theorem regPressure_interpolate_one_fiveThirds
   let g : α → ℝ := fun x => ‖f x‖ ^ (1 / 6 : ℝ)
   let k : α → ℝ := fun x => ‖f x‖ ^ (5 / 6 : ℝ)
   have hG : MemLp g (ENNReal.ofReal (6 : ℝ)) μ := by
-    have hRpow := hF1.norm_rpow_div (ENNReal.ofReal (1 / 6 : ℝ))
+    have hRpow := hF1.norm_rpow_div (q := ENNReal.ofReal (1 / 6 : ℝ))
+      (by norm_num) (by finiteness)
     have hExponent : ENNReal.ofReal (1 : ℝ) /
         ENNReal.ofReal (1 / 6 : ℝ) = ENNReal.ofReal (6 : ℝ) := by
       rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < (1 / 6 : ℝ))]
@@ -165,7 +166,8 @@ private theorem regPressure_interpolate_one_fiveThirds
     rw [hExponent] at hRpow
     simpa [g] using hRpow
   have hH : MemLp k (ENNReal.ofReal (2 : ℝ)) μ := by
-    have hRpow := hF53.norm_rpow_div (ENNReal.ofReal (5 / 6 : ℝ))
+    have hRpow := hF53.norm_rpow_div (q := ENNReal.ofReal (5 / 6 : ℝ))
+      (by norm_num) (by finiteness)
     have hExponent : ENNReal.ofReal (5 / 3 : ℝ) /
         ENNReal.ofReal (5 / 6 : ℝ) = ENNReal.ofReal (2 : ℝ) := by
       rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < (5 / 6 : ℝ))]

@@ -72,7 +72,7 @@ theorem stability_tendsto_eLpNorm_product_three
         (hmul _ _ hf.aestronglyMeasurable
           ((hG n).sub hg).aestronglyMeasurable)
   let C := eLpNorm g 3 μ
-  have hC : C < ⊤ := hg
+  have hC : C < ⊤ := hg.eLpNorm_lt_top
   have hC1 : C + 1 ≠ ⊤ := ENNReal.add_ne_top.mpr ⟨hC.ne, ENNReal.one_ne_top⟩
   have hGbound : ∀ᶠ n : ℕ in atTop, eLpNorm (G n) 3 μ ≤ C + 1 := by
     filter_upwards [hGconv.eventually (Iio_mem_nhds
@@ -94,7 +94,7 @@ theorem stability_tendsto_eLpNorm_product_three
   have hsecond : Tendsto
       (fun n => eLpNorm f 3 μ * eLpNorm (G n - g) 3 μ)
       atTop (nhds 0) := by
-    simpa using ENNReal.Tendsto.const_mul hGconv (Or.inr hf.ne)
+    simpa using ENNReal.Tendsto.const_mul hGconv (Or.inr hf.eLpNorm_ne_top)
   have hmajor : Tendsto
       (fun n => eLpNorm (F n - f) 3 μ * (C + 1) +
         eLpNorm f 3 μ * eLpNorm (G n - g) 3 μ)

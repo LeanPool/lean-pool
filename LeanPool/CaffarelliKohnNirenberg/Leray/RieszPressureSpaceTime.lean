@@ -309,7 +309,7 @@ theorem exists_rieszPressure_component_memLp_bound_of_compact
       rw [one_div, mul_inv_cancel₀ hr0, ENNReal.rpow_one]
       rw [ENNReal.rpow_one]
   have hPmem : MemLp P (ENNReal.ofReal r) (volume : Measure (Vec3 × ℝ)) := by
-    change eLpNorm P (ENNReal.ofReal r) (volume : Measure (Vec3 × ℝ)) < ∞
+    rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_ne_zero_iff.mpr (zero_lt_one.trans hr))]
     apply lt_of_le_of_lt hFinalBound
     exact ENNReal.mul_lt_top (by simp) hFmem.eLpNorm_lt_top
   exact ⟨P, hPm, hPslice, hPmem, hFinalBound⟩

@@ -385,67 +385,67 @@ theorem sum_lintegral_ball_gradient_energy_le_of_coloring
   have hG : Measurable G := hf.lintegral_prod_left'
   let E : ι → ℝ≥0∞ := fun i => ∫⁻ t in J, ∫⁻ x in B i, f (x,t) ∂volume
   have hpartition :
-      (∑ i, E i) = ∑ j : Fin N, ∑ i : {i : ι // color i = j}, E i.1 := by
+      (∑ i, E i) = ∑ j : Fin N, ∑ i : {i : ι // color i = j}, E i.val := by
     let e : ι ≃ Σ j : Fin N, {i : ι // color i = j} := {
       toFun := fun i => ⟨color i, ⟨i, rfl⟩⟩
-      invFun := fun p => p.2.1
+      invFun := fun p => p.2.val
       left_inv := by intro i; rfl
       right_inv := by
         rintro ⟨j, ⟨i, hij⟩⟩
         cases hij
         rfl }
     calc
-      (∑ i, E i) = ∑ p : Σ j : Fin N, {i : ι // color i = j}, E p.2.1 :=
-        Fintype.sum_equiv e E (fun p => E p.2.1) (by intro i; rfl)
-      _ = ∑ j : Fin N, ∑ i : {i : ι // color i = j}, E i.1 := by
+      (∑ i, E i) = ∑ p : Σ j : Fin N, {i : ι // color i = j}, E p.2.val :=
+        Fintype.sum_equiv e E (fun p => E p.2.val) (by intro i; rfl)
+      _ = ∑ j : Fin N, ∑ i : {i : ι // color i = j}, E i.val := by
         simpa using Fintype.sum_sigma'
-          (fun j (i : {i : ι // color i = j}) => E i.1)
+          (fun j (i : {i : ι // color i = j}) => E i.val)
   have hcolor (j : Fin N) :
-      (∑ i : {i : ι // color i = j}, E i.1) ≤
+      (∑ i : {i : ι // color i = j}, E i.val) ≤
         ∫⁻ t in J, G t ∂volume := by
     let D : Finset {i : ι // color i = j} := Finset.univ
     have hdisj : Set.PairwiseDisjoint
-        (↑D : Set {i : ι // color i = j}) (fun i => B i.1) := by
+        (↑D : Set {i : ι // color i = j}) (fun i => B i.val) := by
       intro i hi k hk hne
       apply Set.disjoint_left.mpr
       intro y hyi hyk
-      have hik : i.1 ≠ k.1 := by
+      have hik : i.val ≠ k.val := by
         intro heq
         apply hne
         exact Subtype.ext heq
-      have hsame : color i.1 = color k.1 := i.2.trans k.2.symm
-      exact (hdisjoint i.1 k.1 hik hsame).le_bot ⟨hyi, hyk⟩
-    have hmeas : ∀ i ∈ D, MeasurableSet (B i.1) := by
+      have hsame : color i.val = color k.val := i.property.trans k.property.symm
+      exact (hdisjoint i.val k.val hik hsame).le_bot ⟨hyi, hyk⟩
+    have hmeas : ∀ i ∈ D, MeasurableSet (B i.val) := by
       intro i hi
-      exact hB i.1
-    have hcover' : Set.iUnion (fun i : {i : ι // color i = j} => B i.1) ⊆ U := by
+      exact hB i.val
+    have hcover' : Set.iUnion (fun i : {i : ι // color i = j} => B i.val) ⊆ U := by
       intro y hy
       rcases Set.mem_iUnion.mp hy with ⟨i, hi⟩
-      exact hsubset i.1 hi
-    have hcover : ⋃ i ∈ D, B i.1 ⊆ U := by
+      exact hsubset i.val hi
+    have hcover : ⋃ i ∈ D, B i.val ⊆ U := by
       simpa [D] using hcover'
     have hspace (t : ℝ) :
-        (∑ i : {i : ι // color i = j}, ∫⁻ x in B i.1, f (x,t) ∂volume) ≤
+        (∑ i : {i : ι // color i = j}, ∫⁻ x in B i.val, f (x,t) ∂volume) ≤
           G t := by
-      change (∑ i ∈ D, ∫⁻ x in B i.1, f (x,t) ∂volume) ≤ G t
+      change (∑ i ∈ D, ∫⁻ x in B i.val, f (x,t) ∂volume) ≤ G t
       exact CKN.Foundation.sum_lintegral_le_of_finite_disjoint D
-        (fun i => B i.1) U (fun x => f (x,t)) hdisj hmeas hcover
+        (fun i => B i.val) U (fun x => f (x,t)) hdisj hmeas hcover
     have hq (i : {i : ι // color i = j}) : Measurable (fun t : ℝ =>
-        ∫⁻ x in B i.1, f (x,t) ∂volume) := by
+        ∫⁻ x in B i.val, f (x,t) ∂volume) := by
       exact (hf).lintegral_prod_left'
     calc
-      (∑ i : {i : ι // color i = j}, E i.1) =
+      (∑ i : {i : ι // color i = j}, E i.val) =
           ∫⁻ t in J, ∑ i : {i : ι // color i = j},
-            ∫⁻ x in B i.1, f (x,t) ∂volume ∂volume := by
+            ∫⁻ x in B i.val, f (x,t) ∂volume ∂volume := by
         symm
         simpa [E] using (lintegral_finsetSum' (μ := volume.restrict J)
-          Finset.univ (f := fun i t => ∫⁻ x in B i.1, f (x,t) ∂volume)
+          Finset.univ (f := fun i t => ∫⁻ x in B i.val, f (x,t) ∂volume)
           (fun i hi => (hq i).aemeasurable.restrict))
       _ ≤ ∫⁻ t in J, G t ∂volume := by
         apply lintegral_mono
         exact hspace
   calc
-    (∑ i, E i) = ∑ j : Fin N, ∑ i : {i : ι // color i = j}, E i.1 := hpartition
+    (∑ i, E i) = ∑ j : Fin N, ∑ i : {i : ι // color i = j}, E i.val := hpartition
     _ ≤ ∑ _j : Fin N, ∫⁻ t in J, G t ∂volume :=
       Finset.sum_le_sum fun j hj => hcolor j
     _ = ∑ _j : Fin N, ∫⁻ t in J, ∫⁻ x in U, f (x,t) ∂volume ∂volume := rfl

@@ -57,7 +57,7 @@ theorem potentialComponent_locallyIntegrableOn {Dpot : Vec3 → Vec3}
     eLpNorm_mono_ae hmeas
       (Eventually.of_forall fun x => norm_le_pi_norm (Dpot x) k)
   have hmem : MemLp (fun x => Dpot x k) (ENNReal.ofReal (6 / 5 : ℝ)) volume :=
-    hcomp.trans_lt hDmem.eLpNorm_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (hcomp.trans_lt hDmem.eLpNorm_lt_top)
   exact (hmem.locallyIntegrable
     (ENNReal.one_le_ofReal.2 (by norm_num))).locallyIntegrableOn B
 
@@ -166,7 +166,8 @@ theorem slice_selected_gradient_of_potential_representation
       refine ENNReal.add_lt_top.mpr ⟨ENNReal.add_lt_top.mpr ⟨?_, hSh.lt_top⟩, hSw.lt_top⟩
       exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
         (ENNReal.sum_lt_top.mpr fun i _ => (hV i).eLpNorm_lt_top)
-    exact memLp_pi_iff.mpr fun k => (hbound k).trans_lt hfin
+    exact memLp_pi_iff.mpr fun k =>
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 ((hbound k).trans_lt hfin)
   · intro k
     have hP : HasWeakPartialDerivOn B k
         (fun x => ∑ i, pressureNewtonianDerivativePotential i (fun y => V y i) x)

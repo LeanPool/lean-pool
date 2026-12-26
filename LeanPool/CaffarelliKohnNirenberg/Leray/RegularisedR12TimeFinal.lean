@@ -320,16 +320,16 @@ theorem regularisedR12_timeDerivative
       regularizedMildTimeClamp_eq_of_mem T hT.le ht]
     exact hRep t ht
   have hL2Continuous : Continuous (fun t : Set.Icc (0 : ℝ) T =>
-      realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.1))
-        (hSlice t.1 t.2)) := by
+      realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.val))
+        (hSlice t.val t.property)) := by
     have hUcont := regularizedGlobalMildCurve_continuous ρ ε hε b₀ h₀
     have hRepCont : (fun t : Set.Icc (0 : ℝ) T =>
-        realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.1))
-          (hSlice t.1 t.2)) = fun t => U t.1 := by
+        realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.val))
+          (hSlice t.val t.property)) = fun t => U t.val := by
       funext t
-      exact hRep t.1 t.2
+      exact hRep t.val t.property
     rw [hRepCont]
-    exact hUcont.comp continuous_subtype_val
+    exact hUcont.comp continuous_subtypeVal
   have hMild : ∀ t : ℝ, (ht : t ∈ Set.Icc 0 T) →
       realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t)) (hSlice t ht) =
         realHeatOperator t ht.1 b₀ - regularizedMildStokesIntegral

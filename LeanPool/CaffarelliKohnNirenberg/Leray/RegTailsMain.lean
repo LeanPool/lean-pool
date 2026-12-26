@@ -96,8 +96,8 @@ theorem regTails_contract_slice_memLp
     let Dp : ParabolicPoint → Vec3 := fun z i => spatialPartial (fun y => p y) i z
     (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
-        realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.1))
-          (hSlice t.1 t.2)) ∧
+        realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.val))
+          (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → IsWeakDivFreeL2 (fun x => u (x, t))) ∧
@@ -189,8 +189,8 @@ theorem regTails_contract_energy_bounds
     let Dp : ParabolicPoint → Vec3 := fun z i => spatialPartial (fun y => p y) i z
     (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
-        realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.1))
-          (hSlice t.1 t.2)) ∧
+        realVectorL2OfCoordinateFunction (fun x : Vec3 => u (x, t.val))
+          (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → IsWeakDivFreeL2 (fun x => u (x, t))) ∧

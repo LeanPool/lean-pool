@@ -297,45 +297,12 @@ theorem lin34_centred_potentials_memLp_and_growth
       pressureNewtonianDerivativePotential i (lin34CentredTensorGradientJ u x₀ hρ s i j))
     (C := C4)
     (fun i j ρ hρ => (hp4ij i j).1 ρ hρ) (fun i j ρ hρ => (hp4ij i j).2 ρ hρ)
-  have h2mem : ∀ r : ℝ, 0 < r →
-      MemLp (pressureP2 (mollifiedBallCutoff x₀ hρ) (lin34CentredVelocity u x₀ ρ) 0 s)
-        (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict (euclideanBall (0 : Vec3) r)) := by
-    intro r hr
-    rw [hP2eq]
-    exact h2.1 r hr
-  have h2bound : ∀ r : ℝ, 0 < r →
-      lpNorm (pressureP2 (mollifiedBallCutoff x₀ hρ) (lin34CentredVelocity u x₀ ρ) 0 s)
-        (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict (euclideanBall (0 : Vec3) r)) ≤
-        (∑ i : Fin 3, ∑ j : Fin 3, C2 i j) * (1 + r) := by
-    intro r hr
-    rw [hP2eq]
-    exact h2.2 r hr
-  have h3mem : ∀ r : ℝ, 0 < r →
-      MemLp (pressureP3 (mollifiedBallCutoff x₀ hρ) (lin34CentredVelocity u x₀ ρ) 0 s)
-        (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict (euclideanBall (0 : Vec3) r)) := by
-    intro r hr
-    rw [hP3eq]
-    exact h3.1 r hr
-  have h3bound : ∀ r : ℝ, 0 < r →
-      lpNorm (pressureP3 (mollifiedBallCutoff x₀ hρ) (lin34CentredVelocity u x₀ ρ) 0 s)
-        (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict (euclideanBall (0 : Vec3) r)) ≤
-        (∑ i : Fin 3, ∑ j : Fin 3, C3 i j) * (1 + r) := by
-    intro r hr
-    rw [hP3eq]
-    exact h3.2 r hr
-  have h4mem : ∀ r : ℝ, 0 < r →
-      MemLp (pressureP4 (mollifiedBallCutoff x₀ hρ) (lin34CentredVelocity u x₀ ρ) 0 s)
-        (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict (euclideanBall (0 : Vec3) r)) := by
-    intro r hr
-    rw [hP4eq]
-    exact h4.1 r hr
-  have h4bound : ∀ r : ℝ, 0 < r →
-      lpNorm (pressureP4 (mollifiedBallCutoff x₀ hρ) (lin34CentredVelocity u x₀ ρ) 0 s)
-        (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict (euclideanBall (0 : Vec3) r)) ≤
-        (∑ i : Fin 3, ∑ j : Fin 3, C4 i j) * (1 + r) := by
-    intro r hr
-    rw [hP4eq]
-    exact h4.2 r hr
+  rw [← hP2eq] at h2
+  rw [← hP3eq] at h3
+  rw [← hP4eq] at h4
+  obtain ⟨h2mem, h2bound⟩ := h2
+  obtain ⟨h3mem, h3bound⟩ := h3
+  obtain ⟨h4mem, h4bound⟩ := h4
   have h5mem : ∀ r : ℝ, 0 < r →
       MemLp (pressureP5 (mollifiedBallCutoff x₀ hρ) p s) (ENNReal.ofReal (3 / 2 : ℝ))
         (volume.restrict (euclideanBall (0 : Vec3) r)) := by

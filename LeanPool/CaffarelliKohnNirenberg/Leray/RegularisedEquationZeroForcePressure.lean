@@ -48,7 +48,8 @@ theorem forcePressure_zero_ae_on_interval (T : ℝ) (hT : 0 < T) :
   obtain ⟨hft, hweak⟩ := hgt
   have hmem : MemLp (fun x : Vec3 => forcePressure f hf (x, t))
       (ENNReal.ofReal (6 : ℝ)) volume := by
-    exact (ENNReal.rpow_lt_top_iff_of_pos (by norm_num)).1 htop
+    exact (memLp_iff_eLpNorm_of_ne_zero h6).2
+        ((ENNReal.rpow_lt_top_iff_of_pos (by norm_num : 0 < (2 : ℝ))).1 htop)
   have hmem' : MemLp (fun x : Vec3 => forcePressure f hf (x, t)) 6 volume := by
     simpa [ENNReal.ofReal_ofNat] using hmem
   have hgradzero : forcePressureGradientFunction (fun x : Vec3 => f (x, t)) hft =

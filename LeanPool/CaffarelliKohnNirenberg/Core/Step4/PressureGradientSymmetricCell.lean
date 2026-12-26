@@ -48,7 +48,7 @@ theorem pressure_gradient_morreyVecMem_of_cell_bounds_real
     (hcell : ∀ i : Fin 3, ∀ z : ParabolicPoint,
       ∀ r : {r : ℝ // 0 < r},
       morreyCell (6 / 5 : ℝ) κ
-        (S.indicator (fun w => Dp w i)) z r.1 ≤ ENNReal.ofReal C) :
+        (S.indicator (fun w => Dp w i)) z r.val ≤ ENNReal.ofReal C) :
     morreyVecMem (6 / 5 : ℝ) κ S Dp := by
   rw [morreyVecMem_iff_cylinder_lt_top (by norm_num) hκ]
   intro i

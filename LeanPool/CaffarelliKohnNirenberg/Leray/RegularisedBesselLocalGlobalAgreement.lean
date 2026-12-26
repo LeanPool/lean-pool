@@ -50,7 +50,7 @@ theorem regularisedBesselLocalRealFixedPoint_eq_global
     regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ)
       (by positivity) (u t) =
       complexifyVectorL2
-        (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.1) := by
+        (regularizedGlobalMildCurve ρ ε hε b₀ hbJ t.val) := by
   let T := regularisedBesselLocalLifespan ρ ε hε k b
   let v := regularisedBesselRealPartPath k T u
   have htraj : IsRegularizedMildTrajectory ρ ε hε b₀ T v :=

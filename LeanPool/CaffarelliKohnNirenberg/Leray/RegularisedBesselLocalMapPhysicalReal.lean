@@ -49,20 +49,20 @@ theorem regularisedBesselLocalMap_real_toLp
     regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ) (by positivity)
       (regularisedBesselLocalMap ρ ε hε k b T hT u t) =
     complexifyVectorL2
-      (realHeatOperator t.1 t.2.1 b₀ -
+      (realHeatOperator t.val t.property.1 b₀ -
         ∫ τ in (0 : ℝ)..T,
           mildShiftedStokesIntegrand
-            (regularizedMildClampedTensorTrajectory ρ ε hε T hT v) t.1 τ) := by
+            (regularizedMildClampedTensorTrajectory ρ ε hε T hT v) t.val τ) := by
   let E := regularisedBesselSobolevToL2CLM ((2 * k : ℕ) : ℝ) (by positivity)
   rw [regularisedBesselLocalMap_apply]
-  change E (regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.1 t.2.1 b -
+  change E (regularisedBesselHeat ((2 * k : ℕ) : ℝ) t.val t.property.1 b -
     ∫ τ in (0 : ℝ)..T,
       regularisedBesselShiftedStokesIntegrand k
-        (regularisedBesselClampedTensorPath ρ ε hε k T hT u) t.1 τ) = _
+        (regularisedBesselClampedTensorPath ρ ε hε k T hT u) t.val τ) = _
   rw [map_sub,
-    regularisedBesselHeat_real_toLp k t.1 t.2.1 b b₀ hb,
+    regularisedBesselHeat_real_toLp k t.val t.property.1 b b₀ hb,
     regularisedBesselShiftedStokesIntegral_real_toLp
-      ρ ε hε k T hT u v huv R hR hu hv t.1,
+      ρ ε hε k T hT u v huv R hR hu hv t.val,
     map_sub]
 
 end CKN.Leray

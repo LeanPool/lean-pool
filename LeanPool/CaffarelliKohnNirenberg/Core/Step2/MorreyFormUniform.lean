@@ -151,7 +151,7 @@ private theorem uniform_morreyBallNorm_le_of_cell_bound
       morreyBallCell P τ g z r ≤ K) :
     morreyBallNorm P τ g ≤ K := by
   unfold morreyBallNorm
-  refine iSup_le fun z => iSup_le fun r => hcell z r.1 r.2
+  refine iSup_le fun z => iSup_le fun r => hcell z r.val r.property
 
 private theorem uniform_ballPowerIntegral_zero {p : ℝ} {Q : Set ParabolicPoint}
     {g : ParabolicPoint → ℝ} {z : ParabolicPoint} {r : ℝ} (hp : 0 < p)
@@ -209,7 +209,7 @@ private theorem uniform_local_setup {Ω : Set Vec3} {I : Set ℝ}
       max (max (alpha u z' (8 * ρ)) (beta u Du z' (8 * ρ)))
         (delta p z' (8 * ρ) ^ 2) ≤ M * (8 * ρ) ^ (2 / 5 : ℝ) := by
   subst Q₂
-  obtain ⟨w, hwz, hw0⟩ := Set.nonempty_iff_ne_empty.mpr hz
+  obtain ⟨w, hwz, hw0⟩ := Set.ne_empty_iff_nonempty.mp hz
   have hw0' : dist w z₀ < r₂ / 4 := hw0
   let z' : ParabolicPoint := (w.1, w.2 + (2 * ρ) ^ 2)
   have hshift : dist z' w ≤ 2 * ρ := by

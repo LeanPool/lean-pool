@@ -166,8 +166,8 @@ theorem lerayHopfLimit_regPairing_lipschitz
     (U : ParabolicPoint → Vec3) (p : ParabolicPoint → ℝ)
     (hSliceMem : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => U (x, t)) 2 volume)
     (hSliceCont : Continuous (fun t : Set.Ici (0 : ℝ) =>
-      realVectorL2OfCoordinateFunction (fun x : Vec3 => U (x, t.1))
-        (hSliceMem t.1 t.2)))
+      realVectorL2OfCoordinateFunction (fun x : Vec3 => U (x, t.val))
+        (hSliceMem t.val t.property)))
     (hSliceDiv : ∀ t : ℝ, 0 ≤ t → IsWeakDivFreeL2 (fun x => U (x, t)))
     (hUc : ∀ i, ContinuousOn (fun z => U z i)
       (spaceTimeSet (Set.univ : Set Vec3) (Ioi 0)))
@@ -303,13 +303,13 @@ theorem lerayHopfLimit_regPairing_lipschitz
     intro t ht
     rw [lerayHopfLimit_inner_realVectorL2]
   have hgcont : ContinuousWithinAt g (Ici 0) 0 := by
-    have hc : Continuous (fun t : Set.Ici (0 : ℝ) => g t.1) := by
-      have heq : (fun t : Set.Ici (0 : ℝ) => g t.1) = fun t => inner ℝ
-          (realVectorL2OfCoordinateFunction (fun x : Vec3 => U (x, t.1))
-            (hSliceMem t.1 t.2))
+    have hc : Continuous (fun t : Set.Ici (0 : ℝ) => g t.val) := by
+      have heq : (fun t : Set.Ici (0 : ℝ) => g t.val) = fun t => inner ℝ
+          (realVectorL2OfCoordinateFunction (fun x : Vec3 => U (x, t.val))
+            (hSliceMem t.val t.property))
           (realVectorL2OfCoordinateFunction (fun x : Vec3 => fun i => w i x) hW) := by
         funext t
-        exact hgrep t.1 t.2
+        exact hgrep t.val t.property
       rw [heq]
       exact hSliceCont.inner continuous_const
     have hcon : ContinuousOn g (Ici 0) := by

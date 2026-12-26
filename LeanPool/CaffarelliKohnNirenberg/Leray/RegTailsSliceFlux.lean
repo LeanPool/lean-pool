@@ -280,7 +280,7 @@ private theorem regTails_scalar_l4_flux_bounds
             B ^ (1 / 4 : ℝ) * G ^ (3 / 4 : ℝ) := by
         gcongr
   have hV4sqmem : MemLp (fun x : Vec3 => V x ^ (2 : ℕ)) 2 volume := by
-    have h := hV4mem.norm_rpow_div (ENNReal.ofReal (2 : ℝ))
+    have h := hV4mem.norm_rpow_div (q := (ENNReal.ofReal (2 : ℝ))) (by norm_num) (by finiteness)
     have hexp : ENNReal.ofReal (4 : ℝ) / ENNReal.ofReal (2 : ℝ) = 2 := by
       rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2)]
       norm_num
@@ -779,7 +779,7 @@ theorem regTails_slice_flux_bound
     exact ENNReal.mul_lt_top
       (ENNReal.mul_lt_top (ENNReal.mul_lt_top (by norm_num) hSf) hVf) hWf
   have hV4mem : MemLp V (ENNReal.ofReal (4 : ℝ)) volume :=
-    memLp_iff.mpr (lt_of_le_of_lt hV4bound hV4boundFinite)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt hV4bound hV4boundFinite)
   rcases regTails_scalar_l4_flux_bounds V W B G hG hVnonneg hV4bound
       hV4boundFinite hV4mem hUboundL2 hGdef with ⟨hV4realBound, hV4sqmem⟩
   have hMoll4bound : (eLpNorm J (ENNReal.ofReal (4 : ℝ)) volume).toReal ≤
