@@ -244,6 +244,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/FormalLearningTheory      https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel
   LeanPool/FormalizingGMT            https://github.com/uw-math-ai/FormalizingGMT
   LeanPool/FourExponentials          https://github.com/carlok/four-exponentials-palomar
+  LeanPool/FourTranslations          https://github.com/kanicoro0/regular-polygon-four-translations
   LeanPool/FourierDecayInterval      https://github.com/mycaule/lean-pool
   LeanPool/Freely290                 https://github.com/vchangv520-lgtm/freely290
   LeanPool/FriezePatterns            https://github.com/Antoine-dSG/frieze_patterns
@@ -374,6 +375,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
                                      https://github.com/LionSR/TNLean
   LeanPool/MatroidFlatAverages       https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26
   LeanPool/MaxFlowMinCut             https://github.com/jtraverso/erdos-81-chordal-clique-partitions
+  LeanPool/MercaConjectures          https://github.com/sohan-bhat/merca-divisor-conjectures-lean
   LeanPool/MetricCodes               https://github.com/openai/ten-proofs
   LeanPool/MicrowaveNetworks         https://github.com/matteonerini/formalizing-analog-computing
   LeanPool/MinModulusUniqueMultisetSum
@@ -411,6 +413,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/OSforGFF                  https://github.com/mrdouglasny/OSforGFF
   LeanPool/OddPrimeValuationDistribution
                                      https://github.com/lyfar/gkp-carry-lean
+  LeanPool/OddUpperCounts            https://github.com/Sinity/odd-upper-counts
   LeanPool/Odlyzko                   https://github.com/ImperialCollegeLondon/FLT
   LeanPool/OhbaNRW                   https://github.com/jtraverso/ohba-conjecture-noel-reed-wu
   LeanPool/OneManifold               https://github.com/sweeneyde/1mfld
@@ -597,6 +600,7 @@ MIT permission notice that follows them.
   LeanPool/ArtinWedderburn           https://github.com/JobPetrovcic/ArtinWedderburn
       Copyright (c) 2024 Job Petrovčič
 
+  LeanPool/BinaryThreeWeight         https://github.com/Ranbaixin/three-weight-code-involutions
   LeanPool/Biswal                    https://github.com/AxiomMath/Biswal
   LeanPool/BooleanMultiplication     https://github.com/GregoryMorse/unrestricted-boolean-mul
   LeanPool/Brouwer                   https://github.com/math-xmum/Brouwer
@@ -614,31 +618,37 @@ MIT permission notice that follows them.
   LeanPool/C19Newton                 https://github.com/gpartin/LeanNewtonDerivation
   LeanPool/C19Pauli                  https://github.com/gpartin/LeanPauliDerivation
   LeanPool/C19Pulse                  https://github.com/gpartin/LeanDarkEnergyDerivation
+  LeanPool/C19Teleportation          https://github.com/gpartin/LeanTeleportationDerivation
   LeanPool/CakeCutting               https://github.com/lollococce/lean-envy-free-cake-cutting
   LeanPool/Chvatal                   https://github.com/boonsuan/chvatal
   LeanPool/CoboundaryK3              https://github.com/dicipler-pixel/coboundary-k3-lean
   LeanPool/Collatz                   https://github.com/visvirial/collatz-conjecture-lean
+  LeanPool/ColumnGeometry            https://github.com/Ranbaixin/three-weight-code-involutions
   LeanPool/CommonNeighbourConjecture https://github.com/alunik/common-neighbour-conjecture
   LeanPool/ComplexityBarriers        https://github.com/chainsyncstore/lean4-complexity-adjudicator
   LeanPool/ConwaySoifer              https://github.com/AnanasClassic/conway-soifer-n3-lean
   LeanPool/CutAndProject             https://github.com/dkunert/cut-and-project
       Copyright (c) 2026 Dirk Kunert
 
+  LeanPool/DBonacciShifts            https://github.com/Ranbaixin/tribonacci-shift-complexity
   LeanPool/DeadEnds                  https://github.com/AxiomMath/dead-ends
       Copyright (c) 2026 Axiom Math
 
   LeanPool/DirectedTopologyLean4     https://github.com/Dominique-Lawson/Directed-Topology-Lean-4
       Copyright 2023 Dominique Lawson
 
+  LeanPool/Distance42                https://github.com/Ranbaixin/three-weight-code-involutions
   LeanPool/DynamicTimeWarping        https://github.com/harimaruthachalam/dtw-lean
   LeanPool/ErdosGinzburgZiv          https://github.com/zakharov2k/egz-formal-proof
   LeanPool/ErdosMatchingThree        https://github.com/bence-muk/emc-three-disjoint
+  LeanPool/FactorComparisons         https://github.com/Ranbaixin/tribonacci-shift-complexity
   LeanPool/FactorizationSystems      https://github.com/ivankobe/FactorizationSystems
       Copyright (c) 2024 ivankobe
 
   LeanPool/FelConjecture             https://github.com/AxiomMath/fel-polynomial
       Copyright (c) 2026 Axiom Math
 
+  LeanPool/FibonacciShifts           https://github.com/Ranbaixin/tribonacci-shift-complexity
   LeanPool/FormalLinguistics         https://github.com/bocchitherock888-ux/lean-grammar-equivalences
   LeanPool/FormalizationOfBoundedArithmetic
                                      https://github.com/ruplet/formalization-of-bounded-arithmetic
@@ -665,6 +675,7 @@ MIT permission notice that follows them.
   LeanPool/LatticeTriangle           https://github.com/AxiomMath/lattice-triangle
       Copyright (c) 2026 Axiom Math
 
+  LeanPool/LayerRelations            https://github.com/Ranbaixin/tribonacci-shift-complexity
   LeanPool/Lean4Itree                https://github.com/mit-plv/lean4-itree
       Copyright (c) 2025 the choice-tree authors (see the AUTHORS file)
 
@@ -716,6 +727,7 @@ MIT permission notice that follows them.
       "Copyright (c) 2026" with no name; the repository owner of record is
       "SamuelSchlesinger".
 
+  LeanPool/ShortBinaryCodes          https://github.com/Ranbaixin/three-weight-code-involutions
   LeanPool/SignedGraphBalance        https://github.com/cpsbvbng26-dotcom/lean-all-papers
   LeanPool/SingleCopyStabilizer      https://github.com/AntMele/single-copy-stabilizer-learning-lean
   LeanPool/SixthSombor               https://github.com/volodimier/sixth-sombor-proof
