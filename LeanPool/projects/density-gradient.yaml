@@ -1,0 +1,47 @@
+slug: density-gradient
+
+title: Density-gradient sector masses, C19 stiffness gradient, and stability boundary
+
+summary: In a declared density-coupled model, background density sets
+  sector masses as a readout, variation and Hessian identities are
+  exact, the operator square carries a density-gradient term absent
+  at constant density with uniform bounds, no single constant mass
+  matches a varying profile, C19 stiffness K = 12 rho / 361 has
+  gradient 12/361 D rho, compensation feasibility rho <= S0 and a
+  derived splitting-stability boundary near rho = 177.56 are proved
+  as separate boundaries. Kappa coupling and 0.511 calibration are
+  declared inputs, not derived. Gradient term is known Dirac
+  physics. No measured tie is claimed. Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.DensityGradient.Imports
+
+authors:
+- Joseph Bolle
+
+license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_note: Joseph Bolle directed the research and selected the
+  model. AI assisted with the Lean formalization, audit, and port.
+
+main_declarations:
+- LeanPool.DensityGradient.sectorA_lab
+- LeanPool.DensityGradient.no_constant_mass
+- LeanPool.DensityGradient.compFpp_pos_low
+- LeanPool.DensityGradient.splitting_stable
+- LeanPool.DensityGradient.no_common_freq_step
+- LeanPool.DensityGradient.two_boundaries
+
+tags:
+- mathematical-physics
+- dirac
+- density
+
+msc:
+- 81Q05
+- 35P25
