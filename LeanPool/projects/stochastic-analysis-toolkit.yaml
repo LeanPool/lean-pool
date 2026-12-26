@@ -1222,7 +1222,7 @@ main_results:
     (∫ |𝓕K|)² ≤ (∫ |K|²)^{1/2} (∫ |K''|²)^{1/2}.'
   source_ref: 'A. Beurling, Sur les intégrales de Fourier absolument convergentes et leur application
     à une transformation fonctionnelle, Neuvième Congrès des Mathématiciens Scandinaves,
-    Helsinki (1938), published 1939, 199–210. The Lean estimate uses Mathlib''s Fourier convention.
+    Helsinki (1938), published 1939, 345–366. The Lean estimate uses Mathlib''s Fourier convention.
     For the underlying inequality, see F. Carlson, Une inégalité, Ark. Mat. Astr. Fysik 25B (1934),
     no. 1, 1–5, and G. H. Hardy, A note on two inequalities, J. London Math. Soc. 11 (1936),
     167–170, doi:10.1112/jlms/s1-11.3.167.'
