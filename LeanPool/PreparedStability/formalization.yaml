@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Prepared-background stability of the C19 compensated sector"
+  description: >-
+    Exact rational formalization of compensated C19 density stability: splitting identity and boundary, finite-chain minimizers, interface ramps, transfer dynamics, Hessian thresholds, phase-separation critical coupling, and common-frequency obstruction.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model gate record. Declared inputs and scope fences in
+      the project card are part of the formalization claim.
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Reduced compensated model only; full C19 dynamical stability, prepared-background existence, and measured tie are not claimed. Approximate roots are gate numerics, not Lean claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.PreparedStability.splitting_identity"
+      file: "LeanPool/PreparedStability/Potential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.compFpp_pos_low"
+      file: "LeanPool/PreparedStability/Potential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.splitting_stable"
+      file: "LeanPool/PreparedStability/Potential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.two_boundaries"
+      file: "LeanPool/PreparedStability/Potential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.stabConstant_minimizer"
+      file: "LeanPool/PreparedStability/Chain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.stabRamp_coupling"
+      file: "LeanPool/PreparedStability/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.stabSmoothing_threshold_iff"
+      file: "LeanPool/PreparedStability/Interface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.transfer_dissipates_t_mem"
+      file: "LeanPool/PreparedStability/Dynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.relaxIter_energy_sandwich"
+      file: "LeanPool/PreparedStability/Dynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.twoSiteQ_psd_iff"
+      file: "LeanPool/PreparedStability/Hessian.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.chainQ_le_gershgorin"
+      file: "LeanPool/PreparedStability/Hessian.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.coupledDelta_neg_iff"
+      file: "LeanPool/PreparedStability/PhaseSeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.two_phase_184_beats_uniform"
+      file: "LeanPool/PreparedStability/PhaseSeparation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.common_freq_bracket"
+      file: "LeanPool/PreparedStability/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.PreparedStability.common_freq_unique"
+      file: "LeanPool/PreparedStability/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    Proved integer stability bounds are y at most 177 and y at least 545; approximate roots 177.56 and 544.44 are not formal main results. Compensation boundary S0 and stability boundary are not identified. Supporting-line existence for the chain minimizer is a stated hypothesis. Common-frequency root existence over Rat is not claimed, only bracket and uniqueness.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate main declarations with exact binders
+    and hypotheses. Submission differs only in proof terms.
+    Pool-toolchain and linter checks remain for the pool checkout.
