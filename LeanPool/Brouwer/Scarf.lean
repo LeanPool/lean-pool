@@ -923,7 +923,14 @@ lemma not_colorful_of_TypedNC (h1 : isTypedNC c i σ C) : ¬ IST.isColorful c σ
   intro h
   unfold isTypedNC at h1
   unfold isColorful at h
-  simp_all
+  have hdiff : C \ σ.image c = ∅ := by
+    rw [h.2]
+    exact Finset.sdiff_self C
+  have hi : i ∈ C \ σ.image c := by
+    rw [h1.2]
+    simp
+  rw [hdiff] at hi
+  exact notMem_empty i hi
 
 omit [Inhabited T] [DecidableEq T] in
 lemma NC_of_TNC (h1 : isTypedNC c i σ C) : isNearlyColorful c σ C := by
@@ -1591,13 +1598,13 @@ lemma fiber_size_internal_door (c : T → I) (i : I) (y : Finset T × Finset I)
     constructor
     · simp_all
     · intro h_outside
-      exact (Finset.ne_empty_iff_nonempty.mp hy_internal.2) h_outside.2
+      exact Finset.not_nonempty_empty (h_outside.2 ▸ hy_internal.2)
   have elem2_in_s : elem2 ∈ s := by
     simp only [elem2, s, mem_filter]
     constructor
     · simp_all
     · intro h_outside
-      exact (Finset.ne_empty_iff_nonempty.mp hy_internal.2) h_outside.2
+      exact Finset.not_nonempty_empty (h_outside.2 ▸ hy_internal.2)
   have elems_distinct : elem1 ≠ elem2 := by
     intro h_eq
     injection h_eq with _ h_pair_eq
