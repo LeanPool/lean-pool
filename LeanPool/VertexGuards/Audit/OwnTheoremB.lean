@@ -31,7 +31,9 @@ open VertexGuards.PolygonCoordinates
 /-- a polygon with holes: an outer polygon with `n₀` corners and `h` holes, hole `k` with `n k`
 corners -/
 structure Room (n₀ h : ℕ) (n : Fin h → ℕ) where
+  /-- The polygon forming the outer boundary. -/
   outer : Poly n₀
+  /-- The boundary polygon of the indexed hole. -/
   hole : ∀ k, Poly (n k)
   hole_inside : ∀ k x, (hole k).On x → Inside outer x
   holes_apart : ∀ k l, k ≠ l → ∀ x, (hole k).On x → ¬ (hole l).On x ∧ ¬ Inside (hole l) x

@@ -67,7 +67,7 @@ def cl (T : Tiling p W) (d : V × V) : Set Pt := CTri (p d.1) (p d.2) (p (T.th d
 def op (T : Tiling p W) (d : V × V) : Set Pt := {x | InTri (p d.1) (p d.2) (p (T.th d)) x}
 
 omit [Fintype V] in
-theorem op_rho [Finite V] {d : V × V} (hd : d ∈ T.D) : T.op (T.rho d) = T.op d := by
+theorem op_rho {d : V × V} (hd : d ∈ T.D) : T.op (T.rho d) = T.op d := by
   classical
   ext x
   have h : T.th (T.rho d) = d.1 := th_rho hd
@@ -75,7 +75,7 @@ theorem op_rho [Finite V] {d : V × V} (hd : d ∈ T.D) : T.op (T.rho d) = T.op 
   exact inTri_rot
 
 omit [Fintype V] in
-theorem cl_rho [Finite V] {d : V × V} (hd : d ∈ T.D) : T.cl (T.rho d) = T.cl d := by
+theorem cl_rho {d : V × V} (hd : d ∈ T.D) : T.cl (T.rho d) = T.cl d := by
   classical
   have h : T.th (T.rho d) = d.1 := th_rho hd
   simp only [cl, h]
@@ -85,7 +85,7 @@ theorem cl_rho [Finite V] {d : V × V} (hd : d ∈ T.D) : T.cl (T.rho d) = T.cl 
 def Sib (T : Tiling p W) (d e : V × V) : Prop := e = d ∨ e = T.rho d ∨ e = T.rho (T.rho d)
 
 omit [Fintype V] in
-theorem rho_ne [Finite V] {d : V × V} (hd : d ∈ T.D) :
+theorem rho_ne {d : V × V} (hd : d ∈ T.D) :
     T.rho d ≠ d ∧ T.rho (T.rho d) ≠ d ∧ T.rho (T.rho d) ≠ T.rho d := by
   classical
   obtain ⟨h1, h2, h3⟩ := ne_of_ccw (T.pos d hd).ne'
@@ -142,7 +142,7 @@ theorem apart' {d e : V × V} (hd : d ∈ T.D) (he : e ∈ T.D) (hne : ¬ T.Sib 
   exact Set.disjoint_left.1 (T.apart hd he hne h01) h2 h1
 
 omit [Fintype V] in
-theorem Sib.symm [Finite V] {d e : V × V} (hd : d ∈ T.D) (h : T.Sib d e) : T.Sib e d := by
+theorem Sib.symm {d e : V × V} (hd : d ∈ T.D) (h : T.Sib d e) : T.Sib e d := by
   classical
   rcases h with rfl | rfl | rfl
   · exact .inl rfl
@@ -158,7 +158,7 @@ theorem mem_cor {d : V × V} {c : V} : c ∈ T.cor d ↔ c = d.1 ∨ c = d.2 ∨
   simp [cor]
 
 omit [Fintype V] in
-theorem cor_rho [Finite V] {d : V × V} (hd : d ∈ T.D) : T.cor (T.rho d) = T.cor d := by
+theorem cor_rho {d : V × V} (hd : d ∈ T.D) : T.cor (T.rho d) = T.cor d := by
   classical
   ext c
   have h : T.th (T.rho d) = d.1 := th_rho hd
@@ -166,7 +166,7 @@ theorem cor_rho [Finite V] {d : V × V} (hd : d ∈ T.D) : T.cor (T.rho d) = T.c
   simp only [rho]; tauto
 
 omit [Fintype V] in
-theorem Sib.cor [Finite V] {d e : V × V} (hd : d ∈ T.D) (h : T.Sib d e) : T.cor e = T.cor d := by
+theorem Sib.cor {d e : V × V} (hd : d ∈ T.D) (h : T.Sib d e) : T.cor e = T.cor d := by
   classical
   rcases h with rfl | rfl | rfl
   · rfl
@@ -175,7 +175,7 @@ theorem Sib.cor [Finite V] {d e : V × V} (hd : d ∈ T.D) (h : T.Sib d e) : T.c
 
 omit [Fintype V] in
 /-- a point of a closed triangle lies inside it or on one of its sides -/
-theorem on_side [Finite V] {d : V × V} (hd : d ∈ T.D) {x : Pt} (hx : x ∈ T.cl d) (h : x ∉ T.op d) :
+theorem on_side {d : V × V} (hd : d ∈ T.D) {x : Pt} (hx : x ∈ T.cl d) (h : x ∉ T.op d) :
     ∃ e ∈ T.D, T.Sib d e ∧ x ∈ segment ℝ (p e.1) (p e.2) := by
   classical
   by_contra h1

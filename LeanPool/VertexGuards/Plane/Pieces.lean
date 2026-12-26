@@ -34,17 +34,17 @@ theorem mem_pieces {B : Finset (V × V)} :
     B ∈ T.pieces ↔ ∃ d ∈ T.D, T.comp d = B := Finset.mem_image
 
 omit [Fintype V] in
-theorem piece_part [Finite V] {B : Finset (V × V)} (h : B ∈ T.pieces) : T.Part B := by
+theorem piece_part {B : Finset (V × V)} (h : B ∈ T.pieces) : T.Part B := by
   classical
   obtain ⟨d, _, rfl⟩ := mem_pieces.1 h; exact part_comp T d
 
 omit [Fintype V] in
-theorem piece_ne [Finite V] {B : Finset (V × V)} (h : B ∈ T.pieces) : B.Nonempty := by
+theorem piece_ne {B : Finset (V × V)} (h : B ∈ T.pieces) : B.Nonempty := by
   classical
   obtain ⟨d, hd, rfl⟩ := mem_pieces.1 h; exact ⟨d, self_comp hd⟩
 
 omit [Fintype V] in
-theorem piece_eq [Finite V] {B : Finset (V × V)} (h : B ∈ T.pieces) {d : V × V}
+theorem piece_eq {B : Finset (V × V)} (h : B ∈ T.pieces) {d : V × V}
     (hd : d ∈ B) : T.comp d = B := by
   classical
   obtain ⟨e, _, rfl⟩ := mem_pieces.1 h; exact comp_eq hd
@@ -64,7 +64,7 @@ theorem piece_conn (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I))
   exact ⟨h2, (part_comp ((piece_part h).tiling hI hr) d).lk e h1.2 h2⟩
 
 omit [Fintype V] in
-theorem pieces_disjoint [Finite V] {B B' : Finset (V × V)} (h : B ∈ T.pieces)
+theorem pieces_disjoint {B B' : Finset (V × V)} (h : B ∈ T.pieces)
     (h' : B' ∈ T.pieces) (hne : B ≠ B') : Disjoint B B' := by
   classical
   rw [Finset.disjoint_left]
@@ -83,7 +83,7 @@ theorem exists_piece (hr : Rim O.p (O.W I)) {v : V} (h : v ∈ I) : ∃ B ∈ T.
   ⟨_, mem_pieces.2 ⟨_, wall_D T hr h, rfl⟩, mem_crn.2 ⟨_, self_comp (wall_D T hr h), rfl⟩⟩
 
 omit [Fintype V] in
-theorem sum_sides [Finite V] (T : Tiling O.p (O.W I)) : T.D.card = ∑ B ∈ T.pieces, B.card := by
+theorem sum_sides (T : Tiling O.p (O.W I)) : T.D.card = ∑ B ∈ T.pieces, B.card := by
   classical
   refine Eq.trans ?_ (Finset.card_biUnion (t := fun B => B) fun B hB B' hB' hne =>
     pieces_disjoint hB hB' hne)
@@ -146,7 +146,7 @@ theorem count_pieces (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I
 
 omit [Fintype V] in
 /-- a piece is connected as a set of points -/
-theorem fill_conn [Finite V] {d0 : V × V} : IsPreconnected (T.fill (T.comp d0)) := by
+theorem fill_conn {d0 : V × V} : IsPreconnected (T.fill (T.comp d0)) := by
   classical
   refine IsPreconnected.biUnion_of_reflTransGen (t := (T.comp d0 : Set (V × V))) (s := T.cl)
     (fun d _ => (convex_cTri _ _ _).isPreconnected) fun d hd e he => ?_

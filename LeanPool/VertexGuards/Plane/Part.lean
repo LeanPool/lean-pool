@@ -96,7 +96,7 @@ def Part.tiling (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) (h
   empty d hd := T.empty d (h.sub hd)
 
 omit [Fintype V] in
-theorem rho_in_crn [Finite V] {B : Finset (V × V)} (h : T.Part B) {d : V × V} (hd : d ∈ B) :
+theorem rho_in_crn {B : Finset (V × V)} (h : T.Part B) {d : V × V} (hd : d ∈ B) :
     d.1 ∈ crn B ∧ d.2 ∈ crn B ∧ T.th d ∈ crn B := by
   classical
   refine ⟨mem_crn.2 ⟨d, hd, rfl⟩, mem_crn.2 ⟨_, h.rho d hd, rfl⟩, mem_crn.2 ⟨_, h.rho _ (h.rho d
@@ -184,7 +184,7 @@ theorem mem_comp {d e : V × V} :
   simp [comp]
 
 omit [Fintype V] in
-theorem Step.symm [Finite V] {d e : V × V} (h : T.Step d e) : Relation.ReflTransGen T.Step e d := by
+theorem Step.symm {d e : V × V} (h : T.Step d e) : Relation.ReflTransGen T.Step e d := by
   classical
   obtain ⟨h1, h2, h3 | h3⟩ := h
   · subst h3
@@ -194,7 +194,7 @@ theorem Step.symm [Finite V] {d e : V × V} (h : T.Step d e) : Relation.ReflTran
     exact Relation.ReflTransGen.single ⟨h2, h1, .inr (Prod.swap_swap _).symm⟩
 
 omit [Fintype V] in
-theorem reach_symm [Finite V] {d e : V × V} (h : Relation.ReflTransGen T.Step d e) :
+theorem reach_symm {d e : V × V} (h : Relation.ReflTransGen T.Step d e) :
     Relation.ReflTransGen T.Step e d := by
   classical
   induction h with
@@ -202,7 +202,7 @@ theorem reach_symm [Finite V] {d e : V × V} (h : Relation.ReflTransGen T.Step d
   | tail _ h1 ih => exact h1.symm.trans ih
 
 omit [Fintype V] in
-theorem part_comp [Finite V] (T : Tiling O.p (O.W I)) (d : V × V) : T.Part (T.comp d) where
+theorem part_comp (T : Tiling O.p (O.W I)) (d : V × V) : T.Part (T.comp d) where
   sub _ h := (mem_comp.1 h).1
   rho e he := by
     obtain ⟨h1, h2⟩ := mem_comp.1 he
@@ -215,7 +215,7 @@ omit [Fintype V] in
 theorem self_comp {d : V × V} (hd : d ∈ T.D) : d ∈ T.comp d := mem_comp.2 ⟨hd, .refl⟩
 
 omit [Fintype V] in
-theorem comp_eq [Finite V] {d e : V × V} (he : e ∈ T.comp d) : T.comp e = T.comp d := by
+theorem comp_eq {d e : V × V} (he : e ∈ T.comp d) : T.comp e = T.comp d := by
   classical
   have h := (mem_comp.1 he).2
   ext f
@@ -241,7 +241,7 @@ theorem comp_ind {d : V × V} {q : V × V → Prop} (hd : q d)
 
 omit [Fintype V] in
 /-- a part that contains a side of a piece contains the piece -/
-theorem Part.comp_sub [Finite V] (h : T.Part B) {d : V × V} (hd : d ∈ B) : T.comp d ⊆ B :=
+theorem Part.comp_sub (h : T.Part B) {d : V × V} (hd : d ∈ B) : T.comp d ⊆ B :=
   comp_ind (q := (· ∈ B)) hd (fun e _ he => h.rho e he) fun e _ hs he => h.lk e he hs
 
 /-- all points in the triangles of `B` -/

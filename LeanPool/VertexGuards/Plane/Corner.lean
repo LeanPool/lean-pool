@@ -51,10 +51,10 @@ omit [Fintype V] in
 theorem ang_pos {d : V × V} (hd : d ∈ T.D) : 0 < T.ang d := (angl_mem (T.pos d hd)).1
 
 omit [Fintype V] in
-theorem part_all [Finite V] : T.Part T.D := ⟨subset_rfl, fun _ h => rho_mem h, fun _ _ h => h⟩
+theorem part_all : T.Part T.D := ⟨subset_rfl, fun _ h => rho_mem h, fun _ _ h => h⟩
 
 omit [Fintype V] in
-theorem Part.compl [Finite V] (h : T.Part B) : T.Part (T.D \ B) := by
+theorem Part.compl (h : T.Part B) : T.Part (T.D \ B) := by
   classical
   refine ⟨Finset.sdiff_subset, fun d hd => ?_, fun d hd hs => ?_⟩
   · have hd := Finset.mem_sdiff.1 hd
@@ -68,7 +68,7 @@ theorem Part.compl [Finite V] (h : T.Part B) : T.Part (T.D \ B) := by
 omit [Fintype V] in
 /-- Sum over the triangles at `v` a function of the third corner: this is a sum over the sides that
 end at `v`. -/
-theorem Part.sum_th [Finite V] (h : T.Part B) (v : V) {M : Type*} [AddCommMonoid M] (f : V → M) :
+theorem Part.sum_th (h : T.Part B) (v : V) {M : Type*} [AddCommMonoid M] (f : V → M) :
     ∑ d ∈ B with d.1 = v, f (T.th d) = ∑ d ∈ B with d.2 = v, f d.1 := by
   classical
   refine Finset.sum_nbij' (fun d => T.rho (T.rho d)) T.rho ?_ ?_ ?_ ?_ ?_
@@ -241,11 +241,11 @@ theorem Part.in_out (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)
   by_cases h2 : (O.σ.symm v, v) ∈ B <;> by_cases h3 : (v, O.σ v) ∈ B <;> simp [h2, h3] at h1 ⊢
 
 omit [Fintype V] in
-theorem Part.totB_nonneg [Finite V] (h : T.Part B) (v : V) : 0 ≤ T.totB B v :=
+theorem Part.totB_nonneg (h : T.Part B) (v : V) : 0 ≤ T.totB B v :=
   Finset.sum_nonneg fun _ hd => (ang_pos (h.sub (Finset.mem_filter.1 hd).1)).le
 
 omit [Fintype V] in
-theorem Part.totB_pos [Finite V] (h : T.Part B) {d : V × V} (hd : d ∈ B) : 0 < T.totB B d.1 :=
+theorem Part.totB_pos (h : T.Part B) {d : V × V} (hd : d ∈ B) : 0 < T.totB B d.1 :=
   Finset.sum_pos (fun _ hd => ang_pos (h.sub (Finset.mem_filter.1 hd).1))
     ⟨d, Finset.mem_filter.2 ⟨hd, rfl⟩⟩
 

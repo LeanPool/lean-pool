@@ -46,7 +46,7 @@ theorem swap_ne {d : V × V} (hd : d ∈ T.D) : d.swap ≠ d := by
   exact (ne_of_ccw (T.pos d hd).ne').1 (by rw [show d.2 = d.1 from (Prod.ext_iff.1 e).1])
 
 omit [Fintype V] in
-theorem reg_link [Finite V] (hB : T.Part B) {d : V × V} : (T.reg B).Link d ↔ d ∈ B ∧ d.swap ∈ B :=
+theorem reg_link (hB : T.Part B) {d : V × V} : (T.reg B).Link d ↔ d ∈ B ∧ d.swap ∈ B :=
   ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, swap_ne (hB.sub h.1)⟩⟩
 
 theorem reg_wall (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) (hB : T.Part B) {d : V × V} :
@@ -61,7 +61,7 @@ theorem reg_wall (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) (
     exact ⟨h2, fun h => (wall_mem (T := T) hr.asym h1).2 (hB.sub ((reg_link hB).1 h).2)⟩
 
 omit [Fintype V] in
-theorem reg_glued [Finite V] (hB : T.Part B) : (T.reg B).Glued where
+theorem reg_glued (hB : T.Part B) : (T.reg B).Glued where
   nxA := hB.rho
   nx3 _ hx := rho3 (hB.sub hx)
   nx1 _ hx := (rho_ne (hB.sub hx)).1
@@ -71,7 +71,7 @@ theorem reg_glued [Finite V] (hB : T.Part B) : (T.reg B).Glued where
   amW _ _ h := (lt_irrefl _ h).elim
 
 omit [Fintype V] in
-theorem reg_conn [Finite V] (h : B ∈ T.pieces) : (T.reg B).Conn := by
+theorem reg_conn (h : B ∈ T.pieces) : (T.reg B).Conn := by
   classical
   have hB := piece_part h
   refine ⟨piece_ne h, fun C hC hne => ?_⟩
@@ -85,7 +85,7 @@ theorem reg_conn [Finite V] (h : B ∈ T.pieces) : (T.reg B).Conn := by
   exact h3 e he ((reg_link hB).2 ⟨h1 he, hB.lk e (h1 he) hs⟩)
 
 omit [Fintype V] in
-theorem reg_sum1 [Finite V] (hB : T.Part B) {d : V × V} (hd : d ∈ B) :
+theorem reg_sum1 (hB : T.Part B) {d : V × V} (hd : d ∈ B) :
     (T.reg B).ang d + (T.reg B).ang ((T.reg B).nx d) + (T.reg B).ang ((T.reg B).pv d) = 1 := by
   classical
   have hd := hB.sub hd

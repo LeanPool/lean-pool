@@ -44,7 +44,7 @@ instance (T : Tiling O.p (O.W I)) (d e : V × V) : Decidable (T.Sib d e) :=
   inferInstanceAs (Decidable (e = d ∨ e = T.rho d ∨ e = T.rho (T.rho d)))
 
 omit [Fintype V] in
-theorem Sib.rho_iff [Finite V] {r d : V × V} (hr : r ∈ T.D) (hd : d ∈ T.D) :
+theorem Sib.rho_iff {r d : V × V} (hr : r ∈ T.D) (hd : d ∈ T.D) :
     T.Sib r (T.rho d) ↔ T.Sib r d := by
   have key : ∀ d ∈ T.D, T.Sib r d → T.Sib r (T.rho d) := by
     rintro d hd (rfl | rfl | rfl)
@@ -64,7 +64,7 @@ def onTri (T : Tiling O.p (O.W I)) (R : Finset (V × V)) : (R → ℚ) →ₗ[�
     exact Finset.sum_congr rfl fun _ _ => by split_ifs <;> simp
 
 omit [Fintype V] in
-theorem onTri_rho [Finite V] {R : Finset (V × V)} (hR : R ⊆ T.D) (x : R → ℚ)
+theorem onTri_rho {R : Finset (V × V)} (hR : R ⊆ T.D) (x : R → ℚ)
     {d : V × V} (hd : d ∈ T.D) :
     T.onTri R x (T.rho d) = T.onTri R x d :=
   Finset.sum_congr rfl fun r _ => by simp only [Sib.rho_iff (hR r.2) hd]

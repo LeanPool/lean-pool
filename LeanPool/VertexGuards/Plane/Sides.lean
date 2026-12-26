@@ -105,7 +105,7 @@ theorem side_unique (hr : Rim p W) {d e : V × V} (hd : d ∈ T.D) (he : e ∈ T
 
 omit [Fintype V] in
 /-- a set that contains exactly one side of every triangle in `B` -/
-theorem exists_reps [Finite V] : ∀ B : Finset (V × V), B ⊆ T.D → (∀ d ∈ B, T.rho d ∈ B) →
+theorem exists_reps : ∀ B : Finset (V × V), B ⊆ T.D → (∀ d ∈ B, T.rho d ∈ B) →
     ∃ R ⊆ B, B.card = 3 * R.card ∧ (∀ d ∈ B, ∃ r ∈ R, T.Sib r d) ∧
       ∀ r ∈ R, ∀ r' ∈ R, T.Sib r r' → r = r' := by
   classical
@@ -165,7 +165,7 @@ theorem exists_reps [Finite V] : ∀ B : Finset (V × V), B ⊆ T.D → (∀ d �
       · exact h2' r hr r' hr' hs
 
 omit [Fintype V] in
-theorem Sib.op_eq [Finite V] {d e : V × V} (hd : d ∈ T.D) (h : T.Sib d e) : T.op e = T.op d := by
+theorem Sib.op_eq {d e : V × V} (hd : d ∈ T.D) (h : T.Sib d e) : T.op e = T.op d := by
   classical
   rcases h with rfl | rfl | rfl
   · rfl

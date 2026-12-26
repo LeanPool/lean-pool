@@ -65,7 +65,7 @@ theorem rho3 {d : V × V} (hd : d ∈ T.D) : T.rho (T.rho (T.rho d)) = d := by
   exact Prod.ext (th_rho hd) rfl
 
 omit [Fintype V] in
-theorem sum_rho [Finite V] {M : Type*} [AddCommMonoid M] (f : V × V → M) :
+theorem sum_rho {M : Type*} [AddCommMonoid M] (f : V × V → M) :
     ∑ d ∈ T.D, f (T.rho d) = ∑ d ∈ T.D, f d :=
   Finset.sum_nbij' T.rho (fun d => T.rho (T.rho d)) (fun _ h => rho_mem h)
     (fun _ h => rho_mem (rho_mem h)) (fun _ h => rho3 h) (fun _ h => rho3 h) fun _ _ => rfl

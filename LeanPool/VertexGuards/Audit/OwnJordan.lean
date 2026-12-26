@@ -532,7 +532,9 @@ theorem inside_iff_enclosed {n : ℕ} (p : Poly n) (x : ℝ × ℝ) : Inside p x
 
 /-- a polygon with holes as in `Room`, with `Enclosed` in place of `Inside` -/
 structure RoomJ (n₀ h : ℕ) (n : Fin h → ℕ) where
+  /-- The polygon forming the outer boundary. -/
   outer : Poly n₀
+  /-- The boundary polygon of the indexed hole. -/
   hole : ∀ k, Poly (n k)
   hole_inside : ∀ k x, (hole k).On x → Enclosed outer x
   holes_apart : ∀ k l, k ≠ l → ∀ x, (hole k).On x → ¬ (hole l).On x ∧ ¬ Enclosed (hole l) x
