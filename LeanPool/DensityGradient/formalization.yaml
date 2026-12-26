@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Density-gradient sector masses, C19 stiffness gradient, and stability boundary"
+  description: >-
+    Exact rational formalization of a declared density-coupled model, C19 stiffness gradient, compensation boundary, and splitting stability.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
+    authors: ["Joseph Bolle"]
+    id: "https://doi.org/10.5281/zenodo.25661461"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Candidate-model gate record. Declared inputs and scope fences in
+      the project card are part of the formalization claim.
+
+classification:
+  msc2020: ["81Q05", "35P25"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations. Kappa and 0.511 calibration are declared, gradient term is known Dirac physics, full C19 stability and measured tie are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.DensityGradient.sectorA_lab"
+      file: "LeanPool/DensityGradient/Action.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensityGradient.no_constant_mass"
+      file: "LeanPool/DensityGradient/Bounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensityGradient.gradTerm_const"
+      file: "LeanPool/DensityGradient/Gradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensityGradient.D_stiffness"
+      file: "LeanPool/DensityGradient/C19Density.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensityGradient.compensation_nonneg_iff"
+      file: "LeanPool/DensityGradient/Critical.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensityGradient.compFpp_pos_low"
+      file: "LeanPool/DensityGradient/Stability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensityGradient.splitting_stable"
+      file: "LeanPool/DensityGradient/Stability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensityGradient.no_common_freq_step"
+      file: "LeanPool/DensityGradient/Stability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.DensityGradient.two_boundaries"
+      file: "LeanPool/DensityGradient/Stability.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research and selected the model.
+    - method: "agent"
+      tool_setup: >-
+        AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: >-
+    Mixed provenance. Joseph Bolle is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    The proved integer stability bound is rho <= 177; the approximate root 177.56 is not a formal main result. Compensation and stability boundaries are not identified.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Challenge statements restate the main declarations with their exact
+    binders and hypotheses. Submission differs from Challenge only in
+    proof terms. Pool-toolchain and linter checks remain for the pool
+    checkout if not run locally.
