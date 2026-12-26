@@ -9,6 +9,7 @@ public import LeanPool.FiniteRamsey.RamseyNumber
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import LeanPool.CGMS.Ramsey.BiasedFirstMoment
 import Mathlib.Data.Nat.Choose.Cast
+import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # A biased first-moment lower bound for Ramsey numbers

@@ -423,7 +423,7 @@ theorem bigbeta_less1 (big : BigRed53 B.μ B.l) : B.bigbeta < 1 := by
   split_ifs with h
   · exact B.mu_lt_one
   · have hne : B.finite_dboostStar.toFinset.Nonempty :=
-      B.finite_dboostStar.toFinset_nonempty.mpr (Set.nonempty_iff_ne_empty.mpr h)
+      B.finite_dboostStar.toFinset_nonempty.mpr (Set.ne_empty_iff_nonempty.mp h)
     have hstep : ∀ i ∈ B.finite_dboostStar.toFinset, 1 < (B.beta i)⁻¹ := by
       intro i hi
       rw [B.finite_dboostStar.mem_toFinset] at hi
@@ -449,7 +449,7 @@ theorem bigbeta_le (big : BigRed53 B.μ B.l) : B.bigbeta ≤ B.μ := by
   split_ifs with h
   · exact le_refl _
   · have hne : B.finite_dboostStar.toFinset.Nonempty :=
-      B.finite_dboostStar.toFinset_nonempty.mpr (Set.nonempty_iff_ne_empty.mpr h)
+      B.finite_dboostStar.toFinset_nonempty.mpr (Set.ne_empty_iff_nonempty.mp h)
     have hsum_pos : (0 : ℝ) < ∑ i ∈ B.finite_dboostStar.toFinset, (B.beta i)⁻¹ :=
       Finset.sum_pos (fun i hi => by
         rw [B.finite_dboostStar.mem_toFinset] at hi
@@ -654,7 +654,7 @@ theorem x74_moderate_bound (big53 : BigRed53 B.μ B.l) :
     -- `∏i∈SS, 1/beta i ≤ bigbeta⁻¹ ^ |SS|`.
     have hbigbeta_eq : B.bigbeta⁻¹ = (1 / (SSfs.card : ℝ)) * ∑ i ∈ SSfs, (1 / B.beta i) := by
       unfold bigbeta
-      rw [ite_eq_right (Set.nonempty_iff_ne_empty.mp (by
+      rw [ite_eq_right (Set.ne_empty_iff_nonempty.mpr (by
         rw [hSSfsdef, Set.Finite.toFinset_nonempty] at hSSne; exact hSSne)), ← hSSfsdef]
       simp only [one_div, mul_inv, inv_inv]
     rw [← hbigbeta_eq] at hpow

@@ -8,6 +8,7 @@ module
 public import LeanPool.FiniteRamsey.RamseyNumber
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import LeanPool.CGMS.Main.Theorem
+import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # Asymptotic consequences for the diagonal Ramsey numbers

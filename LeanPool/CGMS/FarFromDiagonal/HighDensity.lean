@@ -431,8 +431,8 @@ theorem off_diagonal_conclusion
     have hdisj : Disjoint K (B.aSeq B.haltedPoint) := hvalid.1.2.2.2.1.mono_left hKsub
     refine B.noRedClique ⟨K ∪ B.aSeq B.haltedPoint, ?_, ?_⟩
     · rw [Finset.coe_union]
-      exact isClique_union hKred.1 (B.aRedClique hvalid) hKA
-    · rw [Finset.card_union_of_disjoint hdisj, hKred.2, hAcard]
+      exact isClique_union hKred.isClique (B.aRedClique hvalid) hKA
+    · rw [Finset.card_union_of_disjoint hdisj, hKred.card_eq, hAcard]
       omega
   · exact B.noBlueClique ⟨K, hKblue⟩
 
@@ -544,7 +544,7 @@ private theorem far_9_2_aux_factD (μ η : ℝ) (k t : ℕ) (hkR : (0 : ℝ) < k
           nlinarith
   calc Real.exp (-(3 * μ * (t : ℝ) ^ 2 / (20 * k)))
       = Real.exp (-(3 * μ * (t : ℝ) / (20 * k))) ^ t := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring
     _ ≤ _ := pow_le_pow_left₀ (Real.exp_nonneg _) hexpD t

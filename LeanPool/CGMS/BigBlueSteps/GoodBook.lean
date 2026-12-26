@@ -847,7 +847,7 @@ theorem exists_goodBlueBook_card_ge {X : Finset B.V} (hmanyb : B.manyBluish X) (
         (S.card : ℝ) := by
   have hm12 := hbig.1
   obtain ⟨U, hUW, hUclique, -, hUssX⟩ := B.exists_blueClique_of_manyBluish hmanyb hm12
-  have hUcard : U.card = mOf B.l := hUclique.2
+  have hUcard : U.card = mOf B.l := hUclique.card_eq
   have hUX : U ⊆ X := hUssX.subset
   have hmk : mOf B.l ≤ B.k := (mOf_le B.l).trans B.l_le_k
   have hedgeCard := B.blue41_edgeCard_bound hUW hUclique hUX
@@ -863,7 +863,7 @@ theorem exists_goodBlueBook_card_ge {X : Finset B.V} (hmanyb : B.manyBluish X) (
   obtain ⟨A, hA, hge⟩ := B.blue41_exists_intNB_ge hUcard hbm_nat
   have hchain : B.μ ^ (bOf B.l) / 2 * (X.card : ℝ) ≤ ((B.blue41IntNB X U A).card : ℝ) :=
     heq11.trans hge
-  have hgood := B.blue41_goodBlueBook_of_intNB_ge hUclique.1 hUX hA hchain
+  have hgood := B.blue41_goodBlueBook_of_intNB_ge hUclique.isClique hUX hA hchain
   obtain ⟨-, hAcard⟩ := Finset.mem_powersetCard.mp hA
   refine ⟨A, B.blue41IntNB X U A, hgood, ?_⟩
   rw [hAcard]

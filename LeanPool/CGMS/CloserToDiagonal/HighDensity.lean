@@ -684,7 +684,7 @@ theorem closer101_case1 {W U : Finset P.V}
     rw [Finset.mem_map] at hx
     obtain ⟨y, -, rfl⟩ := hx
     rw [hfdef]
-    exact y.2
+    exact y.property
   have hUW : Disjoint U W := by
     rw [Finset.disjoint_left]
     intro v hvU hvW
@@ -692,9 +692,9 @@ theorem closer101_case1 {W U : Finset P.V}
     exact P.Blue.irrefl (hvU.2 v hvW)
   have hdisjKW : Disjoint (s.map f) W := hUW.mono_left hKsub
   have hcard_sum : (s.map f).card + W.card = P.l := by
-    have : (s.map f).card = P.l - W.card := hpush.2
+    have : (s.map f).card = P.l - W.card := hpush.card_eq
     omega
-  have hext := P.extend_blue_clique hWgood.1 hpush.1 (hUdef ▸ hKsub) hdisjKW hcard_sum
+  have hext := P.extend_blue_clique hWgood.1 hpush.isClique (hUdef ▸ hKsub) hdisjKW hcard_sum
   exact P.noBlueClique hext
 
 end NoCliques

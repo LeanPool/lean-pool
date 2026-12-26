@@ -866,7 +866,7 @@ private theorem fact_ratio_mono {n : ℕ} (hn : 0 < n) :
     have h1 : (1 + 1 / (n:ℝ)) ^ n ≤ Real.exp 1 := by
       calc (1 + 1 / (n:ℝ)) ^ n ≤ (Real.exp (1 / n)) ^ n :=
             pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp (1 / (n:ℝ))]) n
-        _ = Real.exp 1 := by rw [← Real.exp_nat_mul]; congr 1; field_simp
+        _ = Real.exp 1 := by rw [← Real.exp_natCast_mul]; congr 1; field_simp
     have h2 : ((n:ℝ) + 1) ^ n = (1 + 1 / (n:ℝ)) ^ n * (n:ℝ) ^ n := by
       rw [← mul_pow]; congr 1; field_simp
     rw [h2]
@@ -927,13 +927,13 @@ namespace CGMS
 Isabelle's locally-defined `w` inside `From_11_1_Body`
 (`The_Proof.thy` line 349), generalised to arbitrary `x`. -/
 @[expose] noncomputable def ffGGSupY (μ x η : ℝ) : ℝ :=
-  ⨆ y : ↥(Set.Icc (0 : ℝ) (3 / 4)), ffGG μ x y.1 + η
+  ⨆ y : ↥(Set.Icc (0 : ℝ) (3 / 4)), ffGG μ x y.val + η
 
 /-- **`ffGGSup`**: `⨆ x∈[0,1]. ffGGSupY μ x η`. Lean counterpart of
 the outer supremum in `From_11_1`/`From_11_1_Body`'s own conclusion
 (`The_Proof.thy` lines 295, 496). -/
 @[expose] noncomputable def ffGGSup (μ η : ℝ) : ℝ :=
-  ⨆ x : ↥(Set.Icc (0 : ℝ) 1), ffGGSupY μ x.1 η
+  ⨆ x : ↥(Set.Icc (0 : ℝ) 1), ffGGSupY μ x.val η
 
 /-- `[0, 3/4]` is nonempty, as a type. -/
 private instance : Nonempty ↥(Set.Icc (0 : ℝ) (3 / 4)) := ⟨⟨0, by norm_num⟩⟩
@@ -944,11 +944,11 @@ private instance : Nonempty ↥(Set.Icc (0 : ℝ) (1 : ℝ)) := ⟨⟨0, by norm
 counterpart of Isabelle's `bdd_above_ff_bigG` (`The_Proof.thy` lines
 136–140), specialized to `u=3/4`. -/
 private theorem bddAbove_ffGGSupY_range {μ x η : ℝ} (hx1 : x ≤ 1) :
-    BddAbove (Set.range (fun y : ↥(Set.Icc (0 : ℝ) (3 / 4)) => ffGG μ x y.1 + η)) := by
+    BddAbove (Set.range (fun y : ↥(Set.Icc (0 : ℝ) (3 / 4)) => ffGG μ x y.val + η)) := by
   refine ⟨4 + η, ?_⟩
   rintro z ⟨y, rfl⟩
-  have hy1 : y.1 ≤ 1 := le_trans y.2.2 (by norm_num)
-  linarith [ff_bigG_bound (μ := μ) (x := x) (y := y.1) hx1 hy1]
+  have hy1 : y.val ≤ 1 := le_trans y.property.2 (by norm_num)
+  linarith [ff_bigG_bound (μ := μ) (x := x) (y := y.val) hx1 hy1]
 
 /-- **`le_ffGGSupY`**: a point value `ffGG μ x y+η` (for `y∈[0,3/4]`)
 is `≤ ffGGSupY μ x η`. Lean counterpart of the `le_ciSup`-style step
@@ -956,28 +956,28 @@ is `≤ ffGGSupY μ x η`. Lean counterpart of the `le_ciSup`-style step
 bound (`The_Proof.thy` lines 349–353). -/
 private theorem le_ffGGSupY {μ x η y : ℝ} (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 3 / 4) :
     ffGG μ x y + η ≤ ffGGSupY μ x η :=
-  le_ciSup (f := fun z : ↥(Set.Icc (0 : ℝ) (3 / 4)) => ffGG μ x z.1 + η)
+  le_ciSup (f := fun z : ↥(Set.Icc (0 : ℝ) (3 / 4)) => ffGG μ x z.val + η)
     (bddAbove_ffGGSupY_range hx1) ⟨y, ⟨hy0, hy1⟩⟩
 
 /-- `ffGGSupY μ x η` is bounded above by `4+η`, given `x≤1`. Lean
 counterpart of Isabelle's `bdd_above_SUP_ff_bigG` (`The_Proof.thy` lines
 142–146), specialized to `u=3/4`. -/
 private theorem bddAbove_ffGGSup_range {μ η : ℝ} :
-    BddAbove (Set.range (fun x : ↥(Set.Icc (0 : ℝ) 1) => ffGGSupY μ x.1 η)) := by
+    BddAbove (Set.range (fun x : ↥(Set.Icc (0 : ℝ) 1) => ffGGSupY μ x.val η)) := by
   refine ⟨4 + η, ?_⟩
   rintro z ⟨x, rfl⟩
-  have hx1 : x.1 ≤ 1 := x.2.2
+  have hx1 : x.val ≤ 1 := x.property.2
   apply ciSup_le
   rintro y
-  have hy1 : y.1 ≤ 1 := le_trans y.2.2 (by norm_num)
-  linarith [ff_bigG_bound (μ := μ) (x := x.1) (y := y.1) hx1 hy1]
+  have hy1 : y.val ≤ 1 := le_trans y.property.2 (by norm_num)
+  linarith [ff_bigG_bound (μ := μ) (x := x.val) (y := y.val) hx1 hy1]
 
 /-- **`le_ffGGSup`**: `ffGGSupY μ x η ≤ ffGGSup μ η`, given `x∈[0,1]`.
 Lean counterpart of the outer `le_ciSup`-style step
 `From_11_1_Body`'s own proof needs. -/
 private theorem le_ffGGSup {μ x η : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     ffGGSupY μ x η ≤ ffGGSup μ η :=
-  le_ciSup (f := fun z : ↥(Set.Icc (0 : ℝ) 1) => ffGGSupY μ z.1 η)
+  le_ciSup (f := fun z : ↥(Set.Icc (0 : ℝ) 1) => ffGGSupY μ z.val η)
     bddAbove_ffGGSup_range ⟨x, ⟨hx0, hx1⟩⟩
 
 /-- **`le_ffGGSup_of_point`**: combines `le_ffGGSupY`/`le_ffGGSup` into

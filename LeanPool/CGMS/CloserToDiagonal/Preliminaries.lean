@@ -685,7 +685,7 @@ theorem closer101_central_vertex {W U : Finset P.V}
     exists_degree_ge_of_graphDensity_le (P.Blue.comap f) (by omega) γ' hcon.le
   rw [card_neighborFinset_comap f P.Blue x', restrict_image_univ P U, hUc] at hxdeg
   set x : P.V := f x' with hxdef
-  have hxUmem : x ∈ U := x'.2
+  have hxUmem : x ∈ U := x'.property
   have hxU : ∀ w ∈ W, P.Blue.Adj x w := by
     rw [hUdef] at hxUmem
     exact (Finset.mem_filter.mp hxUmem).2

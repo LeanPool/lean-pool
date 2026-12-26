@@ -671,7 +671,7 @@ private theorem eventually_x711ineq : ∀ᶠ k : ℕ in atTop, BigX711Ineq k := 
       linarith
     have hp : (1 + t ^ 4) ^ n ≤ Real.exp (t ^ 4) ^ n :=
       pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp (t ^ 4)]) n
-    rw [← Real.exp_nat_mul] at hp
+    rw [← Real.exp_natCast_mul] at hp
     have hb : (n : ℝ) * t ^ 4 ≤ 1 / 2 := by
       have e1 : t⁻¹ * t ^ 4 = t ^ 3 := by field_simp
       have e2 : (t ^ 2)⁻¹ * t ^ 4 = t ^ 2 := by field_simp

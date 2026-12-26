@@ -493,7 +493,7 @@ theorem card_dboostSteps_le (big75 : BigX75 B.μ B.l) (big53 : BigRed53 B.μ B.l
     nlinarith [mul_nonneg (div_nonneg hbbgt0.le hbb1mpos.le) hRnn,
       mul_le_mul_of_nonneg_right h1le hkpownn]
   · -- Hard case: `dboost_star ≠ ∅`.
-    have hSSne : SSfs.Nonempty := Finset.nonempty_iff_ne_empty.mpr hempty
+    have hSSne : SSfs.Nonempty := Finset.ne_empty_iff_nonempty.mp hempty
     -- `(Sfs.card - k^(19/20))/bigbeta ≤ SSfs.card/bigbeta`.
     have hdiv1 : ((Sfs.card : ℝ) - (B.k : ℝ) ^ ((19 : ℝ) / 20)) / B.bigbeta ≤
         (SSfs.card : ℝ) / B.bigbeta := by
@@ -505,7 +505,7 @@ theorem card_dboostSteps_le (big75 : BigX75 B.μ B.l) (big53 : BigRed53 B.μ B.l
       exact B.beta_gt0 (B.dboostStar_subset hi) big53
     have hcardposR : (0 : ℝ) < (SSfs.card : ℝ) := by exact_mod_cast Finset.card_pos.mpr hSSne
     have hdbempty : ¬ B.dboostStar = ∅ :=
-      Set.nonempty_iff_ne_empty.mp (by rwa [← B.finite_dboostStar.toFinset_nonempty, ← hSSfsdef])
+      Set.ne_empty_iff_nonempty.mpr (by rwa [← B.finite_dboostStar.toFinset_nonempty, ← hSSfsdef])
     have hbbeq : B.bigbeta = (SSfs.card : ℝ) * (∑ i ∈ SSfs, (B.beta i)⁻¹)⁻¹ := by
       unfold Book.bigbeta
       rw [ite_eq_right hdbempty, ← hSSfsdef]

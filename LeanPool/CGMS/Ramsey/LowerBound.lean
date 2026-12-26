@@ -9,6 +9,7 @@ public import LeanPool.FiniteRamsey.RamseyNumber
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import LeanPool.CGMS.Ramsey.BiasedLowerBound
 import Mathlib.Data.Nat.Choose.Cast
+import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # Explicit lower bounds for Ramsey numbers
@@ -134,7 +135,7 @@ private theorem offdiag_calc {s t n : ℕ} (hs : 3 ≤ s) (ht : 3 ≤ t)
       _ = Real.exp ((s.choose 2 : ℕ) * ((t : ℝ) / (s + t))) *
             Real.exp (s * (((s : ℝ) - 1) * ((t : ℝ) - 1) / (2 * ((s : ℝ) + t))) -
               (s.choose 2 : ℕ) * ((t : ℝ) / (s + t))) := by
-          rw [← Real.exp_add, ← Real.exp_nat_mul]
+          rw [← Real.exp_add, ← Real.exp_natCast_mul]
           congr 1
           ring
       _ ≤ Real.exp ((s.choose 2 : ℕ) * ((t : ℝ) / (s + t))) * Real.exp 0 := by
@@ -143,7 +144,7 @@ private theorem offdiag_calc {s t n : ℕ} (hs : 3 ≤ s) (ht : 3 ≤ t)
           field_simp
           nlinarith
       _ = Real.exp ((t : ℝ) / (s + t)) ^ (s.choose 2) := by
-          rw [Real.exp_zero, mul_one, Real.exp_nat_mul]
+          rw [Real.exp_zero, mul_one, Real.exp_natCast_mul]
   have hB : (n : ℝ) ^ s * p ^ (s.choose 2) < 1 := by
     calc (n : ℝ) ^ s * p ^ (s.choose 2)
         ≤ Real.exp ((t : ℝ) / (s + t)) ^ (s.choose 2) * p ^ (s.choose 2) :=
