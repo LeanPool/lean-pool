@@ -77,8 +77,9 @@ private theorem volume_biUnion_closedBall_mul_le {u : Set (Fin d → ℝ)} (hu :
       ∑' b : u, volume (closedBall (b : Fin d → ℝ) (ρ b)) := by
   rw [← ENNReal.tsum_mul_left]
   refine (measure_biUnion_le volume hu _).trans_eq (tsum_congr fun b ↦ ?_)
-  rw [volume_closedBall_eq _ (mul_nonneg hc (hρ b b.property)), volume_closedBall_eq _ (hρ b b.property),
-    ← ENNReal.ofReal_mul (by positivity), mul_left_comm, mul_pow]
+  rw [volume_closedBall_eq _ (mul_nonneg hc (hρ b b.property)),
+    volume_closedBall_eq _ (hρ b b.property), ← ENNReal.ofReal_mul (by positivity),
+    mul_left_comm, mul_pow]
 
 private theorem mul_tsum_volume_le_lintegral {f : (Fin d → ℝ) → ℝ} {α : ℝ≥0∞} {u : Set (Fin d → ℝ)}
     (hu : u.Countable) {ρ : (Fin d → ℝ) → ℝ} (hdisj : u.PairwiseDisjoint fun b ↦ closedBall b (ρ b))
