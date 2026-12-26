@@ -50,3 +50,18 @@ Main declarations: `LeanPool.BinaryThreeWeight.maximum_arbitrary_columns`,
 Tags: coding-theory, binary-codes, weight-distributions, boolean-functions, affine-equivalence
 MSC: 94B05, 05B25
 -/
+
+/-
+Source map for the card above
+
+The revision 07725e89 covers only the first three declarations (the dimension-eight
+results). The six additions come from three later revisions of the same repository.
+The source_ref fields in LeanPool/projects/codes48.yaml identify the original statements.
+
+* maximum_self_complementary_arbitrary (dimension nine)
+  1564bbd9686c0a7440ae3596ec4eedbd840dfe96, results/selfsharp48/SelfSharp.lean
+* Four.exact_classification (four affine classes)
+  20f65804df4f29a3df11abf5afcaf6beea2726ee, results/exact48/ExactFour.lean
+* Twist.six_split, Twist.profiles_at, Twist.triples and Twist.bias
+  eb1a92e5d3e83e8ee8245fb05d8d3264d148740d, results/twist48/TwistChallenge.lean
+-/
