@@ -1,0 +1,41 @@
+slug: c19-stress-energy
+title: Native C19 energy transport toward stress-energy
+summary: >-
+  From the unchanged two-field C19 action, exact regional interface power
+  yields a spatial energy-moment current. The centered native update obeys
+  the same balance with its nonlinear work defect retained. Face and edge
+  geometry fixes the parallel vector representation of directed bond power.
+  Physical momentum stress and a continuum tensor limit remain open.
+branch: mathematical physics
+entry_module: LeanPool.C19StressEnergy
+authors:
+- G. D. Partin
+source:
+  title: LeanStressEnergyDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanStressEnergyDerivation/tree/5a394937268b2dc736ec39c28a693cf194156dc3
+  github_repo: gpartin/LeanStressEnergyDerivation
+  commit: 5a394937268b2dc736ec39c28a693cf194156dc3
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assisted with the Lean proofs and local port.
+main_declarations:
+- StressEnergy.energyMoment_hasDerivAt
+- StressEnergy.centered_energy_moment_balance
+- StressEnergy.directedEnergyFlux_projection
+main_results:
+- declaration: StressEnergy.energyMoment_hasDerivAt
+  informal: The first spatial moment of regional energy has derivative equal to the action-derived interface current.
+- declaration: StressEnergy.centered_energy_moment_balance
+  informal: The centered native update has the same energy-moment balance with its exact nonlinear work defect.
+- declaration: StressEnergy.directedEnergyFlux_projection
+  informal: The face- and edge-normalized C19 vector flux projects to the action-derived directed bond power.
+tags:
+- mathematical-physics
+- conservation-laws
+- lattice-field-theory
+msc:
+- 37K05
+- 70H15
