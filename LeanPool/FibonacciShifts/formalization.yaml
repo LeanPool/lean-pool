@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: Exact state complexity of shifts of the Fibonacci word
+  description: A partial machine reads a padded Zeckendorf representation of i, most significant
+    digit first, and outputs the Fibonacci word at i + s. For every shift s ≥ 2 of length k, the
+    minimum state count is k plus the least index in the Zeckendorf expansion of F(k + 2) − 1 −
+    s, with k added for an empty expansion. Shifts 0 and 1 need 2 and 3 states. Rejection of all
+    illegal inputs preserves the minima. Two fixed 10 × 10 matrices compute the counts from the
+    digits of the shift.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.FL
+  - math.CO
+  msc2020:
+  - 68Q45
+  - 68R15
+sources:
+- title: Exact msd-first state complexity of shifts of the Fibonacci word
+  type: other
+  id: https://lean.up.railway.app/papers/fib-shift-msd-v1.pdf
+  authors:
+  - Korea Superintelligence Labs
+  relationship: independently-proves
+  note: Definition 2.1, Conjecture 6.4 and Section 8, Question 3. The source gives an upper bound
+    and reports finite verification including Lean work in Section 7. This project develops the
+    general proof independently. No source code from that work is included.
+- title: State Complexity of Shifts of the Fibonacci Word
+  type: other
+  id: https://arxiv.org/abs/2603.18858v1
+  relationship: background
+  note: Section 4 gives the interval method for an upper bound.
+  authors:
+  - Delaram Moradi
+  - Pierre Popoli
+  - Jeffrey Shallit
+  - Ingrid Vukusic
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: Development of the proof, Lean files, finite checks, literature comparison
+      and manuscript. Historical DeepSeek and MiMo work in the wider project was auxiliary. No outside
+      model output is a proof premise.
+  notes: OpenAI Codex produced most of the Lean proofs and assisted with mathematical arguments,
+    test programs, literature comparison, editing and the Lean Pool adaptation. Earlier DeepSeek
+    Flash and MiMo work concerned the wider project. No external model output is a proof premise.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Separate OpenAI Codex sessions reviewed the source formalization and its statement comparisons.
+    This records the source review. No external peer review is claimed.
+fidelity:
+  divergences: Boolean lists store units first. Runs read the tail before the head. Every legal
+    word must have a defined run. On invalid inputs the base theorem imposes no requirement and
+    the additional theorem proves the same minima for exact domains. The substitution iterates are
+    proved to agree with the last Zeckendorf digit.
+status:
+  notes: The proof library excludes the exercise file. No optimality claim is made for the representation
+    dimension.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: FibShift.exact_msd
+    sorry_count: 0
+  - declaration: FibShift.small_msd
+    sorry_count: 0
+  - declaration: FibShift.fibonacci_regular
+    sorry_count: 0
+  - declaration: FibShift.exact_domain
+    sorry_count: 0
+  - declaration: FibShift.morphic_word
+    sorry_count: 0
+related_formalizations:
+- name: Ranbaixin/tribonacci-shift-complexity
+  id: https://github.com/Ranbaixin/tribonacci-shift-complexity/tree/39effc94c79cf8218fb2514ee0cf3827a934e4cc/results/fibonacci-msd
+  relationship: adapts
+  note: The five results come from the MIT-licensed Fibonacci shift component at commit 39effc94c79cf8218fb2514ee0cf3827a934e4cc.
+- name: Palomar registration of the source formalization
+  id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000029&version=1
+  relationship: other
+  note: The registration covers the original source version.

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Teleportation algebra from cubical Bell readouts
+  description: A nonzero alternating record from one freely evolving C19 history supplies a
+    normalized pair. Four one-sided cubical rotations give a complete orthonormal basis.
+    Contracting a spin input with this basis gives four equal weights. For these four branches,
+    a two-bit label suffices for exact recovery, and a deterministic branch label allowing
+    recovery of every nonzero input line requires at least four values. Without the label the
+    receiver matrix is independent of a normalized input. Conditional rotations preserve
+    arbitrary finite reference correlations. The results concern joint coefficients and
+    specified protocol operations. They do not establish physical measurement outcomes or a
+    communication mechanism.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 81P45
+  - 81P40
+sources:
+- title: LeanTeleportationDerivation
+  id: https://github.com/gpartin/LeanTeleportationDerivation/tree/2ce5cec9443dea9d4963b02dd38afdae9751f388
+  relationship: other
+  note: Upstream Lean formalization.
+related_formalizations:
+- name: gpartin/LeanTeleportationDerivation
+  id: https://github.com/gpartin/LeanTeleportationDerivation/tree/2ce5cec9443dea9d4963b02dd38afdae9751f388
+  relationship: adapts
+  note: Upstream revision 2ce5cec9443dea9d4963b02dd38afdae9751f388.
+- name: Lean Pool C19 Bell
+  id: https://github.com/LeanPool/lean-pool/blob/51313807534a39e058e6267ea2468b0e1b226f95/LeanPool/C19Bell/Projection.lean#L216-L232
+  relationship: builds-on
+  note: Uses the native unequal-energy record and cubical rotations.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Teleportation.orthonormal
+  - declaration: C19Teleportation.decomposition
+  - declaration: C19Teleportation.recoverable_iff
+  - declaration: C19Teleportation.exact_recovery
+  - declaration: C19Teleportation.line_capacity
+  - declaration: C19Teleportation.decoupling
+  - declaration: C19Teleportation.reference_channel
+  - declaration: C19Teleportation.teleportation
+  - declaration: C19Teleportation.native_channel
+  - declaration: C19Teleportation.example_launch
+alignment:
+- declaration: C19Teleportation.orthonormal
+  claim: The four one-sided rotations of a normalized alternating pair are orthonormal.
+- declaration: C19Teleportation.decomposition
+  claim: The three-spin array expands in the four alternatives with the computed signs and relative
+    phases.
+- declaration: C19Teleportation.recoverable_iff
+  claim: For a nonzero analysis scale, the unturned contraction is injective exactly when the resource
+    determinant is nonzero.
+- declaration: C19Teleportation.exact_recovery
+  claim: Independent phases for the analyzer and the pair leave only a removable common phase.
+- declaration: C19Teleportation.line_capacity
+  claim: For the matched Bell contraction, a deterministic encoding of the four branches
+    requires at least four labels if the decoder can recover every nonzero input line from the
+    label and receiver column.
+- declaration: C19Teleportation.decoupling
+  claim: Without the label the joint reference and receiver matrix factors as the reference marginal
+    times a maximally mixed spin.
+- declaration: C19Teleportation.reference_channel
+  claim: Label-controlled correction preserves every entry of the joint matrix with a finite reference.
+- declaration: C19Teleportation.teleportation
+  claim: One freely evolving unequal-energy launch gives the pair and the analyzer, quarter weights,
+    exact recovery and an input-independent unread receiver for unit inputs.
+- declaration: C19Teleportation.native_channel
+  claim: The same history yields reference decoupling, recovery, entanglement swapping at the coefficient
+    level and a strict one-bit obstruction.
+- declaration: C19Teleportation.example_launch
+  claim: Explicit momenta at any positive scale and positive time step realize exact reconstruction.
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
+review:
+  status: Local verification
+  notes: The inputs, Bell analysis, label and conditional rotations are specified at the readout
+    level. Squared weights do not select events.

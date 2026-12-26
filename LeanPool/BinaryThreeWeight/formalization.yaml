@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: A sharp dimension bound for binary codes of length 48 with weights 20, 24
+    and 28
+  description: A length-48 binary linear code with nonzero weights in {20,24,28} has
+    dimension at most eight. An explicit example realizes all three weights and the
+    bound. Zero and repeated columns are allowed. The statement has no symmetry assumption.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - cs.IT
+  - math.CO
+  msc2020:
+  - 94B05
+  - 05B25
+sources:
+- title: A sharp dimension bound for binary codes of length 48 with weights 20, 24
+    and 28
+  type: paper
+  relationship: formalizes
+  note: The preprint used finite searches. This formal development replaces them by
+    kernel-checked proofs.
+  authors:
+  - Ranbaixin
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/d77c51783cea07aff075c14ab306bf93992fb470/preprint/codes48-v1.pdf
+  location: Theorem 1 and abstract
+- title: A kernel-checked sharp dimension bound at length 48
+  type: other
+  relationship: other
+  note: Companion mathematical account of this formal development.
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/blob/c9429aca36a52c8e3c62ca522e60eac742603e55/LEAN48.md
+- title: On strongly walk regular graphs, triple sum sets and their codes
+  type: paper
+  relationship: background
+  note: Table 1 lists the projective length-48 dimension-nine case.
+  id: https://doi.org/10.1007/s10623-022-01118-z
+  location: Table 1
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family
+    framework: OpenAI Codex
+    prompting_notes: Mathematical derivations, formal verification and reproducible
+      finite certificates. Adaptation to Lean Pool.
+  - method: agent
+    models:
+    - DeepSeek Flash
+    - MiMo V2.6 Flash
+    - MiMo V2.6 Pro
+    prompting_notes: Auxiliary mathematical and statement reviews during the project.
+      No model opinion is a premise.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: The review status describes the original work. Its comparison records do
+    not certify this port. No human peer review is claimed.
+fidelity:
+  divergences: The sharp maximum has the same scope as the preprint. The classification
+    used by the proof is restricted to actual spectra.
+status:
+  main_results:
+  - declaration: LeanPool.BinaryThreeWeight.maximum_arbitrary_columns
+  - declaration: LeanPool.BinaryThreeWeight.arbitrary_dimension_bound
+  - declaration: LeanPool.BinaryThreeWeight.maximum_arbitrary_three
+  notes: Original P1 roots were compared on Lean 4.35.0. This is a local Lean 4.36.0
+    candidate. The challenge file carries the three exercise holes.
+related_formalizations:
+- name: Ranbaixin/three-weight-code-involutions
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/07725e890628d3189b0e930a7cffec02674656d8
+  relationship: adapts
+  note: P1 at commit 07725e890628d3189b0e930a7cffec02674656d8. The original source
+    is MIT licensed.
