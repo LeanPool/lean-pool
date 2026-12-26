@@ -1017,7 +1017,7 @@ lemma T_ab_eval_inf (hq : Fintype.card F % 4 = 3) {α β : ℤ}
     field_simp
 
 omit [DecidableEq (PSL2 F)] in
-/-- Entries `a`, `b`, and `c' = -b` of `T|_{U₂}` from the proof of Theorem 1 in the archived note. -/
+/-- Entries `a`, `b`, and `c' = -b` of `T|_{U₂}` in the archived proof of Theorem 1. -/
 lemma lemma4_entries (hq : Fintype.card F % 4 = 3) :
     let q : ℚ := (Fintype.card F : ℚ)
     let m : ℚ := (branchCount F : ℚ)
