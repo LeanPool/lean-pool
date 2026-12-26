@@ -1,6 +1,6 @@
 The Lean source in this directory is adapted from
 gpartin/LeanStressEnergyDerivation at
-5a394937268b2dc736ec39c28a693cf194156dc3.
+fafdcd9bffcc3a0e0457168619d78bc5fb8c193c.
 The original source is MIT licensed. Its notice follows.
 
 MIT License

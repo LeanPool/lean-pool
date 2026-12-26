@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 /-
-Downstream port of gpartin/LeanStressEnergyDerivation at 5a394937268b2dc736ec39c28a693cf194156dc3.
+Downstream port of gpartin/LeanStressEnergyDerivation at fafdcd9bffcc3a0e0457168619d78bc5fb8c193c.
 The MIT source notice is retained in this repository.
 -/
 module

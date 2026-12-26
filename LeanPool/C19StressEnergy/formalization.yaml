@@ -1,13 +1,15 @@
 version: v0.4
 project:
-  name: Native C19 energy transport toward stress-energy
+  name: Native C19 energy transport and finite causal cones
   description: >-
     From the unchanged two-field C19 action, exact regional interface power
     yields a spatial energy-moment current. The centered native update obeys
     the corresponding balance with its nonlinear work defect retained. C19
     face and edge geometry fixes the parallel vector representation of each
-    directed bond power. The result is the energy row of a prospective
-    stress-energy tensor; momentum stress and a continuum tensor limit remain open.
+    directed bond power. The reciprocal two-field update has an exact finite
+    domain of dependence, including an extra boundary halo for regional energy.
+    C19 influence has explicit hop certificates and axis/Manhattan bounds.
+    Momentum stress and a continuum tensor limit remain open.
   authors:
   - G. D. Partin
   license: MIT
@@ -17,7 +19,7 @@ classification:
   - 70H15
 sources:
 - title: LeanStressEnergyDerivation
-  id: https://github.com/gpartin/LeanStressEnergyDerivation/tree/5a394937268b2dc736ec39c28a693cf194156dc3
+  id: https://github.com/gpartin/LeanStressEnergyDerivation/tree/fafdcd9bffcc3a0e0457168619d78bc5fb8c193c
   relationship: other
   note: Upstream owner source at the pinned revision; MIT notice retained in NOTICE.md.
 related_formalizations:
@@ -32,6 +34,9 @@ status:
   - declaration: StressEnergy.centered_energy_moment_balance
   - declaration: StressEnergy.directedEnergyFlux_projection
   - declaration: StressEnergy.parallel_flux_unique
+  - declaration: StressEnergy.c19_pair_finite_domain
+  - declaration: StressEnergy.c19_energy_finite_domain
+  - declaration: StressEnergy.c19_cone_has_bounded_path
 automation:
   methods:
   - method: other
