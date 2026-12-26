@@ -1,0 +1,53 @@
+slug: bounce-interface
+
+title: Sharp-interface bounce coefficient, energy, bounds, and lattice flux balance
+
+summary: In a declared sharp-interface model with pressure and flow
+  continuity, the reflection coefficient (z2 - z1) / (z2 + z1) is proved
+  to be the unique solution of the matching conditions, with exact
+  energy-flux conservation, sign inversion on swapping regions,
+  obstruction theorems (no total reflection, no invisible step,
+  zero-thickness slab invisible), Lipschitz sensitivity and interval
+  bounds in both directions, finite-chain bond-current telescoping flux
+  balance, and named rational interval predictions for declared density
+  contrasts. This does not derive the coefficient from C19 lattice
+  dynamics, prove a superfluid universe, or claim measured bounce.
+  Alpha 0.5 impedance form is a declared input. Candidate model only.
+
+branch: mathematical physics
+
+entry_module: LeanPool.BounceInterface.Imports
+
+authors:
+- Joseph Bolle
+
+license: Apache-2.0
+
+status: verified
+
+provenance: mix
+
+provenance_note: Joseph Bolle directed the research, selected the model,
+  and wrote the original bounce algebra. AI assisted with the Lean
+  formalization, audit, and LeanPool port.
+
+main_declarations:
+- LeanPool.BounceInterface.matching_unique
+- LeanPool.BounceInterface.energy_conservation
+- LeanPool.BounceInterface.reflect_swap
+- LeanPool.BounceInterface.slab_zero_thickness
+- LeanPool.BounceInterface.series_energy_conservation
+- LeanPool.BounceInterface.rFromZRatio_lipschitz
+- LeanPool.BounceInterface.telescoping
+- LeanPool.BounceInterface.step_bounce_eq_reflect
+- LeanPool.BounceInterface.prediction_contrast_390
+- LeanPool.BounceInterface.prediction_a3667
+
+tags:
+- mathematical-physics
+- scattering
+- interface
+
+msc:
+- 81Q05
+- 35P25
