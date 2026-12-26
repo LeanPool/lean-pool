@@ -140,8 +140,7 @@ noncomputable def slope (f y x y' x' : ℝ) : ℝ :=
 
 /-- The derivative of `lowerAction` along a curve. -/
 theorem hasDerivWithinAt_lowerAction {f : ℝ} {y x : ℝ → ℝ} {y' x' t : ℝ} {s : Set ℝ}
-    (hf : 0 < f) (hx : 0 < x t)
-    (hD : y t ^ 2 < 4 * f * x t) (hF : 0 < chord f (y t) (x t))
+    (hF : 0 < chord f (y t) (x t))
     (hy : HasDerivWithinAt y y' s t) (hx' : HasDerivWithinAt x x' s t) :
     HasDerivWithinAt (fun s ↦ lowerAction f (y s) (x s)) (slope f (y t) (x t) y' x') s t := by
   have hpos : y t ^ 2 + (x t - f) ^ 2 ≠ 0 := by
@@ -157,7 +156,6 @@ theorem hasDerivWithinAt_lowerAction {f : ℝ} {y x : ℝ → ℝ} {y' x' t : �
     push_cast
     simp only [pow_one]
     ring
-  have hlt := chord_lt hf hx.le hD
   have h1 := ((hx'.const_add f).add hc).rpow_const (p := 3 / 2) (Or.inr (by norm_num))
   have h2 := ((hx'.const_add f).sub hc).rpow_const (p := 3 / 2) (Or.inr (by norm_num))
   refine ((h1.sub h2).div_const (3 * √2)).congr_deriv ?_
@@ -211,56 +209,34 @@ theorem continuousOn_lowerAction_comp {f : ℝ} {y x : ℝ → ℝ} {s : Set ℝ
 theorem brokenAction_lt_upperAction {f h g : ℝ} (hf : 0 < f) (hh : 0 < h) (hg0 : g ≠ 0)
     (hg : g ^ 2 ≤ f * h) :
     brokenAction f h < upperAction f (2 * g) h := by
-  have hc := chord_nonneg f (2 * g) h
-  have hle := chord_le (y := 2 * g) hf hh.le (by nlinarith)
-  have hsq := chord_sq f (2 * g) h
   have hg2 : 0 < g ^ 2 := by positivity
-  have hm := sqrt_mul (g := g) hf hh
-  have hp : 0 ≤ f + h + chord f (2 * g) h := by positivity
-  have hq : 0 ≤ f + h - chord f (2 * g) h := by linarith
   have hr : √(f * h - g ^ 2) < √f * √h := by
     rw [← Real.sqrt_mul hf.le]
     exact sqrt_lt_sqrt (by linarith) (by linarith)
   have hr0 := sqrt_nonneg (f * h - g ^ 2)
-  rw [brokenAction, upperAction, rpow_three_halves hp, rpow_three_halves hq,
-    rpow_three_halves hf.le,
-    rpow_three_halves hh.le]
-  have hu := sq_sqrt hp
-  have hw := sq_sqrt hq
-  have hu0 := sqrt_nonneg (f + h + chord f (2 * g) h)
-  have hw0 := sqrt_nonneg (f + h - chord f (2 * g) h)
+  have hs := sq_sqrt (show 0 ≤ f + h + 2 * √(f * h - g ^ 2) by positivity)
+  have hs0 := sqrt_nonneg (f + h + 2 * √(f * h - g ^ 2))
   have ha := sq_sqrt hf.le
   have hb := sq_sqrt hh.le
   have ha0 := sqrt_pos.2 hf
   have hb0 := sqrt_pos.2 hh
-  generalize √(f + h + chord f (2 * g) h) = u at *
-  generalize √(f + h - chord f (2 * g) h) = w at *
+  rw [brokenAction, upperAction_eq hf hh hg, rpow_three_halves hf.le, rpow_three_halves hh.le]
+  generalize √(f + h + 2 * √(f * h - g ^ 2)) = s at *
   generalize √(f * h - g ^ 2) = r at *
   generalize √f = a at *
   generalize √h = b at *
-  have h2 : √2 ^ 2 = 2 := sq_sqrt (by norm_num)
-  have h20 : 0 < √2 := by positivity
-  rw [lt_div_iff₀ (by positivity)]
+  rw [← ha, ← hb] at hs ⊢
+  have hab : 0 < a * b := by positivity
   -- both sides are positive: compare the squares
-  have hsum : u ^ 2 + w ^ 2 = 2 * (a ^ 2 + b ^ 2) := by rw [hu, hw, ha, hb]; ring
-  have hR : (u ^ 3 + w ^ 3) ^ 2 = 8 * (a ^ 2 + b ^ 2 + 2 * r) * (a ^ 2 + b ^ 2 - r) ^ 2 := by
-    have e1 : (u + w) ^ 2 = 2 * (a ^ 2 + b ^ 2) + 4 * r := by linear_combination hsum + 2 * hm
-    have e2 : u ^ 2 - u * w + w ^ 2 = 2 * (a ^ 2 + b ^ 2) - 2 * r := by
-      linear_combination hsum - hm
-    calc (u ^ 3 + w ^ 3) ^ 2 = (u + w) ^ 2 * (u ^ 2 - u * w + w ^ 2) ^ 2 := by ring
-      _ = _ := by rw [e1, e2]; ring
-  refine lt_of_pow_lt_pow_left₀ 2 (by positivity) ?_
-  rw [hR, show (2 / 3 * (a ^ 3 + b ^ 3) * (3 * √2)) ^ 2 =
-    4 * √2 ^ 2 * (a ^ 3 + b ^ 3) ^ 2 by ring, h2]
-  have hk : (a ^ 2 + b ^ 2 + 2 * r) * (a ^ 2 + b ^ 2 - r) ^ 2 - (a ^ 3 + b ^ 3) ^ 2 =
-      (a * b - r) * (3 * (a ^ 2 + b ^ 2) * (a * b + r) -
-        2 * ((a * b) ^ 2 + a * b * r + r ^ 2)) := by ring
+  suffices a ^ 3 + b ^ 3 < (a ^ 2 + b ^ 2 - r) * s by linarith
+  refine lt_of_pow_lt_pow_left₀ 2
+    (mul_nonneg (by linarith [sq_nonneg (a - b), sub_sq a b]) hs0) ?_
+  rw [mul_pow, hs]
   have hpos : 0 < (a * b - r) * (3 * (a ^ 2 + b ^ 2) * (a * b + r) -
       2 * ((a * b) ^ 2 + a * b * r + r ^ 2)) := by
     refine mul_pos (by linarith) ?_
-    have hab : 0 < a * b := by positivity
     nlinarith [mul_nonneg (sq_nonneg (a - b)) (add_nonneg hab.le hr0), mul_nonneg hab.le hr0,
       mul_nonneg hr0 (sub_nonneg.2 hr.le)]
-  linarith
+  linear_combination hpos
 
 end LeastActionProjectile
