@@ -41,7 +41,8 @@ theorem derivative_coeff {d : ℕ} (P : FourierPoly (Lattice d)) (j : Fin d) (k 
       simp only [coeff_single, Finsupp.single_apply]
       by_cases e : a = k
       · subst a; simp
-      · simp [e]
+      · have h : k ≠ a := fun hka => e hka.symm
+        simp [h]
   | add P Q p q => simp [map_add, p, q, add_mul]
   | smul c P p => simp [map_smul, p, smul_eq_mul, mul_assoc]
 
@@ -51,11 +52,13 @@ theorem monomial_coordinate_derivative {d : ℕ} (j : Fin d) (k : Lattice d)
     HasDerivAt (fun t : ℝ => monomial k (fun i => (Function.update x j t i : AddCircle (1 : ℝ))))
       (derivWeight j k * monomial k (fun i => (x i : AddCircle (1 : ℝ)))) (x j) := by
   classical
-  let a : ℂ := ∏ i ∈ (Finset.univ.erase j), fourier (k i) (x i : AddCircle (1 : ℝ))
+  let a : ℂ :=
+    ∏ i ∈ (Finset.univ.erase j), AddCircle.fourier (k i) (x i : AddCircle (1 : ℝ))
   have form (t : ℝ) :
       monomial k (fun i => (Function.update x j t i : AddCircle (1 : ℝ))) =
-        a * fourier (k j) (t : AddCircle (1 : ℝ)) := by
-    change (∏ i : Fin d, fourier (k i) (Function.update x j t i : AddCircle (1 : ℝ))) = _
+        a * AddCircle.fourier (k j) (t : AddCircle (1 : ℝ)) := by
+    change (∏ i : Fin d, AddCircle.fourier (k i)
+      (Function.update x j t i : AddCircle (1 : ℝ))) = _
     rw [←prod_erase_mul _ _ (mem_univ j), Function.update_self]
     congr 1
     apply prod_congr rfl
@@ -66,7 +69,7 @@ theorem monomial_coordinate_derivative {d : ℕ} (j : Fin d) (k : Lattice d)
   rw [Function.update_eq_self] at atbase
   rw [atbase]
   simpa only [derivWeight, Complex.ofReal_one, div_one, mul_left_comm] using
-    (hasDerivAt_fourier 1 (k j) (x j)).const_mul a
+    (AddCircle.hasDerivAt_fourier 1 (k j) (x j)).const_mul a
 
 open Classical in
 theorem multiplier_coordinate_derivative {d : ℕ} (j : Fin d)
@@ -82,9 +85,9 @@ theorem multiplier_coordinate_derivative {d : ℕ} (j : Fin d)
       simp only [torusMultiplier, physical_single, AddMonoidHom.id_apply, one_mul, one_smul]
       exact monomial_coordinate_derivative j k x
   | add P Q p q =>
-      simpa only [map_add, ContinuousMap.add_apply, Pi.add_apply] using p.fun_add q
+      simpa only [map_add, add_apply, Pi.add_apply] using p.fun_add q
   | smul c P p =>
-      simpa only [map_smul, ContinuousMap.smul_apply, smul_eq_mul] using p.const_mul c
+      simpa only [map_smul, smul_apply, smul_eq_mul] using p.const_mul c
 
 open Classical in
 /-- Every nonzero Fourier coefficient lies in the specified subspace. -/
@@ -111,7 +114,7 @@ theorem payload_supports_ray {d : ℕ} {S : Finset (Lattice d)} (h : Lattice d) 
   by_contra out
   apply hk
   unfold payloadLine
-  rw [coeff_sum, Finsupp.finsetSum_apply]
+  rw [coeff_sum, sum_apply]
   apply sum_eq_zero
   intro l hl
   have lr := (mem_filter.mp hl).2
