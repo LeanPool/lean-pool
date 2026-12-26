@@ -512,10 +512,8 @@ theorem isDistributionalDriftDiffusion_of_tendsto {m d : ℕ} {T : ℝ}
   obtain ⟨hφ1, hφ2, hφ3⟩ := hφ
   have hK : IsCompact (tsupport φ) := hφ2
   have hKI : tsupport φ ⊆ (univ : Set (Vec m)) ×ˢ Iio T := hφ3
-  set K := tsupport φ with hKdef
-  have hKm : MeasurableSet K := hK.isClosed.measurableSet
-  obtain ⟨M, hbdM⟩ := hbd K hK hKI
-  have hL1K := hL1 K hK hKI
+  set K := tsupport φ with hKdef; have hKm : MeasurableSet K := hK.isClosed.measurableSet
+  obtain ⟨M, hbdM⟩ := hbd K hK hKI; have hL1K := hL1 K hK hKI
   obtain ⟨Mq, hqbdJ⟩ := hq.2 (Prod.snd '' K) (hK.image continuous_snd)
     (by rintro τ ⟨z, hz, rfl⟩; exact (hKI hz).2)
   have hsubJ : K ⊆ (univ : Set (Vec m)) ×ˢ (Prod.snd '' K) :=
@@ -556,43 +554,34 @@ theorem isDistributionalDriftDiffusion_of_tendsto {m d : ℕ} {T : ℝ}
     fun z => apply_eq_sum_basisVec (fderiv ℝ (fun x : Vec m => φ (x, z.2)) z.1) (B z)
   have hCgex : ∀ i : Fin m, ∃ C, ∀ x ∈ K, |gradPair m φ x (basisVec i)| ≤ C := fun i =>
     hK.exists_bound_of_continuousOn (continuous_gradPair_joint hφ1 (basisVec i)).continuousOn
-  choose Cg hCg using hCgex
-  set Cgrad : ℝ := ∑ i : Fin m, Cg i with hCgraddef
+  choose Cg hCg using hCgex; set Cgrad : ℝ := ∑ i : Fin m, Cg i with hCgraddef
   obtain ⟨Cφ, hCφ⟩ := hK.exists_bound_of_continuousOn hφ1.continuous.continuousOn
   -- T2: the drift-gradient pairing.
   have hgradbBdd : ∀ᶠ n in atTop, AEStronglyMeasurable (fun z => gradPair m φ z (b n z))
       (volume.restrict K) ∧ ∀ z ∈ K, |gradPair m φ z (b n z)| ≤ M * Cgrad := by
-    filter_upwards [hbbd] with n hbn
-    have heqz : (fun z => gradPair m φ z (b n z))
+    filter_upwards [hbbd] with n hbn; have heqz : (fun z => gradPair m φ z (b n z))
         = fun z => ∑ i : Fin m, b n z i * gradPair m φ z (basisVec i) := funext (hgradEq n)
     refine ⟨?_, ?_⟩
-    · rw [heqz]
-      refine aestronglyMeasurable_finsetSum Finset.univ (fun i _ => ?_)
+    · rw [heqz]; refine aestronglyMeasurable_finsetSum Finset.univ (fun i _ => ?_)
       exact (((continuous_apply i).comp_aestronglyMeasurable hbn.1).mul
         (continuous_gradPair_joint hφ1 (basisVec i)).aestronglyMeasurable)
-    · intro z hz
-      rw [hgradEq n z]
-      have hbi : ∀ i : Fin m, |b n z i| ≤ M := fun i => by
+    · intro z hz; rw [hgradEq n z]; have hbi : ∀ i : Fin m, |b n z i| ≤ M := fun i => by
         rw [← Real.norm_eq_abs]; exact (norm_le_pi_norm (b n z) i).trans (hbn.2 z hz)
       calc |∑ i : Fin m, b n z i * gradPair m φ z (basisVec i)|
           ≤ ∑ i : Fin m, |b n z i * gradPair m φ z (basisVec i)| := Finset.abs_sum_le_sum_abs _ _
         _ ≤ ∑ i : Fin m, M * Cg i := by
-            refine Finset.sum_le_sum (fun i _ => ?_)
-            rw [abs_mul]
+            refine Finset.sum_le_sum (fun i _ => ?_); rw [abs_mul]
             exact mul_le_mul (hbi i) (hCg i z hz) (abs_nonneg _)
               (le_trans (abs_nonneg _) (hbi i))
         _ = M * Cgrad := by rw [hCgraddef, Finset.mul_sum]
   have hgradbVanish : ∀ n, ∀ z, z ∉ K → gradPair m φ z (b n z) = 0 := by
-    intro n z hz
-    rw [hgradEq n z]
-    refine Finset.sum_eq_zero (fun i _ => ?_)
+    intro n z hz; rw [hgradEq n z]; refine Finset.sum_eq_zero (fun i _ => ?_)
     rw [image_eq_zero_of_notMem_tsupport
       (fun hc => hz (tsupport_gradPair_joint_subset hφ1 (basisVec i) hc)), mul_zero]
   have hT2van : Tendsto (fun n => ∫ z, (qn n z - q z) * gradPair m φ z (b n z)) atTop
       (nhds 0) := by
     refine tendsto_integral_mul_of_tendsto_lintegral_enorm_zero hK hL1K (C := M * Cgrad) ?_ ?_
-    · filter_upwards [hqnbd1, hgradbBdd] with n hqn hgn
-      exact ⟨hqn.1.sub hqm, hgn.1, hgn.2⟩
+    · filter_upwards [hqnbd1, hgradbBdd] with n hqn hgn; exact ⟨hqn.1.sub hqm, hgn.1, hgn.2⟩
     · intro n z hz; rw [hgradbVanish n z hz, mul_zero]
   -- The generic decomposition of `∫ q * gradPair φ (·) (W ·)` into its basis components,
   -- valid for any vector field `W` that is a.e.-strongly-measurable and a.e.-bounded on `K`.
@@ -612,8 +601,7 @@ theorem isDistributionalDriftDiffusion_of_tendsto {m d : ℕ} {T : ℝ}
     rw [image_eq_zero_of_notMem_tsupport hz, mul_zero]
   have hT3van : Tendsto (fun n => ∫ z, (qn n z - q z) * (divb n z * φ z)) atTop (nhds 0) := by
     refine tendsto_integral_mul_of_tendsto_lintegral_enorm_zero hK hL1K (C := M * Cφ) ?_ ?_
-    · filter_upwards [hqnbd1, hdivphibdd] with n hqn hdn
-      exact ⟨hqn.1.sub hqm, hdn.1, hdn.2⟩
+    · filter_upwards [hqnbd1, hdivphibdd] with n hqn hdn; exact ⟨hqn.1.sub hqm, hdn.1, hdn.2⟩
     · intro n z hz; rw [hdivphivanish n z hz, mul_zero]
   have hgdiv : Integrable (fun z => φ z * q z) volume :=
     integrable_mul_of_isLocallyBoundedOn hq hφ1.continuous hφ2 hφ3
@@ -631,8 +619,7 @@ theorem isDistributionalDriftDiffusion_of_tendsto {m d : ℕ} {T : ℝ}
         (nhds (∫ z, q z * (divB z * φ z))) := by
       have hfun : (fun n => ∫ z, q z * (divb n z * φ z)) = fun n => ∫ z, φ z * q z * divb n z :=
         funext fun n => (heq n).symm
-      rw [hfun, ← heqB]
-      exact hw
+      rw [hfun, ← heqB]; exact hw
     simpa using hw'.sub_const (∫ z, q z * (divB z * φ z))
   have hT3 := tendsto_negative_pairing_of_difference hK hqm hqbd hqnbd1 hdivphibdd
     hdivphivanish hT3van hT3weak
@@ -707,14 +694,11 @@ theorem isDistributionalDriftDiffusion_of_tendsto {m d : ℕ} {T : ℝ}
     (hres φ ⟨hφ1, hφ2, hφ3⟩).congr' hSsplit
   have hzeroSum : (∫ z, q z * (-(timeDeriv m φ z))) + (∫ z, q z * (-(gradPair m φ z (B z))))
       + (∫ z, q z * (-(divB z * φ z))) + ∫ z, q z * (-(partialLaplacian m d φ z)) = 0 :=
-    tendsto_nhds_unique hSTendsto hSTendstoZero
-  refine ⟨?_, ?_⟩
+    tendsto_nhds_unique hSTendsto hSTendstoZero; refine ⟨?_, ?_⟩
   · have hfinal : Integrable (fun z => q z * (-(timeDeriv m φ z) - gradPair m φ z (B z) -
         divB z * φ z - partialLaplacian m d φ z)) := by
-      convert ((hIntL1.add hIntL2).add hIntL3).add hIntL4 using 1
-      funext z
-      simp only [Pi.add_apply]
-      ring
+      convert ((hIntL1.add hIntL2).add hIntL3).add hIntL4 using 1; funext z
+      simp only [Pi.add_apply]; ring
     exact hfinal.restrict
   · rw [hsplit]; exact hzeroSum
 

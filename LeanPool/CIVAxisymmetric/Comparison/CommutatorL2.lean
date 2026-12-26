@@ -360,8 +360,7 @@ theorem integral_sq_diPernaLionsCommutator_le {ε R M : ℝ} {Λ : NNReal} (hε 
   have hΛ : (0 : ℝ) ≤ (Λ : ℝ) := Λ.coe_nonneg
   have hC1nonneg : 0 ≤ C1 := mul_nonneg hΛ (add_nonneg mollifierGradConst_nonneg (by norm_num))
   have hsqle : ∀ {a bd : ℝ}, |a| ≤ bd → a ^ 2 ≤ bd ^ 2 := by
-    intro a bd hab
-    obtain ⟨h1, h2⟩ := abs_le.mp hab
+    intro a bd hab; obtain ⟨h1, h2⟩ := abs_le.mp hab
     exact sq_le_sq' h1 h2
   have hsMeas : MeasurableSet s := measurableSet_closedBall
   have htMeas : MeasurableSet t := measurableSet_closedBall

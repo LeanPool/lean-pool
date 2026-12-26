@@ -161,14 +161,14 @@ private theorem abs_fderiv_fderiv_apply_le {ψ : ℝ × ℝ → ℝ} {y v : ℝ 
       ‖fderiv ℝ (fderiv ℝ ψ) y v‖ ≤ ‖fderiv ℝ (fderiv ℝ ψ) y‖ * ‖v‖ :=
         ContinuousLinearMap.le_opNorm _ _
       _ ≤ ‖fderiv ℝ (fderiv ℝ ψ) y‖ * 1 :=
-        mul_le_mul_of_nonneg_left hv (norm_nonneg _)
+        mul_le_mul_of_nonneg_left hv (norm_nonneg (fderiv ℝ (fderiv ℝ ψ) y))
       _ = ‖fderiv ℝ (fderiv ℝ ψ) y‖ := by rw [mul_one]
   calc
     |fderiv ℝ (fderiv ℝ ψ) y v v| = ‖fderiv ℝ (fderiv ℝ ψ) y v v‖ :=
       (Real.norm_eq_abs _).symm
     _ ≤ ‖fderiv ℝ (fderiv ℝ ψ) y v‖ * ‖v‖ := ContinuousLinearMap.le_opNorm _ _
     _ ≤ ‖fderiv ℝ (fderiv ℝ ψ) y v‖ * 1 :=
-      mul_le_mul_of_nonneg_left hv (norm_nonneg _)
+      mul_le_mul_of_nonneg_left hv (norm_nonneg (fderiv ℝ (fderiv ℝ ψ) y v))
     _ = ‖fderiv ℝ (fderiv ℝ ψ) y v‖ := by rw [mul_one]
     _ ≤ ‖fderiv ℝ (fderiv ℝ ψ) y‖ := hfirst
     _ ≤ B := hB
@@ -241,14 +241,12 @@ theorem diffusion_term_pairing_bound_fixed {C h lam rc zc : ℝ} (hC : 0 ≤ C) 
   have hGp1Zcont : ContinuousOn Gp1Z (interior K) := hGp1Zsmooth.continuousOn.mono hUD
   -- the two double integrations by parts
   have hGp2Rderiv : ∀ y ∈ interior K, HasDerivAt (fun t : ℝ => Gp1R (t, y.2)) (Gp2R y) y.1 := by
-    intro y hy
-    have hFdiff : DifferentiableAt ℝ Gp1R y :=
+    intro y hy; have hFdiff : DifferentiableAt ℝ Gp1R y :=
       (hGp1Rsmooth.differentiableOn (by norm_num) y (hUD hy)).differentiableAt
         (hDopen.mem_nhds (hUD hy))
     exact hasDerivAt_slice_fst_diff hFdiff
   have hGp2Zderiv : ∀ y ∈ interior K, HasDerivAt (fun s : ℝ => Gp1Z (y.1, s)) (Gp2Z y) y.2 := by
-    intro y hy
-    have hFdiff : DifferentiableAt ℝ Gp1Z y :=
+    intro y hy; have hFdiff : DifferentiableAt ℝ Gp1Z y :=
       (hGp1Zsmooth.differentiableOn (by norm_num) y (hUD hy)).differentiableAt
         (hDopen.mem_nhds (hUD hy))
     exact hasDerivAt_slice_snd_diff hFdiff
@@ -259,14 +257,12 @@ theorem diffusion_term_pairing_bound_fixed {C h lam rc zc : ℝ} (hC : 0 ≤ C) 
   -- Gp2R/Gp2Z equal the repository's `dr (dr Θ)`/`dz (dz Θ)` on `K`
   have hGp1R_eq : ∀ y ∈ D, dr (fun q : (ℝ × ℝ) × ℝ => zoomTheta lam h rc zc u q) (y, τ) =
       Gp1R y := by
-    intro y hy
-    have hFdiff : DifferentiableAt ℝ Θs y :=
+    intro y hy; have hFdiff : DifferentiableAt ℝ Θs y :=
       (hΘsmooth.differentiableOn (by norm_num) y hy).differentiableAt (hDopen.mem_nhds hy)
     exact (hasDerivAt_slice_fst_diff hFdiff).deriv
   have hGp1Z_eq : ∀ y ∈ D, dz (fun q : (ℝ × ℝ) × ℝ => zoomTheta lam h rc zc u q) (y, τ) =
       Gp1Z y := by
-    intro y hy
-    have hFdiff : DifferentiableAt ℝ Θs y :=
+    intro y hy; have hFdiff : DifferentiableAt ℝ Θs y :=
       (hΘsmooth.differentiableOn (by norm_num) y hy).differentiableAt (hDopen.mem_nhds hy)
     exact (hasDerivAt_slice_snd_diff hFdiff).deriv
   have hGp2R_eq : ∀ y ∈ K, dr (dr (fun q : (ℝ × ℝ) × ℝ => zoomTheta lam h rc zc u q)) (y, τ)
@@ -278,8 +274,7 @@ theorem diffusion_term_pairing_bound_fixed {C h lam rc zc : ℝ} (hC : 0 ≤ C) 
       hmem y hy
     have hev : (fun r : ℝ => dr (fun q : (ℝ × ℝ) × ℝ => zoomTheta lam h rc zc u q) ((r, y.2), τ))
         =ᶠ[𝓝 y.1] fun r : ℝ => Gp1R (r, y.2) := by
-      filter_upwards [hSopen.mem_nhds hyS] with r hr
-      exact hGp1R_eq (r, y.2) hr
+      filter_upwards [hSopen.mem_nhds hyS] with r hr; exact hGp1R_eq (r, y.2) hr
     have hFdiff : DifferentiableAt ℝ Gp1R y :=
       (hGp1Rsmooth.differentiableOn (by norm_num) y (hmem y hy)).differentiableAt
         (hDopen.mem_nhds (hmem y hy))
@@ -294,8 +289,7 @@ theorem diffusion_term_pairing_bound_fixed {C h lam rc zc : ℝ} (hC : 0 ≤ C) 
       hmem y hy
     have hev : (fun s : ℝ => dz (fun q : (ℝ × ℝ) × ℝ => zoomTheta lam h rc zc u q) ((y.1, s), τ))
         =ᶠ[𝓝 y.2] fun s : ℝ => Gp1Z (y.1, s) := by
-      filter_upwards [hSopen.mem_nhds hyS] with s hs
-      exact hGp1Z_eq (y.1, s) hs
+      filter_upwards [hSopen.mem_nhds hyS] with s hs; exact hGp1Z_eq (y.1, s) hs
     have hFdiff : DifferentiableAt ℝ Gp1Z y :=
       (hGp1Zsmooth.differentiableOn (by norm_num) y (hmem y hy)).differentiableAt
         (hDopen.mem_nhds (hmem y hy))
@@ -316,14 +310,12 @@ theorem diffusion_term_pairing_bound_fixed {C h lam rc zc : ℝ} (hC : 0 ≤ C) 
   have hψR'_supp : tsupport ψR' ⊆ interior K := (tsupport_fderiv_apply_subset ℝ (1, 0)).trans hψU
   have hψZ'_supp : tsupport ψZ' ⊆ interior K := (tsupport_fderiv_apply_subset ℝ (0, 1)).trans hψU
   have hΘsderiv_R : ∀ y ∈ interior K, HasDerivAt (fun t : ℝ => Θs (t, y.2)) (Gp1R y) y.1 := by
-    intro y hy
-    have hFdiff : DifferentiableAt ℝ Θs y :=
+    intro y hy; have hFdiff : DifferentiableAt ℝ Θs y :=
       (hΘsmooth.differentiableOn (by norm_num) y (hUD hy)).differentiableAt
         (hDopen.mem_nhds (hUD hy))
     exact hasDerivAt_slice_fst_diff hFdiff
   have hΘsderiv_Z : ∀ y ∈ interior K, HasDerivAt (fun s : ℝ => Θs (y.1, s)) (Gp1Z y) y.2 := by
-    intro y hy
-    have hFdiff : DifferentiableAt ℝ Θs y :=
+    intro y hy; have hFdiff : DifferentiableAt ℝ Θs y :=
       (hΘsmooth.differentiableOn (by norm_num) y (hUD hy)).differentiableAt
         (hDopen.mem_nhds (hUD hy))
     exact hasDerivAt_slice_snd_diff hFdiff
@@ -332,12 +324,10 @@ theorem diffusion_term_pairing_bound_fixed {C h lam rc zc : ℝ} (hC : 0 ≤ C) 
   have hInnerIBP_Z := integral_partial_snd_mul_eq_neg (isOpen_interior (s := K)) hΘscont
     hGp1Zcont hΘsderiv_Z hψZ'_contdiff hψZ'_compact hψZ'_supp
   have houter_eq_R : (fun y : ℝ × ℝ => Gp1R y * deriv (fun t : ℝ => ψ (t, y.2)) y.1)
-      = fun y => Gp1R y * ψR' y :=
-    funext (fun y => by
+      = fun y => Gp1R y * ψR' y := funext (fun y => by
       rw [(hasDerivAt_slice_fst_diff (hψ.differentiable (by simp) y)).deriv])
   have houter_eq_Z : (fun y : ℝ × ℝ => Gp1Z y * deriv (fun s : ℝ => ψ (y.1, s)) y.2)
-      = fun y => Gp1Z y * ψZ' y :=
-    funext (fun y => by
+      = fun y => Gp1Z y * ψZ' y := funext (fun y => by
       rw [(hasDerivAt_slice_snd_diff (hψ.differentiable (by simp) y)).deriv])
   rw [houter_eq_R] at hIBP_outer_R
   rw [houter_eq_Z] at hIBP_outer_Z
@@ -347,8 +337,7 @@ theorem diffusion_term_pairing_bound_fixed {C h lam rc zc : ℝ} (hC : 0 ≤ C) 
   have hinner_eq_Z : (fun y : ℝ × ℝ => Θs y * deriv (fun s : ℝ => ψZ' (y.1, s)) y.2)
       = fun y : ℝ × ℝ => Θs y * fderiv ℝ (fderiv ℝ ψ) y (0, 1) (0, 1) :=
     funext (fun y => by rw [(hasDerivAt_slice_snd_of_fderiv hψ (0, 1) y).deriv])
-  rw [hinner_eq_R] at hInnerIBP_R
-  rw [hinner_eq_Z] at hInnerIBP_Z
+  rw [hinner_eq_R] at hInnerIBP_R; rw [hinner_eq_Z] at hInnerIBP_Z
   -- assemble: `∫ Gp2R * ψ = ∫ Θs * (∂_R∂_R ψ)`, and similarly for `Z`
   have hGp2R_final : (∫ y : ℝ × ℝ, Gp2R y * ψ y)
       = ∫ y : ℝ × ℝ, Θs y * fderiv ℝ (fderiv ℝ ψ) y (1, 0) (1, 0) := by
@@ -362,8 +351,7 @@ theorem diffusion_term_pairing_bound_fixed {C h lam rc zc : ℝ} (hC : 0 ≤ C) 
           + (lam ^ (2 * h)) ^ 2 *
             dz (dz (fun q : (ℝ × ℝ) × ℝ => zoomTheta lam h rc zc u q)) (y, τ)) * ψ y
         = Gp2R y * ψ y + (lam ^ (2 * h)) ^ 2 * (Gp2Z y * ψ y) := by
-    intro y
-    by_cases hyK : y ∈ K
+    intro y; by_cases hyK : y ∈ K
     · rw [hGp2R_eq y hyK, hGp2Z_eq y hyK]; ring
     · have hynotsupp : y ∉ tsupport ψ := fun hcontra => hyK (hUsubK (hψU hcontra))
       rw [image_eq_zero_of_notMem_tsupport hynotsupp]; ring

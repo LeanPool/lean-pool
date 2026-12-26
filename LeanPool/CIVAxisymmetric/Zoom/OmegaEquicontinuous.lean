@@ -714,7 +714,8 @@ theorem exists_subseq_tendstoUniformlyOn_forall {X : Type*} (S : ℕ → Set X) 
     have h2 : n + 1 ≤ (rho (n + 1) (Psi (n + 1))).val (n + 1) :=
       (rho (n + 1) (Psi (n + 1))).property.le_apply
     have h3 : (Psi (n + 1)).val (n + 1)
-        ≤ (Psi (n + 1)).val ((rho (n + 1) (Psi (n + 1))).val (n + 1)) := (Psi (n + 1)).property.monotone h2
+        ≤ (Psi (n + 1)).val ((rho (n + 1) (Psi (n + 1))).val (n + 1)) :=
+      (Psi (n + 1)).property.monotone h2
     have h4 : (Psi (n + 1)).val n < (Psi (n + 1)).val (n + 1) :=
       (Psi (n + 1)).property (Nat.lt_succ_self n)
     change (Psi (n + 1)).val n < (Psi (n + 1 + 1)).val (n + 1)

@@ -576,13 +576,11 @@ theorem recDrift_extraction_hypotheses
     have hApos := eventually_one_le_ratio_add_of_isCompact_vec2 hA hK
     filter_upwards [hmem, hApos] with n hmem_n hApos_n
     exact continuousOn_recDrift_recDriftDiv hu hmem_n hApos_n
-  · intro ψ hψ hψc J hJ hJsub
-    have hK : IsCompact (tsupport ψ ×ˢ J) := hψc.prod hJ
+  · intro ψ hψ hψc J hJ hJsub; have hK : IsCompact (tsupport ψ ×ˢ J) := hψc.prod hJ
     have hKsub : tsupport ψ ×ˢ J ⊆ univ ×ˢ Iic (-1 : ℝ) := fun z hz => ⟨mem_univ _, hJsub hz.2⟩
     have hmem := eventually_mem_unitCylinder_of_isCompact_vec2 hh hρ0 hρ1 hcz lam hlam_lim hK hKsub
     have hApos := eventually_one_le_ratio_add_of_isCompact_vec2 hA hK
-    filter_upwards [hmem, hApos] with n hmem_n hApos_n
-    intro τ hτ
+    filter_upwards [hmem, hApos] with n hmem_n hApos_n; intro τ hτ
     set FV : Vec 2 → ℝ := fun x => zoomVRec (lam n) h (rc n) (zc n) u (planeLiftPoint (x, τ))
       with hFV_def
     set FW : Vec 2 → ℝ := fun x => zoomWRec (lam n) h (rc n) (zc n) u (planeLiftPoint (x, τ))
@@ -599,16 +597,10 @@ theorem recDrift_extraction_hypotheses
       (contDiff_zoomPointRec (lam n) h (rc n) (zc n)).comp hzc0
     have hUopen : IsOpen U := isOpen_unitCylinder_prod.preimage hzp.continuous
     have hUsupp : tsupport ψ ⊆ U := fun x hx => hmem_n (x, τ) ⟨hx, hτ⟩
-    have hFVsmooth : ContDiffOn ℝ (⊤ : ℕ∞) FV U := by
-      have hcomp : ContDiffOn ℝ (⊤ : ℕ∞)
-          (fun x : Vec 2 => u (zoomPointRec (lam n) h (rc n) (zc n) (planeLiftPoint (x, τ))) 0)
-          U := (contDiffOn_pi.1 hu 0).comp hzp.contDiffOn (fun x hx => hx)
-      exact contDiffOn_const.mul hcomp
-    have hFWsmooth : ContDiffOn ℝ (⊤ : ℕ∞) FW U := by
-      have hcomp : ContDiffOn ℝ (⊤ : ℕ∞)
-          (fun x : Vec 2 => u (zoomPointRec (lam n) h (rc n) (zc n) (planeLiftPoint (x, τ))) 2)
-          U := (contDiffOn_pi.1 hu 2).comp hzp.contDiffOn (fun x hx => hx)
-      exact contDiffOn_const.mul hcomp
+    have hFVsmooth : ContDiffOn ℝ (⊤ : ℕ∞) FV U :=
+      contDiffOn_const.mul ((contDiffOn_pi.1 hu 0).comp hzp.contDiffOn (fun x hx => hx))
+    have hFWsmooth : ContDiffOn ℝ (⊤ : ℕ∞) FW U :=
+      contDiffOn_const.mul ((contDiffOn_pi.1 hu 2).comp hzp.contDiffOn (fun x hx => hx))
     have hFVdiff : ∀ x ∈ tsupport ψ, DifferentiableAt ℝ FV x := fun x hx =>
       (hFVsmooth.differentiableOn (by norm_num) x (hUsupp hx)).differentiableAt
         (hUopen.mem_nhds (hUsupp hx))
@@ -620,8 +612,7 @@ theorem recDrift_extraction_hypotheses
     have hVslice_diff : ∀ x ∈ U,
         DifferentiableAt ℝ (fun p : ℝ × ℝ => zoomVRec (lam n) h (rc n) (zc n) u (p, τ)) (x 0, x
           1) := by
-      intro x hx
-      have hζ : ContDiff ℝ (F := Vec3 × ℝ) (⊤ : ℕ∞)
+      intro x hx; have hζ : ContDiff ℝ (F := Vec3 × ℝ) (⊤ : ℕ∞)
           (fun y : ℝ × ℝ => zoomPointRec (lam n) h (rc n) (zc n) (y, τ)) :=
         (contDiff_zoomPointRec (lam n) h (rc n) (zc n)).comp (contDiff_id.prodMk contDiff_const)
       have hcomp : ContDiffOn ℝ (⊤ : ℕ∞)
@@ -640,8 +631,7 @@ theorem recDrift_extraction_hypotheses
     have hWslice_diff : ∀ x ∈ U,
         DifferentiableAt ℝ (fun p : ℝ × ℝ => zoomWRec (lam n) h (rc n) (zc n) u (p, τ)) (x 0, x
           1) := by
-      intro x hx
-      have hζ : ContDiff ℝ (F := Vec3 × ℝ) (⊤ : ℕ∞)
+      intro x hx; have hζ : ContDiff ℝ (F := Vec3 × ℝ) (⊤ : ℕ∞)
           (fun y : ℝ × ℝ => zoomPointRec (lam n) h (rc n) (zc n) (y, τ)) :=
         (contDiff_zoomPointRec (lam n) h (rc n) (zc n)).comp (contDiff_id.prodMk contDiff_const)
       have hcomp : ContDiffOn ℝ (⊤ : ℕ∞)
@@ -660,31 +650,26 @@ theorem recDrift_extraction_hypotheses
     have hFVfderiv : ∀ x ∈ U,
         fderiv ℝ FV x (basisVec 0) = dr (zoomVRec (lam n) h (rc n) (zc n) u) (planeLiftPoint (x,
           τ)) :=
-      fun x hx => fderiv_comp_planeLift_basisVec0 (hVslice_diff x hx)
-    have hFWfderiv : ∀ x ∈ U,
+      fun x hx => fderiv_comp_planeLift_basisVec0 (hVslice_diff x hx); have hFWfderiv : ∀ x ∈ U,
         fderiv ℝ FW x (basisVec 1) = dz (zoomWRec (lam n) h (rc n) (zc n) u) (planeLiftPoint (x,
           τ)) :=
       fun x hx => fderiv_comp_planeLift_basisVec1 (hWslice_diff x hx)
     set GV : Vec 2 → ℝ := fun x => fderiv ℝ FV x (basisVec 0) with hGV_def
     set GW : Vec 2 → ℝ := fun x => fderiv ℝ FW x (basisVec 1) with hGW_def
     -- continuity of `GV`, `GW` on `U`
-    have hGVcont : ContinuousOn GV U := by
-      have h1 : ContDiffOn ℝ 0 (fderiv ℝ FV) U := hFVsmooth.fderiv_of_isOpen hUopen (by norm_num)
-      exact (ContinuousLinearMap.apply ℝ ℝ (basisVec (0 : Fin 2))).continuous.comp_continuousOn
-        h1.continuousOn
-    have hGWcont : ContinuousOn GW U := by
-      have h1 : ContDiffOn ℝ 0 (fderiv ℝ FW) U := hFWsmooth.fderiv_of_isOpen hUopen (by norm_num)
-      exact (ContinuousLinearMap.apply ℝ ℝ (basisVec (1 : Fin 2))).continuous.comp_continuousOn
-        h1.continuousOn
+    have hGVcont : ContinuousOn GV U :=
+      (ContinuousLinearMap.apply ℝ ℝ (basisVec (0 : Fin 2))).continuous.comp_continuousOn
+        (hFVsmooth.fderiv_of_isOpen (m := 0) hUopen (by norm_num)).continuousOn
+    have hGWcont : ContinuousOn GW U :=
+      (ContinuousLinearMap.apply ℝ ℝ (basisVec (1 : Fin 2))).continuous.comp_continuousOn
+        (hFWsmooth.fderiv_of_isOpen (m := 0) hUopen (by norm_num)).continuousOn
     have hψcont : Continuous ψ := hψ.continuous
     have hψ0cont : Continuous (fun x : Vec 2 => fderiv ℝ ψ x (basisVec 0)) :=
       (hψ.continuous_fderiv (by norm_num)).clm_apply continuous_const
     have hψ1cont : Continuous (fun x : Vec 2 => fderiv ℝ ψ x (basisVec 1)) :=
       (hψ.continuous_fderiv (by norm_num)).clm_apply continuous_const
-    have hψ0supp : tsupport (fun x : Vec 2 => fderiv ℝ ψ x (basisVec 0)) ⊆ U :=
-      (tsupport_fderiv_apply_subset ℝ (basisVec 0)).trans hUsupp
-    have hψ1supp : tsupport (fun x : Vec 2 => fderiv ℝ ψ x (basisVec 1)) ⊆ U :=
-      (tsupport_fderiv_apply_subset ℝ (basisVec 1)).trans hUsupp
+    have hψ0supp := (tsupport_fderiv_apply_subset ℝ (basisVec 0)).trans hUsupp
+    have hψ1supp := (tsupport_fderiv_apply_subset ℝ (basisVec 1)).trans hUsupp
     have hψ0c : HasCompactSupport (fun x : Vec 2 => fderiv ℝ ψ x (basisVec 0)) :=
       hψc.of_isClosed_subset (isClosed_tsupport _) (tsupport_fderiv_apply_subset ℝ (basisVec 0))
     have hψ1c : HasCompactSupport (fun x : Vec 2 => fderiv ℝ ψ x (basisVec 1)) :=
@@ -721,44 +706,36 @@ theorem recDrift_extraction_hypotheses
     have hsum_eq : (fun x : Vec 2 => ∑ i, recDrift (lam n) h (rc n) (zc n) u (x, τ) i *
         fderiv ℝ ψ x (basisVec i))
         = fun x : Vec 2 => FV x * fderiv ℝ ψ x (basisVec 0) + FW x * fderiv ℝ ψ x (basisVec 1) := by
-      funext x
-      simp [Fin.sum_univ_two, recDrift, FV, FW]
+      funext x; simp [Fin.sum_univ_two, recDrift, FV, FW]
     have hstep2 : (∫ x, FV x * fderiv ℝ ψ x (basisVec 0) + FW x * fderiv ℝ ψ x (basisVec 1))
         = (∫ x, FV x * fderiv ℝ ψ x (basisVec 0)) + ∫ x, FW x * fderiv ℝ ψ x (basisVec 1) :=
       integral_add hintFVψ0 hintFWψ1
     have hrhs : (-∫ x, ∑ i, recDrift (lam n) h (rc n) (zc n) u (x, τ) i * fderiv ℝ ψ x (basisVec i))
         = (∫ x, GV x * ψ x) + ∫ x, GW x * ψ x := by
-      rw [hsum_eq, hstep2, hVstep, hWstep]
-      ring
+      rw [hsum_eq, hstep2, hVstep, hWstep]; ring
     have hGsum : (∫ x, GV x * ψ x) + ∫ x, GW x * ψ x = ∫ x, (GV x + GW x) * ψ x := by
       have heq : (∫ x, (GV x + GW x) * ψ x) = (∫ x, GV x * ψ x) + ∫ x, GW x * ψ x := by
         have hfe : (fun x : Vec 2 => (GV x + GW x) * ψ x)
             = fun x : Vec 2 => GV x * ψ x + GW x * ψ x := by
           funext x; ring
-        rw [hfe]
-        exact integral_add hintGVψ hintGWψ
+        rw [hfe]; exact integral_add hintGVψ hintGWψ
       exact heq.symm
     have hpointwise : ∀ x, (GV x + GW x) * ψ x
         = recDriftDiv (lam n) h (rc n) (zc n) u (x, τ) * ψ x := by
-      intro x
-      by_cases hx : x ∈ tsupport ψ
-      · have hxU : x ∈ U := hUsupp hx
-        have hVeq := hFVfderiv x hxU
+      intro x; by_cases hx : x ∈ tsupport ψ
+      · have hxU : x ∈ U := hUsupp hx; have hVeq := hFVfderiv x hxU
         have hWeq := hFWfderiv x hxU
         have hApos_x : (1 : ℝ) ≤ rc n / lam n + x 0 := hApos_n (x, τ) ⟨hx, hτ⟩
         have hRne : x 0 ≠ -(rc n / lam n) := by
-          intro hc
-          have hz : rc n / lam n + x 0 = 0 := by rw [hc]; ring
+          intro hc; have hz : rc n / lam n + x 0 = 0 := by rw [hc]; ring
           linarith only [hApos_x, hz]
         have hdiv := zoomRec_divergence_identity (lam n) h (rc n) (zc n) (hlam_pos n) u pr f
           hsol haxi (planeLiftPoint (x, τ)) hxU hRne
-        have hp11 : (planeLiftPoint (x, τ)).1.1 = x 0 := rfl
-        rw [hp11] at hdiv
+        have hp11 : (planeLiftPoint (x, τ)).1.1 = x 0 := rfl; rw [hp11] at hdiv
         have heqdiv : dr (zoomVRec (lam n) h (rc n) (zc n) u) (planeLiftPoint (x, τ)) +
             dz (zoomWRec (lam n) h (rc n) (zc n) u) (planeLiftPoint (x, τ))
             = recDriftDiv (lam n) h (rc n) (zc n) u (x, τ) := by
-          simp only [recDriftDiv]
-          linarith only [hdiv]
+          simp only [recDriftDiv]; linarith only [hdiv]
         change (fderiv ℝ FV x (basisVec 0) + fderiv ℝ FW x (basisVec 1)) * ψ x
             = recDriftDiv (lam n) h (rc n) (zc n) u (x, τ) * ψ x
         rw [hVeq, hWeq, heqdiv]

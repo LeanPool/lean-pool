@@ -290,19 +290,16 @@ theorem exists_subseq_tendstoUniformlyOn_of_lipschitz_of_pairings_plane_eventual
         (∀ y, |ψ y| ≤ B ∧ ‖fderiv ℝ ψ y‖ ≤ B ∧ ‖fderiv ℝ (fderiv ℝ ψ) y‖ ≤ B) →
         ∀ τ ∈ planeTimeInterval j, ∀ τ' ∈ planeTimeInterval j,
           |∫ y, (Θ n (y, τ) - Θ n (y, τ')) * ψ y| ≤ Cc j * B * |τ - τ'|) := by
-    intro j
-    obtain ⟨N1, hN1⟩ := Filter.eventually_atTop.mp (hMc j)
+    intro j; obtain ⟨N1, hN1⟩ := Filter.eventually_atTop.mp (hMc j)
     obtain ⟨N2, hN2⟩ := Filter.eventually_atTop.mp (hLc j)
     obtain ⟨N3, hN3⟩ := Filter.eventually_atTop.mp (hCc j)
     refine ⟨max N1 (max N2 N3), fun n hn => ⟨?_, ?_, ?_⟩⟩
     · exact hN1 n (le_trans (le_max_left _ _) hn)
     · exact hN2 n (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hn)
     · exact hN3 n (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hn)
-  choose Nc hNc using hN
-  have hMc_bound : ∀ j n, Nc j ≤ n →
+  choose Nc hNc using hN; have hMc_bound : ∀ j n, Nc j ≤ n →
       ∀ y ∈ planeBox (j + 1), ∀ τ ∈ planeTimeInterval j, |Θ n (y, τ)| ≤ Mc j :=
-    fun j n hn => (hNc j n hn).1
-  have hLc_bound : ∀ j n, Nc j ≤ n →
+    fun j n hn => (hNc j n hn).1; have hLc_bound : ∀ j n, Nc j ≤ n →
       ∀ τ ∈ planeTimeInterval j,
         LipschitzOnWith (Real.toNNReal (Lc j)) (fun y => Θ n (y, τ)) (planeBox (j + 1)) :=
     fun j n hn => (hNc j n hn).2.1
@@ -311,13 +308,11 @@ theorem exists_subseq_tendstoUniformlyOn_of_lipschitz_of_pairings_plane_eventual
       (∀ y, |ψ y| ≤ B ∧ ‖fderiv ℝ ψ y‖ ≤ B ∧ ‖fderiv ℝ (fderiv ℝ ψ) y‖ ≤ B) →
       ∀ τ ∈ planeTimeInterval j, ∀ τ' ∈ planeTimeInterval j,
         |∫ y, (Θ n (y, τ) - Θ n (y, τ')) * ψ y| ≤ Cc j * B * |τ - τ'| :=
-    fun j n hn => (hNc j n hn).2.2
-  have hstep : ∀ (j : ℕ) (g : ℕ → ℕ), StrictMono g →
+    fun j n hn => (hNc j n hn).2.2; have hstep : ∀ (j : ℕ) (g : ℕ → ℕ), StrictMono g →
       ∃ g' : ℕ → ℕ, StrictMono g' ∧ ∃ w : (ℝ × ℝ) × ℝ → ℝ,
         TendstoUniformlyOn (fun n => Θ (g (g' n))) w atTop
           (planeBox j ×ˢ planeTimeInterval j) := by
-    intro j g hg
-    set N := Nc j with hNdef
+    intro j g hg; set N := Nc j with hNdef
     set Θ' : ℕ → (ℝ × ℝ) × ℝ → ℝ := fun n => if n < N then 0 else Θ n with hΘ'def
     have hMc_nonneg : 0 ≤ Mc j :=
       le_trans (abs_nonneg _)
@@ -358,16 +353,14 @@ theorem exists_subseq_tendstoUniformlyOn_of_lipschitz_of_pairings_plane_eventual
         (planeBox j) (isCompact_planeBox j) (planeBox_subset_interior_biggerBox j)
     have h_limit : TendstoUniformlyOn (fun n => Θ (g (g' n))) w atTop
         (planeBox j ×ˢ planeTimeInterval j) := by
-      apply hw.congr
-      filter_upwards [Filter.eventually_ge_atTop N] with n hn p _
+      apply hw.congr; filter_upwards [Filter.eventually_ge_atTop N] with n hn p _
       have hge : ¬ g (g' n) < N := by
         have h1 : n ≤ g' n := hg'mono.le_apply
         have h2 : g' n ≤ g (g' n) := hg.le_apply
         omega
       change Θ' (g (g' n)) p = Θ (g (g' n)) p
       dsimp only [Θ']
-      split_ifs
-      rfl
+      split_ifs; rfl
     exact ⟨g', hg'mono, w, h_limit⟩
   obtain ⟨φ, hφmono, Ω, hΩ⟩ :=
     exists_subseq_tendstoUniformlyOn_forall

@@ -153,8 +153,7 @@ theorem exists_measurable_ae_hasDerivAt_of_lipschitz_mixed {m : ℕ} {F : Vec m 
   have hdqmeas : ∀ k, Measurable (dq k) := measurable_forward_time_slope hFc
   have hGmeas : Measurable (fun z => limsup (fun k => dq k z) atTop) := Measurable.limsup hdqmeas
   set G : Vec m × ℝ → ℝ := fun z => limsup (fun k => dq k z) atTop with hGdef
-  refine ⟨G, hGmeas, ?_⟩
-  intro c d hcd
+  refine ⟨G, hGmeas, ?_⟩; intro c d hcd
   obtain ⟨Λ, hΛnn, hLip, hMix⟩ := hmix (c - 1) (d + 1) (by linarith only [hcd])
   obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense (α := Vec m)
   have hDdiff : ∀ x ∈ D, ∀ᵐ τ ∂(volume.restrict (Icc (c - 1) (d + 1))),
@@ -206,8 +205,7 @@ theorem exists_measurable_ae_hasDerivAt_of_lipschitz_mixed {m : ℕ} {F : Vec m 
     have heq : slope (fun τ'' => F (x, τ'')) τ τ' - slope (fun τ'' => F (y, τ'')) τ τ'
         = (F (x, τ') - F (x, τ) - (F (y, τ') - F (y, τ))) / (τ' - τ) := by
       rw [slope_def_field, slope_def_field]; ring
-    rw [heq, abs_div, div_le_iff₀ (abs_pos.mpr hne)]
-    exact hkey
+    rw [heq, abs_div, div_le_iff₀ (abs_pos.mpr hne)]; exact hkey
   have hbdd_ge : ∀ x : Vec m, IsBoundedUnder (· ≥ ·) (𝓝[≠] τ)
       (fun τ' => slope (fun τ'' => F (x, τ'')) τ τ') :=
     fun x => ⟨-Λ, (hslopebd x).mono (fun τ' h => (abs_le.mp h).1)⟩
@@ -235,8 +233,7 @@ theorem exists_measurable_ae_hasDerivAt_of_lipschitz_mixed {m : ℕ} {F : Vec m 
       (hasDerivAt_iff_tendsto_slope.mp hdx).sub (hasDerivAt_iff_tendsto_slope.mp hdy)
     exact le_of_tendsto hsub.abs (hmixbd x y)
   have hgLipOn : LipschitzOnWith Λ.toNNReal g D := by
-    rw [lipschitzOnWith_iff_dist_le_mul]
-    intro x hx y hy
+    rw [lipschitzOnWith_iff_dist_le_mul]; intro x hx y hy
     rw [Real.dist_eq, dist_eq_norm, Real.coe_toNNReal Λ hΛnn]
     exact hgLip x hx y hy
   obtain ⟨Ghat, hGhatLip, hGhateq⟩ := hgLipOn.extend_real
@@ -312,8 +309,7 @@ theorem exists_measurable_ae_hasDerivAt_of_lipschitz_mixed {m : ℕ} {F : Vec m 
         have hΛnn' : (0 : ℝ) < 2 * (Λ + 1) := by linarith only [hΛnn]
         have hnormlt : ‖x - x'‖ * (2 * (Λ + 1)) < ε := by
           rw [← dist_eq_norm]; exact (lt_div_iff₀ hΛnn').mp hx'close
-        have h4 := (abs_le.mp (hGhatLipR x' x)).1
-        rw [norm_sub_rev x' x] at h4
+        have h4 := (abs_le.mp (hGhatLipR x' x)).1; rw [norm_sub_rev x' x] at h4
         have hcalc : g x' - Λ * ‖x - x'‖ ≤ liminf
             (fun τ' => slope (fun τ'' => F (x, τ'')) τ τ') (𝓝[≠] τ) := by
           rw [← hstep2]; exact hstep1
@@ -328,16 +324,14 @@ theorem exists_measurable_ae_hasDerivAt_of_lipschitz_mixed {m : ℕ} {F : Vec m 
       tendsto_const_nhds.add (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)), ?_⟩
     refine Eventually.of_forall fun k => ?_
     have hk1 : (1 : ℝ) / ((k : ℝ) + 1) ≠ 0 := by positivity
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-    intro hcontra
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]; intro hcontra
     exact hk1 (by linarith only [hcontra])
   have hGeq : ∀ x : Vec m, G (x, τ) = Ghat x := by
     intro x
     have htend : Tendsto (fun k => dq k (x, τ)) atTop (𝓝 (Ghat x)) :=
       (hasDerivAt_iff_tendsto_slope.mp (hHasDeriv x)).comp htau_tendsto
     have hGeq' : limsup (fun k => dq k (x, τ)) atTop = Ghat x := htend.limsup_eq
-    change limsup (fun k => dq k (x, τ)) atTop = Ghat x
-    exact hGeq'
+    change limsup (fun k => dq k (x, τ)) atTop = Ghat x; exact hGeq'
   refine ⟨?_, ?_, ?_⟩
   · intro x; rw [hGeq x]; exact hHasDeriv x
   · intro x; rw [hGeq x]; exact hGhatbdd x
@@ -755,11 +749,9 @@ theorem exists_subseq_primitives_ae_hasDerivAt {m : ℕ} {T : ℝ}
   -- The eventual bound of `pn` on `Bx k`, from the Lipschitz bound and the reference point.
   have hboundk : ∀ k : ℕ, ∃ M : ℝ, ∀ᶠ n in atTop, ∀ i : Option (Fin m),
       ∀ z ∈ Bx k, |pn i n z| ≤ M := by
-    intro k
-    obtain ⟨Λk, hΛknn, hΛkev⟩ := hkey k
+    intro k; obtain ⟨Λk, hΛknn, hΛkev⟩ := hkey k
     refine ⟨Λk * (2 * (k : ℝ) + 2 * |T| + 4), ?_⟩
-    filter_upwards [hΛkev] with n hn i z hz
-    have := hn i z hz ((0 : Vec m), T - 1) (hz0mem k)
+    filter_upwards [hΛkev] with n hn i z hz; have := hn i z hz ((0 : Vec m), T - 1) (hz0mem k)
     rw [hpnz0 i n, sub_zero] at this
     calc |pn i n z| ≤ Λk * dist z ((0 : Vec m), T - 1) := this
       _ ≤ Λk * (2 * (k : ℝ) + 2 * |T| + 4) := by
@@ -773,9 +765,7 @@ theorem exists_subseq_primitives_ae_hasDerivAt {m : ℕ} {T : ℝ}
   have hstep : ∀ (k : ℕ) (g : ℕ → ℕ), StrictMono g →
       ∃ g' : ℕ → ℕ, StrictMono g' ∧ ∃ w : Vec m × ℝ → (Option (Fin m) → ℝ),
         TendstoUniformlyOn (fun n z => fun i => pn i (g (g' n)) z) w atTop (Bx k) := by
-    intro k g hg
-    obtain ⟨M, hM⟩ := hboundk k
-    obtain ⟨Λk, hΛknn, hΛkev⟩ := hkey k
+    intro k g hg; obtain ⟨M, hM⟩ := hboundk k; obtain ⟨Λk, hΛknn, hΛkev⟩ := hkey k
     obtain ⟨S, hS⟩ := hshift _ (hM.and hΛkev) g hg
     obtain ⟨φAA, hφAA, hcombined⟩ := exists_subseq_forall_tendstoUniformlyOn_of_modulus_finset
       (Bx k) (hBxcpt k) (fun i n => pn i (g (S + n))) M Finset.univ
@@ -794,16 +784,12 @@ theorem exists_subseq_primitives_ae_hasDerivAt {m : ℕ} {T : ℝ}
   -- Lipschitz bound (so it needs no joint continuity of `φ`).
   have hpnLipOn : ∀ k : ℕ, ∃ Λ : ℝ, 0 ≤ Λ ∧ ∀ᶠ n in atTop, ∀ i : Option (Fin m),
       LipschitzOnWith Λ.toNNReal (fun z => pn i n z) (Bx k) := by
-    intro k
-    obtain ⟨Λ, hΛnn, hΛkev⟩ := hkey k
-    refine ⟨Λ, hΛnn, ?_⟩
+    intro k; obtain ⟨Λ, hΛnn, hΛkev⟩ := hkey k; refine ⟨Λ, hΛnn, ?_⟩
     filter_upwards [hΛkev] with n hn i
     refine LipschitzOnWith.of_dist_le_mul (fun z1 hz1 z2 hz2 => ?_)
-    rw [Real.dist_eq, Real.coe_toNNReal Λ hΛnn]
-    exact hn i z1 hz1 z2 hz2
+    rw [Real.dist_eq, Real.coe_toNNReal Λ hΛnn]; exact hn i z1 hz1 z2 hz2
   have hpcont : ∀ i, Continuous (p i) := by
-    intro i
-    refine continuous_iff_continuousAt.mpr fun z => ?_
+    intro i; refine continuous_iff_continuousAt.mpr fun z => ?_
     set k : ℕ := ⌈‖z.1‖⌉₊ + ⌈|z.2|⌉₊ + ⌈|T|⌉₊ + 10 with hkdef
     have hzk : Bx k ∈ 𝓝 z := by
       have h1 : Metric.ball (0 : Vec m) (k : ℝ) ×ˢ Ioo (-(k : ℝ) - |T| - 2) ((k : ℝ) + |T| + 2)
@@ -868,17 +854,14 @@ theorem exists_subseq_primitives_ae_hasDerivAt {m : ℕ} {T : ℝ}
   -- Uniform convergence on every compact set, and pointwise convergence, of `pn i` to `p i`.
   have htendsto : ∀ K : Set (Vec m × ℝ), IsCompact K → ∀ i,
       TendstoUniformlyOn (fun n z => pn i (ψ n) z) (p i) atTop K := by
-    intro K hK i
-    obtain ⟨k, hk⟩ := hKsub K hK
+    intro K hK i; obtain ⟨k, hk⟩ := hKsub K hK
     have h1 : TendstoUniformlyOn (fun n z => pn i (ψ n) z) (p i) atTop (Bx k) := by
       rw [Metric.tendstoUniformlyOn_iff]
       intro ε hε
       filter_upwards [Metric.tendstoUniformlyOn_iff.mp (hw k) ε hε] with n hn z hz
       have hproj : dist (w z i) (pn i (ψ n) z) ≤ dist (w z) (fun j => pn j (ψ n) z) :=
         dist_le_pi_dist (w z) (fun j => pn j (ψ n) z) i
-      have := hn z hz
-      rw [hpdef]
-      exact lt_of_le_of_lt hproj this
+      have := hn z hz; rw [hpdef]; exact lt_of_le_of_lt hproj this
     exact h1.mono hk
   have hptendsto : ∀ i, ∀ z : Vec m × ℝ, Tendsto (fun n => pn i (ψ n) z) atTop (𝓝 (p i z)) :=
     fun i z => (htendsto {z} isCompact_singleton i).tendsto_at (Set.mem_singleton z)
@@ -887,8 +870,7 @@ theorem exists_subseq_primitives_ae_hasDerivAt {m : ℕ} {T : ℝ}
       (∀ᶠ n in atTop, |a n| ≤ C) → |A| ≤ C := fun a A C hA hev => le_of_tendsto hA.abs hev
   refine ⟨ψ, hψ, p, hpcont, htendsto, fun i => ?_⟩
   refine exists_measurable_ae_hasDerivAt_of_lipschitz_mixed (hpcont i) ?_
-  intro c d hcd
-  obtain ⟨Λ1, hΛ1nn, hΛ1r⟩ := htimeLipn c d hcd
+  intro c d hcd; obtain ⟨Λ1, hΛ1nn, hΛ1r⟩ := htimeLipn c d hcd
   obtain ⟨Λ2, hΛ2nn, hΛ2r⟩ := hmixedn c d hcd
   refine ⟨max Λ1 Λ2, le_trans hΛ1nn (le_max_left _ _), ?_, ?_⟩
   · intro x

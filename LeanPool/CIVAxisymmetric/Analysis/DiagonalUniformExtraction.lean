@@ -87,7 +87,8 @@ theorem exists_subseq_tendstoUniformlyOn_forall_of_subseq {X α : Type*} [Unifor
     have h2 : n + 1 ≤ (rho (n + 1) (Psi (n + 1))).val (n + 1) :=
       (rho (n + 1) (Psi (n + 1))).property.le_apply
     have h3 : (Psi (n + 1)).val (n + 1)
-        ≤ (Psi (n + 1)).val ((rho (n + 1) (Psi (n + 1))).val (n + 1)) := (Psi (n + 1)).property.monotone h2
+        ≤ (Psi (n + 1)).val ((rho (n + 1) (Psi (n + 1))).val (n + 1)) :=
+      (Psi (n + 1)).property.monotone h2
     have h4 : (Psi (n + 1)).val n < (Psi (n + 1)).val (n + 1) :=
       (Psi (n + 1)).property (Nat.lt_succ_self n)
     rw [h1]
