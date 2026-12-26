@@ -557,7 +557,8 @@ theorem exists_isHom (φ : M ⟶ M') : ∃ h : N.carrier ⟶ N'.carrier,
         H'.map_fun, ← Category.assoc, φ.map_fun, Category.assoc]
     · obtain ⟨i, hi⟩ := Function.ne_iff.1 e
       rw [← Category.assoc, H.map_junk f σ i hi,
-        Category.assoc (Limits.Pi.map _) (sigmaIncl inj' σ), H'.map_junk f σ i hi, ← Category.assoc (Limits.Pi.map _) (sigmaIncl inj' σ), ← hσ]
+        Category.assoc (Limits.Pi.map _) (sigmaIncl inj' σ), H'.map_junk f σ i hi,
+        ← Category.assoc (Limits.Pi.map _) (sigmaIncl inj' σ), ← hσ]
       simp
   · cases R with
     | is s =>
