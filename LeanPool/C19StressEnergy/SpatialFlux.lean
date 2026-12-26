@@ -27,12 +27,17 @@ variable {Site : Type} [Fintype Site]
 def directionLengthSq (n : C19Neighbor) : ℝ :=
   ∑ a : Fin 3, (c19Coord a n : ℝ) ^ 2
 
-set_option maxHeartbeats 2000000 in
 -- The proof checks all eighteen C19 offsets and their three coordinates by normalization.
+private theorem directionLengthSqInt_eq (n : C19Neighbor) :
+    (∑ a : Fin 3, c19Coord a n ^ 2) = if n.val < 6 then (1 : ℤ) else 2 := by
+  fin_cases n <;> decide
+
 theorem directionLengthSq_eq (n : C19Neighbor) :
     directionLengthSq n = if n.val < 6 then 1 else 2 := by
-  fin_cases n <;>
-    norm_num [directionLengthSq, Fin.sum_univ_three, c19Coord]
+  rw [show directionLengthSq n = ((∑ a : Fin 3, c19Coord a n ^ 2 : ℤ) : ℝ) by
+    simp [directionLengthSq]]
+  rw [directionLengthSqInt_eq]
+  split_ifs <;> norm_num
 
 theorem directionLengthSq_pos (n : C19Neighbor) : 0 < directionLengthSq n := by
   rw [directionLengthSq_eq]
