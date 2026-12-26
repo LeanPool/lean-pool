@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: "Powers of the radius of curvature: Euler's curves and the rectangular elastica"
+  description: >-
+    For a graph y = y(x) over [a, b] with a continuous second derivative and the radius of
+    curvature r, studies the integral E_m of r^m along the arc, for real m; E_(−2) is the elastic
+    (one-dimensional Willmore) energy. L. Euler (E99) found the curves with (1 +
+    y'²)^((3m+1)/(2m)) = A y'' and said that for every negative m they make E_m a maximum. For m <
+    −1 the opposite is proved: the least value of E_m among the graphs with given slopes at a and
+    b is (b − a)^(m+1) |U(y'(b)) − U(y'(a))|^(−m), where U(p) = ∫₀ᵖ (1 + t²)^(−(3m+1)/(2m)) dt; it
+    is attained by Euler's curve, or by a straight line, and Euler's curve is the only one up to a
+    vertical shift. There is no greatest value: near any curve, in ordinates and slopes and with
+    the same ends and end tangents, E_m is as great as one likes, and a curve without inflexion is
+    not a local maximum even for the C² distance. For −1 < m < 0 Euler's curve is the unique
+    maximum among the graphs without inflexion with its end tangents, but for −1/2 < m < 0 there
+    is no upper bound once inflexions are allowed. For m > 0 it is the unique minimum among the
+    graphs whose second derivative keeps its sign. The rectangular elastica dx = y² dy/√(c⁴ − y⁴)
+    gives E_(−2) = 4(b − a)/c², its least value. In the results on minima and maxima only the
+    abscissae of the ends and the slopes there are given, not the ordinates; the equation with a
+    second constant, which fixed ends need, is not treated.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 49J05
+  - 49K15
+  - 53A04
+  - 74K10
+  - 01A50
+sources:
+- title: Solutio problematis cuiusdam a Celeberrimo Daniele Bernoullio propositi (L. Euler, E99)
+  relationship: formalizes
+  id: https://scholarlycommons.pacific.edu/euler-works/99/
+  note: The problem, the curves, the rectangular elastica and its value. Euler takes the curves for
+    maxima whenever m is negative; the project proves that they are minima for m < −1.
+- title: Willmore obstacle problems under Dirichlet boundary conditions (H.-C. Grunau, S. Okabe)
+  relationship: other
+  id: https://arxiv.org/abs/2103.15382
+  note: The function G of (1.6) is the function of the slope used here, for m = −2.
+related_formalizations:
+- name: Commutator-IO/EulerArchivesProofs
+  id: https://github.com/Commutator-IO/EulerArchivesProofs
+  relationship: adapts
+  note: 'Source revision recorded on import: 0eb73990721c5459f1255cbe3981a42b80e0f37f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CurvaturePower.leastEnergy_le_energy
+  - declaration: CurvaturePower.exists_energy_eq_leastEnergy
+  - declaration: CurvaturePower.IsExtremal.minimum
+  - declaration: CurvaturePower.IsExtremal.maximum
+  - declaration: CurvaturePower.IsExtremal.minimum_of_pos
+  - declaration: CurvaturePower.exists_near_energy_gt
+  - declaration: CurvaturePower.exists_near_energy_gt_of_ne_zero
+  - declaration: CurvaturePower.exists_energy_gt_of_neg
+  - declaration: CurvaturePower.IsElastica.energy_eq
+  - declaration: CurvaturePower.IsElastica.le_energy
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
