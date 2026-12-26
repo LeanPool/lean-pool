@@ -133,7 +133,7 @@ theorem beatClock {p : ℝ} (hp : p ∈ domain) (R : ℝ) (u : ℂ) :
     ring
   have pp := (bounds hp).1
   have ap := (constants hp).1
-  rw [delta,cp,Complex.arg_real_mul _ (by positivity),
+  rw [delta,cp,Complex.arg_ofReal_mul (by positivity) _,
       phaseSlope _ (by simpa using (constants hp).2.1)]
   simp [clk]
 
@@ -145,7 +145,7 @@ theorem lineAngle (p : ℝ) {R : ℝ} (hr : 0 < R) {u : ℂ} (hu : 0 < u.re) :
   have cp : star (u*(R:ℂ)) * R = ((R^2:ℝ):ℂ) * star u := by
     simp
     ring
-  rw [delta,cp,Complex.arg_real_mul _ (by positivity),
+  rw [delta,cp,Complex.arg_ofReal_mul (by positivity) _,
       phaseSlope _ (by simpa [Complex.star_def] using hu)]
   simp
 
