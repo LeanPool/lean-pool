@@ -1,0 +1,41 @@
+version: v0.4
+project:
+  name: Native C19 energy transport toward stress-energy
+  description: >-
+    From the unchanged two-field C19 action, exact regional interface power
+    yields a spatial energy-moment current. The centered native update obeys
+    the corresponding balance with its nonlinear work defect retained. C19
+    face and edge geometry fixes the parallel vector representation of each
+    directed bond power. The result is the energy row of a prospective
+    stress-energy tensor; momentum stress and a continuum tensor limit remain open.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 37K05
+  - 70H15
+sources:
+- title: LeanStressEnergyDerivation
+  id: https://github.com/gpartin/LeanStressEnergyDerivation/tree/5a394937268b2dc736ec39c28a693cf194156dc3
+  relationship: other
+  note: Upstream owner source at the pinned revision; MIT notice retained in NOTICE.md.
+related_formalizations:
+- name: C19Core native action and regional energy
+  id: https://github.com/LeanPool/lean-pool/tree/b65a360b185d0abe4fce112b5b5e31ebc5ca9733/LeanPool/C19Core
+  relationship: builds-on
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: StressEnergy.energyMoment_hasDerivAt
+  - declaration: StressEnergy.centered_energy_moment_balance
+  - declaration: StressEnergy.directedEnergyFlux_projection
+  - declaration: StressEnergy.parallel_flux_unique
+automation:
+  methods:
+  - method: other
+  notes: G. D. Partin directed the framework and project. AI assisted with Lean proofs and the downstream port.
+review:
+  status: Local review
+  notes: Finite energy transport only. No native momentum-stress tensor or continuum divergence claim.
