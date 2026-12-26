@@ -239,7 +239,7 @@ private theorem c19_rescaled_bound (n : ℕ) (hn : 0 < n) (p : ℝ × ℝ) (hp :
       have hh := c19_slice_root_majorant _ _ hx hy hq₀
       rw [hQ] at hh
       refine (pow_le_pow_left₀ (abs_nonneg _) hh _).trans_eq ?_
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       field_simp [hN.ne',Real.pi_pos.ne']
     have hNorm : 0 < ‖p‖ := norm_pos_iff.mpr hp

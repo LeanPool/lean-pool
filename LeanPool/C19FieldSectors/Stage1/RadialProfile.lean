@@ -136,7 +136,9 @@ theorem profile : ∃ δ ∈ Ioc (0:ℝ) 1, ∀ N, 0 < N → N ≤ δ →
       rw [←sum_weights,Finset.sum_mul]
       apply Finset.sum_le_sum; intro e _
       apply mul_le_mul_of_nonneg_left _ (by positivity [c19_weight_positive e])
-      exact (v _).property.2.trans (by dsimp [cap]; nlinarith [mul_le_mul_of_nonneg_left (near e) hn.le])
+      exact (v _).property.2.trans (by
+        dsimp [cap]
+        nlinarith [mul_le_mul_of_nonneg_left (near e) hn.le])
     have m := mono (show (0:ℝ)∈Icc 0 δ from ⟨le_rfl,hd.1.le⟩) ⟨cap0 i,capδ i⟩ (cap0 i)
     simp only [restore_zero,mul_zero,sub_zero] at m
     have range : rhs v i ∈ Icc (F i 0) (F i (cap i)) := by
