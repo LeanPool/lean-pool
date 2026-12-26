@@ -44,9 +44,10 @@ sources:
   - Zixuan He
   relationship: background
   id: https://worldresearchstate.com/research/papers/WRS-P006010/v/1/
-  note: The phase-test source cites Section 3 on strict illegal-input rejection in a window algorithm.
-    The present project distinguishes recovery of a phase from distinguishing two prefixes in the
-    same phase.
+  note: The proof of Theorem 1 gives a sufficient depth for agreement of same-phase
+    continuations. Section 3 extends the construction and illegal-input rejection to each
+    fixed alphabet size. The cited Lean development gives the sharp last distinguishing length
+    and a legal witness. The earlier DOI is 10.5281/zenodo.25035456.
 - title: Some algorithms to compute the conjugates of episturmian morphisms
   type: article
   id: https://www.numdam.org/item/ITA_2003__37_1_85_0.pdf
@@ -92,15 +93,6 @@ sources:
   - Ranbaixin
   note: The earlier source supplies the cutoff proof. The subsequent fixed comparison version adds
     the unique threshold and legal extensions.
-- title: Exact minimal automata for shifted Tribonacci words
-  type: other
-  authors:
-  - Zixuan He
-  relationship: background
-  id: https://doi.org/10.5281/zenodo.25035456
-  note: The cutoff package cites the public DataCite description. The relationship to the full argument
-    has not been resolved. A second link for the same title appears in the single-suffix sources.
-    No claim of priority is made.
 automation:
   methods:
   - method: agent
@@ -120,9 +112,8 @@ automation:
     proofs and helped with checks, documentation and the Lean Pool port. DeepSeek Flash and MiMo V2.6
     Flash and Pro assisted earlier investigations and checks in the wider project. No model output
     is a proof premise. The added proofs use the existing cut lemmas and the parent result on locating
-    a positive shift between consecutive cuts. The phase recursion stays in its original namespace.
-    The four snapshots share the same MIT notice. The phase equations are in the same module
-    as the legality predicate to preserve the shared matcher generated in the original proof.
+    a positive shift between consecutive cuts. The four snapshots share the same MIT notice.
+    The suffix result uses the existing trailing-one count and continuation lemmas.
 review:
   status: agent-reviewed
   reviewers:

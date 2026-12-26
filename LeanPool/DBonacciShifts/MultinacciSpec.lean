@@ -71,12 +71,19 @@ def observe {n : ℕ} (m : Machine n) (w : List Bool) :=
 
 end Multinacci
 
+namespace Multinacci.CanonicalPoint
+
+/-- Length of the final run of ones, starting with an incoming run of length a. -/
+def lastOnes (a : ℕ) : List Bool → ℕ
+  | [] => a
+  | false :: p => lastOnes 0 p
+  | true :: p => lastOnes (a + 1) p
+
+end Multinacci.CanonicalPoint
+
 namespace Multinacci.Late
 
 /-- Count trailing ones, taking the incoming run length as the first argument. -/
-def phase : ℕ → List Bool → ℕ
-  | x, [] => x
-  | _, false :: p => phase 0 p
-  | x, true :: p => phase (x + 1) p
+abbrev phase : ℕ → List Bool → ℕ := CanonicalPoint.lastOnes
 
 end Multinacci.Late

@@ -20,12 +20,6 @@ namespace Multinacci.CanonicalPoint
 
 variable {d s : ℕ}
 
-/-- Length of the final run of ones, starting with an incoming run of length a. -/
-def lastOnes (a : ℕ) : List Bool → ℕ
-  | [] => a
-  | false :: p => lastOnes 0 p
-  | true :: p => lastOnes (a + 1) p
-
 theorem last_lt {a : ℕ} (ha : a < d) (p : List Bool) (h : legal d a p = true) :
     lastOnes a p < d := by
   induction p generalizing a with
