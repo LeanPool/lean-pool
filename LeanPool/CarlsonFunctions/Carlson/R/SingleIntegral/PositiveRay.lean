@@ -145,7 +145,7 @@ private lemma ray_substitution_point
       (fun i => ((1 : ℂ) - (r : ℂ) + (r : ℂ) * z i) ^ (-b i)) =
         fun i => ((r : ℂ) * (z i + (s : ℂ))) ^ (-b i) by
           funext i
-          rw [hq i], hprod, hone, Complex.mul_cpow_ofReal_nonneg hr.le hs.le]
+          rw [hq i], hprod, hone, Complex.ofReal_mul_cpow hr.le]
   calc
     (r : ℂ) ^ (2 : ℕ) *
         (((r : ℂ) ^ (a' - 1) *

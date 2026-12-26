@@ -41,12 +41,12 @@ private abbrev CarlsonVariableFunctions (ι : Type*) :=
 local instance : Module (MvPolynomial ι ℂ)
     ({z : ι → ℂ // z ∈ carlsonRVariableDomain} → ℂ) :=
   Module.compHom _ (RingHom.pi
-    (fun z : {z : ι → ℂ // z ∈ carlsonRVariableDomain} => MvPolynomial.eval z.1))
+    (fun z : {z : ι → ℂ // z ∈ carlsonRVariableDomain} => MvPolynomial.eval z.val))
 
 omit [Fintype ι] in
 private theorem polynomial_smul_apply (p : MvPolynomial ι ℂ)
     (f : CarlsonVariableFunctions ι) (z : {z : ι → ℂ // z ∈ carlsonRVariableDomain}) :
-    (p • f) z = p.eval z.1 * f z := rfl
+    (p • f) z = p.eval z.val * f z := rfl
 
 /-- The parameter-raising identity with Gamma normalization cleared. -/
 private theorem sum_mul_carlsonRIntegral_eq_update_add_one
@@ -68,8 +68,8 @@ private theorem carlsonRIntegral_mem_of_nat_shift
     (P : Submodule (MvPolynomial ι ℂ) (CarlsonVariableFunctions ι))
     (n : ι → ℕ) (b : ι → ℂ) (hb : b ∈ mvBetaConvergent) (t : ℂ)
     (hupper : ∀ m : ℤ, (fun z => carlsonRIntegral (t + m)
-      (fun i => b i + n i) z.1) ∈ denominatorClosure P) :
-    (fun z => carlsonRIntegral t b z.1) ∈ denominatorClosure P := by
+      (fun i => b i + n i) z.val) ∈ denominatorClosure P) :
+    (fun z => carlsonRIntegral t b z.val) ∈ denominatorClosure P := by
   induction n using (measure (fun n : ι → ℕ => ∑ i, n i)).wf.induction generalizing b t with
   | h n ih =>
     by_cases hn : n = 0
@@ -103,17 +103,17 @@ private theorem carlsonRIntegral_mem_of_nat_shift
     apply denominatorClosure_cancel P (c := MvPolynomial.C (∑ j, b j))
       (by simpa only [ne_eq, MvPolynomial.C_eq_zero] using hc)
     have heq : MvPolynomial.C (σ := ι) (∑ j, b j) •
-        (fun z : {z : ι → ℂ // z ∈ carlsonRVariableDomain} => carlsonRIntegral t b z.1) =
+        (fun z : {z : ι → ℂ // z ∈ carlsonRVariableDomain} => carlsonRIntegral t b z.val) =
         MvPolynomial.C (σ := ι) ((∑ j, b j) + t) •
           (fun z : {z : ι → ℂ // z ∈ carlsonRVariableDomain} =>
-            carlsonRIntegral t (addDirichletUnit b i) z.1) -
+            carlsonRIntegral t (addDirichletUnit b i) z.val) -
         (MvPolynomial.C t * MvPolynomial.X i) •
           (fun z : {z : ι → ℂ // z ∈ carlsonRVariableDomain} =>
-            carlsonRIntegral (t - 1) (addDirichletUnit b i) z.1) := by
+            carlsonRIntegral (t - 1) (addDirichletUnit b i) z.val) := by
       ext z
       simp only [Pi.sub_apply, polynomial_smul_apply, map_mul,
         MvPolynomial.eval_C, MvPolynomial.eval_X]
-      exact sum_mul_carlsonRIntegral_eq_update_add_one t hb z.2 i
+      exact sum_mul_carlsonRIntegral_eq_update_add_one t hb z.property i
     rw [heq]
     exact (denominatorClosure P).sub_mem
       ((denominatorClosure P).smul_mem _ h₀) ((denominatorClosure P).smul_mem _ h₁)
@@ -203,22 +203,22 @@ theorem exists_polynomial_relation_associatedR
     obtain ⟨N, B, hB, hT, hBT, hshift⟩ :=
       exists_common_carlsonAssociated_parameters t b s
     let v : Fin (Fintype.card ι) → CarlsonVariableFunctions ι :=
-      fun j z => carlsonRIntegral ((t - N) - (j : ℕ)) B z.1
+      fun j z => carlsonRIntegral ((t - N) - (j : ℕ)) B z.val
     let P := Submodule.span (MvPolynomial ι ℂ) (Set.range v)
-    have hfixed (m : ℤ) : (fun z => carlsonRIntegral ((t - N) + m) B z.1) ∈
+    have hfixed (m : ℤ) : (fun z => carlsonRIntegral ((t - N) + m) B z.val) ∈
         denominatorClosure P := by
       obtain ⟨d, hd, p, hp⟩ :=
         exists_polynomial_carlsonAssociated_exponent_reduction (t - N) B m hB hT hBT
       refine ⟨d, hd, ?_⟩
-      have heq : d • (fun z => carlsonRIntegral ((t - N) + m) B z.1) =
+      have heq : d • (fun z => carlsonRIntegral ((t - N) + m) B z.val) =
           ∑ j, p j • v j := by
         ext z
         simp only [Finset.sum_apply]
-        exact hp z.1 z.2
+        exact hp z.val z.property
       rw [heq]
       exact P.sum_mem fun j _ => P.smul_mem _ (Submodule.subset_span ⟨j, rfl⟩)
     let w : Fin (Fintype.card ι + 1) → CarlsonVariableFunctions ι :=
-      fun j z => carlsonRIntegral ((s j).exponentValue t) ((s j).parameterValue b) z.1
+      fun j z => carlsonRIntegral ((s j).exponentValue t) ((s j).parameterValue b) z.val
     have hw (j) : w j ∈ denominatorClosure P := by
       obtain ⟨n, hn⟩ := hshift j
       apply carlsonRIntegral_mem_of_nat_shift P n _ (hconv j)
@@ -240,9 +240,9 @@ submodule containing the raised functions. No scalar denominator is cancelled. -
 private theorem regCarlsonRContinued_mem_of_nat_shift
     (P : Submodule (MvPolynomial ι ℂ) (CarlsonVariableFunctions ι))
     (n : ι → ℕ) (b : ι → ℂ) (t : ℂ)
-    (hupper : ∀ m : ℤ, (fun z => regCarlsonRContinued (t + m) z.1 z.2
+    (hupper : ∀ m : ℤ, (fun z => regCarlsonRContinued (t + m) z.val z.property
       (fun i => b i + n i)) ∈ P) :
-    (fun z => regCarlsonRContinued t z.1 z.2 b) ∈ P := by
+    (fun z => regCarlsonRContinued t z.val z.property b) ∈ P := by
   induction n using (measure (fun n : ι → ℕ => ∑ i, n i)).wf.induction generalizing b t with
   | h n ih =>
     by_cases hn : n = 0
@@ -271,15 +271,15 @@ private theorem regCarlsonRContinued_mem_of_nat_shift
       rw [hB, show t - 1 + (m : ℂ) = t + (m - 1 : ℤ) by push_cast; ring]
       exact hupper (m - 1))
     have heq : (fun z : {z : ι → ℂ // z ∈ carlsonRVariableDomain} =>
-        regCarlsonRContinued t z.1 z.2 b) =
+        regCarlsonRContinued t z.val z.property b) =
         MvPolynomial.C (σ := ι) ((∑ j, b j) + t) •
-          (fun z => regCarlsonRContinued t z.1 z.2 (addDirichletUnit b i)) -
+          (fun z => regCarlsonRContinued t z.val z.property (addDirichletUnit b i)) -
         (MvPolynomial.C t * MvPolynomial.X i) •
-          (fun z => regCarlsonRContinued (t - 1) z.1 z.2 (addDirichletUnit b i)) := by
+          (fun z => regCarlsonRContinued (t - 1) z.val z.property (addDirichletUnit b i)) := by
       ext z
       simp only [Pi.sub_apply, polynomial_smul_apply, map_mul,
         MvPolynomial.eval_C, MvPolynomial.eval_X]
-      exact regCarlsonRContinued_eq_addDirichletUnit t b z.2 i
+      exact regCarlsonRContinued_eq_addDirichletUnit t b z.property i
     rw [heq]
     exact P.sub_mem (P.smul_mem _ h₀) (P.smul_mem _ h₁)
 
@@ -304,35 +304,36 @@ theorem exists_polynomial_relation_associatedRContinued
   | inr hι =>
     obtain ⟨N, B, hB, hT, hBT, hshift⟩ := exists_common_carlsonAssociated_parameters t b s
     let v : Fin (Fintype.card ι) → CarlsonVariableFunctions ι :=
-      fun j z => carlsonRIntegral ((t - N) - (j : ℕ)) B z.1
+      fun j z => carlsonRIntegral ((t - N) - (j : ℕ)) B z.val
     let P := Submodule.span (MvPolynomial ι ℂ) (Set.range v)
-    have hfixed (m : ℤ) : (fun z => carlsonRIntegral ((t - N) + m) B z.1) ∈
+    have hfixed (m : ℤ) : (fun z => carlsonRIntegral ((t - N) + m) B z.val) ∈
         denominatorClosure P := by
       obtain ⟨d, hd, p, hp⟩ :=
         exists_polynomial_carlsonAssociated_exponent_reduction (t - N) B m hB hT hBT
       refine ⟨d, hd, ?_⟩
-      have heq : d • (fun z => carlsonRIntegral ((t - N) + m) B z.1) =
+      have heq : d • (fun z => carlsonRIntegral ((t - N) + m) B z.val) =
           ∑ j, p j • v j := by
         ext z
         simp only [Finset.sum_apply]
-        exact hp z.1 z.2
+        exact hp z.val z.property
       rw [heq]
       exact P.sum_mem fun j _ => P.smul_mem _ (Submodule.subset_span ⟨j, rfl⟩)
     have hfixedReg (m : ℤ) :
-        (fun z => regCarlsonRContinued ((t - N) + m) z.1 z.2 B) ∈ denominatorClosure P := by
+        (fun z => regCarlsonRContinued ((t - N) + m) z.val z.property B) ∈
+          denominatorClosure P := by
       have hGamma := Gamma_ne_zero_of_re_pos (sum_re_pos_of_mem_mvBetaConvergent hB)
       have heq : (fun z : {z : ι → ℂ // z ∈ carlsonRVariableDomain} =>
-          regCarlsonRContinued ((t - N) + m) z.1 z.2 B) =
+          regCarlsonRContinued ((t - N) + m) z.val z.property B) =
           MvPolynomial.C (σ := ι) (Gamma (∑ i, B i))⁻¹ •
-            (fun z => carlsonRIntegral ((t - N) + m) B z.1) := by
+            (fun z => carlsonRIntegral ((t - N) + m) B z.val) := by
         ext z
         simp only [polynomial_smul_apply, MvPolynomial.eval_C, carlsonRIntegral,
-          regCarlsonRContinued_eq_integral _ z.2 hB]
+          regCarlsonRContinued_eq_integral _ z.property hB]
         rw [← mul_assoc, inv_mul_cancel₀ hGamma, one_mul]
       rw [heq]
       exact (denominatorClosure P).smul_mem _ (hfixed m)
-    let w : Fin (Fintype.card ι + 1) → CarlsonVariableFunctions ι :=
-      fun j z => regCarlsonRContinued ((s j).exponentValue t) z.1 z.2 ((s j).parameterValue b)
+    let w : Fin (Fintype.card ι + 1) → CarlsonVariableFunctions ι := fun j z =>
+      regCarlsonRContinued ((s j).exponentValue t) z.val z.property ((s j).parameterValue b)
     have hw (j) : w j ∈ denominatorClosure P := by
       obtain ⟨n, hn⟩ := hshift j
       apply regCarlsonRContinued_mem_of_nat_shift (denominatorClosure P) n _ _

@@ -8,6 +8,7 @@ module
 public import LeanPool.CarlsonFunctions.SeveralComplexVariables.CauchySeries
 public import LeanPool.CarlsonFunctions.SeveralComplexVariables.Derivatives
 public import LeanPool.CarlsonFunctions.SeveralComplexVariables.ParametricIntegral
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # Mixed Cauchy coefficients
@@ -83,7 +84,11 @@ theorem hasDerivAt_cauchyKernel_update (m : Fin d → ℕ) (w z : Fin d → ℂ)
     intro j hj
     rw [update_of_ne (Finset.ne_of_mem_erase hj)]
   simp_rw [cauchyKernel_update]
-  convert! ((((hasDerivAt_id v).const_sub (z i)).inv hz).pow (m i + 1)).const_mul
+  have hi : HasDerivAt (fun a : ℂ => (z i - a)⁻¹)
+      (-(-1 : ℂ) / (z i - v) ^ 2) v :=
+    ((hasDerivAt_id v).const_sub (z i)).inv hz
+  have hp := _root_.HasDerivAt.pow hi (m i + 1)
+  convert! hp.const_mul
     (∏ j ∈ Finset.univ.erase i, (z j - w j)⁻¹ ^ (m j + 1)) using 1
   rw [hprod]
   simp [pow_succ, div_eq_mul_inv]

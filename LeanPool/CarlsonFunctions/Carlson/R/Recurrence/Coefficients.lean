@@ -30,10 +30,25 @@ theorem carlsonElementarySymmetric_generating_polynomial (w : ℂ) :
     (∏ i : ι, (1 + MvPolynomial.C w * MvPolynomial.X i)) =
       ∑ n ∈ Finset.range (Fintype.card ι + 1),
         MvPolynomial.C (w ^ n) * MvPolynomial.esymm ι ℂ n := by
-  rw [Finset.prod_one_add, Finset.sum_powerset]
-  simp only [Finset.card_univ]
+  rw [Finset.prod_one_add]
+  have hpartition :
+      (∑ t ∈ (Finset.univ : Finset ι).powerset,
+        ∏ i ∈ t, MvPolynomial.C w * MvPolynomial.X i) =
+        ∑ n ∈ Finset.range (Fintype.card ι + 1),
+          ∑ t ∈ (Finset.univ : Finset ι).powerset with t.card = n,
+            ∏ i ∈ t, MvPolynomial.C w * MvPolynomial.X i := by
+    symm
+    refine Finset.sum_fiberwise_of_maps_to
+      (s := Finset.univ.powerset) (t := Finset.range (Fintype.card ι + 1))
+      (g := fun t : Finset ι => t.card)
+      (f := fun t : Finset ι => ∏ i ∈ t, MvPolynomial.C w * MvPolynomial.X i) ?_
+    intro t ht
+    rw [Finset.mem_range, Nat.lt_succ_iff]
+    exact Finset.card_le_card (Finset.mem_powerset.mp ht)
+  rw [hpartition]
   apply Finset.sum_congr rfl
-  intro n _
+  intro n hn
+  rw [← Finset.powersetCard_eq_filter]
   rw [MvPolynomial.esymm, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro s hs

@@ -57,7 +57,7 @@ theorem intervalIntegrable_betaKernel_scaled {u v : ℂ}
     calc
       (x : ℂ) ^ (u - 1) = ((a * (a⁻¹ * x) : ℝ) : ℂ) ^ (u - 1) := by rw [← hxeq]
       _ = (a : ℂ) ^ (u - 1) * ((a⁻¹ * x : ℝ) : ℂ) ^ (u - 1) := by
-        rw [ofReal_mul, mul_cpow_ofReal_nonneg ha hx']
+        rw [ofReal_mul, ofReal_mul_cpow ha]
   have h2 : ((a : ℂ) - x) ^ (v - 1) =
       (a : ℂ) ^ (v - 1) * (1 - ((a⁻¹ * x : ℝ) : ℂ)) ^ (v - 1) := by
     have hunit : 0 ≤ 1 - a⁻¹ * x := sub_nonneg.mpr hx''
@@ -66,7 +66,7 @@ theorem intervalIntegrable_betaKernel_scaled {u v : ℂ}
       ((a : ℂ) - x) ^ (v - 1) = ((a - x : ℝ) : ℂ) ^ (v - 1) := by simp
       _ = ((a * (1 - a⁻¹ * x) : ℝ) : ℂ) ^ (v - 1) := by rw [hmul]
       _ = (a : ℂ) ^ (v - 1) * ((1 - a⁻¹ * x : ℝ) : ℂ) ^ (v - 1) := by
-        rw [ofReal_mul, mul_cpow_ofReal_nonneg ha hunit]
+        rw [ofReal_mul, ofReal_mul_cpow ha]
       _ = (a : ℂ) ^ (v - 1) * (1 - ((a⁻¹ * x : ℝ) : ℂ)) ^ (v - 1) := by simp
   have ha0 : (a : ℂ) ≠ 0 := ofReal_ne_zero.mpr hpos.ne'
   rw [h1, h2, mul_mul_mul_comm, ← mul_assoc, ← cpow_add _ _ ha0]

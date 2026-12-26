@@ -101,15 +101,19 @@ theorem ascPochhammer_eq_sum_stirlingFirst (n : ℕ) :
       ∑ k ∈ Finset.range (n + 1), Polynomial.monomial k (n.stirlingFirst k : R) := by
   ext j
   rw [Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial_apply, Finset.sum_ite_eq']
-  split_ifs with h
-  · simp only [coeff_ascPochhammer]
+  simp only [Polynomial.coeff_monomial_apply]
+  by_cases h : j ∈ Finset.range (n + 1)
+  · rw [Finset.sum_eq_single j]
+    · simp [coeff_ascPochhammer]
+    · intro b hb hbj
+      simp [Ne.symm hbj]
+    · intro hj
+      exact (hj h).elim
   · rw [coeff_ascPochhammer]
     have h_lt : n < j := by
       by_contra h_not_lt
-      have h_j : j < n + 1 := by omega
-      exact h (Finset.mem_range.mpr h_j)
-    simp [Nat.stirlingFirst_eq_zero_of_lt h_lt]
+      exact h (Finset.mem_range.mpr (by omega))
+    simp [h, Nat.stirlingFirst_eq_zero_of_lt h_lt]
 
 /-- The image of `X ^ n` under the inverse ascending Pochhammer transform, expressed in
 the standard monomial basis using signed Stirling numbers of the second kind. -/

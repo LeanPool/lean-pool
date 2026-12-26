@@ -182,7 +182,7 @@ theorem regCarlsonRPolynomial_eq_numerator_mul_one_div_Gamma
     regCarlsonRPolynomial 0 b z = regDirichletMonomialTransform (fun _ ↦ 0) b := by
       simp only [regCarlsonRPolynomial, carlsonPowerPolynomial_zero,
         regDirichletMvPolynomialTransform, MvPolynomial.support_one, Finset.sum_singleton,
-        AddMonoidAlgebra.coeff_one_zero, one_mul, Finsupp.coe_zero]
+        AddMonoidAlgebra.coeff_one_zero, one_mul, FunLike.coe_zero]
       rfl
     _ = (Gamma (∑ i, b i))⁻¹ := regDirichletMonomialTransform_zero b
 

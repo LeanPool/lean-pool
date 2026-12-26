@@ -155,7 +155,7 @@ theorem TendstoLocallyUniformlyOn.fderiv_piCarlson
     (hf : ∀ᶠ n in l, AnalyticOnNhd ℂ (f n) U) (hU : IsOpen U) :
     TendstoLocallyUniformlyOn (fun n => fderiv ℂ (f n)) (fderiv ℂ g) l U := by
   let L (i : ι) : F →L[ℂ] ((ι → ℂ) →L[ℂ] F) :=
-    ContinuousLinearMap.smulRightL ℂ (ι → ℂ) F (ContinuousLinearMap.proj i)
+    ContinuousLinearMap.smulRightL ℂ ℂ ℂ (ι → ℂ) F (ContinuousLinearMap.proj i)
   have hi (i : ι) := (L i).uniformContinuous.comp_tendstoLocallyUniformlyOn
     (hlim.partialDerivCarlson hf hU i)
   have hs (s : Finset ι) : TendstoLocallyUniformlyOn
