@@ -1245,16 +1245,18 @@ main_results:
     Large Networks and Graph Limits, AMS Colloquium Publications 60, 2012, doi:10.1090/coll/060. The
     simultaneous control of the influences and of the operator norm is stated here for its own sake.'
 - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.marking
-  informal: 'Let the points (T_n, Z_n) have predictable intensity λ on [0, τ] with respect to an s-finite
-    ν, and let the ζ_n be independent with law ρ, independent of the process. Then the points with the marks
+  informal: 'On a space with an s-finite measure P, let the points (T_n, Z_n) have predictable
+    intensity λ on [0, τ] relative to an s-finite ν. Let the ζ_n be independent with probability
+    law ρ, independent of the process. Then the points with the marks
     (Z_n, ζ_n) have the intensity λ with respect to ν ⊗ ρ, on the product space and for a filtration
     under which ζ_n is known from T_n on.'
   source_ref: 'For Poisson processes, see J. F. C. Kingman, Poisson Processes, Oxford University Press 1993,
     Section 5.2. For stochastic intensities and marks, see P. Brémaud, Point Processes and Queues,
     Springer 1981, doi:10.1007/978-1-4684-9477-8, Chapter VIII.'
 - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.thin
-  informal: 'Let the points (T_n, Z_n) have predictable intensity λ on [0, τ] with respect to an s-finite
-    ν, and let K ≥ 0. Give the points independent uniform variables u_n and keep the points with
+  informal: 'On a space with an s-finite measure P, let the points (T_n, Z_n) have predictable
+    intensity λ on [0, τ] relative to an s-finite ν, and let K ≥ 0. Give the points independent
+    uniform variables u_n and keep the points with
     u_n λ(T_n, Z_n) ≤ K. The points that are kept, in increasing order, have the intensity min(λ, K).
     The intensity λ need not be bounded or integrable.'
   source_ref: 'P. A. W. Lewis, G. S. Shedler, Simulation of nonhomogeneous Poisson processes by thinning, Naval
@@ -1271,14 +1273,16 @@ main_results:
     Springer 1981, doi:10.1007/978-1-4684-9477-8, Chapter II. The restriction of the second process
     to D is an addition of the Lean statement.'
 - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.lintegral_pointCount_pow_ne_top
-  informal: 'If the predictable intensity satisfies λ ≤ C, with respect to a finite measure ν, then the
-    number of points on [0, τ] has finite moments of every order.'
+  informal: 'On a probability space, if the predictable intensity satisfies λ ≤ C relative to a
+    finite reference measure ν, then the point count on [0, τ] has finite moments of every
+    natural order.'
   source_ref: 'The proof applies the identity that defines the intensity to powers of the number of earlier
     points. For this identity, see P. Brémaud, Point Processes and Queues, Springer 1981,
     doi:10.1007/978-1-4684-9477-8, Chapter II.'
 - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_growth
-  informal: 'Let the predictable intensity satisfy λ ≤ C, with respect to a finite measure ν, and let X be
-    the path with bounded predictable jumps c and drift β, in a separable Banach space. If f is C¹
+  informal: 'On a probability space, let the predictable intensity satisfy λ ≤ C relative to a
+    finite reference measure ν, and let X be the path with bounded predictable jumps c and
+    drift β in a separable Banach space. If f is C¹
     with ‖f''(x)‖ ≤ L (1 + ‖x‖)^p, then f(X_τ) is integrable, and its mean is f(x₀) plus the mean of
     the drift term and of the jump term of the generator.'
   source_ref: 'E. B. Dynkin, Markov Processes, Vol. I, Springer 1965, Chapter V,

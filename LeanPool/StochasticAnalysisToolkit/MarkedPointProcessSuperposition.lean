@@ -20,9 +20,9 @@ superposition of two independent processes.
 ## Main results
 
 * `HasPredictableIntensity.select`: the points of one process that lie in a predictable set.
-* `HasPredictableIntensity.thin`: **thinning to a bounded intensity**. Each point is kept with
-  probability `min(1, K / λ)`. The points that are kept have the intensity `min(λ, K)`. No
-  bound on `λ` is needed.
+* `HasPredictableIntensity.thin`: **thinning to a bounded intensity**. Keep point `n` when
+  `uₙ λ ≤ K`, where `uₙ` is its independent uniform mark and `λ` is evaluated at the point.
+  The retained points have intensity `min(λ, K)`. No bound on `λ` is needed.
 * `hasPredictableIntensity_superposition`: selected points of finitely many processes.
 * `HasPredictableIntensity.super`: **superposition**. For two independent processes, the points of
   the first and those of the second in a set `D` have the intensity `λ + 1_D λ'`.
@@ -170,8 +170,8 @@ theorem tsum_thin (H : HasPredictableIntensity P 𝓕 T Z ν lam r) {M : Type*} 
     (fun _ _ hi => (H.finite_time_le (ne_top_of_le_ne_top ha hi)).subset fun _ hj => hj.2)
     (fun _ _ _ _ hi e => H.time_injective (ne_top_of_le_ne_top ha hi) e) f
 
-/-- **Thinning.** The points that are kept with probability `min(1, K / λ)` have the intensity
-`min(λ, K)`. No bound on `λ` is needed. -/
+/-- **Thinning.** The points retained by the rule `uₙ λ ≤ K` have intensity `min(λ, K)`.
+Here `uₙ` is the independent uniform mark of the point. No bound on `λ` is needed. -/
 theorem thin [SFinite P] [SFinite ν] (H : HasPredictableIntensity P 𝓕 T Z ν lam r) (K : ℝ≥0) :
     HasPredictableIntensity (P.prod thinLaw) (markFiltration 𝓕 T) (thinTime T Z lam K)
       (thinMark T Z lam K) ν (thinIntensity lam K) r := by

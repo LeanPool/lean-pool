@@ -182,10 +182,11 @@ project:
     bounds for the supremum, for the influences ∫ f(x, y)² dy and for the operator norm up to a
     factor as close to one as desired.
     Operations on point processes with a predictable intensity λ come next. Independent marks add a
-    factor to the reference measure (the marking theorem). Keeping each point with probability
-    min(1, K / λ) gives a process of intensity min(λ, K). Neither result needs a bound on λ. The
-    superposition of two independent processes, the second restricted to a set D, has intensity
-    λ + 1_D λ'. If λ and ν are bounded, the number of points has finite moments of every order, and
+    factor to the reference measure (the marking theorem). Keeping a point when its independent
+    uniform mark u satisfies u λ ≤ K gives a process of intensity min(λ, K). Neither result
+    needs a bound on λ. The superposition of two independent processes, the second restricted
+    to a set D, has intensity λ + 1_D λ'. On a probability space with bounded λ and finite
+    reference measure ν, the point count has finite moments of every natural order, and
     Dynkin's formula holds for C¹ functions whose derivative has polynomial growth.
   authors:
   - Michel Hua
