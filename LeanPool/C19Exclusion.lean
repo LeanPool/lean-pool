@@ -11,7 +11,7 @@ public import LeanPool.C19Exclusion.Pairs
 /-!
 # Pauli exclusion algebra from cubical Dirac modes
 
-Source: url:https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
+Source: url:https://github.com/gpartin/LeanBellDerivation/tree/0606079da15cc55592ba8c1b716698874ca17c94
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Bell.CornerPair.exchange`, `C19Bell.CornerPair.bonds`,

@@ -12,7 +12,7 @@ public import LeanPool.C19Born.Trials
 /-!
 # Exact spin fractions from discrete charge and face intensities
 
-Source: url:https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f947bc132ff80fb23327c572aada
+Source: url:https://github.com/gpartin/LeanBornRuleDerivation/tree/138a68399669ef53b4cddafb681d03114f873922
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Born.Angles.unique_split`, `C19Born.Angles.weights_from_action`,

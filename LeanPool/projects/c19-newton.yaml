@@ -15,9 +15,9 @@ source:
   title: LeanNewtonDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+  url: https://github.com/gpartin/LeanNewtonDerivation/tree/fbc7ec2181f23927fac093c00ab30a5fb9061138
   github_repo: gpartin/LeanNewtonDerivation
-  commit: 6498d0d098fa7bd4f2689345f05f401d1e7dc9da
+  commit: fbc7ec2181f23927fac093c00ab30a5fb9061138
 license: MIT
 status: verified
 provenance: AI
