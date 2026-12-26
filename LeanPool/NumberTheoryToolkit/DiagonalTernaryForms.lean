@@ -51,17 +51,18 @@ variable [Fintype F]
 private theorem exists_mul_pow_four_ne {a b : F} (hF : 5 < Fintype.card F) (hb : b ≠ 0) :
     ∃ t : F, t ≠ 0 ∧ b ^ 2 * t ^ 4 ≠ a ^ 2 := by
   classical
-  by_contra! hno
-  have hsub : (Finset.univ.erase (0 : F)) ⊆ (Polynomial.nthRoots 4 (a ^ 2 / b ^ 2)).toFinset := by
-    intro t ht
-    rw [Multiset.mem_toFinset, Polynomial.mem_nthRoots (by norm_num)]
-    have := hno t (Finset.ne_of_mem_erase ht)
-    field_simp
-    linear_combination this
-  have h1 := (Finset.card_le_card hsub).trans
-    ((Multiset.toFinset_card_le _).trans (Polynomial.card_nthRoots 4 _))
-  rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ] at h1
-  omega
+  let roots := (Polynomial.nthRoots 4 (a ^ 2 / b ^ 2)).toFinset
+  have hroots : roots.card ≤ 4 :=
+    (Multiset.toFinset_card_le _).trans (Polynomial.card_nthRoots 4 _)
+  have hcard : roots.card < (Finset.univ.erase (0 : F)).card := by
+    rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ]
+    omega
+  obtain ⟨t, ht, hnot⟩ := Finset.exists_mem_notMem_of_card_lt_card hcard
+  refine ⟨t, Finset.ne_of_mem_erase ht, fun heq ↦ hnot ?_⟩
+  change t ∈ (Polynomial.nthRoots 4 (a ^ 2 / b ^ 2)).toFinset
+  rw [Multiset.mem_toFinset, Polynomial.mem_nthRoots (by norm_num)]
+  field_simp
+  linear_combination heq
 
 /-- Odd characteristic. -/
 private theorem exists_ne_zero_of_odd {a b c : F} (hF : 5 < Fintype.card F)
@@ -97,12 +98,9 @@ private theorem exists_ne_zero_of_char_two {a b c : F} (hF : 2 < Fintype.card F)
     have := ringChar.Nat.cast_ringChar (R := F)
     rw [h2] at this
     exact_mod_cast this
-  obtain ⟨v, hv⟩ : ∃ v : F, v ∉ ({0, 1} : Finset F) := by
-    by_contra! hno
-    have := Finset.card_le_card fun v (_ : v ∈ Finset.univ) ↦ hno v
-    have h3 : ({0, 1} : Finset F).card ≤ 2 := Finset.card_le_two
-    rw [Finset.card_univ] at this
-    omega
+  have hcard : ({0, 1} : Finset F).card < (Finset.univ : Finset F).card :=
+    Finset.card_le_two.trans_lt (by simpa only [Finset.card_univ] using hF)
+  obtain ⟨v, _, hv⟩ := Finset.exists_mem_notMem_of_card_lt_card hcard
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hv
   have hw : 1 + v ≠ 0 := fun h ↦ hv.2 (by linear_combination h - h2')
   have key {d u : F} (hd : d ≠ 0) (hu : u ≠ 0) : ∃ x : F, x ≠ 0 ∧ d * x ^ 2 = u := by
@@ -142,13 +140,12 @@ theorem forall_exists_ne_zero_sum_mul_sq_eq_zero_iff :
     exact one_ne_zero (α := F) (by linear_combination e - ex - ey + ez)
   · obtain ⟨x, y, z, hx, hy, hz, e⟩ := h 1 1 1 one_ne_zero one_ne_zero one_ne_zero
     have sq {u : F} (hu : u ≠ 0) : u ^ 2 = 1 ∨ u ^ 2 = -1 := by
-      have := pow_card_sub_one_eq_one u hu
-      rw [hF] at this
-      simp only [Nat.reduceSub] at this
-      have h0 : (u ^ 2 - 1) * (u ^ 2 + 1) = 0 := by linear_combination this
-      rcases mul_eq_zero.1 h0 with h1 | h1
-      · exact .inl (by linear_combination h1)
-      · exact .inr (by linear_combination h1)
+      have fourthPower := pow_card_sub_one_eq_one u hu
+      rw [hF] at fourthPower
+      simp only [Nat.reduceSub] at fourthPower
+      apply sq_eq_one_iff.mp
+      rw [← pow_mul]
+      exact fourthPower
     rw [hF] at hcard
     push_cast at hcard
     rcases sq hx with ex | ex <;> rcases sq hy with ey | ey <;> rcases sq hz with ez | ez <;>
