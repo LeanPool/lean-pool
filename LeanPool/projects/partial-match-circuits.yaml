@@ -13,8 +13,8 @@ source:
 license: Apache-2.0
 status: verified
 provenance: AI
-provenance_evidence: The pinned formalization manifest credits Gemini 4 Carbon and Gemini 4 Neon
-  for the substantive proof and Lean formalization under Linh V. H. Le’s direction.
+provenance_evidence: The pinned manifest credits Gemini 4 Carbon and Gemini 4 Neon for proof and
+  exposition. Its Lean automation record lists Gemini and Claude. Linh V. H. Le directed the project.
 summary: Constructs depth-two factorizations of partial-match matrices with
   integer coefficients in −1, 0, 1. The maximum degree gives the exact-integer circuit exponent bound
   47/160, strictly below the Fredman–Volper covering exponent. The proof uses tensor products,
@@ -35,8 +35,8 @@ main_results:
   source_ref: Linh V. H. Le, RESEARCH_NOTE.pdf at the pinned source revision, Theorem 1.
 - declaration: Ye2612.theorem1_question1228
   informal: The exact integer maximum-degree exponent is strictly below the Fredman–Volper exponent.
-  source_ref: Linh V. H. Le, RESEARCH_NOTE.pdf at the pinned source revision, Theorem 1, answering
-    Lixi Ye’s arXiv:2612.05835v1, Question 12.28.
+  source_ref: Linh V. H. Le, RESEARCH_NOTE.pdf at the pinned source revision, Theorem 1, proving the
+    strict exponent inequality in Lixi Ye’s arXiv:2612.05835v1, Question 12.28.
 tags:
 - circuit-complexity
 - partial-match

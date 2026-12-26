@@ -16,8 +16,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 /-!
 # Exact `{-1, 0, +1}` Linear Circuits for Partial Match Below the Fredman–Volper Exponent
 
-This file is the top-level assembly proving **Theorem 1** (affirmative resolution of
-Question 12.28 of Lixi Ye, `arXiv:2612.05835v1`, Section 12.7):
+This file proves the strict exponent inequality in Question 12.28 of Lixi Ye,
+`arXiv:2612.05835v1`, Section 12.7, from the bound in the companion note’s Theorem 1:
 `Γ_δ(P₁; EXACT_ℤ) ≤ 47 / 160 = 0.29375 < 1469 / 5000 = 0.2938 < γ_FV`.
 
 ## Proof Architecture
@@ -31,7 +31,7 @@ Question 12.28 of Lixi Ye, `arXiv:2612.05835v1`, Section 12.7):
   potential `Φ(λ)`) and **Lemma 3** (random-permutation block balancing).
 - `RationalCert`: **Lemma 4** (kernel-verified rational certificate for all ten strict
   transcendental inequalities).
-- `Solution` (this module): assembly of all query slices at block length `k = 2_000_000`
+- `Main` (this module): assembly of all query slices at block length `k = 2_000_000`
   for `N = k · d`, asymptotic `N`-th root bound `Γ_δ(P₁; EXACT_ℤ) ≤ 47/160 < γ_FV`, and
   closing definitions `answer` and `main_target`.
 -/
@@ -594,7 +594,7 @@ theorem theorem1_exponent_le : gammaDeltaExactZ ≤ certR0 := by
           Real.logb_le_logb_of_le (by norm_num) hpos hdelta_le
       _ = certR0 := Real.logb_rpow (by norm_num) (by norm_num)
 
-/-- **Theorem 1 (Affirmative resolution of Question 12.28):** `Γ_δ(P₁; EXACT_ℤ) < γ_FV`. -/
+/-- The strict exponent inequality in Question 12.28, `Γ_δ(P₁; EXACT_ℤ) < γ_FV`. -/
 theorem theorem1_question1228 : Question1228 := by
   unfold Question1228
   calc gammaDeltaExactZ ≤ certR0 := theorem1_exponent_le
@@ -604,8 +604,8 @@ theorem theorem1_question1228 : Question1228 := by
 /-- Truth polarity of Question 12.28: `true` (`Γ_δ(P₁; EXACT_ℤ) < γ_FV`). -/
 def answer : Bool := true
 
-/-- Main target: affirmative resolution of Question 12.28 of Lixi Ye (`arXiv:2612.05835v1`,
-Section 12.7). -/
+/-- Main target: the strict exponent inequality in Question 12.28 of Lixi Ye
+(`arXiv:2612.05835v1`, Section 12.7). -/
 theorem main_target :
     if answer then Question1228 else ¬ Question1228 := by
   simpa [answer] using theorem1_question1228

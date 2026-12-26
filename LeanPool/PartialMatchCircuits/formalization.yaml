@@ -42,10 +42,10 @@ sources:
   type: paper
   location: https://arxiv.org/abs/2612.05835
   relationship: background
-  note: Question 12.28 (label que:pm-exact-global) in Section 12.7 asks whether Γ_δ(P_1;
-    EXACT_Z) < γ_FV and whether outer orbit superposition in Theorem 12.24 can be
-    replaced by query ownership at the hardest query density. Both parts are answered
-    affirmatively.
+  note: Question 12.28 asks for a strict exponent comparison and for replacing outer
+    orbit superposition by query ownership. The Lean endpoint proves the strict exponent
+    inequality. The companion research note treats the ownership part and the binary
+    left-factor refinement.
   license: unknown
 related_formalizations: []
 status:
@@ -79,11 +79,11 @@ automation:
       hardware: Linux workstation
     prompting_notes: n/a
   spend_usd: not tracked
-  notes: The language models Gemini 4 Carbon and Gemini 4 Neon did the heavy lifting
-    on both the proof and the prose. The archived Lean proof of Ye2612.main_target
-    was independently verified using only standard axioms. These credits and verification
-    statements describe the pinned upstream release. The Lean Pool port targets Lean
-    4.36.0.
+  notes: The pinned upstream record credits Gemini 4 Carbon and Gemini 4 Neon with
+    the proof and exposition. It lists Gemini and Claude in the automation used for
+    proof search, computation, and Lean formalization. The upstream Comparator verified
+    the exact integer exponent inequality. The Lean Pool port targets Lean 4.36.0
+    and preserves the signed factorization and exponent statements.
 fidelity:
   divergences: PM1Subcircuit expresses the symmetric bound on integer entries of both
     factors. The formal statements give exact factorizations and degree bounds. The
@@ -113,7 +113,8 @@ alignment:
     note: The exact integer maximum-degree exponent of the partial-match matrix is
       at most 47/160.
   - source: Linh V. H. Le, RESEARCH_NOTE.pdf at the pinned source revision, Theorem
-      1, answering Lixi Ye’s arXiv:2612.05835v1, Question 12.28.
+      1, proving the strict exponent inequality in Lixi Ye’s arXiv:2612.05835v1, Question
+      12.28.
     lean: Ye2612.theorem1_question1228
     module: LeanPool.PartialMatchCircuits.Main
     status: proved
