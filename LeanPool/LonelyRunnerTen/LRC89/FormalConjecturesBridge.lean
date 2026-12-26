@@ -112,8 +112,12 @@ theorem deltaGap_ge_of_hypH {N : ℕ} (hH : LonelyRunner.HypH (N + 1))
   exact h1.trans (ht _ hmem)
 
 /--
-**Up to five runners (`1 ≤ n ≤ 4` nonzero speeds; Betke and Wills 1972, Cusick 1973,
-Bienia et al. 1998).**
+**Up to five runners (`1 ≤ n ≤ 4` nonzero speeds).**
+
+The cases of one and two moving runners are elementary. Betke and Wills, and independently
+Cusick, proved the case of three moving runners. Cusick and Pomerance first proved the case
+of four moving runners in 1984, and Bienia et al. gave an elementary proof in 1998.
+See https://doi.org/10.1016/0022-314X(84)90097-0 and https://doi.org/10.1006/jctb.1997.1770.
 -/
 theorem lonely_runner_conjecture.variants.up_to_five_runners (n : ℕ) (hn : 1 ≤ n) (hle : n ≤ 4) :
     deltaGap n ≥ 1 / ((n : ℝ) + 1) :=

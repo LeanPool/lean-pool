@@ -40,10 +40,13 @@ discharge the geometric hypothesis `HypFlagCovolume n` for `4 ≤ n ≤ 16` via
    `3 * wNormSq q (bStar i) ≤ 4 * wNormSq q (bStar (i + 1))`.
 
 3. **Rational Level-Set Collision & Prefix Gram–Schmidt Lower Bounds (`flagBRat_lt_prefix_sum`):**
-   Pure-`ℚ` linear-algebra proof that any `(r + 1)`-dimensional rational subspace containing a
-   strictly positive vector `v` contains a strictly positive integer vector taking at most `n - r`
-   distinct values; applying `HypH n`, `nearest_plane_weighted`, and `ellipsoid_subset_avoidance`
-   yields `flagBRat n r < ∑_{i < r} wNormSq q (bStar i)` for all `1 ≤ r < n - 1`.
+   The reduction in Giri and Kravitz's Lemma 3.3, in the normalization of Allikvere's
+   Section 3.2, supplies a positive integer vector with at most `n - r` distinct values in a
+   rational subspace of dimension `r + 1` containing a positive vector.
+   Applying `HypH n`, `nearest_plane_weighted`, and `ellipsoid_subset_avoidance`
+   gives Allikvere's strict prefix inequality
+   `flagBRat n r < ∑_{i < r} wNormSq q (bStar i)` for `1 ≤ r < n - 1`.
+   See https://doi.org/10.1017/S0305004125101497.
 -/
 
 @[expose] public section

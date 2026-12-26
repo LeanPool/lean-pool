@@ -19,10 +19,12 @@ sources:
   id: https://doi.org/10.37236/14972
   authors:
   - Tanupat Trakulthongchai
-  note: The article proves the nine- and ten-runner cases using modular covers and
-    dyadic lifting. Silver adapts the prime-gate sieve and lifting argument with
-    composite tight-orbit refutations, projected-lattice covolume bounds, and
-    kernel-checked certificates.
+  note: Sections 4.1 and 4.2 prove the nine- and ten-runner cases by sieving
+    modular covers. The nine-runner proof lifts through levels 1, 3, and 9,
+    and the ten-runner proof combines lifts through 2 and 5 at level 10.
+    Silver's Lean development adapts the prime sieve using a certificate
+    verifier with successive dyadic lifts, composite tight-orbit refutations,
+    and projected-lattice covolume bounds.
 - title: 'The lonely runner conjecture holds for up to twenty runners: manuscript,
     Lean 4 verification, and unified archive (v3.0.0)'
   id: https://doi.org/10.5281/zenodo.25305946
@@ -43,7 +45,33 @@ sources:
   authors:
   - Jaan Allikvere
   relationship: adapts
-  note: The projected-lattice covolume argument in KZBasis is adapted from this paper.
+  note: The Lean development proves a strict version of the projected-lattice
+    covolume inequality in Theorem 3.8 for its checked dimensions.
+- title: The structure of Lonely Runner spectra
+  id: https://doi.org/10.1017/S0305004125101497
+  authors:
+  - Vikram Giri
+  - Noah Kravitz
+  relationship: adapts
+  note: The rational collision argument in KZBasis uses the reduction in Lemma 3.3,
+    in the form given in Allikvere's Section 3.2.
+- title: View-obstruction problems, III
+  id: https://doi.org/10.1016/0022-314X(84)90097-0
+  authors:
+  - T. W. Cusick
+  - Carl Pomerance
+  relationship: independently-proves
+  note: The first proof for four moving runners.
+- title: Flows, View Obstructions, and the Lonely Runner
+  id: https://doi.org/10.1006/jctb.1997.1770
+  authors:
+  - Wojciech Bienia
+  - Luis Goddyn
+  - Pavol Gvozdjak
+  - András Sebő
+  - Michael Tarsi
+  relationship: independently-proves
+  note: Gives an elementary proof for four moving runners.
 - title: The lonely runner with seven runners
   id: https://doi.org/10.37236/772
   authors:

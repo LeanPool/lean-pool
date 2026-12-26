@@ -36,8 +36,8 @@ Provides the complete product-bound + forced-divisor + prime-list glue layer for
    shape bounds in dimensions 13 and 14. See https://arxiv.org/abs/2609.02604v2.
 
 2. **Exact Squared-Rational Flag Glue (`prod_sq_lt_of_hypFlagCovolume`, `lrc_of_flag_sieve`):**
-   Combines Allikvere's KZ prefix covolume bound (`HypFlagCovolume K`), the unconditional forced
-   divisor `D_K = lcm(2..K+1)` (`ForcedDivisors.lcm_dvd_prod_of_counterexample`), and our exact
+   Combines `HypFlagCovolume K`, a strict version of the covolume inequality in Allikvere's
+   Theorem 3.8, with the forced divisor `D_K = lcm(2..K+1)` and the exact
    rational shape factor into a pure natural-number comparison
    `kDen ^ K * aDen ^ (K - 1) ≤ (D_K * P_K.prod) ^ 2 * (kNum ^ K * aNum ^ (K - 1))`
    discharged by `decide +kernel`.
@@ -196,9 +196,10 @@ theorem speedWeight_pow_ge_alphaShape {n : ℕ} (hn : 3 ≤ n) {u : ℝ} (hu0 : 
 
 /-! ## §3  Projected-Lattice KZ Covolume Hypothesis & Squared-Rational Glue -/
 
-/-- Named projected-lattice KZ covolume hypothesis `HypFlagCovolume n` (Allikvere `2609.02604v2`,
-Sections 3.1–3.4): for any primitive counterexample `v : Fin n → ℕ` (assuming
-`HypH n`), `K_n * (∏_k q_k) * (∑_k v_k^2 / q_k) < 1` (`covol_E(Λ)^2 > K_n`). -/
+/-- Strict version of the covolume inequality in Allikvere's Theorem 3.8
+(arXiv:2609.02604v2). Assuming `HypH n`, a primitive counterexample satisfies
+`K_n * (∏_k q_k) * (∑_k v_k^2 / q_k) < 1`, or `covol_E(Λ)^2 > K_n`.
+The strict bound is proved in `FlagGeometry.lean` using `kz_prod_lt_of_strict_prefixes`. -/
 def HypFlagCovolume (n : ℕ) : Prop :=
   HypH n → ∀ v : Fin n → ℕ, IsCounterexample v → IsPrimitive v →
     ∀ k₀ : Fin n, (∀ k : Fin n, v k ≤ v k₀) →
