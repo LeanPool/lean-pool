@@ -66,7 +66,8 @@ theorem greedy_coloring_zero (G : SimpleGraph V) [DecidableRel G.Adj]
         rw [Finset.sdiff_nonempty]; intro hsub
         have hcard_le := Finset.card_le_card hsub
         have h1 : (((G.neighborFinset v).filter fun w => rank w < rank v).attach.image
-            (fun p => c p.val)).card ≤ ((G.neighborFinset v).filter fun w => rank w < rank v).card :=
+            (fun p => c p.val)).card ≤
+            ((G.neighborFinset v).filter fun w => rank w < rank v).card :=
           (Finset.card_image_le).trans (by rw [Finset.card_attach])
         have h2 := h v
         rw [Finset.card_univ, Fintype.card_fin] at hcard_le
