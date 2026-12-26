@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -7,215 +8,142 @@ module
 
 public import LeanPool.BounceInterface.Bounds
 public import LeanPool.BounceInterface.Slab
+public import Mathlib.Analysis.Real.Sqrt
+
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
-# Named predictions with proved intervals
+# Interval predictions for the declared impedance model
 
-Each prediction is a theorem, not a table entry: given the
-declared density contrast (and, for cold fronts, the declared
-temperature ratio), the bounce amplitude lies in a stated rational
-interval. Contrasts and temperatures are inputs from Joe's bounce
-board; this file proves what bounce they force under the interface
-law. It does not prove the sky has these contrasts, and cold-front
-bounce remains predicted, not measured.
+For the pressure-balanced model the impedance ratio is the positive square root of the density
+contrast. In the temperature-corrected model it is the density contrast times the positive square
+root of the temperature ratio. The interval proofs use exact rational bounds for these real roots.
 
-Pressure-balanced form: impedance ratio is `s` with `s^2 = C`.
-Temperature-corrected form: impedance ratio is `C * q` with
-`q^2 = T_dense / T_light`.
+The density contrast and temperature ratio are inputs to the model. For A3667 they use the central
+estimates reported by Vikhlinin, Markevitch, and Murray (doi:10.1086/320078).
 -/
 
 namespace LeanPool.BounceInterface
 
 public section
 
-/-- Contrast 1.90: bounce between 0.158 and 0.160. -/
-theorem prediction_contrast_190 (s : Rat) (hs : 0 < s)
-    (h : s ^ 2 = 19 / 10) :
-    158 / 1000 < rFromZRatio s ∧ rFromZRatio s < 160 / 1000 := by
-  have hb := r_bounds_of_sq s (19/10) (1378/1000) (1379/1000) hs h (by grind)
-    (by grind) (by grind) (by grind)
-  constructor
-  · have he : rFromZRatio (1378 / 1000) = 378 / 2378 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (158 : Rat) / 1000 < 378 / 2378 := by grind
-    grind
-  · have he : rFromZRatio (1379 / 1000) = 379 / 2379 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (379 : Rat) / 2379 < 160 / 1000 := by grind
-    grind
+/-- The real-valued reflection amplitude as a function of the impedance ratio. -/
+noncomputable def realRFromZRatio (z : ℝ) : ℝ := (z - 1) / (z + 1)
 
-/-- Contrast 3.90: bounce between 0.327 and 0.329. -/
-theorem prediction_contrast_390 (s : Rat) (hs : 0 < s)
-    (h : s ^ 2 = 39 / 10) :
-    327 / 1000 < rFromZRatio s ∧ rFromZRatio s < 329 / 1000 := by
-  have hb := r_bounds_of_sq s (39/10) (1974/1000) (1975/1000) hs h (by grind)
-    (by grind) (by grind) (by grind)
-  constructor
-  · have he : rFromZRatio (1974 / 1000) = 974 / 2974 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (327 : Rat) / 1000 < 974 / 2974 := by grind
-    grind
-  · have he : rFromZRatio (1975 / 1000) = 975 / 2975 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (975 : Rat) / 2975 < 329 / 1000 := by grind
-    grind
+/-- The real and rational reflection formulas agree at rational impedances. -/
+theorem ratCast_rFromZRatio (z : Rat) : (rFromZRatio z : ℝ) = realRFromZRatio (z : ℝ) := by
+  simp [rFromZRatio, realRFromZRatio]
 
-/-- DESI contrast 4.87: bounce between 0.375 and 0.377. -/
-theorem prediction_contrast_487 (s : Rat) (hs : 0 < s)
-    (h : s ^ 2 = 487 / 100) :
-    375 / 1000 < rFromZRatio s ∧ rFromZRatio s < 377 / 1000 := by
-  have hb := r_bounds_of_sq s (487/100) (2206/1000) (2207/1000) hs h (by grind)
-    (by grind) (by grind) (by grind)
-  constructor
-  · have he : rFromZRatio (2206 / 1000) = 1206 / 3206 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (375 : Rat) / 1000 < 1206 / 3206 := by grind
-    grind
-  · have he : rFromZRatio (2207 / 1000) = 1207 / 3207 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (1207 : Rat) / 3207 < 377 / 1000 := by grind
-    grind
+private theorem realRFromZRatio_lt {a b : ℝ} (ha : 0 < a) (hab : a < b) :
+    realRFromZRatio a < realRFromZRatio b := by
+  unfold realRFromZRatio
+  rw [div_lt_div_iff₀ (by linarith : 0 < a + 1) (by linarith : 0 < b + 1)]
+  nlinarith
 
-/-- DESI contrast 9.86: bounce between 0.516 and 0.518.
-    Separate contrast from 4.87; one contrast cannot be both. -/
-theorem prediction_contrast_986 (s : Rat) (hs : 0 < s)
-    (h : s ^ 2 = 986 / 100) :
-    516 / 1000 < rFromZRatio s ∧ rFromZRatio s < 518 / 1000 := by
-  have hb := r_bounds_of_sq s (986/100) (3140/1000) (3141/1000) hs h (by grind)
-    (by grind) (by grind) (by grind)
-  constructor
-  · have he : rFromZRatio (3140 / 1000) = 2140 / 4140 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (516 : Rat) / 1000 < 2140 / 4140 := by grind
-    grind
-  · have he : rFromZRatio (3141 / 1000) = 2141 / 4141 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (2141 : Rat) / 4141 < 518 / 1000 := by grind
-    grind
+private theorem reflection_interval {contrast scale lo hi lower upper : ℝ}
+    (hscale : 0 < scale) (hlo : 0 < lo) (hhi : 0 < hi)
+    (hlo_sq : lo ^ 2 < contrast) (hhi_sq : contrast < hi ^ 2)
+    (hlower : lower < realRFromZRatio (scale * lo))
+    (hupper : realRFromZRatio (scale * hi) < upper) :
+    lower < realRFromZRatio (scale * Real.sqrt contrast) ∧
+      realRFromZRatio (scale * Real.sqrt contrast) < upper := by
+  have hleft := (Real.lt_sqrt hlo.le).2 hlo_sq
+  have hright := (Real.sqrt_lt' hhi).2 hhi_sq
+  have hroot : 0 < Real.sqrt contrast := hlo.trans hleft
+  exact ⟨hlower.trans (realRFromZRatio_lt (mul_pos hscale hlo)
+    (mul_lt_mul_of_pos_left hleft hscale)),
+    (realRFromZRatio_lt (mul_pos hscale hroot) (mul_lt_mul_of_pos_left hright hscale)).trans hupper⟩
 
-/-- Contrast 12.50: bounce between 0.558 and 0.560. -/
-theorem prediction_contrast_1250 (s : Rat) (hs : 0 < s)
-    (h : s ^ 2 = 25 / 2) :
-    558 / 1000 < rFromZRatio s ∧ rFromZRatio s < 560 / 1000 := by
-  have hb := r_bounds_of_sq s (25/2) (3535/1000) (3536/1000) hs h (by grind)
-    (by grind) (by grind) (by grind)
-  constructor
-  · have he : rFromZRatio (3535 / 1000) = 2535 / 4535 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (558 : Rat) / 1000 < 2535 / 4535 := by grind
-    grind
-  · have he : rFromZRatio (3536 / 1000) = 2536 / 4536 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (2536 : Rat) / 4536 < 560 / 1000 := by grind
-    grind
+/-- At density contrast 1.90, the pressure-balanced reflection amplitude is in (0.158, 0.160). -/
+theorem prediction_contrast_190 :
+    158 / 1000 < realRFromZRatio (Real.sqrt (19 / 10)) ∧
+      realRFromZRatio (Real.sqrt (19 / 10)) < 160 / 1000 := by
+  simpa only [one_mul] using
+    (reflection_interval (scale := 1) (lo := 1378 / 1000) (hi := 1379 / 1000)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [realRFromZRatio]) (by norm_num [realRFromZRatio]) :
+      158 / 1000 < realRFromZRatio (1 * Real.sqrt (19 / 10)) ∧
+        realRFromZRatio (1 * Real.sqrt (19 / 10)) < 160 / 1000)
 
-/-- Ordering of the board: bigger contrast, bigger bounce, across
-    the named rows. The table cannot be reshuffled. -/
-theorem prediction_ordering (s1 s2 : Rat)
-    (h1 : 0 < s1) (hc1 : s1 ^ 2 = 19 / 10)
-    (h2 : 0 < s2) (hc2 : s2 ^ 2 = 39 / 10) :
-    rFromZRatio s1 < rFromZRatio s2 := by
-  have ha := prediction_contrast_190 s1 h1 hc1
-  have hb := prediction_contrast_390 s2 h2 hc2
-  grind
+/-- At density contrast 3.90, the pressure-balanced reflection amplitude is in (0.327, 0.329). -/
+theorem prediction_contrast_390 :
+    327 / 1000 < realRFromZRatio (Real.sqrt (39 / 10)) ∧
+      realRFromZRatio (Real.sqrt (39 / 10)) < 329 / 1000 := by
+  simpa only [one_mul] using
+    (reflection_interval (scale := 1) (lo := 1974 / 1000) (hi := 1975 / 1000)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [realRFromZRatio]) (by norm_num [realRFromZRatio]) :
+      327 / 1000 < realRFromZRatio (1 * Real.sqrt (39 / 10)) ∧
+        realRFromZRatio (1 * Real.sqrt (39 / 10)) < 329 / 1000)
 
-/-- Reflected energy at contrast 3.90 lies between 0.106 and
-    0.109: about a tenth of incident energy bounces. -/
-theorem prediction_energy_390 (s : Rat) (hs : 0 < s)
-    (h : s ^ 2 = 39 / 10) :
-    106 / 1000 < rFromZRatio s ^ 2
-      ∧ rFromZRatio s ^ 2 < 109 / 1000 := by
-  have hb := prediction_contrast_390 s hs h
-  constructor
-  · have hsq : rFromZRatio s ^ 2 = rFromZRatio s * rFromZRatio s := by
-      grind
-    rw [hsq]
-    have hmul := Rat.mul_lt_mul_of_pos_right hb.1 (by grind :
-      (0 : Rat) < rFromZRatio s)
-    have hmul2 : (327 : Rat) / 1000 * (327 / 1000)
-        < 327 / 1000 * rFromZRatio s :=
-      Rat.mul_lt_mul_of_pos_left hb.1 (by grind)
-    have hnum : (106 : Rat) / 1000 < 327 / 1000 * (327 / 1000) := by
-      grind
-    grind
-  · have hsq : rFromZRatio s ^ 2 = rFromZRatio s * rFromZRatio s := by
-      grind
-    rw [hsq]
-    have hmul := Rat.mul_lt_mul_of_pos_right hb.2 (by grind :
-      (0 : Rat) < rFromZRatio s)
-    have hmul2 : (329 : Rat) / 1000 * (329 / 1000)
-        > rFromZRatio s * (329 / 1000) := by
-      have := Rat.mul_lt_mul_of_pos_right hb.2 (by grind :
-        (0 : Rat) < 329 / 1000)
-      grind
-    have hnum : (329 : Rat) / 1000 * (329 / 1000) < 109 / 1000 := by
-      grind
-    grind
+/-- At density contrast 4.87, the pressure-balanced reflection amplitude is in (0.375, 0.377). -/
+theorem prediction_contrast_487 :
+    375 / 1000 < realRFromZRatio (Real.sqrt (487 / 100)) ∧
+      realRFromZRatio (Real.sqrt (487 / 100)) < 377 / 1000 := by
+  simpa only [one_mul] using
+    (reflection_interval (scale := 1) (lo := 2206 / 1000) (hi := 2207 / 1000)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [realRFromZRatio]) (by norm_num [realRFromZRatio]) :
+      375 / 1000 < realRFromZRatio (1 * Real.sqrt (487 / 100)) ∧
+        realRFromZRatio (1 * Real.sqrt (487 / 100)) < 377 / 1000)
 
-/-- A3667 cold front, temperature-corrected: contrast 3.9,
-    temperature ratio 4.1/7.7, bounce between 0.479 and 0.481.
-    Predicted, not measured. -/
-theorem prediction_a3667 (q : Rat) (hq : 0 < q)
-    (h : q ^ 2 = 41 / 77) :
-    479 / 1000 < rFromZRatio (zRatioTemp (39 / 10) q)
-      ∧ rFromZRatio (zRatioTemp (39 / 10) q) < 481 / 1000 := by
-  have h1 : 729 / 1000 < q :=
-    lt_of_sq_lt _ _ (by grind) hq (by rw [h]; grind)
-  have h2 : q < 731 / 1000 :=
-    lt_of_lt_sq _ _ (by grind) (by grind) (by rw [h]; grind)
-  have hb := r_temp_bounds (39/10) q (729/1000) (731/1000) (by grind) hq
-    (by grind) h1 h2
-  constructor
-  · have he : rFromZRatio (39 / 10 * (729 / 1000))
-        = 18431 / 38431 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (479 : Rat) / 1000 < 18431 / 38431 := by grind
-    grind
-  · have he : rFromZRatio (39 / 10 * (731 / 1000))
-        = 18509 / 38509 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (18509 : Rat) / 38509 < 481 / 1000 := by grind
-    grind
+/-- At density contrast 9.86, the pressure-balanced reflection amplitude is in (0.516, 0.518). -/
+theorem prediction_contrast_986 :
+    516 / 1000 < realRFromZRatio (Real.sqrt (986 / 100)) ∧
+      realRFromZRatio (Real.sqrt (986 / 100)) < 518 / 1000 := by
+  simpa only [one_mul] using
+    (reflection_interval (scale := 1) (lo := 3140 / 1000) (hi := 3141 / 1000)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [realRFromZRatio]) (by norm_num [realRFromZRatio]) :
+      516 / 1000 < realRFromZRatio (1 * Real.sqrt (986 / 100)) ∧
+        realRFromZRatio (1 * Real.sqrt (986 / 100)) < 518 / 1000)
 
-/-- RXCJ0352 cold front, temperature-corrected: contrast 1.37,
-    temperature ratio 2.01/3.45, bounce between 0.021 and 0.023.
-    Near-matched impedances bounce weakly. Predicted, not measured. -/
-theorem prediction_rxcj0352 (q : Rat) (hq : 0 < q)
-    (h : q ^ 2 = 201 / 345) :
-    21 / 1000 < rFromZRatio (zRatioTemp (137 / 100) q)
-      ∧ rFromZRatio (zRatioTemp (137 / 100) q) < 23 / 1000 := by
-  have h1 : 763 / 1000 < q :=
-    lt_of_sq_lt _ _ (by grind) hq (by rw [h]; grind)
-  have h2 : q < 764 / 1000 :=
-    lt_of_lt_sq _ _ (by grind) (by grind) (by rw [h]; grind)
-  have hb := r_temp_bounds (137/100) q (763/1000) (764/1000) (by grind) hq
-    (by grind) h1 h2
-  constructor
-  · have he : rFromZRatio (137 / 100 * (763 / 1000))
-        = 4531 / 204531 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (21 : Rat) / 1000 < 4531 / 204531 := by grind
-    grind
-  · have he : rFromZRatio (137 / 100 * (764 / 1000))
-        = 4668 / 204668 := by
-      unfold rFromZRatio; grind
-    rw [he] at hb
-    have : (4668 : Rat) / 204668 < 23 / 1000 := by grind
-    grind
+/-- At density contrast 12.50, the pressure-balanced reflection amplitude is in (0.558, 0.560). -/
+theorem prediction_contrast_1250 :
+    558 / 1000 < realRFromZRatio (Real.sqrt (25 / 2)) ∧
+      realRFromZRatio (Real.sqrt (25 / 2)) < 560 / 1000 := by
+  simpa only [one_mul] using
+    (reflection_interval (scale := 1) (lo := 3535 / 1000) (hi := 3536 / 1000)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [realRFromZRatio]) (by norm_num [realRFromZRatio]) :
+      558 / 1000 < realRFromZRatio (1 * Real.sqrt (25 / 2)) ∧
+        realRFromZRatio (1 * Real.sqrt (25 / 2)) < 560 / 1000)
+
+/-- In the pressure-balanced model, contrast 3.90 reflects more strongly than contrast 1.90. -/
+theorem prediction_ordering :
+    realRFromZRatio (Real.sqrt (19 / 10)) < realRFromZRatio (Real.sqrt (39 / 10)) :=
+  prediction_contrast_190.2.trans <|
+    (by norm_num : (160 : ℝ) / 1000 < 327 / 1000).trans prediction_contrast_390.1
+
+/-- At contrast 3.90, the pressure-balanced model gives reflected energy in (0.106, 0.109). -/
+theorem prediction_energy_390 :
+    106 / 1000 < realRFromZRatio (Real.sqrt (39 / 10)) ^ 2 ∧
+      realRFromZRatio (Real.sqrt (39 / 10)) ^ 2 < 109 / 1000 := by
+  have h := prediction_contrast_390
+  have hnonneg : 0 ≤ realRFromZRatio (Real.sqrt (39 / 10)) := by linarith [h.1]
+  exact ⟨(by norm_num : (106 : ℝ) / 1000 < (327 / 1000) ^ 2).trans
+    ((sq_lt_sq₀ (by norm_num) hnonneg).2 h.1),
+    ((sq_lt_sq₀ hnonneg (by norm_num)).2 h.2).trans
+      (by norm_num : ((329 : ℝ) / 1000) ^ 2 < 109 / 1000)⟩
+
+/-- With contrast 3.90 and temperature ratio 4.1/7.7, the A3667 model amplitude is in
+(0.479, 0.481). -/
+theorem prediction_a3667 :
+    479 / 1000 < realRFromZRatio ((39 / 10) * Real.sqrt (41 / 77)) ∧
+      realRFromZRatio ((39 / 10) * Real.sqrt (41 / 77)) < 481 / 1000 :=
+  reflection_interval (lo := 729 / 1000) (hi := 731 / 1000)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [realRFromZRatio]) (by norm_num [realRFromZRatio])
+
+/-- With contrast 1.37 and temperature ratio 2.01/3.45, the RXCJ0352 model amplitude is in
+(0.021, 0.023). -/
+theorem prediction_rxcj0352 :
+    21 / 1000 < realRFromZRatio ((137 / 100) * Real.sqrt (201 / 345)) ∧
+      realRFromZRatio ((137 / 100) * Real.sqrt (201 / 345)) < 23 / 1000 :=
+  reflection_interval (lo := 763 / 1000) (hi := 764 / 1000)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [realRFromZRatio]) (by norm_num [realRFromZRatio])
 
 end
-
 end LeanPool.BounceInterface

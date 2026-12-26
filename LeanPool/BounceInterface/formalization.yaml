@@ -1,107 +1,102 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-
-version: "v0.4"
-
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
 project:
-  name: "Sharp-interface bounce coefficient, energy, bounds, and lattice flux balance"
-  description: >-
-    Exact rational formalization of a declared sharp-interface bounce model, its bounds, prepared C19 sector, and declared cold-front scenarios.
-  authors: ["Joseph Bolle"]
-  responsible_maintainers: ["Joseph Bolle"]
-  license: "Apache-2.0"
-
-sources:
-  - title: "Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests"
-    authors: ["Joseph Bolle"]
-    id: "https://doi.org/10.5281/zenodo.25661461"
-    type: "paper"
-    relationship: "formalizes"
-    note: >-
-      Candidate-model gate record. Declared inputs and scope fences in
-      the project card are part of the formalization claim.
-
+  name: Sharp-interface bounce coefficient, energy, bounds, and lattice flux balance
+  description: The declared pressure and flow matching law has a unique rational solution with reflection
+    coefficient (z2 - z1) / (z2 + z1). The project proves energy-flux conservation, the sign on swapping
+    the impedances, zero-thickness slab cancellation, and sensitivity and interval bounds. A separate
+    finite-chain model proves telescoping flux balance and applies the same declared matching law at
+    a single bond. The C19 calculations use an explicitly stated stiffness and background preparation.
+    The interval predictions use the real positive square roots of the declared density or temperature
+    ratios and the sharp-interface law. The A3667 intervals use central estimates for those inputs and
+    describe model amplitudes. For a compensated prepared step, board inversion recovers its density
+    ratio under the stated square-root hypothesis. The A3667 and RXCJ0352 scenario endpoints give the
+    recorded sign results.
+  authors:
+  - Joseph Bolle
+  license: Apache-2.0
+  responsible_maintainers:
+  - Joseph Bolle
 classification:
-  msc2020: ["81Q05", "35P25"]
-
+  msc2020:
+  - 81Q05
+  - 35P25
+sources:
+- title: 'Density-Gradient and Bounce Gate Tests, Planet Y and AGC 322753 Stress Tests: Support Record
+    2026-12-26'
+  authors:
+  - Joseph Bolle
+  id: https://doi.org/10.5281/zenodo.25661461
+  type: paper
+  relationship: formalizes
+  note: Candidate-model support record for the interface and cold-front scenarios.
+- title: Bounce, formalized
+  id: https://github.com/malahydeal/superfluid-bubble-python-tests/blob/54472908ea1ccf9c5faa7fa5bf71116caa650c51/Bounce.lean
+  authors:
+  - Joseph Bolle
+  relationship: formalizes
+  note: Original rational bounce formulas and examples. The new interval results use real square roots.
+- title: C19Core V3.7 reference action
+  id: https://github.com/gpartin/C19Core/blob/14711c3904b3a9873006500998722fcddb1aa59a/C19Core/Compatibility/V37.lean#L21-L120
+  authors:
+  - G. D. Partin
+  relationship: other
+  note: Reference for the declared wedge interaction, face and edge weights, and potential.
+- title: A Moving Cold Front in the Intergalactic Medium of A3667
+  id: https://doi.org/10.1086/320078
+  authors:
+  - A. Vikhlinin
+  - M. Markevitch
+  - S. S. Murray
+  relationship: other
+  note: Central estimates of density contrast 3.9 and temperatures 4.1 and 7.7 keV.
+related_formalizations:
+- name: malahydeal/superfluid-bubble-python-tests
+  id: https://github.com/malahydeal/superfluid-bubble-python-tests/blob/54472908ea1ccf9c5faa7fa5bf71116caa650c51/Bounce.lean
+  relationship: adapts
+  note: 'Source revision recorded on import: 54472908ea1ccf9c5faa7fa5bf71116caa650c51.'
 status:
-  scope: >-
-    Main results are exactly the card main_declarations. Prepared-background existence and stability in full C19 dynamics, observational error bars, and measured bounce are not claimed.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - declaration: "LeanPool.BounceInterface.matching_unique"
-      file: "LeanPool/BounceInterface/Interface.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.energy_conservation"
-      file: "LeanPool/BounceInterface/Interface.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.reflect_swap"
-      file: "LeanPool/BounceInterface/Interface.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.slab_zero_thickness"
-      file: "LeanPool/BounceInterface/Slab.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.series_energy_conservation"
-      file: "LeanPool/BounceInterface/Slab.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.rFromZRatio_lipschitz"
-      file: "LeanPool/BounceInterface/Bounds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.telescoping"
-      file: "LeanPool/BounceInterface/Lattice.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.step_bounce_eq_reflect"
-      file: "LeanPool/BounceInterface/Lattice.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.prediction_contrast_390"
-      file: "LeanPool/BounceInterface/Predictions.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.prediction_a3667"
-      file: "LeanPool/BounceInterface/Predictions.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.PreparedStep.board"
-      file: "LeanPool/BounceInterface/C19.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.a3667_sign_stable"
-      file: "LeanPool/BounceInterface/ColdFront.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-    - declaration: "LeanPool.BounceInterface.rxcj0352_sign_not_determined"
-      file: "LeanPool/BounceInterface/ColdFront.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-
+  - declaration: LeanPool.BounceInterface.matching_unique
+    file: LeanPool/BounceInterface/Interface.lean
+  - declaration: LeanPool.BounceInterface.energy_conservation
+    file: LeanPool/BounceInterface/Interface.lean
+  - declaration: LeanPool.BounceInterface.reflect_swap
+    file: LeanPool/BounceInterface/Interface.lean
+  - declaration: LeanPool.BounceInterface.slab_zero_thickness
+    file: LeanPool/BounceInterface/Slab.lean
+  - declaration: LeanPool.BounceInterface.series_energy_conservation
+    file: LeanPool/BounceInterface/Slab.lean
+  - declaration: LeanPool.BounceInterface.rFromZRatio_lipschitz
+    file: LeanPool/BounceInterface/Bounds.lean
+  - declaration: LeanPool.BounceInterface.telescoping
+    file: LeanPool/BounceInterface/Lattice.lean
+  - declaration: LeanPool.BounceInterface.step_bounce_eq_reflect
+    file: LeanPool/BounceInterface/Lattice.lean
+  - declaration: LeanPool.BounceInterface.prediction_contrast_390
+    file: LeanPool/BounceInterface/Predictions.lean
+  - declaration: LeanPool.BounceInterface.prediction_a3667
+    file: LeanPool/BounceInterface/Predictions.lean
+  - declaration: LeanPool.BounceInterface.PreparedStep.board
+    file: LeanPool/BounceInterface/C19.lean
+  - declaration: LeanPool.BounceInterface.a3667_sign_stable
+    file: LeanPool/BounceInterface/ColdFront.lean
+  - declaration: LeanPool.BounceInterface.rxcj0352_sign_not_determined
+    file: LeanPool/BounceInterface/ColdFront.lean
+  scope: Sharp-interface matching, finite-chain flux identities, conditional C19 preparation, and amplitudes
+    for declared contrasts and temperature ratios. The scenario intervals evaluate model inputs.
 automation:
   methods:
-    - method: "manual"
-      tool_setup: >-
-        Joseph Bolle directed the research and selected the model.
-    - method: "agent"
-      tool_setup: >-
-        AI assisted with the Lean formalization, audit, and LeanPool port.
-  notes: >-
-    Mixed provenance. Joseph Bolle is responsible for the submission.
-
-fidelity:
-  divergences: >-
-    All physical inputs are declared model assumptions. Cold-front numbers are scenario endpoints, not observations.
-
+  - method: manual
+    tool_setup: Joseph Bolle directed the research and selected the model.
+  - method: agent
+    tool_setup: AI assisted with the Lean formalization, audit, and LeanPool port.
+  notes: Joseph Bolle credits himself with the original bounce algebra and reports AI assistance with
+    the Lean formalization, audit, and port. AI assistance also produced the revised comparison statements
+    and real-root proofs.
 review:
-  status: "agent-reviewed"
-  notes: >-
-    Challenge statements restate the main declarations with their exact
-    binders and hypotheses. Submission differs from Challenge only in
-    proof terms. Pool-toolchain and linter checks remain for the pool
-    checkout if not run locally.
+  status: agent-reviewed
+  notes: The card declarations have byte-matched Challenge and Submission statements, with proof holes
+    replaced by the identifiers of the existing theorems.

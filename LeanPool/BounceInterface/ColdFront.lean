@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -56,7 +57,8 @@ theorem r_reciprocal {z : Rat} (hz : z ≠ 0) (hz1 : z + 1 ≠ 0) :
 theorem reflected_reciprocal {z : Rat} (hz : z ≠ 0)
     (hz1 : z + 1 ≠ 0) :
     reflected (rFromZRatio (1 / z)) = reflected (rFromZRatio z) := by
-  rw [r_reciprocal hz hz1]; simp [reflected] <;> grind
+  rw [r_reciprocal hz hz1]
+  simp [reflected]
 
 /-- Energy interval from positive bounce interval. -/
 theorem energy_interval_of_r_interval {r lo hi : Rat}
@@ -67,7 +69,7 @@ theorem energy_interval_of_r_interval {r lo hi : Rat}
   have hhi : 0 < hi := by grind
   have e1 : lo * lo < r * r := by
     by_cases hz : lo = 0
-    · rw [hz]; simp
+    · rw [hz, Rat.zero_mul]
       exact Rat.mul_pos hr hr
     · have hpos : 0 < lo := by grind
       have m1 := Rat.mul_lt_mul_of_pos_right h1 hpos
@@ -102,7 +104,7 @@ theorem coldfront_interval {c q clo chi qlo qhi : Rat}
       rFromZRatio a ≤ rFromZRatio b := by
     intro a b ha hab
     by_cases he : a = b
-    · rw [he]; exact Rat.le_refl
+    · rw [he]
     · have hlt : a < b := by grind
       have := rFromZRatio_mono a b ha hlt
       grind
@@ -161,7 +163,7 @@ theorem rxcj0352_scenario {c q : Rat}
     intro r hr1' hr2'
     by_cases hsign : 0 ≤ r
     · by_cases hz : r = 0
-      · simp [reflected, hz] <;> grind
+      · simp [reflected, hz]
       · have he := energy_interval_of_r_interval (r := r) (lo := 0)
           (hi := 10/100) (by grind) (by grind) hr2'
         simp [reflected] at he ⊢; grind

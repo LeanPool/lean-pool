@@ -1,4 +1,5 @@
 /-
+Copyright (c) 2026 Joseph Bolle. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Bolle
 -/
@@ -10,10 +11,10 @@ public import LeanPool.BounceInterface.Bounds
 /-!
 # C19 stiffness derivation for the bounce coefficient
 
-Paper gate first (see bounce-c19-derivation/README.md), then Lean.
-Claims only what is proved here, in exact rational algebra.
+The following declared inputs use G. D. Partin’s C19Core V3.7 reference action.
+https://github.com/gpartin/C19Core/blob/14711c3904b3a9873006500998722fcddb1aa59a/C19Core/Compatibility/V37.lean#L21-L120
 
-C19 input used (Greg Partin's action, as published): fields
+The fields
 `Psi, chi` are complex 3-vectors, `W = chi × Psi`,
 `Uarea = sum w |W_i - W_j|^2 / (2 * 361)`, face weight 2,
 edge weight 1, local term `S = |Psi|^2 + |chi|^2` multiplying
@@ -115,11 +116,14 @@ theorem div_le_div_of_nonneg_num (m n a b : Rat)
 /-- Rational 3-vector, the real slice of a C19 field component. -/
 @[expose] def Vec3 := Rat × Rat × Rat
 
+/-- Dot product of rational three-vectors. -/
 @[expose] def dot3 (a u : Vec3) : Rat :=
   a.1 * u.1 + a.2.1 * u.2.1 + a.2.2 * u.2.2
 
+/-- Squared norm of a rational three-vector. -/
 @[expose] def normSq3 (a : Vec3) : Rat := dot3 a a
 
+/-- Cross product of rational three-vectors. -/
 @[expose] def cross3 (a u : Vec3) : Vec3 :=
   (a.2.1 * u.2.2 - a.2.2 * u.2.1,
    a.2.2 * u.1 - a.1 * u.2.2,
@@ -179,8 +183,10 @@ theorem c19K_scaling (c rho : Rat) :
     c19K (c * rho) = c * c19K rho := by
   unfold c19K; grind
 
-/-- Equal densities give equal stiffness: the null case. -/
-theorem c19K_null (rho : Rat) : c19K rho = c19K rho := rfl
+/-- The stiffness agrees across the interface exactly when the densities agree. -/
+theorem c19K_null (rho1 rho2 : Rat) : c19K rho1 = c19K rho2 ↔ rho1 = rho2 := by
+  unfold c19K
+  grind
 
 /-! ## The S term: exact linearization and obstruction -/
 
@@ -215,10 +221,15 @@ theorem uncompensated_s_step (rho1 rho2 : Rat) :
     `S0 = rho + p`. Existence and stability in full C19 are
     open obligations, not fields of this structure. -/
 structure PreparedStep where
+  /-- Density on the incident side. -/
   rho1 : Rat
+  /-- Density on the transmitted side. -/
   rho2 : Rat
+  /-- Compensating matter population on the incident side. -/
   p1 : Rat
+  /-- Compensating matter population on the transmitted side. -/
   p2 : Rat
+  /-- Common local coefficient after compensation. -/
   s0 : Rat
   h1 : rho1 + p1 = s0
   h2 : rho2 + p2 = s0
