@@ -1,0 +1,49 @@
+slug: partial-match-circuits
+title: Signed depth-two circuits for partial match
+entry_module: LeanPool.PartialMatchCircuits
+authors:
+- Linh V. H. Le
+source:
+  title: Exact −1, 0, +1 linear circuits for partial match below the Fredman–Volper exponent
+  url: https://github.com/linh-math-proofs/ye-2612-05835-q1228
+  github_repo: linh-math-proofs/ye-2612-05835-q1228
+  commit: 07243e70a265d655c95c72769972d828f64d123e
+  announcement_url: https://github.com/linh-math-proofs/ye-2612-05835-q1228/commit/29242acc353727f5d7053949d41c36306676d0c6
+  announcement_date: '2026-12-08T03:57:45Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The pinned formalization manifest credits Gemini 4 Carbon and Gemini 4 Neon
+  for the substantive proof and Lean formalization under Linh V. H. Le’s direction.
+summary: Constructs depth-two factorizations of partial-match matrices with
+  integer coefficients in −1, 0, 1. The maximum degree gives the exact-integer circuit exponent bound
+  47/160, strictly below the Fredman–Volper covering exponent. The proof uses tensor products,
+  query slices, probabilistic covering, and a rational certificate for logarithmic inequalities.
+branch: theoretical-computer-science
+main_declarations:
+- Ye2612.exists_pm1_circuits_below_r0
+- Ye2612.theorem1_exponent_le
+- Ye2612.theorem1_question1228
+main_results:
+- declaration: Ye2612.exists_pm1_circuits_below_r0
+  informal: For positive multiples N of 2,000,000, there is a signed depth-two factorization
+    of the partial-match matrix of size parameter N with maximum degree bounded by a polynomial
+    in N times 2^(47N/160).
+  source_ref: Linh V. H. Le, RESEARCH_NOTE.pdf at the pinned source revision, Theorem 1.
+- declaration: Ye2612.theorem1_exponent_le
+  informal: The exact integer maximum-degree exponent of the partial-match matrix is at most 47/160.
+  source_ref: Linh V. H. Le, RESEARCH_NOTE.pdf at the pinned source revision, Theorem 1.
+- declaration: Ye2612.theorem1_question1228
+  informal: The exact integer maximum-degree exponent is strictly below the Fredman–Volper exponent.
+  source_ref: Linh V. H. Le, RESEARCH_NOTE.pdf at the pinned source revision, Theorem 1, answering
+    Lixi Ye’s arXiv:2612.05835v1, Question 12.28.
+tags:
+- circuit-complexity
+- partial-match
+- matrix-factorization
+- tensor-products
+msc:
+- 68Q06
+- 68Q17
+- 05D05
+- 15A23
