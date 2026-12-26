@@ -2832,7 +2832,7 @@ theorem integral_norm_Tlin_le_aux (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i)
         K * ((volume E).toReal / lam + lam * (eLpNorm (g : Rn n → ℂ) 2).toReal ^ 2) := by
     intro S
     have hgL2 : MemLp ((lam : ℂ) • (g : Rn n → ℂ)) 2 volume :=
-      (g.memLp 2 volume).const_smul (lam : ℂ)
+      (g.memLp 2 (by norm_num) volume).const_smul (lam : ℂ)
     have h := hK _ hgL2 N hN E hE hEfin σ hσ hσb S
     have hnorm : (eLpNorm ((lam : ℂ) • (g : Rn n → ℂ)) 2).toReal =
         lam * (eLpNorm (g : Rn n → ℂ) 2).toReal := by
@@ -7725,6 +7725,31 @@ theorem setLIntegral_le_sqrt_mul_sqrt {U : Set (Rn n)} {g : Rn n → ℝ≥0∞}
     _ = ∫⁻ x, g x ^ 2 := by simp_rw [ENNReal.rpow_two]
     _ ≤ _ := h2
 
+private theorem lintegral_enorm_twoTree_sum_sq (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i)
+    {r : Fin n → Fin 2} {i₀ : Fin n} (hr : r i₀ = 1) {m : Rn n → ℂ}
+    (hm : ClassM α (absA α + 1) m) {top : Tile n} {S : Finset (Tile n)}
+    (hS : ∀ P ∈ S, top.cω α ∈ P.semiHO α r) (c : Tile n → ℂ) :
+    ∫⁻ y, ‖∑ P ∈ S, c P * wavePsi α m (top.cω α) P y‖ₑ ^ 2 =
+      ENNReal.ofReal (∫ y, ‖∑ P ∈ S, c P * wavePsi α m (top.cω α) P y‖ ^ 2) := by
+  set H : Rn n → ℂ := fun y => ∑ P ∈ S, c P * wavePsi α m (top.cω α) P y
+  have hHint : Integrable H := integrable_finsetSum _ fun P hP =>
+    (integrable_wavePsi α hα hm P ⟨i₀, (far_of_mem_semiHO α hr P (hS P hP)).trans
+      (le_abs_self _)⟩).const_mul (c P)
+  obtain ⟨Cm, _, hmb⟩ := hm.bounded'
+  set B : ℝ := ∑ P ∈ S, ‖c P‖ * (((2 * π) ^ n)⁻¹ * (Cm * ∫ ξ, ‖fhat (wavePhi α P) ξ‖))
+  have hHB : ∀ y, ‖H y‖ ≤ B := fun y => (norm_sum_le _ _).trans (Finset.sum_le_sum fun P _ => by
+    rw [norm_mul]
+    exact mul_le_mul_of_nonneg_left (norm_wavePsi_le α hmb _ P y) (norm_nonneg _))
+  have hHsq : Integrable fun y => ‖H y‖ ^ 2 :=
+    (hHint.norm.const_mul B).mono' (hHint.norm.aestronglyMeasurable.pow 2)
+      (Filter.Eventually.of_forall fun y => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), sq]
+        exact mul_le_mul_of_nonneg_right (hHB y) (norm_nonneg _))
+  rw [ofReal_integral_eq_lintegral_ofReal hHsq
+    (Filter.Eventually.of_forall fun y => by positivity)]
+  refine lintegral_congr fun y => ?_
+  rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]
+
 /-- **The `2`-tree part of the tree estimate** (paper, §7.2, (7.10)–(7.18)): the far part
 `K₂` of a `2`-tree sum is bounded by `C‖m‖ ε μ |I_top|`, where `ε` bounds the energy
 (`∑_{P ∈ S} |c_P|² ≤ ε²|I_top|`) and `μ` the mass. -/
@@ -7772,27 +7797,9 @@ theorem K2_twoTree_le (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (hn : 0 < n
   have hHn : Measurable Hn := hHc.measurable.eNorm
   set M0 := G.maximal 0 Hn
   have hM0 : Measurable M0 := G.measurable_maximal 0 hHn
-  -- the `L²` bound for `H`
-  have hHint : Integrable H := integrable_finsetSum _ fun P hP =>
-    (integrable_wavePsi α hα hm' P ⟨i₀, (far_of_mem_semiHO α hr P (hS2 P hP)).trans
-      (le_abs_self _)⟩).const_mul (c P)
-  obtain ⟨Cm, hCm, hmb⟩ := hm.bounded'
-  set B : ℝ := ∑ P ∈ S, ‖c P‖ * (((2 * π) ^ n)⁻¹ * (Cm * ∫ ξ, ‖fhat (wavePhi α P) ξ‖))
-  have hHB : ∀ y, ‖H y‖ ≤ B := fun y => (norm_sum_le _ _).trans (Finset.sum_le_sum fun P _ => by
-    rw [norm_mul]
-    exact mul_le_mul_of_nonneg_left (norm_wavePsi_le α hmb _ P y) (norm_nonneg _))
-  have hHsq : Integrable fun y => ‖H y‖ ^ 2 :=
-    (hHint.norm.const_mul B).mono' (hHint.norm.aestronglyMeasurable.pow 2)
-      (Filter.Eventually.of_forall fun y => by
-        rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), sq]
-        exact mul_le_mul_of_nonneg_right (hHB y) (norm_nonneg _))
   have hL2 : ∫⁻ y, Hn y ^ 2 ≤ ENNReal.ofReal (CH * Nm ^ 2 * (ε ^ 2 * top.vol α)) := by
-    have heq : ∫⁻ y, Hn y ^ 2 = ENNReal.ofReal (∫ y, ‖H y‖ ^ 2) := by
-      rw [ofReal_integral_eq_lintegral_ofReal hHsq
-        (Filter.Eventually.of_forall fun y => by positivity)]
-      refine lintegral_congr fun y => ?_
-      simp only [Hn]
-      rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]
+    have heq : ∫⁻ y, Hn y ^ 2 = ENNReal.ofReal (∫ y, ‖H y‖ ^ 2) :=
+      lintegral_enorm_twoTree_sum_sq α hα hr hm' hS2 c
     rw [heq]
     refine ENNReal.ofReal_le_ofReal ((hHL2 m hm' top S hST' hS2 c).trans ?_)
     have h1 : (normM α (absA α + 1) m).toReal ^ 2 ≤ Nm ^ 2 :=

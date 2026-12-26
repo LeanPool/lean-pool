@@ -58,7 +58,7 @@ def expLat (ℓ : Fin n → ℤ) (x : Fin n → ℝ) : ℂ :=
 
 theorem mFourier_neg_coe (ℓ : Fin n → ℤ) (x : Fin n → ℝ) :
     mFourier (-ℓ) (fun i => (x i : UnitAddCircle)) = expLat ℓ x := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.neg_apply, fourier_coe_apply, expLat]
+  simp only [mFourier, ContinuousMap.coe_mk, Pi.neg_apply, AddCircle.fourier_coe_apply, expLat]
   rw [← Complex.exp_sum]
   congr 1
   rw [Finset.mul_sum, ← Finset.sum_neg_distrib]
@@ -83,7 +83,7 @@ theorem measurable_liftT (b : Fin n → ℝ) : Measurable (liftT b) := by
   have : liftT b = Subtype.val ∘ (measurableEquivPiIoc b) := by
     funext t; rfl
   rw [this]
-  exact measurable_subtype_coe.comp (measurableEquivPiIoc b).measurable
+  exact measurable_subtypeVal.comp (measurableEquivPiIoc b).measurable
 
 theorem measurableSet_boxIoc (b : Fin n → ℝ) : MeasurableSet (boxIoc b) := by
   have : boxIoc b = Set.pi Set.univ fun i => Set.Ioc (b i) (b i + 1) := by
@@ -1349,7 +1349,7 @@ theorem support_bounds (α : Fin n → ℕ) {r : Fin n → Fin 2} {ζ w : Rn n} 
   · intro i
     have hQi := hQ i
     simp only [PiLp.sub_apply, dil_apply] at hQi
-    have hri : ((r i : ℕ) : ℝ) ≤ 1 := by exact_mod_cast Nat.lt_succ_iff.mp (r i).2
+    have hri : ((r i : ℕ) : ℝ) ≤ 1 := by exact_mod_cast Nat.lt_succ_iff.mp (r i).isLt
     have hri0 : (0 : ℝ) ≤ ((r i : ℕ) : ℝ) := Nat.cast_nonneg _
     have hwi := hw i
     rw [abs_lt] at hwi
@@ -2222,7 +2222,7 @@ theorem gQ_support (r : Fin n → Fin 2) {y : Rn n} (hy : gQ r y ≠ 0) :
     have h1 := hQ i
     have h2 := abs_le.mp (hwb i)
     simp only [PiLp.sub_apply] at h1
-    have hri : ((r i : ℕ) : ℝ) ≤ 1 := by exact_mod_cast Nat.lt_succ_iff.mp (r i).2
+    have hri : ((r i : ℕ) : ℝ) ≤ 1 := by exact_mod_cast Nat.lt_succ_iff.mp (r i).isLt
     have hri0 : (0 : ℝ) ≤ ((r i : ℕ) : ℝ) := Nat.cast_nonneg _
     norm_num [b0] at h2
     rw [abs_le]
@@ -4282,7 +4282,7 @@ theorem anisotropic_carleson (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (hn 
   have hRHS : ENNReal.ofReal (C₀ * K + 1) * normM α ν₀ m * eLpNorm (f : ℝ^n → ℂ) 2 volume =
       ENNReal.ofReal ((C₀ * K + 1) * Nm * Ff) := by
     have hfin : eLpNorm (f : ℝ^n → ℂ) 2 volume ≠ ⊤ :=
-      (f.memLp 2 (μ := volume)).eLpNorm_ne_top
+      (f.memLp 2 (by norm_num) (μ := volume)).eLpNorm_ne_top
     rw [← ENNReal.ofReal_toReal (normM_lt_top α hα hmA).ne, ← ENNReal.ofReal_toReal hfin,
       ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
   rw [hRHS]

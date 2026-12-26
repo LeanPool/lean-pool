@@ -333,7 +333,8 @@ theorem partialFourier_weak :
     refine (hS (g j) t ht).trans (ENNReal.ofReal_le_ofReal ?_)
     refine pow_le_pow_left₀ (by positivity) (div_le_div_of_nonneg_right ?_ ht.le) 2
     refine mul_le_mul_of_nonneg_left ?_ hC
-    refine (toReal_eLpNorm_le_add hf ((g j).memLp 2 volume)).trans (add_le_add le_rfl ?_)
+    refine (toReal_eLpNorm_le_add hf ((g j).memLp 2 (by norm_num) volume)).trans
+      (add_le_add le_rfl ?_)
     exact ENNReal.toReal_le_of_le_ofReal (by positivity) (hg j)
   have hbnd : Tendsto bnd atTop (𝓝 (ENNReal.ofReal ((C * (eLpNorm f 2 volume).toReal / t) ^ 2)))
       := by
@@ -353,7 +354,7 @@ theorem partialFourier_weak :
       rw [tendsto_iff_norm_sub_tendsto_zero]
       refine squeeze_zero (fun j => norm_nonneg _) (fun j => ?_)
         ((tendsto_one_div_add_atTop_nhds_zero_nat.mul_const K.toReal).trans (by simp))
-      have h1 := enorm_partialFourierIntegral_sub_le ((g j).memLp 2 volume) hf hR x
+      have h1 := enorm_partialFourierIntegral_sub_le ((g j).memLp 2 (by norm_num) volume) hf hR x
       rw [← eLpNorm_neg, neg_sub] at h1
       have h2 : ‖partialFourierIntegral (g j) R x - partialFourierIntegral f R x‖ₑ ≤
           ENNReal.ofReal (1 / ((j : ℝ) + 1)) * K := h1.trans (mul_le_mul' (hg j) le_rfl)
@@ -400,7 +401,7 @@ theorem volume_bad_eq_zero {f : ℝ → ℂ} (hf : MemLp f 2 volume) {ε : ℝ} 
     intro δ hδ
     obtain ⟨g, hg⟩ := exists_schwartz_eLpNorm_sub_le hf hδ
     set h := f - (g : ℝ → ℂ)
-    have hh : MemLp h 2 volume := hf.sub (g.memLp 2 volume)
+    have hh : MemLp h 2 volume := hf.sub (g.memLp 2 (by norm_num) volume)
     have hsub : Bad ⊆ {x | ∃ R, 0 ≤ R ∧ ENNReal.ofReal (ε / 3) < ‖partialFourierIntegral h R x‖ₑ} ∪
         {x | ENNReal.ofReal (ε / 3) ≤ ‖h x‖ₑ} := by
       intro x hx
@@ -414,7 +415,7 @@ theorem volume_bad_eq_zero {f : ℝ → ℂ} (hf : MemLp f 2 volume) {ε : ℝ} 
         Filter.eventually_ge_atTop 0] with R hR hR0
       have e : partialFourierIntegral f R x - f x = partialFourierIntegral h R x +
           (partialFourierIntegral g R x - g x) - h x := by
-        rw [partialFourierIntegral_sub hf (g.memLp 2 volume) hR0]
+        rw [partialFourierIntegral_sub hf (g.memLp 2 (by norm_num) volume) hR0]
         simp only [h, Pi.sub_apply]; ring
       have n1 : ‖partialFourierIntegral h R x‖ ≤ ε / 3 := by
         have := h1 R hR0
@@ -523,14 +524,14 @@ theorem dirichletPer_mul_sin (N : ℕ) (z : ℝ) :
   have hw : w ≠ 0 := Complex.exp_ne_zero _
   have hk : ∀ k : ℤ, Complex.exp (2 * π * Complex.I * k * z) = w ^ (2 * k) := by
     intro k
-    rw [← Complex.exp_int_mul]; congr 1; push_cast; ring
+    rw [← Complex.exp_intCast_mul]; congr 1; push_cast; ring
   have hw1 : Complex.exp (↑(π * z) * Complex.I) = w := by simp only [w]; congr 1; push_cast; ring
   have hw2 : Complex.exp (-↑(π * z) * Complex.I) = w⁻¹ := by
     simp only [w]; rw [← Complex.exp_neg]; congr 1; push_cast; ring
   have hw3 : Complex.exp (↑((2 * N + 1) * π * z) * Complex.I) = w ^ (2 * (N : ℤ) + 1) := by
-    simp only [w]; rw [← Complex.exp_int_mul]; congr 1; push_cast; ring
+    simp only [w]; rw [← Complex.exp_intCast_mul]; congr 1; push_cast; ring
   have hw4 : Complex.exp (-↑((2 * N + 1) * π * z) * Complex.I) = w ^ (-(2 * (N : ℤ) + 1)) := by
-    simp only [w]; rw [← Complex.exp_int_mul]; congr 1; push_cast; ring
+    simp only [w]; rw [← Complex.exp_intCast_mul]; congr 1; push_cast; ring
   unfold dirichletPer
   simp_rw [hk]
   rw [Complex.ofReal_sin, Complex.ofReal_sin, Complex.sin, Complex.sin, hw1, hw2, hw3, hw4]
@@ -745,10 +746,10 @@ theorem memLp_rescale {f : ℝ → ℂ} (hf : MemLp f 2 (volume.restrict (Set.Ic
 
 /-- Mathlib's Fourier coefficients on `[0, 2π]` are those of the rescaled function. -/
 theorem fourierCoeffOn_eq_fourierCoeff1 (f : ℝ → ℂ) (n : ℤ) :
-    fourierCoeffOn Real.two_pi_pos f n = fourierCoeff1 (fun t => f (2 * π * t)) n := by
+    AddCircle.fourierCoeffOn Real.two_pi_pos f n = fourierCoeff1 (fun t => f (2 * π * t)) n := by
   have hπ : (2 * π : ℝ) ≠ 0 := by positivity
   have hπC : (2 * π : ℂ) ≠ 0 := by exact_mod_cast hπ
-  rw [fourierCoeffOn_eq_integral]
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   unfold fourierCoeff1
   have h1 : (∫ y in (0 : ℝ)..1, Complex.exp (-(2 * π * Complex.I * n * y)) * f (2 * π * y)) =
       ∫ y in (0 : ℝ)..1,
@@ -756,7 +757,7 @@ theorem fourierCoeffOn_eq_fourierCoeff1 (f : ℝ → ℂ) (n : ℤ) :
     congr 1; funext y; simp only; congr 2; push_cast; ring
   rw [h1, intervalIntegral.integral_comp_mul_left
     (f := fun u : ℝ => Complex.exp (-(Complex.I * n * u)) * f u) hπ, mul_zero, mul_one, sub_zero]
-  simp_rw [fourier_coe_apply, smul_eq_mul]
+  simp_rw [AddCircle.fourier_coe_apply, smul_eq_mul]
   rw [Complex.real_smul, Complex.real_smul]
   congr 1
   · push_cast; ring
@@ -764,12 +765,12 @@ theorem fourierCoeffOn_eq_fourierCoeff1 (f : ℝ → ℂ) (n : ℤ) :
 
 theorem fourierPartialSum_eq_fourierPartialSum1 (f : ℝ → ℂ) (N : ℕ) (x : ℝ) :
     ∑ n ∈ Finset.Icc (-(N : ℤ)) N,
-        fourierCoeffOn Real.two_pi_pos f n * fourier n (x : AddCircle (2 * π)) =
+        AddCircle.fourierCoeffOn Real.two_pi_pos f n * AddCircle.fourier n (x : AddCircle (2 * π)) =
       fourierPartialSum1 (fun t => f (2 * π * t)) N ((2 * π)⁻¹ * x) := by
   have hπC : (2 * π : ℂ) ≠ 0 := by exact_mod_cast (by positivity : (2 * π : ℝ) ≠ 0)
   unfold fourierPartialSum1
   refine Finset.sum_congr rfl fun n _ => ?_
-  rw [fourierCoeffOn_eq_fourierCoeff1, fourier_coe_apply]
+  rw [fourierCoeffOn_eq_fourierCoeff1, AddCircle.fourier_coe_apply]
   congr 2
   push_cast
   field_simp
@@ -779,7 +780,8 @@ that is square integrable on `[0, 2π)` converges to it almost everywhere. -/
 theorem classical_carleson (f : ℝ → ℂ) (hper : Function.Periodic f (2 * π))
     (hf : MemLp f 2 (volume.restrict (Set.Ico 0 (2 * π)))) :
     ∀ᵐ x : ℝ, Tendsto (fun N : ℕ => ∑ n ∈ Finset.Icc (-(N : ℤ)) N,
-      fourierCoeffOn Real.two_pi_pos f n * fourier n (x : AddCircle (2 * π))) atTop (𝓝 (f x)) := by
+      AddCircle.fourierCoeffOn Real.two_pi_pos f n * AddCircle.fourier n (x : AddCircle (2 * π)))
+      atTop (𝓝 (f x)) := by
   have hπ : (2 * π : ℝ) ≠ 0 := by positivity
   set g : ℝ → ℂ := fun t => f (2 * π * t)
   have hgper : Function.Periodic g 1 := fun t => by
@@ -787,7 +789,8 @@ theorem classical_carleson (f : ℝ → ℂ) (hper : Function.Periodic f (2 * π
   have h := carleson_fourierSeries hgper (memLp_rescale hf)
   rw [ae_iff] at h ⊢
   have hset : {x : ℝ | ¬ Tendsto (fun N : ℕ => ∑ n ∈ Finset.Icc (-(N : ℤ)) N,
-      fourierCoeffOn Real.two_pi_pos f n * fourier n (x : AddCircle (2 * π))) atTop (𝓝 (f x))} =
+      AddCircle.fourierCoeffOn Real.two_pi_pos f n * AddCircle.fourier n (x : AddCircle (2 * π)))
+      atTop (𝓝 (f x))} =
       (fun x => (2 * π)⁻¹ * x) ⁻¹'
         {t | ¬ Tendsto (fun N => fourierPartialSum1 g N t) atTop (𝓝 (g t))} := by
     ext x
