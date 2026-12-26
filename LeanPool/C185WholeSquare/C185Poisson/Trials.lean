@@ -50,7 +50,7 @@ private theorem ordered_expansion (n : ℕ) (p : ι → ℝ) (k : ι → ℕ) :
     FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply, trials, hist]
   apply sum_congr rfl
   intro w _
-  congr 1
+  simp [eq_comm]
 
 private theorem index_sum (k : ι → ℕ) : ∑ i, k i • inc (some i) = k := by
   classical
@@ -76,11 +76,14 @@ private theorem degree_expansion (n : ℕ) (p : ι → ℝ) (k : ι → ℕ) :
     by_cases hj : total k = j
     · rw [ite_eq_left hj, sum_eq_single k]
       · simp; ring
-      · intro b hb hne; simp [hne]
+      · intro b hb hne
+        have hne' : k ≠ b := Ne.symm hne
+        simp [hne']
       · exact fun h => (h ((hx _).mpr hj)).elim
     · rw [ite_eq_right hj]; apply sum_eq_zero; intro x hx'
       have : x ≠ k := by rintro rfl; exact hj ((hx _).mp hx')
-      simp [this]
+      have hne : k ≠ x := Ne.symm this
+      simp [hne]
   simp_rw [hpoly]
   by_cases hk : total k ≤ n
   · rw [sum_eq_single (total k)]
