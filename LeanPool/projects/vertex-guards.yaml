@@ -31,7 +31,10 @@ main_declarations:
 main_results:
 - declaration: VertexGuards.art_gallery_corner_guards
   informal: At most floor((n + h) / 3) corners see every point of a planar region bounded by h + 1 disjoint simple polygons with n corners in total.
-  source_ref: Theorem 1.2 of the upstream preprint and Conjecture 5.1 in O'Rourke, Art Gallery Theorems and Algorithms (1987).
+  source_ref: >-
+    Section 12 of the upstream preprint states the full result, including disconnected regions.
+    The connected case is Theorem 1.2 of the preprint and Conjecture 5.1 in O'Rourke's
+    Art Gallery Theorems and Algorithms (1987).
 tags:
 - art-gallery
 - triangulation

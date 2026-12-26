@@ -16,10 +16,13 @@ public import Mathlib.Data.ZMod.Basic
 `n` corners altogether. Then there are at most `(n + h) / 3` (rounded down) of these corners that
 together see all of `P`.*
 
-For a connected `P` this is Theorem 1.2. This file contains all definitions that are
-needed to read the statement `MainStatement`; they are the same as in `Challenge.lean`. No inside or
-outside of a polygon has to be defined: the region is given as a set, and the polygons are its
-boundary. The files in `Plane` say "corner" where the paper says "vertex". -/
+Section 12 of the preprint states the result for possibly disconnected `P`. For connected `P`,
+it is Theorem 1.2. This file contains the definitions used in `MainStatement` and `Challenge.lean`.
+The region is given as a set, and the polygons specify its boundary.
+
+The definitions of `Polygon` and `IsRegion` adapt `Rooms/Statement.lean` from Nicholas
+Amirsoleimani's Apache-2.0 formalization of Shermer's conjecture for orthogonal polygons,
+at revision `ef2b274f337d26cc9b72b147fbf4c7d1db659dc2`. -/
 
 @[expose] public section
 

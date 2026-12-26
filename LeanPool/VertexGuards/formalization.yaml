@@ -18,21 +18,35 @@ classification:
   - 52C99
 sources:
 - title: A proof of the vertex guard conjecture for polygons with holes
-  id: https://github.com/Nicholas-Amirsoleimani/vertex-guards-polygons-holes/blob/f9619577534250efdbdac4a1595fa37d89769589/paper/main.pdf
+  authors:
+  - Nicholas Amirsoleimani
+  id: https://github.com/Nicholas-Amirsoleimani/vertex-guards-polygons-holes/blob/f9619577534250efdbdac4a1595fa37d89769589/paper/main.pdf#page=42
   relationship: formalizes
-  note: Theorem 1.2, the vertex-guard bound for disjoint polygonal boundaries.
+  note: >-
+    Section 12 states the formal result for regions with h + 1 boundary polygons, including
+    disconnected regions. Theorem 1.2 is the connected case, where h counts the holes.
   type: paper
 - title: Art Gallery Theorems and Algorithms
   authors:
   - Joseph O'Rourke
+  id: https://www.science.smith.edu/~jorourke/books/ArtGalleryTheorems/Art_Gallery_Chapter_5.pdf#page=16
   type: book
   location: Oxford University Press (1987), Conjecture 5.1
   relationship: background
+  note: Conjecture 5.1 concerns the connected case.
 related_formalizations:
 - name: Nicholas-Amirsoleimani/vertex-guards-polygons-holes
   id: https://github.com/Nicholas-Amirsoleimani/vertex-guards-polygons-holes/tree/f9619577534250efdbdac4a1595fa37d89769589
   relationship: adapts
   note: 'Source revision recorded on import: f9619577534250efdbdac4a1595fa37d89769589.'
+- name: A proof of Shermer's conjecture for orthogonal polygons with holes
+  id: https://github.com/Nicholas-Amirsoleimani/shermer-conjecture-orthogonal/tree/ef2b274f337d26cc9b72b147fbf4c7d1db659dc2
+  relationship: adapts
+  note: >-
+    Nicholas Amirsoleimani's Apache-2.0 formalization supplies the Polygon and IsRegion definitions
+    adapted from Rooms/Statement.lean and the signed area and triangle crossing lemmas from
+    Rooms/Tile.lean, including tri_aux, tri_aux', and tri_cr. The adaptations are in
+    Plane/Statement.lean and Plane/Tri.lean.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
