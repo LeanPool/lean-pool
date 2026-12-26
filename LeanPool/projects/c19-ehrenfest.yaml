@@ -1,9 +1,10 @@
 slug: c19-ehrenfest
 title: Free-packet Ehrenfest dynamics on the C19 lattice
-summary: The native centered action tangent evolves normalized transverse packets
-  on the infinite C19 lattice. The site-weighted intensity center has exact affine
-  drift, the bond phase-current momentum is conserved, and a quantitative long-wave
-  bound recovers the free Ehrenfest law.
+summary: For continuous transverse packet spectra on the infinite C19 lattice,
+  the native centered update gives exact affine centroid motion and conserved bond
+  momentum under strict full-torus step stability. The position law requires a
+  continuous derivative along the selected coordinate. An explicit band-and-step
+  error bound quantifies the long-wave Ehrenfest limit.
 branch: mathematical physics
 entry_module: LeanPool.C19Ehrenfest
 authors:
@@ -26,14 +27,20 @@ main_declarations:
 - EhrenfestChallenge.continuum_displacement_bound
 main_results:
 - declaration: EhrenfestChallenge.lattice_motion
-  informal: The actual infinite-lattice position moment of a free positive-frequency
-    transverse packet is affine in integer time, with the rate derived from the centered
-    characteristic root.
+  informal: For a positive step whose squared size times the mode energy is
+    strictly below four at every point of the torus, the position moment is
+    affine in the time index, with rate derived from the centered characteristic
+    root. The continuous packet spectrum has a continuous derivative along the
+    selected coordinate.
 - declaration: EhrenfestChallenge.lattice_momentum_conserved
-  informal: The calibrated mean bond momentum of the same evolving packet is conserved.
+  informal: For a continuous packet spectrum and a positive step with strict
+    stability on the whole torus, the calibrated mean bond momentum is conserved.
 - declaration: EhrenfestChallenge.continuum_displacement_bound
-  informal: An explicit time-and-band error controls the difference between native
-    displacement and the free Schrödinger momentum law for one packet.
+  informal: For a positive step at most 1/25 and a nonnegative band radius,
+    an explicit bound controls the difference between the native displacement
+    and the free Schrödinger momentum prediction. The continuous spectrum has
+    a continuous derivative along the selected coordinate, positive spectral
+    weight, and coordinatewise band support.
 tags:
 - mathematical-physics
 - lattice-waves

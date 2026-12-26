@@ -1,10 +1,11 @@
 version: v0.4
 project:
   name: Free-packet Ehrenfest dynamics on the C19 lattice
-  description: The native centered action tangent evolves normalized transverse packets
-    on the infinite C19 lattice. The site-weighted intensity center has exact affine
-    drift, the bond phase-current momentum is conserved, and a quantitative long-wave
-    bound recovers the free Ehrenfest law.
+  description: For continuous transverse packet spectra on the infinite C19 lattice,
+    the native centered update gives exact affine centroid motion and conserved bond
+    momentum under strict full-torus step stability. The position law requires a
+    continuous derivative along the selected coordinate. An explicit band-and-step
+    error bound quantifies the long-wave Ehrenfest limit.
   authors:
   - G. D. Partin
   license: MIT

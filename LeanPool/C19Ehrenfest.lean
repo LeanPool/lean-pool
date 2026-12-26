@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Ehrenfest.OccupiedMotion
+public import LeanPool.C19Ehrenfest.Statements
 
 /-!
 # Free-packet Ehrenfest dynamics on the C19 lattice
