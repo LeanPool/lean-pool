@@ -8,19 +8,10 @@ module -- shake: keep-all --deprecated_module: ignore
 -- Generated project imports; run `lake exe mk_all`.
 
 public import LeanPool.BounceInterface.Basic
-
-public import LeanPool.BounceInterface.Interface
-
-public import LeanPool.BounceInterface.Slab
-
 public import LeanPool.BounceInterface.Bounds
-
-public import LeanPool.BounceInterface.Lattice
-
-public import LeanPool.BounceInterface.Predictions
-
-public import LeanPool.BounceInterface.Submission
-
 public import LeanPool.BounceInterface.C19
-
 public import LeanPool.BounceInterface.ColdFront
+public import LeanPool.BounceInterface.Interface
+public import LeanPool.BounceInterface.Lattice
+public import LeanPool.BounceInterface.Predictions
+public import LeanPool.BounceInterface.Slab
