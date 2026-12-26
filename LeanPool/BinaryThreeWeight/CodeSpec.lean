@@ -29,6 +29,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 module
 
 public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.InformationTheory.Hamming
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.Perm.Basic
@@ -47,9 +48,8 @@ abbrev Word := Position → ZMod 2
 /-- A binary linear subspace of the word space. -/
 abbrev Code := Submodule (ZMod 2) Word
 
-open scoped Classical in
-/-- The Hamming weight, counted as the number of nonzero coordinates. -/
-def weight (x : Word) : ℕ := (Finset.univ.filter fun i => x i ≠ 0).card
+/-- The Hamming weight of a length-48 codeword. -/
+def weight (x : Word) : ℕ := hammingNorm x
 
 open scoped Classical in
 /-- Each coordinate occurs in the support of at least one codeword. -/

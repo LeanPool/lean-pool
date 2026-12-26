@@ -55,7 +55,7 @@ theorem all_identified (n : Template) : identified n := by
 
 /-- The given sign has an affine representative with index 0, 1, 4 or 5. -/
 def FourCovered (g : V → ℤ) : Prop :=
-  ∃ (i : Fin 8) (e : Unrestricted.Change) (a : V), topFour i ∧
+  ∃ (i : Fin 8) (e : Unrestricted.Change) (a : V), i ∈ catalog ∧
     ∀ x, g (e (x+a)) = representative i x
 
 theorem four_of_chart {g : V → ℤ} {n : Template}

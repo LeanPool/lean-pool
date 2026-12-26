@@ -29,6 +29,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 module
 
 public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.InformationTheory.Hamming
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Data.Fintype.Pi
 
@@ -44,14 +45,14 @@ abbrev Word (n : ℕ) := Fin n → ZMod 2
 /-- Binary linear subspaces of the word space of length n. -/
 abbrev Code (n : ℕ) := Submodule (ZMod 2) (Word n)
 /-- The number of nonzero coordinates of a binary word. -/
-def wt {n : ℕ} (x : Word n) := (univ.filter fun i => x i ≠ 0).card
+def wt {n : ℕ} (x : Word n) := hammingNorm x
 
 private theorem complement {n : ℕ} (x : Word n) : wt x + wt (x + 1) = n := by
   have bit : ∀ a : ZMod 2, a + 1 ≠ 0 ↔ ¬ a ≠ 0 := by decide
   have hf : (univ.filter fun i => (x + 1) i ≠ 0) = univ.filter fun i => ¬ x i ≠ 0 := by
     ext i
     simp only [mem_filter, mem_univ, true_and, Pi.add_apply, Pi.one_apply, bit]
-  simpa only [wt, hf, card_univ, Fintype.card_fin] using
+  simpa only [wt, hammingNorm, hf, card_univ, Fintype.card_fin] using
     (card_filter_add_card_filter_not (s := univ) (fun i => x i ≠ 0))
 
 end LeanPool.BinaryThreeWeight.AdjoinOnes

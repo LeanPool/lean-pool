@@ -44,7 +44,7 @@ def map0 (z : Chart) : V :=
     z.1.1.1, z.2.1 + z.2.2.1, z.1.2.2.2, z.1.2.1]
 
 theorem identified0 : identified (.inl 0) := by
-  refine identify _ 1 ![1,1,0,0,1,1,1,1,1] (by unfold topFour; decide) map0 ?_ ?_ ?_
+  refine identify _ 1 ![1,1,0,0,1,1,1,1,1] (by decide) map0 ?_ ?_ ?_
   · intro x y
     funext t
     fin_cases t <;> simp [map0]

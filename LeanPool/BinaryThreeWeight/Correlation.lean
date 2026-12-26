@@ -102,6 +102,26 @@ theorem ac_sum (g : G → ℤ) : ∑ u, ac g u = (∑ x, g x)^2 := by
   simp only [← mul_sum, shift, ← sum_mul]
 
 open scoped Classical in
+theorem IsSign.ac_at_zero {g : G → ℤ} (sign : IsSign g) :
+    ac g 0 = Fintype.card G := by
+  have one (x : G) : diff g 0 x = 1 := by
+    rcases sign x with value | value <;> simp [diff, value]
+  simp [ac, one]
+
+open scoped Classical in
+/-- Bound autocorrelation below using only the sum of the sign function. -/
+theorem IsSign.ac_lower {g : G → ℤ} (sign : IsSign g) (u : G) :
+    -(Fintype.card G : ℤ) - 2 * (∑ x, g x) ≤ ac g u := by
+  have pointwise (x : G) : -1 - g x - g (x + u) ≤ diff g u x := by
+    rcases sign x with first | first <;> rcases sign (x + u) with second | second <;>
+      rw [diff, first, second] <;> decide
+  have bound := sum_le_sum (s := univ) fun x _ => pointwise x
+  have shift : ∑ x, g (x + u) = ∑ x, g x := Equiv.sum_comp (Equiv.addRight u) _
+  rw [sum_sub_distrib, sum_sub_distrib, shift, sum_const, card_univ, nsmul_eq_mul] at bound
+  unfold ac
+  omega
+
+open scoped Classical in
 theorem IsQuad.ac_dvd {g : G → ℤ} (h : IsQuad g) (u : G) :
     (Fintype.card G : ℤ) ∣ ac g u := by
   obtain ⟨χ,s,add,e⟩ := h u
@@ -136,10 +156,29 @@ theorem IsQuad.small {g : G → ℤ} (h : IsQuad g) (s : IsSign g) (u : G) (hu :
   rcases char_sum χ t add with a|a <;> omega
 
 open scoped Classical in
-/-- The extra factor two comes from a nonzero period of the derivative. -/
-theorem IsQuad.periodic_square {g : G → ℤ} (h : IsQuad g)
+/-- An aperiodic displacement cannot have the constant positive derivative. -/
+theorem IsQuad.ac_le_of_aperiodic {g : G → ℤ} {u : G} (quad : IsQuad (diff g u))
+    (sign : IsSign g) (aperiodic : ¬∀ x, g (x + u) = g x) :
+    2 * ac g u ≤ Fintype.card G := by
+  by_cases same : ∀ x, diff g u x = diff g u 0
+  · rcases sign.diff_sign u 0 with one | negative
+    · exfalso
+      apply aperiodic
+      intro x
+      have product := (same x).trans one
+      rcases sign x with value | value <;> rw [diff, value] at product <;> omega
+    · unfold ac
+      simp_rw [same, negative]
+      rw [sum_const, card_univ, nsmul_eq_mul]
+      omega
+  · obtain ⟨x, difference⟩ := not_forall.mp same
+    exact quad.small (sign.diff_sign u) x difference
+
+open scoped Classical in
+/-- Pairing along a nonzero involutory period doubles the autocorrelation divisor. -/
+theorem periodic_square_dvd_of_ac {g : G → ℤ} {divisor : ℤ} (dvd : ∀ v, divisor ∣ ac g v)
     (u : G) (ne : u ≠ 0) (twiceU : u + u = 0) (per : ∀ x, g (x + u) = g x) :
-    2 * (Fintype.card G : ℤ) ∣ (∑ x, g x)^2 := by
+    2 * divisor ∣ (∑ x, g x) ^ 2 := by
   let e := Fintype.equivFin G
   let f (x : G) := if e x < e (x+u) then ac g x else 0
   have pair (x : G) : ac g x = f x + f (x+u) := by
@@ -147,18 +186,25 @@ theorem IsQuad.periodic_square {g : G → ℤ} (h : IsQuad g)
     have lt : e x ≠ e (x+u) := e.injective.ne (by simpa using ne)
     simp only [f,inv,add_assoc,twiceU,add_zero]
     rcases lt_or_gt_of_ne lt with l|l <;> simp [l, not_lt.mpr l.le]
-  have d : (Fintype.card G : ℤ) ∣ ∑ x, f x := by
+  have d : divisor ∣ ∑ x, f x := by
     apply dvd_sum
     intro x _
     unfold f
     split
-    · exact h.ac_dvd x
+    · exact dvd x
     exact dvd_zero _
   have perm : ∑ x, f (x+u) = ∑ x, f x := Equiv.sum_comp (Equiv.addRight u) _
   rw [← ac_sum]
   simp_rw [pair]
   rw [sum_add_distrib, perm, ← two_mul]
   exact mul_dvd_mul (dvd_refl _) d
+
+open scoped Classical in
+/-- The extra factor two comes from a nonzero period of the derivative. -/
+theorem IsQuad.periodic_square {g : G → ℤ} (h : IsQuad g)
+    (u : G) (ne : u ≠ 0) (twiceU : u + u = 0) (per : ∀ x, g (x + u) = g x) :
+    2 * (Fintype.card G : ℤ) ∣ (∑ x, g x)^2 :=
+  periodic_square_dvd_of_ac h.ac_dvd u ne twiceU per
 
 /-- Translation periods of a function. -/
 def periods (g : G → ℤ) : AddSubgroup G where

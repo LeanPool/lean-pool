@@ -55,7 +55,7 @@ open scoped Classical in
 def supp (x : C) : Mask := fun i => x.val i ≠ 0
 
 theorem wt_all (x : C) : wt (fun _ => True) x = weight x.val := by
-  simp [wt, weight, card_filter]
+  simp [wt, weight, hammingNorm, card_filter]
 
 open scoped Classical in
 theorem wt_add (P : Mask) (x y : C) :
@@ -79,7 +79,7 @@ theorem twice (x : C) : x+x = 0 := by
 open scoped Classical in
 theorem div4 (hw : AllowedWeights C) (x : C) : 4 ∣ weight x.val := by
   by_cases h : x = 0
-  · subst x; simp [weight]
+  · subst x; simp [weight, hammingNorm]
   have := hw x h
   omega
 

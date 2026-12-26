@@ -52,15 +52,15 @@ noncomputable def entry (n : Template) (z : Chart) : ℤ :=
     if z.2.2.1 = 0 then f*g*h*bitSign z.2.2.2 else g
   else if z.2.2.1=0 then f else h
 
-/-- The four allowed indices in the catalogue of eight representatives. -/
-def topFour (n : Fin 8) : Prop := n=0 ∨ n=1 ∨ n=4 ∨ n=5
+/-- Indices of the four representatives among the eight recorded polynomials. -/
+def catalog : Finset (Fin 8) := {0,1,4,5}
 
 /-- An invertible affine map identifies this template with a listed sign. -/
 def identified (n : Template) : Prop :=
-  ∃ (i : Fin 8) (E : Chart ≃ₗ[B] V) (b : V), topFour i ∧
+  ∃ (i : Fin 8) (E : Chart ≃ₗ[B] V) (b : V), i ∈ catalog ∧
     ∀ z, entry n z=representative i (E z+b)
 
-theorem identify (n : Template) (i : Fin 8) (b : V) (hi : topFour i)
+theorem identify (n : Template) (i : Fin 8) (b : V) (hi : i ∈ catalog)
     (f : Chart → V) (a : ∀ x y, f (x + y) = f x + f y)
     (inj : ∀ x, number (f x) = 0 → x = 0)
     (val : ∀ x, entry n x = representative i (f x + b)) : identified n := by
@@ -86,7 +86,7 @@ theorem identify (n : Template) (i : Fin 8) (b : V) (hi : topFour i)
 
 theorem from_chart {g : V → ℤ} {n : Template} (h : identified n)
     (L : Chart ≃ₗ[B] V) (a : V) (eq : ∀ z, g (L z + a) = entry n z) :
-    ∃ (i : Fin 8) (e : Unrestricted.Change) (w : V), topFour i ∧
+    ∃ (i : Fin 8) (e : Unrestricted.Change) (w : V), i ∈ catalog ∧
       ∀ x, g (e (x+w))=representative i x := by
   obtain ⟨i,E,b,h4,r⟩ := h
   let e := E.symm.trans L

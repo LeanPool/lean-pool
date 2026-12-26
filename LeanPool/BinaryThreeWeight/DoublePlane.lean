@@ -103,54 +103,8 @@ theorem changes_span (u : V) (ne : u ≠ 0) (l : Frequency) :
 
 open scoped Classical in
 theorem rank_two_radical {u : V} (m : Marked g u 128) (x : V) :
-    diff g u x = -1 ↔ x ∈ rad (diff g u) := by
-  let R := rad (diff g u)
-  let N := univ.filter fun v => ¬diff g u v = 1
-  have mem (v : V) : v ∈ N ↔ diff g u v = -1 := by
-    simp only [N,mem_filter,mem_univ,true_and]
-    rcases s.pm.diff_sign u v with h|h <;> omega
-  have total : ∑ x, diff g u x = 256 := m.2.1
-  have size : N.card = 128 := by
-    have k := (s.pm.diff_sign u).total
-    rw [total,card,plus] at k
-    have e := card_filter_add_card_filter_not (s := univ) fun v => diff g u v = 1
-    rw [card_univ,card] at e
-    unfold N
-    omega
-  obtain ⟨w,hw⟩ := Finset.card_pos.mp (show 0 < N.card by omega)
-  let f (r : R) := w + r.val
-  have incl : univ.image f ⊆ N := by
-    intro y hy
-    obtain ⟨r,_,rfl⟩ := mem_image.mp hy
-    obtain ⟨a,ha⟩ := r.property
-    have t : ∑ v, diff g u (v+r.val) = ∑ v, diff g u v :=
-      Equiv.sum_comp (Equiv.addRight r.val) _
-    simp_rw [ha] at t
-    rw [← sum_mul,total] at t
-    apply (mem _).mpr
-    rw [show f r = w+r.val from rfl,ha,show a = 1 by omega,mul_one]
-    exact (mem _).mp hw
-  have eq : univ.image f = N := by
-    apply eq_of_subset_of_card_le incl
-    rw [size,card_image_of_injective _ (show Function.Injective f from
-      fun _ _ h => Subtype.ext (add_left_cancel h)),card_univ,show Fintype.card R = 128 from m.2.2]
-  obtain ⟨p,_,ker⟩ := quotient_pair R m.2.2
-  have z : p w = 0 := by
-    funext i
-    obtain ⟨v,hv,t⟩ := s.changes_span u m.1 ((LinearMap.proj i).comp p)
-    obtain ⟨r,_,e⟩ := mem_image.mp (eq.symm ▸ (mem v).mpr hv : v ∈ univ.image f)
-    change p v i = 0 at t
-    rw [← e,show f r = w+r.val from rfl,map_add,(ker r.val).mpr r.property,add_zero] at t
-    exact t
-  have wh : w ∈ R := (ker w).mp z
-  rw [← mem,← eq]
-  constructor
-  · intro h
-    obtain ⟨r,_,rfl⟩ := mem_image.mp h
-    exact R.add_mem wh r.property
-  intro h
-  exact mem_image.mpr ⟨⟨w+x,R.add_mem wh h⟩,mem_univ _,
-    by change w + (w+x) = x; rw [← add_assoc,dbl,zero_add]⟩
+    diff g u x = -1 ↔ x ∈ rad (diff g u) :=
+  rank_two_radical_of_changes_span s.pm m (s.changes_span u m.1) x
 
 theorem rank_two_negative {u : V} (m : Marked g u 128) : g u = -1 := by
   have t := (s.rank_two_radical m 0).mpr (AddSubgroup.zero_mem _)
@@ -220,22 +174,8 @@ namespace Plane
 open Slice
 open scoped Classical in
 theorem size {g : V → ℤ} {a b l : Frequency} {u : V}
-    (p : Plane g u a b) (lu : l u = 1) : Fintype.card (subgroup a b l) = 64 := by
-  let f : V → ℤ := fun _ => 1
-  have vanish (w : Frequency) (y : V) (e : w y = 1) : transform f w = 0 := by
-    simp only [transform,f,one_mul]
-    have z : ¬∀ x, w.toAddMonoidHom x = 0 := by
-      intro k
-      exact one_ne_zero (e.symm.trans (k y))
-    exact (orthogonal w.toAddMonoidHom).trans (ite_eq_right z)
-  obtain ⟨x,hx,hx'⟩ := p.1 1 0
-  obtain ⟨y,_,hy⟩ := p.1 0 1
-  have t := char_sum a b 0 f
-  have d := double_count (x:=0) (g:=f) p.2.1 p.2.2.1 lu (fun _ _ => rfl)
-  rw [vanish a x hx,vanish b y hy,vanish (a+b) x (by rw [LinearMap.add_apply,hx,hx',add_zero]),
-    ← d] at t
-  norm_num [sub,f,card] at t
-  omega
+    (p : Plane g u a b) (lu : l u = 1) : Fintype.card (subgroup a b l) = 64 :=
+  Slice.size_of_joint_surjective p.1 p.2.1 p.2.2.1 lu
 
 variable {g : V → ℤ} {u : V} {a b : Frequency} (t : Plane g u a b)
 include t

@@ -229,11 +229,11 @@ private theorem realization (C : Code) (dim : Module.finrank (ZMod 2) C = 9)
       change (48 - 2 * (weight (e x).val : ℤ))^2 =
         32 - 32 * phase (e x) + if x = 0 then 2304 else 0
       by_cases z : x = 0
-      · subst x; norm_num [phase,weight]
+      · subst x; norm_num [phase,weight,hammingNorm]
       have ne : e x ≠ 0 := fun t => z (e.injective (t.trans (map_zero e).symm))
       rcases hw _ ne with w|w|w <;> norm_num [phase,z,w]
   refine ⟨g,A,⟨?_,fun x => phase_pm _,?_,lift.total,lift.bound⟩,lift⟩
-  · simp [g,phase,weight]
+  · simp [g,phase,weight,hammingNorm]
   intro u v
   refine ⟨fun x => polar (e u) (e v) (e x),?_,?_,?_⟩
   · intro x; dsimp only [polar]; split <;> simp
@@ -245,7 +245,7 @@ private theorem realization (C : Code) (dim : Module.finrank (ZMod 2) C = 9)
     simp only [eq,map_add,map_zero,zero_add]
     rw [difference hw]
     unfold q
-    simp [phase,weight]
+    simp [phase,weight,hammingNorm]
 
 open scoped Classical in
 theorem Lift.injective {g : V → ℤ} {A : Generator} (h : Lift g A) (p : IsSign g) :
@@ -268,7 +268,7 @@ theorem Lift.allowed {g : V → ℤ} {A : Generator} (h : Lift g A) (p : IsSign 
   rw [amp,ite_eq_right nz] at t
   change weight (A x) = 20 ∨ weight (A x) = 24 ∨ weight (A x) = 28
   have b : weight (A x) ≤ 48 := by
-    unfold weight
+    unfold weight hammingNorm
     exact (card_filter_le _ _).trans (by simp)
   have test : ∀ n : Fin 49, (48 - 2 * (n.val : ℤ))^2 = 0 ∨
       (48 - 2 * (n.val : ℤ))^2 = 64 → n.val = 20 ∨ n.val = 24 ∨ n.val = 28 := by decide

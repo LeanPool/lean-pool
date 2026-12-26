@@ -173,7 +173,7 @@ private theorem inj : Function.Injective generator := by
   by_contra h
   have w := weights x h
   change encode x = 0 at hx
-  simp [hx, weight] at w
+  simp [hx, weight, hammingNorm] at w
 
 theorem example_spec :
     Module.finrank (ZMod 2) generator.range = 8 ∧ FullSupport generator.range ∧

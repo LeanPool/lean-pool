@@ -75,7 +75,7 @@ theorem extend (hn : 0 < n) (hd : 0 < d) (le : d ≤ n) (div : q ∣ n)
       intro e
       exact one_ne_zero (show (1 : ZMod 2) = 0 from congrFun e ⟨0, hn⟩)
     have hi := (h _ one nz).2.1
-    simp [wt] at hi
+    simp [wt, hammingNorm] at hi
     omega
   refine ⟨C ⊔ line n, ⟨?_, ?_⟩, dim hn C outside⟩
   · exact (show line n ≤ C ⊔ line n from le_sup_right) (subset_span (Set.mem_singleton _))
@@ -87,7 +87,7 @@ theorem extend (hn : 0 < n) (hd : 0 < d) (le : d ≤ n) (div : q ∣ n)
     exact ⟨(h _ hy ne).1, (h _ hy ne).2.2⟩
   rw [one_smul]
   by_cases z : y = 0
-  · simpa [z, wt] using And.intro le div
+  · simpa [z, wt, hammingNorm] using And.intro le div
   obtain ⟨_, hi, dv⟩ := h y hy z
   have t := complement y
   refine ⟨by omega, ?_⟩

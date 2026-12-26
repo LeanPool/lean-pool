@@ -75,6 +75,73 @@ theorem quotient_pair (R : AddSubgroup V) (size : Fintype.card R = 128) :
   rw [map_eq_zero_iff e e.injective,Submodule.mkQ_apply,Submodule.Quotient.mk_eq_zero]
   rfl
 
+open scoped Classical in
+/-- Translating the negative locus of a marked derivative by one of its points gives its radical. -/
+theorem marked_negative_coset {g : V → ℤ} (pm : IsSign g) {u : V}
+    (m : Marked g u 128) : ∃ w : V, ∀ x, diff g u (w + x) = -1 ↔ x ∈ rad (diff g u) := by
+  let R := rad (diff g u)
+  let N := univ.filter fun v => ¬diff g u v = 1
+  have mem (v : V) : v ∈ N ↔ diff g u v = -1 := by
+    simp only [N,mem_filter,mem_univ,true_and]
+    rcases pm.diff_sign u v with h|h <;> omega
+  have total : ∑ x, diff g u x = 256 := m.2.1
+  have size : N.card = 128 := by
+    have k := (pm.diff_sign u).total
+    rw [total,card,plus] at k
+    have e := card_filter_add_card_filter_not (s := univ) fun v => diff g u v = 1
+    rw [card_univ,card] at e
+    unfold N
+    omega
+  obtain ⟨w,hw⟩ := Finset.card_pos.mp (show 0 < N.card by omega)
+  let f (r : R) := w + r.val
+  have incl : univ.image f ⊆ N := by
+    intro y hy
+    obtain ⟨r,_,rfl⟩ := mem_image.mp hy
+    obtain ⟨a,ha⟩ := r.property
+    have t : ∑ v, diff g u (v+r.val) = ∑ v, diff g u v :=
+      Equiv.sum_comp (Equiv.addRight r.val) _
+    simp_rw [ha] at t
+    rw [← sum_mul,total] at t
+    apply (mem _).mpr
+    rw [show f r = w+r.val from rfl,ha,show a = 1 by omega,mul_one]
+    exact (mem _).mp hw
+  have eq : univ.image f = N := by
+    apply eq_of_subset_of_card_le incl
+    rw [size,card_image_of_injective _ (show Function.Injective f from
+      fun _ _ h => Subtype.ext (add_left_cancel h)),card_univ,show Fintype.card R = 128 from m.2.2]
+  refine ⟨w,fun x => ?_⟩
+  rw [← mem,← eq]
+  constructor
+  · intro h
+    obtain ⟨r,_,hr⟩ := mem_image.mp h
+    exact (add_left_cancel (show w + r.val = w + x from hr)) ▸ r.property
+  intro h
+  exact mem_image.mpr ⟨⟨x,h⟩,mem_univ _,rfl⟩
+
+open scoped Classical in
+/-- If the negative locus meets every frequency kernel, its coset is the radical itself. -/
+theorem rank_two_radical_of_changes_span {g : V → ℤ} (pm : IsSign g) {u : V}
+    (m : Marked g u 128) (changes : ∀ l : Frequency, ∃ x, diff g u x = -1 ∧ l x = 0)
+    (x : V) : diff g u x = -1 ↔ x ∈ rad (diff g u) := by
+  let R := rad (diff g u)
+  obtain ⟨w,hw⟩ := marked_negative_coset pm m
+  obtain ⟨p,_,ker⟩ := quotient_pair R m.2.2
+  have translate (v : V) : diff g u v = -1 ↔ w + v ∈ R := by
+    simpa only [← add_assoc,double,zero_add] using hw (w + v)
+  have z : p w = 0 := by
+    funext i
+    obtain ⟨v,hv,t⟩ := changes ((LinearMap.proj i).comp p)
+    change p v i = 0 at t
+    have e := congrFun ((ker _).mpr ((translate v).mp hv)) i
+    rw [map_add] at e
+    simpa only [Pi.add_apply,Pi.zero_apply,t,add_zero] using e
+  have wh : w ∈ R := (ker w).mp z
+  rw [translate x]
+  constructor
+  · intro h
+    simpa only [← add_assoc,double,zero_add] using R.add_mem wh h
+  exact R.add_mem wh
+
 namespace Spectrum
 variable {g : V → ℤ} (s : Spectrum g)
 include s
@@ -130,54 +197,8 @@ theorem changes_span (u : V) (ne : u ≠ 0) (l : Frequency) :
 
 open scoped Classical in
 theorem rank_two_radical {u : V} (m : Marked g u 128) (x : V) :
-    diff g u x = -1 ↔ x ∈ rad (diff g u) := by
-  let R := rad (diff g u)
-  let N := univ.filter fun v => ¬diff g u v = 1
-  have mem (v : V) : v ∈ N ↔ diff g u v = -1 := by
-    simp only [N,mem_filter,mem_univ,true_and]
-    rcases s.pm.diff_sign u v with h|h <;> omega
-  have total : ∑ x, diff g u x = 256 := m.2.1
-  have size : N.card = 128 := by
-    have k := (s.pm.diff_sign u).total
-    rw [total,card,plus] at k
-    have e := card_filter_add_card_filter_not (s := univ) fun v => diff g u v = 1
-    rw [card_univ,card] at e
-    unfold N
-    omega
-  obtain ⟨w,hw⟩ := Finset.card_pos.mp (show 0 < N.card by omega)
-  let f (r : R) := w + r.val
-  have incl : univ.image f ⊆ N := by
-    intro y hy
-    obtain ⟨r,_,rfl⟩ := mem_image.mp hy
-    obtain ⟨a,ha⟩ := r.property
-    have t : ∑ v, diff g u (v+r.val) = ∑ v, diff g u v :=
-      Equiv.sum_comp (Equiv.addRight r.val) _
-    simp_rw [ha] at t
-    rw [← sum_mul,total] at t
-    apply (mem _).mpr
-    rw [show f r = w+r.val from rfl,ha,show a = 1 by omega,mul_one]
-    exact (mem _).mp hw
-  have eq : univ.image f = N := by
-    apply eq_of_subset_of_card_le incl
-    rw [size,card_image_of_injective _ (show Function.Injective f from
-      fun _ _ h => Subtype.ext (add_left_cancel h)),card_univ,show Fintype.card R = 128 from m.2.2]
-  obtain ⟨p,_,ker⟩ := quotient_pair R m.2.2
-  have z : p w = 0 := by
-    funext i
-    obtain ⟨v,hv,t⟩ := s.changes_span u m.1 ((LinearMap.proj i).comp p)
-    obtain ⟨r,_,e⟩ := mem_image.mp (eq.symm ▸ (mem v).mpr hv : v ∈ univ.image f)
-    change p v i = 0 at t
-    rw [← e,show f r = w+r.val from rfl,map_add,(ker r.val).mpr r.property,add_zero] at t
-    exact t
-  have wh : w ∈ R := (ker w).mp z
-  rw [← mem,← eq]
-  constructor
-  · intro h
-    obtain ⟨r,_,rfl⟩ := mem_image.mp h
-    exact R.add_mem wh r.property
-  intro h
-  exact mem_image.mpr ⟨⟨w+x,R.add_mem wh h⟩,mem_univ _,
-    by change w + (w+x) = x; rw [← add_assoc,two,zero_add]⟩
+    diff g u x = -1 ↔ x ∈ rad (diff g u) :=
+  rank_two_radical_of_changes_span s.pm m (s.changes_span u m.1) x
 
 theorem rank_two_negative {u : V} (m : Marked g u 128) : g u = -1 := by
   have t := (s.rank_two_radical m 0).mpr (AddSubgroup.zero_mem _)

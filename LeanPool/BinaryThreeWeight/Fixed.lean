@@ -91,7 +91,7 @@ theorem proj_add (x : C) (d : D) : a.proj (x+d.val) = a.proj x + d := by
 open scoped Classical in
 theorem fixed_phase (x : C) (hx : x ∈ D) : phase x = 1 := by
   by_cases h : x = 0
-  · subst x; simp [phase, weight]
+  · subst x; simp [phase, weight, hammingNorm]
   simp [phase, weight_of_fixed C a.hw p a.cube a.free x hx h]
 
 open scoped Classical in
@@ -101,7 +101,7 @@ theorem fixed_q (d : D) (x : C) (hx : x ∈ D) : q d.val x = 1 := by
 open scoped Classical in
 theorem rot_phase (x : C) : phase (a.rot x) = phase x := by
   have w : weight (a.rot x).val = weight x.val := by
-    unfold weight
+    unfold weight hammingNorm
     rw [card_filter, card_filter]
     exact Equiv.sum_comp p (fun i => if x.val i ≠ 0 then 1 else 0)
   rw [phase, w]; rfl

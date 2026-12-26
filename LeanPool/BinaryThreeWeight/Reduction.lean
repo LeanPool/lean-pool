@@ -100,7 +100,7 @@ theorem label_multiplicity {C : Code} (D : Submodule (ZMod 2) C) [Fintype D]
     by_cases h : x = 0
     · subst x; simp [f, signBit]
     · have w := hw x h
-      unfold weight at w
+      unfold weight hammingNorm at w
       simp only [bit, sum_sub_distrib, sum_ite, sum_const_zero, add_zero, sum_const,
         nsmul_eq_mul, card_univ, Fintype.card_fin, w, ite_eq_right h]
       decide
@@ -210,7 +210,7 @@ theorem corrected_moment (C : Code) [Fintype C] (hw : AllowedWeights C) :
   have row (x : C) : (signedWeight x.val)^3 =
       64 * signedWeight x.val + (if x = 0 then 107520 else 0) := by
     by_cases h : x = 0
-    · subst x; simp [signed_eq, weight]
+    · subst x; simp [signed_eq, weight, hammingNorm]
     · rw [ite_eq_right h, signed_eq]
       rcases hw x h with h|h|h <;> norm_num [h]
   have moment : ∑ x : C, (signedWeight x.val)^3 =

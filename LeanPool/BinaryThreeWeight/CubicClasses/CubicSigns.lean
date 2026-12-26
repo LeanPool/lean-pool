@@ -28,6 +28,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 -/
 module
 
+public import LeanPool.BinaryThreeWeight.CubicClasses.CubeParity
 public import LeanPool.BinaryThreeWeight.CubicClasses.Invariant
 import Mathlib.Tactic.Ring
 
@@ -70,6 +71,22 @@ inductive Mon where
   | pair (i j : Fin 9)
   /-- Product of three coordinates. -/
   | triple (i j k : Fin 9)
+
+/-- Decode a mask whose set bits name at most three of the nine coordinates. -/
+def Mon.ofMask (mask : ℕ) : Option Mon :=
+  if mask < 512 then
+    match (List.finRange 9).filter (fun coordinate => mask.testBit coordinate.val) with
+    | [] => some .unit
+    | [i] => some (.lin i)
+    | [i, j] => some (.pair i j)
+    | [i, j, k] => some (.triple i j k)
+    | _ => none
+  else
+    none
+
+/-- Decode every monomial of a polynomial using the given degree and range check. -/
+def decodeMonomials (masks : List ℕ) (valid : (masks.mapM Mon.ofMask).isSome) : List Mon :=
+  (masks.mapM Mon.ofMask).get valid
 
 /-- Evaluate the monomial at a binary vector. -/
 def Mon.eval : Mon → V → B

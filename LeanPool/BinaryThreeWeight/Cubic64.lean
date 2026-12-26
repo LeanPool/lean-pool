@@ -58,6 +58,19 @@ private theorem div16 {a : ℤ} (d : 128 ∣ a ^ 2) : 16 ∣ a := by
   have := root8 k
   omega
 
+open scoped Classical in
+theorem sixteen_dvd (size : Fintype.card G = 64) (double : ∀ u : G, u + u = 0)
+    (sign : IsSign f) (quad : ∀ u, IsQuad (diff f u)) (u : G) : 16 ∣ ac f u := by
+  by_cases zero : u = 0
+  · subst u
+    rw [sign.ac_at_zero, size]
+    decide
+  have periodic (x : G) : diff f u (x + u) = diff f u x := by
+    rw [diff, diff, add_assoc, double, add_zero, mul_comm]
+  have square := (quad u).periodic_square u zero (double u) periodic
+  rw [size] at square
+  exact div16 square
+
 include h
 
 theorem fourteen : plus f = 14 := by
@@ -67,67 +80,24 @@ theorem fourteen : plus f = 14 := by
 
 open scoped Classical in
 theorem positive (u : G) : 8 ≤ ac f u := by
-  have t (x : G) : -1 - f x - f (x+u) ≤ diff f u x := by
-    rcases h.pm x with a|a <;> rcases h.pm (x+u) with b|b <;> rw [diff,a,b] <;> decide
-  have le := sum_le_sum (s := univ) fun x _ => t x
-  have eq : ∑ x, f (x+u) = ∑ x, f x := Equiv.sum_comp (Equiv.addRight u) _
-  rw [sum_sub_distrib,sum_sub_distrib,eq,h.total,sum_const,card_univ,h.size,nsmul_eq_mul] at le
-  unfold ac
+  have bound := h.pm.ac_lower u
+  rw [h.size, h.total] at bound
   omega
 
 open scoped Classical in
 theorem aperiodic (u : G) (ne : u ≠ 0) : ¬∀ x, f (x+u) = f x := by
-  intro per
-  have d (v : G) : 16 ∣ ac f v := by
-    have e (x : G) : diff f v (x+u) = diff f v x := by
-      rw [diff,diff,per,add_right_comm,per]
-    have div := (h.quad v).periodic_square u ne (h.dbl u) e
-    rw [h.size] at div
-    exact div16 div
-  let s := Fintype.equivFin G
-  let k (x : G) := if s x < s (x+u) then ac f x else 0
-  have half (x : G) : ac f x = k x + k (x+u) := by
-    have inv : ac f (x+u) = ac f x := by simp only [ac,diff,← add_assoc,per]
-    have lt : s x ≠ s (x+u) := s.injective.ne (by simpa using ne)
-    simp only [k,inv,add_assoc,h.dbl,add_zero]
-    rcases lt_or_gt_of_ne lt with l|l <;> simp [l,not_lt.mpr l.le]
-  have div : 16 ∣ ∑ x, k x := by
-    apply dvd_sum
-    intro x _
-    unfold k
-    split
-    · exact d _
-    exact dvd_zero _
-  have perm : ∑ x, k (x+u) = ∑ x, k x := Equiv.sum_comp (Equiv.addRight u) _
-  have t := ac_sum f
-  simp_rw [half] at t
-  rw [sum_add_distrib,perm,h.total] at t
-  norm_num at t
-  omega
+  intro period
+  have square := periodic_square_dvd_of_ac (sixteen_dvd h.size h.dbl h.pm h.quad)
+    u ne (h.dbl u) period
+  rw [h.total] at square
+  norm_num at square
 
 open scoped Classical in
 theorem profile {u : G} (ne : u ≠ 0) : ac f u = 16 ∨ ac f u = 32 := by
-  have pos := h.positive u
-  have e (x : G) : diff f u (x+u) = diff f u x := by
-    rw [diff,diff,add_assoc,h.dbl,add_zero,mul_comm]
-  have div := (h.quad u).periodic_square u ne (h.dbl u) e
-  rw [h.size] at div
-  have dt : 16 ∣ ac f u := div16 div
-  have nc : ∃ x, diff f u x ≠ diff f u 0 := by
-    by_contra! eq
-    have pos0 : diff f u 0 = 1 := by
-      unfold ac at pos
-      simp_rw [eq] at pos
-      rw [sum_const,card_univ,h.size,nsmul_eq_mul] at pos
-      rcases h.pm.diff_sign u 0 with t|t <;> omega
-    apply h.aperiodic u ne
-    intro x
-    have p := (eq x).trans pos0
-    rcases h.pm x with t|t <;> rw [diff,t] at p <;> omega
-  obtain ⟨x,hx⟩ := nc
-  have le := (h.quad u).small (h.pm.diff_sign u) x hx
-  rw [h.size] at le
-  unfold ac at *
+  have positive := h.positive u
+  have divisor := sixteen_dvd h.size h.dbl h.pm h.quad u
+  have bound := (h.quad u).ac_le_of_aperiodic h.pm (h.aperiodic u ne)
+  rw [h.size] at bound
   omega
 
 open scoped Classical in
@@ -136,9 +106,7 @@ theorem count_high : (univ.filter (fun u => ac f u = 32)).card = 14 := by
       16 + (if u = 0 then 48 else 0) + (if ac f u = 32 then 16 else 0) := by
     by_cases e : u = 0
     · subst u
-      have one (x : G) : diff f 0 x = 1 := by
-        rcases h.pm x with z|z <;> simp [diff,z]
-      norm_num [ac,one,h.size]
+      norm_num [h.pm.ac_at_zero, h.size]
     rcases h.profile e with a|a <;> simp [e,a]
   have eq : (∑ u, ac f u) = ∑ u, (16 + (if u = 0 then 48 else 0) +
       (if ac f u = 32 then 16 else 0)) := sum_congr rfl fun u _ => row u

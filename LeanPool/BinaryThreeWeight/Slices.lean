@@ -120,8 +120,10 @@ theorem char_sum (a b : Frequency) (x : V) (g : V → ℤ) :
     _ = _ := by rw [h]; ring
 
 open scoped Classical in
-theorem size {g : V → ℤ} {a b l : Frequency} {u : V}
-    (p : PlaneData g u a b) (lu : l u = 1) : Fintype.card (subgroup a b l) = 64 := by
+/-- Jointly surjective forms with a third independent form have a common kernel of size 64. -/
+theorem size_of_joint_surjective {a b l : Frequency} {u : V}
+    (surjective : ∀ c d : Bit, ∃ x, a x = c ∧ b x = d)
+    (au : a u = 0) (bu : b u = 0) (lu : l u = 1) : Fintype.card (subgroup a b l) = 64 := by
   let f : V → ℤ := fun _ => 1
   have vanish (w : Frequency) (y : V) (e : w y = 1) : transform f w = 0 := by
     simp only [transform,f,one_mul]
@@ -129,14 +131,19 @@ theorem size {g : V → ℤ} {a b l : Frequency} {u : V}
       intro k
       exact one_ne_zero (e.symm.trans (k y))
     exact (orthogonal w.toAddMonoidHom).trans (ite_eq_right z)
-  obtain ⟨x,hx,hx'⟩ := p.1 1 0
-  obtain ⟨y,_,hy⟩ := p.1 0 1
+  obtain ⟨x,hx,hx'⟩ := surjective 1 0
+  obtain ⟨y,_,hy⟩ := surjective 0 1
   have t := char_sum a b 0 f
-  have d := double_count (x:=0) (g:=f) p.2.1 p.2.2.1 lu (fun _ _ => rfl)
+  have d := double_count (x:=0) (g:=f) au bu lu (fun _ _ => rfl)
   rw [vanish a x hx,vanish b y hy,vanish (a+b) x (by rw [LinearMap.add_apply,hx,hx',add_zero]),
     ← d] at t
   norm_num [sub,f,card] at t
   omega
+
+open scoped Classical in
+theorem size {g : V → ℤ} {a b l : Frequency} {u : V}
+    (p : PlaneData g u a b) (lu : l u = 1) : Fintype.card (subgroup a b l) = 64 :=
+  size_of_joint_surjective p.1 p.2.1 p.2.2.1 lu
 
 theorem restricted {g : V → ℤ} (s : Spectrum g) (a b l : Frequency) (x : V)
     (v : subgroup a b l) : IsQuad (diff (sub a b l x g) v) := by

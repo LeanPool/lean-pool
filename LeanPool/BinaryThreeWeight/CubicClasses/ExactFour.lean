@@ -28,6 +28,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 -/
 module
 
+public import LeanPool.BinaryThreeWeight.CubicClasses.FullCoverage
 public import LeanPool.BinaryThreeWeight.CubicClasses.Good0
 public import LeanPool.BinaryThreeWeight.CubicClasses.Good1
 public import LeanPool.BinaryThreeWeight.CubicClasses.Good4
@@ -39,12 +40,6 @@ public import LeanPool.BinaryThreeWeight.CubicClasses.Good5
 namespace LeanPool.BinaryThreeWeight.Unrestricted.Four
 open Bias Finset
 
-/-- Indices of the four representatives among the eight recorded polynomials. -/
-def catalog : Finset (Fin 8) := {0,1,4,5}
-
-theorem catalog_mem (i : Fin 8) : i ∈ catalog ↔ topFour i := by
-  simp [catalog,topFour]
-
 /-- Walsh score assigned to each catalogue index, with default value 323. -/
 def label (i : Fin 8) : ℕ :=
   if i=0 then 303 else if i=1 then 343 else if i=4 then 301 else 323
@@ -55,7 +50,8 @@ theorem label_inj : ∀ i j : Fin 8, i ∈ catalog → j ∈ catalog →
 /-- Each listed sign is admissible and realizes its assigned Walsh score. -/
 theorem entries {i : Fin 8} (h : i ∈ catalog) :
     admissible (representative i) ∧ score (representative i)=label i := by
-  rcases (catalog_mem i).mp h with rfl|rfl|rfl|rfl
+  simp only [catalog, mem_insert, mem_singleton] at h
+  rcases h with rfl|rfl|rfl|rfl
   · exact ⟨good0,score0⟩
   · exact ⟨good1,score1⟩
   · exact ⟨good4,score4⟩
@@ -84,10 +80,9 @@ theorem exact_classification :
   refine ⟨by decide +kernel,fun _ h => (entries h).1,?_⟩
   rintro g ⟨s,q,t⟩
   obtain ⟨i,e,a,hi,eq⟩ := four_covered g s q t
-  have m := (catalog_mem i).mpr hi
   have r : represents g i := ⟨e,a,eq⟩
-  refine ⟨i,⟨m,r⟩,?_⟩
+  refine ⟨i,⟨hi,r⟩,?_⟩
   rintro j ⟨mj,rj⟩
-  exact label_inj j i mj m ((carries_label mj rj).symm.trans (carries_label m r))
+  exact label_inj j i mj hi ((carries_label mj rj).symm.trans (carries_label hi r))
 
 end LeanPool.BinaryThreeWeight.Unrestricted.Four

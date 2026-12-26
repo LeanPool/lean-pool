@@ -111,9 +111,6 @@ open scoped Classical in
 noncomputable def shifted (q : Plane → ℤ) (a b : Tri) (z : Plane) :=
   twist q (z.1+a) (z.2+b)
 
-theorem sign_options (c : B) : bitSign c=1 ∨ bitSign c= -1 :=
-  (by decide : ∀ z : B, bitSign z=1 ∨ bitSign z= -1) c
-
 open scoped Classical in
 theorem shape36 {q : Plane → ℤ} (quad : IsQuad q) (pm : IsSign q) (t : total q = -36) :
     ∃ a b, ∀ z, shifted q a b z=ref z.1 z.2 := by

@@ -29,6 +29,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 module
 
 public import LeanPool.BinaryThreeWeight.CubicClasses.FastWalsh
+public import LeanPool.BinaryThreeWeight.CubicClasses.Shear
 import Mathlib.Tactic.Ring
 
 /-! Relate the recursive computation to the genuine Walsh sum. -/

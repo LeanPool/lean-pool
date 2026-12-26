@@ -50,6 +50,9 @@ theorem twice (x : G) : x+x=0 := by
 theorem sign_mul (x y : B) : bitSign (x+y) = bitSign x * bitSign y := by
   exact (by decide : ∀ x y, bitSign (x+y) = bitSign x * bitSign y) x y
 
+theorem sign_options (c : B) : bitSign c=1 ∨ bitSign c= -1 :=
+  (by decide : ∀ z : B, bitSign z=1 ∨ bitSign z= -1) c
+
 open scoped Classical in
 theorem to_linear {χ : G → ℤ} (s : IsSign χ) (a : ∀ x y, χ (x + y) = χ x * χ y) :
     ∃ l : G →ₗ[B] B, ∀ v, χ v = bitSign (l v) := by
@@ -117,19 +120,6 @@ theorem fourth {g : G → ℤ} (s : IsSign g) (q : ∀ p, IsQuad (diff g p))
   have T (r : B) : g (x+y+z+L v+r • u) = g (x+y+z+L v)*bitSign r := by
     rcases (by decide : ∀ r : B, r=0 ∨ r=1) r with rfl|rfl <;> simp [toggle,bitSign]
   rw [T,sign_mul,← E]
-  ring
-
-/-- Involution adding an affine function of the first coordinate to the final bit. -/
-def shear (l : H →ₗ[B] B) (c : B) : H × B ≃ H × B :=
-  let f (z : H × B) := (z.1,z.2+(l z.1+c))
-  have inv (z : H × B) : f (f z) = z := by
-    dsimp [f]
-    rw [add_assoc,twice,add_zero]
-  ⟨f,f,inv,inv⟩
-
-theorem shear_affine (l : H →ₗ[B] B) (c : B) (v w : H × B) :
-    shear l c (v+w) + shear l c 0 = shear l c v + shear l c w := by
-  ext <;> simp [shear]
   ring
 
 end LeanPool.BinaryThreeWeight.Unrestricted.Four

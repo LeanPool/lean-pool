@@ -263,7 +263,7 @@ theorem Lift.sizes (h : Lift g A) (T : Axis) (inj : Function.Injective T)
     have p := sqr t ne
     rw [e] at p
     exact sq_eq_sq_iff_eq_or_eq_neg.mp p
-  have z : a 0 = 48 := by simp [a,amp,weight]
+  have z : a 0 = 48 := by simp [a,amp,weight,hammingNorm]
   have p₁ := pos (e₁+e₂) (by decide +kernel) (by decide +kernel)
   have p₂ := pos (e₁+e₃) (by decide +kernel) (by decide +kernel)
   have p₃ := pos (e₂+e₃) (by decide +kernel) (by decide +kernel)

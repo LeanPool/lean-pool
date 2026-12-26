@@ -38,22 +38,7 @@ namespace LeanPool.BinaryThreeWeight.Unrestricted.Four
 open Twist Bias
 
 /-- Monomials giving the binary exponent of representative 4. -/
-def terms4 : List Mon := [
-  .unit,
-  .triple 0 1 2,
-  .lin 5,
-  .pair 0 5,
-  .pair 1 5,
-  .triple 0 4 6,
-  .triple 0 3 7,
-  .pair 5 7,
-  .triple 1 5 7,
-  .lin 8,
-  .pair 0 8,
-  .pair 2 8,
-  .pair 3 8,
-  .triple 2 3 8,
-  .triple 0 5 8]
+def terms4 : List Mon := decodeMonomials (polynomials 4) (by decide)
 
 theorem good4 : admissible (representative 4) := by
   apply good input4 total4 terms4

@@ -29,7 +29,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 module
 
 public import LeanPool.BinaryThreeWeight.CubicClasses.TwistBias
-import all LeanPool.BinaryThreeWeight.Cubic64
+import LeanPool.BinaryThreeWeight.Cubic64
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
@@ -50,45 +50,18 @@ theorem dbl (u : Six) : u+u = 0 := by
 variable {f : Six → ℤ}
 
 open scoped Classical in
-theorem sixteen (pm : IsSign f) (quad : ∀ v, IsQuad (diff f v)) (v : Six) : 16 ∣ ac f v := by
-  by_cases n : v = 0
-  · subst v
-    have e (x : Six) : diff f 0 x = 1 := by
-      rcases pm x with h|h <;> simp [diff,h]
-    unfold ac
-    simp [e]
-  have e (x : Six) : diff f v (x+v) = diff f v x := by
-    rw [diff,diff,add_assoc,dbl,add_zero,mul_comm]
-  have div := (quad v).periodic_square v n (dbl v) e
-  rw [size] at div
-  exact SmallCubic.div16 div
+theorem sixteen (pm : IsSign f) (quad : ∀ v, IsQuad (diff f v)) (v : Six) : 16 ∣ ac f v :=
+  SmallCubic.sixteen_dvd size dbl pm quad v
 
 open scoped Classical in
 theorem no_period (pm : IsSign f) (quad : ∀ v, IsQuad (diff f v))
     (res : (8 : ℤ) ∣ (∑ x, f x) - 4) (u : Six) (ne : u ≠ 0) :
     ¬∀ x, f (x+u)=f x := by
-  intro per
-  let s := Fintype.equivFin Six
-  let k (x : Six) := if s x < s (x+u) then ac f x else 0
-  have half (x : Six) : ac f x = k x + k (x+u) := by
-    have inv : ac f (x+u) = ac f x := by simp only [ac,diff,← add_assoc,per]
-    have lt : s x ≠ s (x+u) := s.injective.ne (by simpa using ne)
-    simp only [k,inv,add_assoc,dbl,add_zero]
-    rcases lt_or_gt_of_ne lt with l|l <;> simp [l,not_lt.mpr l.le]
-  have div : 16 ∣ ∑ x, k x := by
-    apply dvd_sum
-    intro x _
-    unfold k
-    split
-    · exact sixteen pm quad _
-    exact dvd_zero _
-  have perm : ∑ x, k (x+u) = ∑ x, k x := Equiv.sum_comp (Equiv.addRight u) _
-  have t := ac_sum f
-  simp_rw [half] at t
-  rw [sum_add_distrib,perm] at t
-  obtain ⟨a,ha⟩ := res
-  rw [show ∑ x, f x = 8*a+4 by omega,
-      show (8*a+4)^2 = 32*(2*a*a+2*a)+16 by ring] at t
+  intro period
+  have square := periodic_square_dvd_of_ac (sixteen pm quad) u ne (dbl u) period
+  obtain ⟨a, ha⟩ := res
+  rw [show ∑ x, f x = 8 * a + 4 by omega,
+    show (8 * a + 4) ^ 2 = 32 * (2 * a * a + 2 * a) + 16 by ring] at square
   omega
 
 open scoped Classical in
@@ -99,33 +72,13 @@ theorem lower (pm : IsSign f) (quad : ∀ v, IsQuad (diff f v))
   have row (u : Six) : ac f u = 32 + if u=0 then 32 else 0 := by
     by_cases ne : u=0
     · subst u
-      have e (x : Six) : diff f 0 x = 1 := by
-        rcases pm x with h|h <;> simp [diff,h]
-      unfold ac
-      norm_num [e,size]
-    rw [ite_eq_right ne,add_zero]
-    have t (x : Six) : -1 - f x - f (x+u) ≤ diff f u x := by
-      rcases pm x with a|a <;> rcases pm (x+u) with b|b <;> rw [diff,a,b] <;> decide
-    have le := sum_le_sum (s := univ) fun x _ => t x
-    have eq : ∑ x, f (x+u) = ∑ x, f x := Equiv.sum_comp (Equiv.addRight u) _
-    rw [sum_sub_distrib,sum_sub_distrib,eq,sum_const,card_univ,size,nsmul_eq_mul] at le
-    have pos : 24 ≤ ac f u := by unfold ac; omega
-    have nc : ∃ x, diff f u x ≠ diff f u 0 := by
-      by_contra! c
-      have pos0 : diff f u 0 = 1 := by
-        unfold ac at pos
-        simp_rw [c] at pos
-        rw [sum_const,card_univ,size,nsmul_eq_mul] at pos
-        rcases pm.diff_sign u 0 with a|a <;> omega
-      apply no_period pm quad res u ne
-      intro x
-      have z := (c x).trans pos0
-      rcases pm x with a|a <;> rw [diff,a] at z <;> omega
-    obtain ⟨x,hx⟩ := nc
-    have cap := (quad u).small (pm.diff_sign u) x hx
+      norm_num [pm.ac_at_zero, size]
+    rw [ite_eq_right ne, add_zero]
+    have bound := pm.ac_lower u
+    rw [size] at bound
+    have cap := (quad u).ac_le_of_aperiodic pm (no_period pm quad res u ne)
     rw [size] at cap
-    have := sixteen pm quad u
-    unfold ac at *
+    have divisor := sixteen pm quad u
     omega
   have r := ac_sum f
   simp_rw [row] at r

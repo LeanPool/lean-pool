@@ -28,7 +28,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 -/
 module
 
-public import LeanPool.BinaryThreeWeight.CubicClasses.FullCoverage
+public import LeanPool.BinaryThreeWeight.RankRoute
 
 /-! An exact integer Walsh computation on a bit vector, indexed in binary order. -/
 

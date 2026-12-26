@@ -72,7 +72,8 @@ private theorem signed_eq (w : Word) : signedWeight w = 48 - 2 * (weight w : ℤ
   have bit (i : Position) : sign (w i) = 1 - (if w i ≠ 0 then 2 else 0 : ℤ) := by
     by_cases h : w i = 0 <;> simp [sign, h]
   simp only [signedWeight, bit, Finset.sum_sub_distrib, Finset.sum_ite, Finset.sum_const_zero,
-    add_zero, Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin, weight]
+    add_zero, Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin, weight,
+    hammingNorm]
   ring
 
 open scoped Classical in
@@ -92,7 +93,7 @@ private theorem third_moment (C : Code) [Fintype C] (hs : FullSupport C) (hw : A
   have cube (x : C) : (signedWeight x.val)^3 =
       64 * signedWeight x.val + (if x = 0 then 107520 else 0) := by
     by_cases h : x = 0
-    · subst x; simp [signed_eq, weight]
+    · subst x; simp [signed_eq, weight, hammingNorm]
     · rw [ite_eq_right h, signed_eq]
       rcases hw x h with h | h | h <;> norm_num [h]
   simp_rw [cube]

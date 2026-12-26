@@ -89,11 +89,11 @@ theorem reduction (C : Code) (dim : Module.finrank (ZMod 2) C = 9)
       change (48 - 2 * (weight (e x).val : ℤ))^2 =
         32 - 32 * phase (e x) + if x = 0 then 2304 else 0
       by_cases z : x = 0
-      · subst x; norm_num [phase,weight]
+      · subst x; norm_num [phase,weight,hammingNorm]
       have ne : e x ≠ 0 := fun t => z (e.injective (t.trans (map_zero e).symm))
       rcases hw _ ne with w|w|w <;> norm_num [phase,z,w]
   refine Square.project (g := g) (A := A) ⟨?_,fun x => phase_pm _,?_,sq⟩
-  · simp [g,phase,weight]
+  · simp [g,phase,weight,hammingNorm]
   intro u v
   refine ⟨fun x => polar (e u) (e v) (e x),?_,?_,?_⟩
   · intro x; dsimp only [polar]; split <;> simp
@@ -105,7 +105,7 @@ theorem reduction (C : Code) (dim : Module.finrank (ZMod 2) C = 9)
     simp only [eq,map_add,map_zero,zero_add]
     rw [difference hw]
     unfold q
-    simp [phase,weight]
+    simp [phase,weight,hammingNorm]
 
 end Unrestricted.Repeat
 
