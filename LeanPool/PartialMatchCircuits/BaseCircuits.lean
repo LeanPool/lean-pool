@@ -23,8 +23,8 @@ comparison in Ye’s Question 12.28 (`arXiv:2612.05835v1`):
    `ExactZCircuit`.
 2. **Query slices**: `QuerySlice N K` (`𝒴_{N, K}`), `sliceMat N K` (`P_{N, K}`), and
    trivial degree-1 circuits for `K = 0` and `K = N`.
-3. **Lemma 2 (`exists_fv_circuit`)**: the Fredman–Volper 1-color `PAR` (hence `PM1`) circuit
-   for `P_{N, K}` with explicit left/right degrees and `τ`-volume bound.
+3. **Fredman–Volper circuits**: `exists_fv_circuit` gives the signed degree bounds from
+   Lemma 2 for `P_{N, K}`. The colored form also bounds `τ`-volume.
 4. **Proposition 3 (`exists_mirror_triangle_circuit`)**: the `(A + 1)`-color mirror-triangle
    `PM1` circuit `C_tri` built from `E_look`, `T_+`, `T_-`, deterministic rarer-symbol routing,
    balanced-pair covering, and Hölder's inequality with weights `(1/12, 8)`.
@@ -381,7 +381,7 @@ lemma sliceCircuitFull_maxDeg (N : ℕ) : (sliceCircuitFull N).maxDeg ≤ 1 := b
       exact hall i
     exact le_trans (Finset.card_le_card hsub) (by simp)
 
-/-! ## Lemma 2: Fredman–Volper `PAR` Circuit -/
+/-! ## Signed Fredman–Volper Circuits from Lemma 2 -/
 
 /-- Number of `β`-subsets of `Fin N` containing a fixed `K`-subset `U` equals `C(N - K, β - K)`. -/
 private lemma card_powersetCard_superset {N K β : ℕ} (U : Finset (Fin N)) (hU : U.card = K)
@@ -589,8 +589,8 @@ private lemma exists_fv_covering_family {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤
     exact ⟨M, B_fam, hB_fam, fun hle => absurd hle (not_le.mpr hfull), fun _ => hM_le_lam,
       hM_le_peak⟩
 
-/-- **Lemma 2 (Fredman–Volper `PAR` circuit).** For `1 ≤ K ≤ N - 1` and `r ∈ (0, 1)`, there is
-a `PAR` (hence `PM1`) circuit `C_FV` computing `P_{N, K}` with `deg_R ≤ 2 · 2^{r N}`,
+/-- **Signed degree-bound consequence of Lemma 2.** For `1 ≤ K ≤ N - 1` and `r ∈ (0, 1)`,
+a `PM1` circuit `C_FV` computes `P_{N, K}` with `deg_R ≤ 2 · 2^{r N}`,
 `deg_L ≤ 1` if `K + ⌈r N⌉ ≥ N`, `deg_L ≤ (N + 1)² · 2^{λ_s(r) N}` if `K + ⌈r N⌉ < N`, and
 `deg_L ≤ (N + 1)² · 2^{(1 + r - ψ(r)) N}` unconditionally. -/
 theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
@@ -759,7 +759,7 @@ theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
   · exact le_trans (Nat.cast_le.mpr hdegL) hM_peak
   · intro hlt; exact le_trans (Nat.cast_le.mpr hdegL) (hM_lam hlt)
 
-/-- `τ`-volume corollary of Lemma 2 for the 1-color Fredman–Volper circuit. -/
+/-- The `τ`-volume bound from Lemma 2 for the signed 1-color Fredman–Volper circuit. -/
 theorem exists_fv_colored_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
     {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     ∃ C : ColoredPM1Circuit (sliceMat N K),

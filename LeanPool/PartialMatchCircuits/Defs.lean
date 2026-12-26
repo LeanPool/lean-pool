@@ -111,7 +111,7 @@ noncomputable def deltaExactZ : ℝ :=
   sInf ((fun (n : ℕ) ↦ (minExactZDeg n : ℝ) ^ (n : ℝ)⁻¹) '' Set.Ici 1)
 
 /-- Asymptotic degree exponent `Γ_δ(P₁; EXACT_ℤ) = log₂ δ_{EXACT_ℤ}(P₁)` (`arXiv:2612.05835v1`,
-Definition 3.3, p. 14). -/
+§3.3, p. 15). -/
 noncomputable def gammaDeltaExactZ : ℝ :=
   Real.logb 2 deltaExactZ
 
@@ -126,8 +126,8 @@ noncomputable def fvPsi (t : ℝ) : ℝ :=
 noncomputable def gammaFV : ℝ :=
   sInf {t : ℝ | 0 < t ∧ 1 ≤ fvPsi t}
 
-/-- Question 12.28 of Lixi Ye (`arXiv:2612.05835v1`, Section 12.7, `\label{que:pm-exact-global}`,
-PDF p. 115): is `Γ_δ(P₁; EXACT_ℤ) < γ_FV`? -/
+/-- The strict exponent comparison in Ye’s Question 12.28 (`arXiv:2612.05835v1`,
+Section 12.7, p. 115), expressed as `Γ_δ(P₁; EXACT_ℤ) < γ_FV`. -/
 def Question1228 : Prop :=
   gammaDeltaExactZ < gammaFV
 

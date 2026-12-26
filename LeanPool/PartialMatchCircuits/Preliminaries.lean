@@ -17,8 +17,8 @@ public import Mathlib.Data.Nat.Choose.Sum
 /-!
 # Preliminaries: Entropy, Binomial Bounds, Probabilistic Covering, and Calculus
 
-This module formalizes the foundational tools used throughout the proof of Theorem 1
-(affirmative resolution of Question 12.28 of Ye, `arXiv:2612.05835v1`):
+These tools support the proof of Le’s Theorem 1 and its strict exponent comparison
+in Ye’s Question 12.28 (`arXiv:2612.05835v1`):
 
 1. **Entropy and auxiliary functions**: the two-variable binary entropy `h2 u v` (`h(u, v)`),
    binary entropy `binEnt x` (`h(x)`), and the Fredman–Volper exponent function `lamS s r`

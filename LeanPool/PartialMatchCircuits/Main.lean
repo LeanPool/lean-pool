@@ -24,8 +24,8 @@ This file proves the strict exponent inequality in Question 12.28 of Lixi Ye,
 - `Preliminaries`: binary entropy `h(u, v)`, `λ_s(r)`, binomial-entropy bounds,
   probabilistic covering (Stein–Lovász union bound), calculus of `ψ`, `λ_s(r)`, `h(u, v)`,
   and the weighted discrete Hölder inequality.
-- `BaseCircuits`: `PM1` circuits, colored `τ`-volume `Υ`, **Lemma 2** (Fredman–Volper
-  1-color `PAR` circuit), and **Proposition 3** (mirror-triangle `(A + 1)`-color `PM1`
+- `BaseCircuits`: `PM1` circuits, colored `τ`-volume `Υ`, signed Fredman–Volper degree bounds
+  from **Lemma 2**, and **Proposition 3** (mirror-triangle `(A + 1)`-color `PM1`
   circuit with deterministic rarer-symbol routing and Hölder weights `(1/12, 8)`).
 - `Rebalancing`: **Lemma 4** (uniform mixed-slice rebalancing via the finite-sum Gaussian
   potential `Φ(λ)`) and **Lemma 5** (random-permutation block balancing).
@@ -430,7 +430,7 @@ theorem exists_pm1_circuits_below_r0 :
           unfold PM1Circuit.maxDeg PM1Subcircuit.maxDeg
           rw [Nat.cast_max]
           exact max_le hCL_R hCR_R
-        · -- Outside the danger band: Lemma 2 with `r = certR0` + Lemma 6(2)
+        · -- Outside the danger band, use the signed bound from Lemma 2 and Lemma 6(2).
           obtain ⟨C, hCR, _, hCL_lam, hCL_full⟩ :=
             exists_fv_circuit hK1 hKN1 (r := certR0) (by norm_num) (by norm_num)
           refine ⟨C, ?_⟩
@@ -601,7 +601,7 @@ theorem theorem1_question1228 : Question1228 := by
     _ < certGammaLo := by norm_num
     _ < gammaFV := cert_gammaLo_lt_gammaFV
 
-/-- Truth polarity of Question 12.28: `true` (`Γ_δ(P₁; EXACT_ℤ) < γ_FV`). -/
+/-- The exponent comparison in Question 12.28 holds, `Γ_δ(P₁; EXACT_ℤ) < γ_FV`. -/
 def answer : Bool := true
 
 /-- Main target: the strict exponent inequality in Question 12.28 of Lixi Ye
