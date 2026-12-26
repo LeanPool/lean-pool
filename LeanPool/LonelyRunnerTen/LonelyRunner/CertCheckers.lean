@@ -592,7 +592,7 @@ theorem hasLR_tightLift17_of_trees {Q0 Q : ℕ} {t2 t9 : TightCertTree 17}
 /-! ### Kernel Test for Certificate Checker 1 (`K = 2, d = 3, Q0 = 7`) -/
 
 /-- Witness table refuting all 6 non-diagonal lifts in `(ℤ/3)^2` for `Q0 = 7`. -/
-def exampleTightCert_K2 : (Fin 2 → Fin 3) → ℚ × ℚ × ℕ := fun m =>
+def exampleTightCertK2 : (Fin 2 → Fin 3) → ℚ × ℚ × ℕ := fun m =>
   match (m 0).1, (m 1).1 with
   | 1, 1 => (0, 1 / 6, 1)
   | 2, 2 => (0, 1 / 6, 2)
@@ -603,7 +603,7 @@ def exampleTightCert_K2 : (Fin 2 → Fin 3) → ℚ × ℚ × ℕ := fun m =>
   | _, _ => (0, 0, 0)
 
 theorem exampleTightCert_K2_valid :
-    checkNonDiagRefuted 2 3 7 exampleTightCert_K2 = true := by
+    checkNonDiagRefuted 2 3 7 exampleTightCertK2 = true := by
   decide +kernel
 
 theorem hypTightH_2_of_ge7 : ∀ Q ≥ 7, HypTightH 2 Q := by
@@ -618,7 +618,7 @@ theorem hypTightH_2_of_ge7 : ∀ Q ≥ 7, HypTightH 2 Q := by
       have h9 : 9 ∣ 3 := (Nat.pow_dvd_pow 3 he2).trans hdvd
       revert h9; decide
     subst he1
-    exact ⟨exampleTightCert_K2, exampleTightCert_K2_valid⟩
+    exact ⟨exampleTightCertK2, exampleTightCert_K2_valid⟩
 
 /-! ## §2  Certificate Checker 2: Prime-Power Divisibility Tree (`LiftTree`) -/
 

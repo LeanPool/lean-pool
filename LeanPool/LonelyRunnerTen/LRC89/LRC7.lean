@@ -45,8 +45,7 @@ public import LeanPool.LonelyRunnerTen.LRC89.LRC7.P167
 # Unconditional `LRC 7` (8 Runners) and `HypH 8` — Pure-Kernel Segmented Lane-Farkas Proof
 
 Proves `LonelyRunner.lrc_seven : LRC 7` and `LonelyRunner.hypH_eight : HypH 8` unconditionally
-from `hypH_seven` (`LonelyRunner/LRC6.lean`) in Lean 4's kernel (`0 sorry`, `0 axiom`,
-`0 native_decide`, zero external certificate files):
+from the preceding case `LonelyRunner.hypH_seven` and the following ingredients.
 
 1. Coordinate bound `v_i ≤ 28^6 = 481890304` (`LRC567.coord_le_of_counterexample`, `HypH 7`).
 2. Forced divisor `lcm(2..8) = 840`.
@@ -62,6 +61,7 @@ namespace LonelyRunner
 
 namespace Sieve567
 
+/-- Primes with residue-cover certificates for seven moving runners. -/
 def PL7 : List ℕ :=
   [23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83,
    89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167]

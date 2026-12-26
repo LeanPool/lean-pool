@@ -20,31 +20,31 @@ namespace LonelyRunner
 private def idxSucc (K : ℕ) (i : Fin K) : ZMod (K + 1) :=
   (((i : ℕ) + 1 : ℕ) : ZMod (K + 1))
 
-private theorem idxSucc_val {K : ℕ} [Fact (Nat.Prime (K + 1))] (i : Fin K) :
+private theorem idxSucc_val {K : ℕ} (i : Fin K) :
     (idxSucc K i).val = (i : ℕ) + 1 := by
   dsimp only [idxSucc]
   rw [ZMod.val_natCast, Nat.mod_eq_of_lt (by omega)]
 
-private theorem idxSucc_ne_zero {K : ℕ} [Fact (Nat.Prime (K + 1))] (i : Fin K) :
+private theorem idxSucc_ne_zero {K : ℕ} (i : Fin K) :
     idxSucc K i ≠ 0 := by
   intro h
   have hval := congrArg ZMod.val h
   rw [idxSucc_val, ZMod.val_zero] at hval
   omega
 
-private theorem idxSucc_injective {K : ℕ} [Fact (Nat.Prime (K + 1))] :
+private theorem idxSucc_injective {K : ℕ} :
     Function.Injective (idxSucc K) := by
   intro i j h
   have hval := congrArg ZMod.val h
   rw [idxSucc_val, idxSucc_val] at hval
   exact Fin.ext (by omega)
 
-private theorem card_erase_zero_succ (K : ℕ) [Fact (Nat.Prime (K + 1))] :
+private theorem card_erase_zero_succ (K : ℕ) :
     ((Finset.univ : Finset (ZMod (K + 1))).erase 0).card = K := by
   rw [Finset.card_erase_of_mem (Finset.mem_univ 0), Finset.card_univ, ZMod.card (K + 1)]
   omega
 
-private theorem image_idxSucc_eq (K : ℕ) [Fact (Nat.Prime (K + 1))] :
+private theorem image_idxSucc_eq (K : ℕ) :
     (Finset.univ : Finset (Fin K)).image (idxSucc K) =
       (Finset.univ : Finset (ZMod (K + 1))).erase 0 := by
   apply Finset.eq_of_subset_of_card_le
@@ -54,7 +54,7 @@ private theorem image_idxSucc_eq (K : ℕ) [Fact (Nat.Prime (K + 1))] :
   · rw [Finset.card_image_of_injective _ idxSucc_injective, card_erase_zero_succ K,
       Finset.card_univ, Fintype.card_fin]
 
-private theorem prod_idxSucc_eq (K : ℕ) [Fact (Nat.Prime (K + 1))] :
+private theorem prod_idxSucc_eq (K : ℕ) :
     (∏ i : Fin K, idxSucc K i) = ∏ x ∈ (Finset.univ : Finset (ZMod (K + 1))).erase 0, x := by
   rw [← image_idxSucc_eq K, Finset.prod_image (fun i _ j _ h => idxSucc_injective h)]
 

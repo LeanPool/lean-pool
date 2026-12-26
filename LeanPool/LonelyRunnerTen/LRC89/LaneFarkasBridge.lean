@@ -46,25 +46,32 @@ namespace LonelyRunner
 
 namespace SpecVM
 
+/-- The executable search frame used by the specification checker. -/
 abbrev Frame := LaneFarkasVM.Frame
+/-- The executable dyadic frame used by the specification checker. -/
 abbrev DFrame := LaneFarkasVM.DFrame
 
+/-- Evaluates a natural number before passing it to its continuation. -/
 @[inline] def letNat {α : Type} (x : Nat) (k : Nat → α) : α :=
   match x with
   | 0 => k 0
   | n + 1 => k (n + 1)
 
+/-- Evaluates the entries of a list before passing it to its continuation. -/
 def letList {α : Type} : List Nat → (List Nat → α) → α
   | [], k => k []
   | x :: xs, k =>
     letNat x (fun vx => letList xs (fun vxs => k (vx :: vxs)))
 
+/-- Gives the least natural representative of a residue up to sign. -/
 def foldedMod (q a : Nat) : Nat :=
   let r := a % q
   if r ≤ q - r then r else q - r
 
+/-- Computes modular powers by repeated squaring. -/
 def powMod (base exp q : Nat) : Nat :=
-  let rec go (fuel b e acc : Nat) : Nat :=
+  let rec /-- Accumulates modular powers while consuming the exponent bits. -/
+    go (fuel b e acc : Nat) : Nat :=
     match fuel with
     | 0 => acc
     | f + 1 =>
@@ -72,26 +79,31 @@ def powMod (base exp q : Nat) : Nat :=
       else go f ((b * b) % q) (e >>> 1) (if (e &&& 1) == 1 then (acc * b) % q else acc)
   go 16 (base % q) exp 1
 
+/-- Recomputes the spread, coverage, and inverse tables for a prime gate. -/
 def expectedTables (K q nt : Nat) : Nat × Nat × Nat :=
   let N := K + 1
-  let rec loopT (t spAcc : Nat) : Nat :=
+  let rec /-- Packs the spread rows for the time indices into a single mask. -/
+    loopT (t spAcc : Nat) : Nat :=
     match t with
     | 0 => spAcc
     | t' + 1 =>
       let curT := t' + 1
-      let rec loopX (x rowSp : Nat) : Nat :=
+      let rec /-- Builds the spread row for a fixed time index. -/
+        loopX (x rowSp : Nat) : Nat :=
         match x with
         | 0 => rowSp
         | x' + 1 =>
           let curX := x' + 1
           loopX x' (if N * foldedMod q (curT * curX) < q then rowSp ||| (1 <<< (8 * x')) else rowSp)
       loopT t' (spAcc ||| (loopX nt 0 <<< (8 * nt * t')))
-  let rec loopXI (x covAcc invAcc : Nat) : Nat × Nat :=
+  let rec /-- Packs the coverage and inverse rows for the residue classes. -/
+    loopXI (x covAcc invAcc : Nat) : Nat × Nat :=
     match x with
     | 0 => (covAcc, invAcc)
     | x' + 1 =>
       let curX := x' + 1
-      let rec loopTc (t cMask : Nat) : Nat :=
+      let rec /-- Builds the coverage row for a fixed residue class. -/
+        loopTc (t cMask : Nat) : Nat :=
         match t with
         | 0 => cMask
         | t' + 1 =>
@@ -104,15 +116,19 @@ def expectedTables (K q nt : Nat) : Nat × Nat × Nat :=
 
 export LaneFarkasVM (dBlockMask dRepMask dFastPat mkPatO mkSpread mkEven)
 
+/-- Extracts the byte-spaced spread row for time `t` from the packed table. -/
 @[inline] def getSp (spT nt rowMask t : Nat) : Nat :=
   (spT >>> (8 * nt * (t - 1))) &&& rowMask
 
+/-- Extracts the mask of times covered by residue class `x`. -/
 @[inline] def getCov (covT nt fullTime x : Nat) : Nat :=
   (covT >>> (nt * (x - 1))) &&& fullTime
 
+/-- Extracts the folded inverse of residue class `x` from the packed table. -/
 @[inline] def getInv (invT x : Nat) : Nat :=
   (invT >>> (16 * (x - 1))) &&& 65535
 
+/-- Sums the positive parts of active lane gains above the threshold. -/
 @[inline] def lagrangianExcess (gAcc active maskEven tau : Nat) : Nat :=
   let d := (gAcc &&& (127 * active)) + (128 - tau) * active
   let hb := (d >>> 7) &&& active
@@ -120,6 +136,7 @@ export LaneFarkasVM (dBlockMask dRepMask dFastPat mkPatO mkSpread mkEven)
   let e1 := (e &&& maskEven) + ((e >>> 8) &&& maskEven)
   e1 % 65535
 
+/-- Checks a weighted uncovered time and adds its spread row to the gains. -/
 @[inline] def addPlane (nt uncov spT rowMask p g wTot : Nat) : Bool × Nat × Nat :=
   let w := (p >>> 9) &&& 15
   if w == 0 then (true, g, wTot)
@@ -131,6 +148,7 @@ export LaneFarkasVM (dBlockMask dRepMask dFastPat mkPatO mkSpread mkEven)
       else (false, 0, 0)
     else (false, 0, 0)
 
+/-- Validates and accumulates three packed weighted time constraints. -/
 @[inline] def add3Planes (nt uncov spT rowMask p1 p2 p3 g wTot : Nat) : Bool × Nat × Nat :=
   match addPlane nt uncov spT rowMask p1 g wTot with
   | (false, _, _) => (false, 0, 0)
@@ -139,8 +157,10 @@ export LaneFarkasVM (dBlockMask dRepMask dFastPat mkPatO mkSpread mkEven)
     | (false, _, _) => (false, 0, 0)
     | (true, g2, w2) => addPlane nt uncov spT rowMask p3 g2 w2
 
+/-- Marks the active classes excluded by symmetry after choosing a class. -/
 def symKillSpread (q nt x invT : Nat) (rootExcl : Nat) : Nat :=
-  let rec go (fuel m acc : Nat) : Nat :=
+  let rec /-- Accumulates symmetry exclusions from the packed root exclusions. -/
+    go (fuel m acc : Nat) : Nat :=
     match fuel with
     | 0 => acc
     | f + 1 =>
@@ -151,8 +171,10 @@ def symKillSpread (q nt x invT : Nat) (rootExcl : Nat) : Nat :=
         go f (m ^^^ (1 <<< b)) (acc ||| (1 <<< (8 * (z - 1))))
   go nt rootExcl 0
 
+/-- Maps the selected residue classes under multiplication by a unit. -/
 def mapMaskByUnit (q K u sel : Nat) : Nat :=
-  let rec go (fuel m acc : Nat) : Nat :=
+  let rec /-- Accumulates the images of selected classes under the given unit. -/
+    go (fuel m acc : Nat) : Nat :=
     match fuel with
     | 0 => acc
     | f + 1 =>
@@ -163,12 +185,14 @@ def mapMaskByUnit (q K u sel : Nat) : Nat :=
         go f (m ^^^ (1 <<< b)) (acc ||| (1 <<< (z - 1)))
   go (K + 2) sel 0
 
+/-- Decodes selected bits as a list of one-indexed residue classes. -/
 def bitsToClasses (sel : Nat) : Nat → Nat → List Nat
   | 0, _ => []
   | rem + 1, x =>
     let rest := bitsToClasses sel rem (x + 1)
     if ((sel >>> (x - 1)) &&& 1) == 1 then x :: rest else rest
 
+/-- Intersects the time masks imposed by the coordinates of a dyadic lift. -/
 def dKillMaskAux (K M2 N full2K T : Nat) : List Nat → List Nat → Nat → Nat
   | [], [], acc => acc
   | a :: ws, p :: ps, acc =>
@@ -181,49 +205,59 @@ def dKillMaskAux (K M2 N full2K T : Nat) : List Nat → List Nat → Nat → Nat
     else letNat (acc &&& cur) (fun acc' => dKillMaskAux K M2 N full2K T ws ps acc')
   | _, _, _ => 0
 
+/-- Adds dyadic lifts covered by the witness time to the coverage mask. -/
 @[inline] def addDWit (K M2 N full2K : Nat) (w patO : List Nat) (T cov : Nat) : Nat :=
   if T == 0 then cov
   else cov ||| dKillMaskAux K M2 N full2K T w patO full2K
 
+/-- Adds the coverage from four witness times to a dyadic coverage mask. -/
 @[inline] def add4DWits (K M2 N full2K : Nat) (w patO : List Nat) (t1 t2 t3 t4 cov : Nat) : Nat :=
   letNat (addDWit K M2 N full2K w patO t1 cov) fun c1 =>
   letNat (addDWit K M2 N full2K w patO t2 c1) fun c2 =>
   letNat (addDWit K M2 N full2K w patO t3 c2) fun c3 =>
   addDWit K M2 N full2K w patO t4 c3
 
+/-- Packs the parities of the coordinates into a single mask. -/
 def parityBits : List Nat → Nat → Nat
   | [], _ => 0
   | a :: ws, j => (if a % 2 == 1 then 1 <<< j else 0) ||| parityBits ws (j + 1)
 
+/-- Marks the parity patterns differing from a given pattern in one position. -/
 def odd1Neighbors (δev : Nat) : Nat → Nat → Nat
   | 0, _ => 0
   | r + 1, j => (1 <<< (δev ^^^ (1 <<< j))) ||| odd1Neighbors δev r (j + 1)
 
+/-- At the root, marks the all-even pattern and its one-odd neighbors. -/
 @[inline] def freeEvenOdd1Mask (K e : Nat) (w : List Nat) : Nat :=
   if e == 0 then
     let δev := parityBits w 0
     (1 <<< δev) ||| odd1Neighbors δev K 0
   else 0
 
+/-- Lifts a tuple by adding the current modulus at the selected coordinates. -/
 def childOf (N δ : Nat) : List Nat → Nat → List Nat
   | [], _ => []
   | a :: ws, j => (a + N * (if ((δ >>> j) &&& 1) == 1 then 1 else 0)) :: childOf N δ ws (j + 1)
 
+/-- Checks equality of the two search frames field by field. -/
 def frameEq (a b : Frame) : Bool :=
   a.slots == b.slots && a.active == b.active && a.uncov == b.uncov &&
   a.sel == b.sel && a.rootExcl == b.rootExcl && a.onSpine == b.onSpine
 
+/-- Checks that two certificate search stacks coincide. -/
 def stackEq : List Frame → List Frame → Bool
   | [], [] => true
   | a :: as, b :: bs => frameEq a b && stackEq as bs
   | _, _ => false
 
+/-- Checks that no selected class occurs in the active lane mask. -/
 def checkDisjointSelAct (sel active : Nat) : Nat → Nat → Bool
   | 0, _ => true
   | r + 1, j =>
     (!((((sel >>> j) &&& 1) == 1) && (((active >>> (8 * j)) &&& 1) == 1))) &&
       checkDisjointSelAct sel active r (j + 1)
 
+/-- Checks that each marked uncovered time is uncovered by the selected classes. -/
 def checkUncovSel (nt covT fullTime uncov sel : Nat) : Nat → Nat → Bool
   | 0, _ => true
   | r + 1, x =>
@@ -231,6 +265,7 @@ def checkUncovSel (nt covT fullTime uncov sel : Nat) : Nat → Nat → Bool
       (uncov &&& getCov covT nt fullTime x) == 0
     else true) && checkUncovSel nt covT fullTime uncov sel r (x + 1)
 
+/-- Checks mask bounds and the selected-class invariants of a search frame. -/
 def checkFrameWF (nt covT fullTime fullSpread : Nat) (F : Frame) : Bool :=
   ((F.active &&& fullSpread) == F.active) &&
   ((F.sel >>> nt) == 0) &&
@@ -238,12 +273,14 @@ def checkFrameWF (nt covT fullTime fullSpread : Nat) (F : Frame) : Bool :=
   ((F.rootExcl >>> nt) == 0) &&
   checkUncovSel nt covT fullTime F.uncov F.sel nt 1
 
+/-- Checks well-formedness of every frame in a search stack. -/
 def checkStackWF (nt covT fullTime fullSpread : Nat) : List Frame → Bool
   | [] => true
   | F :: fs =>
     checkFrameWF nt covT fullTime fullSpread F &&
       checkStackWF nt covT fullTime fullSpread fs
 
+/-- Pushes the dyadic children indicated by the remaining lift mask. -/
 def pushRemChildren (e1 N : Nat) (w : List Nat) : Nat → Nat → List DFrame → Option (List DFrame)
   | 0, rem, acc => if rem == 0 then some acc else none
   | fuel + 1, rem, acc =>
@@ -254,6 +291,7 @@ def pushRemChildren (e1 N : Nat) (w : List Nat) : Nat → Nat → List DFrame �
       letList (childOf N δ w 0) fun cw =>
       pushRemChildren e1 N w fuel rem' (⟨e1, cw⟩ :: acc)
 
+/-- Pushes dyadic roots obtained by adding an active class to a candidate. -/
 def pushCandDFrames (baseW : List Nat) (sel active : Nat) : Nat → Nat → List DFrame → List DFrame
   | 0, _, acc => acc
   | rem + 1, x, acc =>
@@ -262,6 +300,7 @@ def pushCandDFrames (baseW : List Nat) (sel active : Nat) : Nat → Nat → List
     let acc' := if inSel || inAct then letList (baseW ++ [x]) (fun wx => ⟨0, wx⟩ :: acc) else acc
     pushCandDFrames baseW sel active rem (x + 1) acc'
 
+/-- Verifies a dyadic witness record and updates the pending lifts. -/
 @[inline] def stepDyadicRecord
     (K q full2K : Nat) (patO : List Nat)
     (e : Nat) (w : List Nat) (dRest : List DFrame)
@@ -287,6 +326,7 @@ def pushCandDFrames (baseW : List Nat) (sel active : Nat) : Nat → Nat → List
       | some dStack' => some (0, dStack')
     else none
 
+/-- Runs the certificate stream checker from the given frame and accumulator state. -/
 def runStream
     (allowTight : Bool)
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K : Nat)
@@ -463,6 +503,7 @@ def runStream
 
 
 
+/-- Checks the initial masks and recomputes the tables in a gate header. -/
 def verifyGateHeader
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K initUncov initAct : Nat)
     (patO : List Nat) : Bool :=
@@ -475,6 +516,7 @@ def verifyGateHeader
   initUncov == (fullTime &&& (fullTime ^^^ getCov covT nt fullTime 1)) &&
   initAct == (fullSpread ^^^ 1)
 
+/-- Checks a prime gate header and replays the complete certificate. -/
 def verifyPrimeGate
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K initUncov initAct : Nat)
     (patO : List Nat) (nRecords : Nat) (chunks : List Nat) : Bool :=
@@ -486,6 +528,7 @@ def verifyPrimeGate
       (nRecords + chunks.length + 16) 0 0 chunks 0 0 0 [] [root]
   else false
 
+/-- Checks a certificate segment against its prescribed input and output stacks. -/
 def verifySegment
     (allowTight : Bool)
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K : Nat)
@@ -498,6 +541,7 @@ def verifySegment
       (nRecords + chunks.length + 16) 0 0 chunks 0 0 0 [] inStack
   else false
 
+/-- Composes segments whose output and input search stacks agree. -/
 inductive ChainSegments
     (allowTight : Bool)
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K : Nat)
@@ -512,6 +556,7 @@ inductive ChainSegments
       ChainSegments allowTight K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K
         patO inStack
 
+/-- Validates a prime gate by checking its header and a chain of segments. -/
 def SegmentedPrimeGate
     (allowTight : Bool)
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K initUncov initAct : Nat)
@@ -1588,9 +1633,11 @@ def DFrameRealizedAt (K q : ℕ) (df : DFrame) (dCov : ℕ) : Prop :=
     (∀ j₀ : Fin K, ¬ ∀ j : Fin K, j ≠ j₀ → (2 : ℤ) ∣ x j) ∧
     Nat.testBit dCov (liftIndex K (2 ^ df.e * q) x) = false
 
+/-- Asserts a realizable dyadic frame before any witnesses are consumed. -/
 def DFrameRealized (K q : ℕ) (df : DFrame) : Prop :=
   DFrameRealizedAt K q df 0
 
+/-- Asserts a realizable pending lift in the dyadic search stack. -/
 def DStackRealized (K q : ℕ) (dCov : ℕ) : List DFrame → Prop
   | [] => False
   | df :: dRest => DFrameRealizedAt K q df dCov ∨ ∃ df' ∈ dRest, DFrameRealized K q df'
@@ -2057,12 +2104,15 @@ theorem dFrameRealized_zero_of_foldClasses
 
 /-! ## §4  `Frame` Invariants, Root-Spine Orbit Symmetry, and `runStream` Soundness -/
 
+/-- The folded residue classes attained by the speed coordinates modulo `q`. -/
 def classSet (q : ℕ) {K : ℕ} (c : Fin K → ℤ) : Finset ℕ :=
   (Finset.univ : Finset (Fin K)).image (fun i => classOf q (c i))
 
+/-- The selected classes decoded from the bit mask on the interval `[1, nt]`. -/
 def selSet (nt sel : ℕ) : Finset ℕ :=
   (Finset.Icc 1 nt).filter (fun x => Nat.testBit sel (x - 1))
 
+/-- Asserts a common nonzero scaling whose folded residue classes include one. -/
 def InOrb (K q : ℕ) (v : Fin K → ℕ) (c : Fin K → ℤ) : Prop :=
   ∃ a : ℕ, 1 ≤ a ∧ a < q ∧ c = (fun i => (a : ℤ) * (v i : ℤ)) ∧ 1 ∈ classSet q c
 
@@ -2155,6 +2205,7 @@ theorem frameRealized_exists_c {K q nt : ℕ} {v : Fin K → ℕ} {F : Frame}
     obtain ⟨⟨c, hc⟩, hall⟩ := hbody
     exact ⟨c, hc, hall c hc⟩
 
+/-- Relates the packed gain and weight accumulators to valid constraints. -/
 def AccValid (K q nt : ℕ) (v : Fin K → ℕ) (F : Frame) (gAcc wAcc : ℕ) : Prop :=
   wAcc ≤ 63 ∧
   ∃ g : ℕ → ℕ,

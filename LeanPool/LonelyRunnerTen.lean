@@ -4,6 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David H. Silver
 -/
 
+module
+
+public import LeanPool.LonelyRunnerTen.LRC89.FormalConjecturesBridge
+
 /-!
 # The lonely runner conjecture up to ten runners
 
@@ -17,7 +21,3 @@ Main declarations: `LonelyRunner.lrc_five`, `LonelyRunner.lrc_six`, `LonelyRunne
 Tags: lonely-runner, diophantine-approximation, finite-certificates
 MSC: 11J13, 05D10
 -/
-
-module
-
-public import LeanPool.LonelyRunnerTen.LRC89.FormalConjecturesBridge

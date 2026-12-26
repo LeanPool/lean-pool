@@ -37,18 +37,18 @@ public import LeanPool.LonelyRunnerTen.LRC89.LRC9.P199
 public import LeanPool.LonelyRunnerTen.LRC89.LRC9.P211
 
 /-!
-# Unconditional `LRC 9` (10 Runners) and `HypH 10` — Pure-Kernel Zero-Trust Proof
+# Unconditional `LRC 9` (10 Runners) and `HypH 10` — Kernel-Checked Certificates
 
 Proves `LonelyRunner.lrc_nine : LRC 9` and `LonelyRunner.hypH_ten : HypH 10` unconditionally
-in Lean 4's kernel (`0 sorry`, `0 axiom`, `0 native_decide`, zero external certificate files):
+with the following ingredients.
 
-1. **KZ Flag Covolume Bound (`LRC89.KZBasis.hypFlagCovolume_9`):**
+1. **KZ Flag Covolume Bound (`LonelyRunner.hypFlagCovolume_9`):**
    Unconditional Korkine–Zolotarev projected-lattice & rational collision covolume bound.
-2. **Composite Tight-Orbit Refutation (`LRC89.Tight89.tight_contra_P9`):**
+2. **Composite Tight-Orbit Refutation (`LonelyRunner.Tight89.tight_contra_P9`):**
    Block-shift cylinder-mask refutation of `IsTightLift 9 q` (`N = 10 = 2 · 5`) across `q ∈ P9`.
-3. **25 Pure-Kernel 8-Bit Lane-Farkas + Inline Dyadic Shards (`LRC89.LRC9.P83 .. P211`):**
-   Verified by `decide +kernel` via `LaneFarkasVM.verifyPrimeGate` + `prime_dvd_P9_of_gate`.
-4. **Squared-Rational Sieve Glue (`FlagNumerics.lrc9_of_sieve`):**
+3. **25 Segmented Residue and Dyadic Cover Certificates (`LRC89.LRC9.P83 .. P211`):**
+   Each segment uses `decide +kernel`. The assembled proof uses `prime_dvd_P9_of_segGate`.
+4. **Squared-Rational Sieve Glue (`LonelyRunner.lrc9_of_sieve`):**
    Combines `D_9 = lcm(2..10) = 2520` and `∏_{q ∈ P9} q` against the exact flag product bound.
 -/
 

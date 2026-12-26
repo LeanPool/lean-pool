@@ -19,13 +19,13 @@ public import LeanPool.LonelyRunnerTen.LonelyRunner.PrimePolynomial
 
 Formalizes Lemma 11 (Serra–Testa Proposition 4.1 specialized to `K + 1 = 17`)
 via the polynomial indicator method over `ZMod 17`, closing
-`Lemma11_16` and `Tight 16 257` unconditionally with zero hypotheses:
+`Lemma11ForSixteen` and `Tight 16 257` unconditionally with zero hypotheses:
 
 * `lemma11_16_zmod`: for any `u : Fin 16 → ZMod 17` with both a zero coordinate and a nonzero
   coordinate, there exist nonzero `s, n : ZMod 17` such that `s * u i + n * (i + 1) ∉ {0, -1}`
   for all `i : Fin 16`.
 * `lemma11_16_bounded`: integer lift with `1 ≤ s, n ≤ 16`.
-* `lemma11_16 : Lemma11_16`: closes the hypothesis of `tight16_of_lemma11`.
+* `lemma11_16 : Lemma11ForSixteen`: closes the hypothesis of `tight16_of_lemma11`.
 * `tight_16_257 : Tight 16 257` (and `tight_16_of_ge` for any `Q0 ≥ 257`).
 * `criterion_16`, `criterion_fold_16`: specializations of `criterion` and `criterion_fold` at
   `K = 16`, `Q0 = 257` with the `Tight` hypothesis discharged.
@@ -66,8 +66,8 @@ theorem lemma11_16_bounded (u : Fin 16 → ZMod 17)
   simp only [Int.cast_natCast, ZMod.natCast_zmod_val]
   exact hsn i
 
-/-- **Lemma 11 (`Lemma11_16`)**, proved unconditionally with zero hypotheses. -/
-theorem lemma11_16 : Lemma11_16 := by
+/-- **Lemma 11 (`Lemma11ForSixteen`)**, proved unconditionally with zero hypotheses. -/
+theorem lemma11_16 : Lemma11ForSixteen := by
   intro u hu0 hunz
   obtain ⟨s, n, -, -, -, -, hsn⟩ := lemma11_16_bounded u hu0 hunz
   exact ⟨s, n, hsn⟩

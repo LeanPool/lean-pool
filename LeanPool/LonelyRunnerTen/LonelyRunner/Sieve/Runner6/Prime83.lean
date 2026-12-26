@@ -13,9 +13,11 @@ public import LeanPool.LonelyRunnerTen.LonelyRunner.Sieve.Runner6.Config
 
 namespace LonelyRunner.Sieve567
 
-def pk5_83 : Nat := 0x2aaaaaa00aaaa801540aaa05540282a81542a8102a150a85420a152a142842850a50a148294a10a5280a5294a421009484a42528212125252502494929242092124925240924924924824924892490924912491209924491244248912244982264489912091132222640ccc888888826222233110311888c446088c623108c042318c631023084318c6018c318610c08618618618060c30c186120c183061c20c1c183830481c1c0c0e08381c070381301c0701e0207807807804c00f007c01807c007e00338001fc000e003fe00003cfe0000001f80000001fff3fffffffffe
+/-- Packed separation masks at prime 83 for 5 moving runners. -/
+def packedLookup5Prime83 : Nat := 0x2aaaaaa00aaaa801540aaa05540282a81542a8102a150a85420a152a142842850a50a148294a10a5280a5294a421009484a42528212125252502494929242092124925240924924924824924892490924912491209924491244248912244982264489912091132222640ccc888888826222233110311888c446088c623108c042318c631023084318c6018c318610c08618618618060c30c186120c183061c20c1c183830481c1c0c0e08381c070381301c0701e0207807807804c00f007c01807c007e00338001fc000e003fe00003cfe0000001f80000001fff3fffffffffe
 
-noncomputable def cert5_83 : Cert :=
+/-- The residue sieve certificate at prime 83 for 5 moving runners. -/
+noncomputable def sieveCertificate5Prime83 : Cert :=
  (.b 14 [(5, (.b 20 [(4, (.b 25 [(3, (.b 36 [(2, .g 0 1), (7, .z), (9, .g 1 1), (14, .z), (16, .z), (21, .z), (23, .z), (25, .z), (28, .z), (30, .z), (32, .z), (37, .z), (39, .z)])), (7, (.p 2 [27,28,30])), (10, (.p 2 [30,29,28])), (13, (.p 2 [28,27,30])),
  (17, (.p 2 [27,36,26])), (20, (.p 2 [28,27,30])), (23, (.p 2 [38,26,37])), (27, (.p 2 [26,29,30])), (30, (.p 2 [38,26,37])), (33, (.p 2 [26,36,29])), (36, (.p 2 [26,29,36])), (37, (.p 2 [30,37,26])), (40, (.p 2 [36,38,26]))])), (8, (.b 23 [(7, (.p 2 [29,39,38])),
  (11, (.p 2 [26,27,36])), (14, (.p 2 [27,26,39])), (15, (.p 2 [37,25,24])), (18, (.p 2 [29,24,36])), (22, (.p 2 [24,37,29])), (25, (.p 2 [26,38,28])), (29, (.p 2 [28,27,39])), (32, (.p 2 [27,37,24])), (33, (.p 2 [37,29,24])), (36, (.p 2 [36,27,26])), (40, (.p 2 [24,39,38]))])),
@@ -69,14 +71,18 @@ noncomputable def cert5_83 : Cert :=
  (26, (.p 2 [30,25,34])), (34, (.p 2 [33,21,41])), (37, (.p 1 [37,19])), (40, (.p 2 [34,30,37]))])), (27, (.p 3 [38,36,39,29,32,33,23])), (33, (.b 29 [(14, (.p 1 [37,19])), (20, (.p 2 [27,19,39])), (26, (.p 2 [34,21,27])), (34, (.p 2 [41,31,19])), (37, (.p 1 [32,37])),
  (40, (.p 1 [37,32]))])), (39, (.b 25 [(7, (.p 1 [29,40])), (10, (.p 1 [40,29])), (13, (.p 1 [40,29])), (20, (.p 2 [39,27,31])), (37, (.p 1 [33,41])), (40, (.b 37 [(2, .g 0 41), (16, .z), (25, .z), (34, .z), (38, .z)]))]))]))])
 
-def ts5_83_0_2 : List Nat := [11, 39, 73, 15, 29, 57]
+/-- Witness times for orbit 0 at prime 83 and lift modulus 2. -/
+def orbitWitnessTimes5Prime83Orbit0Modulus2 : List Nat := [11, 39, 73, 15, 29, 57]
 
-def ts5_83_0_3 : List Nat := [1, 22, 23, 43, 59, 73, 104, 77, 115, 34, 71, 94, 13, 52, 26, 11, 95, 109, 25, 64]
+/-- Witness times for orbit 0 at prime 83 and lift modulus 3. -/
+def orbitWitnessTimes5Prime83Orbit0Modulus3 : List Nat := [1, 22, 23, 43, 59, 73, 104, 77, 115, 34, 71, 94, 13, 52, 26, 11, 95, 109, 25, 64]
 
-def ts5_83_1_2 : List Nat := [41, 11, 59, 31, 13, 73]
+/-- Witness times for orbit 1 at prime 83 and lift modulus 2. -/
+def orbitWitnessTimes5Prime83Orbit1Modulus2 : List Nat := [41, 11, 59, 31, 13, 73]
 
-def ts5_83_1_3 : List Nat := [1, 14, 73, 44, 59, 43, 32, 77, 11, 52, 88, 109, 116, 16, 97, 26, 5, 25]
+/-- Witness times for orbit 1 at prime 83 and lift modulus 3. -/
+def orbitWitnessTimes5Prime83Orbit1Modulus3 : List Nat := [1, 14, 73, 44, 59, 43, 32, 77, 11, 52, 88, 109, 116, 16, 97, 26, 5, 25]
 
-theorem chk5_83 : checkPrime 5 83 orbits5 pk5_83 cert5_83 = true := by decide +kernel
+theorem chk5_83 : checkPrime 5 83 orbits5 packedLookup5Prime83 sieveCertificate5Prime83 = true := by decide +kernel
 
 end LonelyRunner.Sieve567

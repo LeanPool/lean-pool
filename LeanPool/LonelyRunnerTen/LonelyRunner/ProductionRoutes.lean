@@ -2422,53 +2422,53 @@ theorem hypTightOrbit_of_cert {K Q0 : ℕ} {wStar : Fin K → ℕ}
 /-! ### Concrete Sporadic Tight Tuples at `K = 4, 5, 13` -/
 
 /-- Sporadic `K = 4` (`N = 5`) tight tuple `(1, 3, 4, 7)`. -/
-def wStar_K4 : Fin 4 → ℕ := ![1, 3, 4, 7]
+def wStarK4 : Fin 4 → ℕ := ![1, 3, 4, 7]
 
 /-- Sporadic `K = 5` (`N = 6`) tight tuple `(1, 3, 4, 5, 9)`. -/
-def wStar_K5 : Fin 5 → ℕ := ![1, 3, 4, 5, 9]
+def wStarK5 : Fin 5 → ℕ := ![1, 3, 4, 5, 9]
 
 /-- Sporadic `K = 13` (`N = 14`) tight tuple `(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 24)`. -/
-def wStar_K13 : Fin 13 → ℕ := ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 24]
+def wStarK13 : Fin 13 → ℕ := ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 24]
 
-theorem wStar_K4_not_dvd : ∀ i : Fin 4, ¬ 5 ∣ wStar_K4 i := by decide
+theorem wStar_K4_not_dvd : ∀ i : Fin 4, ¬ 5 ∣ wStarK4 i := by decide
 
-theorem wStar_K4_primitive : IsPrimitive wStar_K4 := by
+theorem wStar_K4_primitive : IsPrimitive wStarK4 := by
   intro n hn
   have h1 : n ∣ 1 := hn 0
   exact Nat.dvd_one.mp h1
 
-theorem wStar_K5_not_dvd : ∀ i : Fin 5, ¬ 6 ∣ wStar_K5 i := by decide
+theorem wStar_K5_not_dvd : ∀ i : Fin 5, ¬ 6 ∣ wStarK5 i := by decide
 
-theorem wStar_K5_primitive : IsPrimitive wStar_K5 := by
+theorem wStar_K5_primitive : IsPrimitive wStarK5 := by
   intro n hn
   have h1 : n ∣ 1 := hn 0
   exact Nat.dvd_one.mp h1
 
-theorem wStar_K13_not_dvd : ∀ i : Fin 13, ¬ 14 ∣ wStar_K13 i := by decide
+theorem wStar_K13_not_dvd : ∀ i : Fin 13, ¬ 14 ∣ wStarK13 i := by decide
 
-theorem wStar_K13_primitive : IsPrimitive wStar_K13 := by
+theorem wStar_K13_primitive : IsPrimitive wStarK13 := by
   intro n hn
   have h1 : n ∣ 1 := hn 0
   exact Nat.dvd_one.mp h1
 
 /-- Sporadic `K = 4` tight-orbit theorem for `w* = (1, 3, 4, 7)`. -/
-theorem tightOrbit_K4 {Q : ℕ} (hH : HypTightOrbit 4 Q wStar_K4)
+theorem tightOrbit_K4 {Q : ℕ} (hH : HypTightOrbit 4 Q wStarK4)
     {x : Fin 4 → ℤ} (hprim_x : IsPrimitiveInt x)
-    (hlift : IsTightOrbitLift 4 Q wStar_K4 x) :
+    (hlift : IsTightOrbitLift 4 Q wStarK4 x) :
     ∃ t : ℝ, ∀ i : Fin 4, 1 / ((4 : ℝ) + 1) ≤ dist1 (t * (x i : ℝ)) :=
   tightOrbit_of_hypTightOrbit wStar_K4_not_dvd wStar_K4_primitive hH hprim_x hlift
 
 /-- Sporadic `K = 5` tight-orbit theorem for `w* = (1, 3, 4, 5, 9)`. -/
-theorem tightOrbit_K5 {Q : ℕ} (hH : HypTightOrbit 5 Q wStar_K5)
+theorem tightOrbit_K5 {Q : ℕ} (hH : HypTightOrbit 5 Q wStarK5)
     {x : Fin 5 → ℤ} (hprim_x : IsPrimitiveInt x)
-    (hlift : IsTightOrbitLift 5 Q wStar_K5 x) :
+    (hlift : IsTightOrbitLift 5 Q wStarK5 x) :
     ∃ t : ℝ, ∀ i : Fin 5, 1 / ((5 : ℝ) + 1) ≤ dist1 (t * (x i : ℝ)) :=
   tightOrbit_of_hypTightOrbit wStar_K5_not_dvd wStar_K5_primitive hH hprim_x hlift
 
 /-- Sporadic `K = 13` tight-orbit theorem for `w* = (1..11, 13, 24)`. -/
-theorem tightOrbit_K13 {Q : ℕ} (hH : HypTightOrbit 13 Q wStar_K13)
+theorem tightOrbit_K13 {Q : ℕ} (hH : HypTightOrbit 13 Q wStarK13)
     {x : Fin 13 → ℤ} (hprim_x : IsPrimitiveInt x)
-    (hlift : IsTightOrbitLift 13 Q wStar_K13 x) :
+    (hlift : IsTightOrbitLift 13 Q wStarK13 x) :
     ∃ t : ℝ, ∀ i : Fin 13, 1 / ((13 : ℝ) + 1) ≤ dist1 (t * (x i : ℝ)) :=
   tightOrbit_of_hypTightOrbit wStar_K13_not_dvd wStar_K13_primitive hH hprim_x hlift
 

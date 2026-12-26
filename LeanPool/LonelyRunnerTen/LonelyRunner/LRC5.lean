@@ -91,78 +91,122 @@ theorem horb5 {q : ℕ} (hq : q.Prime) {a2 a3 b2 b3 : List ℕ}
 theorem dvd5_83 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     83 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_83
-    (horb5 (by norm_num) (a2 := ts5_83_0_2) (a3 := ts5_83_0_3) (b2 := ts5_83_1_2)
-      (b3 := ts5_83_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime83Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime83Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime83Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime83Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_101 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     101 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_101
-    (horb5 (by norm_num) (a2 := ts5_101_0_2) (a3 := ts5_101_0_3) (b2 := ts5_101_1_2)
-      (b3 := ts5_101_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime101Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime101Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime101Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime101Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_103 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     103 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_103
-    (horb5 (by norm_num) (a2 := ts5_103_0_2) (a3 := ts5_103_0_3) (b2 := ts5_103_1_2)
-      (b3 := ts5_103_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime103Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime103Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime103Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime103Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_107 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     107 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_107
-    (horb5 (by norm_num) (a2 := ts5_107_0_2) (a3 := ts5_107_0_3) (b2 := ts5_107_1_2)
-      (b3 := ts5_107_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime107Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime107Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime107Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime107Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_131 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     131 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_131
-    (horb5 (by norm_num) (a2 := ts5_131_0_2) (a3 := ts5_131_0_3) (b2 := ts5_131_1_2)
-      (b3 := ts5_131_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime131Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime131Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime131Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime131Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_149 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     149 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_149
-    (horb5 (by norm_num) (a2 := ts5_149_0_2) (a3 := ts5_149_0_3) (b2 := ts5_149_1_2)
-      (b3 := ts5_149_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime149Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime149Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime149Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime149Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_151 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     151 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_151
-    (horb5 (by norm_num) (a2 := ts5_151_0_2) (a3 := ts5_151_0_3) (b2 := ts5_151_1_2)
-      (b3 := ts5_151_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime151Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime151Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime151Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime151Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_163 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     163 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_163
-    (horb5 (by norm_num) (a2 := ts5_163_0_2) (a3 := ts5_163_0_3) (b2 := ts5_163_1_2)
-      (b3 := ts5_163_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime163Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime163Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime163Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime163Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_167 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     167 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_167
-    (horb5 (by norm_num) (a2 := ts5_167_0_2) (a3 := ts5_167_0_3) (b2 := ts5_167_1_2)
-      (b3 := ts5_167_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime167Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime167Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime167Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime167Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_173 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     173 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_173
-    (horb5 (by norm_num) (a2 := ts5_173_0_2) (a3 := ts5_173_0_3) (b2 := ts5_173_1_2)
-      (b3 := ts5_173_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime173Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime173Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime173Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime173Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem dvd5_179 (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :
     179 ∣ ∏ i, v i :=
   prime_dvd_of_checkPrime hypH_five (by norm_num) (by norm_num) (by norm_num) chk5_179
-    (horb5 (by norm_num) (a2 := ts5_179_0_2) (a3 := ts5_179_0_3) (b2 := ts5_179_1_2)
-      (b3 := ts5_179_1_3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (horb5 (by norm_num)
+      (a2 := orbitWitnessTimes5Prime179Orbit0Modulus2)
+      (a3 := orbitWitnessTimes5Prime179Orbit0Modulus3)
+      (b2 := orbitWitnessTimes5Prime179Orbit1Modulus2)
+      (b3 := orbitWitnessTimes5Prime179Orbit1Modulus3)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)) hv hprim
 
 theorem P5_dvd (v : Fin 5 → ℕ) (hv : IsCounterexample v) (hprim : IsPrimitive v) :

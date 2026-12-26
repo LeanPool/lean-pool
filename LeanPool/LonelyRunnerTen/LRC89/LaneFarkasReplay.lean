@@ -14,26 +14,38 @@ public import LeanPool.LonelyRunnerTen.LRC89.LaneFarkasVM
 
 namespace LonelyRunner.LaneFarkasVM
 
+/-- The resumable input, accumulators, and search stacks of a certificate stream. -/
 structure StreamState where
+  /-- The unconsumed packed records from the current chunk. -/
   buffer : Nat
+  /-- The number of records left in the current chunk. -/
   remaining : Nat
+  /-- The certificate chunks that have yet to be loaded. -/
   chunks : List Nat
+  /-- The packed gains from the weighted time constraints. -/
   gain : Nat
+  /-- The sum of the current time-constraint weights. -/
   weight : Nat
+  /-- The current dyadic lift coverage mask. -/
   coverage : Nat
+  /-- The pending dyadic lift frames. -/
   dyadic : List DFrame
+  /-- The pending residue-cover search frames. -/
   frames : List Frame
   deriving DecidableEq
 
+/-- A checker result that either stops or can resume from a saved state. -/
 inductive StreamResult where
   | stopped (accepted : Bool)
   | advanced (state : StreamState)
   deriving DecidableEq
 
+/-- Returns the stopped verdict or resumes the check on advancement. -/
 def StreamResult.recognize (resume : StreamState → Bool) : StreamResult → Bool
   | .stopped accepted => accepted
   | .advanced state => resume state
 
+/-- Reads one stream record and returns a resumable result. -/
 def stepResult (config : GateCfg) (finish : List Frame) (state : StreamState) : StreamResult :=
   stepStreamWith config finish .stopped
     (fun buffer remaining chunks gain weight coverage dyadic frames =>
@@ -41,6 +53,7 @@ def stepResult (config : GateCfg) (finish : List Frame) (state : StreamState) : 
     state.buffer state.remaining state.chunks state.gain state.weight state.coverage state.dyadic
     state.frames
 
+/-- Runs at most the indicated number of steps and retains any remaining state. -/
 def runPrefix (config : GateCfg) (finish : List Frame) : Nat → StreamState → StreamResult
   | 0, state => .advanced state
   | fuel + 1, state =>
@@ -88,6 +101,7 @@ private theorem stepStream_map {α β : Type} (map : α → β)
   simp only [letNat_apply]
   repeat' first | rfl | apply stepNormal_map | split
 
+/-- Runs the Boolean stream checker from a saved certificate state. -/
 def runFrom (config : GateCfg) (finish : List Frame) (fuel : Nat) (s : StreamState) : Bool :=
   runStreamCfg config finish fuel
     s.buffer s.remaining s.chunks s.gain s.weight s.coverage s.dyadic s.frames

@@ -409,47 +409,59 @@ theorem lrc_of_checkFlagSieveParams {K D kNum kDen aNum aDen : ℕ} {P : List �
 
 /-! ## §4  Certified Prime Lists & Instantiated Glue Theorems for `K = 4 .. 15` -/
 
+/-- The remaining prime cases in the flag range for 4 moving runners. -/
 def P4 : List ℕ := [17, 19, 23, 29]
 
+/-- The remaining prime cases in the flag range for 5 moving runners. -/
 def P5 : List ℕ := [29, 31, 37, 41, 43, 47, 53]
 
+/-- The remaining prime cases in the flag range for 6 moving runners. -/
 def P6 : List ℕ := [37, 41, 43, 47, 53, 59, 61, 67, 71, 73]
 
+/-- The remaining prime cases in the flag range for 7 moving runners. -/
 def P7 : List ℕ := [53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109]
 
+/-- The remaining prime cases in the flag range for 8 moving runners. -/
 def P8 : List ℕ :=
   [67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157]
 
+/-- The remaining prime cases in the flag range for 9 moving runners. -/
 def P9 : List ℕ :=
   [83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179,
    181, 191, 193, 197, 199, 211]
 
+/-- The remaining prime cases in the flag range for 10 moving runners. -/
 def P10 : List ℕ :=
   [101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193,
    197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269]
 
+/-- The remaining prime cases in the flag range for 11 moving runners. -/
 def P11 : List ℕ :=
   [127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227,
    229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337,
    347, 349]
 
+/-- The remaining prime cases in the flag range for 12 moving runners. -/
 def P12 : List ℕ :=
   [149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241,
    251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359,
    367, 373, 379, 383, 389, 397, 401, 409, 419, 421]
 
+/-- The remaining prime cases in the flag range for 13 moving runners. -/
 def P13 : List ℕ :=
   [173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271,
    277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389,
    397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503,
    509]
 
+/-- The remaining prime cases in the flag range for 14 moving runners. -/
 def P14 : List ℕ :=
   [197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307,
    311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421,
    431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547,
    557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617]
 
+/-- The remaining prime cases in the flag range for 15 moving runners. -/
 def P15 : List ℕ :=
   [227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331,
    337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443,

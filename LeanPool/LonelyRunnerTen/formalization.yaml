@@ -19,18 +19,35 @@ sources:
   id: https://doi.org/10.37236/14972
   authors:
   - Tanupat Trakulthongchai
-  note: The nine- and ten-runner proofs adapt the prime sieve and dyadic lifting from
-    the cited article.
-- title: Subproblems, machinery, barriers, and new bounds across the lonely runner
-    conjecture
+  note: The article proves the nine- and ten-runner cases. The Lean development
+    supplies kernel-checked proofs of these and the smaller cases.
+- title: 'The lonely runner conjecture holds for up to twenty runners: manuscript,
+    Lean 4 verification, and unified archive (v3.0.0)'
   id: https://doi.org/10.5281/zenodo.25305946
   authors:
   - David H. Silver
-  relationship: formalizes
-  note: The Lean proof covers through ten runners. The companion archive uses external
-    computation for larger cases.
+  relationship: background
+  note: The imported Lean kernel proof covers through ten runners. The unified archive
+    uses external computations for larger cases.
+- title: Fourteen and fifteen lonely runners
+  id: https://arxiv.org/abs/2609.02604v2
+  authors:
+  - Jaan Allikvere
+  relationship: adapts
+  note: The projected-lattice covolume argument in KZBasis is adapted from this paper.
+- title: The lonely runner with seven runners
+  id: https://doi.org/10.37236/772
+  authors:
+  - Javier Barajas
+  - Oriol Serra
+  relationship: independently-proves
 - title: The lonely runner conjecture holds for eight runners
   id: https://doi.org/10.1090/mcom/4243
+  authors:
+  - Matthieu Rosenfeld
+  relationship: independently-proves
+- title: The lonely runner conjecture holds for nine runners
+  id: https://arxiv.org/abs/2512.01912v2
   authors:
   - Matthieu Rosenfeld
   relationship: independently-proves
@@ -39,6 +56,18 @@ related_formalizations:
   id: https://github.com/silverdavi/lonely-runner-ten-palomar/tree/13c844837c432cf6f706e4e501d9ff5ccc16113f
   relationship: adapts
   note: 'Source revision recorded on import: 13c844837c432cf6f706e4e501d9ff5ccc16113f.'
+- name: The lonely runner conjecture for eight and nine runners
+  id: https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners/tree/6d3b16cdfe03c554fb2780d3b07d41483d2986d3
+  relationship: independent
+  note: Vico Bonfioli independently proved the eight- and nine-runner cases in Lean.
+- name: lean4-lonely-runner
+  id: https://github.com/chlciallo/lean4-lonely-runner/tree/e790d70d2fac2fa2a92d5624091f01fdbd231a0a
+  relationship: independent
+  note: Honglu Chen previously formalized the cases through seven runners.
+- name: Formal Conjectures
+  id: https://github.com/google-deepmind/formal-conjectures/blob/db25529edfa9c43165484aa76252d0aaf2cfeadd/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean
+  relationship: builds-on
+  note: Source of the signed-speed formulation on the unit circle.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

@@ -16,6 +16,7 @@ def clsN (q n : Nat) : Nat := min (n % q) (q - n % q)
 /-- `x` is bad at time `T` (modulo `q`, `K` speeds). -/
 def isBad (K q x T : Nat) : Bool := decide ((K + 1) * clsN q (T * x) < q)
 
+/-- Accumulates times at which the specified coordinate fails separation. -/
 def badMaskAux (K q x : Nat) : Nat → Nat → Nat
   | 0, acc => acc
   | T + 1, acc => badMaskAux K q x T (if isBad K q x (T + 1) then acc ||| (1 <<< (T + 1)) else acc)
@@ -92,6 +93,7 @@ def maskT (K N T allD : Nat) : List Nat → Nat → Nat → Nat
       (acc &&& ((if isBad K (2 * N) a T then 0 else allD ^^^ patO K j) |||
                 (if isBad K (2 * N) (a + N) T then 0 else patO K j)))
 
+/-- Collects the dyadic child indices into a bit mask. -/
 def orKids : List (Nat × DT) → Nat → Nat
   | [], om => om
   | (δ, _) :: r, om => orKids r (om ||| (1 <<< δ))
@@ -109,10 +111,12 @@ def dchk (K q : Nat) : Nat → Nat → List Nat → DT → Bool
       == allD) &&
     kids.all (fun p => decide (p.1 < 2 ^ K) && dchk K q f (e + 1) (childOf w N p.1) p.2)
 
+/-- Collects the residue branch indices into a bit mask. -/
 def orXs : List (Nat × Cert) → Nat → Nat
   | [], om => om
   | (x, _) :: r, om => orXs r (om ||| (1 <<< x))
 
+/-- Checks successive residue branches while extending the forbidden-class mask. -/
 def loopX (step : Nat → Nat → Cert → Bool) : List (Nat × Cert) → Nat → Bool
   | [], _ => true
   | (x, c) :: xs, forb => step x forb c && loopX step xs (forb ||| (1 <<< x))
@@ -122,6 +126,7 @@ def goodChk (K q : Nat) (orbits : List (List Nat)) (P : List Nat) (o u : Nat) : 
   P.length == K && (orbits.getD o []).length == K && decide P.Nodup &&
     maskOf P == maskOf ((orbits.getD o []).map (fun j => clsN q (u * j)))
 
+/-- Checks whether the certificate bound permits pruning the current branch. -/
 def pruneOk (r k allX forb : Nat) (W : List Nat) : Option (Nat × Nat × Nat × Nat × Nat) → Bool
   | none => false
   | some (_, _, _, _, ov) =>

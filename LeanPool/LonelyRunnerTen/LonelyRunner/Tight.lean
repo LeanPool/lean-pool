@@ -44,9 +44,9 @@ Works for any `K` and any `N = K + 1` (prime or composite), and any modulus `Q` 
 Ports the `K = 16`, `Q ≥ 257` arithmetic reduction directly into `LonelyRunner`'s `dist1` /
 `Tight 16 257` interface:
 
-* `Lemma11_16`: the explicit `ZMod 17` polynomial-method hypothesis (Sungkawichai and
+* `Lemma11ForSixteen`: the explicit `ZMod 17` polynomial-method hypothesis (Sungkawichai and
 Trakulthongchai, Proposition 4.1).
-* `tight16_of_lemma11 : Lemma11_16 → Tight 16 257`.
+* `tight16_of_lemma11 : Lemma11ForSixteen → Tight 16 257`.
 -/
 
 @[expose] public section
@@ -658,12 +658,12 @@ theorem tight_lift_hasLR_of_H {K Q : ℕ} (hH : HypTightH K Q) {v : Fin K → �
       · exact Int.natCast_dvd_natCast.mp hpv
     exact hp.ne_one (hprim p hall)
 
-/-! ### Part 2: `K = 16` Lemma 10 reduction (`Tight 16 257` from `Lemma11_16`) -/
+/-! ### Part 2: `K = 16` Lemma 10 reduction (`Tight 16 257` from `Lemma11ForSixteen`) -/
 
 /-- Explicit `ZMod 17` statement of Lemma 11 (Sungkawichai and Trakulthongchai, Proposition 4.1, https://arxiv.org/abs/2604.23906v3):
 if `u : Fin 16 → ZMod 17` has both a zero coordinate and a nonzero coordinate, then there exist
 integers `s, n` such that `s * u i + n * (i + 1) ∉ {0, -1}` in `ZMod 17` for all `i : Fin 16`. -/
-def Lemma11_16 : Prop :=
+def Lemma11ForSixteen : Prop :=
   ∀ u : Fin 16 → ZMod 17, (∃ i, u i = 0) → (∃ i, u i ≠ 0) →
     ∃ s n : ℤ, ∀ i : Fin 16,
       (s : ZMod 17) * u i + (n : ZMod 17) * (((i : ℕ) + 1 : ℕ) : ZMod 17) ≠ 0 ∧
@@ -744,8 +744,8 @@ theorem lemma10_of_residues {Q : ℕ} (hQ : 257 ≤ Q) {x : Fin 16 → ℤ}
   have hc15R : (c : ℝ) ≤ 15 := by exact_mod_cast hc15
   apply le_dist1_of_mem (q + r * a) <;> linarith
 
-/-- **Lemma 10 for `K = 16` (`Tight 16 257`) assuming `Lemma11_16`.** -/
-theorem tight16_of_lemma11 (h11 : Lemma11_16) : Tight 16 257 := by
+/-- **Lemma 10 for `K = 16` (`Tight 16 257`) assuming `Lemma11ForSixteen`.** -/
+theorem tight16_of_lemma11 (h11 : Lemma11ForSixteen) : Tight 16 257 := by
   intro Q hQ _ x hx hnd
   by_cases hz : ∃ i : Fin 16, (17 : ℤ) ∣ x i
   · set u : Fin 16 → ZMod 17 := fun i => (x i : ZMod 17)

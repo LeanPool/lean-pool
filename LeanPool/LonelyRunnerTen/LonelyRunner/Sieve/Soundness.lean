@@ -427,6 +427,7 @@ theorem testBit_maskOf (l : List ℕ) (x : ℕ) : Nat.testBit (maskOf l) x = tru
     tauto
 
 
+/-- The natural number represented by a Boolean bit. -/
 def bv (b : Bool) : ℕ := if b then 1 else 0
 
 /-- per-bit value of the 4 counter planes -/
@@ -434,6 +435,7 @@ def cval (st : ℕ × ℕ × ℕ × ℕ × ℕ) (x : ℕ) : ℕ :=
   bv (Nat.testBit st.1 x) + 2 * bv (Nat.testBit st.2.1 x) + 4 * bv (Nat.testBit st.2.2.1 x) +
     8 * bv (Nat.testBit st.2.2.2.1 x)
 
+/-- Relates a packed Boolean counter to its exact or saturated value. -/
 def cInv (st : ℕ × ℕ × ℕ × ℕ × ℕ) (x n : ℕ) : Prop :=
  (Nat.testBit st.2.2.2.2 x = true ∧ 16 ≤ n) ∨ (Nat.testBit st.2.2.2.2 x = false ∧ cval st x = n)
 

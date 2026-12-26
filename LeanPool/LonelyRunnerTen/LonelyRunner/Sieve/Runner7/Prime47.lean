@@ -13,9 +13,11 @@ public import LeanPool.LonelyRunnerTen.LonelyRunner.Sieve.Runner7.Config
 
 namespace LonelyRunner.Sieve567
 
-def pk6_47 : Nat := 0xaaa02a80502815082850a02942100948480909210049248248124048922088912091111011118822118804318408618401830602060608380c04c0380201e00338000380000fcfffffe
+/-- Packed separation masks at prime 47 for 6 moving runners. -/
+def packedLookup6Prime47 : Nat := 0xaaa02a80502815082850a02942100948480909210049248248124048922088912091111011118822118804318408618401830602060608380c04c0380201e00338000380000fcfffffe
 
-noncomputable def cert6_47 : Cert :=
+/-- The residue sieve certificate at prime 47 for 6 moving runners. -/
+noncomputable def sieveCertificate6Prime47 : Cert :=
  (.b 7 [(6, (.b 9 [(5, (.b 11 [(4, (.b 14 [(3, (.b 21 [(2, .g 0 1), (7, (.d (.br [5, 43, 29, 31, 23, 13, 37, 17] [(43, .even), (53, (.br [13, 81] []))]))),
  (9, (.d (.br [5, 19, 29, 23, 31, 35, 43, 11, 15, 45] [(0, (.br [7, 37, 83, 53, 25, 69, 45, 87] [(30, (.br [69, 71, 55, 133] [])), (53, (.br [25, 19, 39, 149] []))])), (30, (.br [3, 91] [])), (43, .even), (53, (.br [19, 75] []))]))),
  (11, (.d (.br [5, 41, 19, 27, 15, 3, 7, 31, 33, 45] [(31, (.br [1, 93] [])), (43, .even), (53, (.br [1, 17, 81, 15, 9, 77, 13, 79] []))]))), (18, (.d (.br [5, 41, 27, 43, 13, 23, 33, 1, 17, 21] [(30, (.br [3, 91] [])), (42, .even), (52, (.br [13, 81] []))]))),
@@ -172,6 +174,6 @@ noncomputable def cert6_47 : Cert :=
  (12, (.d (.br [29, 13, 23, 35, 3, 21, 37, 5] [(60, .even)])))]))])), (19, (.b 16 [(12, (.b 21 [(2, .z), (11, (.d (.br [21, 1, 19, 17, 15, 33, 37, 35] [(61, .even)]))), (18, (.d (.br [21, 1, 19, 17, 29, 23, 35, 41] [(60, .even)])))])), (15, (.p 1 [12,21])), (18, (.b 23 [(2, .z),
  (4, (.d (.br [1, 41, 17, 15, 19, 39, 21, 7, 9, 29] [(60, .even)]))), (8, (.d (.br [21, 1, 19, 33, 23, 17, 43, 39] [(60, .even)])))]))])), (23, (.p 2 [16,23,15,21,17]))]))]))])
 
-theorem chk6_47 : checkPrime 6 47 orbits6 pk6_47 cert6_47 = true := by decide +kernel
+theorem chk6_47 : checkPrime 6 47 orbits6 packedLookup6Prime47 sieveCertificate6Prime47 = true := by decide +kernel
 
 end LonelyRunner.Sieve567

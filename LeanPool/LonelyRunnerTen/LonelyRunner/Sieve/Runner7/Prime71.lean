@@ -13,9 +13,11 @@ public import LeanPool.LonelyRunnerTen.LonelyRunner.Sieve.Runner7.Config
 
 namespace LonelyRunner.Sieve567
 
-def pk6_71 : Nat := 0xaaaaa00aaa801502a80550282a0542a040a142a1420a14a14280a1085294021294a420212909094092125242092124909004924924824920492404922491208922489109122448902222444c82644444440c4444622088c442230118c423102318c210806308610c08618618401830c186020c183060830303070480c0e07020701c0701300f00e0080f003c00ce001f0006007f000073e000000f8000000ffcffffffffe
+/-- Packed separation masks at prime 71 for 6 moving runners. -/
+def packedLookup6Prime71 : Nat := 0xaaaaa00aaa801502a80550282a0542a040a142a1420a14a14280a1085294021294a420212909094092125242092124909004924924824920492404922491208922489109122448902222444c82644444440c4444622088c442230118c423102318c210806308610c08618618401830c186020c183060830303070480c0e07020701c0701300f00e0080f003c00ce001f0006007f000073e000000f8000000ffcffffffffe
 
-noncomputable def cert6_71 : Cert :=
+/-- The residue sieve certificate at prime 71 for 6 moving runners. -/
+noncomputable def sieveCertificate6Prime71 : Cert :=
  (.b 11 [(6, (.b 14 [(5, (.b 17 [(4, (.b 21 [(3, (.b 31 [(2, .g 0 1), (7, .z),
  (9, (.d (.br [7, 63, 29, 43, 35, 17, 23, 47, 51] [(0, (.br [11, 55, 127, 79, 37, 103, 69, 131] [(30, (.br [85, 199] [])), (53, (.br [57, 227] []))])), (30, (.br [5, 137] [])), (43, .even), (53, (.br [19, 123] []))]))), (14, .z), (16, .z),
  (18, (.d (.br [7, 61, 29, 41, 63, 5, 11, 21, 49, 65] [(30, (.br [3, 137] [])), (42, .even), (52, (.br [19, 123] []))]))), (23, .z), (25, .z), (30, .z), (32, .z)])), (7, (.b 26 [(8, .z),
@@ -547,6 +549,6 @@ noncomputable def cert6_71 : Cert :=
  (22, (.p 2 [14,33,18])), (28, (.p 2 [14,19,16])), (31, (.p 2 [33,24,29])), (34, (.p 2 [18,16,24]))])), (18, (.b 21 [(17, (.p 2 [23,18,19])), (24, (.p 2 [14,25,19])), (27, (.p 2 [18,14,33])), (30, (.p 1 [18,29])), (34, (.p 2 [18,33,14]))])), (30, (.b 35 [(4, (.b 23 [(15, .z),
  (22, .z), (28, .z), (31, .z), (34, (.d (.br [1, 53, 23, 25, 41, 31, 13, 11, 27, 33] [(19, (.br [41, 67, 51, 91] [])), (56, .even)])))])), (8, (.p 1 [29,20]))]))]))]))])
 
-theorem chk6_71 : checkPrime 6 71 orbits6 pk6_71 cert6_71 = true := by decide +kernel
+theorem chk6_71 : checkPrime 6 71 orbits6 packedLookup6Prime71 sieveCertificate6Prime71 = true := by decide +kernel
 
 end LonelyRunner.Sieve567

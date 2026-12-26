@@ -52,9 +52,9 @@ counterexample product bound (`hprod` in `LonelyRunner.Glue`):
      `FlagBound.lemma_X2_shape`, and `(∏ v)^(2/n) ≤ pref * (∏ u)^(2/n) / (4 * n² * K_n)` to bound
      `log (∏ v_k)`.
 
-4. **Two-Threshold Waste Closure (`U_bound`, `U_sub_PD_mono`, `heavy_class_closed_PD`):**
-   * Defines `U_bound` and proves purely algebraically (without derivatives) that
-     `d ↦ U_bound n k pref K_n th2 d - (logNL + (k - 1) * log d)` is strictly increasing on
+4. **Two-Threshold Waste Closure (`classLogBound`, `U_sub_PD_mono`, `heavy_class_closed_PD`):**
+   * Defines `classLogBound` and proves purely algebraically (without derivatives) that
+     `d ↦ classLogBound n k pref K_n th2 d - (logNL + (k - 1) * log d)` is strictly increasing on
      `(0, 1 / √th2)` (`U_sub_PD_mono`, `U_sub_PD_strictMono`).
    * Deduces `heavy_class_closed_PD`: any heavy parallel class of size `k` (`2 ≤ k < n`) and common
      divisor `d ≥ 1` meeting the two-threshold test at `G_p` contradicts a counterexample below the
@@ -1529,13 +1529,16 @@ theorem lemma_X3_log_prod {n k e : ℕ} (hn : 0 < n)
 
 end LemmaX
 
-/-! ## §4  Two-Threshold Waste Closure (`U_bound`, `U_sub_PD_mono`, `heavy_class_closed_PD`) -/
+/-! ## §4 Two-Threshold Waste Closure
+
+This section proves `classLogBound`, `U_sub_PD_mono`, and `heavy_class_closed_PD`.
+-/
 
 section HeavyClassClosure
 
 /-- The Lemma X(X3) log-product upper-bound curve `U(d)` as a function of the parallel-class
 divisor `d`, with `th2 = 2^j * (F / j)^j / η²` so `ρ_hi = d² * th2`. -/
-noncomputable def U_bound (n k : ℕ) (pref K_n th2 d : ℝ) : ℝ :=
+noncomputable def classLogBound (n k : ℕ) (pref K_n th2 d : ℝ) : ℝ :=
   ((n : ℝ) / 2) *
     Real.log
       (pref *
@@ -1543,7 +1546,7 @@ noncomputable def U_bound (n k : ℕ) (pref K_n th2 d : ℝ) : ℝ :=
           ((k : ℝ) / (n : ℝ))) /
         (4 * (n : ℝ) ^ 2 * K_n))
 
-/-- Chained Lemma X(X1) + (X2) + (X3) bound landing directly in `U_bound`. -/
+/-- Chained Lemma X(X1) + (X2) + (X3) bound landing directly in `classLogBound`. -/
 theorem lemma_X3_log_prod_of_X1 {n j k : ℕ} (hj : 1 ≤ j)
     (v : Fin n → ℕ) (hv : ∀ i, 0 < v i)
     (u : Fin n → ℝ) (hu : ∀ i, 0 < u i ∧ u i ≤ 1)
@@ -1559,7 +1562,7 @@ theorem lemma_X3_log_prod_of_X1 {n j k : ℕ} (hj : 1 ≤ j)
     (hv_u :
       (∏ i : Fin n, (v i : ℝ)) ^ ((2 : ℝ) / (n : ℝ)) ≤
         pref * (∏ i : Fin n, u i) ^ ((2 : ℝ) / (n : ℝ)) / (4 * (n : ℝ) ^ 2 * K_n)) :
-    Real.log (∏ i : Fin n, (v i : ℝ)) ≤ U_bound n k pref K_n th2 d := by
+    Real.log (∏ i : Fin n, (v i : ℝ)) ≤ classLogBound n k pref K_n th2 d := by
   have hn : 0 < n := lt_trans hk hkn
   have hCc : Cᶜ.Nonempty := by
     rw [← Finset.card_pos, Finset.card_compl, Fintype.card_fin, hk_eq]
@@ -1576,7 +1579,7 @@ theorem lemma_X3_log_prod_of_X1 {n j k : ℕ} (hj : 1 ≤ j)
   rw [hsub_cast] at hX3
   exact hX3
 
-/-- Exact algebraic decomposition of `U_bound n k pref K_n th2 d - (logNL + (k - 1) * log d)`:
+/-- Exact algebraic decomposition of `classLogBound n k pref K_n th2 d - (logNL + (k - 1) * log d)`:
 the `(d²)^(k/n)` factor inside `(n/2) * log(...)` contributes `k * log d`, so subtracting
 `(k - 1) * log d` leaves `+ log d - (k / 2) * log (1 - d² * th2)` plus a
 `d`-independent constant. -/
@@ -1584,7 +1587,7 @@ private theorem U_sub_PD_decomp {n k : ℕ} (hk2 : 2 ≤ k) (hkn : k < n)
     {pref K_n th2 logNL d : ℝ}
     (hpref : pref ≠ 0) (hKn : K_n ≠ 0) (hth2 : 0 < th2)
     (hd : 0 < d) (hd_lt : d ^ 2 * th2 < 1) :
-    U_bound n k pref K_n th2 d - (logNL + ((k : ℝ) - 1) * Real.log d) =
+    classLogBound n k pref K_n th2 d - (logNL + ((k : ℝ) - 1) * Real.log d) =
       (((n : ℝ) / 2) * Real.log (pref / (4 * (n : ℝ) ^ 2 * K_n)) +
         ((k : ℝ) / 2) * Real.log (((n : ℝ) - (k : ℝ)) * th2 / (k : ℝ)) - logNL) +
       Real.log d - ((k : ℝ) / 2) * Real.log (1 - d ^ 2 * th2) := by
@@ -1611,7 +1614,7 @@ private theorem U_sub_PD_decomp {n k : ℕ} (hk2 : 2 ≤ k) (hkn : k < n)
       pref * (base ^ ((k : ℝ) / (n : ℝ))) / (4 * (n : ℝ) ^ 2 * K_n) =
         (pref / (4 * (n : ℝ) ^ 2 * K_n)) * (base ^ ((k : ℝ) / (n : ℝ))) := by
     ring
-  unfold U_bound
+  unfold classLogBound
   change ((n : ℝ) / 2) *
       Real.log (pref * (base ^ ((k : ℝ) / (n : ℝ))) / (4 * (n : ℝ) ^ 2 * K_n)) -
       (logNL + ((k : ℝ) - 1) * Real.log d) = _
@@ -1626,14 +1629,14 @@ private theorem U_sub_PD_decomp {n k : ℕ} (hk2 : 2 ≤ k) (hkn : k < n)
 
 /-- **Strict Monotonicity of `U(d) - PD(d)` (`U_sub_PD_strictMono`):**
 For `2 ≤ k < n`, `0 < pref`, `0 < K_n`, `0 < th2`, and `0 < d₁ < d₂` with `d₂² * th2 < 1`,
-`U_bound n k pref K_n th2 d₁ - (logNL + (k - 1) * log d₁) <
-  U_bound n k pref K_n th2 d₂ - (logNL + (k - 1) * log d₂)`. -/
+`classLogBound n k pref K_n th2 d₁ - (logNL + (k - 1) * log d₁) <
+  classLogBound n k pref K_n th2 d₂ - (logNL + (k - 1) * log d₂)`. -/
 theorem U_sub_PD_strictMono {n k : ℕ} (hk2 : 2 ≤ k) (hkn : k < n)
     {pref K_n th2 : ℝ} (logNL : ℝ) {d₁ d₂ : ℝ}
     (hpref : 0 < pref) (hKn : 0 < K_n) (hth2 : 0 < th2)
     (hd₁ : 0 < d₁) (hd₁₂ : d₁ < d₂) (hd₂_lt : d₂ ^ 2 * th2 < 1) :
-    U_bound n k pref K_n th2 d₁ - (logNL + ((k : ℝ) - 1) * Real.log d₁) <
-      U_bound n k pref K_n th2 d₂ - (logNL + ((k : ℝ) - 1) * Real.log d₂) := by
+    classLogBound n k pref K_n th2 d₁ - (logNL + ((k : ℝ) - 1) * Real.log d₁) <
+      classLogBound n k pref K_n th2 d₂ - (logNL + ((k : ℝ) - 1) * Real.log d₂) := by
   have hd₂ : 0 < d₂ := lt_trans hd₁ hd₁₂
   have hd₁_sq_lt : d₁ ^ 2 < d₂ ^ 2 := pow_lt_pow_left₀ hd₁₂ hd₁.le (by decide)
   have hd₁_lt : d₁ ^ 2 * th2 < 1 :=
@@ -1655,14 +1658,14 @@ theorem U_sub_PD_strictMono {n k : ℕ} (hk2 : 2 ≤ k) (hkn : k < n)
 
 /-- **Monotonicity of `U(d) - PD(d)` (`U_sub_PD_mono`):**
 For `2 ≤ k < n`, `0 < pref`, `0 < K_n`, `0 < th2`, and `0 < d₁ ≤ d₂` with `d₂² * th2 < 1`,
-`U_bound n k pref K_n th2 d₁ - (logNL + (k - 1) * log d₁) ≤
-  U_bound n k pref K_n th2 d₂ - (logNL + (k - 1) * log d₂)`. -/
+`classLogBound n k pref K_n th2 d₁ - (logNL + (k - 1) * log d₁) ≤
+  classLogBound n k pref K_n th2 d₂ - (logNL + (k - 1) * log d₂)`. -/
 theorem U_sub_PD_mono {n k : ℕ} (hk2 : 2 ≤ k) (hkn : k < n)
     {pref K_n th2 : ℝ} (logNL : ℝ) {d₁ d₂ : ℝ}
     (hpref : 0 < pref) (hKn : 0 < K_n) (hth2 : 0 < th2)
     (hd₁ : 0 < d₁) (hd₁₂ : d₁ ≤ d₂) (hd₂_lt : d₂ ^ 2 * th2 < 1) :
-    U_bound n k pref K_n th2 d₁ - (logNL + ((k : ℝ) - 1) * Real.log d₁) ≤
-      U_bound n k pref K_n th2 d₂ - (logNL + ((k : ℝ) - 1) * Real.log d₂) := by
+    classLogBound n k pref K_n th2 d₁ - (logNL + ((k : ℝ) - 1) * Real.log d₁) ≤
+      classLogBound n k pref K_n th2 d₂ - (logNL + ((k : ℝ) - 1) * Real.log d₂) := by
   rcases eq_or_lt_of_le hd₁₂ with rfl | hlt
   · exact le_rfl
   · exact (U_sub_PD_strictMono hk2 hkn logNL hpref hKn hth2 hd₁ hlt hd₂_lt).le
@@ -1674,8 +1677,9 @@ coordinates of `v` in a subset `C` of size `k` (`2 ≤ k < n`).
 If the threshold `G_p > 0` satisfies:
 1. `B₀ ≤ logNL + (k - 1) * log G_p`,
 2. `G_p² * th2 < 1`,
-3. `U_bound n k pref K_n th2 G_p ≤ B₀`,
-and whenever `(d : ℝ)² * th2 < 1` Lemma X(X3) gives `log (∏ v_i) ≤ U_bound n k pref K_n th2 d`,
+3. `classLogBound n k pref K_n th2 G_p ≤ B₀`,
+and whenever `(d : ℝ)² * th2 < 1` Lemma X(X3) gives
+`log (∏ v_i) ≤ classLogBound n k pref K_n th2 d`,
 then `False` for every `d ≥ 1`. -/
 theorem heavy_class_closed_PD {n k : ℕ} (hk2 : 2 ≤ k) (hkn : k < n)
     (v : Fin n → ℕ) (hv : ∀ i, 0 < v i)
@@ -1688,9 +1692,9 @@ theorem heavy_class_closed_PD {n k : ℕ} (hk2 : 2 ≤ k) (hkn : k < n)
     (hprior : Real.log (∏ i : Fin n, (v i : ℝ)) < B₀)
     (hGp_PD : B₀ ≤ logNL + ((k : ℝ) - 1) * Real.log G_p)
     (hGp_th2 : G_p ^ 2 * th2 < 1)
-    (hGp_U : U_bound n k pref K_n th2 G_p ≤ B₀)
+    (hGp_U : classLogBound n k pref K_n th2 G_p ≤ B₀)
     (hU_le : (d : ℝ) ^ 2 * th2 < 1 →
-      Real.log (∏ i : Fin n, (v i : ℝ)) ≤ U_bound n k pref K_n th2 (d : ℝ)) :
+      Real.log (∏ i : Fin n, (v i : ℝ)) ≤ classLogBound n k pref K_n th2 (d : ℝ)) :
     False := by
   have hm1 : 1 ≤ C.card := by omega
   have hwaste := waste_log v hv P hP d hd C hdiv hm1

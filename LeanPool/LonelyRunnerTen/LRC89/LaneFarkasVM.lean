@@ -34,14 +34,17 @@ namespace LonelyRunner
 
 namespace LaneFarkasVM
 
+/-- Evaluates a natural number before passing it to its continuation. -/
 @[inline] def letNat {α : Type} (x : Nat) (k : Nat → α) : α :=
   @Nat.casesOn (fun _ => α) x (k 0) (fun n => k (Nat.succ n))
 
+/-- Evaluates the entries of a list before passing it to its continuation. -/
 def letList {α : Type} : List Nat → (List Nat → α) → α
   | [] => fun k => k []
   | x :: xs => fun k =>
     letNat x (fun vx => letList xs (fun vxs => k (vx :: vxs)))
 
+/-- Gives the least natural representative of a residue up to sign. -/
 def foldedMod (q a : Nat) : Nat :=
   let r := Nat.mod a q
   let qr := Nat.sub q r
@@ -51,7 +54,8 @@ def foldedMod (q a : Nat) : Nat :=
 
 /-- Modular inverse `x^(q - 2) mod q` by binary exponentiation (`q` prime). -/
 def powMod (base exp q : Nat) : Nat :=
-  let rec go (fuel b e acc : Nat) : Nat :=
+  let rec /-- Accumulates modular powers while consuming the exponent bits. -/
+    go (fuel b e acc : Nat) : Nat :=
     match fuel with
     | 0 => acc
     | f + 1 =>
@@ -59,26 +63,31 @@ def powMod (base exp q : Nat) : Nat :=
       else go f ((b * b) % q) (e >>> 1) (if (e &&& 1) == 1 then (acc * b) % q else acc)
   go 16 (base % q) exp 1
 
+/-- Recomputes the spread, coverage, and inverse tables for a prime gate. -/
 def expectedTables (K q nt : Nat) : Nat × Nat × Nat :=
   let N := K + 1
-  let rec loopT (t spAcc : Nat) : Nat :=
+  let rec /-- Packs the spread rows for the time indices into a single mask. -/
+    loopT (t spAcc : Nat) : Nat :=
     match t with
     | 0 => spAcc
     | t' + 1 =>
       let curT := t' + 1
-      let rec loopX (x rowSp : Nat) : Nat :=
+      let rec /-- Builds the spread row for a fixed time index. -/
+        loopX (x rowSp : Nat) : Nat :=
         match x with
         | 0 => rowSp
         | x' + 1 =>
           let curX := x' + 1
           loopX x' (if N * foldedMod q (curT * curX) < q then rowSp ||| (1 <<< (8 * x')) else rowSp)
       loopT t' (spAcc ||| (loopX nt 0 <<< (8 * nt * t')))
-  let rec loopXI (x covAcc invAcc : Nat) : Nat × Nat :=
+  let rec /-- Packs the coverage and inverse rows for the residue classes. -/
+    loopXI (x covAcc invAcc : Nat) : Nat × Nat :=
     match x with
     | 0 => (covAcc, invAcc)
     | x' + 1 =>
       let curX := x' + 1
-      let rec loopTc (t cMask : Nat) : Nat :=
+      let rec /-- Builds the coverage row for a fixed residue class. -/
+        loopTc (t cMask : Nat) : Nat :=
         match t with
         | 0 => cMask
         | t' + 1 =>
@@ -93,10 +102,12 @@ def expectedTables (K q nt : Nat) : Nat × Nat × Nat :=
 def dBlockMask (L v : Nat) : Nat :=
   ((1 <<< L) - 1) <<< (v * L)
 
+/-- Repeats a mask at a fixed bit stride to encode coordinate blocks. -/
 def dRepMask : Nat → Nat → Nat → Nat
   | 0, _, _ => 0
   | k + 1, L, mask => mask ||| (dRepMask k L mask <<< L)
 
+/-- Builds a mask for a dyadic coordinate with a fixed bit value. -/
 def dFastPat : Nat → Nat → Nat → Nat
   | 0, _, _ => 0
   | m + 1, a, v =>
@@ -104,22 +115,28 @@ def dFastPat : Nat → Nat → Nat → Nat
     else if a == m then dBlockMask (1 <<< m) v
     else 0
 
+/-- Builds the odd-coordinate pattern masks for the dyadic checker. -/
 def mkPatO (K : Nat) : List Nat :=
-  let rec go (rem j : Nat) : List Nat :=
+  let rec /-- Builds the pattern masks starting at the given coordinate. -/
+    go (rem j : Nat) : List Nat :=
     match rem with
     | 0 => []
     | r + 1 => dFastPat K j 1 :: go r (j + 1)
   go K 0
 
+/-- Extracts the byte-spaced spread row for time `t` from the packed table. -/
 @[inline] def getSp (spT nt rowMask t : Nat) : Nat :=
   Nat.land (Nat.shiftRight spT (Nat.mul (Nat.mul 8 nt) (Nat.sub t 1))) rowMask
 
+/-- Extracts the mask of times covered by residue class `x`. -/
 @[inline] def getCov (covT nt fullTime x : Nat) : Nat :=
   Nat.land (Nat.shiftRight covT (Nat.mul nt (Nat.sub x 1))) fullTime
 
+/-- Extracts the folded inverse of residue class `x` from the packed table. -/
 @[inline] def getInv (invT x : Nat) : Nat :=
   Nat.land (Nat.shiftRight invT (Nat.mul 16 (Nat.sub x 1))) 65535
 
+/-- Sums the positive parts of active lane gains above the threshold. -/
 @[inline] def lagrangianExcess (gAcc active maskEven tau : Nat) : Nat :=
   let d := Nat.add (Nat.land gAcc (Nat.mul 127 active)) (Nat.mul (Nat.sub 128 tau) active)
   let hb := Nat.land (Nat.shiftRight d 7) active
@@ -127,6 +144,7 @@ def mkPatO (K : Nat) : List Nat :=
   let e1 := Nat.add (Nat.land e maskEven) (Nat.land (Nat.shiftRight e 8) maskEven)
   Nat.mod e1 65535
 
+/-- Checks a weighted uncovered time and adds its spread row to the gains. -/
 def addPlane (nt uncov spT rowMask p g wTot : Nat) : Bool × Nat × Nat :=
   let w := Nat.land (Nat.shiftRight p 9) 15
   match Nat.beq w 0 with
@@ -142,6 +160,7 @@ def addPlane (nt uncov spT rowMask p g wTot : Nat) : Bool × Nat × Nat :=
       | false => (false, 0, 0)
     | false => (false, 0, 0)
 
+/-- Validates and accumulates three packed weighted time constraints. -/
 def add3Planes (nt uncov spT rowMask p1 p2 p3 g wTot : Nat) : Bool × Nat × Nat :=
   match addPlane nt uncov spT rowMask p1 g wTot with
   | (false, _, _) => (false, 0, 0)
@@ -163,9 +182,11 @@ def symKillSpreadGo (q x invT fuel : Nat) : Nat → Nat → Nat :=
         ih (Nat.xor m (Nat.shiftLeft 1 b)) (Nat.lor acc (Nat.shiftLeft 1 (Nat.mul 8 (Nat.sub z 1)))))
     fuel
 
+/-- Marks the active classes excluded by symmetry after choosing a class. -/
 def symKillSpread (q nt x invT : Nat) (rootExcl : Nat) : Nat :=
   symKillSpreadGo q x invT nt rootExcl 0
 
+/-- Accumulates the images of selected classes under the given unit. -/
 def mapMaskByUnitGo (q u fuel : Nat) : Nat → Nat → Nat :=
   @Nat.rec (fun _ => Nat → Nat → Nat)
     (fun _ acc => acc)
@@ -178,6 +199,7 @@ def mapMaskByUnitGo (q u fuel : Nat) : Nat → Nat → Nat :=
         ih (Nat.xor m (Nat.shiftLeft 1 b)) (Nat.lor acc (Nat.shiftLeft 1 (Nat.sub z 1))))
     fuel
 
+/-- Maps the selected residue classes under multiplication by a unit. -/
 def mapMaskByUnit (q K u sel : Nat) : Nat :=
   mapMaskByUnitGo q u (Nat.add K 2) sel 0
 
@@ -214,11 +236,13 @@ def dKillMaskAux (K M2 N full2K T : Nat) : List Nat → List Nat → Nat → Nat
       | true => 0
       | false => letNat (Nat.land acc cur) (fun acc' => dKillMaskAux K M2 N full2K T ws ps' acc')
 
+/-- Adds dyadic lifts covered by the witness time to the coverage mask. -/
 def addDWit (K M2 N full2K : Nat) (w patO : List Nat) (T cov : Nat) : Nat :=
   match Nat.beq T 0 with
   | true => cov
   | false => Nat.lor cov (dKillMaskAux K M2 N full2K T w patO full2K)
 
+/-- Adds the coverage from four witness times to a dyadic coverage mask. -/
 def add4DWits (K M2 N full2K : Nat) (w patO : List Nat) (t1 t2 t3 t4 cov : Nat) : Nat :=
   letNat (addDWit K M2 N full2K w patO t1 cov) fun c1 =>
   letNat (addDWit K M2 N full2K w patO t2 c1) fun c2 =>
@@ -234,12 +258,14 @@ def parityBits : List Nat → Nat → Nat
                | false => 0
     Nat.lor bit (parityBits ws (Nat.succ j))
 
+/-- Marks the parity patterns differing from a given pattern in one position. -/
 def odd1Neighbors (δev r : Nat) : Nat → Nat :=
   @Nat.rec (fun _ => Nat → Nat)
     (fun _ => 0)
     (fun _ ih j => Nat.lor (Nat.shiftLeft 1 (Nat.xor δev (Nat.shiftLeft 1 j))) (ih (Nat.succ j)))
     r
 
+/-- At the root, marks the all-even pattern and its one-odd neighbors. -/
 def freeEvenOdd1Mask (K e : Nat) (w : List Nat) : Nat :=
   match Nat.beq e 0 with
   | true =>
@@ -247,6 +273,7 @@ def freeEvenOdd1Mask (K e : Nat) (w : List Nat) : Nat :=
     Nat.lor (Nat.shiftLeft 1 δev) (odd1Neighbors δev K 0)
   | false => 0
 
+/-- Lifts a tuple by adding the current modulus at the selected coordinates. -/
 def childOf (N δ : Nat) : List Nat → Nat → List Nat
   | [] => fun _ => []
   | a :: ws => fun j =>
@@ -255,15 +282,23 @@ def childOf (N δ : Nat) : List Nat → Nat → List Nat
                 | false => a
     addN :: childOf N δ ws (Nat.succ j)
 
+/-- A pending residue-cover case with its selected and remaining classes. -/
 structure Frame where
+  /-- The number of classes still to select. -/
   slots    : Nat
+  /-- The remaining classes encoded as byte-spaced lanes. -/
   active   : Nat
+  /-- The mask of times still uncovered by the selected classes. -/
   uncov    : Nat
+  /-- The bit mask of the selected residue classes. -/
   sel      : Nat
+  /-- The root-spine exclusions used to break scaling symmetry. -/
   rootExcl : Nat
+  /-- Whether root-spine symmetry checks still apply. -/
   onSpine  : Bool
   deriving DecidableEq
 
+/-- Checks equality of the two search frames field by field. -/
 def frameEq (a b : Frame) : Bool :=
   Bool.and (Nat.beq a.slots b.slots)
     (Bool.and (Nat.beq a.active b.active)
@@ -271,6 +306,7 @@ def frameEq (a b : Frame) : Bool :=
         (Bool.and (Nat.beq a.sel b.sel)
           (Bool.and (Nat.beq a.rootExcl b.rootExcl) (Bool.beq a.onSpine b.onSpine)))))
 
+/-- Checks that two certificate search stacks coincide. -/
 def stackEq : List Frame → List Frame → Bool
   | [] => fun bs =>
     match bs with
@@ -281,6 +317,7 @@ def stackEq : List Frame → List Frame → Bool
     | [] => false
     | b :: bs' => Bool.and (frameEq a b) (stackEq as bs')
 
+/-- Checks that no selected class occurs in the active lane mask. -/
 def checkDisjointSelAct (sel active r : Nat) : Nat → Bool :=
   @Nat.rec (fun _ => Nat → Bool)
     (fun _ => true)
@@ -291,6 +328,7 @@ def checkDisjointSelAct (sel active r : Nat) : Nat → Bool :=
         (ih (Nat.succ j)))
     r
 
+/-- Checks that each marked uncovered time is uncovered by the selected classes. -/
 def checkUncovSel (nt covT fullTime uncov sel r : Nat) : Nat → Bool :=
   @Nat.rec (fun _ => Nat → Bool)
     (fun _ => true)
@@ -301,6 +339,7 @@ def checkUncovSel (nt covT fullTime uncov sel r : Nat) : Nat → Bool :=
       Bool.and ok (ih (Nat.succ x)))
     r
 
+/-- Checks mask bounds and the selected-class invariants of a search frame. -/
 def checkFrameWF (nt covT fullTime fullSpread : Nat) (F : Frame) : Bool :=
   Bool.and (Nat.beq (Nat.land F.active fullSpread) F.active)
     (Bool.and (Nat.beq (Nat.shiftRight F.sel nt) 0)
@@ -308,17 +347,22 @@ def checkFrameWF (nt covT fullTime fullSpread : Nat) (F : Frame) : Bool :=
         (Bool.and (Nat.beq (Nat.shiftRight F.rootExcl nt) 0)
           (checkUncovSel nt covT fullTime F.uncov F.sel nt 1))))
 
+/-- Checks well-formedness of every frame in a search stack. -/
 def checkStackWF (nt covT fullTime fullSpread : Nat) : List Frame → Bool
   | [] => true
   | F :: fs =>
     Bool.and (checkFrameWF nt covT fullTime fullSpread F)
       (checkStackWF nt covT fullTime fullSpread fs)
 
+/-- A pending lift at a fixed dyadic depth. -/
 structure DFrame where
+  /-- The exponent of two in the current lifting modulus. -/
   e : Nat
+  /-- The coordinates of the current lift, in list order. -/
   w : List Nat
   deriving DecidableEq
 
+/-- Pushes the dyadic children indicated by the remaining lift mask. -/
 def pushRemChildren (e1 N : Nat) (w : List Nat) (fuel : Nat) : Nat → List DFrame → Option (List DFrame) :=
   @Nat.rec (fun _ => Nat → List DFrame → Option (List DFrame))
     (fun rem acc => match Nat.beq rem 0 with | true => some acc | false => none)
@@ -332,6 +376,7 @@ def pushRemChildren (e1 N : Nat) (w : List Nat) (fuel : Nat) : Nat → List DFra
         ih rem' (⟨e1, cw⟩ :: acc))
     fuel
 
+/-- Pushes dyadic roots obtained by adding an active class to a candidate. -/
 def pushCandDFrames (baseW : List Nat) (sel active rem : Nat) : Nat → List DFrame → List DFrame :=
   @Nat.rec (fun _ => Nat → List DFrame → List DFrame)
     (fun _ acc => acc)
@@ -345,21 +390,36 @@ def pushCandDFrames (baseW : List Nat) (sel active rem : Nat) : Nat → List DFr
       ih (Nat.succ x) acc')
     rem
 
+/-- Fixed table and mask parameters used during one prime-gate replay. -/
 structure GateCfg where
+  /-- Whether the stream may discharge a tight residue case. -/
   allowTight : Bool
+  /-- The number of moving runners. -/
   K          : Nat
+  /-- The modulus of the prime gate. -/
   q          : Nat
+  /-- The number of positive folded residues modulo the gate prime. -/
   nt         : Nat
+  /-- The packed spread table indexed by time. -/
   spT        : Nat
+  /-- The packed time coverage table indexed by residue class. -/
   covT       : Nat
+  /-- The packed folded inverse table. -/
   invT       : Nat
+  /-- The mask for a row of packed byte lanes. -/
   rowMask    : Nat
+  /-- The mask used to sum alternating byte lanes separately. -/
   maskEven   : Nat
+  /-- The mask containing every time index. -/
   fullTime   : Nat
+  /-- The mask containing every byte-spaced residue lane. -/
   fullSpread : Nat
+  /-- The mask containing every dyadic lift pattern. -/
   full2K     : Nat
+  /-- The masks of dyadic patterns with an odd value in each coordinate. -/
   patO       : List Nat
 
+/-- Verifies a dyadic witness record and updates the pending lifts. -/
 def stepDyadicRecord
     (K q full2K : Nat) (patO : List Nat)
     (e : Nat) (w : List Nat) (dRest : List DFrame)
@@ -387,6 +447,7 @@ def stepDyadicRecord
         | some dStack' => some (0, dStack')
       | false => none
 
+/-- Discharges a tight case by checking its scaling and selected classes. -/
 def stepOp0 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : List Frame)
     {α : Type} (cont : Nat → Nat → Nat → List DFrame → List Frame → α) (fail : α) : α :=
   let u := Nat.land (Nat.shiftRight rec64 3) 1023
@@ -403,6 +464,7 @@ def stepOp0 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : Lis
     | false => fail
   | false => fail
 
+/-- Discharges a frame using an uncovered time that no completion can cover. -/
 def stepOp1 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : List Frame)
     {α : Type} (cont : Nat → Nat → Nat → List DFrame → List Frame → α) (fail : α) : α :=
   let t := Nat.shiftRight rec64 3
@@ -417,6 +479,7 @@ def stepOp1 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : Lis
     | false => fail
   | false => fail
 
+/-- Adds weighted time constraints to the current search frame. -/
 def stepOp4 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : List Frame)
     {α : Type} (cont : Nat → Nat → Nat → List DFrame → List Frame → α) (fail : α) : α :=
   let p1 := Nat.land (Nat.shiftRight rec64 3) 8191
@@ -432,6 +495,7 @@ def stepOp4 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : Lis
       letNat g4 fun vg4 => letNat w4 fun vw4 =>
       cont vg4 vw4 0 [] (F :: restStack)
 
+/-- Discharges a frame with a Lagrangian upper bound on achievable coverage. -/
 def stepOp2 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : List Frame)
     {α : Type} (cont : Nat → Nat → Nat → List DFrame → List Frame → α) (fail : α) : α :=
   let tau := Nat.land (Nat.shiftRight rec64 3) 127
@@ -449,6 +513,7 @@ def stepOp2 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : Lis
       | true => fail
     | false => fail
 
+/-- Eliminates classes whose gains are too small for a covering completion. -/
 def stepOp5 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : List Frame)
     {α : Type} (cont : Nat → Nat → Nat → List DFrame → List Frame → α) (fail : α) : α :=
   let tau1 := Nat.land (Nat.shiftRight rec64 3) 127
@@ -474,6 +539,7 @@ def stepOp5 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : Lis
       | false => fail
     | false => fail
 
+/-- Branches on whether to select the specified active residue class. -/
 def stepOp3 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : List Frame)
     {α : Type} (cont : Nat → Nat → Nat → List DFrame → List Frame → α) (fail : α) : α :=
   let x := Nat.shiftRight rec64 3
@@ -513,6 +579,7 @@ def stepOp3 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : Lis
     | false => fail
   | false => fail
 
+/-- Starts verification of dyadic lifts of a complete residue tuple. -/
 def stepOp6 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : List Frame)
     {α : Type} (cont : Nat → Nat → Nat → List DFrame → List Frame → α) (fail : α) : α :=
   match Bool.and (Nat.beq gAcc 0)
@@ -528,6 +595,7 @@ def stepOp6 (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : Lis
     | false => fail
   | false => fail
 
+/-- Starts dyadic checks for completions that need one more residue class. -/
 def stepOp7 (cfg : GateCfg) (gAcc wAcc : Nat) (F : Frame) (restStack : List Frame)
     {α : Type} (cont : Nat → Nat → Nat → List DFrame → List Frame → α) (fail : α) : α :=
   match Bool.and (Nat.beq gAcc 0)
@@ -542,6 +610,7 @@ def stepOp7 (cfg : GateCfg) (gAcc wAcc : Nat) (F : Frame) (restStack : List Fram
     | false => fail
   | false => fail
 
+/-- Dispatches a record in a residue search frame by its opcode. -/
 def stepNormalDisp (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStack : List Frame)
     {α : Type} (cont : Nat → Nat → Nat → List DFrame → List Frame → α) (fail : α) : α :=
   let op := Nat.land rec64 7
@@ -569,6 +638,7 @@ def stepNormalDisp (cfg : GateCfg) (rec64 gAcc wAcc : Nat) (F : Frame) (restStac
 
 /-! The continuation lets the kernel check a replay in smaller parts. -/
 
+/-- Consumes a record using separate continuations for stopping and advancing. -/
 def stepStreamWith {α : Type} (cfg : GateCfg) (outStack : List Frame)
     (done : Bool → α)
     (next : Nat → Nat → List Nat → Nat → Nat → Nat → List DFrame → List Frame → α)
@@ -611,12 +681,14 @@ def stepStreamWith {α : Type} (cfg : GateCfg) (outStack : List Frame)
         letNat (Nat.shiftRight buf 64) fun buf' =>
         stepNormalDisp cfg rec64 gAcc wAcc F restStack (next buf' (Nat.sub rem 1) chunks) (done false)
 
+/-- Consumes one certificate record in a Boolean checker. -/
 def stepStream (cfg : GateCfg) (outStack : List Frame)
     (next : Nat → Nat → List Nat → Nat → Nat → Nat → List DFrame → List Frame → Bool)
     (buf rem : Nat) (chunks : List Nat) (gAcc wAcc dCov : Nat)
     (dStack : List DFrame) (stack : List Frame) : Bool :=
   stepStreamWith cfg outStack id next buf rem chunks gAcc wAcc dCov dStack stack
 
+/-- Replays a certificate stream under a fixed configuration and record budget. -/
 def runStreamCfg (cfg : GateCfg) (outStack : List Frame) (fuel : Nat) :
     Nat → Nat → List Nat → Nat → Nat → Nat → List DFrame → List Frame → Bool :=
   @Nat.rec (fun _ => Nat → Nat → List Nat → Nat → Nat → Nat → List DFrame → List Frame → Bool)
@@ -624,6 +696,7 @@ def runStreamCfg (cfg : GateCfg) (outStack : List Frame) (fuel : Nat) :
     (fun _ next => stepStream cfg outStack next)
     fuel
 
+/-- Runs the certificate stream checker from the given frame and accumulator state. -/
 def runStream
     (allowTight : Bool)
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K : Nat)
@@ -633,14 +706,17 @@ def runStream
   runStreamCfg ⟨allowTight, K, q, nt, spT, covT, invT, rowMask, maskEven, fullTime, fullSpread, full2K, patO⟩
     outStack fuel buf rem chunks gAcc wAcc dCov dStack stack
 
+/-- Builds a full spread mask with the low bit of each byte set. -/
 def mkSpread : Nat → Nat → Nat
   | 0, acc => acc
   | j' + 1, acc => mkSpread j' (acc ||| (1 <<< (8 * j')))
 
+/-- Builds a mask selecting the even-indexed bytes. -/
 def mkEven : Nat → Nat → Nat
   | 0, acc => acc
   | m' + 1, acc => mkEven m' (acc ||| (255 <<< (16 * m')))
 
+/-- Checks the initial masks and recomputes the tables in a gate header. -/
 def verifyGateHeader
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K initUncov initAct : Nat)
     (patO : List Nat) : Bool :=
@@ -653,6 +729,7 @@ def verifyGateHeader
   initUncov == (fullTime &&& (fullTime ^^^ getCov covT nt fullTime 1)) &&
   initAct == (fullSpread ^^^ 1)
 
+/-- Checks a prime gate header and replays the complete certificate. -/
 def verifyPrimeGate
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K initUncov initAct : Nat)
     (patO : List Nat) (nRecords : Nat) (chunks : List Nat) : Bool :=
@@ -664,6 +741,7 @@ def verifyPrimeGate
       (Nat.add (Nat.add nRecords chunks.length) 16) 0 0 chunks 0 0 0 [] [root]
   else false
 
+/-- Checks a certificate segment against its prescribed input and output stacks. -/
 def verifySegment
     (allowTight : Bool)
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K : Nat)
@@ -676,6 +754,7 @@ def verifySegment
       (Nat.add (Nat.add nRecords chunks.length) 16) 0 0 chunks 0 0 0 [] inStack
   | false => false
 
+/-- Composes segments whose output and input search stacks agree. -/
 inductive ChainSegments
     (allowTight : Bool)
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K : Nat)
@@ -687,6 +766,7 @@ inductive ChainSegments
       ChainSegments allowTight K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K patO outStack →
       ChainSegments allowTight K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K patO inStack
 
+/-- Validates a prime gate by checking its header and a chain of segments. -/
 def SegmentedPrimeGate
     (allowTight : Bool)
     (K q nt spT covT invT rowMask maskEven fullTime fullSpread full2K initUncov initAct : Nat)

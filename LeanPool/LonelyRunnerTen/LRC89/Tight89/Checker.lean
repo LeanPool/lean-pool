@@ -14,20 +14,25 @@ public import LeanPool.LonelyRunnerTen.LonelyRunner.Sieve.Checker
 
 namespace LonelyRunner.Tight89
 
+/-- Encodes a tuple with base-`d` digits, starting at the least significant digit. -/
 def encodeTuple (d : Nat) : {m : Nat} → (Fin m → Nat) → Nat
   | 0, _ => 0
   | m + 1, u => encodeTuple d (fun i : Fin m => u i.castSucc) + d ^ m * u (Fin.last m)
 
+/-- Encodes the first `m` list digits, with zero as the default coordinate. -/
 def encodeListVec (d m : Nat) (l : List Nat) : Nat :=
   encodeTuple d (fun i : Fin m => l.getD i.val 0)
 
+/-- Marks the block of `L` bits with index `v`. -/
 def blockMask (L v : Nat) : Nat :=
   ((1 <<< L) - 1) <<< (v * L)
 
+/-- Repeats a bit mask at stride `L` to encode coordinate blocks. -/
 def repMask : (k L mask : Nat) → Nat
   | 0, _, _ => 0
   | k + 1, L, mask => mask ||| (repMask k L mask <<< L)
 
+/-- Builds the mask of encoded tuples with a specified coordinate digit. -/
 def fastPat (d : Nat) : (m a v : Nat) → Nat
   | 0, _, _ => 0
   | m + 1, a, v =>
@@ -35,18 +40,22 @@ def fastPat (d : Nat) : (m a v : Nat) → Nat
     else if a == m then blockMask (d ^ m) v
     else 0
 
+/-- Tabulates the tuple masks for each coordinate and digit. -/
 def mkPatTable (d m : Nat) : List (List Nat) :=
   (List.range m).map fun a => (List.range d).map fun v => fastPat d m a v
 
+/-- Marks the lifts whose specified coordinate is separated at time `T`. -/
 def coordGoodMask (K G q d coord off step T : Nat) (patRow : List Nat) : Nat :=
   (List.range d).foldl (fun acc v =>
     if Sieve567.isBad K G ((coord + 1) + q * (off + step * v)) T then acc
     else acc ||| patRow.getD v 0) 0
 
+/-- Marks the lifts whose coordinates are all separated at time `T`. -/
 def killMaskG (K G q d m full coordStart step T : Nat) (offset : List Nat) (pats : List (List Nat)) : Nat :=
   (List.range m).foldl (fun acc a =>
     acc &&& coordGoodMask K G q d (coordStart + a) (offset.getD a 0) step T (pats.getD a [])) full
 
+/-- Checks the mod-three lift certificate for eight moving runners. -/
 def checkTight8Prime (q : Nat) (div3Vec : List Nat) (ts3 : List Nat)
     (lifts : List (List Nat × List Nat)) : Bool :=
   let full := (1 <<< 6561) - 1
@@ -66,6 +75,7 @@ def checkTight8Prime (q : Nat) (div3Vec : List Nat) (ts3 : List Nat)
       acc ||| killMaskG 8 (9 * q) q 3 8 full 0 3 T m3 pats) 0) &&& full) == full)
   div3Ok && stage1Ok && stage2Ok
 
+/-- Marks separated prefixes for the first three coordinates modulo five. -/
 def prefix125Mask (q T : Nat) : Nat :=
   let G5 := 5 * q
   (List.range 125).foldl (fun acc p =>
@@ -78,6 +88,7 @@ def prefix125Mask (q T : Nat) : Nat :=
       acc ||| (1 <<< p)
     else acc) 0
 
+/-- Checks the joining witnesses for surviving mod-two and mod-five lifts. -/
 def checkCRTList (q : Nat) : List (List Nat × List Nat) → List Nat → Bool
   | [], [] => true
   | (m2, m5) :: rest, T10 :: ts =>
@@ -92,6 +103,7 @@ def checkCRTList (q : Nat) : List (List Nat × List Nat) → List Nat → Bool
     ok && checkCRTList q rest ts
   | _, _ => false
 
+/-- Checks the mod-two, mod-five, and joining certificates for nine speeds. -/
 def checkTight9Prime (q : Nat) (ts2 : List Nat) (surv2 : List (List Nat))
     (ts5 : List Nat) (surv5 : List (List Nat)) (crtWits : List Nat) : Bool :=
   let full2 := (1 <<< 512) - 1

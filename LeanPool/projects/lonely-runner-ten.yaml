@@ -19,6 +19,14 @@ source:
   commit: 13c844837c432cf6f706e4e501d9ff5ccc16113f
   announcement_url: https://github.com/silverdavi/lonely-runner/releases/tag/v3.0.0
   announcement_date: '2026-12-19T14:38:15Z'
+  prior_formalization:
+    url: https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners
+    authors:
+      - Vico Bonfioli
+    commit: 6d3b16cdfe03c554fb2780d3b07d41483d2986d3
+    note: Independent kernel-checked proofs of the eight- and nine-runner cases.
+  earlier_formalization_url: https://github.com/chlciallo/lean4-lonely-runner
+  earlier_formalization_note: Honglu Chen previously formalized the cases through seven runners.
 license: Apache-2.0
 status: verified
 provenance: AI
