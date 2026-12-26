@@ -6,18 +6,23 @@ Authors: Ranbaixin
 module
 
 public import LeanPool.FactorComparisons.BinarySolution
+public import LeanPool.FactorComparisons.Boundaries
+public import LeanPool.FactorComparisons.ExactPower
 public import LeanPool.FactorComparisons.FactorOrder
 public import LeanPool.FactorComparisons.FactorialSolution
 public import LeanPool.FactorComparisons.Palette
+public import LeanPool.FactorComparisons.Quartic
 public import LeanPool.FactorComparisons.Solution
 meta import LeanPoolLinters.Challenge
 
 /-!
-# Ten bounds for factor equality
+# Factor equality for automatic sequences and periodic markers
 
-Both positions and the length are read together. The first statement constructs a total
-comparator. The nine lower bounds allow missing transitions, which reject the input.
-In the last four statements the base depends on the family of partitions.
+The first ten statements give a general upper bound and lower bounds from explicit generators.
+Four use transversal partitions, with binary output and a radix that grows with the family.
+The next eleven concern periodic sequences. Completion applies to words periodic from zero.
+The exact counts for powers of the radix and the boundary estimates for general periods
+concern indicators of multiples. The three input tracks allow leading zeros and empty words.
 -/
 
 challenge_pair
@@ -145,3 +150,79 @@ public theorem problem_palette :
       ∀ (v : ℕ) (init : Fin v) (read : Fin v → Col k → Option (Fin v)) (acc : Fin v → Bool),
         (∀ w, accepts init read acc w ↔ equalAt h (w.foldl extend initial)) → c ≤ v :=
   FactorBound.Many.palette
+
+public theorem problem_generator_minimum :
+    ∀ {k : ℕ} (_hk : 2 ≤ k) (s : ℕ),
+    IsLeast {m : ℕ | ∃ (q : Fin m) (δ : Fin m → Fin k → Fin m) (τ : Fin m → Bool),
+      Generates (PowerTests.mark (k ^ s)) q δ τ} (s + 1) :=
+  FactorBound.PowerTests.generator_minimum
+
+public theorem problem_marker_quartic :
+    ∀ (k s : ℕ) (_hk : 2 ≤ k) (r : ℕ)
+    (q : Fin r) (f : Fin r → Col k → Option (Fin r)) (out : Fin r → Bool)
+    (_correct : ∀ w, accepts q f out w ↔
+      equalAt (PowerTests.mark (k ^ s)) (w.foldl extend initial)),
+    s * (s - 1) ^ 2 * (s - 2) ≤ 6 * r :=
+  FactorBound.PowerTests.quartic
+
+public theorem problem_marker_upper :
+    ∀ (k s : ℕ) (_hk : 2 ≤ k),
+    let N := 8192 * (s + 1) ^ 4
+    ∃ (start : Fin N) (step : Fin N → Col k → Fin N) (out : Fin N → Bool),
+      ∀ w : List (Col k), out (w.foldl step start) = true ↔
+        equalAt (PowerTests.mark (k ^ s)) (w.foldl extend initial) :=
+  FactorBound.PowerTests.upper
+
+public theorem problem_periodic_totalize :
+    ∀ {k n p : ℕ} {A : Type} (_hk : 2 ≤ k)
+    (h : ℕ → A) (_hp : 0 < p) (_per : ∀ i, h (i + p) = h i)
+    (start : Fin n) (f : Fin n → Col k → Option (Fin n)) (out : Fin n → Bool)
+    (_correct : ∀ w, accepts start f out w ↔ equalAt h (w.foldl extend initial)),
+    ∃ g : Fin n → Col k → Fin n,
+      (∀ u d z, f u d = some z → g u d = z) ∧
+      ∀ w : List (Col k), out (w.foldl g start) = true ↔ equalAt h (w.foldl extend initial) :=
+  FactorBound.Live.totalize
+
+public theorem problem_marker_exact_lower :
+    ∀ (k s : ℕ) (_hk : 2 ≤ k) (r : ℕ)
+    (start : Fin r) (f : Fin r → Col k → Option (Fin r)) (out : Fin r → Bool)
+    (_correct : ∀ w, accepts start f out w ↔
+      equalAt (PowerTests.mark (k ^ s)) (w.foldl extend FactorBound.initial)),
+    MarkerExact.sixTimes k s ≤ 6 * (r : ℤ) :=
+  MarkerExact.lower
+
+public theorem problem_marker_exact_attain :
+    ∀ (k s : ℕ) (_hk : 2 ≤ k),
+    ∃ (r : ℕ) (start : Fin r) (step : Fin r → Col k → Fin r) (out : Fin r → Bool),
+      6 * (r : ℤ) = MarkerExact.sixTimes k s ∧
+      ∀ w : List (Col k), out (w.foldl step start) = true ↔
+        equalAt (PowerTests.mark (k ^ s)) (w.foldl extend FactorBound.initial) :=
+  MarkerExact.attain
+
+public theorem problem_marker_zero_size :
+    ∀ {p k R : ℕ} (_hp : 3 ≤ p) (_hk : 2 ≤ k) (_big : p ≤ k ^ R),
+    Nat.card (Set.range (MarkerWindows.atZero p k)) =
+      MarkerWindows.total p k (MarkerWindows.vz p) 1 R ^ 2 :=
+  MarkerWindows.zero_size
+
+public theorem problem_marker_full_size :
+    ∀ {p k R : ℕ} (_hp : 3 ≤ p) (_hk : 2 ≤ k) (_big : p ≤ k ^ R),
+    Nat.card (Set.range (MarkerWindows.atFull p k)) =
+      MarkerWindows.total p k (MarkerWindows.va p) 1 R :=
+  MarkerWindows.full_size
+
+public theorem problem_marker_late_size :
+    ∀ {p k R : ℕ} (_hp : 3 ≤ p) (_hk : 2 ≤ k) (_big : p ≤ k ^ R),
+    Nat.card (Set.range (MarkerWindows.later p k)) = MarkerWindows.lateNumber p k R :=
+  MarkerWindows.late_size
+
+public theorem problem_marker_windows_lower :
+    ∀ {p k R L m : ℕ} (_hp : 3 ≤ p) (_hk : 2 ≤ k) (_big : p ≤ k ^ R)
+    (_l : k ^ L + 2 ≤ p) (_h : m ∈ MarkerWindows.sizes p k),
+    MarkerWindows.baseline p k R + MarkerWindows.credit p k L ≤ m :=
+  MarkerWindows.lower
+
+public theorem problem_marker_tight :
+    ∀ {p k R : ℕ} (_hp : 3 ≤ p) (_hk : 2 ≤ k) (_big : p ≤ k ^ R),
+    IsLeast (MarkerWindows.sizes p k) (MarkerWindows.baseline p k R) ↔ p ≤ k + 1 :=
+  MarkerWindows.tight

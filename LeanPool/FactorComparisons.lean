@@ -6,9 +6,12 @@ Authors: Ranbaixin
 module
 
 public import LeanPool.FactorComparisons.BinarySolution
+public import LeanPool.FactorComparisons.Boundaries
+public import LeanPool.FactorComparisons.ExactPower
 public import LeanPool.FactorComparisons.FactorOrder
 public import LeanPool.FactorComparisons.FactorialSolution
 public import LeanPool.FactorComparisons.Palette
+public import LeanPool.FactorComparisons.Quartic
 public import LeanPool.FactorComparisons.Solution
 
 /-!
@@ -20,17 +23,21 @@ Status: verified
 Main declarations: `FactorBound.factor_upper`, `FactorBound.factorial_lower`,
   `FactorBound.binary_lower`, `FactorBound.Unanimity.lcm_lower`,
   `FactorBound.Unanimity.phase_lower`, `FactorBound.above_landau`, `FactorBound.Many.partitions`,
-  `FactorBound.Many.rows`, `FactorBound.many_factorials`, `FactorBound.Many.palette`
+  `FactorBound.Many.rows`, `FactorBound.many_factorials`, `FactorBound.Many.palette`,
+  `FactorBound.PowerTests.generator_minimum`, `FactorBound.PowerTests.quartic`,
+  `FactorBound.PowerTests.upper`, `FactorBound.Live.totalize`, `MarkerExact.lower`,
+  `MarkerExact.attain`, `MarkerWindows.zero_size`, `MarkerWindows.full_size`,
+  `MarkerWindows.late_size`, `MarkerWindows.lower`, `MarkerWindows.tight`
 Tags: automata-theory, automatic-sequences, state-complexity, factor-equality
 MSC: 68Q45, 68R15
 -/
 
 /-
-The source listed above supplies the fixed-base results. The partition bound and
-the earlier two lower bounds come from separate snapshots of the same repository.
-A fourth snapshot supplies the bounds from transversal partitions. The project
-card links each result to its proof. The three Palomar records in the metadata
-cover only the earlier snapshots.
+The primary source gives fixed-base witnesses. The project card links each of the 21 results
+to its source in one of seven snapshots. Palette uses transversal partitions with a varying
+radix. Quartic gives order bounds for radix-power markers. Live proves periodic completion.
+ExactPower gives the exact comparator minimum for these markers. Boundaries counts residuals
+for indicators of multiples of p ≥ 3. The full-period layer lies inside the late layer.
 -/
 
 /-
