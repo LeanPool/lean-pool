@@ -50,9 +50,9 @@ theorem HasWeakPartials.lineDerivOp_complexifyL2 {f : X → ℝ} {D : ι → X �
   rw [integral_congr_ae ((ae_complexifyL2 (hDL2 i)).mono
     (fun x hx ↦ congrArg (fun z ↦ φ x * z) hx))]
   have h₁ : Integrable (fun x ↦ (∂_{m} φ) x * (f x : ℂ)) volume :=
-    ((∂_{m} φ).memLp 2 volume).integrable_mul (hf.ofReal (K := ℂ))
+    ((∂_{m} φ).memLp 2 (by norm_num) volume).integrable_mul (hf.ofReal (K := ℂ))
   have h₂ : Integrable (fun x ↦ φ x * (D i x : ℂ)) volume :=
-    (φ.memLp 2 volume).integrable_mul ((hDL2 i).ofReal (K := ℂ))
+    (φ.memLp 2 (by norm_num) volume).integrable_mul ((hDL2 i).ofReal (K := ℂ))
   have hre (x : X) : ((∂_{m} φ) x).re = fderiv ℝ (Complex.re ∘ φ) x m := by
     rw [SchwartzMap.lineDerivOp_apply_eq_fderiv]
     change Complex.reCLM (fderiv ℝ (φ : X → ℂ) x m) =

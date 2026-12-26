@@ -38,7 +38,8 @@ private theorem drift_weight_identity (ωx ωy t : ℝ) (n m : ℕ) :
     (scale ωx t / drift ωx t)^n * (scale ωx t / drift ωx t)^m * (drift ωy t)^2 =
       weight ωx (2*ωy - (n+m : ℕ)*ωx) (n+m) t := by
   unfold weight drift
-  rw [← pow_add, div_pow, ← Real.exp_nat_mul, ← Real.exp_nat_mul, div_eq_mul_inv, ← Real.exp_neg]
+  rw [← pow_add, div_pow, ← Real.exp_natCast_mul,
+    ← Real.exp_natCast_mul, div_eq_mul_inv, ← Real.exp_neg]
   calc
     _ = (Real.exp (-((n+m : ℕ) * (-ωx*t))) * Real.exp ((2:ℕ) * (-ωy*t))) *
       scale ωx t ^ (n+m) := by ring

@@ -124,8 +124,8 @@ theorem configBrownian_hasLaw {L : ℕ} (a : KatoConfiguration L) (t : ℝ≥0) 
         gaussianReal_const_add (occupationBrownian_isPreBrownianReal.hasLaw_eval t) x)
 
 private theorem nndist_add_right_duration (s t : ℝ≥0) :
-    nndist ((s + t : ℝ≥0) : ℝ) (s : ℝ) = t := by
-  apply Subtype.ext
+    nnDist ((s + t : ℝ≥0) : ℝ) (s : ℝ) = t := by
+  apply NNReal.eq
   change dist ((s + t : ℝ≥0) : ℝ) (s : ℝ) = (t : ℝ)
   rw [Real.dist_eq, NNReal.coe_add, add_sub_cancel_left, abs_of_nonneg t.coe_nonneg]
 
@@ -193,7 +193,7 @@ private noncomputable def scalarIncrements {n : ℕ} (clock : Fin (n + 1) → �
 private noncomputable def scalarIncrementLaw {n : ℕ}
     (clock : Fin (n + 1) → ℝ≥0) : Measure (Fin n → ℝ) :=
   Measure.pi fun j => gaussianReal 0
-    (nndist (clock j.succ : ℝ) (clock j.castSucc : ℝ))
+    (nnDist (clock j.succ : ℝ) (clock j.castSucc : ℝ))
 
 private instance {n : ℕ} (clock : Fin (n + 1) → ℝ≥0) :
     IsProbabilityMeasure (scalarIncrementLaw clock) := by
@@ -220,7 +220,7 @@ theorem axisBrownianIncrements_hasLaw {L n : ℕ} (clock : Fin (n + 1) → ℝ�
     HasLaw (fun (ω : BrownianAxisPaths L) i j =>
       occupationBrownian (clock j.succ) (ω i) - occupationBrownian (clock j.castSucc) (ω i))
       (Measure.pi fun _ : Fin L => Measure.pi fun j : Fin n => gaussianReal 0
-        (nndist (clock j.succ : ℝ) (clock j.castSucc : ℝ))) (axisBrownianMeasure L) :=
+        (nnDist (clock j.succ : ℝ) (clock j.castSucc : ℝ))) (axisBrownianMeasure L) :=
   axisProduct_hasLaw (fun _ => scalarIncrements clock) (fun _ => scalarIncrementLaw clock)
     (fun _ => scalarIncrements_hasLaw clock hclock)
 

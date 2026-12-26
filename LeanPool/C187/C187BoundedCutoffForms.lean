@@ -38,9 +38,13 @@ private theorem cutoffBilin_apply {W : Cfg → ℝ} {C : ℝ}
       (1 / 2 : ℝ) * (∑ i : Fin (N + M) × Fin 2, ⟪weakGraphDerivative i z, weakGraphDerivative i
           y⟫_ℝ) +
         (∫ x, W x * J z x * J y x) + s * ⟪J z, J y⟫_ℝ := by
-  simp only [cutoffBilin, LinearMap.add_apply, LinearMap.smul_apply,
-    LinearMap.BilinForm.sum_apply, smul_eq_mul, weakGraphInnerPull_apply,
-    boundedGraphPotentialBilin_apply,
+  change (((1 / 2 : ℝ) • (∑ i : Fin (N + M) × Fin 2,
+      weakGraphInnerPull (weakGraphDerivative i)) +
+      boundedGraphPotentialBilin hW hC + s • weakGraphInnerPull (J).toLinearMap :
+      LinearMap.BilinForm ℝ Graph) z y) = _
+  rw [LinearMap.add_apply, LinearMap.add_apply, LinearMap.add_apply, LinearMap.add_apply]
+  simp only [LinearMap.smul_apply, LinearMap.BilinForm.sum_apply,
+    smul_eq_mul, weakGraphInnerPull_apply, boundedGraphPotentialBilin_apply,
     ContinuousLinearMap.coe_coe]
 
 attribute [local irreducible] cutoffBilin in

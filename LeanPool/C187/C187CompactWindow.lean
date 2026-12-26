@@ -78,7 +78,7 @@ private noncomputable def windowPhase (ξ x : X) : ℂ :=
 
 private theorem continuous_windowPhase :
     Continuous (fun p : X × X ↦ windowPhase p.1 p.2) :=
-  continuous_subtype_val.comp (Real.continuous_fourierChar.comp continuous_inner)
+  continuous_subtypeVal.comp (Real.continuous_fourierChar.comp continuous_inner)
 
 private theorem norm_windowPhase (ξ x : X) : ‖windowPhase ξ x‖ = 1 := by
   exact Circle.norm_coe _
@@ -87,7 +87,7 @@ private noncomputable def inverseWindow (R S : ℝ) (u : L²) : BoundedContinuou
     N M R) ℂ :=
   (Real.Lp.fourierTransformInv ((memLp_one_iff_integrable.mpr
       (integrable_bandlimited S u)).toLp _)).compContinuous
-    ⟨Subtype.val, continuous_subtype_val⟩
+    ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem inverseWindow_apply (R S : ℝ) (u : L²) (x : window N M R) :
     inverseWindow R S u x = ∫ ξ in window N M S, windowPhase ξ x * u ξ := by
@@ -159,8 +159,8 @@ private theorem totallyBounded_inverseWindow (R S B : ℝ) :
   · have hcont : UniformContinuous (fun p : window N M S × window N M R ↦
         windowPhase (p.1 : X) (p.2 : X)) :=
       CompactSpace.uniformContinuous_of_continuous
-        (continuous_windowPhase.comp ((continuous_subtype_val.comp continuous_fst).prodMk
-          (continuous_subtype_val.comp continuous_snd)))
+        (continuous_windowPhase.comp ((continuous_subtypeVal.comp continuous_fst).prodMk
+          (continuous_subtypeVal.comp continuous_snd)))
     apply UniformEquicontinuous.equicontinuous
     rw [Metric.uniformEquicontinuous_iff]
     intro ε hε

@@ -52,7 +52,7 @@ private theorem measurable_roundedCoordinate (n : ℕ) : Measurable (roundedCoor
   exact h.comp (((measurable_gridIndex n).comp measurable_fst).prodMk measurable_snd)
 
 private theorem roundedTime_dist_le (n : ℕ) (t : ℝ≥0) :
-    (nndist (gridTime n (gridIndex n t) : ℝ) (t : ℝ) : ℝ) ≤ (1 / 32 : ℝ) ^ n := by
+    (nnDist (gridTime n (gridIndex n t) : ℝ) (t : ℝ) : ℝ) ≤ (1 / 32 : ℝ) ^ n := by
   let s : ℝ := (32 : ℝ) ^ n
   have hs : 0 < s := by dsimp [s]; positivity
   have hfloor : (gridIndex n t : ℝ) ≤ (t : ℝ) * s :=
@@ -92,7 +92,7 @@ private theorem unitGaussianTailBase :
 private theorem measure_badApproximation_le (t : ℝ≥0) (n : ℕ) :
     brownianCylinderMeasure (badApproximation t n) ≤ (2⁻¹ : ℝ≥0∞) ^ n := by
   let s := gridTime n (gridIndex n t)
-  let v := nndist (s : ℝ) (t : ℝ)
+  let v := nnDist (s : ℝ) (t : ℝ)
   have hLaw := brownianCoordinate_isPreBrownianReal.hasLaw_sub s t
   have hm : MeasurableSet {x : ℝ | errorCutoff n ≤ |x|} :=
     measurableSet_le measurable_const continuous_abs.measurable

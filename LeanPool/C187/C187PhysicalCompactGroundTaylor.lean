@@ -102,7 +102,7 @@ theorem exists_physical_compact_ground_taylor {w : KatoPlane → ℝ}
     let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
     let x : K → Z := fun k => labeledPositions k.val
     have hX : Continuous x := (continuous_labeledPositions (N := N)
-        (M := M)).comp continuous_subtype_val
+        (M := M)).comp continuous_subtypeVal
     have hOperators := exists_labeled_compact_path_taylor x hX hw.measurable_mk hKatoV
       (continuous_boundedCutoffPathTrap (N + M) ωx ωy)
       (boundedCutoffPathTrap_nonneg (N + M) ωx ωy) (t : ℝ) ht (b := 1) (η := 1)

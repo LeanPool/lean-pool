@@ -49,8 +49,7 @@ theorem gaussianReal_fourthMoment_scale (v : ℝ≥0) :
   have hvariance :
       NNReal.mk ((Real.sqrt (v : ℝ)) ^ 2) (sq_nonneg _) * 1 = v := by
     rw [mul_one]
-    apply Subtype.ext
-    exact Real.sq_sqrt v.coe_nonneg
+    exact NNReal.eq (Real.sq_sqrt v.coe_nonneg)
   have hscale : HasLaw (fun x : ℝ => Real.sqrt (v : ℝ) * x)
       (gaussianReal 0 v) (gaussianReal 0 1) := by
     simpa only [mul_zero, hvariance, id_eq] using
@@ -70,7 +69,7 @@ theorem gaussianReal_fourthMoment_scale (v : ℝ≥0) :
 theorem brownianCoordinate_fourthIncrementMoment (s t : ℝ≥0) :
     (∫⁻ ω, ENNReal.ofReal (‖brownianCoordinate t ω - brownianCoordinate s ω‖ ^ (4 : ℕ))
       ∂brownianCylinderMeasure) =
-      ENNReal.ofReal ((nndist (t : ℝ) (s : ℝ) : ℝ) ^ 2) *
+      ENNReal.ofReal ((nnDist (t : ℝ) (s : ℝ) : ℝ) ^ 2) *
         standardGaussianFourthMoment := by
   change (∫⁻ ω, ENNReal.ofReal (‖(brownianCoordinate t - brownianCoordinate s) ω‖ ^ (4 : ℕ))
     ∂brownianCylinderMeasure) = _

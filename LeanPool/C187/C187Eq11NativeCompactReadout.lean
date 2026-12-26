@@ -39,7 +39,7 @@ theorem exists_zeroHeat_compact_readout
   let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let x (k : K) := labeledPositions k.val
   have hX : Continuous x := (continuous_labeledPositions (N := N)
-      (M := M)).comp continuous_subtype_val
+      (M := M)).comp continuous_subtypeVal
   obtain ⟨S, hS⟩ := exists_labeled_compact_heat_family x hX hw hKato
     (continuous_boundedCutoffPathTrap (N + M) ωx ωy)
     (boundedCutoffPathTrap_nonneg (N + M) ωx ωy) a ha
